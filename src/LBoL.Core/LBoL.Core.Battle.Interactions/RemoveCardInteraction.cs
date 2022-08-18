@@ -1,0 +1,16 @@
+using System.Collections.Generic;
+using LBoL.Core.Cards;
+
+namespace LBoL.Core.Battle.Interactions;
+
+public class RemoveCardInteraction : Interaction
+{
+	public IReadOnlyList<Card> PendingCards { get; }
+
+	public Card SelectedCard { get; set; }
+
+	public RemoveCardInteraction(IEnumerable<Card> cards)
+	{
+		PendingCards = new List<Card>(cards).AsReadOnly();
+	}
+}

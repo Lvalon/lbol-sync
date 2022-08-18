@@ -1,0 +1,140 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using LBoL.Base;
+using LBoL.Base.Extensions;
+using LBoL.Core.Cards;
+using UnityEngine;
+
+namespace LBoL.Core.Stations;
+
+public class ShopStation : Station
+{
+	public override StationType Type => StationType.Shop;
+
+	public List<ShopItem<Card>> ShopCards { get; private set; }
+
+	public List<ShopItem<Exhibit>> ShopExhibits { get; private set; }
+
+	public bool CanRemoveDeckCard { get; internal set; } = true;
+
+	public int RemoveDeckCardPrice => (((float?)GameRun.ShopRemoveCardPriceOverride) ?? ((float)(GameRun.ShopRemoveCardCounter * 25) + 50f * GameRun.ShopPriceMultiplier)).RoundToInt(MidpointRounding.AwayFromZero);
+
+	protected internal override void OnEnter()
+	{
+		List<ShopItem<Card>> list = new List<ShopItem<Card>>();
+		Card[] shopNormalCards = Stage.GetShopNormalCards(8);
+		foreach (Card card in shopNormalCards)
+		{
+			list.Add(new ShopItem<Card>(GameRun, card, GetPrice(card)));
+		}
+		shopNormalCards = Stage.GetShopToolCards(2);
+		foreach (Card card2 in shopNormalCards)
+		{
+			list.Add(new ShopItem<Card>(GameRun, card2, GetPrice(card2)));
+		}
+		ShopCards = list;
+		List<ShopItem<Exhibit>> list2 = new List<ShopItem<Exhibit>>();
+		for (int j = 0; j < 3; j++)
+		{
+			Exhibit shopExhibit = Stage.GetShopExhibit(j == 2);
+			list2.Add(new ShopItem<Exhibit>(GameRun, shopExhibit, GetPrice(shopExhibit)));
+		}
+		ShopExhibits = list2;
+	}
+
+	private int GetPrice(Card card)
+	{
+		int num = 0;
+		num = ((card.CardType != CardType.Tool) ? (card.Config.Rarity switch
+		{
+			Rarity.Common => GlobalConfig.CardPrices[0], 
+			Rarity.Uncommon => GlobalConfig.CardPrices[1], 
+			Rarity.Rare => GlobalConfig.CardPrices[2], 
+			_ => throw new ArgumentOutOfRangeException(), 
+		}) : (card.Config.Rarity switch
+		{
+			Rarity.Common => GlobalConfig.ToolPrices[0], 
+			Rarity.Uncommon => GlobalConfig.ToolPrices[1], 
+			Rarity.Rare => GlobalConfig.ToolPrices[2], 
+			_ => throw new ArgumentOutOfRangeException(), 
+		}));
+		float num2 = GameRun.ShopRng.NextFloat(-0.05f, 0.05f) + 1f;
+		return Mathf.RoundToInt((float)num * num2);
+	}
+
+	private int GetPrice(Exhibit exhibit)
+	{
+		int num = exhibit.Config.Rarity switch
+		{
+			Rarity.Common => GlobalConfig.ExhibitPrices[0], 
+			Rarity.Uncommon => GlobalConfig.ExhibitPrices[1], 
+			Rarity.Rare => GlobalConfig.ExhibitPrices[2], 
+			_ => throw new ArgumentOutOfRangeException(), 
+		};
+		float num2 = GameRun.ShopRng.NextFloat(-0.05f, 0.05f) + 1f;
+		return Mathf.RoundToInt((float)num * num2);
+	}
+
+	public void BuyCard(ShopItem<Card> cardItem)
+	{
+		int num = ShopCards.IndexOf(cardItem);
+		if (num < 0)
+		{
+			throw new ArgumentException(cardItem.Content.Name + " not in shop.");
+		}
+		if (cardItem.IsSoldOut)
+		{
+			throw new ArgumentException(cardItem.Content.Name + " is already sold out.");
+		}
+		GameRun.BuyCard(cardItem);
+		bool flag = cardItem.Content.CardType == CardType.Tool;
+		if (GameRun.ShopResupplyFlag > 0)
+		{
+			Card card = (flag ? Stage.GetShopToolCards(1)[0] : Stage.GetShopNormalCards(8)[num]);
+			GameRun.UpgradeNewDeckCardOnFlags(card);
+			ShopCards[num] = new ShopItem<Card>(GameRun, card, GetPrice(card));
+		}
+	}
+
+	public IEnumerator BuyExhibitRunner(ShopItem<Exhibit> exhibitItem)
+	{
+		int index = ShopExhibits.IndexOf(exhibitItem);
+		if (index < 0)
+		{
+			throw new ArgumentException(exhibitItem.Content.Name + " not in shop.");
+		}
+		if (exhibitItem.IsSoldOut)
+		{
+			throw new ArgumentException(exhibitItem.Content.Name + " is already sold out.");
+		}
+		yield return GameRun.BuyExhibitRunner(exhibitItem, new VisualSourceData
+		{
+			SourceType = VisualSourceType.Shop,
+			Index = index
+		});
+		foreach (ShopItem<Card> shopCard in ShopCards)
+		{
+			GameRun.UpgradeNewDeckCardOnFlags(shopCard.Content);
+		}
+		if (GameRun.ShopResupplyFlag > 0)
+		{
+			Exhibit shopExhibit = Stage.GetShopExhibit(shopOnly: false);
+			ShopExhibits[index] = new ShopItem<Exhibit>(GameRun, shopExhibit, GetPrice(shopExhibit));
+		}
+	}
+
+	public void RemoveDeckCard(Card card)
+	{
+		GameRunController gameRun = GameRun;
+		if (gameRun.Money < RemoveDeckCardPrice)
+		{
+			throw new InvalidOperationException("Insufficient fund");
+		}
+		gameRun.ConsumeMoney(RemoveDeckCardPrice);
+		gameRun.RemoveDeckCards(new Card[1] { card });
+		CanRemoveDeckCard = false;
+		int shopRemoveCardCounter = gameRun.ShopRemoveCardCounter + 1;
+		gameRun.ShopRemoveCardCounter = shopRemoveCardCounter;
+	}
+}

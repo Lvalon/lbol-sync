@@ -1,0 +1,252 @@
+// Declared variables (initial values):
+// <<declare $question1No = 0>>
+// <<declare $question2No = 0>>
+// <<declare $question3No = 0>>
+// <<declare $question1 = "">>
+// <<declare $question2 = "">>
+// <<declare $question3 = "">>
+// <<declare $artifactA = "">>
+// <<declare $artifactB = "">>
+// <<declare $artifactC = "">>
+// <<declare $artifactAName = "">>
+// <<declare $artifactBName = "">>
+// <<declare $artifactCName = "">>
+// <<declare $characterA = "">>
+// <<declare $characterB = "">>
+// <<declare $characterC = "">>
+// <<declare $charToAsk = "">>
+// <<declare $stageNo = 0>>
+// <<declare $singleDigit = 0>>
+// <<declare $artifactANo = 0>>
+// <<declare $artifactBNo = 0>>
+// <<declare $artifactCNo = 0>>
+// <<declare $teacherCheck = false>>
+// <<declare $position1Artifact = "">>
+// <<declare $position2Artifact = "">>
+// <<declare $position3Artifact = "">>
+// <<declare $junkoTitle = "">>
+// <<declare $option1 = "">>
+// <<declare $payment = 0>>
+// <<declare $punishment = 0>>
+// <<declare $questionNo = 0>>
+// <<declare $Didyouknow = 0>>
+
+title: Main
+---
+<<set $payment to 100>>
+<<set $punishment to 30>>
+<<varLine junkoTitle>>
+(no English text) #line:01bf833
+<<setAdventure {getAdventureName()}>>
+(no English text) #line:00bad6d
+<<if $stageNo == 1>>
+    <<setAdventureImage "/Human1">>
+<<else>>
+    <<setAdventureImage "/Beast1">>
+<<endif>>
+<<enemyTitle Keine>>
+<<uiSound Applaud>>
+<<lEnemyName Keine>>
+(no English text) #line:09a7a08
+<<lPlayerName>>
+(no English text) #line:0fcfabf
+<<lEnemyName Keine>>
+(no English text) #line:0285d02
+<<varLine question1Source>>
+(no English text) #line:0032bb0
+<<varLine question2Source>>
+(no English text) #line:008a879
+<<varLine question3Source>>
+(no English text) #line:05bdc79
+<<rollQuestions>>
+<<setJunko {escape($junkoTitle)}>>
+<<if hasMoney($payment)>>
+    <<varLine option1>>
+    (no English text) #line:07b190b
+<<else>>
+    <<optionActive 1 false>>
+    <<varLine option1>>
+    (no English text) #line:0879803
+<<endif>>
+-> (no English text) #line:00066ed
+    <<lPlayerName>>
+    (no English text) #line:0537088
+    <<consumeMoney {$payment}>>
+    <<if $stageNo == 1>>
+        <<lEnemyName Keine>>
+        (no English text) #line:06dcb37
+    <<else>>
+        <<lEnemyName Keine>>
+        (no English text) #line:0c57268
+    <<endif>>
+    <<jump Answer>>
+-> (no English text) #line:0ee3db9
+    <<lPlayerName>>
+    (no English text) #line:0b38a73
+    <<if $stageNo == 1>>
+        <<crossfadeAdventureImage "/Human3" 0.2>>
+    <<else>>
+        <<crossfadeAdventureImage "/Beast3" 0.2>>
+    <<endif>>
+    <<uiSound Boo>>
+    <<lEnemyName Keine>>
+    (no English text) #line:0045670
+    <<lPlayerName>>
+    (no English text) #line:0e14f32
+    <<losePower {$punishment}>>
+===
+
+title: Answer
+---
+<<if $stageNo == 1>>
+    <<optionExhibit 1 {$position1Artifact}>>
+    -> (no English text) #line:084baf0
+        <<set $questionNo to $question1No>>
+        <<jump QuestionSelection>>
+<<else>>
+    <<optionExhibit 1 {$position2Artifact}>>
+    <<optionExhibit 2 {$position3Artifact}>>
+    -> (no English text) #line:0beded5
+        <<set $questionNo to $question2No>>
+        <<jump QuestionSelection>>
+    -> (no English text) #line:0cb0bc9
+        <<set $questionNo to $question3No>>
+        <<jump QuestionSelection>>
+<<endif>>
+===
+
+title: QuestionSelection
+---
+<<if $questionNo == 0>>
+    <<jump MathQuestion>>
+<<elseif $questionNo == 1>>
+    <<jump HistoryQuestion>>
+<<else>>
+    <<jump ApplianceQuestion>>
+<<endif>>
+===
+
+title: MathQuestion
+---
+<<lEnemyName Keine>>
+(no English text) #line:010e2fe
+-> (no English text) #line:087ece2
+    <<mathCheck 1>>
+    <<jump MathFeedback>>
+-> (no English text) #line:09e15fb
+    <<mathCheck 2>>
+    <<jump MathFeedback>>
+-> (no English text) #line:03332fc
+    <<mathCheck 3>>
+    <<jump MathFeedback>>
+-> (no English text) #line:06203d1
+    <<mathCheck 4>>
+    <<jump MathFeedback>>
+===
+
+title: HistoryQuestion
+---
+<<lEnemyName Keine>>
+(no English text) #line:0ca7a30
+-> (no English text) #line:0d56d39
+    <<historyCheck 0>>
+    <<jump HistoryFeedback>>
+-> (no English text) #line:07e2b95
+    <<historyCheck 1>>
+    <<jump HistoryFeedback>>
+-> (no English text) #line:013f97a
+    <<historyCheck 2>>
+    <<jump HistoryFeedback>>
+===
+
+title: ApplianceQuestion
+---
+<<lEnemyName Keine>>
+(no English text) #line:09fb8b4
+-> (no English text) #line:00336cb
+    <<applianceCheck 0>>
+    <<jump ApplianceFeedback>>
+-> (no English text) #line:0ea4d5d
+    <<applianceCheck 1>>
+    <<jump ApplianceFeedback>>
+-> (no English text) #line:0e7188a
+    <<applianceCheck 2>>
+    <<jump ApplianceFeedback>>
+===
+
+title: MathFeedback
+---
+<<if $teacherCheck>>
+    <<uiSound AnswerRight>>
+    <<lEnemyName Keine>>
+    (no English text) #line:0f6d5c4
+    <<gainExhibit {$artifactA}>>
+    <<set $Didyouknow to $artifactANo>>
+    <<jump DidYouKnow>>
+<<else>>
+    <<if $stageNo == 1>>
+        <<crossfadeAdventureImage "/Human2" 0.2>>
+    <<else>>
+        <<crossfadeAdventureImage "/Beast2" 0.2>>
+    <<endif>>
+    <<uiSound AnswerWrong>>
+    <<lEnemyName Keine>>
+    (no English text) #line:0d8ff1f
+<<endif>>
+===
+
+title: HistoryFeedback
+---
+<<if $teacherCheck>>
+    <<uiSound AnswerRight>>
+    <<lEnemyName Keine>>
+    (no English text) #line:07b6632
+    <<gainExhibit {$artifactB}>>
+    <<set $Didyouknow to $artifactBNo>>
+    <<jump DidYouKnow>>
+<<else>>
+    <<if $stageNo == 1>>
+        <<crossfadeAdventureImage "/Human2" 0.2>>
+    <<else>>
+        <<crossfadeAdventureImage "/Beast2" 0.2>>
+    <<endif>>
+    <<uiSound AnswerWrong>>
+    <<lEnemyName Keine>>
+    (no English text) #line:04402be
+<<endif>>
+===
+
+title: ApplianceFeedback
+---
+<<if $teacherCheck>>
+    <<uiSound AnswerRight>>
+    <<lEnemyName Keine>>
+    (no English text) #line:0b5abbd
+    <<gainExhibit {$artifactC}>>
+    <<set $Didyouknow to $artifactCNo>>
+    <<jump DidYouKnow>>
+<<else>>
+    <<if $stageNo == 1>>
+        <<crossfadeAdventureImage "/Human2" 0.2>>
+    <<else>>
+        <<crossfadeAdventureImage "/Beast2" 0.2>>
+    <<endif>>
+    <<uiSound AnswerWrong>>
+    <<lEnemyName Keine>>
+    (no English text) #line:0b18392
+<<endif>>
+===
+
+title: DidYouKnow
+---
+<<if $Didyouknow == 0>>
+    <<lEnemyName Keine>>
+    (no English text) #line:020eade
+<<elseif $Didyouknow == 1>>
+    <<lEnemyName Keine>>
+    (no English text) #line:07c2a4e
+<<else>>
+    <<lEnemyName Keine>>
+    (no English text) #line:0c96111
+<<endif>>
+===

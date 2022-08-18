@@ -1,0 +1,1300 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using DG.Tweening;
+using LBoL.Base.Extensions;
+using LBoL.Core;
+using LBoL.Core.Battle;
+using LBoL.Core.Battle.BattleActions;
+using LBoL.Core.Cards;
+using LBoL.Presentation.UI.ExtraWidgets;
+using LBoL.Presentation.UI.Widgets;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.UI.Extensions;
+
+namespace LBoL.Presentation.UI.Panels;
+
+public class CardUi : MonoBehaviour
+{
+	private readonly WeakReference<BattleController> _battle = new WeakReference<BattleController>(null);
+
+	private readonly List<HandCard> _handWidgets = new List<HandCard>();
+
+	private readonly List<HandCard> _pendingUseWidgets = new List<HandCard>();
+
+	private readonly List<HandCard> _specialReactingWidgets = new List<HandCard>();
+
+	private RectTransform _rectTransform;
+
+	private PlayBoard _playBoard;
+
+	private float? _nextAdjustCardTime;
+
+	private const float ReshuffleTime = 0.5f;
+
+	private const int AddCardXDistance = 600;
+
+	private const float AddCardInTime = 0.3f;
+
+	private const float AddCardInterval = 0.05f;
+
+	private const float AddCardStopTime = 0.3f;
+
+	private const float AddCardOutTime = 0.4f;
+
+	private const float PendingUseInterval = 50f;
+
+	private const float PendingUseIntervalFlatMax = 200f;
+
+	private static readonly Vector2 HalfScreenV2 = new Vector2(1920f, 1080f);
+
+	private int _drawCount;
+
+	private int _discardCount;
+
+	private int _exileCount;
+
+	[SerializeField]
+	private Button drawZoneButton;
+
+	[SerializeField]
+	private TextMeshProUGUI drawZoneText;
+
+	[SerializeField]
+	private Button discardZoneButton;
+
+	[SerializeField]
+	private TextMeshProUGUI discardZoneText;
+
+	[SerializeField]
+	private Button exileZoneButton;
+
+	[SerializeField]
+	private TextMeshProUGUI exileZoneText;
+
+	[SerializeField]
+	private RectTransform cardHandParent;
+
+	[SerializeField]
+	private RectTransform cardHoveredParent;
+
+	[SerializeField]
+	private RectTransform cardDrawPoint;
+
+	[SerializeField]
+	private RectTransform cardPendingUsePoint;
+
+	[SerializeField]
+	private RectTransform cardPendingUseCache;
+
+	[SerializeField]
+	private Transform cardEffectLayer;
+
+	[SerializeField]
+	private CardWidget cardPrefab;
+
+	[SerializeField]
+	private HandCard handCardPrefab;
+
+	[SerializeField]
+	private Transform cardFlyHelperPrefab;
+
+	[SerializeField]
+	private CardFlyBrief cardFlyBrief;
+
+	[SerializeField]
+	private GameObject cardFlyTrail;
+
+	[SerializeField]
+	private GameObject cardUpgrade;
+
+	[SerializeField]
+	[Range(0f, 1f)]
+	private float curvatureRatio = 0.8f;
+
+	[SerializeField]
+	[Range(0f, 45f)]
+	private float deltaRotate = 4f;
+
+	[SerializeField]
+	private int deltaX = 250;
+
+	[SerializeField]
+	private int hoveredY = 280;
+
+	[SerializeField]
+	private Vector2 handOffset = new Vector2(0f, -900f);
+
+	private BattleController Battle
+	{
+		get
+		{
+			if (!_battle.TryGetTarget(out var target))
+			{
+				return null;
+			}
+			return target;
+		}
+		set
+		{
+			_battle.SetTarget(value);
+		}
+	}
+
+	public int UnpendingHandCount => _handWidgets.Count((HandCard hand) => !hand.PendingUse);
+
+	public List<Vector2> CardBaseV2List { get; } = new List<Vector2>();
+
+	public List<float> CardBaseRotateList { get; } = new List<float>();
+
+	public int DrawCount
+	{
+		get
+		{
+			return _drawCount;
+		}
+		set
+		{
+			_drawCount = value;
+			drawZoneText.text = value.ToString();
+		}
+	}
+
+	public int DiscardCount
+	{
+		get
+		{
+			return _discardCount;
+		}
+		set
+		{
+			_discardCount = value;
+			discardZoneText.text = value.ToString();
+		}
+	}
+
+	public int ExileCount
+	{
+		get
+		{
+			return _exileCount;
+		}
+		set
+		{
+			_exileCount = value;
+			exileZoneText.text = value.ToString();
+			if (value > 0)
+			{
+				exileZoneButton.gameObject.SetActive(value: true);
+				exileZoneText.gameObject.SetActive(value: true);
+			}
+			else
+			{
+				exileZoneButton.gameObject.SetActive(value: false);
+				exileZoneText.gameObject.SetActive(value: false);
+			}
+		}
+	}
+
+	public Vector3 DrawZonePos => drawZoneButton.transform.position;
+
+	public Vector3 DiscardZonePos => discardZoneButton.transform.position;
+
+	public IEnumerable<HandCard> GetUnpendingHands()
+	{
+		return _handWidgets.Where((HandCard hand) => !hand.PendingUse);
+	}
+
+	private CardWidget CreateCardWidget(Card card, Transform parent)
+	{
+		CardWidget cardWidget = UnityEngine.Object.Instantiate(cardPrefab, parent);
+		cardWidget.gameObject.name = "Card: " + card.Id;
+		cardWidget.Card = card;
+		return cardWidget;
+	}
+
+	private CardWidget CreateCardWidget(Card card)
+	{
+		return CreateCardWidget(card, cardHandParent);
+	}
+
+	private HandCard CreateHandWidget(Card card)
+	{
+		return ConvertToHand(CreateCardWidget(card));
+	}
+
+	private HandCard ConvertToHand(CardWidget cardWidget)
+	{
+		HandCard handCard = UnityEngine.Object.Instantiate(handCardPrefab, cardWidget.transform.parent);
+		handCard.gameObject.name = "Hand:" + cardWidget.Card.Id;
+		Transform transform = handCard.transform;
+		Transform transform2 = cardWidget.transform;
+		transform.localPosition = transform2.localPosition;
+		transform.localScale = transform2.localScale;
+		transform.localRotation = transform2.localRotation;
+		handCard.CardWidget = cardWidget;
+		transform2.SetParent(handCard.cardRoot);
+		transform2.localPosition = Vector3.zero;
+		transform2.localScale = Vector3.one;
+		cardWidget.ShowManaHand = true;
+		handCard.NormalParent = cardHandParent;
+		handCard.HoveredParent = cardHoveredParent;
+		handCard.ActiveHandParent = _playBoard.ActiveHandParent;
+		handCard.SpecialReactingPosition = Vector3.zero;
+		handCard.SpecialReactingRotation = Quaternion.identity;
+		if (handCard.transform.parent != cardHandParent)
+		{
+			handCard.transform.SetParent(cardHandParent);
+		}
+		return handCard;
+	}
+
+	public HandCard FindHandWidget(Card card)
+	{
+		return _handWidgets.FirstOrDefault((HandCard hand) => hand.Card == card);
+	}
+
+	private HandCard ExtractHandWidget(Card card)
+	{
+		HandCard handCard = FindHandWidget(card);
+		if (handCard != null)
+		{
+			if (handCard.PendingUse && !_pendingUseWidgets.Remove(handCard))
+			{
+				Debug.LogWarning("[CardUi] Removing pending use " + card.DebugName + " from pendingWidgets failed");
+			}
+			if (!_handWidgets.Remove(handCard))
+			{
+				Debug.LogWarning("[CardUi] Removing " + card.DebugName + " from handWidgets failed");
+			}
+		}
+		return handCard;
+	}
+
+	private static void FastRemoveHand(HandCard hand)
+	{
+		hand.transform.DOLocalMoveY(-100f, 0.2f).SetRelative().SetLink(hand.gameObject)
+			.OnComplete(() =>
+			{
+				UnityEngine.Object.Destroy(hand.gameObject);
+			});
+	}
+
+	public void CancelUse(Card card)
+	{
+		HandCard handCard = FindHandWidget(card);
+		if (handCard != null)
+		{
+			handCard.IsActiveHand = false;
+			handCard.PendingUse = false;
+			if (!_pendingUseWidgets.Remove(handCard))
+			{
+				Debug.LogError("[CardUi] Remove hand " + card.DebugName + " from pendingUseWidgets failed.");
+			}
+			AdjustPendingCardsLocation();
+			AdjustCardsPosition();
+			handCard.CancelUse();
+		}
+	}
+
+	private IEnumerator InternalViewDrawCard(Card card, CardTransitionType transitionType)
+	{
+		switch (transitionType)
+		{
+		case CardTransitionType.SpecialEnd:
+		{
+			HandCard endingHand = FindHandWidget(card);
+			if ((bool)endingHand)
+			{
+				yield return new WaitForSeconds(0.3f);
+				endingHand.SpecialReacting = false;
+				AdjustCardsPosition();
+				RefreshAllCardsEdge();
+			}
+			yield break;
+		}
+		default:
+			Debug.LogError(string.Format("[{0}] Cannot recognize transition type of {1}: {2}", "CardUi", "DrawCardAction", transitionType));
+			break;
+		case CardTransitionType.Normal:
+		case CardTransitionType.SpecialBegin:
+			break;
+		}
+		DrawCount = Battle.DrawZone.Count;
+		AudioManager.PlayUi("CardDraw");
+		HandCard handCard = CreateHandWidget(card);
+		Transform transform = handCard.transform;
+		transform.localPosition = cardDrawPoint.localPosition;
+		transform.localScale = cardDrawPoint.localScale;
+		_handWidgets.Add(handCard);
+		if (transitionType == CardTransitionType.Normal)
+		{
+			AdjustCardsPosition();
+			RefreshAllCardsEdge();
+		}
+		else
+		{
+			handCard.SpecialReacting = true;
+		}
+		RefreshAll();
+	}
+
+	private IEnumerator SimpleCardFlyEffect(CardZone from, CardZone to, float time = 0.2f)
+	{
+		Button button = from switch
+		{
+			CardZone.Draw => drawZoneButton, 
+			CardZone.Discard => discardZoneButton, 
+			CardZone.Exile => exileZoneButton, 
+			_ => throw new ArgumentOutOfRangeException("from", from, null), 
+		};
+		Button button2 = to switch
+		{
+			CardZone.Draw => drawZoneButton, 
+			CardZone.Discard => discardZoneButton, 
+			CardZone.Exile => exileZoneButton, 
+			_ => throw new ArgumentOutOfRangeException("from", from, null), 
+		};
+		Transform parent = UnityEngine.Object.Instantiate(cardFlyHelperPrefab, cardEffectLayer);
+		parent.localPosition = button.transform.localPosition;
+		CardFlyBrief clone = UnityEngine.Object.Instantiate(cardFlyBrief, parent);
+		parent.DOLocalMove(button2.transform.localPosition, time).SetEase(Ease.InSine).SetLink(parent.gameObject)
+			.OnComplete(() =>
+			{
+				clone.CloseCard();
+				UnityEngine.Object.Destroy(parent.gameObject, 0.5f);
+			});
+		yield return new WaitForSeconds(0.05f);
+	}
+
+	private IEnumerator ViewDrawCard(DrawCardAction action)
+	{
+		return InternalViewDrawCard(action.Args.Card, action.TransitionType);
+	}
+
+	private IEnumerator ViewDrawSelectedCard(DrawSelectedCardAction action)
+	{
+		return InternalViewDrawCard(action.Args.Card, action.TransitionType);
+	}
+
+	private IEnumerator ViewDiscard(DiscardAction action)
+	{
+		Card card = action.Args.Card;
+		CardZone sourceZone = action.SourceZone;
+		if (action.TransitionType == CardTransitionType.Normal)
+		{
+			if (sourceZone == CardZone.Hand || sourceZone == CardZone.PlayArea)
+			{
+				HandCard handCard = ExtractHandWidget(card);
+				if (handCard != null)
+				{
+					yield return MoveCardToDiscard(handCard, action.Cause != ActionCause.TurnEnd);
+				}
+				else
+				{
+					Debug.LogError("[CardUi] Discarding hand card " + card.DebugName + ": widget not found.");
+				}
+			}
+			else
+			{
+				yield return SimpleCardFlyEffect(action.SourceZone, CardZone.Discard);
+			}
+		}
+		else if (action.TransitionType == CardTransitionType.SpecialBegin)
+		{
+			if (sourceZone == CardZone.Hand || sourceZone == CardZone.PlayArea)
+			{
+				HandCard handCard2 = ExtractHandWidget(card);
+				if (handCard2 != null)
+				{
+					_specialReactingWidgets.Add(handCard2);
+					handCard2.SpecialReacting = true;
+					yield return new WaitForSeconds(0.3f);
+				}
+				else
+				{
+					Debug.LogError("[CardUi] Discarding hand card " + card.DebugName + ": widget not found.");
+				}
+			}
+			else
+			{
+				Debug.Log("[CardUi] Discarding '" + card.DebugName + "' special reacting, visual not implemented");
+			}
+		}
+		else if (action.TransitionType == CardTransitionType.SpecialEnd)
+		{
+			HandCard handCard3 = _specialReactingWidgets.FirstOrDefault((HandCard w) => w.Card == card);
+			if (handCard3 != null)
+			{
+				_specialReactingWidgets.Remove(handCard3);
+				yield return MoveCardToDiscard(handCard3, action.Cause != ActionCause.TurnEnd);
+			}
+			else
+			{
+				Debug.Log("[CardUi] Discarding '" + card.DebugName + "' special reacted: widget not found.");
+			}
+		}
+		RefreshAll();
+	}
+
+	private IEnumerator MoveCardToDrawZone(HandCard hand)
+	{
+		if (hand != null)
+		{
+			_playBoard.CancelTargetSelectingIfCardIs(hand);
+			StartCoroutine(PlayDiscardEffect());
+			AdjustCardsPosition();
+			RefreshAllCardsEdge();
+			yield return new WaitForSeconds(0.05f);
+		}
+		RefreshAll();
+		DrawCount = Battle.DrawZone.Count;
+		IEnumerator PlayDiscardEffect()
+		{
+			hand.IsDisappearing = true;
+			Transform transform = hand.transform;
+			Transform parent = UnityEngine.Object.Instantiate(cardFlyHelperPrefab, cardEffectLayer);
+			parent.localPosition = transform.localPosition;
+			transform.SetParent(parent);
+			GameObject gameObject = UnityEngine.Object.Instantiate(cardFlyTrail, parent);
+			Sequence sequence = DOTween.Sequence();
+			sequence.Join(parent.DOLocalMove(drawZoneButton.transform.localPosition, 0.4f).SetEase(Ease.InSine));
+			sequence.Join(transform.DOLocalRotate(new Vector3(0f, 0f, 460f), 0.2f, RotateMode.FastBeyond360));
+			sequence.Join(transform.DOScale(new Vector3(0.2f, 0.2f, 0f), 0.2f));
+			int num = UnityEngine.Random.Range(100, 300);
+			sequence.Join(transform.DOLocalMoveY(num, 0.2f).SetEase(Ease.OutSine).SetRelative(isRelative: true)
+				.SetLoops(2, LoopType.Yoyo));
+			sequence.Join(gameObject.transform.DOLocalMoveY(num, 0.2f).SetEase(Ease.OutSine).SetRelative(isRelative: true)
+				.SetLoops(2, LoopType.Yoyo));
+			yield return sequence.SetUpdate(isIndependentUpdate: true).WaitForCompletion();
+			ImageBlink(drawZoneButton.image);
+			UnityEngine.Object.Destroy(hand.gameObject);
+			UnityEngine.Object.Destroy(parent.gameObject, 0.2f);
+		}
+	}
+
+	private IEnumerator MoveCardToDiscard(HandCard hand, bool adjustCardsPosition)
+	{
+		if (hand != null)
+		{
+			_playBoard.CancelTargetSelectingIfCardIs(hand);
+			StartCoroutine(PlayDiscardEffect());
+			AdjustPendingCardsLocation();
+			if (adjustCardsPosition)
+			{
+				AdjustCardsPosition();
+			}
+			else
+			{
+				DelayedAdjustCardsPosition();
+			}
+			RefreshAllCardsEdge();
+		}
+		yield return new WaitForSeconds(0.05f);
+		RefreshAll();
+		DiscardCount = Battle.DiscardZone.Count;
+		IEnumerator PlayDiscardEffect()
+		{
+			hand.IsDisappearing = true;
+			Transform transform = hand.transform;
+			Transform parent = UnityEngine.Object.Instantiate(cardFlyHelperPrefab, cardEffectLayer);
+			parent.localPosition = transform.localPosition;
+			transform.SetParent(parent);
+			GameObject gameObject = UnityEngine.Object.Instantiate(cardFlyTrail, parent);
+			AudioManager.PlayUi("CardFly");
+			Sequence sequence = DOTween.Sequence();
+			sequence.Join(parent.DOLocalMove(discardZoneButton.transform.localPosition, 0.4f).SetEase(Ease.InSine));
+			sequence.Join(transform.DOLocalRotate(new Vector3(0f, 0f, hand.PendingUse ? (-500) : (-460)), 0.2f, RotateMode.FastBeyond360));
+			sequence.Join(transform.DOScale(new Vector3(0.2f, 0.2f, 0f), 0.2f));
+			int num = (hand.PendingUse ? UnityEngine.Random.Range(100, 200) : UnityEngine.Random.Range(100, 300));
+			sequence.Join(transform.DOLocalMoveY(num, 0.2f).SetEase(Ease.OutSine).SetRelative(isRelative: true)
+				.SetLoops(2, LoopType.Yoyo));
+			sequence.Join(gameObject.transform.DOLocalMoveY(num, 0.2f).SetEase(Ease.OutSine).SetRelative(isRelative: true)
+				.SetLoops(2, LoopType.Yoyo));
+			yield return sequence.SetUpdate(isIndependentUpdate: true).SetAutoKill(autoKillOnCompletion: true).SetTarget(this)
+				.WaitForCompletion();
+			ImageBlink(discardZoneButton.image);
+			UnityEngine.Object.Destroy(hand.gameObject);
+			UnityEngine.Object.Destroy(parent.gameObject, 0.5f);
+		}
+	}
+
+	private IEnumerator ViewExileCard(ExileCardAction action)
+	{
+		Card card = action.Args.Card;
+		CardZone sourceZone = action.SourceZone;
+		if (action.TransitionType == CardTransitionType.Normal)
+		{
+			if (sourceZone == CardZone.Hand || sourceZone == CardZone.PlayArea)
+			{
+				HandCard handCard = ExtractHandWidget(action.Args.Card);
+				if (handCard != null)
+				{
+					_playBoard.CancelTargetSelectingIfCardIs(handCard);
+					handCard.IsDisappearing = true;
+					AudioManager.PlayUi("CardExile");
+					handCard.Exile();
+					AdjustPendingCardsLocation();
+					DelayedAdjustCardsPosition();
+					RefreshAllCardsEdge();
+					yield return new WaitForSeconds(0.05f);
+				}
+				else
+				{
+					Debug.LogError($"[CardUi] Exiling '{card.DebugName}' from {sourceZone}: widget not found.");
+				}
+			}
+			else
+			{
+				Debug.Log($"[CardUi] Exiling '{card.DebugName}' from {sourceZone}, visual not implemented");
+				yield return SimpleCardFlyEffect(action.SourceZone, CardZone.Exile);
+			}
+			RefreshAll();
+			UpdateAllZoneCount();
+		}
+		else if (action.TransitionType == CardTransitionType.SpecialBegin)
+		{
+			if (sourceZone == CardZone.Hand || sourceZone == CardZone.PlayArea)
+			{
+				HandCard handCard2 = ExtractHandWidget(action.Args.Card);
+				if (handCard2 != null)
+				{
+					_playBoard.CancelTargetSelectingIfCardIs(handCard2);
+					handCard2.SpecialReacting = true;
+					_specialReactingWidgets.Add(handCard2);
+					yield return new WaitForSeconds(0.3f);
+				}
+			}
+			else
+			{
+				Debug.Log($"[CardUi] Exiling '{card.DebugName}' from {sourceZone} special reacting, visual not implemented");
+			}
+			RefreshAll();
+			UpdateAllZoneCount();
+		}
+		else
+		{
+			if (action.TransitionType != CardTransitionType.SpecialEnd)
+			{
+				yield break;
+			}
+			if (sourceZone == CardZone.Hand || sourceZone == CardZone.PlayArea)
+			{
+				HandCard widget = _specialReactingWidgets.FirstOrDefault((HandCard w) => w.Card == action.Args.Card);
+				if (widget != null)
+				{
+					widget.IsDisappearing = true;
+					widget.SpecialReacting = false;
+					AudioManager.PlayUi("CardExile");
+					widget.Exile();
+					AdjustPendingCardsLocation();
+					AdjustCardsPosition();
+					RefreshAllCardsEdge();
+					yield return new WaitForSeconds(0.05f);
+					_specialReactingWidgets.Remove(widget);
+				}
+				else
+				{
+					Debug.LogError($"[CardUi] Exiling '{card.DebugName}' from {sourceZone}: widget not found.");
+				}
+			}
+			else
+			{
+				Debug.Log($"[CardUi] Exiling '{action.Args.Card.DebugName}' from {sourceZone} special reacted, visual not implemented");
+			}
+			RefreshAll();
+		}
+	}
+
+	private IEnumerator ViewRemoveCard(RemoveCardAction action)
+	{
+		HandCard hand = ExtractHandWidget(action.Args.Card);
+		if (hand != null)
+		{
+			_playBoard.CancelTargetSelectingIfCardIs(hand);
+			hand.transform.DOScale(new Vector3(3f, 3f), 0.2f).SetLink(hand.gameObject);
+			hand.gameObject.GetOrAddComponent<CanvasGroup>().DOFade(0f, 0.2f).SetLink(hand.gameObject)
+				.OnComplete(() =>
+				{
+					UnityEngine.Object.Destroy(hand.gameObject);
+				});
+			AdjustPendingCardsLocation();
+			AdjustCardsPosition();
+			RefreshAllCardsEdge();
+			yield return new WaitForSeconds(0.1f);
+		}
+		RefreshAll();
+		UpdateAllZoneCount();
+	}
+
+	private IEnumerator ViewRetain(RetainAction action)
+	{
+		Card card = action.Args.Card;
+		if (action.TransitionType == CardTransitionType.Normal)
+		{
+			yield break;
+		}
+		if (action.TransitionType == CardTransitionType.SpecialBegin)
+		{
+			HandCard handCard = FindHandWidget(card);
+			if (handCard == null)
+			{
+				Debug.LogError("[CardUi] Cannot get retaining card " + card.DebugName + " from hand");
+			}
+			handCard.SpecialReacting = true;
+			_specialReactingWidgets.Add(handCard);
+			yield return new WaitForSeconds(0.3f);
+		}
+		else if (action.TransitionType == CardTransitionType.SpecialEnd)
+		{
+			HandCard widget = _specialReactingWidgets.FirstOrDefault((HandCard w) => w.Card == action.Args.Card);
+			if (widget != null)
+			{
+				yield return new WaitForSeconds(0.3f);
+				widget.SpecialReacting = false;
+				_specialReactingWidgets.Remove(widget);
+			}
+		}
+	}
+
+	private IEnumerator ViewReshuffle(ReshuffleAction action)
+	{
+		if (GameMaster.ShouldShowHint("EmptyDrawZone"))
+		{
+			yield return UiManager.GetPanel<HintPanel>().ShowAsync(new HintPayload
+			{
+				HintKey = "EmptyDrawZone"
+			});
+		}
+		if (DiscardCount > 0)
+		{
+			AudioManager.PlayUi("CardReshuffle");
+			int count = Math.Min(DiscardCount, 10);
+			for (int i = 0; i < count; i++)
+			{
+				AudioManager.PlayUi("CardFly");
+				Transform parent = UnityEngine.Object.Instantiate(cardFlyHelperPrefab, cardEffectLayer);
+				parent.localPosition = discardZoneButton.transform.localPosition;
+				CardFlyBrief clone = UnityEngine.Object.Instantiate(cardFlyBrief, parent);
+				Transform target = clone.transform;
+				parent.DOLocalMove(drawZoneButton.transform.localPosition, 0.5f).SetEase(Ease.InSine).OnComplete(() =>
+				{
+					clone.CloseCard();
+					UnityEngine.Object.Destroy(parent.gameObject, 0.5f);
+				});
+				int num = UnityEngine.Random.Range(100, 300);
+				target.DOLocalMoveY(num, 0.25f).SetEase(Ease.OutSine).SetRelative(isRelative: true)
+					.SetLoops(2, LoopType.Yoyo);
+				yield return new WaitForSeconds(0.05f);
+			}
+			yield return new WaitForSeconds(0.3f);
+			DrawCount = Battle.DrawZone.Count;
+			DiscardCount = Battle.DiscardZone.Count;
+			ExileCount = Battle.ExileZone.Count;
+		}
+		RefreshAll();
+	}
+
+	private IEnumerator ViewAddCardsToHand(AddCardsToHandAction action)
+	{
+		Vector3? vector = _playBoard.FindActionSourceWorldPosition(action.Source);
+		List<CardWidget> cardWidgetList = action.Args.Cards.Select((Card card) =>
+		{
+			CardWidget cardWidget = CreateCardWidget(card, _rectTransform);
+			cardWidget.Card = card;
+			return cardWidget;
+		}).ToList();
+		Rect rect = _rectTransform.rect;
+		float x = Mathf.Lerp(rect.xMin, rect.xMax, 0.8f);
+		float y = Mathf.Lerp(rect.yMin, rect.yMax, 0.3f);
+		float num = Mathf.Lerp(rect.xMin, rect.xMax, 0.8f);
+		float num2 = rect.width / 10f;
+		float y2 = Mathf.Lerp(rect.yMin, rect.yMax, 0.2f);
+		Vector3 endPosition = new Vector3(rect.xMax, Mathf.Lerp(rect.yMin, rect.yMax, 0.5f));
+		Sequence s = DOTween.Sequence();
+		foreach (CardWidget item in Enumerable.Reverse(cardWidgetList))
+		{
+			Transform transform = item.transform;
+			if (vector.HasValue)
+			{
+				Vector3 valueOrDefault = vector.GetValueOrDefault();
+				transform.position = valueOrDefault;
+			}
+			else
+			{
+				transform.localPosition = new Vector3(x, y, 0f);
+			}
+			transform.localScale = Vector3.zero;
+			s.Join(transform.DOLocalMove(new Vector3(num, y2, 0f), 0.1f));
+			s.Join(transform.DOScale(Vector3.one * 1.5f, 0.1f));
+			num -= num2;
+		}
+		AudioManager.PlayUi("CardAppear");
+		yield return s.AppendInterval(0.3f).SetUpdate(isIndependentUpdate: true).WaitForCompletion();
+		List<CardWidget> list = new List<CardWidget>();
+		foreach (CardWidget item2 in cardWidgetList)
+		{
+			if (item2.Card.Zone == CardZone.Hand)
+			{
+				_handWidgets.Add(ConvertToHand(item2));
+			}
+			else
+			{
+				list.Add(item2);
+			}
+		}
+		AdjustCardsPosition();
+		RefreshAll();
+		RefreshAllCardsEdge();
+		if (list.Count > 0)
+		{
+			StartCoroutine(AfterViewAddCardToDiscard());
+		}
+		IEnumerator AfterViewAddCardToDiscard()
+		{
+			Sequence sequence = DOTween.Sequence();
+			foreach (CardWidget item3 in cardWidgetList)
+			{
+				Transform target = item3.transform;
+				sequence.Join(target.DOLocalMove(endPosition, 0.1f));
+				sequence.Join(target.DOScale(Vector3.zero, 0.1f));
+			}
+			yield return sequence.SetUpdate(isIndependentUpdate: true).WaitForCompletion();
+			DiscardCount = Battle.DiscardZone.Count;
+		}
+	}
+
+	private IEnumerator ViewAddCardsToDrawZone(AddCardsToDrawZoneAction action)
+	{
+		Vector3? vector = _playBoard.FindActionSourceWorldPosition(action.Source);
+		List<Card> list = Enumerable.Reverse(action.Args.Cards).ToList();
+		List<CardWidget> list2 = new List<CardWidget>();
+		Vector3 endPosition;
+		Vector3 localPosition = (endPosition = drawZoneButton.transform.localPosition);
+		Sequence s = DOTween.Sequence();
+		AudioManager.PlayUi("CardAppear");
+		int num = list.Count();
+		if (num > 3)
+		{
+			Debug.LogWarning("Adding 3+ cards in one time, which may cause presentation weired.");
+		}
+		for (int i = 0; i < num; i++)
+		{
+			Card card = list[i];
+			CardWidget cardWidget = CreateCardWidget(card, _rectTransform);
+			list2.Add(cardWidget);
+			Transform transform = cardWidget.transform;
+			if (vector.HasValue)
+			{
+				Vector3 valueOrDefault = vector.GetValueOrDefault();
+				transform.position = valueOrDefault;
+			}
+			else
+			{
+				transform.localPosition = localPosition;
+			}
+			transform.localScale = new Vector3(0.2f, 0.2f);
+			s.Join(transform.DOLocalMove(new Vector3(600f * ((float)i - (float)(num - 1) / 2f), 0f), 0.3f)).SetEase(Ease.OutSine);
+			s.Join(transform.DOScale(Vector3.one, 0.3f));
+		}
+		yield return s.AppendInterval(0.3f).SetUpdate(isIndependentUpdate: true).WaitForCompletion();
+		RefreshAll();
+		StartCoroutine(EndRunner());
+		IEnumerator EndRunner()
+		{
+			AudioManager.PlayUi("CardFly");
+			Sequence sequence = DOTween.Sequence();
+			List<Transform> parents = new List<Transform>();
+			foreach (CardWidget item in list2)
+			{
+				Transform transform2 = item.transform;
+				Transform transform3 = UnityEngine.Object.Instantiate(cardFlyHelperPrefab, cardEffectLayer);
+				parents.Add(transform3);
+				transform3.localPosition = transform2.localPosition;
+				transform2.SetParent(transform3);
+				GameObject gameObject = UnityEngine.Object.Instantiate(cardFlyTrail, transform3);
+				sequence.Join(transform3.DOLocalMove(endPosition, 0.4f).SetEase(Ease.InSine));
+				sequence.Join(transform2.DOLocalRotate(new Vector3(0f, 0f, 500f), 0.2f, RotateMode.FastBeyond360));
+				sequence.Join(transform2.DOScale(new Vector3(0.2f, 0.2f, 0f), 0.2f));
+				int num2 = UnityEngine.Random.Range(200, 400);
+				sequence.Join(transform2.DOLocalMoveY(num2, 0.2f).SetEase(Ease.OutSine).SetRelative(isRelative: true)
+					.SetLoops(2, LoopType.Yoyo));
+				sequence.Join(gameObject.transform.DOLocalMoveY(num2, 0.2f).SetEase(Ease.OutSine).SetRelative(isRelative: true)
+					.SetLoops(2, LoopType.Yoyo));
+			}
+			yield return sequence.SetUpdate(isIndependentUpdate: true).WaitForCompletion();
+			foreach (CardWidget item2 in list2)
+			{
+				UnityEngine.Object.Destroy(item2.gameObject);
+			}
+			ImageBlink(drawZoneButton.image);
+			DrawCount = Battle.DrawZone.Count;
+			foreach (Transform item3 in parents)
+			{
+				UnityEngine.Object.Destroy(item3.gameObject, 0.2f);
+			}
+		}
+	}
+
+	private IEnumerator ViewAddCardsToDiscard(AddCardsToDiscardAction action)
+	{
+		Vector3? vector = _playBoard.FindActionSourceWorldPosition(action.Source);
+		List<Card> list = Enumerable.Reverse(action.Args.Cards).ToList();
+		List<CardWidget> list2 = new List<CardWidget>();
+		Vector3 localPosition = drawZoneButton.transform.localPosition;
+		Vector3 endPosition = discardZoneButton.transform.localPosition;
+		Sequence s = DOTween.Sequence();
+		int count = list.Count;
+		if (count > 5)
+		{
+			Debug.LogWarning("Adding 5+ cards in one time, which may cause presentation weired.");
+		}
+		AudioManager.PlayUi("CardAppear");
+		for (int i = 0; i < count; i++)
+		{
+			Card card = list[i];
+			CardWidget cardWidget = CreateCardWidget(card, _rectTransform);
+			list2.Add(cardWidget);
+			Transform transform = cardWidget.transform;
+			if (vector.HasValue)
+			{
+				Vector3 valueOrDefault = vector.GetValueOrDefault();
+				transform.position = valueOrDefault;
+			}
+			else
+			{
+				transform.localPosition = localPosition;
+			}
+			transform.localScale = new Vector3(0.2f, 0.2f);
+			s.Join(transform.DOLocalMove(new Vector3(600f * ((float)i - (float)(count - 1) / 2f), 0f), 0.3f)).SetEase(Ease.OutSine);
+			s.Join(transform.DOScale(Vector3.one, 0.3f));
+		}
+		yield return s.AppendInterval(0.3f).SetUpdate(isIndependentUpdate: true).WaitForCompletion();
+		RefreshAll();
+		StartCoroutine(EndRunner());
+		IEnumerator EndRunner()
+		{
+			AudioManager.PlayUi("CardFly");
+			Sequence sequence = DOTween.Sequence();
+			List<Transform> parents = new List<Transform>();
+			foreach (CardWidget item in list2)
+			{
+				Transform transform2 = item.transform;
+				Transform transform3 = UnityEngine.Object.Instantiate(cardFlyHelperPrefab, cardEffectLayer);
+				parents.Add(transform3);
+				transform3.localPosition = transform2.localPosition;
+				transform2.SetParent(transform3);
+				GameObject gameObject = UnityEngine.Object.Instantiate(cardFlyTrail, transform3);
+				sequence.Join(transform3.DOLocalMove(endPosition, 0.4f).SetEase(Ease.InSine));
+				sequence.Join(transform2.DOLocalRotate(new Vector3(0f, 0f, -500f), 0.2f, RotateMode.FastBeyond360));
+				sequence.Join(transform2.DOScale(new Vector3(0.2f, 0.2f, 0f), 0.2f));
+				int num = UnityEngine.Random.Range(200, 400);
+				sequence.Join(transform2.DOLocalMoveY(num, 0.2f).SetEase(Ease.OutSine).SetRelative(isRelative: true)
+					.SetLoops(2, LoopType.Yoyo));
+				sequence.Join(gameObject.transform.DOLocalMoveY(num, 0.2f).SetEase(Ease.OutSine).SetRelative(isRelative: true)
+					.SetLoops(2, LoopType.Yoyo));
+			}
+			yield return sequence.SetUpdate(isIndependentUpdate: true).WaitForCompletion();
+			foreach (CardWidget item2 in list2)
+			{
+				UnityEngine.Object.Destroy(item2.gameObject);
+			}
+			ImageBlink(discardZoneButton.image);
+			DiscardCount = Battle.DiscardZone.Count;
+			foreach (Transform item3 in parents)
+			{
+				UnityEngine.Object.Destroy(item3.gameObject, 0.2f);
+			}
+		}
+	}
+
+	private IEnumerator ViewMoveCardToDrawZone(MoveCardToDrawZoneAction action)
+	{
+		CardTransitionType transitionType = action.TransitionType;
+		if (transitionType == CardTransitionType.Normal || transitionType == CardTransitionType.SpecialBegin)
+		{
+			switch (action.Args.SourceZone)
+			{
+			case CardZone.None:
+				throw new InvalidOperationException($"Trying to move card from invalid source zone {action.Args.SourceZone}.");
+			case CardZone.Hand:
+			case CardZone.PlayArea:
+				yield return MoveCardToDrawZone(ExtractHandWidget(action.Args.Card));
+				break;
+			case CardZone.Discard:
+				DiscardCount = Battle.DiscardZone.Count;
+				yield return SimpleCardFlyEffect(CardZone.Discard, CardZone.Draw);
+				DrawCount = Battle.DrawZone.Count;
+				break;
+			case CardZone.Exile:
+				ExileCount = Battle.ExileZone.Count;
+				yield return SimpleCardFlyEffect(CardZone.Exile, CardZone.Draw);
+				DrawCount = Battle.DrawZone.Count;
+				break;
+			default:
+				throw new InvalidOperationException("Trying to move card from invalid source zone.");
+			case CardZone.Draw:
+				break;
+			}
+			RefreshAll();
+		}
+	}
+
+	private IEnumerator ViewMoveCard(MoveCardAction action)
+	{
+		CardMovingEventArgs args = action.Args;
+		CardZone sourceZone = args.SourceZone;
+		if (sourceZone == CardZone.Hand || sourceZone == CardZone.PlayArea)
+		{
+			CardTransitionType transitionType = action.TransitionType;
+			switch (transitionType)
+			{
+			case CardTransitionType.Normal:
+			{
+				HandCard handCard = ExtractHandWidget(args.Card);
+				if (handCard == null)
+				{
+					Debug.LogError("[CardUi] Cannot find hand widget for " + args.Card.DebugName);
+					yield break;
+				}
+				_playBoard.CancelTargetSelectingIfCardIs(handCard);
+				if (args.DestinationZone == CardZone.Discard)
+				{
+					yield return MoveCardToDiscard(handCard, args.Cause != ActionCause.TurnEnd);
+				}
+				else
+				{
+					FastRemoveHand(handCard);
+				}
+				break;
+			}
+			case CardTransitionType.SpecialBegin:
+			{
+				HandCard handCard2 = ExtractHandWidget(args.Card);
+				if (handCard2 == null)
+				{
+					Debug.LogError("[CardUi] Cannot find hand widget for " + args.Card.DebugName);
+					yield break;
+				}
+				_specialReactingWidgets.Add(handCard2);
+				handCard2.SpecialReacting = true;
+				break;
+			}
+			case CardTransitionType.SpecialEnd:
+			{
+				HandCard hand = _specialReactingWidgets.FirstOrDefault((HandCard w) => w.Card == args.Card);
+				if (hand == null)
+				{
+					Debug.LogError("[CardUi] Cannot find moving widget for " + args.Card.DebugName);
+					yield break;
+				}
+				yield return new WaitForSeconds(0.3f);
+				_specialReactingWidgets.Remove(hand);
+				hand.SpecialReacting = false;
+				if (args.DestinationZone == CardZone.Discard)
+				{
+					yield return MoveCardToDiscard(hand, args.Cause != ActionCause.TurnEnd);
+				}
+				else
+				{
+					FastRemoveHand(hand);
+				}
+				break;
+			}
+			default:
+				Debug.LogError(string.Format("[{0}] Cannot recognize transition type of {1}: {2}", "CardUi", "DrawCardAction", transitionType));
+				break;
+			}
+		}
+		else if (args.DestinationZone == CardZone.Hand)
+		{
+			CardTransitionType transitionType2 = action.TransitionType;
+			if (transitionType2 == CardTransitionType.Normal || transitionType2 == CardTransitionType.SpecialBegin)
+			{
+				HandCard handCard3 = CreateHandWidget(args.Card);
+				Vector3 position = args.SourceZone switch
+				{
+					CardZone.Discard => discardZoneButton.transform.position, 
+					CardZone.Draw => drawZoneButton.transform.position, 
+					CardZone.Exile => exileZoneButton.transform.position, 
+					_ => throw new ArgumentOutOfRangeException($"[CardUi] Cannot view card move from {args.SourceZone} to {args.DestinationZone}"), 
+				};
+				Transform transform = handCard3.transform;
+				transform.position = position;
+				transform.localScale = Vector3.zero;
+				_handWidgets.Add(handCard3);
+				AdjustCardsPosition();
+				RefreshAllCardsEdge();
+			}
+		}
+		else
+		{
+			yield return SimpleCardFlyEffect(args.SourceZone, args.DestinationZone);
+		}
+		RefreshAll();
+		UpdateAllZoneCount();
+	}
+
+	private IEnumerator ViewUpgradeCard(UpgradeCardAction action)
+	{
+		Card card = action.Card;
+		if (card.Zone == CardZone.Hand)
+		{
+			HandCard handCard = FindHandWidget(card);
+			if (handCard != null)
+			{
+				GameObject obj = UnityEngine.Object.Instantiate(cardUpgrade, handCard.transform);
+				AudioManager.PlayUi("UpgradeCardTemp");
+				UnityEngine.Object.Destroy(obj, 2f);
+			}
+		}
+		yield return new WaitForSeconds(0.5f);
+		RefreshAll();
+	}
+
+	private IEnumerator ViewUpgradeCards(UpgradeCardsAction action)
+	{
+		Card[] cards = action.Cards;
+		foreach (Card card in cards)
+		{
+			if (card.Zone == CardZone.Hand)
+			{
+				HandCard handCard = FindHandWidget(card);
+				if (handCard != null)
+				{
+					GameObject obj = UnityEngine.Object.Instantiate(cardUpgrade, handCard.transform);
+					AudioManager.PlayUi("UpgradeCardTemp");
+					UnityEngine.Object.Destroy(obj, 2f);
+				}
+			}
+		}
+		yield return new WaitForSeconds(0.5f);
+		RefreshAll();
+	}
+
+	private void UpdateAllZoneCount()
+	{
+		DiscardCount = Battle.DiscardZone.Count;
+		DrawCount = Battle.DrawZone.Count;
+		ExileCount = Battle.ExileZone.Count;
+	}
+
+	public void ConfirmUseCard(HandCard hand)
+	{
+		hand.PendingUse = true;
+		_pendingUseWidgets.Add(hand);
+		AdjustPendingCardsLocation();
+		AdjustCardsPosition();
+	}
+
+	private void AdjustPendingCardsLocation()
+	{
+		if (_pendingUseWidgets.Count <= 0)
+		{
+			return;
+		}
+		foreach (HandCard pendingUseWidget in _pendingUseWidgets)
+		{
+			pendingUseWidget.transform.SetParent(transform);
+		}
+		for (int num = _pendingUseWidgets.Count - 1; num >= 0; num--)
+		{
+			_pendingUseWidgets[num].transform.SetParent(cardPendingUseCache);
+		}
+		float num2 = 50f;
+		if (_pendingUseWidgets.Count > 1)
+		{
+			num2 = Mathf.Min(50f, 200f / (float)(_pendingUseWidgets.Count - 1));
+		}
+		for (int i = 0; i < _pendingUseWidgets.Count; i++)
+		{
+			_pendingUseWidgets[i].PendingUsePosition = cardPendingUsePoint.localPosition + new Vector3((0f - num2) * (float)i, 0f);
+		}
+	}
+
+	private void AdjustCardsPosition()
+	{
+		float num = _rectTransform.rect.width / curvatureRatio;
+		List<HandCard> list = GetUnpendingHands().ToList();
+		float num2 = (float)list.Count / 2f - 0.5f;
+		for (int i = 0; i < list.Count; i++)
+		{
+			float num3 = (float)i - num2;
+			HandCard handCard = list[i];
+			float num4 = num3 * (float)deltaX;
+			float y = (float.IsInfinity(num) ? 0f : ((num.Square() - num4.Square()).Sqrt() - num));
+			CardBaseV2List[i] = new Vector2(num4, y) + handOffset;
+			CardBaseRotateList[i] = (0f - deltaRotate) * num3;
+			handCard.NormalPosition = CardBaseV2List[i];
+			handCard.NormalRotation = Quaternion.Euler(0f, 0f, CardBaseRotateList[i]);
+			CardBaseV2List[i] += HalfScreenV2;
+			handCard.HoveredPosition = new Vector3(num4, hoveredY) + new Vector3(handOffset.x, handOffset.y);
+			handCard.HoveredRotation = Quaternion.identity;
+		}
+	}
+
+	private void DelayedAdjustCardsPosition(float delay = 0.4f)
+	{
+		float num = Time.unscaledTime + delay;
+		float? nextAdjustCardTime = _nextAdjustCardTime;
+		float value;
+		if (nextAdjustCardTime.HasValue)
+		{
+			float valueOrDefault = nextAdjustCardTime.GetValueOrDefault();
+			value = Mathf.Max(valueOrDefault, num);
+		}
+		else
+		{
+			value = num;
+		}
+		_nextAdjustCardTime = value;
+	}
+
+	public void RefreshAll()
+	{
+		foreach (HandCard handWidget in _handWidgets)
+		{
+			handWidget.RefreshStatus();
+		}
+		RefreshAllCardsEdge();
+	}
+
+	public void RefreshAllCardsEdge()
+	{
+		bool endTurnParticle = true;
+		foreach (HandCard handWidget in _handWidgets)
+		{
+			bool canUse = _playBoard.UseCardVerify(handWidget.Card);
+			handWidget.UpdateEdge(canUse);
+			if (handWidget.CardWidget.Edge != CardWidget.EdgeStatus.None)
+			{
+				endTurnParticle = false;
+			}
+		}
+		_playBoard.SetEndTurnParticle(endTurnParticle);
+	}
+
+	public void StartCardsEndNotify()
+	{
+		foreach (HandCard handWidget in _handWidgets)
+		{
+			if (handWidget.CanUse)
+			{
+				handWidget.CardWidget.SetEndingNotify();
+			}
+		}
+	}
+
+	private void ImageBlink(Image image)
+	{
+		Transform trans = image.transform;
+		trans.DOKill();
+		trans.DOScale(new Vector3(1.2f, 1.2f), 0.05f).From(Vector3.one).OnComplete(() =>
+		{
+			trans.DOScale(Vector3.one, 0.05f);
+		})
+			.SetUpdate(isIndependentUpdate: true)
+			.SetAutoKill(autoKillOnCompletion: true);
+	}
+
+	private void Awake()
+	{
+		_rectTransform = GetComponent<RectTransform>();
+		_playBoard = GetComponentInParent<PlayBoard>();
+		drawZoneButton.onClick.AddListener(_playBoard.ShowDrawZone);
+		SimpleTooltipSource.CreateWithTooltipKeyAndArgs(drawZoneButton.gameObject, "DrawZone", 5).WithPosition(TooltipDirection.Top, TooltipAlignment.Min);
+		discardZoneButton.onClick.AddListener(_playBoard.ShowDiscardZone);
+		SimpleTooltipSource.CreateWithTooltipKey(discardZoneButton.gameObject, "DiscardZone").WithPosition(TooltipDirection.Top, TooltipAlignment.Max);
+		exileZoneButton.onClick.AddListener(_playBoard.ShowExileZone);
+		SimpleTooltipSource.CreateWithTooltipKey(exileZoneButton.gameObject, "ExileZone").WithPosition(TooltipDirection.Top, TooltipAlignment.Max);
+		for (int i = 0; i < 10; i++)
+		{
+			CardBaseV2List.Add(Vector2.zero);
+			CardBaseRotateList.Add(0f);
+		}
+	}
+
+	private void Update()
+	{
+		float? nextAdjustCardTime = _nextAdjustCardTime;
+		if (nextAdjustCardTime.HasValue)
+		{
+			float valueOrDefault = nextAdjustCardTime.GetValueOrDefault();
+			if (Time.unscaledTime > valueOrDefault)
+			{
+				AdjustCardsPosition();
+				_nextAdjustCardTime = null;
+			}
+		}
+	}
+
+	public void EnterBattle(BattleController battle)
+	{
+		Battle = battle;
+		DrawCount = battle.DrawZone.Count;
+		DiscardCount = battle.DiscardZone.Count;
+		ExileCount = battle.ExileZone.Count;
+		foreach (Card item in battle.HandZone)
+		{
+			_handWidgets.Add(CreateHandWidget(item));
+		}
+		battle.ActionViewer.Register<DrawCardAction>(ViewDrawCard);
+		battle.ActionViewer.Register<DrawSelectedCardAction>(ViewDrawSelectedCard);
+		battle.ActionViewer.Register<DiscardAction>(ViewDiscard);
+		battle.ActionViewer.Register<ExileCardAction>(ViewExileCard);
+		battle.ActionViewer.Register<RemoveCardAction>(ViewRemoveCard);
+		battle.ActionViewer.Register<RetainAction>(ViewRetain);
+		battle.ActionViewer.Register<ReshuffleAction>(ViewReshuffle);
+		battle.ActionViewer.Register<AddCardsToHandAction>(ViewAddCardsToHand);
+		battle.ActionViewer.Register<AddCardsToDrawZoneAction>(ViewAddCardsToDrawZone);
+		battle.ActionViewer.Register<AddCardsToDiscardAction>(ViewAddCardsToDiscard);
+		battle.ActionViewer.Register<MoveCardToDrawZoneAction>(ViewMoveCardToDrawZone);
+		battle.ActionViewer.Register<MoveCardAction>(ViewMoveCard);
+		battle.ActionViewer.Register<UpgradeCardAction>(ViewUpgradeCard);
+		battle.ActionViewer.Register<UpgradeCardsAction>(ViewUpgradeCards);
+		battle.CardUsingCanceled.AddHandler(OnCardUsingCanceled, GameEventPriority.Lowest);
+	}
+
+	private void OnCardUsingCanceled(CardUsingEventArgs args)
+	{
+		CancelUse(args.Card);
+		UiManager.GetPanel<BattleManaPanel>().RefundFront();
+	}
+
+	public void LeaveBattle(BattleController battle)
+	{
+		battle.ActionViewer.Unregister<DrawCardAction>(ViewDrawCard);
+		battle.ActionViewer.Unregister<DiscardAction>(ViewDiscard);
+		battle.ActionViewer.Unregister<ExileCardAction>(ViewExileCard);
+		battle.ActionViewer.Unregister<RemoveCardAction>(ViewRemoveCard);
+		battle.ActionViewer.Unregister<RetainAction>(ViewRetain);
+		battle.ActionViewer.Unregister<ReshuffleAction>(ViewReshuffle);
+		battle.ActionViewer.Unregister<AddCardsToHandAction>(ViewAddCardsToHand);
+		battle.ActionViewer.Unregister<AddCardsToDrawZoneAction>(ViewAddCardsToDrawZone);
+		battle.ActionViewer.Unregister<AddCardsToDiscardAction>(ViewAddCardsToDiscard);
+		battle.ActionViewer.Unregister<MoveCardToDrawZoneAction>(ViewMoveCardToDrawZone);
+		battle.ActionViewer.Unregister<MoveCardAction>(ViewMoveCard);
+		battle.ActionViewer.Unregister<UpgradeCardAction>(ViewUpgradeCard);
+		battle.ActionViewer.Unregister<UpgradeCardsAction>(ViewUpgradeCards);
+		battle.CardUsingCanceled.RemoveHandler(OnCardUsingCanceled, GameEventPriority.Lowest);
+		ClearAll();
+		Battle = null;
+	}
+
+	private void ClearAll()
+	{
+		this.DOKill(complete: true);
+		foreach (HandCard handWidget in _handWidgets)
+		{
+			UnityEngine.Object.Destroy(handWidget.gameObject);
+		}
+		_handWidgets.Clear();
+		foreach (Transform item in cardEffectLayer)
+		{
+			UnityEngine.Object.Destroy(item.gameObject);
+		}
+	}
+}

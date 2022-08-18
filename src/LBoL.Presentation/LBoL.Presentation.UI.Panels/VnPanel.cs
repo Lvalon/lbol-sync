@@ -1,0 +1,1725 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
+using System.Linq;
+using Cysharp.Threading.Tasks;
+using DG.Tweening;
+using JetBrains.Annotations;
+using LBoL.Base;
+using LBoL.Base.Extensions;
+using LBoL.ConfigData;
+using LBoL.Core;
+using LBoL.Core.Cards;
+using LBoL.Core.Dialogs;
+using LBoL.Core.Helpers;
+using LBoL.Core.Stations;
+using LBoL.Core.Units;
+using LBoL.Presentation.I10N;
+using LBoL.Presentation.UI.ExtraWidgets;
+using LBoL.Presentation.UI.Widgets;
+using LBoL.Presentation.Units;
+using TMPro;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+using Yarn;
+
+namespace LBoL.Presentation.UI.Panels;
+
+public class VnPanel : UiPanel
+{
+	[Serializable]
+	public class AdvSlotEntry
+	{
+		public Image front;
+
+		public Image back;
+	}
+
+	private class NextLineCharacterName
+	{
+		public readonly string Name;
+
+		public readonly bool IsLeft;
+
+		public NextLineCharacterName(string name, bool left)
+		{
+			bool isLeft = left;
+			Name = name;
+			IsLeft = isLeft;
+		}
+	}
+
+	private class ProtraitSlot
+	{
+		private PortraitGroup _portraits;
+
+		public Image Image { get; }
+
+		public string Name { get; }
+
+		public bool IsActive
+		{
+			get
+			{
+				return Image.gameObject.activeSelf;
+			}
+			set
+			{
+				Image.gameObject.SetActive(value);
+			}
+		}
+
+		public ProtraitSlot(Image i, string n)
+		{
+			Image = i;
+			Name = n;
+		}
+
+		public IEnumerator Load(string portraitName, string defaultSprite)
+		{
+			UniTask<PortraitGroup> task = PortraitGroup.LoadAsync(portraitName);
+			yield return UniTask.ToCoroutine(async () =>
+			{
+				PortraitGroup portraits = await task;
+				_portraits = portraits;
+			});
+			Image.sprite = GetSprite(defaultSprite);
+			IsActive = true;
+		}
+
+		public void Release()
+		{
+			IsActive = false;
+			Image.sprite = null;
+			_portraits?.Release();
+			_portraits = null;
+		}
+
+		public Sprite GetSprite(string spriteName)
+		{
+			return _portraits.Get(spriteName);
+		}
+	}
+
+	private class SimpleSlot
+	{
+		public Image Image { get; }
+
+		public string Name { get; }
+
+		public bool IsActive
+		{
+			get
+			{
+				return Image.gameObject.activeSelf;
+			}
+			set
+			{
+				Image.gameObject.SetActive(value);
+			}
+		}
+
+		public SimpleSlot(Image image, string n)
+		{
+			Image = image;
+			Name = n;
+		}
+
+		public void Clear()
+		{
+			IsActive = false;
+			Image.sprite = null;
+		}
+	}
+
+	private class AdvSlot
+	{
+		public Image FrontImage { get; }
+
+		public Image BackImage { get; }
+
+		public bool IsActive
+		{
+			get
+			{
+				return FrontImage.gameObject.activeSelf;
+			}
+			set
+			{
+				FrontImage.gameObject.SetActive(value);
+			}
+		}
+
+		public AdvSlot(Image front, Image back)
+		{
+			FrontImage = front;
+			BackImage = back;
+		}
+
+		public Image GetImage(bool front)
+		{
+			if (!front)
+			{
+				return BackImage;
+			}
+			return FrontImage;
+		}
+
+		public void Clear()
+		{
+			IsActive = false;
+			FrontImage.sprite = null;
+			BackImage.sprite = null;
+			BackImage.gameObject.SetActive(value: false);
+		}
+	}
+
+	[SerializeField]
+	private GameObject root;
+
+	[SerializeField]
+	private GameObject textRoot;
+
+	[SerializeField]
+	private TextMeshProUGUI mainText;
+
+	[SerializeField]
+	private GameObject comicTextRoot;
+
+	[SerializeField]
+	private TextMeshProUGUI comicText;
+
+	[SerializeField]
+	private Button nextLineButton;
+
+	[SerializeField]
+	private GameObject optionsRoot;
+
+	[SerializeField]
+	private OptionWidget[] optionWidgets;
+
+	[SerializeField]
+	private Transform simpleSlotRoot;
+
+	[SerializeField]
+	private AdvSlotEntry[] advSlots;
+
+	[SerializeField]
+	private Transform characterSlotRoot;
+
+	[SerializeField]
+	private GameObject leftCharacterNameRoot;
+
+	[SerializeField]
+	private TextMeshProUGUI leftCharacterNameText;
+
+	[SerializeField]
+	private GameObject rightCharacterNameRoot;
+
+	[SerializeField]
+	private TextMeshProUGUI rightCharacterNameText;
+
+	[SerializeField]
+	private Image adventureFrame;
+
+	[SerializeField]
+	private GameObject adventureTitle;
+
+	[SerializeField]
+	private TextMeshProUGUI adventureTitleText;
+
+	[SerializeField]
+	private GameObject enemyTitleRoot;
+
+	[SerializeField]
+	private Image enemyTitleBack;
+
+	[SerializeField]
+	private TextMeshProUGUI enemyName;
+
+	[SerializeField]
+	private TextMeshProUGUI enemyTitle;
+
+	[SerializeField]
+	private GameObject optionSourceLayout;
+
+	[SerializeField]
+	private CardWidget cardWidgetTemplate;
+
+	[SerializeField]
+	private MuseumExhibitWidget exhibitWidgetTemplate;
+
+	[SerializeField]
+	private Button nextButton;
+
+	[SerializeField]
+	private TextMeshProUGUI nextButtonText;
+
+	[SerializeField]
+	private Image skipIcon;
+
+	private List<CardWidget> _cardWidgets = new List<CardWidget>();
+
+	private List<MuseumExhibitWidget> _exhibitWidgets = new List<MuseumExhibitWidget>();
+
+	private GameObject _activeTextRoot;
+
+	private TextMeshProUGUI _activeText;
+
+	private bool _allScreenMode;
+
+	private string _nextString;
+
+	private string _nextStageString;
+
+	private string _skipString;
+
+	private string _skipShopString;
+
+	private bool _canSkipAll;
+
+	private bool _allSkipping;
+
+	private readonly List<SimpleTooltipSource> _optionTooltipList = new List<SimpleTooltipSource>();
+
+	private Action _nextButtonHandler;
+
+	private readonly Vector2 _debutSize = new Vector2(3840f, 800f);
+
+	private const float AppearDelay = 0.5f;
+
+	private const float RevealMaxTime = 30f;
+
+	private CanvasGroup _canvasGroup;
+
+	private RuntimeCommandHandler _commandHandler;
+
+	private readonly Dictionary<string, ProtraitSlot> _characterSlots = new Dictionary<string, ProtraitSlot>();
+
+	private readonly Dictionary<string, SimpleSlot> _simpleSlots = new Dictionary<string, SimpleSlot>();
+
+	private readonly List<AdvSlot> _advSlots = new List<AdvSlot>();
+
+	private DialogRunner _dialogRunner;
+
+	private bool _shouldShowNextLine;
+
+	private float _totalRevealTime;
+
+	private float _currentRevealTime;
+
+	[MaybeNull]
+	private string _nextLineAsVariable;
+
+	private bool _nextLineAsAdventureTitle;
+
+	private bool _userSkipping;
+
+	private List<DialogOptionData> _optionDataCache;
+
+	private Coroutine _runningCoroutine;
+
+	private int? _selectedId;
+
+	private bool _showNextLineInstantly;
+
+	private bool _noWait;
+
+	private NextLineCharacterName _nextLineCharacterName;
+
+	private string _currentAdventureName;
+
+	private int _comicPhase;
+
+	public override PanelLayer Layer => PanelLayer.VisualNovel;
+
+	public bool AllScreenMode
+	{
+		get
+		{
+			return _allScreenMode;
+		}
+		set
+		{
+			_allScreenMode = value;
+			if (value)
+			{
+				_activeTextRoot = comicTextRoot;
+				_activeText = comicText;
+				textRoot.SetActive(value: false);
+				mainText.gameObject.SetActive(value: false);
+				NextButtonRect.sizeDelta = new Vector2(3840f, 2160f);
+			}
+			else
+			{
+				_activeTextRoot = textRoot;
+				_activeText = mainText;
+				comicTextRoot.SetActive(value: false);
+				comicText.gameObject.SetActive(value: false);
+				NextButtonRect.sizeDelta = NextButtonDefaultSize;
+			}
+			_activeText.text = string.Empty;
+			_activeTextRoot.SetActive(value: true);
+			_activeText.gameObject.SetActive(value: true);
+		}
+	}
+
+	private RectTransform NextButtonRect { get; set; }
+
+	private Vector2 NextButtonDefaultSize { get; set; }
+
+	private bool Skipping
+	{
+		get
+		{
+			if (!_userSkipping)
+			{
+				return _allSkipping;
+			}
+			return true;
+		}
+	}
+
+	public bool IsRunning => _runningCoroutine != null;
+
+	public bool CanSkipAll => _canSkipAll;
+
+	public override void OnLocaleChanged()
+	{
+		_nextString = "Game.Next".Localize();
+		_nextStageString = "Game.NextStage".Localize();
+		_skipString = "Reward.Skip".Localize();
+		_skipShopString = "Shop.Skip".Localize();
+	}
+
+	public void SetNextButton(bool active, int? index = null, Action call = null)
+	{
+		if (call != null)
+		{
+			_nextButtonHandler = call;
+		}
+		nextButton.gameObject.SetActive(active);
+		if (index.HasValue)
+		{
+			TextMeshProUGUI textMeshProUGUI = nextButtonText;
+			textMeshProUGUI.text = index switch
+			{
+				0 => _nextString, 
+				1 => _nextStageString, 
+				2 => _skipShopString, 
+				_ => _skipString, 
+			};
+		}
+	}
+
+	private void SetUserSkipping(bool value)
+	{
+		_userSkipping = value;
+		skipIcon.gameObject.SetActive(value);
+	}
+
+	public void Awake()
+	{
+		_canvasGroup = root.GetComponent<CanvasGroup>();
+		if (!_canvasGroup)
+		{
+			_canvasGroup = root.AddComponent<CanvasGroup>();
+		}
+		_commandHandler = RuntimeCommandHandler.Create(this);
+		foreach (Transform item in characterSlotRoot)
+		{
+			Image component = item.GetComponent<Image>();
+			if ((bool)component)
+			{
+				ProtraitSlot protraitSlot = new ProtraitSlot(component, item.name);
+				_characterSlots.Add(protraitSlot.Name, protraitSlot);
+				protraitSlot.IsActive = false;
+			}
+		}
+		foreach (Transform item2 in simpleSlotRoot)
+		{
+			Image component2 = item2.GetComponent<Image>();
+			if ((bool)component2)
+			{
+				SimpleSlot simpleSlot = new SimpleSlot(component2, item2.name);
+				_simpleSlots.Add(simpleSlot.Name, simpleSlot);
+				simpleSlot.IsActive = false;
+			}
+		}
+		AdvSlotEntry[] array = advSlots;
+		foreach (AdvSlotEntry advSlotEntry in array)
+		{
+			AdvSlot advSlot = new AdvSlot(advSlotEntry.front, advSlotEntry.back);
+			advSlot.Clear();
+			_advSlots.Add(advSlot);
+		}
+		foreach (var item3 in optionWidgets.WithIndices())
+		{
+			var (i2, optionWidget) = item3;
+			optionWidget.AddListener(() =>
+			{
+				OnClickOption(i2);
+			});
+			optionWidget.gameObject.SetActive(value: false);
+		}
+		nextLineButton.onClick.AddListener(OnClickNextLine);
+		NextButtonRect = nextLineButton.GetComponent<RectTransform>();
+		NextButtonDefaultSize = NextButtonRect.sizeDelta;
+		HideContent();
+		UiManager.Instance.SkipDialogAction.performed += OnSkipDialog;
+		UiManager.Instance.SkipDialogAction.canceled += OnSkipDialog;
+		cardWidgetTemplate.gameObject.SetActive(value: false);
+		exhibitWidgetTemplate.gameObject.SetActive(value: false);
+		optionSourceLayout.SetActive(value: false);
+		nextButton.onClick.AddListener(() =>
+		{
+			_nextButtonHandler?.Invoke();
+		});
+		nextButton.gameObject.SetActive(value: false);
+		skipIcon.gameObject.SetActive(value: false);
+	}
+
+	public void OnDestroy()
+	{
+		UiManager.Instance.SkipDialogAction.performed -= OnSkipDialog;
+		UiManager.Instance.SkipDialogAction.canceled -= OnSkipDialog;
+	}
+
+	private void OnSkipDialog(InputAction.CallbackContext obj)
+	{
+		if (obj.performed)
+		{
+			if (_totalRevealTime != 0f)
+			{
+				_currentRevealTime = _totalRevealTime;
+			}
+			SetUserSkipping(value: true);
+		}
+		else if (obj.canceled)
+		{
+			SetUserSkipping(value: false);
+		}
+	}
+
+	private void OnClickOption(int i)
+	{
+		ClearOptionSource();
+		if (!(_dialogRunner.CurrentPhase is DialogOptionsPhase dialogOptionsPhase))
+		{
+			Debug.LogError("Not in option phase");
+			return;
+		}
+		if (i < 0 || i >= dialogOptionsPhase.Options.Length)
+		{
+			Debug.LogError($"Button index {i} out of options range (0 - {dialogOptionsPhase.Options.Length - 1})");
+			return;
+		}
+		DialogOption dialogOption = dialogOptionsPhase.Options[i];
+		OptionWidget[] array = optionWidgets;
+		for (int j = 0; j < array.Length; j++)
+		{
+			array[j].gameObject.SetActive(value: false);
+		}
+		_selectedId = dialogOption.Id;
+	}
+
+	private void OnClickNextLine()
+	{
+		if (_totalRevealTime > 0f)
+		{
+			_currentRevealTime = _totalRevealTime;
+		}
+		else
+		{
+			_shouldShowNextLine = true;
+		}
+	}
+
+	private DialogOptionData GetOptionDataCache(int index)
+	{
+		if (_optionDataCache == null)
+		{
+			_optionDataCache = (from _ in Enumerable.Range(0, index + 1)
+				select new DialogOptionData()).ToList();
+		}
+		else if (_optionDataCache.Count <= index)
+		{
+			_optionDataCache = _optionDataCache.Concat(from _ in Enumerable.Range(0, index + 1 - _optionDataCache.Count)
+				select new DialogOptionData()).ToList();
+		}
+		return _optionDataCache[index];
+	}
+
+	private IEnumerator ShowCharacter(string slotName, Unit unit, string defaultSprite)
+	{
+		if (!_characterSlots.TryGetValue(slotName, out var value))
+		{
+			Debug.LogError("[Dialog]: Cannot show character at slot '" + slotName + "': no such slot.");
+		}
+		else
+		{
+			yield return value.Load(unit.Id, defaultSprite);
+		}
+	}
+
+	private IEnumerator HideCharacter(string slotName)
+	{
+		if (!_characterSlots.TryGetValue(slotName, out var value))
+		{
+			Debug.LogError("[Dialog]: Cannot remove character at slot '" + slotName + "': no such slot.");
+		}
+		else
+		{
+			value.Release();
+		}
+		yield break;
+	}
+
+	private IEnumerator InternalShowEnemyTitle(string eName, string title)
+	{
+		yield return new WaitForSeconds(1f);
+		enemyName.text = eName;
+		enemyTitle.text = title;
+		enemyTitleRoot.SetActive(value: true);
+		Sequence sequence = DOTween.Sequence();
+		sequence.Join(enemyName.DOFade(1f, 0.2f).From(0f));
+		sequence.Join(enemyTitle.DOFade(1f, 0.2f).From(0f));
+		sequence.Join(enemyTitleBack.DOFade(1f, 0.2f).From(0f));
+		sequence.Join(enemyName.transform.DOLocalMoveX(10f, 0.4f).From(80f).SetEase(Ease.OutSine));
+		sequence.Join(enemyTitle.transform.DOLocalMoveX(-20f, 0.4f).From(-160f).SetEase(Ease.OutSine));
+		yield return sequence.SetUpdate(isIndependentUpdate: true).WaitForCompletion();
+		Sequence sequence2 = DOTween.Sequence();
+		sequence2.Join(enemyName.transform.DOLocalMoveX(-10f, 4f).From(10f).SetEase(Ease.OutSine));
+		sequence2.Join(enemyTitle.transform.DOLocalMoveX(20f, 4f).From(-20f).SetEase(Ease.OutSine));
+		yield return sequence2.SetUpdate(isIndependentUpdate: true).WaitForCompletion();
+		Sequence sequence3 = DOTween.Sequence();
+		sequence3.Join(enemyName.DOFade(0f, 0.2f).From(1f));
+		sequence3.Join(enemyTitle.DOFade(0f, 0.2f).From(1f));
+		sequence3.Join(enemyTitleBack.DOFade(0f, 0.2f).From(1f));
+		yield return sequence3.SetUpdate(isIndependentUpdate: true).WaitForCompletion();
+		enemyTitleRoot.SetActive(value: false);
+	}
+
+	private IEnumerator ShowEnemyTitle(string name, string title)
+	{
+		return InternalShowEnemyTitle(name, title);
+	}
+
+	private IEnumerator HighlightSlots(params (string slotName, string sprite)[] highlightSlots)
+	{
+		HashSet<string> hashSet = new HashSet<string>(_characterSlots.Keys);
+		hashSet.ExceptWith(highlightSlots.Select(((string slotName, string sprite) pair) => pair.slotName));
+		for (int num = 0; num < highlightSlots.Length; num++)
+		{
+			var (text, text2) = highlightSlots[num];
+			if (!_characterSlots.TryGetValue(text, out var value))
+			{
+				Debug.LogError("Cannot highlight slot '" + text + "': no such slot.");
+				continue;
+			}
+			if (text2 != null)
+			{
+				value.Image.sprite = value.GetSprite(text2);
+			}
+			value.Image.color = Color.white;
+		}
+		foreach (string item in hashSet)
+		{
+			_characterSlots[item].Image.color = Color.gray;
+		}
+		yield break;
+	}
+
+	private void SetCharacterName()
+	{
+		if (_nextLineCharacterName != null)
+		{
+			if (_nextLineCharacterName.IsLeft)
+			{
+				leftCharacterNameRoot.SetActive(value: true);
+				rightCharacterNameRoot.SetActive(value: false);
+				leftCharacterNameText.text = _nextLineCharacterName.Name;
+			}
+			else
+			{
+				leftCharacterNameRoot.SetActive(value: false);
+				rightCharacterNameRoot.SetActive(value: true);
+				rightCharacterNameText.text = _nextLineCharacterName.Name;
+			}
+			_nextLineCharacterName = null;
+		}
+		else
+		{
+			leftCharacterNameRoot.SetActive(value: false);
+			rightCharacterNameRoot.SetActive(value: false);
+		}
+	}
+
+	private IEnumerator CoRevealText(string content, float speed, float ahead)
+	{
+		_activeText.text = content;
+		_activeText.ForceMeshUpdate();
+		int characterCount = _activeText.textInfo.characterCount;
+		if (characterCount != 0)
+		{
+			_totalRevealTime = Mathf.Min(((float)characterCount + ahead) / speed, 30f);
+			_currentRevealTime = 0f;
+			do
+			{
+				SetCharColors(_activeText, _currentRevealTime / _totalRevealTime, ahead);
+				_currentRevealTime += Time.unscaledDeltaTime;
+				yield return null;
+			}
+			while (_currentRevealTime < _totalRevealTime);
+			SetCharColors(_activeText, 1f, ahead);
+			_totalRevealTime = (_currentRevealTime = 0f);
+		}
+		static void SetCharColors(TextMeshProUGUI text, float revealProgress, float num2)
+		{
+			TMP_TextInfo textInfo = text.textInfo;
+			int characterCount2 = textInfo.characterCount;
+			float num = ((float)characterCount2 + num2) * revealProgress;
+			for (int i = 0; i < characterCount2; i++)
+			{
+				TMP_CharacterInfo tMP_CharacterInfo = textInfo.characterInfo[i];
+				if (tMP_CharacterInfo.isVisible)
+				{
+					byte a = (byte)(((num - (float)i) / num2).Clamp01() * 255f);
+					int materialReferenceIndex = tMP_CharacterInfo.materialReferenceIndex;
+					int vertexIndex = tMP_CharacterInfo.vertexIndex;
+					Color32[] colors = textInfo.meshInfo[materialReferenceIndex].colors32;
+					colors[vertexIndex] = colors[vertexIndex].WithA(a);
+					colors[vertexIndex + 1] = colors[vertexIndex + 1].WithA(a);
+					colors[vertexIndex + 2] = colors[vertexIndex + 2].WithA(a);
+					colors[vertexIndex + 3] = colors[vertexIndex + 3].WithA(a);
+				}
+			}
+			text.UpdateVertexData();
+		}
+	}
+
+	private IEnumerator ShowOptions(DialogOption[] options)
+	{
+		_selectedId = null;
+		OptionWidget[] array = optionWidgets;
+		for (int i = 0; i < array.Length; i++)
+		{
+			array[i].gameObject.SetActive(value: false);
+		}
+		foreach (var (num, dialogOption) in options.WithIndices())
+		{
+			if (dialogOption.Available)
+			{
+				if (num >= optionWidgets.Length)
+				{
+					Debug.LogWarning("[Dialog] Cannot show more options: " + dialogOption.Text);
+					continue;
+				}
+				OptionWidget obj = optionWidgets[num];
+				obj.GetComponentInChildren<TextMeshProUGUI>().text = dialogOption.Text;
+				obj.gameObject.SetActive(value: true);
+				obj.GetComponentInChildren<Button>().interactable = dialogOption.Data.IsActive;
+				obj.enabled = dialogOption.Data.IsActive;
+			}
+		}
+		optionsRoot.SetActive(value: true);
+		yield return new WaitUntil(() => _selectedId.HasValue);
+		_dialogRunner.SelectOption(_selectedId.Value);
+		optionsRoot.SetActive(value: false);
+	}
+
+	public Vector3 GetOptionWorldPosition(int index)
+	{
+		if (index < 0)
+		{
+			int? selectedId = _selectedId;
+			if (selectedId.HasValue)
+			{
+				int valueOrDefault = selectedId.GetValueOrDefault();
+				index = valueOrDefault;
+			}
+			else
+			{
+				index = 0;
+			}
+		}
+		return optionsRoot.transform.GetChild(index).position;
+	}
+
+	private IEnumerator RunCommand(string command, [MaybeNull] RuntimeCommandHandler extraCommandHandler = null)
+	{
+		if (extraCommandHandler != null && extraCommandHandler.TryHandleCommand(command, out var result))
+		{
+			if (result != null)
+			{
+				yield return result;
+			}
+			if (GameRun != null)
+			{
+				GameMaster.GameRunFailCheck();
+			}
+		}
+		else if (_commandHandler.TryHandleCommand(command, out result))
+		{
+			if (result != null)
+			{
+				yield return result;
+			}
+			if (GameRun != null)
+			{
+				GameMaster.GameRunFailCheck();
+			}
+		}
+		else
+		{
+			Debug.LogWarning("[Dialog] Command: \"" + command.Replace("\"", "\\\"") + "\" not handled");
+		}
+	}
+
+	public Coroutine RunDialog(string vnName, IVariableStorage storage, Yarn.Library library, [MaybeNull] RuntimeCommandHandler extraCommandHandler = null, [MaybeNull] string startNode = null, [MaybeNull] string originalName = null)
+	{
+		if (_runningCoroutine != null)
+		{
+			throw new InvalidOperationException("Already in dialog");
+		}
+		if (storage == null)
+		{
+			storage = new MemoryVariableStore();
+		}
+		if (GameRun != null)
+		{
+			string id = GameRun.Player.Id;
+			storage.SetValue("$playerId", id);
+			storage.SetValue("$playerName", GameRun.Player.NarrativeName);
+			storage.SetValue("$playerShortName", GameRun.Player.NarrativeShortName);
+			storage.SetValue("$playerFullName", GameRun.Player.NarrativeFullName);
+		}
+		_canSkipAll = false;
+		_allSkipping = false;
+		_runningCoroutine = StartCoroutine(CoRunDialog(vnName, storage, library, extraCommandHandler, startNode, originalName));
+		return _runningCoroutine;
+	}
+
+	public void Stop()
+	{
+		StopAllCoroutines();
+		End();
+	}
+
+	public void SkipAll()
+	{
+		if (!_canSkipAll)
+		{
+			Debug.LogError("[VnPanel] Cannot skip all while not enabled");
+		}
+		else
+		{
+			_allSkipping = true;
+		}
+	}
+
+	private IEnumerator CoRunDialog(string vnName, IVariableStorage storage, Yarn.Library library, [MaybeNull] RuntimeCommandHandler extraCommandHandler = null, [MaybeNull] string startNode = null, [MaybeNull] string originalName = null)
+	{
+		UniTask<DialogRunner> task = DialogRunner.Load(vnName, storage, library);
+		DialogRunner runner = null;
+		Exception exception = null;
+		yield return UniTask.ToCoroutine(async () =>
+		{
+			try
+			{
+				runner = await task;
+			}
+			catch (Exception ex)
+			{
+				exception = ex;
+			}
+		});
+		if (runner != null)
+		{
+			_dialogRunner = runner;
+			if (originalName == "Debut")
+			{
+				NextButtonRect.sizeDelta = _debutSize;
+			}
+			if (vnName == "Opening")
+			{
+				AudioManager.PlayAdventureBgm();
+			}
+			AdventureConfig config = AdventureConfig.FromId(originalName.IsNullOrEmpty() ? vnName : originalName);
+			int musicIndex = 0;
+			if (config != null)
+			{
+				musicIndex = config.Music;
+				if (config.HideUlt)
+				{
+					UiManager.GetPanel<UltimateSkillPanel>().HideInDialog();
+				}
+				else
+				{
+					UiManager.GetPanel<UltimateSkillPanel>().ShowInDialog();
+				}
+			}
+			if (musicIndex != 0)
+			{
+				AudioManager.PlayAdventureBgm(musicIndex);
+			}
+			_canvasGroup.alpha = 0f;
+			root.SetActive(value: true);
+			yield return _canvasGroup.DOFade(1f, 0.3f).SetUpdate(isIndependentUpdate: true).WaitForCompletion();
+			_activeTextRoot.SetActive(value: true);
+			foreach (DialogPhase item4 in _dialogRunner.Phases(startNode))
+			{
+				if (_allSkipping)
+				{
+					break;
+				}
+				if (!(item4 is DialogLinePhase dialogLinePhase))
+				{
+					if (!(item4 is DialogOptionsPhase { Options: var options }))
+					{
+						if (item4 is DialogCommandPhase dialogCommandPhase)
+						{
+							yield return RunCommand(dialogCommandPhase.Text, extraCommandHandler);
+						}
+						else
+						{
+							Debug.LogError("Unknown yarn phase type: " + item4.GetType().Name);
+						}
+						continue;
+					}
+					foreach (var item5 in options.WithIndices())
+					{
+						int item = item5.index;
+						DialogOption item2 = item5.elem;
+						item2.Data = GetOptionDataCache(item);
+						optionWidgets[item].ClearSource();
+						optionWidgets[item].SetSource(item2.Data.Cards);
+						optionWidgets[item].SetSource(item2.Data.Exhibits);
+						if (item2.Data.Title != null)
+						{
+							SimpleTooltipSource item3 = SimpleTooltipSource.CreateDirect(optionWidgets[item].gameObject, item2.Data.Title.Localize(), item2.Data.Content.Localize()).WithPosition(TooltipDirection.Top, TooltipAlignment.Max);
+							_optionTooltipList.Add(item3);
+						}
+					}
+					yield return ShowOptions(options);
+					_optionDataCache.Clear();
+					foreach (SimpleTooltipSource optionTooltip in _optionTooltipList)
+					{
+						UnityEngine.Object.Destroy(optionTooltip);
+					}
+					_optionTooltipList.Clear();
+					continue;
+				}
+				SetCharacterName();
+				if (_nextLineAsVariable != null)
+				{
+					_dialogRunner.VariableStorage.SetValue(_nextLineAsVariable, dialogLinePhase.Text);
+					_nextLineAsVariable = null;
+				}
+				else if (_nextLineAsAdventureTitle)
+				{
+					adventureTitleText.text = dialogLinePhase.Text;
+					_nextLineAsAdventureTitle = false;
+				}
+				else if (_showNextLineInstantly)
+				{
+					_activeText.text = dialogLinePhase.Text;
+					_showNextLineInstantly = false;
+				}
+				else if (Skipping)
+				{
+					_activeText.text = dialogLinePhase.Text;
+				}
+				else
+				{
+					yield return CoRevealText(dialogLinePhase.Text, L10nManager.Info.VnTextRevealSpeed, L10nManager.Info.VnTextRevealAhead);
+					_shouldShowNextLine = false;
+					yield return new WaitUntil(() => _shouldShowNextLine || Skipping || _noWait);
+				}
+				_noWait = false;
+			}
+			if (vnName == "Opening" || musicIndex != 0)
+			{
+				AudioManager.EnterLayer0();
+			}
+			if (config != null && config.HideUlt)
+			{
+				UiManager.GetPanel<UltimateSkillPanel>().ShowInDialog();
+			}
+			yield return _canvasGroup.DOFade(0f, 0.3f).SetUpdate(isIndependentUpdate: true).WaitForCompletion();
+			End();
+		}
+		else if (exception != null)
+		{
+			Debug.LogError(exception);
+		}
+	}
+
+	private void End()
+	{
+		ClearOptionSource();
+		foreach (ProtraitSlot value in _characterSlots.Values)
+		{
+			value.Release();
+		}
+		foreach (SimpleSlot value2 in _simpleSlots.Values)
+		{
+			value2.Clear();
+		}
+		foreach (AdvSlot advSlot in _advSlots)
+		{
+			advSlot.Clear();
+		}
+		_optionDataCache?.Clear();
+		optionsRoot.SetActive(value: false);
+		_runningCoroutine = null;
+		_dialogRunner = null;
+		HideContent();
+	}
+
+	public void HideContent()
+	{
+		AllScreenMode = false;
+		_currentAdventureName = null;
+		_activeText.text = string.Empty;
+		_nextLineAsVariable = null;
+		_nextLineAsAdventureTitle = false;
+		_nextLineCharacterName = null;
+		SetCharacterName();
+		enemyTitleRoot.SetActive(value: false);
+		adventureTitle.SetActive(value: false);
+		adventureFrame.gameObject.SetActive(value: false);
+		optionsRoot.SetActive(value: false);
+		root.SetActive(value: false);
+	}
+
+	public void ShowOptionSource(OptionWidget source)
+	{
+		ClearOptionSource();
+		float num = 50f;
+		float num2 = 0f;
+		source.IsThisSourceActive = true;
+		optionSourceLayout.SetActive(value: true);
+		optionSourceLayout.GetComponent<CanvasGroup>().DOKill();
+		optionSourceLayout.GetComponent<CanvasGroup>().DOFade(1f, 0.2f).From(0f);
+		float z;
+		float y;
+		float x;
+		foreach (Card item in source.sourceCard)
+		{
+			CardWidget cardWidget = UnityEngine.Object.Instantiate(cardWidgetTemplate, optionSourceLayout.transform);
+			cardWidget.gameObject.SetActive(value: true);
+			cardWidget.Card = item;
+			cardWidget.GetComponent<RectTransform>().anchoredPosition = new Vector2(num, 0f);
+			_cardWidgets.Add(cardWidget);
+			cardWidget.gameObject.GetComponent<ShowingCard>().SetScale(0.7f, 0.7f);
+			cardWidget.transform.localScale.Deconstruct(out z, out y, out x);
+			float num3 = z;
+			float num4 = y;
+			num += cardWidget.gameObject.GetComponent<RectTransform>().sizeDelta.x * num3 + 20f;
+			num2 = cardWidget.gameObject.GetComponent<RectTransform>().sizeDelta.y * num4;
+		}
+		int num5 = 0;
+		float num6 = num;
+		foreach (Exhibit item2 in source.sourceExhibit)
+		{
+			MuseumExhibitWidget museumExhibitWidget = UnityEngine.Object.Instantiate(exhibitWidgetTemplate, optionSourceLayout.transform);
+			museumExhibitWidget.gameObject.SetActive(value: true);
+			museumExhibitWidget.Exhibit = item2;
+			museumExhibitWidget.GetComponent<RectTransform>().anchoredPosition = new Vector2(num6, (num5 % 2 == 0) ? (-70) : 70);
+			_exhibitWidgets.Add(museumExhibitWidget);
+			museumExhibitWidget.transform.localScale.Deconstruct(out x, out y, out z);
+			float num7 = x;
+			float num8 = y;
+			if (num5 == 0)
+			{
+				num += museumExhibitWidget.gameObject.GetComponent<RectTransform>().sizeDelta.x * num7 + 20f;
+				num6 += museumExhibitWidget.gameObject.GetComponent<RectTransform>().sizeDelta.x * num7 * 0.5f + 10f;
+			}
+			else
+			{
+				num += museumExhibitWidget.gameObject.GetComponent<RectTransform>().sizeDelta.x * num7 * 0.5f + 10f;
+				num6 += museumExhibitWidget.gameObject.GetComponent<RectTransform>().sizeDelta.x * num7 * 0.5f + 10f;
+			}
+			if (num5 % 2 != 0)
+			{
+				museumExhibitWidget.transform.SetAsFirstSibling();
+			}
+			num5++;
+			num2 = ((museumExhibitWidget.gameObject.GetComponent<RectTransform>().sizeDelta.y * num8 > num2) ? (museumExhibitWidget.gameObject.GetComponent<RectTransform>().sizeDelta.y * num8) : num2);
+		}
+		optionSourceLayout.GetComponent<RectTransform>().sizeDelta = new Vector2(num + 30f, num2 + 100f);
+	}
+
+	public void ClearOptionSource()
+	{
+		optionSourceLayout.GetComponent<CanvasGroup>().DOFade(0f, 0.2f).From(1f)
+			.OnComplete(() =>
+			{
+				optionSourceLayout.SetActive(value: false);
+			});
+		foreach (MuseumExhibitWidget exhibitWidget in _exhibitWidgets)
+		{
+			UnityEngine.Object.Destroy(exhibitWidget.gameObject);
+		}
+		foreach (CardWidget cardWidget in _cardWidgets)
+		{
+			UnityEngine.Object.Destroy(cardWidget.gameObject);
+		}
+		_exhibitWidgets.Clear();
+		_cardWidgets.Clear();
+		OptionWidget[] array = optionWidgets;
+		for (int num = 0; num < array.Length; num++)
+		{
+			array[num].IsThisSourceActive = false;
+		}
+	}
+
+	[UsedImplicitly]
+	[RuntimeCommand("enableSkipAll", "")]
+	public void EnableSkipAll()
+	{
+		_canSkipAll = true;
+	}
+
+	[RuntimeCommand("wait", "")]
+	[UsedImplicitly]
+	public IEnumerator Wait(float seconds)
+	{
+		yield return new WaitForSeconds(seconds);
+	}
+
+	[UsedImplicitly]
+	[RuntimeCommand("jump", "")]
+	public void Jump(string nodeName)
+	{
+		_dialogRunner.Jump(nodeName);
+	}
+
+	[UsedImplicitly]
+	[RuntimeCommand("varLine", "")]
+	public void VarLine(string varName)
+	{
+		_nextLineAsVariable = "$" + varName;
+	}
+
+	[RuntimeCommand("showInstantly", "")]
+	[UsedImplicitly]
+	public void ShowInstantly()
+	{
+		_showNextLineInstantly = true;
+	}
+
+	[RuntimeCommand("noWait", "")]
+	[UsedImplicitly]
+	public void NoWait()
+	{
+		_noWait = true;
+	}
+
+	[RuntimeCommand("optionCard", "")]
+	[UsedImplicitly]
+	public void OptionCard(int index, string cardId, bool isUpgraded = false)
+	{
+		Card card = LBoL.Core.Library.CreateCard(cardId);
+		if (isUpgraded)
+		{
+			card.Upgrade();
+		}
+		GameRun?.UpgradeNewDeckCardOnFlags(card);
+		GetOptionDataCache(index - 1).AddCard(card);
+		GameMaster.RevealCard(cardId);
+	}
+
+	[RuntimeCommand("optionExhibit", "")]
+	[UsedImplicitly]
+	public void OptionExhibit(int index, string exhibitId)
+	{
+		GetOptionDataCache(index - 1).AddExhibit(LBoL.Core.Library.CreateExhibit(exhibitId));
+		GameMaster.RevealExhibit(exhibitId);
+	}
+
+	[RuntimeCommand("optionEffect", "")]
+	[UsedImplicitly]
+	public void OptionEffect(int index, string effectName)
+	{
+		GetOptionDataCache(index - 1).AddStatusEffect(LBoL.Core.Library.CreateStatusEffect(effectName));
+	}
+
+	[RuntimeCommand("optionKeyword", "")]
+	[UsedImplicitly]
+	public void OptionKeyword(int index, string keyword)
+	{
+		GetOptionDataCache(index - 1).AddKeyword(EnumHelper<Keyword>.Parse(keyword));
+	}
+
+	[RuntimeCommand("optionActive", "")]
+	[UsedImplicitly]
+	public void OptionActive(int index, bool active)
+	{
+		GetOptionDataCache(index - 1).IsActive = active;
+	}
+
+	[RuntimeCommand("optionTooltip", "")]
+	[UsedImplicitly]
+	public void OptionTooltip(int index, string title, string content)
+	{
+		GetOptionDataCache(index - 1).AddTooltip(title, content);
+	}
+
+	[UsedImplicitly]
+	[RuntimeCommand("sfx", "")]
+	public void PlaySfx(string audioName)
+	{
+		AudioManager.PlaySfx(audioName);
+	}
+
+	[UsedImplicitly]
+	[RuntimeCommand("uiSound", "")]
+	public void PlayUiSound(string audioName)
+	{
+		AudioManager.PlayUi(audioName);
+	}
+
+	[UsedImplicitly]
+	[RuntimeCommand("shake", "")]
+	public void Shake(int shakeLevel = 0)
+	{
+		GameDirector.ShakeUi(shakeLevel);
+	}
+
+	[RuntimeCommand("setAdventure", "")]
+	[UsedImplicitly]
+	public void SetAdventureAndTitle(string adventureName)
+	{
+		_currentAdventureName = adventureName;
+		_nextLineAsAdventureTitle = true;
+	}
+
+	[UsedImplicitly]
+	[RuntimeCommand("setAdventureImage", "")]
+	public void SetAdventureImage(string suffix, int slotIndex = 0, float alpha = 1f)
+	{
+		if (_currentAdventureName == null)
+		{
+			Debug.Log("Cannot set adventure image without currentAdventureName, call <<setAdventure>> first");
+			return;
+		}
+		Sprite sprite = ResourcesHelper.LoadAdventureImage(_currentAdventureName + suffix);
+		SetAdventureSprite(sprite, slotIndex, alpha);
+	}
+
+	[RuntimeCommand("setAdventureImageAlpha", "")]
+	[UsedImplicitly]
+	public void SetAdventureImageAlpha(float alpha, int slotIndex = 0, bool front = true)
+	{
+		if (_advSlots.TryGetValue(slotIndex, out var result))
+		{
+			result.GetImage(front).color = new Color(1f, 1f, 1f, alpha);
+		}
+		else
+		{
+			Debug.LogError($"Cannot find adventure slot {slotIndex}");
+		}
+	}
+
+	[RuntimeCommand("fadeAdventureImageAlpha", "")]
+	[UsedImplicitly]
+	public IEnumerator FadeAdventureImageAlpha(float alpha, float time, int slotIndex = 0, bool front = true)
+	{
+		if (_advSlots.TryGetValue(slotIndex, out var result))
+		{
+			yield return result.GetImage(front).DOFade(alpha, time).WaitForCompletion();
+		}
+		else
+		{
+			Debug.LogError($"Cannot find adventure slot {slotIndex}");
+		}
+	}
+
+	[UsedImplicitly]
+	[RuntimeCommand("crossfadeAdventureImage", "")]
+	public IEnumerator CrossfadeAdventureImage(string suffix, float time, int slotIndex = 0)
+	{
+		if (_advSlots.TryGetValue(slotIndex, out var slot))
+		{
+			Sprite sprite = ResourcesHelper.LoadAdventureImage(_currentAdventureName + suffix);
+			if (slot.IsActive)
+			{
+				slot.BackImage.sprite = sprite;
+				slot.BackImage.gameObject.SetActive(value: true);
+				yield return slot.FrontImage.DOFade(0f, time).WaitForCompletion();
+				slot.FrontImage.sprite = sprite;
+				slot.FrontImage.color = Color.white;
+				slot.BackImage.sprite = null;
+				slot.BackImage.gameObject.SetActive(value: false);
+			}
+			else
+			{
+				slot.IsActive = true;
+				slot.FrontImage.sprite = sprite;
+				yield return slot.FrontImage.DOFade(1f, time).From(0f).WaitForCompletion();
+			}
+		}
+		else
+		{
+			Debug.LogError($"Cannot find adventure slot {slotIndex}");
+		}
+	}
+
+	[RuntimeCommand("clearAdventureImage", "")]
+	[UsedImplicitly]
+	public void ClearAdventureImage(int slotIndex = 0)
+	{
+		if (_advSlots.TryGetValue(slotIndex, out var result))
+		{
+			result.Clear();
+		}
+		else
+		{
+			Debug.LogError($"Cannot find adventure slot {slotIndex}");
+		}
+	}
+
+	private void SetAdventureSprite(Sprite sprite, int slotIndex, float alpha = 1f, bool front = true)
+	{
+		if (!_advSlots.TryGetValue(slotIndex, out var result))
+		{
+			Debug.LogError($"Cannot find adventure slot {slotIndex}");
+			return;
+		}
+		if (sprite == null)
+		{
+			result.Clear();
+			return;
+		}
+		adventureFrame.gameObject.SetActive(value: true);
+		adventureTitle.gameObject.SetActive(value: true);
+		Image image = result.GetImage(front);
+		image.sprite = sprite;
+		image.color = new Color(1f, 1f, 1f, alpha);
+		result.IsActive = true;
+	}
+
+	[RuntimeCommand("showPlayer", "")]
+	[UsedImplicitly]
+	public IEnumerator ShowPlayer(string slotName, string defaultSprite = "normal")
+	{
+		return ShowCharacter(slotName, GameRun.Player, defaultSprite);
+	}
+
+	[RuntimeCommand("showEnemy", "")]
+	[UsedImplicitly]
+	public IEnumerator ShowEnemy(string slotName, string enemyId, string defaultSprite = "normal")
+	{
+		EnemyUnit unit = LBoL.Core.Library.CreateEnemyUnit(enemyId);
+		return ShowCharacter(slotName, unit, defaultSprite);
+	}
+
+	[RuntimeCommand("hide", "")]
+	[UsedImplicitly]
+	public IEnumerator Hide(string slotName)
+	{
+		return HideCharacter(slotName);
+	}
+
+	[RuntimeCommand("l", "")]
+	[UsedImplicitly]
+	public IEnumerator HighlightL(string spriteName = null)
+	{
+		return HighlightSlots(("l", spriteName));
+	}
+
+	[RuntimeCommand("r", "")]
+	[UsedImplicitly]
+	public IEnumerator HighlightR(string spriteName = null)
+	{
+		return HighlightSlots(("r", spriteName));
+	}
+
+	[RuntimeCommand("highlight", "")]
+	[UsedImplicitly]
+	public IEnumerator Highlight(params string[] slotsAndSprites)
+	{
+		(string, string)[] array = new (string, string)[slotsAndSprites.Length];
+		for (int i = 0; i < slotsAndSprites.Length; i++)
+		{
+			string text = slotsAndSprites[i];
+			int num = text.IndexOf(':');
+			(string, string) valueTuple;
+			if (num < 0)
+			{
+				valueTuple = (text, null);
+			}
+			else
+			{
+				int length = num - 0;
+				string item = text.Substring(0, length);
+				int length2 = text.Length;
+				length = num + 1;
+				int length3 = length2 - length;
+				valueTuple = (item, text.Substring(length, length3));
+			}
+			(string slot, string sprite) pair = valueTuple;
+			if (array.Any(((string slot, string sprite) p) => p.slot == pair.slot))
+			{
+				throw new ArgumentException("Duplicated slot name: " + pair.slot);
+			}
+			array[i] = pair;
+		}
+		return HighlightSlots(array);
+	}
+
+	[RuntimeCommand("lPlayerName", "")]
+	[UsedImplicitly]
+	public void LeftPlayerName()
+	{
+		_nextLineCharacterName = new NextLineCharacterName(GameRun.Player.NarrativeName, left: true);
+	}
+
+	[UsedImplicitly]
+	[RuntimeCommand("rPlayerName", "")]
+	public void RightPlayerName()
+	{
+		_nextLineCharacterName = new NextLineCharacterName(GameRun.Player.NarrativeName, left: false);
+	}
+
+	[RuntimeCommand("lEnemyName", "")]
+	[UsedImplicitly]
+	public void LeftEnemyName(string enemyId)
+	{
+		EnemyUnit enemyUnit = LBoL.Core.Library.CreateEnemyUnit(enemyId);
+		_nextLineCharacterName = new NextLineCharacterName(enemyUnit.NarrativeName, left: true);
+	}
+
+	[RuntimeCommand("rEnemyName", "")]
+	[UsedImplicitly]
+	public void RightEnemyName(string enemyId)
+	{
+		EnemyUnit enemyUnit = LBoL.Core.Library.CreateEnemyUnit(enemyId);
+		_nextLineCharacterName = new NextLineCharacterName(enemyUnit.NarrativeName, left: false);
+	}
+
+	[RuntimeCommand("enemyTitle", "")]
+	[UsedImplicitly]
+	public void EnemyTitle(string enemyId)
+	{
+		enemyTitleRoot.transform.localPosition = new Vector3(-650f, 400f);
+		EnemyTitleHandler(enemyId);
+	}
+
+	[RuntimeCommand("enemyTitleR", "")]
+	[UsedImplicitly]
+	public void EnemyTitleR(string enemyId)
+	{
+		enemyTitleRoot.transform.localPosition = new Vector3(1000f, -440f);
+		EnemyTitleHandler(enemyId);
+	}
+
+	private void EnemyTitleHandler(string enemyId)
+	{
+		EnemyUnit enemyUnit = LBoL.Core.Library.CreateEnemyUnit(enemyId);
+		StartCoroutine(ShowEnemyTitle(enemyUnit.FullName, enemyUnit.Title));
+	}
+
+	[RuntimeCommand("enemyAppear", "")]
+	[UsedImplicitly]
+	public IEnumerator CharacterEnter(int index)
+	{
+		GameDirector.RevealEnemy(index);
+		yield return new WaitForSeconds(0.5f);
+	}
+
+	[UsedImplicitly]
+	[RuntimeCommand("stopBgm", "")]
+	public void StopBgm()
+	{
+		AudioManager.FadeOutBgm(1f);
+	}
+
+	[UsedImplicitly]
+	[RuntimeCommand("bgm", "")]
+	public void PlayBgm(string bgmName)
+	{
+		AudioManager.PlayBgm(bgmName);
+	}
+
+	[RuntimeCommand("bgmStage", "")]
+	[UsedImplicitly]
+	public void PlayStageBgm()
+	{
+		AudioManager.EnterLayer0();
+	}
+
+	[RuntimeCommand("bgmElite", "")]
+	[UsedImplicitly]
+	public void PlayEliteBgm()
+	{
+		AudioManager.PlayEliteBgm();
+	}
+
+	[RuntimeCommand("bgmBoss", "")]
+	[UsedImplicitly]
+	public void PlayBossBgm()
+	{
+		AudioManager.PlayBossBgm();
+	}
+
+	[RuntimeCommand("battle", "")]
+	[UsedImplicitly]
+	public IEnumerator RunBattle(string enemyGroupName, bool reopenVnPanel = true)
+	{
+		yield return UiManager.ShowLoading(0.1f).ToCoroutine();
+		EnemyGroup group = LBoL.Core.Library.GenerateEnemyGroup(GameRun, enemyGroupName);
+		GameDirector.MovePlayer(group.PlayerRootV2);
+		foreach (EnemyUnit item in group)
+		{
+			yield return GameDirector.LoadEnemyAsync(item, group.FormationName).ToCoroutine();
+		}
+		root.SetActive(value: false);
+		UiManager.Hide<BackgroundPanel>();
+		yield return UiManager.HideLoading(0.1f).ToCoroutine();
+		yield return GameMaster.BattleFlow(group);
+		GameDirector.ClearEnemies();
+		if (reopenVnPanel)
+		{
+			root.SetActive(value: true);
+		}
+	}
+
+	[RuntimeCommand("setVisible", "")]
+	[UsedImplicitly]
+	public void SetVisible(bool visible)
+	{
+		root.SetActive(visible);
+	}
+
+	[UsedImplicitly]
+	[RuntimeCommand("showRewards", "")]
+	public IEnumerator ShowRewards()
+	{
+		Station currentStation = GameRun.CurrentStation;
+		RewardPanel rewardPanel = UiManager.GetPanel<RewardPanel>();
+		rewardPanel.Show(new ShowRewardContent
+		{
+			Station = currentStation,
+			ShowNextButton = true
+		});
+		yield return new WaitWhile(() => rewardPanel.IsVisible);
+		SetNextButton(active: false);
+	}
+
+	[UsedImplicitly]
+	[RuntimeCommand("hideBackground", "")]
+	public void HideBackground()
+	{
+		UiManager.Hide<BackgroundPanel>();
+	}
+
+	public void ResetComic()
+	{
+		SimpleSlot simpleSlot = _simpleSlots["bg"];
+		simpleSlot.IsActive = true;
+		Image image = simpleSlot.Image;
+		image.sprite = null;
+		image.color = Color.white;
+		image.DOFade(1f, 0.1f).From(0f);
+		_comicPhase = 0;
+		AllScreenMode = true;
+		ClearAllSlotsExpectBackground();
+	}
+
+	private void ClearAllSlotsExpectBackground()
+	{
+		foreach (SimpleSlot value in _simpleSlots.Values)
+		{
+			if (value.Name != "bg")
+			{
+				value.Clear();
+			}
+		}
+	}
+
+	[RuntimeCommand("nextComic", "")]
+	[UsedImplicitly]
+	public IEnumerator NextComic()
+	{
+		_activeText.text = string.Empty;
+		_comicPhase++;
+		switch (_comicPhase)
+		{
+		case 1:
+			LoadComic("c1", "11");
+			break;
+		case 2:
+			LoadComic("c2", "12");
+			break;
+		case 3:
+			LoadComic("c3", "13");
+			if (!Skipping)
+			{
+				yield return new WaitForSeconds(0.5f);
+			}
+			LoadComic("c4", "13a");
+			if (!Skipping)
+			{
+				PlayUiSound("PosterLaunch");
+			}
+			break;
+		case 4:
+			LoadComic("cd", "13b", fadeIn: false);
+			PosterRotateIn(Skipping);
+			break;
+		case 5:
+			ClearAllSlotsExpectBackground();
+			LoadComic("c1", "21");
+			if (!Skipping)
+			{
+				yield return new WaitForSeconds(1f);
+			}
+			LoadComic("c2", "22");
+			break;
+		case 6:
+			LoadComic("c3", "23");
+			if (!Skipping)
+			{
+				yield return new WaitForSeconds(1f);
+			}
+			LoadComic("c4", "24");
+			if (!Skipping)
+			{
+				yield return new WaitForSeconds(1.5f);
+			}
+			LoadComic("c5", "24a");
+			break;
+		case 7:
+			ClearAllSlotsExpectBackground();
+			LoadComic("c1", "31");
+			break;
+		case 8:
+			LoadComic("c2", "32");
+			break;
+		case 9:
+			LoadComic("c3", "32a");
+			break;
+		case 10:
+			ClearAllSlotsExpectBackground();
+			LoadComic("c1", "41");
+			LoadComic("c2", "41a", fadeIn: false);
+			LoadComic("c3", "41b");
+			OrbEnter(Skipping);
+			if (!Skipping)
+			{
+				yield return new WaitForSeconds(1f);
+			}
+			LoadComic("c4", "42");
+			break;
+		case 11:
+			LoadComic("c5", "43");
+			LoadComic("c6", "43a", fadeIn: false);
+			StartBranchBlink(Skipping);
+			break;
+		case 12:
+			LoadComic("c7", "44");
+			EndBranchBlink();
+			break;
+		case 13:
+			ClearAllSlotsExpectBackground();
+			LoadComic("c1", "51");
+			break;
+		case 14:
+			LoadComic("c2", "52");
+			if (!Skipping)
+			{
+				yield return new WaitForSeconds(1f);
+			}
+			LoadComic("c3", "53");
+			break;
+		}
+	}
+
+	private void LoadComic(string slotName, string comicName, bool fadeIn = true)
+	{
+		Sprite sprite = Resources.Load<Sprite>("Sprite/StoryComic/Opening/" + comicName);
+		if (sprite == null)
+		{
+			Debug.LogError("Comic sprite not found: " + comicName);
+		}
+		bool flag = false;
+		foreach (SimpleSlot value in _simpleSlots.Values)
+		{
+			if (value.Name == slotName)
+			{
+				value.Image.sprite = sprite;
+				value.Image.gameObject.SetActive(value: true);
+				if (fadeIn)
+				{
+					value.Image.DOFade(1f, 0.1f).From(0f);
+				}
+				flag = true;
+				break;
+			}
+		}
+		if (!flag)
+		{
+			Debug.LogWarning("Not found slot name: " + slotName);
+		}
+	}
+
+	private void PosterRotateIn(bool skipping)
+	{
+		Image image = _simpleSlots["cd"].Image;
+		DOTween.Sequence().Join(image.transform.DOScale(1f, 0.3f).From(0.2f).SetEase(Ease.InSine)).Join(image.transform.DOLocalRotate(Vector3.zero, 0.3f).From(new Vector3(0f, 0f, 1000f)).SetEase(Ease.InSine))
+			.OnComplete(() =>
+			{
+				if (!skipping)
+				{
+					PlayUiSound("PosterHit");
+				}
+				simpleSlotRoot.DOShakePosition(0.2f, 200f, 20);
+			})
+			.SetUpdate(isIndependentUpdate: true)
+			.SetAutoKill(autoKillOnCompletion: true);
+	}
+
+	private void OrbEnter(bool skipping)
+	{
+		Image image = _simpleSlots["c2"].Image;
+		image.transform.localPosition = new Vector3(350f, -280f);
+		DOTween.Sequence().AppendCallback(() =>
+		{
+			if (!skipping)
+			{
+				PlayUiSound("OrbEnter");
+			}
+		}).AppendInterval(0.4f)
+			.Append(image.transform.DOLocalMove(Vector3.zero, 0.4f).SetEase(Ease.OutCubic))
+			.SetAutoKill(autoKillOnCompletion: true)
+			.SetUpdate(isIndependentUpdate: true);
+	}
+
+	private void StartBranchBlink(bool skipping)
+	{
+		Image image = _simpleSlots["c6"].Image;
+		DOTween.Sequence().Append(image.DOFade(1f, 0.1f).From(0f)).AppendCallback(() =>
+		{
+			if (!skipping)
+			{
+				PlayUiSound("BranchBlink");
+			}
+		})
+			.AppendInterval(0.1f)
+			.Append(image.DOFade(0f, 0.1f))
+			.AppendInterval(0.1f)
+			.SetLoops(3)
+			.SetAutoKill(autoKillOnCompletion: true)
+			.SetUpdate(isIndependentUpdate: true);
+	}
+
+	private void EndBranchBlink()
+	{
+		_simpleSlots["c6"].Image.gameObject.SetActive(value: false);
+	}
+}

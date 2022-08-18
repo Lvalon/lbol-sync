@@ -1,0 +1,17 @@
+using System;
+using LBoL.Core;
+using LBoL.Core.Adventures;
+
+namespace LBoL.EntityLib.Adventures.Stage1;
+
+[AdventureInfo(WeighterType = typeof(MystiaBbqWeighter))]
+public sealed class MystiaBbq : Adventure
+{
+	private class MystiaBbqWeighter : IAdventureWeighter
+	{
+		public float WeightFor(Type type, GameRunController gameRun)
+		{
+			return (gameRun.Player.MaxHp - gameRun.Player.Hp >= 20 || gameRun.Player.Power < gameRun.Player.MaxPower) ? 1 : 0;
+		}
+	}
+}

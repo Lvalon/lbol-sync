@@ -1,0 +1,64 @@
+using System;
+
+namespace LBoL.Base;
+
+[Flags]
+public enum Keyword : ulong
+{
+	None = 0uL,
+	[Keyword(AutoAppend = false)]
+	Basic = 1uL,
+	[Keyword(AutoAppend = false, IsVerbose = true)]
+	Ability = 2uL,
+	[Keyword(AutoAppend = false, IsVerbose = true)]
+	Misfortune = 4uL,
+	Unremovable = 8uL,
+	Tool = 0x10uL,
+	Copy = 0x20uL,
+	[Keyword(IsVerbose = true)]
+	Accuracy = 0x100uL,
+	[Keyword(AutoAppend = false, IsVerbose = true)]
+	Block = 0x200uL,
+	[Keyword(AutoAppend = false, IsVerbose = true)]
+	Shield = 0x400uL,
+	[Keyword(AutoAppend = false, IsVerbose = true)]
+	Philosopher = 0x800uL,
+	[Keyword(AutoAppend = false, IsVerbose = true)]
+	Upgrade = 0x1000uL,
+	[Keyword(AutoAppend = false, IsVerbose = true)]
+	Power = 0x2000uL,
+	Forbidden = 0x10000uL,
+	Exile = 0x20000uL,
+	Ethereal = 0x40000uL,
+	Initial = 0x80000uL,
+	Retain = 0x100000uL,
+	TempRetain = 0x200000uL,
+	Replenish = 0x400000uL,
+	Purified = 0x800000uL,
+	[Keyword(AutoAppend = false, IsVerbose = true)]
+	Debut = 0x1000000uL,
+	[Keyword(AutoAppend = false)]
+	Instinct = 0x2000000uL,
+	[Keyword(AutoAppend = false)]
+	XCost = 0x4000000uL,
+	[Keyword(AutoAppend = false)]
+	Synergy = 0x8000000uL,
+	[Keyword(AutoAppend = false)]
+	Scry = 0x100000000uL,
+	[Keyword(AutoAppend = false)]
+	Purify = 0x200000000uL,
+	[Keyword(AutoAppend = false, IsVerbose = true)]
+	Expel = 0x400000000uL,
+	[Keyword(AutoAppend = false)]
+	Morph = 0x800000000uL,
+	[Keyword(AutoAppend = false)]
+	TempMorph = 0x1000000000uL,
+	[Keyword(AutoAppend = false)]
+	Overdrive = 0x2000000000uL,
+	[Keyword(AutoAppend = false)]
+	Grow = 0x4000000000uL,
+	[Keyword(AutoAppend = false)]
+	Benwo = 0x8000000000uL,
+	[Keyword(AutoAppend = false)]
+	Chaowo = 0x10000000000uL
+}

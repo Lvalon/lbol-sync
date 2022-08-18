@@ -1,0 +1,61 @@
+// Declared variables (initial values):
+// <<declare $exhibitReward = "">>
+// <<declare $wolfFur = "">>
+// <<declare $wolfFurName = "">>
+// <<declare $powerGain = 0>>
+
+title: Main
+---
+<<set $powerGain to adventureRandom(30, 40)>>
+<<setAdventure {getAdventureName()}>>
+(no English text) #line:0d8106d
+<<setAdventureImage "">>
+<<enemyTitle Kagerou>>
+<<lEnemyName Kagerou>>
+(no English text) #line:035e5a2
+<<lEnemyName Kagerou>>
+(no English text) #line:0d31645
+<<optionCard 1 {$wolfFur}>>
+-> (no English text) #line:09559cc
+    <<if getPlayerId() == "Reimu">>
+        <<lPlayerName>>
+        (no English text) #line:0b52d4a
+    <<elseif getPlayerId() == "Marisa">>
+        <<lPlayerName>>
+        (no English text) #line:081ac28
+    <<elseif getPlayerId() == "Sakuya">>
+        <<lPlayerName>>
+        (no English text) #line:05edfc7
+    <<endif>>
+    <<crossfadeAdventureImage "2" 0.2>>
+    <<lEnemyName Kagerou>>
+    (no English text) #line:0d416e0
+    <<exhibitReward>>
+    <<gainExhibit {$exhibitReward}>>
+    <<if getPlayerId() == "Sakuya">>
+        <<lPlayerName>>
+        (no English text) #line:0bae5c2
+    <<else>>
+        <<lPlayerName>>
+        (no English text) #line:05164d7
+    <<endif>>
+    <<gainCards {$wolfFur}>>
+-> (no English text) #line:05b62f1
+    <<gainPower {$powerGain}>>
+    <<if getPlayerId() == "Reimu">>
+        <<lPlayerName>>
+        (no English text) #line:0de07bc
+        <<lEnemyName Kagerou>>
+        (no English text) #line:0ec7798
+    <<elseif getPlayerId() == "Marisa">>
+        <<lPlayerName>>
+        (no English text) #line:0668b2a
+        <<lEnemyName Kagerou>>
+        (no English text) #line:0d0e5fe
+    <<elseif getPlayerId() == "Sakuya">>
+        <<lPlayerName>>
+        (no English text) #line:048e49c
+        <<lEnemyName Kagerou>>
+        (no English text) #line:0db19aa
+    <<endif>>
+===

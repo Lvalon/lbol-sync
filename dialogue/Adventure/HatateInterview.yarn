@@ -1,0 +1,64 @@
+// Declared variables (initial values):
+// <<declare $newsPositive = "">>
+// <<declare $newsPositiveName = "">>
+// <<declare $newsNegative = "">>
+// <<declare $newsNegativeName = "">>
+// <<declare $befuddledLife = "">>
+// <<declare $befuddledLifeName = "">>
+// <<declare $newsEntertainment = "">>
+// <<declare $newsEntertainmentName = "">>
+// <<declare $newsTidbit = "">>
+// <<declare $newsTidbitName = "">>
+// <<declare $moneyGain = 0>>
+// <<declare $hpGain = 0>>
+
+title: Main
+---
+<<set $moneyGain to adventureRandom(140, 150)>>
+<<set $hpGain to adventureRandom(30, 35)>>
+<<setAdventure {getAdventureName()}>>
+(no English text) #line:0b93a0e
+<<setAdventureImage "">>
+<<enemyTitle Hatate>>
+<<lEnemyName Hatate>>
+(no English text) #line:08250c8
+<<lEnemyName Hatate>>
+(no English text) #line:0fed9a3
+-> (no English text) #line:0ffc3c5
+    <<optionCard 1 {$newsPositive}>>
+    <<optionCard 2 {$newsNegative}>>
+    <<optionCard 3 {$newsEntertainment}>>
+    <<optionCard 3 {$befuddledLife}>>
+    <<optionCard 4 {$newsTidbit}>>
+    <<lEnemyName Hatate>>
+    (no English text) #line:0f1ab7b
+    -> (no English text) #line:0c26759
+        <<lEnemyName Hatate>>
+        (no English text) #line:093187e
+        (no English text) #line:0e860d0
+        <<gainCards {$newsPositive}>>
+    -> (no English text) #line:01f1aca
+        <<lEnemyName Hatate>>
+        (no English text) #line:0e688d4
+        <<gainMoney {$moneyGain}>>
+        (no English text) #line:02a8586
+        <<gainCards {$newsNegative}>>
+    -> (no English text) #line:018ba4d
+        <<lEnemyName Hatate>>
+        (no English text) #line:02ca266
+        <<gainCards {$newsEntertainment}>>
+        <<lPlayerName>>
+        (no English text) #line:062320e
+        <<gainCards {$befuddledLife}>>
+    -> (no English text) #line:0680a62
+        <<lEnemyName Hatate>>
+        (no English text) #line:0db4c31
+        <<gainCards {$newsTidbit}>>
+        (no English text) #line:08f2904
+        <<heal {$hpGain}>>
+-> (no English text) #line:0b1bfc1
+    <<lPlayerName>>
+    (no English text) #line:070965c
+    <<lEnemyName Hatate>>
+    (no English text) #line:0fe3a32
+===

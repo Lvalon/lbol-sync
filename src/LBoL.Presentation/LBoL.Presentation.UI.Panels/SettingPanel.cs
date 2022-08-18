@@ -1,0 +1,593 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using Cysharp.Threading.Tasks;
+using DG.Tweening;
+using LBoL.Base.Extensions;
+using LBoL.Core;
+using LBoL.Core.SaveData;
+using LBoL.Presentation.I10N;
+using LBoL.Presentation.UI.Dialogs;
+using LBoL.Presentation.UI.ExtraWidgets;
+using LBoL.Presentation.UI.Widgets;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace LBoL.Presentation.UI.Panels;
+
+public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
+{
+	private class LocaleItem
+	{
+		public int Index { get; set; }
+
+		public string Name { get; set; }
+
+		public Locale Locale { get; set; }
+	}
+
+	[Header("主设置引用")]
+	[SerializeField]
+	private TMP_Dropdown resolutionDropdown;
+
+	[SerializeField]
+	private SwitchWidget fullScreenDropdown;
+
+	[SerializeField]
+	private TMP_Dropdown localeDropdown;
+
+	[SerializeField]
+	private Slider masterVolumeSlider;
+
+	[SerializeField]
+	private TextMeshProUGUI masterVolumeText;
+
+	[SerializeField]
+	private Slider bgmVolumeSlider;
+
+	[SerializeField]
+	private TextMeshProUGUI bgmVolumeText;
+
+	[SerializeField]
+	private Slider uiVolumeSlider;
+
+	[SerializeField]
+	private TextMeshProUGUI uiVolumeText;
+
+	[SerializeField]
+	private Slider sfxVolumeSlider;
+
+	[SerializeField]
+	private TextMeshProUGUI sfxVolumeText;
+
+	[SerializeField]
+	private SwitchWidget backgroundMuteToggle;
+
+	[SerializeField]
+	private Button backgroundHideButton;
+
+	[SerializeField]
+	[Header("分页栏引用")]
+	private List<CanvasGroup> tabs;
+
+	[SerializeField]
+	private GameObject mainMenuGroup;
+
+	[SerializeField]
+	private GameObject inGameGroup;
+
+	[SerializeField]
+	private Button reenterStationButton;
+
+	[SerializeField]
+	[Header("偏好设置引用")]
+	private Transform keyWordParent;
+
+	[SerializeField]
+	private SwitchWidget turboModeSwitch;
+
+	[SerializeField]
+	private SwitchWidget keywordSwitch;
+
+	[SerializeField]
+	private SwitchWidget showIllustratorSwitch;
+
+	[SerializeField]
+	private SwitchWidget tooltipSizeSwitch;
+
+	[SerializeField]
+	private SwitchWidget showXCostWarningSwitch;
+
+	[SerializeField]
+	private TMP_Dropdown hintLevelDropdown;
+
+	[SerializeField]
+	[Header("按键设置引用")]
+	private TextMeshProUGUI hintDebug;
+
+	private (int x, int y)[] _resolutions;
+
+	private readonly FullScreenMode[] _fullScreenModes = new FullScreenMode[2]
+	{
+		FullScreenMode.Windowed,
+		FullScreenMode.FullScreenWindow
+	};
+
+	private readonly List<LocaleItem> _locales = new List<LocaleItem>
+	{
+		new LocaleItem
+		{
+			Index = 0,
+			Name = "English",
+			Locale = Locale.En
+		},
+		new LocaleItem
+		{
+			Index = 1,
+			Name = "简体中文",
+			Locale = Locale.ZhHans
+		},
+		new LocaleItem
+		{
+			Index = 2,
+			Name = "繁體中文",
+			Locale = Locale.ZhHant
+		},
+		new LocaleItem
+		{
+			Index = 3,
+			Name = "日本語",
+			Locale = Locale.Ja
+		}
+	};
+
+	private CanvasGroup _canvasGroup;
+
+	private const float RecommendMaster = 80f;
+
+	private const float RecommendMusic = 50f;
+
+	private const float RecommendUi = 100f;
+
+	private const float RecommendSfx = 100f;
+
+	private bool sfxPlaying;
+
+	private float sfxTimer;
+
+	private bool uiPlaying;
+
+	private float uiTimer;
+
+	private int _tabIndex;
+
+	private float tweenTime = 0.3f;
+
+	private float tweenMoveX = 1600f;
+
+	public override PanelLayer Layer => PanelLayer.Top;
+
+	private void ResetWindowSettings()
+	{
+		_resolutions = Screen.resolutions.Where((Resolution resolution) =>
+		{
+			Resolution resolution2 = resolution;
+			int num2 = resolution2.width * 9;
+			resolution2 = resolution;
+			return num2 == resolution2.height * 16;
+		}).Select((Resolution resolution) =>
+		{
+			Resolution resolution2 = resolution;
+			int width = resolution2.width;
+			resolution2 = resolution;
+			return (width: width, height: resolution2.height);
+		}).Distinct()
+			.ToArray();
+		resolutionDropdown.ClearOptions();
+		resolutionDropdown.AddOptions(_resolutions.Select(((int x, int y) res) => $"{res.x} x {res.y}").ToList());
+		int num = CollectionsExtensions.IndexOf(_resolutions, (Screen.width, Screen.height));
+		if (num < 0)
+		{
+			Debug.LogError($"Current resolution ({Screen.width}x{Screen.height}) not in resolutions");
+			num = 0;
+		}
+		resolutionDropdown.SetValueWithoutNotify(num);
+		fullScreenDropdown.SetValueWithoutNotifier(Screen.fullScreen);
+	}
+
+	private void ResetAudioSettings()
+	{
+		masterVolumeSlider.value = AudioManager.MasterVolume;
+		masterVolumeText.text = (AudioManager.MasterVolume * 100f).RoundToInt() + "%";
+		bgmVolumeSlider.value = AudioManager.BgmVolume;
+		bgmVolumeText.text = (AudioManager.BgmVolume * 100f).RoundToInt() + "%";
+		uiVolumeSlider.value = AudioManager.UiVolume;
+		uiVolumeText.text = (AudioManager.UiVolume * 100f).RoundToInt() + "%";
+		sfxVolumeSlider.value = AudioManager.SfxVolume;
+		sfxVolumeText.text = (AudioManager.SfxVolume * 100f).RoundToInt() + "%";
+		backgroundMuteToggle.SetValueWithoutNotifier(AudioManager.IsBackgroundMute);
+	}
+
+	private void ResetPreferenceSettings()
+	{
+		turboModeSwitch.SetValueWithoutNotifier(GameMaster.IsTurboMode);
+		keywordSwitch.SetValueWithoutNotifier(GameMaster.ShowVerboseKeywords);
+		showIllustratorSwitch.SetValueWithoutNotifier(GameMaster.ShowIllustrator);
+		tooltipSizeSwitch.SetValueWithoutNotifier(GameMaster.IsLargeTooltips);
+		showXCostWarningSwitch.SetValueWithoutNotifier(GameMaster.ShowXCostEmptyUseWarning);
+		int hintLevel = (int)GameMaster.HintLevel;
+		if (hintLevel >= 0 && hintLevel < 3)
+		{
+			hintLevelDropdown.SetValueWithoutNotify(hintLevel);
+		}
+		else
+		{
+			Debug.Log($"Invalid hint level: {GameMaster.HintLevel}");
+		}
+	}
+
+	protected override void OnShowing(SettingsPanelType payload)
+	{
+		ResetWindowSettings();
+		ResetAudioSettings();
+		ResetPreferenceSettings();
+		localeDropdown.ClearOptions();
+		localeDropdown.AddOptions(_locales.Select((LocaleItem l) => l.Name).ToList());
+		localeDropdown.SetValueWithoutNotify(_locales.FindIndex((LocaleItem l) => l.Locale == Localization.CurrentLocale));
+		switch (payload)
+		{
+		case SettingsPanelType.MainMenu:
+			mainMenuGroup.SetActive(value: true);
+			inGameGroup.SetActive(value: false);
+			break;
+		case SettingsPanelType.InGame:
+			mainMenuGroup.SetActive(value: false);
+			inGameGroup.SetActive(value: true);
+			break;
+		default:
+			throw new ArgumentOutOfRangeException("payload", payload, null);
+		}
+		_canvasGroup.interactable = true;
+		UiManager.PushActionHandler(this);
+	}
+
+	protected override void OnShown()
+	{
+		base.OnShown();
+		backgroundHideButton.interactable = true;
+	}
+
+	protected override void OnHiding()
+	{
+		backgroundHideButton.interactable = false;
+		_canvasGroup.interactable = false;
+		UiManager.PopActionHandler(this);
+	}
+
+	void IInputActionHandler.OnCancel()
+	{
+		Hide();
+	}
+
+	public void UI_SetResolution(int index)
+	{
+		var (width, height) = _resolutions[index];
+		Screen.SetResolution(width, height, Screen.fullScreenMode);
+	}
+
+	public void UI_SetFullScreenMode()
+	{
+		Screen.fullScreen = fullScreenDropdown.IsOn;
+	}
+
+	public void UI_SetLocale(int index)
+	{
+		Locale locale = _locales[index].Locale;
+		if (locale != Localization.CurrentLocale)
+		{
+			StartCoroutine(CoChangeLocale(locale));
+		}
+	}
+
+	private IEnumerator CoChangeLocale(Locale locale)
+	{
+		yield return UiManager.ShowLoading(0.1f).ToCoroutine();
+		yield return UniTask.ToCoroutine(() => L10nManager.SetLocaleAsync(locale));
+		yield return UiManager.HideLoading(0.1f).ToCoroutine();
+	}
+
+	public void UI_SetMasterVolume(float value)
+	{
+		InternalSetMasterVolume(value);
+	}
+
+	private void InternalSetMasterVolume(float value)
+	{
+		AudioManager.MasterVolume = value;
+		float masterVolume = AudioManager.MasterVolume;
+		masterVolumeText.text = (masterVolume * 100f).RoundToInt() + "%";
+		PlayerPrefs.SetFloat("MasterVolume", masterVolume);
+	}
+
+	public void UI_SetBgmVolume(float value)
+	{
+		InternalSetBgmVolume(value);
+	}
+
+	private void InternalSetBgmVolume(float value)
+	{
+		AudioManager.BgmVolume = value;
+		float bgmVolume = AudioManager.BgmVolume;
+		bgmVolumeText.text = (bgmVolume * 100f).RoundToInt() + "%";
+		PlayerPrefs.SetFloat("BgmVolume", bgmVolume);
+	}
+
+	public void UI_SetUiVolume(float value)
+	{
+		InternalSetUiVolume(value);
+	}
+
+	private void InternalSetUiVolume(float value)
+	{
+		AudioManager.UiVolume = value;
+		float uiVolume = AudioManager.UiVolume;
+		uiVolumeText.text = (uiVolume * 100f).RoundToInt() + "%";
+		PlayerPrefs.SetFloat("UiVolume", uiVolume);
+	}
+
+	public void OnPointerDownPlaySampleUi()
+	{
+		if (!uiPlaying)
+		{
+			uiPlaying = true;
+			uiTimer = 0.5f;
+		}
+	}
+
+	public void OnPointerUpPlaySampleUi()
+	{
+		if (uiPlaying)
+		{
+			uiPlaying = false;
+		}
+	}
+
+	public void OnPointerDownPlaySampleSfx()
+	{
+		if (!sfxPlaying)
+		{
+			sfxPlaying = true;
+			sfxTimer = 0.5f;
+		}
+	}
+
+	public void OnPointerUpPlaySampleSfx()
+	{
+		if (sfxPlaying)
+		{
+			sfxPlaying = false;
+		}
+	}
+
+	public void UI_SetSfxVolume(float value)
+	{
+		InternalSetSfxVolume(value);
+	}
+
+	private void InternalSetSfxVolume(float value)
+	{
+		AudioManager.SfxVolume = value;
+		float sfxVolume = AudioManager.SfxVolume;
+		sfxVolumeText.text = (sfxVolume * 100f).RoundToInt() + "%";
+		PlayerPrefs.SetFloat("SfxVolume", sfxVolume);
+	}
+
+	public void UI_RecommendVolume()
+	{
+		masterVolumeSlider.value = 0.8f;
+		InternalSetMasterVolume(0.8f);
+		bgmVolumeSlider.value = 0.5f;
+		InternalSetBgmVolume(0.5f);
+		uiVolumeSlider.value = 1f;
+		InternalSetUiVolume(1f);
+		sfxVolumeSlider.value = 1f;
+		InternalSetSfxVolume(1f);
+	}
+
+	public void UI_SetBackgroundMute()
+	{
+		AudioManager.IsBackgroundMute = backgroundMuteToggle.IsOn;
+	}
+
+	public void UI_IsTurboMode(bool isOn)
+	{
+		GameMaster.IsTurboMode = isOn;
+	}
+
+	public void UI_ShowVerboseKeywords(bool isOn)
+	{
+		GameMaster.ShowVerboseKeywords = isOn;
+	}
+
+	public void UI_ShowIllustrator(bool isOn)
+	{
+		GameMaster.ShowIllustrator = isOn;
+	}
+
+	public void UI_IsLargeTooltips(bool isOn)
+	{
+		GameMaster.IsLargeTooltips = isOn;
+	}
+
+	public void UI_ShowXCostEmptyUseWarning(bool isOn)
+	{
+		GameMaster.ShowXCostEmptyUseWarning = isOn;
+	}
+
+	public void UI_ChangeHintLevel(int index)
+	{
+		GameMaster.HintLevel = (HintLevel)index;
+	}
+
+	public void UI_ResetHint()
+	{
+		UiManager.GetDialog<MessageDialog>().Show(new MessageContent
+		{
+			TextKey = "ResetHintWarning",
+			Buttons = DialogButtons.ConfirmCancel,
+			OnConfirm = () =>
+			{
+				GameMaster.ResetHints();
+			}
+		});
+	}
+
+	public void UI_Hide()
+	{
+		Hide();
+	}
+
+	public void UI_RestartBattle()
+	{
+		try
+		{
+			GameMaster.RequestReenterStation();
+			Hide();
+		}
+		catch (Exception message)
+		{
+			UiManager.GetDialog<MessageDialog>().Show(new MessageContent
+			{
+				TextKey = "CannotReenterStation",
+				Icon = MessageIcon.Error,
+				Buttons = DialogButtons.Confirm
+			});
+			Debug.LogError(message);
+		}
+	}
+
+	public void UI_LeaveGameRun()
+	{
+		UiManager.GetDialog<MessageDialog>().Show(new MessageContent
+		{
+			TextKey = "ReturnToMainMenu",
+			SubTextKey = "UnsavedWarning",
+			Buttons = DialogButtons.ConfirmCancel,
+			OnConfirm = GameMaster.LeaveGameRun
+		});
+	}
+
+	public void UI_Quit()
+	{
+		UiManager.GetDialog<MessageDialog>().Show(new MessageContent
+		{
+			TextKey = "QuitGame",
+			SubTextKey = "UnsavedWarning",
+			Buttons = DialogButtons.ConfirmCancel,
+			OnConfirm = GameMaster.QuitGame
+		});
+	}
+
+	private void Update()
+	{
+		if (sfxPlaying)
+		{
+			sfxTimer -= Time.deltaTime;
+			if (sfxTimer < 0f)
+			{
+				sfxTimer = 0.5f;
+				AudioManager.PlaySfx("SakuyaKnifeLaunch");
+			}
+		}
+		if (uiPlaying)
+		{
+			uiTimer -= Time.deltaTime;
+			if (uiTimer < 0f)
+			{
+				uiTimer = 0.5f;
+				AudioManager.PlayUi("ButtonClick0");
+			}
+		}
+	}
+
+	private void Awake()
+	{
+		hintDebug.gameObject.SetActive(value: false);
+		for (int i = 0; i < tabs.Count; i++)
+		{
+			CanvasGroup canvasGroup = tabs[i];
+			canvasGroup.gameObject.SetActive(value: true);
+			canvasGroup.blocksRaycasts = i == 0;
+			canvasGroup.alpha = ((i == 0) ? 1 : 0);
+		}
+		SimpleTooltipSource.CreateWithGeneralKey(keyWordParent.gameObject, "Explain.Title", "Setting.KeywordExplain").WithPosition(TooltipDirection.Top, TooltipAlignment.Max);
+		_canvasGroup = GetComponent<CanvasGroup>();
+	}
+
+	public override void OnLocaleChanged()
+	{
+		hintLevelDropdown.options = new List<TMP_Dropdown.OptionData>
+		{
+			new TMP_Dropdown.OptionData("Setting.Detailed".Localize()),
+			new TMP_Dropdown.OptionData("Setting.Brief".Localize()),
+			new TMP_Dropdown.OptionData("Setting.DontShow".Localize())
+		};
+		if (Singleton<GameMaster>.Instance.CurrentProfile != null)
+		{
+			int hintLevel = (int)GameMaster.HintLevel;
+			if (hintLevel >= 0 && hintLevel < 3)
+			{
+				hintLevelDropdown.SetValueWithoutNotify(hintLevel);
+			}
+			else
+			{
+				Debug.Log($"Invalid hint level: {GameMaster.HintLevel}");
+			}
+		}
+	}
+
+	public void UI_OnTabToggleChanged(Toggle item)
+	{
+		SwitchToTab(item.name switch
+		{
+			"Main" => 0, 
+			"Preference" => 1, 
+			"Key" => 2, 
+			_ => -1, 
+		});
+	}
+
+	private void SwitchToTab(int index)
+	{
+		if (index != _tabIndex)
+		{
+			AudioManager.Button();
+			AudioManager.PlayUi("Slide");
+			float num = tweenMoveX;
+			if (index > _tabIndex)
+			{
+				num = 0f - num;
+			}
+			CanvasGroup canvasGroup = tabs[_tabIndex];
+			CanvasGroup canvasGroup2 = tabs[index];
+			_tabIndex = index;
+			canvasGroup.DOKill(complete: true);
+			canvasGroup2.DOKill(complete: true);
+			canvasGroup.blocksRaycasts = false;
+			canvasGroup.transform.DOLocalMoveX(num, tweenTime).From(0f).SetEase(Ease.OutCubic)
+				.SetUpdate(isIndependentUpdate: true);
+			canvasGroup.DOFade(0f, tweenTime).SetEase(Ease.OutCubic).SetUpdate(isIndependentUpdate: true);
+			canvasGroup2.blocksRaycasts = true;
+			canvasGroup2.transform.DOLocalMoveX(0f, tweenTime).From(0f - num).SetEase(Ease.OutCubic)
+				.SetUpdate(isIndependentUpdate: true);
+			canvasGroup2.DOFade(1f, tweenTime).SetEase(Ease.OutCubic).SetUpdate(isIndependentUpdate: true);
+		}
+	}
+
+	public void SetReenterStationInteractable(bool interactable)
+	{
+		reenterStationButton.interactable = interactable;
+	}
+}

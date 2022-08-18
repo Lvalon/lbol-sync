@@ -1,0 +1,66 @@
+using System;
+using LBoL.Base;
+
+namespace LBoL.Core.Randoms;
+
+public sealed class CardTypeWeightTable
+{
+	public static readonly CardTypeWeightTable AllOnes = new CardTypeWeightTable(1f, 1f, 1f, 1f, 1f, 1f, 1f);
+
+	public static readonly CardTypeWeightTable NormalLoot = new CardTypeWeightTable(1f, 1f, 1f, 1f, 0f, 0f, 0f);
+
+	public static readonly CardTypeWeightTable OnlyAttack = new CardTypeWeightTable(1f, 0f, 0f, 0f, 0f, 0f, 0f);
+
+	public static readonly CardTypeWeightTable OnlyDefense = new CardTypeWeightTable(0f, 1f, 0f, 0f, 0f, 0f, 0f);
+
+	public static readonly CardTypeWeightTable OnlySkill = new CardTypeWeightTable(0f, 0f, 1f, 0f, 0f, 0f, 0f);
+
+	public static readonly CardTypeWeightTable OnlyAbility = new CardTypeWeightTable(0f, 0f, 0f, 1f, 0f, 0f, 0f);
+
+	public static readonly CardTypeWeightTable OnlyStatus = new CardTypeWeightTable(0f, 0f, 0f, 0f, 1f, 0f, 0f);
+
+	public static readonly CardTypeWeightTable OnlyCurse = new CardTypeWeightTable(0f, 0f, 0f, 0f, 0f, 1f, 0f);
+
+	public static readonly CardTypeWeightTable OnlyTool = new CardTypeWeightTable(0f, 0f, 0f, 0f, 0f, 0f, 1f);
+
+	public float Attack { get; }
+
+	public float Defense { get; }
+
+	public float Skill { get; }
+
+	public float Ability { get; }
+
+	public float Status { get; }
+
+	public float Curse { get; }
+
+	public float Tool { get; }
+
+	public CardTypeWeightTable(float attack, float defense, float skill, float ability, float status, float curse, float tool)
+	{
+		Attack = attack;
+		Defense = defense;
+		Skill = skill;
+		Ability = ability;
+		Status = status;
+		Curse = curse;
+		Tool = tool;
+	}
+
+	public float WeightFor(CardType cardInfoType)
+	{
+		return cardInfoType switch
+		{
+			CardType.Unknown => throw new InvalidOperationException("Try get weight for unknown typed card"), 
+			CardType.Attack => Attack, 
+			CardType.Defense => Defense, 
+			CardType.Skill => Skill, 
+			CardType.Ability => Ability, 
+			CardType.Status => Status, 
+			CardType.Misfortune => Curse, 
+			CardType.Tool => Tool, 
+			_ => throw new ArgumentOutOfRangeException("cardInfoType", cardInfoType, null), 
+		};
+	}
+}

@@ -1,0 +1,84 @@
+using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
+using LBoL.ConfigData;
+
+namespace LBoL.Core.Randoms;
+
+public sealed class CardWeightTable
+{
+	public static readonly CardWeightTable AllOnes = new CardWeightTable(RarityWeightTable.AllOnes, OwnerWeightTable.Valid, CardTypeWeightTable.AllOnes);
+
+	public static readonly CardWeightTable WithoutTool = new CardWeightTable(RarityWeightTable.AllOnes, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot);
+
+	public static readonly CardWeightTable OnlyTool = new CardWeightTable(RarityWeightTable.AllOnes, OwnerWeightTable.Valid, CardTypeWeightTable.OnlyTool);
+
+	public static readonly CardWeightTable ShopAtk = new CardWeightTable(RarityWeightTable.AllOnes, OwnerWeightTable.Valid, CardTypeWeightTable.OnlyAttack);
+
+	public static readonly CardWeightTable ShopDef = new CardWeightTable(RarityWeightTable.AllOnes, OwnerWeightTable.Valid, CardTypeWeightTable.OnlyDefense);
+
+	public static readonly CardWeightTable ShopSkl = new CardWeightTable(RarityWeightTable.AllOnes, OwnerWeightTable.Valid, CardTypeWeightTable.OnlySkill);
+
+	public static readonly CardWeightTable ShopAbl = new CardWeightTable(RarityWeightTable.AllOnes, OwnerWeightTable.Valid, CardTypeWeightTable.OnlyAbility);
+
+	public RarityWeightTable RarityTable { get; }
+
+	public OwnerWeightTable OwnerTable { get; }
+
+	public CardTypeWeightTable CardTypeTable { get; }
+
+	public CardWeightTable(RarityWeightTable rarityTable, OwnerWeightTable ownerTable, CardTypeWeightTable cardTypeTable, [MaybeNull] RarityWeightTable upgradeTable = null)
+	{
+		RarityTable = rarityTable;
+		OwnerTable = ownerTable;
+		CardTypeTable = cardTypeTable;
+	}
+
+	public CardWeightTable(RarityWeightTable rarityTable)
+		: this(rarityTable, OwnerWeightTable.Valid, CardTypeWeightTable.AllOnes)
+	{
+	}
+
+	public static implicit operator CardWeightTable(RarityWeightTable rarityTable)
+	{
+		return new CardWeightTable(rarityTable);
+	}
+
+	public CardWeightTable(OwnerWeightTable ownerTable)
+		: this(RarityWeightTable.AllOnes, ownerTable, CardTypeWeightTable.AllOnes)
+	{
+	}
+
+	public static implicit operator CardWeightTable(OwnerWeightTable ownerTable)
+	{
+		return new CardWeightTable(ownerTable);
+	}
+
+	public CardWeightTable(CardTypeWeightTable cardTypeTable)
+		: this(RarityWeightTable.AllOnes, OwnerWeightTable.Valid, cardTypeTable)
+	{
+	}
+
+	public static implicit operator CardWeightTable(CardTypeWeightTable cardTypeTable)
+	{
+		return new CardWeightTable(cardTypeTable);
+	}
+
+	public float WeightFor(CardConfig cardConfig, [MaybeNull] string playerId, ISet<string> exhibitOwnerIds)
+	{
+		float num = RarityTable.WeightFor(cardConfig.Rarity);
+		string owner = cardConfig.Owner;
+		if (owner == null)
+		{
+			num *= OwnerTable.Neutral;
+		}
+		else if (playerId != null && owner == playerId)
+		{
+			num *= OwnerTable.Player;
+		}
+		else
+		{
+			num = ((!exhibitOwnerIds.Contains(owner)) ? (num * OwnerTable.Other) : (num * OwnerTable.ExhibitOwner));
+		}
+		return num * CardTypeTable.WeightFor(cardConfig.Type);
+	}
+}

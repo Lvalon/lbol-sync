@@ -1,0 +1,39 @@
+using JetBrains.Annotations;
+using LBoL.Core;
+using LBoL.Core.Units;
+
+namespace LBoL.EntityLib.Exhibits.Common;
+
+[UsedImplicitly]
+public sealed class TiangouYuyi : Exhibit, IMapModeOverrider
+{
+	public GameRunMapMode? MapMode
+	{
+		get
+		{
+			if (Counter <= 0)
+			{
+				return null;
+			}
+			return GameRunMapMode.Crossing;
+		}
+	}
+
+	protected override void OnAdded(PlayerUnit player)
+	{
+		GameRun.AddMapModeOverrider(this);
+	}
+
+	protected override void OnRemoved(PlayerUnit player)
+	{
+		GameRun.RemoveMapModeOverrider(this);
+	}
+
+	public void OnEnteredWithMode()
+	{
+		int counter = Counter - 1;
+		Counter = counter;
+		NotifyActivating();
+		NotifyChanged();
+	}
+}

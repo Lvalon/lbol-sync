@@ -1,0 +1,110 @@
+using System.Collections.Generic;
+using JetBrains.Annotations;
+using LBoL.Base;
+using LBoL.Core.Battle;
+using LBoL.Core.Battle.BattleActions;
+using LBoL.Core.Cards;
+using LBoL.Core.Units;
+
+namespace LBoL.Core.StatusEffects;
+
+[UsedImplicitly]
+public sealed class Burst : StatusEffect
+{
+	[UsedImplicitly]
+	public ManaGroup Mana { get; set; } = ManaGroup.Philosophies(2);
+
+	[UsedImplicitly]
+	public int DamageRate { get; set; } = 2;
+
+	protected override void OnAdded(Unit unit)
+	{
+		HandleOwnerEvent(Owner.DamageDealing, OnDamageDealing);
+		HandleOwnerEvent(Owner.BlockShieldGaining, OnBlockShieldGaining);
+		ReactOwnerEvent(Battle.Player.TurnEnded, OnTurnEnded);
+		React(FirstGain(unit));
+	}
+
+	protected override void OnRemoving(Unit unit)
+	{
+		React(Lose(unit));
+	}
+
+	public override bool Stack(StatusEffect other)
+	{
+		React(StackGain(Owner));
+		return base.Stack(other);
+	}
+
+	private void OnDamageDealing(DamageDealingEventArgs args)
+	{
+		if (args.DamageInfo.DamageType == DamageType.Attack)
+		{
+			args.DamageInfo = args.DamageInfo.MultiplyBy(DamageRate);
+			args.AddModifier(this);
+			if (args.Cause != ActionCause.OnlyCalculate)
+			{
+				NotifyActivating();
+			}
+		}
+	}
+
+	private void OnBlockShieldGaining(BlockShieldEventArgs args)
+	{
+		if (args.ActionSource is WhiteLaser)
+		{
+			args.Shield *= DamageRate;
+			args.AddModifier(this);
+			if (args.Cause != ActionCause.OnlyCalculate)
+			{
+				NotifyActivating();
+			}
+		}
+	}
+
+	private IEnumerable<BattleAction> OnTurnEnded(UnitEventArgs args)
+	{
+		yield return new RemoveStatusEffectAction(this);
+	}
+
+	private IEnumerable<BattleAction> FirstGain(Unit unit)
+	{
+		yield return new GainManaAction(Mana);
+		BurstDrawSe statusEffect = Owner.GetStatusEffect<BurstDrawSe>();
+		if (statusEffect != null)
+		{
+			statusEffect.NotifyActivating();
+			yield return new DrawManyCardAction(statusEffect.Level);
+		}
+		if (Owner.IsAlive)
+		{
+			yield return PerformAction.Effect(unit, "MarisaBurstStart", 0f, "MarisaBurst");
+			yield return PerformAction.Effect(unit, "MarisaBurstLoop", 0.5f, null, 0f, PerformAction.EffectBehavior.Add);
+		}
+	}
+
+	private IEnumerable<BattleAction> StackGain(Unit unit)
+	{
+		yield return new GainManaAction(Mana);
+		BurstDrawSe statusEffect = Owner.GetStatusEffect<BurstDrawSe>();
+		if (statusEffect != null)
+		{
+			statusEffect.NotifyActivating();
+			yield return new DrawManyCardAction(statusEffect.Level);
+		}
+		if (Owner.IsAlive)
+		{
+			yield return PerformAction.Effect(unit, "MarisaBurstStart", 0f, "MarisaBurst");
+			yield return PerformAction.Sfx("MarisaBurst");
+		}
+	}
+
+	private IEnumerable<BattleAction> Lose(Unit unit)
+	{
+		if (unit.IsAlive)
+		{
+			yield return PerformAction.Effect(unit, "MarisaBurstEnd", 0f, "MarisaBurstLose");
+			yield return PerformAction.Effect(unit, "MarisaBurstLoop", 0f, null, 0f, PerformAction.EffectBehavior.Remove);
+		}
+	}
+}

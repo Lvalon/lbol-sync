@@ -1,0 +1,1228 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using Cysharp.Threading.Tasks;
+using DG.Tweening;
+using LBoL.Base;
+using LBoL.Base.Extensions;
+using LBoL.ConfigData;
+using LBoL.Core;
+using LBoL.Core.Battle;
+using LBoL.Core.Battle.BattleActions;
+using LBoL.Core.Cards;
+using LBoL.Core.StatusEffects;
+using LBoL.Core.Units;
+using LBoL.Presentation.Bullet;
+using LBoL.Presentation.Effect;
+using LBoL.Presentation.UI;
+using LBoL.Presentation.UI.Panels;
+using LBoL.Presentation.UI.Widgets;
+using UnityEngine;
+
+namespace LBoL.Presentation.Units;
+
+public class GameDirector : Singleton<GameDirector>
+{
+	private const string DefaultFormation = "Triangle";
+
+	[SerializeField]
+	private Transform unitRoot;
+
+	[SerializeField]
+	private Transform playerRoot;
+
+	[SerializeField]
+	private GameObject unitPrefab;
+
+	private static readonly Vector2 PlayerPosition = new Vector2(-3f, 0.5f);
+
+	private static readonly Vector3 EirinPosition = new Vector3(3f, 0.5f);
+
+	private static readonly Vector3 KaguyaPosition = new Vector3(4.4f, 0.5f);
+
+	[SerializeField]
+	private Transform lore0;
+
+	[SerializeField]
+	private Transform lore1;
+
+	private static readonly List<int> ShakeFloors = new List<int> { 5, 10, 15, 20, 30 };
+
+	private const float DefaultShakeScale = 0.08f;
+
+	private const float MaxFrameTime = 0.25f;
+
+	private Dictionary<string, EnemyFormation> Formations { get; set; }
+
+	private static string ActiveFormation { get; set; }
+
+	public UnitView PlayerUnitView { get; private set; }
+
+	private List<UnitView> EnemyUnitViews { get; } = new List<UnitView>();
+
+	public static UnitView Player => Singleton<GameDirector>.Instance.PlayerUnitView;
+
+	public static IReadOnlyList<UnitView> Enemies => Singleton<GameDirector>.Instance.EnemyUnitViews;
+
+	private static Coroutine LoreChatRunner { get; set; }
+
+	private static int ShakingDamage { get; set; }
+
+	private float TimeStep { get; set; }
+
+	private float CurrentTime { get; set; }
+
+	private float Accumulator { get; set; }
+
+	private void Awake()
+	{
+		Formations = new Dictionary<string, EnemyFormation>();
+		foreach (Transform item in unitRoot)
+		{
+			EnemyFormation component = item.GetComponent<EnemyFormation>();
+			if ((bool)component)
+			{
+				Formations.Add(component.name, component);
+			}
+		}
+		SetTimeStep();
+	}
+
+	public void EnterBattle(BattleController battle)
+	{
+		battle.ActionViewer.Register<WaitForCoroutineAction>(WaitCoroutineViewer);
+		battle.ActionViewer.Register<WaitForYieldInstructionAction>(WaitYieldInstructionViewer);
+		battle.ActionViewer.Register<SpawnEnemyAction>(SpawnViewer);
+		battle.ActionViewer.Register<DamageAction>(DamageActionViewer);
+		battle.ActionViewer.Register<ExplodeAction>(ExplodeActionViewer);
+		battle.ActionViewer.Register<EndShootAction>(EndShootActionViewer);
+		battle.ActionViewer.Register<HealAction>(HealActionViewer);
+		battle.ActionViewer.Register<EnemyMoveAction>(EnemyMoveViewer);
+		battle.ActionViewer.Register<PerformAction>(PerformViewer);
+		battle.ActionViewer.Register<CastBlockShieldAction>(CastBlockShieldViewer);
+		battle.ActionViewer.Register<LoseBlockShieldAction>(LoseBlockShieldViewer);
+		battle.ActionViewer.Register<ForceKillAction>(ForceKillViewer);
+		battle.ActionViewer.Register<EscapeAction>(EscapeViewer);
+		battle.ActionViewer.Register<DieAction>(MultipleDieViewer);
+		battle.ActionViewer.Register<InstantWinAction>(InstantWinViewer);
+		battle.ActionViewer.Register<ApplyStatusEffectAction>(ApplyStatusEffectViewer);
+		battle.ActionViewer.Register<RemoveStatusEffectAction>(RemoveStatusEffectViewer);
+		battle.GlobalStatusChanged += OnGlobalStatusChanged;
+	}
+
+	public void LeaveBattle(BattleController battle)
+	{
+		battle.ActionViewer.Unregister<WaitForCoroutineAction>(WaitCoroutineViewer);
+		battle.ActionViewer.Unregister<WaitForYieldInstructionAction>(WaitYieldInstructionViewer);
+		battle.ActionViewer.Unregister<SpawnEnemyAction>(SpawnViewer);
+		battle.ActionViewer.Unregister<DamageAction>(DamageActionViewer);
+		battle.ActionViewer.Unregister<ExplodeAction>(ExplodeActionViewer);
+		battle.ActionViewer.Unregister<EndShootAction>(EndShootActionViewer);
+		battle.ActionViewer.Unregister<HealAction>(HealActionViewer);
+		battle.ActionViewer.Unregister<EnemyMoveAction>(EnemyMoveViewer);
+		battle.ActionViewer.Unregister<PerformAction>(PerformViewer);
+		battle.ActionViewer.Unregister<CastBlockShieldAction>(CastBlockShieldViewer);
+		battle.ActionViewer.Unregister<LoseBlockShieldAction>(LoseBlockShieldViewer);
+		battle.ActionViewer.Unregister<ForceKillAction>(ForceKillViewer);
+		battle.ActionViewer.Unregister<EscapeAction>(EscapeViewer);
+		battle.ActionViewer.Unregister<DieAction>(MultipleDieViewer);
+		battle.ActionViewer.Unregister<InstantWinAction>(InstantWinViewer);
+		battle.ActionViewer.Unregister<ApplyStatusEffectAction>(ApplyStatusEffectViewer);
+		battle.ActionViewer.Unregister<RemoveStatusEffectAction>(RemoveStatusEffectViewer);
+		battle.GlobalStatusChanged -= OnGlobalStatusChanged;
+		Player.StatusWidget.ClearStatusEffects();
+	}
+
+	private void OnGlobalStatusChanged()
+	{
+		foreach (UnitView enemyUnitView in EnemyUnitViews)
+		{
+			if ((bool)enemyUnitView && (bool)enemyUnitView.InfoWidget)
+			{
+				enemyUnitView.InfoWidget.UpdateIntentions();
+			}
+		}
+	}
+
+	public static void MovePlayer(Vector2 v2)
+	{
+		if ((object)Singleton<GameDirector>.Instance.PlayerUnitView == null)
+		{
+			Debug.LogError("There's no PlayerUnit in UnitDirector.");
+		}
+		else
+		{
+			Singleton<GameDirector>.Instance.playerRoot.localPosition = v2;
+		}
+	}
+
+	public static UniTask<UnitView> LoadPlayerAsync(PlayerUnit player, bool hidden = false)
+	{
+		return Singleton<GameDirector>.Instance.InternalLoadPlayerAsync(player, hidden);
+	}
+
+	private async UniTask<UnitView> InternalLoadPlayerAsync(PlayerUnit player, bool hidden)
+	{
+		GameObject gameObject = UnityEngine.Object.Instantiate(unitPrefab, playerRoot);
+		UnitView playerView = gameObject.GetComponent<UnitView>();
+		playerView.Unit = player;
+		playerView.StatusWidget = UiManager.GetPanel<UnitStatusHud>().CreateStatusWidget(player);
+		playerView.InfoWidget = UiManager.GetPanel<UnitStatusHud>().CreateInfoWidget(player);
+		playerView.IsHidden = hidden;
+		await playerView.LoadUnitModelAsync(player.ModelName, player: true);
+		player.SetView(playerView);
+		playerView.SetPlayerHpBarLength(player.MaxHp);
+		PlayerUnitView = playerView;
+		return playerView;
+	}
+
+	public static UniTask<UnitView> LoadEnemyAsync(EnemyUnit enemy, string formationName = null, bool hidden = false, int? forceRootIndex = null)
+	{
+		if (formationName == null)
+		{
+			formationName = "Triangle";
+		}
+		if (Singleton<GameDirector>.Instance.Formations.TryGetValue(formationName, out var value))
+		{
+			ActiveFormation = formationName;
+			return Singleton<GameDirector>.Instance.InternalLoadEnemyAsync(enemy, value, hidden, forceRootIndex);
+		}
+		ActiveFormation = "Triangle";
+		Debug.LogWarning("Formation name '" + formationName + "' not found, using default.");
+		return Singleton<GameDirector>.Instance.InternalLoadEnemyAsync(enemy, Singleton<GameDirector>.Instance.Formations["Triangle"], hidden, forceRootIndex);
+	}
+
+	public static void ClearEnemies()
+	{
+		Singleton<GameDirector>.Instance.InternalClearEnemies();
+	}
+
+	public static void ClearAll()
+	{
+		Singleton<GameDirector>.Instance.InternalClearAll();
+	}
+
+	private async UniTask<UnitView> InternalLoadEnemyAsync(EnemyUnit enemy, EnemyFormation formation, bool hidden, int? forceRootIndex)
+	{
+		int rootIndex = forceRootIndex ?? enemy.RootIndex;
+		if (rootIndex < 0 || rootIndex >= formation.enemyLocations.Count)
+		{
+			throw new ArgumentException($"Invalid root-index: {rootIndex} (formation size: {formation.enemyLocations.Count})", "rootIndex");
+		}
+		GameObject gameObject = UnityEngine.Object.Instantiate(unitPrefab, formation.enemyLocations.Values.ToList()[rootIndex]);
+		UnitView enemyView = gameObject.GetComponent<UnitView>();
+		enemyView.Unit = enemy;
+		enemyView.StatusWidget = UiManager.GetPanel<UnitStatusHud>().CreateStatusWidget(enemy);
+		enemyView.StatusWidget.Alpha = 0f;
+		enemyView.InfoWidget = UiManager.GetPanel<UnitStatusHud>().CreateInfoWidget(enemy);
+		if (hidden)
+		{
+			enemyView.InfoWidget.Alpha = 0f;
+		}
+		enemyView.IsHidden = hidden;
+		await enemyView.LoadUnitModelAsync(enemy.ModelName);
+		enemy.SetView(enemyView);
+		EnemyUnitViews.Add(enemyView);
+		enemyView.RootIndex = rootIndex;
+		enemyView.AngleIndex = formation.enemyLocations.Keys.ToList()[rootIndex];
+		return enemyView;
+	}
+
+	public static async UniTask<UnitView> LoadLoreCharacterAsync(Type characterType, Action clickAction, int index = 0)
+	{
+		EnemyUnit enemy = Library.CreateEnemyUnit(characterType);
+		MovePlayer(PlayerPosition);
+		Singleton<GameDirector>.Instance.lore0.localPosition = EirinPosition;
+		Singleton<GameDirector>.Instance.lore0.localScale = Vector3.one;
+		Singleton<GameDirector>.Instance.lore1.localPosition = KaguyaPosition;
+		Singleton<GameDirector>.Instance.lore1.localScale = Vector3.one;
+		UnitView unitView = await LoadEnemyAsync(enemy, "Lore", hidden: false, index);
+		unitView.ClickHandler = clickAction;
+		return unitView;
+	}
+
+	private void InternalClearEnemies()
+	{
+		foreach (UnitView enemyUnitView in EnemyUnitViews)
+		{
+			UnityEngine.Object.Destroy(enemyUnitView.gameObject);
+		}
+		EnemyUnitViews.Clear();
+	}
+
+	private void InternalClearAll()
+	{
+		StopLoreChat();
+		UnityEngine.Object.Destroy(PlayerUnitView.gameObject);
+		PlayerUnitView = null;
+		InternalClearEnemies();
+	}
+
+	public static void RevealAll()
+	{
+		foreach (UnitView enemyUnitView in Singleton<GameDirector>.Instance.EnemyUnitViews)
+		{
+			enemyUnitView.IsHidden = false;
+		}
+		RevealPlayer();
+	}
+
+	public static void HideAll()
+	{
+		foreach (UnitView enemyUnitView in Singleton<GameDirector>.Instance.EnemyUnitViews)
+		{
+			enemyUnitView.IsHidden = true;
+		}
+		HidePlayer();
+	}
+
+	public static void RevealPlayer()
+	{
+		UnitView playerUnitView = Singleton<GameDirector>.Instance.PlayerUnitView;
+		if ((bool)playerUnitView)
+		{
+			playerUnitView.IsHidden = false;
+		}
+	}
+
+	public static void HidePlayer()
+	{
+		UnitView playerUnitView = Singleton<GameDirector>.Instance.PlayerUnitView;
+		if ((bool)playerUnitView)
+		{
+			playerUnitView.IsHidden = true;
+		}
+	}
+
+	public static void RevealEnemy(int index)
+	{
+		UnitView enemy = GetEnemy(index);
+		if (enemy != null)
+		{
+			enemy.IsHidden = false;
+		}
+	}
+
+	public static void RevealEnemy(EnemyUnit enemy)
+	{
+		UnitView enemy2 = GetEnemy(enemy);
+		if (enemy2 != null)
+		{
+			enemy2.IsHidden = false;
+		}
+	}
+
+	public static void FadeInEnemyStatus()
+	{
+		foreach (UnitView enemyUnitView in Singleton<GameDirector>.Instance.EnemyUnitViews)
+		{
+			enemyUnitView.FadeInStatus();
+		}
+	}
+
+	public static UnitView GetUnit(Unit unit)
+	{
+		if (unit == Player.Unit)
+		{
+			return Player;
+		}
+		if (unit is EnemyUnit enemy)
+		{
+			return GetEnemy(enemy);
+		}
+		return null;
+	}
+
+	public static UnitView GetEnemy(int index)
+	{
+		return Singleton<GameDirector>.Instance.EnemyUnitViews.TryGetValue(index);
+	}
+
+	public static UnitView GetEnemy(EnemyUnit enemy)
+	{
+		return Singleton<GameDirector>.Instance.EnemyUnitViews.FirstOrDefault((UnitView e) => e.Unit == enemy);
+	}
+
+	public static void PlayerDebutAnimation()
+	{
+		Player.PlayAnimation("debut");
+	}
+
+	public static IEnumerable<UnitView> EnumeratePotentialTargets(TargetType targetType)
+	{
+		if (targetType != TargetType.All)
+		{
+			switch (targetType)
+			{
+			case TargetType.Self:
+				break;
+			case TargetType.SingleEnemy:
+			case TargetType.AllEnemies:
+			case TargetType.RandomEnemy:
+			case TargetType.All:
+				foreach (UnitView enemy in Enemies)
+				{
+					yield return enemy;
+				}
+				yield break;
+			default:
+				yield break;
+			}
+		}
+		yield return Player;
+	}
+
+	public static void DebutChat(bool hasKaguya, string playerName)
+	{
+		LoreChatRunner = Singleton<GameDirector>.Instance.StartCoroutine(DebutFlow(hasKaguya, playerName));
+	}
+
+	private static IEnumerator DebutFlow(bool hasKaguya, string playerName)
+	{
+		UnitView eirin = Enemies[0];
+		yield return new WaitForSeconds(2f);
+		if (hasKaguya)
+		{
+			UnitView kaguya = Enemies[1];
+			List<string> kaguyaChats = "Debut.KaguyaChats".LocalizeStrings().ToList();
+			Transform erinTrans = Singleton<GameDirector>.Instance.lore0;
+			Transform kaguyaTrans = Singleton<GameDirector>.Instance.lore1;
+			erinTrans.DOKill(complete: true);
+			erinTrans.DOScaleX(-1f, 0.3f);
+			kaguya.Chat(kaguyaChats[0], 3f, ChatWidget.CloudType.RightTalk);
+			yield return new WaitForSeconds(3.5f);
+			kaguya.Chat(kaguyaChats[1], 3f, ChatWidget.CloudType.RightTalk);
+			yield return new WaitForSeconds(3.1f);
+			kaguyaTrans.DOKill(complete: true);
+			DOTween.Sequence().Append(kaguyaTrans.DOScaleX(-1f, 0.2f)).Append(kaguyaTrans.DOLocalMoveX(5f, 2f).SetRelative(isRelative: true).SetEase(Ease.InSine))
+				.SetUpdate(isIndependentUpdate: true)
+				.SetAutoKill(autoKillOnCompletion: true);
+			yield return new WaitForSeconds(0.4f);
+			eirin.Chat(kaguyaChats[2], 3f, ChatWidget.CloudType.LeftTalk);
+			yield return new WaitForSeconds(4f);
+			erinTrans.DOScaleX(1f, 0.3f);
+			yield return new WaitForSeconds(0.5f);
+		}
+		List<string> eirinChats = "Debut.EirinChats".LocalizeStrings().ToList();
+		eirinChats[0] = string.Format(eirinChats[0], playerName);
+		while (true)
+		{
+			foreach (string item in eirinChats)
+			{
+				eirin.Chat(item, 3f, ChatWidget.CloudType.RightTalk);
+				yield return new WaitForSeconds(7f);
+			}
+		}
+	}
+
+	public static void ShopChat()
+	{
+		LoreChatRunner = Singleton<GameDirector>.Instance.StartCoroutine(ShopFlow());
+	}
+
+	private static IEnumerator ShopFlow()
+	{
+		UnitView takane = Enemies[0];
+		takane.PlayAnimation("debut");
+		List<string> list = "Shop.Chats".LocalizeStrings().ToList();
+		yield return new WaitForSeconds(2f);
+		while (true)
+		{
+			foreach (string item in list)
+			{
+				takane.Chat(item, 3f, ChatWidget.CloudType.RightTalk);
+				yield return new WaitForSeconds(7f);
+			}
+		}
+	}
+
+	public static void StopLoreChat()
+	{
+		if (LoreChatRunner != null)
+		{
+			Singleton<GameDirector>.Instance.StopCoroutine(LoreChatRunner);
+		}
+		LoreChatRunner = null;
+	}
+
+	private static IEnumerator WaitCoroutineViewer(WaitForCoroutineAction action)
+	{
+		yield return action.Coroutine;
+	}
+
+	private static IEnumerator WaitYieldInstructionViewer(WaitForYieldInstructionAction action)
+	{
+		yield return action.Instruction;
+	}
+
+	private static IEnumerator DamageActionViewer(DamageAction action)
+	{
+		DamageEventArgs[] damageArgs = action.DamageArgs;
+		Unit source = damageArgs.First().Source;
+		UnitView unit = GetUnit(source);
+		if (source != null && unit == null)
+		{
+			Debug.LogWarning("Damaging source " + source.DebugName + " not found in GameDirector");
+			return null;
+		}
+		List<(UnitView, DamageInfo)> list = new List<(UnitView, DamageInfo)>();
+		DamageEventArgs[] array = damageArgs;
+		foreach (DamageEventArgs e in array)
+		{
+			UnitView unit2 = GetUnit(e.Target);
+			if (e.Target == null)
+			{
+				Debug.LogWarning("Damaging target is null");
+			}
+			else if (unit2 == null)
+			{
+				Debug.LogWarning("Damaging target " + e.Target.DebugName + " not found in GameDirector");
+			}
+			else
+			{
+				list.Add((unit2, e.DamageInfo));
+			}
+		}
+		if (action.Cause != ActionCause.Card && action.Cause != ActionCause.Us && action.Cause != ActionCause.EnemyAction && action.Cause != ActionCause.StatusEffect && action.Cause != ActionCause.Exhibit)
+		{
+			foreach (var (unitView, damageInfo) in list)
+			{
+				if (unitView.Unit is PlayerUnit)
+				{
+					UiManager.GetPanel<SystemBoard>().OnHpChanged();
+				}
+				unitView.StatusWidget.OnDamageReceived(damageInfo);
+			}
+			return null;
+		}
+		string text = action.GunName;
+		if (action.GunName == null)
+		{
+			Debug.LogWarning("Action [" + (action.Source?.DebugName ?? "<null>") + "]: GunName is null");
+			text = "Empty";
+		}
+		else if (text.IsNullOrEmpty() || text == "Empty")
+		{
+			Debug.LogWarning("Action [" + (action.Source?.DebugName ?? "<null>") + "]: GunName is empty");
+		}
+		return GunShootAction(unit, list, text, action.GunType);
+	}
+
+	private static IEnumerator ExplodeActionViewer(ExplodeAction action)
+	{
+		DamageEventArgs[] damageArgs = action.DamageArgs;
+		Unit source = damageArgs.First().Source;
+		UnitView unit = GetUnit(source);
+		if (source != null && unit == null)
+		{
+			Debug.LogWarning("Damaging source " + source.DebugName + " not found in GameDirector");
+		}
+		List<(UnitView, DamageInfo)> list = new List<(UnitView, DamageInfo)>();
+		DamageEventArgs[] array = damageArgs;
+		foreach (DamageEventArgs e in array)
+		{
+			UnitView unit2 = GetUnit(e.Target);
+			if (e.Target == null)
+			{
+				Debug.LogWarning("Damaging target is null");
+			}
+			else if (unit2 == null)
+			{
+				Debug.LogWarning("Damaging target " + e.Target.DebugName + " not found in GameDirector");
+			}
+			else
+			{
+				list.Add((unit2, e.DamageInfo));
+			}
+		}
+		if (action.Cause != ActionCause.Card && action.Cause != ActionCause.Us && action.Cause != ActionCause.EnemyAction && action.Cause != ActionCause.StatusEffect)
+		{
+			foreach (var (unitView, damageInfo) in list)
+			{
+				if (unitView.Unit is PlayerUnit)
+				{
+					UiManager.GetPanel<SystemBoard>().OnHpChanged();
+				}
+				unitView.StatusWidget.OnDamageReceived(damageInfo);
+			}
+			return null;
+		}
+		string text = action.GunName;
+		if (action.GunName == null)
+		{
+			Debug.LogWarning("Action [" + (action.Source?.DebugName ?? "<null>") + "]: GunName is null");
+			text = "Empty";
+		}
+		else if (text.IsNullOrEmpty() || text == "Empty")
+		{
+			Debug.LogWarning("Action [" + (action.Source?.DebugName ?? "<null>") + "]: GunName is empty");
+		}
+		GunType gunType = action.GunType;
+		Unit unit3 = action.DieArgs.Unit;
+		int i = action.DieArgs.Power;
+		int bluePoint = action.DieArgs.BluePoint;
+		int power = i;
+		int bluepoint = bluePoint;
+		return InternalExplodeViewer(unit, list, text, gunType, unit3, power, bluepoint);
+		static IEnumerator InternalExplodeViewer(UnitView source2, IList<(UnitView, DamageInfo)> targetpairs, string gunname, GunType guntype, Unit explodingunit, int red, int bluePoint2)
+		{
+			yield return GunShootAction(source2, targetpairs, gunname, guntype);
+			UnitView unitView2 = GetUnit(explodingunit);
+			if (unitView2 != null)
+			{
+				yield return unitView2.DieViewer();
+			}
+			if (explodingunit is EnemyUnit)
+			{
+				yield return EnemyDeathPoints(unitView2.transform, red, bluePoint2, 0);
+			}
+		}
+	}
+
+	private static IEnumerator GunShootAction(UnitView source, IList<(UnitView target, DamageInfo damageInfo)> pairs, string gunName, GunType type)
+	{
+		source.Targets = pairs.Select(((UnitView target, DamageInfo damageInfo) p) => p.target).ToList();
+		int count = source.Targets.Count;
+		if (count <= 2)
+		{
+			source.Target = source.Targets.First();
+		}
+		else
+		{
+			int num = (count - 1) / 2;
+			List<UnitView> list = source.Targets.ToList();
+			List<UnitView> list2 = new List<UnitView>();
+			for (int num2 = 0; num2 <= num; num2++)
+			{
+				UnitView smallOne = list.First();
+				foreach (UnitView item3 in list.Where((UnitView u) => u.AngleIndex < smallOne.AngleIndex))
+				{
+					smallOne = item3;
+				}
+				list2.Add(smallOne);
+				list.Remove(smallOne);
+			}
+			source.Target = list2[num];
+		}
+		foreach (var pair in pairs)
+		{
+			UnitView item = pair.target;
+			DamageInfo item2 = pair.damageInfo;
+			item.ComingDamage = item2;
+		}
+		yield return source.Shoot(gunName, type);
+		float num3 = 0f;
+		float shakePower = 1f;
+		GunConfig gunConfig = GunConfig.FromName(gunName);
+		if (gunConfig != null)
+		{
+			shakePower = gunConfig.ShakePower;
+		}
+		foreach (var (unitView, damageInfo) in pairs)
+		{
+			if (num3 < damageInfo.Amount)
+			{
+				num3 = damageInfo.Amount;
+			}
+			unitView.HitEnd();
+			if (unitView.Unit is PlayerUnit)
+			{
+				UiManager.GetPanel<SystemBoard>().OnHpChanged();
+			}
+			unitView.StatusWidget.OnDamageReceived(damageInfo);
+			PopupHud.Instance.DamagePopupFromScene(damageInfo, unitView.transform.position, source == Player);
+		}
+		ShakeWithDamage(num3, shakePower);
+		if (pairs.Any(((UnitView target, DamageInfo damageInfo) pair) => pair.target.WillCrash))
+		{
+			yield return new WaitForSeconds(0.3f);
+		}
+	}
+
+	private static void ShakeWithDamage(float damage, float shakePower)
+	{
+		ShakeWithDamage((damage * shakePower).ToInt());
+	}
+
+	private static void ShakeWithDamage(int damage)
+	{
+		ShakingDamage += damage;
+		if (ShakingDamage >= ShakeFloors[4])
+		{
+			Shake(4);
+		}
+		else if (ShakingDamage >= ShakeFloors[3])
+		{
+			Shake(3);
+		}
+		else if (ShakingDamage >= ShakeFloors[2])
+		{
+			Shake(2);
+		}
+		else if (ShakingDamage >= ShakeFloors[1])
+		{
+			Shake(1);
+		}
+		else if (ShakingDamage >= ShakeFloors[0])
+		{
+			Shake();
+		}
+	}
+
+	public static void Shake(int level = 0, bool withDamage = true)
+	{
+		if (level < 4)
+		{
+			switch (level)
+			{
+			case 0:
+				ShakeHandler(0.3f, 1f, withDamage);
+				break;
+			case 1:
+				ShakeHandler(0.3f, 1.5f, withDamage);
+				break;
+			case 2:
+				ShakeHandler(0.4f, 2f, withDamage);
+				break;
+			case 3:
+				ShakeHandler(0.4f, 3f, withDamage);
+				break;
+			}
+		}
+		else
+		{
+			ShakeHandler(0.5f, 4f, withDamage);
+		}
+	}
+
+	private static void ShakeHandler(float duration, float strength, bool withDamage)
+	{
+		Transform trans = Singleton<GameDirector>.Instance.transform;
+		trans.DOKill();
+		trans.localPosition = Vector3.zero;
+		trans.DOShakePosition(duration, new Vector3(strength, strength) * 0.08f).SetUpdate(isIndependentUpdate: true).OnComplete(() =>
+		{
+			trans.localPosition = Vector3.zero;
+			if (withDamage)
+			{
+				ShakingDamage = 0;
+			}
+		});
+	}
+
+	public static void ShakeUi(int level = 0)
+	{
+		if (level < 4)
+		{
+			switch (level)
+			{
+			case 0:
+				ShakeUiHandler(0.3f, 200f);
+				break;
+			case 1:
+				ShakeUiHandler(0.3f, 300f);
+				break;
+			case 2:
+				ShakeUiHandler(0.4f, 400f);
+				break;
+			case 3:
+				ShakeUiHandler(0.4f, 600f);
+				break;
+			}
+		}
+		else
+		{
+			ShakeUiHandler(0.5f, 800f);
+		}
+	}
+
+	private static void ShakeUiHandler(float duration, float strength)
+	{
+		RectTransform trans = CameraController.UiRoot;
+		trans.DOKill();
+		trans.localPosition = Vector3.zero;
+		trans.DOShakePosition(duration, new Vector3(strength, strength) * 0.08f).SetUpdate(isIndependentUpdate: true).OnComplete(() =>
+		{
+			trans.localPosition = Vector3.zero;
+		});
+	}
+
+	private IEnumerator EndShootActionViewer(EndShootAction action)
+	{
+		UnitView unit = GetUnit(action.SourceUnit);
+		if (unit != null)
+		{
+			yield return unit.ForceEndShoot();
+		}
+	}
+
+	private static IEnumerator HealActionViewer(HealAction action)
+	{
+		HealEventArgs args = action.Args;
+		UnitView unit = GetUnit(args.Source);
+		UnitView target = GetUnit(args.Target);
+		if (unit == null)
+		{
+			Debug.LogWarning("Healing source " + args.Source.Name + " not found in GameDirector");
+			yield break;
+		}
+		if (target == null)
+		{
+			Debug.LogWarning("Healing target " + args.Target.Name + " not found in GameDirector");
+			yield break;
+		}
+		int healAmount = args.Amount.ToInt();
+		bool large = healAmount > 12;
+		if (args.HealType == HealType.Vampire)
+		{
+			Vector3 position = unit.transform.position;
+			for (int i = 0; i < 2; i++)
+			{
+				EffectManager.CreateEffectBullet(new VampireBlood
+				{
+					TargetPosition = target.transform.position
+				}, position);
+			}
+			yield return new WaitForSeconds(1.2f);
+		}
+		PopupHud.Instance.HealPopupFromScene(healAmount, target.transform.position);
+		EffectManager.CreateEffect(large ? "UnitHealLarge" : "UnitHeal", target.EffectRoot, local: true);
+		AudioManager.PlayUi(large ? "HealLarge" : "Heal");
+		if (target.Unit is PlayerUnit)
+		{
+			UiManager.GetPanel<SystemBoard>().OnHpChanged();
+		}
+		target.StatusWidget.OnHealingReceived(args.Amount.ToInt());
+		yield return new WaitForSeconds(action.OccupationTime);
+	}
+
+	private static IEnumerator EnemyMoveViewer(EnemyMoveAction action)
+	{
+		EnemyUnit enemy = action.Enemy;
+		string moveName = action.MoveName;
+		UnitView enemy2 = GetEnemy(enemy);
+		if ((bool)enemy2)
+		{
+			enemy2.InfoWidget.ShowMovePopup(moveName);
+		}
+		yield break;
+	}
+
+	private static IEnumerator PerformViewer(PerformAction action)
+	{
+		PerformAction.PerformArgs args = action.Args;
+		if (!(args is PerformAction.GunArgs gunArgs))
+		{
+			if (!(args is PerformAction.AnimationArgs animationArgs))
+			{
+				if (!(args is PerformAction.SfxArgs sfxArgs))
+				{
+					if (!(args is PerformAction.ChatArgs chatArgs))
+					{
+						if (!(args is PerformAction.SpellArgs spellArgs))
+						{
+							if (!(args is PerformAction.EffectArgs effectArgs))
+							{
+								if (!(args is PerformAction.EffectMessageArgs effectMessageArgs))
+								{
+									if (!(args is PerformAction.SePopArgs sePopArgs))
+									{
+										throw new ArgumentOutOfRangeException();
+									}
+									UnitView unit = GetUnit(sePopArgs.Source);
+									if (unit == null)
+									{
+										Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + sePopArgs.Source.DebugName);
+									}
+									else if (unit.Unit.IsAlive)
+									{
+										unit.InfoWidget.ShowSePopup(sePopArgs.PopContent, StatusEffectType.Positive, 0, UnitInfoWidget.SePopType.Amulet);
+									}
+								}
+								else
+								{
+									UnitView unit2 = GetUnit(effectMessageArgs.Source);
+									if (unit2 == null)
+									{
+										Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + effectMessageArgs.Source.DebugName);
+									}
+									else
+									{
+										unit2.SendEffectMessage(effectMessageArgs.EffectName, effectMessageArgs.Message, effectMessageArgs.Args);
+									}
+								}
+								yield break;
+							}
+							UnitView unit3 = GetUnit(effectArgs.Source);
+							if (unit3 == null)
+							{
+								Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + effectArgs.Source.DebugName);
+								yield break;
+							}
+							switch (effectArgs.EffectType)
+							{
+							case PerformAction.EffectBehavior.PlayOneShot:
+								unit3.PlayEffectOneShot(effectArgs.EffectName, effectArgs.Delay);
+								break;
+							case PerformAction.EffectBehavior.Add:
+								unit3.PlayEffectLoop(effectArgs.EffectName);
+								break;
+							case PerformAction.EffectBehavior.Remove:
+								unit3.EndEffectLoop(effectArgs.EffectName);
+								break;
+							default:
+								throw new ArgumentOutOfRangeException();
+							}
+							if (!effectArgs.SfxId.IsNullOrEmpty())
+							{
+								AudioManager.PlaySfx(effectArgs.SfxId, effectArgs.SfxDelay);
+							}
+						}
+						else
+						{
+							UnitView unit4 = GetUnit(spellArgs.Source);
+							if (unit4 == null)
+							{
+								Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + spellArgs.Source.DebugName);
+							}
+							else
+							{
+								yield return unit4.SpellDeclare(spellArgs.SpellName);
+							}
+						}
+					}
+					else
+					{
+						UnitView unit5 = GetUnit(chatArgs.Source);
+						if (unit5 == null)
+						{
+							Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + chatArgs.Source.DebugName);
+						}
+						else
+						{
+							unit5.Chat(chatArgs.Content, chatArgs.ChatTime, (unit5 == Player) ? ChatWidget.CloudType.LeftTalk : ChatWidget.CloudType.RightTalk, chatArgs.Delay);
+						}
+					}
+				}
+				else
+				{
+					AudioManager.PlaySfx(sfxArgs.SfxId, sfxArgs.SfxDelay);
+				}
+				yield break;
+			}
+			if (!animationArgs.SfxId.IsNullOrEmpty())
+			{
+				AudioManager.PlaySfx(animationArgs.SfxId, animationArgs.SfxDelay);
+			}
+			if (animationArgs.ShakeLevel >= 0)
+			{
+				Shake(animationArgs.ShakeLevel);
+			}
+			if (animationArgs.AnimationName.IsNullOrEmpty())
+			{
+				Debug.LogWarning("Action need a animation name.");
+				yield break;
+			}
+			UnitView unit6 = GetUnit(animationArgs.Source);
+			if (unit6 == null)
+			{
+				Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + animationArgs.Source.DebugName);
+				yield break;
+			}
+			unit6.PlayAnimation(animationArgs.AnimationName);
+			yield return new WaitForSeconds(animationArgs.OccupationTime);
+		}
+		else if (gunArgs.GunId.IsNullOrEmpty() || gunArgs.GunId == "Empty")
+		{
+			Debug.LogWarning("Action need a gunID.");
+		}
+		else if (GunConfig.FromName(gunArgs.GunId) == null)
+		{
+			Debug.LogError("No such gun named: " + gunArgs.GunId);
+		}
+		else
+		{
+			UnitView unit7 = GetUnit(gunArgs.Source);
+			UnitView unit8 = GetUnit(gunArgs.Target);
+			if (unit7 == null || unit8 == null)
+			{
+				Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + gunArgs.Source.DebugName + " or target view for " + gunArgs.Target.DebugName);
+				yield break;
+			}
+			unit7.Target = unit8;
+			unit7.Targets.Clear();
+			unit7.Targets.Add(unit8);
+			unit8.ComingDamage = DamageInfo.Attack(0f);
+			unit7.PerformShoot(gunArgs.GunId);
+			yield return new WaitForSeconds(gunArgs.OccupationTime);
+		}
+	}
+
+	private static IEnumerator SpawnViewer(SpawnEnemyAction action)
+	{
+		EnemyUnit enemyUnit = (EnemyUnit)action.Args.Unit;
+		yield return LoadEnemyAsync(enemyUnit, ActiveFormation).ToCoroutine();
+		RevealEnemy(enemyUnit);
+		GetEnemy(enemyUnit).FadeInStatus();
+		yield return new WaitForSeconds(action.OccupationTime);
+	}
+
+	private static IEnumerator ForceKillViewer(ForceKillAction action)
+	{
+		UnitView unit = GetUnit(action.Args.Target);
+		if (unit != null)
+		{
+			unit.StatusWidget.OnForceKill();
+		}
+		yield break;
+	}
+
+	private static IEnumerator EscapeViewer(EscapeAction action)
+	{
+		UnitView unit = GetUnit(action.Args.Unit);
+		if (unit != null)
+		{
+			yield return unit.EscapeViewer();
+		}
+	}
+
+	private static IEnumerator InternalDieViewer(DieEventArgs args)
+	{
+		Unit unit = args.Unit;
+		UnitView unitView = GetUnit(unit);
+		if (unitView != null)
+		{
+			yield return unitView.DieViewer();
+		}
+		if (unit is EnemyUnit)
+		{
+			int power = args.Power;
+			int bluePoint = args.BluePoint;
+			int money = args.Money;
+			int red = power;
+			int bluePoint2 = bluePoint;
+			int money2 = money;
+			yield return EnemyDeathPoints(unitView.transform, red, bluePoint2, money2);
+		}
+	}
+
+	private static IEnumerator MultipleDieViewer(DieAction action)
+	{
+		List<Coroutine> list = new List<Coroutine>();
+		DieEventArgs[] argsList = action.ArgsList;
+		foreach (DieEventArgs e in argsList)
+		{
+			if (GetUnit(e.Unit) != null)
+			{
+				list.Add(Singleton<GameDirector>.Instance.StartCoroutine(InternalDieViewer(e)));
+			}
+		}
+		foreach (Coroutine item in list)
+		{
+			yield return item;
+		}
+	}
+
+	private static IEnumerator EnemyDeathPoints(Transform enemyTrans, int red, int bluePoint, int money)
+	{
+		int num = red;
+		int num2 = 0;
+		int num3 = bluePoint;
+		int num4 = 0;
+		while (num > 8)
+		{
+			num -= 5;
+			num2++;
+		}
+		while (num3 > 8)
+		{
+			num3 -= 5;
+			num4++;
+		}
+		for (int i = 0; i < num; i++)
+		{
+			EffectManager.CreateEffectBullet(new Point
+			{
+				Type = Point.PointType.Power,
+				TargetPosition = CameraController.ScenePositionToWorldPositionInUI(Player.transform.position)
+			}, CameraController.ScenePositionToWorldPositionInUI(enemyTrans.position), UiManager.GetPanel<GameRunVisualPanel>().transform);
+		}
+		for (int j = 0; j < num2; j++)
+		{
+			EffectManager.CreateEffectBullet(new Point
+			{
+				Type = Point.PointType.BigPower,
+				TargetPosition = CameraController.ScenePositionToWorldPositionInUI(Player.transform.position)
+			}, CameraController.ScenePositionToWorldPositionInUI(enemyTrans.position), UiManager.GetPanel<GameRunVisualPanel>().transform);
+		}
+		for (int k = 0; k < num3; k++)
+		{
+			EffectManager.CreateEffectBullet(new Point
+			{
+				Type = Point.PointType.Blue,
+				TargetPosition = Player.transform.position
+			}, enemyTrans.position);
+		}
+		for (int l = 0; l < num4; l++)
+		{
+			EffectManager.CreateEffectBullet(new Point
+			{
+				Type = Point.PointType.BigBlue,
+				TargetPosition = Player.transform.position
+			}, enemyTrans.position);
+		}
+		if (money > 0)
+		{
+			GameRunVisualPanel panel = UiManager.GetPanel<GameRunVisualPanel>();
+			UiManager.GetPanel<SystemBoard>().CreateMoneyGainVisual(CameraController.ScenePositionToWorldPositionInUI(enemyTrans.position), money, panel.transform);
+		}
+		yield return new WaitForSeconds(1f);
+		UiManager.GetPanel<UltimateSkillPanel>().GainPower(red);
+		if (money > 0)
+		{
+			UiManager.GetPanel<SystemBoard>().OnMoneyChanged();
+		}
+	}
+
+	private static IEnumerator CastBlockShieldViewer(CastBlockShieldAction action)
+	{
+		UnitView unit = GetUnit(action.Args.Source);
+		UnitView unit2 = GetUnit(action.Args.Target);
+		if (!(unit2 == null))
+		{
+			if (unit2 == unit)
+			{
+				yield return unit2.GainBlockShieldToSelfViewer(action);
+				yield break;
+			}
+			unit.CastShieldToOther(action.Cast);
+			yield return unit2.ReceiveShieldViewer(action);
+		}
+	}
+
+	private static IEnumerator LoseBlockShieldViewer(LoseBlockShieldAction action)
+	{
+		UnitView unit = GetUnit(action.Args.Target);
+		if (!(unit == null))
+		{
+			return unit.LoseBlockShieldViewer(action);
+		}
+		return null;
+	}
+
+	private IEnumerator InstantWinViewer(InstantWinAction action)
+	{
+		ClearEnemies();
+		yield break;
+	}
+
+	private IEnumerator ApplyStatusEffectViewer(ApplyStatusEffectAction action)
+	{
+		StatusEffectApplyEventArgs args = action.Args;
+		StatusEffect effect = args.Effect;
+		UnitView unit = GetUnit(action.Args.Unit);
+		if (unit != null && unit.Unit.IsAlive)
+		{
+			int number = 0;
+			if (effect.HasLevel && args.Level.HasValue)
+			{
+				number = args.Level.Value;
+			}
+			else if (effect.HasDuration && args.Duration.HasValue)
+			{
+				number = args.Duration.Value;
+			}
+			unit.InfoWidget.ShowSePopup(effect.Name, effect.Type, number);
+			unit.StatusWidget.OnAddStatusEffect(args.Effect, args.AddResult.Value);
+			if (effect.Config.SFX.IsNullOrEmpty() || effect.Config.SFX == "Empty")
+			{
+				switch (effect.Config.Type)
+				{
+				case StatusEffectType.Positive:
+					AudioManager.PlaySfx("Buff");
+					break;
+				case StatusEffectType.Negative:
+					AudioManager.PlaySfx("Debuff");
+					break;
+				default:
+					throw new ArgumentOutOfRangeException();
+				case StatusEffectType.Special:
+					break;
+				}
+			}
+			else
+			{
+				AudioManager.PlaySfx(effect.Config.SFX);
+			}
+			string unitEffectName = effect.UnitEffectName;
+			if (unitEffectName != null && args.AddResult == StatusEffectAddResult.Added)
+			{
+				unit.TryPlayEffectLoop(unitEffectName);
+				unit.SendEffectMessage(unitEffectName, "OnPropertyChanged", effect);
+				yield return new WaitForSeconds(0.4f);
+			}
+		}
+		yield return new WaitForSeconds(args.OccupationTime);
+	}
+
+	private IEnumerator RemoveStatusEffectViewer(RemoveStatusEffectAction action)
+	{
+		StatusEffect effect = action.Args.Effect;
+		UnitView unit = GetUnit(action.Args.Unit);
+		if (unit != null && unit.Unit.IsAlive)
+		{
+			if (action.Cause != ActionCause.BattleEnd)
+			{
+				unit.InfoWidget.ShowSePopup(effect.Name, effect.Type, 0, UnitInfoWidget.SePopType.Remove);
+			}
+			unit.StatusWidget.OnRemoveStatusEffect(effect);
+			string unitEffectName = effect.UnitEffectName;
+			if (unitEffectName != null)
+			{
+				unit.EndEffectLoop(unitEffectName);
+			}
+		}
+		yield break;
+	}
+
+	private void SetTimeStep()
+	{
+		TimeStep = 1f / 60f;
+		if ((double)TimeStep <= 0.001)
+		{
+			Debug.LogError("TimeStep out of range.");
+		}
+	}
+
+	private void Update()
+	{
+		float time = Time.time;
+		float num = time - CurrentTime;
+		if (num > 0.25f)
+		{
+			num = 0.25f;
+		}
+		CurrentTime = time;
+		Accumulator += num;
+		while (Accumulator >= TimeStep)
+		{
+			MasterTick();
+			Accumulator -= TimeStep;
+		}
+	}
+
+	private void MasterTick()
+	{
+		if (PlayerUnitView != null)
+		{
+			PlayerUnitView.Tick();
+		}
+		foreach (UnitView enemyUnitView in EnemyUnitViews)
+		{
+			enemyUnitView.Tick();
+		}
+		Singleton<GunManager>.Instance.Tick();
+		Singleton<EffectManager>.Instance.Tick();
+	}
+}

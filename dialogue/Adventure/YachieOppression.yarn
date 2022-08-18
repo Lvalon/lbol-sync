@@ -1,0 +1,47 @@
+// Declared variables (initial values):
+// <<declare $randomElite = "">>
+// <<declare $enemyExhibit = "">>
+// <<declare $enemyExhibitName = "">>
+// <<declare $pressure = "">>
+// <<declare $pressureName = "">>
+
+title: Main
+---
+<<setAdventure {getAdventureName()}>>
+(no English text) #line:0497849
+<<setAdventureImage "">>
+<<enemyTitle Yachie>>
+<<lEnemyName Yachie>>
+(no English text) #line:0f9238b
+<<lEnemyName Yachie>>
+(no English text) #line:037c786
+<<optionCard 2 {$pressure}>>
+-> (no English text) #line:07acb62
+    <<lPlayerName>>
+    (no English text) #line:098663c
+    <<bgmElite>>
+    <<battle {$randomElite} false>>
+    <<generateEliteEnemyRewards>>
+    <<bgmStage>>
+    <<showRewards>>
+    <<clearRewards>>
+    <<setVisible true>>
+    <<lEnemyName Yachie>>
+    (no English text) #line:0970713
+    <<optionExhibit 1 {$enemyExhibit}>>
+    -> (no English text) #line:0e2d8d9
+        <<gainExhibit {$enemyExhibit}>>
+        <<lPlayerName>>
+        (no English text) #line:08457aa
+    -> (no English text) #line:01fd35f
+        <<lPlayerName>>
+        (no English text) #line:04ee4ff
+-> (no English text) #line:09e89c0
+    <<lPlayerName>>
+    (no English text) #line:0e300a9
+    <<lEnemyName Yachie>>
+    (no English text) #line:0f208e0
+    <<gainCards {$pressure}>>
+    <<lPlayerName>>
+    (no English text) #line:0abbfc7
+===

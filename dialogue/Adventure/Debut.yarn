@@ -1,0 +1,84 @@
+// Declared variables (initial values):
+// <<declare $uncommonCard1 = "">>
+// <<declare $uncommonCard2 = "">>
+// <<declare $uncommonCard3 = "">>
+// <<declare $rareCard = "">>
+// <<declare $exhibit = "">>
+// <<declare $power = 0>>
+// <<declare $maxHp = 0>>
+// <<declare $money = 0>>
+
+title: Main
+---
+<<set $power to 9999>>
+<<set $maxHp to 20>>
+<<set $money to 120>>
+<<lEnemyName Eirin>>
+(no English text) #line:086791d
+<<if hasClearBonus()>>
+    <<noWait>>
+    <<lEnemyName Eirin>>
+    (no English text) #line:06f5f1b
+    <<optionExhibit 2 {$exhibit}>>
+    <<optionCard 3 {$uncommonCard1}>>
+    <<optionCard 3 {$uncommonCard2}>>
+    <<optionCard 3 {$uncommonCard3}>>
+    <<optionCard 4 {$rareCard}>>
+    <<optionTooltip 2 "Explain.Title" "Explain.LoseShinning">>
+    -> (no English text) #line:01d41f9
+        <<gainMoney {$money}>>
+        <<if getPlayerId() == "Reimu">>
+            (no English text) #line:04837e2
+        <<else>>
+            (no English text) #line:0a3f30d
+        <<endif>>
+    -> (no English text) #line:0d1b88b
+        <<exchangeExhibit>>
+        (no English text) #line:0921650
+    -> (no English text) #line:0814a23
+        <<selectCards {$uncommonCard1} {$uncommonCard2} {$uncommonCard3}>>
+        (no English text) #line:0c64843
+    -> (no English text) #line:00ae001
+        <<gainCards {$rareCard}>>
+        (no English text) #line:05279de
+<<else>>
+    <<noWait>>
+    <<lEnemyName Eirin>>
+    (no English text) #line:047546a
+    -> (no English text) #line:01e74a4
+        <<gainMoney {$money}>>
+        <<if getPlayerId() == "Reimu">>
+            (no English text) #line:02d60a8
+        <<else>>
+            (no English text) #line:0a756e0
+        <<endif>>
+<<endif>>
+<<noWait>>
+<<lEnemyName Eirin>>
+(no English text) #line:0e0ea19
+-> (no English text) #line:045177b
+    <<gainPower {$power}>>
+    (no English text) #line:07c5e2f
+-> (no English text) #line:0a8b17e
+    <<gainMaxHp {$maxHp} false>>
+    (no English text) #line:03568f9
+<<if isEasy()>>
+    <<noWait>>
+    <<lEnemyName Kaguya>>
+    (no English text) #line:0e2540a
+    <<optionExhibit 1 LongjingYu>>
+    <<optionExhibit 2 FoyushiBo>>
+    <<optionExhibit 3 HuoshuPiyi>>
+    <<optionExhibit 4 YanZianbei>>
+    -> (no English text) #line:0a20386
+        <<easyOption 1>>
+    -> (no English text) #line:0d20cc9
+        <<easyOption 2>>
+    -> (no English text) #line:0d59ab2
+        <<easyOption 3>>
+    -> (no English text) #line:02f1bc3
+        <<easyOption 4>>
+<<endif>>
+<<lPlayerName>>
+(no English text) #line:0e5b413
+===

@@ -1,0 +1,237 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
+using System.Linq;
+using Cysharp.Threading.Tasks;
+using LBoL.Base.Extensions;
+using LBoL.Core;
+using LBoL.Core.StatusEffects;
+using LBoL.Core.Units;
+using Spine.Unity;
+using TMPro;
+using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
+
+namespace LBoL.Presentation;
+
+public static class ResourcesHelper
+{
+	private static readonly Dictionary<Type, Dictionary<string, Sprite>> Sprites = new Dictionary<Type, Dictionary<string, Sprite>>();
+
+	private static readonly Dictionary<string, Texture> CardImages = new Dictionary<string, Texture>();
+
+	private static readonly Dictionary<string, Sprite> BossIcons = new Dictionary<string, Sprite>();
+
+	private static readonly Dictionary<string, Sprite> IntentionSprites = new Dictionary<string, Sprite>();
+
+	private static bool _loaded;
+
+	public static async UniTask InitializeAsync()
+	{
+		if (!_loaded)
+		{
+			await Addressables.InitializeAsync();
+			await LoadUiSprites<Exhibit>();
+			await LoadUiSprites<StatusEffect>();
+			await LoadUiSprites<UltimateSkill>();
+			await LoadAllByLabel("CardImages", CardImages);
+			await LoadAllByLabel("UI/BossIcons", BossIcons);
+			await LoadAllByLabel("UI/Intention", IntentionSprites);
+			_loaded = true;
+		}
+	}
+
+	internal static async UniTask<AsyncOperationHandle<IList<T>>?> LoadAllByLabel<T>(string label, IDictionary<string, T> dict) where T : UnityEngine.Object
+	{
+		try
+		{
+			AsyncOperationHandle<IList<T>> handle = Addressables.LoadAssetsAsync(label, (T _) =>
+			{
+			});
+			foreach (T item in (await handle).Distinct())
+			{
+				if (dict.ContainsKey(item.name))
+				{
+					Debug.LogWarning("Loading folder " + label + ": duplicated asset name " + item.name);
+				}
+				else
+				{
+					dict.Add(item.name, item);
+				}
+			}
+			return handle;
+		}
+		catch (Exception arg)
+		{
+			Debug.LogError($"Error loading folder {label}: {arg}");
+			return null;
+		}
+	}
+
+	private static async UniTask LoadUiSprites<T>()
+	{
+		Dictionary<string, Sprite> dict = new Dictionary<string, Sprite>();
+		try
+		{
+			await LoadAllByLabel("UI/" + typeof(T).Name + "s", dict);
+		}
+		finally
+		{
+			Sprites.Add(typeof(T), dict);
+		}
+	}
+
+	public static Texture TryGetCardImage(string id)
+	{
+		if (!CardImages.TryGetValue(id, out var value))
+		{
+			return null;
+		}
+		return value;
+	}
+
+	public static Sprite TryGetSprite<T>(string id)
+	{
+		if (!Sprites.TryGetValue(typeof(T), out var value))
+		{
+			return null;
+		}
+		if (!value.TryGetValue(id, out var value2))
+		{
+			return null;
+		}
+		return value2;
+	}
+
+	public static Sprite TryGetBossIcon(string id)
+	{
+		if (!BossIcons.TryGetValue(id, out var value))
+		{
+			return null;
+		}
+		return value;
+	}
+
+	public static Sprite TryGetIntention(string id)
+	{
+		if (id.EndsWith("Intention"))
+		{
+			id = id.RemoveEnd("Intention");
+		}
+		if (!IntentionSprites.TryGetValue(id, out var value))
+		{
+			return null;
+		}
+		return value;
+	}
+
+	public static void Release(AsyncOperationHandle handle)
+	{
+		Addressables.Release(handle);
+	}
+
+	private static T SyncLoadAddressable<T>(object key) where T : UnityEngine.Object
+	{
+		AsyncOperationHandle<T> asyncOperationHandle = Addressables.LoadAssetAsync<T>(key);
+		asyncOperationHandle.WaitForCompletion();
+		if (asyncOperationHandle.Status == AsyncOperationStatus.Succeeded)
+		{
+			return asyncOperationHandle.Result;
+		}
+		throw new ArgumentException($"Cannot load addressable {key} of type {typeof(T)}");
+	}
+
+	public static Sprite LoadCharacterAvatarSprite(string characterName)
+	{
+		return SyncLoadAddressable<Sprite>("Assets/AA/StandPicture/" + characterName + ".png[" + characterName + "_Avatar]");
+	}
+
+	public static async UniTask<Sprite> LoadSpellPortraitAsync(string characterName)
+	{
+		return await Addressables.LoadAssetAsync<Sprite>("Assets/AA/Units/SpellPortraits/" + characterName + ".png");
+	}
+
+	public static async UniTask<Sprite> LoadSimpleUnitSpriteAsync(string characterName)
+	{
+		return await Addressables.LoadAssetAsync<Sprite>("Assets/AA/Units/Sprite/" + characterName + ".png");
+	}
+
+	public static async UniTask<SkeletonDataAsset> LoadSpineUnitAsync(string characterName)
+	{
+		string text = characterName.ToLowerInvariant();
+		return await Addressables.LoadAssetAsync<SkeletonDataAsset>("Assets/AA/Units/Spine/" + text + "/" + text + "_SkeletonData.asset");
+	}
+
+	public static async UniTask<AudioClip> LoadBgmAsync(string path)
+	{
+		return await Addressables.LoadAssetAsync<AudioClip>("Assets/AA/Audio/Bgm/" + path);
+	}
+
+	public static async UniTask<AudioClip> LoadSfxAsync(string path)
+	{
+		return await Addressables.LoadAssetAsync<AudioClip>("Assets/AA/Audio/Sfx/" + path);
+	}
+
+	public static async UniTask<AudioClip> LoadUiSoundAsync(string path)
+	{
+		return await Addressables.LoadAssetAsync<AudioClip>("Assets/AA/Audio/UiSound/" + path);
+	}
+
+	public static Sprite LoadAdventureImage(string name)
+	{
+		return SyncLoadAddressable<Sprite>("Assets/AA/AdventureImage/" + name + ".png");
+	}
+
+	public static Sprite LoadUiBackground(string bgName)
+	{
+		return SyncLoadAddressable<Sprite>("Assets/AA/UI/Background/" + bgName + ".png");
+	}
+
+	public static async UniTask<GameObject> LoadUiPanelAsync([MaybeNull] string folder, string name)
+	{
+		string path = ((folder == null) ? name : (folder + "/" + name));
+		GameObject gameObject = (GameObject)(await Resources.LoadAsync<GameObject>("UI/Panels/" + path));
+		if (!gameObject)
+		{
+			throw new ArgumentException("Cannot load UiPanel at '" + path + "'");
+		}
+		return gameObject;
+	}
+
+	public static async UniTask<GameObject> LoadUiDialogAsync([MaybeNull] string folder, string name)
+	{
+		string path = ((folder == null) ? name : (folder + "/" + name));
+		GameObject gameObject = (GameObject)(await Resources.LoadAsync<GameObject>("UI/Dialogs/" + path));
+		if (!gameObject)
+		{
+			throw new ArgumentException("Cannot load UiDialog at '" + path + "'");
+		}
+		return gameObject;
+	}
+
+	public static async UniTask<EffectWidget> LoadEffectAsync(string path)
+	{
+		return (await Addressables.LoadAssetAsync<GameObject>("Assets/AA/Effect/" + path + ".prefab")).GetComponent<EffectWidget>();
+	}
+
+	public static EffectWidget LoadEffect(string path)
+	{
+		return SyncLoadAddressable<GameObject>("Assets/AA/Effect/" + path + ".prefab").GetComponent<EffectWidget>();
+	}
+
+	public static async UniTask<TMP_FontAsset> LoadFontAsync(string path)
+	{
+		TMP_FontAsset tMP_FontAsset = Resources.Load<TMP_FontAsset>("Fonts/" + path);
+		if (!tMP_FontAsset)
+		{
+			throw new ArgumentException("Cannot load font at " + path);
+		}
+		return await UniTask.FromResult(tMP_FontAsset);
+	}
+
+	public static void Release(UnityEngine.Object @object)
+	{
+		Addressables.Release(@object);
+	}
+}

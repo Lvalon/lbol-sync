@@ -1,0 +1,76 @@
+// Declared variables (initial values):
+// <<declare $exhibitPassBy = "">>
+// <<declare $exhibitPassByName = "">>
+// <<declare $exhibit = "">>
+// <<declare $exhibitName = "">>
+// <<declare $card = "">>
+// <<declare $cardName = "">>
+// <<declare $jealousy = "">>
+// <<declare $jealousyName = "">>
+// <<declare $option1 = "">>
+// <<declare $option2 = "">>
+// <<declare $canExchangeExhibit = false>>
+// <<declare $canExchangeCard = false>>
+
+title: Main
+---
+<<setAdventure {getAdventureName()}>>
+(no English text) #line:08c41e8
+<<setAdventureImage "">>
+(no English text) #line:0340a4c
+<<optionExhibit 1 {$exhibitPassBy}>>
+-> (no English text) #line:0557dad
+    <<gainExhibit {$exhibitPassBy}>>
+    <<getExhibit>>
+    <<jump Pick>>
+-> (no English text) #line:0c4a8da
+    <<lPlayerName>>
+    (no English text) #line:0b63278
+===
+
+title: Pick
+---
+<<if $canExchangeExhibit>>
+    <<optionExhibit 1 {$exhibit}>>
+    <<varLine option1>>
+    (no English text) #line:0bbc877
+<<else>>
+    <<optionActive 1 false>>
+    <<varLine option1>>
+    (no English text) #line:0eb1ea2
+<<endif>>
+<<if $canExchangeCard>>
+    <<optionCard 2 {$card}>>
+    <<varLine option2>>
+    (no English text) #line:0724a11
+<<else>>
+    <<optionActive 2 false>>
+    <<varLine option2>>
+    (no English text) #line:0f2d695
+<<endif>>
+<<optionCard 3 {$jealousy}>>
+<<crossfadeAdventureImage "Show" 0.2>>
+<<enemyTitle Parsee>>
+<<lEnemyName Parsee>>
+(no English text) #line:00e3d78
+<<lEnemyName Parsee>>
+(no English text) #line:028b07c
+-> (no English text) #line:0f9fdb8
+    <<lPlayerName>>
+    (no English text) #line:0eea103
+    <<loseExhibit {$exhibit}>>
+    <<lEnemyName Parsee>>
+    (no English text) #line:094a004
+-> (no English text) #line:0d7d127
+    <<lEnemyName Parsee>>
+    (no English text) #line:0d0c814
+    <<lPlayerName>>
+    (no English text) #line:0d2e77f
+    <<dropCard>>
+-> (no English text) #line:03c49f5
+    <<lPlayerName>>
+    (no English text) #line:0b15c0b
+    <<lEnemyName Parsee>>
+    (no English text) #line:092a6ef
+    <<gainCards {$jealousy}>>
+===

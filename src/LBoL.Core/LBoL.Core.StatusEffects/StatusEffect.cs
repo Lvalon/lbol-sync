@@ -1,0 +1,528 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using JetBrains.Annotations;
+using LBoL.Base;
+using LBoL.ConfigData;
+using LBoL.Core.Attributes;
+using LBoL.Core.Battle;
+using LBoL.Core.Battle.BattleActions;
+using LBoL.Core.Cards;
+using LBoL.Core.Helpers;
+using LBoL.Core.Units;
+using UnityEngine;
+
+namespace LBoL.Core.StatusEffects;
+
+[Localizable]
+public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDisplayWord>, INotifyActivating
+{
+	private class OpposeHandler
+	{
+		private readonly List<(Type otherType, Func<StatusEffect, StatusEffect, OpposeResult> handler)> _opposingTypes = new List<(Type, Func<StatusEffect, StatusEffect, OpposeResult>)>();
+
+		public OpposeHandler(Type type)
+		{
+			Type[] interfaces = type.GetInterfaces();
+			foreach (Type type2 in interfaces)
+			{
+				if (type2.IsGenericType && type2.GetGenericTypeDefinition() == typeof(IOpposing<>))
+				{
+					Type item = type2.GetGenericArguments()[0];
+					MethodInfo method = type2.GetMethod("Oppose");
+					_opposingTypes.Add((item, (StatusEffect self, StatusEffect other) => (OpposeResult)method.Invoke(self, new object[1] { other })));
+				}
+			}
+		}
+
+		public OpposeResult? Oppose(StatusEffect self, StatusEffect effect)
+		{
+			Type type = effect.GetType();
+			foreach (var (type2, func) in _opposingTypes)
+			{
+				if (type2.IsAssignableFrom(type))
+				{
+					return func(self, effect);
+				}
+			}
+			return null;
+		}
+	}
+
+	internal sealed class StatusEffectDescriptionWrapper : GameEntityDescriptionWrapper
+	{
+		private readonly StatusEffect _effect;
+
+		public StatusEffectDescriptionWrapper(StatusEffect effect)
+			: base(effect)
+		{
+			_effect = effect;
+		}
+
+		protected override object Decorate(object value)
+		{
+			if (value is ScryInfo scryInfo)
+			{
+				BattleController battle = _effect.Battle;
+				if (battle == null)
+				{
+					return UiUtils.WrapNormalValue(scryInfo.Count);
+				}
+				int value2 = battle.CalculateScry(_effect, scryInfo.Count);
+				return UiUtils.WrapFluctuatedValue(scryInfo.Count, value2);
+			}
+			return base.Decorate(value);
+		}
+	}
+
+	private static readonly Dictionary<Type, OpposeHandler> OpposeHandlerDict = new Dictionary<Type, OpposeHandler>();
+
+	private int _level;
+
+	private int _count;
+
+	private int _limit;
+
+	private int _duration;
+
+	private readonly WeakReference<Unit> _owner = new WeakReference<Unit>(null);
+
+	private readonly GameEventHandlerHolder _ownerHandlerHolder = new GameEventHandlerHolder();
+
+	public override string Name
+	{
+		get
+		{
+			try
+			{
+				return BaseName.RuntimeFormat(this);
+			}
+			catch (Exception exception)
+			{
+				Debug.LogException(exception);
+				return "<" + DebugName + " Error>";
+			}
+		}
+	}
+
+	[LocalizeProperty(IsRequired = false, IsDecorated = true)]
+	[UsedImplicitly]
+	public string Brief { get; internal set; }
+
+	string IDisplayWord.Description => Brief?.RuntimeFormat(_descriptionWrapper) ?? ("<" + GetType().Name + ".Brief>");
+
+	bool IDisplayWord.IsVerbose => false;
+
+	public StatusEffectConfig Config { get; private set; }
+
+	internal override GameEventPriority DefaultEventPriority => (GameEventPriority)Config.Order;
+
+	public StatusEffectType Type => Config.Type;
+
+	public bool HasLevel => Config.HasLevel;
+
+	public int Level
+	{
+		get
+		{
+			if (!HasLevel)
+			{
+				throw new InvalidOperationException("<" + DebugName + "> has no level");
+			}
+			return _level;
+		}
+		set
+		{
+			if (!HasLevel)
+			{
+				throw new InvalidOperationException("<" + DebugName + "> has no level");
+			}
+			if (_level != value)
+			{
+				if (value < 0)
+				{
+					throw new ArgumentException($"Negative level '{value}' for {DebugName}");
+				}
+				_level = value;
+				NotifyChanged();
+			}
+		}
+	}
+
+	public bool HasCount => Config.HasCount;
+
+	public int Count
+	{
+		get
+		{
+			if (!HasCount)
+			{
+				throw new InvalidOperationException("<" + DebugName + "> has no count");
+			}
+			return _count;
+		}
+		set
+		{
+			if (!HasCount)
+			{
+				throw new InvalidOperationException("<" + DebugName + "> has no count");
+			}
+			if (_count != value)
+			{
+				if (value < 0)
+				{
+					throw new ArgumentException($"Negative count '{value}' for {DebugName}");
+				}
+				_count = value;
+				NotifyChanged();
+			}
+		}
+	}
+
+	public int Limit
+	{
+		get
+		{
+			return _limit;
+		}
+		set
+		{
+			_limit = value;
+			NotifyChanged();
+		}
+	}
+
+	public bool HasDuration => Config.HasDuration;
+
+	public int Duration
+	{
+		get
+		{
+			if (!HasDuration)
+			{
+				throw new InvalidOperationException("<" + DebugName + "> has no duration");
+			}
+			return _duration;
+		}
+		set
+		{
+			if (!HasDuration)
+			{
+				throw new InvalidOperationException("<" + DebugName + "> has no duration");
+			}
+			if (_duration != value)
+			{
+				if (value < 0)
+				{
+					throw new ArgumentException($"Negative duration '{value}' for {DebugName}");
+				}
+				_duration = value;
+				NotifyChanged();
+			}
+		}
+	}
+
+	public bool IsStackable => Config.IsStackable;
+
+	[UsedImplicitly]
+	public int TriggerLevel => Config.StackActionTriggerLevel.GetValueOrDefault();
+
+	public bool ShowPlusByLimit => Config.ShowPlusByLimit;
+
+	public Unit Owner
+	{
+		get
+		{
+			if (!_owner.TryGetTarget(out var target))
+			{
+				return null;
+			}
+			return target;
+		}
+		internal set
+		{
+			_owner.SetTarget(value);
+		}
+	}
+
+	internal bool IsAutoDecreasing { get; set; }
+
+	public BattleController Battle => Owner?.Battle;
+
+	[UsedImplicitly]
+	public string OwnerName => Owner?.NarrativeName ?? "Game.DefaultOwnerName".Localize();
+
+	public Card SourceCard { get; set; }
+
+	public virtual string PreventCardUsageMessage
+	{
+		get
+		{
+			throw new InvalidOperationException("Cannot get prevent card message key for " + DebugName);
+		}
+	}
+
+	public virtual string UnitEffectName => null;
+
+	public event Action Activating;
+
+	protected StatusEffect()
+	{
+		Type type = GetType();
+		if (!OpposeHandlerDict.ContainsKey(type))
+		{
+			OpposeHandlerDict.Add(type, new OpposeHandler(type));
+		}
+	}
+
+	public virtual bool Stack(StatusEffect other)
+	{
+		if (!IsStackable)
+		{
+			return false;
+		}
+		int? stackActionTriggerLevel = Config.StackActionTriggerLevel;
+		if (stackActionTriggerLevel.HasValue)
+		{
+			int valueOrDefault = stackActionTriggerLevel.GetValueOrDefault();
+			_level += other._level;
+			if (_level >= valueOrDefault)
+			{
+				int targetLevel = _level / valueOrDefault;
+				_level %= valueOrDefault;
+				NotifyChanged();
+				NotifyActivating();
+				if (_level == 0)
+				{
+					React(new RemoveStatusEffectAction(this));
+				}
+				React(new Reactor(StackAction(Owner, targetLevel)));
+			}
+			else
+			{
+				NotifyChanged();
+			}
+			return true;
+		}
+		if (HasLevel)
+		{
+			_level = Config.LevelStackType switch
+			{
+				StackType.Add => Level + other.Level, 
+				StackType.Max => Math.Max(Level, other.Level), 
+				StackType.Min => Math.Min(Level, other.Level), 
+				StackType.Keep => Level, 
+				StackType.Overwrite => other.Level, 
+				_ => throw new InvalidDataException($"Invalid stack type {Config.LevelStackType} for {DebugName}"), 
+			};
+		}
+		if (HasDuration)
+		{
+			_duration = Config.DurationStackType switch
+			{
+				StackType.Add => Duration + other.Duration, 
+				StackType.Max => Math.Max(Duration, other.Duration), 
+				StackType.Min => Math.Max(Duration, other.Duration), 
+				StackType.Keep => Duration, 
+				StackType.Overwrite => other.Duration, 
+				_ => throw new InvalidDataException($"Invalid stack type {Config.DurationStackType} for {DebugName}"), 
+			};
+		}
+		if (HasCount)
+		{
+			_count = Config.CountStackType switch
+			{
+				StackType.Add => Count + other.Count, 
+				StackType.Max => Math.Max(Count, other.Count), 
+				StackType.Min => Math.Min(Count, other.Count), 
+				StackType.Keep => Count, 
+				StackType.Overwrite => other.Count, 
+				_ => throw new InvalidDataException($"Invalid stack type {Config.CountStackType} for {DebugName}"), 
+			};
+		}
+		_limit = Config.LimitStackType switch
+		{
+			StackType.Add => Limit + other.Limit, 
+			StackType.Max => Math.Max(Limit, other.Limit), 
+			StackType.Min => Math.Min(Limit, other.Limit), 
+			StackType.Keep => Limit, 
+			StackType.Overwrite => other.Limit, 
+			_ => throw new InvalidDataException($"Invalid stack type {Config.CountStackType} for {DebugName}"), 
+		};
+		IsAutoDecreasing = IsAutoDecreasing || other.IsAutoDecreasing;
+		NotifyChanged();
+		return true;
+	}
+
+	public override void Initialize()
+	{
+		base.Initialize();
+		Config = StatusEffectConfig.FromId(Id);
+		if (Config == null)
+		{
+			throw new InvalidDataException("Cannot find status-effect config for " + Id);
+		}
+		if (IsStackable)
+		{
+			if (HasLevel && !Config.LevelStackType.HasValue)
+			{
+				throw new InvalidDataException(DebugName + " is stackable but LevelStackType is null");
+			}
+			if (HasDuration && !Config.DurationStackType.HasValue)
+			{
+				throw new InvalidDataException(DebugName + " is stackable but DurationStackType is null");
+			}
+			if (HasCount && !Config.CountStackType.HasValue)
+			{
+				throw new InvalidDataException(DebugName + " is stackable but CountStackType is null");
+			}
+		}
+		if (Config.StackActionTriggerLevel.HasValue)
+		{
+			if (!IsStackable)
+			{
+				throw new InvalidDataException(DebugName + " has 'StackActionTriggerLevel' but is not stackable");
+			}
+			if (!HasLevel)
+			{
+				throw new InvalidDataException(DebugName + " has 'StackActionTriggerLevel' but does not have level");
+			}
+			if (Config.LevelStackType.HasValue && Config.LevelStackType.Value != StackType.Add)
+			{
+				throw new InvalidDataException(string.Format("{0} has '{1}' but has '{2}' which is not 'Add'", DebugName, "StackActionTriggerLevel", Config.LevelStackType));
+			}
+			if (HasDuration)
+			{
+				throw new InvalidDataException(DebugName + " has 'StackActionTriggerLevel' but also has duration");
+			}
+			if (HasCount)
+			{
+				throw new InvalidDataException(DebugName + " has 'StackActionTriggerLevel' but also has count");
+			}
+		}
+	}
+
+	internal override GameEntityDescriptionWrapper CreateDescriptionWrapper()
+	{
+		return new StatusEffectDescriptionWrapper(this);
+	}
+
+	internal void TriggerAdding(Unit unit)
+	{
+		OnAdding(unit);
+	}
+
+	internal void TriggerAdded(Unit unit)
+	{
+		OnAdded(unit);
+	}
+
+	internal void TriggerRemoving(Unit unit)
+	{
+		OnRemoving(unit);
+	}
+
+	internal void TriggerRemoved(Unit unit)
+	{
+		OnRemoved(unit);
+		_ownerHandlerHolder.ClearEventHandlers();
+	}
+
+	protected virtual void OnAdding(Unit unit)
+	{
+	}
+
+	protected virtual void OnAdded(Unit unit)
+	{
+	}
+
+	protected virtual void OnRemoving(Unit unit)
+	{
+	}
+
+	protected virtual void OnRemoved(Unit unit)
+	{
+	}
+
+	public void NotifyActivating()
+	{
+		Activating?.Invoke();
+	}
+
+	public override void NotifyChanged()
+	{
+		base.NotifyChanged();
+		Battle?.TriggerGlobalStatusChanged();
+		StatusEffectEventArgs args = new StatusEffectEventArgs
+		{
+			Effect = this,
+			CanCancel = false
+		};
+		Owner?.StatusEffectChanged.Execute(args);
+	}
+
+	protected override void React(Reactor reactor)
+	{
+		if (Battle == null)
+		{
+			Debug.LogError("[StatusEffect: " + DebugName + "] Cannot react outside battle");
+		}
+		else
+		{
+			Battle.React(reactor, this, ActionCause.StatusEffect);
+		}
+	}
+
+	protected void HandleOwnerEvent<T>(GameEvent<T> @event, GameEventHandler<T> handler, GameEventPriority priority) where T : GameEventArgs
+	{
+		_ownerHandlerHolder.HandleEvent(@event, handler, priority);
+	}
+
+	protected void HandleOwnerEvent<T>(GameEvent<T> @event, GameEventHandler<T> handler) where T : GameEventArgs
+	{
+		HandleOwnerEvent(@event, handler, DefaultEventPriority);
+	}
+
+	protected void ReactOwnerEvent<TEventArgs>(GameEvent<TEventArgs> @event, EventSequencedReactor<TEventArgs> reactor, GameEventPriority priority) where TEventArgs : GameEventArgs
+	{
+		HandleOwnerEvent(@event, (TEventArgs args) =>
+		{
+			React(reactor(args));
+		}, priority);
+	}
+
+	protected void ReactOwnerEvent<TEventArgs>(GameEvent<TEventArgs> @event, EventSequencedReactor<TEventArgs> reactor) where TEventArgs : GameEventArgs
+	{
+		ReactOwnerEvent(@event, reactor, DefaultEventPriority);
+	}
+
+	public virtual IEnumerable<BattleAction> StackAction(Unit targetOwner, int targetLevel)
+	{
+		throw new InvalidOperationException(DebugName + " has no stack action");
+	}
+
+	internal OpposeResult? Oppose(StatusEffect effect)
+	{
+		return OpposeHandlerDict[GetType()].Oppose(this, effect);
+	}
+
+	bool IEquatable<IDisplayWord>.Equals(IDisplayWord other)
+	{
+		if (other is StatusEffect statusEffect)
+		{
+			return GetType() == statusEffect.GetType();
+		}
+		return false;
+	}
+
+	public IEnumerable<IDisplayWord> EnumerateDisplayWords(bool verbose)
+	{
+		return Library.InternalEnumerateDisplayWords(GameRun, Config.Keywords, Config.RelativeEffects, verbose);
+	}
+
+	public virtual bool ShouldPreventCardUsage(Card card)
+	{
+		return false;
+	}
+}

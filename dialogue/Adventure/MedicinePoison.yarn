@@ -1,0 +1,42 @@
+// Declared variables (initial values):
+// <<declare $sweetPoison = "">>
+// <<declare $sweetPoisonName = "">>
+// <<declare $lily = "">>
+// <<declare $lilyName = "">>
+// <<declare $hpLose = 0>>
+// <<declare $maxhp = 0>>
+
+title: Main
+---
+<<set $hpLose to adventureRandom(13, 15)>>
+<<set $maxhp to adventureRandom(4, 6)>>
+<<setAdventure {getAdventureName()}>>
+(no English text) #line:0325a48
+<<setAdventureImage "">>
+<<enemyTitle Medicine>>
+<<lEnemyName Medicine>>
+(no English text) #line:098ef4d
+<<lPlayerName>>
+(no English text) #line:05cbfe0
+<<optionCard 1 {$sweetPoison}>>
+<<optionCard 2 {$lily}>>
+-> (no English text) #line:0bf4fe7
+    (no English text) #line:0e9f8a6
+    <<gainMaxHp {$maxhp}>>
+    <<healToMax>>
+    <<gainCards {$sweetPoison}>>
+    <<lPlayerName>>
+    (no English text) #line:0d37c4e
+    <<lEnemyName Medicine>>
+    (no English text) #line:0e51858
+-> (no English text) #line:05cf379
+    (no English text) #line:0a83369
+    <<damage {$hpLose}>>
+    <<shake 3>>
+    <<uiSound Crash>>
+    <<gainCards {$lily}>>
+    <<lPlayerName>>
+    (no English text) #line:0570270
+    <<lEnemyName Medicine>>
+    (no English text) #line:0eba661
+===

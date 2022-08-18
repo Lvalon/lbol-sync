@@ -1,0 +1,117 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace LBoL.Core;
+
+public static class GlobalConfig
+{
+	public const string DefaultPlayerNameKey = "Game.DefaultPlayerName";
+
+	public const string DefaultOwnerNameKey = "Game.DefaultOwnerName";
+
+	public const float LargeTooltipScale = 1.5f;
+
+	public const int RewardCardCount = 3;
+
+	public const int RewardCardMax = 5;
+
+	public const int DrawCardCount = 5;
+
+	public const int MaxHand = 10;
+
+	public const int DeckCardInstanceIdLimit = 1000;
+
+	public const int BattleManaAmountLimit = 1000;
+
+	public const int ShopToolCardCount = 2;
+
+	public const int ShopExhibitCount = 3;
+
+	public const int ShopRemoveCardPrice = 50;
+
+	public const int ShopRemoveCardPriceIncrement = 25;
+
+	public static readonly int[] CardPrices = new int[3] { 60, 100, 150 };
+
+	public static readonly int[] ExhibitPrices = new int[3] { 160, 230, 300 };
+
+	public static readonly int[] ToolPrices = new int[3] { 60, 80, 100 };
+
+	public const float PriceRange = 5f;
+
+	public const int OpponentCandidateCount = 2;
+
+	public const float TurboModeTimeScale = 1.6f;
+
+	public const float DefaultAnimationOccupationTime = 0.3f;
+
+	public const float DefaultSeOccupationTime = 0.4f;
+
+	public const float BaseTimeStep = 1f / 60f;
+
+	public const int BaseTickPerSecond = 60;
+
+	public const float TimeScale = 1f;
+
+	public const int PieceInGun = 100;
+
+	public const float GunMaxTime = 10f;
+
+	public const float ShootMaxTime = 5f;
+
+	public const float ShootMinTime = 0.1f;
+
+	public const float ShootEndAnimationEarliestTime = 0.5f;
+
+	public const float ShooterLoopMinTime = 0.3f;
+
+	public const float ShooterEndTime = 0.3f;
+
+	public const float CrashTime = 0.3f;
+
+	public const float GunForceEndTime = 0.1f;
+
+	public const float SpellDeclareTime = 2f;
+
+	public const int HealLargeFloor = 12;
+
+	public const int GapDefaultHealRatio = 30;
+
+	public const int GapMoney = 100;
+
+	public const int RewardCardAbandonMoneyInitial = 5;
+
+	public static readonly int[] EnemyStationMoney = new int[2] { 10, 20 };
+
+	public static readonly int[] EliteStationMoney = new int[2] { 25, 35 };
+
+	public static readonly int[] BossStationMoney = new int[2] { 95, 105 };
+
+	public static readonly Color DefaultKeywordColor = new Color32(239, 200, 81, byte.MaxValue);
+
+	public static readonly Color DefaultGeneralColor = new Color32(82, 112, 239, byte.MaxValue);
+
+	public static readonly Color IncreaseColor = new Color(1f, 0.58f, 0f);
+
+	public static readonly Color DecreaseColor = new Color(1f, 0.6f, 1f);
+
+	public static readonly Color NormalColor = new Color(0.7f, 1f, 1f, 1f);
+
+	public static readonly Color SeCountColor = new Color32(139, 200, 138, byte.MaxValue);
+
+	public static readonly Color SeLevelColor = new Color32(221, 116, 115, byte.MaxValue);
+
+	public static readonly Color SeDurationColor = new Color32(138, 181, 200, byte.MaxValue);
+
+	public static readonly IReadOnlyDictionary<char, Color> ColorCodeTable = new Dictionary<char, Color>
+	{
+		['b'] = DefaultGeneralColor,
+		['y'] = Color.yellow,
+		['c'] = Color.cyan,
+		['r'] = Color.red,
+		['g'] = Color.green,
+		['p'] = new Color32(200, 80, 200, byte.MaxValue),
+		['s'] = new Color32(55, 129, 225, byte.MaxValue),
+		['d'] = new Color(1f, 1f, 1f, 0.33f)
+	};
+}

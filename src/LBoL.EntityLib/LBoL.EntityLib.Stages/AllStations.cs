@@ -1,0 +1,47 @@
+using System;
+using JetBrains.Annotations;
+using LBoL.Base;
+using LBoL.Core;
+using LBoL.Core.Randoms;
+using LBoL.Core.Stations;
+using LBoL.EntityLib.Adventures;
+using LBoL.EntityLib.Adventures.Stage3;
+using LBoL.EntityLib.Exhibits;
+using LBoL.EntityLib.Exhibits.Uncommon;
+
+namespace LBoL.EntityLib.Stages;
+
+[UsedImplicitly]
+public sealed class AllStations : Stage
+{
+	public AllStations()
+	{
+		Level = 3;
+		CardUpgradedChance = 0.5f;
+		EnemyPoolAct1 = new UniqueRandomPool<string>(fallback: true) { "11" };
+		EnemyPoolAct2 = new UniqueRandomPool<string>(fallback: true) { "14" };
+		EnemyPoolAct3 = new UniqueRandomPool<string>(fallback: true) { "17" };
+		EliteEnemyPool = new UniqueRandomPool<string>(fallback: true) { "Aya" };
+		BossPool = new RepeatableRandomPool<string> { "Sakuya" };
+		AdventurePool = new UniqueRandomPool<Type>(fallback: true) { typeof(DoremyPortal) };
+		SupplyAdventureType = typeof(Supply);
+		TradeAdventureType = typeof(SumirekoGathering);
+		SentinelExhibitType = typeof(KongZhanpinhe);
+	}
+
+	public override Exhibit GetShopExhibit(bool shopOnly)
+	{
+		if (!GameRun.Player.HasExhibit<Fengrenji>())
+		{
+			return Library.CreateExhibit<Fengrenji>();
+		}
+		return base.GetShopExhibit(shopOnly);
+	}
+
+	public override GameMap CreateMapAndBoss()
+	{
+		RandomGen rng = new RandomGen(MapSeed);
+		Boss = Library.GetEnemyGroupEntry(BossPool.SampleOrDefault(rng));
+		return GameMap.CreateMultiRoute(Boss.Id, StationType.Shop, StationType.EliteEnemy, StationType.Gap, StationType.Adventure, StationType.Shop, StationType.Enemy, StationType.Enemy, StationType.Enemy, StationType.Shop, StationType.EliteEnemy, StationType.Adventure, StationType.Supply, StationType.Shop, StationType.Enemy, StationType.Enemy, StationType.Enemy);
+	}
+}

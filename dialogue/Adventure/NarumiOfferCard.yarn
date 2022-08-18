@@ -1,0 +1,62 @@
+// Declared variables (initial values):
+// <<declare $hpLose = 1>>
+// <<declare $maxhpCommon = 1>>
+// <<declare $maxhpUncommon = 5>>
+// <<declare $maxhpRare = 10>>
+// <<declare $healPercentageUncommon = 30>>
+// <<declare $option1 = "">>
+// <<declare $target = "">>
+
+title: Main
+---
+<<setAdventure {getAdventureName()}>>
+(no English text) #line:036bfcd
+<<setAdventureImage "">>
+<<enemyTitle Narumi>>
+(no English text) #line:019a707
+<<lPlayerName>>
+(no English text) #line:0a28cc1
+<<varLine option1>>
+(no English text) #line:08162bb
+-> (no English text) #line:02ab0ba
+<<offerDeckCard {escape($option1)}>>
+<<jump {$target}>>
+===
+
+title: Misfortune
+---
+<<crossfadeAdventureImage "2" 0.2>>
+<<lEnemyName Narumi>>
+(no English text) #line:08fd27d
+-> (no English text) #line:0ff3d42
+    <<damage {$hpLose}>>
+    <<uiSound Crash>>
+    <<shake 1>>
+    (no English text) #line:0e989ef
+===
+
+title: Common
+---
+<<crossfadeAdventureImage "3" 0.2>>
+(no English text) #line:0502c7d
+-> (no English text) #line:079a650
+    <<gainMaxHp {$maxhpCommon}>>
+===
+
+title: Uncommon
+---
+<<crossfadeAdventureImage "3" 0.2>>
+(no English text) #line:0d02cdc
+-> (no English text) #line:0f9e764
+    <<gainMaxHp {$maxhpUncommon}>>
+    <<healPercentage {$healPercentageUncommon}>>
+===
+
+title: Rare
+---
+<<crossfadeAdventureImage "3" 0.2>>
+(no English text) #line:07aab8f
+-> (no English text) #line:0cc67e1
+    <<gainMaxHp {$maxhpRare}>>
+    <<healToMax>>
+===

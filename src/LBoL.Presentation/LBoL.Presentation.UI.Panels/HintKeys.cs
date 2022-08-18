@@ -1,0 +1,16 @@
+namespace LBoL.Presentation.UI.Panels;
+
+public static class HintKeys
+{
+	public const string XCost = "XCost";
+
+	public const string AbilityCard = "AbilityCard";
+
+	public const string ToolCard = "ToolCard";
+
+	public const string Exhibit = "Exhibit";
+
+	public const string EmptyDrawZone = "EmptyDrawZone";
+
+	public const string Reward = "Reward";
+}

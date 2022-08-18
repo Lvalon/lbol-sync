@@ -1,0 +1,89 @@
+// Declared variables (initial values):
+// <<declare $randomOpponent = "">>
+// <<declare $randomExhibit = "">>
+// <<declare $randomExhibitName = "">>
+// <<declare $jingQiXi = "">>
+// <<declare $jingQiXiName = "">>
+// <<declare $drunk = "">>
+// <<declare $drunkName = "">>
+// <<declare $desc2 = "">>
+// <<declare $title = "">>
+// <<declare $moenyGain = 0>>
+
+title: Main
+---
+<<set $moenyGain to 800>>
+<<setAdventure {getAdventureName()}>>
+(no English text) #line:009704d
+<<setAdventureImage "">>
+(no English text) #line:0c9cdfa
+<<enemyTitle Miyoi>>
+<<lEnemyName Miyoi>>
+(no English text) #line:0c66585
+<<lPlayerName>>
+(no English text) #line:0868bad
+<<optionExhibit 1 {$jingQiXi}>>
+<<optionCard 2 {$drunk}>>
+-> (no English text) #line:061da42
+    <<lPlayerName>>
+    (no English text) #line:096d262
+    <<crossfadeAdventureImage "2" 0.2>>
+    <<lEnemyName Miyoi>>
+    (no English text) #line:0da2517
+    <<gainExhibit {$jingQiXi}>>
+    <<lPlayerName>>
+    (no English text) #line:05ad143
+    <<uiSound Wine>>
+    (no English text) #line:0c7c734
+    <<varLine desc2>>
+    (no English text) #line:0269654
+    <<removeDeckCard {escape($desc2)}>>
+-> (no English text) #line:018cd9a
+    <<lPlayerName>>
+    (no English text) #line:0c77879
+    <<enemyTitle Suika>>
+    <<lEnemyName Suika>>
+    (no English text) #line:0b95170
+    <<crossfadeAdventureImage "2" 0.2>>
+    (no English text) #line:00d22c7
+    <<uiSound Wine>>
+    <<enemyTitle Suika>>
+    (no English text) #line:0bdfac4
+    <<gainCards {$drunk}>>
+    <<uiSound Wine>>
+    <<lPlayerName>>
+    (no English text) #line:0064f30
+    <<gainCards {$drunk}>>
+    <<crossfadeAdventureImage "3" 0.2>>
+    (no English text) #line:0c29c84
+    <<gainMoney {$moenyGain}>>
+-> (no English text) #line:0bea743
+    <<lPlayerName>>
+    (no English text) #line:05203c5
+    <<crossfadeAdventureImage "2" 0.2>>
+    <<lEnemyName Miyoi>>
+    (no English text) #line:0862f2d
+    <<crossfadeAdventureImage "4" 0.2>>
+    <<uiSound Wine>>
+    <<lPlayerName>>
+    (no English text) #line:015f1aa
+    (no English text) #line:024e390
+    <<hideBackground>>
+    <<setAdventureImage "2" 2 1.0>>
+    <<bgmElite>>
+    <<battle {$randomOpponent} false>>
+    <<bgmStage>>
+    <<setVisible true>>
+    <<lPlayerName>>
+    (no English text) #line:0e46351
+    <<lEnemyName Miyoi>>
+    (no English text) #line:0b0300d
+    <<optionExhibit 1 {$randomExhibit}>>
+    -> (no English text) #line:0b3a02b
+        <<gainExhibit {$randomExhibit}>>
+        <<lPlayerName>>
+        (no English text) #line:0bd13e0
+    -> (no English text) #line:0d8166c
+        <<lPlayerName>>
+        (no English text) #line:01b5a50
+===

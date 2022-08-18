@@ -1,0 +1,1419 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
+using System.Linq;
+using LBoL.Base;
+using LBoL.Base.Extensions;
+using LBoL.ConfigData;
+using LBoL.Core.Battle.BattleActions;
+using LBoL.Core.Cards;
+using LBoL.Core.Randoms;
+using LBoL.Core.Stats;
+using LBoL.Core.StatusEffects;
+using LBoL.Core.Units;
+using UnityEngine;
+
+namespace LBoL.Core.Battle;
+
+public class BattleController
+{
+	private readonly WeakReference<GameRunController> _gameRun = new WeakReference<GameRunController>(null);
+
+	private readonly List<Card> _drawZone = new List<Card>();
+
+	private readonly List<Card> _handZone = new List<Card>();
+
+	private readonly List<Card> _playArea = new List<Card>();
+
+	private readonly List<Card> _discardZone = new List<Card>();
+
+	private readonly List<Card> _exileZone = new List<Card>();
+
+	private readonly ActionResolver _resolver;
+
+	private readonly Queue<(BattleAction action, string name)> _debugActionQueue = new Queue<(BattleAction, string)>();
+
+	private readonly List<Card> _turnDrawHistory = new List<Card>();
+
+	private readonly List<Card> _turnCardHistory = new List<Card>();
+
+	private readonly List<Card> _battleCardHistory = new List<Card>();
+
+	private int _cardInstanceId = 1000;
+
+	private bool _forceWin;
+
+	private bool _isWaitingPlayerInput;
+
+	private BattleAction _playerInputAction;
+
+	private string _playerInputActionRecordName;
+
+	public BattleStats Stats { get; } = new BattleStats();
+
+	public GameRunController GameRun
+	{
+		get
+		{
+			if (!_gameRun.TryGetTarget(out var target))
+			{
+				return null;
+			}
+			return target;
+		}
+		private set
+		{
+			_gameRun.SetTarget(value);
+		}
+	}
+
+	public ActionViewer ActionViewer { get; } = new ActionViewer();
+
+	public PlayerUnit Player { get; }
+
+	public EnemyGroup EnemyGroup { get; }
+
+	public ManaGroup TurnMana { get; private set; }
+
+	public ManaGroup BattleMana { get; private set; }
+
+	public IReadOnlyList<Card> DrawZone => _drawZone.AsReadOnly();
+
+	public IReadOnlyList<Card> HandZone => _handZone.AsReadOnly();
+
+	public IReadOnlyList<Card> PlayArea => _playArea.AsReadOnly();
+
+	public IReadOnlyList<Card> DiscardZone => _discardZone.AsReadOnly();
+
+	public IReadOnlyList<Card> ExileZone => _exileZone.AsReadOnly();
+
+	public IReadOnlyList<Card> TurnDrawHistory => _turnDrawHistory.AsReadOnly();
+
+	public IReadOnlyList<Card> TurnCardHistory => _turnCardHistory.AsReadOnly();
+
+	public IReadOnlyList<Card> BattleCardHistory => _battleCardHistory.AsReadOnly();
+
+	public int RoundCounter { get; private set; }
+
+	internal bool PlayerTurnShouldEnd { get; set; }
+
+	public bool BattleShouldEnd
+	{
+		get
+		{
+			if (!_forceWin && !Player.IsDead)
+			{
+				return EnemyGroup.All((EnemyUnit e) => e.IsDead || e.IsEscaped || e.IsServant);
+			}
+			return true;
+		}
+	}
+
+	public EnemyUnit RandomAliveEnemy => EnemyGroup.Where((EnemyUnit e) => e.IsAlive).SampleOrDefault(GameRun.BattleRng);
+
+	public IEnumerable<Unit> AllAliveUnits
+	{
+		get
+		{
+			if (Player.IsAlive)
+			{
+				yield return Player;
+			}
+			foreach (EnemyUnit item in EnemyGroup)
+			{
+				if (item.IsAlive)
+				{
+					yield return item;
+				}
+			}
+		}
+	}
+
+	public bool IsWaitingPlayerInput
+	{
+		get
+		{
+			return _isWaitingPlayerInput;
+		}
+		private set
+		{
+			_isWaitingPlayerInput = value;
+			if (value)
+			{
+				TriggerWaitingPlayerInput();
+			}
+		}
+	}
+
+	public GameEvent<GameEventArgs> BattleStarting { get; } = new GameEvent<GameEventArgs>();
+
+	public GameEvent<GameEventArgs> BattleStarted { get; } = new GameEvent<GameEventArgs>();
+
+	public GameEvent<GameEventArgs> BattleEnding { get; } = new GameEvent<GameEventArgs>();
+
+	public GameEvent<GameEventArgs> BattleEnded { get; } = new GameEvent<GameEventArgs>();
+
+	public GameEvent<GameEventArgs> RoundStarting { get; } = new GameEvent<GameEventArgs>();
+
+	public GameEvent<GameEventArgs> RoundStarted { get; } = new GameEvent<GameEventArgs>();
+
+	public GameEvent<GameEventArgs> RoundEnding { get; } = new GameEvent<GameEventArgs>();
+
+	public GameEvent<GameEventArgs> RoundEnded { get; } = new GameEvent<GameEventArgs>();
+
+	public GameEvent<GameEventArgs> AllEnemyTurnStarting { get; } = new GameEvent<GameEventArgs>();
+
+	public GameEvent<GameEventArgs> AllEnemyTurnStarted { get; } = new GameEvent<GameEventArgs>();
+
+	public GameEvent<GameEventArgs> AllEnemyTurnEnding { get; } = new GameEvent<GameEventArgs>();
+
+	public GameEvent<GameEventArgs> AllEnemyTurnEnded { get; } = new GameEvent<GameEventArgs>();
+
+	public GameEvent<CardEventArgs> Predraw { get; } = new GameEvent<CardEventArgs>();
+
+	public GameEvent<CardEventArgs> CardDrawing { get; } = new GameEvent<CardEventArgs>();
+
+	public GameEvent<CardEventArgs> CardDrawn { get; } = new GameEvent<CardEventArgs>();
+
+	public GameEvent<CardEventArgs> CardDiscarding { get; } = new GameEvent<CardEventArgs>();
+
+	public GameEvent<CardEventArgs> CardDiscarded { get; } = new GameEvent<CardEventArgs>();
+
+	public GameEvent<CardUsingEventArgs> CardUsing { get; } = new GameEvent<CardUsingEventArgs>();
+
+	public GameEvent<CardUsingEventArgs> CardUsed { get; } = new GameEvent<CardUsingEventArgs>();
+
+	public GameEvent<CardUsingEventArgs> CardUsingCanceled { get; } = new GameEvent<CardUsingEventArgs>();
+
+	public GameEvent<CardEventArgs> CardExiling { get; } = new GameEvent<CardEventArgs>();
+
+	public GameEvent<CardEventArgs> CardExiled { get; } = new GameEvent<CardEventArgs>();
+
+	public GameEvent<CardEventArgs> CardRetaining { get; } = new GameEvent<CardEventArgs>();
+
+	public GameEvent<CardEventArgs> CardRetained { get; } = new GameEvent<CardEventArgs>();
+
+	public GameEvent<CardEventArgs> CardRemoving { get; } = new GameEvent<CardEventArgs>();
+
+	public GameEvent<CardEventArgs> CardRemoved { get; } = new GameEvent<CardEventArgs>();
+
+	public GameEvent<GameEventArgs> Reshuffling { get; } = new GameEvent<GameEventArgs>();
+
+	public GameEvent<GameEventArgs> Reshuffled { get; } = new GameEvent<GameEventArgs>();
+
+	public GameEvent<CardsAddingToDrawZoneEventArgs> CardsAddingToDrawZone { get; } = new GameEvent<CardsAddingToDrawZoneEventArgs>();
+
+	public GameEvent<CardsAddingToDrawZoneEventArgs> CardsAddedToDrawZone { get; } = new GameEvent<CardsAddingToDrawZoneEventArgs>();
+
+	public GameEvent<CardsEventArgs> CardsAddingToHand { get; } = new GameEvent<CardsEventArgs>();
+
+	public GameEvent<CardsEventArgs> CardsAddedToHand { get; } = new GameEvent<CardsEventArgs>();
+
+	public GameEvent<CardsEventArgs> CardsAddingToDiscard { get; } = new GameEvent<CardsEventArgs>();
+
+	public GameEvent<CardsEventArgs> CardsAddedToDiscard { get; } = new GameEvent<CardsEventArgs>();
+
+	public GameEvent<CardsEventArgs> CardsAddingToExile { get; } = new GameEvent<CardsEventArgs>();
+
+	public GameEvent<CardsEventArgs> CardsAddedToExile { get; } = new GameEvent<CardsEventArgs>();
+
+	public GameEvent<CardMovingEventArgs> CardMoving { get; } = new GameEvent<CardMovingEventArgs>();
+
+	public GameEvent<CardMovingEventArgs> CardMoved { get; } = new GameEvent<CardMovingEventArgs>();
+
+	public GameEvent<CardMovingToDrawZoneEventArgs> CardMovingToDrawZone { get; } = new GameEvent<CardMovingToDrawZoneEventArgs>();
+
+	public GameEvent<CardMovingToDrawZoneEventArgs> CardMovedToDrawZone { get; } = new GameEvent<CardMovingToDrawZoneEventArgs>();
+
+	public GameEvent<UsUsingEventArgs> UsUsing { get; } = new GameEvent<UsUsingEventArgs>();
+
+	public GameEvent<UsUsingEventArgs> UsUsed { get; } = new GameEvent<UsUsingEventArgs>();
+
+	public GameEvent<GameEventArgs> UsUsingCanceled { get; } = new GameEvent<GameEventArgs>();
+
+	public GameEvent<ManaEventArgs> ManaGaining { get; } = new GameEvent<ManaEventArgs>();
+
+	public GameEvent<ManaEventArgs> ManaGained { get; } = new GameEvent<ManaEventArgs>();
+
+	public GameEvent<ManaEventArgs> ManaConsuming { get; } = new GameEvent<ManaEventArgs>();
+
+	public GameEvent<ManaEventArgs> ManaConsumed { get; } = new GameEvent<ManaEventArgs>();
+
+	public GameEvent<ManaEventArgs> ManaLosing { get; } = new GameEvent<ManaEventArgs>();
+
+	public GameEvent<ManaEventArgs> ManaLost { get; } = new GameEvent<ManaEventArgs>();
+
+	public GameEvent<ManaConvertingEventArgs> ManaConverting { get; } = new GameEvent<ManaConvertingEventArgs>();
+
+	public GameEvent<ManaConvertingEventArgs> ManaConverted { get; } = new GameEvent<ManaConvertingEventArgs>();
+
+	public GameEvent<UnitEventArgs> EnemySpawning { get; } = new GameEvent<UnitEventArgs>();
+
+	public GameEvent<UnitEventArgs> EnemySpawned { get; } = new GameEvent<UnitEventArgs>();
+
+	public GameEvent<DieEventArgs> EnemyDied { get; } = new GameEvent<DieEventArgs>();
+
+	public GameEvent<UnitEventArgs> EnemyEscaped { get; } = new GameEvent<UnitEventArgs>();
+
+	public GameEvent<ScryEventArgs> Scrying { get; } = new GameEvent<ScryEventArgs>();
+
+	public GameEvent<ScryEventArgs> Scried { get; } = new GameEvent<ScryEventArgs>();
+
+	public event Action GlobalStatusChanged;
+
+	public event Action WaitingPlayerInput;
+
+	public event Action<BattleMessage> Notification;
+
+	private IEnumerator<object> ResolveDebugActions()
+	{
+		(BattleAction, string) result;
+		while (_debugActionQueue.TryDequeue(out result))
+		{
+			var (root, recordName) = result;
+			yield return _resolver.Resolve(root, recordName);
+		}
+	}
+
+	private IEnumerator<object> ResolveAction(BattleAction battleAction, [MaybeNull] string recordName = null)
+	{
+		yield return ResolveDebugActions();
+		yield return _resolver.Resolve(battleAction, recordName);
+	}
+
+	public IEnumerable<Card> EnumerateAllCards()
+	{
+		return _drawZone.Concat(_handZone).Concat(_playArea).Concat(_discardZone)
+			.Concat(_exileZone);
+	}
+
+	public IEnumerable<Card> EnumerateAllCardsButPlayArea()
+	{
+		return _drawZone.Concat(_handZone).Concat(_discardZone).Concat(_exileZone);
+	}
+
+	internal BattleController(GameRunController gameRun, EnemyGroup enemyGroup, IEnumerable<Card> deck)
+	{
+		GameRun = gameRun;
+		_resolver = new ActionResolver(this);
+		Player = gameRun.Player;
+		EnemyGroup = enemyGroup;
+		TurnMana = gameRun.BaseMana;
+		BattleMana = default;
+		List<Card> list = new List<Card>();
+		List<Card> list2 = new List<Card>();
+		foreach (Card item in deck)
+		{
+			Card card = item.Clone();
+			card.InstanceId = item.InstanceId;
+			(item.IsInitial ? list : list2).Add(card);
+		}
+		list.Shuffle(GameRun.ShuffleRng);
+		list2.Shuffle(GameRun.ShuffleRng);
+		_drawZone.AddRange(list);
+		_drawZone.AddRange(list2);
+		foreach (Card item2 in _drawZone)
+		{
+			item2.GameRun = GameRun;
+			item2.Zone = CardZone.Draw;
+			item2.EnterBattle(this);
+		}
+		Player.EnterBattle(this);
+		foreach (EnemyUnit item3 in EnemyGroup)
+		{
+			item3.EnterBattle(this);
+		}
+	}
+
+	internal void Leave()
+	{
+		foreach (Card item in EnumerateAllCards())
+		{
+			item.LeaveBattle();
+			item.GameRun = null;
+		}
+		foreach (EnemyUnit item2 in EnemyGroup)
+		{
+			item2.LeaveBattle();
+		}
+		Player.LeaveBattle();
+	}
+
+	internal void NotifyMessage(BattleMessage message)
+	{
+		Notification?.Invoke(message);
+	}
+
+	private void ShuffleDrawPile()
+	{
+		_drawZone.Shuffle(GameRun.ShuffleRng);
+	}
+
+	internal void StartBattle()
+	{
+		if (Player.HasUs)
+		{
+			Player.Us.TurnAvailable = true;
+			Player.Us.BattleAvailable = true;
+		}
+		else
+		{
+			Player.Us.TurnAvailable = false;
+			Player.Us.BattleAvailable = false;
+		}
+	}
+
+	internal void EndBattle()
+	{
+		foreach (StatusEffect item in Player.StatusEffects.ToList())
+		{
+			React(new RemoveStatusEffectAction(item), null, ActionCause.BattleEnd);
+		}
+		React(new LoseBlockShieldAction(Player, Player.Block, Player.Shield, forced: true), null, ActionCause.BattleEnd);
+	}
+
+	internal Card DrawCard()
+	{
+		if (_handZone.Count >= 10)
+		{
+			NotifyMessage(BattleMessage.HandFull);
+			return null;
+		}
+		if (_drawZone.Empty())
+		{
+			NotifyMessage(BattleMessage.EmptyDraw);
+			return null;
+		}
+		Card card = _drawZone[0];
+		_drawZone.RemoveAt(0);
+		_handZone.Add(card);
+		card.Zone = CardZone.Hand;
+		_turnDrawHistory.Add(card);
+		return card;
+	}
+
+	internal Card DrawSelectedCard(Card card)
+	{
+		if (_handZone.Count >= 10)
+		{
+			NotifyMessage(BattleMessage.HandFull);
+			return null;
+		}
+		if (!_drawZone.Contains(card))
+		{
+			throw new InvalidOperationException("Drawing " + card.Name + " not in hand");
+		}
+		_drawZone.Remove(card);
+		_handZone.Add(card);
+		card.Zone = CardZone.Hand;
+		_turnDrawHistory.Add(card);
+		return card;
+	}
+
+	internal void Reshuffle()
+	{
+		foreach (Card item in _discardZone)
+		{
+			item.Zone = CardZone.Draw;
+		}
+		_drawZone.AddRange(_discardZone);
+		_discardZone.Clear();
+		ShuffleDrawPile();
+	}
+
+	internal void MoveCardToPlayArea(Card card)
+	{
+		if (!_playArea.Empty())
+		{
+			Debug.LogWarning("Moving <" + card.Name + "> to play-area while using other card: {" + ", ".Join(_playArea.Select((Card c) => c.Name)) + "}");
+		}
+		if (!_handZone.Contains(card))
+		{
+			throw new InvalidOperationException("Playing card " + card.Name + " not in hand zone: {" + ", ".Join(_handZone.Select((Card c) => c.Name)) + "}");
+		}
+		_handZone.Remove(card);
+		_playArea.Add(card);
+		card.Zone = CardZone.PlayArea;
+	}
+
+	internal void Discard(Card card)
+	{
+		CardZone zone = card.Zone;
+		(zone switch
+		{
+			CardZone.None => throw new InvalidOperationException("Discarding card '" + card.DebugName + "' is not in battle"), 
+			CardZone.Draw => _drawZone, 
+			CardZone.Hand => _handZone, 
+			CardZone.PlayArea => _playArea, 
+			CardZone.Discard => throw new InvalidOperationException("Dicarding card '" + card.DebugName + "' already in discard zone"), 
+			CardZone.Exile => throw new InvalidOperationException("Cannot discard '" + card.DebugName + "' from exile zone"), 
+			_ => throw new ArgumentOutOfRangeException(), 
+		}).Remove(card);
+		_discardZone.Add(card);
+		if (zone == CardZone.Hand || zone == CardZone.PlayArea)
+		{
+			card.OnLeaveHand();
+		}
+		card.Zone = CardZone.Discard;
+	}
+
+	internal void ExileCard(Card card)
+	{
+		CardZone zone = card.Zone;
+		(zone switch
+		{
+			CardZone.None => throw new InvalidOperationException("Exiling card '" + card.DebugName + "' is not in battle"), 
+			CardZone.Draw => _drawZone, 
+			CardZone.Hand => _handZone, 
+			CardZone.PlayArea => _playArea, 
+			CardZone.Discard => _discardZone, 
+			CardZone.Exile => throw new InvalidOperationException("Exiling card '" + card.DebugName + "' already in exile zone"), 
+			_ => throw new ArgumentOutOfRangeException(), 
+		}).Remove(card);
+		_exileZone.Add(card);
+		if (zone == CardZone.Hand || zone == CardZone.PlayArea)
+		{
+			card.OnLeaveHand();
+		}
+		card.Zone = CardZone.Exile;
+	}
+
+	internal static void MoveCardCheck(Card card, CardZone dstZone)
+	{
+		switch (dstZone)
+		{
+		case CardZone.None:
+			throw new InvalidOperationException("Cannot move card '" + card.DebugName + "' to None zone");
+		case CardZone.Draw:
+			throw new InvalidOperationException("Cannot move card '" + card.DebugName + "' to draw-zone");
+		}
+		if (dstZone == card.Zone)
+		{
+			throw new InvalidOperationException($"Cannot move card '{card.DebugName}' (in {card.Zone}) to same zone");
+		}
+	}
+
+	internal CancelCause MoveCard(Card card, CardZone dstZone)
+	{
+		MoveCardCheck(card, dstZone);
+		CardZone zone = card.Zone;
+		List<Card> list = card.Zone switch
+		{
+			CardZone.None => throw new InvalidOperationException($"Cannot move new card '{card.DebugName}' to {dstZone}"), 
+			CardZone.Draw => _drawZone, 
+			CardZone.Hand => _handZone, 
+			CardZone.PlayArea => _playArea, 
+			CardZone.Discard => _discardZone, 
+			CardZone.Exile => _exileZone, 
+			_ => throw new ArgumentOutOfRangeException(), 
+		};
+		if (!list.Contains(card))
+		{
+			throw new InvalidOperationException($"Fatal: {card.Zone} does not contain card '{card.DebugName}'.");
+		}
+		if (dstZone == CardZone.Hand && _handZone.Count >= 10)
+		{
+			NotifyMessage(BattleMessage.HandFull);
+			return CancelCause.HandFull;
+		}
+		List<Card> list2 = dstZone switch
+		{
+			CardZone.Hand => _handZone, 
+			CardZone.Discard => _discardZone, 
+			CardZone.Exile => _exileZone, 
+			_ => throw new ArgumentOutOfRangeException("dstZone", dstZone, null), 
+		};
+		list.Remove(card);
+		list2.Add(card);
+		if ((zone == CardZone.Hand || zone == CardZone.PlayArea) && (dstZone == CardZone.Exile || dstZone == CardZone.Discard))
+		{
+			card.OnLeaveHand();
+		}
+		card.Zone = dstZone;
+		return CancelCause.None;
+	}
+
+	internal void MoveCardToDrawZone(Card card, DrawZoneTarget target)
+	{
+		CardZone zone = card.Zone;
+		(zone switch
+		{
+			CardZone.None => throw new InvalidOperationException("Cannot move new card " + card.DebugName + " to draw zone, use AddCardsToDrawZoneAction instead"), 
+			CardZone.Draw => _drawZone, 
+			CardZone.Hand => _handZone, 
+			CardZone.PlayArea => _playArea, 
+			CardZone.Discard => _discardZone, 
+			CardZone.Exile => _exileZone, 
+			_ => throw new ArgumentOutOfRangeException(), 
+		}).Remove(card);
+		int index = target switch
+		{
+			DrawZoneTarget.Top => 0, 
+			DrawZoneTarget.Bottom => _drawZone.Count, 
+			DrawZoneTarget.Random => GameRun.BattleRng.NextInt(0, _drawZone.Count), 
+			_ => throw new ArgumentOutOfRangeException("target", target, null), 
+		};
+		_drawZone.Insert(index, card);
+		if (zone == CardZone.Hand || zone == CardZone.PlayArea)
+		{
+			card.OnLeaveHand();
+		}
+		card.Zone = CardZone.Draw;
+	}
+
+	internal void AddCardToDrawZone(Card card, DrawZoneTarget target)
+	{
+		if (card.Zone != CardZone.None)
+		{
+			throw new InvalidOperationException(string.Format("Cannot add {0} from {1} to draw zone, use {2} instead", card.DebugName, card.Zone, "MoveCardToDrawZoneAction"));
+		}
+		int index = target switch
+		{
+			DrawZoneTarget.Top => 0, 
+			DrawZoneTarget.Bottom => _drawZone.Count, 
+			DrawZoneTarget.Random => GameRun.BattleRng.NextInt(0, _drawZone.Count), 
+			_ => throw new ArgumentOutOfRangeException("target", target, null), 
+		};
+		_drawZone.Insert(index, card);
+		card.GameRun = GameRun;
+		card.InstanceId = ++_cardInstanceId;
+		card.Zone = CardZone.Draw;
+		card.EnterBattle(this);
+		GameRun.RevealCard(card);
+	}
+
+	internal bool AddCardToHand(Card card)
+	{
+		if (card.Zone != CardZone.None)
+		{
+			throw new InvalidOperationException(string.Format("Cannot add {0} from {1} to hand zone, use {2} or other actions instead", card.DebugName, card.Zone, "MoveCardAction"));
+		}
+		if (_handZone.Count >= 10)
+		{
+			NotifyMessage(BattleMessage.HandFull);
+			return false;
+		}
+		_handZone.Add(card);
+		card.GameRun = GameRun;
+		card.InstanceId = ++_cardInstanceId;
+		card.Zone = CardZone.Hand;
+		card.EnterBattle(this);
+		GameRun.RevealCard(card);
+		return true;
+	}
+
+	internal void AddCardToDiscard(Card card)
+	{
+		if (card.Zone != CardZone.None)
+		{
+			throw new InvalidOperationException(string.Format("Cannot add {0} from {1} to discard zone, use {2} or other actions instead", card.DebugName, card.Zone, "MoveCardAction"));
+		}
+		_discardZone.Add(card);
+		card.GameRun = GameRun;
+		card.InstanceId = ++_cardInstanceId;
+		card.Zone = CardZone.Discard;
+		card.EnterBattle(this);
+		GameRun.RevealCard(card);
+	}
+
+	internal void AddCardToExile(Card card)
+	{
+		if (card.Zone != CardZone.None)
+		{
+			throw new InvalidOperationException(string.Format("Cannot add {0} from {1} to exile zone, use {2} or other actions instead", card.DebugName, card.Zone, "MoveCardAction"));
+		}
+		_exileZone.Add(card);
+		card.GameRun = GameRun;
+		card.InstanceId = ++_cardInstanceId;
+		card.Zone = CardZone.Exile;
+		card.EnterBattle(this);
+		GameRun.RevealCard(card);
+	}
+
+	internal void RemoveCard(Card card)
+	{
+		(card.Zone switch
+		{
+			CardZone.None => throw new InvalidOperationException("Removing card " + card.Name + " not in battle: {" + ", ".Join(_handZone.Select((Card c) => c.Name)) + "}"), 
+			CardZone.Draw => _drawZone, 
+			CardZone.Hand => _handZone, 
+			CardZone.PlayArea => _playArea, 
+			CardZone.Discard => _discardZone, 
+			CardZone.Exile => _exileZone, 
+			_ => throw new ArgumentOutOfRangeException($"Cannot move {card.DebugName} from {card.Zone}"), 
+		}).Remove(card);
+		card.Zone = CardZone.None;
+		card.OnRemove();
+		card.LeaveBattle();
+	}
+
+	internal void StartPlayerTurn()
+	{
+		if (Player.HasUs && Player.Us.BattleRepeatable)
+		{
+			Player.Us.BattleAvailable = true;
+			Player.Us.TurnAvailable = true;
+		}
+		React(new GainManaAction(TurnMana), null, ActionCause.TurnStart);
+		int num = GameRun.DrawCardCount.Clamp(0, 10);
+		if (num > 0)
+		{
+			React(new DrawManyCardAction(num), null, ActionCause.TurnStart);
+		}
+	}
+
+	internal void EndPlayerTurn()
+	{
+		_turnDrawHistory.Clear();
+		_turnCardHistory.Clear();
+		if (!BattleShouldEnd)
+		{
+			React(new LoseManaAction(BattleMana), null, ActionCause.TurnEnd);
+			foreach (Card item in _handZone)
+			{
+				if (item.IsEthereal)
+				{
+					React(new ExileCardAction(item), null, ActionCause.TurnEnd);
+				}
+				else if (item.IsRetain)
+				{
+					React(new RetainAction(item), null, ActionCause.TurnEnd);
+				}
+				else if (item.IsTempRetain)
+				{
+					item.IsTempRetain = false;
+					React(new RetainAction(item), null, ActionCause.TurnEnd);
+				}
+				else
+				{
+					React(new MoveCardAction(item, CardZone.Discard), null, ActionCause.TurnEnd);
+				}
+			}
+		}
+		PlayerTurnShouldEnd = true;
+	}
+
+	internal void TurnStartDecreaseDuration(Unit target)
+	{
+		if (target.TurnCounter == 1)
+		{
+			return;
+		}
+		foreach (StatusEffect statusEffect in target.StatusEffects)
+		{
+			if (!statusEffect.HasDuration)
+			{
+				continue;
+			}
+			if (target.IsExtraTurn)
+			{
+				if (!statusEffect.Config.DurationDecreaseTiming.HasFlag(DurationDecreaseTiming.ExtraTurnStart))
+				{
+					continue;
+				}
+			}
+			else if (!statusEffect.Config.DurationDecreaseTiming.HasFlag(DurationDecreaseTiming.NormalTurnStart))
+			{
+				continue;
+			}
+			if (!statusEffect.IsAutoDecreasing)
+			{
+				statusEffect.IsAutoDecreasing = true;
+				continue;
+			}
+			if (statusEffect.Duration <= 0)
+			{
+				Debug.LogError("Turn start: found <" + statusEffect.DebugName + ">.Duration = " + statusEffect.Duration);
+				continue;
+			}
+			int duration = statusEffect.Duration - 1;
+			statusEffect.Duration = duration;
+			statusEffect.NotifyChanged();
+			if (statusEffect.Duration == 0)
+			{
+				React(new RemoveStatusEffectAction(statusEffect), null, ActionCause.TurnStart);
+			}
+		}
+	}
+
+	internal void TurnEndDecreaseDuration(Unit target)
+	{
+		foreach (StatusEffect statusEffect in target.StatusEffects)
+		{
+			if (!statusEffect.HasDuration)
+			{
+				continue;
+			}
+			if (target.IsExtraTurn)
+			{
+				if (!statusEffect.Config.DurationDecreaseTiming.HasFlag(DurationDecreaseTiming.ExtraTurnEnd))
+				{
+					continue;
+				}
+			}
+			else if (!statusEffect.Config.DurationDecreaseTiming.HasFlag(DurationDecreaseTiming.NormalTurnEnd))
+			{
+				continue;
+			}
+			if (!statusEffect.IsAutoDecreasing)
+			{
+				statusEffect.IsAutoDecreasing = true;
+				continue;
+			}
+			if (statusEffect.Duration <= 0)
+			{
+				Debug.LogError("Turn end: found <" + statusEffect.DebugName + ">.Duration = " + statusEffect.Duration);
+				continue;
+			}
+			int duration = statusEffect.Duration - 1;
+			statusEffect.Duration = duration;
+			statusEffect.NotifyChanged();
+			if (statusEffect.Duration == 0)
+			{
+				React(new RemoveStatusEffectAction(statusEffect), null, ActionCause.TurnStart);
+			}
+		}
+	}
+
+	internal void RoundStartDecreaseDurations()
+	{
+		foreach (Unit allAliveUnit in AllAliveUnits)
+		{
+			foreach (StatusEffect statusEffect in allAliveUnit.StatusEffects)
+			{
+				if (!statusEffect.HasDuration || !statusEffect.Config.DurationDecreaseTiming.HasFlag(DurationDecreaseTiming.RoundStart))
+				{
+					continue;
+				}
+				if (!statusEffect.IsAutoDecreasing)
+				{
+					statusEffect.IsAutoDecreasing = true;
+					continue;
+				}
+				if (statusEffect.Duration <= 0)
+				{
+					Debug.LogError("Round start: found <" + statusEffect.DebugName + ">.Duration = " + statusEffect.Duration);
+					continue;
+				}
+				int duration = statusEffect.Duration - 1;
+				statusEffect.Duration = duration;
+				statusEffect.NotifyChanged();
+				if (statusEffect.Duration == 0)
+				{
+					React(new RemoveStatusEffectAction(statusEffect), null, ActionCause.RoundStart);
+				}
+			}
+		}
+	}
+
+	internal void RoundEndDecreaseDurations()
+	{
+		foreach (Unit allAliveUnit in AllAliveUnits)
+		{
+			foreach (StatusEffect statusEffect in allAliveUnit.StatusEffects)
+			{
+				if (!statusEffect.HasDuration || !statusEffect.Config.DurationDecreaseTiming.HasFlag(DurationDecreaseTiming.RoundEnd))
+				{
+					continue;
+				}
+				if (!statusEffect.IsAutoDecreasing)
+				{
+					statusEffect.IsAutoDecreasing = true;
+					continue;
+				}
+				if (statusEffect.Duration <= 0)
+				{
+					Debug.LogError("Round end: found <" + statusEffect.DebugName + ">.Duration = " + statusEffect.Duration);
+					continue;
+				}
+				int duration = statusEffect.Duration - 1;
+				statusEffect.Duration = duration;
+				statusEffect.NotifyChanged();
+				if (statusEffect.Duration == 0)
+				{
+					React(new RemoveStatusEffectAction(statusEffect), null, ActionCause.RoundEnd);
+				}
+			}
+		}
+	}
+
+	internal void StartRound()
+	{
+		RoundStartDecreaseDurations();
+		foreach (EnemyUnit alife in EnemyGroup.Alives)
+		{
+			alife.UpdateTurnMoves();
+		}
+	}
+
+	internal void EndRound()
+	{
+		RoundEndDecreaseDurations();
+	}
+
+	internal void StartAllEnemyTurn()
+	{
+	}
+
+	internal void EndAllEnemyTurn()
+	{
+	}
+
+	internal void StartEnemyTurn(EnemyUnit enemy)
+	{
+	}
+
+	internal void EndEnemyTurn(EnemyUnit enemy)
+	{
+		enemy.ClearIntentions();
+	}
+
+	internal void GainMana(ManaGroup group)
+	{
+		ManaGroup battleMana = BattleMana + group;
+		if (battleMana.Amount > 1000)
+		{
+			Debug.LogWarning("Battle mana limit exceeded");
+		}
+		else
+		{
+			BattleMana = battleMana;
+		}
+	}
+
+	internal ManaGroup LoseMana(ManaGroup group)
+	{
+		ManaGroup battleMana = BattleMana;
+		BattleMana = (BattleMana - group).Corrected;
+		return battleMana - BattleMana;
+	}
+
+	internal bool ConvertMana(ManaGroup input, ManaGroup output, bool allowPartial, out ManaGroup resultInput)
+	{
+		ManaGroup battleMana = BattleMana;
+		ManaGroup manaGroup = battleMana - input;
+		if (manaGroup.IsInvalid)
+		{
+			if (!allowPartial)
+			{
+				Debug.LogError($"[Battle] Cannot convert mana ({input} => {output}): available = {battleMana}");
+				resultInput = ManaGroup.Empty;
+				return false;
+			}
+			manaGroup = manaGroup.Corrected;
+		}
+		resultInput = battleMana - manaGroup;
+		BattleMana = manaGroup + output;
+		return true;
+	}
+
+	internal void ConsumeMana(ManaGroup group)
+	{
+		if (!BattleMana.CanAfford(group))
+		{
+			throw new InvalidOperationException($"Pool ({BattleMana}) cannot afford cost {group}");
+		}
+		if (group.IsInvalid)
+		{
+			throw new InvalidOperationException($"Consuming invalid mana: {group}");
+		}
+		BattleMana -= group;
+	}
+
+	public int CalculateDamage(GameEntity actionSource, Unit source, Unit target, DamageInfo damageInfo)
+	{
+		DamageDealingEventArgs e = new DamageDealingEventArgs();
+		e.Source = source;
+		e.Targets = ((target == null) ? null : new Unit[1] { target });
+		e.DamageInfo = damageInfo;
+		e.ActionSource = actionSource;
+		e.Cause = ActionCause.OnlyCalculate;
+		DamageDealingEventArgs e2 = e;
+		source.DamageDealing.Execute(e2);
+		damageInfo = e2.DamageInfo;
+		if (target != null)
+		{
+			DamageEventArgs e3 = new DamageEventArgs
+			{
+				Source = source,
+				Target = target,
+				DamageInfo = damageInfo,
+				Cause = ActionCause.OnlyCalculate
+			};
+			target.DamageReceiving.Execute(e3);
+			damageInfo = e3.DamageInfo;
+		}
+		return damageInfo.Damage.RoundToInt(MidpointRounding.AwayFromZero);
+	}
+
+	public (int block, int shield) CalculateBlockShield(GameEntity actionSource, float baseBlock, float baseShield)
+	{
+		BlockShieldEventArgs e = new BlockShieldEventArgs
+		{
+			Source = Player,
+			Target = Player,
+			Block = baseBlock,
+			Shield = baseShield,
+			ActionSource = actionSource,
+			Cause = ActionCause.OnlyCalculate
+		};
+		Player.BlockShieldCasting.Execute(e);
+		Player.BlockShieldGaining.Execute(e);
+		return (block: e.Block.RoundToInt(), shield: e.Shield.RoundToInt());
+	}
+
+	public int CalculateScry(GameEntity actionSource, int scry)
+	{
+		ScryEventArgs e = new ScryEventArgs
+		{
+			ScryInfo = new ScryInfo(scry),
+			ActionSource = actionSource,
+			Cause = ActionCause.OnlyCalculate
+		};
+		Scrying.Execute(e);
+		return e.ScryInfo.Count;
+	}
+
+	internal DamageInfo Damage(Unit target, DamageInfo info, GameEntity source)
+	{
+		DamageInfo result = target.TakeDamage(info);
+		if (target is PlayerUnit && result.Damage > 0f)
+		{
+			Stats.PlayerDamaged = true;
+		}
+		return result;
+	}
+
+	internal void StatisticalTotalDamage(Unit damageSource, IReadOnlyDictionary<Unit, IReadOnlyList<DamageEventArgs>> argsTable)
+	{
+		if (!(damageSource is PlayerUnit))
+		{
+			return;
+		}
+		int num = 0;
+		foreach (KeyValuePair<Unit, IReadOnlyList<DamageEventArgs>> item in argsTable)
+		{
+			item.Deconstruct(out var _, out var value);
+			foreach (DamageEventArgs item2 in value)
+			{
+				if (item2.DamageInfo.DamageType == DamageType.Attack)
+				{
+					num += (int)item2.DamageInfo.Amount;
+				}
+			}
+		}
+		Stats.MaxSingleAttackDamage = Math.Max(Stats.MaxSingleAttackDamage, num);
+	}
+
+	internal void ForceKill(Unit source, Unit target)
+	{
+		target.Hp = 0;
+		target.Block = 0;
+		target.Shield = 0;
+		target.Status = UnitStatus.Dying;
+	}
+
+	internal int Heal(Unit target, int healValue)
+	{
+		return target.Heal(healValue);
+	}
+
+	internal (int block, int shield) LoseBlockShield(Unit target, float block, float shield)
+	{
+		return target.LoseBlockShield(block, shield);
+	}
+
+	internal (int block, int shieled) CastBlockShield(Unit target, float block, float shield)
+	{
+		return target.GainBlockShield(block, shield);
+	}
+
+	internal StatusEffectAddResult? TryAddStatusEffect(Unit target, StatusEffect effect)
+	{
+		effect.GameRun = GameRun;
+		StatusEffectAddResult? result = target.TryAddStatusEffect(effect);
+		if (result.HasValue)
+		{
+			TriggerGlobalStatusChanged();
+			return result;
+		}
+		Debug.LogError("Adding " + effect.GetType().Name + " to " + target.Name + " failed.");
+		return null;
+	}
+
+	internal bool RemoveStatusEffect(Unit target, StatusEffect effect)
+	{
+		if (target.TryRemoveStatusEffect(effect))
+		{
+			TriggerGlobalStatusChanged();
+			return true;
+		}
+		Debug.LogError("Removing " + effect.GetType().Name + " from " + target.Name + " failed.");
+		return false;
+	}
+
+	internal EnemyUnit Spawn(EnemyUnit spawner, Type type, int rootIndex, bool isServant)
+	{
+		return Spawn(spawner, Library.CreateEnemyUnit(type), rootIndex, isServant);
+	}
+
+	private EnemyUnit Spawn(EnemyUnit spawner, EnemyUnit enemyUnit, int rootIndex, bool isServant)
+	{
+		enemyUnit.EnterGameRun(GameRun);
+		enemyUnit.RootIndex = rootIndex;
+		EnemyGroup.Add(enemyUnit);
+		enemyUnit.EnterBattle(this);
+		if (isServant)
+		{
+			React(new ApplyStatusEffectAction<Servant>(enemyUnit), null, ActionCause.None);
+		}
+		enemyUnit.OnSpawn(spawner);
+		return enemyUnit;
+	}
+
+	internal (int power, int bluePoint) Die(Unit unit, bool isSuicide)
+	{
+		unit.Die();
+		if (unit is PlayerUnit)
+		{
+			if (isSuicide)
+			{
+				Stats.PlayerSuicide = true;
+			}
+		}
+		else if (unit is EnemyUnit enemyUnit)
+		{
+			RandomGen gameRunEventRng = GameRun.GameRunEventRng;
+			MinMax powerLoot = enemyUnit.Config.PowerLoot;
+			int num = gameRunEventRng.NextInt(powerLoot.Min, powerLoot.Max) + gameRunEventRng.NextInt(GameRun.ExtraPowerLowerbound, GameRun.ExtraPowerUpperbound);
+			MinMax bluePointLoot = enemyUnit.Config.BluePointLoot;
+			int num2 = gameRunEventRng.NextInt(bluePointLoot.Min, bluePointLoot.Max);
+			if (num > 0)
+			{
+				GameRun.InternalGainPower(num);
+			}
+			if (num2 > 0)
+			{
+				Stats.BluePoint += num2;
+			}
+			return (power: num, bluePoint: num2);
+		}
+		return (power: 0, bluePoint: 0);
+	}
+
+	internal void Escape(Unit unit)
+	{
+		((unit as EnemyUnit) ?? throw new InvalidOperationException("[BattleController] Cannot let non-enemy unit " + unit.DebugName + " escape")).Status = UnitStatus.Escaped;
+	}
+
+	internal void InstantWin()
+	{
+		_forceWin = true;
+		_isWaitingPlayerInput = false;
+	}
+
+	internal void RecordCardUsage(Card card)
+	{
+		_turnCardHistory.Add(card);
+		_battleCardHistory.Add(card);
+	}
+
+	private IEnumerator<object> PlayerTurnFlow()
+	{
+		bool isExtra = false;
+		int continuousTurnCount = 0;
+		while (!BattleShouldEnd)
+		{
+			PlayerTurnShouldEnd = false;
+			PlayerUnit player = Player;
+			int turnCounter = player.TurnCounter + 1;
+			player.TurnCounter = turnCounter;
+			turnCounter = continuousTurnCount + 1;
+			continuousTurnCount = turnCounter;
+			Player.IsExtraTurn = isExtra;
+			if (isExtra)
+			{
+				ExtraTurn statusEffect = Player.GetStatusEffect<ExtraTurn>();
+				if (statusEffect.Level == 1)
+				{
+					yield return ResolveAction(new RemoveStatusEffectAction(statusEffect));
+				}
+				else
+				{
+					turnCounter = statusEffect.Level - 1;
+					statusEffect.Level = turnCounter;
+				}
+			}
+			yield return ResolveAction(new StartPlayerTurnAction(Player, isExtra));
+			while (!PlayerTurnShouldEnd && !BattleShouldEnd)
+			{
+				if (_playerInputAction != null)
+				{
+					Debug.LogWarning("[BattleController] Player input action is not null");
+					_playerInputAction = null;
+					_playerInputActionRecordName = null;
+				}
+				IsWaitingPlayerInput = true;
+				yield return new WaitUntil(() => !IsWaitingPlayerInput || _debugActionQueue.Count > 0);
+				if (_playerInputAction == null)
+				{
+					yield return ResolveDebugActions();
+					continue;
+				}
+				BattleAction playerInputAction = _playerInputAction;
+				string playerInputActionRecordName = _playerInputActionRecordName;
+				_playerInputAction = null;
+				_playerInputActionRecordName = null;
+				yield return ResolveAction(playerInputAction, playerInputActionRecordName);
+			}
+			if (IsWaitingPlayerInput)
+			{
+				IsWaitingPlayerInput = false;
+				Debug.LogWarning("IsWaitingPlayerInput is still true");
+			}
+			if (_playerInputAction != null)
+			{
+				Debug.LogWarning("_playerInputAction is still not null: " + _playerInputAction.GetType().Name);
+				_playerInputAction = null;
+				_playerInputActionRecordName = null;
+			}
+			yield return ResolveAction(new EndPlayerTurnAction(Player));
+			if (!Player.HasStatusEffect<ExtraTurn>())
+			{
+				break;
+			}
+			isExtra = true;
+		}
+		if (continuousTurnCount > Stats.ContinuousTurnCount)
+		{
+			Stats.ContinuousTurnCount = continuousTurnCount;
+		}
+	}
+
+	private IEnumerator<object> EnemyTurnFlow()
+	{
+		if (!BattleShouldEnd)
+		{
+			yield return ResolveAction(new StartAllEnemyTurnAction());
+		}
+		EnemyUnit[] array = (from enemyUnit in EnemyGroup.Alives
+			orderby enemyUnit.MovePriority, enemyUnit.RootIndex
+			select enemyUnit).ToArray();
+		EnemyUnit[] array2 = array;
+		foreach (EnemyUnit enemy in array2)
+		{
+			while (!BattleShouldEnd && !enemy.IsDead)
+			{
+				yield return ResolveAction(new EnemyTurnAction(enemy), "EnemyTurn: " + enemy.Name);
+				if (!enemy.HasStatusEffect<ExtraTurn>())
+				{
+					break;
+				}
+			}
+		}
+		if (!BattleShouldEnd)
+		{
+			yield return ResolveAction(new EndAllEnemyTurnAction());
+		}
+	}
+
+	public IEnumerator<object> Flow()
+	{
+		yield return ResolveAction(new StartBattleAction());
+		while (!BattleShouldEnd)
+		{
+			int roundCounter = RoundCounter + 1;
+			RoundCounter = roundCounter;
+			yield return ResolveAction(new StartRoundAction());
+			if (!BattleShouldEnd)
+			{
+				yield return PlayerTurnFlow();
+			}
+			if (!BattleShouldEnd)
+			{
+				yield return EnemyTurnFlow();
+			}
+			if (!BattleShouldEnd)
+			{
+				yield return ResolveAction(new EndRoundAction());
+			}
+		}
+		if (!_forceWin && Player.IsAlive)
+		{
+			List<Unit> list = new List<Unit>();
+			foreach (EnemyUnit alife in EnemyGroup.Alives)
+			{
+				if (!alife.IsServant)
+				{
+					Debug.LogError(alife.DebugName + " is not servant but still alive while battle end");
+				}
+				alife.Status = UnitStatus.Dying;
+				list.Add(alife);
+			}
+			if (!list.Empty())
+			{
+				yield return ResolveAction(new DieAction(list.Zip(Enumerable.Repeat(DieCause.ServantDie, list.Count)), Player, null));
+			}
+		}
+		yield return ResolveAction(new EndBattleAction());
+	}
+
+	public Card[] RollCards(CardWeightTable weightTable, int count, [MaybeNull] Predicate<CardConfig> filter = null)
+	{
+		return GameRun.RollCards(GameRun.BattleCardRng, weightTable, count, applyFactors: true, filter);
+	}
+
+	public Card RollCard(CardWeightTable weightTable, [MaybeNull] Predicate<CardConfig> filter = null)
+	{
+		return RollCards(weightTable, 1, filter)[0];
+	}
+
+	public Card[] RollCardsWithoutManaLimit(CardWeightTable weightTable, int count, [MaybeNull] Predicate<CardConfig> filter = null)
+	{
+		return GameRun.RollCardsWithoutManaLimit(GameRun.BattleCardRng, weightTable, count, applyFactors: true, filter);
+	}
+
+	public bool CanAffordUs()
+	{
+		return Player.Power >= Player.Us.PowerCost;
+	}
+
+	public bool CanUseUs()
+	{
+		if (Player.HasUs && Player.Us.Available)
+		{
+			return CanAffordUs();
+		}
+		return false;
+	}
+
+	public bool DoesPlayerStatusEffectForbidUse(Card card, out StatusEffect effect)
+	{
+		foreach (StatusEffect statusEffect in Player.StatusEffects)
+		{
+			if (statusEffect.ShouldPreventCardUsage(card))
+			{
+				effect = statusEffect;
+				return true;
+			}
+		}
+		effect = null;
+		return false;
+	}
+
+	public bool DoesHandCardPreventUse(Card targetCard, out Card card)
+	{
+		foreach (Card item in HandZone)
+		{
+			if (item != targetCard && item.ShouldPreventOtherCardUsage(targetCard))
+			{
+				card = item;
+				return true;
+			}
+		}
+		card = null;
+		return false;
+	}
+
+	public void RequestUseCard(Card card, UnitSelector selector, ManaGroup mana)
+	{
+		if (!IsWaitingPlayerInput)
+		{
+			throw new InvalidOperationException("Cannot play card: not waiting for player input");
+		}
+		if (DoesHandCardPreventUse(card, out var card2))
+		{
+			throw new InvalidOperationException("Cannot play card: prevented by " + card2.DebugName);
+		}
+		if (DoesPlayerStatusEffectForbidUse(card, out var effect))
+		{
+			throw new InvalidOperationException("Cannot play card: prevented by " + effect.DebugName);
+		}
+		if (card.IsForbidden)
+		{
+			throw new InvalidOperationException("Cannot play forbidden card " + card.Name);
+		}
+		if (!card.CanUse)
+		{
+			throw new InvalidOperationException("Cannot play card " + card.Name + " (CanUse == false)");
+		}
+		if (mana.IsInvalid)
+		{
+			throw new InvalidOperationException(string.Format("UseCard with invalid '{0}': {1}", "mana", mana));
+		}
+		int? moneyCost = card.Config.MoneyCost;
+		if (moneyCost.HasValue)
+		{
+			int valueOrDefault = moneyCost.GetValueOrDefault();
+			if (GameRun.Money < valueOrDefault)
+			{
+				throw new InvalidOperationException($"Cannot afford card money cost (consuming: {valueOrDefault}, available: {GameRun.Money})");
+			}
+		}
+		if (!BattleMana.CanAfford(mana))
+		{
+			throw new InvalidOperationException($"Cannot afford card mana cost (consuming: {mana}, available: {BattleMana})");
+		}
+		if (card.IsXCost && !mana.CanAfford(card.XCostRequiredMana))
+		{
+			throw new InvalidOperationException($"Cannot afford X cost required mana {card.XCostRequiredMana} with payment {mana}");
+		}
+		_playerInputAction = new UseCardAction(card, selector, mana).SetCause(ActionCause.Player);
+		_playerInputActionRecordName = "UseCard: " + card.Name;
+		_isWaitingPlayerInput = false;
+	}
+
+	public void RequestUseUs(UnitSelector selector)
+	{
+		if (!IsWaitingPlayerInput)
+		{
+			throw new InvalidOperationException("Cannot use US: not waiting for player input");
+		}
+		if (!Player.HasUs)
+		{
+			throw new InvalidOperationException("Player doesn't has US");
+		}
+		UltimateSkill us = Player.Us;
+		if (!us.Available)
+		{
+			throw new InvalidOperationException("US is not available");
+		}
+		if (Player.Power < us.PowerCost)
+		{
+			throw new InvalidOperationException($"Cannot afford US power {us.PowerCost}, available: {Player.Power}");
+		}
+		_playerInputAction = new UseUsAction(us, selector, us.PowerCost).SetCause(ActionCause.Player);
+		_playerInputActionRecordName = "UseUs: " + us.Name;
+		_isWaitingPlayerInput = false;
+	}
+
+	public void RequestEndPlayerTurn()
+	{
+		if (!IsWaitingPlayerInput)
+		{
+			throw new InvalidOperationException("Cannot end player turn: not waiting for player input");
+		}
+		_playerInputAction = new RequestEndPlayerTurnAction();
+		_isWaitingPlayerInput = false;
+	}
+
+	public void RequestDebugAction(BattleAction action, string recordName)
+	{
+		_debugActionQueue.Enqueue((action, recordName));
+	}
+
+	internal void React(Reactor reactor, [MaybeNull] GameEntity source, ActionCause cause)
+	{
+		_resolver.React(reactor, source, cause);
+	}
+
+	internal void TriggerGlobalStatusChanged()
+	{
+		GlobalStatusChanged?.Invoke();
+	}
+
+	internal void TriggerWaitingPlayerInput()
+	{
+		WaitingPlayerInput?.Invoke();
+	}
+}

@@ -1,0 +1,57 @@
+// Declared variables (initial values):
+// <<declare $aJewellery = "">>
+// <<declare $aJewelleryName = "">>
+// <<declare $buyPeace = "">>
+// <<declare $buyPeaceName = "">>
+// <<declare $option1 = "">>
+// <<declare $multiplier = 0>>
+// <<declare $discountRate = 0>>
+// <<declare $payment = 0>>
+
+title: Main
+---
+<<set $multiplier to adventureRandom(3, 7)>>
+<<set $discountRate to 10 * $multiplier>>
+<<set $payment to 100 - $discountRate>>
+<<setAdventure {getAdventureName()}>>
+(no English text) #line:0419557
+<<setAdventureImage "">>
+<<enemyTitle Jyoon>>
+<<lEnemyName Jyoon>>
+(no English text) #line:08c6cbc
+<<crossfadeAdventureImage "2" 0.2>>
+<<enemyTitle Shion>>
+<<lEnemyName Shion>>
+(no English text) #line:0e93370
+<<optionCard 1 {$aJewellery}>>
+<<optionCard 2 {$buyPeace}>>
+<<if hasMoney($payment)>>
+    <<varLine option1>>
+    (no English text) #line:035fe0b
+<<else>>
+    <<optionActive 1 false>>
+    <<varLine option1>>
+    (no English text) #line:0af9f64
+<<endif>>
+-> (no English text) #line:0f92fba
+    <<crossfadeAdventureImage "3" 0.2>>
+    <<consumeMoney {$payment}>>
+    <<gainCards {$aJewellery}>>
+    <<lPlayerName>>
+    (no English text) #line:0b88a7e
+    <<lEnemyName Jyoon>>
+    (no English text) #line:083ab19
+    <<crossfadeAdventureImage "4" 0.2>>
+    <<lEnemyName Shion>>
+    (no English text) #line:053b6d2
+-> (no English text) #line:03a90b9
+    <<crossfadeAdventureImage "5" 0.2>>
+    <<lEnemyName Shion>>
+    (no English text) #line:096777f
+    <<crossfadeAdventureImage "6" 0.2>>
+    <<lEnemyName Jyoon>>
+    (no English text) #line:09653e9
+    <<gainCards {$buyPeace}>>
+    <<lPlayerName>>
+    (no English text) #line:039060c
+===

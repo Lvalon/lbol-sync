@@ -1,0 +1,271 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using DG.Tweening;
+using LBoL.Base;
+using LBoL.Base.Extensions;
+using LBoL.Core;
+using LBoL.Core.Cards;
+using LBoL.Core.GapOptions;
+using LBoL.Core.Randoms;
+using LBoL.Core.Stations;
+using LBoL.EntityLib.Exhibits.Rare;
+using LBoL.Presentation.UI.Widgets;
+using TMPro;
+using UnityEngine;
+
+namespace LBoL.Presentation.UI.Panels;
+
+public class GapOptionsPanel : UiPanel<GapStation>
+{
+	[SerializeField]
+	private TextMeshProUGUI header;
+
+	[SerializeField]
+	private TextMeshProUGUI info;
+
+	[SerializeField]
+	private GapOptionWidget template;
+
+	[SerializeField]
+	private Transform optionsLayout;
+
+	[SerializeField]
+	private AssociationList<GapOptionType, Sprite> spriteTable;
+
+	[SerializeField]
+	private Vector3 defaultOptionPos;
+
+	[SerializeField]
+	private Vector3 optionPadding;
+
+	private bool HeaderChanged;
+
+	private Vector3 HeaderPos;
+
+	private GapStation GapStation;
+
+	private string _headerInitial;
+
+	private IList<string> _headers;
+
+	private readonly List<GapOptionWidget> _options = new List<GapOptionWidget>();
+
+	private bool _selected;
+
+	public override PanelLayer Layer => PanelLayer.Bottom;
+
+	public override void OnLocaleChanged()
+	{
+		_headerInitial = "Gap.HeaderInitial".Localize();
+		_headers = "Gap.Headers".LocalizeStrings();
+	}
+
+	public void Awake()
+	{
+		info.alpha = 0f;
+		HeaderPos = header.transform.localPosition;
+	}
+
+	protected override void OnShowing(GapStation gapStation)
+	{
+		GapStation = gapStation;
+		header.text = _headerInitial;
+		HeaderChanged = false;
+		List<GapOption> list = GapStation.GapOptions.ToList();
+		Vector3 vector = new Vector3(optionPadding.x + (float)(list.Count * 10), optionPadding.y);
+		bool flag = list.Count > 4;
+		foreach (var (num, gapOption) in list.WithIndices())
+		{
+			if (!spriteTable.TryGetValue(gapOption.Type, out var value))
+			{
+				Debug.LogError($"Cannot find sprite for GapOptionType {gapOption.Type}");
+			}
+			GapOptionWidget gapOptionWidget = Object.Instantiate(template, optionsLayout);
+			_options.Add(gapOptionWidget);
+			gapOptionWidget.Parent = this;
+			gapOptionWidget.SetOption(gapOption, value);
+			Vector3 vector2;
+			if (flag)
+			{
+				vector2 = defaultOptionPos - new Vector3(500f, 0f, 0f) + vector * (num % 4) + new Vector3(900f, -200f) * (num / 4);
+				gapOptionWidget.transform.localScale = new Vector3(0.8f, 0.8f, 0.8f);
+			}
+			else
+			{
+				vector2 = defaultOptionPos + vector * num;
+			}
+			gapOptionWidget.transform.DOLocalMove(vector2, 1f).From(vector2 - new Vector3(4000f, 0f, 0f)).SetEase(Ease.OutCubic);
+			gapOptionWidget.transform.SetAsFirstSibling();
+		}
+	}
+
+	protected override void OnHided()
+	{
+		GapStation = null;
+		optionsLayout.DestroyChildren();
+		_options.Clear();
+	}
+
+	public IEnumerator WaitUntilOptionSelected()
+	{
+		_selected = false;
+		return new WaitUntil(() => _selected);
+	}
+
+	public void SelectedAndHide()
+	{
+		_selected = true;
+		Hide();
+	}
+
+	public void StartHoverOption(GapOption option)
+	{
+		if (!HeaderChanged)
+		{
+			HeaderChanged = true;
+			int index = Random.Range(0, _headers.Count);
+			header.text = _headers[index];
+		}
+		info.text = option.Description;
+		info.DOFade(1f, 0.1f);
+	}
+
+	public void EndHoverOption()
+	{
+		info.DOFade(0f, 0.1f);
+	}
+
+	public void OptionClicked(GapOption option)
+	{
+		switch (option.Type)
+		{
+		case GapOptionType.DrinkTea:
+			DrinkTea(option);
+			break;
+		case GapOptionType.UpgradeCard:
+			UpgradeCard();
+			break;
+		case GapOptionType.FindExhibit:
+			FindExhibit();
+			break;
+		case GapOptionType.GetMoney:
+			GetMoney();
+			break;
+		case GapOptionType.RemoveCard:
+			RemoveCard();
+			break;
+		case GapOptionType.GetRareCard:
+			GetRareCard();
+			break;
+		case GapOptionType.UpgradeBaota:
+			UpgradeBaota();
+			break;
+		default:
+			Debug.LogWarning("Option " + option.Name + " doesn't work now!");
+			SelectedAndHide();
+			break;
+		}
+	}
+
+	private void DrinkTea(GapOption option)
+	{
+		GapStation.DrinkTea((DrinkTea)option);
+		SelectedAndHide();
+	}
+
+	private void UpgradeCard()
+	{
+		StartCoroutine(UpgradeCardRunner());
+	}
+
+	private IEnumerator UpgradeCardRunner()
+	{
+		ShowCardsPanel upgradeCardPanel = UiManager.GetPanel<ShowCardsPanel>();
+		ShowCardsPayload payload = new ShowCardsPayload
+		{
+			Name = "Game.Deck".Localize(),
+			Description = "Cards.UpgradeTips".Localize(),
+			Cards = GapStation.GameRun.BaseDeck.Where((Card card) => card.CanUpgrade).ToList(),
+			CanCancel = true,
+			ShowType = ShowCardsType.Upgrade
+		};
+		yield return upgradeCardPanel.ShowAsync(payload);
+		if (!upgradeCardPanel.IsCanceled)
+		{
+			Card selectedCard = upgradeCardPanel.SelectedCard;
+			GapStation.GameRun.UpgradeDeckCards(new Card[1] { selectedCard });
+			SelectedAndHide();
+		}
+	}
+
+	private void FindExhibit()
+	{
+		StartCoroutine(CoFindExhibit());
+	}
+
+	private IEnumerator CoFindExhibit()
+	{
+		yield return GapStation.FindExhibitRunner();
+		SelectedAndHide();
+	}
+
+	private void GetMoney()
+	{
+		GapStation.GameRun.GainMoney(100, triggerVisual: true, new VisualSourceData
+		{
+			SourceType = VisualSourceType.Gap
+		});
+		SelectedAndHide();
+	}
+
+	private void RemoveCard()
+	{
+		StartCoroutine(RemoveCardRunner());
+	}
+
+	private IEnumerator RemoveCardRunner()
+	{
+		ShowCardsPanel panel = UiManager.GetPanel<ShowCardsPanel>();
+		yield return panel.ShowAsync(new ShowCardsPayload
+		{
+			Name = "Game.Deck".Localize(),
+			Description = "Cards.RemoveTips".Localize(),
+			Cards = GameRun.BaseDeckWithOutUnremovable.ToList(),
+			CanCancel = true,
+			ShowType = ShowCardsType.Delete
+		});
+		if (!panel.IsCanceled)
+		{
+			Card selectedCard = panel.SelectedCard;
+			GapStation.GameRun.RemoveDeckCards(new Card[1] { selectedCard });
+			SelectedAndHide();
+		}
+	}
+
+	private void GetRareCard()
+	{
+		Card[] cards = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), 1);
+		GameRun.AddDeckCards(cards);
+		SelectedAndHide();
+	}
+
+	private void UpgradeBaota()
+	{
+		Baota exhibit = GameRun.Player.GetExhibit<Baota>();
+		if (exhibit != null)
+		{
+			exhibit.GapOption();
+		}
+		else
+		{
+			Debug.LogError("[GapOptionPanel] Cannot upgrade Baota without Baota");
+		}
+		SelectedAndHide();
+	}
+
+	public Vector3 GetOptionPosition(int index)
+	{
+		return _options.TryGetValue(index)?.transform.position ?? transform.TransformPoint(Vector3.zero);
+	}
+}

@@ -1,0 +1,81 @@
+// Declared variables (initial values):
+// <<declare $hpReward = 0>>
+// <<declare $result = "">>
+// <<declare $message = "">>
+// <<declare $cardReward = "">>
+// <<declare $exhibitReward = "">>
+// <<declare $option1 = "">>
+// <<declare $payment = 0>>
+// <<declare $spinIndex = 0>>
+// <<declare $moneyReward = 0>>
+// <<declare $damageReward = 0>>
+
+title: Main
+---
+<<set $payment to 50>>
+<<set $spinIndex to adventureRandom(0, 5)>>
+<<set $moneyReward to adventureRandom(150, 170)>>
+<<set $damageReward to adventureRandom(5, 15)>>
+<<setAdventure {getAdventureName()}>>
+(no English text) #line:021065a
+<<setAdventureImage "">>
+<<enemyTitle Nazrin>>
+<<lEnemyName Nazrin>>
+(no English text) #line:02cdbff
+<<lEnemyName Nazrin>>
+(no English text) #line:062ca0e
+<<if hasMoney($payment)>>
+    <<varLine option1>>
+    (no English text) #line:0b435bf
+<<else>>
+    <<optionActive 1 false>>
+    <<varLine option1>>
+    (no English text) #line:02f3a36
+<<endif>>
+-> (no English text) #line:0279574
+    <<consumeMoney {$payment}>>
+    <<showWheel>>
+    <<roll {$spinIndex}>>
+    <<if $spinIndex == 0>>
+        <<varLine result>>
+        (no English text) #line:0aa76a7
+        <<gainMoney {$moneyReward}>>
+        <<hideWheel>>
+    <<elseif $spinIndex == 1>>
+        <<varLine result>>
+        (no English text) #line:0bf5da1
+        <<cardReward>>
+        <<gainCards {$cardReward}>>
+        <<hideWheel>>
+    <<elseif $spinIndex == 2>>
+        <<varLine result>>
+        (no English text) #line:04d438a
+        <<exhibitReward>>
+        <<gainExhibit {$exhibitReward}>>
+        <<hideWheel>>
+    <<elseif $spinIndex == 3>>
+        <<varLine result>>
+        (no English text) #line:0bc8048
+        <<heal {$hpReward}>>
+        <<hideWheel>>
+    <<elseif $spinIndex == 4>>
+        <<varLine result>>
+        (no English text) #line:0eece72
+        <<varLine message>>
+        (no English text) #line:0e8e6c2
+        <<upgradeDeckCards {escape($message)}>>
+        <<hideWheel>>
+    <<elseif $spinIndex == 5>>
+        <<varLine result>>
+        (no English text) #line:0c19fa5
+        <<varLine message>>
+        (no English text) #line:0766cf1
+        <<removeDeckCard {escape($message)} true>>
+        <<hideWheel>>
+    <<endif>>
+    (no English text) #line:0f6474a
+-> (no English text) #line:03c7b6c
+    <<lPlayerName>>
+    (no English text) #line:0c1ff9c
+    -> (no English text) #line:03f4300
+===

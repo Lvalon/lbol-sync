@@ -1,0 +1,106 @@
+// Declared variables (initial values):
+// <<declare $exhibitA = "">>
+// <<declare $exhibitAName = "">>
+// <<declare $exhibitB = "">>
+// <<declare $exhibitBName = "">>
+// <<declare $stageNo = 0>>
+// <<declare $bothFlag = false>>
+// <<declare $YesDialogue = "">>
+// <<declare $NoDialogue = "">>
+
+title: Main
+---
+<<setAdventure {getAdventureName()}>>
+(no English text) #line:0f0a8a1
+<<if $stageNo == 1>>
+    <<setAdventureImage "/Stage1" 0>>
+    <<setAdventureImage "/Start" 1>>
+<<elseif $stageNo == 2>>
+    <<setAdventureImage "/Stage2" 0>>
+    <<setAdventureImage "/StartBlue" 1>>
+<<else>>
+    <<setAdventureImage "/Stage3" 0>>
+    <<setAdventureImage "/StartBlue" 1>>
+<<endif>>
+<<enemyTitle Reisen>>
+<<noWait>>
+<<lEnemyName Reisen>>
+(no English text) #line:032ca60
+<<optionExhibit 1 {$exhibitA}>>
+<<optionExhibit 2 {$exhibitB}>>
+<<optionExhibit 3 {$exhibitA}>>
+<<optionExhibit 3 {$exhibitB}>>
+<<varLine Yes1Dialogue>>
+(no English text) #line:041b730
+<<varLine Yes2Dialogue>>
+(no English text) #line:0c3ba74
+<<varLine Yes3Dialogue>>
+(no English text) #line:0494427
+<<varLine Yes4Dialogue>>
+(no English text) #line:0b92ee1
+<<varLine Yes5Dialogue>>
+(no English text) #line:0191c2b
+<<varLine No1Dialogue>>
+(no English text) #line:0572e10
+<<varLine No2Dialogue>>
+(no English text) #line:05fd0a6
+<<varLine No3Dialogue>>
+(no English text) #line:0b31f0d
+<<varLine No4Dialogue>>
+(no English text) #line:04cdec6
+<<varLine No5Dialogue>>
+(no English text) #line:0b66fe1
+<<getDialogues>>
+-> (no English text) #line:0ddbdec
+    <<gainExhibit {$exhibitA}>>
+    <<jump Yes1>>
+-> (no English text) #line:0a82591
+    <<gainExhibit {$exhibitB}>>
+    <<jump Yes1>>
+-> (no English text) <<if $bothFlag>> #line:0671234
+    <<gainExhibit {$exhibitA}>>
+    <<gainExhibit {$exhibitB}>>
+    <<jump Yes1>>
+-> (no English text) #line:0e1d069
+    <<jump No1>>
+===
+
+title: Yes1
+---
+<<if $stageNo == 1>>
+    <<crossfadeAdventureImage "/Yes1" 0.2 1>>
+<<else>>
+    <<crossfadeAdventureImage "/Yes1Blue" 0.2 1>>
+<<endif>>
+<<if getPlayerId() == "Reimu">>
+    <<lPlayerName>>
+    (no English text) #line:006b66b
+<<elseif getPlayerId() == "Marisa">>
+    <<lPlayerName>>
+    (no English text) #line:036a534
+<<elseif getPlayerId() == "Sakuya">>
+    <<lPlayerName>>
+    (no English text) #line:055861b
+<<endif>>
+<<wait 0.2>>
+<<crossfadeAdventureImage "/FaceYes1" 0.2 2>>
+<<lEnemyName Reisen>>
+(no English text) #line:0805794
+===
+
+title: No1
+---
+<<if $stageNo == 1>>
+    <<crossfadeAdventureImage "/No1" 0.2 1>>
+    <<setAdventureImage "/FaceNo1" 3 0.0>>
+<<else>>
+    <<crossfadeAdventureImage "/No1Blue" 0.2 1>>
+    <<setAdventureImage "/FaceNo1" 3 0.0>>
+<<endif>>
+<<lPlayerName>>
+(no English text) #line:005e158
+<<wait 0.2>>
+<<crossfadeAdventureImage "/FaceNo1" 0.2 2>>
+<<lEnemyName Reisen>>
+(no English text) #line:0e03646
+===

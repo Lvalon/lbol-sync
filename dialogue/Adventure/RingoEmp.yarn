@@ -1,0 +1,53 @@
+// Declared variables (initial values):
+// <<declare $emp = "">>
+// <<declare $empName = "">>
+// <<declare $forget = "">>
+// <<declare $forgetName = "">>
+// <<declare $tool1 = "">>
+// <<declare $tool2 = "">>
+// <<declare $tool3 = "">>
+
+title: Main
+---
+<<setAdventure {getAdventureName()}>>
+(no English text) #line:0c58cb0
+<<setAdventureImage "">>
+<<enemyTitle Ringo>>
+<<lEnemyName Ringo>>
+(no English text) #line:0e80e9a
+<<lEnemyName Ringo>>
+(no English text) #line:00a9945
+<<optionCard 1 {$emp}>>
+<<optionCard 2 {$forget}>>
+-> (no English text) #line:05575e9
+    <<lPlayerName>>
+    (no English text) #line:09ee960
+    <<lEnemyName Ringo>>
+    (no English text) #line:0deca08
+    -> (no English text) #line:0ddd7b7
+        <<gainCards {$emp}>>
+-> (no English text) #line:0b93b5a
+    <<lPlayerName>>
+    (no English text) #line:0a26145
+    <<crossfadeAdventureImage "Run1" 0.2>>
+    <<lEnemyName Ringo>>
+    (no English text) #line:0b3160d
+    <<crossfadeAdventureImage "Run2" 0.2>>
+    (no English text) #line:080f7f2
+    <<uiSound RingoPhoto>>
+    <<gainCards {$forget}>>
+    <<crossfadeAdventureImage "Run3" 0.2>>
+    <<lPlayerName>>
+    (no English text) #line:06797b6
+    <<lPlayerName>>
+    (no English text) #line:0c1abfc
+    <<setVisible false>>
+    <<dropTools>>
+    <<showRewards>>
+    <<clearRewards>>
+-> (no English text) #line:095a793
+    <<lPlayerName>>
+    (no English text) #line:0bfddbe
+    <<lEnemyName Ringo>>
+    (no English text) #line:065ee92
+===

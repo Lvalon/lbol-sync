@@ -1,0 +1,305 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using JetBrains.Annotations;
+using LBoL.Base;
+using LBoL.Base.Extensions;
+using LBoL.ConfigData;
+using LBoL.Core.Attributes;
+using LBoL.Core.Battle;
+using LBoL.Core.Cards;
+using LBoL.Core.Units;
+using UnityEngine;
+
+namespace LBoL.Core;
+
+[Localizable]
+public abstract class Exhibit : GameEntity, INotifyActivating
+{
+	private readonly WeakReference<PlayerUnit> _owner = new WeakReference<PlayerUnit>(null);
+
+	private int _counter;
+
+	private readonly GameEventHandlerHolder _gameRunHandlerHolder = new GameEventHandlerHolder();
+
+	private readonly GameEventHandlerHolder _battleHandlerHolder = new GameEventHandlerHolder();
+
+	public ExhibitConfig Config { get; private set; }
+
+	[LocalizeProperty(IsRequired = false)]
+	public string FlavorText
+	{
+		get;
+		[UsedImplicitly]
+		internal set;
+	}
+
+	public string OwnerId { get; private set; }
+
+	internal override GameEventPriority DefaultEventPriority => (GameEventPriority)Config.Order;
+
+	public PlayerUnit Owner
+	{
+		get
+		{
+			if (!_owner.TryGetTarget(out var target))
+			{
+				return null;
+			}
+			return target;
+		}
+		internal set
+		{
+			_owner.SetTarget(value);
+		}
+	}
+
+	public int Value1 => Config.Value1 ?? throw new InvalidDataException(DebugName + " has no 'Value1' in config");
+
+	public int Value2 => Config.Value2 ?? throw new InvalidDataException(DebugName + " has no 'Value2' in config");
+
+	public int Value3 => Config.Value3 ?? throw new InvalidDataException(DebugName + " has no 'Value3' in config");
+
+	[UsedImplicitly]
+	public ManaGroup Mana => Config.Mana ?? throw new InvalidDataException("<" + Id + "> has empty Mana config");
+
+	[UsedImplicitly]
+	public BaseManaGroup BaseMana
+	{
+		get
+		{
+			ManaColor? baseManaColor = Config.BaseManaColor;
+			if (baseManaColor.HasValue)
+			{
+				ManaColor valueOrDefault = baseManaColor.GetValueOrDefault();
+				return new BaseManaGroup(ManaGroup.Single(valueOrDefault) * Config.BaseManaAmount);
+			}
+			return new BaseManaGroup(ManaGroup.Empty);
+		}
+	}
+
+	public bool HasCounter => Config.HasCounter;
+
+	[UsedImplicitly]
+	public int InitialCounter => Config.InitialCounter.GetValueOrDefault();
+
+	public virtual bool ShowCounter => true;
+
+	public int Counter
+	{
+		get
+		{
+			return _counter;
+		}
+		set
+		{
+			if (_counter != value)
+			{
+				_counter = value;
+				NotifyChanged();
+			}
+		}
+	}
+
+	public ExhibitLosableType LosableType => Config.LosableType;
+
+	public int? CardInstanceId { get; protected internal set; }
+
+	public BattleController Battle => GameRun?.Battle;
+
+	public event Action Activating;
+
+	public override void Initialize()
+	{
+		base.Initialize();
+		Config = ExhibitConfig.FromId(Id);
+		if (Config == null)
+		{
+			throw new InvalidDataException("Cannot find exhibit config for <" + Id + ">");
+		}
+		OwnerId = (Config.Owner.IsNullOrWhiteSpace() ? null : Config.Owner);
+		if (Config.HasCounter)
+		{
+			int? initialCounter = Config.InitialCounter;
+			if (initialCounter.HasValue)
+			{
+				int valueOrDefault = initialCounter.GetValueOrDefault();
+				Counter = valueOrDefault;
+			}
+		}
+	}
+
+	internal void TriggerAdding(PlayerUnit unit)
+	{
+		OnAdding(unit);
+	}
+
+	internal void TriggerAdded(PlayerUnit unit)
+	{
+		OnAdded(unit);
+	}
+
+	internal void TriggerRemoving(PlayerUnit unit)
+	{
+		OnRemoving(unit);
+		_gameRunHandlerHolder.ClearEventHandlers();
+	}
+
+	internal void TriggerRemoved(PlayerUnit unit)
+	{
+		OnRemoved(unit);
+	}
+
+	internal IEnumerator TriggerGain(PlayerUnit unit)
+	{
+		IEnumerator enumerator = SpecialGain(unit);
+		if (enumerator != null)
+		{
+			yield return enumerator;
+		}
+		else
+		{
+			OnGain(unit);
+		}
+	}
+
+	internal void TriggerGainInstantly(PlayerUnit unit)
+	{
+		if (SpecialGain(unit) != null)
+		{
+			Debug.LogError("Cannot gain " + DebugName + " instantly (init-exhibit or debug-add) because it has special gain interaction, triggering OnGain() instead.");
+		}
+		OnGain(unit);
+	}
+
+	internal void TriggerLose(PlayerUnit unit)
+	{
+		OnLose(unit);
+	}
+
+	internal void EnterBattle()
+	{
+		OnEnterBattle();
+	}
+
+	internal void LeaveBattle()
+	{
+		OnLeaveBattle();
+		_battleHandlerHolder.ClearEventHandlers();
+	}
+
+	protected virtual void OnAdding(PlayerUnit player)
+	{
+	}
+
+	protected virtual void OnAdded(PlayerUnit player)
+	{
+	}
+
+	protected virtual void OnRemoving(PlayerUnit player)
+	{
+	}
+
+	protected virtual void OnRemoved(PlayerUnit player)
+	{
+	}
+
+	protected virtual IEnumerator SpecialGain(PlayerUnit unit)
+	{
+		return null;
+	}
+
+	protected virtual void OnGain(PlayerUnit player)
+	{
+	}
+
+	protected virtual void OnLose(PlayerUnit player)
+	{
+	}
+
+	protected virtual void OnEnterBattle()
+	{
+	}
+
+	protected virtual void OnLeaveBattle()
+	{
+	}
+
+	public void NotifyActivating()
+	{
+		Activating?.Invoke();
+	}
+
+	protected override void React(Reactor reactor)
+	{
+		if (Battle == null)
+		{
+			Debug.LogError("[Exhibit: " + DebugName + "] Cannot react outside battle");
+		}
+		else
+		{
+			Battle.React(reactor, this, ActionCause.Exhibit);
+		}
+	}
+
+	public virtual IEnumerable<IDisplayWord> EnumerateDisplayWords(bool verbose)
+	{
+		return Library.InternalEnumerateDisplayWords(GameRun, Config.Keywords, Config.RelativeEffects, verbose);
+	}
+
+	public virtual IEnumerable<Card> EnumerateRelativeCards()
+	{
+		IReadOnlyList<string> readOnlyList = Config.RelativeCards ?? Array.Empty<string>();
+		foreach (string item in readOnlyList)
+		{
+			Card card;
+			if (item.Last() == '+')
+			{
+				int length = item.Length - 1 - 0;
+				card = Library.CreateCard(item.Substring(0, length));
+				card.Upgrade();
+			}
+			else
+			{
+				card = Library.CreateCard(item);
+			}
+			card.GameRun = GameRun;
+			yield return card;
+		}
+	}
+
+	protected void HandleGameRunEvent<TEventArgs>(GameEvent<TEventArgs> @event, GameEventHandler<TEventArgs> handler, GameEventPriority priority) where TEventArgs : GameEventArgs
+	{
+		_gameRunHandlerHolder.HandleEvent(@event, handler, priority);
+	}
+
+	protected void HandleGameRunEvent<TEventArgs>(GameEvent<TEventArgs> @event, GameEventHandler<TEventArgs> handler) where TEventArgs : GameEventArgs
+	{
+		HandleGameRunEvent(@event, handler, DefaultEventPriority);
+	}
+
+	protected void HandleBattleEvent<TEventArgs>(GameEvent<TEventArgs> @event, GameEventHandler<TEventArgs> handler, GameEventPriority priority) where TEventArgs : GameEventArgs
+	{
+		_battleHandlerHolder.HandleEvent(@event, handler, priority);
+	}
+
+	protected void HandleBattleEvent<TEventArgs>(GameEvent<TEventArgs> @event, GameEventHandler<TEventArgs> handler) where TEventArgs : GameEventArgs
+	{
+		HandleBattleEvent(@event, handler, DefaultEventPriority);
+	}
+
+	protected void ReactBattleEvent<TEventArgs>(GameEvent<TEventArgs> @event, EventSequencedReactor<TEventArgs> reactor, GameEventPriority priority) where TEventArgs : GameEventArgs
+	{
+		HandleBattleEvent(@event, (TEventArgs args) =>
+		{
+			React(reactor(args));
+		}, priority);
+	}
+
+	protected void ReactBattleEvent<TEventArgs>(GameEvent<TEventArgs> @event, EventSequencedReactor<TEventArgs> reactor) where TEventArgs : GameEventArgs
+	{
+		ReactBattleEvent(@event, reactor, DefaultEventPriority);
+	}
+}

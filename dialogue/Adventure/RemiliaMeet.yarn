@@ -1,0 +1,58 @@
+// Declared variables (initial values):
+// <<declare $vS1 = "">>
+// <<declare $vS1Name = "">>
+// <<declare $vS2 = "">>
+// <<declare $vS2Name = "">>
+// <<declare $fZ = "">>
+// <<declare $fZName = "">>
+// <<declare $yuHangfu = "">>
+// <<declare $yuHangfuName = "">>
+// <<declare $option2 = "">>
+// <<declare $hasExhibit = false>>
+
+title: Main
+---
+<<setAdventure {getAdventureName()}>>
+(no English text) #line:0e13bcc
+<<setAdventureImage "">>
+<<enemyTitle Remilia>>
+<<lEnemyName Remilia>>
+(no English text) #line:0603ab0
+<<noWait>>
+<<lEnemyName Remilia>>
+(no English text) #line:0c6dafc
+<<if $hasExhibit>>
+    <<varLine option2>>
+    (no English text) #line:0aa0a2f
+<<else>>
+    <<optionActive 2 false>>
+    <<varLine option2>>
+    (no English text) #line:0855034
+<<endif>>
+<<optionCard 1 {$vS1}>>
+<<optionCard 1 {$vS2}>>
+<<optionCard 1 {$fZ}>>
+<<optionCard 2 {$vS1}>>
+<<optionCard 2 {$vS2}>>
+<<optionExhibit 2 {$yuHangfu}>>
+-> (no English text) #line:0b0f1b1
+    <<replace>>
+    <<crossfadeAdventureImage "Accept" 0.2>>
+    (no English text) #line:0325ae0
+    <<lEnemyName Remilia>>
+    (no English text) #line:00c808f
+    -> (no English text) #line:0bdb099
+        <<gainCards FanzhuanChongdong>>
+-> (no English text) #line:06f2511
+    <<replace>>
+    <<crossfadeAdventureImage "Offer" 0.2>>
+    <<lEnemyName Remilia>>
+    (no English text) #line:061d426
+    -> (no English text) #line:0bd042a
+        <<deal>>
+-> (no English text) #line:014dfb8
+    (no English text) #line:0d8c336
+    <<crossfadeAdventureImage "Refuse" 0.2>>
+    <<lEnemyName Remilia>>
+    (no English text) #line:0e5ffc6
+===

@@ -1,0 +1,42 @@
+using System;
+
+namespace LBoL.Core.Stations;
+
+public class ShopItem<T> where T : GameEntity
+{
+	private readonly WeakReference<GameRunController> _gameRun;
+
+	private readonly int _basePrice;
+
+	public T Content { get; }
+
+	public int Price
+	{
+		get
+		{
+			if (!_gameRun.TryGetTarget(out var target))
+			{
+				return _basePrice;
+			}
+			return (int)(target.ShopPriceMultiplier * (float)_basePrice);
+		}
+	}
+
+	public bool CanBuy { get; internal set; } = true;
+
+	public bool IsSoldOut { get; internal set; }
+
+	public ShopItem(GameRunController gameRun, T content, int price, bool isSoldOut = false)
+	{
+		_gameRun = new WeakReference<GameRunController>(gameRun);
+		content.GameRun = gameRun;
+		Content = content;
+		_basePrice = price;
+		IsSoldOut = isSoldOut;
+	}
+
+	public override string ToString()
+	{
+		return string.Format("{{{0}<{1}> {2} ({3})}}", "ShopItem", typeof(T).Name, Content.Name, Price);
+	}
+}

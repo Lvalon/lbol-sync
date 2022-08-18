@@ -1,0 +1,51 @@
+// Declared variables (initial values):
+// <<declare $misfortune = "">>
+// <<declare $misfortuneName = "">>
+// <<declare $moneyGain = 0>>
+// <<declare $moneyLoseAll = 0>>
+// <<declare $moneyLosePart = 0>>
+
+title: Main
+---
+<<set $moneyGain to 150>>
+<<set $moneyLoseAll to 150>>
+<<set $moneyLosePart to 100>>
+<<setAdventure {getAdventureName()}>>
+(no English text) #line:0905985
+<<setAdventureImage "">>
+(no English text) #line:05ef949
+-> (no English text) #line:051369f
+    <<gainMoney {$moneyGain}>>
+    (no English text) #line:0d9547c
+    <<crossfadeAdventureImage "2" 0.2>>
+    <<enemyTitle Tewi>>
+    <<lEnemyName Tewi>>
+    (no English text) #line:0373789
+    <<lEnemyName Tewi>>
+    (no English text) #line:0f3adf4
+    <<optionCard 1 RabbitFoot>>
+    <<optionCard 3 Misfortune>>
+    -> (no English text) #line:05a79f6
+        <<loseMoney {$moneyLoseAll}>>
+        <<lPlayerName>>
+        (no English text) #line:0ef480f
+        <<lEnemyName Tewi>>
+        (no English text) #line:0592bad
+        -> (no English text) #line:0c8a7ad
+            <<gainCards RabbitFoot>>
+    -> (no English text) #line:083edbe
+        <<loseMoney {$moneyLosePart}>>
+        <<lPlayerName>>
+        (no English text) #line:0e5f78f
+        <<lPlayerName>>
+        (no English text) #line:0e34837
+    -> (no English text) #line:0522823
+        <<lPlayerName>>
+        (no English text) #line:0d42531
+        <<lEnemyName Tewi>>
+        (no English text) #line:024017b
+        -> (no English text) #line:088af67
+            <<gainCards {$misfortune}>>
+-> (no English text) #line:050bd26
+    (no English text) #line:031751c
+===

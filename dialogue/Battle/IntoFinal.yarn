@@ -1,0 +1,18 @@
+// Declared variables (initial values):
+// <<declare $provider = "">>
+// <<declare $blocker = "">>
+
+title: Main
+---
+<<if hasTrueEndProvider()>>
+    <<set $provider to trueEndProviderName()>>
+    <<if isTrueEndBlocked()>>
+        <<set $blocker to trueEndBlockerName()>>
+        (no English text) #line:0719a87
+    <<else>>
+        (no English text) #line:0f2a602
+    <<endif>>
+<<else>>
+    (no English text) #line:08f7d54
+<<endif>>
+===

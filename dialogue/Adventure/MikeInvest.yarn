@@ -1,0 +1,58 @@
+// Declared variables (initial values):
+// <<declare $longMoney = 0>>
+// <<declare $shortMoney = 0>>
+// <<declare $cardReward = "">>
+// <<declare $cardRareName = "">>
+// <<declare $gainTreasure = "">>
+// <<declare $gainTreasureName = "">>
+// <<declare $option1 = "">>
+// <<declare $option2 = "">>
+
+title: Main
+---
+<<setAdventure {getAdventureName()}>>
+(no English text) #line:0f4440d
+<<setAdventureImage "">>
+<<enemyTitle Mike>>
+<<lEnemyName Mike>>
+(no English text) #line:04f6147
+<<lEnemyName Mike>>
+(no English text) #line:0455736
+<<optionCard 1 {$gainTreasure}>>
+<<optionCard 2 {$cardReward}>>
+<<if hasMoney($longMoney)>>
+    <<varLine option1>>
+    (no English text) #line:09abc03
+<<else>>
+    <<optionActive 1 false>>
+    <<varLine option1>>
+    (no English text) #line:0511eb3
+<<endif>>
+<<if hasMoney($shortMoney)>>
+    <<varLine option2>>
+    (no English text) #line:085816e
+<<else>>
+    <<optionActive 2 false>>
+    <<varLine option2>>
+    (no English text) #line:03a47ea
+<<endif>>
+-> (no English text) #line:0a24edc
+    <<consumeMoney {$longMoney}>>
+    <<gainCards {$gainTreasure}>>
+    <<jump Inverst>>
+-> (no English text) #line:090882a
+    <<consumeMoney {$shortMoney}>>
+    <<gainCards {$cardReward}>>
+    <<jump Inverst>>
+-> (no English text) #line:0b1cdeb
+    <<lPlayerName>>
+    (no English text) #line:0a46919
+    <<lEnemyName Mike>>
+    (no English text) #line:0437874
+===
+
+title: Inverst
+---
+<<lEnemyName Mike>>
+(no English text) #line:0a5f3d2
+===

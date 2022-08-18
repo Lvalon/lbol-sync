@@ -1,0 +1,1929 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using JetBrains.Annotations;
+using LBoL.Base;
+using LBoL.Base.Extensions;
+using LBoL.ConfigData;
+using LBoL.Core.Attributes;
+using LBoL.Core.Battle;
+using LBoL.Core.Battle.BattleActions;
+using LBoL.Core.Helpers;
+using LBoL.Core.StatusEffects;
+using LBoL.Core.Units;
+using UnityEngine;
+
+namespace LBoL.Core.Cards;
+
+[Localizable]
+public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostFilter
+{
+	protected enum PerformTargetType
+	{
+		Player,
+		ToTarget,
+		TargetSelf,
+		EachEnemy,
+		EachEnemySelf,
+		WorldSpace
+	}
+
+	internal sealed class CardDescriptionWrapper : GameEntityDescriptionWrapper
+	{
+		private readonly Card _card;
+
+		public CardDescriptionWrapper(Card card)
+			: base(card)
+		{
+			_card = card;
+		}
+
+		protected override object Decorate(object value)
+		{
+			if (!(value is DamageInfo damageInfo))
+			{
+				if (!(value is BlockInfo blockInfo))
+				{
+					if (!(value is ShieldInfo shieldInfo))
+					{
+						if (value is ScryInfo scryInfo)
+						{
+							BattleController battle = _card.Battle;
+							if (battle == null)
+							{
+								return UiUtils.WrapNormalValue(scryInfo.Count);
+							}
+							int value2 = battle.CalculateScry(_card, scryInfo.Count);
+							return UiUtils.WrapFluctuatedValue(scryInfo.Count, value2);
+						}
+						return base.Decorate(value);
+					}
+					BattleController battle2 = _card.Battle;
+					if (battle2 == null)
+					{
+						return UiUtils.WrapNormalValue(shieldInfo.Shield);
+					}
+					int item = battle2.CalculateBlockShield(_card, 0f, shieldInfo.Shield).shield;
+					return UiUtils.WrapFluctuatedValue(shieldInfo.Shield, item);
+				}
+				BattleController battle3 = _card.Battle;
+				if (battle3 == null)
+				{
+					return UiUtils.WrapNormalValue(blockInfo.Block);
+				}
+				int item2 = battle3.CalculateBlockShield(_card, blockInfo.Block, 0f).block;
+				return UiUtils.WrapFluctuatedValue(blockInfo.Block, item2);
+			}
+			BattleController battle4 = _card.Battle;
+			if (battle4 == null)
+			{
+				return UiUtils.WrapNormalValue((int)damageInfo.Damage);
+			}
+			int value3 = battle4.CalculateDamage(_card, battle4.Player, _card.PendingTarget, damageInfo);
+			return UiUtils.WrapFluctuatedValue((int)damageInfo.Damage, value3);
+		}
+	}
+
+	private readonly GameEventHandlerHolder _handlerHolder = new GameEventHandlerHolder();
+
+	private int _deltaDamage;
+
+	private int _deltaBlock;
+
+	private int _deltaShield;
+
+	private int _deltaValue1;
+
+	private int _deltaValue2;
+
+	private ManaGroup _cost;
+
+	private ManaGroup _auraCost;
+
+	private ManaGroup _baseCost;
+
+	private ManaGroup _turnCostDelta;
+
+	private bool _debutCardPlayOnce;
+
+	private int _playCount;
+
+	private int? _deckCounter;
+
+	private ManaGroup? _pendingManaUsage;
+
+	private Unit _pendingTarget;
+
+	private readonly WeakReference<BattleController> _battle = new WeakReference<BattleController>(null);
+
+	public virtual bool OnDrawVisual => true;
+
+	public virtual bool OnDiscardVisual => true;
+
+	public virtual bool OnExileVisual => true;
+
+	public virtual bool OnMoveVisual => true;
+
+	public virtual bool OnRetainVisual => true;
+
+	private bool UseBurstGun
+	{
+		get
+		{
+			if (!((double)(Damage.Amount + (float)Battle.Player.TotalFirepower) > (double)ConfigDamage * 1.5) && !IsUpgraded)
+			{
+				return Battle.Player.HasStatusEffect<Burst>();
+			}
+			return true;
+		}
+	}
+
+	public string GunName
+	{
+		get
+		{
+			if (!UseBurstGun)
+			{
+				return Config.GunName;
+			}
+			if (!Config.GunNameBurst.IsNullOrEmpty())
+			{
+				return Config.GunNameBurst;
+			}
+			return Config.GunName;
+		}
+	}
+
+	protected Guns CardGuns { get; set; }
+
+	private bool HasBlock
+	{
+		get
+		{
+			if (!Config.Block.HasValue)
+			{
+				return Config.UpgradedBlock.HasValue;
+			}
+			return true;
+		}
+	}
+
+	private bool HasShield
+	{
+		get
+		{
+			if (!Config.Shield.HasValue)
+			{
+				return Config.UpgradedShield.HasValue;
+			}
+			return true;
+		}
+	}
+
+	public int InstanceId { get; internal set; }
+
+	public CardConfig Config { get; private set; }
+
+	[UsedImplicitly]
+	public virtual DamageInfo Damage => DamageInfo.Attack(RawDamage, IsAccuracy);
+
+	[UsedImplicitly]
+	public int RawDamage => ConfigDamage + AdditionalDamage + DeltaDamage;
+
+	public int ConfigDamage
+	{
+		get
+		{
+			int? num = ((!IsUpgraded) ? Config.Damage : (Config.UpgradedDamage ?? Config.Damage));
+			if (num.HasValue)
+			{
+				return num.GetValueOrDefault();
+			}
+			throw new InvalidDataException("<" + DebugName + "> has empty damage config");
+		}
+	}
+
+	protected virtual int AdditionalDamage => 0;
+
+	public int DeltaDamage
+	{
+		get
+		{
+			return _deltaDamage;
+		}
+		set
+		{
+			if (_deltaDamage != value)
+			{
+				_deltaDamage = value;
+				NotifyChanged();
+			}
+		}
+	}
+
+	[UsedImplicitly]
+	public BlockInfo Block => new BlockInfo(RawBlock);
+
+	[UsedImplicitly]
+	public int RawBlock => ConfigBlock + AdditionalBlock + DeltaBlock;
+
+	public int ConfigBlock
+	{
+		get
+		{
+			int? num = ((!IsUpgraded) ? Config.Block : (Config.UpgradedBlock ?? Config.Block));
+			if (num.HasValue)
+			{
+				return num.GetValueOrDefault();
+			}
+			throw new InvalidDataException("<" + DebugName + "> has empty block config");
+		}
+	}
+
+	protected virtual int AdditionalBlock => 0;
+
+	public int DeltaBlock
+	{
+		get
+		{
+			return _deltaBlock;
+		}
+		set
+		{
+			if (_deltaBlock != value)
+			{
+				_deltaBlock = value;
+				NotifyChanged();
+			}
+		}
+	}
+
+	[UsedImplicitly]
+	public ShieldInfo Shield => new ShieldInfo(RawShield);
+
+	[UsedImplicitly]
+	public int RawShield => ConfigShield + AdditionalShield + DeltaShield;
+
+	public int ConfigShield
+	{
+		get
+		{
+			int? num = ((!IsUpgraded) ? Config.Shield : (Config.UpgradedShield ?? Config.Shield));
+			if (num.HasValue)
+			{
+				return num.GetValueOrDefault();
+			}
+			throw new InvalidDataException("<" + DebugName + "> has empty Shield config");
+		}
+	}
+
+	protected virtual int AdditionalShield => 0;
+
+	public int DeltaShield
+	{
+		get
+		{
+			return _deltaShield;
+		}
+		set
+		{
+			if (_deltaShield != value)
+			{
+				_deltaShield = value;
+				NotifyChanged();
+			}
+		}
+	}
+
+	public ScryInfo Scry
+	{
+		get
+		{
+			int count = ((!IsUpgraded) ? Config.Scry : (Config.UpgradedScry ?? Config.Scry)) ?? throw new InvalidOperationException("<" + DebugName + " has empty Scry config");
+			return new ScryInfo(count);
+		}
+	}
+
+	public int Value1 => ConfigValue1 + AdditionalValue1 + DeltaValue1;
+
+	public int ConfigValue1 => ((!IsUpgraded) ? Config.Value1 : (Config.UpgradedValue1 ?? Config.Value1)) ?? throw new InvalidDataException("<" + DebugName + "> has empty Value1 config");
+
+	protected virtual int AdditionalValue1 => 0;
+
+	public int DeltaValue1
+	{
+		get
+		{
+			return _deltaValue1;
+		}
+		set
+		{
+			if (_deltaValue1 != value)
+			{
+				_deltaValue1 = value;
+				NotifyChanged();
+			}
+		}
+	}
+
+	public int Value2 => ConfigValue2 + AdditionalValue2 + DeltaValue2;
+
+	public int ConfigValue2 => ((!IsUpgraded) ? Config.Value2 : (Config.UpgradedValue2 ?? Config.Value2)) ?? throw new InvalidDataException("<" + Id + "> has empty Value2 config");
+
+	protected virtual int AdditionalValue2 => 0;
+
+	public int DeltaValue2
+	{
+		get
+		{
+			return _deltaValue2;
+		}
+		set
+		{
+			if (_deltaValue2 != value)
+			{
+				_deltaValue2 = value;
+				NotifyChanged();
+			}
+		}
+	}
+
+	public ManaGroup Mana => ((!IsUpgraded) ? Config.Mana : (Config.UpgradedMana ?? Config.Mana)) ?? throw new InvalidDataException("<" + Id + "> has empty Mana config");
+
+	public int ToolPlayableTimes => Config.ToolPlayableTimes ?? throw new InvalidDataException("<" + Id + "> has empty ToolPlayableTimes config");
+
+	internal override GameEventPriority DefaultEventPriority => (GameEventPriority)Config.Order;
+
+	[UsedImplicitly]
+	[LocalizeProperty(Name = "UpgradedDescription", IsRequired = false, IsDecorated = true)]
+	public string UpgradedBaseDescription { get; internal set; }
+
+	[UsedImplicitly]
+	[LocalizeProperty(Name = "NonbattleDescription", IsRequired = false, IsDecorated = true)]
+	public string NonbattleDescription { get; internal set; }
+
+	[UsedImplicitly]
+	[LocalizeProperty(Name = "UpgradedNonbattleDescription", IsRequired = false, IsDecorated = true)]
+	public string UpgradedNonbattleDescription { get; internal set; }
+
+	[UsedImplicitly]
+	[LocalizeProperty(Name = "FlavorText", IsRequired = false)]
+	public string BaseFlavorText { get; internal set; }
+
+	public string FlavorText => BaseFlavorText?.RuntimeFormat(this);
+
+	public CardType CardType => Config.Type;
+
+	[UsedImplicitly]
+	public int MoneyCost => Config.MoneyCost ?? throw new InvalidDataException("<" + DebugName + "> has empty MoneyCost");
+
+	public bool IsXCost => Config.IsXCost;
+
+	public ManaGroup XCostRequiredMana => ConfigCost;
+
+	public ManaGroup ConfigCost
+	{
+		get
+		{
+			if (!IsUpgraded)
+			{
+				return Config.Cost;
+			}
+			return Config.UpgradedCost ?? Config.Cost;
+		}
+	}
+
+	public ManaGroup Cost
+	{
+		get
+		{
+			ManaGroup corrected = (TurnCost + AuraCost).Corrected;
+			if (!HasKeyword(Keyword.Purified))
+			{
+				return corrected;
+			}
+			return corrected.WithoutTrivial();
+		}
+	}
+
+	public ManaGroup AuraCost
+	{
+		get
+		{
+			return _auraCost;
+		}
+		set
+		{
+			if (IsXCost)
+			{
+				Debug.LogError("Cannot set delta cost of " + DebugName + " because it is X-cost card");
+				return;
+			}
+			_auraCost = value;
+			NotifyChanged();
+		}
+	}
+
+	public ManaGroup BaseCost
+	{
+		get
+		{
+			return _baseCost;
+		}
+		private set
+		{
+			if (IsXCost)
+			{
+				Debug.LogError("Cannot set base cost of " + DebugName + " because it is X-cost card");
+				return;
+			}
+			_baseCost = value;
+			IsMorph = _baseCost != ConfigCost;
+			NotifyChanged();
+		}
+	}
+
+	public ManaGroup TurnCost => BaseCost + TurnCostDelta;
+
+	public ManaGroup TurnCostDelta
+	{
+		get
+		{
+			return _turnCostDelta;
+		}
+		private set
+		{
+			if (IsXCost)
+			{
+				Debug.LogError("Cannot set Turn cost of " + DebugName + " because it is X-cost card");
+				return;
+			}
+			_turnCostDelta = value;
+			IsTempMorph = _turnCostDelta != ManaGroup.Empty;
+			NotifyChanged();
+		}
+	}
+
+	public CardZone Zone { get; internal set; }
+
+	public virtual bool Triggered
+	{
+		get
+		{
+			if (IsDebut && DebutActive)
+			{
+				return true;
+			}
+			if (IsInstinct && InstinctActive)
+			{
+				return true;
+			}
+			if (IsOverdrive && Overdrive(Value2))
+			{
+				return true;
+			}
+			return false;
+		}
+	}
+
+	public bool PlayInTriggered { get; set; }
+
+	public bool DebutCardPlayedOnce
+	{
+		get
+		{
+			return _debutCardPlayOnce;
+		}
+		set
+		{
+			if (_debutCardPlayOnce != value)
+			{
+				_debutCardPlayOnce = value;
+				NotifyChanged();
+			}
+		}
+	}
+
+	public bool DebutActive => !DebutCardPlayedOnce;
+
+	public int PlayCount
+	{
+		get
+		{
+			return _playCount;
+		}
+		set
+		{
+			if (_playCount != value)
+			{
+				_playCount = value;
+				NotifyChanged();
+			}
+		}
+	}
+
+	private bool InstinctActive
+	{
+		get
+		{
+			if (Battle == null)
+			{
+				return false;
+			}
+			if (Battle.HandZone.Count < 1)
+			{
+				return false;
+			}
+			if (this != Battle.HandZone.First())
+			{
+				return this == Battle.HandZone.Last();
+			}
+			return true;
+		}
+	}
+
+	public int? DeckCounter
+	{
+		get
+		{
+			return _deckCounter;
+		}
+		set
+		{
+			if (_deckCounter != value)
+			{
+				_deckCounter = value;
+				NotifyChanged();
+			}
+		}
+	}
+
+	public bool CanUpgrade
+	{
+		get
+		{
+			if (Config.IsUpgradable)
+			{
+				return !IsUpgraded;
+			}
+			return false;
+		}
+	}
+
+	public bool CanUpgradeAndPositive
+	{
+		get
+		{
+			if (CanUpgrade && CardType != CardType.Misfortune)
+			{
+				return CardType != CardType.Status;
+			}
+			return false;
+		}
+	}
+
+	public bool IsUpgraded { get; private set; }
+
+	public bool IsPlayerCard
+	{
+		get
+		{
+			if (Config.Owner == null)
+			{
+				return false;
+			}
+			return Config.Owner == GameRun?.Player.Id;
+		}
+	}
+
+	public bool IsMultiColor => Config.Colors.Count >= 1;
+
+	public Keyword Keywords { get; internal set; }
+
+	public bool IsBasic
+	{
+		get
+		{
+			return HasKeyword(Keyword.Basic);
+		}
+		set
+		{
+			SetKeyword(Keyword.Basic, value);
+		}
+	}
+
+	public bool IsEthereal
+	{
+		get
+		{
+			return HasKeyword(Keyword.Ethereal);
+		}
+		set
+		{
+			SetKeyword(Keyword.Ethereal, value);
+		}
+	}
+
+	public bool IsExile
+	{
+		get
+		{
+			return HasKeyword(Keyword.Exile);
+		}
+		set
+		{
+			SetKeyword(Keyword.Exile, value);
+		}
+	}
+
+	public bool IsInitial
+	{
+		get
+		{
+			return HasKeyword(Keyword.Initial);
+		}
+		set
+		{
+			SetKeyword(Keyword.Initial, value);
+		}
+	}
+
+	public bool IsForbidden
+	{
+		get
+		{
+			return HasKeyword(Keyword.Forbidden);
+		}
+		set
+		{
+			SetKeyword(Keyword.Forbidden, value);
+		}
+	}
+
+	public bool Unremovable
+	{
+		get
+		{
+			return HasKeyword(Keyword.Unremovable);
+		}
+		set
+		{
+			SetKeyword(Keyword.Unremovable, value);
+		}
+	}
+
+	public bool IsRetain
+	{
+		get
+		{
+			return HasKeyword(Keyword.Retain);
+		}
+		set
+		{
+			SetKeyword(Keyword.Retain, value);
+		}
+	}
+
+	public bool IsTempRetain
+	{
+		get
+		{
+			return HasKeyword(Keyword.TempRetain);
+		}
+		set
+		{
+			SetKeyword(Keyword.TempRetain, value);
+		}
+	}
+
+	public bool IsReplenish
+	{
+		get
+		{
+			return HasKeyword(Keyword.Replenish);
+		}
+		set
+		{
+			SetKeyword(Keyword.Replenish, value);
+		}
+	}
+
+	public bool IsCopy
+	{
+		get
+		{
+			return HasKeyword(Keyword.Copy);
+		}
+		set
+		{
+			SetKeyword(Keyword.Copy, value);
+		}
+	}
+
+	public bool IsAccuracy
+	{
+		get
+		{
+			return HasKeyword(Keyword.Accuracy);
+		}
+		set
+		{
+			SetKeyword(Keyword.Accuracy, value);
+		}
+	}
+
+	public bool IsDebut
+	{
+		get
+		{
+			return HasKeyword(Keyword.Debut);
+		}
+		set
+		{
+			SetKeyword(Keyword.Debut, value);
+		}
+	}
+
+	public bool IsInstinct
+	{
+		get
+		{
+			return HasKeyword(Keyword.Instinct);
+		}
+		set
+		{
+			SetKeyword(Keyword.Instinct, value);
+		}
+	}
+
+	public bool IsMorph
+	{
+		get
+		{
+			return HasKeyword(Keyword.Morph);
+		}
+		set
+		{
+			SetKeyword(Keyword.Morph, value);
+		}
+	}
+
+	public bool IsTempMorph
+	{
+		get
+		{
+			return HasKeyword(Keyword.TempMorph);
+		}
+		set
+		{
+			SetKeyword(Keyword.TempMorph, value);
+		}
+	}
+
+	public bool IsOverdrive
+	{
+		get
+		{
+			return HasKeyword(Keyword.Overdrive);
+		}
+		set
+		{
+			SetKeyword(Keyword.Overdrive, value);
+		}
+	}
+
+	public virtual bool CanUse => true;
+
+	public ManaGroup? PendingManaUsage
+	{
+		get
+		{
+			return _pendingManaUsage;
+		}
+		set
+		{
+			if (value != _pendingManaUsage)
+			{
+				_pendingManaUsage = value;
+				NotifyChanged();
+			}
+		}
+	}
+
+	public Unit PendingTarget
+	{
+		get
+		{
+			return _pendingTarget;
+		}
+		set
+		{
+			if (value != _pendingTarget)
+			{
+				_pendingTarget = value;
+				NotifyChanged();
+			}
+		}
+	}
+
+	public BattleController Battle
+	{
+		get
+		{
+			if (!_battle.TryGetTarget(out var target))
+			{
+				return null;
+			}
+			return target;
+		}
+		private set
+		{
+			_battle.SetTarget(value);
+		}
+	}
+
+	public override string Description
+	{
+		get
+		{
+			string description = base.Description;
+			if (Keywords == Keyword.None)
+			{
+				return description;
+			}
+			string text = UiUtils.WrapByColor(" ".Join(EnumerateAutoAppendKeywordNames()), GlobalConfig.DefaultKeywordColor);
+			if (string.IsNullOrWhiteSpace(description))
+			{
+				return text;
+			}
+			return description + "\n" + text;
+		}
+	}
+
+	public virtual string PreventCardUsageMessage
+	{
+		get
+		{
+			throw new InvalidOperationException("Cannot get prevent card message key for " + DebugName);
+		}
+	}
+
+	public event Action Activating;
+
+	public virtual IEnumerable<BattleAction> OnDraw()
+	{
+		return null;
+	}
+
+	public virtual IEnumerable<BattleAction> OnDiscard(CardZone srcZone)
+	{
+		return null;
+	}
+
+	public virtual IEnumerable<BattleAction> OnExile(CardZone srcZone)
+	{
+		return null;
+	}
+
+	public virtual IEnumerable<BattleAction> OnMove(CardZone srcZone, CardZone dstZone)
+	{
+		return null;
+	}
+
+	public virtual IEnumerable<BattleAction> OnRetain()
+	{
+		return null;
+	}
+
+	public virtual void OnRemove()
+	{
+	}
+
+	public virtual void OnLeaveHand()
+	{
+		if (!IsXCost)
+		{
+			TurnCostDelta = ManaGroup.Empty;
+		}
+	}
+
+	public virtual BattleAction AfterUseAction()
+	{
+		switch (CardType)
+		{
+		case CardType.Tool:
+		{
+			if (!DeckCounter.HasValue)
+			{
+				Debug.LogError(DebugName + " is tool card but has no DeckCounter");
+				break;
+			}
+			Card deckCardByInstanceId = Battle.GameRun.GetDeckCardByInstanceId(InstanceId);
+			if (--DeckCounter == 0)
+			{
+				if (deckCardByInstanceId != null)
+				{
+					Battle.GameRun.RemoveDeckCards(new Card[1] { deckCardByInstanceId });
+				}
+				return new RemoveCardAction(this);
+			}
+			if (deckCardByInstanceId != null)
+			{
+				deckCardByInstanceId.DeckCounter = DeckCounter;
+			}
+			break;
+		}
+		case CardType.Ability:
+			return new RemoveCardAction(this);
+		}
+		if (IsExile)
+		{
+			return new ExileCardAction(this);
+		}
+		int playCount = PlayCount + 1;
+		PlayCount = playCount;
+		if (IsDebut)
+		{
+			DebutCardPlayedOnce = true;
+		}
+		if (IsTempRetain)
+		{
+			IsTempRetain = false;
+		}
+		return new MoveCardAction(this, CardZone.Discard);
+	}
+
+	public void Upgrade()
+	{
+		if (!Config.IsUpgradable)
+		{
+			throw new InvalidOperationException(DebugName + " is not upgradable");
+		}
+		if (IsUpgraded)
+		{
+			throw new InvalidOperationException(DebugName + " already upgraded");
+		}
+		IsUpgraded = true;
+		Keyword keyword = Keywords & ~Config.Keywords;
+		Keywords = Config.UpgradedKeywords | keyword;
+		CostChangeInUpgrading();
+		NotifyChanged();
+	}
+
+	private void CostChangeInUpgrading()
+	{
+		if (IsXCost || !Config.UpgradedCost.HasValue || Config.UpgradedCost == Config.Cost)
+		{
+			return;
+		}
+		ManaGroup cost = Config.Cost;
+		ManaGroup value = Config.UpgradedCost.Value;
+		DecreaseBaseCost(cost - value);
+		if (BaseCost.Any > 0)
+		{
+			int num = 0;
+			foreach (ManaColor singleColor in ManaColors.SingleColors)
+			{
+				if (BaseCost.GetValue(singleColor) < 0)
+				{
+					num -= BaseCost.GetValue(singleColor);
+				}
+			}
+			if (num > 0)
+			{
+				DecreaseBaseCost(ManaGroup.Anys(num));
+			}
+		}
+		if (TurnCostDelta.Any <= 0)
+		{
+			return;
+		}
+		int num2 = 0;
+		foreach (ManaColor singleColor2 in ManaColors.SingleColors)
+		{
+			if (TurnCostDelta.GetValue(singleColor2) < 0)
+			{
+				Debug.Log(singleColor2);
+				num2 -= TurnCostDelta.GetValue(singleColor2);
+			}
+		}
+		if (num2 > 0)
+		{
+			DecreaseTurnCost(ManaGroup.Anys(num2));
+		}
+	}
+
+	public Card Clone()
+	{
+		Card card = TypeFactory<Card>.CreateInstance(GetType());
+		if (IsUpgraded)
+		{
+			card.Upgrade();
+		}
+		card.DeckCounter = DeckCounter;
+		return card;
+	}
+
+	public Card CloneBattleCard()
+	{
+		Card card = TypeFactory<Card>.CreateInstance(GetType());
+		if (IsUpgraded)
+		{
+			card.Upgrade();
+		}
+		card.DeckCounter = DeckCounter;
+		card.Keywords = Keywords;
+		card.DeltaDamage = DeltaDamage;
+		card.DeltaBlock = DeltaBlock;
+		card.DeltaShield = DeltaShield;
+		card.DeltaValue1 = DeltaValue1;
+		card.DeltaValue2 = DeltaValue2;
+		if (!IsXCost)
+		{
+			card.BaseCost = BaseCost;
+			card.TurnCostDelta = TurnCostDelta;
+		}
+		card.DebutCardPlayedOnce = DebutCardPlayedOnce;
+		card.PlayCount = PlayCount;
+		card.IsCopy = true;
+		return card;
+	}
+
+	internal void EnterBattle(BattleController battle)
+	{
+		if (Battle != null)
+		{
+			throw new InvalidOperationException("Cannot enter battle while already in battle");
+		}
+		Battle = battle;
+		PlayCount = 0;
+		OnEnterBattle(battle);
+	}
+
+	internal void LeaveBattle()
+	{
+		if (Battle == null)
+		{
+			throw new InvalidOperationException("Cannot leave battle while not in battle");
+		}
+		OnLeaveBattle();
+		_handlerHolder.ClearEventHandlers();
+		Battle = null;
+	}
+
+	protected virtual void OnEnterBattle(BattleController battle)
+	{
+	}
+
+	protected virtual void OnLeaveBattle()
+	{
+	}
+
+	protected void HandleBattleEvent<T>(GameEvent<T> @event, GameEventHandler<T> handler, GameEventPriority priority = (GameEventPriority)0) where T : GameEventArgs
+	{
+		_handlerHolder.HandleEvent(@event, handler, priority);
+	}
+
+	protected void ReactBattleEvent<TEventArgs>(GameEvent<TEventArgs> @event, EventSequencedReactor<TEventArgs> reactor, GameEventPriority priority = (GameEventPriority)0) where TEventArgs : GameEventArgs
+	{
+		HandleBattleEvent(@event, (TEventArgs args) =>
+		{
+			React(reactor(args));
+		}, priority);
+	}
+
+	protected override void React(Reactor reactor)
+	{
+		if (Battle == null)
+		{
+			Debug.LogError("[Card: " + DebugName + "] Cannot react outside battle");
+		}
+		else
+		{
+			Battle.React(reactor, this, ActionCause.Card);
+		}
+	}
+
+	public virtual Interaction Precondition()
+	{
+		return null;
+	}
+
+	internal IEnumerable<BattleAction> GetActions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition, IList<DamageAction> damageActions)
+	{
+		if (Config.AutoPerform)
+		{
+			for (int i = 0; i < Config.Perform.Length; i++)
+			{
+				yield return CardPerformAction(i, PerformTargetType.Player);
+			}
+		}
+		foreach (BattleAction item2 in Actions(selector, consumingMana, precondition))
+		{
+			if (item2 is DamageAction item)
+			{
+				damageActions.Add(item);
+			}
+			yield return item2;
+		}
+	}
+
+	protected virtual IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
+	{
+		switch (CardType)
+		{
+		case CardType.Attack:
+			SetGuns();
+			if (CardGuns == null)
+			{
+				yield return AttackAction(selector);
+				break;
+			}
+			foreach (GunPair gunPair in CardGuns.GunPairs)
+			{
+				yield return AttackAction(selector, gunPair);
+			}
+			break;
+		case CardType.Defense:
+			yield return DefenseAction();
+			break;
+		}
+	}
+
+	protected BattleAction AttackAction(Unit unit, string gunName, DamageInfo damage)
+	{
+		if (Battle.BattleShouldEnd)
+		{
+			return new EndShootAction(Battle.Player);
+		}
+		if (unit != null && unit.IsAlive)
+		{
+			return new DamageAction(Battle.Player, unit, damage, gunName);
+		}
+		return new EndShootAction(Battle.Player);
+	}
+
+	protected BattleAction AttackAction(Unit unit)
+	{
+		return AttackAction(unit, GunName, Damage);
+	}
+
+	protected BattleAction AttackAction(IEnumerable<Unit> units, string gunName, DamageInfo damage)
+	{
+		if (Battle.BattleShouldEnd)
+		{
+			return new EndShootAction(Battle.Player);
+		}
+		List<Unit> list = units.Where((Unit u) => u.IsAlive).ToList();
+		if (list.Count > 0)
+		{
+			return new DamageAction(Battle.Player, list, damage, gunName);
+		}
+		return new EndShootAction(Battle.Player);
+	}
+
+	protected BattleAction AttackAction(IEnumerable<Unit> units)
+	{
+		return AttackAction(units, GunName, Damage);
+	}
+
+	protected BattleAction AttackAction(UnitSelector selector, DamageInfo damage, GunPair gunPair = null)
+	{
+		if (Battle.BattleShouldEnd)
+		{
+			return new EndShootAction(Battle.Player);
+		}
+		string gunName;
+		GunType gunType;
+		if (gunPair != null)
+		{
+			gunName = gunPair.GunName;
+			gunType = gunPair.GunType;
+		}
+		else
+		{
+			gunName = GunName;
+			gunType = GunType.Single;
+		}
+		switch (Config.TargetType)
+		{
+		case TargetType.SingleEnemy:
+		{
+			EnemyUnit enemy2 = selector.GetEnemy(Battle);
+			if (enemy2 != null && enemy2.IsAlive)
+			{
+				return new DamageAction(Battle.Player, enemy2, damage, gunName, gunType);
+			}
+			return new EndShootAction(Battle.Player);
+		}
+		case TargetType.RandomEnemy:
+		{
+			EnemyUnit enemy = selector.GetEnemy(Battle);
+			if (enemy != null && enemy.IsAlive)
+			{
+				return new DamageAction(Battle.Player, enemy, damage, gunName, gunType);
+			}
+			return new EndShootAction(Battle.Player);
+		}
+		case TargetType.AllEnemies:
+		{
+			EnemyUnit[] enemies = selector.GetEnemies(Battle);
+			if (enemies.Length != 0)
+			{
+				return new DamageAction(Battle.Player, enemies, damage, gunName, gunType);
+			}
+			return new EndShootAction(Battle.Player);
+		}
+		default:
+			throw new ArgumentException($"Invalid TargetType for {DebugName}: {Config.TargetType}");
+		}
+	}
+
+	protected BattleAction AttackAction(UnitSelector selector, GunPair gunPair = null)
+	{
+		return AttackAction(selector, Damage, gunPair);
+	}
+
+	protected BattleAction AttackAction(UnitSelector selector, string gunName)
+	{
+		return AttackAction(selector, Damage, new GunPair(gunName, GunType.Single));
+	}
+
+	protected virtual void SetGuns()
+	{
+	}
+
+	protected BattleAction DefenseAction(bool cast = true)
+	{
+		return new CastBlockShieldAction(Battle.Player, HasBlock ? Block.Block : 0, HasShield ? Shield.Shield : 0, BlockShieldType.Normal, cast);
+	}
+
+	protected BattleAction DefenseAction(int block, int shield, bool cast = true)
+	{
+		return new CastBlockShieldAction(Battle.Player, block, shield, BlockShieldType.Normal, cast);
+	}
+
+	protected BattleAction BuffAction(Type type, int level = 0, int duration = 0, int limit = 0, int count = 0, float occupationTime = 0.4f)
+	{
+		return new ApplyStatusEffectAction(type, Battle.Player, level, duration, limit: limit, count: count, occupationTime: occupationTime)
+		{
+			Args = 
+			{
+				Effect = 
+				{
+					SourceCard = this
+				}
+			}
+		};
+	}
+
+	protected BattleAction BuffAction<TEffect>(int level = 0, int duration = 0, int limit = 0, int count = 0, float occupationTime = 0.4f)
+	{
+		return BuffAction(typeof(TEffect), level, duration, limit, count, occupationTime);
+	}
+
+	protected BattleAction DebuffAction(Type type, Unit target, int level = 0, int duration = 0, int limit = 0, int count = 0, bool startAutoDecreasing = true, float occupationTime = 0.4f)
+	{
+		int? level2 = level;
+		int? duration2 = duration;
+		int? limit2 = limit;
+		int? count2 = count;
+		bool startAutoDecreasing2 = startAutoDecreasing;
+		return new ApplyStatusEffectAction(type, target, level2, duration2, count2, limit2, occupationTime, startAutoDecreasing2)
+		{
+			Args = 
+			{
+				Effect = 
+				{
+					SourceCard = this
+				}
+			}
+		};
+	}
+
+	protected BattleAction DebuffAction<TEffect>(Unit target, int level = 0, int duration = 0, int limit = 0, int count = 0, bool startAutoDecreasing = true, float occupationTime = 0.4f)
+	{
+		return DebuffAction(typeof(TEffect), target, level, duration, limit, count, startAutoDecreasing, occupationTime);
+	}
+
+	protected IEnumerable<BattleAction> DebuffAction(Type type, IEnumerable<Unit> targets, int level = 0, int duration = 0, int limit = 0, int count = 0, bool startAutoDecreasing = true, float occupationTime = 0.4f)
+	{
+		List<Unit> list = targets.ToList();
+		foreach (Unit item in list)
+		{
+			int? level2 = level;
+			int? duration2 = duration;
+			int? num = limit;
+			ApplyStatusEffectAction applyStatusEffectAction = new ApplyStatusEffectAction(count: count, limit: num, startAutoDecreasing: startAutoDecreasing, type: type, target: item, level: level2, duration: duration2, occupationTime: (item == list.LastOrDefault()) ? occupationTime : 0f);
+			applyStatusEffectAction.Args.Effect.SourceCard = this;
+			yield return applyStatusEffectAction;
+		}
+	}
+
+	protected IEnumerable<BattleAction> DebuffAction<TEffect>(IEnumerable<Unit> targets, int level = 0, int duration = 0, int limit = 0, int count = 0, bool startAutoDecreasing = true, float occupationTime = 0.4f)
+	{
+		return DebuffAction(typeof(TEffect), targets, level, duration, limit, count, startAutoDecreasing, occupationTime);
+	}
+
+	protected BattleAction SacrificeAction(int life)
+	{
+		return new DamageAction(Battle.Player, Battle.Player, DamageInfo.HpLose(life), "Sacrifice");
+	}
+
+	protected BattleAction LoseLifeAction(int life)
+	{
+		return new DamageAction(Battle.Player, Battle.Player, DamageInfo.HpLose(life));
+	}
+
+	protected BattleAction DamageSelfAction(int damage)
+	{
+		return new DamageAction(Battle.Player, Battle.Player, DamageInfo.Reaction(damage));
+	}
+
+	protected BattleAction HealAction(int heal)
+	{
+		return new HealAction(Battle.Player, Battle.Player, heal);
+	}
+
+	protected BattleAction UpgradeAllHandsAction()
+	{
+		List<Card> list = Battle.HandZone.Where((Card card) => card.CanUpgradeAndPositive).ToList();
+		if (list.Count <= 0)
+		{
+			return null;
+		}
+		return new UpgradeCardsAction(list);
+	}
+
+	protected BattleAction UpgradeRandomHandAction(int amount = 1, CardType firstType = CardType.Unknown)
+	{
+		if (amount < 1)
+		{
+			return null;
+		}
+		List<Card> list = Battle.HandZone.Where((Card card) => card.CanUpgradeAndPositive).ToList();
+		if (firstType == CardType.Unknown)
+		{
+			if (list.Count != 0)
+			{
+				return new UpgradeCardsAction(list.SampleManyOrAll(amount, GameRun.BattleRng));
+			}
+			return null;
+		}
+		IEnumerable<Card> source = list.Where((Card card) => card.CardType == firstType);
+		IEnumerable<Card> source2 = list.Where((Card card) => card.CardType != firstType);
+		List<Card> list2 = source.SampleManyOrAll(amount, GameRun.BattleRng).ToList();
+		if (list2.Count < amount)
+		{
+			list2.AddRange(source2.SampleManyOrAll(amount - list2.Count, GameRun.BattleRng));
+		}
+		return new UpgradeCardsAction(list2);
+	}
+
+	protected BattleAction DiscardRandomHandAction(int amount = 1)
+	{
+		if (amount <= 0)
+		{
+			return null;
+		}
+		return new DiscardManyAction(Battle.HandZone.ToList().SampleManyOrAll(amount, GameRun.BattleRng));
+	}
+
+	protected bool Overdrive(int consume = 1)
+	{
+		if (consume <= 0)
+		{
+			throw new InvalidOperationException("Card: " + Name + " is trying to overdrive with consume blow zero.");
+		}
+		if (Battle.Player.GetStatusEffect<Concentration>() != null)
+		{
+			return true;
+		}
+		Charging statusEffect = Battle.Player.GetStatusEffect<Charging>();
+		if (statusEffect == null)
+		{
+			return false;
+		}
+		if (statusEffect.Level < consume)
+		{
+			return false;
+		}
+		return true;
+	}
+
+	protected BattleAction OverdriveAction(int consume = 1)
+	{
+		if (consume <= 0)
+		{
+			throw new InvalidOperationException("Card: " + Name + " is trying to overdrive action with consume blow zero.");
+		}
+		Concentration statusEffect = Battle.Player.GetStatusEffect<Concentration>();
+		if (statusEffect != null)
+		{
+			if (statusEffect.Level == 1)
+			{
+				return new RemoveStatusEffectAction(statusEffect);
+			}
+			int level = statusEffect.Level - 1;
+			statusEffect.Level = level;
+			return null;
+		}
+		Charging statusEffect2 = Battle.Player.GetStatusEffect<Charging>();
+		if (statusEffect2 == null)
+		{
+			throw new InvalidOperationException("Card: " + Name + " is trying overdrive action but there is no charging se.");
+		}
+		if (statusEffect2.Level < consume)
+		{
+			throw new InvalidOperationException("Card: " + Name + " is trying overdrive action but charging se level can't afford.");
+		}
+		if (statusEffect2.Level == consume)
+		{
+			return new RemoveStatusEffectAction(statusEffect2);
+		}
+		statusEffect2.Level -= consume;
+		return null;
+	}
+
+	private static int CompareCost(ManaGroup a, ManaGroup b)
+	{
+		int num = a.Amount.CompareTo(b.Amount);
+		if (num == 0)
+		{
+			return b.Any.CompareTo(a.Any);
+		}
+		return num;
+	}
+
+	protected PerformAction CardPerformAction(int id, PerformTargetType? performType = PerformTargetType.Player, [CanBeNull] Unit target = null)
+	{
+		string[][] perform = Config.Perform;
+		if (id > perform.Length || id < 0)
+		{
+			Debug.Log(this?.ToString() + "的CardPerformAction不存在第" + id + "项");
+			return null;
+		}
+		string[] array = perform[id];
+		float num = 0f;
+		if (array.Length > 2)
+		{
+			num = float.Parse(array[2]);
+		}
+		Unit unit = Battle.Player;
+		switch (performType)
+		{
+		case PerformTargetType.Player:
+			if (target == null)
+			{
+				target = Battle.Player;
+			}
+			break;
+		case PerformTargetType.TargetSelf:
+			unit = target;
+			break;
+		}
+		bool flag;
+		switch (int.Parse(array[0]))
+		{
+		case 1:
+			if (performType.HasValue)
+			{
+				PerformTargetType valueOrDefault = performType.GetValueOrDefault();
+				if ((uint)(valueOrDefault - 3) <= 1u)
+				{
+					flag = true;
+					goto IL_00f5;
+				}
+			}
+			flag = false;
+			goto IL_00f5;
+		case 2:
+			if (performType.HasValue)
+			{
+				PerformTargetType valueOrDefault = performType.GetValueOrDefault();
+				if ((uint)(valueOrDefault - 3) <= 1u)
+				{
+					flag = true;
+					goto IL_0191;
+				}
+			}
+			flag = false;
+			goto IL_0191;
+		case 3:
+			return PerformAction.Animation(Battle.Player, array[1], (array.Length > 2) ? num : 0.3f);
+		case 4:
+			return PerformAction.Sfx(array[1]);
+		default:
+			{
+				Debug.Log(this?.ToString() + "的CardPerformAction的类型不符合预期");
+				return null;
+			}
+			IL_00f5:
+			if (flag)
+			{
+				using IEnumerator<EnemyUnit> enumerator = Battle.EnemyGroup.Alives.GetEnumerator();
+				if (enumerator.MoveNext())
+				{
+					EnemyUnit current = enumerator.Current;
+					return PerformAction.Gun((performType == PerformTargetType.EachEnemySelf) ? current : unit, current, array[1], num);
+				}
+			}
+			return PerformAction.Gun(unit, target, array[1], num);
+			IL_0191:
+			if (flag)
+			{
+				string text = "All enemy names: ";
+				using IEnumerator<(int, EnemyUnit)> enumerator2 = Battle.EnemyGroup.Alives.WithIndices().GetEnumerator();
+				if (enumerator2.MoveNext())
+				{
+					var (num2, enemyUnit) = enumerator2.Current;
+					if (num2 == Battle.EnemyGroup.Alives.Count() - 1)
+					{
+						text += enemyUnit.Name;
+					}
+					else
+					{
+						text = text + enemyUnit.Name + ", ";
+					}
+					return PerformAction.Effect(enemyUnit, array[1]);
+				}
+			}
+			return PerformAction.Effect(target, array[1]);
+		}
+	}
+
+	protected override string GetBaseDescription()
+	{
+		if (Config.EmptyDescription)
+		{
+			return string.Empty;
+		}
+		if (Battle != null)
+		{
+			if (!IsUpgraded)
+			{
+				return BaseDescription;
+			}
+			return UpgradedBaseDescription ?? BaseDescription;
+		}
+		string text;
+		if (!IsUpgraded)
+		{
+			text = NonbattleDescription;
+			if (text == null)
+			{
+				return BaseDescription;
+			}
+		}
+		else
+		{
+			text = UpgradedNonbattleDescription ?? UpgradedBaseDescription;
+			if (text == null)
+			{
+				text = NonbattleDescription ?? BaseDescription;
+			}
+		}
+		return text;
+	}
+
+	public virtual ManaGroup GetXCostFromPooled(ManaGroup pooledMana)
+	{
+		if (!IsXCost)
+		{
+			throw new InvalidOperationException("Cannot get X cost from non-x-cost card");
+		}
+		return pooledMana;
+	}
+
+	public void SetTurnCost(ManaGroup cost)
+	{
+		if (IsXCost)
+		{
+			Debug.LogError("Cannot set turn cost of " + DebugName + " because it is X-cost card");
+		}
+		else
+		{
+			TurnCostDelta = cost - BaseCost;
+		}
+	}
+
+	public void IncreaseTurnCost(ManaGroup cost)
+	{
+		if (IsXCost)
+		{
+			Debug.LogError("Cannot set turn cost of " + DebugName + " because it is X-cost card");
+		}
+		else
+		{
+			TurnCostDelta += cost;
+		}
+	}
+
+	public void DecreaseTurnCost(ManaGroup cost)
+	{
+		if (IsXCost)
+		{
+			Debug.LogError("Cannot set turn cost of " + DebugName + " because it is X-cost card");
+		}
+		else
+		{
+			TurnCostDelta -= cost;
+		}
+	}
+
+	public void SetBaseCost(ManaGroup cost)
+	{
+		if (IsXCost)
+		{
+			Debug.LogError("Cannot set base cost of " + DebugName + " because it is X-cost card");
+		}
+		else
+		{
+			BaseCost = cost;
+		}
+	}
+
+	public void IncreaseBaseCost(ManaGroup cost)
+	{
+		if (IsXCost)
+		{
+			Debug.LogError("Cannot set base cost of " + DebugName + " because it is X-cost card");
+		}
+		else
+		{
+			BaseCost += cost;
+		}
+	}
+
+	public void DecreaseBaseCost(ManaGroup cost)
+	{
+		if (IsXCost)
+		{
+			Debug.LogError("Cannot set base cost of " + DebugName + " because it is X-cost card");
+		}
+		else
+		{
+			BaseCost -= cost;
+		}
+	}
+
+	public bool HasKeyword(Keyword keyword)
+	{
+		return Keywords.HasFlag(keyword);
+	}
+
+	public void SetKeyword(Keyword keyword, bool value)
+	{
+		if (value != HasKeyword(keyword))
+		{
+			Keywords ^= keyword;
+			NotifyChanged();
+		}
+	}
+
+	public IEnumerable<Keyword> EnumerateCardKeywords()
+	{
+		return LBoL.Core.Keywords.EnumerateComponents(Keywords);
+	}
+
+	public IEnumerable<IDisplayWord> EnumerateDisplayWords(bool verbose)
+	{
+		CardConfig config = Config;
+		IReadOnlyList<string> initEffects = (IsUpgraded ? config.UpgradedRelativeEffects : config.RelativeEffects);
+		Keyword keyword = (IsUpgraded ? config.UpgradedRelativeKeyword : config.RelativeKeyword);
+		switch (CardType)
+		{
+		case CardType.Ability:
+			keyword |= Keyword.Ability;
+			break;
+		case CardType.Tool:
+			keyword |= Keyword.Tool;
+			break;
+		}
+		if (IsXCost)
+		{
+			keyword |= Keyword.XCost;
+		}
+		foreach (IDisplayWord item in Library.InternalEnumerateDisplayWords(GameRun, keyword, initEffects, verbose, Keywords))
+		{
+			yield return item;
+		}
+	}
+
+	public IEnumerable<Card> EnumerateRelativeCards()
+	{
+		CardConfig config = Config;
+		IReadOnlyList<string> readOnlyList = (IsUpgraded ? config.UpgradedRelativeCards : (config.RelativeCards ?? Array.Empty<string>()));
+		foreach (string item in readOnlyList)
+		{
+			Card card;
+			if (item.Last() == '+')
+			{
+				int length = item.Length - 1 - 0;
+				card = Library.CreateCard(item.Substring(0, length));
+				card.Upgrade();
+			}
+			else
+			{
+				card = Library.CreateCard(item);
+			}
+			card.GameRun = GameRun;
+			yield return card;
+		}
+	}
+
+	private IEnumerable<string> EnumerateAutoAppendKeywordNames()
+	{
+		foreach (Keyword item in LBoL.Core.Keywords.EnumerateComponents(Keywords))
+		{
+			KeywordDisplayWord displayWord = LBoL.Core.Keywords.GetDisplayWord(item);
+			if (displayWord != null)
+			{
+				if (displayWord.IsAutoAppend)
+				{
+					yield return displayWord.Name;
+				}
+			}
+			else
+			{
+				Debug.LogWarning($"Cannot find display-word for {item}, maybe not localized");
+				yield return "&lt;" + item.ToString() + "&gt;";
+			}
+		}
+	}
+
+	public override void Initialize()
+	{
+		base.Initialize();
+		Config = CardConfig.FromId(Id);
+		if (Config == null)
+		{
+			throw new InvalidDataException("Cannot find card config for <" + Id + ">");
+		}
+		Keywords = Config.Keywords;
+		if (!Config.IsXCost)
+		{
+			BaseCost = ConfigCost;
+			TurnCostDelta = ManaGroup.Empty;
+		}
+		if (CardType == CardType.Tool)
+		{
+			DeckCounter = ToolPlayableTimes;
+		}
+	}
+
+	internal override GameEntityDescriptionWrapper CreateDescriptionWrapper()
+	{
+		return new CardDescriptionWrapper(this);
+	}
+
+	protected void HandleBattleCardsChangedEvents(GameEventHandler<GameEventArgs> handler, bool hand = false, bool draw = false, bool discard = false, bool exile = false)
+	{
+		HandleBattleEvent(Battle.CardExiled, handler);
+		HandleBattleEvent(Battle.CardRemoved, handler);
+		HandleBattleEvent(Battle.CardMoved, handler);
+		HandleBattleEvent(Battle.CardMovedToDrawZone, handler);
+		if (hand)
+		{
+			HandleBattleEvent(Battle.CardsAddedToHand, handler);
+		}
+		if (draw)
+		{
+			HandleBattleEvent(Battle.CardsAddedToDrawZone, handler);
+		}
+		if (discard)
+		{
+			HandleBattleEvent(Battle.CardsAddedToDiscard, handler);
+		}
+		if (hand)
+		{
+			HandleBattleEvent(Battle.CardUsed, handler);
+		}
+		if (hand & draw)
+		{
+			HandleBattleEvent(Battle.CardDrawn, handler);
+		}
+		if (hand & draw & discard)
+		{
+			HandleBattleEvent(Battle.CardDiscarded, handler);
+		}
+		if (draw & discard)
+		{
+			HandleBattleEvent(Battle.Reshuffled, handler);
+		}
+	}
+
+	public static int CompareCard(Card a, Card b)
+	{
+		int num = a.Config.Order.CompareTo(b.Config.Order);
+		if (num != 0)
+		{
+			return num;
+		}
+		return string.Compare(a.Id, b.Id, StringComparison.Ordinal);
+	}
+
+	public static int CompareMuseumCardColors(IReadOnlyList<ManaColor> colorsA, IReadOnlyList<ManaColor> colorsB)
+	{
+		int count = colorsA.Count;
+		int count2 = colorsB.Count;
+		if (count == 0 && count2 != 0)
+		{
+			return 1;
+		}
+		if (count2 == 0 && count != 0)
+		{
+			return -1;
+		}
+		if (count == 0 && count2 == 0)
+		{
+			return 0;
+		}
+		int num = count - count2;
+		if (num <= 0)
+		{
+			if (num < 0)
+			{
+				return -1;
+			}
+			for (int i = 0; i < count; i++)
+			{
+				int num2 = colorsA[i].CompareTo(colorsB[i]);
+				if (num2 != 0)
+				{
+					return num2;
+				}
+			}
+			return 0;
+		}
+		return 1;
+	}
+
+	protected int SynergyAmount(ManaGroup cost, ManaColor synergyColor, int synergyColorAmount = 1)
+	{
+		if (synergyColorAmount < 1)
+		{
+			throw new InvalidOperationException("can not get synergy with mana amount blew zero.");
+		}
+		int num = 0;
+		return synergyColor switch
+		{
+			ManaColor.Philosophy => cost.Philosophy, 
+			ManaColor.Any => cost.Amount, 
+			_ => cost.Philosophy + cost.GetValue(synergyColor), 
+		} / synergyColorAmount + GameRun.SynergyAdditionalCount;
+	}
+
+	public void Verify()
+	{
+		if (CardType == CardType.Defense && !HasBlock && !HasShield)
+		{
+			Debug.LogError("<" + Id + "> must set block or shield in config");
+		}
+		if (CardType != CardType.Attack && IsAccuracy)
+		{
+			Debug.LogError("<" + Id + "> should not be accuracy when it is not an attack card.");
+		}
+		if (!Config.UpgradedCost.HasValue)
+		{
+			return;
+		}
+		ManaGroup cost = Config.Cost;
+		ManaGroup value = Config.UpgradedCost.Value;
+		if (cost.Amount < value.Amount)
+		{
+			throw new InvalidOperationException(Name + "的升级费用不合法，Amount提高了");
+		}
+		foreach (ManaColor item in ManaColors.WUBRGC)
+		{
+			if (cost.GetValue(item) < value.GetValue(item))
+			{
+				throw new InvalidOperationException(Name + "的升级费用不合法，有额外的单色产生");
+			}
+		}
+	}
+
+	public void NotifyActivating()
+	{
+		Activating?.Invoke();
+	}
+
+	public virtual bool ShouldPreventOtherCardUsage(Card card)
+	{
+		return false;
+	}
+
+	public (Card card, Card upgradedCard) GetDetailInfoCard()
+	{
+		Card card = Library.CreateCard(Id);
+		card.GameRun = GameRun;
+		if (card.CanUpgrade)
+		{
+			Card card2 = Library.CreateCard(Id, upgraded: true);
+			card2.GameRun = GameRun;
+			return (card: card, upgradedCard: card2);
+		}
+		return (card: card, upgradedCard: null);
+	}
+}

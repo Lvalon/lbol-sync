@@ -1,0 +1,83 @@
+using DG.Tweening;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace LBoL.Presentation.Effect;
+
+public class ExileCoverEffect : MonoBehaviour
+{
+	public Image cover;
+
+	public Image edge;
+
+	public ParticleSystem flare;
+
+	public ParticleSystem particles;
+
+	public float growthTime = 0.5f;
+
+	public float fadeTime = 0.5f;
+
+	public float coverOffset = 1.01f;
+
+	public float xRatio;
+
+	public float yRatio;
+
+	public Ease growthEase;
+
+	public Ease fadeEase;
+
+	private Vector2 coverOriginRect;
+
+	private Vector2 edgeOriginRect;
+
+	private static readonly int DissolveProgress = Shader.PropertyToID("_DissolveProgress");
+
+	private static readonly int Alpha = Shader.PropertyToID("_Alpha");
+
+	public GameObject CardWidget { get; set; }
+
+	public GameObject HandCard { get; set; }
+
+	private void Awake()
+	{
+		coverOriginRect = cover.rectTransform.sizeDelta;
+		edgeOriginRect = edge.rectTransform.sizeDelta;
+	}
+
+	public void Exile()
+	{
+		CardWidget.SetActive(value: true);
+		cover.rectTransform.sizeDelta = coverOriginRect;
+		edge.rectTransform.sizeDelta = edgeOriginRect;
+		cover.material.SetFloat(DissolveProgress, 1f);
+		edge.color = new Color(1f, 1f, 1f, 0f);
+		cover.material.SetFloat(Alpha, 1f);
+		DOTween.Sequence("Exile").Append(DOTween.To(ExileGrowth, 0f, 1f, growthTime).SetEase(growthEase)).AppendCallback(() =>
+		{
+			CardWidget.SetActive(value: false);
+			flare.Play();
+			particles.Play();
+		})
+			.Append(DOTween.To(ExileFade, 0f, 1f, fadeTime).SetEase(fadeEase))
+			.OnComplete(() =>
+			{
+				Object.Destroy(HandCard, 2f);
+			})
+			.SetUpdate(isIndependentUpdate: true)
+			.SetAutoKill(autoKillOnCompletion: true);
+	}
+
+	private void ExileGrowth(float t)
+	{
+		cover.material.SetFloat(DissolveProgress, 1f - t);
+		edge.color = new Color(1f, 1f, 1f, t);
+	}
+
+	private void ExileFade(float t)
+	{
+		cover.rectTransform.sizeDelta = Vector2.Lerp(coverOriginRect, new Vector2(coverOriginRect.x * xRatio, coverOriginRect.y * yRatio), t * coverOffset);
+		edge.rectTransform.sizeDelta = Vector2.Lerp(edgeOriginRect, new Vector2(edgeOriginRect.x * xRatio, edgeOriginRect.y * yRatio), t);
+	}
+}

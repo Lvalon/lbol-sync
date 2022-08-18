@@ -1,0 +1,93 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+
+namespace LBoL.ConfigData;
+
+public sealed class GunConfig
+{
+	private static GunConfig[] _data = Array.Empty<GunConfig>();
+
+	private static Dictionary<string, GunConfig> _NameTable = _data.ToDictionary((GunConfig elem) => elem.Name);
+
+	public int Id { get; private set; }
+
+	public string Name { get; private set; }
+
+	public string Spell { get; private set; }
+
+	public string Sequence { get; private set; }
+
+	public string Animation { get; private set; }
+
+	public float? ForceHitTime { get; private set; }
+
+	public bool ForceHitAnimation { get; private set; }
+
+	public float? ForceShootEnd { get; private set; }
+
+	public string Shooter { get; private set; }
+
+	public float ShakePower { get; private set; }
+
+	private GunConfig(int Id, string Name, string Spell, string Sequence, string Animation, float? ForceHitTime, bool ForceHitAnimation, float? ForceShootEnd, string Shooter, float ShakePower)
+	{
+		this.Id = Id;
+		this.Name = Name;
+		this.Spell = Spell;
+		this.Sequence = Sequence;
+		this.Animation = Animation;
+		this.ForceHitTime = ForceHitTime;
+		this.ForceHitAnimation = ForceHitAnimation;
+		this.ForceShootEnd = ForceShootEnd;
+		this.Shooter = Shooter;
+		this.ShakePower = ShakePower;
+	}
+
+	public static GunConfig FromName(string Name)
+	{
+		ConfigDataManager.Initialize();
+		GunConfig value;
+		return (!_NameTable.TryGetValue(Name, out value)) ? null : value;
+	}
+
+	public override string ToString()
+	{
+		return "{GunConfig Id=" + ConfigDataManager.System_Int32.ToString(Id) + ", Name=" + ConfigDataManager.System_String.ToString(Name) + ", Spell=" + ConfigDataManager.System_String.ToString(Spell) + ", Sequence=" + ConfigDataManager.System_String.ToString(Sequence) + ", Animation=" + ConfigDataManager.System_String.ToString(Animation) + ", ForceHitTime=" + ((!ForceHitTime.HasValue) ? "null" : ConfigDataManager.System_Single.ToString(ForceHitTime.Value)) + ", ForceHitAnimation=" + ConfigDataManager.System_Boolean.ToString(ForceHitAnimation) + ", ForceShootEnd=" + ((!ForceShootEnd.HasValue) ? "null" : ConfigDataManager.System_Single.ToString(ForceShootEnd.Value)) + ", Shooter=" + ConfigDataManager.System_String.ToString(Shooter) + ", ShakePower=" + ConfigDataManager.System_Single.ToString(ShakePower) + "}";
+	}
+
+	private static void Load(byte[] bytes)
+	{
+		using BinaryReader binaryReader = new BinaryReader(new MemoryStream(bytes));
+		GunConfig[] array = new GunConfig[binaryReader.ReadInt32()];
+		for (int i = 0; i < array.Length; i++)
+		{
+			array[i] = new GunConfig(ConfigDataManager.System_Int32.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), (!binaryReader.ReadBoolean()) ? ((float?)null) : new float?(ConfigDataManager.System_Single.ReadFrom(binaryReader)), ConfigDataManager.System_Boolean.ReadFrom(binaryReader), (!binaryReader.ReadBoolean()) ? ((float?)null) : new float?(ConfigDataManager.System_Single.ReadFrom(binaryReader)), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_Single.ReadFrom(binaryReader));
+		}
+		_data = array;
+		_NameTable = _data.ToDictionary((GunConfig elem) => elem.Name);
+	}
+
+	internal static void Reload()
+	{
+		TextAsset textAsset = Resources.Load<TextAsset>("ConfigData/GunConfig");
+		if (textAsset != null)
+		{
+			try
+			{
+				Load(textAsset.bytes);
+			}
+			catch (Exception ex)
+			{
+				Debug.LogError($"Failed to load GunConfig data: {ex.Message}, try reimport config data");
+			}
+			Resources.UnloadAsset(textAsset);
+		}
+		else
+		{
+			Debug.LogError("Cannot load config data of 'GunConfig', please reimport config data");
+		}
+	}
+}

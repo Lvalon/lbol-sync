@@ -1,0 +1,9 @@
+namespace LBoL.Core.Battle.BattleActions;
+
+public class InstantWinAction : SimpleAction
+{
+	protected override void ResolvePhase()
+	{
+		Battle.InstantWin();
+	}
+}

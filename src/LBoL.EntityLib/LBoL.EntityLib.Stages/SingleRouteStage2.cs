@@ -1,0 +1,28 @@
+using JetBrains.Annotations;
+using LBoL.Base;
+using LBoL.Core;
+using LBoL.Core.Randoms;
+using LBoL.Core.Stations;
+
+namespace LBoL.EntityLib.Stages;
+
+[UsedImplicitly]
+public sealed class SingleRouteStage2 : Stage
+{
+	public SingleRouteStage2()
+	{
+		Level = 2;
+		EnemyPoolAct1 = new UniqueRandomPool<string>(fallback: true) { "11" };
+		EnemyPoolAct2 = new UniqueRandomPool<string>(fallback: true) { "14" };
+		EnemyPoolAct3 = new UniqueRandomPool<string>(fallback: true) { "17" };
+		EliteEnemyPool = new UniqueRandomPool<string>(fallback: true) { "Aya" };
+		BossPool = new RepeatableRandomPool<string> { "Yuyuko" };
+	}
+
+	public override GameMap CreateMapAndBoss()
+	{
+		RandomGen rng = new RandomGen(MapSeed);
+		Boss = Library.GetEnemyGroupEntry(BossPool.SampleOrDefault(rng));
+		return GameMap.CreateSingleRoute(Boss.Id, StationType.Enemy, StationType.Boss);
+	}
+}

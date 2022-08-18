@@ -1,0 +1,650 @@
+using System;
+using System.Collections.Generic;
+using DG.Tweening;
+using LBoL.Base;
+using LBoL.Base.Extensions;
+using LBoL.Core;
+using LBoL.Core.Cards;
+using LBoL.Core.SaveData;
+using LBoL.Presentation.UI.Panels;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace LBoL.Presentation.UI.Widgets;
+
+public class CardWidget : MonoBehaviour
+{
+	public enum EdgeStatus
+	{
+		None,
+		Afford,
+		Triggered,
+		Using,
+		Activating
+	}
+
+	private static Dictionary<(ManaColor, Rarity), Texture2D> _bgTextureTable;
+
+	private static Dictionary<Rarity, Texture2D> _rainbowBgTextureTable;
+
+	private static Dictionary<Rarity, Texture2D> _toolBgTextureTable;
+
+	private static Dictionary<Rarity, Texture2D> _misfortuneBgTextureTable;
+
+	private static Dictionary<string, Sprite> _ownerSpriteTable;
+
+	private static Dictionary<CardType, Sprite> _typeSpriteTable;
+
+	private bool _initialized;
+
+	private Card _card;
+
+	private GameObject _cardActive;
+
+	private bool _changed;
+
+	private string _rawPath;
+
+	private readonly Color _upgradeNameColor = new Color32(95, byte.MaxValue, 153, byte.MaxValue);
+
+	private bool _dontShowMana;
+
+	private bool _showManaHand;
+
+	private GameObject _edgeAfford;
+
+	private GameObject _edgeTriggered;
+
+	private GameObject _edgeUsing;
+
+	private GameObject _edgeEndNotify;
+
+	private GameObject _edgeActivatingOnce;
+
+	private GameObject _edgeActivatingLoop;
+
+	private static readonly TooltipPosition[] DefaultTooltipPositions = new TooltipPosition[5]
+	{
+		new TooltipPosition(TooltipDirection.Right, TooltipAlignment.Max),
+		new TooltipPosition(TooltipDirection.Left, TooltipAlignment.Max),
+		new TooltipPosition(TooltipDirection.Top, TooltipAlignment.Center),
+		new TooltipPosition(TooltipDirection.Bottom, TooltipAlignment.Center),
+		new TooltipPosition(TooltipDirection.Left, TooltipAlignment.Min)
+	};
+
+	[SerializeField]
+	[Header("组件引用")]
+	private TextMeshProUGUI nameText;
+
+	[SerializeField]
+	private TextMeshProUGUI typeText;
+
+	[SerializeField]
+	private TextMeshProUGUI descriptionText;
+
+	[SerializeField]
+	private CostWidget costWidget;
+
+	[SerializeField]
+	private RectTransform costRegularRect;
+
+	[SerializeField]
+	private RectTransform costHandRect;
+
+	[SerializeField]
+	private RawImage cardImage;
+
+	[SerializeField]
+	private RawImage cardMainBg;
+
+	[SerializeField]
+	private RawImage cardSubBg;
+
+	[SerializeField]
+	private Image cardTypeIcon;
+
+	[SerializeField]
+	private Image cardOwnerIcon;
+
+	[SerializeField]
+	private Transform effectBack;
+
+	[SerializeField]
+	private Transform effectFront;
+
+	[SerializeField]
+	private Image cardBack;
+
+	public RectTransform rectTransform;
+
+	public CanvasGroup canvasGroup;
+
+	[Header("SubInfos")]
+	public TextMeshProUGUI cardIdText;
+
+	[SerializeField]
+	private TextMeshProUGUI otherInfo;
+
+	[SerializeField]
+	private TextMeshProUGUI unfinished;
+
+	[SerializeField]
+	private TextMeshProUGUI illustrator;
+
+	[SerializeField]
+	[Header("资源引用")]
+	private GameObject edgeAfford;
+
+	[SerializeField]
+	private GameObject edgeTriggered;
+
+	[SerializeField]
+	private GameObject edgeUsing;
+
+	[SerializeField]
+	private GameObject edgeEndNotify;
+
+	[SerializeField]
+	private GameObject edgeActivating;
+
+	[SerializeField]
+	private Texture defaultCardImage;
+
+	public bool IsReveal { get; set; } = true;
+
+	public Card Card
+	{
+		get
+		{
+			return _card;
+		}
+		set
+		{
+			Initialize();
+			if (_card != null)
+			{
+				RemoveHandlers(_card);
+			}
+			_card = value;
+			if (value != null)
+			{
+				value.PropertyChanged += OnPropertyChanged;
+				Texture texture = ResourcesHelper.TryGetCardImage(value.Id);
+				if ((object)texture != null)
+				{
+					cardImage.texture = texture;
+				}
+				else
+				{
+					cardImage.texture = defaultCardImage;
+				}
+				if (!_card.Config.Illustrator.IsNullOrEmpty())
+				{
+					illustrator.text = _card.Config.Illustrator;
+				}
+				else
+				{
+					illustrator.text = "";
+				}
+				cardIdText.text = _card.GetType().Name;
+				cardIdText.gameObject.SetActive(GameMaster.ShowCardId);
+				otherInfo.text = null;
+				if (!_card.Config.Remake)
+				{
+					otherInfo.text += "Old";
+				}
+				if (_card.Config.IsDebug)
+				{
+					otherInfo.text += "Debug";
+				}
+				otherInfo.gameObject.SetActive(_card.Config.IsDebug || !_card.Config.Remake);
+				unfinished.gameObject.SetActive(_card.Config.Unfinished);
+				illustrator.gameObject.SetActive(GameMaster.ShowIllustrator);
+				_dontShowMana = _card.IsForbidden;
+				costWidget.gameObject.SetActive(!_dontShowMana);
+				SetBgTexture(value);
+				Sprite ownerSprite = GetOwnerSprite(value);
+				cardOwnerIcon.sprite = ownerSprite;
+				cardOwnerIcon.gameObject.SetActive(ownerSprite != null);
+				Sprite typeSprite = GetTypeSprite(value);
+				cardTypeIcon.sprite = typeSprite;
+				cardTypeIcon.gameObject.SetActive(typeSprite != null);
+				_changed = true;
+				AddHandlers(value);
+			}
+		}
+	}
+
+	public bool ShowManaHand
+	{
+		get
+		{
+			return _showManaHand;
+		}
+		set
+		{
+			if (_showManaHand != value)
+			{
+				_showManaHand = value;
+				RectTransform rectTransform = costWidget.rectTransform;
+				RectTransform rectTransform2 = (_showManaHand ? costHandRect : costRegularRect);
+				rectTransform.SetParent(rectTransform2);
+				rectTransform.anchoredPosition = Vector2.zero;
+				rectTransform.sizeDelta = rectTransform2.sizeDelta;
+			}
+		}
+	}
+
+	public EdgeStatus Edge { get; set; }
+
+	public TooltipPosition[] TooltipPositions { get; set; } = DefaultTooltipPositions;
+
+	private int TooltipId { get; set; }
+
+	public bool TooltipEnabled { get; set; } = true;
+
+	public unsafe static void LoadSprites()
+	{
+		byte* ptr = stackalloc byte[12];
+		*(int*)ptr = 0;
+		*(int*)(ptr + sizeof(Rarity)) = 1;
+		*(int*)(ptr + (nint)2 * (nint)sizeof(Rarity)) = 2;
+		Span<Rarity> span = new Span<Rarity>(ptr, 3);
+		byte* ptr2 = stackalloc byte[24];
+		*(int*)ptr2 = 0;
+		*(int*)(ptr2 + sizeof(ManaColor)) = 1;
+		*(int*)(ptr2 + (nint)2 * (nint)sizeof(ManaColor)) = 2;
+		*(int*)(ptr2 + (nint)3 * (nint)sizeof(ManaColor)) = 3;
+		*(int*)(ptr2 + (nint)4 * (nint)sizeof(ManaColor)) = 4;
+		*(int*)(ptr2 + (nint)5 * (nint)sizeof(ManaColor)) = 5;
+		Span<ManaColor> span2 = new Span<ManaColor>(ptr2, 6);
+		_bgTextureTable = new Dictionary<(ManaColor, Rarity), Texture2D>();
+		_rainbowBgTextureTable = new Dictionary<Rarity, Texture2D>();
+		_toolBgTextureTable = new Dictionary<Rarity, Texture2D>();
+		_misfortuneBgTextureTable = new Dictionary<Rarity, Texture2D>();
+		_ownerSpriteTable = new Dictionary<string, Sprite>();
+		_typeSpriteTable = new Dictionary<CardType, Sprite>();
+		Span<Rarity> span3 = span;
+		for (int i = 0; i < span3.Length; i++)
+		{
+			Rarity rarity = span3[i];
+			Span<ManaColor> span4 = span2;
+			for (int j = 0; j < span4.Length; j++)
+			{
+				ManaColor item = span4[j];
+				string text = "Sprite/Card/Bg/" + rarity.ToString() + item;
+				Texture2D texture2D = Resources.Load<Texture2D>(text);
+				if ((bool)texture2D)
+				{
+					_bgTextureTable.Add((item, rarity), texture2D);
+				}
+				else
+				{
+					Debug.LogError("Cannot load card bg sprite '" + text + "'");
+				}
+			}
+			Texture2D texture2D2 = Resources.Load<Texture2D>("Sprite/Card/Bg/" + rarity.ToString() + "Rainbow");
+			if ((bool)texture2D2)
+			{
+				_rainbowBgTextureTable.Add(rarity, texture2D2);
+			}
+			string text2 = "Sprite/Card/Bg/" + rarity.ToString() + "Tool";
+			Texture2D texture2D3 = Resources.Load<Texture2D>(text2);
+			if ((bool)texture2D3)
+			{
+				_toolBgTextureTable.Add(rarity, texture2D3);
+			}
+			else
+			{
+				Debug.LogError("Cannot load card bg sprite '" + text2 + "'");
+			}
+			Texture2D texture2D4 = Resources.Load<Texture2D>("Sprite/Card/Bg/" + rarity.ToString() + "Misfortune");
+			if ((bool)texture2D4)
+			{
+				_misfortuneBgTextureTable.Add(rarity, texture2D4);
+			}
+			else
+			{
+				Debug.LogError("Cannot load card bg sprite '" + text2 + "'");
+			}
+		}
+		Sprite[] array = Resources.LoadAll<Sprite>("Sprite/Card/Owner/");
+		foreach (Sprite sprite in array)
+		{
+			_ownerSpriteTable.Add(sprite.name, sprite);
+		}
+		byte* ptr3 = stackalloc byte[28];
+		*(int*)ptr3 = 1;
+		*(int*)(ptr3 + sizeof(CardType)) = 2;
+		*(int*)(ptr3 + (nint)2 * (nint)sizeof(CardType)) = 3;
+		*(int*)(ptr3 + (nint)3 * (nint)sizeof(CardType)) = 4;
+		*(int*)(ptr3 + (nint)4 * (nint)sizeof(CardType)) = 5;
+		*(int*)(ptr3 + (nint)5 * (nint)sizeof(CardType)) = 6;
+		*(int*)(ptr3 + (nint)6 * (nint)sizeof(CardType)) = 7;
+		Span<CardType> span5 = new Span<CardType>(ptr3, 7);
+		for (int i = 0; i < span5.Length; i++)
+		{
+			CardType key = span5[i];
+			string text3 = "Sprite/Card/Type/" + key;
+			Sprite sprite2 = Resources.Load<Sprite>(text3);
+			if ((bool)sprite2)
+			{
+				_typeSpriteTable.Add(key, sprite2);
+			}
+			else
+			{
+				Debug.LogError("Cannot load card type sprite '" + text3 + "'");
+			}
+		}
+	}
+
+	private static (Texture2D main, Texture2D sub) GetBgTexture(Card card)
+	{
+		if (card.CardType == CardType.Tool)
+		{
+			if (_toolBgTextureTable.TryGetValue(card.Config.Rarity, out var value))
+			{
+				return (main: value, sub: null);
+			}
+			Debug.LogError($"Cannot find BG sprite for '{card.Config.Rarity}'-Tool");
+			return (main: null, sub: null);
+		}
+		if (card.CardType == CardType.Misfortune)
+		{
+			if (_misfortuneBgTextureTable.TryGetValue(card.Config.Rarity, out var value2))
+			{
+				return (main: value2, sub: null);
+			}
+			Debug.LogError($"Cannot find BG sprite for '{card.Config.Rarity}'-Tool");
+			return (main: null, sub: null);
+		}
+		Rarity rarity = card.Config.Rarity;
+		IReadOnlyList<ManaColor> readOnlyList;
+		if (!card.HasKeyword(Keyword.Purified))
+		{
+			readOnlyList = card.Config.Colors;
+		}
+		else
+		{
+			IReadOnlyList<ManaColor> readOnlyList2 = new List<ManaColor>();
+			readOnlyList = readOnlyList2;
+		}
+		IReadOnlyList<ManaColor> readOnlyList3 = readOnlyList;
+		if (readOnlyList3.Count >= 3)
+		{
+			if (_rainbowBgTextureTable.TryGetValue(card.Config.Rarity, out var value3))
+			{
+				return (main: value3, sub: null);
+			}
+			Debug.LogError($"Cannot find BG texture for '{card.Config.Rarity}'-Rainbow");
+			return (main: null, sub: null);
+		}
+		if (readOnlyList3.Count == 2)
+		{
+			if (!_bgTextureTable.TryGetValue((readOnlyList3[0], rarity), out var value4))
+			{
+				Debug.LogError($"Cannot find BG texture for '{readOnlyList3[0]}-{rarity}'");
+			}
+			if (!_bgTextureTable.TryGetValue((readOnlyList3[1], rarity), out var value5))
+			{
+				Debug.LogError($"Cannot find BG texture for '{readOnlyList3[1]}-{rarity}'");
+			}
+			return (main: value4, sub: value5);
+		}
+		ManaColor item = ((readOnlyList3.Count > 0) ? readOnlyList3[0] : ManaColor.Any);
+		if (!_bgTextureTable.TryGetValue((item, rarity), out var value6))
+		{
+			Debug.LogError($"Cannot find BG texture for '{readOnlyList3[0]}-{rarity}'");
+		}
+		return (main: value6, sub: null);
+	}
+
+	private static Sprite GetOwnerSprite(Card card)
+	{
+		string owner = card.Config.Owner;
+		if (string.IsNullOrWhiteSpace(owner))
+		{
+			return null;
+		}
+		if (_ownerSpriteTable.TryGetValue(owner, out var value))
+		{
+			return value;
+		}
+		Debug.LogError("Cannot find owner sprite for '" + owner + "'");
+		return null;
+	}
+
+	private static Sprite GetTypeSprite(Card card)
+	{
+		if (_typeSpriteTable.TryGetValue(card.Config.Type, out var value))
+		{
+			return value;
+		}
+		Debug.LogError($"Cannot find type sprite for '{card.Config.Type}'");
+		return null;
+	}
+
+	private void Awake()
+	{
+		Initialize();
+	}
+
+	private void LateUpdate()
+	{
+		if (_changed)
+		{
+			_changed = false;
+			SetProperties();
+		}
+	}
+
+	private void OnEnable()
+	{
+		GameMaster.SettingsChanged += OnSettingsChanged;
+	}
+
+	private void OnDisable()
+	{
+		GameMaster.SettingsChanged -= OnSettingsChanged;
+		HideTooltip();
+	}
+
+	private void OnDestroy()
+	{
+		if (_card != null)
+		{
+			RemoveHandlers(_card);
+			_card = null;
+		}
+	}
+
+	private void Initialize()
+	{
+		_rawPath = Utils.GetScenePath(transform);
+		if (!_initialized)
+		{
+			ShowManaHand = false;
+			_initialized = true;
+		}
+	}
+
+	private void AddHandlers(Card card)
+	{
+		card.PropertyChanged += OnPropertyChanged;
+		card.Activating += OnActivating;
+	}
+
+	private void RemoveHandlers(Card card)
+	{
+		card.PropertyChanged -= OnPropertyChanged;
+		card.Activating -= OnActivating;
+	}
+
+	private void OnSettingsChanged(GameSettingsSaveData settings)
+	{
+		if (!this)
+		{
+			Debug.LogError("OnSettingsChanged invoked on destroyed: " + _rawPath);
+		}
+		else if (_card != null)
+		{
+			if (illustrator.gameObject != null)
+			{
+				illustrator.gameObject.SetActive(settings.ShowIllustrator);
+			}
+		}
+		else if (illustrator.gameObject != null)
+		{
+			illustrator.gameObject.SetActive(value: false);
+		}
+	}
+
+	private void SetBgTexture(Card card)
+	{
+		var (texture, texture2D) = GetBgTexture(card);
+		cardMainBg.texture = texture;
+		cardSubBg.texture = texture2D;
+		cardSubBg.gameObject.SetActive(texture2D != null);
+	}
+
+	private void OnActivating()
+	{
+		SetActivatingEdge();
+		DOTween.Sequence().Join(transform.DOScale(1.2f, 0.2f)).AppendInterval(0.3f)
+			.Append(transform.DOScale(1f, 0.2f))
+			.SetUpdate(isIndependentUpdate: true)
+			.SetLink(gameObject);
+	}
+
+	private void OnPropertyChanged()
+	{
+		_changed = true;
+	}
+
+	public void RefreshStatus()
+	{
+		_changed = true;
+	}
+
+	private void SetProperties()
+	{
+		if (_card != null)
+		{
+			nameText.text = (_card.IsUpgraded ? (_card.Name + "+") : _card.Name);
+			typeText.text = ("CardType." + _card.Config.Type).Localize();
+			descriptionText.text = _card.Description;
+			nameText.color = (_card.IsUpgraded ? _upgradeNameColor : Color.white);
+			costWidget.SetCost(_card, _card.Zone == CardZone.Hand);
+			if (!IsReveal)
+			{
+				descriptionText.text = "???";
+				nameText.text = "Museum.UnRevealCard".Localize();
+			}
+			SetBgTexture(_card);
+			descriptionText.ForceMeshUpdate();
+			int lineCount = descriptionText.textInfo.lineCount;
+			descriptionText.alignment = ((lineCount > 1) ? TextAlignmentOptions.Left : TextAlignmentOptions.Center);
+		}
+	}
+
+	public void SetCardEdge(EdgeStatus status)
+	{
+		Edge = status;
+		switch (status)
+		{
+		case EdgeStatus.None:
+			SetAffordEdge(b: false);
+			SetTriggeredEdge(b: false);
+			SetUsingEdge(b: false);
+			break;
+		case EdgeStatus.Afford:
+			SetAffordEdge(b: true);
+			SetTriggeredEdge(b: false);
+			SetUsingEdge(b: false);
+			break;
+		case EdgeStatus.Triggered:
+			SetAffordEdge(b: false);
+			SetTriggeredEdge(b: true);
+			SetUsingEdge(b: false);
+			break;
+		case EdgeStatus.Using:
+			SetAffordEdge(b: false);
+			SetTriggeredEdge(b: false);
+			SetUsingEdge(b: true);
+			break;
+		default:
+			throw new ArgumentOutOfRangeException("status", status, null);
+		}
+	}
+
+	private void SetAffordEdge(bool b)
+	{
+		if (!_edgeAfford)
+		{
+			_edgeAfford = UnityEngine.Object.Instantiate(edgeAfford, effectFront);
+			float r = UnityEngine.Random.Range(0f, 1f);
+			_edgeAfford.GetComponent<Image>().color = new Color(r, 0.25f, 1f, 0.5f);
+		}
+		_edgeAfford.SetActive(b);
+	}
+
+	private void SetTriggeredEdge(bool b)
+	{
+		if (!_edgeTriggered)
+		{
+			_edgeTriggered = UnityEngine.Object.Instantiate(edgeTriggered, effectFront);
+		}
+		_edgeTriggered.SetActive(b);
+	}
+
+	private void SetUsingEdge(bool b)
+	{
+		if (!_edgeUsing)
+		{
+			_edgeUsing = UnityEngine.Object.Instantiate(edgeUsing, effectFront);
+		}
+		_edgeUsing.SetActive(b);
+	}
+
+	private void SetActivatingEdge()
+	{
+		if (!_edgeActivatingOnce)
+		{
+			_edgeActivatingOnce = UnityEngine.Object.Instantiate(edgeActivating, effectFront);
+		}
+		_edgeActivatingOnce.GetComponentInChildren<ParticleSystem>().Play(withChildren: true);
+	}
+
+	public void SetEndingNotify()
+	{
+		if (!_edgeEndNotify)
+		{
+			_edgeEndNotify = UnityEngine.Object.Instantiate(edgeEndNotify, effectBack);
+		}
+		_edgeEndNotify.GetComponentInChildren<ParticleSystem>().Stop();
+		_edgeEndNotify.GetComponentInChildren<ParticleSystem>().Play();
+	}
+
+	public void SetCardBack(bool active)
+	{
+		cardBack.gameObject.SetActive(active);
+	}
+
+	public void ShowTooltip()
+	{
+		if (Card != null && TooltipEnabled)
+		{
+			TooltipId = TooltipsLayer.ShowCard(this);
+		}
+	}
+
+	public void HideTooltip()
+	{
+		if (TooltipId != 0)
+		{
+			TooltipsLayer.Hide(TooltipId);
+			TooltipId = 0;
+		}
+	}
+}

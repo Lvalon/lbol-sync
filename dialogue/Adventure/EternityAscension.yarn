@@ -1,0 +1,59 @@
+// Declared variables (initial values):
+// <<declare $desc = "">>
+// <<declare $desc2 = "">>
+// <<declare $desc3 = "">>
+// <<declare $card1 = "">>
+// <<declare $card2 = "">>
+// <<declare $hpLoseLow = 0>>
+// <<declare $hpLoseHigh = 0>>
+
+title: Main
+---
+<<set $hpLoseLow to 1>>
+<<set $hpLoseHigh to 5>>
+<<setAdventure {getAdventureName()}>>
+(no English text) #line:03a87d0
+<<setAdventureImage "">>
+<<enemyTitle Eternity>>
+<<lEnemyName Eternity>>
+(no English text) #line:0b4215c
+<<lEnemyName Eternity>>
+(no English text) #line:0e35dc4
+-> (no English text) #line:0122dcf
+    <<lPlayerName>>
+    (no English text) #line:0f513e5
+    <<lEnemyName Eternity>>
+    (no English text) #line:042c6e3
+    <<varLine desc>>
+    (no English text) #line:092d6b0
+    <<upgradeDeckCards {escape($desc)}>>
+    <<crossfadeAdventureImage "2" 0.2>>
+    (no English text) #line:0c5e0c4
+-> (no English text) #line:0663fce
+    <<lPlayerName>>
+    (no English text) #line:070b7de
+    <<lEnemyName Eternity>>
+    (no English text) #line:04e7441
+    <<varLine desc2>>
+    (no English text) #line:0cb3009
+    <<removeDeckCard {escape($desc2)}>>
+    <<crossfadeAdventureImage "2" 0.2>>
+    (no English text) #line:04ad2ac
+    <<damage {$hpLoseLow}>>
+    <<uiSound Crash>>
+    <<shake 1>>
+-> (no English text) #line:0786492
+    <<lPlayerName>>
+    (no English text) #line:0122e22
+    <<lEnemyName Eternity>>
+    (no English text) #line:01a7f1c
+    <<varLine desc3>>
+    (no English text) #line:00eb35b
+    <<morphCards {escape($desc3)}>>
+    <<gainCards {$card1} {$card2}>>
+    <<crossfadeAdventureImage "4" 0.2>>
+    (no English text) #line:0c16a46
+    <<damage {$hpLoseHigh}>>
+    <<uiSound Crash>>
+    <<shake 2>>
+===

@@ -1,0 +1,49 @@
+using LBoL.Presentation.UI.Panels;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+namespace LBoL.Presentation.UI.Widgets;
+
+public abstract class TooltipSource : MonoBehaviour, IPointerEnterHandler, IEventSystemHandler, IPointerExitHandler
+{
+	protected int _id;
+
+	public abstract RectTransform TargetRectTransform { get; }
+
+	public abstract TooltipPosition[] TooltipPositions { get; }
+
+	public abstract string Title { get; }
+
+	public abstract string Description { get; }
+
+	public virtual float Gap { get; } = 10f;
+
+	public void OnPointerEnter(PointerEventData eventData)
+	{
+		Show();
+	}
+
+	public void OnPointerExit(PointerEventData eventData)
+	{
+		Hide();
+	}
+
+	private void OnDisable()
+	{
+		Hide();
+	}
+
+	protected virtual void Show()
+	{
+		_id = TooltipsLayer.ShowNormal(this);
+	}
+
+	protected virtual void Hide()
+	{
+		if (_id != 0)
+		{
+			TooltipsLayer.Hide(_id);
+			_id = 0;
+		}
+	}
+}

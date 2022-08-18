@@ -1,0 +1,17 @@
+using System.Collections.Generic;
+using LBoL.Core.Cards;
+
+namespace LBoL.Presentation.UI.Panels;
+
+public class ShowCardsPayload
+{
+	public string Name { get; set; }
+
+	public string Description { get; set; }
+
+	public IReadOnlyList<Card> Cards { get; set; }
+
+	public bool CanCancel { get; set; } = true;
+
+	public ShowCardsType ShowType { get; set; }
+}

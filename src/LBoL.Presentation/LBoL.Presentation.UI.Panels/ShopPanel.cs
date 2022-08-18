@@ -1,0 +1,583 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using DG.Tweening;
+using LBoL.Base;
+using LBoL.Base.Extensions;
+using LBoL.Core;
+using LBoL.Core.Cards;
+using LBoL.Core.Stations;
+using LBoL.Presentation.UI.ExtraWidgets;
+using LBoL.Presentation.UI.Widgets;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace LBoL.Presentation.UI.Panels;
+
+public class ShopPanel : UiPanel<ShopStation>
+{
+	[SerializeField]
+	private RectTransform root;
+
+	[SerializeField]
+	private Image box;
+
+	[SerializeField]
+	private GameObject shopBoard;
+
+	[SerializeField]
+	private Image cover;
+
+	[SerializeField]
+	private Image effect;
+
+	[SerializeField]
+	private List<ShopCard> shopCardList;
+
+	[SerializeField]
+	private List<ShopExhibit> shopEquipList;
+
+	[SerializeField]
+	private Button returnButton;
+
+	[SerializeField]
+	private TextMeshProUGUI returnText;
+
+	[SerializeField]
+	private TextMeshProUGUI moneyText;
+
+	[SerializeField]
+	private GameObject removeRoot;
+
+	[SerializeField]
+	private GameObject removeSoldOutRoot;
+
+	[SerializeField]
+	private Button removeButton;
+
+	[SerializeField]
+	private TextMeshProUGUI removeText;
+
+	[SerializeField]
+	private TextMeshProUGUI removePrice;
+
+	[SerializeField]
+	private TextMeshProUGUI removeSoldOutText;
+
+	[SerializeField]
+	private RectTransform talkRoot;
+
+	[SerializeField]
+	private Image talkImage;
+
+	[SerializeField]
+	private RectTransform talkActor;
+
+	[SerializeField]
+	private TextMeshProUGUI talkText;
+
+	private bool _quotedSomething;
+
+	public static readonly Color EnoughColor = Color.white;
+
+	public static readonly Color NotEnoughColor = new Color(1f, 0.5f, 0.5f);
+
+	private IList<string> _boughtQuotes;
+
+	private IList<string> _cantAffordQuotes;
+
+	private IList<string> _welcomeQuotes;
+
+	private CardWidget _bufferedCardWidget;
+
+	private bool _interactable;
+
+	private float ShakeS = 200f;
+
+	private int ShakeV = 20;
+
+	private const float StartScale = 1.4f;
+
+	private const float DownTime = 0.4f;
+
+	private const float VibrationTime = 0.2f;
+
+	private const float CoverTime = 0.4f;
+
+	private const float TalkAmp = 10f;
+
+	private const float TalkQuarterTime = 0.5f;
+
+	private const float FadeTime = 0.2f;
+
+	private bool _talkShowing;
+
+	private static int MaxCardCount => 10;
+
+	private static int MaxExhibitCount => 3;
+
+	public override PanelLayer Layer => PanelLayer.Bottom;
+
+	private ShopStation ShopStation { get; set; }
+
+	public void Awake()
+	{
+		foreach (var item5 in shopCardList.WithIndices())
+		{
+			int item = item5.index;
+			ShopCard item2 = item5.elem;
+			item2.ShopPanel = this;
+			item2.Index = item;
+		}
+		foreach (var item6 in shopEquipList.WithIndices())
+		{
+			int item3 = item6.index;
+			ShopExhibit item4 = item6.elem;
+			item4.ShopPanel = this;
+			item4.Index = item3;
+		}
+		returnButton.onClick.AddListener(OnReturnButtonClicked);
+		removeButton.onClick.AddListener(OnRemoveCardClicked);
+		SimpleTooltipSource.CreateWithGeneralKeyAndArgs(removeButton.gameObject, "Shop.Remove", "Shop.RemoveTooltip", 25).WithPosition(TooltipDirection.Top, TooltipAlignment.Min);
+		Close();
+	}
+
+	public override void OnLocaleChanged()
+	{
+		_welcomeQuotes = "Shop.WelcomeQuotes".LocalizeStrings();
+		_boughtQuotes = "Shop.BoughtQuotes".LocalizeStrings();
+		_cantAffordQuotes = "Shop.CantAffordQuotes".LocalizeStrings();
+		returnText.text = "Shop.Close".Localize();
+		removeSoldOutText.text = "Shop.RemoveSoldOut".Localize();
+		string text = "Shop.Remove".Localize();
+		removeText.text = text;
+	}
+
+	protected override void OnShowing(ShopStation shopStation)
+	{
+		ShopStation = shopStation;
+		_quotedSomething = false;
+		SetShop();
+		_interactable = false;
+	}
+
+	protected override void OnShown()
+	{
+		UiManager.GetPanel<VnPanel>().SetNextButton(active: false, 0);
+		StartCoroutine(CoShowAnimation());
+	}
+
+	private IEnumerator CoShowAnimation()
+	{
+		Transform target = box.transform;
+		box.gameObject.SetActive(value: true);
+		cover.DOColor(Color.white, 0.3f).From(Color.black).SetEase(Ease.InSine)
+			.SetAutoKill(autoKillOnCompletion: true);
+		box.DOColor(Color.white, 0.3f).From(Color.black).SetEase(Ease.InSine)
+			.SetAutoKill(autoKillOnCompletion: true);
+		target.DOScale(Vector3.one, 0.4f).From(new Vector3(1.4f, 1.4f, 1f)).SetEase(Ease.InQuad)
+			.SetAutoKill(autoKillOnCompletion: true);
+		target.DOLocalMoveY(0f, 0.4f).From(200f).SetEase(Ease.InSine)
+			.SetAutoKill(autoKillOnCompletion: true);
+		yield return new WaitForSeconds(0.4f);
+		AudioManager.PlayUi("WoodBoxDrop");
+		effect.gameObject.SetActive(value: true);
+		effect.transform.DOScale(new Vector3(10f, 10f), 0.2f).From(new Vector3(6f, 6f)).OnComplete(() =>
+		{
+			effect.gameObject.SetActive(value: false);
+		})
+			.SetAutoKill(autoKillOnCompletion: true);
+		effect.DOFade(0f, 0.2f).From(1f).SetAutoKill(autoKillOnCompletion: true);
+		root.DOShakePosition(0.2f, ShakeS, ShakeV).SetAutoKill(autoKillOnCompletion: true);
+		yield return new WaitForSeconds(0.2f);
+		shopBoard.SetActive(value: true);
+		yield return cover.transform.DOLocalMoveX(3840f, 0.4f).WaitForCompletion();
+		cover.gameObject.SetActive(value: false);
+		if (GameMaster.ShowBriefHint && GameMaster.ShouldShowHint("XCost"))
+		{
+			ShopCard shopCard = shopCardList.FirstOrDefault((ShopCard w) => w.Card.IsXCost);
+			if ((object)shopCard != null)
+			{
+				yield return UiManager.GetPanel<HintPanel>().ShowAsync(new HintPayload
+				{
+					HintKey = "XCost",
+					Target = shopCard.CardRectTransform,
+					CopyedGameObject = shopCard.CloneCardWidget().rectTransform
+				});
+			}
+		}
+		if (GameMaster.ShowDetailedHint && GameMaster.ShouldShowHint("AbilityCard"))
+		{
+			ShopCard shopCard2 = shopCardList.FirstOrDefault((ShopCard w) => w.Card.CardType == CardType.Ability);
+			if ((object)shopCard2 != null)
+			{
+				yield return UiManager.GetPanel<HintPanel>().ShowAsync(new HintPayload
+				{
+					HintKey = "AbilityCard",
+					Target = shopCard2.CardRectTransform,
+					CopyedGameObject = shopCard2.CloneCardWidget().rectTransform
+				});
+			}
+		}
+		if (GameMaster.ShowBriefHint && GameMaster.ShouldShowHint("ToolCard"))
+		{
+			ShopCard shopCard3 = shopCardList.FirstOrDefault((ShopCard w) => w.Card.CardType == CardType.Tool);
+			if ((object)shopCard3 != null)
+			{
+				yield return UiManager.GetPanel<HintPanel>().ShowAsync(new HintPayload
+				{
+					HintKey = "ToolCard",
+					Target = shopCard3.CardRectTransform,
+					CopyedGameObject = shopCard3.CloneCardWidget().rectTransform
+				});
+			}
+		}
+		_interactable = true;
+		yield return new WaitForSeconds(2f);
+		if (!_quotedSomething)
+		{
+			QuoteWelcome();
+		}
+	}
+
+	protected override void OnHiding()
+	{
+		HideQuote();
+	}
+
+	protected override void OnHided()
+	{
+		Clear();
+		Close();
+		ShopStation = null;
+		UiManager.GetPanel<VnPanel>().SetNextButton(active: true);
+		if ((bool)_bufferedCardWidget)
+		{
+			UnityEngine.Object.Destroy(_bufferedCardWidget.gameObject);
+		}
+	}
+
+	private void Close()
+	{
+		cover.transform.localPosition = Vector3.zero;
+		box.gameObject.SetActive(value: false);
+		shopBoard.SetActive(value: false);
+		cover.gameObject.SetActive(value: true);
+		effect.gameObject.SetActive(value: false);
+		talkRoot.gameObject.SetActive(value: false);
+	}
+
+	public void SetShopAfterBuying()
+	{
+		int money = ShopStation.GameRun.Money;
+		moneyText.text = money.ToString();
+		int num = Math.Min(ShopStation.ShopCards.Count, MaxCardCount);
+		for (int i = 0; i < num; i++)
+		{
+			ShopItem<Card> shopItem = ShopStation.ShopCards[i];
+			if (shopItem != null && !shopItem.IsSoldOut)
+			{
+				if (shopItem.Content != shopCardList[i].Card)
+				{
+					shopCardList[i].SetCard(shopItem.Content, shopItem.Price, money >= shopItem.Price);
+				}
+				else
+				{
+					shopCardList[i].SetPrice(shopItem.Price, money >= shopItem.Price);
+				}
+			}
+		}
+		int num2 = Math.Min(ShopStation.ShopExhibits.Count, 3);
+		for (int j = 0; j < num2; j++)
+		{
+			ShopItem<Exhibit> shopItem2 = ShopStation.ShopExhibits[j];
+			if (shopItem2 != null && !shopItem2.IsSoldOut)
+			{
+				if (shopItem2.Content != shopEquipList[j].Exhibit)
+				{
+					shopEquipList[j].SetExhibit(shopItem2.Content, shopItem2.Price, money >= shopItem2.Price);
+				}
+				else
+				{
+					shopEquipList[j].SetPrice(shopItem2.Price, money >= shopItem2.Price);
+				}
+			}
+		}
+		SetRemoveCardPriceAndButton();
+	}
+
+	private void SetShop()
+	{
+		int money = ShopStation.GameRun.Money;
+		moneyText.text = money.ToString();
+		if (ShopStation.ShopCards.Count > MaxCardCount)
+		{
+			Debug.LogWarning("there's too many shopCards to show.");
+		}
+		for (int i = 0; i < MaxCardCount; i++)
+		{
+			ShopItem<Card> shopItem = ShopStation.ShopCards[i];
+			if (shopItem != null)
+			{
+				if (shopItem.IsSoldOut)
+				{
+					shopCardList[i].Close();
+				}
+				else
+				{
+					shopCardList[i].SetCard(shopItem.Content, shopItem.Price, money >= shopItem.Price);
+				}
+			}
+			else
+			{
+				shopCardList[i].Close();
+			}
+		}
+		if (ShopStation.ShopExhibits.Count > MaxExhibitCount)
+		{
+			Debug.LogWarning("there's too many shopExhibits to show.");
+		}
+		for (int j = 0; j < MaxExhibitCount; j++)
+		{
+			ShopItem<Exhibit> shopItem2 = ShopStation.ShopExhibits[j];
+			if (shopItem2 != null)
+			{
+				if (shopItem2.Content != shopEquipList[j].Exhibit)
+				{
+					shopEquipList[j].SetExhibit(shopItem2.Content, shopItem2.Price, money >= shopItem2.Price);
+				}
+				else if (shopItem2.IsSoldOut)
+				{
+					shopEquipList[j].Close();
+				}
+				else
+				{
+					shopEquipList[j].SetExhibit(shopItem2.Content, shopItem2.Price, money >= shopItem2.Price);
+				}
+			}
+			else
+			{
+				shopEquipList[j].Close();
+			}
+		}
+		SetRemoveCardPriceAndButton();
+	}
+
+	private void SetRemoveCardPriceAndButton()
+	{
+		if (ShopStation.CanRemoveDeckCard)
+		{
+			bool flag = GameRun.Money >= ShopStation.RemoveDeckCardPrice;
+			removeRoot.SetActive(value: true);
+			removeSoldOutRoot.SetActive(value: false);
+			removePrice.text = ShopStation.RemoveDeckCardPrice.ToString();
+			removePrice.color = (flag ? EnoughColor : NotEnoughColor);
+		}
+		else
+		{
+			removeRoot.SetActive(value: false);
+			removeSoldOutRoot.SetActive(value: true);
+		}
+	}
+
+	private void Clear()
+	{
+		foreach (ShopCard shopCard in shopCardList)
+		{
+			shopCard.Close();
+		}
+		foreach (ShopExhibit shopEquip in shopEquipList)
+		{
+			shopEquip.Close();
+		}
+	}
+
+	public void BuyCard(int index)
+	{
+		if (!_interactable)
+		{
+			return;
+		}
+		int money = ShopStation.GameRun.Money;
+		ShopItem<Card> shopItem = ShopStation.ShopCards[index];
+		if (shopItem != null)
+		{
+			ShopCard shopCard = shopCardList[index];
+			_bufferedCardWidget = shopCard.CloneCardWidget(root);
+			ShopStation.BuyCard(shopItem);
+			if ((bool)_bufferedCardWidget)
+			{
+				Debug.LogWarning("[ShopPanel] buffered card for " + shopItem.Content.DebugName + " is not taken");
+				UnityEngine.Object.Destroy(_bufferedCardWidget.gameObject);
+				_bufferedCardWidget = null;
+			}
+			QuoteBought();
+			ShopItem<Card> shopItem2 = ShopStation.ShopCards[index];
+			if (shopItem != shopItem2)
+			{
+				shopCard.SetCard(shopItem2.Content, shopItem2.Price, money >= shopItem2.Price);
+			}
+			else
+			{
+				shopCard.Close();
+			}
+			SetShopAfterBuying();
+		}
+	}
+
+	public Vector3 GetExhibitPosition(int index)
+	{
+		return shopEquipList[index].transform.position;
+	}
+
+	public void BuyExhibit(int index)
+	{
+		if (_interactable)
+		{
+			ShopItem<Exhibit> shopItem = ShopStation.ShopExhibits[index];
+			if (shopItem != null)
+			{
+				StartCoroutine(CoBuyExhibit(shopItem, index));
+			}
+		}
+	}
+
+	private IEnumerator CoBuyExhibit(ShopItem<Exhibit> exhibitItem, int index)
+	{
+		yield return ShopStation.BuyExhibitRunner(exhibitItem);
+		QuoteBought();
+		ShopItem<Exhibit> shopItem = ShopStation.ShopExhibits[index];
+		if (exhibitItem == shopItem)
+		{
+			shopEquipList[index].Close();
+		}
+		SetShopAfterBuying();
+	}
+
+	private void OnReturnButtonClicked()
+	{
+		if (_interactable)
+		{
+			AudioManager.PlayUi("WoodClick");
+			Hide();
+		}
+	}
+
+	private void OnRemoveCardClicked()
+	{
+		if (GameRun.Money >= ShopStation.RemoveDeckCardPrice)
+		{
+			StartCoroutine(CoRemoveCard());
+			AudioManager.Button();
+		}
+		else
+		{
+			QuoteCantAfford();
+			AudioManager.PlayUi("NoMoney");
+		}
+	}
+
+	public IEnumerator CoRemoveCard()
+	{
+		ShowCardsPanel panel = UiManager.GetPanel<ShowCardsPanel>();
+		yield return panel.ShowAsync(new ShowCardsPayload
+		{
+			Name = "Game.Deck".Localize(),
+			Description = "Cards.RemoveTips".Localize(),
+			Cards = GameRun.BaseDeckWithOutUnremovable.ToList(),
+			CanCancel = true,
+			ShowType = ShowCardsType.Delete
+		});
+		if (!panel.IsCanceled)
+		{
+			Card selectedCard = panel.SelectedCard;
+			ShopStation.RemoveDeckCard(selectedCard);
+			QuoteBought();
+			AudioManager.PlayUi("Bought");
+			SetShopAfterBuying();
+		}
+	}
+
+	public CardWidget ExtractBufferedCard()
+	{
+		if (!_bufferedCardWidget)
+		{
+			Debug.LogWarning("[RewardPanel] Cannot extract buffered card: no buffered card");
+			return null;
+		}
+		CardWidget bufferedCardWidget = _bufferedCardWidget;
+		_bufferedCardWidget = null;
+		bufferedCardWidget.HideTooltip();
+		return bufferedCardWidget;
+	}
+
+	private void QuoteWelcome()
+	{
+		int index = UnityEngine.Random.Range(0, _welcomeQuotes.Count);
+		talkText.text = _welcomeQuotes[index];
+		ShowQuote();
+	}
+
+	private void QuoteBought()
+	{
+		int index = UnityEngine.Random.Range(0, _boughtQuotes.Count);
+		talkText.text = _boughtQuotes[index];
+		ShowQuote();
+	}
+
+	public void QuoteCantAfford()
+	{
+		int index = UnityEngine.Random.Range(0, _cantAffordQuotes.Count);
+		talkText.text = _cantAffordQuotes[index];
+		ShowQuote();
+	}
+
+	private void ShowQuote()
+	{
+		if (_talkShowing)
+		{
+			HideQuote();
+			StartCoroutine("ShowQuoteRunner");
+		}
+		else
+		{
+			StartCoroutine("ShowQuoteRunner");
+		}
+	}
+
+	private IEnumerator ShowQuoteRunner()
+	{
+		_talkShowing = true;
+		_quotedSomething = true;
+		talkRoot.localPosition = new Vector3(UnityEngine.Random.Range(-1000, 1000), 1080f);
+		talkActor.localPosition = Vector3.zero;
+		talkRoot.gameObject.SetActive(value: true);
+		talkImage.DOFade(1f, 0.2f).From(0f).SetAutoKill(autoKillOnCompletion: true);
+		talkText.DOFade(1f, 0.2f).From(0f).SetAutoKill(autoKillOnCompletion: true);
+		Sequence sequence = DOTween.Sequence();
+		sequence.Append(talkActor.DOLocalMoveY(-10f, 0.5f).SetEase(Ease.OutSine).From(0f));
+		sequence.Append(talkActor.DOLocalMoveY(0f, 0.5f).SetEase(Ease.InSine).From(-10f));
+		sequence.Append(talkActor.DOLocalMoveY(10f, 0.5f).SetEase(Ease.OutSine).From(0f));
+		sequence.Append(talkActor.DOLocalMoveY(0f, 0.5f).SetEase(Ease.InSine).From(10f)).SetAutoKill(autoKillOnCompletion: true);
+		yield return sequence.SetUpdate(isIndependentUpdate: true).WaitForCompletion();
+		talkImage.DOFade(0f, 0.2f).From(1f).SetAutoKill(autoKillOnCompletion: true);
+		talkText.DOFade(0f, 0.2f).From(1f).OnComplete(HideQuote)
+			.SetAutoKill(autoKillOnCompletion: true);
+	}
+
+	private void HideQuote()
+	{
+		StopCoroutine("ShowQuoteRunner");
+		talkActor.DOKill();
+		talkImage.DOKill();
+		talkText.DOKill();
+		_talkShowing = false;
+	}
+
+	public void UI_EnterTalk()
+	{
+		HideQuote();
+	}
+}

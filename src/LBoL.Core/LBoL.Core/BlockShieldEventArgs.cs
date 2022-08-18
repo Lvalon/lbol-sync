@@ -1,0 +1,25 @@
+using LBoL.Core.Units;
+
+namespace LBoL.Core;
+
+public class BlockShieldEventArgs : GameEventArgs
+{
+	public Unit Source { get; set; }
+
+	public Unit Target { get; set; }
+
+	public float Block { get; set; }
+
+	public float Shield { get; set; }
+
+	public BlockShieldType Type { get; set; }
+
+	protected override string GetBaseDebugString()
+	{
+		if (Type != BlockShieldType.Unspecified)
+		{
+			return $"{GameEventArgs.DebugString(Source)} --- {{B: {Block}, S: {Shield}, Type: {Type}}} --> {GameEventArgs.DebugString(Target)}";
+		}
+		return $"{GameEventArgs.DebugString(Source)} --- {{B: {Block}, S: {Shield}}} --> {GameEventArgs.DebugString(Target)}";
+	}
+}

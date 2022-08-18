@@ -1,0 +1,59 @@
+// Declared variables (initial values):
+// <<declare $jingesiYushou = "">>
+// <<declare $jingesiYushouName = "">>
+// <<declare $dahuoji = "">>
+// <<declare $dahuojiName = "">>
+// <<declare $hpLose = 0>>
+
+title: Main
+---
+<<set $hpLose to adventureRandom(15, 18)>>
+<<setAdventure {getAdventureName()}>>
+(no English text) #line:0c1edab
+<<setAdventureImage "">>
+<<enemyTitle Kaguya>>
+<<lEnemyName Kaguya>>
+(no English text) #line:04ceb26
+<<enemyTitle Mokou>>
+<<lEnemyName Mokou>>
+(no English text) #line:06b80ce
+<<lPlayerName>>
+(no English text) #line:0bc6368
+<<optionExhibit 1 {$jingesiYushou}>>
+<<optionExhibit 2 {$dahuoji}>>
+-> (no English text) #line:008a9a4
+    <<lPlayerName>>
+    (no English text) #line:0b5f7fe
+    <<uiSound KaguyaMokou>>
+    <<shake 3>>
+    (no English text) #line:07ab6fd
+    <<damage {$hpLose}>>
+    <<crossfadeAdventureImage "2" 0.2>>
+    <<lEnemyName Mokou>>
+    (no English text) #line:0921fbf
+    <<lEnemyName Kaguya>>
+    (no English text) #line:0219773
+    -> (no English text) #line:09d8d02
+        <<gainExhibit {$jingesiYushou}>>
+-> (no English text) #line:0d3703c
+    <<lPlayerName>>
+    (no English text) #line:0f73a43
+    <<uiSound KaguyaMokou>>
+    <<shake 3>>
+    (no English text) #line:04fec24
+    <<damage {$hpLose}>>
+    <<crossfadeAdventureImage "3" 0.2>>
+    <<lEnemyName Kaguya>>
+    (no English text) #line:015db7a
+    <<lEnemyName Mokou>>
+    (no English text) #line:0c1db12
+    -> (no English text) #line:0460217
+        <<gainExhibit {$dahuoji}>>
+-> (no English text) #line:0db14e0
+    <<lEnemyName Kaguya>>
+    (no English text) #line:0677c42
+    <<lEnemyName Mokou>>
+    (no English text) #line:0a72879
+    <<lPlayerName>>
+    (no English text) #line:01185cd
+===

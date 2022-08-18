@@ -1,0 +1,50 @@
+// Declared variables (initial values):
+// <<declare $hunger = "">>
+// <<declare $hungerName = "">>
+// <<declare $bing = "">>
+// <<declare $bingName = "">>
+// <<declare $desc1 = "">>
+
+title: Main
+---
+<<setAdventure {getAdventureName()}>>
+(no English text) #line:05e77b7
+<<setAdventureImage "">>
+<<enemyTitle Youmu>>
+<<lEnemyName Youmu>>
+(no English text) #line:047fc02
+<<lEnemyName Youmu>>
+(no English text) #line:0577ef3
+<<optionExhibit 2 {$bing}>>
+<<optionCard 2 {$hunger}>>
+-> (no English text) #line:0ea45c4
+    <<uiSound Bamuman>>
+    <<crossfadeAdventureImage "Eat1" 0.2>>
+    <<lPlayerName>>
+    (no English text) #line:07b91f2
+    <<varLine desc1>>
+    (no English text) #line:00eb35b
+    <<removeDeckCard {escape($desc1)}>>
+    <<morphCards>>
+    <<lPlayerName>>
+    (no English text) #line:0dfa68e
+    <<lEnemyName Youmu>>
+    (no English text) #line:0598cdd
+-> (no English text) #line:0d7cfde
+    <<lPlayerName>>
+    (no English text) #line:0528906
+    <<lEnemyName Youmu>>
+    (no English text) #line:035f569
+    <<uiSound Bamuman>>
+    <<crossfadeAdventureImage "Eat2" 0.2>>
+    <<lPlayerName>>
+    (no English text) #line:0815d2b
+    <<crossfadeAdventureImage "Run" 0.2>>
+    <<uiSound Run>>
+    (no English text) #line:0661ea5
+    <<gainExhibit {$bing}>>
+    <<lEnemyName Youmu>>
+    (no English text) #line:03a8a3c
+    (no English text) #line:008037e
+    <<gainCards {$hunger}>>
+===

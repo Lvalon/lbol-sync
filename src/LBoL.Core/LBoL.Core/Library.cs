@@ -1,0 +1,557 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using Cysharp.Threading.Tasks;
+using JetBrains.Annotations;
+using LBoL.Base;
+using LBoL.Base.Extensions;
+using LBoL.ConfigData;
+using LBoL.Core.Adventures;
+using LBoL.Core.Cards;
+using LBoL.Core.GapOptions;
+using LBoL.Core.StatusEffects;
+using LBoL.Core.Units;
+using UnityEngine;
+
+namespace LBoL.Core;
+
+public static class Library
+{
+	private static bool _registered;
+
+	private static Dictionary<Type, IExhibitWeighter> _exhibitWeighterTable;
+
+	private static Dictionary<Type, IAdventureWeighter> _adventureWeighterTable;
+
+	private static void RegisterTypes<T>(IDictionary<string, Assembly> asmTable) where T : class
+	{
+		RegisterAssembly<T>(asmTable, "LBoL.Core");
+		RegisterAssembly<T>(asmTable, "LBoL.EntityLib");
+		RegisterAssembly<T>(asmTable, "LBoL." + typeof(T).Name + "s");
+	}
+
+	private static void RegisterAssembly<T>(IDictionary<string, Assembly> asmTable, string assemblyName) where T : class
+	{
+		if (asmTable.TryGetValue(assemblyName, out var value))
+		{
+			RegisterAssembly<T>(value);
+		}
+	}
+
+	private static void RegisterAssembly<T>(Assembly assembly) where T : class
+	{
+		TypeFactory<T>.RegisterAssembly(assembly);
+	}
+
+	public static async UniTask RegisterAllAsync()
+	{
+		if (_registered)
+		{
+			return;
+		}
+		Dictionary<string, Assembly> asmTable = (from asm in AppDomain.CurrentDomain.GetAssemblies()
+			where !asm.IsDynamic
+			group asm by asm.GetName().Name into grp
+			select (name: grp.Key, value: grp.First())).ToDictionary(((string name, Assembly value) kv) => kv.name, ((string name, Assembly value) kv) => kv.value);
+		await UniTask.WhenAll(UniTask.RunOnThreadPool(() =>
+		{
+			RegisterTypes<Stage>(asmTable);
+		}), UniTask.RunOnThreadPool(() =>
+		{
+			RegisterTypes<Card>(asmTable);
+		}), UniTask.RunOnThreadPool(() =>
+		{
+			RegisterTypes<UltimateSkill>(asmTable);
+		}), UniTask.RunOnThreadPool(() =>
+		{
+			RegisterTypes<Exhibit>(asmTable);
+		}), UniTask.RunOnThreadPool(() =>
+		{
+			RegisterTypes<PlayerUnit>(asmTable);
+		}), UniTask.RunOnThreadPool(() =>
+		{
+			RegisterTypes<EnemyUnit>(asmTable);
+		}), UniTask.RunOnThreadPool(() =>
+		{
+			RegisterTypes<StatusEffect>(asmTable);
+		}), UniTask.RunOnThreadPool(() =>
+		{
+			RegisterTypes<GapOption>(asmTable);
+		}), UniTask.RunOnThreadPool(() =>
+		{
+			RegisterTypes<Intention>(asmTable);
+		}), UniTask.RunOnThreadPool(() =>
+		{
+			RegisterTypes<Adventure>(asmTable);
+		}));
+		Dictionary<Type, IExhibitWeighter> dictionary = new Dictionary<Type, IExhibitWeighter>();
+		_exhibitWeighterTable = new Dictionary<Type, IExhibitWeighter>();
+		foreach (Type allType in TypeFactory<Exhibit>.AllTypes)
+		{
+			ExhibitInfoAttribute customAttribute = allType.GetCustomAttribute<ExhibitInfoAttribute>();
+			if ((object)customAttribute?.WeighterType != null)
+			{
+				Type weighterType = customAttribute.WeighterType;
+				if (!dictionary.TryGetValue(weighterType, out var value))
+				{
+					value = (IExhibitWeighter)Activator.CreateInstance(weighterType);
+					dictionary.Add(weighterType, value);
+				}
+				_exhibitWeighterTable.Add(allType, value);
+			}
+		}
+		Dictionary<Type, IAdventureWeighter> dictionary2 = new Dictionary<Type, IAdventureWeighter>();
+		_adventureWeighterTable = new Dictionary<Type, IAdventureWeighter>();
+		foreach (Type allType2 in TypeFactory<Adventure>.AllTypes)
+		{
+			AdventureInfoAttribute customAttribute2 = allType2.GetCustomAttribute<AdventureInfoAttribute>();
+			if ((object)customAttribute2?.WeighterType != null)
+			{
+				Type weighterType2 = customAttribute2.WeighterType;
+				if (!dictionary2.TryGetValue(weighterType2, out var value2))
+				{
+					value2 = (IAdventureWeighter)Activator.CreateInstance(weighterType2);
+					dictionary2.Add(weighterType2, value2);
+				}
+				_adventureWeighterTable.Add(allType2, value2);
+			}
+		}
+		_registered = true;
+	}
+
+	public static T CreateStage<T>() where T : Stage
+	{
+		return TypeFactory<Stage>.CreateInstance<T>();
+	}
+
+	public static Stage CreateStage(Type stageType)
+	{
+		return TypeFactory<Stage>.CreateInstance(stageType);
+	}
+
+	public static Stage CreateStage(string name)
+	{
+		return TypeFactory<Stage>.CreateInstance(name);
+	}
+
+	public static T CreateCard<T>() where T : Card
+	{
+		return TypeFactory<Card>.CreateInstance<T>();
+	}
+
+	public static Card CreateCard(Type cardType)
+	{
+		return TypeFactory<Card>.CreateInstance(cardType);
+	}
+
+	public static Card CreateCard(string name)
+	{
+		if (name.Length > 0 && name.Last() == '+')
+		{
+			int length = name.Length - 1 - 0;
+			Card card = TypeFactory<Card>.CreateInstance(name.Substring(0, length));
+			card.Upgrade();
+			return card;
+		}
+		return TypeFactory<Card>.CreateInstance(name);
+	}
+
+	public static T CreateCard<T>(bool upgraded) where T : Card
+	{
+		T val = TypeFactory<Card>.CreateInstance<T>();
+		if (upgraded)
+		{
+			val.Upgrade();
+		}
+		return val;
+	}
+
+	public static Card CreateCard(Type cardType, bool upgraded)
+	{
+		Card card = TypeFactory<Card>.CreateInstance(cardType);
+		if (upgraded)
+		{
+			card.Upgrade();
+		}
+		return card;
+	}
+
+	public static Card CreateCard(string name, bool upgraded)
+	{
+		Card card = TypeFactory<Card>.CreateInstance(name);
+		if (upgraded)
+		{
+			if (card.CanUpgrade)
+			{
+				card.Upgrade();
+			}
+			else
+			{
+				Debug.LogError($"[Library] Cannot create upgraded version of non-upgradable card {card.DebugName} (IsUpgraded={card.IsUpgraded})");
+			}
+		}
+		return card;
+	}
+
+	public static IEnumerable<T> CreateCards<T>(int count, bool upgraded = false) where T : Card
+	{
+		T[] array = new T[count];
+		for (int i = 0; i < count; i++)
+		{
+			array[i] = CreateCard<T>(upgraded);
+		}
+		return array;
+	}
+
+	public static T CreateUs<T>() where T : UltimateSkill
+	{
+		return TypeFactory<UltimateSkill>.CreateInstance<T>();
+	}
+
+	public static UltimateSkill CreateUs(Type usType)
+	{
+		return TypeFactory<UltimateSkill>.CreateInstance(usType);
+	}
+
+	public static UltimateSkill CreateUs(string name)
+	{
+		return TypeFactory<UltimateSkill>.CreateInstance(name);
+	}
+
+	public static T CreateExhibit<T>() where T : Exhibit
+	{
+		return TypeFactory<Exhibit>.CreateInstance<T>();
+	}
+
+	public static Exhibit CreateExhibit(Type exhibitType)
+	{
+		return TypeFactory<Exhibit>.CreateInstance(exhibitType);
+	}
+
+	public static Exhibit CreateExhibit(string name)
+	{
+		return TypeFactory<Exhibit>.CreateInstance(name);
+	}
+
+	public static T CreatePlayerUnit<T>() where T : PlayerUnit
+	{
+		return TypeFactory<PlayerUnit>.CreateInstance<T>();
+	}
+
+	public static PlayerUnit CreatePlayerUnit(Type playerUnitType)
+	{
+		return TypeFactory<PlayerUnit>.CreateInstance(playerUnitType);
+	}
+
+	public static PlayerUnit CreatePlayerUnit(string name)
+	{
+		return TypeFactory<PlayerUnit>.CreateInstance(name);
+	}
+
+	public static T CreateEnemyUnit<T>() where T : EnemyUnit
+	{
+		return TypeFactory<EnemyUnit>.CreateInstance<T>();
+	}
+
+	public static EnemyUnit CreateEnemyUnit(Type enemyUnitType)
+	{
+		return TypeFactory<EnemyUnit>.CreateInstance(enemyUnitType);
+	}
+
+	public static EnemyUnit CreateEnemyUnit(string name)
+	{
+		return TypeFactory<EnemyUnit>.CreateInstance(name);
+	}
+
+	public static T CreateStatusEffect<T>() where T : StatusEffect
+	{
+		return TypeFactory<StatusEffect>.CreateInstance<T>();
+	}
+
+	public static StatusEffect CreateStatusEffect(Type statusEffectType)
+	{
+		return TypeFactory<StatusEffect>.CreateInstance(statusEffectType);
+	}
+
+	public static StatusEffect CreateStatusEffect(string name)
+	{
+		return TypeFactory<StatusEffect>.CreateInstance(name);
+	}
+
+	public static T CreateGapOption<T>() where T : GapOption
+	{
+		return TypeFactory<GapOption>.CreateInstance<T>();
+	}
+
+	public static GapOption CreateGapOption(Type gapOptionType)
+	{
+		return TypeFactory<GapOption>.CreateInstance(gapOptionType);
+	}
+
+	public static GapOption CreateGapOption(string name)
+	{
+		return TypeFactory<GapOption>.CreateInstance(name);
+	}
+
+	public static T CreateIntention<T>() where T : Intention
+	{
+		return TypeFactory<Intention>.CreateInstance<T>();
+	}
+
+	public static Intention CreateIntention(Type intentionType)
+	{
+		return TypeFactory<Intention>.CreateInstance(intentionType);
+	}
+
+	public static Intention CreateIntention(string name)
+	{
+		return TypeFactory<Intention>.CreateInstance(name);
+	}
+
+	public static T CreateAdventure<T>() where T : Adventure
+	{
+		return TypeFactory<Adventure>.CreateInstance<T>();
+	}
+
+	public static Adventure CreateAdventure(Type adventureType)
+	{
+		return TypeFactory<Adventure>.CreateInstance(adventureType);
+	}
+
+	[NotNull]
+	public static Adventure CreateAdventure(string name)
+	{
+		return TypeFactory<Adventure>.CreateInstance(name);
+	}
+
+	public static float WeightForExhibit(Type type, GameRunController gameRun)
+	{
+		if (_exhibitWeighterTable.TryGetValue(type, out var value))
+		{
+			return value.WeightFor(type, gameRun);
+		}
+		return 1f;
+	}
+
+	public static float WeightForAdventure(Type type, GameRunController gameRun)
+	{
+		if (_adventureWeighterTable.TryGetValue(type, out var value))
+		{
+			return value.WeightFor(type, gameRun);
+		}
+		return 1f;
+	}
+
+	private static EnemyGroupEntry CreateEnemyGroupEntryFromConfig(EnemyGroupConfig config)
+	{
+		EnemyGroupEntry enemyGroupEntry = new EnemyGroupEntry(config.Id, config.EnemyType, config.RollBossExhibit, config.FormationName, config.PlayerRoot, config.PreBattleDialogName, config.PostBattleDialogName);
+		foreach (var (rootIndex, text) in config.Enemies.WithIndices())
+		{
+			if (text != "Empty")
+			{
+				enemyGroupEntry.Add(TypeFactory<EnemyUnit>.GetType(text), rootIndex);
+			}
+		}
+		return enemyGroupEntry;
+	}
+
+	public static EnemyGroupEntry TryGetEnemyGroupEntry(string id)
+	{
+		EnemyGroupConfig enemyGroupConfig = EnemyGroupConfig.FromId(id);
+		if (enemyGroupConfig != null)
+		{
+			return CreateEnemyGroupEntryFromConfig(enemyGroupConfig);
+		}
+		return null;
+	}
+
+	public static EnemyGroupEntry GetEnemyGroupEntry(string id)
+	{
+		return CreateEnemyGroupEntryFromConfig(EnemyGroupConfig.FromId(id) ?? throw new InvalidDataException("Cannot get enemy group entry '" + id + "'"));
+	}
+
+	public static EnemyGroup GenerateEnemyGroup(GameRunController gameRun, string name)
+	{
+		return GetEnemyGroupEntry(name).Generate(gameRun);
+	}
+
+	public static async UniTask ReloadLocalizationsAsync()
+	{
+		await UniTask.WhenAll(TypeFactory<Stage>.ReloadLocalizationTableAsync(), TypeFactory<Card>.ReloadLocalizationTableAsync(), TypeFactory<UltimateSkill>.ReloadLocalizationTableAsync(), TypeFactory<PlayerUnit>.ReloadLocalizationTableAsync(), TypeFactory<EnemyUnit>.ReloadLocalizationTableAsync(), TypeFactory<StatusEffect>.ReloadLocalizationTableAsync(), TypeFactory<Exhibit>.ReloadLocalizationTableAsync(), TypeFactory<GapOption>.ReloadLocalizationTableAsync(), TypeFactory<Intention>.ReloadLocalizationTableAsync());
+	}
+
+	public static PlayerUnit[] GetSelectablePlayers()
+	{
+		return (from config in PlayerUnitConfig.AllConfig()
+			where config.IsSelectable
+			select CreatePlayerUnit(config.Id)).ToArray();
+	}
+
+	internal static IEnumerable<string> EnumerateOpponentIds()
+	{
+		foreach (EnemyUnitConfig item in EnemyUnitConfig.AllConfig())
+		{
+			if (item.IsPreludeOpponent)
+			{
+				yield return item.Id;
+			}
+		}
+	}
+
+	public static IEnumerable<(Type cardType, CardConfig config)> EnumerateCardTypes()
+	{
+		foreach (Type allType in TypeFactory<Card>.AllTypes)
+		{
+			yield return (cardType: allType, config: CardConfig.FromId(allType.Name));
+		}
+	}
+
+	public static IEnumerable<(Type exhibitType, ExhibitConfig config)> EnumerateExhibitTypes()
+	{
+		foreach (Type allType in TypeFactory<Exhibit>.AllTypes)
+		{
+			yield return (exhibitType: allType, config: ExhibitConfig.FromId(allType.Name));
+		}
+	}
+
+	public static IEnumerable<(Type statusEffectType, StatusEffectConfig config)> EnumerateStatusEffectTypes()
+	{
+		foreach (Type allType in TypeFactory<StatusEffect>.AllTypes)
+		{
+			yield return (statusEffectType: allType, config: StatusEffectConfig.FromId(allType.Name));
+		}
+	}
+
+	public static IEnumerable<(Type enemyUnitType, EnemyUnitConfig config)> EnumerateEnemyUnitTypes()
+	{
+		foreach (Type allType in TypeFactory<EnemyUnit>.AllTypes)
+		{
+			yield return (enemyUnitType: allType, config: EnemyUnitConfig.FromId(allType.Name));
+		}
+	}
+
+	internal static IEnumerable<(Type, CardConfig)> EnumerateRollableCardTypes(int unlockLevel)
+	{
+		foreach (CardConfig item in CardConfig.AllConfig())
+		{
+			CardType type = item.Type;
+			if (type != CardType.Misfortune && type != CardType.Status && type != CardType.Unknown && unlockLevel >= ExpHelper.GetCardUnlockLevel(item.Id))
+			{
+				Type type2 = TypeFactory<Card>.TryGetType(item.Id);
+				if ((object)type2 != null)
+				{
+					yield return (type2, item);
+				}
+			}
+		}
+	}
+
+	internal static IEnumerable<(Type, ExhibitConfig)> EnumerateRollableExhibitTypes(int unlockLevel)
+	{
+		foreach (ExhibitConfig item in ExhibitConfig.AllConfig())
+		{
+			if (!item.IsDebug && unlockLevel >= ExpHelper.GetExhibitUnlockLevel(item.Id))
+			{
+				Type type = TypeFactory<Exhibit>.TryGetType(item.Id);
+				if ((object)type != null)
+				{
+					yield return (type, item);
+				}
+			}
+		}
+	}
+
+	public static IEnumerable<EnemyGroupEntry> EnumerateEnemyGroupEntries()
+	{
+		return EnemyGroupConfig.AllConfig().Select(CreateEnemyGroupEntryFromConfig);
+	}
+
+	public static IEnumerable<Type> EnumerateAdventureTypes()
+	{
+		return TypeFactory<Adventure>.AllTypes;
+	}
+
+	internal static IEnumerable<IDisplayWord> InternalEnumerateDisplayWords(GameRunController gameRun, Keyword keyword, IEnumerable<string> initEffects, bool verbose, Keyword? exceptKeywords = null)
+	{
+		int counter = 0;
+		HashSet<string> traveledTypes = new HashSet<string>();
+		Keyword traveledKeywords = Keyword.None;
+		Queue<IDisplayWord> queue = new Queue<IDisplayWord>();
+		foreach (Keyword item in Keywords.EnumerateComponents(keyword))
+		{
+			KeywordDisplayWord displayWord = Keywords.GetDisplayWord(item);
+			if (verbose || !displayWord.IsVerbose)
+			{
+				queue.Enqueue(displayWord);
+			}
+		}
+		if (initEffects != null)
+		{
+			foreach (string item2 in initEffects.Distinct())
+			{
+				StatusEffect statusEffect = TypeFactory<StatusEffect>.CreateInstance(item2);
+				if (verbose || !statusEffect.Config.IsVerbose)
+				{
+					statusEffect.GameRun = gameRun;
+					queue.Enqueue(statusEffect);
+				}
+			}
+		}
+		while (queue.Count > 0)
+		{
+			int num = counter + 1;
+			counter = num;
+			if (counter > 99)
+			{
+				throw new OverflowException("Too many references, traveled types = [" + ", ".Join(traveledTypes) + "]");
+			}
+			IDisplayWord front = queue.Dequeue();
+			if (exceptKeywords.HasValue)
+			{
+				Keyword valueOrDefault = exceptKeywords.GetValueOrDefault();
+				if (front is KeywordDisplayWord keywordDisplayWord)
+				{
+					if (!valueOrDefault.HasFlag(keywordDisplayWord.Keyword))
+					{
+						yield return front;
+					}
+					goto IL_01d9;
+				}
+			}
+			yield return front;
+			goto IL_01d9;
+			IL_01d9:
+			if (!(front is StatusEffect statusEffect2))
+			{
+				continue;
+			}
+			traveledTypes.Add(statusEffect2.Id);
+			foreach (Keyword item3 in Keywords.EnumerateComponents(statusEffect2.Config.Keywords))
+			{
+				if (!traveledKeywords.HasFlag(item3))
+				{
+					traveledKeywords |= item3;
+					KeywordDisplayWord displayWord2 = Keywords.GetDisplayWord(item3);
+					if (verbose || !displayWord2.IsVerbose)
+					{
+						queue.Enqueue(displayWord2);
+					}
+				}
+			}
+			foreach (string relativeEffect in statusEffect2.Config.RelativeEffects)
+			{
+				if (!traveledTypes.Contains(relativeEffect))
+				{
+					StatusEffect statusEffect3 = TypeFactory<StatusEffect>.CreateInstance(relativeEffect);
+					if (verbose || !statusEffect3.Config.IsVerbose)
+					{
+						statusEffect3.GameRun = gameRun;
+						queue.Enqueue(statusEffect3);
+					}
+				}
+			}
+		}
+	}
+}

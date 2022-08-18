@@ -1,0 +1,1876 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using Cysharp.Threading.Tasks;
+using DG.Tweening;
+using LBoL.Base.Extensions;
+using LBoL.ConfigData;
+using LBoL.Core;
+using LBoL.Core.Battle;
+using LBoL.Core.Battle.BattleActions;
+using LBoL.Core.Cards;
+using LBoL.Core.Units;
+using LBoL.EntityLib.EnemyUnits.Character;
+using LBoL.Presentation.Bullet;
+using LBoL.Presentation.Effect;
+using LBoL.Presentation.UI;
+using LBoL.Presentation.UI.Panels;
+using LBoL.Presentation.UI.Widgets;
+using Spine;
+using Spine.Unity;
+using UnityEngine;
+
+namespace LBoL.Presentation.Units;
+
+public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitView
+{
+	public enum ShootStatus
+	{
+		Idle,
+		Direct,
+		Complex
+	}
+
+	private enum ModelType
+	{
+		SingleSprite,
+		Spine,
+		Effect
+	}
+
+	private const float GuardEffectInterval = 0.2f;
+
+	private DamageInfo _damage;
+
+	private bool _hasBlock;
+
+	private bool _hasShield;
+
+	private string _shooterName;
+
+	private EffectWidget _shooterLoopEffect;
+
+	private Gun _complexFirstGun;
+
+	private Gun _gunInShooting;
+
+	private bool _shootCounting;
+
+	private float _shootTime;
+
+	private bool _shooterCounting;
+
+	private float _shooterTime;
+
+	private ShootStatus _status;
+
+	private Animator _animator;
+
+	private CircleCollider2D _circleCollider;
+
+	private bool _bothShield;
+
+	private bool _invincible;
+
+	private bool _hasFly;
+
+	private bool _hasBlink;
+
+	private bool _blinking;
+
+	private float _blinkTimer;
+
+	private const float BlinkMin = 2f;
+
+	private const float BlinkMax = 5f;
+
+	private bool _hasPose;
+
+	private bool _posing;
+
+	private float _poseTimer;
+
+	private const float PoseMin = 25f;
+
+	private const float PoseMax = 30f;
+
+	private ChatWidget _chatWidget;
+
+	private bool _isHidden;
+
+	private UnitStatusWidget _statusWidget;
+
+	private bool _flip;
+
+	private bool _selectingVisible;
+
+	[SerializeField]
+	[Header("Spine")]
+	private Transform rendererParent;
+
+	[SerializeField]
+	private SkeletonAnimation spineSkeleton;
+
+	[SerializeField]
+	[Header("Binding")]
+	private SpriteRenderer spriteRenderer;
+
+	[SerializeField]
+	private BoxCollider selectorCollider;
+
+	[Header("Points")]
+	[SerializeField]
+	private Transform pointsParent;
+
+	[SerializeField]
+	private Transform effectRoot;
+
+	[SerializeField]
+	private Transform effectRootIgnoreHiding;
+
+	[SerializeField]
+	private Transform chatPoint;
+
+	[SerializeField]
+	private Transform hitPoint;
+
+	[SerializeField]
+	private Transform hpBarPoint;
+
+	[SerializeField]
+	private Transform shooterPoint;
+
+	[SerializeField]
+	private Transform infoPoint;
+
+	[SerializeField]
+	[Header("Resource Ref")]
+	private RuntimeAnimatorController simpleUnitAnimatorController;
+
+	private string _unitName;
+
+	private ModelType _type;
+
+	private Vector2 _offset;
+
+	private bool _flipModel;
+
+	private Vector2 _boxSize;
+
+	private float _shieldRadius;
+
+	private float _blockRadius;
+
+	private Vector2 _hitPointV2;
+
+	private Vector2 _hpV2;
+
+	private float _hitRep;
+
+	private float _guardRep;
+
+	private float _hpLength;
+
+	private Vector2 _infoV2;
+
+	private Vector3 _selectV3;
+
+	private Vector2 _chatV2;
+
+	private Vector2 _spellV2;
+
+	private float _spellScale;
+
+	private Color[] _spellColors;
+
+	private Sprite _spellPortrait;
+
+	private List<float> _shootStartTimeList;
+
+	private List<Vector2> _shootPointV2List;
+
+	private List<Vector2> _shooterPointV2List;
+
+	private const string FallbackCharacter = "Koishi";
+
+	private UnitInfoWidget _infoWidget;
+
+	private readonly Dictionary<string, EffectWidget> _effectDictionary = new Dictionary<string, EffectWidget>();
+
+	private readonly List<EffectBulletView> _orbs = new List<EffectBulletView>(3);
+
+	private const float MoveTime = 0.1f;
+
+	public UnitView Target { get; set; }
+
+	public List<UnitView> Targets { get; set; } = new List<UnitView>();
+
+	public Collider2D ActiveCollider
+	{
+		get
+		{
+			if (gameObject == null || !gameObject.activeInHierarchy)
+			{
+				return null;
+			}
+			if (!_circleCollider.enabled)
+			{
+				return BoxCollider;
+			}
+			return _circleCollider;
+		}
+	}
+
+	public BoxCollider2D BoxCollider { get; private set; }
+
+	public HitType HitType { get; private set; }
+
+	public bool WillCrash { get; private set; }
+
+	public DamageInfo ComingDamage
+	{
+		set
+		{
+			_damage = value;
+			HitType = ((!_damage.IsGrazed) ? ((_damage.DamageBlocked > 0f) ? HitType.Block : ((_damage.DamageShielded > 0f) ? HitType.Shield : ((_damage.Damage > 0f) ? HitType.Body : (HasBlock ? HitType.Block : (HasShield ? HitType.Shield : HitType.Body))))) : HitType.Graze);
+			if (HitType == HitType.Block)
+			{
+				_bothShield = _damage.DamageShielded > 0f;
+			}
+			if (HitType == HitType.Block || HitType == HitType.Shield)
+			{
+				WillCrash = _damage.Damage > 0f;
+			}
+		}
+	}
+
+	private EffectWidget BlockEffect { get; set; }
+
+	private EffectWidget ShieldEffect { get; set; }
+
+	private bool HasShield
+	{
+		get
+		{
+			return _hasShield;
+		}
+		set
+		{
+			_hasShield = value;
+			ShieldEffect.gameObject.SetActive(value);
+		}
+	}
+
+	private bool HasBlock
+	{
+		get
+		{
+			return _hasBlock;
+		}
+		set
+		{
+			_hasBlock = value;
+			BlockEffect.gameObject.SetActive(value);
+		}
+	}
+
+	private bool Guarding { get; set; }
+
+	private float GuardTime { get; set; }
+
+	private float GuardEffectTime { get; set; }
+
+	private Coroutine GuardCoroutine { get; set; }
+
+	private bool Crashing { get; set; }
+
+	private Spine.AnimationState State { get; set; }
+
+	private bool UsingSpine { get; set; }
+
+	private List<string> AllAnimationNames { get; } = new List<string>();
+
+	private float LifeTime { get; set; }
+
+	private float SequenceTimer { get; set; }
+
+	private TrackEntry CurrentTrack { get; set; }
+
+	private List<Vector2> SequenceKeys { get; } = new List<Vector2>();
+
+	private int SequenceIndicator { get; set; }
+
+	private bool Sequencing { get; set; }
+
+	private float LastGuardTime { get; set; }
+
+	private float LastHitTime { get; set; }
+
+	public Action ClickHandler { get; set; }
+
+	public bool Flip
+	{
+		get
+		{
+			return _flip;
+		}
+		set
+		{
+			if (_flip != value)
+			{
+				_flip = value;
+				Transform transform = rendererParent.transform;
+				transform.localPosition = transform.localPosition.FlipX();
+				transform.localScale = transform.localScale.FlipX();
+				Transform transform2 = pointsParent.transform;
+				transform2.localScale = transform2.localScale.FlipX();
+			}
+		}
+	}
+
+	public bool IsHidden
+	{
+		get
+		{
+			return _isHidden;
+		}
+		set
+		{
+			if (_isHidden != value)
+			{
+				_isHidden = value;
+				if (value)
+				{
+					Hide();
+				}
+				else
+				{
+					Show();
+				}
+			}
+		}
+	}
+
+	public UnitStatusWidget StatusWidget
+	{
+		get
+		{
+			return _statusWidget;
+		}
+		set
+		{
+			if (_statusWidget != null)
+			{
+				UnityEngine.Object.Destroy(_statusWidget.gameObject);
+			}
+			_statusWidget = value;
+			if (value != null)
+			{
+				value.TargetTransform = hpBarPoint;
+			}
+		}
+	}
+
+	public ChatWidget ChatWidget
+	{
+		get
+		{
+			return _chatWidget;
+		}
+		set
+		{
+			if (_chatWidget != null)
+			{
+				UnityEngine.Object.Destroy(_chatWidget.gameObject);
+			}
+			_chatWidget = value;
+			if (value != null)
+			{
+				value.TargetTransform = chatPoint;
+			}
+		}
+	}
+
+	public Transform ChatPoint => chatPoint;
+
+	public Transform HitPoint => hitPoint;
+
+	public Transform EffectRoot => effectRoot;
+
+	public Collider SelectorCollider => selectorCollider;
+
+	public bool SelectingVisible
+	{
+		get
+		{
+			return _selectingVisible;
+		}
+		set
+		{
+			if (_selectingVisible != value)
+			{
+				_selectingVisible = value;
+				int outlineType = 0;
+				switch (_type)
+				{
+				case ModelType.SingleSprite:
+					outlineType = 0;
+					break;
+				case ModelType.Spine:
+					outlineType = 0;
+					break;
+				case ModelType.Effect:
+					outlineType = 1;
+					break;
+				}
+				HighlightManager.SetOutlineEnabled(spineSkeleton.transform.parent.gameObject, outlineType, value);
+				if (value)
+				{
+					ShowName();
+				}
+				else
+				{
+					HideName();
+				}
+			}
+		}
+	}
+
+	public Unit Unit { get; set; }
+
+	public int DieLargeExplode { get; private set; }
+
+	public UnitInfoWidget InfoWidget
+	{
+		get
+		{
+			return _infoWidget;
+		}
+		set
+		{
+			if (_infoWidget != null)
+			{
+				UnityEngine.Object.Destroy(_infoWidget);
+			}
+			_infoWidget = value;
+			if (value != null)
+			{
+				value.TargetTransform = infoPoint;
+			}
+		}
+	}
+
+	public int RootIndex { get; set; }
+
+	public int AngleIndex { get; set; }
+
+	public void Tick()
+	{
+		LifeTime += 1f / 60f;
+		if (_shootCounting)
+		{
+			_shootTime += 1f / 60f;
+			if (!_gunInShooting.LastWaveHitFlag && _gunInShooting.ForceHitTime.HasValue && _shootTime >= _gunInShooting.ForceHitTime)
+			{
+				if (_gunInShooting.ForceHitAnimation)
+				{
+					foreach (UnitView target in _gunInShooting.Targets)
+					{
+						target.Hit(lastWave: true);
+					}
+				}
+				_gunInShooting.LastWaveHit();
+			}
+		}
+		if (_shooterCounting)
+		{
+			_shooterTime += 1f / 60f;
+		}
+		if (!IsHidden)
+		{
+			if (_blinking)
+			{
+				_blinkTimer -= 1f / 60f;
+				if (_blinkTimer < 0f)
+				{
+					Blink();
+				}
+			}
+			if (_posing)
+			{
+				_poseTimer -= 1f / 60f;
+				if (_poseTimer < 0f)
+				{
+					Pose();
+				}
+			}
+		}
+		if (!Sequencing)
+		{
+			return;
+		}
+		if (CurrentTrack == null)
+		{
+			Sequencing = false;
+			SpineIdle(add: true);
+			return;
+		}
+		if (SequenceIndicator >= SequenceKeys.Count || CurrentTrack.IsComplete)
+		{
+			CurrentTrack.TimeScale = 1f;
+			Sequencing = false;
+			CurrentTrack = null;
+			SpineIdle(add: true);
+			return;
+		}
+		SequenceTimer += 1f / 60f;
+		Vector2 vector = SequenceKeys[SequenceIndicator];
+		if (SequenceTimer >= vector.x)
+		{
+			CurrentTrack.TimeScale = vector.y * 1f;
+			int sequenceIndicator = SequenceIndicator + 1;
+			SequenceIndicator = sequenceIndicator;
+		}
+	}
+
+	private void ShootTimeSwitch(bool on)
+	{
+		if (on)
+		{
+			_shootCounting = true;
+			_shootTime = 0f;
+		}
+		else
+		{
+			_shootCounting = false;
+		}
+	}
+
+	private void ShooterTimeSwitch(bool on)
+	{
+		if (on)
+		{
+			_shooterCounting = true;
+			_shooterTime = 0f;
+		}
+		else
+		{
+			_shootCounting = false;
+		}
+	}
+
+	public IEnumerator DieViewer()
+	{
+		StatusWidget.FadeOut();
+		yield return DieRunner();
+	}
+
+	private IEnumerator DieRunner()
+	{
+		string effectName = "UnitDeath";
+		float seconds = 1f;
+		int deathMode = DieLargeExplode;
+		if (!(Unit is EnemyUnit))
+		{
+			deathMode = 1;
+		}
+		switch (deathMode)
+		{
+		case 0:
+			effectName = "UnitDeathSmall";
+			seconds = 0.5f;
+			break;
+		case 1:
+			effectName = "UnitDeath";
+			seconds = 1f;
+			break;
+		case 2:
+			effectName = "UnitDeathLarge";
+			seconds = 1.8f;
+			break;
+		default:
+			Debug.Log(ToString() + "配置的DieLargeExplode未定义");
+			break;
+		}
+		EffectManager.CreateEffect(effectName, transform);
+		yield return new WaitForSeconds(seconds);
+		switch (deathMode)
+		{
+		case 0:
+			AudioManager.PlaySfx("UnitDeathExplodeSmall");
+			break;
+		case 1:
+			AudioManager.PlaySfx("UnitDeathExplode");
+			break;
+		case 2:
+			AudioManager.PlaySfx("UnitDeathExplodeLarge");
+			break;
+		}
+		Die();
+	}
+
+	public IEnumerator EscapeViewer()
+	{
+		StatusWidget.FadeOut();
+		yield return DOTween.Sequence().Append(transform.DOScaleX(-1f, 0.2f)).Append(transform.DOLocalMoveX(0.5f, 0.3f))
+			.SetEase(Ease.InSine)
+			.SetUpdate(isIndependentUpdate: true)
+			.SetAutoKill(autoKillOnCompletion: true)
+			.WaitForCompletion();
+		Escape();
+	}
+
+	public void WinBattle()
+	{
+		UpdateShield();
+	}
+
+	public IEnumerator SpellDeclare(string spellName)
+	{
+		if (!spellName.IsNullOrEmpty())
+		{
+			SpellDeclareHandler(spellName);
+			yield return new WaitForSeconds(2f);
+		}
+	}
+
+	private void SpellDeclareHandler(string spellName)
+	{
+		SpellAnimation();
+		AudioManager.PlaySfx("SpellDeclare");
+		SpellConfig spellConfig = SpellConfig.FromName(spellName);
+		if (spellConfig == null)
+		{
+			spellConfig = SpellConfig.FromName("未填写符卡名");
+			if (spellConfig == null)
+			{
+				throw new InvalidOperationException("丢失了默认SpellConfig字段");
+			}
+		}
+		SpellPanel panel = UiManager.GetPanel<SpellPanel>();
+		panel.SetSpellName(spellConfig.Title, spellConfig.Name);
+		panel.CallSpellDeclare(_spellPortrait, _spellColors ?? GetDefaultSpellColors(), _spellV2.x, _spellV2.y, _spellScale);
+	}
+
+	public IEnumerator TransformationViewer(int form)
+	{
+		Debug.Log($"Transformation to {form}");
+		yield return new WaitForSeconds(1f);
+		Debug.Log("Transformation end");
+	}
+
+	public IEnumerator Shoot(string gunName, GunType type)
+	{
+		Gun gun = GunManager.CreateGun(gunName);
+		SetGunByAnimation(gun);
+		gun.Aim(this, Target, Targets);
+		switch (type)
+		{
+		case GunType.Single:
+			yield return ShootDirect(gun);
+			break;
+		case GunType.First:
+			yield return ShootComplexStart(gun);
+			yield return ShootComplexFire(gun, first: true);
+			break;
+		case GunType.Middle:
+			yield return ShootComplexFire(gun);
+			break;
+		case GunType.Last:
+			yield return ShootComplexFire(gun);
+			yield return ShootComplexEnd();
+			break;
+		default:
+			throw new ArgumentOutOfRangeException("type", type, null);
+		}
+	}
+
+	public void PerformShoot(string gunName)
+	{
+		Gun gun = GunManager.CreateGun(gunName);
+		SetGunByAnimation(gun);
+		gun.Aim(this, Target, Targets);
+		StartCoroutine(PerformShootRunner(gun));
+	}
+
+	private IEnumerator PerformShootRunner(Gun gun)
+	{
+		yield return SpellDeclare(gun.Spell);
+		GunManager.GunShoot(gun);
+	}
+
+	private IEnumerator ShootDirect(Gun gun)
+	{
+		yield return SpellDeclare(gun.Spell);
+		if (_status == ShootStatus.Idle)
+		{
+			ShootStartActs(gun, ShootStatus.Direct);
+			_gunInShooting = GunManager.GunShoot(gun);
+			ShootEndActs(_gunInShooting, instant: false);
+			yield return StartCoroutine(WaitForShootEnd(_gunInShooting.ShootEnd));
+			ShowEndActs();
+		}
+		else
+		{
+			Debug.LogWarning("在多段射击过程中触发了另一次射击。");
+			yield return null;
+		}
+	}
+
+	private IEnumerator ShootComplexStart(Gun gun)
+	{
+		yield return SpellDeclare(gun.Spell);
+		if (_status == ShootStatus.Idle)
+		{
+			ShootStartActs(gun, ShootStatus.Complex);
+			yield return new WaitForSeconds(gun.StartTime);
+			ShooterTimeSwitch(on: true);
+		}
+		else
+		{
+			Debug.LogWarning("在多段射击过程中触发了另一次射击。");
+			yield return null;
+		}
+	}
+
+	private IEnumerator ShootComplexFire(Gun gun, bool first = false)
+	{
+		if (_status == ShootStatus.Complex)
+		{
+			_gunInShooting = GunManager.GunShoot(gun, instant: true);
+			if (first)
+			{
+				_complexFirstGun = _gunInShooting;
+			}
+			yield return StartCoroutine(WaitForShootEnd(_gunInShooting.ShootEnd));
+		}
+		else
+		{
+			Debug.LogWarning("在多段射击过程中触发了另一次射击。");
+			yield return null;
+		}
+	}
+
+	private IEnumerator ShootComplexEnd()
+	{
+		if (_status == ShootStatus.Complex)
+		{
+			yield return new WaitUntil(() => _shooterTime > 0.3f);
+			ShooterTimeSwitch(on: false);
+			ShootEndActs(_complexFirstGun, instant: true);
+			yield return new WaitForSeconds(0.3f);
+			ShowEndActs();
+		}
+		else
+		{
+			Debug.LogWarning("在多段射击过程中触发了另一次射击。");
+			yield return null;
+		}
+	}
+
+	public IEnumerator ForceEndShoot()
+	{
+		if (_status == ShootStatus.Complex)
+		{
+			yield return ShootComplexForceEnd();
+		}
+	}
+
+	private IEnumerator ShootComplexForceEnd()
+	{
+		if (_status == ShootStatus.Complex)
+		{
+			yield return new WaitForSeconds(0.1f);
+			ShooterTimeSwitch(on: false);
+			ShootEndActs(_gunInShooting, instant: true);
+			yield return new WaitForSeconds(0.3f);
+			ShowEndActs();
+			yield break;
+		}
+		throw new InvalidOperationException("ComplexForceEnd called in wrong ShootType.");
+	}
+
+	private IEnumerator WaitForShootEnd(float shootEnd)
+	{
+		float shootMinTime = Mathf.Max(shootEnd, 0.1f);
+		ShootTimeSwitch(on: true);
+		yield return new WaitUntil(() => (_shootTime > shootMinTime && _gunInShooting.LastWaveHitFlag) || _shootTime > 5f);
+		ShootTimeSwitch(on: false);
+	}
+
+	private EffectWidget SpawnShooter(string shooterName, float delay)
+	{
+		_shooterName = shooterName;
+		Transform trans = shooterPoint;
+		EffectManager.CreateEffect("Shooter" + shooterName + "Start", trans, local: true);
+		return EffectManager.CreateEffect("Shooter" + shooterName + "Loop", trans, delay, 0f, local: true);
+	}
+
+	private void DestroyShooter()
+	{
+		if (_shooterName != null)
+		{
+			Transform trans = shooterPoint;
+			UnityEngine.Object.Destroy(_shooterLoopEffect.gameObject);
+			EffectManager.CreateEffect("Shooter" + _shooterName + "End", trans, local: true);
+			_shooterName = null;
+		}
+	}
+
+	private void ShootStartActs(Gun gun, ShootStatus status)
+	{
+		_status = status;
+		if (gun.Shooter != null && gun.Shooter != "Direct")
+		{
+			_shooterLoopEffect = SpawnShooter(gun.Shooter, gun.StartTime);
+		}
+		if (!gun.HasAnimation)
+		{
+			return;
+		}
+		if (gun.Sequence.IsNullOrEmpty())
+		{
+			ShootStartAnimation(gun.Animation);
+			return;
+		}
+		SequenceConfig sequenceConfig = SequenceConfig.FromId(gun.Sequence);
+		if (sequenceConfig == null)
+		{
+			ShootStartAnimation(gun.Animation);
+			return;
+		}
+		List<float> list = sequenceConfig.KeyTime.ToList();
+		List<float> list2 = sequenceConfig.Speed.ToList();
+		float num = list[0];
+		List<float> list3 = new List<float> { num };
+		for (int i = 1; i < list.Count; i++)
+		{
+			float num2 = Mathf.Max(list[i] - list[i - 1], 0f);
+			num += num2 / list2[i - 1];
+			list3.Add(num);
+		}
+		ShootStartAnimation(sequenceConfig.Animation, list3, list2);
+	}
+
+	private void ShootEndActs(Gun gun, bool instant)
+	{
+		StartCoroutine(ShootEndActsRunner(gun, instant));
+	}
+
+	private IEnumerator ShootEndActsRunner(Gun gun, bool instant)
+	{
+		if (!instant)
+		{
+			yield return new WaitForSeconds(Mathf.Max(gun.ShootEnd, 0.5f));
+		}
+		DestroyShooter();
+		if (gun.HasAnimation)
+		{
+			ShootEndAnimation(gun.Animation);
+		}
+	}
+
+	private void ShowEndActs()
+	{
+		_gunInShooting = null;
+		_status = ShootStatus.Idle;
+	}
+
+	public IEnumerator GainBlockShieldToSelfViewer(CastBlockShieldAction action)
+	{
+		bool shield = action.Args.Shield > 0f;
+		bool block = action.Args.Block > 0f;
+		ActionCause cause = action.Cause;
+		if (cause == ActionCause.Card || cause == ActionCause.Us || cause == ActionCause.EnemyAction)
+		{
+			if (action.Cast)
+			{
+				yield return CastShieldToSelf(shield, block);
+			}
+			else
+			{
+				yield return GainShieldToSelf(shield, block);
+			}
+		}
+		else
+		{
+			yield return GainShieldToSelf(shield, block);
+		}
+	}
+
+	private IEnumerator CastShieldToSelf(bool shield, bool block)
+	{
+		DefendAnimation();
+		yield return new WaitForSeconds(0.2f);
+		if (shield)
+		{
+			CreateLocalShieldEffect("CastShield");
+		}
+		else if (block)
+		{
+			CreateLocalShieldEffect("CastBlock", isShield: false);
+		}
+		AudioManager.PlaySfx("ShieldCast");
+		yield return new WaitForSeconds(0.2f);
+		UpdateShield();
+		yield return new WaitForSeconds(0.1f);
+	}
+
+	private IEnumerator GainShieldToSelf(bool shield, bool block)
+	{
+		if (shield)
+		{
+			CreateLocalShieldEffect("GainShield");
+		}
+		if (block)
+		{
+			CreateLocalShieldEffect("GainBlock", isShield: false);
+		}
+		AudioManager.PlaySfx("ShieldCast");
+		yield return new WaitForSeconds(0.2f);
+		UpdateShield();
+		yield return new WaitForSeconds(0.1f);
+	}
+
+	public void CastShieldToOther(bool cast = true)
+	{
+		if (cast)
+		{
+			DefendAnimation();
+		}
+	}
+
+	public IEnumerator ReceiveShieldViewer(CastBlockShieldAction action)
+	{
+		bool shield = action.Args.Shield > 0f;
+		bool block = action.Args.Block > 0f;
+		if (action.Cast)
+		{
+			yield return new WaitForSeconds(0.2f);
+		}
+		AudioManager.PlaySfx("ShieldCast");
+		if (shield)
+		{
+			CreateLocalShieldEffect("CastShield");
+		}
+		else if (block)
+		{
+			CreateLocalShieldEffect("CastBlock", isShield: false);
+		}
+		yield return new WaitForSeconds(0.2f);
+		UpdateShield();
+		yield return new WaitForSeconds(0.1f);
+	}
+
+	public IEnumerator LoseBlockShieldViewer(LoseBlockShieldAction action)
+	{
+		UpdateShield();
+		bool flag = false;
+		bool flag2 = false;
+		if (action.Args.Shield != 0f && Unit.Shield == 0)
+		{
+			flag = true;
+		}
+		if (action.Args.Block != 0f && Unit.Block == 0)
+		{
+			flag2 = true;
+		}
+		if (flag | flag2)
+		{
+			yield return LoseShield(flag, flag2);
+		}
+	}
+
+	private IEnumerator LoseShield(bool shield, bool block)
+	{
+		if (shield)
+		{
+			CreateLocalShieldEffect("LoseShield");
+		}
+		if (block)
+		{
+			CreateLocalShieldEffect("LoseBlock", isShield: false);
+		}
+		yield return new WaitForSeconds(0.1f);
+	}
+
+	private void UpdateShield()
+	{
+		HasShield = Unit.Shield != 0;
+		HasBlock = Unit.Block != 0;
+		if (HasBlock || HasShield)
+		{
+			BoxCollider.enabled = false;
+			_circleCollider.enabled = true;
+		}
+		else
+		{
+			BoxCollider.enabled = true;
+			_circleCollider.enabled = false;
+		}
+		if (HasBlock)
+		{
+			_circleCollider.radius = _blockRadius;
+		}
+		else if (HasShield)
+		{
+			_circleCollider.radius = _shieldRadius;
+		}
+		StatusWidget.OnBlockShieldChanged();
+	}
+
+	private EffectWidget CreateEternalShieldEffect(string effectName, bool isShield = true)
+	{
+		EffectWidget effectWidget = EffectManager.CreateEffect(effectName, effectRoot, 0f, null, local: true, startActive: false);
+		EffectManager.ModifyEffect(effectWidget, isShield ? _shieldRadius : _blockRadius);
+		return effectWidget;
+	}
+
+	private void CreateLocalShieldEffect(string effectName, bool isShield = true)
+	{
+		EffectManager.ModifyEffect(EffectManager.CreateEffect(effectName, effectRoot, local: true), isShield ? _shieldRadius : _blockRadius);
+	}
+
+	public void Hit(bool lastWave = false)
+	{
+		switch (HitType)
+		{
+		case HitType.Graze:
+			GrazeAnimation();
+			break;
+		case HitType.Block:
+			HitBlock(lastWave);
+			break;
+		case HitType.Shield:
+			HitShield(lastWave);
+			break;
+		case HitType.Body:
+			HitAnimation();
+			break;
+		default:
+			throw new ArgumentOutOfRangeException();
+		}
+	}
+
+	private void HitBlock(bool lastWave)
+	{
+		if (WillCrash)
+		{
+			if (Crashing | lastWave)
+			{
+				Crash(_bothShield, block: true);
+			}
+			else
+			{
+				Guard(_bothShield, block: true);
+			}
+		}
+		else
+		{
+			Guard(_bothShield, block: true);
+		}
+	}
+
+	private void HitShield(bool lastWave)
+	{
+		if (WillCrash)
+		{
+			if (Crashing | lastWave)
+			{
+				Crash(shield: true, block: false);
+			}
+			else
+			{
+				Guard(shield: true, block: false);
+			}
+		}
+		else
+		{
+			Guard(shield: true, block: false);
+		}
+	}
+
+	private void Guard(bool shield, bool block)
+	{
+		GuardAnimation();
+		GuardTime = 0f;
+		if (Guarding)
+		{
+			if (GuardEffectTime > 0.2f)
+			{
+				PlayGuardEffect(shield, block);
+			}
+		}
+		else
+		{
+			GuardCoroutine = StartCoroutine(GuardRunner(shield, block));
+		}
+	}
+
+	private IEnumerator GuardRunner(bool shield, bool block)
+	{
+		Guarding = true;
+		PlayGuardEffect(shield, block);
+		while (GuardTime < 0.3f)
+		{
+			GuardTime += Time.deltaTime;
+			GuardEffectTime += Time.deltaTime;
+			yield return null;
+		}
+		Guarding = false;
+	}
+
+	private void PlayGuardEffect(bool shield, bool block)
+	{
+		GuardEffectTime = 0f;
+		if (shield)
+		{
+			CreateLocalShieldEffect("ShieldActive");
+		}
+		if (block)
+		{
+			CreateLocalShieldEffect("BlockActive", isShield: false);
+		}
+	}
+
+	private void Crash(bool shield, bool block)
+	{
+		if (Guarding)
+		{
+			StopCoroutine(GuardCoroutine);
+			Guarding = false;
+		}
+		if (!Crashing)
+		{
+			StartCoroutine(CrashRunner(shield, block));
+		}
+	}
+
+	private IEnumerator CrashRunner(bool shield, bool block)
+	{
+		Crashing = true;
+		CrashAnimation();
+		UpdateShield();
+		AudioManager.PlaySfx("ShieldCrash");
+		if (shield)
+		{
+			CreateLocalShieldEffect("CrashShield");
+		}
+		if (block)
+		{
+			CreateLocalShieldEffect("CrashBlock", isShield: false);
+		}
+		yield return new WaitForSeconds(0.35f);
+		HitType = HitType.Body;
+		Crashing = false;
+	}
+
+	public void HitEnd()
+	{
+		if (WillCrash)
+		{
+			UpdateShield();
+			return;
+		}
+		bool hasShield = HasShield;
+		bool hasBlock = HasBlock;
+		UpdateShield();
+		bool num = hasShield && !HasShield;
+		bool flag = hasBlock && !HasBlock;
+		if (num)
+		{
+			CreateLocalShieldEffect("LoseShield");
+		}
+		if (flag)
+		{
+			CreateLocalShieldEffect("LoseBlock", isShield: false);
+		}
+	}
+
+	private void UseSpine()
+	{
+		if (UsingSpine)
+		{
+			return;
+		}
+		UsingSpine = true;
+		rendererParent.gameObject.SetActive(value: true);
+		spineSkeleton.gameObject.SetActive(value: true);
+		spriteRenderer.gameObject.SetActive(value: false);
+		State = spineSkeleton.state;
+		State.Event += OnEvent;
+		AllAnimationNames.Clear();
+		foreach (Spine.Animation animation in State.Data.SkeletonData.Animations)
+		{
+			AllAnimationNames.Add(animation.Name);
+		}
+		if (!AllAnimationNames.Contains("idle"))
+		{
+			throw new InvalidOperationException(_unitName + " has no idle animation!");
+		}
+		if (AllAnimationNames.Contains("blink"))
+		{
+			_hasBlink = true;
+		}
+		if (AllAnimationNames.Contains("pose1"))
+		{
+			_hasPose = true;
+		}
+		if (AllAnimationNames.Contains("fly"))
+		{
+			_hasFly = true;
+		}
+		SpineIdle();
+	}
+
+	private void OnEvent(TrackEntry trackEntry, Spine.Event e)
+	{
+		AudioManager.PlaySfx(e.Data.Name);
+	}
+
+	public void PlayUnityAnime(string animationName, float delay)
+	{
+		StartCoroutine(CoPlayUnityAnime(animationName, delay));
+	}
+
+	private IEnumerator CoPlayUnityAnime(string animationName, float delay)
+	{
+		yield return new WaitForSeconds(delay);
+		SetTrigger(animationName);
+	}
+
+	public void PlayAnimation(string animationName)
+	{
+		SetAnimation(animationName);
+		spineSkeleton.Update(0f);
+	}
+
+	private void SetAnimation(string order, float speed = 1f)
+	{
+		speed *= 1f;
+		if (UsingSpine)
+		{
+			CurrentTrack = null;
+			if (_hasBlink)
+			{
+				StopBlinking();
+			}
+			if (_hasPose)
+			{
+				StopPosing();
+			}
+			order = order.ToLower();
+			if (AllAnimationNames.Contains(order))
+			{
+				State.SetAnimation(1, order, loop: false).TimeScale = speed;
+				SpineIdle(add: true);
+				return;
+			}
+			string text = null;
+			string text2 = order;
+			for (int i = 0; i < text2.Length; i++)
+			{
+				char c = text2[i];
+				if (!char.IsNumber(c))
+				{
+					text += c;
+				}
+			}
+			if (AllAnimationNames.Contains(text))
+			{
+				State.SetAnimation(1, text, loop: false).TimeScale = speed;
+				SpineIdle(add: true);
+			}
+			else
+			{
+				Debug.LogWarning(name + " has no animation: " + order);
+			}
+		}
+		else
+		{
+			SetTrigger(order);
+		}
+	}
+
+	private void SpineIdle(bool add = false)
+	{
+		if (add)
+		{
+			State.AddAnimation(1, "idle", loop: true, 0f).TimeScale = 1f;
+		}
+		else
+		{
+			State.SetAnimation(1, "idle", loop: true).TimeScale = 1f;
+		}
+		if (_hasBlink)
+		{
+			StartBlinking();
+		}
+		if (_hasPose)
+		{
+			StartPosing();
+		}
+		if (_hasFly)
+		{
+			State.SetAnimation(2, "fly", loop: true);
+		}
+	}
+
+	private void StartBlinking()
+	{
+		_blinkTimer = UnityEngine.Random.Range(2f, 5f);
+		_blinking = true;
+	}
+
+	private void StopBlinking()
+	{
+		_blinking = false;
+	}
+
+	private void Blink()
+	{
+		_blinkTimer = UnityEngine.Random.Range(2f, 5f);
+		State.SetAnimation(0, "blink", loop: false);
+	}
+
+	private void StartPosing()
+	{
+		_poseTimer = UnityEngine.Random.Range(25f, 30f);
+		_posing = true;
+	}
+
+	private void StopPosing()
+	{
+		_posing = false;
+	}
+
+	private void Pose()
+	{
+		SetAnimation("pose1");
+	}
+
+	private void ShootStartAnimation(string order, float speed = 1f)
+	{
+		List<float> keyTimes = new List<float> { 0f };
+		List<float> speeds = new List<float> { 1f };
+		ShootStartAnimation(order, keyTimes, speeds);
+	}
+
+	private void ShootStartAnimation(string order, List<float> keyTimes, List<float> speeds)
+	{
+		_invincible = true;
+		if (UsingSpine)
+		{
+			CurrentTrack = null;
+			order = order.ToLower();
+			if (AllAnimationNames.Contains(order + "start"))
+			{
+				float timeScale = 1f;
+				if (speeds.Count > 0)
+				{
+					timeScale = speeds[0];
+				}
+				State.SetAnimation(1, order + "start", loop: false).TimeScale = timeScale;
+				State.AddAnimation(1, order + "loop", loop: true, 0f);
+			}
+			else if (AllAnimationNames.Contains(order))
+			{
+				TrackEntry trackEntry = State.SetAnimation(1, order, loop: false);
+				trackEntry.TimeScale = 1f;
+				StartSequence(trackEntry, keyTimes, speeds);
+			}
+			else
+			{
+				Debug.LogError(name + " has no animation: " + order);
+			}
+		}
+		else
+		{
+			SetTrigger(order);
+		}
+	}
+
+	private void StartSequence(TrackEntry track, List<float> keyTimes, List<float> speeds)
+	{
+		CurrentTrack = track;
+		SequenceKeys.Clear();
+		if (keyTimes.Count > 0)
+		{
+			for (int i = 0; i < keyTimes.Count; i++)
+			{
+				float num = speeds.TryGetValue(i);
+				if (num <= 0f)
+				{
+					num = 1f;
+				}
+				SequenceKeys.Add(new Vector2(keyTimes[i], num));
+			}
+			SequenceTimer = 0f;
+			SequenceIndicator = 0;
+			Sequencing = true;
+			return;
+		}
+		throw new InvalidOperationException("Sequence has no keys.");
+	}
+
+	private void ShootEndAnimation(string order, float speed = 1f)
+	{
+		_invincible = false;
+		if (UsingSpine)
+		{
+			CurrentTrack = null;
+			order = order.ToLower();
+			if (AllAnimationNames.Contains(order + "end"))
+			{
+				State.SetAnimation(1, order + "end", loop: false).TimeScale = speed;
+			}
+			SpineIdle(add: true);
+		}
+		else if (order == "shoot1")
+		{
+			SetTrigger("shoot1end");
+		}
+	}
+
+	private void DefendAnimation()
+	{
+		SetAnimation("defend");
+	}
+
+	private void GrazeAnimation()
+	{
+		if (!_invincible)
+		{
+			SetAnimation("graze");
+		}
+	}
+
+	private void GuardAnimation()
+	{
+		if (!_invincible && LifeTime - LastGuardTime > _guardRep)
+		{
+			SetAnimation("guard");
+			LastGuardTime = LifeTime;
+		}
+	}
+
+	private void CrashAnimation()
+	{
+		if (!_invincible)
+		{
+			SetAnimation("crash");
+		}
+	}
+
+	private void HitAnimation()
+	{
+		if (!_invincible && LifeTime - LastHitTime > _hitRep)
+		{
+			SetAnimation("hit");
+			LastHitTime = LifeTime;
+		}
+	}
+
+	private void SpellAnimation()
+	{
+		SetAnimation("spell");
+	}
+
+	private void SetTrigger(string triggerName)
+	{
+		_animator.SetTrigger(triggerName);
+	}
+
+	public void FadeInStatus()
+	{
+		StatusWidget.FadeIn();
+		InfoWidget.FadeIn();
+	}
+
+	public void FadeOutStatus()
+	{
+		StatusWidget.FadeOut();
+		InfoWidget.FadeOut();
+	}
+
+	public void Awake()
+	{
+		SelectingVisible = false;
+		_isHidden = false;
+		IsHidden = true;
+		_status = ShootStatus.Idle;
+		_animator = GetComponent<Animator>();
+		BoxCollider = GetComponent<BoxCollider2D>();
+		_circleCollider = GetComponent<CircleCollider2D>();
+	}
+
+	public void OnDestroy()
+	{
+		if (_statusWidget != null)
+		{
+			UnityEngine.Object.Destroy(_statusWidget.gameObject);
+		}
+		if (_chatWidget != null)
+		{
+			UnityEngine.Object.Destroy(_chatWidget.gameObject);
+		}
+		if ((bool)_infoWidget)
+		{
+			UnityEngine.Object.Destroy(_infoWidget.gameObject);
+		}
+	}
+
+	private void Hide()
+	{
+		rendererParent.gameObject.SetActive(value: false);
+		effectRoot.gameObject.SetActive(value: false);
+		if ((bool)_statusWidget)
+		{
+			_statusWidget.gameObject.SetActive(value: false);
+		}
+		if ((bool)_infoWidget)
+		{
+			_infoWidget.gameObject.SetActive(value: false);
+		}
+	}
+
+	private void Show()
+	{
+		rendererParent.gameObject.SetActive(value: true);
+		effectRoot.gameObject.SetActive(value: true);
+		if ((bool)_statusWidget)
+		{
+			_statusWidget.gameObject.SetActive(value: true);
+		}
+		if ((bool)_infoWidget)
+		{
+			_infoWidget.gameObject.SetActive(value: true);
+		}
+	}
+
+	private void Die()
+	{
+		rendererParent.gameObject.SetActive(value: false);
+		effectRoot.gameObject.SetActive(value: false);
+		effectRootIgnoreHiding.gameObject.SetActive(value: false);
+		selectorCollider.gameObject.SetActive(value: false);
+		if ((bool)_statusWidget)
+		{
+			UnityEngine.Object.Destroy(_statusWidget.gameObject);
+		}
+		if ((bool)_infoWidget)
+		{
+			UnityEngine.Object.Destroy(_infoWidget.gameObject);
+		}
+	}
+
+	private void Escape()
+	{
+		rendererParent.gameObject.SetActive(value: false);
+		effectRoot.gameObject.SetActive(value: false);
+		effectRootIgnoreHiding.gameObject.SetActive(value: false);
+		selectorCollider.gameObject.SetActive(value: false);
+		if ((bool)_statusWidget)
+		{
+			UnityEngine.Object.Destroy(_statusWidget.gameObject);
+		}
+		if ((bool)_infoWidget)
+		{
+			UnityEngine.Object.Destroy(_infoWidget.gameObject);
+		}
+	}
+
+	public void Event_OnPointerEnter()
+	{
+		ShowName();
+	}
+
+	public void Event_OnPointerExit()
+	{
+		HideName();
+	}
+
+	public void Event_OnPointerClick()
+	{
+		Clicked();
+	}
+
+	private void ShowName()
+	{
+		if (_infoWidget != null)
+		{
+			_infoWidget.IncreaseHoveringLevel();
+		}
+	}
+
+	private void HideName()
+	{
+		if (_infoWidget != null)
+		{
+			_infoWidget.DecreaseHoveringLevel();
+		}
+	}
+
+	private void Clicked()
+	{
+		ClickHandler?.Invoke();
+	}
+
+	public void Chat(string content, float time, ChatWidget.CloudType type = ChatWidget.CloudType.LeftThink, float delay = 0f)
+	{
+		if (_chatWidget == null)
+		{
+			_chatWidget = UiManager.GetPanel<UnitStatusHud>().CreateChatWidget(this);
+		}
+		_chatWidget.Chat(content, time, delay, type);
+	}
+
+	private Color[] GetDefaultSpellColors()
+	{
+		Debug.LogError(_unitName + " has no spell color in config");
+		return new Color[4]
+		{
+			new Color32(104, 15, 5, byte.MaxValue),
+			new Color32(byte.MaxValue, 46, 72, byte.MaxValue),
+			new Color32(74, 0, 1, 150),
+			new Color32(byte.MaxValue, 46, 72, byte.MaxValue)
+		};
+	}
+
+	public async UniTask LoadUnitModelAsync(string modelName, bool player = false)
+	{
+		UnitModelConfig config = UnitModelConfig.FromName(modelName);
+		if (config != null)
+		{
+			_unitName = config.Name;
+			_type = (ModelType)config.Type;
+			_offset = config.Offset;
+			_flipModel = config.Flip;
+			DieLargeExplode = config.DieLargeExplode;
+			_boxSize = config.Box;
+			_shieldRadius = config.Shield;
+			_blockRadius = config.Block;
+			_hitPointV2 = config.Hit;
+			_hpV2 = config.Hp;
+			_hitRep = config.HitRep;
+			_guardRep = config.GuardRep;
+			_hpLength = config.HpLength;
+			_infoV2 = config.Info;
+			_selectV3 = new Vector3(config.Select.x, config.Select.y, 1f);
+			_chatV2 = config.Chat;
+			_spellV2 = config.SpellPosition;
+			_spellScale = config.SpellScale;
+			IReadOnlyList<Color32> spellColor = config.SpellColor;
+			_spellColors = ((spellColor.Count == 0) ? null : ((IEnumerable<Color32>)spellColor).Select((Func<Color32, Color>)((Color32 c) => c)).ToArray());
+			BoxCollider.size = _boxSize;
+			_circleCollider.radius = _shieldRadius;
+			selectorCollider.size = _selectV3;
+			BoxCollider.enabled = true;
+			_circleCollider.enabled = false;
+			ShieldEffect = CreateEternalShieldEffect("Shield");
+			BlockEffect = CreateEternalShieldEffect("Block", isShield: false);
+			UpdateShield();
+			chatPoint.localPosition = new Vector3(_chatV2.x, _chatV2.y);
+			hitPoint.localPosition = new Vector3(_hitPointV2.x, _hitPointV2.y);
+			hpBarPoint.localPosition = new Vector3(_hpV2.x, _hpV2.y);
+			_shootStartTimeList = config.ShootStartTime.ToList();
+			_shootPointV2List = config.ShootPoint.ToList();
+			_shooterPointV2List = config.ShooterPoint.ToList();
+			try
+			{
+				Sprite spellPortrait = ((!config.HasSpellPortrait) ? null : (await ResourcesHelper.LoadSpellPortraitAsync(_unitName)));
+				_spellPortrait = spellPortrait;
+			}
+			catch
+			{
+				Debug.LogError("[UnitView] Cannot load spell portrait for " + _unitName);
+			}
+			switch (_type)
+			{
+			case ModelType.SingleSprite:
+			{
+				RuntimeAnimatorController runtimeAnimatorController2 = UnityEngine.Object.Instantiate(simpleUnitAnimatorController);
+				_animator.runtimeAnimatorController = runtimeAnimatorController2;
+				rendererParent.localPosition += new Vector3(_offset.x, _offset.y);
+				if (_flipModel)
+				{
+					Transform transform2 = this.spriteRenderer.transform;
+					transform2.localScale = transform2.localScale.FlipX();
+				}
+				try
+				{
+					SpriteRenderer spriteRenderer = this.spriteRenderer;
+					spriteRenderer.sprite = await ResourcesHelper.LoadSimpleUnitSpriteAsync(modelName);
+					this.spriteRenderer.gameObject.SetActive(value: true);
+				}
+				catch (Exception ex)
+				{
+					Debug.LogError("Cannot load sprite unit " + modelName + ", using Koishi\n  Error: " + ex.Message);
+					_offset = UnitModelConfig.FromName("Koishi").Offset;
+					await LoadSpineAsync("Koishi");
+				}
+				break;
+			}
+			case ModelType.Spine:
+				await LoadSpineAsync(modelName);
+				break;
+			case ModelType.Effect:
+			{
+				RuntimeAnimatorController runtimeAnimatorController = UnityEngine.Object.Instantiate(simpleUnitAnimatorController);
+				_animator.runtimeAnimatorController = runtimeAnimatorController;
+				rendererParent.localPosition += new Vector3(_offset.x, _offset.y);
+				if (_flipModel)
+				{
+					Transform transform = this.spriteRenderer.transform;
+					transform.localScale = transform.localScale.FlipX();
+				}
+				this.spriteRenderer.enabled = false;
+				EffectManager.CreateEffect(config.EffectName, this.spriteRenderer.transform, local: true);
+				this.spriteRenderer.gameObject.SetActive(value: true);
+				break;
+			}
+			default:
+				throw new ArgumentOutOfRangeException();
+			}
+			if (player)
+			{
+				name = _unitName + "(Player)";
+			}
+			else
+			{
+				name = _unitName + "(Enemy)";
+				_statusWidget.BarLength = _hpLength;
+				Flip = true;
+			}
+		}
+		else
+		{
+			Debug.LogError("No such unit model name: " + modelName);
+		}
+		infoPoint.localPosition = new Vector3(_infoV2.x, _infoV2.y);
+	}
+
+	public void SetPlayerHpBarLength(int maxHp)
+	{
+		_statusWidget.SetPlayerHpBarLength(maxHp);
+	}
+
+	private async UniTask LoadSpineAsync(string characterName)
+	{
+		SkeletonDataAsset skeletonDataAsset = await ResourcesHelper.LoadSpineUnitAsync(characterName);
+		spineSkeleton.skeletonDataAsset = skeletonDataAsset;
+		UseSpine();
+		rendererParent.localPosition += new Vector3(_offset.x, _offset.y);
+		if (_flipModel)
+		{
+			Transform transform = spineSkeleton.transform;
+			transform.localScale = transform.localScale.FlipX();
+		}
+	}
+
+	private void SetGunByAnimation(Gun gun)
+	{
+		bool flag = false;
+		string animation;
+		if (gun.Sequence.IsNullOrEmpty())
+		{
+			animation = gun.Animation;
+		}
+		else
+		{
+			SequenceConfig sequenceConfig = SequenceConfig.FromId(gun.Sequence);
+			if (sequenceConfig == null)
+			{
+				throw new InvalidOperationException("Lacking of Sequence: " + gun.Sequence);
+			}
+			animation = sequenceConfig.Animation;
+			gun.StartTime = sequenceConfig.StartTime;
+			flag = true;
+		}
+		int index = animation switch
+		{
+			"shoot2" => 1, 
+			"shoot3" => 2, 
+			"shoot4" => 3, 
+			_ => 0, 
+		};
+		if (!flag)
+		{
+			gun.StartTime = _shootStartTimeList.TryGetValue(index);
+		}
+		gun.ShootV2 = (Flip ? _shootPointV2List.TryGetValue(index).FlipX() : _shootPointV2List.TryGetValue(index));
+		shooterPoint.localPosition = _shooterPointV2List.TryGetValue(index);
+		gun.transform.position = transform.position + (Vector3)gun.ShootV2;
+	}
+
+	public void PlayEffectOneShot(string effectName, float delay)
+	{
+		EffectManager.CreateEffect(effectName, effectRoot, delay, null, local: true);
+	}
+
+	public void PlayEffectLoop(string effectName)
+	{
+		if (_effectDictionary.ContainsKey(effectName))
+		{
+			Debug.LogError("There is an other Effect in Dictionary with same effectName, don't support play dupes.");
+			return;
+		}
+		EffectWidget value = EffectManager.CreateEffect(effectName, effectRoot, local: true);
+		_effectDictionary.Add(effectName, value);
+	}
+
+	public bool TryPlayEffectLoop(string effectName)
+	{
+		if (_effectDictionary.ContainsKey(effectName))
+		{
+			return false;
+		}
+		EffectWidget value = EffectManager.CreateEffect(effectName, effectRoot, local: true);
+		_effectDictionary.Add(effectName, value);
+		return true;
+	}
+
+	public void SendEffectMessage(string effectName, string message, object args)
+	{
+		if (!_effectDictionary.TryGetValue(effectName, out var value))
+		{
+			Debug.LogWarning("[UnitView]: Cannot find effect " + effectName + " in effect table of " + name);
+		}
+		else
+		{
+			value.SendMessage(message, args, SendMessageOptions.DontRequireReceiver);
+		}
+	}
+
+	public void EndEffectLoop(string effectName)
+	{
+		if (_effectDictionary.ContainsKey(effectName))
+		{
+			UnityEngine.Object.Destroy(_effectDictionary[effectName].gameObject);
+			_effectDictionary.Remove(effectName);
+		}
+		else
+		{
+			Debug.LogWarning("There is no such Effect in Dictionary: " + effectName);
+		}
+	}
+
+	public void SetOrb(string effectName, int orbitIndex)
+	{
+		RinOrb eb = RinOrb.CreateRinOrb(effectName, orbitIndex);
+		Transform parent = effectRoot;
+		EffectBulletView item = EffectManager.CreateEffectBullet(eb, default, parent);
+		_orbs.Add(item);
+	}
+
+	public IEnumerator MoveOrbToEnemy(EnemyUnit enemy)
+	{
+		yield return new WaitForSeconds(0.1f);
+	}
+
+	public IEnumerator RecycleOrb()
+	{
+		yield return new WaitForSeconds(0.1f);
+	}
+}

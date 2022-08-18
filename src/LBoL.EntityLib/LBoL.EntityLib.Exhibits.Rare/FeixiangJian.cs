@@ -1,0 +1,22 @@
+using System.Collections.Generic;
+using JetBrains.Annotations;
+using LBoL.Core;
+using LBoL.Core.Battle;
+using LBoL.Core.Battle.BattleActions;
+
+namespace LBoL.EntityLib.Exhibits.Rare;
+
+[UsedImplicitly]
+public sealed class FeixiangJian : Exhibit
+{
+	protected override void OnEnterBattle()
+	{
+		ReactBattleEvent(Battle.Player.TurnStarted, OnPlayerTurnStarted);
+	}
+
+	private IEnumerable<BattleAction> OnPlayerTurnStarted(UnitEventArgs args)
+	{
+		NotifyActivating();
+		yield return new DamageAction(Owner, Battle.EnemyGroup.Alives, DamageInfo.Reaction(Value1), "ExhFeixiang");
+	}
+}

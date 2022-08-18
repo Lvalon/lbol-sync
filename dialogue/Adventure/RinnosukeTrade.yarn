@@ -1,0 +1,108 @@
+// Declared variables (initial values):
+// <<declare $glasses = "">>
+// <<declare $glassesName = "">>
+// <<declare $ns = "">>
+// <<declare $nsName = "">>
+// <<declare $exhibit1 = "">>
+// <<declare $exhibit1Name = "">>
+// <<declare $exhibit1Price = 0>>
+// <<declare $exhibit2 = "">>
+// <<declare $exhibit2Name = "">>
+// <<declare $exhibit2Price = 0>>
+// <<declare $option1 = "">>
+// <<declare $option2 = "">>
+// <<declare $canSell1 = false>>
+// <<declare $canSell2 = false>>
+// <<declare $hasGlasses = false>>
+
+title: Main
+---
+<<setAdventure {getAdventureName()}>>
+(no English text) #line:0ca9cbb
+<<setAdventureImage "">>
+<<enemyTitle Rinnosuke>>
+<<lEnemyName Rinnosuke>>
+(no English text) #line:03aa37a
+<<if $canSell1>>
+    <<optionExhibit 1 {$exhibit1}>>
+    <<varLine option1>>
+    (no English text) #line:01e38f2
+<<else>>
+    <<optionActive 1 false>>
+    <<varLine option1>>
+    (no English text) #line:0de0aae
+<<endif>>
+<<if $canSell2>>
+    <<optionExhibit 2 {$exhibit2}>>
+    <<varLine option2>>
+    (no English text) #line:06c2fe7
+<<else>>
+    <<optionActive 2 false>>
+    <<varLine option2>>
+    (no English text) #line:0cc8782
+<<endif>>
+-> (no English text) #line:055489d
+    <<loseExhibit {$exhibit1}>>
+    <<gainMoney {$exhibit1Price}>>
+    <<jump SellSomething>>
+-> (no English text) #line:02e28b1
+    <<loseExhibit {$exhibit2}>>
+    <<gainMoney {$exhibit2Price}>>
+    <<jump SellSomething>>
+-> (no English text) #line:053c5be
+    <<jump SellNothing>>
+===
+
+title: SellSomething
+---
+<<lPlayerName>>
+(no English text) #line:09bbfcf
+<<lEnemyName Rinnosuke>>
+(no English text) #line:06f5fec
+<<jump EndSell>>
+===
+
+title: SellNothing
+---
+<<if $canSell1 || $canSell2>>
+    <<lPlayerName>>
+    (no English text) #line:0cfaa58
+<<else>>
+    <<lPlayerName>>
+    (no English text) #line:0682da0
+<<endif>>
+<<jump EndSell>>
+===
+
+title: EndSell
+---
+<<if $hasGlasses>>
+    <<jump Trade>>
+<<else>>
+    <<lEnemyName Rinnosuke>>
+    (no English text) #line:009994f
+<<endif>>
+===
+
+title: Trade
+---
+<<optionExhibit 1 {$ns}>>
+<<crossfadeAdventureImage "2" 0.2>>
+<<lEnemyName Rinnosuke>>
+(no English text) #line:0bd086d
+<<lEnemyName Rinnosuke>>
+(no English text) #line:0bb144b
+-> (no English text) #line:00db216
+    <<trade 1>>
+    <<crossfadeAdventureImage "3" 0.2>>
+    <<lEnemyName Rinnosuke>>
+    (no English text) #line:0e58d44
+    <<lPlayerName>>
+    (no English text) #line:0e77e0d
+-> (no English text) #line:0431aa2
+    <<crossfadeAdventureImage "4" 0.2>>
+    <<lEnemyName Rinnosuke>>
+    (no English text) #line:0c159c6
+    <<lPlayerName>>
+    (no English text) #line:0ca56ad
+===

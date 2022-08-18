@@ -1,0 +1,491 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using LBoL.Base;
+using LBoL.Base.Extensions;
+using LBoL.Core.Battle;
+using LBoL.Core.Battle.BattleActions;
+using LBoL.Core.StatusEffects;
+using UnityEngine;
+
+namespace LBoL.Core.Units;
+
+public abstract class Unit : GameEntity
+{
+	private readonly WeakReference<BattleController> _battle = new WeakReference<BattleController>(null);
+
+	private readonly GameEventHandlerHolder _battleHandlerHolder = new GameEventHandlerHolder();
+
+	private readonly GameEventHandlerHolder _gameRunHandlerHolder = new GameEventHandlerHolder();
+
+	private readonly OrderedList<StatusEffect> _statusEffects = new OrderedList<StatusEffect>((StatusEffect a, StatusEffect b) => a.Config.Order.CompareTo(b.Config.Order));
+
+	public virtual string NarrativeName => Name;
+
+	public int TurnCounter { get; internal set; }
+
+	public bool IsExtraTurn { get; internal set; }
+
+	public bool IsInTurn { get; internal set; }
+
+	public int Form { get; internal set; }
+
+	public int Hp { get; internal set; }
+
+	public int MaxHp { get; protected set; }
+
+	public int Shield { get; internal set; }
+
+	public int Block { get; internal set; }
+
+	public UnitStatus Status { get; internal set; }
+
+	public bool IsAlive => Status == UnitStatus.Alive;
+
+	public bool IsDying => Status == UnitStatus.Dying;
+
+	public bool IsDead => Status == UnitStatus.Dead;
+
+	public bool IsEscaped => Status == UnitStatus.Escaped;
+
+	public bool IsInvalidTarget
+	{
+		get
+		{
+			UnitStatus status = Status;
+			return status == UnitStatus.Dead || status == UnitStatus.Escaped;
+		}
+	}
+
+	public BattleController Battle
+	{
+		get
+		{
+			if (!_battle.TryGetTarget(out var target))
+			{
+				return null;
+			}
+			return target;
+		}
+		private set
+		{
+			_battle.SetTarget(value);
+		}
+	}
+
+	public IReadOnlyList<StatusEffect> StatusEffects => _statusEffects.AsReadOnly();
+
+	public int TotalFirepower => (GetStatusEffect<TempFirepower>()?.Level ?? 0) + (GetStatusEffect<Firepower>()?.Level ?? 0) - (GetStatusEffect<TempFirepowerNegative>()?.Level ?? 0) - (GetStatusEffect<FirepowerNegative>()?.Level ?? 0);
+
+	public int TotalSpirit => (GetStatusEffect<TempSpirit>()?.Level ?? 0) + (GetStatusEffect<Spirit>()?.Level ?? 0) - (GetStatusEffect<TempSpiritNegative>()?.Level ?? 0) - (GetStatusEffect<SpiritNegative>()?.Level ?? 0);
+
+	public IUnitView View { get; private set; }
+
+	public GameEvent<UnitEventArgs> TurnStarting { get; } = new GameEvent<UnitEventArgs>();
+
+	public GameEvent<UnitEventArgs> TurnStarted { get; } = new GameEvent<UnitEventArgs>();
+
+	public GameEvent<UnitEventArgs> TurnEnding { get; } = new GameEvent<UnitEventArgs>();
+
+	public GameEvent<UnitEventArgs> TurnEnded { get; } = new GameEvent<UnitEventArgs>();
+
+	public GameEvent<BlockShieldEventArgs> BlockShieldCasting { get; } = new GameEvent<BlockShieldEventArgs>();
+
+	public GameEvent<BlockShieldEventArgs> BlockShieldGaining { get; } = new GameEvent<BlockShieldEventArgs>();
+
+	public GameEvent<BlockShieldEventArgs> BlockShieldCasted { get; } = new GameEvent<BlockShieldEventArgs>();
+
+	public GameEvent<BlockShieldEventArgs> BlockShieldGained { get; } = new GameEvent<BlockShieldEventArgs>();
+
+	public GameEvent<BlockShieldEventArgs> BlockShieldLosing { get; } = new GameEvent<BlockShieldEventArgs>();
+
+	public GameEvent<BlockShieldEventArgs> BlockShieldLost { get; } = new GameEvent<BlockShieldEventArgs>();
+
+	public GameEvent<DamageDealingEventArgs> DamageDealing { get; } = new GameEvent<DamageDealingEventArgs>();
+
+	public GameEvent<DamageEventArgs> DamageReceiving { get; } = new GameEvent<DamageEventArgs>();
+
+	public GameEvent<DamageEventArgs> DamageGiving { get; } = new GameEvent<DamageEventArgs>();
+
+	public GameEvent<DamageEventArgs> DamageTaking { get; } = new GameEvent<DamageEventArgs>();
+
+	public GameEvent<DamageEventArgs> DamageDealt { get; } = new GameEvent<DamageEventArgs>();
+
+	public GameEvent<DamageEventArgs> DamageReceived { get; } = new GameEvent<DamageEventArgs>();
+
+	public GameEvent<HealEventArgs> HealingGiving { get; } = new GameEvent<HealEventArgs>();
+
+	public GameEvent<HealEventArgs> HealingReceiving { get; } = new GameEvent<HealEventArgs>();
+
+	public GameEvent<HealEventArgs> HealingGiven { get; } = new GameEvent<HealEventArgs>();
+
+	public GameEvent<HealEventArgs> HealingReceived { get; } = new GameEvent<HealEventArgs>();
+
+	public GameEvent<StatusEffectApplyEventArgs> StatusEffectAdding { get; } = new GameEvent<StatusEffectApplyEventArgs>();
+
+	public GameEvent<StatusEffectApplyEventArgs> StatusEffectAdded { get; } = new GameEvent<StatusEffectApplyEventArgs>();
+
+	public GameEvent<StatusEffectEventArgs> StatusEffectRemoving { get; } = new GameEvent<StatusEffectEventArgs>();
+
+	public GameEvent<StatusEffectEventArgs> StatusEffectRemoved { get; } = new GameEvent<StatusEffectEventArgs>();
+
+	public GameEvent<StatusEffectEventArgs> StatusEffectChanged { get; } = new GameEvent<StatusEffectEventArgs>();
+
+	public GameEvent<DieEventArgs> Dying { get; } = new GameEvent<DieEventArgs>();
+
+	public GameEvent<DieEventArgs> Died { get; } = new GameEvent<DieEventArgs>();
+
+	public GameEvent<UnitEventArgs> Escaping { get; } = new GameEvent<UnitEventArgs>();
+
+	public GameEvent<UnitEventArgs> Escaped { get; } = new GameEvent<UnitEventArgs>();
+
+	public GameEvent<StatisticalDamageEventArgs> StatisticalTotalDamageDealt { get; } = new GameEvent<StatisticalDamageEventArgs>();
+
+	public GameEvent<StatisticalDamageEventArgs> StatisticalTotalDamageReceived { get; } = new GameEvent<StatisticalDamageEventArgs>();
+
+	public override void Initialize()
+	{
+		base.Initialize();
+		Hp = MaxHp;
+	}
+
+	protected void HandleGameRunEvent<T>(GameEvent<T> e, GameEventHandler<T> handler, GameEventPriority priority) where T : GameEventArgs
+	{
+		_gameRunHandlerHolder.HandleEvent(e, handler, priority);
+	}
+
+	protected void HandleGameRunEvent<T>(GameEvent<T> e, GameEventHandler<T> handler) where T : GameEventArgs
+	{
+		HandleGameRunEvent(e, handler, DefaultEventPriority);
+	}
+
+	protected void HandleBattleEvent<T>(GameEvent<T> e, GameEventHandler<T> handler, GameEventPriority priority) where T : GameEventArgs
+	{
+		_battleHandlerHolder.HandleEvent(e, handler, priority);
+	}
+
+	protected void HandleBattleEvent<T>(GameEvent<T> e, GameEventHandler<T> handler) where T : GameEventArgs
+	{
+		HandleBattleEvent(e, handler, DefaultEventPriority);
+	}
+
+	protected void ReactBattleEvent<T>(GameEvent<T> e, Func<T, IEnumerable<BattleAction>> reactor, GameEventPriority priority) where T : GameEventArgs
+	{
+		HandleBattleEvent(e, (T args) =>
+		{
+			React(reactor(args));
+		}, priority);
+	}
+
+	protected void ReactBattleEvent<T>(GameEvent<T> e, Func<T, IEnumerable<BattleAction>> reactor) where T : GameEventArgs
+	{
+		ReactBattleEvent(e, reactor, DefaultEventPriority);
+	}
+
+	internal virtual void EnterGameRun(GameRunController gameRun)
+	{
+		if (GameRun != null)
+		{
+			throw new InvalidOperationException("Cannot enter game-run while already in game-run");
+		}
+		GameRun = gameRun;
+		OnEnterGameRun(gameRun);
+	}
+
+	internal void LeaveGameRun()
+	{
+		if (GameRun == null)
+		{
+			throw new InvalidOperationException("Cannot leave game-run while not in game-run");
+		}
+		_gameRunHandlerHolder.ClearEventHandlers();
+		OnLeaveGameRun();
+		GameRun = null;
+	}
+
+	protected virtual void OnEnterGameRun(GameRunController gameRun)
+	{
+	}
+
+	protected virtual void OnLeaveGameRun()
+	{
+	}
+
+	internal void EnterBattle(BattleController battle)
+	{
+		if (GameRun != battle.GameRun)
+		{
+			throw new InvalidOperationException("Cannot enter battle while in different game-run");
+		}
+		if (Battle != null)
+		{
+			throw new InvalidOperationException("Cannot enter battle while already in battle");
+		}
+		Battle = battle;
+		OnEnterBattle(battle);
+	}
+
+	internal void LeaveBattle()
+	{
+		if (Battle == null)
+		{
+			throw new InvalidOperationException("Cannot leave battle while not in battle");
+		}
+		TurnCounter = 0;
+		ClearStatusEffects();
+		_battleHandlerHolder.ClearEventHandlers();
+		OnLeaveBattle();
+		Battle = null;
+	}
+
+	protected virtual void OnEnterBattle(BattleController battle)
+	{
+	}
+
+	protected virtual void OnLeaveBattle()
+	{
+	}
+
+	protected override void React(Reactor reactor)
+	{
+		Battle.React(reactor, this, ActionCause.Unit);
+	}
+
+	public StatusEffect GetStatusEffect(Type type)
+	{
+		return _statusEffects.FirstOrDefault((StatusEffect effect) => effect.GetType() == type);
+	}
+
+	public T GetStatusEffect<T>() where T : StatusEffect
+	{
+		return (T)_statusEffects.FirstOrDefault((StatusEffect effect) => effect.GetType() == typeof(T));
+	}
+
+	public bool HasStatusEffect(Type type)
+	{
+		return _statusEffects.Any((StatusEffect effect) => effect.GetType() == type);
+	}
+
+	public bool HasStatusEffect<T>() where T : StatusEffect
+	{
+		return _statusEffects.Any((StatusEffect effect) => effect.GetType() == typeof(T));
+	}
+
+	public bool HasStatusEffect(StatusEffect effect)
+	{
+		return _statusEffects.Contains(effect);
+	}
+
+	internal StatusEffectAddResult? TryAddStatusEffect(StatusEffect effect)
+	{
+		if (effect.Owner != null)
+		{
+			Debug.LogError("Try to add effect " + effect.DebugName + " of " + effect.Owner.DebugName + " to " + DebugName);
+			return null;
+		}
+		foreach (StatusEffect statusEffect2 in _statusEffects)
+		{
+			OpposeResult? opposeResult = statusEffect2.Oppose(effect);
+			if (opposeResult == OpposeResult.KeepSelf)
+			{
+				return StatusEffectAddResult.Opposed;
+			}
+			if (opposeResult == OpposeResult.Neutralize)
+			{
+				React(new RemoveStatusEffectAction(statusEffect2));
+				return StatusEffectAddResult.Neutralized;
+			}
+			if (opposeResult == OpposeResult.KeepOther)
+			{
+				React(new RemoveStatusEffectAction(statusEffect2));
+			}
+		}
+		StatusEffect statusEffect = GetStatusEffect(effect.GetType());
+		if (statusEffect != null && statusEffect.Stack(effect))
+		{
+			return StatusEffectAddResult.Stacked;
+		}
+		int? stackActionTriggerLevel = effect.Config.StackActionTriggerLevel;
+		if (stackActionTriggerLevel.HasValue)
+		{
+			int valueOrDefault = stackActionTriggerLevel.GetValueOrDefault();
+			if (effect.Level >= valueOrDefault)
+			{
+				int targetLevel = effect.Level / valueOrDefault;
+				effect.Level %= valueOrDefault;
+				Battle.React(new Reactor(effect.StackAction(this, targetLevel)), effect, ActionCause.StatusEffect);
+			}
+			if (effect.Level == 0)
+			{
+				return StatusEffectAddResult.Stacked;
+			}
+		}
+		effect.Owner = this;
+		effect.TriggerAdding(this);
+		_statusEffects.Add(effect);
+		effect.TriggerAdded(this);
+		return StatusEffectAddResult.Added;
+	}
+
+	internal bool TryRemoveStatusEffect(StatusEffect effect)
+	{
+		if (!_statusEffects.Contains(effect))
+		{
+			return false;
+		}
+		effect.TriggerRemoving(this);
+		_statusEffects.Remove(effect);
+		effect.TriggerRemoved(this);
+		effect.Owner = null;
+		return true;
+	}
+
+	internal void RemoveStatusEffect(StatusEffect effect)
+	{
+		if (!TryRemoveStatusEffect(effect))
+		{
+			throw new ArgumentException("Status effect is not owned by the unit.", "effect");
+		}
+	}
+
+	private void ClearStatusEffects()
+	{
+		foreach (StatusEffect statusEffect in _statusEffects)
+		{
+			statusEffect.Owner = null;
+			statusEffect.TriggerRemoved(this);
+		}
+		_statusEffects.Clear();
+	}
+
+	internal DamageInfo MeasureDamage(DamageInfo info)
+	{
+		info.Damage = info.Damage.Round(MidpointRounding.AwayFromZero);
+		if (info.DamageType == DamageType.Attack && info.Damage > 0f && HasStatusEffect<Graze>() && !info.IsAccuracy)
+		{
+			return new DamageInfo(0f, info.DamageType, isGrazed: true).BlockBy(Block).ShieldBy(Shield);
+		}
+		if (info.DamageType != DamageType.HpLose)
+		{
+			return info.BlockBy(Block).ShieldBy(Shield);
+		}
+		return info;
+	}
+
+	internal DamageInfo TakeDamage(DamageInfo info)
+	{
+		if (info.IsGrazed && info.IsAccuracy)
+		{
+			Debug.LogError($"Taking grazed accurary DamageInfo {info}.");
+		}
+		if (IsDead)
+		{
+			Debug.LogError("Damaging already dead " + DebugName);
+		}
+		if (IsDying)
+		{
+			Debug.LogWarning("Damaging dying unit " + DebugName);
+		}
+		if (info.IsGrazed)
+		{
+			GetStatusEffect<Graze>().Activate();
+		}
+		else if (info.IsAccuracy && HasStatusEffect<Graze>())
+		{
+			GetStatusEffect<Graze>().BeenAccurate();
+		}
+		int num = CheckIsInt(info.Damage, "Damage is not int");
+		int num2 = CheckIsInt(info.DamageBlocked, "Damage blocked is not int");
+		int num3 = CheckIsInt(info.DamageShielded, "Damage shielded is not int");
+		Hp = Math.Max(Hp - num, 0);
+		if (Block < num2)
+		{
+			Debug.LogError($"{DebugName} taking damage is over-blocked (block={Block}, taking={num2})");
+			Block = 0;
+		}
+		else
+		{
+			Block -= num2;
+		}
+		if (Shield < num3)
+		{
+			Debug.LogError($"{DebugName} taking damage is over-shielded (shield={Shield}, taking={num3}");
+			Shield = 0;
+		}
+		else
+		{
+			Shield -= num3;
+		}
+		return info;
+		static int CheckIsInt(float value, string errorMessage)
+		{
+			int num4 = (int)value;
+			if (!value.Approximately(num4))
+			{
+				Debug.LogError(errorMessage + " (" + num4 + " vs " + value + ")");
+				return value.RoundToInt(MidpointRounding.AwayFromZero);
+			}
+			return num4;
+		}
+	}
+
+	internal void SetMaxHp(int hp, int maxHp)
+	{
+		MaxHp = maxHp;
+		Hp = hp;
+	}
+
+	internal int Heal(int healValue)
+	{
+		int num = Math.Min(MaxHp - Hp, healValue);
+		Hp += num;
+		return num;
+	}
+
+	internal (int block, int shield) GainBlockShield(float block, float shield)
+	{
+		int num = block.RoundToInt(MidpointRounding.AwayFromZero);
+		int num2 = shield.RoundToInt(MidpointRounding.AwayFromZero);
+		Block += num;
+		Shield += num2;
+		return (block: num, shield: num2);
+	}
+
+	internal (int block, int shield) LoseBlockShield(float block, float shield)
+	{
+		int num = Math.Min(Block, block.RoundToInt(MidpointRounding.AwayFromZero));
+		int num2 = Math.Min(Shield, shield.RoundToInt(MidpointRounding.AwayFromZero));
+		Block -= num;
+		Shield -= num2;
+		return (block: num, shield: num2);
+	}
+
+	internal virtual void Die()
+	{
+		OnDie();
+		UnitStatus status = Status;
+		if (status == UnitStatus.Alive || status == UnitStatus.Dead)
+		{
+			Debug.LogError($"Unit die when {Status}");
+		}
+		Status = UnitStatus.Dead;
+	}
+
+	protected virtual void OnDie()
+	{
+	}
+
+	public virtual void SetView(IUnitView view)
+	{
+		View = view;
+	}
+
+	public virtual TView GetView<TView>() where TView : class, IUnitView
+	{
+		if (!(View is TView result))
+		{
+			return null;
+		}
+		return result;
+	}
+}

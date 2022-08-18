@@ -1,0 +1,99 @@
+// Declared variables (initial values):
+// <<declare $desc = "">>
+// <<declare $pill = "">>
+// <<declare $pillName = "">>
+// <<declare $rarePill = "">>
+// <<declare $rarePillName = "">>
+// <<declare $hpGain = 0>>
+// <<declare $isPlayer = 0>>
+// <<declare $isCombat = 0>>
+// <<declare $isColorful = 0>>
+
+title: Main
+---
+<<set $hpGain to adventureRandom(15, 20)>>
+<<setAdventure {getAdventureName()}>>
+(no English text) #line:042108d
+<<setAdventureImage "">>
+<<enemyTitle Satori>>
+<<lEnemyName Satori>>
+(no English text) #line:0eaf5f6
+<<lEnemyName Satori>>
+(no English text) #line:0595176
+-> (no English text) #line:0f753ad
+    <<lPlayerName>>
+    (no English text) #line:05b6529
+    <<crossfadeAdventureImage "2" 0.2>>
+    <<lEnemyName Satori>>
+    (no English text) #line:0e4f518
+    -> (no English text) #line:0006a4e
+        <<set $isPlayer to 1>>
+        <<jump WhichType>>
+    -> (no English text) #line:0d5424a
+        <<set $isPlayer to 0>>
+        <<jump WhichType>>
+-> (no English text) #line:04fdd25
+    <<lPlayerName>>
+    (no English text) #line:0a56309
+    <<crossfadeAdventureImage "2" 0.2>>
+    <<lEnemyName Satori>>
+    (no English text) #line:006cd44
+    <<varLine desc>>
+    (no English text) #line:05d6f85
+    <<library {escape($desc)}>>
+    <<crossfadeAdventureImage "2" 0.2>>
+    <<lEnemyName Satori>>
+    (no English text) #line:0a2a0fb
+    <<lPlayerName>>
+    (no English text) #line:07f20c8
+    <<gainCards {$pill}>>
+-> (no English text) #line:0dd3ef4
+    <<crossfadeAdventureImage "2" 0.2>>
+    <<enemyTitle Satori>>
+    (no English text) #line:0608c27
+    <<lPlayerName>>
+    (no English text) #line:0c49270
+    <<crossfadeAdventureImage "5" 0.5>>
+    (no English text) #line:0cc6ff9
+    <<heal {$hpGain}>>
+    <<crossfadeAdventureImage "4" 0.5>>
+    <<enemyTitle Satori>>
+    (no English text) #line:08bbc12
+    <<lPlayerName>>
+    (no English text) #line:0f61adc
+===
+
+title: WhichType
+---
+<<lEnemyName Satori>>
+(no English text) #line:07d100b
+-> (no English text) #line:0488237
+    <<set $isCombat to 0>>
+    <<jump WhichColor>>
+-> (no English text) #line:01d4bc7
+    <<set $isCombat to 1>>
+    <<jump WhichColor>>
+===
+
+title: WhichColor
+---
+<<lEnemyName Satori>>
+(no English text) #line:06299df
+-> (no English text) #line:09916e8
+    <<set $isColorful to 1>>
+    <<jump Treatment>>
+-> (no English text) #line:0a0f2c8
+    <<set $isColorful to 0>>
+    <<jump Treatment>>
+===
+
+title: Treatment
+---
+<<analyse {$isPlayer} {$isCombat} {$isColorful}>>
+<<crossfadeAdventureImage "3" 0.2>>
+<<lEnemyName Satori>>
+(no English text) #line:022ab00
+<<gainCards {$rarePill}>>
+<<lPlayerName>>
+(no English text) #line:04bce6e
+===

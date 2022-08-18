@@ -1,0 +1,289 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using LBoL.Base.Extensions;
+using LBoL.Core;
+using LBoL.Core.Cards;
+using LBoL.Core.StatusEffects;
+using LBoL.Core.Units;
+using LBoL.Presentation.UI.ExtraWidgets;
+using LBoL.Presentation.UI.Widgets;
+using UnityEngine;
+
+namespace LBoL.Presentation.UI.Panels;
+
+public class TooltipsLayer : UiPanel
+{
+	private const float RelativeCardRatio = 0.85f;
+
+	private const float RelativeCardGap = 10f;
+
+	[SerializeField]
+	private TooltipWidget tooltipTemplate;
+
+	[SerializeField]
+	private EntityTooltipWidget entityTooltipTemplate;
+
+	[SerializeField]
+	private CardWidget cardTemplate;
+
+	private int _currentId;
+
+	private readonly List<GameObject> _currentTooltip = new List<GameObject>();
+
+	private RectTransform _rectTransform;
+
+	public override PanelLayer Layer => PanelLayer.Tooltip;
+
+	private void Awake()
+	{
+		_rectTransform = GetComponent<RectTransform>();
+	}
+
+	private static Card GetSingleReferenceCard(IEnumerable<Card> referenceCards, string debugName)
+	{
+		using IEnumerator<Card> enumerator = referenceCards.GetEnumerator();
+		if (!enumerator.MoveNext())
+		{
+			return null;
+		}
+		Card current = enumerator.Current;
+		if (enumerator.MoveNext())
+		{
+			Debug.LogWarning(debugName + " has multiple relative cards");
+		}
+		return current;
+	}
+
+	private RectTransform CreateReferenceCardWidget(RectTransform tooltipTrans, Card relativeCard)
+	{
+		CardWidget cardWidget = UnityEngine.Object.Instantiate(cardTemplate, tooltipTrans);
+		cardWidget.GetComponent<CanvasGroup>().blocksRaycasts = false;
+		cardWidget.Card = relativeCard;
+		RectTransform rectTransform = cardWidget.rectTransform;
+		rectTransform.localScale = new Vector3(0.85f, 0.85f);
+		return rectTransform;
+	}
+
+	public static int ShowNormal(TooltipSource source)
+	{
+		return UiManager.GetPanel<TooltipsLayer>().InternalShowNormal(source);
+	}
+
+	private int InternalShowNormal(TooltipSource source)
+	{
+		HideTooltip(_currentId);
+		TooltipWidget tooltipWidget = UnityEngine.Object.Instantiate(tooltipTemplate, transform);
+		tooltipWidget.Set(source);
+		GameObject gameObject = tooltipWidget.gameObject;
+		TooltipPositioner tooltipPositioner = gameObject.AddComponent<TooltipPositioner>();
+		tooltipPositioner.TargetTransform = source.TargetRectTransform;
+		tooltipPositioner.TooltipPositions = source.TooltipPositions;
+		tooltipPositioner.TooltipSize = tooltipWidget.Size;
+		tooltipPositioner.Gap = source.Gap;
+		_currentTooltip.Add(gameObject);
+		return ++_currentId;
+	}
+
+	public static int ShowCard(CardWidget source)
+	{
+		return UiManager.GetPanel<TooltipsLayer>().InternalShowCard(source);
+	}
+
+	private int InternalShowCard(CardWidget source)
+	{
+		HideTooltip(_currentId);
+		Card card = source.Card;
+		GameObject gameObject = Utils.CreateGameObject(_rectTransform, "CardTooltip: " + source.Card.DebugName);
+		RectTransform rectTransform = (RectTransform)gameObject.transform;
+		_currentTooltip.Add(gameObject);
+		_currentId++;
+		EntityTooltipWidget entityTooltipWidget = UnityEngine.Object.Instantiate(entityTooltipTemplate, rectTransform);
+		entityTooltipWidget.SetCard(card);
+		Vector2 sizeDelta = entityTooltipWidget.RectTransform.sizeDelta;
+		if (GameMaster.IsLargeTooltips)
+		{
+			entityTooltipWidget.RectTransform.localScale = new Vector3(1.5f, 1.5f, 1f);
+			sizeDelta *= 1.5f;
+		}
+		sizeDelta.Deconstruct(out var x, out var y);
+		float num = x;
+		float num2 = y;
+		Vector2 tooltipSize;
+		if (card.EnumerateRelativeCards().Count() == 1)
+		{
+			Card singleReferenceCard = GetSingleReferenceCard(card.EnumerateRelativeCards(), card.DebugName);
+			if (singleReferenceCard != null)
+			{
+				RectTransform rectTransform2 = CreateReferenceCardWidget(rectTransform, singleReferenceCard);
+				(rectTransform2.sizeDelta * 0.85f).Deconstruct(out y, out x);
+				float num3 = y;
+				float num4 = x;
+				float num5 = num + 10f + num3;
+				float num6 = Math.Max(num2, num4);
+				tooltipSize = new Vector2(num5, num6);
+				rectTransform.sizeDelta = new Vector2(num5, num6);
+				rectTransform2.localPosition = new Vector3((0f - (num5 - num3)) / 2f, (num6 - num4) / 2f);
+				entityTooltipWidget.RectTransform.localPosition = new Vector3((num5 - num) / 2f, (num6 - num2) / 2f);
+				goto IL_01a9;
+			}
+		}
+		tooltipSize = (rectTransform.sizeDelta = new Vector2(num, num2));
+		goto IL_01a9;
+		IL_01a9:
+		TooltipPositioner tooltipPositioner = gameObject.AddComponent<TooltipPositioner>();
+		tooltipPositioner.TargetTransform = source.rectTransform;
+		tooltipPositioner.TooltipPositions = source.TooltipPositions;
+		tooltipPositioner.TooltipSize = tooltipSize;
+		tooltipPositioner.Gap = 10f;
+		return _currentId;
+	}
+
+	public static int ShowExhibit(ExhibitTooltipSource source)
+	{
+		return UiManager.GetPanel<TooltipsLayer>().InternalShowExhibit(source);
+	}
+
+	private int InternalShowExhibit(ExhibitTooltipSource source)
+	{
+		HideTooltip(_currentId);
+		Exhibit exhibit = source.Exhibit;
+		GameObject gameObject = Utils.CreateGameObject(transform, "ExhibitTooltip: " + exhibit.Name);
+		RectTransform rectTransform = (RectTransform)gameObject.transform;
+		_currentTooltip.Add(gameObject);
+		_currentId++;
+		EntityTooltipWidget entityTooltipWidget = UnityEngine.Object.Instantiate(entityTooltipTemplate, rectTransform);
+		entityTooltipWidget.SetExhibit(exhibit);
+		Vector2 sizeDelta = entityTooltipWidget.RectTransform.sizeDelta;
+		if (GameMaster.IsLargeTooltips)
+		{
+			entityTooltipWidget.RectTransform.localScale = new Vector3(1.5f, 1.5f, 1f);
+			sizeDelta *= 1.5f;
+		}
+		sizeDelta.Deconstruct(out var x, out var y);
+		float num = x;
+		float num2 = y;
+		Card singleReferenceCard = GetSingleReferenceCard(exhibit.EnumerateRelativeCards(), exhibit.DebugName);
+		Vector2 tooltipSize;
+		if (singleReferenceCard == null)
+		{
+			tooltipSize = (rectTransform.sizeDelta = new Vector2(num, num2));
+		}
+		else
+		{
+			RectTransform rectTransform2 = CreateReferenceCardWidget(rectTransform, singleReferenceCard);
+			(rectTransform2.sizeDelta * 0.85f).Deconstruct(out y, out x);
+			float num3 = y;
+			float num4 = x;
+			float num5 = num + 10f + num3;
+			float num6 = Math.Max(num2, num4);
+			tooltipSize = new Vector2(num5, num6);
+			rectTransform.sizeDelta = new Vector2(num5, num6);
+			rectTransform2.localPosition = new Vector3((0f - (num5 - num3)) / 2f, (num6 - num4) / 2f);
+			entityTooltipWidget.RectTransform.localPosition = new Vector3((num5 - num) / 2f, (num6 - num2) / 2f);
+		}
+		TooltipPositioner tooltipPositioner = gameObject.AddComponent<TooltipPositioner>();
+		tooltipPositioner.TargetTransform = source.TargetRectTransform;
+		tooltipPositioner.TooltipPositions = source.TooltipPositions;
+		tooltipPositioner.TooltipSize = tooltipSize;
+		tooltipPositioner.Gap = source.Gap;
+		return _currentId;
+	}
+
+	public static int ShowUltimateSkill(UltimateSkillTooltipSource source)
+	{
+		return UiManager.GetPanel<TooltipsLayer>().InternalShowUltimateSkill(source);
+	}
+
+	private int InternalShowUltimateSkill(UltimateSkillTooltipSource source)
+	{
+		HideTooltip(_currentId);
+		UltimateSkill skill = source.Skill;
+		GameObject gameObject = Utils.CreateGameObject(transform, "UltimateTooltip: " + source.Skill.Title);
+		RectTransform rectTransform = (RectTransform)gameObject.transform;
+		_currentTooltip.Add(gameObject);
+		_currentId++;
+		EntityTooltipWidget entityTooltipWidget = UnityEngine.Object.Instantiate(entityTooltipTemplate, rectTransform);
+		entityTooltipWidget.SetUltimateSkill(skill);
+		Vector2 sizeDelta = entityTooltipWidget.RectTransform.sizeDelta;
+		if (GameMaster.IsLargeTooltips)
+		{
+			entityTooltipWidget.RectTransform.localScale = new Vector3(1.5f, 1.5f, 1f);
+			sizeDelta *= 1.5f;
+		}
+		sizeDelta.Deconstruct(out var x, out var y);
+		float num = x;
+		float num2 = y;
+		Card singleReferenceCard = GetSingleReferenceCard(skill.EnumerateRelativeCards(), skill.DebugName);
+		Vector2 tooltipSize;
+		if (singleReferenceCard == null)
+		{
+			tooltipSize = (rectTransform.sizeDelta = new Vector2(num, num2));
+		}
+		else
+		{
+			RectTransform rectTransform2 = CreateReferenceCardWidget(rectTransform, singleReferenceCard);
+			(rectTransform2.sizeDelta * 0.85f).Deconstruct(out y, out x);
+			float num3 = y;
+			float num4 = x;
+			float num5 = num + 10f + num3;
+			float num6 = Math.Max(num2, num4);
+			tooltipSize = new Vector2(num5, num6);
+			rectTransform.sizeDelta = new Vector2(num5, num6);
+			rectTransform2.localPosition = new Vector3((0f - (num5 - num3)) / 2f, (num6 - num4) / 2f);
+			entityTooltipWidget.RectTransform.localPosition = new Vector3((num5 - num) / 2f, (num6 - num2) / 2f);
+		}
+		TooltipPositioner tooltipPositioner = gameObject.AddComponent<TooltipPositioner>();
+		tooltipPositioner.TargetTransform = source.TargetRectTransform;
+		tooltipPositioner.TooltipPositions = source.TooltipPositions;
+		tooltipPositioner.TooltipSize = tooltipSize;
+		return _currentId;
+	}
+
+	public static int ShowStatus(StatusTooltipSource source)
+	{
+		return UiManager.GetPanel<TooltipsLayer>().InternalShowStatus(source);
+	}
+
+	private int InternalShowStatus(StatusTooltipSource source)
+	{
+		HideTooltip(_currentId);
+		StatusEffect statusEffect = source.StatusEffect;
+		EntityTooltipWidget entityTooltipWidget = UnityEngine.Object.Instantiate(entityTooltipTemplate, transform);
+		GameObject gameObject = entityTooltipWidget.gameObject;
+		gameObject.name = "StatusEffectTooltip: " + source.StatusEffect.Name;
+		_currentTooltip.Add(gameObject);
+		_currentId++;
+		entityTooltipWidget.SetStatusEffect(statusEffect);
+		Vector2 sizeDelta = entityTooltipWidget.RectTransform.sizeDelta;
+		if (GameMaster.IsLargeTooltips)
+		{
+			Vector3 vector = new Vector3(1.5f, 1.5f, 1f);
+			entityTooltipWidget.RectTransform.localScale = vector;
+			sizeDelta *= (Vector2)vector;
+		}
+		TooltipPositioner tooltipPositioner = gameObject.AddComponent<TooltipPositioner>();
+		tooltipPositioner.TargetTransform = source.TargetRectTransform;
+		tooltipPositioner.TooltipPositions = source.TooltipPositions;
+		tooltipPositioner.TooltipSize = sizeDelta;
+		return _currentId;
+	}
+
+	public static void Hide(int id)
+	{
+		UiManager.GetPanel<TooltipsLayer>().HideTooltip(id);
+	}
+
+	private void HideTooltip(int id)
+	{
+		if (id < _currentId)
+		{
+			return;
+		}
+		foreach (GameObject item in _currentTooltip)
+		{
+			UnityEngine.Object.Destroy(item);
+		}
+		_currentTooltip.Clear();
+	}
+}

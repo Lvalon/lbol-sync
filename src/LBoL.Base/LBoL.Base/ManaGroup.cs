@@ -1,0 +1,746 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
+using System.IO;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Text;
+using LBoL.Base.Extensions;
+using Untitled.ConfigDataBuilder.Base;
+
+namespace LBoL.Base;
+
+[StructLayout(LayoutKind.Explicit)]
+[ConfigValueConverter(typeof(ManaGroupConverter), new string[] { })]
+public struct ManaGroup : IEquatable<ManaGroup>
+{
+	[FieldOffset(0)]
+	private unsafe fixed int _buffer[8];
+
+	public static readonly ManaGroup Empty;
+
+	[field: FieldOffset(0)]
+	public int Any { get; set; }
+
+	[field: FieldOffset(4)]
+	public int White { get; set; }
+
+	[field: FieldOffset(8)]
+	public int Blue { get; set; }
+
+	[field: FieldOffset(12)]
+	public int Black { get; set; }
+
+	[field: FieldOffset(16)]
+	public int Red { get; set; }
+
+	[field: FieldOffset(20)]
+	public int Green { get; set; }
+
+	[field: FieldOffset(24)]
+	public int Colorless { get; set; }
+
+	[field: FieldOffset(28)]
+	public int Philosophy { get; set; }
+
+	public bool IsEmpty
+	{
+		get
+		{
+			if (Any == 0 && White == 0 && Blue == 0 && Black == 0 && Red == 0 && Green == 0 && Colorless == 0)
+			{
+				return Philosophy == 0;
+			}
+			return false;
+		}
+	}
+
+	public int this[ManaColor color]
+	{
+		get
+		{
+			return GetValue(color);
+		}
+		set
+		{
+			SetValue(color, value);
+		}
+	}
+
+	public int Amount => Any + White + Blue + Black + Red + Green + Colorless + Philosophy;
+
+	public int Total => Amount;
+
+	public ManaColor MaxColor => ManaColors.Colors.MaxBy(GetValue);
+
+	public ManaColor MaxTrivialColor => ManaColors.TrivialColors.MaxBy(GetValue);
+
+	public int MaxTrivialColorAmount => GetValue(MaxTrivialColor);
+
+	public bool HasTrivial
+	{
+		get
+		{
+			if (White <= 0 && Blue <= 0 && Black <= 0 && Red <= 0)
+			{
+				return Green > 0;
+			}
+			return true;
+		}
+	}
+
+	public int ColorCount
+	{
+		get
+		{
+			int num = 0;
+			if (Any > 0)
+			{
+				num++;
+			}
+			if (White > 0)
+			{
+				num++;
+			}
+			if (Blue > 0)
+			{
+				num++;
+			}
+			if (Black > 0)
+			{
+				num++;
+			}
+			if (Red > 0)
+			{
+				num++;
+			}
+			if (Green > 0)
+			{
+				num++;
+			}
+			if (Colorless > 0)
+			{
+				num++;
+			}
+			if (Philosophy > 0)
+			{
+				num++;
+			}
+			return num;
+		}
+	}
+
+	public int SingleColorCount
+	{
+		get
+		{
+			int num = 0;
+			if (White > 0)
+			{
+				num++;
+			}
+			if (Blue > 0)
+			{
+				num++;
+			}
+			if (Black > 0)
+			{
+				num++;
+			}
+			if (Red > 0)
+			{
+				num++;
+			}
+			if (Green > 0)
+			{
+				num++;
+			}
+			if (Colorless > 0)
+			{
+				num++;
+			}
+			return num;
+		}
+	}
+
+	public int TrivialColorCount
+	{
+		get
+		{
+			int num = 0;
+			if (White > 0)
+			{
+				num++;
+			}
+			if (Red > 0)
+			{
+				num++;
+			}
+			if (Green > 0)
+			{
+				num++;
+			}
+			if (Black > 0)
+			{
+				num++;
+			}
+			if (Blue > 0)
+			{
+				num++;
+			}
+			return num;
+		}
+	}
+
+	public bool IsValid
+	{
+		get
+		{
+			if (Any >= 0 && White >= 0 && Blue >= 0 && Black >= 0 && Red >= 0 && Green >= 0 && Colorless >= 0)
+			{
+				return Philosophy >= 0;
+			}
+			return false;
+		}
+	}
+
+	public bool IsInvalid => !IsValid;
+
+	public ManaGroup Corrected
+	{
+		get
+		{
+			ManaGroup result = this;
+			if (Any < 0)
+			{
+				result.Any = 0;
+			}
+			if (White < 0)
+			{
+				result.White = 0;
+			}
+			if (Blue < 0)
+			{
+				result.Blue = 0;
+			}
+			if (Black < 0)
+			{
+				result.Black = 0;
+			}
+			if (Red < 0)
+			{
+				result.Red = 0;
+			}
+			if (Green < 0)
+			{
+				result.Green = 0;
+			}
+			if (Colorless < 0)
+			{
+				result.Colorless = 0;
+			}
+			if (Philosophy < 0)
+			{
+				result.Philosophy = 0;
+			}
+			return result;
+		}
+	}
+
+	public unsafe int GetValue(ManaColor color)
+	{
+		if (color < ManaColor.Any || color >= (ManaColor)8)
+		{
+			throw new ArgumentException(string.Format("Invalid {0} for {1} (value = {2})", "ManaColor", GetType().Name, color));
+		}
+		return _buffer[(int)color];
+	}
+
+	public unsafe void SetValue(ManaColor color, int value)
+	{
+		if (color < ManaColor.Any || color >= (ManaColor)8)
+		{
+			throw new ArgumentException(string.Format("Invalid {0} for {1} (value = {2})", "ManaColor", GetType().Name, color));
+		}
+		_buffer[(int)color] = value;
+	}
+
+	public bool HasColor(ManaColor color)
+	{
+		return GetValue(color) > 0;
+	}
+
+	public void WriteTo(BinaryWriter writer)
+	{
+		writer.Write(Any);
+		writer.Write(White);
+		writer.Write(Blue);
+		writer.Write(Black);
+		writer.Write(Red);
+		writer.Write(Green);
+		writer.Write(Colorless);
+		writer.Write(Philosophy);
+	}
+
+	public static ManaGroup FromBinary(BinaryReader reader)
+	{
+		return new ManaGroup
+		{
+			Any = reader.ReadInt32(),
+			White = reader.ReadInt32(),
+			Blue = reader.ReadInt32(),
+			Black = reader.ReadInt32(),
+			Red = reader.ReadInt32(),
+			Green = reader.ReadInt32(),
+			Colorless = reader.ReadInt32(),
+			Philosophy = reader.ReadInt32()
+		};
+	}
+
+	public static ManaGroup Single(ManaColor color)
+	{
+		return new ManaGroup { [color] = 1 };
+	}
+
+	public static ManaGroup FromColor(ManaColor color, int amount)
+	{
+		return new ManaGroup { [color] = amount };
+	}
+
+	public static ManaGroup Anys(int value)
+	{
+		return new ManaGroup
+		{
+			Any = value
+		};
+	}
+
+	public static ManaGroup Whites(int value)
+	{
+		return new ManaGroup
+		{
+			White = value
+		};
+	}
+
+	public static ManaGroup Blues(int value)
+	{
+		return new ManaGroup
+		{
+			Blue = value
+		};
+	}
+
+	public static ManaGroup Blacks(int value)
+	{
+		return new ManaGroup
+		{
+			Black = value
+		};
+	}
+
+	public static ManaGroup Reds(int value)
+	{
+		return new ManaGroup
+		{
+			Red = value
+		};
+	}
+
+	public static ManaGroup Greens(int value)
+	{
+		return new ManaGroup
+		{
+			Green = value
+		};
+	}
+
+	public static ManaGroup Colorlesses(int value)
+	{
+		return new ManaGroup
+		{
+			Colorless = value
+		};
+	}
+
+	public static ManaGroup Philosophies(int value)
+	{
+		return new ManaGroup
+		{
+			Philosophy = value
+		};
+	}
+
+	public static ManaGroup Parse(string shortString)
+	{
+		if (!TryParse(shortString, out var result))
+		{
+			throw new ArgumentException("Cannot convert " + shortString + " to ManaGroup");
+		}
+		return result;
+	}
+
+	public static bool TryParse(string shortString, out ManaGroup result)
+	{
+		result = default;
+		int i = 0;
+		int num = 0;
+		for (; i < shortString.Length && char.IsDigit(shortString[i]); i++)
+		{
+			num = num * 10 + (shortString[i] - 48);
+		}
+		result.Any += num;
+		for (; i < shortString.Length; i++)
+		{
+			if (shortString[i] == '{')
+			{
+				i++;
+				num = 0;
+				for (; i < shortString.Length; i++)
+				{
+					char c = shortString[i];
+					if (c < '0' || c > '9')
+					{
+						break;
+					}
+					num = num * 10 + (c - 48);
+				}
+				if (i >= shortString.Length)
+				{
+					return false;
+				}
+				ManaColor? manaColor = ManaColors.FromShortName(shortString[i]);
+				if (!manaColor.HasValue)
+				{
+					return false;
+				}
+				i++;
+				if (i >= shortString.Length || shortString[i] != '}')
+				{
+					return false;
+				}
+				result[manaColor.Value] += num;
+			}
+			else
+			{
+				ManaColor? manaColor2 = ManaColors.FromShortName(shortString[i]);
+				if (!manaColor2.HasValue)
+				{
+					return false;
+				}
+				ManaColor value = manaColor2.Value;
+				int value2 = result[value] + 1;
+				result[value] = value2;
+			}
+		}
+		return true;
+	}
+
+	public static ManaGroup operator +(ManaGroup lhs, ManaGroup rhs)
+	{
+		return new ManaGroup
+		{
+			Any = lhs.Any + rhs.Any,
+			White = lhs.White + rhs.White,
+			Blue = lhs.Blue + rhs.Blue,
+			Black = lhs.Black + rhs.Black,
+			Red = lhs.Red + rhs.Red,
+			Green = lhs.Green + rhs.Green,
+			Colorless = lhs.Colorless + rhs.Colorless,
+			Philosophy = lhs.Philosophy + rhs.Philosophy
+		};
+	}
+
+	public static ManaGroup operator -(ManaGroup lhs, ManaGroup rhs)
+	{
+		return new ManaGroup
+		{
+			Any = lhs.Any - rhs.Any,
+			White = lhs.White - rhs.White,
+			Blue = lhs.Blue - rhs.Blue,
+			Black = lhs.Black - rhs.Black,
+			Red = lhs.Red - rhs.Red,
+			Green = lhs.Green - rhs.Green,
+			Colorless = lhs.Colorless - rhs.Colorless,
+			Philosophy = lhs.Philosophy - rhs.Philosophy
+		};
+	}
+
+	public static ManaGroup operator *(ManaGroup mana, int multiplier)
+	{
+		return new ManaGroup
+		{
+			Any = mana.Any * multiplier,
+			White = mana.White * multiplier,
+			Blue = mana.Blue * multiplier,
+			Black = mana.Black * multiplier,
+			Red = mana.Red * multiplier,
+			Green = mana.Green * multiplier,
+			Colorless = mana.Colorless * multiplier,
+			Philosophy = mana.Philosophy * multiplier
+		};
+	}
+
+	public bool CanAffordExact(ManaGroup cost)
+	{
+		if (Any != 0)
+		{
+			throw new InvalidOperationException(string.Format("{0}.{1} invoked with any = {2}, which mustn't be available mana.", "ManaGroup", "CanAffordExact", Any));
+		}
+		return (this - cost).IsValid;
+	}
+
+	public bool CanAfford(ManaGroup cost)
+	{
+		if (Any != 0)
+		{
+			throw new InvalidOperationException(string.Format("{0}.{1} invoked with any = {2}, which mustn't be available mana.", "ManaGroup", "CanAfford", Any));
+		}
+		ManaGroup manaGroup = this - cost;
+		manaGroup.Any = 0;
+		if (manaGroup.Amount < cost.Any)
+		{
+			return false;
+		}
+		int num = manaGroup.Philosophy;
+		foreach (ManaColor singleColor in ManaColors.SingleColors)
+		{
+			int num2 = manaGroup[singleColor];
+			if (num2 < 0)
+			{
+				num += num2;
+			}
+		}
+		return num >= 0;
+	}
+
+	public static ManaGroup Intersect(ManaGroup a, ManaGroup b)
+	{
+		return new ManaGroup
+		{
+			Any = Math.Min(a.Any, b.Any),
+			White = Math.Min(a.White, b.White),
+			Blue = Math.Min(a.Blue, b.Blue),
+			Black = Math.Min(a.Black, b.Black),
+			Red = Math.Min(a.Red, b.Red),
+			Green = Math.Min(a.Green, b.Green),
+			Colorless = Math.Min(a.Colorless, b.Colorless),
+			Philosophy = Math.Min(a.Philosophy, b.Philosophy)
+		};
+	}
+
+	public ManaGroup Intersect(ManaGroup other)
+	{
+		return Intersect(this, other);
+	}
+
+	public static ManaGroup Union(ManaGroup a, ManaGroup b)
+	{
+		return new ManaGroup
+		{
+			Any = Math.Max(a.Any, b.Any),
+			White = Math.Max(a.White, b.White),
+			Blue = Math.Max(a.Blue, b.Blue),
+			Black = Math.Max(a.Black, b.Black),
+			Red = Math.Max(a.Red, b.Red),
+			Green = Math.Max(a.Green, b.Green),
+			Colorless = Math.Max(a.Colorless, b.Colorless),
+			Philosophy = Math.Max(a.Philosophy, b.Philosophy)
+		};
+	}
+
+	public ManaGroup Union(ManaGroup other)
+	{
+		return Union(this, other);
+	}
+
+	public bool HasPaymentForAny(ManaGroup cost, ManaColor expectedColor)
+	{
+		if (Philosophy > 0)
+		{
+			return true;
+		}
+		return cost[expectedColor] < this[expectedColor];
+	}
+
+	public IEnumerable<ManaColor> EnumerateColors()
+	{
+		return ManaColors.Colors.Where(HasColor);
+	}
+
+	public IEnumerable<ManaColor> EnumerateComponents()
+	{
+		int i = 0;
+		while (i < Any)
+		{
+			yield return ManaColor.Any;
+			int num = i + 1;
+			i = num;
+		}
+		i = 0;
+		while (i < White)
+		{
+			yield return ManaColor.White;
+			int num = i + 1;
+			i = num;
+		}
+		i = 0;
+		while (i < Blue)
+		{
+			yield return ManaColor.Blue;
+			int num = i + 1;
+			i = num;
+		}
+		i = 0;
+		while (i < Black)
+		{
+			yield return ManaColor.Black;
+			int num = i + 1;
+			i = num;
+		}
+		i = 0;
+		while (i < Red)
+		{
+			yield return ManaColor.Red;
+			int num = i + 1;
+			i = num;
+		}
+		i = 0;
+		while (i < Green)
+		{
+			yield return ManaColor.Green;
+			int num = i + 1;
+			i = num;
+		}
+		i = 0;
+		while (i < Colorless)
+		{
+			yield return ManaColor.Colorless;
+			int num = i + 1;
+			i = num;
+		}
+		i = 0;
+		while (i < Philosophy)
+		{
+			yield return ManaColor.Philosophy;
+			int num = i + 1;
+			i = num;
+		}
+	}
+
+	public override string ToString()
+	{
+		StringBuilder stringBuilder = new StringBuilder();
+		if (Any > 0)
+		{
+			stringBuilder.Append(Any);
+		}
+		else if (Any < 0)
+		{
+			stringBuilder.Append("(").Append(Any).Append(")");
+		}
+		AppendValue(stringBuilder, ManaColor.White, White);
+		AppendValue(stringBuilder, ManaColor.Blue, Blue);
+		AppendValue(stringBuilder, ManaColor.Black, Black);
+		AppendValue(stringBuilder, ManaColor.Red, Red);
+		AppendValue(stringBuilder, ManaColor.Green, Green);
+		AppendValue(stringBuilder, ManaColor.Colorless, Colorless);
+		AppendValue(stringBuilder, ManaColor.Philosophy, Philosophy);
+		if (stringBuilder.Length != 0)
+		{
+			return stringBuilder.ToString();
+		}
+		return "0";
+		static void AppendValue(StringBuilder builder, ManaColor color, int value)
+		{
+			if (value > 3 || value < 0)
+			{
+				builder.Append('{').Append(value).Append(color.ToShortName())
+					.Append('}');
+			}
+			else
+			{
+				for (int i = 0; i < value; i++)
+				{
+					builder.Append(color.ToShortName());
+				}
+			}
+		}
+	}
+
+	private static bool Equals(ManaGroup lhs, ManaGroup rhs)
+	{
+		return ManaColors.ColorsWithAny.All((ManaColor color) => lhs[color] == rhs[color]);
+	}
+
+	public bool Equals(ManaGroup other)
+	{
+		return Equals(this, other);
+	}
+
+	public override bool Equals([MaybeNull] object obj)
+	{
+		if (obj is ManaGroup rhs)
+		{
+			return Equals(this, rhs);
+		}
+		return false;
+	}
+
+	public override int GetHashCode()
+	{
+		return HashCode.Combine(Any, White, Blue, Black, Red, Green, Colorless, Philosophy);
+	}
+
+	public static bool operator ==(ManaGroup lhs, ManaGroup rhs)
+	{
+		return Equals(lhs, rhs);
+	}
+
+	public static bool operator !=(ManaGroup lhs, ManaGroup rhs)
+	{
+		return !Equals(lhs, rhs);
+	}
+
+	public void Visit(Action<int> visitor)
+	{
+		visitor(Any);
+		visitor(White);
+		visitor(Blue);
+		visitor(Black);
+		visitor(Red);
+		visitor(Green);
+		visitor(Colorless);
+		visitor(Philosophy);
+	}
+
+	public void Visit(Func<int, int> visitor)
+	{
+		Any = visitor(Any);
+		White = visitor(White);
+		Blue = visitor(Blue);
+		Black = visitor(Black);
+		Red = visitor(Red);
+		Green = visitor(Green);
+		Colorless = visitor(Colorless);
+		Philosophy = visitor(Philosophy);
+	}
+
+	public bool AllColorsAre(Predicate<int> predicator)
+	{
+		if (predicator(Any) && predicator(White) && predicator(Blue) && predicator(Black) && predicator(Red) && predicator(Green) && predicator(Colorless))
+		{
+			return predicator(Philosophy);
+		}
+		return false;
+	}
+
+	public bool AnyColorIs(Predicate<int> predicator)
+	{
+		if (!predicator(Any) && !predicator(White) && !predicator(Blue) && !predicator(Black) && !predicator(Red) && !predicator(Green) && !predicator(Colorless))
+		{
+			return predicator(Philosophy);
+		}
+		return true;
+	}
+}

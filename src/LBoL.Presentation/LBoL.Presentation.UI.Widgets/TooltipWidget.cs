@@ -1,0 +1,99 @@
+using JetBrains.Annotations;
+using LBoL.Base.Extensions;
+using LBoL.Core.Helpers;
+using TMPro;
+using UnityEngine;
+
+namespace LBoL.Presentation.UI.Widgets;
+
+public class TooltipWidget : MonoBehaviour
+{
+	[SerializeField]
+	private RectTransform root;
+
+	[SerializeField]
+	private TextMeshProUGUI titleText;
+
+	[SerializeField]
+	private TextMeshProUGUI descriptionText;
+
+	[SerializeField]
+	private float maxWidth = 500f;
+
+	public Vector2 Size => root.sizeDelta * root.localScale;
+
+	private void SetContent(bool fixedWidth, string title, [CanBeNull] string description)
+	{
+		Vector2 sizeDelta = new Vector2(0f, titleText.rectTransform.rect.height);
+		float x;
+		float y;
+		if (fixedWidth)
+		{
+			sizeDelta.x = maxWidth;
+			titleText.text = title;
+			UiUtils.GetPreferredSize(titleText, maxWidth, float.MaxValue).Deconstruct(out x, out y);
+			float num = x;
+			if (num > maxWidth)
+			{
+				Debug.LogWarning($"Tooltips title '{title}' is too long ({num}) for tooltip widget");
+			}
+			if (description != null)
+			{
+				descriptionText.gameObject.SetActive(value: true);
+				descriptionText.text = description;
+				UiUtils.GetPreferredSize(descriptionText, maxWidth, float.MaxValue).Deconstruct(out y, out x);
+				float num2 = x;
+				sizeDelta.y += num2;
+			}
+			else
+			{
+				descriptionText.gameObject.SetActive(value: false);
+				descriptionText.text = string.Empty;
+			}
+		}
+		else
+		{
+			titleText.text = title;
+			UiUtils.GetPreferredSize(titleText, maxWidth, float.MaxValue).Deconstruct(out x, out y);
+			float num3 = x;
+			if (num3 > maxWidth)
+			{
+				Debug.LogWarning($"Tooltips title '{title}' is too long ({num3}) for tooltip widget");
+				sizeDelta.x = maxWidth;
+			}
+			else
+			{
+				sizeDelta.x = num3;
+			}
+			if (description != null)
+			{
+				descriptionText.gameObject.SetActive(value: true);
+				descriptionText.text = description;
+				UiUtils.GetPreferredSize(descriptionText, maxWidth, float.MaxValue).Deconstruct(out y, out x);
+				float a = y;
+				float num4 = x;
+				float a2 = Mathf.Min(a, maxWidth);
+				sizeDelta.x = Mathf.Max(a2, sizeDelta.x);
+				sizeDelta.y += num4;
+			}
+			else
+			{
+				descriptionText.gameObject.SetActive(value: false);
+				descriptionText.text = string.Empty;
+			}
+		}
+		root.sizeDelta = sizeDelta;
+	}
+
+	public void Set(TooltipSource source)
+	{
+		if (source.Title == null)
+		{
+			Debug.LogError("Empty tooltip source on " + source.gameObject.name);
+			return;
+		}
+		SetContent(fixedWidth: false, source.Title, source.Description);
+		float num = (GameMaster.IsLargeTooltips ? 1.5f : 1f);
+		root.localScale = new Vector3(num, num, 1f);
+	}
+}

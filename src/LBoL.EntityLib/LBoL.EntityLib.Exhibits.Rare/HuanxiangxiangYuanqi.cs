@@ -1,0 +1,26 @@
+using System.Collections.Generic;
+using JetBrains.Annotations;
+using LBoL.Base;
+using LBoL.Core;
+using LBoL.Core.Battle;
+using LBoL.Core.Battle.BattleActions;
+
+namespace LBoL.EntityLib.Exhibits.Rare;
+
+[UsedImplicitly]
+public sealed class HuanxiangxiangYuanqi : Exhibit
+{
+	protected override void OnEnterBattle()
+	{
+		ReactBattleEvent(Battle.CardUsed, OnCardUsed);
+	}
+
+	private IEnumerable<BattleAction> OnCardUsed(CardUsingEventArgs args)
+	{
+		if (args.Card.CardType == CardType.Ability)
+		{
+			NotifyActivating();
+			yield return new HealAction(Owner, Owner, Value1);
+		}
+	}
+}

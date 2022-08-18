@@ -1,0 +1,40 @@
+// Declared variables (initial values):
+// <<declare $mPurify = "">>
+// <<declare $mPurifyName = "">>
+// <<declare $yueBiao = "">>
+// <<declare $yueBiaoName = "">>
+// <<declare $eatPeach = 0>>
+// <<declare $loseMax = 0>>
+
+title: Main
+---
+<<setAdventure {getAdventureName()}>>
+(no English text) #line:0c3cdfd
+<<setAdventureImage "">>
+<<enemyTitle Toyohime>>
+<<lEnemyName Toyohime>>
+(no English text) #line:05fe9e1
+<<optionCard 1 {$mPurify}>>
+<<optionCard 2 {$yueBiao}>>
+-> (no English text) #line:0220408
+    <<lEnemyName Toyohime>>
+    (no English text) #line:08e2a8a
+    (no English text) #line:050b98e
+    <<loseMaxHp {$loseMax}>>
+    <<lPlayerName>>
+    (no English text) #line:022c54a
+    <<gainCards {$mPurify} {$mPurify}>>
+-> (no English text) #line:015cd2b
+    <<lEnemyName Toyohime>>
+    (no English text) #line:07b8cb5
+    (no English text) #line:005d895
+    <<gainCards {$yueBiao}>>
+    <<lPlayerName>>
+    (no English text) #line:09c8a85
+    <<heal {$eatPeach} Bamuman>>
+-> (no English text) #line:0c671d8
+    <<lPlayerName>>
+    (no English text) #line:0b9590a
+    <<lEnemyName Toyohime>>
+    (no English text) #line:0c46a1e
+===

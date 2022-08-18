@@ -1,0 +1,194 @@
+using LBoL.Core.Units;
+
+namespace LBoL.Core.Battle.BattleActions;
+
+public class PerformAction : SimpleAction
+{
+	public abstract class PerformArgs
+	{
+	}
+
+	public sealed class GunArgs : PerformArgs
+	{
+		public Unit Source { get; set; }
+
+		public Unit Target { get; set; }
+
+		public string GunId { get; set; }
+
+		public float OccupationTime { get; set; }
+	}
+
+	public sealed class AnimationArgs : PerformArgs
+	{
+		public Unit Source { get; set; }
+
+		public string AnimationName { get; set; }
+
+		public float OccupationTime { get; set; }
+
+		public string SfxId { get; set; }
+
+		public float SfxDelay { get; set; }
+
+		public int ShakeLevel { get; set; }
+	}
+
+	public sealed class SfxArgs : PerformArgs
+	{
+		public string SfxId { get; set; }
+
+		public float SfxDelay { get; set; }
+	}
+
+	public sealed class ChatArgs : PerformArgs
+	{
+		public Unit Source { get; set; }
+
+		public string Content { get; set; }
+
+		public float ChatTime { get; set; }
+
+		public float Delay { get; set; }
+	}
+
+	public sealed class SpellArgs : PerformArgs
+	{
+		public Unit Source { get; set; }
+
+		public string SpellName { get; set; }
+	}
+
+	public sealed class EffectArgs : PerformArgs
+	{
+		public Unit Source { get; set; }
+
+		public string EffectName { get; set; }
+
+		public float Delay { get; set; }
+
+		public string SfxId { get; set; }
+
+		public float SfxDelay { get; set; }
+
+		public EffectBehavior EffectType { get; set; }
+	}
+
+	public class EffectMessageArgs : PerformArgs
+	{
+		public Unit Source { get; set; }
+
+		public string EffectName { get; set; }
+
+		public string Message { get; set; }
+
+		public object Args { get; set; }
+	}
+
+	public sealed class SePopArgs : PerformArgs
+	{
+		public Unit Source { get; set; }
+
+		public string PopContent { get; set; }
+	}
+
+	public enum EffectBehavior
+	{
+		PlayOneShot,
+		Add,
+		Remove
+	}
+
+	public PerformArgs Args { get; }
+
+	private PerformAction(PerformArgs args)
+	{
+		Args = args;
+	}
+
+	public static PerformAction Gun(Unit source, Unit target, string gunId, float occupationTime = 0f)
+	{
+		return new PerformAction(new GunArgs
+		{
+			Source = source,
+			Target = target,
+			GunId = gunId,
+			OccupationTime = occupationTime
+		});
+	}
+
+	public static PerformAction Animation(Unit source, string animationName, float occupationTime = 0f, string sfxId = null, float sfxDelay = 0f, int shakeLevel = -1)
+	{
+		return new PerformAction(new AnimationArgs
+		{
+			Source = source,
+			AnimationName = animationName,
+			OccupationTime = occupationTime,
+			SfxId = sfxId,
+			SfxDelay = sfxDelay,
+			ShakeLevel = shakeLevel
+		});
+	}
+
+	public static PerformAction Sfx(string sfxId, float sfxDelay = 0f)
+	{
+		return new PerformAction(new SfxArgs
+		{
+			SfxId = sfxId,
+			SfxDelay = sfxDelay
+		});
+	}
+
+	public static PerformAction Chat(Unit source, string content, float chatTime, float delay = 0f)
+	{
+		return new PerformAction(new ChatArgs
+		{
+			Source = source,
+			Content = content,
+			ChatTime = chatTime,
+			Delay = delay
+		});
+	}
+
+	public static PerformAction Spell(Unit source, string spellName)
+	{
+		return new PerformAction(new SpellArgs
+		{
+			Source = source,
+			SpellName = spellName
+		});
+	}
+
+	public static PerformAction Effect(Unit source, string effectName, float delay = 0f, string sfxId = null, float sfxDelay = 0f, EffectBehavior effectType = EffectBehavior.PlayOneShot)
+	{
+		return new PerformAction(new EffectArgs
+		{
+			Source = source,
+			EffectName = effectName,
+			Delay = delay,
+			SfxId = sfxId,
+			SfxDelay = sfxDelay,
+			EffectType = effectType
+		});
+	}
+
+	public static PerformAction EffectMessage(Unit source, string effectName, string message, object args)
+	{
+		return new PerformAction(new EffectMessageArgs
+		{
+			Source = source,
+			EffectName = effectName,
+			Message = message,
+			Args = args
+		});
+	}
+
+	public static PerformAction SePop(Unit source, string popContent)
+	{
+		return new PerformAction(new SePopArgs
+		{
+			Source = source,
+			PopContent = popContent
+		});
+	}
+}

@@ -1,0 +1,288 @@
+using System;
+using LBoL.Base.Extensions;
+using LBoL.Core.Cards;
+using LBoL.Presentation.Effect;
+using LBoL.Presentation.UI.Panels;
+using LBoL.Presentation.UI.Widgets;
+using UnityEngine;
+
+namespace LBoL.Presentation.UI.ExtraWidgets;
+
+public class HandCard : MonoBehaviour
+{
+	public Transform cardRoot;
+
+	[SerializeField]
+	private ExileCoverEffect cardExile;
+
+	[SerializeField]
+	private Transform effectFront;
+
+	[SerializeField]
+	private Transform placeHolder;
+
+	[SerializeField]
+	private RectTransform rectTransform;
+
+	private const float MovingSpeed = 0.15f;
+
+	private BattleManaPanel _battleManaPanel;
+
+	private bool _isActiveHand;
+
+	private bool _isHovered;
+
+	public const float NormalScale = 0.7f;
+
+	public const float HoverScale = 1.3f;
+
+	public const float ActiveHandScale = 1f;
+
+	public const float SpecialReactingScale = 1.2f;
+
+	private bool _specialReacting;
+
+	private bool _pendingUse;
+
+	private CanvasGroup CanvasGroup => CardWidget.canvasGroup;
+
+	public Transform NormalParent { get; set; }
+
+	public Transform HoveredParent { get; set; }
+
+	public Transform ActiveHandParent { get; set; }
+
+	public Vector3 NormalPosition { get; set; }
+
+	public Quaternion NormalRotation { get; set; }
+
+	public Vector3 HoveredPosition { get; set; }
+
+	public Quaternion HoveredRotation { get; set; }
+
+	public Vector3 ActiveHandPosition { get; set; }
+
+	public Quaternion ActiveHandRotation { get; set; }
+
+	public Vector3 SpecialReactingPosition { get; set; }
+
+	public Quaternion SpecialReactingRotation { get; set; }
+
+	public Vector3 PendingUsePosition { get; set; }
+
+	public Vector3 TargetWorldPosition
+	{
+		get
+		{
+			Transform parent = transform.parent;
+			Vector3 position;
+			if (_pendingUse)
+			{
+				position = PendingUsePosition;
+			}
+			else if (_specialReacting)
+			{
+				position = SpecialReactingPosition;
+			}
+			else if (_isActiveHand)
+			{
+				position = ActiveHandPosition;
+			}
+			else
+			{
+				position = (_isHovered ? HoveredPosition : NormalPosition);
+			}
+			return parent.TransformPoint(position);
+		}
+	}
+
+	public bool IsActiveHand
+	{
+		get
+		{
+			return _isActiveHand;
+		}
+		set
+		{
+			_isActiveHand = value;
+			if (value)
+			{
+				AudioManager.Card(1);
+				CanvasGroup.blocksRaycasts = false;
+				MoveToParent(ActiveHandParent);
+			}
+			else
+			{
+				AudioManager.Card(2);
+				CanvasGroup.blocksRaycasts = true;
+				MoveToParent(_isHovered ? HoveredParent : NormalParent);
+			}
+		}
+	}
+
+	public bool SpecialReacting
+	{
+		get
+		{
+			return _specialReacting;
+		}
+		set
+		{
+			_specialReacting = value;
+		}
+	}
+
+	public bool PendingUse
+	{
+		get
+		{
+			return _pendingUse;
+		}
+		set
+		{
+			_pendingUse = value;
+			CardWidget.ShowManaHand = !_pendingUse;
+		}
+	}
+
+	public bool IsDisappearing { get; set; }
+
+	public Card Card => CardWidget.Card;
+
+	public CardWidget CardWidget { get; set; }
+
+	public bool CanUse { get; private set; }
+
+	public void RefreshStatus()
+	{
+		CardWidget.RefreshStatus();
+	}
+
+	private void Update()
+	{
+		if (!IsDisappearing)
+		{
+			if (_specialReacting)
+			{
+				Approach(SpecialReactingPosition, SpecialReactingRotation, 1.2f);
+			}
+			else if (_pendingUse)
+			{
+				Approach(PendingUsePosition, ActiveHandRotation, 1f);
+			}
+			else if (_isActiveHand)
+			{
+				Approach(ActiveHandPosition, ActiveHandRotation, 1f);
+			}
+			else if (_isHovered)
+			{
+				Approach(HoveredPosition, HoveredRotation, 1.3f);
+			}
+			else
+			{
+				Approach(NormalPosition, NormalRotation, 0.7f);
+			}
+		}
+	}
+
+	private void OnDestroy()
+	{
+		if (placeHolder != null)
+		{
+			UnityEngine.Object.Destroy(placeHolder.gameObject);
+		}
+	}
+
+	private void MoveToParent(Transform parent, bool worldPositionStays = true)
+	{
+		if (parent == null)
+		{
+			throw new ArgumentNullException("parent");
+		}
+		if (!(rectTransform.parent == parent))
+		{
+			if (parent == NormalParent)
+			{
+				rectTransform.SetParent(parent, worldPositionStays);
+				rectTransform.SetSiblingIndex(placeHolder.GetSiblingIndex());
+				placeHolder.SetParent(rectTransform);
+			}
+			else if (rectTransform.parent == NormalParent)
+			{
+				placeHolder.SetParent(NormalParent);
+				placeHolder.SetSiblingIndex(rectTransform.GetSiblingIndex());
+				rectTransform.SetParent(parent, worldPositionStays);
+			}
+			else
+			{
+				rectTransform.SetParent(parent, worldPositionStays);
+			}
+		}
+	}
+
+	private void Approach(Vector3 position, Quaternion rotation, float scale)
+	{
+		if (rectTransform.localPosition != position)
+		{
+			rectTransform.localPosition = 0.15f.Lerp(rectTransform.localPosition, position);
+		}
+		if (rectTransform.localRotation != rotation)
+		{
+			rectTransform.localRotation = 0.15f.Lerp(rectTransform.localRotation, rotation);
+		}
+		Vector3 vector = new Vector3(scale, scale, 1f);
+		if (rectTransform.localScale != vector)
+		{
+			rectTransform.localScale = 0.15f.Lerp(rectTransform.localScale, vector);
+		}
+	}
+
+	public void UpdateEdge(bool canUse)
+	{
+		CanUse = canUse;
+		CardWidget.SetCardEdge(CanUse ? ((!Card.Triggered) ? CardWidget.EdgeStatus.Afford : CardWidget.EdgeStatus.Triggered) : CardWidget.EdgeStatus.None);
+	}
+
+	public void StartHover()
+	{
+		if (CardWidget.Card == null)
+		{
+			throw new InvalidOperationException("PointerEnter for hand without <Card> instance.");
+		}
+		if (!_isActiveHand && !_isHovered)
+		{
+			MoveToParent(HoveredParent);
+		}
+		_isHovered = true;
+		CardWidget.ShowTooltip();
+		AudioManager.Card();
+	}
+
+	public void EndHover()
+	{
+		_isHovered = false;
+		if (!_isActiveHand)
+		{
+			MoveToParent(NormalParent);
+		}
+		CardWidget.HideTooltip();
+	}
+
+	public void CancelUse()
+	{
+		if (this != null)
+		{
+			IsActiveHand = false;
+			UpdateEdge(CanUse);
+			EndHover();
+		}
+	}
+
+	public void Exile()
+	{
+		ExileCoverEffect exileCoverEffect = UnityEngine.Object.Instantiate(cardExile, effectFront);
+		exileCoverEffect.CardWidget = cardRoot.gameObject;
+		exileCoverEffect.HandCard = gameObject;
+		exileCoverEffect.Exile();
+	}
+}

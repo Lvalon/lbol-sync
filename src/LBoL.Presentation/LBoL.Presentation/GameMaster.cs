@@ -1,0 +1,2471 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
+using System.IO;
+using System.Linq;
+using Cysharp.Threading.Tasks;
+using LBoL.Base;
+using LBoL.Base.Extensions;
+using LBoL.ConfigData;
+using LBoL.Core;
+using LBoL.Core.Adventures;
+using LBoL.Core.Battle;
+using LBoL.Core.Cards;
+using LBoL.Core.SaveData;
+using LBoL.Core.Stations;
+using LBoL.Core.Stats;
+using LBoL.Core.Units;
+using LBoL.EntityLib.EnemyUnits.Lore;
+using LBoL.Presentation.Effect;
+using LBoL.Presentation.UI;
+using LBoL.Presentation.UI.Dialogs;
+using LBoL.Presentation.UI.Panels;
+using LBoL.Presentation.UI.Widgets;
+using LBoL.Presentation.Units;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using Yarn;
+
+namespace LBoL.Presentation;
+
+public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
+{
+	private class GameStatisticData
+	{
+		public int BluePoint;
+
+		public List<ScoreData> ScoreDatas;
+
+		public float DifficultyMultipler;
+
+		public int DebugExp;
+	}
+
+	private abstract class FallbackInputActionHandler : IInputActionHandler
+	{
+		public virtual void OnConfirm()
+		{
+			Debug.Log("FallbackLogHandler.OnSubmit");
+		}
+
+		public virtual void OnCancel()
+		{
+			Debug.Log("FallbackLogHandler.OnCancel");
+		}
+
+		public virtual void OnNavigate(NavigateDirection dir)
+		{
+			Debug.Log($"FallbackLogHandler.OnNavigate({dir})");
+		}
+
+		public virtual void BeginSkipDialog()
+		{
+			Debug.Log("FallbackLogHandler.BeginSkipDialog");
+		}
+
+		public virtual void EndSkipDialog()
+		{
+			Debug.Log("FallbackLogHandler.EndSkipDialog");
+		}
+
+		public virtual void Reset()
+		{
+		}
+	}
+
+	private class MainMenuInputActionHandler : FallbackInputActionHandler
+	{
+		public override void OnCancel()
+		{
+			VnPanel panel = UiManager.GetPanel<VnPanel>();
+			if (panel.IsRunning)
+			{
+				if (panel.CanSkipAll)
+				{
+					UiManager.GetDialog<MessageDialog>().Show(new MessageContent
+					{
+						TextKey = "SkipDialog",
+						Buttons = DialogButtons.ConfirmCancel,
+						OnConfirm = panel.SkipAll
+					});
+				}
+			}
+			else
+			{
+				MainMenuPanel panel2 = UiManager.GetPanel<MainMenuPanel>();
+				if (panel2.IsMainMenuGourp)
+				{
+					panel2.UI_QuitGame();
+				}
+				else
+				{
+					panel2.UI_ShowMainMenu();
+				}
+			}
+		}
+	}
+
+	private class GameRunInputActionHandler : FallbackInputActionHandler
+	{
+		public override void OnCancel()
+		{
+			if (!UiManager.GetPanel<PlayBoard>().HandleCancelAction())
+			{
+				UiManager.GetPanel<SettingPanel>().Show(SettingsPanelType.InGame);
+			}
+		}
+	}
+
+	public enum GameRunSaveDataLoadResult
+	{
+		Success,
+		NotFound,
+		VersionMismatch,
+		Failed
+	}
+
+	private DateTime _currentGameRunStartTime;
+
+	private static readonly List<Type> MainMenuUiList = new List<Type>();
+
+	private static readonly List<Type> GameRunUiList = new List<Type>();
+
+	private static readonly Dictionary<Type, List<IAdventureHandler>> ExtraAdventureHandlers = new Dictionary<Type, List<IAdventureHandler>>();
+
+	private static bool _quitConfirmed;
+
+	private const bool SaveCompressed = true;
+
+	private int? _currentSaveIndex;
+
+	[MaybeNull]
+	private ProfileSaveData _currentProfileSaveData;
+
+	public GameRunController CurrentGameRun { get; private set; }
+
+	public int CurrentGameRunPlayedSeconds
+	{
+		get
+		{
+			if (CurrentGameRun == null)
+			{
+				throw new InvalidOperationException("Cannot query played-seconds while CurrentGameRun is null");
+			}
+			return (DateTime.Now - _currentGameRunStartTime).Seconds + CurrentGameRun.PlayedSeconds;
+		}
+	}
+
+	public static PlatformHandler PlatformHandler => PlatformHandlerRunner.Instance.PlatformHandler;
+
+	public static bool ShowCardId { get; set; }
+
+	public static int? TempDebugExp { get; set; }
+
+	private static UnitView PlayerView => Singleton<GameDirector>.Instance.PlayerUnitView;
+
+	private static string SysFileName => "sys.sav";
+
+	public int? CurrentSaveIndex => _currentSaveIndex;
+
+	public ProfileSaveData CurrentProfile => _currentProfileSaveData;
+
+	public int CurrentProfileLevel
+	{
+		get
+		{
+			if (_currentProfileSaveData == null)
+			{
+				return 0;
+			}
+			return ExpHelper.GetLevelForTotalExp(_currentProfileSaveData.Exp);
+		}
+	}
+
+	public GameRunSaveData GameRunSaveData { get; private set; }
+
+	public static bool IsTurboMode
+	{
+		get
+		{
+			return Singleton<GameMaster>.Instance.TryGetGameSettings()?.IsTurboMode ?? false;
+		}
+		set
+		{
+			GameSettingsSaveData gameSettingsSaveData = Singleton<GameMaster>.Instance.TryGetGameSettings();
+			gameSettingsSaveData.IsTurboMode = value;
+			SetTurboMode(value);
+			Singleton<GameMaster>.Instance.TriggerSettingsChanged(gameSettingsSaveData);
+		}
+	}
+
+	public static bool ShowVerboseKeywords
+	{
+		get
+		{
+			return Singleton<GameMaster>.Instance.TryGetGameSettings()?.ShowVerboseKeywords ?? true;
+		}
+		set
+		{
+			GameSettingsSaveData gameSettingsSaveData = Singleton<GameMaster>.Instance.TryGetGameSettings();
+			gameSettingsSaveData.ShowVerboseKeywords = value;
+			Singleton<GameMaster>.Instance.TriggerSettingsChanged(gameSettingsSaveData);
+		}
+	}
+
+	public static bool ShowIllustrator
+	{
+		get
+		{
+			return Singleton<GameMaster>.Instance.TryGetGameSettings()?.ShowIllustrator ?? false;
+		}
+		set
+		{
+			GameSettingsSaveData gameSettingsSaveData = Singleton<GameMaster>.Instance.TryGetGameSettings();
+			gameSettingsSaveData.ShowIllustrator = value;
+			Singleton<GameMaster>.Instance.TriggerSettingsChanged(gameSettingsSaveData);
+		}
+	}
+
+	public static bool IsLargeTooltips
+	{
+		get
+		{
+			return Singleton<GameMaster>.Instance.TryGetGameSettings()?.IsLargeTooltips ?? false;
+		}
+		set
+		{
+			GameSettingsSaveData gameSettingsSaveData = Singleton<GameMaster>.Instance.TryGetGameSettings();
+			gameSettingsSaveData.IsLargeTooltips = value;
+			Singleton<GameMaster>.Instance.TriggerSettingsChanged(gameSettingsSaveData);
+		}
+	}
+
+	public static bool ShowXCostEmptyUseWarning
+	{
+		get
+		{
+			return Singleton<GameMaster>.Instance.TryGetGameSettings()?.ShowXCostEmptyUseWarning ?? false;
+		}
+		set
+		{
+			GameSettingsSaveData gameSettingsSaveData = Singleton<GameMaster>.Instance.TryGetGameSettings();
+			gameSettingsSaveData.ShowXCostEmptyUseWarning = value;
+			Singleton<GameMaster>.Instance.TriggerSettingsChanged(gameSettingsSaveData);
+		}
+	}
+
+	public static HintLevel HintLevel
+	{
+		get
+		{
+			return Singleton<GameMaster>.Instance.TryGetGameSettings()?.HintLevel ?? HintLevel.Detailed;
+		}
+		set
+		{
+			GameSettingsSaveData gameSettingsSaveData = Singleton<GameMaster>.Instance.TryGetGameSettings();
+			gameSettingsSaveData.HintLevel = value;
+			Singleton<GameMaster>.Instance.SaveProfile();
+			Singleton<GameMaster>.Instance.TriggerSettingsChanged(gameSettingsSaveData);
+		}
+	}
+
+	public static bool ShowDetailedHint => HintLevel == HintLevel.Detailed;
+
+	public static bool ShowBriefHint
+	{
+		get
+		{
+			HintLevel hintLevel = HintLevel;
+			return hintLevel == HintLevel.Detailed || hintLevel == HintLevel.Brief;
+		}
+	}
+
+	public static event Action<GameSettingsSaveData> SettingsChanged;
+
+	private static void ShowErrorDialog(string error)
+	{
+		UiManager.GetDialog<MessageDialog>().Show(new MessageContent
+		{
+			Text = error,
+			Icon = MessageIcon.Error
+		});
+	}
+
+	private static void ShowErrorDialogWithKey(string errorKey)
+	{
+		UiManager.GetDialog<MessageDialog>().Show(new MessageContent
+		{
+			TextKey = errorKey,
+			Icon = MessageIcon.Error
+		});
+	}
+
+	private static void ShowWarningDialogWithKey(string warningKey, [MaybeNull] string warningSubTextKey = null)
+	{
+		UiManager.GetDialog<MessageDialog>().Show(new MessageContent
+		{
+			TextKey = warningKey,
+			SubTextKey = warningSubTextKey,
+			Icon = MessageIcon.Warning
+		});
+	}
+
+	public static void StartupEnterMainMenu(GameEntry entry)
+	{
+		Singleton<GameMaster>.Instance.StartCoroutine(Singleton<GameMaster>.Instance.CoStartupEnterMainMenu(entry));
+	}
+
+	private IEnumerator CoStartupEnterMainMenu(GameEntry entry)
+	{
+		AsyncOperation loadAsync = SceneManager.LoadSceneAsync("GameRun");
+		loadAsync.allowSceneActivation = false;
+		while (loadAsync.progress < 0.9f)
+		{
+			yield return null;
+		}
+		yield return new WaitUntil(() => entry.IsIntroEnd);
+		yield return UiManager.ShowLoading().ToCoroutine();
+		loadAsync.allowSceneActivation = true;
+		while (!loadAsync.isDone)
+		{
+			yield return null;
+		}
+		yield return LoadMainMenuUiAsync().ToCoroutine();
+		string path = Path.Combine(PlatformHandler.GetSaveDataFolder(), SysFileName);
+		if (File.Exists(path))
+		{
+			try
+			{
+				SelectProfile(SaveDataHelper.DeserializeSys(File.ReadAllBytes(path)).SaveIndex);
+			}
+			catch (Exception exception)
+			{
+				Debug.LogError("Failed to load sys save data");
+				Debug.LogException(exception);
+			}
+		}
+		if (UiManager.GetPanel<MuseumPanel>().Initialization())
+		{
+			UiManager.GetPanel<MuseumPanel>().gameObject.SetActive(value: true);
+			yield return null;
+			UiManager.GetPanel<MuseumPanel>().gameObject.SetActive(value: false);
+		}
+		ShowMainMenu();
+		AudioManager.EnterMainMenu();
+		yield return UiManager.HideLoading().ToCoroutine();
+		ShowCardId = false;
+	}
+
+	public static void RequestAbandonGameRun(bool skipResult = false)
+	{
+		GameRunSaveData gameRunSaveData = Singleton<GameMaster>.Instance.GameRunSaveData;
+		if (gameRunSaveData.Timing == SaveTiming.EnterMapNode && gameRunSaveData.EnteringNode == null)
+		{
+			ShowErrorDialogWithKey("CorruptedGameRunSaveData");
+			return;
+		}
+		try
+		{
+			GameRunController gameRunController = GameRunController.Restore(gameRunSaveData);
+			gameRunController.AbandonGameRun();
+			GameStatisticData gameStatisticData = EndGameStatistics(gameRunController, GameResultType.Failure);
+			int exp = Singleton<GameMaster>.Instance._currentProfileSaveData.Exp;
+			Singleton<GameMaster>.Instance.SaveProfileWithEndingGameRun(gameRunController, gameStatisticData.BluePoint, GameResultType.Failure, gameRunController.PlayedSeconds);
+			if (!skipResult)
+			{
+				Singleton<GameMaster>.Instance.StartCoroutine(CoAbandonGameRun(gameRunSaveData, exp, gameStatisticData));
+			}
+			else
+			{
+				UiManager.GetPanel<MainMenuPanel>().RefreshProfile();
+			}
+		}
+		catch (Exception exception)
+		{
+			ShowErrorDialogWithKey("CorruptedGameRunSaveData");
+			Debug.LogException(exception);
+			TryDeleteSaveData(GetGameRunFileName(Singleton<GameMaster>.Instance.CurrentSaveIndex.Value), backup: true);
+			Singleton<GameMaster>.Instance.GameRunSaveData = null;
+			UiManager.GetPanel<MainMenuPanel>().RefreshProfile();
+		}
+	}
+
+	private static IEnumerator CoAbandonGameRun(GameRunSaveData saveData, int previousTotalExp, GameStatisticData data)
+	{
+		GameResultPanel panel = UiManager.GetPanel<GameResultPanel>();
+		panel.Show(new GameResultData
+		{
+			PlayerId = saveData.Player.Name,
+			Type = GameResultType.Failure,
+			PreviousTotalExp = previousTotalExp,
+			BluePoint = data.BluePoint,
+			ScoreDatas = data.ScoreDatas,
+			DifficultyMultipler = data.DifficultyMultipler,
+			DebugExp = data.DebugExp
+		});
+		yield return new WaitWhile(() => panel.IsVisible);
+	}
+
+	public static void StartGame(GameDifficulty difficulty, PlayerUnit player, Exhibit initExhibit, int? initMoneyOverride, IEnumerable<Card> deck, IEnumerable<Stage> stages, Type debutAdventureType, GameMode gameMode = GameMode.FreeMode)
+	{
+		StartGame(RandomGen.GetRandomSeed(), difficulty, player, initExhibit, initMoneyOverride, deck, stages, debutAdventureType, gameMode);
+	}
+
+	private static void StartGame(ulong seed, GameDifficulty difficulty, PlayerUnit player, Exhibit initExhibit, int? initMoneyOverride, IEnumerable<Card> deck, IEnumerable<Stage> stages, Type debutAdventureType, GameMode gameMode = GameMode.FreeMode)
+	{
+		if (Singleton<GameMaster>.Instance.CurrentGameRun != null)
+		{
+			ShowErrorDialogWithKey("AlreadyInGameRun");
+			return;
+		}
+		ProfileSaveData currentProfileSaveData = Singleton<GameMaster>.Instance._currentProfileSaveData;
+		if (currentProfileSaveData == null)
+		{
+			ShowErrorDialogWithKey("CannotStartGameRunWithoutProfile");
+			return;
+		}
+		GameRunController gameRun = GameRunController.Create(new GameRunStartupParameters
+		{
+			Mode = gameMode,
+			Seed = seed,
+			Difficulty = difficulty,
+			Player = player,
+			InitExhibit = initExhibit,
+			InitMoneyOverride = initMoneyOverride,
+			Deck = deck,
+			Stages = stages,
+			DebutAdventureType = debutAdventureType,
+			UserProfile = currentProfileSaveData,
+			UnlockLevel = ExpHelper.GetLevelForTotalExp(currentProfileSaveData.Exp)
+		});
+		Singleton<GameMaster>.Instance.StartCoroutine(Singleton<GameMaster>.Instance.CoNewGameRun(gameRun));
+		currentProfileSaveData.HasClearBonus = false;
+		Singleton<GameMaster>.Instance.SaveProfile();
+	}
+
+	public static void RestoreGameRun(GameRunSaveData saveData)
+	{
+		if (Singleton<GameMaster>.Instance.CurrentGameRun != null)
+		{
+			ShowErrorDialogWithKey("AlreadyInGameRun");
+		}
+		else if (saveData.Timing == SaveTiming.RunEnd)
+		{
+			ShowErrorDialogWithKey("CannotRestoreEndedGameRun");
+		}
+		else
+		{
+			Singleton<GameMaster>.Instance.StartCoroutine(Singleton<GameMaster>.Instance.CoRestoreGameRun(saveData));
+		}
+	}
+
+	private IEnumerator CoNewGameRun(GameRunController gameRun)
+	{
+		if (!CurrentProfile.OpeningPlayed)
+		{
+			VnPanel panel = UiManager.GetPanel<VnPanel>();
+			panel.ResetComic();
+			yield return panel.RunDialog("Opening", new MemoryVariableStore(), new Yarn.Library());
+			CurrentProfile.OpeningPlayed = true;
+		}
+		yield return CoSetupGameRun(gameRun);
+		yield return CoEnterNextStage();
+	}
+
+	private IEnumerator CoRestoreGameRun(GameRunSaveData saveData)
+	{
+		if (saveData.Timing == SaveTiming.EnterMapNode && saveData.EnteringNode == null)
+		{
+			ShowErrorDialogWithKey("CorruptedGameRunSaveData");
+			yield break;
+		}
+		GameRunController gameRun;
+		try
+		{
+			gameRun = GameRunController.Restore(saveData);
+		}
+		catch (Exception exception)
+		{
+			ShowErrorDialogWithKey("CorruptedGameRunSaveData");
+			Debug.LogException(exception);
+			yield break;
+		}
+		yield return CoSetupGameRun(gameRun);
+		switch (saveData.Timing)
+		{
+		case SaveTiming.EnterMapNode:
+		{
+			MapNodeSaveData enteringNode = saveData.EnteringNode;
+			MapNode mapNode = gameRun.CurrentMap.Nodes[enteringNode.X, enteringNode.Y];
+			yield return CoEnterMapNode(mapNode, forced: true, save: false);
+			break;
+		}
+		case SaveTiming.BattleFinish:
+		{
+			BattleStation battleStation = (BattleStation)gameRun.CurrentStation;
+			yield return CoEnterBattleStationFromFinishingSave(battleStation, saveData.Timing);
+			break;
+		}
+		default:
+			throw new ArgumentOutOfRangeException();
+		}
+		PlatformHandler.SetGameRunInfo(gameRun);
+	}
+
+	private IEnumerator CoSetupGameRun(GameRunController gameRun)
+	{
+		CurrentGameRun = gameRun;
+		_currentGameRunStartTime = DateTime.Now;
+		yield return UiManager.ShowLoading().ToCoroutine();
+		UnloadMainMenuUi();
+		yield return CoLoadGameRunUi().ToCoroutine();
+		yield return GameDirector.LoadPlayerAsync(gameRun.Player).ToCoroutine();
+		gameRun.VisualTrigger = this;
+		gameRun.CardRevealed += (Card card) =>
+		{
+			RevealCard(card.Id);
+		};
+		gameRun.ExhibitRevealed += (Exhibit exhibit) =>
+		{
+			RevealExhibit(exhibit.Id);
+		};
+		gameRun.EnemyGroupRevealed += (EnemyGroup enemyGroup) =>
+		{
+			RevealEnemyGroup(enemyGroup.Id);
+		};
+		UiManager.EnterGameRun(gameRun);
+	}
+
+	public static void RequestEnterNextStage()
+	{
+		if (Singleton<GameMaster>.Instance.CurrentGameRun == null)
+		{
+			throw new InvalidOperationException("Not in game-run");
+		}
+		Singleton<GameMaster>.Instance.StartCoroutine(Singleton<GameMaster>.Instance.CoEnterNextStage());
+	}
+
+	private IEnumerator CoEnterNextStage()
+	{
+		GameRunController gameRun = CurrentGameRun;
+		yield return CoLeaveStation(gameRun.CurrentStation);
+		try
+		{
+			gameRun.EnterNextStage();
+		}
+		catch (Exception exception)
+		{
+			Debug.LogError("GameRun.EnterNextStage failed");
+			Debug.LogException(exception);
+			yield break;
+		}
+		MapNode startNode = gameRun.CurrentMap.StartNode;
+		yield return CoEnterMapNode(startNode, forced: false, save: true);
+	}
+
+	public static void RequestEnterMapNode(int x, int y)
+	{
+		MapNode mapNode = (Singleton<GameMaster>.Instance.CurrentGameRun ?? throw new InvalidOperationException("Not in game-run")).CurrentMap.Nodes[x, y];
+		if (mapNode.Status == MapNodeStatus.Active)
+		{
+			Singleton<GameMaster>.Instance.StartCoroutine(Singleton<GameMaster>.Instance.CoEnterMapNode(mapNode, forced: false, save: true));
+			return;
+		}
+		if (mapNode.Status == MapNodeStatus.CrossActive)
+		{
+			Singleton<GameMaster>.Instance.StartCoroutine(Singleton<GameMaster>.Instance.CoEnterMapNode(mapNode, forced: false, save: true));
+			return;
+		}
+		throw new InvalidOperationException($"Cannot enter map node ({x}, {y}) with status == {mapNode.Status}");
+	}
+
+	public static void TeleportToBossNode()
+	{
+		MapNode bossNode = (Singleton<GameMaster>.Instance.CurrentGameRun ?? throw new InvalidOperationException("Not in game-run")).CurrentMap.BossNode;
+		if (bossNode == null)
+		{
+			throw new InvalidOperationException("Current map has no boss-node");
+		}
+		Singleton<GameMaster>.Instance.StartCoroutine(Singleton<GameMaster>.Instance.CoTeleportToNode(bossNode));
+	}
+
+	private IEnumerator CoTeleportToNode(MapNode mapNode)
+	{
+		yield return UiManager.ShowLoading(0.2f).ToCoroutine();
+		MapPanel panel = UiManager.GetPanel<MapPanel>();
+		MapNodeWidget mapNodeWidget = panel.GetMapNodeWidget(mapNode.X, mapNode.Y);
+		panel.EnterNode(mapNodeWidget);
+		yield return CoEnterMapNode(mapNode, forced: false, save: true);
+	}
+
+	private static void EnteringMapNodeSave(GameRunSaveData saveData)
+	{
+		saveData.SaveTimestamp = Utils.ToIso8601Timestamp(DateTime.Now);
+		saveData.PlayedSeconds = Singleton<GameMaster>.Instance.CurrentGameRunPlayedSeconds;
+		Singleton<GameMaster>.Instance.SaveGameRun(saveData);
+		UiManager.GetPanel<SystemBoard>().ShowGameSaveHint();
+	}
+
+	private static void BattleEndSave(GameRunSaveData saveData)
+	{
+		saveData.SaveTimestamp = Utils.ToIso8601Timestamp(DateTime.Now);
+		saveData.PlayedSeconds = Singleton<GameMaster>.Instance.CurrentGameRunPlayedSeconds;
+		Singleton<GameMaster>.Instance.SaveGameRun(saveData);
+		UiManager.GetPanel<SystemBoard>().ShowGameSaveHint();
+	}
+
+	private IEnumerator CoEnterMapNode(MapNode mapNode, bool forced, bool save)
+	{
+		GameRunController gameRun = CurrentGameRun;
+		yield return CoLeaveStation(gameRun.CurrentStation);
+		GameRunSaveData saveData = gameRun.EnterMapNode(mapNode, forced);
+		if (save)
+		{
+			EnteringMapNodeSave(saveData);
+		}
+		Station enteringStation = gameRun.CurrentStation;
+		PlatformHandler.SetGameRunInfo(gameRun);
+		yield return CoEnterStation(enteringStation);
+		PlayMusic(mapNode.StationType, gameRun.CurrentStage.Level);
+		yield return RunInnerStation(enteringStation);
+	}
+
+	private void PlayMusic(StationType stationType, int stageLevel)
+	{
+		switch (stationType)
+		{
+		case StationType.None:
+			AudioManager.EnterStage(stageLevel);
+			break;
+		case StationType.Enemy:
+			AudioManager.EnterStage(stageLevel);
+			break;
+		case StationType.EliteEnemy:
+			AudioManager.EnterStage(stageLevel, intoLayer0: false);
+			AudioManager.PlayEliteBgm();
+			break;
+		case StationType.Supply:
+			AudioManager.EnterStage(stageLevel, intoLayer0: false);
+			break;
+		case StationType.Gap:
+			AudioManager.EnterStage(stageLevel, intoLayer0: false);
+			AudioManager.PlayGapBgm();
+			break;
+		case StationType.Shop:
+			AudioManager.EnterStage(stageLevel, intoLayer0: false);
+			AudioManager.PlayShopBgm();
+			break;
+		case StationType.Unknown:
+			AudioManager.EnterStage(stageLevel);
+			break;
+		case StationType.Adventure:
+			AudioManager.EnterStage(stageLevel, intoLayer0: false);
+			break;
+		case StationType.Entry:
+			AudioManager.EnterStage(stageLevel);
+			break;
+		case StationType.Select:
+			AudioManager.EnterStage(stageLevel);
+			break;
+		case StationType.Trade:
+			AudioManager.EnterStage(stageLevel, intoLayer0: false);
+			break;
+		case StationType.Boss:
+			AudioManager.EnterStage(stageLevel);
+			AudioManager.PlayBossBgm();
+			break;
+		case StationType.BattleAdvTest:
+			AudioManager.EnterStage(stageLevel);
+			break;
+		default:
+			throw new ArgumentOutOfRangeException();
+		}
+	}
+
+	private IEnumerator CoLeaveStation(Station station)
+	{
+		if (station != null)
+		{
+			LeaveStation(station);
+		}
+		yield break;
+	}
+
+	private IEnumerator CoEnterStation(Station station)
+	{
+		yield return SwitchToStation(station);
+		UiManager.GetPanel<SystemBoard>().EnterStation(station);
+		if (UiManager.IsShowingLoading)
+		{
+			yield return UiManager.HideLoading(0.2f).ToCoroutine();
+		}
+		MapPanel panel = UiManager.GetPanel<MapPanel>();
+		if (panel.IsVisible)
+		{
+			panel.Hide();
+			yield return new WaitForSeconds(0.2f);
+		}
+		if (station.Type == StationType.Boss)
+		{
+			ProfileSaveData currentProfileSaveData = Singleton<GameMaster>.Instance._currentProfileSaveData;
+			if (currentProfileSaveData != null)
+			{
+				currentProfileSaveData.HasClearBonus = true;
+			}
+		}
+		SaveProfile();
+	}
+
+	private IEnumerator CoEnterBattleStationFromFinishingSave(BattleStation battleStation, SaveTiming saveTiming)
+	{
+		yield return SwitchToBattleStationFromFinishingSave(battleStation);
+		UiManager.GetPanel<SystemBoard>().EnterStation(battleStation);
+		if (UiManager.IsShowingLoading)
+		{
+			yield return UiManager.HideLoading(0.2f).ToCoroutine();
+		}
+		yield return BattleStationFlowFromEndSave(battleStation, saveTiming);
+		PlayMusic(battleStation.Type, battleStation.GameRun.CurrentStage.Level);
+	}
+
+	public static void GameRunFailCheck()
+	{
+		GameRunController currentGameRun = Singleton<GameMaster>.Instance.CurrentGameRun;
+		if (currentGameRun != null)
+		{
+			if (currentGameRun.Status == GameRunStatus.Failure)
+			{
+				EndGameProcedure(currentGameRun);
+			}
+		}
+		else
+		{
+			Debug.LogError("GameRunFailCheck invoked without game-run");
+		}
+	}
+
+	private static void EndGameProcedure(GameRunController gameRun)
+	{
+		Debug.Log($"[GameMaster] End game procedure, status = {gameRun.Status}");
+		UiManager.Hide<SystemBoard>();
+		UiManager.GetPanel<VnPanel>().Stop();
+		GameResultType gameResultType = gameRun.Status switch
+		{
+			GameRunStatus.Running => throw new InvalidOperationException("Still in game-run"), 
+			GameRunStatus.NormalEnd => GameResultType.NormalEnd, 
+			GameRunStatus.TrueEnd => GameResultType.TrueEnd, 
+			GameRunStatus.Failure => GameResultType.Failure, 
+			_ => throw new ArgumentOutOfRangeException(), 
+		};
+		GameStatisticData gameStatisticData = EndGameStatistics(gameRun, gameResultType);
+		int exp = Singleton<GameMaster>.Instance._currentProfileSaveData.Exp;
+		Singleton<GameMaster>.Instance.SaveProfileWithEndingGameRun(gameRun, gameStatisticData.BluePoint, gameResultType, Singleton<GameMaster>.Instance.CurrentGameRunPlayedSeconds);
+		UiManager.GetPanel<SettingPanel>().SetReenterStationInteractable(interactable: false);
+		Singleton<GameMaster>.Instance.StartCoroutine(CoShowResultAndLeaveGameRun(new GameResultData
+		{
+			PlayerId = gameRun.Player.Id,
+			Type = gameResultType,
+			ScoreDatas = gameStatisticData.ScoreDatas,
+			PreviousTotalExp = exp,
+			BluePoint = gameStatisticData.BluePoint,
+			DifficultyMultipler = gameStatisticData.DifficultyMultipler,
+			DebugExp = gameStatisticData.DebugExp
+		}));
+	}
+
+	private static IEnumerator CoShowResultAndLeaveGameRun(GameResultData data)
+	{
+		UiManager.GetPanel<UltimateSkillPanel>().Hide();
+		GameResultPanel panel = UiManager.GetPanel<GameResultPanel>();
+		panel.Show(data);
+		yield return new WaitWhile(() => panel.IsVisible);
+		LeaveGameRun();
+	}
+
+	private static GameStatisticData EndGameStatistics(GameRunController gameRun, GameResultType resultType)
+	{
+		int bluePoint = 0;
+		GameRunStats stats = gameRun.Stats;
+		List<ScoreData> scoreData = new List<ScoreData>();
+		int num = stats.Stages.Sum((StageStats s) => s.NormalEnemyDefeated);
+		int num2 = stats.Stages.Sum((StageStats s) => s.NormalEnemyBluePoint);
+		if (num > 0 || num2 > 0)
+		{
+			scoreData.Add(new ScoreData
+			{
+				Id = "NormalEnemy",
+				Num = num,
+				TotalBluePoint = num2
+			});
+			bluePoint += num2;
+		}
+		foreach (var (stage, stageStats) in gameRun.Stages.Zip(stats.Stages))
+		{
+			if (stageStats.EliteEnemyDefeated > 0 || stageStats.EliteEnemyBluePoint > 0)
+			{
+				scoreData.Add(new ScoreData
+				{
+					Id = "EliteEnemy",
+					NameArguments = new object[1] { stage.Name },
+					DescriptionArguments = new object[1] { stage.Name },
+					Num = stageStats.EliteEnemyDefeated,
+					TotalBluePoint = stageStats.EliteEnemyBluePoint
+				});
+				bluePoint += stageStats.EliteEnemyBluePoint;
+			}
+		}
+		int num3 = stats.Stages.Sum((StageStats s) => s.BossDefeated);
+		int num4 = stats.Stages.Sum((StageStats s) => s.BossBluePoint);
+		if (num3 > 0 || num4 > 0)
+		{
+			scoreData.Add(new ScoreData
+			{
+				Id = "Boss",
+				Num = num3,
+				TotalBluePoint = num4
+			});
+			bluePoint += num4;
+		}
+		int trivialColorCount = gameRun.BaseMana.TrivialColorCount;
+		if (trivialColorCount >= 5)
+		{
+			AddStatData("Rainbow3");
+		}
+		else
+		{
+			switch (trivialColorCount)
+			{
+			case 4:
+				AddStatData("Rainbow2");
+				break;
+			case 3:
+				AddStatData("Rainbow1");
+				break;
+			}
+		}
+		if (stats.PlayerSuicide)
+		{
+			AddStatData("Suicide");
+		}
+		switch (resultType)
+		{
+		case GameResultType.TrueEnd:
+			AddStatData("TrueEnd");
+			break;
+		case GameResultType.NormalEnd:
+			AddStatData("NormalEnd");
+			break;
+		}
+		if (stats.ContinuousTurnCount >= 5)
+		{
+			AddStatData("MyTurn2");
+		}
+		else if (stats.ContinuousTurnCount >= 3)
+		{
+			AddStatData("MyTurn1");
+		}
+		if (stats.PerfectElite > 0)
+		{
+			AddCountableStatData("PerfectElite", stats.PerfectElite);
+		}
+		if (stats.Bosses.Count > 0)
+		{
+			if (stats.PerfectBoss == stats.Bosses.Count)
+			{
+				AddStatData("PerfectBossAll");
+			}
+			else if (stats.PerfectBoss > 0)
+			{
+				AddCountableStatData("PerfectBoss", stats.PerfectBoss);
+			}
+		}
+		int count = gameRun.Player.Exhibits.Count;
+		if (count >= 30)
+		{
+			AddStatData("Robber2");
+		}
+		else if (count >= 20)
+		{
+			AddStatData("Robber1");
+		}
+		int count2 = gameRun.BaseDeck.Count;
+		if (count2 >= 40)
+		{
+			AddStatData("Librarian2");
+		}
+		else if (count2 >= 30)
+		{
+			AddStatData("Librarian1");
+		}
+		if (gameRun.BaseDeck.All((Card card) => card.Config.Rarity.CompareTo(Rarity.Rare) < 0))
+		{
+			AddStatData("Pauper");
+		}
+		if (gameRun.BaseDeck.Count((Card card) => card.CardType == CardType.Misfortune) >= 3)
+		{
+			AddStatData("Misfortune");
+		}
+		if ((from card in gameRun.BaseDeck
+			group card by card.Id).All((IGrouping<string, Card> g) => g.Count() == 1))
+		{
+			AddStatData("Universe");
+		}
+		if (stats.MaxSingleAttackDamage >= 100)
+		{
+			AddStatData("OneHit");
+		}
+		if (stats.ShopConsumed >= 3000)
+		{
+			AddStatData("Rich3");
+		}
+		else if (stats.ShopConsumed >= 2000)
+		{
+			AddStatData("Rich2");
+		}
+		else if (stats.ShopConsumed >= 1000)
+		{
+			AddStatData("Rich1");
+		}
+		if (stats.MaxHpGained >= 40)
+		{
+			AddStatData("Food3");
+		}
+		else if (stats.MaxHpGained >= 30)
+		{
+			AddStatData("Food2");
+		}
+		else if (stats.MaxHpGained >= 20)
+		{
+			AddStatData("Food1");
+		}
+		int? tempDebugExp = TempDebugExp;
+		int debugExp;
+		if (tempDebugExp.HasValue)
+		{
+			int valueOrDefault = tempDebugExp.GetValueOrDefault();
+			bluePoint += valueOrDefault;
+			debugExp = valueOrDefault;
+			TempDebugExp = null;
+		}
+		else
+		{
+			debugExp = 0;
+		}
+		float num5 = gameRun.Difficulty switch
+		{
+			GameDifficulty.Easy => 0.75f, 
+			GameDifficulty.Normal => 1f, 
+			GameDifficulty.Hard => 1.25f, 
+			GameDifficulty.Lunatic => 1.5f, 
+			_ => throw new ArgumentOutOfRangeException(), 
+		};
+		bluePoint = ((float)bluePoint * num5).RoundToInt(MidpointRounding.AwayFromZero);
+		return new GameStatisticData
+		{
+			BluePoint = bluePoint,
+			ScoreDatas = scoreData,
+			DifficultyMultipler = num5,
+			DebugExp = debugExp
+		};
+		void AddCountableStatData(string id, int num7)
+		{
+			int? num6 = BluePointConfig.FromId(id)?.BluePoint;
+			if (num6.HasValue)
+			{
+				int valueOrDefault2 = num6.GetValueOrDefault();
+				bluePoint += num7 * valueOrDefault2;
+				scoreData.Add(new ScoreData
+				{
+					Id = id,
+					Num = num7,
+					TotalBluePoint = num7 * valueOrDefault2
+				});
+			}
+			else
+			{
+				Debug.LogError("[GameResult] Cannot find BluePointConfig." + id + " or its BluePoint is not set");
+			}
+		}
+		void AddStatData(string id)
+		{
+			int? num6 = BluePointConfig.FromId(id)?.BluePoint;
+			if (num6.HasValue)
+			{
+				int valueOrDefault2 = num6.GetValueOrDefault();
+				bluePoint += valueOrDefault2;
+				scoreData.Add(new ScoreData
+				{
+					Id = id,
+					TotalBluePoint = valueOrDefault2
+				});
+			}
+			else
+			{
+				Debug.LogError("[GameResult] Cannot find BluePointConfig." + id + " or its BluePoint is not set");
+			}
+		}
+	}
+
+	public static void LeaveGameRun()
+	{
+		GameDirector.StopLoreChat();
+		Singleton<GameMaster>.Instance.StopAllCoroutines();
+		Singleton<GameMaster>.Instance.StartCoroutine(Singleton<GameMaster>.Instance.CoLeaveGameRun());
+	}
+
+	private IEnumerator CoLeaveGameRun()
+	{
+		if (CurrentGameRun == null)
+		{
+			throw new InvalidOperationException("Not in game-run");
+		}
+		yield return UiManager.ShowLoading().ToCoroutine();
+		if (CurrentGameRun.Battle != null)
+		{
+			UiManager.LeaveBattle();
+		}
+		UiManager.LeaveGameRun();
+		CurrentGameRun = null;
+		Environment.Instance.ClearEnvironment();
+		GameDirector.ClearAll();
+		UnloadGameRunUi();
+		GC.Collect();
+		Resources.UnloadUnusedAssets();
+		yield return LoadMainMenuUiAsync().ToCoroutine();
+		ShowMainMenu();
+		AudioManager.EnterMainMenu();
+		yield return UiManager.HideLoading().ToCoroutine();
+	}
+
+	public static void RequestReenterStation()
+	{
+		GameMaster instance = Singleton<GameMaster>.Instance;
+		if (instance.CurrentGameRun?.CurrentStation != null)
+		{
+			GameRunSaveData gameRunSaveData = instance.GameRunSaveData;
+			if (gameRunSaveData != null)
+			{
+				SaveTiming timing = gameRunSaveData.Timing;
+				if (timing != SaveTiming.EnterMapNode && timing != SaveTiming.BattleFinish && timing != SaveTiming.AfterBossReward)
+				{
+					Debug.LogError($"Cannot restart with SaveData.Timing={gameRunSaveData.Timing}");
+				}
+				instance.StartCoroutine(instance.CoReenterStation(gameRunSaveData));
+				return;
+			}
+		}
+		Debug.LogError("Cannot reenter station while not in station");
+	}
+
+	private IEnumerator CoReenterStation(GameRunSaveData saveData)
+	{
+		yield return UiManager.ShowLoading().ToCoroutine();
+		if (CurrentGameRun.Battle != null)
+		{
+			UiManager.LeaveBattle();
+		}
+		UiManager.LeaveGameRun();
+		CurrentGameRun = null;
+		GameDirector.ClearAll();
+		UnloadGameRunUi();
+		GC.Collect();
+		Resources.UnloadUnusedAssets();
+		Environment.Instance.ClearEnvironment();
+		GameRunController gameRun = GameRunController.Restore(saveData);
+		yield return CoSetupGameRun(gameRun);
+		if (saveData.Timing == SaveTiming.EnterMapNode)
+		{
+			MapNodeSaveData enteringNode = saveData.EnteringNode;
+			MapNode mapNode = gameRun.CurrentMap.Nodes[enteringNode.X, enteringNode.Y];
+			yield return CoEnterMapNode(mapNode, forced: true, save: false);
+		}
+		else
+		{
+			SaveTiming timing = saveData.Timing;
+			if (timing == SaveTiming.BattleFinish || timing == SaveTiming.AfterBossReward)
+			{
+				BattleStation battleStation = (BattleStation)gameRun.CurrentStation;
+				yield return CoEnterBattleStationFromFinishingSave(battleStation, saveData.Timing);
+			}
+		}
+		PlatformHandler.SetGameRunInfo(gameRun);
+		yield return UiManager.HideLoading().ToCoroutine();
+	}
+
+	private void ShowMainMenu()
+	{
+		if (!_currentSaveIndex.HasValue)
+		{
+			UiManager.Show<EntryPanel>();
+			UiManager.Show<MainMenuPanel>();
+			UiManager.GetPanel<MainMenuPanel>().ChangeToLogo();
+		}
+		else
+		{
+			UiManager.Show<MainMenuPanel>();
+			UiManager.GetPanel<MainMenuPanel>().ChangeToMain(3.5f);
+		}
+		PlatformHandler.SetMainMenuInfo(MainMenuStatus.Idle);
+	}
+
+	public static IEnumerator BattleFlow(EnemyGroup enemyGroup)
+	{
+		GameRunController gameRun = Singleton<GameMaster>.Instance.CurrentGameRun;
+		if (gameRun == null)
+		{
+			throw new InvalidOperationException("Not in game-run");
+		}
+		gameRun.EnterBattle(enemyGroup);
+		BattleController battle = gameRun.Battle;
+		UiManager.EnterBattle(battle);
+		BattleHintPanel hintPanel = UiManager.GetPanel<BattleHintPanel>();
+		if (!Singleton<GameMaster>.Instance.CurrentProfile.HintStatus.BattleHintShown)
+		{
+			hintPanel.Show();
+			Singleton<GameMaster>.Instance.CurrentProfile.HintStatus.BattleHintShown = true;
+			Singleton<GameMaster>.Instance.SaveProfile();
+		}
+		Singleton<GameDirector>.Instance.EnterBattle(battle);
+		yield return gameRun.Battle.Flow();
+		UiManager.LeaveBattle();
+		Singleton<GameDirector>.Instance.LeaveBattle(battle);
+		if (hintPanel.IsVisible)
+		{
+			hintPanel.Hide();
+		}
+		gameRun.LeaveBattle(enemyGroup);
+		if (gameRun.Status != GameRunStatus.Failure)
+		{
+			if (enemyGroup.EnemyType == EnemyType.Boss)
+			{
+				AudioManager.WinBoss();
+			}
+			else
+			{
+				AudioManager.WinBattle();
+			}
+		}
+		Singleton<GameDirector>.Instance.PlayerUnitView.WinBattle();
+	}
+
+	public static IEnumerator AdventureFlow(Adventure adventure)
+	{
+		MemoryVariableStore storage = new MemoryVariableStore();
+		adventure.SetStorage(storage);
+		RuntimeCommandHandler runtimeCommandHandler = RuntimeCommandHandler.Create(adventure);
+		if (ExtraAdventureHandlers.TryGetValue(adventure.GetType(), out var handlers))
+		{
+			foreach (IAdventureHandler item in handlers)
+			{
+				runtimeCommandHandler = RuntimeCommandHandler.Merge(runtimeCommandHandler, RuntimeCommandHandler.Create(item));
+				item.EnterAdventure(adventure);
+			}
+		}
+		yield return UiManager.GetPanel<VnPanel>().RunDialog("Adventure/" + adventure.DialogName, storage, adventure.GameRun.DialogLibrary, runtimeCommandHandler, null, adventure.DialogName);
+		if (handlers == null)
+		{
+			yield break;
+		}
+		foreach (IAdventureHandler item2 in handlers)
+		{
+			item2.LeaveAdventure(adventure);
+		}
+	}
+
+	private static async UniTask LoadSharedUiTo(IList<Type> ui)
+	{
+		await LoadShared<SettingPanel>(show: false);
+		await LoadShared<TooltipsLayer>(show: true);
+		await LoadShared<VnPanel>(show: true);
+		await LoadShared<SpellPanel>(show: true);
+		await LoadShared<CardDetailPanel>(show: false);
+		await LoadShared<GameResultPanel>(show: false);
+		UniTask LoadShared<T>(bool show) where T : UiPanelBase
+		{
+			ui.Add(typeof(T));
+			return UiManager.LoadPanelAsync<T>(show);
+		}
+	}
+
+	private static async UniTask LoadMainMenuUiAsync()
+	{
+		UiManager.ClearActionHandler();
+		await Load<MainMenuPanel>(show: false);
+		await Load<EntryPanel>(show: false);
+		await Load<StartGamePanel>(show: false);
+		await Load<SeedPanel>(show: false);
+		await Load<MuseumPanel>(show: false);
+		await Load<LicensesPanel>(show: false);
+		await Load<ProfilePanel>(show: false);
+		await Load<ChangeLogPanel>(show: false);
+		await Load<MusicRoomPanel>(show: false);
+		await Load<ComplexRulesPanel>(show: false);
+		await Load<CreditsPanel>(show: false);
+		await LoadSharedUiTo(MainMenuUiList);
+		UiManager.PushActionHandler(new MainMenuInputActionHandler());
+		static UniTask Load<T>(bool show) where T : UiPanelBase
+		{
+			MainMenuUiList.Add(typeof(T));
+			return UiManager.LoadPanelAsync<T>("MainMenu", show);
+		}
+	}
+
+	private static void UnloadMainMenuUi()
+	{
+		foreach (Type mainMenuUi in MainMenuUiList)
+		{
+			UiManager.UnloadPanel(mainMenuUi);
+		}
+		MainMenuUiList.Clear();
+	}
+
+	private static async UniTask CoLoadGameRunUi()
+	{
+		UiManager.ClearActionHandler();
+		await Load<UnitStatusHud>(show: true);
+		await Load<UltimateSkillPanel>(show: true);
+		await Load<RewardPanel>(show: false);
+		await Load<SystemBoard>(show: true);
+		await Load<BattleManaPanel>(show: false);
+		await Load<ExhibitBoard>(show: true);
+		await Load<PlayBoard>(show: false);
+		await Load<ExhibitInfoPanel>(show: false);
+		await Load<ShopPanel>(show: false);
+		await Load<GapOptionsPanel>(show: false);
+		await Load<BackgroundPanel>(show: false);
+		await Load<PopupHud>(show: true);
+		await Load<NazrinDetectPanel>(show: false);
+		await Load<BossExhibitPanel>(show: false);
+		await Load<ShowCardsPanel>(show: false);
+		await Load<SelectCardPanel>(show: false);
+		await Load<SelectBaseManaPanel>(show: false);
+		await Load<GameRunVisualPanel>(show: true);
+		await Load<MapPanel>(show: false);
+		await Load<SelectDebugPanel>(show: false);
+		await Load<BattleNotifier>(show: true);
+		await Load<BattleHintPanel>(show: false);
+		await Load<HintPanel>(show: false);
+		await Load<DebugBattleLogPanel>(show: false);
+		await LoadSharedUiTo(GameRunUiList);
+		UiManager.PushActionHandler(new GameRunInputActionHandler());
+		static UniTask Load<T>(bool show) where T : UiPanelBase
+		{
+			GameRunUiList.Add(typeof(T));
+			return UiManager.LoadPanelAsync<T>("GameRun", show);
+		}
+	}
+
+	private static void UnloadGameRunUi()
+	{
+		foreach (Type gameRunUi in GameRunUiList)
+		{
+			UiManager.UnloadPanel(gameRunUi);
+		}
+		GameRunUiList.Clear();
+	}
+
+	public static void RegisterExtraAdventureHandlers(Type adventureType, IAdventureHandler handlerInstance)
+	{
+		if (!ExtraAdventureHandlers.TryGetValue(adventureType, out var value))
+		{
+			value = new List<IAdventureHandler>();
+			ExtraAdventureHandlers.Add(adventureType, value);
+		}
+		value.Add(handlerInstance);
+	}
+
+	public static void RegisterExtraAdventureHandlers<TAdventure>(IAdventureHandler handlerInstance) where TAdventure : Adventure
+	{
+		RegisterExtraAdventureHandlers(typeof(TAdventure), handlerInstance);
+	}
+
+	public static void UnregisterExtraAdventureHandlers(Type adventureType, IAdventureHandler handlerInstance)
+	{
+		if (ExtraAdventureHandlers.TryGetValue(adventureType, out var value))
+		{
+			value.Remove(handlerInstance);
+		}
+	}
+
+	public static void UnregisterExtraAdventureHandlers<TAdventure>(IAdventureHandler handlerInstance) where TAdventure : Adventure
+	{
+		UnregisterExtraAdventureHandlers(typeof(TAdventure), handlerInstance);
+	}
+
+	public static bool OnWantsToQuit()
+	{
+		if (_quitConfirmed)
+		{
+			return true;
+		}
+		UiManager.GetDialog<MessageDialog>().Show(new MessageContent
+		{
+			TextKey = "QuitGame",
+			Buttons = DialogButtons.ConfirmCancel,
+			OnConfirm = () =>
+			{
+				_quitConfirmed = true;
+				Application.Quit();
+			}
+		});
+		return false;
+	}
+
+	public static void QuitGame()
+	{
+		_quitConfirmed = true;
+		Application.Quit();
+	}
+
+	private static void SetTurboMode(bool turboMode)
+	{
+		Time.timeScale = (turboMode ? 1.6f : 1f);
+	}
+
+	public static void DebugGainExhibit(Exhibit exhibit)
+	{
+		GameRunController currentGameRun = Singleton<GameMaster>.Instance.CurrentGameRun;
+		if (currentGameRun != null)
+		{
+			Type type = exhibit.GetType();
+			currentGameRun.ExhibitPool.Remove(type);
+			currentGameRun.ShiningExhibitPool.Remove(type);
+			Singleton<GameMaster>.Instance.StartCoroutine(currentGameRun.GainExhibitRunner(exhibit, triggerVisual: true, new VisualSourceData
+			{
+				SourceType = VisualSourceType.Debug
+			}));
+		}
+	}
+
+	public void OnGainMaxHp(int deltaMaxHp, bool triggerVisual)
+	{
+		UiManager.GetPanel<SystemBoard>().OnMaxHpChanged();
+		GameDirector.Player.StatusWidget.OnMaxHpChanged();
+	}
+
+	public void OnLoseMaxHp(int deltaMaxHp, bool triggerVisual)
+	{
+		UiManager.GetPanel<SystemBoard>().OnMaxHpChanged();
+		GameDirector.Player.StatusWidget.OnMaxHpChanged();
+	}
+
+	public void OnSetHpAndMaxHp(int hp, int maxHp, bool triggerVisual)
+	{
+		UiManager.GetPanel<SystemBoard>().OnMaxHpChanged();
+		GameDirector.Player.StatusWidget.OnMaxHpChanged();
+	}
+
+	public void OnDamage(DamageInfo damage, bool triggerVisual)
+	{
+		UiManager.GetPanel<SystemBoard>().OnHpChanged();
+		GameDirector.Player.StatusWidget.OnDamageReceived(damage);
+	}
+
+	public void OnHeal(int amount, bool triggerVisual, string audioName)
+	{
+		if (triggerVisual)
+		{
+			bool flag = amount > 12;
+			EffectManager.CreateEffect(flag ? "UnitHealLarge" : "UnitHeal", PlayerView.EffectRoot, local: true);
+			if (audioName.IsNullOrEmpty())
+			{
+				AudioManager.PlayUi(flag ? "HealLarge" : "Heal");
+			}
+			else
+			{
+				AudioManager.PlayUi(audioName);
+			}
+			PopupHud.Instance.HealPopupFromScene(amount, PlayerView.transform.position);
+		}
+		UiManager.GetPanel<SystemBoard>().OnHpChanged();
+		GameDirector.Player.StatusWidget.OnHealingReceived(amount);
+	}
+
+	public void OnGainMoney(int value, bool triggerVisual, [MaybeNull] VisualSourceData sourceData)
+	{
+		VisualSourceType? visualSourceType = sourceData?.SourceType;
+		bool flag;
+		if (visualSourceType.HasValue)
+		{
+			VisualSourceType valueOrDefault = visualSourceType.GetValueOrDefault();
+			if ((uint)(valueOrDefault - 3) <= 1u)
+			{
+				flag = true;
+				goto IL_0037;
+			}
+		}
+		flag = false;
+		goto IL_0037;
+		IL_0037:
+		if (flag)
+		{
+			UiManager.GetPanel<SystemBoard>().CreateMoneyGainVisual(CameraController.ScenePositionToWorldPositionInUI(Vector3.zero), value, UiManager.GetPanel<GameRunVisualPanel>().transform);
+		}
+		visualSourceType = sourceData?.SourceType;
+		if (visualSourceType.HasValue && visualSourceType == VisualSourceType.Entity)
+		{
+			Vector3? vector = UiManager.GetPanel<PlayBoard>().FindActionSourceWorldPosition(sourceData.Source);
+			if (vector.HasValue)
+			{
+				Vector3 valueOrDefault2 = vector.GetValueOrDefault();
+				UiManager.GetPanel<SystemBoard>().CreateMoneyGainVisual(valueOrDefault2, value, UiManager.GetPanel<GameRunVisualPanel>().transform);
+			}
+			else
+			{
+				UiManager.GetPanel<SystemBoard>().CreateMoneyGainVisual(CameraController.ScenePositionToWorldPositionInUI(Vector3.zero), value, UiManager.GetPanel<GameRunVisualPanel>().transform);
+			}
+		}
+		visualSourceType = sourceData?.SourceType;
+		if (visualSourceType.HasValue && visualSourceType == VisualSourceType.AbandonReward)
+		{
+			UiManager.GetPanel<SystemBoard>().CreateMoneyGainVisual(UiManager.GetPanel<RewardPanel>().AbandonPos, value, UiManager.GetPanel<GameRunVisualPanel>().transform);
+		}
+		UiManager.GetPanel<SystemBoard>().OnMoneyChanged();
+	}
+
+	public void OnConsumeMoney(int value)
+	{
+		UiManager.GetPanel<SystemBoard>().OnMoneyChanged();
+	}
+
+	public void OnLoseMoney(int value)
+	{
+		UiManager.GetPanel<SystemBoard>().OnMoneyChanged();
+	}
+
+	public void OnGainPower(int value, bool triggerVisual)
+	{
+		UiManager.GetPanel<UltimateSkillPanel>().GainPower(value);
+	}
+
+	public void OnConsumePower(int value, bool triggerVisual)
+	{
+		UiManager.GetPanel<UltimateSkillPanel>().ConsumePower(value);
+	}
+
+	public void OnLosePower(int value, bool triggerVisual)
+	{
+		UiManager.GetPanel<UltimateSkillPanel>().LosePower(value);
+	}
+
+	public void OnAddDeckCards(Card[] cards, bool triggerVisual, [MaybeNull] VisualSourceData sourceData)
+	{
+		UiManager.GetPanel<SystemBoard>().OnDeckChanged();
+		if (sourceData != null)
+		{
+			if (sourceData.SourceType == VisualSourceType.Reward)
+			{
+				UiManager.GetPanel<GameRunVisualPanel>().PlayAddToDeckEffect(cards, new CardWidget[1] { UiManager.GetPanel<RewardPanel>().ExtractBufferedCard() });
+			}
+			else if (sourceData.SourceType == VisualSourceType.Shop)
+			{
+				UiManager.GetPanel<GameRunVisualPanel>().PlayAddToDeckEffect(cards, new CardWidget[1] { UiManager.GetPanel<ShopPanel>().ExtractBufferedCard() });
+			}
+			else
+			{
+				UiManager.GetPanel<GameRunVisualPanel>().PlayAddToDeckEffect(cards, null, 0.5f + 0.2f * (float)cards.Length);
+			}
+		}
+		else
+		{
+			UiManager.GetPanel<GameRunVisualPanel>().PlayAddToDeckEffect(cards, null, 0.5f + 0.2f * (float)cards.Length);
+		}
+	}
+
+	public void OnRemoveDeckCards(Card[] cards, bool triggerVisual)
+	{
+		UiManager.GetPanel<SystemBoard>().OnDeckChanged();
+		Debug.Log(string.Format("GameRun visual: OnRemoveDeckCards({{{0}}}, visual: {1})", string.Join(", ", cards.Select((Card card) => card.DebugName)), triggerVisual));
+		ShowCardsPanel panel = UiManager.GetPanel<ShowCardsPanel>();
+		if (panel.IsVisible)
+		{
+			panel.RemoveCardsIfContains(cards);
+		}
+	}
+
+	public void OnUpgradeDeckCards(Card[] cards, bool triggerVisual)
+	{
+		UiManager.GetPanel<GameRunVisualPanel>().PlayUpgradeDeckCardsEffect(cards, 1f + (float)cards.Length * 0.3f);
+	}
+
+	public IEnumerator OnGainExhibit(Exhibit exhibit, bool triggerVisual, [MaybeNull] VisualSourceData sourceData)
+	{
+		ExhibitBoard panel = UiManager.GetPanel<ExhibitBoard>();
+		if (triggerVisual && sourceData != null)
+		{
+			panel.CreateExhibitGainVisual(exhibit, sourceData.SourceType switch
+			{
+				VisualSourceType.Shop => UiManager.GetPanel<ShopPanel>().GetExhibitPosition(sourceData.Index), 
+				VisualSourceType.BossReward => UiManager.GetPanel<BossExhibitPanel>().GetRewardWorldPosition(sourceData.Index), 
+				VisualSourceType.Reward => UiManager.GetPanel<RewardPanel>().OnGainExhibitReward(exhibit), 
+				VisualSourceType.Vn => UiManager.GetPanel<VnPanel>().GetOptionWorldPosition(sourceData.Index), 
+				VisualSourceType.Gap => UiManager.GetPanel<GapOptionsPanel>().GetOptionPosition(sourceData.Index), 
+				VisualSourceType.Debug => CameraController.ScenePositionToWorldPositionInUI(Vector3.zero), 
+				_ => throw new ArgumentOutOfRangeException(), 
+			}, 0.6f);
+			panel.OnExhibitAdded(exhibit, 0.6f);
+			if (ShowBriefHint && ShouldShowHint("Exhibit"))
+			{
+				MarkHintAsShown("Exhibit");
+				yield return UiManager.GetPanel<HintPanel>().ShowAsync(new HintPayload
+				{
+					HintKey = "Exhibit",
+					Target = panel.GetRectForHint(),
+					Delay = 0.8f
+				});
+			}
+		}
+		else
+		{
+			panel.OnExhibitAdded(exhibit, 0f);
+		}
+	}
+
+	public void OnLoseExhibit(Exhibit exhibit, bool triggerVisual)
+	{
+		Debug.Log($"GameRun visual: OnLoseExhibit({exhibit.DebugName}, visual: {triggerVisual})");
+		UiManager.GetPanel<ExhibitBoard>().OnExhibitRemoved(exhibit);
+	}
+
+	public void OnSetBaseMana(ManaGroup mana, bool triggerVisual)
+	{
+		Debug.Log($"GameRun visual: OnSetBaseMana({mana}, visual: {triggerVisual})");
+	}
+
+	public void OnGainBaseMana(ManaGroup mana, bool triggerVisual)
+	{
+		Debug.Log($"GameRun visual: OnGainBaseMana({mana}, visual: {triggerVisual})");
+	}
+
+	public void OnLoseBaseMana(ManaGroup mana, bool triggerVisual)
+	{
+		Debug.Log($"GameRun visual: OnLoseBaseMana({mana}, visual: {triggerVisual})");
+	}
+
+	public void CustomVisual(string visualName, bool triggerVisual)
+	{
+		Debug.Log($"GameRun custom visual '{visualName}', visual: {triggerVisual}");
+	}
+
+	private static string GetProfileFileName(int index)
+	{
+		return $"save{index}.sav";
+	}
+
+	private static string GetGameRunFileName(int index)
+	{
+		return $"game{index}.sav";
+	}
+
+	public static void DebugAddExp(int exp)
+	{
+		ProfileSaveData currentProfileSaveData = Singleton<GameMaster>.Instance._currentProfileSaveData;
+		if (currentProfileSaveData == null)
+		{
+			Debug.LogError("No profile data");
+			return;
+		}
+		currentProfileSaveData.Exp += Math.Min(currentProfileSaveData.Exp + exp, ExpHelper.MaxExp);
+		currentProfileSaveData.BluePoint += exp;
+		Singleton<GameMaster>.Instance.SaveProfile();
+	}
+
+	private void SaveSys()
+	{
+		SysSaveData data = new SysSaveData
+		{
+			SaveIndex = _currentSaveIndex
+		};
+		WriteSaveData(SysFileName, SaveDataHelper.SerializeSys(data, compress: true));
+	}
+
+	public static ProfileSaveData CreateAndSelectProfile(int index, string name)
+	{
+		ProfileSaveData profileSaveData = new ProfileSaveData
+		{
+			Name = name,
+			CreationTimestamp = Utils.ToIso8601Timestamp(DateTime.UtcNow),
+			GameVersion = VersionInfo.Current.Version,
+			GameRevision = VersionInfo.Current.Revision
+		};
+		TryDeleteSaveData(GetGameRunFileName(index), backup: false);
+		WriteSaveData(GetProfileFileName(index), SaveDataHelper.SerializeProfile(profileSaveData, compress: true));
+		SelectProfile(index);
+		UiManager.GetPanel<MuseumPanel>().Initialization();
+		return profileSaveData;
+	}
+
+	public static ProfileSaveData SetProfileName(int index, string name)
+	{
+		ProfileSaveData saveData;
+		if (index == Singleton<GameMaster>.Instance._currentSaveIndex)
+		{
+			Singleton<GameMaster>.Instance._currentProfileSaveData.Name = name;
+			WriteSaveData(GetProfileFileName(index), SaveDataHelper.SerializeProfile(Singleton<GameMaster>.Instance._currentProfileSaveData, compress: true));
+		}
+		else if (TryLoadProfileSaveData(index, out saveData))
+		{
+			if (saveData != null)
+			{
+				saveData.Name = name;
+				WriteSaveData(GetProfileFileName(index), SaveDataHelper.SerializeProfile(saveData, compress: true));
+				return saveData;
+			}
+			Debug.LogWarning($"SelectProfile({index}): profile not found");
+		}
+		return null;
+	}
+
+	public static void SelectProfile(int? index)
+	{
+		if (index.HasValue)
+		{
+			int valueOrDefault = index.GetValueOrDefault();
+			if (TryLoadProfileSaveData(valueOrDefault, out var saveData))
+			{
+				if (saveData != null)
+				{
+					Singleton<GameMaster>.Instance._currentSaveIndex = index;
+					Singleton<GameMaster>.Instance._currentProfileSaveData = saveData;
+					GameRunSaveData saveData2;
+					switch (TryLoadGameRunSaveData(valueOrDefault, out saveData2))
+					{
+					case GameRunSaveDataLoadResult.Success:
+						Singleton<GameMaster>.Instance.GameRunSaveData = saveData2;
+						break;
+					case GameRunSaveDataLoadResult.NotFound:
+						Singleton<GameMaster>.Instance.GameRunSaveData = null;
+						break;
+					case GameRunSaveDataLoadResult.VersionMismatch:
+						Singleton<GameMaster>.Instance.GameRunSaveData = null;
+						TryDeleteSaveData(GetGameRunFileName(valueOrDefault), backup: true);
+						ShowWarningDialogWithKey("GameRunSaveDiscarded", "GameRunSaveDiscardedSubText");
+						break;
+					case GameRunSaveDataLoadResult.Failed:
+						Singleton<GameMaster>.Instance.GameRunSaveData = null;
+						TryDeleteSaveData(GetGameRunFileName(valueOrDefault), backup: true);
+						ShowErrorDialogWithKey("CorruptedGameRunSaveData");
+						break;
+					}
+				}
+				else
+				{
+					Debug.LogWarning($"SelectProfile({index}): profile not found");
+					Singleton<GameMaster>.Instance._currentSaveIndex = null;
+					Singleton<GameMaster>.Instance._currentProfileSaveData = null;
+				}
+			}
+		}
+		else
+		{
+			Singleton<GameMaster>.Instance._currentSaveIndex = null;
+			Singleton<GameMaster>.Instance._currentProfileSaveData = null;
+		}
+		Singleton<GameMaster>.Instance.SaveSys();
+		UiManager.GetPanel<MainMenuPanel>().RefreshProfile();
+		ProfileSaveData currentProfileSaveData = Singleton<GameMaster>.Instance._currentProfileSaveData;
+		if (currentProfileSaveData != null)
+		{
+			SetTurboMode(currentProfileSaveData.Settings.IsTurboMode);
+		}
+		else
+		{
+			SetTurboMode(turboMode: false);
+		}
+	}
+
+	public static void DeleteProfile(int index)
+	{
+		DeleteSaveData(GetProfileFileName(index));
+		TryDeleteSaveData(GetGameRunFileName(index), backup: false);
+		if (index == Singleton<GameMaster>.Instance._currentSaveIndex)
+		{
+			Singleton<GameMaster>.Instance._currentProfileSaveData = null;
+			Singleton<GameMaster>.Instance._currentSaveIndex = null;
+			Singleton<GameMaster>.Instance.GameRunSaveData = null;
+		}
+		UiManager.GetPanel<MainMenuPanel>().RefreshProfile();
+		Singleton<GameMaster>.Instance.SaveSys();
+	}
+
+	private static void WriteSaveData(string filename, byte[] data)
+	{
+		try
+		{
+			string saveDataFolder = PlatformHandler.GetSaveDataFolder();
+			if (!Directory.Exists(saveDataFolder))
+			{
+				Directory.CreateDirectory(saveDataFolder);
+			}
+			File.WriteAllBytes(Path.Combine(saveDataFolder, filename), data);
+		}
+		catch (Exception exception)
+		{
+			Debug.LogError("Failed to save " + filename);
+			Debug.LogException(exception);
+		}
+	}
+
+	private static void DeleteSaveData(string filename)
+	{
+		try
+		{
+			File.Delete(Path.Combine(PlatformHandler.GetSaveDataFolder(), filename));
+		}
+		catch (Exception exception)
+		{
+			Debug.LogError("Failed to save " + filename);
+			Debug.LogException(exception);
+		}
+	}
+
+	private static bool TryDeleteSaveData(string filename, bool backup)
+	{
+		try
+		{
+			string text = Path.Combine(PlatformHandler.GetSaveDataFolder(), filename);
+			if (File.Exists(text))
+			{
+				if (backup)
+				{
+					File.Copy(text, text + "_backup", overwrite: true);
+				}
+				File.Delete(text);
+				return true;
+			}
+			return false;
+		}
+		catch (Exception)
+		{
+			return false;
+		}
+	}
+
+	private void SaveProfile()
+	{
+		if (!CurrentSaveIndex.HasValue)
+		{
+			Debug.LogError("SaveIndex is not set, profile not saved");
+			return;
+		}
+		ProfileSaveData currentProfileSaveData = _currentProfileSaveData;
+		if (currentProfileSaveData == null)
+		{
+			Debug.LogError("CurrentProfileSaveData is null, profile not saved");
+			return;
+		}
+		string saveTimestamp = Utils.ToIso8601Timestamp(DateTime.UtcNow);
+		currentProfileSaveData.SaveTimestamp = saveTimestamp;
+		currentProfileSaveData.GameVersion = VersionInfo.Current.Version;
+		currentProfileSaveData.GameRevision = VersionInfo.Current.Revision;
+		WriteSaveData(GetProfileFileName(CurrentSaveIndex.Value), SaveDataHelper.SerializeProfile(currentProfileSaveData, compress: true));
+	}
+
+	private void SaveProfileWithEndingGameRun(GameRunController gameRun, int bluePoint, GameResultType resultType, int playedSeconds)
+	{
+		if (!CurrentSaveIndex.HasValue)
+		{
+			Debug.LogError("SaveIndex is not set, profile not saved");
+			return;
+		}
+		ProfileSaveData currentProfileSaveData = _currentProfileSaveData;
+		if (currentProfileSaveData == null)
+		{
+			Debug.LogError("CurrentProfileSaveData is null, profile not saved");
+			return;
+		}
+		if (gameRun.Status == GameRunStatus.Running)
+		{
+			Debug.LogError("Cannot save profile with running game-run");
+			return;
+		}
+		string characterId = gameRun.Player.Id;
+		CharacterStatsSaveData characterStatsSaveData = currentProfileSaveData.CharacterStats.FirstOrDefault((CharacterStatsSaveData s) => s.CharacterId == characterId);
+		if (characterStatsSaveData == null)
+		{
+			characterStatsSaveData = new CharacterStatsSaveData
+			{
+				CharacterId = characterId
+			};
+			currentProfileSaveData.CharacterStats = (from s in currentProfileSaveData.CharacterStats.Concat(new CharacterStatsSaveData[1] { characterStatsSaveData })
+				orderby s.CharacterId
+				select s).ToArray();
+		}
+		characterStatsSaveData.TotalPlaySeconds += playedSeconds;
+		if (gameRun.Status == GameRunStatus.Failure)
+		{
+			characterStatsSaveData.FailCount++;
+		}
+		else if (gameRun.Status == GameRunStatus.NormalEnd)
+		{
+			characterStatsSaveData.SuccessCount++;
+			GameDifficulty? highestSuccessDifficulty = characterStatsSaveData.HighestSuccessDifficulty;
+			if (highestSuccessDifficulty.HasValue)
+			{
+				GameDifficulty valueOrDefault = highestSuccessDifficulty.GetValueOrDefault();
+				if (!gameRun.Difficulty.IsHigherThan(valueOrDefault))
+				{
+					goto IL_019b;
+				}
+			}
+			characterStatsSaveData.HighestSuccessDifficulty = gameRun.Difficulty;
+		}
+		else if (gameRun.Status == GameRunStatus.TrueEnd)
+		{
+			characterStatsSaveData.PerfectSuccessCount++;
+			GameDifficulty? highestSuccessDifficulty = characterStatsSaveData.HighestPerfectSuccessDifficulty;
+			if (highestSuccessDifficulty.HasValue)
+			{
+				GameDifficulty valueOrDefault2 = highestSuccessDifficulty.GetValueOrDefault();
+				if (!gameRun.Difficulty.IsHigherThan(valueOrDefault2))
+				{
+					goto IL_019b;
+				}
+			}
+			characterStatsSaveData.HighestPerfectSuccessDifficulty = gameRun.Difficulty;
+		}
+		goto IL_019b;
+		IL_019b:
+		currentProfileSaveData.Exp = Math.Min(currentProfileSaveData.Exp + bluePoint, ExpHelper.MaxExp);
+		currentProfileSaveData.BluePoint += bluePoint;
+		SortedSet<string> sortedSet = new SortedSet<string>(currentProfileSaveData.CardsRevealed);
+		foreach (string item in gameRun.Stats.CardsRevealed)
+		{
+			sortedSet.Add(item);
+		}
+		currentProfileSaveData.CardsRevealed = sortedSet.ToList();
+		SortedSet<string> sortedSet2 = new SortedSet<string>(currentProfileSaveData.ExhibitsRevealed);
+		foreach (string item2 in gameRun.Stats.ExhibitsRevealed)
+		{
+			sortedSet2.Add(item2);
+		}
+		currentProfileSaveData.ExhibitsRevealed = sortedSet2.ToList();
+		WriteSaveData(GetProfileFileName(CurrentSaveIndex.Value), SaveDataHelper.SerializeProfile(currentProfileSaveData, compress: true));
+		TryDeleteSaveData(GetGameRunFileName(CurrentSaveIndex.Value), backup: false);
+		GameRunSaveData = null;
+	}
+
+	private void SaveProfileWithSettings(GameSettingsSaveData settings)
+	{
+		if (!CurrentSaveIndex.HasValue)
+		{
+			Debug.LogError("SaveIndex is not set, profile not saved");
+			return;
+		}
+		ProfileSaveData currentProfileSaveData = _currentProfileSaveData;
+		if (currentProfileSaveData == null)
+		{
+			Debug.LogError("CurrentProfileSaveData is null, profile not saved");
+			return;
+		}
+		currentProfileSaveData.Settings = settings;
+		WriteSaveData(GetProfileFileName(CurrentSaveIndex.Value), SaveDataHelper.SerializeProfile(currentProfileSaveData, compress: true));
+	}
+
+	public static bool TryLoadProfileSaveData(int index, out ProfileSaveData saveData)
+	{
+		string profileFileName = GetProfileFileName(index);
+		if (!File.Exists(Path.Combine(PlatformHandler.GetSaveDataFolder(), profileFileName)))
+		{
+			saveData = null;
+			return true;
+		}
+		try
+		{
+			byte[] bytes = File.ReadAllBytes(Path.Combine(PlatformHandler.GetSaveDataFolder(), profileFileName));
+			saveData = SaveDataHelper.DeserializeProfile(bytes);
+			return true;
+		}
+		catch (Exception exception)
+		{
+			Debug.LogError("Failed to load " + profileFileName);
+			Debug.LogException(exception);
+			saveData = null;
+			return false;
+		}
+	}
+
+	public static GameRunSaveDataLoadResult TryLoadGameRunSaveData(int index, out GameRunSaveData saveData)
+	{
+		string gameRunFileName = GetGameRunFileName(index);
+		string path = Path.Combine(PlatformHandler.GetSaveDataFolder(), gameRunFileName);
+		if (!File.Exists(path))
+		{
+			saveData = null;
+			return GameRunSaveDataLoadResult.NotFound;
+		}
+		try
+		{
+			byte[] bytes = File.ReadAllBytes(path);
+			saveData = SaveDataHelper.DeserializeGameRun(bytes);
+			if (!IsVersionMatches(saveData))
+			{
+				return GameRunSaveDataLoadResult.VersionMismatch;
+			}
+			return GameRunSaveDataLoadResult.Success;
+		}
+		catch (Exception exception)
+		{
+			Debug.LogError("Failed to load " + gameRunFileName);
+			Debug.LogException(exception);
+			saveData = null;
+			return GameRunSaveDataLoadResult.Failed;
+		}
+	}
+
+	private static bool IsVersionMatches(GameRunSaveData saveData)
+	{
+		if (!SemVer.TryParse(saveData.GameVersion, out var semVer))
+		{
+			Debug.Log("[Profile] Cannot get game-run save data version, discarded.");
+			return false;
+		}
+		if (!SemVer.TryParse(VersionInfo.Current.Version, out var semVer2))
+		{
+			Debug.Log("[Profile] Cannot get player version, game-run save data discarded");
+			return false;
+		}
+		if (!semVer.Equals(semVer2))
+		{
+			Debug.Log($"[Profile] Game-run save data major version mismatch ({semVer} vs {semVer2}), save data discarded");
+			return false;
+		}
+		return true;
+	}
+
+	private void SaveGameRun(GameRunSaveData data)
+	{
+		VersionInfo current = VersionInfo.Current;
+		data.GameVersion = current.Version;
+		data.GameRevision = current.Revision;
+		if (!CurrentSaveIndex.HasValue)
+		{
+			Debug.LogError("SaveIndex is not set, game-run not saved");
+			return;
+		}
+		WriteSaveData(GetGameRunFileName(CurrentSaveIndex.Value), SaveDataHelper.SerializeGameRun(data, compress: true));
+		GameRunSaveData = data;
+	}
+
+	public static void RevealCard(string cardId)
+	{
+		List<string> cardsRevealed = (Singleton<GameMaster>.Instance.CurrentProfile ?? throw new InvalidOperationException("Cannot reveal card while profile is null")).CardsRevealed;
+		int num = cardsRevealed.LowerBound(cardId);
+		if (num >= cardsRevealed.Count || !cardsRevealed[num].Equals(cardId))
+		{
+			cardsRevealed.Insert(num, cardId);
+		}
+	}
+
+	public static void RevealExhibit(string exhibitId)
+	{
+		List<string> exhibitsRevealed = (Singleton<GameMaster>.Instance.CurrentProfile ?? throw new InvalidOperationException("Cannot reveal exhibit while profile is null")).ExhibitsRevealed;
+		int num = exhibitsRevealed.LowerBound(exhibitId);
+		if (num >= exhibitsRevealed.Count || !exhibitsRevealed[num].Equals(exhibitId))
+		{
+			exhibitsRevealed.Insert(num, exhibitId);
+		}
+		foreach (string relativeCard in ExhibitConfig.FromId(exhibitId).RelativeCards)
+		{
+			RevealCard(relativeCard);
+		}
+	}
+
+	public static void RevealEnemyGroup(string enemyGroupId)
+	{
+		List<string> enemyGroupRevealed = (Singleton<GameMaster>.Instance.CurrentProfile ?? throw new InvalidOperationException("Cannot reveal enemy-group while profile is null")).EnemyGroupRevealed;
+		int num = enemyGroupRevealed.LowerBound(enemyGroupId);
+		if (num >= enemyGroupRevealed.Count || !enemyGroupRevealed[num].Equals(enemyGroupId))
+		{
+			enemyGroupRevealed.Insert(num, enemyGroupId);
+		}
+	}
+
+	public static bool ShouldShowHint(string key)
+	{
+		return !(Singleton<GameMaster>.Instance.CurrentProfile ?? throw new InvalidOperationException("Cannot reveal enemy-group while profile is null")).HintStatus.ShownHints.Contains(key);
+	}
+
+	public static void MarkHintAsShown(string key)
+	{
+		if ((Singleton<GameMaster>.Instance.CurrentProfile ?? throw new InvalidOperationException("Cannot reveal enemy-group while profile is null")).HintStatus.ShownHints.Add(key))
+		{
+			Singleton<GameMaster>.Instance.SaveProfile();
+		}
+	}
+
+	public static void ResetHints()
+	{
+		ProfileSaveData profileSaveData = Singleton<GameMaster>.Instance.CurrentProfile ?? throw new InvalidOperationException("Cannot reveal enemy-group while profile is null");
+		profileSaveData.HintStatus.BattleHintShown = false;
+		profileSaveData.HintStatus.ShownHints.Clear();
+		Singleton<GameMaster>.Instance.SaveProfile();
+	}
+
+	private void TriggerSettingsChanged(GameSettingsSaveData settings)
+	{
+		SaveProfileWithSettings(settings);
+		SettingsChanged?.Invoke(settings);
+	}
+
+	private GameSettingsSaveData TryGetGameSettings()
+	{
+		ProfileSaveData currentProfileSaveData = _currentProfileSaveData;
+		if (currentProfileSaveData == null)
+		{
+			Debug.LogError("Cannot fetch game settings while profile is empty");
+			return null;
+		}
+		return currentProfileSaveData.Settings;
+	}
+
+	private IEnumerator SwitchToStation(Station station)
+	{
+		yield return Environment.Instance.LoadEnvironment(station.Stage.Id, station.Level);
+		UiManager.GetPanel<VnPanel>().SetNextButton(active: false);
+		switch (station.Type)
+		{
+		case StationType.Enemy:
+			yield return PreloadEnemyGroup(((BattleStation)station).EnemyGroup);
+			break;
+		case StationType.EliteEnemy:
+			yield return PreloadEnemyGroup(((BattleStation)station).EnemyGroup);
+			break;
+		case StationType.Supply:
+			UiManager.GetPanel<BackgroundPanel>().Show("Adventure");
+			break;
+		case StationType.Gap:
+			UiManager.GetPanel<GapOptionsPanel>().Show((GapStation)station);
+			Environment.EnterGapRoom();
+			break;
+		case StationType.Shop:
+			yield return GameDirector.LoadLoreCharacterAsync(typeof(Takane), () =>
+			{
+				UiManager.GetPanel<ShopPanel>().Show((ShopStation)station);
+			}).ToCoroutine();
+			GameDirector.ShopChat();
+			UiManager.GetPanel<UltimateSkillPanel>().HideInDialog();
+			break;
+		case StationType.Adventure:
+			UiManager.GetPanel<BackgroundPanel>().Show("Adventure");
+			break;
+		case StationType.Boss:
+			yield return PreloadEnemyGroup(((BattleStation)station).EnemyGroup);
+			break;
+		case StationType.None:
+			throw new InvalidOperationException("Enter station whose StationType == None");
+		case StationType.Unknown:
+			Debug.LogError("Entering unrolled unknown station");
+			break;
+		case StationType.Entry:
+			if (((EntryStation)station).DebutAdventure != null)
+			{
+				if (CurrentGameRun.Difficulty == GameDifficulty.Easy)
+				{
+					yield return GameDirector.LoadLoreCharacterAsync(typeof(Eirin), ClickOnEirin).ToCoroutine();
+					yield return GameDirector.LoadLoreCharacterAsync(typeof(Kaguya), ClickOnKaguya, 1).ToCoroutine();
+				}
+				else
+				{
+					yield return GameDirector.LoadLoreCharacterAsync(typeof(Eirin), ClickOnEirin).ToCoroutine();
+				}
+			}
+			break;
+		case StationType.Trade:
+			UiManager.GetPanel<BackgroundPanel>().Show("Adventure");
+			break;
+		default:
+			throw new ArgumentOutOfRangeException();
+		case StationType.Select:
+		case StationType.BattleAdvTest:
+			break;
+		}
+	}
+
+	private IEnumerator SwitchToBattleStationFromFinishingSave(BattleStation battleStation)
+	{
+		yield return Environment.Instance.LoadEnvironment(battleStation.Stage.Id, battleStation.Level);
+		UiManager.GetPanel<VnPanel>().SetNextButton(active: false);
+	}
+
+	private void ClickOnEirin()
+	{
+		Debug.Log("Eirin Clicked.");
+	}
+
+	private void ClickOnKaguya()
+	{
+		Debug.Log("Kaguya Clicked.");
+	}
+
+	private IEnumerator RunInnerStation(Station station)
+	{
+		switch (station.Type)
+		{
+		case StationType.Enemy:
+			yield return BattleStationFlow((BattleStation)station);
+			break;
+		case StationType.EliteEnemy:
+			yield return BattleStationFlow((BattleStation)station);
+			break;
+		case StationType.Supply:
+		{
+			SupplyStation supplyStation = (SupplyStation)station;
+			Adventure adventure2 = supplyStation.Adventure;
+			if (adventure2 != null)
+			{
+				yield return AdventureFlow(adventure2);
+			}
+			supplyStation.Finish();
+			break;
+		}
+		case StationType.Gap:
+			yield return GapStationFlow((GapStation)station);
+			break;
+		case StationType.Shop:
+			station.Finish();
+			break;
+		case StationType.Adventure:
+			yield return AdventureStationFlow((AdventureStation)station);
+			break;
+		case StationType.Boss:
+			yield return BattleStationFlow((BattleStation)station);
+			break;
+		case StationType.None:
+			throw new InvalidOperationException("Enter station whose StationType == None");
+		case StationType.Unknown:
+			Debug.LogError("Entering unrolled unknown station");
+			break;
+		case StationType.BattleAdvTest:
+			yield return BattleAdvTestStationFlow((SelectDebugContentStation)station);
+			break;
+		case StationType.Entry:
+		{
+			EntryStation entryStation = (EntryStation)station;
+			bool flag = false;
+			Adventure debutAdventure = entryStation.DebutAdventure;
+			if (debutAdventure != null)
+			{
+				yield return AdventureFlow(debutAdventure);
+				flag = true;
+			}
+			entryStation.Finish();
+			UiManager.GetPanel<MapPanel>().Show();
+			if (flag)
+			{
+				GameDirector.DebutChat(CurrentGameRun.Difficulty == GameDifficulty.Easy, CurrentGameRun.Player.NarrativeShortName);
+			}
+			break;
+		}
+		case StationType.Select:
+			yield return SelectStationFlow((SelectStation)station);
+			break;
+		case StationType.Trade:
+		{
+			TradeStation tradeStation = (TradeStation)station;
+			Adventure adventure = tradeStation.Adventure;
+			if (adventure != null)
+			{
+				yield return AdventureFlow(adventure);
+			}
+			tradeStation.Finish();
+			break;
+		}
+		default:
+			throw new ArgumentOutOfRangeException();
+		}
+		if (station.GameRun.Player.IsDead)
+		{
+			EndGameProcedure(station.GameRun);
+		}
+		else if (station.IsNormalEnd && !station.GameRun.CanEnterTrueEnding())
+		{
+			EndGameProcedure(station.GameRun);
+		}
+		else if (station.IsTrueEnd)
+		{
+			EndGameProcedure(station.GameRun);
+		}
+		else
+		{
+			yield return EndStationFlow(station);
+		}
+	}
+
+	private IEnumerator EndStationFlow(Station station, bool skipBossReward = false)
+	{
+		if (station.IsStageEnd)
+		{
+			UiManager.GetPanel<VnPanel>().SetNextButton(active: true, 1, RequestEnterNextStage);
+		}
+		else if (station.GameRun.MapMode == GameRunMapMode.TeleportBoss)
+		{
+			UiManager.GetPanel<VnPanel>().SetNextButton(active: true, 0, TeleportToBossNode);
+		}
+		else
+		{
+			UiManager.GetPanel<VnPanel>().SetNextButton(active: true, 0, UiManager.Show<MapPanel>);
+		}
+		if (!station.GameRun.Player.IsDead && station is BattleStation battleStation)
+		{
+			if (battleStation is BossStation bossStation && !skipBossReward)
+			{
+				UiManager.GetPanel<VnPanel>().SetNextButton(active: false);
+				bossStation.GenerateBossRewards();
+				Exhibit[] bossRewards = bossStation.BossRewards;
+				if (bossRewards != null && !bossRewards.Empty())
+				{
+					BossExhibitPanel bossPanel = UiManager.GetPanel<BossExhibitPanel>();
+					bossPanel.Show(bossRewards);
+					yield return new WaitWhile(() => bossPanel.IsVisible);
+				}
+				GameRunSaveData gameRunSaveData = station.GameRun.Save();
+				gameRunSaveData.Timing = SaveTiming.AfterBossReward;
+				gameRunSaveData.EnteredStationType = battleStation.Type;
+				BattleEndSave(gameRunSaveData);
+			}
+			battleStation.GenerateRewards();
+			if (!battleStation.Rewards.Empty())
+			{
+				UiManager.GetPanel<RewardPanel>().Show(new ShowRewardContent
+				{
+					Station = station,
+					ShowNextButton = false
+				});
+				if (ShowBriefHint && ShouldShowHint("Reward"))
+				{
+					UiManager.GetPanel<HintPanel>().Show(new HintPayload
+					{
+						HintKey = "Reward"
+					});
+					MarkHintAsShown("Reward");
+				}
+			}
+		}
+		if (station.Type == StationType.Shop)
+		{
+			UiManager.GetPanel<VnPanel>().SetNextButton(active: true, 2);
+		}
+		if (station.Type == StationType.Gap)
+		{
+			List<StationReward> rewards = station.Rewards;
+			if (rewards != null && rewards.Count > 0)
+			{
+				UiManager.GetPanel<RewardPanel>().Show(new ShowRewardContent
+				{
+					Station = station
+				});
+			}
+		}
+	}
+
+	private void LeaveStation(Station station)
+	{
+		UiManager.Hide<RewardPanel>();
+		switch (station.Type)
+		{
+		case StationType.Enemy:
+			ClearUnitLayer();
+			break;
+		case StationType.EliteEnemy:
+			ClearUnitLayer();
+			break;
+		case StationType.Supply:
+			UiManager.Hide<BackgroundPanel>();
+			UiManager.GetPanel<VnPanel>().HideContent();
+			break;
+		case StationType.Gap:
+			UiManager.Hide<GapOptionsPanel>(transition: false);
+			Environment.LeaveGapRoom();
+			break;
+		case StationType.Shop:
+			UiManager.Hide<ShopPanel>(transition: false);
+			GameDirector.StopLoreChat();
+			ClearUnitLayer();
+			UiManager.GetPanel<UltimateSkillPanel>().ShowInDialog();
+			break;
+		case StationType.Adventure:
+			UiManager.Hide<BackgroundPanel>();
+			UiManager.GetPanel<VnPanel>().HideContent();
+			break;
+		case StationType.Boss:
+			ClearUnitLayer();
+			break;
+		case StationType.None:
+			throw new InvalidOperationException("Enter station whose StationType == None");
+		case StationType.Unknown:
+			Debug.LogError("Leaving unrolled unknown station");
+			break;
+		case StationType.BattleAdvTest:
+			ClearUnitLayer();
+			break;
+		case StationType.Entry:
+			UiManager.GetPanel<VnPanel>().HideContent();
+			GameDirector.StopLoreChat();
+			ClearUnitLayer();
+			break;
+		case StationType.Select:
+			UiManager.GetPanel<VnPanel>().HideContent();
+			break;
+		case StationType.Trade:
+			UiManager.Hide<BackgroundPanel>();
+			UiManager.GetPanel<VnPanel>().HideContent();
+			break;
+		default:
+			throw new ArgumentOutOfRangeException();
+		}
+	}
+
+	private IEnumerator PreloadEnemyGroup(EnemyGroup group)
+	{
+		GameDirector.HidePlayer();
+		GameDirector.MovePlayer(group.PlayerRootV2);
+		foreach (EnemyUnit item in group)
+		{
+			yield return GameDirector.LoadEnemyAsync(item, group.FormationName).ToCoroutine();
+		}
+	}
+
+	private IEnumerator BattleStationFlow(BattleStation battleStation)
+	{
+		GameDirector.RevealPlayer();
+		GameDirector.PlayerDebutAnimation();
+		GameRunController gameRun = battleStation.GameRun;
+		EnemyGroup enemyGroup = battleStation.EnemyGroup;
+		string preBattleDialogName = enemyGroup.PreBattleDialogName;
+		string postBattleDialogName = enemyGroup.PostBattleDialogName;
+		MemoryVariableStore storage = new MemoryVariableStore();
+		if (!string.IsNullOrWhiteSpace(preBattleDialogName))
+		{
+			yield return UiManager.GetPanel<VnPanel>().RunDialog("Battle/" + preBattleDialogName, storage, gameRun.DialogLibrary, RuntimeCommandHandler.Create(battleStation));
+		}
+		yield return BattleFlow(enemyGroup);
+		if (gameRun.Player.IsAlive && !string.IsNullOrWhiteSpace(postBattleDialogName))
+		{
+			yield return UiManager.GetPanel<VnPanel>().RunDialog("Battle/" + postBattleDialogName, storage, gameRun.DialogLibrary, RuntimeCommandHandler.Create(battleStation));
+		}
+		battleStation.Finish();
+		GameRunSaveData gameRunSaveData = gameRun.Save();
+		gameRunSaveData.Timing = SaveTiming.BattleFinish;
+		gameRunSaveData.EnteredStationType = battleStation.Type;
+		BattleEndSave(gameRunSaveData);
+	}
+
+	private IEnumerator BattleStationFlowFromEndSave(BattleStation battleStation, SaveTiming saveTiming)
+	{
+		yield return EndStationFlow(battleStation, saveTiming == SaveTiming.AfterBossReward);
+	}
+
+	private IEnumerator BattleAdvTestStationFlow(SelectDebugContentStation selectDebugContentStation)
+	{
+		SelectDebugPanel panel = UiManager.GetPanel<SelectDebugPanel>();
+		panel.Show(selectDebugContentStation);
+		yield return new WaitWhile(() => panel.IsVisible);
+		GameRunController gameRun = selectDebugContentStation.GameRun;
+		EnemyGroup group = selectDebugContentStation.EnemyGroup;
+		Adventure adventure = selectDebugContentStation.Adventure;
+		if (group != null)
+		{
+			GameDirector.MovePlayer(group.PlayerRootV2);
+			foreach (EnemyUnit item in group)
+			{
+				yield return GameDirector.LoadEnemyAsync(item, group.FormationName).ToCoroutine();
+			}
+			EnemyGroup enemyGroup = selectDebugContentStation.EnemyGroup;
+			string preBattleDialogName = enemyGroup.PreBattleDialogName;
+			string postBattleDialogName = enemyGroup.PostBattleDialogName;
+			MemoryVariableStore storage = new MemoryVariableStore();
+			if (!string.IsNullOrWhiteSpace(preBattleDialogName))
+			{
+				yield return UiManager.GetPanel<VnPanel>().RunDialog("Battle/" + preBattleDialogName, storage, gameRun.DialogLibrary, RuntimeCommandHandler.Create(selectDebugContentStation));
+			}
+			yield return BattleFlow(enemyGroup);
+			if (gameRun.Player.IsAlive && !string.IsNullOrWhiteSpace(postBattleDialogName))
+			{
+				yield return UiManager.GetPanel<VnPanel>().RunDialog("Battle/" + postBattleDialogName, storage, gameRun.DialogLibrary, RuntimeCommandHandler.Create(selectDebugContentStation));
+			}
+		}
+		else if (adventure != null)
+		{
+			UiManager.GetPanel<BackgroundPanel>().Show("Adventure");
+			yield return AdventureFlow(adventure);
+			UiManager.Hide<BackgroundPanel>();
+			UiManager.GetPanel<VnPanel>().HideContent();
+		}
+		selectDebugContentStation.Finish();
+		if (gameRun.Player.IsAlive)
+		{
+			List<StationReward> rewards = selectDebugContentStation.Rewards;
+			if (rewards != null && !rewards.Empty())
+			{
+				UiManager.GetPanel<RewardPanel>().Show(new ShowRewardContent
+				{
+					Station = selectDebugContentStation,
+					ShowNextButton = false
+				});
+			}
+		}
+	}
+
+	private IEnumerator GapStationFlow(GapStation gapStation)
+	{
+		yield return UiManager.GetPanel<GapOptionsPanel>().WaitUntilOptionSelected();
+		if (gapStation.Dialogs.Count > 0)
+		{
+			foreach (GapDialogSource dialog in gapStation.Dialogs)
+			{
+				yield return UiManager.GetPanel<VnPanel>().RunDialog(dialog.DialogName, new MemoryVariableStore(), CurrentGameRun.DialogLibrary, RuntimeCommandHandler.Create(dialog.CommandHandler));
+			}
+		}
+		gapStation.Finish();
+	}
+
+	private IEnumerator AdventureStationFlow(AdventureStation adventureStation)
+	{
+		yield return AdventureFlow(adventureStation.Adventure);
+		if (!(adventureStation.Adventure is FakeAdventure))
+		{
+			Type type = adventureStation.Adventure.GetType();
+			adventureStation.Stage.AdventureHistory.Add(type);
+			adventureStation.GameRun.AdventureHistory.Add(type);
+		}
+		adventureStation.Finish();
+	}
+
+	private IEnumerator SelectStationFlow(SelectStation selectStation)
+	{
+		EnemyUnit[] opponents = selectStation.Opponents;
+		MemoryVariableStore storage = new MemoryVariableStore();
+		int num = 0;
+		EnemyUnit[] array = opponents;
+		foreach (EnemyUnit enemyUnit in array)
+		{
+			num++;
+			storage.SetValue($"$opponent{num}", enemyUnit.Name);
+			storage.SetValue($"$name{num}", enemyUnit.NarrativeName);
+		}
+		yield return UiManager.GetPanel<VnPanel>().RunDialog("SelectOpponent", storage, CurrentGameRun.DialogLibrary);
+		selectStation.Finish();
+		float? num2 = (storage.TryGetValue<float>("$selection", out var result) ? new float?(result) : ((float?)null));
+		if (!num2.HasValue)
+		{
+			Debug.LogError("SelectOpponent ended without selection");
+			yield break;
+		}
+		int num3 = (int)num2.Value - 1;
+		if (num3 < 0 || num3 >= opponents.Length)
+		{
+			Debug.LogError($"SelectOpponent ended with selection({num3}) out of range");
+			yield break;
+		}
+		string id = opponents[num3].Config.Id;
+		selectStation.Stage.SetBoss(id);
+		UiManager.GetPanel<MapPanel>().FinalWidget.SetBoss(id);
+	}
+
+	private void ClearUnitLayer()
+	{
+		GameDirector.ClearEnemies();
+	}
+}

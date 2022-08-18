@@ -1,0 +1,719 @@
+Product:
+  Name: "东方光耀夜 ~ Lost Branch of Legend"
+  EnglishName: "Touhou: Lost Branch of Legend"
+  Credits: |-
+    ==========================================
+
+    第一页
+
+    Alioth Studio
+
+    Alice
+    游戏设计 程序
+
+    Yutopia
+    艺术总监 特效
+
+    Salyu
+    程序
+
+    ==========================================
+
+    第二页
+
+    主要协力者
+
+    DD
+    美工
+
+    MW
+    角色动画
+
+    LuvChan
+    游戏设计
+
+    FK5
+    程序 动效
+
+    桔桔子
+    角色绘图 角色立绘
+
+    尼特蠕动人
+    剧情漫画 事件美术
+
+    Signal-E（心音文化传媒工作室）
+    音乐
+
+    Zackary
+    音效
+
+    ==========================================
+    第三页
+    
+    Sana
+    角色立绘
+
+    久蒼穹
+    角色立绘 场景美术
+
+    早川桃桃子
+    场景美术
+
+    角色动画
+    Hujimoto
+    一丈
+    老冰辊的藤田兵器所
+    SALSalad
+
+    ==========================================
+
+    卡牌原画
+
+    tojorin
+    阿荣
+    vedjoti
+    breedo
+    DD
+    三折塔
+    老邢
+    灰木
+    和莱
+    五七七
+    尼特蠕动人
+    镜_Area
+    稀油金属
+    枕芯
+    千羽
+    NTE
+    Sana
+    苦露熙
+    地球哥哥
+    四動自半
+    纯粹致死
+    八鲤
+    失灵方程
+    rina
+
+    ==========================================
+
+    鸣谢
+
+    DracoGideon
+    游戏原型讨论
+
+    囧仙
+    各项事务支持
+
+    Liya
+    特效
+
+    Aeolian
+    特效 音效
+
+    Noise Club
+    音效
+
+    未呈现的美术
+    质谱仪 鬼鬼9669 TN千夏 江口宿桜 hcon MR 桔桔子
+
+    ==========================================
+
+    原作
+    上海爱丽丝幻乐团
+
+Game:
+  Hp: 生命值
+  PowerPoint: 'P 点'
+  Money: 金钱
+  Card: 卡牌
+  Exhibit: 展品
+  Level: 关卡
+  Difficulty: 难度
+  Deck: 牌库
+  DrawZone: 抽牌堆
+  DrawZoneInOrder: 顺序抽牌堆
+  DrawZoneOutOfOrder: 抽牌堆
+  DiscardZone: 弃牌堆
+  ExileZone: 放逐区
+  EndTurn: 结束回合
+  BattleStart: 战斗开始
+  PlayerTurn: 你的回合
+  EnemyTurn: 敌方回合
+  ExtraTurn: 额外回合
+  TurnCounter: 第 {0} 回合
+  Next: 前进
+  NextSkip: 跳过奖励
+  NextStage: 进入下一幕
+  BaseMana: 光耀
+  BattleMana: 法力
+  DefaultPlayerName: 主角
+  DefaultOwnerName: 持有者
+  Archievement: 成就
+  UnlockLevel: 调查等级
+
+Explain:
+  Title: 说明
+  LoseShinning: '你总是能获取正在操控角色的专属卡牌，即使你失去了初始展品。'
+  RollCard: |-
+    「奖励卡牌池」备选规则：
+
+    一张牌必须符合以下所有条件，才会进入备选池：
+    规则 1. 基础法术力的全额，足够打出这张牌。
+    规则 2. 如果它是一张角色牌，需要玩家扮演这名角色，或拥有该角色的专属展品。
+    规则 3. 基础法术力的颜色里，必须包含这张牌的每一种颜色。此时，彩色法力不会被视作其他颜色。
+
+    玩家扮演灵梦，拥有以下光耀展品：黑暗魔导书、贤者之石、万宝槌
+    基础法术力是<sprite="ManaSprite" name="W"><sprite="ManaSprite" name="W"><sprite="ManaSprite" name="R"><sprite="ManaSprite" name="R"><sprite="ManaSprite" name="B"><sprite="ManaSprite" name="P"><sprite="ManaSprite" name="C">共 7 点，你可以获得灵梦、魔理沙、中立的卡牌。
+
+    一张费用为<sprite="ManaSprite" name="B"><sprite="ManaSprite" name="B">的黑色牌可以被你获取。因为基础法术力有<sprite="ManaSprite" name="B"><sprite="ManaSprite" name="P">足够支付它。
+    一张费用为<sprite="ManaSprite" name="U"><sprite="ManaSprite" name="B">的蓝黑牌不能被你获取，因为你没有任何一点<sprite="ManaSprite" name="U">，即使你的<sprite="ManaSprite" name="B"><sprite="ManaSprite" name="P">足够支付它。
+    这是为了防止彩色基础法术力过于干扰你的牌池，以至于你不愿意选择「贤者之石」。
+
+    * 光耀展品：空白卡牌 会直接让规则 3 失效。
+    * 一张总费用不少于 5 的卡牌，其数字费用部分<sprite="ManaSprite" name="X">不受规则 1 约束。它们往往具备减少数字费用的办法。
+
+UI:
+  Yes: 是
+  No: 不
+  On: 开启
+  Off: 关闭
+  Display: 显示
+  Hide: 隐藏
+  Confirm: 确认
+  Cancel: 取消
+  Return: 返回
+  Close: 关闭
+  Take: 拿走
+  Setting: 设定
+  Exit: 退出
+  ExitGame: 退出游戏
+  MainMenuAlert: 真的要返回主菜单吗？
+  ExitGameAlert: 真的要离开幻想乡吗？
+  SaveAlert: 未储存的进度将会丢失
+  CopyHint: 已复制游戏种子
+  SaveHint: 已存储进度
+  Numbers: ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"]
+  CurrentSkill: 当前装备中
+  DefaultStatus: 初始状态
+  SideCloseHint: 点击边缘处关闭
+  SeRemove: ' 消失' #注意前面有空格
+  SeAmulet: '抵挡 '
+
+MainMenu:
+  NewGame: 新游戏
+  RestoreGame: 继续游戏
+  AbandonGame: 放弃游戏
+  Setting: 设定
+  Collection: 收集总览
+  Database: 资料库
+  ComplexRules: 复杂规则
+  Characters: 登场角色
+  LifeData: 生涯数据
+  History: 历史详细
+  MusicRoom: 音乐室
+  Changelog: 更新内容
+  Credits: 制作名单
+  Licenses: 开源许可
+  ExitGame: 退出游戏
+  EditProfile: 点击编辑存档信息
+  SelectProfile: 请选择一个存档
+  InputName: 请写入您的名字
+  DeleteProfile: 确定要删除这段历史吗？
+  DeleteYes: 确定删除
+  DeleteNo: 返回
+  TipsTitle: 提示
+  EarlyAccess: EA说明
+
+StartGame:
+  Go: 出发
+  RouteUnset: 选择一条路线
+  CharacterUnset: 请选择你扮演的主人公
+  SkillUnset: 选择一项技能
+  DifficultyTitle: 请选择游戏难度
+  Seed: 种子
+  SetSeed: 设定种子
+  SeedUnset: 使用随机种子
+  OpeningComic: 观看序幕剧情
+  StoryMode: 故事模式
+  StoryDescription: |-
+    以博丽灵梦解决光耀异变
+    部分关卡的敌人固定
+    禁用少量「友好相遇」
+  FreeMode: 自由模式
+  FreeDescription: |-
+    以你喜欢的角色任意游玩
+    禁用大部分剧情对话
+    开启全部「友好相遇」
+  NoStoryMode: |-
+    故事模式还没有准备好
+    请期待游戏更新
+  SakuyaHint: |-
+    咲夜正在进行最后的测试与打磨
+    她会在8月31日前准备好
+  NotReadyHint: |-
+    这名角色还没有准备好
+    请期待游戏更新
+  IsLockHint: |-
+    这名角色将在调查等级达到 {0} 级后可选
+  CheckDeck: 初始牌库
+  SkillSpellCard: 携带符卡
+  SkillExhibit: 初始展品
+  StartMoney: 初始携带金钱
+  StartHp: 初始生命值
+  DifficultyHint: '没玩过《杀戮尖塔》的话，建议先玩 Easy 难度'
+  ClearNormal: 已通关
+  ClearTrue: 已完美通关
+  NeedClear: 通关前一个难度解锁
+  
+
+Museum:
+  UpgradedFilter: 查看升级版
+  UnlockFilter: 只显示已解锁
+  UnlockAndReveal: 已解锁&发现
+  ClickHint: 点击放大显示卡牌
+  Rarity: 稀有度
+  ManaCost: 法力消耗
+  Character: 角色
+  ManaType: 法力类型
+  CardType: 卡牌类型
+  UnRevealCard: 未知卡牌
+  UnRevealExhibit: 未发现展品
+  LockExhibit: 未解锁展品
+  ExhibitType:
+    T1: 秘宝
+    T2: 光耀
+    T3: 稀有
+    T4: 罕见
+    T5: 普通
+    T6: 商店
+    T7: 事件
+
+SaveFile:
+  Edit: 点击编辑
+
+Setting:
+  Main: 综合
+  Preference: 游戏偏好
+  Key: 按键
+
+  Resolution: 分辨率
+  RefreshRate: 帧率
+  VideoQuality: 质量
+  RenderScale: 渲染倍率
+  FullScreen: 全屏
+  Vsync: 垂直同步
+  ScreenVibration: 屏幕震动
+  Language: 语言
+
+  AudioMaster: 主音量
+  AudioBgm: 音乐
+  AudioUi: 界面与交互
+  AudioSfx: 战斗与弹幕
+  RecommendVolume: 推荐音量
+  LostFocusMute: 失焦静音
+
+  TurboMode: 加速模式
+  Keyword: 关键字详略
+  Detailed: 详尽
+  Brief: 简洁
+  DontShow: 不显示
+  KeywordExplain: |-
+    简洁模式下不显示关联到的基础关键字，推荐熟悉游戏后使用。
+    火力，灵力，格挡，护盾，闪避，精准，彩色，升级，能力。
+    自然语言叙述（额外回合等）
+  Illustrator: 插画师名字
+  TooltipSize: Tooltip 大小
+  Large: 大
+  Small: 小
+  XCostWarning: 费用 X 空法力提示
+  Warn: 提示
+  DontWarn: 不提示
+  HintLevel: 教学性提示
+  ResetHint: 重置提示
+
+System:
+  ReenterStation: 重开当前关卡
+  ResumeGame: 继续游戏
+  ReturnMainMenu: 回到主菜单
+  ReturnMainMenuAlert: 真的要回到主菜单吗
+  SaveFileAlert: （未储存的进度将会丢失）
+  SystemMenu: 系统菜单
+
+Map:
+  Map: 地图
+  Hint: 点击边缘任意处关闭地图
+  Previous: 上一页
+  Next: 下一页
+
+  Enemy: 敌人
+  EliteEnemy: 精英敌人
+  Supply: 补给
+  Gap: 隙间小屋
+  Shop: 商店
+  Unknown: 不明
+  Adventure: 友好相遇
+  Boss: Boss
+  Entry: 起点
+  Select: 选择对手
+  Trade: 交易
+  BattleAdvTest: 测试
+  DefeatScore: 击破得点
+
+Chat:
+  NotReady: 我还没有被制作完毕，现在是一个数值差不多的白板敌人。
+  NoModel: 我借用了他人的样子
+  NoAnimation: 我的动画还没有做完
+  PerformNotPerfect: 我的战斗表现有待进一步优化
+  Clownpiece: 目前我是第三幕唯一的精英敌人
+
+  FraudRabbit0: 我有关于犯人的情报，只要你肯付钱就告诉你
+  FraudRabbit1: 怎么只剩我一个了！真是群没用的家伙
+  FraudRabbit2: 一分钱都没有了啊，真是个穷鬼
+  FraudRabbit3: 这都不上钩，不和她浪费时间，走了
+  FraudRabbitPlayer: 哎！她怎么跑了！
+
+  Sunny1: 今天一定要让{0}见识我们的厉害！
+  Sunny2: 谁抢到展品就归谁！
+  Luna: 哦————！
+  Star: 哦————！
+  SunnySpell: 所有的光线在此汇集！
+  LunaSpell: 就让弹幕安静下来吧。
+  StarSpell: 所有的小动作都会被我侦察到哟~
+  Aya1: 今天晚上永远亭骚乱的真相，就由我来为大家带来一手的报道
+  Aya2: 有嫌疑人恼羞成怒，出手干扰采访了！
+  Aya3: 看看{0}手上拿的东西，这就是证据！你就是犯人！
+  Rin1: '大姐你的「{0}」好可爱！好想带回家！'
+  Rin2: 哎呀!大姐你下手好狠哦~
+  Youmu1: 砍了！
+
+  HetongKailang1: 修好了，简直就和新的一样！
+  HetongKailang2: 嘛~，先这么凑合用用吧。
+  HetongKailang3: 大家，要加油哦！
+  HetongYinchen1: 不，你把{0}弄坏了。
+  HetongYinchen2: 我的{0}！
+  Scout: 「探机」
+  Purifier: 「大白」
+  Terminator: ' T-800 '
+  Terminator0: 自检中...
+  Terminator1: |-
+    系统完好...
+    解除抑制
+  Terminator2: |-
+    轻度损伤...
+    修复中...
+  Terminator3: |-
+    严重损伤...
+    修复中...
+
+ErrorChat:
+  MoneyNotEnough: 没有足够金钱
+  LowMana: 没有足够的法力
+  LowPower: 没有足够的能量
+  CardNotInHand: 指定的牌已不在手牌中
+  CardNotUsable: 无法使用这张牌
+  CardCostChanged: 指定的牌费用已发生改变
+  CardFengyin: 我被封印了
+  CardDrunk: 我没醉！
+  UsUsedThisBattle: 这场战斗中已经使用过符卡了
+  UsUsedThisTurn: 这回合已经使用过符卡了
+  TargetAlreadyDead: 目标已经死亡
+  NoTarget: 没有合法的目标
+  HandFull: 手牌已满
+  EmptyDraw: 抽牌堆已空
+
+Debut:
+  EirinChats:
+    - 别摸鱼了，{0}
+    - 再不出门的话，药效要过了哦~
+  KaguyaChats:
+    - 我也准备出去看看情况
+    - 家里就拜托你啦，永琳
+    - 记得天亮前回来哦~
+
+Shop:
+  Skip: 跳过商人
+  Close: 关闭商店
+  Remove: 移除卡牌
+  RemoveSoldOut: 卖光了
+  RemoveTooltip: 从你的牌库中移除一张牌，在本局游戏中每次使用都会涨价| {0} 金钱|
+  BoughtQuotes:
+    - 谢谢惠顾
+  CantAffordQuotes:
+    - 我这儿可不是做慈善的
+    - 你买不起这个
+    - 你身上的金钱不够
+  WelcomeQuotes:
+    - 欢迎光临
+    - 随便看看
+  Chats:
+    - 这位姐姐，请来看看这边哟~
+    - 童叟无欺！真的不需要吗？
+
+Cards:
+  UpgradeTips: 请选择一张牌进行升级
+  RemoveTips: 请选择一张牌永久移除
+  UpgradeDialog: 确定升级卡牌？
+  Size: ' {0} 张牌'
+  Show: 悬停/右键卡牌，以查看详细信息
+  Remove: 从牌库中移除 {0} 张牌
+  IsUpgraded: 此卡牌已升级
+  UnUpgradable: 此卡牌不可升级
+
+Reward:
+  Headers:
+    - 太好了
+    - 选择战利品
+    - 选择奖励
+  CardHeader: 选择一张牌
+  Card: 将一张卡牌加入你的牌组中
+  Skip: 跳过奖励
+  Abandon: 放弃卡牌
+  AbandonMoney: 获得 {0} <sprite="Gold" name="gold">
+  AbandonMaxHp: 提高 {0} 点最大生命值
+
+ManaSelect:
+  Title: 选择一种法术力类型
+
+CardDetail:
+  UpgradeYes: 已升级
+  UpgradeNo: 未升级
+  Illustrator: '插画师：'
+
+TopInfo:
+  Original: 原曲：
+  Artist: 乐师：
+  
+Gap:
+  HeaderInitial: 该休息一下了~
+  Headers:
+    - 该干什么好呢~
+    - 好累……
+
+GameResult:
+  Score: 得点
+  DifficultyFactor: 难度奖励系数
+  Win: 异变解决
+  Lose: 满身疮痍
+  ClickToOpen: 点击展开详情
+  ClickToFold: 点击折叠
+  NormalEnd: 但是蓬莱玉枝不知所踪
+  TrueEnd: 完美解决了事件
+  BadEnd: 回到过去重来一次吧
+  ReturnHint: 点击任意处返回主菜单
+  Unlock: 新道具解锁
+  UnlockHint: 新解锁的展品和卡牌可以在未来的游戏流程中出现
+
+Rarity:
+  Common: 普通
+  Uncommon: 罕见
+  Rare: 稀有
+  Shining: 光耀
+  Mythic: 秘宝
+
+CardType:
+  Attack: 攻击
+  Defense: 防御
+  Skill: 技能
+  Ability: 能力
+  Tool: 道具
+  Status: 状态
+  Misfortune: 厄运
+
+StatusEffectType:
+  Positive: 正面效果
+  Negative: 负面效果
+  Special: 特殊效果
+
+Tooltip:
+  Character:
+    Name: '{0}'
+    Description: 你目前所扮演的角色
+
+  Hp:
+    Name: 生命值：{0}
+    Description: 当生命值归零时，游戏失败
+
+  Money:
+    Name: 金钱：{0}
+    Description: 主要用于在商店购买各种道具
+
+  Stage:
+    Name: 第{0}幕
+    Description: 在这次游戏中所处的位置，每一幕形成一张地图
+
+  Level:
+    Name: ' {0} 关'
+    Description: 在这一幕中所处的进度
+
+  DifficultyEasy:
+    Name: '难度：简单'
+    Description: |-
+      游戏开始时获得辉夜的|秘宝|
+      无法进入|b:最终幕|
+
+  DifficultyNormal:
+    Name: '难度：普通'
+    Description: '标准难度'
+
+  DifficultyHard:
+    Name: '难度：困难'
+    Description: '敌人的攻击、生命值上升'
+
+  DifficultyLunatic:
+    Name: '难度：疯狂'
+    Description: |-
+      敌人的攻击、生命值上升
+      敌人的一些行为更加致命
+
+  DrawZone:
+    Name: 抽牌堆
+    Description: |-
+      你的每个回合开始时，从这里抽 {0} 张牌。
+      如果你的抽牌堆空了，弃牌堆中的牌会打乱顺序，洗入抽牌堆中。
+
+      点击这里查看抽牌堆中的牌，不过你无法看到它们的顺序。
+
+  DiscardZone:
+    Name: 弃牌堆
+    Description: |-
+      你打出或主动丢弃的牌会进入弃牌堆。
+      回合结束时，手牌会移入弃牌堆（不触发「主动丢弃」效果）。
+
+      点击这里查看弃牌堆中的牌
+
+  ExileZone:
+    Name: 放逐区
+    Description: |-
+      在一场战斗中，被|放逐|的牌会进入放逐区
+
+      点击这里查看放逐区中的牌
+
+  EndTurn:
+    Name: 结束回合
+    Description: |-
+      按下以结束你的回合。
+
+      你的手牌会移入弃牌堆（不触发「主动丢弃」效果）。
+      敌人依次进行她们的回合，之后你重新抽 {0} 张牌进行你的下一个回合。
+
+  BattleMana:
+    Name: 法力
+    Description: |-
+      你需要法力来打出卡牌，回合结束时流失。
+
+      卡牌中指定颜色的费用必须由对应颜色的法力支付，点击法力图标以指定优先使用的颜色。
+  
+  BaseMana:
+    Name: 基础法力
+    Description: |-
+      回合开始时，你会获得这些法力。
+
+      主要通过光耀级别的展品来扩展。
+      基础法力的颜色和数量，也会影响到奖励卡牌的随机池。
+
+  GameSeed:
+    Name: 游戏种子
+    Description: |-
+      每局游戏由一个种子生成
+
+      点击复制到剪贴板
+
+  EntityTitle:
+    Character: 角色牌
+    Neutral: 中立牌
+    White: 白色
+    Blue: 蓝色
+    Black: 黑色
+    Red: 红色
+    Green: 绿色
+    Colorless: 无色
+    MultiColor: 多色
+
+  DetailedHint:
+    Name: 详细提示
+    Description: |-
+      显示全部的游戏提示。
+      这是我第一次玩卡牌构筑游戏。
+  BriefHint:
+    Name: 简略提示
+    Description: |-
+      只显示本游戏较为特别部分的游戏提示。
+      我玩过类似的游戏，比如《杀戮尖塔》。
+  DontShowHint:
+    Name: 不提示
+    Description: |-
+      不显示任何游戏提示。
+      我已经玩过《东方光耀夜》了。
+
+
+BattleHint:
+  Detailed: 显示详细提示
+  Brief: 显示简略提示
+  DontShow: 不显示提示
+  Prev: 上一页
+  Next: 下一页
+
+  Intro: |-
+    欢迎来到月都万象展！努力寻找蓬莱玉枝的下落吧！
+    如果您已游玩过卡牌构建式游戏，可以选择|简略提示|来查看本游戏较为特别的部分。
+    此后的游戏性提示也会遵循该设置。您可以在设置面板中随时调整游戏性提示的设置。
+  BasicBattle: |-
+    打出手中的卡牌来退治敌人！
+    打出后的手牌将会移入弃牌堆。在主角的回合结束时，仍留在手中的牌也将被移入弃牌堆。
+    主角的回合开始时将会抽取新的卡牌。
+  Mana: |-
+    鼠标右键点击卡牌可查看详情。（游戏中的大多数卡牌面板均可如此操作。）
+    打出卡牌需要消费法力。卡牌的法力费用显示在右上角。
+    法力的种类有<sprite="ManaSprite" name="W"><sprite="ManaSprite" name="U"><sprite="ManaSprite" name="B"><sprite="ManaSprite" name="R"><sprite="ManaSprite" name="G">五种颜色的基础法力，无色法力<sprite="ManaSprite" name="C">及可以用于支付任意费用的<sprite="ManaSprite" name="P">。
+    数字<sprite="ManaSprite" name="2">表示该费用可以使用任意的 2 点法力支付。
+  ManaPanel: |-
+    法力面板显示了主角当前回合剩余的法力。
+    鼠标左键单击任意一点法力，可以将法力移动到待选区。待选区中的法力将被优先消费。
+    右键单击任意一点法力，可以该颜色的所有法力移动到待选区。
+    法力在主角的回合开始时恢复。
+  BlockShield: |-
+    在受到伤害之前，打出防御牌来获得|格挡|和|s:护盾|。
+    |格挡|和|s:护盾|可以降低将要受到的伤害，
+    |格挡|在主角的下一个回合开始时消失，但|s:护盾|不会。
+  Intention: |-
+    敌人的意图会显示在他们的上方。
+    敌人可能拥有有攻击、防御、强化、施加负面状态或释放符卡等意图。
+  UltimateSkill: |-
+    在危急时刻使用符卡扭转战局！
+    使用符卡需要消费一整管能量。被击败的敌人会掉落<sprite="Point" name="Power">，用以补充符卡所需的能量。
+    符卡每回合只能使用一次。
+
+MessageDialog:
+  # Message
+  GameAbandonWarning: 确定放弃已有的游戏进程？
+  ReturnToMainMenu: 是否要返回主菜单？
+  QuitGame: 是否要退出游戏？
+  UnsavedWarning: 任何未保存的进程将丢失。
+  XCostEmptyUsageWarning: 将在未设置法力的情况下使用{0}，是否确定？
+  XCostEmptyUsageTips: 您可以使用左下角的法力面板为费用 X 的牌设定法力
+  DontShowHintWarning: 确定不再显示任何游戏提示？
+  ResetHintWarning: 确定要重置所有提示？
+  CloseBattleHint: 确定要结束教学？
+  SkipDialog: 是否跳过对话？
+  GameRunSaveDiscarded: 由于版本更新，上一次游戏进程已被丢弃
+  GameRunSaveDiscardedSubText: 玩家档案并不受此影响
+  EarlyAccess: |-
+    《东方光耀夜》处于抢先体验 (EA) 状态，一切设计都有可能改变。
+    目前我们正在完善卡牌和制作第三幕。
+    第三幕会布满全新的敌人，事件也会增加 10 个以上。
+    在那以后我们会开发琪露诺、恋；加入对话和故事模式。
+
+    如果游玩过程中遇到问题，欢迎到 steam 社区或 QQ 群寻求帮助。
+    官方交流群 群号： 209636617
+
+
+    请注意，我们无法像内付费服务型游戏一样，提供无微不至的照护。
+
+  # Error
+  InvalidProfileName: 无效的档案名称
+  AlreadyInGameRun: 已经在游戏进程中
+  CannotStartGameRunWithoutProfile: 无法开始新游戏：没有建立玩家档案
+  CannotRestoreEndedGameRun: 无法恢复已经结束的游戏进程
+  CorruptedSaveData: 存档文件损坏
+  CorruptedGameRunSaveData: 游戏进程存档文件损坏
+  CannotReenterStation: 无法重新进入关卡

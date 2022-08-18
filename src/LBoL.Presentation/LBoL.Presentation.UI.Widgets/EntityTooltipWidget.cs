@@ -1,0 +1,247 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using JetBrains.Annotations;
+using LBoL.Base;
+using LBoL.Core;
+using LBoL.Core.Cards;
+using LBoL.Core.Helpers;
+using LBoL.Core.StatusEffects;
+using LBoL.Core.Units;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace LBoL.Presentation.UI.Widgets;
+
+public class EntityTooltipWidget : MonoBehaviour
+{
+	[SerializeField]
+	private RectTransform root;
+
+	[SerializeField]
+	private Image rarityBar;
+
+	[SerializeField]
+	private TextMeshProUGUI titleText;
+
+	[SerializeField]
+	private TextMeshProUGUI rarityText;
+
+	[SerializeField]
+	private TextMeshProUGUI mainDescription;
+
+	[SerializeField]
+	private TextMeshProUGUI dwNameTemplate;
+
+	[SerializeField]
+	private TextMeshProUGUI dwDescriptionTemplate;
+
+	[SerializeField]
+	private TextMeshProUGUI flavorText;
+
+	[SerializeField]
+	private GameObject upgradeTextRoot;
+
+	[SerializeField]
+	private TextMeshProUGUI upgradeText;
+
+	[SerializeField]
+	private float minHeight;
+
+	[SerializeField]
+	private AssociationList<Rarity, Sprite> raritySpriteTable;
+
+	private float _initWidth;
+
+	private float _initHeight;
+
+	private Vector2 _dwOffsetBase;
+
+	public bool _withExtraHeight = true;
+
+	public RectTransform RectTransform { get; private set; }
+
+	private void Awake()
+	{
+		RectTransform = (RectTransform)transform;
+		Vector2 sizeDelta = root.sizeDelta;
+		_initWidth = sizeDelta.x;
+		_initHeight = sizeDelta.y - dwNameTemplate.rectTransform.sizeDelta.y - dwDescriptionTemplate.rectTransform.sizeDelta.y - flavorText.rectTransform.sizeDelta.y;
+		_dwOffsetBase = dwNameTemplate.transform.localPosition;
+		dwNameTemplate.gameObject.SetActive(value: false);
+		dwDescriptionTemplate.gameObject.SetActive(value: false);
+		upgradeTextRoot.SetActive(value: false);
+	}
+
+	private void SetContent(string title, Rarity rarity, IEnumerable<Keyword> keyWords, IEnumerable<IDisplayWord> displayWords, [CanBeNull] string flvText = null, [CanBeNull] string mainText = null)
+	{
+		float num = _initHeight;
+		Vector2 dwOffsetBase = _dwOffsetBase;
+		titleText.text = title;
+		rarityText.text = ("Rarity." + rarity).Localize();
+		if (raritySpriteTable.TryGetValue(rarity, out var value))
+		{
+			rarityBar.sprite = value;
+		}
+		else
+		{
+			Debug.Log($"Sprite for rarity '{rarity}' not found");
+			rarityBar.sprite = null;
+		}
+		if (mainText != null)
+		{
+			mainDescription.text = mainText;
+			float y = UiUtils.GetPreferredSize(mainDescription, _initWidth, float.MaxValue).y;
+			num += y;
+			dwOffsetBase.y -= y;
+		}
+		bool showVerboseKeywords = GameMaster.ShowVerboseKeywords;
+		foreach (Keyword keyWord in keyWords)
+		{
+			KeywordDisplayWord displayWord = Keywords.GetDisplayWord(keyWord);
+			if (!displayWord.IsVerbose || showVerboseKeywords)
+			{
+				TextMeshProUGUI textMeshProUGUI = UnityEngine.Object.Instantiate(dwNameTemplate, root);
+				textMeshProUGUI.gameObject.SetActive(value: true);
+				textMeshProUGUI.text = displayWord.Name;
+				textMeshProUGUI.transform.localPosition = dwOffsetBase;
+				float y2 = UiUtils.GetPreferredSize(textMeshProUGUI, _initWidth, float.MaxValue).y;
+				num += y2;
+				dwOffsetBase.y -= y2;
+				TextMeshProUGUI textMeshProUGUI2 = UnityEngine.Object.Instantiate(dwDescriptionTemplate, root);
+				textMeshProUGUI2.gameObject.SetActive(value: true);
+				textMeshProUGUI2.text = displayWord.Description;
+				textMeshProUGUI2.transform.localPosition = dwOffsetBase;
+				float y3 = UiUtils.GetPreferredSize(textMeshProUGUI2, _initWidth, float.MaxValue).y;
+				num += y3;
+				dwOffsetBase.y -= y3;
+			}
+		}
+		foreach (IDisplayWord displayWord2 in displayWords)
+		{
+			TextMeshProUGUI textMeshProUGUI3 = UnityEngine.Object.Instantiate(dwNameTemplate, root);
+			textMeshProUGUI3.gameObject.SetActive(value: true);
+			textMeshProUGUI3.text = displayWord2.Name;
+			textMeshProUGUI3.transform.localPosition = dwOffsetBase;
+			float y4 = UiUtils.GetPreferredSize(textMeshProUGUI3, _initWidth, float.MaxValue).y;
+			num += y4;
+			dwOffsetBase.y -= y4;
+			TextMeshProUGUI textMeshProUGUI4 = UnityEngine.Object.Instantiate(dwDescriptionTemplate, root);
+			textMeshProUGUI4.gameObject.SetActive(value: true);
+			textMeshProUGUI4.text = displayWord2.Description;
+			textMeshProUGUI4.transform.localPosition = dwOffsetBase;
+			float y5 = UiUtils.GetPreferredSize(textMeshProUGUI4, _initWidth, float.MaxValue).y;
+			num += y5;
+			dwOffsetBase.y -= y5;
+		}
+		flavorText.text = flvText ?? "";
+		float y6 = UiUtils.GetPreferredSize(flavorText, _initWidth, float.MaxValue).y;
+		flavorText.rectTransform.sizeDelta = new Vector2(0f, y6);
+		num += y6;
+		dwOffsetBase.y -= y6 + 10f;
+		root.sizeDelta = new Vector2(_initWidth, (num > minHeight) ? num : minHeight);
+	}
+
+	public void SetCard(Card card)
+	{
+		mainDescription.enabled = false;
+		string owner = card.Config.Owner;
+		string text;
+		if (string.IsNullOrEmpty(owner))
+		{
+			IReadOnlyList<ManaColor> colors = card.Config.Colors;
+			if (colors.Count == 0)
+			{
+				text = "";
+			}
+			else if (colors.Count > 1)
+			{
+				text = "Tooltip.EntityTitle.MultiColor".Localize();
+			}
+			else
+			{
+				ManaColor manaColor = colors[0];
+				if (manaColor == ManaColor.Any || manaColor == ManaColor.Philosophy)
+				{
+					Debug.LogError($"Invalid card color for {card.DebugName}: {manaColor}");
+					text = "<Invalid Color>";
+				}
+				else
+				{
+					text = ("Tooltip.EntityTitle." + manaColor.ToLongName()).Localize();
+				}
+			}
+			text += "Tooltip.EntityTitle.Neutral".Localize();
+		}
+		else
+		{
+			text = Library.CreatePlayerUnit(owner).Name + "Tooltip.EntityTitle.Character".Localize();
+		}
+		SetContent(text, card.Config.Rarity, card.EnumerateCardKeywords(), card.EnumerateDisplayWords(GameMaster.ShowVerboseKeywords), card.FlavorText);
+		float num = 0f;
+		if (card.IsUpgraded)
+		{
+			upgradeTextRoot.SetActive(value: true);
+			upgradeText.color = new Color32(95, byte.MaxValue, 153, byte.MaxValue);
+			upgradeText.text = "Cards.IsUpgraded".Localize();
+			num = ((RectTransform)upgradeTextRoot.transform).sizeDelta.y;
+		}
+		else if (!card.CanUpgrade)
+		{
+			upgradeTextRoot.SetActive(value: true);
+			upgradeText.color = new Color32(240, 84, 85, byte.MaxValue);
+			upgradeText.text = "Cards.UnUpgradable".Localize();
+			num = ((RectTransform)upgradeTextRoot.transform).sizeDelta.y;
+		}
+		else
+		{
+			upgradeTextRoot.SetActive(value: false);
+		}
+		root.localPosition = new Vector3(0f, _withExtraHeight ? (num / 2f) : 0f);
+		RectTransform.sizeDelta = root.sizeDelta + new Vector2(0f, num);
+	}
+
+	public void SetStatusEffect(StatusEffect effect)
+	{
+		string text = effect.Name;
+		if (effect.ShowPlusByLimit && effect.Limit == 1)
+		{
+			text += "+";
+		}
+		SetContent(text, Rarity.Common, new List<Keyword>(), effect.EnumerateDisplayWords(GameMaster.ShowVerboseKeywords), null, effect.Description);
+		TextMeshProUGUI textMeshProUGUI = rarityText;
+		textMeshProUGUI.text = effect.Type switch
+		{
+			StatusEffectType.Positive => "StatusEffectType.Positive".Localize(), 
+			StatusEffectType.Negative => "StatusEffectType.Negative".Localize(), 
+			StatusEffectType.Special => "StatusEffectType.Special".Localize(), 
+			_ => throw new ArgumentOutOfRangeException("Type", effect.Type, null), 
+		};
+		textMeshProUGUI = rarityText;
+		textMeshProUGUI.color = effect.Type switch
+		{
+			StatusEffectType.Positive => new Color32(124, 241, 88, byte.MaxValue), 
+			StatusEffectType.Negative => new Color32(231, 58, 75, byte.MaxValue), 
+			StatusEffectType.Special => new Color32(116, 193, byte.MaxValue, byte.MaxValue), 
+			_ => throw new ArgumentOutOfRangeException("Type", effect.Type, null), 
+		};
+		root.localPosition = Vector3.zero;
+		RectTransform.sizeDelta = root.sizeDelta;
+	}
+
+	public void SetExhibit(Exhibit exhibit)
+	{
+		SetContent(exhibit.Name, exhibit.Config.Rarity, Enumerable.Empty<Keyword>(), exhibit.EnumerateDisplayWords(GameMaster.ShowVerboseKeywords), exhibit.FlavorText, exhibit.Description);
+		root.localPosition = Vector3.zero;
+		RectTransform.sizeDelta = root.sizeDelta;
+	}
+
+	public void SetUltimateSkill(UltimateSkill skill)
+	{
+		SetContent(skill.Title + "「" + skill.Content + "」", Rarity.Shining, Enumerable.Empty<Keyword>(), skill.EnumerateDisplayWords(GameMaster.ShowVerboseKeywords), null, skill.Description);
+		rarityText.enabled = false;
+		root.localPosition = Vector3.zero;
+		RectTransform.sizeDelta = root.sizeDelta;
+	}
+}

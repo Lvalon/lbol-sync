@@ -1,0 +1,117 @@
+// Declared variables (initial values):
+// <<declare $ns = "">>
+// <<declare $nsName = "">>
+// <<declare $yanShuang = "">>
+// <<declare $yanShuangName = "">>
+// <<declare $rareCard1 = "">>
+// <<declare $rareCard1Name = "">>
+// <<declare $rareTrade1 = "">>
+// <<declare $rareTrade2 = "">>
+// <<declare $rareTrade3 = "">>
+// <<declare $option1 = "">>
+// <<declare $option2 = "">>
+// <<declare $payment = 0>>
+// <<declare $hasRare = false>>
+// <<declare $canExchange1 = false>>
+// <<declare $hasConsole = false>>
+
+title: Main
+---
+<<set $payment to 50>>
+<<setAdventure {getAdventureName()}>>
+(no English text) #line:083952d
+<<setAdventureImage "">>
+<<enemyTitle Sumireko>>
+<<lEnemyName Sumireko>>
+(no English text) #line:040269b
+<<lEnemyName Sumireko>>
+(no English text) #line:0977eb5
+<<if $hasRare>>
+    <<optionCard 1 {$rareCard1}>>
+<<endif>>
+<<if $canExchange1>>
+    <<optionCard 1 {$rareTrade1}>>
+    <<optionCard 1 {$rareTrade2}>>
+    <<optionCard 1 {$rareTrade3}>>
+    <<varLine option1>>
+    (no English text) #line:022ef50
+<<else>>
+    <<optionActive 1 false>>
+    <<varLine option1>>
+    (no English text) #line:0d7f696
+<<endif>>
+<<if hasMoney($payment)>>
+    <<optionCard 2 {$rareTrade1}>>
+    <<optionCard 2 {$rareTrade2}>>
+    <<optionCard 2 {$rareTrade3}>>
+    <<varLine option2>>
+    (no English text) #line:07a7bdc
+<<else>>
+    <<optionActive 2 false>>
+    <<varLine option2>>
+    (no English text) #line:00120ec
+<<endif>>
+-> (no English text) #line:0a46227
+    <<lPlayerName>>
+    (no English text) #line:072c3d7
+    <<exchange>>
+    <<selectCards {$rareTrade1} {$rareTrade2} {$rareTrade3}>>
+    <<lEnemyName Sumireko>>
+    (no English text) #line:0283933
+    <<jump EndSell>>
+-> (no English text) #line:0a9677d
+    <<lPlayerName>>
+    (no English text) #line:06b5869
+    <<consumeMoney {$payment}>>
+    <<lEnemyName Sumireko>>
+    (no English text) #line:05de04c
+    <<selectCards {$rareTrade1} {$rareTrade2} {$rareTrade3}>>
+    <<jump EndSell>>
+-> (no English text) #line:046c8a9
+    <<jump SellNothing>>
+===
+
+title: SellNothing
+---
+<<if $canExchange1>>
+    <<lPlayerName>>
+    (no English text) #line:0073f47
+<<else>>
+    <<lPlayerName>>
+    (no English text) #line:0d9bed0
+<<endif>>
+<<jump EndSell>>
+===
+
+title: EndSell
+---
+<<if $hasConsole>>
+    <<jump Trade>>
+<<else>>
+    <<lEnemyName Sumireko>>
+    (no English text) #line:0a6bd2c
+<<endif>>
+===
+
+title: Trade
+---
+<<optionExhibit 1 {$yanShuang}>>
+<<crossfadeAdventureImage "2" 0.2>>
+<<lEnemyName Sumireko>>
+(no English text) #line:060422d
+<<lEnemyName Sumireko>>
+(no English text) #line:04c2389
+-> (no English text) #line:0ed2833
+    <<trade 1>>
+    <<crossfadeAdventureImage "3" 0.2>>
+    <<lEnemyName Sumireko>>
+    (no English text) #line:00f4cea
+    <<lPlayerName>>
+    (no English text) #line:06b0c24
+-> (no English text) #line:06cd2f3
+    <<crossfadeAdventureImage "4" 0.2>>
+    <<lEnemyName Sumireko>>
+    (no English text) #line:0b6b919
+    <<lPlayerName>>
+    (no English text) #line:0329854
+===

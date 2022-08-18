@@ -1,0 +1,99 @@
+// Declared variables (initial values):
+// <<declare $hpLose = 0>>
+// <<declare $doubleHpLose = 0>>
+// <<declare $moneyGain = 0>>
+// <<declare $maxHpGain = 0>>
+// <<declare $power = 0>>
+// <<declare $option1 = "">>
+// <<declare $option2 = "">>
+// <<declare $option3 = "">>
+// <<declare $option1Dialogue = "">>
+// <<declare $option2Dialogue = "">>
+// <<declare $option3Dialogue = "">>
+// <<declare $alpha = 0>>
+// <<declare $alphaPlues = 0>>
+
+title: Main
+---
+<<setAdventure {getAdventureName()}>>
+(no English text) #line:0df4149
+<<setAdventureImage "">>
+<<enemyTitle Satono>>
+<<lEnemyName Satono>>
+(no English text) #line:02cd30b
+<<enemyTitle Mai>>
+<<lEnemyName Mai>>
+(no English text) #line:0927a10
+<<varLine option1Source>>
+(no English text) #line:0c1f815
+<<varLine option2Source>>
+(no English text) #line:024f6c3
+<<varLine option3Source>>
+(no English text) #line:0045201
+<<varLine option4Source>>
+(no English text) #line:02c03b1
+<<varLine option5Source>>
+(no English text) #line:0e4c0ab
+<<varLine option6Source>>
+(no English text) #line:0ba21b9
+<<varLine option1Dialogue>>
+(no English text) #line:0b8832a
+<<varLine option2Dialogue>>
+(no English text) #line:0b3cea2
+<<varLine option3Dialogue>>
+(no English text) #line:0579e44
+<<varLine option4Dialogue>>
+(no English text) #line:08238a7
+<<varLine option5Dialogue>>
+(no English text) #line:091e5ec
+<<varLine option6Dialogue>>
+(no English text) #line:0a37d54
+<<rollOptions>>
+<<set $alpha to 1>>
+<<set $alphaPlues to 0>>
+<<jump Loop>>
+===
+
+title: Loop
+---
+-> (no English text) #line:0559467
+    <<lEnemyName Mai>>
+    (no English text) #line:0d3ac72
+    <<selectOption 1>>
+    <<shake 2>>
+    <<uiSound Crash>>
+    <<jump SetAlphaAndLoop>>
+-> (no English text) #line:0072ead
+    <<lEnemyName Mai>>
+    (no English text) #line:041d1bd
+    <<selectOption 2>>
+    <<shake 2>>
+    <<uiSound Crash>>
+    <<jump SetAlphaAndLoop>>
+-> (no English text) #line:008b857
+    <<lEnemyName Mai>>
+    (no English text) #line:0c9e100
+    <<selectOption 3>>
+    <<shake 2>>
+    <<uiSound Crash>>
+    <<jump SetAlphaAndLoop>>
+-> (no English text) #line:033d1fd
+    <<damage {$hpLose}>>
+    <<shake 2>>
+    <<uiSound Crash>>
+    <<lEnemyName Satono>>
+    (no English text) #line:0523a82
+===
+
+title: SetAlphaAndLoop
+---
+<<if $alpha < 4>>
+    <<set $alphaPlues to $alpha + 1>>
+    <<crossfadeAdventureImage "{$alphaPlues}" 0.5>>
+    <<set $alpha to $alpha + 1>>
+    <<if $alpha >= 4>>
+        <<set $alpha to 4>>
+    <<endif>>
+<<endif>>
+<<jump Loop>>
+===

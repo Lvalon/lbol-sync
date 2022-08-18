@@ -1,0 +1,16 @@
+using JetBrains.Annotations;
+using LBoL.Core;
+using LBoL.EntityLib.Mixins;
+
+namespace LBoL.EntityLib.Exhibits.Rare;
+
+[UsedImplicitly]
+public sealed class LouguanJian : ShiningExhibit, ILouguanJian, INotifyActivating
+{
+	int ILouguanJian.Multiplier => Value1;
+
+	protected override void OnEnterBattle()
+	{
+		ReactBattleEvent(Battle.Player.StatisticalTotalDamageDealt, ((ILouguanJian)this).OnStatisticalDamageDealt);
+	}
+}

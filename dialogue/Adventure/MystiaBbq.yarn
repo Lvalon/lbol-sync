@@ -1,0 +1,77 @@
+// Declared variables (initial values):
+// <<declare $title = "">>
+// <<declare $option1 = "">>
+// <<declare $option2 = "">>
+// <<declare $moneyLosePart = 0>>
+// <<declare $powerGain = 0>>
+// <<declare $hpGain = 0>>
+
+title: Main
+---
+<<set $moneyLosePart to 30>>
+<<set $powerGain to adventureRandom(40, 50)>>
+<<set $hpGain to adventureRandom(20, 25)>>
+<<setAdventure {getAdventureName()}>>
+(no English text) #line:0c3f5e0
+<<setAdventureImage "">>
+<<enemyTitle Mystia>>
+<<lEnemyName Mystia>>
+(no English text) #line:0d373d9
+<<lEnemyName Mystia>>
+(no English text) #line:0b7dfd2
+-> (no English text) #line:026a5bc
+    <<if hasMoney($moneyLosePart)>>
+        <<varLine option1>>
+        (no English text) #line:03e0868
+    <<else>>
+        <<optionActive 1 false>>
+        <<varLine option1>>
+        (no English text) #line:0eff719
+    <<endif>>
+    <<lPlayerName>>
+    (no English text) #line:08ebd93
+    <<heal {$hpGain} Bamuman>>
+    <<lEnemyName Mystia>>
+    (no English text) #line:06bc591
+    -> (no English text) #line:05eb4e6
+        <<consumeMoney {$moneyLosePart}>>
+        <<lEnemyName Mystia>>
+        (no English text) #line:01150b0
+    -> (no English text) #line:0284c65
+        <<crossfadeAdventureImage "2" 0.2>>
+        <<lPlayerName>>
+        (no English text) #line:01cb698
+        <<lEnemyName Mystia>>
+        (no English text) #line:065edde
+-> (no English text) #line:06598ae
+    <<if hasMoney($moneyLosePart)>>
+        <<varLine option2>>
+        (no English text) #line:0554174
+    <<else>>
+        <<optionActive 1 false>>
+        <<varLine option2>>
+        (no English text) #line:03e1937
+    <<endif>>
+    <<lPlayerName>>
+    (no English text) #line:0544220
+    <<uiSound Bamuman>>
+    <<wait 0.5>>
+    <<gainPower {$powerGain}>>
+    <<lEnemyName Mystia>>
+    (no English text) #line:0f8955e
+    -> (no English text) #line:0602331
+        <<consumeMoney {$moneyLosePart}>>
+        <<lEnemyName Mystia>>
+        (no English text) #line:0a8caeb
+    -> (no English text) #line:0086f01
+        <<crossfadeAdventureImage "3" 0.2>>
+        <<lPlayerName>>
+        (no English text) #line:05fa0d3
+        <<lEnemyName Mystia>>
+        (no English text) #line:0bf0f77
+-> (no English text) #line:0c3600a
+    <<lPlayerName>>
+    (no English text) #line:0c34697
+    <<lEnemyName Mystia>>
+    (no English text) #line:0b5dafc
+===
