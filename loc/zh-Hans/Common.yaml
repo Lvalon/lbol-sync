@@ -497,6 +497,7 @@ GameResult:
   ClickToOpen: 点击展开详情
   ClickToFold: 点击折叠
   NormalEnd: 但是蓬莱玉枝不知所踪
+  TrueEndFail: 但是未能夺回蓬莱玉枝
   TrueEnd: 完美解决了事件
   BadEnd: 回到过去重来一次吧
   ReturnHint: 点击任意处返回主菜单
@@ -665,19 +666,19 @@ BattleHint:
     鼠标右键点击卡牌可查看详情。（游戏中的大多数卡牌面板均可如此操作。）
     打出卡牌需要消费法力。卡牌的法力费用显示在右上角。
     法力的种类有<sprite="ManaSprite" name="W"><sprite="ManaSprite" name="U"><sprite="ManaSprite" name="B"><sprite="ManaSprite" name="R"><sprite="ManaSprite" name="G">五种颜色的基础法力，无色法力<sprite="ManaSprite" name="C">及可以用于支付任意费用的<sprite="ManaSprite" name="P">。
-    数字<sprite="ManaSprite" name="2">表示该费用可以使用任意的 2 点法力支付。
+    如同<sprite="ManaSprite" name="2">的数字费用，表示该费用可以使用任意的 2 点法力支付。
   ManaPanel: |-
     法力面板显示了主角当前回合剩余的法力。
     鼠标左键单击任意一点法力，可以将法力移动到待选区。待选区中的法力将被优先消费。
-    右键单击任意一点法力，可以该颜色的所有法力移动到待选区。
+    右键单击任意一点法力，可以将该颜色的所有法力移动到待选区。
     法力在主角的回合开始时恢复。
   BlockShield: |-
     在受到伤害之前，打出防御牌来获得|格挡|和|s:护盾|。
-    |格挡|和|s:护盾|可以降低将要受到的伤害，
+    |格挡|和|s:护盾|可以降低将要受到的伤害。
     |格挡|在主角的下一个回合开始时消失，但|s:护盾|不会。
   Intention: |-
     敌人的意图会显示在他们的上方。
-    敌人可能拥有有攻击、防御、强化、施加负面状态或释放符卡等意图。
+    敌人可能拥有攻击、防御、强化、施加负面状态或释放符卡等意图。
   UltimateSkill: |-
     在危急时刻使用符卡扭转战局！
     使用符卡需要消费一整管能量。被击败的敌人会掉落<sprite="Point" name="Power">，用以补充符卡所需的能量。

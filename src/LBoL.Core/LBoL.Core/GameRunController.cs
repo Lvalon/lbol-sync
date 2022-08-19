@@ -57,6 +57,8 @@ public sealed class GameRunController
 
 	public GameRunStatus Status { get; internal set; }
 
+	public bool IsNormalEndFinished { get; private set; }
+
 	public ulong RootSeed { get; private set; }
 
 	public RandomGen RootRng { get; private set; }
@@ -642,20 +644,25 @@ public sealed class GameRunController
 
 	internal void FinishStation(Station station)
 	{
-		if (Status == GameRunStatus.Running)
+		if (Status != GameRunStatus.Running)
 		{
-			if (station.IsNormalEnd && !CanEnterTrueEnding())
+			return;
+		}
+		if (station.IsNormalEnd)
+		{
+			IsNormalEndFinished = true;
+			if (!CanEnterTrueEnding())
 			{
 				Status = GameRunStatus.NormalEnd;
 			}
-			else if (station.IsTrueEnd)
-			{
-				Status = GameRunStatus.TrueEnd;
-			}
-			else
-			{
-				CurrentMap.SetAdjacentNodesStatus(MapMode);
-			}
+		}
+		else if (station.IsTrueEnd)
+		{
+			Status = GameRunStatus.TrueEnd;
+		}
+		else
+		{
+			CurrentMap.SetAdjacentNodesStatus(MapMode);
 		}
 	}
 
@@ -1575,6 +1582,7 @@ public sealed class GameRunController
 		GameRunSaveData gameRunSaveData = new GameRunSaveData
 		{
 			Status = Status,
+			IsNormalEndFinished = IsNormalEndFinished,
 			Mode = Mode,
 			Difficulty = Difficulty,
 			RootSeed = RootSeed,
@@ -1676,6 +1684,7 @@ public sealed class GameRunController
 		GameRunController gameRunController = new GameRunController
 		{
 			Status = data.Status,
+			IsNormalEndFinished = data.IsNormalEndFinished,
 			Mode = data.Mode,
 			Difficulty = data.Difficulty,
 			RootSeed = data.RootSeed,

@@ -50,8 +50,8 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 
 	private const int CardsPerRow = 5;
 
-	[SerializeField]
 	[Header("分页栏引用")]
+	[SerializeField]
 	private Toggle cardsPanelToggle;
 
 	[SerializeField]
@@ -119,24 +119,24 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	[SerializeField]
 	private MuseumExhibitTooltip museumExhibitTooltip;
 
-	[SerializeField]
 	[Header("敌人面板引用")]
+	[SerializeField]
 	private RectTransform enemiesRoot;
 
-	[FormerlySerializedAs("exhibitwidgetSpaceX")]
 	[SerializeField]
+	[FormerlySerializedAs("exhibitwidgetSpaceX")]
 	private float exhibitWidgetSpaceX;
 
-	[FormerlySerializedAs("exhibitwidgetSpaceY")]
 	[SerializeField]
+	[FormerlySerializedAs("exhibitwidgetSpaceY")]
 	private float exhibitWidgetSpaceY;
 
-	[SerializeField]
 	[FormerlySerializedAs("exhibitwidgetRowMax")]
+	[SerializeField]
 	private int exhibitWidgetRowMax;
 
-	[FormerlySerializedAs("ManaFilterList")]
 	[SerializeField]
+	[FormerlySerializedAs("ManaFilterList")]
 	private AssociationList<ManaColor, Toggle> manaFilterList;
 
 	[SerializeField]

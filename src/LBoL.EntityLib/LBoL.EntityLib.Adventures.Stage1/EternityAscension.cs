@@ -27,11 +27,11 @@ public sealed class EternityAscension : Adventure
 		}
 	}
 
-	[RuntimeCommand("morphCards", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("morphCards", "")]
 	public IEnumerator MorphCards(string description)
 	{
-		List<Card> deck = GameRun.BaseDeckWithOutUnremovable.Where((Card c) => c.CardType != CardType.Misfortune).ToList();
+		List<Card> deck = GameRun.BaseDeckWithOutUnremovable.Where((Card c) => c.CardType != CardType.Misfortune && c.CardType != CardType.Status).ToList();
 		int count = Math.Min(deck.Count, 2);
 		if (count == 0)
 		{

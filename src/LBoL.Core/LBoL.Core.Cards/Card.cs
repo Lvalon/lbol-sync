@@ -355,12 +355,12 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 
 	internal override GameEventPriority DefaultEventPriority => (GameEventPriority)Config.Order;
 
-	[UsedImplicitly]
 	[LocalizeProperty(Name = "UpgradedDescription", IsRequired = false, IsDecorated = true)]
+	[UsedImplicitly]
 	public string UpgradedBaseDescription { get; internal set; }
 
-	[UsedImplicitly]
 	[LocalizeProperty(Name = "NonbattleDescription", IsRequired = false, IsDecorated = true)]
+	[UsedImplicitly]
 	public string NonbattleDescription { get; internal set; }
 
 	[UsedImplicitly]

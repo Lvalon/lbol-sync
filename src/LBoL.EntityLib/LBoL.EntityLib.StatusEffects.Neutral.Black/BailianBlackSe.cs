@@ -6,7 +6,6 @@ using LBoL.Core;
 using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
-using UnityEngine;
 
 namespace LBoL.EntityLib.StatusEffects.Neutral.Black;
 
@@ -27,7 +26,7 @@ public sealed class BailianBlackSe : StatusEffect
 
 	protected override void OnAdded(Unit unit)
 	{
-		SetMana(Battle.EnumerateAllCards());
+		SetManaAndExile(Battle.EnumerateAllCards());
 		HandleOwnerEvent(Battle.CardsAddedToDiscard, OnAddCard);
 		HandleOwnerEvent(Battle.CardsAddedToHand, OnAddCard);
 		HandleOwnerEvent(Battle.CardsAddedToExile, OnAddCard);
@@ -36,17 +35,16 @@ public sealed class BailianBlackSe : StatusEffect
 
 	private void OnAddCard(CardsEventArgs args)
 	{
-		SetMana(args.Cards);
+		SetManaAndExile(args.Cards);
 	}
 
 	private void OnCardsAddedToDrawZone(CardsAddingToDrawZoneEventArgs args)
 	{
-		SetMana(args.Cards);
+		SetManaAndExile(args.Cards);
 	}
 
-	private void SetMana(IEnumerable<Card> cards)
+	private void SetManaAndExile(IEnumerable<Card> cards)
 	{
-		Debug.Log(Mana);
 		List<Card> list = cards.Where((Card card) => card.CardType != CardType.Attack && card.CardType != CardType.Ability && card.BaseCost != ManaGroup.Empty).ToList();
 		if (list.Count <= 0)
 		{
@@ -56,13 +54,14 @@ public sealed class BailianBlackSe : StatusEffect
 		foreach (Card item in list)
 		{
 			item.SetBaseCost(Mana);
+			item.IsExile = true;
 		}
 	}
 
 	public override bool Stack(StatusEffect other)
 	{
 		bool result = base.Stack(other);
-		SetMana(Battle.EnumerateAllCards());
+		SetManaAndExile(Battle.EnumerateAllCards());
 		return result;
 	}
 }

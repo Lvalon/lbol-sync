@@ -16,8 +16,11 @@ public sealed class Tuanzi : Exhibit
 
 	private IEnumerable<BattleAction> OnBattleEnding(GameEventArgs args)
 	{
-		NotifyActivating();
-		yield return new HealAction(Owner, Owner, Value1);
-		yield return new GainPowerAction(Value2);
+		if (Owner.IsAlive)
+		{
+			NotifyActivating();
+			yield return new HealAction(Owner, Owner, Value1);
+			yield return new GainPowerAction(Value2);
+		}
 	}
 }

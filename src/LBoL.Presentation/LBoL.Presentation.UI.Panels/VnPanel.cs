@@ -335,6 +335,8 @@ public class VnPanel : UiPanel
 
 	public override PanelLayer Layer => PanelLayer.VisualNovel;
 
+	public bool IsTempLocked { get; set; }
+
 	public bool AllScreenMode
 	{
 		get
@@ -505,6 +507,10 @@ public class VnPanel : UiPanel
 
 	private void OnClickOption(int i)
 	{
+		if (IsTempLocked)
+		{
+			return;
+		}
 		ClearOptionSource();
 		if (!(_dialogRunner.CurrentPhase is DialogOptionsPhase dialogOptionsPhase))
 		{
@@ -527,13 +533,16 @@ public class VnPanel : UiPanel
 
 	private void OnClickNextLine()
 	{
-		if (_totalRevealTime > 0f)
+		if (!IsTempLocked)
 		{
-			_currentRevealTime = _totalRevealTime;
-		}
-		else
-		{
-			_shouldShowNextLine = true;
+			if (_totalRevealTime > 0f)
+			{
+				_currentRevealTime = _totalRevealTime;
+			}
+			else
+			{
+				_shouldShowNextLine = true;
+			}
 		}
 	}
 
@@ -1077,22 +1086,22 @@ public class VnPanel : UiPanel
 		}
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("enableSkipAll", "")]
+	[UsedImplicitly]
 	public void EnableSkipAll()
 	{
 		_canSkipAll = true;
 	}
 
-	[RuntimeCommand("wait", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("wait", "")]
 	public IEnumerator Wait(float seconds)
 	{
 		yield return new WaitForSeconds(seconds);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("jump", "")]
+	[UsedImplicitly]
 	public void Jump(string nodeName)
 	{
 		_dialogRunner.Jump(nodeName);
@@ -1133,8 +1142,8 @@ public class VnPanel : UiPanel
 		GameMaster.RevealCard(cardId);
 	}
 
-	[RuntimeCommand("optionExhibit", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("optionExhibit", "")]
 	public void OptionExhibit(int index, string exhibitId)
 	{
 		GetOptionDataCache(index - 1).AddExhibit(LBoL.Core.Library.CreateExhibit(exhibitId));
@@ -1176,15 +1185,15 @@ public class VnPanel : UiPanel
 		AudioManager.PlaySfx(audioName);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("uiSound", "")]
+	[UsedImplicitly]
 	public void PlayUiSound(string audioName)
 	{
 		AudioManager.PlayUi(audioName);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("shake", "")]
+	[UsedImplicitly]
 	public void Shake(int shakeLevel = 0)
 	{
 		GameDirector.ShakeUi(shakeLevel);
@@ -1198,8 +1207,8 @@ public class VnPanel : UiPanel
 		_nextLineAsAdventureTitle = true;
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("setAdventureImage", "")]
+	[UsedImplicitly]
 	public void SetAdventureImage(string suffix, int slotIndex = 0, float alpha = 1f)
 	{
 		if (_currentAdventureName == null)
@@ -1225,8 +1234,8 @@ public class VnPanel : UiPanel
 		}
 	}
 
-	[RuntimeCommand("fadeAdventureImageAlpha", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("fadeAdventureImageAlpha", "")]
 	public IEnumerator FadeAdventureImageAlpha(float alpha, float time, int slotIndex = 0, bool front = true)
 	{
 		if (_advSlots.TryGetValue(slotIndex, out var result))
@@ -1318,15 +1327,15 @@ public class VnPanel : UiPanel
 		return ShowCharacter(slotName, unit, defaultSprite);
 	}
 
-	[RuntimeCommand("hide", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("hide", "")]
 	public IEnumerator Hide(string slotName)
 	{
 		return HideCharacter(slotName);
 	}
 
-	[RuntimeCommand("l", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("l", "")]
 	public IEnumerator HighlightL(string spriteName = null)
 	{
 		return HighlightSlots(("l", spriteName));
@@ -1379,8 +1388,8 @@ public class VnPanel : UiPanel
 		_nextLineCharacterName = new NextLineCharacterName(GameRun.Player.NarrativeName, left: true);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("rPlayerName", "")]
+	[UsedImplicitly]
 	public void RightPlayerName()
 	{
 		_nextLineCharacterName = new NextLineCharacterName(GameRun.Player.NarrativeName, left: false);
@@ -1410,8 +1419,8 @@ public class VnPanel : UiPanel
 		EnemyTitleHandler(enemyId);
 	}
 
-	[RuntimeCommand("enemyTitleR", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("enemyTitleR", "")]
 	public void EnemyTitleR(string enemyId)
 	{
 		enemyTitleRoot.transform.localPosition = new Vector3(1000f, -440f);
@@ -1432,8 +1441,8 @@ public class VnPanel : UiPanel
 		yield return new WaitForSeconds(0.5f);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("stopBgm", "")]
+	[UsedImplicitly]
 	public void StopBgm()
 	{
 		AudioManager.FadeOutBgm(1f);
@@ -1446,15 +1455,15 @@ public class VnPanel : UiPanel
 		AudioManager.PlayBgm(bgmName);
 	}
 
-	[RuntimeCommand("bgmStage", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("bgmStage", "")]
 	public void PlayStageBgm()
 	{
 		AudioManager.EnterLayer0();
 	}
 
-	[RuntimeCommand("bgmElite", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("bgmElite", "")]
 	public void PlayEliteBgm()
 	{
 		AudioManager.PlayEliteBgm();
@@ -1467,8 +1476,8 @@ public class VnPanel : UiPanel
 		AudioManager.PlayBossBgm();
 	}
 
-	[RuntimeCommand("battle", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("battle", "")]
 	public IEnumerator RunBattle(string enemyGroupName, bool reopenVnPanel = true)
 	{
 		yield return UiManager.ShowLoading(0.1f).ToCoroutine();
@@ -1496,8 +1505,8 @@ public class VnPanel : UiPanel
 		root.SetActive(visible);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("showRewards", "")]
+	[UsedImplicitly]
 	public IEnumerator ShowRewards()
 	{
 		Station currentStation = GameRun.CurrentStation;
@@ -1511,8 +1520,8 @@ public class VnPanel : UiPanel
 		SetNextButton(active: false);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("hideBackground", "")]
+	[UsedImplicitly]
 	public void HideBackground()
 	{
 		UiManager.Hide<BackgroundPanel>();

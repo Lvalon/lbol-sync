@@ -122,8 +122,8 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 	[SerializeField]
 	private Button difficultyConfirmButton;
 
-	[SerializeField]
 	[Header("资源引用")]
+	[SerializeField]
 	private List<Sprite> standPicList;
 
 	[SerializeField]
@@ -662,16 +662,7 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 
 	private bool IsCharacterActive(int index)
 	{
-		int? unlockLevel = _players[index].Config.UnlockLevel;
-		if (!unlockLevel.HasValue)
-		{
-			return false;
-		}
-		if (unlockLevel > Singleton<GameMaster>.Instance.CurrentProfileLevel)
-		{
-			return false;
-		}
-		return true;
+		return _players[index].Config.UnlockLevel.HasValue;
 	}
 
 	protected override void OnShowing(StartGameData data)

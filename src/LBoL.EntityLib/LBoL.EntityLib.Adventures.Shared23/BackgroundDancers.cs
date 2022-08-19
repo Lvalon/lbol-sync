@@ -56,8 +56,8 @@ public sealed class BackgroundDancers : Adventure
 		storage.SetValue("$power", _power);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("rollOptions", "")]
+	[UsedImplicitly]
 	public void RollOptions()
 	{
 		for (int i = 0; i < 6; i++)

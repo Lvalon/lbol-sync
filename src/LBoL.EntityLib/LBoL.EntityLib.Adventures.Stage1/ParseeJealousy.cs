@@ -33,15 +33,15 @@ public sealed class ParseeJealousy : Adventure
 		storage.SetValue("$jealousyName", jealousy.Name);
 	}
 
-	[RuntimeCommand("dropCard", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("dropCard", "")]
 	public void DropCard()
 	{
 		GameRun.RemoveDeckCards(new Card[1] { card }, triggerVisual: true);
 	}
 
-	[RuntimeCommand("getExhibit", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("getExhibit", "")]
 	public void GetExhibit()
 	{
 		Exhibit exhibit = GameRun.Player.Exhibits.Where((Exhibit e) => e.LosableType == ExhibitLosableType.Losable).SampleOrDefault(GameRun.AdventureRng);

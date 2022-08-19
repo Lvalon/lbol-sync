@@ -14,12 +14,12 @@ public sealed class StageSaveData
 
 	public int Level;
 
-	[CanBeNull]
 	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitDefaults)]
+	[CanBeNull]
 	public string SelectedBoss;
 
-	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitDefaults)]
 	[CanBeNull]
+	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitDefaults)]
 	public string DebutAdventure;
 
 	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitDefaults)]

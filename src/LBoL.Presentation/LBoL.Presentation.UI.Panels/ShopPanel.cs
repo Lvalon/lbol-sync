@@ -84,6 +84,8 @@ public class ShopPanel : UiPanel<ShopStation>
 
 	public static readonly Color NotEnoughColor = new Color(1f, 0.5f, 0.5f);
 
+	public static readonly Color Discount = Color.green;
+
 	private IList<string> _boughtQuotes;
 
 	private IList<string> _cantAffordQuotes;

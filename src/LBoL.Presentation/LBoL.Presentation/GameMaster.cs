@@ -502,6 +502,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 			break;
 		}
 		case SaveTiming.BattleFinish:
+		case SaveTiming.AfterBossReward:
 		{
 			BattleStation battleStation = (BattleStation)gameRun.CurrentStation;
 			yield return CoEnterBattleStationFromFinishingSave(battleStation, saveData.Timing);
@@ -755,7 +756,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 			GameRunStatus.Running => throw new InvalidOperationException("Still in game-run"), 
 			GameRunStatus.NormalEnd => GameResultType.NormalEnd, 
 			GameRunStatus.TrueEnd => GameResultType.TrueEnd, 
-			GameRunStatus.Failure => GameResultType.Failure, 
+			GameRunStatus.Failure => gameRun.IsNormalEndFinished ? GameResultType.TrueEndFail : GameResultType.Failure, 
 			_ => throw new ArgumentOutOfRangeException(), 
 		};
 		GameStatisticData gameStatisticData = EndGameStatistics(gameRun, gameResultType);
@@ -1237,13 +1238,13 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		await Load<PopupHud>(show: true);
 		await Load<NazrinDetectPanel>(show: false);
 		await Load<BossExhibitPanel>(show: false);
+		await Load<BattleNotifier>(show: true);
 		await Load<ShowCardsPanel>(show: false);
 		await Load<SelectCardPanel>(show: false);
 		await Load<SelectBaseManaPanel>(show: false);
 		await Load<GameRunVisualPanel>(show: true);
 		await Load<MapPanel>(show: false);
 		await Load<SelectDebugPanel>(show: false);
-		await Load<BattleNotifier>(show: true);
 		await Load<BattleHintPanel>(show: false);
 		await Load<HintPanel>(show: false);
 		await Load<DebugBattleLogPanel>(show: false);
@@ -1793,40 +1794,43 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 				select s).ToArray();
 		}
 		characterStatsSaveData.TotalPlaySeconds += playedSeconds;
-		if (gameRun.Status == GameRunStatus.Failure)
+		switch (resultType)
 		{
+		case GameResultType.Failure:
 			characterStatsSaveData.FailCount++;
-		}
-		else if (gameRun.Status == GameRunStatus.NormalEnd)
+			break;
+		case GameResultType.NormalEnd:
+		case GameResultType.TrueEndFail:
 		{
 			characterStatsSaveData.SuccessCount++;
-			GameDifficulty? highestSuccessDifficulty = characterStatsSaveData.HighestSuccessDifficulty;
-			if (highestSuccessDifficulty.HasValue)
+			GameDifficulty? highestPerfectSuccessDifficulty = characterStatsSaveData.HighestSuccessDifficulty;
+			if (highestPerfectSuccessDifficulty.HasValue)
 			{
-				GameDifficulty valueOrDefault = highestSuccessDifficulty.GetValueOrDefault();
-				if (!gameRun.Difficulty.IsHigherThan(valueOrDefault))
+				GameDifficulty valueOrDefault2 = highestPerfectSuccessDifficulty.GetValueOrDefault();
+				if (!gameRun.Difficulty.IsHigherThan(valueOrDefault2))
 				{
-					goto IL_019b;
+					break;
 				}
 			}
 			characterStatsSaveData.HighestSuccessDifficulty = gameRun.Difficulty;
+			break;
 		}
-		else if (gameRun.Status == GameRunStatus.TrueEnd)
+		case GameResultType.TrueEnd:
 		{
 			characterStatsSaveData.PerfectSuccessCount++;
-			GameDifficulty? highestSuccessDifficulty = characterStatsSaveData.HighestPerfectSuccessDifficulty;
-			if (highestSuccessDifficulty.HasValue)
+			GameDifficulty? highestPerfectSuccessDifficulty = characterStatsSaveData.HighestPerfectSuccessDifficulty;
+			if (highestPerfectSuccessDifficulty.HasValue)
 			{
-				GameDifficulty valueOrDefault2 = highestSuccessDifficulty.GetValueOrDefault();
-				if (!gameRun.Difficulty.IsHigherThan(valueOrDefault2))
+				GameDifficulty valueOrDefault = highestPerfectSuccessDifficulty.GetValueOrDefault();
+				if (!gameRun.Difficulty.IsHigherThan(valueOrDefault))
 				{
-					goto IL_019b;
+					break;
 				}
 			}
 			characterStatsSaveData.HighestPerfectSuccessDifficulty = gameRun.Difficulty;
+			break;
 		}
-		goto IL_019b;
-		IL_019b:
+		}
 		currentProfileSaveData.Exp = Math.Min(currentProfileSaveData.Exp + bluePoint, ExpHelper.MaxExp);
 		currentProfileSaveData.BluePoint += bluePoint;
 		SortedSet<string> sortedSet = new SortedSet<string>(currentProfileSaveData.CardsRevealed);

@@ -51,8 +51,8 @@ public class YukariRoom : MonoBehaviour
 		}
 	}
 
-	[SerializeField]
 	[Header("组件引用")]
+	[SerializeField]
 	private Transform outDoorGroup;
 
 	[SerializeField]
@@ -68,15 +68,15 @@ public class YukariRoom : MonoBehaviour
 	[Header("资源引用")]
 	private List<Sprite> eyeList;
 
-	[SerializeField]
 	[Header("参数")]
+	[SerializeField]
 	private Vector3 defaultOutDoorGroupPos = new Vector3(-10.22f, 5.64f, 0f);
 
 	[SerializeField]
 	private float transitionDuration = 1f;
 
-	[FormerlySerializedAs("OutdoorBuildings")]
 	[Header("表现")]
+	[FormerlySerializedAs("OutdoorBuildings")]
 	public OutdoorBuilding[] outdoorBuildings;
 
 	public VolumeProfile yukariBloom;

@@ -138,14 +138,14 @@ MingzhuAntou:
   Description: 从 {Value1} 张随机的防御牌中选择一张加入手中，它|暂塑|为{Mana}。
 
 HuanxiangBlock:
-  Name: 幻想防御
+  Name: 幻想边境
   Description: 每当一张牌被|放逐|时，{PlayerName}获得 {Value1} 点|格挡|。
 
 JiejieAttack:
   Name: 结界猛击
   Description: |-
     造成 {Damage} 点伤害。
-    如果{PlayerName}拥有|护盾|，造成|护盾|值 ({ShieldDamage}) 的伤害。
+    如果{PlayerName}拥有|护盾|，额外造成|护盾|值 ({ShieldDamage}) 的伤害。
   NonbattleDescription: |-
     造成 {Damage} 点伤害。
     如果{PlayerName}拥有|护盾|，造成|护盾|值的伤害。
@@ -175,7 +175,7 @@ Zhuizongfu:
     如果{PlayerName}拥有|护盾|中，获得 {Mana} 。
 
 FengyinYaomo:
-  Name: 封印妖魔
+  Name: 龙杀阵
   Description: |-
     造成 {Damage} 点伤害。
     施加 {Value1} 回合的|虚弱|和|易伤|。
@@ -196,7 +196,7 @@ SmallPanding:
   FlavorText: 「只要打不中判定点就没有什么大不的！」
 
 YakongShield:
-  Name: 亚空回避
+  Name: 倒转结界
   Description: 当{PlayerName}失去一个正面效果时，获得 {Value1} 点|护盾|。
 
 YakongDianxue:
@@ -680,7 +680,7 @@ IceSpark:
 
 ManaJungle:
   Name: 森林探险
-  Description: 抽取时：将 {Value1} 张|幻虹|加入手中。
+  Description: 抽取时：将 {Value1} 张|幻虹|加入手中，然后|放逐|本牌。
   FlavorText: 「天呀还有意外收获！」
 
 SakuyaAttackW:
@@ -1397,7 +1397,7 @@ SeeFengshui:
   Name: 考察风水
   Description: |-
     {PlayerName}的回合开始时，|占卜| {Value1} 。
-    这次|占卜|中每丢弃一张防御牌，获得 {Value2} 点|格挡|。
+    这次|占卜|中每选择一张防御牌，获得 {Value2} 点|格挡|。
 
 RainbowMarket:
   Name: 月虹市场
@@ -1417,7 +1417,7 @@ YukariAttack:
   Name: 生与死的境界
   Description: |-
     造成 {Damage} 点伤害。
-    {PlayerName}回合内恢复或失去生命时，本牌从弃牌堆回到手中，伤害提高 {Value1} ，直到回合结束。
+    如果{PlayerName}在自己回合内恢复或失去过生命，回合结束时本牌从弃牌堆回到手中且|暂塑|为{Mana}。
   FlavorText: 「生与死之间有一条纤薄的境界线。你会在那里找到我。」
 
 XiaodingKill:
@@ -1939,6 +1939,7 @@ Xiaozhuo:
 
 AyaNews:
   Name: 《文文新闻》
+  Description: 对随机敌人造成 {Damage} 点伤害。
   FlavorText: 刊载着各种流言蜚语的天狗报纸。
 
 HatateNews:

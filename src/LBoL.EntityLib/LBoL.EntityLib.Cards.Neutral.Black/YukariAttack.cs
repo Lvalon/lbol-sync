@@ -10,45 +10,46 @@ namespace LBoL.EntityLib.Cards.Neutral.Black;
 [UsedImplicitly]
 public sealed class YukariAttack : Card
 {
-	protected override int AdditionalDamage => LocalAdditionalDamage;
-
-	private int LocalAdditionalDamage { get; set; }
+	private bool TurnEndReturn { get; set; }
 
 	protected override void OnEnterBattle(BattleController battle)
 	{
-		ReactBattleEvent(Battle.Player.DamageTaking, OnPlayerDamageTaking);
-		ReactBattleEvent(Battle.Player.HealingReceived, OnPlayerHealingReceived);
-		HandleBattleEvent(Battle.Player.TurnStarted, OnPlayerTurnStarted);
+		HandleBattleEvent(Battle.Player.DamageTaking, OnPlayerDamageTaking);
+		HandleBattleEvent(Battle.Player.HealingReceived, OnPlayerHealingReceived);
+		ReactBattleEvent(Battle.Player.TurnEnded, OnPlayerTurnEnded);
 	}
 
-	private IEnumerable<BattleAction> OnPlayerDamageTaking(DamageEventArgs args)
+	private void OnPlayerDamageTaking(DamageEventArgs args)
 	{
 		if (Battle.Player.IsInTurn && args.DamageInfo.Damage > 0f && !Battle.BattleShouldEnd)
 		{
-			yield return TryToMove();
+			TurnEndReturn = true;
+			if (Zone == CardZone.Hand)
+			{
+				NotifyActivating();
+			}
 		}
 	}
 
-	private IEnumerable<BattleAction> OnPlayerHealingReceived(HealEventArgs args)
+	private void OnPlayerHealingReceived(HealEventArgs args)
 	{
 		if (Battle.Player.IsInTurn && !Battle.BattleShouldEnd)
 		{
-			yield return TryToMove();
+			TurnEndReturn = true;
+			if (Zone == CardZone.Hand)
+			{
+				NotifyActivating();
+			}
 		}
 	}
 
-	private BattleAction TryToMove()
+	private IEnumerable<BattleAction> OnPlayerTurnEnded(UnitEventArgs args)
 	{
-		if (Zone == CardZone.Discard)
+		if (TurnEndReturn && Zone == CardZone.Discard)
 		{
-			LocalAdditionalDamage += Value1;
-			return new MoveCardAction(this, CardZone.Hand);
+			yield return new MoveCardAction(this, CardZone.Hand);
+			SetTurnCost(Mana);
 		}
-		return null;
-	}
-
-	private void OnPlayerTurnStarted(UnitEventArgs args)
-	{
-		LocalAdditionalDamage = 0;
+		TurnEndReturn = false;
 	}
 }

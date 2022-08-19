@@ -1508,6 +1508,12 @@ public class BattleManaPanel : UiPanel
 
 	public bool TryGetConfirmUseMana(Card card, out ConsumingMana result)
 	{
+		if (_currentHighlightingCost == null)
+		{
+			Debug.LogError("[BattleManaPanel] TryGetConfirmUseMana invoked while current highlighting cost is null");
+			result = null;
+			return false;
+		}
 		if (card != _currentHighlightingCost.Card)
 		{
 			Debug.LogError("[BattleManaPanel] Trying to get confirm mana for " + card.DebugName + " while highlighting " + _currentHighlightingCost.Card.DebugName);

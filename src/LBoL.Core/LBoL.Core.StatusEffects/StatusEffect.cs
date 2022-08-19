@@ -106,8 +106,8 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 		}
 	}
 
-	[LocalizeProperty(IsRequired = false, IsDecorated = true)]
 	[UsedImplicitly]
+	[LocalizeProperty(IsRequired = false, IsDecorated = true)]
 	public string Brief { get; internal set; }
 
 	string IDisplayWord.Description => Brief?.RuntimeFormat(_descriptionWrapper) ?? ("<" + GetType().Name + ".Brief>");

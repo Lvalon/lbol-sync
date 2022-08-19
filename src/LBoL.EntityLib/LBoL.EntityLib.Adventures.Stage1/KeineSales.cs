@@ -213,8 +213,8 @@ public sealed class KeineSales : Adventure
 		});
 	}
 
-	[RuntimeCommand("setJunko", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("setJunko", "")]
 	public void SetJunko(string title)
 	{
 		junkoTitle = title;
@@ -267,8 +267,8 @@ public sealed class KeineSales : Adventure
 		Storage.SetValue("$question3", _questionTitles[_threeQuestions[2]]);
 	}
 
-	[RuntimeCommand("mathCheck", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("mathCheck", "")]
 	public void MathCheck(int answer)
 	{
 		int num = answer + singleDigit;

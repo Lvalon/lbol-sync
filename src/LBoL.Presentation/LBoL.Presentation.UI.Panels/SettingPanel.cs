@@ -28,8 +28,8 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		public Locale Locale { get; set; }
 	}
 
-	[Header("主设置引用")]
 	[SerializeField]
+	[Header("主设置引用")]
 	private TMP_Dropdown resolutionDropdown;
 
 	[SerializeField]
@@ -103,8 +103,8 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	[SerializeField]
 	private TMP_Dropdown hintLevelDropdown;
 
-	[SerializeField]
 	[Header("按键设置引用")]
+	[SerializeField]
 	private TextMeshProUGUI hintDebug;
 
 	private (int x, int y)[] _resolutions;

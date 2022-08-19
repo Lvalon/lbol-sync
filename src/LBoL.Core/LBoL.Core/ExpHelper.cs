@@ -120,13 +120,13 @@ public static class ExpHelper
 	public static int GetMaxExpForLevel(int level)
 	{
 		EnsureInitialized();
-		if (level == 0)
+		if (level < 0)
 		{
 			return 0;
 		}
 		if (level >= _maxLevel)
 		{
-			return 99999;
+			return 9999999;
 		}
 		return _levelMaxExp[level];
 	}

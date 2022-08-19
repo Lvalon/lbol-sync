@@ -32,9 +32,9 @@ public class GameResultPanel : UiPanel<GameResultData>
 
 	private bool _returnVisible;
 
-	[SerializeField]
-	[FormerlySerializedAs("resultText")]
 	[Header("总体")]
+	[FormerlySerializedAs("resultText")]
+	[SerializeField]
 	private TextMeshProUGUI resultTitle;
 
 	[FormerlySerializedAs("descriptionText")]
@@ -75,8 +75,8 @@ public class GameResultPanel : UiPanel<GameResultData>
 	[SerializeField]
 	private TextMeshProUGUI deltaScoreText;
 
-	[SerializeField]
 	[Header("经验面板组件")]
+	[SerializeField]
 	private CanvasGroup expRoot;
 
 	[SerializeField]
@@ -162,7 +162,9 @@ public class GameResultPanel : UiPanel<GameResultData>
 
 	private string _normalString;
 
-	private string _trueString;
+	private string _trueEndFailString;
+
+	private string _trueEndString;
 
 	private string _badString;
 
@@ -233,7 +235,8 @@ public class GameResultPanel : UiPanel<GameResultData>
 		_winString = "GameResult.Win".Localize();
 		_loseString = "GameResult.Lose".Localize();
 		_normalString = "GameResult.NormalEnd".Localize();
-		_trueString = "GameResult.TrueEnd".Localize();
+		_trueEndFailString = "GameResult.TrueEndFail".Localize();
+		_trueEndString = "GameResult.TrueEnd".Localize();
 		_badString = "GameResult.BadEnd".Localize();
 		_stringTable = await Localization.LoadFileAsync<StringTableEntry>("BluePoint");
 	}
@@ -328,11 +331,14 @@ public class GameResultPanel : UiPanel<GameResultData>
 		case GameResultType.Failure:
 			Lose();
 			break;
-		case GameResultType.TrueEnd:
-			Win(trueEnd: true);
-			break;
 		case GameResultType.NormalEnd:
-			Win();
+			Win(GameResultType.NormalEnd);
+			break;
+		case GameResultType.TrueEnd:
+			Win(GameResultType.TrueEnd);
+			break;
+		case GameResultType.TrueEndFail:
+			Win(GameResultType.TrueEndFail);
 			break;
 		default:
 			throw new ArgumentOutOfRangeException();
@@ -438,10 +444,17 @@ public class GameResultPanel : UiPanel<GameResultData>
 		StartCoroutine(Runner());
 	}
 
-	private void Win(bool trueEnd = false)
+	private void Win(GameResultType resultType)
 	{
 		resultTitle.text = _winString;
-		resultDescription.text = (trueEnd ? _trueString : _normalString);
+		TextMeshProUGUI textMeshProUGUI = resultDescription;
+		textMeshProUGUI.text = resultType switch
+		{
+			GameResultType.NormalEnd => _normalString, 
+			GameResultType.TrueEndFail => _trueEndFailString, 
+			GameResultType.TrueEnd => _trueEndString, 
+			_ => throw new ArgumentOutOfRangeException("resultType", resultType, null), 
+		};
 	}
 
 	private void Lose()
@@ -652,6 +665,7 @@ public class GameResultPanel : UiPanel<GameResultData>
 		}
 		else
 		{
+			levelUpBgButton.interactable = false;
 			sideTip.SetActive(value: false);
 			levelUpExhibit.IsLock = true;
 			levelUpExhibit.Exhibit = exhibit;
@@ -691,6 +705,7 @@ public class GameResultPanel : UiPanel<GameResultData>
 					levelUpCardMask2.gameObject.SetActive(value: false);
 				}
 				levelUpExhibitMask.gameObject.SetActive(value: false);
+				levelUpBgButton.interactable = true;
 			});
 			sequence.SetDelay(1f).SetUpdate(isIndependentUpdate: true);
 		}

@@ -47,8 +47,8 @@ public class ProfileWidget : MonoBehaviour
 	[SerializeField]
 	private RectTransform scroll;
 
-	[FormerlySerializedAs("scollPaper")]
 	[SerializeField]
+	[FormerlySerializedAs("scollPaper")]
 	private RectTransform scrollPaper;
 
 	private ProfileSaveData _profile;

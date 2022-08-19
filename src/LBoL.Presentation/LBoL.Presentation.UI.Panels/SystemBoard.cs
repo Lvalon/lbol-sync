@@ -152,8 +152,8 @@ public class SystemBoard : UiPanel
 	[SerializeField]
 	private AssociationList<ManaColor, Sprite> baseManaSpriteTable;
 
-	[SerializeField]
 	[FormerlySerializedAs("baseManalayout")]
+	[SerializeField]
 	private Transform baseManaLayout;
 
 	[SerializeField]

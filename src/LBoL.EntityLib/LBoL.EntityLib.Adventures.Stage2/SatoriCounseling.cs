@@ -31,8 +31,8 @@ public sealed class SatoriCounseling : Adventure
 		};
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("library", "")]
+	[UsedImplicitly]
 	public IEnumerator Library(string description)
 	{
 		Card[] cards = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(new RarityWeightTable(1.5f, 1f, 0f, 0f), OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), 20);
@@ -57,7 +57,17 @@ public sealed class SatoriCounseling : Adventure
 			value = Convert2MonoColor(GameRun.BaseMana, GameRun.BaseMana.MaxTrivialColor);
 		}
 		Card[] array = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyRare, new OwnerWeightTable(isPlayer, Revert(isPlayer), 0f, Revert(isPlayer)), new CardTypeWeightTable(isCombat, isCombat, Revert(isCombat), Revert(isCombat), 0f, 0f, 0f)), 1, value, colorLimit: true, applyFactors: true, ensureCount: false, (isColorful > 0) ? ((Predicate<CardConfig>)((CardConfig config) => config.Colors.Count > 1)) : ((Predicate<CardConfig>)((CardConfig config) => config.Colors.Count <= 1)));
-		Storage.SetValue("$rarePill", array[0].Id);
-		Storage.SetValue("$rarePillName", array[0].Name);
+		if (array.Length < 1)
+		{
+			Storage.SetValue("$noPill", boolValue: true);
+			Card[] array2 = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.AllOnes), 1);
+			Storage.SetValue("$rarePill", array2[0].Id);
+			Storage.SetValue("$rarePillName", array2[0].Name);
+		}
+		else
+		{
+			Storage.SetValue("$rarePill", array[0].Id);
+			Storage.SetValue("$rarePillName", array[0].Name);
+		}
 	}
 }

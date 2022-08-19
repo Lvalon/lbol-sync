@@ -125,8 +125,8 @@ public abstract class EnemyUnit : Unit
 		}
 	}
 
-	[LocalizeProperty(Name = "Move")]
 	[UsedImplicitly]
+	[LocalizeProperty(Name = "Move")]
 	internal string[] Moves { get; set; }
 
 	internal override GameEventPriority DefaultEventPriority => (GameEventPriority)Config.Order;

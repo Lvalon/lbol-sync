@@ -62,8 +62,8 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 
 	private CanvasGroup _canvasGroup;
 
-	[Header("Spectrum Area")]
 	[SerializeField]
+	[Header("Spectrum Area")]
 	private RectTransform spectrumArea;
 
 	[SerializeField]
@@ -72,8 +72,8 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 	[SerializeField]
 	private Color capColor = Color.white;
 
-	[SerializeField]
 	[Range(0f, 2f)]
+	[SerializeField]
 	private float barDropSpeed = 1f;
 
 	[SerializeField]
@@ -101,12 +101,13 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 	private void Awake()
 	{
 		musicRoot.DestroyChildren();
-		foreach (var (number, bgmConfig) in BgmConfig.AllConfig().WithIndices())
+		foreach (var item2 in BgmConfig.AllConfig().WithIndices())
 		{
-			if (bgmConfig.Show)
+			BgmConfig item = item2.elem;
+			if (item.Show)
 			{
 				MusicWidget musicWidget = UnityEngine.Object.Instantiate(musicTemplate, musicRoot);
-				musicWidget.SetMusic(bgmConfig, number);
+				musicWidget.SetMusic(item, item.No);
 				_musicWidgets.Add(musicWidget);
 			}
 		}

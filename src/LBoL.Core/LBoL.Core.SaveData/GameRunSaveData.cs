@@ -20,6 +20,8 @@ public sealed class GameRunSaveData
 
 	public GameRunStatus Status;
 
+	public bool IsNormalEndFinished;
+
 	public GameMode Mode;
 
 	public GameDifficulty Difficulty;

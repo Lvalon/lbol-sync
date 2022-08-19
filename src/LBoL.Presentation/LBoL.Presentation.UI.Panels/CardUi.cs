@@ -111,8 +111,8 @@ public class CardUi : MonoBehaviour
 	[SerializeField]
 	private GameObject cardUpgrade;
 
-	[SerializeField]
 	[Range(0f, 1f)]
+	[SerializeField]
 	private float curvatureRatio = 0.8f;
 
 	[SerializeField]
@@ -662,7 +662,7 @@ public class CardUi : MonoBehaviour
 
 	private IEnumerator ViewReshuffle(ReshuffleAction action)
 	{
-		if (GameMaster.ShouldShowHint("EmptyDrawZone"))
+		if (GameMaster.ShowBriefHint && GameMaster.ShouldShowHint("EmptyDrawZone"))
 		{
 			yield return UiManager.GetPanel<HintPanel>().ShowAsync(new HintPayload
 			{

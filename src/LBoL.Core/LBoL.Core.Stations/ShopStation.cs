@@ -23,6 +23,7 @@ public class ShopStation : Station
 	protected internal override void OnEnter()
 	{
 		List<ShopItem<Card>> list = new List<ShopItem<Card>>();
+		GameRun.ShopRng.NextInt(0, 7);
 		Card[] shopNormalCards = Stage.GetShopNormalCards(8);
 		foreach (Card card in shopNormalCards)
 		{

@@ -90,8 +90,8 @@ public static class ConfigDataManager
 		SpellConfig.Reload();
 		CardConfig.Reload();
 		ExhibitConfig.Reload();
-		PieceConfig.Reload();
 		GunConfig.Reload();
+		PieceConfig.Reload();
 		BulletConfig.Reload();
 		LaserConfig.Reload();
 		StageConfig.Reload();

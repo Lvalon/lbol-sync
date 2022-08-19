@@ -22,8 +22,8 @@ public sealed class WaijieYanshuang : Exhibit
 			_gameRun = gameRun;
 		}
 
-		[UsedImplicitly]
 		[RuntimeCommand("trade", "")]
+		[UsedImplicitly]
 		public IEnumerator Trade()
 		{
 			WaijieYanshuang exhibit = _gameRun.Player.GetExhibit<WaijieYanshuang>();

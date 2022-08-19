@@ -8,6 +8,7 @@
 // <<declare $isPlayer = 0>>
 // <<declare $isCombat = 0>>
 // <<declare $isColorful = 0>>
+// <<declare $noPill = false>>
 
 title: Main
 ---
@@ -90,10 +91,19 @@ title: WhichColor
 title: Treatment
 ---
 <<analyse {$isPlayer} {$isCombat} {$isColorful}>>
-<<crossfadeAdventureImage "3" 0.2>>
-<<lEnemyName Satori>>
-(no English text) #line:022ab00
-<<gainCards {$rarePill}>>
-<<lPlayerName>>
-(no English text) #line:04bce6e
+<<if $noPill>>
+    <<crossfadeAdventureImage "3" 0.2>>
+    <<lEnemyName Satori>>
+    (no English text) #line:06bbd23
+    <<gainCards {$rarePill}>>
+    <<lPlayerName>>
+    (no English text) #line:0391ed0
+<<else>>
+    <<crossfadeAdventureImage "3" 0.2>>
+    <<lEnemyName Satori>>
+    (no English text) #line:022ab00
+    <<gainCards {$rarePill}>>
+    <<lPlayerName>>
+    (no English text) #line:04bce6e
+<<endif>>
 ===

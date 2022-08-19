@@ -26,23 +26,23 @@ public sealed class NarumiOfferCard : Adventure
 		storage.SetValue("$healPercentageUncommon", 30f);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("cotinueCommon", "")]
+	[UsedImplicitly]
 	public void CotinueCommon()
 	{
 		GameRun.GainMaxHp(1);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("cotinueUncommon", "")]
+	[UsedImplicitly]
 	public void CotinueUncommon()
 	{
 		GameRun.GainMaxHp(5, triggerVisual: false);
 		GameRun.Heal(Mathf.RoundToInt((float)(GameRun.Player.MaxHp * 30) / 100f));
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("cotinueRare", "")]
+	[UsedImplicitly]
 	public void CotinueRare()
 	{
 		GameRun.GainMaxHp(10, triggerVisual: false);

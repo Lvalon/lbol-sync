@@ -105,22 +105,22 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private bool _selectingVisible;
 
-	[SerializeField]
 	[Header("Spine")]
+	[SerializeField]
 	private Transform rendererParent;
 
 	[SerializeField]
 	private SkeletonAnimation spineSkeleton;
 
-	[SerializeField]
 	[Header("Binding")]
+	[SerializeField]
 	private SpriteRenderer spriteRenderer;
 
 	[SerializeField]
 	private BoxCollider selectorCollider;
 
-	[Header("Points")]
 	[SerializeField]
+	[Header("Points")]
 	private Transform pointsParent;
 
 	[SerializeField]
@@ -144,8 +144,8 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	[SerializeField]
 	private Transform infoPoint;
 
-	[SerializeField]
 	[Header("Resource Ref")]
+	[SerializeField]
 	private RuntimeAnimatorController simpleUnitAnimatorController;
 
 	private string _unitName;

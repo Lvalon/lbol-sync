@@ -10,8 +10,8 @@ namespace LBoL.Presentation.UI.ExtraWidgets;
 
 public class SelectBaseManaWidget : CommonButtonWidget
 {
-	[FormerlySerializedAs("selectParticle")]
 	[SerializeField]
+	[FormerlySerializedAs("selectParticle")]
 	private GameObject particleRoot;
 
 	[SerializeField]

@@ -44,9 +44,17 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 	[SerializeField]
 	private GameObject selectCardLayout;
 
+	[SerializeField]
+	private Button checkButton;
+
+	[SerializeField]
+	private CanvasGroup minimizedRoot;
+
 	private readonly List<SelectCardWidget> _selectCardWidgets = new List<SelectCardWidget>();
 
 	private readonly List<int> _selectIndexOrder = new List<int>();
+
+	private bool _isMinimized;
 
 	private const float XStart = -2300f;
 
@@ -80,6 +88,24 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 	{
 		confirmButton.onClick.AddListener(Confirm);
 		cancelButton.onClick.AddListener(Cancel);
+		checkButton.onClick.AddListener(() =>
+		{
+			if (_isMinimized)
+			{
+				minimizedRoot.alpha = 1f;
+				minimizedRoot.blocksRaycasts = true;
+				UiManager.GetPanel<PlayBoard>().IsTempLocked = false;
+				UiManager.GetPanel<VnPanel>().IsTempLocked = false;
+			}
+			else
+			{
+				minimizedRoot.alpha = 0f;
+				minimizedRoot.blocksRaycasts = false;
+				UiManager.GetPanel<PlayBoard>().IsTempLocked = true;
+				UiManager.GetPanel<VnPanel>().IsTempLocked = true;
+			}
+			_isMinimized = !_isMinimized;
+		});
 		cardParent.transform.DestroyChildren();
 	}
 
@@ -200,6 +226,7 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 
 	protected override void OnShowing(SelectCardPayload payload)
 	{
+		_isMinimized = false;
 		foreach (SelectCardWidget selectCardWidget2 in _selectCardWidgets)
 		{
 			UnityEngine.Object.Destroy(selectCardWidget2.gameObject);

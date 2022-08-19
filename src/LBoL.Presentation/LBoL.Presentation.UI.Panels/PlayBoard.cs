@@ -268,6 +268,8 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 	public Transform ActiveHandParent => targetSelector.transform;
 
+	public bool IsTempLocked { get; set; }
+
 	public void Awake()
 	{
 		endTurnButton.onClick.AddListener(UI_EndTurn);
@@ -512,6 +514,10 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 	{
 		if (eventData.button == PointerEventData.InputButton.Left)
 		{
+			if (IsTempLocked)
+			{
+				return;
+			}
 			switch (_status)
 			{
 			case InteractionStatus.Normal:
@@ -692,6 +698,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		Battle.Notification += OnNotification;
 		_status = InteractionStatus.Normal;
 		_hoveringIndex = null;
+		IsTempLocked = false;
 		Battle.GlobalStatusChanged += OnGlobalStatusChanged;
 		Show();
 	}
@@ -835,7 +842,10 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 	private void UI_EndTurn()
 	{
-		RequestEndTurn();
+		if (!IsTempLocked)
+		{
+			RequestEndTurn();
+		}
 	}
 
 	public bool UseCardVerify(Card card, bool showErrorChat = false)
@@ -1087,9 +1097,14 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 				return handCard.TargetWorldPosition;
 			}
 		}
-		else if (source is StatusEffect statusEffect)
+		else if (source is StatusEffect { Owner: var owner } statusEffect)
 		{
-			UnitView unit = GameDirector.GetUnit(statusEffect.Owner);
+			if (owner == null)
+			{
+				Debug.LogError("$[PlayBoard] Cannot get SE " + statusEffect.DebugName + "'s owner");
+				return null;
+			}
+			UnitView unit = GameDirector.GetUnit(owner);
 			if (unit != null)
 			{
 				StatusEffectWidget statusEffectWidget = unit.StatusWidget.FindStatusEffect(statusEffect);
