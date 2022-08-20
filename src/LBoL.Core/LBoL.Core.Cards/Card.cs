@@ -355,20 +355,20 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 
 	internal override GameEventPriority DefaultEventPriority => (GameEventPriority)Config.Order;
 
-	[LocalizeProperty(Name = "UpgradedDescription", IsRequired = false, IsDecorated = true)]
 	[UsedImplicitly]
+	[LocalizeProperty(Name = "UpgradedDescription", IsRequired = false, IsDecorated = true)]
 	public string UpgradedBaseDescription { get; internal set; }
 
 	[LocalizeProperty(Name = "NonbattleDescription", IsRequired = false, IsDecorated = true)]
 	[UsedImplicitly]
 	public string NonbattleDescription { get; internal set; }
 
-	[UsedImplicitly]
 	[LocalizeProperty(Name = "UpgradedNonbattleDescription", IsRequired = false, IsDecorated = true)]
+	[UsedImplicitly]
 	public string UpgradedNonbattleDescription { get; internal set; }
 
-	[UsedImplicitly]
 	[LocalizeProperty(Name = "FlavorText", IsRequired = false)]
+	[UsedImplicitly]
 	public string BaseFlavorText { get; internal set; }
 
 	public string FlavorText => BaseFlavorText?.RuntimeFormat(this);
@@ -1585,6 +1585,11 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 			}
 		}
 		return text;
+	}
+
+	public override void Relocalize()
+	{
+		TypeFactory<Card>.Localize(this);
 	}
 
 	public virtual ManaGroup GetXCostFromPooled(ManaGroup pooledMana)

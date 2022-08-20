@@ -9,15 +9,16 @@ using Yarn;
 
 namespace LBoL.EntityLib.Adventures.Stage1;
 
-[UsedImplicitly]
 [AdventureInfo(WeighterType = typeof(MikeInvestWeighter))]
+[UsedImplicitly]
 public sealed class MikeInvest : Adventure
 {
 	private class MikeInvestWeighter : IAdventureWeighter
 	{
 		public float WeightFor(Type type, GameRunController gameRun)
 		{
-			if (gameRun.Money < 50)
+			int money = gameRun.Money;
+			if (money < 50 || money < 75)
 			{
 				return 0f;
 			}
@@ -27,7 +28,7 @@ public sealed class MikeInvest : Adventure
 
 	private const int LongMoney = 50;
 
-	private const int ShortMoney = 50;
+	private const int ShortMoney = 75;
 
 	protected override void InitVariables(IVariableStorage storage)
 	{
@@ -38,7 +39,7 @@ public sealed class MikeInvest : Adventure
 		string id = array[0].Id;
 		string name = array[0].Name;
 		storage.SetValue("$longMoney", 50f);
-		storage.SetValue("$shortMoney", 50f);
+		storage.SetValue("$shortMoney", 75f);
 		storage.SetValue("$cardReward", id);
 		storage.SetValue("$cardRareName", name);
 	}

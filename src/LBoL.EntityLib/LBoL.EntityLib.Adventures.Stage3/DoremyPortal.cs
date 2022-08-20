@@ -33,8 +33,8 @@ public sealed class DoremyPortal : Adventure
 		}
 	}
 
-	[RuntimeCommand("teleportBoss", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("teleportBoss", "")]
 	public void TeleportBoss()
 	{
 		GameRun.AddMapModeOverrider(new Overrider(GameRun));

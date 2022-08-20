@@ -40,8 +40,8 @@ public sealed class ParseeJealousy : Adventure
 		GameRun.RemoveDeckCards(new Card[1] { card }, triggerVisual: true);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("getExhibit", "")]
+	[UsedImplicitly]
 	public void GetExhibit()
 	{
 		Exhibit exhibit = GameRun.Player.Exhibits.Where((Exhibit e) => e.LosableType == ExhibitLosableType.Losable).SampleOrDefault(GameRun.AdventureRng);

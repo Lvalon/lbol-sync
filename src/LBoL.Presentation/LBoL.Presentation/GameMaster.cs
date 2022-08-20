@@ -397,7 +397,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		panel.Show(new GameResultData
 		{
 			PlayerId = saveData.Player.Name,
-			Type = GameResultType.Failure,
+			Type = (saveData.IsNormalEndFinished ? GameResultType.TrueEndFail : GameResultType.Failure),
 			PreviousTotalExp = previousTotalExp,
 			BluePoint = data.BluePoint,
 			ScoreDatas = data.ScoreDatas,

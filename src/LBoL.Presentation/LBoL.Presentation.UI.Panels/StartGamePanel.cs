@@ -106,8 +106,8 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 	[SerializeField]
 	private GameObject replayOpeningButton;
 
-	[SerializeField]
 	[Header("难度面板组件引用")]
+	[SerializeField]
 	private Button difficultyLeftButton;
 
 	[SerializeField]
@@ -121,6 +121,12 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 
 	[SerializeField]
 	private Button difficultyConfirmButton;
+
+	[SerializeField]
+	private Button seedButton;
+
+	[SerializeField]
+	private TextMeshProUGUI seedText;
 
 	[Header("资源引用")]
 	[SerializeField]

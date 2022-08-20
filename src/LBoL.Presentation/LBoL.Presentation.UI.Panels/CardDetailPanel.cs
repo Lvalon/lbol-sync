@@ -15,8 +15,8 @@ namespace LBoL.Presentation.UI.Panels;
 
 public class CardDetailPanel : UiPanel<CardWidget>, IInputActionHandler
 {
-	[Header("资源引用")]
 	[SerializeField]
+	[Header("资源引用")]
 	private Button bg;
 
 	[SerializeField]

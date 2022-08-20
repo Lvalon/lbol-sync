@@ -267,8 +267,8 @@ public sealed class KeineSales : Adventure
 		Storage.SetValue("$question3", _questionTitles[_threeQuestions[2]]);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("mathCheck", "")]
+	[UsedImplicitly]
 	public void MathCheck(int answer)
 	{
 		int num = answer + singleDigit;

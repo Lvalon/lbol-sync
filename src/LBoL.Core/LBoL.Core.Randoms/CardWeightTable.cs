@@ -26,7 +26,7 @@ public sealed class CardWeightTable
 
 	public CardTypeWeightTable CardTypeTable { get; }
 
-	public CardWeightTable(RarityWeightTable rarityTable, OwnerWeightTable ownerTable, CardTypeWeightTable cardTypeTable, [MaybeNull] RarityWeightTable upgradeTable = null)
+	public CardWeightTable(RarityWeightTable rarityTable, OwnerWeightTable ownerTable, CardTypeWeightTable cardTypeTable)
 	{
 		RarityTable = rarityTable;
 		OwnerTable = ownerTable;
@@ -80,5 +80,10 @@ public sealed class CardWeightTable
 			num = ((!exhibitOwnerIds.Contains(owner)) ? (num * OwnerTable.Other) : (num * OwnerTable.ExhibitOwner));
 		}
 		return num * CardTypeTable.WeightFor(cardConfig.Type);
+	}
+
+	public override string ToString()
+	{
+		return $"CardWeightTable: rarity=[{RarityTable}], owner=[{OwnerTable}], card-type=[{CardTypeTable}]";
 	}
 }

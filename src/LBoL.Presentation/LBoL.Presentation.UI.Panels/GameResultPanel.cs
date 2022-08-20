@@ -33,12 +33,12 @@ public class GameResultPanel : UiPanel<GameResultData>
 	private bool _returnVisible;
 
 	[Header("总体")]
-	[FormerlySerializedAs("resultText")]
 	[SerializeField]
+	[FormerlySerializedAs("resultText")]
 	private TextMeshProUGUI resultTitle;
 
-	[FormerlySerializedAs("descriptionText")]
 	[SerializeField]
+	[FormerlySerializedAs("descriptionText")]
 	private TextMeshProUGUI resultDescription;
 
 	[SerializeField]
@@ -57,12 +57,12 @@ public class GameResultPanel : UiPanel<GameResultData>
 	[SerializeField]
 	private CanvasGroup detailRoot;
 
-	[FormerlySerializedAs("bgButton")]
 	[SerializeField]
+	[FormerlySerializedAs("bgButton")]
 	private Button skipButton;
 
-	[FormerlySerializedAs("scoreContent")]
 	[SerializeField]
+	[FormerlySerializedAs("scoreContent")]
 	private Transform scoreDetailContent;
 
 	[SerializeField]
@@ -131,8 +131,8 @@ public class GameResultPanel : UiPanel<GameResultData>
 	[SerializeField]
 	private string fakeCardId;
 
-	[SerializeField]
 	[Header("切换面板组件")]
+	[SerializeField]
 	private Transform tabToggleRoot;
 
 	[SerializeField]

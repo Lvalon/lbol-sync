@@ -8,8 +8,8 @@ namespace LBoL.Presentation.UI.Transitions;
 
 public class BossExhibitTransition : UiTransition
 {
-	[SerializeField]
 	[Header("组件引用")]
+	[SerializeField]
 	private Transform ring;
 
 	[SerializeField]

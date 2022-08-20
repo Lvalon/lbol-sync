@@ -111,8 +111,8 @@ public class CardUi : MonoBehaviour
 	[SerializeField]
 	private GameObject cardUpgrade;
 
-	[Range(0f, 1f)]
 	[SerializeField]
+	[Range(0f, 1f)]
 	private float curvatureRatio = 0.8f;
 
 	[SerializeField]

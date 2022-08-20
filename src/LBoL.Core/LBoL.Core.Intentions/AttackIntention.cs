@@ -14,8 +14,8 @@ public sealed class AttackIntention : Intention
 	[UsedImplicitly]
 	private string MultiDamageDescription { get; set; }
 
-	[UsedImplicitly]
 	[LocalizeProperty(IsDecorated = true)]
+	[UsedImplicitly]
 	private string AccurateDescription { get; set; }
 
 	[LocalizeProperty(IsDecorated = true)]

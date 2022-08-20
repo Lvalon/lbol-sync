@@ -1,0 +1,436 @@
+{
+  "version": "1.0.21",
+  "build": "",
+  "previous": "v1.0.19-m587646758409908077",
+  "entities": {
+    "Card": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "DanmuDuijue": {
+          "Block": [
+            9,
+            10
+          ],
+          "UpgradedBlock": [
+            12,
+            null
+          ],
+          "UpgradedCost": [
+            null,
+            "1R"
+          ],
+          "UpgradedValue1": [
+            12,
+            null
+          ],
+          "Value1": [
+            9,
+            10
+          ]
+        },
+        "SmallPanding": {
+          "Cost": [
+            "2R",
+            "1R"
+          ]
+        },
+        "YinyangXueyin": {
+          "Value2": [
+            null,
+            2
+          ],
+          "loc.zh-Hans.Description": [
+            "打出|阴阳玉|后获得 {Value1} 点|暂得火力|和|暂得灵力|。",
+            "失去 {Value2} 点生命。\n打出|阴阳玉|后获得 {Value1} 点|暂得火力|和|暂得灵力|。"
+          ]
+        },
+        "HuanxiangTouying": {
+          "Cost": [
+            "1W",
+            "WW"
+          ]
+        },
+        "Potion": {
+          "loc.zh-Hans.Description": [
+            "抽取时：获得 {Mana} ，对一个随机敌人造成 {Damage} 点伤害，|放逐|本牌。",
+            "进入手中时：获得 {Mana} ，对一个随机敌人造成 {Damage} 点伤害，|放逐|本牌。"
+          ]
+        },
+        "MarisaDraw": {
+          "RelativeEffects": [
+            [],
+            [
+              "Burst"
+            ]
+          ],
+          "UpgradedRelativeEffects": [
+            [],
+            [
+              "Burst"
+            ]
+          ]
+        },
+        "Yinhe": {
+          "Illustrator": [
+            null,
+            "酒醉的蝴蝶"
+          ],
+          "Unfinished": [
+            false,
+            true
+          ]
+        },
+        "ScryBlock": {
+          "Illustrator": [
+            null,
+            "AHENN"
+          ],
+          "Unfinished": [
+            false,
+            true
+          ]
+        },
+        "EventHorizon": {
+          "Illustrator": [
+            null,
+            "五七七"
+          ],
+          "Unfinished": [
+            false,
+            true
+          ]
+        },
+        "StarlightTaifengSummoner": {
+          "Illustrator": [
+            null,
+            "五七七"
+          ],
+          "Unfinished": [
+            false,
+            true
+          ]
+        },
+        "StarlightTaifeng": {
+          "Illustrator": [
+            null,
+            "五七七"
+          ],
+          "Unfinished": [
+            false,
+            true
+          ]
+        },
+        "BlazingStar": {
+          "Illustrator": [
+            null,
+            "酒醉的蝴蝶"
+          ],
+          "Unfinished": [
+            false,
+            true
+          ]
+        },
+        "HuiyinAttack": {
+          "RelativeKeyword": [
+            "TempMorph",
+            "None"
+          ],
+          "UpgradedRelativeKeyword": [
+            "TempMorph",
+            "None"
+          ]
+        },
+        "HuashanDefense": {
+          "Block": [
+            18,
+            20
+          ],
+          "UpgradedBlock": [
+            22,
+            25
+          ],
+          "UpgradedValue1": [
+            8,
+            7
+          ],
+          "Value1": [
+            6,
+            5
+          ]
+        },
+        "PoorAttack": {
+          "Damage": [
+            20,
+            22
+          ],
+          "UpgradedDamage": [
+            25,
+            27
+          ]
+        },
+        "ModuoluoFire": {
+          "UpgradedValue1": [
+            7,
+            8
+          ],
+          "Value1": [
+            5,
+            6
+          ]
+        },
+        "MoonWorld": {
+          "UpgradedKeywords": [
+            "Initial",
+            "None"
+          ],
+          "UpgradedValue1": [
+            null,
+            2
+          ],
+          "Value1": [
+            null,
+            1
+          ],
+          "loc.zh-Hans.Description": [
+            "{PlayerName}的回合开始后，|净化|一张随机的手牌，在本场战斗中移除其费用的有色部分。",
+            "{PlayerName}的回合开始后，|净化| {Value1} 张随机的手牌，在本场战斗中移除其费用的有色部分。"
+          ]
+        }
+      }
+    },
+    "Common": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "ErrorChat": {
+          "loc.zh-Hans.NoCardByMama": [
+            null,
+            "没有指定费用的卡牌"
+          ]
+        },
+        "GameResult": {
+          "loc.zh-Hans.TrueEndFail": [
+            "但是未能夺回蓬莱玉枝",
+            "找到了真凶，不过未能夺回蓬莱玉枝\n（记为普通胜利）"
+          ]
+        }
+      }
+    },
+    "Exhibit": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "ReimuW": {
+          "loc.zh-Hans.Description": [
+            "提供基础法力 {BaseMana} ，|灵梦|的专属卡牌会加入牌池。\n回合结束有剩余法力时，获得 {Value1} 点护盾。",
+            "提供基础法力 {BaseMana} ，|灵梦|的专属卡牌会加入牌池。\n回合结束有剩余法力时，获得 {Value1} 点|护盾|。"
+          ]
+        },
+        "MarisaB": {
+          "loc.zh-Hans.Description": [
+            "提供基础法力 {BaseMana} ，|魔理沙|的专属卡牌会加入牌池。\n{PlayerName}的第一回合开始时，将 {Value1} 张|灵异|加入手牌。",
+            "提供基础法力 {BaseMana} ，|魔理沙|的专属卡牌会加入牌池。\n{PlayerName}的第一回合开始时，将 {Value1} 张|灵异|加入手中。"
+          ]
+        },
+        "SakuyaW": {
+          "loc.zh-Hans.Description": [
+            "提供基础法力 {BaseMana} ，|d:咲夜的专属卡牌会加入牌池。|\n{PlayerName}的第一回合开始时，将 {Value1} 张|飞刀|加入手牌。",
+            "提供基础法力 {BaseMana} ，|d:咲夜的专属卡牌会加入牌池。|\n{PlayerName}的第一回合开始时，将 {Value1} 张|飞刀|加入手中。"
+          ]
+        },
+        "Yuerang": {
+          "Keywords": [
+            "None",
+            "Misfortune, Purify"
+          ]
+        },
+        "QipaiYouhua": {
+          "Value1": [
+            150,
+            200
+          ]
+        },
+        "YizangnuoWuzhi": {
+          "RelativeCards": [
+            [],
+            [
+              "PManaCard"
+            ]
+          ],
+          "Value1": [
+            null,
+            1
+          ],
+          "loc.zh-Hans.Description": [
+            "击败精英敌人时，额外掉落一件|展品|。",
+            "击败精英敌人时，额外掉落一件|展品|。\n{PlayerName}的第一回合开始时，将 {Value1} 张|幻虹|加入手中。"
+          ]
+        },
+        "HuangyouJiqiren": {
+          "loc.zh-Hans.Description": [
+            "在隙间小屋时，|饮茶|时可以选择一张卡牌加入手牌。",
+            "在隙间小屋时，|饮茶|时可以选择一张卡牌加入牌组。"
+          ]
+        }
+      }
+    },
+    "StatusEffect": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "LearnAstrologySe": {
+          "loc.zh-Hans.Brief": [
+            "{PlayerName}的回合结束时，如果手中没有|占星|，将一张|占星|加入手牌。",
+            "{PlayerName}的回合结束时，如果手中没有|占星|，将一张|占星|加入手中。"
+          ],
+          "loc.zh-Hans.Description": [
+            "{PlayerName}的回合结束时，如果手中没有|占星|，将一张|占星|加入手牌。",
+            "{PlayerName}的回合结束时，如果手中没有|占星|，将一张|占星|加入手中。"
+          ]
+        },
+        "EternalMeekSe": {
+          "loc.zh-Hans.Brief": [
+            "{PlayerName}的回合开始后，将一张随机攻击牌加入手牌，并使其费用|重塑|为无色。\n打出一张费用为无色的牌后，抽若干张牌。",
+            "{PlayerName}的回合开始后，将一张随机攻击牌加入手中，并使其费用|重塑|为无色。\n打出一张费用为无色的牌后，抽若干张牌。"
+          ],
+          "loc.zh-Hans.Description": [
+            "{PlayerName}的回合开始后，将一张随机攻击牌加入手牌，并使其费用|重塑|为无色。\n打出一张费用为无色的牌后，抽 {Level} 张牌。",
+            "{PlayerName}的回合开始后，将一张随机攻击牌加入手中，并使其费用|重塑|为无色。\n打出一张费用为无色的牌后，抽 {Level} 张牌。"
+          ]
+        },
+        "GrimoireStudySe": {
+          "loc.zh-Hans.Brief": [
+            "{OwnerName}的回合结束时将一张|幻虹|加入手牌。",
+            "{OwnerName}的回合结束时将一张|幻虹|加入手中。"
+          ],
+          "loc.zh-Hans.Description": [
+            "{OwnerName}的回合结束时将一张|幻虹|加入手牌。",
+            "{OwnerName}的回合结束时将一张|幻虹|加入手中。"
+          ]
+        }
+      }
+    }
+  },
+  "files": {
+    "added": [
+      "assets/AA/CardImages/Character/2.Marisa/BlazingStar.webp",
+      "assets/AA/CardImages/Character/2.Marisa/EventHorizon.webp",
+      "assets/AA/CardImages/Character/2.Marisa/ScryBlock.webp",
+      "assets/AA/CardImages/Character/2.Marisa/StarlightTaifeng.webp",
+      "assets/AA/CardImages/Character/2.Marisa/StarlightTaifengSummoner.webp",
+      "assets/AA/CardImages/Character/2.Marisa/Yinhe.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/2.Marisa/BlazingStar.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/2.Marisa/EventHorizon.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/2.Marisa/ScryBlock.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/2.Marisa/StarlightTaifeng.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/2.Marisa/StarlightTaifengSummoner.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/2.Marisa/Yinhe.webp",
+      "src/LBoL.Core/LBoL.Core.Randoms/CardWeightTableExtensions.cs",
+      "src/LBoL.Core/LBoL.Core.Randoms/RarityWeightTableExtensions.cs"
+    ],
+    "changed": [
+      "card/_BlazingStar.BaseName_+.webp",
+      "card/_BlazingStar.BaseName_.webp",
+      "card/_DanmuDuijue.BaseName_+.webp",
+      "card/_EventHorizon.BaseName_+.webp",
+      "card/_EventHorizon.BaseName_.webp",
+      "card/_HuanxiangTouying.BaseName_+.webp",
+      "card/_HuanxiangTouying.BaseName_.webp",
+      "card/_MoonWorld.BaseName_+.webp",
+      "card/_ScryBlock.BaseName_+.webp",
+      "card/_ScryBlock.BaseName_.webp",
+      "card/_SmallPanding.BaseName_+.webp",
+      "card/_SmallPanding.BaseName_.webp",
+      "card/_StarlightTaifeng.BaseName_+.webp",
+      "card/_StarlightTaifeng.BaseName_.webp",
+      "card/_StarlightTaifengSummoner.BaseName_+.webp",
+      "card/_StarlightTaifengSummoner.BaseName_.webp",
+      "card/_Yinhe.BaseName_+.webp",
+      "card/_Yinhe.BaseName_.webp",
+      "config/CardConfig.json",
+      "config/ExhibitConfig.json",
+      "loc/zh-Hans/Card.yaml",
+      "loc/zh-Hans/Common.yaml",
+      "loc/zh-Hans/Exhibit.yaml",
+      "loc/zh-Hans/StatusEffect.yaml",
+      "src/LBoL.Core/LBoL.Core.Adventures/Adventure.cs",
+      "src/LBoL.Core/LBoL.Core.Cards/Card.cs",
+      "src/LBoL.Core/LBoL.Core.Dialogs/DialogFunctions.cs",
+      "src/LBoL.Core/LBoL.Core.Dialogs/DialogProgram.cs",
+      "src/LBoL.Core/LBoL.Core.GapOptions/DrinkTea.cs",
+      "src/LBoL.Core/LBoL.Core.GapOptions/GapOption.cs",
+      "src/LBoL.Core/LBoL.Core.Intentions/AttackIntention.cs",
+      "src/LBoL.Core/LBoL.Core.Intentions/SpellCardIntention.cs",
+      "src/LBoL.Core/LBoL.Core.Randoms/CardWeightTable.cs",
+      "src/LBoL.Core/LBoL.Core.Randoms/RarityWeightTable.cs",
+      "src/LBoL.Core/LBoL.Core.SaveData/GameRunSaveData.cs",
+      "src/LBoL.Core/LBoL.Core.SaveData/HintStatusSaveData.cs",
+      "src/LBoL.Core/LBoL.Core.StatusEffects/StatusEffect.cs",
+      "src/LBoL.Core/LBoL.Core.Units/EnemyUnit.cs",
+      "src/LBoL.Core/LBoL.Core.Units/PlayerUnit.cs",
+      "src/LBoL.Core/LBoL.Core.Units/UltimateSkill.cs",
+      "src/LBoL.Core/LBoL.Core/Exhibit.cs",
+      "src/LBoL.Core/LBoL.Core/GameEntity.cs",
+      "src/LBoL.Core/LBoL.Core/GameRunController.cs",
+      "src/LBoL.Core/LBoL.Core/Stage.cs",
+      "src/LBoL.Core/LBoL.Core/TypeFactory.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Adventures.Common/NarumiOfferCard.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Adventures.Shared23/BackgroundDancers.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Adventures.Shared23/JunkoColorless.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Adventures.Stage1/AssistKagerou.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Adventures.Stage1/KeineSales.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Adventures.Stage1/MikeInvest.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Adventures.Stage1/ParseeJealousy.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Adventures.Stage1/YoumuDelivery.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Adventures.Stage2/RemiliaMeet.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Adventures.Stage3/DoremyPortal.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Adventures/Debut.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Adventures/RinnosukeTrade.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Adventures/SumirekoGathering.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Character.Marisa/MarisaEat.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Character.Marisa/Potion.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Character.Reimu/YinyangXueyin.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Character.Sakuya/RSakuyaU2.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Character.Sakuya/UnlockableCard.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Neutral.NoColor/MoonWorld.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Neutral.Red/MeihongPower.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Neutral.White/ShenziWake.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Other.Misfortune/YuyukoMisfortune.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.EnemyUnits.Normal/Guihuo.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Adventure/JingQiXi.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Adventure/YizangnuoWuzhi.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/JingwanMudan.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/SunhuaiHufu.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Rare/FeixiangJian.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Rare/YuekuangQiang.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Uncommon/DiyinLeigu.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Uncommon/Tnt.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Neutral.White/MoonWorldSe.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.I10N/L10nManager.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.ExtraWidgets/SelectBaseManaWidget.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/BattleManaPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/CardDetailPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/CardUi.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/GameResultPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/MainMenuPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/MuseumPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/MusicRoomPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/NazrinDetectPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/SettingPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/StartGamePanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/SystemBoard.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/VnPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Transitions/BossExhibitTransition.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Widgets/CardWidget.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Widgets/CharacterToggleWidget.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Widgets/ProfileWidget.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Widgets/StartSetupWidget.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.Units/UnitView.cs",
+      "src/LBoL.Presentation/LBoL.Presentation/GameMaster.cs",
+      "src/LBoL.Presentation/LBoL.Presentation/YukariRoom.cs"
+    ],
+    "removed": [],
+    "renamed": []
+  }
+}

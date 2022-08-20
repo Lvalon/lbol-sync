@@ -33,8 +33,8 @@ public sealed class NarumiOfferCard : Adventure
 		GameRun.GainMaxHp(1);
 	}
 
-	[RuntimeCommand("cotinueUncommon", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("cotinueUncommon", "")]
 	public void CotinueUncommon()
 	{
 		GameRun.GainMaxHp(5, triggerVisual: false);

@@ -4,7 +4,7 @@ namespace LBoL.Core.Dialogs;
 
 public class DialogProgram : ScriptableObject
 {
-	[SerializeField]
 	[HideInInspector]
+	[SerializeField]
 	public byte[] bytes;
 }

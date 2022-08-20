@@ -119,8 +119,8 @@ public abstract class UltimateSkill : GameEntity
 	[LocalizeProperty(IsRequired = false)]
 	public string Title { get; internal set; }
 
-	[LocalizeProperty(IsRequired = false)]
 	[UsedImplicitly]
+	[LocalizeProperty(IsRequired = false)]
 	public string Content { get; internal set; }
 
 	public bool TurnAvailable { get; internal set; }
@@ -155,6 +155,11 @@ public abstract class UltimateSkill : GameEntity
 				NotifyChanged();
 			}
 		}
+	}
+
+	public override void Relocalize()
+	{
+		TypeFactory<UltimateSkill>.Localize(this);
 	}
 
 	public override void Initialize()

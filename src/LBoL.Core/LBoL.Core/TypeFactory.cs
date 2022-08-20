@@ -20,7 +20,7 @@ internal static class TypeFactory<T> where T : class
 
 	public static IEnumerable<Type> AllTypes => TypeDict.Values;
 
-	private static void Localize(T obj)
+	internal static void Localize(T obj)
 	{
 		if (_typeLocalizers.TryGetValue(obj.GetType().Name, out var value))
 		{

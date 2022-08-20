@@ -23,22 +23,20 @@ public sealed class RarityWeightTable
 
 	public static readonly RarityWeightTable OnlyRare = new RarityWeightTable(0f, 0f, 1f, 0f);
 
-	public static readonly RarityWeightTable OnlyLegendary = new RarityWeightTable(0f, 0f, 0f, 1f);
-
 	public float Common { get; }
 
 	public float Uncommon { get; }
 
 	public float Rare { get; }
 
-	public float Legendary { get; }
+	public float Mythic { get; }
 
-	public RarityWeightTable(float common, float uncommon, float rare, float legendary)
+	public RarityWeightTable(float common, float uncommon, float rare, float mythic)
 	{
 		Common = common;
 		Uncommon = uncommon;
 		Rare = rare;
-		Legendary = legendary;
+		Mythic = mythic;
 	}
 
 	public float WeightFor(Rarity rarity)
@@ -48,20 +46,13 @@ public sealed class RarityWeightTable
 			Rarity.Common => Common, 
 			Rarity.Uncommon => Uncommon, 
 			Rarity.Rare => Rare, 
-			Rarity.Mythic => Legendary, 
+			Rarity.Mythic => Mythic, 
 			_ => throw new ArgumentOutOfRangeException("rarity", rarity, null), 
 		};
 	}
 
-	public static RarityWeightTable Only(Rarity rarity)
+	public override string ToString()
 	{
-		return rarity switch
-		{
-			Rarity.Common => OnlyCommon, 
-			Rarity.Uncommon => OnlyUncommon, 
-			Rarity.Rare => OnlyRare, 
-			Rarity.Mythic => OnlyLegendary, 
-			_ => throw new ArgumentOutOfRangeException("rarity", rarity, null), 
-		};
+		return $"RarityWeightTable common=[{Common}], uncommon=[{Uncommon}], rare=[{Rare}], mythic=[{Mythic}]";
 	}
 }

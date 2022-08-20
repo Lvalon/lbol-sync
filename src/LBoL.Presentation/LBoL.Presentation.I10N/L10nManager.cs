@@ -71,4 +71,9 @@ public class L10nManager : Singleton<L10nManager>
 			await ReloadAsync();
 		}
 	}
+
+	public static async UniTask ReloadLocalization()
+	{
+		await ReloadAsync();
+	}
 }

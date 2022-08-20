@@ -14,8 +14,8 @@ public class StartSetupWidget : MonoBehaviour
 	[SerializeField]
 	private Button button;
 
-	[FormerlySerializedAs("spellCardIcon")]
 	[SerializeField]
+	[FormerlySerializedAs("spellCardIcon")]
 	private Image usIcon;
 
 	[SerializeField]

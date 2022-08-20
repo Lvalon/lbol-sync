@@ -17,6 +17,9 @@ public sealed class FeixiangJian : Exhibit
 	private IEnumerable<BattleAction> OnPlayerTurnStarted(UnitEventArgs args)
 	{
 		NotifyActivating();
-		yield return new DamageAction(Owner, Battle.EnemyGroup.Alives, DamageInfo.Reaction(Value1), "ExhFeixiang");
+		if (!Battle.BattleShouldEnd)
+		{
+			yield return new DamageAction(Owner, Battle.EnemyGroup.Alives, DamageInfo.Reaction(Value1), "ExhFeixiang");
+		}
 	}
 }

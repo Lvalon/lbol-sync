@@ -68,8 +68,8 @@ public sealed class RinnosukeTrade : Adventure
 		return Mathf.RoundToInt((float)Mathf.RoundToInt((float)num * num2) * 60f / 100f);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("trade", "")]
+	[UsedImplicitly]
 	public IEnumerator Trade(int index)
 	{
 		LoseExhibit("WaijieYanjing");

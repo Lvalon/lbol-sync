@@ -123,6 +123,11 @@ public abstract class Stage : GameEntity
 
 	protected CardWeightTable ShopToolCardWeight { get; set; } = CardWeightTable.OnlyTool;
 
+	public override void Relocalize()
+	{
+		TypeFactory<Stage>.Localize(this);
+	}
+
 	public override void Initialize()
 	{
 		base.Initialize();

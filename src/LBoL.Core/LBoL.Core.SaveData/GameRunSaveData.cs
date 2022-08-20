@@ -88,6 +88,8 @@ public sealed class GameRunSaveData
 
 	public List<CardWeightFactorSaveData> CardRewardWeightFactors = new List<CardWeightFactorSaveData>();
 
+	public bool CardRewardDecreaseRepeatRare;
+
 	[UsedImplicitly]
 	public List<ExhibitSaveData> Exhibits = new List<ExhibitSaveData>();
 
@@ -105,7 +107,7 @@ public sealed class GameRunSaveData
 	[CanBeNull]
 	public MapNodeSaveData EnteringNode;
 
-	[CanBeNull]
 	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitDefaults)]
+	[CanBeNull]
 	public StationType? EnteredStationType;
 }

@@ -91,9 +91,9 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private float _poseTimer;
 
-	private const float PoseMin = 25f;
+	private const float PoseMin = 30f;
 
-	private const float PoseMax = 30f;
+	private const float PoseMax = 36f;
 
 	private ChatWidget _chatWidget;
 
@@ -1336,7 +1336,11 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private void StartPosing()
 	{
-		_poseTimer = UnityEngine.Random.Range(25f, 30f);
+		_poseTimer = UnityEngine.Random.Range(30f, 36f);
+		if (Time.timeScale > 0f)
+		{
+			_poseTimer *= Time.timeScale;
+		}
 		_posing = true;
 	}
 

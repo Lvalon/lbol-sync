@@ -14,8 +14,8 @@ public sealed class RSakuyaU2 : Card
 {
 	private bool trigger;
 
-	[UsedImplicitly]
 	[LocalizeProperty(IsDecorated = true)]
+	[UsedImplicitly]
 	private string ExtraDescription1 { get; set; }
 
 	protected override string GetBaseDescription()

@@ -9,8 +9,8 @@ public abstract class GapOption
 {
 	public abstract GapOptionType Type { get; }
 
-	[LocalizeProperty]
 	[UsedImplicitly]
+	[LocalizeProperty]
 	public string Name { get; internal set; }
 
 	[UsedImplicitly]

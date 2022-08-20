@@ -125,8 +125,8 @@ public abstract class EnemyUnit : Unit
 		}
 	}
 
-	[UsedImplicitly]
 	[LocalizeProperty(Name = "Move")]
+	[UsedImplicitly]
 	internal string[] Moves { get; set; }
 
 	internal override GameEventPriority DefaultEventPriority => (GameEventPriority)Config.Order;
@@ -178,6 +178,11 @@ public abstract class EnemyUnit : Unit
 	public new IEnemyUnitView View { get; private set; }
 
 	public event Action<EnemyUnit> IntentionsChanged;
+
+	public override void Relocalize()
+	{
+		TypeFactory<EnemyUnit>.Localize(this);
+	}
 
 	private static string GetRandomGun(IReadOnlyList<string> guns)
 	{

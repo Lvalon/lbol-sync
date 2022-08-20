@@ -16,7 +16,7 @@ public sealed class YuyukoMisfortune : Card
 
 	private IEnumerable<BattleAction> OnCardUsed(CardUsingEventArgs args)
 	{
-		if (Battle.Player.IsInTurn && Zone == CardZone.Hand && args.Card != this)
+		if (!Battle.BattleShouldEnd && Battle.Player.IsInTurn && Zone == CardZone.Hand && args.Card != this)
 		{
 			NotifyActivating();
 			yield return LoseLifeAction(Value1);

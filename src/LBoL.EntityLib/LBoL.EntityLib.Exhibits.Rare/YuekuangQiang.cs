@@ -3,6 +3,7 @@ using JetBrains.Annotations;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
+using LBoL.Core.Units;
 
 namespace LBoL.EntityLib.Exhibits.Rare;
 
@@ -16,10 +17,14 @@ public sealed class YuekuangQiang : Exhibit
 
 	private IEnumerable<BattleAction> OnCardDiscarded(CardEventArgs args)
 	{
-		if (Battle.Player.IsInTurn)
+		if (!Battle.BattleShouldEnd && Battle.Player.IsInTurn)
 		{
-			NotifyActivating();
-			yield return new DamageAction(Battle.Player, Battle.RandomAliveEnemy, DamageInfo.Reaction(Value1), "ExhYuekuang");
+			EnemyUnit randomAliveEnemy = Battle.RandomAliveEnemy;
+			if (randomAliveEnemy != null)
+			{
+				NotifyActivating();
+				yield return new DamageAction(Battle.Player, randomAliveEnemy, DamageInfo.Reaction(Value1), "ExhYuekuang");
+			}
 		}
 	}
 }

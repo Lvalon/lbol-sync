@@ -276,6 +276,11 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 		}
 	}
 
+	public override void Relocalize()
+	{
+		TypeFactory<StatusEffect>.Localize(this);
+	}
+
 	public virtual bool Stack(StatusEffect other)
 	{
 		if (!IsStackable)

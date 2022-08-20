@@ -82,8 +82,8 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	[SerializeField]
 	private TextMeshProUGUI cardCountText;
 
-	[Header("展品面板引用")]
 	[SerializeField]
+	[Header("展品面板引用")]
 	private RectTransform exhibitsRoot;
 
 	[SerializeField]
@@ -123,24 +123,24 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	[SerializeField]
 	private RectTransform enemiesRoot;
 
-	[SerializeField]
 	[FormerlySerializedAs("exhibitwidgetSpaceX")]
+	[SerializeField]
 	private float exhibitWidgetSpaceX;
 
-	[SerializeField]
 	[FormerlySerializedAs("exhibitwidgetSpaceY")]
+	[SerializeField]
 	private float exhibitWidgetSpaceY;
 
 	[FormerlySerializedAs("exhibitwidgetRowMax")]
 	[SerializeField]
 	private int exhibitWidgetRowMax;
 
-	[SerializeField]
 	[FormerlySerializedAs("ManaFilterList")]
+	[SerializeField]
 	private AssociationList<ManaColor, Toggle> manaFilterList;
 
-	[SerializeField]
 	[FormerlySerializedAs("TypeFilterList")]
+	[SerializeField]
 	private AssociationList<CardType, Toggle> typeFilterList;
 
 	[SerializeField]

@@ -111,6 +111,11 @@ public abstract class Exhibit : GameEntity, INotifyActivating
 
 	public event Action Activating;
 
+	public override void Relocalize()
+	{
+		TypeFactory<Exhibit>.Localize(this);
+	}
+
 	public override void Initialize()
 	{
 		base.Initialize();

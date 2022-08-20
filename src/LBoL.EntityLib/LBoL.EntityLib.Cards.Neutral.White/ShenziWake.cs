@@ -36,5 +36,9 @@ public sealed class ShenziWake : Card
 			selectedCard.IsExile = true;
 			yield return new AddCardsToHandAction(selectedCard);
 		}
+		else
+		{
+			yield return PerformAction.Chat(Battle.Player, "ErrorChat.NoCardByMama".Localize(), 3f);
+		}
 	}
 }

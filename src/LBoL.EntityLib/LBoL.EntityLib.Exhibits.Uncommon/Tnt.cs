@@ -17,7 +17,7 @@ public sealed class Tnt : Exhibit
 
 	private IEnumerable<BattleAction> OnPlayerTurnStarted(GameEventArgs args)
 	{
-		if (Counter > 0)
+		if (!Battle.BattleShouldEnd && Counter > 0)
 		{
 			int counter = Counter - 1;
 			Counter = counter;

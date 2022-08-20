@@ -20,12 +20,12 @@ public sealed class DrinkTea : GapOption
 
 	public int AdditionalCardReward { get; internal set; }
 
-	[LocalizeProperty(Name = "AdditionalHeal")]
 	[UsedImplicitly]
+	[LocalizeProperty(Name = "AdditionalHeal")]
 	internal string AdditionalHealText { get; set; }
 
-	[LocalizeProperty(Name = "AdditionalPower")]
 	[UsedImplicitly]
+	[LocalizeProperty(Name = "AdditionalPower")]
 	internal string AdditionalPowerText { get; set; }
 
 	[LocalizeProperty(Name = "AdditionalCardReward")]

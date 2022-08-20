@@ -13,6 +13,7 @@ public sealed class YinyangXueyin : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
+		yield return SacrificeAction(Value2);
 		yield return BuffAction<YinyangXueyinSe>(Value1);
 	}
 }

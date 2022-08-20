@@ -36,8 +36,8 @@ public sealed class YoumuDelivery : Adventure
 		storage.SetValue("$bingName", sadinYuebing.Name);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("morphCards", "")]
+	[UsedImplicitly]
 	public void MorphCards()
 	{
 		Card[] array = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(new RarityWeightTable(1f, 0.6f, 0.06f, 0f), OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), 1, applyFactors: true, (CardConfig config) => config.Colors.Count > 1);

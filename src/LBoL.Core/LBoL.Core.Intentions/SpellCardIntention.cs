@@ -10,8 +10,8 @@ public sealed class SpellCardIntention : Intention
 {
 	public override IntentionType Type => IntentionType.SpellCard;
 
-	[LocalizeProperty(IsDecorated = true)]
 	[UsedImplicitly]
+	[LocalizeProperty(IsDecorated = true)]
 	private string DamageDescription { get; set; }
 
 	[LocalizeProperty(IsDecorated = true)]

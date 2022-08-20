@@ -155,6 +155,11 @@ public abstract class PlayerUnit : Unit
 
 	public GameEvent<PowerEventArgs> PowerLost { get; } = new GameEvent<PowerEventArgs>();
 
+	public override void Relocalize()
+	{
+		TypeFactory<PlayerUnit>.Localize(this);
+	}
+
 	public override void Initialize()
 	{
 		base.Initialize();

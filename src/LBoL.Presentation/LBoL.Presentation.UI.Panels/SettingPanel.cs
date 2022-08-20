@@ -68,8 +68,8 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	[SerializeField]
 	private Button backgroundHideButton;
 
-	[SerializeField]
 	[Header("分页栏引用")]
+	[SerializeField]
 	private List<CanvasGroup> tabs;
 
 	[SerializeField]
@@ -81,8 +81,8 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	[SerializeField]
 	private Button reenterStationButton;
 
-	[SerializeField]
 	[Header("偏好设置引用")]
+	[SerializeField]
 	private Transform keyWordParent;
 
 	[SerializeField]
@@ -103,8 +103,8 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	[SerializeField]
 	private TMP_Dropdown hintLevelDropdown;
 
-	[Header("按键设置引用")]
 	[SerializeField]
+	[Header("按键设置引用")]
 	private TextMeshProUGUI hintDebug;
 
 	private (int x, int y)[] _resolutions;
@@ -494,7 +494,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	{
 		if (sfxPlaying)
 		{
-			sfxTimer -= Time.deltaTime;
+			sfxTimer -= Time.unscaledDeltaTime;
 			if (sfxTimer < 0f)
 			{
 				sfxTimer = 0.5f;
@@ -503,7 +503,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		}
 		if (uiPlaying)
 		{
-			uiTimer -= Time.deltaTime;
+			uiTimer -= Time.unscaledDeltaTime;
 			if (uiTimer < 0f)
 			{
 				uiTimer = 0.5f;

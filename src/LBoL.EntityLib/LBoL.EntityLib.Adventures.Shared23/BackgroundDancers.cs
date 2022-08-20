@@ -56,8 +56,8 @@ public sealed class BackgroundDancers : Adventure
 		storage.SetValue("$power", _power);
 	}
 
-	[RuntimeCommand("rollOptions", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("rollOptions", "")]
 	public void RollOptions()
 	{
 		for (int i = 0; i < 6; i++)
@@ -82,8 +82,8 @@ public sealed class BackgroundDancers : Adventure
 		Storage.SetValue("$option3Dialogue", _optionDialogues[_optionIndices[2]]);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("selectOption", "")]
+	[UsedImplicitly]
 	public IEnumerator SelectOption(int index)
 	{
 		switch (_optionIndices[index - 1])

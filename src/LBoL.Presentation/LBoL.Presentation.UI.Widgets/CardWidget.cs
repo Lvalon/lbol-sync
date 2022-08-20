@@ -6,6 +6,7 @@ using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Cards;
 using LBoL.Core.SaveData;
+using LBoL.Presentation.I10N;
 using LBoL.Presentation.UI.Panels;
 using TMPro;
 using UnityEngine;
@@ -73,8 +74,8 @@ public class CardWidget : MonoBehaviour
 		new TooltipPosition(TooltipDirection.Left, TooltipAlignment.Min)
 	};
 
-	[SerializeField]
 	[Header("组件引用")]
+	[SerializeField]
 	private TextMeshProUGUI nameText;
 
 	[SerializeField]
@@ -441,11 +442,13 @@ public class CardWidget : MonoBehaviour
 
 	private void OnEnable()
 	{
+		L10nManager.LocaleChanged += OnLocaleChanged;
 		GameMaster.SettingsChanged += OnSettingsChanged;
 	}
 
 	private void OnDisable()
 	{
+		L10nManager.LocaleChanged -= OnLocaleChanged;
 		GameMaster.SettingsChanged -= OnSettingsChanged;
 		HideTooltip();
 	}
@@ -479,6 +482,15 @@ public class CardWidget : MonoBehaviour
 	{
 		card.PropertyChanged -= OnPropertyChanged;
 		card.Activating -= OnActivating;
+	}
+
+	private void OnLocaleChanged()
+	{
+		if (_card != null)
+		{
+			_card.Relocalize();
+			_changed = true;
+		}
 	}
 
 	private void OnSettingsChanged(GameSettingsSaveData settings)

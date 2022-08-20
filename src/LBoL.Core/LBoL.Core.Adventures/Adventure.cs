@@ -96,29 +96,29 @@ public abstract class Adventure
 		GameRun.Damage(damage, DamageType.HpLose, isSelf, triggerVisual: true);
 	}
 
-	[RuntimeCommand("heal", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("heal", "")]
 	public void Heal(int heal, string audioName = null)
 	{
 		GameRun.Heal(heal, triggerVisual: true, audioName);
 	}
 
-	[RuntimeCommand("healPercentage", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("healPercentage", "")]
 	public void HealPercentage(int percentage)
 	{
 		GameRun.Heal(Mathf.RoundToInt((float)(GameRun.Player.MaxHp * percentage) / 100f));
 	}
 
-	[RuntimeCommand("healToMax", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("healToMax", "")]
 	public void HealToMax(string audioName = null)
 	{
 		GameRun.HealToMaxHp(triggerVisual: true, audioName);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("gainMaxHp", "")]
+	[UsedImplicitly]
 	public void GainMaxHp(int maxHp, bool stats = true)
 	{
 		GameRun.GainMaxHp(maxHp, triggerVisual: true, stats);
@@ -131,8 +131,8 @@ public abstract class Adventure
 		GameRun.LoseMaxHp(maxHp, triggerVisual: true);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("gainMoney", "")]
+	[UsedImplicitly]
 	public void GainMoney(int money)
 	{
 		GameRun.GainMoney(money, triggerVisual: true, new VisualSourceData
@@ -155,22 +155,22 @@ public abstract class Adventure
 		GameRun.LoseMoney(money);
 	}
 
-	[RuntimeCommand("gainPower", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("gainPower", "")]
 	public void GainPower(int power)
 	{
 		GameRun.GainPower(power);
 	}
 
-	[RuntimeCommand("losePower", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("losePower", "")]
 	public void LosePower(int power)
 	{
 		GameRun.LosePower(power);
 	}
 
-	[RuntimeCommand("gainCards", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("gainCards", "")]
 	public void GainCards(params string[] names)
 	{
 		GameRun.AddDeckCards(names.Select(Library.CreateCard), triggerVisual: true, new VisualSourceData
@@ -180,8 +180,8 @@ public abstract class Adventure
 		});
 	}
 
-	[RuntimeCommand("gainExhibit", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("gainExhibit", "")]
 	public IEnumerator GainExhibitRunner(string name, int optionIndex = -1)
 	{
 		return GameRun.GainExhibitRunner(Library.CreateExhibit(name), triggerVisual: true, new VisualSourceData
@@ -206,8 +206,8 @@ public abstract class Adventure
 		}
 	}
 
-	[RuntimeCommand("upgradeDeckCards", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("upgradeDeckCards", "")]
 	public IEnumerator UpgradeDeckCards(string description, bool canCancel = false)
 	{
 		UpgradeCardInteraction interaction = new UpgradeCardInteraction(GameRun.BaseDeck.Where((Card c) => c.CanUpgrade))
@@ -222,8 +222,8 @@ public abstract class Adventure
 		}
 	}
 
-	[RuntimeCommand("removeDeckCards", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("removeDeckCards", "")]
 	public IEnumerator RemoveDeckCards(string description, int min, int max, bool canCancel = false)
 	{
 		SelectCardInteraction interaction = new SelectCardInteraction(min, max, GameRun.BaseDeckWithOutUnremovable)
@@ -300,8 +300,8 @@ public abstract class Adventure
 		});
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("selectCards", "")]
+	[UsedImplicitly]
 	public IEnumerator SelectCards(params string[] cardList)
 	{
 		List<Card> list = new List<Card>();

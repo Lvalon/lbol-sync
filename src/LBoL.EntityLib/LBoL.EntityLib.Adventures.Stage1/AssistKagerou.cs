@@ -15,8 +15,8 @@ public sealed class AssistKagerou : Adventure
 		storage.SetValue("$wolfFurName", wolfFur.Name);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("exhibitReward", "")]
+	[UsedImplicitly]
 	private void RewardExhibit()
 	{
 		string id = Stage.GetEliteEnemyExhibit().Config.Id;

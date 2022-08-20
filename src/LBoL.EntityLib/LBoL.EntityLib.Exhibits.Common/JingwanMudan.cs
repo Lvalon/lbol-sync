@@ -17,16 +17,19 @@ public sealed class JingwanMudan : Exhibit
 
 	private IEnumerable<BattleAction> OnManaConsumed(ManaEventArgs args)
 	{
-		Counter += args.Value.Red;
-		Counter += args.Value.Philosophy;
-		(int result, int remainder) tuple = Counter.DivRem(Value1);
-		int item = tuple.result;
-		int item2 = tuple.remainder;
-		Counter = item2;
-		if (item != 0)
+		if (!Battle.BattleShouldEnd)
 		{
-			NotifyActivating();
-			yield return new DamageAction(Owner, Battle.EnemyGroup.Alives, DamageInfo.Reaction(Value2), "ExhMudan");
+			Counter += args.Value.Red;
+			Counter += args.Value.Philosophy;
+			(int result, int remainder) tuple = Counter.DivRem(Value1);
+			int item = tuple.result;
+			int item2 = tuple.remainder;
+			Counter = item2;
+			if (item != 0)
+			{
+				NotifyActivating();
+				yield return new DamageAction(Owner, Battle.EnemyGroup.Alives, DamageInfo.Reaction(Value2), "ExhMudan");
+			}
 		}
 	}
 

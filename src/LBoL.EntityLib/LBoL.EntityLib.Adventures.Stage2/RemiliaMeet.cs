@@ -55,8 +55,8 @@ public sealed class RemiliaMeet : Adventure
 		GameRun.AddDeckCards(list2, triggerVisual: true);
 	}
 
-	[RuntimeCommand("deal", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("deal", "")]
 	public void Deal()
 	{
 		GameRun.LoseExhibit(GameRun.Player.GetExhibit<Yuhangfu>());

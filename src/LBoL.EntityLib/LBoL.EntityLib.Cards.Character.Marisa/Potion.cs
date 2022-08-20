@@ -12,6 +12,20 @@ public sealed class Potion : Card
 {
 	public override IEnumerable<BattleAction> OnDraw()
 	{
+		return EnterHandReactor();
+	}
+
+	public override IEnumerable<BattleAction> OnMove(CardZone srcZone, CardZone dstZone)
+	{
+		if (dstZone != CardZone.Hand)
+		{
+			return null;
+		}
+		return EnterHandReactor();
+	}
+
+	private IEnumerable<BattleAction> EnterHandReactor()
+	{
 		if (!Battle.BattleShouldEnd)
 		{
 			yield return new GainManaAction(Mana);

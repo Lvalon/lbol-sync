@@ -26,7 +26,7 @@ public sealed class DiyinLeigu : Exhibit
 
 	private IEnumerable<BattleAction> OnCardUsed(CardUsingEventArgs args)
 	{
-		if (Owner.IsInTurn && args.Card.CardType == CardType.Defense)
+		if (!Battle.BattleShouldEnd && Owner.IsInTurn && args.Card.CardType == CardType.Defense)
 		{
 			Counter = (Counter + 1) % Value1;
 			if (Counter == 0)

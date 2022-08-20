@@ -70,6 +70,8 @@ public abstract class GameEntity : IInitializable, INotifyChanged
 
 	public event Action PropertyChanged;
 
+	public abstract void Relocalize();
+
 	protected virtual string GetBaseDescription()
 	{
 		return BaseDescription;

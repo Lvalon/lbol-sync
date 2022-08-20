@@ -20,8 +20,8 @@ public class MainMenuPanel : UiPanel
 	[SerializeField]
 	private TextMeshProUGUI versionText;
 
-	[SerializeField]
 	[FormerlySerializedAs("saveDataNameText")]
+	[SerializeField]
 	private TextMeshProUGUI profileNameText;
 
 	[SerializeField]
@@ -39,8 +39,8 @@ public class MainMenuPanel : UiPanel
 	[SerializeField]
 	private Button abandonGameButton;
 
-	[Header("动画组件引用")]
 	[SerializeField]
+	[Header("动画组件引用")]
 	private Transform mainMenuButtonGroup;
 
 	[SerializeField]

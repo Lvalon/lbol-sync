@@ -26,6 +26,7 @@ public sealed class MoonWorldSe : StatusEffect
 			if (list.Count > 0)
 			{
 				Card card = list.Sample(GameRun.BattleRng);
+				card.NotifyActivating();
 				card.SetKeyword(Keyword.Purified, value: true);
 				list.Remove(card);
 				continue;
@@ -33,6 +34,7 @@ public sealed class MoonWorldSe : StatusEffect
 			if (list2.Count > 0)
 			{
 				Card card2 = list2.Sample(GameRun.BattleRng);
+				card2.NotifyActivating();
 				card2.SetKeyword(Keyword.Purified, value: true);
 				list2.Remove(card2);
 				continue;

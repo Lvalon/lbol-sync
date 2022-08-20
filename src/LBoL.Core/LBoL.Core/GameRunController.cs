@@ -35,11 +35,15 @@ public sealed class GameRunController
 
 	private IMapModeOverrider _activeMapModeOverrider;
 
-	private Dictionary<string, float> _cardRewardWeightFactors;
-
 	private float _cardRareWeightFactor;
 
-	private const float CardRareFactorDefaultValue = 0.95f;
+	private Dictionary<string, float> _cardRewardWeightFactors;
+
+	private bool _cardRewardDecreaseRepeatRare;
+
+	private const float CardRewardDecreaseRepeatRareMultiplier = 0.1f;
+
+	private const float CardRareFactorDefaultValue = 0.9f;
 
 	private const float CardRareFactorIncrement = 0.01f;
 
@@ -299,7 +303,7 @@ public sealed class GameRunController
 			}
 		}
 		_cardRewardWeightFactors = new Dictionary<string, float>();
-		_cardRareWeightFactor = 0.95f;
+		_cardRareWeightFactor = 0.9f;
 		foreach (Card item6 in BaseDeck)
 		{
 			item6.GameRun = this;
@@ -828,19 +832,19 @@ public sealed class GameRunController
 			{
 				0 => 0.9f, 
 				1 => 0.9f, 
-				2 => 1.2f, 
-				3 => 1.5f, 
-				4 => 1.8f, 
+				2 => 1.1f, 
+				3 => 1.3f, 
+				4 => 1.5f, 
 				_ => throw new InvalidDataException($"Invalid cost pattern {cost} of card '{config.Id}'"), 
 			}, 
 			2 => cost.GetValue(cost.MaxTrivialColor) switch
 			{
-				0 => 1.4f, 
-				1 => 1.4f, 
-				2 => 1.8f, 
+				0 => 1.2f, 
+				1 => 1.2f, 
+				2 => 1.5f, 
 				_ => throw new InvalidDataException($"Invalid cost pattern {cost} of card '{config.Id}'"), 
 			}, 
-			3 => 2.2f, 
+			3 => 1.8f, 
 			_ => throw new InvalidDataException($"Invalid cost pattern {cost} of card '{config.Id}'"), 
 		};
 		float num2 = 1f;
@@ -925,6 +929,15 @@ public sealed class GameRunController
 
 	internal Card[] GetRewardCards(CardWeightTable charaWeightTable, CardWeightTable friendWeightTable, CardWeightTable neutralWeightTable, CardWeightTable weightTable, int count)
 	{
+		if (_cardRewardDecreaseRepeatRare)
+		{
+			Debug.Log($"reward decrease = true, chara: {charaWeightTable} => {ModifyRare(charaWeightTable, 0.1f)}");
+			charaWeightTable = ModifyRare(charaWeightTable, 0.1f);
+			friendWeightTable = ModifyRare(friendWeightTable, 0.1f);
+			neutralWeightTable = ModifyRare(neutralWeightTable, 0.1f);
+			weightTable = ModifyRare(weightTable, 0.1f);
+			_cardRewardDecreaseRepeatRare = false;
+		}
 		List<Card> cards = new List<Card>();
 		if (count > 0)
 		{
@@ -948,7 +961,8 @@ public sealed class GameRunController
 		}
 		if (cards.Any((Card c) => c.Config.Rarity == Rarity.Rare))
 		{
-			_cardRareWeightFactor = 0.95f;
+			_cardRewardDecreaseRepeatRare = true;
+			_cardRareWeightFactor = 0.9f;
 		}
 		else
 		{
@@ -966,6 +980,12 @@ public sealed class GameRunController
 			UpgradeNewDeckCardOnFlags(item2);
 		}
 		return cards.ToArray();
+		static CardWeightTable ModifyRare(CardWeightTable table, float rareMultiplier)
+		{
+			RarityWeightTable rarityTable = table.RarityTable;
+			float rare = rarityTable.Rare;
+			return table.WithRarity(rarityTable.WithRare(rare * rareMultiplier));
+		}
 	}
 
 	internal Card[] GetShopCards(CardWeightTable atkWeightTable, CardWeightTable defWeightTable, CardWeightTable sklWeightTable, CardWeightTable ablWeightTable, int count)
@@ -1671,6 +1691,7 @@ public sealed class GameRunController
 			Id = kv.Key,
 			Value = kv.Value
 		}).ToList();
+		gameRunSaveData.CardRewardDecreaseRepeatRare = _cardRewardDecreaseRepeatRare;
 		gameRunSaveData.ShiningExhibitPool = ShiningExhibitPool.Select((Type e) => e.Name).ToList();
 		gameRunSaveData.ExhibitPool = ExhibitPool.Select((Type e) => e.Name).ToList();
 		gameRunSaveData.AdventureHistory = AdventureHistory.Select((Type t) => t.Name).ToList();
@@ -1784,6 +1805,7 @@ public sealed class GameRunController
 		{
 			gameRunController._cardRewardWeightFactors.TryAdd(cardRewardWeightFactor.Id, cardRewardWeightFactor.Value);
 		}
+		gameRunController._cardRewardDecreaseRepeatRare = data.CardRewardDecreaseRepeatRare;
 		gameRunController.ShiningExhibitPool = data.ShiningExhibitPool.Select(TypeFactory<Exhibit>.GetType).ToList();
 		gameRunController.ExhibitPool = data.ExhibitPool.Select(TypeFactory<Exhibit>.GetType).ToList();
 		foreach (string item3 in data.AdventureHistory)

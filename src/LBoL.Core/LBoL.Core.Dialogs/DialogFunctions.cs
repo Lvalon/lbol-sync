@@ -38,36 +38,36 @@ public class DialogFunctions
 		return stringBuilder.ToString();
 	}
 
-	[DialogFunction("getPlayerId")]
 	[UsedImplicitly]
+	[DialogFunction("getPlayerId")]
 	public string GetPlayerId()
 	{
 		return GetGameRun().Player.Id;
 	}
 
-	[UsedImplicitly]
 	[DialogFunction("getPlayerName")]
+	[UsedImplicitly]
 	public string GetPlayerName()
 	{
 		return GetGameRun().Player.NarrativeName;
 	}
 
-	[UsedImplicitly]
 	[DialogFunction("getPlayerShortName")]
+	[UsedImplicitly]
 	public string GetPlayerShortName()
 	{
 		return GetGameRun().Player.NarrativeShortName;
 	}
 
-	[UsedImplicitly]
 	[DialogFunction("getPlayerFullName")]
+	[UsedImplicitly]
 	public string GetPlayerFullName()
 	{
 		return GetGameRun().Player.NarrativeFullName;
 	}
 
-	[UsedImplicitly]
 	[DialogFunction("hasClearBonus")]
+	[UsedImplicitly]
 	public bool HasClearBonus()
 	{
 		return GetGameRun().HasClearBonus;
@@ -87,8 +87,8 @@ public class DialogFunctions
 		return GetGameRun().Difficulty == GameDifficulty.Normal;
 	}
 
-	[DialogFunction("isHard")]
 	[UsedImplicitly]
+	[DialogFunction("isHard")]
 	public bool IsHard()
 	{
 		return GetGameRun().Difficulty == GameDifficulty.Hard;
@@ -101,15 +101,15 @@ public class DialogFunctions
 		return GetGameRun().Difficulty == GameDifficulty.Lunatic;
 	}
 
-	[DialogFunction("hasExhibit")]
 	[UsedImplicitly]
+	[DialogFunction("hasExhibit")]
 	public bool HasExhibit(string id)
 	{
 		return GetGameRun().Player.HasExhibit(id);
 	}
 
-	[UsedImplicitly]
 	[DialogFunction("hasTrueEndProvider")]
+	[UsedImplicitly]
 	public bool HasTrueEndProvider()
 	{
 		return GetGameRun().TrueEndingProviders.NotEmpty();
@@ -161,8 +161,8 @@ public class DialogFunctions
 		return GetGameRun().Player.Power;
 	}
 
-	[UsedImplicitly]
 	[DialogFunction("hasPower")]
+	[UsedImplicitly]
 	public bool HasPower(int power)
 	{
 		return GetGameRun().Player.Power >= power;
@@ -175,8 +175,8 @@ public class DialogFunctions
 		return GetGameRun().AdventureRng.NextInt(a, b);
 	}
 
-	[UsedImplicitly]
 	[DialogFunction("getAdventureName")]
+	[UsedImplicitly]
 	public string GetAdventureName()
 	{
 		Station currentStation = GetGameRun().CurrentStation;
@@ -217,8 +217,8 @@ public class DialogFunctions
 		return GetGameRun().CurrentStage.Level;
 	}
 
-	[DialogFunction("getStationLevel")]
 	[UsedImplicitly]
+	[DialogFunction("getStationLevel")]
 	public int GetStationLevel()
 	{
 		return GetGameRun().CurrentStation.Level;

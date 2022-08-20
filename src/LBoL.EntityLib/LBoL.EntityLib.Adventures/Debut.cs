@@ -26,8 +26,8 @@ public sealed class Debut : Adventure
 		storage.SetValue("$exhibit", _exhibit.Id);
 	}
 
-	[RuntimeCommand("easyOption", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("easyOption", "")]
 	public IEnumerator EasyOption(int index)
 	{
 		switch (index)
