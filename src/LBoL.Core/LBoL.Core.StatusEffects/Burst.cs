@@ -17,12 +17,14 @@ public sealed class Burst : StatusEffect
 	[UsedImplicitly]
 	public int DamageRate { get; set; } = 2;
 
+	public override bool ForceNotShowNumber => true;
+
 	protected override void OnAdded(Unit unit)
 	{
 		HandleOwnerEvent(Owner.DamageDealing, OnDamageDealing);
 		HandleOwnerEvent(Owner.BlockShieldGaining, OnBlockShieldGaining);
 		ReactOwnerEvent(Battle.Player.TurnEnded, OnTurnEnded);
-		React(FirstGain(unit));
+		React(FirstGain(Level));
 	}
 
 	protected override void OnRemoving(Unit unit)
@@ -32,7 +34,7 @@ public sealed class Burst : StatusEffect
 
 	public override bool Stack(StatusEffect other)
 	{
-		React(StackGain(Owner));
+		React(StackGain(other.Level));
 		return base.Stack(other);
 	}
 
@@ -67,9 +69,9 @@ public sealed class Burst : StatusEffect
 		yield return new RemoveStatusEffectAction(this);
 	}
 
-	private IEnumerable<BattleAction> FirstGain(Unit unit)
+	private IEnumerable<BattleAction> FirstGain(int level = 1)
 	{
-		yield return new GainManaAction(Mana);
+		yield return new GainManaAction(Mana * level);
 		BurstDrawSe statusEffect = Owner.GetStatusEffect<BurstDrawSe>();
 		if (statusEffect != null)
 		{
@@ -78,14 +80,14 @@ public sealed class Burst : StatusEffect
 		}
 		if (Owner.IsAlive)
 		{
-			yield return PerformAction.Effect(unit, "MarisaBurstStart", 0f, "MarisaBurst");
-			yield return PerformAction.Effect(unit, "MarisaBurstLoop", 0.5f, null, 0f, PerformAction.EffectBehavior.Add);
+			yield return PerformAction.Effect(Owner, "MarisaBurstStart", 0f, "MarisaBurst");
+			yield return PerformAction.Effect(Owner, "MarisaBurstLoop", 0.5f, null, 0f, PerformAction.EffectBehavior.Add);
 		}
 	}
 
-	private IEnumerable<BattleAction> StackGain(Unit unit)
+	private IEnumerable<BattleAction> StackGain(int level = 1)
 	{
-		yield return new GainManaAction(Mana);
+		yield return new GainManaAction(Mana * level);
 		BurstDrawSe statusEffect = Owner.GetStatusEffect<BurstDrawSe>();
 		if (statusEffect != null)
 		{
@@ -94,7 +96,7 @@ public sealed class Burst : StatusEffect
 		}
 		if (Owner.IsAlive)
 		{
-			yield return PerformAction.Effect(unit, "MarisaBurstStart", 0f, "MarisaBurst");
+			yield return PerformAction.Effect(Owner, "MarisaBurstStart", 0f, "MarisaBurst");
 			yield return PerformAction.Sfx("MarisaBurst");
 		}
 	}

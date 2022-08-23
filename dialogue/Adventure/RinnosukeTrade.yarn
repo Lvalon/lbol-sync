@@ -18,47 +18,47 @@
 title: Main
 ---
 <<setAdventure {getAdventureName()}>>
-(no English text) #line:0ca9cbb
+道具交易 #line:0ca9cbb
 <<setAdventureImage "">>
 <<enemyTitle Rinnosuke>>
 <<lEnemyName Rinnosuke>>
-(no English text) #line:03aa37a
+「有啥不要的道具我可以回收」 #line:03aa37a
 <<if $canSell1>>
     <<optionExhibit 1 {$exhibit1}>>
     <<varLine option1>>
-    (no English text) #line:01e38f2
+    【交易】卖出|{$exhibit1Name}| ，获得 {$exhibit1Price} 点<sprite="Point" name="Gold"> #line:01e38f2
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
-    (no English text) #line:0de0aae
+    【无效】没有可以卖的道具了 #line:0de0aae
 <<endif>>
 <<if $canSell2>>
     <<optionExhibit 2 {$exhibit2}>>
     <<varLine option2>>
-    (no English text) #line:06c2fe7
+    【交易】卖出|{$exhibit2Name}| ，获得 {$exhibit2Price} 点<sprite="Point" name="Gold"> #line:06c2fe7
 <<else>>
     <<optionActive 2 false>>
     <<varLine option2>>
-    (no English text) #line:0cc8782
+    【无效】没有可以卖的道具了 #line:0cc8782
 <<endif>>
--> (no English text) #line:055489d
+-> {$option1} #line:055489d
     <<loseExhibit {$exhibit1}>>
     <<gainMoney {$exhibit1Price}>>
     <<jump SellSomething>>
--> (no English text) #line:02e28b1
+-> {$option2} #line:02e28b1
     <<loseExhibit {$exhibit2}>>
     <<gainMoney {$exhibit2Price}>>
     <<jump SellSomething>>
--> (no English text) #line:053c5be
+-> 【离开】无事发生 #line:053c5be
     <<jump SellNothing>>
 ===
 
 title: SellSomething
 ---
 <<lPlayerName>>
-(no English text) #line:09bbfcf
+「那就这个吧，一直感觉它没啥用」 #line:09bbfcf
 <<lEnemyName Rinnosuke>>
-(no English text) #line:06f5fec
+「确实收到了」 #line:06f5fec
 <<jump EndSell>>
 ===
 
@@ -66,10 +66,10 @@ title: SellNothing
 ---
 <<if $canSell1 || $canSell2>>
     <<lPlayerName>>
-    (no English text) #line:0cfaa58
+    「没啥想卖的，这些道具我都很喜欢」 #line:0cfaa58
 <<else>>
     <<lPlayerName>>
-    (no English text) #line:0682da0
+    「我看看，没啥能卖的呢」 #line:0682da0
 <<endif>>
 <<jump EndSell>>
 ===
@@ -80,29 +80,30 @@ title: EndSell
     <<jump Trade>>
 <<else>>
     <<lEnemyName Rinnosuke>>
-    (no English text) #line:009994f
+    「那么请走好，不送」 #line:009994f
 <<endif>>
 ===
 
 title: Trade
 ---
+<<optionExhibit 1 {$glasses}>>
 <<optionExhibit 1 {$ns}>>
 <<crossfadeAdventureImage "2" 0.2>>
 <<lEnemyName Rinnosuke>>
-(no English text) #line:0bd086d
+「哦，这个是……\n{getPlayerShortName()}小姐，你带着一个对我来说很有意义的道具」 #line:0bd086d
 <<lEnemyName Rinnosuke>>
-(no English text) #line:0bb144b
--> (no English text) #line:00db216
+「我会用一个对你来说很有作用的道具交换它」 #line:0bb144b
+-> 【同意交易】交付|{$glassesName}|，获得|{$nsName}| #line:00db216
     <<trade 1>>
     <<crossfadeAdventureImage "3" 0.2>>
     <<lEnemyName Rinnosuke>>
-    (no English text) #line:0e58d44
+    「太好了」 #line:0e58d44
     <<lPlayerName>>
-    (no English text) #line:0e77e0d
--> (no English text) #line:0431aa2
+    （这一个方盒子能有啥用，感觉被骗了） #line:0e77e0d
+-> 【离开】无事发生 #line:0431aa2
     <<crossfadeAdventureImage "4" 0.2>>
     <<lEnemyName Rinnosuke>>
-    (no English text) #line:0c159c6
+    「深受打击！」 #line:0c159c6
     <<lPlayerName>>
-    (no English text) #line:0ca56ad
+    （有这么想要那眼镜吗？） #line:0ca56ad
 ===

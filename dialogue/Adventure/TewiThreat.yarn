@@ -11,41 +11,41 @@ title: Main
 <<set $moneyLoseAll to 150>>
 <<set $moneyLosePart to 100>>
 <<setAdventure {getAdventureName()}>>
-(no English text) #line:0905985
+幸运的代价 #line:0905985
 <<setAdventureImage "">>
-(no English text) #line:05ef949
--> (no English text) #line:051369f
+{getPlayerName()}看到有一大笔金钱掉在路边。 #line:05ef949
+-> 【拿走】获得 {$moneyGain} 点<sprite="Point" name="Gold"> #line:051369f
     <<gainMoney {$moneyGain}>>
-    (no English text) #line:0d9547c
+    {getPlayerName()}捡起金钱，清点数目 #line:0d9547c
     <<crossfadeAdventureImage "2" 0.2>>
     <<enemyTitle Tewi>>
     <<lEnemyName Tewi>>
-    (no English text) #line:0373789
+    「哦，看来今天{getPlayerShortName()}小姐很走运嘛」 #line:0373789
     <<lEnemyName Tewi>>
-    (no English text) #line:0f3adf4
+    「想要好运一直伴随着自己，可要付出一点代价呢」\n（手指捏搓） #line:0f3adf4
     <<optionCard 1 RabbitFoot>>
     <<optionCard 3 Misfortune>>
-    -> (no English text) #line:05a79f6
+    -> 【全额交出】失去 {$moneyLoseAll} 点<sprite="Point" name="Gold">，获得|幸运兔脚| #line:05a79f6
         <<loseMoney {$moneyLoseAll}>>
         <<lPlayerName>>
-        (no English text) #line:0ef480f
+        「嗯，有道理。」 #line:0ef480f
         <<lEnemyName Tewi>>
-        (no English text) #line:0592bad
-        -> (no English text) #line:0c8a7ad
+        「哦！没想到客官这么上道，今晚必定会心想事成」 #line:0592bad
+        -> 【继续】 #line:0c8a7ad
             <<gainCards RabbitFoot>>
-    -> (no English text) #line:083edbe
+    -> 【交出部分】失去 {$moneyLosePart} 点<sprite="Point" name="Gold"> #line:083edbe
         <<loseMoney {$moneyLosePart}>>
         <<lPlayerName>>
-        (no English text) #line:0e5f78f
+        「好商量，见者有份」 #line:0e5f78f
         <<lPlayerName>>
-        (no English text) #line:0e34837
-    -> (no English text) #line:0522823
+        反正也是不义之财 #line:0e34837
+    -> 【拒绝勒索】厄运：|{$misfortuneName}| #line:0522823
         <<lPlayerName>>
-        (no English text) #line:0d42531
+        「居然敢敲诈到我头上来呢，想要的话凭实力来拿吧」 #line:0d42531
         <<lEnemyName Tewi>>
-        (no English text) #line:024017b
-        -> (no English text) #line:088af67
+        「那可不敢当。不过依我看，客官今晚是要霉运连连了」 #line:024017b
+        -> 【继续】 #line:088af67
             <<gainCards {$misfortune}>>
--> (no English text) #line:050bd26
-    (no English text) #line:031751c
+-> 【无视】无事发生 #line:050bd26
+    {getPlayerName()}觉得此事必有蹊跷，谨慎为上 #line:031751c
 ===

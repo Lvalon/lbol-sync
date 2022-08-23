@@ -15,8 +15,8 @@ namespace LBoL.Presentation.UI.Panels;
 
 public class CardDetailPanel : UiPanel<CardWidget>, IInputActionHandler
 {
-	[SerializeField]
 	[Header("资源引用")]
+	[SerializeField]
 	private Button bg;
 
 	[SerializeField]
@@ -46,12 +46,12 @@ public class CardDetailPanel : UiPanel<CardWidget>, IInputActionHandler
 	[SerializeField]
 	private TextMeshProUGUI sideTipText;
 
-	[SerializeField]
 	[Header("动画参数")]
+	[SerializeField]
 	private float animDuration = 0.6f;
 
-	[Header("Debug Only")]
 	[SerializeField]
+	[Header("Debug Only")]
 	private Button removeCardButton;
 
 	private EntityTooltipWidget _currentTooltip;
@@ -157,6 +157,7 @@ public class CardDetailPanel : UiPanel<CardWidget>, IInputActionHandler
 			return;
 		}
 		cardDetailWidget.Card = card;
+		cardDetailWidget.name = "Card:" + card.Name;
 		if (cardDetailWidget.Card.Config.Illustrator != null)
 		{
 			illustratorText.text = cardDetailWidget.Card.Config.Illustrator;
@@ -188,6 +189,7 @@ public class CardDetailPanel : UiPanel<CardWidget>, IInputActionHandler
 			}
 			relativeCardWidgets[num].gameObject.SetActive(value: true);
 			relativeCardWidgets[num].Card = item;
+			relativeCardWidgets[num].name = "RelativeCard:" + item.Name;
 			num++;
 		}
 		upgradeSwitch.gameObject.SetActive(card.IsUpgraded || card.CanUpgrade);

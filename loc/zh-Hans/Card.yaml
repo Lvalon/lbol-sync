@@ -171,8 +171,8 @@ OverJingjie:
 Zhuizongfu:
   Name: 追踪符
   Description: |-
-    对随机敌方目标造成 {Damage} 点|精准|伤害 {Value1} 次。
-    如果{PlayerName}拥有|护盾|中，获得 {Mana} 。
+    随机对敌人造成 {Damage} 点伤害 {Value1} 次。
+    如果{PlayerName}拥有|护盾|，获得 {Mana} 。
 
 FengyinYaomo:
   Name: 龙杀阵
@@ -206,11 +206,17 @@ YakongDianxue:
     当{PlayerName}失去一个正面效果时，从弃牌堆回到手中。
   FlavorText: 来自背后的攻击。
 
+ReimuLucky:
+  Name: 吉签开运
+  Description: |-
+    获得 {Value1} 层|护身符|。
+    获得 {Value2} 点<sprite="Point" name="Gold">。
+
 QinggeManwu:
   Name: 清歌曼舞
   Description: |-
     抽 {Value1} 张牌，|升级|它们直到本场战斗结束；
-    抽到每张已|升级|的牌获得 {Value2} 点|格挡|。
+    抽到每张已|升级|的牌获得 {Value2} 点|护盾|。
   FlavorText: 灵梦微步，罗袜生尘。
 
 YinyangXueyin:
@@ -269,12 +275,6 @@ Wunvyu:
   Description: |-
     造成 {Damage} 点伤害 {Value1} 次。 
     手牌中：抽牌阶段外每抽一张牌，伤害提高 {Value2} 。
-
-ReimuLucky:
-  Name: 吉签开运
-  Description: |-
-    获得 {Value1} 层|护身符|。
-    获得 {Value2} 点<sprite="Point" name="Gold">。
 
 KuosanJiejie:
   Name: 扩散结界
@@ -383,34 +383,6 @@ RedLaser:
     |超载 {Value2} ：|改为造成 {OverdriveDamage} 点伤害。
   FlavorText: 对策冬日异变的招式之一。
 
-ReadyForBurst:
-  Name: 蓄势待发
-  Description: |-
-    获得 {Block} 点|格挡|。
-    获得 {Value1} 层|充能|。
-
-WinterWarm:
-  Name: 冬日温暖
-  Description: |-
-    获得 {Value1} 层|专注|。
-    |初见：|抽 {Value2} 张牌。
-  ExtraDescription1: |-
-    获得 {Value1} 层|专注|。
-    |d:初见：抽 {Value2} 张牌。|
-
-HuojianSaoba:
-  Name: 火箭扫把
-  Description: |-
-    获得 {Value1} 层|闪避|。
-    获得 {Value2} 层|充能|。
-
-AsteroidBelt:
-  Name: 小行星带
-  Description: |-
-    造成 {Damage} 点伤害。
-    如果本场战斗打出的上一张牌包含红色：获得 {Block} 点|格挡|。
-  FlavorText: 请勿在扣动扳机时直视八卦炉。
-
 MarisaDraw:
   Name: 随机应变
   Description: |-
@@ -438,11 +410,120 @@ DarkSatellite:
     如果本场战斗打出的上一张牌包含黑色：抽 {Value1} 张牌。
   FlavorText: 以弹治弹！
 
+ReadyForBurst:
+  Name: 蓄势待发
+  Description: |-
+    获得 {Block} 点|格挡|。
+    获得 {Value1} 层|充能|。
+
+WinterWarm:
+  Name: 冬日温暖
+  Description: |-
+    获得 {Value1} 层|专注|。
+    |初见：|抽 {Value2} 张牌。
+  ExtraDescription1: |-
+    获得 {Value1} 层|专注|。
+    |d:初见：抽 {Value2} 张牌。|
+
+AsteroidBelt:
+  Name: 小行星带
+  Description: |-
+    造成 {Damage} 点伤害。
+    如果本场战斗打出的上一张牌包含红色：获得 {Block} 点|格挡|。
+  FlavorText: 请勿在扣动扳机时直视八卦炉。
+
+HuojianSaoba:
+  Name: 火箭扫把
+  Description: |-
+    获得 {Value1} 层|闪避|。
+    获得 {Value2} 层|充能|。
+
+JinjiBlock:
+  Name: 紧急防御
+  Description: 获得 {Block} 点|格挡|。
+  UpgradedDescription: |-
+    获得 {Block} 点|格挡|。
+    |超载 {Value2} ：|改为获得 {OverdriveBlock} 点|格挡|。
+
 Alioth:
   Name: 玉衡星
   Description: |-
     |占卜| {Scry} ，抽 {Value1} 张牌。
     获得 {Value2} 层|充能|。
+
+ScryAttack:
+  Name: 导航之星
+  Description: |-
+    造成 {Damage} 点伤害。
+    |占卜|时从弃牌堆回到手中。
+  FlavorText: 能在夜空下熟练辨认北斗七星的技能，已经渐渐在外界失传了。
+
+NightSeeStar:
+  Name: 夜观星象
+  Description: |-
+    占卜 {Scry} 。
+    抽 {Value1} 张牌。
+  FlavorText: 观今夜天相，知明天中午应该吃什么。
+
+MarisaSteal:
+  Name: 借来一用
+  Description: |-
+    将一张|幻虹|加入手中。
+    下回合开始时失去 {Value1} 点随机法力。
+  UpgradedDescription: 将一张|幻虹|加入手中。
+  FlavorText: 「你家里有什么好用的魔法素材？」
+
+RainbowStar:
+  Name: 虹星冲击
+  Description: |-
+    造成 {Damage} 点伤害。
+    |每支付<sprite="ManaSprite" name="P">：|伤害提高 {Value1} 点，获得 {Value2} 点<sprite="Point" name="Power">。
+
+ShinningPotion:
+  Name: 夜光蘑菇
+  Description: |-
+    获得 {Block} 点|格挡|。
+    将一张|不稳定魔药|洗入抽牌堆。
+    |超载 {Value2} ：|改为两张。
+  FlavorText: 「博丽神社火锅宴」采购的「菌类拼盘」由魔理沙亲手栽培，经数道工序秘制，绝无食品安全问题。
+
+ShibaiChanwu:
+  Name: 失败产物
+  Description: |-
+    将 {Value1} 张|不稳定魔药|洗入弃牌堆。
+    将 {Value2} 张|暗影|洗入抽牌堆。
+  FlavorText: 即便是制作甜品都可能有风险。
+
+Yinhe:
+  Name: 银河
+  Description: |-
+    获得 {Block} 点|格挡|。
+    每当这张牌被|保留|时，|格挡|提高 {Value1} 点，直到战斗结束。
+
+StarSky:
+  Name: 璀璨星空
+  Description: 获得 {Value1} 层|充能|。
+
+AccuracyLaser:
+  Name: 定向激光
+  Description: |-
+    造成 {Damage} 点伤害。
+    每当这张牌被|保留|时，费用降低{Mana}，直到战斗结束。
+  FlavorText: 「你以为我会出非定向激光？没想到吧！」
+
+ScryBlock:
+  Name: 早有预谋
+  Description: 每次|占卜|时，{PlayerName}获得 {Value1} 点|格挡|。
+  FlavorText: 「晚饭后我都会外出散步，看看谁家让我可以闯空门——我是说串门。」
+
+PotionJungle:
+  Name: 荧光森林
+  Description: '{PlayerName}的回合结束时，将 {Value1} 张|不稳定魔药|洗入弃牌堆。'
+  FlavorText: 炸裂的魔药滋养了原料的生长，实现了魔力内循环。
+
+LearnAstrology:
+  Name: 天文研修
+  Description: '{PlayerName}的回合开始时，如果手中没有|占星|，将一张|占星|加入手中。'
 
 MarisaEat:
   Name: 大快朵颐
@@ -459,13 +540,6 @@ FireUpBagualu:
     下一张攻击牌造成的伤害加 {Value1} 点。
     获得 {Value2} 层|充能|。
 
-JinjiBlock:
-  Name: 紧急防御
-  Description: 获得 {Block} 点|格挡|。
-  UpgradedDescription: |-
-    获得 {Block} 点|格挡|。
-    |超载 {Value2} ：|改为获得 {OverdriveBlock} 点|格挡|。
-
 BurstDraw:
   Name: 速度对决
   Description: 进入|爆发|时抽 {Value1} 张牌。
@@ -477,6 +551,12 @@ StarFantasy:
     造成 {Damage} 点伤害。
     每当这张牌被|保留|时，伤害提高 {Value1} 点，直到战斗结束。
 
+StarShower:
+  Name: 沐浴星尘
+  Description: |-
+    获得 {Block} 点|格挡|。
+    获得 {Value1} 层|充能|；如果{PlayerName}没有|充能|，改为 {Value2} 层。
+
 ThrowBigStar:
   Name: 赤星炸裂
   Description: |-
@@ -484,85 +564,9 @@ ThrowBigStar:
     |超载 {Value2} ：|造成两次伤害。
   FlavorText: 『欢迎收听废线铁路电台。本月，来自魔理沙·雾雨演唱的「ThrowingStar」再度登上幻想乡流行音乐榜单的首位……』
 
-StarShower:
-  Name: 沐浴星尘
-  Description: |-
-    对所有敌人造成 {Damage} 点伤害。
-    获得 {Value1} 层|充能|；如果{PlayerName}没有|充能|，改为 {Value2} 层。
-
 SolarSystem:
   Name: 太阳系仪
   Description: '{PlayerName}的回合开始时，获得 {Value1} 层|充能|。'
-
-ScryAttack:
-  Name: 导航之星
-  Description: |-
-    造成 {Damage} 点伤害。
-    |占卜|时从弃牌堆回到手中。
-  FlavorText: 能在夜空下熟练辨认北斗七星的技能，已经渐渐在外界失传了。
-
-NightSeeStar:
-  Name: 夜观星象
-  Description: |-
-    占卜 {Scry} 。
-    抽 {Value1} 张牌。
-  FlavorText: 观今夜天相，知明天中午应该吃什么。
-
-Yinhe:
-  Name: 银河
-  Description: |-
-    获得 {Block} 点|格挡|。
-    每当这张牌被|保留|时，|格挡|提高 {Value1} 点，直到战斗结束。
-
-StarSky:
-  Name: 璀璨星空
-  Description: 获得 {Value1} 层|充能|。
-
-MarisaSteal:
-  Name: 借来一用
-  Description: |-
-    将一张|幻虹|加入手中。
-    下回合开始时失去 {Value1} 点随机法力。
-  UpgradedDescription: 将一张|幻虹|加入手中。
-  FlavorText: 「你家里有什么好用的魔法素材？」
-
-ShinningPotion:
-  Name: 夜光蘑菇
-  Description: |-
-    将一张|不稳定魔药|洗入抽牌堆。
-    |超载 {Value2} ：|改为两张。
-  FlavorText: 「博丽神社火锅宴」采购的「菌类拼盘」由魔理沙亲手栽培，经数道工序秘制，绝无食品安全问题。
-
-RainbowStar:
-  Name: 虹星冲击
-  Description: |-
-    造成 {Damage} 点伤害。
-    |每支付<sprite="ManaSprite" name="P">：|伤害提高 {Value1} 点，获得 {Value2} 点<sprite="Point" name="Power">。
-
-AccuracyLaser:
-  Name: 定向激光
-  Description: |-
-    造成 {Damage} 点伤害。
-    每当这张牌被|保留|时，费用降低{Mana}，直到战斗结束。
-  FlavorText: 「你以为我会出非定向激光？没想到吧！」
-
-ScryBlock:
-  Name: 早有预谋
-  Description: 每次|占卜|时，{PlayerName}获得 {Value1} 点|格挡|。
-  FlavorText: 「晚饭后我都会外出散步，看看谁家让我可以闯空门——我是说串门。」
-
-ShibaiChanwu:
-  Name: 失败产物
-  Description: |-
-    将 {Value1} 张|不稳定魔药|洗入弃牌堆。
-    将 {Value2} 张|暗影|洗入抽牌堆。
-  UpgradedDescription: 将 {Value1} 张|不稳定魔药|和 {Value2} 张|暗影|洗入弃牌堆。
-  FlavorText: 即便是制作甜品都可能有风险。
-
-PotionJungle:
-  Name: 荧光森林
-  Description: '{PlayerName}的回合结束时，将 {Value1} 张|不稳定魔药|洗入弃牌堆。'
-  FlavorText: 炸裂的魔药滋养了原料的生长，实现了魔力内循环。
 
 ShootMoon:
   Name: 射月
@@ -594,6 +598,33 @@ WizardStudy:
     获得 {Value1} 点|火力|和|灵力|。
     回合开始时失去 {Value2} 点随机法力。
 
+ExilePotion:
+  Name: 废物利用
+  Description: 选择抽牌堆中的至多 {Value1} 张|厄运|或状态牌，|放逐|它，将等量的|不稳定魔药|加入弃牌堆。
+  UpgradedDescription: 选择抽牌堆中的至多 {Value1} 张|厄运|或状态牌，|放逐|它们，将等量的|不稳定魔药|加入弃牌堆。
+
+PotionDefense:
+  Name: 流星共鸣
+  Description: |-
+    获得 {Block} 点|格挡|。
+    本回合内，每当一张|不稳定魔药|触发时，获得 {Value1} 点|护盾|。
+
+EventHorizon:
+  Name: 黑洞视界
+  Description: |-
+    进入|爆发|。
+    下回合开始时死亡。
+
+UpgradePotion:
+  Name: 精研药水
+  Description: |-
+    将 {Value2} 张|不稳定魔药|洗入弃牌堆。
+    {PlayerName}的回合结束时，抽牌堆和弃牌堆中的|不稳定魔药|伤害提高 {Value1} 点。
+
+OpenUniverse:
+  Name: 开放宇宙
+  Description: 选择抽牌堆中的一张牌，将它移出战斗；将两张它|暂塑|为{Mana}的复制加入手中，这些复制具有|放逐|。
+
 RedGiantStar:
   Name: 红巨星陨落
   Description: |-
@@ -617,26 +648,6 @@ HuoliQuankai:
     |爆发|造成三倍伤害，进入|爆发|时，改为获得{Mana}。
     进入|爆发|。
 
-EventHorizon:
-  Name: 黑洞视界
-  Description: |-
-    进入|爆发|。
-    下回合开始时死亡。
-
-LearnAstrology:
-  Name: 天文研修
-  Description: '{PlayerName}的回合结束时，如果手中没有|占星|，将一张|占星|加入手中。'
-
-UpgradePotion:
-  Name: 精研药水
-  Description: |-
-    将 {Value2} 张|不稳定魔药|洗入弃牌堆。
-    {PlayerName}的回合结束时，抽牌堆和弃牌堆中的|不稳定魔药|伤害提高 {Value1} 点。
-
-OpenUniverse:
-  Name: 开放宇宙
-  Description: 选择抽牌堆中的一张牌，将它移出战斗；将两张它|暂塑|为{Mana}的复制加入手中，这些复制具有|放逐|。
-
 StarlightTaifengSummoner:
   Name: 汇聚星光
   Description: |-
@@ -656,8 +667,14 @@ StarlightTaifeng:
 
 MasterOfCollection:
   Name: 收集专家
-  Description: 每一张牌被|保留|时，减少一点它的随机费用，直到战斗结束。
+  Description: 每一张牌被|保留|时，减少 {Value1} 点它的随机费用，直到战斗结束。
   FlavorText: 「垃圾？这些怎么会是垃圾呢？」
+
+ChargingPotion:
+  Name: 放射元素
+  Description: |-
+    将 {Value2} 张|不稳定魔药|洗入抽牌堆。
+    每当一张|不稳定魔药|触发时，获得 {Value1} 层|充能|。
 
 WhiteLaser:
   Name: 镭光射击
@@ -1103,7 +1120,7 @@ YuetuInvincible:
   Name: 天降的月兔
   Description: |-
     获得 {Value1} 回合|天衣无缝|。
-    回合开始时失去 {Value2} 点|灵力|。
+    失去 {Value2} 点|灵力|。
   FlavorText: 逃离了无秽的世界，来到了污秽的乐园。
 
 QinglanAttack:
@@ -1256,9 +1273,6 @@ GrimoireStudy:
   Description: |-
     失去 {Value1} 点生命。
     |每支付<sprite="ManaSprite" name="1">|就多持续一回合：回合结束时将一张|幻虹|加入手中。
-  UpgradedDescription: |-
-    失去 {Value1} 点生命。
-    |每支付<sprite="ManaSprite" name="1">|就多持续一回合：回合结束时将一张|幻虹|加入手中。
   FlavorText: 「先等我查查这个妖怪的弱点……」
 
 BailianBlack:
@@ -1335,8 +1349,9 @@ MeihongFire:
 
 YongyiAttack:
   Name: 鬼气狂澜
-  Description: |
-    |每支付<sprite="ManaSprite" name="1">：|对所有敌人造成 {Damage} 点伤害。
+  Description: |-
+    对所有敌人造成 {Damage} 点伤害 {Value1} 次。
+    如果{PlayerName}拥有|暂得火力|，多造成一次伤害。
 
 RemiliaBat:
   Name: 化身蝙蝠
@@ -1428,7 +1443,7 @@ XiaodingKill:
 
 SijiCard:
   Name: 有罪或无罪
-  Description: 选择一张手牌，如果它是状态或|厄运|牌，将它|放逐|；否则|保留|它一回合。
+  Description: 选择一张手牌，如果它是状态或|厄运|牌，将它|放逐|；否则|保留|它一回合，它的费用减少{Mana}。
   FlavorText: 饭后是否付钱是重要的裁决依据。
 
 QingeUpgrade:
@@ -1559,6 +1574,10 @@ FourFlan:
 HekaHellRain:
   Name: 地狱之雨
   Description: 每打出一张牌，回合结束时对所有敌人造成 {Value1} 点伤害。
+
+ReisenAttack:
+  Name: 疯狂之梦
+  Description: '|每支付<sprite="ManaSprite" name="1">：|对所有敌人造成 {Damage} 点伤害。'
 
 HehuanAttack:
   Name: 深山菜刀狂
@@ -1748,7 +1767,8 @@ MoonWorld:
 
 MoonPurify:
   Name: 祛秽
-  Description: 选择一张手牌|净化|，在本场战斗中移除其费用的有色部分。
+  Description: '|净化|一张随机的手牌，在本场战斗中移除其费用的有色部分。'
+  UpgradedDescription: 选择一张手牌|净化|，在本场战斗中移除其费用的有色部分。
 
 MultiShoot:
   Name: 多段射击
@@ -1771,13 +1791,6 @@ ToolHeal:
     恢复 {Value1} 点生命。
     |消耗品【{DeckCounter}】|
   FlavorText: 异变期间不便出门，必有河童涌入超市，大肆采购尻子玉罐头。
-
-ToolMana:
-  Name: 功能饮料
-  Description: |-
-    获得 {Mana} 。
-    |消耗品【{DeckCounter}】|
-  FlavorText: 坚持选用玄武涧鲜榨黄瓜。「我从小喝到大。」——圣白莲
 
 ToolWeak:
   Name: 闪光灯
@@ -1804,6 +1817,19 @@ ToolBlock:
     获得 {Block} 点|格挡|。
     |消耗品【{DeckCounter}】|
 
+ToolAmulet:
+  Name: 一次性护符
+  Description: |-
+    获得 {Value1} 层|护身符|。
+    |消耗品【{DeckCounter}】|
+
+ToolMana:
+  Name: 功能饮料
+  Description: |-
+    获得 {Mana} 。
+    |消耗品【{DeckCounter}】|
+  FlavorText: 坚持选用玄武涧鲜榨黄瓜。「我从小喝到大。」——圣白莲
+
 ToolMicai:
   Name: 光学迷彩服
   Description: |-
@@ -1817,12 +1843,6 @@ ToolUpgrade:
     |升级|所有手牌，直到本场战斗结束。
     |消耗品【{DeckCounter}】|
   FlavorText: 只要插入脑中就可以读取强大能力。问题是，怎么插入？
-
-ToolAmulet:
-  Name: 一次性护符
-  Description: |-
-    获得 {Value1} 层|护身符|。
-    |消耗品【{DeckCounter}】|
 
 ToolExile:
   Name: 智能清扫机

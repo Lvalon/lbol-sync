@@ -47,8 +47,8 @@ public sealed class SatoriCounseling : Adventure
 		Storage.SetValue("$pillName", card.Name);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("analyse", "")]
+	[UsedImplicitly]
 	public void Analyse(int isPlayer, int isCombat, int isColorful)
 	{
 		ManaGroup value = GameRun.BaseMana;

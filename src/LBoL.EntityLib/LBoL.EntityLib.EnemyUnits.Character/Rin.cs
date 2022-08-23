@@ -6,7 +6,6 @@ using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
-using LBoL.Core.Randoms;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 using LBoL.EntityLib.EnemyUnits.Normal;
@@ -56,17 +55,6 @@ public sealed class Rin : EnemyUnit<IRinView>
 	private int _rinOrbIndex = 2;
 
 	private int _summonRootIndex = -1;
-
-	private readonly RepeatableRandomPool<MoveType> _pool = new RepeatableRandomPool<MoveType>
-	{
-		{
-			MoveType.Shoot,
-			2f
-		},
-		MoveType.Defend
-	};
-
-	private MoveType Last { get; set; }
 
 	private MoveType Next { get; set; }
 
@@ -140,7 +128,7 @@ public sealed class Rin : EnemyUnit<IRinView>
 			if (!IsInTurn)
 			{
 				yield return PerformAction.Chat(this, "Chat.Rin2".Localize(), 3f, 1f);
-				Next = _pool.Without(Last).Sample(EnemyMoveRng);
+				Next = MoveType.Defend;
 				UpdateTurnMoves();
 			}
 		}
@@ -212,7 +200,7 @@ public sealed class Rin : EnemyUnit<IRinView>
 		yield return PerformAction.Spell(this, "死灰复燃");
 		if (noGuihuo)
 		{
-			yield return new DamageAction(this, Battle.Player, DamageInfo.Attack(Damage2), "ERinShoot2");
+			yield return new ApplyStatusEffectAction<Graze>(this, Defend);
 		}
 		else
 		{
@@ -251,7 +239,7 @@ public sealed class Rin : EnemyUnit<IRinView>
 			MoveType.Summon => new SimpleEnemyMove(Intention.Spawn(), Summon()), 
 			MoveType.Explode => new SimpleEnemyMove(Intention.ExplodeAlly(), Explode()), 
 			MoveType.Spell => new SimpleEnemyMove(Intention.SpellCard(Spell), SpellActions(noGuihuo: false)), 
-			MoveType.SpellNoGuihuo => new SimpleEnemyMove(Intention.SpellCard(Spell, Damage2), SpellActions(noGuihuo: true)), 
+			MoveType.SpellNoGuihuo => new SimpleEnemyMove(Intention.SpellCard(Spell), SpellActions(noGuihuo: true)), 
 			_ => throw new ArgumentOutOfRangeException(), 
 		};
 		if (CountDown == 1)
@@ -275,7 +263,6 @@ public sealed class Rin : EnemyUnit<IRinView>
 			Next = MoveType.Summon;
 			return;
 		}
-		Last = Next;
 		switch (num)
 		{
 		case 3:
@@ -284,11 +271,11 @@ public sealed class Rin : EnemyUnit<IRinView>
 		case 2:
 		{
 			float num2 = EnemyMoveRng.NextFloat(0f, 1f);
-			Next = ((num2 > 0.8f) ? MoveType.Explode : _pool.Without(Last).Sample(EnemyMoveRng));
+			Next = ((num2 > 0.8f) ? MoveType.Explode : MoveType.Shoot);
 			break;
 		}
 		default:
-			Next = _pool.Without(Last).Sample(EnemyMoveRng);
+			Next = MoveType.Shoot;
 			break;
 		}
 	}

@@ -9,8 +9,8 @@ namespace LBoL.EntityLib.Adventures.Shared23;
 
 public sealed class JunkoColorless : Adventure
 {
-	[RuntimeCommand("convert", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("convert", "")]
 	public IEnumerator Convert(string desc)
 	{
 		ManaGroup baseMana = GameRun.BaseMana;

@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using JetBrains.Annotations;
-using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
+using LBoL.Core.StatusEffects;
 
 namespace LBoL.EntityLib.Exhibits.Common;
 
@@ -27,8 +27,7 @@ public sealed class Shuye : Exhibit
 		if (item != 0)
 		{
 			NotifyActivating();
-			ManaGroup value = ManaGroup.Single(ManaColors.Colors.Sample(GameRun.BattleRng));
-			yield return new GainManaAction(value);
+			yield return new ApplyStatusEffectAction<Graze>(Battle.Player, 1);
 		}
 	}
 

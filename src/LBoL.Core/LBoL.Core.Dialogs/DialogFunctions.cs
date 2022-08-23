@@ -16,8 +16,8 @@ public class DialogFunctions
 {
 	private readonly GameRunController _gameRun;
 
-	[UsedImplicitly]
 	[DialogFunction("escape")]
+	[UsedImplicitly]
 	public static string Escape(string s)
 	{
 		if (s.All((char c2) => !char.IsControl(c2) && !char.IsWhiteSpace(c2) && c2 != '\\' && c2 != '"'))
@@ -52,8 +52,8 @@ public class DialogFunctions
 		return GetGameRun().Player.NarrativeName;
 	}
 
-	[DialogFunction("getPlayerShortName")]
 	[UsedImplicitly]
+	[DialogFunction("getPlayerShortName")]
 	public string GetPlayerShortName()
 	{
 		return GetGameRun().Player.NarrativeShortName;
@@ -66,8 +66,8 @@ public class DialogFunctions
 		return GetGameRun().Player.NarrativeFullName;
 	}
 
-	[DialogFunction("hasClearBonus")]
 	[UsedImplicitly]
+	[DialogFunction("hasClearBonus")]
 	public bool HasClearBonus()
 	{
 		return GetGameRun().HasClearBonus;
@@ -80,29 +80,29 @@ public class DialogFunctions
 		return GetGameRun().Difficulty == GameDifficulty.Easy;
 	}
 
-	[DialogFunction("isNormal")]
 	[UsedImplicitly]
+	[DialogFunction("isNormal")]
 	public bool IsNormal()
 	{
 		return GetGameRun().Difficulty == GameDifficulty.Normal;
 	}
 
-	[UsedImplicitly]
 	[DialogFunction("isHard")]
+	[UsedImplicitly]
 	public bool IsHard()
 	{
 		return GetGameRun().Difficulty == GameDifficulty.Hard;
 	}
 
-	[DialogFunction("isLunatic")]
 	[UsedImplicitly]
+	[DialogFunction("isLunatic")]
 	public bool IsLunatic()
 	{
 		return GetGameRun().Difficulty == GameDifficulty.Lunatic;
 	}
 
-	[UsedImplicitly]
 	[DialogFunction("hasExhibit")]
+	[UsedImplicitly]
 	public bool HasExhibit(string id)
 	{
 		return GetGameRun().Player.HasExhibit(id);
@@ -115,15 +115,15 @@ public class DialogFunctions
 		return GetGameRun().TrueEndingProviders.NotEmpty();
 	}
 
-	[UsedImplicitly]
 	[DialogFunction("trueEndProviderName")]
+	[UsedImplicitly]
 	public string TrueEndProviderName()
 	{
 		return GetGameRun().TrueEndingProviders.First().Name;
 	}
 
-	[UsedImplicitly]
 	[DialogFunction("trueEndBlockerName")]
+	[UsedImplicitly]
 	public string TrueEndBlockerName()
 	{
 		return GetGameRun().TrueEndingBlockers.First().Name;
@@ -140,8 +140,8 @@ public class DialogFunctions
 		return false;
 	}
 
-	[DialogFunction("getMoney")]
 	[UsedImplicitly]
+	[DialogFunction("getMoney")]
 	public int GetMoney()
 	{
 		return GetGameRun().Money;
@@ -168,8 +168,8 @@ public class DialogFunctions
 		return GetGameRun().Player.Power >= power;
 	}
 
-	[DialogFunction("adventureRandom")]
 	[UsedImplicitly]
+	[DialogFunction("adventureRandom")]
 	public int AdventureRand(int a, int b)
 	{
 		return GetGameRun().AdventureRng.NextInt(a, b);
@@ -210,8 +210,8 @@ public class DialogFunctions
 		return adventure2.GetType().Name;
 	}
 
-	[UsedImplicitly]
 	[DialogFunction("getStageLevel")]
+	[UsedImplicitly]
 	public int GetStageLevel()
 	{
 		return GetGameRun().CurrentStage.Level;

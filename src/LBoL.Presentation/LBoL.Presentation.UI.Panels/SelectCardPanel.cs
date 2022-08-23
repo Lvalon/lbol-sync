@@ -30,6 +30,9 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 	private TextMeshProUGUI displayText;
 
 	[SerializeField]
+	private GameObject displayRoot;
+
+	[SerializeField]
 	private CardWidget cardTemplate;
 
 	[SerializeField]
@@ -48,7 +51,25 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 	private Button checkButton;
 
 	[SerializeField]
+	private Image checkIcon;
+
+	[SerializeField]
+	private GameObject checkText;
+
+	[SerializeField]
 	private CanvasGroup minimizedRoot;
+
+	[SerializeField]
+	private Sprite onSprite;
+
+	[SerializeField]
+	private Sprite offSprite;
+
+	[SerializeField]
+	private float normalDisplayerY;
+
+	[SerializeField]
+	private float miniDisplayerY;
 
 	private readonly List<SelectCardWidget> _selectCardWidgets = new List<SelectCardWidget>();
 
@@ -94,6 +115,8 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 			{
 				minimizedRoot.alpha = 1f;
 				minimizedRoot.blocksRaycasts = true;
+				checkText.SetActive(value: false);
+				checkIcon.sprite = onSprite;
 				UiManager.GetPanel<PlayBoard>().IsTempLocked = false;
 				UiManager.GetPanel<VnPanel>().IsTempLocked = false;
 			}
@@ -101,6 +124,8 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 			{
 				minimizedRoot.alpha = 0f;
 				minimizedRoot.blocksRaycasts = false;
+				checkText.SetActive(value: true);
+				checkIcon.sprite = offSprite;
 				UiManager.GetPanel<PlayBoard>().IsTempLocked = true;
 				UiManager.GetPanel<VnPanel>().IsTempLocked = true;
 			}
@@ -128,6 +153,7 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 		selectCardLayout.transform.DestroyChildren();
 		miniSelectCardRoot.SetActive(value: true);
 		normalSelectCardRoot.SetActive(value: false);
+		displayRoot.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, miniDisplayerY);
 		confirmButton.gameObject.SetActive(value: false);
 		IReadOnlyList<Card> cards = interaction.PendingCards;
 		int total = cards.Count;
@@ -137,9 +163,15 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 			cards = cards.Take(total).ToList();
 			Debug.LogError("Too many cards in reward.");
 		}
-		if (interaction.Description != null)
+		GameEntity source = interaction.Source;
+		if (source != null)
 		{
-			displayText.text = interaction.Description;
+			displayRoot.SetActive(value: true);
+			displayText.text = source.Name;
+		}
+		else
+		{
+			displayRoot.SetActive(value: false);
 		}
 		if (interaction.HasSlideInAnimation)
 		{
@@ -227,6 +259,8 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 	protected override void OnShowing(SelectCardPayload payload)
 	{
 		_isMinimized = false;
+		checkText.SetActive(value: false);
+		checkIcon.sprite = onSprite;
 		foreach (SelectCardWidget selectCardWidget2 in _selectCardWidgets)
 		{
 			UnityEngine.Object.Destroy(selectCardWidget2.gameObject);
@@ -313,18 +347,17 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 	{
 		miniSelectCardRoot.SetActive(value: false);
 		normalSelectCardRoot.SetActive(value: true);
+		displayRoot.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, normalDisplayerY);
 		confirmButton.gameObject.SetActive(value: true);
-		if (interaction.Description != null)
+		GameEntity source = interaction.Source;
+		if (source != null)
 		{
-			displayText.text = interaction.Description;
+			displayRoot.SetActive(value: true);
+			displayText.text = source.Name;
 		}
 		else
 		{
-			GameEntity source = interaction.Source;
-			if (source != null)
-			{
-				displayText.text = source.Name + ": " + source.Description;
-			}
+			displayRoot.SetActive(value: false);
 		}
 		yield return ShowAsync(new SelectCardPayload
 		{
@@ -346,18 +379,21 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 	{
 		miniSelectCardRoot.SetActive(value: false);
 		normalSelectCardRoot.SetActive(value: true);
+		displayRoot.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, normalDisplayerY);
 		confirmButton.gameObject.SetActive(value: true);
-		if (interaction.Description != null)
+		GameEntity source = interaction.Source;
+		if (source != null)
+		{
+			displayRoot.SetActive(value: true);
+			displayText.text = source.Name;
+		}
+		else if (interaction.Description != null)
 		{
 			displayText.text = interaction.Description;
 		}
 		else
 		{
-			GameEntity source = interaction.Source;
-			if (source != null)
-			{
-				displayText.text = source.Name + ": " + source.Description;
-			}
+			displayRoot.SetActive(value: false);
 		}
 		yield return ShowAsync(new SelectCardPayload
 		{

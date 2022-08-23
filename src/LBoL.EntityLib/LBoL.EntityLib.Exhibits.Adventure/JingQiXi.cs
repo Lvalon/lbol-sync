@@ -12,8 +12,8 @@ namespace LBoL.EntityLib.Exhibits.Adventure;
 [UsedImplicitly]
 public sealed class JingQiXi : Exhibit
 {
-	[UsedImplicitly]
 	[LocalizeProperty(IsDecorated = true)]
+	[UsedImplicitly]
 	internal string ExtraDescription { get; set; }
 
 	private ManaGroup ManaLost { get; set; }

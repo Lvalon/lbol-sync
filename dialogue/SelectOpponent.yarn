@@ -9,16 +9,16 @@
 
 title: main
 ---
-(no English text) #line:0b16cf5
+{getPlayerName()}注意到，有不少参展者和她一样在寻找犯人 #line:0b16cf5
 <<lPlayerName>>
-(no English text) #line:005887b
--> (no English text) #line:07e66de
+她们可能有犯人的线索，找谁去问问看呢？\n\n选择你的|对手|，她会成为第一幕的 Boss （琪露诺、恋未完成） #line:005887b
+-> 【{$opponent1}】 #line:07e66de
     <<set $selection to 1>>
     <<set $name to $name1>>
--> (no English text) #line:01fb81d
+-> 【{$opponent2}】 #line:01fb81d
     <<set $selection to 2>>
     <<set $name to $name2>>
 <<lPlayerName>>
-(no English text) #line:0c1b5b8
-(no English text) #line:0e23a56
+感觉{$name}有可能知道些什么 #line:0c1b5b8
+{getPlayerName()}决定了离开竹林的方向 #line:0e23a56
 ===

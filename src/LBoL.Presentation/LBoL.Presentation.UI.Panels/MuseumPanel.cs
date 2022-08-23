@@ -131,12 +131,12 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	[SerializeField]
 	private float exhibitWidgetSpaceY;
 
-	[FormerlySerializedAs("exhibitwidgetRowMax")]
 	[SerializeField]
+	[FormerlySerializedAs("exhibitwidgetRowMax")]
 	private int exhibitWidgetRowMax;
 
-	[FormerlySerializedAs("ManaFilterList")]
 	[SerializeField]
+	[FormerlySerializedAs("ManaFilterList")]
 	private AssociationList<ManaColor, Toggle> manaFilterList;
 
 	[FormerlySerializedAs("TypeFilterList")]

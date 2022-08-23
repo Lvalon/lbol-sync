@@ -17,48 +17,48 @@ title: Main
 <<set $moneyGain to adventureRandom(140, 150)>>
 <<set $hpGain to adventureRandom(30, 35)>>
 <<setAdventure {getAdventureName()}>>
-(no English text) #line:0b93a0e
+现在的传播之道 #line:0b93a0e
 <<setAdventureImage "">>
 <<enemyTitle Hatate>>
 <<lEnemyName Hatate>>
-(no English text) #line:08250c8
+「凭借本小姐搭建的即时新闻平台，终于能抢在文之前发稿了！」 #line:08250c8
 <<lEnemyName Hatate>>
-(no English text) #line:0fed9a3
--> (no English text) #line:0ffc3c5
+「{getPlayerShortName()}小姐，可以接受一下采访吗？」 #line:0fed9a3
+-> 【接受采访】回答问题 #line:0ffc3c5
     <<optionCard 1 {$newsPositive}>>
     <<optionCard 2 {$newsNegative}>>
     <<optionCard 3 {$newsEntertainment}>>
     <<optionCard 3 {$befuddledLife}>>
     <<optionCard 4 {$newsTidbit}>>
     <<lEnemyName Hatate>>
-    (no English text) #line:0f1ab7b
-    -> (no English text) #line:0c26759
+    「{getPlayerShortName()}小姐，为什么决定出手解决这次事件呢？」 #line:0f1ab7b
+    -> 【解决异变】获得|{$newsPositiveName}| #line:0c26759
         <<lEnemyName Hatate>>
-        (no English text) #line:093187e
-        (no English text) #line:0e860d0
+        「……如此高尚的追求！我一定大力宣传」 #line:093187e
+        {getPlayerName()}被添油加醋后的义举开始在幻想乡传扬 #line:0e860d0
         <<gainCards {$newsPositive}>>
-    -> (no English text) #line:01f1aca
+    -> 【当然是钱】获得|{$newsNegativeName}|，获得 {$moneyGain} 点<sprite="Point" name="Gold"> #line:01f1aca
         <<lEnemyName Hatate>>
-        (no English text) #line:0e688d4
+        「真是遵从欲望啊。那么作为答谢，还请收下这通告费吧」 #line:0e688d4
         <<gainMoney {$moneyGain}>>
-        (no English text) #line:02a8586
+        坊间流传着{getPlayerName()}打算找到辉夜秘宝并变卖的消息 #line:02a8586
         <<gainCards {$newsNegative}>>
-    -> (no English text) #line:018ba4d
+    -> 【我也不知】获得|{$newsEntertainmentName}|，厄运：|{$befuddledLifeName}| #line:018ba4d
         <<lEnemyName Hatate>>
-        (no English text) #line:02ca266
+        「在毫无动机的情况下退治这么多无辜人士，不愧是{getPlayerShortName()}啊」 #line:02ca266
         <<gainCards {$newsEntertainment}>>
         <<lPlayerName>>
-        (no English text) #line:062320e
+        「动机啊……话说我今天为啥出门来着？」 #line:062320e
         <<gainCards {$befuddledLife}>>
-    -> (no English text) #line:0680a62
+    -> 【因为辉夜】获得|{$newsTidbitName}|，恢复 {$hpGain} 点生命 #line:0680a62
         <<lEnemyName Hatate>>
-        (no English text) #line:0db4c31
+        「{getPlayerShortName()}在采访中坦言自己和辉夜小姐的深厚友谊，这究竟是——」 #line:0db4c31
         <<gainCards {$newsTidbit}>>
-        (no English text) #line:08f2904
+        {getPlayerName()}感到胸口有一股暖意流过 #line:08f2904
         <<heal {$hpGain}>>
--> (no English text) #line:0b1bfc1
+-> 【拒绝采访】无事发生 #line:0b1bfc1
     <<lPlayerName>>
-    (no English text) #line:070965c
+    「不必了，你们天狗的报道也不会有人认真看的」 #line:070965c
     <<lEnemyName Hatate>>
-    (no English text) #line:0fe3a32
+    「那只是因为你没有手机吧！」 #line:0fe3a32
 ===

@@ -276,6 +276,7 @@ public class ShopPanel : UiPanel<ShopStation>
 		int money = ShopStation.GameRun.Money;
 		moneyText.text = money.ToString();
 		int num = Math.Min(ShopStation.ShopCards.Count, MaxCardCount);
+		_ = ShopStation.DiscountCardNo;
 		for (int i = 0; i < num; i++)
 		{
 			ShopItem<Card> shopItem = ShopStation.ShopCards[i];
@@ -283,11 +284,11 @@ public class ShopPanel : UiPanel<ShopStation>
 			{
 				if (shopItem.Content != shopCardList[i].Card)
 				{
-					shopCardList[i].SetCard(shopItem.Content, shopItem.Price, money >= shopItem.Price);
+					shopCardList[i].SetCard(shopItem.Content, shopItem.Price, money >= shopItem.Price, shopItem.IsDiscounted);
 				}
 				else
 				{
-					shopCardList[i].SetPrice(shopItem.Price, money >= shopItem.Price);
+					shopCardList[i].SetPrice(shopItem.Price, money >= shopItem.Price, shopItem.IsDiscounted);
 				}
 			}
 		}
@@ -329,7 +330,7 @@ public class ShopPanel : UiPanel<ShopStation>
 				}
 				else
 				{
-					shopCardList[i].SetCard(shopItem.Content, shopItem.Price, money >= shopItem.Price);
+					shopCardList[i].SetCard(shopItem.Content, shopItem.Price, money >= shopItem.Price, shopItem.IsDiscounted);
 				}
 			}
 			else

@@ -16,8 +16,8 @@ namespace LBoL.EntityLib.Exhibits.Shop;
 [UsedImplicitly]
 public sealed class ZhinengYinxiang : Exhibit
 {
-	[LocalizeProperty(IsDecorated = true)]
 	[UsedImplicitly]
+	[LocalizeProperty(IsDecorated = true)]
 	internal string ExtraDescription { get; set; }
 
 	[UsedImplicitly]

@@ -11,7 +11,7 @@
 title: Main
 ---
 <<setAdventure {getAdventureName()}>>
-(no English text) #line:0f0a8a1
+永远亭的协助 #line:0f0a8a1
 <<if $stageNo == 1>>
     <<setAdventureImage "/Stage1" 0>>
     <<setAdventureImage "/Start" 1>>
@@ -25,43 +25,43 @@ title: Main
 <<enemyTitle Reisen>>
 <<noWait>>
 <<lEnemyName Reisen>>
-(no English text) #line:032ca60
+「辛苦了，师父让我带点补给品来帮你」\n\n选择一件|展品| #line:032ca60
 <<optionExhibit 1 {$exhibitA}>>
 <<optionExhibit 2 {$exhibitB}>>
 <<optionExhibit 3 {$exhibitA}>>
 <<optionExhibit 3 {$exhibitB}>>
 <<varLine Yes1Dialogue>>
-(no English text) #line:041b730
+「啊哈哈」\n（那还要你干啥啊？） #line:041b730
 <<varLine Yes2Dialogue>>
-(no English text) #line:0c3ba74
+「啊，我这边也有特殊原因呢」\n（加班费谁给我结啊！） #line:0c3ba74
 <<varLine Yes3Dialogue>>
-(no English text) #line:0494427
+「我还有更重要的事情要处理哦」\n（过会儿还要给公主的「HappyCon」摇杆清灰……） #line:0494427
 <<varLine Yes4Dialogue>>
-(no English text) #line:0b92ee1
+「这个嘛，我已经派手下的兔子们去处理了」\n（假的，她们都在放暑假，打电话也不回） #line:0b92ee1
 <<varLine Yes5Dialogue>>
-(no English text) #line:0191c2b
+「哈哈，最近有点忙」\n（身为中层管理却还要负责永远亭的保洁工作……） #line:0191c2b
 <<varLine No1Dialogue>>
-(no English text) #line:0572e10
+「确实，有{getPlayerShortName()}小姐在就安心了」\n（挺好，本季度财务支出可以减少了） #line:0572e10
 <<varLine No2Dialogue>>
-(no English text) #line:05fd0a6
+「{getPlayerShortName()}真是可靠啊」\n（不用工钱还不用差旅费——真是合格的职场人啊） #line:05fd0a6
 <<varLine No3Dialogue>>
-(no English text) #line:0b31f0d
+「哼哼，{getPlayerShortName()}很适合入职永远亭呢」\n（等找到了玉枝我就给你发offer！） #line:0b31f0d
 <<varLine No4Dialogue>>
-(no English text) #line:04cdec6
+「{getPlayerShortName()}小姐真是高效啊」\n（没送出的展品就用来平公主买「健身圈」的账吧） #line:04cdec6
 <<varLine No5Dialogue>>
-(no English text) #line:0b66fe1
+「不愧是{getPlayerShortName()}小姐，太专业了！」\n（赶紧回家看新剧「爱丽丝在上海」！） #line:0b66fe1
 <<getDialogues>>
--> (no English text) #line:0ddbdec
+-> 【这个】获得|{$exhibitAName}| #line:0ddbdec
     <<gainExhibit {$exhibitA}>>
     <<jump Yes1>>
--> (no English text) #line:0a82591
+-> 【那个】获得|{$exhibitBName}| #line:0a82591
     <<gainExhibit {$exhibitB}>>
     <<jump Yes1>>
--> (no English text) <<if $bothFlag>> #line:0671234
+-> 【我全都要】获得|{$exhibitAName}|和|{$exhibitBName}| <<if $bothFlag>> #line:0671234
     <<gainExhibit {$exhibitA}>>
     <<gainExhibit {$exhibitB}>>
     <<jump Yes1>>
--> (no English text) #line:0e1d069
+-> 【离开】无事发生 #line:0e1d069
     <<jump No1>>
 ===
 
@@ -74,18 +74,18 @@ title: Yes1
 <<endif>>
 <<if getPlayerId() == "Reimu">>
     <<lPlayerName>>
-    (no English text) #line:006b66b
+    「有劳了。不过你干嘛自己不去抓犯人呢？」 #line:006b66b
 <<elseif getPlayerId() == "Marisa">>
     <<lPlayerName>>
-    (no English text) #line:036a534
+    「呜呼，展品又增加了~但有这么多展品的你不是更强吗？」 #line:036a534
 <<elseif getPlayerId() == "Sakuya">>
     <<lPlayerName>>
-    (no English text) #line:055861b
+    「辛苦了，铃仙小姐。你也会一起来抓捕窃贼吗？」 #line:055861b
 <<endif>>
 <<wait 0.2>>
 <<crossfadeAdventureImage "/FaceYes1" 0.2 2>>
 <<lEnemyName Reisen>>
-(no English text) #line:0805794
+{$YesDialogue} #line:0805794
 ===
 
 title: No1
@@ -98,9 +98,9 @@ title: No1
     <<setAdventureImage "/FaceNo1" 3 0.0>>
 <<endif>>
 <<lPlayerName>>
-(no English text) #line:005e158
+「不必了，有我出马轻轻松松」 #line:005e158
 <<wait 0.2>>
 <<crossfadeAdventureImage "/FaceNo1" 0.2 2>>
 <<lEnemyName Reisen>>
-(no English text) #line:0e03646
+{$NoDialogue} #line:0e03646
 ===

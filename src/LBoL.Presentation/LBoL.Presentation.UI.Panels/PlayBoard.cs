@@ -1107,16 +1107,9 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 			UnitView unit = GameDirector.GetUnit(owner);
 			if (unit != null)
 			{
-				StatusEffectWidget statusEffectWidget = unit.StatusWidget.FindStatusEffect(statusEffect);
-				if (statusEffectWidget != null)
-				{
-					return statusEffectWidget.CenterWorldPosition;
-				}
+				return unit.FindStatusEffectWorldPosition(statusEffect);
 			}
-			else
-			{
-				Debug.LogError("[PlayBoard] Cannot get SE action source owner " + statusEffect.Owner.DebugName + " from UnitView");
-			}
+			Debug.LogError("[PlayBoard] Cannot get SE action source owner " + statusEffect.Owner.DebugName + " from UnitView");
 		}
 		else if (source is Exhibit exhibit)
 		{

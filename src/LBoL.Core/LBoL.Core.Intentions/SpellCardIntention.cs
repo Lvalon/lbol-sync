@@ -14,12 +14,12 @@ public sealed class SpellCardIntention : Intention
 	[LocalizeProperty(IsDecorated = true)]
 	private string DamageDescription { get; set; }
 
-	[LocalizeProperty(IsDecorated = true)]
 	[UsedImplicitly]
+	[LocalizeProperty(IsDecorated = true)]
 	private string MultiDamageDescription { get; set; }
 
-	[UsedImplicitly]
 	[LocalizeProperty(IsDecorated = true)]
+	[UsedImplicitly]
 	private string AccurateDamageDescription { get; set; }
 
 	[UsedImplicitly]

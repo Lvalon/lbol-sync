@@ -21,11 +21,17 @@ public sealed class ShenziWake : Card
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		int amount = consumingMana.Amount;
-		Card[] array = Battle.RollCards(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), Value1, (CardConfig config) => config.Cost.Amount == amount);
-		if (array.Length != 0)
+		int num = consumingMana.Amount;
+		List<Card> list = new List<Card>();
+		while (list.Count < Value1 && num >= 0)
 		{
-			MiniSelectCardInteraction interaction = new MiniSelectCardInteraction(array)
+			int a = num;
+			num--;
+			list.AddRange(Battle.RollCards(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), Value1 - list.Count, (CardConfig config) => config.Cost.Amount == a));
+		}
+		if (list.Count > 0)
+		{
+			MiniSelectCardInteraction interaction = new MiniSelectCardInteraction(list)
 			{
 				Source = this
 			};

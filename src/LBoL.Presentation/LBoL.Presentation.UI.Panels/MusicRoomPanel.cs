@@ -62,8 +62,8 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 
 	private CanvasGroup _canvasGroup;
 
-	[Header("Spectrum Area")]
 	[SerializeField]
+	[Header("Spectrum Area")]
 	private RectTransform spectrumArea;
 
 	[SerializeField]
@@ -72,8 +72,8 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 	[SerializeField]
 	private Color capColor = Color.white;
 
-	[SerializeField]
 	[Range(0f, 2f)]
+	[SerializeField]
 	private float barDropSpeed = 1f;
 
 	[SerializeField]

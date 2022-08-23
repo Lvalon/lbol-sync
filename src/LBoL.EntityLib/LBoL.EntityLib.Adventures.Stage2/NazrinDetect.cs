@@ -14,8 +14,8 @@ public sealed class NazrinDetect : Adventure
 		storage.SetValue("$hpReward", GameRun.Player.MaxHp);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("cardReward", "")]
+	[UsedImplicitly]
 	public void RewardCard()
 	{
 		string stringValue = new UniqueRandomPool<string>(fallback: true)
@@ -34,8 +34,8 @@ public sealed class NazrinDetect : Adventure
 		Storage.SetValue("$cardReward", stringValue);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("exhibitReward", "")]
+	[UsedImplicitly]
 	private void RewardExhibit()
 	{
 		string id = Stage.GetEliteEnemyExhibit().Config.Id;

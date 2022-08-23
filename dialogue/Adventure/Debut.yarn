@@ -14,71 +14,71 @@ title: Main
 <<set $maxHp to 20>>
 <<set $money to 120>>
 <<lEnemyName Eirin>>
-(no English text) #line:086791d
+「{getPlayerShortName()}，我会尽力协助你。」 #line:086791d
 <<if hasClearBonus()>>
     <<noWait>>
     <<lEnemyName Eirin>>
-    (no English text) #line:06f5f1b
+    「有什么用得上的你尽管拿。」\n\n选择一项|优势|（通关竹林带来了额外选项） #line:06f5f1b
     <<optionExhibit 2 {$exhibit}>>
     <<optionCard 3 {$uncommonCard1}>>
     <<optionCard 3 {$uncommonCard2}>>
     <<optionCard 3 {$uncommonCard3}>>
     <<optionCard 4 {$rareCard}>>
     <<optionTooltip 2 "Explain.Title" "Explain.LoseShinning">>
-    -> (no English text) #line:01d41f9
+    -> 【赞助】获得 {$money} 点<sprite="Point" name="Gold"> #line:01d41f9
         <<gainMoney {$money}>>
         <<if getPlayerId() == "Reimu">>
-            (no English text) #line:04837e2
+            {getPlayerName()}获得了 {$money} 点<sprite="Point" name="Gold">，她小心翼翼地把这笔巨款放进裙子口袋里 #line:04837e2
         <<else>>
-            (no English text) #line:0a3f30d
+            {getPlayerName()}获得了 {$money} 点<sprite="Point" name="Gold"> #line:0a3f30d
         <<endif>>
-    -> (no English text) #line:0d1b88b
+    -> 【调换】失去初始展品，获得一个随机的中立光耀展品 #line:0d1b88b
         <<exchangeExhibit>>
-        (no English text) #line:0921650
-    -> (no English text) #line:0814a23
+        {getPlayerName()}觉得这个展品挺不错 #line:0921650
+    -> 【回想】从三张随机的罕见牌中，选择一张加入牌库 #line:0814a23
         <<selectCards {$uncommonCard1} {$uncommonCard2} {$uncommonCard3}>>
-        (no English text) #line:0c64843
-    -> (no English text) #line:00ae001
+        {getPlayerName()}努力回想了展会上谁有可疑的动作 #line:0c64843
+    -> 【顿悟】将一张随机的稀有牌加入牌库 #line:00ae001
         <<gainCards {$rareCard}>>
-        (no English text) #line:05279de
+        {getPlayerName()}凭直觉选了一个方向 #line:05279de
 <<else>>
     <<noWait>>
     <<lEnemyName Eirin>>
-    (no English text) #line:047546a
-    -> (no English text) #line:01e74a4
+    「有什么用得上的你尽管拿。」\n\n选择一项|优势|（通关竹林会有额外选项） #line:047546a
+    -> 【赞助】获得{$money} 点<sprite="Point" name="Gold"> #line:01e74a4
         <<gainMoney {$money}>>
         <<if getPlayerId() == "Reimu">>
-            (no English text) #line:02d60a8
+            {getPlayerName()}获得了 {$money} 点<sprite="Point" name="Gold">，她小心翼翼地把这笔巨款放进裙子口袋里 #line:02d60a8
         <<else>>
-            (no English text) #line:0a756e0
+            {getPlayerName()}获得了 {$money} 点<sprite="Point" name="Gold"> #line:0a756e0
         <<endif>>
 <<endif>>
 <<noWait>>
 <<lEnemyName Eirin>>
-(no English text) #line:0e0ea19
--> (no English text) #line:045177b
+「这里有我精心调制的药物。」\n\n吃下一片|药丸| #line:0e0ea19
+-> 【红色药丸】能量全满 #line:045177b
     <<gainPower {$power}>>
-    (no English text) #line:07c5e2f
--> (no English text) #line:0a8b17e
+    {getPlayerName()}感到强劲有力 #line:07c5e2f
+-> 【蓝色药丸】最大生命值提高 {$maxHp} 点 #line:0a8b17e
     <<gainMaxHp {$maxHp} false>>
-    (no English text) #line:03568f9
+    {getPlayerName()}感到神清气爽 #line:03568f9
 <<if isEasy()>>
     <<noWait>>
     <<lEnemyName Kaguya>>
-    (no English text) #line:0e2540a
+    「为了任务成功，你选一件喜欢的带走吧。」\n\n选择一项|秘宝|（ Easy 难度额外加成） #line:0e2540a
     <<optionExhibit 1 LongjingYu>>
     <<optionExhibit 2 FoyushiBo>>
     <<optionExhibit 3 HuoshuPiyi>>
     <<optionExhibit 4 YanZianbei>>
-    -> (no English text) #line:0a20386
+    -> 获得|龙颈之玉| #line:0a20386
         <<easyOption 1>>
-    -> (no English text) #line:0d20cc9
+    -> 获得|佛御石之钵| #line:0d20cc9
         <<easyOption 2>>
-    -> (no English text) #line:0d59ab2
+    -> 获得|火鼠的皮衣| #line:0d59ab2
         <<easyOption 3>>
-    -> (no English text) #line:02f1bc3
+    -> 获得|燕的子安贝| #line:02f1bc3
         <<easyOption 4>>
 <<endif>>
 <<lPlayerName>>
-(no English text) #line:0e5b413
+该动身解决这次事件了 #line:0e5b413
 ===

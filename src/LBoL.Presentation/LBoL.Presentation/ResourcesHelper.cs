@@ -178,9 +178,9 @@ public static class ResourcesHelper
 		return await Addressables.LoadAssetAsync<AudioClip>("Assets/AA/Audio/UiSound/" + path);
 	}
 
-	public static Sprite LoadAdventureImage(string name)
+	public static Texture2D LoadAdventureImage(string name)
 	{
-		return SyncLoadAddressable<Sprite>("Assets/AA/AdventureImage/" + name + ".png");
+		return SyncLoadAddressable<Texture2D>("Assets/AA/AdventureImage/" + name + ".png");
 	}
 
 	public static Sprite LoadUiBackground(string bgName)

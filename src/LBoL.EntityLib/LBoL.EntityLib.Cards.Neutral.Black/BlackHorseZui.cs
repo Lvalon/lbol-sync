@@ -13,7 +13,7 @@ public sealed class BlackHorseZui : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return SacrificeAction(Value1);
-		CardGuns = new Guns(GunName, Value1);
+		CardGuns = new Guns(GunName, Value2);
 		foreach (GunPair gunPair in CardGuns.GunPairs)
 		{
 			yield return AttackAction(selector, gunPair);

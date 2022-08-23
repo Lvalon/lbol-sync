@@ -27,8 +27,8 @@ public class SelectBaseManaPanel : UiPanel<SelectBaseManaPayload>
 	[SerializeField]
 	private Button cancelButton;
 
-	[FormerlySerializedAs("displaytext")]
 	[SerializeField]
+	[FormerlySerializedAs("displaytext")]
 	private TextMeshProUGUI displayText;
 
 	[SerializeField]

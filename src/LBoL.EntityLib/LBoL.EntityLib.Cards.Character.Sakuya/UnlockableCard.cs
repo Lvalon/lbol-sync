@@ -24,8 +24,8 @@ public abstract class UnlockableCard : Card
 
 	public override bool CanUse => _unlock;
 
-	[LocalizeProperty(IsDecorated = true)]
 	[UsedImplicitly]
+	[LocalizeProperty(IsDecorated = true)]
 	protected string ExtraDescription1 { get; set; }
 
 	protected override string GetBaseDescription()

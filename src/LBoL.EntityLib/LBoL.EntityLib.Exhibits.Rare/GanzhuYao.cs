@@ -1,6 +1,7 @@
 using JetBrains.Annotations;
 using LBoL.Base.Extensions;
 using LBoL.Core;
+using LBoL.Core.Units;
 
 namespace LBoL.EntityLib.Exhibits.Rare;
 
@@ -21,9 +22,9 @@ public sealed class GanzhuYao : Exhibit
 
 	public override bool ShowCounter => false;
 
-	protected override void OnEnterBattle()
+	protected override void OnAdded(PlayerUnit player)
 	{
-		HandleBattleEvent(Owner.Dying, OnDying);
+		HandleGameRunEvent(Owner.Dying, OnDying);
 	}
 
 	private void OnDying(DieEventArgs args)

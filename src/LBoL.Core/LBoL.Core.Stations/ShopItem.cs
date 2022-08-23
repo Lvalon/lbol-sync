@@ -26,13 +26,16 @@ public class ShopItem<T> where T : GameEntity
 
 	public bool IsSoldOut { get; internal set; }
 
-	public ShopItem(GameRunController gameRun, T content, int price, bool isSoldOut = false)
+	public bool IsDiscounted { get; internal set; }
+
+	public ShopItem(GameRunController gameRun, T content, int price, bool isSoldOut = false, bool isDiscounted = false)
 	{
 		_gameRun = new WeakReference<GameRunController>(gameRun);
 		content.GameRun = gameRun;
 		Content = content;
 		_basePrice = price;
 		IsSoldOut = isSoldOut;
+		IsDiscounted = isDiscounted;
 	}
 
 	public override string ToString()

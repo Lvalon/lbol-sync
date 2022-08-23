@@ -4,22 +4,24 @@
 title: Main
 ---
 <<lEnemyName Yukari>>
-(no English text) #line:04e7520
+「最近经常熬夜，都有黑眼圈了呢」 #line:04e7520
 <<if hasExhibit("WaijieYanshuang")>>
     <<varLine option1>>
-    (no English text) #line:049c1f2
+    【赠予】交付|外界的眼霜|，获得|境界感知仪| #line:049c1f2
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
-    (no English text) #line:092c06c
+    【无效】没有|外界的眼霜| #line:092c06c
 <<endif>>
--> (no English text) #line:07e9c4e
+<<optionExhibit 1 WaijieYanshuang>>
+<<optionExhibit 1 JingjieGanzhiyi>>
+-> {$option1} #line:07e9c4e
     <<trade>>
     <<lEnemyName Yukari>>
-    (no English text) #line:0670c03
+    「啊呀太好了~」 #line:0670c03
     <<lPlayerName>>
-    (no English text) #line:07eb27e
--> (no English text) #line:06cd2f3
+    （你还是少熬点夜吧） #line:07eb27e
+-> 【不给】无事发生 #line:06cd2f3
     <<lEnemyName Yukari>>
-    (no English text) #line:0085025
+    「今天我就早点睡了~」 #line:0085025
 ===

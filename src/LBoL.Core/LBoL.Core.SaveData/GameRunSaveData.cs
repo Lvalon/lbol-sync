@@ -107,7 +107,7 @@ public sealed class GameRunSaveData
 	[CanBeNull]
 	public MapNodeSaveData EnteringNode;
 
-	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitDefaults)]
 	[CanBeNull]
+	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitDefaults)]
 	public StationType? EnteredStationType;
 }

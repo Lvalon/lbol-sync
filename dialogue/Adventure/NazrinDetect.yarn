@@ -17,65 +17,65 @@ title: Main
 <<set $moneyReward to adventureRandom(150, 170)>>
 <<set $damageReward to adventureRandom(5, 15)>>
 <<setAdventure {getAdventureName()}>>
-(no English text) #line:021065a
+失落的宝物 #line:021065a
 <<setAdventureImage "">>
 <<enemyTitle Nazrin>>
 <<lEnemyName Nazrin>>
-(no English text) #line:02cdbff
+「寻龙尺探测到了不得了的宝物！」 #line:02cdbff
 <<lEnemyName Nazrin>>
-(no English text) #line:062ca0e
+「怎么样{getPlayerShortName()}，只要一笔小小的报酬，东西就归你了……」 #line:062ca0e
 <<if hasMoney($payment)>>
     <<varLine option1>>
-    (no English text) #line:0b435bf
+    【雇佣】支付 {$payment} 点<sprite="Point" name="Gold">，获得一个随机奖励 #line:0b435bf
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
-    (no English text) #line:02f3a36
+    【无效】<sprite="Point" name="Gold">不足 #line:02f3a36
 <<endif>>
--> (no English text) #line:0279574
+-> {$option1} #line:0279574
     <<consumeMoney {$payment}>>
     <<showWheel>>
     <<roll {$spinIndex}>>
     <<if $spinIndex == 0>>
         <<varLine result>>
-        (no English text) #line:0aa76a7
+        娜兹玲找到了古钱币！获得 {$moneyReward} 点<sprite="Point" name="Gold"> #line:0aa76a7
         <<gainMoney {$moneyReward}>>
         <<hideWheel>>
     <<elseif $spinIndex == 1>>
         <<varLine result>>
-        (no English text) #line:0bf5da1
+        不，娜兹玲触发了厄运陷阱！随机获得了一张厄运牌 #line:0bf5da1
         <<cardReward>>
         <<gainCards {$cardReward}>>
         <<hideWheel>>
     <<elseif $spinIndex == 2>>
         <<varLine result>>
-        (no English text) #line:04d438a
+        娜兹玲找到了展会遗失的宝物！随机获得一件展品 #line:04d438a
         <<exhibitReward>>
         <<gainExhibit {$exhibitReward}>>
         <<hideWheel>>
     <<elseif $spinIndex == 3>>
         <<varLine result>>
-        (no English text) #line:0bc8048
+        娜兹玲挖到了温泉水！恢复所有的生命 #line:0bc8048
         <<heal {$hpReward}>>
         <<hideWheel>>
     <<elseif $spinIndex == 4>>
         <<varLine result>>
-        (no English text) #line:0eece72
+        {getPlayerShortName()}感觉技艺更娴熟了 #line:0eece72
         <<varLine message>>
-        (no English text) #line:0e8e6c2
+        娜兹玲找到了妖精的锻锤！升级一张牌 #line:0e8e6c2
         <<upgradeDeckCards {escape($message)}>>
         <<hideWheel>>
     <<elseif $spinIndex == 5>>
         <<varLine result>>
-        (no English text) #line:0c19fa5
+        {getPlayerShortName()}感觉疲劳减轻了…… #line:0c19fa5
         <<varLine message>>
-        (no English text) #line:0766cf1
+        娜兹玲挖到了尘封的熏香！移除一张牌 #line:0766cf1
         <<removeDeckCard {escape($message)} true>>
         <<hideWheel>>
     <<endif>>
-    (no English text) #line:0f6474a
--> (no English text) #line:03c7b6c
+    {$result} #line:0f6474a
+-> 【拒绝】无事发生 #line:03c7b6c
     <<lPlayerName>>
-    (no English text) #line:0c1ff9c
-    -> (no English text) #line:03f4300
+    「好东西还是留着你自己挖吧」 #line:0c1ff9c
+    -> 【离开】 #line:03f4300
 ===

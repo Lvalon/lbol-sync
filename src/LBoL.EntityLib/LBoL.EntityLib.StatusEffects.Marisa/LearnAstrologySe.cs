@@ -13,15 +13,16 @@ public sealed class LearnAstrologySe : StatusEffect
 {
 	protected override void OnAdded(Unit unit)
 	{
-		ReactOwnerEvent(Owner.TurnEnding, OnOwnerTurnEnding);
+		ReactOwnerEvent(Owner.TurnStarted, OnOwnerTurnStarted);
 	}
 
-	private IEnumerable<BattleAction> OnOwnerTurnEnding(UnitEventArgs args)
+	private IEnumerable<BattleAction> OnOwnerTurnStarted(UnitEventArgs args)
 	{
-		if (!Battle.HandZone.OfType<Astrology>().Any())
+		List<Astrology> list = Battle.HandZone.OfType<Astrology>().ToList();
+		if (list.Count < Level)
 		{
 			NotifyActivating();
-			yield return new AddCardsToHandAction(Library.CreateCard<Astrology>());
+			yield return new AddCardsToHandAction(Library.CreateCards<Astrology>(Level - list.Count));
 		}
 	}
 }

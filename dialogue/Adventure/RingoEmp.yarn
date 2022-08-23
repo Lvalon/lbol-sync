@@ -10,44 +10,44 @@
 title: Main
 ---
 <<setAdventure {getAdventureName()}>>
-(no English text) #line:0c58cb0
+地月间的版权纠纷 #line:0c58cb0
 <<setAdventureImage "">>
 <<enemyTitle Ringo>>
 <<lEnemyName Ringo>>
-(no English text) #line:0e80e9a
+「噢噢是{getPlayerShortName()}啊~你已经见过河童们的无人机了吧」 #line:0e80e9a
 <<lEnemyName Ringo>>
-(no English text) #line:00a9945
+「那可是剽窃了月之都专利的山寨货，希望你能支持我们维权呢」 #line:00a9945
 <<optionCard 1 {$emp}>>
 <<optionCard 2 {$forget}>>
--> (no English text) #line:05575e9
+-> 【支持维权】获得卡牌：|{$empName}| #line:05575e9
     <<lPlayerName>>
-    (no English text) #line:09ee960
+    「知识产权是什么啊？不过烦人的无人机我肯定全数退治啦」 #line:09ee960
     <<lEnemyName Ringo>>
-    (no English text) #line:0deca08
-    -> (no English text) #line:0ddd7b7
+    「真好心！这款月之都最新研制的反制武器一定能帮到你」\n（不用再跑腿和测试喽~） #line:0deca08
+    -> 【继续】 #line:0ddd7b7
         <<gainCards {$emp}>>
--> (no English text) #line:0b93b5a
+-> 【拒绝帮忙】获得三张道具牌，厄运：|{$forgetName}| #line:0b93b5a
     <<lPlayerName>>
-    (no English text) #line:0a26145
+    「小小月兔还敢教我做事，信不信我揍你啊」 #line:0a26145
     <<crossfadeAdventureImage "Run1" 0.2>>
     <<lEnemyName Ringo>>
-    (no English text) #line:0b3160d
+    「啊,不敢不敢!忘了我吧，你只是遇到了路过买汤圆的兔子」 #line:0b3160d
     <<crossfadeAdventureImage "Run2" 0.2>>
-    (no English text) #line:080f7f2
+    铃瑚拿出一根谜之棒状仪器在{getPlayerShortName()}面前晃了一下，丢下一堆东西逃走了。 #line:080f7f2
     <<uiSound RingoPhoto>>
     <<gainCards {$forget}>>
     <<crossfadeAdventureImage "Run3" 0.2>>
     <<lPlayerName>>
-    (no English text) #line:06797b6
+    「……啊咧？月兔在地上买汤圆，我怎么会遇上这种事」 #line:06797b6
     <<lPlayerName>>
-    (no English text) #line:0c1abfc
+    「呀！这些道具是谁丢的……」 #line:0c1abfc
     <<setVisible false>>
     <<dropTools>>
     <<showRewards>>
     <<clearRewards>>
--> (no English text) #line:095a793
+-> 【不关我事】无事发生 #line:095a793
     <<lPlayerName>>
-    (no English text) #line:0bfddbe
+    「四季映姬好像很擅长仲裁，这种纠纷还是找她吧」 #line:0bfddbe
     <<lEnemyName Ringo>>
-    (no English text) #line:065ee92
+    「如果阎魔能解决版权纠纷，那月兔的劳务纠纷岂不是也能管管」 #line:065ee92
 ===

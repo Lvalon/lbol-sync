@@ -32,9 +32,9 @@ public class VnPanel : UiPanel
 	[Serializable]
 	public class AdvSlotEntry
 	{
-		public Image front;
+		public RawImage front;
 
-		public Image back;
+		public RawImage back;
 	}
 
 	private class NextLineCharacterName
@@ -136,9 +136,9 @@ public class VnPanel : UiPanel
 
 	private class AdvSlot
 	{
-		public Image FrontImage { get; }
+		public RawImage FrontImage { get; }
 
-		public Image BackImage { get; }
+		public RawImage BackImage { get; }
 
 		public bool IsActive
 		{
@@ -152,13 +152,13 @@ public class VnPanel : UiPanel
 			}
 		}
 
-		public AdvSlot(Image front, Image back)
+		public AdvSlot(RawImage front, RawImage back)
 		{
 			FrontImage = front;
 			BackImage = back;
 		}
 
-		public Image GetImage(bool front)
+		public RawImage GetImage(bool front)
 		{
 			if (!front)
 			{
@@ -170,8 +170,8 @@ public class VnPanel : UiPanel
 		public void Clear()
 		{
 			IsActive = false;
-			FrontImage.sprite = null;
-			BackImage.sprite = null;
+			FrontImage.texture = null;
+			BackImage.texture = null;
 			BackImage.gameObject.SetActive(value: false);
 		}
 	}
@@ -1107,15 +1107,15 @@ public class VnPanel : UiPanel
 		_dialogRunner.Jump(nodeName);
 	}
 
-	[RuntimeCommand("varLine", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("varLine", "")]
 	public void VarLine(string varName)
 	{
 		_nextLineAsVariable = "$" + varName;
 	}
 
-	[RuntimeCommand("showInstantly", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("showInstantly", "")]
 	public void ShowInstantly()
 	{
 		_showNextLineInstantly = true;
@@ -1150,29 +1150,29 @@ public class VnPanel : UiPanel
 		GameMaster.RevealExhibit(exhibitId);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("optionEffect", "")]
+	[UsedImplicitly]
 	public void OptionEffect(int index, string effectName)
 	{
 		GetOptionDataCache(index - 1).AddStatusEffect(LBoL.Core.Library.CreateStatusEffect(effectName));
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("optionKeyword", "")]
+	[UsedImplicitly]
 	public void OptionKeyword(int index, string keyword)
 	{
 		GetOptionDataCache(index - 1).AddKeyword(EnumHelper<Keyword>.Parse(keyword));
 	}
 
-	[RuntimeCommand("optionActive", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("optionActive", "")]
 	public void OptionActive(int index, bool active)
 	{
 		GetOptionDataCache(index - 1).IsActive = active;
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("optionTooltip", "")]
+	[UsedImplicitly]
 	public void OptionTooltip(int index, string title, string content)
 	{
 		GetOptionDataCache(index - 1).AddTooltip(title, content);
@@ -1185,30 +1185,30 @@ public class VnPanel : UiPanel
 		AudioManager.PlaySfx(audioName);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("uiSound", "")]
+	[UsedImplicitly]
 	public void PlayUiSound(string audioName)
 	{
 		AudioManager.PlayUi(audioName);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("shake", "")]
+	[UsedImplicitly]
 	public void Shake(int shakeLevel = 0)
 	{
 		GameDirector.ShakeUi(shakeLevel);
 	}
 
-	[RuntimeCommand("setAdventure", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("setAdventure", "")]
 	public void SetAdventureAndTitle(string adventureName)
 	{
 		_currentAdventureName = adventureName;
 		_nextLineAsAdventureTitle = true;
 	}
 
-	[RuntimeCommand("setAdventureImage", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("setAdventureImage", "")]
 	public void SetAdventureImage(string suffix, int slotIndex = 0, float alpha = 1f)
 	{
 		if (_currentAdventureName == null)
@@ -1216,12 +1216,12 @@ public class VnPanel : UiPanel
 			Debug.Log("Cannot set adventure image without currentAdventureName, call <<setAdventure>> first");
 			return;
 		}
-		Sprite sprite = ResourcesHelper.LoadAdventureImage(_currentAdventureName + suffix);
-		SetAdventureSprite(sprite, slotIndex, alpha);
+		Texture2D texture = ResourcesHelper.LoadAdventureImage(_currentAdventureName + suffix);
+		SetAdventureImage(texture, slotIndex, alpha);
 	}
 
-	[RuntimeCommand("setAdventureImageAlpha", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("setAdventureImageAlpha", "")]
 	public void SetAdventureImageAlpha(float alpha, int slotIndex = 0, bool front = true)
 	{
 		if (_advSlots.TryGetValue(slotIndex, out var result))
@@ -1248,27 +1248,27 @@ public class VnPanel : UiPanel
 		}
 	}
 
-	[RuntimeCommand("crossfadeAdventureImage", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("crossfadeAdventureImage", "")]
 	public IEnumerator CrossfadeAdventureImage(string suffix, float time, int slotIndex = 0)
 	{
 		if (_advSlots.TryGetValue(slotIndex, out var slot))
 		{
-			Sprite sprite = ResourcesHelper.LoadAdventureImage(_currentAdventureName + suffix);
+			Texture2D texture = ResourcesHelper.LoadAdventureImage(_currentAdventureName + suffix);
 			if (slot.IsActive)
 			{
-				slot.BackImage.sprite = sprite;
+				slot.BackImage.texture = texture;
 				slot.BackImage.gameObject.SetActive(value: true);
 				yield return slot.FrontImage.DOFade(0f, time).WaitForCompletion();
-				slot.FrontImage.sprite = sprite;
+				slot.FrontImage.texture = texture;
 				slot.FrontImage.color = Color.white;
-				slot.BackImage.sprite = null;
+				slot.BackImage.texture = null;
 				slot.BackImage.gameObject.SetActive(value: false);
 			}
 			else
 			{
 				slot.IsActive = true;
-				slot.FrontImage.sprite = sprite;
+				slot.FrontImage.texture = texture;
 				yield return slot.FrontImage.DOFade(1f, time).From(0f).WaitForCompletion();
 			}
 		}
@@ -1292,22 +1292,22 @@ public class VnPanel : UiPanel
 		}
 	}
 
-	private void SetAdventureSprite(Sprite sprite, int slotIndex, float alpha = 1f, bool front = true)
+	private void SetAdventureImage(Texture texture, int slotIndex, float alpha = 1f, bool front = true)
 	{
 		if (!_advSlots.TryGetValue(slotIndex, out var result))
 		{
 			Debug.LogError($"Cannot find adventure slot {slotIndex}");
 			return;
 		}
-		if (sprite == null)
+		if (texture == null)
 		{
 			result.Clear();
 			return;
 		}
 		adventureFrame.gameObject.SetActive(value: true);
 		adventureTitle.gameObject.SetActive(value: true);
-		Image image = result.GetImage(front);
-		image.sprite = sprite;
+		RawImage image = result.GetImage(front);
+		image.texture = texture;
 		image.color = new Color(1f, 1f, 1f, alpha);
 		result.IsActive = true;
 	}
@@ -1319,23 +1319,23 @@ public class VnPanel : UiPanel
 		return ShowCharacter(slotName, GameRun.Player, defaultSprite);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("showEnemy", "")]
+	[UsedImplicitly]
 	public IEnumerator ShowEnemy(string slotName, string enemyId, string defaultSprite = "normal")
 	{
 		EnemyUnit unit = LBoL.Core.Library.CreateEnemyUnit(enemyId);
 		return ShowCharacter(slotName, unit, defaultSprite);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("hide", "")]
+	[UsedImplicitly]
 	public IEnumerator Hide(string slotName)
 	{
 		return HideCharacter(slotName);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("l", "")]
+	[UsedImplicitly]
 	public IEnumerator HighlightL(string spriteName = null)
 	{
 		return HighlightSlots(("l", spriteName));
@@ -1411,8 +1411,8 @@ public class VnPanel : UiPanel
 		_nextLineCharacterName = new NextLineCharacterName(enemyUnit.NarrativeName, left: false);
 	}
 
-	[RuntimeCommand("enemyTitle", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("enemyTitle", "")]
 	public void EnemyTitle(string enemyId)
 	{
 		enemyTitleRoot.transform.localPosition = new Vector3(-650f, 400f);
@@ -1441,8 +1441,8 @@ public class VnPanel : UiPanel
 		yield return new WaitForSeconds(0.5f);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("stopBgm", "")]
+	[UsedImplicitly]
 	public void StopBgm()
 	{
 		AudioManager.FadeOutBgm(1f);
@@ -1455,29 +1455,29 @@ public class VnPanel : UiPanel
 		AudioManager.PlayBgm(bgmName);
 	}
 
-	[RuntimeCommand("bgmStage", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("bgmStage", "")]
 	public void PlayStageBgm()
 	{
 		AudioManager.EnterLayer0();
 	}
 
-	[RuntimeCommand("bgmElite", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("bgmElite", "")]
 	public void PlayEliteBgm()
 	{
 		AudioManager.PlayEliteBgm();
 	}
 
-	[RuntimeCommand("bgmBoss", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("bgmBoss", "")]
 	public void PlayBossBgm()
 	{
 		AudioManager.PlayBossBgm();
 	}
 
-	[RuntimeCommand("battle", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("battle", "")]
 	public IEnumerator RunBattle(string enemyGroupName, bool reopenVnPanel = true)
 	{
 		yield return UiManager.ShowLoading(0.1f).ToCoroutine();

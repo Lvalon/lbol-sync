@@ -62,8 +62,8 @@ public class SystemBoard : UiPanel
 
 	private int _heartIndex = -1;
 
-	[SerializeField]
 	[Header("DynamicValues")]
+	[SerializeField]
 	private GameObject hpObj;
 
 	[SerializeField]
@@ -99,8 +99,8 @@ public class SystemBoard : UiPanel
 	[SerializeField]
 	private GameObject bigMoneyParticle;
 
-	[Header("Buttons")]
 	[SerializeField]
+	[Header("Buttons")]
 	private Button mapButton;
 
 	[SerializeField]
@@ -112,8 +112,8 @@ public class SystemBoard : UiPanel
 	[SerializeField]
 	private TextMeshProUGUI deckSize;
 
-	[Header("Infos")]
 	[SerializeField]
+	[Header("Infos")]
 	private GameObject characterRaycast;
 
 	[SerializeField]
@@ -152,8 +152,8 @@ public class SystemBoard : UiPanel
 	[SerializeField]
 	private AssociationList<ManaColor, Sprite> baseManaSpriteTable;
 
-	[SerializeField]
 	[FormerlySerializedAs("baseManalayout")]
+	[SerializeField]
 	private Transform baseManaLayout;
 
 	[SerializeField]
@@ -263,10 +263,21 @@ public class SystemBoard : UiPanel
 
 	private void SetStageLevel(int level)
 	{
-		string text = string.Format("Tooltip.Stage.Name".Localize(), _numbers[level]);
-		string description = StringDecorator.Decorate("Tooltip.Stage.Description".Localize());
-		_stageTs.SetDirect(text, description);
-		stageValue.text = text;
+		string text;
+		string text2;
+		if (level == 4)
+		{
+			text = "Tooltip.FinalStage";
+			text2 = (text + ".Name").Localize();
+		}
+		else
+		{
+			text = "Tooltip.Stage";
+			text2 = string.Format((text + ".Name").Localize(), _numbers[level]);
+		}
+		string description = StringDecorator.Decorate((text + ".Description").Localize());
+		_stageTs.SetDirect(text2, description);
+		stageValue.text = text2;
 	}
 
 	public void EnterStation(Station station)

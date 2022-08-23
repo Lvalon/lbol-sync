@@ -106,8 +106,8 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 	[SerializeField]
 	private GameObject replayOpeningButton;
 
-	[Header("难度面板组件引用")]
 	[SerializeField]
+	[Header("难度面板组件引用")]
 	private Button difficultyLeftButton;
 
 	[SerializeField]
@@ -122,14 +122,33 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 	[SerializeField]
 	private Button difficultyConfirmButton;
 
+	[Header("种子设定面板组件引用")]
 	[SerializeField]
-	private Button seedButton;
+	private Button seedPanelButton;
+
+	[SerializeField]
+	private Button seedConfirmButton;
+
+	[SerializeField]
+	private Button seedCancelButton;
 
 	[SerializeField]
 	private TextMeshProUGUI seedText;
 
-	[Header("资源引用")]
 	[SerializeField]
+	private TMP_InputField seedInputText;
+
+	[SerializeField]
+	private TextMeshProUGUI seedTipText;
+
+	[SerializeField]
+	private GameObject seedPanelRoot;
+
+	[SerializeField]
+	private GameObject seedTextRoot;
+
+	[SerializeField]
+	[Header("资源引用")]
 	private List<Sprite> standPicList;
 
 	[SerializeField]
@@ -149,8 +168,6 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 	private int _difficultyIndex = 1;
 
 	private GameDifficulty _selectedDifficulty;
-
-	private ulong? _seed;
 
 	private int _typeCandidateIndex;
 
@@ -186,6 +203,8 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 
 	private SimpleTooltipSource _difficultyNeedUnlockConfirmTooltip;
 
+	private string _seedString;
+
 	private float tweenTime = 0.3f;
 
 	private float tweenMoveX = 1000f;
@@ -196,6 +215,8 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		deckWidget.Init();
 		deckWidget.gameObject.SetActive(value: false);
 		characterHint.gameObject.SetActive(value: false);
+		seedPanelRoot.SetActive(value: false);
+		seedTextRoot.SetActive(value: false);
 		_characterCanvasGroup = characterPanel.GetOrAddComponent<CanvasGroup>();
 		_difficultyCanvasGroup = difficultyPanel.GetOrAddComponent<CanvasGroup>();
 		_modeTooltip = SimpleTooltipSource.CreateWithGeneralKey(gameModeSwitch.gameObject, "StartGame.StoryMode", "StartGame.StoryDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Max);
@@ -354,7 +375,15 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		{
 			PlayerUnit playerUnit = LBoL.Core.Library.CreatePlayerUnit(_player.GetType());
 			playerUnit.SetUs(_typeCandidate.Us);
-			GameMaster.StartGame(_selectedDifficulty, playerUnit, _typeCandidate.Exhibit, null, _typeCandidate.Deck, _stages, _debutAdventure, (!gameModeSwitch.IsOn) ? GameMode.FreeMode : GameMode.StoryMode);
+			ulong result;
+			if (_seedString == null)
+			{
+				GameMaster.StartGame(_selectedDifficulty, playerUnit, _typeCandidate.Exhibit, null, _typeCandidate.Deck, _stages, _debutAdventure, (!gameModeSwitch.IsOn) ? GameMode.FreeMode : GameMode.StoryMode);
+			}
+			else if (RandomGen.TryParseSeed(_seedString, out result))
+			{
+				GameMaster.StartGame(result, _selectedDifficulty, playerUnit, _typeCandidate.Exhibit, null, _typeCandidate.Deck, _stages, _debutAdventure, (!gameModeSwitch.IsOn) ? GameMode.FreeMode : GameMode.StoryMode);
+			}
 		});
 		gameModeSwitch.AddListener((bool flag) =>
 		{
@@ -367,6 +396,41 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 				_modeTooltip.SetWithGeneralKey("StartGame.FreeMode", "StartGame.FreeDescription");
 			}
 			RefreshConfirm();
+		});
+		seedCancelButton.onClick.AddListener(() =>
+		{
+			seedPanelRoot.GetComponent<CanvasGroup>().DOFade(0f, 0.2f).From(1f)
+				.OnComplete(() =>
+				{
+					seedPanelRoot.SetActive(value: false);
+				})
+				.SetUpdate(isIndependentUpdate: true);
+			seedInputText.text = "";
+		});
+		seedConfirmButton.onClick.AddListener(() =>
+		{
+			ulong result;
+			if (seedInputText.text == "")
+			{
+				_seedString = null;
+				seedTextRoot.SetActive(value: false);
+				seedCancelButton.onClick.Invoke();
+			}
+			else if (!RandomGen.TryParseSeed(seedInputText.text, out result))
+			{
+				seedTipText.DOKill();
+				DOTween.Sequence().Append(seedTipText.DOFade(1f, 0.2f).From(0f)).AppendInterval(1f)
+					.Append(seedTipText.DOFade(0f, 0.2f).From(1f))
+					.SetTarget(seedTipText)
+					.SetUpdate(isIndependentUpdate: true);
+			}
+			else
+			{
+				_seedString = seedInputText.text;
+				seedTextRoot.SetActive(value: true);
+				seedText.text = seedInputText.text;
+				seedCancelButton.onClick.Invoke();
+			}
 		});
 		SelectPlayer(-1);
 		SelectDifficulty(1, immediate: true);
@@ -395,7 +459,11 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 
 	void IInputActionHandler.OnCancel()
 	{
-		if (deckWidget.gameObject.activeSelf)
+		if (seedPanelRoot.gameObject.activeSelf)
+		{
+			seedCancelButton.onClick.Invoke();
+		}
+		else if (deckWidget.gameObject.activeSelf)
 		{
 			deckReturnButton.onClick.Invoke();
 		}
@@ -674,6 +742,7 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 	protected override void OnShowing(StartGameData data)
 	{
 		_stages = data.StagesCreateFunc();
+		_seedString = null;
 		_debutAdventure = data.DebutAdventure;
 		difficultyPanel.SetActive(value: false);
 		GameMaster.PlatformHandler.SetMainMenuInfo(MainMenuStatus.StartGame);
@@ -731,5 +800,12 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		VnPanel panel = UiManager.GetPanel<VnPanel>();
 		panel.ResetComic();
 		panel.RunDialog("Opening", new MemoryVariableStore(), new Yarn.Library());
+	}
+
+	public void UI_SetSeed()
+	{
+		seedPanelRoot.GetComponent<CanvasGroup>().DOFade(1f, 0.2f).From(0f)
+			.SetUpdate(isIndependentUpdate: true);
+		seedPanelRoot.SetActive(value: true);
 	}
 }

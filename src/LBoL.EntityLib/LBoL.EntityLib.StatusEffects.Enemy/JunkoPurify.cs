@@ -9,6 +9,8 @@ namespace LBoL.EntityLib.StatusEffects.Enemy;
 
 public sealed class JunkoPurify : StatusEffect
 {
+	public override string UnitEffectName => "JunkoPurify";
+
 	protected override void OnAdded(Unit unit)
 	{
 		ReactOwnerEvent(Battle.CardUsed, OnCardUsed);

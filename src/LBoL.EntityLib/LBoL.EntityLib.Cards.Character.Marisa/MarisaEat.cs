@@ -12,8 +12,8 @@ namespace LBoL.EntityLib.Cards.Character.Marisa;
 [UsedImplicitly]
 public sealed class MarisaEat : Card
 {
-	[UsedImplicitly]
 	[LocalizeProperty(IsDecorated = true)]
+	[UsedImplicitly]
 	private string ExtraDescription1 { get; set; }
 
 	protected override string GetBaseDescription()

@@ -32,11 +32,10 @@ public sealed class SijiCard : Card
 			if (cardType == CardType.Status || cardType == CardType.Misfortune)
 			{
 				yield return new ExileCardAction(card);
+				yield break;
 			}
-			else
-			{
-				card.IsTempRetain = true;
-			}
+			card.DecreaseTurnCost(Mana);
+			card.IsTempRetain = true;
 		}
 	}
 }

@@ -1,10 +1,13 @@
 using System.Collections.Generic;
 using System.Linq;
 using LBoL.Base.Extensions;
+using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
+using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
+using LBoL.EntityLib.StatusEffects.Marisa;
 
 namespace LBoL.EntityLib.Cards.Character.Marisa;
 
@@ -35,6 +38,18 @@ public sealed class Potion : Card
 				yield return AttackAction(enemyUnit);
 			}
 			yield return new ExileCardAction(this);
+			ChargingPotionSe statusEffect = Battle.Player.GetStatusEffect<ChargingPotionSe>();
+			if (statusEffect != null)
+			{
+				statusEffect.NotifyActivating();
+				yield return BuffAction<Charging>(statusEffect.Level);
+			}
+			PotionDefenseSe statusEffect2 = Battle.Player.GetStatusEffect<PotionDefenseSe>();
+			if (statusEffect2 != null)
+			{
+				statusEffect2.NotifyActivating();
+				yield return DefenseAction(0, statusEffect2.Level, BlockShieldType.Direct, cast: false);
+			}
 		}
 	}
 }

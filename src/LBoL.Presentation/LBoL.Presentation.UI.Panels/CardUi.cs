@@ -111,12 +111,12 @@ public class CardUi : MonoBehaviour
 	[SerializeField]
 	private GameObject cardUpgrade;
 
-	[SerializeField]
 	[Range(0f, 1f)]
+	[SerializeField]
 	private float curvatureRatio = 0.8f;
 
-	[SerializeField]
 	[Range(0f, 45f)]
+	[SerializeField]
 	private float deltaRotate = 4f;
 
 	[SerializeField]
@@ -728,12 +728,12 @@ public class CardUi : MonoBehaviour
 				transform.localPosition = new Vector3(x, y, 0f);
 			}
 			transform.localScale = Vector3.zero;
-			s.Join(transform.DOLocalMove(new Vector3(num, y2, 0f), 0.1f));
-			s.Join(transform.DOScale(Vector3.one * 1.5f, 0.1f));
+			s.Join(transform.DOLocalMove(new Vector3(num, y2, 0f), 0.05f));
+			s.Join(transform.DOScale(Vector3.one * 1.5f, 0.05f));
 			num -= num2;
 		}
 		AudioManager.PlayUi("CardAppear");
-		yield return s.AppendInterval(0.3f).SetUpdate(isIndependentUpdate: true).WaitForCompletion();
+		yield return s.AppendInterval(0.25f).SetUpdate(isIndependentUpdate: true).WaitForCompletion();
 		List<CardWidget> list = new List<CardWidget>();
 		foreach (CardWidget item2 in cardWidgetList)
 		{
@@ -759,8 +759,8 @@ public class CardUi : MonoBehaviour
 			foreach (CardWidget item3 in cardWidgetList)
 			{
 				Transform target = item3.transform;
-				sequence.Join(target.DOLocalMove(endPosition, 0.1f));
-				sequence.Join(target.DOScale(Vector3.zero, 0.1f));
+				sequence.Join(target.DOLocalMove(endPosition, 0.05f));
+				sequence.Join(target.DOScale(Vector3.zero, 0.05f));
 			}
 			yield return sequence.SetUpdate(isIndependentUpdate: true).WaitForCompletion();
 			DiscardCount = Battle.DiscardZone.Count;

@@ -51,8 +51,8 @@ public class YukariRoom : MonoBehaviour
 		}
 	}
 
-	[Header("组件引用")]
 	[SerializeField]
+	[Header("组件引用")]
 	private Transform outDoorGroup;
 
 	[SerializeField]

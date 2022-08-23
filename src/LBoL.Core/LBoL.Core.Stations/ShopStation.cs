@@ -10,6 +10,8 @@ namespace LBoL.Core.Stations;
 
 public class ShopStation : Station
 {
+	public int DiscountCardNo;
+
 	public override StationType Type => StationType.Shop;
 
 	public List<ShopItem<Card>> ShopCards { get; private set; }
@@ -23,16 +25,17 @@ public class ShopStation : Station
 	protected internal override void OnEnter()
 	{
 		List<ShopItem<Card>> list = new List<ShopItem<Card>>();
-		GameRun.ShopRng.NextInt(0, 7);
+		DiscountCardNo = GameRun.ShopRng.NextInt(0, 7);
 		Card[] shopNormalCards = Stage.GetShopNormalCards(8);
 		foreach (Card card in shopNormalCards)
 		{
-			list.Add(new ShopItem<Card>(GameRun, card, GetPrice(card)));
+			list.Add(new ShopItem<Card>(GameRun, card, GetPrice(card, list.Count == DiscountCardNo)));
 		}
+		list[DiscountCardNo].IsDiscounted = true;
 		shopNormalCards = Stage.GetShopToolCards(2);
 		foreach (Card card2 in shopNormalCards)
 		{
-			list.Add(new ShopItem<Card>(GameRun, card2, GetPrice(card2)));
+			list.Add(new ShopItem<Card>(GameRun, card2, GetPrice(card2, isDiscounted: false)));
 		}
 		ShopCards = list;
 		List<ShopItem<Exhibit>> list2 = new List<ShopItem<Exhibit>>();
@@ -44,7 +47,7 @@ public class ShopStation : Station
 		ShopExhibits = list2;
 	}
 
-	private int GetPrice(Card card)
+	private int GetPrice(Card card, bool isDiscounted)
 	{
 		int num = 0;
 		num = ((card.CardType != CardType.Tool) ? (card.Config.Rarity switch
@@ -61,7 +64,12 @@ public class ShopStation : Station
 			_ => throw new ArgumentOutOfRangeException(), 
 		}));
 		float num2 = GameRun.ShopRng.NextFloat(-0.05f, 0.05f) + 1f;
-		return Mathf.RoundToInt((float)num * num2);
+		num = Mathf.RoundToInt((float)num * num2);
+		if (isDiscounted)
+		{
+			num /= 2;
+		}
+		return num;
 	}
 
 	private int GetPrice(Exhibit exhibit)
@@ -94,7 +102,7 @@ public class ShopStation : Station
 		{
 			Card card = (flag ? Stage.GetShopToolCards(1)[0] : Stage.GetShopNormalCards(8)[num]);
 			GameRun.UpgradeNewDeckCardOnFlags(card);
-			ShopCards[num] = new ShopItem<Card>(GameRun, card, GetPrice(card));
+			ShopCards[num] = new ShopItem<Card>(GameRun, card, GetPrice(card, isDiscounted: false));
 		}
 	}
 

@@ -16,8 +16,8 @@ public sealed class WaterPrincess : Card
 {
 	protected override int AdditionalShield => Value1 * Battle.HandZone.Count((Card card) => card != this);
 
-	[UsedImplicitly]
 	[LocalizeProperty(IsDecorated = true)]
+	[UsedImplicitly]
 	private string ExtraDescription1 { get; set; }
 
 	protected override string GetBaseDescription()

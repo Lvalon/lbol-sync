@@ -16,38 +16,38 @@
 title: Main
 ---
 <<setAdventure {getAdventureName()}>>
-(no English text) #line:0df4149
+秘神的面试大会 #line:0df4149
 <<setAdventureImage "">>
 <<enemyTitle Satono>>
 <<lEnemyName Satono>>
-(no English text) #line:02cd30b
+「舞，又来了一位求职者呢」 #line:02cd30b
 <<enemyTitle Mai>>
 <<lEnemyName Mai>>
-(no English text) #line:0927a10
+「以生命力为代价，看你能从师傅大人的门扉中找到怎样的力量」 #line:0927a10
 <<varLine option1Source>>
-(no English text) #line:0c1f815
+【财富】 失去 {$hpLose} 点生命，获得 {$moneyGain} 点<sprite="Point" name="Gold"> #line:0c1f815
 <<varLine option2Source>>
-(no English text) #line:024f6c3
+【技艺】 失去 {$doubleHpLose} 点生命，获得一张随机稀有牌 #line:024f6c3
 <<varLine option3Source>>
-(no English text) #line:0045201
+【体力】 失去 {$hpLose} 点生命，获得 {$maxHpGain} 点最大生命值 #line:0045201
 <<varLine option4Source>>
-(no English text) #line:02c03b1
+【能量】 失去 {$hpLose} 点生命，获得 {$power} 点<sprite="Point" name="Power"> #line:02c03b1
 <<varLine option5Source>>
-(no English text) #line:0e4c0ab
+【展品】 失去 {$doubleHpLose} 点生命，获得一个随机展品 #line:0e4c0ab
 <<varLine option6Source>>
-(no English text) #line:0ba21b9
+【能力】 失去 {$hpLose} 点生命，获得一张随机能力牌 #line:0ba21b9
 <<varLine option1Dialogue>>
-(no English text) #line:0b8832a
+「果然还是想要钱啊~还要继续么」 #line:0b8832a
 <<varLine option2Dialogue>>
-(no English text) #line:0b3cea2
+「想要提升自己的技艺吗~真用功呢」 #line:0b3cea2
 <<varLine option3Dialogue>>
-(no English text) #line:0579e44
+「想变得更耐打啊~失去信心了吗？」 #line:0579e44
 <<varLine option4Dialogue>>
-(no English text) #line:08238a7
+「哦呀，看来是在赶时间啊」 #line:08238a7
 <<varLine option5Dialogue>>
-(no English text) #line:091e5ec
+「异变中散落的展品？！没想到门扉里还有这种东西……」 #line:091e5ec
 <<varLine option6Dialogue>>
-(no English text) #line:0a37d54
+「想要获得崭新的能力吗？看看门扉会如何引导你吧——」 #line:0a37d54
 <<rollOptions>>
 <<set $alpha to 1>>
 <<set $alphaPlues to 0>>
@@ -56,33 +56,33 @@ title: Main
 
 title: Loop
 ---
--> (no English text) #line:0559467
+-> {$option1} #line:0559467
     <<lEnemyName Mai>>
-    (no English text) #line:0d3ac72
+    {$option1Dialogue} #line:0d3ac72
     <<selectOption 1>>
     <<shake 2>>
     <<uiSound Crash>>
     <<jump SetAlphaAndLoop>>
--> (no English text) #line:0072ead
+-> {$option2} #line:0072ead
     <<lEnemyName Mai>>
-    (no English text) #line:041d1bd
+    {$option2Dialogue} #line:041d1bd
     <<selectOption 2>>
     <<shake 2>>
     <<uiSound Crash>>
     <<jump SetAlphaAndLoop>>
--> (no English text) #line:008b857
+-> {$option3} #line:008b857
     <<lEnemyName Mai>>
-    (no English text) #line:0c9e100
+    {$option3Dialogue} #line:0c9e100
     <<selectOption 3>>
     <<shake 2>>
     <<uiSound Crash>>
     <<jump SetAlphaAndLoop>>
--> (no English text) #line:033d1fd
+-> 【离开】失去 {$hpLose} 生命 #line:033d1fd
     <<damage {$hpLose}>>
     <<shake 2>>
     <<uiSound Crash>>
     <<lEnemyName Satono>>
-    (no English text) #line:0523a82
+    「看来没能达到师傅大人的要求呢~」 #line:0523a82
 ===
 
 title: SetAlphaAndLoop

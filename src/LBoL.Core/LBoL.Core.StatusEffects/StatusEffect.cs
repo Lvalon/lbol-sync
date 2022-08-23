@@ -106,8 +106,8 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 		}
 	}
 
-	[UsedImplicitly]
 	[LocalizeProperty(IsRequired = false, IsDecorated = true)]
+	[UsedImplicitly]
 	public string Brief { get; internal set; }
 
 	string IDisplayWord.Description => Brief?.RuntimeFormat(_descriptionWrapper) ?? ("<" + GetType().Name + ".Brief>");
@@ -119,6 +119,8 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 	internal override GameEventPriority DefaultEventPriority => (GameEventPriority)Config.Order;
 
 	public StatusEffectType Type => Config.Type;
+
+	public virtual bool ForceNotShowNumber => false;
 
 	public bool HasLevel => Config.HasLevel;
 

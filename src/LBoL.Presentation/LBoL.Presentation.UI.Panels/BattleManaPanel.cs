@@ -801,8 +801,8 @@ public class BattleManaPanel : UiPanel
 	[SerializeField]
 	private GameObject tooltipZone;
 
-	[Header("UI adjustment")]
 	[SerializeField]
+	[Header("UI adjustment")]
 	private float unpooledX;
 
 	[SerializeField]

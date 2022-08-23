@@ -82,8 +82,8 @@ public sealed class BackgroundDancers : Adventure
 		Storage.SetValue("$option3Dialogue", _optionDialogues[_optionIndices[2]]);
 	}
 
-	[RuntimeCommand("selectOption", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("selectOption", "")]
 	public IEnumerator SelectOption(int index)
 	{
 		switch (_optionIndices[index - 1])

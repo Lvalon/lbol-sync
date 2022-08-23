@@ -42,7 +42,7 @@ public sealed class YonglinCardSe : StatusEffect
 			yield break;
 		}
 		CardType cardType = card.CardType;
-		if (cardType != CardType.Misfortune && cardType != CardType.Status)
+		if (cardType != CardType.Misfortune && cardType != CardType.Status && cardType != CardType.Tool)
 		{
 			NotifyActivating();
 			List<Card> list = new List<Card>();

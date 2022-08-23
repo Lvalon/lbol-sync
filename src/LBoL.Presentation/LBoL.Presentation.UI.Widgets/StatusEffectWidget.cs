@@ -140,7 +140,11 @@ public class StatusEffectWidget : MonoBehaviour
 	private void TextRefresh()
 	{
 		upText.text = (_statusEffect.HasCount ? _statusEffect.Count.ToString() : string.Empty);
-		if (_statusEffect.HasLevel)
+		if (_statusEffect.ForceNotShowNumber)
+		{
+			downText.text = string.Empty;
+		}
+		else if (_statusEffect.HasLevel)
 		{
 			downText.text = _statusEffect.Level.ToString();
 			downText.color = GlobalConfig.SeLevelColor;

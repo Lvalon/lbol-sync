@@ -18,6 +18,9 @@ public class ShopCard : MonoBehaviour, IPointerClickHandler, IEventSystemHandler
 	private Image soldOut;
 
 	[SerializeField]
+	private Image discount;
+
+	[SerializeField]
 	private CardWidget cardWidget;
 
 	[SerializeField]
@@ -39,20 +42,28 @@ public class ShopCard : MonoBehaviour, IPointerClickHandler, IEventSystemHandler
 
 	public RectTransform CardRectTransform => (RectTransform)cardWidget.transform;
 
-	public void SetCard(Card cardContent, int cardPrice, bool canAfford)
+	public void SetCard(Card cardContent, int cardPrice, bool canAfford, bool isDiscounted = false)
 	{
 		cardWidget.Card = cardContent;
-		SetPrice(cardPrice, canAfford);
+		SetPrice(cardPrice, canAfford, isDiscounted);
 		Active = true;
+		discount.gameObject.SetActive(isDiscounted);
 		content.gameObject.SetActive(value: true);
 		content.localScale = new Vector3(1f, 1f, 1f);
 	}
 
-	public void SetPrice(int cardPrice, bool canAfford)
+	public void SetPrice(int cardPrice, bool canAfford, bool isDiscounted = false)
 	{
 		price.text = cardPrice.ToString();
 		CanAfford = canAfford;
-		price.color = (CanAfford ? ShopPanel.EnoughColor : ShopPanel.NotEnoughColor);
+		if (canAfford & isDiscounted)
+		{
+			price.color = ShopPanel.Discount;
+		}
+		else
+		{
+			price.color = (CanAfford ? ShopPanel.EnoughColor : ShopPanel.NotEnoughColor);
+		}
 	}
 
 	public void Close()

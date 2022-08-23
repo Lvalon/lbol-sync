@@ -1,7 +1,4 @@
-using System;
 using DG.Tweening;
-using DG.Tweening.Core;
-using DG.Tweening.Plugins.Options;
 using LBoL.Base.Extensions;
 using TMPro;
 using UnityEngine;
@@ -76,31 +73,31 @@ public class HealthBar : MonoBehaviour
 		{
 			shieldCg.DOKill();
 			shieldParent.gameObject.SetActive(value: true);
-			shieldCg.DOFade(1f, 0.4f).From(0f);
+			shieldCg.DOFade(1f, 0.4f).From(0f).SetLink(shieldCg.gameObject);
 		}
 		if (_shield > 0 && shield < 1)
 		{
 			shieldCg.DOKill();
-			TweenerCore<float, float, FloatOptions> tweenerCore = shieldCg.DOFade(0f, 0.4f).From(1f);
-			tweenerCore.onComplete = (TweenCallback)Delegate.Combine(tweenerCore.onComplete, (TweenCallback)(() =>
-			{
-				shieldParent.gameObject.SetActive(value: false);
-			}));
+			shieldCg.DOFade(0f, 0.4f).From(1f).SetLink(shieldCg.gameObject)
+				.OnComplete(() =>
+				{
+					shieldParent.gameObject.SetActive(value: false);
+				});
 		}
 		if (_block < 1 && block > 0)
 		{
 			blockParent.gameObject.SetActive(value: true);
 			blockCg.DOKill();
-			blockCg.DOFade(1f, 0.4f).From(0f);
+			blockCg.DOFade(1f, 0.4f).From(0f).SetLink(shieldCg.gameObject);
 		}
 		if (_block > 0 && block < 1)
 		{
 			blockCg.DOKill();
-			TweenerCore<float, float, FloatOptions> tweenerCore2 = blockCg.DOFade(0f, 0.4f).From(1f);
-			tweenerCore2.onComplete = (TweenCallback)Delegate.Combine(tweenerCore2.onComplete, (TweenCallback)(() =>
-			{
-				blockParent.gameObject.SetActive(value: false);
-			}));
+			blockCg.DOFade(0f, 0.4f).From(1f).SetLink(shieldCg.gameObject)
+				.OnComplete(() =>
+				{
+					blockParent.gameObject.SetActive(value: false);
+				});
 		}
 		_hp = hp;
 		_maxHp = maxHp;
@@ -137,14 +134,15 @@ public class HealthBar : MonoBehaviour
 			endValue = num4 + num7;
 		}
 		float lerp = 0f;
-		Sequence s = DOTween.Sequence();
-		s.Insert(0.1f, healthImage.DOFillAmount(num3, 0.2f));
-		s.Insert(0.05f, shieldImage.DOFillAmount(num4, 0.2f));
-		s.Insert(0f, blockImage.DOFillAmount(endValue, 0.2f));
-		s.Insert(0f, DOTween.To(() => lerp, (float v) =>
-		{
-			lerp = v;
-			SetHp(v.Lerp(curHp, hp).RoundToInt(), maxHp, shield, block);
-		}, 1f, 0.5f).SetTarget(this));
+		this.DOKill();
+		DOTween.Sequence().Insert(0.1f, healthImage.DOFillAmount(num3, 0.2f)).Insert(0.05f, shieldImage.DOFillAmount(num4, 0.2f))
+			.Insert(0f, blockImage.DOFillAmount(endValue, 0.2f))
+			.Insert(0f, DOTween.To(() => lerp, (float v) =>
+			{
+				lerp = v;
+				SetHp(v.Lerp(curHp, hp).RoundToInt(), maxHp, shield, block);
+			}, 1f, 0.5f))
+			.SetLink(gameObject)
+			.SetTarget(this);
 	}
 }

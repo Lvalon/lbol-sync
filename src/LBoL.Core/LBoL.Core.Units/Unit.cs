@@ -232,6 +232,7 @@ public abstract class Unit : GameEntity
 			throw new InvalidOperationException("Cannot leave battle while not in battle");
 		}
 		TurnCounter = 0;
+		ClearBlockShield();
 		ClearStatusEffects();
 		_battleHandlerHolder.ClearEventHandlers();
 		OnLeaveBattle();
@@ -340,12 +341,10 @@ public abstract class Unit : GameEntity
 		return true;
 	}
 
-	internal void RemoveStatusEffect(StatusEffect effect)
+	private void ClearBlockShield()
 	{
-		if (!TryRemoveStatusEffect(effect))
-		{
-			throw new ArgumentException("Status effect is not owned by the unit.", "effect");
-		}
+		Block = 0;
+		Shield = 0;
 	}
 
 	private void ClearStatusEffects()
@@ -386,13 +385,16 @@ public abstract class Unit : GameEntity
 		{
 			Debug.LogWarning("Damaging dying unit " + DebugName);
 		}
-		if (info.IsGrazed)
+		if (info.DamageType == DamageType.Attack)
 		{
-			GetStatusEffect<Graze>().Activate();
-		}
-		else if (info.IsAccuracy && HasStatusEffect<Graze>())
-		{
-			GetStatusEffect<Graze>().BeenAccurate();
+			if (info.IsGrazed)
+			{
+				GetStatusEffect<Graze>().Activate();
+			}
+			else if (info.IsAccuracy && HasStatusEffect<Graze>())
+			{
+				GetStatusEffect<Graze>().BeenAccurate();
+			}
 		}
 		int num = CheckIsInt(info.Damage, "Damage is not int");
 		int num2 = CheckIsInt(info.DamageBlocked, "Damage blocked is not int");

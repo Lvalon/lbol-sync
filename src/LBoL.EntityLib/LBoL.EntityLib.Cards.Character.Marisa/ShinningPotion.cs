@@ -13,6 +13,7 @@ public sealed class ShinningPotion : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
+		yield return DefenseAction();
 		if (Overdrive(Value2))
 		{
 			yield return OverdriveAction(Value2);

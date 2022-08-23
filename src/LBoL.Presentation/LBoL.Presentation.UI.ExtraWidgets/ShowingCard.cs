@@ -7,8 +7,8 @@ using UnityEngine.EventSystems;
 
 namespace LBoL.Presentation.UI.ExtraWidgets;
 
-[DisallowMultipleComponent]
 [RequireComponent(typeof(CardWidget))]
+[DisallowMultipleComponent]
 public sealed class ShowingCard : MonoBehaviour, IPointerEnterHandler, IEventSystemHandler, IPointerExitHandler, IPointerClickHandler
 {
 	public bool leftToDetail;

@@ -8,11 +8,11 @@ title: Main
     <<set $provider to trueEndProviderName()>>
     <<if isTrueEndBlocked()>>
         <<set $blocker to trueEndBlockerName()>>
-        (no English text) #line:0719a87
+        {getPlayerName()}身上的|{$blocker}|干扰了|{$provider}|的搜索，没能找到蓬莱玉枝 #line:0719a87
     <<else>>
-        (no English text) #line:0f2a602
+        {getPlayerName()}在|{$provider}|的帮助下找到了潜藏的真凶 #line:0f2a602
     <<endif>>
 <<else>>
-    (no English text) #line:08f7d54
+    {getPlayerName()}最终还是没能找到蓬莱玉枝 #line:08f7d54
 <<endif>>
 ===

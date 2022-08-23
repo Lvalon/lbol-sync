@@ -1,18 +1,18 @@
 title: Main
 ---
 <<setAdventure {getAdventureName()}>>
-(no English text) #line:04ff4f5
+梦境通道 #line:04ff4f5
 <<setAdventureImage "">>
 <<enemyTitle Doremy>>
 <<lEnemyName Doremy>>
-(no English text) #line:0d4ca3c
+「我在展会上就已经注意到谁是犯人了哦」 #line:0d4ca3c
 <<lEnemyName Doremy>>
-(no English text) #line:0af435d
--> (no English text) #line:0891a52
-    (no English text) #line:098d18c
-    -> (no English text) #line:0e60178
+「你想快点找到她的话，这儿有直捣黄龙的捷径」 #line:0af435d
+-> 【进入】直接开始Boss战 #line:0891a52
+    {getPlayerName()}进入了梦境空间，不一会儿就来到了出口处 #line:098d18c
+    -> 【继续】 #line:0e60178
     <<uiSound Portal>>
     <<teleportBoss>>
--> (no English text) #line:0298994
-    (no English text) #line:01a3b93
+-> 【离开】无事发生 #line:0298994
+    {getPlayerName()}觉得还是自己调查比较可靠 #line:01a3b93
 ===

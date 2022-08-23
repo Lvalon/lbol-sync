@@ -68,8 +68,8 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	[SerializeField]
 	private Button backgroundHideButton;
 
-	[Header("分页栏引用")]
 	[SerializeField]
+	[Header("分页栏引用")]
 	private List<CanvasGroup> tabs;
 
 	[SerializeField]
@@ -81,8 +81,8 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	[SerializeField]
 	private Button reenterStationButton;
 
-	[Header("偏好设置引用")]
 	[SerializeField]
+	[Header("偏好设置引用")]
 	private Transform keyWordParent;
 
 	[SerializeField]

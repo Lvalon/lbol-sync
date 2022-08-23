@@ -5,20 +5,20 @@
 title: Main
 ---
 <<setAdventure {getAdventureName()}>>
-(no English text) #line:05702c0
+纯化光玉 #line:05702c0
 <<setAdventureImage "">>
 <<enemyTitle Junko>>
 <<lEnemyName Junko>>
-(no English text) #line:0252f89
+「真是低效的利用方式呢，你对这些法力」 #line:0252f89
 <<lEnemyName Junko>>
-(no English text) #line:0632b2f
+「以我的纯化之力，协助你掌控它们的力量吧」 #line:0632b2f
 <<varLine desc>>
-(no English text) #line:0833aaf
--> (no English text) #line:0a3fe27
+选择 1 点单色基础法术力，转化为 2 点无色 #line:0833aaf
+-> 【接受】{$desc} #line:0a3fe27
     <<convert {escape($desc)}>>
     <<sfx MoonC>>
-    (no English text) #line:04cb1b4
--> (no English text) #line:04e31e3
+    {getPlayerName()}感受到一股[select value={$color} W="白色" U="蓝色" B="黑色" R="红色" G="绿色" /]的力量被纯化了 #line:04cb1b4
+-> 【拒绝】无事发生 #line:04e31e3
     <<lPlayerName>>
-    (no English text) #line:00b8f03
+    「要你管啦」 #line:00b8f03
 ===

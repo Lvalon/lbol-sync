@@ -9,32 +9,32 @@
 title: Main
 ---
 <<setAdventure {getAdventureName()}>>
-(no English text) #line:0c3cdfd
+好心的月之使者 #line:0c3cdfd
 <<setAdventureImage "">>
 <<enemyTitle Toyohime>>
 <<lEnemyName Toyohime>>
-(no English text) #line:05fe9e1
+「找到八意大人的帮手了呢，让我也稍微帮你一把吧」 #line:05fe9e1
 <<optionCard 1 {$mPurify}>>
 <<optionCard 2 {$yueBiao}>>
--> (no English text) #line:0220408
+-> 【求助神明】失去 {$loseMax} 点生命上限，获得两张|{$mPurifyName}| #line:0220408
     <<lEnemyName Toyohime>>
-    (no English text) #line:08e2a8a
-    (no English text) #line:050b98e
+    「我向依姬借来了|伊豆能卖|的神乐铃，就让它祛除你的污秽吧」 #line:08e2a8a
+    在神乐铃的加持下，{getPlayerShortName()}感到自身的污秽被祛除了少许…… #line:050b98e
     <<loseMaxHp {$loseMax}>>
     <<lPlayerName>>
-    (no English text) #line:022c54a
+    「谢谢嗷！」 #line:022c54a
     <<gainCards {$mPurify} {$mPurify}>>
--> (no English text) #line:015cd2b
+-> 【吃个桃子】恢复 {$eatPeach} 点生命，厄运：|{$yueBiaoName}| #line:015cd2b
     <<lEnemyName Toyohime>>
-    (no English text) #line:07b8cb5
-    (no English text) #line:005d895
+    「不介意的话，我把这个桃子给你吃吧，很甜哦」 #line:07b8cb5
+    虽然有一丝工业添加剂的气息，但经过月之都基因改造的蟠桃的口味依然完美 #line:005d895
     <<gainCards {$yueBiao}>>
     <<lPlayerName>>
-    (no English text) #line:09c8a85
+    「这也太好吃了吧！」 #line:09c8a85
     <<heal {$eatPeach} Bamuman>>
--> (no English text) #line:0c671d8
+-> 【拒绝帮助】无事发生 #line:0c671d8
     <<lPlayerName>>
-    (no English text) #line:0b9590a
+    「这种小异变，我自己随手就解决啦」 #line:0b9590a
     <<lEnemyName Toyohime>>
-    (no English text) #line:0c46a1e
+    「这样也好呢，我也只是来找八意大人叙旧的」 #line:0c46a1e
 ===

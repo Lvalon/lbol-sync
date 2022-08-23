@@ -13,6 +13,6 @@ public sealed class MasterOfCollection : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return BuffAction<MasterOfCollectionSe>(1);
+		yield return BuffAction<MasterOfCollectionSe>(Value1);
 	}
 }

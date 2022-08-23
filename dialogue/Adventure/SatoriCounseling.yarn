@@ -14,64 +14,64 @@ title: Main
 ---
 <<set $hpGain to adventureRandom(15, 20)>>
 <<setAdventure {getAdventureName()}>>
-(no English text) #line:042108d
+觉医生的心理咨询 #line:042108d
 <<setAdventureImage "">>
 <<enemyTitle Satori>>
 <<lEnemyName Satori>>
-(no English text) #line:0eaf5f6
+「欢迎来到我的诊所~{getPlayerShortName()}小姐，我看你印堂发黑，肯定是心理疾病引发的躯体化啊！」 #line:0eaf5f6
 <<lEnemyName Satori>>
-(no English text) #line:0595176
--> (no English text) #line:0f753ad
+「快在躺椅上躺下，和我描述一下你的病情」 #line:0595176
+-> 【谈话疗法】回答问题，根据回答的情况获得一张稀有牌 #line:0f753ad
     <<lPlayerName>>
-    (no English text) #line:05b6529
+    「我一直觉得退治妖怪很爽。觉医生，我是不是有暴力倾向啊？」 #line:05b6529
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Satori>>
-    (no English text) #line:0e4f518
-    -> (no English text) #line:0006a4e
+    「这要看心理测试和主诉的情况。你最近有没有感觉自己天下无敌？」\n（{getPlayerShortName()}是靠|自己|的牌还是|大家|的牌呢） #line:0e4f518
+    -> 是 #line:0006a4e
         <<set $isPlayer to 1>>
         <<jump WhichType>>
-    -> (no English text) #line:0d5424a
+    -> 否 #line:0d5424a
         <<set $isPlayer to 0>>
         <<jump WhichType>>
--> (no English text) #line:04fdd25
+-> 【暗示疗法】从二十张普通或罕见牌中选择一张获得 #line:04fdd25
     <<lPlayerName>>
-    (no English text) #line:0a56309
+    「别瞎说啊，我的精神健康着呢」 #line:0a56309
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Satori>>
-    (no English text) #line:006cd44
+    「是这样吗？如果{getPlayerShortName()}的精神健康，怎么会一直想着——」 #line:006cd44
     <<varLine desc>>
-    (no English text) #line:05d6f85
+    默想一张牌…… #line:05d6f85
     <<library {escape($desc)}>>
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Satori>>
-    (no English text) #line:0a2a0fb
+    「——怎么会一直想着|{$pillName}|这张牌呢？」 #line:0a2a0fb
     <<lPlayerName>>
-    (no English text) #line:07f20c8
+    「我悟了觉医生！你这么一说，好像我最近精神状况确实不对啊」 #line:07f20c8
     <<gainCards {$pill}>>
--> (no English text) #line:0dd3ef4
+-> 【催眠疗法】恢复 {$hpGain} 点生命 #line:0dd3ef4
     <<crossfadeAdventureImage "2" 0.2>>
     <<enemyTitle Satori>>
-    (no English text) #line:0608c27
+    「我怀疑你有严重的暴力倾向，本次治疗还是以催眠为主啦」 #line:0608c27
     <<lPlayerName>>
-    (no English text) #line:0c49270
+    「好啊，那我先在这个躺椅小躺……一会儿……」 #line:0c49270
     <<crossfadeAdventureImage "5" 0.5>>
-    (no English text) #line:0cc6ff9
+    诊所的高定安乐椅过于舒适，{getPlayerShortName()}刚躺下就陷入了精致睡眠…… #line:0cc6ff9
     <<heal {$hpGain}>>
     <<crossfadeAdventureImage "4" 0.5>>
     <<enemyTitle Satori>>
-    (no English text) #line:08bbc12
+    「你醒啦？想知道你刚才做梦时潜意识的内容吗？」 #line:08bbc12
     <<lPlayerName>>
-    (no English text) #line:0f61adc
+    「不要说了！今天的诊疗就到这儿吧」 #line:0f61adc
 ===
 
 title: WhichType
 ---
 <<lEnemyName Satori>>
-(no English text) #line:07d100b
--> (no English text) #line:0488237
+「你时常感到弹幕对决是无意义的吗？」\n（让我看看{getPlayerShortName()}是不是不喜欢|攻击|和|防御|） #line:07d100b
+-> 是 #line:0488237
     <<set $isCombat to 0>>
     <<jump WhichColor>>
--> (no English text) #line:01d4bc7
+-> 否 #line:01d4bc7
     <<set $isCombat to 1>>
     <<jump WhichColor>>
 ===
@@ -79,11 +79,11 @@ title: WhichType
 title: WhichColor
 ---
 <<lEnemyName Satori>>
-(no English text) #line:06299df
--> (no English text) #line:09916e8
+「比起高效，你更喜欢华丽的战斗方式吗？」\n（{getPlayerShortName()}牌库里的|多色|牌多不多呢~颜色太多小心出不了牌哦） #line:06299df
+-> 是 #line:09916e8
     <<set $isColorful to 1>>
     <<jump Treatment>>
--> (no English text) #line:0a0f2c8
+-> 否 #line:0a0f2c8
     <<set $isColorful to 0>>
     <<jump Treatment>>
 ===
@@ -94,16 +94,16 @@ title: Treatment
 <<if $noPill>>
     <<crossfadeAdventureImage "3" 0.2>>
     <<lEnemyName Satori>>
-    (no English text) #line:06bbd23
+    「唔……你的病很严重，只能看|{$rarePillName}|能不能帮到你了」\n（{getPlayerShortName()}到底在想什么，根本看不透她的底细……） #line:06bbd23
     <<gainCards {$rarePill}>>
     <<lPlayerName>>
-    (no English text) #line:0391ed0
+    「觉医生，救我啊~」 #line:0391ed0
 <<else>>
     <<crossfadeAdventureImage "3" 0.2>>
     <<lEnemyName Satori>>
-    (no English text) #line:022ab00
+    「你需要的就是|{$rarePillName}|啦！不用谢我」\n（{getPlayerShortName()}的底细已经被我摸清啦，得找个机会告诉|恋|……） #line:022ab00
     <<gainCards {$rarePill}>>
     <<lPlayerName>>
-    (no English text) #line:04bce6e
+    「好耶！」 #line:04bce6e
 <<endif>>
 ===

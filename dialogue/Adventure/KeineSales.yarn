@@ -36,9 +36,9 @@ title: Main
 <<set $payment to 100>>
 <<set $punishment to 30>>
 <<varLine junkoTitle>>
-(no English text) #line:01bf833
+无名的存在 #line:01bf833
 <<setAdventure {getAdventureName()}>>
-(no English text) #line:00bad6d
+外界居民的三大件 #line:00bad6d
 <<if $stageNo == 1>>
     <<setAdventureImage "/Human1">>
 <<else>>
@@ -47,42 +47,42 @@ title: Main
 <<enemyTitle Keine>>
 <<uiSound Applaud>>
 <<lEnemyName Keine>>
-(no English text) #line:09a7a08
+『欢迎来到「谁想成为电器大亨」的节目现场，让我们欢迎今天的第一位挑战者——{getPlayerShortName()}！』 #line:09a7a08
 <<lPlayerName>>
-(no English text) #line:0fcfabf
+「哎？可是这里好像没有其他人啊」 #line:0fcfabf
 <<lEnemyName Keine>>
-(no English text) #line:0285d02
+『不重要啦！只要为寺子屋支付一笔赞助，就可以答题赢取外界人称「新时代三大件」的神器哦！』 #line:0285d02
 <<varLine question1Source>>
-(no English text) #line:0032bb0
+【数学问题】回答正确即获得展品|{$artifactAName}| #line:0032bb0
 <<varLine question2Source>>
-(no English text) #line:008a879
+【历史问题】回答正确即获得展品|{$artifactBName}| #line:008a879
 <<varLine question3Source>>
-(no English text) #line:05bdc79
+【工程问题】回答正确即获得展品|{$artifactCName}| #line:05bdc79
 <<rollQuestions>>
 <<setJunko {escape($junkoTitle)}>>
 <<if hasMoney($payment)>>
     <<varLine option1>>
-    (no English text) #line:07b190b
+    【答题】支付 {$payment} 点<sprite="Point" name="Gold">，选择一个问题来回答 #line:07b190b
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
-    (no English text) #line:0879803
+    【无效】<sprite="Point" name="Gold">不足 #line:0879803
 <<endif>>
--> (no English text) #line:00066ed
+-> {$option1} #line:00066ed
     <<lPlayerName>>
-    (no English text) #line:0537088
+    「奖品很丰厚的话……也不是不能考虑」 #line:0537088
     <<consumeMoney {$payment}>>
     <<if $stageNo == 1>>
         <<lEnemyName Keine>>
-        (no English text) #line:06dcb37
+        「果然识货！请回答这个问题——」 #line:06dcb37
     <<else>>
         <<lEnemyName Keine>>
-        (no English text) #line:0c57268
+        「果然识货！请从下列问题中选择一个回答——」 #line:0c57268
     <<endif>>
     <<jump Answer>>
--> (no English text) #line:0ee3db9
+-> 【离开】失去 {$punishment} 点<sprite="Point" name="Power"> #line:0ee3db9
     <<lPlayerName>>
-    (no English text) #line:0b38a73
+    「有点贵唉……寺子屋本来也没多少人去吧」 #line:0b38a73
     <<if $stageNo == 1>>
         <<crossfadeAdventureImage "/Human3" 0.2>>
     <<else>>
@@ -90,9 +90,9 @@ title: Main
     <<endif>>
     <<uiSound Boo>>
     <<lEnemyName Keine>>
-    (no English text) #line:0045670
+    「这么不支持教育事业，想要以后都和不识字不讲理的妖怪战斗吗」 #line:0045670
     <<lPlayerName>>
-    (no English text) #line:0e14f32
+    「好像是哦——」 #line:0e14f32
     <<losePower {$punishment}>>
 ===
 
@@ -100,16 +100,16 @@ title: Answer
 ---
 <<if $stageNo == 1>>
     <<optionExhibit 1 {$position1Artifact}>>
-    -> (no English text) #line:084baf0
+    -> {$question1} #line:084baf0
         <<set $questionNo to $question1No>>
         <<jump QuestionSelection>>
 <<else>>
     <<optionExhibit 1 {$position2Artifact}>>
     <<optionExhibit 2 {$position3Artifact}>>
-    -> (no English text) #line:0beded5
+    -> {$question2} #line:0beded5
         <<set $questionNo to $question2No>>
         <<jump QuestionSelection>>
-    -> (no English text) #line:0cb0bc9
+    -> {$question3} #line:0cb0bc9
         <<set $questionNo to $question3No>>
         <<jump QuestionSelection>>
 <<endif>>
@@ -129,17 +129,17 @@ title: QuestionSelection
 title: MathQuestion
 ---
 <<lEnemyName Keine>>
-(no English text) #line:010e2fe
--> (no English text) #line:087ece2
+「数字 |{$singleDigit}|，与下列哪个数字相加之和为质数？」 #line:010e2fe
+-> +1 #line:087ece2
     <<mathCheck 1>>
     <<jump MathFeedback>>
--> (no English text) #line:09e15fb
+-> +2 #line:09e15fb
     <<mathCheck 2>>
     <<jump MathFeedback>>
--> (no English text) #line:03332fc
+-> +3 #line:03332fc
     <<mathCheck 3>>
     <<jump MathFeedback>>
--> (no English text) #line:06203d1
+-> +4 #line:06203d1
     <<mathCheck 4>>
     <<jump MathFeedback>>
 ===
@@ -147,14 +147,14 @@ title: MathQuestion
 title: HistoryQuestion
 ---
 <<lEnemyName Keine>>
-(no English text) #line:0ca7a30
--> (no English text) #line:0d56d39
+「你曾遇见的|{$charToAsk}|，在幻想乡又被称为——？」 #line:0ca7a30
+-> {$characterA} #line:0d56d39
     <<historyCheck 0>>
     <<jump HistoryFeedback>>
--> (no English text) #line:07e2b95
+-> {$characterB} #line:07e2b95
     <<historyCheck 1>>
     <<jump HistoryFeedback>>
--> (no English text) #line:013f97a
+-> {$characterC} #line:013f97a
     <<historyCheck 2>>
     <<jump HistoryFeedback>>
 ===
@@ -162,14 +162,14 @@ title: HistoryQuestion
 title: ApplianceQuestion
 ---
 <<lEnemyName Keine>>
-(no English text) #line:09fb8b4
--> (no English text) #line:00336cb
+「下列哪个部件是|{$artifactCName}|的重要组成部分？」 #line:09fb8b4
+-> 高频头 #line:00336cb
     <<applianceCheck 0>>
     <<jump ApplianceFeedback>>
--> (no English text) #line:0ea4d5d
+-> 波轮 #line:0ea4d5d
     <<applianceCheck 1>>
     <<jump ApplianceFeedback>>
--> (no English text) #line:0e7188a
+-> 膨胀阀 #line:0e7188a
     <<applianceCheck 2>>
     <<jump ApplianceFeedback>>
 ===
@@ -179,9 +179,11 @@ title: MathFeedback
 <<if $teacherCheck>>
     <<uiSound AnswerRight>>
     <<lEnemyName Keine>>
-    (no English text) #line:0f6d5c4
+    「答对了！{getPlayerShortName()}的数学水平已经达到寺子屋附属小学的水平了呢！请收下这台|{$artifactAName}|」 #line:0f6d5c4
     <<gainExhibit {$artifactA}>>
     <<set $Didyouknow to $artifactANo>>
+    <<lEnemyName Keine>>
+    (no English text) #line:0b5bbe0
     <<jump DidYouKnow>>
 <<else>>
     <<if $stageNo == 1>>
@@ -191,7 +193,7 @@ title: MathFeedback
     <<endif>>
     <<uiSound AnswerWrong>>
     <<lEnemyName Keine>>
-    (no English text) #line:0d8ff1f
+    「答错了！{getPlayerShortName()}的数学水平只能向妖精们看齐了啊……」 #line:0d8ff1f
 <<endif>>
 ===
 
@@ -200,9 +202,11 @@ title: HistoryFeedback
 <<if $teacherCheck>>
     <<uiSound AnswerRight>>
     <<lEnemyName Keine>>
-    (no English text) #line:07b6632
+    「答对了，记忆力不错嘛！请收下这台|{$artifactBName}|」 #line:07b6632
     <<gainExhibit {$artifactB}>>
     <<set $Didyouknow to $artifactBNo>>
+    <<lEnemyName Keine>>
+    (no English text) #line:011047b
     <<jump DidYouKnow>>
 <<else>>
     <<if $stageNo == 1>>
@@ -212,7 +216,7 @@ title: HistoryFeedback
     <<endif>>
     <<uiSound AnswerWrong>>
     <<lEnemyName Keine>>
-    (no English text) #line:04402be
+    「答错了，和我观测到的事实不符哦！看来{getPlayerShortName()}不善于观察呢」 #line:04402be
 <<endif>>
 ===
 
@@ -221,7 +225,7 @@ title: ApplianceFeedback
 <<if $teacherCheck>>
     <<uiSound AnswerRight>>
     <<lEnemyName Keine>>
-    (no English text) #line:0b5abbd
+    「恭喜你，答对了！请收下这台|{$artifactCName}|」 #line:0b5abbd
     <<gainExhibit {$artifactC}>>
     <<set $Didyouknow to $artifactCNo>>
     <<jump DidYouKnow>>
@@ -233,7 +237,7 @@ title: ApplianceFeedback
     <<endif>>
     <<uiSound AnswerWrong>>
     <<lEnemyName Keine>>
-    (no English text) #line:0b18392
+    「答错了，看来{getPlayerShortName()}对外界人称「新时代三大件」的神器缺乏认识呢」 #line:0b18392
 <<endif>>
 ===
 
@@ -241,12 +245,12 @@ title: DidYouKnow
 ---
 <<if $Didyouknow == 0>>
     <<lEnemyName Keine>>
-    (no English text) #line:020eade
+    「|电视机|利用|高频头|来接受信号，让人们能看到千里之外的图像——要是寺子屋也能这样远程授课就好了啊~」 #line:020eade
 <<elseif $Didyouknow == 1>>
     <<lEnemyName Keine>>
-    (no English text) #line:07c2a4e
+    「|洗衣机|中的|波轮|能形成向上的强力涡流，总感觉可以用到弹幕决斗中呢」 #line:07c2a4e
 <<else>>
     <<lEnemyName Keine>>
-    (no English text) #line:0c96111
+    「|电冰箱|中的|膨胀阀|能调节制冷剂的流量，不过我有个很会制冷的学生，冰箱还是太奢侈了呢~」 #line:0c96111
 <<endif>>
 ===

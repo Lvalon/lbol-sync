@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using JetBrains.Annotations;
-using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
@@ -12,26 +11,13 @@ public sealed class Shiyou : Exhibit
 {
 	protected override void OnEnterBattle()
 	{
-		ReactBattleEvent(Battle.ManaConsumed, OnManaConsumed);
+		ReactBattleEvent(GameRun.MoneyGained, OnMoneyChanged);
+		ReactBattleEvent(GameRun.MoneyConsumed, OnMoneyChanged);
+		ReactBattleEvent(GameRun.MoneyLost, OnMoneyChanged);
 	}
 
-	private IEnumerable<BattleAction> OnManaConsumed(ManaEventArgs args)
+	private IEnumerable<BattleAction> OnMoneyChanged(GameEventArgs args)
 	{
-		Counter += args.Value.Black;
-		Counter += args.Value.Philosophy;
-		(int result, int remainder) tuple = Counter.DivRem(Value1);
-		int item = tuple.result;
-		int item2 = tuple.remainder;
-		Counter = item2;
-		if (item != 0)
-		{
-			NotifyActivating();
-			yield return new GainMoneyAction(Value2);
-		}
-	}
-
-	protected override void OnLeaveBattle()
-	{
-		Counter = 0;
+		yield return new GainManaAction(Mana);
 	}
 }

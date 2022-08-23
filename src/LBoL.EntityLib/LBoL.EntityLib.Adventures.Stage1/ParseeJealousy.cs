@@ -33,8 +33,8 @@ public sealed class ParseeJealousy : Adventure
 		storage.SetValue("$jealousyName", jealousy.Name);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("dropCard", "")]
+	[UsedImplicitly]
 	public void DropCard()
 	{
 		GameRun.RemoveDeckCards(new Card[1] { card }, triggerVisual: true);

@@ -43,8 +43,8 @@ public class NazrinDetectPanel : UiAdventurePanel<NazrinDetect>
 	{
 	}
 
-	[RuntimeCommand("showWheel", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("showWheel", "")]
 	public IEnumerator ShowWheel()
 	{
 		pointer.transform.eulerAngles = Vector3.zero;
@@ -54,8 +54,8 @@ public class NazrinDetectPanel : UiAdventurePanel<NazrinDetect>
 		yield return new WaitForSeconds(0.5f);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("hideWheel", "")]
+	[UsedImplicitly]
 	public IEnumerator HideWheel()
 	{
 		panel.DOFade(0f, 0.5f).From(1f);

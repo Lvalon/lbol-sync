@@ -4,12 +4,14 @@ using System.Collections.Generic;
 using System.Linq;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
+using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.ConfigData;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
+using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 using LBoL.EntityLib.EnemyUnits.Character;
 using LBoL.Presentation.Bullet;
@@ -95,11 +97,13 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private const float PoseMax = 36f;
 
-	private ChatWidget _chatWidget;
-
 	private bool _isHidden;
 
+	private ChatWidget _chatWidget;
+
 	private UnitStatusWidget _statusWidget;
+
+	private UnitInfoWidget _infoWidget;
 
 	private bool _flip;
 
@@ -119,8 +123,8 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	[SerializeField]
 	private BoxCollider selectorCollider;
 
-	[SerializeField]
 	[Header("Points")]
+	[SerializeField]
 	private Transform pointsParent;
 
 	[SerializeField]
@@ -193,8 +197,6 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	private List<Vector2> _shooterPointV2List;
 
 	private const string FallbackCharacter = "Koishi";
-
-	private UnitInfoWidget _infoWidget;
 
 	private readonly Dictionary<string, EffectWidget> _effectDictionary = new Dictionary<string, EffectWidget>();
 
@@ -352,46 +354,6 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		}
 	}
 
-	public UnitStatusWidget StatusWidget
-	{
-		get
-		{
-			return _statusWidget;
-		}
-		set
-		{
-			if (_statusWidget != null)
-			{
-				UnityEngine.Object.Destroy(_statusWidget.gameObject);
-			}
-			_statusWidget = value;
-			if (value != null)
-			{
-				value.TargetTransform = hpBarPoint;
-			}
-		}
-	}
-
-	public ChatWidget ChatWidget
-	{
-		get
-		{
-			return _chatWidget;
-		}
-		set
-		{
-			if (_chatWidget != null)
-			{
-				UnityEngine.Object.Destroy(_chatWidget.gameObject);
-			}
-			_chatWidget = value;
-			if (value != null)
-			{
-				value.TargetTransform = chatPoint;
-			}
-		}
-	}
-
 	public Transform ChatPoint => chatPoint;
 
 	public Transform HitPoint => hitPoint;
@@ -440,26 +402,6 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	public Unit Unit { get; set; }
 
 	public int DieLargeExplode { get; private set; }
-
-	public UnitInfoWidget InfoWidget
-	{
-		get
-		{
-			return _infoWidget;
-		}
-		set
-		{
-			if (_infoWidget != null)
-			{
-				UnityEngine.Object.Destroy(_infoWidget);
-			}
-			_infoWidget = value;
-			if (value != null)
-			{
-				value.TargetTransform = infoPoint;
-			}
-		}
-	}
 
 	public int RootIndex { get; set; }
 
@@ -562,7 +504,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	public IEnumerator DieViewer()
 	{
-		StatusWidget.FadeOut();
+		_statusWidget.FadeOut();
 		yield return DieRunner();
 	}
 
@@ -612,18 +554,13 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	public IEnumerator EscapeViewer()
 	{
-		StatusWidget.FadeOut();
+		_statusWidget.FadeOut();
 		yield return DOTween.Sequence().Append(transform.DOScaleX(-1f, 0.2f)).Append(transform.DOLocalMoveX(0.5f, 0.3f))
 			.SetEase(Ease.InSine)
 			.SetUpdate(isIndependentUpdate: true)
 			.SetAutoKill(autoKillOnCompletion: true)
 			.WaitForCompletion();
 		Escape();
-	}
-
-	public void WinBattle()
-	{
-		UpdateShield();
 	}
 
 	public IEnumerator SpellDeclare(string spellName)
@@ -1017,7 +954,10 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		{
 			_circleCollider.radius = _shieldRadius;
 		}
-		StatusWidget.OnBlockShieldChanged();
+		if ((bool)_statusWidget)
+		{
+			_statusWidget.OnBlockShieldChanged();
+		}
 	}
 
 	private EffectWidget CreateEternalShieldEffect(string effectName, bool isShield = true)
@@ -1488,14 +1428,42 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	public void FadeInStatus()
 	{
-		StatusWidget.FadeIn();
-		InfoWidget.FadeIn();
+		_statusWidget.FadeIn();
+		_infoWidget.FadeIn();
 	}
 
 	public void FadeOutStatus()
 	{
-		StatusWidget.FadeOut();
-		InfoWidget.FadeOut();
+		_statusWidget.FadeOut();
+		_infoWidget.FadeOut();
+	}
+
+	public void SetStatusWidget(UnitStatusWidget widget, float initAlpha)
+	{
+		if (_statusWidget != null)
+		{
+			UnityEngine.Object.Destroy(_statusWidget.gameObject);
+		}
+		_statusWidget = widget;
+		if (widget != null)
+		{
+			widget.TargetTransform = hpBarPoint;
+		}
+		widget.Alpha = initAlpha;
+	}
+
+	public void SetInfoWidget(UnitInfoWidget widget, float initAlpha)
+	{
+		if (_infoWidget != null)
+		{
+			UnityEngine.Object.Destroy(_infoWidget);
+		}
+		_infoWidget = widget;
+		if (widget != null)
+		{
+			widget.TargetTransform = infoPoint;
+		}
+		widget.Alpha = initAlpha;
 	}
 
 	public void Awake()
@@ -1559,14 +1527,8 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		effectRoot.gameObject.SetActive(value: false);
 		effectRootIgnoreHiding.gameObject.SetActive(value: false);
 		selectorCollider.gameObject.SetActive(value: false);
-		if ((bool)_statusWidget)
-		{
-			UnityEngine.Object.Destroy(_statusWidget.gameObject);
-		}
-		if ((bool)_infoWidget)
-		{
-			UnityEngine.Object.Destroy(_infoWidget.gameObject);
-		}
+		_statusWidget.FadeOut();
+		_infoWidget.FadeOut();
 	}
 
 	private void Escape()
@@ -1575,13 +1537,20 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		effectRoot.gameObject.SetActive(value: false);
 		effectRootIgnoreHiding.gameObject.SetActive(value: false);
 		selectorCollider.gameObject.SetActive(value: false);
+		_statusWidget.FadeOut();
+		_infoWidget.FadeOut();
+	}
+
+	public void EnterBattle(BattleController battle)
+	{
+	}
+
+	public void LeaveBattle()
+	{
+		UpdateShield();
 		if ((bool)_statusWidget)
 		{
-			UnityEngine.Object.Destroy(_statusWidget.gameObject);
-		}
-		if ((bool)_infoWidget)
-		{
-			UnityEngine.Object.Destroy(_infoWidget.gameObject);
+			_statusWidget.ClearStatusEffects();
 		}
 	}
 
@@ -1857,6 +1826,91 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		else
 		{
 			Debug.LogWarning("There is no such Effect in Dictionary: " + effectName);
+		}
+	}
+
+	public void OnMaxHpChanged()
+	{
+		if ((bool)_statusWidget)
+		{
+			_statusWidget.OnMaxHpChanged();
+		}
+	}
+
+	public void OnDamageReceived(DamageInfo damage)
+	{
+		if ((bool)_statusWidget)
+		{
+			_statusWidget.OnDamageReceived(damage);
+		}
+	}
+
+	public void OnHealingReceived(int amount)
+	{
+		if ((bool)_statusWidget)
+		{
+			_statusWidget.OnHealingReceived(amount);
+		}
+	}
+
+	public void OnForceKill()
+	{
+		if ((bool)_statusWidget)
+		{
+			_statusWidget.OnForceKill();
+		}
+	}
+
+	public void OnAddStatusEffect(StatusEffect se, StatusEffectAddResult addResult)
+	{
+		if ((bool)_statusWidget)
+		{
+			_statusWidget.OnAddStatusEffect(se, addResult);
+		}
+	}
+
+	public void OnRemoveStatusEffect(StatusEffect se)
+	{
+		if ((bool)_statusWidget)
+		{
+			_statusWidget.OnRemoveStatusEffect(se);
+		}
+	}
+
+	public Vector3? FindStatusEffectWorldPosition(StatusEffect se)
+	{
+		if ((bool)_statusWidget)
+		{
+			StatusEffectWidget statusEffectWidget = _statusWidget.FindStatusEffect(se);
+			if ((bool)statusEffectWidget)
+			{
+				return statusEffectWidget.CenterWorldPosition;
+			}
+		}
+		return null;
+	}
+
+	public void ShowSePopup(string content, StatusEffectType seType, int number = 0, UnitInfoWidget.SePopType popType = UnitInfoWidget.SePopType.Normal)
+	{
+		if ((bool)_infoWidget)
+		{
+			_infoWidget.ShowSePopup(content, seType, number, popType);
+		}
+	}
+
+	public void UpdateIntentions()
+	{
+		if ((bool)_infoWidget)
+		{
+			_infoWidget.UpdateIntentions();
+		}
+	}
+
+	public void ShowMovePopup(string moveName)
+	{
+		if ((bool)_infoWidget)
+		{
+			_infoWidget.ShowMovePopup(moveName);
 		}
 	}
 

@@ -50,8 +50,8 @@ public sealed class Debut : Adventure
 		}
 	}
 
-	[RuntimeCommand("exchangeExhibit", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("exchangeExhibit", "")]
 	public IEnumerator ExchangeExhibit(int optionIndex = -1)
 	{
 		GameRun.LoseExhibit(GameRun.Player.Exhibits[0]);

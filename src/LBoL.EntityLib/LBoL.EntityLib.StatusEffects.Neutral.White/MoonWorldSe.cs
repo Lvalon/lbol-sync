@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Cards;
@@ -18,25 +17,34 @@ public sealed class MoonWorldSe : StatusEffect
 
 	private void OnTurnStarted(UnitEventArgs args)
 	{
-		List<Card> source = Battle.HandZone.Where((Card c) => !c.HasKeyword(Keyword.Purified)).ToList();
-		List<Card> list = source.Where((Card c) => c.Cost.HasTrivial).ToList();
-		List<Card> list2 = source.Where((Card c) => !c.Cost.HasTrivial).ToList();
-		for (int num = 0; num < Level; num++)
+		int i = 0;
+		bool flag = false;
+		for (; i < Level; i++)
 		{
+			List<Card> list = Battle.HandZone.Where((Card card3) => !card3.IsPurified && card3.Cost.HasTrivial).ToList();
 			if (list.Count > 0)
 			{
 				Card card = list.Sample(GameRun.BattleRng);
 				card.NotifyActivating();
-				card.SetKeyword(Keyword.Purified, value: true);
-				list.Remove(card);
+				card.IsPurified = true;
+				if (!flag)
+				{
+					NotifyActivating();
+					flag = true;
+				}
 				continue;
 			}
+			List<Card> list2 = Battle.HandZone.Where((Card card3) => !card3.IsPurified).ToList();
 			if (list2.Count > 0)
 			{
 				Card card2 = list2.Sample(GameRun.BattleRng);
 				card2.NotifyActivating();
-				card2.SetKeyword(Keyword.Purified, value: true);
-				list2.Remove(card2);
+				card2.IsPurified = true;
+				if (!flag)
+				{
+					NotifyActivating();
+					flag = true;
+				}
 				continue;
 			}
 			break;

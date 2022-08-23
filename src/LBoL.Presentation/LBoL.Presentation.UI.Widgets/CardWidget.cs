@@ -74,8 +74,8 @@ public class CardWidget : MonoBehaviour
 		new TooltipPosition(TooltipDirection.Left, TooltipAlignment.Min)
 	};
 
-	[Header("组件引用")]
 	[SerializeField]
+	[Header("组件引用")]
 	private TextMeshProUGUI nameText;
 
 	[SerializeField]
@@ -362,7 +362,7 @@ public class CardWidget : MonoBehaviour
 		}
 		Rarity rarity = card.Config.Rarity;
 		IReadOnlyList<ManaColor> readOnlyList;
-		if (!card.HasKeyword(Keyword.Purified))
+		if (!card.IsPurified)
 		{
 			readOnlyList = card.Config.Colors;
 		}

@@ -15,17 +15,17 @@
 title: Main
 ---
 <<setAdventure {getAdventureName()}>>
-(no English text) #line:08c41e8
+绿眼的跟踪 #line:08c41e8
 <<setAdventureImage "">>
-(no English text) #line:0340a4c
+{getPlayerName()}看到一件散落的展品浮在水面上，要钓上来吗？ #line:0340a4c
 <<optionExhibit 1 {$exhibitPassBy}>>
--> (no English text) #line:0557dad
+-> 【拿走】获得展品：|{$exhibitPassByName}| #line:0557dad
     <<gainExhibit {$exhibitPassBy}>>
     <<getExhibit>>
     <<jump Pick>>
--> (no English text) #line:0c4a8da
+-> 【无视】无事发生 #line:0c4a8da
     <<lPlayerName>>
-    (no English text) #line:0b63278
+    「总感觉有人偷偷盯着我……」 #line:0b63278
 ===
 
 title: Pick
@@ -33,44 +33,44 @@ title: Pick
 <<if $canExchangeExhibit>>
     <<optionExhibit 1 {$exhibit}>>
     <<varLine option1>>
-    (no English text) #line:0bbc877
+    【给个展品】失去展品|{$exhibitName}| #line:0bbc877
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
-    (no English text) #line:0eb1ea2
+    【无效】展品不足 #line:0eb1ea2
 <<endif>>
 <<if $canExchangeCard>>
     <<optionCard 2 {$card}>>
     <<varLine option2>>
-    (no English text) #line:0724a11
+    【给张卡牌】失去卡牌|{$cardName}| #line:0724a11
 <<else>>
     <<optionActive 2 false>>
     <<varLine option2>>
-    (no English text) #line:0f2d695
+    【无效】未持有稀有牌 #line:0f2d695
 <<endif>>
 <<optionCard 3 {$jealousy}>>
 <<crossfadeAdventureImage "Show" 0.2>>
 <<enemyTitle Parsee>>
 <<lEnemyName Parsee>>
-(no English text) #line:00e3d78
+「为什么大家都能轻松找到展品呢？我好嫉妒啊」 #line:00e3d78
 <<lEnemyName Parsee>>
-(no English text) #line:028b07c
--> (no English text) #line:0f9fdb8
+「我要诅咒你今晚都遇到烂展品——」 #line:028b07c
+-> {$option1} #line:0f9fdb8
     <<lPlayerName>>
-    (no English text) #line:0eea103
+    「别别，这个|{$exhibitName}|我用不上，还是给你吧」 #line:0eea103
     <<loseExhibit {$exhibit}>>
     <<lEnemyName Parsee>>
-    (no English text) #line:094a004
--> (no English text) #line:0d7d127
+    「居然这么大度？！这气量真是令人嫉妒啊——」 #line:094a004
+-> {$option2} #line:0d7d127
     <<lEnemyName Parsee>>
-    (no English text) #line:0d0c814
+    「把令人眼红的|{$cardName}|奉上，我倒也不是不能原谅你」 #line:0d0c814
     <<lPlayerName>>
-    (no English text) #line:0d2e77f
+    「也好也好，不过你的眼睛不是绿色的嘛」 #line:0d2e77f
     <<dropCard>>
--> (no English text) #line:03c49f5
+-> 【啥都不给】厄运：|{$jealousyName}| #line:03c49f5
     <<lPlayerName>>
-    (no English text) #line:0b15c0b
+    「我看到的就是我的了~」 #line:0b15c0b
     <<lEnemyName Parsee>>
-    (no English text) #line:092a6ef
+    「这份厚脸皮真是令人嫉妒啊……到了丑时有你好看！」 #line:092a6ef
     <<gainCards {$jealousy}>>
 ===

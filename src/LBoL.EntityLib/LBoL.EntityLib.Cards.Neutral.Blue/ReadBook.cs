@@ -16,8 +16,8 @@ namespace LBoL.EntityLib.Cards.Neutral.Blue;
 [UsedImplicitly]
 public sealed class ReadBook : Card
 {
-	[LocalizeProperty(IsDecorated = true)]
 	[UsedImplicitly]
+	[LocalizeProperty(IsDecorated = true)]
 	private string ExtraDescription1 { get; set; }
 
 	protected override string GetBaseDescription()

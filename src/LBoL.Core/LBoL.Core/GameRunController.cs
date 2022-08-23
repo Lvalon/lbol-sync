@@ -931,7 +931,6 @@ public sealed class GameRunController
 	{
 		if (_cardRewardDecreaseRepeatRare)
 		{
-			Debug.Log($"reward decrease = true, chara: {charaWeightTable} => {ModifyRare(charaWeightTable, 0.1f)}");
 			charaWeightTable = ModifyRare(charaWeightTable, 0.1f);
 			friendWeightTable = ModifyRare(friendWeightTable, 0.1f);
 			neutralWeightTable = ModifyRare(neutralWeightTable, 0.1f);
@@ -1154,12 +1153,22 @@ public sealed class GameRunController
 		Player.TakeDamage(e.DamageInfo);
 		if (Player.Hp == 0)
 		{
-			Player.Status = UnitStatus.Dead;
-			if (isSelf)
+			Player.Status = UnitStatus.Dying;
+			DieEventArgs e2 = new DieEventArgs
 			{
-				Stats.PlayerSuicide = true;
+				Unit = Player,
+				DieCause = DieCause.GameRun
+			};
+			Player.Dying.Execute(e2);
+			if (!e2.IsCanceled)
+			{
+				Player.Status = UnitStatus.Dead;
+				if (isSelf)
+				{
+					Stats.PlayerSuicide = true;
+				}
+				Status = GameRunStatus.Failure;
 			}
-			Status = GameRunStatus.Failure;
 		}
 		Player.DamageReceived.Execute(e);
 		VisualTrigger?.OnDamage(e.DamageInfo, triggerVisual);

@@ -8,8 +8,8 @@ namespace LBoL.Core.StatusEffects;
 [UsedImplicitly]
 public sealed class BurstUpgrade : StatusEffect
 {
-	[UsedImplicitly]
 	[LocalizeProperty(IsDecorated = true)]
+	[UsedImplicitly]
 	private string ExtraDescription { get; set; }
 
 	protected override string GetBaseDescription()
@@ -29,7 +29,7 @@ public sealed class BurstUpgrade : StatusEffect
 
 	protected override void OnRemoved(Unit unit)
 	{
-		RecoveryBurst();
+		RecoveryBurst(unit);
 	}
 
 	public override bool Stack(StatusEffect other)
@@ -60,9 +60,9 @@ public sealed class BurstUpgrade : StatusEffect
 		}
 	}
 
-	private void RecoveryBurst()
+	private void RecoveryBurst(Unit unit)
 	{
-		Burst statusEffect = Owner.GetStatusEffect<Burst>();
+		Burst statusEffect = unit.GetStatusEffect<Burst>();
 		if (statusEffect != null)
 		{
 			statusEffect.DamageRate = 2;

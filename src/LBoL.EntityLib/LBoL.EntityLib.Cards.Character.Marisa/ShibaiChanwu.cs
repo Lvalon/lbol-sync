@@ -14,17 +14,7 @@ public sealed class ShibaiChanwu : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		if (IsUpgraded)
-		{
-			List<Card> list = new List<Card>();
-			list.AddRange(Library.CreateCards<Potion>(Value1));
-			list.AddRange(Library.CreateCards<Shadow>(Value2));
-			yield return new AddCardsToDiscardAction(list);
-		}
-		else
-		{
-			yield return new AddCardsToDiscardAction(Library.CreateCards<Potion>(Value1));
-			yield return new AddCardsToDrawZoneAction(Library.CreateCards<Shadow>(Value2), DrawZoneTarget.Random);
-		}
+		yield return new AddCardsToDiscardAction(Library.CreateCards<Potion>(Value1));
+		yield return new AddCardsToDrawZoneAction(Library.CreateCards<Shadow>(Value2), DrawZoneTarget.Random);
 	}
 }

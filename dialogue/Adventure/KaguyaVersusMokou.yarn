@@ -9,51 +9,51 @@ title: Main
 ---
 <<set $hpLose to adventureRandom(15, 18)>>
 <<setAdventure {getAdventureName()}>>
-(no English text) #line:0c1edab
+最终决战迷途竹林 #line:0c1edab
 <<setAdventureImage "">>
 <<enemyTitle Kaguya>>
 <<lEnemyName Kaguya>>
-(no English text) #line:04ceb26
+「Game Girl Advance是史上最伟大的掌机！我不允许你诋毁「恁天堂」！」 #line:04ceb26
 <<enemyTitle Mokou>>
 <<lEnemyName Mokou>>
-(no English text) #line:06b80ce
+「连“円宇宙”概念都搞不懂的公司能有什么水平？和你的展会一样是吹出来的吧！」 #line:06b80ce
 <<lPlayerName>>
-(no English text) #line:0bc6368
+（为了些听不太懂的东西大打出手呢。任由她们继续破坏的话，玉枝的窃贼也许会趁乱逃脱） #line:0bc6368
 <<optionExhibit 1 {$jingesiYushou}>>
 <<optionExhibit 2 {$dahuoji}>>
--> (no English text) #line:008a9a4
+-> 【帮助辉夜】失去 {$hpLose} 点生命值，获得展品|{$jingesiYushouName}| #line:008a9a4
     <<lPlayerName>>
-    (no English text) #line:0b5f7fe
+    『不要再打啦！我听霖之助说，「恁天堂」可是公认的「人间高手」呢！』 #line:0b5f7fe
     <<uiSound KaguyaMokou>>
     <<shake 3>>
-    (no English text) #line:07ab6fd
+    {getPlayerName()}试图用蛮力将两人分开——混乱中，辉夜渐渐占了上风 #line:07ab6fd
     <<damage {$hpLose}>>
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Mokou>>
-    (no English text) #line:0921fbf
+    「{getPlayerShortName()}你真是多管闲事……」 #line:0921fbf
     <<lEnemyName Kaguya>>
-    (no English text) #line:0219773
-    -> (no English text) #line:09d8d02
+    「作为答谢请{getPlayerShortName()}小姐务必收下这个！事件的解决也拜托你啦~」 #line:0219773
+    -> 【继续】 #line:09d8d02
         <<gainExhibit {$jingesiYushou}>>
--> (no English text) #line:0d3703c
+-> 【帮助妹红】失去 {$hpLose} 点生命值，获得展品|{$dahuojiName}| #line:0d3703c
     <<lPlayerName>>
-    (no English text) #line:0f73a43
+    『不要再打啦！听说，「円宇宙」技术可是能带来很多财富的呢！』 #line:0f73a43
     <<uiSound KaguyaMokou>>
     <<shake 3>>
-    (no English text) #line:04fec24
+    {getPlayerName()}试图用蛮力将两人分开——混乱中，妹红渐渐占了上风 #line:04fec24
     <<damage {$hpLose}>>
     <<crossfadeAdventureImage "3" 0.2>>
     <<lEnemyName Kaguya>>
-    (no English text) #line:015db7a
+    「哼，我可没认输！」 #line:015db7a
     <<lEnemyName Mokou>>
-    (no English text) #line:0c1db12
-    -> (no English text) #line:0460217
+    「果然{getPlayerShortName()}小姐也是这样想的。作为同志，送你个纪念品表示感谢吧」 #line:0c1db12
+    -> 【继续】 #line:0460217
         <<gainExhibit {$dahuoji}>>
--> (no English text) #line:0db14e0
+-> 【只是路过】无事发生 #line:0db14e0
     <<lEnemyName Kaguya>>
-    (no English text) #line:0677c42
+    「嘴上这么说，怎么还跑来问我「香霖新进货的游戏机有没有出展」？」 #line:0677c42
     <<lEnemyName Mokou>>
-    (no English text) #line:0a72879
+    「只是看一下有没有你吹得这么好而已，结果不过如此嘛！」 #line:0a72879
     <<lPlayerName>>
-    (no English text) #line:01185cd
+    「还是放着她们不管吧……」 #line:01185cd
 ===

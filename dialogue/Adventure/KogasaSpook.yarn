@@ -6,31 +6,31 @@
 title: Main
 ---
 <<setAdventure {getAdventureName()}>>
-(no English text) #line:0d942aa
+骇人恶伞 #line:0d942aa
 <<setAdventureImage "">>
-(no English text) #line:0e11642
+野生的唐伞妖怪出现了！ #line:0e11642
 <<enemyTitle Kogasa>>
 <<lEnemyName Kogasa>>
-(no English text) #line:02f382c
+「我好恨啊啊啊啊啊——」 #line:02f382c
 <<optionCard 1 {$jingXia}>>
--> (no English text) #line:03bbd9d
+-> 【配合表演】获得厄运：|{$jingXiaName}|，选择两张牌升级 #line:03bbd9d
     <<gainCards {$jingXia}>>
     <<lPlayerName>>
-    (no English text) #line:02ecc77
+    「！」\n（演得用力过猛了，好像心脏停跳了一下……） #line:02ecc77
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Kogasa>>
-    (no English text) #line:02417e0
-    -> (no English text) #line:0121aaf
+    「退治工作好像很辛苦呢，用我得意的锻造技帮你一下吧~」 #line:02417e0
+    -> 【继续】 #line:0121aaf
     <<varLine desc>>
-    (no English text) #line:0c0e99c
+    选择两张卡牌升级 #line:0c0e99c
     <<kogasaUpgrade {escape($desc)}>>
     <<lEnemyName Kogasa>>
-    (no English text) #line:0658949
--> (no English text) #line:04a4454
+    『那就「吓」次再见咯~』 #line:0658949
+-> 【教训一顿】无事发生 #line:04a4454
     <<uiSound XiaoShanFight>>
     <<shake 2>>
     <<crossfadeAdventureImage "3" 0.2>>
     <<lEnemyName Kogasa>>
-    (no English text) #line:0fbce9e
-    -> (no English text) #line:031541e
+    「被打败了……」 #line:0fbce9e
+    -> 【离开】 #line:031541e
 ===

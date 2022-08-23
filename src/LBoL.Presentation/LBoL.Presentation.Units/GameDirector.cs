@@ -109,6 +109,7 @@ public class GameDirector : Singleton<GameDirector>
 		battle.ActionViewer.Register<ApplyStatusEffectAction>(ApplyStatusEffectViewer);
 		battle.ActionViewer.Register<RemoveStatusEffectAction>(RemoveStatusEffectViewer);
 		battle.GlobalStatusChanged += OnGlobalStatusChanged;
+		Player.EnterBattle(battle);
 	}
 
 	public void LeaveBattle(BattleController battle)
@@ -131,16 +132,16 @@ public class GameDirector : Singleton<GameDirector>
 		battle.ActionViewer.Unregister<ApplyStatusEffectAction>(ApplyStatusEffectViewer);
 		battle.ActionViewer.Unregister<RemoveStatusEffectAction>(RemoveStatusEffectViewer);
 		battle.GlobalStatusChanged -= OnGlobalStatusChanged;
-		Player.StatusWidget.ClearStatusEffects();
+		Player.LeaveBattle();
 	}
 
 	private void OnGlobalStatusChanged()
 	{
 		foreach (UnitView enemyUnitView in EnemyUnitViews)
 		{
-			if ((bool)enemyUnitView && (bool)enemyUnitView.InfoWidget)
+			if ((bool)enemyUnitView)
 			{
-				enemyUnitView.InfoWidget.UpdateIntentions();
+				enemyUnitView.UpdateIntentions();
 			}
 		}
 	}
@@ -167,8 +168,8 @@ public class GameDirector : Singleton<GameDirector>
 		GameObject gameObject = UnityEngine.Object.Instantiate(unitPrefab, playerRoot);
 		UnitView playerView = gameObject.GetComponent<UnitView>();
 		playerView.Unit = player;
-		playerView.StatusWidget = UiManager.GetPanel<UnitStatusHud>().CreateStatusWidget(player);
-		playerView.InfoWidget = UiManager.GetPanel<UnitStatusHud>().CreateInfoWidget(player);
+		playerView.SetStatusWidget(UiManager.GetPanel<UnitStatusHud>().CreateStatusWidget(player), 1f);
+		playerView.SetInfoWidget(UiManager.GetPanel<UnitStatusHud>().CreateInfoWidget(player), 1f);
 		playerView.IsHidden = hidden;
 		await playerView.LoadUnitModelAsync(player.ModelName, player: true);
 		player.SetView(playerView);
@@ -213,13 +214,8 @@ public class GameDirector : Singleton<GameDirector>
 		GameObject gameObject = UnityEngine.Object.Instantiate(unitPrefab, formation.enemyLocations.Values.ToList()[rootIndex]);
 		UnitView enemyView = gameObject.GetComponent<UnitView>();
 		enemyView.Unit = enemy;
-		enemyView.StatusWidget = UiManager.GetPanel<UnitStatusHud>().CreateStatusWidget(enemy);
-		enemyView.StatusWidget.Alpha = 0f;
-		enemyView.InfoWidget = UiManager.GetPanel<UnitStatusHud>().CreateInfoWidget(enemy);
-		if (hidden)
-		{
-			enemyView.InfoWidget.Alpha = 0f;
-		}
+		enemyView.SetStatusWidget(UiManager.GetPanel<UnitStatusHud>().CreateStatusWidget(enemy), 0f);
+		enemyView.SetInfoWidget(UiManager.GetPanel<UnitStatusHud>().CreateInfoWidget(enemy), (!hidden) ? 1 : 0);
 		enemyView.IsHidden = hidden;
 		await enemyView.LoadUnitModelAsync(enemy.ModelName);
 		enemy.SetView(enemyView);
@@ -486,13 +482,13 @@ public class GameDirector : Singleton<GameDirector>
 		}
 		if (action.Cause != ActionCause.Card && action.Cause != ActionCause.Us && action.Cause != ActionCause.EnemyAction && action.Cause != ActionCause.StatusEffect && action.Cause != ActionCause.Exhibit)
 		{
-			foreach (var (unitView, damageInfo) in list)
+			foreach (var (unitView, damage) in list)
 			{
 				if (unitView.Unit is PlayerUnit)
 				{
 					UiManager.GetPanel<SystemBoard>().OnHpChanged();
 				}
-				unitView.StatusWidget.OnDamageReceived(damageInfo);
+				unitView.OnDamageReceived(damage);
 			}
 			return null;
 		}
@@ -538,13 +534,13 @@ public class GameDirector : Singleton<GameDirector>
 		}
 		if (action.Cause != ActionCause.Card && action.Cause != ActionCause.Us && action.Cause != ActionCause.EnemyAction && action.Cause != ActionCause.StatusEffect)
 		{
-			foreach (var (unitView, damageInfo) in list)
+			foreach (var (unitView, damage) in list)
 			{
 				if (unitView.Unit is PlayerUnit)
 				{
 					UiManager.GetPanel<SystemBoard>().OnHpChanged();
 				}
-				unitView.StatusWidget.OnDamageReceived(damageInfo);
+				unitView.OnDamageReceived(damage);
 			}
 			return null;
 		}
@@ -619,19 +615,19 @@ public class GameDirector : Singleton<GameDirector>
 		{
 			shakePower = gunConfig.ShakePower;
 		}
-		foreach (var (unitView, damageInfo) in pairs)
+		foreach (var (unitView, damage) in pairs)
 		{
-			if (num3 < damageInfo.Amount)
+			if (num3 < damage.Amount)
 			{
-				num3 = damageInfo.Amount;
+				num3 = damage.Amount;
 			}
 			unitView.HitEnd();
 			if (unitView.Unit is PlayerUnit)
 			{
 				UiManager.GetPanel<SystemBoard>().OnHpChanged();
 			}
-			unitView.StatusWidget.OnDamageReceived(damageInfo);
-			PopupHud.Instance.DamagePopupFromScene(damageInfo, unitView.transform.position, source == Player);
+			unitView.OnDamageReceived(damage);
+			PopupHud.Instance.DamagePopupFromScene(damage, unitView.transform.position, source == Player);
 		}
 		ShakeWithDamage(num3, shakePower);
 		if (pairs.Any(((UnitView target, DamageInfo damageInfo) pair) => pair.target.WillCrash))
@@ -793,7 +789,7 @@ public class GameDirector : Singleton<GameDirector>
 		{
 			UiManager.GetPanel<SystemBoard>().OnHpChanged();
 		}
-		target.StatusWidget.OnHealingReceived(args.Amount.ToInt());
+		target.OnHealingReceived(args.Amount.ToInt());
 		yield return new WaitForSeconds(action.OccupationTime);
 	}
 
@@ -804,7 +800,7 @@ public class GameDirector : Singleton<GameDirector>
 		UnitView enemy2 = GetEnemy(enemy);
 		if ((bool)enemy2)
 		{
-			enemy2.InfoWidget.ShowMovePopup(moveName);
+			enemy2.ShowMovePopup(moveName);
 		}
 		yield break;
 	}
@@ -837,7 +833,7 @@ public class GameDirector : Singleton<GameDirector>
 									}
 									else if (unit.Unit.IsAlive)
 									{
-										unit.InfoWidget.ShowSePopup(sePopArgs.PopContent, StatusEffectType.Positive, 0, UnitInfoWidget.SePopType.Amulet);
+										unit.ShowSePopup(sePopArgs.PopContent, StatusEffectType.Positive, 0, UnitInfoWidget.SePopType.Amulet);
 									}
 								}
 								else
@@ -973,7 +969,7 @@ public class GameDirector : Singleton<GameDirector>
 		UnitView unit = GetUnit(action.Args.Target);
 		if (unit != null)
 		{
-			unit.StatusWidget.OnForceKill();
+			unit.OnForceKill();
 		}
 		yield break;
 	}
@@ -1133,8 +1129,8 @@ public class GameDirector : Singleton<GameDirector>
 			{
 				number = args.Duration.Value;
 			}
-			unit.InfoWidget.ShowSePopup(effect.Name, effect.Type, number);
-			unit.StatusWidget.OnAddStatusEffect(args.Effect, args.AddResult.Value);
+			unit.ShowSePopup(effect.Name, effect.Type, number);
+			unit.OnAddStatusEffect(args.Effect, args.AddResult.Value);
 			if (effect.Config.SFX.IsNullOrEmpty() || effect.Config.SFX == "Empty")
 			{
 				switch (effect.Config.Type)
@@ -1172,11 +1168,8 @@ public class GameDirector : Singleton<GameDirector>
 		UnitView unit = GetUnit(action.Args.Unit);
 		if (unit != null && unit.Unit.IsAlive)
 		{
-			if (action.Cause != ActionCause.BattleEnd)
-			{
-				unit.InfoWidget.ShowSePopup(effect.Name, effect.Type, 0, UnitInfoWidget.SePopType.Remove);
-			}
-			unit.StatusWidget.OnRemoveStatusEffect(effect);
+			unit.ShowSePopup(effect.Name, effect.Type, 0, UnitInfoWidget.SePopType.Remove);
+			unit.OnRemoveStatusEffect(effect);
 			string unitEffectName = effect.UnitEffectName;
 			if (unitEffectName != null)
 			{

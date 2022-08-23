@@ -115,8 +115,8 @@ public abstract class UltimateSkill : GameEntity
 	[UsedImplicitly]
 	public int Value2 => Config.Value2;
 
-	[UsedImplicitly]
 	[LocalizeProperty(IsRequired = false)]
+	[UsedImplicitly]
 	public string Title { get; internal set; }
 
 	[UsedImplicitly]

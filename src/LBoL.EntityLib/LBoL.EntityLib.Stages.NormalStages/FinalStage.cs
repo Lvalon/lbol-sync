@@ -3,6 +3,7 @@ using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Randoms;
 using LBoL.Core.Stations;
+using LBoL.EntityLib.Exhibits;
 
 namespace LBoL.EntityLib.Stages.NormalStages;
 
@@ -13,6 +14,7 @@ public sealed class FinalStage : Stage
 	{
 		Level = 4;
 		BossPool = new RepeatableRandomPool<string> { "Seija" };
+		SentinelExhibitType = typeof(KongZhanpinhe);
 	}
 
 	public override GameMap CreateMapAndBoss()

@@ -12,66 +12,66 @@ title: Main
 <<set $powerGain to adventureRandom(40, 50)>>
 <<set $hpGain to adventureRandom(20, 25)>>
 <<setAdventure {getAdventureName()}>>
-(no English text) #line:0c3f5e0
+深夜烧烤摊 #line:0c3f5e0
 <<setAdventureImage "">>
 <<enemyTitle Mystia>>
 <<lEnemyName Mystia>>
-(no English text) #line:0d373d9
+「好吃的烤串，瞧一瞧看一看了呦——」 #line:0d373d9
 <<lEnemyName Mystia>>
-(no English text) #line:0b7dfd2
--> (no English text) #line:026a5bc
+「怎么样{getPlayerShortName()}，吃了串才有力气退治妖怪哦」 #line:0b7dfd2
+-> 【要八目鳗】恢复 {$hpGain} 点生命 #line:026a5bc
     <<if hasMoney($moneyLosePart)>>
         <<varLine option1>>
-        (no English text) #line:03e0868
+        【照常付账】失去 {$moneyLosePart} 点<sprite="Point" name="Gold"> #line:03e0868
     <<else>>
         <<optionActive 1 false>>
         <<varLine option1>>
-        (no English text) #line:0eff719
+        【无效】<sprite="Point" name="Gold">不足 #line:0eff719
     <<endif>>
     <<lPlayerName>>
-    (no English text) #line:08ebd93
+    「那好，要一份烤八目鳗」 #line:08ebd93
     <<heal {$hpGain} Bamuman>>
     <<lEnemyName Mystia>>
-    (no English text) #line:06bc591
-    -> (no English text) #line:05eb4e6
+    「好嘞~烤八目鳗一份，一共是 {$moneyLosePart} 元」 #line:06bc591
+    -> {$option1} #line:05eb4e6
         <<consumeMoney {$moneyLosePart}>>
         <<lEnemyName Mystia>>
-        (no English text) #line:01150b0
-    -> (no English text) #line:0284c65
+        「谢谢惠顾~」 #line:01150b0
+    -> 【吃霸王餐】拒不付钱 #line:0284c65
         <<crossfadeAdventureImage "2" 0.2>>
         <<lPlayerName>>
-        (no English text) #line:01cb698
+        「啊呀，出门着急忘记带钱了，先赊一账吧」 #line:01cb698
         <<lEnemyName Mystia>>
-        (no English text) #line:065edde
--> (no English text) #line:06598ae
+        「吃霸王餐啦——」 #line:065edde
+-> 【要烤蘑菇】获得 {$powerGain} 点<sprite="Point" name="Power"> #line:06598ae
     <<if hasMoney($moneyLosePart)>>
         <<varLine option2>>
-        (no English text) #line:0554174
+        【照常付账】失去 {$moneyLosePart} 点<sprite="Point" name="Gold"> #line:0554174
     <<else>>
         <<optionActive 1 false>>
         <<varLine option2>>
-        (no English text) #line:03e1937
+        【无效】<sprite="Point" name="Gold">不足 #line:03e1937
     <<endif>>
     <<lPlayerName>>
-    (no English text) #line:0544220
+    「烤蘑菇好像不赖，来一串」 #line:0544220
     <<uiSound Bamuman>>
     <<wait 0.5>>
     <<gainPower {$powerGain}>>
     <<lEnemyName Mystia>>
-    (no English text) #line:0f8955e
-    -> (no English text) #line:0602331
+    「好嘞~烤蘑菇串一份，一共是 {$moneyLosePart} 元」 #line:0f8955e
+    -> {$option2} #line:0602331
         <<consumeMoney {$moneyLosePart}>>
         <<lEnemyName Mystia>>
-        (no English text) #line:0a8caeb
-    -> (no English text) #line:0086f01
+        「谢谢惠顾~」 #line:0a8caeb
+    -> 【吃霸王餐】拒不付钱 #line:0086f01
         <<crossfadeAdventureImage "3" 0.2>>
         <<lPlayerName>>
-        (no English text) #line:05fa0d3
+        「你这蘑菇好像不太新鲜啊，下次食材用心点哦」 #line:05fa0d3
         <<lEnemyName Mystia>>
-        (no English text) #line:0bf0f77
--> (no English text) #line:0c3600a
+        「小店是小本生意诚信经营啊——」 #line:0bf0f77
+-> 【不吃宵夜】无事发生 #line:0c3600a
     <<lPlayerName>>
-    (no English text) #line:0c34697
+    「晚上暴食又剧烈运动，听说对健康很不利」 #line:0c34697
     <<lEnemyName Mystia>>
-    (no English text) #line:0b5dafc
+    「偶尔也要吃点欺骗餐啊——」 #line:0b5dafc
 ===

@@ -12,47 +12,47 @@ title: Main
 <<set $hpLoseLow to 1>>
 <<set $hpLoseHigh to 5>>
 <<setAdventure {getAdventureName()}>>
-(no English text) #line:03a87d0
+鳞粉迫近 #line:03a87d0
 <<setAdventureImage "">>
 <<enemyTitle Eternity>>
 <<lEnemyName Eternity>>
-(no English text) #line:0b4215c
+『如此强大的生命力——我终于完成了「成神」的最后一步！』 #line:0b4215c
 <<lEnemyName Eternity>>
-(no English text) #line:0e35dc4
--> (no English text) #line:0122dcf
+『{getPlayerShortName()}哟，来接受「常夜神」的祝福吧！』 #line:0e35dc4
+-> 【赐予启示】升级一张牌 #line:0122dcf
     <<lPlayerName>>
-    (no English text) #line:0f513e5
+    「呃……那可以分点力量给我吗？」 #line:0f513e5
     <<lEnemyName Eternity>>
-    (no English text) #line:042c6e3
+    「可以哦~接受我的神之鳞粉吧！」 #line:042c6e3
     <<varLine desc>>
-    (no English text) #line:092d6b0
+    选择一张牌升级 #line:092d6b0
     <<upgradeDeckCards {escape($desc)}>>
     <<crossfadeAdventureImage "2" 0.2>>
-    (no English text) #line:0c5e0c4
--> (no English text) #line:0663fce
+    爱塔妮缇的翅膀中飘散出略带恶臭的鳞粉……给{getPlayerShortName()}带来了些微「力量」…… #line:0c5e0c4
+-> 【赐予遗忘】失去 {$hpLoseLow} 点生命值，从牌库中移除一张牌 #line:0663fce
     <<lPlayerName>>
-    (no English text) #line:070b7de
+    「呃……可以减轻我的压力吗？」 #line:070b7de
     <<lEnemyName Eternity>>
-    (no English text) #line:04e7441
+    「可以哦~接受我的神之鳞粉吧！」 #line:04e7441
     <<varLine desc2>>
-    (no English text) #line:0cb3009
+    从牌库中移除一张牌 #line:0cb3009
     <<removeDeckCard {escape($desc2)}>>
     <<crossfadeAdventureImage "2" 0.2>>
-    (no English text) #line:04ad2ac
+    爱塔妮缇的翅膀中飘散出恶臭的鳞粉……{getPlayerShortName()}感到头晕目眩…… #line:04ad2ac
     <<damage {$hpLoseLow}>>
     <<uiSound Crash>>
     <<shake 1>>
--> (no English text) #line:0786492
+-> 【赐予转变】失去 {$hpLoseHigh} 点生命值，从牌库中选择两张牌变化 #line:0786492
     <<lPlayerName>>
-    (no English text) #line:0122e22
+    「呃……随便给点好处？」 #line:0122e22
     <<lEnemyName Eternity>>
-    (no English text) #line:01a7f1c
+    「可以哦~接受我的神之鳞粉吧！」 #line:01a7f1c
     <<varLine desc3>>
-    (no English text) #line:00eb35b
+    从牌库中选择两张牌变化 #line:00eb35b
     <<morphCards {escape($desc3)}>>
     <<gainCards {$card1} {$card2}>>
     <<crossfadeAdventureImage "4" 0.2>>
-    (no English text) #line:0c16a46
+    爱塔妮缇的翅膀中飘散出极度恶臭的鳞粉……{getPlayerShortName()}被臭晕了过去…… #line:0c16a46
     <<damage {$hpLoseHigh}>>
     <<uiSound Crash>>
     <<shake 2>>

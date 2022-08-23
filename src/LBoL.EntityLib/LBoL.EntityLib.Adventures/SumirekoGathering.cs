@@ -54,8 +54,8 @@ public sealed class SumirekoGathering : Adventure
 		}
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("exchange", "")]
+	[UsedImplicitly]
 	public void Exchange()
 	{
 		GameRun.RemoveDeckCards(new Card[1] { rareCard }, triggerVisual: true);

@@ -365,11 +365,6 @@ public class BattleController
 
 	internal void EndBattle()
 	{
-		foreach (StatusEffect item in Player.StatusEffects.ToList())
-		{
-			React(new RemoveStatusEffectAction(item), null, ActionCause.BattleEnd);
-		}
-		React(new LoseBlockShieldAction(Player, Player.Block, Player.Shield, forced: true), null, ActionCause.BattleEnd);
 	}
 
 	internal Card DrawCard()
@@ -695,10 +690,6 @@ public class BattleController
 
 	internal void TurnStartDecreaseDuration(Unit target)
 	{
-		if (target.TurnCounter == 1)
-		{
-			return;
-		}
 		foreach (StatusEffect statusEffect in target.StatusEffects)
 		{
 			if (!statusEffect.HasDuration)

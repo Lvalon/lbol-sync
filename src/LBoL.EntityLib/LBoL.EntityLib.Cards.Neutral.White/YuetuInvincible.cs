@@ -5,7 +5,6 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
-using LBoL.EntityLib.StatusEffects.Neutral.White;
 
 namespace LBoL.EntityLib.Cards.Neutral.White;
 
@@ -15,6 +14,6 @@ public sealed class YuetuInvincible : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return BuffAction<Invincible>(0, Value1);
-		yield return BuffAction<LoseSpiritSe>(Value2);
+		yield return DebuffAction<SpiritNegative>(Battle.Player, Value2);
 	}
 }

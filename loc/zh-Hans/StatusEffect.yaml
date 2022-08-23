@@ -483,7 +483,7 @@ QiannianShenqiSe:
 
 InfinityGemsSe:
   Name: 镶有宝石的手套
-  Description: '{OwnerName}下回合开始时，随机|放逐|{PlayerName}一半的卡牌，无论它们在哪里。'
+  Description: '{OwnerName}下回合开始时，随机|放逐|{PlayerName}一半的卡牌，无论它们在哪里。(只生效一次）'
 
 SakuraWandSe:
   Name: 长翅膀的钥匙
@@ -491,15 +491,12 @@ SakuraWandSe:
 
 HolyGrailSe:
   Name: 装饰浮夸的金杯
-  Description: |-
-    {OwnerName}下回合开始时，{PlayerName}失去所有的展品，|秘宝|和|光耀|除外。
-    Todo 还未实现
+  Description: |
+    还未实现本效果：{OwnerName}下回合开始时，{PlayerName}失去所有的展品，|秘宝|和|光耀|除外。
 
 DragonBallSe:
   Name: 印着星星的玻璃球
-  Description: |-
-    {OwnerName}下回合开始时，实现愿望，{PlayerName}无法避免的失败。
-    Todo 还未实现
+  Description: 还未实现本效果：{OwnerName}下回合开始时，实现愿望，{PlayerName}无法避免的失败。
 
 JiangshenSe:
   Name: 降神修行
@@ -604,9 +601,9 @@ ScryBlockSe:
   Brief: 每次|预见|时，{PlayerName}获得若干点|格挡|。
 
 LearnAstrologySe:
-  Name: 天文进修
-  Description: '{PlayerName}的回合结束时，如果手中没有|占星|，将一张|占星|加入手中。'
-  Brief: '{PlayerName}的回合结束时，如果手中没有|占星|，将一张|占星|加入手中。'
+  Name: 天文研修
+  Description: '{PlayerName}的回合开始时，如果手中|占星|不足 {Level} 张，加|占星|加入手中直到 {Level} 张。'
+  Brief: '{PlayerName}的回合开始时，如果手中|占星|不足若干张，加|占星|加入手中直到若干张。'
 
 PotionJungleSe:
   Name: 魔弹轰炸
@@ -622,6 +619,16 @@ MasterOfCollectionSe:
   Name: 收集专家
   Description: 每一张牌被|保留|时，减少 {Level} 点它的随机费用，直到战斗结束。
   Brief: 每一张牌被|保留|时，减少若干点它的随机费用，直到战斗结束。
+
+PotionDefenseSe:
+  Name: 流星共鸣
+  Description: 本回合内，每当一张|不稳定魔药|触发时，获得 {Level} 点|护盾|。
+  Brief: 本回合内，每当一张|不稳定魔药|触发时，获得若干点|护盾|。
+
+ChargingPotionSe:
+  Name: 放射元素
+  Description: 每当一张|不稳定魔药|触发时，获得 {Level} 层|充能|。
+  Brief: 每当一张|不稳定魔药|触发时，获得若干层|充能|。
 
 QuickSilverSe:
   Name: 快闪之银

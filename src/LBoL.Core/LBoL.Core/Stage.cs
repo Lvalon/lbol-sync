@@ -77,7 +77,7 @@ public abstract class Stage : GameEntity
 
 	protected IDictionary<StationType, int> StationPowerRewards { get; set; } = new Dictionary<StationType, int>();
 
-	protected ExhibitWeightTable ShopExhibitWeightTable { get; set; } = new AppearanceWeightTable(1f, 1f, 0f, 0f);
+	protected ExhibitWeightTable ShopExhibitWeightTable { get; set; } = new ExhibitWeightTable(new RarityWeightTable(1f, 1f, 1f, 0f), new AppearanceWeightTable(1f, 1f, 0f, 0f));
 
 	protected ExhibitWeightTable ShopExhibitWeightTableShopOnly { get; set; } = AppearanceWeightTable.OnlyShopOnly;
 

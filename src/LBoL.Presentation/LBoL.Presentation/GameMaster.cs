@@ -412,7 +412,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		StartGame(RandomGen.GetRandomSeed(), difficulty, player, initExhibit, initMoneyOverride, deck, stages, debutAdventureType, gameMode);
 	}
 
-	private static void StartGame(ulong seed, GameDifficulty difficulty, PlayerUnit player, Exhibit initExhibit, int? initMoneyOverride, IEnumerable<Card> deck, IEnumerable<Stage> stages, Type debutAdventureType, GameMode gameMode = GameMode.FreeMode)
+	public static void StartGame(ulong seed, GameDifficulty difficulty, PlayerUnit player, Exhibit initExhibit, int? initMoneyOverride, IEnumerable<Card> deck, IEnumerable<Stage> stages, Type debutAdventureType, GameMode gameMode = GameMode.FreeMode)
 	{
 		if (Singleton<GameMaster>.Instance.CurrentGameRun != null)
 		{
@@ -1129,13 +1129,13 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		}
 		Singleton<GameDirector>.Instance.EnterBattle(battle);
 		yield return gameRun.Battle.Flow();
+		gameRun.LeaveBattle(enemyGroup);
 		UiManager.LeaveBattle();
 		Singleton<GameDirector>.Instance.LeaveBattle(battle);
 		if (hintPanel.IsVisible)
 		{
 			hintPanel.Hide();
 		}
-		gameRun.LeaveBattle(enemyGroup);
 		if (gameRun.Status != GameRunStatus.Failure)
 		{
 			if (enemyGroup.EnemyType == EnemyType.Boss)
@@ -1147,7 +1147,6 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 				AudioManager.WinBattle();
 			}
 		}
-		Singleton<GameDirector>.Instance.PlayerUnitView.WinBattle();
 	}
 
 	public static IEnumerator AdventureFlow(Adventure adventure)
@@ -1195,7 +1194,6 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		await Load<MainMenuPanel>(show: false);
 		await Load<EntryPanel>(show: false);
 		await Load<StartGamePanel>(show: false);
-		await Load<SeedPanel>(show: false);
 		await Load<MuseumPanel>(show: false);
 		await Load<LicensesPanel>(show: false);
 		await Load<ProfilePanel>(show: false);
@@ -1342,25 +1340,25 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 	public void OnGainMaxHp(int deltaMaxHp, bool triggerVisual)
 	{
 		UiManager.GetPanel<SystemBoard>().OnMaxHpChanged();
-		GameDirector.Player.StatusWidget.OnMaxHpChanged();
+		GameDirector.Player.OnMaxHpChanged();
 	}
 
 	public void OnLoseMaxHp(int deltaMaxHp, bool triggerVisual)
 	{
 		UiManager.GetPanel<SystemBoard>().OnMaxHpChanged();
-		GameDirector.Player.StatusWidget.OnMaxHpChanged();
+		GameDirector.Player.OnMaxHpChanged();
 	}
 
 	public void OnSetHpAndMaxHp(int hp, int maxHp, bool triggerVisual)
 	{
 		UiManager.GetPanel<SystemBoard>().OnMaxHpChanged();
-		GameDirector.Player.StatusWidget.OnMaxHpChanged();
+		GameDirector.Player.OnMaxHpChanged();
 	}
 
 	public void OnDamage(DamageInfo damage, bool triggerVisual)
 	{
 		UiManager.GetPanel<SystemBoard>().OnHpChanged();
-		GameDirector.Player.StatusWidget.OnDamageReceived(damage);
+		GameDirector.Player.OnDamageReceived(damage);
 	}
 
 	public void OnHeal(int amount, bool triggerVisual, string audioName)
@@ -1380,7 +1378,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 			PopupHud.Instance.HealPopupFromScene(amount, PlayerView.transform.position);
 		}
 		UiManager.GetPanel<SystemBoard>().OnHpChanged();
-		GameDirector.Player.StatusWidget.OnHealingReceived(amount);
+		GameDirector.Player.OnHealingReceived(amount);
 	}
 
 	public void OnGainMoney(int value, bool triggerVisual, [MaybeNull] VisualSourceData sourceData)
@@ -2224,10 +2222,6 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 					bossPanel.Show(bossRewards);
 					yield return new WaitWhile(() => bossPanel.IsVisible);
 				}
-				GameRunSaveData gameRunSaveData = station.GameRun.Save();
-				gameRunSaveData.Timing = SaveTiming.AfterBossReward;
-				gameRunSaveData.EnteredStationType = battleStation.Type;
-				BattleEndSave(gameRunSaveData);
 			}
 			battleStation.GenerateRewards();
 			if (!battleStation.Rewards.Empty())

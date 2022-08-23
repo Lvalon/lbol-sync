@@ -25,7 +25,7 @@ public sealed class StarShower : Card
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return AttackAction(selector);
+		yield return DefenseAction();
 		yield return BuffAction<Charging>(PlayInTriggered ? Value2 : Value1);
 	}
 }

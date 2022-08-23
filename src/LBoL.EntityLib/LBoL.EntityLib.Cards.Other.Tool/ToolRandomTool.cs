@@ -19,8 +19,8 @@ public sealed class ToolRandomTool : Card
 		Card[] array2 = array;
 		foreach (Card obj in array2)
 		{
-			obj.IsCopy = true;
 			obj.DeckCounter = 1;
+			obj.IsCopy = true;
 		}
 		SelectCardInteraction interaction = new SelectCardInteraction(1, 1, array)
 		{

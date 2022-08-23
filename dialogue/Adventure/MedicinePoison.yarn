@@ -11,32 +11,32 @@ title: Main
 <<set $hpLose to adventureRandom(13, 15)>>
 <<set $maxhp to adventureRandom(4, 6)>>
 <<setAdventure {getAdventureName()}>>
-(no English text) #line:0325a48
+无名花田 #line:0325a48
 <<setAdventureImage "">>
 <<enemyTitle Medicine>>
 <<lEnemyName Medicine>>
-(no English text) #line:098ef4d
+「有人来了~可以带铃铃出去玩吗？」 #line:098ef4d
 <<lPlayerName>>
-(no English text) #line:05cbfe0
+「铃铃？（记得是在说这堆铃兰吧）」 #line:05cbfe0
 <<optionCard 1 {$sweetPoison}>>
 <<optionCard 2 {$lily}>>
--> (no English text) #line:0bf4fe7
-    (no English text) #line:0e9f8a6
+-> 【接过】增加 {$maxhp} 点生命上限，恢复所有生命，厄运：|{$sweetPoisonName}| #line:0bf4fe7
+    {getPlayerName()}从梅蒂欣手里接过了铃兰 #line:0e9f8a6
     <<gainMaxHp {$maxhp}>>
     <<healToMax>>
     <<gainCards {$sweetPoison}>>
     <<lPlayerName>>
-    (no English text) #line:0d37c4e
+    （气味好恶心，但不知为何疲劳感一扫而光了） #line:0d37c4e
     <<lEnemyName Medicine>>
-    (no English text) #line:0e51858
--> (no English text) #line:05cf379
-    (no English text) #line:0a83369
+    「能帮到你铃铃也开心~」 #line:0e51858
+-> 【挑选】失去 {$hpLose} 生命值，获得卡牌|{$lilyName}| #line:05cf379
+    {getPlayerName()}随手挑了朵铃兰 #line:0a83369
     <<damage {$hpLose}>>
     <<shake 3>>
     <<uiSound Crash>>
     <<gainCards {$lily}>>
     <<lPlayerName>>
-    (no English text) #line:0570270
+    「感觉手疼得没有知觉了……」 #line:0570270
     <<lEnemyName Medicine>>
-    (no English text) #line:0eba661
+    「看来铃铃的毒性还很强呢」 #line:0eba661
 ===

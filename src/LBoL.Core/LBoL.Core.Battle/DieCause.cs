@@ -7,5 +7,6 @@ public enum DieCause
 	LoseHp,
 	ForceKill,
 	Explode,
+	GameRun,
 	ServantDie
 }

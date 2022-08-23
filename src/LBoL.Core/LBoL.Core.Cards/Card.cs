@@ -363,12 +363,12 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 	[UsedImplicitly]
 	public string NonbattleDescription { get; internal set; }
 
-	[LocalizeProperty(Name = "UpgradedNonbattleDescription", IsRequired = false, IsDecorated = true)]
 	[UsedImplicitly]
+	[LocalizeProperty(Name = "UpgradedNonbattleDescription", IsRequired = false, IsDecorated = true)]
 	public string UpgradedNonbattleDescription { get; internal set; }
 
-	[LocalizeProperty(Name = "FlavorText", IsRequired = false)]
 	[UsedImplicitly]
+	[LocalizeProperty(Name = "FlavorText", IsRequired = false)]
 	public string BaseFlavorText { get; internal set; }
 
 	public string FlavorText => BaseFlavorText?.RuntimeFormat(this);
@@ -399,7 +399,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		get
 		{
 			ManaGroup corrected = (TurnCost + AuraCost).Corrected;
-			if (!HasKeyword(Keyword.Purified))
+			if (!IsPurified)
 			{
 				return corrected;
 			}
@@ -790,6 +790,18 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		set
 		{
 			SetKeyword(Keyword.Overdrive, value);
+		}
+	}
+
+	public bool IsPurified
+	{
+		get
+		{
+			return HasKeyword(Keyword.Purified);
+		}
+		set
+		{
+			SetKeyword(Keyword.Purified, value);
 		}
 	}
 
@@ -1259,9 +1271,9 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		return new CastBlockShieldAction(Battle.Player, HasBlock ? Block.Block : 0, HasShield ? Shield.Shield : 0, BlockShieldType.Normal, cast);
 	}
 
-	protected BattleAction DefenseAction(int block, int shield, bool cast = true)
+	protected BattleAction DefenseAction(int block, int shield, BlockShieldType type = BlockShieldType.Normal, bool cast = true)
 	{
-		return new CastBlockShieldAction(Battle.Player, block, shield, BlockShieldType.Normal, cast);
+		return new CastBlockShieldAction(Battle.Player, block, shield, type, cast);
 	}
 
 	protected BattleAction BuffAction(Type type, int level = 0, int duration = 0, int limit = 0, int count = 0, float occupationTime = 0.4f)
@@ -1886,7 +1898,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		{
 			Debug.LogError("<" + Id + "> must set block or shield in config");
 		}
-		if (CardType != CardType.Attack && IsAccuracy)
+		if (CardType != CardType.Attack && CardType != CardType.Tool && IsAccuracy)
 		{
 			Debug.LogError("<" + Id + "> should not be accuracy when it is not an attack card.");
 		}

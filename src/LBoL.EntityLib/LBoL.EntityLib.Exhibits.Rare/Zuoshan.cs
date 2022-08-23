@@ -42,7 +42,7 @@ public sealed class Zuoshan : Exhibit
 		if (Counter == 0)
 		{
 			CardType cardType = card.CardType;
-			if (cardType != CardType.Misfortune && cardType != CardType.Status)
+			if (cardType != CardType.Misfortune && cardType != CardType.Status && cardType != CardType.Tool)
 			{
 				NotifyActivating();
 				Counter = 1;
