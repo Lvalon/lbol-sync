@@ -19,7 +19,7 @@ public sealed class ReimuInstant : Card
 		if (!Battle.BattleShouldEnd)
 		{
 			yield return BuffAction<ExtraTurn>(1);
-			yield return DebuffAction<ReimuInstantSe>(Battle.Player);
+			yield return DebuffAction<TimeIsLimited>(Battle.Player, 1);
 			yield return new RequestEndPlayerTurnAction();
 		}
 	}

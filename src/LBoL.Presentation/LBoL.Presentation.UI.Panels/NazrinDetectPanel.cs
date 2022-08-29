@@ -43,8 +43,8 @@ public class NazrinDetectPanel : UiAdventurePanel<NazrinDetect>
 	{
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("showWheel", "")]
+	[UsedImplicitly]
 	public IEnumerator ShowWheel()
 	{
 		pointer.transform.eulerAngles = Vector3.zero;
@@ -64,8 +64,8 @@ public class NazrinDetectPanel : UiAdventurePanel<NazrinDetect>
 		yield return new WaitForSeconds(0.5f);
 	}
 
-	[RuntimeCommand("roll", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("roll", "")]
 	public IEnumerator Roll(int resultIndex)
 	{
 		pointer.transform.DORotate(new Vector3(0f, 0f, 3630 + resultIndex * 60), 4f, RotateMode.FastBeyond360).From(Vector3.zero);

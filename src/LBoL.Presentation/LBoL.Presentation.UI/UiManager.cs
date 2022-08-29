@@ -52,6 +52,8 @@ public sealed class UiManager : MonoBehaviour
 	[SerializeField]
 	private InputActionAsset inputActions;
 
+	private Canvas _canvas;
+
 	private readonly Dictionary<Type, UiPanelBase> _panelTable = new Dictionary<Type, UiPanelBase>();
 
 	private readonly Dictionary<Type, UiDialogBase> _dialogTable = new Dictionary<Type, UiDialogBase>();
@@ -59,6 +61,8 @@ public sealed class UiManager : MonoBehaviour
 	private UiDialogBase _currentDialog;
 
 	private readonly Stack<IInputActionHandler> _actionHandlerStack = new Stack<IInputActionHandler>();
+
+	private bool _isHidingUI;
 
 	public static UiManager Instance
 	{
@@ -79,15 +83,20 @@ public sealed class UiManager : MonoBehaviour
 
 	public InputAction DebugBattleLogAction { get; private set; }
 
-	public InputAction ConfirmAction { get; private set; }
-
-	public InputAction CancelAction { get; private set; }
-
-	public InputAction NavigateAction { get; private set; }
-
-	public InputAction SkipDialogAction { get; private set; }
-
 	public static bool IsShowingLoading { get; private set; }
+
+	private bool IsHidingUI
+	{
+		get
+		{
+			return _isHidingUI;
+		}
+		set
+		{
+			_isHidingUI = value;
+			_canvas.enabled = !value;
+		}
+	}
 
 	public static bool IsBlockingInput
 	{
@@ -104,6 +113,7 @@ public sealed class UiManager : MonoBehaviour
 	private void Awake()
 	{
 		_instance = this;
+		_canvas = GetComponent<Canvas>();
 		inputBlocker.SetActive(value: false);
 		InputActionMap inputActionMap = inputActions.FindActionMap("Debug");
 		DebugMenuAction = inputActionMap["DebugMenu"];
@@ -111,19 +121,21 @@ public sealed class UiManager : MonoBehaviour
 		DebugBattleLogAction = inputActionMap["DebugBattleLog"];
 		InputActionMap inputActionMap2 = inputActions.FindActionMap("UI");
 		inputActionMap2.Enable();
-		ConfirmAction = inputActionMap2["Confirm"];
-		CancelAction = inputActionMap2["Cancel"];
-		NavigateAction = inputActionMap2["Navigate"];
-		SkipDialogAction = inputActionMap2["SkipDialog"];
-		ConfirmAction.performed += (InputAction.CallbackContext _) =>
+		InputAction inputAction = inputActionMap2["Confirm"];
+		InputAction inputAction2 = inputActionMap2["Cancel"];
+		InputAction inputAction3 = inputActionMap2["Navigate"];
+		InputAction inputAction4 = inputActionMap2["SkipDialog"];
+		InputAction inputAction5 = inputActionMap2["ShowEnemyMoveOrder"];
+		_ = inputActionMap2["SwitchHideUI"];
+		inputAction.performed += (InputAction.CallbackContext _) =>
 		{
 			TryGetInputHandler()?.OnConfirm();
 		};
-		CancelAction.performed += (InputAction.CallbackContext _) =>
+		inputAction2.performed += (InputAction.CallbackContext _) =>
 		{
 			TryGetInputHandler()?.OnCancel();
 		};
-		NavigateAction.performed += (InputAction.CallbackContext ctx) =>
+		inputAction3.performed += (InputAction.CallbackContext ctx) =>
 		{
 			IInputActionHandler inputActionHandler = TryGetInputHandler();
 			if (inputActionHandler != null)
@@ -133,13 +145,21 @@ public sealed class UiManager : MonoBehaviour
 				inputActionHandler.OnNavigate(dir);
 			}
 		};
-		SkipDialogAction.performed += (InputAction.CallbackContext _) =>
+		inputAction4.performed += (InputAction.CallbackContext _) =>
 		{
 			TryGetInputHandler()?.BeginSkipDialog();
 		};
-		SkipDialogAction.canceled += (InputAction.CallbackContext _) =>
+		inputAction4.canceled += (InputAction.CallbackContext _) =>
 		{
 			TryGetInputHandler()?.EndSkipDialog();
+		};
+		inputAction5.performed += (InputAction.CallbackContext _) =>
+		{
+			TryGetInputHandler()?.BeginShowEnemyMoveOrder();
+		};
+		inputAction5.canceled += (InputAction.CallbackContext _) =>
+		{
+			TryGetInputHandler()?.EndShowEnemyMoveOrder();
 		};
 	}
 

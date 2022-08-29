@@ -5,9 +5,9 @@ namespace LBoL.Core;
 
 public class DamageDealingEventArgs : GameEventArgs
 {
-	public Unit Source { get; set; }
+	public Unit Source { get; internal set; }
 
-	public Unit[] Targets { get; set; }
+	public Unit[] Targets { get; internal set; }
 
 	public DamageInfo DamageInfo { get; set; }
 

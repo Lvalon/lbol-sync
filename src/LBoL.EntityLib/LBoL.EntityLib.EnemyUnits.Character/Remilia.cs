@@ -110,7 +110,7 @@ public sealed class Remilia : EnemyUnit
 			yield return new RemoveStatusEffectAction(item);
 		}
 		yield return new ApplyStatusEffectAction<Graze>(this, Defend);
-		yield return new ApplyStatusEffectAction<Firepower>(this, 2);
+		yield return new ApplyStatusEffectAction<Firepower>(this, Power);
 		CountDown = 4;
 	}
 
@@ -130,7 +130,7 @@ public sealed class Remilia : EnemyUnit
 		Remilia target = this;
 		int? duration = 1;
 		yield return new ApplyStatusEffectAction<Invincible>(target, null, duration);
-		yield return new ApplyStatusEffectAction<Firepower>(this, 2);
+		yield return new ApplyStatusEffectAction<Firepower>(this, Power);
 	}
 
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()

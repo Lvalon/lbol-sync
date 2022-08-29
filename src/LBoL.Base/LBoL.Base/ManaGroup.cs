@@ -307,6 +307,18 @@ public struct ManaGroup : IEquatable<ManaGroup>
 		return new ManaGroup { [color] = amount };
 	}
 
+	public static ManaGroup FromComponents(IEnumerable<ManaColor> components)
+	{
+		ManaGroup empty = Empty;
+		foreach (ManaColor component in components)
+		{
+			ManaColor color = component;
+			int value = empty[color] + 1;
+			empty[color] = value;
+		}
+		return empty;
+	}
+
 	public static ManaGroup Anys(int value)
 	{
 		return new ManaGroup
@@ -552,6 +564,21 @@ public struct ManaGroup : IEquatable<ManaGroup>
 	public ManaGroup Union(ManaGroup other)
 	{
 		return Union(this, other);
+	}
+
+	public ManaGroup ClampComponentMax(int componentMax)
+	{
+		return new ManaGroup
+		{
+			Any = Math.Min(Any, componentMax),
+			White = Math.Min(White, componentMax),
+			Blue = Math.Min(Blue, componentMax),
+			Black = Math.Min(Black, componentMax),
+			Red = Math.Min(Red, componentMax),
+			Green = Math.Min(Green, componentMax),
+			Colorless = Math.Min(Colorless, componentMax),
+			Philosophy = Math.Min(Philosophy, componentMax)
+		};
 	}
 
 	public bool HasPaymentForAny(ManaGroup cost, ManaColor expectedColor)

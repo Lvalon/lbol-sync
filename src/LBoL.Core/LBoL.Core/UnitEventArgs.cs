@@ -4,7 +4,7 @@ namespace LBoL.Core;
 
 public class UnitEventArgs : GameEventArgs
 {
-	public Unit Unit { get; set; }
+	public Unit Unit { get; internal set; }
 
 	protected override string GetBaseDebugString()
 	{

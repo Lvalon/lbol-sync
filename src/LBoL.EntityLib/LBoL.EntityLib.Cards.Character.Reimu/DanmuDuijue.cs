@@ -42,5 +42,9 @@ public sealed class DanmuDuijue : Card
 	{
 		yield return DefenseAction();
 		yield return BuffAction<Reflect>(Value1);
+		if (Battle.Player.HasStatusEffect<Reflect>())
+		{
+			Battle.Player.GetStatusEffect<Reflect>().Gun = GunName;
+		}
 	}
 }

@@ -19,10 +19,10 @@ title: Main
 <<lEnemyName Mike>>
 「现在投资的话稳赚不赔哦，要不要了解一下」 #line:0455736
 <<optionCard 1 {$gainTreasure}>>
-<<optionCard 2 {$cardReward}>>
+<<optionRandomCard 2 {$cardReward}>>
 <<if hasMoney($longMoney)>>
     <<varLine option1>>
-    【投资长期产品】失去 {$longMoney} 点<sprite="Point" name="Gold">，获得卡牌|{$gainTreasureName}| #line:09abc03
+    (no English text) #line:09abc03
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
@@ -30,7 +30,7 @@ title: Main
 <<endif>>
 <<if hasMoney($shortMoney)>>
     <<varLine option2>>
-    【投资短期产品】失去 {$shortMoney} 点<sprite="Point" name="Gold">，获得稀有牌|{$cardRareName}| #line:085816e
+    【投资短期产品】失去 {$shortMoney} 点<sprite="Point" name="Gold">，获得一张随机稀有牌 #line:085816e
 <<else>>
     <<optionActive 2 false>>
     <<varLine option2>>

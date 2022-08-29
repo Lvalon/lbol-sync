@@ -5,11 +5,11 @@ namespace LBoL.Core;
 
 public class CardUsingEventArgs : GameEventArgs
 {
-	public Card Card { get; set; }
+	public Card Card { get; internal set; }
 
-	public UnitSelector Selector { get; set; }
+	public UnitSelector Selector { get; internal set; }
 
-	public ManaGroup ConsumingMana { get; set; }
+	public ManaGroup ConsumingMana { get; internal set; }
 
 	protected override string GetBaseDebugString()
 	{

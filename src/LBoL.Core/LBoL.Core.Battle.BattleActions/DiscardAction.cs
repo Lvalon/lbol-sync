@@ -27,11 +27,18 @@ public sealed class DiscardAction : EventBattleAction<CardEventArgs>
 		{
 			if (!Args.IsCanceled)
 			{
-				Battle.Discard(Args.Card);
-				reactor = Args.Card.OnDiscard(SourceZone);
-				if (reactor != null && Args.Card.OnDiscardVisual)
+				CancelCause cancelCause = Battle.Discard(Args.Card);
+				if (cancelCause != CancelCause.None)
 				{
-					TransitionType = CardTransitionType.SpecialBegin;
+					Args.ForceCancelBecause(cancelCause);
+				}
+				else
+				{
+					reactor = Args.Card.OnDiscard(SourceZone);
+					if (reactor != null && Args.Card.OnDiscardVisual)
+					{
+						TransitionType = CardTransitionType.SpecialBegin;
+					}
 				}
 			}
 		}, hasViewer: true);

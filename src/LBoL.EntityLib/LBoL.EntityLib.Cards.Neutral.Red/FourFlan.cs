@@ -11,8 +11,8 @@ namespace LBoL.EntityLib.Cards.Neutral.Red;
 [UsedImplicitly]
 public sealed class FourFlan : Card
 {
-	[UsedImplicitly]
 	[LocalizeProperty(IsDecorated = true)]
+	[UsedImplicitly]
 	private string ExtraDescription1 { get; set; }
 
 	protected override string GetBaseDescription()

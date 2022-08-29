@@ -15,6 +15,7 @@ title: Main
 「强大的{getPlayerShortName()}小姐，愿意卖鬼杰组的组长一个人情吗？」 #line:0f9238b
 <<lEnemyName Yachie>>
 「水獭灵嗅到了摆脱河童控制的无人机们，为了地上的安宁请务必去退治哦~」 #line:037c786
+<<optionRandomExhibit 1 {$enemyExhibit}>>
 <<optionCard 2 {$pressure}>>
 -> 【退治】和无人机方阵战斗，获得一件随机稀有展品 #line:07acb62
     <<lPlayerName>>
@@ -29,14 +30,14 @@ title: Main
     <<lEnemyName Yachie>>
     「不愧是{getPlayerShortName()}！请收下我精心准备的礼物！」 #line:0970713
     <<optionExhibit 1 {$enemyExhibit}>>
-    -> 【接受】获得展品|{$enemyExhibitName}| #line:0e2d8d9
+    -> (no English text) #line:0e2d8d9
         <<gainExhibit {$enemyExhibit}>>
         <<lPlayerName>>
         「是，组长！下次有这种好事还要叫我哦」 #line:08457aa
     -> 【婉拒】无事发生 #line:01fd35f
         <<lPlayerName>>
         「不必了，我{getPlayerShortName()}做好事从来不求回报」 #line:04ee4ff
--> 【拒绝】厄运：|{$pressureName}| #line:09e89c0
+-> (no English text) #line:09e89c0
     <<lPlayerName>>
     「和、和它们战斗，对我来说有什么好处吗？」 #line:0e300a9
     <<lEnemyName Yachie>>

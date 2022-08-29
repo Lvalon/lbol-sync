@@ -1,5 +1,4 @@
 using System;
-using JetBrains.Annotations;
 using LBoL.ConfigData;
 using LBoL.Core;
 using LBoL.Core.Adventures;
@@ -34,14 +33,7 @@ public sealed class YoumuDelivery : Adventure
 		SadinYuebing sadinYuebing = LBoL.Core.Library.CreateExhibit<SadinYuebing>();
 		storage.SetValue("$bing", sadinYuebing.Id);
 		storage.SetValue("$bingName", sadinYuebing.Name);
-	}
-
-	[RuntimeCommand("morphCards", "")]
-	[UsedImplicitly]
-	public void MorphCards()
-	{
 		Card[] array = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(new RarityWeightTable(1f, 0.6f, 0.06f, 0f), OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), 1, applyFactors: true, (CardConfig config) => config.Colors.Count > 1);
-		array[0].Upgrade();
-		GameRun.AddDeckCards(array, triggerVisual: true);
+		storage.SetValue("$tuanziCard", array[0].Id);
 	}
 }

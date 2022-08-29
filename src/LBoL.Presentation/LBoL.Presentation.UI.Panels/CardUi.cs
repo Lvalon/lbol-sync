@@ -549,8 +549,55 @@ public class CardUi : MonoBehaviour
 			}
 			else
 			{
-				Debug.Log($"[CardUi] Exiling '{card.DebugName}' from {sourceZone}, visual not implemented");
-				yield return SimpleCardFlyEffect(action.SourceZone, CardZone.Exile);
+				Sequence s = DOTween.Sequence();
+				HandCard cardWidget = CreateHandWidget(card);
+				Transform transform = cardWidget.transform;
+				transform.position = sourceZone switch
+				{
+					CardZone.Discard => discardZoneButton.transform.position, 
+					CardZone.Draw => drawZoneButton.transform.position, 
+					_ => CameraController.ScenePositionToWorldPositionInUI(Vector3.zero), 
+				};
+				transform.localScale = new Vector3(0.2f, 0.2f);
+				s.Join(transform.DOScale(Vector3.one, 0.3f));
+				cardWidget.IsDisappearing = true;
+				cardWidget.CardWidget.ShowManaHand = false;
+				if (action.ManyCardAction != null)
+				{
+					int num = CollectionsExtensions.IndexOf(action.ManyCardAction.Cards, card);
+					int num2 = action.ManyCardAction.Cards.Length;
+					int num3 = 600;
+					float seconds = 0.3f;
+					if (num2 > 11)
+					{
+						seconds = 0.075f;
+						int num4 = 0;
+						for (num = 0; num < 5; num++)
+						{
+							num4 += UnityEngine.Random.Range(-3, 3);
+						}
+						transform.localEulerAngles = new Vector3(0f, 0f, num4);
+						s.Join(transform.DOLocalMove(new Vector3(UnityEngine.Random.Range(-1500, 1500), UnityEngine.Random.Range(-600, 600)), 0.3f)).SetEase(Ease.OutSine);
+					}
+					else if (num2 > 4)
+					{
+						num3 = 600 - (num2 - 4) * 40;
+						seconds = 0.15f;
+						s.Join(transform.DOLocalMove(new Vector3((float)num3 * ((float)num - (float)(num2 - 1) / 2f), 0f), 0.3f)).SetEase(Ease.OutSine);
+					}
+					else
+					{
+						s.Join(transform.DOLocalMove(new Vector3((float)num3 * ((float)num - (float)(num2 - 1) / 2f), 0f), 0.3f)).SetEase(Ease.OutSine);
+					}
+					yield return new WaitForSeconds(seconds);
+				}
+				else
+				{
+					s.Join(transform.DOLocalMove(Vector3.zero, 0.3f)).SetEase(Ease.OutSine);
+					yield return s.AppendInterval(0.3f).SetUpdate(isIndependentUpdate: true).WaitForCompletion();
+				}
+				AudioManager.PlayUi("CardExile");
+				cardWidget.Exile();
 			}
 			RefreshAll();
 			UpdateAllZoneCount();
@@ -583,18 +630,18 @@ public class CardUi : MonoBehaviour
 			}
 			if (sourceZone == CardZone.Hand || sourceZone == CardZone.PlayArea)
 			{
-				HandCard widget = _specialReactingWidgets.FirstOrDefault((HandCard w) => w.Card == action.Args.Card);
-				if (widget != null)
+				HandCard cardWidget = _specialReactingWidgets.FirstOrDefault((HandCard w) => w.Card == action.Args.Card);
+				if (cardWidget != null)
 				{
-					widget.IsDisappearing = true;
-					widget.SpecialReacting = false;
+					cardWidget.IsDisappearing = true;
+					cardWidget.SpecialReacting = false;
 					AudioManager.PlayUi("CardExile");
-					widget.Exile();
+					cardWidget.Exile();
 					AdjustPendingCardsLocation();
 					AdjustCardsPosition();
 					RefreshAllCardsEdge();
 					yield return new WaitForSeconds(0.05f);
-					_specialReactingWidgets.Remove(widget);
+					_specialReactingWidgets.Remove(cardWidget);
 				}
 				else
 				{

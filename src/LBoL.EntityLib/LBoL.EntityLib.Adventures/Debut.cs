@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using JetBrains.Annotations;
 using LBoL.Core;
@@ -14,6 +15,10 @@ public sealed class Debut : Adventure
 {
 	private Exhibit _exhibit;
 
+	private int[] _bonusNos;
+
+	private readonly string[] _optionTitles = new string[3];
+
 	protected override void InitVariables(IVariableStorage storage)
 	{
 		Card[] array = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyUncommon, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), 3);
@@ -24,6 +29,43 @@ public sealed class Debut : Adventure
 		storage.SetValue("$uncommonCard3", array[2].Id);
 		storage.SetValue("$rareCard", array2[0].Id);
 		storage.SetValue("$exhibit", _exhibit.Id);
+	}
+
+	[RuntimeCommand("rollBonus", "")]
+	[UsedImplicitly]
+	public void RollBonus()
+	{
+		_bonusNos = new UniqueRandomPool<int>
+		{
+			0,
+			1,
+			2
+		}.SampleMany(GameRun.AdventureRng, 2);
+		Storage.SetValue("$bonusNo1", _bonusNos[0]);
+		Storage.SetValue("$bonusNo2", _bonusNos[1]);
+		for (int i = 0; i < 3; i++)
+		{
+			_optionTitles[i] = Storage.GetValue<string>($"$option{i + 1}Source");
+		}
+		Storage.SetValue("$bonusOption1", _optionTitles[_bonusNos[0]]);
+		Storage.SetValue("$bonusOption2", _optionTitles[_bonusNos[1]]);
+		for (int j = 0; j < 2; j++)
+		{
+			Storage.SetValue($"$bonusTarget{j + 1}", $"Bonus{_bonusNos[j] + 1}");
+			switch (_bonusNos[j])
+			{
+			case 0:
+				Storage.SetValue("$tip1Uncommon", j + 3);
+				break;
+			case 1:
+				Storage.SetValue("$tip2Rare", j + 3);
+				break;
+			default:
+				throw new ArgumentException();
+			case 2:
+				break;
+			}
+		}
 	}
 
 	[UsedImplicitly]
@@ -50,8 +92,8 @@ public sealed class Debut : Adventure
 		}
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("exchangeExhibit", "")]
+	[UsedImplicitly]
 	public IEnumerator ExchangeExhibit(int optionIndex = -1)
 	{
 		GameRun.LoseExhibit(GameRun.Player.Exhibits[0]);

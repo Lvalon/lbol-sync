@@ -19,7 +19,7 @@ title: Main
 <<setAdventureImage "">>
 {getPlayerName()}看到一件散落的展品浮在水面上，要钓上来吗？ #line:0340a4c
 <<optionExhibit 1 {$exhibitPassBy}>>
--> 【拿走】获得展品：|{$exhibitPassByName}| #line:0557dad
+-> (no English text) #line:0557dad
     <<gainExhibit {$exhibitPassBy}>>
     <<getExhibit>>
     <<jump Pick>>
@@ -33,7 +33,7 @@ title: Pick
 <<if $canExchangeExhibit>>
     <<optionExhibit 1 {$exhibit}>>
     <<varLine option1>>
-    【给个展品】失去展品|{$exhibitName}| #line:0bbc877
+    (no English text) #line:0bbc877
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
@@ -42,7 +42,7 @@ title: Pick
 <<if $canExchangeCard>>
     <<optionCard 2 {$card}>>
     <<varLine option2>>
-    【给张卡牌】失去卡牌|{$cardName}| #line:0724a11
+    (no English text) #line:0724a11
 <<else>>
     <<optionActive 2 false>>
     <<varLine option2>>
@@ -67,7 +67,7 @@ title: Pick
     <<lPlayerName>>
     「也好也好，不过你的眼睛不是绿色的嘛」 #line:0d2e77f
     <<dropCard>>
--> 【啥都不给】厄运：|{$jealousyName}| #line:03c49f5
+-> (no English text) #line:03c49f5
     <<lPlayerName>>
     「我看到的就是我的了~」 #line:0b15c0b
     <<lEnemyName Parsee>>

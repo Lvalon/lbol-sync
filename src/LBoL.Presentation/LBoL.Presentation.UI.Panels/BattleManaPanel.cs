@@ -801,8 +801,8 @@ public class BattleManaPanel : UiPanel
 	[SerializeField]
 	private GameObject tooltipZone;
 
-	[SerializeField]
 	[Header("UI adjustment")]
+	[SerializeField]
 	private float unpooledX;
 
 	[SerializeField]
@@ -866,7 +866,7 @@ public class BattleManaPanel : UiPanel
 
 	public ManaGroup HighlightingMana => _unpooledCollection.HighlightMana + _pooledCollection.HighlightMana;
 
-	private static void FillAnyCost(ref int any, ref ManaGroup available, out ManaGroup payment)
+	private static void FillAnyCost(ref int any, ref ManaGroup available, in ManaGroup handTotalCost, out ManaGroup payment)
 	{
 		payment = ManaGroup.Empty;
 		int colorless = available.Colorless;
@@ -880,16 +880,29 @@ public class BattleManaPanel : UiPanel
 		available.Colorless = 0;
 		payment.Colorless += colorless;
 		any -= colorless;
+		List<ManaColor> list = new List<ManaColor>();
+		foreach (ManaColor item in ManaColors.WUBRG)
+		{
+			if (handTotalCost[item] == 0)
+			{
+				list.Add(item);
+			}
+		}
 		while (any > 0)
 		{
-			ManaColor maxTrivialColor = available.MaxTrivialColor;
-			int num = available[maxTrivialColor];
+			ManaColor manaColor = list.MaxBy(available.GetValue);
+			int num = available[manaColor];
+			if (num == 0)
+			{
+				manaColor = ManaColors.WUBRG.MaxBy(available.GetValue);
+				num = available[manaColor];
+			}
 			if (num == 0)
 			{
 				break;
 			}
-			available[maxTrivialColor] = num - 1;
-			ManaColor color = maxTrivialColor;
+			available[manaColor] = num - 1;
+			ManaColor color = manaColor;
 			int value = payment[color] + 1;
 			payment[color] = value;
 			any--;
@@ -912,7 +925,7 @@ public class BattleManaPanel : UiPanel
 		}
 	}
 
-	internal static bool CalculateAutoPayment(ManaGroup unpooledMana, ManaGroup pooledMana, ManaGroup cost, [MaybeNull] IXCostFilter xCostFilter, out ManaGroup unpooledPayment, out ManaGroup pooledPayment)
+	internal static bool CalculateAutoPayment(ManaGroup unpooledMana, ManaGroup pooledMana, ManaGroup handTotalCost, ManaGroup cost, [MaybeNull] IXCostFilter xCostFilter, out ManaGroup unpooledPayment, out ManaGroup pooledPayment)
 	{
 		unpooledPayment = ManaGroup.Empty;
 		pooledPayment = ManaGroup.Empty;
@@ -977,7 +990,7 @@ public class BattleManaPanel : UiPanel
 		}
 		if (any > 0)
 		{
-			FillAnyCost(ref any, ref pooledMana, out var payment);
+			FillAnyCost(ref any, ref pooledMana, in handTotalCost, out var payment);
 			pooledPayment += payment;
 		}
 		foreach (ManaColor item3 in ManaColors.WUBRGC)
@@ -994,7 +1007,7 @@ public class BattleManaPanel : UiPanel
 		}
 		if (any > 0)
 		{
-			FillAnyCost(ref any, ref unpooledMana, out var payment2);
+			FillAnyCost(ref any, ref unpooledMana, in handTotalCost, out var payment2);
 			unpooledPayment += payment2;
 		}
 		if (xCostFilter != null)
@@ -1126,9 +1139,10 @@ public class BattleManaPanel : UiPanel
 		CardCostSnapshot currentHighlightingCost = _currentHighlightingCost;
 		if (currentHighlightingCost != null)
 		{
+			ManaGroup handTotalCost = UiManager.GetPanel<PlayBoard>().GetHandTotalCost();
 			if (currentHighlightingCost.IsXCost)
 			{
-				if (!CalculateAutoPayment(_unpooledCollection.TotalMana, _pooledCollection.TotalMana, currentHighlightingCost.Cost, currentHighlightingCost.Card, out var unpooledPayment, out var pooledPayment))
+				if (!CalculateAutoPayment(_unpooledCollection.TotalMana, _pooledCollection.TotalMana, handTotalCost, currentHighlightingCost.Cost, currentHighlightingCost.Card, out var unpooledPayment, out var pooledPayment))
 				{
 					ClearHighlightMana();
 					return;
@@ -1138,7 +1152,7 @@ public class BattleManaPanel : UiPanel
 			}
 			else
 			{
-				if (!CalculateAutoPayment(_unpooledCollection.TotalMana, _pooledCollection.TotalMana, currentHighlightingCost.Cost, null, out var unpooledPayment2, out var pooledPayment2))
+				if (!CalculateAutoPayment(_unpooledCollection.TotalMana, _pooledCollection.TotalMana, handTotalCost, currentHighlightingCost.Cost, null, out var unpooledPayment2, out var pooledPayment2))
 				{
 					ClearHighlightMana();
 					return;
@@ -1272,7 +1286,8 @@ public class BattleManaPanel : UiPanel
 				bool flag = false;
 				if (manaGroup5.IsValid && manaGroup7.IsValid)
 				{
-					CalculateAutoPayment(manaGroup4, manaGroup6, _currentHighlightingCost.Cost, null, out var unpooledPayment, out var pooledPayment);
+					ManaGroup handTotalCost = UiManager.GetPanel<PlayBoard>().GetHandTotalCost();
+					CalculateAutoPayment(manaGroup4, manaGroup6, handTotalCost, _currentHighlightingCost.Cost, null, out var unpooledPayment, out var pooledPayment);
 					if (unpooledPayment == _unpooledCollection.HighlightMana && pooledPayment == _pooledCollection.HighlightMana)
 					{
 						flag = true;

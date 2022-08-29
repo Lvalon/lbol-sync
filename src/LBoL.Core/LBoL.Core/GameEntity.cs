@@ -20,8 +20,8 @@ public abstract class GameEntity : IInitializable, INotifyChanged
 	[LocalizeProperty(Name = "Name")]
 	public string BaseName { get; internal set; }
 
-	[UsedImplicitly]
 	[LocalizeProperty(Name = "Description", IsDecorated = true)]
+	[UsedImplicitly]
 	public string BaseDescription { get; internal set; }
 
 	public virtual string Name => BaseName;

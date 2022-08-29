@@ -14,5 +14,13 @@ title: Main
     <<uiSound Portal>>
     <<teleportBoss>>
 -> 【离开】无事发生 #line:0298994
-    {getPlayerName()}觉得还是自己调查比较可靠 #line:01a3b93
+    <<if getPlayerId() == "Reimu">>
+        (no English text) #line:0969368
+    <<elseif getPlayerId() == "Marisa">>
+        (no English text) #line:0a2a0a5
+    <<elseif getPlayerId() == "Sakuya">>
+        (no English text) #line:001df90
+    <<else>>
+        {getPlayerName()}觉得还是自己调查比较可靠 #line:01a3b93
+    <<endif>>
 ===

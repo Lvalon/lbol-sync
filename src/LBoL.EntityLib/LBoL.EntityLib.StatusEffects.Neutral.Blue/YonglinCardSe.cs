@@ -19,9 +19,9 @@ public sealed class YonglinCardSe : StatusEffect
 		{
 			if (Limit != 1)
 			{
-				return ManaGroup.Anys(1);
+				return ManaGroup.Anys(2);
 			}
-			return ManaGroup.Empty;
+			return ManaGroup.Anys(1);
 		}
 	}
 
@@ -51,6 +51,7 @@ public sealed class YonglinCardSe : StatusEffect
 				Card card2 = card.CloneBattleCard();
 				card2.SetTurnCost(Mana);
 				card2.IsExile = true;
+				card2.IsEthereal = true;
 				list.Add(card2);
 			}
 			yield return new AddCardsToHandAction(list);

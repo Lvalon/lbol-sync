@@ -1,6 +1,7 @@
 [
   {
     "Id": "Reimu",
+    "ShowOrder": 0,
     "Order": 0,
     "UnlockLevel": 0,
     "ModleName": null,
@@ -15,30 +16,15 @@
     "ExhibitA": "ReimuR",
     "ExhibitB": "ReimuW",
     "DeckA": ["Shoot", "Shoot", "Boundary", "Boundary", "ReimuAttackR", "ReimuAttackR", "ReimuAttackR", "ReimuBlockW", "ReimuBlockW", "ReimuBlockW", "YaoguaiBuster"],
-    "DeckB": ["Shoot", "Shoot", "Boundary", "Boundary", "ReimuAttackW", "ReimuAttackW", "ReimuAttackW", "ReimuBlockR", "ReimuBlockR", "ReimuBlockR", "DoubleJiejie"]
-  },
-  {
-    "Id": "Marisa",
-    "Order": 1,
-    "UnlockLevel": 2,
-    "ModleName": null,
-    "NarrativeColor": "#F2E40F",
-    "IsSelectable": true,
-    "MaxHp": 75,
-    "InitialMana": "BBRR",
-    "InitialMoney": 80,
-    "InitialPower": 0,
-    "UltimateSkillA": "MarisaUltB",
-    "UltimateSkillB": "MarisaUltR",
-    "ExhibitA": "MarisaB",
-    "ExhibitB": "MarisaR",
-    "DeckA": ["Shoot", "Shoot", "Boundary", "Boundary", "MarisaAttackB", "MarisaAttackB", "MarisaAttackB", "MarisaBlockR", "MarisaBlockR", "MarisaBlockR", "CraftPotion"],
-    "DeckB": ["Shoot", "Shoot", "Boundary", "Boundary", "MarisaAttackR", "MarisaAttackR", "MarisaAttackR", "MarisaBlockB", "MarisaBlockB", "MarisaBlockB", "RedLaser"]
+    "DeckB": ["Shoot", "Shoot", "Boundary", "Boundary", "ReimuAttackW", "ReimuAttackW", "ReimuAttackW", "ReimuBlockR", "ReimuBlockR", "ReimuBlockR", "DoubleJiejie"],
+    "DifficultyA": 1,
+    "DifficultyB": 2
   },
   {
     "Id": "Sakuya",
+    "ShowOrder": 1,
     "Order": 2,
-    "UnlockLevel": null,
+    "UnlockLevel": 4,
     "ModleName": null,
     "NarrativeColor": "#B7F0FF",
     "IsSelectable": true,
@@ -51,10 +37,13 @@
     "ExhibitA": "SakuyaW",
     "ExhibitB": "SakuyaU",
     "DeckA": ["Shoot", "Shoot", "Boundary", "Boundary", "SakuyaAttackW", "SakuyaAttackW", "SakuyaAttackW", "SakuyaBlockU", "SakuyaBlockU", "SakuyaBlockU", "KnifeBounce"],
-    "DeckB": ["Shoot", "Shoot", "Boundary", "Boundary", "SakuyaAttackU", "SakuyaAttackU", "SakuyaAttackU", "SakuyaBlockW", "SakuyaBlockW", "SakuyaBlockW", "Lijian"]
+    "DeckB": ["Shoot", "Shoot", "Boundary", "Boundary", "SakuyaAttackU", "SakuyaAttackU", "SakuyaAttackU", "SakuyaBlockW", "SakuyaBlockW", "SakuyaBlockW", "Lijian"],
+    "DifficultyA": 2,
+    "DifficultyB": 3
   },
   {
     "Id": "Cirno",
+    "ShowOrder": 2,
     "Order": 3,
     "UnlockLevel": null,
     "ModleName": null,
@@ -69,10 +58,13 @@
     "ExhibitA": "CirnoU",
     "ExhibitB": "CirnoG",
     "DeckA": ["Shoot", "Shoot", "Boundary", "Boundary", "CirnoAttackU", "CirnoAttackU", "CirnoAttackU", "CirnoBlockG", "CirnoBlockG", "CirnoBlockG", "IceLaser"],
-    "DeckB": ["Shoot", "Shoot", "Boundary", "Boundary", "CirnoAttackG", "CirnoAttackG", "CirnoAttackG", "CirnoBlockU", "CirnoBlockU", "CirnoBlockU", "SummerFlower"]
+    "DeckB": ["Shoot", "Shoot", "Boundary", "Boundary", "CirnoAttackG", "CirnoAttackG", "CirnoAttackG", "CirnoBlockU", "CirnoBlockU", "CirnoBlockU", "SummerFlower"],
+    "DifficultyA": 1,
+    "DifficultyB": 1
   },
   {
     "Id": "Koishi",
+    "ShowOrder": 3,
     "Order": 4,
     "UnlockLevel": null,
     "ModleName": null,
@@ -87,6 +79,29 @@
     "ExhibitA": "KoishiG",
     "ExhibitB": "KoishiB",
     "DeckA": ["Shoot", "Shoot", "Boundary", "Boundary", "KoishiAttackG", "KoishiAttackG", "KoishiBlockB", "KoishiBlockB", "Benwo", "Chaowo"],
-    "DeckB": ["Shoot", "Shoot", "Boundary", "Boundary", "KoishiAttackB", "KoishiAttackB", "KoishiBlockG", "KoishiBlockG", "Benwo", "Chaowo"]
+    "DeckB": ["Shoot", "Shoot", "Boundary", "Boundary", "KoishiAttackB", "KoishiAttackB", "KoishiBlockG", "KoishiBlockG", "Benwo", "Chaowo"],
+    "DifficultyA": 1,
+    "DifficultyB": 1
+  },
+  {
+    "Id": "Marisa",
+    "ShowOrder": 4,
+    "Order": 1,
+    "UnlockLevel": 2,
+    "ModleName": null,
+    "NarrativeColor": "#F2E40F",
+    "IsSelectable": true,
+    "MaxHp": 75,
+    "InitialMana": "BBRR",
+    "InitialMoney": 80,
+    "InitialPower": 0,
+    "UltimateSkillA": "MarisaUltB",
+    "UltimateSkillB": "MarisaUltR",
+    "ExhibitA": "MarisaB",
+    "ExhibitB": "MarisaR",
+    "DeckA": ["Shoot", "Shoot", "Boundary", "Boundary", "MarisaAttackB", "MarisaAttackB", "MarisaAttackB", "MarisaBlockR", "MarisaBlockR", "MarisaBlockR", "CraftPotion"],
+    "DeckB": ["Shoot", "Shoot", "Boundary", "Boundary", "MarisaAttackR", "MarisaAttackR", "MarisaAttackR", "MarisaBlockB", "MarisaBlockB", "MarisaBlockB", "RedLaser"],
+    "DifficultyA": 3,
+    "DifficultyB": 2
   }
 ]

@@ -6,13 +6,13 @@ namespace LBoL.Core;
 
 public class DieEventArgs : GameEventArgs
 {
-	public Unit Source { get; set; }
+	public Unit Source { get; internal set; }
 
-	public Unit Unit { get; set; }
+	public Unit Unit { get; internal set; }
 
-	public DieCause DieCause { get; set; }
+	public DieCause DieCause { get; internal set; }
 
-	public GameEntity DieSource { get; set; }
+	public GameEntity DieSource { get; internal set; }
 
 	public int Power { get; set; }
 

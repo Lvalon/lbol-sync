@@ -1,84 +1,65 @@
 AttackIntention:
   Name: Attack
-  Description: Will deal {Damage} damage to {PlayerName}.
-  MultiDamageDescription: Will deal {Damage} damage to {PlayerName} {Times} times.
-  AccurateDescription: Will deal {Damage} damage to {PlayerName}. |Accurate|
-  AccurateMultiDamageDescription: Will deal {Damage} damage to {PlayerName} {Times} times. |Accurate|
-
+  Description: Will deal {Damage} damage to the Player.
+  MultiDamageDescription: Will deal {Damage} damage to the Player {Times} times.
+  AccurateDescription: Will deal {Damage} damage to the Player. |Accurate|
+  AccurateMultiDamageDescription: Will deal {Damage} damage to the Player {Times} times. |Accurate|
 PositiveEffectIntention:
   Name: Buff
   Description: Will apply a |buff| to one or more enemies.
-
 NegativeEffectIntention:
   Name: Debuff
-  Description: Will apply a |debuff| to {PlayerName}.
-
+  Description: Will apply a |debuff| to the Player.
 AddCardIntention:
   Name: Status
-  Description: Will conjure |Status| cards into your library or discard.
-
+  Description: Will conjure |Status| cards into your draw pile or discard.
 DefendIntention:
   Name: Defense
   Description: Will grant |Block| or |Barrier| to one or more enemies.
-
 GrazeIntention:
   Name: Graze
   Description: Will grant |Graze| to one or more enemies.
-
 SpawnIntention:
   Name: Summon
-  Description: Will |Summon| additional enemies into combat. |d:(Summoned enemies don't trigger| |Expel| |d:effects)|.
-
+  Description: Will |Summon| additional enemies into combat.
 SleepIntention:
   Name: Sleep
-  Description: |-
-    |d:Currently away in the kingdom of dreams. Zzz...|
-
+  Description: '|d:Currently away in the kingdom of dreams. Zzz...|'
 StunIntention:
   Name: Stunned
-  Description: |-
-    |d: Can't act this turn.|
-
+  Description: '|d: Can''t act this turn.|'
 EscapeIntention:
   Name: Escape
-  Description: Will |run away| from combat. |d:(You won't get rewards from them.)|
-
+  Description: Will |run away| from combat.
 ExplodeIntention:
   Name: Detonate
-  Description: Will |detonate|, defeating itself to deal {Damage} damage to {PlayerName}.
-
+  Description: Will |detonate|, defeating itself to deal {Damage} damage.
 ExplodeAllyIntention:
   Name: Detonate
   Description: Will |detonate| the enemy with the least life.
-
 CountDownIntention:
   Name: Countdown
   Description: Will unleash their |Spell Card| after {Counter} more turns.
-
 ChargeIntention:
   Name: Charge
   Description: Will gather strength for a |powerful move|.
-
 HealIntention:
   Name: Heal
   Description: Will |heal| one or more enemies.
-
 RepairIntention:
   Name: Repair
   Description: Will |heal| one or more enemies.
-
 SpellCardIntention:
   Name: Spell Card
   Description: Will unleash their |Spell Card|.
   DamageDescription: |-
-    Will unleash their |Spell Card|, dealing {Damage} to {PlayerName}.
+    Will unleash their |Spell Card|, dealing {Damage} damage to the Player.
   MultiDamageDescription: |-
-    Will unleash their |Spell Card|, dealing {Damage} to {PlayerName} {Times} times.
+    Will unleash their |Spell Card|, dealing {Damage} damage to the Player {Times} times.
   AccurateDamageDescription: |-
-    Will unleash their |Spell Card|, dealing {Damage} to {PlayerName}. |Accurate|
+    Will unleash their |Spell Card|, dealing {Damage} damage to the Player. |Accurate|
   AccurateMultiDamageDescription: |-
-    Will unleash their |Spell Card|, dealing {Damage} to {PlayerName} {Times} times. |Accurate|
-
+    Will unleash their |Spell Card|, dealing {Damage} damage to the Player {Times} times. |Accurate|
 UnknownIntention:
   Name: '???'
   Description: About to do... |something|.

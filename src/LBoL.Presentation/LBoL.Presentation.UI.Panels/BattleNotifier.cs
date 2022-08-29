@@ -58,6 +58,7 @@ public class BattleNotifier : UiPanel
 			{
 				battleRoot.gameObject.SetActive(value: false);
 			})
+			.SetLink(gameObject)
 			.SetUpdate(isIndependentUpdate: true)
 			.WaitForCompletion();
 	}
@@ -103,6 +104,7 @@ public class BattleNotifier : UiPanel
 				enemyTitle.gameObject.SetActive(value: false);
 				turnRoot.gameObject.SetActive(value: false);
 			})
+			.SetLink(gameObject)
 			.SetUpdate(isIndependentUpdate: true)
 			.WaitForCompletion();
 	}

@@ -4,9 +4,9 @@ namespace LBoL.Core;
 
 public class BlockShieldEventArgs : GameEventArgs
 {
-	public Unit Source { get; set; }
+	public Unit Source { get; internal set; }
 
-	public Unit Target { get; set; }
+	public Unit Target { get; internal set; }
 
 	public float Block { get; set; }
 

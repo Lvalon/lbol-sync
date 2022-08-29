@@ -42,41 +42,9 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		public int DebugExp;
 	}
 
-	private abstract class FallbackInputActionHandler : IInputActionHandler
+	private sealed class MainMenuInputActionHandler : IInputActionHandler
 	{
-		public virtual void OnConfirm()
-		{
-			Debug.Log("FallbackLogHandler.OnSubmit");
-		}
-
-		public virtual void OnCancel()
-		{
-			Debug.Log("FallbackLogHandler.OnCancel");
-		}
-
-		public virtual void OnNavigate(NavigateDirection dir)
-		{
-			Debug.Log($"FallbackLogHandler.OnNavigate({dir})");
-		}
-
-		public virtual void BeginSkipDialog()
-		{
-			Debug.Log("FallbackLogHandler.BeginSkipDialog");
-		}
-
-		public virtual void EndSkipDialog()
-		{
-			Debug.Log("FallbackLogHandler.EndSkipDialog");
-		}
-
-		public virtual void Reset()
-		{
-		}
-	}
-
-	private class MainMenuInputActionHandler : FallbackInputActionHandler
-	{
-		public override void OnCancel()
+		public void OnCancel()
 		{
 			VnPanel panel = UiManager.GetPanel<VnPanel>();
 			if (panel.IsRunning)
@@ -104,16 +72,46 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 				}
 			}
 		}
+
+		public void BeginSkipDialog()
+		{
+			UiManager.GetPanel<VnPanel>().UserSkipDialog(skip: true);
+		}
+
+		public void EndSkipDialog()
+		{
+			UiManager.GetPanel<VnPanel>().UserSkipDialog(skip: false);
+		}
 	}
 
-	private class GameRunInputActionHandler : FallbackInputActionHandler
+	private sealed class GameRunInputActionHandler : IInputActionHandler
 	{
-		public override void OnCancel()
+		public void OnCancel()
 		{
 			if (!UiManager.GetPanel<PlayBoard>().HandleCancelAction())
 			{
 				UiManager.GetPanel<SettingPanel>().Show(SettingsPanelType.InGame);
 			}
+		}
+
+		public void BeginSkipDialog()
+		{
+			UiManager.GetPanel<VnPanel>().UserSkipDialog(skip: true);
+		}
+
+		public void EndSkipDialog()
+		{
+			UiManager.GetPanel<VnPanel>().UserSkipDialog(skip: false);
+		}
+
+		public void BeginShowEnemyMoveOrder()
+		{
+			GameDirector.SetEnemyMoveOrderVisible(visible: true);
+		}
+
+		public void EndShowEnemyMoveOrder()
+		{
+			GameDirector.SetEnemyMoveOrderVisible(visible: false);
 		}
 	}
 
@@ -237,6 +235,20 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		{
 			GameSettingsSaveData gameSettingsSaveData = Singleton<GameMaster>.Instance.TryGetGameSettings();
 			gameSettingsSaveData.IsLargeTooltips = value;
+			Singleton<GameMaster>.Instance.TriggerSettingsChanged(gameSettingsSaveData);
+		}
+	}
+
+	public static bool ShowRandomResult
+	{
+		get
+		{
+			return Singleton<GameMaster>.Instance.TryGetGameSettings()?.ShowRandomResult ?? true;
+		}
+		set
+		{
+			GameSettingsSaveData gameSettingsSaveData = Singleton<GameMaster>.Instance.TryGetGameSettings();
+			gameSettingsSaveData.ShowRandomResult = value;
 			Singleton<GameMaster>.Instance.TriggerSettingsChanged(gameSettingsSaveData);
 		}
 	}
@@ -407,12 +419,12 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		yield return new WaitWhile(() => panel.IsVisible);
 	}
 
-	public static void StartGame(GameDifficulty difficulty, PlayerUnit player, Exhibit initExhibit, int? initMoneyOverride, IEnumerable<Card> deck, IEnumerable<Stage> stages, Type debutAdventureType, GameMode gameMode = GameMode.FreeMode)
+	public static void StartGame(GameDifficulty difficulty, PuzzleFlag puzzles, PlayerUnit player, Exhibit initExhibit, int? initMoneyOverride, IEnumerable<Card> deck, IEnumerable<Stage> stages, Type debutAdventureType, GameMode gameMode = GameMode.FreeMode)
 	{
-		StartGame(RandomGen.GetRandomSeed(), difficulty, player, initExhibit, initMoneyOverride, deck, stages, debutAdventureType, gameMode);
+		StartGame(RandomGen.GetRandomSeed(), difficulty, puzzles, player, initExhibit, initMoneyOverride, deck, stages, debutAdventureType, gameMode);
 	}
 
-	public static void StartGame(ulong seed, GameDifficulty difficulty, PlayerUnit player, Exhibit initExhibit, int? initMoneyOverride, IEnumerable<Card> deck, IEnumerable<Stage> stages, Type debutAdventureType, GameMode gameMode = GameMode.FreeMode)
+	public static void StartGame(ulong seed, GameDifficulty difficulty, PuzzleFlag puzzles, PlayerUnit player, Exhibit initExhibit, int? initMoneyOverride, IEnumerable<Card> deck, IEnumerable<Stage> stages, Type debutAdventureType, GameMode gameMode = GameMode.FreeMode)
 	{
 		if (Singleton<GameMaster>.Instance.CurrentGameRun != null)
 		{
@@ -430,6 +442,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 			Mode = gameMode,
 			Seed = seed,
 			Difficulty = difficulty,
+			Puzzles = puzzles,
 			Player = player,
 			InitExhibit = initExhibit,
 			InitMoneyOverride = initMoneyOverride,
@@ -462,13 +475,6 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 
 	private IEnumerator CoNewGameRun(GameRunController gameRun)
 	{
-		if (!CurrentProfile.OpeningPlayed)
-		{
-			VnPanel panel = UiManager.GetPanel<VnPanel>();
-			panel.ResetComic();
-			yield return panel.RunDialog("Opening", new MemoryVariableStore(), new Yarn.Library());
-			CurrentProfile.OpeningPlayed = true;
-		}
 		yield return CoSetupGameRun(gameRun);
 		yield return CoEnterNextStage();
 	}
@@ -699,12 +705,25 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		UiManager.GetPanel<SystemBoard>().EnterStation(station);
 		if (UiManager.IsShowingLoading)
 		{
-			yield return UiManager.HideLoading(0.2f).ToCoroutine();
+			if (!CurrentProfile.OpeningPlayed)
+			{
+				VnPanel panel = UiManager.GetPanel<VnPanel>();
+				panel.ResetComic();
+				yield return panel.RunDialog("Opening", new MemoryVariableStore(), new Yarn.Library(), null, null, null, new VnExtraSettings
+				{
+					HideLoadingBeforeStart = true
+				});
+				CurrentProfile.OpeningPlayed = true;
+			}
+			else
+			{
+				yield return UiManager.HideLoading(0.2f).ToCoroutine();
+			}
 		}
-		MapPanel panel = UiManager.GetPanel<MapPanel>();
-		if (panel.IsVisible)
+		MapPanel panel2 = UiManager.GetPanel<MapPanel>();
+		if (panel2.IsVisible)
 		{
-			panel.Hide();
+			panel2.Hide();
 			yield return new WaitForSeconds(0.2f);
 		}
 		if (station.Type == StationType.Boss)
@@ -1052,6 +1071,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 				{
 					Debug.LogError($"Cannot restart with SaveData.Timing={gameRunSaveData.Timing}");
 				}
+				instance.StopAllCoroutines();
 				instance.StartCoroutine(instance.CoReenterStation(gameRunSaveData));
 				return;
 			}

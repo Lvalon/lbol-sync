@@ -6,13 +6,12 @@ using System.Linq;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using JetBrains.Annotations;
-using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.ConfigData;
 using LBoL.Core;
 using LBoL.Core.Cards;
 using LBoL.Core.Dialogs;
-using LBoL.Core.Helpers;
+using LBoL.Core.SaveData;
 using LBoL.Core.Stations;
 using LBoL.Core.Units;
 using LBoL.Presentation.I10N;
@@ -21,7 +20,6 @@ using LBoL.Presentation.UI.Widgets;
 using LBoL.Presentation.Units;
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using Yarn;
 
@@ -282,6 +280,8 @@ public class VnPanel : UiPanel
 
 	private bool _allSkipping;
 
+	private VnExtraSettings _extraSettings;
+
 	private readonly List<SimpleTooltipSource> _optionTooltipList = new List<SimpleTooltipSource>();
 
 	private Action _nextButtonHandler;
@@ -470,8 +470,6 @@ public class VnPanel : UiPanel
 		NextButtonRect = nextLineButton.GetComponent<RectTransform>();
 		NextButtonDefaultSize = NextButtonRect.sizeDelta;
 		HideContent();
-		UiManager.Instance.SkipDialogAction.performed += OnSkipDialog;
-		UiManager.Instance.SkipDialogAction.canceled += OnSkipDialog;
 		cardWidgetTemplate.gameObject.SetActive(value: false);
 		exhibitWidgetTemplate.gameObject.SetActive(value: false);
 		optionSourceLayout.SetActive(value: false);
@@ -481,17 +479,17 @@ public class VnPanel : UiPanel
 		});
 		nextButton.gameObject.SetActive(value: false);
 		skipIcon.gameObject.SetActive(value: false);
+		GameMaster.SettingsChanged += OnSettingsChanged;
 	}
 
 	public void OnDestroy()
 	{
-		UiManager.Instance.SkipDialogAction.performed -= OnSkipDialog;
-		UiManager.Instance.SkipDialogAction.canceled -= OnSkipDialog;
+		GameMaster.SettingsChanged -= OnSettingsChanged;
 	}
 
-	private void OnSkipDialog(InputAction.CallbackContext obj)
+	public void UserSkipDialog(bool skip)
 	{
-		if (obj.performed)
+		if (skip)
 		{
 			if (_totalRevealTime != 0f)
 			{
@@ -499,9 +497,25 @@ public class VnPanel : UiPanel
 			}
 			SetUserSkipping(value: true);
 		}
-		else if (obj.canceled)
+		else
 		{
 			SetUserSkipping(value: false);
+		}
+	}
+
+	private void OnSettingsChanged(GameSettingsSaveData setting)
+	{
+		if (!setting.ShowRandomResult)
+		{
+			ClearOptionSource();
+		}
+		OptionWidget[] array = optionWidgets;
+		foreach (OptionWidget optionWidget in array)
+		{
+			if (optionWidget.isActiveAndEnabled)
+			{
+				optionWidget.UpdateData();
+			}
 		}
 	}
 
@@ -787,7 +801,7 @@ public class VnPanel : UiPanel
 		}
 	}
 
-	public Coroutine RunDialog(string vnName, IVariableStorage storage, Yarn.Library library, [MaybeNull] RuntimeCommandHandler extraCommandHandler = null, [MaybeNull] string startNode = null, [MaybeNull] string originalName = null)
+	public Coroutine RunDialog(string vnName, IVariableStorage storage, Yarn.Library library, [MaybeNull] RuntimeCommandHandler extraCommandHandler = null, [MaybeNull] string startNode = null, [MaybeNull] string originalName = null, [MaybeNull] VnExtraSettings extraSettings = null)
 	{
 		if (_runningCoroutine != null)
 		{
@@ -807,6 +821,7 @@ public class VnPanel : UiPanel
 		}
 		_canSkipAll = false;
 		_allSkipping = false;
+		_extraSettings = extraSettings;
 		_runningCoroutine = StartCoroutine(CoRunDialog(vnName, storage, library, extraCommandHandler, startNode, originalName));
 		return _runningCoroutine;
 	}
@@ -878,6 +893,11 @@ public class VnPanel : UiPanel
 			root.SetActive(value: true);
 			yield return _canvasGroup.DOFade(1f, 0.3f).SetUpdate(isIndependentUpdate: true).WaitForCompletion();
 			_activeTextRoot.SetActive(value: true);
+			VnExtraSettings extraSettings = _extraSettings;
+			if (extraSettings != null && extraSettings.HideLoadingBeforeStart)
+			{
+				yield return UiManager.HideLoading();
+			}
 			foreach (DialogPhase item4 in _dialogRunner.Phases(startNode))
 			{
 				if (_allSkipping)
@@ -903,9 +923,7 @@ public class VnPanel : UiPanel
 						int item = item5.index;
 						DialogOption item2 = item5.elem;
 						item2.Data = GetOptionDataCache(item);
-						optionWidgets[item].ClearSource();
-						optionWidgets[item].SetSource(item2.Data.Cards);
-						optionWidgets[item].SetSource(item2.Data.Exhibits);
+						optionWidgets[item].SetOptionData(item2.Data);
 						if (item2.Data.Title != null)
 						{
 							SimpleTooltipSource item3 = SimpleTooltipSource.CreateDirect(optionWidgets[item].gameObject, item2.Data.Title.Localize(), item2.Data.Content.Localize()).WithPosition(TooltipDirection.Top, TooltipAlignment.Max);
@@ -957,6 +975,11 @@ public class VnPanel : UiPanel
 			{
 				UiManager.GetPanel<UltimateSkillPanel>().ShowInDialog();
 			}
+			extraSettings = _extraSettings;
+			if (extraSettings != null && extraSettings.ShowLoadingAfterEnd)
+			{
+				yield return UiManager.ShowLoading();
+			}
 			yield return _canvasGroup.DOFade(0f, 0.3f).SetUpdate(isIndependentUpdate: true).WaitForCompletion();
 			End();
 		}
@@ -985,6 +1008,7 @@ public class VnPanel : UiPanel
 		optionsRoot.SetActive(value: false);
 		_runningCoroutine = null;
 		_dialogRunner = null;
+		_extraSettings = null;
 		HideContent();
 	}
 
@@ -1016,7 +1040,7 @@ public class VnPanel : UiPanel
 		float z;
 		float y;
 		float x;
-		foreach (Card item in source.sourceCard)
+		foreach (Card item in source.SourceCard)
 		{
 			CardWidget cardWidget = UnityEngine.Object.Instantiate(cardWidgetTemplate, optionSourceLayout.transform);
 			cardWidget.gameObject.SetActive(value: true);
@@ -1032,7 +1056,7 @@ public class VnPanel : UiPanel
 		}
 		int num5 = 0;
 		float num6 = num;
-		foreach (Exhibit item2 in source.sourceExhibit)
+		foreach (Exhibit item2 in source.SourceExhibit)
 		{
 			MuseumExhibitWidget museumExhibitWidget = UnityEngine.Object.Instantiate(exhibitWidgetTemplate, optionSourceLayout.transform);
 			museumExhibitWidget.gameObject.SetActive(value: true);
@@ -1086,36 +1110,36 @@ public class VnPanel : UiPanel
 		}
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("enableSkipAll", "")]
+	[UsedImplicitly]
 	public void EnableSkipAll()
 	{
 		_canSkipAll = true;
 	}
 
-	[RuntimeCommand("wait", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("wait", "")]
 	public IEnumerator Wait(float seconds)
 	{
 		yield return new WaitForSeconds(seconds);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("jump", "")]
+	[UsedImplicitly]
 	public void Jump(string nodeName)
 	{
 		_dialogRunner.Jump(nodeName);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("varLine", "")]
+	[UsedImplicitly]
 	public void VarLine(string varName)
 	{
 		_nextLineAsVariable = "$" + varName;
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("showInstantly", "")]
+	[UsedImplicitly]
 	public void ShowInstantly()
 	{
 		_showNextLineInstantly = true;
@@ -1138,7 +1162,21 @@ public class VnPanel : UiPanel
 			card.Upgrade();
 		}
 		GameRun?.UpgradeNewDeckCardOnFlags(card);
-		GetOptionDataCache(index - 1).AddCard(card);
+		GetOptionDataCache(index - 1).AddCard(card, isRandomResult: false);
+		GameMaster.RevealCard(cardId);
+	}
+
+	[RuntimeCommand("optionRandomCard", "")]
+	[UsedImplicitly]
+	public void OptionRandomCard(int index, string cardId, bool isUpgraded = false)
+	{
+		Card card = LBoL.Core.Library.CreateCard(cardId);
+		if (isUpgraded)
+		{
+			card.Upgrade();
+		}
+		GameRun?.UpgradeNewDeckCardOnFlags(card);
+		GetOptionDataCache(index - 1).AddCard(card, isRandomResult: true);
 		GameMaster.RevealCard(cardId);
 	}
 
@@ -1146,26 +1184,20 @@ public class VnPanel : UiPanel
 	[UsedImplicitly]
 	public void OptionExhibit(int index, string exhibitId)
 	{
-		GetOptionDataCache(index - 1).AddExhibit(LBoL.Core.Library.CreateExhibit(exhibitId));
+		GetOptionDataCache(index - 1).AddExhibit(LBoL.Core.Library.CreateExhibit(exhibitId), isRandomResult: false);
 		GameMaster.RevealExhibit(exhibitId);
 	}
 
-	[RuntimeCommand("optionEffect", "")]
 	[UsedImplicitly]
-	public void OptionEffect(int index, string effectName)
+	[RuntimeCommand("optionRandomExhibit", "")]
+	public void OptionRandomExhibit(int index, string exhibitId)
 	{
-		GetOptionDataCache(index - 1).AddStatusEffect(LBoL.Core.Library.CreateStatusEffect(effectName));
+		GetOptionDataCache(index - 1).AddExhibit(LBoL.Core.Library.CreateExhibit(exhibitId), isRandomResult: true);
+		GameMaster.RevealExhibit(exhibitId);
 	}
 
-	[RuntimeCommand("optionKeyword", "")]
-	[UsedImplicitly]
-	public void OptionKeyword(int index, string keyword)
-	{
-		GetOptionDataCache(index - 1).AddKeyword(EnumHelper<Keyword>.Parse(keyword));
-	}
-
-	[UsedImplicitly]
 	[RuntimeCommand("optionActive", "")]
+	[UsedImplicitly]
 	public void OptionActive(int index, bool active)
 	{
 		GetOptionDataCache(index - 1).IsActive = active;
@@ -1178,37 +1210,37 @@ public class VnPanel : UiPanel
 		GetOptionDataCache(index - 1).AddTooltip(title, content);
 	}
 
-	[RuntimeCommand("sfx", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("sfx", "")]
 	public void PlaySfx(string audioName)
 	{
 		AudioManager.PlaySfx(audioName);
 	}
 
-	[RuntimeCommand("uiSound", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("uiSound", "")]
 	public void PlayUiSound(string audioName)
 	{
 		AudioManager.PlayUi(audioName);
 	}
 
-	[RuntimeCommand("shake", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("shake", "")]
 	public void Shake(int shakeLevel = 0)
 	{
 		GameDirector.ShakeUi(shakeLevel);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("setAdventure", "")]
+	[UsedImplicitly]
 	public void SetAdventureAndTitle(string adventureName)
 	{
 		_currentAdventureName = adventureName;
 		_nextLineAsAdventureTitle = true;
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("setAdventureImage", "")]
+	[UsedImplicitly]
 	public void SetAdventureImage(string suffix, int slotIndex = 0, float alpha = 1f)
 	{
 		if (_currentAdventureName == null)
@@ -1220,8 +1252,8 @@ public class VnPanel : UiPanel
 		SetAdventureImage(texture, slotIndex, alpha);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("setAdventureImageAlpha", "")]
+	[UsedImplicitly]
 	public void SetAdventureImageAlpha(float alpha, int slotIndex = 0, bool front = true)
 	{
 		if (_advSlots.TryGetValue(slotIndex, out var result))
@@ -1248,8 +1280,8 @@ public class VnPanel : UiPanel
 		}
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("crossfadeAdventureImage", "")]
+	[UsedImplicitly]
 	public IEnumerator CrossfadeAdventureImage(string suffix, float time, int slotIndex = 0)
 	{
 		if (_advSlots.TryGetValue(slotIndex, out var slot))
@@ -1334,8 +1366,8 @@ public class VnPanel : UiPanel
 		return HideCharacter(slotName);
 	}
 
-	[RuntimeCommand("l", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("l", "")]
 	public IEnumerator HighlightL(string spriteName = null)
 	{
 		return HighlightSlots(("l", spriteName));
@@ -1395,16 +1427,16 @@ public class VnPanel : UiPanel
 		_nextLineCharacterName = new NextLineCharacterName(GameRun.Player.NarrativeName, left: false);
 	}
 
-	[RuntimeCommand("lEnemyName", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("lEnemyName", "")]
 	public void LeftEnemyName(string enemyId)
 	{
 		EnemyUnit enemyUnit = LBoL.Core.Library.CreateEnemyUnit(enemyId);
 		_nextLineCharacterName = new NextLineCharacterName(enemyUnit.NarrativeName, left: true);
 	}
 
-	[RuntimeCommand("rEnemyName", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("rEnemyName", "")]
 	public void RightEnemyName(string enemyId)
 	{
 		EnemyUnit enemyUnit = LBoL.Core.Library.CreateEnemyUnit(enemyId);
@@ -1419,8 +1451,8 @@ public class VnPanel : UiPanel
 		EnemyTitleHandler(enemyId);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("enemyTitleR", "")]
+	[UsedImplicitly]
 	public void EnemyTitleR(string enemyId)
 	{
 		enemyTitleRoot.transform.localPosition = new Vector3(1000f, -440f);
@@ -1433,8 +1465,8 @@ public class VnPanel : UiPanel
 		StartCoroutine(ShowEnemyTitle(enemyUnit.FullName, enemyUnit.Title));
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("enemyAppear", "")]
+	[UsedImplicitly]
 	public IEnumerator CharacterEnter(int index)
 	{
 		GameDirector.RevealEnemy(index);
@@ -1462,15 +1494,15 @@ public class VnPanel : UiPanel
 		AudioManager.EnterLayer0();
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("bgmElite", "")]
+	[UsedImplicitly]
 	public void PlayEliteBgm()
 	{
 		AudioManager.PlayEliteBgm();
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("bgmBoss", "")]
+	[UsedImplicitly]
 	public void PlayBossBgm()
 	{
 		AudioManager.PlayBossBgm();
@@ -1498,8 +1530,8 @@ public class VnPanel : UiPanel
 		}
 	}
 
-	[RuntimeCommand("setVisible", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("setVisible", "")]
 	public void SetVisible(bool visible)
 	{
 		root.SetActive(visible);
@@ -1520,8 +1552,8 @@ public class VnPanel : UiPanel
 		SetNextButton(active: false);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("hideBackground", "")]
+	[UsedImplicitly]
 	public void HideBackground()
 	{
 		UiManager.Hide<BackgroundPanel>();

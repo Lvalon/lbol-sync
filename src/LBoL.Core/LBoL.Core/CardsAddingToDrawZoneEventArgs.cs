@@ -5,7 +5,7 @@ namespace LBoL.Core;
 
 public class CardsAddingToDrawZoneEventArgs : GameEventArgs
 {
-	public Card[] Cards { get; set; }
+	public Card[] Cards { get; internal set; }
 
 	public DrawZoneTarget DrawZoneTarget { get; internal set; }
 

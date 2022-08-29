@@ -8,8 +8,8 @@ namespace LBoL.Core.SaveData;
 [Serializable]
 public sealed class HintStatusSaveData
 {
-	[DefaultValue(false)]
 	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitDefaults)]
+	[DefaultValue(false)]
 	public bool BattleHintShown;
 
 	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitEmptyCollections)]

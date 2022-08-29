@@ -3,6 +3,7 @@ using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Randoms;
 using LBoL.Core.Stations;
+using LBoL.EntityLib.Exhibits;
 
 namespace LBoL.EntityLib.Stages;
 
@@ -13,6 +14,7 @@ public sealed class BattleAdvTest : Stage
 	{
 		Level = 2;
 		BossPool = new RepeatableRandomPool<string> { "Remilia" };
+		SentinelExhibitType = typeof(KongZhanpinhe);
 	}
 
 	public override GameMap CreateMapAndBoss()

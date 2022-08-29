@@ -8,6 +8,8 @@ public class ExileManyCardAction : SimpleAction
 {
 	private readonly Card[] _cards;
 
+	public Card[] Cards => _cards;
+
 	public ExileManyCardAction(IEnumerable<Card> cards)
 	{
 		_cards = cards.ToArray();
@@ -15,6 +17,6 @@ public class ExileManyCardAction : SimpleAction
 
 	protected override void ResolvePhase()
 	{
-		React(new Reactor(_cards.Select((Card c) => new ExileCardAction(c))));
+		React(new Reactor(_cards.Select((Card c) => new ExileCardAction(c, this))));
 	}
 }

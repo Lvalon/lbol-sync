@@ -1,6 +1,9 @@
 using DG.Tweening;
 using LBoL.Base;
 using LBoL.Core;
+using LBoL.Presentation.Effect;
+using LBoL.Presentation.I10N;
+using LBoL.Presentation.Units;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -20,6 +23,9 @@ public class ExhibitWidget : MonoBehaviour
 
 	[SerializeField]
 	private AssociationList<Rarity, ParticleSystem> obtainedParticle;
+
+	[SerializeField]
+	private ExhibitActivating activatingParticle;
 
 	private CanvasGroup _canvasGroup;
 
@@ -60,7 +66,6 @@ public class ExhibitWidget : MonoBehaviour
 		}
 		set
 		{
-			Initialize();
 			if (_exhibit != null)
 			{
 				_exhibit.PropertyChanged -= OnPropertyChanged;
@@ -92,7 +97,7 @@ public class ExhibitWidget : MonoBehaviour
 
 	private void Awake()
 	{
-		Initialize();
+		_canvasGroup = GetComponent<CanvasGroup>();
 	}
 
 	private void LateUpdate()
@@ -114,12 +119,22 @@ public class ExhibitWidget : MonoBehaviour
 		}
 	}
 
-	private void Initialize()
+	private void OnEnable()
 	{
-		if (!_initialized)
+		L10nManager.LocaleChanged += OnLocaleChanged;
+	}
+
+	private void OnDisable()
+	{
+		L10nManager.LocaleChanged -= OnLocaleChanged;
+	}
+
+	private void OnLocaleChanged()
+	{
+		if (_exhibit != null)
 		{
-			_canvasGroup = GetComponent<CanvasGroup>();
-			_initialized = true;
+			_exhibit.Relocalize();
+			_changed = true;
 		}
 	}
 
@@ -142,6 +157,12 @@ public class ExhibitWidget : MonoBehaviour
 		{
 			DOTween.Kill(_canvasGroup, complete: true);
 			_canvasGroup.DOFade(0f, 0.1f).SetLoops(6, LoopType.Yoyo);
+			if (_exhibit.Battle != null)
+			{
+				ExhibitActivating exhibitActivating = Object.Instantiate(activatingParticle, GameDirector.Player.EffectRoot);
+				exhibitActivating.OnPropertyChanged(_exhibit);
+				Object.Destroy(exhibitActivating.gameObject, 2f);
+			}
 		}
 	}
 

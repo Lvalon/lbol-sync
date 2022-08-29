@@ -95,15 +95,18 @@ public abstract class Exhibit : GameEntity, INotifyActivating
 		}
 		set
 		{
-			if (_counter != value)
+			int num = Math.Min(value, 999);
+			if (_counter != num)
 			{
-				_counter = value;
+				_counter = num;
 				NotifyChanged();
 			}
 		}
 	}
 
 	public ExhibitLosableType LosableType => Config.LosableType;
+
+	public bool IsSentinel => Config.IsSentinel;
 
 	public int? CardInstanceId { get; protected internal set; }
 

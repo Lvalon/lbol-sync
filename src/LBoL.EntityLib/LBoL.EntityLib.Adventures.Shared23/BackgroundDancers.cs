@@ -41,6 +41,12 @@ public sealed class BackgroundDancers : Adventure
 
 	private int[] _optionIndices;
 
+	private Card[] rareCard;
+
+	private Exhibit exhibitReward;
+
+	private Card[] abilityCard;
+
 	protected override void InitVariables(IVariableStorage storage)
 	{
 		_1Out10Hp = Mathf.CeilToInt((float)GameRun.Player.MaxHp * 0.09f);
@@ -80,6 +86,34 @@ public sealed class BackgroundDancers : Adventure
 		Storage.SetValue("$option2Dialogue", _optionDialogues[_optionIndices[1]]);
 		Storage.SetValue("$option3", _optionTitles[_optionIndices[2]]);
 		Storage.SetValue("$option3Dialogue", _optionDialogues[_optionIndices[2]]);
+		rareCard = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), 1);
+		Storage.SetValue("$reward2Rare", rareCard[0].Id);
+		exhibitReward = Stage.GetEliteEnemyExhibit();
+		Storage.SetValue("$IsSentinel", exhibitReward.Config.IsSentinel);
+		Storage.SetValue("$reward5Exhibit", exhibitReward.Config.Id);
+		abilityCard = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(CardTypeWeightTable.OnlyAbility), 1);
+		Storage.SetValue("$reward6Ability", abilityCard[0].Config.Id);
+		for (int j = 0; j < 3; j++)
+		{
+			switch (_optionIndices[j])
+			{
+			case 1:
+				Storage.SetValue("$tip2Rare", j + 1);
+				break;
+			case 4:
+				Storage.SetValue("$tip5Exhibit", j + 1);
+				break;
+			case 5:
+				Storage.SetValue("$tip6Ability", j + 1);
+				break;
+			default:
+				throw new ArgumentException();
+			case 0:
+			case 2:
+			case 3:
+				break;
+			}
+		}
 	}
 
 	[UsedImplicitly]
@@ -125,6 +159,37 @@ public sealed class BackgroundDancers : Adventure
 		Storage.SetValue("$option2Dialogue", _optionDialogues[_optionIndices[1]]);
 		Storage.SetValue("$option3", _optionTitles[_optionIndices[2]]);
 		Storage.SetValue("$option3Dialogue", _optionDialogues[_optionIndices[2]]);
+		rareCard = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), 1);
+		Storage.SetValue("$reward2Rare", rareCard[0].Id);
+		exhibitReward = Stage.GetEliteEnemyExhibit();
+		Storage.SetValue("$IsSentinel", exhibitReward.Config.IsSentinel);
+		Storage.SetValue("$reward5Exhibit", exhibitReward.Config.Id);
+		abilityCard = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(CardTypeWeightTable.OnlyAbility), 1);
+		Storage.SetValue("$reward6Ability", abilityCard[0].Config.Id);
+		Storage.SetValue("$tip2Rare", 0f);
+		Storage.SetValue("$tip5Exhibit", 0f);
+		Storage.SetValue("$tip6Ability", 0f);
+		for (int j = 0; j < 3; j++)
+		{
+			switch (_optionIndices[j])
+			{
+			case 1:
+				Storage.SetValue("$tip2Rare", j + 1);
+				break;
+			case 4:
+				Storage.SetValue("$tip5Exhibit", j + 1);
+				break;
+			case 5:
+				Storage.SetValue("$tip6Ability", j + 1);
+				break;
+			default:
+				throw new ArgumentException();
+			case 0:
+			case 2:
+			case 3:
+				break;
+			}
+		}
 	}
 
 	private void ChangeAlpha()
@@ -149,8 +214,7 @@ public sealed class BackgroundDancers : Adventure
 	private void ForTechnique()
 	{
 		GameRun.Damage(_2Out10Hp, DamageType.HpLose, isSelf: true, triggerVisual: true);
-		Card[] cards = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyRare), 1);
-		GameRun.AddDeckCards(cards);
+		GameRun.AddDeckCards(rareCard);
 	}
 
 	private void ForStrength()
@@ -168,7 +232,7 @@ public sealed class BackgroundDancers : Adventure
 	private IEnumerator ForExhibit()
 	{
 		GameRun.Damage(_2Out10Hp, DamageType.HpLose, isSelf: true, triggerVisual: true);
-		yield return GameRun.GainExhibitRunner(Stage.GetEliteEnemyExhibit(), triggerVisual: true, new VisualSourceData
+		yield return GameRun.GainExhibitRunner(exhibitReward, triggerVisual: true, new VisualSourceData
 		{
 			SourceType = VisualSourceType.Vn,
 			Index = 1
@@ -178,7 +242,6 @@ public sealed class BackgroundDancers : Adventure
 	private void ForAbility()
 	{
 		GameRun.Damage(_1Out10Hp, DamageType.HpLose, isSelf: true, triggerVisual: true);
-		Card[] cards = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(CardTypeWeightTable.OnlyAbility), 1);
-		GameRun.AddDeckCards(cards);
+		GameRun.AddDeckCards(abilityCard);
 	}
 }

@@ -15,8 +15,8 @@ namespace LBoL.EntityLib.Exhibits.Common;
 [UsedImplicitly]
 public sealed class SunhuaiHufu : Exhibit
 {
-	[LocalizeProperty(IsDecorated = true)]
 	[UsedImplicitly]
+	[LocalizeProperty(IsDecorated = true)]
 	internal string ExtraDescription { get; set; }
 
 	protected override string GetBaseDescription()

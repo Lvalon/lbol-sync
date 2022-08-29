@@ -693,6 +693,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		Battle.ActionViewer.Register<StartBattleAction>(ViewStartBattle);
 		Battle.ActionViewer.Register<StartPlayerTurnAction>(ViewStartPlayerTurn);
 		Battle.ActionViewer.Register<StartAllEnemyTurnAction>(ViewStartAllEnemyTurn);
+		Battle.ActionViewer.Register<StartEnemyTurnAction>(ViewStartEnemyTurn);
 		Battle.ActionViewer.Register<EndPlayerTurnAction>(ViewEndPlayerTurn);
 		cardUi.EnterBattle(Battle);
 		Battle.Notification += OnNotification;
@@ -713,6 +714,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		Battle.ActionViewer.Unregister<StartBattleAction>(ViewStartBattle);
 		Battle.ActionViewer.Unregister<StartPlayerTurnAction>(ViewStartPlayerTurn);
 		Battle.ActionViewer.Unregister<StartAllEnemyTurnAction>(ViewStartAllEnemyTurn);
+		Battle.ActionViewer.Unregister<StartEnemyTurnAction>(ViewStartEnemyTurn);
 		Battle.ActionViewer.Unregister<EndPlayerTurnAction>(ViewEndPlayerTurn);
 		cardUi.LeaveBattle(Battle);
 		Battle.Notification -= OnNotification;
@@ -756,6 +758,15 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 	private IEnumerator ViewStartAllEnemyTurn(StartAllEnemyTurnAction action)
 	{
 		yield return UiManager.GetPanel<BattleNotifier>().ShowEnemyTurn(Battle.RoundCounter);
+	}
+
+	private IEnumerator ViewStartEnemyTurn(StartEnemyTurnAction action)
+	{
+		if (action.Unit.IsExtraTurn)
+		{
+			Debug.Log($"View {action.Unit.DebugName} extra-turn (turn {action.Unit.TurnCounter})");
+		}
+		yield break;
 	}
 
 	private void OnNotification(BattleMessage message)
@@ -1085,6 +1096,24 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 			ShowType = ShowCardsType.None
 		};
 		UiManager.GetPanel<ShowCardsPanel>().Show(payload);
+	}
+
+	public ManaGroup GetHandTotalCost()
+	{
+		ManaGroup empty = ManaGroup.Empty;
+		foreach (HandCard unpendingHand in cardUi.GetUnpendingHands())
+		{
+			Card card = unpendingHand.Card;
+			if (card.IsXCost)
+			{
+				empty += card.XCostRequiredMana;
+			}
+			else
+			{
+				empty += card.Cost;
+			}
+		}
+		return empty;
 	}
 
 	public Vector3? FindActionSourceWorldPosition(GameEntity source)

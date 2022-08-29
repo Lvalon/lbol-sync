@@ -62,8 +62,8 @@ public class SystemBoard : UiPanel
 
 	private int _heartIndex = -1;
 
-	[Header("DynamicValues")]
 	[SerializeField]
+	[Header("DynamicValues")]
 	private GameObject hpObj;
 
 	[SerializeField]
@@ -99,8 +99,8 @@ public class SystemBoard : UiPanel
 	[SerializeField]
 	private GameObject bigMoneyParticle;
 
-	[SerializeField]
 	[Header("Buttons")]
+	[SerializeField]
 	private Button mapButton;
 
 	[SerializeField]
@@ -112,8 +112,8 @@ public class SystemBoard : UiPanel
 	[SerializeField]
 	private TextMeshProUGUI deckSize;
 
-	[SerializeField]
 	[Header("Infos")]
+	[SerializeField]
 	private GameObject characterRaycast;
 
 	[SerializeField]
@@ -201,6 +201,12 @@ public class SystemBoard : UiPanel
 	public override void OnLocaleChanged()
 	{
 		_numbers = "UI.Numbers".LocalizeStrings();
+		GameRunController gameRun = GameRun;
+		if (gameRun != null)
+		{
+			SetStageLevel(gameRun.CurrentStage?.Level ?? 0);
+			SetLevel(gameRun.CurrentStage?.Level ?? 0);
+		}
 	}
 
 	protected override void OnEnterGameRun()

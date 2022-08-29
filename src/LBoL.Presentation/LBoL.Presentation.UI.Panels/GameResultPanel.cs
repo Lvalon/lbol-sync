@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
+using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.ConfigData;
 using LBoL.Core;
@@ -32,13 +33,13 @@ public class GameResultPanel : UiPanel<GameResultData>
 
 	private bool _returnVisible;
 
-	[FormerlySerializedAs("resultText")]
 	[Header("总体")]
+	[FormerlySerializedAs("resultText")]
 	[SerializeField]
 	private TextMeshProUGUI resultTitle;
 
-	[SerializeField]
 	[FormerlySerializedAs("descriptionText")]
+	[SerializeField]
 	private TextMeshProUGUI resultDescription;
 
 	[SerializeField]
@@ -57,8 +58,8 @@ public class GameResultPanel : UiPanel<GameResultData>
 	[SerializeField]
 	private CanvasGroup detailRoot;
 
-	[SerializeField]
 	[FormerlySerializedAs("bgButton")]
+	[SerializeField]
 	private Button skipButton;
 
 	[FormerlySerializedAs("scoreContent")]
@@ -100,8 +101,8 @@ public class GameResultPanel : UiPanel<GameResultData>
 	[SerializeField]
 	private Vector2 cardPackSpacing;
 
-	[Header("升级面板组件")]
 	[SerializeField]
+	[Header("升级面板组件")]
 	private Transform levelUpRoot;
 
 	[SerializeField]
@@ -131,8 +132,8 @@ public class GameResultPanel : UiPanel<GameResultData>
 	[SerializeField]
 	private string fakeCardId;
 
-	[SerializeField]
 	[Header("切换面板组件")]
+	[SerializeField]
 	private Transform tabToggleRoot;
 
 	[SerializeField]
@@ -143,10 +144,10 @@ public class GameResultPanel : UiPanel<GameResultData>
 
 	[SerializeField]
 	[Header("杂项")]
-	private List<Sprite> characterPortraits;
+	private AssociationList<string, Sprite> characterPortraits;
 
 	[SerializeField]
-	private List<Sprite> characterDefeatPortraits;
+	private AssociationList<string, Sprite> characterDefeatPortraits;
 
 	[SerializeField]
 	private Material grayMaterial;
@@ -343,16 +344,15 @@ public class GameResultPanel : UiPanel<GameResultData>
 		default:
 			throw new ArgumentOutOfRangeException();
 		}
-		int index = PlayerUnitConfig.FromId(payload.PlayerId)?.Order ?? 0;
 		if (payload.Type == GameResultType.Failure)
 		{
-			portrait.sprite = characterDefeatPortraits[index];
-			shadow.sprite = characterDefeatPortraits[index];
+			portrait.sprite = characterDefeatPortraits[payload.PlayerId];
+			shadow.sprite = characterDefeatPortraits[payload.PlayerId];
 		}
 		else
 		{
-			portrait.sprite = characterPortraits[index];
-			shadow.sprite = characterPortraits[index];
+			portrait.sprite = characterPortraits[payload.PlayerId];
+			shadow.sprite = characterPortraits[payload.PlayerId];
 		}
 		scoreDetailContent.DestroyChildren();
 		_scoreWidgets.Clear();

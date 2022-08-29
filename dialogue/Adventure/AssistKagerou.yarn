@@ -2,6 +2,7 @@
 // <<declare $exhibitReward = "">>
 // <<declare $wolfFur = "">>
 // <<declare $wolfFurName = "">>
+// <<declare $isSentinel = false>>
 // <<declare $powerGain = 0>>
 
 title: Main
@@ -15,8 +16,10 @@ title: Main
 「月相异常后身上又变得毛绒绒了，真是的……」 #line:035e5a2
 <<lEnemyName Kagerou>>
 「{getPlayerShortName()}小姐，我捡到的宝物能帮你快点解决异变吗？」 #line:0d31645
+<<optionRandomExhibit 1 {$exhibitReward}>>
 <<optionCard 1 {$wolfFur}>>
--> 【不要绒毛】随机获得一件展品，获得道具牌：|{$wolfFurName}| #line:09559cc
+<<optionActive 2 false>>
+-> (no English text) <<if !$isSentinel>> #line:09559cc
     <<if getPlayerId() == "Reimu">>
         <<lPlayerName>>
         「当然！这种程度的异变，今晚就解决了」 #line:0b52d4a
@@ -30,7 +33,6 @@ title: Main
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Kagerou>>
     「不愧是{getPlayerShortName()}，我的出行计划靠你拯救了！」 #line:0d416e0
-    <<exhibitReward>>
     <<gainExhibit {$exhibitReward}>>
     <<if getPlayerId() == "Sakuya">>
         <<lPlayerName>>
@@ -40,6 +42,7 @@ title: Main
         （被影狼大力抱住，蹭了一身狼毛……） #line:05164d7
     <<endif>>
     <<gainCards {$wolfFur}>>
+-> 【无效】已获取所有符合条件的展品 <<if $isSentinel>> #line:0361c5f
 -> 【这样挺好】获得 {$powerGain} 点<sprite="Point" name="Power"> #line:05b62f1
     <<gainPower {$powerGain}>>
     <<if getPlayerId() == "Reimu">>

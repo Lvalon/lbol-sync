@@ -19,14 +19,8 @@ public sealed class MasterOfCollectionSe : StatusEffect
 		Card card = args.Card;
 		if (card.Cost.Amount > 0)
 		{
-			ManaColor[] array = card.Cost.EnumerateComponents().SampleManyOrAll(Level, GameRun.BattleRng);
-			ManaGroup empty = ManaGroup.Empty;
-			ManaColor[] array2 = array;
-			foreach (ManaColor color in array2)
-			{
-				empty += ManaGroup.Single(color);
-			}
-			card.DecreaseBaseCost(empty);
+			ManaColor[] components = card.Cost.EnumerateComponents().SampleManyOrAll(Level, GameRun.BattleRng);
+			card.DecreaseBaseCost(ManaGroup.FromComponents(components));
 		}
 	}
 }

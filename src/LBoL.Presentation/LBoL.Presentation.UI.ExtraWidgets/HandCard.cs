@@ -24,9 +24,15 @@ public class HandCard : MonoBehaviour
 	[SerializeField]
 	private RectTransform rectTransform;
 
-	private const float MovingSpeed = 0.15f;
+	private const float ApproachingRatePerTick = 0.12f;
+
+	private const float TickDuration = 0.005f;
 
 	private BattleManaPanel _battleManaPanel;
+
+	private float _tickTime;
+
+	private float _accumulatedTime;
 
 	private bool _isActiveHand;
 
@@ -162,6 +168,7 @@ public class HandCard : MonoBehaviour
 	{
 		if (!IsDisappearing)
 		{
+			_accumulatedTime += Time.unscaledDeltaTime;
 			if (_specialReacting)
 			{
 				Approach(SpecialReactingPosition, SpecialReactingRotation, 1.2f);
@@ -220,20 +227,29 @@ public class HandCard : MonoBehaviour
 		}
 	}
 
-	private void Approach(Vector3 position, Quaternion rotation, float scale)
+	private void ApproachTick(Vector3 position, Quaternion rotation, float scale)
 	{
 		if (rectTransform.localPosition != position)
 		{
-			rectTransform.localPosition = 0.15f.Lerp(rectTransform.localPosition, position);
+			rectTransform.localPosition = 0.12f.Lerp(rectTransform.localPosition, position);
 		}
 		if (rectTransform.localRotation != rotation)
 		{
-			rectTransform.localRotation = 0.15f.Lerp(rectTransform.localRotation, rotation);
+			rectTransform.localRotation = 0.12f.Lerp(rectTransform.localRotation, rotation);
 		}
 		Vector3 vector = new Vector3(scale, scale, 1f);
 		if (rectTransform.localScale != vector)
 		{
-			rectTransform.localScale = 0.15f.Lerp(rectTransform.localScale, vector);
+			rectTransform.localScale = 0.12f.Lerp(rectTransform.localScale, vector);
+		}
+	}
+
+	private void Approach(Vector3 position, Quaternion rotation, float scale)
+	{
+		while (_tickTime < _accumulatedTime)
+		{
+			_tickTime += 0.005f;
+			ApproachTick(position, rotation, scale);
 		}
 	}
 

@@ -22,6 +22,18 @@ public interface IInputActionHandler
 	{
 	}
 
+	void BeginShowEnemyMoveOrder()
+	{
+	}
+
+	void EndShowEnemyMoveOrder()
+	{
+	}
+
+	void SwitchHideUI()
+	{
+	}
+
 	void Reset()
 	{
 	}

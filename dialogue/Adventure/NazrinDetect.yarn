@@ -4,6 +4,7 @@
 // <<declare $message = "">>
 // <<declare $cardReward = "">>
 // <<declare $exhibitReward = "">>
+// <<declare $isSentinel = false>>
 // <<declare $option1 = "">>
 // <<declare $payment = 0>>
 // <<declare $spinIndex = 0>>
@@ -48,10 +49,15 @@ title: Main
         <<gainCards {$cardReward}>>
         <<hideWheel>>
     <<elseif $spinIndex == 2>>
-        <<varLine result>>
-        娜兹玲找到了展会遗失的宝物！随机获得一件展品 #line:04d438a
         <<exhibitReward>>
-        <<gainExhibit {$exhibitReward}>>
+        <<if !$isSentinel>>
+            <<varLine result>>
+            娜兹玲找到了展会遗失的宝物！随机获得一件展品 #line:04d438a
+            <<gainExhibit {$exhibitReward}>>
+        <<else>>
+            <<varLine result>>
+            啊？娜兹玲什么都没有找到！ #line:06048b9
+        <<endif>>
         <<hideWheel>>
     <<elseif $spinIndex == 3>>
         <<varLine result>>

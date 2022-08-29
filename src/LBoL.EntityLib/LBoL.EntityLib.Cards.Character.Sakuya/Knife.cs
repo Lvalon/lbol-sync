@@ -3,9 +3,9 @@ using JetBrains.Annotations;
 using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
-using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
 using LBoL.Core.Units;
+using LBoL.EntityLib.StatusEffects.Sakuya;
 
 namespace LBoL.EntityLib.Cards.Character.Sakuya;
 
@@ -20,6 +20,26 @@ public sealed class Knife : Card
 	public override bool OnExileVisual => false;
 
 	public override bool OnMoveVisual => false;
+
+	private string PlayGun
+	{
+		get
+		{
+			if (Battle.Player.HasStatusEffect<KnifeWithLockedOn>())
+			{
+				if (!IsUpgraded)
+				{
+					return "TSakuyaKnifePower";
+				}
+				return "TSakuyaKnifePowerB";
+			}
+			if (!IsUpgraded)
+			{
+				return "TSakuyaKnife";
+			}
+			return "TSakuyaKnifeB";
+		}
+	}
 
 	public override IEnumerable<BattleAction> OnDiscard(CardZone srcZone)
 	{
@@ -51,6 +71,6 @@ public sealed class Knife : Card
 	private IEnumerable<BattleAction> LeaveHandReactor()
 	{
 		EnemyUnit unit = Battle.EnemyGroup.Alives.MinBy((EnemyUnit enemyUnit) => enemyUnit.Hp);
-		yield return new DamageAction(Battle.Player, unit, DropDamage, IsUpgraded ? "TSakuyaKnifeAutoB" : "TSakuyaKnifeAuto");
+		yield return AttackAction(unit, DropDamage, IsUpgraded ? "TSakuyaKnifeAutoB" : "TSakuyaKnifeAuto");
 	}
 }

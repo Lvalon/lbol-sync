@@ -275,6 +275,12 @@ public abstract class EnemyUnit : Unit
 		NotifyIntentionsChanged();
 	}
 
+	internal void Escape()
+	{
+		Intentions.Clear();
+		NotifyIntentionsChanged();
+	}
+
 	internal IEnumerable<BattleAction> GetActions()
 	{
 		return Actions();

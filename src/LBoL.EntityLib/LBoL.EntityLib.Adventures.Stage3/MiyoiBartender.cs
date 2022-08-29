@@ -26,6 +26,7 @@ public sealed class MiyoiBartender : Adventure
 		}.Sample(GameRun.AdventureRng) ?? throw new ArgumentNullException();
 		storage.SetValue("$randomOpponent", stringValue);
 		Exhibit exhibit = Stage.RollExhibitInAdventure(new ExhibitWeightTable(RarityWeightTable.OnlyRare, new AppearanceWeightTable(1f, 0f, 1f, 0f)));
+		storage.SetValue("$isSentinel", exhibit.Config.IsSentinel);
 		storage.SetValue("$randomExhibit", exhibit.Id);
 		storage.SetValue("$randomExhibitName", exhibit.Name);
 	}

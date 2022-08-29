@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using LBoL.Core;
 using LBoL.Core.Cards;
+using LBoL.Core.Dialogs;
 using LBoL.Presentation.UI.Panels;
 using UnityEngine;
 using UnityEngine.Events;
@@ -16,16 +17,21 @@ public class OptionWidget : MonoBehaviour
 	[SerializeField]
 	private Button tooltipButton;
 
-	public readonly List<Card> sourceCard = new List<Card>();
+	private DialogOptionData _optionData;
 
-	public readonly List<Exhibit> sourceExhibit = new List<Exhibit>();
+	private readonly List<Card> _sourceCard = new List<Card>();
+
+	private readonly List<Exhibit> _sourceExhibit = new List<Exhibit>();
+
+	public IEnumerable<Card> SourceCard => _sourceCard;
+
+	public IEnumerable<Exhibit> SourceExhibit => _sourceExhibit;
 
 	public bool IsThisSourceActive { get; set; }
 
 	private void Awake()
 	{
 		tooltipButton.onClick.AddListener(UI_TooltipButtonClick);
-		tooltipButton.gameObject.SetActive(value: false);
 	}
 
 	private void UI_TooltipButtonClick()
@@ -40,46 +46,34 @@ public class OptionWidget : MonoBehaviour
 		}
 	}
 
-	public void ClearSource()
-	{
-		sourceCard.Clear();
-		sourceExhibit.Clear();
-		tooltipButton.gameObject.SetActive(value: false);
-	}
-
 	public void AddListener(UnityAction call)
 	{
 		mainButton.onClick.AddListener(call);
 	}
 
-	public void SetSource(List<Card> c)
+	public void SetOptionData(DialogOptionData optionData)
 	{
-		sourceCard.Clear();
-		c.ForEach((Card i) =>
+		_optionData = optionData;
+		UpdateData();
+	}
+
+	public void UpdateData()
+	{
+		bool showRandomResult = GameMaster.ShowRandomResult;
+		_sourceCard.Clear();
+		_sourceExhibit.Clear();
+		if (_optionData != null)
 		{
-			sourceCard.Add(i);
-		});
-		if (c.Count > 0)
+			_sourceCard.AddRange(_optionData.GetCards(showRandomResult));
+			_sourceExhibit.AddRange(_optionData.GetExhibits(showRandomResult));
+		}
+		if (_sourceCard.Count > 0 || _sourceExhibit.Count > 0)
 		{
 			tooltipButton.gameObject.SetActive(value: true);
 		}
-	}
-
-	public void SetSource(List<Exhibit> e)
-	{
-		sourceExhibit.Clear();
-		e.ForEach((Exhibit i) =>
+		else
 		{
-			sourceExhibit.Add(i);
-		});
-		if (e.Count > 0)
-		{
-			tooltipButton.gameObject.SetActive(value: true);
+			tooltipButton.gameObject.SetActive(value: false);
 		}
-	}
-
-	public void Update()
-	{
-		tooltipButton.gameObject.SetActive(sourceCard.Count + sourceExhibit.Count != 0);
 	}
 }

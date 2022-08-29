@@ -28,12 +28,15 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		public Locale Locale { get; set; }
 	}
 
-	[SerializeField]
 	[Header("主设置引用")]
+	[SerializeField]
 	private TMP_Dropdown resolutionDropdown;
 
 	[SerializeField]
 	private SwitchWidget fullScreenDropdown;
+
+	[SerializeField]
+	private GameObject localeGroup;
 
 	[SerializeField]
 	private TMP_Dropdown localeDropdown;
@@ -68,8 +71,8 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	[SerializeField]
 	private Button backgroundHideButton;
 
-	[SerializeField]
 	[Header("分页栏引用")]
+	[SerializeField]
 	private List<CanvasGroup> tabs;
 
 	[SerializeField]
@@ -81,30 +84,54 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	[SerializeField]
 	private Button reenterStationButton;
 
-	[SerializeField]
 	[Header("偏好设置引用")]
-	private Transform keyWordParent;
+	[SerializeField]
+	private GameObject turboModeParent;
 
 	[SerializeField]
 	private SwitchWidget turboModeSwitch;
 
 	[SerializeField]
+	private GameObject keywordParent;
+
+	[SerializeField]
 	private SwitchWidget keywordSwitch;
+
+	[SerializeField]
+	private GameObject showIllustratorParent;
 
 	[SerializeField]
 	private SwitchWidget showIllustratorSwitch;
 
 	[SerializeField]
+	private GameObject tooltipSizeParent;
+
+	[SerializeField]
 	private SwitchWidget tooltipSizeSwitch;
+
+	[SerializeField]
+	private GameObject showRandomResultParent;
+
+	[SerializeField]
+	private SwitchWidget showRandomResultSwitch;
+
+	[SerializeField]
+	private GameObject showXCostWarningParent;
 
 	[SerializeField]
 	private SwitchWidget showXCostWarningSwitch;
 
 	[SerializeField]
+	private GameObject hintLevelParent;
+
+	[SerializeField]
 	private TMP_Dropdown hintLevelDropdown;
 
 	[SerializeField]
+	private GameObject resetHintParent;
+
 	[Header("按键设置引用")]
+	[SerializeField]
 	private TextMeshProUGUI hintDebug;
 
 	private (int x, int y)[] _resolutions;
@@ -128,18 +155,6 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 			Index = 1,
 			Name = "简体中文",
 			Locale = Locale.ZhHans
-		},
-		new LocaleItem
-		{
-			Index = 2,
-			Name = "繁體中文",
-			Locale = Locale.ZhHant
-		},
-		new LocaleItem
-		{
-			Index = 3,
-			Name = "日本語",
-			Locale = Locale.Ja
 		}
 	};
 
@@ -216,6 +231,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		keywordSwitch.SetValueWithoutNotifier(GameMaster.ShowVerboseKeywords);
 		showIllustratorSwitch.SetValueWithoutNotifier(GameMaster.ShowIllustrator);
 		tooltipSizeSwitch.SetValueWithoutNotifier(GameMaster.IsLargeTooltips);
+		showRandomResultSwitch.SetValueWithoutNotifier(GameMaster.ShowRandomResult);
 		showXCostWarningSwitch.SetValueWithoutNotifier(GameMaster.ShowXCostEmptyUseWarning);
 		int hintLevel = (int)GameMaster.HintLevel;
 		if (hintLevel >= 0 && hintLevel < 3)
@@ -421,6 +437,11 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		GameMaster.IsLargeTooltips = isOn;
 	}
 
+	public void UI_ShowRandomResult(bool isOn)
+	{
+		GameMaster.ShowRandomResult = isOn;
+	}
+
 	public void UI_ShowXCostEmptyUseWarning(bool isOn)
 	{
 		GameMaster.ShowXCostEmptyUseWarning = isOn;
@@ -515,6 +536,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	private void Awake()
 	{
 		hintDebug.gameObject.SetActive(value: false);
+		localeGroup.SetActive(value: false);
 		for (int i = 0; i < tabs.Count; i++)
 		{
 			CanvasGroup canvasGroup = tabs[i];
@@ -522,7 +544,12 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 			canvasGroup.blocksRaycasts = i == 0;
 			canvasGroup.alpha = ((i == 0) ? 1 : 0);
 		}
-		SimpleTooltipSource.CreateWithGeneralKey(keyWordParent.gameObject, "Explain.Title", "Setting.KeywordExplain").WithPosition(TooltipDirection.Top, TooltipAlignment.Max);
+		SimpleTooltipSource.CreateWithGeneralKey(turboModeParent, "Setting.TurboMode", "Setting.TurboModeDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
+		SimpleTooltipSource.CreateWithGeneralKey(keywordParent, "Setting.Keyword", "Setting.KeywordDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
+		SimpleTooltipSource.CreateWithGeneralKey(showIllustratorParent, "Setting.Illustrator", "Setting.IllustratorDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
+		SimpleTooltipSource.CreateWithGeneralKey(tooltipSizeParent, "Setting.TooltipSize", "Setting.TooltipSizeDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
+		SimpleTooltipSource.CreateWithGeneralKey(showRandomResultParent, "Setting.RandomResult", "Setting.RandomResultDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
+		SimpleTooltipSource.CreateWithGeneralKey(showXCostWarningParent, "Setting.XCostWarning", "Setting.XCostWarningDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		_canvasGroup = GetComponent<CanvasGroup>();
 	}
 

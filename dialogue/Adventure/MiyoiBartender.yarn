@@ -7,6 +7,7 @@
 // <<declare $drunk = "">>
 // <<declare $drunkName = "">>
 // <<declare $desc2 = "">>
+// <<declare $isSentinel = false>>
 // <<declare $title = "">>
 // <<declare $moenyGain = 0>>
 
@@ -24,6 +25,8 @@ title: Main
 「（鲵吞亭……晚上好像是面向妖怪开放的来着）」 #line:0868bad
 <<optionExhibit 1 {$jingQiXi}>>
 <<optionCard 2 {$drunk}>>
+<<optionRandomExhibit 3 {$randomExhibit}>>
+<<optionActive 4 false>>
 -> 【要一升酒】获得展品|{$jingQiXiName}|，从牌库中移除一张牌 #line:061da42
     <<lPlayerName>>
     「上次文喝的那个特色酒叫什么，给我也来一份！」 #line:096d262
@@ -38,7 +41,7 @@ title: Main
     <<varLine desc2>>
     忘记了什么来着……？从牌库中移除一张牌 #line:0269654
     <<removeDeckCard {escape($desc2)}>>
--> 【比试酒量】获得 {$moenyGain} 点<sprite="Point" name="Gold">和两张厄运牌|{$drunkName}| #line:018cd9a
+-> (no English text) #line:018cd9a
     <<lPlayerName>>
     「萃香，怎么回事？从刚开始就一副很看不起人的眼神」 #line:0c77879
     <<enemyTitle Suika>>
@@ -57,7 +60,7 @@ title: Main
     <<crossfadeAdventureImage "3" 0.2>>
     爆发未有过的斗志，{getPlayerShortName()}赢下了对决和奖金。\n但，这一切值得吗？ #line:0c29c84
     <<gainMoney {$moenyGain}>>
--> 【小酌一口】与一组随机敌人战斗，获得一件随机稀有展品 #line:0bea743
+-> 【小酌一口】与一组随机敌人战斗，获得一件随机稀有展品 <<if !$isSentinel>> #line:0bea743
     <<lPlayerName>>
     「来都来了，老样子来一杯，钱先赊着哦~」 #line:05203c5
     <<crossfadeAdventureImage "2" 0.2>>
@@ -79,11 +82,12 @@ title: Main
     <<lEnemyName Miyoi>>
     「呜哇！请收下这个保守秘密」 #line:0b0300d
     <<optionExhibit 1 {$randomExhibit}>>
-    -> 【接受】获得展品|{$randomExhibitName}| #line:0b3a02b
+    -> (no English text) #line:0b3a02b
         <<gainExhibit {$randomExhibit}>>
         <<lPlayerName>>
         「这才叫会做生意，下次我还来哦~」 #line:0bd13e0
     -> 【拒绝】无事发生 #line:0d8166c
         <<lPlayerName>>
         「不要了，莫不是又要害我」 #line:01b5a50
+-> 【无效】已获取所有符合条件的展品 <<if $isSentinel>> #line:0ea1dc5
 ===

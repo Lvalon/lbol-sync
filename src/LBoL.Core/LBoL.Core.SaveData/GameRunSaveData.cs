@@ -26,6 +26,8 @@ public sealed class GameRunSaveData
 
 	public GameDifficulty Difficulty;
 
+	public PuzzleFlag Puzzles;
+
 	public ulong RootSeed;
 
 	public ulong RootRng;
@@ -103,8 +105,11 @@ public sealed class GameRunSaveData
 	[UsedImplicitly]
 	public GameRunStats Stats = new GameRunStats();
 
-	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitDefaults)]
+	[UsedImplicitly]
+	public HashSet<string> ExtraFlags = new HashSet<string>();
+
 	[CanBeNull]
+	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitDefaults)]
 	public MapNodeSaveData EnteringNode;
 
 	[CanBeNull]

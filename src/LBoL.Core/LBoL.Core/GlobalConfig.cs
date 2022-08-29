@@ -21,7 +21,33 @@ public static class GlobalConfig
 
 	public const int DeckCardInstanceIdLimit = 1000;
 
-	public const int BattleManaAmountLimit = 1000;
+	public const int MaxDeckCount = 9999;
+
+	public const int MaxZoneCount = 9999;
+
+	public const int MaxMaxHp = 9999;
+
+	public const int MaxBlock = 9999;
+
+	public const int MaxShield = 9999;
+
+	public const int MaxMoney = 99999;
+
+	public const int MaxManaComponentValue = 99;
+
+	public const int MaxCounter = 999;
+
+	public const int MaxApplyingLevel = 9999;
+
+	public const int MaxLevel = 999;
+
+	public const int MaxApplyingDuration = 9999;
+
+	public const int MaxDuration = 999;
+
+	public const int MaxApplyingCount = 9999;
+
+	public const int MaxCount = 999;
 
 	public const int ShopToolCardCount = 2;
 

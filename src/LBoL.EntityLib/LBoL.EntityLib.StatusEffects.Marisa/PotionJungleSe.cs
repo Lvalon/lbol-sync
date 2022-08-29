@@ -12,10 +12,10 @@ public sealed class PotionJungleSe : StatusEffect
 {
 	protected override void OnAdded(Unit unit)
 	{
-		ReactOwnerEvent(Battle.Player.TurnEnded, OnPlayerTurnEnded);
+		ReactOwnerEvent(Battle.Player.TurnEnding, OnPlayerTurnEnding);
 	}
 
-	private IEnumerable<BattleAction> OnPlayerTurnEnded(GameEventArgs args)
+	private IEnumerable<BattleAction> OnPlayerTurnEnding(GameEventArgs args)
 	{
 		if (!Battle.BattleShouldEnd)
 		{

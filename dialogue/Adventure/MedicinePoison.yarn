@@ -20,7 +20,7 @@ title: Main
 「铃铃？（记得是在说这堆铃兰吧）」 #line:05cbfe0
 <<optionCard 1 {$sweetPoison}>>
 <<optionCard 2 {$lily}>>
--> 【接过】增加 {$maxhp} 点生命上限，恢复所有生命，厄运：|{$sweetPoisonName}| #line:0bf4fe7
+-> (no English text) #line:0bf4fe7
     {getPlayerName()}从梅蒂欣手里接过了铃兰 #line:0e9f8a6
     <<gainMaxHp {$maxhp}>>
     <<healToMax>>
@@ -29,7 +29,7 @@ title: Main
     （气味好恶心，但不知为何疲劳感一扫而光了） #line:0d37c4e
     <<lEnemyName Medicine>>
     「能帮到你铃铃也开心~」 #line:0e51858
--> 【挑选】失去 {$hpLose} 生命值，获得卡牌|{$lilyName}| #line:05cf379
+-> (no English text) #line:05cf379
     {getPlayerName()}随手挑了朵铃兰 #line:0a83369
     <<damage {$hpLose}>>
     <<shake 3>>

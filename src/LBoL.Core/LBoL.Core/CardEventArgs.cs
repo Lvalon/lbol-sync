@@ -4,7 +4,7 @@ namespace LBoL.Core;
 
 public class CardEventArgs : GameEventArgs
 {
-	public Card Card { get; set; }
+	public Card Card { get; internal set; }
 
 	protected override string GetBaseDebugString()
 	{

@@ -28,8 +28,8 @@ public sealed class DrinkTea : GapOption
 	[UsedImplicitly]
 	internal string AdditionalPowerText { get; set; }
 
-	[UsedImplicitly]
 	[LocalizeProperty(Name = "AdditionalCardReward")]
+	[UsedImplicitly]
 	internal string AdditionalCardRewardText { get; set; }
 
 	protected override string GetBaseDescription()

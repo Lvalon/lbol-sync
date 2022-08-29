@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Cards;
@@ -109,28 +108,25 @@ public class TooltipsLayer : UiPanel
 		sizeDelta.Deconstruct(out var x, out var y);
 		float num = x;
 		float num2 = y;
+		Card singleReferenceCard = GetSingleReferenceCard(card.EnumerateRelativeCards(), card.DebugName);
 		Vector2 tooltipSize;
-		if (card.EnumerateRelativeCards().Count() == 1)
+		if (singleReferenceCard == null)
 		{
-			Card singleReferenceCard = GetSingleReferenceCard(card.EnumerateRelativeCards(), card.DebugName);
-			if (singleReferenceCard != null)
-			{
-				RectTransform rectTransform2 = CreateReferenceCardWidget(rectTransform, singleReferenceCard);
-				(rectTransform2.sizeDelta * 0.85f).Deconstruct(out y, out x);
-				float num3 = y;
-				float num4 = x;
-				float num5 = num + 10f + num3;
-				float num6 = Math.Max(num2, num4);
-				tooltipSize = new Vector2(num5, num6);
-				rectTransform.sizeDelta = new Vector2(num5, num6);
-				rectTransform2.localPosition = new Vector3((0f - (num5 - num3)) / 2f, (num6 - num4) / 2f);
-				entityTooltipWidget.RectTransform.localPosition = new Vector3((num5 - num) / 2f, (num6 - num2) / 2f);
-				goto IL_01a9;
-			}
+			tooltipSize = (rectTransform.sizeDelta = new Vector2(num, num2));
 		}
-		tooltipSize = (rectTransform.sizeDelta = new Vector2(num, num2));
-		goto IL_01a9;
-		IL_01a9:
+		else
+		{
+			RectTransform rectTransform2 = CreateReferenceCardWidget(rectTransform, singleReferenceCard);
+			(rectTransform2.sizeDelta * 0.85f).Deconstruct(out y, out x);
+			float num3 = y;
+			float num4 = x;
+			float num5 = num + 10f + num3;
+			float num6 = Math.Max(num2, num4);
+			tooltipSize = new Vector2(num5, num6);
+			rectTransform.sizeDelta = new Vector2(num5, num6);
+			rectTransform2.localPosition = new Vector3((0f - (num5 - num3)) / 2f, (num6 - num4) / 2f);
+			entityTooltipWidget.RectTransform.localPosition = new Vector3((num5 - num) / 2f, (num6 - num2) / 2f);
+		}
 		TooltipPositioner tooltipPositioner = gameObject.AddComponent<TooltipPositioner>();
 		tooltipPositioner.TargetTransform = source.rectTransform;
 		tooltipPositioner.TooltipPositions = source.TooltipPositions;

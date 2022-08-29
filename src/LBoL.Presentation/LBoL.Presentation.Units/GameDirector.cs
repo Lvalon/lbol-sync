@@ -41,6 +41,8 @@ public class GameDirector : Singleton<GameDirector>
 
 	private static readonly Vector3 KaguyaPosition = new Vector3(4.4f, 0.5f);
 
+	private static bool _enemyMoveOrderVisible;
+
 	[SerializeField]
 	private Transform lore0;
 
@@ -314,6 +316,46 @@ public class GameDirector : Singleton<GameDirector>
 		foreach (UnitView enemyUnitView in Singleton<GameDirector>.Instance.EnemyUnitViews)
 		{
 			enemyUnitView.FadeInStatus();
+		}
+	}
+
+	private static void UpdateEnemyMoveOrder()
+	{
+		if (!_enemyMoveOrderVisible)
+		{
+			return;
+		}
+		foreach (var item in (from enemyView in Enemies
+			let enemy = (EnemyUnit)enemyView.Unit
+			where enemy.IsAlive
+			orderby enemy.MovePriority, enemy.RootIndex
+			select enemyView).ToList().WithIndices())
+		{
+			var (num, _) = item;
+			item.elem.SetMoveOrder(num + 1);
+		}
+	}
+
+	public static void SetEnemyMoveOrderVisible(bool visible)
+	{
+		_enemyMoveOrderVisible = visible;
+		if (visible)
+		{
+			UpdateEnemyMoveOrder();
+			{
+				foreach (UnitView enemy in Enemies)
+				{
+					if (enemy.Unit.IsAlive)
+					{
+						enemy.SetMoveOrderVisible(visible: true);
+					}
+				}
+				return;
+			}
+		}
+		foreach (UnitView enemy2 in Enemies)
+		{
+			enemy2.SetMoveOrderVisible(visible: false);
 		}
 	}
 
@@ -960,8 +1002,14 @@ public class GameDirector : Singleton<GameDirector>
 		EnemyUnit enemyUnit = (EnemyUnit)action.Args.Unit;
 		yield return LoadEnemyAsync(enemyUnit, ActiveFormation).ToCoroutine();
 		RevealEnemy(enemyUnit);
-		GetEnemy(enemyUnit).FadeInStatus();
+		UnitView view = GetEnemy(enemyUnit);
+		view.FadeInStatus();
 		yield return new WaitForSeconds(action.OccupationTime);
+		if (_enemyMoveOrderVisible)
+		{
+			UpdateEnemyMoveOrder();
+			view.SetMoveOrderVisible(visible: true);
+		}
 	}
 
 	private static IEnumerator ForceKillViewer(ForceKillAction action)
@@ -981,6 +1029,7 @@ public class GameDirector : Singleton<GameDirector>
 		{
 			yield return unit.EscapeViewer();
 		}
+		UpdateEnemyMoveOrder();
 	}
 
 	private static IEnumerator InternalDieViewer(DieEventArgs args)
@@ -1018,6 +1067,7 @@ public class GameDirector : Singleton<GameDirector>
 		{
 			yield return item;
 		}
+		UpdateEnemyMoveOrder();
 	}
 
 	private static IEnumerator EnemyDeathPoints(Transform enemyTrans, int red, int bluePoint, int money)
@@ -1166,9 +1216,12 @@ public class GameDirector : Singleton<GameDirector>
 	{
 		StatusEffect effect = action.Args.Effect;
 		UnitView unit = GetUnit(action.Args.Unit);
-		if (unit != null && unit.Unit.IsAlive)
+		if (unit != null)
 		{
-			unit.ShowSePopup(effect.Name, effect.Type, 0, UnitInfoWidget.SePopType.Remove);
+			if (unit.Unit.IsAlive)
+			{
+				unit.ShowSePopup(effect.Name, effect.Type, 0, UnitInfoWidget.SePopType.Remove);
+			}
 			unit.OnRemoveStatusEffect(effect);
 			string unitEffectName = effect.UnitEffectName;
 			if (unitEffectName != null)

@@ -1,6 +1,8 @@
+using System.Collections.Generic;
 using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
+using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Cards;
 
@@ -20,10 +22,16 @@ public sealed class Bingzhilin : ShiningExhibit
 		{
 			return;
 		}
-		NotifyActivating();
-		foreach (Card item in Battle.HandZone.ToList())
+		List<Card> list = Battle.HandZone.Where((Card card) => card.Cost.Any > 0).ToList();
+		if (list.Count > 0)
 		{
-			item.DecreaseTurnCost(Mana);
+			NotifyActivating();
+			Card[] array = list.SampleManyOrAll(Value1, GameRun.BattleRng);
+			foreach (Card obj in array)
+			{
+				obj.NotifyActivating();
+				obj.DecreaseTurnCost(Mana);
+			}
 		}
 	}
 }

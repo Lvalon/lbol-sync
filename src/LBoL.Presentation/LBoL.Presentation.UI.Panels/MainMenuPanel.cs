@@ -39,8 +39,8 @@ public class MainMenuPanel : UiPanel
 	[SerializeField]
 	private Button abandonGameButton;
 
-	[SerializeField]
 	[Header("动画组件引用")]
+	[SerializeField]
 	private Transform mainMenuButtonGroup;
 
 	[SerializeField]
@@ -55,8 +55,8 @@ public class MainMenuPanel : UiPanel
 	[SerializeField]
 	private Image smoke;
 
-	[SerializeField]
 	[Header("EarlyAccess")]
+	[SerializeField]
 	private Button earlyAccessButton;
 
 	[SerializeField]

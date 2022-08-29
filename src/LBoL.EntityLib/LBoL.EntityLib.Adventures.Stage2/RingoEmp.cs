@@ -11,6 +11,8 @@ namespace LBoL.EntityLib.Adventures.Stage2;
 
 public sealed class RingoEmp : Adventure
 {
+	private Card[] tools;
+
 	protected override void InitVariables(IVariableStorage storage)
 	{
 		EmpCard empCard = LBoL.Core.Library.CreateCard<EmpCard>();
@@ -19,18 +21,18 @@ public sealed class RingoEmp : Adventure
 		MarisaForget marisaForget = LBoL.Core.Library.CreateCard<MarisaForget>();
 		storage.SetValue("$forget", marisaForget.Id);
 		storage.SetValue("$forgetName", marisaForget.Name);
-		Card[] shopToolCards = Stage.GetShopToolCards(3);
-		storage.SetValue("$tool1", shopToolCards[0].Id);
-		storage.SetValue("$tool2", shopToolCards[1].Id);
-		storage.SetValue("$tool3", shopToolCards[2].Id);
+		tools = Stage.GetShopToolCards(3);
+		storage.SetValue("$tool1", tools[0].Id);
+		storage.SetValue("$tool2", tools[1].Id);
+		storage.SetValue("$tool3", tools[2].Id);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("dropTools", "")]
+	[UsedImplicitly]
 	public void DropTools()
 	{
-		Card[] shopToolCards = Stage.GetShopToolCards(3);
-		foreach (Card card in shopToolCards)
+		Card[] array = tools;
+		foreach (Card card in array)
 		{
 			Station.Rewards.Add(StationReward.CreateToolCard(card));
 		}

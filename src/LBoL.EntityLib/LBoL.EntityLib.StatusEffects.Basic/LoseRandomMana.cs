@@ -24,18 +24,7 @@ public sealed class LoseRandomMana : StatusEffect
 		ManaGroup value = ManaGroup.Empty;
 		if (Level > 0 && Battle.BattleMana.Amount > 0)
 		{
-			if (Level >= Battle.BattleMana.Amount)
-			{
-				value = Battle.BattleMana;
-			}
-			else
-			{
-				ManaColor[] array = Battle.BattleMana.EnumerateComponents().SampleManyOrAll(Level, GameRun.BattleRng);
-				foreach (ManaColor color in array)
-				{
-					value += ManaGroup.Single(color);
-				}
-			}
+			value = ((Level < Battle.BattleMana.Amount) ? ManaGroup.FromComponents(Battle.BattleMana.EnumerateComponents().SampleManyOrAll(Level, GameRun.BattleRng)) : Battle.BattleMana);
 		}
 		yield return new LoseManaAction(value);
 	}

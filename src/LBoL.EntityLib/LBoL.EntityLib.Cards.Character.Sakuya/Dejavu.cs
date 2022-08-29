@@ -38,5 +38,6 @@ public sealed class Dejavu : Card
 			}
 		}
 		yield return new DrawManyCardAction(Value1);
+		yield return new GainManaAction(Mana);
 	}
 }

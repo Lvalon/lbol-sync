@@ -38,7 +38,8 @@ public sealed class NazrinDetect : Adventure
 	[UsedImplicitly]
 	private void RewardExhibit()
 	{
-		string id = Stage.GetEliteEnemyExhibit().Config.Id;
-		Storage.SetValue("$exhibitReward", id);
+		Exhibit eliteEnemyExhibit = Stage.GetEliteEnemyExhibit();
+		Storage.SetValue("$isSentinel", eliteEnemyExhibit.Config.IsSentinel);
+		Storage.SetValue("$exhibitReward", eliteEnemyExhibit.Config.Id);
 	}
 }

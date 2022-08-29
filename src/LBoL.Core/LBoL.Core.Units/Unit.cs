@@ -323,6 +323,7 @@ public abstract class Unit : GameEntity
 		}
 		effect.Owner = this;
 		effect.TriggerAdding(this);
+		effect.ClampMax();
 		_statusEffects.Add(effect);
 		effect.TriggerAdded(this);
 		return StatusEffectAddResult.Added;
@@ -349,12 +350,17 @@ public abstract class Unit : GameEntity
 
 	private void ClearStatusEffects()
 	{
-		foreach (StatusEffect statusEffect in _statusEffects)
+		foreach (StatusEffect item in _statusEffects.ToList())
 		{
-			statusEffect.Owner = null;
-			statusEffect.TriggerRemoved(this);
+			if (!TryRemoveStatusEffect(item))
+			{
+				Debug.LogError("Cannot clear " + item.DebugName + " on " + DebugName);
+			}
 		}
-		_statusEffects.Clear();
+		if (_statusEffects.Any())
+		{
+			Debug.LogError("Clearing " + DebugName + "'s effect incomplete: [" + string.Join(", ", _statusEffects.Select((StatusEffect e) => e.DebugName)) + "]");
+		}
 	}
 
 	internal DamageInfo MeasureDamage(DamageInfo info)
@@ -433,8 +439,16 @@ public abstract class Unit : GameEntity
 
 	internal void SetMaxHp(int hp, int maxHp)
 	{
-		MaxHp = maxHp;
-		Hp = hp;
+		if (hp < 0)
+		{
+			throw new ArgumentException("Hp cannot be negative", "hp");
+		}
+		if (maxHp < 0)
+		{
+			throw new ArgumentException("Max hp cannot be negative", "maxHp");
+		}
+		MaxHp = Math.Min(maxHp, 9999);
+		Hp = Math.Min(hp, MaxHp);
 	}
 
 	internal int Heal(int healValue)
@@ -446,8 +460,8 @@ public abstract class Unit : GameEntity
 
 	internal (int block, int shield) GainBlockShield(float block, float shield)
 	{
-		int num = block.RoundToInt(MidpointRounding.AwayFromZero);
-		int num2 = shield.RoundToInt(MidpointRounding.AwayFromZero);
+		int num = Math.Min(block.RoundToInt(MidpointRounding.AwayFromZero), 9999 - Block);
+		int num2 = Math.Min(shield.RoundToInt(MidpointRounding.AwayFromZero), 9999 - Shield);
 		Block += num;
 		Shield += num2;
 		return (block: num, shield: num2);

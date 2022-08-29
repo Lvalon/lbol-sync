@@ -367,8 +367,8 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 	[LocalizeProperty(Name = "UpgradedNonbattleDescription", IsRequired = false, IsDecorated = true)]
 	public string UpgradedNonbattleDescription { get; internal set; }
 
-	[UsedImplicitly]
 	[LocalizeProperty(Name = "FlavorText", IsRequired = false)]
+	[UsedImplicitly]
 	public string BaseFlavorText { get; internal set; }
 
 	public string FlavorText => BaseFlavorText?.RuntimeFormat(this);
@@ -1016,7 +1016,6 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		{
 			if (TurnCostDelta.GetValue(singleColor2) < 0)
 			{
-				Debug.Log(singleColor2);
 				num2 -= TurnCostDelta.GetValue(singleColor2);
 			}
 		}
@@ -1163,7 +1162,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
-	protected BattleAction AttackAction(Unit unit, string gunName, DamageInfo damage)
+	protected BattleAction AttackAction(Unit unit, DamageInfo damage, string gunName)
 	{
 		if (Battle.BattleShouldEnd)
 		{
@@ -1178,7 +1177,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 
 	protected BattleAction AttackAction(Unit unit)
 	{
-		return AttackAction(unit, GunName, Damage);
+		return AttackAction(unit, Damage, GunName);
 	}
 
 	protected BattleAction AttackAction(IEnumerable<Unit> units, string gunName, DamageInfo damage)

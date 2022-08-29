@@ -21,7 +21,20 @@ title: Main
     <<convert {escape($desc)}>>
     <<uiSound MoonP>>
     {getPlayerName()}确实感受到，可以轻松地引导一股强大的法力了 #line:0fb491d
+    <<if getPlayerId() == "Sakuya">>
+        <<lPlayerName>>
+        (no English text) #line:0e78dc7
+        <<lEnemyName Patchouli>>
+        (no English text) #line:0725f8e
+    <<endif>>
 -> 【拒绝】无事发生 #line:04eeb1a
-    <<lPlayerName>>
-    「不必了，我目前的状态正好」 #line:04b1f03
+    <<if getPlayerId() == "Sakuya">>
+        <<lPlayerName>>
+        (no English text) #line:01c44c8
+        <<lEnemyName Patchouli>>
+        (no English text) #line:044f4bc
+    <<else>>
+        <<lPlayerName>>
+        「不必了，我目前的状态正好」 #line:04b1f03
+    <<endif>>
 ===

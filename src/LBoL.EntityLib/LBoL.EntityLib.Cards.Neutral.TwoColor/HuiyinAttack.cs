@@ -15,15 +15,18 @@ public sealed class HuiyinAttack : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return AttackAction(selector);
-		SelectHandInteraction interaction = new SelectHandInteraction(0, Value1, Battle.HandZone)
+		if (!Battle.BattleShouldEnd)
 		{
-			Source = this
-		};
-		yield return new InteractionAction(interaction);
-		IReadOnlyList<Card> selectedCards = interaction.SelectedCards;
-		if (selectedCards.Count > 0)
-		{
-			yield return new DiscardManyAction(selectedCards);
+			SelectHandInteraction interaction = new SelectHandInteraction(0, Value1, Battle.HandZone)
+			{
+				Source = this
+			};
+			yield return new InteractionAction(interaction);
+			IReadOnlyList<Card> selectedCards = interaction.SelectedCards;
+			if (selectedCards.Count > 0)
+			{
+				yield return new DiscardManyAction(selectedCards);
+			}
 		}
 	}
 }

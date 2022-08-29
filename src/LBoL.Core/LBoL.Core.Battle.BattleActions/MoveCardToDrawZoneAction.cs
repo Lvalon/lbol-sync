@@ -28,11 +28,18 @@ public class MoveCardToDrawZoneAction : EventBattleAction<CardMovingToDrawZoneEv
 		{
 			if (!Args.IsCanceled)
 			{
-				Battle.MoveCardToDrawZone(Args.Card, Args.DrawZoneTarget);
-				reactor = Args.Card.OnMove(srcZone, CardZone.Draw);
-				if (reactor != null && Args.Card.OnMoveVisual)
+				CancelCause cancelCause = Battle.MoveCardToDrawZone(Args.Card, Args.DrawZoneTarget);
+				if (cancelCause != CancelCause.None)
 				{
-					TransitionType = CardTransitionType.SpecialBegin;
+					Args.ForceCancelBecause(cancelCause);
+				}
+				else
+				{
+					reactor = Args.Card.OnMove(srcZone, CardZone.Draw);
+					if (reactor != null && Args.Card.OnMoveVisual)
+					{
+						TransitionType = CardTransitionType.SpecialBegin;
+					}
 				}
 			}
 		}, hasViewer: true);

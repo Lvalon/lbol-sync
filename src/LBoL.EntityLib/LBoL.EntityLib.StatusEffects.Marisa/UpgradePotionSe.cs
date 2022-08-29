@@ -11,10 +11,10 @@ public sealed class UpgradePotionSe : StatusEffect
 {
 	protected override void OnAdded(Unit unit)
 	{
-		HandleOwnerEvent(Battle.Player.TurnEnding, OnPlayerTurnEnding);
+		HandleOwnerEvent(Battle.Player.TurnEnded, OnPlayerTurnEnded);
 	}
 
-	private void OnPlayerTurnEnding(UnitEventArgs args)
+	private void OnPlayerTurnEnded(UnitEventArgs args)
 	{
 		List<Potion> list = Battle.DrawZone.OfType<Potion>().ToList();
 		list.AddRange(Battle.DiscardZone.OfType<Potion>());

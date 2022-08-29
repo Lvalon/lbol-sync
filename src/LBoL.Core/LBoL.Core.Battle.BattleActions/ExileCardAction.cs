@@ -10,12 +10,23 @@ public sealed class ExileCardAction : EventBattleAction<CardEventArgs>
 
 	public CardZone SourceZone { get; private set; }
 
+	public ExileManyCardAction ManyCardAction { get; private set; }
+
 	public ExileCardAction(Card card)
 	{
 		Args = new CardEventArgs
 		{
 			Card = card
 		};
+	}
+
+	public ExileCardAction(Card card, ExileManyCardAction action)
+	{
+		Args = new CardEventArgs
+		{
+			Card = card
+		};
+		ManyCardAction = action;
 	}
 
 	internal override IEnumerable<Phase> GetPhases()
@@ -27,11 +38,18 @@ public sealed class ExileCardAction : EventBattleAction<CardEventArgs>
 		{
 			if (!Args.IsCanceled)
 			{
-				Battle.ExileCard(Args.Card);
-				reactor = Args.Card.OnExile(SourceZone);
-				if (reactor != null && Args.Card.OnExileVisual)
+				CancelCause cancelCause = Battle.ExileCard(Args.Card);
+				if (cancelCause != CancelCause.None)
 				{
-					TransitionType = CardTransitionType.SpecialBegin;
+					Args.ForceCancelBecause(cancelCause);
+				}
+				else
+				{
+					reactor = Args.Card.OnExile(SourceZone);
+					if (reactor != null && Args.Card.OnExileVisual)
+					{
+						TransitionType = CardTransitionType.SpecialBegin;
+					}
 				}
 			}
 		}, hasViewer: true);

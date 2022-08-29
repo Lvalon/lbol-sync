@@ -37,7 +37,9 @@ public class CardWidget : MonoBehaviour
 
 	private static Dictionary<CardType, Sprite> _typeSpriteTable;
 
-	private bool _initialized;
+	private bool _awaken;
+
+	private bool _lazySetCard;
 
 	private Card _card;
 
@@ -162,57 +164,26 @@ public class CardWidget : MonoBehaviour
 		}
 		set
 		{
-			Initialize();
-			if (_card != null)
+			if (_card != null && isActiveAndEnabled)
 			{
 				RemoveHandlers(_card);
 			}
 			_card = value;
 			if (value != null)
 			{
-				value.PropertyChanged += OnPropertyChanged;
-				Texture texture = ResourcesHelper.TryGetCardImage(value.Id);
-				if ((object)texture != null)
+				if (_awaken)
 				{
-					cardImage.texture = texture;
+					LazySetCard();
 				}
 				else
 				{
-					cardImage.texture = defaultCardImage;
+					_lazySetCard = true;
 				}
-				if (!_card.Config.Illustrator.IsNullOrEmpty())
-				{
-					illustrator.text = _card.Config.Illustrator;
-				}
-				else
-				{
-					illustrator.text = "";
-				}
-				cardIdText.text = _card.GetType().Name;
-				cardIdText.gameObject.SetActive(GameMaster.ShowCardId);
-				otherInfo.text = null;
-				if (!_card.Config.Remake)
-				{
-					otherInfo.text += "Old";
-				}
-				if (_card.Config.IsDebug)
-				{
-					otherInfo.text += "Debug";
-				}
-				otherInfo.gameObject.SetActive(_card.Config.IsDebug || !_card.Config.Remake);
-				unfinished.gameObject.SetActive(_card.Config.Unfinished);
-				illustrator.gameObject.SetActive(GameMaster.ShowIllustrator);
-				_dontShowMana = _card.IsForbidden;
-				costWidget.gameObject.SetActive(!_dontShowMana);
-				SetBgTexture(value);
-				Sprite ownerSprite = GetOwnerSprite(value);
-				cardOwnerIcon.sprite = ownerSprite;
-				cardOwnerIcon.gameObject.SetActive(ownerSprite != null);
-				Sprite typeSprite = GetTypeSprite(value);
-				cardTypeIcon.sprite = typeSprite;
-				cardTypeIcon.gameObject.SetActive(typeSprite != null);
 				_changed = true;
-				AddHandlers(value);
+				if (isActiveAndEnabled)
+				{
+					AddHandlers(value);
+				}
 			}
 		}
 	}
@@ -428,7 +399,12 @@ public class CardWidget : MonoBehaviour
 
 	private void Awake()
 	{
-		Initialize();
+		_rawPath = Utils.GetScenePath(transform);
+		_awaken = true;
+		if (_lazySetCard)
+		{
+			LazySetCard();
+		}
 	}
 
 	private void LateUpdate()
@@ -444,12 +420,20 @@ public class CardWidget : MonoBehaviour
 	{
 		L10nManager.LocaleChanged += OnLocaleChanged;
 		GameMaster.SettingsChanged += OnSettingsChanged;
+		if (_card != null)
+		{
+			AddHandlers(_card);
+		}
 	}
 
 	private void OnDisable()
 	{
 		L10nManager.LocaleChanged -= OnLocaleChanged;
 		GameMaster.SettingsChanged -= OnSettingsChanged;
+		if (_card != null)
+		{
+			RemoveHandlers(_card);
+		}
 		HideTooltip();
 	}
 
@@ -459,16 +443,6 @@ public class CardWidget : MonoBehaviour
 		{
 			RemoveHandlers(_card);
 			_card = null;
-		}
-	}
-
-	private void Initialize()
-	{
-		_rawPath = Utils.GetScenePath(transform);
-		if (!_initialized)
-		{
-			ShowManaHand = false;
-			_initialized = true;
 		}
 	}
 
@@ -512,6 +486,31 @@ public class CardWidget : MonoBehaviour
 		}
 	}
 
+	private void LazySetCard()
+	{
+		if (_card != null)
+		{
+			Texture texture = ResourcesHelper.TryGetCardImage(_card.Id);
+			cardImage.texture = (texture ? texture : defaultCardImage);
+			illustrator.text = ((!_card.Config.Illustrator.IsNullOrEmpty()) ? _card.Config.Illustrator : "");
+			cardIdText.text = _card.GetType().Name;
+			cardIdText.gameObject.SetActive(GameMaster.ShowCardId);
+			otherInfo.text = (_card.Config.IsDebug ? "Debug" : null);
+			otherInfo.gameObject.SetActive(_card.Config.IsDebug);
+			unfinished.gameObject.SetActive(_card.Config.Unfinished);
+			illustrator.gameObject.SetActive(GameMaster.ShowIllustrator);
+			_dontShowMana = _card.IsForbidden;
+			costWidget.gameObject.SetActive(!_dontShowMana);
+			SetBgTexture(_card);
+			Sprite ownerSprite = GetOwnerSprite(_card);
+			cardOwnerIcon.sprite = ownerSprite;
+			cardOwnerIcon.gameObject.SetActive(ownerSprite != null);
+			Sprite typeSprite = GetTypeSprite(_card);
+			cardTypeIcon.sprite = typeSprite;
+			cardTypeIcon.gameObject.SetActive(typeSprite != null);
+		}
+	}
+
 	private void SetBgTexture(Card card)
 	{
 		var (texture, texture2D) = GetBgTexture(card);
@@ -522,11 +521,18 @@ public class CardWidget : MonoBehaviour
 
 	private void OnActivating()
 	{
-		SetActivatingEdge();
-		DOTween.Sequence().Join(transform.DOScale(1.2f, 0.2f)).AppendInterval(0.3f)
-			.Append(transform.DOScale(1f, 0.2f))
-			.SetUpdate(isIndependentUpdate: true)
-			.SetLink(gameObject);
+		if (!this)
+		{
+			Debug.Log("Activating " + _card.DebugName + " error: Widget " + _rawPath + " already destroyed.");
+		}
+		else
+		{
+			SetActivatingEdge();
+			DOTween.Sequence().Join(transform.DOScale(1.2f, 0.2f)).AppendInterval(0.3f)
+				.Append(transform.DOScale(1f, 0.2f))
+				.SetUpdate(isIndependentUpdate: true)
+				.SetLink(gameObject);
+		}
 	}
 
 	private void OnPropertyChanged()

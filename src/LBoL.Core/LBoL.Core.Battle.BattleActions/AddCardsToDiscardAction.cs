@@ -26,10 +26,19 @@ public class AddCardsToDiscardAction : SimpleEventBattleAction<CardsEventArgs>
 
 	protected override void MainPhase()
 	{
+		List<Card> list = new List<Card>();
 		Card[] cards = Args.Cards;
 		foreach (Card card in cards)
 		{
-			Battle.AddCardToDiscard(card);
+			if (Battle.AddCardToDiscard(card) == CancelCause.None)
+			{
+				list.Add(card);
+			}
+		}
+		if (!list.SequenceEqual(Args.Cards))
+		{
+			Args.Cards = list.ToArray();
+			Args.IsModified = true;
 		}
 	}
 

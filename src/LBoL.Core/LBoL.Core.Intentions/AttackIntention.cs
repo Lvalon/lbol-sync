@@ -10,8 +10,8 @@ public sealed class AttackIntention : Intention
 {
 	public override IntentionType Type => IntentionType.Attack;
 
-	[UsedImplicitly]
 	[LocalizeProperty(IsDecorated = true)]
+	[UsedImplicitly]
 	private string MultiDamageDescription { get; set; }
 
 	[UsedImplicitly]

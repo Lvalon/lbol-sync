@@ -18,6 +18,9 @@ public sealed class GameSettingsSaveData
 	[DefaultValue(false)]
 	public bool IsLargeTooltips;
 
+	[DefaultValue(false)]
+	public bool ShowRandomResult;
+
 	[DefaultValue(true)]
 	public bool ShowXCostEmptyUseWarning = true;
 

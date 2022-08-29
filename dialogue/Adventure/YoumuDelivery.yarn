@@ -3,6 +3,7 @@
 // <<declare $hungerName = "">>
 // <<declare $bing = "">>
 // <<declare $bingName = "">>
+// <<declare $tuanziCard = "">>
 // <<declare $desc1 = "">>
 
 title: Main
@@ -14,7 +15,8 @@ title: Main
 <<lEnemyName Youmu>>
 「幽幽子大人要品尝一种她从未吃过的菜式，我很没底，所以准备了两份……」 #line:047fc02
 <<lEnemyName Youmu>>
-「{getPlayerShortName()}小姐，在我呈给幽幽子大人之前，你可以简单试吃一下吗？」 #line:0577ef3
+「{getPlayerShortName()}小姐，在我呈给幽幽子大人之前，你可以帮我试吃一下吗？」 #line:0577ef3
+<<optionRandomCard 1 {$tuanziCard} true>>
 <<optionExhibit 2 {$bing}>>
 <<optionCard 2 {$hunger}>>
 -> 【冰镇三色团】将一张牌变化为已升级的多色牌 #line:0ea45c4
@@ -25,12 +27,12 @@ title: Main
     <<varLine desc1>>
     将一张牌变化为已升级的多色牌 #line:00eb35b
     <<morphDeckCard {escape($desc1)}>>
-    <<morphCards>>
+    <<gainCards {$tuanziCard}>>
     <<lPlayerName>>
     「我觉得这个团子……代表了未来团子界的发展方向！」 #line:0dfa68e
     <<lEnemyName Youmu>>
     「承蒙夸奖~」 #line:0598cdd
--> 【撒丁岛月饼】获得展品|{$bingName}|，厄运：|{$hungerName}| #line:0d7cfde
+-> (no English text) #line:0d7cfde
     <<lPlayerName>>
     「精选上等牛肉混着……团子？这是什么菜，从来没见过欸？」 #line:0528906
     <<lEnemyName Youmu>>
@@ -38,7 +40,7 @@ title: Main
     <<uiSound Bamuman>>
     <<crossfadeAdventureImage "Eat2" 0.2>>
     <<lPlayerName>>
-    「呜哇，太好吃了吧~」\n（与其便宜了幽幽子那厮，不如我……） #line:0815d2b
+    「呜哇，太好吃了吧~」\n（与其便宜了幽幽子那家伙，不如我……） #line:0815d2b
     <<crossfadeAdventureImage "Run" 0.2>>
     <<uiSound Run>>
     {getPlayerShortName()}抢过「撒丁岛月饼」并飞速逃离了现场！ #line:0661ea5

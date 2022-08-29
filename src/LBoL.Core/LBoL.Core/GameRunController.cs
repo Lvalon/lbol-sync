@@ -41,15 +41,15 @@ public sealed class GameRunController
 
 	private bool _cardRewardDecreaseRepeatRare;
 
-	private const float CardRewardDecreaseRepeatRareMultiplier = 0.1f;
+	private const float CardRewardDecreaseRepeatRareMultiplier = 0.01f;
 
-	private const float CardRareFactorDefaultValue = 0.9f;
+	private const float CardRareFactorDefaultValue = 0.85f;
 
 	private const float CardRareFactorIncrement = 0.01f;
 
 	private const float CardNormalAbandonMultiplier = 0.9f;
 
-	private const float CardAllAbandonMultipler = 0.8f;
+	private const float CardAllAbandonMultipler = 0.85f;
 
 	public InteractionViewer InteractionViewer { get; } = new InteractionViewer();
 
@@ -58,6 +58,8 @@ public sealed class GameRunController
 	public GameMode Mode { get; private set; }
 
 	public GameDifficulty Difficulty { get; private set; }
+
+	public PuzzleFlag Puzzles { get; private set; }
 
 	public GameRunStatus Status { get; internal set; }
 
@@ -116,6 +118,8 @@ public sealed class GameRunController
 	public int PlayedSeconds { get; private set; }
 
 	public GameRunStats Stats { get; private set; }
+
+	public HashSet<string> ExtraFlags { get; private set; } = new HashSet<string>();
 
 	public Stage CurrentStage { get; private set; }
 
@@ -248,6 +252,7 @@ public sealed class GameRunController
 		Exhibit initExhibit = startupParameters.InitExhibit;
 		Mode = startupParameters.Mode;
 		Difficulty = startupParameters.Difficulty;
+		Puzzles = startupParameters.Puzzles;
 		_stages = new List<Stage>(startupParameters.Stages);
 		if (_stages.Empty())
 		{
@@ -303,7 +308,7 @@ public sealed class GameRunController
 			}
 		}
 		_cardRewardWeightFactors = new Dictionary<string, float>();
-		_cardRareWeightFactor = 0.9f;
+		_cardRareWeightFactor = 0.85f;
 		foreach (Card item6 in BaseDeck)
 		{
 			item6.GameRun = this;
@@ -927,14 +932,14 @@ public sealed class GameRunController
 		return uniqueRandomPool;
 	}
 
-	internal Card[] GetRewardCards(CardWeightTable charaWeightTable, CardWeightTable friendWeightTable, CardWeightTable neutralWeightTable, CardWeightTable weightTable, int count)
+	internal Card[] GetRewardCards(CardWeightTable charaWeightTable, CardWeightTable friendWeightTable, CardWeightTable neutralWeightTable, CardWeightTable weightTable, int count, bool isBossReward = false)
 	{
 		if (_cardRewardDecreaseRepeatRare)
 		{
-			charaWeightTable = ModifyRare(charaWeightTable, 0.1f);
-			friendWeightTable = ModifyRare(friendWeightTable, 0.1f);
-			neutralWeightTable = ModifyRare(neutralWeightTable, 0.1f);
-			weightTable = ModifyRare(weightTable, 0.1f);
+			charaWeightTable = ModifyRare(charaWeightTable, 0.01f);
+			friendWeightTable = ModifyRare(friendWeightTable, 0.01f);
+			neutralWeightTable = ModifyRare(neutralWeightTable, 0.01f);
+			weightTable = ModifyRare(weightTable, 0.01f);
 			_cardRewardDecreaseRepeatRare = false;
 		}
 		List<Card> cards = new List<Card>();
@@ -945,23 +950,35 @@ public sealed class GameRunController
 		}
 		if (count > 1)
 		{
+			if (cards.Any((Card c) => c.Config.Rarity == Rarity.Rare && !isBossReward))
+			{
+				friendWeightTable = ModifyRare(friendWeightTable, 0f);
+			}
 			Card[] collection2 = RollCards(CardRng, friendWeightTable, 1, BaseMana, RewardAndShopCardColorLimitFlag == 0, applyFactors: true, ensureCount: false, (CardConfig config) => config.Id != cards[0].Id);
 			cards.AddRange(collection2);
 		}
 		if (count > 2)
 		{
+			if (cards.Any((Card c) => c.Config.Rarity == Rarity.Rare && !isBossReward))
+			{
+				neutralWeightTable = ModifyRare(neutralWeightTable, 0f);
+			}
 			Card[] collection3 = RollCards(CardRng, neutralWeightTable, 1, BaseMana, RewardAndShopCardColorLimitFlag == 0);
 			cards.AddRange(collection3);
 		}
 		if (count > 3)
 		{
+			if (cards.Any((Card c) => c.Config.Rarity == Rarity.Rare && !isBossReward))
+			{
+				weightTable = ModifyRare(weightTable, 0f);
+			}
 			Card[] collection4 = RollCards(CardRng, weightTable, count - 3, BaseMana, RewardAndShopCardColorLimitFlag == 0, applyFactors: true, ensureCount: false, (CardConfig config) => cards.All((Card c) => c.Id != config.Id));
 			cards.AddRange(collection4);
 		}
 		if (cards.Any((Card c) => c.Config.Rarity == Rarity.Rare))
 		{
 			_cardRewardDecreaseRepeatRare = true;
-			_cardRareWeightFactor = 0.9f;
+			_cardRareWeightFactor = 0.85f;
 		}
 		else
 		{
@@ -1291,6 +1308,7 @@ public sealed class GameRunController
 
 	internal void InternalGainMoney(int money)
 	{
+		money = Math.Min(money, 99999 - Money);
 		Money += money;
 	}
 
@@ -1335,22 +1353,30 @@ public sealed class GameRunController
 			Cards = cards.ToArray()
 		};
 		DeckCardsAdding.Execute(e);
-		if (!e.IsCanceled)
+		if (e.IsCanceled)
 		{
-			e.CanCancel = false;
-			Card[] cards2 = e.Cards;
-			foreach (Card card in cards2)
-			{
-				UpgradeNewDeckCardOnFlags(card);
-				card.GameRun = this;
-				card.InstanceId = ++_deckCardInstanceId;
-				BaseDeck.Add(card);
-				CardRevealed?.Invoke(card);
-			}
-			BaseDeck.Sort(Card.CompareCard);
-			DeckCardsAdded.Execute(e);
-			VisualTrigger?.OnAddDeckCards(e.Cards, triggerVisual, sourceData);
+			return;
 		}
+		e.CanCancel = false;
+		List<Card> list = new List<Card>();
+		Card[] cards2 = e.Cards;
+		foreach (Card card in cards2)
+		{
+			UpgradeNewDeckCardOnFlags(card);
+			card.GameRun = this;
+			card.InstanceId = ++_deckCardInstanceId;
+			BaseDeck.Add(card);
+			CardRevealed?.Invoke(card);
+			list.Add(card);
+			if (BaseDeck.Count == 9999)
+			{
+				break;
+			}
+		}
+		e.Cards = list.ToArray();
+		BaseDeck.Sort(Card.CompareCard);
+		DeckCardsAdded.Execute(e);
+		VisualTrigger?.OnAddDeckCards(e.Cards, triggerVisual, sourceData);
 	}
 
 	public Card GetDeckCardByInstanceId(int instanceId)
@@ -1471,6 +1497,11 @@ public sealed class GameRunController
 
 	public IEnumerator GainExhibitRunner(Exhibit exhibit, bool triggerVisual = false, [MaybeNull] VisualSourceData exhibitSource = null)
 	{
+		if (exhibit.IsSentinel)
+		{
+			Debug.LogError("Cannot gain sentinel exhibit " + exhibit.DebugName);
+			yield break;
+		}
 		if (Player.HasExhibit(exhibit.GetType()))
 		{
 			throw new ArgumentException("Cannot add duplicated Exhibit.", "exhibit");
@@ -1568,7 +1599,7 @@ public sealed class GameRunController
 				{
 					value = 1f;
 				}
-				_cardRewardWeightFactors[card.Id] = value * 0.8f;
+				_cardRewardWeightFactors[card.Id] = value * 0.85f;
 			}
 		}
 		RewardAbandoned.Execute(new GameEventArgs
@@ -1591,9 +1622,9 @@ public sealed class GameRunController
 	internal IEnumerator BuyExhibitRunner(ShopItem<Exhibit> exhibitItem, VisualSourceData sourceData)
 	{
 		exhibitItem.IsSoldOut = true;
-		yield return GainExhibitRunner(exhibitItem.Content, triggerVisual: true, sourceData);
 		Stats.ShopConsumed += exhibitItem.Price;
 		ConsumeMoney(exhibitItem.Price);
+		yield return GainExhibitRunner(exhibitItem.Content, triggerVisual: true, sourceData);
 	}
 
 	public void CustomVisual(string visualName, bool triggerVisual)
@@ -1614,6 +1645,7 @@ public sealed class GameRunController
 			IsNormalEndFinished = IsNormalEndFinished,
 			Mode = Mode,
 			Difficulty = Difficulty,
+			Puzzles = Puzzles,
 			RootSeed = RootSeed,
 			RootRng = RootRng.State,
 			StationRng = StationRng.State,
@@ -1706,6 +1738,7 @@ public sealed class GameRunController
 		gameRunSaveData.AdventureHistory = AdventureHistory.Select((Type t) => t.Name).ToList();
 		gameRunSaveData.PlayedSeconds = PlayedSeconds;
 		gameRunSaveData.Stats = Stats;
+		gameRunSaveData.ExtraFlags = ExtraFlags;
 		return gameRunSaveData;
 	}
 
@@ -1869,6 +1902,7 @@ public sealed class GameRunController
 		}
 		gameRunController.PlayedSeconds = data.PlayedSeconds;
 		gameRunController.Stats = data.Stats;
+		gameRunController.ExtraFlags = data.ExtraFlags.ToHashSet();
 		return gameRunController;
 		static string EnemyGroupConverter(string s)
 		{

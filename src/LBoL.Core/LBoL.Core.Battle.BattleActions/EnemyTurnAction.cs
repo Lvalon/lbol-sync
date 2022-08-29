@@ -16,9 +16,6 @@ public class EnemyTurnAction : SimpleAction
 	{
 		yield return CreatePhase("Flow", () =>
 		{
-			EnemyUnit enemy = Enemy;
-			int turnCounter = enemy.TurnCounter + 1;
-			enemy.TurnCounter = turnCounter;
 			React(new StartEnemyTurnAction(Enemy));
 			React(new Reactor(Enemy.GetActions()), Enemy, ActionCause.EnemyAction);
 			React(new EndEnemyTurnAction(Enemy));

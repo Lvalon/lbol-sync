@@ -19,7 +19,7 @@ public class GainManaAction : SimpleEventBattleAction<ManaEventArgs>
 
 	protected override void MainPhase()
 	{
-		Battle.GainMana(Args.Value);
+		Args.Value = Battle.GainMana(Args.Value);
 	}
 
 	protected override void PostEventPhase()

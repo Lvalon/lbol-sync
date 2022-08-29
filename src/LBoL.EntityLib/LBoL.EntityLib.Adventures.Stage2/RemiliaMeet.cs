@@ -30,8 +30,8 @@ public sealed class RemiliaMeet : Adventure
 		storage.SetValue("$yuHangfuName", yuhangfu.Name);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("replace", "")]
+	[UsedImplicitly]
 	public void Replace()
 	{
 		List<Card> list = new List<Card>();
@@ -55,8 +55,8 @@ public sealed class RemiliaMeet : Adventure
 		GameRun.AddDeckCards(list2, triggerVisual: true);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("deal", "")]
+	[UsedImplicitly]
 	public void Deal()
 	{
 		GameRun.LoseExhibit(GameRun.Player.GetExhibit<Yuhangfu>());

@@ -61,7 +61,11 @@ public sealed class WindGodLake : NormalStageBase
 	{
 		if (AdventureHistory.Count == 0)
 		{
-			return new Type[1] { typeof(MiyoiBartender) }.Sample(GameRun.StationRng);
+			return new Type[2]
+			{
+				typeof(MiyoiBartender),
+				typeof(WatatsukiPurify)
+			}.Sample(GameRun.StationRng);
 		}
 		return base.GetAdventure();
 	}

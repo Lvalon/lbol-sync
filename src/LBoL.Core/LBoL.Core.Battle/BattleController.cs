@@ -431,8 +431,13 @@ public class BattleController
 		card.Zone = CardZone.PlayArea;
 	}
 
-	internal void Discard(Card card)
+	internal CancelCause Discard(Card card)
 	{
+		if (_discardZone.Count >= 9999)
+		{
+			NotifyMessage(BattleMessage.ZoneFull);
+			return CancelCause.ZoneFull;
+		}
 		CardZone zone = card.Zone;
 		(zone switch
 		{
@@ -450,10 +455,16 @@ public class BattleController
 			card.OnLeaveHand();
 		}
 		card.Zone = CardZone.Discard;
+		return CancelCause.None;
 	}
 
-	internal void ExileCard(Card card)
+	internal CancelCause ExileCard(Card card)
 	{
+		if (_exileZone.Count >= 9999)
+		{
+			NotifyMessage(BattleMessage.ZoneFull);
+			return CancelCause.ZoneFull;
+		}
 		CardZone zone = card.Zone;
 		(zone switch
 		{
@@ -471,6 +482,7 @@ public class BattleController
 			card.OnLeaveHand();
 		}
 		card.Zone = CardZone.Exile;
+		return CancelCause.None;
 	}
 
 	internal static void MoveCardCheck(Card card, CardZone dstZone)
@@ -518,6 +530,11 @@ public class BattleController
 			CardZone.Exile => _exileZone, 
 			_ => throw new ArgumentOutOfRangeException("dstZone", dstZone, null), 
 		};
+		if (list2.Count >= 9999)
+		{
+			NotifyMessage(BattleMessage.ZoneFull);
+			return CancelCause.ZoneFull;
+		}
 		list.Remove(card);
 		list2.Add(card);
 		if ((zone == CardZone.Hand || zone == CardZone.PlayArea) && (dstZone == CardZone.Exile || dstZone == CardZone.Discard))
@@ -528,9 +545,14 @@ public class BattleController
 		return CancelCause.None;
 	}
 
-	internal void MoveCardToDrawZone(Card card, DrawZoneTarget target)
+	internal CancelCause MoveCardToDrawZone(Card card, DrawZoneTarget target)
 	{
 		CardZone zone = card.Zone;
+		if (_drawZone.Count >= 9999)
+		{
+			NotifyMessage(BattleMessage.ZoneFull);
+			return CancelCause.ZoneFull;
+		}
 		(zone switch
 		{
 			CardZone.None => throw new InvalidOperationException("Cannot move new card " + card.DebugName + " to draw zone, use AddCardsToDrawZoneAction instead"), 
@@ -554,13 +576,19 @@ public class BattleController
 			card.OnLeaveHand();
 		}
 		card.Zone = CardZone.Draw;
+		return CancelCause.None;
 	}
 
-	internal void AddCardToDrawZone(Card card, DrawZoneTarget target)
+	internal CancelCause AddCardToDrawZone(Card card, DrawZoneTarget target)
 	{
 		if (card.Zone != CardZone.None)
 		{
 			throw new InvalidOperationException(string.Format("Cannot add {0} from {1} to draw zone, use {2} instead", card.DebugName, card.Zone, "MoveCardToDrawZoneAction"));
+		}
+		if (_drawZone.Count >= 9999)
+		{
+			NotifyMessage(BattleMessage.ZoneFull);
+			return CancelCause.ZoneFull;
 		}
 		int index = target switch
 		{
@@ -575,9 +603,10 @@ public class BattleController
 		card.Zone = CardZone.Draw;
 		card.EnterBattle(this);
 		GameRun.RevealCard(card);
+		return CancelCause.None;
 	}
 
-	internal bool AddCardToHand(Card card)
+	internal CancelCause AddCardToHand(Card card)
 	{
 		if (card.Zone != CardZone.None)
 		{
@@ -586,7 +615,7 @@ public class BattleController
 		if (_handZone.Count >= 10)
 		{
 			NotifyMessage(BattleMessage.HandFull);
-			return false;
+			return CancelCause.HandFull;
 		}
 		_handZone.Add(card);
 		card.GameRun = GameRun;
@@ -594,14 +623,19 @@ public class BattleController
 		card.Zone = CardZone.Hand;
 		card.EnterBattle(this);
 		GameRun.RevealCard(card);
-		return true;
+		return CancelCause.None;
 	}
 
-	internal void AddCardToDiscard(Card card)
+	internal CancelCause AddCardToDiscard(Card card)
 	{
 		if (card.Zone != CardZone.None)
 		{
 			throw new InvalidOperationException(string.Format("Cannot add {0} from {1} to discard zone, use {2} or other actions instead", card.DebugName, card.Zone, "MoveCardAction"));
+		}
+		if (_discardZone.Count >= 9999)
+		{
+			NotifyMessage(BattleMessage.ZoneFull);
+			return CancelCause.ZoneFull;
 		}
 		_discardZone.Add(card);
 		card.GameRun = GameRun;
@@ -609,13 +643,19 @@ public class BattleController
 		card.Zone = CardZone.Discard;
 		card.EnterBattle(this);
 		GameRun.RevealCard(card);
+		return CancelCause.None;
 	}
 
-	internal void AddCardToExile(Card card)
+	internal CancelCause AddCardToExile(Card card)
 	{
 		if (card.Zone != CardZone.None)
 		{
 			throw new InvalidOperationException(string.Format("Cannot add {0} from {1} to exile zone, use {2} or other actions instead", card.DebugName, card.Zone, "MoveCardAction"));
+		}
+		if (_exileZone.Count >= 9999)
+		{
+			NotifyMessage(BattleMessage.ZoneFull);
+			return CancelCause.ZoneFull;
 		}
 		_exileZone.Add(card);
 		card.GameRun = GameRun;
@@ -623,6 +663,7 @@ public class BattleController
 		card.Zone = CardZone.Exile;
 		card.EnterBattle(this);
 		GameRun.RevealCard(card);
+		return CancelCause.None;
 	}
 
 	internal void RemoveCard(Card card)
@@ -735,14 +776,14 @@ public class BattleController
 			{
 				continue;
 			}
-			if (target.IsExtraTurn)
+			if (target.HasStatusEffect<ExtraTurn>())
 			{
-				if (!statusEffect.Config.DurationDecreaseTiming.HasFlag(DurationDecreaseTiming.ExtraTurnEnd))
+				if (!statusEffect.Config.DurationDecreaseTiming.HasFlag(DurationDecreaseTiming.EndTurnForExtra))
 				{
 					continue;
 				}
 			}
-			else if (!statusEffect.Config.DurationDecreaseTiming.HasFlag(DurationDecreaseTiming.NormalTurnEnd))
+			else if (!statusEffect.Config.DurationDecreaseTiming.HasFlag(DurationDecreaseTiming.EndTurnForRound))
 			{
 				continue;
 			}
@@ -859,17 +900,12 @@ public class BattleController
 		enemy.ClearIntentions();
 	}
 
-	internal void GainMana(ManaGroup group)
+	internal ManaGroup GainMana(ManaGroup group)
 	{
-		ManaGroup battleMana = BattleMana + group;
-		if (battleMana.Amount > 1000)
-		{
-			Debug.LogWarning("Battle mana limit exceeded");
-		}
-		else
-		{
-			BattleMana = battleMana;
-		}
+		ManaGroup manaGroup = (BattleMana + group).ClampComponentMax(99);
+		ManaGroup result = manaGroup - BattleMana;
+		BattleMana = manaGroup;
+		return result;
 	}
 
 	internal ManaGroup LoseMana(ManaGroup group)
@@ -879,7 +915,7 @@ public class BattleController
 		return battleMana - BattleMana;
 	}
 
-	internal bool ConvertMana(ManaGroup input, ManaGroup output, bool allowPartial, out ManaGroup resultInput)
+	internal bool ConvertMana(ManaGroup input, ManaGroup output, bool allowPartial, out ManaGroup resultInput, out ManaGroup resultOutput)
 	{
 		ManaGroup battleMana = BattleMana;
 		ManaGroup manaGroup = battleMana - input;
@@ -889,12 +925,14 @@ public class BattleController
 			{
 				Debug.LogError($"[Battle] Cannot convert mana ({input} => {output}): available = {battleMana}");
 				resultInput = ManaGroup.Empty;
+				resultOutput = ManaGroup.Empty;
 				return false;
 			}
 			manaGroup = manaGroup.Corrected;
 		}
 		resultInput = battleMana - manaGroup;
-		BattleMana = manaGroup + output;
+		BattleMana = (manaGroup + output).ClampComponentMax(99);
+		resultOutput = BattleMana - manaGroup;
 		return true;
 	}
 
@@ -1021,6 +1059,10 @@ public class BattleController
 
 	internal StatusEffectAddResult? TryAddStatusEffect(Unit target, StatusEffect effect)
 	{
+		if (BattleShouldEnd)
+		{
+			Debug.LogWarning("Adding " + effect.DebugName + " to " + target.DebugName + " while battle should end, may cause problems");
+		}
 		effect.GameRun = GameRun;
 		StatusEffectAddResult? result = target.TryAddStatusEffect(effect);
 		if (result.HasValue)
@@ -1092,9 +1134,10 @@ public class BattleController
 		return (power: 0, bluePoint: 0);
 	}
 
-	internal void Escape(Unit unit)
+	internal void Escape(EnemyUnit unit)
 	{
-		((unit as EnemyUnit) ?? throw new InvalidOperationException("[BattleController] Cannot let non-enemy unit " + unit.DebugName + " escape")).Status = UnitStatus.Escaped;
+		unit.Escape();
+		unit.Status = UnitStatus.Escaped;
 	}
 
 	internal void InstantWin()
@@ -1193,13 +1236,32 @@ public class BattleController
 		EnemyUnit[] array2 = array;
 		foreach (EnemyUnit enemy in array2)
 		{
+			bool flag = false;
 			while (!BattleShouldEnd && !enemy.IsDead)
 			{
+				int turnCounter = enemy.TurnCounter + 1;
+				enemy.TurnCounter = turnCounter;
+				enemy.IsExtraTurn = flag;
+				if (flag)
+				{
+					ExtraTurn statusEffect = enemy.GetStatusEffect<ExtraTurn>();
+					if (statusEffect.Level == 1)
+					{
+						yield return ResolveAction(new RemoveStatusEffectAction(statusEffect));
+					}
+					else
+					{
+						turnCounter = statusEffect.Level - 1;
+						statusEffect.Level = turnCounter;
+					}
+					enemy.UpdateTurnMoves();
+				}
 				yield return ResolveAction(new EnemyTurnAction(enemy), "EnemyTurn: " + enemy.Name);
 				if (!enemy.HasStatusEffect<ExtraTurn>())
 				{
 					break;
 				}
+				flag = true;
 			}
 		}
 		if (!BattleShouldEnd)

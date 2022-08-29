@@ -50,8 +50,8 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 
 	private const int CardsPerRow = 5;
 
-	[Header("分页栏引用")]
 	[SerializeField]
+	[Header("分页栏引用")]
 	private Toggle cardsPanelToggle;
 
 	[SerializeField]
@@ -60,8 +60,8 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	[SerializeField]
 	private Button returnButton;
 
-	[Header("卡牌面板引用")]
 	[SerializeField]
+	[Header("卡牌面板引用")]
 	private RectTransform cardsRoot;
 
 	[SerializeField]
@@ -82,8 +82,8 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	[SerializeField]
 	private TextMeshProUGUI cardCountText;
 
-	[SerializeField]
 	[Header("展品面板引用")]
+	[SerializeField]
 	private RectTransform exhibitsRoot;
 
 	[SerializeField]
@@ -119,8 +119,8 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	[SerializeField]
 	private MuseumExhibitTooltip museumExhibitTooltip;
 
-	[Header("敌人面板引用")]
 	[SerializeField]
+	[Header("敌人面板引用")]
 	private RectTransform enemiesRoot;
 
 	[FormerlySerializedAs("exhibitwidgetSpaceX")]
@@ -162,6 +162,8 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	private const string NEUTRAL_CHARACTER = "Neutral";
 
 	private bool _initialization;
+
+	private bool _isLocaleChanged;
 
 	private CanvasGroup _canvasGroup;
 
@@ -209,7 +211,9 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	{
 		_characterFilterList.Add("Neutral", characterToggleTemplate);
 		characterToggleTemplate.GetComponent<CharacterToggleWidget>().SetCharacter("Tooltip.EntityTitle.Neutral".Localize(), portraitList["Neutral"], isSelectable: true);
-		foreach (PlayerUnitConfig item2 in PlayerUnitConfig.AllConfig())
+		foreach (PlayerUnitConfig item2 in from player in PlayerUnitConfig.AllConfig()
+			orderby player.Order
+			select player)
 		{
 			PlayerUnit playerUnit = Library.CreatePlayerUnit(item2.Id);
 			Toggle toggle = UnityEngine.Object.Instantiate(characterToggleTemplate, characterToggleLayout);
@@ -265,6 +269,17 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		{
 			_exhibitLabelDic[num2].GetComponentInChildren<TextMeshProUGUI>().text = $"Museum.ExhibitType.T{num2}".Localize();
 		}
+		foreach (KeyValuePair<string, Toggle> characterFilter in _characterFilterList)
+		{
+			if (characterFilter.Key == "Neutral")
+			{
+				characterFilter.Value.GetComponent<CharacterToggleWidget>().SetCharacter("Tooltip.EntityTitle.Neutral".Localize(), portraitList["Neutral"], isSelectable: true);
+				continue;
+			}
+			PlayerUnit playerUnit = Library.CreatePlayerUnit(characterFilter.Key);
+			characterFilter.Value.GetComponent<CharacterToggleWidget>().SetCharacter(playerUnit.Name, portraitList[characterFilter.Key], playerUnit.Config.IsSelectable);
+		}
+		_isLocaleChanged = true;
 	}
 
 	private void SetExhibitWidgetPositionAnim()
@@ -407,6 +422,11 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		else
 		{
 			flag = true;
+		}
+		if (_isLocaleChanged)
+		{
+			flag = true;
+			_isLocaleChanged = false;
 		}
 		if (flag)
 		{

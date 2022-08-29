@@ -31,8 +31,8 @@ public sealed class SatoriCounseling : Adventure
 		};
 	}
 
-	[RuntimeCommand("library", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("library", "")]
 	public IEnumerator Library(string description)
 	{
 		Card[] cards = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(new RarityWeightTable(1.5f, 1f, 0f, 0f), OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), 20);

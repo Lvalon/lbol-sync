@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
+using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle.Interactions;
 using LBoL.Core.Cards;
@@ -31,7 +32,7 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 	private Image portrait;
 
 	[SerializeField]
-	private List<Sprite> characterPortraits;
+	private AssociationList<string, Sprite> characterPortraits;
 
 	private int _currentCharacterIndex;
 
@@ -65,7 +66,7 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 		if (order != _currentCharacterIndex)
 		{
 			_currentCharacterIndex = order;
-			portrait.sprite = characterPortraits[order];
+			portrait.sprite = characterPortraits[GameRun.Player.Config.Id];
 		}
 		portrait.rectTransform.DOLocalMoveX(-400f, 0.3f).From(-1400f).SetEase(Ease.OutCubic);
 		deckWidget.SetTitle(payload.Name, payload.Description);

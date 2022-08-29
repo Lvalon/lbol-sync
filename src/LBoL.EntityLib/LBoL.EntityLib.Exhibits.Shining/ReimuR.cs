@@ -18,7 +18,10 @@ public sealed class ReimuR : ShiningExhibit
 	private IEnumerable<BattleAction> OnEnemyDied(DieEventArgs arg)
 	{
 		NotifyActivating();
-		yield return new ApplyStatusEffectAction<Firepower>(Owner, Value1);
+		if (!Battle.BattleShouldEnd)
+		{
+			yield return new ApplyStatusEffectAction<Firepower>(Owner, Value1);
+		}
 		yield return new HealAction(Owner, Owner, Value2);
 	}
 }

@@ -40,12 +40,20 @@ public sealed class MoonPurify : Card
 			}
 			yield break;
 		}
-		List<Card> list = Battle.HandZone.Where((Card hand) => hand != this && !hand.IsPurified).ToList();
+		List<Card> list = Battle.HandZone.Where((Card card4) => !card4.IsPurified && card4.Cost.HasTrivial).ToList();
 		if (list.Count > 0)
 		{
 			Card card2 = list.Sample(GameRun.BattleRng);
 			card2.NotifyActivating();
 			card2.IsPurified = true;
+			yield break;
+		}
+		List<Card> list2 = Battle.HandZone.Where((Card card4) => !card4.IsPurified).ToList();
+		if (list2.Count > 0)
+		{
+			Card card3 = list2.Sample(GameRun.BattleRng);
+			card3.NotifyActivating();
+			card3.IsPurified = true;
 		}
 	}
 }

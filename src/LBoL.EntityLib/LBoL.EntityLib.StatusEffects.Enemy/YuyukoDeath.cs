@@ -11,6 +11,8 @@ namespace LBoL.EntityLib.StatusEffects.Enemy;
 [UsedImplicitly]
 public sealed class YuyukoDeath : StatusEffect
 {
+	public override string UnitEffectName => "YuyukoDeath";
+
 	protected override void OnAdded(Unit unit)
 	{
 		ReactOwnerEvent(Owner.TurnEnding, OnOwnerTurnEnding);
@@ -22,6 +24,7 @@ public sealed class YuyukoDeath : StatusEffect
 		if (!Battle.BattleShouldEnd)
 		{
 			NotifyActivating();
+			yield return PerformAction.Effect(Owner, "YuyukoDeathHit");
 			yield return new DamageAction(Owner, Owner, DamageInfo.HpLose(Level));
 		}
 	}

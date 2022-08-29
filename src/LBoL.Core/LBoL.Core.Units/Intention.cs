@@ -25,6 +25,11 @@ public abstract class Intention
 
 	public event Action Activating;
 
+	public void Relocalize()
+	{
+		TypeFactory<Intention>.Localize(this);
+	}
+
 	internal Intention SetSource(EnemyUnit unit)
 	{
 		Source = unit;

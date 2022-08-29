@@ -19,6 +19,9 @@ public class MapTransition : UiTransition
 	[SerializeField]
 	private RectTransform scroll;
 
+	[SerializeField]
+	private CanvasGroup bg;
+
 	private float _tweenValue;
 
 	private Sequence Sequence { get; set; }
@@ -58,6 +61,10 @@ public class MapTransition : UiTransition
 			{
 				TweenValue = x;
 			}, 0f, duration).From(1f).SetEase(ease));
+			if (bg != null)
+			{
+				sequence.Append(bg.DOFade(0f, 0.2f));
+			}
 		}
 		else
 		{
@@ -66,6 +73,10 @@ public class MapTransition : UiTransition
 			{
 				TweenValue = x;
 			}, 1f, duration).From(0f).SetEase(ease));
+			if (bg != null)
+			{
+				sequence.Join(bg.DOFade(1f, 0.2f));
+			}
 		}
 		sequence.SetUpdate(isIndependentUpdate: true).OnComplete(() =>
 		{

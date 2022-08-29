@@ -9,6 +9,7 @@ using LBoL.Core.Adventures;
 using LBoL.Core.Battle.Interactions;
 using LBoL.Core.Cards;
 using LBoL.Core.Randoms;
+using Yarn;
 
 namespace LBoL.EntityLib.Adventures.Stage1;
 
@@ -19,12 +20,19 @@ public sealed class EternityAscension : Adventure
 	{
 		public float WeightFor(Type type, GameRunController gameRun)
 		{
-			if (gameRun.BaseDeck.Count((Card c) => c.CanUpgrade) > 0 && gameRun.BaseDeck.Count > 1)
+			if (gameRun.BaseDeck.Count((Card c) => c.CanUpgrade) > 0 && gameRun.BaseDeckWithOutUnremovable.Count((Card c) => c.CardType != CardType.Misfortune && c.CardType != CardType.Status) > 1)
 			{
 				return 1f;
 			}
 			return 0f;
 		}
+	}
+
+	protected override void InitVariables(IVariableStorage storage)
+	{
+		Card[] array = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(new RarityWeightTable(1f, 0.6f, 0.06f, 0f), OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), 2);
+		storage.SetValue("$card1", array[0].Id);
+		storage.SetValue("$card2", array[1].Id);
 	}
 
 	[UsedImplicitly]
@@ -45,8 +53,5 @@ public sealed class EternityAscension : Adventure
 		yield return GameRun.InteractionViewer.View(interaction);
 		IReadOnlyList<Card> selectedCards = interaction.SelectedCards;
 		GameRun.RemoveDeckCards(selectedCards, triggerVisual: true);
-		Card[] array = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(new RarityWeightTable(1f, 0.6f, 0.06f, 0f), OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), 2);
-		Storage.SetValue("$card1", array[0].Id);
-		Storage.SetValue("$card2", array[1].Id);
 	}
 }

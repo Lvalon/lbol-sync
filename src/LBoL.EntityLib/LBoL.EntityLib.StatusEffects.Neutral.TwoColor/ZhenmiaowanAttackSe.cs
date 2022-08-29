@@ -15,8 +15,8 @@ public sealed class ZhenmiaowanAttackSe : StatusEffect
 {
 	public ManaGroup Mana => ManaGroup.Anys(1);
 
-	[UsedImplicitly]
 	[LocalizeProperty(IsDecorated = true)]
+	[UsedImplicitly]
 	private string ExtraDescription { get; set; }
 
 	protected override string GetBaseDescription()

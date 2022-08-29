@@ -140,13 +140,14 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 			{
 				throw new InvalidOperationException("<" + DebugName + "> has no level");
 			}
-			if (_level != value)
+			if (value < 0)
 			{
-				if (value < 0)
-				{
-					throw new ArgumentException($"Negative level '{value}' for {DebugName}");
-				}
-				_level = value;
+				throw new ArgumentException($"Negative level '{value}' for {DebugName}");
+			}
+			int num = Math.Min(value, 999);
+			if (_level != num)
+			{
+				_level = num;
 				NotifyChanged();
 			}
 		}
@@ -170,13 +171,14 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 			{
 				throw new InvalidOperationException("<" + DebugName + "> has no count");
 			}
-			if (_count != value)
+			if (value < 0)
 			{
-				if (value < 0)
-				{
-					throw new ArgumentException($"Negative count '{value}' for {DebugName}");
-				}
-				_count = value;
+				throw new ArgumentException($"Negative count '{value}' for {DebugName}");
+			}
+			int num = Math.Min(value, 999);
+			if (_count != num)
+			{
+				_count = num;
 				NotifyChanged();
 			}
 		}
@@ -213,13 +215,14 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 			{
 				throw new InvalidOperationException("<" + DebugName + "> has no duration");
 			}
-			if (_duration != value)
+			if (value < 0)
 			{
-				if (value < 0)
-				{
-					throw new ArgumentException($"Negative duration '{value}' for {DebugName}");
-				}
-				_duration = value;
+				throw new ArgumentException($"Negative duration '{value}' for {DebugName}");
+			}
+			int num = Math.Min(value, 999);
+			if (_duration != num)
+			{
+				_duration = num;
 				NotifyChanged();
 			}
 		}
@@ -283,6 +286,21 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 		TypeFactory<StatusEffect>.Localize(this);
 	}
 
+	internal void SetInitLevel(int level)
+	{
+		_level = level;
+	}
+
+	internal void SetInitCount(int count)
+	{
+		_count = count;
+	}
+
+	internal void SetInitDuration(int duration)
+	{
+		_duration = duration;
+	}
+
 	public virtual bool Stack(StatusEffect other)
 	{
 		if (!IsStackable)
@@ -316,7 +334,7 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 		{
 			_level = Config.LevelStackType switch
 			{
-				StackType.Add => Level + other.Level, 
+				StackType.Add => Math.Min(Level + other.Level, 999), 
 				StackType.Max => Math.Max(Level, other.Level), 
 				StackType.Min => Math.Min(Level, other.Level), 
 				StackType.Keep => Level, 
@@ -328,7 +346,7 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 		{
 			_duration = Config.DurationStackType switch
 			{
-				StackType.Add => Duration + other.Duration, 
+				StackType.Add => Math.Min(Duration + other.Duration, 999), 
 				StackType.Max => Math.Max(Duration, other.Duration), 
 				StackType.Min => Math.Max(Duration, other.Duration), 
 				StackType.Keep => Duration, 
@@ -340,7 +358,7 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 		{
 			_count = Config.CountStackType switch
 			{
-				StackType.Add => Count + other.Count, 
+				StackType.Add => Math.Min(Count + other.Count, 999), 
 				StackType.Max => Math.Max(Count, other.Count), 
 				StackType.Min => Math.Min(Count, other.Count), 
 				StackType.Keep => Count, 
@@ -360,6 +378,22 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 		IsAutoDecreasing = IsAutoDecreasing || other.IsAutoDecreasing;
 		NotifyChanged();
 		return true;
+	}
+
+	internal void ClampMax()
+	{
+		if (HasLevel)
+		{
+			Level = Math.Min(Level, 999);
+		}
+		if (HasDuration)
+		{
+			Duration = Math.Min(Duration, 999);
+		}
+		if (HasCount)
+		{
+			Count = Math.Min(Count, 999);
+		}
 	}
 
 	public override void Initialize()

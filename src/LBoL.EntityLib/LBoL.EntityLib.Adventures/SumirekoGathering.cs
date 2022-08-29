@@ -61,8 +61,8 @@ public sealed class SumirekoGathering : Adventure
 		GameRun.RemoveDeckCards(new Card[1] { rareCard }, triggerVisual: true);
 	}
 
-	[RuntimeCommand("trade", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("trade", "")]
 	public IEnumerator Trade(int index)
 	{
 		LoseExhibit("WaijieYouxiji");

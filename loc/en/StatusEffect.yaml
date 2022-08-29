@@ -1,76 +1,64 @@
-# This file contains generated content from config data
-
+#This file contains generated content from config data
 TempFirepower:
   Name: Temporary Firepower
   Description: |-
     {OwnerName} deals {Level} more damage with |Attacks| until end of turn.
   Brief: |-
     This turn, deals more damage with |Attacks|.
-
 Firepower:
   Name: Firepower
   Description: |-
     {OwnerName} deals {Level} more damage with |Attacks|.
   Brief: |-
     Deals more damage with |Attacks|.
-
 TempFirepowerNegative:
   Name: Temporary Firepower Down
   Description: |-
     {OwnerName} deals {Level} less damage with |Attacks| until end of turn.
   Brief: |-
     This turn, deals less damage with |Attacks|.
-
 FirepowerNegative:
   Name: Firepower Down
   Description: |-
     {OwnerName} deals {Level} less damage with |Attacks|.
   Brief: |-
     Deals less damage with |Attacks|.
-
 TempSpirit:
   Name: Temporary Spirit
   Description: |-
     {OwnerName} gains {Level} more |Block| and |Barrier| from card effects |d:(or Defense moves)| until end of turn.
   Brief: |-
     This turn, gains more |Block| and |Barrier|.
-
 Spirit:
   Name: Spirit
   Description: |-
     {OwnerName} gains {Level} more |Block| and |Barrier| from card effects |d:(or Defense moves)|.
   Brief: |-
     Gains more |Block| and |Barrier|.
-
 TempSpiritNegative:
   Name: Temporary Dispirit
   Description: |-
     {OwnerName} gains {Level} less |Block| and |Barrier| from card effects |d:(or Defense moves)| until end of turn.
   Brief: |-
     This turn, gains less |Block| and |Barrier|.
-
 SpiritNegative:
   Name: 失去灵力
   Description: |-
     {OwnerName} gains {Level} less |Block| and |Barrier| from card effects |d:(or Defense moves)|.
   Brief: |-
     Gains less |Block| and |Barrier|.
-
 Fragil:
   Name: 脆弱
   Description: '{PlayerName}通过打出牌获得|格挡|和|护盾|降低 {Value}%，剩余 {Duration} 回合。'
   Brief: '{PlayerName}通过打出牌获得|格挡|和|护盾|降低 {Value}% ，持续一定的回合数。'
-
 Weak:
   Name: 虚弱
   Description: '{OwnerName}|攻击|造成的伤害降低 {Value}%，剩余 {Duration} 回合。'
   Brief: '{OwnerName}攻击造成的伤害降低 {Value}% ，持续一定的回合数。'
-
 Vulnerable:
   Name: 易伤
   Description: '{OwnerName}受到|攻击|的伤害增加 {Value}%，剩余 {Duration} 回合。'
   Brief: '{OwnerName}受到攻击的伤害增加 {Value}% ，持续一定的回合数。'
-
 LockedOn:
   Name: 锁定
   Description: |-
@@ -79,7 +67,6 @@ LockedOn:
   Brief: |-
     {OwnerName}受到的伤害增加若干点。
     回合开始时降低 1 层。
-
 Graze:
   Name: 闪避
   Description: |-
@@ -88,7 +75,6 @@ Graze:
   Brief: |-
     {OwnerName}受到的|攻击|伤害降至 0 。
     生效和回合开始时降低 1 层。
-
 ExtraTurn:
   Name: 额外回合
   Description: |-
@@ -97,27 +83,22 @@ ExtraTurn:
   Brief: |-
     {OwnerName}的回合结束后，进行额外的回合。
     额外的回合开始时不会失去|格挡|。
-
 LimitedDamage:
   Name: 有限伤害
   Description: '{OwnerName}每回合只能受到 {Limit} 点伤害，剩余 {Count} 点。'
   Brief: '{OwnerName}每回合只能受到一定数量的伤害。'
-
 Invincible:
-  Name: 天衣无缝
+  Name: Flawless
   Description: '{OwnerName}受到的伤害不会超过 1 ，剩余 {Duration} 回合。'
   Brief: '{OwnerName}受到的伤害不会超过 1 。'
-
 Amulet:
   Name: 护身符
   Description: 抵挡 {Level} 次负面效果。
   Brief: 抵挡若干次负面效果。
-
 Electric:
   Name: 带电
   Description: 受到攻击伤害时，对攻击者造成 {Level} 点伤害。
   Brief: 受到攻击伤害时，对攻击者造成若干点伤害。
-
 TempElectric:
   Name: 带电
   Description: |-
@@ -126,147 +107,118 @@ TempElectric:
   Brief: |-
     受到攻击伤害时，对攻击者造成若干点伤害。
     {OwnerName}的下回合开始时移除本效果。
-
 Reflect:
   Name: 反射
   Description: 受到攻击伤害时，对攻击者造成 {Level} 点伤害，然后移除本效果。
   Brief: 受到攻击伤害时，对攻击者造成若干点伤害，然后移除本效果。
-
 NextAttackUp:
   Name: 攻击伤害提高
   Description: 下一张|攻击牌|的伤害提高 {Level} 点。
   Brief: 下一张|攻击牌|的伤害提高若干点。
-
 LoseRandomMana:
   Name: 失去法力
   Description: 回合开始时，失去 {Level} 点随机的法力。
   Brief: 回合开始时，失去若干点随机的法力。
-
 NextTurnLoseRandomMana:
   Name: 下回合失去法力
   Description: 下个回合开始时，失去 {Level} 点随机的法力。
   Brief: 下个回合开始时，失去若干点随机的法力。
-
 NextTurnLoseHp:
   Name: 下回合失去生命
   Description: 下个回合开始时，失去 {Level} 点生命。
   Brief: 下个回合开始时，失去若干点生命。
-
 NextTurnGainBlock:
   Name: 下回合获得格挡
   Description: 下个回合开始时，获得 {Level} 点|格挡|。
   Brief: 下个回合开始时，获得若干点|格挡|。
-
 NextTurnGraze:
   Name: 下回合额外闪避
   Description: 下个回合开始时，获得 {Level} 层|闪避|。
   Brief: 下个回合开始时，获得若干层|闪避|。
-
 NextTurnExtraW:
   Name: 下回合额外白色
   Description: 下个回合开始时，获得 {Level} 点{ExtraW}。
   Brief: 下个回合开始时，获得{ExtraW}。
-
 NextTurnExtraU:
   Name: 下回合额外蓝色
   Description: 下个回合开始时，获得 {Level} 点{ExtraU}。
   Brief: 下个回合开始时，获得{ExtraU}。
-
 NextTurnExtraB:
   Name: 下回合额外黑色
   Description: 下个回合开始时，获得 {Level} 点{ExtraB}。
   Brief: 下个回合开始时，获得{ExtraB}。
-
 NextTurnExtraR:
   Name: 下回合额外红色
   Description: 下个回合开始时，获得 {Level} 点{rIcon}。
   Brief: 下个回合开始时，获得{rIcon}。
-
 NextTurnExtraG:
   Name: 下回合额外绿色
   Description: 下个回合开始时，获得 {Level} 点{ExtraG}。
   Brief: 下个回合开始时，获得{ExtraG}。
-
 NextTurnExtraP:
   Name: 下回合额外彩色
   Description: 下个回合开始时，获得 {Level} 点{ExtraP}。
   Brief: 下个回合开始时，获得{ExtraP}。
-
 NextTurnExtraC:
   Name: 下回合额外无色
   Description: 下个回合开始时，获得 {Level} 点{ExtraC}。
   Brief: 下个回合开始时，获得{ExtraC}。
-
 TurnExtraW:
   Name: 回合额外白色
   Description: 每回合开始时，获得 {Level} 点{ExtraW}。
   Brief: 每回合开始时，获得{ExtraW}。
-
 TurnExtraU:
   Name: 回合额外蓝色
   Description: 每回合开始时，获得 {Level} 点{ExtraU}。
   Brief: 每回合开始时，获得{ExtraU}。
-
 TurnExtraB:
   Name: 回合额外黑色
   Description: 每回合开始时，获得 {Level} 点{ExtraB}。
   Brief: 每回合开始时，获得{ExtraB}。
-
 TurnExtraR:
   Name: 回合额外红色
   Description: 每回合开始时，获得 {Level} 点{ExtraR}。
   Brief: 每回合开始时，获得{ExtraR}。
-
 TurnExtraG:
   Name: 回合额外绿色
   Description: 每回合开始时，获得 {Level} 点{ExtraG}。
   Brief: 每回合开始时，获得{ExtraG}。
-
 TurnExtraP:
   Name: 回合额外彩色
   Description: 每回合开始时，获得 {Level} 点{ExtraP}。
   Brief: 每回合开始时，获得{ExtraP}。
-
 TurnExtraC:
   Name: 回合额外无色
   Description: 每回合开始时，获得 {Level} 点{ExtraC}。
   Brief: 每回合开始时，获得{ExtraC}。
-
 NextTurnExtraCards:
   Name: 下回合额外抽牌
   Description: 下个回合开始时，额外抽 {Level} 张牌。
   Brief: 下个回合开始时，额外抽若干张牌。
-
 NextTurnFirepower:
   Name: 下回合暂得火力
   Description: 下个回合开始时，获得 {Level} 点|暂得火力|。
   Brief: 下个回合开始时，获得若干点|暂得火力|。
-
 NextTurnSpirit:
   Name: 下回合暂得灵力
   Description: 下个回合开始时，获得 {Level} 点|暂得灵力|。
   Brief: 下个回合开始时，获得若干点|暂得灵力|。
-
 NextTurnFirepowerNegative:
   Name: 下回合暂失火力
   Description: 下个回合开始时，获得 {Level} 点|暂失火力|。
   Brief: 下个回合开始时，获得若干点|暂失火力|。
-
 NextTurnSpiritNegative:
   Name: 下回合暂失灵力
   Description: 下个回合开始时，获得 {Level} 点|暂失灵力|。
   Brief: 下个回合开始时，获得若干点|暂失灵力|。
-
 ForbidTurnStartDraw:
   Name: 回合开始时无法抽牌
   Description: '{PlayerName}在回合开始时无法抽牌。'
   Brief: '{PlayerName}在回合开始时无法抽牌。'
-
 MaoyuBlock:
   Name: 毛茸茸
   Description: '{OwnerName}被|攻击|后获得 {Level} 点|格挡|。'
   Brief: '{OwnerName}被|攻击|后获得若干点|格挡|。'
-
 Servant:
   Name: 使魔
   Description: |-
@@ -275,94 +227,76 @@ Servant:
   Brief: |-
     主人被击败后，使魔会被一同击败。
     不会触发其死亡效果。
-
 DeathExplodeNotCount:
   Name: 死亡弹幕
   Description: |-
     {OwnerName}被击败时对{PlayerName}造成 {Level} 点|攻击|伤害。
     主动引爆时伤害翻倍。
-
 DeathExplodeCount:
   Name: 死亡弹幕
   Description: |-
     {OwnerName}被击败时对{PlayerName}造成 {Level} 点|攻击|伤害。
     {Count} 回合后主动引爆，伤害翻倍。
-
 PhoneBillSe:
   Name: 电话费
   Description: |-
     {OwnerName}打电话时收取{PlayerName} {Level} 点<sprite="Point" name="Gold">。
     被击败时掉落 {Count} 点<sprite="Point" name="Gold">。
-
 AbsorbPower:
   Name: 红玉之力
   Description: '{OwnerName}的回合结束时获得 {Level} 点|火力|。'
   Brief: 回合结束时获得若干点火力。
-
 AbsorbSpirit:
   Name: 蓝玉之力
   Description: '{OwnerName}的回合结束时获得 {Level} 点|灵力|。'
   Brief: 回合结束时获得若干点灵力。
-
 Lunatic:
   Name: 疯狂
   Description: |-
     法力光耀影响了大家，{OwnerName}陷入疯狂，行动方式升级。
     {PlayerName}回合开始后获得{Mana}。
-
 LunaticTorch:
   Name: 疯狂火炬
   Description: |-
     {OwnerName}的火炬闪烁着异常的光芒，敌人直接进入|疯狂|状态。
     {PlayerName}回合开始后获得{Mana}。
-
 WindGirl:
   Name: 风神少女
   Description: '{OwnerName}的回合结束时，将闪避补充至 {Level} 层。'
-
 Interview:
   Name: 取材中
   Description: '{OwnerName}在事件发生的第一线采访。'
-
 InterviewDone:
   Name: 取材完毕
   Description: |-
     {OwnerName}拼凑出了事件的真相！
     她会发行《文文。新闻》特别刊。
-
 RinSummon:
   Name: 怨灵复活
   Description: |-
     {OwnerName}下一次能复活 {Level} 个怨灵。
     每 {Limit} 回合自动恢复一层。
-
 RinAura:
   Name: 地狱灼热
   Description: '{OwnerName}召唤出来的怨灵，死亡弹幕伤害提高 {Level} 点。'
-
 Fengyin:
   Name: 封印
   Description: '{PlayerName}无法打出|攻击|牌，剩余 {Duration} 回合。'
-
 FirepowerIsJustice:
   Name: 火力就是正义！
   Description: '{OwnerName}的|火力|永远不会低于{PlayerName}。'
-
 PrivateSquare:
   Name: 个人空间
   Description: |-
     每打出 {Limit} 张卡牌，{OwnerName}就会对{PlayerName}造成 {Level} 点|攻击|伤害。
     剩余 {Count} 张。
-
 Emi:
   Name: 电磁干扰
   Description: '{OwnerName}无法行动，剩余 {Duration} 回合。'
-
 DroneBlock:
   Name: 防御矩阵
   Description: '{OwnerName}回合结束时，获得 {Level} 点|格挡|。'
   Brief: '{OwnerName}回合结束时，获得若干点|格挡|。'
-
 TurnStartPurify:
   Name: 消毒完毕
   Description: |-
@@ -371,185 +305,143 @@ TurnStartPurify:
   Brief: |-
     {PlayerName}的回合开始时，|纯化| X 。
     回合结束时移除本效果。
-
 GuangxueMicai:
   Name: 光学迷彩
   Description: '{OwnerName}受到的|攻击|伤害降低一半，剩余 {Duration} 回合。'
   Brief: '{OwnerName}受到的|攻击|伤害降低一半，剩余若干回合。'
-
 RockHard:
   Name: 硬！
   Description: '{OwnerName}受到的未被阻挡|攻击|伤害降低 {Level} 点。'
-
 RockHardAura:
   Name: 要石庇护
   Description: '{OwnerName}处于要石的庇护之下，受到的未被阻挡|攻击|伤害降低 {Level} 点。'
-
 LouguanJianSe:
   Name: 楼观剑
   Description: '{OwnerName}进行攻击后，对目标施加 {Level} 层|锁定|。'
-
 KokoroXi:
   Name: 喜
   Description: '{OwnerName}的回合结束时，召唤一个面灵气。'
-
 KokoroNu:
   Name: 怒
   Description: '{OwnerName}的回合结束时，所有敌人获得 {Level} 点|火力|。'
-
 KokoroYou:
   Name: 忧
   Description: '{OwnerName}的回合结束时，{PlayerName}受到 {Level} 回合|虚弱|。'
-
 FlatPeach:
   Name: 仙桃
   Description: '{OwnerName}受到伤害时，恢复 {Level} 点生命。'
   Brief: '{OwnerName}受到伤害时，恢复若干点生命。'
-
 EnemyEnergy:
   Name: 能量
   Description: '{OwnerName}受到伤害时，获得等量的<sprite="Point" name="Power">，用于释放她的符卡。'
-
 EnemyEnergyNegative:
   Name: 消耗能量
   Description: |-
     {OwnerName}消耗了<sprite="Point" name="Power">。
     不应该正常游戏流程中显示出来。
-
 YuyukoDeath:
   Name: 生者必灭
   Description: |-
     {OwnerName}的回合结束时，失去 {Level} 点生命。
     {OwnerName}无法恢复生命值。
-
 Vampire:
   Name: 吸血鬼
   Description: '{OwnerName}造成未被阻挡的伤害时，恢复等量的生命。真可怕！'
-
 FastAttack:
   Name: 唯快不破
   Description: 每回合使用第一张牌后，{OwnerName}就会对{PlayerName}造成 {Level} 点伤害。
-
 PowerByDefense:
   Name: 无坚不摧
   Description: 每打出一张防御牌，{OwnerName}获得 {Level} 点|火力|。
-
 Sleep:
   Name: 睡眠
   Description: 受到伤害后醒来。
   Brief: 受到伤害后醒来。
-
 Curiosity:
   Name: 我很好奇！
   Description: 每当{PlayerName}打出一张|能力|牌，{OwnerName}获得 {Level} 点|火力|。
-
 ScarletDestiny:
   Name: 绯色命运
   Description: |-
     在一回合内打出 {Limit} 张牌后，{OwnerName}会强制结束{PlayerName}的回合。
     剩余 {Count} 张。
-
 JunkoPurify:
   Name: 纯化光耀
   Description: 每当{PlayerName}打出一张牌，|纯化| {Level} 。
-
 SingleJiandaoSe:
   Name: 巨大的单片剪刀
   Description: 每当{PlayerName}打出一张牌，受到 {Level} 点伤害。
-
 MadokaBowSe:
   Name: 开着蔷薇花的长弓
   Description: '{OwnerName}回合结束时，将 {Level} 张随机的状态牌洗入抽牌堆。'
-
 QiannianShenqiSe:
   Name: 金字塔形状的积木
   Description: '{PlayerName}每回合只能抽 {Limit} 张牌，剩余 {Count} 张。'
-
 InfinityGemsSe:
   Name: 镶有宝石的手套
-  Description: '{OwnerName}下回合开始时，随机|放逐|{PlayerName}一半的卡牌，无论它们在哪里。'
-
+  Description: '{OwnerName}下回合开始时，随机|放逐|{PlayerName}一半的卡牌，无论它们在哪里。(只生效一次）'
 SakuraWandSe:
   Name: 长翅膀的钥匙
   Description: '{OwnerName}攻击次数翻倍。'
-
 HolyGrailSe:
   Name: 装饰浮夸的金杯
-  Description: |-
-    {OwnerName}下回合开始时，{PlayerName}失去所有的展品，|秘宝|和|光耀|除外。
-    Todo 还未实现
-
+  Description: |
+    还未实现本效果：{OwnerName}下回合开始时，{PlayerName}失去所有的展品，|秘宝|和|光耀|除外。
 DragonBallSe:
   Name: 印着星星的玻璃球
-  Description: |-
-    {OwnerName}下回合开始时，实现愿望，{PlayerName}无法避免的失败。
-    Todo 还未实现
-
+  Description: 还未实现本效果：{OwnerName}下回合开始时，实现愿望，{PlayerName}无法避免的失败。
 JiangshenSe:
   Name: 降神修行
   Description: 本场战斗中，所有临时增加的牌将会|升级|。
   Brief: 本场战斗中，所有临时增加的牌将会|升级|。
-
 BoliDajiejieSe:
   Name: 博丽大结界
   Description: 本场战斗中，{OwnerName}的|格挡|均会转化为等量的|护盾|。
   Brief: 本场战斗中，{OwnerName}的|格挡|均会转化为等量的|护盾|。
-
 FreeFlySe:
   Name: 自由飞行
   Description: '{PlayerName}的回合开始时，获得 {Level} 点{Mana}。'
   Brief: '{PlayerName}的回合开始时，获得 {Level} 点{Mana}。'
-
 DoubleLianhuadieSe:
   Name: 二色莲花蝶
   Description: 每当{PlayerName}获得|格挡|或|护盾|时，对随机一名敌人造成 {Level} 点伤害。
   Brief: 每当{PlayerName}获得|格挡|或|护盾|时，对随机一名敌人造成若干点伤害。
-
 ReimuInstantSe:
   Name: 时间有限
   Description: 这个回合中卡牌费用增加{Mana}。
   Brief: 这个回合中卡牌费用增加{Mana}。
-
 DanceAroundLakeSe:
   Name: 池边起舞
   Description: 每|放逐|一张牌，就抽 {Level} 张牌。
   Brief: 每|放逐|一张牌，就抽若干张牌。
-
 EvilTuiZhiSe:
   Name: 妖邪退治
   Description: 这个回合内的下 {Level} 张攻击牌造成双倍伤害。
   Brief: 这个回合内的下若干张攻击牌造成双倍伤害。
-
 YinyangXueyinSe:
   Name: 阴阳血印
   Description: 打出|阴阳玉|后获得 {Level} 点|暂得火力|和|暂得灵力|。
   Brief: 打出|阴阳玉|后获得若干点|暂得火力|和|暂得灵力|。
-
 BoliPhantomSe:
   Name: 博丽幻影
   Description: 每|放逐|一张不是|封魔针|的牌，将 {Level} 张|封魔针|加入手中，它们|暂塑|为{Mana}。
   Brief: 每|放逐|一张不是|封魔针|的牌，将若干张|封魔针|加入手中，它们|暂塑|为{Mana}。
-
 TaijiLiangyiSe:
   Name: 太极生两仪
   Description: '{PlayerName}的回合开始时，如果手中|阴阳玉|不足 {Level} 张，加|阴阳玉|加入手中直到 {Level} 张。'
   Brief: '{PlayerName}的回合开始时，如果手中|阴阳玉|不足若干张，加|阴阳玉|加入手中直到若干张。'
-
 HuanxiangBlockSe:
   Name: 幻想防御
   Description: 每当一张牌被|放逐|时，{PlayerName}获得 {Level} 点|格挡|。
   Brief: 每当一张牌被|放逐|时，{PlayerName}获得若干点|格挡|。
-
 YakongShieldSe:
   Name: 亚空回避
   Description: 当{PlayerName}失去一个正面效果时，获得 {Level} 点|护盾|。
   Brief: 当{PlayerName}失去一个正面效果时，获得若干点|护盾|。
-
 Charging:
   Name: 充能
   Description: '{PlayerName}累计 {TriggerLevel} 层|充能|时，进入|爆发|状态。'
   Brief: '{PlayerName}累计 {TriggerLevel} 层|充能|时，进入|爆发|状态。'
-
 Burst:
   Name: 爆发
   Description: |-
@@ -560,58 +452,63 @@ Burst:
     {PlayerName}进入|爆发|状态时，获得{Mana}。
     |攻击|造成 {DamageRate} 倍伤害。
     回合结束时离开|爆发|状态。
-
 Concentration:
   Name: 专注
   Description: 免费触发卡牌的|超载|效果，剩余 {Level} 次。
   Brief: 免费触发卡牌的|超载|效果，剩余若干次。
-
 BurstUpgrade:
   Name: 火力全开
   Description: 提高|爆发|伤害倍率。
   Brief: 提高|爆发|伤害倍率。
   ExtraDescription: 提高|爆发|伤害倍率和法力获取。
-
 BurstDrawSe:
   Name: 速度对决
   Description: 进入|爆发|时抽 {Level} 张牌。
   Brief: 进入|爆发|时抽若干张牌。
-
 SolarSystemSe:
   Name: 太阳系仪
   Description: '{PlayerName}的回合开始时，获得 {Level} 层|充能|。'
   Brief: '{PlayerName}的回合开始时，获得若干层|充能|。'
-
 ScryBlockSe:
   Name: 早有预谋
   Description: 每次|预见|时，{PlayerName}获得 {Level} 点|格挡|。
   Brief: 每次|预见|时，{PlayerName}获得若干点|格挡|。
-
 LearnAstrologySe:
   Name: 天文进修
   Description: '{PlayerName}的回合结束时，如果手中没有|占星|，将一张|占星|加入手中。'
   Brief: '{PlayerName}的回合结束时，如果手中没有|占星|，将一张|占星|加入手中。'
-
 PotionJungleSe:
   Name: 魔弹轰炸
   Description: '{PlayerName}的回合结束时，将 {Level} 张|不稳定魔药|洗入弃牌堆。'
   Brief: '{PlayerName}的回合结束时，将若干张|不稳定魔药|洗入弃牌堆。'
-
 UpgradePotionSe:
   Name: 精研药水
   Description: '{PlayerName}的回合结束时，抽牌堆和弃牌堆中的|不稳定魔药|伤害提高 {Level} 点。'
   Brief: '{PlayerName}的回合结束时，抽牌堆和弃牌堆中的|不稳定魔药|伤害提高若干点。'
-
 MasterOfCollectionSe:
   Name: 收集专家
   Description: 每一张牌被|保留|时，减少 {Level} 点它的随机费用，直到战斗结束。
   Brief: 每一张牌被|保留|时，减少若干点它的随机费用，直到战斗结束。
-
+PotionDefenseSe:
+  Name: 流星共鸣
+  Description: 本回合内，每当一张|不稳定魔药|触发时，获得 {Level} 点|护盾|。
+  Brief: 本回合内，每当一张|不稳定魔药|触发时，获得若干点|护盾|。
+ChargingPotionSe:
+  Name: 放射元素
+  Description: 每当一张|不稳定魔药|触发时，获得 {Level} 层|充能|。
+  Brief: 每当一张|不稳定魔药|触发时，获得若干层|充能|。
+TimeAuraSe:
+  Name: 时域冲击
+  Description: '{PlayerName}的回合结束时，对所有敌人造成 {Level} 点伤害。'
+  Brief: '{PlayerName}的回合结束时，对所有敌人造成若干点伤害。'
+GainKnifeSe:
+  Name: 星剑飞舞
+  Description: '{PlayerName}的回合开始时，将 {Level} 张|飞刀|加入手中。'
+  Brief: '{PlayerName}的回合开始时，将若干张|飞刀|加入手中。'
 QuickSilverSe:
   Name: 快闪之银
   Description: 下 {Level} 次伤害将翻倍。
   Brief: 下若干次伤害将翻倍。
-
 EternalMeekSe:
   Name: 永恒的温柔
   Description: |-
@@ -620,69 +517,56 @@ EternalMeekSe:
   Brief: |-
     {PlayerName}的回合开始后，将一张随机攻击牌加入手中，并使其费用|重塑|为无色。
     打出一张费用为无色的牌后，抽若干张牌。
-
 DancingStarSwordSe:
   Name: 星剑飞舞
   Description: '{PlayerName}的回合开始时，将至多 {Level} 张手牌洗入抽牌堆顶。若如此做，对一个随机敌人造成等同于抽牌堆牌的数量的伤害。'
   Brief: '{PlayerName}的回合开始时，将若干张手牌洗入抽牌堆顶。若如此做，对一个随机敌人造成等同于抽牌堆牌的数量的伤害。'
-
 RhombophyllumSe:
   Name: 快刀乱麻
   Description: '{PlayerName}的回合结束时，在弃牌堆洗入 {Level} 张|飞刀|。'
   Brief: '{PlayerName}的回合结束时，在弃牌堆洗入若干张|飞刀|。'
-
 FrozenTimeSe:
   Name: 凝固时间
   Description: '{PlayerName}的回合结束时不会失去{ManaC}。'
   Brief: '{PlayerName}的回合结束时不会失去{ManaC}。'
-
 MoonTimerSe:
   Name: 月时计
   Description: 下 {Level} 个额外回合获得的法术力将被转化为{ManaC}。
   Brief: 下个额外回合获得的法术力将被转化为{ManaC}。
-  ExtraDescription:  {Level} 个额外回合内获得的法术力将被转化为{ManaC}。
-
+  ExtraDescription: ' {Level} 个额外回合内获得的法术力将被转化为{ManaC}。'
 PrivateVisionSe:
   Name: 个人幻影
   Description: 下 {Level} 个回合{PlayerName}将无法获得|格挡|和|护盾|。
   Brief: 下个回合{PlayerName}将无法获得|格挡|和|护盾|。
-  ExtraDescription:  {Level} 个回合内{PlayerName}无法获得|格挡|和|护盾|。。
-
+  ExtraDescription: ' {Level} 个回合内{PlayerName}无法获得|格挡|和|护盾|。。'
 InflationSquareSe:
   Name: 膨胀空间
   Description: 当{PlayerName}失去|护身符|时，获得 {Level} 回合|虚弱|、|易伤|和脆弱。
   Brief: 当{PlayerName}失去|护身符|时，获得若干回合|虚弱|、|易伤|和脆弱。
-
 MendedClockSe:
   Name: 修复的钟表
   Description: 下回合开始时，将{PlayerName}的生命值恢复或失去至 {Level} 点生命。
   Brief: 下回合开始时，{PlayerName}的生命值恢复或失去至记录值。
-
 SilverGapSe:
   Name: 妖器「银色异次元」
   Description: '{PlayerName}的回合结束时，将被本效果|放逐|的手牌的 {Level} 张复制洗入抽牌堆顶。'
   Brief: '{PlayerName}的回合结束时，将被本效果|放逐|的手牌的复制洗入抽牌堆顶。'
-
 SakuyasWorldSe:
   Name: 咲夜的世界
   Description: 回合开始后，如果本回合是|额外回合|，将所有的手牌的费用|重塑|为无色且减少{ManaA}。
   Brief: 回合开始后，如果本回合是|额外回合|，将所有的手牌的费用|重塑|为无色且减少{ManaABrief}。
-
 KnifeRecursionSe:
   Name: 幻术「吾刃回归」
   Description: '{PlayerName}的回合开始时，获得 {Level} 点{ManaCBrief}并使获得量翻倍。若以此法获得的{ManaCBrief}不小于16点，将获得量重设为1，并将放逐区的所有|飞刀|洗入抽牌堆。'
   Brief: '{PlayerName}的回合开始时，获得1点{ManaCBrief}并使获得量翻倍。若以此法获得的{ManaCBrief}不小于16点，将获得量重设为1，并将放逐区的所有|飞刀|洗入抽牌堆。'
-
 Cold:
   Name: 寒冷
   Description: '{OwnerName}冷得手都发抖了！下回合开始时恢复常温。'
   Brief: '{OwnerName}冷得手都发抖了！下回合开始时恢复常温。'
-
 LoseSpiritSe:
   Name: 丢失的羽衣
   Description: '{PlayerName}回合开始时，失去 {Level} 点|灵力|。'
   Brief: '{PlayerName}回合开始时，失去若干点|灵力|。'
-
 SeeFengshuiSe:
   Name: 考察风水
   Description: |-
@@ -691,47 +575,38 @@ SeeFengshuiSe:
   Brief: |-
     {PlayerName}的回开始束时，|占卜|。
     这次|占卜|中每丢弃一张防御牌，获得若干|格挡|。
-
 YonglinCardSe:
   Name: 贤者的归隐
   Description: '{PlayerName}的每回合使用第一张牌后，将 {Level} 张该牌|暂塑|为{Mana}的复制加入手中，这些复制具有|放逐|。'
   Brief: '{PlayerName}的每回合使用第一张牌后，将 {Level} 张该牌|暂塑|为{Mana}的复制加入手中，这些复制具有|放逐|。'
-
 ChillSe:
   Name: 严寒
   Description: '{OwnerName}受到严寒后，失去 {Level} 点生命值。'
   Brief: '{OwnerName}受到严寒后，失去与层数相等的生命值。'
-
 UseCardToLoseGame:
   Name: 余命无多
   Description: 打出 {Count} 张牌后死亡。
   Brief: 打出若干张牌后死亡。
-
 NextTurnLoseGame:
   Name: 行将就木
   Description: 下回合开始时死亡。
   Brief: 下回合开始时死亡。
-
 GrimoireStudySe:
   Name: 黑暗魔导书
   Description: '{OwnerName}的回合结束时将一张|幻虹|加入手中。'
   Brief: '{OwnerName}的回合结束时将一张|幻虹|加入手中。'
-
 ShannvAbilitySe:
   Name: 原因不明的热病
   Description: '{PlayerName}的回合结束时，对所有敌人施加 {Level} 层|中毒|。'
   Brief: '{PlayerName}的回合结束时，对所有敌人施加若干层|中毒|。'
-
 BailianBlackSe:
   Name: 拥抱黑暗
   Description: 所有的非|攻击|非|能力|牌的费用降至{Mana}，它们打出后被|放逐|。
   Brief: 所有的非|攻击|非|能力|牌的费用降至{Mana}，它们打出后被|放逐|。
-
 RemiliaJizaoSe:
   Name: 无法抽牌
   Description: 这回合内无法再抽任何牌。
   Brief: 这回合内无法再抽任何牌。
-
 MeihongFireSe:
   Name: 无差别起火符
   Description: |-
@@ -740,7 +615,6 @@ MeihongFireSe:
   Brief: |-
     {PlayerName}的回合结束时，对所有敌人造成若干点伤害。
     每抽到一张|厄运|或|状态|牌时亦如此。
-
 MeihongPowerSe:
   Name: 不死的烈焰
   Description: |-
@@ -749,7 +623,6 @@ MeihongPowerSe:
   Brief: |-
     {PlayerName}的回合开始时，获得若干点|火力|。
     战斗结束时，如{PlayerName}的生命值低于一半，恢复若干点生命。
-
 HuiyeManaSe:
   Name: 竹取物语
   Description: |-
@@ -758,50 +631,41 @@ HuiyeManaSe:
   Brief: |-
     {PlayerName}的回合开始时，获得若干点随机的法力。
     每次生效前提高若干点。
-
 ZhenmiaowanAttackSe:
   Name: 一寸法师的末裔
   Description: 本回合内技能牌的费用降低{Mana}。
   Brief: 本回合内技能牌的费用降低{Mana}。
   ExtraDescription: 本回合内技能牌和防御牌的费用降低{Mana}。
-
 ModuoluoFireSe:
   Name: 秽那之火
   Description: 每当<sprite="ManaSprite" name="P">被消耗时，对所有敌人造成 {Level} 点伤害。
   Brief: 每当<sprite="ManaSprite" name="P">被消耗时，对所有敌人造成若干点伤害。
-
 RinDrawSe:
   Name: 支配怨灵
   Description: 每抽到一张状态牌，抽 {Level} 张牌。
   Brief: 每抽到一张状态牌，抽若干张牌。
-
 HekaHellRainSe:
   Name: 地狱之雨
   Description: |-
     每打出一张牌，回合结束时对所有敌人造成 {Level} 点伤害。
     已累计 {Count} 点。
   Brief: 每打出一张牌，回合结束时对所有敌人造成若干点伤害。
-
 TiangouOrderSe:
   Name: 大天狗的号令
   Description: 当{OwnerName}受到|攻击|时，{PlayerName}获得 {Level} 点|格挡|。
   Brief: 当{OwnerName}受到|攻击|时，{PlayerName}获得若干点|格挡|。
-
 RainbowMarketSe:
   Name: 月虹市场
   Description: 每当一张牌被|放逐|时，增加 {Level} 张随机的卡牌进入手中。
   Brief: 每当一张牌被|放逐|时，增加若干张随机的卡牌进入手中。
-
 KokoroDanceSe:
   Name: 假面丧心舞
   Description: 每当敌人受到负面状态时，{PlayerName}对他造成 {Level} 点伤害。
   Brief: 每当敌人受到负面状态时，{PlayerName}对他造成若干点伤害。
-
 MoonWorldSe:
   Name: 无秽的世界
   Description: '{PlayerName}的回合开始后，|净化| {Level} 张随机手牌，移除其有色费用。'
   Brief: '{PlayerName}的回合开始后，|净化|若干张随机手牌，移除其有色费用。'
-
 Poison:
   Name: 中毒
   Description: '{OwnerName}的回合开始时，失去 {Level} 点生命并减少一层|中毒|。'

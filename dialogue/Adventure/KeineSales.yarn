@@ -53,11 +53,11 @@ title: Main
 <<lEnemyName Keine>>
 『不重要啦！只要为寺子屋支付一笔赞助，就可以答题赢取外界人称「新时代三大件」的神器哦！』 #line:0285d02
 <<varLine question1Source>>
-【数学问题】回答正确即获得展品|{$artifactAName}| #line:0032bb0
+(no English text) #line:0032bb0
 <<varLine question2Source>>
-【历史问题】回答正确即获得展品|{$artifactBName}| #line:008a879
+(no English text) #line:008a879
 <<varLine question3Source>>
-【工程问题】回答正确即获得展品|{$artifactCName}| #line:05bdc79
+(no English text) #line:05bdc79
 <<rollQuestions>>
 <<setJunko {escape($junkoTitle)}>>
 <<if hasMoney($payment)>>
@@ -130,16 +130,16 @@ title: MathQuestion
 ---
 <<lEnemyName Keine>>
 「数字 |{$singleDigit}|，与下列哪个数字相加之和为质数？」 #line:010e2fe
--> +1 #line:087ece2
+-> 1 #line:087ece2
     <<mathCheck 1>>
     <<jump MathFeedback>>
--> +2 #line:09e15fb
+-> 2 #line:09e15fb
     <<mathCheck 2>>
     <<jump MathFeedback>>
--> +3 #line:03332fc
+-> 3 #line:03332fc
     <<mathCheck 3>>
     <<jump MathFeedback>>
--> +4 #line:06203d1
+-> 4 #line:06203d1
     <<mathCheck 4>>
     <<jump MathFeedback>>
 ===
@@ -183,7 +183,7 @@ title: MathFeedback
     <<gainExhibit {$artifactA}>>
     <<set $Didyouknow to $artifactANo>>
     <<lEnemyName Keine>>
-    (no English text) #line:0b5bbe0
+    「附赠{getPlayerShortName()}一个电器小贴士吧~」 #line:0b5bbe0
     <<jump DidYouKnow>>
 <<else>>
     <<if $stageNo == 1>>
@@ -206,7 +206,7 @@ title: HistoryFeedback
     <<gainExhibit {$artifactB}>>
     <<set $Didyouknow to $artifactBNo>>
     <<lEnemyName Keine>>
-    (no English text) #line:011047b
+    「附赠{getPlayerShortName()}一个电器小贴士冷知识吧~」 #line:011047b
     <<jump DidYouKnow>>
 <<else>>
     <<if $stageNo == 1>>

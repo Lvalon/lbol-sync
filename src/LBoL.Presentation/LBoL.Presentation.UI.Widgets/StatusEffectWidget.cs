@@ -1,6 +1,7 @@
 using DG.Tweening;
 using LBoL.Core;
 using LBoL.Core.StatusEffects;
+using LBoL.Presentation.I10N;
 using LBoL.Presentation.Units;
 using TMPro;
 using UnityEngine;
@@ -77,6 +78,25 @@ public class StatusEffectWidget : MonoBehaviour
 			{
 				image.sprite = sprite;
 			}
+		}
+	}
+
+	private void OnEnable()
+	{
+		L10nManager.LocaleChanged += OnLocaleChanged;
+	}
+
+	private void OnDisable()
+	{
+		L10nManager.LocaleChanged -= OnLocaleChanged;
+	}
+
+	private void OnLocaleChanged()
+	{
+		if (_statusEffect != null)
+		{
+			_statusEffect.Relocalize();
+			_changed = true;
 		}
 	}
 

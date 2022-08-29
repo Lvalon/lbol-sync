@@ -4,7 +4,7 @@ namespace LBoL.Core;
 
 public class CardMovingEventArgs : GameEventArgs
 {
-	public Card Card { get; set; }
+	public Card Card { get; internal set; }
 
 	public CardZone SourceZone { get; internal set; }
 

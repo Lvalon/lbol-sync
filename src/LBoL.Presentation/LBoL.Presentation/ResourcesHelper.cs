@@ -173,9 +173,19 @@ public static class ResourcesHelper
 		return await Addressables.LoadAssetAsync<AudioClip>("Assets/AA/Audio/Sfx/" + path);
 	}
 
+	public static AudioClip LoadSfx(string path)
+	{
+		return SyncLoadAddressable<AudioClip>("Assets/AA/Audio/Sfx/" + path);
+	}
+
 	public static async UniTask<AudioClip> LoadUiSoundAsync(string path)
 	{
 		return await Addressables.LoadAssetAsync<AudioClip>("Assets/AA/Audio/UiSound/" + path);
+	}
+
+	public static AudioClip LoadUiSound(string path)
+	{
+		return SyncLoadAddressable<AudioClip>("Assets/AA/Audio/UiSound/" + path);
 	}
 
 	public static Texture2D LoadAdventureImage(string name)

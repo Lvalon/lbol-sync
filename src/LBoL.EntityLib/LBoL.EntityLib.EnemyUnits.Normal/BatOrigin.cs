@@ -42,11 +42,12 @@ public abstract class BatOrigin : EnemyUnit
 		if (AllAliveEnemies.OfType<BatOrigin>().All((BatOrigin enemy) => enemy.RootIndex <= RootIndex))
 		{
 			Next = MoveType.LockOn;
+			Last = MoveType.Defend;
 		}
 		else
 		{
 			Next = ((RootIndex % 2 != 0) ? MoveType.DoubleShoot : MoveType.Shoot);
-			CountDown = EnemyMoveRng.NextInt(2, 3);
+			Last = Next;
 		}
 		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
 	}
@@ -85,24 +86,16 @@ public abstract class BatOrigin : EnemyUnit
 			throw new ArgumentOutOfRangeException();
 		}
 		yield return enemyMove;
-		if (Next == MoveType.LockOn)
-		{
-			CountDown = EnemyMoveRng.NextInt(3, 4);
-		}
 	}
 
 	protected override void UpdateMoveCounters()
 	{
-		int countDown = CountDown - 1;
-		CountDown = countDown;
-		Last = Next;
-		if (AllAliveEnemies.Count() >= 2 && CountDown <= 0)
+		if (AllAliveEnemies.OfType<BatOrigin>().All((BatOrigin enemy) => enemy.RootIndex <= RootIndex && EnemyMoveRng.NextFloat(0f, 1f) * (float)(AllAliveEnemies.Count() - 1) > 0.4f))
 		{
 			Next = MoveType.LockOn;
+			return;
 		}
-		else
-		{
-			Next = _pool.Without(Last).Sample(EnemyMoveRng);
-		}
+		Next = _pool.Without(Last).Sample(EnemyMoveRng);
+		Last = Next;
 	}
 }

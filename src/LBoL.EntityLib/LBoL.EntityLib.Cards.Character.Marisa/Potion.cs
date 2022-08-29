@@ -8,6 +8,7 @@ using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 using LBoL.EntityLib.StatusEffects.Marisa;
+using UnityEngine;
 
 namespace LBoL.EntityLib.Cards.Character.Marisa;
 
@@ -27,29 +28,43 @@ public sealed class Potion : Card
 		return EnterHandReactor();
 	}
 
+	protected override void OnEnterBattle(BattleController battle)
+	{
+		if (Zone == CardZone.Hand)
+		{
+			React(EnterHandReactor());
+		}
+	}
+
 	private IEnumerable<BattleAction> EnterHandReactor()
 	{
-		if (!Battle.BattleShouldEnd)
+		if (Battle.BattleShouldEnd)
 		{
-			yield return new GainManaAction(Mana);
-			EnemyUnit enemyUnit = Battle.EnemyGroup.Where((EnemyUnit u) => u.IsAlive).Sample(GameRun.BattleRng);
-			if (enemyUnit != null && enemyUnit.IsAlive)
-			{
-				yield return AttackAction(enemyUnit);
-			}
-			yield return new ExileCardAction(this);
-			ChargingPotionSe statusEffect = Battle.Player.GetStatusEffect<ChargingPotionSe>();
-			if (statusEffect != null)
-			{
-				statusEffect.NotifyActivating();
-				yield return BuffAction<Charging>(statusEffect.Level);
-			}
-			PotionDefenseSe statusEffect2 = Battle.Player.GetStatusEffect<PotionDefenseSe>();
-			if (statusEffect2 != null)
-			{
-				statusEffect2.NotifyActivating();
-				yield return DefenseAction(0, statusEffect2.Level, BlockShieldType.Direct, cast: false);
-			}
+			yield break;
+		}
+		if (Zone != CardZone.Hand)
+		{
+			Debug.LogWarning(Name + " is not in hand.");
+			yield break;
+		}
+		yield return new GainManaAction(Mana);
+		EnemyUnit enemyUnit = Battle.EnemyGroup.Where((EnemyUnit u) => u.IsAlive).Sample(GameRun.BattleRng);
+		if (enemyUnit != null && enemyUnit.IsAlive)
+		{
+			yield return AttackAction(enemyUnit);
+		}
+		yield return new ExileCardAction(this);
+		ChargingPotionSe statusEffect = Battle.Player.GetStatusEffect<ChargingPotionSe>();
+		if (statusEffect != null)
+		{
+			statusEffect.NotifyActivating();
+			yield return BuffAction<Charging>(statusEffect.Level);
+		}
+		PotionDefenseSe statusEffect2 = Battle.Player.GetStatusEffect<PotionDefenseSe>();
+		if (statusEffect2 != null)
+		{
+			statusEffect2.NotifyActivating();
+			yield return DefenseAction(0, statusEffect2.Level, BlockShieldType.Direct, cast: false);
 		}
 	}
 }

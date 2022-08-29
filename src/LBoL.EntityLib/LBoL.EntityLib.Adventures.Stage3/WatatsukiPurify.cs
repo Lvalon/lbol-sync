@@ -10,10 +10,9 @@ public sealed class WatatsukiPurify : Adventure
 {
 	protected override void InitVariables(IVariableStorage storage)
 	{
-		int num = GameRun.Player.MaxHp / 4;
-		storage.SetValue("$eatPeach", num);
-		int num2 = GameRun.Player.MaxHp / 10;
-		storage.SetValue("$loseMax", num2);
+		storage.SetValue("$eatPeach", 16f);
+		int num = GameRun.Player.MaxHp / 10;
+		storage.SetValue("$loseMax", num);
 		MoonPurify moonPurify = LBoL.Core.Library.CreateCard<MoonPurify>();
 		storage.SetValue("$mPurify", moonPurify.Id);
 		storage.SetValue("$mPurifyName", moonPurify.Name);

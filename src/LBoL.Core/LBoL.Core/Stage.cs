@@ -332,7 +332,7 @@ public abstract class Stage : GameEntity
 
 	public virtual StationReward GetBossCardReward()
 	{
-		return StationReward.CreateCards(GameRun.GetRewardCards(BossCardCharaWeight, BossCardFriendWeight, BossCardNeutralWeight, BossCardWeight, GameRun.RewardCardCount));
+		return StationReward.CreateCards(GameRun.GetRewardCards(BossCardCharaWeight, BossCardFriendWeight, BossCardNeutralWeight, BossCardWeight, GameRun.RewardCardCount, isBossReward: true));
 	}
 
 	public virtual EnemyGroupEntry GetEnemies(Station station)

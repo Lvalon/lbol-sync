@@ -100,6 +100,7 @@ public static class ConfigDataManager
 		AchievementConfig.Reload();
 		BluePointConfig.Reload();
 		RuleConfig.Reload();
+		PuzzleConfig.Reload();
 	}
 
 	public static void Initialize()

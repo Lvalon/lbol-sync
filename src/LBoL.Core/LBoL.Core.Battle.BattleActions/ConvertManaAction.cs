@@ -21,13 +21,19 @@ public class ConvertManaAction : SimpleEventBattleAction<ManaConvertingEventArgs
 
 	protected override void MainPhase()
 	{
-		if (!Battle.ConvertMana(Args.Input, Args.Output, Args.AllowPartial, out var resultInput))
+		if (!Battle.ConvertMana(Args.Input, Args.Output, Args.AllowPartial, out var resultInput, out var resultOutput))
 		{
 			Args.ForceCancelBecause(CancelCause.Failure);
+			return;
 		}
-		else if (Args.Input != resultInput)
+		if (Args.Input != resultInput)
 		{
 			Args.Input = resultInput;
+			Args.IsModified = true;
+		}
+		if (Args.Output != resultOutput)
+		{
+			Args.Output = resultOutput;
 			Args.IsModified = true;
 		}
 	}

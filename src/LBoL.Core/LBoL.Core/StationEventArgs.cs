@@ -4,7 +4,7 @@ namespace LBoL.Core;
 
 public class StationEventArgs : GameEventArgs
 {
-	public Station Station { get; set; }
+	public Station Station { get; internal set; }
 
 	protected override string GetBaseDebugString()
 	{

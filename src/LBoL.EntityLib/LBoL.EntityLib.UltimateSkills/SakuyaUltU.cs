@@ -20,6 +20,7 @@ public sealed class SakuyaUltU : UltimateSkill
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector)
 	{
 		yield return PerformAction.Spell(Owner, "The World");
-		yield return new ApplyStatusEffectAction<ExtraTurn>(Battle.Player, Value1);
+		yield return new ApplyStatusEffectAction<ExtraTurn>(Battle.Player, 1);
+		yield return new RequestEndPlayerTurnAction();
 	}
 }

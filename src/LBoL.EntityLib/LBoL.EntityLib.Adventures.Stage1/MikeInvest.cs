@@ -9,8 +9,8 @@ using Yarn;
 
 namespace LBoL.EntityLib.Adventures.Stage1;
 
-[AdventureInfo(WeighterType = typeof(MikeInvestWeighter))]
 [UsedImplicitly]
+[AdventureInfo(WeighterType = typeof(MikeInvestWeighter))]
 public sealed class MikeInvest : Adventure
 {
 	private class MikeInvestWeighter : IAdventureWeighter

@@ -1,128 +1,6 @@
 Product:
   Name: "东方光耀夜 ~ Lost Branch of Legend"
   EnglishName: "Touhou: Lost Branch of Legend"
-  Credits: |-
-    ==========================================
-
-    第一页
-
-    Alioth Studio
-
-    Alice
-    游戏设计 程序
-
-    Yutopia
-    艺术总监 特效
-
-    Salyu
-    程序
-
-    ==========================================
-
-    第二页
-
-    主要协力者
-
-    DD
-    美工
-
-    MW
-    角色动画
-
-    LuvChan
-    游戏设计
-
-    FK5
-    程序 动效
-
-    桔桔子
-    角色绘图 角色立绘
-
-    尼特蠕动人
-    剧情漫画 事件美术
-
-    Signal-E（心音文化传媒工作室）
-    音乐
-
-    Zackary
-    音效
-
-    ==========================================
-    第三页
-    
-    Sana
-    角色立绘
-
-    久蒼穹
-    角色立绘 场景美术
-
-    早川桃桃子
-    场景美术
-
-    角色动画
-    Hujimoto
-    一丈
-    老冰辊的藤田兵器所
-    SALSalad
-
-    ==========================================
-
-    卡牌原画
-
-    tojorin
-    阿荣
-    vedjoti
-    breedo
-    DD
-    三折塔
-    老邢
-    灰木
-    和莱
-    五七七
-    尼特蠕动人
-    镜_Area
-    稀油金属
-    枕芯
-    千羽
-    NTE
-    Sana
-    苦露熙
-    地球哥哥
-    四動自半
-    纯粹致死
-    八鲤
-    失灵方程
-    rina
-
-    ==========================================
-
-    鸣谢
-
-    DracoGideon
-    游戏原型讨论
-
-    囧仙
-    各项事务支持
-
-    Liya
-    特效
-
-    577
-    2D美术
-
-    Aeolian
-    特效 音效
-
-    Noise Club
-    音效
-
-    未呈现的美术
-    质谱仪 鬼鬼9669 TN千夏 江口宿桜 hcon MR 桔桔子
-
-    ==========================================
-
-    原作
-    上海爱丽丝幻乐团
 
 Game:
   Hp: 生命值
@@ -231,7 +109,7 @@ MainMenu:
 StartGame:
   Go: 出发
   RouteUnset: 选择一条路线
-  CharacterUnset: 请选择你扮演的主人公
+  CharacterUnset: 请选择主人公
   SkillUnset: 选择一项技能
   DifficultyTitle: 请选择游戏难度
   Seed: 种子
@@ -269,6 +147,8 @@ StartGame:
   ClearNormal: 已通关
   ClearTrue: 已完美通关
   NeedClear: 通关前一个难度解锁
+  Advance: 难题
+  AdvanceTip: 难题系统将在9月30日前准备好
   
 
 Museum:
@@ -318,23 +198,50 @@ Setting:
   LostFocusMute: 失焦静音
 
   TurboMode: 加速模式
+  TurboModeDescription: 加快战斗演出的速度。
   Keyword: 关键字详略
+  KeywordDescription: |-
+    简洁模式下不显示关联到的基础关键字，推荐熟悉游戏后使用。
+    火力，灵力，格挡，护盾，闪避，精准，彩色，升级，能力。
   Detailed: 详尽
   Brief: 简洁
   DontShow: 不显示
-  KeywordExplain: |-
-    简洁模式下不显示关联到的基础关键字，推荐熟悉游戏后使用。
-    火力，灵力，格挡，护盾，闪避，精准，彩色，升级，能力。
-    自然语言叙述（额外回合等）
   Illustrator: 插画师名字
+  IllustratorDescription: 是否在卡牌中显示插画师的名字。
   TooltipSize: Tooltip 大小
+  TooltipSizeDescription: 调整卡牌、展品等提示框的整体大小。
   Large: 大
   Small: 小
+  RandomResult: 事件中显示随机结果
+  RandomResultDescription: |-
+    是否在事件对话中显示随机获得的卡牌、展品等结果。
+    随机结果对于本场游戏是确定的，且不会由于重开游戏而改变。
+  Show: 显示
+  Hide: 隐藏
   XCostWarning: 费用 X 空法力提示
+  XCostWarningDescription: 在打出费用 X 的牌时，没有手动选择法力的情况下提醒玩家。
   Warn: 提示
   DontWarn: 不提示
   HintLevel: 教学性提示
   ResetHint: 重置提示
+
+  KeysTitle: 暂不支持按键设置
+  KeysLeft: |-
+    鼠标左键: 点击以确认
+    鼠标右键: 卡牌详情
+    鼠标滚轮: 滚动一些界面
+    
+    Shift: 显示敌人行动顺序
+    Ctrl: 快进对话/事件
+    Esc: 取消/返回，呼出系统菜单
+    Enter: 确认
+  KeysRight: |-
+    在大部分界面的上下边缘左键，都可以关闭界面（相当于按下返回按钮）
+  KeysDebug: |-
+    ----测试版本功能----
+    F3/鼠标中键: 调试菜单 (DebugMenu)
+    F4: 战斗信息 (DebugBattleLog)
+    `: 控制台 (DebugConsole)
 
 System:
   ReenterStation: 重开当前关卡
@@ -658,7 +565,6 @@ Tooltip:
     Description: |-
       不显示任何游戏提示。
       我已经玩过《东方光耀夜》了。
-
 
 BattleHint:
   Detailed: 显示详细提示

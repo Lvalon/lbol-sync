@@ -14,8 +14,8 @@ public class CharacterToggleWidget : CommonButtonWidget
 	[SerializeField]
 	private Image image;
 
-	[SerializeField]
 	[FormerlySerializedAs("Bg")]
+	[SerializeField]
 	private Image bg;
 
 	[SerializeField]

@@ -6,6 +6,7 @@ using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
+using LBoL.EntityLib.StatusEffects.Reimu;
 
 namespace LBoL.EntityLib.Cards.Character.Marisa;
 
@@ -15,7 +16,9 @@ public sealed class BlazingStar : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return DefenseAction();
-		yield return new ApplyStatusEffectAction<ExtraTurn>(Battle.Player, 1);
+		yield return BuffAction<ExtraTurn>(1);
+		yield return BuffAction<TurnStartDontLoseBlock>(1);
+		yield return DebuffAction<TimeIsLimited>(Battle.Player, 1);
 		yield return new RequestEndPlayerTurnAction();
 	}
 }

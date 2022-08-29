@@ -1,6 +1,7 @@
 using DG.Tweening;
 using LBoL.Core.Intentions;
 using LBoL.Core.Units;
+using LBoL.Presentation.I10N;
 using LBoL.Presentation.UI.ExtraWidgets;
 using TMPro;
 using UnityEngine;
@@ -74,6 +75,24 @@ public class IntentionWidget : MonoBehaviour
 	private void Start()
 	{
 		canvasGroup.DOFade(1f, 0.2f).From(0f).SetLink(gameObject);
+	}
+
+	private void OnEnable()
+	{
+		L10nManager.LocaleChanged += OnLocaleChanged;
+	}
+
+	private void OnDisable()
+	{
+		L10nManager.LocaleChanged -= OnLocaleChanged;
+	}
+
+	private void OnLocaleChanged()
+	{
+		if (_intention != null)
+		{
+			_intention.Relocalize();
+		}
 	}
 
 	private void OnDestroy()

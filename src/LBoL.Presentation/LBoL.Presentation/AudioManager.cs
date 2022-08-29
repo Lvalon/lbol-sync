@@ -25,8 +25,6 @@ public class AudioManager : Singleton<AudioManager>
 
 		public List<AudioClip> Clips { get; }
 
-		public List<AudioSource> Sources { get; }
-
 		public double PreviousPlayTime { get; set; }
 
 		public bool Randomized { get; }
@@ -45,7 +43,6 @@ public class AudioManager : Singleton<AudioManager>
 			ReplayLimit = replayLimit;
 			Volume = Mathf.Clamp(volume, 0f, 1f);
 			Clips = new List<AudioClip>();
-			Sources = new List<AudioSource>();
 			Randomized = true;
 		}
 	}
@@ -460,7 +457,6 @@ public class AudioManager : Singleton<AudioManager>
 		{
 			Priority = 10
 		};
-		int length2;
 		foreach (SfxConfig config in SfxConfig.AllConfig())
 		{
 			string path = config.Folder + "/" + config.Path;
@@ -492,157 +488,126 @@ public class AudioManager : Singleton<AudioManager>
 					Debug.LogError("Invalid SFX path: " + path);
 					continue;
 				}
-				string text = path;
 				int num4 = num + 1;
 				int length = num3 - num4;
-				string text2 = text.Substring(num4, length);
-				string text3 = path;
+				string text = path.Substring(num4, length);
 				length = num3 + 1;
 				num4 = num2 - length;
-				string text4 = text3.Substring(length, num4);
-				length2 = text2.Length;
-				if (length2 != text4.Length)
+				string text2 = path.Substring(length, num4);
+				int length2 = text.Length;
+				if (length2 != text2.Length)
 				{
 					Debug.LogError("Invalid SFX path: " + path);
 					continue;
 				}
-				if (!int.TryParse(text2, out var result) || !int.TryParse(text4, out var end) || result >= end)
+				if (!int.TryParse(text, out var result) || !int.TryParse(text2, out var result2) || result >= result2)
 				{
 					Debug.LogError("Invalid SFX path: " + path);
 					continue;
 				}
-				string text5 = path;
 				num4 = num - 0;
-				string prefix = text5.Substring(0, num4);
-				string text6 = path;
-				int length3 = text6.Length;
+				string text3 = path.Substring(0, num4);
+				int length3 = path.Length;
 				num4 = num2 + 1;
 				length = length3 - num4;
-				string suffix = text6.Substring(num4, length);
-				SfxEntry entry = new SfxEntry(config.Rep, config.Volume);
-				for (int i = result; i <= end; i = length)
+				string text4 = path.Substring(num4, length);
+				SfxEntry sfxEntry = new SfxEntry(config.Rep, config.Volume);
+				for (int i = result; i <= result2; i++)
 				{
-					string path2 = prefix + i.ToString().PadLeft(length2, '0') + suffix;
+					string path2 = text3 + i.ToString().PadLeft(length2, '0') + text4;
 					try
 					{
-						AudioClip item = await ResourcesHelper.LoadSfxAsync(path2);
-						entry.Clips.Add(item);
+						AudioClip item = ResourcesHelper.LoadSfx(path2);
+						sfxEntry.Clips.Add(item);
 					}
 					catch (Exception ex2)
 					{
 						Debug.LogError("Cannot load SFX at " + path + ": " + ex2.Message);
 					}
-					length = i + 1;
 				}
-				_sfxTable.Add(config.Name, entry);
+				_sfxTable.Add(config.Name, sfxEntry);
 			}
 			else
 			{
 				Debug.LogError("Invalid SFX path: " + path);
 			}
 		}
-		foreach (SfxEntry value2 in _sfxTable.Values)
-		{
-			if (value2.Randomized)
-			{
-				foreach (AudioClip clip3 in value2.Clips)
-				{
-					AudioSource audioSource = gameObject.AddComponent<AudioSource>();
-					audioSource.clip = clip3;
-					audioSource.outputAudioMixerGroup = _sfxGroup;
-					audioSource.volume = value2.Volume;
-					value2.Sources.Add(audioSource);
-				}
-			}
-			else
-			{
-				value2.Source = gameObject.AddComponent<AudioSource>();
-				value2.Source.clip = value2.Clip;
-				value2.Source.outputAudioMixerGroup = _sfxGroup;
-				value2.Source.volume = value2.Volume;
-			}
-		}
 		_uiSource = gameObject.AddComponent<AudioSource>();
 		_uiSource.outputAudioMixerGroup = _uiGroup;
 		_uiSourceInBgmMixer = gameObject.AddComponent<AudioSource>();
 		_uiSourceInBgmMixer.outputAudioMixerGroup = _bgmGroup;
-		foreach (UiSoundConfig config2 in UiSoundConfig.AllConfig())
+		foreach (UiSoundConfig item3 in UiSoundConfig.AllConfig())
 		{
-			string path = config2.Folder + "/" + config2.Path;
-			int num5 = path.IndexOf('{');
-			int num6 = path.IndexOf('}');
+			string text5 = item3.Folder + "/" + item3.Path;
+			int num5 = text5.IndexOf('{');
+			int num6 = text5.IndexOf('}');
 			if (num5 < 0 && num6 < 0)
 			{
 				try
 				{
-					AudioClip clip2 = await ResourcesHelper.LoadUiSoundAsync(config2.Folder + "/" + config2.Path);
-					_uiTable.Add(config2.Name, new UiEntry(clip2, config2.Volume));
+					AudioClip clip2 = ResourcesHelper.LoadUiSound(item3.Folder + "/" + item3.Path);
+					_uiTable.Add(item3.Name, new UiEntry(clip2, item3.Volume));
 				}
 				catch (Exception ex3)
 				{
-					Debug.LogError("Cannot load Ui at " + path + ": " + ex3.Message);
+					Debug.LogError("Cannot load Ui at " + text5 + ": " + ex3.Message);
 				}
 			}
 			else if (num5 >= 0 && num5 < num6)
 			{
-				if (path.IndexOf('{', num5 + 1) >= 0 || path.IndexOf('}', num6 + 1) > 0)
+				if (text5.IndexOf('{', num5 + 1) >= 0 || text5.IndexOf('}', num6 + 1) > 0)
 				{
-					Debug.LogError("Invalid Ui path: " + path);
+					Debug.LogError("Invalid Ui path: " + text5);
 					continue;
 				}
-				int num7 = path.IndexOf('-', num5 + 1, num6 - num5 - 1);
+				int num7 = text5.IndexOf('-', num5 + 1, num6 - num5 - 1);
 				if (num7 < 0)
 				{
-					Debug.LogError("Invalid Ui path: " + path);
+					Debug.LogError("Invalid Ui path: " + text5);
 					continue;
 				}
-				string text7 = path;
 				int length = num5 + 1;
 				int num4 = num7 - length;
-				string text8 = text7.Substring(length, num4);
-				string text9 = path;
+				string text6 = text5.Substring(length, num4);
 				num4 = num7 + 1;
 				length = num6 - num4;
-				string text10 = text9.Substring(num4, length);
-				int end = text8.Length;
-				if (end != text10.Length)
+				string text7 = text5.Substring(num4, length);
+				int length4 = text6.Length;
+				if (length4 != text7.Length)
 				{
-					Debug.LogError("Invalid Ui path: " + path);
+					Debug.LogError("Invalid Ui path: " + text5);
 					continue;
 				}
-				if (!int.TryParse(text8, out var result2) || !int.TryParse(text10, out length2) || result2 >= length2)
+				if (!int.TryParse(text6, out var result3) || !int.TryParse(text7, out var result4) || result3 >= result4)
 				{
-					Debug.LogError("Invalid Ui path: " + path);
+					Debug.LogError("Invalid Ui path: " + text5);
 					continue;
 				}
-				string text11 = path;
 				length = num5 - 0;
-				string suffix = text11.Substring(0, length);
-				string text12 = path;
-				int length4 = text12.Length;
+				string text8 = text5.Substring(0, length);
+				int length5 = text5.Length;
 				length = num6 + 1;
-				num4 = length4 - length;
-				string prefix = text12.Substring(length, num4);
-				UiEntry entry2 = new UiEntry(config2.Volume);
-				for (int i = result2; i <= length2; i = num4)
+				num4 = length5 - length;
+				string text9 = text5.Substring(length, num4);
+				UiEntry uiEntry = new UiEntry(item3.Volume);
+				for (int j = result3; j <= result4; j++)
 				{
-					string path3 = suffix + i.ToString().PadLeft(end, '0') + prefix;
+					string path3 = text8 + j.ToString().PadLeft(length4, '0') + text9;
 					try
 					{
-						AudioClip item2 = await ResourcesHelper.LoadUiSoundAsync(path3);
-						entry2.Clips.Add(item2);
+						AudioClip item2 = ResourcesHelper.LoadUiSound(path3);
+						uiEntry.Clips.Add(item2);
 					}
 					catch (Exception ex4)
 					{
-						Debug.LogError("Cannot load Ui at " + path + ": " + ex4.Message);
+						Debug.LogError("Cannot load Ui at " + text5 + ": " + ex4.Message);
 					}
-					num4 = i + 1;
 				}
-				_uiTable.Add(config2.Name, entry2);
+				_uiTable.Add(item3.Name, uiEntry);
 			}
 			else
 			{
-				Debug.LogError("Invalid Ui path: " + path);
+				Debug.LogError("Invalid Ui path: " + text5);
 			}
 		}
 		_initialized = true;
@@ -817,15 +782,15 @@ public class AudioManager : Singleton<AudioManager>
 
 	private void InternalPlaySfx(SfxEntry entry)
 	{
-		AudioSource sfxSource = GetSfxSource(entry);
-		InternalPlaySfxImmediately(sfxSource);
+		AudioClip sfxClip = GetSfxClip(entry);
+		InternalPlaySfxImmediately(sfxClip, entry.Volume);
 		entry.PreviousPlayTime = AudioSettings.dspTime;
 	}
 
 	private void InternalPlaySfx(SfxEntry entry, double scheduledTime)
 	{
-		AudioSource sfxSource = GetSfxSource(entry);
-		InternalPlaySfxScheduled(sfxSource, scheduledTime);
+		AudioClip sfxClip = GetSfxClip(entry);
+		InternalPlaySfxScheduled(sfxClip, entry.Volume, scheduledTime);
 		entry.PreviousPlayTime = scheduledTime;
 	}
 
@@ -835,46 +800,46 @@ public class AudioManager : Singleton<AudioManager>
 		InternalPlaySfx(entry, scheduledTime);
 	}
 
-	private AudioSource GetSfxSource(SfxEntry entry)
+	private AudioClip GetSfxClip(SfxEntry entry)
 	{
-		AudioSource result;
+		AudioClip result;
 		if (entry.Randomized)
 		{
-			int count = entry.Sources.Count;
+			int count = entry.Clips.Count;
 			int num = UnityEngine.Random.Range(0, count - 1);
 			if (num >= entry.PreviousIndex)
 			{
 				num++;
 			}
-			result = entry.Sources[num];
+			result = entry.Clips[num];
 			entry.PreviousIndex = num;
 		}
 		else
 		{
-			result = entry.Source;
+			result = entry.Clip;
 		}
 		return result;
 	}
 
-	private void InternalPlaySfxImmediately(AudioSource template)
+	private void InternalPlaySfxImmediately(AudioClip clip, float volume)
 	{
 		AudioSource audioSource = _sourceHolder.AddComponent<AudioSource>();
-		audioSource.clip = template.clip;
-		audioSource.outputAudioMixerGroup = template.outputAudioMixerGroup;
-		audioSource.volume = template.volume;
+		audioSource.clip = clip;
+		audioSource.outputAudioMixerGroup = _sfxGroup;
+		audioSource.volume = volume;
 		audioSource.Play();
 		UnityEngine.Object.Destroy(audioSource, audioSource.clip.length + 1f);
 	}
 
-	private void InternalPlaySfxScheduled(AudioSource template, double scheduledTime)
+	private void InternalPlaySfxScheduled(AudioClip clip, float volume, double scheduledTime)
 	{
 		double num = scheduledTime - AudioSettings.dspTime;
 		if (num >= 0.0)
 		{
 			AudioSource audioSource = _sourceHolder.AddComponent<AudioSource>();
-			audioSource.clip = template.clip;
-			audioSource.outputAudioMixerGroup = template.outputAudioMixerGroup;
-			audioSource.volume = template.volume;
+			audioSource.clip = clip;
+			audioSource.outputAudioMixerGroup = _sfxGroup;
+			audioSource.volume = volume;
 			audioSource.PlayScheduled(scheduledTime);
 			UnityEngine.Object.Destroy(audioSource, (float)num + audioSource.clip.length + 1f);
 		}
@@ -1094,7 +1059,7 @@ public class AudioManager : Singleton<AudioManager>
 
 	private static IEnumerator WinEliteRunner()
 	{
-		yield return new WaitForSeconds(5f);
+		yield return new WaitForSecondsRealtime(5f);
 		EnterLayer0();
 		_uiBgmCoroutine = null;
 	}
@@ -1113,7 +1078,7 @@ public class AudioManager : Singleton<AudioManager>
 				yield return null;
 			}
 		}
-		yield return new WaitForSeconds(bottomTime);
+		yield return new WaitForSecondsRealtime(bottomTime);
 		playingUiBgm = false;
 		if (_bgmSource.Clip != null && upTime > 0f)
 		{
@@ -1137,7 +1102,7 @@ public class AudioManager : Singleton<AudioManager>
 
 	private static IEnumerator WinBossRunner()
 	{
-		yield return new WaitForSeconds(22f);
+		yield return new WaitForSecondsRealtime(22f);
 		PlayBgm("Adventure2");
 		_uiBgmCoroutine = null;
 	}

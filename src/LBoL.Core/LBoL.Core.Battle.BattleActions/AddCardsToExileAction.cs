@@ -26,10 +26,19 @@ public class AddCardsToExileAction : SimpleEventBattleAction<CardsEventArgs>
 
 	protected override void MainPhase()
 	{
+		List<Card> list = new List<Card>();
 		Card[] cards = Args.Cards;
 		foreach (Card card in cards)
 		{
-			Battle.AddCardToExile(card);
+			if (Battle.AddCardToExile(card) == CancelCause.None)
+			{
+				list.Add(card);
+			}
+		}
+		if (!list.SequenceEqual(Args.Cards))
+		{
+			Args.Cards = list.ToArray();
+			Args.IsModified = true;
 		}
 	}
 

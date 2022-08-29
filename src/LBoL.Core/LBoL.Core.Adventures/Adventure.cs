@@ -110,8 +110,8 @@ public abstract class Adventure
 		GameRun.Heal(Mathf.RoundToInt((float)(GameRun.Player.MaxHp * percentage) / 100f));
 	}
 
-	[RuntimeCommand("healToMax", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("healToMax", "")]
 	public void HealToMax(string audioName = null)
 	{
 		GameRun.HealToMaxHp(triggerVisual: true, audioName);
@@ -131,8 +131,8 @@ public abstract class Adventure
 		GameRun.LoseMaxHp(maxHp, triggerVisual: true);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("gainMoney", "")]
+	[UsedImplicitly]
 	public void GainMoney(int money)
 	{
 		GameRun.GainMoney(money, triggerVisual: true, new VisualSourceData
@@ -155,15 +155,15 @@ public abstract class Adventure
 		GameRun.LoseMoney(money);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("gainPower", "")]
+	[UsedImplicitly]
 	public void GainPower(int power)
 	{
 		GameRun.GainPower(power);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("losePower", "")]
+	[UsedImplicitly]
 	public void LosePower(int power)
 	{
 		GameRun.LosePower(power);
@@ -180,8 +180,8 @@ public abstract class Adventure
 		});
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("gainExhibit", "")]
+	[UsedImplicitly]
 	public IEnumerator GainExhibitRunner(string name, int optionIndex = -1)
 	{
 		return GameRun.GainExhibitRunner(Library.CreateExhibit(name), triggerVisual: true, new VisualSourceData
@@ -191,8 +191,8 @@ public abstract class Adventure
 		});
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("loseExhibit", "")]
+	[UsedImplicitly]
 	public void LoseExhibit(string name)
 	{
 		Exhibit exhibit = GameRun.Player.GetExhibit(TypeFactory<Exhibit>.GetType(name));
@@ -206,8 +206,8 @@ public abstract class Adventure
 		}
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("upgradeDeckCards", "")]
+	[UsedImplicitly]
 	public IEnumerator UpgradeDeckCards(string description, bool canCancel = false)
 	{
 		UpgradeCardInteraction interaction = new UpgradeCardInteraction(GameRun.BaseDeck.Where((Card c) => c.CanUpgrade))
@@ -222,8 +222,8 @@ public abstract class Adventure
 		}
 	}
 
-	[RuntimeCommand("removeDeckCards", "")]
 	[UsedImplicitly]
+	[RuntimeCommand("removeDeckCards", "")]
 	public IEnumerator RemoveDeckCards(string description, int min, int max, bool canCancel = false)
 	{
 		SelectCardInteraction interaction = new SelectCardInteraction(min, max, GameRun.BaseDeckWithOutUnremovable)
@@ -238,8 +238,8 @@ public abstract class Adventure
 		}
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("removeDeckCard", "")]
+	[UsedImplicitly]
 	public IEnumerator RemoveDeckCards(string description, bool canCancel = false)
 	{
 		RemoveCardInteraction interaction = new RemoveCardInteraction(GameRun.BaseDeckWithOutUnremovable)
@@ -254,8 +254,8 @@ public abstract class Adventure
 		}
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("morphDeckCard", "")]
+	[UsedImplicitly]
 	public IEnumerator MorphDeckCard(string description, bool canCancel = false)
 	{
 		List<Card> cards = GameRun.BaseDeckWithOutUnremovable.Where((Card c) => c.CardType != CardType.Misfortune).ToList();
@@ -322,24 +322,38 @@ public abstract class Adventure
 		}
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("generateEnemyRewards", "")]
+	[UsedImplicitly]
 	public void GenerateEnemyRewards()
 	{
 		Station.GenerateEnemyRewards();
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("generateEliteEnemyRewards", "")]
+	[UsedImplicitly]
 	public void GenerateEliteEnemyRewards()
 	{
 		Station.GenerateEliteEnemyRewards();
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("clearRewards", "")]
+	[UsedImplicitly]
 	public void ClearRewards()
 	{
 		Station.ClearRewards();
+	}
+
+	[RuntimeCommand("setGameRunFlag", "")]
+	[UsedImplicitly]
+	public void SetGameRunFlag(string flag)
+	{
+		GameRun.ExtraFlags.Add(flag);
+	}
+
+	[RuntimeCommand("clearGameRunFlag", "")]
+	[UsedImplicitly]
+	public void ClearGameRunFlag(string flag)
+	{
+		GameRun.ExtraFlags.Remove(flag);
 	}
 }

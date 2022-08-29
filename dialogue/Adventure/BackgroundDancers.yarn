@@ -10,6 +10,13 @@
 // <<declare $option1Dialogue = "">>
 // <<declare $option2Dialogue = "">>
 // <<declare $option3Dialogue = "">>
+// <<declare $tip2Rare = 0>>
+// <<declare $tip5Exhibit = 0>>
+// <<declare $tip6Ability = 0>>
+// <<declare $reward2Rare = "">>
+// <<declare $reward5Exhibit = "">>
+// <<declare $reward6Ability = "">>
+// <<declare $IsSentinel = false>>
 // <<declare $alpha = 0>>
 // <<declare $alphaPlues = 0>>
 
@@ -56,6 +63,25 @@ title: Main
 
 title: Loop
 ---
+<<if $tip2Rare > 0>>
+    <<optionRandomCard {$tip2Rare} {$reward2Rare}>>
+<<endif>>
+<<if $tip5Exhibit > 0>>
+    <<optionRandomExhibit {$tip5Exhibit} {$reward5Exhibit}>>
+<<endif>>
+<<if $tip6Ability > 0>>
+    <<optionRandomCard {$tip6Ability} {$reward6Ability}>>
+<<endif>>
+<<if $IsSentinel && ($tip5Exhibit > 0)>>
+    <<optionActive {$tip5Exhibit} false>>
+<<endif>>
+<<if $IsSentinel>>
+    <<varLine option5Source>>
+    【无效】已获取所有符合条件的展品 #line:08eea4a
+<<else>>
+    <<varLine option5Source>>
+    【展品】 失去 {$doubleHpLose} 点生命，获得一个随机展品 #line:0292f42
+<<endif>>
 -> {$option1} #line:0559467
     <<lEnemyName Mai>>
     {$option1Dialogue} #line:0d3ac72
@@ -83,6 +109,16 @@ title: Loop
     <<uiSound Crash>>
     <<lEnemyName Satono>>
     「看来没能达到师傅大人的要求呢~」 #line:0523a82
+    <<if getPlayerId() == "Reimu">>
+        <<lPlayerName>>
+        (no English text) #line:06691d2
+    <<elseif getPlayerId() == "Marisa">>
+        <<lPlayerName>>
+        (no English text) #line:05fe005
+    <<elseif getPlayerId() == "Sakuya">>
+        <<lPlayerName>>
+        (no English text) #line:064b7bc
+    <<endif>>
 ===
 
 title: SetAlphaAndLoop

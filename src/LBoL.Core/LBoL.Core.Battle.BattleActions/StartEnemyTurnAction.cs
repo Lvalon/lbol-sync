@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 
 namespace LBoL.Core.Battle.BattleActions;
@@ -26,7 +27,17 @@ public sealed class StartEnemyTurnAction : SimpleAction
 		}, hasViewer: true);
 		yield return CreatePhase("LoseBlock", () =>
 		{
-			if (!Unit.IsExtraTurn)
+			TurnStartDontLoseBlock statusEffect = Unit.GetStatusEffect<TurnStartDontLoseBlock>();
+			if (statusEffect != null)
+			{
+				int level = statusEffect.Level - 1;
+				statusEffect.Level = level;
+				if (statusEffect.Level == 0)
+				{
+					React(new RemoveStatusEffectAction(statusEffect));
+				}
+			}
+			else
 			{
 				React(new LoseBlockShieldAction(Unit, Unit.Block, 0), null, ActionCause.TurnStart);
 			}

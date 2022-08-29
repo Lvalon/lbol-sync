@@ -22,9 +22,18 @@ public class AddCardsToDrawZoneAction : SimpleEventBattleAction<CardsAddingToDra
 
 	protected override void MainPhase()
 	{
+		List<Card> list = new List<Card>();
 		foreach (Card item in Args.Cards.Reverse())
 		{
-			Battle.AddCardToDrawZone(item, Args.DrawZoneTarget);
+			if (Battle.AddCardToDrawZone(item, Args.DrawZoneTarget) == CancelCause.None)
+			{
+				list.Add(item);
+			}
+		}
+		if (!list.SequenceEqual(Args.Cards))
+		{
+			Args.Cards = list.ToArray();
+			Args.IsModified = true;
 		}
 	}
 

@@ -5,15 +5,17 @@ namespace LBoL.Core;
 
 public class StatusEffectApplyEventArgs : GameEventArgs
 {
-	public Unit Unit { get; set; }
+	public Unit Unit { get; internal set; }
 
-	public StatusEffect Effect { get; set; }
+	public StatusEffect Effect { get; internal set; }
 
 	public int? Level { get; set; }
 
 	public int? Duration { get; set; }
 
-	public StatusEffectAddResult? AddResult { get; set; }
+	public int? Count { get; set; }
+
+	public StatusEffectAddResult? AddResult { get; internal set; }
 
 	public float OccupationTime { get; set; }
 

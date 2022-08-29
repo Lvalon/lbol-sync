@@ -51,8 +51,8 @@ public class YukariRoom : MonoBehaviour
 		}
 	}
 
-	[SerializeField]
 	[Header("组件引用")]
+	[SerializeField]
 	private Transform outDoorGroup;
 
 	[SerializeField]
@@ -137,21 +137,30 @@ public class YukariRoom : MonoBehaviour
 		}
 		hand.DORotate(Vector3.zero, transitionDuration).From(new Vector3(0f, 0f, -65f));
 		_winkCts = new CancellationTokenSource();
-		WinkAsync(transitionDuration, 0.3f, _winkCts.Token).Forget();
+		WinkAsync(transitionDuration, 0.2f, _winkCts.Token).Forget();
 	}
 
 	private async UniTask WinkAsync(float delay, float duration, CancellationToken token)
 	{
 		while (!token.IsCancellationRequested)
 		{
-			await UniTask.Delay(TimeSpan.FromSeconds(delay), ignoreTimeScale: false, PlayerLoopTiming.Update, token);
-			eye.sprite = eyeList[0];
-			await UniTask.Delay(TimeSpan.FromSeconds(duration / 3f), ignoreTimeScale: false, PlayerLoopTiming.Update, token);
-			eye.sprite = eyeList[1];
-			await UniTask.Delay(TimeSpan.FromSeconds(duration / 3f), ignoreTimeScale: false, PlayerLoopTiming.Update, token);
-			eye.sprite = eyeList[2];
-			await UniTask.Delay(TimeSpan.FromSeconds(duration / 3f), ignoreTimeScale: false, PlayerLoopTiming.Update, token);
-			eye.sprite = eyeList[3];
+			for (int i = 0; i < eyeList.Count; i++)
+			{
+				if (i == 0)
+				{
+					await UniTask.Delay(TimeSpan.FromSeconds(delay), ignoreTimeScale: false, PlayerLoopTiming.Update, token);
+				}
+				else
+				{
+					await UniTask.Delay(TimeSpan.FromSeconds(duration / (float)(eyeList.Count - 1)), ignoreTimeScale: false, PlayerLoopTiming.Update, token);
+				}
+				eye.sprite = eyeList[i];
+			}
+			for (int i = eyeList.Count - 1; i >= 0; i--)
+			{
+				await UniTask.Delay(TimeSpan.FromSeconds(duration / (float)(eyeList.Count - 1)), ignoreTimeScale: false, PlayerLoopTiming.Update, token);
+				eye.sprite = eyeList[i];
+			}
 			delay = UnityEngine.Random.Range(4, 7);
 		}
 	}

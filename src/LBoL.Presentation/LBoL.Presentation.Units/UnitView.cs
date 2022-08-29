@@ -1552,6 +1552,11 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		{
 			_statusWidget.ClearStatusEffects();
 		}
+		foreach (KeyValuePair<string, EffectWidget> item in _effectDictionary)
+		{
+			UnityEngine.Object.Destroy(item.Value.gameObject);
+		}
+		_effectDictionary.Clear();
 	}
 
 	public void Event_OnPointerEnter()
@@ -1903,6 +1908,22 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		if ((bool)_infoWidget)
 		{
 			_infoWidget.UpdateIntentions();
+		}
+	}
+
+	public void SetMoveOrder(int order)
+	{
+		if ((bool)_infoWidget)
+		{
+			_infoWidget.SetMoveOrder(order);
+		}
+	}
+
+	public void SetMoveOrderVisible(bool visible)
+	{
+		if ((bool)_infoWidget)
+		{
+			_infoWidget.IsMoveOrderVisible = visible;
 		}
 	}
 

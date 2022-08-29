@@ -47,6 +47,9 @@ public sealed class UnitInfoWidget : MonoBehaviour
 	private Transform intentionLayout;
 
 	[SerializeField]
+	private TextMeshProUGUI moveOrderText;
+
+	[SerializeField]
 	private TextMeshProUGUI unitNameText;
 
 	[SerializeField]
@@ -133,6 +136,18 @@ public sealed class UnitInfoWidget : MonoBehaviour
 		}
 	}
 
+	public bool IsMoveOrderVisible
+	{
+		get
+		{
+			return moveOrderText.gameObject.activeSelf;
+		}
+		set
+		{
+			moveOrderText.gameObject.SetActive(value);
+		}
+	}
+
 	public void FadeIn()
 	{
 		canvasGroup.DOKill();
@@ -155,6 +170,7 @@ public sealed class UnitInfoWidget : MonoBehaviour
 			_scenePositionTier = gameObject.AddComponent<ScenePositionTier>();
 		}
 		_moveDefault = movePopupText.transform.localPosition;
+		moveOrderText.gameObject.SetActive(value: false);
 		moveNameText.gameObject.SetActive(value: false);
 		movePopupText.gameObject.SetActive(value: false);
 		sePopupTemplate.gameObject.SetActive(value: false);
@@ -238,6 +254,11 @@ public sealed class UnitInfoWidget : MonoBehaviour
 		{
 			intention.UpdateProperties();
 		}
+	}
+
+	public void SetMoveOrder(int order)
+	{
+		moveOrderText.text = order.ToString();
 	}
 
 	public void ShowMovePopup(string moveName)

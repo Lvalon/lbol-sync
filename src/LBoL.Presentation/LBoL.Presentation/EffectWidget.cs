@@ -183,7 +183,7 @@ public class EffectWidget : MonoBehaviour
 	{
 		float a = color.a;
 		Color.RGBToHSV(color, out var _, out var S, out var V);
-		color = Color.HSVToRGB(hue, decolor ? 0f : S, V);
+		color = Color.HSVToRGB(hue, decolor ? 0f : S, decolor ? (0.8f * V) : V);
 		color.a = a;
 		return color;
 	}

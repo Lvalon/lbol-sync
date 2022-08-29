@@ -9,7 +9,8 @@ public enum CancelCause
 	Failure = 1,
 	InvalidTarget = 2,
 	HandFull = 4,
-	EmptyDraw = 8,
+	ZoneFull = 8,
+	EmptyDraw = 0x10,
 	UserCanceled = 0x100,
 	Reaction = 0x1000
 }

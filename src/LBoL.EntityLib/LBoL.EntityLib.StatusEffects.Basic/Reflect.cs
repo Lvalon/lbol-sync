@@ -12,6 +12,8 @@ namespace LBoL.EntityLib.StatusEffects.Basic;
 [UsedImplicitly]
 public sealed class Reflect : StatusEffect
 {
+	public string Gun { get; set; } = "Empty";
+
 	protected override void OnAdded(Unit unit)
 	{
 		ReactOwnerEvent(Owner.DamageReceived, OnDamageReceived);
@@ -22,7 +24,7 @@ public sealed class Reflect : StatusEffect
 		if (args.Source != Owner && args.Source.IsAlive && args.DamageInfo.DamageType == DamageType.Attack && args.DamageInfo.Amount > 0f)
 		{
 			NotifyActivating();
-			yield return new DamageAction(Owner, args.Source, DamageInfo.Reaction(Level));
+			yield return new DamageAction(Owner, args.Source, DamageInfo.Reaction(Level), Gun);
 			yield return new RemoveStatusEffectAction(this);
 		}
 	}

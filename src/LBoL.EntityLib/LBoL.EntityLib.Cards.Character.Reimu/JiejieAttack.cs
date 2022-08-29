@@ -41,10 +41,10 @@ public sealed class JiejieAttack : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		EnemyUnit enemy = selector.SelectedEnemy;
-		yield return AttackAction(enemy, Gun1, Damage);
+		yield return AttackAction(enemy, Damage, Gun1);
 		if (enemy.IsAlive && Battle.Player.Shield > 0)
 		{
-			yield return AttackAction(enemy, Gun2, ShieldDamage);
+			yield return AttackAction(enemy, ShieldDamage, Gun2);
 		}
 	}
 }

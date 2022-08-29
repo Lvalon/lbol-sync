@@ -26,10 +26,17 @@ public class AddCardsToHandAction : SimpleEventBattleAction<CardsEventArgs>
 
 	protected override void MainPhase()
 	{
-		Card[] array = Args.Cards.Where((Card card) => Battle.AddCardToHand(card)).ToArray();
-		if (!array.SequenceEqual(Args.Cards))
+		List<Card> list = new List<Card>();
+		foreach (Card item in Args.Cards.Reverse())
 		{
-			Args.Cards = array;
+			if (Battle.AddCardToHand(item) == CancelCause.None)
+			{
+				list.Add(item);
+			}
+		}
+		if (!list.SequenceEqual(Args.Cards))
+		{
+			Args.Cards = list.ToArray();
 			Args.IsModified = true;
 		}
 	}

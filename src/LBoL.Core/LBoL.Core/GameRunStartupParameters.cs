@@ -15,6 +15,8 @@ public sealed class GameRunStartupParameters
 
 	public GameDifficulty Difficulty { get; set; }
 
+	public PuzzleFlag Puzzles { get; set; }
+
 	public PlayerUnit Player { get; set; }
 
 	public Exhibit InitExhibit { get; set; }

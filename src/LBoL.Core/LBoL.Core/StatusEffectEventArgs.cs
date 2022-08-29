@@ -5,9 +5,9 @@ namespace LBoL.Core;
 
 public class StatusEffectEventArgs : GameEventArgs
 {
-	public Unit Unit { get; set; }
+	public Unit Unit { get; internal set; }
 
-	public StatusEffect Effect { get; set; }
+	public StatusEffect Effect { get; internal set; }
 
 	protected override string GetBaseDebugString()
 	{

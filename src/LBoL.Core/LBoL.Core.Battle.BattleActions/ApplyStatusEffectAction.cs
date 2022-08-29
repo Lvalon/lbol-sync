@@ -15,13 +15,21 @@ public class ApplyStatusEffectAction : SimpleEventBattleAction<StatusEffectApply
 		}
 		StatusEffect statusEffect = Library.CreateStatusEffect(type);
 		statusEffect.IsAutoDecreasing = startAutoDecreasing;
+		Args = new StatusEffectApplyEventArgs
+		{
+			Unit = target,
+			Effect = statusEffect,
+			OccupationTime = occupationTime
+		};
 		if (statusEffect.HasLevel)
 		{
 			if (!level.HasValue)
 			{
 				throw new ArgumentException(type.Name + "'s Level is not provided.");
 			}
-			statusEffect.Level = level.Value;
+			int num = Math.Min(level.Value, 9999);
+			statusEffect.SetInitLevel(num);
+			Args.Level = num;
 		}
 		if (statusEffect.HasDuration)
 		{
@@ -29,24 +37,20 @@ public class ApplyStatusEffectAction : SimpleEventBattleAction<StatusEffectApply
 			{
 				throw new ArgumentException(type.Name + "'s Duration is not provided.");
 			}
-			statusEffect.Duration = duration.Value;
+			int num2 = Math.Min(duration.Value, 9999);
+			statusEffect.SetInitDuration(num2);
+			Args.Duration = num2;
 		}
 		if (statusEffect.HasCount && count.HasValue)
 		{
-			statusEffect.Count = count.Value;
+			int num3 = Math.Min(count.Value, 9999);
+			statusEffect.SetInitCount(num3);
+			Args.Count = num3;
 		}
 		if (limit.HasValue)
 		{
 			statusEffect.Limit = limit.Value;
 		}
-		Args = new StatusEffectApplyEventArgs
-		{
-			Unit = target,
-			Effect = statusEffect,
-			Level = level,
-			Duration = duration,
-			OccupationTime = occupationTime
-		};
 	}
 
 	protected override void PreEventPhase()

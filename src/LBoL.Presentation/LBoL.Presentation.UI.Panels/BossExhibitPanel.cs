@@ -53,14 +53,14 @@ public class BossExhibitPanel : UiPanel<Exhibit[]>
 	{
 		foreach (Transform content in contentList)
 		{
-			content.gameObject.SetActive(value: true);
-			content.GetComponent<CanvasGroup>().DOFade(1f, 0.6f).From(0f);
-			content.GetComponentInChildren<Image>().transform.DORotate(new Vector3(0f, 0f, 360f), 5f, RotateMode.FastBeyond360).SetLoops(-1, LoopType.Incremental).SetAutoKill(autoKillOnCompletion: true)
-				.SetEase(Ease.Linear);
-		}
-		foreach (Transform content2 in contentList)
-		{
-			content2.GetComponent<Button>().enabled = true;
+			GameObject gameObject = content.gameObject;
+			gameObject.SetActive(value: true);
+			content.GetComponent<CanvasGroup>().DOFade(1f, 0.6f).From(0f)
+				.SetUpdate(isIndependentUpdate: true)
+				.SetLink(gameObject);
+			content.GetComponentInChildren<Image>().transform.DORotate(new Vector3(0f, 0f, 360f), 5f, RotateMode.FastBeyond360).SetLoops(-1, LoopType.Incremental).SetEase(Ease.Linear)
+				.SetUpdate(isIndependentUpdate: true)
+				.SetLink(gameObject);
 		}
 	}
 

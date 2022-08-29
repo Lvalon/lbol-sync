@@ -30,8 +30,8 @@ public sealed class KogasaSpook : Adventure
 		storage.SetValue("$jingXiaName", xiaosanJingxia.Name);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("kogasaUpgrade", "")]
+	[UsedImplicitly]
 	public IEnumerator KogasaUpgrade(string description)
 	{
 		List<Card> deck = GameRun.BaseDeckWithOutUnremovable.Where((Card c) => c.CanUpgrade).ToList();

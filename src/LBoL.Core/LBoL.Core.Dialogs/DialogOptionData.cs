@@ -1,22 +1,31 @@
 using System.Collections.Generic;
-using LBoL.Base;
+using System.Linq;
 using LBoL.Base.Extensions;
 using LBoL.Core.Cards;
-using LBoL.Core.StatusEffects;
 
 namespace LBoL.Core.Dialogs;
 
 public class DialogOptionData
 {
+	private struct CardEntry
+	{
+		public Card Card { get; set; }
+
+		public bool IsRandomResult { get; set; }
+	}
+
+	private struct ExhibitEntry
+	{
+		public Exhibit Exhibit { get; set; }
+
+		public bool IsRandomResult { get; set; }
+	}
+
+	private readonly List<CardEntry> _cards = new List<CardEntry>();
+
+	private readonly List<ExhibitEntry> _exhibits = new List<ExhibitEntry>();
+
 	public bool IsActive { get; set; } = true;
-
-	public Keyword Keywords { get; private set; }
-
-	public List<Card> Cards { get; } = new List<Card>();
-
-	public List<Exhibit> Exhibits { get; } = new List<Exhibit>();
-
-	public List<StatusEffect> StatusEffects { get; } = new List<StatusEffect>();
 
 	public string Title { get; private set; }
 
@@ -26,32 +35,42 @@ public class DialogOptionData
 	{
 		get
 		{
-			if (Keywords == Keyword.None && Cards.Empty() && Exhibits.Empty())
+			if (_cards.Empty())
 			{
-				return StatusEffects.Empty();
+				return _exhibits.Empty();
 			}
 			return false;
 		}
 	}
 
-	public void AddKeyword(Keyword keyword)
+	public bool ContainsRandomResult
 	{
-		Keywords |= keyword;
+		get
+		{
+			if (!_cards.Any((CardEntry c) => c.IsRandomResult))
+			{
+				return _exhibits.Any((ExhibitEntry c) => c.IsRandomResult);
+			}
+			return true;
+		}
 	}
 
-	public void AddCard(Card card)
+	public void AddCard(Card card, bool isRandomResult)
 	{
-		Cards.Add(card);
+		_cards.Add(new CardEntry
+		{
+			Card = card,
+			IsRandomResult = isRandomResult
+		});
 	}
 
-	public void AddExhibit(Exhibit exhibit)
+	public void AddExhibit(Exhibit exhibit, bool isRandomResult)
 	{
-		Exhibits.Add(exhibit);
-	}
-
-	public void AddStatusEffect(StatusEffect effect)
-	{
-		StatusEffects.Add(effect);
+		_exhibits.Add(new ExhibitEntry
+		{
+			Exhibit = exhibit,
+			IsRandomResult = isRandomResult
+		});
 	}
 
 	public void AddTooltip(string title, string content)
@@ -60,17 +79,25 @@ public class DialogOptionData
 		Content = content;
 	}
 
-	public string AttachmentToDebugString()
+	public IEnumerable<Card> GetCards(bool containsRandomResult)
 	{
-		List<string> list = new List<string>();
-		foreach (Card card in Cards)
+		if (!containsRandomResult)
 		{
-			list.Add("C: " + card.Name);
+			return from c in _cards
+				where !c.IsRandomResult
+				select c.Card;
 		}
-		foreach (Exhibit exhibit in Exhibits)
+		return _cards.Select((CardEntry c) => c.Card);
+	}
+
+	public IEnumerable<Exhibit> GetExhibits(bool containsRandomResult)
+	{
+		if (!containsRandomResult)
 		{
-			list.Add("E: " + exhibit.Name);
+			return from e in _exhibits
+				where !e.IsRandomResult
+				select e.Exhibit;
 		}
-		return ", ".Join(list);
+		return _exhibits.Select((ExhibitEntry e) => e.Exhibit);
 	}
 }

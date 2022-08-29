@@ -5,6 +5,7 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Units;
+using LBoL.EntityLib.Cards.Character.Sakuya;
 
 namespace LBoL.EntityLib.UltimateSkills;
 
@@ -21,5 +22,6 @@ public sealed class SakuyaUltW : UltimateSkill
 	{
 		EnemyUnit enemy = selector.GetEnemy(Battle);
 		yield return new DamageAction(Owner, enemy, Damage, GunName);
+		yield return new AddCardsToHandAction(Library.CreateCards<Knife>(Value1));
 	}
 }
