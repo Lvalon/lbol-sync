@@ -21,7 +21,7 @@ public sealed class SakuyaClock : Card
 		if (args.DieSource == this && !args.Unit.HasStatusEffect<Servant>())
 		{
 			yield return PerformAction.Effect(Battle.Player, "ExtraTime");
-			yield return PerformAction.Sfx("SakuyaSpellMain");
+			yield return PerformAction.Sfx("ExtraTurnLaunch");
 			yield return BuffAction<ExtraTurn>(1);
 			yield return new RequestEndPlayerTurnAction();
 		}

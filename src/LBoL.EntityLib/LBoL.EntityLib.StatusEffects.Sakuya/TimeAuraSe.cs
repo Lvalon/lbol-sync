@@ -23,6 +23,7 @@ public sealed class TimeAuraSe : StatusEffect
 		}
 		NotifyActivating();
 		int aliveCount = Battle.EnemyGroup.Alives.Count();
+		yield return PerformAction.Sfx("SakuyaSpellMain");
 		yield return PerformAction.Effect(Battle.Player, "TimePulse", 0.5f, "SakuyaSpellMain");
 		foreach (EnemyUnit alife in Battle.EnemyGroup.Alives)
 		{

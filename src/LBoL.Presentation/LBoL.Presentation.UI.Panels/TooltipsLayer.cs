@@ -46,12 +46,7 @@ public class TooltipsLayer : UiPanel
 		{
 			return null;
 		}
-		Card current = enumerator.Current;
-		if (enumerator.MoveNext())
-		{
-			Debug.LogWarning(debugName + " has multiple relative cards");
-		}
-		return current;
+		return enumerator.Current;
 	}
 
 	private RectTransform CreateReferenceCardWidget(RectTransform tooltipTrans, Card relativeCard)
