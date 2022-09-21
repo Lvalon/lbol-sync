@@ -8,45 +8,44 @@
 
 title: Main
 ---
-<<setAdventure {getAdventureName()}>>
-半人半灵宅急送 #line:05e77b7
 <<setAdventureImage "">>
 <<enemyTitle Youmu>>
 <<lEnemyName Youmu>>
-「幽幽子大人要品尝一种她从未吃过的菜式，我很没底，所以准备了两份……」 #line:047fc02
+"Yuyuko-sama wanted to taste a cuisine she had never tasted before. I was very unconfident, so I prepared two......" #line:047fc02
 <<lEnemyName Youmu>>
-「{getPlayerShortName()}小姐，在我呈给幽幽子大人之前，你可以帮我试吃一下吗？」 #line:0577ef3
+"Miss {getPlayerName("cs")}, can you take a bite before I delivering them to Yuyuko-sama?" #line:0577ef3
 <<optionRandomCard 1 {$tuanziCard} true>>
 <<optionExhibit 2 {$bing}>>
 <<optionCard 2 {$hunger}>>
--> 【冰镇三色团】将一张牌变化为已升级的多色牌 #line:0ea45c4
+-> 【Iced Tricolor Dango】Transform one card into an upgraded multicolor card. #line:0ea45c4
     <<uiSound Bamuman>>
     <<crossfadeAdventureImage "Eat1" 0.2>>
     <<lPlayerName>>
-    「我尝尝这个团子」\n（松软的糯米包裹着酸甜的奶油和果粒，如此创意令人心潮澎湃——） #line:07b91f2
+    "Let me have a dango."\n(Fluffy glutinous rice wrapped with sweet and sour cream and fruit pieces, such an innovative combination-) #line:07b91f2
     <<varLine desc1>>
-    将一张牌变化为已升级的多色牌 #line:00eb35b
+    Transform one card into an upgraded multicolor card. #line:00eb35b
     <<morphDeckCard {escape($desc1)}>>
-    <<gainCards {$tuanziCard}>>
+    <<gainTuanzi>>
     <<lPlayerName>>
-    「我觉得这个团子……代表了未来团子界的发展方向！」 #line:0dfa68e
+    "I think this dango......represents the future direction of dango development!" #line:0dfa68e
     <<lEnemyName Youmu>>
-    「承蒙夸奖~」 #line:0598cdd
--> (no English text) #line:0d7cfde
+    "Thanks for your compliment~" #line:0598cdd
+-> 【Sardinia Mooncake】Gain exhibit |{$bingName}|, and curse: |{$hungerName}|. #line:0d7cfde
     <<lPlayerName>>
-    「精选上等牛肉混着……团子？这是什么菜，从来没见过欸？」 #line:0528906
+    "Handpicked fine beef mixed with......dango? What kind of cuisine is this? I've never seen it before." #line:0528906
     <<lEnemyName Youmu>>
-    『我叫它「撒丁岛月饼」，果然菜品创新从异域风情切入更好呢。请尝尝看』 #line:035f569
+    "I call it 'Sardinia Mooncake'. It's surely practical to innovate a cuisine from a exotic perspective. Please have a try." #line:035f569
     <<uiSound Bamuman>>
     <<crossfadeAdventureImage "Eat2" 0.2>>
     <<lPlayerName>>
-    「呜哇，太好吃了吧~」\n（与其便宜了幽幽子那家伙，不如我……） #line:0815d2b
+    "Wow, what can I say, it's just amazing~"\n(Rather than letting Yuyuko enjoy all them, I'd rather have them all......) #line:0815d2b
     <<crossfadeAdventureImage "Run" 0.2>>
     <<uiSound Run>>
-    {getPlayerShortName()}抢过「撒丁岛月饼」并飞速逃离了现场！ #line:0661ea5
+    {getPlayerName("cs")} grabs the "Sardinian Mooncake" and flees the scene at speed! #line:0661ea5
     <<gainExhibit {$bing}>>
     <<lEnemyName Youmu>>
-    「你给我站住！来人啊抢劫啦——」 #line:03a8a3c
-    {getPlayerShortName()}感受到了没吃到「撒丁岛月饼」的幽幽子发出的怨念…… #line:008037e
+    "Stop right there! Help! There is a robbery-" #line:03a8a3c
+    {getPlayerName("cs")} feels the resentment of Yuyuko who hasn't eaten the "Sardinian mooncake" ...… #line:008037e
     <<gainCards {$hunger}>>
+    <<tagYoumuMooncake>>
 ===

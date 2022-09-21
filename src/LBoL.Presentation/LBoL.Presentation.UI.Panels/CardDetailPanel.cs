@@ -13,7 +13,7 @@ using UnityEngine.UI;
 
 namespace LBoL.Presentation.UI.Panels;
 
-public class CardDetailPanel : UiPanel<CardWidget>, IInputActionHandler
+public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHandler
 {
 	[Header("资源引用")]
 	[SerializeField]
@@ -50,9 +50,12 @@ public class CardDetailPanel : UiPanel<CardWidget>, IInputActionHandler
 	[SerializeField]
 	private float animDuration = 0.6f;
 
-	[SerializeField]
 	[Header("Debug Only")]
+	[SerializeField]
 	private Button removeCardButton;
+
+	[SerializeField]
+	private Button saveImageButton;
 
 	private EntityTooltipWidget _currentTooltip;
 
@@ -82,6 +85,7 @@ public class CardDetailPanel : UiPanel<CardWidget>, IInputActionHandler
 			SetData(value ? _upgradedCard : _card);
 		});
 		UnityEngine.Object.Destroy(removeCardButton.gameObject);
+		UnityEngine.Object.Destroy(saveImageButton.gameObject);
 		_canvasGroup = GetComponent<CanvasGroup>();
 	}
 
@@ -89,7 +93,11 @@ public class CardDetailPanel : UiPanel<CardWidget>, IInputActionHandler
 	{
 	}
 
-	protected override void OnShowing(CardWidget payload)
+	public static void ShowWithoutWidget(Vector3 from)
+	{
+	}
+
+	protected override void OnShowing(CardDetailPayload payload)
 	{
 		foreach (CardWidget relativeCardWidget in relativeCardWidgets)
 		{
@@ -98,7 +106,7 @@ public class CardDetailPanel : UiPanel<CardWidget>, IInputActionHandler
 		_sourceCard = payload.Card;
 		(_card, _upgradedCard) = _sourceCard.GetDetailInfoCard();
 		SetData(_sourceCard.IsUpgraded ? _upgradedCard : _card);
-		StartCardAnim(payload, cardDetailWidget);
+		StartCardAnim(payload.Rect, cardDetailWidget);
 		_canvasGroup.interactable = true;
 		UiManager.PushActionHandler(this);
 	}
@@ -121,7 +129,7 @@ public class CardDetailPanel : UiPanel<CardWidget>, IInputActionHandler
 		_upgradedCard = null;
 	}
 
-	private void StartCardAnim(CardWidget from, CardWidget to)
+	private void StartCardAnim(RectTransform from, CardWidget to)
 	{
 		subWidgetGroup.DOKill();
 		foreach (CardWidget relativeCardWidget in relativeCardWidgets)
@@ -130,7 +138,6 @@ public class CardDetailPanel : UiPanel<CardWidget>, IInputActionHandler
 		}
 		to.transform.position = from.transform.position;
 		Vector2 endValue = new Vector2(0f, 150f);
-		to.GetComponent<RectTransform>().sizeDelta = from.GetComponent<RectTransform>().sizeDelta;
 		to.transform.localScale = from.transform.localScale;
 		to.GetComponent<RectTransform>().DOAnchorPos(endValue, animDuration).SetEase(Ease.OutCubic)
 			.SetAutoKill(autoKillOnCompletion: true)
@@ -208,7 +215,7 @@ public class CardDetailPanel : UiPanel<CardWidget>, IInputActionHandler
 		}));
 		(_card, _upgradedCard) = self.Card.GetDetailInfoCard();
 		SetData(self.Card.IsUpgraded ? _upgradedCard : _card);
-		StartCardAnim(self, cardDetailWidget);
+		StartCardAnim(self.GetComponent<RectTransform>(), cardDetailWidget);
 	}
 
 	void IInputActionHandler.OnCancel()

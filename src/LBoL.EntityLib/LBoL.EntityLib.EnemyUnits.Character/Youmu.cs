@@ -6,6 +6,7 @@ using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Units;
 using LBoL.EntityLib.Cards.Other.Enemy;
+using LBoL.EntityLib.Exhibits.Adventure;
 using LBoL.EntityLib.StatusEffects.Enemy;
 
 namespace LBoL.EntityLib.EnemyUnits.Character;
@@ -40,7 +41,20 @@ public sealed class Youmu : EnemyUnit
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
 	{
-		yield return PerformAction.Chat(this, "Chat.Youmu1".Localize(), 3f, 1f);
+		if (GameRun.ExtraFlags.Contains("YoumuMooncake"))
+		{
+			SadinYuebing sadinYuebing = Library.CreateExhibit<SadinYuebing>();
+			string content = string.Format("Chat.YoumuMooncake".Localize(), sadinYuebing.Name);
+			yield return PerformAction.Chat(this, content, 3f, 1f);
+		}
+		else if (GameRun.ExtraFlags.Contains("YoumuTuanzi"))
+		{
+			yield return PerformAction.Chat(this, "Chat.YoumuTuanzi".Localize(), 3f, 1f);
+		}
+		else
+		{
+			yield return PerformAction.Chat(this, "Chat.Youmu1".Localize(), 3f, 1f);
+		}
 		yield return new ApplyStatusEffectAction<LouguanJianSe>(this, 1);
 	}
 

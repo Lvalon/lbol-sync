@@ -3,40 +3,30 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using Cysharp.Threading.Tasks;
-using LBoL.Core.Attributes;
-using LBoL.Core.Helpers;
+using UnityEngine;
 
 namespace LBoL.Core;
 
 internal static class TypeFactory<T> where T : class
 {
-	private static readonly bool IsLocalizable = typeof(T).IsDefined(typeof(LocalizableAttribute));
-
 	private static readonly Dictionary<string, Type> FullNameTypeDict = new Dictionary<string, Type>();
 
 	private static readonly Dictionary<string, Type> TypeDict = new Dictionary<string, Type>();
 
-	private static Dictionary<string, PropertyMapper<LocalizePropertyAttribute>> _typeLocalizers;
+	private static Dictionary<string, Dictionary<string, object>> _typeLocalizers;
 
 	public static IEnumerable<Type> AllTypes => TypeDict.Values;
-
-	internal static void Localize(T obj)
-	{
-		if (_typeLocalizers.TryGetValue(obj.GetType().Name, out var value))
-		{
-			value.SetProperties(obj);
-		}
-	}
 
 	private static T InternalCreateInstance(Type type)
 	{
 		T val = (T)Activator.CreateInstance(type);
-		if (IsLocalizable)
-		{
-			Localize(val);
-		}
 		(val as IInitializable)?.Initialize();
-		(val as IVerifiable)?.Verify();
+		IVerifiable obj = val as IVerifiable;
+		if (obj != null)
+		{
+			obj.Verify();
+			return val;
+		}
 		return val;
 	}
 
@@ -55,6 +45,48 @@ internal static class TypeFactory<T> where T : class
 	public static async UniTask ReloadLocalizationTableAsync()
 	{
 		_typeLocalizers = await Localization.LoadTypeLocalizationTableAsync(typeof(T), AllTypes);
+	}
+
+	internal static string LocalizeProperty(string id, string key, bool decorated, bool required)
+	{
+		if (_typeLocalizers.TryGetValue(id, out var value) && value.TryGetValue(key, out var value2))
+		{
+			if (value2 is string text)
+			{
+				if (!decorated)
+				{
+					return text;
+				}
+				return StringDecorator.Decorate(text);
+			}
+			Debug.LogError("[Localization] " + id + "." + key + " (" + value2.GetType().Name + ") is not string");
+			return "<" + id + "." + key + ">(Error)";
+		}
+		if (required)
+		{
+			Debug.LogError("[Localization] " + id + "." + key + " not found");
+			return "<" + id + "." + key + ">";
+		}
+		return null;
+	}
+
+	internal static IReadOnlyList<string> LocalizeListProperty(string id, string key, bool required)
+	{
+		if (_typeLocalizers.TryGetValue(id, out var value) && value.TryGetValue(key, out var value2))
+		{
+			if (value2 is IReadOnlyList<string> result)
+			{
+				return result;
+			}
+			Debug.LogError("[Localization] " + id + "." + key + " (" + value2.GetType().Name + ") is not list of string");
+			return FaultTolerantArray<string>.Empty("<null>", "[Localization] " + id + "." + key + " type error.");
+		}
+		if (required)
+		{
+			Debug.LogError("[Localization] " + id + "." + key + " not found");
+			return FaultTolerantArray<string>.Empty("<null>", "[Localization] " + id + "." + key + " not found.");
+		}
+		return null;
 	}
 
 	public static Type TryGetType(string id)

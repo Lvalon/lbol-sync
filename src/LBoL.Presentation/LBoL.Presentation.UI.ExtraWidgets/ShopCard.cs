@@ -97,7 +97,7 @@ public class ShopCard : MonoBehaviour, IPointerClickHandler, IEventSystemHandler
 			if (eventData.button == PointerEventData.InputButton.Right)
 			{
 				AudioManager.Card(3);
-				UiManager.GetPanel<CardDetailPanel>().Show(cardWidget);
+				UiManager.GetPanel<CardDetailPanel>().Show(new CardDetailPayload(cardWidget.GetComponent<RectTransform>(), cardWidget.Card));
 			}
 			else if (CanAfford)
 			{

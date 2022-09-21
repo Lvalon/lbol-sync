@@ -13,6 +13,8 @@ using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
+using LBoL.EntityLib.EnemyUnits.Normal;
+using LBoL.EntityLib.StatusEffects.Enemy;
 using LBoL.Presentation.Bullet;
 using LBoL.Presentation.Effect;
 using LBoL.Presentation.UI;
@@ -52,6 +54,8 @@ public class GameDirector : Singleton<GameDirector>
 	private static readonly List<int> ShakeFloors = new List<int> { 5, 10, 15, 20, 30 };
 
 	private const float DefaultShakeScale = 0.08f;
+
+	private static readonly List<EffectWidget> DoremyEnvironmentEffects = new List<EffectWidget>();
 
 	private const float MaxFrameTime = 0.25f;
 
@@ -101,6 +105,7 @@ public class GameDirector : Singleton<GameDirector>
 		battle.ActionViewer.Register<EndShootAction>(EndShootActionViewer);
 		battle.ActionViewer.Register<HealAction>(HealActionViewer);
 		battle.ActionViewer.Register<EnemyMoveAction>(EnemyMoveViewer);
+		battle.ActionViewer.Register<LoseAllExhibitsAction>(LoseAllExhibitsViewer);
 		battle.ActionViewer.Register<PerformAction>(PerformViewer);
 		battle.ActionViewer.Register<CastBlockShieldAction>(CastBlockShieldViewer);
 		battle.ActionViewer.Register<LoseBlockShieldAction>(LoseBlockShieldViewer);
@@ -124,6 +129,7 @@ public class GameDirector : Singleton<GameDirector>
 		battle.ActionViewer.Unregister<EndShootAction>(EndShootActionViewer);
 		battle.ActionViewer.Unregister<HealAction>(HealActionViewer);
 		battle.ActionViewer.Unregister<EnemyMoveAction>(EnemyMoveViewer);
+		battle.ActionViewer.Unregister<LoseAllExhibitsAction>(LoseAllExhibitsViewer);
 		battle.ActionViewer.Unregister<PerformAction>(PerformViewer);
 		battle.ActionViewer.Unregister<CastBlockShieldAction>(CastBlockShieldViewer);
 		battle.ActionViewer.Unregister<LoseBlockShieldAction>(LoseBlockShieldViewer);
@@ -219,7 +225,8 @@ public class GameDirector : Singleton<GameDirector>
 		enemyView.SetStatusWidget(UiManager.GetPanel<UnitStatusHud>().CreateStatusWidget(enemy), 0f);
 		enemyView.SetInfoWidget(UiManager.GetPanel<UnitStatusHud>().CreateInfoWidget(enemy), (!hidden) ? 1 : 0);
 		enemyView.IsHidden = hidden;
-		await enemyView.LoadUnitModelAsync(enemy.ModelName);
+		float? hpLength = EnemyUnitConfig.FromId(enemy.Id).HpLength;
+		await enemyView.LoadUnitModelAsync(enemy.ModelName, player: false, hpLength);
 		enemy.SetView(enemyView);
 		EnemyUnitViews.Add(enemyView);
 		enemyView.RootIndex = rootIndex;
@@ -255,6 +262,7 @@ public class GameDirector : Singleton<GameDirector>
 		UnityEngine.Object.Destroy(PlayerUnitView.gameObject);
 		PlayerUnitView = null;
 		InternalClearEnemies();
+		ClearDoremyEnvironment();
 	}
 
 	public static void RevealAll()
@@ -377,6 +385,11 @@ public class GameDirector : Singleton<GameDirector>
 		return Singleton<GameDirector>.Instance.EnemyUnitViews.TryGetValue(index);
 	}
 
+	public static UnitView GetEnemyByRootIndex(int rootIndex)
+	{
+		return Singleton<GameDirector>.Instance.EnemyUnitViews.FirstOrDefault((UnitView enemy) => enemy.RootIndex == rootIndex);
+	}
+
 	public static UnitView GetEnemy(EnemyUnit enemy)
 	{
 		return Singleton<GameDirector>.Instance.EnemyUnitViews.FirstOrDefault((UnitView e) => e.Unit == enemy);
@@ -463,7 +476,11 @@ public class GameDirector : Singleton<GameDirector>
 	{
 		UnitView takane = Enemies[0];
 		takane.PlayAnimation("debut");
-		List<string> list = "Shop.Chats".LocalizeStrings().ToList();
+		IList<string> list = "Shop.Chats".LocalizeStrings();
+		if (list.Count == 0)
+		{
+			yield break;
+		}
 		yield return new WaitForSeconds(2f);
 		while (true)
 		{
@@ -847,6 +864,13 @@ public class GameDirector : Singleton<GameDirector>
 		yield break;
 	}
 
+	private static IEnumerator LoseAllExhibitsViewer(LoseAllExhibitsAction action)
+	{
+		UiManager.GetPanel<PlayBoard>().FindActionSourceWorldPosition(action.Source);
+		UiManager.GetPanel<ExhibitBoard>().LoseAllExhibits(action.Args.Exhibits, action.Source);
+		yield return new WaitForSeconds(1f);
+	}
+
 	private static IEnumerator PerformViewer(PerformAction action)
 	{
 		PerformAction.PerformArgs args = action.Args;
@@ -866,16 +890,31 @@ public class GameDirector : Singleton<GameDirector>
 								{
 									if (!(args is PerformAction.SePopArgs sePopArgs))
 									{
-										throw new ArgumentOutOfRangeException();
+										if (!(args is PerformAction.DoremyArgs doremyArgs))
+										{
+											throw new ArgumentOutOfRangeException();
+										}
+										UiManager.GetPanel<SystemBoard>().SetDoremyLevel(doremyArgs.DoremyLevel, doremyArgs.DoremyShow);
+										if (doremyArgs.DoremyShow)
+										{
+											DoremyEnvironmentEffects.Add(EffectManager.CreateEffect("DreamL" + doremyArgs.DoremyLevel, Environment.Instance.transform));
+										}
+										else
+										{
+											ClearDoremyEnvironment();
+										}
 									}
-									UnitView unit = GetUnit(sePopArgs.Source);
-									if (unit == null)
+									else
 									{
-										Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + sePopArgs.Source.DebugName);
-									}
-									else if (unit.Unit.IsAlive)
-									{
-										unit.ShowSePopup(sePopArgs.PopContent, StatusEffectType.Positive, 0, UnitInfoWidget.SePopType.Amulet);
+										UnitView unit = GetUnit(sePopArgs.Source);
+										if (unit == null)
+										{
+											Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + sePopArgs.Source.DebugName);
+										}
+										else if (unit.Unit.IsAlive)
+										{
+											unit.ShowSePopup(sePopArgs.PopContent, StatusEffectType.Positive, 0, UnitInfoWidget.SePopType.Amulet);
+										}
 									}
 								}
 								else
@@ -936,11 +975,22 @@ public class GameDirector : Singleton<GameDirector>
 						if (unit5 == null)
 						{
 							Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + chatArgs.Source.DebugName);
+							yield break;
+						}
+						UnitView unitView = unit5;
+						string content = chatArgs.Content;
+						float chatTime = chatArgs.ChatTime;
+						ChatWidget.CloudType type;
+						if (chatArgs.Talk)
+						{
+							type = ((unit5 == Player) ? ChatWidget.CloudType.LeftTalk : ChatWidget.CloudType.RightTalk);
 						}
 						else
 						{
-							unit5.Chat(chatArgs.Content, chatArgs.ChatTime, (unit5 == Player) ? ChatWidget.CloudType.LeftTalk : ChatWidget.CloudType.RightTalk, chatArgs.Delay);
+							type = ((!(unit5 == Player)) ? ChatWidget.CloudType.RightThink : ChatWidget.CloudType.LeftThink);
 						}
+						unitView.Chat(content, chatTime, type, chatArgs.Delay);
+						yield return new WaitForSecondsRealtime(chatArgs.OccupationTime);
 					}
 				}
 				else
@@ -997,6 +1047,15 @@ public class GameDirector : Singleton<GameDirector>
 		}
 	}
 
+	public static void ClearDoremyEnvironment()
+	{
+		foreach (EffectWidget doremyEnvironmentEffect in DoremyEnvironmentEffects)
+		{
+			UnityEngine.Object.Destroy(doremyEnvironmentEffect.gameObject);
+		}
+		DoremyEnvironmentEffects.Clear();
+	}
+
 	private static IEnumerator SpawnViewer(SpawnEnemyAction action)
 	{
 		EnemyUnit enemyUnit = (EnemyUnit)action.Args.Unit;
@@ -1024,10 +1083,22 @@ public class GameDirector : Singleton<GameDirector>
 
 	private static IEnumerator EscapeViewer(EscapeAction action)
 	{
-		UnitView unit = GetUnit(action.Args.Unit);
-		if (unit != null)
+		Unit unit = action.Args.Unit;
+		UnitView unit2 = GetUnit(unit);
+		if (unit2 != null)
 		{
-			yield return unit.EscapeViewer();
+			if (unit is LoveGirl || unit.HasStatusEffect<DreamServant>())
+			{
+				yield return unit2.EscapeViewer(1);
+			}
+			else
+			{
+				yield return unit2.EscapeViewer();
+			}
+			if (unit is LoveGirl)
+			{
+				yield return new WaitForSecondsRealtime(1.5f);
+			}
 		}
 		UpdateEnemyMoveOrder();
 	}

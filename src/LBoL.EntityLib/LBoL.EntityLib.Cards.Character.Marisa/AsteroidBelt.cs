@@ -5,6 +5,7 @@ using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Cards;
+using LBoL.Core.StatusEffects;
 
 namespace LBoL.EntityLib.Cards.Character.Marisa;
 
@@ -19,11 +20,11 @@ public sealed class AsteroidBelt : Card
 			{
 				return false;
 			}
-			if (Battle.BattleCardHistory.Count == 0)
+			if (Battle.BattleCardUsageHistory.Count == 0)
 			{
 				return false;
 			}
-			return Battle.BattleCardHistory.Last().Config.Colors.Contains(ManaColor.Red);
+			return Battle.BattleCardUsageHistory.Last().Config.Colors.Contains(ManaColor.Red);
 		}
 	}
 
@@ -32,7 +33,7 @@ public sealed class AsteroidBelt : Card
 		yield return AttackAction(selector);
 		if (PlayInTriggered)
 		{
-			yield return DefenseAction(cast: false);
+			yield return BuffAction<Charging>(Value1);
 		}
 	}
 }

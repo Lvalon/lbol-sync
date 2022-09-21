@@ -1,4 +1,7 @@
 // Declared variables (initial values):
+// <<declare $power = 0>>
+// <<declare $maxHp = 0>>
+// <<declare $money = 0>>
 // <<declare $uncommonCard1 = "">>
 // <<declare $uncommonCard2 = "">>
 // <<declare $uncommonCard3 = "">>
@@ -14,30 +17,24 @@
 // <<declare $tip1Uncommon = 0>>
 // <<declare $tip2Rare = 0>>
 // <<declare $removeMessage = "">>
-// <<declare $power = 0>>
-// <<declare $maxHp = 0>>
-// <<declare $money = 0>>
 // <<declare $bonusTarget1 = "">>
 // <<declare $bonusTarget2 = "">>
 
 title: Main
 ---
-<<set $power to 9999>>
-<<set $maxHp to 20>>
-<<set $money to 120>>
 <<lEnemyName Eirin>>
-「{getPlayerShortName()}，我会尽力协助你。」 #line:086791d
+"{getPlayerName("cs")}, I will give you a hand." #line:086791d
 <<varLine option1Source>>
-【回想】从三张随机的罕见牌中，选择一张加入牌库 #line:05100b8
+【Recall】From 3 random Uncommon cards, choose one to add to the deck. #line:05100b8
 <<varLine option2Source>>
-【顿悟】将一张随机的稀有牌加入牌库 #line:097011d
+【Enlightenment】Add a random Rare card to the deck. #line:097011d
 <<varLine option3Source>>
-【无忧】从牌库中选择两张牌移除 #line:0b72af3
+【Carefree】Choose two cards from the deck to remove. #line:0b72af3
 <<rollBonus>>
 <<if hasClearBonus()>>
     <<noWait>>
     <<lEnemyName Eirin>>
-    「有什么用得上的你尽管拿。」\n\n选择一项|优势|（通关竹林带来了额外选项） #line:06f5f1b
+    "Feel free to take what you need."\n\nChoose one |Advantage| (Passing the Bamboo Forest brings additional options). #line:06f5f1b
     <<optionRandomExhibit 2 {$exhibit}>>
     <<optionTooltip 2 "Explain.Title" "Explain.LoseShinning">>
     <<if $tip1Uncommon > 2>>
@@ -48,17 +45,17 @@ title: Main
     <<if $tip2Rare > 2>>
         <<optionRandomCard {$tip2Rare} {$rareCard}>>
     <<endif>>
-    -> 【赞助】获得 {$money} 点<sprite="Point" name="Gold"> #line:01d41f9
+    -> 【Sponsorship】Gain {$money} <sprite="Point" name="Gold">. #line:01d41f9
         <<gainMoney {$money}>>
         <<if getPlayerId() == "Reimu">>
-            {getPlayerName()}获得了 {$money} 点<sprite="Point" name="Gold">，她小心翼翼地把这笔巨款放进裙子口袋里 #line:04837e2
+            {getPlayerName("c")} obtains {$money} <sprite="Point" name="Gold">, and she carefully put the huge sum of money into her skirt pocket. #line:04837e2
         <<else>>
-            {getPlayerName()}获得了 {$money} 点<sprite="Point" name="Gold"> #line:0a3f30d
+            {getPlayerName("c")} obtains {$money} <sprite="Point" name="Gold">. #line:0a3f30d
         <<endif>>
         <<jump TakePill>>
-    -> 【调换】失去初始展品，获得一个随机的中立光耀展品 #line:0d1b88b
+    -> 【Swap】Lose starting exhibit and gain a random Legendary exhibit. #line:0d1b88b
         <<exchangeExhibit>>
-        {getPlayerName()}觉得这个展品挺不错 #line:0921650
+        {getPlayerName("c")} thinks this exhibit is quite good. #line:0921650
         <<jump TakePill>>
     -> {$bonusOption1} #line:068b5ea
         <<jump {$bonusTarget1}>>
@@ -67,13 +64,13 @@ title: Main
 <<else>>
     <<noWait>>
     <<lEnemyName Eirin>>
-    「有什么用得上的你尽管拿。」\n\n选择一项|优势|（通关竹林会有额外选项） #line:047546a
-    -> 【赞助】获得{$money} 点<sprite="Point" name="Gold"> #line:01e74a4
+    "Feel free to take what you need."\n\nChoose one |Advantage| (Passing the Bamboo Forest brings additional options). #line:047546a
+    -> 【Sponsorship】Gain {$money} <sprite="Point" name="Gold">. #line:01e74a4
         <<gainMoney {$money}>>
         <<if getPlayerId() == "Reimu">>
-            {getPlayerName()}获得了 {$money} 点<sprite="Point" name="Gold">，她小心翼翼地把这笔巨款放进裙子口袋里 #line:02d60a8
+            {getPlayerName("c")} obtains {$money} <sprite="Point" name="Gold">, and she carefully put the huge sum of money into her skirt pocket. #line:02d60a8
         <<else>>
-            {getPlayerName()}获得了 {$money} 点<sprite="Point" name="Gold"> #line:0a756e0
+            {getPlayerName("c")} obtains {$money} <sprite="Point" name="Gold">. #line:0a756e0
         <<endif>>
         <<jump TakePill>>
 <<endif>>
@@ -84,53 +81,53 @@ title: Main
 title: Bonus1
 ---
 <<selectCards {$uncommonCard1} {$uncommonCard2} {$uncommonCard3}>>
-{getPlayerName()}努力回想了展会上谁有可疑的动作 #line:0c64843
+{getPlayerName("c")} tries to recall who made suspicious movements at the exhibition. #line:0c64843
 <<jump TakePill>>
 ===
 
 title: Bonus2
 ---
 <<gainCards {$rareCard}>>
-{getPlayerName()}凭直觉选了一个方向 #line:05279de
+{getPlayerName("c")} chooses a direction by intuition. #line:05279de
 <<jump TakePill>>
 ===
 
 title: Bonus3
 ---
 <<varLine removeMessage>>
-从牌库中选择两张牌移除 #line:08f2af3
+Remove two cards from deck. #line:08f2af3
 <<removeDeckCards {escape($removeMessage)} 2 2>>
-{getPlayerName()}感到自己的负担减轻了 #line:0e0dfcd
+{getPlayerName("c")} feels less burdened. #line:0e0dfcd
 <<jump TakePill>>
 ===
 
 title: TakePill
 ---
 <<lEnemyName Eirin>>
-「这里有我精心调制的药物。」\n\n吃下一片|药丸| #line:0e0ea19
--> 【红色药丸】能量全满 #line:045177b
+"Here is the medicine I have carefully prepared."\n\nTake a |Pill|. #line:0e0ea19
+-> 【The Red Pill】Gain  {$power} <sprite="Point" name="Power">. #line:045177b
     <<gainPower {$power}>>
-    {getPlayerName()}感到强劲有力 #line:07c5e2f
--> 【蓝色药丸】最大生命值提高 {$maxHp} 点 #line:0a8b17e
+    {getPlayerName("c")} feels powerful. #line:07c5e2f
+-> 【The Blue Pill】Gain {$maxHp} maximum life. #line:0a8b17e
     <<gainMaxHp {$maxHp} false>>
-    {getPlayerName()}感到神清气爽 #line:03568f9
+    {getPlayerName("c")} feels refreshed. #line:03568f9
 <<if isEasy()>>
     <<noWait>>
     <<lEnemyName Kaguya>>
-    「为了任务成功，你选一件喜欢的带走吧。」\n\n选择一项|秘宝|（ Easy 难度额外加成） #line:0e2540a
+    "For the success of the mission, choose one you like and take it."\n\nChoose one|Secret Treasure|(Easy Difficulty extra bonus). #line:0e2540a
     <<optionExhibit 1 LongjingYu>>
     <<optionExhibit 2 FoyushiBo>>
     <<optionExhibit 3 HuoshuPiyi>>
     <<optionExhibit 4 YanZianbei>>
-    -> (no English text) #line:0a20386
+    -> Gain |Jade of the Dragon's Neck|. #line:0a20386
         <<easyOption 1>>
-    -> (no English text) #line:0d20cc9
+    -> Gain |Buddha's Bowl|. #line:0d20cc9
         <<easyOption 2>>
-    -> (no English text) #line:0d59ab2
+    -> Gain |Robe of Fire Rat|. #line:0d59ab2
         <<easyOption 3>>
-    -> (no English text) #line:02f1bc3
+    -> Gain |Swallow's Cowrie Shell|. #line:02f1bc3
         <<easyOption 4>>
 <<endif>>
 <<lPlayerName>>
-该动身解决这次事件了 #line:0e5b413
+Time to solve this incident. #line:0e5b413
 ===

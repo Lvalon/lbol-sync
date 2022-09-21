@@ -4,11 +4,12 @@ using System.Collections.Generic;
 using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.Core.Cards;
+using LBoL.Core.SaveData;
 using UnityEngine;
 
 namespace LBoL.Core.Stations;
 
-public class ShopStation : Station
+public sealed class ShopStation : Station
 {
 	public int DiscountCardNo;
 
@@ -49,32 +50,35 @@ public class ShopStation : Station
 
 	private int GetPrice(Card card, bool isDiscounted)
 	{
-		int num = 0;
-		num = ((card.CardType != CardType.Tool) ? (card.Config.Rarity switch
+		float num = ((card.CardType != CardType.Tool) ? ((float)(card.Config.Rarity switch
 		{
 			Rarity.Common => GlobalConfig.CardPrices[0], 
 			Rarity.Uncommon => GlobalConfig.CardPrices[1], 
 			Rarity.Rare => GlobalConfig.CardPrices[2], 
 			_ => throw new ArgumentOutOfRangeException(), 
-		}) : (card.Config.Rarity switch
+		})) : ((float)(card.Config.Rarity switch
 		{
 			Rarity.Common => GlobalConfig.ToolPrices[0], 
 			Rarity.Uncommon => GlobalConfig.ToolPrices[1], 
 			Rarity.Rare => GlobalConfig.ToolPrices[2], 
 			_ => throw new ArgumentOutOfRangeException(), 
-		}));
+		})));
 		float num2 = GameRun.ShopRng.NextFloat(-0.05f, 0.05f) + 1f;
-		num = Mathf.RoundToInt((float)num * num2);
+		num *= num2;
+		if (GameRun.Puzzles.HasFlag(PuzzleFlag.ShopPriceRise))
+		{
+			num *= 1.1f;
+		}
 		if (isDiscounted)
 		{
-			num /= 2;
+			num /= 2f;
 		}
-		return num;
+		return Mathf.RoundToInt(num);
 	}
 
 	private int GetPrice(Exhibit exhibit)
 	{
-		int num = exhibit.Config.Rarity switch
+		float num = exhibit.Config.Rarity switch
 		{
 			Rarity.Common => GlobalConfig.ExhibitPrices[0], 
 			Rarity.Uncommon => GlobalConfig.ExhibitPrices[1], 
@@ -82,7 +86,12 @@ public class ShopStation : Station
 			_ => throw new ArgumentOutOfRangeException(), 
 		};
 		float num2 = GameRun.ShopRng.NextFloat(-0.05f, 0.05f) + 1f;
-		return Mathf.RoundToInt((float)num * num2);
+		num *= num2;
+		if (GameRun.Puzzles.HasFlag(PuzzleFlag.ShopPriceRise))
+		{
+			num *= 1.1f;
+		}
+		return Mathf.RoundToInt(num);
 	}
 
 	public void BuyCard(ShopItem<Card> cardItem)
@@ -145,5 +154,13 @@ public class ShopStation : Station
 		CanRemoveDeckCard = false;
 		int shopRemoveCardCounter = gameRun.ShopRemoveCardCounter + 1;
 		gameRun.ShopRemoveCardCounter = shopRemoveCardCounter;
+	}
+
+	internal override StationRecord GenerateRecord()
+	{
+		return new StationRecord
+		{
+			Type = StationType.Shop
+		};
 	}
 }

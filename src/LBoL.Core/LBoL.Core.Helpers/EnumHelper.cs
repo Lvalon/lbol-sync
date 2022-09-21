@@ -3,7 +3,7 @@ using System.Linq;
 
 namespace LBoL.Core.Helpers;
 
-public static class EnumHelper<T> where T : Enum
+public static class EnumHelper<T> where T : struct, Enum
 {
 	public static string GetName(T value)
 	{

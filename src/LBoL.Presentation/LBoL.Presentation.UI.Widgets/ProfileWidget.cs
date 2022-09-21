@@ -2,6 +2,7 @@ using System;
 using DG.Tweening;
 using LBoL.Core;
 using LBoL.Core.SaveData;
+using LBoL.Presentation.I10N;
 using LBoL.Presentation.UI.Panels;
 using TMPro;
 using UnityEngine;
@@ -43,8 +44,8 @@ public class ProfileWidget : MonoBehaviour
 	[SerializeField]
 	private Image headImage;
 
-	[SerializeField]
 	[FormerlySerializedAs("scoll")]
+	[SerializeField]
 	private RectTransform scroll;
 
 	[FormerlySerializedAs("scollPaper")]
@@ -91,7 +92,7 @@ public class ProfileWidget : MonoBehaviour
 		levelText.text = string.Format("{0} {1}", "Game.UnlockLevel".Localize(), ExpHelper.GetLevelForTotalExp(profileSaveData.Exp));
 		if (Utils.TryParseIso8601Timestamp(profileSaveData.CreationTimestamp, out var result))
 		{
-			createTimeText.text = result.ToLocalTime().ToString("F");
+			createTimeText.text = result.ToLocalTime().ToString(L10nManager.Info.Culture);
 		}
 		int num = profileSaveData.TotalPlaySeconds;
 		if (gameRunSaveData != null)

@@ -1,4 +1,5 @@
 using LBoL.Base;
+using LBoL.Base.Extensions;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,6 +9,9 @@ public class BaseManaWidget : MonoBehaviour
 {
 	[SerializeField]
 	private Image image;
+
+	[SerializeField]
+	private AssociationList<ManaColor, Sprite> baseManaSpriteTable;
 
 	public ManaColor ManaColor { get; private set; }
 
@@ -21,9 +25,9 @@ public class BaseManaWidget : MonoBehaviour
 		}
 	}
 
-	public void SetColor(ManaColor color, Sprite sprite)
+	public void SetColor(ManaColor color)
 	{
 		ManaColor = color;
-		image.sprite = sprite;
+		image.sprite = baseManaSpriteTable.GetValueOrDefault(color);
 	}
 }

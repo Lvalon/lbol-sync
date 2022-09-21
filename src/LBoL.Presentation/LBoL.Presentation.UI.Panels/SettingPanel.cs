@@ -13,6 +13,7 @@ using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace LBoL.Presentation.UI.Panels;
@@ -132,7 +133,25 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 
 	[Header("按键设置引用")]
 	[SerializeField]
-	private TextMeshProUGUI hintDebug;
+	private RectTransform keyMappingParent;
+
+	[SerializeField]
+	private ActionMappingRow actionMappingRowTemplate;
+
+	[SerializeField]
+	private GameObject rebindRoot;
+
+	[SerializeField]
+	private TextMeshProUGUI rebindMessage;
+
+	[SerializeField]
+	private GameObject enableKeyboardGroup;
+
+	[SerializeField]
+	private SwitchWidget enableKeyboardSwitch;
+
+	[SerializeField]
+	private CanvasGroup keyBindingsGroup;
 
 	private (int x, int y)[] _resolutions;
 
@@ -155,6 +174,12 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 			Index = 1,
 			Name = "简体中文",
 			Locale = Locale.ZhHans
+		},
+		new LocaleItem
+		{
+			Index = 5,
+			Name = "Русский",
+			Locale = Locale.Ru
 		}
 	};
 
@@ -214,13 +239,13 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 
 	private void ResetAudioSettings()
 	{
-		masterVolumeSlider.value = AudioManager.MasterVolume;
+		masterVolumeSlider.SetValueWithoutNotify(AudioManager.MasterVolume);
 		masterVolumeText.text = (AudioManager.MasterVolume * 100f).RoundToInt() + "%";
-		bgmVolumeSlider.value = AudioManager.BgmVolume;
+		bgmVolumeSlider.SetValueWithoutNotify(AudioManager.BgmVolume);
 		bgmVolumeText.text = (AudioManager.BgmVolume * 100f).RoundToInt() + "%";
-		uiVolumeSlider.value = AudioManager.UiVolume;
+		uiVolumeSlider.SetValueWithoutNotify(AudioManager.UiVolume);
 		uiVolumeText.text = (AudioManager.UiVolume * 100f).RoundToInt() + "%";
-		sfxVolumeSlider.value = AudioManager.SfxVolume;
+		sfxVolumeSlider.SetValueWithoutNotify(AudioManager.SfxVolume);
 		sfxVolumeText.text = (AudioManager.SfxVolume * 100f).RoundToInt() + "%";
 		backgroundMuteToggle.SetValueWithoutNotifier(AudioManager.IsBackgroundMute);
 	}
@@ -244,11 +269,60 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		}
 	}
 
+	private void ResetKeyBindings()
+	{
+		keyMappingParent.DestroyChildren();
+		float num = 0f;
+		foreach (ActionMapping actionMapping in UiManager.EnumerateRebindableActions())
+		{
+			InputAction action = actionMapping.InputAction;
+			ActionMappingRow row = UnityEngine.Object.Instantiate(actionMappingRowTemplate, keyMappingParent);
+			row.gameObject.SetActive(value: true);
+			row.SetMapping(actionMapping);
+			row.ButtonClicked += () =>
+			{
+				int keyboardIndex = action.GetBindingIndex(InputBinding.MaskByGroup("Keyboard&Mouse"));
+				if (keyboardIndex < 0)
+				{
+					Debug.LogError($"Cannot rebind keyboard for {action}");
+				}
+				else
+				{
+					rebindRoot.gameObject.SetActive(value: true);
+					rebindMessage.text = "Setting.Actions.RebindMessage".LocalizeFormat(("Setting.Actions." + actionMapping.Id).Localize());
+					action.Disable();
+					action.PerformInteractiveRebinding(keyboardIndex).WithCancelingThrough("<Keyboard>/escape").WithControlsExcluding("Mouse")
+						.OnCancel((InputActionRebindingExtensions.RebindingOperation _) =>
+						{
+							rebindRoot.gameObject.SetActive(value: false);
+							action.Enable();
+						})
+						.OnComplete((InputActionRebindingExtensions.RebindingOperation _) =>
+						{
+							rebindRoot.gameObject.SetActive(value: false);
+							row.Refresh();
+							action.Enable();
+							InputBinding inputBinding = action.bindings[keyboardIndex];
+							GameMaster.SaveKeyboardBindings(actionMapping.Id, inputBinding.overridePath);
+						})
+						.Start();
+				}
+			};
+			RectTransform rectTransform = (RectTransform)row.transform;
+			rectTransform.anchoredPosition = new Vector2(0f, 0f - num);
+			num += rectTransform.sizeDelta.y;
+		}
+		keyMappingParent.sizeDelta = new Vector2(keyMappingParent.sizeDelta.x, num);
+		enableKeyboardSwitch.SetValueWithoutNotifier(GameMaster.EnableKeyboard);
+		keyBindingsGroup.interactable = GameMaster.EnableKeyboard;
+	}
+
 	protected override void OnShowing(SettingsPanelType payload)
 	{
 		ResetWindowSettings();
 		ResetAudioSettings();
 		ResetPreferenceSettings();
+		ResetKeyBindings();
 		localeDropdown.ClearOptions();
 		localeDropdown.AddOptions(_locales.Select((LocaleItem l) => l.Name).ToList());
 		localeDropdown.SetValueWithoutNotify(_locales.FindIndex((LocaleItem l) => l.Locale == Localization.CurrentLocale));
@@ -284,7 +358,10 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 
 	void IInputActionHandler.OnCancel()
 	{
-		Hide();
+		if (!rebindRoot.activeSelf)
+		{
+			Hide();
+		}
 	}
 
 	public void UI_SetResolution(int index)
@@ -465,6 +542,21 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		});
 	}
 
+	public void UI_ResetDefaultKeyBindingds()
+	{
+		UiManager.GetDialog<MessageDialog>().Show(new MessageContent
+		{
+			TextKey = "ResetKeyBindingsWarning",
+			Buttons = DialogButtons.ConfirmCancel,
+			Icon = MessageIcon.Warning,
+			OnConfirm = () =>
+			{
+				GameMaster.ClearKeyboardBindings();
+				ResetKeyBindings();
+			}
+		});
+	}
+
 	public void UI_Hide()
 	{
 		Hide();
@@ -535,8 +627,8 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 
 	private void Awake()
 	{
-		hintDebug.gameObject.SetActive(value: false);
 		localeGroup.SetActive(value: false);
+		enableKeyboardGroup.SetActive(value: false);
 		for (int i = 0; i < tabs.Count; i++)
 		{
 			CanvasGroup canvasGroup = tabs[i];
@@ -544,6 +636,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 			canvasGroup.blocksRaycasts = i == 0;
 			canvasGroup.alpha = ((i == 0) ? 1 : 0);
 		}
+		actionMappingRowTemplate.gameObject.SetActive(value: false);
 		SimpleTooltipSource.CreateWithGeneralKey(turboModeParent, "Setting.TurboMode", "Setting.TurboModeDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(keywordParent, "Setting.Keyword", "Setting.KeywordDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(showIllustratorParent, "Setting.Illustrator", "Setting.IllustratorDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);

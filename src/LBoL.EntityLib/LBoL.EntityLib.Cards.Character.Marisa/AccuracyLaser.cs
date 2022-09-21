@@ -16,4 +16,9 @@ public sealed class AccuracyLaser : Card
 		}
 		return null;
 	}
+
+	protected override void SetGuns()
+	{
+		CardGuns = new Guns(GunName, Value1);
+	}
 }

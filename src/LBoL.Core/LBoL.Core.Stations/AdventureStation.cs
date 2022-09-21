@@ -1,8 +1,9 @@
 using LBoL.Core.Adventures;
+using LBoL.Core.SaveData;
 
 namespace LBoL.Core.Stations;
 
-public class AdventureStation : Station
+public sealed class AdventureStation : Station
 {
 	public override StationType Type => StationType.Adventure;
 
@@ -12,5 +13,14 @@ public class AdventureStation : Station
 	{
 		Adventure = Library.CreateAdventure(Stage.GetAdventure());
 		Adventure.SetStation(this);
+	}
+
+	internal override StationRecord GenerateRecord()
+	{
+		return new StationRecord
+		{
+			Type = Type,
+			Adventure = Adventure.GetType().Name
+		};
 	}
 }

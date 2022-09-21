@@ -21,7 +21,7 @@ public sealed class Mengriji : Exhibit
 
 	private void OnCardUsed(CardUsingEventArgs args)
 	{
-		if (args.Card.CardType == CardType.Attack)
+		if (args.Card.CardType == CardType.Defense)
 		{
 			_active = false;
 		}

@@ -9,7 +9,6 @@ using LBoL.Core.Attributes;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
-using LBoL.Core.Helpers;
 using LBoL.Core.Units;
 using UnityEngine;
 
@@ -50,29 +49,38 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 		}
 	}
 
-	internal sealed class StatusEffectDescriptionWrapper : GameEntityDescriptionWrapper
+	internal sealed class StatusEffectFormatWrapper : GameEntityFormatWrapper
 	{
 		private readonly StatusEffect _effect;
 
-		public StatusEffectDescriptionWrapper(StatusEffect effect)
+		public StatusEffectFormatWrapper(StatusEffect effect)
 			: base(effect)
 		{
 			_effect = effect;
 		}
 
-		protected override object Decorate(object value)
+		protected override object GetArgument(string key)
 		{
-			if (value is ScryInfo scryInfo)
+			if (!(key == "OwnerName"))
+			{
+				return base.GetArgument(key);
+			}
+			return _effect.Owner?.GetName() ?? UnitNameTable.GetDefaultOwnerName();
+		}
+
+		protected override string FormatArgument(object arg, string format)
+		{
+			if (arg is ScryInfo { Count: var count })
 			{
 				BattleController battle = _effect.Battle;
 				if (battle == null)
 				{
-					return UiUtils.WrapNormalValue(scryInfo.Count);
+					return GameEntityFormatWrapper.WrappedFormatNumber(count, count, format);
 				}
-				int value2 = battle.CalculateScry(_effect, scryInfo.Count);
-				return UiUtils.WrapFluctuatedValue(scryInfo.Count, value2);
+				int value = battle.CalculateScry(_effect, count);
+				return GameEntityFormatWrapper.WrappedFormatNumber(count, value, format);
 			}
-			return base.Decorate(value);
+			return base.FormatArgument(arg, format);
 		}
 	}
 
@@ -106,13 +114,15 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 		}
 	}
 
-	[LocalizeProperty(IsRequired = false, IsDecorated = true)]
-	[UsedImplicitly]
-	public string Brief { get; internal set; }
+	public string Brief => LocalizeProperty("Brief", decorated: true, required: false);
 
-	string IDisplayWord.Description => Brief?.RuntimeFormat(_descriptionWrapper) ?? ("<" + GetType().Name + ".Brief>");
+	string IDisplayWord.Description => Brief?.RuntimeFormat(FormatWrapper) ?? ("<" + GetType().Name + ".Brief>");
 
 	bool IDisplayWord.IsVerbose => false;
+
+	public virtual string IconName => Id;
+
+	public virtual string OverrideIconName => null;
 
 	public StatusEffectConfig Config { get; private set; }
 
@@ -255,9 +265,6 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 
 	public BattleController Battle => Owner?.Battle;
 
-	[UsedImplicitly]
-	public string OwnerName => Owner?.NarrativeName ?? "Game.DefaultOwnerName".Localize();
-
 	public Card SourceCard { get; set; }
 
 	public virtual string PreventCardUsageMessage
@@ -281,9 +288,14 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 		}
 	}
 
-	public override void Relocalize()
+	protected override string LocalizeProperty(string key, bool decorated = false, bool required = true)
 	{
-		TypeFactory<StatusEffect>.Localize(this);
+		return TypeFactory<StatusEffect>.LocalizeProperty(Id, key, decorated, required);
+	}
+
+	protected virtual IReadOnlyList<string> LocalizeListProperty(string key, bool required = true)
+	{
+		return TypeFactory<StatusEffect>.LocalizeListProperty(Id, key, required);
 	}
 
 	internal void SetInitLevel(int level)
@@ -444,9 +456,9 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 		}
 	}
 
-	internal override GameEntityDescriptionWrapper CreateDescriptionWrapper()
+	internal override GameEntityFormatWrapper CreateDescriptionWrapper()
 	{
-		return new StatusEffectDescriptionWrapper(this);
+		return new StatusEffectFormatWrapper(this);
 	}
 
 	internal void TriggerAdding(Unit unit)

@@ -4,7 +4,6 @@ using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.ConfigData;
 using LBoL.Core;
-using LBoL.Core.Attributes;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Battle.Interactions;
@@ -16,9 +15,7 @@ namespace LBoL.EntityLib.Cards.Neutral.Blue;
 [UsedImplicitly]
 public sealed class ReadBook : Card
 {
-	[UsedImplicitly]
-	[LocalizeProperty(IsDecorated = true)]
-	private string ExtraDescription1 { get; set; }
+	private string ExtraDescription1 => LocalizeProperty("ExtraDescription1", decorated: true);
 
 	protected override string GetBaseDescription()
 	{

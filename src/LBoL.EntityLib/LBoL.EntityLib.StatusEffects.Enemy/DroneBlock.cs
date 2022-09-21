@@ -15,13 +15,13 @@ public sealed class DroneBlock : StatusEffect
 	{
 		if (unit is EnemyUnit)
 		{
-			React(new CastBlockShieldAction(Owner, Owner, Level, 0, BlockShieldType.Direct, cast: false));
+			React(new CastBlockShieldAction(Owner, Owner, new BlockInfo(Level), BlockShieldType.Direct, cast: false));
 		}
 		ReactOwnerEvent(Owner.TurnEnding, OnOwnerTurnEnding);
 	}
 
 	private IEnumerable<BattleAction> OnOwnerTurnEnding(UnitEventArgs args)
 	{
-		yield return new CastBlockShieldAction(Owner, Owner, Level, 0, BlockShieldType.Direct, cast: false);
+		yield return new CastBlockShieldAction(Owner, Owner, new BlockInfo(Level), BlockShieldType.Direct, cast: false);
 	}
 }

@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using JetBrains.Annotations;
-using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
@@ -38,10 +37,7 @@ public sealed class Moping : Exhibit
 
 	protected override void OnEnterBattle()
 	{
-		if (Battle.EnemyGroup.EnemyType != EnemyType.Boss)
-		{
-			ReactBattleEvent(Battle.BattleEnded, OnBattleEnded);
-		}
+		ReactBattleEvent(Battle.BattleEnded, OnBattleEnded);
 	}
 
 	private IEnumerable<BattleAction> OnBattleEnded(GameEventArgs args)

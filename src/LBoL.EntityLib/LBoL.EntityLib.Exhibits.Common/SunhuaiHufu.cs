@@ -3,7 +3,6 @@ using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
-using LBoL.Core.Attributes;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
@@ -15,9 +14,7 @@ namespace LBoL.EntityLib.Exhibits.Common;
 [UsedImplicitly]
 public sealed class SunhuaiHufu : Exhibit
 {
-	[UsedImplicitly]
-	[LocalizeProperty(IsDecorated = true)]
-	internal string ExtraDescription { get; set; }
+	private string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
 
 	protected override string GetBaseDescription()
 	{

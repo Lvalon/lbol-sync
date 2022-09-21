@@ -7,8 +7,17 @@ using Yarn;
 
 namespace LBoL.EntityLib.Adventures.Stage2;
 
+[AdventureInfo(WeighterType = typeof(NazrinDetectWeighter))]
 public sealed class NazrinDetect : Adventure
 {
+	private class NazrinDetectWeighter : IAdventureWeighter
+	{
+		public float WeightFor(Type type, GameRunController gameRun)
+		{
+			return (gameRun.Money >= 50) ? 1 : 0;
+		}
+	}
+
 	protected override void InitVariables(IVariableStorage storage)
 	{
 		storage.SetValue("$hpReward", GameRun.Player.MaxHp);
@@ -29,7 +38,8 @@ public sealed class NazrinDetect : Adventure
 			"Pressure",
 			"Misfortune",
 			"Drunk",
-			"YuyukoMisfortune"
+			"YuyukoMisfortune",
+			"Jealousy"
 		}.Sample(GameRun.AdventureRng) ?? throw new ArgumentNullException();
 		Storage.SetValue("$cardReward", stringValue);
 	}

@@ -51,8 +51,8 @@ public class GameResultPanel : UiPanel<GameResultData>
 	[SerializeField]
 	private Image shadow;
 
-	[SerializeField]
 	[Header("计分详情组件")]
+	[SerializeField]
 	private CanvasGroup scoreGroup;
 
 	[SerializeField]
@@ -101,8 +101,8 @@ public class GameResultPanel : UiPanel<GameResultData>
 	[SerializeField]
 	private Vector2 cardPackSpacing;
 
-	[SerializeField]
 	[Header("升级面板组件")]
+	[SerializeField]
 	private Transform levelUpRoot;
 
 	[SerializeField]
@@ -142,8 +142,8 @@ public class GameResultPanel : UiPanel<GameResultData>
 	[SerializeField]
 	private Button tabFold;
 
-	[SerializeField]
 	[Header("杂项")]
+	[SerializeField]
 	private AssociationList<string, Sprite> characterPortraits;
 
 	[SerializeField]

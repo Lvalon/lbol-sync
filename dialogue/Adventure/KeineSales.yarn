@@ -36,9 +36,7 @@ title: Main
 <<set $payment to 100>>
 <<set $punishment to 30>>
 <<varLine junkoTitle>>
-无名的存在 #line:01bf833
-<<setAdventure {getAdventureName()}>>
-外界居民的三大件 #line:00bad6d
+Nameless Presence #line:01bf833
 <<if $stageNo == 1>>
     <<setAdventureImage "/Human1">>
 <<else>>
@@ -47,52 +45,67 @@ title: Main
 <<enemyTitle Keine>>
 <<uiSound Applaud>>
 <<lEnemyName Keine>>
-『欢迎来到「谁想成为电器大亨」的节目现场，让我们欢迎今天的第一位挑战者——{getPlayerShortName()}！』 #line:09a7a08
+"Welcome to the 'Who Wants to Be an Electrical Tycoon' TV show, and let's welcome today's first challenger - {getPlayerName("cs")}!" #line:09a7a08
 <<lPlayerName>>
-「哎？可是这里好像没有其他人啊」 #line:0fcfabf
+"Hm? But there doesn't seem to be anyone else?" #line:0fcfabf
 <<lEnemyName Keine>>
-『不重要啦！只要为寺子屋支付一笔赞助，就可以答题赢取外界人称「新时代三大件」的神器哦！』 #line:0285d02
+"It doesn't matter! If you pay a sponsorship for Hieda Temple School, you can win the 'Three Household Treasures of the Outer World'! #line:0285d02
 <<varLine question1Source>>
-(no English text) #line:0032bb0
+【Mathematics Question】If you answer correctly you will win the exhibit |{$artifactAName}|. #line:0032bb0
 <<varLine question2Source>>
-(no English text) #line:008a879
+【History Question】If you answer correctly you will win the exhibit |{$artifactBName}|. #line:008a879
 <<varLine question3Source>>
-(no English text) #line:05bdc79
+【Engineering Question】If you answer correctly you will win the exhibit |{$artifactCName}|. #line:05bdc79
 <<rollQuestions>>
 <<setJunko {escape($junkoTitle)}>>
 <<if hasMoney($payment)>>
     <<varLine option1>>
-    【答题】支付 {$payment} 点<sprite="Point" name="Gold">，选择一个问题来回答 #line:07b190b
+    【Answer】Pay {$payment} <sprite="Point" name="Gold"> to choose a question to answer. #line:07b190b
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
-    【无效】<sprite="Point" name="Gold">不足 #line:0879803
+    【Invalid】Insufficient <sprite="Point" name="Gold">. #line:0879803
 <<endif>>
 -> {$option1} #line:00066ed
-    <<lPlayerName>>
-    「奖品很丰厚的话……也不是不能考虑」 #line:0537088
+    <<if getPlayerId() == "Sakuya">>
+        <<lPlayerName>>
+        "Well, I do think of getting some new appliances for the mansion." #line:035a058
+    <<else>>
+        <<lPlayerName>>
+        "Well, if the appliance is that good." #line:0537088
+    <<endif>>
     <<consumeMoney {$payment}>>
     <<if $stageNo == 1>>
         <<lEnemyName Keine>>
-        「果然识货！请回答这个问题——」 #line:06dcb37
+        "Really a girl of culture! Now, here's the question-" #line:06dcb37
     <<else>>
         <<lEnemyName Keine>>
-        「果然识货！请从下列问题中选择一个回答——」 #line:0c57268
+        "Really a girl of culture! Now, pick one of the questions-" #line:0c57268
     <<endif>>
     <<jump Answer>>
--> 【离开】失去 {$punishment} 点<sprite="Point" name="Power"> #line:0ee3db9
-    <<lPlayerName>>
-    「有点贵唉……寺子屋本来也没多少人去吧」 #line:0b38a73
+-> 【Leave】Lose {$punishment} <sprite="Point" name="Power">. #line:0ee3db9
+    <<if getPlayerId() == "Sakuya">>
+        <<lPlayerName>>
+        "Second thought. What the electrical appliances can do, the maids can do as well." #line:0b39cfd
+    <<else>>
+        <<lPlayerName>>
+        "A bit over my budget......parents don't send their kids to Hieda Temple Schoool these days alright?" #line:0b38a73
+    <<endif>>
     <<if $stageNo == 1>>
         <<crossfadeAdventureImage "/Human3" 0.2>>
     <<else>>
         <<crossfadeAdventureImage "/Beast3" 0.2>>
     <<endif>>
     <<uiSound Boo>>
-    <<lEnemyName Keine>>
-    「这么不支持教育事业，想要以后都和不识字不讲理的妖怪战斗吗」 #line:0045670
-    <<lPlayerName>>
-    「好像是哦——」 #line:0e14f32
+    <<if getPlayerId() == "Sakuya">>
+        <<lEnemyName Keine>>
+        "I don't know maids of the Scarlet Devil Mansion can transmit TV signals and refrigerate food?!" #line:053ed42
+    <<else>>
+        <<lEnemyName Keine>>
+        "Do you want to fight with illiterate and unreasonable youkai in the future because you don't support education? #line:0045670
+        <<lPlayerName>>
+        "Sounds reasonable......" #line:0e14f32
+    <<endif>>
     <<losePower {$punishment}>>
 ===
 
@@ -129,7 +142,7 @@ title: QuestionSelection
 title: MathQuestion
 ---
 <<lEnemyName Keine>>
-「数字 |{$singleDigit}|，与下列哪个数字相加之和为质数？」 #line:010e2fe
+"The sum of the number |{$singleDigit}| and which of the following numbers is a prime number?" #line:010e2fe
 -> 1 #line:087ece2
     <<mathCheck 1>>
     <<jump MathFeedback>>
@@ -147,7 +160,7 @@ title: MathQuestion
 title: HistoryQuestion
 ---
 <<lEnemyName Keine>>
-「你曾遇见的|{$charToAsk}|，在幻想乡又被称为——？」 #line:0ca7a30
+"|{$charToAsk}| you met is also known in Gensokyo as-?" #line:0ca7a30
 -> {$characterA} #line:0d56d39
     <<historyCheck 0>>
     <<jump HistoryFeedback>>
@@ -162,14 +175,14 @@ title: HistoryQuestion
 title: ApplianceQuestion
 ---
 <<lEnemyName Keine>>
-「下列哪个部件是|{$artifactCName}|的重要组成部分？」 #line:09fb8b4
--> 高频头 #line:00336cb
+"Which of the following components is an important part of |{$artifactCName}|?" #line:09fb8b4
+-> Tuner #line:00336cb
     <<applianceCheck 0>>
     <<jump ApplianceFeedback>>
--> 波轮 #line:0ea4d5d
+-> Pulsator #line:0ea4d5d
     <<applianceCheck 1>>
     <<jump ApplianceFeedback>>
--> 膨胀阀 #line:0e7188a
+-> Expansion Valve #line:0e7188a
     <<applianceCheck 2>>
     <<jump ApplianceFeedback>>
 ===
@@ -179,11 +192,11 @@ title: MathFeedback
 <<if $teacherCheck>>
     <<uiSound AnswerRight>>
     <<lEnemyName Keine>>
-    「答对了！{getPlayerShortName()}的数学水平已经达到寺子屋附属小学的水平了呢！请收下这台|{$artifactAName}|」 #line:0f6d5c4
+    "Got it right! {getPlayerName("cs")}'s math level is already at the Elementary level of Hieda Temple School! Please take this |{$artifactAName}|." #line:0f6d5c4
     <<gainExhibit {$artifactA}>>
     <<set $Didyouknow to $artifactANo>>
     <<lEnemyName Keine>>
-    「附赠{getPlayerShortName()}一个电器小贴士吧~」 #line:0b5bbe0
+    "A bonus for {getPlayerName("cs")}: an electrical tip~" #line:0b5bbe0
     <<jump DidYouKnow>>
 <<else>>
     <<if $stageNo == 1>>
@@ -193,7 +206,7 @@ title: MathFeedback
     <<endif>>
     <<uiSound AnswerWrong>>
     <<lEnemyName Keine>>
-    「答错了！{getPlayerShortName()}的数学水平只能向妖精们看齐了啊……」 #line:0d8ff1f
+    "Nahhhh, {getPlayerName("cs")}'s math level can only be on par with the fairies......" #line:0d8ff1f
 <<endif>>
 ===
 
@@ -202,11 +215,11 @@ title: HistoryFeedback
 <<if $teacherCheck>>
     <<uiSound AnswerRight>>
     <<lEnemyName Keine>>
-    「答对了，记忆力不错嘛！请收下这台|{$artifactBName}|」 #line:07b6632
+    "Got it right! Good memory! Please take this |{$artifactBName}|." #line:07b6632
     <<gainExhibit {$artifactB}>>
     <<set $Didyouknow to $artifactBNo>>
     <<lEnemyName Keine>>
-    「附赠{getPlayerShortName()}一个电器小贴士冷知识吧~」 #line:011047b
+    "A bonus for {getPlayerName("cs")}: an electrical tip~" #line:011047b
     <<jump DidYouKnow>>
 <<else>>
     <<if $stageNo == 1>>
@@ -216,7 +229,7 @@ title: HistoryFeedback
     <<endif>>
     <<uiSound AnswerWrong>>
     <<lEnemyName Keine>>
-    「答错了，和我观测到的事实不符哦！看来{getPlayerShortName()}不善于观察呢」 #line:04402be
+    "Nahhhh, it doesn't match the facts I observed! It seems {getPlayerName("cs")} is not good at observation." #line:04402be
 <<endif>>
 ===
 
@@ -225,7 +238,7 @@ title: ApplianceFeedback
 <<if $teacherCheck>>
     <<uiSound AnswerRight>>
     <<lEnemyName Keine>>
-    「恭喜你，答对了！请收下这台|{$artifactCName}|」 #line:0b5abbd
+    "Got it right! Please take this |{$artifactCName}|." #line:0b5abbd
     <<gainExhibit {$artifactC}>>
     <<set $Didyouknow to $artifactCNo>>
     <<jump DidYouKnow>>
@@ -237,7 +250,7 @@ title: ApplianceFeedback
     <<endif>>
     <<uiSound AnswerWrong>>
     <<lEnemyName Keine>>
-    「答错了，看来{getPlayerShortName()}对外界人称「新时代三大件」的神器缺乏认识呢」 #line:0b18392
+    "Nahhhh, it seems {getPlayerName("cs")} has no knowledge of 'Three Household Treasures of the Outer World'." #line:0b18392
 <<endif>>
 ===
 
@@ -245,12 +258,12 @@ title: DidYouKnow
 ---
 <<if $Didyouknow == 0>>
     <<lEnemyName Keine>>
-    「|电视机|利用|高频头|来接受信号，让人们能看到千里之外的图像——要是寺子屋也能这样远程授课就好了啊~」 #line:020eade
+    "|TVs| use |Tuners| to receive signals so that people can see images from thousands of miles away - if only Hieda Temple could teach remotely like this~" #line:020eade
 <<elseif $Didyouknow == 1>>
     <<lEnemyName Keine>>
-    「|洗衣机|中的|波轮|能形成向上的强力涡流，总感觉可以用到弹幕决斗中呢」 #line:07c2a4e
+    "Studies have revealed that the powerful upward vortex formed by the |pulsator| of |washers| can be used in a danmaku duel." #line:07c2a4e
 <<else>>
     <<lEnemyName Keine>>
-    「|电冰箱|中的|膨胀阀|能调节制冷剂的流量，不过我有个很会制冷的学生，冰箱还是太奢侈了呢~」 #line:0c96111
+    "The expansion valve in the refrigerator regulates the flow of refrigerant, but I have a student who is very good at refrigeration. So, too extravagant for me~" #line:0c96111
 <<endif>>
 ===

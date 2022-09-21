@@ -50,8 +50,8 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 
 	private const int CardsPerRow = 5;
 
-	[SerializeField]
 	[Header("分页栏引用")]
+	[SerializeField]
 	private Toggle cardsPanelToggle;
 
 	[SerializeField]
@@ -60,8 +60,8 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	[SerializeField]
 	private Button returnButton;
 
-	[SerializeField]
 	[Header("卡牌面板引用")]
+	[SerializeField]
 	private RectTransform cardsRoot;
 
 	[SerializeField]
@@ -119,8 +119,8 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	[SerializeField]
 	private MuseumExhibitTooltip museumExhibitTooltip;
 
-	[SerializeField]
 	[Header("敌人面板引用")]
+	[SerializeField]
 	private RectTransform enemiesRoot;
 
 	[FormerlySerializedAs("exhibitwidgetSpaceX")]
@@ -131,12 +131,12 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	[SerializeField]
 	private float exhibitWidgetSpaceY;
 
-	[SerializeField]
 	[FormerlySerializedAs("exhibitwidgetRowMax")]
+	[SerializeField]
 	private int exhibitWidgetRowMax;
 
-	[SerializeField]
 	[FormerlySerializedAs("ManaFilterList")]
+	[SerializeField]
 	private AssociationList<ManaColor, Toggle> manaFilterList;
 
 	[FormerlySerializedAs("TypeFilterList")]
@@ -162,8 +162,6 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	private const string NEUTRAL_CHARACTER = "Neutral";
 
 	private bool _initialization;
-
-	private bool _isLocaleChanged;
 
 	private CanvasGroup _canvasGroup;
 
@@ -279,7 +277,8 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			PlayerUnit playerUnit = Library.CreatePlayerUnit(characterFilter.Key);
 			characterFilter.Value.GetComponent<CharacterToggleWidget>().SetCharacter(playerUnit.Name, portraitList[characterFilter.Key], playerUnit.Config.IsSelectable);
 		}
-		_isLocaleChanged = true;
+		_initialization = false;
+		Initialization();
 	}
 
 	private void SetExhibitWidgetPositionAnim()
@@ -423,11 +422,6 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		{
 			flag = true;
 		}
-		if (_isLocaleChanged)
-		{
-			flag = true;
-			_isLocaleChanged = false;
-		}
 		if (flag)
 		{
 			cardsScrollRect.ReloadData(new CardsRows(5, list));
@@ -454,11 +448,11 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			{
 				list.Add(item);
 			}
-			if (array.Contains(cardConfig.Owner))
+			if (Enumerable.Contains(array, cardConfig.Owner))
 			{
 				list.Add(item);
 			}
-			if (array.Contains("Neutral") && string.IsNullOrWhiteSpace(cardConfig.Owner))
+			if (Enumerable.Contains(array, "Neutral") && string.IsNullOrWhiteSpace(cardConfig.Owner))
 			{
 				list.Add(item);
 			}
@@ -478,7 +472,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			{
 				list.Add(item);
 			}
-			if (array.Contains(ManaColor.Any))
+			if (Enumerable.Contains(array, ManaColor.Any))
 			{
 				if (cardConfig.Colors.Count > 1 && cardConfig.Colors.Intersect(array).ToArray().Length >= array.Length - 1)
 				{
@@ -486,7 +480,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 				}
 				continue;
 			}
-			if (array.Contains(ManaColor.Colorless) && (cardConfig.Colors.Count <= 0 || cardConfig.Colors.Contains(ManaColor.Colorless)))
+			if (Enumerable.Contains(array, ManaColor.Colorless) && (cardConfig.Colors.Count <= 0 || cardConfig.Colors.Contains(ManaColor.Colorless)))
 			{
 				list.Add(item);
 			}
@@ -510,7 +504,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			{
 				list.Add(item);
 			}
-			else if (array.Contains(cardConfig.Type))
+			else if (Enumerable.Contains(array, cardConfig.Type))
 			{
 				list.Add(item);
 			}

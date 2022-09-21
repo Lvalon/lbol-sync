@@ -16,10 +16,19 @@ public sealed class SpellConfig
 
 	public string Name { get; private set; }
 
-	private SpellConfig(string Title, string Name)
+	public string Resource { get; private set; }
+
+	private SpellConfig(string Title, string Name, string Resource)
 	{
 		this.Title = Title;
 		this.Name = Name;
+		this.Resource = Resource;
+	}
+
+	public static IReadOnlyList<SpellConfig> AllConfig()
+	{
+		ConfigDataManager.Initialize();
+		return Array.AsReadOnly(_data);
 	}
 
 	public static SpellConfig FromName(string Name)
@@ -31,7 +40,7 @@ public sealed class SpellConfig
 
 	public override string ToString()
 	{
-		return "{SpellConfig Title=" + ConfigDataManager.System_String.ToString(Title) + ", Name=" + ConfigDataManager.System_String.ToString(Name) + "}";
+		return "{SpellConfig Title=" + ConfigDataManager.System_String.ToString(Title) + ", Name=" + ConfigDataManager.System_String.ToString(Name) + ", Resource=" + ConfigDataManager.System_String.ToString(Resource) + "}";
 	}
 
 	private static void Load(byte[] bytes)
@@ -40,7 +49,7 @@ public sealed class SpellConfig
 		SpellConfig[] array = new SpellConfig[binaryReader.ReadInt32()];
 		for (int i = 0; i < array.Length; i++)
 		{
-			array[i] = new SpellConfig(ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader));
+			array[i] = new SpellConfig(ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader));
 		}
 		_data = array;
 		_NameTable = _data.ToDictionary((SpellConfig elem) => elem.Name);

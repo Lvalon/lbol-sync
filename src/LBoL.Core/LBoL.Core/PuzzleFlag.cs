@@ -6,11 +6,11 @@ namespace LBoL.Core;
 public enum PuzzleFlag
 {
 	None = 0,
-	RegenShortage = 1,
-	LowDrugEffect = 2,
-	StartingCurse = 4,
-	LowUpgradeRate = 8,
-	ShopInflation = 0x10,
-	LowMaxHealth = 0x20,
-	UnfriendlyAdventure = 0x40
+	HalfDrug = 1,
+	LowStageRegen = 2,
+	PoorBoss = 4,
+	LowMaxHp = 8,
+	LowUpgradeRate = 0x10,
+	ShopPriceRise = 0x20,
+	StartMisfortune = 0x40
 }

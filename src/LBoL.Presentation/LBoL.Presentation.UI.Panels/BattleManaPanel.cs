@@ -156,7 +156,7 @@ public class BattleManaPanel : UiPanel
 			}
 			if (empty != _totalMana - _highlightMana)
 			{
-				Debug.LogError($"{callderName}: normal mana mismatch: {empty} vs {_totalMana - _highlightMana}");
+				UnityEngine.Debug.LogError($"{callderName}: normal mana mismatch: {empty} vs {_totalMana - _highlightMana}");
 			}
 			ManaGroup empty2 = ManaGroup.Empty;
 			foreach (BattleManaWidget highlightWidget in _highlightWidgets)
@@ -165,7 +165,7 @@ public class BattleManaPanel : UiPanel
 			}
 			if (empty2 != _highlightMana)
 			{
-				Debug.LogError($"{callderName}: highlight mana mismatch: {empty2} vs {_highlightMana}");
+				UnityEngine.Debug.LogError($"{callderName}: highlight mana mismatch: {empty2} vs {_highlightMana}");
 			}
 		}
 
@@ -356,7 +356,7 @@ public class BattleManaPanel : UiPanel
 		{
 			if (_isFolded)
 			{
-				Debug.LogError("Try to fold while already folded.");
+				UnityEngine.Debug.LogError("Try to fold while already folded.");
 				return;
 			}
 			ManaGroup manaGroup = _totalMana - _highlightMana;
@@ -410,7 +410,7 @@ public class BattleManaPanel : UiPanel
 		{
 			if (!_isFolded)
 			{
-				Debug.LogError("Try to unfold while already unfolded.");
+				UnityEngine.Debug.LogError("Try to unfold while already unfolded.");
 				return;
 			}
 			Vector2 origin = _origin;
@@ -1084,7 +1084,7 @@ public class BattleManaPanel : UiPanel
 		}
 		else
 		{
-			Debug.LogWarning($"[BattleManaPanel] Unpool all mana while highlighting [{_currentHighlightingCost}] is not empty.");
+			UnityEngine.Debug.LogWarning($"[BattleManaPanel] Unpool all mana while highlighting [{_currentHighlightingCost}] is not empty.");
 			_unpooledCollection.ResetAllManas(_unpooledCollection.TotalMana + _pooledCollection.TotalMana);
 			_pooledCollection.ResetAllManas(ManaGroup.Empty);
 			UpdateHighlightManaForCard();
@@ -1144,7 +1144,8 @@ public class BattleManaPanel : UiPanel
 			{
 				if (!CalculateAutoPayment(_unpooledCollection.TotalMana, _pooledCollection.TotalMana, handTotalCost, currentHighlightingCost.Cost, currentHighlightingCost.Card, out var unpooledPayment, out var pooledPayment))
 				{
-					ClearHighlightMana();
+					_unpooledCollection.ClearHighlight();
+					_pooledCollection.ClearHighlight();
 					return;
 				}
 				_unpooledCollection.SetHighlightMana(unpooledPayment);
@@ -1154,7 +1155,8 @@ public class BattleManaPanel : UiPanel
 			{
 				if (!CalculateAutoPayment(_unpooledCollection.TotalMana, _pooledCollection.TotalMana, handTotalCost, currentHighlightingCost.Cost, null, out var unpooledPayment2, out var pooledPayment2))
 				{
-					ClearHighlightMana();
+					_unpooledCollection.ClearHighlight();
+					_pooledCollection.ClearHighlight();
 					return;
 				}
 				_unpooledCollection.SetHighlightMana(unpooledPayment2);
@@ -1253,69 +1255,59 @@ public class BattleManaPanel : UiPanel
 		}
 	}
 
+	private bool TryRemoveWidgetsFromNormal(ManaGroup value, List<BattleManaWidget> result)
+	{
+		ManaGroup manaGroup = value.Intersect(_unpooledCollection.NormalMana);
+		ManaGroup manaGroup2 = value - manaGroup;
+		if (manaGroup2.IsInvalid || !_unpooledCollection.NormalMana.CanAffordExact(manaGroup) || !_pooledCollection.NormalMana.CanAffordExact(manaGroup2))
+		{
+			return false;
+		}
+		_unpooledCollection.RemoveNormalMana(manaGroup, result);
+		_pooledCollection.RemoveNormalMana(manaGroup2, result);
+		return true;
+	}
+
 	private bool RemoveWidgetsByMana(ManaGroup value, out List<BattleManaWidget> result, out Exception exception)
 	{
+		exception = null;
 		result = CreateManaWidgetList();
 		try
 		{
-			ManaGroup manaGroup = value.Intersect(_unpooledCollection.TotalMana);
-			ManaGroup manaGroup2 = value - manaGroup;
-			ManaGroup manaGroup3 = _unpooledCollection.TotalMana + _pooledCollection.TotalMana - value;
-			if (_currentHighlightingCost == null || _currentHighlightingCost.IsPseudoEmpty)
+			if (TryRemoveWidgetsFromNormal(value, result))
 			{
-				if (!_unpooledCollection.NormalMana.CanAffordExact(manaGroup) || !_pooledCollection.NormalMana.CanAffordExact(manaGroup2))
-				{
-					throw new InvalidOperationException("Normal mana cannot afford losing mana");
-				}
-				_unpooledCollection.RemoveNormalMana(manaGroup, result);
-				_pooledCollection.RemoveNormalMana(manaGroup2, result);
+				return true;
 			}
-			else if (!manaGroup3.CanAfford(_currentHighlightingCost.Cost))
+			if (_currentHighlightingCost != null)
 			{
 				_unpooledCollection.ClearHighlight();
 				_pooledCollection.ClearHighlight();
-				_unpooledCollection.RemoveNormalMana(manaGroup, result);
-				_pooledCollection.RemoveNormalMana(manaGroup2, result);
-			}
-			else
-			{
-				ManaGroup manaGroup4 = _unpooledCollection.TotalMana - manaGroup;
-				ManaGroup manaGroup5 = manaGroup4 - _unpooledCollection.HighlightMana;
-				ManaGroup manaGroup6 = _pooledCollection.TotalMana - manaGroup2;
-				ManaGroup manaGroup7 = manaGroup6 - _pooledCollection.HighlightMana;
-				bool flag = false;
-				if (manaGroup5.IsValid && manaGroup7.IsValid)
+				if (TryRemoveWidgetsFromNormal(value, result))
 				{
-					ManaGroup handTotalCost = UiManager.GetPanel<PlayBoard>().GetHandTotalCost();
-					CalculateAutoPayment(manaGroup4, manaGroup6, handTotalCost, _currentHighlightingCost.Cost, null, out var unpooledPayment, out var pooledPayment);
-					if (unpooledPayment == _unpooledCollection.HighlightMana && pooledPayment == _pooledCollection.HighlightMana)
+					if (_currentHighlightingCost != null)
 					{
-						flag = true;
+						UpdateHighlightManaForCard();
 					}
-				}
-				if (flag)
-				{
-					_unpooledCollection.RemoveNormalMana(manaGroup, result);
-					_pooledCollection.RemoveNormalMana(manaGroup2, result);
-				}
-				else
-				{
-					_unpooledCollection.ClearHighlight();
-					_pooledCollection.ClearHighlight();
-					_unpooledCollection.RemoveNormalMana(manaGroup, result);
-					_pooledCollection.RemoveNormalMana(manaGroup2, result);
-					UpdateHighlightManaForCard();
+					return true;
 				}
 			}
+			if (_consumingDeque.Count > 0)
+			{
+				UiManager.GetPanel<PlayBoard>().CancelTargetSelecting();
+				UiManager.GetPanel<PlayBoard>().RewindRequests();
+				if (TryRemoveWidgetsFromNormal(value, result))
+				{
+					return true;
+				}
+			}
+			throw new InvalidOperationException("Cannot afford losing mana");
 		}
 		catch (Exception ex)
 		{
 			ReleaseManaWidgetList(result);
 			exception = ex;
-			return false;
 		}
-		exception = null;
-		return true;
+		return false;
 	}
 
 	private IEnumerator ViewConsumeMana(ConsumeManaAction action)
@@ -1344,13 +1336,13 @@ public class BattleManaPanel : UiPanel
 			}
 			else
 			{
-				Debug.LogError($"Queued mana ({consumingManaWidgets.Value}) not match consuming {action.Args.Value}, resetting all.");
+				UnityEngine.Debug.LogError($"Queued mana ({consumingManaWidgets.Value}) not match consuming {action.Args.Value}, resetting all.");
 				ResetAllManas(Battle.BattleMana, ManaGroup.Empty);
 			}
 		}
 		else
 		{
-			Debug.LogError("Cannot dequeue consuming mana, resetting all.");
+			UnityEngine.Debug.LogError("Cannot dequeue consuming mana, resetting all.");
 			ResetAllManas(Battle.BattleMana, ManaGroup.Empty);
 		}
 		SetPoolBgActive(!_pooledCollection.TotalMana.IsEmpty);
@@ -1402,9 +1394,7 @@ public class BattleManaPanel : UiPanel
 				Range range = list.EqualRange(manaColor, (BattleManaWidget w) => w.ManaColor);
 				if (range.Count() == 1)
 				{
-					int count = list.Count;
-					int offset = range.Start.GetOffset(count);
-					BattleManaWidget widget = list[offset];
+					BattleManaWidget widget = list[range.Start];
 					foreach (BaseManaWidget item5 in list2)
 					{
 						num = Math.Max(panel.PlayManaGainEffect(manaColor, item5.CenterWorldPosition, GetTargetCenterWorldPosition(widget)), num);
@@ -1422,7 +1412,7 @@ public class BattleManaPanel : UiPanel
 				}
 				else
 				{
-					Debug.LogWarning($"[BattleManaPanel] Base widget count for color {manaColor.ToShortName()} not equal to Battle widget count {range}");
+					UnityEngine.Debug.LogWarning($"[BattleManaPanel] Base widget count for color {manaColor.ToShortName()} not equal to Battle widget count {range}");
 				}
 			}
 		}
@@ -1454,10 +1444,11 @@ public class BattleManaPanel : UiPanel
 			ResetAllManas(Battle.BattleMana, ManaGroup.Empty);
 			yield break;
 		}
+		PlayBoard panel = UiManager.GetPanel<PlayBoard>();
+		panel.ReverifyCard();
 		RefreshCardsEdge();
 		UpdateAmountText();
 		float maxDuration = 0f;
-		PlayBoard panel = UiManager.GetPanel<PlayBoard>();
 		if (action.Args.Cause == ActionCause.TurnEnd)
 		{
 			foreach (BattleManaWidget item in result)
@@ -1498,7 +1489,9 @@ public class BattleManaPanel : UiPanel
 		ManaGroup output = action.Args.Output;
 		List<BattleManaWidget> list = CreateManaWidgetList();
 		_unpooledCollection.AddNormalMana(output, null, list);
+		UpdateHighlightManaForCard();
 		PlayBoard panel = UiManager.GetPanel<PlayBoard>();
+		panel.ReverifyCard();
 		float num = 0f;
 		Vector3? vector = panel.FindActionSourceWorldPosition(action.Source);
 		foreach (BattleManaWidget item in result)
@@ -1525,13 +1518,13 @@ public class BattleManaPanel : UiPanel
 	{
 		if (_currentHighlightingCost == null)
 		{
-			Debug.LogError("[BattleManaPanel] TryGetConfirmUseMana invoked while current highlighting cost is null");
+			UnityEngine.Debug.LogWarning("[BattleManaPanel] TryGetConfirmUseMana invoked while current highlighting cost is null");
 			result = null;
 			return false;
 		}
 		if (card != _currentHighlightingCost.Card)
 		{
-			Debug.LogError("[BattleManaPanel] Trying to get confirm mana for " + card.DebugName + " while highlighting " + _currentHighlightingCost.Card.DebugName);
+			UnityEngine.Debug.LogWarning("[BattleManaPanel] Trying to get confirm mana for " + card.DebugName + " while highlighting " + _currentHighlightingCost.Card.DebugName);
 			result = null;
 			return false;
 		}
@@ -1575,7 +1568,7 @@ public class BattleManaPanel : UiPanel
 
 	public void RefundFront(ManaGroup? checkMana = null)
 	{
-		Debug.Log(string.Format("RefundFront({0}), queue = [{1}]", checkMana, string.Join(", ", _consumingDeque)));
+		UnityEngine.Debug.Log(string.Format("RefundFront({0}), queue = [{1}]", checkMana, string.Join(", ", _consumingDeque)));
 		if (_consumingDeque.Count > 0)
 		{
 			ConsumingManaWidgets consumingManaWidgets = _consumingDeque[0];
@@ -1584,7 +1577,7 @@ public class BattleManaPanel : UiPanel
 				ManaGroup valueOrDefault = checkMana.GetValueOrDefault();
 				if (valueOrDefault != consumingManaWidgets.Value.TotalMana)
 				{
-					Debug.LogError($"Refunding front mana {valueOrDefault} not equal to queue front {consumingManaWidgets.Value}");
+					UnityEngine.Debug.LogError($"Refunding front mana {valueOrDefault} not equal to queue front {consumingManaWidgets.Value}");
 					ResetAllManas(Battle.BattleMana, ManaGroup.Empty);
 					goto IL_00ce;
 				}
@@ -1594,7 +1587,7 @@ public class BattleManaPanel : UiPanel
 		}
 		else
 		{
-			Debug.LogError("Refund mana while consuming queue is empty");
+			UnityEngine.Debug.LogError("Refund mana while consuming queue is empty");
 			ResetAllManas(Battle.BattleMana, ManaGroup.Empty);
 		}
 		goto IL_00ce;
@@ -1604,15 +1597,13 @@ public class BattleManaPanel : UiPanel
 
 	public void RefundBack(ConsumingMana consumingMana)
 	{
-		Debug.Log(string.Format("RefundBack({0}), queue = [{1}]", consumingMana, string.Join(", ", _consumingDeque)));
+		UnityEngine.Debug.Log(string.Format("RefundBack({0}), queue = [{1}]", consumingMana, string.Join(", ", _consumingDeque)));
 		if (_consumingDeque.Count > 0)
 		{
-			List<ConsumingManaWidgets> consumingDeque = _consumingDeque;
-			int index = consumingDeque.Count - 1;
-			ConsumingManaWidgets consumingManaWidgets = consumingDeque[index];
+			ConsumingManaWidgets consumingManaWidgets = _consumingDeque[^1];
 			if (consumingMana.Unpooled != consumingManaWidgets.Value.Unpooled || consumingMana.Pooled != consumingManaWidgets.Value.Pooled)
 			{
-				Debug.LogError($"Refunding back mana {consumingMana} not equal to queue back {consumingManaWidgets.Value}");
+				UnityEngine.Debug.LogError($"Refunding back mana {consumingMana} not equal to queue back {consumingManaWidgets.Value}");
 				ResetAllManas(Battle.BattleMana, ManaGroup.Empty);
 			}
 			else
@@ -1623,7 +1614,7 @@ public class BattleManaPanel : UiPanel
 		}
 		else
 		{
-			Debug.LogWarning("Refund mana while consuming queue is empty");
+			UnityEngine.Debug.LogWarning("Refund mana while consuming queue is empty");
 			ResetAllManas(Battle.BattleMana, ManaGroup.Empty);
 		}
 		RefreshCardsEdge();

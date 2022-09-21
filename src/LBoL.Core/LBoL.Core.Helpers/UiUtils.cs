@@ -62,19 +62,6 @@ public static class UiUtils
 		return WrapByColor(value.ToString(), GlobalConfig.NormalColor);
 	}
 
-	public static string WrapFluctuatedValue(int baseValue, int value)
-	{
-		if (value > baseValue)
-		{
-			return WrapByColor(value.ToString(), GlobalConfig.IncreaseColor);
-		}
-		if (value < baseValue)
-		{
-			return WrapByColor(value.ToString(), GlobalConfig.DecreaseColor);
-		}
-		return WrapNormalValue(value);
-	}
-
 	public static Vector2 GetPreferredSize(TMP_Text text, float width, float height)
 	{
 		text.margin.Deconstruct(out var x, out var y, out var z, out var w);

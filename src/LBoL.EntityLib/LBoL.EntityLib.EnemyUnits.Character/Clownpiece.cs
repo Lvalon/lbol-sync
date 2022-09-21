@@ -9,6 +9,7 @@ using LBoL.Core.Randoms;
 using LBoL.Core.Units;
 using LBoL.EntityLib.EnemyUnits.Normal;
 using LBoL.EntityLib.StatusEffects.Enemy;
+using UnityEngine;
 
 namespace LBoL.EntityLib.EnemyUnits.Character;
 
@@ -43,7 +44,6 @@ public sealed class Clownpiece : EnemyUnit
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
 	{
-		yield return PerformAction.Chat(this, "Chat.Clownpiece".Localize(), 3f, 1f);
 		yield return new ApplyStatusEffectAction<LunaticTorch>(this);
 	}
 
@@ -87,6 +87,9 @@ public sealed class Clownpiece : EnemyUnit
 		}
 		_summonLevel++;
 		CountDown = 4;
+		string text = "Chat.Clownpiece";
+		text += UnityEngine.Random.Range(1, 4);
+		yield return PerformAction.Chat(this, text.Localize(), 3f, 0f, 1f);
 	}
 
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()

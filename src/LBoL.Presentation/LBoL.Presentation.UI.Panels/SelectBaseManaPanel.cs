@@ -6,6 +6,7 @@ using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle.Interactions;
 using LBoL.Presentation.UI.ExtraWidgets;
+using LBoL.Presentation.UI.Widgets;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -27,8 +28,8 @@ public class SelectBaseManaPanel : UiPanel<SelectBaseManaPayload>
 	[SerializeField]
 	private Button cancelButton;
 
-	[SerializeField]
 	[FormerlySerializedAs("displaytext")]
+	[SerializeField]
 	private TextMeshProUGUI displayText;
 
 	[SerializeField]
@@ -38,28 +39,11 @@ public class SelectBaseManaPanel : UiPanel<SelectBaseManaPayload>
 	private AssociationList<ManaColor, ParticleSystem.MinMaxGradient> colorParticleTable;
 
 	[SerializeField]
-	private Button checkButton;
-
-	[SerializeField]
-	private Image checkIcon;
-
-	[SerializeField]
-	private GameObject checkText;
-
-	[SerializeField]
-	private Sprite onSprite;
-
-	[SerializeField]
-	private Sprite offSprite;
-
-	[SerializeField]
-	private CanvasGroup minimizedRoot;
+	private MinimizedButtonWidget minimizedButton;
 
 	private readonly List<SelectBaseManaWidget> _baseManaWidgets = new List<SelectBaseManaWidget>();
 
 	private readonly List<int> _selectIndexOrder = new List<int>();
-
-	private bool _isMinimized;
 
 	public override PanelLayer Layer => PanelLayer.Top;
 
@@ -76,28 +60,6 @@ public class SelectBaseManaPanel : UiPanel<SelectBaseManaPayload>
 		confirmButton.onClick.AddListener(Confirm);
 		cancelButton.onClick.AddListener(Cancel);
 		manaTemplate.gameObject.SetActive(value: false);
-		checkButton.onClick.AddListener(() =>
-		{
-			if (_isMinimized)
-			{
-				minimizedRoot.alpha = 1f;
-				minimizedRoot.blocksRaycasts = true;
-				checkText.SetActive(value: false);
-				checkIcon.sprite = onSprite;
-				UiManager.GetPanel<PlayBoard>().IsTempLocked = false;
-				UiManager.GetPanel<VnPanel>().IsTempLocked = false;
-			}
-			else
-			{
-				minimizedRoot.alpha = 0f;
-				minimizedRoot.blocksRaycasts = false;
-				checkText.SetActive(value: true);
-				checkIcon.sprite = offSprite;
-				UiManager.GetPanel<PlayBoard>().IsTempLocked = true;
-				UiManager.GetPanel<VnPanel>().IsTempLocked = true;
-			}
-			_isMinimized = !_isMinimized;
-		});
 	}
 
 	protected override void OnEnterGameRun()
@@ -112,9 +74,7 @@ public class SelectBaseManaPanel : UiPanel<SelectBaseManaPayload>
 
 	protected override void OnShowing(SelectBaseManaPayload payload)
 	{
-		_isMinimized = false;
-		checkText.SetActive(value: false);
-		checkIcon.sprite = onSprite;
+		minimizedButton.Init();
 		cancelButton.gameObject.SetActive(payload.CanCancel);
 		Min = payload.Min;
 		Max = payload.Max;

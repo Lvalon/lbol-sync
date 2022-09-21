@@ -1,6 +1,5 @@
 using JetBrains.Annotations;
 using LBoL.Base;
-using LBoL.Core.Attributes;
 using LBoL.Core.Units;
 
 namespace LBoL.Core.StatusEffects;
@@ -8,9 +7,7 @@ namespace LBoL.Core.StatusEffects;
 [UsedImplicitly]
 public sealed class BurstUpgrade : StatusEffect
 {
-	[LocalizeProperty(IsDecorated = true)]
-	[UsedImplicitly]
-	private string ExtraDescription { get; set; }
+	private string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
 
 	protected override string GetBaseDescription()
 	{

@@ -36,7 +36,12 @@ public sealed class WindGodLake : NormalStageBase
 			"38",
 			"39"
 		};
-		EliteEnemyPool = new UniqueRandomPool<string>(fallback: true) { "Clownpiece" };
+		EliteEnemyPool = new UniqueRandomPool<string>(fallback: true)
+		{
+			"Clownpiece",
+			"Siji",
+			"Doremy"
+		};
 		BossPool = new RepeatableRandomPool<string>
 		{
 			"Sanae",

@@ -127,6 +127,12 @@ public sealed class PieceConfig
 		this.LaunchSfx = LaunchSfx;
 	}
 
+	public static IReadOnlyList<PieceConfig> AllConfig()
+	{
+		ConfigDataManager.Initialize();
+		return Array.AsReadOnly(_data);
+	}
+
 	public static PieceConfig FromId(int Id)
 	{
 		ConfigDataManager.Initialize();

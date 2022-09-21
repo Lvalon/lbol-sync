@@ -1,5 +1,4 @@
 using JetBrains.Annotations;
-using LBoL.Core.Attributes;
 using LBoL.Core.Helpers;
 using LBoL.Core.Units;
 
@@ -10,17 +9,11 @@ public sealed class AttackIntention : Intention
 {
 	public override IntentionType Type => IntentionType.Attack;
 
-	[LocalizeProperty(IsDecorated = true)]
-	[UsedImplicitly]
-	private string MultiDamageDescription { get; set; }
+	private string MultiDamageDescription => LocalizeProperty("MultiDamageDescription", decorated: true);
 
-	[UsedImplicitly]
-	[LocalizeProperty(IsDecorated = true)]
-	private string AccurateDescription { get; set; }
+	private string AccurateDescription => LocalizeProperty("AccurateDescription", decorated: true);
 
-	[UsedImplicitly]
-	[LocalizeProperty(IsDecorated = true)]
-	private string AccurateMultiDamageDescription { get; set; }
+	private string AccurateMultiDamageDescription => LocalizeProperty("AccurateMultiDamageDescription", decorated: true);
 
 	public int Damage { get; internal set; }
 

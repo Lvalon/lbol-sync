@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using JetBrains.Annotations;
-using LBoL.Core.Attributes;
 using LBoL.Core.Battle;
 using UnityEngine;
 using UnityEngine.Scripting;
@@ -14,31 +12,16 @@ public abstract class GameEntity : IInitializable, INotifyChanged
 {
 	public string Id { get; private set; }
 
-	public string DebugName => "<" + Id + ">(" + Name + ")";
+	public virtual string DebugName => "<" + Id + ">(" + Name + ")";
 
-	[UsedImplicitly]
-	[LocalizeProperty(Name = "Name")]
-	public string BaseName { get; internal set; }
+	protected string BaseName => LocalizeProperty("Name");
 
-	[LocalizeProperty(Name = "Description", IsDecorated = true)]
-	[UsedImplicitly]
-	public string BaseDescription { get; internal set; }
+	protected string BaseDescription => LocalizeProperty("Description", decorated: true);
 
 	public virtual string Name => BaseName;
 
-	public virtual string IconName => Id;
-
-	public virtual string OverrideIconName
-	{
-		[return: MaybeNull]
-		get
-		{
-			return null;
-		}
-	}
-
 	[UsedImplicitly]
-	public virtual string PlayerName => GameRun?.Player.NarrativeShortName ?? "Game.DefaultPlayerName".Localize();
+	public virtual UnitName PlayerName => GameRun?.Player.GetName() ?? UnitNameTable.GetDefaultPlayerName();
 
 	public virtual string Description
 	{
@@ -52,7 +35,7 @@ public abstract class GameEntity : IInitializable, INotifyChanged
 					Debug.LogError("<" + DebugName + ">.GetBaseDescription() returns null");
 					return "";
 				}
-				return baseDescription.RuntimeFormat(_descriptionWrapper);
+				return baseDescription.RuntimeFormat(FormatWrapper);
 			}
 			catch (Exception exception)
 			{
@@ -64,13 +47,13 @@ public abstract class GameEntity : IInitializable, INotifyChanged
 
 	internal abstract GameEventPriority DefaultEventPriority { get; }
 
-	internal GameEntityDescriptionWrapper _descriptionWrapper { get; private set; }
+	internal GameEntityFormatWrapper FormatWrapper { get; private set; }
 
 	public GameRunController GameRun { get; internal set; }
 
 	public event Action PropertyChanged;
 
-	public abstract void Relocalize();
+	protected abstract string LocalizeProperty(string key, bool decorated = false, bool required = true);
 
 	protected virtual string GetBaseDescription()
 	{
@@ -100,12 +83,12 @@ public abstract class GameEntity : IInitializable, INotifyChanged
 	public virtual void Initialize()
 	{
 		Id = GetType().Name;
-		_descriptionWrapper = CreateDescriptionWrapper();
+		FormatWrapper = CreateDescriptionWrapper();
 	}
 
-	internal virtual GameEntityDescriptionWrapper CreateDescriptionWrapper()
+	internal virtual GameEntityFormatWrapper CreateDescriptionWrapper()
 	{
-		return new GameEntityDescriptionWrapper(this);
+		return new GameEntityFormatWrapper(this);
 	}
 
 	public virtual void NotifyChanged()

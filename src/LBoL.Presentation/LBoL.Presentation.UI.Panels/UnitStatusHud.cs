@@ -1,4 +1,3 @@
-using LBoL.Core;
 using LBoL.Core.Units;
 using LBoL.Presentation.UI.Widgets;
 using LBoL.Presentation.Units;
@@ -10,7 +9,10 @@ namespace LBoL.Presentation.UI.Panels;
 public class UnitStatusHud : UiPanel
 {
 	[SerializeField]
-	private Transform root;
+	private Transform mainLayer;
+
+	[SerializeField]
+	private Transform chatLayer;
 
 	[SerializeField]
 	private UnitStatusWidget statusTemplate;
@@ -23,43 +25,35 @@ public class UnitStatusHud : UiPanel
 
 	public override PanelLayer Layer => PanelLayer.Bottom;
 
-	public static string SeRemoveStr { get; set; }
-
-	public static string SeAmuletStr { get; set; }
-
 	public void HideAll()
 	{
-		root.gameObject.SetActive(value: false);
+		mainLayer.gameObject.SetActive(value: false);
+		chatLayer.gameObject.SetActive(value: false);
 	}
 
 	public void RevealAll()
 	{
-		root.gameObject.SetActive(value: true);
-	}
-
-	public override void OnLocaleChanged()
-	{
-		SeRemoveStr = "UI.SeRemove".Localize();
-		SeAmuletStr = "UI.SeAmulet".Localize();
+		mainLayer.gameObject.SetActive(value: true);
+		chatLayer.gameObject.SetActive(value: true);
 	}
 
 	public UnitStatusWidget CreateStatusWidget(Unit unit)
 	{
-		UnitStatusWidget unitStatusWidget = Object.Instantiate(statusTemplate, root);
+		UnitStatusWidget unitStatusWidget = Object.Instantiate(statusTemplate, mainLayer);
 		unitStatusWidget.Unit = unit;
 		return unitStatusWidget;
 	}
 
 	public UnitInfoWidget CreateInfoWidget(Unit unit)
 	{
-		UnitInfoWidget unitInfoWidget = Object.Instantiate(unitInfoTemplate, root);
+		UnitInfoWidget unitInfoWidget = Object.Instantiate(unitInfoTemplate, mainLayer);
 		unitInfoWidget.Unit = unit;
 		return unitInfoWidget;
 	}
 
 	public ChatWidget CreateChatWidget(UnitView unitView)
 	{
-		ChatWidget chatWidget = Object.Instantiate(chatTemplate, root);
+		ChatWidget chatWidget = Object.Instantiate(chatTemplate, chatLayer);
 		chatWidget.TargetTransform = unitView.ChatPoint;
 		return chatWidget;
 	}

@@ -2,7 +2,7 @@ using LBoL.Core.Units;
 
 namespace LBoL.Core.Stations;
 
-public class EnemyStation : BattleStation
+public sealed class EnemyStation : BattleStation
 {
 	public override StationType Type => StationType.Enemy;
 
@@ -11,7 +11,7 @@ public class EnemyStation : BattleStation
 		GenerateEnemyRewards();
 	}
 
-	public override EnemyGroupEntry GetEnemyGroupEntry()
+	protected override EnemyGroupEntry GetEnemyGroupEntry()
 	{
 		return Stage.GetEnemies(this);
 	}

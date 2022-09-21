@@ -10,42 +10,40 @@ title: Main
 <<set $moneyGain to 150>>
 <<set $moneyLoseAll to 150>>
 <<set $moneyLosePart to 100>>
-<<setAdventure {getAdventureName()}>>
-幸运的代价 #line:0905985
 <<setAdventureImage "">>
-{getPlayerName()}看到有一大笔金钱掉在路边。 #line:05ef949
--> 【拿走】获得 {$moneyGain} 点<sprite="Point" name="Gold"> #line:051369f
+{getPlayerName("c")} sees a large bag of money dropped on the side of the road. #line:05ef949
+-> 【Take It】Get {$moneyGain} <sprite="Point" name="Gold">. #line:051369f
     <<gainMoney {$moneyGain}>>
-    {getPlayerName()}捡起金钱，清点数目 #line:0d9547c
+    {getPlayerName("c")} picks up the money and counts it. #line:0d9547c
     <<crossfadeAdventureImage "2" 0.2>>
     <<enemyTitle Tewi>>
     <<lEnemyName Tewi>>
-    「哦，看来今天{getPlayerShortName()}小姐很走运嘛」 #line:0373789
+    "Wooo, it's your lucky day Miss {getPlayerName("cs")}." #line:0373789
     <<lEnemyName Tewi>>
-    「想要好运一直伴随着自己，可要付出一点代价呢」\n（手指捏搓） #line:0f3adf4
+    "If you want good luck to be with you all along, you will have to pay a price."\n(Finger rubbing) #line:0f3adf4
     <<optionCard 1 RabbitFoot>>
     <<optionCard 3 Misfortune>>
-    -> (no English text) #line:05a79f6
+    -> 【Hand Over All of It】Lose  {$moneyLoseAll} <sprite="Point" name="Gold">，get |幸运兔脚| #line:05a79f6
         <<loseMoney {$moneyLoseAll}>>
         <<lPlayerName>>
-        「嗯，有道理。」 #line:0ef480f
+        "Um, make sense." #line:0ef480f
         <<lEnemyName Tewi>>
-        「哦！没想到客官这么上道，今晚必定会心想事成」 #line:0592bad
-        -> 【继续】 #line:0c8a7ad
+        "Oh! I didn't expect you to be that kind. Wish you all the best tonight." #line:0592bad
+        -> 【Continue】 #line:0c8a7ad
             <<gainCards RabbitFoot>>
-    -> 【交出部分】失去 {$moneyLosePart} 点<sprite="Point" name="Gold"> #line:083edbe
+    -> 【Hand Over Some of It】Lose  {$moneyLosePart} <sprite="Point" name="Gold">. #line:083edbe
         <<loseMoney {$moneyLosePart}>>
         <<lPlayerName>>
-        「好商量，见者有份」 #line:0e5f78f
+        "No big deal, let's split it." #line:0e5f78f
         <<lPlayerName>>
-        反正也是不义之财 #line:0e34837
-    -> (no English text) #line:0522823
+        It's an ill-gotten gain anyway. #line:0e34837
+    -> 【Refuse Extortion】Curse：|{$misfortuneName}|. #line:0522823
         <<lPlayerName>>
-        「居然敢敲诈到我头上来呢，想要的话凭实力来拿吧」 #line:0d42531
+        "How dare you to blackmail me, come with what've got." #line:0d42531
         <<lEnemyName Tewi>>
-        「那可不敢当。不过依我看，客官今晚是要霉运连连了」 #line:024017b
-        -> 【继续】 #line:088af67
+        "It's out of my capacity. But as I see it, you're going to have some rotten luck tonight." #line:024017b
+        -> 【Continue】 #line:088af67
             <<gainCards {$misfortune}>>
--> 【无视】无事发生 #line:050bd26
-    {getPlayerName()}觉得此事必有蹊跷，谨慎为上 #line:031751c
+-> 【Ignore】Nothing happens. #line:050bd26
+    {getPlayerName("c")} thinks it's fishy and needs to be cautious. #line:031751c
 ===

@@ -403,6 +403,14 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		}
 	}
 
+	public void ReverifyCard()
+	{
+		if (_status == InteractionStatus.CardTargetSelecting && !UseCardVerify(_activeHand.Card, showErrorChat: true))
+		{
+			CancelTargetSelecting();
+		}
+	}
+
 	private void EnterUseZone(HandCard handCard)
 	{
 		if (UseCardVerify(handCard.Card, showErrorChat: true))
@@ -483,31 +491,34 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		targetSelector.PlayBoardHasPointer = false;
 		if (_status == InteractionStatus.Normal)
 		{
-			List<HandCard> list = cardUi.GetUnpendingHands().ToList();
-			int? hoveringIndex = _hoveringIndex;
-			if (hoveringIndex.HasValue)
-			{
-				int valueOrDefault = hoveringIndex.GetValueOrDefault();
-				HandCard handCard = list.TryGetValue(valueOrDefault);
-				if (handCard != null)
-				{
-					handCard.EndHover();
-					UiManager.GetPanel<BattleManaPanel>().ClearHighlightMana();
-				}
-			}
-			_hoveringIndex = null;
+			EndHoveringCard();
+			return;
 		}
-		else
+		InteractionStatus status = _status;
+		if (status != InteractionStatus.CardTargetSelecting && status != InteractionStatus.UsTargetSelecting && status != InteractionStatus.CardUsingConfirming)
 		{
-			InteractionStatus status = _status;
-			if (status != InteractionStatus.CardTargetSelecting && status != InteractionStatus.UsTargetSelecting && status != InteractionStatus.CardUsingConfirming)
+			CancelTargetSelecting();
+			_pointerInHandZone = false;
+			_pointerInUseZone = false;
+			_status = InteractionStatus.Normal;
+		}
+	}
+
+	private void EndHoveringCard()
+	{
+		List<HandCard> list = cardUi.GetUnpendingHands().ToList();
+		int? hoveringIndex = _hoveringIndex;
+		if (hoveringIndex.HasValue)
+		{
+			int valueOrDefault = hoveringIndex.GetValueOrDefault();
+			HandCard handCard = list.TryGetValue(valueOrDefault);
+			if (handCard != null)
 			{
-				CancelTargetSelecting();
-				_pointerInHandZone = false;
-				_pointerInUseZone = false;
-				_status = InteractionStatus.Normal;
+				handCard.EndHover();
+				UiManager.GetPanel<BattleManaPanel>().ClearHighlightMana();
 			}
 		}
+		_hoveringIndex = null;
 	}
 
 	public void OnPointerDown(PointerEventData eventData)
@@ -586,7 +597,8 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 				if (hoveringIndex.HasValue)
 				{
 					int valueOrDefault2 = hoveringIndex.GetValueOrDefault();
-					UiManager.GetPanel<CardDetailPanel>().Show(cardUi.GetUnpendingHands().ElementAt(valueOrDefault2).CardWidget);
+					HandCard handCard = cardUi.GetUnpendingHands().ElementAt(valueOrDefault2);
+					UiManager.GetPanel<CardDetailPanel>().Show(new CardDetailPayload(handCard.GetComponent<RectTransform>(), handCard.Card));
 				}
 			}
 		}
@@ -622,8 +634,102 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		}
 	}
 
+	private void InstantSelectCard(HandCard hand)
+	{
+		if (_status != InteractionStatus.Normal)
+		{
+			throw new InvalidOperationException($"Cannot instant select card while status is {_status}");
+		}
+		_activeHand = hand;
+		_activeHand.IsActiveHand = true;
+		_status = InteractionStatus.CardSelected;
+		UiManager.GetPanel<BattleManaPanel>().SetCostHighlightForCard(hand.Card);
+		targetSelector.EnableSelector(_activeHand);
+		if (_pointerInUseZone)
+		{
+			EnterUseZone(hand);
+			targetSelector.ForceUpdate();
+		}
+	}
+
+	public bool HandleNavigateFromKey(NavigateDirection dir)
+	{
+		if (Battle == null)
+		{
+			return false;
+		}
+		List<HandCard> list = cardUi.GetUnpendingHands().ToList();
+		if (list.Count == 0)
+		{
+			return false;
+		}
+		switch (_status)
+		{
+		case InteractionStatus.Inactive:
+			return false;
+		case InteractionStatus.Normal:
+			switch (dir)
+			{
+			case NavigateDirection.Left:
+				InstantSelectCard(list[^1]);
+				break;
+			case NavigateDirection.Right:
+				InstantSelectCard(list[0]);
+				break;
+			}
+			return true;
+		case InteractionStatus.CardSelected:
+		case InteractionStatus.CardTargetSelecting:
+		{
+			int num = list.IndexOf(_activeHand);
+			CancelTargetSelecting();
+			if (num >= 0)
+			{
+				switch (dir)
+				{
+				case NavigateDirection.Left:
+					InstantSelectCard((num == 0) ? list[^1] : list[num - 1]);
+					break;
+				case NavigateDirection.Right:
+					InstantSelectCard((num + 1 >= list.Count) ? list[0] : list[num + 1]);
+					break;
+				}
+			}
+			else
+			{
+				switch (dir)
+				{
+				case NavigateDirection.Left:
+					InstantSelectCard(list[^1]);
+					break;
+				case NavigateDirection.Right:
+					InstantSelectCard(list[0]);
+					break;
+				}
+			}
+			return true;
+		}
+		case InteractionStatus.UsTargetSelecting:
+			return false;
+		case InteractionStatus.CardUsingConfirming:
+			return false;
+		default:
+			return false;
+		}
+	}
+
+	public bool HandleConfirmAction()
+	{
+		_ = Battle;
+		return false;
+	}
+
 	public bool HandleCancelAction()
 	{
+		if (IsTempLocked || Battle == null)
+		{
+			return false;
+		}
 		switch (_status)
 		{
 		case InteractionStatus.CardSelected:
@@ -640,6 +746,85 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		}
 	}
 
+	public void HandleSelectionFromKey(int index)
+	{
+		if (IsTempLocked || Battle == null)
+		{
+			return;
+		}
+		List<HandCard> list = cardUi.GetUnpendingHands().ToList();
+		switch (_status)
+		{
+		case InteractionStatus.Normal:
+			EndHoveringCard();
+			if (index >= 0 && index < list.Count)
+			{
+				InstantSelectCard(list[index]);
+			}
+			break;
+		case InteractionStatus.CardSelected:
+		case InteractionStatus.CardTargetSelecting:
+			if (index >= 0 && index < list.Count)
+			{
+				HandCard handCard = list[index];
+				if (handCard != _activeHand)
+				{
+					CancelTargetSelecting();
+					InstantSelectCard(handCard);
+				}
+				else
+				{
+					CancelTargetSelecting();
+				}
+			}
+			break;
+		case InteractionStatus.UsTargetSelecting:
+			if (index >= 0 && index < list.Count)
+			{
+				CancelTargetSelecting();
+				InstantSelectCard(list[index]);
+			}
+			break;
+		default:
+			throw new ArgumentOutOfRangeException();
+		case InteractionStatus.Inactive:
+		case InteractionStatus.CardUsingConfirming:
+			break;
+		}
+	}
+
+	public void HandleUseUsFromKey()
+	{
+		if (!IsTempLocked && Battle != null)
+		{
+			switch (_status)
+			{
+			case InteractionStatus.Normal:
+				UiManager.GetPanel<UltimateSkillPanel>().UseUsFromKey();
+				break;
+			case InteractionStatus.CardSelected:
+			case InteractionStatus.CardTargetSelecting:
+				CancelTargetSelecting();
+				UiManager.GetPanel<UltimateSkillPanel>().UseUsFromKey();
+				break;
+			default:
+				throw new ArgumentOutOfRangeException();
+			case InteractionStatus.Inactive:
+			case InteractionStatus.CardUsingConfirming:
+			case InteractionStatus.UsTargetSelecting:
+				break;
+			}
+		}
+	}
+
+	public void HandleEndTurnFromKey()
+	{
+		if (!IsTempLocked && Battle != null && endTurnButton.gameObject.activeSelf)
+		{
+			RequestEndTurn();
+		}
+	}
+
 	public void EnableSelector(UltimateSkill us, Vector3 fromWorldPosition)
 	{
 		if (_status != InteractionStatus.Normal)
@@ -650,7 +835,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		targetSelector.EnableSelector(us, fromWorldPosition);
 	}
 
-	private void CancelTargetSelecting()
+	public void CancelTargetSelecting()
 	{
 		InteractionStatus status = _status;
 		if (status != InteractionStatus.CardSelected && status != InteractionStatus.CardTargetSelecting && status != InteractionStatus.UsTargetSelecting && status != InteractionStatus.CardUsingConfirming)
@@ -675,7 +860,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		}
 		targetSelector.DisableSelector();
 		_status = InteractionStatus.Normal;
-		_hoveringIndex = null;
+		EndHoveringCard();
 	}
 
 	public void CancelTargetSelectingIfCardIs(HandCard hand)
@@ -1026,6 +1211,25 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		UiManager.GetPanel<UltimateSkillPanel>().CancelUse();
 	}
 
+	public void SetEndTurnParticle(bool active)
+	{
+		if (!GameRun.Battle.IsWaitingPlayerInput)
+		{
+			return;
+		}
+		if (active)
+		{
+			if (!endTurnParticle.isPlaying)
+			{
+				endTurnParticle.Play();
+			}
+		}
+		else
+		{
+			endTurnParticle.Stop();
+		}
+	}
+
 	private void ShowErrorChat(string info)
 	{
 		GameDirector.Player.Chat(info, 3f);
@@ -1063,39 +1267,48 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 	public void ShowDrawZone()
 	{
-		List<Card> cards = new List<Card>(Battle.DrawZone).OrderBy((Card card) => card.Config.Index).ToList();
-		ShowCardsPayload payload = new ShowCardsPayload
+		if (Battle != null)
 		{
-			Name = "Game.DrawZoneOutOfOrder".Localize(),
-			Description = "Cards.Show".Localize(),
-			Cards = cards,
-			ShowType = ShowCardsType.None
-		};
-		UiManager.GetPanel<ShowCardsPanel>().Show(payload);
+			List<Card> cards = new List<Card>(Battle.DrawZone).OrderBy((Card card) => card.Config.Index).ToList();
+			ShowCardsPayload payload = new ShowCardsPayload
+			{
+				Name = "Game.DrawZoneOutOfOrder".Localize(),
+				Description = "Cards.Show".Localize(),
+				Cards = cards,
+				ShowType = ShowCardsType.None
+			};
+			UiManager.GetPanel<ShowCardsPanel>().Show(payload);
+		}
 	}
 
 	public void ShowDiscardZone()
 	{
-		ShowCardsPayload payload = new ShowCardsPayload
+		if (Battle != null)
 		{
-			Name = "Game.DiscardZone".Localize(),
-			Description = "Cards.Show".Localize(),
-			Cards = Battle.DiscardZone,
-			ShowType = ShowCardsType.None
-		};
-		UiManager.GetPanel<ShowCardsPanel>().Show(payload);
+			ShowCardsPayload payload = new ShowCardsPayload
+			{
+				Name = "Game.DiscardZone".Localize(),
+				Description = "Cards.Show".Localize(),
+				Cards = Battle.DiscardZone,
+				ShowType = ShowCardsType.None
+			};
+			UiManager.GetPanel<ShowCardsPanel>().Show(payload);
+		}
 	}
 
 	public void ShowExileZone()
 	{
-		ShowCardsPayload payload = new ShowCardsPayload
+		if (Battle != null)
 		{
-			Name = "Game.ExileZone".Localize(),
-			Description = "Cards.Show".Localize(),
-			Cards = Battle.ExileZone,
-			ShowType = ShowCardsType.None
-		};
-		UiManager.GetPanel<ShowCardsPanel>().Show(payload);
+			ShowCardsPayload payload = new ShowCardsPayload
+			{
+				Name = "Game.ExileZone".Localize(),
+				Description = "Cards.Show".Localize(),
+				Cards = Battle.ExileZone,
+				ShowType = ShowCardsType.None
+			};
+			UiManager.GetPanel<ShowCardsPanel>().Show(payload);
+		}
 	}
 
 	public ManaGroup GetHandTotalCost()
@@ -1286,42 +1499,23 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		return 0.2f;
 	}
 
-	public bool RequestUseCard(Card card, UnitSelector selector, ConsumingMana consumingMana)
+	private bool RequestUseCard(Card card, UnitSelector selector, ConsumingMana consumingMana)
 	{
 		UseCardRequestEntry request = new UseCardRequestEntry(card, selector, consumingMana);
 		return EnqueueRequest(request);
 	}
 
-	public bool RequestUseUs(UnitSelector selector)
+	public void RequestUseUs(UnitSelector selector)
 	{
 		UseUsRequestEntry request = new UseUsRequestEntry(selector);
-		return EnqueueRequest(request);
+		EnqueueRequest(request);
 	}
 
-	public bool RequestEndTurn()
+	private void RequestEndTurn()
 	{
 		endTurnButton.gameObject.SetActive(value: false);
 		EndTurnRequestEntry request = new EndTurnRequestEntry();
-		return EnqueueRequest(request);
-	}
-
-	public void SetEndTurnParticle(bool active)
-	{
-		if (!GameRun.Battle.IsWaitingPlayerInput)
-		{
-			return;
-		}
-		if (active)
-		{
-			if (!endTurnParticle.isPlaying)
-			{
-				endTurnParticle.Play();
-			}
-		}
-		else
-		{
-			endTurnParticle.Stop();
-		}
+		EnqueueRequest(request);
 	}
 
 	private bool EnqueueRequest(RequestEntry request)
@@ -1352,7 +1546,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		return true;
 	}
 
-	private void RewindRequests()
+	public void RewindRequests()
 	{
 		foreach (RequestEntry item in _requests.Reverse())
 		{

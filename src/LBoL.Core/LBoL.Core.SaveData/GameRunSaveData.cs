@@ -83,6 +83,8 @@ public sealed class GameRunSaveData
 
 	public int Money;
 
+	public int TotalMoney;
+
 	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitDefaults)]
 	public int ShopRemoveCardCounter;
 
@@ -100,6 +102,9 @@ public sealed class GameRunSaveData
 	public List<string> ExhibitPool = new List<string>();
 
 	[UsedImplicitly]
+	public List<string> ExhibitRecord = new List<string>();
+
+	[UsedImplicitly]
 	public List<string> AdventureHistory = new List<string>();
 
 	[UsedImplicitly]
@@ -108,11 +113,18 @@ public sealed class GameRunSaveData
 	[UsedImplicitly]
 	public HashSet<string> ExtraFlags = new HashSet<string>();
 
-	[CanBeNull]
+	[UsedImplicitly]
+	public List<StageRecord> StageRecords = new List<StageRecord>();
+
 	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitDefaults)]
+	[CanBeNull]
 	public MapNodeSaveData EnteringNode;
 
-	[CanBeNull]
 	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitDefaults)]
+	[CanBeNull]
 	public StationType? EnteredStationType;
+
+	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitDefaults)]
+	[CanBeNull]
+	public string BattleStationEnemyGroup;
 }

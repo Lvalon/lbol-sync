@@ -59,6 +59,6 @@ public sealed class RemiliaMeet : Adventure
 	[UsedImplicitly]
 	public void Deal()
 	{
-		GameRun.LoseExhibit(GameRun.Player.GetExhibit<Yuhangfu>());
+		GameRun.LoseExhibit(GameRun.Player.GetExhibit<Yuhangfu>(), triggerVisual: false, removeFromRecord: true);
 	}
 }

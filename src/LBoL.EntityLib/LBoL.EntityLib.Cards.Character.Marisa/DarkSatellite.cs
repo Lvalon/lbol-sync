@@ -20,11 +20,11 @@ public sealed class DarkSatellite : Card
 			{
 				return false;
 			}
-			if (Battle.BattleCardHistory.Count == 0)
+			if (Battle.BattleCardUsageHistory.Count == 0)
 			{
 				return false;
 			}
-			return Battle.BattleCardHistory.Last().Config.Colors.Contains(ManaColor.Black);
+			return Battle.BattleCardUsageHistory.Last().Config.Colors.Contains(ManaColor.Black);
 		}
 	}
 

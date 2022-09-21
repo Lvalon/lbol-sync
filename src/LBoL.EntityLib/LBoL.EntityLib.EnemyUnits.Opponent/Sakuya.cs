@@ -62,6 +62,14 @@ public sealed class Sakuya : EnemyUnit
 		yield return new ApplyStatusEffectAction<PrivateSquare>(target, level, null, null, limit);
 	}
 
+	public override void OnSpawn(EnemyUnit spawner)
+	{
+		int? level = ((GameRun.Difficulty == GameDifficulty.Lunatic) ? 10 : 5);
+		int? limit = 8;
+		React(new ApplyStatusEffectAction<PrivateSquare>(this, level, null, null, limit));
+		React(new ApplyStatusEffectAction<MirrorImage>(this));
+	}
+
 	private IEnumerable<BattleAction> SpellActions()
 	{
 		yield return new DamageAction(this, Battle.Player, DamageInfo.Attack(Damage4, isAccuracy: true), Gun4);
@@ -91,7 +99,7 @@ public sealed class Sakuya : EnemyUnit
 			yield return DefendMove(this, GetMove(2), 0, Defend, Count1);
 			break;
 		case MoveType.AddCards:
-			yield return AddCardMove(GetMove(3), typeof(SakuyaLock), Count2, 1, PerformAction.Animation(this, "shoot3", 0.3f), withSpell: true);
+			yield return AddCardMove(GetMove(3), typeof(SakuyaLock), 2, 1, PerformAction.Animation(this, "shoot3", 0.3f), withSpell: true);
 			break;
 		case MoveType.Spell:
 			yield return new SimpleEnemyMove(Intention.SpellCard(SpellCardName, Damage4, isAccuracy: true), SpellActions());

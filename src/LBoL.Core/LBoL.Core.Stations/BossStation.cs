@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using LBoL.Core.SaveData;
 using LBoL.Core.Units;
 using UnityEngine;
 
@@ -24,9 +25,13 @@ public class BossStation : BattleStation
 		{
 			Debug.LogError("GenerateRewards invoked while already has rewards");
 		}
-		int money = GameRun.StationRng.NextInt(GlobalConfig.BossStationMoney[0], GlobalConfig.BossStationMoney[1]);
-		int money2 = GameRun.ModifyMoneyReward(money);
-		AddRewards(StationReward.CreateMoney(money2), Stage.GetBossCardReward());
+		float num = GameRun.StationRng.NextInt(GlobalConfig.BossStationMoney[0], GlobalConfig.BossStationMoney[1]);
+		if (GameRun.Puzzles.HasFlag(PuzzleFlag.PoorBoss))
+		{
+			num *= 0.5f;
+		}
+		int money = GameRun.ModifyMoneyReward(num);
+		AddRewards(StationReward.CreateMoney(money), Stage.GetBossCardReward());
 		GameRun.StationRewardGenerating.Execute(new StationEventArgs
 		{
 			Station = this,
@@ -34,8 +39,17 @@ public class BossStation : BattleStation
 		});
 	}
 
-	public override EnemyGroupEntry GetEnemyGroupEntry()
+	protected override EnemyGroupEntry GetEnemyGroupEntry()
 	{
 		return Stage.GetBoss();
+	}
+
+	internal override StationRecord GenerateRecord()
+	{
+		return new StationRecord
+		{
+			Type = StationType.Boss,
+			EnemyGroup = EnemyGroupEntry.Id
+		};
 	}
 }

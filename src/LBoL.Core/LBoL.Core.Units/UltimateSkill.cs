@@ -9,53 +9,53 @@ using LBoL.Core.Attributes;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
-using LBoL.Core.Helpers;
 
 namespace LBoL.Core.Units;
 
 [Localizable]
 public abstract class UltimateSkill : GameEntity
 {
-	internal sealed class UsDescriptionWrapper : GameEntityDescriptionWrapper
+	internal sealed class UsFormatWrapper : GameEntityFormatWrapper
 	{
 		private readonly UltimateSkill _us;
 
-		public UsDescriptionWrapper(UltimateSkill us)
+		public UsFormatWrapper(UltimateSkill us)
 			: base(us)
 		{
 			_us = us;
 		}
 
-		protected override object Decorate(object value)
+		protected override string FormatArgument(object arg, string format)
 		{
-			if (!(value is DamageInfo damageInfo))
+			if (!(arg is DamageInfo damageInfo))
 			{
-				if (!(value is BlockInfo blockInfo))
+				if (!(arg is BlockInfo { Block: var block }))
 				{
-					if (value is ShieldInfo shieldInfo)
+					if (arg is ShieldInfo { Shield: var shield } shieldInfo)
 					{
 						if (_us.Battle == null)
 						{
-							return UiUtils.WrapNormalValue(shieldInfo.Shield);
+							return GameEntityFormatWrapper.WrappedFormatNumber(shield, shield, format);
 						}
 						int item = _us.Battle.CalculateBlockShield(_us, 0f, shieldInfo.Shield).shield;
-						return UiUtils.WrapFluctuatedValue(shieldInfo.Shield, item);
+						return GameEntityFormatWrapper.WrappedFormatNumber(shield, item, format);
 					}
-					return base.Decorate(value);
+					return base.FormatArgument(arg, format);
 				}
 				if (_us.Battle == null)
 				{
-					return UiUtils.WrapNormalValue(blockInfo.Block);
+					return GameEntityFormatWrapper.WrappedFormatNumber(block, block, format);
 				}
-				int item2 = _us.Battle.CalculateBlockShield(_us, blockInfo.Block, 0f).block;
-				return UiUtils.WrapFluctuatedValue(blockInfo.Block, item2);
+				int item2 = _us.Battle.CalculateBlockShield(_us, block, 0f).block;
+				return GameEntityFormatWrapper.WrappedFormatNumber(block, item2, format);
 			}
+			int num = (int)damageInfo.Damage;
 			if (_us.Battle == null)
 			{
-				return UiUtils.WrapNormalValue((int)damageInfo.Damage);
+				return GameEntityFormatWrapper.WrappedFormatNumber(num, num, format);
 			}
-			int value2 = _us.Battle.CalculateDamage(_us, _us.Battle.Player, _us.PendingTarget, damageInfo);
-			return UiUtils.WrapFluctuatedValue((int)damageInfo.Damage, value2);
+			int value = _us.Battle.CalculateDamage(_us, _us.Battle.Player, _us.PendingTarget, damageInfo);
+			return GameEntityFormatWrapper.WrappedFormatNumber(num, value, format);
 		}
 	}
 
@@ -66,6 +66,8 @@ public abstract class UltimateSkill : GameEntity
 	internal override GameEventPriority DefaultEventPriority => (GameEventPriority)Config.Order;
 
 	public UltimateSkillConfig Config { get; private set; }
+
+	public override string DebugName => "<" + Id + ">(" + Title + "-" + Content + ")";
 
 	protected internal PlayerUnit Owner
 	{
@@ -115,13 +117,9 @@ public abstract class UltimateSkill : GameEntity
 	[UsedImplicitly]
 	public int Value2 => Config.Value2;
 
-	[LocalizeProperty(IsRequired = false)]
-	[UsedImplicitly]
-	public string Title { get; internal set; }
+	public string Title => LocalizeProperty("Title", decorated: false, required: false);
 
-	[UsedImplicitly]
-	[LocalizeProperty(IsRequired = false)]
-	public string Content { get; internal set; }
+	public string Content => LocalizeProperty("Content", decorated: false, required: false);
 
 	public bool TurnAvailable { get; internal set; }
 
@@ -157,9 +155,14 @@ public abstract class UltimateSkill : GameEntity
 		}
 	}
 
-	public override void Relocalize()
+	protected override string LocalizeProperty(string key, bool decorated = false, bool required = true)
 	{
-		TypeFactory<UltimateSkill>.Localize(this);
+		return TypeFactory<UltimateSkill>.LocalizeProperty(Id, key, decorated, required);
+	}
+
+	protected virtual IReadOnlyList<string> LocalizeListProperty(string key, bool required = true)
+	{
+		return TypeFactory<UltimateSkill>.LocalizeListProperty(Id, key, required);
 	}
 
 	public override void Initialize()
@@ -172,9 +175,9 @@ public abstract class UltimateSkill : GameEntity
 		}
 	}
 
-	internal override GameEntityDescriptionWrapper CreateDescriptionWrapper()
+	internal override GameEntityFormatWrapper CreateDescriptionWrapper()
 	{
-		return new UsDescriptionWrapper(this);
+		return new UsFormatWrapper(this);
 	}
 
 	internal IEnumerable<BattleAction> GetActions(UnitSelector selector, IList<DamageAction> damageActions)
@@ -204,8 +207,7 @@ public abstract class UltimateSkill : GameEntity
 			Card card;
 			if (item.Last() == '+')
 			{
-				int length = item.Length - 1 - 0;
-				card = Library.CreateCard(item.Substring(0, length));
+				card = Library.CreateCard(item[..^1]);
 				card.Upgrade();
 			}
 			else

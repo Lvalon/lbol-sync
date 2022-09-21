@@ -35,99 +35,9 @@ public abstract class EnemyUnit : Unit
 		}
 	}
 
-	[LocalizeProperty(Name = "ShortName", IsRequired = false)]
-	public string BaseShortName
-	{
-		get;
-		[UsedImplicitly]
-		internal set;
-	}
+	public string Title => LocalizeProperty("Title");
 
-	public string ShortName
-	{
-		get
-		{
-			if (!BaseShortName.IsNullOrEmpty())
-			{
-				return BaseShortName;
-			}
-			return Name;
-		}
-	}
-
-	[LocalizeProperty(Name = "FullName", IsRequired = false)]
-	public string BaseFullName
-	{
-		get;
-		[UsedImplicitly]
-		internal set;
-	}
-
-	public string FullName
-	{
-		get
-		{
-			if (!BaseFullName.IsNullOrEmpty())
-			{
-				return BaseFullName;
-			}
-			return Name;
-		}
-	}
-
-	[LocalizeProperty]
-	public string Title
-	{
-		get;
-		[UsedImplicitly]
-		internal set;
-	}
-
-	public override string NarrativeName
-	{
-		get
-		{
-			string name = Name;
-			string narrativeColor = Config.NarrativeColor;
-			if (narrativeColor == null)
-			{
-				return name;
-			}
-			return "<color=" + narrativeColor + ">" + name + "</color>";
-		}
-	}
-
-	public string NarrativeShortName
-	{
-		get
-		{
-			string shortName = ShortName;
-			string narrativeColor = Config.NarrativeColor;
-			if (narrativeColor == null)
-			{
-				return shortName;
-			}
-			return "<color=" + narrativeColor + ">" + shortName + "</color>";
-		}
-	}
-
-	public string NarrativeFullName
-	{
-		get
-		{
-			string fullName = FullName;
-			string narrativeColor = Config.NarrativeColor;
-			if (narrativeColor == null)
-			{
-				return fullName;
-			}
-			return "<color=" + narrativeColor + ">" + fullName + "</color>";
-		}
-	}
-
-	[UsedImplicitly]
-	[LocalizeProperty(Name = "Move")]
-	internal string[] Moves { get; set; }
+	private IReadOnlyList<string> Moves => LocalizeListProperty("Move");
 
 	internal override GameEventPriority DefaultEventPriority => (GameEventPriority)Config.Order;
 
@@ -179,9 +89,19 @@ public abstract class EnemyUnit : Unit
 
 	public event Action<EnemyUnit> IntentionsChanged;
 
-	public override void Relocalize()
+	protected override string LocalizeProperty(string key, bool decorated = false, bool required = true)
 	{
-		TypeFactory<EnemyUnit>.Localize(this);
+		return TypeFactory<EnemyUnit>.LocalizeProperty(Id, key, decorated, required);
+	}
+
+	protected virtual IReadOnlyList<string> LocalizeListProperty(string key, bool required = true)
+	{
+		return TypeFactory<EnemyUnit>.LocalizeListProperty(Id, key, required);
+	}
+
+	public override UnitName GetName()
+	{
+		return UnitNameTable.GetName(Id, Config.NarrativeColor);
 	}
 
 	private static string GetRandomGun(IReadOnlyList<string> guns)
@@ -242,6 +162,11 @@ public abstract class EnemyUnit : Unit
 			throw new InvalidDataException("Cannot find enemy-unit config for " + Id);
 		}
 		SetMaxHp(Config.MaxHp, Config.MaxHp);
+	}
+
+	protected void SetMaxHpInBattle(int hp, int maxHp)
+	{
+		SetMaxHp(hp, maxHp);
 	}
 
 	internal override void EnterGameRun(GameRunController gameRun)

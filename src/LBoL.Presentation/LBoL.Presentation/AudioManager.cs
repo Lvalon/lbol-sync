@@ -488,14 +488,10 @@ public class AudioManager : Singleton<AudioManager>
 					Debug.LogError("Invalid SFX path: " + path);
 					continue;
 				}
-				int num4 = num + 1;
-				int length = num3 - num4;
-				string text = path.Substring(num4, length);
-				length = num3 + 1;
-				num4 = num2 - length;
-				string text2 = path.Substring(length, num4);
-				int length2 = text.Length;
-				if (length2 != text2.Length)
+				string text = path[(num + 1)..num3];
+				string text2 = path[(num3 + 1)..num2];
+				int length = text.Length;
+				if (length != text2.Length)
 				{
 					Debug.LogError("Invalid SFX path: " + path);
 					continue;
@@ -505,16 +501,12 @@ public class AudioManager : Singleton<AudioManager>
 					Debug.LogError("Invalid SFX path: " + path);
 					continue;
 				}
-				num4 = num - 0;
-				string text3 = path.Substring(0, num4);
-				int length3 = path.Length;
-				num4 = num2 + 1;
-				length = length3 - num4;
-				string text4 = path.Substring(num4, length);
+				string text3 = path[..num];
+				string text4 = path[(num2 + 1)..];
 				SfxEntry sfxEntry = new SfxEntry(config.Rep, config.Volume);
 				for (int i = result; i <= result2; i++)
 				{
-					string path2 = text3 + i.ToString().PadLeft(length2, '0') + text4;
+					string path2 = text3 + i.ToString().PadLeft(length, '0') + text4;
 					try
 					{
 						AudioClip item = ResourcesHelper.LoadSfx(path2);
@@ -539,9 +531,9 @@ public class AudioManager : Singleton<AudioManager>
 		foreach (UiSoundConfig item3 in UiSoundConfig.AllConfig())
 		{
 			string text5 = item3.Folder + "/" + item3.Path;
-			int num5 = text5.IndexOf('{');
-			int num6 = text5.IndexOf('}');
-			if (num5 < 0 && num6 < 0)
+			int num4 = text5.IndexOf('{');
+			int num5 = text5.IndexOf('}');
+			if (num4 < 0 && num5 < 0)
 			{
 				try
 				{
@@ -553,27 +545,23 @@ public class AudioManager : Singleton<AudioManager>
 					Debug.LogError("Cannot load Ui at " + text5 + ": " + ex3.Message);
 				}
 			}
-			else if (num5 >= 0 && num5 < num6)
+			else if (num4 >= 0 && num4 < num5)
 			{
-				if (text5.IndexOf('{', num5 + 1) >= 0 || text5.IndexOf('}', num6 + 1) > 0)
+				if (text5.IndexOf('{', num4 + 1) >= 0 || text5.IndexOf('}', num5 + 1) > 0)
 				{
 					Debug.LogError("Invalid Ui path: " + text5);
 					continue;
 				}
-				int num7 = text5.IndexOf('-', num5 + 1, num6 - num5 - 1);
-				if (num7 < 0)
+				int num6 = text5.IndexOf('-', num4 + 1, num5 - num4 - 1);
+				if (num6 < 0)
 				{
 					Debug.LogError("Invalid Ui path: " + text5);
 					continue;
 				}
-				int length = num5 + 1;
-				int num4 = num7 - length;
-				string text6 = text5.Substring(length, num4);
-				num4 = num7 + 1;
-				length = num6 - num4;
-				string text7 = text5.Substring(num4, length);
-				int length4 = text6.Length;
-				if (length4 != text7.Length)
+				string text6 = text5[(num4 + 1)..num6];
+				string text7 = text5[(num6 + 1)..num5];
+				int length2 = text6.Length;
+				if (length2 != text7.Length)
 				{
 					Debug.LogError("Invalid Ui path: " + text5);
 					continue;
@@ -583,16 +571,12 @@ public class AudioManager : Singleton<AudioManager>
 					Debug.LogError("Invalid Ui path: " + text5);
 					continue;
 				}
-				length = num5 - 0;
-				string text8 = text5.Substring(0, length);
-				int length5 = text5.Length;
-				length = num6 + 1;
-				num4 = length5 - length;
-				string text9 = text5.Substring(length, num4);
+				string text8 = text5[..num4];
+				string text9 = text5[(num5 + 1)..];
 				UiEntry uiEntry = new UiEntry(item3.Volume);
 				for (int j = result3; j <= result4; j++)
 				{
-					string path3 = text8 + j.ToString().PadLeft(length4, '0') + text9;
+					string path3 = text8 + j.ToString().PadLeft(length2, '0') + text9;
 					try
 					{
 						AudioClip item2 = ResourcesHelper.LoadUiSound(path3);
@@ -984,9 +968,16 @@ public class AudioManager : Singleton<AudioManager>
 		}
 	}
 
-	public static void PlayBossBgm()
+	public static void PlayBossBgm(string enemyId)
 	{
-		PlayInLayer1("Elite1");
+		if (BgmConfig.FromID(enemyId) != null)
+		{
+			PlayInLayer1(enemyId);
+		}
+		else
+		{
+			PlayInLayer1("Elite1");
+		}
 	}
 
 	public static void PlayShopBgm()

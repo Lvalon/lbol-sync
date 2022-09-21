@@ -50,7 +50,7 @@ public sealed class ShowingCard : MonoBehaviour, IPointerEnterHandler, IEventSys
 		if (canDetail && (eventData.button == PointerEventData.InputButton.Right || leftToDetail))
 		{
 			AudioManager.Card(3);
-			UiManager.GetPanel<CardDetailPanel>().Show(GetComponent<CardWidget>());
+			UiManager.GetPanel<CardDetailPanel>().Show(new CardDetailPayload(GetComponent<RectTransform>(), CardWidget.Card));
 		}
 	}
 

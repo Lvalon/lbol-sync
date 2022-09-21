@@ -8,7 +8,7 @@ namespace LBoL.Presentation.UI.Panels;
 
 public class LicensesPanel : UiPanel, IInputActionHandler
 {
-	private const string Header = "\n\n\n\n\n\n\n * * * Software used by this game * * *\n";
+	private const string Header = "\n\n * * * Software used by this game * * *\n";
 
 	[SerializeField]
 	private TextMeshProUGUI contentText;

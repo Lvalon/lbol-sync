@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
+using YamlDotNet.Serialization;
 
 namespace LBoL.Core.SaveData;
 
@@ -26,4 +28,10 @@ public sealed class GameSettingsSaveData
 
 	[DefaultValue(HintLevel.Detailed)]
 	public HintLevel HintLevel;
+
+	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitNull)]
+	public Dictionary<string, string> KeyboardBindings = new Dictionary<string, string>();
+
+	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitNull)]
+	public Dictionary<string, string> PreferredCardIllustrators = new Dictionary<string, string>();
 }

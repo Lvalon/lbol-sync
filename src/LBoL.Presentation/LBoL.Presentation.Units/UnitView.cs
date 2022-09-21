@@ -552,14 +552,24 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		Die();
 	}
 
-	public IEnumerator EscapeViewer()
+	public IEnumerator EscapeViewer(int performType = 0)
 	{
 		_statusWidget.FadeOut();
-		yield return DOTween.Sequence().Append(transform.DOScaleX(-1f, 0.2f)).Append(transform.DOLocalMoveX(0.5f, 0.3f))
-			.SetEase(Ease.InSine)
-			.SetUpdate(isIndependentUpdate: true)
-			.SetAutoKill(autoKillOnCompletion: true)
-			.WaitForCompletion();
+		if (performType == 1)
+		{
+			yield return DOTween.Sequence().Join(transform.DOScale(new Vector3(0.7f, 1.3f, 1f), 0.2f).SetEase(Ease.OutQuad)).Join(transform.DOLocalMoveY(0.5f, 0.2f).SetEase(Ease.OutQuad))
+				.SetUpdate(isIndependentUpdate: true)
+				.SetAutoKill(autoKillOnCompletion: true)
+				.WaitForCompletion();
+		}
+		else
+		{
+			yield return DOTween.Sequence().Append(transform.DOScaleX(-1f, 0.2f)).Append(transform.DOLocalMoveX(0.5f, 0.3f))
+				.SetEase(Ease.InSine)
+				.SetUpdate(isIndependentUpdate: true)
+				.SetAutoKill(autoKillOnCompletion: true)
+				.WaitForCompletion();
+		}
 		Escape();
 	}
 
@@ -586,15 +596,8 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			}
 		}
 		SpellPanel panel = UiManager.GetPanel<SpellPanel>();
-		panel.SetSpellName(spellConfig.Title, spellConfig.Name);
+		panel.SetSpellName(spellConfig.Title, spellConfig.Name, spellConfig.Resource);
 		panel.CallSpellDeclare(_spellPortrait, _spellColors ?? GetDefaultSpellColors(), _spellV2.x, _spellV2.y, _spellScale);
-	}
-
-	public IEnumerator TransformationViewer(int form)
-	{
-		Debug.Log($"Transformation to {form}");
-		yield return new WaitForSeconds(1f);
-		Debug.Log("Transformation end");
 	}
 
 	public IEnumerator Shoot(string gunName, GunType type)
@@ -850,7 +853,11 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		}
 		AudioManager.PlaySfx("ShieldCast");
 		yield return new WaitForSeconds(0.2f);
-		UpdateShield();
+		UpdateShieldColliders();
+		if ((bool)_statusWidget)
+		{
+			_statusWidget.OnBlockShieldChanged();
+		}
 		yield return new WaitForSeconds(0.1f);
 	}
 
@@ -866,7 +873,11 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		}
 		AudioManager.PlaySfx("ShieldCast");
 		yield return new WaitForSeconds(0.2f);
-		UpdateShield();
+		UpdateShieldColliders();
+		if ((bool)_statusWidget)
+		{
+			_statusWidget.OnBlockShieldChanged();
+		}
 		yield return new WaitForSeconds(0.1f);
 	}
 
@@ -896,13 +907,21 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			CreateLocalShieldEffect("CastBlock", isShield: false);
 		}
 		yield return new WaitForSeconds(0.2f);
-		UpdateShield();
+		UpdateShieldColliders();
+		if ((bool)_statusWidget)
+		{
+			_statusWidget.OnBlockShieldChanged();
+		}
 		yield return new WaitForSeconds(0.1f);
 	}
 
 	public IEnumerator LoseBlockShieldViewer(LoseBlockShieldAction action)
 	{
-		UpdateShield();
+		UpdateShieldColliders();
+		if ((bool)_statusWidget)
+		{
+			_statusWidget.OnBlockShieldChanged();
+		}
 		bool flag = false;
 		bool flag2 = false;
 		if (action.Args.Shield != 0f && Unit.Shield == 0)
@@ -915,11 +934,11 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		}
 		if (flag | flag2)
 		{
-			yield return LoseShield(flag, flag2);
+			yield return LoseShieldEffect(flag, flag2);
 		}
 	}
 
-	private IEnumerator LoseShield(bool shield, bool block)
+	private IEnumerator LoseShieldEffect(bool shield, bool block)
 	{
 		if (shield)
 		{
@@ -932,7 +951,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		yield return new WaitForSeconds(0.1f);
 	}
 
-	private void UpdateShield()
+	private void UpdateShieldColliders()
 	{
 		HasShield = Unit.Shield != 0;
 		HasBlock = Unit.Block != 0;
@@ -953,10 +972,6 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		else if (HasShield)
 		{
 			_circleCollider.radius = _shieldRadius;
-		}
-		if ((bool)_statusWidget)
-		{
-			_statusWidget.OnBlockShieldChanged();
 		}
 	}
 
@@ -1091,7 +1106,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	{
 		Crashing = true;
 		CrashAnimation();
-		UpdateShield();
+		UpdateShieldColliders();
 		AudioManager.PlaySfx("ShieldCrash");
 		if (shield)
 		{
@@ -1110,21 +1125,27 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	{
 		if (WillCrash)
 		{
-			UpdateShield();
-			return;
+			UpdateShieldColliders();
 		}
-		bool hasShield = HasShield;
-		bool hasBlock = HasBlock;
-		UpdateShield();
-		bool num = hasShield && !HasShield;
-		bool flag = hasBlock && !HasBlock;
-		if (num)
+		else
 		{
-			CreateLocalShieldEffect("LoseShield");
+			bool hasShield = HasShield;
+			bool hasBlock = HasBlock;
+			UpdateShieldColliders();
+			bool num = hasShield && !HasShield;
+			bool flag = hasBlock && !HasBlock;
+			if (num)
+			{
+				CreateLocalShieldEffect("LoseShield");
+			}
+			if (flag)
+			{
+				CreateLocalShieldEffect("LoseBlock", isShield: false);
+			}
 		}
-		if (flag)
+		if ((bool)_statusWidget)
 		{
-			CreateLocalShieldEffect("LoseBlock", isShield: false);
+			_statusWidget.OnBlockShieldChanged();
 		}
 	}
 
@@ -1547,9 +1568,10 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	public void LeaveBattle()
 	{
-		UpdateShield();
+		UpdateShieldColliders();
 		if ((bool)_statusWidget)
 		{
+			_statusWidget.OnBlockShieldChanged();
 			_statusWidget.ClearStatusEffects();
 		}
 		foreach (KeyValuePair<string, EffectWidget> item in _effectDictionary)
@@ -1616,7 +1638,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		};
 	}
 
-	public async UniTask LoadUnitModelAsync(string modelName, bool player = false)
+	public async UniTask LoadUnitModelAsync(string modelName, bool player = false, float? forceHpLength = null)
 	{
 		UnitModelConfig config = UnitModelConfig.FromName(modelName);
 		if (config != null)
@@ -1648,7 +1670,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			_circleCollider.enabled = false;
 			ShieldEffect = CreateEternalShieldEffect("Shield");
 			BlockEffect = CreateEternalShieldEffect("Block", isShield: false);
-			UpdateShield();
+			UpdateShieldColliders();
 			chatPoint.localPosition = new Vector3(_chatV2.x, _chatV2.y);
 			hitPoint.localPosition = new Vector3(_hitPointV2.x, _hitPointV2.y);
 			hpBarPoint.localPosition = new Vector3(_hpV2.x, _hpV2.y);
@@ -1718,7 +1740,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			else
 			{
 				name = _unitName + "(Enemy)";
-				_statusWidget.BarLength = _hpLength;
+				_statusWidget.BarLength = forceHpLength ?? _hpLength;
 				Flip = true;
 			}
 		}
@@ -1895,7 +1917,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		return null;
 	}
 
-	public void ShowSePopup(string content, StatusEffectType seType, int number = 0, UnitInfoWidget.SePopType popType = UnitInfoWidget.SePopType.Normal)
+	public void ShowSePopup(string content, StatusEffectType seType, int number = 0, UnitInfoWidget.SePopType popType = UnitInfoWidget.SePopType.Add)
 	{
 		if ((bool)_infoWidget)
 		{

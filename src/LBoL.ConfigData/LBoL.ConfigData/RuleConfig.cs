@@ -34,6 +34,13 @@ public sealed class RuleConfig
 		return Array.AsReadOnly(_data);
 	}
 
+	public static RuleConfig FromId(string Id)
+	{
+		ConfigDataManager.Initialize();
+		RuleConfig value;
+		return (!_IdTable.TryGetValue(Id, out value)) ? null : value;
+	}
+
 	public override string ToString()
 	{
 		return "{RuleConfig Order=" + ConfigDataManager.System_Int32.ToString(Order) + ", Id=" + ConfigDataManager.System_String.ToString(Id) + ", CardIds=[" + string.Join(", ", CardIds.Select((string v1) => ConfigDataManager.System_String.ToString(v1))) + "], ExhibitIds=[" + string.Join(", ", ExhibitIds.Select((string v1) => ConfigDataManager.System_String.ToString(v1))) + "]}";

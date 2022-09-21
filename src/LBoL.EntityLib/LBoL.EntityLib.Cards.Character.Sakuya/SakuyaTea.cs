@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
-using LBoL.Core.Attributes;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
@@ -12,9 +11,7 @@ namespace LBoL.EntityLib.Cards.Character.Sakuya;
 [UsedImplicitly]
 public sealed class SakuyaTea : Card
 {
-	[UsedImplicitly]
-	[LocalizeProperty(IsDecorated = true)]
-	private string ExtraDescription1 { get; set; }
+	private string ExtraDescription1 => LocalizeProperty("ExtraDescription1", decorated: true);
 
 	protected override string GetBaseDescription()
 	{

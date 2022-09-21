@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using JetBrains.Annotations;
+using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Adventures;
 using LBoL.Core.Cards;
@@ -19,8 +20,20 @@ public sealed class Debut : Adventure
 
 	private readonly string[] _optionTitles = new string[3];
 
+	private const int Money = 120;
+
 	protected override void InitVariables(IVariableStorage storage)
 	{
+		int num = 20;
+		int num2 = 200;
+		if (GameRun.Puzzles.HasFlag(PuzzleFlag.HalfDrug))
+		{
+			num = ((float)num * 0.5f).RoundToInt();
+			num2 = ((float)num2 * 0.5f).RoundToInt();
+		}
+		storage.SetValue("$money", 120f);
+		storage.SetValue("$maxHp", num);
+		storage.SetValue("$power", num2);
 		Card[] array = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyUncommon, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), 3);
 		Card[] array2 = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), 1);
 		_exhibit = Stage.GetNeutralShiningExhibit();
@@ -68,8 +81,8 @@ public sealed class Debut : Adventure
 		}
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("easyOption", "")]
+	[UsedImplicitly]
 	public IEnumerator EasyOption(int index)
 	{
 		switch (index)
@@ -96,7 +109,7 @@ public sealed class Debut : Adventure
 	[UsedImplicitly]
 	public IEnumerator ExchangeExhibit(int optionIndex = -1)
 	{
-		GameRun.LoseExhibit(GameRun.Player.Exhibits[0]);
+		GameRun.LoseExhibit(GameRun.Player.Exhibits[0], triggerVisual: false, removeFromRecord: true);
 		yield return GameRun.GainExhibitRunner(_exhibit, triggerVisual: true, new VisualSourceData
 		{
 			SourceType = VisualSourceType.Vn,

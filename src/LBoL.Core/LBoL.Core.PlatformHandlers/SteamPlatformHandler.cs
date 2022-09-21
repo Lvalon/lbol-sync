@@ -61,6 +61,17 @@ public sealed class SteamPlatformHandler : PlatformHandler
 		SteamAPI.Shutdown();
 	}
 
+	public override Locale GetDefaultLocale()
+	{
+		return SteamApps.GetCurrentGameLanguage() switch
+		{
+			"schinese" => Locale.ZhHans, 
+			"english" => Locale.En, 
+			"russian" => Locale.Ru, 
+			_ => Locale.En, 
+		};
+	}
+
 	public override string GetUserName()
 	{
 		return SteamFriends.GetPersonaName();
@@ -92,7 +103,13 @@ public sealed class SteamPlatformHandler : PlatformHandler
 		SteamFriends.SetRichPresence("player", gameRun.Player.Id);
 		SteamFriends.SetRichPresence("stage", gameRun.CurrentStage.Id);
 		SteamFriends.SetRichPresence("level", gameRun.CurrentStation.Level.ToString());
-		SteamFriends.SetRichPresence("difficulty", gameRun.Difficulty.ToString());
+		string text = gameRun.Difficulty.ToString();
+		int puzzleLevel = PuzzleFlags.GetPuzzleLevel(gameRun.Puzzles);
+		if (puzzleLevel > 0)
+		{
+			text += $"({puzzleLevel})";
+		}
+		SteamFriends.SetRichPresence("difficulty", text);
 		SteamFriends.SetRichPresence("steam_display", "#StatusGameRun");
 	}
 }

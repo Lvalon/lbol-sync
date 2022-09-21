@@ -291,7 +291,7 @@ public static class MathExtensions
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static float ToRadian(this float value)
 	{
-		return (float)Math.PI / 180f * value;
+		return MathF.PI / 180f * value;
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]

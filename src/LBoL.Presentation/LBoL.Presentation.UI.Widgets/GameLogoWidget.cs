@@ -100,7 +100,7 @@ public class GameLogoWidget : MonoBehaviour
 
 	private Vector2 GetPosition(float phase)
 	{
-		float f = phase * ((float)Math.PI / 180f);
+		float f = phase * (MathF.PI / 180f);
 		Vector2 vector = new Vector2(Mathf.Cos(f) * size.x, Mathf.Sin(f) * size.y);
 		vector = Quaternion.Euler(0f, 0f, tilt) * vector;
 		return vector + center;

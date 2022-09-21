@@ -39,4 +39,9 @@ public class MapNode
 		Y = y;
 		Act = act;
 	}
+
+	public MapNode(int act = 1)
+	{
+		Act = act;
+	}
 }

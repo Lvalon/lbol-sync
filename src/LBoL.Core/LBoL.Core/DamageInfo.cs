@@ -84,7 +84,7 @@ public struct DamageInfo : IEquatable<DamageInfo>
 		{
 			throw new InvalidOperationException("Reducing DamageInfo which is already dealt");
 		}
-		return new DamageInfo(Math.Max(Damage - (float)delta, 0f), DamageType, isGrazed: false, IsAccuracy);
+		return new DamageInfo(Damage - (float)delta, DamageType, isGrazed: false, IsAccuracy);
 	}
 
 	public DamageInfo ReduceActualDamageBy(int delta)

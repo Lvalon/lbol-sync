@@ -50,7 +50,7 @@ public class HandCard : MonoBehaviour
 
 	private bool _pendingUse;
 
-	private CanvasGroup CanvasGroup => CardWidget.canvasGroup;
+	private CanvasGroup CanvasGroup => CardWidget.CanvasGroup;
 
 	public Transform NormalParent { get; set; }
 

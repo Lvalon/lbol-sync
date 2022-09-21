@@ -15,15 +15,7 @@ public sealed class DoremyDuplicate : Card
 {
 	public override Interaction Precondition()
 	{
-		List<Card> list = Battle.HandZone.Where((Card hand) =>
-		{
-			if (hand != this)
-			{
-				CardType cardType = hand.CardType;
-				return cardType == CardType.Ability || cardType == CardType.Attack;
-			}
-			return false;
-		}).ToList();
+		List<Card> list = Battle.HandZone.Where((Card hand) => hand != this && hand.CardType != CardType.Tool).ToList();
 		if (list.Count <= 0)
 		{
 			return null;

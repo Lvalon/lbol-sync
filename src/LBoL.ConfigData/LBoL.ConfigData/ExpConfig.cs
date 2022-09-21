@@ -34,6 +34,13 @@ public sealed class ExpConfig
 		return Array.AsReadOnly(_data);
 	}
 
+	public static ExpConfig FromLevel(int Level)
+	{
+		ConfigDataManager.Initialize();
+		ExpConfig value;
+		return (!_LevelTable.TryGetValue(Level, out value)) ? null : value;
+	}
+
 	public override string ToString()
 	{
 		return "{ExpConfig Level=" + ConfigDataManager.System_Int32.ToString(Level) + ", Exp=" + ConfigDataManager.System_Int32.ToString(Exp) + ", UnlockExhibits=[" + string.Join(", ", UnlockExhibits.Select((string v1) => ConfigDataManager.System_String.ToString(v1))) + "], UnlockCards=[" + string.Join(", ", UnlockCards.Select((string v1) => ConfigDataManager.System_String.ToString(v1))) + "]}";

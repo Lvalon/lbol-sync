@@ -4,7 +4,7 @@ using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
-using LBoL.EntityLib.EnemyUnits.Normal;
+using LBoL.EntityLib.EnemyUnits.Normal.Guihuos;
 using UnityEngine;
 
 namespace LBoL.EntityLib.StatusEffects.Enemy;
@@ -29,6 +29,7 @@ public abstract class DeathExplode : StatusEffect
 		{
 			yield break;
 		}
+		NotifyActivating();
 		args.CancelBy(this);
 		string text = "GuihuoExplode";
 		Unit owner = Owner;

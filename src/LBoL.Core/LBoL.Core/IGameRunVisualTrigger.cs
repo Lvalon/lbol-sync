@@ -13,6 +13,8 @@ public interface IGameRunVisualTrigger
 
 	void OnSetHpAndMaxHp(int hp, int maxHp, bool triggerVisual);
 
+	void OnEnemySetHpAndMaxHp(int index, int hp, int maxHp, bool triggerVisual);
+
 	void OnDamage(DamageInfo damage, bool triggerVisual);
 
 	void OnHeal(int amount, bool triggerVisual, string audioName);

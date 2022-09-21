@@ -74,6 +74,19 @@ public static class ConfigDataManager
 		return Array.AsReadOnly(array);
 	}
 
+	internal static IReadOnlyDictionary<TKey, TValue> ReadDictionary<TKey, TValue>(BinaryReader reader, Func<BinaryReader, TKey> readKeyFunc, Func<BinaryReader, TValue> readValueFunc)
+	{
+		int num = reader.ReadInt32();
+		Dictionary<TKey, TValue> dictionary = new Dictionary<TKey, TValue>();
+		for (int i = 0; i < num; i++)
+		{
+			TKey key = readKeyFunc(reader);
+			TValue value = readValueFunc(reader);
+			dictionary.Add(key, value);
+		}
+		return dictionary;
+	}
+
 	public static void Reload()
 	{
 		BgmConfig.Reload();
@@ -84,11 +97,13 @@ public static class ConfigDataManager
 		PlayerUnitConfig.Reload();
 		UltimateSkillConfig.Reload();
 		EnemyUnitConfig.Reload();
+		LibraryClassConfig.Reload();
 		EnemyGroupConfig.Reload();
 		UnitModelConfig.Reload();
 		SequenceConfig.Reload();
 		SpellConfig.Reload();
 		CardConfig.Reload();
+		IllustratorConfig.Reload();
 		ExhibitConfig.Reload();
 		GunConfig.Reload();
 		PieceConfig.Reload();

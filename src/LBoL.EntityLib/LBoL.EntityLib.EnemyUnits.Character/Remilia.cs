@@ -40,8 +40,6 @@ public sealed class Remilia : EnemyUnit
 		typeof(Weak)
 	};
 
-	private MoveType Last { get; set; }
-
 	private MoveType Next { get; set; }
 
 	private string SpellGungnir => GetSpellCardName(4, 5);

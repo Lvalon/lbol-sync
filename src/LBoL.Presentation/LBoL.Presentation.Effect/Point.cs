@@ -38,7 +38,7 @@ public class Point : EffectBullet
 
 	private float EndTime { get; set; }
 
-	private Vector2 RUnitVector => new Vector2(Mathf.Cos(Angle * ((float)Math.PI / 180f)), Mathf.Sin(Angle * ((float)Math.PI / 180f)));
+	private Vector2 RUnitVector => new Vector2(Mathf.Cos(Angle * (MathF.PI / 180f)), Mathf.Sin(Angle * (MathF.PI / 180f)));
 
 	private Vector3 Velocity => RUnitVector * Speed * (1f / 60f);
 

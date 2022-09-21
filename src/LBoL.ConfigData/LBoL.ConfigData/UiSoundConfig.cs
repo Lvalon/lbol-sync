@@ -34,6 +34,13 @@ public sealed class UiSoundConfig
 		return Array.AsReadOnly(_data);
 	}
 
+	public static UiSoundConfig FromName(string Name)
+	{
+		ConfigDataManager.Initialize();
+		UiSoundConfig value;
+		return (!_NameTable.TryGetValue(Name, out value)) ? null : value;
+	}
+
 	public override string ToString()
 	{
 		return "{UiSoundConfig Name=" + ConfigDataManager.System_String.ToString(Name) + ", Folder=" + ConfigDataManager.System_String.ToString(Folder) + ", Path=" + ConfigDataManager.System_String.ToString(Path) + ", Volume=" + ConfigDataManager.System_Single.ToString(Volume) + "}";

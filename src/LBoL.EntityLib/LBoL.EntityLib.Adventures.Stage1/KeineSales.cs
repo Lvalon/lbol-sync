@@ -213,8 +213,8 @@ public sealed class KeineSales : Adventure
 		});
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("setJunko", "")]
+	[UsedImplicitly]
 	public void SetJunko(string title)
 	{
 		junkoTitle = title;
@@ -254,8 +254,8 @@ public sealed class KeineSales : Adventure
 		}
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("rollQuestions", "")]
+	[UsedImplicitly]
 	public void RollQuestions()
 	{
 		for (int i = 0; i < 3; i++)

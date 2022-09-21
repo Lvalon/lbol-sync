@@ -37,12 +37,12 @@ public class YukariRoom : MonoBehaviour
 
 		private float Sine(float timer, float period, float length)
 		{
-			return Mathf.Sin(timer % period / period * 2f * (float)Math.PI) * length;
+			return Mathf.Sin(timer % period / period * 2f * MathF.PI) * length;
 		}
 
 		private float Cosine(float timer, float period, float length)
 		{
-			return Mathf.Cos(timer % period / period * 2f * (float)Math.PI) * length;
+			return Mathf.Cos(timer % period / period * 2f * MathF.PI) * length;
 		}
 
 		public void RegisterPosition()
@@ -64,19 +64,19 @@ public class YukariRoom : MonoBehaviour
 	[SerializeField]
 	private SpriteRenderer eye;
 
-	[SerializeField]
 	[Header("资源引用")]
+	[SerializeField]
 	private List<Sprite> eyeList;
 
-	[SerializeField]
 	[Header("参数")]
+	[SerializeField]
 	private Vector3 defaultOutDoorGroupPos = new Vector3(-10.22f, 5.64f, 0f);
 
 	[SerializeField]
 	private float transitionDuration = 1f;
 
-	[FormerlySerializedAs("OutdoorBuildings")]
 	[Header("表现")]
+	[FormerlySerializedAs("OutdoorBuildings")]
 	public OutdoorBuilding[] outdoorBuildings;
 
 	public VolumeProfile yukariBloom;

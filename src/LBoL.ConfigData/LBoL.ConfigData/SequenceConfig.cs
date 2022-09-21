@@ -31,6 +31,12 @@ public sealed class SequenceConfig
 		this.StartTime = StartTime;
 	}
 
+	public static IReadOnlyList<SequenceConfig> AllConfig()
+	{
+		ConfigDataManager.Initialize();
+		return Array.AsReadOnly(_data);
+	}
+
 	public static SequenceConfig FromId(string Id)
 	{
 		ConfigDataManager.Initialize();

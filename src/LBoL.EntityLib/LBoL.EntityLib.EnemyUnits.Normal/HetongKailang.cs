@@ -8,6 +8,7 @@ using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
+using LBoL.EntityLib.EnemyUnits.Normal.Drones;
 
 namespace LBoL.EntityLib.EnemyUnits.Normal;
 

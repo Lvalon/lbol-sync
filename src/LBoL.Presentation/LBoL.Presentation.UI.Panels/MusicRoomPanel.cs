@@ -11,7 +11,6 @@ using LBoL.Presentation.UI.Widgets;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.UI.Extensions;
 
 namespace LBoL.Presentation.UI.Panels;
 
@@ -33,16 +32,10 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 	private TextMeshProUGUI usesText;
 
 	[SerializeField]
-	private TextMeshProUGUI timeText;
-
-	[SerializeField]
 	private CanvasGroup dialogGroup;
 
 	[SerializeField]
 	private Toggle playButton;
-
-	[SerializeField]
-	private Slider progressSlider;
 
 	[SerializeField]
 	private MusicWidget musicTemplate;
@@ -56,11 +49,36 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 	[SerializeField]
 	private Transform armParent;
 
+	[SerializeField]
+	private Toggle loopToggle;
+
+	[SerializeField]
+	private Image loopImage;
+
+	[SerializeField]
+	private List<AudioSource> audioSourceList;
+
 	private readonly List<MusicWidget> _musicWidgets = new List<MusicWidget>();
 
-	private AudioSource _audioSource;
+	private int _currentAudioIndex;
+
+	private int _loopAudioIndex;
+
+	private bool _isLoading;
 
 	private CanvasGroup _canvasGroup;
+
+	private float _loopStart;
+
+	private float _loopEnd;
+
+	private float _nextLoop;
+
+	private float _currentLoop;
+
+	private double _tempPauseStartTime;
+
+	private double _tempPauseEndTime;
 
 	[Header("Spectrum Area")]
 	[SerializeField]
@@ -72,8 +90,8 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 	[SerializeField]
 	private Color capColor = Color.white;
 
-	[SerializeField]
 	[Range(0f, 2f)]
+	[SerializeField]
 	private float barDropSpeed = 1f;
 
 	[SerializeField]
@@ -98,6 +116,8 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 
 	private float _barUpdateTimeout;
 
+	private int CurrentWidgetIndex => _musicWidgets.FindIndex((MusicWidget widget) => widget.IsSelect);
+
 	private void Awake()
 	{
 		musicRoot.DestroyChildren();
@@ -112,26 +132,56 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 			}
 		}
 		returnButton.onClick.AddListener(Hide);
-		progressSlider.onValueChanged.AddListener((float value) =>
-		{
-			_audioSource.time = value * _audioSource.clip.length;
-		});
-		_audioSource = gameObject.GetOrAddComponent<AudioSource>();
 		playButton.onValueChanged.AddListener((bool isOn) =>
 		{
 			if (!isOn)
 			{
-				_audioSource.Play();
+				audioSourceList[_currentAudioIndex].Play();
 				armParent.DOKill();
 				armParent.DORotate(new Vector3(0f, 0f, -25f), 0.4f).SetEase(Ease.Linear).SetLink(gameObject)
 					.SetUpdate(isIndependentUpdate: true);
+				_tempPauseEndTime = AudioSettings.dspTime;
+				_currentLoop += (float)(_tempPauseEndTime - _tempPauseStartTime);
+				_nextLoop += (float)(_tempPauseEndTime - _tempPauseStartTime);
+				if (loopToggle.isOn && _loopAudioIndex != _currentAudioIndex)
+				{
+					audioSourceList[1 - _currentAudioIndex].time = _loopStart;
+					audioSourceList[1 - _currentAudioIndex].PlayScheduled(_nextLoop);
+					audioSourceList[1 - _currentAudioIndex].SetScheduledEndTime(_nextLoop + (_loopEnd - _loopStart));
+					_loopAudioIndex = 1 - _currentAudioIndex;
+				}
 			}
 			else
 			{
-				_audioSource.Pause();
+				audioSourceList[0].Pause();
+				audioSourceList[1].Pause();
 				armParent.DOKill();
 				armParent.DORotate(new Vector3(0f, 0f, 0f), 0.4f).SetEase(Ease.Linear).SetLink(gameObject)
 					.SetUpdate(isIndependentUpdate: true);
+				_tempPauseStartTime = AudioSettings.dspTime;
+			}
+		});
+		loopToggle.onValueChanged.AddListener((bool isOn) =>
+		{
+			if (isOn)
+			{
+				loopImage.transform.DOLocalRotate(new Vector3(0f, 0f, 360f), 5f, RotateMode.FastBeyond360).SetLoops(-1).SetEase(Ease.Linear)
+					.SetUpdate(isIndependentUpdate: true)
+					.SetLink(gameObject);
+			}
+			else
+			{
+				Transform transform = loopImage.transform;
+				transform.DOKill();
+				transform.localEulerAngles = Vector3.zero;
+				if (_loopAudioIndex != _currentAudioIndex)
+				{
+					audioSourceList[_loopAudioIndex].Stop();
+					audioSourceList[_loopAudioIndex].time = 0f;
+					_loopAudioIndex = _currentAudioIndex;
+				}
+				float num = audioSourceList[_currentAudioIndex].clip.length - audioSourceList[_currentAudioIndex].time;
+				audioSourceList[_currentAudioIndex].SetScheduledEndTime(AudioSettings.dspTime + (double)num);
 			}
 		});
 		InitSpectrumArea();
@@ -141,8 +191,16 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 
 	protected override void OnShowing()
 	{
-		_audioSource.outputAudioMixerGroup = AudioManager.BgmGroup;
+		audioSourceList[0].outputAudioMixerGroup = AudioManager.BgmGroup;
+		audioSourceList[1].outputAudioMixerGroup = AudioManager.BgmGroup;
+		_currentAudioIndex = 0;
 		dialogGroup.alpha = 0f;
+		_tempPauseStartTime = 0.0;
+		_tempPauseEndTime = 0.0;
+		loopToggle.isOn = false;
+		playButton.SetIsOnWithoutNotify(value: true);
+		playButton.interactable = false;
+		loopToggle.interactable = false;
 		AudioManager.EnterMusicRoomFadeOutBgm();
 		GameMaster.PlatformHandler.SetMainMenuInfo(MainMenuStatus.Music);
 		_canvasGroup.interactable = true;
@@ -152,7 +210,8 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 	protected override void OnHiding()
 	{
 		AudioManager.LeaveMusicRoomFadeInBgm();
-		_audioSource.Stop();
+		audioSourceList[0].Stop();
+		audioSourceList[1].Stop();
 		foreach (MusicWidget musicWidget in _musicWidgets)
 		{
 			musicWidget.IsSelect = false;
@@ -181,13 +240,18 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 		string path = config.Folder + "/" + config.Path;
 		try
 		{
-			_audioSource.time = 0f;
+			_isLoading = true;
 			discImage.localRotation = Quaternion.identity;
-			AudioClip clip = await ResourcesHelper.LoadBgmAsync(path);
-			_audioSource.clip = clip;
+			AudioClip audioClip = await ResourcesHelper.LoadBgmAsync(path);
+			audioSourceList[0].time = 0f;
+			audioSourceList[0].clip = audioClip;
+			audioSourceList[0].Play();
+			audioSourceList[1].clip = audioClip;
 			playButton.isOn = false;
 			playButton.interactable = true;
-			_audioSource.Play();
+			loopToggle.interactable = true;
+			_currentAudioIndex = 0;
+			_loopAudioIndex = 0;
 			dialogGroup.DOKill();
 			TweenerCore<float, float, FloatOptions> tweenerCore = dialogGroup.DOFade(0f, 0.4f);
 			tweenerCore.onComplete = (TweenCallback)Delegate.Combine(tweenerCore.onComplete, (TweenCallback)(() =>
@@ -198,8 +262,29 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 				usesText.text = config.Name;
 			}));
 			dialogGroup.DOFade(1f, 0.4f).SetDelay(0.4f);
-			timeText.DOKill();
-			progressSlider.interactable = true;
+			float? loopStart = config.LoopStart;
+			if (loopStart.HasValue)
+			{
+				float s = loopStart.GetValueOrDefault();
+				_loopStart = s;
+			}
+			else
+			{
+				_loopStart = 0f;
+			}
+			loopStart = config.LoopEnd;
+			if (loopStart.HasValue)
+			{
+				float e = loopStart.GetValueOrDefault();
+				_loopEnd = e;
+			}
+			else
+			{
+				_loopEnd = audioClip.length;
+			}
+			_nextLoop = (float)AudioSettings.dspTime + _loopEnd;
+			_currentLoop = _nextLoop;
+			_isLoading = false;
 		}
 		catch (Exception)
 		{
@@ -211,14 +296,25 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 		}
 	}
 
+	private void PrepareLoop()
+	{
+		float time = audioSourceList[_loopAudioIndex].time;
+		audioSourceList[_loopAudioIndex].SetScheduledEndTime(AudioSettings.dspTime + (double)_loopEnd - (double)time);
+		int num = 1 - _loopAudioIndex;
+		audioSourceList[num].time = _loopStart;
+		audioSourceList[num].PlayScheduled(_nextLoop);
+		audioSourceList[num].SetScheduledEndTime(_nextLoop + (_loopEnd - _loopStart));
+		_nextLoop += _loopEnd - _loopStart;
+		_loopAudioIndex = num;
+	}
+
 	public void StopMusic()
 	{
 		dialogGroup.DOFade(0f, 0.4f);
-		_audioSource.Stop();
-		_audioSource.clip = null;
-		timeText.text = "0:00/0:00";
-		progressSlider.interactable = false;
-		progressSlider.SetValueWithoutNotify(0f);
+		audioSourceList[0].Stop();
+		audioSourceList[0].clip = null;
+		audioSourceList[1].Stop();
+		audioSourceList[1].clip = null;
 		playButton.SetIsOnWithoutNotify(value: true);
 		playButton.interactable = false;
 		armParent.DOKill();
@@ -307,24 +403,41 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 
 	private void Update()
 	{
-		if (_audioSource.isPlaying)
+		if (AudioSettings.dspTime + (double)((_loopEnd - _loopStart) / 2f) > (double)_nextLoop && loopToggle.isOn && !playButton.isOn)
 		{
-			float time = _audioSource.time;
-			float length = _audioSource.clip.length;
-			progressSlider.SetValueWithoutNotify(_audioSource.time / _audioSource.clip.length);
-			discImage.localEulerAngles = new Vector3(0f, 0f, _audioSource.time * 4f);
-			timeText.text = SecondsToString(time.FloorToInt()) + "/" + SecondsToString(length.RoundToInt());
-			_audioSource.GetSpectrumData(_spectrumData, 0, windowFunction);
+			PrepareLoop();
+		}
+		if (AudioSettings.dspTime > (double)_currentLoop && loopToggle.isOn && !playButton.isOn)
+		{
+			_currentAudioIndex = 1 - _currentAudioIndex;
+			_currentLoop += _loopEnd - _loopStart;
+		}
+		if (audioSourceList[_currentAudioIndex].isPlaying)
+		{
+			_ = audioSourceList[_currentAudioIndex].time;
+			float length = audioSourceList[_currentAudioIndex].clip.length;
+			if (loopToggle.isOn)
+			{
+				length -= length - _loopEnd;
+			}
+			discImage.localEulerAngles = new Vector3(0f, 0f, audioSourceList[_currentAudioIndex].time * 4f);
+			audioSourceList[_currentAudioIndex].GetSpectrumData(_spectrumData, 0, windowFunction);
+		}
+		else if (!loopToggle.isOn && !playButton.isOn && CurrentWidgetIndex != -1 && !_isLoading)
+		{
+			if (CurrentWidgetIndex == _musicWidgets.Count - 1)
+			{
+				_musicWidgets[0].PlayThis();
+			}
+			else
+			{
+				_musicWidgets[CurrentWidgetIndex + 1].PlayThis();
+			}
 		}
 		else
 		{
 			Array.Clear(_spectrumData, 0, _spectrumData.Length);
 		}
 		UpdateSpectrumArea();
-		static string SecondsToString(int seconds)
-		{
-			var (num, num2) = seconds.DivRem(60);
-			return num + ":" + num2.ToString("00");
-		}
 	}
 }

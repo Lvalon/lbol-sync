@@ -7,6 +7,7 @@ using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
 using LBoL.Core.Randoms;
+using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 using LBoL.EntityLib.Cards.Other.Enemy;
 using LBoL.EntityLib.StatusEffects.Enemy;
@@ -55,6 +56,12 @@ public sealed class Marisa : EnemyUnit
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
 	{
 		yield return new ApplyStatusEffectAction<FirepowerIsJustice>(this);
+	}
+
+	public override void OnSpawn(EnemyUnit spawner)
+	{
+		React(new ApplyStatusEffectAction<FirepowerIsJustice>(this));
+		React(new ApplyStatusEffectAction<MirrorImage>(this));
 	}
 
 	private IEnumerable<BattleAction> ChargeActions()

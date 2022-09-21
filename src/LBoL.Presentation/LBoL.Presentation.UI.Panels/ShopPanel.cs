@@ -206,7 +206,7 @@ public class ShopPanel : UiPanel<ShopStation>
 				{
 					HintKey = "XCost",
 					Target = shopCard.CardRectTransform,
-					CopyedGameObject = shopCard.CloneCardWidget().rectTransform
+					CopyedGameObject = shopCard.CloneCardWidget().RectTransform
 				});
 			}
 		}
@@ -219,7 +219,7 @@ public class ShopPanel : UiPanel<ShopStation>
 				{
 					HintKey = "AbilityCard",
 					Target = shopCard2.CardRectTransform,
-					CopyedGameObject = shopCard2.CloneCardWidget().rectTransform
+					CopyedGameObject = shopCard2.CloneCardWidget().RectTransform
 				});
 			}
 		}
@@ -232,7 +232,7 @@ public class ShopPanel : UiPanel<ShopStation>
 				{
 					HintKey = "ToolCard",
 					Target = shopCard3.CardRectTransform,
-					CopyedGameObject = shopCard3.CloneCardWidget().rectTransform
+					CopyedGameObject = shopCard3.CloneCardWidget().RectTransform
 				});
 			}
 		}

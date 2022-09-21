@@ -206,6 +206,7 @@ public class UnitStatusWidget : MonoBehaviour
 	private void SetHpBar()
 	{
 		hpBar.SetHp(_unit.Hp, _unit.MaxHp, _unit.Shield, _unit.Block);
+		hpBar.TweenHp(_unit.Hp, _unit.MaxHp, _unit.Shield, _unit.Block, instant: true);
 	}
 
 	private void TweenHpBar()

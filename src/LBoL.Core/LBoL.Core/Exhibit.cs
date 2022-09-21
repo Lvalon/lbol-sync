@@ -28,15 +28,30 @@ public abstract class Exhibit : GameEntity, INotifyActivating
 
 	public ExhibitConfig Config { get; private set; }
 
-	[LocalizeProperty(IsRequired = false)]
-	public string FlavorText
+	public override string Description
 	{
-		get;
-		[UsedImplicitly]
-		internal set;
+		get
+		{
+			try
+			{
+				string baseDescription = GetBaseDescription();
+				return (baseDescription == null) ? "" : baseDescription.RuntimeFormat(FormatWrapper);
+			}
+			catch (Exception exception)
+			{
+				Debug.LogException(exception);
+				return "<Error>";
+			}
+		}
 	}
 
+	public string FlavorText => LocalizeProperty("FlavorText", decorated: false, required: false);
+
 	public string OwnerId { get; private set; }
+
+	public virtual string IconName => Id;
+
+	public virtual string OverrideIconName => null;
 
 	internal override GameEventPriority DefaultEventPriority => (GameEventPriority)Config.Order;
 
@@ -114,9 +129,19 @@ public abstract class Exhibit : GameEntity, INotifyActivating
 
 	public event Action Activating;
 
-	public override void Relocalize()
+	protected override string LocalizeProperty(string key, bool decorated = false, bool required = true)
 	{
-		TypeFactory<Exhibit>.Localize(this);
+		return TypeFactory<Exhibit>.LocalizeProperty(Id, key, decorated, required);
+	}
+
+	protected virtual IReadOnlyList<string> LocalizeListProperty(string key, bool required = true)
+	{
+		return TypeFactory<Exhibit>.LocalizeListProperty(Id, key, required);
+	}
+
+	protected override string GetBaseDescription()
+	{
+		return LocalizeProperty("Description", decorated: true, required: false);
 	}
 
 	public override void Initialize()
@@ -184,6 +209,11 @@ public abstract class Exhibit : GameEntity, INotifyActivating
 
 	internal void TriggerLose(PlayerUnit unit)
 	{
+		if (Battle != null)
+		{
+			OnLeaveBattle();
+			_battleHandlerHolder.ClearEventHandlers();
+		}
 		OnLose(unit);
 	}
 
@@ -265,8 +295,7 @@ public abstract class Exhibit : GameEntity, INotifyActivating
 			Card card;
 			if (item.Last() == '+')
 			{
-				int length = item.Length - 1 - 0;
-				card = Library.CreateCard(item.Substring(0, length));
+				card = Library.CreateCard(item[..^1]);
 				card.Upgrade();
 			}
 			else

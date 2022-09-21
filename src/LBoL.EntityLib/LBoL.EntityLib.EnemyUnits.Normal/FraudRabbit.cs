@@ -41,7 +41,6 @@ public sealed class FraudRabbit : EnemyUnit
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
 	{
-		yield return PerformAction.Chat(this, "Chat.NoAnimation".Localize(), 3f, 1f);
 		DebuffType = EnemyBattleRng.NextInt(0, 1) == 0;
 		Type typeFromHandle = typeof(PhoneBillSe);
 		FraudRabbit target = this;
@@ -56,17 +55,17 @@ public sealed class FraudRabbit : EnemyUnit
 		{
 			if (AllAliveEnemies.Count() == 1)
 			{
-				yield return PerformAction.Chat(this, "Chat.FraudRabbit1".Localize(), 3f);
+				yield return PerformAction.Chat(this, "Chat.FraudRabbitOnlyOne".Localize(), 3f);
 				_escaping = true;
 			}
 			else if (GameRun.Money == 0)
 			{
-				yield return PerformAction.Chat(this, "Chat.FraudRabbit2".Localize(), 3f);
+				yield return PerformAction.Chat(this, "Chat.FraudRabbitNoMoney".Localize(), 3f);
 				_escaping = true;
 			}
 			else if (TurnCounter >= 4)
 			{
-				yield return PerformAction.Chat(this, "Chat.FraudRabbit3".Localize(), 3f);
+				yield return PerformAction.Chat(this, "Chat.FraudRabbitLongTurn".Localize(), 3f);
 				_escaping = true;
 			}
 		}
@@ -88,7 +87,12 @@ public sealed class FraudRabbit : EnemyUnit
 	{
 		yield return new EnemyMoveAction(this, GetMove(0));
 		yield return PerformAction.Animation(this, "shoot3", 0.3f, "PhoneCall", 0.1f);
-		yield return PerformAction.Chat(this, "Chat.FraudRabbit0".Localize(), 3f);
+		char c = '1';
+		if (UnityEngine.Random.Range(0f, 1f) > 0.5f)
+		{
+			c = '2';
+		}
+		yield return PerformAction.Chat(this, ("Chat.FraudRabbitStart" + c).Localize(), 3f);
 		yield return new AddCardsToHandAction(Library.CreateCards<Payment>(1));
 		int money = Math.Min(GetStatusEffect<PhoneBillSe>().Level, GameRun.Money);
 		yield return new LoseMoneyAction(money);

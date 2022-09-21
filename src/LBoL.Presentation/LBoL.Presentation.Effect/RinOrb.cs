@@ -34,7 +34,7 @@ public class RinOrb : EffectBullet
 			1 => new RinOrb
 			{
 				orbitAngleOffset = 180f,
-				phase = (float)Math.PI / 3f
+				phase = MathF.PI / 3f
 			}, 
 			2 => new RinOrb
 			{
@@ -42,7 +42,7 @@ public class RinOrb : EffectBullet
 				orbitRadius = 1f,
 				tilt = 0f,
 				halfCycleAmpY = 0.2f,
-				phase = (float)Math.PI * 2f / 3f
+				phase = MathF.PI * 2f / 3f
 			}, 
 			_ => new RinOrb(), 
 		};
@@ -53,7 +53,7 @@ public class RinOrb : EffectBullet
 	public override void Calculation()
 	{
 		_orbitAngle = Time * OrbitAnglePerSecond + orbitAngleOffset;
-		_angle = Time / cycleTime * 2f * (float)Math.PI + phase;
+		_angle = Time / cycleTime * 2f * MathF.PI + phase;
 		if (clockwise)
 		{
 			_angle = 0f - _angle;
@@ -65,7 +65,7 @@ public class RinOrb : EffectBullet
 		if (halfCycleAmpY != 0f)
 		{
 			float num = Time / cycleTime;
-			float f = (num - (float)Mathf.FloorToInt(num)) * 4f * (float)Math.PI;
+			float f = (num - (float)Mathf.FloorToInt(num)) * 4f * MathF.PI;
 			Vector3 vector2 = new Vector3(0f, Mathf.Sin(f) * halfCycleAmpY, 0f);
 			vector += vector2;
 		}

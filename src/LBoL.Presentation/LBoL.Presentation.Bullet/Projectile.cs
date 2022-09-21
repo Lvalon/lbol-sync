@@ -82,7 +82,7 @@ public abstract class Projectile : MonoBehaviour
 
 	private bool HasAcc { get; set; }
 
-	private Vector2 RUnitVector => new Vector2(Mathf.Cos(Angle * ((float)Math.PI / 180f)), Mathf.Sin(Angle * ((float)Math.PI / 180f)));
+	private Vector2 RUnitVector => new Vector2(Mathf.Cos(Angle * (MathF.PI / 180f)), Mathf.Sin(Angle * (MathF.PI / 180f)));
 
 	private bool VelocityUpdating { get; set; }
 
@@ -402,8 +402,8 @@ public abstract class Projectile : MonoBehaviour
 		}
 		if (HasAcc)
 		{
-			Vector2 vector9 = num3 * new Vector2(Mathf.Cos(num4 * ((float)Math.PI / 180f)), Mathf.Sin(num4 * ((float)Math.PI / 180f)));
-			Vector2 vector10 = num * new Vector2(Mathf.Cos(num2 * ((float)Math.PI / 180f)), Mathf.Sin(num2 * ((float)Math.PI / 180f)));
+			Vector2 vector9 = num3 * new Vector2(Mathf.Cos(num4 * (MathF.PI / 180f)), Mathf.Sin(num4 * (MathF.PI / 180f)));
+			Vector2 vector10 = num * new Vector2(Mathf.Cos(num2 * (MathF.PI / 180f)), Mathf.Sin(num2 * (MathF.PI / 180f)));
 			Vector2 vector11 = vector9 + vector10;
 			num = vector11.magnitude;
 			num2 = Mathf.Atan2(vector11.y, vector11.x) * 57.29578f;

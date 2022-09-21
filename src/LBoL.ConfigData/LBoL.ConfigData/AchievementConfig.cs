@@ -22,6 +22,19 @@ public sealed class AchievementConfig
 		this.Id = Id;
 	}
 
+	public static IReadOnlyList<AchievementConfig> AllConfig()
+	{
+		ConfigDataManager.Initialize();
+		return Array.AsReadOnly(_data);
+	}
+
+	public static AchievementConfig FromId(string Id)
+	{
+		ConfigDataManager.Initialize();
+		AchievementConfig value;
+		return (!_IdTable.TryGetValue(Id, out value)) ? null : value;
+	}
+
 	public override string ToString()
 	{
 		return "{AchievementConfig Order=" + ConfigDataManager.System_Int32.ToString(Order) + ", Id=" + ConfigDataManager.System_String.ToString(Id) + "}";

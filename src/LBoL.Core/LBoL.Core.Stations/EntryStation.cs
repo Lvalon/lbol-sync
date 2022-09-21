@@ -1,24 +1,39 @@
 using System;
 using LBoL.Core.Adventures;
+using LBoL.Core.SaveData;
 
 namespace LBoL.Core.Stations;
 
-public class EntryStation : Station
+public sealed class EntryStation : Station
 {
+	private Adventure _adventure;
+
 	public override StationType Type => StationType.Entry;
 
 	public Adventure DebutAdventure
 	{
 		get
 		{
+			if (_adventure != null)
+			{
+				return _adventure;
+			}
 			Type debutAdventureType = Stage.DebutAdventureType;
 			if ((object)debutAdventureType == null)
 			{
 				return null;
 			}
-			Adventure adventure = Library.CreateAdventure(debutAdventureType);
-			adventure.SetStation(this);
-			return adventure;
+			_adventure = Library.CreateAdventure(debutAdventureType);
+			_adventure.SetStation(this);
+			return _adventure;
 		}
+	}
+
+	internal override StationRecord GenerateRecord()
+	{
+		return new StationRecord
+		{
+			Type = Type
+		};
 	}
 }

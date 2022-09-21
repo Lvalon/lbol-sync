@@ -52,6 +52,12 @@ public sealed class BulletConfig
 		this.GrazeSfx = GrazeSfx;
 	}
 
+	public static IReadOnlyList<BulletConfig> AllConfig()
+	{
+		ConfigDataManager.Initialize();
+		return Array.AsReadOnly(_data);
+	}
+
 	public static BulletConfig FromName(string Name)
 	{
 		ConfigDataManager.Initialize();

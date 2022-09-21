@@ -65,6 +65,13 @@ public sealed class Reimu : EnemyUnit
 		yield return new ApplyStatusEffectAction<Amulet>(this, 1);
 	}
 
+	public override void OnSpawn(EnemyUnit spawner)
+	{
+		React(new CastBlockShieldAction(this, 0, Defend, BlockShieldType.Normal, cast: false));
+		React(new ApplyStatusEffectAction<Amulet>(this, 1));
+		React(new ApplyStatusEffectAction<MirrorImage>(this));
+	}
+
 	private IEnumerable<BattleAction> HakureiDefend()
 	{
 		yield return new EnemyMoveAction(this, GetMove(3));

@@ -29,95 +29,7 @@ public abstract class PlayerUnit : Unit
 		}
 	}
 
-	[LocalizeProperty(Name = "ShortName", IsRequired = false)]
-	public string BaseShortName
-	{
-		get;
-		[UsedImplicitly]
-		internal set;
-	}
-
-	public string ShortName
-	{
-		get
-		{
-			if (!BaseShortName.IsNullOrEmpty())
-			{
-				return BaseShortName;
-			}
-			return Name;
-		}
-	}
-
-	[LocalizeProperty(Name = "FullName", IsRequired = false)]
-	public string BaseFullName
-	{
-		get;
-		[UsedImplicitly]
-		internal set;
-	}
-
-	public string FullName
-	{
-		get
-		{
-			if (!BaseFullName.IsNullOrEmpty())
-			{
-				return BaseFullName;
-			}
-			return Name;
-		}
-	}
-
-	[LocalizeProperty]
-	public string Title
-	{
-		get;
-		[UsedImplicitly]
-		internal set;
-	}
-
-	public override string NarrativeName
-	{
-		get
-		{
-			string name = Name;
-			string narrativeColor = Config.NarrativeColor;
-			if (narrativeColor == null)
-			{
-				return name;
-			}
-			return "<color=" + narrativeColor + ">" + name + "</color>";
-		}
-	}
-
-	public string NarrativeShortName
-	{
-		get
-		{
-			string shortName = ShortName;
-			string narrativeColor = Config.NarrativeColor;
-			if (narrativeColor == null)
-			{
-				return shortName;
-			}
-			return "<color=" + narrativeColor + ">" + shortName + "</color>";
-		}
-	}
-
-	public string NarrativeFullName
-	{
-		get
-		{
-			string fullName = FullName;
-			string narrativeColor = Config.NarrativeColor;
-			if (narrativeColor == null)
-			{
-				return fullName;
-			}
-			return "<color=" + narrativeColor + ">" + fullName + "</color>";
-		}
-	}
+	public string Title => LocalizeProperty("Title");
 
 	internal override GameEventPriority DefaultEventPriority => (GameEventPriority)Config.Order;
 
@@ -139,15 +51,8 @@ public abstract class PlayerUnit : Unit
 
 	public IReadOnlyList<Exhibit> Exhibits => _exhibits.AsReadOnly();
 
+	[UsedImplicitly]
 	public new IPlayerUnitView View { get; private set; }
-
-	public GameEvent<ExhibitEventArgs> ExhibitAdding { get; } = new GameEvent<ExhibitEventArgs>();
-
-	public GameEvent<ExhibitEventArgs> ExhibitAdded { get; } = new GameEvent<ExhibitEventArgs>();
-
-	public GameEvent<ExhibitEventArgs> ExhibitRemoving { get; } = new GameEvent<ExhibitEventArgs>();
-
-	public GameEvent<ExhibitEventArgs> ExhibitRemoved { get; } = new GameEvent<ExhibitEventArgs>();
 
 	public GameEvent<PowerEventArgs> PowerGained { get; } = new GameEvent<PowerEventArgs>();
 
@@ -155,9 +60,14 @@ public abstract class PlayerUnit : Unit
 
 	public GameEvent<PowerEventArgs> PowerLost { get; } = new GameEvent<PowerEventArgs>();
 
-	public override void Relocalize()
+	protected override string LocalizeProperty(string key, bool decorated = false, bool required = true)
 	{
-		TypeFactory<PlayerUnit>.Localize(this);
+		return TypeFactory<PlayerUnit>.LocalizeProperty(Id, key, decorated, required);
+	}
+
+	public override UnitName GetName()
+	{
+		return UnitNameTable.GetName(Id, Config.NarrativeColor);
 	}
 
 	public override void Initialize()

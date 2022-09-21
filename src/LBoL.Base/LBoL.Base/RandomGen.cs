@@ -6,6 +6,35 @@ public sealed class RandomGen
 {
 	private static readonly RandomGen InitGen = new RandomGen((ulong)DateTime.Now.Ticks);
 
+	private static readonly char[] ForwardTable = new char[32]
+	{
+		'0', '2', '3', '4', '5', '6', '7', '8', '9', 'a',
+		'b', 'c', 'd', 'e', 'f', 'g', 'h', 'j', 'k', 'm',
+		'n', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x',
+		'y', 'z'
+	};
+
+	private static readonly uint?[] ReverseTable = new uint?[128]
+	{
+		null, null, null, null, null, null, null, null, null, null,
+		null, null, null, null, null, null, null, null, null, null,
+		null, null, null, null, null, null, null, null, null, null,
+		null, null, null, null, null, null, null, null, null, null,
+		null, null, null, null, null, null, null, null, 0u, null,
+		1u, 2u, 3u, 4u, 5u, 6u, 7u, 8u, null, null,
+		null, null, null, null, null, 9u, 10u, 11u, 12u, 13u,
+		14u, 15u, 16u, null, 17u, 18u, null, 19u, 20u, null,
+		21u, 22u, 23u, 24u, 25u, 26u, 27u, 28u, 29u, 30u,
+		31u, null, null, null, null, null, null, 9u, 10u, 11u,
+		12u, 13u, 14u, 15u, 16u, null, 17u, 18u, null, 19u,
+		20u, null, 21u, 22u, 23u, 24u, 25u, 26u, 27u, 28u,
+		29u, 30u, 31u, null, null, null, null, null
+	};
+
+	private static readonly uint Base = (uint)ForwardTable.Length;
+
+	public static readonly int MaxSeedSize = 13;
+
 	private const ulong Multiplier = 6364136223846793005uL;
 
 	private const ulong Increment = 1442695040888963407uL;
@@ -17,36 +46,40 @@ public sealed class RandomGen
 		return InitGen.NextULong();
 	}
 
+	public static bool IsValidSeedChar(char c)
+	{
+		if (c < ReverseTable.Length)
+		{
+			return ReverseTable[(uint)c].HasValue;
+		}
+		return false;
+	}
+
 	public static ulong ParseSeed(string seedStr)
 	{
-		if (seedStr.Length > 13)
+		if (seedStr.Length > MaxSeedSize)
 		{
 			throw new OverflowException();
 		}
 		ulong num = 0uL;
-		checked
+		int num2 = 0;
+		while (num2 < seedStr.Length)
 		{
-			foreach (char c in seedStr)
+			char c = seedStr[num2];
+			if (c < ReverseTable.Length)
 			{
-				if (c >= '0' && c <= '9')
+				uint? num3 = ReverseTable[(uint)c];
+				if (num3.HasValue)
 				{
-					num = num * 36 + (uint)(c - 48);
+					uint valueOrDefault = num3.GetValueOrDefault();
+					num = checked(num * Base + valueOrDefault);
+					num2++;
 					continue;
 				}
-				if (c >= 'a' && c <= 'z')
-				{
-					num = num * 36 + (uint)(c - 97) + 10;
-					continue;
-				}
-				if (c >= 'A' && c <= 'Z')
-				{
-					num = num * 36 + (uint)(c - 65) + 10;
-					continue;
-				}
-				throw new ArgumentException($"Seed strings contains invalid character: {c}");
 			}
-			return num;
+			throw new ArgumentException($"Seed strings contains invalid character: {c}");
 		}
+		return num;
 	}
 
 	public static bool TryParseSeed(string seedStr, out ulong result)
@@ -65,21 +98,14 @@ public sealed class RandomGen
 
 	public static string SeedToString(ulong seed)
 	{
-		char[] array = new char[13];
-		for (int num = 12; num >= 0; num--)
+		Span<char> span = stackalloc char[MaxSeedSize];
+		for (int num = MaxSeedSize - 1; num >= 0; num--)
 		{
-			uint num2 = (uint)(seed % 36);
-			seed /= 36;
-			if (num2 > 9)
-			{
-				array[num] = (char)(97 + (num2 - 10));
-			}
-			else
-			{
-				array[num] = (char)(48 + num2);
-			}
+			ulong num2 = seed % Base;
+			seed /= Base;
+			span[num] = ForwardTable[num2];
 		}
-		return new string(array);
+		return new string(span);
 	}
 
 	private RandomGen()

@@ -11,50 +11,48 @@ title: Main
 ---
 <<set $hpLoseLow to 1>>
 <<set $hpLoseHigh to 5>>
-<<setAdventure {getAdventureName()}>>
-鳞粉迫近 #line:03a87d0
 <<setAdventureImage "">>
 <<enemyTitle Eternity>>
 <<lEnemyName Eternity>>
-『如此强大的生命力——我终于完成了「成神」的最后一步！』 #line:0b4215c
+"Such a strong life force-I finally finished the last step of 'ascension'!" #line:0b4215c
 <<lEnemyName Eternity>>
-『{getPlayerShortName()}哟，来接受「常夜神」的祝福吧！』 #line:0e35dc4
+"Come and receive the blessing of the 'the God of EverNight', {getPlayerName("cs")}!" #line:0e35dc4
 <<optionRandomCard 3 {$card1}>>
 <<optionRandomCard 3 {$card2}>>
--> 【赐予启示】升级一张牌 #line:0122dcf
+-> 【Grant Enlightenment】Upgrade a card. #line:0122dcf
     <<lPlayerName>>
-    「呃……那可以分点力量给我吗？」 #line:0f513e5
+    "Er ......care to spare me some power?" #line:0f513e5
     <<lEnemyName Eternity>>
-    「可以哦~接受我的神之鳞粉吧！」 #line:042c6e3
+    "Okay~Behold my Holy Scale Powder!" #line:042c6e3
     <<varLine desc>>
-    选择一张牌升级 #line:092d6b0
+    Upgrade one card from the deck. #line:092d6b0
     <<upgradeDeckCards {escape($desc)}>>
     <<crossfadeAdventureImage "2" 0.2>>
-    爱塔妮缇的翅膀中飘散出略带恶臭的鳞粉……给{getPlayerShortName()}带来了些微「力量」…… #line:0c5e0c4
--> 【赐予遗忘】失去 {$hpLoseLow} 点生命值，从牌库中移除一张牌 #line:0663fce
+    "The slightly foul-smelling scaly powder wafting from Eternity's wings......gives {getPlayerName("cs")} a little 'power'......" #line:0c5e0c4
+-> 【Grant Oblivion】Lose {$hpLoseLow} life, remove a card from the deck. #line:0663fce
     <<lPlayerName>>
-    「呃……可以减轻我的压力吗？」 #line:070b7de
+    "Uh......care to relieve my stress?" #line:070b7de
     <<lEnemyName Eternity>>
-    「可以哦~接受我的神之鳞粉吧！」 #line:04e7441
+    "Okay~Behold my Holy Scale Powder!" #line:04e7441
     <<varLine desc2>>
-    从牌库中移除一张牌 #line:0cb3009
+    Remove one card from the deck. #line:0cb3009
     <<removeDeckCard {escape($desc2)}>>
     <<crossfadeAdventureImage "2" 0.2>>
-    爱塔妮缇的翅膀中飘散出恶臭的鳞粉……{getPlayerShortName()}感到头晕目眩…… #line:04ad2ac
+    "The foul-smelling scaly powder wafting from Eternity's wings......{getPlayerName("cs")} feels dazed......" #line:04ad2ac
     <<damage {$hpLoseLow}>>
     <<uiSound Crash>>
     <<shake 1>>
--> 【赐予转变】失去 {$hpLoseHigh} 点生命值，从牌库中选择两张牌变化 #line:0786492
+-> 【Grant Change】Lose {$hpLoseHigh} life, choose two cards from the deck to transform. #line:0786492
     <<lPlayerName>>
-    「呃……随便给点好处？」 #line:0122e22
+    "Uh......whatever favors you can give me." #line:0122e22
     <<lEnemyName Eternity>>
-    「可以哦~接受我的神之鳞粉吧！」 #line:01a7f1c
+    "Okay~Behold my Holy Scale Powder!" #line:01a7f1c
     <<varLine desc3>>
-    从牌库中选择两张牌变化 #line:00eb35b
+    Transform two cards from the deck. #line:00eb35b
     <<morphCards {escape($desc3)}>>
     <<gainCards {$card1} {$card2}>>
     <<crossfadeAdventureImage "4" 0.2>>
-    爱塔妮缇的翅膀中飘散出极度恶臭的鳞粉……{getPlayerShortName()}被臭晕了过去…… #line:0c16a46
+    "The extremely foul-smelling scaly powder wafting from Eternity's wings......{getPlayerName("cs")} is fainted because of stink......" #line:0c16a46
     <<damage {$hpLoseHigh}>>
     <<uiSound Crash>>
     <<shake 2>>

@@ -59,4 +59,6 @@ public static class ScoreDataId
 	public const string Food2 = "Food2";
 
 	public const string Food3 = "Food3";
+
+	public const string Puzzles = "Puzzles";
 }

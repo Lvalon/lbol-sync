@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using JetBrains.Annotations;
+using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Adventures;
@@ -23,6 +24,10 @@ public sealed class Supply : Adventure
 		};
 		Exhibit exhibit = ((num == 1) ? LBoL.Core.Library.CreateExhibit<WaijieYanjing>() : Stage.GetSupplyExhibit());
 		Exhibit supplyExhibit = Stage.GetSupplyExhibit();
+		if (exhibit.Config.Keywords.HasFlag(Keyword.Power) || supplyExhibit.Config.Keywords.HasFlag(Keyword.Power))
+		{
+			storage.SetValue("$hasPowerExhibit", boolValue: true);
+		}
 		storage.SetValue("$FlagA", !exhibit.Config.IsSentinel);
 		storage.SetValue("$FlagB", !supplyExhibit.Config.IsSentinel);
 		storage.SetValue("$stageNo", num);
@@ -38,8 +43,8 @@ public sealed class Supply : Adventure
 		storage.SetValue("$bothFlag", boolValue);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("getDialogues", "")]
+	[UsedImplicitly]
 	public void GetDialogues()
 	{
 		List<int> list = new List<int>();

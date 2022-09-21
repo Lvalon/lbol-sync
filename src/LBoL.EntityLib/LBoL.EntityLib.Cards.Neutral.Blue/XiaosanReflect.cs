@@ -17,7 +17,7 @@ public sealed class XiaosanReflect : Card
 		yield return BuffAction<Reflect>(Value1);
 		if (Battle.Player.HasStatusEffect<Reflect>())
 		{
-			Battle.Player.GetStatusEffect<Reflect>().Gun = (IsUpgraded ? Config.GunNameBurst : Config.GunName);
+			Battle.Player.GetStatusEffect<Reflect>().Gun = (IsUpgraded ? "反击弹幕B" : "反击弹幕");
 		}
 	}
 }

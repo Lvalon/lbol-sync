@@ -1,6 +1,5 @@
 // Declared variables (initial values):
 // <<declare $exhibitPassBy = "">>
-// <<declare $exhibitPassByName = "">>
 // <<declare $exhibit = "">>
 // <<declare $exhibitName = "">>
 // <<declare $card = "">>
@@ -14,18 +13,17 @@
 
 title: Main
 ---
-<<setAdventure {getAdventureName()}>>
-绿眼的跟踪 #line:08c41e8
 <<setAdventureImage "">>
-{getPlayerName()}看到一件散落的展品浮在水面上，要钓上来吗？ #line:0340a4c
-<<optionExhibit 1 {$exhibitPassBy}>>
--> (no English text) #line:0557dad
+{getPlayerName("c")} sees an exhibit floating in the water. Fish for it? #line:0340a4c
+<<optionRandomExhibit 1 {$exhibitPassBy}>>
+-> 【Fishing】Get exhibit：|{0}|. #line:0557dad
     <<gainExhibit {$exhibitPassBy}>>
     <<getExhibit>>
+    Fishy rumblings coming from the bamboo forest ...… #line:0dc3dde
     <<jump Pick>>
--> 【无视】无事发生 #line:0c4a8da
+-> 【Ignore】Nothing happens #line:0c4a8da
     <<lPlayerName>>
-    「总感觉有人偷偷盯着我……」 #line:0b63278
+    "Who is staring at me...... " #line:0b63278
 ===
 
 title: Pick
@@ -33,44 +31,46 @@ title: Pick
 <<if $canExchangeExhibit>>
     <<optionExhibit 1 {$exhibit}>>
     <<varLine option1>>
-    (no English text) #line:0bbc877
+    【Hand It over】Lose exhibit |{$exhibitName}|. #line:0bbc877
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
-    【无效】展品不足 #line:0eb1ea2
+    【Invalid】Insufficient exhibits. #line:0eb1ea2
 <<endif>>
 <<if $canExchangeCard>>
     <<optionCard 2 {$card}>>
     <<varLine option2>>
-    (no English text) #line:0724a11
+    【Give a Card】Lose card |{$cardName}|. #line:0724a11
 <<else>>
     <<optionActive 2 false>>
     <<varLine option2>>
-    【无效】未持有稀有牌 #line:0f2d695
+    【Invalid】No rare cards. #line:0f2d695
 <<endif>>
 <<optionCard 3 {$jealousy}>>
-<<crossfadeAdventureImage "Show" 0.2>>
+<<crossfadeAdventureImage "Show" 0.5>>
 <<enemyTitle Parsee>>
 <<lEnemyName Parsee>>
-「为什么大家都能轻松找到展品呢？我好嫉妒啊」 #line:00e3d78
+"Why is it so easy for people except me to find exhibits? I'm so jealous." #line:00e3d78
 <<lEnemyName Parsee>>
-「我要诅咒你今晚都遇到烂展品——」 #line:028b07c
+"I'll curse you for meeting all the weak exhibits tonight!" #line:028b07c
 -> {$option1} #line:0f9fdb8
     <<lPlayerName>>
-    「别别，这个|{$exhibitName}|我用不上，还是给你吧」 #line:0eea103
+    "Nono, I have no better use for |{$exhibitName}|. Let me just give it to you." #line:0eea103
     <<loseExhibit {$exhibit}>>
+    <<crossfadeAdventureImage "Hate" 0.2>>
     <<lEnemyName Parsee>>
-    「居然这么大度？！这气量真是令人嫉妒啊——」 #line:094a004
+    "How can you be so generous? It just makes me jealous-" #line:094a004
 -> {$option2} #line:0d7d127
     <<lEnemyName Parsee>>
-    「把令人眼红的|{$cardName}|奉上，我倒也不是不能原谅你」 #line:0d0c814
+    "Woo you're offering me the eye-catching |{$cardName}|? I accept it as an apology." #line:0d0c814
     <<lPlayerName>>
-    「也好也好，不过你的眼睛不是绿色的嘛」 #line:0d2e77f
+    "Well you certainly catch it with your green eyes." #line:0d2e77f
     <<dropCard>>
--> (no English text) #line:03c49f5
+-> 【Give Nothing】Gain curse：|{$jealousyName}| #line:03c49f5
     <<lPlayerName>>
-    「我看到的就是我的了~」 #line:0b15c0b
+    "All what I saw belong to me~" #line:0b15c0b
+    <<crossfadeAdventureImage "Hate" 0.2>>
     <<lEnemyName Parsee>>
-    「这份厚脸皮真是令人嫉妒啊……到了丑时有你好看！」 #line:092a6ef
+    "Such shamelessness is making me jealous......just you wait in the Dead of Night!" #line:092a6ef
     <<gainCards {$jealousy}>>
 ===

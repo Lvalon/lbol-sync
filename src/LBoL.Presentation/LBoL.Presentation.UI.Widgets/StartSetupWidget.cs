@@ -4,7 +4,6 @@ using LBoL.Core.Units;
 using LBoL.Presentation.UI.ExtraWidgets;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace LBoL.Presentation.UI.Widgets;
@@ -14,7 +13,6 @@ public class StartSetupWidget : MonoBehaviour
 	[SerializeField]
 	private Button button;
 
-	[FormerlySerializedAs("spellCardIcon")]
 	[SerializeField]
 	private Image usIcon;
 
@@ -25,19 +23,10 @@ public class StartSetupWidget : MonoBehaviour
 	private GameObject cursor;
 
 	[SerializeField]
-	private TMP_FontAsset activeFont;
-
-	[SerializeField]
-	private TMP_FontAsset inactiveFont;
-
-	[SerializeField]
-	private Color activeColor;
-
-	[SerializeField]
-	private Color inactiveColor;
-
-	[SerializeField]
 	private List<TextMeshProUGUI> textList;
+
+	[SerializeField]
+	private List<TextMeshProUGUI> inactiveTextList;
 
 	[SerializeField]
 	private Button deckButton;
@@ -91,16 +80,11 @@ public class StartSetupWidget : MonoBehaviour
 		cursor.SetActive(active);
 		foreach (TextMeshProUGUI text in textList)
 		{
-			if (active)
-			{
-				text.color = activeColor;
-				text.font = activeFont;
-			}
-			else
-			{
-				text.color = inactiveColor;
-				text.font = inactiveFont;
-			}
+			text.gameObject.SetActive(active);
+		}
+		foreach (TextMeshProUGUI inactiveText in inactiveTextList)
+		{
+			inactiveText.gameObject.SetActive(!active);
 		}
 	}
 }

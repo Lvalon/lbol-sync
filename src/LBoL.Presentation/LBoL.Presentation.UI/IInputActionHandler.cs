@@ -30,7 +30,35 @@ public interface IInputActionHandler
 	{
 	}
 
-	void SwitchHideUI()
+	void OnSelect(int i)
+	{
+	}
+
+	void OnUseUs()
+	{
+	}
+
+	void OnEndTurn()
+	{
+	}
+
+	void OnToggleBaseDeck()
+	{
+	}
+
+	void OnToggleDrawZone()
+	{
+	}
+
+	void OnToggleDiscardZone()
+	{
+	}
+
+	void OnToggleExileZone()
+	{
+	}
+
+	void OnToggleMap()
 	{
 	}
 

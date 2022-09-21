@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using System.Linq;
 using Cysharp.Threading.Tasks;
 using LBoL.Base.Extensions;
 using LBoL.Core;
@@ -8,6 +9,7 @@ using LBoL.Core.Battle;
 using LBoL.Presentation.Bullet;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 using UnityEngine.UI;
 
 namespace LBoL.Presentation.UI;
@@ -60,6 +62,28 @@ public sealed class UiManager : MonoBehaviour
 
 	private UiDialogBase _currentDialog;
 
+	private InputActionMap _shortcutsMap;
+
+	private InputAction[] _selectNs;
+
+	private InputAction _useUs;
+
+	private InputAction _endTurn;
+
+	private InputAction _toggleBaseDeck;
+
+	private InputAction _toggleDrawZone;
+
+	private InputAction _toggleDiscardZone;
+
+	private InputAction _toggleExileZone;
+
+	private InputAction _toggleMap;
+
+	private InputAction _skipDialogAction;
+
+	private InputAction _showEnemyMoveOrder;
+
 	private readonly Stack<IInputActionHandler> _actionHandlerStack = new Stack<IInputActionHandler>();
 
 	private bool _isHidingUI;
@@ -76,6 +100,8 @@ public sealed class UiManager : MonoBehaviour
 			return instance;
 		}
 	}
+
+	public static bool IsInitialized => _instance != null;
 
 	public InputAction DebugMenuAction { get; private set; }
 
@@ -119,25 +145,23 @@ public sealed class UiManager : MonoBehaviour
 		DebugMenuAction = inputActionMap["DebugMenu"];
 		DebugConsoleAction = inputActionMap["DebugConsole"];
 		DebugBattleLogAction = inputActionMap["DebugBattleLog"];
+		_ = inputActionMap["DebugSwitchHideUI"];
 		InputActionMap inputActionMap2 = inputActions.FindActionMap("UI");
 		inputActionMap2.Enable();
 		InputAction inputAction = inputActionMap2["Confirm"];
 		InputAction inputAction2 = inputActionMap2["Cancel"];
 		InputAction inputAction3 = inputActionMap2["Navigate"];
-		InputAction inputAction4 = inputActionMap2["SkipDialog"];
-		InputAction inputAction5 = inputActionMap2["ShowEnemyMoveOrder"];
-		_ = inputActionMap2["SwitchHideUI"];
-		inputAction.performed += (InputAction.CallbackContext _) =>
+		inputAction.performed += (InputAction.CallbackContext ctx) =>
 		{
-			TryGetInputHandler()?.OnConfirm();
+			TryGetInputHandler(ctx)?.OnConfirm();
 		};
-		inputAction2.performed += (InputAction.CallbackContext _) =>
+		inputAction2.performed += (InputAction.CallbackContext ctx) =>
 		{
-			TryGetInputHandler()?.OnCancel();
+			TryGetInputHandler(ctx)?.OnCancel();
 		};
 		inputAction3.performed += (InputAction.CallbackContext ctx) =>
 		{
-			IInputActionHandler inputActionHandler = TryGetInputHandler();
+			IInputActionHandler inputActionHandler = TryGetInputHandler(ctx);
 			if (inputActionHandler != null)
 			{
 				var (num3, num4) = ctx.ReadValue<Vector2>();
@@ -145,26 +169,162 @@ public sealed class UiManager : MonoBehaviour
 				inputActionHandler.OnNavigate(dir);
 			}
 		};
-		inputAction4.performed += (InputAction.CallbackContext _) =>
+		_shortcutsMap = inputActions.FindActionMap("Shortcuts");
+		_shortcutsMap.Enable();
+		_selectNs = (from num in Enumerable.Range(1, 10)
+			select _shortcutsMap["Select" + num]).ToArray();
+		_useUs = _shortcutsMap["UseUs"];
+		_endTurn = _shortcutsMap["EndTurn"];
+		_toggleBaseDeck = _shortcutsMap["ToggleBaseDeck"];
+		_toggleDrawZone = _shortcutsMap["ToggleDrawZone"];
+		_toggleDiscardZone = _shortcutsMap["ToggleDiscardZone"];
+		_toggleExileZone = _shortcutsMap["ToggleExileZone"];
+		_toggleMap = _shortcutsMap["ToggleMap"];
+		_skipDialogAction = _shortcutsMap["SkipDialog"];
+		_showEnemyMoveOrder = _shortcutsMap["ShowEnemyMoveOrder"];
+		_skipDialogAction.performed += (InputAction.CallbackContext ctx) =>
 		{
-			TryGetInputHandler()?.BeginSkipDialog();
+			TryGetInputHandler(ctx, disableIfKeyboardDisabled: true)?.BeginSkipDialog();
 		};
-		inputAction4.canceled += (InputAction.CallbackContext _) =>
+		_skipDialogAction.canceled += (InputAction.CallbackContext ctx) =>
 		{
-			TryGetInputHandler()?.EndSkipDialog();
+			TryGetInputHandler(ctx, disableIfKeyboardDisabled: true)?.EndSkipDialog();
 		};
-		inputAction5.performed += (InputAction.CallbackContext _) =>
+		_showEnemyMoveOrder.performed += (InputAction.CallbackContext ctx) =>
 		{
-			TryGetInputHandler()?.BeginShowEnemyMoveOrder();
+			TryGetInputHandler(ctx, disableIfKeyboardDisabled: true)?.BeginShowEnemyMoveOrder();
 		};
-		inputAction5.canceled += (InputAction.CallbackContext _) =>
+		_showEnemyMoveOrder.canceled += (InputAction.CallbackContext ctx) =>
 		{
-			TryGetInputHandler()?.EndShowEnemyMoveOrder();
+			TryGetInputHandler(ctx, disableIfKeyboardDisabled: true)?.EndShowEnemyMoveOrder();
+		};
+		foreach (var item in _selectNs.WithIndices())
+		{
+			var (i, _) = item;
+			item.elem.performed += (InputAction.CallbackContext ctx) =>
+			{
+				TryGetInputHandler(ctx, disableIfKeyboardDisabled: true)?.OnSelect(i);
+			};
+		}
+		_useUs.performed += (InputAction.CallbackContext ctx) =>
+		{
+			TryGetInputHandler(ctx, disableIfKeyboardDisabled: true)?.OnUseUs();
+		};
+		_endTurn.performed += (InputAction.CallbackContext ctx) =>
+		{
+			TryGetInputHandler(ctx, disableIfKeyboardDisabled: true)?.OnEndTurn();
+		};
+		_toggleBaseDeck.performed += (InputAction.CallbackContext ctx) =>
+		{
+			TryGetInputHandler(ctx, disableIfKeyboardDisabled: true)?.OnToggleBaseDeck();
+		};
+		_toggleDrawZone.performed += (InputAction.CallbackContext ctx) =>
+		{
+			TryGetInputHandler(ctx, disableIfKeyboardDisabled: true)?.OnToggleDrawZone();
+		};
+		_toggleDiscardZone.performed += (InputAction.CallbackContext ctx) =>
+		{
+			TryGetInputHandler(ctx, disableIfKeyboardDisabled: true)?.OnToggleDiscardZone();
+		};
+		_toggleExileZone.performed += (InputAction.CallbackContext ctx) =>
+		{
+			TryGetInputHandler(ctx, disableIfKeyboardDisabled: true)?.OnToggleExileZone();
+		};
+		_toggleMap.performed += (InputAction.CallbackContext ctx) =>
+		{
+			TryGetInputHandler(ctx, disableIfKeyboardDisabled: true)?.OnToggleMap();
 		};
 	}
 
-	private IInputActionHandler TryGetInputHandler()
+	public static IEnumerable<ActionMapping> EnumerateRebindableActions()
 	{
+		UiManager instance = Instance;
+		int i = 0;
+		while (i < instance._selectNs.Length)
+		{
+			yield return new ActionMapping
+			{
+				Id = "Select" + (i + 1),
+				InputAction = _instance._selectNs.TryGetValue(i)
+			};
+			int num = i + 1;
+			i = num;
+		}
+		yield return new ActionMapping
+		{
+			Id = "UseUs",
+			InputAction = instance._useUs
+		};
+		yield return new ActionMapping
+		{
+			Id = "EndTurn",
+			InputAction = instance._endTurn
+		};
+		yield return new ActionMapping
+		{
+			Id = "ToggleBaseDeck",
+			InputAction = instance._toggleBaseDeck
+		};
+		yield return new ActionMapping
+		{
+			Id = "ToggleDrawZone",
+			InputAction = instance._toggleDrawZone
+		};
+		yield return new ActionMapping
+		{
+			Id = "ToggleDiscardZone",
+			InputAction = instance._toggleDiscardZone
+		};
+		yield return new ActionMapping
+		{
+			Id = "ToggleExileZone",
+			InputAction = instance._toggleExileZone
+		};
+		yield return new ActionMapping
+		{
+			Id = "ToggleMap",
+			InputAction = instance._toggleMap
+		};
+		yield return new ActionMapping
+		{
+			Id = "SkipDialog",
+			InputAction = instance._skipDialogAction
+		};
+		yield return new ActionMapping
+		{
+			Id = "ShowEnemyMoveOrder",
+			InputAction = instance._showEnemyMoveOrder
+		};
+	}
+
+	public static void LoadKeyboardBindings(IReadOnlyDictionary<string, string> keybindings)
+	{
+		foreach (ActionMapping item in EnumerateRebindableActions())
+		{
+			InputAction inputAction = item.InputAction;
+			int bindingIndex = inputAction.GetBindingIndex("Keyboard&Mouse");
+			string value;
+			if (bindingIndex < 0)
+			{
+				Debug.LogError("Cannot get keyboard binding for " + inputAction.name);
+			}
+			else if (keybindings.TryGetValue(item.Id, out value) && value != null)
+			{
+				inputAction.ApplyBindingOverride(bindingIndex, value);
+			}
+			else
+			{
+				inputAction.RemoveBindingOverride(bindingIndex);
+			}
+		}
+	}
+
+	private IInputActionHandler TryGetInputHandler(InputAction.CallbackContext context, bool disableIfKeyboardDisabled = false)
+	{
+		if (disableIfKeyboardDisabled && context.control is KeyControl && !GameMaster.EnableKeyboard)
+		{
+			return null;
+		}
 		if (inputBlocker.gameObject.activeSelf)
 		{
 			return null;

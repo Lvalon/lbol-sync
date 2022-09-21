@@ -1,11 +1,14 @@
 using System;
+using System.IO;
 using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using LBoL.Base.Extensions;
 using LBoL.ConfigData;
 using LBoL.Core;
+using LBoL.Core.Helpers;
 using LBoL.Core.PlatformHandlers;
+using LBoL.Core.SaveData;
 using LBoL.Presentation.Bullet;
 using LBoL.Presentation.Effect;
 using LBoL.Presentation.I10N;
@@ -43,8 +46,6 @@ public class GameEntry : MonoBehaviour
 
 	public bool IsIntroEnd { get; private set; }
 
-	public bool CanFadeOut { get; private set; }
-
 	[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSplashScreen)]
 	private static void InitBeforeLogo()
 	{
@@ -81,13 +82,12 @@ public class GameEntry : MonoBehaviour
 		{
 			await (Tween)FadeIn();
 		}
-		await UniTask.WaitUntil(() => CanFadeOut);
 		if (!Application.isEditor || showIntro)
 		{
 			await (Tween)FadeOut();
 		}
-		await initializeCoroutine;
 		IsIntroEnd = true;
+		await initializeCoroutine;
 	}
 
 	private Sequence FadeIn()
@@ -106,30 +106,53 @@ public class GameEntry : MonoBehaviour
 
 	private async Task InitializeRestAsync()
 	{
-		_ = 9;
+		int? saveIndex = null;
 		try
 		{
 			ConfigDataManager.Initialize();
+			await UniTask.NextFrame();
+			await AudioManager.InitializeAsync(audioMixer);
 			await ResourcesHelper.InitializeAsync();
 			await UniTask.Yield();
-			await AudioManager.InitializeAsync(audioMixer);
 			await Library.RegisterAllAsync();
-			await L10nManager.InitializeAsync();
 			await GunManager.InitializeAsync();
 			await EffectManager.InitializeAsync();
 			CardWidget.LoadSprites();
+			await UniTask.WaitUntil(() => IsIntroEnd);
+			string path = Path.Combine(_platformHandler.GetSaveDataFolder(), GameMaster.SysFileName);
+			Locale? locale = null;
+			if (File.Exists(path))
+			{
+				try
+				{
+					SysSaveData sysSaveData = SaveDataHelper.DeserializeSys(File.ReadAllBytes(path));
+					saveIndex = sysSaveData.SaveIndex;
+					string locale2 = sysSaveData.Locale;
+					locale = ((locale2 != null) ? new Locale?(EnumHelper<Locale>.Parse(locale2)) : ((Locale?)null));
+				}
+				catch (Exception exception)
+				{
+					Debug.LogError("Failed to load sys save data");
+					Debug.LogException(exception);
+				}
+			}
+			if (!locale.HasValue)
+			{
+				locale = Locale.ZhHans;
+			}
+			Localization.SetInitLocale(locale.Value);
+			await L10nManager.InitializeAsync();
 			await UiManager.LoadDialogAsync<UpgradeCardDialog>();
 			await UiManager.LoadDialogAsync<MessageDialog>();
 			await UiManager.LoadPanelAsync<TopMessagePanel>(show: true);
 		}
-		catch (Exception exception)
+		catch (Exception exception2)
 		{
 			Debug.LogError("Loading failed");
-			Debug.LogException(exception);
+			Debug.LogException(exception2);
 			return;
 		}
 		Application.wantsToQuit += GameMaster.OnWantsToQuit;
-		CanFadeOut = true;
-		GameMaster.StartupEnterMainMenu(this);
+		GameMaster.StartupEnterMainMenu(saveIndex);
 	}
 }

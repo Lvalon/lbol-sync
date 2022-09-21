@@ -384,8 +384,8 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 							await UiManager.GetPanel<HintPanel>().ShowAsync(new HintPayload
 							{
 								HintKey = "XCost",
-								Target = cardWidget2.rectTransform,
-								CopyedGameObject = CloneCardWidget(cardWidget2).rectTransform
+								Target = cardWidget2.RectTransform,
+								CopyedGameObject = CloneCardWidget(cardWidget2).RectTransform
 							});
 						}
 					}
@@ -397,8 +397,8 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 							await UiManager.GetPanel<HintPanel>().ShowAsync(new HintPayload
 							{
 								HintKey = "AbilityCard",
-								Target = cardWidget3.rectTransform,
-								CopyedGameObject = CloneCardWidget(cardWidget3).rectTransform
+								Target = cardWidget3.RectTransform,
+								CopyedGameObject = CloneCardWidget(cardWidget3).RectTransform
 							});
 						}
 					}
@@ -410,8 +410,8 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 							await UiManager.GetPanel<HintPanel>().ShowAsync(new HintPayload
 							{
 								HintKey = "ToolCard",
-								Target = cardWidget4.rectTransform,
-								CopyedGameObject = CloneCardWidget(cardWidget4).rectTransform
+								Target = cardWidget4.RectTransform,
+								CopyedGameObject = CloneCardWidget(cardWidget4).RectTransform
 							});
 						}
 					}
@@ -430,6 +430,10 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 							_bufferedCardWidget = widget2;
 							UnityEngine.Object.Destroy(cardInShowPile);
 							station.AcquireCardReward(rewardWidget.StationReward, widget2.Card);
+							foreach (CardWidget item3 in widgets)
+							{
+								item3.gameObject.GetComponent<Button>().enabled = false;
+							}
 							if (_bufferedCardWidget != null)
 							{
 								Debug.LogError("[RewardPanel] AcquireCardReward didn't consume buffered card widget");

@@ -4,8 +4,11 @@ using DG.Tweening;
 using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.Core;
+using LBoL.Core.StatusEffects;
+using LBoL.Presentation.Effect;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
+using LBoL.Presentation.Units;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -44,12 +47,45 @@ public class ExhibitBoard : UiPanel
 
 	private List<ExhibitWidget> _exhibitWidgetsSorted = new List<ExhibitWidget>();
 
+	private Dictionary<ExhibitWidget, float> _losingExhibitWidgets = new Dictionary<ExhibitWidget, float>();
+
+	private GameEntity _losingSource;
+
 	public override PanelLayer Layer => PanelLayer.Base;
 
 	public void Awake()
 	{
 		pageLeft.onClick.AddListener(PageLeftClicked);
 		pageRight.onClick.AddListener(PageRightClicked);
+	}
+
+	public void Update()
+	{
+		if (_losingExhibitWidgets.Count <= 0 || !(_losingSource is StatusEffect { Owner: not null } statusEffect))
+		{
+			return;
+		}
+		scrollRect.normalizedPosition = Vector2.zero;
+		GameObject particle = GameDirector.GetUnit(statusEffect.Owner).EffectRoot.GetComponentInChildren<SeijaExhibitLoop>().GetParticle("HolyGrailSe");
+		foreach (ExhibitWidget item in (from pair in _losingExhibitWidgets
+			where pair.Value < 0f
+			select pair.Key).ToList())
+		{
+			item.transform.SetParent(GetComponent<RectTransform>(), worldPositionStays: true);
+			item.ShowObtained();
+			_exhibitWidgets.Remove(item);
+			SortExhibits();
+			GridExhibits();
+			Vector3 cubic = item.transform.position - new Vector3(Random.Range(-3, 3), Random.Range(2, 4), 0f);
+			item.gameObject.AddComponent<CubicBezierMoving>().Init(0.6f, cubic, particle.transform, stp: true);
+			_losingExhibitWidgets.Remove(item);
+		}
+		Dictionary<ExhibitWidget, float> dictionary = new Dictionary<ExhibitWidget, float>();
+		foreach (var (key, _) in _losingExhibitWidgets)
+		{
+			dictionary.Add(key, _losingExhibitWidgets[key] - Time.deltaTime);
+		}
+		_losingExhibitWidgets = dictionary;
 	}
 
 	protected override void OnEnterGameRun()
@@ -91,11 +127,11 @@ public class ExhibitBoard : UiPanel
 		ExhibitWidget exhibitWidget = FindExhibit(exhibit);
 		if (exhibitWidget != null)
 		{
-			Object.Destroy(exhibitWidget.gameObject);
 			_exhibitWidgets.Remove(exhibitWidget);
-			SortExhibits();
-			GridExhibits();
+			Object.Destroy(exhibitWidget.gameObject);
 		}
+		SortExhibits();
+		GridExhibits();
 	}
 
 	private void ResetExhibits(IEnumerable<Exhibit> exhibits)
@@ -255,6 +291,26 @@ public class ExhibitBoard : UiPanel
 		}
 		widget.GetComponent<ExhibitTooltipSource>().enabled = false;
 		Object.Destroy(widget.gameObject, duration + 0.1f);
+	}
+
+	public void LoseAllExhibits(IEnumerable<Exhibit> exhibits, GameEntity source)
+	{
+		new List<ExhibitWidget>();
+		float num = 0.1f;
+		foreach (Exhibit exhibit in exhibits)
+		{
+			ExhibitWidget exhibitWidget = FindExhibit(exhibit);
+			if (source is StatusEffect { Owner: not null })
+			{
+				_losingSource = source;
+				_losingExhibitWidgets.Add(exhibitWidget, num);
+				num += 0.1f;
+			}
+			else
+			{
+				Object.Destroy(exhibitWidget.gameObject);
+			}
+		}
 	}
 
 	public RectTransform GetRectForHint()

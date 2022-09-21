@@ -14,6 +14,7 @@
 // <<declare $tip5Exhibit = 0>>
 // <<declare $tip6Ability = 0>>
 // <<declare $reward2Rare = "">>
+// <<declare $reward2Rare2 = "">>
 // <<declare $reward5Exhibit = "">>
 // <<declare $reward6Ability = "">>
 // <<declare $IsSentinel = false>>
@@ -22,39 +23,37 @@
 
 title: Main
 ---
-<<setAdventure {getAdventureName()}>>
-秘神的面试大会 #line:0df4149
 <<setAdventureImage "">>
 <<enemyTitle Satono>>
 <<lEnemyName Satono>>
-「舞，又来了一位求职者呢」 #line:02cd30b
+"Mai, there is another applicant." #line:02cd30b
 <<enemyTitle Mai>>
 <<lEnemyName Mai>>
-「以生命力为代价，看你能从师傅大人的门扉中找到怎样的力量」 #line:0927a10
+"At the cost of your life, see what kind of power you can find in the door of the Master" #line:0927a10
 <<varLine option1Source>>
-【财富】 失去 {$hpLose} 点生命，获得 {$moneyGain} 点<sprite="Point" name="Gold"> #line:0c1f815
+【Fortune】 Lose {$hpLose} life, gain {$moneyGain} <sprite="Point" name="Gold">. #line:0c1f815
 <<varLine option2Source>>
-【技艺】 失去 {$doubleHpLose} 点生命，获得一张随机稀有牌 #line:024f6c3
+【Utility】 Lose {$doubleHpLose} life, get two random Tool cards. #line:024f6c3
 <<varLine option3Source>>
-【体力】 失去 {$hpLose} 点生命，获得 {$maxHpGain} 点最大生命值 #line:0045201
+【Stamina】 Lose {$hpLose} life, gain {$maxHpGain} maximum life. #line:0045201
 <<varLine option4Source>>
-【能量】 失去 {$hpLose} 点生命，获得 {$power} 点<sprite="Point" name="Power"> #line:02c03b1
+【Power】Lose {$hpLose} life，gain {$power} <sprite="Point" name="Power">. #line:02c03b1
 <<varLine option5Source>>
-【展品】 失去 {$doubleHpLose} 点生命，获得一个随机展品 #line:0e4c0ab
+【Exhibit】 Lose {$doubleHpLose} life，gain a random exhibit. #line:0e4c0ab
 <<varLine option6Source>>
-【能力】 失去 {$hpLose} 点生命，获得一张随机能力牌 #line:0ba21b9
+【Ability 】 Lose {$hpLose} life，gain a random ability card. #line:0ba21b9
 <<varLine option1Dialogue>>
-「果然还是想要钱啊~还要继续么」 #line:0b8832a
+"Still want money huh?Wanna countinue?" #line:0b8832a
 <<varLine option2Dialogue>>
-「想要提升自己的技艺吗~真用功呢」 #line:0b3cea2
+"Weird items are falling down!" #line:0b3cea2
 <<varLine option3Dialogue>>
-「想变得更耐打啊~失去信心了吗？」 #line:0579e44
+"Trying to become tough~ Have you lost your confidence?" #line:0579e44
 <<varLine option4Dialogue>>
-「哦呀，看来是在赶时间啊」 #line:08238a7
+"In a hurry?" #line:08238a7
 <<varLine option5Dialogue>>
-「异变中散落的展品？！没想到门扉里还有这种东西……」 #line:091e5ec
+"Scattered exhibits of the Event? Didn't see that coming in the Door ......" #line:091e5ec
 <<varLine option6Dialogue>>
-「想要获得崭新的能力吗？看看门扉会如何引导你吧——」 #line:0a37d54
+"Want to gain new abilities? Let's see how the Door will guide you-" #line:0a37d54
 <<rollOptions>>
 <<set $alpha to 1>>
 <<set $alphaPlues to 0>>
@@ -65,6 +64,7 @@ title: Loop
 ---
 <<if $tip2Rare > 0>>
     <<optionRandomCard {$tip2Rare} {$reward2Rare}>>
+    <<optionRandomCard {$tip2Rare} {$reward2Rare2}>>
 <<endif>>
 <<if $tip5Exhibit > 0>>
     <<optionRandomExhibit {$tip5Exhibit} {$reward5Exhibit}>>
@@ -77,10 +77,10 @@ title: Loop
 <<endif>>
 <<if $IsSentinel>>
     <<varLine option5Source>>
-    【无效】已获取所有符合条件的展品 #line:08eea4a
+    【Invalid】All eligible exhibits have been acquired. #line:08eea4a
 <<else>>
     <<varLine option5Source>>
-    【展品】 失去 {$doubleHpLose} 点生命，获得一个随机展品 #line:0292f42
+    【Exhibit】 Lose {$doubleHpLose} life，gain a random exhibit. #line:0292f42
 <<endif>>
 -> {$option1} #line:0559467
     <<lEnemyName Mai>>
@@ -103,21 +103,21 @@ title: Loop
     <<shake 2>>
     <<uiSound Crash>>
     <<jump SetAlphaAndLoop>>
--> 【离开】失去 {$hpLose} 生命 #line:033d1fd
+-> 【Leave】Lose {$hpLose} life. #line:033d1fd
     <<damage {$hpLose}>>
     <<shake 2>>
     <<uiSound Crash>>
     <<lEnemyName Satono>>
-    「看来没能达到师傅大人的要求呢~」 #line:0523a82
+    "It seems you have failed to meet the requirements of the Master~" #line:0523a82
     <<if getPlayerId() == "Reimu">>
         <<lPlayerName>>
-        (no English text) #line:06691d2
+        "What job is your master offering anyway?" #line:06691d2
     <<elseif getPlayerId() == "Marisa">>
         <<lPlayerName>>
-        (no English text) #line:05fe005
+        "I don't want to work for a shady boss." #line:05fe005
     <<elseif getPlayerId() == "Sakuya">>
         <<lPlayerName>>
-        (no English text) #line:064b7bc
+        "No intention of job-hopping yet, but I can introduce a right one for you."\n(Remeber to recommend the lazy janitor to them when I get home) #line:064b7bc
     <<endif>>
 ===
 

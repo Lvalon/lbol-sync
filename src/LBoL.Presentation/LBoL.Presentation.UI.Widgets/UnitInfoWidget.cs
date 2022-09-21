@@ -5,8 +5,9 @@ using System.Linq;
 using DG.Tweening;
 using LBoL.Base;
 using LBoL.Base.Extensions;
+using LBoL.Core;
 using LBoL.Core.Units;
-using LBoL.Presentation.UI.Panels;
+using LBoL.Presentation.I10N;
 using TMPro;
 using UnityEngine;
 
@@ -16,7 +17,7 @@ public sealed class UnitInfoWidget : MonoBehaviour
 {
 	public enum SePopType
 	{
-		Normal,
+		Add,
 		Remove,
 		Amulet
 	}
@@ -176,6 +177,28 @@ public sealed class UnitInfoWidget : MonoBehaviour
 		sePopupTemplate.gameObject.SetActive(value: false);
 	}
 
+	private void OnEnable()
+	{
+		L10nManager.LocaleChanged += OnLocaleChanged;
+		if (_unit != null)
+		{
+			unitNameText.text = _unit.Name;
+		}
+	}
+
+	private void OnDisable()
+	{
+		L10nManager.LocaleChanged -= OnLocaleChanged;
+	}
+
+	private void OnLocaleChanged()
+	{
+		if (_unit != null)
+		{
+			unitNameText.text = _unit.Name;
+		}
+	}
+
 	private void OnDestroy()
 	{
 		canvasGroup.DOKill();
@@ -219,7 +242,7 @@ public sealed class UnitInfoWidget : MonoBehaviour
 		{
 			IntentionWidget intentionWidget = UnityEngine.Object.Instantiate(intentionTemplate, intentionLayout);
 			intentionWidget.gameObject.SetActive(value: true);
-			intentionWidget.Intention = item;
+			intentionWidget.SetIntention(item, forceUpdate: true);
 			_intentions.Add(intentionWidget);
 			list.Add(item.MoveName);
 		}
@@ -284,7 +307,7 @@ public sealed class UnitInfoWidget : MonoBehaviour
 			});
 	}
 
-	public void ShowSePopup(string content, StatusEffectType seType, int number = 0, SePopType popType = SePopType.Normal)
+	public void ShowSePopup(string content, StatusEffectType seType, int number = 0, SePopType popType = SePopType.Add)
 	{
 		_queue.Enqueue(new PopData(content, seType, number, popType));
 		if (runner == null)
@@ -316,15 +339,11 @@ public sealed class UnitInfoWidget : MonoBehaviour
 		GameObject obj = textMeshProUGUI.gameObject;
 		if (number > 0)
 		{
-			textMeshProUGUI.text = "+" + number + " " + content;
-		}
-		else
-		{
-			textMeshProUGUI.text = content;
+			content = "+" + number + " " + content;
 		}
 		switch (popType)
 		{
-		case SePopType.Normal:
+		case SePopType.Add:
 		{
 			TextMeshProUGUI textMeshProUGUI2 = textMeshProUGUI;
 			textMeshProUGUI2.color = seType switch
@@ -338,15 +357,16 @@ public sealed class UnitInfoWidget : MonoBehaviour
 		}
 		case SePopType.Remove:
 			textMeshProUGUI.color = Color.white;
-			textMeshProUGUI.text += UnitStatusHud.SeRemoveStr;
+			content = "UI.SeRemove".LocalizeFormat(content);
 			break;
 		case SePopType.Amulet:
 			textMeshProUGUI.color = Color.white;
-			textMeshProUGUI.text = UnitStatusHud.SeAmuletStr + textMeshProUGUI.text;
+			content = "UI.SeAmulet".LocalizeFormat(content);
 			break;
 		default:
 			throw new ArgumentOutOfRangeException("popType", popType, null);
 		}
+		textMeshProUGUI.text = content;
 		Transform target = textMeshProUGUI.transform;
 		obj.SetActive(value: true);
 		DOTween.Sequence().Join(target.DOLocalMoveY(120f, 1f).SetRelative(isRelative: true).SetEase(Ease.OutSine)).Join(target.DOScale(1.3f, 0.5f).SetDelay(0.5f).SetEase(Ease.InSine))

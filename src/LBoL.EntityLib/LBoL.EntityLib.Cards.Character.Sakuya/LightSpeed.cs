@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using JetBrains.Annotations;
 using LBoL.Base;
+using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
@@ -11,21 +12,16 @@ namespace LBoL.EntityLib.Cards.Character.Sakuya;
 [UsedImplicitly]
 public sealed class LightSpeed : Card
 {
-	private bool discarded;
-
-	public override bool Triggered => discarded;
-
-	protected override void OnEnterBattle(BattleController battle)
+	public override bool Triggered
 	{
-		discarded = false;
-		HandleBattleEvent(Battle.Player.TurnStarting, (UnitEventArgs _) =>
+		get
 		{
-			discarded = false;
-		});
-		HandleBattleEvent(Battle.CardDiscarded, (CardEventArgs _) =>
-		{
-			discarded = true;
-		});
+			if (Battle != null)
+			{
+				return Battle.TurnDiscardHistory.NotEmpty();
+			}
+			return false;
+		}
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)

@@ -23,8 +23,9 @@ public sealed class HolyGrailSe : StatusEffect
 		if (!_done)
 		{
 			NotifyActivating();
+			yield return new LoseAllExhibitsAction();
+			_done = true;
 		}
-		yield break;
 	}
 
 	private IEnumerable<BattleAction> FirstGain(Unit unit)

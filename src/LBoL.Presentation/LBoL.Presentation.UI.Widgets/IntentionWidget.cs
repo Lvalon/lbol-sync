@@ -15,6 +15,8 @@ public class IntentionWidget : MonoBehaviour
 
 	private IntentionTooltipSource _tooltip;
 
+	private bool _changed;
+
 	public static readonly Color DamageColor = new Color32(221, 116, 115, byte.MaxValue);
 
 	public static readonly Color CountDownColor = new Color32(138, 181, 200, byte.MaxValue);
@@ -31,22 +33,24 @@ public class IntentionWidget : MonoBehaviour
 	[SerializeField]
 	private TextMeshProUGUI text;
 
-	public Intention Intention
+	public Intention Intention => _intention;
+
+	public void SetIntention(Intention intention, bool forceUpdate)
 	{
-		get
+		ClearHandlers();
+		_intention = intention;
+		if (intention != null)
 		{
-			return _intention;
-		}
-		set
-		{
-			ClearHandlers();
-			_intention = value;
-			if (value != null)
+			canvasGroup.alpha = 1f;
+			if (forceUpdate)
 			{
-				canvasGroup.alpha = 1f;
 				UpdateProperties();
-				AddHandlers();
 			}
+			else
+			{
+				_changed = true;
+			}
+			AddHandlers();
 		}
 	}
 
@@ -80,6 +84,7 @@ public class IntentionWidget : MonoBehaviour
 	private void OnEnable()
 	{
 		L10nManager.LocaleChanged += OnLocaleChanged;
+		_changed = true;
 	}
 
 	private void OnDisable()
@@ -91,7 +96,16 @@ public class IntentionWidget : MonoBehaviour
 	{
 		if (_intention != null)
 		{
-			_intention.Relocalize();
+			_changed = true;
+		}
+	}
+
+	private void LateUpdate()
+	{
+		if (_changed)
+		{
+			UpdateProperties();
+			_changed = false;
 		}
 	}
 

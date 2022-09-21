@@ -4,56 +4,76 @@
 // <<declare $dahuoji = "">>
 // <<declare $dahuojiName = "">>
 // <<declare $hpLose = 0>>
+// <<declare $hpLoseLow = 0>>
 
 title: Main
 ---
-<<set $hpLose to adventureRandom(15, 18)>>
-<<setAdventure {getAdventureName()}>>
-最终决战迷途竹林 #line:0c1edab
 <<setAdventureImage "">>
 <<enemyTitle Kaguya>>
 <<lEnemyName Kaguya>>
-「Game Girl Advance是史上最伟大的掌机！我不允许你诋毁「恁天堂」！」 #line:04ceb26
+"'Game Girl Advance' is the best portable console! I won't allow you to denigrate 'Nentendo'!" #line:04ceb26
 <<enemyTitle Mokou>>
 <<lEnemyName Mokou>>
-「连“円宇宙”概念都搞不懂的公司能有什么水平？和你的展会一样是吹出来的吧！」 #line:06b80ce
+"What kind of company can it be if it can't even understand the 'Moneyverse' concept? As low-end as your exhibition, right?" #line:06b80ce
 <<lPlayerName>>
-（为了些听不太懂的东西大打出手呢。任由她们继续破坏的话，玉枝的窃贼也许会趁乱逃脱） #line:0bc6368
+(Fighting over something I don't understand. If I let them be, the thief of the Branch may take advantage of the chaos to escape.) #line:0bc6368
 <<optionExhibit 1 {$jingesiYushou}>>
 <<optionExhibit 2 {$dahuoji}>>
--> (no English text) #line:008a9a4
-    <<lPlayerName>>
-    『不要再打啦！我听霖之助说，「恁天堂」可是公认的「人间高手」呢！』 #line:0b5f7fe
+-> 【Help Kaguya】Lose {$hpLose} life, gain exhibit |{$jingesiYushouName}|. #line:008a9a4
+    <<if getPlayerId() == "Reimu">>
+        <<lPlayerName>>
+        "Don't fight anymore! Rinnosuke once said that 'Nentendo' is a recognized 'Talent among the ordinary'!" #line:099c944
+    <<elseif getPlayerId() == "Marisa">>
+        <<lPlayerName>>
+        "Don't fight anymore! The 'Ultimate Mushrio: Galaxy' of 'Nentendo' is really fun to play! #line:0848d98
+    <<elseif getPlayerId() == "Sakuya">>
+        <<lPlayerName>>
+        "Stop it, please! My lady also likes to play 'Scarlet Devil Castle: Symphony of the Dawn Moon' on that portable console!" #line:093aa03
+    <<else>>
+        <<lPlayerName>>
+        "Don't fight anymore! Rinnosuke once said that 'Nentendo' is a recognized 'Villiage Master'!" #line:02e8c97
+    <<endif>>
     <<uiSound KaguyaMokou>>
     <<shake 3>>
-    {getPlayerName()}试图用蛮力将两人分开——混乱中，辉夜渐渐占了上风 #line:07ab6fd
+    {getPlayerName("c")} tries to separate them with force - and in the mess, Kaguya gradually gets the upper hand. #line:07ab6fd
     <<damage {$hpLose}>>
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Mokou>>
-    「{getPlayerShortName()}你真是多管闲事……」 #line:0921fbf
+    "{getPlayerName("cs")}, you are so nosy......" #line:0921fbf
     <<lEnemyName Kaguya>>
-    「作为答谢请{getPlayerShortName()}小姐务必收下这个！事件的解决也拜托你啦~」 #line:0219773
-    -> 【继续】 #line:09d8d02
+    "Miss {getPlayerName("cs")}, please accept this as a thank you! I'm counting on you to solve the incident." #line:0219773
+    -> 【Continue】 #line:09d8d02
         <<gainExhibit {$jingesiYushou}>>
--> (no English text) #line:0d3703c
-    <<lPlayerName>>
-    『不要再打啦！听说，「円宇宙」技术可是能带来很多财富的呢！』 #line:0f73a43
+-> 【Help Mokou】Lose {$hpLoseLow} life, gain exhibit |{$dahuojiName}| #line:0d3703c
+    <<if getPlayerId() == "Reimu">>
+        <<lPlayerName>>
+        "Don't fight anymore! I heard that 'Moneyverse' technology can bring a lot of wealth!" #line:04c819d
+    <<elseif getPlayerId() == "Marisa">>
+        <<lPlayerName>>
+        "Don't fight anymore! I heard that everything in the 'Moneyverse' is non-fungible!" #line:0e1beb9
+    <<elseif getPlayerId() == "Sakuya">>
+        <<lPlayerName>>
+        "Stop it, please! I read on 'Contemporary Management' that 'Moneyverse' can empower traditional exhibitions!" #line:0500ae3
+    <<else>>
+        <<lPlayerName>>
+        "Don't fight anymore! I heard that 'Moneyverse' technology can bring a lot of wealth!" #line:0f73a43
+    <<endif>>
     <<uiSound KaguyaMokou>>
     <<shake 3>>
-    {getPlayerName()}试图用蛮力将两人分开——混乱中，妹红渐渐占了上风 #line:04fec24
-    <<damage {$hpLose}>>
+    {getPlayerName("c")} tries to separate them with force - and in the mess, Mokou gradually gets the upper hand. #line:04fec24
+    <<damage {$hpLoseLow}>>
     <<crossfadeAdventureImage "3" 0.2>>
     <<lEnemyName Kaguya>>
-    「哼，我可没认输！」 #line:015db7a
+    "Hmph, this is not gonna over! #line:015db7a
     <<lEnemyName Mokou>>
-    「果然{getPlayerShortName()}小姐也是这样想的。作为同志，送你个纪念品表示感谢吧」 #line:0c1db12
-    -> 【继续】 #line:0460217
+    "Surely {getPlayerName("cs")} thinks so too. As a comrade, please take a souvenir as my appreciation." #line:0c1db12
+    -> 【Continue】 #line:0460217
         <<gainExhibit {$dahuoji}>>
--> 【只是路过】无事发生 #line:0db14e0
+-> 【Just Passing by】Nothing happens. #line:0db14e0
     <<lEnemyName Kaguya>>
-    「嘴上这么说，怎么还跑来问我「香霖新进货的游戏机有没有出展」？」 #line:0677c42
+    "Why you asked me 'are the game consoles Rinnosuke bought exhibited?' then?" #line:0677c42
     <<lEnemyName Mokou>>
-    「只是看一下有没有你吹得这么好而已，结果不过如此嘛！」 #line:0a72879
+    "I Just want to come and evaluate the quality of your exhibition, not so good after all!" #line:0a72879
     <<lPlayerName>>
-    「还是放着她们不管吧……」 #line:01185cd
+    "Just leave them be I guess......" #line:01185cd
 ===

@@ -105,7 +105,7 @@ public class HealthBar : MonoBehaviour
 		_block = block;
 	}
 
-	public void TweenHp(int hp, int maxHp, int shield, int block)
+	public void TweenHp(int hp, int maxHp, int shield, int block, bool instant = false)
 	{
 		int curHp = _hp;
 		float num = (float)hp / (float)maxHp;
@@ -120,29 +120,38 @@ public class HealthBar : MonoBehaviour
 		}
 		float num3 = num;
 		float num4 = 0f;
-		float endValue = 0f;
+		float num5 = 0f;
 		if (shield + block != 0)
 		{
-			float num5 = num2 * (float)(shield + block) / ((float)(shield + block) + 20f);
-			float num6 = num5 * (float)shield / (float)(shield + block);
-			float num7 = num5 * (float)block / (float)(shield + block);
-			if (num5 > 1f - num)
+			float num6 = num2 * (float)(shield + block) / ((float)(shield + block) + 20f);
+			float num7 = num6 * (float)shield / (float)(shield + block);
+			float num8 = num6 * (float)block / (float)(shield + block);
+			if (num6 > 1f - num)
 			{
-				num3 = 1f - num5;
+				num3 = 1f - num6;
 			}
-			num4 = num3 + num6;
-			endValue = num4 + num7;
+			num4 = num3 + num7;
+			num5 = num4 + num8;
 		}
-		float lerp = 0f;
-		this.DOKill();
-		DOTween.Sequence().Insert(0.1f, healthImage.DOFillAmount(num3, 0.2f)).Insert(0.05f, shieldImage.DOFillAmount(num4, 0.2f))
-			.Insert(0f, blockImage.DOFillAmount(endValue, 0.2f))
-			.Insert(0f, DOTween.To(() => lerp, (float v) =>
-			{
-				lerp = v;
-				SetHp(v.Lerp(curHp, hp).RoundToInt(), maxHp, shield, block);
-			}, 1f, 0.5f))
-			.SetLink(gameObject)
-			.SetTarget(this);
+		if (!instant)
+		{
+			float lerp = 0f;
+			this.DOKill();
+			DOTween.Sequence().Insert(0.1f, healthImage.DOFillAmount(num3, 0.2f)).Insert(0.05f, shieldImage.DOFillAmount(num4, 0.2f))
+				.Insert(0f, blockImage.DOFillAmount(num5, 0.2f))
+				.Insert(0f, DOTween.To(() => lerp, (float v) =>
+				{
+					lerp = v;
+					SetHp(v.Lerp(curHp, hp).RoundToInt(), maxHp, shield, block);
+				}, 1f, 0.5f))
+				.SetLink(gameObject)
+				.SetTarget(this);
+		}
+		else
+		{
+			healthImage.fillAmount = num3;
+			shieldImage.fillAmount = num4;
+			blockImage.fillAmount = num5;
+		}
 	}
 }

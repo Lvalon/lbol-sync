@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using System.Linq;
 using System.Reflection;
 using System.Text;
 using JetBrains.Annotations;
@@ -8,13 +9,13 @@ using UnityEngine;
 
 namespace LBoL.Core;
 
-public class RuntimeFormatter
+public sealed class RuntimeFormatter
 {
 	private abstract class Segment
 	{
-		public abstract string Shoot(Func<string, object> getter);
+		public abstract string Shoot(RuntimeFormatterArgmentHandler handler);
 
-		public abstract void Shoot(StringBuilder builder, Func<string, object> getter);
+		public abstract void Shoot(StringBuilder builder, RuntimeFormatterArgmentHandler handler);
 	}
 
 	private class StringSegment : Segment
@@ -26,12 +27,12 @@ public class RuntimeFormatter
 			_content = content;
 		}
 
-		public override string Shoot(Func<string, object> getter)
+		public override string Shoot(RuntimeFormatterArgmentHandler handler)
 		{
 			return _content;
 		}
 
-		public override void Shoot(StringBuilder builder, Func<string, object> getter)
+		public override void Shoot(StringBuilder builder, RuntimeFormatterArgmentHandler handler)
 		{
 			builder.Append(_content);
 		}
@@ -56,10 +57,9 @@ public class RuntimeFormatter
 			_format = format;
 		}
 
-		public override string Shoot(Func<string, object> getter)
+		public override string Shoot(RuntimeFormatterArgmentHandler handler)
 		{
-			object obj = getter(_key);
-			string text = ((obj is IFormattable formattable) ? formattable.ToString(_format, null) : (obj?.ToString() ?? string.Empty));
+			string text = handler(_key, _format) ?? string.Empty;
 			int totalWidth = _width - text.Length;
 			if (!_leftJustify)
 			{
@@ -68,10 +68,9 @@ public class RuntimeFormatter
 			return text.PadRight(totalWidth);
 		}
 
-		public override void Shoot(StringBuilder builder, Func<string, object> getter)
+		public override void Shoot(StringBuilder builder, RuntimeFormatterArgmentHandler handler)
 		{
-			object obj = getter(_key);
-			string text = ((obj is IFormattable formattable) ? formattable.ToString(_format, null) : (obj?.ToString() ?? string.Empty));
+			string text = handler(_key, _format);
 			int num = _width - text.Length;
 			if (!_leftJustify && num > 0)
 			{
@@ -114,15 +113,15 @@ public class RuntimeFormatter
 						_segments.Add(new StringSegment(stringBuilder.ToString()));
 						stringBuilder = new StringBuilder();
 						num--;
-						goto IL_0098;
+						goto IL_0097;
 					}
 					num++;
 				}
 				stringBuilder.Append(c);
 				continue;
 			}
-			goto IL_0098;
-			IL_0098:
+			goto IL_0097;
+			IL_0097:
 			if (num == length)
 			{
 				if (stringBuilder.Length > 0)
@@ -246,21 +245,16 @@ public class RuntimeFormatter
 				throw FormatError(format);
 			}
 			num++;
-			_segments.Add(new ObjectSegment(stringBuilder2.ToString(), num2, leftJustify, stringBuilder3?.ToString()));
+			_segments.Add(new ObjectSegment(stringBuilder2.ToString(), num2, leftJustify, stringBuilder3?.ToString() ?? string.Empty));
 		}
 	}
 
-	private FormatException FormatError(string content)
+	private static FormatException FormatError(string content)
 	{
 		return new FormatException("Invalid format string: " + content);
 	}
 
-	public string Format<T>(IDictionary<string, T> dict)
-	{
-		return Format((string key) => dict[key]);
-	}
-
-	public string Format(Func<string, object> valueGetter)
+	public string Format(RuntimeFormatterArgmentHandler argumentHandler)
 	{
 		if (_segments.Count == 0)
 		{
@@ -268,53 +262,253 @@ public class RuntimeFormatter
 		}
 		if (_segments.Count == 1)
 		{
-			return _segments[0].Shoot(valueGetter);
+			return _segments[0].Shoot(argumentHandler);
 		}
 		StringBuilder stringBuilder = new StringBuilder();
 		foreach (Segment segment in _segments)
 		{
-			segment.Shoot(stringBuilder, valueGetter);
+			segment.Shoot(stringBuilder, argumentHandler);
 		}
 		return stringBuilder.ToString();
 	}
 
-	internal string Format(GameEntityDescriptionWrapper descriptionWrapper)
+	internal string Format(GameEntityFormatWrapper formatWrapper)
 	{
-		return Format(descriptionWrapper.Get);
+		return Format(formatWrapper.Format);
 	}
 
 	public string Format(object obj)
 	{
 		Type type = obj.GetType();
-		return Format((string key) =>
+		return Format((string key, string format) =>
 		{
 			PropertyInfo property = type.GetProperty(key);
 			if (property != null)
 			{
-				return property.GetValue(obj);
+				return FormatArgument(property.GetValue(obj), format);
 			}
 			FieldInfo field = type.GetField(key);
 			if (field != null)
 			{
-				return field.GetValue(obj);
+				return FormatArgument(field.GetValue(obj), format);
 			}
 			Debug.LogError("Property '" + key + "' not found when formatting '" + obj.GetType().Name + "' with key '" + key + "'");
-			return (object)null;
+			return string.Empty;
 		});
 	}
 
-	public static string Format<T>(string format, IDictionary<string, T> dict)
+	public string SequenceFormat(params object[] args)
 	{
-		return new RuntimeFormatter(format).Format(dict);
+		return Format((string key, string format) =>
+		{
+			if (!int.TryParse(key, out var result))
+			{
+				throw new ArgumentException("Invalid sequence format string");
+			}
+			if (result < 0 || result >= args.Length)
+			{
+				throw new ArgumentException("Element '" + key + "' not found when formatting with args [" + string.Join(", ", args.Select((object o) => o.ToString())) + "]'");
+			}
+			return FormatArgument(args[result], format);
+		});
 	}
 
-	public static string Format(string format, Func<string, object> valueGetter)
+	internal static string FormatArgument(object arg, string format)
 	{
-		return new RuntimeFormatter(format).Format(valueGetter);
+		if (arg == null)
+		{
+			return string.Empty;
+		}
+		if (format == null)
+		{
+			return arg.ToString() ?? string.Empty;
+		}
+		if (TryGetSpecialSubstitude(arg, format, out var substitude))
+		{
+			return ApplySubstitude(arg.ToString(), substitude);
+		}
+		if (arg is IFormattable formattable)
+		{
+			return formattable.ToString(format, null);
+		}
+		return arg.ToString() ?? string.Empty;
 	}
 
-	public static string Format(string format, object obj)
+	private static bool TryGetSubstitude(ReadOnlySpan<char> format, ReadOnlySpan<char> finding, [NotNullWhen(true)] out string output)
 	{
-		return new RuntimeFormatter(format).Format(obj);
+		while (true)
+		{
+			format = format.TrimStart();
+			if (format.Length == 0)
+			{
+				output = null;
+				return false;
+			}
+			ReadOnlySpan<char> readOnlySpan;
+			if (format.StartsWith(finding, StringComparison.OrdinalIgnoreCase))
+			{
+				int length = finding.Length;
+				if (length >= format.Length || format[length] != '=')
+				{
+					throw new ArgumentException("Invalid format " + new string(format));
+				}
+				length++;
+				if (length >= format.Length)
+				{
+					throw new ArgumentException("Invalid format " + new string(format));
+				}
+				char c;
+				if (format[length] == '"' || format[length] == '\'')
+				{
+					c = format[length];
+					length++;
+				}
+				else
+				{
+					c = ' ';
+				}
+				int i;
+				for (i = length; i < format.Length && format[i] != c; i++)
+				{
+				}
+				if (i == format.Length && c != ' ')
+				{
+					throw new ArgumentException("Invalid format " + new string(format));
+				}
+				readOnlySpan = format;
+				output = new string(readOnlySpan[length..i]);
+				return true;
+			}
+			int j;
+			for (j = 0; j < format.Length && format[j] != '='; j++)
+			{
+			}
+			if (j == format.Length)
+			{
+				output = null;
+				return false;
+			}
+			j++;
+			if (j == format.Length)
+			{
+				break;
+			}
+			char c2;
+			if (format[j] == '"' || format[j] == '\'')
+			{
+				c2 = format[j];
+				j++;
+			}
+			else
+			{
+				c2 = ' ';
+			}
+			for (; j < format.Length && format[j] != c2; j++)
+			{
+			}
+			if (j < format.Length && format[j] == c2)
+			{
+				j++;
+			}
+			readOnlySpan = format;
+			format = readOnlySpan[j..];
+		}
+		output = null;
+		return false;
+	}
+
+	internal static string GetPluralSubstitude(int num, ReadOnlySpan<char> format)
+	{
+		if (num < 0)
+		{
+			throw new ArgumentException($"Cannot format {num} to {new string(format)}");
+		}
+		string output;
+		if (num < 10)
+		{
+			switch (num)
+			{
+			case 0:
+				if (TryGetSubstitude(format, "zero", out output))
+				{
+					return output;
+				}
+				break;
+			case 1:
+				if (TryGetSubstitude(format, "one", out output) || TryGetSubstitude(format, "few", out output))
+				{
+					return output;
+				}
+				break;
+			case 2:
+				if (TryGetSubstitude(format, "two", out output) || TryGetSubstitude(format, "few", out output))
+				{
+					return output;
+				}
+				break;
+			default:
+				if (TryGetSubstitude(format, "few", out output))
+				{
+					return output;
+				}
+				break;
+			}
+		}
+		else if (TryGetSubstitude(format, "many", out output))
+		{
+			return output;
+		}
+		if (TryGetSubstitude(format, "other", out output))
+		{
+			return output;
+		}
+		throw new ArgumentException($"Cannot substitude {num} in '{new string(format)}'");
+	}
+
+	internal static string GetSelectSubstitude(string content, ReadOnlySpan<char> format)
+	{
+		if (TryGetSubstitude(format, content, out var output))
+		{
+			return output;
+		}
+		throw new ArgumentException("Cannot substitude " + content + " in '" + new string(format) + "'");
+	}
+
+	internal static bool TryGetSpecialSubstitude(object arg, ReadOnlySpan<char> format, [NotNullWhen(true)] out string substitude)
+	{
+		if (format.StartsWith("plural ", StringComparison.OrdinalIgnoreCase))
+		{
+			if (!(arg is IConvertible convertible))
+			{
+				throw new InvalidOperationException($"Cannot substitude plural format '{new string(format)}' with arg {arg}");
+			}
+			int num = convertible.ToInt32(null);
+			ReadOnlySpan<char> readOnlySpan = format;
+			substitude = GetPluralSubstitude(num, readOnlySpan[7..]);
+			return true;
+		}
+		if (format.StartsWith("select ", StringComparison.OrdinalIgnoreCase))
+		{
+			string text = arg.ToString();
+			if (string.IsNullOrWhiteSpace(text))
+			{
+				throw new InvalidOperationException("Cannot substitude select format '" + new string(format) + "' with empty content");
+			}
+			ReadOnlySpan<char> readOnlySpan = format;
+			substitude = GetSelectSubstitude(text, readOnlySpan[7..]);
+			return true;
+		}
+		substitude = null;
+		return false;
+	}
+
+	internal static string ApplySubstitude(string arg, string substitude)
+	{
+		int num = substitude.IndexOf('%');
+		if (num >= 0)
+		{
+			return substitude[..num] + arg + substitude[(num + 1)..];
+		}
+		return substitude;
 	}
 }

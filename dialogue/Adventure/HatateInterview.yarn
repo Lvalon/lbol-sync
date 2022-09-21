@@ -16,77 +16,75 @@ title: Main
 ---
 <<set $moneyGain to adventureRandom(140, 150)>>
 <<set $hpGain to adventureRandom(30, 35)>>
-<<setAdventure {getAdventureName()}>>
-现在的传播之道 #line:0b93a0e
 <<setAdventureImage "">>
 <<enemyTitle Hatate>>
 <<lEnemyName Hatate>>
-「凭借本小姐搭建的即时新闻平台，终于能抢在文之前发稿了！」 #line:08250c8
+"WIth the help of the Instant Press Platform I built, I can finally get one step ahead of aya!" #line:08250c8
 <<lEnemyName Hatate>>
-「{getPlayerShortName()}小姐，可以接受一下采访吗？」 #line:0fed9a3
--> 【接受采访】回答问题 #line:0ffc3c5
+"Miss {getPlayerName("cs")}, can you do an interview?" #line:0fed9a3
+-> 【Accept】Answer a question. #line:0ffc3c5
     <<optionCard 1 {$newsPositive}>>
     <<optionCard 2 {$newsNegative}>>
     <<optionCard 3 {$newsEntertainment}>>
     <<optionCard 3 {$befuddledLife}>>
     <<optionCard 4 {$newsTidbit}>>
     <<lEnemyName Hatate>>
-    「{getPlayerShortName()}小姐，为什么决定出手解决这次事件呢？」 #line:0f1ab7b
-    -> (no English text) #line:0c26759
+    "Miss {getPlayerName("cs")}, why you decide to step in all these?" #line:0f1ab7b
+    -> 【To Resolve the Incident】Gain |{$newsPositiveName}|. #line:0c26759
         <<lEnemyName Hatate>>
-        「……如此高尚的追求！我一定大力宣传」 #line:093187e
-        {getPlayerName()}被添油加醋后的义举开始在幻想乡传扬 #line:0e860d0
+        "Such a noble pursuit! I will definitely promote it." #line:093187e
+        {getPlayerName("c")}'s righteous deed begins to spread in Gensokyo after Hatate added some 'details'. #line:0e860d0
         <<gainCards {$newsPositive}>>
-    -> 【当然是钱】获得|{$newsNegativeName}|，获得 {$moneyGain} 点<sprite="Point" name="Gold"> #line:01f1aca
+    -> 【For Money of Course】Gain |{$newsNegativeName}|, gain {$moneyGain} <sprite="Point" name="Gold">. #line:01f1aca
         <<lEnemyName Hatate>>
-        「真是遵从欲望啊。那么作为答谢，还请收下这通告费吧」 #line:0e688d4
+        "Following desires, didn't you? Then, as a thank you, please accept this appearance fee." #line:0e688d4
         <<gainMoney {$moneyGain}>>
-        坊间流传着{getPlayerName()}打算找到辉夜秘宝并变卖的消息 #line:02a8586
+        Rumors are circulating that {getPlayerName("c")} intends to find and sell the secret treasure of Kaguya. #line:02a8586
         <<gainCards {$newsNegative}>>
-    -> (no English text) #line:018ba4d
+    -> 【Don't Know Either】Gain |{$newsEntertainmentName}|, Curse:|{$befuddledLifeName}|. #line:018ba4d
         <<lEnemyName Hatate>>
-        「在毫无动机的情况下退治这么多无辜人士，不愧是{getPlayerShortName()}啊」 #line:02ca266
+        "Expelling so many innocent people without motives, classic {getPlayerName("cs")}." #line:02ca266
         <<gainCards {$newsEntertainment}>>
         <<if getPlayerId() == "Reimu">>
             <<lPlayerName>>
-            (no English text) #line:0d732ae
+            "This is the way of life of a shrine maiden~" #line:0d732ae
         <<elseif getPlayerId() == "Marisa">>
             <<lPlayerName>>
-            (no English text) #line:07db480
+            "Talk about motivation...... Why I am here agian?" #line:07db480
         <<elseif getPlayerId() == "Sakuya">>
             <<lPlayerName>>
-            (no English text) #line:0baf5e6
+            (To satisfy Missy's desire for |Spacesuit|, can't be considered as a sufficient motive, right?) #line:0baf5e6
         <<else>>
             <<lPlayerName>>
-            「动机啊……话说我今天为啥出门来着？」 #line:062320e
+            "Talk about motivation...... Why I am here agian?" #line:062320e
         <<endif>>
         <<gainCards {$befuddledLife}>>
-    -> 【因为辉夜】获得|{$newsTidbitName}|，恢复 {$hpGain} 点生命 #line:0680a62
+    -> 【For Kaguya】Gain |{$newsTidbitName}|, heal {$hpGain} life. #line:0680a62
         <<lEnemyName Hatate>>
-        「{getPlayerShortName()}在采访中坦言自己和辉夜小姐的深厚友谊，这究竟是——」 #line:0db4c31
+        "{getPlayerName("cs")} confessed in the interview about her deep friendship with Miss Kaguya, which is exactly-" #line:0db4c31
         <<gainCards {$newsTidbit}>>
-        {getPlayerName()}感到胸口有一股暖意流过 #line:08f2904
+        {getPlayerName("c")} feels a warmth flowing through chest for no reason. #line:08f2904
         <<heal {$hpGain}>>
--> 【拒绝采访】无事发生 #line:0b1bfc1
+-> 【Refuse】Nothing happens. #line:0b1bfc1
     <<if getPlayerId() == "Reimu">>
         <<lPlayerName>>
-        (no English text) #line:0008753
+        "No need, no one will take the news of tengu seriously." #line:0008753
         <<lEnemyName Hatate>>
-        (no English text) #line:00c1894
+        "Do you not have a phone?" #line:00c1894
     <<elseif getPlayerId() == "Marisa">>
         <<lPlayerName>>
-        (no English text) #line:01787e7
+        "No, I don't want to be an |Internet| celebrity." #line:01787e7
         <<lEnemyName Hatate>>
-        (no English text) #line:02eb648
+        "Better famous than not famous~" #line:02eb648
     <<elseif getPlayerId() == "Sakuya">>
         <<lPlayerName>>
-        (no English text) #line:0cae6fa
+        "I've got plenty work to be done. Excuse me." #line:0cae6fa
         <<lEnemyName Hatate>>
-        (no English text) #line:0bfa22a
+        "Is this what women in the workplace are like?" #line:0bfa22a
     <<else>>
         <<lPlayerName>>
-        「不必了，你们天狗的报道也不会有人认真看的」 #line:070965c
+        "No need, no one will take the news of tengu seriously." #line:070965c
         <<lEnemyName Hatate>>
-        「那只是因为你没有手机吧！」 #line:0fe3a32
+        "Do you not have a phone?" #line:0fe3a32
     <<endif>>
 ===

@@ -5,6 +5,7 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
+using LBoL.EntityLib.Cards.Neutral.NoColor;
 
 namespace LBoL.EntityLib.Cards.Character.Sakuya;
 
@@ -13,6 +14,7 @@ public sealed class SakuyaSleep : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return new GainManaAction(Mana);
+		yield return new AddCardsToHandAction(Library.CreateCard<PManaCard>());
+		yield return new RequestEndPlayerTurnAction();
 	}
 }

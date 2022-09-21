@@ -97,6 +97,11 @@ public sealed class DamageAction : BattleAction
 		return new DamageAction(target, target, DamageInfo.HpLose(life), gunName);
 	}
 
+	public static DamageAction Reaction(Unit target, int damage, string gunName = "Instant")
+	{
+		return new DamageAction(target, target, DamageInfo.Reaction(damage), gunName);
+	}
+
 	public override BattleAction SetCause(ActionCause cause)
 	{
 		base.SetCause(cause);

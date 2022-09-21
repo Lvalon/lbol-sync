@@ -59,6 +59,7 @@ public sealed class BambooForest : NormalStageBase
 			typeof(KeineSales),
 			typeof(NazrinDetect),
 			typeof(AssistKagerou),
+			typeof(ParseeJealousy),
 			typeof(KaguyaVersusMokou),
 			typeof(KogasaSpook),
 			typeof(MikeInvest),

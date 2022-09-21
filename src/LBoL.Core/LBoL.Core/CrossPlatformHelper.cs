@@ -141,7 +141,7 @@ public static class CrossPlatformHelper
 		value.Free();
 		if (list.Count > 1)
 		{
-			Debug.LogError("Multiple Window Exists");
+			UnityEngine.Debug.LogError("Multiple Window Exists");
 		}
 		return list.FirstOrDefault();
 	}
@@ -157,12 +157,12 @@ public static class CrossPlatformHelper
 		{
 			if (!SetWindowText(mainWindow, title))
 			{
-				Debug.LogError($"Failed to set window title: last error = {Marshal.GetLastWin32Error()}");
+				UnityEngine.Debug.LogError($"Failed to set window title: last error = {Marshal.GetLastWin32Error()}");
 			}
 		}
 		else
 		{
-			Debug.LogError($"Failed to get active window: last error = {Marshal.GetLastWin32Error()}");
+			UnityEngine.Debug.LogError($"Failed to get active window: last error = {Marshal.GetLastWin32Error()}");
 		}
 	}
 }

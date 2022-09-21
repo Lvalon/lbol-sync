@@ -9,13 +9,11 @@ public abstract class Intention
 {
 	public abstract IntentionType Type { get; }
 
-	[LocalizeProperty(Name = "Name")]
-	protected string BaseName { get; set; }
+	protected string BaseName => LocalizeProperty("Name");
 
 	public virtual string Name => BaseName;
 
-	[LocalizeProperty(Name = "Description", IsDecorated = true)]
-	protected string BaseDescription { get; set; }
+	protected string BaseDescription => LocalizeProperty("Description", decorated: true);
 
 	public virtual string Description => BaseDescription;
 
@@ -25,9 +23,9 @@ public abstract class Intention
 
 	public event Action Activating;
 
-	public void Relocalize()
+	protected string LocalizeProperty(string key, bool decorated = false, bool required = true)
 	{
-		TypeFactory<Intention>.Localize(this);
+		return TypeFactory<Intention>.LocalizeProperty(GetType().Name, key, decorated, required);
 	}
 
 	internal Intention SetSource(EnemyUnit unit)

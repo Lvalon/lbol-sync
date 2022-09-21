@@ -2,7 +2,7 @@ using System;
 
 namespace LBoL.Core.Stations;
 
-public class ShopItem<T> where T : GameEntity
+public sealed class ShopItem<T> where T : GameEntity
 {
 	private readonly WeakReference<GameRunController> _gameRun;
 
@@ -21,8 +21,6 @@ public class ShopItem<T> where T : GameEntity
 			return (int)(target.ShopPriceMultiplier * (float)_basePrice);
 		}
 	}
-
-	public bool CanBuy { get; internal set; } = true;
 
 	public bool IsSoldOut { get; internal set; }
 

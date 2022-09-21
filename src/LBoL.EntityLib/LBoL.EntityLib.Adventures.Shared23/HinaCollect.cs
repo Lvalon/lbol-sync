@@ -19,8 +19,8 @@ public sealed class HinaCollect : Adventure
 		}
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("yes", "")]
+	[UsedImplicitly]
 	public void Yes()
 	{
 		GameRun.RemoveDeckCards(GameRun.BaseDeckWithOutUnremovable.Where((Card c) => c.CardType == CardType.Misfortune), triggerVisual: true);

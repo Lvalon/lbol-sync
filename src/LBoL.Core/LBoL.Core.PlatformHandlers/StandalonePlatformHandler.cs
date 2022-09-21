@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace LBoL.Core.PlatformHandlers;
 
 public sealed class StandalonePlatformHandler : PlatformHandler
@@ -13,6 +15,21 @@ public sealed class StandalonePlatformHandler : PlatformHandler
 
 	public override void Shutdown()
 	{
+	}
+
+	public override Locale GetDefaultLocale()
+	{
+		CultureInfo cultureInfo = CultureInfo.CurrentCulture;
+		while (!cultureInfo.Equals(CultureInfo.InvariantCulture))
+		{
+			Locale? locale = cultureInfo.Name.TryParseLocaleTag();
+			if (locale.HasValue)
+			{
+				return locale.GetValueOrDefault();
+			}
+			cultureInfo = cultureInfo.Parent;
+		}
+		return Locale.ZhHans;
 	}
 
 	public override string GetUserName()

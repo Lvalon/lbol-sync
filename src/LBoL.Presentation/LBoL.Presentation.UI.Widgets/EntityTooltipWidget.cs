@@ -8,6 +8,7 @@ using LBoL.Core.Cards;
 using LBoL.Core.Helpers;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
+using LBoL.Presentation.I10N;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -176,7 +177,8 @@ public class EntityTooltipWidget : MonoBehaviour
 		}
 		else
 		{
-			text = Library.CreatePlayerUnit(owner).Name + "Tooltip.EntityTitle.Character".Localize();
+			UnitName unitName = UnitNameTable.GetName(owner);
+			text = (L10nManager.Info.PreferShortName ? unitName.ToString("s") : unitName.ToString()) + "Tooltip.EntityTitle.Character".Localize();
 		}
 		SetContent(text, card.Config.Rarity, card.EnumerateCardKeywords(), card.EnumerateDisplayWords(GameMaster.ShowVerboseKeywords), card.FlavorText);
 		float num = 0f;

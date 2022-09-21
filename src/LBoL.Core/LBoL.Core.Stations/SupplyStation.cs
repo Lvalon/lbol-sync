@@ -1,10 +1,11 @@
 using System;
 using LBoL.Core.Adventures;
+using LBoL.Core.SaveData;
 using UnityEngine;
 
 namespace LBoL.Core.Stations;
 
-public class SupplyStation : Station
+public sealed class SupplyStation : Station
 {
 	public override StationType Type => StationType.Supply;
 
@@ -20,5 +21,14 @@ public class SupplyStation : Station
 		}
 		Adventure = Library.CreateAdventure(supplyAdventureType);
 		Adventure.SetStation(this);
+	}
+
+	internal override StationRecord GenerateRecord()
+	{
+		return new StationRecord
+		{
+			Type = StationType.Supply,
+			Adventure = Adventure.GetType().Name
+		};
 	}
 }

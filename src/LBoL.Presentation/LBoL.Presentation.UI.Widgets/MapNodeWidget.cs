@@ -109,8 +109,14 @@ public class MapNodeWidget : MonoBehaviour, IPointerEnterHandler, IEventSystemHa
 		MapNode = mapNode;
 		Status = status;
 		StageLevel = stageLevel;
-		signalImage.fillAmount = ((Status == WidgetStatus.Visited) ? 1 : 0);
-		outerImage.color = ((Status == WidgetStatus.Visiting) ? Color.white : new Color(1f, 1f, 1f, 0f));
+		if (signalImage != null)
+		{
+			signalImage.fillAmount = ((Status == WidgetStatus.Visited) ? 1 : 0);
+		}
+		if (outerImage != null)
+		{
+			outerImage.color = ((Status == WidgetStatus.Visiting) ? Color.white : new Color(1f, 1f, 1f, 0f));
+		}
 		if (Status == WidgetStatus.Passed)
 		{
 			baseImage.color = _passedColor;

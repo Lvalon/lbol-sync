@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -10,11 +11,13 @@ namespace LBoL.Core.Dialogs;
 
 public class DialogRunner
 {
+	private readonly string _name;
+
 	private readonly Program _program;
 
 	private readonly Dialogue _dialogue;
 
-	private readonly IDictionary<string, string> _stringTable;
+	private IDictionary<string, string> _stringTable;
 
 	private bool _complete;
 
@@ -22,17 +25,23 @@ public class DialogRunner
 
 	public IVariableStorage VariableStorage { get; }
 
-	public static async UniTask<DialogRunner> Load(string name, IVariableStorage storage, Yarn.Library library)
+	public static async UniTask<DialogRunner> LoadAsync(string name, IVariableStorage storage, Yarn.Library library)
 	{
 		DialogProgram data = await Addressables.LoadAssetAsync<DialogProgram>("Dialogs/" + name + ".yarn");
 		Dictionary<string, string> stringTable = await Localization.LoadFileAsync<string>("Dialogs/" + name);
-		DialogRunner result = new DialogRunner(data.bytes, stringTable, storage, library);
+		DialogRunner result = new DialogRunner(name, data.bytes, stringTable, storage, library);
 		Addressables.Release(data);
 		return result;
 	}
 
-	private DialogRunner(byte[] byteCode, IDictionary<string, string> stringTable, IVariableStorage variableStorage, Yarn.Library library)
+	public async UniTask ReloadLocalizationAsync()
 	{
+		_stringTable = await Localization.LoadFileAsync<string>("Dialogs/" + _name);
+	}
+
+	private DialogRunner(string name, byte[] byteCode, IDictionary<string, string> stringTable, IVariableStorage variableStorage, Yarn.Library library)
+	{
+		_name = name;
 		_program = Program.Parser.ParseFrom(byteCode);
 		VariableStorage = variableStorage ?? new MemoryVariableStore();
 		_dialogue = new Dialogue(VariableStorage)
@@ -40,7 +49,7 @@ public class DialogRunner
 			LanguageCode = Localization.CurrentLocale.ToAlpha2Name(),
 			LineHandler = (Line line) =>
 			{
-				CurrentPhase = new DialogLinePhase(LocalizeLine(line));
+				CurrentPhase = new DialogLinePhase(line);
 			},
 			CommandHandler = (Command command) =>
 			{
@@ -48,8 +57,7 @@ public class DialogRunner
 			},
 			OptionsHandler = (OptionSet options) =>
 			{
-				IEnumerable<DialogOption> source = options.Options.Select((OptionSet.Option o) => new DialogOption(o.ID, LocalizeLine(o.Line), o.IsAvailable));
-				CurrentPhase = new DialogOptionsPhase(source.ToArray());
+				CurrentPhase = new DialogOptionsPhase(options.Options.Select((OptionSet.Option o) => new DialogOption(o.Line, o.ID, o.IsAvailable)));
 			},
 			DialogueCompleteHandler = () =>
 			{
@@ -76,14 +84,22 @@ public class DialogRunner
 		_dialogue.AddProgram(_program);
 	}
 
-	private string LocalizeLine(Line line)
+	internal string LocalizeLine(string lineId, object[] args)
 	{
-		if (!_stringTable.TryGetValue(line.ID, out var value))
+		if (!_stringTable.TryGetValue(lineId, out var value))
 		{
-			return _program.Name + "." + line.ID;
+			return _program.Name + "." + lineId;
 		}
-		string line2 = string.Format(value, line.Substitutions.Cast<object>().ToArray());
-		return StringDecorator.Decorate(_dialogue.ParseMarkup(line2).Text);
+		try
+		{
+			value = value.SequenceFormat(args);
+		}
+		catch (Exception ex)
+		{
+			Debug.LogError("[Localization] failed to format " + value + ": " + ex.Message);
+			value = "<Error>";
+		}
+		return StringDecorator.Decorate(_dialogue.ParseMarkup(value).Text);
 	}
 
 	public IEnumerable<DialogPhase> Phases([MaybeNull] string startNode = null)

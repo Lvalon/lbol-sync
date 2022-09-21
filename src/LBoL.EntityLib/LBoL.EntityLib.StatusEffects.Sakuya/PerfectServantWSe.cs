@@ -3,7 +3,6 @@ using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.Core;
-using LBoL.Core.Attributes;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
@@ -18,9 +17,7 @@ public sealed class PerfectServantWSe : StatusEffect
 	[UsedImplicitly]
 	public ManaGroup Anys => ManaGroup.Anys(Level);
 
-	[LocalizeProperty(IsDecorated = true)]
-	[UsedImplicitly]
-	private string ExtraDescription { get; set; }
+	private string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
 
 	protected override string GetBaseDescription()
 	{

@@ -16,10 +16,14 @@ public class DialogFunctions
 {
 	private readonly GameRunController _gameRun;
 
-	[UsedImplicitly]
 	[DialogFunction("escape")]
+	[UsedImplicitly]
 	public static string Escape(string s)
 	{
+		if (string.IsNullOrWhiteSpace(s))
+		{
+			return "\"" + s + "\"";
+		}
 		if (s.All((char c2) => !char.IsControl(c2) && !char.IsWhiteSpace(c2) && c2 != '\\' && c2 != '"'))
 		{
 			return s;
@@ -45,25 +49,11 @@ public class DialogFunctions
 		return GetGameRun().Player.Id;
 	}
 
-	[UsedImplicitly]
 	[DialogFunction("getPlayerName")]
-	public string GetPlayerName()
-	{
-		return GetGameRun().Player.NarrativeName;
-	}
-
 	[UsedImplicitly]
-	[DialogFunction("getPlayerShortName")]
-	public string GetPlayerShortName()
+	public string GetPlayerName(string format)
 	{
-		return GetGameRun().Player.NarrativeShortName;
-	}
-
-	[DialogFunction("getPlayerFullName")]
-	[UsedImplicitly]
-	public string GetPlayerFullName()
-	{
-		return GetGameRun().Player.NarrativeFullName;
+		return GetGameRun().Player.GetName().ToString(format);
 	}
 
 	[DialogFunction("hasClearBonus")]
@@ -87,8 +77,8 @@ public class DialogFunctions
 		return GetGameRun().Difficulty == GameDifficulty.Normal;
 	}
 
-	[UsedImplicitly]
 	[DialogFunction("isHard")]
+	[UsedImplicitly]
 	public bool IsHard()
 	{
 		return GetGameRun().Difficulty == GameDifficulty.Hard;
@@ -101,22 +91,22 @@ public class DialogFunctions
 		return GetGameRun().Difficulty == GameDifficulty.Lunatic;
 	}
 
-	[UsedImplicitly]
 	[DialogFunction("hasExhibit")]
+	[UsedImplicitly]
 	public bool HasExhibit(string id)
 	{
 		return GetGameRun().Player.HasExhibit(id);
 	}
 
-	[UsedImplicitly]
 	[DialogFunction("hasTrueEndProvider")]
+	[UsedImplicitly]
 	public bool HasTrueEndProvider()
 	{
 		return GetGameRun().TrueEndingProviders.NotEmpty();
 	}
 
-	[UsedImplicitly]
 	[DialogFunction("trueEndProviderName")]
+	[UsedImplicitly]
 	public string TrueEndProviderName()
 	{
 		return GetGameRun().TrueEndingProviders.First().Name;
@@ -140,8 +130,8 @@ public class DialogFunctions
 		return false;
 	}
 
-	[UsedImplicitly]
 	[DialogFunction("getMoney")]
+	[UsedImplicitly]
 	public int GetMoney()
 	{
 		return GetGameRun().Money;
@@ -210,15 +200,15 @@ public class DialogFunctions
 		return adventure2.GetType().Name;
 	}
 
-	[UsedImplicitly]
 	[DialogFunction("getStageLevel")]
+	[UsedImplicitly]
 	public int GetStageLevel()
 	{
 		return GetGameRun().CurrentStage.Level;
 	}
 
-	[UsedImplicitly]
 	[DialogFunction("getStationLevel")]
+	[UsedImplicitly]
 	public int GetStationLevel()
 	{
 		return GetGameRun().CurrentStation.Level;
@@ -268,7 +258,7 @@ public class DialogFunctions
 		{
 			array[i] = parameters[i].ParameterType;
 		}
-		array[array.Length - 1] = methodInfo.ReturnType;
+		array[^1] = methodInfo.ReturnType;
 		return Expression.GetDelegateType(array);
 	}
 }

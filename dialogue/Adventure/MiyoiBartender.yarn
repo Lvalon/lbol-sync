@@ -14,63 +14,61 @@
 title: Main
 ---
 <<set $moenyGain to 800>>
-<<setAdventure {getAdventureName()}>>
-孤独的品酒师 #line:009704d
 <<setAdventureImage "">>
-{getPlayerShortName()}误入深夜的|蚕食鲵吞亭|，浓重的酒气铺面而来…… #line:0c9cdfa
+{getPlayerName("cs")} steps into the Sanshoku Geidontei, the heavy smell of alcohol is spreading...… #line:0c9cdfa
 <<enemyTitle Miyoi>>
 <<lEnemyName Miyoi>>
-「{getPlayerShortName()}小姐，快进来！这次想来点什么呢？」 #line:0c66585
+"Miss {getPlayerName("cs")}, come on in! May I take your order please?" #line:0c66585
 <<lPlayerName>>
-「（鲵吞亭……晚上好像是面向妖怪开放的来着）」 #line:0868bad
+(Sanshoku Geidontei...…It opens to youkai at night.) #line:0868bad
 <<optionExhibit 1 {$jingQiXi}>>
 <<optionCard 2 {$drunk}>>
 <<optionRandomExhibit 3 {$randomExhibit}>>
 <<optionActive 4 false>>
--> 【要一升酒】获得展品|{$jingQiXiName}|，从牌库中移除一张牌 #line:061da42
+-> 【Take One Liter】Get exhibit |{$jingQiXiName}|, remove a card from the deck. #line:061da42
     <<lPlayerName>>
-    「上次文喝的那个特色酒叫什么，给我也来一份！」 #line:096d262
+    "That special wine that Aya drank last time, give me one too!" #line:096d262
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Miyoi>>
-    「欸欸欸——{getPlayerShortName()}小姐真的可以吗？」 #line:0da2517
+    "Wow, are you sure Miss {getPlayerName("cs")}?" #line:0da2517
     <<gainExhibit {$jingQiXi}>>
     <<lPlayerName>>
-    「唔……这么大量？！但是大家都看着我，已经不能回头了！」 #line:05ad143
+    "Er......that much?!But everybody is looking at me, there is no turning back!" #line:05ad143
     <<uiSound Wine>>
-    （{getPlayerShortName()}终于喝完了|鲸之气息|，但因为酒的效力，把结账和一件重要的事情也忘了） #line:0c7c734
+    （{getPlayerName("cs")} finally drinks up all |the Breath of Whale|, but she forgets the checkout and an important thing because of the wine.） #line:0c7c734
     <<varLine desc2>>
-    忘记了什么来着……？从牌库中移除一张牌 #line:0269654
+    Can't remember it...... Choose one card to remove. #line:0269654
     <<removeDeckCard {escape($desc2)}>>
--> (no English text) #line:018cd9a
+-> 【Compete Capacity for Alchol】Get  {$moenyGain} <sprite="Point" name="Gold"> and two curse cards |{$drunkName}|. #line:018cd9a
     <<lPlayerName>>
-    「萃香，怎么回事？从刚开始就一副很看不起人的眼神」 #line:0c77879
+    "What's up, Suika? You want to drink me under the table?" #line:0c77879
     <<enemyTitle Suika>>
     <<lEnemyName Suika>>
-    「怎么啦{getPlayerShortName()}，一杯倒小姐也想挑战我吗？」 #line:0b95170
+    "What's up, {getPlayerName("cs")}? Miss drunk-in-one-cup dares to challenge me?" #line:0b95170
     <<crossfadeAdventureImage "2" 0.2>>
-    周围的妖怪开始起哄，好事者还在押宝这次拼酒对决的胜者。 #line:00d22c7
+    Surrounding Youkai are shouting to turn up the heat, someone even starts to bet on the winner of the drink duel. #line:00d22c7
     <<uiSound Wine>>
     <<enemyTitle Suika>>
-    「你这是在养鲸鱼吗？还不够！」 #line:0bdfac4
+    "Keeping a whale inside your cup huh? There is too much Left!" #line:0bdfac4
     <<gainCards {$drunk}>>
     <<uiSound Wine>>
     <<lPlayerName>>
-    「这是我的绝技，深海炸弹呀！」 #line:0064f30
+    "Behold my ultimate skill, the Depth Charge!" #line:0064f30
     <<gainCards {$drunk}>>
     <<crossfadeAdventureImage "3" 0.2>>
-    爆发未有过的斗志，{getPlayerShortName()}赢下了对决和奖金。\n但，这一切值得吗？ #line:0c29c84
+    Bursting with unprecedented fighting spirit, {getPlayerName("cs")} wins the duel and the prize.\nWas it worth it? #line:0c29c84
     <<gainMoney {$moenyGain}>>
--> 【小酌一口】与一组随机敌人战斗，获得一件随机稀有展品 <<if !$isSentinel>> #line:0bea743
+-> 【Take A Sip】Fight a random group of enemies and get a random Rare exhibit. <<if !$isSentinel>> #line:0bea743
     <<lPlayerName>>
-    「来都来了，老样子来一杯，钱先赊着哦~」 #line:05203c5
+    "Well, the same old drink. Put the bill one the cuff, won't you?" #line:05203c5
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Miyoi>>
-    「欸欸——上个月的酒钱还没有结清哇」 #line:0862f2d
+    "Hey-you still owe me last month's bill." #line:0862f2d
     <<crossfadeAdventureImage "4" 0.2>>
     <<uiSound Wine>>
     <<lPlayerName>>
-    「可恶，一杯酒下肚就犯……困了……」 #line:015f1aa
-    （睡梦中，{getPlayerShortName()}感受到了嫌疑人的存在！） #line:024e390
+    "Come on, why am I feeling a tipsy after one......glass......." #line:015f1aa
+    (In the dream, {getPlayerName("cs")} senses the suspect's presence!) #line:024e390
     <<hideBackground>>
     <<setAdventureImage "2" 2 1.0>>
     <<bgmElite>>
@@ -78,16 +76,16 @@ title: Main
     <<bgmStage>>
     <<setVisible true>>
     <<lPlayerName>>
-    「如此强大的幻觉，你是不是在酒里添加了杂质！」 #line:0e46351
+    "Such a powerful illusion, what did you add in the wine!" #line:0e46351
     <<lEnemyName Miyoi>>
-    「呜哇！请收下这个保守秘密」 #line:0b0300d
+    "Ah! please keep it secret." #line:0b0300d
     <<optionExhibit 1 {$randomExhibit}>>
-    -> (no English text) #line:0b3a02b
+    -> 【Accept】Get exhibit |{$randomExhibitName}|. #line:0b3a02b
         <<gainExhibit {$randomExhibit}>>
         <<lPlayerName>>
-        「这才叫会做生意，下次我还来哦~」 #line:0bd13e0
-    -> 【拒绝】无事发生 #line:0d8166c
+        "That's how you do business. I'll come back next time~" #line:0bd13e0
+    -> 【Refuse】Nothing happens. #line:0d8166c
         <<lPlayerName>>
-        「不要了，莫不是又要害我」 #line:01b5a50
--> 【无效】已获取所有符合条件的展品 <<if $isSentinel>> #line:0ea1dc5
+        "No, you're not going to fool me again." #line:01b5a50
+-> 【Invalid】All eligible exhibits have been acquired. <<if $isSentinel>> #line:0ea1dc5
 ===

@@ -11,7 +11,22 @@ public sealed class TempFirepowerNegative : StatusEffect, IOpposing<TempFirepowe
 	protected override void OnAdded(Unit unit)
 	{
 		HandleOwnerEvent(unit.DamageDealing, OnDamageDealing);
+		if (unit is PlayerUnit)
+		{
+			HandleOwnerEvent(unit.TurnEnded, (UnitEventArgs _) =>
+			{
+				React(new RemoveStatusEffectAction(this));
+			});
+			return;
+		}
 		HandleOwnerEvent(unit.TurnEnded, (UnitEventArgs _) =>
+		{
+			if (unit.HasStatusEffect<ExtraTurn>())
+			{
+				React(new RemoveStatusEffectAction(this));
+			}
+		});
+		HandleOwnerEvent(Battle.RoundEnded, (GameEventArgs _) =>
 		{
 			React(new RemoveStatusEffectAction(this));
 		});

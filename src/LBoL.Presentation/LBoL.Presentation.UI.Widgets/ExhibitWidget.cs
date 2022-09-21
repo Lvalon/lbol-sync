@@ -29,8 +29,6 @@ public class ExhibitWidget : MonoBehaviour
 
 	private CanvasGroup _canvasGroup;
 
-	private bool _initialized;
-
 	private bool _changed;
 
 	private Exhibit _exhibit;
@@ -133,36 +131,29 @@ public class ExhibitWidget : MonoBehaviour
 	{
 		if (_exhibit != null)
 		{
-			_exhibit.Relocalize();
 			_changed = true;
 		}
 	}
 
 	private void OnDestroy()
 	{
-		if (_initialized)
+		if (_exhibit != null)
 		{
-			if (_exhibit != null)
-			{
-				_exhibit.PropertyChanged -= OnPropertyChanged;
-				_exhibit.Activating -= OnActivating;
-			}
-			DOTween.Kill(_canvasGroup);
+			_exhibit.PropertyChanged -= OnPropertyChanged;
+			_exhibit.Activating -= OnActivating;
 		}
+		DOTween.Kill(_canvasGroup);
 	}
 
 	private void OnActivating()
 	{
-		if (_initialized)
+		DOTween.Kill(_canvasGroup, complete: true);
+		_canvasGroup.DOFade(0f, 0.1f).SetLoops(6, LoopType.Yoyo);
+		if (_exhibit.Battle != null)
 		{
-			DOTween.Kill(_canvasGroup, complete: true);
-			_canvasGroup.DOFade(0f, 0.1f).SetLoops(6, LoopType.Yoyo);
-			if (_exhibit.Battle != null)
-			{
-				ExhibitActivating exhibitActivating = Object.Instantiate(activatingParticle, GameDirector.Player.EffectRoot);
-				exhibitActivating.OnPropertyChanged(_exhibit);
-				Object.Destroy(exhibitActivating.gameObject, 2f);
-			}
+			ExhibitActivating exhibitActivating = Object.Instantiate(activatingParticle, GameDirector.Player.EffectRoot);
+			exhibitActivating.OnPropertyChanged(_exhibit);
+			Object.Destroy(exhibitActivating.gameObject, 2f);
 		}
 	}
 

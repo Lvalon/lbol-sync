@@ -71,6 +71,12 @@ public sealed class StatusEffectConfig
 		this.SFX = SFX;
 	}
 
+	public static IReadOnlyList<StatusEffectConfig> AllConfig()
+	{
+		ConfigDataManager.Initialize();
+		return Array.AsReadOnly(_data);
+	}
+
 	public static StatusEffectConfig FromId(string Id)
 	{
 		ConfigDataManager.Initialize();

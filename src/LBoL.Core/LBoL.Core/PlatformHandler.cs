@@ -8,6 +8,8 @@ public abstract class PlatformHandler
 
 	public abstract void Shutdown();
 
+	public abstract Locale GetDefaultLocale();
+
 	public abstract string GetUserName();
 
 	public abstract string GetLocalSettingsFolder();

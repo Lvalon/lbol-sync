@@ -24,16 +24,10 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 	private CanvasGroup canvasGroup;
 
 	[SerializeField]
-	private TextMeshProUGUI skillName;
-
-	[SerializeField]
 	private Image skillImage;
 
 	[SerializeField]
-	private TextMeshProUGUI charge;
-
-	[SerializeField]
-	private TextMeshProUGUI power;
+	private TextMeshProUGUI powerText;
 
 	[SerializeField]
 	private Image gauge1;
@@ -64,7 +58,7 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 
 	private UltimateSkillTooltipSource _descriptionTs;
 
-	private int _currentPowerLevel;
+	private int _currentPower;
 
 	private bool _pendingUse;
 
@@ -73,6 +67,75 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 	private bool _shown;
 
 	public override PanelLayer Layer => PanelLayer.Base;
+
+	private int CurrentPower
+	{
+		get
+		{
+			return _currentPower;
+		}
+		set
+		{
+			int powerPerLevel = GameRun.Player.PowerPerLevel;
+			int num = _currentPower / powerPerLevel;
+			_currentPower = value;
+			int num2 = _currentPower / powerPerLevel;
+			int num3 = _currentPower % powerPerLevel;
+			Image image = gauge2;
+			image.fillAmount = num2 switch
+			{
+				0 => 0f, 
+				1 => (float)num3 / (float)powerPerLevel, 
+				2 => 1f, 
+				_ => 1f, 
+			};
+			Image image2 = gauge1;
+			float fillAmount = ((num2 != 0) ? 1f : ((float)num3 / (float)powerPerLevel));
+			image2.fillAmount = fillAmount;
+			if (num != num2)
+			{
+				if (num2 > num)
+				{
+					ParticleSystem[] componentsInChildren = lightParticle.GetComponentsInChildren<ParticleSystem>();
+					for (int i = 0; i < componentsInChildren.Length; i++)
+					{
+						ParticleSystem.MainModule main = componentsInChildren[i].main;
+						main.startColor = ((num2 == 1) ? gauge1LightColor : gauge2LightColor);
+					}
+					lightParticle.Play(withChildren: true);
+					if (num2 == 1)
+					{
+						fireParticle1.Play(withChildren: true);
+					}
+					if (num2 == 2)
+					{
+						fireParticle1.Stop(withChildren: true);
+						fireParticle2.Play(withChildren: true);
+					}
+					AudioManager.PlayUi("UltCanUse" + num2);
+				}
+				else
+				{
+					if (num == 1)
+					{
+						fireParticle1.Stop(withChildren: true);
+					}
+					if (num == 2)
+					{
+						fireParticle1.Play(withChildren: true);
+						fireParticle2.Stop(withChildren: true);
+					}
+				}
+			}
+			Color color = num2 switch
+			{
+				1 => gauge1FontColor, 
+				2 => gauge2FontColor, 
+				_ => Color.white, 
+			};
+			powerText.text = "<color=#" + ColorUtility.ToHtmlStringRGB(color) + ">" + _currentPower + " </color>/ " + powerPerLevel;
+		}
+	}
 
 	public bool IsShown
 	{
@@ -89,6 +152,7 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 
 	public void Awake()
 	{
+		_currentPower = 0;
 		canvasGroup.alpha = 0f;
 		_descriptionTs = skillImage.gameObject.AddComponent<UltimateSkillTooltipSource>();
 		IsShown = false;
@@ -100,7 +164,6 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 	{
 		UltimateSkill us = GameRun.Player.Us;
 		_descriptionTs.Skill = us;
-		skillName.text = us.Name;
 		Sprite sprite = ResourcesHelper.TryGetSprite<UltimateSkill>(us.Id);
 		if (sprite != null)
 		{
@@ -197,6 +260,14 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 		OnPowerChanged();
 	}
 
+	public void UseUsFromKey()
+	{
+		if (_interactable)
+		{
+			UltimateSkillButtonClicked();
+		}
+	}
+
 	private void UltimateSkillButtonClicked()
 	{
 		if (_pendingUse || !Battle.Player.IsInTurn)
@@ -281,109 +352,16 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 			IsShown = true;
 			canvasGroup.DOFade(1f, 0.2f);
 		}
-		PlayerUnit player = GameRun.Player;
-		float num = (float)player.PowerRemainder / (float)player.PowerPerLevel;
-		charge.text = player.PowerLevel + " / " + player.MaxPowerLevel;
-		Image image = gauge1;
-		Color white = Color.white;
-		if (_currentPowerLevel < player.PowerLevel)
-		{
-			ParticleSystem[] componentsInChildren = lightParticle.GetComponentsInChildren<ParticleSystem>();
-			for (int i = 0; i < componentsInChildren.Length; i++)
-			{
-				ParticleSystem.MainModule main = componentsInChildren[i].main;
-				main.startColor = ((player.PowerLevel > 1) ? gauge2LightColor : gauge1LightColor);
-			}
-			lightParticle.Play();
-		}
-		if (player.PowerLevel >= 1)
-		{
-			image.fillAmount = 1f;
-			image = gauge2;
-			white = gauge1FontColor;
-		}
-		else
-		{
-			gauge2.fillAmount = 0f;
-		}
-		if (player.PowerLevel >= 2)
-		{
-			white = gauge2FontColor;
-			num = 1f;
-		}
+		int power = GameRun.Player.Power;
 		if (instant)
 		{
-			image.fillAmount = num;
-			int i = player.PowerLevel;
-			if (i < 2)
-			{
-				switch (i)
-				{
-				case 1:
-					if (!fireParticle1.isPlaying)
-					{
-						fireParticle1.Play();
-						fireParticle2.Stop();
-					}
-					break;
-				case 0:
-					fireParticle1.Stop();
-					fireParticle2.Stop();
-					break;
-				}
-			}
-			else if (!fireParticle2.isPlaying)
-			{
-				fireParticle2.Play();
-				fireParticle1.Stop();
-			}
+			CurrentPower = power;
+			return;
 		}
-		else
+		DOTween.To(() => CurrentPower, (int value) =>
 		{
-			image.DOFillAmount(num, 0.6f).SetEase(Ease.OutSine).SetAutoKill(autoKillOnCompletion: true)
-				.SetUpdate(isIndependentUpdate: true)
-				.OnComplete(() =>
-				{
-					int powerLevel = player.PowerLevel;
-					if (powerLevel < 2)
-					{
-						switch (powerLevel)
-						{
-						case 1:
-							if (!fireParticle1.isPlaying)
-							{
-								fireParticle1.Play();
-								fireParticle2.Stop();
-							}
-							break;
-						case 0:
-							fireParticle1.Stop();
-							fireParticle2.Stop();
-							break;
-						}
-					}
-					else if (!fireParticle2.isPlaying)
-					{
-						fireParticle2.Play();
-						fireParticle1.Stop();
-					}
-				});
-			int num2 = 0;
-			if (player.PowerLevel >= 2 && _currentPowerLevel < 2)
-			{
-				num2 = 2;
-			}
-			else if (player.PowerLevel >= 1 && _currentPowerLevel < 1)
-			{
-				num2 = 1;
-			}
-			if (num2 > 0)
-			{
-				AudioManager.PlayUi("UltCanUse" + num2);
-			}
-		}
-		power.text = "<color=#" + ColorUtility.ToHtmlStringRGB(white) + ">" + player.Power + " </color>/ " + player.PowerPerLevel;
-		_currentPowerLevel = player.PowerLevel;
+			CurrentPower = value;
+		}, power, 1f);
 	}
 
 	public void OnPointerEnter(PointerEventData eventData)

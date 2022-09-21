@@ -35,9 +35,13 @@ public class BattleController
 
 	private readonly List<Card> _turnDrawHistory = new List<Card>();
 
-	private readonly List<Card> _turnCardHistory = new List<Card>();
+	private readonly List<Card> _turnDiscardHistory = new List<Card>();
 
-	private readonly List<Card> _battleCardHistory = new List<Card>();
+	private readonly List<Card> _turnExileHistory = new List<Card>();
+
+	private readonly List<Card> _turnCardUsageHistory = new List<Card>();
+
+	private readonly List<Card> _battleCardUsageHistory = new List<Card>();
 
 	private int _cardInstanceId = 1000;
 
@@ -89,9 +93,13 @@ public class BattleController
 
 	public IReadOnlyList<Card> TurnDrawHistory => _turnDrawHistory.AsReadOnly();
 
-	public IReadOnlyList<Card> TurnCardHistory => _turnCardHistory.AsReadOnly();
+	public IReadOnlyList<Card> TurnDiscardHistory => _turnDiscardHistory.AsReadOnly();
 
-	public IReadOnlyList<Card> BattleCardHistory => _battleCardHistory.AsReadOnly();
+	public IReadOnlyList<Card> TurnExileHistory => _turnExileHistory.AsReadOnly();
+
+	public IReadOnlyList<Card> TurnCardUsageHistory => _turnCardUsageHistory.AsReadOnly();
+
+	public IReadOnlyList<Card> BattleCardUsageHistory => _battleCardUsageHistory.AsReadOnly();
 
 	public int RoundCounter { get; private set; }
 
@@ -287,6 +295,11 @@ public class BattleController
 			.Concat(_exileZone);
 	}
 
+	public IEnumerable<Card> EnumerateAllCardsButExile()
+	{
+		return _drawZone.Concat(_handZone).Concat(_playArea).Concat(_discardZone);
+	}
+
 	public IEnumerable<Card> EnumerateAllCardsButPlayArea()
 	{
 		return _drawZone.Concat(_handZone).Concat(_discardZone).Concat(_exileZone);
@@ -455,6 +468,7 @@ public class BattleController
 			card.OnLeaveHand();
 		}
 		card.Zone = CardZone.Discard;
+		_turnDiscardHistory.Add(card);
 		return CancelCause.None;
 	}
 
@@ -482,6 +496,7 @@ public class BattleController
 			card.OnLeaveHand();
 		}
 		card.Zone = CardZone.Exile;
+		_turnExileHistory.Add(card);
 		return CancelCause.None;
 	}
 
@@ -701,7 +716,9 @@ public class BattleController
 	internal void EndPlayerTurn()
 	{
 		_turnDrawHistory.Clear();
-		_turnCardHistory.Clear();
+		_turnDiscardHistory.Clear();
+		_turnExileHistory.Clear();
+		_turnCardUsageHistory.Clear();
 		if (!BattleShouldEnd)
 		{
 			React(new LoseManaAction(BattleMana), null, ActionCause.TurnEnd);
@@ -972,7 +989,7 @@ public class BattleController
 			target.DamageReceiving.Execute(e3);
 			damageInfo = e3.DamageInfo;
 		}
-		return damageInfo.Damage.RoundToInt(MidpointRounding.AwayFromZero);
+		return Math.Max(0, damageInfo.Damage.RoundToInt(MidpointRounding.AwayFromZero));
 	}
 
 	public (int block, int shield) CalculateBlockShield(GameEntity actionSource, float baseBlock, float baseShield)
@@ -988,7 +1005,7 @@ public class BattleController
 		};
 		Player.BlockShieldCasting.Execute(e);
 		Player.BlockShieldGaining.Execute(e);
-		return (block: e.Block.RoundToInt(), shield: e.Shield.RoundToInt());
+		return (block: Math.Max(0, e.Block.RoundToInt()), shield: Math.Max(0, e.Shield.RoundToInt()));
 	}
 
 	public int CalculateScry(GameEntity actionSource, int scry)
@@ -1085,6 +1102,11 @@ public class BattleController
 		return false;
 	}
 
+	internal Exhibit[] LoseAllExhibits()
+	{
+		return GameRun.InternalLoseAllExhibits(removeFromRecord: false);
+	}
+
 	internal EnemyUnit Spawn(EnemyUnit spawner, Type type, int rootIndex, bool isServant)
 	{
 		return Spawn(spawner, Library.CreateEnemyUnit(type), rootIndex, isServant);
@@ -1119,8 +1141,17 @@ public class BattleController
 			RandomGen gameRunEventRng = GameRun.GameRunEventRng;
 			MinMax powerLoot = enemyUnit.Config.PowerLoot;
 			int num = gameRunEventRng.NextInt(powerLoot.Min, powerLoot.Max) + gameRunEventRng.NextInt(GameRun.ExtraPowerLowerbound, GameRun.ExtraPowerUpperbound);
+			if (enemyUnit.Config.Type == EnemyType.Boss && GameRun.Puzzles.HasFlag(PuzzleFlag.PoorBoss))
+			{
+				num = ((float)num * 0.5f).RoundToInt();
+			}
 			MinMax bluePointLoot = enemyUnit.Config.BluePointLoot;
 			int num2 = gameRunEventRng.NextInt(bluePointLoot.Min, bluePointLoot.Max);
+			if (enemyUnit.HasStatusEffect<MirrorImage>())
+			{
+				num = ((float)num * 0.25f).RoundToInt();
+				num2 = ((float)num2 * 0.25f).RoundToInt();
+			}
 			if (num > 0)
 			{
 				GameRun.InternalGainPower(num);
@@ -1148,8 +1179,8 @@ public class BattleController
 
 	internal void RecordCardUsage(Card card)
 	{
-		_turnCardHistory.Add(card);
-		_battleCardHistory.Add(card);
+		_turnCardUsageHistory.Add(card);
+		_battleCardUsageHistory.Add(card);
 	}
 
 	private IEnumerator<object> PlayerTurnFlow()
@@ -1436,7 +1467,7 @@ public class BattleController
 			throw new InvalidOperationException($"Cannot afford US power {us.PowerCost}, available: {Player.Power}");
 		}
 		_playerInputAction = new UseUsAction(us, selector, us.PowerCost).SetCause(ActionCause.Player);
-		_playerInputActionRecordName = "UseUs: " + us.Name;
+		_playerInputActionRecordName = "UseUs: " + us.DebugName;
 		_isWaitingPlayerInput = false;
 	}
 

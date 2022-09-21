@@ -20,15 +20,11 @@ public abstract class Unit : GameEntity
 
 	private readonly OrderedList<StatusEffect> _statusEffects = new OrderedList<StatusEffect>((StatusEffect a, StatusEffect b) => a.Config.Order.CompareTo(b.Config.Order));
 
-	public virtual string NarrativeName => Name;
-
 	public int TurnCounter { get; internal set; }
 
 	public bool IsExtraTurn { get; internal set; }
 
 	public bool IsInTurn { get; internal set; }
-
-	public int Form { get; internal set; }
 
 	public int Hp { get; internal set; }
 
@@ -56,6 +52,18 @@ public abstract class Unit : GameEntity
 			return status == UnitStatus.Dead || status == UnitStatus.Escaped;
 		}
 	}
+
+	public override string Name => GetName().ToString();
+
+	public string ShortName => GetName().ToString(UnitNameStyle.Short);
+
+	public string FullName => GetName().ToString(UnitNameStyle.Full);
+
+	public string NarrativeName => GetName().ToString(colored: true);
+
+	public string NarrativeShortName => GetName().ToString(colored: true, NounCase.Nominative, UnitNameStyle.Short);
+
+	public string NarrativeFullName => GetName().ToString(colored: true, NounCase.Nominative, UnitNameStyle.Full);
 
 	public BattleController Battle
 	{
@@ -148,6 +156,8 @@ public abstract class Unit : GameEntity
 		base.Initialize();
 		Hp = MaxHp;
 	}
+
+	public abstract UnitName GetName();
 
 	protected void HandleGameRunEvent<T>(GameEvent<T> e, GameEventHandler<T> handler, GameEventPriority priority) where T : GameEventArgs
 	{
@@ -365,7 +375,14 @@ public abstract class Unit : GameEntity
 
 	internal DamageInfo MeasureDamage(DamageInfo info)
 	{
-		info.Damage = info.Damage.Round(MidpointRounding.AwayFromZero);
+		if (info.Damage < 0f)
+		{
+			info.Damage = 0f;
+		}
+		else
+		{
+			info.Damage = info.Damage.Round(MidpointRounding.AwayFromZero);
+		}
 		if (info.DamageType == DamageType.Attack && info.Damage > 0f && HasStatusEffect<Graze>() && !info.IsAccuracy)
 		{
 			return new DamageInfo(0f, info.DamageType, isGrazed: true).BlockBy(Block).ShieldBy(Shield);
@@ -402,9 +419,9 @@ public abstract class Unit : GameEntity
 				GetStatusEffect<Graze>().BeenAccurate();
 			}
 		}
-		int num = CheckIsInt(info.Damage, "Damage is not int");
-		int num2 = CheckIsInt(info.DamageBlocked, "Damage blocked is not int");
-		int num3 = CheckIsInt(info.DamageShielded, "Damage shielded is not int");
+		int num = CheckIsInt(info.Damage, "Damage is not int", "Damage is negative");
+		int num2 = CheckIsInt(info.DamageBlocked, "Damage blocked is not int", "Damage blocked is negative");
+		int num3 = CheckIsInt(info.DamageShielded, "Damage shielded is not int", "Damage shielded is negative");
 		Hp = Math.Max(Hp - num, 0);
 		if (Block < num2)
 		{
@@ -425,12 +442,12 @@ public abstract class Unit : GameEntity
 			Shield -= num3;
 		}
 		return info;
-		static int CheckIsInt(float value, string errorMessage)
+		static int CheckIsInt(float value, string roundError, string negativeError)
 		{
 			int num4 = (int)value;
 			if (!value.Approximately(num4))
 			{
-				Debug.LogError(errorMessage + " (" + num4 + " vs " + value + ")");
+				Debug.LogError(roundError + " (" + num4 + " vs " + value + ")");
 				return value.RoundToInt(MidpointRounding.AwayFromZero);
 			}
 			return num4;

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
@@ -90,5 +91,15 @@ public static class SaveDataHelper
 	public static byte[] SerializeGameRun([NotNull] GameRunSaveData gameRun, bool compress)
 	{
 		return Serialize(gameRun, compress);
+	}
+
+	public static List<GameRunRecordSaveData> DeserializeGameRunHistory([NotNull] byte[] bytes)
+	{
+		return Deserialize<List<GameRunRecordSaveData>>(bytes);
+	}
+
+	public static byte[] SerializeGameRunHistory(IEnumerable<GameRunRecordSaveData> records, bool compress)
+	{
+		return Serialize(records, compress);
 	}
 }

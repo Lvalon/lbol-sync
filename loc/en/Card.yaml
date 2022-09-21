@@ -1,1766 +1,1449 @@
-#This file contains generated content from config data
 ReimuAttackR:
-  Name: 博丽护符
+  Name: 'Hakurei Amulet'
   Description: Deal {Damage} damage.
-  FlavorText: 如果能斜向发射弹幕，又有何追踪的必要呢。
+  FlavorText: ' '
 ReimuBlockW:
-  Name: 弹幕辟护
   Description: Gain {Block} |Block|.
-  FlavorText: 非请勿入！
+  Name: Danmaku Protection
+  FlavorText: No entry without permission!
 ReimuAttackW:
-  Name: 札弹射击
   Description: Deal {Damage} damage.
-  FlavorText: 为了闭着眼也能发射而设计的弹幕。
+  Name: Talisman Shooting
+  FlavorText: Designed to be fired even with eyes closed.
 ReimuBlockR:
-  Name: 退治弹幕
   Description: Gain {Block} |Block|.
-  FlavorText: 如果摆摆手就能让弹幕停下，这样的人就能被称为救世主。
+  Name: Exterminate Danmaku
 YaoguaiBuster:
-  Name: 妖怪破坏者
   Description: Deal {Damage} damage {Value1} times.
-  FlavorText: 不仅能打得妖怪「嗷嗷」叫，还能在升级后打得妖怪「嗷嗷嗷」叫！
+  Name: Youkai Buster
 DoubleJiejie:
-  Name: 二重结界
   Description: |-
     Deal {Damage} damage.
     If {PlayerName} has |Barrier|, instead deal {Damage} damage twice.
   UpgradedDescription: |-
     Deal {Damage} damage.
     If {PlayerName} has |Barrier| or |Block|, instead deal {Damage} damage twice.
-  FlavorText: 只需要两面镜子就可以看到无限循环的世界。
+  Name: Duplex Barrier
 Fengmozhen:
-  Name: 封魔针
   Description: Deal {Damage} damage.
   FlavorText: A masterpiece from Tatara Kogasa.
+
+  Name: Sealing Needle
 Shenyuzha:
-  Name: 神域札
   Description: Gain {Block} |Block|.
+
+  Name: Kami-Aura Talisman
 YinyangCard:
-  Name: 阴阳玉
+  Name: 'Yin-Yang Orb'
   Description: |-
     Deal {Damage} damage.
     Gain {Shield} |Barrier|.
-  FlavorText: 玉造魅须丸会提供售后服务。
 LingfuHuti:
-  Name: 灵符护体
   Description: |-
     Gain {Block} |Block|.
-    Conjure a |神域札| into your hand.
+    Conjure a |Kami-Aura Talisman| into the hand.
   UpgradedDescription: |-
     Gain {Shield} |Barrier|.
-    Conjure a |神域札| into your hand.
-  FlavorText: 叠个护盾，过。
+    Conjure a |Kami-Aura Talisman| into the hand.
+  Name: Amulet Protection
+  FlavorText: Armor up! End turn.
 Jinfuzhen:
-  Name: 紧缚阵
   Description: |-
     Deal {Damage} damage.
     If {PlayerName} has |Barrier|, apply {Value1} |Vulnerable|.
-  FlavorText: 只要不去尝试逃跑，这个招式并没有看起来这么强大。
+  Name: Binding Border
 JingshenYishi:
-  Name: 净身仪式
   Description: |-
     Gain {Block} |Block|.
-    |Exile| a random card in your hand.
+    |Exile| a random card in the hand.
   UpgradedDescription: |-
     Gain {Block} |Block|.
-    |Exile| target card in your hand.
-  FlavorText: 与铜臭绝缘的巫女好像没有这么做的必要。
+    |Exile| target card in the hand.
+  Name: Ritual of Purification
 ShengtianKick:
-  Name: 升天脚
   Description: |-
-    Draw {Value1} card.
+    Draw {Value1:plural one='% card' other='% cards'}.
     Gain {Value2} |Temp-Firepower|.
-  FlavorText: 成功命中会让人展现笑颜的招式。
+  Name: Ascension Kick
 MengzhiYuzha:
-  Name: 梦之御札
   Description: |-
     Deal {Damage} damage.
-    Conjure a |封魔针| into your hand.
-  FlavorText: 袖里藏针。
+    Conjure a |Sealing Needle| into the hand.
+  Name: Amulet of Dream
 Fengmozhen4:
-  Name: 封魔阵
   Description: Deal {Damage} damage to each enemy.
+
+  Name: Evil-Sealing Circle
 TuimofuLuanwu:
-  Name: 退魔符乱舞
   Description: Deal {Damage} damage to a random enemy {Value1} times.
-  FlavorText: '「就剩你一个人了是吧。」'
+  Name: Wild Exorcism Dance
 WunvKongwu:
-  Name: 巫女空舞
   Description: |-
     Gain {Value1} |Graze|.
-    Draw {Value2} card.
-  FlavorText: 在家请勿模仿（幽灵除外）。
+    Draw {Value2:plural one='% card' other='% cards'}.
+  Name: Miko Sky Dance
 YinyangBaoyu:
-  Name: 阴阳宝玉
   Description: |-
     Deal {Damage} damage.
-    Conjure a |阴阳玉| into your hand.
+    Conjure a |Yin-Yang Orb| into the hand.
   FlavorText: Poke-monster get daze!
+
+  Name: Yin-Yang Treasured Orb
 TwoBalls:
-  Name: 平衡之玉
-  Description: Conjure {Value1} |阴阳玉|s into your hand.
-  FlavorText: 无极生太极，太极生两仪。
+  Description: Conjure {Value1:plural one='% |Yin-Yang Orb|' other='% |Yin-Yang Orbs|'}
+    into the hand.
+  Name: Balanced Orbs
 ShensheRichang:
-  Name: 神社日常
   Description: |-
     Gain {Value1} life.
     Convert all of {PlayerName}'s |Block| into |Barrier|.
-  FlavorText: 今天是休息的日子哦。
+  Name: Shrine Daily Life
 Changzhizhen:
-  Name: 常置阵
   Description: |-
     Increase this card's damage by {Value2} this combat.
     |When Retained:| Deal {Value1} damage to a random enemy.
+
+  Name: Permanent Border
 MingzhuAntou:
-  Name: 明珠暗投
-  Description: Choose one of {Value1} |Defense| cards to conjure into your hand. It |temporarily costs| {Mana}.
+  Description: Choose one of {Value1} random |Defense| cards to conjure into the hand.
+    It |temporarily costs| {Mana}.
+
+  Name: Secret Border
 HuanxiangBlock:
-  Name: 幻想边境
-  Description: Whenever a card is |Exiled|, {PlayerName} gains {Value1} |Block|.
+  Description: Whenever a card is |Exiled|, gain {Value1} |Block|.
+
+  Name: Edge of Fantasy
 JiejieAttack:
-  Name: 结界猛击
   Description: |-
     Deal {Damage} damage.
-    Then, deal damage ({ShieldDamage}) equal to your |Barrier|.
+    Then, deal damage ({ShieldDamage}) equal to {PlayerName}'s |Barrier|.
   NonbattleDescription: |-
     Deal {Damage} damage.
-    Then, deal damage equal to your |Barrier|.
+    Then, deal damage equal to {PlayerName}'s |Barrier|.
   UpgradedNonbattleDescription: |-
     Deal {Damage} damage.
-    Then, deal damage equal to your |Barrier|.
-  FlavorText: 最强拒绝型结界，能用来阻挡弹幕的也能用来打脸。
+    Then, deal damage equal to {PlayerName}'s |Barrier|.
+  Name: Border Attack
 ReimuWeiyan:
-  Name: 真正的威严
   Description: Apply {Value1} |Weak| to each enemy.
+
+  Name: True Majestic
 ZhujiThreeGod:
-  Name: 住吉三神
   Description: |-
-    Draw {Value1} cards.
-    When you draw an |Attack| or |Defense| card this way, gain {Value2} |Temp-Firepower| or {Value2} |Temp-Spirit|, respectively.
+    Draw {Value1:plural one='% card' other='% cards'}.
+    Whenever an |Attack| or |Defense| card is drawn this way, gain {Value2} |Temp-Firepower| or {Value2} |Temp-Spirit|, respectively.
+
+  Name: Summoning Sumiyoshi
 OverJingjie:
-  Name: 境界上空
-  Description: Choose one of {Value1} |Attack| cards to conjure into your hand. It |temporarily costs| {Mana}.
+  Description: Choose one of {Value1} random |Attack| cards to conjure into the hand.
+    It |temporarily costs| {Mana}.
+
+  Name: Over the Realm
 Zhuizongfu:
-  Name: 追踪符
   Description: |-
     Deal {Damage} damage to a random enemy {Value1} times.
     If {PlayerName} has |Barrier|, add {Mana}.
+
+  Name: Homing Amulet
 FengyinYaomo:
-  Name: 龙杀阵
   Description: |-
     Deal {Damage} damage.
     Apply {Value1} |Weak| and |Vulnerable|.
+
+  Name: Dragon-Slaying Circle
 DanmuDuijue:
-  Name: 弹幕对决
   Description: |-
     Gain {Block} |Block|.
-    Gain {Value1} |Reflect|.
+    Gain {Value1} |Reflection|.
     This card is affected by |Firepower|.
-  FlavorText: 符卡规则从未收取过版权费，也许这就是「互联网精神」吧。
+  Name: Danmaku Confrontation
 SmallPanding:
-  Name: 小型判定
   Description: |-
     Gain {Value1} |Graze|.
     Gain {Value2} |Vulnerable|.
-  FlavorText: '「只要打不中判定点就没有什么大不的！」'
+  Name: Small Hitpoint
 YakongShield:
-  Name: 倒转结界
   Description: Whenever one of {PlayerName}'s buffs expire, gain {Value1} |Barrier|.
+
+  Name: Manipulate Border
 YakongDianxue:
-  Name: 亚空点穴
   Description: |-
     Deal {Damage} damage.
-    Whenever one of {PlayerName}'s buffs expire, return this card from the Discard to your hand.
+    Whenever one of {PlayerName}'s buffs expire, return this card from the discard pile to the hand.
   FlavorText: It's a backstab!
+
+  Name: Dimensional Hit
 ReimuLucky:
-  Name: 吉签开运
   Description: |-
     Gain {Value1} |Amulet|.
     Gain {Value2} <sprite="Point" name="Gold">.
+
+  Name: Lucky Charm
 QinggeManwu:
-  Name: 清歌曼舞
   Description: |-
     Draw {Value1} cards and |Upgrade| them until end of combat.
-    For each |Upgraded| card you draw this way, gain {Value2} |Block|.
-  FlavorText: 灵梦微步，罗袜生尘。
+    For each already |Upgraded| card drawn this way, gain {Value2} |Block|.
+  Name: Miko's Silent Dance
 YinyangXueyin:
-  Name: 阴阳血印
   Description: |-
-    Whenever you play a |阴阳玉|, gain {Value1} |Temp-Firepower| and {Value1} |Temp-Spirit|.
+    Lose {Value2} Life.
+    Whenever {PlayerName} plays a |Yin-Yang Orb|, gain {Value1} |Temp-Firepower| and {Value1} |Temp-Spirit|.
+
+  Name: Bloodshed Yin-yang Orbs
 HuanxiangTouying:
-  Name: 幻想投影
   Description: |-
     Add {Mana}.
-    Choose a random card of mana value 1, 2 or 3 to conjure into your hand. It has |Exile| and |Ethereal|.
+    Choose a random card of mana value 1, 2 or 3 to conjure into the hand. It has |Exile| and |Ethereal|.
   UpgradedDescription: |-
     Add {Mana}.
-    Choose a random card of mana value 1, 2, 3, 4 or 5 to conjure into your hand. It has |Exile| and |Ethereal|.
-  FlavorText: '「────投影，开始。」'
+    Choose a random card of mana value 1, 2, 3, 4 or 5 to conjure into the hand. It has |Exile| and |Ethereal|.
+  Name: Trace On
 ChuanyueJiejie:
-  Name: 穿越结界
   Description: |-
     Gain {Shield} |Barrier|.
-    Return target |Exiled| card to your hand.
+    Return target |Exiled| card to the hand.
+
+  Name: Crossing the Border
 OutInGap:
-  Name: 出入境界
-  Description: Choose one of {Value1} cards of |p:any color| to conjure into your hand. It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.
+  Description: Choose one of {Value1} random cards of |p:any color| to conjure into
+    the hand. It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.
+
+  Name: Breaking Boundaries
 Jiangshen:
-  Name: 降神修行
   Description: |-
-    Whenever you conjure a card, |Upgrade| it.
-    Conjure {Value1} |阴阳玉|s into your hand.
-  FlavorText: '『我向神明许愿，下一抽抽到「出入境界」——』'
+    Whenever {PlayerName} conjures a card, |Upgrade| it.
+    Conjure {Value1:plural one='% |Yin-Yang Orb|' other='% |Yin-Yang Orbs|'} into the hand.
+  Name: Faithful Meditation
 BoliDajiejie:
-  Name: 博丽大结界
-  Description: Whenever {PlayerName} would gain an amount of |Block|, they gain that much |Barrier| instead.
+  Description: Whenever {PlayerName} would gain |Block|, gain that much |Barrier|
+    instead.
+
+  Name: the Great Hakurei Barrier
 EvilTuiZhi:
-  Name: 妖邪退治
-  Description: The next |Attack| card played this turn deals double damage.
+  Description: The next {Value1:plural one='' other='% '}|Attack| {Value1:plural one='card'
+    other='cards'} played this turn deal{Value1:plural one='s' other=''} double damage.
+
+  Name: Evil Exterminate
 MomentPower:
-  Name: 刹那亚空穴
   Description: 'Convert all of {PlayerName}''s |Temp-Firepower| into |Firepower|.'
+
+  Name: Instant Dimensional Rift
 TaijiLiangyi:
-  Name: 太极生两仪
-  Description: 'At the start of {PlayerName}''s turn, if there are no |阴阳玉|s in hand, conjure a |阴阳玉| into your hand.'
+  Description: 'At the start of {PlayerName}''s turn, if there are no |Yin-Yang Orbs|
+    in hand, conjure a |Yin-Yang Orb| into the hand.'
+
+  Name: the Birth of Yin-yang
 Wunvyu:
-  Name: 最凶恶的巫女玉
   Description: |-
     Deal {Damage} damage {Value1} times.
-    |While in Hand:| Whenever you draw a card, except during the draw step, increase this card's damage by {Value2}.
+    |While in Hand:| Whenever a card is drawn, except during the draw step, increase this card's damage by {Value2} this combat.
+
+  Name: Most Evil Surprise Miko Orbs
 KuosanJiejie:
-  Name: 扩散结界
   Description: |-
-    |For each <sprite="ManaSprite" name="W"> spent to cast:| Gain {Block} |Block|.
-    |For each <sprite="ManaSprite" name="R"> spent to cast:| Deal {Damage} damage to each enemy.
+    |For each <sprite="ManaSprite" name="W"> spent:| Gain {Block} |Block|.
+    |For each <sprite="ManaSprite" name="R"> spent:| Deal {Damage} damage to each enemy.
+
+  Name: Expanding Border
 HuijuQiankun:
-  Name: 汇聚乾坤
   Description: |-
-    |Exile| your hand. Then, conjure a |阴阳玉| into your hand.
-    Increase the conjured card's damage by {Value1} for each card |Exiled| this way.
+    |Exile| each card from the hand. 
+    Then, conjure a |Yin-Yang Orb| into the hand. Increase the conjured card's damage by {Value1} for each card |Exiled| this way.
+
+  Name: Collected Orb
 FreeFly:
-  Name: 自由飞行
   Description: 'At the start of {PlayerName}''s turn, add {Mana}.'
-  FlavorText: 在外界称孤道寡的飞行能力，在幻想乡只能算平平无奇。
+  Name: Freely Fly
+  FlavorText: The ability to fly, which is extremely rare in the outside, is only
+    ordinary in Gensokyo.
 ReimuInstant:
-  Name: '「梦想封印 瞬」'
   Description: |-
     Deal {Damage} damage.
-    End the turn. Then, take an |Extra Turn|. During that |Extra Turn|, cards cost {Mana} more to cast.
+    End the turn. Then, {PlayerName} takes an |Extra Turn| with |Time Surge| {Mana}.
+
+  Name: '"Dream Seal -Blink-"'
 DoubleLianhuadie:
-  Name: 二色莲花蝶
-  Description: 每当{PlayerName}获得|格挡|或|护盾|时，对一名随机的敌人造成 {Value1} 点伤害。
-  FlavorText: 花间更有双蝴蝶，停梭一晌，闲窗影里。独自看多时。
+  Description: Whenever {PlayerName} gains |Block| or |Barrier|, deal {Value1} damage
+    to a random enemy.
+  Name: Dichromatic Lotus Butterfly
 BoliPhantom:
-  Name: 博丽幻影
-  Description: For each |Exiled| card not named |封魔针|, conjure a |封魔针| into your hand that |temporarily costs| {Mana}.
+  Description: Whenever {PlayerName} |Exiles| a card not named |Sealing Needle|, conjure
+    a |Sealing Needle| into the hand that |temporarily costs| {Mana}.
+
+  Name: Hakurei Illusion
 KuosanLingfu:
-  Name: 扩散灵符
   Description: |-
-    Deal {Damage} damage to each enemy.
-    Gain |Barrier| equal to the amount of unblocked damage dealt this way.
+    Deal {Damage} damage to each enemy. Gain |Barrier| equal to the amount of unblocked damage dealt this way.
+
+  Name: Expanding Seal
 DanceAroundLake:
-  Name: 池边起舞
-  Description: For each |Exiled| card, draw {Value1} card.
-  FlavorText: 起得最早的我，长时间沉醉在那冷酷无情而又过激的舞姿中。不久后下起了雨，当我回过神来时，巫女的身影已经无处寻觅了。
+  Description: Whenever a card is |Exiled|, draw {Value1} card.
+  Name: Dance by the pool
 Qingshan:
-  Name: 人至之处的青山
   Description: |-
     Gain {Block} |Block|.
-    When you |Exile| this card, add {Mana}.
+    |When Exiled:| Add {Mana}.
+
+  Name: The Home Where One Lays to Rest
 AutoQumobang:
-  Name: 暴走驱魔棒
   Description: |-
-    |While in Hand:| Draw {Value1} more card during your draw step.
-    When this card is |Retained| {Value2} times, |Exile| this card.
-  FlavorText: '「自主的驱魔棒正在抢夺巫女们的工作岗位。」——《文文新闻·经济版》'
+    |While in hand:| Draw {Value1} more {Value1:plural one='card' other='cards'} during the draw step.
+    When this card is |Retained| {Value2} times, |Exile| it.
+  Name: Furious Purification Rod
 GapLady:
-  Name: 隙间女子
   Description: |-
     Lose {Value1} life.
     Add {Mana}.
     Draw {Value2} cards.
+
+  Name: Gap Lady
 ReimuSakura:
-  Name: 梦想樱花封印
   Description: |-
-    |d:This card is currently in development.|
-    |d:Please check back in a future update!|
+    Deal {Damage} damage to each enemy.
+    |Growth:| Reduce this card's mana cost by {Mana}.
+
 MarisaAttackB:
-  Name: 幻象激光
-  Description: 造成 {Damage} 点伤害。
-  FlavorText: '「躲开的话，后面的家伙会被打中的！」（并不会。）'
+  Description: Deal {Damage} damage.
+  Name: Laser Illusion
 MarisaBlockR:
-  Name: 扫把防御
-  Description: 获得 {Block} 点|格挡|。
+  Description: Gain {Block} |Block|.
+
+  Name: Broom Defense
 MarisaAttackR:
-  Name: 热星冲击
-  Description: 造成 {Damage} 点伤害。
+  Description: Deal {Damage} damage.
+
+  Name: Hot Star Impact
 MarisaBlockB:
-  Name: 星尘防御
-  Description: 获得 {Block} 点|格挡|。
-  FlavorText: 如果某天陨石要坠落在幻想乡了，就去找她帮忙。
+  Description: Gain {Block} |Block|.
+  Name: Stardust Defense
 Potion:
-  Name: 不稳定魔药
-  Description: When added to your hand：Gain {Mana}, deal {Damage} to a random enemy, Exile this card.
-  FlavorText: 警告！该魔药随时可能爆炸！
+  Description: '|When drawn:| Add {Mana} and deal {Damage} damage to a random enemy.
+    Then, |Exile| this card.'
+  Name: Unstable Potion
+  FlavorText: WARNING! Potions may explode!
 CraftPotion:
-  Name: 精炼药水
-  Description: Add {Value1} |不稳定魔药| into your library.
+  Description: Conjure {Value1:plural one='% |Unstable Potion|' other='% |Unstable
+    Potions|'} into the draw pile.
   UpgradedDescription: |-
-    Add {Value1} |不稳定魔药| into your library.
-    Draw {Value2} cards.
-  FlavorText: 紫伞伞，白杆杆，酿完妖怪躺板板~
+    Conjure {Value1:plural one='% |Unstable Potion|' other='% |Unstable Potions|'} into the draw pile.
+    Draw {Value2:plural one='% card' other='% cards'}.
+  Name: Craft Potion
 RedLaser:
-  Name: 火热射线
   Description: |-
-    造成 {Damage} 点伤害。
-    |超载 {Value2} ：|改为造成 {OverdriveDamage} 点伤害。
-  FlavorText: 对策冬日异变的招式之一。
+    Deal {Damage} damage.
+    |Overdrive {Value2}:| Deal {OverdriveDamage} damage instead.
+  Name: Flammable Laser
 MarisaDraw:
-  Name: 随机应变
   Description: |-
     Draw {Value1} cards.
-    If {PlayerName} is in |爆发|, gain {Mana}.
-  FlavorText: 人生最悲哀的莫过于牌打完了，但法力没花完。
+    If {PlayerName} is in |Burst|, add {Mana}.
+  Name: Improvisation
 SatelliteIllusion:
-  Name: 卫星幻觉
-  Description: |-
-    造成 {Damage} 点伤害。
-    将 {Value1} 张|占星|加入手中。
+  Description: "Deal {Damage} damage.\nConjure {Value1} |Astrology| into the hand."
+
+  Name: Satellite Illusion
 DropBook:
-  Name: 离经叛道
-  Description: |-
-    获得 {Block} 点|格挡|。
-    将 {Value1} 张|占星|加入手中。
-  FlavorText: '「我对传统魔法没有兴趣，请不要再来了！」'
+  Description: "Gain {Block} |Block|.\nConjure {Value1} |Astrology| into the hand."
+  Name: Orthodox Rebellion
 DarkSatellite:
-  Name: 至暗卫星
-  Description: |-
-    获得 {Block} 点|格挡|。
-    如果本场战斗打出的上一张牌包含黑色：抽 {Value1} 张牌。
-  FlavorText: 以弹治弹！
+  Description: "Gain {Block} |Block|.\nIf the last card played this combat was black,\
+    \ draw {Value1:plural one='% card' other='% cards'}."
+  Name: Dark Satellite
 ReadyForBurst:
-  Name: 蓄势待发
-  Description: |-
-    获得 {Block} 点|格挡|。
-    获得 {Value1} 层|充能|。
+  Description: "Gain {Block} |Block|.\nGain {Value1} |Charge|."
+
+  Name: Ready For Burst
 WinterWarm:
-  Name: 冬日温暖
-  Description: |-
-    获得 {Value1} 层|专注|。
-    |初见：|抽 {Value2} 张牌。
-  ExtraDescription1: |-
-    获得 {Value1} 层|专注|。
-    |d:初见：抽 {Value2} 张牌。|
-AsteroidBelt:
-  Name: 小行星带
-  Description: |-
-    造成 {Damage} 点伤害。
-    如果本场战斗打出的上一张牌包含红色：获得 {Block} 点|格挡|。
-  FlavorText: 请勿在扣动扳机时直视八卦炉。
-HuojianSaoba:
-  Name: 火箭扫把
-  Description: |-
-    获得 {Value1} 层|闪避|。
-    获得 {Value2} 层|充能|。
-JinjiBlock:
-  Name: 紧急防御
-  Description: 获得 {Block} 点|格挡|。
-  UpgradedDescription: |-
-    获得 {Block} 点|格挡|。
-    |超载 {Value2} ：|改为获得 {OverdriveBlock} 点|格挡|。
-Alioth:
-  Name: 玉衡星
-  Description: |-
-    |占卜| {Scry} ，抽 {Value1} 张牌。
-    获得 {Value2} 层|充能|。
-ScryAttack:
-  Name: 导航之星
-  Description: |-
-    造成 {Damage} 点伤害。
-    |占卜|时从弃牌堆回到手中。
-  FlavorText: 能在夜空下熟练辨认北斗七星的技能，已经渐渐在外界失传了。
-NightSeeStar:
-  Name: 夜观星象
-  Description: |-
-    占卜 {Scry} 。
-    抽 {Value1} 张牌。
-  FlavorText: 观今夜天相，知明天中午应该吃什么。
-MarisaSteal:
-  Name: 借来一用
-  Description: |-
-    将一张|幻虹|加入手中。
-    下回合开始时失去 {Value1} 点随机法力。
-  UpgradedDescription: 将一张|幻虹|加入手中。
-  FlavorText: '「你家里有什么好用的魔法素材？」'
-RainbowStar:
-  Name: 虹星冲击
-  Description: |-
-    造成 {Damage} 点伤害。
-    |每支付<sprite="ManaSprite" name="P">：|伤害提高 {Value1} 点，获得 {Value2} 点<sprite="Point" name="Power">。
-ShinningPotion:
-  Name: 夜光蘑菇
-  Description: |-
-    获得 {Block} 点|格挡|。
-    将一张|不稳定魔药|洗入抽牌堆。
-    |超载 {Value2} ：|改为两张。
-  FlavorText: '「博丽神社火锅宴」采购的「菌类拼盘」由魔理沙亲手栽培，经数道工序秘制，绝无食品安全问题。'
-ShibaiChanwu:
-  Name: 失败产物
-  Description: |-
-    将 {Value1} 张|不稳定魔药|洗入弃牌堆。
-    将 {Value2} 张|暗影|洗入抽牌堆。
-  FlavorText: 即便是制作甜品都可能有风险。
-Yinhe:
-  Name: 银河
-  Description: |-
-    获得 {Block} 点|格挡|。
-    每当这张牌被|保留|时，|格挡|提高 {Value1} 点，直到战斗结束。
-StarSky:
-  Name: 璀璨星空
-  Description: 获得 {Value1} 层|充能|。
-AccuracyLaser:
-  Name: 定向激光
-  Description: |-
-    造成 {Damage} 点伤害。
-    每当这张牌被|保留|时，费用降低{Mana}，直到战斗结束。
-  FlavorText: '「你以为我会出非定向激光？没想到吧！」'
-ScryBlock:
-  Name: 早有预谋
-  Description: 每次|占卜|时，{PlayerName}获得 {Value1} 点|格挡|。
-  FlavorText: '「晚饭后我都会外出散步，看看谁家让我可以闯空门——我是说串门。」'
-PotionJungle:
-  Name: 荧光森林
-  Description: '{PlayerName}的回合结束时，将 {Value1} 张|不稳定魔药|洗入弃牌堆。'
-  FlavorText: 炸裂的魔药滋养了原料的生长，实现了魔力内循环。
-LearnAstrology:
-  Name: 天文研修
-  Description: '{PlayerName}的回合开始时，如果手中没有|占星|，将一张|占星|加入手中。'
-MarisaEat:
-  Name: 大快朵颐
-  Description: |-
-    获得 {Value1} 层|专注|。
-    |初见：|恢复 {Value2} 点生命值。
-  ExtraDescription1: |-
-    获得 {Value1} 层|专注|。
-    |d:初见：恢复 {Value2} 点生命值。|
-FireUpBagualu:
-  Name: 点燃炉火
-  Description: |-
-    下一张攻击牌造成的伤害加 {Value1} 点。
-    获得 {Value2} 层|充能|。
-BurstDraw:
-  Name: 速度对决
-  Description: 进入|爆发|时抽 {Value1} 张牌。
-  FlavorText: 谈判？协商？规避？为何不直接使用弹幕解决问题。
-StarFantasy:
-  Name: 星尘幻想
-  Description: |-
-    造成 {Damage} 点伤害。
-    每当这张牌被|保留|时，伤害提高 {Value1} 点，直到战斗结束。
-StarShower:
-  Name: 沐浴星尘
-  Description: |-
-    获得 {Block} 点|格挡|。
-    获得 {Value1} 层|充能|；如果{PlayerName}没有|充能|，改为 {Value2} 层。
-ThrowBigStar:
-  Name: 赤星炸裂
-  Description: |-
-    对所有敌人造成 {Damage} 点伤害。
-    |超载 {Value2} ：|造成两次伤害。
-  FlavorText: '『欢迎收听废线铁路电台。本月，来自魔理沙·雾雨演唱的「ThrowingStar」再度登上幻想乡流行音乐榜单的首位……』'
-SolarSystem:
-  Name: 太阳系仪
-  Description: '{PlayerName}的回合开始时，获得 {Value1} 层|充能|。'
-ShootMoon:
-  Name: 射月
-  Description: |-
-    造成 {Damage} 点伤害。
-    敌人的意图为|攻击|时，获得 {Value1} 层|充能|。
-RunAway:
-  Name: 逃离现场
-  Description: |-
-    弃掉所有手牌，这些牌的费用|暂时减少|{Mana}。
-    获得 {Value1} 层|闪避|。
-  UpgradedDescription: |-
-    弃掉所有手牌，这些牌的费用|暂时减少|{Mana}。
-    获得 {Value1} 层|闪避|。
-    抽 {Value2} 张牌。
-  FlavorText: '「如果魔理沙能正大光明的逃跑，我倒不会有这么大意见。她破墙而出造成的损失远比几本书大。」'
-MixAndShake:
-  Name: 花火药水
-  Description: |-
-    对所有敌人造成 {Damage} 点伤害。
-    抽牌堆和弃牌堆中每有一张|不稳定魔药|，伤害提高 {Value1} 点。
-  FlavorText: 打开前请勿摇晃。
-WizardStudy:
-  Name: 魔女的坩埚
-  Description: |-
-    获得 {Value1} 点|火力|和|灵力|。
-    回合开始时失去 {Value2} 点随机法力。
-ExilePotion:
-  Name: 废物利用
-  Description: 选择抽牌堆中的至多 {Value1} 张|厄运|或状态牌，|放逐|它，将等量的|不稳定魔药|加入弃牌堆。
-  UpgradedDescription: 选择抽牌堆中的至多 {Value1} 张|厄运|或状态牌，|放逐|它们，将等量的|不稳定魔药|加入弃牌堆。
-PotionDefense:
-  Name: 流星共鸣
-  Description: |-
-    获得 {Block} 点|格挡|。
-    本回合内，每当一张|不稳定魔药|触发时，获得 {Value1} 点|护盾|。
-EventHorizon:
-  Name: 黑洞视界
-  Description: |-
-    进入|爆发|。
-    下回合开始时死亡。
-UpgradePotion:
-  Name: 精研药水
-  Description: |-
-    将 {Value2} 张|不稳定魔药|洗入弃牌堆。
-    {PlayerName}的回合结束时，抽牌堆和弃牌堆中的|不稳定魔药|伤害提高 {Value1} 点。
-OpenUniverse:
-  Name: 开放宇宙
-  Description: 选择抽牌堆中的一张牌，将它移出战斗；将两张它|暂塑|为{Mana}的复制加入手中，这些复制具有|放逐|。
-RedGiantStar:
-  Name: 红巨星陨落
-  Description: |-
-    造成 {Damage} 点伤害。
-    如果本场战斗打出的上一张牌包含红色，将一张|火焰|加入手中。
-FinalSpark:
-  Name: 究极火花
-  Description: 对所有敌人造成 {Damage} 点伤害。
-  UpgradedDescription: |-
-    对所有敌人造成 {Damage} 点伤害。
-    {PlayerName}进入爆发时，从弃牌堆回到手中。
-  FlavorText: '「弹幕最重要的就是火力！」'
-HuoliQuankai:
-  Name: 火力全开
-  Description: |-
-    |爆发|造成三倍伤害。
-    进入|爆发|。
-  UpgradedDescription: |-
-    |爆发|造成三倍伤害，进入|爆发|时，改为获得{Mana}。
-    进入|爆发|。
-StarlightTaifengSummoner:
-  Name: 汇聚星光
-  Description: |-
-    将一张|星光台风|加入抽牌堆。
-    |每支付{Mana}：|它多攻击一次。
-    |每支付<sprite="ManaSprite" name="R">：|它多造成 {Value1} 点伤害。
-  UpgradedDescription: |-
-    将一张|星光台风+|加入抽牌堆。
-    |每支付{Mana}：|它多攻击一次。
-    |每支付<sprite="ManaSprite" name="R">：|它多造成 {Value1} 点伤害。
-  FlavorText: 攒法力千日，用法力一时。
-StarlightTaifeng:
-  Name: 星光台风
-  Description: 造成 {Damage} 点伤害 {Value1} 次。
-  FlavorText: '『最后一击！等等，我看看这个叫「有限伤害」的效果是什么……』'
-MasterOfCollection:
-  Name: 收集专家
-  Description: 每一张牌被|保留|时，减少 {Value1} 点它的随机费用，直到战斗结束。
-  FlavorText: '「垃圾？这些怎么会是垃圾呢？」'
-ChargingPotion:
-  Name: 放射元素
-  Description: |-
-    将 {Value2} 张|不稳定魔药|洗入抽牌堆。
-    每当一张|不稳定魔药|触发时，获得 {Value1} 层|充能|。
-WhiteLaser:
-  Name: 镭光射击
-  Description: |-
-    造成 {Damage} 点伤害。
-    获得 {Shield} 点|护盾|，此效果受到|爆发|加成。
-  FlavorText: '「出家人要放弃所有身外之物，那简单，反正也不是我的。」'
-BlazingStar:
-  Name: 彗星
-  Description: |-
-    获得 {Block} 点|格挡|。
-    结束{PlayerName}的回合，进行一个额外的回合。
-ChargingToMana:
-  Name: 充能转化
-  Description: 失去所有的|充能|，每失去一层：获得{Mana}，抽一张牌。
-IceSpark:
-  Name: 冰冻射线
-  Description: 对所有敌人造成 {Damage} 点伤害，施加 {Value1} |严寒|（目标失去与|严寒|层数相等的生命）。
+  Description: "Gain {Value1} |Concentration|.\n|Debut:| Draw {Value2:plural one='%\
+    \ card' other='% cards'}."
+  ExtraDescription1: "Gain {Value1} |Concentration|.\n|d:Debut: Draw {Value2:plural\
+    \ one='% card' other='% cards'}.|"
+  Name: Hand Warmer
 ManaJungle:
-  Name: 森林探险
-  Description: 抽取时：将 {Value1} 张|幻虹|加入手中，然后|放逐|本牌。
-  FlavorText: '「天呀还有意外收获！」'
+  Description: '|When drawn:| Conjure |{Value1:plural one=''% Rainbow'' other=''%
+    Rainbows''}| into the hand and |Exile| this card.'
+  Name: Jungle Adventure
+  FlavorText: "\"Eureka! I've got it!\""
 SakuyaAttackW:
-  Name: 误导投掷
-  Description: 造成 {Damage} 点伤害。
+  Description: 'Deal {Damage} damage.'
+
+  Name: Misdirection
 SakuyaBlockU:
-  Name: 预判来袭
-  Description: 获得 {Block} 点|格挡|。
-  FlavorText: 直线运动等于静止不动。
+  Description: 'Gain {Block} |Block|.'
+  Name: Danger Foretold
 SakuyaAttackU:
-  Name: 扑克飞射
-  Description: 造成 {Damage} 点伤害。
+  Description: 'Deal {Damage} damage.'
+
+  Name: Poker Shot
 SakuyaBlockW:
-  Name: 黑键格挡
-  Description: 获得 {Block} 点|格挡|。
+  Description: 'Gain {Block} |Block|.'
+
 Knife:
-  Name: 飞刀
-  Description: |-
-    造成 {Damage} 点伤害。
-    |未打出而离开手牌：|对生命值最低的敌人造成 {DropDamage} 点伤害。
-  FlavorText: 无法通过安检。
+  Name: 'Throwing Knife'
+  Description: "Deal {Damage} damage.\n|When this card leaves the hand:| If it wasn't\
+    \ played, deal {DropDamage} damage to the enemy with the least life."
 KnifeBounce:
-  Name: 飞刀弹射
-  Description: |-
-    造成 {Damage} 点伤害。
-    将 {Value1} 张|飞刀|加入手中。
-  FlavorText: 咲夜所投掷的飞刀看似很多，其实都是她停止时间后从地上回收的。
+  Description: "Deal {Damage} damage.\nConjure |{Value1:plural one='% Throwing Knife'\
+    \ other='% Throwing Knives'}| into the hand."
+  Name: Bouncing Knives
 Lijian:
-  Name: 离剑之见
-  Description: |-
-    获得 {Value1} 层|闪避|。
-    造成 {Damage} 点伤害。
-    抽取时：费用降低{Mana}，直到战斗结束。
+  Description: "Gain {Value1} |Graze|.\nDeal {Damage} damage.\n|When drawn|: This\
+    \ card costs {Mana} less this combat."
+
+  Name: Sight of Distant Blade
 Dejavu:
-  Name: 既视感
-  Description: |-
-    选择至多 {Value1} 张手牌置于抽牌堆顶。
-    抽 {Value1} 张牌。
-    获得{Mana}。
-  FlavorText: 又是同一只黑猫。
+  Name: 'Déjà Vu'
+  Description: "Place up to {Value1:plural one='% card' other='% cards'} from the\
+    \ hand on top of the draw pile.\nDraw {Value1:plural one='% card' other='% cards'}.\n\
+    Add {Mana}."
 CleanRoom:
-  Name: 打扫房间
-  Description: |-
-    选择一张手牌丢弃。
-    抽 {Value1} 张牌。
-    随机升级 {Value2} 张手牌。
+  Description: "Discard a card.\nDraw {Value1:plural one='% card' other='% cards'}.\n\
+    Upgrade {Value1:plural one='% random card' other='% random cards'} in the hand."
+
+  Name: Room Cleaning
 CoolMaid:
-  Name: 潇洒女仆
-  Description: |-
-    将 {Value1} 张|飞刀|加入手中。
-    将 {Value2} 张|飞刀|置于抽牌堆顶。
+  Description: "Conjure |{Value1:plural one='% Throwing Knife' other='% Throwing Knives'}|\
+    \ into the hand.\nConjure |{Value2:plural one='% Throwing Knife' other='% Throwing\
+    \ Knives'}| into the draw pile."
+
+  Name: Maid's Fashion
 SakuyaSnow:
-  Name: 雪地決行
-  Description: |-
-    获得 {Block} 点|格挡|。
-    将 {Value1} 张|飞刀|加入手中。
-  FlavorText: 尽职的女仆，就算踏着及腰的积雪也要出门。
+  Description: "Gain {Block} |Block|.\nConjure |{Value1:plural one='% Throwing Knife'\
+    \ other='% Throwing Knives'}| into the hand."
+  Name: Maid's Determination
 SakuyaWeak:
-  Name: 时空压制
-  Description: |-
-    施加 {Value1} 回合|虚弱|。
-    获得{Mana}。
-  FlavorText: 时间减缓，用以防御弹幕，和食材保鲜。
+  Description: "Apply {Value1} |Weak|.\nAdd {Mana}."
+  Name: Time Suppression
 DefenseDraw:
-  Name: 幻惑误导
-  Description: |-
-    获得 {Block} 点|格挡|。
-    抽 {Value1} 张牌。
+  Description: "Gain {Block} |Block|.\nDraw {Value1:plural one='% card' other='% cards'}.\n\
+    |When drawn|: The cost of this card is reduced by {Mana}."
+
+  Name: Moon Phase Rotation
 SakuyaTea:
-  Name: 泡制红茶
-  Description: |-
-    抽 {Value1} 张牌。
-    |初见|：恢复 {Value2} 点生命，费用降低{Mana}，直到战斗结束。
-  ExtraDescription1: |-
-    抽 {Value1} 张牌。
-    |d:初见：恢复 {Value2} 点生命，费用降低{Mana}，直到战斗结束。|
+  Description: "Draw {Value1:plural one='% card' other='% cards'}.\n|Debut|: Gain\
+    \ {Value2} life. The cost of this card is reduced by {Mana}."
+  ExtraDescription1: "Draw {Value1:plural one='% card' other='% cards'}.\n|d: Debut:\
+    \ Gain {Value2} life. The cost of this card is reduced by {Mana}.|"
+  Name: Brewing Tea
 TimeAuraAttack:
-  Name: 时域冲击
-  Description: |-
-    造成 {Damage} 点伤害。
-    获得 {Value1} 层|时域冲击|。
+  Description: "Deal {Damage} damage.\nGain {Value1} |Time Pulse|."
+
+  Name: Time Magic
 AttackMagic:
-  Name: 弹幕戏法
-  Description: |-
-    造成 {Damage} 点伤害。
-    抽 {Value1} 张牌。
-    选择 {Value2} 张手牌丢弃。
+  Description: "Deal {Damage} damage.\nDraw {Value1:plural one='% card' other='% cards'}.\n\
+    Discard {Value2:plural one='% card' other='% cards'}."
+
+  Name: Trick Bullets
 SakuyaTwiceAttack:
-  Name: 闪光弹跳
-  Description: 对所有敌人 {Damage} 点伤害 {Value1} 次。
+  Description: 'Deal {Damage} damage to all enemies {Value1:plural one=''% time''
+    other=''% times''}.
+
+    Conjure |{Value2:plural one=''% Throwing Knife'' other=''% Throwing Knives''}|
+    into the discard pile.'
+
+  Name: Flash Bouncing
 GainKnife:
-  Name: 星剑飞舞
-  Description: |-
-    将 {Value1} 张|飞刀|加入手中。
-    {PlayerName}的回合开始时，将 {Value2} 张|飞刀|加入手中。
-CSakuyaWU1:
-  Name: 假想时轴
-  Description: |-
-    抽等同于手牌数量的牌，然后将先前的手牌洗入抽牌堆顶。
-    对所有敌人造成等同于抽牌堆中牌的数量的伤害。
-CSakuyaWW2:
-  Name: 神秘杰克
-  Description: 造成 {Damage} 点伤害。将 {Value1} 张|飞刀|洗入弃牌堆。
-  UpgradedDescription: 造成 {Damage} 点伤害。将 {Value1} 张|飞刀+|洗入弃牌堆。
-  FlavorText: '「我的刀太多啦。」'
-USakuyaU1:
-  Name: 小隐于林
-  Description: |-
-    获得 {Value1} 层|闪避|。
-    |洗牌时：|将本牌从放逐区以外的区域移回入手牌。
-USakuyaU2:
-  Name: 时域特技
-  Description: |-
-    获得 {Value2} 层|额外抽牌|。
-    TODO 移除了倒计时
-USakuyaUU1:
-  Name: 月时计
-  Description: |-
-    抽取时：减少 {Mana} 点费用。
-    获得 {Value1} 个|额外回合|，这个|额外回合|中获得的有色法力将替换为 {ManaC} 。
-USakuyaUU2:
-  Name: 凝固时间
-  Description: |-
-    获得 {Value1} 点 {Mana} 。
-    {PlayerName}的回合结束时不会失去 {Mana} 。
-USakuyaUU3:
-  Name: 胜券在握
-  Description: 获得{Mana}。
-USakuyaUUU1:
-  Name: 时停者咲夜
-  Description: |-
-    {PlayerName}获得 {Value2} 个|额外回合|。
-    TODO 移除了倒计时
-USakuyaW1:
-  Name: 银之庇护
-  Description: |-
-    获得 {Block} 点|格挡|。
-    |放逐|手牌中的|飞刀|，每以此法|放逐|一张|飞刀|，抽 {Value1} 张牌并获得 {Shield} 点|护盾|。
-USakuyaW2:
-  Name: 银弹射击
-  Description: 失去所有的|格挡|，对所有敌人造成 {Value1} 次等量的伤害。
-USakuyaWW1:
-  Name: 双重消失
-  Description: 获得 {Value1} 层|闪避|。下回合开始时获得 {Value2} 层|闪避|。
-USakuyaWW2:
-  Name: 银之跳跃
-  Description: |-
-    造成 {Damage} 点伤害。选择至多 {Value1} 张手牌洗入抽牌堆顶。
-    每以此法洗入一张只有无色费用的牌，抽一张牌。
-USakuyaUW1:
-  Name: 调换魔法
-  Description: |-
-    |放逐| {Value1} 张牌，然后抽等量的牌。
-    |每支付<sprite="ManaSprite" name="W">：|放逐的数量增加一。
-    |每支付<sprite="ManaSprite" name="U">：|获得{Mana}。
-USakuyaUW2:
-  Name: 快刀乱麻
-  Description: '{PlayerName}的回合结束时，在弃牌堆洗入 {Value1} 张|飞刀|。'
-USakuyaUW3:
-  Name: 个人幻影
-  Description: |-
-    失去一半的|格挡|和|护盾|。
-    获得 {Value1} 个额外回合，这个额外的回合中{PlayerName}无法获得|格挡|和|护盾|。
-USakuyaR1:
-  Name: 夜雾幻影杀人鬼
-  Description: |-
-    对随机目标造成 {Damage} 点伤害。放逐区每有一张|飞刀|重复一次。
-    （共重复 {KnifeCount} 次）
-  NonbattleDescription: 对随机目标造成 {Damage} 点伤害。放逐区每有一张飞刀重复一次。
-  UpgradedNonbattleDescription: 对随机目标造成 {Damage} 点伤害。放逐区每有一张飞刀重复一次。
-USakuyaR2:
-  Name: 隧穿效应
-  Description: |-
-    造成 {Damage} 点伤害。
-    抽取时：本牌在本场战斗造成的伤害增加 {Value1} 点。
-UsakuyaB1:
-  Name: 恶魔的女仆
-  Description: |-
-    这张牌还没有准备好。
-    请期待游戏更新。
-RSakuyaW1:
-  Name: 快闪之银
-  Description: |-
-    下 {Value1} 次攻击牌的伤害将翻倍。
-    抽取时：如果本牌是唯一的手牌，获得 {Value2} 点|火力|。
-RSakuyaW2:
-  Name: 钟表的残骸
-  Description: |-
-    获得 {Shield} 点|护盾|。
-    当打出和洗牌次数达到 {Value1} 次时，|放逐|本牌，将一张|修复的钟表|加入抽牌堆。
-    （已记录 {shuffleTimes} 次）
-TRSakuyaW2:
-  Name: 修复的钟表
-  Description: |-
-    记录{PlayerName}的当前生命。下回合开始时，将{PlayerName}的生命还原至记录值。
-    将一张|钟表的残骸|加入抽牌堆。
-RSakuyaWW1:
-  Name: 膨胀空间
-  Description: |-
-    当{PlayerName}失去|护身符|时，获得 {Value1} 回合|虚弱|、|易伤|和|脆弱|。
-    获得 {Value1} 层|护身符|。
-RSakuyaWW2:
-  Name: 永恒的温柔
-  Description: |-
-    {PlayerName}的回合开始后，将一张随机攻击牌加入手中，并使其费用|重塑|为无色。
-    打出一张费用为无色的牌后，抽 {Value1} 张牌。
-RSakuyaWWW1:
-  Name: 妖器「银色异次元」
-  Description: |-
-    |放逐| {Value1} 张手牌。结束{PlayerName}的回合。
-    {PlayerName}的回合结束时，将被本牌|放逐|的手牌的 {Value1} 张复制洗入抽牌堆顶。
-RSakuyaU1:
-  Name: 迷幻的杰克
-  Description: |-
-    获得 {Shield} 点|护盾|和 {Value1} 层|暂得火力|。
-    |洗牌时：|将本牌移回手牌。
-RSakuyaU2:
-  Name: 奇术「幻惑误导」
-  Description: 抽取时：弃掉 {Value1} 张本牌之外的手牌，然后复制 {Value1} 张本牌之外的手牌。
-  UpgradedDescription: 抽取时：选择 {Value1} 张本牌之外的手牌|放逐|，然后复制 {Value1} 张本牌之外的手牌。
-  ExtraDescription1: 复制 {Value1} 张本牌之外的手牌。
-RSakuyaU3:
-  Name: 宴会准备
-  Description: |-
-    从 {totalSelection} 张随机非{PlayerName}技能牌中选择一张加入手中，且|暂塑|为 {Mana} 。
-    每打出一张非{PlayerName}角色牌或中立牌后，可选的牌的张数增加一。
-  UpgradedDescription: |-
-    从 {totalSelection} 张随机已|升级|的技能牌中选择一张加入手中，且|暂塑|为 {Mana} 。
-    每打出一张非{PlayerName}角色牌或中立牌后，可选的牌的张数增加一。
-  NonbattleDescription: |-
-    从 {Value1} 张随机技能牌中选择一张加入手中，且|暂塑|为 {Mana} 。
-    每打出一张非{PlayerName}角色牌或中立牌后，可选的牌的张数增加一。
-  UpgradedNonbattleDescription: |-
-    从 {Value1} 张随机已|升级|的技能牌中选择一张加入手中，且|暂塑|为 {Mana} 。
-    每打出一张非{PlayerName}角色牌或中立牌后，可选的牌的张数增加一。
-RSakuyaUU1:
-  Name: 咲夜特制秒表
-  Description: |-
-    造成 {Damage} 点伤害。本牌被|保留|时，伤害值增加 {Value1} 点且费用减少 {Mana} 。
-    |退治时：|获得 {Value2} 回合|虚弱|和一个|额外回合|，然后|放逐|本牌。
-RSakuyaUU2:
-  Name: 幻术「吾刃回归」
-  Description: '{PlayerName}的回合开始时，获得 {Mana} 并使获得量翻倍。若以此法获得的 {Mana} 不小于十六点，将获得量重设为一，并将放逐区的所有|飞刀|洗入抽牌堆。'
-RSakuyaUUU1:
-  Name: 月神之钟
-  Description: 获得 {Value1} 个|额外回合|。结束{PlayerName}的当前回合。
-RSakuyaWU1:
-  Name: 完美的从者
-  Description: |-
-    将手牌和弃牌堆中的牌洗入抽牌堆。
-    洗牌。
-    抽取等同于手牌上限的牌。
-RSakuyaWU2:
-  Name: 咲夜的世界
-  Description: 回合开始后，如果本回合是|额外回合|，将所有的手牌的费用|重塑|为无色且减少 {Mana} 。
-RSakuyaR1:
-  Name: 时间悖论
-  Description: |-
-    造成 {Damage} 点伤害 {ShuffleCount} 次。
-    （本场对战每打出过一次，多造成一次伤害。)
-    |洗牌时：|将这牌加入手中，且费用临时为{Mana}。 
+  Description: "Conjure |{Value1:plural one='% Throwing Knife' other='% Throwing Knives'}|\
+    \ into the hand.\nAt the start of {PlayerName}'s turn, Conjure |{Value2:plural\
+    \ one='% Throwing Knife' other='% Throwing Knives'}| into the hand."
+
+  Name: Circle of Knife
 CirnoAttackU:
-  Name: 冰锥射击
-  Description: |-
-    造成 {Damage} 点伤害。
-    施加|寒冷|。
+  Description: "Deal {Damage} damage.\nApply |寒冷|."
+
+  Name: Ice Shot
 CirnoBlockG:
-  Name: 绿叶护体
-  Description: 获得 {Block} 点|格挡|。
+  Description: 'Gain {Block} |Block|.'
+
+  Name: Leafy Protection
 CirnoAttackG:
-  Name: 树叶飞刀
-  Description: 造成 {Damage} 点伤害。
+  Description: 'Deal {Damage} damage.'
+
+  Name: Razor Leaf
 CirnoBlockU:
-  Name: 寒冰护体
-  Description: 获得 {Block} 点|格挡|。
+  Description: 'Gain {Block} |Block|.'
+
+  Name: Ice Shield
 IceLaser:
-  Name: 冷冻光线
-  Description: |-
-    造成 {Damage} 点伤害。
-    对|寒冷|的目标造成双倍伤害。
+  Description: "Deal {Damage} damage.\nIf the enemy has |寒冷|, deal double damage."
+
+  Name: Freeze Shot
 SummerFlower:
-  Name: 盛夏之花
-  Description: |-
-    造成 {Damage} 点伤害。
-    |成长|：伤害提高 {Value1} 点。
+  Description: "Deal {Damage} damage.\n|Grow|: Increase damage by {Value1}."
+
+  Name: Grooming Flowers
 KoishiAttackG:
-  Name: 蔷薇花开
-  Description: 造成 {Damage} 点伤害。
+  Description: 'Deal {Damage} damage.'
+
 KoishiBlockB:
-  Name: 忘我之爱
-  Description: 获得 {Block} 点|格挡|。
+  Description: 'Gain {Block} |Block|.'
+
 KoishiAttackB:
-  Name: DNA的瑕疵
-  Description: 造成 {Damage} 点伤害。
+  Description: 'Deal {Damage} damage.'
+
 KoishiBlockG:
-  Name: 蔷薇花谢
-  Description: 获得 {Block} 点|格挡|。
+  Description: 'Gain {Block} |Block|.'
+
 Benwo:
-  Name: 本我
-  Description: |-
-    造成 {Damage} 点伤害。
-    进入|本我|。
+  Name: 'Id'
+  Description: "Deal {Damage} damage.\nEnter the |Id| state."
+
 Chaowo:
-  Name: 超我
-  Description: |-
-    获得 {Block} 点|格挡|。
-    进入|超我|。
+  Name: 'Super-ego'
+  Description: "Gain {Block} |Block|.\nEnter the |Super-ego| state."
+
 BailianJingang:
   Name: Entrench body
   Description: |-
     Gain {Block} |Block|.
-    Gain {Value1} |Reflect|.
+    Gain {Value1} |Reflection|.
   FlavorText: Also consistent with Byakuren's laws of motion.
+
 YunyouShengdi:
-  Name: Wander in the shrine
+  Name: Wander in the Heaven
   Description: |-
     Gain {Block} |Block|.
-    |Upgrade| target card in your hand.
+    |Upgrade| target card in the hand.
   UpgradedDescription: |-
     Gain {Block} |Block|.
-    |Upgrade| all card in your hand.
+    |Upgrade| all cards in the hand.
   FlavorText: Home of the idlers.
+
 NazrinBaota:
-  Name: The glare of pagoda
+  Name: The Glare of Pagoda
   Description: |-
     Deal {Damage} damage to all enemies.
     |Upgrade| {Value1} random cards, attack cards first.
   FlavorText: |-
     Don't use high beams in tunnel!
     - Kurodani Yamame
+
 HuashanQingjing:
   Name: Tranquility
   Description: Gain {Block} |Block|.
   UpgradedDescription: |-
     Gain {Block} |Block|.
-    Remove {PlayerName} ‘s |Vulnerable|.
+    Remove {PlayerName}'s |Vulnerable|.
+
 BailianNingshen:
   Name: Meditation
-  Description: Choose one of {Value1} random normal cards to conjure into your hand. It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.
-  FlavorText: Ms. Byakuren's short videos from "Voice of Myourenji" series are popular among middle-aged and elderly villagers and young monsters.
+  Description: Choose one of {Value1} random Neutral cards to conjure into the hand.
+    It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.
+  FlavorText: Ms. Byakuren's short videos from "Voice of Myourenji" series are popular
+    among middle-aged and elderly villagers and young monsters.
+
 RingoJinghua:
   Name: Purify the land
   Description: |-
     Choose a maximum of {Value1} cards to |Exile|.
     Gain {Value2} point of<sprite="Point" name="Power">.
   FlavorText: The operation was named "Land Instrumentality Project"
+
 ShenziUpgradeAll:
   Name: Apotheosis
   Description: '|Upgrade| all cards until this battle ends.'
+
 ShenziWake:
-  Name: Revive the saint
+  Name: Revive the Saint
   Description: |-
-    Choose one of {Value1} random cards to conjure into your hand, these card's original costs are X+1.
-    It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.
+    Choose one of {Value1} random cards with mana value X+1 to conjuire into the hand. It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.
+
 YuetuInvincible:
-  Name: Skyfalling moon rabbit
+  Name: The Falling Moon-Rabbit
   Description: |-
     Gain {Value1} round |Flawless|.
     Lose {Value2} |Spirit|.
   FlavorText: Escape from the purified world, to the paradise of filth.
+
 QinglanAttack:
-  Name: 兔已着陆
-  Description: |-
-    造成 {Damage} 点伤害。
-    |占卜| {Scry} 。
-    抽 {Value2} 张牌。
-  FlavorText: 好像原地传送了……
+  Description: "Deal {Damage} damage.\n|Scry| {Scry}.\nDraw {Value2:plural one='%\
+    \ card' other='% cards'}."
+  Name: Rabbit Landing
 PlayWithWater:
-  Name: 戏水
-  Description: |-
-    抽 {Value1} 张牌。
-    选择一张手牌丢弃。
-  FlavorText: Play with water.
+  Description: "Draw {Value1:plural one='% card' other='% cards'}.\nDiscard a card."
 KokoroAttack:
-  Name: 杞人忧地
-  Description: |-
-    对所有敌人造成 {Damage} 点伤害。
-    随机弃一张牌。
-  FlavorText: 受「情感暴走」影响的患者出现了精神疾病躯体化的现象。永远亭对此高度重视，邀请精神卫生专家觉医生联合会诊。
+  Description: "Deal {Damage} damage to all enemies.\nDiscard a random card."
 NitoriUnderWater:
-  Name: 水色绒毯
-  Description: 获得 {Value1} 层|光学迷彩|。
-  FlavorText: 入水后，弹幕的杀伤力将会大大减弱。
+  Description: 'Gain {Value1} |Camouflage|.'
+  Name: Water Blanket
 ShuimiUnderWater:
-  Name: 船底幽灵
-  Description: 当此牌被主动弃掉时，获得 {Mana} 。
+  Description: 'When this card is discarded, gain {Mana}.'
+
 HatateDiscard:
-  Name: 新闻捏造
-  Description: |-
-    选择 {Value1} 张手牌丢弃。
-    获得 {Mana} 。
-  FlavorText: '「犯人就是魔理沙」——节选自「抓捕犯人就是魔理沙今晚的首要目标。」'
-DoremyDuplicate:
-  Name: 梦我梦中
-  Description: 选择手牌的一张|攻击|或|能力|牌，将 {Value1} 张的它的复制加入手中。
-  FlavorText: 当哆来咪口渴时，她会重点挑选那些喜欢睡前喝很多水的人的梦境。
+  Description: "Discard {Value1:plural one='% card' other='% cards'}.\nGain {Mana}."
+  Name: News Fabrication
 LeidiBlizzard:
-  Name: 延长的冬日
-  Description: 对所有敌人造成 {Damage} 点伤害，施加 {Value1} |严寒|（目标失去与|严寒|层数相等的生命）。
-  FlavorText: 冬日将至。冬日已来。再战冬日。重返冬日。
+  Description: 'Deal {Damage} damage all enemies.
+
+    Apply {Value1} |严寒| to all enemies.'
+  Name: Lingering Cold
 GuijiZaoxingYuan:
-  Name: 圆形造形术
-  Description: |-
-    获得 {Block} 点|格挡|。
-    造成 {Damage} 点伤害。
-    打出后变化为另一张随机的造形术。
+  Description: "Gain {Block} |Block|.\nDeal {Damage} damage.\nThis card transforms\
+    \ into another |Shaping Skill| until end of combat."
+
+  Name: Shaping Skill - Circle
 GuijiZaoxingFang:
-  Name: 方形造形术
-  Description: |-
-    造成 {Damage} 点伤害 {Value1} 次。
-    打出后变化为另一张随机的造形术。
+  Description: "Deal {Damage} damage {Value1} times.\nThis card transforms into another\
+    \ |Shaping Skill| until end of combat."
+
+  Name: Shaping Skill - Square
 GuijiZaoxingHu:
-  Name: 弧形造形术
-  Description: |-
-    造成 {Damage} 点伤害。
-    抽 {Value1} 张牌。
-    打出后变化为另一张随机的造形术。
+  Description: "Deal {Damage} damage.\nDraw {Value1:plural one='% card' other='% cards'}.\n\
+    This card transforms into another |Shaping Skill| until end of combat."
+
+  Name: Shaping Skill - Curvilinear
 WaterPrincess:
-  Name: 水精公主
-  Description: |-
-    每有一张手牌，就获得 {Value1} 点|护盾|。
-    |初见：|将一张|水花|加入手中。
-  ExtraDescription1: |-
-    每有一张手牌，就获得 {Value1} 点|护盾|。
-    |d:初见：将一张水花加入手中。|
-  FlavorText: 精装魔导书有100米防水功能。
+  Description: "Gain {Value1} |Barrier| for each card in your hand.\n|Debut:| Conjure\
+    \ a |水花| into your hand."
+  ExtraDescription1: "Gain {Value1} |Barrier| for each card in the hand.\n|d:Debut:|\
+    \ Conjure a |水花| into the hand."
+  Name: Princess Undine
 YonglinCard:
-  Name: 贤者的归隐
-  Description: '{PlayerName}的每回合使用第一张牌后，将一张它|暂塑|为<sprite="ManaSprite" name="1">的复制加入手中，这张复制具有|放逐|。'
-  UpgradedDescription: '{PlayerName}的每回合使用第一张牌后，将一张它|暂塑|为<sprite="ManaSprite" name="0">的复制加入手中，这张复制具有|放逐|。'
-  FlavorText: 智慧之神选择了逃匿，所以逃匿这算是智慧之行吗？
-ShannvAttack:
-  Name: 瘴气四溢
-  Description: |-
-    造成 {Damage} 点伤害。
-    施加 {Value1} 层|中毒|。
-  FlavorText: 狭小的空间中，任何从尾部排除的气体都可能致命。
-SatoriAttack:
-  Name: 心花绽放
-  Description: |-
-    对所有敌人造成 {Damage} 点伤害。
-    |直觉|：每有一个敌人的意图为|攻击|时，获得 {Value1} 点|格挡|。
-  FlavorText: 和外界流行的"比心"有异曲同工之妙。
-RumiaBlock:
-  Name: 遮光
-  Description: |-
-    获得 {Block} 点|格挡|。
-    将一张|暗影|加入手中。
-  FlavorText: 没看见就是 0 伤害。
-MystiaSing:
-  Name: 夜雀之歌
-  Description: |-
-    对所有敌人施加 {Value1} 点|暂失火力|。
-    获得 {Value2} 点<sprite="Point" name="Power">。
-  FlavorText: 夜雀能唱出小号和煤气灶的音色吗？
-HinaAttack:
-  Name: 厄运之轮
-  Description: |-
-    造成 {Damage} 点伤害 {Value1} 次。
-    卡组里每有一张|厄运|牌，重复一次伤害。
-  FlavorText: 别担心，坏运气之后还会是坏运气。
-BlackHorseZui:
-  Name: 黑天马的罪孽
-  Description: |-
-    失去 {Value1} 点生命。
-    对所有敌人 {Damage} 点伤害 {Value2} 次。
-  FlavorText: '「这个弹幕是….超速罚单？！」'
-SatoriMemory:
-  Name: 深沉回忆
-  Description: |-
-    将弃牌堆中随机的 {Value1} 张攻击牌移回手牌。
-    |直觉|：这些牌的费用|暂时减少|{Mana}。
-  FlavorText: '「这个网站的密码是什么来着？」'
-XiaoemoBook:
-  Name: 恶魔典籍
-  Description: |-
-    选择一张手牌|放逐|，将一张|灵异|加入手中。
-    抽 {Value1} 张牌。
-  FlavorText: 里面记载着诸如「往汽水里丢放糖」之类的内容。
-ShannvAbility:
-  Name: 原因不明的热病
-  Description: 在{PlayerName}的回合结束时，对所有敌人施加 {Value1} 层|中毒|。
-  FlavorText: 医生提醒您，多喝热水。
-GrimoireStudy:
-  Name: 研读魔导书
-  Description: |-
-    失去 {Value1} 点生命。
-    |每支付<sprite="ManaSprite" name="1">|就多持续一回合：回合结束时将一张|幻虹|加入手中。
-  FlavorText: '「先等我查查这个妖怪的弱点……」'
-BailianBlack:
-  Name: 拥抱黑暗
-  Description: 所有的非|攻击|非|能力|牌的费用降至{Mana}，它们打出后被|放逐|。
-  FlavorText: 妖术通念过，佛祖心中留。世人若学我，如同进魔道。
-TrueMoon:
-  Name: 真实的满月
-  Description: |-
-    获得 {Shield} 点|护盾|。
-    获得 {Value1} 点|火力|。
-    打出 {Value2} 张牌后死亡。
-  FlavorText: 真实的满月下，一切皆为狂妄的幻想。
-LeiguAttack:
-  Name: 低音的雷鼓
-  Description: 对所有敌人造成 {Damage} 点伤害，施加 {Value1} 回合|易伤|。
-  FlavorText: 希望你的邻居不喜欢玩这个。
-MeihongAttack:
-  Name: 凤翼天翔
-  Description: |-
-    失去 {Value1} 点生命。
-    造成 {Damage} 点伤害。
-HuaBlock:
-  Name: 作战姿态
-  Description: |-
-    获得 {Block} 点|格挡|。
-    获得 {Value1} 点|暂得火力|。
-  FlavorText: 犬走椛的仇恨拉得很稳，妖怪之山的妖怪们都抢着拉她进队。
-YinglangHowl:
-  Name: 满月咆哮
-  Description: 对所有敌人施加 {Value1} 点|暂失火力|和 {Value2} 回合|易伤|。
-RemiliaJizao:
-  Name: 急躁
-  Description: |-
-    抽 {Value1} 张牌。
-    这个回合内无法再抽牌。
-  FlavorText: |-
-    「如果下一抽还是"人造珠宝"我就要闹了！」
-    ——周五欢乐夜
-SuikaBigball:
-  Name: 元鬼玉
-  Description: |-
-    造成 {Damage} 点伤害，对其他敌人造成一半 ({HalfDamage}) 的伤害。
-    失去 {Value1} |火力|。
-  NonbattleDescription: |-
-    造成 {Damage} 点伤害，对其他敌人造成一半的伤害。
-    失去 {Value1} |火力|。
-  FlavorText: 对其他种族而言，鬼的力量还是太难掌控了。
-MeilingBlock:
-  Name: 红寸劲
-  Description: |-
-    获得 {Block} 点|格挡|和 {Shield} 点|护盾|。
-    本牌亦受|火力|加成。
-  FlavorText: 威胁打人之前先做好挨打的准备。
-BailianPower:
-  Name: 肉体强化
-  Description: 获得 {Value1} 点|火力|。
-  FlavorText: 经书上写了BMI和增肌的内容。
-MeihongFire:
-  Name: 无差别起火符
-  Description: |-
-    {PlayerName}的回合结束时，对所有敌人造成 {Value1} 点伤害。
-    每抽到一张|厄运|或|状态|牌时亦如此。
-YongyiAttack:
-  Name: 鬼气狂澜
-  Description: |-
-    对所有敌人造成 {Damage} 点伤害 {Value1} 次。
-    如果{PlayerName}拥有|暂得火力|，多造成一次伤害。
-RemiliaBat:
-  Name: 化身蝙蝠
-  Description: |-
-    获得 {Value1} 点|暂得火力|。
-    获得 {Value2} 层|闪避|。
-MeihongPower:
-  Name: 不死的烈焰
-  Description: |-
-    {PlayerName}的回合开始时，获得 {Value1} 点|火力|。
-    战斗结束时，如{PlayerName}的生命值低于一半，恢复 {Value2} 点生命。
-  FlavorText: 被诅咒的永生者，此世永为苦行。
-HuiyeMana:
-  Name: 竹取的物语
-  Description: '{PlayerName}的回合开始时，获得 {Value1} 点随机的法力；每回合提高 {Value1} 点。'
-  FlavorText: 孩童的歌谣传唱着光辉的罪人的传说。
-HuiyinAttack:
-  Name: 水户光国
-  Description: |-
-    造成 {Damage} 点伤害。
-    选择至多 {Value1} 张手牌丢弃。
-ReadBook:
-  Name: 读书看报
-  Description: |-
-    获得 {Block} 点|格挡|。
-    |初见：|从 {Value1} 张随机的卡牌中选择一张加入手中，这些卡牌只能包含蓝色或白色。
-  ExtraDescription1: |-
-    获得 {Block} 点|格挡|。
-    |d:初见：从 {Value1} 张随机的卡牌中选择一张加入手中，这些卡牌只能包含蓝色或白色。|
-  FlavorText: 在铃奈庵去年的年度报告中，朱鹭子的图书借阅次数达到了少儿组第一名。
-Panzi:
-  Name: 水盘子
-  Description: |-
-    造成 {Damage} 点伤害。
-    抽取时：将一张本牌的复制加入手中。
-TiangouOrder:
-  Name: 大天狗的号令
-  Description: |-
-    造成 {Damage} 点伤害。
-    当目标敌人受到|攻击|时，{PlayerName}获得 {Value1} 点|格挡|。
-  FlavorText: 饭纲丸龙从星座的底层逻辑中感知现代舞蹈发展痛点，完成了天狗中流行的舞蹈的迭代。
-ShuimuBlock:
-  Name: 堆砌石林
-  Description: |-
-    获得 {Block} 点|格挡|。
-    这张牌每被打出一次，永久提高 {Value1} 点效果。
-LanCard:
-  Name: 式神护法
-  Description: 从 {Value1} 张随机的罕见牌中选择一张加入手中，它|暂塑|为{Mana}，具有|放逐|、|虚无|。
-SeeFengshui:
-  Name: 考察风水
-  Description: |-
-    {PlayerName}的回合开始时，|占卜| {Value1} 。
-    这次|占卜|中每选择一张防御牌，获得 {Value2} 点|格挡|。
-RainbowMarket:
-  Name: 月虹市场
-  Description: 每当一张牌被|放逐|时，增加一张随机的卡牌进入手中。
-NiuqiDefense:
-  Name: 石之婴儿
-  Description: |-
-    获得 {Block} 点|格挡|。
-    弃牌堆中每有一张牌，|格挡|提高 {Value1} 点。
-YuyukoDebuff:
-  Name: 无寿之梦
-  Description: 施加 {Value1} 回合的|虚弱|和|易伤|。
-YukariAttack:
-  Name: 生与死的境界
-  Description: |-
-    造成 {Damage} 点伤害。
-    如果{PlayerName}在自己回合内恢复或失去过生命，回合结束时本牌从弃牌堆回到手中且|暂塑|为{Mana}。
-  FlavorText: '「生与死之间有一条纤薄的境界线。你会在那里找到我。」'
-XiaodingKill:
-  Name: 脱魂仪式
-  Description: 如果目标敌人的生命值不超过 {Value1} 点，使其直接死亡。
-SijiCard:
-  Name: 有罪或无罪
-  Description: 选择一张手牌，如果它是状态或|厄运|牌，将它|放逐|；否则|保留|它一回合，它的费用减少{Mana}，直到战斗结束。
-  FlavorText: 饭后是否付钱是重要的裁决依据。
-QingeUpgrade:
-  Name: 邪仙秘法
-  Description: |-
-    造成 {Damage} 点伤害。
-    |退治|时，永久|升级|一张牌。
-TannvCard:
-  Name: 形势逆转
-  Description: 将抽牌堆顶和弃牌堆顶的各一张牌加入手中，它们|暂塑|为{Mana}。
-KokoroDance:
-  Name: 假面丧心舞
-  Description: 每当敌人受到负面状态时，{PlayerName}对他造成 {Value1} 点伤害。
-ChengDefense:
-  Name: 天仙鸣动
-  Description: |-
-    获得 {Block} 点|格挡|。
-    下回合开始时获得 {Block} 点|格挡|。
-MogongAttack:
-  Name: 埴轮造形
-  Description: |-
-    造成 {Damage} 点伤害。
-    |手牌中：|打出其他攻击牌时，复制其基本伤害值。
-TianziMana:
-  Name: 天人飞翔
-  Description: 获得{Mana}。
-HuashanDefense:
-  Name: 务光雷击
-  Description: |-
-    获得 {Block} 点|格挡|。
-    在这回合内，获得 {Value1} 点|带电|。
-HappyNewYear:
-  Name: 新年参拜
-  Description: |-
-    从三张随机的攻击或防御牌里选择一张加入手中。
-    如果选择了攻击牌，获得 {Value1} 点|火力|；否则获得 {Value1} 点|灵力|。
-XingMoney:
-  Name: 光辉宝枪
-  Description: |-
-    造成 {Damage} 点伤害。
-    |退治|时，获得 {Value1} 点<sprite="Point" name="Gold">。
-ZhenmiaowanAttack:
-  Name: 一寸法师的末裔
-  Description: |-
-    造成 {Damage} 点伤害。
-    本回合内技能牌的费用降低{Mana}。
-  UpgradedDescription: |-
-    造成 {Damage} 点伤害。
-    本回合内技能牌和防御牌的费用降低{Mana}。
-PoorAttack:
-  Name: 陷入贫困
-  Description: |-
-    支付 {MoneyCost} 点<sprite="Point" name="Gold">。
-    造成 {Damage} 点伤害。
-  FlavorText: 莫欺少女穷。
-SnowGirlCard:
-  Name: 雪女造访
-  Description: 施加 {Value1} |严寒|（目标失去与|严寒|层数相等的生命）。
-AliceAttack:
-  Name: 惨虐之光
-  Description: |-
-    造成 {Damage} 点伤害。
-    获得{Mana}。
-BaitianCard:
-  Name: 稗田的转生
-  Description: |-
-    获得 {Block} 点格挡。
-    从弃牌堆中选择一张牌，将它洗入抽牌堆。
-  UpgradedDescription: |-
-    获得 {Block} 点格挡。
-    从弃牌堆中选择一张牌，将它置于抽牌堆顶。
-  FlavorText: 在尝试了电子的信息存储媒介后，稗田阿求小姐有了更多喝下午茶的闲暇时间。
-YukariBox:
-  Name: 打开的玉匣
-  Description: |-
-    占卜 {Scry} ，抽 {Value1} 张牌。
-    将弃牌堆洗入抽牌堆，然后重洗抽牌堆。
-  FlavorText: 生活就像隙间里的漂流物，你永远不知道下一个掉出来的是什么。
-NueExile:
-  Name: 平安时代的黑云
-  Description: 选择一张手牌|放逐|，获得一张随机的牌，它暂塑为{Mana}。
-HuiyinRetain:
-  Name: 一条归桥
-  Description: |-
-    获得 {Block} 点格挡。
-    从弃牌堆中选择至多 {Value1} 张牌加入手中，|保留|它们一回合。
-XiaosanReflect:
-  Name: 反击弹幕
-  Description: |-
-    获得 {Block} 点|格挡|。
-    获得 {Value1} 点|反射|。
-YijiuAttack:
-  Name: 龙神电光
-  Description: |-
-    造成 {Damage} 点伤害。
-    |退治|时，获得 {Value1} 回合|天衣无缝|。
-ReisenMana:
-  Name: 幻视调律
-  Description: 从|水花|和|火焰|中选择一张，将它的两张复制加入手中。
-  UpgradedDescription: 从|水花|、|水花|、|火焰|、|火焰|中选择两张加入手中。
-FourFlan:
-  Name: 四重存在
-  Description: |-
-    造成 {Damage} 点伤害 {Value1} 次。
-    战斗开始时，将 {Value2} 张复制加入抽牌堆中：这些复制|暂塑|为{Mana}，具有|放逐|、|虚无|。
-  ExtraDescription1: 造成 {Damage} 点伤害 {Value1} 次。
-HekaHellRain:
-  Name: 地狱之雨
-  Description: 每打出一张牌，回合结束时对所有敌人造成 {Value1} 点伤害。
-ReisenAttack:
-  Name: 疯狂之梦
-  Description: '|每支付<sprite="ManaSprite" name="1">：|对所有敌人造成 {Damage} 点伤害。'
-HehuanAttack:
-  Name: 深山菜刀狂
-  Description: |-
-    造成 {Damage} 点伤害 {Value1} 次。
-    抽 {Value1} 张牌。
-FlanPlayAlone:
-  Name: 独自玩耍
-  Description: |-
-    获得 {Block} 点|格挡|。
-    获得 {Value1} 点|暂得火力|。
-    弃掉所有的非攻击牌。
-FangxiangHeal:
-  Name: 吞噬欲望
-  Description: 从弃牌堆里随机选择 {Value1} 张牌|放逐|，每|放逐|一张牌恢复 {Value2} 点生命。
-  FlavorText: '「她的手不会酸的吗？」'
-CloseEyeShoot:
-  Name: 闭目射击
-  Description: 随机对敌人造成 {Damage} 点伤害 {Value1} 次。
+  Description: 'When {PlayerName} plays their first card each turn, conjure a copy
+    of that card into the hand. It |temporarily costs| {Mana} and has |Exile| and
+    |Ethereal|.'
+  Name: The Sage's Blindfold
+  FlavorText: The sage of wisdom chose to hide, so is hiding an act of wisdom?
 QingeHeal:
   Name: Necromancy
   Description: |-
     Gain {Value1} |Temp-Firepower|.
     Gain {Value2} health, lose {Value2} health at the start of next turn.
   FlavorText: '"You''ve powered up! Get in there!"'
-RinDraw:
-  Name: 支配怨灵
-  Description: 每抽到一张状态牌，抽 {Value1} 张牌。
-  FlavorText: 猫猫擅长和奇怪的东西对话。
-Shengyan:
-  Name: 盛宴
-  Description: |-
-    造成 {Damage} 点伤害。
-    |退治|时，永久获得 {Value1} 点最大生命值。
-KongMana:
-  Name: 炉心融解
-  Description: |-
-    |放逐|一张随机的手牌，获得相当于它费用的法力。
-    将一张|幻虹|加入手中。
-  UpgradedDescription: |-
-    选择一张手牌|放逐|，获得相当于它费用的法力。
-    将一张|幻虹|加入手中。
-ModuoluoFire:
-  Name: 秽那之火
-  Description: 每当<sprite="ManaSprite" name="P">被支付时，对所有敌人造成 {Value1} 点伤害。
-FakeHuiye:
-  Name: 竹取物语（伪）
-  Description: |-
-    将来游戏更新时，会新增更多的待解锁卡牌。
-    敬请期待。
-FlanBlack:
-  Name: 魔化
-  Description: |-
-    这张牌还没有准备好。
-    请期待游戏更新。
-  FlavorText: 背负U·N·欧文之名，舍弃所有人去战斗的少女~
-AttackWithEveryColor:
-  Name: 多彩攻击
-  Description: '|每支付一点不同颜色的费用：|造成 {Damage} 点伤害。'
-Zhulianshen:
-  Name: 山神的注连绳
-  Description: |-
-    这张牌还没有准备好。
-    请期待游戏更新。
-YuyukoSing:
-  Name: 彼岸歌声
-  Description: |-
-    这张牌还没有准备好。
-    请期待游戏更新。
-LigeluCard:
-  Name: 萤光现象
-  Description: |-
-    这张牌还没有准备好。
-    请期待游戏更新。
-MedicineGarden:
-  Name: 铃兰花园
-  Description: |-
-    这张牌还没有准备好。
-    请期待游戏更新。
-YachieDefend:
-  Name: 龟甲地狱
-  Description: |-
-    这张牌还没有准备好。
-    请期待游戏更新。
-PaluxiCurse:
-  Name: 丑时参拜
-  Description: |-
-    这张牌还没有准备好。
-    请期待游戏更新。
-  FlavorText: 今日凌晨二时三十分，桥姬水某某在一神社违规参拜时被执勤巫女当场抓获。
-RuowujiCard:
-  Name: 逆鳞的惊涛
-  Description: |-
-    这张牌还没有准备好。
-    请期待游戏更新。
-ZoufangWater:
-  Name: 诹访清流
-  Description: |-
-    这张牌还没有准备好。
-    请期待游戏更新。
-ZoufangSnake:
-  Name: 土著神崇拜
-  Description: |-
-    这张牌还没有准备好。
-    请期待游戏更新。
-TodayYesterday:
-  Name: 今昔幻想乡
-  Description: |-
-    这张牌还没有准备好。
-    请期待游戏更新。
-  FlavorText: 传说有位游手好闲的强大剑士，常以收割、焚烧无辜园丁的花田为乐。幸好他没遇到幽香。
-JunkoNightmare:
-  Name: 震颤的冰封噩梦
-  Description: |-
-    这张牌还没有准备好。
-    请期待游戏更新。
-Shoot:
-  Name: 射击
-  Description: 造成 {Damage} 点伤害。
-  FlavorText: 幻想乡随处可见的弹幕。
-Boundary:
-  Name: 结界
-  Description: 获得 {Block} 点|格挡|。
-  FlavorText: 有着和大结界相同的本质。
-Astrology:
-  Name: 占星
-  Description: |-
-    占卜 {Scry} 。
-    抽 {Value1} 张牌。
-WManaCard:
-  Name: 光芒
-  Description: 获得 {Mana} 。
-UManaCard:
-  Name: 水花
-  Description: 获得 {Mana} 。
-BManaCard:
-  Name: 灵异
-  Description: 获得 {Mana} 。
-RManaCard:
-  Name: 火焰
-  Description: 获得 {Mana} 。
-GManaCard:
-  Name: 生机
-  Description: 获得 {Mana} 。
-CManaCard:
-  Name: 纯粹
-  Description: 获得 {Mana} 。
-PManaCard:
-  Name: 幻虹
-  Description: 获得 {Mana} 。
-MoonWorld:
-  Name: 无秽的世界
-  Description: '{PlayerName}的回合开始后，|净化| {Value1} 张随机的手牌，在本场战斗中移除其费用的有色部分。'
-MoonPurify:
-  Name: 祛秽
-  Description: '|净化|一张随机的手牌，在本场战斗中移除其费用的有色部分。'
-  UpgradedDescription: 选择一张手牌|净化|，在本场战斗中移除其费用的有色部分。
-MultiShoot:
-  Name: 多段射击
-  Description: 造成 {Damage} 点伤害 {Value1} 次。
-RandomShoot:
-  Name: 随机射击
-  Description: 对随机敌人造成 {Damage} 点伤害，重复 {Value1} 次。
-ToolDraw:
-  Name: 补给包
-  Description: |-
-    抽 {Value1} 张牌。
-    |消耗品【{DeckCounter}】|
-  FlavorText: '「尊敬的用户，在打开背包后，请您务必默念想要拿出的东西——」'
-ToolHeal:
-  Name: 罐装食品
-  Description: |-
-    恢复 {Value1} 点生命。
-    |消耗品【{DeckCounter}】|
-  FlavorText: 异变期间不便出门，必有河童涌入超市，大肆采购尻子玉罐头。
-ToolWeak:
-  Name: 闪光灯
-  Description: |-
-    施加 {Value1} 回合|虚弱|。
-    |消耗品【{DeckCounter}】|
-  FlavorText: '「河童特选有限公司郑重承诺，这款复古手持闪光灯绝无摄人心魄、加速衰老的副作用。」'
-ToolVulnerable:
-  Name: 发电节拍器
-  Description: |-
-    施加 {Value1} 回合|易伤|。
-    |消耗品【{DeckCounter}】|
-ToolAttack:
-  Name: 水枪
-  Description: |-
-    造成 {Damage} 点伤害。
-    |消耗品【{DeckCounter}】|
-ToolBlock:
-  Name: 防暴盾
-  Description: |-
-    获得 {Block} 点|格挡|。
-    |消耗品【{DeckCounter}】|
-ToolAmulet:
-  Name: 一次性护符
-  Description: |-
-    获得 {Value1} 层|护身符|。
-    |消耗品【{DeckCounter}】|
-ToolMana:
-  Name: 功能饮料
-  Description: |-
-    获得 {Mana} 。
-    |消耗品【{DeckCounter}】|
-  FlavorText: 坚持选用玄武涧鲜榨黄瓜。「我从小喝到大。」——圣白莲
-ToolMicai:
-  Name: 光学迷彩服
-  Description: |-
-    获得 {Value1} 层|光学迷彩|。
-    |消耗品【{DeckCounter}】|
-  FlavorText: '「穿戴本品时，请勿参加高空蹦极等可能危害人生安全的活动」'
-ToolUpgrade:
-  Name: 软盘
-  Description: |-
-    |升级|所有手牌，直到本场战斗结束。
-    |消耗品【{DeckCounter}】|
-  FlavorText: 只要插入脑中就可以读取强大能力。问题是，怎么插入？
-ToolExile:
-  Name: 智能清扫机
-  Description: |-
-    选择任意张手牌|放逐|。
-    |消耗品【{DeckCounter}】|
-  FlavorText: 会一边高喊「退治！退治！」一边扫除家中灰尘的智能清扫机。
-ToolInvincible:
-  Name: 龙宫羽衣
-  Description: |-
-    获得 {Value1} 回合|天衣无缝|。
-    |消耗品【{DeckCounter}】|
-ToolMaxHp:
-  Name: 香脆黄瓜
-  Description: |-
-    获得 {Value1} 点最大生命值。
-    |消耗品【{DeckCounter}】|
-ToolDroneBlock:
-  Name: 机械核心
-  Description: |-
-    获得 {Value1} 层|防御矩阵|。
-    |消耗品【{DeckCounter}】|
+
 ToolRandomTool:
   Name: Tactical walkie-talkie
   Description: |-
-    Choose one of {Value1} random |item cards|, add it’s copy to your hand. This copy can only be used once.
-    |Consumable{DeckCounter}|
+    Choose one of {Value1} random |Item| cards to conjure into the hand. It has |Limited【1】|.
+    |Limited【{DeckCounter}】|
   FlavorText: ' "This is Pequod, airdrop incoming!"'
-VampireShoot1:
-  Name: 使魔的射击
-  Description: 造成 {Damage} 点伤害。恢复 {Value1} 点生命。
-  FlavorText: '「格挡了我也能吸出血！」'
-VampireShoot2:
-  Name: 使魔的红雨
-  Description: 造成 {Damage} 点伤害。恢复 {Value1} 点生命。
-  FlavorText: '「有护盾我也能咬出血！」——成为吸血鬼眷属的代价就是牙龈炎'
-WanderingSoul:
-  Name: 彷徨的灵魂
-  Description: 获得 {Value1} 回合|天衣无缝|。
-RabbitFoot:
-  Name: 幸运兔腿
-  Description: 战斗结束时，如果本牌没有被|放逐|，获得 {Value1} 点<sprite="Point" name="Gold">。
-  FlavorText: 拿到兔脚会变得幸运，其实是幸运的人才能获得兔脚。
-GainTreasure:
-  Name: 招财进宝
-  Description: 获得 {Value1} 点<sprite="Point" name="Gold">。
-  FlavorText: '「你是否认为，以金钱作为报酬损害了符卡决斗的美好初衷？不用担心，X块链技术将用更文明的方式帮您解决资金问题。」'
-ArtificialJewellery:
-  Name: 人造珠宝
-  Description: 获得一点随机有色法力。
-  UpgradedDescription: 获得{Mana}。
-  FlavorText: 虽然实际价值远低于它的价格，但珠宝还是有无法用金钱衡量的、提振精神的功效。
-LilyoftheValley:
-  Name: 铃铃
-  Description: |-
-    获得 {Mana} 。
-    |消耗品【{DeckCounter}】|
-  FlavorText: 梅蒂欣照看的铃兰偶尔蕴藏着魔力，但蕴含着毒素的情况更多一点。
-NewsPositive:
-  Name: 正面报道
-  Description: |-
-    获得 {Value1}<sprite="Point" name="Power">。
-    |消耗品【{DeckCounter}】|
-  FlavorText: '【快讯！#灵梦解决光耀异变#】本报驻永远亭记者报道，当地时间晚9点，第11届月度万象展展出的秘宝蓬莱玉枝离奇失窃。据悉，博丽神社巫女博丽灵梦……'
-NewsNegative:
-  Name: 负面报道
-  Description: |-
-    失去 {Value1}<sprite="Point" name="Power">。
-    |消耗品【{DeckCounter}】|
-  FlavorText: '……已动身寻找偷窃玉枝的真凶。本次灵梦受邀作为参展嘉宾前，博丽神社已被曝出深陷财务危机，日常开销难以为继。同时，展会主办人……'
-NewsEntertainment:
-  Name: 娱乐新闻
-  Description: |-
-    将手牌抽至上限。
-    |消耗品【{DeckCounter}】|
-  FlavorText: '……蓬莱山辉夜向记者表示，对提供有效线索的幻想乡组织或居民，将给予限定月兔玩偶的奖励。不愿透露姓名的圈内魔法使曾向本台记者……'
-NewsTidbit:
-  Name: 花边新闻
-  Description: |-
-    受到 {Value1} 层|锁定|。
-    |消耗品【{DeckCounter}】|
-  FlavorText: '……透露，灵梦此行除有经济方面的考量外，也与她和辉夜私交甚密有关。据悉，灵梦经常出入永远亭内，和辉夜举止亲昵的影像也频繁流出。（花果子念报客户端）'
-WolfFur:
-  Name: 狼毛
-  Description: '|消耗品【{DeckCounter}】|'
-  FlavorText: '「毛毛」成为时下流行，各类妖怪纷纷表示自己也可以是「毛毛」。'
-EmpCard:
-  Name: 电磁脉冲装置
-  Description: |-
-    造成 {Damage} 点攻击伤害。
-    如果目标是|无人机|，它 {Value1} 回合无法行动。
-    |消耗品【{DeckCounter}】|
-Xiaozhuo:
-  Name: 小酌怡情
-  Description: |
-    获得 {Value1} 点|暂得火力|。
-  FlavorText: 你醉了，敌人的机会来了。
+
 AyaNews:
-  Name: '《文文新闻》'
   Description: Deal {Damage} damage to a random enemy.
-  FlavorText: 刊载着各种流言蜚语的天狗报纸。
-HatateNews:
-  Name: '《花果子念报》'
-  FlavorText: 版头图片相当劲爆的天狗报纸。
-AyaNewsReimuSp:
-  Name: '《文文新闻》灵梦特刊'
-  Description: '{PlayerName}的回合结束时，失去 {Value1} 点|灵力|。'
-  FlavorText: 月都万象展特集！详细刊载了有关{PlayerName}的流言蜚语。
-AyaNewsMarisaSp:
-  Name: '《文文新闻》魔理沙特刊'
-  Description: '{PlayerName}的回合结束时，失去 {Value1} 点|灵力|。'
-  FlavorText: 月都万象展特集！详细刊载了有关{PlayerName}的流言蜚语。
-AyaNewsSakuyaSp:
-  Name: '《文文新闻》咲夜特刊'
-  Description: '{PlayerName}的回合结束时，失去 {Value1} 点|灵力|。'
-  FlavorText: 月都万象展特集！详细刊载了有关{PlayerName}的流言蜚语。
-AyaNewsCirnoSp:
-  Name: '《文文新闻》琪露诺特刊'
-  Description: '{PlayerName}的回合结束时，失去 {Value1} 点|灵力|。'
-  FlavorText: 月都万象展特集！详细刊载了有关{PlayerName}的流言蜚语。
-AyaNewsKoishiSp:
-  Name: '《文文新闻》恋特刊'
-  Description: '{PlayerName}的回合结束时，失去 {Value1} 点|灵力|。'
-  FlavorText: 月都万象展特集！详细刊载了有关{PlayerName}的流言蜚语。
-Riguang:
-  Name: 折射日光
-  Description: '{PlayerName}的回合结束时，受到 {Value1} 点伤害。'
-  FlavorText: 不要直视太阳，使用望远镜时尤其如此。
 Yueguang:
-  Name: 寂静月光
-  Description: When you draw this card： lose {Value1} random mana.
-  FlavorText: '「当月光洒在我的脸上，我想我这把肯定能过~」'
-Xingguang:
-  Name: 璀璨星光
-  FlavorText: 斑驳星光打乱了{PlayerName}的思绪。
-Xuanguang:
-  Name: 眩光
-  FlavorText: '{PlayerName}因为弹幕的亮光而头晕目眩。'
-Shadow:
-  Name: 暗影
-  FlavorText: '「我本可以忍受光明，如果我不曾见过露米娅。」'
+  Description: '|When drawn:| Lose {Value1} random mana.'
+  Name: Quiet Moonlight
 BlackResidue:
-  Name: 黑暗残留
   Description: 'At the end of {PlayerName}''s turn, lose {Value1} life.'
-SakuyaLock:
-  Name: 时间封锁
-  Description: |-
-    触发一次|个人空间|效果。
-    （受到 {Value1} 点|攻击|伤害。）
-  NonbattleDescription: 触发一次|个人空间|效果。
-  FlavorText: '「还是让未来的我担心血量的问题吧。」'
-Wushuai:
-  Name: 凌冽剑光
-  Description: 抽取时：受到 {Value1} 层|锁定|，然后|放逐|本牌。
-  FlavorText: '「看啊，你的死兆星在天上闪耀！」'
-Chunguang:
-  Name: 纯粹的光芒
-  Description: 抽取时：|纯化| {Value1} 。
-Payment:
-  Name: 转账
-  Description: |-
-    支付 {MoneyCost} 点<sprite="Point" name="Gold">。
-    诈骗兔子直接离开战斗。
-  FlavorText: 月都万象展主办方提醒您，请勿轻信以任何提供线索为名的索取金钱、要求转账和汇款的要求。
-Bribery:
-  Name: 贿赂
-  Description: |-
-    支付 {MoneyCost} 点<sprite="Point" name="Gold">。
-    饭纲丸龙会下手轻点。
-  FlavorText: '「有钱了不起啊？有钱就能让我手下留情啊？看人真准~」'
-XiaosanJingxia:
-  Name: 惊吓
-  Description: '{PlayerName}的回合结束时，受到 {Value1} 回合|虚弱|。'
-  FlavorText: 最近，多多良小伞试着观摩外界的恐怖电影来思考吓人技巧。据说经典影片《耀灵》把她吓得不轻。
-MarisaForget:
-  Name: 遗忘
-  Description: '{PlayerName}的回合结束时，受到 {Value1} 回合|脆弱|。'
-  FlavorText: '「我今天出门有没有关煤气来着？」'
+
+  Name: Dark Residue
 Yuebiao:
-  Name: 表之月
-  Description: When you draw this card, Cleanse {Value1}.
-  FlavorText: 毫无生机之地。
+  Description: '|When drawn:| Purify {Value1}.'
+  Name: The Moonscape
 BuyPeace:
-  Name: 破财消灾
-  Description: 'At the end of {PlayerName}''s turn, lose {Value1} <sprite="Point" name="Gold">, gain {Value2} life.'
-  FlavorText: '「没有钱，就不会遭受财祸了呀？」'
-SweetPoison:
-  Name: 甜蜜之毒
-  Description: '{PlayerName}的回合结束时，受到 {Value1} 层|中毒|。'
-  FlavorText: OH! please please cure me ERIN
-BefuddledLife:
-  Name: 浑浑噩噩
-  FlavorText: 人类村庄中流传着关于天狗搭建的移动新闻平台的传闻。使用者纷纷表示：「没事儿这样盯着手机刷，一天就过去了。」
+  Description: 'At the end of {PlayerName}''s turn, lose {Value1} <sprite="Point"
+    name="Gold">, gain {Value2} life.'
+  Name: Buy Safety
 Pressure:
-  Name: 无形的压力
-  Description: 'At the end of {PlayerName}''s turn, lose {Value1} <sprite="Point" name="Power">.'
-  FlavorText: 吉吊八千慧会把自己的诉求包装成他人的诉求。
+  Description: 'At the end of {PlayerName}''s turn, lose {Value1} <sprite="Point"
+    name="Power">.'
+  Name: Invisible Pressure
 Misfortune:
-  Name: 不幸
-  Description: 'At the end of {PlayerName}''s turn, lose {Value1} life for each 100 <sprite="Point" name="Gold"> you have.'
-  FlavorText: '「你不幸的根源就是这些身外之物。」'
+  Name: 'Misfortune'
+  Description: '|While in hand:| At the end of {PlayerName}''s turn, lose {Value1}
+    life for each 100 <sprite="Point" name="Gold"> possessed.'
 Drunk:
-  Name: 醉酒
   Description: |-
-    While in hand： You may only play {Value1} cards this turn.
-    （{Count} card played.）
-  NonbattleDescription: While in hand：You may only play {Value1} cards this turn.
-  FlavorText: 针对不满符卡规则的妖怪们，鬼们特地制定了「豪饮决斗」的规则，在幻想乡发扬传统酒桌文化。
+    |While in hand:| Only {Value1} cards may be played each turn.
+    ({Count:plural one='% card' other='% cards'} played this turn.)
+  NonbattleDescription: '|While in hand:| Only {Value1} cards may be played each turn.'
+  Name: Drunk
 YuyukoMisfortune:
-  Name: 饿灵附身
-  Description: While in Hand：Whenever {PlayerName} plays a card, lose {Value1} life.
-  FlavorText: 我常常在想，如果一个人失去了「死亡的能力」，他还能被算作人类吗？
-Jealousy:
-  Name: 嫉妒
-Zhukeling:
-  Name: 逐客令
-  FlavorText: '「你是个不受欢迎的客人，好好反省下。」'
+  Description: '|While in hand:| Whenever {PlayerName} plays a card, lose {Value1}
+    life.'
+  Name: Creeping Hunger
 FanzhuanChongdong:
-  Name: 反转冲动
-  Description: 'At the end of {PlayerName}''s turn, lose {Value1} life if no life is gained this turn.'
+  Description: 'At the end of {PlayerName}''s turn, lose {Value1} life if no life
+    is gained this turn.'
   FlavorText: Price to pay to become a Vampire's minion.
 
 
+  Name: Reversed Hunger
+BladePower:
+  Description: "Draw {Value2:plural one='% card' other='% cards'}.\n|When drawn|:\
+    \ If this is the only card in the hand, add {Mana}."
+  Name: Dazzling Dash
+SilverBullet:
+  Description: Deal {Damage} damage to all enemies.
+  Name: Silver Loom
+SilverJump:
+  Description: "Apply {Value1} |Weak|.\nConjure |{Value2:plural one='% Throwing Knife'\
+    \ other='% Throwing Knives'}| into the draw pile and the discard pile."
+  Name: Knife of Damocles
+SakuyaDefenseRetain:
+  Description: "Gain {Block} |Block|.\n|Block| is not lost at the start of {PlayerName}'s\
+    \ next turn."
+  Name: Guard Up
+SakuyaAttackX:
+  Description: '|For each <sprite="ManaSprite" name="1"> spent:| Deal {Damage} damage.'
+  Name: Silver Invasion
+PrepareParty:
+  Description: "Gain {Block} |Block|.\nPlace up to {Value1:plural one='% card' other='%\
+    \ cards'} from the hand on top of the draw pile then draw an equal number of cards."
+  Name: Preparing the Banquet
+SakuyaColorless:
+  Description: Gain {Mana}.
+  Name: Sure Gamble
+LightSpeed:
+  Description: "Deal {Damage} damage.\nIf a card was discarded this turn, add {Mana}."
+  Name: Light Speed Leapfrog
+PrivateVision:
+  Description: "Deal {Damage} damage {Value1} times.\nGain |Reflection| equal to the\
+    \ unblocked damage."
+  Name: Double Image
+FakeTimeline:
+  Description: "Gain {Block} |Block|.\nDeal {Damage} damage to all enemies.\nGain\
+    \ {Value1} |Time Pulse|."
+  Name: Imaginary Timeline
+SakuyaShop:
+  Description: "Gain {Mana}.\nDraw {Value1:plural one='% card' other='% cards'}."
+  Name: Purchasing Materials
+SilverBlade:
+  Description: Whenever {PlayerName} plays an |Attack| card, gain {Value1} |Barrier|.
+  Name: Silver Dimension
+KnifeHell:
+  Description: "Conjure |{Value1:plural one='% Throwing Knife' other='% Throwing Knives'}|\
+    \ into the hand.\nUpgrade all |Throwing Knives| in the hand, the draw pile, and\
+    \ the discard pile."
+  Name: Silver Elegance
+GroupOfKnife:
+  Description: Deal {Damage} damage.
+  Name: Sharp Knife Express
+ClockCorpse:
+  Description: End the turn. Then, take an |Extra Turn|. During that |Extra Turn|,
+    cards can't be drawn outside of the draw step.
+  Name: Clock Corpse
+StopTime:
+  Description: When {PlayerName} ends their turn, they lose all but {Value1} random
+    unspent mana |d:(instead of all of it)|.
+  Name: Freezing Time
+LunaClock:
+  Description: End {PlayerName}'s turn and take an |Extra Turn|. No attacks in that
+    turn will deal damage.
+  Name: Luna Clock
+SpecialClock:
+  Description: At the beginning of {PlayerName}'s turn, choose up to one card from
+    the hand to discard. Draw an equal number of cards.
+  Name: Maid's Trick
+DropToKnife:
+  Description: Discard each card without |Retain| from the hand. Conjure a |Throwing
+    Knife| into the hand for each card discarded this way.
+  Name: Fortress of Silver
+ExileMagic:
+  Description: "|Exile| up to {Value1:plural one='% card' other='% cards'} in the\
+    \ hand. Conjure the same number of |Throwing Knives| into the hand."
+  Name: Switcheroo
+SakuyaSleep:
+  Description: "Conjure a |Rainbow| into the hand.\nEnd the turn."
+  Name: Short Break
+SakuyaDraw:
+  Description: '|When discarded:| Draw {Value1:plural one=''% card'' other=''% cards''}.'
+  Name: Peak Perfection
+TimeLord:
+  Description: Gain {Value1} |Time Pulse|.
+  Name: Time Dominator
+MihuanJack:
+  Description: At the start of {PlayerName}'s turn, gain {Value1} |Time Pulse|.
+  Name: Jack of Time
+SakuyaClock:
+  Description: "Deal {Damage} damage.\n|Expel|: End the turn. Then, take an |Extra\
+    \ Turn|."
+  Name: Maid's Special Watch
+SakuyaGraze:
+  Description: "Gain {Shield} |Barrier|.\nGain {Value1} |Graze|.\nWhen the draw pile\
+    \ is shuffled, return this card to the hand instead of the draw pile."
+  Name: Accidental Dodge
+LoyalMaid:
+  Description: "Gain {Shield} |Barrier|.\nAt the start of an |Extra turn|, return\
+    \ this card from the discard pile to the hand. The cost of this card is reduced\
+    \ by {Mana}."
+  Name: Loyal Servant
+BackOfKnife:
+  Description: "Remove all |Exiled Throwing Knives| from combat.\nThen, conjure a\
+    \ |Sharp Knife Express| into the hand. Increase the conjured card's damage by\
+    \ {Value1} for each card removed this way."
+  Name: My Blade Returns
+LunaDial:
+  Description: "End {PlayerName}'s turn and take an |Extra Turn|.\n|When drawn:| The\
+    \ cost of this card is reduced by {Mana}."
+  Name: Private Time
+SakuyaDio:
+  Description: "Each |Throwing Knife| in the hand |temporarily costs| {Mana} less.\n\
+    Whenever a played |Throwing Knife| deals damage to an enemy, apply {Value1} |Lock-On|\
+    \ to it."
+  Name: You Are Next
+TimeWalk:
+  Description: "End {PlayerName}'s turn and take an |Extra Turn|.\nRemove all other\
+    \ copies of this card from the game until the end of combat."
+  Name: Time Walk
+BackToFuture:
+  Description: Swap the discard pile and the draw pile.
+  UpgradedDescription: "Swap the discard pile and the draw pile.\nDraw {Value1:plural\
+    \ one='% card' other='% cards'}."
+  Name: Back to Future
+EvilMaid:
+  Description: "Lose {Value1} life.\nDuring {PlayerName}'s next turn, all |Attacks|\
+    \ deal double damage."
+  Name: Devil's Maid
+TunnelEffect:
+  Description: "Deal {Damage} damage to a random enemy.\nAdd {Mana}.\nWhen the draw\
+    \ pile is shuffled, return this card to the hand instead of the draw pile."
+  Name: Tunneling Effect
+SakuyaKiller:
+  Description: At the end of {PlayerName}'s turn and whenever an enemy is defeated,
+    conjure |{Value1:plural one='% Throwing Knife' other='% Throwing Knives'}| into
+    the draw pile.
+  Name: Ripper in the Fog
+SakuyaSpeedup:
+  Description: Double the current |Time Pulse|.
+  Name: Speeding Space
+PerfectServant:
+  Description: "|For each <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\"\
+    \ name=\"W\"> spent:| At the start of {PlayerName}'s next turn, each card in the\
+    \ hand |temporarily costs| <sprite=\"ManaSprite\" name=\"1\"> less.\n|For each\
+    \ <sprite=\"ManaSprite\" name=\"U\"> spent:| During {PlayerName}'s next turn,\
+    \ draw {Value1} more {Value1:plural one='card' other='cards'} during the draw\
+    \ step and add {Mana}."
+  Name: Perfect Servant
+  UpgradedDescription: "|For each <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\"\
+    \ name=\"W\"> spent:| At the start of {PlayerName}'s next turn, each card in the\
+    \ hand |temporarily costs| {Value1} random mana less.\n|For each <sprite=\"ManaSprite\"\
+    \ name=\"U\"> spent:| During {PlayerName}'s next turn, draw {Value1} more {Value1:plural\
+    \ one='card' other='cards'} during the draw step and add {Mana}."
+ExtraTurnEveryone:
+  Description: "End {PlayerName}'s turn and take an |Extra Turn|.\nEnemies also take\
+    \ an |Extra Turn| the next time it is their turn."
+  Name: Expansion Space
+Shoot:
+  Description: Deal {Damage} damage.
+  Name: Shoot
+LearnAstrology:
+  Description: At the start of {PlayerName}'s turn, if there are no |Astrology| in
+    hand, conjure a |Astrology| into the hand.
+  Name: Astrology Study
+  FlavorText: '"Why does she only want to look at the stars instead of me?"'
+StarShower:
+  Description: "Gain {Block} |Block|.\nIf {PlayerName} has no |Charge|, gain {Value2}\
+    \ |Charge|. Otherwise, gain {Value1} |Charge|."
+  Name: Bask in Stardust
+SolarSystem:
+  Description: At the start of {PlayerName}'s turn, gain {Value1} |Charge|.
+  Name: Orrery's Sun
+ScryBlock:
+  Description: Whenever {PlayerName} |scries|, gain {Value1} |Block|.
+  Name: Premeditation
+PotionJungle:
+  Description: At the end of {PlayerName}'s turn, conjure {Value1:plural one='% |Unstable
+    Potion|' other='% |Unstable Potions|'} into the discard pile.
+  Name: Fluorescent Forest
+UpgradePotion:
+  Description: "Conjure {Value2:plural one='% |Unstable Potion|' other='% |Unstable\
+    \ Potions|'} into the discard pile.\nAt the end of {PlayerName}'s turn, increase\
+    \ the damage of all |Unstable Potions| in the draw and discard piles by {Value1}."
+  Name: Refine Potion
+HuojianSaoba:
+  Description: "Gain {Value1} |Graze|.\nGain {Value2} |Charge|."
+  Name: Rocket Broom
+TrueMoon:
+  Name: The True Full-Moon
+  Description: "Gain {Shield} |Barrier|.\nGain {Value1} |Firepower|.\nDie after played\
+    \ {Value2} card(s)."
+  FlavorText: Under the true full moon, everything is a conceited fantasy.
+AsteroidBelt:
+  Description: "Deal {Damage} damage.\nIf the last card played this combat was red,\
+    \ gain {Value1} |Charge|."
+  Name: Asteroid Belt
+MeihongPower:
+  Name: The Immortal Flame
+  Description: "At the start of {PlayerName}'s turn, gain {Value1} |Firepower|\nAt\
+    \ the end of combat, if {PlayerName}'s life is less than half, gains {Value2}\
+    \ life."
+  FlavorText: She's a cursed immortal, living her life as an ascetic.
+MoonWorld:
+  Description: At the start of {PlayerName}'s turn, |Purify| {Value1} random card(s),
+    remove their colored cost in this battle.
+  Name: The purified world
+HuiyeMana:
+  Name: The Taketori Monogatari
+  Description: At the start of {PlayerName}'s turn, gain {Value1} random mana; increase
+    by {Value1} every turn.
+  FlavorText: This nursery rhyme tell tales of shining sinners.
+JinjiBlock:
+  Description: Gain {Block} |Block|.
+  UpgradedDescription: "Gain {Block} |Block|.\n|Overdrive {Value2}:| Gain {OverdriveBlock}\
+    \ |Block| instead."
+  Name: Emergency Defense
+Alioth:
+  Description: "|Scry| {Scry}.\nDraw {Value1:plural one='% card' other='% cards'}.\n\
+    Gain {Value2} |Charge|."
+  Name: Alioth
+ScryAttack:
+  Description: "Deal {Damage} damage.\nWhenever {PlayerName} |scries|, return this\
+    \ card from the discard pile to the hand."
+  Name: Navigation Star
+  FlavorText: The skill of finding the Big Dipper under the night sky has been lost
+    in the outside.
+NightSeeStar:
+  Description: "|Scry| {Scry}.\nDraw {Value1:plural one='% card' other='% cards'}."
+  Name: Stargazing
+MarisaSteal:
+  Description: "Conjure a |Rainbow| into the hand.\nAt the start of {PlayerName}'s\
+    \ next turn, lose {Value1} random mana."
+  UpgradedDescription: Conjure a |Rainbow| into the hand.
+  Name: '"Borrow" Materials'
+RainbowStar:
+  Name: Rainbow Star Blast
+  Description: "Deal {Damage} damage.\n|For each <sprite=\"ManaSprite\" name=\"P\"\
+    > spent:| Increases damage dealt by {Value1}. Gain {Value2} <sprite=\"Point\"\
+    \ name=\"Power\">."
+ShibaiChanwu:
+  Name: Product of Failure
+  Description: "Conjure {Value1:plural one='% |Unstable Potion|' other='% |Unstable\
+    \ Potions|'} into the discard pile.\nConjure {Value2:plural one='% |Shadow|' other='%\
+    \ |Shadows|} into the draw pile."
+  FlavorText: Even making desserts can be a risk of failure.
+Yinhe:
+  Name: Milky Way
+  Description: "Gain {Block} |Block|.\n|When Retained:| Increase this card's |Block|\
+    \ by {Value1} this combat."
+StarSky:
+  Name: Bright Starry Sky
+  Description: Gain {Value1} |Charge|.
+AccuracyLaser:
+  Name: Directional Laser
+  Description: "Deal {Damage} damage.\n|When Retained:| This card costs {Mana} less\
+    \ this combat."
+ShinningPotion:
+  Name: Luminous Mushroom
+  Description: "Gain {Block} Block.\nConjure an |Unstable Potion| into the draw pile.\n\
+    |Overdrive {Value2}:| Conjure one more |Unstable Potion| into the draw pile."
+MarisaEat:
+  Name: Mushroom Feast
+  Description: "Gain {Value1} |Concentration|.\n|Debut:| Gain {Value2} life."
+  ExtraDescription1: "Gain {Value1} |Concentration|.\n|d:Debut: Gain {Value2} life.|"
+ExilePotion:
+  Name: Waste Utilization
+  Description: Choose up to {Value1} target |Curse| or |Status| {Value1:plural one='card'
+    other='cards'} in the draw pile. |Exile| {Value1:plural one='that card' other='those
+    cards'}, then conjure that many |Unstable Potions| into the discard pile.
+WizardStudy:
+  Name: Witch's Crucible
+  Description: "Gain {Value1} |Firepower| and |Spirit|.\nAt the start of {PlayerName}'s\
+    \ turn, lose {Value2} random mana."
+ThrowBigStar:
+  Name: Red Star Explosion
+  Description: "Deal {Damage} damage to each enemy.\n|Overdrive {Value2}:| Deal {Damage}\
+    \ damage to each enemy twice instead."
+StarFantasy:
+  Name: Stardust Fantasy
+  Description: "Deal {Damage} damage.\n|When Retained:| Increase this card's damage\
+    \ by {Value1} this combat."
+BurstDraw:
+  Name: Speed Duel
+  Description: Whenever {PlayerName} enters |Burst|, draw {Value1:plural one='% card'
+    other='% cards'}.
+StarlightTaifeng:
+  Name: Starlight Typhoon
+  Description: Deal {Damage} damage {Value1:plural one='% time' other='% times'}.
+StarlightTaifengSummoner:
+  Name: Convergence Starlight
+  Description: "Conjure a |星光台风| into the draw pile.\n|For each {Mana} spent:| The\
+    \ conjured card deals damage an additional time.\n|For each <sprite=\"ManaSprite\"\
+    \ name=\"R\"> spent:| Increase the conjured card's damage by {Value1}."
+  UpgradedDescription: "Conjure a |星光台风+| into the draw pile.\n|For each {Mana} spent:|\
+    \ The conjured card deals damage an additional time.\n|For each <sprite=\"ManaSprite\"\
+    \ name=\"R\"> spent:| Increase the conjured card's damage by {Value1}."
+FinalSpark:
+  Name: Final Spark
+  Description: Deal {Damage} damage to each enemy.
+  UpgradedDescription: "Deal {Damage} damage to each enemy.\nWhenever {PlayerName}\
+    \ enters |Burst|, return this card from the discard pile to the hand."
+RedGiantStar:
+  Name: Red Giant Falling
+  Description: "Deal {Damage} damage.\nIf {PlayerName} is in |Burst|, conjure a |火焰|\
+    \ into the hand."
+OpenUniverse:
+  Name: Open Universe
+  Description: Choose target card in the draw pile. Remove the chosen card from combat,
+    then conjure two |copies| of the chosen card into the hand that |temporarily cost|
+    {Mana} and have |Exile|.
+IceSpark:
+  Name: Frozen Laser
+  Description: "Deal {Damage} damage to each enemy.\nApply {Value1} |Hypothermia|\
+    \ to each enemy. |d:(Hypothermia causes the character to lose that much life.)|"
+ChargingPotion:
+  Name: Radioactive Elements
+  Description: "Conjure {Value2:plural one='% |Unstable Potion|' other='% |Unstable\
+    \ Potions|'} into the draw pile.\nWhenever an |Unstable Potion| is drawn, gain\
+    \ {Value1} |Charge|."
+MasterOfCollection:
+  Name: Master of Collection
+  Description: Whenever a card is |Retained|, it costs {Value1} random mana less this
+    combat.
+HinaAttack:
+  Description: "Deal {Damage} damage {Value1:plural one='% time' other='% times'}.\n\
+    For each |Curse| card in the library, deal damage an additional time."
+  Name: Misfortune's Wheel
+SatoriMemory:
+  Description: "Return {Value1} random attack cards from the discard pile to the hand.\n\
+    |Instinct:| The cost of these cards is |temporarily reduced| by {Mana}."
+  Name: Deep Memories
+  FlavorText: "\"What's the password for this website?\""
+GrimoireStudy:
+  Description: "Lose {Value1} life.\n|For each <sprite=\"ManaSprite\" name=\"1\">\
+    \ spent:| This effect lasts for an additional turn.\nAt the end of {PlayerName}'s\
+    \ turn, conjure a |Rainbow| into the hand."
+  Name: Studying Grimoire
+  FlavorText: "\"Let me check the monster's weakness...\""
+DoremyDuplicate:
+  Description: Choose an |Ability| or |Attack| card in the hand and conjure {Value1:plural
+    one='% copy' other='% copies'} into the hand.
+ShannvAttack:
+  Description: "Deal {Damage} damage.\nApply {Value1} |Poison|."
+  Name: Filled Miasma
+SatoriAttack:
+  Description: "Deal {Damage} damage to all enemies.\n|Instinct:| For each enemy with\
+    \ an attack intention, gain {Value1} |Block|."
+RumiaBlock:
+  Description: "Gain {Block} |Block|.\nConjure a |Shadow| into the hand."
+  Name: Shading
+MystiaSing:
+  Description: "Apply {Value1} |暂失火力| to all enemies.\nGain {Value2} <sprite=\"Point\"\
+    \ name=\"Power\">."
+  Name: Night-Bird's Song
+BlackHorseZui:
+  Description: "Lose {Value1} life.\nDeal {Damage} damage to all enemies {Value2:plural\
+    \ one='% time' other='% times'}."
+  Name: The Sin of the Black Horse
+XiaoemoBook:
+  Description: "|Exile| a card from the hand.\nConjure a |灵异| into the hand.\nDraw\
+    \ {Value1:plural one='% card' other='% cards'}"
+  Name: Book of Devils
+ShannvAbility:
+  Description: At the start of {PlayerName}'s turn, apply {Value1} |Poison| to all
+    enemies.
+  Name: Unknown Fever
+  FlavorText: The doctor reminds you to drink plenty of hot water.
+BailianBlack:
+  Description: All non-attack, non-ability cards are reduced by {Mana} and gain |Exile|.
+  Name: Embrace the Darkness
+LeiguAttack:
+  Description: Deal {Damage} damage and apply {Value1} |Vulnerable| to all enemies.
+  FlavorText: Hope your neighbor don't like this.
+MeihongFire:
+  Description: At the end of {PlayerName}'s turn and whenever a |Curse| or |Status|
+    card is drawn, deal {Value1} damage to all enemies.
+TiangouOrder:
+  Description: "Deals {Damage} damage.\nWhen the target is attacked, {PlayerName}\
+    \ gains {Value1} |Block|."
+  Name: Order of the Great Tengu
+SeeFengshui:
+  Description: "At the start of {PlayerName}'s turn, |Scry| {Value1}.\nWhenever a\
+    \ |Defense| card is sent to the discard pile while |scrying|, gain {Value2} |Block|."
+YukariAttack:
+  Description: "Deal {Damage} damage.\nWhenever {PlayerName}'s life total changes\
+    \ during their turn, return this card from the discard pile to the hand. It |temporarily\
+    \ costs| {Mana}."
+HuaBlock:
+  Description: "Gain {Block} |Block|.\nGain {Value1} |Temp-Firepower|."
+  Name: Battle Stance
+YinglangHowl:
+  Description: Apply {Value1} |暂失火力| and {Value2} |Vulnerable| to each enemy.
+  Name: Full Moon Roar
+RemiliaJizao:
+  Description: "Draw {Value1:plural one='% card' other='% cards'}.\nNo more cards\
+    \ can be drawn this turn."
+  Name: Impatience
+SuikaBigball:
+  NonbattleDescription: "Deal {Damage} damage. Then, deal half that much damage to\
+    \ all other enemies.\nLose {Value1} |Firepower|."
+  Description: "Deal {Damage} damage. Then, deal {HalfDamage} damage to all other\
+    \ enemies.\nLose {Value1} |Firepower|."
+MeilingBlock:
+  Description: "Gain {Block} |Block| and {Shield} |Barrier|.\nThis card is affected\
+    \ by |Firepower|."
+  Name: Red Trigger Force
+  FlavorText: Be prepared to be hit before threatening to hit others.
+BailianPower:
+  Description: Gain {Value1} |Firepower|.
+  Name: Body Building
+  FlavorText: The scriptures talk about BMI and building muscle.
+MeihongAttack:
+  Description: "Lose {Value1} life.\nDeal {Damage} damage."
+YongyiAttack:
+  Description: "Deal {Damage} damage to each enemy {Value1} times.\nIf {PlayerName}\
+    \ has |Temp-Firepower|, this card deals {Damage} damage to each enemy {Value1}+1\
+    \ times instead."
+RemiliaBat:
+  Description: "Gain {Value1} |Temp-Firepower|.\nGain {Value2} |Graze|."
+  Name: Incarnate the bat
+HuiyinAttack:
+  Description: "Deal {Damage} damage.\nDiscard up to {Value1:plural one='% card' other='%\
+    \ cards'}."
+ReadBook:
+  Description: "Gain {Block} |Block|.\n|Debut:| Choose one of {Value1} blue and/or\
+    \ white cards to conjure into the hand."
+  ExtraDescription1: "Gain {Block} |Block|.\n|d:Debut: Choose one of {Value1} blue\
+    \ and/or white cards to conjure into the hand.|"
+  Name: Read Books
+Panzi:
+  Description: "Deal {Damage} damage.\n|When drawn:| Conjure a copy of this card into\
+    \ the hand."
+  Name: Water Plate
+ShuimuBlock:
+  Description: "Gain {Block} |Block|.\n|Permanently| increase this card's |Block|\
+    \ by {Value1}."
+  Name: Rock Piling Up
+LanCard:
+  Description: Conjure a random rare card with mana value {Value1} into the hand.
+    It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.
+RainbowMarket:
+  Description: Whenever a card is |Exiled|, conjure a random card into the hand.
+NiuqiDefense:
+  Description: "Gain {Block} |Block|.\nGain {Value1} |Block| for each card in the\
+    \ discard pile."
+  Name: The Baby of the Stone
+YuyukoDebuff:
+  Description: Apply {Value1} |Weak| and |Vulnerable|.
+ArtificialJewellery:
+  Description: Gain one mana of a random color.
+  UpgradedDescription: Gain {Mana}.
+  Name: Artificial Jewelry
+LilyoftheValley:
+  Name: Lily of the Valley
+  Description: "Add {Mana}.\n|Limited【{DeckCounter}】|"
+GainTreasure:
+  Description: Gain {Value1} <sprite="Point" name="Gold">.
+  Name: Money Shower
+QingeUpgrade:
+  Description: "Deal {Damage} damage.\n|Expel|: Permanently |Upgrade| a card."
+TannvCard:
+  Description: Put the top card of the draw and discard piles into the hand. Those
+    cards |temporarily cost| {Mana}.
+  Name: Turning the Tables
+MogongAttack:
+  Description: "Deal {Damage} damage.\n|While in hand:| Whenever an |Attack| card\
+    \ is played, this card's damage becomes that card's damage."
+TianziMana:
+  Description: Add {Mana}.
+HuashanDefense:
+  Description: "Gain {Block} |Block|.\nGain {Value1} |带电| until {PlayerName}'s next\
+    \ turn."
+ZhenmiaowanAttack:
+  Description: "Deal {Damage} damage.\n|Skill| cards cost {Mana} less this turn."
+BaitianCard:
+  UpgradedDescription: "Gain {Block} |Block|.\nPlace target card from the discard\
+    \ pile on top of the draw pile."
+  Description: "Gain {Block} |Block|.\nReturn target card from the discard pile to\
+    \ the draw pile."
+NueExile:
+  Description: "|Exile| a card from the hand.\nConjure a random card into the hand.\
+    \ It |temporarily costs| {Mana}."
+ReisenMana:
+  UpgradedDescription: Conjure any combination of two |水花| or |火焰| into the hand.
+  Description: Conjure two |水花| or two |火焰| into the hand.
+  Name: Visionary Tuning
+FourFlan:
+  Description: "Deal {Damage} damage {Value1:plural one='% time' other='% times'}.\n\
+    |At the start of combat:| Conjure {Value2} |copies| of this card into the draw\
+    \ pile. The copies don't have this effect, cost {Mana} and have |Exile| and |Ethereal|."
+  ExtraDescription1: Deal {Damage} damage {Value1:plural one='% time' other='% times'}.
+  Name: Four of a Kind
+ReisenAttack:
+  Description: '|For each <sprite="ManaSprite" name="2"> spent:| Deal {Damage} damage
+    to each enemy.'
+  Name: Crazy Dream
+FangxiangHeal:
+  Description: Randomly |Exile| {Value1:plural one='% card' other='% cards'} from
+    the discard pile. Gain {Value2} life for each card exiled ??(need to test for
+    in this way or total)??
+  Name: Devour Desires
+KongMana:
+  Description: "|Exile| a random card from the hand. Add mana equal to that card's\
+    \ cost.\nConjure a |Rainbow| into the hand."
+  UpgradedDescription: "|Exile| target card from the hand. Add mana equal to that\
+    \ card's cost.\nConjure a |Rainbow| into the hand."
+  Name: Meltdown
+RandomShoot:
+  Description: Deal {Damage} damage to a random enemy {Value1:plural one='% time'
+    other='% times'}.
+  Name: RandomShoot
+ToolUpgrade:
+  Description: "|Upgrade| each card in the hand this combat.\n|Limited【{DeckCounter}】|"
+  Name: Floppy Disk
+ToolDroneBlock:
+  Description: "Gain {Value1} |防御矩阵|.\n|Limited【{DeckCounter}】|"
+  Name: Mechanical Core
+NewsPositive:
+  Description: "Gain {Value1} <sprite=\"Point\" name=\"Power\">.\n|Limited【{DeckCounter}】|"
+  Name: Positive News
+NewsNegative:
+  Description: "Lose {Value1} <sprite=\"Point\" name=\"Power\">.\n|Limited【{DeckCounter}】|"
+  Name: Negative News
+NewsTidbit:
+  Description: "Apply {Value1} |Lock-On|.\n|Limited【{DeckCounter}】|"
+  Name: Gossip
+EmpCard:
+  Description: "Deal {Damage} |Attack| damage.\nIf the target is |无人机|, it cannot\
+    \ act for {Value1} turns.\n|Limited【{DeckCounter}】|"
+  Name: EMP Device
+SweetPoison:
+  Description: '|While in hand:| At the end of the turn, gain {Value1} |Poison|.'
+  Name: Poisonous Sweet
+ToolDraw:
+  Description: "Draw {Value1:plural one='% card' other='% cards'}.\n|Limited【{DeckCounter}】|"
+  Name: Supply Backpack
+ToolHeal:
+  Description: "Gain {Value1} life.\n|Limited【{DeckCounter}】|"
+  Name: Canned Food
+ToolWeak:
+  Description: "Apply {Value1} |Weak|.\n|Limited【{DeckCounter}】|"
+  Name: Flashlight
+ToolAttack:
+  Description: "Deal {Damage} damage.\n|Limited【{DeckCounter}】|"
+  Name: Water Gun
+ToolBlock:
+  Description: "Gain {Block} |Block|.\n|Limited【{DeckCounter}】|"
+  Name: Riot Shield
+ToolMana:
+  Description: "Add {Mana}.\n|Limited【{DeckCounter}】|"
+  Name: Energy Drinks
+ToolMicai:
+  Description: "Gain {Value1} |Camouflage|.\n|Limited【{DeckCounter}】|"
+  Name: Optical Camouflage Clothing
+ToolExile:
+  Description: "|Exile| target card from the hand.\n|Limited【{DeckCounter}】|"
+  Name: Intelligent Sweeping Robot
+ToolInvincible:
+  Description: "Gain {Value1} |Flawless|.\n|Limited【{DeckCounter}】|"
+  Name: Angel's Raiment
+XiaosanJingxia:
+  Description: '|While in hand:| At the end of the turn, gain {Value1} |Weak|.'
+  Name: Scare
+ToolAmulet:
+  Description: "Gain {Value1} |Amulet|.\n|Limited【{DeckCounter}】|"
+  Name: Disposable Amulet
+AttackWithEveryColor:
+  Description: '|For each mana of a different color spent to play:| Deal {Damage}
+    damage.'
+Zhulianshen:
+  Description: '|d:This card is currently in development.
+
+    Please check back in a future update!|'
+XiaodingKill:
+  Description: If the target has {Value1} or less life, defeat it.
+  Name: The Ritual of Exorcism
+SijiCard:
+  Description: Choose target card in the hand. If it's a |Curse| or |Status| card,
+    |Exile| it. Otherwise, it costs {Mana} less this combat.
+  Name: Guilty or not
+KokoroDance:
+  Description: Whenever an enemy gains a debuff, deal {Value1} damage to it.
+ChengDefense:
+  Description: "Gain {Block} |Block|.\nAt the start of {PlayerName}'s next turn, gain\
+    \ {Block} |Block|."
+HappyNewYear:
+  Description: "Choose one of three random |Attack| or |Defense| cards to conjure\
+    \ into the hand. \nGain {Value1} |Firepower| or {Value1} |Spirit| if an |Attack|\
+    \ or |Defense| card is chosen, respectively."
+XingMoney:
+  Description: "Deal {Damage} damage.\n|Expel|: Gain {Value1} <sprite=\"Point\" name=\"\
+    Gold\">."
+PoorAttack:
+  Description: "Lose {MoneyCost} <sprite=\"Point\" name=\"Gold\">.\nDeal {Damage}\
+    \ damage."
+SnowGirlCard:
+  Description: Apply {Value1} |严寒|. (Target loses life equal to their |严寒|).
+AliceAttack:
+  Description: "Deal {Damage} damage.\nAdd {Mana}."
+  Name: Devilry Light Ray
+YukariBox:
+  Description: "|Scry| {Scry}.\nDraw {Value1:plural one='% card' other='% cards'}.\n\
+    Shuffle the discard pile into the draw pile."
+HuiyinRetain:
+  Description: "Gain {Block} |Block|.\nReturn up to {Value1} target cards from the\
+    \ discard pile to the hand. |Retain| them this turn."
+XiaosanReflect:
+  Description: "Gain {Shield} |Barrier|.\nGain {Value1} |Reflection|."
+YijiuAttack:
+  Description: "Deal {Damage} damage.\n|Expel|: Gain {Value1} |Flawless|."
+HekaHellRain:
+  Description: At the end of {PlayerName}'s turn, deal {Value1} damage to each enemy
+    for each card played that turn.
+  Name: Rain from the Hell
+HehuanAttack:
+  Description: "Deal {Damage} damage {Value1:plural one='% time' other='% times'}.\n\
+    Draw {Value1:plural one='% card' other='% cards'}."
+FlanPlayAlone:
+  Description: "Gain {Block} |Block|.\nGain {Value1} |Temp-Firepower|.\nDiscard all\
+    \ non-|Attack| cards in the hand."
+  Name: Play Alone
+CloseEyeShoot:
+  Description: Deal {Damage} damage to random enemies {Value1:plural one='% time'
+    other='% times'}
+  Name: Close-Eye Shot
+RinDraw:
+  Description: Whenever a |Status| card is drawn, draw {Value1:plural one='% card'
+    other='% cards'}.
+  Name: Spectre Domination
+  FlavorText: Cats are good at talking to weird things.
+Shengyan:
+  Description: "Deal {Damage} damage.\n|Expel|: Gain {Value1} maximum life."
+  Name: Feast
+ModuoluoFire:
+  Description: Whenever <sprite="ManaSprite" name="P"> is spent, deal {Value1} damage
+    to each enemy.
+FakeHuiye:
+  Description: '|d:This card is currently in development.
+
+    Please check back in a future update!|'
+FlanBlack:
+  Description: '|d:This card is currently in development.
+
+    Please check back in a future update!|'
+Boundary:
+  Description: Gain {Block} |Block|.
+  Name: Boundary
+Astrology:
+  Description: "|Scry| {Scry}.\nDraw {Value1:plural one='% card' other='% cards'}."
+  Name: Astrology
+WManaCard:
+  Description: Gain {Mana}.
+  Name: Radiance
+UManaCard:
+  Description: Gain {Mana}.
+BManaCard:
+  Description: Gain {Mana}.
+RManaCard:
+  Description: Gain {Mana}.
+GManaCard:
+  Description: Gain {Mana}.
+CManaCard:
+  Description: Gain {Mana}.
+PManaCard:
+  Description: Gain {Mana}.
+  Name: Rainbow
+MoonPurify:
+  Description: 'A random card in the hand gains |Pure| this combat. |d:(You may spend
+    mana as though it were mana of any color to play it.)|'
+  UpgradedDescription: 'Target card in the hand gains |Pure| this combat. |d:(You
+    may spend mana as though it were mana of any color to play it.)|'
+  Name: Remove Filth
+MultiShoot:
+  Description: Deal {Damage} damage{Value1:plural one='' other=' % times'}.
+  Name: MultiShoot
+ToolMaxHp:
+  Description: "Gain {Value1} maximum life.\n|Limited【{DeckCounter}】|"
+  Name: Crispy Cucumber
+VampireShoot1:
+  Description: "Deal {Damage} damage. \nGain {Value1} life."
+  Name: Vampire Shot
+VampireShoot2:
+  Description: "Deal {Damage} damage. \nGain {Value1} life."
+  Name: Vampire Attack
+WanderingSoul:
+  Description: Gain {Value1} |Flawless|.
+  Name: Wandering Soul
+RabbitFoot:
+  Description: "|At the end of combat:| If this card isn't |Exiled|, gain {Value1}\
+    \ <sprite=\"Point\" name=\"Gold\">."
+  Name: Lucky Rabbit's Foot
+ToolVulnerable:
+  Description: "Apply {Value1} |Vulnerable|.\n|Limited【{DeckCounter}】|"
+  Name: Charged Tambourine
+NewsEntertainment:
+  Description: "Draw cards until the hand is full.\n|Limited【{DeckCounter}】|"
+  Name: Entertainment
+WolfFur:
+  Description: '|Limited【{DeckCounter}】|'
+  Name: Wolf Fur
+Xiaozhuo:
+  Description: "Gain {Value1} |Temp-Firepower|.\n"
+  Name: Tipsy
+Riguang:
+  Description: '|While in hand:| At the end of the turn, {PlayerName} takes {Value1}
+    damage.'
+  Name: Refraction Sunlight
+Wushuai:
+  Description: '|When drawn:| Gain {Value1} |Lock-On| and |Exile| this card.'
+  Name: Shining Sword
+Chunguang:
+  Description: '|When drawn:| |Purify| {Value1}.'
+  Name: Pure Radiance
+Payment:
+  Description: "Pay {MoneyCost} <sprite=\"Point\" name=\"Gold\">.\nThe scammer rabbit\
+    \ immediately leaves."
+  Name: Funds Transfer
+FireUpBagualu:
+  Description: "The next |Attack| card played this combat deals {Value1} more damage.\n\
+    Gain {Value2} |Charge|."
+  Name: Light the Furnace
+ShootMoon:
+  Description: "Deal {Damage} damage.\nIf the target intends to |Attack|, gain {Value1}\
+    \ |Charge|."
+  Name: Shoot the Moon
+RunAway:
+  Description: "Discard each card in the hand. Cards discarded this way |temporarily\
+    \ cost| {Mana} less.\nGain {Value1} |Graze|."
+  UpgradedDescription: "Discard each card in the hand. Cards discarded this way |temporarily\
+    \ cost| {Mana} less.\nGain {Value1} |Graze|.\nDraw {Value2:plural one='% card'\
+    \ other='% cards'}."
+  Name: Run Away
+MixAndShake:
+  Description: "Deal {Damage} damage to each enemy.\nThis card's damage is increased\
+    \ by {Value1} for each |Unstable Potion| in the draw and discard piles."
+  Name: Firework Potion
+  FlavorText: Do not shake before opening.
+PotionDefense:
+  Description: "Gain {Block} |Block|.\nUntil end of turn, whenever an |Unstable Potion|\
+    \ is drawn, gain {Value1} |Barrier|."
+  Name: Shooting Echo
+EventHorizon:
+  Description: "Enter |Burst|.\nAt the start of {PlayerName}'s next turn |d:(this\
+    \ combat)|, lose the game."
+  Name: Event Horizon
+HuoliQuankai:
+  Description: "While in |Burst|, {PlayerName}'s |Attacks| deal triple damage instead\
+    \ of double.\nEnter |Burst|."
+  UpgradedDescription: "When {PlayerName} enters |Burst|, add {Mana} instead of <sprite=\"\
+    ManaSprite\" name=\"P\"><sprite=\"ManaSprite\" name=\"P\">.\nWhile in |Burst|,\
+    \ {PlayerName}'s |Attacks| deal triple damage instead of double.\nEnter |Burst|."
+  Name: Go all out
+WhiteLaser:
+  Description: "Deal {Damage] damage.\nGain {Shield} |Barrier|. This |Barrier| gain\
+    \ is affected by |Burst|."
+  Name: Lightning Laser
+BlazingStar:
+  Description: "Gain {Block} |Block|. |Block| is not lost at the start of {PlayerName}'s\
+    \ next turn.\nEnd the turn. Then, take an |Extra Turn| with |Time Surge| {Mana}."
+  Name: Blazing Star
+ChargingToMana:
+  Description: Lose all |Charge|. For each |Charge| lost this way, add {Mana} and
+    draw a card.
+  Name: Power Recharging
+Xuanguang:
+  Name: Glare
+Zhukeling:
+  Name: Eviction Order
+Bribery:
+  Description: "Pay {MoneyCost} <sprite=\"Point\" name=\"Gold\">.\nThe Iizunamaru\
+    \ Megumu will fight you lightly."
+  Name: Bribery
+MarisaForget:
+  Name: Forgetfulness
+  Description: "|While in hand:| At the end of {PlayerName}'s turn, Gain {Value1}\
+    \ |Vulnerable|."
+Shadow:
+  Name: Shadow
+SakuyaLock:
+  Name: Time Lockdown
+BefuddledLife:
+  Name: Befuddlement
+Regret:
+  Name: Regret
+LoveLetter:
+  Name: Loveletter
+Xingguang:
+  Name: Glamorous Starlight
+Jealousy:
+  Name: Jealous

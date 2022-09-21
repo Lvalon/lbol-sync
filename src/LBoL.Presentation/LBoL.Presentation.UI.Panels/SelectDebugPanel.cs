@@ -4,6 +4,7 @@ using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.ConfigData;
 using LBoL.Core;
+using LBoL.Core.Adventures;
 using LBoL.Core.Stations;
 using LBoL.Core.Units;
 using TMPro;
@@ -87,16 +88,11 @@ public class SelectDebugPanel : UiPanel<SelectDebugContentStation>
 
 	private void CreateAdventureButtons()
 	{
-		foreach (Type adv in Library.EnumerateAdventureTypes())
+		foreach (Type item in Library.EnumerateAdventureTypes())
 		{
+			Adventure adv = Library.CreateAdventure(item);
 			Button button = UnityEngine.Object.Instantiate(buttonTemplate, layout);
-			string text = adv.Name;
-			AdventureConfig adventureConfig = AdventureConfig.FromId(text);
-			if (adventureConfig != null)
-			{
-				text = adventureConfig.HostName + ": " + adventureConfig.Title;
-			}
-			button.transform.Find("Text").GetComponent<TextMeshProUGUI>().text = text;
+			button.transform.GetComponentInChildren<TextMeshProUGUI>().text = adv.Config.HostName + ": " + adv.Title;
 			button.onClick.AddListener(() =>
 			{
 				Station.SetAdventure(adv);

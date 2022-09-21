@@ -1,5 +1,4 @@
 // Declared variables (initial values):
-// <<declare $title = "">>
 // <<declare $option1 = "">>
 // <<declare $option2 = "">>
 // <<declare $moneyLosePart = 0>>
@@ -11,67 +10,67 @@ title: Main
 <<set $moneyLosePart to 30>>
 <<set $powerGain to adventureRandom(40, 50)>>
 <<set $hpGain to adventureRandom(20, 25)>>
-<<setAdventure {getAdventureName()}>>
-深夜烧烤摊 #line:0c3f5e0
 <<setAdventureImage "">>
 <<enemyTitle Mystia>>
 <<lEnemyName Mystia>>
-「好吃的烤串，瞧一瞧看一看了呦——」 #line:0d373d9
+"Delicious skewers, come and take a look-" #line:0d373d9
 <<lEnemyName Mystia>>
-「怎么样{getPlayerShortName()}，吃了串才有力气退治妖怪哦」 #line:0b7dfd2
--> 【要八目鳗】恢复 {$hpGain} 点生命 #line:026a5bc
+"Come on, {getPlayerName("cs")}. Hava some skewers or you will starve to lose your fight." #line:0b7dfd2
+-> 【Choose Lamprey】Restore {$hpGain} life. #line:026a5bc
     <<if hasMoney($moneyLosePart)>>
         <<varLine option1>>
-        【照常付账】失去 {$moneyLosePart} 点<sprite="Point" name="Gold"> #line:03e0868
+        【Pay Normally】Lose {$moneyLosePart} <sprite="Point" name="Gold">. #line:03e0868
     <<else>>
         <<optionActive 1 false>>
         <<varLine option1>>
-        【无效】<sprite="Point" name="Gold">不足 #line:0eff719
+        【Invalid】Insufficient <sprite="Point" name="Gold">. #line:0eff719
     <<endif>>
     <<lPlayerName>>
-    「那好，要一份烤八目鳗」 #line:08ebd93
+    "Fine. A grilled eel please." #line:08ebd93
     <<heal {$hpGain} Bamuman>>
     <<lEnemyName Mystia>>
-    「好嘞~烤八目鳗一份，一共是 {$moneyLosePart} 元」 #line:06bc591
+    "Gotcha~A grilled eel would be {$moneyLosePart} yen." #line:06bc591
     -> {$option1} #line:05eb4e6
         <<consumeMoney {$moneyLosePart}>>
         <<lEnemyName Mystia>>
-        「谢谢惠顾~」 #line:01150b0
-    -> 【吃霸王餐】拒不付钱 #line:0284c65
+        "Thank you for your patronage~" #line:01150b0
+    -> 【Dine And Dash】Refuse to pay. #line:0284c65
         <<crossfadeAdventureImage "2" 0.2>>
         <<lPlayerName>>
-        「啊呀，出门着急忘记带钱了，先赊一账吧」 #line:01cb698
+        "Oh, I forgot my money in a hurry. Keep my bill on the cuff, please." #line:01cb698
         <<lEnemyName Mystia>>
-        「吃霸王餐啦——」 #line:065edde
--> 【要烤蘑菇】获得 {$powerGain} 点<sprite="Point" name="Power"> #line:06598ae
+        "Don't dine and dash-" #line:065edde
+        <<commitCrime>>
+-> 【Choose Roasted Mushrooms】Gain {$powerGain} <sprite="Point" name="Power">. #line:06598ae
     <<if hasMoney($moneyLosePart)>>
         <<varLine option2>>
-        【照常付账】失去 {$moneyLosePart} 点<sprite="Point" name="Gold"> #line:0554174
+        【Pay Normally】Lose {$moneyLosePart} <sprite="Point" name="Gold">. #line:0554174
     <<else>>
         <<optionActive 1 false>>
         <<varLine option2>>
-        【无效】<sprite="Point" name="Gold">不足 #line:03e1937
+        【Invalid】Insufficient <sprite="Point" name="Gold">. #line:03e1937
     <<endif>>
     <<lPlayerName>>
-    「烤蘑菇好像不赖，来一串」 #line:0544220
+    "Grilled mushrooms look good. One skewer please." #line:0544220
     <<uiSound Bamuman>>
     <<wait 0.5>>
     <<gainPower {$powerGain}>>
     <<lEnemyName Mystia>>
-    「好嘞~烤蘑菇串一份，一共是 {$moneyLosePart} 元」 #line:0f8955e
+    "Gotcha~Grilled mushrooms would be {$moneyLosePart} yen." #line:0f8955e
     -> {$option2} #line:0602331
         <<consumeMoney {$moneyLosePart}>>
         <<lEnemyName Mystia>>
-        「谢谢惠顾~」 #line:0a8caeb
-    -> 【吃霸王餐】拒不付钱 #line:0086f01
+        "Thank you for your patronage~" #line:0a8caeb
+    -> 【Dine And Dash】Refuse to pay. #line:0086f01
         <<crossfadeAdventureImage "3" 0.2>>
         <<lPlayerName>>
-        「你这蘑菇好像不太新鲜啊，下次食材用心点哦」 #line:05fa0d3
+        "Your mushrooms don't seem to be fresh, choose your ingredients carefully next time." #line:05fa0d3
         <<lEnemyName Mystia>>
-        「小店是小本生意诚信经营啊——」 #line:0bf0f77
--> 【不吃宵夜】无事发生 #line:0c3600a
+        "It's a small business but I run it with intergrity-" #line:0bf0f77
+        <<commitCrime>>
+-> 【不吃宵夜】Nothing happens #line:0c3600a
     <<lPlayerName>>
-    「晚上暴食又剧烈运动，听说对健康很不利」 #line:0c34697
+    "I heard overeating and exercise at night are bad for health." #line:0c34697
     <<lEnemyName Mystia>>
-    「偶尔也要吃点欺骗餐啊——」 #line:0b5dafc
+    "One needs to have a cheat meal once in a while-" #line:0b5dafc
 ===

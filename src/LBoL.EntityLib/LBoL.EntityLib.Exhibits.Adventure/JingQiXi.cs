@@ -3,7 +3,6 @@ using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.Core;
-using LBoL.Core.Attributes;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 
@@ -12,9 +11,7 @@ namespace LBoL.EntityLib.Exhibits.Adventure;
 [UsedImplicitly]
 public sealed class JingQiXi : Exhibit
 {
-	[LocalizeProperty(IsDecorated = true)]
-	[UsedImplicitly]
-	internal string ExtraDescription { get; set; }
+	private string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
 
 	private ManaGroup ManaLost { get; set; }
 

@@ -41,7 +41,7 @@ public sealed class BackgroundDancers : Adventure
 
 	private int[] _optionIndices;
 
-	private Card[] rareCard;
+	private Card[] toolCards;
 
 	private Exhibit exhibitReward;
 
@@ -62,8 +62,8 @@ public sealed class BackgroundDancers : Adventure
 		storage.SetValue("$power", _power);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("rollOptions", "")]
+	[UsedImplicitly]
 	public void RollOptions()
 	{
 		for (int i = 0; i < 6; i++)
@@ -86,8 +86,9 @@ public sealed class BackgroundDancers : Adventure
 		Storage.SetValue("$option2Dialogue", _optionDialogues[_optionIndices[1]]);
 		Storage.SetValue("$option3", _optionTitles[_optionIndices[2]]);
 		Storage.SetValue("$option3Dialogue", _optionDialogues[_optionIndices[2]]);
-		rareCard = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), 1);
-		Storage.SetValue("$reward2Rare", rareCard[0].Id);
+		toolCards = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.EliteCard, OwnerWeightTable.Valid, CardTypeWeightTable.OnlyTool), 2);
+		Storage.SetValue("$reward2Rare", toolCards[0].Id);
+		Storage.SetValue("$reward2Rare2", toolCards[1].Id);
 		exhibitReward = Stage.GetEliteEnemyExhibit();
 		Storage.SetValue("$IsSentinel", exhibitReward.Config.IsSentinel);
 		Storage.SetValue("$reward5Exhibit", exhibitReward.Config.Id);
@@ -116,8 +117,8 @@ public sealed class BackgroundDancers : Adventure
 		}
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("selectOption", "")]
+	[UsedImplicitly]
 	public IEnumerator SelectOption(int index)
 	{
 		switch (_optionIndices[index - 1])
@@ -146,7 +147,7 @@ public sealed class BackgroundDancers : Adventure
 		UniqueRandomPool<int> uniqueRandomPool = new UniqueRandomPool<int>();
 		for (int i = 0; i < 6; i++)
 		{
-			if (!_optionIndices.Contains(i))
+			if (!Enumerable.Contains(_optionIndices, i))
 			{
 				uniqueRandomPool.Add(i);
 			}
@@ -159,8 +160,9 @@ public sealed class BackgroundDancers : Adventure
 		Storage.SetValue("$option2Dialogue", _optionDialogues[_optionIndices[1]]);
 		Storage.SetValue("$option3", _optionTitles[_optionIndices[2]]);
 		Storage.SetValue("$option3Dialogue", _optionDialogues[_optionIndices[2]]);
-		rareCard = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), 1);
-		Storage.SetValue("$reward2Rare", rareCard[0].Id);
+		toolCards = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.EliteCard, OwnerWeightTable.Valid, CardTypeWeightTable.OnlyTool), 2);
+		Storage.SetValue("$reward2Rare", toolCards[0].Id);
+		Storage.SetValue("$reward2Rare2", toolCards[1].Id);
 		exhibitReward = Stage.GetEliteEnemyExhibit();
 		Storage.SetValue("$IsSentinel", exhibitReward.Config.IsSentinel);
 		Storage.SetValue("$reward5Exhibit", exhibitReward.Config.Id);
@@ -204,7 +206,7 @@ public sealed class BackgroundDancers : Adventure
 
 	private void ForMoney()
 	{
-		GameRun.Damage(_1Out10Hp, DamageType.HpLose, isSelf: true, triggerVisual: true);
+		GameRun.Damage(_1Out10Hp, DamageType.HpLose, isSelf: true, triggerVisual: true, this);
 		GameRun.GainMoney(_money, triggerVisual: true, new VisualSourceData
 		{
 			SourceType = VisualSourceType.Vn
@@ -213,25 +215,25 @@ public sealed class BackgroundDancers : Adventure
 
 	private void ForTechnique()
 	{
-		GameRun.Damage(_2Out10Hp, DamageType.HpLose, isSelf: true, triggerVisual: true);
-		GameRun.AddDeckCards(rareCard);
+		GameRun.Damage(_2Out10Hp, DamageType.HpLose, isSelf: true, triggerVisual: true, this);
+		GameRun.AddDeckCards(toolCards);
 	}
 
 	private void ForStrength()
 	{
-		GameRun.Damage(_1Out10Hp, DamageType.HpLose, isSelf: true, triggerVisual: true);
+		GameRun.Damage(_1Out10Hp, DamageType.HpLose, isSelf: true, triggerVisual: true, this);
 		GameRun.GainMaxHp(_maxHp);
 	}
 
 	private void ForPower()
 	{
-		GameRun.Damage(_1Out10Hp, DamageType.HpLose, isSelf: true, triggerVisual: true);
+		GameRun.Damage(_1Out10Hp, DamageType.HpLose, isSelf: true, triggerVisual: true, this);
 		GameRun.GainPower(_power);
 	}
 
 	private IEnumerator ForExhibit()
 	{
-		GameRun.Damage(_2Out10Hp, DamageType.HpLose, isSelf: true, triggerVisual: true);
+		GameRun.Damage(_2Out10Hp, DamageType.HpLose, isSelf: true, triggerVisual: true, this);
 		yield return GameRun.GainExhibitRunner(exhibitReward, triggerVisual: true, new VisualSourceData
 		{
 			SourceType = VisualSourceType.Vn,
@@ -241,7 +243,7 @@ public sealed class BackgroundDancers : Adventure
 
 	private void ForAbility()
 	{
-		GameRun.Damage(_1Out10Hp, DamageType.HpLose, isSelf: true, triggerVisual: true);
+		GameRun.Damage(_1Out10Hp, DamageType.HpLose, isSelf: true, triggerVisual: true, this);
 		GameRun.AddDeckCards(abilityCard);
 	}
 }

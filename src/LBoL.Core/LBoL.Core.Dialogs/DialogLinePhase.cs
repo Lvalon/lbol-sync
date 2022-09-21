@@ -1,16 +1,22 @@
+using System.Linq;
+using Yarn;
+
 namespace LBoL.Core.Dialogs;
 
 public class DialogLinePhase : DialogPhase
 {
-	public string Text { get; }
+	private readonly string _lineId;
 
-	public DialogLinePhase(string text)
+	private readonly object[] _args;
+
+	internal DialogLinePhase(Line line)
 	{
-		Text = text;
+		_lineId = line.ID;
+		_args = line.Substitutions.Cast<object>().ToArray();
 	}
 
-	public override string ToString()
+	public string GetLocalizedText(DialogRunner runner)
 	{
-		return "Dialog: " + Text;
+		return runner.LocalizeLine(_lineId, _args);
 	}
 }

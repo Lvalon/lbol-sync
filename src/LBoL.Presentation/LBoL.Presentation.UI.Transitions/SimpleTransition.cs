@@ -78,7 +78,7 @@ public class SimpleTransition : UiTransition
 
 	public override void Kill(Transform target)
 	{
-		target.DOKill();
+		target.DOComplete();
 	}
 
 	private static void Cleanup(Action onComplete, Transform trans, CanvasGroup canvasGroup)

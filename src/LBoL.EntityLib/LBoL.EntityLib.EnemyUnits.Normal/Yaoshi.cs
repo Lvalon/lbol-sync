@@ -33,7 +33,6 @@ public sealed class Yaoshi : EnemyUnit
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
 	{
-		yield return PerformAction.Chat(this, "Chat.NoAnimation".Localize(), 3f, 1f);
 		yield return new ApplyStatusEffectAction<RockHard>(this, Count1);
 		foreach (EnemyUnit allAliveEnemy in AllAliveEnemies)
 		{

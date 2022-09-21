@@ -48,22 +48,7 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 	private GameObject selectCardLayout;
 
 	[SerializeField]
-	private Button checkButton;
-
-	[SerializeField]
-	private Image checkIcon;
-
-	[SerializeField]
-	private GameObject checkText;
-
-	[SerializeField]
-	private CanvasGroup minimizedRoot;
-
-	[SerializeField]
-	private Sprite onSprite;
-
-	[SerializeField]
-	private Sprite offSprite;
+	private MinimizedButtonWidget minimizedButton;
 
 	[SerializeField]
 	private float normalDisplayerY;
@@ -74,8 +59,6 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 	private readonly List<SelectCardWidget> _selectCardWidgets = new List<SelectCardWidget>();
 
 	private readonly List<int> _selectIndexOrder = new List<int>();
-
-	private bool _isMinimized;
 
 	private const float XStart = -2300f;
 
@@ -109,28 +92,6 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 	{
 		confirmButton.onClick.AddListener(Confirm);
 		cancelButton.onClick.AddListener(Cancel);
-		checkButton.onClick.AddListener(() =>
-		{
-			if (_isMinimized)
-			{
-				minimizedRoot.alpha = 1f;
-				minimizedRoot.blocksRaycasts = true;
-				checkText.SetActive(value: false);
-				checkIcon.sprite = onSprite;
-				UiManager.GetPanel<PlayBoard>().IsTempLocked = false;
-				UiManager.GetPanel<VnPanel>().IsTempLocked = false;
-			}
-			else
-			{
-				minimizedRoot.alpha = 0f;
-				minimizedRoot.blocksRaycasts = false;
-				checkText.SetActive(value: true);
-				checkIcon.sprite = offSprite;
-				UiManager.GetPanel<PlayBoard>().IsTempLocked = true;
-				UiManager.GetPanel<VnPanel>().IsTempLocked = true;
-			}
-			_isMinimized = !_isMinimized;
-		});
 		cardParent.transform.DestroyChildren();
 	}
 
@@ -258,9 +219,7 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 
 	protected override void OnShowing(SelectCardPayload payload)
 	{
-		_isMinimized = false;
-		checkText.SetActive(value: false);
-		checkIcon.sprite = onSprite;
+		minimizedButton.Init();
 		foreach (SelectCardWidget selectCardWidget2 in _selectCardWidgets)
 		{
 			UnityEngine.Object.Destroy(selectCardWidget2.gameObject);

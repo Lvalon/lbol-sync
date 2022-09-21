@@ -53,6 +53,12 @@ public sealed class UltimateSkillConfig
 		this.RelativeCards = RelativeCards;
 	}
 
+	public static IReadOnlyList<UltimateSkillConfig> AllConfig()
+	{
+		ConfigDataManager.Initialize();
+		return Array.AsReadOnly(_data);
+	}
+
 	public static UltimateSkillConfig FromId(string Id)
 	{
 		ConfigDataManager.Initialize();

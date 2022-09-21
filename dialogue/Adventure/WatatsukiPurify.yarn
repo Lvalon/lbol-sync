@@ -8,37 +8,35 @@
 
 title: Main
 ---
-<<setAdventure {getAdventureName()}>>
-好心的月之使者 #line:0c3cdfd
 <<setAdventureImage "">>
 <<enemyTitle Toyohime>>
 <<lEnemyName Toyohime>>
-「找到八意大人的助手了呢，让我也稍微帮你一把吧」 #line:05fe9e1
+"Here you are, the assistant of master Eirin. Let me give your a hand." #line:05fe9e1
 <<optionCard 1 {$mPurify}>>
 <<optionCard 2 {$yueBiao}>>
--> (no English text) #line:0220408
+-> 【Pray to Kami】Lose {$loseMax} life, gain two |{$mPurifyName}|. #line:0220408
     <<crossfadeAdventureImage "Bell" 0.2>>
     <<lEnemyName Toyohime>>
-    「我向依姬借来了|伊豆能卖|的神乐铃，就让它祛除你的污秽吧」 #line:08e2a8a
+    "I borrowed the Kagura bell of |Idunome| from Yorihime, let it expel your impurity." #line:08e2a8a
     <<sfx MoonC>>
-    在神乐铃的加持下，{getPlayerShortName()}感到自身的污秽被祛除了少许…… #line:050b98e
+    Enchanted by the Kagura bell, {getPlayerName("cs")} feels she's less impure. #line:050b98e
     <<loseMaxHp {$loseMax}>>
     <<lPlayerName>>
-    「谢啦！」 #line:022c54a
+    "Thank ya!" #line:022c54a
     <<gainCards {$mPurify} {$mPurify}>>
--> (no English text) #line:015cd2b
+-> 【Eat a Peach】Increase maximum life by  {$eatPeach} ，gain Curse：|{$yueBiaoName}|. #line:015cd2b
     <<crossfadeAdventureImage "Peach" 0.2>>
     <<lEnemyName Toyohime>>
-    「不介意的话，我把这个桃子给你吃吧，很甜哦」 #line:07b8cb5
+    "If you don't mind, take a bite on this peach I brought, it's sweet." #line:07b8cb5
     <<uiSound Bamuman>>
-    虽然有疑似工业添加剂的味道，但经过月之都基因改造的蟠桃依然非常美味 #line:005d895
+    Although one may smell suspected industrial additives, the peach after the Moon Capital genetic modification is still very delicious. #line:005d895
     <<gainCards {$yueBiao}>>
     <<lPlayerName>>
-    「这也太好吃了吧！」 #line:09c8a85
+    "It's the best peach I've ever had." #line:09c8a85
     <<gainMaxHp {$eatPeach}>>
--> 【拒绝帮助】无事发生 #line:0c671d8
+-> 【Refuse to Help】Nothing happens. #line:0c671d8
     <<lPlayerName>>
-    「这种小异变，我自己随手就解决啦」 #line:0b9590a
+    "I can solve this little incident all by my own~" #line:0b9590a
     <<lEnemyName Toyohime>>
-    「这样也好呢，我也只是来找八意大人叙旧的」 #line:0c46a1e
+    "That can do. I will catch up with master Eirin, then." #line:0c46a1e
 ===

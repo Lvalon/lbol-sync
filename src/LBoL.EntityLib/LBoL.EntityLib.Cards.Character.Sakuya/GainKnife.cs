@@ -14,7 +14,10 @@ public sealed class GainKnife : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return new AddCardsToHandAction(Library.CreateCards<Knife>(Value1));
-		yield return BuffAction<GainKnifeSe>(Value2);
+		yield return BuffAction<GainKnifeSe>(Value1);
+		if (Value2 > 0)
+		{
+			yield return new AddCardsToHandAction(Library.CreateCards<Knife>(Value2));
+		}
 	}
 }

@@ -111,6 +111,8 @@ public sealed class GameRunController
 
 	public int Money { get; private set; }
 
+	public int TotalMoney { get; private set; }
+
 	public BattleController Battle { get; private set; }
 
 	public IReadOnlyList<Stage> Stages => _stages.AsReadOnly();
@@ -120,6 +122,8 @@ public sealed class GameRunController
 	public GameRunStats Stats { get; private set; }
 
 	public HashSet<string> ExtraFlags { get; private set; } = new HashSet<string>();
+
+	public List<StageRecord> StageRecords { get; private set; } = new List<StageRecord>();
 
 	public Stage CurrentStage { get; private set; }
 
@@ -189,7 +193,23 @@ public sealed class GameRunController
 
 	public List<Type> ExhibitPool { get; private set; }
 
+	public List<string> ExhibitRecord { get; } = new List<string>();
+
 	public List<Type> AdventureHistory { get; } = new List<Type>();
+
+	private float CardUpgradedChance
+	{
+		get
+		{
+			if (!Puzzles.HasFlag(PuzzleFlag.LowUpgradeRate))
+			{
+				return CurrentStage.CardUpgradedChance;
+			}
+			return CurrentStage.CardUpgradedChance * 0.5f;
+		}
+	}
+
+	public GameRunRecordSaveData GameRunRecord { get; private set; }
 
 	public GameEvent<GameEventArgs> StageEntered { get; } = new GameEvent<GameEventArgs>();
 
@@ -288,12 +308,17 @@ public sealed class GameRunController
 		UISeed = RootRng.NextULong();
 		Player = player;
 		BaseDeck = new List<Card>(startupParameters.Deck);
+		if (Puzzles.HasFlag(PuzzleFlag.StartMisfortune))
+		{
+			BaseDeck.Add(Library.CreateCard<Zhukeling>());
+		}
 		foreach (Card item5 in BaseDeck)
 		{
 			item5.InstanceId = ++_deckCardInstanceId;
 		}
 		BaseMana = player.Config.InitialMana;
 		Money = startupParameters.InitMoneyOverride ?? player.Config.InitialMoney;
+		TotalMoney = Money;
 		ExhibitPool = new List<Type>();
 		ShiningExhibitPool = new List<Type>();
 		foreach (var (item3, exhibitConfig) in Library.EnumerateRollableExhibitTypes(startupParameters.UnlockLevel))
@@ -314,6 +339,11 @@ public sealed class GameRunController
 			item6.GameRun = this;
 		}
 		player.EnterGameRun(this);
+		if (Puzzles.HasFlag(PuzzleFlag.LowMaxHp))
+		{
+			int num = ((float)player.MaxHp * 0.9f).CeilingToInt();
+			player.SetMaxHp(num, num);
+		}
 		GainExhibitInstantly(initExhibit);
 		Stats = new GameRunStats();
 	}
@@ -452,6 +482,11 @@ public sealed class GameRunController
 		return ((float)money * RewardMoneyMultiplier).RoundToInt();
 	}
 
+	public int ModifyMoneyReward(float money)
+	{
+		return (money * RewardMoneyMultiplier).RoundToInt();
+	}
+
 	private void EnterStage(int index)
 	{
 		if (index < 0 || index >= _stages.Count)
@@ -462,6 +497,10 @@ public sealed class GameRunController
 		Stage stage = (CurrentStage = _stages[index]);
 		CurrentMap = stage.CreateMapAndBoss();
 		stage.Enter();
+		StageRecords.Add(new StageRecord
+		{
+			Id = stage.Id
+		});
 		StageEntered.Execute(new GameEventArgs
 		{
 			CanCancel = false
@@ -475,21 +514,41 @@ public sealed class GameRunController
 			throw new InvalidOperationException("Cannot enter next stage while not running");
 		}
 		LeaveStation();
-		HealToMaxHp(triggerVisual: false);
+		if (_stageIndex >= 0)
+		{
+			if (Puzzles.HasFlag(PuzzleFlag.LowStageRegen))
+			{
+				Heal(((float)Player.MaxHp * 0.5f).RoundToInt());
+			}
+			else
+			{
+				HealToMaxHp();
+			}
+		}
 		EnterStage(_stageIndex + 1);
 	}
 
 	private void LeaveStation()
 	{
-		if (CurrentStation != null)
+		Station currentStation = CurrentStation;
+		if (currentStation != null)
 		{
 			StationEventArgs args = new StationEventArgs
 			{
 				CanCancel = false,
-				Station = CurrentStation
+				Station = currentStation
 			};
 			StationLeaving.Execute(args);
-			CurrentStation.OnLeave();
+			currentStation.OnLeave();
+			StageRecord stageRecord = StageRecords.LastOrDefault();
+			if (stageRecord == null)
+			{
+				Debug.LogError("Leave station while stage records is empty");
+			}
+			else
+			{
+				stageRecord.Stations.Add(currentStation.GenerateRecord());
+			}
 			CurrentStation = null;
 			StationLeft.Execute(args);
 		}
@@ -606,6 +665,7 @@ public sealed class GameRunController
 		{
 			Status = GameRunStatus.Failure;
 			Stats.PlayerSuicide = stats.PlayerSuicide;
+			GenerateRecords(isAbandon: false, enemyGroup);
 		}
 		else
 		{
@@ -663,11 +723,13 @@ public sealed class GameRunController
 			if (!CanEnterTrueEnding())
 			{
 				Status = GameRunStatus.NormalEnd;
+				GenerateRecords(isAbandon: false);
 			}
 		}
 		else if (station.IsTrueEnd)
 		{
 			Status = GameRunStatus.TrueEnd;
+			GenerateRecords(isAbandon: false);
 		}
 		else
 		{
@@ -837,19 +899,19 @@ public sealed class GameRunController
 			{
 				0 => 0.9f, 
 				1 => 0.9f, 
-				2 => 1.1f, 
-				3 => 1.3f, 
-				4 => 1.5f, 
+				2 => 1f, 
+				3 => 1.1f, 
+				4 => 1.2f, 
 				_ => throw new InvalidDataException($"Invalid cost pattern {cost} of card '{config.Id}'"), 
 			}, 
 			2 => cost.GetValue(cost.MaxTrivialColor) switch
 			{
-				0 => 1.2f, 
-				1 => 1.2f, 
-				2 => 1.5f, 
+				0 => 0.9f, 
+				1 => 1f, 
+				2 => 1.1f, 
 				_ => throw new InvalidDataException($"Invalid cost pattern {cost} of card '{config.Id}'"), 
 			}, 
-			3 => 1.8f, 
+			3 => 1.3f, 
 			_ => throw new InvalidDataException($"Invalid cost pattern {cost} of card '{config.Id}'"), 
 		};
 		float num2 = 1f;
@@ -972,8 +1034,17 @@ public sealed class GameRunController
 			{
 				weightTable = ModifyRare(weightTable, 0f);
 			}
-			Card[] collection4 = RollCards(CardRng, weightTable, count - 3, BaseMana, RewardAndShopCardColorLimitFlag == 0, applyFactors: true, ensureCount: false, (CardConfig config) => cards.All((Card c) => c.Id != config.Id));
+			Card[] collection4 = RollCards(CardRng, weightTable, 1, BaseMana, RewardAndShopCardColorLimitFlag == 0, applyFactors: true, ensureCount: false, (CardConfig config) => cards.All((Card c) => c.Id != config.Id));
 			cards.AddRange(collection4);
+		}
+		if (count > 4)
+		{
+			if (cards.Any((Card c) => c.Config.Rarity == Rarity.Rare && !isBossReward))
+			{
+				weightTable = ModifyRare(weightTable, 0f);
+			}
+			Card[] collection5 = RollCards(CardRng, weightTable, 1, BaseMana, RewardAndShopCardColorLimitFlag == 0, applyFactors: true, ensureCount: false, (CardConfig config) => cards.All((Card c) => c.Id != config.Id));
+			cards.AddRange(collection5);
 		}
 		if (cards.Any((Card c) => c.Config.Rarity == Rarity.Rare))
 		{
@@ -986,7 +1057,8 @@ public sealed class GameRunController
 		}
 		foreach (Card item in cards)
 		{
-			if ((item.Config.Rarity == Rarity.Common || item.Config.Rarity == Rarity.Uncommon) && item.CanUpgrade && CardRng.NextFloat(0f, 1f) < CurrentStage.CardUpgradedChance)
+			Rarity rarity = item.Config.Rarity;
+			if ((rarity == Rarity.Common || rarity == Rarity.Uncommon) && item.CanUpgrade && CardRng.NextFloat(0f, 1f) < CardUpgradedChance)
 			{
 				item.Upgrade();
 			}
@@ -1154,7 +1226,13 @@ public sealed class GameRunController
 		VisualTrigger?.OnSetHpAndMaxHp(hp, maxHp, triggerVisual);
 	}
 
-	public void Damage(int damage, DamageType damageType, bool isSelf, bool triggerVisual = false)
+	public void SetEnemyHpAndMaxHp(int hp, int maxHp, EnemyUnit unit, bool triggerVisual = false)
+	{
+		unit.SetMaxHp(hp, maxHp);
+		VisualTrigger?.OnEnemySetHpAndMaxHp(unit.RootIndex, hp, maxHp, triggerVisual);
+	}
+
+	public void Damage(int damage, DamageType damageType, bool isSelf, bool triggerVisual = false, Adventure fromAdventure = null)
 	{
 		DamageEventArgs e = new DamageEventArgs
 		{
@@ -1185,6 +1263,7 @@ public sealed class GameRunController
 					Stats.PlayerSuicide = true;
 				}
 				Status = GameRunStatus.Failure;
+				GenerateRecords(isAbandon: false, null, fromAdventure);
 			}
 		}
 		Player.DamageReceived.Execute(e);
@@ -1310,6 +1389,7 @@ public sealed class GameRunController
 	{
 		money = Math.Min(money, 99999 - Money);
 		Money += money;
+		TotalMoney += money;
 	}
 
 	public void GainMoney(int money, bool triggerVisual = false, VisualSourceData sourceData = null)
@@ -1507,20 +1587,11 @@ public sealed class GameRunController
 			throw new ArgumentException("Cannot add duplicated Exhibit.", "exhibit");
 		}
 		exhibit.GameRun = this;
-		ExhibitEventArgs args = new ExhibitEventArgs
-		{
-			Exhibit = exhibit
-		};
-		yield return VisualTrigger?.OnGainExhibit(args.Exhibit, triggerVisual, exhibitSource);
-		Player.ExhibitAdded.Execute(args);
-		yield return args.Exhibit.TriggerGain(Player);
-		Player.ExhibitAdding.Execute(args);
-		if (!args.IsCanceled)
-		{
-			args.CanCancel = false;
-			Player.AddExhibit(args.Exhibit);
-			ExhibitRevealed?.Invoke(exhibit);
-		}
+		yield return VisualTrigger?.OnGainExhibit(exhibit, triggerVisual, exhibitSource);
+		yield return exhibit.TriggerGain(Player);
+		Player.AddExhibit(exhibit);
+		ExhibitRecord.Add(exhibit.Id);
+		ExhibitRevealed?.Invoke(exhibit);
 	}
 
 	public void GainExhibitInstantly(Exhibit exhibit, bool triggerVisual = false, [MaybeNull] VisualSourceData exhibitSource = null)
@@ -1530,42 +1601,44 @@ public sealed class GameRunController
 			throw new ArgumentException("Cannot add duplicated Exhibit.", "exhibit");
 		}
 		exhibit.GameRun = this;
-		ExhibitEventArgs e = new ExhibitEventArgs
-		{
-			Exhibit = exhibit
-		};
-		VisualTrigger?.OnGainExhibit(e.Exhibit, triggerVisual, exhibitSource);
-		Player.ExhibitAdded.Execute(e);
-		e.Exhibit.TriggerGainInstantly(Player);
-		Player.ExhibitAdding.Execute(e);
-		if (!e.IsCanceled)
-		{
-			e.CanCancel = false;
-			Player.AddExhibit(e.Exhibit);
-			ExhibitRevealed?.Invoke(exhibit);
-		}
+		VisualTrigger?.OnGainExhibit(exhibit, triggerVisual, exhibitSource);
+		exhibit.TriggerGainInstantly(Player);
+		Player.AddExhibit(exhibit);
+		ExhibitRecord.Add(exhibit.Id);
+		ExhibitRevealed?.Invoke(exhibit);
 	}
 
-	public void LoseExhibit(Exhibit exhibit, bool triggerVisual = false)
+	public void LoseExhibit(Exhibit exhibit, bool triggerVisual, bool removeFromRecord)
 	{
 		if (!Player.HasExhibit(exhibit))
 		{
 			throw new InvalidOperationException("Player does not has this exhibit \"" + exhibit.Name + "\"");
 		}
-		ExhibitEventArgs e = new ExhibitEventArgs
+		Player.RemoveExhibit(exhibit);
+		exhibit.TriggerLose(Player);
+		VisualTrigger?.OnLoseExhibit(exhibit, triggerVisual);
+		exhibit.GameRun = null;
+		if (removeFromRecord)
 		{
-			Exhibit = exhibit
-		};
-		Player.ExhibitRemoving.Execute(e);
-		if (!e.IsCanceled)
-		{
-			Player.RemoveExhibit(e.Exhibit);
-			e.CanCancel = false;
-			Player.ExhibitRemoved.Execute(e);
-			e.Exhibit.TriggerLose(Player);
-			VisualTrigger?.OnLoseExhibit(e.Exhibit, triggerVisual);
-			e.Exhibit.GameRun = null;
+			ExhibitRecord.Remove(exhibit.Id);
 		}
+	}
+
+	internal Exhibit[] InternalLoseAllExhibits(bool removeFromRecord)
+	{
+		Exhibit[] array = Player.Exhibits.Where((Exhibit e) => e.LosableType == ExhibitLosableType.Losable).ToArray();
+		Exhibit[] array2 = array;
+		foreach (Exhibit exhibit in array2)
+		{
+			Player.RemoveExhibit(exhibit);
+			exhibit.TriggerLose(Player);
+			exhibit.GameRun = null;
+			if (removeFromRecord)
+			{
+				ExhibitRecord.Remove(exhibit.Id);
+			}
+		}
+		return array;
 	}
 
 	internal void AcquireCardReward(StationReward reward, Card card, int index)
@@ -1627,14 +1700,68 @@ public sealed class GameRunController
 		yield return GainExhibitRunner(exhibitItem.Content, triggerVisual: true, sourceData);
 	}
 
-	public void CustomVisual(string visualName, bool triggerVisual)
-	{
-		VisualTrigger?.CustomVisual(visualName, triggerVisual);
-	}
-
 	public void AbandonGameRun()
 	{
 		Status = GameRunStatus.Failure;
+		GenerateRecords(isAbandon: true);
+	}
+
+	private void GenerateRecords(bool isAbandon, EnemyGroup failingEnemyGroup = null, Adventure failingAdventure = null)
+	{
+		if (GameRunRecord != null)
+		{
+			Debug.LogError("GenerateRecords multiple times");
+			return;
+		}
+		if (!isAbandon)
+		{
+			if (CurrentStation == null)
+			{
+				Debug.LogError("GenerateRecords without current station entered.");
+			}
+			else
+			{
+				StageRecord stageRecord = StageRecords.LastOrDefault();
+				if (stageRecord == null)
+				{
+					Debug.LogError("GenerateRecords while stage records is empty.");
+				}
+				else
+				{
+					stageRecord.Stations.Add(CurrentStation.GenerateRecord());
+				}
+			}
+		}
+		GameResultType resultType = Status switch
+		{
+			GameRunStatus.Running => throw new InvalidOperationException("Still in game-run"), 
+			GameRunStatus.NormalEnd => GameResultType.NormalEnd, 
+			GameRunStatus.TrueEnd => GameResultType.TrueEnd, 
+			GameRunStatus.Failure => IsNormalEndFinished ? GameResultType.TrueEndFail : GameResultType.Failure, 
+			_ => throw new ArgumentOutOfRangeException(), 
+		};
+		GameRunRecord = new GameRunRecordSaveData
+		{
+			Player = Player.Id,
+			Us = Player.Us.Id,
+			Mode = Mode,
+			Difficulty = Difficulty,
+			Puzzles = Puzzles,
+			Seed = RootSeed,
+			ResultType = resultType,
+			FailingEnemyGroup = failingEnemyGroup?.Id,
+			FailingAdventure = failingAdventure?.Id,
+			Stages = StageRecords.Select((StageRecord r) => r.Clone()).ToArray(),
+			MaxHp = Player.MaxHp,
+			TotalMoney = TotalMoney,
+			BaseMana = BaseMana.ToString(),
+			Cards = BaseDeck.Select((Card c) => new CardRecordSaveData
+			{
+				Id = c.Id,
+				Upgraded = c.IsUpgraded
+			}).ToArray(),
+			Exhibits = ExhibitRecord.ToArray()
+		};
 	}
 
 	public GameRunSaveData Save()
@@ -1716,6 +1843,7 @@ public sealed class GameRunController
 		}
 		gameRunSaveData.DeckCardInstanceId = _deckCardInstanceId;
 		gameRunSaveData.Money = Money;
+		gameRunSaveData.TotalMoney = TotalMoney;
 		gameRunSaveData.ShopRemoveCardCounter = ShopRemoveCardCounter;
 		foreach (Exhibit exhibit in Player.Exhibits)
 		{
@@ -1735,10 +1863,12 @@ public sealed class GameRunController
 		gameRunSaveData.CardRewardDecreaseRepeatRare = _cardRewardDecreaseRepeatRare;
 		gameRunSaveData.ShiningExhibitPool = ShiningExhibitPool.Select((Type e) => e.Name).ToList();
 		gameRunSaveData.ExhibitPool = ExhibitPool.Select((Type e) => e.Name).ToList();
+		gameRunSaveData.ExhibitRecord = ExhibitRecord.ToList();
 		gameRunSaveData.AdventureHistory = AdventureHistory.Select((Type t) => t.Name).ToList();
 		gameRunSaveData.PlayedSeconds = PlayedSeconds;
 		gameRunSaveData.Stats = Stats;
 		gameRunSaveData.ExtraFlags = ExtraFlags;
+		gameRunSaveData.StageRecords = StageRecords.Select((StageRecord r) => r.Clone()).ToList();
 		return gameRunSaveData;
 	}
 
@@ -1750,6 +1880,7 @@ public sealed class GameRunController
 			IsNormalEndFinished = data.IsNormalEndFinished,
 			Mode = data.Mode,
 			Difficulty = data.Difficulty,
+			Puzzles = data.Puzzles,
 			RootSeed = data.RootSeed,
 			RootRng = RandomGen.FromState(data.RootRng),
 			StationRng = RandomGen.FromState(data.StationRng),
@@ -1840,6 +1971,7 @@ public sealed class GameRunController
 		}
 		gameRunController._deckCardInstanceId = data.DeckCardInstanceId;
 		gameRunController.Money = data.Money;
+		gameRunController.TotalMoney = data.TotalMoney;
 		gameRunController.ShopRemoveCardCounter = data.ShopRemoveCardCounter;
 		gameRunController._cardRareWeightFactor = data.CardRareWeightFactor;
 		gameRunController._cardRewardWeightFactors = new Dictionary<string, float>();
@@ -1850,6 +1982,7 @@ public sealed class GameRunController
 		gameRunController._cardRewardDecreaseRepeatRare = data.CardRewardDecreaseRepeatRare;
 		gameRunController.ShiningExhibitPool = data.ShiningExhibitPool.Select(TypeFactory<Exhibit>.GetType).ToList();
 		gameRunController.ExhibitPool = data.ExhibitPool.Select(TypeFactory<Exhibit>.GetType).ToList();
+		gameRunController.ExhibitRecord.AddRange(data.ExhibitRecord);
 		foreach (string item3 in data.AdventureHistory)
 		{
 			Type type2 = TypeFactory<Adventure>.TryGetType(item3);
@@ -1890,19 +2023,29 @@ public sealed class GameRunController
 				}
 				MapNodeSaveData mapNodeSaveData = data.Path.Last();
 				MapNode node = gameRunController.CurrentMap.Nodes[mapNodeSaveData.X, mapNodeSaveData.Y];
-				Station station = gameRunController.CurrentStage.CreateStationFromType(node, type3);
-				if (!(station is BattleStation))
+				if (!(gameRunController.CurrentStage.CreateStationFromType(node, type3) is BattleStation battleStation))
 				{
 					throw new InvalidDataException($"Entered non-battle station while SaveTiming = {data.Timing}");
 				}
-				gameRunController.CurrentStation = station;
-				station.ForceFinish();
-				gameRunController.FinishStation(station);
+				string battleStationEnemyGroup = data.BattleStationEnemyGroup;
+				if (battleStationEnemyGroup == null)
+				{
+					throw new InvalidDataException($"Entered battle station with out enemy group while SaveTiming = {data.Timing}");
+				}
+				battleStation.EnemyGroupEntry = Library.TryGetEnemyGroupEntry(battleStationEnemyGroup);
+				if (battleStation.EnemyGroupEntry == null)
+				{
+					throw new InvalidDataException($"Entered battle station enemy group {battleStationEnemyGroup} is not found while SaveTiming = {data.Timing}");
+				}
+				gameRunController.CurrentStation = battleStation;
+				battleStation.ForceFinish();
+				gameRunController.FinishStation(battleStation);
 			}
 		}
 		gameRunController.PlayedSeconds = data.PlayedSeconds;
 		gameRunController.Stats = data.Stats;
 		gameRunController.ExtraFlags = data.ExtraFlags.ToHashSet();
+		gameRunController.StageRecords = data.StageRecords.Select((StageRecord r) => r.Clone()).ToList();
 		return gameRunController;
 		static string EnemyGroupConverter(string s)
 		{

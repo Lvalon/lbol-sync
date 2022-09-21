@@ -8,7 +8,7 @@ using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
-using LBoL.EntityLib.EnemyUnits.Normal;
+using LBoL.EntityLib.EnemyUnits.Normal.Guihuos;
 using LBoL.EntityLib.StatusEffects.Enemy;
 using UnityEngine;
 
@@ -140,7 +140,7 @@ public sealed class Rin : EnemyUnit<IRinView>
 		}
 	}
 
-	private IEnumerable<BattleAction> Summon()
+	private IEnumerable<BattleAction> SummonActions()
 	{
 		yield return new EnemyMoveAction(this, GetMove(1));
 		yield return PerformAction.Animation(this, "shoot3");
@@ -176,7 +176,7 @@ public sealed class Rin : EnemyUnit<IRinView>
 		}
 	}
 
-	private IEnumerable<BattleAction> Explode()
+	private IEnumerable<BattleAction> ExplodeActions()
 	{
 		List<EnemyUnit> allGuihuo = AllAliveEnemies.Where((EnemyUnit enemy) => enemy is Guihuo).ToList();
 		if (allGuihuo.Count < 1)
@@ -236,8 +236,8 @@ public sealed class Rin : EnemyUnit<IRinView>
 		{
 			MoveType.Shoot => AttackMove(GetMove(0), "ERinShoot1", Damage1), 
 			MoveType.Defend => DefendMove(this, GetMove(4), 0, 0, Defend, cast: true, PerformAction.Animation(this, "defend", 0.5f)), 
-			MoveType.Summon => new SimpleEnemyMove(Intention.Spawn(), Summon()), 
-			MoveType.Explode => new SimpleEnemyMove(Intention.ExplodeAlly(), Explode()), 
+			MoveType.Summon => new SimpleEnemyMove(Intention.Spawn(), SummonActions()), 
+			MoveType.Explode => new SimpleEnemyMove(Intention.ExplodeAlly(), ExplodeActions()), 
 			MoveType.Spell => new SimpleEnemyMove(Intention.SpellCard(Spell), SpellActions(noGuihuo: false)), 
 			MoveType.SpellNoGuihuo => new SimpleEnemyMove(Intention.SpellCard(Spell), SpellActions(noGuihuo: true)), 
 			_ => throw new ArgumentOutOfRangeException(), 

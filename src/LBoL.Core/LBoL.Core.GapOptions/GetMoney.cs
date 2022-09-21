@@ -8,5 +8,6 @@ public sealed class GetMoney : GapOption
 {
 	public override GapOptionType Type => GapOptionType.GetMoney;
 
+	[UsedImplicitly]
 	public int Value { get; set; }
 }

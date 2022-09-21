@@ -37,6 +37,13 @@ public sealed class SfxConfig
 		return Array.AsReadOnly(_data);
 	}
 
+	public static SfxConfig FromName(string Name)
+	{
+		ConfigDataManager.Initialize();
+		SfxConfig value;
+		return (!_NameTable.TryGetValue(Name, out value)) ? null : value;
+	}
+
 	public override string ToString()
 	{
 		return "{SfxConfig Name=" + ConfigDataManager.System_String.ToString(Name) + ", Folder=" + ConfigDataManager.System_String.ToString(Folder) + ", Path=" + ConfigDataManager.System_String.ToString(Path) + ", Rep=" + ConfigDataManager.System_Double.ToString(Rep) + ", Volume=" + ConfigDataManager.System_Single.ToString(Volume) + "}";

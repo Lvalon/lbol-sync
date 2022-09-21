@@ -10,8 +10,11 @@ namespace LBoL.EntityLib.Exhibits.Common;
 [UsedImplicitly]
 public sealed class Shaoyao : Exhibit
 {
+	private int HealAmount { get; set; }
+
 	protected override void OnEnterBattle()
 	{
+		HealAmount = Value2;
 		ReactBattleEvent(Battle.ManaConsumed, OnManaConsumed);
 	}
 
@@ -23,11 +26,23 @@ public sealed class Shaoyao : Exhibit
 		int item = tuple.result;
 		int item2 = tuple.remainder;
 		Counter = item2;
-		if (item != 0)
+		if (item == 0 || HealAmount <= 0)
 		{
-			NotifyActivating();
-			yield return new HealAction(Owner, Owner, item * Value2);
+			yield break;
 		}
+		NotifyActivating();
+		int num = 0;
+		for (int i = 0; i < item; i++)
+		{
+			num += HealAmount;
+			int healAmount = HealAmount - 1;
+			HealAmount = healAmount;
+			if (HealAmount == 0)
+			{
+				break;
+			}
+		}
+		yield return new HealAction(Owner, Owner, num);
 	}
 
 	protected override void OnLeaveBattle()

@@ -3,21 +3,22 @@ using System.Collections.Generic;
 using LBoL.Base;
 using LBoL.Core.Adventures;
 using LBoL.Core.Cards;
+using LBoL.Core.SaveData;
 using LBoL.Core.Units;
 
 namespace LBoL.Core.Stations;
 
-public class SelectDebugContentStation : Station
+public sealed class SelectDebugContentStation : Station
 {
 	private EnemyGroupEntry _enemy;
 
 	private Type _adventureType;
 
+	public override StationType Type => StationType.BattleAdvTest;
+
 	public EnemyGroup EnemyGroup { get; private set; }
 
 	public Adventure Adventure { get; private set; }
-
-	public override StationType Type => StationType.BattleAdvTest;
 
 	public SelectDebugContentStation()
 	{
@@ -34,14 +35,14 @@ public class SelectDebugContentStation : Station
 		EnemyGroup = entry.Generate(GameRun);
 	}
 
-	public void SetAdventure(Type type)
+	public void SetAdventure(Adventure adventure)
 	{
 		if (_enemy != null || _adventureType != null)
 		{
 			throw new InvalidOperationException("SelectDebugContentStation already has enemy or adventure");
 		}
-		_adventureType = type;
-		Adventure = Library.CreateAdventure(type);
+		_adventureType = adventure.GetType();
+		Adventure = adventure;
 		Adventure.SetStation(this);
 	}
 
@@ -72,5 +73,13 @@ public class SelectDebugContentStation : Station
 		}
 		Rewards.Add(StationReward.CreateCards(list));
 		base.Finish();
+	}
+
+	internal override StationRecord GenerateRecord()
+	{
+		return new StationRecord
+		{
+			Type = Type
+		};
 	}
 }

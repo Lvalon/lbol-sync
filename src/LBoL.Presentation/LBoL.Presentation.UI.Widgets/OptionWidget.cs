@@ -17,11 +17,13 @@ public class OptionWidget : MonoBehaviour
 	[SerializeField]
 	private Button tooltipButton;
 
-	private DialogOptionData _optionData;
+	private DialogOption _option;
 
 	private readonly List<Card> _sourceCard = new List<Card>();
 
 	private readonly List<Exhibit> _sourceExhibit = new List<Exhibit>();
+
+	public DialogOption Option => _option;
 
 	public IEnumerable<Card> SourceCard => _sourceCard;
 
@@ -51,9 +53,9 @@ public class OptionWidget : MonoBehaviour
 		mainButton.onClick.AddListener(call);
 	}
 
-	public void SetOptionData(DialogOptionData optionData)
+	public void SetOptionData(DialogOption option)
 	{
-		_optionData = optionData;
+		_option = option;
 		UpdateData();
 	}
 
@@ -62,10 +64,10 @@ public class OptionWidget : MonoBehaviour
 		bool showRandomResult = GameMaster.ShowRandomResult;
 		_sourceCard.Clear();
 		_sourceExhibit.Clear();
-		if (_optionData != null)
+		if (_option != null)
 		{
-			_sourceCard.AddRange(_optionData.GetCards(showRandomResult));
-			_sourceExhibit.AddRange(_optionData.GetExhibits(showRandomResult));
+			_sourceCard.AddRange(_option.Data.GetCards(showRandomResult));
+			_sourceExhibit.AddRange(_option.Data.GetExhibits(showRandomResult));
 		}
 		if (_sourceCard.Count > 0 || _sourceExhibit.Count > 0)
 		{

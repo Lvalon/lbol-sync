@@ -27,9 +27,6 @@ public class BeginningStatusWidget : MonoBehaviour
 	[SerializeField]
 	private BaseManaWidget manaPrefab;
 
-	[SerializeField]
-	private AssociationList<ManaColor, Sprite> baseManaSpriteTable;
-
 	private void Awake()
 	{
 		SimpleTooltipSource.CreateWithGeneralKey(healthIcon.gameObject, "StartGame.StartHp").WithPosition(TooltipDirection.Top, TooltipAlignment.Max);
@@ -43,7 +40,7 @@ public class BeginningStatusWidget : MonoBehaviour
 		{
 			for (int i = 0; i < mana.GetValue(color); i++)
 			{
-				Object.Instantiate(manaPrefab, manaLayout.transform).SetColor(color, baseManaSpriteTable.GetValueOrDefault(color));
+				Object.Instantiate(manaPrefab, manaLayout.transform).SetColor(color);
 			}
 		}
 		healthValue.text = health.ToString();

@@ -32,17 +32,12 @@ public sealed class YonglinCardSe : StatusEffect
 
 	private IEnumerable<BattleAction> OnCardUsed(CardUsingEventArgs args)
 	{
-		if (Battle.TurnCardHistory.Count > 1)
+		if (Battle.TurnCardUsageHistory.Count > 1)
 		{
 			yield break;
 		}
 		Card card = args.Card;
-		if (card == SourceCard)
-		{
-			yield break;
-		}
-		CardType cardType = card.CardType;
-		if (cardType != CardType.Misfortune && cardType != CardType.Status && cardType != CardType.Tool)
+		if (card != SourceCard && card.CardType != CardType.Tool)
 		{
 			NotifyActivating();
 			List<Card> list = new List<Card>();

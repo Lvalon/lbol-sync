@@ -5,8 +5,8 @@ using System.Linq;
 using DG.Tweening;
 using LBoL.Base;
 using LBoL.Base.Extensions;
-using LBoL.ConfigData;
 using LBoL.Core;
+using LBoL.Core.Adventures;
 using LBoL.Core.Randoms;
 using LBoL.Core.Stations;
 using LBoL.Core.Stats;
@@ -255,6 +255,11 @@ public class MapPanel : UiPanel, IInputActionHandler
 	}
 
 	void IInputActionHandler.OnCancel()
+	{
+		Hide();
+	}
+
+	void IInputActionHandler.OnToggleMap()
 	{
 		Hide();
 	}
@@ -572,11 +577,8 @@ public class MapPanel : UiPanel, IInputActionHandler
 		CreateWidget("冒险", isTitle: true);
 		foreach (RandomPoolEntry<Type> item7 in stage.AdventurePool)
 		{
-			AdventureConfig adventureConfig = AdventureConfig.FromId(item7.Elem.Name);
-			if (adventureConfig != null)
-			{
-				CreateWidget(adventureConfig.HostName + ": " + adventureConfig.Title, isTitle: false);
-			}
+			Adventure adventure = Library.CreateAdventure(item7.Elem.Name);
+			CreateWidget(adventure.Config.HostName + ": " + adventure.Title, isTitle: false);
 		}
 		void CreateWidget(string text, bool isTitle)
 		{

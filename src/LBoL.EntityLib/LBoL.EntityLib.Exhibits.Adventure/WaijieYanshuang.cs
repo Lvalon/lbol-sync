@@ -29,7 +29,7 @@ public sealed class WaijieYanshuang : Exhibit
 			WaijieYanshuang exhibit = _gameRun.Player.GetExhibit<WaijieYanshuang>();
 			if (exhibit != null)
 			{
-				_gameRun.LoseExhibit(exhibit);
+				_gameRun.LoseExhibit(exhibit, triggerVisual: false, removeFromRecord: true);
 			}
 			else
 			{

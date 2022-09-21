@@ -1,20 +1,33 @@
 title: Main
 ---
-<<setAdventure {getAdventureName()}>>
-收集厄运 #line:06fb16d
 <<setAdventureImage "">>
 <<enemyTitle Hina>>
 <<lEnemyName Hina>>
-「哎呀哎呀，{getPlayerShortName()}小姐看起来厄运缠身呢」 #line:017720c
+"Oops, Miss {getPlayerName("cs")} is haunted by misfortune." #line:017720c
 <<lEnemyName Hina>>
-「我来代你承受这些不幸吧」 #line:0183740
--> (no English text) #line:02dcea4
+"Let me bear these curses for you." #line:0183740
+-> 【Accept】Remove all |curse| cards. #line:02dcea4
     <<uiSound HinaPurify>>
     <<yes>>
-    {getPlayerName()}感到所有的黑暗都被一扫而空 #line:06b252f
-    <<lPlayerName>>
-    「谢谢你」 #line:076f484
--> 【离开】无事发生 #line:0a76aa4
+    {getPlayerName("c")} feels that misfortune once haunted her has been swept away. #line:06b252f
+    <<if getPlayerId() == "Reimu">>
+        <<lPlayerName>>
+        "Not bad, today is bad enough." #line:05d4398
+    <<elseif getPlayerId() == "Marisa">>
+        <<lPlayerName>>
+        "Looks like I can't take these souvenirs home with me......" #line:00241eb
+    <<elseif getPlayerId() == "Sakuya">>
+        <<lPlayerName>>
+        "Thanks, Hina." #line:0b979b0
+    <<else>>
+        <<lPlayerName>>
+        "Thanks, Hina." #line:076f484
+    <<endif>>
+-> 【Leave】Nothing happens. #line:0a76aa4
     <<lEnemyName Hina>>
-    「你的疑心还是那么重呢，我明明是一番好意」 #line:09f1923
+    "Turning down such a good offer, still so paranoid?" #line:09f1923
+    <<if getPlayerId() == "Marisa">>
+        <<lPlayerName>>
+        "It's Misfortune, but it's also my collection......" #line:0d580ed
+    <<endif>>
 ===

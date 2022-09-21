@@ -5,7 +5,7 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
-using LBoL.EntityLib.StatusEffects.Basic;
+using LBoL.EntityLib.StatusEffects.Marisa;
 
 namespace LBoL.EntityLib.Cards.Character.Marisa;
 
@@ -16,6 +16,6 @@ public sealed class WizardStudy : Card
 	{
 		yield return BuffAction<Firepower>(Value1);
 		yield return BuffAction<Spirit>(Value1);
-		yield return DebuffAction<LoseRandomMana>(Battle.Player, Value2);
+		yield return DebuffAction<WizardStudySe>(Battle.Player, Mana.Any);
 	}
 }

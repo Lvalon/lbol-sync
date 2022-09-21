@@ -20,8 +20,7 @@ public sealed class ParseeJealousy : Adventure
 	{
 		Exhibit exhibit = Stage.RollExhibitInAdventure(new ExhibitWeightTable(new RarityWeightTable(0.5f, 0.33f, 0.17f, 0f), new AppearanceWeightTable(1f, 0f, 1f, 0f)), (ExhibitConfig config) => config.LosableType == ExhibitLosableType.Losable);
 		storage.SetValue("$exhibitPassBy", exhibit.Id);
-		storage.SetValue("$exhibitPassByName", exhibit.Name);
-		card = GameRun.BaseDeck.Where((Card e) => e.Config.Rarity == Rarity.Rare).SampleOrDefault(GameRun.AdventureRng);
+		card = GameRun.BaseDeckWithOutUnremovable.Where((Card e) => e.Config.Rarity == Rarity.Rare).SampleOrDefault(GameRun.AdventureRng);
 		if (card != null)
 		{
 			storage.SetValue("$canExchangeCard", boolValue: true);

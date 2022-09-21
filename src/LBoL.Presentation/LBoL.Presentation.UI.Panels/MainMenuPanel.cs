@@ -10,7 +10,6 @@ using LBoL.Presentation.UI.Dialogs;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace LBoL.Presentation.UI.Panels;
@@ -20,7 +19,6 @@ public class MainMenuPanel : UiPanel
 	[SerializeField]
 	private TextMeshProUGUI versionText;
 
-	[FormerlySerializedAs("saveDataNameText")]
 	[SerializeField]
 	private TextMeshProUGUI profileNameText;
 
@@ -211,7 +209,7 @@ public class MainMenuPanel : UiPanel
 		{
 			transform.GetChild(num).DOLocalMoveX(0f, 0.6f).SetEase(Ease.OutCubic)
 				.SetUpdate(isIndependentUpdate: true)
-				.From(-800f)
+				.From(-1100f)
 				.SetLink(gameObject)
 				.SetDelay(delay + (float)num * 0.1f)
 				.OnKill(() =>
@@ -316,6 +314,11 @@ public class MainMenuPanel : UiPanel
 	public void UI_ShowCredits()
 	{
 		UiManager.Show<CreditsPanel>();
+	}
+
+	public void UI_ShowHistory()
+	{
+		UiManager.Show<HistoryPanel>();
 	}
 
 	public void UI_QuitGame()

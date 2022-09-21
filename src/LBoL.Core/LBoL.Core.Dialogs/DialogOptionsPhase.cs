@@ -1,12 +1,15 @@
+using System.Collections.Generic;
+using System.Linq;
+
 namespace LBoL.Core.Dialogs;
 
-public class DialogOptionsPhase : DialogPhase
+public sealed class DialogOptionsPhase : DialogPhase
 {
 	public DialogOption[] Options { get; }
 
-	public DialogOptionsPhase(DialogOption[] options)
+	internal DialogOptionsPhase(IEnumerable<DialogOption> options)
 	{
-		Options = options;
+		Options = options.ToArray();
 	}
 
 	public override string ToString()

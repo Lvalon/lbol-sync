@@ -13,22 +13,38 @@ namespace LBoL.EntityLib.Cards.Character.Sakuya;
 [UsedImplicitly]
 public sealed class TimeWalk : Card
 {
+	private string ExtraDescription1 => LocalizeProperty("ExtraDescription1", decorated: true);
+
+	private bool Active
+	{
+		get
+		{
+			if (Battle != null)
+			{
+				return !Battle.BattleCardUsageHistory.Any((Card card) => card is TimeWalk);
+			}
+			return true;
+		}
+	}
+
+	protected override string GetBaseDescription()
+	{
+		if (!Active)
+		{
+			return ExtraDescription1;
+		}
+		return base.GetBaseDescription();
+	}
+
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return PerformAction.Effect(Battle.Player, "ExtraTime");
-		yield return PerformAction.Sfx("ExtraTurnLaunch");
-		yield return PerformAction.Animation(Battle.Player, "spell", 1.6f);
-		yield return BuffAction<ExtraTurn>(1);
-		List<Card> list = (from card in Battle.EnumerateAllCards()
-			where card != this && card is TimeWalk
-			select card).ToList();
-		if (list.Count > 0)
+		if (Active)
 		{
-			foreach (Card item in list)
-			{
-				yield return new RemoveCardAction(item);
-			}
+			yield return PerformAction.Effect(Battle.Player, "ExtraTime");
+			yield return PerformAction.Sfx("ExtraTurnLaunch");
+			yield return PerformAction.Animation(Battle.Player, "spell", 1.6f);
+			yield return BuffAction<ExtraTurn>(1);
+			yield return new RequestEndPlayerTurnAction();
 		}
-		yield return new RequestEndPlayerTurnAction();
 	}
 }

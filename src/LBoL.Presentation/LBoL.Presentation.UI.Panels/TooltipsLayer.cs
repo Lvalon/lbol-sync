@@ -54,7 +54,7 @@ public class TooltipsLayer : UiPanel
 		CardWidget cardWidget = UnityEngine.Object.Instantiate(cardTemplate, tooltipTrans);
 		cardWidget.GetComponent<CanvasGroup>().blocksRaycasts = false;
 		cardWidget.Card = relativeCard;
-		RectTransform rectTransform = cardWidget.rectTransform;
+		RectTransform rectTransform = cardWidget.RectTransform;
 		rectTransform.localScale = new Vector3(0.85f, 0.85f);
 		return rectTransform;
 	}
@@ -79,16 +79,16 @@ public class TooltipsLayer : UiPanel
 		return ++_currentId;
 	}
 
-	public static int ShowCard(CardWidget source)
+	public static int ShowCard(ICardTooltipSource source)
 	{
 		return UiManager.GetPanel<TooltipsLayer>().InternalShowCard(source);
 	}
 
-	private int InternalShowCard(CardWidget source)
+	private int InternalShowCard(ICardTooltipSource source)
 	{
 		HideTooltip(_currentId);
 		Card card = source.Card;
-		GameObject gameObject = Utils.CreateGameObject(_rectTransform, "CardTooltip: " + source.Card.DebugName);
+		GameObject gameObject = Utils.CreateGameObject(_rectTransform, "CardTooltip: " + card.DebugName);
 		RectTransform rectTransform = (RectTransform)gameObject.transform;
 		_currentTooltip.Add(gameObject);
 		_currentId++;
@@ -123,7 +123,49 @@ public class TooltipsLayer : UiPanel
 			entityTooltipWidget.RectTransform.localPosition = new Vector3((num5 - num) / 2f, (num6 - num2) / 2f);
 		}
 		TooltipPositioner tooltipPositioner = gameObject.AddComponent<TooltipPositioner>();
-		tooltipPositioner.TargetTransform = source.rectTransform;
+		tooltipPositioner.TargetTransform = source.RectTransform;
+		tooltipPositioner.TooltipPositions = source.TooltipPositions;
+		tooltipPositioner.TooltipSize = tooltipSize;
+		tooltipPositioner.Gap = 10f;
+		return _currentId;
+	}
+
+	public static int ShowCardSelf(ICardTooltipSource source)
+	{
+		return UiManager.GetPanel<TooltipsLayer>().InternalShowCardSelf(source);
+	}
+
+	private int InternalShowCardSelf(ICardTooltipSource source)
+	{
+		HideTooltip(_currentId);
+		Card card = source.Card;
+		GameObject gameObject = Utils.CreateGameObject(_rectTransform, "CardTooltip: " + card.DebugName);
+		RectTransform rectTransform = (RectTransform)gameObject.transform;
+		_currentTooltip.Add(gameObject);
+		_currentId++;
+		EntityTooltipWidget entityTooltipWidget = UnityEngine.Object.Instantiate(entityTooltipTemplate, rectTransform);
+		entityTooltipWidget.SetCard(card);
+		Vector2 sizeDelta = entityTooltipWidget.RectTransform.sizeDelta;
+		if (GameMaster.IsLargeTooltips)
+		{
+			entityTooltipWidget.RectTransform.localScale = new Vector3(1.5f, 1.5f, 1f);
+			sizeDelta *= 1.5f;
+		}
+		sizeDelta.Deconstruct(out var x, out var y);
+		float num = x;
+		float num2 = y;
+		RectTransform rectTransform2 = CreateReferenceCardWidget(rectTransform, card);
+		(rectTransform2.sizeDelta * 0.85f).Deconstruct(out y, out x);
+		float num3 = y;
+		float num4 = x;
+		float num5 = num + 10f + num3;
+		float num6 = Math.Max(num2, num4);
+		Vector2 tooltipSize = new Vector2(num5, num6);
+		rectTransform.sizeDelta = new Vector2(num5, num6);
+		rectTransform2.localPosition = new Vector3((0f - (num5 - num3)) / 2f, (num6 - num4) / 2f);
+		entityTooltipWidget.RectTransform.localPosition = new Vector3((num5 - num) / 2f, (num6 - num2) / 2f);
+		TooltipPositioner tooltipPositioner = gameObject.AddComponent<TooltipPositioner>();
+		tooltipPositioner.TargetTransform = source.RectTransform;
 		tooltipPositioner.TooltipPositions = source.TooltipPositions;
 		tooltipPositioner.TooltipSize = tooltipSize;
 		tooltipPositioner.Gap = 10f;

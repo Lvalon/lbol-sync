@@ -67,15 +67,9 @@ public abstract class Stage : GameEntity
 
 	public RepeatableRandomPool<string> BossPool { get; set; } = new RepeatableRandomPool<string>();
 
-	protected RepeatableRandomPool<StationType> UnknownStationPool { get; set; } = new RepeatableRandomPool<StationType>();
-
 	public List<Type> AdventureHistory { get; } = new List<Type>();
 
 	public HashSet<string> ExtraFlags { get; internal set; } = new HashSet<string>();
-
-	protected IDictionary<EnemyType, int> EnemyPowerRewards { get; set; } = new Dictionary<EnemyType, int>();
-
-	protected IDictionary<StationType, int> StationPowerRewards { get; set; } = new Dictionary<StationType, int>();
 
 	protected ExhibitWeightTable ShopExhibitWeightTable { get; set; } = new ExhibitWeightTable(new RarityWeightTable(1f, 1f, 1f, 0f), new AppearanceWeightTable(1f, 1f, 0f, 0f));
 
@@ -87,7 +81,7 @@ public abstract class Stage : GameEntity
 
 	protected CardWeightTable DrinkTeaAdditionalCardWeight { get; set; } = CardWeightTable.WithoutTool;
 
-	public float CardUpgradedChance { get; protected internal set; }
+	public float CardUpgradedChance { get; protected set; }
 
 	protected CardWeightTable EnemyCardWeight { get; set; } = CardWeightTable.WithoutTool;
 
@@ -123,9 +117,14 @@ public abstract class Stage : GameEntity
 
 	protected CardWeightTable ShopToolCardWeight { get; set; } = CardWeightTable.OnlyTool;
 
-	public override void Relocalize()
+	protected override string LocalizeProperty(string key, bool decorated = false, bool required = true)
 	{
-		TypeFactory<Stage>.Localize(this);
+		return TypeFactory<Stage>.LocalizeProperty(Id, key, decorated, required);
+	}
+
+	protected virtual IReadOnlyList<string> LocalizeListProperty(string key, bool required = true)
+	{
+		return TypeFactory<Stage>.LocalizeListProperty(Id, key, required);
 	}
 
 	public override void Initialize()
@@ -190,8 +189,7 @@ public abstract class Stage : GameEntity
 
 	public Station CreateStation(MapNode node)
 	{
-		StationType type = ((node.StationType == StationType.Unknown) ? GetUnknownStationType() : node.StationType);
-		return CreateStationFromType(node, type);
+		return CreateStationFromType(node, node.StationType);
 	}
 
 	internal Station CreateStationFromType(MapNode node, StationType type)
@@ -354,28 +352,5 @@ public abstract class Stage : GameEntity
 	public virtual EnemyGroupEntry GetBoss()
 	{
 		return Boss;
-	}
-
-	public virtual int GetPowerRewardFor(EnemyType type)
-	{
-		if (!EnemyPowerRewards.TryGetValue(type, out var value))
-		{
-			return 0;
-		}
-		return value;
-	}
-
-	public virtual int GetPowerRewardFor(StationType type)
-	{
-		if (!StationPowerRewards.TryGetValue(type, out var value))
-		{
-			return 0;
-		}
-		return value;
-	}
-
-	public virtual StationType GetUnknownStationType()
-	{
-		return UnknownStationPool.Sample(GameRun.StationRng);
 	}
 }

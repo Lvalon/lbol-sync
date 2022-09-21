@@ -34,9 +34,14 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 	[SerializeField]
 	private AssociationList<string, Sprite> characterPortraits;
 
+	[SerializeField]
+	private GameObject minimizedButton;
+
 	private int _currentCharacterIndex;
 
 	private bool _canCancel;
+
+	private ShowCardsType _showType;
 
 	private CanvasGroup _canvasGroup;
 
@@ -104,6 +109,8 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 		}
 		_ = payload.Cards.Count;
 		_canCancel = payload.CanCancel;
+		minimizedButton.SetActive(!payload.CanCancel);
+		_showType = payload.ShowType;
 		returnButton.gameObject.SetActive(_canCancel);
 		_canvasGroup.interactable = true;
 		UiManager.PushActionHandler(this);
@@ -140,6 +147,38 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 		if (_canCancel)
 		{
 			CancelHide();
+		}
+	}
+
+	void IInputActionHandler.OnToggleBaseDeck()
+	{
+		if (_showType == ShowCardsType.None)
+		{
+			Hide();
+		}
+	}
+
+	void IInputActionHandler.OnToggleDrawZone()
+	{
+		if (_showType == ShowCardsType.None)
+		{
+			Hide();
+		}
+	}
+
+	void IInputActionHandler.OnToggleDiscardZone()
+	{
+		if (_showType == ShowCardsType.None)
+		{
+			Hide();
+		}
+	}
+
+	void IInputActionHandler.OnToggleExileZone()
+	{
+		if (_showType == ShowCardsType.None)
+		{
+			Hide();
 		}
 	}
 

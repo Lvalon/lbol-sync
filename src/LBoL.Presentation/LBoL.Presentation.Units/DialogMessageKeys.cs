@@ -28,6 +28,8 @@ public static class DialogMessageKeys
 
 	public const string ResetHintWarning = "ResetHintWarning";
 
+	public const string ResetKeyBindingsWarning = "ResetKeyBindingsWarning";
+
 	public const string GameRunSaveDiscarded = "GameRunSaveDiscarded";
 
 	public const string GameRunSaveDiscardedSubText = "GameRunSaveDiscardedSubText";

@@ -32,6 +32,7 @@ public sealed class SumirekoGathering : Adventure
 		storage.SetValue("$yanShuang", waijieYanshuang.Id);
 		storage.SetValue("$yanShuangName", waijieYanshuang.Name);
 		rareCard = baseDeck.Where((Card e) => e.Config.Rarity == Rarity.Rare && !e.Unremovable && e.CardType != CardType.Misfortune && e.CardType != CardType.Status).SampleOrDefault(GameRun.AdventureRng);
+		storage.SetValue("$isUpgraded", rareCard.IsUpgraded);
 		if (rareCard != null)
 		{
 			hasRare = true;
@@ -61,8 +62,8 @@ public sealed class SumirekoGathering : Adventure
 		GameRun.RemoveDeckCards(new Card[1] { rareCard }, triggerVisual: true);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("trade", "")]
+	[UsedImplicitly]
 	public IEnumerator Trade(int index)
 	{
 		LoseExhibit("WaijieYouxiji");

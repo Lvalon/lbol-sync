@@ -46,6 +46,12 @@ public sealed class GunConfig
 		this.ShakePower = ShakePower;
 	}
 
+	public static IReadOnlyList<GunConfig> AllConfig()
+	{
+		ConfigDataManager.Initialize();
+		return Array.AsReadOnly(_data);
+	}
+
 	public static GunConfig FromName(string Name)
 	{
 		ConfigDataManager.Initialize();

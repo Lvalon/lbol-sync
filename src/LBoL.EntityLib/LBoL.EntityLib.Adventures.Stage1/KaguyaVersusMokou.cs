@@ -15,5 +15,9 @@ public sealed class KaguyaVersusMokou : Adventure
 		Dahuoji dahuoji = LBoL.Core.Library.CreateExhibit<Dahuoji>();
 		storage.SetValue("$dahuoji", dahuoji.Id);
 		storage.SetValue("$dahuojiName", dahuoji.Name);
+		int num = GameRun.AdventureRng.NextInt(15, 18);
+		storage.SetValue("$hpLose", num);
+		int num2 = num / 2;
+		storage.SetValue("$hpLoseLow", num2);
 	}
 }

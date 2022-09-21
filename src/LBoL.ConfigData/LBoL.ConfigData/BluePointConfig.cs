@@ -22,6 +22,12 @@ public sealed class BluePointConfig
 		this.BluePoint = BluePoint;
 	}
 
+	public static IReadOnlyList<BluePointConfig> AllConfig()
+	{
+		ConfigDataManager.Initialize();
+		return Array.AsReadOnly(_data);
+	}
+
 	public static BluePointConfig FromId(string Id)
 	{
 		ConfigDataManager.Initialize();

@@ -14,7 +14,8 @@ using UnityEngine.UI;
 
 namespace LBoL.Presentation.UI.Widgets;
 
-public class CardWidget : MonoBehaviour
+[DisallowMultipleComponent]
+public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 {
 	public enum EdgeStatus
 	{
@@ -49,8 +50,6 @@ public class CardWidget : MonoBehaviour
 
 	private string _rawPath;
 
-	private readonly Color _upgradeNameColor = new Color32(95, byte.MaxValue, 153, byte.MaxValue);
-
 	private bool _dontShowMana;
 
 	private bool _showManaHand;
@@ -76,8 +75,8 @@ public class CardWidget : MonoBehaviour
 		new TooltipPosition(TooltipDirection.Left, TooltipAlignment.Min)
 	};
 
-	[SerializeField]
 	[Header("组件引用")]
+	[SerializeField]
 	private TextMeshProUGUI nameText;
 
 	[SerializeField]
@@ -119,12 +118,15 @@ public class CardWidget : MonoBehaviour
 	[SerializeField]
 	private Image cardBack;
 
-	public RectTransform rectTransform;
+	[SerializeField]
+	private RectTransform rectTransform;
 
-	public CanvasGroup canvasGroup;
+	[SerializeField]
+	private CanvasGroup canvasGroup;
 
 	[Header("SubInfos")]
-	public TextMeshProUGUI cardIdText;
+	[SerializeField]
+	private TextMeshProUGUI cardIdText;
 
 	[SerializeField]
 	private TextMeshProUGUI otherInfo;
@@ -135,8 +137,8 @@ public class CardWidget : MonoBehaviour
 	[SerializeField]
 	private TextMeshProUGUI illustrator;
 
-	[SerializeField]
 	[Header("资源引用")]
+	[SerializeField]
 	private GameObject edgeAfford;
 
 	[SerializeField]
@@ -155,6 +157,10 @@ public class CardWidget : MonoBehaviour
 	private Texture defaultCardImage;
 
 	public bool IsReveal { get; set; } = true;
+
+	public RectTransform RectTransform => rectTransform;
+
+	public CanvasGroup CanvasGroup => canvasGroup;
 
 	public Card Card
 	{
@@ -311,7 +317,7 @@ public class CardWidget : MonoBehaviour
 		}
 	}
 
-	private static (Texture2D main, Texture2D sub) GetBgTexture(Card card)
+	public static (Texture2D main, Texture2D sub) GetBgTexture(Card card)
 	{
 		if (card.CardType == CardType.Tool)
 		{
@@ -397,6 +403,11 @@ public class CardWidget : MonoBehaviour
 		return null;
 	}
 
+	public void SetIdVisible(bool visible)
+	{
+		cardIdText.gameObject.SetActive(visible);
+	}
+
 	private void Awake()
 	{
 		_rawPath = Utils.GetScenePath(transform);
@@ -462,7 +473,6 @@ public class CardWidget : MonoBehaviour
 	{
 		if (_card != null)
 		{
-			_card.Relocalize();
 			_changed = true;
 		}
 	}
@@ -552,7 +562,7 @@ public class CardWidget : MonoBehaviour
 			nameText.text = (_card.IsUpgraded ? (_card.Name + "+") : _card.Name);
 			typeText.text = ("CardType." + _card.Config.Type).Localize();
 			descriptionText.text = _card.Description;
-			nameText.color = (_card.IsUpgraded ? _upgradeNameColor : Color.white);
+			nameText.color = (_card.IsUpgraded ? GlobalConfig.UpgradedCardNameColor : Color.white);
 			costWidget.SetCost(_card, _card.Zone == CardZone.Hand);
 			if (!IsReveal)
 			{

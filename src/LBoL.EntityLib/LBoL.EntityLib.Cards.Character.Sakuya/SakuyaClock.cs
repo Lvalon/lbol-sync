@@ -18,10 +18,11 @@ public sealed class SakuyaClock : Card
 
 	private IEnumerable<BattleAction> OnEnemyDied(DieEventArgs args)
 	{
-		if (args.DieSource == this && !args.Unit.HasStatusEffect<Servant>())
+		if (args.DieSource == this)
 		{
 			yield return PerformAction.Effect(Battle.Player, "ExtraTime");
 			yield return PerformAction.Sfx("ExtraTurnLaunch");
+			yield return new ExileCardAction(this);
 			yield return BuffAction<ExtraTurn>(1);
 			yield return new RequestEndPlayerTurnAction();
 		}

@@ -12,7 +12,7 @@ public sealed class DoremyPortal : Adventure
 	{
 		public float WeightFor(Type type, GameRunController gameRun)
 		{
-			return (gameRun.CurrentStage.AdventureHistory.Count < 3) ? 1 : 0;
+			return (gameRun.CurrentStage.AdventureHistory.Count < 2) ? 1 : 0;
 		}
 	}
 
@@ -33,8 +33,8 @@ public sealed class DoremyPortal : Adventure
 		}
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("teleportBoss", "")]
+	[UsedImplicitly]
 	public void TeleportBoss()
 	{
 		GameRun.AddMapModeOverrider(new Overrider(GameRun));

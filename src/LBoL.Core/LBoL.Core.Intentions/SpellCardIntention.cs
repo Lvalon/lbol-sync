@@ -1,5 +1,4 @@
 using JetBrains.Annotations;
-using LBoL.Core.Attributes;
 using LBoL.Core.Helpers;
 using LBoL.Core.Units;
 
@@ -10,21 +9,13 @@ public sealed class SpellCardIntention : Intention
 {
 	public override IntentionType Type => IntentionType.SpellCard;
 
-	[UsedImplicitly]
-	[LocalizeProperty(IsDecorated = true)]
-	private string DamageDescription { get; set; }
+	private string DamageDescription => LocalizeProperty("DamageDescription", decorated: true);
 
-	[UsedImplicitly]
-	[LocalizeProperty(IsDecorated = true)]
-	private string MultiDamageDescription { get; set; }
+	private string MultiDamageDescription => LocalizeProperty("MultiDamageDescription", decorated: true);
 
-	[UsedImplicitly]
-	[LocalizeProperty(IsDecorated = true)]
-	private string AccurateDamageDescription { get; set; }
+	private string AccurateDamageDescription => LocalizeProperty("AccurateDamageDescription", decorated: true);
 
-	[LocalizeProperty(IsDecorated = true)]
-	[UsedImplicitly]
-	private string AccurateMultiDamageDescription { get; set; }
+	private string AccurateMultiDamageDescription => LocalizeProperty("AccurateMultiDamageDescription", decorated: true);
 
 	public string IconName { get; internal set; }
 

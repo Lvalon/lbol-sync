@@ -95,7 +95,6 @@ public class StatusEffectWidget : MonoBehaviour
 	{
 		if (_statusEffect != null)
 		{
-			_statusEffect.Relocalize();
 			_changed = true;
 		}
 	}

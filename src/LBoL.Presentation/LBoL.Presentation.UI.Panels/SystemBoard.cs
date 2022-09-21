@@ -36,6 +36,8 @@ public class SystemBoard : UiPanel
 
 	private SimpleTooltipSource _difficultyTs;
 
+	private SimpleTooltipSource _puzzleTs;
+
 	private SimpleTooltipSource _stageTs;
 
 	private SimpleTooltipSource _levelTs;
@@ -62,8 +64,8 @@ public class SystemBoard : UiPanel
 
 	private int _heartIndex = -1;
 
-	[SerializeField]
 	[Header("DynamicValues")]
+	[SerializeField]
 	private GameObject hpObj;
 
 	[SerializeField]
@@ -120,10 +122,10 @@ public class SystemBoard : UiPanel
 	private Image characterImage;
 
 	[SerializeField]
-	private GameObject difficultyObj;
+	private Image difficultyImage;
 
 	[SerializeField]
-	private Image difficultyImage;
+	private TextMeshProUGUI puzzleRankText;
 
 	[SerializeField]
 	private AssociationList<GameDifficulty, Sprite> difficultyTable;
@@ -159,6 +161,9 @@ public class SystemBoard : UiPanel
 	[SerializeField]
 	private TextMeshProUGUI playedTime;
 
+	[SerializeField]
+	private TextMeshProUGUI doremyLevel;
+
 	public override PanelLayer Layer => PanelLayer.Base;
 
 	private int HeartIndex
@@ -183,18 +188,20 @@ public class SystemBoard : UiPanel
 	{
 		baseManaLayout.DestroyChildren();
 		mapButton.onClick.AddListener(ToggleMapPanel);
-		deckButton.onClick.AddListener(OnDeckButtonClicked);
+		deckButton.onClick.AddListener(ShowBaseDeck);
 		menuButton.onClick.AddListener(OnMenuClicked);
 		_characterTs = SimpleTooltipSource.CreateDirect(characterRaycast, "").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		_hpTs = SimpleTooltipSource.CreateDirect(hpObj, "").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		_moneyTs = SimpleTooltipSource.CreateDirect(moneyObj, "").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
-		_difficultyTs = SimpleTooltipSource.CreateDirect(difficultyObj, "").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
+		_difficultyTs = SimpleTooltipSource.CreateDirect(difficultyImage.gameObject, "").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
+		_puzzleTs = SimpleTooltipSource.CreateDirect(puzzleRankText.gameObject, "").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		_stageTs = SimpleTooltipSource.CreateDirect(stageObj, "").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Max);
 		_levelTs = SimpleTooltipSource.CreateDirect(levelObj, "").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Max);
 		SimpleTooltipSource.CreateWithGeneralKey(mapButton.gameObject, "Map.Map").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Max);
 		SimpleTooltipSource.CreateWithGeneralKey(deckButton.gameObject, "Game.Deck").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Max);
 		SimpleTooltipSource.CreateWithGeneralKey(menuButton.gameObject, "System.SystemMenu").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Max);
 		SimpleTooltipSource.CreateWithTooltipKey(baseManaLayout.gameObject, "BaseMana").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
+		doremyLevel.gameObject.SetActive(value: false);
 		InitialVersionAndSeed();
 	}
 
@@ -204,6 +211,7 @@ public class SystemBoard : UiPanel
 		GameRunController gameRun = GameRun;
 		if (gameRun != null)
 		{
+			SetCharacter(GameRun.Player.Id, GameRun.Player.Name);
 			SetStageLevel(gameRun.CurrentStage?.Level ?? 0);
 			SetLevel(gameRun.CurrentStage?.Level ?? 0);
 		}
@@ -301,7 +309,7 @@ public class SystemBoard : UiPanel
 		foreach (ManaColor item in baseMana.EnumerateComponents())
 		{
 			BaseManaWidget baseManaWidget = UnityEngine.Object.Instantiate(baseManaTemplate, baseManaLayout);
-			baseManaWidget.SetColor(item, baseManaSpriteTable.GetValueOrDefault(item));
+			baseManaWidget.SetColor(item);
 			_baseManaWidgets.Add(baseManaWidget);
 		}
 	}
@@ -325,6 +333,16 @@ public class SystemBoard : UiPanel
 		_difficultyTs.SetWithTooltipKey("Difficulty" + GameRun.Difficulty);
 		_stageTs.SetWithTooltipKeyAndArgs("Stage", _numbers[GameRun.CurrentStage?.Index ?? 1]);
 		_levelTs.SetWithTooltipKeyAndArgs("Level", GameRun.CurrentStage?.Level ?? 0);
+		string text = "";
+		int puzzleLevel = PuzzleFlags.GetPuzzleLevel(GameRun.Puzzles);
+		foreach (var item2 in PuzzleFlags.EnumerateComponents(GameRun.Puzzles).WithIndices())
+		{
+			int item = item2.index;
+			PuzzleFlagDisplayWord displayWord = PuzzleFlags.GetDisplayWord(item2.elem);
+			text = text + _numbers[item + 1] + "UI.Divide".Localize() + displayWord.Description + "\n";
+		}
+		string title = string.Format("StartGame.Puzzles".Localize(), _numbers[puzzleLevel]);
+		_puzzleTs.SetDirect(title, text);
 	}
 
 	public void CreateMoneyGainVisual(Vector3 from, int money, Transform parent, float duration = 1f)
@@ -430,7 +448,7 @@ public class SystemBoard : UiPanel
 		deckSize.text = GameRun.BaseDeck.Count.ToString();
 	}
 
-	private void OnDeckButtonClicked()
+	public void ShowBaseDeck()
 	{
 		ShowCardsPayload payload = new ShowCardsPayload
 		{
@@ -450,7 +468,7 @@ public class SystemBoard : UiPanel
 		}
 	}
 
-	private void ToggleMapPanel()
+	public void ToggleMapPanel()
 	{
 		MapPanel panel = UiManager.GetPanel<MapPanel>();
 		if (panel.IsVisible)
@@ -472,6 +490,9 @@ public class SystemBoard : UiPanel
 	private void SetDifficulty()
 	{
 		difficultyImage.sprite = difficultyTable.GetValueOrDefault(GameRun.Difficulty);
+		int puzzleLevel = PuzzleFlags.GetPuzzleLevel(GameRun.Puzzles);
+		puzzleRankText.gameObject.SetActive(puzzleLevel > 0);
+		puzzleRankText.text = puzzleLevel.ToString();
 	}
 
 	private void InitialVersionAndSeed()
@@ -517,5 +538,21 @@ public class SystemBoard : UiPanel
 	private void SetGameMode()
 	{
 		gameMode.text = GameRun.Mode.ToString();
+	}
+
+	public void SetDoremyLevel(int level, bool show)
+	{
+		if (level < 0)
+		{
+			level = 0;
+			Debug.LogWarning("Doremy Level out of range.");
+		}
+		if (level > 10)
+		{
+			level = 10;
+			Debug.LogWarning("Doremy Level out of range.");
+		}
+		doremyLevel.text = string.Format("System.DoremyLevel".Localize(), "UI.Numbers".LocalizeStrings()[level]);
+		doremyLevel.gameObject.SetActive(show);
 	}
 }

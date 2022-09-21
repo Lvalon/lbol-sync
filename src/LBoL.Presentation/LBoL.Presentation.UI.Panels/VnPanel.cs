@@ -9,12 +9,15 @@ using JetBrains.Annotations;
 using LBoL.Base.Extensions;
 using LBoL.ConfigData;
 using LBoL.Core;
+using LBoL.Core.Adventures;
 using LBoL.Core.Cards;
 using LBoL.Core.Dialogs;
 using LBoL.Core.SaveData;
 using LBoL.Core.Stations;
 using LBoL.Core.Units;
+using LBoL.EntityLib.Adventures;
 using LBoL.Presentation.I10N;
+using LBoL.Presentation.UI.Dialogs;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using LBoL.Presentation.Units;
@@ -37,14 +40,14 @@ public class VnPanel : UiPanel
 
 	private class NextLineCharacterName
 	{
-		public readonly string Name;
+		public readonly Unit Unit;
 
 		public readonly bool IsLeft;
 
-		public NextLineCharacterName(string name, bool left)
+		public NextLineCharacterName(Unit unit, bool left)
 		{
 			bool isLeft = left;
-			Name = name;
+			Unit = unit;
 			IsLeft = isLeft;
 		}
 	}
@@ -53,7 +56,7 @@ public class VnPanel : UiPanel
 	{
 		private PortraitGroup _portraits;
 
-		public Image Image { get; }
+		public RawImage Image { get; }
 
 		public string Name { get; }
 
@@ -69,33 +72,33 @@ public class VnPanel : UiPanel
 			}
 		}
 
-		public ProtraitSlot(Image i, string n)
+		public ProtraitSlot(RawImage i, string n)
 		{
 			Image = i;
 			Name = n;
 		}
 
-		public IEnumerator Load(string portraitName, string defaultSprite)
+		public void Load(string portraitName, string defaultSprite)
 		{
-			UniTask<PortraitGroup> task = PortraitGroup.LoadAsync(portraitName);
-			yield return UniTask.ToCoroutine(async () =>
+			_portraits = PortraitGroup.Load(portraitName);
+			Image.texture = GetTexture(defaultSprite);
+			UnitModelConfig unitModelConfig = UnitModelConfig.AllConfig().FirstOrDefault((UnitModelConfig c) => c.Name == portraitName);
+			if (unitModelConfig != null)
 			{
-				PortraitGroup portraits = await task;
-				_portraits = portraits;
-			});
-			Image.sprite = GetSprite(defaultSprite);
-			IsActive = true;
+				Image.uvRect = new Rect(unitModelConfig.ChatPortraitXY, unitModelConfig.ChatPortraitWH);
+			}
+			IsActive = GetTexture(defaultSprite) != null;
 		}
 
 		public void Release()
 		{
 			IsActive = false;
-			Image.sprite = null;
+			Image.texture = null;
 			_portraits?.Release();
 			_portraits = null;
 		}
 
-		public Sprite GetSprite(string spriteName)
+		public Texture GetTexture(string spriteName)
 		{
 			return _portraits.Get(spriteName);
 		}
@@ -258,9 +261,9 @@ public class VnPanel : UiPanel
 	[SerializeField]
 	private Image skipIcon;
 
-	private List<CardWidget> _cardWidgets = new List<CardWidget>();
+	private readonly List<CardWidget> _cardWidgets = new List<CardWidget>();
 
-	private List<MuseumExhibitWidget> _exhibitWidgets = new List<MuseumExhibitWidget>();
+	private readonly List<MuseumExhibitWidget> _exhibitWidgets = new List<MuseumExhibitWidget>();
 
 	private GameObject _activeTextRoot;
 
@@ -286,6 +289,8 @@ public class VnPanel : UiPanel
 
 	private Action _nextButtonHandler;
 
+	private int? _nextButtonStringIndex;
+
 	private readonly Vector2 _debutSize = new Vector2(3840f, 800f);
 
 	private const float AppearDelay = 0.5f;
@@ -304,6 +309,10 @@ public class VnPanel : UiPanel
 
 	private DialogRunner _dialogRunner;
 
+	private DialogPhase _currentPhase;
+
+	private Adventure _currentAdventure;
+
 	private bool _shouldShowNextLine;
 
 	private float _totalRevealTime;
@@ -313,15 +322,15 @@ public class VnPanel : UiPanel
 	[MaybeNull]
 	private string _nextLineAsVariable;
 
-	private bool _nextLineAsAdventureTitle;
-
 	private bool _userSkipping;
 
 	private List<DialogOptionData> _optionDataCache;
 
 	private Coroutine _runningCoroutine;
 
-	private int? _selectedId;
+	private DialogOption[] _options;
+
+	private int? _selectedOptionId;
 
 	private bool _showNextLineInstantly;
 
@@ -329,7 +338,9 @@ public class VnPanel : UiPanel
 
 	private NextLineCharacterName _nextLineCharacterName;
 
-	private string _currentAdventureName;
+	private Unit _leftCharacterNameUnit;
+
+	private Unit _rightCharacterNameUnit;
 
 	private int _comicPhase;
 
@@ -388,12 +399,56 @@ public class VnPanel : UiPanel
 
 	public bool CanSkipAll => _canSkipAll;
 
-	public override void OnLocaleChanged()
+	public override async UniTask CustomLocalizationAsync()
 	{
 		_nextString = "Game.Next".Localize();
 		_nextStageString = "Game.NextStage".Localize();
 		_skipString = "Reward.Skip".Localize();
 		_skipShopString = "Shop.Skip".Localize();
+		TextMeshProUGUI textMeshProUGUI = nextButtonText;
+		textMeshProUGUI.text = _nextButtonStringIndex switch
+		{
+			0 => _nextString, 
+			1 => _nextStageString, 
+			2 => _skipShopString, 
+			_ => _skipString, 
+		};
+		if (_dialogRunner != null)
+		{
+			await _dialogRunner.ReloadLocalizationAsync();
+			DialogPhase currentPhase = _currentPhase;
+			if (!(currentPhase is DialogLinePhase dialogLinePhase))
+			{
+				if (currentPhase is DialogOptionsPhase)
+				{
+					OptionWidget[] array = optionWidgets;
+					foreach (OptionWidget optionWidget in array)
+					{
+						if (optionWidget.isActiveAndEnabled)
+						{
+							optionWidget.GetComponentInChildren<TextMeshProUGUI>().text = optionWidget.Option.GetLocalizedText(_dialogRunner);
+						}
+					}
+				}
+			}
+			else
+			{
+				_currentRevealTime = _totalRevealTime;
+				mainText.text = dialogLinePhase.GetLocalizedText(_dialogRunner);
+			}
+		}
+		if (_leftCharacterNameUnit != null)
+		{
+			leftCharacterNameText.text = (L10nManager.Info.PreferShortName ? _leftCharacterNameUnit.NarrativeShortName : _leftCharacterNameUnit.NarrativeName);
+		}
+		if (_rightCharacterNameUnit != null)
+		{
+			rightCharacterNameText.text = (L10nManager.Info.PreferShortName ? _rightCharacterNameUnit.NarrativeShortName : _rightCharacterNameUnit.NarrativeName);
+		}
+		if (_currentAdventure != null)
+		{
+			adventureTitleText.text = _currentAdventure.Title;
+		}
 	}
 
 	public void SetNextButton(bool active, int? index = null, Action call = null)
@@ -401,6 +456,7 @@ public class VnPanel : UiPanel
 		if (call != null)
 		{
 			_nextButtonHandler = call;
+			_nextButtonStringIndex = index;
 		}
 		nextButton.gameObject.SetActive(active);
 		if (index.HasValue)
@@ -432,7 +488,7 @@ public class VnPanel : UiPanel
 		_commandHandler = RuntimeCommandHandler.Create(this);
 		foreach (Transform item in characterSlotRoot)
 		{
-			Image component = item.GetComponent<Image>();
+			RawImage component = item.GetComponent<RawImage>();
 			if ((bool)component)
 			{
 				ProtraitSlot protraitSlot = new ProtraitSlot(component, item.name);
@@ -542,7 +598,66 @@ public class VnPanel : UiPanel
 		{
 			array[j].gameObject.SetActive(value: false);
 		}
-		_selectedId = dialogOption.Id;
+		_selectedOptionId = dialogOption.Id;
+	}
+
+	public bool HandleNavigateAction(NavigateDirection dir)
+	{
+		return false;
+	}
+
+	public bool HandleSelectionFromKey(int i)
+	{
+		if (!IsRunning)
+		{
+			return false;
+		}
+		if (IsTempLocked)
+		{
+			return false;
+		}
+		if (optionsRoot.activeSelf)
+		{
+			if (i >= 0 && i < _options.Length)
+			{
+				_selectedOptionId = i;
+			}
+			return true;
+		}
+		return false;
+	}
+
+	public bool HandleConfirmAction()
+	{
+		if (IsTempLocked)
+		{
+			return false;
+		}
+		if (IsRunning)
+		{
+			OnClickNextLine();
+			return true;
+		}
+		return false;
+	}
+
+	public bool HandleCancelAction()
+	{
+		if (IsTempLocked)
+		{
+			return false;
+		}
+		if (IsRunning && CanSkipAll)
+		{
+			UiManager.GetDialog<MessageDialog>().Show(new MessageContent
+			{
+				TextKey = "SkipDialog",
+				Buttons = DialogButtons.ConfirmCancel,
+				OnConfirm = SkipAll
+			});
+			return true;
+		}
+		return false;
 	}
 
 	private void OnClickNextLine()
@@ -575,16 +690,13 @@ public class VnPanel : UiPanel
 		return _optionDataCache[index];
 	}
 
-	private IEnumerator ShowCharacter(string slotName, Unit unit, string defaultSprite)
+	private void ShowCharacter(string slotName, Unit unit, string defaultSprite)
 	{
 		if (!_characterSlots.TryGetValue(slotName, out var value))
 		{
 			Debug.LogError("[Dialog]: Cannot show character at slot '" + slotName + "': no such slot.");
 		}
-		else
-		{
-			yield return value.Load(unit.Id, defaultSprite);
-		}
+		value.Load(unit.Id, defaultSprite);
 	}
 
 	private IEnumerator HideCharacter(string slotName)
@@ -644,7 +756,7 @@ public class VnPanel : UiPanel
 			}
 			if (text2 != null)
 			{
-				value.Image.sprite = value.GetSprite(text2);
+				value.Image.texture = value.GetTexture(text2);
 			}
 			value.Image.color = Color.white;
 		}
@@ -663,13 +775,17 @@ public class VnPanel : UiPanel
 			{
 				leftCharacterNameRoot.SetActive(value: true);
 				rightCharacterNameRoot.SetActive(value: false);
-				leftCharacterNameText.text = _nextLineCharacterName.Name;
+				_leftCharacterNameUnit = _nextLineCharacterName.Unit;
+				leftCharacterNameText.text = (L10nManager.Info.PreferShortName ? _leftCharacterNameUnit.NarrativeShortName : _leftCharacterNameUnit.NarrativeName);
+				_rightCharacterNameUnit = null;
 			}
 			else
 			{
 				leftCharacterNameRoot.SetActive(value: false);
 				rightCharacterNameRoot.SetActive(value: true);
-				rightCharacterNameText.text = _nextLineCharacterName.Name;
+				_rightCharacterNameUnit = _nextLineCharacterName.Unit;
+				rightCharacterNameText.text = (L10nManager.Info.PreferShortName ? _rightCharacterNameUnit.NarrativeShortName : _rightCharacterNameUnit.NarrativeName);
+				_leftCharacterNameUnit = null;
 			}
 			_nextLineCharacterName = null;
 		}
@@ -677,6 +793,8 @@ public class VnPanel : UiPanel
 		{
 			leftCharacterNameRoot.SetActive(value: false);
 			rightCharacterNameRoot.SetActive(value: false);
+			_leftCharacterNameUnit = null;
+			_rightCharacterNameUnit = null;
 		}
 	}
 
@@ -725,7 +843,6 @@ public class VnPanel : UiPanel
 
 	private IEnumerator ShowOptions(DialogOption[] options)
 	{
-		_selectedId = null;
 		OptionWidget[] array = optionWidgets;
 		for (int i = 0; i < array.Length; i++)
 		{
@@ -737,30 +854,34 @@ public class VnPanel : UiPanel
 			{
 				if (num >= optionWidgets.Length)
 				{
-					Debug.LogWarning("[Dialog] Cannot show more options: " + dialogOption.Text);
+					Debug.LogWarning("[Dialog] Cannot show more options: " + dialogOption.GetLocalizedText(_dialogRunner));
 					continue;
 				}
 				OptionWidget obj = optionWidgets[num];
-				obj.GetComponentInChildren<TextMeshProUGUI>().text = dialogOption.Text;
+				obj.GetComponentInChildren<TextMeshProUGUI>().text = dialogOption.GetLocalizedText(_dialogRunner);
 				obj.gameObject.SetActive(value: true);
 				obj.GetComponentInChildren<Button>().interactable = dialogOption.Data.IsActive;
 				obj.enabled = dialogOption.Data.IsActive;
 			}
 		}
 		optionsRoot.SetActive(value: true);
-		yield return new WaitUntil(() => _selectedId.HasValue);
-		_dialogRunner.SelectOption(_selectedId.Value);
+		_options = options;
+		_selectedOptionId = null;
+		yield return new WaitUntil(() => _selectedOptionId.HasValue);
+		_dialogRunner.SelectOption(_selectedOptionId.Value);
 		optionsRoot.SetActive(value: false);
+		_options = null;
+		_selectedOptionId = null;
 	}
 
 	public Vector3 GetOptionWorldPosition(int index)
 	{
 		if (index < 0)
 		{
-			int? selectedId = _selectedId;
-			if (selectedId.HasValue)
+			int? selectedOptionId = _selectedOptionId;
+			if (selectedOptionId.HasValue)
 			{
-				int valueOrDefault = selectedId.GetValueOrDefault();
+				int valueOrDefault = selectedOptionId.GetValueOrDefault();
 				index = valueOrDefault;
 			}
 			else
@@ -801,7 +922,7 @@ public class VnPanel : UiPanel
 		}
 	}
 
-	public Coroutine RunDialog(string vnName, IVariableStorage storage, Yarn.Library library, [MaybeNull] RuntimeCommandHandler extraCommandHandler = null, [MaybeNull] string startNode = null, [MaybeNull] string originalName = null, [MaybeNull] VnExtraSettings extraSettings = null)
+	public Coroutine RunDialog(string vnName, IVariableStorage storage, Yarn.Library library, [MaybeNull] RuntimeCommandHandler extraCommandHandler = null, [MaybeNull] string startNode = null, [MaybeNull] Adventure adventure = null, [MaybeNull] VnExtraSettings extraSettings = null)
 	{
 		if (_runningCoroutine != null)
 		{
@@ -822,7 +943,7 @@ public class VnPanel : UiPanel
 		_canSkipAll = false;
 		_allSkipping = false;
 		_extraSettings = extraSettings;
-		_runningCoroutine = StartCoroutine(CoRunDialog(vnName, storage, library, extraCommandHandler, startNode, originalName));
+		_runningCoroutine = StartCoroutine(CoRunDialog(vnName, storage, library, extraCommandHandler, startNode, adventure));
 		return _runningCoroutine;
 	}
 
@@ -844,9 +965,9 @@ public class VnPanel : UiPanel
 		}
 	}
 
-	private IEnumerator CoRunDialog(string vnName, IVariableStorage storage, Yarn.Library library, [MaybeNull] RuntimeCommandHandler extraCommandHandler = null, [MaybeNull] string startNode = null, [MaybeNull] string originalName = null)
+	private IEnumerator CoRunDialog(string vnName, IVariableStorage storage, Yarn.Library library, [MaybeNull] RuntimeCommandHandler extraCommandHandler = null, [MaybeNull] string startNode = null, [MaybeNull] Adventure adventure = null)
 	{
-		UniTask<DialogRunner> task = DialogRunner.Load(vnName, storage, library);
+		UniTask<DialogRunner> task = DialogRunner.LoadAsync(vnName, storage, library);
 		DialogRunner runner = null;
 		Exception exception = null;
 		yield return UniTask.ToCoroutine(async () =>
@@ -863,20 +984,15 @@ public class VnPanel : UiPanel
 		if (runner != null)
 		{
 			_dialogRunner = runner;
-			if (originalName == "Debut")
+			if (adventure != null)
 			{
-				NextButtonRect.sizeDelta = _debutSize;
-			}
-			if (vnName == "Opening")
-			{
-				AudioManager.PlayAdventureBgm();
-			}
-			AdventureConfig config = AdventureConfig.FromId(originalName.IsNullOrEmpty() ? vnName : originalName);
-			int musicIndex = 0;
-			if (config != null)
-			{
-				musicIndex = config.Music;
-				if (config.HideUlt)
+				_currentAdventure = adventure;
+				if (adventure is Debut)
+				{
+					NextButtonRect.sizeDelta = _debutSize;
+				}
+				int music = adventure.Config.Music;
+				if (adventure.Config.HideUlt)
 				{
 					UiManager.GetPanel<UltimateSkillPanel>().HideInDialog();
 				}
@@ -884,10 +1000,15 @@ public class VnPanel : UiPanel
 				{
 					UiManager.GetPanel<UltimateSkillPanel>().ShowInDialog();
 				}
+				if (music != 0)
+				{
+					AudioManager.PlayAdventureBgm(music);
+				}
+				adventureTitleText.text = _currentAdventure.Title;
 			}
-			if (musicIndex != 0)
+			else if (vnName == "Opening")
 			{
-				AudioManager.PlayAdventureBgm(musicIndex);
+				AudioManager.PlayAdventureBgm();
 			}
 			_canvasGroup.alpha = 0f;
 			root.SetActive(value: true);
@@ -904,13 +1025,17 @@ public class VnPanel : UiPanel
 				{
 					break;
 				}
+				_currentPhase = item4;
 				if (!(item4 is DialogLinePhase dialogLinePhase))
 				{
 					if (!(item4 is DialogOptionsPhase { Options: var options }))
 					{
 						if (item4 is DialogCommandPhase dialogCommandPhase)
 						{
-							yield return RunCommand(dialogCommandPhase.Text, extraCommandHandler);
+							if (!TryHandleSpecialCommand(dialogCommandPhase.Text))
+							{
+								yield return RunCommand(dialogCommandPhase.Text, extraCommandHandler);
+							}
 						}
 						else
 						{
@@ -923,7 +1048,7 @@ public class VnPanel : UiPanel
 						int item = item5.index;
 						DialogOption item2 = item5.elem;
 						item2.Data = GetOptionDataCache(item);
-						optionWidgets[item].SetOptionData(item2.Data);
+						optionWidgets[item].SetOptionData(item2);
 						if (item2.Data.Title != null)
 						{
 							SimpleTooltipSource item3 = SimpleTooltipSource.CreateDirect(optionWidgets[item].gameObject, item2.Data.Title.Localize(), item2.Data.Content.Localize()).WithPosition(TooltipDirection.Top, TooltipAlignment.Max);
@@ -942,38 +1067,29 @@ public class VnPanel : UiPanel
 				SetCharacterName();
 				if (_nextLineAsVariable != null)
 				{
-					_dialogRunner.VariableStorage.SetValue(_nextLineAsVariable, dialogLinePhase.Text);
+					_dialogRunner.VariableStorage.SetValue(_nextLineAsVariable, dialogLinePhase.GetLocalizedText(_dialogRunner));
 					_nextLineAsVariable = null;
-				}
-				else if (_nextLineAsAdventureTitle)
-				{
-					adventureTitleText.text = dialogLinePhase.Text;
-					_nextLineAsAdventureTitle = false;
 				}
 				else if (_showNextLineInstantly)
 				{
-					_activeText.text = dialogLinePhase.Text;
+					_activeText.text = dialogLinePhase.GetLocalizedText(_dialogRunner);
 					_showNextLineInstantly = false;
 				}
 				else if (Skipping)
 				{
-					_activeText.text = dialogLinePhase.Text;
+					_activeText.text = dialogLinePhase.GetLocalizedText(_dialogRunner);
 				}
 				else
 				{
-					yield return CoRevealText(dialogLinePhase.Text, L10nManager.Info.VnTextRevealSpeed, L10nManager.Info.VnTextRevealAhead);
+					yield return CoRevealText(dialogLinePhase.GetLocalizedText(_dialogRunner), L10nManager.Info.VnTextRevealSpeed, L10nManager.Info.VnTextRevealAhead);
 					_shouldShowNextLine = false;
 					yield return new WaitUntil(() => _shouldShowNextLine || Skipping || _noWait);
 				}
 				_noWait = false;
 			}
-			if (vnName == "Opening" || musicIndex != 0)
+			if (vnName == "Opening" && adventure == null)
 			{
 				AudioManager.EnterLayer0();
-			}
-			if (config != null && config.HideUlt)
-			{
-				UiManager.GetPanel<UltimateSkillPanel>().ShowInDialog();
 			}
 			extraSettings = _extraSettings;
 			if (extraSettings != null && extraSettings.ShowLoadingAfterEnd)
@@ -1008,6 +1124,7 @@ public class VnPanel : UiPanel
 		optionsRoot.SetActive(value: false);
 		_runningCoroutine = null;
 		_dialogRunner = null;
+		_currentPhase = null;
 		_extraSettings = null;
 		HideContent();
 	}
@@ -1015,10 +1132,9 @@ public class VnPanel : UiPanel
 	public void HideContent()
 	{
 		AllScreenMode = false;
-		_currentAdventureName = null;
+		_currentAdventure = null;
 		_activeText.text = string.Empty;
 		_nextLineAsVariable = null;
-		_nextLineAsAdventureTitle = false;
 		_nextLineCharacterName = null;
 		SetCharacterName();
 		enemyTitleRoot.SetActive(value: false);
@@ -1117,8 +1233,8 @@ public class VnPanel : UiPanel
 		_canSkipAll = true;
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("wait", "")]
+	[UsedImplicitly]
 	public IEnumerator Wait(float seconds)
 	{
 		yield return new WaitForSeconds(seconds);
@@ -1188,8 +1304,8 @@ public class VnPanel : UiPanel
 		GameMaster.RevealExhibit(exhibitId);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("optionRandomExhibit", "")]
+	[UsedImplicitly]
 	public void OptionRandomExhibit(int index, string exhibitId)
 	{
 		GetOptionDataCache(index - 1).AddExhibit(LBoL.Core.Library.CreateExhibit(exhibitId), isRandomResult: true);
@@ -1210,45 +1326,51 @@ public class VnPanel : UiPanel
 		GetOptionDataCache(index - 1).AddTooltip(title, content);
 	}
 
+	[RuntimeCommand("showUsInSupply", "")]
 	[UsedImplicitly]
+	public void SowUsInSupply(bool hasPowerExhibit)
+	{
+		if (hasPowerExhibit)
+		{
+			UiManager.GetPanel<UltimateSkillPanel>().ShowInDialog();
+		}
+		else
+		{
+			UiManager.GetPanel<UltimateSkillPanel>().HideInDialog();
+		}
+	}
+
 	[RuntimeCommand("sfx", "")]
+	[UsedImplicitly]
 	public void PlaySfx(string audioName)
 	{
 		AudioManager.PlaySfx(audioName);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("uiSound", "")]
+	[UsedImplicitly]
 	public void PlayUiSound(string audioName)
 	{
 		AudioManager.PlayUi(audioName);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("shake", "")]
+	[UsedImplicitly]
 	public void Shake(int shakeLevel = 0)
 	{
 		GameDirector.ShakeUi(shakeLevel);
-	}
-
-	[RuntimeCommand("setAdventure", "")]
-	[UsedImplicitly]
-	public void SetAdventureAndTitle(string adventureName)
-	{
-		_currentAdventureName = adventureName;
-		_nextLineAsAdventureTitle = true;
 	}
 
 	[RuntimeCommand("setAdventureImage", "")]
 	[UsedImplicitly]
 	public void SetAdventureImage(string suffix, int slotIndex = 0, float alpha = 1f)
 	{
-		if (_currentAdventureName == null)
+		if (_currentAdventure == null)
 		{
 			Debug.Log("Cannot set adventure image without currentAdventureName, call <<setAdventure>> first");
 			return;
 		}
-		Texture2D texture = ResourcesHelper.LoadAdventureImage(_currentAdventureName + suffix);
+		Texture2D texture = ResourcesHelper.LoadAdventureImage(_currentAdventure.Id + suffix);
 		SetAdventureImage(texture, slotIndex, alpha);
 	}
 
@@ -1284,9 +1406,14 @@ public class VnPanel : UiPanel
 	[UsedImplicitly]
 	public IEnumerator CrossfadeAdventureImage(string suffix, float time, int slotIndex = 0)
 	{
-		if (_advSlots.TryGetValue(slotIndex, out var slot))
+		AdvSlot slot;
+		if (_currentAdventure == null)
 		{
-			Texture2D texture = ResourcesHelper.LoadAdventureImage(_currentAdventureName + suffix);
+			Debug.LogError("Cannot set adventure image while current adventure is null");
+		}
+		else if (_advSlots.TryGetValue(slotIndex, out slot))
+		{
+			Texture2D texture = ResourcesHelper.LoadAdventureImage(_currentAdventure.Id + suffix);
 			if (slot.IsActive)
 			{
 				slot.BackImage.texture = texture;
@@ -1346,17 +1473,17 @@ public class VnPanel : UiPanel
 
 	[RuntimeCommand("showPlayer", "")]
 	[UsedImplicitly]
-	public IEnumerator ShowPlayer(string slotName, string defaultSprite = "normal")
+	public void ShowPlayer(string slotName, string defaultSprite = "normal")
 	{
-		return ShowCharacter(slotName, GameRun.Player, defaultSprite);
+		ShowCharacter(slotName, GameRun.Player, defaultSprite);
 	}
 
 	[RuntimeCommand("showEnemy", "")]
 	[UsedImplicitly]
-	public IEnumerator ShowEnemy(string slotName, string enemyId, string defaultSprite = "normal")
+	public void ShowEnemy(string slotName, string enemyId, string defaultSprite = "normal")
 	{
 		EnemyUnit unit = LBoL.Core.Library.CreateEnemyUnit(enemyId);
-		return ShowCharacter(slotName, unit, defaultSprite);
+		ShowCharacter(slotName, unit, defaultSprite);
 	}
 
 	[RuntimeCommand("hide", "")]
@@ -1366,8 +1493,8 @@ public class VnPanel : UiPanel
 		return HideCharacter(slotName);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("l", "")]
+	[UsedImplicitly]
 	public IEnumerator HighlightL(string spriteName = null)
 	{
 		return HighlightSlots(("l", spriteName));
@@ -1389,21 +1516,7 @@ public class VnPanel : UiPanel
 		{
 			string text = slotsAndSprites[i];
 			int num = text.IndexOf(':');
-			(string, string) valueTuple;
-			if (num < 0)
-			{
-				valueTuple = (text, null);
-			}
-			else
-			{
-				int length = num - 0;
-				string item = text.Substring(0, length);
-				int length2 = text.Length;
-				length = num + 1;
-				int length3 = length2 - length;
-				valueTuple = (item, text.Substring(length, length3));
-			}
-			(string slot, string sprite) pair = valueTuple;
+			(string slot, string sprite) pair = ((num >= 0) ? (slot: text[..num], sprite: text[(num + 1)..]) : (slot: text, sprite: null));
 			if (array.Any(((string slot, string sprite) p) => p.slot == pair.slot))
 			{
 				throw new ArgumentException("Duplicated slot name: " + pair.slot);
@@ -1417,34 +1530,34 @@ public class VnPanel : UiPanel
 	[UsedImplicitly]
 	public void LeftPlayerName()
 	{
-		_nextLineCharacterName = new NextLineCharacterName(GameRun.Player.NarrativeName, left: true);
+		_nextLineCharacterName = new NextLineCharacterName(GameRun.Player, left: true);
 	}
 
 	[RuntimeCommand("rPlayerName", "")]
 	[UsedImplicitly]
 	public void RightPlayerName()
 	{
-		_nextLineCharacterName = new NextLineCharacterName(GameRun.Player.NarrativeName, left: false);
+		_nextLineCharacterName = new NextLineCharacterName(GameRun.Player, left: false);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("lEnemyName", "")]
+	[UsedImplicitly]
 	public void LeftEnemyName(string enemyId)
 	{
-		EnemyUnit enemyUnit = LBoL.Core.Library.CreateEnemyUnit(enemyId);
-		_nextLineCharacterName = new NextLineCharacterName(enemyUnit.NarrativeName, left: true);
+		EnemyUnit unit = LBoL.Core.Library.CreateEnemyUnit(enemyId);
+		_nextLineCharacterName = new NextLineCharacterName(unit, left: true);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("rEnemyName", "")]
+	[UsedImplicitly]
 	public void RightEnemyName(string enemyId)
 	{
-		EnemyUnit enemyUnit = LBoL.Core.Library.CreateEnemyUnit(enemyId);
-		_nextLineCharacterName = new NextLineCharacterName(enemyUnit.NarrativeName, left: false);
+		EnemyUnit unit = LBoL.Core.Library.CreateEnemyUnit(enemyId);
+		_nextLineCharacterName = new NextLineCharacterName(unit, left: false);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("enemyTitle", "")]
+	[UsedImplicitly]
 	public void EnemyTitle(string enemyId)
 	{
 		enemyTitleRoot.transform.localPosition = new Vector3(-650f, 400f);
@@ -1487,8 +1600,8 @@ public class VnPanel : UiPanel
 		AudioManager.PlayBgm(bgmName);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("bgmStage", "")]
+	[UsedImplicitly]
 	public void PlayStageBgm()
 	{
 		AudioManager.EnterLayer0();
@@ -1503,13 +1616,13 @@ public class VnPanel : UiPanel
 
 	[RuntimeCommand("bgmBoss", "")]
 	[UsedImplicitly]
-	public void PlayBossBgm()
+	public void PlayBossBgm(string bgmId)
 	{
-		AudioManager.PlayBossBgm();
+		AudioManager.PlayBossBgm(bgmId);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("battle", "")]
+	[UsedImplicitly]
 	public IEnumerator RunBattle(string enemyGroupName, bool reopenVnPanel = true)
 	{
 		yield return UiManager.ShowLoading(0.1f).ToCoroutine();
@@ -1530,15 +1643,15 @@ public class VnPanel : UiPanel
 		}
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("setVisible", "")]
+	[UsedImplicitly]
 	public void SetVisible(bool visible)
 	{
 		root.SetActive(visible);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("showRewards", "")]
+	[UsedImplicitly]
 	public IEnumerator ShowRewards()
 	{
 		Station currentStation = GameRun.CurrentStation;
@@ -1557,6 +1670,17 @@ public class VnPanel : UiPanel
 	public void HideBackground()
 	{
 		UiManager.Hide<BackgroundPanel>();
+	}
+
+	private bool TryHandleSpecialCommand(string command)
+	{
+		string text = command.TrimStart();
+		if (text.StartsWith("log ", StringComparison.Ordinal))
+		{
+			Debug.Log(text[4..]);
+			return true;
+		}
+		return false;
 	}
 
 	public void ResetComic()

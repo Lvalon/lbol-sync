@@ -1,11 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using LBoL.Core.GapOptions;
+using LBoL.Core.SaveData;
 using UnityEngine;
 
 namespace LBoL.Core.Stations;
 
-public class GapStation : Station
+public sealed class GapStation : Station
 {
 	public override StationType Type => StationType.Gap;
 
@@ -65,5 +66,13 @@ public class GapStation : Station
 		{
 			Debug.LogError("[GapStation] Cannot FindExhibit without a FindExhibit gap option");
 		}
+	}
+
+	internal override StationRecord GenerateRecord()
+	{
+		return new StationRecord
+		{
+			Type = Type
+		};
 	}
 }

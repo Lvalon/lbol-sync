@@ -5,34 +5,32 @@
 
 title: Main
 ---
-<<setAdventure {getAdventureName()}>>
-骇人恶伞 #line:0d942aa
 <<setAdventureImage "">>
-野生的唐伞妖怪出现了！ #line:0e11642
+A wild karakasa-obake has appeared! #line:0e11642
 <<enemyTitle Kogasa>>
 <<lEnemyName Kogasa>>
-「我好恨啊啊啊啊啊——」 #line:02f382c
+"Spooooooook-" #line:02f382c
 <<optionCard 1 {$jingXia}>>
--> 【配合表演】获得厄运：|{$jingXiaName}|，选择两张牌升级 #line:03bbd9d
+-> 【Pretends to be Scared】Gain curse：|{$jingXiaName}|, choose two cards to upgrade. #line:03bbd9d
     <<gainCards {$jingXia}>>
     <<lPlayerName>>
-    「！」\n（演得用力过猛了，好像心脏停跳了一下……） #line:02ecc77
+    "!"\n(I acted it too hard, the heart seems to stop beating for a second......) #line:02ecc77
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Kogasa>>
-    (no English text) #line:006611a
+    "Wow! Didn't expect that will work but I got {getPlayerName("cs")}~" #line:006611a
     <<lEnemyName Kogasa>>
-    「退治工作好像很辛苦呢，用我得意的锻造技帮你一下吧~」 #line:02417e0
-    -> 【继续】 #line:0121aaf
+    "I'm in a good mood today, let me help you out with my winning forging technique~" #line:02417e0
+    -> 【Continue】 #line:0121aaf
     <<varLine desc>>
-    选择两张卡牌升级 #line:0c0e99c
+    Choose two cards to upgrade. #line:0c0e99c
     <<kogasaUpgrade {escape($desc)}>>
     <<lEnemyName Kogasa>>
-    『那就「吓」次再见咯~』 #line:0658949
--> 【教训一顿】无事发生 #line:04a4454
+    "Scaree you next time~" #line:0658949
+-> 【Give Her a Lesson】Nothing happens. #line:04a4454
     <<uiSound XiaoShanFight>>
     <<shake 2>>
     <<crossfadeAdventureImage "3" 0.2>>
     <<lEnemyName Kogasa>>
-    「被打败了……」 #line:0fbce9e
-    -> 【离开】 #line:031541e
+    "I'm down but alive......" #line:0fbce9e
+    -> 【Leave】 #line:031541e
 ===

@@ -90,4 +90,11 @@ public class MusicWidget : MonoBehaviour, IPointerClickHandler, IEventSystemHand
 			enterParticle.SetActive(value: false);
 		}
 	}
+
+	public void PlayThis()
+	{
+		UiManager.GetPanel<MusicRoomPanel>().PlayMusic(_config);
+		IsSelect = true;
+		enterParticle.SetActive(value: false);
+	}
 }

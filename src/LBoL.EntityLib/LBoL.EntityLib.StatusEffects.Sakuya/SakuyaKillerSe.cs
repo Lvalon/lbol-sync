@@ -22,8 +22,7 @@ public sealed class SakuyaKillerSe : StatusEffect
 	{
 		if (!Battle.BattleShouldEnd)
 		{
-			NotifyActivating();
-			yield return new AddCardsToDiscardAction(Library.CreateCards<Knife>(Level));
+			yield return ActiveAction();
 		}
 	}
 
@@ -31,8 +30,13 @@ public sealed class SakuyaKillerSe : StatusEffect
 	{
 		if (!Battle.BattleShouldEnd)
 		{
-			NotifyActivating();
-			yield return new AddCardsToDiscardAction(Library.CreateCards<Knife>(Level));
+			yield return ActiveAction();
 		}
+	}
+
+	private BattleAction ActiveAction()
+	{
+		NotifyActivating();
+		return new AddCardsToDrawZoneAction(Library.CreateCards<Knife>(Level), DrawZoneTarget.Random);
 	}
 }

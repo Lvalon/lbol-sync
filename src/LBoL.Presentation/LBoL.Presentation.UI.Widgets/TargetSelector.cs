@@ -69,11 +69,19 @@ public class TargetSelector : MonoBehaviour
 		if (vector != Vector2.zero)
 		{
 			RectTransformUtility.ScreenPointToLocalPointInRectangle(_parent, vector, CameraController.UiCamera, out _currentMousePosition);
-			if (_currentMousePosition != _prevMousePosition)
+			if (forced || _currentMousePosition != _prevMousePosition)
 			{
 				UpdatePointerPosition(_currentMousePosition);
 				_prevMousePosition = _currentMousePosition;
 			}
+		}
+	}
+
+	public void ForceUpdate()
+	{
+		if (_status != TargetSelectorStatus.None)
+		{
+			UpdateMousePosition(forced: true);
 		}
 	}
 
@@ -184,7 +192,7 @@ public class TargetSelector : MonoBehaviour
 		root.gameObject.SetActive(value: true);
 		_status = TargetSelectorStatus.Us;
 		_targetSelecting = true;
-		UpdateMousePosition(forced: false);
+		UpdateMousePosition(forced: true);
 	}
 
 	public void EnterUseZone(HandCard hand)

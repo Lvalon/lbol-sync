@@ -29,59 +29,60 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		WorldSpace
 	}
 
-	internal sealed class CardDescriptionWrapper : GameEntityDescriptionWrapper
+	internal sealed class CardFormatWrapper : GameEntityFormatWrapper
 	{
 		private readonly Card _card;
 
-		public CardDescriptionWrapper(Card card)
+		public CardFormatWrapper(Card card)
 			: base(card)
 		{
 			_card = card;
 		}
 
-		protected override object Decorate(object value)
+		protected override string FormatArgument(object arg, string format)
 		{
-			if (!(value is DamageInfo damageInfo))
+			if (!(arg is DamageInfo damageInfo))
 			{
-				if (!(value is BlockInfo blockInfo))
+				if (!(arg is BlockInfo { Block: var block }))
 				{
-					if (!(value is ShieldInfo shieldInfo))
+					if (!(arg is ShieldInfo { Shield: var shield }))
 					{
-						if (value is ScryInfo scryInfo)
+						if (arg is ScryInfo { Count: var count })
 						{
 							BattleController battle = _card.Battle;
 							if (battle == null)
 							{
-								return UiUtils.WrapNormalValue(scryInfo.Count);
+								return GameEntityFormatWrapper.WrappedFormatNumber(count, count, format);
 							}
-							int value2 = battle.CalculateScry(_card, scryInfo.Count);
-							return UiUtils.WrapFluctuatedValue(scryInfo.Count, value2);
+							int value = battle.CalculateScry(_card, count);
+							return GameEntityFormatWrapper.WrappedFormatNumber(count, value, format);
 						}
-						return base.Decorate(value);
+						return base.FormatArgument(arg, format);
 					}
 					BattleController battle2 = _card.Battle;
 					if (battle2 == null)
 					{
-						return UiUtils.WrapNormalValue(shieldInfo.Shield);
+						return GameEntityFormatWrapper.WrappedFormatNumber(shield, shield, format);
 					}
-					int item = battle2.CalculateBlockShield(_card, 0f, shieldInfo.Shield).shield;
-					return UiUtils.WrapFluctuatedValue(shieldInfo.Shield, item);
+					int item = battle2.CalculateBlockShield(_card, 0f, shield).shield;
+					return GameEntityFormatWrapper.WrappedFormatNumber(shield, item, format);
 				}
 				BattleController battle3 = _card.Battle;
 				if (battle3 == null)
 				{
-					return UiUtils.WrapNormalValue(blockInfo.Block);
+					return GameEntityFormatWrapper.WrappedFormatNumber(block, block, format);
 				}
-				int item2 = battle3.CalculateBlockShield(_card, blockInfo.Block, 0f).block;
-				return UiUtils.WrapFluctuatedValue(blockInfo.Block, item2);
+				int item2 = battle3.CalculateBlockShield(_card, block, 0f).block;
+				return GameEntityFormatWrapper.WrappedFormatNumber(block, item2, format);
 			}
+			int num = (int)damageInfo.Damage;
 			BattleController battle4 = _card.Battle;
 			if (battle4 == null)
 			{
-				return UiUtils.WrapNormalValue((int)damageInfo.Damage);
+				return GameEntityFormatWrapper.WrappedFormatNumber(num, num, format);
 			}
-			int value3 = battle4.CalculateDamage(_card, battle4.Player, _card.PendingTarget, damageInfo);
-			return UiUtils.WrapFluctuatedValue((int)damageInfo.Damage, value3);
+			int value2 = battle4.CalculateDamage(_card, battle4.Player, _card.PendingTarget, damageInfo);
+			return GameEntityFormatWrapper.WrappedFormatNumber(num, value2, format);
 		}
 	}
 
@@ -355,21 +356,13 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 
 	internal override GameEventPriority DefaultEventPriority => (GameEventPriority)Config.Order;
 
-	[UsedImplicitly]
-	[LocalizeProperty(Name = "UpgradedDescription", IsRequired = false, IsDecorated = true)]
-	public string UpgradedBaseDescription { get; internal set; }
+	private string UpgradedBaseDescription => LocalizeProperty("UpgradedDescription", decorated: true, required: false);
 
-	[LocalizeProperty(Name = "NonbattleDescription", IsRequired = false, IsDecorated = true)]
-	[UsedImplicitly]
-	public string NonbattleDescription { get; internal set; }
+	private string NonbattleBaseDescription => LocalizeProperty("NonbattleDescription", decorated: true, required: false);
 
-	[UsedImplicitly]
-	[LocalizeProperty(Name = "UpgradedNonbattleDescription", IsRequired = false, IsDecorated = true)]
-	public string UpgradedNonbattleDescription { get; internal set; }
+	private string UpgradedNonbattleBaseDescription => LocalizeProperty("UpgradedNonbattleDescription", decorated: true, required: false);
 
-	[LocalizeProperty(Name = "FlavorText", IsRequired = false)]
-	[UsedImplicitly]
-	public string BaseFlavorText { get; internal set; }
+	private string BaseFlavorText => LocalizeProperty("FlavorText", decorated: false, required: false);
 
 	public string FlavorText => BaseFlavorText?.RuntimeFormat(this);
 
@@ -1194,6 +1187,11 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		return new EndShootAction(Battle.Player);
 	}
 
+	protected BattleAction AttackAction(IEnumerable<Unit> units, string gunName)
+	{
+		return AttackAction(units, gunName, Damage);
+	}
+
 	protected BattleAction AttackAction(IEnumerable<Unit> units)
 	{
 		return AttackAction(units, GunName, Damage);
@@ -1564,6 +1562,16 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
+	protected override string LocalizeProperty(string key, bool decorated = false, bool required = true)
+	{
+		return TypeFactory<Card>.LocalizeProperty(Id, key, decorated, required);
+	}
+
+	protected virtual IReadOnlyList<string> LocalizeListProperty(string key, bool required = true)
+	{
+		return TypeFactory<Card>.LocalizeListProperty(Id, key, required);
+	}
+
 	protected override string GetBaseDescription()
 	{
 		if (Config.EmptyDescription)
@@ -1581,7 +1589,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		string text;
 		if (!IsUpgraded)
 		{
-			text = NonbattleDescription;
+			text = NonbattleBaseDescription;
 			if (text == null)
 			{
 				return BaseDescription;
@@ -1589,18 +1597,13 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 		else
 		{
-			text = UpgradedNonbattleDescription ?? UpgradedBaseDescription;
+			text = UpgradedNonbattleBaseDescription ?? UpgradedBaseDescription;
 			if (text == null)
 			{
-				text = NonbattleDescription ?? BaseDescription;
+				text = NonbattleBaseDescription ?? BaseDescription;
 			}
 		}
 		return text;
-	}
-
-	public override void Relocalize()
-	{
-		TypeFactory<Card>.Localize(this);
 	}
 
 	public virtual ManaGroup GetXCostFromPooled(ManaGroup pooledMana)
@@ -1736,8 +1739,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 			Card card;
 			if (item.Last() == '+')
 			{
-				int length = item.Length - 1 - 0;
-				card = Library.CreateCard(item.Substring(0, length));
+				card = Library.CreateCard(item[..^1]);
 				card.Upgrade();
 			}
 			else
@@ -1789,9 +1791,9 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
-	internal override GameEntityDescriptionWrapper CreateDescriptionWrapper()
+	internal override GameEntityFormatWrapper CreateDescriptionWrapper()
 	{
-		return new CardDescriptionWrapper(this);
+		return new CardFormatWrapper(this);
 	}
 
 	protected void HandleBattleCardsChangedEvents(GameEventHandler<GameEventArgs> handler, bool hand = false, bool draw = false, bool discard = false, bool exile = false)

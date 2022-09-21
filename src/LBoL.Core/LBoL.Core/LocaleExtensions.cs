@@ -12,6 +12,7 @@ public static class LocaleExtensions
 			Locale.ZhHans => "zh-Hans", 
 			Locale.ZhHant => "zh-Hant", 
 			Locale.Ja => "ja", 
+			Locale.Ru => "ru", 
 			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
 		};
 	}
@@ -24,7 +25,21 @@ public static class LocaleExtensions
 			Locale.ZhHans => "zh", 
 			Locale.ZhHant => "zh", 
 			Locale.Ja => "ja", 
+			Locale.Ru => "ru", 
 			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
+		};
+	}
+
+	public static Locale? TryParseLocaleTag(this string tag)
+	{
+		return tag switch
+		{
+			"en" => (Locale?)Locale.En, 
+			"zh-Hans" => Locale.ZhHans, 
+			"zh-Hant" => Locale.ZhHant, 
+			"ja" => Locale.Ja, 
+			"ru" => Locale.Ru, 
+			_ => null, 
 		};
 	}
 }

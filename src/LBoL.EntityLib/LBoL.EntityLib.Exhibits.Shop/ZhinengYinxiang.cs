@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Core;
-using LBoL.Core.Attributes;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Battle.Interactions;
@@ -16,9 +15,7 @@ namespace LBoL.EntityLib.Exhibits.Shop;
 [UsedImplicitly]
 public sealed class ZhinengYinxiang : Exhibit
 {
-	[LocalizeProperty(IsDecorated = true)]
-	[UsedImplicitly]
-	internal string ExtraDescription { get; set; }
+	private string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
 
 	[UsedImplicitly]
 	public string HoldedCard => TryGetGameRunCard()?.Name;

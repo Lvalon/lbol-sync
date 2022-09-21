@@ -1,8 +1,5 @@
-Product:
-  Name: "东方光耀夜 ~ Lost Branch of Legend"
-  EnglishName: "Touhou: Lost Branch of Legend"
-
 Game:
+  Title: "东方光耀夜 ~ Lost Branch of Legend"
   Hp: 生命值
   PowerPoint: 'P 点'
   Money: 金钱
@@ -25,10 +22,6 @@ Game:
   Next: 前进
   NextSkip: 跳过奖励
   NextStage: 进入下一幕
-  BaseMana: 光耀
-  BattleMana: 法力
-  DefaultPlayerName: 主角
-  DefaultOwnerName: 持有者
   Archievement: 成就
   UnlockLevel: 调查等级
 
@@ -69,17 +62,13 @@ UI:
   Setting: 设定
   Exit: 退出
   ExitGame: 退出游戏
-  MainMenuAlert: 真的要返回主菜单吗？
-  ExitGameAlert: 真的要离开幻想乡吗？
-  SaveAlert: 未储存的进度将会丢失
   CopyHint: 已复制游戏种子
   SaveHint: 已存储进度
   Numbers: ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"]
-  CurrentSkill: 当前装备中
-  DefaultStatus: 初始状态
+  Divide: 、
   SideCloseHint: 点击边缘处关闭
-  SeRemove: ' 消失' #注意前面有空格
-  SeAmulet: '抵挡 '
+  SeRemove: '{0} 消失'
+  SeAmulet: '抵挡 {0}'
 
 MainMenu:
   NewGame: 新游戏
@@ -97,20 +86,15 @@ MainMenu:
   Credits: 制作名单
   Licenses: 开源许可
   ExitGame: 退出游戏
-  EditProfile: 点击编辑存档信息
   SelectProfile: 请选择一个存档
   InputName: 请写入您的名字
   DeleteProfile: 确定要删除这段历史吗？
   DeleteYes: 确定删除
   DeleteNo: 返回
-  TipsTitle: 提示
   EarlyAccess: EA说明
 
 StartGame:
-  Go: 出发
-  RouteUnset: 选择一条路线
   CharacterUnset: 请选择主人公
-  SkillUnset: 选择一项技能
   DifficultyTitle: 请选择游戏难度
   Seed: 种子
   SetSeed: 设定种子
@@ -137,7 +121,8 @@ StartGame:
     这名角色还没有准备好
     请期待游戏更新
   IsLockHint: |-
-    这名角色将在调查等级达到 {0} 级后可选
+    这名角色将在调查等级
+    达到 {0} 级后可选
   CheckDeck: 初始牌库
   SkillSpellCard: 携带符卡
   SkillExhibit: 初始展品
@@ -147,15 +132,18 @@ StartGame:
   ClearNormal: 已通关
   ClearTrue: 已完美通关
   NeedClear: 通关前一个难度解锁
-  Advance: 难题
-  AdvanceTip: 难题系统将在9月30日前准备好
+  Puzzle: 难题
+  PuzzleTip: |-
+    难题系统还处于测试阶段
+    调查等级 4 级后开始解锁
+  Puzzles: '{0}个难题'
+  LockPuzzle: 调查等级达到 {0} 级后解锁
   
 
 Museum:
   UpgradedFilter: 查看升级版
   UnlockFilter: 只显示已解锁
   UnlockAndReveal: 已解锁&发现
-  ClickHint: 点击放大显示卡牌
   Rarity: 稀有度
   ManaCost: 法力消耗
   Character: 角色
@@ -173,13 +161,11 @@ Museum:
     T6: 商店
     T7: 事件
 
-SaveFile:
-  Edit: 点击编辑
-
 Setting:
   Main: 综合
   Preference: 游戏偏好
   Key: 按键
+  ResetDefault: 默认设置
 
   Resolution: 分辨率
   RefreshRate: 帧率
@@ -225,31 +211,38 @@ Setting:
   HintLevel: 教学性提示
   ResetHint: 重置提示
 
-  KeysTitle: 暂不支持按键设置
-  KeysLeft: |-
-    鼠标左键: 点击以确认
-    鼠标右键: 卡牌详情
-    鼠标滚轮: 滚动一些界面
-    
-    Shift: 显示敌人行动顺序
-    Ctrl: 快进对话/事件
-    Esc: 取消/返回，呼出系统菜单
-    Enter: 确认
-  KeysRight: |-
-    在大部分界面的上下边缘左键，都可以关闭界面（相当于按下返回按钮）
-  KeysDebug: |-
-    ----测试版本功能----
-    F3/鼠标中键: 调试菜单 (DebugMenu)
-    F4: 战斗信息 (DebugBattleLog)
-    `: 控制台 (DebugConsole)
+  EnableKeyboard: 启用键盘
+  
+  Actions:
+    Action: 操作
+    Button: 按键
+    Select1: 快速选择 1
+    Select2: 快速选择 2
+    Select3: 快速选择 3
+    Select4: 快速选择 4
+    Select5: 快速选择 5
+    Select6: 快速选择 6
+    Select7: 快速选择 7
+    Select8: 快速选择 8
+    Select9: 快速选择 9
+    Select10: 快速选择 10
+    UseUs: 使用符卡
+    EndTurn: 结束回合
+    ToggleBaseDeck: 显示牌库
+    ToggleDrawZone: 显示抽牌堆
+    ToggleDiscardZone: 显示弃牌堆
+    ToggleExileZone: 显示放逐区
+    ToggleMap: 显示地图
+    SkipDialog: 对话快进（按住）
+    ShowEnemyMoveOrder: 显示敌方行动顺序（按住）
+    RebindMessage: 请按下对应“{0}”的按键，按 Esc 取消
 
 System:
   ReenterStation: 重开当前关卡
   ResumeGame: 继续游戏
   ReturnMainMenu: 回到主菜单
-  ReturnMainMenuAlert: 真的要回到主菜单吗
-  SaveFileAlert: （未储存的进度将会丢失）
   SystemMenu: 系统菜单
+  DoremyLevel: 第{0}层梦境
 
 Map:
   Map: 地图
@@ -262,7 +255,6 @@ Map:
   Supply: 补给
   Gap: 隙间小屋
   Shop: 商店
-  Unknown: 不明
   Adventure: 友好相遇
   Boss: Boss
   Entry: 起点
@@ -272,32 +264,20 @@ Map:
   DefeatScore: 击破得点
 
 Chat:
-  NotReady: 我还没有被制作完毕，现在是一个数值差不多的白板敌人。
-  NoModel: 我借用了他人的样子
-  NoAnimation: 我的动画还没有做完
-  PerformNotPerfect: 我的战斗表现有待进一步优化
-  Clownpiece: 目前我是第三幕唯一的精英敌人
-
-  FraudRabbit0: 我有关于犯人的情报，只要你肯付钱就告诉你
-  FraudRabbit1: 怎么只剩我一个了！真是群没用的家伙
-  FraudRabbit2: 一分钱都没有了啊，真是个穷鬼
-  FraudRabbit3: 这都不上钩，不和她浪费时间，走了
+  #诈骗兔子
+  FraudRabbitStart1: 我有关于犯人的情报，只要你肯付钱就告诉你
+  FraudRabbitStart2: 我有最新的月球科技产品，只要你肯付钱就给你
+  FraudRabbitOnlyOne: 怎么只剩我一个了！真是群没用的家伙
+  FraudRabbitNoMoney: 一分钱都没有了啊，真是个穷鬼
+  FraudRabbitLongTurn: 这都不上钩，不和她浪费时间，走了
   FraudRabbitPlayer: 哎！她怎么跑了！
-
-  Sunny1: 今天一定要让{0}见识我们的厉害！
-  Sunny2: 谁抢到展品就归谁！
-  Luna: 哦————！
-  Star: 哦————！
-  SunnySpell: 所有的光线在此汇集！
-  LunaSpell: 就让弹幕安静下来吧。
-  StarSpell: 所有的小动作都会被我侦察到哟~
-  Aya1: 今天晚上永远亭骚乱的真相，就由我来为大家带来一手的报道
-  Aya2: 有嫌疑人恼羞成怒，出手干扰采访了！
-  Aya3: 看看{0}手上拿的东西，这就是证据！你就是犯人！
-  Rin1: '大姐你的「{0}」好可爱！好想带回家！'
-  Rin2: 哎呀!大姐你下手好狠哦~
-  Youmu1: 砍了！
-
+  #怨灵少女
+  SickGirl: 咳——咳——
+  WaterGirl: 让你也尝尝我所遭受的痛苦！
+  LoveGirlPlayer: 我喜欢你！
+  LoveGirlRespond: 好高兴！
+  LoveGirlEscape: 还是，没能找到相爱之人。
+  #河童
   HetongKailang1: 修好了，简直就和新的一样！
   HetongKailang2: 嘛~，先这么凑合用用吧。
   HetongKailang3: 大家，要加油哦！
@@ -316,6 +296,63 @@ Chat:
   Terminator3: |-
     严重损伤...
     修复中...
+  
+  #三月精
+  Sunny1: 今天一定要让{0}见识我们的厉害！
+  Sunny2: 谁抢到展品就归谁！
+  Luna: 哦————！
+  Star: 哦————！
+  SunnySpell: 所有的光线在此汇集！
+  LunaSpell: 就让弹幕安静下来吧。
+  StarSpell: 所有的小动作都会被我侦察到哟~
+  #射命丸文
+  Aya1: 今天晚上永远亭骚乱的真相，就由我来为大家带来一手的报道
+  Aya2: 有嫌疑人恼羞成怒，出手干扰采访了！
+  Aya3: 看看{0}手上拿的东西，这就是证据！你就是犯人！
+  #火焰猫燐
+  Rin1: '大姐你的「{0}」好可爱！好想带回家！'
+  Rin2: 哎呀!大姐你下手好狠哦~
+
+  #河城荷取
+  Nitori1: 这可是我精心改装过的。
+  Nitori2: 看来防御性能还是不太行。
+  #魂魄妖梦
+  Youmu1: 砍了！
+  YoumuTuanzi: 还想吃「冰镇三色团」的话，请就此折返吧！
+  YoumuMooncake: 把「{0}」还给我！
+  #秦心
+  Kokoro1: 感觉最近有好几个面具都丢了。
+
+  #克劳恩皮丝
+  Clownpiece1: 妖精们啊，弹幕再多点！
+  Clownpiece2: 吸收这些光玉吧！
+  Clownpiece3: It's lunatic time！
+  #四季映姬
+  Siji1: 借调查异变之名，行搜刮展品之实。
+  Siji2: 太丑陋了，{0}。
+  SijiMystia: 吃霸王餐，罪加一等。
+  SijiTurn1: 无效抗辩，罪加一等。
+  SijiTurn2: 藐视法庭，罪加一等。
+  SijiTurn3: 竟敢说我长得矮，罪加两等。
+  #哆来咪
+  DoremySleep: Zzzzz~
+  DoremySleepLast: 已经吃不下了~
+  DoremyKill: 你不用再醒来了哦~
+  DoremyAwake: 正是最精彩的部分呢！
+  DoremyMaster: 你已经到达梦的边境了哦。
+
+  #龙
+  LongBribery1: 你很上道嘛~
+  LongBribery2: 不错，不错。
+  LongEscape1: 哎呀，输给你了。
+  LongEscape2: 这个方向前往守矢神社哦~
+  #天子
+  #幽幽子
+  YuyukoMooncake: 好想吃「{0}」啊——
+
+  #早苗
+  #雷米
+  #纯狐
 
 ErrorChat:
   MoneyNotEnough: 没有足够金钱
@@ -416,6 +453,9 @@ GameResult:
     （记为普通胜利）
   TrueEnd: 完美解决了事件
   BadEnd: 回到过去重来一次吧
+  FailReason: 失败原因：
+  Deprecated: ？？？（已过期）
+  Abandon: 放弃
   ReturnHint: 点击任意处返回主菜单
   Unlock: 新道具解锁
   UnlockHint: 新解锁的展品和卡牌可以在未来的游戏流程中出现
@@ -455,7 +495,7 @@ Tooltip:
     Description: 主要用于在商店购买各种道具
 
   Stage:
-    Name: 第{0}幕
+    Name: <cspace=10>第{0}幕
     Description: 在这次游戏中所处的位置，每一幕形成一张地图
 
   FinalStage:
@@ -463,7 +503,7 @@ Tooltip:
     Description: 马上到游戏的终点了，继续前进吧！
 
   Level:
-    Name: ' {0} 关'
+    Name: '{0} 关'
     Description: 在这一幕中所处的进度
 
   DifficultyEasy:
@@ -609,12 +649,13 @@ MessageDialog:
   ReturnToMainMenu: 是否要返回主菜单？
   QuitGame: 是否要退出游戏？
   UnsavedWarning: 任何未保存的进程将丢失。
-  XCostEmptyUsageWarning: 将在未设置法力的情况下使用{0}，是否确定？
+  XCostEmptyUsageWarning: 是否在未设置法力的情况下使用{0}？
   XCostEmptyUsageTips: 您可以使用左下角的法力面板为费用 X 的牌设定法力
   DontShowHintWarning: 确定不再显示任何游戏提示？
   ResetHintWarning: 确定要重置所有提示？
   CloseBattleHint: 确定要结束教学？
   SkipDialog: 是否跳过对话？
+  ResetKeyBindingsWarning: 确定要重置按键设置？
   GameRunSaveDiscarded: |-
     由于版本更新
     上一次游戏进程已被丢弃

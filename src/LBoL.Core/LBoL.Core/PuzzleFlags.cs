@@ -26,7 +26,7 @@ public static class PuzzleFlags
 		}
 		catch (Exception ex)
 		{
-			Debug.LogError("Faild to localize puzzle flag: " + ex.Message);
+			Debug.LogError("[Localization] Faild to localize puzzle flag: " + ex.Message);
 			yamlMappingNode = new YamlMappingNode();
 		}
 		foreach (PuzzleFlag allPuzzleFlag in AllPuzzleFlags)
@@ -48,15 +48,20 @@ public static class PuzzleFlags
 				}
 				else
 				{
-					Debug.LogError("PuzzleFlag localization for <" + text + "> is not table");
+					Debug.LogError("[Localization] PuzzleFlag localization for <" + text + "> is not table");
 				}
 			}
 			else
 			{
-				Debug.LogError("PuzzleFlag localization not found for <" + text + ">");
+				Debug.LogError("[Localization] PuzzleFlag localization not found for <" + text + ">");
 			}
 			PuzzleFlagTable.Add(allPuzzleFlag, new PuzzleFlagDisplayWord(allPuzzleFlag, text, StringDecorator.Decorate(source)));
 		}
+	}
+
+	public static int GetPuzzleLevel(PuzzleFlag puzzle)
+	{
+		return EnumerateComponents(puzzle).Count();
 	}
 
 	public static IEnumerable<PuzzleFlag> EnumerateComponents(PuzzleFlag puzzleFlag)

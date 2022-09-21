@@ -49,6 +49,12 @@ public sealed class StageConfig
 		this.Level4 = Level4;
 	}
 
+	public static IReadOnlyList<StageConfig> AllConfig()
+	{
+		ConfigDataManager.Initialize();
+		return Array.AsReadOnly(_data);
+	}
+
 	public static StageConfig FromId(string Id)
 	{
 		ConfigDataManager.Initialize();

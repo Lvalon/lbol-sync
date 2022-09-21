@@ -21,7 +21,7 @@ public sealed class HekaHellRainSe : StatusEffect
 
 	private void SetCount()
 	{
-		Count = Battle.TurnCardHistory.Count * Level;
+		Count = Battle.TurnCardUsageHistory.Count * Level;
 	}
 
 	private IEnumerable<BattleAction> OnPlayerTurnEnding(UnitEventArgs args)

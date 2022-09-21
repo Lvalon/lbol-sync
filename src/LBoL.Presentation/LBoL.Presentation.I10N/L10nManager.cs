@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using Cysharp.Threading.Tasks;
 using LBoL.Core;
 using LBoL.Presentation.UI;
@@ -14,22 +15,34 @@ public class L10nManager : Singleton<L10nManager>
 		[Locale.En] = new L10nInfo
 		{
 			VnTextRevealSpeed = 50f,
-			VnTextRevealAhead = 8f
+			VnTextRevealAhead = 8f,
+			PreferShortName = true,
+			Culture = new CultureInfo("en")
 		},
 		[Locale.ZhHans] = new L10nInfo
 		{
 			VnTextRevealSpeed = 20f,
-			VnTextRevealAhead = 4f
+			VnTextRevealAhead = 4f,
+			Culture = new CultureInfo("zh-Hans")
 		},
 		[Locale.ZhHant] = new L10nInfo
 		{
 			VnTextRevealSpeed = 20f,
-			VnTextRevealAhead = 4f
+			VnTextRevealAhead = 4f,
+			Culture = new CultureInfo("zh-Hant")
 		},
 		[Locale.Ja] = new L10nInfo
 		{
 			VnTextRevealSpeed = 20f,
-			VnTextRevealAhead = 4f
+			VnTextRevealAhead = 4f,
+			Culture = new CultureInfo("ja")
+		},
+		[Locale.Ru] = new L10nInfo
+		{
+			VnTextRevealSpeed = 50f,
+			VnTextRevealAhead = 8f,
+			PreferShortName = true,
+			Culture = new CultureInfo("ru")
 		}
 	};
 
@@ -39,7 +52,8 @@ public class L10nManager : Singleton<L10nManager>
 
 	private static async UniTask ReloadAsync()
 	{
-		await Localization.ReloadOthersAsync();
+		await Localization.ReloadCommonAsync();
+		await UnitNameTable.ReloadLocalizationAsync();
 		await Library.ReloadLocalizationsAsync();
 		await Keywords.ReloadAsync();
 		await PuzzleFlags.ReloadAsync();
@@ -49,7 +63,7 @@ public class L10nManager : Singleton<L10nManager>
 		}
 		Info = InfoTable[Localization.CurrentLocale];
 		LocaleChanged?.Invoke();
-		CrossPlatformHelper.SetWindowTitle("Product.Name".Localize());
+		CrossPlatformHelper.SetWindowTitle("Game.Title".Localize());
 	}
 
 	public static UniTask InitializeAsync()
@@ -64,6 +78,7 @@ public class L10nManager : Singleton<L10nManager>
 			try
 			{
 				Localization.SetCurrentLocale(locale);
+				GameMaster.SaveSys();
 			}
 			catch (Exception ex)
 			{

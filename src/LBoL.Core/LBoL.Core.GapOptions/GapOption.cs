@@ -1,4 +1,3 @@
-using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core.Attributes;
 
@@ -9,15 +8,16 @@ public abstract class GapOption
 {
 	public abstract GapOptionType Type { get; }
 
-	[LocalizeProperty]
-	[UsedImplicitly]
-	public string Name { get; internal set; }
+	public string Name => LocalizeProperty("Name");
 
-	[UsedImplicitly]
-	[LocalizeProperty(Name = "Description")]
-	internal string BaseDescription { get; set; }
+	protected string BaseDescription => LocalizeProperty("Description", decorated: true);
 
 	public string Description => GetBaseDescription()?.RuntimeFormat(this) ?? ("<" + GetType().Name + ".Description>");
+
+	protected string LocalizeProperty(string key, bool decorated = false, bool required = true)
+	{
+		return TypeFactory<GapOption>.LocalizeProperty(Type.ToString(), key, decorated, required);
+	}
 
 	protected virtual string GetBaseDescription()
 	{

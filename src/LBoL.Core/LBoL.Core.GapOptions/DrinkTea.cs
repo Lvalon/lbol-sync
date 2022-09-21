@@ -1,7 +1,6 @@
 using System.Text;
 using JetBrains.Annotations;
 using LBoL.Base;
-using LBoL.Core.Attributes;
 
 namespace LBoL.Core.GapOptions;
 
@@ -10,6 +9,7 @@ public sealed class DrinkTea : GapOption
 {
 	public override GapOptionType Type => GapOptionType.DrinkTea;
 
+	[UsedImplicitly]
 	public int Rate { get; internal set; }
 
 	public int Value { get; internal set; }
@@ -20,17 +20,11 @@ public sealed class DrinkTea : GapOption
 
 	public int AdditionalCardReward { get; internal set; }
 
-	[UsedImplicitly]
-	[LocalizeProperty(Name = "AdditionalHeal")]
-	internal string AdditionalHealText { get; set; }
+	private string AdditionalHealText => LocalizeProperty("AdditionalHeal");
 
-	[LocalizeProperty(Name = "AdditionalPower")]
-	[UsedImplicitly]
-	internal string AdditionalPowerText { get; set; }
+	private string AdditionalPowerText => LocalizeProperty("AdditionalPower");
 
-	[LocalizeProperty(Name = "AdditionalCardReward")]
-	[UsedImplicitly]
-	internal string AdditionalCardRewardText { get; set; }
+	private string AdditionalCardRewardText => LocalizeProperty("AdditionalCardReward");
 
 	protected override string GetBaseDescription()
 	{

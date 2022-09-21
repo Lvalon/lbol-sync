@@ -1,26 +1,24 @@
 title: Main
 ---
-<<setAdventure {getAdventureName()}>>
-梦境通道 #line:04ff4f5
 <<setAdventureImage "">>
 <<enemyTitle Doremy>>
 <<lEnemyName Doremy>>
-「我在展会上就已经注意到谁是犯人了哦」 #line:0d4ca3c
+"I already noticed who the culprit was at the exhibition." #line:0d4ca3c
 <<lEnemyName Doremy>>
-「你想快点找到她的话，这儿有直捣黄龙的捷径」 #line:0af435d
--> 【进入】直接开始Boss战 #line:0891a52
-    {getPlayerName()}进入了梦境空间，不一会儿就来到了出口处 #line:098d18c
-    -> 【继续】 #line:0e60178
+"If you want to find her quickly, here's a shortcut." #line:0af435d
+-> 【Enter】Start the Boss fight immediately. #line:0891a52
+    {getPlayerName("c")} enters the Dream World, and in a short time comes to the exit. #line:098d18c
+    -> 【Continue】 #line:0e60178
     <<uiSound Portal>>
     <<teleportBoss>>
--> 【离开】无事发生 #line:0298994
+-> 【Leave】Nothing happens. #line:0298994
     <<if getPlayerId() == "Reimu">>
-        (no English text) #line:0969368
+        {getPlayerName("c")} needs to earn more money. #line:0969368
     <<elseif getPlayerId() == "Marisa">>
-        (no English text) #line:0a2a0a5
+        {getPlayerName("c")} feels that there are still not enough exhibits on hand. #line:0a2a0a5
     <<elseif getPlayerId() == "Sakuya">>
-        (no English text) #line:001df90
+        {getPlayerName("c")} feels it was not safe to rush in. #line:001df90
     <<else>>
-        {getPlayerName()}觉得还是自己调查比较可靠 #line:01a3b93
+        {getPlayerName("c")} thinks it is more reliable to investigate by herself. #line:01a3b93
     <<endif>>
 ===

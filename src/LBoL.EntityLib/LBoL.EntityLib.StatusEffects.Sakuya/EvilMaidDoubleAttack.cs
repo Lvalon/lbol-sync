@@ -2,7 +2,6 @@ using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
-using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 
@@ -21,7 +20,7 @@ public sealed class EvilMaidDoubleAttack : StatusEffect
 
 	private void OnDamageDealing(DamageDealingEventArgs args)
 	{
-		if (args.DamageInfo.DamageType == DamageType.Attack && args.ActionSource is Card)
+		if (args.DamageInfo.DamageType == DamageType.Attack)
 		{
 			args.DamageInfo = args.DamageInfo.MultiplyBy(DamageRate);
 			args.AddModifier(this);

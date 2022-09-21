@@ -25,6 +25,15 @@ public sealed class Kokoro : EnemyUnit
 		Spell
 	}
 
+	private readonly RepeatableRandomPool<Type> _maskTypes = new RepeatableRandomPool<Type>
+	{
+		typeof(MaskRed),
+		typeof(MaskGreen),
+		typeof(MaskBlue)
+	};
+
+	private Type _summonType;
+
 	private int _summonRootIndex;
 
 	private readonly RepeatableRandomPool<MoveType> _pool = new RepeatableRandomPool<MoveType>
@@ -48,13 +57,14 @@ public sealed class Kokoro : EnemyUnit
 	{
 		Next = MoveType.ShootAddCards;
 		CountDown = 4;
+		_summonType = typeof(MaskBlue);
 		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
 		ReactBattleEvent(TurnEnded, OnTurnEnded);
 	}
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
 	{
-		yield return PerformAction.Chat(this, "Chat.NoAnimation".Localize(), 3f, 1f);
+		yield return PerformAction.Chat(this, "Chat.Kokoro1".Localize(), 3f);
 	}
 
 	private IEnumerable<BattleAction> OnTurnEnded(UnitEventArgs arg)
@@ -85,7 +95,8 @@ public sealed class Kokoro : EnemyUnit
 			{
 				throw new InvalidOperationException("Kokoro trying to summon when there is no place. (3 Mask alive.)");
 			}
-			yield return new SpawnEnemyAction(this, typeof(Mask), num);
+			yield return new SpawnEnemyAction(this, _summonType, num);
+			_summonType = _maskTypes.Without(_summonType).Sample(EnemyMoveRng);
 		}
 		else if (HasStatusEffect<KokoroNu>())
 		{
@@ -133,18 +144,18 @@ public sealed class Kokoro : EnemyUnit
 		switch (Next)
 		{
 		case MoveType.DoubleShoot:
-			yield return AttackMove(GetMove(0), Gun1, Damage1, 2, isAccuracy: false, multiGun: false, withSpell: true);
+			yield return AttackMove(GetMove(0), Gun1, Damage1, 3, isAccuracy: false, multiGun: false, withSpell: true);
 			break;
 		case MoveType.ShootAddCards:
 			yield return AttackMove(GetMove(1), Gun2, Damage2, 1, isAccuracy: false, multiGun: false, withSpell: true);
-			yield return AddCardMove(null, Library.CreateCards<Xingguang>(3));
+			yield return AddCardMove(null, Library.CreateCards<Xuanguang>((Difficulty != GameDifficulty.Lunatic) ? 1 : 2));
 			break;
 		case MoveType.ShootDefend:
 			yield return AttackMove(GetMove(2), Gun3, Damage2, 1, isAccuracy: false, multiGun: false, withSpell: true);
 			yield return DefendMove(this, null, Defend, 0, 0, cast: false);
 			break;
 		case MoveType.Spell:
-			yield return new SimpleEnemyMove(Intention.SpellCard(SpellCard, Damage3, 4), AttackActions(SpellCard, Gun3, Damage3, 4));
+			yield return new SimpleEnemyMove(Intention.SpellCard(SpellCard, Damage4, 4), AttackActions(SpellCard, Gun4, Damage4, 4));
 			break;
 		default:
 			throw new ArgumentOutOfRangeException();

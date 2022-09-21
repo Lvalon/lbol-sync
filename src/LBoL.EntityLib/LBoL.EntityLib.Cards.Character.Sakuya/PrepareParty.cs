@@ -19,7 +19,7 @@ public sealed class PrepareParty : Card
 		List<Card> list = Battle.HandZone.Where((Card hand) => hand != this).ToList();
 		if (!list.Empty())
 		{
-			return new SelectHandInteraction(0, Value1, list);
+			return new SelectHandInteraction(0, 1, list);
 		}
 		return null;
 	}
@@ -27,19 +27,14 @@ public sealed class PrepareParty : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return DefenseAction();
-		if (precondition == null)
+		Card card = ((SelectHandInteraction)precondition)?.SelectedCards.FirstOrDefault();
+		if (card != null)
 		{
-			yield break;
+			yield return new MoveCardToDrawZoneAction(card, DrawZoneTarget.Top);
 		}
-		IReadOnlyList<Card> cards = ((SelectHandInteraction)precondition).SelectedCards;
-		if (cards.Count <= 0)
+		else
 		{
-			yield break;
+			yield return new GainManaAction(Mana);
 		}
-		foreach (Card item in cards)
-		{
-			yield return new MoveCardToDrawZoneAction(item, DrawZoneTarget.Top);
-		}
-		yield return new DrawManyCardAction(cards.Count);
 	}
 }

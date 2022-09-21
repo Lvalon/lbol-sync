@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using Cysharp.Threading.Tasks;
-using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.ConfigData;
@@ -150,8 +149,7 @@ public static class Library
 	{
 		if (name.Length > 0 && name.Last() == '+')
 		{
-			int length = name.Length - 1 - 0;
-			Card card = TypeFactory<Card>.CreateInstance(name.Substring(0, length));
+			Card card = TypeFactory<Card>.CreateInstance(name[..^1]);
 			card.Upgrade();
 			return card;
 		}
@@ -195,6 +193,27 @@ public static class Library
 		return card;
 	}
 
+	public static Card TryCreateCard(string name, bool upgraded)
+	{
+		Card card = TypeFactory<Card>.TryCreateInstance(name);
+		if (card == null)
+		{
+			return null;
+		}
+		if (upgraded)
+		{
+			if (card.CanUpgrade)
+			{
+				card.Upgrade();
+			}
+			else
+			{
+				Debug.LogError($"[Library] Cannot create upgraded version of non-upgradable card {card.DebugName} (IsUpgraded={card.IsUpgraded})");
+			}
+		}
+		return card;
+	}
+
 	public static IEnumerable<T> CreateCards<T>(int count, bool upgraded = false) where T : Card
 	{
 		T[] array = new T[count];
@@ -220,6 +239,11 @@ public static class Library
 		return TypeFactory<UltimateSkill>.CreateInstance(name);
 	}
 
+	public static UltimateSkill TryCreateUs(string name)
+	{
+		return TypeFactory<UltimateSkill>.TryCreateInstance(name);
+	}
+
 	public static T CreateExhibit<T>() where T : Exhibit
 	{
 		return TypeFactory<Exhibit>.CreateInstance<T>();
@@ -233,6 +257,11 @@ public static class Library
 	public static Exhibit CreateExhibit(string name)
 	{
 		return TypeFactory<Exhibit>.CreateInstance(name);
+	}
+
+	public static Exhibit TryCreateExhibit(string name)
+	{
+		return TypeFactory<Exhibit>.TryCreateInstance(name);
 	}
 
 	public static T CreatePlayerUnit<T>() where T : PlayerUnit
@@ -250,6 +279,11 @@ public static class Library
 		return TypeFactory<PlayerUnit>.CreateInstance(name);
 	}
 
+	public static PlayerUnit TryCreatePlayerUnit(string name)
+	{
+		return TypeFactory<PlayerUnit>.TryCreateInstance(name);
+	}
+
 	public static T CreateEnemyUnit<T>() where T : EnemyUnit
 	{
 		return TypeFactory<EnemyUnit>.CreateInstance<T>();
@@ -265,6 +299,11 @@ public static class Library
 		return TypeFactory<EnemyUnit>.CreateInstance(name);
 	}
 
+	public static EnemyUnit TryCreateEnemyUnit(string name)
+	{
+		return TypeFactory<EnemyUnit>.TryCreateInstance(name);
+	}
+
 	public static T CreateStatusEffect<T>() where T : StatusEffect
 	{
 		return TypeFactory<StatusEffect>.CreateInstance<T>();
@@ -278,6 +317,11 @@ public static class Library
 	public static StatusEffect CreateStatusEffect(string name)
 	{
 		return TypeFactory<StatusEffect>.CreateInstance(name);
+	}
+
+	public static StatusEffect TryCreateStatusEffect(string name)
+	{
+		return TypeFactory<StatusEffect>.TryCreateInstance(name);
 	}
 
 	public static T CreateGapOption<T>() where T : GapOption
@@ -320,10 +364,14 @@ public static class Library
 		return TypeFactory<Adventure>.CreateInstance(adventureType);
 	}
 
-	[NotNull]
 	public static Adventure CreateAdventure(string name)
 	{
 		return TypeFactory<Adventure>.CreateInstance(name);
+	}
+
+	public static Adventure TryCreateAdventure(string name)
+	{
+		return TypeFactory<Adventure>.TryCreateInstance(name);
 	}
 
 	public static float WeightForExhibit(Type type, GameRunController gameRun)
@@ -379,7 +427,7 @@ public static class Library
 
 	public static async UniTask ReloadLocalizationsAsync()
 	{
-		await UniTask.WhenAll(TypeFactory<Stage>.ReloadLocalizationTableAsync(), TypeFactory<Card>.ReloadLocalizationTableAsync(), TypeFactory<UltimateSkill>.ReloadLocalizationTableAsync(), TypeFactory<PlayerUnit>.ReloadLocalizationTableAsync(), TypeFactory<EnemyUnit>.ReloadLocalizationTableAsync(), TypeFactory<StatusEffect>.ReloadLocalizationTableAsync(), TypeFactory<Exhibit>.ReloadLocalizationTableAsync(), TypeFactory<GapOption>.ReloadLocalizationTableAsync(), TypeFactory<Intention>.ReloadLocalizationTableAsync());
+		await UniTask.WhenAll(TypeFactory<Stage>.ReloadLocalizationTableAsync(), TypeFactory<Card>.ReloadLocalizationTableAsync(), TypeFactory<UltimateSkill>.ReloadLocalizationTableAsync(), TypeFactory<PlayerUnit>.ReloadLocalizationTableAsync(), TypeFactory<EnemyUnit>.ReloadLocalizationTableAsync(), TypeFactory<StatusEffect>.ReloadLocalizationTableAsync(), TypeFactory<Exhibit>.ReloadLocalizationTableAsync(), TypeFactory<GapOption>.ReloadLocalizationTableAsync(), TypeFactory<Intention>.ReloadLocalizationTableAsync(), TypeFactory<Adventure>.ReloadLocalizationTableAsync());
 	}
 
 	public static PlayerUnit[] GetSelectablePlayers()
@@ -465,7 +513,7 @@ public static class Library
 
 	public static IEnumerable<EnemyGroupEntry> EnumerateEnemyGroupEntries()
 	{
-		return EnemyGroupConfig.AllConfig().Select(CreateEnemyGroupEntryFromConfig);
+		return Enumerable.Select(EnemyGroupConfig.AllConfig(), CreateEnemyGroupEntryFromConfig);
 	}
 
 	public static IEnumerable<Type> EnumerateAdventureTypes()
@@ -515,14 +563,15 @@ public static class Library
 				{
 					if (!valueOrDefault.HasFlag(keywordDisplayWord.Keyword))
 					{
+						traveledKeywords |= keywordDisplayWord.Keyword;
 						yield return front;
 					}
-					goto IL_01d9;
+					goto IL_01ed;
 				}
 			}
 			yield return front;
-			goto IL_01d9;
-			IL_01d9:
+			goto IL_01ed;
+			IL_01ed:
 			if (!(front is StatusEffect statusEffect2))
 			{
 				continue;

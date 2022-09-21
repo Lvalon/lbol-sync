@@ -5,11 +5,19 @@ namespace LBoL.Core;
 
 public static class GlobalConfig
 {
-	public const string DefaultPlayerNameKey = "Game.DefaultPlayerName";
-
-	public const string DefaultOwnerNameKey = "Game.DefaultOwnerName";
-
 	public const float LargeTooltipScale = 1.5f;
+
+	public const float HalfDrugRate = 0.5f;
+
+	public const float LowStageRegenRate = 0.5f;
+
+	public const float PoorBossRate = 0.5f;
+
+	public const float LowMaxHpRate = 0.1f;
+
+	public const float LowUpgradeRate = 0.5f;
+
+	public const float ShopPriceRiseRate = 0.1f;
 
 	public const int RewardCardCount = 3;
 
@@ -57,11 +65,11 @@ public static class GlobalConfig
 
 	public const int ShopRemoveCardPriceIncrement = 25;
 
-	public static readonly int[] CardPrices = new int[3] { 60, 100, 150 };
+	public static readonly int[] CardPrices = new int[3] { 50, 75, 150 };
 
-	public static readonly int[] ExhibitPrices = new int[3] { 160, 230, 300 };
+	public static readonly int[] ExhibitPrices = new int[3] { 150, 225, 300 };
 
-	public static readonly int[] ToolPrices = new int[3] { 60, 80, 100 };
+	public static readonly int[] ToolPrices = new int[3] { 50, 75, 100 };
 
 	public const float PriceRange = 5f;
 
@@ -128,6 +136,8 @@ public static class GlobalConfig
 	public static readonly Color SeLevelColor = new Color32(221, 116, 115, byte.MaxValue);
 
 	public static readonly Color SeDurationColor = new Color32(138, 181, 200, byte.MaxValue);
+
+	public static readonly Color UpgradedCardNameColor = new Color32(95, byte.MaxValue, 153, byte.MaxValue);
 
 	public static readonly IReadOnlyDictionary<char, Color> ColorCodeTable = new Dictionary<char, Color>
 	{

@@ -8,57 +8,55 @@
 title: Main
 ---
 <<set $powerGain to adventureRandom(30, 40)>>
-<<setAdventure {getAdventureName()}>>
-毛绒绒的烦恼 #line:0d8106d
 <<setAdventureImage "">>
 <<enemyTitle Kagerou>>
 <<lEnemyName Kagerou>>
-「月相异常后身上又变得毛绒绒了，真是的……」 #line:035e5a2
+"The full moon's making my hair go all wild again..." #line:035e5a2
 <<lEnemyName Kagerou>>
-「{getPlayerShortName()}小姐，我捡到的宝物能帮你快点解决异变吗？」 #line:0d31645
+"Hey, {getPlayerName("cs")}. You're on your way to solve the incident, right? If this trinket would help you solve it faster, you can have it." #line:0d31645
 <<optionRandomExhibit 1 {$exhibitReward}>>
 <<optionCard 1 {$wolfFur}>>
 <<optionActive 2 false>>
--> (no English text) <<if !$isSentinel>> #line:09559cc
+-> 【No Furry】Gain a random |Exhibit|. Add a |{$wolfFurName}| to your library. <<if !$isSentinel>> #line:09559cc
     <<if getPlayerId() == "Reimu">>
         <<lPlayerName>>
-        「当然！这种程度的异变，今晚就解决了」 #line:0b52d4a
+        "You can count on me! An incident of this scale will be a cinch to solve." #line:0b52d4a
     <<elseif getPlayerId() == "Marisa">>
         <<lPlayerName>>
-        「有用的东西多多益善，交给我吧~」 #line:081ac28
+        "Plus, having more stuff never hurt anyone~" #line:081ac28
     <<elseif getPlayerId() == "Sakuya">>
         <<lPlayerName>>
-        「只是举手之劳，我很乐意」 #line:05edfc7
+        "I'll resolve this incident tonight!" #line:05edfc7
     <<endif>>
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Kagerou>>
-    「不愧是{getPlayerShortName()}，我的出行计划靠你拯救了！」 #line:0d416e0
+    "Thanks, {getPlayerName("cs")}! My travel plans won't be ruined after all!" #line:0d416e0
     <<gainExhibit {$exhibitReward}>>
     <<if getPlayerId() == "Sakuya">>
         <<lPlayerName>>
-        （被影狼大力抱住，蹭了一身狼毛……看来得先清理一下了） #line:0bae5c2
+        (Held firmly by Kagerou, wolf hair is stuck all over the clothes...... seems to have to clean it first) #line:0bae5c2
     <<else>>
         <<lPlayerName>>
-        （被影狼大力抱住，蹭了一身狼毛……） #line:05164d7
+        (Held firmly by Kagerou, wolf hair is stuck all over the clothes...... ) #line:05164d7
     <<endif>>
     <<gainCards {$wolfFur}>>
--> 【无效】已获取所有符合条件的展品 <<if $isSentinel>> #line:0361c5f
--> 【这样挺好】获得 {$powerGain} 点<sprite="Point" name="Power"> #line:05b62f1
+-> 【Invalid】All eligible exhibits have been acquired. <<if $isSentinel>> #line:0361c5f
+-> 【Furry's Good】Get  {$powerGain} <sprite="Point" name="Power"> #line:05b62f1
     <<gainPower {$powerGain}>>
     <<if getPlayerId() == "Reimu">>
         <<lPlayerName>>
-        「对不起，我赶时间——」\n（看到了萌宠呢） #line:0de07bc
+        "Sorry, I'm in a hurry..."\n(Does Aunn changes under the full moon turn like Kagerou too?) #line:0de07bc
         <<lEnemyName Kagerou>>
-        「你的时间有这么值钱吗！」 #line:0ec7798
+        "Is your time worth that much!" #line:0ec7798
     <<elseif getPlayerId() == "Marisa">>
         <<lPlayerName>>
-        「毛绒绒的犬系少女不是时下最流行的吗？还是保持吧~」 #line:0668b2a
+        "Isn't a furry dog girl the most popular thing nowadays? Keep on and keeping on~" #line:0668b2a
         <<lEnemyName Kagerou>>
-        「不是犬系是狼系啦！」 #line:0d0e5fe
+        "Not dog, wolf!" #line:0d0e5fe
     <<elseif getPlayerId() == "Sakuya">>
         <<lPlayerName>>
-        「可爱的毛绒绒狼人吗……也许大小姐对狼人的看法会因此改变」 #line:048e49c
+        "Cute furry werewolf? ...... Maybe Missy's view of werewolves will change because of this" #line:048e49c
         <<lEnemyName Kagerou>>
-        「是狼女啦！」 #line:0db19aa
+        "Wolf girl, alright?" #line:0db19aa
     <<endif>>
 ===

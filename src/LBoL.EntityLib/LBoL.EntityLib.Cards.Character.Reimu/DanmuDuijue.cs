@@ -44,7 +44,7 @@ public sealed class DanmuDuijue : Card
 		yield return BuffAction<Reflect>(Value1);
 		if (Battle.Player.HasStatusEffect<Reflect>())
 		{
-			Battle.Player.GetStatusEffect<Reflect>().Gun = (IsUpgraded ? Config.GunNameBurst : Config.GunName);
+			Battle.Player.GetStatusEffect<Reflect>().Gun = (IsUpgraded ? "弹幕对决B" : "弹幕对决");
 		}
 	}
 }

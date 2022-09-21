@@ -8,7 +8,6 @@ public enum StationType
 	Supply,
 	Gap,
 	Shop,
-	Unknown,
 	Adventure,
 	Entry,
 	Select,

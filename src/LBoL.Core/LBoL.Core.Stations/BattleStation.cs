@@ -1,10 +1,11 @@
+using LBoL.Core.SaveData;
 using LBoL.Core.Units;
 
 namespace LBoL.Core.Stations;
 
 public abstract class BattleStation : Station
 {
-	public EnemyGroupEntry EnemyGroupEntry { get; set; }
+	public EnemyGroupEntry EnemyGroupEntry { get; internal set; }
 
 	public EnemyGroup EnemyGroup { get; private set; }
 
@@ -13,7 +14,7 @@ public abstract class BattleStation : Station
 		Status = StationStatus.Battle;
 	}
 
-	public abstract EnemyGroupEntry GetEnemyGroupEntry();
+	protected abstract EnemyGroupEntry GetEnemyGroupEntry();
 
 	public virtual void GenerateRewards()
 	{
@@ -26,5 +27,14 @@ public abstract class BattleStation : Station
 			EnemyGroupEntry enemyGroupEntry = (EnemyGroupEntry = GetEnemyGroupEntry());
 		}
 		EnemyGroup = EnemyGroupEntry.Generate(GameRun);
+	}
+
+	internal override StationRecord GenerateRecord()
+	{
+		return new StationRecord
+		{
+			Type = Type,
+			EnemyGroup = EnemyGroupEntry.Id
+		};
 	}
 }

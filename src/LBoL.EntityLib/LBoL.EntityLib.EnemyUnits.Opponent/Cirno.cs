@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using JetBrains.Annotations;
-using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Randoms;
@@ -35,12 +34,11 @@ public sealed class Cirno : EnemyUnit
 	protected override void OnEnterBattle(BattleController battle)
 	{
 		DefendCountDown = 2;
-		ReactBattleEvent(battle.BattleStarted, OnBattleStarted);
 	}
 
-	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
+	public override void OnSpawn(EnemyUnit spawner)
 	{
-		yield return PerformAction.Chat(this, "Chat.NotReady".Localize(), 4f, 1f);
+		React(new ApplyStatusEffectAction<MirrorImage>(this));
 	}
 
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()

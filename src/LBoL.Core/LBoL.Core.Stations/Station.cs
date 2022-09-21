@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using LBoL.Core.Attributes;
 using LBoL.Core.Cards;
+using LBoL.Core.SaveData;
 using UnityEngine;
 
 namespace LBoL.Core.Stations;
@@ -104,7 +105,7 @@ public abstract class Station
 		{
 			Debug.LogError("GenerateEnemyRewards invoked while already has rewards");
 		}
-		int money = GameRun.StationRng.NextInt(GlobalConfig.EnemyStationMoney[0], GlobalConfig.EnemyStationMoney[1]);
+		int money = ((Act == 3) ? GameRun.StationRng.NextInt(GlobalConfig.EliteStationMoney[0], GlobalConfig.EliteStationMoney[1]) : GameRun.StationRng.NextInt(GlobalConfig.EnemyStationMoney[0], GlobalConfig.EnemyStationMoney[1]));
 		int money2 = GameRun.ModifyMoneyReward(money);
 		AddRewards(StationReward.CreateMoney(money2), Stage.GetEnemyCardReward());
 		GameRun.StationRewardGenerating.Execute(new StationEventArgs
@@ -214,7 +215,6 @@ public abstract class Station
 			StationType.Shop => new ShopStation(), 
 			StationType.Adventure => new AdventureStation(), 
 			StationType.Boss => new BossStation(), 
-			StationType.Unknown => new UnknownStation(), 
 			StationType.BattleAdvTest => new SelectDebugContentStation(), 
 			StationType.Entry => new EntryStation(), 
 			StationType.Select => new SelectStation(), 
@@ -246,4 +246,6 @@ public abstract class Station
 	{
 		Status = StationStatus.Finished;
 	}
+
+	internal abstract StationRecord GenerateRecord();
 }

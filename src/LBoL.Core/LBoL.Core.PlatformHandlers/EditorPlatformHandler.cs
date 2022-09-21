@@ -15,6 +15,11 @@ public sealed class EditorPlatformHandler : PlatformHandler
 	{
 	}
 
+	public override Locale GetDefaultLocale()
+	{
+		return Locale.ZhHans;
+	}
+
 	public override string GetUserName()
 	{
 		return "EditorTestUser";

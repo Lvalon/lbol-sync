@@ -11,29 +11,22 @@ namespace LBoL.EntityLib.StatusEffects.Enemy;
 
 public sealed class InfinityGemsSe : StatusEffect
 {
-	private bool _done;
-
 	protected override void OnAdded(Unit unit)
 	{
-		_done = false;
 		ReactOwnerEvent(Owner.TurnStarted, OnOwnerTurnStarted);
 		React(FirstGain(unit));
 	}
 
 	private IEnumerable<BattleAction> OnOwnerTurnStarted(UnitEventArgs args)
 	{
-		if (!_done)
-		{
-			NotifyActivating();
-			List<Card> list = new List<Card>();
-			list.AddRange(Battle.DrawZone);
-			list.AddRange(Battle.DiscardZone);
-			list.AddRange(Battle.HandZone);
-			Card[] exileCards = list.SampleMany(list.Count / 2, GameRun.EnemyBattleRng);
-			yield return PerformAction.Animation(Owner, "shoot3", 0.5f, "FingerSnap", 0.3f);
-			yield return new ExileManyCardAction(exileCards);
-			_done = true;
-		}
+		NotifyActivating();
+		List<Card> list = new List<Card>();
+		list.AddRange(Battle.DrawZone);
+		list.AddRange(Battle.DiscardZone);
+		list.AddRange(Battle.HandZone);
+		Card[] exileCards = list.SampleMany(list.Count / 2, GameRun.EnemyBattleRng);
+		yield return PerformAction.Animation(Owner, "shoot3", 0.5f, "FingerSnap", 0.3f);
+		yield return new ExileManyCardAction(exileCards);
 	}
 
 	private IEnumerable<BattleAction> FirstGain(Unit unit)

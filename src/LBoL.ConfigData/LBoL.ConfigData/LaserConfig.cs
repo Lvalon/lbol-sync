@@ -58,6 +58,12 @@ public sealed class LaserConfig
 		this.GrazeSfx = GrazeSfx;
 	}
 
+	public static IReadOnlyList<LaserConfig> AllConfig()
+	{
+		ConfigDataManager.Initialize();
+		return Array.AsReadOnly(_data);
+	}
+
 	public static LaserConfig FromName(string Name)
 	{
 		ConfigDataManager.Initialize();

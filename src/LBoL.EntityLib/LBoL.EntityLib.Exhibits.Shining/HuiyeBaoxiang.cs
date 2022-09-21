@@ -5,7 +5,6 @@ using LBoL.Core;
 using LBoL.Core.Battle.Interactions;
 using LBoL.Core.Cards;
 using LBoL.Core.Units;
-using LBoL.EntityLib.Cards.Other.Misfortune;
 
 namespace LBoL.EntityLib.Exhibits.Shining;
 

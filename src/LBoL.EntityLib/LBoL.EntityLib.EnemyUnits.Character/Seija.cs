@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
+using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
@@ -23,13 +24,32 @@ public sealed class Seija : EnemyUnit
 		BuffAndClear
 	}
 
+	private List<Type> lastThree = new List<Type>
+	{
+		typeof(InfinityGemsSe),
+		typeof(SakuraWandSe),
+		typeof(HolyGrailSe)
+	};
+
 	private MoveType Next { get; set; }
+
+	private int ShendengLevel
+	{
+		get
+		{
+			if (Difficulty == GameDifficulty.Lunatic)
+			{
+				return 3;
+			}
+			return 2;
+		}
+	}
 
 	private int ItemCount { get; set; }
 
-	private int MultiShootDamage => 4;
+	private int MultiShootDamage => 5;
 
-	private int ShootAccuracyDamage => 20;
+	private int ShootAccuracyDamage => 24;
 
 	private int BigRoundCount { get; set; }
 
@@ -56,16 +76,14 @@ public sealed class Seija : EnemyUnit
 	private IEnumerable<BattleAction> StartActions()
 	{
 		yield return PerformAction.Spell(this, "天下翻覆");
-		PlayerUnit player = Battle.Player;
-		int? duration = 2;
-		yield return new ApplyStatusEffectAction<Weak>(player, null, duration, null, null, 0.2f, startAutoDecreasing: false);
-		PlayerUnit player2 = Battle.Player;
-		duration = 2;
-		yield return new ApplyStatusEffectAction<Fragil>(player2, null, duration, null, null, 0.2f, startAutoDecreasing: false);
-		PlayerUnit player3 = Battle.Player;
-		duration = 2;
-		yield return new ApplyStatusEffectAction<Vulnerable>(player3, null, duration, null, null, 0.2f, startAutoDecreasing: false);
-		yield return new ApplyStatusEffectAction<MadokaBowSe>(this, (GameRun.Difficulty == GameDifficulty.Lunatic) ? 3 : 2);
+		if (EnemyMoveRng.NextInt(0, 1) == 0)
+		{
+			yield return new ApplyStatusEffectAction<ShendengSe>(this, ShendengLevel);
+		}
+		else
+		{
+			yield return new ApplyStatusEffectAction<MadokaBowSe>(this, 2);
+		}
 	}
 
 	private IEnumerable<BattleAction> BuffAndClear()
@@ -81,6 +99,16 @@ public sealed class Seija : EnemyUnit
 		switch (ItemCount)
 		{
 		case 1:
+			if (HasStatusEffect<MadokaBowSe>())
+			{
+				yield return new ApplyStatusEffectAction<ShendengSe>(this, ShendengLevel);
+			}
+			else
+			{
+				yield return new ApplyStatusEffectAction<MadokaBowSe>(this, 2);
+			}
+			break;
+		case 2:
 		{
 			int value = GameRun.Difficulty switch
 			{
@@ -93,20 +121,19 @@ public sealed class Seija : EnemyUnit
 			yield return new ApplyStatusEffectAction<QiannianShenqiSe>(target, null, null, null, limit);
 			break;
 		}
-		case 2:
-			yield return new ApplyStatusEffectAction<InfinityGemsSe>(this);
-			break;
 		case 3:
-			yield return new ApplyStatusEffectAction<SakuraWandSe>(this);
-			yield return new ApplyStatusEffectAction<HolyGrailSe>(this);
+			lastThree.Shuffle(EnemyMoveRng);
+			yield return new ApplyStatusEffectAction(lastThree[0], this);
+			break;
+		case 4:
+			yield return new ApplyStatusEffectAction(lastThree[1], this);
+			break;
+		case 5:
+			yield return new ApplyStatusEffectAction(lastThree[2], this);
+			break;
+		case 6:
 			yield return new ApplyStatusEffectAction<DragonBallSe>(this);
 			break;
-		default:
-		{
-			int bigRoundCount = BigRoundCount + 1;
-			BigRoundCount = bigRoundCount;
-			break;
-		}
 		}
 		int itemCount = ItemCount + 1;
 		ItemCount = itemCount;
@@ -114,8 +141,20 @@ public sealed class Seija : EnemyUnit
 		BigRoundCount = itemCount;
 	}
 
+	private IEnumerable<BattleAction> PlayerLose()
+	{
+		yield return PerformAction.Spell(this, "实现愿望");
+		yield return PerformAction.Animation(this, "shoot3", 0.5f, "FingerSnap", 0.3f);
+		yield return new ForceKillAction(this, Battle.Player);
+	}
+
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()
 	{
+		if (HasStatusEffect<DragonBallSe>())
+		{
+			yield return new SimpleEnemyMove(Intention.SpellCard(GetSpellCardName(null, 5)), PlayerLose());
+			yield break;
+		}
 		int attackTimes = ((!HasStatusEffect<SakuraWandSe>()) ? 1 : 2);
 		switch (Next)
 		{

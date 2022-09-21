@@ -8,6 +8,7 @@ using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 using LBoL.EntityLib.EnemyUnits.Normal;
+using LBoL.EntityLib.Exhibits.Adventure;
 using LBoL.EntityLib.StatusEffects.Enemy;
 
 namespace LBoL.EntityLib.EnemyUnits.Character;
@@ -42,6 +43,17 @@ public sealed class Yuyuko : EnemyUnit
 		CountDown = ((GameRun.Difficulty == GameDifficulty.Lunatic) ? 1 : 2);
 		ShootCount = 1;
 		DebuffCount = 2;
+		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
+	}
+
+	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
+	{
+		if (GameRun.ExtraFlags.Contains("YoumuMooncake"))
+		{
+			SadinYuebing sadinYuebing = Library.CreateExhibit<SadinYuebing>();
+			string content = string.Format("Chat.YuyukoMooncake".Localize(), sadinYuebing.Name);
+			yield return PerformAction.Chat(this, content, 3f, 1f);
+		}
 	}
 
 	private IEnumerable<BattleAction> DefendBuff()

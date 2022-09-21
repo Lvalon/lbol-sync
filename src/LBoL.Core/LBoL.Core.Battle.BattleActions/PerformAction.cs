@@ -50,6 +50,10 @@ public class PerformAction : SimpleAction
 		public float ChatTime { get; set; }
 
 		public float Delay { get; set; }
+
+		public float OccupationTime { get; set; }
+
+		public bool Talk { get; set; }
 	}
 
 	public sealed class SpellArgs : PerformArgs
@@ -90,6 +94,13 @@ public class PerformAction : SimpleAction
 		public Unit Source { get; set; }
 
 		public string PopContent { get; set; }
+	}
+
+	public sealed class DoremyArgs : PerformArgs
+	{
+		public int DoremyLevel { get; set; }
+
+		public bool DoremyShow { get; set; }
 	}
 
 	public enum EffectBehavior
@@ -139,14 +150,16 @@ public class PerformAction : SimpleAction
 		});
 	}
 
-	public static PerformAction Chat(Unit source, string content, float chatTime, float delay = 0f)
+	public static PerformAction Chat(Unit source, string content, float chatTime, float delay = 0f, float occupationTime = 0f, bool talk = true)
 	{
 		return new PerformAction(new ChatArgs
 		{
 			Source = source,
 			Content = content,
 			ChatTime = chatTime,
-			Delay = delay
+			Delay = delay,
+			OccupationTime = occupationTime,
+			Talk = talk
 		});
 	}
 
@@ -189,6 +202,15 @@ public class PerformAction : SimpleAction
 		{
 			Source = source,
 			PopContent = popContent
+		});
+	}
+
+	public static PerformAction Doremy(int doremyLevel, bool doremyShow)
+	{
+		return new PerformAction(new DoremyArgs
+		{
+			DoremyLevel = doremyLevel,
+			DoremyShow = doremyShow
 		});
 	}
 }

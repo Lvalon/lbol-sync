@@ -3,7 +3,6 @@ using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
-using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
 using UnityEngine;
@@ -46,15 +45,17 @@ public sealed class BladePower : Card
 			if (Zone != CardZone.Hand)
 			{
 				Debug.LogWarning(Name + " is not in hand.");
-				yield break;
 			}
-			yield return BuffAction<Firepower>(Value1);
-			yield return new ExileCardAction(this);
+			else
+			{
+				SetTurnCost(Mana);
+			}
 		}
+		yield break;
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return new DrawManyCardAction(Value2);
+		yield return BuffAction<Firepower>(Value1);
 	}
 }

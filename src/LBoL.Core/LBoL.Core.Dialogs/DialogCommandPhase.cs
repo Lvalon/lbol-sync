@@ -4,7 +4,7 @@ public class DialogCommandPhase : DialogPhase
 {
 	public string Text { get; }
 
-	public DialogCommandPhase(string text)
+	internal DialogCommandPhase(string text)
 	{
 		Text = text;
 	}

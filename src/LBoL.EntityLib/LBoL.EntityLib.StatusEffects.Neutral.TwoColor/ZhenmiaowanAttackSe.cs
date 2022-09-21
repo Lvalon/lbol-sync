@@ -1,8 +1,6 @@
 using System.Collections.Generic;
-using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
-using LBoL.Core.Attributes;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
@@ -15,9 +13,7 @@ public sealed class ZhenmiaowanAttackSe : StatusEffect
 {
 	public ManaGroup Mana => ManaGroup.Anys(1);
 
-	[LocalizeProperty(IsDecorated = true)]
-	[UsedImplicitly]
-	private string ExtraDescription { get; set; }
+	private string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
 
 	protected override string GetBaseDescription()
 	{

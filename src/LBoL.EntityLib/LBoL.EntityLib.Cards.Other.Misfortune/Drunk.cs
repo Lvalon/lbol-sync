@@ -15,7 +15,7 @@ public sealed class Drunk : Card
 
 	protected override void OnEnterBattle(BattleController battle)
 	{
-		Count = Battle.TurnCardHistory.Count;
+		Count = Battle.TurnCardUsageHistory.Count;
 		NotifyChanged();
 		HandleBattleEvent(Battle.CardUsed, OnCardUsed);
 		HandleBattleEvent(Battle.Player.TurnEnded, OnTurnEnded);
@@ -23,7 +23,7 @@ public sealed class Drunk : Card
 
 	private void OnCardUsed(CardUsingEventArgs args)
 	{
-		Count = Battle.TurnCardHistory.Count;
+		Count = Battle.TurnCardUsageHistory.Count;
 		NotifyChanged();
 	}
 

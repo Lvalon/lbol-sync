@@ -1,8 +1,5 @@
-using System.Collections.Generic;
-using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Randoms;
-using LBoL.Core.Stations;
 using LBoL.EntityLib.Adventures;
 using LBoL.EntityLib.Exhibits;
 
@@ -12,40 +9,6 @@ public abstract class NormalStageBase : Stage
 {
 	protected NormalStageBase()
 	{
-		UnknownStationPool = new RepeatableRandomPool<StationType>
-		{
-			{
-				StationType.Adventure,
-				80f
-			},
-			{
-				StationType.Enemy,
-				10f
-			},
-			{
-				StationType.EliteEnemy,
-				10f
-			},
-			{
-				StationType.Supply,
-				3f
-			},
-			{
-				StationType.Shop,
-				5f
-			}
-		};
-		EnemyPowerRewards = new Dictionary<EnemyType, int>
-		{
-			[EnemyType.Normal] = 5,
-			[EnemyType.Elite] = 10,
-			[EnemyType.Boss] = 50
-		};
-		StationPowerRewards = new Dictionary<StationType, int>
-		{
-			[StationType.Enemy] = 10,
-			[StationType.EliteEnemy] = 30
-		};
 		EnemyPoolAct1 = new UniqueRandomPool<string>(fallback: true) { "11" };
 		EnemyPoolAct2 = new UniqueRandomPool<string>(fallback: true) { "14" };
 		EnemyPoolAct3 = new UniqueRandomPool<string>(fallback: true) { "17" };

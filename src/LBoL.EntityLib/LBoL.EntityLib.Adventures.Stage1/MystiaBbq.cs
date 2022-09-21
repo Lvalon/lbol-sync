@@ -1,4 +1,5 @@
 using System;
+using JetBrains.Annotations;
 using LBoL.Core;
 using LBoL.Core.Adventures;
 
@@ -13,5 +14,12 @@ public sealed class MystiaBbq : Adventure
 		{
 			return (gameRun.Player.MaxHp - gameRun.Player.Hp >= 20 || gameRun.Player.Power < gameRun.Player.MaxPower) ? 1 : 0;
 		}
+	}
+
+	[RuntimeCommand("commitCrime", "")]
+	[UsedImplicitly]
+	public void CommitCrime()
+	{
+		GameRun.ExtraFlags.Add("MystiaSin");
 	}
 }

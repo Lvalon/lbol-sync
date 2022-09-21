@@ -64,8 +64,8 @@ public class NazrinDetectPanel : UiAdventurePanel<NazrinDetect>
 		yield return new WaitForSeconds(0.5f);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("roll", "")]
+	[UsedImplicitly]
 	public IEnumerator Roll(int resultIndex)
 	{
 		pointer.transform.DORotate(new Vector3(0f, 0f, 3630 + resultIndex * 60), 4f, RotateMode.FastBeyond360).From(Vector3.zero);

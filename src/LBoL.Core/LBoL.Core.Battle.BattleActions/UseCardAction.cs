@@ -73,7 +73,6 @@ public sealed class UseCardAction : BattleAction
 				Card card = Args.Card;
 				card.PlayInTriggered = card.Triggered;
 				Battle.MoveCardToPlayArea(card);
-				Battle.RecordCardUsage(card);
 				int? moneyCost = card.Config.MoneyCost;
 				if (moneyCost.HasValue)
 				{
@@ -107,6 +106,10 @@ public sealed class UseCardAction : BattleAction
 			{
 				Battle.React(battleAction, null, ActionCause.CardUse);
 			}
+		});
+		yield return CreatePhase("Record", () =>
+		{
+			Battle.RecordCardUsage(Args.Card);
 		});
 		yield return CreateEventPhase("CardUsed", Args, Battle.CardUsed);
 	}

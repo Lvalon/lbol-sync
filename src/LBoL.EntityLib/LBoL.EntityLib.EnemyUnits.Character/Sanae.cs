@@ -49,7 +49,6 @@ public sealed class Sanae : EnemyUnit
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
 	{
-		yield return PerformAction.Chat(this, "Chat.PerformNotPerfect".Localize(), 3f, 1f);
 		yield return new ApplyStatusEffectAction<Curiosity>(this, (Difficulty != GameDifficulty.Lunatic) ? 1 : 2);
 		yield return new ApplyStatusEffectAction<Amulet>(this, 3);
 	}

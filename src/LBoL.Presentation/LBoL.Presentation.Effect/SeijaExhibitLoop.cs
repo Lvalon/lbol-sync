@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using JetBrains.Annotations;
 using LBoL.Base.Extensions;
 using LBoL.Core.StatusEffects;
@@ -15,6 +16,8 @@ public class SeijaExhibitLoop : MonoBehaviour
 
 	[SerializeField]
 	private Material particleMaterial;
+
+	private readonly Dictionary<string, GameObject> _particleDic = new Dictionary<string, GameObject>();
 
 	private void Start()
 	{
@@ -36,6 +39,16 @@ public class SeijaExhibitLoop : MonoBehaviour
 				mainTexture = sprite2.texture
 			};
 			gameObject.SetActive(value: true);
+			_particleDic.Add(effect.Id, gameObject);
 		}
+	}
+
+	public GameObject GetParticle(string id)
+	{
+		if (_particleDic.TryGetValue(id, out var value))
+		{
+			return value.GetComponentInChildren<ParticleSystem>().gameObject;
+		}
+		return null;
 	}
 }

@@ -37,11 +37,13 @@ public sealed class XuanwuRavine : NormalStageBase
 		};
 		EliteEnemyPool = new UniqueRandomPool<string>(fallback: true)
 		{
+			"Nitori",
 			"Youmu",
 			"Kokoro"
 		};
 		BossPool = new RepeatableRandomPool<string>
 		{
+			"Long",
 			"Tianzi",
 			"Yuyuko"
 		};

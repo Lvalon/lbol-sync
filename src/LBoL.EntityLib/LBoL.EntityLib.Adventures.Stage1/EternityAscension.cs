@@ -35,8 +35,8 @@ public sealed class EternityAscension : Adventure
 		storage.SetValue("$card2", array[1].Id);
 	}
 
-	[UsedImplicitly]
 	[RuntimeCommand("morphCards", "")]
+	[UsedImplicitly]
 	public IEnumerator MorphCards(string description)
 	{
 		List<Card> deck = GameRun.BaseDeckWithOutUnremovable.Where((Card c) => c.CardType != CardType.Misfortune && c.CardType != CardType.Status).ToList();
