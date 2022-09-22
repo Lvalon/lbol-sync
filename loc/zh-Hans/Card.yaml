@@ -51,33 +51,6 @@ YinyangCard:
     获得 {Shield} 点|护盾|。
   FlavorText: 玉造魅须丸会提供售后服务。
 
-LingfuHuti:
-  Name: 灵符护体
-  Description: |-
-    获得 {Block} 点|格挡|。
-    将一张|神域札|加入手中。
-  UpgradedDescription: |-
-    获得 {Shield} 点|护盾|。
-    将一张|神域札|加入手中。
-  FlavorText: 叠个护盾，过。
-
-Jinfuzhen:
-  Name: 紧缚阵
-  Description: |-
-    造成 {Damage} 点伤害。
-    如果{PlayerName}拥有|护盾|，施加 {Value1} 回合|易伤|。
-  FlavorText: 只要不去尝试逃跑，这个招式并没有看起来这么强大。
-
-JingshenYishi:
-  Name: 净身仪式
-  Description: |-
-    获得 {Block} 点|格挡|。
-    |放逐|一张随机的手牌。
-  UpgradedDescription: |-
-    获得 {Block} 点|格挡|。
-    选择一张手牌|放逐|。
-  FlavorText: 与铜臭绝缘的巫女好像没有这么做的必要。
-
 ShengtianKick:
   Name: 升天脚
   Description: |-
@@ -108,6 +81,33 @@ WunvKongwu:
     抽 {Value2} 张牌。
   FlavorText: 在家请勿模仿（幽灵除外）。
 
+LingfuHuti:
+  Name: 灵符护体
+  Description: |-
+    获得 {Block} 点|格挡|。
+    将一张|神域札|加入手中。
+  UpgradedDescription: |-
+    获得 {Shield} 点|护盾|。
+    将一张|神域札|加入手中。
+  FlavorText: 叠个护盾，过。
+
+Jinfuzhen:
+  Name: 紧缚阵
+  Description: |-
+    造成 {Damage} 点伤害。
+    如果{PlayerName}拥有|护盾|，施加 {Value1} 回合|易伤|。
+  FlavorText: 只要不去尝试逃跑，这个招式并没有看起来这么强大。
+
+JingshenYishi:
+  Name: 净身仪式
+  Description: |-
+    获得 {Block} 点|格挡|。
+    |放逐|一张随机的手牌。
+  UpgradedDescription: |-
+    获得 {Block} 点|格挡|。
+    选择一张手牌|放逐|。
+  FlavorText: 与铜臭绝缘的巫女好像没有这么做的必要。
+
 YinyangBaoyu:
   Name: 阴阳宝玉
   Description: |-
@@ -115,10 +115,66 @@ YinyangBaoyu:
     将一张|阴阳玉|加入手中。
   FlavorText: 成功命中的话会捕捉到野生的小妖怪吗？
 
-TwoBalls:
-  Name: 平衡之玉
-  Description: 将 {Value1} 张|阴阳玉|加入手中。
-  FlavorText: 无极生太极，太极生两仪。
+ReimuWeiyan:
+  Name: 真正的威严
+  Description: 对所有敌人施加 {Value1} 回合|虚弱|。
+
+ZhujiThreeGod:
+  Name: 住吉三神
+  Description: |-
+    抽 {Value1} 张牌。
+    抽到每张攻击牌获得 {Value2} 点|暂得火力|，每张防御牌获得 {Value2} 点|暂得灵力|。
+
+OverJingjie:
+  Name: 境界上空
+  Description: 从 {Value1} 张随机的攻击牌中选择一张加入手中，它|暂塑|为{Mana}。
+
+SmallPanding:
+  Name: 小型判定
+  Description: |-
+    获得 {Value1} 层|闪避|。
+    受到 {Value2} 回合|易伤|。
+  FlavorText: 「只要打不中判定点就没有什么大不的！」
+
+Zhuizongfu:
+  Name: 追踪符
+  Description: |-
+    随机对敌人造成 {Damage} 点伤害 {Value1} 次。
+    如果{PlayerName}拥有|护盾|，获得 {Mana} 。
+
+FengyinYaomo:
+  Name: 龙杀阵
+  Description: |-
+    造成 {Damage} 点伤害。
+    施加 {Value1} 回合的|虚弱|和|易伤|。
+
+DanmuDuijue:
+  Name: 弹幕对决
+  Description: |-
+    获得 {Block} 点|格挡|。
+    获得 {Value1} 点|反射|。
+    本牌亦受|火力|加成。
+  UpgradedDescription: |-
+    获得 {Shield} 点|护盾|。
+    获得 {Value1} 点|反射|。
+    本牌亦受|火力|加成。
+  FlavorText: 符卡规则从未收取过版权费，也许这就是「互联网精神」吧。
+
+ReverseJiejie:
+  Name: 逆转结界
+  Description: 当{PlayerName}失去一个正面效果时，获得 {Value1} 点|护盾|。
+
+Changzhizhen:
+  Name: 常置阵
+  Description: |-
+    |保留时：|对随机敌人造成 {Value1} 点伤害。
+    |手牌中：|当{PlayerName}失去一个正面效果时，伤害提高 {Value2} 点。
+
+ReimuLucky:
+  Name: 吉签开运
+  Description: |-
+    获得 {Value1} 层|护身符|。
+    获得 {Value2} 点<sprite="Point" name="Gold">。
 
 ShensheRichang:
   Name: 神社日常
@@ -127,11 +183,10 @@ ShensheRichang:
     将所有|格挡|转换为等量的|护盾|。
   FlavorText: 今天是休息的日子哦。
 
-Changzhizhen:
-  Name: 常置阵
-  Description: |-
-    打出后本牌伤害提高 {Value2} 点。
-    |保留时：|对随机敌人造成 {Value1} 点伤害。
+TwoBalls:
+  Name: 平衡之玉
+  Description: 将 {Value1} 张|阴阳玉|加入手中。
+  FlavorText: 无极生太极，太极生两仪。
 
 MingzhuAntou:
   Name: 明珠暗投
@@ -154,51 +209,6 @@ JiejieAttack:
     如果{PlayerName}拥有|护盾|，造成|护盾|值的伤害。
   FlavorText: 最强拒绝型结界，能用来阻挡弹幕的也能用来打脸。
 
-ReimuWeiyan:
-  Name: 真正的威严
-  Description: 对所有敌人施加 {Value1} 回合|虚弱|。
-
-ZhujiThreeGod:
-  Name: 住吉三神
-  Description: |-
-    抽 {Value1} 张牌。
-    抽到每张攻击牌获得 {Value2} 点|暂得火力|，每张防御牌获得 {Value2} 点|暂得灵力|。
-
-OverJingjie:
-  Name: 境界上空
-  Description: 从 {Value1} 张随机的攻击牌中选择一张加入手中，它|暂塑|为{Mana}。
-
-Zhuizongfu:
-  Name: 追踪符
-  Description: |-
-    随机对敌人造成 {Damage} 点伤害 {Value1} 次。
-    如果{PlayerName}拥有|护盾|，获得 {Mana} 。
-
-FengyinYaomo:
-  Name: 龙杀阵
-  Description: |-
-    造成 {Damage} 点伤害。
-    施加 {Value1} 回合的|虚弱|和|易伤|。
-
-DanmuDuijue:
-  Name: 弹幕对决
-  Description: |-
-    获得 {Block} 点|格挡|。
-    获得 {Value1} 点|反射|。
-    本牌亦受|火力|加成。
-  FlavorText: 符卡规则从未收取过版权费，也许这就是「互联网精神」吧。
-
-SmallPanding:
-  Name: 小型判定
-  Description: |-
-    获得 {Value1} 层|闪避|。
-    受到 {Value2} 回合|易伤|。
-  FlavorText: 「只要打不中判定点就没有什么大不的！」
-
-YakongShield:
-  Name: 倒转结界
-  Description: 当{PlayerName}失去一个正面效果时，获得 {Value1} 点|护盾|。
-
 YakongDianxue:
   Name: 亚空点穴
   Description: |-
@@ -206,16 +216,11 @@ YakongDianxue:
     当{PlayerName}失去一个正面效果时，从弃牌堆回到手中。
   FlavorText: 来自背后的攻击。
 
-ReimuLucky:
-  Name: 吉签开运
-  Description: |-
-    获得 {Value1} 层|护身符|。
-    获得 {Value2} 点<sprite="Point" name="Gold">。
-
 QinggeManwu:
   Name: 清歌曼舞
-  Description: |-
-    抽 {Value1} 张牌，|升级|它们直到本场战斗结束；
+  Description: 抽 {Value1} 张牌，|升级|它们直到本场战斗结束。
+  UpgradedDescription: |-
+    抽 {Value1} 张牌，|升级|它们直到本场战斗结束。
     抽到每张已|升级|的牌获得 {Value2} 点|护盾|。
   FlavorText: 灵梦微步，罗袜生尘。
 
@@ -224,6 +229,30 @@ YinyangXueyin:
   Description: |-
     失去 {Value2} 点生命。
     打出|阴阳玉|后获得 {Value1} 点|暂得火力|和|暂得灵力|。
+
+EvilTuiZhi:
+  Name: 妖邪退治
+  Description: 这个回合内的下 {Value1} 张攻击牌造成双倍伤害。
+
+TaijiLiangyi:
+  Name: 太极生两仪
+  Description: '{PlayerName}的回合开始时，如果手中没有|阴阳玉|，将一张|阴阳玉|加入手中。'
+
+Wunvyu:
+  Name: 最凶恶的巫女玉
+  Description: |-
+    造成 {Damage} 点伤害 {Value1} 次。 
+    |手牌中：|抽牌阶段外每抽一张牌，伤害提高 {Value2} 。
+
+MomentPower:
+  Name: 刹那亚空穴
+  Description: 每当{PlayerName}获得|暂得火力|或|暂得灵力|时，其中 {Value1} 点转化为|火力|或|灵力|。
+
+ChuanyueJiejie:
+  Name: 穿越结界
+  Description: |-
+    获得 {Shield} 点|护盾|。
+    从|放逐区|选择一张牌移回手牌。
 
 HuanxiangTouying:
   Name: 幻想投影
@@ -237,15 +266,13 @@ HuanxiangTouying:
     这些卡牌的费用总数为一二三四五。
   FlavorText: 「────投影，开始。」
 
-ChuanyueJiejie:
-  Name: 穿越结界
-  Description: |-
-    获得 {Shield} 点|护盾|。
-    从|放逐区|选择一张牌移回手牌。
-
 OutInGap:
   Name: 出入境界
   Description: 从 {Value1} 张|p:完全随机|的卡牌中选择一张加入手中，它|暂塑|为{Mana}，具有|放逐|、|虚无|。
+
+BoliDajiejie:
+  Name: 博丽大结界
+  Description: 本场战斗中，{PlayerName}的|格挡|均会转化为等量的|护盾|。
 
 Jiangshen:
   Name: 降神修行
@@ -253,34 +280,6 @@ Jiangshen:
     本场战斗中，所有临时增加的牌将会|升级|。
     将 {Value1} 张|阴阳玉|加入手中。
   FlavorText: 「我向神明许愿，下一抽抽到『出入境界』——」
-
-BoliDajiejie:
-  Name: 博丽大结界
-  Description: 本场战斗中，{PlayerName}的|格挡|均会转化为等量的|护盾|。
-
-EvilTuiZhi:
-  Name: 妖邪退治
-  Description: 这个回合内的下 {Value1} 张攻击牌造成双倍伤害。
-
-MomentPower:
-  Name: 刹那亚空穴
-  Description: '{PlayerName}的|暂得火力|转化为等量的|火力|。'
-
-TaijiLiangyi:
-  Name: 太极生两仪
-  Description: '{PlayerName}的回合开始时，如果手中没有|阴阳玉|，将一张|阴阳玉|加入手中。'
-
-Wunvyu:
-  Name: 最凶恶的巫女玉
-  Description: |-
-    造成 {Damage} 点伤害 {Value1} 次。 
-    手牌中：抽牌阶段外每抽一张牌，伤害提高 {Value2} 。
-
-KuosanJiejie:
-  Name: 扩散结界
-  Description: |-
-    |每支付<sprite="ManaSprite" name="W">：|获得 {Block} 点|格挡|。
-    |每支付<sprite="ManaSprite" name="R">：|对所有敌人造成 {Damage} 点伤害。
 
 HuijuQiankun:
   Name: 汇聚乾坤
@@ -309,6 +308,12 @@ BoliPhantom:
   Name: 博丽幻影
   Description: 每|放逐|一张不是|封魔针|的牌，将一张|封魔针|加入手中，它|暂塑|为{Mana}。
 
+KuosanJiejie:
+  Name: 扩散结界
+  Description: |-
+    |每支付<sprite="ManaSprite" name="W">：|获得 {Block} 点|格挡|。
+    |每支付<sprite="ManaSprite" name="R">：|对所有敌人造成 {Damage} 点伤害。
+
 KuosanLingfu:
   Name: 扩散灵符
   Description: |-
@@ -329,7 +334,7 @@ Qingshan:
 AutoQumobang:
   Name: 暴走驱魔棒
   Description: |-
-    这张牌在手牌中时，回合开始时多抽 {Value1} 张牌。
+    |手牌中：|回合开始时多抽 {Value1} 张牌。
     生效 {Value2} 次后|放逐|自身。
   FlavorText: 「自主的驱魔棒正在抢夺巫女们的工作岗位。」——《文文新闻·经济版》
 
@@ -344,6 +349,7 @@ ReimuSakura:
   Name: 梦想樱花封印
   Description: |-
     对所有敌人造成 {Damage} 点伤害。
+    恢复 {Value1} 点生命值。
     |成长|：费用降低{Mana}。
 
 MarisaAttackB:
@@ -844,7 +850,8 @@ SakuyaDefenseRetain:
 
 GainKnife:
   Name: 星剑飞舞
-  Description: |-
+  Description: '{PlayerName}的回合开始时，将 {Value1} 张|飞刀|加入手中。'
+  UpgradedDescription: |-
     {PlayerName}的回合开始时，将 {Value1} 张|飞刀|加入手中。
     将 {Value2} 张|飞刀|加入手中。
 
@@ -951,6 +958,10 @@ ClockCorpse:
 StopTime:
   Name: 凝固时间
   Description: '{PlayerName}的回合结束时，剩余法力中随机的 {Value1} 点，不会流失。'
+
+DangerousMagician:
+  Name: 危险的魔术师
+  Description: TODO
 
 LunaDial:
   Name: 个人空间
@@ -2139,15 +2150,15 @@ Misfortune:
 
 YuyukoMisfortune:
   Name: 饿灵附身
-  Description: 手牌中：每当{PlayerName}打出一张牌，失去 {Value1} 点生命。
+  Description: '|手牌中：|每当{PlayerName}打出一张牌，失去 {Value1} 点生命。'
   FlavorText: 我常常在想，如果一个人失去了「死亡的能力」，他还能被算作人类吗？
 
 Drunk:
   Name: 醉酒
   Description: |-
-    手牌中：本回合只能打出 {Value1} 张牌。
+    |手牌中：|本回合只能打出 {Value1} 张牌。
     （已经打出 {Count} 张。）
-  NonbattleDescription: 手牌中：本回合只能打出 {Value1} 张牌。
+  NonbattleDescription: '|手牌中：|本回合只能打出 {Value1} 张牌。'
   FlavorText: 针对不满符卡规则的妖怪们，鬼们特地制定了「豪饮决斗」的规则，在幻想乡发扬传统酒桌文化。
 
 Zhukeling:

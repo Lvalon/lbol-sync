@@ -121,7 +121,8 @@ public sealed class BackgroundDancers : Adventure
 	[UsedImplicitly]
 	public IEnumerator SelectOption(int index)
 	{
-		switch (_optionIndices[index - 1])
+		int selected = _optionIndices[index - 1];
+		switch (selected)
 		{
 		case 0:
 			ForMoney();
@@ -160,14 +161,23 @@ public sealed class BackgroundDancers : Adventure
 		Storage.SetValue("$option2Dialogue", _optionDialogues[_optionIndices[1]]);
 		Storage.SetValue("$option3", _optionTitles[_optionIndices[2]]);
 		Storage.SetValue("$option3Dialogue", _optionDialogues[_optionIndices[2]]);
-		toolCards = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.EliteCard, OwnerWeightTable.Valid, CardTypeWeightTable.OnlyTool), 2);
-		Storage.SetValue("$reward2Rare", toolCards[0].Id);
-		Storage.SetValue("$reward2Rare2", toolCards[1].Id);
-		exhibitReward = Stage.GetEliteEnemyExhibit();
-		Storage.SetValue("$IsSentinel", exhibitReward.Config.IsSentinel);
-		Storage.SetValue("$reward5Exhibit", exhibitReward.Config.Id);
-		abilityCard = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(CardTypeWeightTable.OnlyAbility), 1);
-		Storage.SetValue("$reward6Ability", abilityCard[0].Config.Id);
+		if (selected == 1)
+		{
+			toolCards = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.EliteCard, OwnerWeightTable.Valid, CardTypeWeightTable.OnlyTool), 2);
+			Storage.SetValue("$reward2Rare", toolCards[0].Id);
+			Storage.SetValue("$reward2Rare2", toolCards[1].Id);
+		}
+		if (selected == 4)
+		{
+			exhibitReward = Stage.GetEliteEnemyExhibit();
+			Storage.SetValue("$IsSentinel", exhibitReward.Config.IsSentinel);
+			Storage.SetValue("$reward5Exhibit", exhibitReward.Config.Id);
+		}
+		if (selected == 5)
+		{
+			abilityCard = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(CardTypeWeightTable.OnlyAbility), 1);
+			Storage.SetValue("$reward6Ability", abilityCard[0].Config.Id);
+		}
 		Storage.SetValue("$tip2Rare", 0f);
 		Storage.SetValue("$tip5Exhibit", 0f);
 		Storage.SetValue("$tip6Ability", 0f);

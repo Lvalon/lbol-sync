@@ -14,9 +14,33 @@ namespace LBoL.Core;
 
 public static class Localization
 {
+	private sealed class UppercaseFirstLetterHumanizer : IHumanizer
+	{
+		public string Humanize(string input)
+		{
+			if (input.Length > 0 && char.IsLower(input[0]))
+			{
+				return char.ToUpper(input[0]) + input[1..];
+			}
+			return input;
+		}
+	}
+
 	private static readonly Dictionary<string, object> LocalizationTable = new Dictionary<string, object>();
 
 	private static readonly Dictionary<string, string> FailureTable = new Dictionary<string, string>();
+
+	private static readonly Dictionary<Locale, IHumanizer> HumanizerTable = new Dictionary<Locale, IHumanizer>
+	{
+		{
+			Locale.En,
+			new UppercaseFirstLetterHumanizer()
+		},
+		{
+			Locale.Ru,
+			new UppercaseFirstLetterHumanizer()
+		}
+	};
 
 	public static Locale CurrentLocale { get; private set; } = Locale.ZhHans;
 
@@ -316,7 +340,7 @@ public static class Localization
 		}
 		if (!decorate)
 		{
-			return new FaultTolerantArray<string>(Enumerable.Select(array, StringDecorator.Decorate), "<null>", "[Localization] <" + key + ">[{0}] not found");
+			return new FaultTolerantArray<string>(array.Select((string s) => StringDecorator.Decorate(s)), "<null>", "[Localization] <" + key + ">[{0}] not found");
 		}
 		return new FaultTolerantArray<string>(array, "<null>", "[Localization] <" + key + ">[{0}] not found");
 	}
@@ -333,5 +357,19 @@ public static class Localization
 		Deserializer deserializer = new Deserializer();
 		Deserializer deserializer2 = deserializer;
 		return deserializer2.Deserialize<Dictionary<string, T>>(await ReadFileAsync(name)) ?? new Dictionary<string, T>();
+	}
+
+	public static IHumanizer GetHumanizer(Locale locale)
+	{
+		if (!HumanizerTable.TryGetValue(locale, out var value))
+		{
+			return null;
+		}
+		return value;
+	}
+
+	public static IHumanizer GetCurrentLocaleHumanizer()
+	{
+		return GetHumanizer(CurrentLocale);
 	}
 }

@@ -13,10 +13,10 @@ public sealed class AutoQumobang : Card
 	protected override void OnEnterBattle(BattleController battle)
 	{
 		DeltaValue2 = 0;
-		ReactBattleEvent(Battle.Player.TurnStarting, OnPlayerTurnStarting);
+		ReactBattleEvent(Battle.Player.TurnStarted, OnPlayerTurnStarted);
 	}
 
-	private IEnumerable<BattleAction> OnPlayerTurnStarting(UnitEventArgs args)
+	private IEnumerable<BattleAction> OnPlayerTurnStarted(UnitEventArgs args)
 	{
 		if (Zone == CardZone.Hand)
 		{

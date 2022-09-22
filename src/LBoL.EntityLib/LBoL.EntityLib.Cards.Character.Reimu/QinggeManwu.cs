@@ -27,7 +27,7 @@ public sealed class QinggeManwu : Card
 				yield return new UpgradeCardsAction(list);
 			}
 		}
-		if (upgraded == null || upgraded.Count <= 0)
+		if (Value2 <= 0 || upgraded == null || upgraded.Count <= 0)
 		{
 			yield break;
 		}

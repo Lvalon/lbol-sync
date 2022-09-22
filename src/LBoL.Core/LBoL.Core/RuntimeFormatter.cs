@@ -269,7 +269,13 @@ public sealed class RuntimeFormatter
 		{
 			segment.Shoot(stringBuilder, argumentHandler);
 		}
-		return stringBuilder.ToString();
+		string text = stringBuilder.ToString();
+		IHumanizer currentLocaleHumanizer = Localization.GetCurrentLocaleHumanizer();
+		if (currentLocaleHumanizer != null)
+		{
+			return currentLocaleHumanizer.Humanize(text);
+		}
+		return text;
 	}
 
 	internal string Format(GameEntityFormatWrapper formatWrapper)

@@ -30,7 +30,7 @@ public sealed class UnitName : IFormattable
 		UnitNameStyle unitNameStyle = UnitNameStyle.Default;
 		for (int i = 0; i < format.Length; i++)
 		{
-			switch (char.ToLowerInvariant(format[i]))
+			switch (format[i])
 			{
 			case 's':
 				unitNameStyle = UnitNameStyle.Short;
@@ -49,6 +49,9 @@ public sealed class UnitName : IFormattable
 				break;
 			case 'a':
 				nounCase = NounCase.Accusative;
+				break;
+			case 'C':
+				Debug.LogError("[Localization] 'C' modifier for unit name is deprecated.");
 				break;
 			}
 		}

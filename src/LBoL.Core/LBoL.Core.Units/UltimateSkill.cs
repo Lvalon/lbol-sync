@@ -69,6 +69,8 @@ public abstract class UltimateSkill : GameEntity
 
 	public override string DebugName => "<" + Id + ">(" + Title + "-" + Content + ")";
 
+	public override string Name => Title + "-" + Content;
+
 	protected internal PlayerUnit Owner
 	{
 		get

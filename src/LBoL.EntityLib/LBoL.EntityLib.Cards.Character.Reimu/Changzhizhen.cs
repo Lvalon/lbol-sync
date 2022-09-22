@@ -28,9 +28,16 @@ public sealed class Changzhizhen : Card
 		}
 	}
 
-	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
+	protected override void OnEnterBattle(BattleController battle)
 	{
-		DeltaValue1 += Value2;
-		yield break;
+		HandleBattleEvent(Battle.Player.StatusEffectRemoved, StatusEffectRemoved);
+	}
+
+	private void StatusEffectRemoved(StatusEffectEventArgs args)
+	{
+		if (Zone == CardZone.Hand && args.Effect.Type == StatusEffectType.Positive)
+		{
+			DeltaValue1 += Value2;
+		}
 	}
 }

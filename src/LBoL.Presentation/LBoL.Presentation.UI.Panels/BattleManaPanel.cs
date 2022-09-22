@@ -890,8 +890,8 @@ public class BattleManaPanel : UiPanel
 		}
 		while (any > 0)
 		{
-			ManaColor manaColor = list.MaxBy(available.GetValue);
-			int num = available[manaColor];
+			ManaColor manaColor = list.MaxByOrDefault(available.GetValue);
+			int num = ((manaColor != ManaColor.Any) ? available[manaColor] : 0);
 			if (num == 0)
 			{
 				manaColor = ManaColors.WUBRG.MaxBy(available.GetValue);

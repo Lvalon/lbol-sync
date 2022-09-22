@@ -956,6 +956,10 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		{
 			IsTempRetain = false;
 		}
+		if (Zone != CardZone.PlayArea)
+		{
+			return null;
+		}
 		return new MoveCardAction(this, CardZone.Discard);
 	}
 
