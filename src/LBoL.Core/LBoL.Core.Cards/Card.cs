@@ -989,36 +989,29 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		ManaGroup cost = Config.Cost;
 		ManaGroup value = Config.UpgradedCost.Value;
 		DecreaseBaseCost(cost - value);
-		if (BaseCost.Any > 0)
+		int num = 0;
+		foreach (ManaColor singleColor in ManaColors.SingleColors)
 		{
-			int num = 0;
-			foreach (ManaColor singleColor in ManaColors.SingleColors)
+			if (BaseCost.GetValue(singleColor) < 0)
 			{
-				if (BaseCost.GetValue(singleColor) < 0)
-				{
-					num -= BaseCost.GetValue(singleColor);
-				}
-			}
-			if (num > 0)
-			{
-				DecreaseBaseCost(ManaGroup.Anys(num));
+				num -= BaseCost.GetValue(singleColor);
 			}
 		}
-		if (TurnCostDelta.Any <= 0)
+		if (num > 0)
 		{
-			return;
+			DecreaseBaseCost(ManaGroup.Anys(num));
 		}
-		int num2 = 0;
+		num = 0;
 		foreach (ManaColor singleColor2 in ManaColors.SingleColors)
 		{
 			if (TurnCostDelta.GetValue(singleColor2) < 0)
 			{
-				num2 -= TurnCostDelta.GetValue(singleColor2);
+				num -= TurnCostDelta.GetValue(singleColor2);
 			}
 		}
-		if (num2 > 0)
+		if (num > 0)
 		{
-			DecreaseTurnCost(ManaGroup.Anys(num2));
+			DecreaseTurnCost(ManaGroup.Anys(num));
 		}
 	}
 
