@@ -46,6 +46,7 @@ public class StartStatusWidget : MonoBehaviour
 	{
 		SimpleTooltipSource.CreateWithGeneralKey(healthIcon.gameObject, "StartGame.StartHp").WithPosition(TooltipDirection.Top, TooltipAlignment.Max);
 		SimpleTooltipSource.CreateWithGeneralKey(goldIcon.gameObject, "StartGame.StartMoney").WithPosition(TooltipDirection.Top, TooltipAlignment.Max);
+		manaPrefab.gameObject.SetActive(value: false);
 	}
 
 	public void SetCharacter(PlayerUnit player)
@@ -74,7 +75,9 @@ public class StartStatusWidget : MonoBehaviour
 		{
 			for (int j = 0; j < totalMana.GetValue(color); j++)
 			{
-				Object.Instantiate(manaPrefab, manaLayout.transform).SetColor(color);
+				BaseManaWidget baseManaWidget = Object.Instantiate(manaPrefab, manaLayout.transform);
+				baseManaWidget.SetColor(color);
+				baseManaWidget.gameObject.SetActive(value: true);
 			}
 		}
 	}

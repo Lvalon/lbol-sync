@@ -391,16 +391,12 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		foreach (Type item in enumerable)
 		{
 			Card card = Library.CreateCard(item);
-			if (card.Config.IsDebug)
+			if (!card.Config.IsDebug && (!cardStyleFilter.isOn || card.Config.SubIllustrator.Count != 0))
 			{
-				continue;
-			}
-			if (IsCardLocked(card.Id) || !IsCardRevealed(card.Id))
-			{
-				num++;
-			}
-			if (!cardStyleFilter.isOn || card.Config.SubIllustrator.Count != 0)
-			{
+				if (IsCardLocked(card.Id) || !IsCardRevealed(card.Id))
+				{
+					num++;
+				}
 				if (card.CanUpgrade)
 				{
 					list.Add(Library.CreateCard(item, cardUpgradedFilter.isOn));

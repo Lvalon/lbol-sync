@@ -155,10 +155,6 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 	{
 	}
 
-	public static void ShowWithoutWidget(Vector3 from)
-	{
-	}
-
 	protected override void OnShowing(CardDetailPayload payload)
 	{
 		foreach (CardWidget relativeCardWidget in relativeCardWidgets)
