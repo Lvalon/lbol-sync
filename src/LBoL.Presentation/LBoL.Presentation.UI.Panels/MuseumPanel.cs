@@ -74,6 +74,9 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	private Toggle cardUpgradedFilter;
 
 	[SerializeField]
+	private Toggle cardStyleFilter;
+
+	[SerializeField]
 	private RectTransform characterToggleLayout;
 
 	[SerializeField]
@@ -251,6 +254,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			}
 			_exhibitWidgetDic.Add(i, list2);
 		}
+		SimpleTooltipSource.CreateWithGeneralKey(cardStyleFilter.gameObject, "Museum.CardStyleFilter", "Museum.CardStyleTooltip");
 		_canvasGroup = GetComponent<CanvasGroup>();
 	}
 
@@ -365,6 +369,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			typeFilter.Value.SetIsOnWithoutNotify(value: true);
 		}
 		cardUpgradedFilter.SetIsOnWithoutNotify(value: false);
+		cardStyleFilter.SetIsOnWithoutNotify(value: false);
 		cardsScrollRect.scrollRect.normalizedPosition = Vector2.one;
 		cardsScrollRect.OnValueChangedListener(Vector2.one);
 		cardsFilterScrollRect.normalizedPosition = Vector2.one;
@@ -386,12 +391,16 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		foreach (Type item in enumerable)
 		{
 			Card card = Library.CreateCard(item);
-			if (!card.Config.IsDebug)
+			if (card.Config.IsDebug)
 			{
-				if (IsCardLocked(card.Id) || !IsCardRevealed(card.Id))
-				{
-					num++;
-				}
+				continue;
+			}
+			if (IsCardLocked(card.Id) || !IsCardRevealed(card.Id))
+			{
+				num++;
+			}
+			if (!cardStyleFilter.isOn || card.Config.SubIllustrator.Count != 0)
+			{
 				if (card.CanUpgrade)
 				{
 					list.Add(Library.CreateCard(item, cardUpgradedFilter.isOn));

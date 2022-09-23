@@ -30,7 +30,7 @@ public class SideTipWidget : MonoBehaviour
 		DOTween.Sequence().AppendInterval(1f).Append(_text.DOFade(0.1f, 0.7f).SetEase(Ease.OutSine))
 			.Append(_text.DOFade(0.9f, 0.7f).SetEase(Ease.InSine))
 			.SetUpdate(isIndependentUpdate: true)
-			.SetLoops(-1, LoopType.Restart)
+			.SetLoops(-1, LoopType.Yoyo)
 			.SetLink(gameObject);
 	}
 }
