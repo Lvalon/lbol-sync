@@ -15,6 +15,8 @@ internal static class TypeFactory<T> where T : class
 
 	private static Dictionary<string, Dictionary<string, object>> _typeLocalizers;
 
+	private static Dictionary<string, string> _failureTable;
+
 	public static IEnumerable<Type> AllTypes => TypeDict.Values;
 
 	private static T InternalCreateInstance(Type type)
@@ -45,6 +47,7 @@ internal static class TypeFactory<T> where T : class
 	public static async UniTask ReloadLocalizationTableAsync()
 	{
 		_typeLocalizers = await Localization.LoadTypeLocalizationTableAsync(typeof(T), AllTypes);
+		_failureTable = new Dictionary<string, string>();
 	}
 
 	internal static string LocalizeProperty(string id, string key, bool decorated, bool required)
@@ -59,13 +62,23 @@ internal static class TypeFactory<T> where T : class
 				}
 				return StringDecorator.Decorate(text);
 			}
-			Debug.LogError("[Localization] " + id + "." + key + " (" + value2.GetType().Name + ") is not string");
-			return "<" + id + "." + key + ">(Error)";
+			if (!_failureTable.TryGetValue(id + "." + key, out var value3))
+			{
+				value3 = "<" + id + "." + key + ">(Error)";
+				_failureTable.Add(id + "." + key, value3);
+				Debug.LogError("[Localization:" + typeof(T).Name + "] " + id + "." + key + " (" + value2.GetType().Name + ") is not string");
+			}
+			return value3;
 		}
 		if (required)
 		{
-			Debug.LogError("[Localization] " + id + "." + key + " not found");
-			return "<" + id + "." + key + ">";
+			if (!_failureTable.TryGetValue(id + "." + key, out var value4))
+			{
+				value4 = "<" + id + "." + key + ">";
+				_failureTable.Add(id + "." + key, value4);
+				Debug.LogError("[Localization:" + typeof(T).Name + "] " + id + "." + key + " not found");
+			}
+			return value4;
 		}
 		return null;
 	}
@@ -78,13 +91,23 @@ internal static class TypeFactory<T> where T : class
 			{
 				return result;
 			}
-			Debug.LogError("[Localization] " + id + "." + key + " (" + value2.GetType().Name + ") is not list of string");
-			return FaultTolerantArray<string>.Empty("<null>", "[Localization] " + id + "." + key + " type error.");
+			if (!_failureTable.TryGetValue(id + "." + key, out var value3))
+			{
+				value3 = "<Error>";
+				_failureTable.Add(id + "." + key, value3);
+				Debug.LogError("[Localization:" + typeof(T).Name + "] " + id + "." + key + " (" + value2.GetType().Name + ") is not list of string");
+			}
+			return FaultTolerantArray<string>.Empty(value3, "[Localization:" + typeof(T).Name + "] " + id + "." + key + " type error.");
 		}
 		if (required)
 		{
-			Debug.LogError("[Localization] " + id + "." + key + " not found");
-			return FaultTolerantArray<string>.Empty("<null>", "[Localization] " + id + "." + key + " not found.");
+			if (!_failureTable.TryGetValue(id + "." + key, out var value4))
+			{
+				value4 = "<Null>";
+				_failureTable.Add(id + "." + key, value4);
+				Debug.LogError("[Localization:" + typeof(T).Name + "] " + id + "." + key + " not found");
+			}
+			return FaultTolerantArray<string>.Empty("<null>", "[Localization:" + typeof(T).Name + "] " + id + "." + key + " not found.");
 		}
 		return null;
 	}

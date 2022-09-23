@@ -9,6 +9,7 @@
 // <<declare $FlagB = false>>
 // <<declare $optionB = "">>
 // <<declare $bothFlag = false>>
+// <<declare $hasSeenBag = "">>
 // <<declare $hasPowerExhibit = false>>
 // <<declare $YesDialogue = "">>
 // <<declare $NoDialogue = "">>
@@ -25,6 +26,8 @@ title: Main
     <<setAdventureImage "/Stage3" 0>>
     <<setAdventureImage "/StartBlue" 1>>
 <<endif>>
+<<varLine hasSeenBag>>
+(no English text) #line:0cd13d8
 <<if $FlagA>>
     <<varLine optionA>>
     【This】Gain |{$exhibitAName}|. #line:0ddbdec
@@ -42,9 +45,24 @@ title: Main
     【Invalid】All eligible exhibits have been acquired. #line:06ab5aa
 <<endif>>
 <<enemyTitle Reisen>>
-<<noWait>>
+<<if !hasGameRunFlag($hasSeenBag) && !$bothFlag>>
+    <<noWait>>
+<<endif>>
+<<if hasGameRunFlag($hasSeenBag) && $bothFlag>>
+    <<noWait>>
+<<endif>>
 <<lEnemyName Reisen>>
 "It's been hard work, master asked me to bring some supplies for you."\n\nPick an |exhibit|. #line:032ca60
+<<if !hasGameRunFlag($hasSeenBag)>>
+    <<if $bothFlag>>
+        <<lEnemyName Reisen>>
+        (no English text) #line:072efd0
+        <<noWait>>
+        <<lEnemyName Reisen>>
+        (no English text) #line:0fecb08
+        <<setGameRunFlag {escape($hasSeenBag)}>>
+    <<endif>>
+<<endif>>
 <<showUsInSupply {$hasPowerExhibit}>>
 <<optionExhibit 1 {$exhibitA}>>
 <<optionExhibit 2 {$exhibitB}>>

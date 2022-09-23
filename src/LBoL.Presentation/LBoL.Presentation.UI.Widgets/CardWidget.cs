@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using DG.Tweening;
 using LBoL.Base;
 using LBoL.Base.Extensions;
+using LBoL.ConfigData;
 using LBoL.Core;
 using LBoL.Core.Cards;
 using LBoL.Core.SaveData;
@@ -45,6 +46,8 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 	private Card _card;
 
 	private GameObject _cardActive;
+
+	private string _tempIllustratorId;
 
 	private bool _changed;
 
@@ -489,6 +492,7 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 			{
 				illustrator.gameObject.SetActive(settings.ShowIllustrator);
 			}
+			RefreshCardImage();
 		}
 		else if (illustrator.gameObject != null)
 		{
@@ -500,14 +504,11 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 	{
 		if (_card != null)
 		{
-			Texture texture = ResourcesHelper.TryGetCardImage(_card.Id);
-			cardImage.texture = (texture ? texture : defaultCardImage);
-			illustrator.text = ((!_card.Config.Illustrator.IsNullOrEmpty()) ? _card.Config.Illustrator : "");
 			cardIdText.text = _card.GetType().Name;
 			cardIdText.gameObject.SetActive(GameMaster.ShowCardId);
 			otherInfo.text = (_card.Config.IsDebug ? "Debug" : null);
 			otherInfo.gameObject.SetActive(_card.Config.IsDebug);
-			unfinished.gameObject.SetActive(_card.Config.Unfinished);
+			RefreshCardImage();
 			illustrator.gameObject.SetActive(GameMaster.ShowIllustrator);
 			_dontShowMana = _card.IsForbidden;
 			costWidget.gameObject.SetActive(!_dontShowMana);
@@ -519,6 +520,39 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 			cardTypeIcon.sprite = typeSprite;
 			cardTypeIcon.gameObject.SetActive(typeSprite != null);
 		}
+	}
+
+	public void SetCardIllustrator(string id)
+	{
+		_tempIllustratorId = id;
+		_changed = true;
+	}
+
+	private void RefreshCardImage()
+	{
+		string text = GameMaster.GetPreferredCardIllustrator(_card.Id);
+		if (_tempIllustratorId != null)
+		{
+			text = _tempIllustratorId;
+		}
+		if (text != null && text != "")
+		{
+			int index = _card.Config.SubIllustrator.IndexOf(text);
+			illustrator.text = IllustratorConfig.FromId(text).Name;
+			unfinished.gameObject.SetActive(_card.Config.SubUnfinished.TryGetValue(index));
+		}
+		else if (_card.Config.Illustrator.IsNullOrEmpty())
+		{
+			illustrator.text = "";
+			unfinished.gameObject.SetActive(value: false);
+		}
+		else
+		{
+			illustrator.text = ((!_card.Config.Illustrator.IsNullOrEmpty()) ? _card.Config.Illustrator : "");
+			unfinished.gameObject.SetActive(_card.Config.Unfinished);
+		}
+		Texture texture = ResourcesHelper.TryGetCardImage(_card.Id + text);
+		cardImage.texture = (texture ? texture : defaultCardImage);
 	}
 
 	private void SetBgTexture(Card card)

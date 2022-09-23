@@ -4,16 +4,20 @@ using System.Linq;
 using DG.Tweening;
 using DG.Tweening.Core;
 using DG.Tweening.Plugins.Options;
+using LBoL.Base.Extensions;
+using LBoL.ConfigData;
 using LBoL.Core.Cards;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using UnityEngine.UI.Extensions;
 
 namespace LBoL.Presentation.UI.Panels;
 
-public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHandler
+public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHandler, IScrollHandler, IEventSystemHandler
 {
 	[Header("资源引用")]
 	[SerializeField]
@@ -44,7 +48,25 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 	private SwitchWidget upgradeSwitch;
 
 	[SerializeField]
-	private TextMeshProUGUI sideTipText;
+	private RectTransform cardStylePanelRoot;
+
+	[SerializeField]
+	private Button cardStylePanelBg;
+
+	[SerializeField]
+	private TextMeshProUGUI cardStyleIllustratorTitle;
+
+	[SerializeField]
+	private TextMeshProUGUI cardStyleIllustratorText;
+
+	[SerializeField]
+	private Button cardStyleConfirmButton;
+
+	[SerializeField]
+	private Button showCardStyleButton;
+
+	[SerializeField]
+	private RectTransform cardStyleParent;
 
 	[Header("动画参数")]
 	[SerializeField]
@@ -67,7 +89,29 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 
 	private CanvasGroup _canvasGroup;
 
+	private readonly Dictionary<CardWidget, string> _cardStyleDic = new Dictionary<CardWidget, string>();
+
+	private CardWidget _centerCardStyle;
+
 	public override PanelLayer Layer => PanelLayer.Topmost;
+
+	private CardWidget CenterCardStyle
+	{
+		get
+		{
+			return _centerCardStyle;
+		}
+		set
+		{
+			_centerCardStyle = value;
+			if (_cardStyleDic[value] == "")
+			{
+				cardStyleIllustratorText.text = value.Card.Config.Illustrator;
+				return;
+			}
+			cardStyleIllustratorText.text = IllustratorConfig.AllConfig().FirstOrDefault((IllustratorConfig ill) => ill.Id == _cardStyleDic[value])?.Name;
+		}
+	}
 
 	public void Awake()
 	{
@@ -84,6 +128,24 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 		{
 			SetData(value ? _upgradedCard : _card);
 		});
+		showCardStyleButton.onClick.AddListener(() =>
+		{
+			cardStylePanelRoot.gameObject.SetActive(value: true);
+		});
+		cardStylePanelBg.onClick.AddListener(() =>
+		{
+			cardStylePanelRoot.gameObject.SetActive(value: false);
+		});
+		cardStyleConfirmButton.onClick.AddListener(() =>
+		{
+			if (_cardStyleDic.TryGetValue(_centerCardStyle, out var value))
+			{
+				GameMaster.SetPreferredCardIllustrator(_card.Id, value);
+			}
+			cardStylePanelRoot.gameObject.SetActive(value: false);
+			RefreshIllustrator();
+		});
+		cardStylePanelRoot.gameObject.SetActive(value: false);
 		UnityEngine.Object.Destroy(removeCardButton.gameObject);
 		UnityEngine.Object.Destroy(saveImageButton.gameObject);
 		_canvasGroup = GetComponent<CanvasGroup>();
@@ -165,16 +227,7 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 		}
 		cardDetailWidget.Card = card;
 		cardDetailWidget.name = "Card:" + card.Name;
-		if (cardDetailWidget.Card.Config.Illustrator != null)
-		{
-			illustratorText.text = cardDetailWidget.Card.Config.Illustrator;
-			illustratorTitle.gameObject.SetActive(value: true);
-		}
-		else
-		{
-			illustratorText.text = "";
-			illustratorTitle.gameObject.SetActive(value: false);
-		}
+		RefreshIllustrator();
 		if (_currentTooltip != null)
 		{
 			UnityEngine.Object.Destroy(_currentTooltip.gameObject);
@@ -187,7 +240,7 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 			relativeCardWidget.gameObject.SetActive(value: false);
 		}
 		int num = 0;
-		foreach (Card item in card.EnumerateRelativeCards())
+		foreach (Card item3 in card.EnumerateRelativeCards())
 		{
 			if (num >= relativeCardWidgets.Count())
 			{
@@ -195,12 +248,74 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 				break;
 			}
 			relativeCardWidgets[num].gameObject.SetActive(value: true);
-			relativeCardWidgets[num].Card = item;
-			relativeCardWidgets[num].name = "RelativeCard:" + item.Name;
+			relativeCardWidgets[num].Card = item3;
+			relativeCardWidgets[num].name = "RelativeCard:" + item3.Name;
 			num++;
 		}
 		upgradeSwitch.gameObject.SetActive(card.IsUpgraded || card.CanUpgrade);
 		upgradeSwitch.SetValueWithoutNotifier(card.IsUpgraded);
+		_cardStyleDic.Clear();
+		cardStyleParent.DestroyChildren();
+		CardWidget defaultWidget = UnityEngine.Object.Instantiate(cardDetailWidget, cardStyleParent);
+		defaultWidget.Card = card;
+		_cardStyleDic.Add(defaultWidget, "");
+		CenterCardStyle = defaultWidget;
+		defaultWidget.SetCardIllustrator("");
+		GridLayoutGroup component = cardStyleParent.GetComponent<GridLayoutGroup>();
+		cardStyleParent.anchoredPosition = new Vector2((0f - component.cellSize.x) / 2f, 150f);
+		defaultWidget.gameObject.GetOrAddComponent<Button>().onClick.AddListener(() =>
+		{
+			OnCardStyleClick(defaultWidget);
+		});
+		defaultWidget.transform.localScale = new Vector3(1.5f, 1.5f, 1.5f);
+		foreach (var item4 in card.Config.SubIllustrator.WithIndices())
+		{
+			int item = item4.index;
+			string item2 = item4.elem;
+			CardWidget widget = UnityEngine.Object.Instantiate(cardDetailWidget, cardStyleParent);
+			widget.Card = card;
+			_cardStyleDic.Add(widget, item2);
+			widget.SetCardIllustrator(item2);
+			widget.gameObject.GetOrAddComponent<Button>().onClick.AddListener(() =>
+			{
+				OnCardStyleClick(widget);
+			});
+			widget.transform.localScale = new Vector3(1.2f, 1.2f, 1.2f);
+		}
+	}
+
+	private void OnCardStyleClick(CardWidget widget)
+	{
+		GridLayoutGroup component = cardStyleParent.GetComponent<GridLayoutGroup>();
+		int item = _cardStyleDic.WithIndices().FirstOrDefault(((int index, KeyValuePair<CardWidget, string> elem) pair) => pair.elem.Key == widget).index;
+		CenterCardStyle = widget;
+		cardStyleParent.DOAnchorPosX((0f - component.cellSize.x) / 2f - (float)item * (component.cellSize.x + component.spacing.x), 0.2f);
+		foreach (CardWidget key in _cardStyleDic.Keys)
+		{
+			key.transform.DOKill();
+			key.transform.DOScale(1.2f, 0.2f);
+		}
+		widget.transform.DOScale(1.5f, 0.2f);
+	}
+
+	private void RefreshIllustrator()
+	{
+		string preferredCardIllustrator = GameMaster.GetPreferredCardIllustrator(_card.Id);
+		if (preferredCardIllustrator != null)
+		{
+			illustratorText.text = IllustratorConfig.FromId(preferredCardIllustrator).Name;
+			illustratorTitle.gameObject.SetActive(value: true);
+		}
+		else if (_card.Config.Illustrator.IsNullOrEmpty())
+		{
+			illustratorText.text = "";
+			illustratorTitle.gameObject.SetActive(value: false);
+		}
+		else
+		{
+			illustratorText.text = ((!_card.Config.Illustrator.IsNullOrEmpty()) ? _card.Config.Illustrator : "");
+			illustratorTitle.gameObject.SetActive(value: true);
+		}
 	}
 
 	private void ShowRelativeCard(CardWidget self)
@@ -221,5 +336,22 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 	void IInputActionHandler.OnCancel()
 	{
 		Hide();
+	}
+
+	public void OnScroll(PointerEventData eventData)
+	{
+		if (!cardStylePanelRoot.gameObject.activeSelf)
+		{
+			return;
+		}
+		int index = _cardStyleDic.WithIndices().FirstOrDefault(((int index, KeyValuePair<CardWidget, string> elem) pair) => pair.elem.Key == _centerCardStyle).index;
+		if (eventData.scrollDelta.y < 0f && index < _cardStyleDic.Count - 1)
+		{
+			OnCardStyleClick(_cardStyleDic.WithIndices().FirstOrDefault(((int index, KeyValuePair<CardWidget, string> elem) pair) => pair.index == index + 1).elem.Key);
+		}
+		if (eventData.scrollDelta.y > 0f && index > 0)
+		{
+			OnCardStyleClick(_cardStyleDic.WithIndices().FirstOrDefault(((int index, KeyValuePair<CardWidget, string> elem) pair) => pair.index == index - 1).elem.Key);
+		}
 	}
 }

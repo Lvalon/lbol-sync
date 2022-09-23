@@ -1976,13 +1976,19 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		SortedSet<string> sortedSet = new SortedSet<string>(currentProfileSaveData.CardsRevealed);
 		foreach (string item in gameRun.Stats.CardsRevealed)
 		{
-			sortedSet.Add(item);
+			if (CardConfig.FromId(item) != null)
+			{
+				sortedSet.Add(item);
+			}
 		}
 		currentProfileSaveData.CardsRevealed = sortedSet.ToList();
 		SortedSet<string> sortedSet2 = new SortedSet<string>(currentProfileSaveData.ExhibitsRevealed);
 		foreach (string item2 in gameRun.Stats.ExhibitsRevealed)
 		{
-			sortedSet2.Add(item2);
+			if (ExhibitConfig.FromId(item2) != null)
+			{
+				sortedSet2.Add(item2);
+			}
 		}
 		currentProfileSaveData.ExhibitsRevealed = sortedSet2.ToList();
 		WriteSaveData(GetProfileFileName(CurrentSaveIndex.Value), SaveDataHelper.SerializeProfile(currentProfileSaveData, compress: true));
@@ -2093,19 +2099,44 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		GameRunSaveData = data;
 	}
 
+	private static void RevealCardRecursive(ProfileSaveData profile, string id)
+	{
+		if (id.EndsWith('+'))
+		{
+			id = id[..^1];
+		}
+		CardConfig cardConfig = CardConfig.FromId(id);
+		if (cardConfig == null)
+		{
+			Debug.LogError("Cannot reveal card " + id + " which not exists");
+			return;
+		}
+		List<string> cardsRevealed = profile.CardsRevealed;
+		int num = cardsRevealed.LowerBound(id);
+		if (num < cardsRevealed.Count && cardsRevealed[num].Equals(id))
+		{
+			return;
+		}
+		cardsRevealed.Insert(num, id);
+		foreach (string relativeCard in cardConfig.RelativeCards)
+		{
+			RevealCardRecursive(profile, relativeCard);
+		}
+	}
+
 	public static void RevealCard(string cardId)
 	{
-		List<string> cardsRevealed = (Singleton<GameMaster>.Instance.CurrentProfile ?? throw new InvalidOperationException("Cannot reveal card while profile is null")).CardsRevealed;
-		int num = cardsRevealed.LowerBound(cardId);
-		if (num >= cardsRevealed.Count || !cardsRevealed[num].Equals(cardId))
-		{
-			cardsRevealed.Insert(num, cardId);
-		}
+		RevealCardRecursive(Singleton<GameMaster>.Instance.CurrentProfile ?? throw new InvalidOperationException("Cannot reveal card while profile is null"), cardId);
 	}
 
 	public static void RevealExhibit(string exhibitId)
 	{
-		List<string> exhibitsRevealed = (Singleton<GameMaster>.Instance.CurrentProfile ?? throw new InvalidOperationException("Cannot reveal exhibit while profile is null")).ExhibitsRevealed;
+		ProfileSaveData currentProfile = Singleton<GameMaster>.Instance.CurrentProfile;
+		if (currentProfile == null)
+		{
+			throw new InvalidOperationException("Cannot reveal exhibit while profile is null");
+		}
+		List<string> exhibitsRevealed = currentProfile.ExhibitsRevealed;
 		int num = exhibitsRevealed.LowerBound(exhibitId);
 		if (num >= exhibitsRevealed.Count || !exhibitsRevealed[num].Equals(exhibitId))
 		{
@@ -2113,7 +2144,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		}
 		foreach (string relativeCard in ExhibitConfig.FromId(exhibitId).RelativeCards)
 		{
-			RevealCard(relativeCard);
+			RevealCardRecursive(currentProfile, relativeCard);
 		}
 	}
 
@@ -2224,7 +2255,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 			Debug.LogError("Card config for " + cardId + " not found");
 			return;
 		}
-		if (illustratorId == cardConfig.Illustrator)
+		if (illustratorId == cardConfig.Illustrator || illustratorId == "")
 		{
 			gameSettingsSaveData.PreferredCardIllustrators.Remove(cardId);
 		}
