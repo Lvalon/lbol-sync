@@ -27,7 +27,7 @@ public sealed class ShenziWake : Card
 		{
 			int a = num;
 			num--;
-			list.AddRange(Battle.RollCards(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), Value1 - list.Count, (CardConfig config) => config.Cost.Amount == a));
+			list.AddRange(Battle.RollCards(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), Value1 - list.Count, (CardConfig config) => config.Cost.Amount == a));
 		}
 		if (list.Count > 0)
 		{

@@ -40,5 +40,7 @@ public sealed class GameRunRecordSaveData
 
 	public string[] Exhibits;
 
+	public string[] JadeBoxes;
+
 	public int BluePoint;
 }

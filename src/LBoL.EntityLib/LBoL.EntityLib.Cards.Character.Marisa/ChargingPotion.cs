@@ -14,7 +14,7 @@ public sealed class ChargingPotion : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return new AddCardsToDrawZoneAction(Library.CreateCards<Potion>(Value2), DrawZoneTarget.Random);
 		yield return BuffAction<ChargingPotionSe>(Value1);
+		yield return new AddCardsToHandAction(Library.CreateCards<Potion>(Value2));
 	}
 }

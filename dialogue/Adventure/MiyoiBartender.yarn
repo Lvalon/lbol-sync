@@ -15,10 +15,10 @@ title: Main
 ---
 <<set $moenyGain to 800>>
 <<setAdventureImage "">>
-{getPlayerName("cs")} steps into the Sanshoku Geidontei, the heavy smell of alcohol is spreading...… #line:0c9cdfa
+{getPlayerShortName()} steps into the Sanshoku Geidontei, the heavy smell of alcohol is spreading...… #line:0c9cdfa
 <<enemyTitle Miyoi>>
 <<lEnemyName Miyoi>>
-"Miss {getPlayerName("cs")}, come on in! May I take your order please?" #line:0c66585
+"Miss {getPlayerShortName()}, come on in! May I take your order please?" #line:0c66585
 <<lPlayerName>>
 (Sanshoku Geidontei...…It opens to youkai at night.) #line:0868bad
 <<optionExhibit 1 {$jingQiXi}>>
@@ -30,12 +30,12 @@ title: Main
     "That special wine that Aya drank last time, give me one too!" #line:096d262
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Miyoi>>
-    "Wow, are you sure Miss {getPlayerName("cs")}?" #line:0da2517
+    "Wow, are you sure Miss {getPlayerShortName()}?" #line:0da2517
     <<gainExhibit {$jingQiXi}>>
     <<lPlayerName>>
     "Er......that much?!But everybody is looking at me, there is no turning back!" #line:05ad143
     <<uiSound Wine>>
-    （{getPlayerName("cs")} finally drinks up all |the Breath of Whale|, but she forgets the checkout and an important thing because of the wine.） #line:0c7c734
+    （{getPlayerShortName()} finally drinks up all |the Breath of Whale|, but she forgets the checkout and an important thing because of the wine.） #line:0c7c734
     <<varLine desc2>>
     Can't remember it...... Choose one card to remove. #line:0269654
     <<removeDeckCard {escape($desc2)}>>
@@ -44,7 +44,7 @@ title: Main
     "What's up, Suika? You want to drink me under the table?" #line:0c77879
     <<enemyTitle Suika>>
     <<lEnemyName Suika>>
-    "What's up, {getPlayerName("cs")}? Miss drunk-in-one-cup dares to challenge me?" #line:0b95170
+    "What's up, {getPlayerShortName()}? Miss drunk-in-one-cup dares to challenge me?" #line:0b95170
     <<crossfadeAdventureImage "2" 0.2>>
     Surrounding Youkai are shouting to turn up the heat, someone even starts to bet on the winner of the drink duel. #line:00d22c7
     <<uiSound Wine>>
@@ -56,7 +56,7 @@ title: Main
     "Behold my ultimate skill, the Depth Charge!" #line:0064f30
     <<gainCards {$drunk}>>
     <<crossfadeAdventureImage "3" 0.2>>
-    Bursting with unprecedented fighting spirit, {getPlayerName("cs")} wins the duel and the prize.\nWas it worth it? #line:0c29c84
+    Bursting with unprecedented fighting spirit, {getPlayerShortName()} wins the duel and the prize.\nWas it worth it? #line:0c29c84
     <<gainMoney {$moenyGain}>>
 -> 【Take A Sip】Fight a random group of enemies and get a random Rare exhibit. <<if !$isSentinel>> #line:0bea743
     <<lPlayerName>>
@@ -68,7 +68,7 @@ title: Main
     <<uiSound Wine>>
     <<lPlayerName>>
     "Come on, why am I feeling a tipsy after one......glass......." #line:015f1aa
-    (In the dream, {getPlayerName("cs")} senses the suspect's presence!) #line:024e390
+    (In the dream, {getPlayerShortName()} senses the suspect's presence!) #line:024e390
     <<hideBackground>>
     <<setAdventureImage "2" 2 1.0>>
     <<bgmElite>>

@@ -11,9 +11,9 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Kagerou>>
 <<lEnemyName Kagerou>>
-"The full moon's making my hair go all wild again..." #line:035e5a2
+“Geez, the moon's making my hair go all wild again...” #line:035e5a2
 <<lEnemyName Kagerou>>
-"Hey, {getPlayerName("cs")}. You're on your way to solve the incident, right? If this trinket would help you solve it faster, you can have it." #line:0d31645
+"Hey, {getPlayerShortName()}. You're on your way to solve the incident, right? If this trinket would help you solve it faster, you can have it." #line:0d31645
 <<optionRandomExhibit 1 {$exhibitReward}>>
 <<optionCard 1 {$wolfFur}>>
 <<optionActive 2 false>>
@@ -30,7 +30,7 @@ title: Main
     <<endif>>
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Kagerou>>
-    "Thanks, {getPlayerName("cs")}! My travel plans won't be ruined after all!" #line:0d416e0
+    "Thanks, {getPlayerShortName()}! My travel plans won't be ruined after all!" #line:0d416e0
     <<gainExhibit {$exhibitReward}>>
     <<if getPlayerId() == "Sakuya">>
         <<lPlayerName>>

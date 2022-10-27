@@ -9,28 +9,28 @@ title: Main
 A wild karakasa-obake has appeared! #line:0e11642
 <<enemyTitle Kogasa>>
 <<lEnemyName Kogasa>>
-"Spooooooook-" #line:02f382c
+"BOO——————" #line:02f382c
 <<optionCard 1 {$jingXia}>>
--> 【Pretends to be Scared】Gain curse：|{$jingXiaName}|, choose two cards to upgrade. #line:03bbd9d
+-> [Play Along] Gain curse: |{$jingXiaName}|, choose two cards to upgrade. #line:03bbd9d
     <<gainCards {$jingXia}>>
     <<lPlayerName>>
-    "!"\n(I acted it too hard, the heart seems to stop beating for a second......) #line:02ecc77
+    "—!"\n(Crap, I overdid it, I think my heart even stopped for a second...) #line:02ecc77
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Kogasa>>
-    "Wow! Didn't expect that will work but I got {getPlayerName("cs")}~" #line:006611a
+    "Woah! I actually managed to scare someone! And it's {getPlayerShortName()} too!" #line:006611a
     <<lEnemyName Kogasa>>
-    "I'm in a good mood today, let me help you out with my winning forging technique~" #line:02417e0
-    -> 【Continue】 #line:0121aaf
+    "I'm in a good mood today, why don't I help you with my renowned forging skills~" #line:02417e0
+    -> [Continue] #line:0121aaf
     <<varLine desc>>
     Choose two cards to upgrade. #line:0c0e99c
     <<kogasaUpgrade {escape($desc)}>>
     <<lEnemyName Kogasa>>
-    "Scaree you next time~" #line:0658949
--> 【Give Her a Lesson】Nothing happens. #line:04a4454
+    "Scare you next time~" #line:0658949
+-> [Beat Up] Nothing happens. #line:04a4454
     <<uiSound XiaoShanFight>>
     <<shake 2>>
     <<crossfadeAdventureImage "3" 0.2>>
     <<lEnemyName Kogasa>>
-    "I'm down but alive......" #line:0fbce9e
-    -> 【Leave】 #line:031541e
+    "Ouch..." #line:0fbce9e
+    -> [Leave] #line:031541e
 ===

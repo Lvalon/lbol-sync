@@ -85,9 +85,9 @@ public abstract class Stage : GameEntity
 
 	protected CardWeightTable EnemyCardWeight { get; set; } = CardWeightTable.WithoutTool;
 
-	protected CardWeightTable EnemyCardCharaWeight { get; set; } = CardWeightTable.WithoutTool;
+	protected CardWeightTable EnemyCardOnlyPlayerWeight { get; set; } = CardWeightTable.WithoutTool;
 
-	protected CardWeightTable EnemyCardFriendWeight { get; set; } = CardWeightTable.WithoutTool;
+	protected CardWeightTable EnemyCardWithFriendWeight { get; set; } = CardWeightTable.WithoutTool;
 
 	protected CardWeightTable EnemyCardNeutralWeight { get; set; } = CardWeightTable.WithoutTool;
 
@@ -261,7 +261,7 @@ public abstract class Stage : GameEntity
 
 	public virtual Exhibit GetShopExhibit(bool shopOnly)
 	{
-		return GameRun.RollNormalExhibit(GameRun.ExhibitRng, shopOnly ? ShopExhibitWeightTableShopOnly : ShopExhibitWeightTable, GetSentinelExhibit);
+		return GameRun.RollNormalExhibit(GameRun.ShopRng, shopOnly ? ShopExhibitWeightTableShopOnly : ShopExhibitWeightTable, GetSentinelExhibit);
 	}
 
 	public virtual Exhibit GetEliteEnemyExhibit()
@@ -276,7 +276,7 @@ public abstract class Stage : GameEntity
 
 	public virtual Exhibit GetNeutralShiningExhibit()
 	{
-		return GameRun.RollShiningExhibit(GameRun.ExhibitRng, GetSentinelExhibit, (ExhibitConfig config) => string.IsNullOrWhiteSpace(config.Owner));
+		return GameRun.RollShiningExhibit(GameRun.ShinningExhibitRng, GetSentinelExhibit, (ExhibitConfig config) => string.IsNullOrWhiteSpace(config.Owner));
 	}
 
 	public virtual Exhibit RollExhibitInAdventure(ExhibitWeightTable weightTable, [MaybeNull] Predicate<ExhibitConfig> filter = null)
@@ -306,7 +306,7 @@ public abstract class Stage : GameEntity
 			Debug.LogError("Stage has no boss, thus cannot get boss exhibits");
 			return Array.Empty<Exhibit>();
 		}
-		return GameRun.RollBossExhibits(GameRun.ExhibitRng, Boss.Id, Boss.RollBossExhibit, Fallback);
+		return GameRun.RollBossExhibits(GameRun.ShinningExhibitRng, Boss.Id, Boss.RollBossExhibit, Fallback);
 		Exhibit Fallback()
 		{
 			return GameRun.RollNormalExhibit(GameRun.ExhibitRng, ExhibitWeightTable.AllOnes, GetSentinelExhibit, (ExhibitConfig config) => string.IsNullOrWhiteSpace(config.Owner));
@@ -315,12 +315,12 @@ public abstract class Stage : GameEntity
 
 	public virtual StationReward GetDrinkTeaCardReward()
 	{
-		return StationReward.CreateCards(GameRun.GetRewardCards(EnemyCardCharaWeight, EnemyCardFriendWeight, EnemyCardNeutralWeight, DrinkTeaAdditionalCardWeight, GameRun.RewardCardCount));
+		return StationReward.CreateCards(GameRun.GetRewardCards(EnemyCardOnlyPlayerWeight, EnemyCardWithFriendWeight, EnemyCardNeutralWeight, DrinkTeaAdditionalCardWeight, GameRun.RewardCardCount));
 	}
 
 	public virtual StationReward GetEnemyCardReward()
 	{
-		return StationReward.CreateCards(GameRun.GetRewardCards(EnemyCardCharaWeight, EnemyCardFriendWeight, EnemyCardNeutralWeight, EnemyCardWeight, GameRun.RewardCardCount));
+		return StationReward.CreateCards(GameRun.GetRewardCards(EnemyCardOnlyPlayerWeight, EnemyCardWithFriendWeight, EnemyCardNeutralWeight, EnemyCardWeight, GameRun.RewardCardCount));
 	}
 
 	public virtual StationReward GetEliteEnemyCardReward()

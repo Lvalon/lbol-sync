@@ -13,7 +13,7 @@ title: Main
 <<lEnemyName Youmu>>
 "Yuyuko-sama wanted to taste a cuisine she had never tasted before. I was very unconfident, so I prepared two......" #line:047fc02
 <<lEnemyName Youmu>>
-"Miss {getPlayerName("cs")}, can you take a bite before I delivering them to Yuyuko-sama?" #line:0577ef3
+"Miss {getPlayerShortName()}, can you take a bite before I delivering them to Yuyuko-sama?" #line:0577ef3
 <<optionRandomCard 1 {$tuanziCard} true>>
 <<optionExhibit 2 {$bing}>>
 <<optionCard 2 {$hunger}>>
@@ -41,11 +41,11 @@ title: Main
     "Wow, what can I say, it's just amazing~"\n(Rather than letting Yuyuko enjoy all them, I'd rather have them all......) #line:0815d2b
     <<crossfadeAdventureImage "Run" 0.2>>
     <<uiSound Run>>
-    {getPlayerName("cs")} grabs the "Sardinian Mooncake" and flees the scene at speed! #line:0661ea5
+    {getPlayerShortName()} grabs the "Sardinian Mooncake" and flees the scene at speed! #line:0661ea5
     <<gainExhibit {$bing}>>
     <<lEnemyName Youmu>>
     "Stop right there! Help! There is a robbery-" #line:03a8a3c
-    {getPlayerName("cs")} feels the resentment of Yuyuko who hasn't eaten the "Sardinian mooncake" ...… #line:008037e
+    {getPlayerShortName()} feels the resentment of Yuyuko who hasn't eaten the "Sardinian mooncake" ...… #line:008037e
     <<gainCards {$hunger}>>
     <<tagYoumuMooncake>>
 ===

@@ -9,6 +9,7 @@ public enum ActionCause
 	UsUse,
 	StatusEffect,
 	Exhibit,
+	JadeBox,
 	BattleStart,
 	BattleEnd,
 	TurnStart,

@@ -958,6 +958,44 @@ public class CardUi : MonoBehaviour
 		}
 	}
 
+	private IEnumerator ViewAddCardsToDeck(AddCardsToDeckAction action)
+	{
+		Vector3? vector = _playBoard.FindActionSourceWorldPosition(action.Source);
+		Card[] cards = Enumerable.Reverse(action.Args.Cards).ToArray();
+		List<CardWidget> list = new List<CardWidget>();
+		Vector3 localPosition = drawZoneButton.transform.localPosition;
+		_ = discardZoneButton.transform.localPosition;
+		Sequence s = DOTween.Sequence();
+		int num = cards.Length;
+		if (num > 5)
+		{
+			Debug.LogWarning("Adding 5+ cards in one time, which may cause presentation weired.");
+		}
+		AudioManager.PlayUi("CardAppear");
+		for (int i = 0; i < num; i++)
+		{
+			Card card = cards[i];
+			CardWidget cardWidget = CreateCardWidget(card, _rectTransform);
+			list.Add(cardWidget);
+			Transform transform = cardWidget.transform;
+			if (vector.HasValue)
+			{
+				Vector3 valueOrDefault = vector.GetValueOrDefault();
+				transform.position = valueOrDefault;
+			}
+			else
+			{
+				transform.localPosition = localPosition;
+			}
+			transform.localScale = new Vector3(0.2f, 0.2f);
+			s.Join(transform.DOLocalMove(new Vector3(600f * ((float)i - (float)(num - 1) / 2f), 0f), 0.3f)).SetEase(Ease.OutSine);
+			s.Join(transform.DOScale(Vector3.one, 0.3f));
+		}
+		yield return s.AppendInterval(0.3f).SetUpdate(isIndependentUpdate: true).WaitForCompletion();
+		RefreshAll();
+		UiManager.GetPanel<GameRunVisualPanel>().PlayAddToDeckEffect(cards, list);
+	}
+
 	private IEnumerator ViewMoveCardToDrawZone(MoveCardToDrawZoneAction action)
 	{
 		CardTransitionType transitionType = action.TransitionType;
@@ -1298,6 +1336,7 @@ public class CardUi : MonoBehaviour
 		battle.ActionViewer.Register<AddCardsToHandAction>(ViewAddCardsToHand);
 		battle.ActionViewer.Register<AddCardsToDrawZoneAction>(ViewAddCardsToDrawZone);
 		battle.ActionViewer.Register<AddCardsToDiscardAction>(ViewAddCardsToDiscard);
+		battle.ActionViewer.Register<AddCardsToDeckAction>(ViewAddCardsToDeck);
 		battle.ActionViewer.Register<MoveCardToDrawZoneAction>(ViewMoveCardToDrawZone);
 		battle.ActionViewer.Register<MoveCardAction>(ViewMoveCard);
 		battle.ActionViewer.Register<UpgradeCardAction>(ViewUpgradeCard);
@@ -1322,6 +1361,7 @@ public class CardUi : MonoBehaviour
 		battle.ActionViewer.Unregister<AddCardsToHandAction>(ViewAddCardsToHand);
 		battle.ActionViewer.Unregister<AddCardsToDrawZoneAction>(ViewAddCardsToDrawZone);
 		battle.ActionViewer.Unregister<AddCardsToDiscardAction>(ViewAddCardsToDiscard);
+		battle.ActionViewer.Unregister<AddCardsToDeckAction>(ViewAddCardsToDeck);
 		battle.ActionViewer.Unregister<MoveCardToDrawZoneAction>(ViewMoveCardToDrawZone);
 		battle.ActionViewer.Unregister<MoveCardAction>(ViewMoveCard);
 		battle.ActionViewer.Unregister<UpgradeCardAction>(ViewUpgradeCard);

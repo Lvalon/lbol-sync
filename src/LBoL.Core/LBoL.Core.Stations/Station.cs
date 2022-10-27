@@ -62,6 +62,10 @@ public abstract class Station
 
 	public List<StationReward> Rewards { get; } = new List<StationReward>();
 
+	public List<StationDialogSource> PreDialogs { get; } = new List<StationDialogSource>();
+
+	public List<StationDialogSource> PostDialogs { get; } = new List<StationDialogSource>();
+
 	public StationStatus Status { get; protected set; }
 
 	protected void AddReward(StationReward reward)

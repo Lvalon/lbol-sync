@@ -60,6 +60,8 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 
 	private readonly List<int> _selectIndexOrder = new List<int>();
 
+	private CardWidget _bufferedCardWidget;
+
 	private const float XStart = -2300f;
 
 	private readonly float[] _xDistance = new float[5] { 800f, 800f, 800f, 750f, 700f };
@@ -177,6 +179,10 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 								widget2.gameObject.AddComponent<Button>().onClick.AddListener(() =>
 								{
 									interaction.SelectedCard = widget2.Card;
+									if (interaction.IsAddCardToDeck)
+									{
+										_bufferedCardWidget = widget2;
+									}
 									Hide();
 								});
 							});
@@ -199,6 +205,10 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 				widget.gameObject.AddComponent<Button>().onClick.AddListener(() =>
 				{
 					interaction.SelectedCard = widget.Card;
+					if (interaction.IsAddCardToDeck)
+					{
+						_bufferedCardWidget = widget;
+					}
 					Hide();
 				});
 			}
@@ -368,5 +378,18 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 		}
 		interaction.SelectedCards = SelectedCards;
 		SelectedCards = null;
+	}
+
+	public CardWidget ExtractBufferedCard()
+	{
+		if (!_bufferedCardWidget)
+		{
+			Debug.LogWarning("[RewardPanel] Cannot extract buffered card: no buffered card");
+			return null;
+		}
+		CardWidget bufferedCardWidget = _bufferedCardWidget;
+		_bufferedCardWidget = null;
+		bufferedCardWidget.HideTooltip();
+		return bufferedCardWidget;
 	}
 }

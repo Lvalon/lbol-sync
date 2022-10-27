@@ -90,7 +90,6 @@ StartGame:
   Seed: Seed
   SetSeed: Edit seed
   InvalidSeed: Invalid seed
-  SeedUnset: Use random seed
   OpeningComic: Watch the prologue
   StoryMode: Story mode
   FreeMode: Free mode
@@ -101,6 +100,22 @@ StartGame:
   LockPuzzle: Reach unlock level {0} to unlock.
   CharacterUnset: Please select the character
   DifficultyTitle: Please select the difficulty
+  Rate: Complexity
+  SetJadeBox: Set Jade Box (Work In Progress)
+  StoryDescription: "Solve the incident with Reimu Hakurei\nEnemy fixed in some Acts\n\
+    Ban some \"Friendly Encounters\"."
+  FreeDescription: "Solve the incident with your favorite characters\nEnemy fixed\
+    \ in some Acts\nBan some \"Friendly Encounters\"."
+  NotReadyHint: "This character is not ready yet,\nPlease look forward to game updates."
+  IsLockHint: "This character will be available\nat Unlock Level {0}"
+  Puzzle: Requests
+  Puzzles: "{0:plural one='% |request|' other='% |requests|'}"
+  DifficultyHint: If you haven't played "Slay the Spire", it is recommended to play
+    Easy difficulty first.
+  JadeBoxLock: Jade Box Mode will be available at Unlock Level 10.
+  NoStoryMode: "Story mode is not ready yet,\nPlease look forward to game updates."
+  PuzzleHint: "Challenge some puzzles to increase the acquisition of blue points and\
+    \ investigation experience.\nUnlocked after reaching Unlock level 4."
 Museum:
   UpgradedFilter: Upgraded
   UnlockAndReveal: Cards Seen
@@ -122,9 +137,12 @@ Museum:
   UnRevealCard: Unknown card
   UnRevealExhibit: Unknown exhibit
   LockExhibit: Locked exhibit
+  CardStyleFilter: Card Style
+  CardStyleTooltip: "Only cards that have multiple card styles are displayed.\nChoose\
+    \ the card illustration you like to display at the card detail panel."
 Setting:
   Main: General
-  Preference: Preferences
+  Preference: Gameplay
   Key: Controls
   Resolution: Resolution
   RefreshRate: Refresh Rate
@@ -149,7 +167,7 @@ Setting:
   Large: Large
   Small: Small
   XCostWarning: X Cost Warning?
-  HintLevel: Tooltip Descriptions
+  HintLevel: Game Hints
   ResetHint: Reset Hints
   Language: Language
   TurboModeDescription: Causes most animations and effects to play |significantly
@@ -197,12 +215,22 @@ Setting:
     \ when you restore the game."
   Show: Show
   ResetDefault: Default
+  Enable: Enable
+  Disable: Disable
+  SingleEnemyAutoSelect: Auto Select Single
+  SingleEnemyAutoSelectDescription: Whether to use a card without selecting target
+    if the card need a target enemy while there's only one enemy.
 System:
   ReenterStation: Restart Level
   ResumeGame: Resume Game
   ReturnMainMenu: Main Menu
   SystemMenu: Pause & Settings
 
+  DoremyLevel: Dream Layer {0}
+  NoJadeBox:
+    Title: No Jade Box Effect
+    Description: Nothing special.
+  EA: Early Access - Does not represent final quality of this game.
 Map:
   Map: Map
   Hint: Click anywhere off the map to close it
@@ -215,13 +243,18 @@ Map:
   Entry: Start
   Select: Boss Select
   Trade: Trade
-  DefeatScore: Battle Score
-
   BattleAdvTest: Test
   Boss: Boss
+  Previous: Previous
+  Next: Next
 Debut:
-  EirinChats: []
-  KaguyaChats: []
+  EirinChats:
+  - Stop idling around, {0}
+  - The medicine will wear off if you don't set out soon~
+  KaguyaChats:
+  - I'm going to check out the situation as well
+  - I'll leave the house in your care, Eirin
+  - Remember to be back by sunrise~
 Shop:
   BoughtQuotes: []
   CantAffordQuotes: []
@@ -377,6 +410,8 @@ Tooltip:
     MultiColor: Multicolored
 
     Character: ' Unique'
+  FinalStage:
+    Name: Final Act
 MessageDialog:
   GameAbandonWarning: Abandon your current run?
   ReturnToMainMenu: Return to the main menu?
@@ -399,3 +434,115 @@ BattleHint:
 Cards:
   UnUpgradable: Non-Upgradable
   IsUpgraded: Upgraded
+  Size:  {0:plural one='% card' other='% cards'}
+  Show: Hover or right click the cards to see details
+  Remove: Remove {0} cards from the library.
+  UpgradeTips: Choose a card to Upgrade
+  RemoveTips: Choose a card to Remove
+ErrorChat:
+  CardCostChanged: The cost of specified card has changed.
+  UsUsedThisBattle: I've used spell this battle already
+  HandFull: My hand is full already.
+  EmptyDraw: The draw pile is empty.
+  CardNotInHand: The specified card is not in hand already.
+  UsUsedThisTurn: I've used spell this turn already.
+  MoneyNotEnough: I don't have enough money.
+  LowMana: I don't have enough mana.
+  LowPower: I don't have enough power.
+  CardNotUsable: Cannot use this card.
+Explain:
+  Title: Note
+  LoseShinning: You can always find cards exclusive to the character you're playing
+    as, even if you lose their |Legendary Exhibit|.
+  RollCard: "|Discoverable Cards through Card Rewards|\n\n You can only find cards\
+    \ in Card Rewards if they meet the following criteria:\n 1: The card's mana cost\
+    \ can be paid using the mana in the |mana base|.\n 2: If it's a Unique card, it\
+    \ can only be found if you're playing as that character, or if you hold one of\
+    \ their |Legendary Exhibits|.\n    3: Each of that card's colors is present in\
+    \ your |mana base|. Chromatic mana doesn't count toward this rule.\n\n    As an\
+    \ example, say you're playing as Reimu and you hold |Dark Grimoire|, |Philosopher's\
+    \ Stone| and |Miracle Mallet|. |d:(You traded your Legendary Exhibit to Eirin...)|\
+    \ \n    The |mana base| holds <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\"\
+    \ name=\"W\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"\
+    R\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\"><sprite=\"\
+    ManaSprite\" name=\"C\">. You can find cards Unqiue to Reimu and Marisa, since\
+    \ you hold |Dark Grimoire|.\n\n    In this case, you can find a black card that\
+    \ costs <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"B\"> since\
+    \ you can pay <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"\
+    P\"> to play it. However, you |r:cannot| find a blue and black card that costs\
+    \ <sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"B\">, since\
+    \ there is no <sprite=\"ManaSprite\" name=\"U\"> in the |mana base|, even if you\
+    \ could pay <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\"\
+    > to play it.\n\n    P.S.\n    |Blank Card|, a |Legendary Exhibit|, allows you\
+    \ to find cards of |p:any color|.\n    Cards with mana value 5 or greater and\
+    \ have a generic mana cost component |d:(<sprite=\"ManaSprite\" name=\"1\">, <sprite=\"\
+    ManaSprite\" name=\"2\">, etc.)| can still be found even if there isn't enough\
+    \ mana in the |mana base| to play it. There are several ways to reduce the mana\
+    \ cost of these cards."
+Chat:
+  FraudRabbitNoMoney: Not even a single penny left? How lame.
+  LoveGirlRespond: I'm so happy!
+  LoveGirlEscape: I still haven't found my true love.
+  HetongKailang2: Well~, I guess these will have to do for now.
+  StarSpell: I can catch every little movement of yours~
+  LunaSpell: May the danmaku remain still.
+  HetongYinchen2: '{0}!'
+  HetongKailang3: C'mon everyone, you can do it!
+  Scout: 'Probe'
+  Purifier: 'Baymax'
+  HetongYinchen1: Oh no, you broke {0}.
+  FraudRabbitStart2: I have the moon's latest tech, it's yours for a price.
+  FraudRabbitOnlyOne: Why am I the only one left! Useless idiots.
+  FraudRabbitLongTurn: Tch, this is taking way too long. I'm out.
+  FraudRabbitPlayer: Hey! She ran away!
+  SickGirl: '*Cough*—— *cough*——'
+  LoveGirlPlayer: I love you!
+  HetongKailang1: All done, good as new!
+  Terminator:  T-800 
+  Terminator0: RUNNING DIAGNOSTICS...
+  Terminator1: "SYSTEMS GREEN...\nREMOVING LIMITERS."
+  Terminator2: "DAMAGE SUSTAINED...\nREPAIRING..."
+  Terminator3: "CRITICAL DAMAGE SUSTAINED...\nREPAIRING..."
+  Sunny1: Today we'll show {0} just how powerful we are!
+  Sunny2: First to grab the exhibit gets to keep it!
+  Luna: Alright————!
+  Star: Alright————!
+  SunnySpell: Rays of light, converge on me!
+  FraudRabbitStart1: I have knowledge about the culprit, it's yours for a price.
+  WaterGirl: I'll make you taste my agony!
+  DoremySleep: Zzzzz~
+  Rin2: Ouch! You're too cruel, sis~
+  Rin1: That's a cute {0} you got there, sis! I really want it!
+  Aya3: Look at what {0} has in her hands! That's proof she's the culprit!
+  LongEscape1: Oh no, I am defeated.
+  YoumuTuanzi: If you want more Iced Tricolor Dango, please turn back immediately!
+  YoumuMooncake: Return my {0}!
+  Aya1: The truth behind tonight's disturbance at Eientei, brought to you by Bunbunmaru
+    news.
+  Aya2: We have a disgruntled suspect trying to disrupt the interview!
+  Clownpiece3: It's lunatic time!
+  Siji1: Stealing exhibits under guise of incident investigation.
+  DoremyKill: You need not wake anymore~
+  DoremyAwake: I just got to the best part!
+  Youmu1: En garde!
+  Clownpiece1: Fairies! More danmaku! More!
+  Clownpiece2: Absorb these jades of light!
+  Siji2: How repugnant, {0}.
+  SijiMystia: Dining and dashing. Sentence extended by one year.
+  SijiTurn1: Excuse invalid. Sentence extended by one year.
+  SijiTurn2: Contempt of court. Sentence extended by one year.
+  DoremySleepLast: I can't eat anymore~
+  DoremyMaster: You're at the border of dreams now.
+  LongEscape2: This way to the Moriya Shrine~
+  YuyukoMooncake: I'm really craving some {0}——
+  Nitori1: I spent a lot of time and effort modifying this.
+  Nitori2: I guess its defensive capabilities need some work.
+  Kokoro1: I feel like a lot of my masks have gone missing recently.
+  SijiTurn3: Saying I'm short. Sentence extended by two years.
+  LongBribery1: That's the ticket~
+  LongBribery2: Cool. Cool.
+TopInfo:
+  Original: 'Original:'
+  Artist: 'Arrangement:'
+GameResult:
+  Score: Score

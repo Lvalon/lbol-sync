@@ -8,9 +8,9 @@ using LBoL.Core.Cards;
 
 namespace LBoL.EntityLib.Cards.Other.Tool;
 
+[UsedImplicitly]
 public sealed class ToolHeal : Card
 {
-	[UsedImplicitly]
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return new HealAction(Battle.Player, Battle.Player, Value1);

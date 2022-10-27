@@ -1,10 +1,5 @@
-using System.Collections.Generic;
 using JetBrains.Annotations;
-using LBoL.Base;
-using LBoL.Core;
-using LBoL.Core.Battle;
 using LBoL.Core.Cards;
-using LBoL.Core.Units;
 
 namespace LBoL.EntityLib.Cards.Character.Reimu;
 
@@ -36,15 +31,22 @@ public sealed class JiejieAttack : Card
 	}
 
 	[UsedImplicitly]
-	public DamageInfo ShieldDamage => DamageInfo.Attack(Battle.Player.Shield, IsAccuracy);
-
-	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
+	public int ShieldDamage
 	{
-		EnemyUnit enemy = selector.SelectedEnemy;
-		yield return AttackAction(enemy, Damage, Gun1);
-		if (enemy.IsAlive && Battle.Player.Shield > 0)
+		get
 		{
-			yield return AttackAction(enemy, ShieldDamage, Gun2);
+			if (Battle != null)
+			{
+				return Battle.Player.Shield;
+			}
+			return 0;
 		}
+	}
+
+	protected override int AdditionalDamage => ShieldDamage;
+
+	protected override void SetGuns()
+	{
+		CardGuns = ((ShieldDamage > 0) ? new Guns(Gun2) : new Guns(Gun1));
 	}
 }

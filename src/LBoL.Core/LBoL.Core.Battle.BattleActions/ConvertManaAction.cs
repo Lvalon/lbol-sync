@@ -1,4 +1,7 @@
+using System.Collections.Generic;
+using System.Linq;
 using LBoL.Base;
+using LBoL.Base.Extensions;
 
 namespace LBoL.Core.Battle.BattleActions;
 
@@ -67,5 +70,17 @@ public class ConvertManaAction : SimpleEventBattleAction<ManaConvertingEventArgs
 			return null;
 		}
 		return new ConvertManaAction(empty, ManaGroup.Colorlesses(num), allowPartial: true);
+	}
+
+	public static ConvertManaAction PhilosophyRandomMana(ManaGroup mana, int count, RandomGen rng)
+	{
+		List<ManaColor> list = mana.EnumerateComponents().ToList();
+		list.RemoveAll((ManaColor m) => m == ManaColor.Philosophy);
+		ManaColor[] array = list.SampleManyOrAll(count, rng);
+		if (array.Length != 0)
+		{
+			return new ConvertManaAction(ManaGroup.FromComponents(array), ManaGroup.Philosophies(array.Length), allowPartial: true);
+		}
+		return null;
 	}
 }

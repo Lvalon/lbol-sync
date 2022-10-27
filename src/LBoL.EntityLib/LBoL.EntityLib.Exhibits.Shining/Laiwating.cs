@@ -8,11 +8,13 @@ public sealed class Laiwating : ShiningExhibit
 {
 	protected override void OnAdded(PlayerUnit player)
 	{
-		GameRun.VulnerableExtraPercentage += Value1;
+		GameRun.EnemyVulnerableExtraPercentage += Value1;
+		GameRun.PlayerVulnerableExtraPercentage += Value2;
 	}
 
 	protected override void OnRemoved(PlayerUnit player)
 	{
-		GameRun.VulnerableExtraPercentage -= Value1;
+		GameRun.EnemyVulnerableExtraPercentage -= Value1;
+		GameRun.PlayerVulnerableExtraPercentage -= Value2;
 	}
 }

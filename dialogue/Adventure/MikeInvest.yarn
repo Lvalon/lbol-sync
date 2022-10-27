@@ -20,7 +20,7 @@ title: Main
 <<optionRandomCard 2 {$cardReward}>>
 <<if hasMoney($longMoney)>>
     <<varLine option1>>
-    【Long-Term Investment】Lose {$longMoney} <sprite="Point" name="Gold">，get a card|{$gainTreasureName}|. #line:09abc03
+    【Long-Term Investment】Lose {$longMoney} <sprite="Point" name="Gold">, get a card |{$gainTreasureName}|. #line:09abc03
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
@@ -28,7 +28,7 @@ title: Main
 <<endif>>
 <<if hasMoney($shortMoney)>>
     <<varLine option2>>
-    【Short-Term Investment】Lose {$shortMoney} <sprite="Point" name="Gold">，get a random Rare card. #line:085816e
+    【Short-Term Investment】Lose {$shortMoney} <sprite="Point" name="Gold">, get a random Rare card. #line:085816e
 <<else>>
     <<optionActive 2 false>>
     <<varLine option2>>

@@ -84,14 +84,14 @@ MarisaR:
   Name: 迷你八卦炉
   Description: |-
     提供基础法力 {BaseMana} ，|魔理沙|的专属卡牌会加入牌池。
-    {PlayerName}的回合开始时，获得 {Value1} 层|充能|。
+    支付{Mana}打出一张攻击牌后，{PlayerName}获得 {Value1} 层|充能|。
   FlavorText: 上面印着的是伏羲先天八卦。
 
 SakuyaW:
   Name: 备用的飞刀
   Description: |-
     提供基础法力 {BaseMana} ，|咲夜|的专属卡牌会加入牌池。
-    {PlayerName}的第一回合开始时，将 {Value1} 张|飞刀|加入手中。
+    {PlayerName}的第一回合开始时，将 {Value1} 张|飞刀+|加入手中。
   FlavorText: 只要备品足够多，就不用把扔出去的飞刀再捡回来了。
 
 SakuyaU:
@@ -103,23 +103,25 @@ SakuyaU:
 
 CirnoU:
   Name: 琪露诺的冰晶
-  Description: 提供基础法力 {BaseMana} ，|d:琪露诺的专属卡牌会加入牌池。|
-  FlavorText: （目前不会解锁角色卡牌）
+  Description: |-
+    提供基础法力 {BaseMana} ，|琪露诺|的专属卡牌会加入牌池。
+    蓝色的攻击牌施加|寒冷|。
+  FlavorText: （尚未完成）
 
 CirnoG:
   Name: 妖精的绿枝
-  Description: 提供基础法力 {BaseMana} ，|d:琪露诺的专属卡牌会加入牌池。|
-  FlavorText: （目前不会解锁角色卡牌）
+  Description: 提供基础法力 {BaseMana} ，|琪露诺|的专属卡牌会加入牌池。
+  FlavorText: （尚未完成）
 
 KoishiG:
   Name: 带刺的蔷薇
-  Description: 提供基础法力 {BaseMana} ，|d:恋的专属卡牌会加入牌池。|
-  FlavorText: （目前不会解锁角色卡牌）
+  Description: 提供基础法力 {BaseMana} ，|恋|的专属卡牌会加入牌池。
+  FlavorText: （尚未完成）
 
 KoishiB:
   Name: 假想的朋友
-  Description: 提供基础法力 {BaseMana} ，|d:恋的专属卡牌会加入牌池。|
-  FlavorText: （目前不会解锁角色卡牌）
+  Description: 提供基础法力 {BaseMana} ，|恋|的专属卡牌会加入牌池。
+  FlavorText: （尚未完成）
 
 PiaoliangPanzi:
   Name: 漂亮的盘子
@@ -135,26 +137,33 @@ DatiangouMaifan:
     每进行 {Value1} 场战斗，{PlayerName}获得 {Value2} 点<sprite="Point" name="Power">。
   FlavorText: 味道一般。
 
+ClassicWunvfu:
+  Name: 旧式巫女服
+  Description: |-
+    提供基础法力 {BaseMana} 。
+    {PlayerName}的回合开始时，每有一张已|升级|的手牌，获得 {Value1} 点|格挡|。
+  FlavorText: 经典款式。
+
 Bingzhilin:
   Name: 冰之鳞
   Description: |-
     提供基础法力 {BaseMana} 。
     打出一张能力牌后， {Value1} 张随机的手牌费用|临时减少|{Mana}。
-  FlavorText: 拿火烤都不会融化！
+  FlavorText: 拿火烤都不会融化。
 
 ShijieSuipian:
   Name: 世界的碎片
   Description: |-
     提供基础法力 {BaseMana} 。
-    获取时，选择牌库中的 {Value1} 张牌，随机变化为|稀有|的牌。
+    获取时，选择牌库中的 {Value1} 张牌，随机变化为稀有牌。
   FlavorText: 透过这些碎片，能观察到其他玩家的游戏情况。
 
-Laiwating:
-  Name: 莱瓦汀
+TianwenWangyuanjing:
+  Name: 天文望远镜
   Description: |-
     提供基础法力 {BaseMana} 。
-    敌人|易伤|导致的伤害增加，提高 {Value1} 个百分点。
-  FlavorText: 看起来像是掰弯的时钟指针。
+    {PlayerName}的第一回合开始时，将 {Value1} 张|占星|加入手中。
+  FlavorText: 可以仔细观察月亮和北斗七星。
 
 QinaKapian:
   Name: 齐纳卡片
@@ -165,6 +174,21 @@ QinaKapian:
     「猜到上面有什么图案就修得了超能力。」
     外面世界的传言是这么说的。
 
+PingzhuangLinghun:
+  Name: 瓶装灵魂
+  Description: |-
+    提供基础法力 {BaseMana} 。
+    敌人被击败时不再掉落<sprite="Point" name="Power">，每一点<sprite="Point" name="Power">改为 {Value1} 点<sprite="Point" name="Gold">。
+  FlavorText: 「希望你不会陷入毁灭性的结局。」
+
+Laiwating:
+  Name: 莱瓦汀
+  Description: |-
+    提供基础法力 {BaseMana} 。
+    敌人受到的|易伤|，效果提高 {Value1} 个百分点。
+    {PlayerName}受到的|易伤|，效果提高 {Value2} 个百分点。
+  FlavorText: 看起来像是掰弯的时钟指针。
+
 Ganggenier:
   Name: 冈格尼尔
   Description: |-
@@ -172,11 +196,18 @@ Ganggenier:
     攻击牌造成的伤害都具有|精准|。
   FlavorText: 必中之枪。但是在不少作品里，人们总是能避开它。
 
+GuizuJiubei:
+  Name: 鬼族酒杯
+  Description: |-
+    提供基础法力 {BaseMana} 。
+    {PlayerName}的回合开始时，获得等同于上回合打出攻击牌数量的|暂得火力|。
+  FlavorText: 看起来比较像一个大碗。
+
 AizheHongshi:
   Name: 艾哲红石
   Description: |-
     提供基础法力 {BaseMana} 。
-    {PlayerName}回合结束时，提高 {Value1} 点火力，将 {Value2} 张|折射日光|加入弃牌堆。
+    {PlayerName}回合结束时，提高 {Value1} 点|火力|，将 {Value2} 张|折射日光|加入弃牌堆。
   FlavorText: 可以用来融化冰之鳞。
 
 HouhuMen:
@@ -193,12 +224,26 @@ BaochunRenou:
     使用符卡后，{PlayerName}恢复 {Value1} 点生命。
   FlavorText: 春天到了！
 
+FengshouGuolan:
+  Name: 丰收果篮
+  Description: |-
+    提供基础法力 {BaseMana} 。
+    每当一张卡牌进入卡组，{PlayerName}获得 {Value1} 点<sprite="Point" name="Power">。
+  FlavorText: 秋天到了！
+
 Wanbaochui:
   Name: 万宝槌
   Description: |-
     提供基础法力 {BaseMana} 。
-    基础牌的效果提高 {Value1} 点。
+    每支付一点{Mana}打出基础牌时，该牌的基础效果增加一倍。（支付<sprite="ManaSprite" name="P">无效）
   FlavorText: 平凡之物获得非凡的力量。
+
+Gongjuxiang:
+  Name: 工具箱
+  Description: |-
+    提供基础法力 {BaseMana} 。
+    每进行 {Value1} 场战斗，获得一张道具牌。
+  FlavorText: 维修天狗的设备时非常有效。
 
 Yuerang:
   Name: 月壤
@@ -214,6 +259,13 @@ XianzheShi:
     放弃卡牌奖励提高 {Value1}<sprite="Point" name="Gold">。
   FlavorText: 虽说贤者之石是炼金术的终极追求，帕秋莉却把它们当弹幕发射。
 
+TaiguGouyu:
+  Name: 太古的勾玉
+  Description: |-
+    提供基础法力 {BaseMana} 。
+    获取时，{PlayerName}的最大生命值提高 {Value1} 点。
+  FlavorText: 拥有的勾玉越多，最大生命值越高。
+
 KongbaiKapai:
   Name: 空白卡牌
   Description: |-
@@ -221,25 +273,28 @@ KongbaiKapai:
     奖励和售卖的卡牌从所有颜色中随机。卡牌奖励选择数量加 {Value1} 。
   FlavorText: 让人不禁思考「卡牌究竟是什么样的存在」的危险道具。
 
-QipaiYouhua:
-  Name: 气派的油画
-  Description: 获得 {Value1}<sprite="Point" name="Gold">，最大生命值提高 {Value2} 点，随机|升级| {Value3} 张牌。
-  FlavorText: |-
-    解开画上的谜题，就能继承辉夜的全部遗产。
-    当然得等到她死后。
-
 HuiyeBaoxiang:
-  Name: 辉夜姬的宝箱
+  Name: 辉夜的宝箱
   Description: |-
+    {PlayerName}的回合开始时，获得一点随机法力。
     随机获得 {Value1} 个展品。
     厄运：|逐客令|。
   FlavorText: 打开这个宝箱后，里面有三个锦囊。
 
+QipaiYouhua:
+  Name: 气派的油画
+  Description: |-
+    {PlayerName}的回合开始时，获得一点随机法力。
+    获得 {Value1}<sprite="Point" name="Gold">，随机|升级| {Value2} 张牌，{PlayerName}的最大生命值提高 {Value3} 点。
+  FlavorText: |-
+    解开画上的谜题，就能继承辉夜的全部遗产。
+    当然得等到她死后。
+
 YizangnuoWuzhi:
   Name: 伊奘诺物质
   Description: |-
+    {PlayerName}的回合开始时，获得一点随机法力。
     击败精英敌人时，额外掉落一件|展品|。
-    {PlayerName}的第一回合开始时，将 {Value1} 张|幻虹|加入手中。
   FlavorText: 可以用来打造各种神兵利器的神秘原料，产地是虹龙洞。
 
 LouguanJian:
@@ -249,7 +304,7 @@ LouguanJian:
 
 He3:
   Name: 氦-3
-  Description: 打出一张卡牌后，如果实际法力消耗不少于 {Value1} ，获得{Mana}。
+  Description: 打出一张卡牌后，如果实际支付的法力不少于 {Value1} ，获得{Mana}。
   FlavorText: 表之月的土特产。
 
 Baota:
@@ -266,7 +321,7 @@ XijianSan:
 
 Taozi:
   Name: 桃子
-  Description: 获取时，{PlayerName}的最大生命值提高 {Value1} 。
+  Description: 获取时，{PlayerName}的最大生命值提高 {Value1} 点。
   FlavorText: 不少人以为这是天子头上的仙桃，但其实它产自月之都。
 
 PenzaiYoutan:
@@ -282,9 +337,9 @@ Yuhangfu:
 GanzhuYao:
   Name: 绀珠之药
   Description: |-
-    {PlayerName}被杀死时，免除死亡并恢复满生命值。
-    但最大生命值减少为 {Value1}% ，只能生效一次。
-  FlavorText: 效果一般，让人怀疑是仿制品。
+    {PlayerName}被杀死时，免除死亡并恢复满生命值，只能生效一次。
+    生效后，最大生命值减少为 {Value1}% ；战斗开始时，{PlayerName}获得 {Value2} 点|火力|。
+  FlavorText: 我死了，也变强了。
 
 Xunlongchi:
   Name: 寻龙尺
@@ -404,7 +459,7 @@ Heilianhua:
 Bianhua:
   Name: 彼岸花
   Description: 每当一名敌人被击败，获得{Mana}。
-  FlavorText: 给敌人献上一朵小红花。
+  FlavorText: 秘密警察部队的代号。
 
 Xiangrikui:
   Name: 向日葵
@@ -423,7 +478,7 @@ ZheyangSan:
 
 Pingguo:
   Name: 苹果
-  Description: 获取时，{PlayerName}的最大生命值提高 {Value1} 。
+  Description: 获取时，{PlayerName}的最大生命值提高 {Value1} 点。
   FlavorText: 产地是红魔馆的水果园。
 
 PortalGun:
@@ -516,6 +571,11 @@ Tnt:
   Description: '{PlayerName}的第 {Value1} 个回合开始时爆炸，对所有敌人造成 {Value2} 点伤害。'
   FlavorText: 「喂？你家被我炸了。」
 
+Modaoshu:
+  Name: 魔导书
+  Description: 获取时，从 {Value1} 张中立稀有卡牌里选择一张加入牌组。
+  FlavorText: 里面蕴含着十分深奥的魔法知识。
+
 Shaoyao:
   Name: 芍药
   Description: 每使用 {Value1} 点{Mana}，恢复 {Value2} 点生命值。每次生效后减少一点恢复量，战斗结束时重置计数。
@@ -548,7 +608,7 @@ TangSan:
 
 Putao:
   Name: 葡萄
-  Description: 获取时，{PlayerName}的最大生命值提高 {Value1} 。
+  Description: 获取时，{PlayerName}的最大生命值提高 {Value1} 点。
   FlavorText: 由丰收之神秋穰子提供。
 
 TiangouMuji:
@@ -672,15 +732,8 @@ Duandai:
 
 Zhuzi:
   Name: 竹子
-  Description: 每当{PlayerName}闪避伤害时，获得{Mana}。
+  Description: 每当{PlayerName}|闪避|伤害时，获得{Mana}。
   FlavorText: 竹林里随处可见的东西，有什么展出的必要吗？
-
-Gongjuxiang:
-  Name: 工具箱
-  Description: |-
-    每进行 {Value1} 场战斗，获得一张道具牌。
-    打出道具牌后，获得{Mana}。
-  FlavorText: 维修天狗的设备时非常有效。
 
 FaliJingdian:
   Name: 法力经典
@@ -704,7 +757,7 @@ Yushenqian:
 
 Cookie:
   Name: 好吃的曲奇
-  Description: 获取时，{PlayerName}的最大生命值提高 {Value1} ，并恢复全部生命值。
+  Description: 获取时，{PlayerName}的最大生命值提高 {Value1} 点，并恢复全部生命值。
   FlavorText: 「今天也是好天气。」
 
 ZhinengYinxiang:

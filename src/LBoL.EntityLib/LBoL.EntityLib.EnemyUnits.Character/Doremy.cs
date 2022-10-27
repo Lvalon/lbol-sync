@@ -11,6 +11,8 @@ using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 using LBoL.EntityLib.Cards.Other.Enemy;
 using LBoL.EntityLib.EnemyUnits.Character.DreamServants;
+using LBoL.EntityLib.Exhibits.Shop;
+using LBoL.EntityLib.JadeBoxes;
 using LBoL.EntityLib.StatusEffects.Enemy;
 
 namespace LBoL.EntityLib.EnemyUnits.Character;
@@ -107,7 +109,7 @@ public sealed class Doremy : EnemyUnit
 
 	private IEnumerable<BattleAction> OnDamageReceived(DamageEventArgs arg)
 	{
-		if (HasStatusEffect<Sleep>() && Hp < MaxHp)
+		if (HasStatusEffect<Sleep>() && arg.DamageInfo.Damage > 0f && !(arg.ActionSource is HeiseBijiben) && !(arg.ActionSource is QuickAct1))
 		{
 			return AwakeActions(stun: true, !IsInTurn);
 		}
@@ -131,7 +133,7 @@ public sealed class Doremy : EnemyUnit
 		yield return new EnemyMoveAction(this, GetMove(0));
 		yield return PerformAction.Doremy(++DoremyLevel, doremyShow: true);
 		GameRun.SetEnemyHpAndMaxHp(Hp + 50, MaxHp + 50, this);
-		yield return PerformAction.Effect(this, "DreamDeeper");
+		yield return PerformAction.Effect(this, "DreamDeeper", 0f, "Sleep");
 		yield return new ApplyStatusEffectAction<DoremyLevel>(this, 1);
 		if (Sleep.Count > 1)
 		{

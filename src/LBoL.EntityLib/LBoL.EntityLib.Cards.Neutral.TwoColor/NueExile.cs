@@ -38,7 +38,7 @@ public sealed class NueExile : Card
 			if (card != null)
 			{
 				yield return new ExileCardAction(card);
-				Card card2 = Battle.RollCard(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot));
+				Card card2 = Battle.RollCard(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot));
 				card2.SetTurnCost(Mana);
 				yield return new AddCardsToHandAction(card2);
 			}
@@ -46,7 +46,7 @@ public sealed class NueExile : Card
 		else if (oneTargetHand != null)
 		{
 			yield return new ExileCardAction(oneTargetHand);
-			Card card3 = Battle.RollCard(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot));
+			Card card3 = Battle.RollCard(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot));
 			card3.SetTurnCost(Mana);
 			yield return new AddCardsToHandAction(card3);
 			oneTargetHand = null;

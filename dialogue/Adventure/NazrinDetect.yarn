@@ -22,7 +22,7 @@ title: Main
 <<lEnemyName Nazrin>>
 "Dowsing Rods have detected an extraordinary treasure!“ #line:02cdbff
 <<lEnemyName Nazrin>>
-"What you say {getPlayerName("cs")}, a small expenditure and I will dig it for you......" #line:062ca0e
+"What you say {getPlayerShortName()}, a small expenditure and I will dig it for you......" #line:062ca0e
 <<if hasMoney($payment)>>
     <<varLine option1>>
     【Hire Nazrin】Pay {$payment} <sprite="Point" name="Gold">，get a random reward. #line:0b435bf
@@ -64,14 +64,14 @@ title: Main
         <<hideWheel>>
     <<elseif $spinIndex == 4>>
         <<varLine result>>
-        {getPlayerName("cs")} feels she becomes more skillful. #line:0eece72
+        {getPlayerShortName()} feels she becomes more skillful. #line:0eece72
         <<varLine message>>
         Nazrin finds a fairy's forge! Upgrade a card. #line:0e8e6c2
         <<upgradeDeckCards {escape($message)}>>
         <<hideWheel>>
     <<elseif $spinIndex == 5>>
         <<varLine result>>
-        {getPlayerName("cs")} feels her stress is eased...… #line:0c19fa5
+        {getPlayerShortName()} feels her stress is eased...… #line:0c19fa5
         <<varLine message>>
         Nazrin digs up some sealed incense! Remove a card. #line:0766cf1
         <<removeDeckCard {escape($message)} true>>

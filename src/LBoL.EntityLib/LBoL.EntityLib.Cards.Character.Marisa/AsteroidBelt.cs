@@ -30,10 +30,14 @@ public sealed class AsteroidBelt : Card
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return AttackAction(selector);
+		CardGuns = new Guns(GunName, Value1);
+		foreach (GunPair gunPair in CardGuns.GunPairs)
+		{
+			yield return AttackAction(selector, gunPair);
+		}
 		if (PlayInTriggered)
 		{
-			yield return BuffAction<Charging>(Value1);
+			yield return BuffAction<Charging>(Value2);
 		}
 	}
 }

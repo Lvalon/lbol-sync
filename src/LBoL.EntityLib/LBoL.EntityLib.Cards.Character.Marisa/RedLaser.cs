@@ -10,18 +10,20 @@ namespace LBoL.EntityLib.Cards.Character.Marisa;
 [UsedImplicitly]
 public sealed class RedLaser : Card
 {
-	[UsedImplicitly]
-	public DamageInfo OverdriveDamage => DamageInfo.Attack(RawDamage + Value1, IsAccuracy);
-
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		if (Overdrive(Value2))
 		{
 			yield return OverdriveAction(Value2);
-			yield return AttackAction(selector, OverdriveDamage);
+			CardGuns = new Guns(new string[2] { GunName, GunName });
+			foreach (GunPair gunPair in CardGuns.GunPairs)
+			{
+				yield return AttackAction(selector, gunPair);
+			}
 		}
 		else
 		{
+			CardGuns = new Guns(GunName);
 			yield return AttackAction(selector);
 		}
 	}

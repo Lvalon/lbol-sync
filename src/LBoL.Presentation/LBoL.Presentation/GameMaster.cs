@@ -314,6 +314,20 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		}
 	}
 
+	public static bool SingleEnemyAutoSelect
+	{
+		get
+		{
+			return Singleton<GameMaster>.Instance.TryGetGameSettings()?.SingleEnemyAutoSelect ?? false;
+		}
+		set
+		{
+			GameSettingsSaveData gameSettingsSaveData = Singleton<GameMaster>.Instance.TryGetGameSettings();
+			gameSettingsSaveData.SingleEnemyAutoSelect = value;
+			Singleton<GameMaster>.Instance.TriggerSettingsChanged(gameSettingsSaveData);
+		}
+	}
+
 	public static bool ShowXCostEmptyUseWarning
 	{
 		get
@@ -474,12 +488,12 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		yield return new WaitWhile(() => panel.IsVisible);
 	}
 
-	public static void StartGame(GameDifficulty difficulty, PuzzleFlag puzzles, PlayerUnit player, Exhibit initExhibit, int? initMoneyOverride, IEnumerable<Card> deck, IEnumerable<Stage> stages, Type debutAdventureType, GameMode gameMode = GameMode.FreeMode)
+	public static void StartGame(GameDifficulty difficulty, PuzzleFlag puzzles, PlayerUnit player, PlayerType playerType, Exhibit initExhibit, int? initMoneyOverride, IEnumerable<Card> deck, IEnumerable<Stage> stages, Type debutAdventureType, IEnumerable<JadeBox> jadeBoxes, GameMode gameMode = GameMode.FreeMode)
 	{
-		StartGame(RandomGen.GetRandomSeed(), difficulty, puzzles, player, initExhibit, initMoneyOverride, deck, stages, debutAdventureType, gameMode);
+		StartGame(null, difficulty, puzzles, player, playerType, initExhibit, initMoneyOverride, deck, stages, debutAdventureType, jadeBoxes, gameMode);
 	}
 
-	public static void StartGame(ulong seed, GameDifficulty difficulty, PuzzleFlag puzzles, PlayerUnit player, Exhibit initExhibit, int? initMoneyOverride, IEnumerable<Card> deck, IEnumerable<Stage> stages, Type debutAdventureType, GameMode gameMode = GameMode.FreeMode)
+	public static void StartGame(ulong? seed, GameDifficulty difficulty, PuzzleFlag puzzles, PlayerUnit player, PlayerType playerType, Exhibit initExhibit, int? initMoneyOverride, IEnumerable<Card> deck, IEnumerable<Stage> stages, Type debutAdventureType, IEnumerable<JadeBox> jadeBoxes, GameMode gameMode = GameMode.FreeMode)
 	{
 		if (Singleton<GameMaster>.Instance.CurrentGameRun != null)
 		{
@@ -499,13 +513,15 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 			Difficulty = difficulty,
 			Puzzles = puzzles,
 			Player = player,
+			PlayerType = playerType,
 			InitExhibit = initExhibit,
 			InitMoneyOverride = initMoneyOverride,
 			Deck = deck,
 			Stages = stages,
 			DebutAdventureType = debutAdventureType,
 			UserProfile = currentProfileSaveData,
-			UnlockLevel = ExpHelper.GetLevelForTotalExp(currentProfileSaveData.Exp)
+			UnlockLevel = ExpHelper.GetLevelForTotalExp(currentProfileSaveData.Exp),
+			JadeBoxes = jadeBoxes
 		});
 		Singleton<GameMaster>.Instance.StartCoroutine(Singleton<GameMaster>.Instance.CoNewGameRun(gameRun));
 		currentProfileSaveData.HasClearBonus = false;
@@ -744,13 +760,32 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 			break;
 		case StationType.Boss:
 			AudioManager.EnterStage(stageLevel);
-			AudioManager.PlayBossBgm(enemyId);
+			if (enemyId == "Seija")
+			{
+				AudioManager.PlayBossBgm(new HashSet<string> { "Sanae", "Remilia", "Junko" }.Sample(CurrentGameRun.GameRunEventRng));
+			}
+			else
+			{
+				AudioManager.PlayBossBgm(enemyId);
+			}
 			break;
 		case StationType.BattleAdvTest:
 			AudioManager.EnterStage(stageLevel);
 			break;
 		default:
 			throw new ArgumentOutOfRangeException();
+		}
+	}
+
+	private void PlayMusicFromBattleEndSave(StationType stationType, int stageLevel)
+	{
+		if (stationType == StationType.Boss)
+		{
+			AudioManager.PlayAdventureBgm(2);
+		}
+		else
+		{
+			AudioManager.EnterStage(stageLevel);
 		}
 	}
 
@@ -809,8 +844,8 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		{
 			yield return UiManager.HideLoading(0.2f).ToCoroutine();
 		}
+		PlayMusicFromBattleEndSave(battleStation.Type, battleStation.GameRun.CurrentStage.Level);
 		yield return BattleStationFlowFromEndSave(battleStation, saveTiming);
-		PlayMusic(battleStation.Type, battleStation.GameRun.CurrentStage.Level, battleStation.EnemyGroup.Id);
 	}
 
 	public static void GameRunFailCheck()
@@ -1315,7 +1350,6 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		await Load<RewardPanel>(show: false);
 		await Load<SystemBoard>(show: true);
 		await Load<BattleManaPanel>(show: false);
-		await Load<ExhibitBoard>(show: true);
 		await Load<PlayBoard>(show: false);
 		await Load<ExhibitInfoPanel>(show: false);
 		await Load<ShopPanel>(show: false);
@@ -1554,6 +1588,10 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 			{
 				UiManager.GetPanel<GameRunVisualPanel>().PlayAddToDeckEffect(cards, new CardWidget[1] { UiManager.GetPanel<ShopPanel>().ExtractBufferedCard() });
 			}
+			else if (sourceData.SourceType == VisualSourceType.CardSelect)
+			{
+				UiManager.GetPanel<GameRunVisualPanel>().PlayAddToDeckEffect(cards, new CardWidget[1] { UiManager.GetPanel<SelectCardPanel>().ExtractBufferedCard() });
+			}
 			else
 			{
 				UiManager.GetPanel<GameRunVisualPanel>().PlayAddToDeckEffect(cards, null, 0.5f + 0.2f * (float)cards.Length);
@@ -1582,7 +1620,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 
 	public IEnumerator OnGainExhibit(Exhibit exhibit, bool triggerVisual, [MaybeNull] VisualSourceData sourceData)
 	{
-		ExhibitBoard panel = UiManager.GetPanel<ExhibitBoard>();
+		SystemBoard panel = UiManager.GetPanel<SystemBoard>();
 		if (triggerVisual && sourceData != null)
 		{
 			panel.CreateExhibitGainVisual(exhibit, sourceData.SourceType switch
@@ -1616,7 +1654,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 	public void OnLoseExhibit(Exhibit exhibit, bool triggerVisual)
 	{
 		Debug.Log($"GameRun visual: OnLoseExhibit({exhibit.DebugName}, visual: {triggerVisual})");
-		UiManager.GetPanel<ExhibitBoard>().OnExhibitRemoved(exhibit);
+		UiManager.GetPanel<SystemBoard>().OnExhibitRemoved(exhibit);
 	}
 
 	public void OnSetBaseMana(ManaGroup mana, bool triggerVisual)
@@ -1738,6 +1776,8 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 					case GameRunSaveDataLoadResult.VersionMismatch:
 						Singleton<GameMaster>.Instance.GameRunSaveData = null;
 						TryDeleteSaveData(GetGameRunFileName(valueOrDefault), backup: true);
+						saveData.HasClearBonus = true;
+						Singleton<GameMaster>.Instance.SaveProfile();
 						ShowWarningDialogWithKey("GameRunSaveDiscarded", "GameRunSaveDiscardedSubText");
 						break;
 					case GameRunSaveDataLoadResult.Failed:
@@ -2298,6 +2338,18 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		return null;
 	}
 
+	private IEnumerator RunStationDialog(List<StationDialogSource> dialogSource)
+	{
+		if (dialogSource.Count <= 0)
+		{
+			yield break;
+		}
+		foreach (StationDialogSource item in dialogSource)
+		{
+			yield return UiManager.GetPanel<VnPanel>().RunDialog(item.DialogName, new MemoryVariableStore(), CurrentGameRun.DialogLibrary, RuntimeCommandHandler.Create(item.CommandHandler));
+		}
+	}
+
 	private IEnumerator SwitchToStation(Station station)
 	{
 		yield return Environment.Instance.LoadEnvironment(station.Stage.Id, station.Level);
@@ -2376,6 +2428,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 
 	private IEnumerator RunInnerStation(Station station)
 	{
+		yield return RunStationDialog(station.PreDialogs);
 		switch (station.Type)
 		{
 		case StationType.Enemy:
@@ -2677,13 +2730,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 	private IEnumerator GapStationFlow(GapStation gapStation)
 	{
 		yield return UiManager.GetPanel<GapOptionsPanel>().WaitUntilOptionSelected();
-		if (gapStation.Dialogs.Count > 0)
-		{
-			foreach (GapDialogSource dialog in gapStation.Dialogs)
-			{
-				yield return UiManager.GetPanel<VnPanel>().RunDialog(dialog.DialogName, new MemoryVariableStore(), CurrentGameRun.DialogLibrary, RuntimeCommandHandler.Create(dialog.CommandHandler));
-			}
-		}
+		yield return RunStationDialog(gapStation.PostDialogs);
 		gapStation.Finish();
 	}
 

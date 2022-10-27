@@ -87,6 +87,8 @@ public abstract class EnemyUnit : Unit
 
 	public new IEnemyUnitView View { get; private set; }
 
+	public GameEvent<DieEventArgs> EnemyPointGenerating { get; } = new GameEvent<DieEventArgs>();
+
 	public event Action<EnemyUnit> IntentionsChanged;
 
 	protected override string LocalizeProperty(string key, bool decorated = false, bool required = true)

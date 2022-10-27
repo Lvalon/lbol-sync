@@ -8,7 +8,7 @@ public sealed class CardWeightTable
 {
 	public static readonly CardWeightTable AllOnes = new CardWeightTable(RarityWeightTable.AllOnes, OwnerWeightTable.Valid, CardTypeWeightTable.AllOnes);
 
-	public static readonly CardWeightTable WithoutTool = new CardWeightTable(RarityWeightTable.AllOnes, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot);
+	public static readonly CardWeightTable WithoutTool = new CardWeightTable(RarityWeightTable.AllOnes, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot);
 
 	public static readonly CardWeightTable OnlyTool = new CardWeightTable(RarityWeightTable.AllOnes, OwnerWeightTable.Valid, CardTypeWeightTable.OnlyTool);
 

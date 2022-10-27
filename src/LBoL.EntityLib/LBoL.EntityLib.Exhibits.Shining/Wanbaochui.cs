@@ -1,29 +1,36 @@
 using JetBrains.Annotations;
 using LBoL.Core;
-using LBoL.Core.Cards;
+using LBoL.Core.Units;
 
 namespace LBoL.EntityLib.Exhibits.Shining;
 
 [UsedImplicitly]
 public sealed class Wanbaochui : ShiningExhibit
 {
+	protected override void OnAdded(PlayerUnit player)
+	{
+		GameRunController gameRun = GameRun;
+		int wanbaochuiFlag = gameRun.WanbaochuiFlag + 1;
+		gameRun.WanbaochuiFlag = wanbaochuiFlag;
+	}
+
+	protected override void OnRemoved(PlayerUnit player)
+	{
+		GameRunController gameRun = GameRun;
+		int wanbaochuiFlag = gameRun.WanbaochuiFlag - 1;
+		gameRun.WanbaochuiFlag = wanbaochuiFlag;
+	}
+
 	protected override void OnEnterBattle()
 	{
-		HandleBattleEvent(Battle.Player.DamageDealing, (DamageDealingEventArgs args) =>
+		HandleBattleEvent(Battle.CardUsing, OnCardUsing);
+	}
+
+	private void OnCardUsing(CardUsingEventArgs args)
+	{
+		if (args.Card.IsBasic && args.ConsumingMana.Colorless > 0)
 		{
-			if (args.ActionSource is Card { IsBasic: not false })
-			{
-				args.DamageInfo = args.DamageInfo.IncreaseBy(Value1);
-				args.AddModifier(this);
-			}
-		});
-		HandleBattleEvent(Battle.Player.BlockShieldGaining, (BlockShieldEventArgs args) =>
-		{
-			if (args.ActionSource is Card { IsBasic: not false })
-			{
-				args.Block += Value1;
-				args.AddModifier(this);
-			}
-		});
+			NotifyActivating();
+		}
 	}
 }

@@ -12,7 +12,7 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Ringo>>
 <<lEnemyName Ringo>>
-"{getPlayerName("cs")}, you've seen the drones of kappa, right?" #line:0e80e9a
+"{getPlayerShortName()}, you've seen the drones of kappa, right?" #line:0e80e9a
 <<lEnemyName Ringo>>
 "That's a copycat of the patent from the Lunar Capital. Will you support us to defend our intellectual property?" #line:00a9945
 <<optionCard 1 {$emp}>>
@@ -34,7 +34,7 @@ title: Main
     <<lEnemyName Ringo>>
     "Oh, I don't dare! Forget about me, you just met a rabbit passing by to buy rice dumplings." #line:0b3160d
     <<crossfadeAdventureImage "Run2" 0.2>>
-    Ringo takes out a strange stick-shaped instrument and waves it in front of {getPlayerName("cs")}, dropping a bunch of stuff and fleeing. #line:080f7f2
+    Ringo takes out a strange stick-shaped instrument and waves it in front of {getPlayerShortName()}, dropping a bunch of stuff and fleeing. #line:080f7f2
     <<uiSound RingoPhoto>>
     <<gainCards {$forget}>>
     <<crossfadeAdventureImage "Run3" 0.2>>

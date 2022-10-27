@@ -352,6 +352,7 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 			IsShown = true;
 			canvasGroup.DOFade(1f, 0.2f);
 		}
+		DOTween.Kill(gameObject);
 		int power = GameRun.Player.Power;
 		if (instant)
 		{
@@ -361,7 +362,7 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 		DOTween.To(() => CurrentPower, (int value) =>
 		{
 			CurrentPower = value;
-		}, power, 1f);
+		}, power, 1f).SetTarget(gameObject).SetUpdate(UpdateType.Fixed);
 	}
 
 	public void OnPointerEnter(PointerEventData eventData)

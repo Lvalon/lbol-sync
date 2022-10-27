@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -48,6 +49,15 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 	private TextMeshProUGUI topInfoText;
 
 	[SerializeField]
+	private TextMeshProUGUI seedText;
+
+	[SerializeField]
+	private TextMeshProUGUI seedCopyHint;
+
+	[SerializeField]
+	private Button seedButton;
+
+	[SerializeField]
 	private RectTransform exhibitsParent;
 
 	[SerializeField]
@@ -90,6 +100,7 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 		recordRowTemplate.gameObject.SetActive(value: false);
 		cardCellTemplate.gameObject.SetActive(value: false);
 		mapNodeTemplate.gameObject.SetActive(value: false);
+		seedButton.onClick.AddListener(CopySeed);
 	}
 
 	protected override void OnShowing()
@@ -176,13 +187,12 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 			StringBuilder stringBuilder = new StringBuilder();
 			if (Utils.TryParseIso8601Timestamp(record.SaveTimestamp, out var result))
 			{
-				stringBuilder.Append(result.ToString(L10nManager.Info.Culture)).Append("  ");
+				stringBuilder.AppendLine(result.ToString(L10nManager.Info.Culture));
 			}
 			else
 			{
 				stringBuilder.AppendLine("？时？刻");
 			}
-			stringBuilder.Append(RandomGen.SeedToString(record.Seed)).AppendLine();
 			stringBuilder.AppendLine($"Tooltip.Difficulty{record.Difficulty}.Name".Localize());
 			if (record.ResultType == GameResultType.Failure)
 			{
@@ -229,6 +239,7 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 					_ => throw new ArgumentOutOfRangeException(), 
 				});
 			}
+			seedText.text = RandomGen.SeedToString(record.Seed);
 			topInfoText.text = stringBuilder.ToString();
 			baseManaParent.DestroyChildren();
 			if (ManaGroup.TryParse(record.BaseMana, out var result2))
@@ -284,5 +295,18 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 	private void ClearRecord()
 	{
 		dataParent.gameObject.SetActive(value: false);
+	}
+
+	private void CopySeed()
+	{
+		GUIUtility.systemCopyBuffer = seedText.text;
+		StartCoroutine(CopySeedRunner());
+	}
+
+	private IEnumerator CopySeedRunner()
+	{
+		seedCopyHint.gameObject.SetActive(value: true);
+		yield return new WaitForSeconds(0.5f);
+		seedCopyHint.gameObject.SetActive(value: false);
 	}
 }

@@ -208,6 +208,9 @@ public class VnPanel : UiPanel
 	private AdvSlotEntry[] advSlots;
 
 	[SerializeField]
+	private GameObject advMask;
+
+	[SerializeField]
 	private Transform characterSlotRoot;
 
 	[SerializeField]
@@ -309,7 +312,7 @@ public class VnPanel : UiPanel
 
 	private DialogRunner _dialogRunner;
 
-	private DialogPhase _currentPhase;
+	private DialogLinePhase _currentLineShowing;
 
 	private Adventure _currentAdventure;
 
@@ -416,25 +419,18 @@ public class VnPanel : UiPanel
 		if (_dialogRunner != null)
 		{
 			await _dialogRunner.ReloadLocalizationAsync();
-			DialogPhase currentPhase = _currentPhase;
-			if (!(currentPhase is DialogLinePhase dialogLinePhase))
-			{
-				if (currentPhase is DialogOptionsPhase)
-				{
-					OptionWidget[] array = optionWidgets;
-					foreach (OptionWidget optionWidget in array)
-					{
-						if (optionWidget.isActiveAndEnabled)
-						{
-							optionWidget.GetComponentInChildren<TextMeshProUGUI>().text = optionWidget.Option.GetLocalizedText(_dialogRunner);
-						}
-					}
-				}
-			}
-			else
+			if (_currentLineShowing != null)
 			{
 				_currentRevealTime = _totalRevealTime;
-				mainText.text = dialogLinePhase.GetLocalizedText(_dialogRunner);
+				_activeText.text = _currentLineShowing.GetLocalizedText(_dialogRunner);
+			}
+			OptionWidget[] array = optionWidgets;
+			foreach (OptionWidget optionWidget in array)
+			{
+				if (optionWidget.isActiveAndEnabled)
+				{
+					optionWidget.GetComponentInChildren<TextMeshProUGUI>().text = optionWidget.Option.GetLocalizedText(_dialogRunner);
+				}
 			}
 		}
 		if (_leftCharacterNameUnit != null)
@@ -449,6 +445,32 @@ public class VnPanel : UiPanel
 		{
 			adventureTitleText.text = _currentAdventure.Title;
 		}
+	}
+
+	private string HandleLineArgument(string arg, string format)
+	{
+		if (arg.StartsWith('@'))
+		{
+			ReadOnlySpan<char> span = ((ReadOnlySpan<char>)arg)[1..];
+			if (MemoryExtensions.Equals(span, "PlayerName", StringComparison.Ordinal))
+			{
+				UnitName obj = GameRun?.Player.GetName() ?? UnitNameTable.GetDefaultPlayerName();
+				(bool colored, NounCase @case, UnitNameStyle style) tuple = UnitName.ParseFormat(format);
+				NounCase item = tuple.@case;
+				UnitNameStyle item2 = tuple.style;
+				return obj.ToString(colored: true, item, item2);
+			}
+			if (MemoryExtensions.Equals(span, "PlayerShortName", StringComparison.Ordinal))
+			{
+				UnitName obj2 = GameRun?.Player.GetName() ?? UnitNameTable.GetDefaultPlayerName();
+				(bool colored, NounCase @case, UnitNameStyle style) tuple2 = UnitName.ParseFormat(format);
+				NounCase item3 = tuple2.@case;
+				UnitNameStyle item4 = tuple2.style;
+				return obj2.ToString(colored: true, item3, (item4 == UnitNameStyle.Default) ? UnitNameStyle.Short : item4);
+			}
+			throw new ArgumentException("Invalid argument in dialog: " + arg);
+		}
+		return arg;
 	}
 
 	public void SetNextButton(bool active, int? index = null, Action call = null)
@@ -531,7 +553,10 @@ public class VnPanel : UiPanel
 		optionSourceLayout.SetActive(value: false);
 		nextButton.onClick.AddListener(() =>
 		{
-			_nextButtonHandler?.Invoke();
+			if (!IsTempLocked)
+			{
+				_nextButtonHandler?.Invoke();
+			}
 		});
 		nextButton.gameObject.SetActive(value: false);
 		skipIcon.gameObject.SetActive(value: false);
@@ -984,6 +1009,7 @@ public class VnPanel : UiPanel
 		if (runner != null)
 		{
 			_dialogRunner = runner;
+			_dialogRunner.LineArgumentHandler = HandleLineArgument;
 			if (adventure != null)
 			{
 				_currentAdventure = adventure;
@@ -1025,7 +1051,6 @@ public class VnPanel : UiPanel
 				{
 					break;
 				}
-				_currentPhase = item4;
 				if (!(item4 is DialogLinePhase dialogLinePhase))
 				{
 					if (!(item4 is DialogOptionsPhase { Options: var options }))
@@ -1064,6 +1089,7 @@ public class VnPanel : UiPanel
 					_optionTooltipList.Clear();
 					continue;
 				}
+				_currentLineShowing = dialogLinePhase;
 				SetCharacterName();
 				if (_nextLineAsVariable != null)
 				{
@@ -1124,7 +1150,7 @@ public class VnPanel : UiPanel
 		optionsRoot.SetActive(value: false);
 		_runningCoroutine = null;
 		_dialogRunner = null;
-		_currentPhase = null;
+		_currentLineShowing = null;
 		_extraSettings = null;
 		HideContent();
 	}
@@ -1141,6 +1167,7 @@ public class VnPanel : UiPanel
 		adventureTitle.SetActive(value: false);
 		adventureFrame.gameObject.SetActive(value: false);
 		optionsRoot.SetActive(value: false);
+		advMask.SetActive(value: false);
 		root.SetActive(value: false);
 	}
 
@@ -1402,6 +1429,20 @@ public class VnPanel : UiPanel
 		}
 	}
 
+	[RuntimeCommand("zoomAdventureImage", "")]
+	[UsedImplicitly]
+	public IEnumerator ZoomAdventureImage(float scale, float time, int slotIndex = 0, bool zoomIn = true)
+	{
+		if (_advSlots.TryGetValue(slotIndex, out var result))
+		{
+			yield return result.GetImage(front: true).transform.DOScale(scale, time).SetEase(Ease.OutQuint).WaitForCompletion();
+		}
+		else
+		{
+			Debug.LogError($"Cannot find adventure slot {slotIndex}");
+		}
+	}
+
 	[RuntimeCommand("crossfadeAdventureImage", "")]
 	[UsedImplicitly]
 	public IEnumerator CrossfadeAdventureImage(string suffix, float time, int slotIndex = 0)
@@ -1468,6 +1509,11 @@ public class VnPanel : UiPanel
 		RawImage image = result.GetImage(front);
 		image.texture = texture;
 		image.color = new Color(1f, 1f, 1f, alpha);
+		if (slotIndex == 4)
+		{
+			image.rectTransform.localScale = new Vector3(1.2f, 1.2f, 1.2f);
+			advMask.SetActive(value: true);
+		}
 		result.IsActive = true;
 	}
 

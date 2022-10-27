@@ -167,8 +167,8 @@ ReverseJiejie:
 Changzhizhen:
   Name: 常置阵
   Description: |-
-    |保留时：|对随机敌人造成 {Value1} 点伤害。
-    |手牌中：|当{PlayerName}失去一个正面效果时，伤害提高 {Value2} 点。
+    |保留时|：对随机敌人造成 {Value1} 点伤害。
+    |手牌中|：当{PlayerName}失去一个正面效果时，伤害提高 {Value2} 点。
 
 ReimuLucky:
   Name: 吉签开运
@@ -200,13 +200,10 @@ JiejieAttack:
   Name: 结界猛击
   Description: |-
     造成 {Damage} 点伤害。
-    如果{PlayerName}拥有|护盾|，额外造成|护盾|值 ({ShieldDamage}) 的伤害。
+    额外造成相当于{PlayerName}|护盾|值 ({ShieldDamage}) 的伤害。
   NonbattleDescription: |-
     造成 {Damage} 点伤害。
-    如果{PlayerName}拥有|护盾|，造成|护盾|值的伤害。
-  UpgradedNonbattleDescription: |-
-    造成 {Damage} 点伤害。
-    如果{PlayerName}拥有|护盾|，造成|护盾|值的伤害。
+    额外造成相当于{PlayerName}|护盾|值的伤害。
   FlavorText: 最强拒绝型结界，能用来阻挡弹幕的也能用来打脸。
 
 YakongDianxue:
@@ -223,6 +220,11 @@ QinggeManwu:
     抽 {Value1} 张牌，|升级|它们直到本场战斗结束。
     抽到每张已|升级|的牌获得 {Value2} 点|护盾|。
   FlavorText: 灵梦微步，罗袜生尘。
+
+FreeFly:
+  Name: 自由飞行
+  Description: '{PlayerName}的回合开始时，获得 {Mana} 。'
+  FlavorText: 在外界称孤道寡的飞行能力，在幻想乡只能算平平无奇。
 
 YinyangXueyin:
   Name: 阴阳血印
@@ -242,7 +244,7 @@ Wunvyu:
   Name: 最凶恶的巫女玉
   Description: |-
     造成 {Damage} 点伤害 {Value1} 次。 
-    |手牌中：|抽牌阶段外每抽一张牌，伤害提高 {Value2} 。
+    |手牌中|：抽牌阶段外每抽一张牌，伤害提高 {Value2} 。
 
 MomentPower:
   Name: 刹那亚空穴
@@ -287,11 +289,6 @@ HuijuQiankun:
     将一张|阴阳玉|加入手中。
     |放逐|所有其它手牌，每|放逐|一张牌，|阴阳玉|伤害提高 {Value1} 点。
 
-FreeFly:
-  Name: 自由飞行
-  Description: '{PlayerName}的回合开始时，获得 {Mana} 。'
-  FlavorText: 在外界称孤道寡的飞行能力，在幻想乡只能算平平无奇。
-
 ReimuInstant:
   Name: 「梦想封印 瞬」
   Description: |-
@@ -314,6 +311,11 @@ KuosanJiejie:
     |每支付<sprite="ManaSprite" name="W">：|获得 {Block} 点|格挡|。
     |每支付<sprite="ManaSprite" name="R">：|对所有敌人造成 {Damage} 点伤害。
 
+QiqingYishi:
+  Name: 祈晴仪式
+  Description: 将一张|幻虹|加入手中。
+  UpgradedDescription: 将一张|幻虹|和一张|光芒|加入手中。
+
 KuosanLingfu:
   Name: 扩散灵符
   Description: |-
@@ -334,7 +336,7 @@ Qingshan:
 AutoQumobang:
   Name: 暴走驱魔棒
   Description: |-
-    |手牌中：|回合开始时多抽 {Value1} 张牌。
+    |手牌中|：回合开始时多抽 {Value1} 张牌。
     生效 {Value2} 次后|放逐|自身。
   FlavorText: 「自主的驱魔棒正在抢夺巫女们的工作岗位。」——《文文新闻·经济版》
 
@@ -345,12 +347,22 @@ GapLady:
     获得{Mana}。
     抽 {Value2} 张牌。
 
+ChunseXiaojing:
+  Name: 春色小径
+  Description: 将 {Value1} 张|新生|加入手中。
+
 ReimuSakura:
   Name: 梦想樱花封印
   Description: |-
     对所有敌人造成 {Damage} 点伤害。
     恢复 {Value1} 点生命值。
     |成长|：费用降低{Mana}。
+
+SenluoJiejie:
+  Name: 森罗结界
+  Description: |-
+    获得 {Shield} 点|护盾|。
+    下回合开始时，失去全部|护盾|，对所有敌人造成相当于|护盾|值的伤害。
 
 MarisaAttackB:
   Name: 幻象激光
@@ -382,20 +394,13 @@ RedLaser:
   Name: 火热射线
   Description: |-
     造成 {Damage} 点伤害。
-    |超载 {Value2} ：|改为造成 {OverdriveDamage} 点伤害。
+    |超载 {Value2} ：|造成两次伤害。
   FlavorText: 对策冬日异变的招式之一。
 
 Potion:
   Name: 不稳定魔药
-  Description: 进入手中时：获得 {Mana} ，对一个随机敌人造成 {Damage} 点伤害，|放逐|本牌。
+  Description: '|进入手中时|：获得 {Mana} ，对一个随机敌人造成 {Damage} 点伤害，|放逐|本牌。'
   FlavorText: 警告！该魔药随时可能爆炸！
-
-MarisaDraw:
-  Name: 随机应变
-  Description: |-
-    抽 {Value1} 张牌。
-    如果{PlayerName}处于|爆发|，获得{Mana}。
-  FlavorText: 人生最悲哀的莫过于牌打完了，但法力没花完。
 
 SatelliteIllusion:
   Name: 卫星幻觉
@@ -409,6 +414,13 @@ DropBook:
     获得 {Block} 点|格挡|。
     将 {Value1} 张|占星|加入手中。
   FlavorText: 「我对传统魔法没有兴趣，请不要再来了！」
+
+MarisaDraw:
+  Name: 随机应变
+  Description: |-
+    抽 {Value1} 张牌。
+    如果{PlayerName}处于|爆发|，获得{Mana}。
+  FlavorText: 人生最悲哀的莫过于牌打完了，但法力没花完。
 
 DarkSatellite:
   Name: 至暗卫星
@@ -435,8 +447,8 @@ WinterWarm:
 AsteroidBelt:
   Name: 小行星带
   Description: |-
-    造成 {Damage} 点伤害。
-    如果本场战斗打出的上一张牌包含红色：获得 {Value1} 层|充能|。
+    造成 {Damage} 点伤害 {Value1} 次。
+    如果本场战斗打出的上一张牌包含红色：获得 {Value2} 层|充能|。
   FlavorText: 请勿在扣动扳机时直视八卦炉。
 
 HuojianSaoba:
@@ -448,9 +460,6 @@ HuojianSaoba:
 JinjiBlock:
   Name: 紧急防御
   Description: 获得 {Block} 点|格挡|。
-  UpgradedDescription: |-
-    获得 {Block} 点|格挡|。
-    |超载 {Value2} ：|改为获得 {OverdriveBlock} 点|格挡|。
 
 Alioth:
   Name: 玉衡星
@@ -486,13 +495,10 @@ RainbowStar:
     造成 {Damage} 点伤害。
     |每支付<sprite="ManaSprite" name="P">：|伤害提高 {Value1} 点，获得 {Value2} 点<sprite="Point" name="Power">。
 
-ShinningPotion:
-  Name: 夜光蘑菇
-  Description: |-
-    获得 {Block} 点|格挡|。
-    将一张|不稳定魔药|洗入抽牌堆。
-    |超载 {Value2} ：|改为两张。
-  FlavorText: 「博丽神社火锅宴」采购的「菌类拼盘」由魔理沙亲手栽培，经数道工序秘制，绝无食品安全问题。
+ScryBlock:
+  Name: 早有预谋
+  Description: 每次|占卜|时，{PlayerName}获得 {Value1} 点|格挡|。
+  FlavorText: 「晚饭后我都会外出散步，看看谁家可以让我闯空门——我是说串门。」
 
 ShibaiChanwu:
   Name: 失败产物
@@ -500,6 +506,14 @@ ShibaiChanwu:
     将 {Value1} 张|不稳定魔药|洗入弃牌堆。
     将 {Value2} 张|暗影|洗入抽牌堆。
   FlavorText: 即便是制作甜品都可能有风险。
+
+ShinningPotion:
+  Name: 夜光蘑菇
+  Description: |-
+    获得 {Block} 点|格挡|。
+    将一张|不稳定魔药|洗入抽牌堆。
+    |超载 {Value2} ：|改为两张。
+  FlavorText: 「博丽神社火锅宴」采购的「菌类拼盘」由魔理沙亲手栽培，经数道工序秘制，绝无食品安全问题。
 
 Yinhe:
   Name: 银河
@@ -511,6 +525,22 @@ StarSky:
   Name: 璀璨星空
   Description: 获得 {Value1} 层|充能|。
 
+LearnAstrology:
+  Name: 天文研修
+  Description: '{PlayerName}的回合开始时，如果手中没有|占星|，将一张|占星|加入手中。'
+  FlavorText: 「她怎么就只愿意看星星不愿意看看我呢。」
+
+PoisonPotion:
+  Name: 魔女坩埚
+  Description: |-
+    |不稳定魔药|还会施加 {Value1} 层|中毒|。
+    将 {Value2} 张|不稳定魔药|洗入抽牌堆。
+
+PotionJungle:
+  Name: 荧光森林
+  Description: '{PlayerName}的回合结束时，将 {Value1} 张|不稳定魔药|洗入弃牌堆。'
+  FlavorText: 炸裂的魔药滋养了原料的生长，实现了魔力内循环。
+
 AccuracyLaser:
   Name: 定向激光
   Description: |-
@@ -518,20 +548,12 @@ AccuracyLaser:
     每当这张牌被|保留|时，费用降低{Mana}，直到战斗结束。
   FlavorText: 「你以为我会出非定向激光？没想到吧！」
 
-ScryBlock:
-  Name: 早有预谋
-  Description: 每次|占卜|时，{PlayerName}获得 {Value1} 点|格挡|。
-  FlavorText: 「晚饭后我都会外出散步，看看谁家可以让我闯空门——我是说串门。」
-
-PotionJungle:
-  Name: 荧光森林
-  Description: '{PlayerName}的回合结束时，将 {Value1} 张|不稳定魔药|洗入弃牌堆。'
-  FlavorText: 炸裂的魔药滋养了原料的生长，实现了魔力内循环。
-
-LearnAstrology:
-  Name: 天文研修
-  Description: '{PlayerName}的回合开始时，如果手中没有|占星|，将一张|占星|加入手中。'
-  FlavorText: 「她怎么就只愿意看星星不愿意看看我呢。」
+CollectionDefense:
+  Name: 大而不倒
+  Description: 获得相当于抽牌堆数量的|格挡|。（{Block} 点）
+  UpgradedDescription: 获得相当于抽牌堆数量的|护盾|。（{Shield} 点）
+  NonbattleDescription: 获得相当于抽牌堆数量的|格挡|。
+  UpgradedNonbattleDescription: 获得相当于抽牌堆数量的|护盾|。
 
 MarisaEat:
   Name: 大快朵颐
@@ -541,12 +563,6 @@ MarisaEat:
   ExtraDescription1: |-
     获得 {Value1} 层|专注|。
     |d:初见：恢复 {Value2} 点生命值。|
-
-FireUpBagualu:
-  Name: 点燃炉火
-  Description: |-
-    下一张攻击牌造成的伤害加 {Value1} 点。
-    获得 {Value2} 层|充能|。
 
 BurstDraw:
   Name: 速度对决
@@ -572,15 +588,17 @@ ThrowBigStar:
     |超载 {Value2} ：|造成两次伤害。
   FlavorText: 「欢迎收听废线铁路电台。本月，来自魔理沙·雾雨演唱的『ThrowingSta』再度登上幻想乡流行音乐榜单的首位……」
 
-SolarSystem:
-  Name: 太阳系仪
-  Description: '{PlayerName}的回合开始时，获得 {Value1} 层|充能|。'
+FireUpBagualu:
+  Name: 点燃炉火
+  Description: |-
+    获得 {Value1} 层|充能|。
+    获得 {Value2} 点|火力|，此效果受到|爆发|加成。
 
 ShootMoon:
   Name: 射月
   Description: |-
     造成 {Damage} 点伤害。
-    敌人的意图为攻击时，获得 {Value1} 层|充能|。
+    |超载 {Value2} ：|获得 {Value1} 层|闪避|。
 
 RunAway:
   Name: 逃离现场
@@ -601,7 +619,7 @@ MixAndShake:
   FlavorText: 打开前请勿摇晃。
 
 WizardStudy:
-  Name: 魔女的坩埚
+  Name: 魔力转化器
   Description: |-
     获得 {Value1} 点|火力|和|灵力|。
     每回合打出的第一张牌费用增加{Mana}。
@@ -609,9 +627,10 @@ WizardStudy:
 ExilePotion:
   Name: 废物利用
   Description: 选择抽牌堆中的至多 {Value1} 张|厄运|或状态牌，|放逐|它们，将等量的|不稳定魔药|洗入弃牌堆。
+  UpgradedDescription: 选择抽牌堆和手中的至多 {Value1} 张|厄运|或状态牌，|放逐|它们，将等量的|不稳定魔药|洗入弃牌堆。
 
 PotionDefense:
-  Name: 流星共鸣
+  Name: 伴星飞行
   Description: |-
     获得 {Block} 点|格挡|。
     本回合内，每当一张|不稳定魔药|触发时，获得 {Value1} 点|护盾|。
@@ -620,6 +639,10 @@ EventHorizon:
   Name: 黑洞视界
   Description: |-
     进入|爆发|。
+    下回合开始时死亡。
+  UpgradedDescription: |-
+    进入|爆发|。
+    获得 {Value1} 点|暂得火力|。
     下回合开始时死亡。
 
 UpgradePotion:
@@ -639,8 +662,15 @@ RedGiantStar:
   Name: 红巨星陨落
   Description: |-
     造成 {Damage} 点伤害。
-    如果{PlayerName}处于|爆发|，将一张|火焰|加入手中。
+    |超载 {Value2} ：|将一张|火焰|加入手中。
+  UpgradedDescription: |-
+    造成 {Damage} 点伤害。
+    |超载 {Value2} ：|将一张|幻虹|加入手中。
   FlavorText: 「幸好对面不是芙兰」
+
+SolarSystem:
+  Name: 太阳系仪
+  Description: '{PlayerName}的回合开始时，获得 {Value1} 层|充能|。'
 
 FinalSpark:
   Name: 究极火花
@@ -654,28 +684,11 @@ HuoliQuankai:
   Name: 火力全开
   Description: |-
     |爆发|造成三倍伤害。
-    进入|爆发|。
+    获得 {Value1} 层|充能|。
   UpgradedDescription: |-
-    |爆发|造成三倍伤害，进入|爆发|时，改为获得{Mana}。
+    |爆发|造成三倍伤害。
     进入|爆发|。
   FlavorText: 启动后备隐藏能源！
-
-StarlightTaifengSummoner:
-  Name: 汇聚星光
-  Description: |-
-    将一张|星光台风|加入抽牌堆。
-    |每支付{Mana}：|它多攻击一次。
-    |每支付<sprite="ManaSprite" name="R">：|它多造成 {Value1} 点伤害。
-  UpgradedDescription: |-
-    将一张|星光台风+|加入抽牌堆。
-    |每支付{Mana}：|它多攻击一次。
-    |每支付<sprite="ManaSprite" name="R">：|它多造成 {Value1} 点伤害。
-  FlavorText: 攒法力千日，用法力一时。
-
-StarlightTaifeng:
-  Name: 星光台风
-  Description: 造成 {Damage} 点伤害 {Value1} 次。
-  FlavorText: 「最后一击！等等，我看看这个叫『有限伤害』的效果是什么……」
 
 MasterOfCollection:
   Name: 收集专家
@@ -685,8 +698,29 @@ MasterOfCollection:
 ChargingPotion:
   Name: 放射元素
   Description: |-
-    将 {Value2} 张|不稳定魔药|洗入抽牌堆。
     每当一张|不稳定魔药|触发时，获得 {Value1} 层|充能|。
+    将 {Value2} 张|不稳定魔药|加入手中。
+
+StarlightTaifengSummoner:
+  Name: 汇聚星光
+  Description: |-
+    将一张|星光台风|加入抽牌堆。
+    |每支付{Mana}：|它多造成一次伤害。
+    |每支付<sprite="ManaSprite" name="R">：|它多造成 {Value1} 点伤害。
+  UpgradedDescription: |-
+    将一张|星光台风+|加入抽牌堆。
+    |每支付{Mana}：|它多造成一次伤害。
+    |每支付<sprite="ManaSprite" name="R">：|它多造成 {Value1} 点伤害。
+  FlavorText: 攒法力千日，用法力一时。
+
+StarlightTaifeng:
+  Name: 星光台风
+  Description: 造成 {Damage} 点伤害 {Value1} 次。
+  FlavorText: 「最后一击！等等，我看看这个叫『有限伤害』的效果是什么……」
+
+FindCollection:
+  Name: 远程支援
+  Description: 从 {Value1} 张随机的非{PlayerName}牌中选择一张加入手中，它|暂塑|为{Mana}，具有|放逐|、|虚无|。
 
 WhiteLaser:
   Name: 镭光射击
@@ -704,16 +738,48 @@ BlazingStar:
 
 IceSpark:
   Name: 冰冻射线
-  Description: 对所有敌人造成 {Damage} 点伤害，施加 {Value1} |严寒|（目标失去与|严寒|层数相等的生命）。
+  Description: 对所有敌人造成 {Damage} 点伤害，施加 {Value1} 层|严寒|。
+
+ChillPotion:
+  Name: 冷却剂
+  Description: |-
+    |不稳定魔药|还会施加 {Value1} 层|严寒|。
+    将 {Value2} 张|不稳定魔药|洗入抽牌堆。
 
 ChargingToMana:
   Name: 充能转化
   Description: 失去所有的|充能|，每失去一层：获得{Mana}，抽一张牌。
   FlavorText: 一开始用蓝色形态战斗不就好了吗。
 
+MoguMaster:
+  Name: 蘑菇专家
+  Description: 从 {Value1} 张随机的|蘑菇|中选择 {Value2} 张加入手中。
+
+RedMogu:
+  Name: 毒蝇伞
+  Description: 施加 {Value1} 层|中毒|。
+
+GreenMogu:
+  Name: 鳞皮扇菇
+  Description: 将 {Value1} 张|不稳定魔药|洗入抽牌堆。
+
+BlueMogu:
+  Name: 霍氏粉褶菌
+  Description: 抽 {Value1} 张牌。
+
+PurpleMogu:
+  Name: 紫蜡蘑
+  Description: 恢复 {Value1} 点生命。
+
+JungleMaster:
+  Name: 森林居民
+  Description: |-
+    获得 {Block} 点|格挡|。
+    |战斗开始时|：获得 {Value1} 点|护盾|。
+
 ManaJungle:
   Name: 森林探险
-  Description: 抽取时：将 {Value1} 张|幻虹|加入手中，然后|放逐|本牌。
+  Description: '|抽取时|：将 {Value1} 张|幻虹|加入手中，然后|放逐|本牌。'
   FlavorText: 「天呀还有意外收获！」
 
 SakuyaAttackW:
@@ -776,7 +842,7 @@ CoolMaid:
 SakuyaTwiceAttack:
   Name: 闪光弹跳
   Description: |-
-    对所有敌人 {Damage} 点伤害 {Value1} 次。
+    对所有敌人造成 {Damage} 点伤害 {Value1} 次。
     将 {Value2} 张|飞刀|洗入弃牌堆。
 
 SakuyaWeak:
@@ -879,9 +945,12 @@ MihuanJack:
   Name: 迷幻杰克
   Description: 回合开始时，获得 {Value1} 层|时域冲击|。
 
-TimeLord:
-  Name: 主宰时空
-  Description: 获得 {Value1} 层|时域冲击|。
+SakuyaGraze:
+  Name: 意外躲避
+  Description: |-
+    获得 {Shield} 点|护盾|。
+    获得 {Value1} 层|闪避|。
+    洗牌时回到手中。
 
 SakuyaClock:
   Name: 咲夜特制怀表
@@ -889,12 +958,9 @@ SakuyaClock:
     造成 {Damage} 点伤害。
     以本牌击败一名敌人时，|放逐|本牌，结束{PlayerName}的回合，进行一个额外的回合。
 
-SakuyaGraze:
-  Name: 意外躲避
-  Description: |-
-    获得 {Shield} 点|护盾|。
-    获得 {Value1} 层|闪避|。
-    洗牌时回到手中。
+DangerousMagician:
+  Name: 危险的魔术师
+  Description: 每当一张|飞刀|生效时，{PlayerName}获得 {Value1} 层|时域冲击|。
 
 ShengquanZaiwo:
   Name: 胜券在握
@@ -959,15 +1025,9 @@ StopTime:
   Name: 凝固时间
   Description: '{PlayerName}的回合结束时，剩余法力中随机的 {Value1} 点，不会流失。'
 
-DangerousMagician:
-  Name: 危险的魔术师
-  Description: TODO
-
-LunaDial:
-  Name: 个人空间
-  Description: |-
-    结束{PlayerName}的回合，进行一个额外的回合。
-    抽取时：费用降低{Mana}，直到战斗结束。
+TimeLord:
+  Name: 主宰时空
+  Description: 获得 {Value1} 层|时域冲击|。
 
 TimeWalk:
   Name: 时间行走
@@ -982,6 +1042,12 @@ TimeWalk:
 LunaClock:
   Name: 月神之钟
   Description: 结束{PlayerName}的回合，进行一个额外的回合，这一回合攻击无法造成伤害。
+
+LunaDial:
+  Name: 个人空间
+  Description: |-
+    结束{PlayerName}的回合，进行一个额外的回合。
+    |抽取时|：费用降低{Mana}，直到战斗结束。
 
 SpecialClock:
   Name: 女仆秘技
@@ -1010,8 +1076,7 @@ PerfectServant:
 
 BackToFuture:
   Name: 回到未来
-  Description: 对调抽牌堆和弃牌堆。
-  UpgradedDescription: |-
+  Description: |-
     对调抽牌堆和弃牌堆。
     抽 {Value1} 张牌。
 
@@ -1046,9 +1111,7 @@ SakuyaSpeedup:
 
 CirnoAttackU:
   Name: 冰锥射击
-  Description: |-
-    造成 {Damage} 点伤害。
-    施加|寒冷|。
+  Description: 造成 {Damage} 点伤害。
 
 CirnoBlockG:
   Name: 绿叶护体
@@ -1073,6 +1136,10 @@ SummerFlower:
   Description: |-
     造成 {Damage} 点伤害。
     |成长|：伤害提高 {Value1} 点。
+
+CirnoCangni:
+  Name: 藏匿于林
+  Description: 获得护盾，将一张生机加入你的手牌。
 
 KoishiAttackG:
   Name: 蔷薇花开
@@ -1138,6 +1205,12 @@ HuashanQingjing:
 BailianNingshen:
   Name: 凝神
   Description: 从 {Value1} 张随机的普通牌中选择一张加入手中，它|暂塑|为{Mana}，具有|放逐|、|虚无|。
+  UpgradedDescription: |-
+    从 {Value1} 张随机的普通牌中选择一张加入手中，它|暂塑|为{Mana}，具有|放逐|、|虚无|。
+    |初见：|将一张|光芒|加入手中。
+  ExtraDescription1: |-
+    从 {Value1} 张随机的普通牌中选择一张加入手中，它|暂塑|为{Mana}，具有|放逐|、|虚无|。
+    |d:初见：将一张光芒加入手中。|
   FlavorText: 圣白莲女士的「佛家讲坛」系列短视频很受中老年村民和年轻妖怪的欢迎。
 
 RingoJinghua:
@@ -1164,6 +1237,13 @@ YuetuInvincible:
     失去 {Value2} 点|灵力|。
   FlavorText: 逃离了无秽的世界，来到了污秽的乐园。
 
+PlayWithWater:
+  Name: 戏水
+  Description: |-
+    抽 {Value1} 张牌。
+    选择一张手牌丢弃。
+  FlavorText: Play with water.
+
 QinglanAttack:
   Name: 兔已着陆
   Description: |-
@@ -1171,13 +1251,6 @@ QinglanAttack:
     |占卜| {Scry} 。
     抽 {Value2} 张牌。
   FlavorText: 好像原地传送了……
-
-PlayWithWater:
-  Name: 戏水
-  Description: |-
-    抽 {Value1} 张牌。
-    选择一张手牌丢弃。
-  FlavorText: Play with water.
 
 KokoroAttack:
   Name: 杞人忧地
@@ -1209,7 +1282,7 @@ DoremyDuplicate:
 
 LeidiBlizzard:
   Name: 延长的冬日
-  Description: 对所有敌人造成 {Damage} 点伤害，施加 {Value1} |严寒|（目标失去与|严寒|层数相等的生命）。
+  Description: 对所有敌人造成 {Damage} 点伤害，施加 {Value1} 层|严寒|。
   FlavorText: 冬日将至。冬日已来。再战冬日。重返冬日。
 
 GuijiZaoxingYuan:
@@ -1247,6 +1320,14 @@ YonglinCard:
   Description: '{PlayerName}的每回合使用第一张牌后，将一张它|暂塑|为{Mana}的复制加入手中，这张复制具有|放逐|和|虚无|。'
   FlavorText: 智慧之神选择了逃匿，所以逃匿这算是智慧之行吗？
 
+Shadow:
+  Name: 暗影
+  FlavorText: 「我本可以忍受光明，如果我不曾见过露米娅。」
+
+YuyukoDebuff:
+  Name: 无寿之梦
+  Description: 施加 {Value1} 回合的|虚弱|和|易伤|。
+
 ShannvAttack:
   Name: 瘴气四溢
   Description: |-
@@ -1258,7 +1339,7 @@ SatoriAttack:
   Name: 心花绽放
   Description: |-
     对所有敌人造成 {Damage} 点伤害。
-    |直觉|：每有一个敌人的意图为攻击时，获得 {Value1} 点|格挡|。
+    |直觉|：如果有敌人的意图为攻击，获得 {Block} 点|格挡|。
   FlavorText: 和外界流行的"比心"有异曲同工之妙。
 
 MystiaSing:
@@ -1275,16 +1356,17 @@ RumiaBlock:
     将一张|暗影|加入手中。
   FlavorText: 没看见就是 0 伤害。
 
-YuyukoDebuff:
-  Name: 无寿之梦
-  Description: 施加 {Value1} 回合的|虚弱|和|易伤|。
-
-HinaAttack:
-  Name: 厄运之轮
+SatoriMemory:
+  Name: 深沉回忆
   Description: |-
-    造成 {Damage} 点伤害 {Value1} 次。
-    卡组里每有一张|厄运|，重复一次伤害。
-  FlavorText: 别担心，坏运气之后还会是坏运气。
+    从弃牌堆的随机 {Value1} 张牌中选择一张移回手中。
+    |直觉|：它|暂塑|为{Mana}。
+  FlavorText: 「这个网站的密码是什么来着？」
+
+ShannvAbility:
+  Name: 原因不明的热病
+  Description: 在{PlayerName}的回合结束时，对所有敌人施加 {Value1} 层|中毒|。
+  FlavorText: 医生提醒您，多喝热水。
 
 BlackHorseZui:
   Name: 黑天马的罪孽
@@ -1293,36 +1375,40 @@ BlackHorseZui:
     对所有敌人 {Damage} 点伤害 {Value2} 次。
   FlavorText: 「这个弹幕是….超速罚单？！」
 
-SatoriMemory:
-  Name: 深沉回忆
-  Description: |-
-    将弃牌堆中随机的 {Value1} 张攻击牌移回手牌。
-    |直觉|：这些牌的费用|暂时减少|{Mana}。
-  FlavorText: 「这个网站的密码是什么来着？」
-
 XiaoemoBook:
   Name: 恶魔典籍
   Description: |-
-    选择一张手牌|放逐|，将一张|灵异|加入手中。
+    选择一张手牌|放逐|。
     抽 {Value1} 张牌。
+    |初见：|将一张|灵异|加入手中。
+  ExtraDescription1: |-
+    选择一张手牌|放逐|。
+    抽 {Value1} 张牌。
+    |d:初见：将一张灵异加入手中。|
   FlavorText: 里面记载着诸如「往汽水里丢放糖」之类的内容。
 
-ShannvAbility:
-  Name: 原因不明的热病
-  Description: 在{PlayerName}的回合结束时，对所有敌人施加 {Value1} 层|中毒|。
-  FlavorText: 医生提醒您，多喝热水。
+HinaAttack:
+  Name: 厄运之轮
+  Description: |-
+    造成 {Damage} 点伤害 {Value1} 次。
+    卡组里每有一张|厄运|，多造成一次伤害。
+  FlavorText: 别担心，坏运气之后还会是坏运气。
+
+BailianBlack:
+  Name: 拥抱黑暗
+  Description: 所有的非攻击非能力牌的费用降至{Mana}，它们打出后被|放逐|。
+  FlavorText: 妖术通念过，佛祖心中留。世人若学我，如同进魔道。
 
 GrimoireStudy:
   Name: 研读魔导书
   Description: |-
     失去 {Value1} 点生命。
     |每支付<sprite="ManaSprite" name="1">|就多持续一回合：回合结束时将一张|幻虹|加入手中。
+  UpgradedDescription: |-
+    失去 {Value1} 点生命。
+    将一张|幻虹|加入手中。
+    |每支付<sprite="ManaSprite" name="1">|就多持续一回合：回合结束时将一张|幻虹|加入手中。
   FlavorText: 「先等我查查这个妖怪的弱点……」
-
-BailianBlack:
-  Name: 拥抱黑暗
-  Description: 所有的非攻击非能力牌的费用降至{Mana}，它们打出后被|放逐|。
-  FlavorText: 妖术通念过，佛祖心中留。世人若学我，如同进魔道。
 
 TrueMoon:
   Name: 真实的满月
@@ -1331,6 +1417,19 @@ TrueMoon:
     获得 {Value1} 点|火力|。
     打出 {Value2} 张牌后死亡。
   FlavorText: 真实的满月下，一切皆为狂妄的幻想。
+
+YinglangHowl:
+  Name: 满月咆哮
+  Description: 对所有敌人施加 {Value1} 点|暂失火力|和 {Value2} 回合|易伤|。
+
+RemiliaJizao:
+  Name: 急躁
+  Description: |-
+    抽 {Value1} 张牌。
+    这个回合内无法再抽牌。
+  FlavorText: |-
+    「如果下一抽还是"人造珠宝"我就要闹了！」
+    ——周五欢乐夜
 
 LeiguAttack:
   Name: 低音的雷鼓
@@ -1352,18 +1451,17 @@ HuaBlock:
     获得 {Value1} 点|暂得火力|。
   FlavorText: 犬走椛的仇恨拉得很稳，妖怪之山的妖怪们都抢着拉她进队。
 
-YinglangHowl:
-  Name: 满月咆哮
-  Description: 对所有敌人施加 {Value1} 点|暂失火力|和 {Value2} 回合|易伤|。
+BailianPower:
+  Name: 肉体强化
+  Description: 获得 {Value1} 点|火力|。
+  FlavorText: 经书上写了BMI和增肌的内容。
 
-RemiliaJizao:
-  Name: 急躁
+MeilingBlock:
+  Name: 红寸劲
   Description: |-
-    抽 {Value1} 张牌。
-    这个回合内无法再抽牌。
-  FlavorText: |-
-    「如果下一抽还是"人造珠宝"我就要闹了！」
-    ——周五欢乐夜
+    获得 {Block} 点|格挡|和 {Shield} 点|护盾|。
+    本牌亦受|火力|加成。
+  FlavorText: 威胁打人之前先做好挨打的准备。
 
 SuikaBigball:
   Name: 元鬼玉
@@ -1374,18 +1472,6 @@ SuikaBigball:
     造成 {Damage} 点伤害，对其他敌人造成一半的伤害。
     失去 {Value1} |火力|。
   FlavorText: 对其他种族而言，鬼的力量还是太难掌控了。
-
-MeilingBlock:
-  Name: 红寸劲
-  Description: |-
-    获得 {Block} 点|格挡|和 {Shield} 点|护盾|。
-    本牌亦受|火力|加成。
-  FlavorText: 威胁打人之前先做好挨打的准备。
-
-BailianPower:
-  Name: 肉体强化
-  Description: 获得 {Value1} 点|火力|。
-  FlavorText: 经书上写了BMI和增肌的内容。
 
 MeihongFire:
   Name: 无差别起火符
@@ -1412,6 +1498,12 @@ MeihongPower:
     战斗结束时，如{PlayerName}的生命值低于一半，恢复 {Value2} 点生命。
   FlavorText: 被诅咒的永生者，此世永为苦行。
 
+Reborn:
+  Name: 新生
+  Description: |-
+    丢弃最左边的手牌。
+    抽一张牌。
+
 HuiyeMana:
   Name: 竹取的物语
   Description: '{PlayerName}的回合开始时，获得 {Value1} 点随机的法力；每回合提高 {Value1} 点。'
@@ -1437,7 +1529,7 @@ Panzi:
   Name: 水盘子
   Description: |-
     造成 {Damage} 点伤害。
-    抽取时：将一张本牌的复制加入手中。
+    |抽取时|：将一张本牌的复制加入手中。
 
 TiangouOrder:
   Name: 大天狗的号令
@@ -1476,6 +1568,11 @@ XiaodingKill:
   Name: 脱魂仪式
   Description: 如果目标敌人的生命值不超过 {Value1} 点，使其直接死亡。
 
+SijiCard:
+  Name: 有罪或无罪
+  Description: 选择一张手牌，如果它是|厄运|或状态牌，将它|放逐|；否则|保留|它一回合，它的费用减少{Mana}，直到战斗结束。
+  FlavorText: 饭后是否付钱是重要的裁决依据。
+
 YukariAttack:
   Name: 生与死的境界
   Description: |-
@@ -1483,24 +1580,19 @@ YukariAttack:
     如果{PlayerName}在自己回合内恢复或失去过生命，回合结束时本牌从弃牌堆回到手中且|暂塑|为{Mana}。
   FlavorText: 「生与死之间有一条纤薄的境界线。你会在那里找到我。」
 
-SijiCard:
-  Name: 有罪或无罪
-  Description: 选择一张手牌，如果它是|厄运|或状态牌，将它|放逐|；否则|保留|它一回合，它的费用减少{Mana}，直到战斗结束。
-  FlavorText: 饭后是否付钱是重要的裁决依据。
-
 QingeUpgrade:
   Name: 邪仙秘法
   Description: |-
     造成 {Damage} 点伤害。
     |退治|时，永久|升级|一张牌。
 
-TannvCard:
-  Name: 形势逆转
-  Description: 将抽牌堆顶和弃牌堆顶的各一张牌加入手中，它们|暂塑|为{Mana}。
-
 KokoroDance:
   Name: 假面丧心舞
   Description: 每当敌人受到负面状态时，{PlayerName}对他造成 {Value1} 点伤害。
+
+TannvCard:
+  Name: 形势逆转
+  Description: 将抽牌堆顶和弃牌堆顶的各一张牌加入手中，它们|暂塑|为{Mana}。
 
 ChengDefense:
   Name: 天仙鸣动
@@ -1512,17 +1604,11 @@ MogongAttack:
   Name: 埴轮造形
   Description: |-
     造成 {Damage} 点伤害。
-    |手牌中：|打出其他攻击牌时，复制其基本伤害值。
+    |手牌中|：打出其他攻击牌时，复制其基本伤害值。
 
 TianziMana:
   Name: 天人飞翔
   Description: 获得{Mana}。
-
-HuashanDefense:
-  Name: 务光雷击
-  Description: |-
-    获得 {Block} 点|格挡|。
-    在这回合内，获得 {Value1} 点|带电|。
 
 HappyNewYear:
   Name: 新年参拜
@@ -1530,11 +1616,11 @@ HappyNewYear:
     从三张随机的攻击或防御牌里选择一张加入手中。
     如果选择了攻击牌，获得 {Value1} 点|火力|；否则获得 {Value1} 点|灵力|。
 
-XingMoney:
-  Name: 光辉宝枪
+HuashanDefense:
+  Name: 务光雷击
   Description: |-
-    造成 {Damage} 点伤害。
-    |退治|时，获得 {Value1} 点<sprite="Point" name="Gold">。
+    获得 {Block} 点|格挡|。
+    在这回合内，获得 {Value1} 点|带电|。
 
 ZhenmiaowanAttack:
   Name: 一寸法师的末裔
@@ -1545,16 +1631,22 @@ ZhenmiaowanAttack:
     造成 {Damage} 点伤害。
     本回合内技能牌和防御牌的费用降低{Mana}。
 
+XingMoney:
+  Name: 光辉宝枪
+  Description: |-
+    造成 {Damage} 点伤害。
+    |退治|时，获得 {Value1} 点<sprite="Point" name="Gold">。
+
 PoorAttack:
   Name: 陷入贫困
   Description: |-
-    支付 {MoneyCost} 点<sprite="Point" name="Gold">。
+    失去 {Value1} 点<sprite="Point" name="Gold">。
     造成 {Damage} 点伤害。
   FlavorText: 莫欺少女穷。
 
 SnowGirlCard:
   Name: 雪女造访
-  Description: 施加 {Value1} |严寒|（目标失去与|严寒|层数相等的生命）。
+  Description: 施加 {Value1} 层|严寒|。
 
 AliceAttack:
   Name: 惨虐之光
@@ -1599,7 +1691,7 @@ YijiuAttack:
   Name: 龙神电光
   Description: |-
     造成 {Damage} 点伤害。
-    |退治|时，获得 {Value1} 回合|天衣无缝|。
+    以本牌击败一名敌人时，|放逐|本牌，获得 {Value1} 回合|天衣无缝|。
 
 ReisenMana:
   Name: 幻视调律
@@ -1610,7 +1702,7 @@ FourFlan:
   Name: 四重存在
   Description: |-
     造成 {Damage} 点伤害 {Value1} 次。
-    战斗开始时，将 {Value2} 张复制加入抽牌堆中：这些复制|暂塑|为{Mana}，具有|放逐|、|虚无|。
+    |战斗开始时|：将 {Value2} 张复制加入抽牌堆中，这些复制|暂塑|为{Mana}，具有|放逐|、|虚无|。
   ExtraDescription1: 造成 {Damage} 点伤害 {Value1} 次。
 
 HekaHellRain:
@@ -1620,12 +1712,6 @@ HekaHellRain:
 ReisenAttack:
   Name: 疯狂之梦
   Description: '|每支付<sprite="ManaSprite" name="2">：|对所有敌人造成 {Damage} 点伤害。'
-
-HehuanAttack:
-  Name: 深山菜刀狂
-  Description: |-
-    造成 {Damage} 点伤害 {Value1} 次。
-    抽 {Value1} 张牌。
 
 FlanPlayAlone:
   Name: 独自玩耍
@@ -1639,9 +1725,11 @@ FangxiangHeal:
   Description: 从弃牌堆里随机选择 {Value1} 张牌|放逐|，每|放逐|一张牌恢复 {Value2} 点生命。
   FlavorText: 「她的手不会酸的吗？」
 
-CloseEyeShoot:
-  Name: 闭目射击
-  Description: 随机对敌人造成 {Damage} 点伤害 {Value1} 次。
+HehuanAttack:
+  Name: 深山菜刀狂
+  Description: |-
+    造成 {Damage} 点伤害 {Value1} 次。
+    抽 {Value1} 张牌。
 
 QingeHeal:
   Name: 通灵之术
@@ -1655,11 +1743,9 @@ RinDraw:
   Description: 每抽到一张状态牌，抽 {Value1} 张牌。
   FlavorText: 猫猫擅长和奇怪的东西对话。
 
-Shengyan:
-  Name: 盛宴
-  Description: |-
-    造成 {Damage} 点伤害。
-    |退治|时，永久获得 {Value1} 点最大生命值。
+CloseEyeShoot:
+  Name: 闭目射击
+  Description: 随机对敌人造成 {Damage} 点伤害 {Value1} 次。
 
 KongMana:
   Name: 炉心融解
@@ -1670,9 +1756,54 @@ KongMana:
     选择一张手牌|放逐|，获得相当于它费用的法力。
     将一张|幻虹|加入手中。
 
+Shengyan:
+  Name: 盛宴
+  Description: |-
+    造成 {Damage} 点伤害。
+    |退治|时，永久获得 {Value1} 点最大生命值。
+
 ModuoluoFire:
   Name: 秽那之火
   Description: 每当<sprite="ManaSprite" name="P">被支付时，对所有敌人造成 {Value1} 点伤害。
+
+Zhulianshen:
+  Name: 山神的注连绳
+  Description: |-
+    获得 {Block} 点|格挡|。
+    抵挡接下来受到的 {Value1} 张状态牌（将它|放逐|）。
+
+ZoufangWater:
+  Name: 诹访清流
+  Description: |-
+    造成 {Damage} 点伤害 {Value1} 次。
+    每打出一张能力牌，伤害提高 {Value2} 点。（共计 {AdditionalDamage} 点）
+
+PaluxiCurse:
+  Name: 丑时参拜
+  Description: |-
+    造成 {Damage} 点伤害。
+    施加 {Value1} 回合|虚弱|和|易伤|。
+    将一张随机的|厄运|加入弃牌堆（不会进入卡组）。
+  FlavorText: 今日凌晨二时三十分，桥姬水某某在一神社违规参拜时被执勤巫女当场抓获。
+
+ZoufangSnake:
+  Name: 土著神崇拜
+  Description: |-
+    失去 {Value1} 点生命。
+    从全部颜色的中立稀有能力牌中随机 {Value2} 张，选择一张加入手中，它|暂塑|为{Mana}。
+
+YachieDefend:
+  Name: 龟甲地狱
+  Description: |-
+    阻挡{PlayerName}的下 {Value1} 次生命损失。
+    如果伤害来源是敌人，还会反弹给他。
+
+TodayYesterday:
+  Name: 今昔幻想乡
+  Description: |-
+    {PlayerName}|闪避|伤害时，获得 {Value1} 点|火力|。
+    获得 {Value2} 层|闪避|。
+  FlavorText: 传说有位游手好闲的强大剑士，常以收割、焚烧无辜园丁的花田为乐。幸好他没遇到幽香。
 
 FakeHuiye:
   Name: 竹取物语（伪）
@@ -1690,12 +1821,6 @@ FlanBlack:
 AttackWithEveryColor:
   Name: 多彩攻击
   Description: '|每支付一点不同颜色的费用：|造成 {Damage} 点伤害。'
-
-Zhulianshen:
-  Name: 山神的注连绳
-  Description: |-
-    这张牌还没有准备好。
-    请期待游戏更新。
 
 YuyukoSing:
   Name: 彼岸歌声
@@ -1715,43 +1840,11 @@ MedicineGarden:
     这张牌还没有准备好。
     请期待游戏更新。
 
-YachieDefend:
-  Name: 龟甲地狱
-  Description: |-
-    这张牌还没有准备好。
-    请期待游戏更新。
-
-PaluxiCurse:
-  Name: 丑时参拜
-  Description: |-
-    这张牌还没有准备好。
-    请期待游戏更新。
-  FlavorText: 今日凌晨二时三十分，桥姬水某某在一神社违规参拜时被执勤巫女当场抓获。
-
 RuowujiCard:
   Name: 逆鳞的惊涛
   Description: |-
     这张牌还没有准备好。
     请期待游戏更新。
-
-ZoufangWater:
-  Name: 诹访清流
-  Description: |-
-    这张牌还没有准备好。
-    请期待游戏更新。
-
-ZoufangSnake:
-  Name: 土著神崇拜
-  Description: |-
-    这张牌还没有准备好。
-    请期待游戏更新。
-
-TodayYesterday:
-  Name: 今昔幻想乡
-  Description: |-
-    这张牌还没有准备好。
-    请期待游戏更新。
-  FlavorText: 传说有位游手好闲的强大剑士，常以收割、焚烧无辜园丁的花田为乐。幸好他没遇到幽香。
 
 JunkoNightmare:
   Name: 震颤的冰封噩梦
@@ -1886,6 +1979,13 @@ ToolUpgrade:
     |消耗品【{DeckCounter}】|
   FlavorText: 只要插入脑中就可以读取强大能力。问题是，怎么插入？
 
+ToolFirstAid:
+  Name: 急救箱
+  Description: |-
+    移除{PlayerName}身上的所有负面状态。
+    恢复 {Value1} 点生命。
+    |消耗品【{DeckCounter}】|
+
 ToolExile:
   Name: 智能清扫机
   Description: |-
@@ -1930,7 +2030,10 @@ VampireShoot2:
 
 WanderingSoul:
   Name: 彷徨的灵魂
-  Description: 获得 {Value1} 回合|天衣无缝|。
+  Description: |-
+    获得 {Value1} 回合|天衣无缝|。
+    这张牌还没有实际进入游戏。
+    请期待游戏更新。
 
 RabbitFoot:
   Name: 幸运兔腿
@@ -2042,7 +2145,7 @@ Riguang:
 
 Yueguang:
   Name: 寂静月光
-  Description: 抽取时：失去 {Value1} 点随机的法力。
+  Description: '|抽取时|：失去 {Value1} 点随机的法力。'
   FlavorText: 「当月光洒在我的脸上，我想我这把肯定能过~」
 
 Xingguang:
@@ -2053,10 +2156,6 @@ Xuanguang:
   Name: 眩光
   FlavorText: '{PlayerName}因为弹幕的亮光而头晕目眩。'
 
-Shadow:
-  Name: 暗影
-  FlavorText: 「我本可以忍受光明，如果我不曾见过露米娅。」
-
 BlackResidue:
   Name: 黑暗残留
   Description: '{PlayerName}的回合结束时，失去 {Value1} 点生命。'
@@ -2064,19 +2163,19 @@ BlackResidue:
 SakuyaLock:
   Name: 时间封锁
   Description: |-
-    触发一次|个人空间|效果。
+    触发一次|银之封锁|效果。
     （受到 {Value1} 点攻击伤害。）
-  NonbattleDescription: 触发一次|个人空间|效果。
+  NonbattleDescription: 触发一次|银之封锁|效果。
   FlavorText: 「还是让未来的我担心血量的问题吧。」
 
 Wushuai:
   Name: 凌冽剑光
-  Description: 抽取时：受到 {Value1} 层|锁定|，然后|放逐|本牌。
+  Description: '|抽取时|：受到 {Value1} 层|锁定|，然后|放逐|本牌。'
   FlavorText: 「看啊，你的死兆星在天上闪耀！」
 
 Chunguang:
   Name: 纯粹的光芒
-  Description: 抽取时：|纯化| {Value1} 。
+  Description: '|抽取时|：|纯化| {Value1} 。'
 
 Payment:
   Name: 转账
@@ -2150,15 +2249,15 @@ Misfortune:
 
 YuyukoMisfortune:
   Name: 饿灵附身
-  Description: '|手牌中：|每当{PlayerName}打出一张牌，失去 {Value1} 点生命。'
+  Description: '|手牌中|：每当{PlayerName}打出一张牌，失去 {Value1} 点生命。'
   FlavorText: 我常常在想，如果一个人失去了「死亡的能力」，他还能被算作人类吗？
 
 Drunk:
   Name: 醉酒
   Description: |-
-    |手牌中：|本回合只能打出 {Value1} 张牌。
+    |手牌中|：本回合只能打出 {Value1} 张牌。
     （已经打出 {Count} 张。）
-  NonbattleDescription: '|手牌中：|本回合只能打出 {Value1} 张牌。'
+  NonbattleDescription: '|手牌中|：本回合只能打出 {Value1} 张牌。'
   FlavorText: 针对不满符卡规则的妖怪们，鬼们特地制定了「豪饮决斗」的规则，在幻想乡发扬传统酒桌文化。
 
 Zhukeling:

@@ -17,6 +17,7 @@ public class L10nManager : Singleton<L10nManager>
 			VnTextRevealSpeed = 50f,
 			VnTextRevealAhead = 8f,
 			PreferShortName = true,
+			HideExhibitRarity = true,
 			Culture = new CultureInfo("en")
 		},
 		[Locale.ZhHans] = new L10nInfo
@@ -42,6 +43,7 @@ public class L10nManager : Singleton<L10nManager>
 			VnTextRevealSpeed = 50f,
 			VnTextRevealAhead = 8f,
 			PreferShortName = true,
+			HideExhibitRarity = true,
 			Culture = new CultureInfo("ru")
 		}
 	};
@@ -52,6 +54,7 @@ public class L10nManager : Singleton<L10nManager>
 
 	private static async UniTask ReloadAsync()
 	{
+		Info = InfoTable[Localization.CurrentLocale];
 		await Localization.ReloadCommonAsync();
 		await UnitNameTable.ReloadLocalizationAsync();
 		await Library.ReloadLocalizationsAsync();
@@ -61,7 +64,6 @@ public class L10nManager : Singleton<L10nManager>
 		{
 			await item.CustomLocalizationAsync();
 		}
-		Info = InfoTable[Localization.CurrentLocale];
 		LocaleChanged?.Invoke();
 		CrossPlatformHelper.SetWindowTitle("Game.Title".Localize());
 	}

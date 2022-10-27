@@ -16,7 +16,7 @@ public sealed class LanCard : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		Card[] cards = Battle.RollCards(new CardWeightTable(RarityWeightTable.OnlyUncommon, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), Value1, (CardConfig config) => config.Cost.Amount <= 5);
+		Card[] cards = Battle.RollCards(new CardWeightTable(RarityWeightTable.OnlyUncommon, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), Value1, (CardConfig config) => config.Cost.Amount <= 5);
 		MiniSelectCardInteraction interaction = new MiniSelectCardInteraction(cards)
 		{
 			Source = this

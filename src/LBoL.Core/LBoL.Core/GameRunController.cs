@@ -23,11 +23,15 @@ namespace LBoL.Core;
 
 public sealed class GameRunController
 {
+	private List<Card> _baseDeck;
+
 	private int _deckCardInstanceId;
 
 	private List<Stage> _stages;
 
 	private int _stageIndex = -1;
+
+	private List<JadeBox> _jadeBoxes;
 
 	private GameRunMapMode _mapMode;
 
@@ -67,6 +71,8 @@ public sealed class GameRunController
 
 	public ulong RootSeed { get; private set; }
 
+	public bool IsAutoSeed { get; private set; }
+
 	public RandomGen RootRng { get; private set; }
 
 	public RandomGen StationRng { get; private set; }
@@ -76,6 +82,8 @@ public sealed class GameRunController
 	public RandomGen AdventureRng { get; private set; }
 
 	public RandomGen ExhibitRng { get; private set; }
+
+	public RandomGen ShinningExhibitRng { get; private set; }
 
 	public RandomGen CardRng { get; private set; }
 
@@ -103,11 +111,13 @@ public sealed class GameRunController
 
 	public PlayerUnit Player { get; private set; }
 
+	public PlayerType PlayerType { get; private set; }
+
 	public ManaGroup BaseMana { get; private set; }
 
-	public List<Card> BaseDeck { get; private set; }
+	public IReadOnlyList<Card> BaseDeck => _baseDeck.AsReadOnly();
 
-	public IEnumerable<Card> BaseDeckWithOutUnremovable => BaseDeck.Where((Card card) => !card.Unremovable);
+	public IEnumerable<Card> BaseDeckWithOutUnremovable => _baseDeck.Where((Card card) => !card.Unremovable);
 
 	public int Money { get; private set; }
 
@@ -116,6 +126,8 @@ public sealed class GameRunController
 	public BattleController Battle { get; private set; }
 
 	public IReadOnlyList<Stage> Stages => _stages.AsReadOnly();
+
+	public IReadOnlyList<JadeBox> JadeBox => _jadeBoxes.AsReadOnly();
 
 	public int PlayedSeconds { get; private set; }
 
@@ -149,6 +161,14 @@ public sealed class GameRunController
 
 	public int AdditionalRewardCardCount { get; set; }
 
+	public int WanbaochuiFlag { get; set; }
+
+	public int AllCharacterCardsFlag { get; set; }
+
+	public int LootCardCommonDupeCount { get; set; }
+
+	public int LootCardUncommonDupeCount { get; set; }
+
 	public int RewardCardCount => (3 + AdditionalRewardCardCount).Clamp(0, 5);
 
 	public int RewardCardAbandonMoney { get; set; } = 5;
@@ -171,7 +191,9 @@ public sealed class GameRunController
 
 	public int WeakExtraPercentage { get; set; }
 
-	public int VulnerableExtraPercentage { get; set; }
+	public int EnemyVulnerableExtraPercentage { get; set; }
+
+	public int PlayerVulnerableExtraPercentage { get; set; }
 
 	public HashSet<GameEntity> TrueEndingBlockers { get; } = new HashSet<GameEntity>();
 
@@ -286,8 +308,20 @@ public sealed class GameRunController
 			item2.Index = item;
 			item2.InitExtraFlags(startupParameters.UserProfile);
 		}
-		RootSeed = startupParameters.Seed;
-		RootRng = new RandomGen(startupParameters.Seed);
+		ulong? seed = startupParameters.Seed;
+		if (seed.HasValue)
+		{
+			ulong valueOrDefault = seed.GetValueOrDefault();
+			RootSeed = valueOrDefault;
+			IsAutoSeed = false;
+			HasClearBonus = true;
+		}
+		else
+		{
+			RootSeed = RandomGen.GetRandomSeed();
+			IsAutoSeed = true;
+		}
+		RootRng = new RandomGen(RootSeed);
 		foreach (Stage stage in _stages)
 		{
 			stage.MapSeed = RootRng.NextULong();
@@ -297,6 +331,7 @@ public sealed class GameRunController
 		ShopRng = new RandomGen(RootRng.NextULong());
 		AdventureRng = new RandomGen(RootRng.NextULong());
 		ExhibitRng = new RandomGen(RootRng.NextULong());
+		ShinningExhibitRng = new RandomGen(RootRng.NextULong());
 		CardRng = new RandomGen(RootRng.NextULong());
 		GameRunEventRng = new RandomGen(RootRng.NextULong());
 		BattleRng = new RandomGen(RootRng.NextULong());
@@ -307,14 +342,19 @@ public sealed class GameRunController
 		DebutRng = new RandomGen(RootRng.NextULong());
 		UISeed = RootRng.NextULong();
 		Player = player;
-		BaseDeck = new List<Card>(startupParameters.Deck);
+		PlayerType = startupParameters.PlayerType;
+		_baseDeck = new List<Card>(startupParameters.Deck);
+		foreach (Card item5 in _baseDeck)
+		{
+			item5.IsGamerunInitial = true;
+		}
 		if (Puzzles.HasFlag(PuzzleFlag.StartMisfortune))
 		{
-			BaseDeck.Add(Library.CreateCard<Zhukeling>());
+			_baseDeck.Add(Library.CreateCard<Zhukeling>());
 		}
-		foreach (Card item5 in BaseDeck)
+		foreach (Card item6 in _baseDeck)
 		{
-			item5.InstanceId = ++_deckCardInstanceId;
+			item6.InstanceId = ++_deckCardInstanceId;
 		}
 		BaseMana = player.Config.InitialMana;
 		Money = startupParameters.InitMoneyOverride ?? player.Config.InitialMoney;
@@ -334,9 +374,9 @@ public sealed class GameRunController
 		}
 		_cardRewardWeightFactors = new Dictionary<string, float>();
 		_cardRareWeightFactor = 0.85f;
-		foreach (Card item6 in BaseDeck)
+		foreach (Card item7 in _baseDeck)
 		{
-			item6.GameRun = this;
+			item7.GameRun = this;
 		}
 		player.EnterGameRun(this);
 		if (Puzzles.HasFlag(PuzzleFlag.LowMaxHp))
@@ -345,6 +385,20 @@ public sealed class GameRunController
 			player.SetMaxHp(num, num);
 		}
 		GainExhibitInstantly(initExhibit);
+		HashSet<string> hashSet = new HashSet<string>();
+		_jadeBoxes = new List<JadeBox>();
+		foreach (JadeBox jadeBox in startupParameters.JadeBoxes)
+		{
+			foreach (string item8 in jadeBox.Config.Group)
+			{
+				if (hashSet.Contains(item8))
+				{
+					throw new InvalidOperationException("Cannot gain jade-box " + jadeBox.DebugName + ": already has group " + item8);
+				}
+				hashSet.Add(item8);
+			}
+			GainJadeBox(jadeBox);
+		}
 		Stats = new GameRunStats();
 	}
 
@@ -644,10 +698,14 @@ public sealed class GameRunController
 	public void EnterBattle(EnemyGroup enemyGroup)
 	{
 		RevealEnemyGroup(enemyGroup);
-		Battle = new BattleController(this, enemyGroup, BaseDeck);
+		Battle = new BattleController(this, enemyGroup, _baseDeck);
 		foreach (Exhibit exhibit in Player.Exhibits)
 		{
 			exhibit.EnterBattle();
+		}
+		foreach (JadeBox jadeBox in _jadeBoxes)
+		{
+			jadeBox.EnterBattle();
 		}
 	}
 
@@ -656,6 +714,10 @@ public sealed class GameRunController
 		foreach (Exhibit exhibit in Player.Exhibits)
 		{
 			exhibit.LeaveBattle();
+		}
+		foreach (JadeBox jadeBox in _jadeBoxes)
+		{
+			jadeBox.LeaveBattle();
 		}
 		Battle.Leave();
 		BattleStats stats = Battle.Stats;
@@ -948,18 +1010,28 @@ public sealed class GameRunController
 	public UniqueRandomPool<Type> CreateValidCardsPool(CardWeightTable weightTable, ManaGroup? manaLimit, bool colorLimit, bool applyFactors, [MaybeNull] Predicate<CardConfig> filter = null)
 	{
 		HashSet<string> hashSet = new HashSet<string> { Player.Id };
-		foreach (Exhibit exhibit in Player.Exhibits)
+		if (AllCharacterCardsFlag > 0)
 		{
-			if (exhibit.OwnerId != null)
+			foreach (PlayerUnitConfig item3 in PlayerUnitConfig.AllConfig())
 			{
-				hashSet.Add(exhibit.OwnerId);
+				hashSet.Add(item3.Id);
+			}
+		}
+		else
+		{
+			foreach (Exhibit exhibit in Player.Exhibits)
+			{
+				if (exhibit.OwnerId != null)
+				{
+					hashSet.Add(exhibit.OwnerId);
+				}
 			}
 		}
 		UniqueRandomPool<Type> uniqueRandomPool = new UniqueRandomPool<Type>();
-		foreach (var item3 in Library.EnumerateRollableCardTypes(UnlockLevel))
+		foreach (var item4 in Library.EnumerateRollableCardTypes(UnlockLevel))
 		{
-			Type item = item3.Item1;
-			CardConfig item2 = item3.Item2;
+			Type item = item4.Item1;
+			CardConfig item2 = item4.Item2;
 			if (!item2.IsPooled || item2.IsDebug || (filter != null && !filter(item2)))
 			{
 				continue;
@@ -994,20 +1066,20 @@ public sealed class GameRunController
 		return uniqueRandomPool;
 	}
 
-	internal Card[] GetRewardCards(CardWeightTable charaWeightTable, CardWeightTable friendWeightTable, CardWeightTable neutralWeightTable, CardWeightTable weightTable, int count, bool isBossReward = false)
+	internal Card[] GetRewardCards(CardWeightTable playerWeightTable, CardWeightTable friendWeightTable, CardWeightTable neutralWeightTable, CardWeightTable randomWeightTable, int count, bool isBossReward = false)
 	{
 		if (_cardRewardDecreaseRepeatRare)
 		{
-			charaWeightTable = ModifyRare(charaWeightTable, 0.01f);
+			playerWeightTable = ModifyRare(playerWeightTable, 0.01f);
 			friendWeightTable = ModifyRare(friendWeightTable, 0.01f);
 			neutralWeightTable = ModifyRare(neutralWeightTable, 0.01f);
-			weightTable = ModifyRare(weightTable, 0.01f);
+			randomWeightTable = ModifyRare(randomWeightTable, 0.01f);
 			_cardRewardDecreaseRepeatRare = false;
 		}
 		List<Card> cards = new List<Card>();
 		if (count > 0)
 		{
-			Card[] collection = RollCards(CardRng, charaWeightTable, 1, BaseMana, RewardAndShopCardColorLimitFlag == 0);
+			Card[] collection = RollCards(CardRng, playerWeightTable, 1, BaseMana, RewardAndShopCardColorLimitFlag == 0);
 			cards.AddRange(collection);
 		}
 		if (count > 1)
@@ -1032,19 +1104,10 @@ public sealed class GameRunController
 		{
 			if (cards.Any((Card c) => c.Config.Rarity == Rarity.Rare && !isBossReward))
 			{
-				weightTable = ModifyRare(weightTable, 0f);
+				randomWeightTable = ModifyRare(randomWeightTable, 0f);
 			}
-			Card[] collection4 = RollCards(CardRng, weightTable, 1, BaseMana, RewardAndShopCardColorLimitFlag == 0, applyFactors: true, ensureCount: false, (CardConfig config) => cards.All((Card c) => c.Id != config.Id));
+			Card[] collection4 = RollCards(CardRng, randomWeightTable, count - 3, BaseMana, RewardAndShopCardColorLimitFlag == 0, applyFactors: true, ensureCount: false, (CardConfig config) => cards.All((Card c) => c.Id != config.Id));
 			cards.AddRange(collection4);
-		}
-		if (count > 4)
-		{
-			if (cards.Any((Card c) => c.Config.Rarity == Rarity.Rare && !isBossReward))
-			{
-				weightTable = ModifyRare(weightTable, 0f);
-			}
-			Card[] collection5 = RollCards(CardRng, weightTable, 1, BaseMana, RewardAndShopCardColorLimitFlag == 0, applyFactors: true, ensureCount: false, (CardConfig config) => cards.All((Card c) => c.Id != config.Id));
-			cards.AddRange(collection5);
 		}
 		if (cards.Any((Card c) => c.Config.Rarity == Rarity.Rare))
 		{
@@ -1085,25 +1148,25 @@ public sealed class GameRunController
 			{
 			case 1:
 			{
-				Card[] collection4 = RollCards(CardRng, atkWeightTable, 2, BaseMana, RewardAndShopCardColorLimitFlag == 0);
+				Card[] collection4 = RollCards(ShopRng, atkWeightTable, 2, BaseMana, RewardAndShopCardColorLimitFlag == 0);
 				list.AddRange(collection4);
 				break;
 			}
 			case 2:
 			{
-				Card[] collection3 = RollCards(CardRng, defWeightTable, 2, BaseMana, RewardAndShopCardColorLimitFlag == 0);
+				Card[] collection3 = RollCards(ShopRng, defWeightTable, 2, BaseMana, RewardAndShopCardColorLimitFlag == 0);
 				list.AddRange(collection3);
 				break;
 			}
 			case 3:
 			{
-				Card[] collection2 = RollCards(CardRng, sklWeightTable, 2, BaseMana, RewardAndShopCardColorLimitFlag == 0);
+				Card[] collection2 = RollCards(ShopRng, sklWeightTable, 2, BaseMana, RewardAndShopCardColorLimitFlag == 0);
 				list.AddRange(collection2);
 				break;
 			}
 			case 0:
 			{
-				Card[] collection = RollCards(CardRng, ablWeightTable, 2, BaseMana, RewardAndShopCardColorLimitFlag == 0);
+				Card[] collection = RollCards(ShopRng, ablWeightTable, 2, BaseMana, RewardAndShopCardColorLimitFlag == 0);
 				list.AddRange(collection);
 				break;
 			}
@@ -1120,7 +1183,7 @@ public sealed class GameRunController
 
 	internal Card[] GetShopToolCards(CardWeightTable weightTable, int count)
 	{
-		Card[] array = RollCards(CardRng, weightTable, count, BaseMana, RewardAndShopCardColorLimitFlag == 0);
+		Card[] array = RollCards(ShopRng, weightTable, count, BaseMana, RewardAndShopCardColorLimitFlag == 0);
 		Card[] array2 = array;
 		foreach (Card card in array2)
 		{
@@ -1265,6 +1328,10 @@ public sealed class GameRunController
 				Status = GameRunStatus.Failure;
 				GenerateRecords(isAbandon: false, null, fromAdventure);
 			}
+			else
+			{
+				Player.Status = UnitStatus.Alive;
+			}
 		}
 		Player.DamageReceived.Execute(e);
 		VisualTrigger?.OnDamage(e.DamageInfo, triggerVisual);
@@ -1282,7 +1349,7 @@ public sealed class GameRunController
 			Amount = amount,
 			Target = Player,
 			Cause = ActionCause.Gap,
-			CanCancel = false
+			CanCancel = true
 		};
 		Player.HealingReceiving.Execute(e);
 		if (!e.IsCanceled)
@@ -1426,6 +1493,30 @@ public sealed class GameRunController
 		});
 	}
 
+	internal Card[] InternalAddDeckCards(Card[] cards)
+	{
+		List<Card> list = new List<Card>();
+		foreach (Card card in cards)
+		{
+			UpgradeNewDeckCardOnFlags(card);
+			card.GameRun = this;
+			card.InstanceId = ++_deckCardInstanceId;
+			_baseDeck.Add(card);
+			CardRevealed?.Invoke(card);
+			list.Add(card);
+			if (_baseDeck.Count == 9999)
+			{
+				break;
+			}
+		}
+		return list.ToArray();
+	}
+
+	public void AddDeckCard(Card card, bool triggerVisual = false, VisualSourceData sourceData = null)
+	{
+		AddDeckCards(new Card[1] { card }, triggerVisual, sourceData);
+	}
+
 	public void AddDeckCards(IEnumerable<Card> cards, bool triggerVisual = false, VisualSourceData sourceData = null)
 	{
 		CardsEventArgs e = new CardsEventArgs
@@ -1433,40 +1524,23 @@ public sealed class GameRunController
 			Cards = cards.ToArray()
 		};
 		DeckCardsAdding.Execute(e);
-		if (e.IsCanceled)
+		if (!e.IsCanceled)
 		{
-			return;
+			e.CanCancel = false;
+			e.Cards = InternalAddDeckCards(e.Cards);
+			DeckCardsAdded.Execute(e);
+			VisualTrigger?.OnAddDeckCards(e.Cards, triggerVisual, sourceData);
 		}
-		e.CanCancel = false;
-		List<Card> list = new List<Card>();
-		Card[] cards2 = e.Cards;
-		foreach (Card card in cards2)
-		{
-			UpgradeNewDeckCardOnFlags(card);
-			card.GameRun = this;
-			card.InstanceId = ++_deckCardInstanceId;
-			BaseDeck.Add(card);
-			CardRevealed?.Invoke(card);
-			list.Add(card);
-			if (BaseDeck.Count == 9999)
-			{
-				break;
-			}
-		}
-		e.Cards = list.ToArray();
-		BaseDeck.Sort(Card.CompareCard);
-		DeckCardsAdded.Execute(e);
-		VisualTrigger?.OnAddDeckCards(e.Cards, triggerVisual, sourceData);
 	}
 
 	public Card GetDeckCardByInstanceId(int instanceId)
 	{
-		return BaseDeck.FirstOrDefault((Card c) => c.InstanceId == instanceId);
+		return _baseDeck.FirstOrDefault((Card c) => c.InstanceId == instanceId);
 	}
 
 	public void UpgradeDeckCardByInstanceId(int instanceId)
 	{
-		Card card = BaseDeck.FirstOrDefault((Card c) => c.InstanceId == instanceId);
+		Card card = _baseDeck.FirstOrDefault((Card c) => c.InstanceId == instanceId);
 		if (card == null)
 		{
 			Debug.LogWarning($"Try upgrading card (instance-id: {instanceId}) from deck: not found");
@@ -1477,7 +1551,7 @@ public sealed class GameRunController
 
 	public void RemoveDeckCardByInstanceId(int instanceId)
 	{
-		Card card = BaseDeck.FirstOrDefault((Card c) => c.InstanceId == instanceId);
+		Card card = _baseDeck.FirstOrDefault((Card c) => c.InstanceId == instanceId);
 		if (card == null)
 		{
 			Debug.LogWarning($"Try removing card (instance-id: {instanceId}) from deck: not found");
@@ -1492,7 +1566,7 @@ public sealed class GameRunController
 		Card[] array2 = array;
 		foreach (Card card in array2)
 		{
-			if (!BaseDeck.Contains(card))
+			if (!_baseDeck.Contains(card))
 			{
 				throw new InvalidOperationException("Cannot remove " + card.Name + " which is not in deck");
 			}
@@ -1508,11 +1582,16 @@ public sealed class GameRunController
 			array2 = e.Cards;
 			foreach (Card item in array2)
 			{
-				BaseDeck.Remove(item);
+				_baseDeck.Remove(item);
 			}
 			DeckCardsRemoved.Execute(e);
 			VisualTrigger?.OnRemoveDeckCards(e.Cards, triggerVisual);
 		}
+	}
+
+	public void RemoveGamerunInitialCards()
+	{
+		RemoveDeckCards(_baseDeck.Where((Card card) => card.IsGamerunInitial));
 	}
 
 	public void UpgradeDeckCard(Card card, bool triggerVisual = false)
@@ -1526,7 +1605,7 @@ public sealed class GameRunController
 		Card[] array2 = array;
 		foreach (Card card in array2)
 		{
-			if (!BaseDeck.Contains(card))
+			if (!_baseDeck.Contains(card))
 			{
 				throw new InvalidOperationException("Upgrading card " + card.Name + " not in deck");
 			}
@@ -1553,7 +1632,7 @@ public sealed class GameRunController
 			throw new InvalidOperationException("随机升级牌数量为0或负数。");
 		}
 		List<Card> list = new List<Card>();
-		foreach (Card item in BaseDeck)
+		foreach (Card item in _baseDeck)
 		{
 			if (item.IsUpgraded || !item.CanUpgrade)
 			{
@@ -1608,6 +1687,18 @@ public sealed class GameRunController
 		ExhibitRevealed?.Invoke(exhibit);
 	}
 
+	private void GainJadeBox(JadeBox jadeBox)
+	{
+		if (_jadeBoxes.Any((JadeBox j) => j.Id == jadeBox.Id))
+		{
+			throw new ArgumentException("Cannot add duplicated JadeBox.", "jadeBox");
+		}
+		jadeBox.GameRun = this;
+		jadeBox.TriggerGain(this);
+		_jadeBoxes.Add(jadeBox);
+		jadeBox.TriggerAdded();
+	}
+
 	public void LoseExhibit(Exhibit exhibit, bool triggerVisual, bool removeFromRecord)
 	{
 		if (!Player.HasExhibit(exhibit))
@@ -1643,11 +1734,34 @@ public sealed class GameRunController
 
 	internal void AcquireCardReward(StationReward reward, Card card, int index)
 	{
-		AddDeckCards(new Card[1] { card }, triggerVisual: true, new VisualSourceData
+		if (LootCardCommonDupeCount > 0 && card.Config.Rarity == Rarity.Common)
 		{
-			SourceType = VisualSourceType.Reward,
-			Index = index
-		});
+			List<Card> list = new List<Card> { card };
+			list.AddRange(card.Clone(LootCardCommonDupeCount));
+			AddDeckCards(list, triggerVisual: true, new VisualSourceData
+			{
+				SourceType = VisualSourceType.Reward,
+				Index = index
+			});
+		}
+		else if (LootCardUncommonDupeCount > 0 && card.Config.Rarity == Rarity.Uncommon)
+		{
+			List<Card> list2 = new List<Card> { card };
+			list2.AddRange(card.Clone(LootCardUncommonDupeCount));
+			AddDeckCards(list2, triggerVisual: true, new VisualSourceData
+			{
+				SourceType = VisualSourceType.Reward,
+				Index = index
+			});
+		}
+		else
+		{
+			AddDeckCards(new Card[1] { card }, triggerVisual: true, new VisualSourceData
+			{
+				SourceType = VisualSourceType.Reward,
+				Index = index
+			});
+		}
 		foreach (Card item in reward.Cards.Where((Card c) => c != card))
 		{
 			if (!_cardRewardWeightFactors.TryGetValue(item.Id, out var value))
@@ -1684,10 +1798,32 @@ public sealed class GameRunController
 	internal void BuyCard(ShopItem<Card> cardItem)
 	{
 		cardItem.IsSoldOut = true;
-		AddDeckCards(new Card[1] { cardItem.Content }, triggerVisual: true, new VisualSourceData
+		Card content = cardItem.Content;
+		if (LootCardCommonDupeCount > 0 && content.Config.Rarity == Rarity.Common)
 		{
-			SourceType = VisualSourceType.Shop
-		});
+			List<Card> list = new List<Card> { content };
+			list.AddRange(content.Clone(LootCardCommonDupeCount));
+			AddDeckCards(list, triggerVisual: true, new VisualSourceData
+			{
+				SourceType = VisualSourceType.Shop
+			});
+		}
+		else if (LootCardUncommonDupeCount > 0 && content.Config.Rarity == Rarity.Uncommon)
+		{
+			List<Card> list2 = new List<Card> { content };
+			list2.AddRange(content.Clone(LootCardUncommonDupeCount));
+			AddDeckCards(list2, triggerVisual: true, new VisualSourceData
+			{
+				SourceType = VisualSourceType.Shop
+			});
+		}
+		else
+		{
+			AddDeckCards(new Card[1] { content }, triggerVisual: true, new VisualSourceData
+			{
+				SourceType = VisualSourceType.Shop
+			});
+		}
 		Stats.ShopConsumed += cardItem.Price;
 		ConsumeMoney(cardItem.Price);
 	}
@@ -1755,12 +1891,13 @@ public sealed class GameRunController
 			MaxHp = Player.MaxHp,
 			TotalMoney = TotalMoney,
 			BaseMana = BaseMana.ToString(),
-			Cards = BaseDeck.Select((Card c) => new CardRecordSaveData
+			Cards = _baseDeck.Select((Card c) => new CardRecordSaveData
 			{
 				Id = c.Id,
 				Upgraded = c.IsUpgraded
 			}).ToArray(),
-			Exhibits = ExhibitRecord.ToArray()
+			Exhibits = ExhibitRecord.ToArray(),
+			JadeBoxes = _jadeBoxes.Select((JadeBox j) => j.Id).ToArray()
 		};
 	}
 
@@ -1774,11 +1911,13 @@ public sealed class GameRunController
 			Difficulty = Difficulty,
 			Puzzles = Puzzles,
 			RootSeed = RootSeed,
+			IsAutoSeed = IsAutoSeed,
 			RootRng = RootRng.State,
 			StationRng = StationRng.State,
 			ShopRng = ShopRng.State,
 			AdventureRng = AdventureRng.State,
 			ExhibitRng = ExhibitRng.State,
+			ShinningExhibitRng = ShinningExhibitRng.State,
 			CardRng = CardRng.State,
 			GamerunEventRng = GameRunEventRng.State,
 			BattleRng = BattleRng.State,
@@ -1824,18 +1963,19 @@ public sealed class GameRunController
 		}
 		gameRunSaveData.Player = new PlayerSaveData
 		{
-			Name = Player.GetType().Name,
-			Us = Player.Us?.GetType().Name,
+			Name = Player.Id,
+			Us = Player.Us?.Id,
 			Hp = Player.Hp,
 			MaxHp = Player.MaxHp,
 			Power = Player.Power
 		};
+		gameRunSaveData.PlayerType = PlayerType;
 		gameRunSaveData.Mana = BaseMana.ToString();
-		foreach (Card item2 in BaseDeck)
+		foreach (Card item2 in _baseDeck)
 		{
 			gameRunSaveData.Deck.Add(new CardSaveData
 			{
-				Name = item2.GetType().Name,
+				Name = item2.Id,
 				InstanceId = item2.InstanceId,
 				IsUpgraded = item2.IsUpgraded,
 				DeckCounter = item2.DeckCounter
@@ -1849,9 +1989,16 @@ public sealed class GameRunController
 		{
 			gameRunSaveData.Exhibits.Add(new ExhibitSaveData
 			{
-				Name = exhibit.GetType().Name,
+				Name = exhibit.Id,
 				Counter = (exhibit.HasCounter ? new int?(exhibit.Counter) : ((int?)null)),
 				CardInstanceId = exhibit.CardInstanceId
+			});
+		}
+		foreach (JadeBox jadeBox in _jadeBoxes)
+		{
+			gameRunSaveData.JadeBoxes.Add(new JadeBoxSaveData
+			{
+				Name = jadeBox.Id
 			});
 		}
 		gameRunSaveData.CardRareWeightFactor = _cardRareWeightFactor;
@@ -1882,11 +2029,13 @@ public sealed class GameRunController
 			Difficulty = data.Difficulty,
 			Puzzles = data.Puzzles,
 			RootSeed = data.RootSeed,
+			IsAutoSeed = data.IsAutoSeed,
 			RootRng = RandomGen.FromState(data.RootRng),
 			StationRng = RandomGen.FromState(data.StationRng),
 			ShopRng = RandomGen.FromState(data.ShopRng),
 			AdventureRng = RandomGen.FromState(data.AdventureRng),
 			ExhibitRng = RandomGen.FromState(data.ExhibitRng),
+			ShinningExhibitRng = RandomGen.FromState(data.ShinningExhibitRng),
 			CardRng = RandomGen.FromState(data.CardRng),
 			GameRunEventRng = RandomGen.FromState(data.GamerunEventRng),
 			BattleRng = RandomGen.FromState(data.BattleRng),
@@ -1955,8 +2104,9 @@ public sealed class GameRunController
 		playerUnit.SetMaxHp(data.Player.Hp, data.Player.MaxHp);
 		playerUnit.Power = data.Player.Power;
 		gameRunController.Player = playerUnit;
+		gameRunController.PlayerType = data.PlayerType;
 		gameRunController.BaseMana = ManaGroup.Parse(data.Mana);
-		gameRunController.BaseDeck = new List<Card>();
+		gameRunController._baseDeck = new List<Card>();
 		foreach (CardSaveData item2 in data.Deck)
 		{
 			Card card = Library.CreateCard(item2.Name);
@@ -1967,7 +2117,7 @@ public sealed class GameRunController
 				card.Upgrade();
 			}
 			card.DeckCounter = item2.DeckCounter;
-			gameRunController.BaseDeck.Add(card);
+			gameRunController._baseDeck.Add(card);
 		}
 		gameRunController._deckCardInstanceId = data.DeckCardInstanceId;
 		gameRunController.Money = data.Money;
@@ -2002,6 +2152,14 @@ public sealed class GameRunController
 			exhibit.CardInstanceId = exhibit2.CardInstanceId;
 			exhibit.GameRun = gameRunController;
 			gameRunController.Player.AddExhibit(exhibit);
+		}
+		gameRunController._jadeBoxes = new List<JadeBox>();
+		foreach (JadeBoxSaveData jadeBox2 in data.JadeBoxes)
+		{
+			JadeBox jadeBox = Library.CreateJadeBox(jadeBox2.Name);
+			jadeBox.GameRun = gameRunController;
+			gameRunController._jadeBoxes.Add(jadeBox);
+			jadeBox.TriggerAdded();
 		}
 		if (data.Timing == SaveTiming.EnterMapNode)
 		{

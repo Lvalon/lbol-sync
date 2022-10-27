@@ -33,7 +33,7 @@ public sealed class StatisticalTotalDamageAction : EventBattleAction<Statistical
 		return 0;
 	}
 
-	internal StatisticalTotalDamageAction(IEnumerable<DamageAction> allBattleActions)
+	public StatisticalTotalDamageAction(IEnumerable<DamageAction> allBattleActions)
 	{
 		Unit unit = null;
 		SortedDictionary<Unit, IReadOnlyList<DamageEventArgs>> sortedDictionary = new SortedDictionary<Unit, IReadOnlyList<DamageEventArgs>>(new UnitComparer());

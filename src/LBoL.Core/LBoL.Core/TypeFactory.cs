@@ -46,7 +46,16 @@ internal static class TypeFactory<T> where T : class
 
 	public static async UniTask ReloadLocalizationTableAsync()
 	{
-		_typeLocalizers = await Localization.LoadTypeLocalizationTableAsync(typeof(T), AllTypes);
+		try
+		{
+			_typeLocalizers = await Localization.LoadTypeLocalizationTableAsync(typeof(T), AllTypes);
+		}
+		catch (Exception exception)
+		{
+			_typeLocalizers = new Dictionary<string, Dictionary<string, object>>();
+			Debug.LogError("[Localization] Failed to load localization for " + typeof(T).Name);
+			Debug.LogException(exception);
+		}
 		_failureTable = new Dictionary<string, string>();
 	}
 

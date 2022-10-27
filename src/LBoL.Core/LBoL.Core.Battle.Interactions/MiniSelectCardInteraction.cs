@@ -12,6 +12,8 @@ public class MiniSelectCardInteraction : Interaction
 
 	public bool HasSlideInAnimation { get; }
 
+	public bool IsAddCardToDeck { get; }
+
 	public Card SelectedCard
 	{
 		get
@@ -28,9 +30,10 @@ public class MiniSelectCardInteraction : Interaction
 		}
 	}
 
-	public MiniSelectCardInteraction(IEnumerable<Card> cards, bool hasSlideInAnimation = false)
+	public MiniSelectCardInteraction(IEnumerable<Card> cards, bool hasSlideInAnimation = false, bool isAddCardToDeck = false)
 	{
 		PendingCards = new List<Card>(cards).AsReadOnly();
 		HasSlideInAnimation = hasSlideInAnimation;
+		IsAddCardToDeck = isAddCardToDeck;
 	}
 }

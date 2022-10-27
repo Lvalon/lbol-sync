@@ -52,7 +52,7 @@ public sealed class WaijieYanshuang : Exhibit
 			{
 				int counter = Counter + 1;
 				Counter = counter;
-				gapStation.Dialogs.Add(new GapDialogSource("YukariProvide", new YanshuangCommandHandler(GameRun)));
+				gapStation.PostDialogs.Add(new StationDialogSource("YukariProvide", new YanshuangCommandHandler(GameRun)));
 			}
 		});
 	}

@@ -4,7 +4,6 @@ using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
-using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
 using LBoL.Core.Units;
 
@@ -24,7 +23,7 @@ public sealed class SatoriAttack : Card
 		yield return AttackAction(selector);
 		if (attackCount > 0)
 		{
-			yield return new CastBlockShieldAction(Battle.Player, new BlockInfo(Value1 * attackCount), BlockShieldType.Direct, cast: false);
+			yield return DefenseAction(cast: false);
 		}
 	}
 }

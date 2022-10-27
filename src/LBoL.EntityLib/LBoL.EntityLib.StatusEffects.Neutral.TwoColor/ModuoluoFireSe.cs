@@ -21,7 +21,17 @@ public sealed class ModuoluoFireSe : StatusEffect
 		if (value.Philosophy > 0)
 		{
 			NotifyActivating();
-			yield return new DamageAction(Battle.Player, Battle.EnemyGroup.Alives, DamageInfo.Reaction(Level * value.Philosophy));
+			int num = Level * value.Philosophy;
+			string gunName = "秽火";
+			if (num > 10)
+			{
+				gunName = "秽火B";
+			}
+			if (num > 20)
+			{
+				gunName = "秽火C";
+			}
+			yield return new DamageAction(Battle.Player, Battle.EnemyGroup.Alives, DamageInfo.Reaction(num), gunName);
 		}
 	}
 }

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using JetBrains.Annotations;
+using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
@@ -20,26 +21,6 @@ public sealed class Knife : Card
 	public override bool OnExileVisual => false;
 
 	public override bool OnMoveVisual => false;
-
-	private string PlayGun
-	{
-		get
-		{
-			if (Battle.Player.HasStatusEffect<KnifeWithLockedOn>())
-			{
-				if (!IsUpgraded)
-				{
-					return "TSakuyaKnifePower";
-				}
-				return "TSakuyaKnifePowerB";
-			}
-			if (!IsUpgraded)
-			{
-				return "TSakuyaKnife";
-			}
-			return "TSakuyaKnifeB";
-		}
-	}
 
 	public override IEnumerable<BattleAction> OnDiscard(CardZone srcZone)
 	{
@@ -72,5 +53,20 @@ public sealed class Knife : Card
 	{
 		EnemyUnit unit = Battle.EnemyGroup.Alives.MinBy((EnemyUnit enemyUnit) => enemyUnit.Hp);
 		yield return AttackAction(unit, DropDamage, IsUpgraded ? "TSakuyaKnifeAutoB" : "TSakuyaKnifeAuto");
+		if (Battle.Player.HasStatusEffect<DangerousMagicianSe>())
+		{
+			int level = Battle.Player.GetStatusEffect<DangerousMagicianSe>().Level;
+			yield return BuffAction<TimeAuraSe>(level, 0, 0, 0, 0f);
+		}
+	}
+
+	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
+	{
+		yield return AttackAction(selector);
+		if (Battle.Player.HasStatusEffect<DangerousMagicianSe>())
+		{
+			int level = Battle.Player.GetStatusEffect<DangerousMagicianSe>().Level;
+			yield return BuffAction<TimeAuraSe>(level, 0, 0, 0, 0f);
+		}
 	}
 }

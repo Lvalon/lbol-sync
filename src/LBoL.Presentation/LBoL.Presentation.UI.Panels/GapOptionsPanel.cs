@@ -245,7 +245,7 @@ public class GapOptionsPanel : UiPanel<GapStation>
 
 	private void GetRareCard()
 	{
-		Card[] cards = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), 1);
+		Card[] cards = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), 1);
 		GameRun.AddDeckCards(cards);
 		SelectedAndHide();
 	}

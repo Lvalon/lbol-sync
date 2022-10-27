@@ -9,5 +9,6 @@ public enum VisualSourceType
 	Gap,
 	Debug,
 	AbandonReward,
-	Entity
+	Entity,
+	CardSelect
 }

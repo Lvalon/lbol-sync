@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using JetBrains.Annotations;
 using LBoL.Core;
 using LBoL.Core.Battle;
+using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
 
@@ -17,8 +18,9 @@ public sealed class YijiuAttack : Card
 
 	private IEnumerable<BattleAction> OnEnemyDied(DieEventArgs args)
 	{
-		if (args.DieSource == this && !args.Unit.HasStatusEffect<Servant>())
+		if (args.DieSource == this)
 		{
+			yield return new ExileCardAction(this);
 			yield return BuffAction<Invincible>(0, Value1);
 		}
 	}

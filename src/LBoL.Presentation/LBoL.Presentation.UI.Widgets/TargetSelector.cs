@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using LBoL.Base;
 using LBoL.Core;
+using LBoL.Core.SaveData;
 using LBoL.Core.Units;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.Units;
@@ -42,12 +43,30 @@ public class TargetSelector : MonoBehaviour
 
 	private readonly List<UnitView> _potentialTargets = new List<UnitView>();
 
+	private bool _singleEnemyAutoSelect;
+
 	public bool PlayBoardHasPointer { get; set; }
 
 	private void Awake()
 	{
 		_parent = (RectTransform)transform.parent;
 		root.gameObject.SetActive(value: false);
+	}
+
+	private void OnEnable()
+	{
+		_singleEnemyAutoSelect = GameMaster.SingleEnemyAutoSelect;
+		GameMaster.SettingsChanged += OnSettingChanged;
+	}
+
+	private void OnDisable()
+	{
+		GameMaster.SettingsChanged -= OnSettingChanged;
+	}
+
+	private void OnSettingChanged(GameSettingsSaveData data)
+	{
+		_singleEnemyAutoSelect = data.SingleEnemyAutoSelect;
 	}
 
 	private void Update()
@@ -100,22 +119,31 @@ public class TargetSelector : MonoBehaviour
 
 	private void UpdateSingleEnemy()
 	{
-		Ray ray = CameraController.MainCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
-		bool flag = false;
 		Unit pendingTarget = null;
-		foreach (UnitView potentialTarget in _potentialTargets)
+		if (_singleEnemyAutoSelect && _potentialTargets.Count == 1)
 		{
-			if (!flag && potentialTarget.SelectorCollider != null)
+			UnitView unitView = _potentialTargets[0];
+			unitView.SelectingVisible = true;
+			pendingTarget = unitView.Unit;
+		}
+		else
+		{
+			Ray ray = CameraController.MainCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
+			bool flag = false;
+			foreach (UnitView potentialTarget in _potentialTargets)
 			{
-				flag = (potentialTarget.SelectingVisible = potentialTarget.SelectorCollider.Raycast(ray, out var _, float.PositiveInfinity));
-				if (flag)
+				if (!flag && potentialTarget.SelectorCollider != null)
 				{
-					pendingTarget = potentialTarget.Unit;
+					flag = (potentialTarget.SelectingVisible = potentialTarget.SelectorCollider.Raycast(ray, out var _, float.PositiveInfinity));
+					if (flag)
+					{
+						pendingTarget = potentialTarget.Unit;
+					}
 				}
-			}
-			else
-			{
-				potentialTarget.SelectingVisible = false;
+				else
+				{
+					potentialTarget.SelectingVisible = false;
+				}
 			}
 		}
 		if (_activeHand != null)
@@ -130,6 +158,10 @@ public class TargetSelector : MonoBehaviour
 
 	private EnemyUnit GetPointedEnemy(Vector2 screenPosition)
 	{
+		if (_singleEnemyAutoSelect && _potentialTargets.Count == 1 && _potentialTargets[0].Unit is EnemyUnit result)
+		{
+			return result;
+		}
 		Ray ray = CameraController.MainCamera.ScreenPointToRay(screenPosition);
 		foreach (UnitView potentialTarget in _potentialTargets)
 		{

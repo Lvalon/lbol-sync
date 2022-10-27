@@ -3,12 +3,12 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using JetBrains.Annotations;
-using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Adventures;
 using LBoL.Core.Battle.Interactions;
 using LBoL.Core.Cards;
 using LBoL.Core.Randoms;
+using UnityEngine;
 using Yarn;
 
 namespace LBoL.EntityLib.Adventures.Stage2;
@@ -20,17 +20,13 @@ public sealed class ShinmyoumaruForge : Adventure
 	{
 		public float WeightFor(Type type, GameRunController gameRun)
 		{
-			if (gameRun.BaseDeck.Count((Card c) => c.IsBasic) > 0)
-			{
-				return 1f;
-			}
-			return 0f;
+			return (gameRun.BaseDeck.Count((Card c) => c.IsBasic) > 0) ? 1 : 0;
 		}
 	}
 
 	protected override void InitVariables(IVariableStorage storage)
 	{
-		int num = GameRun.Player.MaxHp / 8;
+		int num = GameRun.Player.MaxHp / 4;
 		storage.SetValue("$loseMax", num);
 		bool boolValue = GameRun.BaseDeck.Count((Card c) => c.CanUpgrade && c.IsBasic) > 0;
 		storage.SetValue("$hasUpgradableBasics", boolValue);
@@ -38,20 +34,34 @@ public sealed class ShinmyoumaruForge : Adventure
 		storage.SetValue("$hasNonBasics", boolValue2);
 	}
 
-	[RuntimeCommand("upgradeBasicAtk", "")]
+	[RuntimeCommand("upgradeBasic", "")]
 	[UsedImplicitly]
-	public void UpgradeBasicAtk()
+	public IEnumerator UpgradeBasic()
 	{
-		List<Card> cards = GameRun.BaseDeck.Where((Card c) => c.CanUpgrade && c.Config.Type == CardType.Attack && c.IsBasic).ToList();
-		GameRun.UpgradeDeckCards(cards, triggerVisual: true);
-	}
-
-	[RuntimeCommand("upgradeBasicNonAtk", "")]
-	[UsedImplicitly]
-	public void UpgradeBasicNonAtk()
-	{
-		List<Card> cards = GameRun.BaseDeck.Where((Card c) => c.CanUpgrade && c.Config.Type != CardType.Attack && c.IsBasic).ToList();
-		GameRun.UpgradeDeckCards(cards, triggerVisual: true);
+		List<Card> basics = GameRun.BaseDeck.Where((Card c) => c.CanUpgrade && c.IsBasic).ToList();
+		for (int i = 0; i < basics.Count / 5 + 1; i++)
+		{
+			if (i == basics.Count / 5)
+			{
+				List<Card> list = new List<Card>();
+				for (int num = 0; num < basics.Count % 5; num++)
+				{
+					list.Add(basics[i * 5 + num]);
+				}
+				GameRun.UpgradeDeckCards(list, triggerVisual: true);
+				yield return new WaitForSeconds(2f);
+			}
+			else
+			{
+				List<Card> list2 = new List<Card>();
+				for (int num2 = 0; num2 < 5; num2++)
+				{
+					list2.Add(basics[i * 5 + num2]);
+				}
+				GameRun.UpgradeDeckCards(list2, triggerVisual: true);
+				yield return new WaitForSeconds(2f);
+			}
+		}
 	}
 
 	[RuntimeCommand("removeNonBasic", "")]
@@ -71,29 +81,37 @@ public sealed class ShinmyoumaruForge : Adventure
 		}
 	}
 
-	[RuntimeCommand("replaceBasicAtKs", "")]
+	[RuntimeCommand("replaceBasic", "")]
 	[UsedImplicitly]
-	public void ReplaceBasicAtKs()
+	public IEnumerator ReplaceBasic()
 	{
-		List<Card> list = GameRun.BaseDeckWithOutUnremovable.Where((Card c) => c.Config.Type == CardType.Attack && c.IsBasic).ToList();
-		Card[] array = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyCommon, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), list.Count);
+		List<Card> list = GameRun.BaseDeckWithOutUnremovable.Where((Card c) => c.IsBasic).ToList();
+		Card[] cardsMorph = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyCommon, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), list.Count);
 		GameRun.RemoveDeckCards(list);
-		if (array.Length != 0)
+		for (int i = 0; i < cardsMorph.Length / 5 + 1; i++)
 		{
-			GameRun.AddDeckCards(array, triggerVisual: true);
-		}
-	}
-
-	[RuntimeCommand("replaceBasicNonAtKs", "")]
-	[UsedImplicitly]
-	public void ReplaceBasicNonAtKs()
-	{
-		List<Card> list = GameRun.BaseDeckWithOutUnremovable.Where((Card c) => c.Config.Type != CardType.Attack && c.IsBasic).ToList();
-		Card[] array = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyCommon, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), list.Count);
-		GameRun.RemoveDeckCards(list);
-		if (array.Length != 0)
-		{
-			GameRun.AddDeckCards(array, triggerVisual: true);
+			if (i == cardsMorph.Length / 5)
+			{
+				List<Card> list2 = new List<Card>();
+				for (int num = 0; num < cardsMorph.Length % 5; num++)
+				{
+					list2.Add(cardsMorph[i * 5 + num]);
+				}
+				Card[] cards = list2.ToArray();
+				GameRun.AddDeckCards(cards, triggerVisual: true);
+				yield return new WaitForSeconds(2f);
+			}
+			else
+			{
+				List<Card> list3 = new List<Card>();
+				for (int num2 = 0; num2 < 5; num2++)
+				{
+					list3.Add(cardsMorph[i * 5 + num2]);
+				}
+				Card[] cards2 = list3.ToArray();
+				GameRun.AddDeckCards(cards2, triggerVisual: true);
+				yield return new WaitForSeconds(2f);
+			}
 		}
 	}
 }

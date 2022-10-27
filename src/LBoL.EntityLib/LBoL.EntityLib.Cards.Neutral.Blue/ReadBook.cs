@@ -33,7 +33,7 @@ public sealed class ReadBook : Card
 		{
 			yield break;
 		}
-		Card[] array = Battle.RollCards(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), Value1, (CardConfig config) => config.Colors.Count > 0 && config.Colors.All((ManaColor color) => color == ManaColor.White || color == ManaColor.Blue));
+		Card[] array = Battle.RollCards(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), Value1, (CardConfig config) => config.Colors.Count > 0 && config.Colors.All((ManaColor color) => color == ManaColor.White || color == ManaColor.Blue));
 		if (array.Length != 0)
 		{
 			MiniSelectCardInteraction interaction = new MiniSelectCardInteraction(array)

@@ -19,9 +19,9 @@ public sealed class HappyNewYear : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		Card attack = Battle.RollCard(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), (CardConfig config) => config.Type == CardType.Attack);
-		Card defense = Battle.RollCard(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), (CardConfig config) => config.Type == CardType.Defense);
-		Card item = Battle.RollCard(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), (CardConfig config) =>
+		Card attack = Battle.RollCard(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), (CardConfig config) => config.Type == CardType.Attack);
+		Card defense = Battle.RollCard(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), (CardConfig config) => config.Type == CardType.Defense);
+		Card item = Battle.RollCard(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), (CardConfig config) =>
 		{
 			CardType type = config.Type;
 			return (type == CardType.Attack || type == CardType.Defense) && config.Id != attack.Id && config.Id != defense.Id;

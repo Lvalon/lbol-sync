@@ -1,3 +1,4 @@
+using LBoL.Base;
 using LBoL.Core;
 using TMPro;
 using UnityEngine;
@@ -12,14 +13,24 @@ public class LocalizedText : MonoBehaviour
 	[SerializeField]
 	private string key;
 
+	[SerializeField]
+	private AssociationList<Locale, float> resizeTable;
+
+	private float _originSize;
+
 	private void Awake()
 	{
 		_textComponent = GetComponent<TextMeshProUGUI>();
+		_originSize = _textComponent.fontSize;
+	}
+
+	private void OnEnable()
+	{
 		OnLocaleChanged();
 		L10nManager.LocaleChanged += OnLocaleChanged;
 	}
 
-	private void OnDestroy()
+	private void OnDisable()
 	{
 		L10nManager.LocaleChanged -= OnLocaleChanged;
 	}
@@ -29,6 +40,14 @@ public class LocalizedText : MonoBehaviour
 		if (!string.IsNullOrWhiteSpace(key))
 		{
 			_textComponent.text = Localization.Localize(key);
+		}
+		if (resizeTable.TryGetValue(Localization.CurrentLocale, out var value))
+		{
+			_textComponent.fontSize = _originSize * value;
+		}
+		else
+		{
+			_textComponent.fontSize = _originSize;
 		}
 	}
 }

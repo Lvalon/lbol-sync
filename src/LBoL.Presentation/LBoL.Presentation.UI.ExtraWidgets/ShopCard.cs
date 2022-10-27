@@ -92,14 +92,18 @@ public class ShopCard : MonoBehaviour, IPointerClickHandler, IEventSystemHandler
 
 	public void OnPointerClick(PointerEventData eventData)
 	{
-		if (Active)
+		if (!Active || ShopPanel.LockedByInteractionMinimized)
 		{
-			if (eventData.button == PointerEventData.InputButton.Right)
-			{
-				AudioManager.Card(3);
-				UiManager.GetPanel<CardDetailPanel>().Show(new CardDetailPayload(cardWidget.GetComponent<RectTransform>(), cardWidget.Card));
-			}
-			else if (CanAfford)
+			return;
+		}
+		switch (eventData.button)
+		{
+		case PointerEventData.InputButton.Right:
+			AudioManager.Card(3);
+			UiManager.GetPanel<CardDetailPanel>().Show(new CardDetailPayload(cardWidget.GetComponent<RectTransform>(), cardWidget.Card));
+			break;
+		case PointerEventData.InputButton.Left:
+			if (CanAfford)
 			{
 				ShopPanel.BuyCard(Index);
 				AudioManager.PlayUi("Bought");
@@ -109,6 +113,7 @@ public class ShopCard : MonoBehaviour, IPointerClickHandler, IEventSystemHandler
 				ShopPanel.QuoteCantAfford();
 				AudioManager.PlayUi("NoMoney");
 			}
+			break;
 		}
 	}
 

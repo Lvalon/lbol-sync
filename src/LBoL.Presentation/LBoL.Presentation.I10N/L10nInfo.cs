@@ -10,5 +10,7 @@ public class L10nInfo
 
 	public bool PreferShortName { get; set; }
 
+	public bool HideExhibitRarity { get; set; }
+
 	public CultureInfo Culture { get; set; }
 }

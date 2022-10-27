@@ -15,7 +15,6 @@ using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Serialization;
 using UnityEngine.UI;
 using Yarn;
 
@@ -34,7 +33,14 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		public Card[] Deck { get; set; }
 	}
 
-	[Header("全局组件引用")]
+	public enum PuzzleToggleState
+	{
+		All,
+		Part,
+		None
+	}
+
+	[Header("全局")]
 	[SerializeField]
 	private CanvasGroup backgroundManaPanel;
 
@@ -56,7 +62,7 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 	[SerializeField]
 	private Button returnButton;
 
-	[Header("角色面板组件引用")]
+	[Header("角色面板")]
 	[SerializeField]
 	private CanvasGroup characterPanelRoot;
 
@@ -111,7 +117,7 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 	[SerializeField]
 	private Button reviewCharacterButton;
 
-	[Header("上级角色面板组件引用")]
+	[Header("上级角色面板")]
 	[SerializeField]
 	private CanvasGroup characterSelectPanel;
 
@@ -121,7 +127,7 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 	[SerializeField]
 	private GameObject replayOpeningButton;
 
-	[Header("难度面板组件引用")]
+	[Header("难度")]
 	[SerializeField]
 	private CanvasGroup difficultyPanelRoot;
 
@@ -146,42 +152,7 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 	[SerializeField]
 	private List<TextMeshProUGUI> difficultyText;
 
-	[SerializeField]
-	private Transform puzzleContent;
-
-	[SerializeField]
-	private PuzzleToggleWidget puzzleToggleTemplate;
-
-	[FormerlySerializedAs("advanceTip")]
-	[SerializeField]
-	private GameObject puzzleTip;
-
-	[Header("种子设定面板组件引用")]
-	[SerializeField]
-	private Button seedPanelButton;
-
-	[SerializeField]
-	private Button seedConfirmButton;
-
-	[SerializeField]
-	private Button seedCancelButton;
-
-	[SerializeField]
-	private TextMeshProUGUI seedText;
-
-	[SerializeField]
-	private TMP_InputField seedInputText;
-
-	[SerializeField]
-	private TextMeshProUGUI seedTipText;
-
-	[SerializeField]
-	private GameObject seedPanelRoot;
-
-	[SerializeField]
-	private GameObject seedTextRoot;
-
-	[Header("资源引用")]
+	[Header("资源")]
 	[SerializeField]
 	private AssociationList<string, Sprite> standPicList;
 
@@ -209,6 +180,8 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 
 	private PlayerUnit[] _players;
 
+	private int _selectedType;
+
 	private TypeCandidate _typeCandidate;
 
 	private TypeCandidate[] _typeCandidates;
@@ -227,11 +200,15 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 
 	private readonly Dictionary<PuzzleFlag, PuzzleToggleWidget> _puzzleToggles = new Dictionary<PuzzleFlag, PuzzleToggleWidget>();
 
+	private readonly Dictionary<JadeBox, JadeBoxToggle> _jadeBoxToggles = new Dictionary<JadeBox, JadeBoxToggle>();
+
 	private SimpleTooltipSource _modeTooltip;
 
 	private SimpleTooltipSource _confirmTooltip;
 
-	private SimpleTooltipSource _advanceTooltip;
+	private SimpleTooltipSource _puzzleTooltip;
+
+	private SimpleTooltipSource _jadeBoxTooltip;
 
 	private int _currentPanelPhase = 1;
 
@@ -239,14 +216,93 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 
 	private float tweenMoveX = 1000f;
 
-	public void Awake()
+	[Header("难题")]
+	[SerializeField]
+	private Transform puzzleContent;
+
+	[SerializeField]
+	private PuzzleToggleWidget puzzleToggleTemplate;
+
+	[SerializeField]
+	private GameObject puzzleHint;
+
+	[SerializeField]
+	private GameObject puzzleSelectAllGroup;
+
+	[SerializeField]
+	private CommonToggleWidget puzzleSelectAllToggle;
+
+	[Header("游戏种子")]
+	[SerializeField]
+	private Button seedButton;
+
+	[SerializeField]
+	private CanvasGroup seedCanvasGroup;
+
+	[SerializeField]
+	private Image seedSetImage;
+
+	[SerializeField]
+	private GameObject seedPanelRoot;
+
+	[SerializeField]
+	private Button seedConfirmButton;
+
+	[SerializeField]
+	private Button seedCancelButton;
+
+	[SerializeField]
+	private TMP_InputField seedInputText;
+
+	[SerializeField]
+	private TextMeshProUGUI seedTipText;
+
+	[Header("玉匣")]
+	[SerializeField]
+	private Button jadeBoxButton;
+
+	[SerializeField]
+	private Image jadeBoxLockImage;
+
+	[SerializeField]
+	private TextMeshProUGUI jadeBoxText;
+
+	[SerializeField]
+	private CanvasGroup jadeBoxCanvasGroup;
+
+	[SerializeField]
+	private Image jadeBoxSetImage;
+
+	[SerializeField]
+	private GameObject jadeBoxPanelRoot;
+
+	[SerializeField]
+	private Button jadeBoxReturnButton;
+
+	[SerializeField]
+	private RectTransform jadeBoxContent;
+
+	[SerializeField]
+	private JadeBoxToggle jadeBoxTemplate;
+
+	private const float FadeTime = 0.2f;
+
+	private const float CircleTweenTime = 0.3f;
+
+	private const int JadeBoxUnlockLevel = 10;
+
+	private PuzzleToggleState ToggleStatus { get; set; }
+
+	private void Awake()
 	{
 		_modeTooltip = SimpleTooltipSource.CreateWithGeneralKey(gameModeSwitch.gameObject, "StartGame.StoryMode", "StartGame.StoryDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Max);
 		_confirmTooltip = SimpleTooltipSource.CreateWithGeneralKey(difficultyConfirmButton.gameObject, "Explain.Title", "StartGame.NoStoryMode").WithPosition(TooltipDirection.Top, TooltipAlignment.Center);
-		_advanceTooltip = SimpleTooltipSource.CreateWithGeneralKey(puzzleTip, "StartGame.Puzzle", "StartGame.PuzzleTip").WithPosition(TooltipDirection.Top, TooltipAlignment.Max);
+		_puzzleTooltip = SimpleTooltipSource.CreateWithGeneralKey(puzzleHint, "StartGame.Puzzle", "StartGame.PuzzleHint").WithPosition(TooltipDirection.Top, TooltipAlignment.Max);
+		_jadeBoxTooltip = SimpleTooltipSource.CreateWithGeneralKey(jadeBoxButton.gameObject, "Explain.Title", "StartGame.JadeBoxLock").WithPosition(TooltipDirection.Top, TooltipAlignment.Center);
 		_players = (from player in LBoL.Core.Library.GetSelectablePlayers()
 			orderby player.Config.ShowOrder
 			select player).ToArray();
+		jadeBoxTemplate.gameObject.SetActive(value: false);
 		for (int num = 0; num < 2; num++)
 		{
 			int index = num;
@@ -298,8 +354,8 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 			{
 				characterButtonWidget.GetComponent<Button>().onClick.AddListener(() =>
 				{
-					int num3 = CollectionsExtensions.IndexOf(_players.Select((PlayerUnit player) => player.Config.Id).ToArray(), config.Id);
-					SelectPlayer(num3, instant: true);
+					int num2 = CollectionsExtensions.IndexOf(_players.Select((PlayerUnit player) => player.Config.Id).ToArray(), config.Id);
+					SelectPlayer(num2, instant: true);
 					_currentPanelPhase = 2;
 					characterSelectPanel.blocksRaycasts = false;
 					backgroundManaGroup.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
@@ -321,11 +377,11 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 						characterPanelTopRoot.gameObject.SetActive(value: true);
 					}).Append(characterPanelTopRoot.DOFade(1f, 0.2f).From(0f)).Join(characterPanelBottomRoot.DOFade(1f, 0.2f).From(0f))
 						.Join(backgroundOuterRing.GetComponent<Image>().DOFade(0.2f, 0.2f).From(0f))
-						.Join(backgroundRotationRoot.DOLocalRotate(new Vector3(0f, 0f, (num3 - 1) * 72), 0.2f))
+						.Join(backgroundRotationRoot.DOLocalRotate(new Vector3(0f, 0f, (num2 - 1) * 72), 0.2f))
 						.SetUpdate(isIndependentUpdate: true);
 					foreach (Transform value3 in backgroundManaList.Values)
 					{
-						s.Join(value3.DOLocalRotate(new Vector3(0f, 0f, (num3 - 1) * -72), 0.2f));
+						s.Join(value3.DOLocalRotate(new Vector3(0f, 0f, (num2 - 1) * -72), 0.2f));
 					}
 				});
 				characterButtonWidget.GetComponent<Image>().sprite = (headPicList.TryGetValue(config.Id, out var value) ? value : lockedHeadPic);
@@ -335,16 +391,8 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 				characterButtonWidget.GetComponent<Image>().sprite = lockedHeadPic;
 			}
 		}
-		for (int num2 = 0; num2 < PuzzleFlags.AllPuzzleFlags.Count(); num2++)
-		{
-			PuzzleToggleWidget puzzleToggleWidget = UnityEngine.Object.Instantiate(puzzleToggleTemplate, puzzleContent);
-			_puzzleToggles.Add(PuzzleFlags.AllPuzzleFlags[num2], puzzleToggleWidget);
-			if (num2 == PuzzleFlags.AllPuzzleFlags.Count() - 1)
-			{
-				puzzleToggleWidget.SetEnd();
-			}
-			puzzleToggleWidget.Init(PuzzleFlags.AllPuzzleFlags[num2]);
-		}
+		InitialForPuzzle();
+		InitialForJadeBox();
 		characterLeftButton.onClick.AddListener(() =>
 		{
 			SelectPlayer(_playerIndex - 1);
@@ -407,8 +455,8 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 						}
 					}
 					Vector3 normalized = (backgroundManaList[list[1]].position - backgroundManaList[list[0]].position).normalized;
-					float num3 = Vector3.Distance(backgroundManaList[list[1]].position, backgroundManaList[list[0]].position);
-					characterButtonWidget3.transform.position = normalized * (num3 * 0.5f) + backgroundManaList[list[0]].position;
+					float num2 = Vector3.Distance(backgroundManaList[list[1]].position, backgroundManaList[list[0]].position);
+					characterButtonWidget3.transform.position = normalized * (num2 * 0.5f) + backgroundManaList[list[0]].position;
 				}
 				characterSelectPanel.gameObject.SetActive(value: true);
 			}).SetUpdate(isIndependentUpdate: true);
@@ -461,9 +509,9 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		difficultyConfirmButton.onClick.AddListener(() =>
 		{
 			List<PuzzleFlag> list = new List<PuzzleFlag>();
-			foreach (var (item, puzzleToggleWidget3) in _puzzleToggles)
+			foreach (var (item, puzzleToggleWidget2) in _puzzleToggles)
 			{
-				if (puzzleToggleWidget3.Toggle.isOn)
+				if (puzzleToggleWidget2.Toggle.isOn)
 				{
 					list.Add(item);
 				}
@@ -471,14 +519,23 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 			PuzzleFlag puzzles = PuzzleFlags.FromComponents(list);
 			PlayerUnit playerUnit = LBoL.Core.Library.CreatePlayerUnit(_player.GetType());
 			playerUnit.SetUs(_typeCandidate.Us);
+			PlayerType playerType = _selectedType switch
+			{
+				0 => PlayerType.TypeA, 
+				1 => PlayerType.TypeB, 
+				_ => throw new ArgumentOutOfRangeException(), 
+			};
+			IEnumerable<JadeBox> jadeBoxes = from pair in _jadeBoxToggles
+				where pair.Value.IsOn
+				select pair.Key;
 			ulong result;
 			if (_seedString == null)
 			{
-				GameMaster.StartGame(_selectedDifficulty, puzzles, playerUnit, _typeCandidate.Exhibit, null, _typeCandidate.Deck, _stages, _debutAdventure, (!gameModeSwitch.IsOn) ? GameMode.FreeMode : GameMode.StoryMode);
+				GameMaster.StartGame(_selectedDifficulty, puzzles, playerUnit, playerType, _typeCandidate.Exhibit, null, _typeCandidate.Deck, _stages, _debutAdventure, jadeBoxes, (!gameModeSwitch.IsOn) ? GameMode.FreeMode : GameMode.StoryMode);
 			}
 			else if (RandomGen.TryParseSeed(_seedString, out result))
 			{
-				GameMaster.StartGame(result, _selectedDifficulty, puzzles, playerUnit, _typeCandidate.Exhibit, null, _typeCandidate.Deck, _stages, _debutAdventure, (!gameModeSwitch.IsOn) ? GameMode.FreeMode : GameMode.StoryMode);
+				GameMaster.StartGame(result, _selectedDifficulty, puzzles, playerUnit, playerType, _typeCandidate.Exhibit, null, _typeCandidate.Deck, _stages, _debutAdventure, jadeBoxes, (!gameModeSwitch.IsOn) ? GameMode.FreeMode : GameMode.StoryMode);
 			}
 		});
 		gameModeSwitch.AddListener((bool flag) =>
@@ -493,41 +550,13 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 			}
 			RefreshDifficultyConfirm();
 		});
-		seedCancelButton.onClick.AddListener(() =>
-		{
-			seedPanelRoot.GetComponent<CanvasGroup>().DOFade(0f, 0.2f).From(1f)
-				.OnComplete(() =>
-				{
-					seedPanelRoot.SetActive(value: false);
-				})
-				.SetUpdate(isIndependentUpdate: true);
-			seedInputText.text = "";
-		});
-		seedConfirmButton.onClick.AddListener(() =>
-		{
-			ulong result;
-			if (seedInputText.text == "")
-			{
-				_seedString = null;
-				seedTextRoot.SetActive(value: false);
-				seedCancelButton.onClick.Invoke();
-			}
-			else if (!RandomGen.TryParseSeed(seedInputText.text, out result))
-			{
-				seedTipText.DOKill();
-				DOTween.Sequence().Append(seedTipText.DOFade(1f, 0.2f).From(0f)).AppendInterval(1f)
-					.Append(seedTipText.DOFade(0f, 0.2f).From(1f))
-					.SetTarget(seedTipText)
-					.SetUpdate(isIndependentUpdate: true);
-			}
-			else
-			{
-				_seedString = seedInputText.text;
-				seedTextRoot.SetActive(value: true);
-				seedText.text = seedInputText.text;
-				seedCancelButton.onClick.Invoke();
-			}
-		});
+		seedButton.onClick.AddListener(OnSeedButtonClicked);
+		seedConfirmButton.onClick.AddListener(OnSeedConfirmButtonClicked);
+		seedCancelButton.onClick.AddListener(OnSeedCancelButtonClicked);
+		seedSetImage.fillAmount = 0f;
+		jadeBoxButton.onClick.AddListener(OnJadeBoxButtonClicked);
+		jadeBoxReturnButton.onClick.AddListener(OnJadeBoxReTurnButtonClicked);
+		jadeBoxSetImage.fillAmount = 0f;
 		SelectPlayer(-2);
 		SelectDifficulty(1, immediate: true);
 	}
@@ -536,10 +565,6 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 	{
 		_stages = data.StagesCreateFunc();
 		_seedString = null;
-		foreach (PuzzleToggleWidget value in _puzzleToggles.Values)
-		{
-			value.Toggle.SetIsOnWithoutNotify(value: false);
-		}
 		_debutAdventure = data.DebutAdventure;
 		_currentPanelPhase = 2;
 		GameMaster.PlatformHandler.SetMainMenuInfo(MainMenuStatus.StartGame);
@@ -549,10 +574,8 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		{
 			characterButtonWidget2.Interactable = playerUnitConfig2.UnlockLevel.HasValue;
 		}
-		for (int i = 0; i < PuzzleFlags.AllPuzzleFlags.Count(); i++)
-		{
-			_puzzleToggles.Values.ToArray()[i].IsLock = PuzzleConfig.AllConfig()[i].UnlockLevel > Singleton<GameMaster>.Instance.CurrentProfileLevel;
-		}
+		SetPuzzleStatus();
+		SetJadeBoxStatus();
 		backgroundOuterRing.DOLocalRotate(new Vector3(0f, 0f, -360f), 20f, RotateMode.FastBeyond360).SetUpdate(isIndependentUpdate: true).SetLoops(-1, LoopType.Incremental)
 			.SetEase(Ease.Linear)
 			.SetLink(gameObject);
@@ -573,10 +596,10 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		backgroundManaGroup.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
 		backgroundRotationRoot.localEulerAngles = Vector3.zero;
 		backgroundManaPanel.transform.localScale = new Vector3(2.5f, 2.5f, 2.5f);
-		foreach (Transform value2 in backgroundManaList.Values)
+		foreach (Transform value in backgroundManaList.Values)
 		{
-			value2.localEulerAngles = Vector3.zero;
-			value2.GetChild(0).GetComponent<Image>().DOFade(0f, 0f);
+			value.localEulerAngles = Vector3.zero;
+			value.GetChild(0).GetComponent<Image>().DOFade(0f, 0f);
 		}
 		SelectPlayer(0, instant: true);
 	}
@@ -761,6 +784,7 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 
 	private void SelectType(int index)
 	{
+		_selectedType = index;
 		foreach (StartSetupWidget characterSetup in characterSetupList)
 		{
 			characterSetup.SelectThisSkill(active: false);
@@ -917,10 +941,224 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		panel.RunDialog("Opening", new MemoryVariableStore(), new Yarn.Library());
 	}
 
-	public void UI_SetSeed()
+	private void InitialForPuzzle()
 	{
-		seedPanelRoot.GetComponent<CanvasGroup>().DOFade(1f, 0.2f).From(0f)
-			.SetUpdate(isIndependentUpdate: true);
+		ToggleStatus = PuzzleToggleState.None;
+		puzzleContent.DestroyChildren();
+		for (int i = 0; i < PuzzleFlags.AllPuzzleFlags.Count; i++)
+		{
+			PuzzleToggleWidget puzzleToggleWidget = UnityEngine.Object.Instantiate(puzzleToggleTemplate, puzzleContent);
+			_puzzleToggles.Add(PuzzleFlags.AllPuzzleFlags[i], puzzleToggleWidget);
+			if (i == PuzzleFlags.AllPuzzleFlags.Count - 1)
+			{
+				puzzleToggleWidget.SetEnd();
+			}
+			puzzleToggleWidget.Init(PuzzleFlags.AllPuzzleFlags[i]);
+			puzzleToggleWidget.Toggle.isOn = false;
+			puzzleToggleWidget.Toggle.onValueChanged.AddListener((bool on) =>
+			{
+				ToggleStatus = PuzzleToggleState.Part;
+				if (on)
+				{
+					if (_puzzleToggles.Values.All((PuzzleToggleWidget w) => w.IsLock || w.Toggle.isOn))
+					{
+						ToggleStatus = PuzzleToggleState.All;
+						puzzleSelectAllToggle.toggle.isOn = true;
+					}
+				}
+				else
+				{
+					puzzleSelectAllToggle.toggle.isOn = false;
+					if (_puzzleToggles.Values.All((PuzzleToggleWidget w) => w.IsLock || !w.Toggle.isOn))
+					{
+						ToggleStatus = PuzzleToggleState.None;
+					}
+				}
+			});
+		}
+		puzzleSelectAllToggle.toggle.isOn = false;
+		puzzleSelectAllToggle.toggle.onValueChanged.AddListener((bool on) =>
+		{
+			if (on)
+			{
+				ToggleStatus = PuzzleToggleState.All;
+				{
+					foreach (PuzzleToggleWidget value in _puzzleToggles.Values)
+					{
+						if (!value.IsLock)
+						{
+							value.Toggle.isOn = true;
+						}
+					}
+					return;
+				}
+			}
+			if (ToggleStatus == PuzzleToggleState.All)
+			{
+				ToggleStatus = PuzzleToggleState.None;
+				foreach (PuzzleToggleWidget value2 in _puzzleToggles.Values)
+				{
+					if (!value2.IsLock)
+					{
+						value2.Toggle.isOn = false;
+					}
+				}
+			}
+		});
+	}
+
+	private void SetPuzzleStatus()
+	{
+		int num = 0;
+		for (int i = 0; i < PuzzleFlags.AllPuzzleFlags.Count; i++)
+		{
+			bool flag = Singleton<GameMaster>.Instance.CurrentProfileLevel >= PuzzleConfig.AllConfig()[i].UnlockLevel;
+			_puzzleToggles.Values.ToList()[i].IsLock = !flag;
+			if (flag)
+			{
+				num++;
+			}
+		}
+		puzzleSelectAllGroup.SetActive(num > 1);
+		foreach (PuzzleToggleWidget value in _puzzleToggles.Values)
+		{
+			value.Toggle.isOn = false;
+		}
+	}
+
+	private void OnSeedButtonClicked()
+	{
 		seedPanelRoot.SetActive(value: true);
+		seedCanvasGroup.DOFade(1f, 0.2f).From(0f).OnComplete(() =>
+		{
+			seedCanvasGroup.interactable = true;
+		})
+			.SetUpdate(isIndependentUpdate: true);
+		seedInputText.text = _seedString ?? "";
+	}
+
+	private void OnSeedConfirmButtonClicked()
+	{
+		ulong result;
+		if (seedInputText.text == "")
+		{
+			_seedString = null;
+			CloseSeedPanel(false);
+		}
+		else if (!RandomGen.TryParseSeed(seedInputText.text, out result))
+		{
+			seedTipText.DOKill();
+			DOTween.Sequence().Append(seedTipText.DOFade(1f, 0.2f).From(0f)).AppendInterval(1f)
+				.Append(seedTipText.DOFade(0f, 0.2f).From(1f))
+				.SetTarget(seedTipText)
+				.SetUpdate(isIndependentUpdate: true);
+		}
+		else
+		{
+			_seedString = seedInputText.text;
+			CloseSeedPanel(true);
+		}
+	}
+
+	private void OnSeedCancelButtonClicked()
+	{
+		CloseSeedPanel(null);
+	}
+
+	private void CloseSeedPanel(bool? setSeed)
+	{
+		seedCanvasGroup.interactable = false;
+		seedCanvasGroup.DOFade(0f, 0.2f).From(1f).OnComplete(() =>
+		{
+			seedPanelRoot.SetActive(value: false);
+			if (setSeed.HasValue)
+			{
+				if (setSeed.Value)
+				{
+					if (seedSetImage.fillAmount < 1f)
+					{
+						seedSetImage.DOFillAmount(1f, 0.3f).SetUpdate(isIndependentUpdate: true);
+					}
+				}
+				else if (seedSetImage.fillAmount > 0f)
+				{
+					seedSetImage.DOFillAmount(0f, 0.3f).SetUpdate(isIndependentUpdate: true);
+				}
+			}
+		})
+			.SetUpdate(isIndependentUpdate: true);
+	}
+
+	private void InitialForJadeBox()
+	{
+		jadeBoxContent.DestroyChildren();
+		foreach (JadeBoxConfig item in from pair in LBoL.Core.Library.EnumerateJadeBoxTypes()
+			select pair.Item2 into config
+			orderby config.Index
+			select config)
+		{
+			JadeBoxToggle toggle = UnityEngine.Object.Instantiate(jadeBoxTemplate, jadeBoxContent);
+			JadeBox jadeBox = LBoL.Core.Library.CreateJadeBox(item.Id);
+			toggle.SetJadeBox(jadeBox);
+			toggle.gameObject.SetActive(value: true);
+			_jadeBoxToggles.Add(jadeBox, toggle);
+			List<string> labels = item.Group.ToList();
+			toggle.Toggle.onValueChanged.AddListener((bool isOn) =>
+			{
+				if (isOn)
+				{
+					foreach (string group in labels)
+					{
+						foreach (JadeBoxToggle item2 in from pair in _jadeBoxToggles
+							where pair.Key.Config.Group.Contains(@group)
+							select pair.Value)
+						{
+							item2.Toggle.SetIsOnWithoutNotify(value: false);
+						}
+					}
+					toggle.Toggle.SetIsOnWithoutNotify(value: true);
+				}
+			});
+		}
+	}
+
+	private void SetJadeBoxStatus()
+	{
+		bool flag = Singleton<GameMaster>.Instance.CurrentProfileLevel >= 10;
+		jadeBoxButton.interactable = flag;
+		_jadeBoxTooltip.enabled = !flag;
+		jadeBoxLockImage.gameObject.SetActive(!flag);
+		jadeBoxText.color = (flag ? Color.white : new Color(1f, 1f, 1f, 0.2f));
+	}
+
+	private void OnJadeBoxButtonClicked()
+	{
+		jadeBoxPanelRoot.SetActive(value: true);
+		jadeBoxCanvasGroup.DOFade(1f, 0.2f).From(0f).OnComplete(() =>
+		{
+			jadeBoxCanvasGroup.interactable = true;
+		})
+			.SetUpdate(isIndependentUpdate: true);
+	}
+
+	private void OnJadeBoxReTurnButtonClicked()
+	{
+		jadeBoxCanvasGroup.interactable = false;
+		jadeBoxCanvasGroup.DOFade(0f, 0.2f).From(1f).OnComplete(() =>
+		{
+			jadeBoxPanelRoot.SetActive(value: false);
+			if (_jadeBoxToggles.Values.Any((JadeBoxToggle toggle) => toggle.IsOn))
+			{
+				if (jadeBoxSetImage.fillAmount < 1f)
+				{
+					jadeBoxSetImage.DOFillAmount(1f, 0.3f).SetUpdate(isIndependentUpdate: true);
+				}
+			}
+			else if (jadeBoxSetImage.fillAmount > 0f)
+			{
+				jadeBoxSetImage.DOFillAmount(0f, 0.3f).SetUpdate(isIndependentUpdate: true);
+			}
+		})
+			.SetUpdate(isIndependentUpdate: true);
 	}
 }

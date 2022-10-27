@@ -36,7 +36,7 @@ public sealed class YoumuDelivery : Adventure
 		SadinYuebing sadinYuebing = LBoL.Core.Library.CreateExhibit<SadinYuebing>();
 		storage.SetValue("$bing", sadinYuebing.Id);
 		storage.SetValue("$bingName", sadinYuebing.Name);
-		cardsMorph = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.EnemyCard, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), 1, applyFactors: true, (CardConfig config) => config.Colors.Count > 1);
+		cardsMorph = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.EnemyCard, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), 1, applyFactors: true, (CardConfig config) => config.Colors.Count > 1);
 		storage.SetValue("$tuanziCard", cardsMorph[0].Id);
 	}
 

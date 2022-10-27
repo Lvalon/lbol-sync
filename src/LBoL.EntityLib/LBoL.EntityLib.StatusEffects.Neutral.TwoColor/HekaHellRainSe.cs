@@ -29,7 +29,16 @@ public sealed class HekaHellRainSe : StatusEffect
 		if (Count > 0)
 		{
 			NotifyActivating();
-			yield return new DamageAction(Battle.Player, Battle.EnemyGroup.Alives, DamageInfo.Reaction(Count));
+			string gunName = "地狱雨";
+			if (Count > 10)
+			{
+				gunName = "地狱雨B";
+			}
+			if (Count > 20)
+			{
+				gunName = "地狱雨C";
+			}
+			yield return new DamageAction(Battle.Player, Battle.EnemyGroup.Alives, DamageInfo.Reaction(Count), gunName);
 			Count = 0;
 		}
 	}

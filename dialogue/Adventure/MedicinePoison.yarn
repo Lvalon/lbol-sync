@@ -19,7 +19,7 @@ title: Main
 <<optionCard 1 {$sweetPoison}>>
 <<optionCard 2 {$lily}>>
 -> 【Accept】Increase maximum life by {$maxhp} , restore all life, gain curse：|{$sweetPoisonName}|. #line:0bf4fe7
-    {getPlayerName("c")}Took the lily-of-valley from Medicine's hand. #line:0e9f8a6
+    {getPlayerName()}Took the lily-of-valley from Medicine's hand. #line:0e9f8a6
     <<gainMaxHp {$maxhp}>>
     <<healToMax>>
     <<gainCards {$sweetPoison}>>
@@ -28,7 +28,7 @@ title: Main
     <<lEnemyName Medicine>>
     "Suusan is also happy she helps you out~" #line:0e51858
 -> 【Refuse】Lose {$hpLose} life, gain a card |{$lilyName}|. #line:05cf379
-    {getPlayerName("c")} randomly picked up a bunch of lily-of-valley. #line:0a83369
+    {getPlayerName()} randomly picked up a bunch of lily-of-valley. #line:0a83369
     <<damage {$hpLose}>>
     <<shake 3>>
     <<uiSound Crash>>

@@ -14,7 +14,7 @@ public sealed class TrueMoon : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return DefenseAction();
+		yield return DefenseAction(cast: false);
 		yield return BuffAction<Firepower>(Value1);
 		yield return BuffAction<UseCardToLoseGame>(0, 0, 0, Value2);
 	}

@@ -16,7 +16,19 @@ public sealed class DanmuDuijue : Card
 	{
 		get
 		{
-			if (Battle != null)
+			if (Battle != null && !IsUpgraded)
+			{
+				return PlayerFirepowerPositive;
+			}
+			return 0;
+		}
+	}
+
+	protected override int AdditionalShield
+	{
+		get
+		{
+			if (Battle != null && IsUpgraded)
 			{
 				return PlayerFirepowerPositive;
 			}

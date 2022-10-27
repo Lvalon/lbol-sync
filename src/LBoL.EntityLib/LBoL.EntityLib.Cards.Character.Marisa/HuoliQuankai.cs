@@ -13,7 +13,14 @@ public sealed class HuoliQuankai : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return BuffAction<BurstUpgrade>(0, 0, IsUpgraded ? 1 : 0);
-		yield return BuffAction<Burst>(1);
+		yield return BuffAction<BurstUpgrade>();
+		if (IsUpgraded)
+		{
+			yield return BuffAction<Burst>(1);
+		}
+		else
+		{
+			yield return BuffAction<Charging>(Value1);
+		}
 	}
 }

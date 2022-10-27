@@ -15,7 +15,7 @@ public sealed class ThrowBigStar : Card
 		if (Overdrive(Value2))
 		{
 			yield return OverdriveAction(Value2);
-			CardGuns = new Guns(new string[2] { GunName, "Instant" });
+			CardGuns = new Guns(new string[2] { GunName, GunName });
 			foreach (GunPair gunPair in CardGuns.GunPairs)
 			{
 				yield return AttackAction(selector, gunPair);

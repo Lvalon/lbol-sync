@@ -11,13 +11,15 @@ public sealed class GameRunStartupParameters
 {
 	public GameMode Mode { get; set; }
 
-	public ulong Seed { get; set; }
+	public ulong? Seed { get; set; }
 
 	public GameDifficulty Difficulty { get; set; }
 
 	public PuzzleFlag Puzzles { get; set; }
 
 	public PlayerUnit Player { get; set; }
+
+	public PlayerType PlayerType { get; set; }
 
 	public Exhibit InitExhibit { get; set; }
 
@@ -33,6 +35,8 @@ public sealed class GameRunStartupParameters
 		get;
 		set;
 	}
+
+	public IEnumerable<JadeBox> JadeBoxes { get; set; }
 
 	public ProfileSaveData UserProfile { get; set; }
 

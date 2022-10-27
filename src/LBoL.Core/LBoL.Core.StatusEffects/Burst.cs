@@ -12,7 +12,7 @@ namespace LBoL.Core.StatusEffects;
 public sealed class Burst : StatusEffect
 {
 	[UsedImplicitly]
-	public ManaGroup Mana { get; set; } = ManaGroup.Philosophies(2);
+	public ManaGroup Mana { get; set; } = ManaGroup.Philosophies(3);
 
 	[UsedImplicitly]
 	public int DamageRate { get; set; } = 2;

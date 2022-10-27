@@ -18,9 +18,9 @@ public sealed class Debut : Adventure
 
 	private int[] _bonusNos;
 
-	private readonly string[] _optionTitles = new string[3];
+	private readonly string[] _optionTitles = new string[5];
 
-	private const int Money = 120;
+	private const int Money = 100;
 
 	protected override void InitVariables(IVariableStorage storage)
 	{
@@ -31,17 +31,23 @@ public sealed class Debut : Adventure
 			num = ((float)num * 0.5f).RoundToInt();
 			num2 = ((float)num2 * 0.5f).RoundToInt();
 		}
-		storage.SetValue("$money", 120f);
+		storage.SetValue("$money", 100f);
 		storage.SetValue("$maxHp", num);
 		storage.SetValue("$power", num2);
-		Card[] array = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyUncommon, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), 3);
-		Card[] array2 = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), 1);
+		Card[] array = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyUncommon, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), 3);
+		Card[] array2 = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), 1);
 		_exhibit = Stage.GetNeutralShiningExhibit();
 		storage.SetValue("$uncommonCard1", array[0].Id);
 		storage.SetValue("$uncommonCard2", array[1].Id);
 		storage.SetValue("$uncommonCard3", array[2].Id);
 		storage.SetValue("$rareCard", array2[0].Id);
 		storage.SetValue("$exhibit", _exhibit.Id);
+		Card[] array3 = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(new RarityWeightTable(1f, 0.6f, 0.06f, 0f), OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), 2);
+		storage.SetValue("$cardsMorph1", array3[0].Id);
+		int money = GameRun.Money;
+		storage.SetValue("$allMoney", money);
+		Exhibit exhibit = Stage.RollExhibitInAdventure(new ExhibitWeightTable(RarityWeightTable.OnlyRare, new AppearanceWeightTable(1f, 0f, 1f, 0f)));
+		storage.SetValue("$rareExhibit", exhibit.Id);
 	}
 
 	[RuntimeCommand("rollBonus", "")]
@@ -52,11 +58,13 @@ public sealed class Debut : Adventure
 		{
 			0,
 			1,
-			2
+			2,
+			3,
+			4
 		}.SampleMany(GameRun.AdventureRng, 2);
 		Storage.SetValue("$bonusNo1", _bonusNos[0]);
 		Storage.SetValue("$bonusNo2", _bonusNos[1]);
-		for (int i = 0; i < 3; i++)
+		for (int i = 0; i < 5; i++)
 		{
 			_optionTitles[i] = Storage.GetValue<string>($"$option{i + 1}Source");
 		}
@@ -72,6 +80,12 @@ public sealed class Debut : Adventure
 				break;
 			case 1:
 				Storage.SetValue("$tip2Rare", j + 3);
+				break;
+			case 3:
+				Storage.SetValue("$tip4Exhibit", j + 3);
+				break;
+			case 4:
+				Storage.SetValue("$tip5Transform", j + 3);
 				break;
 			default:
 				throw new ArgumentException();

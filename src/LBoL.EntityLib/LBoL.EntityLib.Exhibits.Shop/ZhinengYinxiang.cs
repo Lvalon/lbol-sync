@@ -51,7 +51,7 @@ public sealed class ZhinengYinxiang : Exhibit
 
 	protected override IEnumerator SpecialGain(PlayerUnit player)
 	{
-		List<Card> baseDeck = GameRun.BaseDeck;
+		IReadOnlyList<Card> baseDeck = GameRun.BaseDeck;
 		if (baseDeck.Count == 0)
 		{
 			Debug.LogError("Gain " + DebugName + " while base-deck is empty.");

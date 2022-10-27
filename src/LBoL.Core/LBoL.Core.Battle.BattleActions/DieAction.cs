@@ -89,8 +89,13 @@ public sealed class DieAction : BattleAction
 			DieEventArgs[] argsList = ArgsList;
 			foreach (DieEventArgs e in argsList)
 			{
-				(e.Power, e.BluePoint) = Battle.Die(e.Unit, e.Source == e.Unit);
-				Battle.GameRun.InternalGainMoney(e.Money);
+				if (e.Unit is EnemyUnit enemyUnit)
+				{
+					(e.Power, e.BluePoint, e.Money) = Battle.GenerateEnemyPoints(enemyUnit);
+					enemyUnit.EnemyPointGenerating.Execute(e);
+					Battle.EnemyPointGenerating.Execute(e);
+				}
+				Battle.Die(e.Unit, e.Source == e.Unit, e.Power, e.BluePoint, e.Money);
 				e.IsModified = true;
 				e.CanCancel = false;
 			}

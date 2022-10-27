@@ -26,9 +26,9 @@ public sealed class BaitianCard : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return DefenseAction();
-		if (precondition != null)
+		Card card = ((SelectCardInteraction)precondition)?.SelectedCards.FirstOrDefault();
+		if (card != null)
 		{
-			Card card = ((SelectCardInteraction)precondition).SelectedCards[0];
 			yield return new MoveCardToDrawZoneAction(card, (!IsUpgraded) ? DrawZoneTarget.Random : DrawZoneTarget.Top);
 		}
 	}

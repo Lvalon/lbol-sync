@@ -235,6 +235,7 @@ public class EntityTooltipWidget : MonoBehaviour
 	public void SetExhibit(Exhibit exhibit)
 	{
 		SetContent(exhibit.Name, exhibit.Config.Rarity, Enumerable.Empty<Keyword>(), exhibit.EnumerateDisplayWords(GameMaster.ShowVerboseKeywords), exhibit.FlavorText, exhibit.Description);
+		rarityText.gameObject.SetActive(!L10nManager.Info.HideExhibitRarity);
 		root.localPosition = Vector3.zero;
 		RectTransform.sizeDelta = root.sizeDelta;
 	}

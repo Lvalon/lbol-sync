@@ -1,100 +1,93 @@
 LongjingYu:
-  Description: At the start of combat, add {Mana}.
-  Name: Jewel from the dragon's neck
+  Description: At the start of combat, gain {Mana}.
+  Name: Jewel from the Dragon's Neck
 FoyushiBo:
-  Description: Whenever you play a |Defense| card, add {Value1} mana of a random type
-    (colored mana, <sprite="ManaSprite" name="C"> or <sprite="ManaSprite" name="P">).
-  Name: Buddha's stone bowl
+  Description: Whenever a defense card is played, gain {Value1} random mana.
+  Name: Buddha's Stone Bowl
 HuoshuPiyi:
   Description: At the start of combat, gain {Value1} |Barrier| and {Value2} |Firepower|.
-  Name: Robe of fire rat
+  Name: Robe of Fire Rat
 YanZianbei:
   Description: 'At the start of {PlayerName}''s turn, they gain {Value1} life.'
-  Name: Swallow's cowrie shell
+  Name: Swallow's Cowrie Shell
 PenglaiYuzhi:
   Description: |-
-    Whenever {PlayerName} would add mana, they add that much <sprite="ManaSprite" name="P"> instead.
-    You doesn't lose unspent mana as turns end.
-  Name: Jeweled branch of Hourai
+    Whenever {PlayerName} would gain an amount of mana, they gain that much <sprite="ManaSprite" name="P"> instead.
+    Unspent mana isn't lost at the end of each turn.
+  Name: Jeweled Branch of Hourai
 ReimuR:
   Description: |-
-    Adds {BaseMana} to your |mana base|.
-    Allows you to find cards exclusive to |Reimu|.
+    Adds {BaseMana} to the |mana base| and allows to find cards exclusive to |Reimu|.
     Whenever an enemy is defeated, {PlayerName} gains {Value1} |Firepower| and {Value2} life.
-  Name: Blood thirsty Yin-Yang Orb
+  Name: Bloodthirsty Yin-Yang Orb
 ReimuW:
   Description: |-
-    Adds {BaseMana} to your |mana base|.
-    Allows you to find cards exclusive to |Reimu|.
+    Adds {BaseMana} to the |mana base| and allows to find cards exclusive to |Reimu|.
     At the end of each turn, if {PlayerName} has unspent mana, gain {Value1} |Barrier|.
-  Name: Hakurei purification rod
+  Name: Hakurei Purification Rod
 MarisaB:
   Description: |-
-    Adds {BaseMana} to your |mana base|.
-    Allows you to find cards exclusive to |Marisa|.
-    At the start of combat, conjure a |灵异| into your hand.
-  Name: Dark magic book
+    Adds {BaseMana} to your |mana base| and allows to find cards exclusive to |Marisa|.
+    At the start of combat, add an |Occult| to the hand.
+  Name: Dark Grimoire
 MarisaR:
   Description: |-
-    Adds {BaseMana} to your |mana base|.
-    Allows you to find cards exclusive to |Marisa|.
-    At the start of {PlayerName}'s turn, they gain {Value1} |Charge|.
+    Adds {BaseMana} to the |mana base| and allows to find cards exclusive to |Marisa|.
+    Whenever {PlayerName} plays an attack card, gain {Value1} |Charge|.
   Name: Mini-Hakkero
 SakuyaW:
   Description: |-
-    Adds {BaseMana} to your |mana base|.
-    Allows you to find cards exclusive to |Sakuya|.
-    At the start of combat, conjure a |Throwing Knife| into your hand.
-  Name: Spare flying knives
+    Adds {BaseMana} to the |mana base| and allows to find cards exclusive to |Sakuya|.
+    At the start of combat, add {Value1:plural one='% |Throwing Knife+|' other='% |Throwing Knives+|'} to the hand.
+  Name: Spare Throwing Knives
 SakuyaU:
   Description: |-
-    Adds {BaseMana} to your |mana base|.
-    Allows you to find cards exclusive to |Sakuya|.
-    During your first {Value2} turns of each combat, draw {Value1} more card during your draw step.
+    Adds {BaseMana} to the |mana base| and allows to find cards exclusive to |Sakuya|.
+    During {PlayerName}'s first {Value2:plural one='turn' other='% turns'} each combat, draw {Value1} more {Value1:plural one='card' other='cards'} during the draw step.
   Name: Magic poker
 CirnoU:
-  Description: "Adds {BaseMana} to your |mana base|."
-  FlavorText: '|d:Cirno''s cards are currently in development. Please check back in
-    a future update!|'
+  Description: "Adds {BaseMana} to the mana base and allows to find cards exclusive\
+    \ to |Cirno|.\nBlue attack cards also apply |Cold| to their target(s)."
+  FlavorText: '{Work in progress...)'
 
   Name: Cirno's ice crystal
 CirnoG:
-  Description: "Adds {BaseMana} to your |mana base|."
-  FlavorText: '|d:Cirno''s cards are currently in development. Please check back in
-    a future update!|'
+  Description: "Adds {BaseMana} to the mana base and allows to find cards exclusive\
+    \ to |Cirno|."
+  FlavorText: '(Work in progress...)'
 
   Name: Fairy's green branch
 KoishiG:
-  Description: "Adds {BaseMana} to your |mana base|."
-  FlavorText: '|d:Koishi''s cards are currently in development. Please check back
-    in a future update!|'
+  Description: "Adds {BaseMana} to the mana base and allows to find cards exclusive\
+    \ to |Koishi|."
+  FlavorText: '(Work in progress...)'
 
   Name: The thorny rose
 KoishiB:
-  Description: "Adds {BaseMana} to your |mana base|."
-  FlavorText: '|d:Koishi''s cards are currently in development. Please check back
-    in a future update!|'
+  Description: "Adds {BaseMana} to the mana base and allows to find cards exclusive\
+    \ to |Koishi|."
+  FlavorText: '(Work in progress...)'
 
   Name: Imaginary friend
 PiaoliangPanzi:
   Description: |-
     Adds {BaseMana} to your |mana base|.
-    At the start of combat, |Upgrade| {Value1} random cards in your starting hand until end of combat.
-  Name: Beautiful plate
+    After {PlayerName}'s first draw step each combat, upgrade {Value1} random cards in the hand until end of combat.
+  Name: Beautiful Plate
 DatiangouMaifan:
   Description: |-
     Adds {BaseMana} to your |mana base|.
-    After every {Value1} combats, {PlayerName} gains {Value2} <sprite="Point" name="Power">.
+    After every {Value1:plural one='combat,' other='% combats,'} {PlayerName} gains {Value2} <sprite="Point" name="Power">.
   Name: Great Tengu's Barley Rice
 Bingzhilin:
   Description: |-
-    Adds {BaseMana} to your |mana base|.
-    Whenever you play an |Ability| card, the cards in your hand |temporarily cost| {Mana} less to cast.
-  Name: Ice scale
+    Adds {BaseMana} to the mana base.
+    Whenever an ability card is played, {Value1} cards in the hand |temporarily cost| {Mana} less to cast.
+  Name: Ice Scale
 ShijieSuipian:
   Description: |-
     Adds {BaseMana} to your |mana base|.
-    When you gain this |Exhibit|, transform {Value1} target cards in your library into |Rare| cards.
+    When acquired, transform {Value1} target cards in your library into |Rare| cards.
   Name: Fragments of the World
 Laiwating:
   Name: Lævateinn
@@ -114,12 +107,12 @@ Ganggenier:
 AizheHongshi:
   Description: |-
     Adds {BaseMana} to your |mana base|.
-    At the end of {PlayerName}'s turn, they gain {Value1} |Firepower|. Then, conjure {Value2} |Refraction Sunlight| into your Discard.
+    At the end of {PlayerName}'s turn, they gain {Value1} |Firepower|. Then, add {Value2} |Refraction Sunlight| to the Discard Pile.
   Name: Stone of Aja
 HouhuMen:
   Description: |-
     Adds {BaseMana} to your |mana base|.
-    When you gain this |Exhibit|, remove up to {Value1} cards from your library.
+    When acquired, remove up to {Value1} cards from your library.
   Name: Back Door
 BaochunRenou:
   Description: |-
@@ -129,12 +122,12 @@ BaochunRenou:
 Wanbaochui:
   Description: |-
     Adds {BaseMana} to your |mana base|.
-    The numeric effects of |Basic| cards is increased by {Value1}.
+    For each {Mana} spent when playing a |Basic| card, increase its numeric effects by 100%. Spending <sprite="ManaSprite" name="P"> does not apply.
   Name: Miracle mallet
 Yuerang:
   Description: |-
     Adds {BaseMana} to your |mana base|.
-    When you gain this |Exhibit|, add |The Moonscape| to your library.
+    When acquired, add |The Moonscape| to your library.
   Name: Lunar soil
 XianzheShi:
   Description: |-
@@ -147,19 +140,18 @@ KongbaiKapai:
     The number of choices for card rewards is increased by {Value1}. You can find cards of |p:all colors|.
   Name: Blank card
 QipaiYouhua:
-  Description: When you gain this |Exhibit|, gain {Value1} <sprite="Point" name="Gold">,
-    increase your maximum life by {Value2} and |Upgrade| {Value3} random cards in
-    your library.
+  Description: When acquired, gain {Value1} <sprite="Point" name="Gold">, increase
+    your maximum life by {Value2} and |Upgrade| {Value3} random cards in your library.
   Name: The imposing oil painting
 HuiyeBaoxiang:
   Description: |-
-    When you gain this |Exhibit|, gain {Value1} random |Exhibits|.
-    Add |逐客令| to your library.
+    When acquired, gain {Value1} random |Exhibits|.
+    Add |Eviction Order| to your library.
   Name: Kaguya's treasure box
 YizangnuoWuzhi:
   Description: |-
+    At the start of {PlayerName}'s turn, gain 1 random mana.
     Elite combats reward an additional |Exhibit|.
-    At the start of combat, conjure {Value1:plural one='|% Rainbow|' other='|% Rainbows|'} into your hand.
   Name: Izanagi object
 LouguanJian:
   Description: 'Whenever {PlayerName} deals |Attack| damage, apply {Value1} |Lock
@@ -173,17 +165,17 @@ Baota:
   Description: |-
     Unlocks a new option at Gaps.
     At the start of combat, gain {Counter} |Firepower| and add {Counter} {Mana}.
-    You can improve this |Exhibit| at a Gap, up to a maximum of {Value1} times.
+    This |Exhibit| may be improved at a Gap, up to of {Value1} times.
   Name: Jeweled pagoda of bishamonten
 XijianSan:
-  Description: 'At the start of your third turn each combat, gain {Value1} |Block|
-    and add {Mana}.'
+  Description: 'At the start of {PlayerName}''s third turn each combat, gain {Value1}
+    |Block| and gain {Mana}.'
   Name: Parasol of gaps
 Taozi:
-  Description: When you gain this |Exhibit|, increase your maximum life by {Value1}.
+  Description: When acquired, gain {Value1} maximum life.
   Name: Peach
 PenzaiYoutan:
-  Description: You doesn't lose unspent mana as turns end.
+  Description: Unspent mana is not lost when turns end.
   Name: Potted udonge
 Yuhangfu:
   Description: Whenever {PlayerName} would lose an amount of life, they lose that
@@ -195,42 +187,44 @@ GanzhuYao:
     |Only works once.|
   Name: Ultramarine orb elixir
 Xunlongchi:
-  Description: "Unlocks a new option at Gaps.\nYou can search for new |Exhibits| at\
-    \ a Gap."
+  Description: "Unlocks a new option at Gaps.\nNew |Exhibits| may be searched for\
+    \ at a Gap."
   Name: Dowsing rods
 TiangouDunpai:
   Description: Whenever {PlayerName} would be dealt {Value1} or less unblocked damage,
     they are dealt {Value2} damage instead.
   Name: Wolf Tengu's Shield
 BaochuanMoxing:
-  Description: 'Whenever you advance on the map, gain {Value1} <sprite="Point" name="Gold">.'
+  Description: 'Whenever {PlayerName} advances on the map, gain {Value1} <sprite="Point"
+    name="Gold">.'
   Name: Treasure ship's model
 GaodangShoubao:
-  Description: You can take both |Exhibits| when visiting Reisen.
+  Description: Both |Exhibits| may be taken when visiting Reisen.
   Name: High-grade handbag
 WanglingTideng:
   Description: Prevents the first time {PlayerName} would lose life each combat.
   Name: Soul torch
 Zijing:
-  Description: When you gain this |Exhibit|, choose {Value1} card in your library.
-    Add a copy of it to your library.
+  Description: When acquired, choose {Value1:plural one='% card in the library and
+    add a copy of it to the library.' other='% cards in the library and add copies
+    of them to the library.'}
   Name: Purple mirror
 JimuWanju:
   Description: Gain an additional card reward after each combat.
   Name: Block toys
 Zuoshan:
-  Description: When you play your first card each combat, conjure a copy of that card
-    into your hand. It |temporarily costs| {Mana} and has |Exile|.
+  Description: When the first card is played each combat, add a |copy| of that card
+    to the hand. It |temporarily costs| {Mana} and has |Exile|.
   Name: Left-Fan
 HuanxiangxiangYuanqi:
-  Description: 'Whenever {PlayerName} plays an |Ability| card, they gain {Value1}
-    life.'
+  Description: 'Whenever {PlayerName} plays an ability card, gain {Value1} life.'
   Name: Gensokyo chronicle
 DiyuChepiao:
-  Description: 'Whenever {PlayerName} loses life, they draw {Value1} card.'
+  Description: 'Whenever {PlayerName} loses life, draw {Value1:plural one=''% card''
+    other=''% cards''}.'
   Name: Ticket to Hell
 ShoushiYubi:
-  Description: "Unlocks a new option at Gaps.\nYou can remove a card from your library\
+  Description: "Unlocks a new option at Gaps.\nA card in the library may be removed\
     \ at a Gap."
   Name: Moriya purification rod
 ShanliangDengpao:
@@ -238,14 +232,15 @@ ShanliangDengpao:
     \ library at a Gap."
   Name: Shiny bulb
 ZhanshuDaoliqi:
-  Description: '|Skill| cards cost {Mana} less to play.'
+  Description: 'Skill cards cost {Mana} less.'
   Name: Tactical Conductor
 Yashemao:
-  Description: Draw {Value1} more card during your draw step.
+  Description: Draw {Value1} more {Value1:plural one='card' other='cards'} during
+    the draw step.
   Name: Peaked cap
 ShanshuoBishou:
-  Description: 'At the start of combat, you may discard any number of cards. If you
-    do, draw that many cards.'
+  Description: 'At the start of combat, discard any number of cards. Then, draw that
+    many cards.'
   Name: Blink Dagger
   FlavorText: 'Original price: 2150<sprite="Point" name="Gold">.'
 Yueshan:
@@ -253,31 +248,31 @@ Yueshan:
     instead of all of it.'
   Name: Lunar Fan
 ZhangchibangQiu:
-  Description: When you gain this |Exhibit|, gain {Value1} <sprite="Point" name="Gold">.
+  Description: When acquired, gain {Value1} <sprite="Point" name="Gold">.
   Name: A ball with wings
 FeixiangJian:
   Description: 'At the start of {PlayerName}''s turn, deal {Value1} damage to each
     enemy.'
   Name: Sword of Hisou
 YuekuangQiang:
-  Description: 'Whenever you discard a card, except at the end of your turn, deal
+  Description: 'Whenever a card is discarded, except at the end of the turn, deal
     {Value1} damage to a random enemy.'
   Name: Lunatic gun
 Yaoshi:
-  Description: When {PlayerName} takes damage for the first time each combat, add
+  Description: When {PlayerName} takes damage for the first time each combat, gain
     {Mana}.
   Name: Keystones
 Mengriji:
-  Description: At the start of your turn, if you played no |Attack| cards last turn,
-    add {Mana}.
+  Description: At the start of {PlayerName}'s turn, if no defense cards were played
+    during their last turn, gain {Mana}.
   Name: Dream Diary
 Heilianhua:
   Name: Black Lotus
-  Description: At the start of combat, add {Mana}.
+  Description: At the start of combat, gain {Mana}.
   FlavorText: Wouldn't it be nice if it could add three mana of any one color?
 
 Bianhua:
-  Description: Whenever an enemy is defeated, add {Mana}.
+  Description: Whenever an enemy is defeated, gain {Mana}.
   Name: Spider Lilies
 Xiangrikui:
   Description: This |Exhibit|'s counter increments at the start of your turn. When
@@ -286,10 +281,10 @@ Xiangrikui:
   Name: Sunflower
 ZheyangSan:
   Description: 'At the start of {PlayerName}''s second turn each combat, gain {Value1}
-    |Block| and {Value2} |Temp-Firepower|.'
+    |Block| and {Value2} |Temporary Firepower|.'
   Name: Sunshade
 Pingguo:
-  Description: When you gain this |Exhibit|, increase your maximum life by {Value1}.
+  Description: When acquired, gain {Value1} maximum life.
   Name: Apple
 PortalGun:
   Name: Teleportal Gun
@@ -300,27 +295,27 @@ TiangouYuyi:
     times.'
   Name: Crow Tengu's wing
 BoreMianju:
-  Description: Whenever you play {Value1} |Attack| cards in a turn, {PlayerName} gains
+  Description: Whenever {Value1} attack cards are played in a turn, {PlayerName} gains
     {Value2} |Firepower|.
   Name: Hannya mask
 HuliMianju:
-  Description: Whenever you play {Value1} |Attack| cards in a turn, {PlayerName} gains
+  Description: Whenever {Value1} attack cards are played in a turn, {PlayerName} gains
     {Value2} |Spirit|.
   Name: Fox mask
 HuonanMianju:
-  Description: Whenever you play {Value1} |Attack| cards in a turn, {PlayerName} gains
+  Description: Whenever {Value1} attack cards are played in a turn, {PlayerName} gains
     {Value2} |Block|.
   Name: Hyottoko mask
 XiwangMianju:
-  Description: Whenever you play {Value1} |Attack| cards in a turn, gain {Value2}
+  Description: Whenever {Value1} attack cards are played in a turn, gain {Value2}
     <sprite="Point" name="Power">.
   Name: Mask of Hope
 DiyinLeigu:
-  Description: Whenever you play {Value1} |Defense| cards in a turn, deal {Value2}
+  Description: Whenever {Value1} defense cards are played in a turn, deal {Value2}
     damage to each enemy.
   Name: Heavy bass drum
 LoushuiShaozi:
-  Description: Whenever you play {Value1} |Skill| cards in a turn, draw {Value2} cards.
+  Description: Whenever {Value1} skill cards are played in a turn, draw {Value2} cards.
   Name: Leaky ladle
 WeifengHuban:
   Description: Defeated enemies grant between {Value1} to {Value2} additional <sprite="Point"
@@ -328,16 +323,16 @@ WeifengHuban:
     normally)|.
   Name: The mighty shaku
 Zixingche:
-  Description: Whenever you add an |Attack| card to your library, |Upgrade| it.
+  Description: Whenever an attack card is added to the library, |Upgrade| it.
   Name: Bicycle
 Fengrenji:
-  Description: Whenever you add a |Defense| card to your library, |Upgrade| it.
+  Description: Whenever a defense card is added to the library, |Upgrade| it.
   Name: Sewing machine
 Shoubiao:
-  Description: Whenever you add a |Skill| card to your library, |Upgrade| it.
+  Description: Whenever a skill card is added to the library, |Upgrade| it.
   Name: Watch
 Shouyinji:
-  Description: Whenever you add an |Ability| card to your library, |Upgrade| it.
+  Description: Whenever an ability card is added to the library, |Upgrade| it.
   Name: Radio
 SongjingMuyu:
   Description: At the start of each Boss combat, gain life equal to the number of
@@ -364,26 +359,25 @@ Shaoyao:
   Description: Whenever you spend {Value1} {Mana} in a combat, gain {Value2} life.
   Name: Peony
 Bingkuai:
-  Description: Whenever you spend {Value1} {Mana} in a combat, gain {Value2} |Barrier|.
+  Description: Whenever {Value1} {Mana} is spent in a combat, gain {Value2} |Barrier|.
   Name: Ice cube
 HeijiaoChangpian:
-  Description: Whenever you discard a card for the first time each turn, add {Mana}.
+  Description: Whenever {Value1} {Mana} is spent in a combat, gain {Value2} random
+    mana.
   Name: Vinyl
 JingwanMudan:
-  Description: Whenever you spend {Value1} {Mana} in a combat, deal {Value2} damage
+  Description: Whenever {Value1} {Mana} is spent in a combat, deal {Value2} damage
     to each enemy.
   Name: Peony Stone
 Shuye:
-  Description: Whenever you spend {Value1} {Mana} in a combat, add {Value2} mana of
-    a random type (colored mana, <sprite="ManaSprite" name="C"> or <sprite="ManaSprite"
-    name="P">).
+  Description: Whenever {Value1} {Mana} is spent in a combat, gain {Value2} |Graze|.
   Name: Leaf
 TangSan:
-  Description: 'At the start of combat, gain {Value1} |Block| and |Upgrade| {Value2}
-    random card in your starting hand until end of combat.'
+  Description: 'At the start of combat, gain {Value1} |Block| and |Upgrade| {Value2:plural
+    one=''% random card'' other=''% random cards''} in the hand until end of combat.'
   Name: Karakasa
 Putao:
-  Description: When you gain this |Exhibit|, increase your maximum life by {Value1}.
+  Description: When acquired, gain {Value1} maximum life.
   Name: Grape
 TiangouMuji:
   Description: At the start of combat, gain {Value1} |Firepower|.
@@ -410,21 +404,19 @@ ChuRenou:
   Name: Hina doll
 SunhuaiHufu:
   Description: At the start of combat, gain {Value1} |Firepower| and {Value1} |Spirit|
-    for each |Curse| in your library.
+    for each |Misfortune| card in the library.
   ExtraDescription: |-
-    At the start of combat, gain {Value1} |Firepower| and {Value1} |Spirit| for each |Curse| in your library.
-    Your library holds {Misfortunes} |Curse(s)|.
+    At the start of combat, gain {Value1} |Firepower| and {Value1} |Spirit| for each |Misfortune| card in the library.
+    The library holds {Misfortunes} |Misfortune| {Misfortune:plural one='card' other='cards'} 
   Name: Broken amulet
 Chaidao:
-  Description: When you gain this |Exhibit|, |Upgrade| {Value1} random |Attack| cards
-    in your library.
+  Description: When acquired, |Upgrade| {Value1} random attack cards in the library.
   Name: Chopper
 Jiaobu:
-  Description: When you gain this |Exhibit|, |Upgrade| {Value1} random |Defense| cards
-    in your library.
+  Description: When acquired, |Upgrade| {Value1} random defense cards in the library.
   Name: Tape
 ChaojiMogu:
-  Description: When you gain this |Exhibit|, gain {Value1} <sprite="Point" name="Power">.
+  Description: When acquired, gain {Value1} <sprite="Point" name="Power">.
   Name: Super mushroom
 Tuanzi:
   Description: At the end of combat, {PlayerName} gains {Value1} life and {Value2}
@@ -448,76 +440,73 @@ Bumengwang:
     name="Gold">.
   Name: Dream catcher
 JudaShaozi:
-  Description: 'Whenever you add a |Curse| to your library, you gain {Value1} maximum
-    life.'
+  Description: 'Whenever a |Misfortune| card is added to the library, gain {Value1}
+    maximum life.'
   Name: Huge spoon
 JiangyouPing:
-  Description: Whenever you visit Takane, you gain {Value1} life and {Value2} <sprite="Point"
-    name="Power">.
+  Description: Whenever {PlayerName} visits Takane, gain {Value1} life and {Value2}
+    <sprite="Point" name="Power">.
   Name: Soy sauce bottle
 YinzhiHuaibiao:
-  Description: Whenever you play {Value1} cards, add {Mana}.
+  Description: Whenever {Value1} cards are played, gain {Mana}.
   Name: Silver pocket watch
 ShiyanQicai:
-  Description: Whenever you shuffle your library |d:(except at the start of combat)|,
-    add {Mana}.
+  Description: Whenever the draw pile is shuffled, gain {Mana}.
   Name: Experiment equipment
 Shiyou:
   Description: Whenever <sprite="Point" name="Gold"> is gained or lost, gain {Mana}.
   Name: Oil
 Duandai:
-  Description: At the start of {PlayerName}'s turn, add {Mana} if you're in a Boss
-    or Elite combat.
+  Description: At the start of {PlayerName}'s turn in Boss or Elite combat, gain {Mana}.
   Name: Ribbon
 Zhuzi:
-  Description: Whenever {PlayerName} |Grazes| an |Attack|, add {Mana}.
+  Description: Whenever {PlayerName} |Grazes| an attack, gain {Mana}.
   Name: Bamboo
 Gongjuxiang:
   Description: After every {Value1} combats, gain an additional |Tool| card as a reward.
   Name: Tool box
 FaliJingdian:
-  Description: Whenever {PlayerName} activates their |Spell Card|, add {Mana}.
+  Description: Whenever the |Spell Card| is activated, gain {Mana}.
   Name: Sutra of dharmatic power
 Huiyuanka:
   Description: Takane's shop prices are {Value1}% cheaper.
   Name: Membership card
 BoliHufu:
   Description: At the start of combat, gain {Value1} |Amulet|.
-  Name: Hakurei amulet
+  Name: Hakurei Amulet
 Yushenqian:
   Description: The number of choices for card rewards is increased by {Value1}.
   Name: Omikuji
 Cookie:
-  Description: When you gain this |Exhibit|, increase your maximum life by {Value1}.
-    Then, heal to max.
+  Description: When acquired, gain {Value1} maximum life. Then, heal to max.
   Name: Delicious cookie
 ZhinengYinxiang:
-  Description: When you gain this |Exhibit|, choose a card in your library. It gains
-    |Innate|.
+  Description: When acquired, choose a card in the library. It gains |Innate|.
   ExtraDescription: |-
-    When you gain this |Exhibit|, choose a card in your library. It gains |Innate|.
+    When acquired, choose a card in the library. It gains |Innate|.
     Chosen Card:| {HoldedCard} |
   Name: Smart speaker
 ShoubiaoMazuiqiang:
-  Description: At the start of combat, apply {Value1} |Lock On| to each enemy.
+  Description: At the start of combat, apply {Value1} |Weak| or |Vulnerable| to each
+    enemy.
   Name: Anesthesia gun in watch
 ZhuQingting:
   Description: 'Every {Value1} turns, gain {Value2} |Graze|.'
   Name: Take-copter
 Pijiu:
   Description: |-
-    At the start of combat, gain {Value1} |Temp-Firepower|.
-    When you gain this |Exhibit|, add |Tipsy| to your library.
+    At the start of combat, gain {Value1} |Temporary Firepower|.
+    When acquired, add |Tipsy| to the library.
   Name: Beer
 HeiseBijiben:
-  Description: At the start of the battle, all enemies with known names lose {Value1}
+  Description: At the start of combat, all enemies with known names lose {Value1}
     health.
   Name: Black notebook
 Guangjian:
   Description: At the start of each Boss combat, gain {Value1} |Firepower|.
   Name: Lightsaber
 LuoboMoxing:
-  Description: At the start of each Elite and Boss combat, gain {Value1} |Spirit|.
+  Description: At the start of each Elite and Boss combat, gain {Value1} |Firepower|.
   Name: Robot model
 Moping:
   Description: |-
@@ -543,15 +532,15 @@ WaijieYanshuang:
   Description: At the end of each combat, gain {Value1} life.
   Name: Eye cream from outside world
 JingjieGanzhiyi:
-  Description: '|p:Allows to percieve the true nature of reality.|'
+  Description: '|p:Allows one to perceive the true nature of reality.|'
   Name: Border sensor
 Dahuoji:
-  Description: When you deal |Attack| damage for the first time each combat, apply
-    {Value1} |Vulnerable| to the target(s).
+  Description: When {PlayerName} deals attack damage for the first time each combat,
+    apply {Value1} |Vulnerable| to the target(s).
   Name: Lighter
 JingesiYushou:
   Description: Whenever {PlayerName} gains a debuff for the first time each combat,
-    gain {Value1} |Shield|.
+    gain {Value1} |Barrier|.
   Name: Kinkaku-ji amulet
 JingQiXi:
   Description: 'At the start of each odd-numbered turn, lose a random mana. At the
@@ -561,37 +550,45 @@ JingQiXi:
     At the start of next turn, add {ManaGain}.
   Name: Breath of the whale
 Dianshiji:
-  Description: 'You are immune to |Weak|.'
+  Description: '{PlayerName} is immune to |Weak|.'
   Name: Television
 Xiyiji:
-  Description: 'You are immune to |Vulnerable|.'
+  Description: '{PlayerName} is immune to |Vulnerable|.'
   Name: Washing machine
 Bingxiang:
-  Description: 'You are immune to |Fragile|.'
+  Description: '{PlayerName} is immune to |Fragile|.'
   Name: Fridge
 SadinYuebing:
   Description: 'At the start of each turn, |Upgrade| {Value1} random card in hand
     until end of combat. Prioritizes multicolored cards.'
   Name: Sardinia mooncake
 KongZhanpinhe:
-  Description: You can no longer find |Exhibits|.
+  Description: '|Exhibits| can no longer be found.'
   Name: Empty exhibit box
 SingleJiandao:
-  Name: Giant single scissors
+  Name: Giant Scissor Blade
+  FlavorText: Kill la Kill Scissor Blade (hidden)
 DragonBall:
-  Name: A glass ball with a star printed on it
+  Name: Starred Crystalline Ball
+  FlavorText: Dragon Ball (hidden)
 Shendeng:
-  Name: Teapot with a long front end
+  Name: Teapot with Long Spout
+  FlavorText: Magic Lamp from Aladdin (hidden)
 HolyGrail:
-  Name: Flamboyantly decorated gold cups
+  Name: Overdecorated Gold Cup
+  FlavorText: Holy Grail from Fate series (hidden)
 MadokaBow:
-  Name: Long bow bursting with light
+  Name: Shining Longbow
+  FlavorText: Madoka's bow (hidden)
 QiannianShenqi:
-  Name: Pyramid-shaped building blocks
+  Name: Pyramid-Shaped Puzzle
+  FlavorText: Millennium Puzzle (hidden)
 InfinityGems:
-  Name: Gem-encrusted gloves
+  Name: Gem-Encrusted Gloves
+  FlavorText: Infinity Gauntlet (hidden)
 SakuraWand:
-  Name: The key with wings
+  Name: Winged Key
+  FlavorText: Cardcaptor Sakura's Sealing Wand (hidden)
 YueYuyi:
   Name: Lunar Veil
   Description: 'At the start of combat, gain {Value1} |Flawless|.'
@@ -599,3 +596,27 @@ LinghunBaoshi:
   Name: Soulgem
   Description: "At the start of the next combat, gain {Mana}.\n|Recharges when you\
     \ visit a Gap.|"
+FengshouGuolan:
+  Description: "Adds {BaseMana} to your |mana base|.\nWhenever a card is added to\
+    \ the library, gain {Value1} <sprite=\"Point\" name=\"Power\">."
+ClassicWunvfu:
+  Description: "Adds {BaseMana} to the mana base.\nAt the start of {PlayerName}'s\
+    \ turn, gain {Value1} |Block| for each |Upgraded| card in the hand."
+TianwenWangyuanjing:
+  Description: "Adds {BaseMana} to your |mana base|.\nAt the beginning of {PlayerName}'s\
+    \ first turn, add {Value1} |Astrology| to the hand."
+GuizuJiubei:
+  Description: "Adds {BaseMana} to your |mana base|.\nAt the beginning of {PlayerName}'s\
+    \ turn, gain |Temp-Firepower| equal to the number of |Attack| cards played in\
+    \ the previous turn."
+Modaoshu:
+  Description: When acquired, choose 1 of {Value1} random neutral |Rare| cards to
+    add to the library.
+PingzhuangLinghun:
+  Description: "Adds {BaseMana} to your |mana base|.\nDefeated enemies no longer drop\
+    \ <sprite=\"Point\" name=\"Power\">. For each <sprite=\"Point\" name=\"Power\"\
+    > that would have been dropped, gain {Value1} <sprite=\"Point\" name=\"Gold\"\
+    > instead."
+TaiguGouyu:
+  Description: "Adds {BaseMana} to your |mana base|.\nWhen acquired, {PlayerName}\
+    \ gains {Value1} maximum life."

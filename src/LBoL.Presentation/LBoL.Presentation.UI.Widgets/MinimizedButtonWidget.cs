@@ -39,6 +39,7 @@ public class MinimizedButtonWidget : CommonButtonWidget
 			icon.sprite = onSprite;
 			UiManager.GetPanel<PlayBoard>().IsTempLocked = false;
 			UiManager.GetPanel<VnPanel>().IsTempLocked = false;
+			UiManager.GetPanel<ShopPanel>().LockedByInteractionMinimized = false;
 			backIcon.DOFade(0f, 1f).From(1f).SetLoops(-1)
 				.SetTarget(icon)
 				.SetUpdate(isIndependentUpdate: true)
@@ -57,6 +58,7 @@ public class MinimizedButtonWidget : CommonButtonWidget
 			icon.sprite = offSprite;
 			UiManager.GetPanel<PlayBoard>().IsTempLocked = true;
 			UiManager.GetPanel<VnPanel>().IsTempLocked = true;
+			UiManager.GetPanel<ShopPanel>().LockedByInteractionMinimized = true;
 			icon.DOKill();
 			backIcon.gameObject.SetActive(value: false);
 		}
@@ -73,6 +75,7 @@ public class MinimizedButtonWidget : CommonButtonWidget
 		icon.sprite = onSprite;
 		UiManager.GetPanel<PlayBoard>().IsTempLocked = false;
 		UiManager.GetPanel<VnPanel>().IsTempLocked = false;
+		UiManager.GetPanel<ShopPanel>().LockedByInteractionMinimized = false;
 		backIcon.DOFade(0f, 1f).From(1f).SetLoops(-1)
 			.SetTarget(icon)
 			.SetUpdate(isIndependentUpdate: true)

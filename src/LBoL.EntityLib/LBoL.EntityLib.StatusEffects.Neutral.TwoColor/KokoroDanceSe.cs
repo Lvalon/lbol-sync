@@ -23,7 +23,7 @@ public sealed class KokoroDanceSe : StatusEffect
 	{
 		if (args.Effect.Type == StatusEffectType.Negative)
 		{
-			yield return new DamageAction(Battle.Player, args.Unit, DamageInfo.Reaction(Level));
+			yield return new DamageAction(Battle.Player, args.Unit, DamageInfo.Reaction(Level), "假面");
 		}
 	}
 

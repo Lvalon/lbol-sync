@@ -81,7 +81,7 @@ public class ShopExhibit : MonoBehaviour, IPointerEnterHandler, IEventSystemHand
 
 	public void OnPointerClick(PointerEventData eventData)
 	{
-		if (_active && eventData.button == PointerEventData.InputButton.Left)
+		if (_active && !ShopPanel.LockedByInteractionMinimized && eventData.button == PointerEventData.InputButton.Left)
 		{
 			if (_canAfford && _canBuy)
 			{

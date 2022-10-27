@@ -51,7 +51,7 @@ public sealed class FraudRabbit : EnemyUnit
 
 	private IEnumerable<BattleAction> OnTurnStarted(UnitEventArgs arg)
 	{
-		if (!_escaping)
+		if (!_escaping && Next != MoveType.Start)
 		{
 			if (AllAliveEnemies.Count() == 1)
 			{

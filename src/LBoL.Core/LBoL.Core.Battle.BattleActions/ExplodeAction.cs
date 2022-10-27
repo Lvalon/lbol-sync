@@ -184,7 +184,11 @@ public sealed class ExplodeAction : BattleAction
 		yield return CreatePhase("Die", () =>
 		{
 			DieArgs.Unit.Status = UnitStatus.Dying;
-			(DieArgs.Power, DieArgs.BluePoint) = Battle.Die(DieArgs.Unit, DieArgs.Source == DieArgs.Unit);
+			EnemyUnit enemyUnit = (EnemyUnit)DieArgs.Unit;
+			(DieArgs.Power, DieArgs.BluePoint, DieArgs.Money) = Battle.GenerateEnemyPoints(enemyUnit);
+			enemyUnit.EnemyPointGenerating.Execute(DieArgs);
+			Battle.EnemyPointGenerating.Execute(DieArgs);
+			Battle.Die(DieArgs.Unit, DieArgs.Source == DieArgs.Unit, DieArgs.Power, DieArgs.BluePoint, DieArgs.Money);
 			DieArgs.IsModified = true;
 			DieArgs.Unit.Died.Execute(DieArgs);
 			Battle.EnemyDied.Execute(DieArgs);

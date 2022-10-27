@@ -1,0 +1,60 @@
+using System.Collections.Generic;
+using JetBrains.Annotations;
+using LBoL.Core;
+using LBoL.Core.Battle;
+using LBoL.Core.Battle.BattleActions;
+using LBoL.Core.StatusEffects;
+using LBoL.Core.Units;
+
+namespace LBoL.EntityLib.StatusEffects.Neutral.TwoColor;
+
+[UsedImplicitly]
+public sealed class YachieDefendSe : StatusEffect
+{
+	private Queue<ReflectDamage> ReflectDamages { get; set; } = new Queue<ReflectDamage>();
+
+	private int ActiveTimes { get; set; }
+
+	protected override void OnAdded(Unit unit)
+	{
+		HandleOwnerEvent(Battle.Player.DamageTaking, OnPlayerDamageTaking);
+		ReactOwnerEvent(Battle.Player.DamageReceived, OnPlayerDamageReceived);
+	}
+
+	private void OnPlayerDamageTaking(DamageEventArgs args)
+	{
+		DamageInfo damageInfo = args.DamageInfo;
+		int num = (int)damageInfo.Damage;
+		if (num >= 1 && ActiveTimes < Level)
+		{
+			NotifyActivating();
+			int activeTimes = ActiveTimes + 1;
+			ActiveTimes = activeTimes;
+			args.DamageInfo = damageInfo.ReduceActualDamageBy(num);
+			args.AddModifier(this);
+			Unit source = args.Source;
+			if (source is EnemyUnit && source.IsAlive)
+			{
+				ReflectDamages.Enqueue(new ReflectDamage(args.Source, num));
+			}
+		}
+	}
+
+	private IEnumerable<BattleAction> OnPlayerDamageReceived(DamageEventArgs args)
+	{
+		while (ReflectDamages.Count > 0)
+		{
+			ReflectDamage reflectDamage = ReflectDamages.Dequeue();
+			if (reflectDamage.Target.IsAlive)
+			{
+				yield return new DamageAction(Battle.Player, reflectDamage.Target, DamageInfo.Reaction(reflectDamage.Damage));
+			}
+		}
+		Level -= ActiveTimes;
+		ActiveTimes = 0;
+		if (Level <= 0)
+		{
+			yield return new RemoveStatusEffectAction(this);
+		}
+	}
+}

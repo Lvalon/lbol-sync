@@ -63,7 +63,13 @@ public class MapPanel : UiPanel, IInputActionHandler
 	private TextMeshProUGUI hintText;
 
 	[SerializeField]
-	private TextMeshProUGUI scoreText;
+	private TextMeshProUGUI powerText;
+
+	[SerializeField]
+	private TextMeshProUGUI bluePointText;
+
+	[SerializeField]
+	public TextMeshProUGUI playedTimeText;
 
 	[SerializeField]
 	private List<MapPageChangeWidget> pageWidgetList;
@@ -198,11 +204,15 @@ public class MapPanel : UiPanel, IInputActionHandler
 		}
 		AudioManager.PlayUi("MapRoll0");
 		hintText.alpha = 0.9f;
-		int num = 0;
-		num += GameRun.Stats.Stages.Sum((StageStats s) => s.NormalEnemyBluePoint);
-		num += GameRun.Stats.Stages.Sum((StageStats s) => s.EliteEnemyBluePoint);
-		num += GameRun.Stats.Stages.Sum((StageStats s) => s.BossBluePoint);
-		scoreText.text = num.ToString();
+		if (GameRun != null)
+		{
+			powerText.text = GameRun.Player.Power + "/" + GameRun.Player.PowerPerLevel;
+			int num = 0;
+			num += GameRun.Stats.Stages.Sum((StageStats s) => s.NormalEnemyBluePoint);
+			num += GameRun.Stats.Stages.Sum((StageStats s) => s.EliteEnemyBluePoint);
+			num += GameRun.Stats.Stages.Sum((StageStats s) => s.BossBluePoint);
+			bluePointText.text = num.ToString();
+		}
 		DOTween.Sequence().AppendInterval(1f).Append(hintText.DOFade(0.1f, 0.7f).SetEase(Ease.OutSine))
 			.Append(hintText.DOFade(0.9f, 0.7f).SetEase(Ease.InSine))
 			.SetUpdate(isIndependentUpdate: true)

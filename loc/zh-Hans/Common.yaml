@@ -100,7 +100,8 @@ StartGame:
   Seed: 种子
   SetSeed: 设定种子
   InvalidSeed: 无效种子
-  SeedUnset: 使用随机种子
+  SetJadeBox: 设定玉匣
+  JadeBoxLock: 玉匣系统将在调查等级10级时解锁
   OpeningComic: 观看序幕剧情
   StoryMode: 故事模式
   StoryDescription: |-
@@ -131,12 +132,22 @@ StartGame:
   ClearTrue: 已完美通关
   NeedClear: 通关前一个难度解锁
   Puzzle: 难题
-  PuzzleTip: |-
+  SelectAll: 全选
+  PuzzleHint: |-
     选择一些难题进行挑战，增加蓝点和调查经验的获取。
     调查等级达到 4 级后开始解锁。
   Puzzles: '{0}个难题'
   LockPuzzle: 调查等级达到 {0} 级后解锁
-  
+
+JadeBoxPage:
+  JadeBoxHint: |-
+    接受永琳的特制道具，玉匣附带强力且怪异的能力，希望你做好了掌握这份能力的准备。
+    使用玉匣的游戏将不会视为通关，且无法解锁成就。
+  JadeBoxDaily: 每日玉匣
+  JadeBoxRandom: 随机玉匣
+  JadeBoxRandomHint: 每当成功进入第一幕的最终关卡后，刷新一次随机结果。
+  JadeBoxLast: 继承上次玉匣
+  JadeBoxList: 查看所有玉匣
 
 Museum:
   UpgradedFilter: 查看升级版
@@ -205,6 +216,10 @@ Setting:
     随机结果对于本场游戏是确定的，且不会由于重开游戏而改变。
   Show: 显示
   Hide: 隐藏
+  SingleEnemyAutoSelect: 自动选择单个敌人
+  SingleEnemyAutoSelectDescription: 是否在剩下单个敌人时自动打出需要选择目标的牌。
+  Enable: 启用
+  Disable: 禁用
   XCostWarning: 费用 X 空法力提示
   XCostWarningDescription: 在打出费用 X 的牌时，没有手动选择法力的情况下提醒玩家。
   Warn: 提示
@@ -244,6 +259,10 @@ System:
   ReturnMainMenu: 回到主菜单
   SystemMenu: 系统菜单
   DoremyLevel: 第{0}层梦境
+  NoJadeBox:
+    Title: 无玉匣效果
+    Description: 没什么特别的。
+  EA: 游戏目前处于抢先体验，不代表最终品质
 
 Map:
   Map: 地图
@@ -262,7 +281,6 @@ Map:
   Select: 选择对手
   Trade: 交易
   BattleAdvTest: 测试
-  DefeatScore: 击破得点
 
 Chat:
   #诈骗兔子
@@ -497,11 +515,11 @@ Tooltip:
     Description: 主要用于在商店购买各种道具
 
   Stage:
-    Name: <cspace=10>第{0}幕
+    Name: 第{0}幕
     Description: 在这次游戏中所处的位置，每一幕形成一张地图
 
   FinalStage:
-    Name: <cspace=10>最终幕
+    Name: 最终幕
     Description: 马上到游戏的终点了，继续前进吧！
 
   Level:

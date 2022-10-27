@@ -79,12 +79,12 @@ public class TooltipsLayer : UiPanel
 		return ++_currentId;
 	}
 
-	public static int ShowCard(ICardTooltipSource source)
+	public static int ShowCard(ICardTooltipSource source, bool showSelfInstead = false)
 	{
-		return UiManager.GetPanel<TooltipsLayer>().InternalShowCard(source);
+		return UiManager.GetPanel<TooltipsLayer>().InternalShowCard(source, showSelfInstead);
 	}
 
-	private int InternalShowCard(ICardTooltipSource source)
+	private int InternalShowCard(ICardTooltipSource source, bool showSelfInstead)
 	{
 		HideTooltip(_currentId);
 		Card card = source.Card;
@@ -103,15 +103,23 @@ public class TooltipsLayer : UiPanel
 		sizeDelta.Deconstruct(out var x, out var y);
 		float num = x;
 		float num2 = y;
+		RectTransform rectTransform2 = null;
+		if (showSelfInstead)
+		{
+			rectTransform2 = CreateReferenceCardWidget(rectTransform, card);
+		}
 		Card singleReferenceCard = GetSingleReferenceCard(card.EnumerateRelativeCards(), card.DebugName);
+		if (singleReferenceCard != null)
+		{
+			rectTransform2 = CreateReferenceCardWidget(rectTransform, singleReferenceCard);
+		}
 		Vector2 tooltipSize;
-		if (singleReferenceCard == null)
+		if (!(rectTransform2 != null))
 		{
 			tooltipSize = (rectTransform.sizeDelta = new Vector2(num, num2));
 		}
 		else
 		{
-			RectTransform rectTransform2 = CreateReferenceCardWidget(rectTransform, singleReferenceCard);
 			(rectTransform2.sizeDelta * 0.85f).Deconstruct(out y, out x);
 			float num3 = y;
 			float num4 = x;
@@ -130,40 +138,29 @@ public class TooltipsLayer : UiPanel
 		return _currentId;
 	}
 
-	public static int ShowCardSelf(ICardTooltipSource source)
+	public static int ShowCardMultiple(IMultiCardTooltipSource source)
 	{
-		return UiManager.GetPanel<TooltipsLayer>().InternalShowCardSelf(source);
+		return UiManager.GetPanel<TooltipsLayer>().InternalShowCardMultiple(source);
 	}
 
-	private int InternalShowCardSelf(ICardTooltipSource source)
+	private int InternalShowCardMultiple(IMultiCardTooltipSource source)
 	{
 		HideTooltip(_currentId);
-		Card card = source.Card;
-		GameObject gameObject = Utils.CreateGameObject(_rectTransform, "CardTooltip: " + card.DebugName);
+		GameObject gameObject = Utils.CreateGameObject(_rectTransform, "MultiCardTooltip");
 		RectTransform rectTransform = (RectTransform)gameObject.transform;
 		_currentTooltip.Add(gameObject);
 		_currentId++;
-		EntityTooltipWidget entityTooltipWidget = UnityEngine.Object.Instantiate(entityTooltipTemplate, rectTransform);
-		entityTooltipWidget.SetCard(card);
-		Vector2 sizeDelta = entityTooltipWidget.RectTransform.sizeDelta;
-		if (GameMaster.IsLargeTooltips)
+		Vector2 tooltipSize = Vector2.zero;
+		foreach (Card card in source.Cards)
 		{
-			entityTooltipWidget.RectTransform.localScale = new Vector3(1.5f, 1.5f, 1f);
-			sizeDelta *= 1.5f;
+			RectTransform rectTransform2 = CreateReferenceCardWidget(rectTransform, card);
+			var (num3, num4) = rectTransform2.sizeDelta * 0.85f;
+			float num5 = 10f + num3;
+			float num6 = num4;
+			tooltipSize = new Vector2(num5, num6);
+			rectTransform.sizeDelta = new Vector2(num5, num6);
+			rectTransform2.localPosition = new Vector3((0f - (num5 - num3)) / 2f, (num6 - num4) / 2f);
 		}
-		sizeDelta.Deconstruct(out var x, out var y);
-		float num = x;
-		float num2 = y;
-		RectTransform rectTransform2 = CreateReferenceCardWidget(rectTransform, card);
-		(rectTransform2.sizeDelta * 0.85f).Deconstruct(out y, out x);
-		float num3 = y;
-		float num4 = x;
-		float num5 = num + 10f + num3;
-		float num6 = Math.Max(num2, num4);
-		Vector2 tooltipSize = new Vector2(num5, num6);
-		rectTransform.sizeDelta = new Vector2(num5, num6);
-		rectTransform2.localPosition = new Vector3((0f - (num5 - num3)) / 2f, (num6 - num4) / 2f);
-		entityTooltipWidget.RectTransform.localPosition = new Vector3((num5 - num) / 2f, (num6 - num2) / 2f);
 		TooltipPositioner tooltipPositioner = gameObject.AddComponent<TooltipPositioner>();
 		tooltipPositioner.TargetTransform = source.RectTransform;
 		tooltipPositioner.TooltipPositions = source.TooltipPositions;

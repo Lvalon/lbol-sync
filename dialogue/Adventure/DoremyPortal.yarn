@@ -7,18 +7,18 @@ title: Main
 <<lEnemyName Doremy>>
 "If you want to find her quickly, here's a shortcut." #line:0af435d
 -> 【Enter】Start the Boss fight immediately. #line:0891a52
-    {getPlayerName("c")} enters the Dream World, and in a short time comes to the exit. #line:098d18c
+    {getPlayerName()} enters the Dream World, and in a short time comes to the exit. #line:098d18c
     -> 【Continue】 #line:0e60178
     <<uiSound Portal>>
     <<teleportBoss>>
 -> 【Leave】Nothing happens. #line:0298994
     <<if getPlayerId() == "Reimu">>
-        {getPlayerName("c")} needs to earn more money. #line:0969368
+        {getPlayerName()} needs to earn more money. #line:0969368
     <<elseif getPlayerId() == "Marisa">>
-        {getPlayerName("c")} feels that there are still not enough exhibits on hand. #line:0a2a0a5
+        {getPlayerName()} feels that there are still not enough exhibits on hand. #line:0a2a0a5
     <<elseif getPlayerId() == "Sakuya">>
-        {getPlayerName("c")} feels it was not safe to rush in. #line:001df90
+        {getPlayerName()} feels it was not safe to rush in. #line:001df90
     <<else>>
-        {getPlayerName("c")} thinks it is more reliable to investigate by herself. #line:01a3b93
+        {getPlayerName()} thinks it is more reliable to investigate by herself. #line:01a3b93
     <<endif>>
 ===

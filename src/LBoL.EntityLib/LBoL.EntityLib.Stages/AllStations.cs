@@ -7,13 +7,15 @@ using LBoL.Core.Stations;
 using LBoL.EntityLib.Adventures;
 using LBoL.EntityLib.Adventures.Stage3;
 using LBoL.EntityLib.Exhibits;
-using LBoL.EntityLib.Exhibits.Uncommon;
+using LBoL.EntityLib.Exhibits.Shop;
 
 namespace LBoL.EntityLib.Stages;
 
 [UsedImplicitly]
 public sealed class AllStations : Stage
 {
+	private bool EnsureExhibit { get; set; } = true;
+
 	public AllStations()
 	{
 		Level = 3;
@@ -31,9 +33,10 @@ public sealed class AllStations : Stage
 
 	public override Exhibit GetShopExhibit(bool shopOnly)
 	{
-		if (!GameRun.Player.HasExhibit<Fengrenji>())
+		if (!GameRun.Player.HasExhibit<ZhinengYinxiang>() && EnsureExhibit)
 		{
-			return Library.CreateExhibit<Fengrenji>();
+			EnsureExhibit = false;
+			return Library.CreateExhibit<ZhinengYinxiang>();
 		}
 		return base.GetShopExhibit(shopOnly);
 	}

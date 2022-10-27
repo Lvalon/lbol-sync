@@ -6,12 +6,13 @@
 
 title: Main
 ---
-<<setAdventureImage "">>
+<<setAdventureImage "/Chara" 4>>
+<<setAdventureImage "/Line" 1>>
 <<enemyTitle Shinmyoumaru>>
 <<lEnemyName Shinmyoumaru>>
 "People who only know rare cards must not understand the feeling of being underestimated as a weak card." #line:005a3e9
 <<lEnemyName Shinmyoumaru>>
-"It's time to use the "Miracle Mallet" to rebel against rare cards, {getPlayerName("cs")}!" #line:04566b1
+"It's time to use the "Miracle Mallet" to rebel against rare cards, {getPlayerShortName()}!" #line:04566b1
 -> 【Grow Bigger】Upgrade all |Basic| cards. <<if $hasUpgradableBasics>> #line:04e318b
     <<if getPlayerId() == "Reimu">>
         <<lPlayerName>>
@@ -25,11 +26,11 @@ title: Main
     <<endif>>
     <<lEnemyName Shinmyoumaru>>
     "Great! The Miracle Mallet, makes weak cards grow stronger-" #line:07da6ed
-    <<upgradeBasicAtk>>
+    <<upgradeBasic>>
     <<lEnemyName Shinmyoumaru>>
     （This should be what |r:Seija| wants……） #line:0a32439
-    <<upgradeBasicNonAtk>>
-    <<crossfadeAdventureImage "Bigger" 0.2>>
+    <<uiSound UltGainLittle>>
+    <<zoomAdventureImage 1 0.2 4>>
     <<lPlayerName>>
     "Hey, why I feel like you've become even smaller?" #line:0593c4c
 -> 【Get Smaller】Remove a |non-Basic| card from the deck. <<if $hasNonBasics>> #line:009a2f1
@@ -62,13 +63,13 @@ title: Main
         "Let me join the Team Rebellion."\n(I've been waiting to try this for a long time~) #line:05c5655
     <<endif>>
     <<lEnemyName Shinmyoumaru>>
-    "Wonderful! The Miracle Mallet, impart the power of dreams to {getPlayerName("cs")}!" #line:06fc81c
-    <<replaceBasicAtKs>>
+    "Wonderful! The Miracle Mallet, impart the power of dreams to {getPlayerShortName()}!" #line:06fc81c
+    <<replaceBasic>>
     <<lEnemyName Shinmyoumaru>>
-    "I forgot to mention one thing, the power of dreams likely comes with the a small price ......"\n(|r:Seija|, I've weakened {getPlayerName("cs")} for you~) #line:0622791
-    <<replaceBasicNonAtKs>>
+    "I forgot to mention one thing, the power of dreams likely comes with the a small price ......"\n(|r:Seija|, I've weakened {getPlayerShortName()} for you~) #line:0622791
     <<loseMaxHp {$loseMax}>>
-    <<crossfadeAdventureImage "Smaller" 0.2>>
+    <<uiSound UltLose>>
+    <<zoomAdventureImage 1.7 0.2 4>>
     <<lPlayerName>>
     "Hey, why I feel like you've become a little bigger?" #line:0253e27
 ===

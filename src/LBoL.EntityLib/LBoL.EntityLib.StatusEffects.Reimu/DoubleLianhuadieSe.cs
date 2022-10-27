@@ -18,9 +18,11 @@ public sealed class DoubleLianhuadieSe : StatusEffect
 
 	private IEnumerable<BattleAction> OnBlockShieldGained(BlockShieldEventArgs args)
 	{
-		if (!Battle.BattleShouldEnd && (args.Block > 0f || args.Shield > 0f))
+		EnemyUnit target = Battle.RandomAliveEnemy;
+		if (target != null && (args.Block > 0f || args.Shield > 0f))
 		{
-			yield return new DamageAction(Battle.Player, Battle.RandomAliveEnemy, DamageInfo.Reaction(Level));
+			yield return PerformAction.Effect(target, "DoubleLianhuadieHit", 0f, "DoubleLianhuadie");
+			yield return new DamageAction(Battle.Player, target, DamageInfo.Reaction(Level));
 		}
 	}
 }

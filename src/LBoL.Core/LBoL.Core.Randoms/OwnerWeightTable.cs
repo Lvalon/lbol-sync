@@ -2,19 +2,23 @@ namespace LBoL.Core.Randoms;
 
 public sealed class OwnerWeightTable
 {
+	public static readonly OwnerWeightTable AllOnes = new OwnerWeightTable(1f, 1f, 1f, 1f);
+
 	public static readonly OwnerWeightTable Valid = new OwnerWeightTable(1f, 1f, 0f, 1f);
 
 	public static readonly OwnerWeightTable OnlyPlayer = new OwnerWeightTable(1f, 0f, 0f, 0f);
 
-	public static readonly OwnerWeightTable WithFriend = new OwnerWeightTable(1f, 1.5f, 0f, 0f);
-
-	public static readonly OwnerWeightTable Hierarchy = new OwnerWeightTable(1f, 0.8f, 0f, 0.66f);
-
-	public static readonly OwnerWeightTable OnlyExhibitOwner = new OwnerWeightTable(0f, 1f, 0f, 0f);
+	public static readonly OwnerWeightTable OnlyFriend = new OwnerWeightTable(0f, 1f, 0f, 0f);
 
 	public static readonly OwnerWeightTable OnlyOther = new OwnerWeightTable(0f, 0f, 1f, 0f);
 
 	public static readonly OwnerWeightTable OnlyNeutral = new OwnerWeightTable(0f, 0f, 0f, 1f);
+
+	public static readonly OwnerWeightTable WithoutPlayer = new OwnerWeightTable(0f, 1f, 0f, 1f);
+
+	public static readonly OwnerWeightTable PlayerAndFriend = new OwnerWeightTable(0.2f, 0.8f, 0f, 0f);
+
+	public static readonly OwnerWeightTable Hierarchy = new OwnerWeightTable(1f, 0.8f, 0f, 0.7f);
 
 	public float Player { get; }
 

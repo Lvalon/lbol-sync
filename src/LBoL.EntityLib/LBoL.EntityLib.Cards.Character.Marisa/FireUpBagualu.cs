@@ -5,7 +5,6 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
-using LBoL.EntityLib.StatusEffects.Basic;
 
 namespace LBoL.EntityLib.Cards.Character.Marisa;
 
@@ -14,7 +13,8 @@ public sealed class FireUpBagualu : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return BuffAction<NextAttackUp>(Value1);
-		yield return BuffAction<Charging>(Value2);
+		yield return BuffAction<Charging>(Value1);
+		Burst statusEffect = Battle.Player.GetStatusEffect<Burst>();
+		yield return BuffAction<Firepower>((statusEffect != null) ? (statusEffect.DamageRate * Value2) : Value2);
 	}
 }

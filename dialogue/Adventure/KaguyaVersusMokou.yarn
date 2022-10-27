@@ -35,13 +35,13 @@ title: Main
     <<endif>>
     <<uiSound KaguyaMokou>>
     <<shake 3>>
-    {getPlayerName("c")} tries to separate them with force - and in the mess, Kaguya gradually gets the upper hand. #line:07ab6fd
+    {getPlayerName()} tries to separate them with force - and in the mess, Kaguya gradually gets the upper hand. #line:07ab6fd
     <<damage {$hpLose}>>
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Mokou>>
-    "{getPlayerName("cs")}, you are so nosy......" #line:0921fbf
+    "{getPlayerShortName()}, you are so nosy......" #line:0921fbf
     <<lEnemyName Kaguya>>
-    "Miss {getPlayerName("cs")}, please accept this as a thank you! I'm counting on you to solve the incident." #line:0219773
+    "Miss {getPlayerShortName()}, please accept this as a thank you! I'm counting on you to solve the incident." #line:0219773
     -> 【Continue】 #line:09d8d02
         <<gainExhibit {$jingesiYushou}>>
 -> 【Help Mokou】Lose {$hpLoseLow} life, gain exhibit |{$dahuojiName}| #line:0d3703c
@@ -60,13 +60,13 @@ title: Main
     <<endif>>
     <<uiSound KaguyaMokou>>
     <<shake 3>>
-    {getPlayerName("c")} tries to separate them with force - and in the mess, Mokou gradually gets the upper hand. #line:04fec24
+    {getPlayerName()} tries to separate them with force - and in the mess, Mokou gradually gets the upper hand. #line:04fec24
     <<damage {$hpLoseLow}>>
     <<crossfadeAdventureImage "3" 0.2>>
     <<lEnemyName Kaguya>>
     "Hmph, this is not gonna over! #line:015db7a
     <<lEnemyName Mokou>>
-    "Surely {getPlayerName("cs")} thinks so too. As a comrade, please take a souvenir as my appreciation." #line:0c1db12
+    "Surely {getPlayerShortName()} thinks so too. As a comrade, please take a souvenir as my appreciation." #line:0c1db12
     -> 【Continue】 #line:0460217
         <<gainExhibit {$dahuoji}>>
 -> 【Just Passing by】Nothing happens. #line:0db14e0

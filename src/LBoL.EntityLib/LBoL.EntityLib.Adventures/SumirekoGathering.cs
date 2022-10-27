@@ -23,7 +23,7 @@ public sealed class SumirekoGathering : Adventure
 
 	protected override void InitVariables(IVariableStorage storage)
 	{
-		List<Card> baseDeck = GameRun.BaseDeck;
+		IReadOnlyList<Card> baseDeck = GameRun.BaseDeck;
 		storage.SetValue("$hasConsole", GameRun.Player.HasExhibit<WaijieYouxiji>());
 		WaijieYouxiji waijieYouxiji = LBoL.Core.Library.CreateExhibit<WaijieYouxiji>();
 		storage.SetValue("$ns", waijieYouxiji.Id);
@@ -32,13 +32,13 @@ public sealed class SumirekoGathering : Adventure
 		storage.SetValue("$yanShuang", waijieYanshuang.Id);
 		storage.SetValue("$yanShuangName", waijieYanshuang.Name);
 		rareCard = baseDeck.Where((Card e) => e.Config.Rarity == Rarity.Rare && !e.Unremovable && e.CardType != CardType.Misfortune && e.CardType != CardType.Status).SampleOrDefault(GameRun.AdventureRng);
-		storage.SetValue("$isUpgraded", rareCard.IsUpgraded);
 		if (rareCard != null)
 		{
 			hasRare = true;
+			storage.SetValue("$isUpgraded", rareCard.IsUpgraded);
 		}
 		storage.SetValue("$hasRare", hasRare);
-		CardWeightTable weightTable = new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot);
+		CardWeightTable weightTable = new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot);
 		Card[] array = GameRun.RollCards(GameRun.AdventureRng, weightTable, 3, applyFactors: true, (rareCard != null) ? ((Predicate<CardConfig>)((CardConfig config) => config.Id != rareCard.Id)) : null);
 		storage.SetValue("$rareTrade1", array[0].Id);
 		storage.SetValue("$rareTrade2", array[1].Id);

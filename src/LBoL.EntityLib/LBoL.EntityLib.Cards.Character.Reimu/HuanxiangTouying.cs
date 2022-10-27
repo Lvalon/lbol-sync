@@ -21,7 +21,7 @@ public sealed class HuanxiangTouying : Card
 		for (int i = 1; i <= Value1; i++)
 		{
 			int amount = i;
-			list.Add(Battle.RollCard(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), (CardConfig config) => config.Cost.Amount == amount));
+			list.Add(Battle.RollCard(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), (CardConfig config) => config.Cost.Amount == amount));
 		}
 		MiniSelectCardInteraction interaction = new MiniSelectCardInteraction(list)
 		{

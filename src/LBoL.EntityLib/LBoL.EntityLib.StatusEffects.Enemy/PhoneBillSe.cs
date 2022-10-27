@@ -8,9 +8,12 @@ public sealed class PhoneBillSe : StatusEffect
 {
 	protected override void OnAdded(Unit unit)
 	{
-		HandleOwnerEvent(Owner.Dying, (DieEventArgs args) =>
+		if (unit is EnemyUnit enemyUnit)
 		{
-			args.Money += Count;
-		});
+			HandleOwnerEvent(enemyUnit.EnemyPointGenerating, (DieEventArgs args) =>
+			{
+				args.Money += Count;
+			});
+		}
 	}
 }

@@ -7,7 +7,7 @@ public sealed class CardTypeWeightTable
 {
 	public static readonly CardTypeWeightTable AllOnes = new CardTypeWeightTable(1f, 1f, 1f, 1f, 1f, 1f, 1f);
 
-	public static readonly CardTypeWeightTable NormalLoot = new CardTypeWeightTable(1f, 1f, 1f, 1f, 0f, 0f, 0f);
+	public static readonly CardTypeWeightTable CanBeLoot = new CardTypeWeightTable(1f, 1f, 1f, 1f, 0f, 0f, 0f);
 
 	public static readonly CardTypeWeightTable OnlyAttack = new CardTypeWeightTable(1f, 0f, 0f, 0f, 0f, 0f, 0f);
 
@@ -19,7 +19,7 @@ public sealed class CardTypeWeightTable
 
 	public static readonly CardTypeWeightTable OnlyStatus = new CardTypeWeightTable(0f, 0f, 0f, 0f, 1f, 0f, 0f);
 
-	public static readonly CardTypeWeightTable OnlyCurse = new CardTypeWeightTable(0f, 0f, 0f, 0f, 0f, 1f, 0f);
+	public static readonly CardTypeWeightTable OnlyMisfortune = new CardTypeWeightTable(0f, 0f, 0f, 0f, 0f, 1f, 0f);
 
 	public static readonly CardTypeWeightTable OnlyTool = new CardTypeWeightTable(0f, 0f, 0f, 0f, 0f, 0f, 1f);
 
@@ -33,18 +33,18 @@ public sealed class CardTypeWeightTable
 
 	public float Status { get; }
 
-	public float Curse { get; }
+	public float Misfortune { get; }
 
 	public float Tool { get; }
 
-	public CardTypeWeightTable(float attack, float defense, float skill, float ability, float status, float curse, float tool)
+	public CardTypeWeightTable(float attack, float defense, float skill, float ability, float status, float misfortune, float tool)
 	{
 		Attack = attack;
 		Defense = defense;
 		Skill = skill;
 		Ability = ability;
 		Status = status;
-		Curse = curse;
+		Misfortune = misfortune;
 		Tool = tool;
 	}
 
@@ -58,7 +58,7 @@ public sealed class CardTypeWeightTable
 			CardType.Skill => Skill, 
 			CardType.Ability => Ability, 
 			CardType.Status => Status, 
-			CardType.Misfortune => Curse, 
+			CardType.Misfortune => Misfortune, 
 			CardType.Tool => Tool, 
 			_ => throw new ArgumentOutOfRangeException("cardInfoType", cardInfoType, null), 
 		};

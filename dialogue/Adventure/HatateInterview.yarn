@@ -21,7 +21,7 @@ title: Main
 <<lEnemyName Hatate>>
 "WIth the help of the Instant Press Platform I built, I can finally get one step ahead of aya!" #line:08250c8
 <<lEnemyName Hatate>>
-"Miss {getPlayerName("cs")}, can you do an interview?" #line:0fed9a3
+"Miss {getPlayerShortName()}, can you do an interview?" #line:0fed9a3
 -> 【Accept】Answer a question. #line:0ffc3c5
     <<optionCard 1 {$newsPositive}>>
     <<optionCard 2 {$newsNegative}>>
@@ -29,21 +29,21 @@ title: Main
     <<optionCard 3 {$befuddledLife}>>
     <<optionCard 4 {$newsTidbit}>>
     <<lEnemyName Hatate>>
-    "Miss {getPlayerName("cs")}, why you decide to step in all these?" #line:0f1ab7b
+    "Miss {getPlayerShortName()}, why you decide to step in all these?" #line:0f1ab7b
     -> 【To Resolve the Incident】Gain |{$newsPositiveName}|. #line:0c26759
         <<lEnemyName Hatate>>
         "Such a noble pursuit! I will definitely promote it." #line:093187e
-        {getPlayerName("c")}'s righteous deed begins to spread in Gensokyo after Hatate added some 'details'. #line:0e860d0
+        {getPlayerName()}'s righteous deed begins to spread in Gensokyo after Hatate added some 'details'. #line:0e860d0
         <<gainCards {$newsPositive}>>
     -> 【For Money of Course】Gain |{$newsNegativeName}|, gain {$moneyGain} <sprite="Point" name="Gold">. #line:01f1aca
         <<lEnemyName Hatate>>
         "Following desires, didn't you? Then, as a thank you, please accept this appearance fee." #line:0e688d4
         <<gainMoney {$moneyGain}>>
-        Rumors are circulating that {getPlayerName("c")} intends to find and sell the secret treasure of Kaguya. #line:02a8586
+        Rumors are circulating that {getPlayerName()} intends to find and sell the secret treasure of Kaguya. #line:02a8586
         <<gainCards {$newsNegative}>>
     -> 【Don't Know Either】Gain |{$newsEntertainmentName}|, Curse:|{$befuddledLifeName}|. #line:018ba4d
         <<lEnemyName Hatate>>
-        "Expelling so many innocent people without motives, classic {getPlayerName("cs")}." #line:02ca266
+        "Expelling so many innocent people without motives, classic {getPlayerShortName()}." #line:02ca266
         <<gainCards {$newsEntertainment}>>
         <<if getPlayerId() == "Reimu">>
             <<lPlayerName>>
@@ -61,9 +61,9 @@ title: Main
         <<gainCards {$befuddledLife}>>
     -> 【For Kaguya】Gain |{$newsTidbitName}|, heal {$hpGain} life. #line:0680a62
         <<lEnemyName Hatate>>
-        "{getPlayerName("cs")} confessed in the interview about her deep friendship with Miss Kaguya, which is exactly-" #line:0db4c31
+        "{getPlayerShortName()} confessed in the interview about her deep friendship with Miss Kaguya, which is exactly-" #line:0db4c31
         <<gainCards {$newsTidbit}>>
-        {getPlayerName("c")} feels a warmth flowing through chest for no reason. #line:08f2904
+        {getPlayerName()} feels a warmth flowing through chest for no reason. #line:08f2904
         <<heal {$hpGain}>>
 -> 【Refuse】Nothing happens. #line:0b1bfc1
     <<if getPlayerId() == "Reimu">>

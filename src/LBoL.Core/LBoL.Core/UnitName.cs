@@ -19,42 +19,45 @@ public sealed class UnitName : IFormattable
 
 	public string Color { get; internal set; }
 
+	public static (bool colored, NounCase @case, UnitNameStyle style) ParseFormat(string format)
+	{
+		bool item = false;
+		NounCase item2 = NounCase.Nominative;
+		UnitNameStyle item3 = UnitNameStyle.Default;
+		for (int i = 0; i < format.Length; i++)
+		{
+			switch (format[i])
+			{
+			case 's':
+				item3 = UnitNameStyle.Short;
+				break;
+			case 'f':
+				item3 = UnitNameStyle.Full;
+				break;
+			case 'c':
+				item = true;
+				break;
+			case 'g':
+				item2 = NounCase.Genitive;
+				break;
+			case 'd':
+				item2 = NounCase.Dative;
+				break;
+			case 'a':
+				item2 = NounCase.Accusative;
+				break;
+			}
+		}
+		return (colored: item, @case: item2, style: item3);
+	}
+
 	public string ToString(string format)
 	{
 		if (format == null)
 		{
 			return ToString(colored: false);
 		}
-		bool flag = false;
-		NounCase nounCase = NounCase.Nominative;
-		UnitNameStyle unitNameStyle = UnitNameStyle.Default;
-		for (int i = 0; i < format.Length; i++)
-		{
-			switch (format[i])
-			{
-			case 's':
-				unitNameStyle = UnitNameStyle.Short;
-				break;
-			case 'f':
-				unitNameStyle = UnitNameStyle.Full;
-				break;
-			case 'c':
-				flag = true;
-				break;
-			case 'g':
-				nounCase = NounCase.Genitive;
-				break;
-			case 'd':
-				nounCase = NounCase.Dative;
-				break;
-			case 'a':
-				nounCase = NounCase.Accusative;
-				break;
-			case 'C':
-				Debug.LogError("[Localization] 'C' modifier for unit name is deprecated.");
-				break;
-			}
-		}
+		var (flag, nounCase, unitNameStyle) = ParseFormat(format);
 		return ToString(flag, nounCase, unitNameStyle);
 	}
 

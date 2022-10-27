@@ -55,17 +55,13 @@ public static class StringDecorator
 			for (; i < length; i++)
 			{
 				char c = source[i];
-				switch (c)
+				if (c == '|')
 				{
-				case '|':
 					i = ReadSegment(source, i + 1, stringBuilder, '|', keywordColor);
-					break;
-				case '$':
-					i = ReadSegment(source, i + 1, stringBuilder, '$', keywordColor);
-					break;
-				default:
+				}
+				else
+				{
 					stringBuilder.Append(c);
-					break;
 				}
 			}
 			return stringBuilder.ToString();

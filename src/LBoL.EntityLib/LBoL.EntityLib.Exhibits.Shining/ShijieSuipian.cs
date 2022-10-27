@@ -31,7 +31,7 @@ public sealed class ShijieSuipian : ShiningExhibit
 			if (selectedCards.Count != 0)
 			{
 				GameRun.RemoveDeckCards(selectedCards, triggerVisual: true);
-				Card[] cards = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), selectedCards.Count);
+				Card[] cards = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), selectedCards.Count);
 				GameRun.AddDeckCards(cards, triggerVisual: true);
 			}
 		}

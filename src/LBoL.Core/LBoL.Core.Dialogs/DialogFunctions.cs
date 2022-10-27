@@ -51,9 +51,16 @@ public class DialogFunctions
 
 	[DialogFunction("getPlayerName")]
 	[UsedImplicitly]
-	public string GetPlayerName(string format)
+	public string GetPlayerName()
 	{
-		return GetGameRun().Player.GetName().ToString(format);
+		return "@PlayerName";
+	}
+
+	[DialogFunction("getPlayerShortName")]
+	[UsedImplicitly]
+	public string GetPlayerShortName()
+	{
+		return "@PlayerShortName";
 	}
 
 	[DialogFunction("hasClearBonus")]
@@ -89,6 +96,13 @@ public class DialogFunctions
 	public bool IsLunatic()
 	{
 		return GetGameRun().Difficulty == GameDifficulty.Lunatic;
+	}
+
+	[DialogFunction("isAutoSeed")]
+	[UsedImplicitly]
+	public bool IsAutoSeed()
+	{
+		return GetGameRun().IsAutoSeed;
 	}
 
 	[DialogFunction("hasExhibit")]

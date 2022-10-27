@@ -10,7 +10,7 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Yachie>>
 <<lEnemyName Yachie>>
-"Mighty Miss {getPlayerName("cs")}, would you sell the matriarch of the Kiketsu Family a favor?" #line:0f9238b
+"Mighty Miss {getPlayerShortName()}, would you sell the matriarch of the Kiketsu Family a favor?" #line:0f9238b
 <<lEnemyName Yachie>>
 "The otter spirits smell the rampaging drones of Kappa. For the sake of the land, please retreat them." #line:037c786
 <<optionRandomExhibit 1 {$enemyExhibit}>>
@@ -26,7 +26,7 @@ title: Main
     <<clearRewards>>
     <<setVisible true>>
     <<lEnemyName Yachie>>
-    "Now we're talking, {getPlayerName("cs")}! Please accept my carefully prepared gift!" #line:0970713
+    "Now we're talking, {getPlayerShortName()}! Please accept my carefully prepared gift!" #line:0970713
     <<optionExhibit 1 {$enemyExhibit}>>
     -> 【Accept】Get exhibit |{$enemyExhibitName}|. #line:0e2d8d9
         <<gainExhibit {$enemyExhibit}>>
@@ -34,7 +34,7 @@ title: Main
         "Yes, matriarch! Call me when they come agian~" #line:08457aa
     -> 【Decline】Nothing happens. #line:01fd35f
         <<lPlayerName>>
-        "Don't be. I, {getPlayerName("cs")}, never ask for return for a good deed." #line:04ee4ff
+        "Don't be. I, {getPlayerShortName()}, never ask for return for a good deed." #line:04ee4ff
 -> 【Reject】Curse: |{$pressureName}|. #line:09e89c0
     <<lPlayerName>>
     "Figh, Fighting them will do anything good for me?" #line:0e300a9

@@ -45,7 +45,7 @@ Nameless Presence #line:01bf833
 <<enemyTitle Keine>>
 <<uiSound Applaud>>
 <<lEnemyName Keine>>
-"Welcome to the 'Who Wants to Be an Electrical Tycoon' TV show, and let's welcome today's first challenger - {getPlayerName("cs")}!" #line:09a7a08
+"Welcome to the 'Who Wants to Be an Electrical Tycoon' TV show, and let's welcome today's first challenger - {getPlayerShortName()}!" #line:09a7a08
 <<lPlayerName>>
 "Hm? But there doesn't seem to be anyone else?" #line:0fcfabf
 <<lEnemyName Keine>>
@@ -192,11 +192,11 @@ title: MathFeedback
 <<if $teacherCheck>>
     <<uiSound AnswerRight>>
     <<lEnemyName Keine>>
-    "Got it right! {getPlayerName("cs")}'s math level is already at the Elementary level of Hieda Temple School! Please take this |{$artifactAName}|." #line:0f6d5c4
+    "Got it right! {getPlayerShortName()}'s math level is already at the Elementary level of Hieda Temple School! Please take this |{$artifactAName}|." #line:0f6d5c4
     <<gainExhibit {$artifactA}>>
     <<set $Didyouknow to $artifactANo>>
     <<lEnemyName Keine>>
-    "A bonus for {getPlayerName("cs")}: an electrical tip~" #line:0b5bbe0
+    "A bonus for {getPlayerShortName()}: an electrical tip~" #line:0b5bbe0
     <<jump DidYouKnow>>
 <<else>>
     <<if $stageNo == 1>>
@@ -206,7 +206,7 @@ title: MathFeedback
     <<endif>>
     <<uiSound AnswerWrong>>
     <<lEnemyName Keine>>
-    "Nahhhh, {getPlayerName("cs")}'s math level can only be on par with the fairies......" #line:0d8ff1f
+    "Nahhhh, {getPlayerShortName()}'s math level can only be on par with the fairies......" #line:0d8ff1f
 <<endif>>
 ===
 
@@ -219,7 +219,7 @@ title: HistoryFeedback
     <<gainExhibit {$artifactB}>>
     <<set $Didyouknow to $artifactBNo>>
     <<lEnemyName Keine>>
-    "A bonus for {getPlayerName("cs")}: an electrical tip~" #line:011047b
+    "A bonus for {getPlayerShortName()}: an electrical tip~" #line:011047b
     <<jump DidYouKnow>>
 <<else>>
     <<if $stageNo == 1>>
@@ -229,7 +229,7 @@ title: HistoryFeedback
     <<endif>>
     <<uiSound AnswerWrong>>
     <<lEnemyName Keine>>
-    "Nahhhh, it doesn't match the facts I observed! It seems {getPlayerName("cs")} is not good at observation." #line:04402be
+    "Nahhhh, it doesn't match the facts I observed! It seems {getPlayerShortName()} is not good at observation." #line:04402be
 <<endif>>
 ===
 
@@ -250,7 +250,7 @@ title: ApplianceFeedback
     <<endif>>
     <<uiSound AnswerWrong>>
     <<lEnemyName Keine>>
-    "Nahhhh, it seems {getPlayerName("cs")} has no knowledge of 'Three Household Treasures of the Outer World'." #line:0b18392
+    "Nahhhh, it seems {getPlayerShortName()} has no knowledge of 'Three Household Treasures of the Outer World'." #line:0b18392
 <<endif>>
 ===
 

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using JetBrains.Annotations;
 using LBoL.Core.Stations;
 using LBoL.Core.Stats;
+using LBoL.Core.Units;
 using YamlDotNet.Serialization;
 
 namespace LBoL.Core.SaveData;
@@ -30,6 +31,8 @@ public sealed class GameRunSaveData
 
 	public ulong RootSeed;
 
+	public bool IsAutoSeed;
+
 	public ulong RootRng;
 
 	public ulong StationRng;
@@ -39,6 +42,8 @@ public sealed class GameRunSaveData
 	public ulong AdventureRng;
 
 	public ulong ExhibitRng;
+
+	public ulong ShinningExhibitRng;
 
 	public ulong CardRng;
 
@@ -74,6 +79,8 @@ public sealed class GameRunSaveData
 
 	public PlayerSaveData Player;
 
+	public PlayerType PlayerType;
+
 	public string Mana;
 
 	[UsedImplicitly]
@@ -96,6 +103,9 @@ public sealed class GameRunSaveData
 
 	[UsedImplicitly]
 	public List<ExhibitSaveData> Exhibits = new List<ExhibitSaveData>();
+
+	[UsedImplicitly]
+	public List<JadeBoxSaveData> JadeBoxes = new List<JadeBoxSaveData>();
 
 	public List<string> ShiningExhibitPool = new List<string>();
 

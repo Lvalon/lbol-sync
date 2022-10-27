@@ -16,7 +16,7 @@ public sealed class Zijing : Exhibit
 	protected override IEnumerator SpecialGain(PlayerUnit player)
 	{
 		int num = Value1;
-		List<Card> baseDeck = GameRun.BaseDeck;
+		IReadOnlyList<Card> baseDeck = GameRun.BaseDeck;
 		if (num > baseDeck.Count)
 		{
 			Debug.LogError($"{DebugName}: Cannot select {num} cards (has {baseDeck.Count})");

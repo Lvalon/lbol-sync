@@ -15,7 +15,7 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Remilia>>
 <<lEnemyName Remilia>>
-"You want to get the culprit, too. Didn't you, {getPlayerName("cs")}?" #line:0603ab0
+"You want to get the culprit, too. Didn't you, {getPlayerShortName()}?" #line:0603ab0
 <<noWait>>
 <<lEnemyName Remilia>>
 "I can surely help you if you beg for it." #line:0c6dafc
@@ -38,11 +38,11 @@ title: Main
     <<crossfadeAdventureImage "Accept" 0.2>>
     <<if getPlayerId() == "Sakuya">>
         <<lEnemyName Remilia>>
-        "Oh? Seriously this time, {getPlayerName("cs")}?" #line:0ce8472
+        "Oh? Seriously this time, {getPlayerShortName()}?" #line:0ce8472
         <<lPlayerName>>
         "Tricky work this time. Remember to change me back when we get home." #line:0e73ca1
     <<else>>
-        {getPlayerName("c")} is feeling a rush of heat and impulsiveness. #line:0325ae0
+        {getPlayerName()} is feeling a rush of heat and impulsiveness. #line:0325ae0
         <<lEnemyName Remilia>>
         "Use my invincible power to the fullest~" #line:00c808f
     <<endif>>
@@ -53,7 +53,7 @@ title: Main
     <<crossfadeAdventureImage "Offer" 0.2>>
     <<if getPlayerId() == "Sakuya">>
         <<lEnemyName Remilia>>
-        "How nice of you! {getPlayerName("cs")} is thoughtful indeed." #line:09c5eaa
+        "How nice of you! {getPlayerShortName()} is thoughtful indeed." #line:09c5eaa
         <<lPlayerName>>
         "Don't wear it till I get home."\n(For the sake of work, let's play with her for now.) #line:0ee5ddb
     <<else>>
@@ -67,7 +67,7 @@ title: Main
         <<lPlayerName>>
         "Stop it Missy. It's almost dawn, hurry home." #line:0ab3c60
     <<else>>
-        {getPlayerName("c")} doesn't want to be a minion of a devil. #line:0d8c336
+        {getPlayerName()} doesn't want to be a minion of a devil. #line:0d8c336
     <<endif>>
     <<crossfadeAdventureImage "Refuse" 0.2>>
     <<lEnemyName Remilia>>

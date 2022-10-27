@@ -23,6 +23,9 @@ public sealed class GameSettingsSaveData
 	[DefaultValue(false)]
 	public bool ShowRandomResult;
 
+	[DefaultValue(false)]
+	public bool SingleEnemyAutoSelect;
+
 	[DefaultValue(true)]
 	public bool ShowXCostEmptyUseWarning = true;
 

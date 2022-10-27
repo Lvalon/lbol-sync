@@ -1087,7 +1087,7 @@ public class AudioManager : Singleton<AudioManager>
 	public static void WinBoss()
 	{
 		FadeOutBgm(0.4f);
-		PlayUi("WinBoss2", bgmMixer: true);
+		PlayUi("WinBoss", bgmMixer: true);
 		_uiBgmCoroutine = Singleton<AudioManager>.Instance.StartCoroutine(WinBossRunner());
 	}
 

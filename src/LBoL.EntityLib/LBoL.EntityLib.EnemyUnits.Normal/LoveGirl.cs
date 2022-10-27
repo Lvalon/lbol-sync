@@ -40,7 +40,7 @@ public sealed class LoveGirl : EnemyUnit
 	private IEnumerable<BattleAction> SpellActions()
 	{
 		yield return PerformAction.Chat(this, "Chat.LoveGirlEscape".Localize(), 3f, 0f, 3f);
-		GameRun.AddDeckCards(Library.CreateCards<Regret>(1));
+		yield return new AddCardsToDeckAction(Library.CreateCards<Regret>(1));
 		yield return new EscapeAction(this);
 	}
 

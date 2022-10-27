@@ -184,6 +184,10 @@ public abstract class UltimateSkill : GameEntity
 
 	internal IEnumerable<BattleAction> GetActions(UnitSelector selector, IList<DamageAction> damageActions)
 	{
+		if (selector.Type == TargetType.SingleEnemy)
+		{
+			PendingTarget = selector.SelectedEnemy;
+		}
 		foreach (BattleAction item2 in Actions(selector))
 		{
 			if (item2 is DamageAction item)
@@ -192,6 +196,7 @@ public abstract class UltimateSkill : GameEntity
 			}
 			yield return item2;
 		}
+		PendingTarget = null;
 	}
 
 	protected abstract IEnumerable<BattleAction> Actions(UnitSelector selector);

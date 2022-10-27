@@ -100,10 +100,10 @@ Graze:
   Name: 闪避
   Description: |-
     {OwnerName}受到的攻击伤害降至 0 ，剩余 {Level} 次。
-    生效和回合开始时降低 1 层。
+    受到攻击或回合开始时降低 1 层。
   Brief: |-
     {OwnerName}受到的攻击伤害降至 0 。
-    生效和回合开始时降低 1 层。
+    受到攻击或回合开始时降低 1 层。
 
 ExtraTurn:
   Name: 额外回合
@@ -129,6 +129,11 @@ Amulet:
   Name: 护身符
   Description: 抵挡 {Level} 次负面效果。
   Brief: 抵挡若干次负面效果。
+
+AmuletForCard:
+  Name: 庇邪
+  Description: 抵挡接下来受到的 {Level} 张状态牌（将它们|放逐|）。
+  Brief: 抵挡接下来受到的若干张状态牌（将它们|放逐|）。
 
 Electric:
   Name: 带电
@@ -199,6 +204,11 @@ GuangxueMicai:
   Description: '{OwnerName}受到的攻击伤害降低一半，剩余 {Duration} 回合。'
   Brief: '{OwnerName}受到的攻击伤害降低一半，剩余若干回合。'
 
+DroneBlock:
+  Name: 防御矩阵
+  Description: '{OwnerName}回合结束时，获得 {Level} 点|格挡|。'
+  Brief: '{OwnerName}回合结束时，获得若干点|格挡|。'
+
 MaoyuBlock:
   Name: 毛茸茸
   Description: '{OwnerName}被攻击后获得 {Level} 点|格挡|。'
@@ -265,7 +275,7 @@ LunaticTorch:
 
 WindGirl:
   Name: 风神少女
-  Description: '{OwnerName}的回合结束时，将闪避补充至 {Level} 层。'
+  Description: '{OwnerName}的回合结束时，将|闪避|补充至 {Level} 层。'
 
 Interview:
   Name: 取材中
@@ -296,7 +306,7 @@ FirepowerIsJustice:
   Description: '{OwnerName}的|火力|永远不会低于{PlayerName}。'
 
 PrivateSquare:
-  Name: 个人空间
+  Name: 银之封锁
   Description: |-
     每打出 {Limit} 张卡牌，{OwnerName}就会对{PlayerName}造成 {Level} 点攻击伤害。
     剩余 {Count} 张。
@@ -304,10 +314,6 @@ PrivateSquare:
 Emi:
   Name: 电磁干扰
   Description: '{OwnerName}无法行动，剩余 {Duration} 回合。'
-
-DroneBlock:
-  Name: 防御矩阵
-  Description: '{OwnerName}回合结束时，获得 {Level} 点|格挡|。'
 
 TurnStartPurify:
   Name: 消毒完毕
@@ -497,8 +503,8 @@ BoliPhantomSe:
 
 TaijiLiangyiSe:
   Name: 太极生两仪
-  Description: '{PlayerName}的回合开始时，如果手中|阴阳玉|不足 {Level} 张，加|阴阳玉|加入手中直到 {Level} 张。'
-  Brief: '{PlayerName}的回合开始时，如果手中|阴阳玉|不足若干张，加|阴阳玉|加入手中直到若干张。'
+  Description: '{PlayerName}的回合开始时，如果手中|阴阳玉|不足 {Level} 张，将|阴阳玉|加入手中直到 {Level} 张。'
+  Brief: '{PlayerName}的回合开始时，如果手中|阴阳玉|不足若干张，将|阴阳玉|加入手中直到若干张。'
 
 HuanxiangBlockSe:
   Name: 幻想防御
@@ -514,6 +520,11 @@ MomentPowerSe:
   Name: 刹那亚空穴
   Description: 每当{OwnerName}获得|暂得火力|和|暂得灵力|时，其中 {Level} 点转化为|火力|和|灵力|。
   Brief: 每当{OwnerName}获得|暂得火力|和|暂得灵力|时，其中若干点转化为|火力|和|灵力|。
+
+SenluoJiejieSe:
+  Name: 森罗结界
+  Description: 下回合开始时引爆|护盾|。
+  Brief: 下回合开始时引爆|护盾|。
 
 Charging:
   Name: 充能
@@ -540,8 +551,6 @@ BurstUpgrade:
   Name: 火力全开
   Description: 提高|爆发|伤害倍率。
   Brief: 提高|爆发|伤害倍率。
-  ExtraDescription: 提高|爆发|伤害倍率和法力获取。
-  ExtraDescription2: 提高|爆发|伤害倍率和法力获取。
 
 BurstDrawSe:
   Name: 速度对决
@@ -560,8 +569,8 @@ ScryBlockSe:
 
 LearnAstrologySe:
   Name: 天文研修
-  Description: '{PlayerName}的回合开始时，如果手中|占星|不足 {Level} 张，加|占星|加入手中直到 {Level} 张。'
-  Brief: '{PlayerName}的回合开始时，如果手中|占星|不足若干张，加|占星|加入手中直到若干张。'
+  Description: '{PlayerName}的回合开始时，如果手中|占星|不足 {Level} 张，将|占星|加入手中直到 {Level} 张。'
+  Brief: '{PlayerName}的回合开始时，如果手中|占星|不足若干张，将|占星|加入手中直到若干张。'
 
 PotionJungleSe:
   Name: 荧光森林
@@ -588,8 +597,18 @@ ChargingPotionSe:
   Description: 每当一张|不稳定魔药|触发时，获得 {Level} 层|充能|。
   Brief: 每当一张|不稳定魔药|触发时，获得若干层|充能|。
 
-WizardStudySe:
+PoisonPotionSe:
   Name: 魔女坩埚
+  Description: '|不稳定魔药|还会施加 {Level} 层|中毒|。'
+  Brief: '|不稳定魔药|还会施加若干层|中毒|。'
+
+ChillPotionSe:
+  Name: 冷却剂
+  Description: '|不稳定魔药|还会施加 {Level} 层|严寒|。'
+  Brief: '|不稳定魔药|还会施加若干层|严寒|。'
+
+WizardStudySe:
+  Name: 魔力转化器
   Description: 每回合打出的第一张牌费用增加{Mana}。
   Brief: 每回合打出的第一张牌费用增加若干。
 
@@ -668,6 +687,11 @@ DrawPhaseAddKnife:
   Description: 跳过抽牌阶段，改为将 {Limit} 张|飞刀|加入手中。
   Brief: 跳过抽牌阶段，改为将若干张|飞刀|加入手中。
 
+DangerousMagicianSe:
+  Name: 危险的魔术师
+  Description: 每当一张|飞刀|生效时，{PlayerName}获得 {Level} 层|时域冲击|。
+  Brief: 每当一张|飞刀|生效时，{PlayerName}获得若干层|时域冲击|。
+
 Cold:
   Name: 寒冷
   Description: '{OwnerName}冷得手都发抖了！下回合开始时恢复常温。'
@@ -690,7 +714,7 @@ SeeFengshuiSe:
 YonglinCardSe:
   Name: 贤者的归隐
   Description: '{PlayerName}的每回合使用第一张牌后，将 {Level} 张该牌|暂塑|为{Mana}的复制加入手中，这些复制具有|放逐|和|虚无|。'
-  Brief: '{PlayerName}的每回合使用第一张牌后，将 {Level} 张该牌|暂塑|为{Mana}的复制加入手中，这些复制具有|放逐|和|虚无|。'
+  Brief: '{PlayerName}的每回合使用第一张牌后，将若干张该牌|暂塑|为{Mana}的复制加入手中，这些复制具有|放逐|和|虚无|。'
 
 ChillSe:
   Name: 严寒
@@ -758,8 +782,8 @@ ZhenmiaowanAttackSe:
 
 ModuoluoFireSe:
   Name: 秽那之火
-  Description: 每当<sprite="ManaSprite" name="P">被消耗时，对所有敌人造成 {Level} 点伤害。
-  Brief: 每当<sprite="ManaSprite" name="P">被消耗时，对所有敌人造成若干点伤害。
+  Description: 每当<sprite="ManaSprite" name="P">被支付时，对所有敌人造成 {Level} 点伤害。
+  Brief: 每当<sprite="ManaSprite" name="P">被支付时，对所有敌人造成若干点伤害。
 
 RinDrawSe:
   Name: 支配怨灵
@@ -787,6 +811,20 @@ KokoroDanceSe:
   Name: 假面丧心舞
   Description: 每当敌人受到负面状态时，{PlayerName}对他造成 {Level} 点伤害。
   Brief: 每当敌人受到负面状态时，{PlayerName}对他造成若干点伤害。
+
+YachieDefendSe:
+  Name: 龟甲地狱
+  Description: |-
+    阻挡{OwnerName}的下 {Level} 次生命损失。
+    如果伤害来源是敌人，还会反弹给他。
+  Brief: |-
+    阻挡{OwnerName}的下若干次生命损失。
+    如果伤害来源是敌人，还会反弹给他。
+
+TodayYesterdaySe:
+  Name: 今昔幻想乡
+  Description: '{OwnerName}|闪避|伤害时，获得 {Level} 点|火力|。'
+  Brief: '{OwnerName}|闪避|伤害时，获得若干点|火力|。'
 
 MoonWorldSe:
   Name: 无秽的世界

@@ -54,6 +54,10 @@ public sealed class WizardStudySe : StatusEffect
 	private void OnTurnStarting(UnitEventArgs args)
 	{
 		NotifyActivating();
+		if (Active)
+		{
+			return;
+		}
 		Active = true;
 		ActiveLevel = Level;
 		foreach (Card item in Battle.EnumerateAllCards())

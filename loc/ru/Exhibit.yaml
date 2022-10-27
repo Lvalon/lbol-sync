@@ -1,11 +1,11 @@
 HuoshuPiyi:
   Description: В начале битвы даёт {Value1} |Барьера| и {Value2} |Огневой Мощи|.
   Name: Платье из шерсти Огненной Мыши
-  FlavorText: '"Щит саламандры"'
+  FlavorText: '"Щит огненной ящерицы"'
 YanZianbei:
   Description: В начале хода {PlayerName:g} восполняет {Value1} здоровья.
   Name: Раковина Ласточки
-  FlavorText: '"Бесконечный фонтан жизни"'
+  FlavorText: '"Источник бесконечной жизни"'
 LongjingYu:
   Description: В начале битвы даёт {Mana}.
   Name: Драгоценный камень с Шеи Дракона
@@ -23,7 +23,7 @@ PenglaiYuzhi:
 MarisaB:
   Name: Руководство по темной магии
   Description: "Добавляет {BaseMana} к вашей |базовой мане|.\nПозволяет вам находить\
-    \ эксклюзивные карты |Марисы|.\nВ начале битвы сотворите |灵异| в руку."
+    \ эксклюзивные карты |Марисы|.\nВ начале битвы добавьте |灵异| в руку."
 SakuyaU:
   Description: "Добавляет {BaseMana} к вашей |базовой мане|.\nПозволяет вам находить\
     \ эксклюзивные карты |Сакуи|.\nВ каждой битве во время вашего {Value2} хода, вы\
@@ -39,7 +39,7 @@ MarisaR:
   Name: Мини-хаккеро
 SakuyaW:
   Description: "Добавляет {BaseMana} к вашей |базовой мане|.\nПозволяет вам находить\
-    \ эксклюзивные карты |Сакуи|.\nВ начале битвы сотворите |Метательный Нож| в руку."
+    \ эксклюзивные карты |Сакуи|.\nВ начале битвы добавьте |Метательный Нож| в руку."
   Name: Запасные метательные ножи
 ReimuW:
   Description: "Добавляет {BaseMana} к вашей |базовой мане|.\nПозволяет вам находить\
@@ -61,7 +61,8 @@ ShijieSuipian:
   Name: Кусочки мира
 QinaKapian:
   Description: "Добавляет {BaseMana} к вашей |базовой мане|.\nКогда {PlayerName} активирует\
-    \ её |Карту Заклинания|, она теряет {Value1} здоровья и берёт {Value2}."
+    \ её |Карту Заклинания|, она теряет {Value1} здоровья и берёт {Value2} карт."
+  Name: Карты Зенера
 Ganggenier:
   Description: "Добавляет {BaseMana} к вашей |базовой мане|.\nВсе карты |Атаки| имеют\
     \ |Точность|."
@@ -73,6 +74,8 @@ SakuraWand:
   Name: Крылатый ключ
 PiaoliangPanzi:
   Name: Красивая тарелка
+  Description: "Добавляет {BaseMana} к вашей |базовой мане|.\nВ начале битвы |Улучшите|\
+    \ {Value1} случайные карты стартовой руки до конца битвы."
 CirnoU:
   Name: Ледяной кристалл Чирно
 Bingzhilin:
@@ -81,12 +84,12 @@ Bingzhilin:
   Name: Ледяная чешуя
 AizheHongshi:
   Description: "Добавляет {BaseMana} к вашей |базовой мане|.\nВ конце хода {PlayerName:g}\
-    \ получите {Value1} |Огневой Мощи| и сотворите |折射日光| в стопку сброса."
+    \ получите {Value1} |Огневой Мощи| и добавьте |折射日光| в стопку сброса."
   Name: Камень Эйша
 BaochunRenou:
   Description: "Добавляет {BaseMana} к вашей |базовой мане|.\nВосполняет {Value1}\
     \ здоровья, когда {PlayerName} активирует её |Спелл Карту|."
-  Name: Кукла предзнаменующая весну
+  Name: Кукла весны
 Yuerang:
   Description: "Добавляет {BaseMana} к вашей |базовой мане|.\nПри получении добавьте\
     \ |表之月| в колоду."
@@ -105,8 +108,9 @@ HouhuMen:
   Name: Черный ход
 Wanbaochui:
   Name: Волшебный молоток
-  Description: "Добавляет {BaseMana} к вашей |базовой мане|.\nЧисловые эффекты |Базовых|\
-    \ карт увеличиваются на {Value1}."
+  Description: "Добавляет {BaseMana} к вашей |базовой мане|.\nКаждый раз, когда вы\
+    \ платите {Mana}, чтобы разыграть стартовую карту, удваивает числовые значения\
+    \ этой карты. (Плата <sprite=\"ManaSprite\" name=\"P\"> не действительна)"
 QipaiYouhua:
   Description: При получении даёт {Value1} <sprite="Point" name="Gold">, увеличивает
     максимальное здоровье на {Value2} и |Улучшает| {Value3} случайные карты в колоде.
@@ -125,15 +129,15 @@ XijianSan:
   Name: Зонт Разрывов
 TiangouDunpai:
   Description: Когда {PlayerName} получит {Value1} незаблокированного урона, вместо
-    этого она получит {Value1} урона.
+    этого она получит {Value2} урона.
   Name: Щит волчьего Тенгу
 GaodangShoubao:
   Description: Вы можете взять оба |Экспоната|, когда посещаете Рейсен.
   Name: Качественная сумка
 YizangnuoWuzhi:
   Description: "Даёт дополнительный |Экспонат| за победу над элитными врагами.\nВ\
-    \ начале битвы сотворите {Value1} |Волшебную радугу| в руку."
-  Name: Предмет Изанаги
+    \ начале битвы даёт случайную ману."
+  Name: Объект Изанаги
 LouguanJian:
   Description: Накладывает {Value1} |Захвата| на цель, когда {PlayerName} наносит
     урон |Атакой|.
@@ -174,7 +178,7 @@ JimuWanju:
   Description: Даёт дополнительное получение карты после победы в каждой битве.
   Name: Плотные деревянные безделушки
 DiyuChepiao:
-  Description: Вы берёте {Value1:plural one='% карту' other='% карты'}, когда {PlayerName}
+  Description: Возьмите {Value1:plural one='% карту' other='% карты'}, когда {PlayerName}
     теряет здоровье.
   Name: Билет в ад
 ShoushiYubi:
@@ -183,6 +187,7 @@ ShoushiYubi:
   Name: Жезл очищения Мории
 ZhanshuDaoliqi:
   Description: Карты |Умений| стоят на {Mana} меньше.
+  Name: Тактический проводник
 YuekuangQiang:
   Description: Наносит {Damage} урона случайному врагу, когда {PlayerName} сбрасывает
     карту вне конца хода.
@@ -217,14 +222,14 @@ Heilianhua:
 Xiangrikui:
   Description: Счетчик этого |Экспоната| увеличивается в начале вашего хода. Когда
     он увеличится до числа между {Value2} и {Value3} |d:(включительно)|, даёт {Mana}.
-    В противном случае, когда он увеличится до {Value1 }, сбросьте его на 0.
+    В противном случае, когда он увеличится до {Value1}, сбросьте его до нуля.
   Name: Подсолнух
 Pingguo:
   Description: При получении увеличивает максимальное здоровье на {Value1}.
   Name: Яблоко
 PortalGun:
-  Description: Товары в магазине Таканэ стоят на {Value1}% дешевле. В магазине Таканэ
-    больше не заканчиваются товары.
+  Description: Товары в лавке Таканэ стоят на {Value1}% дешевле. В лавке Таканэ больше
+    не заканчиваются товары.
   Name: Портальная пушка
 TiangouYuyi:
   Description: Позволяет {PlayerName:d} {Counter} раза выбрать следующий уровень,
@@ -235,18 +240,19 @@ DiyinLeigu:
     |Защиты| за ход.
   Name: Тяжелый бас-барабан
 LoushuiShaozi:
-  Description: Вы берёте {Value2:plural one='% карту' other='% карты'}, когда вы играете
-    {Value1} карт |Умений| за ход.
+  Description: Возьмите {Value2:plural one='% карту' other='% карты'}, если {PlayerName}
+    разыграла {Value1} карты |Умений| за ход.
   Name: Дырявый ковш
 Zuoshan:
-  Description: Сотворите копию первой разыгранной карты в бою в руку. Она |временно
+  Description: Добавьте копию первой разыгранной карты в бою в руку. Она |временно
     стоит| {Mana} и имеет эффект |Изгнания|.
+  Name: Леворучный веер
 HuanxiangxiangYuanqi:
   Description: Восполняет {Value1} здоровья, когда {PlayerName} разыгрывает карту
     |Навыка|.
   Name: Хроники Генсокё
 Yashemao:
-  Description: Вы берёте на {Value1:plural one='% карту' other='% карты'} больше во
+  Description: Возьмите на {Value1:plural one='% карту' other='% карты'} больше во
     время фазы взятия карт.
   Name: Фуражка
 ShanshuoBishou:
@@ -261,7 +267,7 @@ ZhangchibangQiu:
   Description: При получении даёт {Value1} <sprite="Point" name="Gold">.
   Name: Крылатый мяч
 FeixiangJian:
-  Description: Наносит {Damage} урона всем врагам, в начале хода {PlayerName:g}.
+  Description: Наносит {Value1} урона всем врагам, в начале хода {PlayerName:g}.
   Name: Меч Хисо
 Bianhua:
   Description: Даёт {Mana}, за каждого побеждённого врага.
@@ -274,8 +280,8 @@ XiwangMianju:
     |Атаки| за ход.
   Name: Маска надежды
 BoreMianju:
-  Description: Даёт {Value2} |Огневой Мощи|, когда вы играете {Value1} |Атаки| за
-    ход.
+  Description: Даёт {Value2} |Огневой Мощи|, когда {PlayerName} играет {Value1} карты
+    |Атаки| за ход.
   Name: Маска Хання
 SingleJiandao:
   Name: Огромные монолитные ножницы
@@ -287,8 +293,8 @@ SongjingMuyu:
     в колоде.
   Name: Деревяшка для пения
 XiaorenWan:
-  Description: Увеличивает максимальное здоровье на {Value1}, когда вы получение карты
-    в награду.
+  Description: Увеличивает максимальное здоровье на {Value1}, когда вы пропускаете
+    получение карты в награду.
   Name: Маленькая чаша
 Bingkuai:
   Description: Даёт {Value2} |Барьера|, когда вы тратите {Value1} {Mana} в битве.
@@ -348,17 +354,17 @@ Shaoyao:
   Name: Пион
 SunhuaiHufu:
   ExtraDescription: "В начале битвы даёт {Value1} |Огневой Мощи| и {Value1} |Духовности|\
-    \ за каждое |Проклятие| в колоде. \nПолучите |Проклятие| {Misfortunes}. "
+    \ за каждое |Несчастье| в колоде. \nПолучите |Несчастье| {Misfortunes}. "
   Description: В начале битвы даёт {Value1} |Огневой Мощи| и {Value1} |Духовности|
-    за каждое |Проклятие| в колоде.
+    за каждое |Несчастье| в колоде.
   Name: Сломанный талисман
 Gongjuxiang:
-  Description: Даёт дополнительную карту |Предмета| в дополнение к награде после каждой
-    {Value1} битвы.
+  Description: "Добавляет {BaseMana} к вашей |базовой мане|.\nДаёт дополнительную\
+    \ карту |Предмета| в дополнение к награде после каждой {Value1} битвы."
   Name: Ящик с инструментами
 Jiaobu:
   Description: При получении |Улучшите| {Value1} случайные карты |Защиты| в колоде.
-  Name: Лента
+  Name: Изолента
 ChaojiMogu:
   Description: При получении даёт {Value1} <sprite="Point" name="Power">.
   Name: Супер гриб
@@ -371,12 +377,14 @@ DiannaoPeijian:
 HuangyouJiqiren:
   FlavorText: "Робот задающийся вопросом о причине его создания.\n«Какова моя цель?»"
   Name: Масляный робот
+  Description: '|Питье чая| в Разрыве также дает карту.'
 Bumengwang:
-  Description: Услуга удаления карт у Таканэ всегда стоит <sprite="Point" name="Gold">.
+  Description: Услуга удаления карт у Таканэ всегда стоит {Value1} <sprite="Point"
+    name="Gold">.
   Name: Ловец снов
 JudaShaozi:
   Description: Увеличивает максимальное здоровье на {Value1}, когда {PlayerName} получает
-    |Проклятие|.
+    |Несчастье|.
   Name: Большая ложка
 JiangyouPing:
   Description: Даёт {Value2} <sprite="Point" name="Power"> и восполняет {Value1} здоровья,
@@ -389,8 +397,8 @@ ShiyanQicai:
   Description: Даёт {Mana}, когда вы перемешиваете колоду. |d:(Исключая начало битвы)|
   Name: Научное оборудование
 Shiyou:
-  Description: Даёт {Value2} <sprite="Point" name="Gold">, когда вы тратите {Value1}
-    {Mana} в битве.
+  Description: Даёт {Mana} при получении или потере <sprite="Point" name="Gold"> во
+    время битвы.
   Name: Нефть
 ShenmiPifeng:
   Description: Даёт {Value1} |Защиты| в конце хода за каждую карту в руке.
@@ -420,7 +428,7 @@ Huiyuanka:
   Name: Карточка участника
 Moping:
   Description: "В конце каждой {Value2} битвы восполняет {Value1} здоровья и даёт\
-    \ {Value1} <sprite=\"Point\" name=\"Power\">.\n|Сбрасывается при посещении разрыва.|"
+    \ {Value1} <sprite=\"Point\" name=\"Power\">.\n|Перезаряжается при посещении разрыва.|"
   Name: Бутылка
 JingesiYushou:
   Description: Даёт {Value1} |Барьера|, когда {PlayerName} получает дебафф первый
@@ -438,6 +446,7 @@ HeiseBijiben:
   Name: Чёрный блокнот
 WaijieYanshuang:
   Description: Восполняет {Value1} здоровья в конце каждой битвы.
+  Name: Крем для глаз из внешнего мира
 BoliHufu:
   Description: Даёт {Value1} |Талисмана| в начале битвы.
   Name: Талисман Хакурей
@@ -469,16 +478,20 @@ Headphone:
     дополнительный раз.
 WaijieYanjing:
   Description: Денежные награды с битв дают на {Value1}% больше <sprite="Point" name="Gold">.
+  Name: Умные очки из внешнего мира.
 WaijieYouxiji:
   Description: Даёт {Value1} <sprite="Point" name="Power"> в конце каждой битвы.
+  Name: Игровая консоль из внешнего мира
 JingjieGanzhiyi:
   Description: '|p:Позволяет увидеть истинную природу реальности.|'
+  Name: Прибор восприятия реальности
 Dahuoji:
   Description: Первая ваша |Атака| за битву накладывает {Value1} |Уязвимости| на цель.
   Name: Зажигалка
 JingQiXi:
   Description: В начале каждого нечётного хода потеряйте случайную ману. В начале
     каждого чётного хода получите две маны этого типа.
+  Name: Дыхание кита
 Dianshiji:
   Description: '{PlayerName} получает иммунитет к |Слабости|.'
   Name: Телевизор
@@ -502,13 +515,44 @@ KoishiB:
   Name: Воображаемый друг
 YueYuyi:
   Name: Лунная завеса
+  Description: Даёт {Value1} |Безупречности| в начале битвы.
 LinghunBaoshi:
   Name: Камень души
+  Description: "Даёт {Mana} в начале следующей битвы.\n|Перезаряжается при посещении\
+    \ Разрыва.|"
 DragonBall:
-  Name: Стеклянный шар со звездами
+  Name: Стеклянный звёздный шар
 QiannianShenqi:
   Name: Блоки в форме пирамиды
 InfinityGems:
   Name: Украшенные драгоценностями перчатки
 Shendeng:
-  Name: Чайник с длинным передним концом
+  Name: Чайник с длинным носиком
+TianwenWangyuanjing:
+  Description: "Добавляет {BaseMana} к вашей |базовой мане|.\nВ начале первого хода\
+    \ {PlayerName:g} добавьте {Value1} |Астрологии| в руку."
+  Name: Астрономический телескоп
+PingzhuangLinghun:
+  Name: Дух в бутылке
+  Description: "Добавляет {BaseMana} к вашей |базовой мане|.\n<sprite=\"Point\" name=\"\
+    Power\"> больше не выпадает с врагов. Каждый <sprite=\"Point\" name=\"Power\"\
+    > меняется на {Value1} <sprite=\"Point\" name=\"Gold\">."
+Modaoshu:
+  Name: Магический путеводитель
+  Description: При получении выберите одну из {Value1} нейтральных редких карт и добавьте
+    её в колоду.
+FengshouGuolan:
+  Description: "Добавляет {BaseMana} к вашей |базовой мане|.\nКаждый раз, когда эта\
+    \ карта попадает в колоду, {PlayerName} получает {Value1} <sprite=\"Point\" name=\"\
+    Power\">."
+TaiguGouyu:
+  Description: "Даёт {BaseMana}\nКогда {PlayerName} увеличивает максимальное здоровье,\
+    \ она увеличивает его на {Value1} больше."
+GuizuJiubei:
+  Description: "Добавляет {BaseMana} к вашей |базовой мане|.\nВ начале хода {PlayerName}\
+    \ получает |Временную Огневую Мощь|, равную количеству сыгранных в предыдущий\
+    \ ход карт |Атаки|."
+ClassicWunvfu:
+  Name: Старомодное одеяние жрицы
+  Description: "Добавляет {BaseMana} к вашей |базовой мане|.\nВ начале хода {PlayerName:g}\
+    \ даёт {Value1} |Защиты| за каждую |Улучшенную| карту в руке."

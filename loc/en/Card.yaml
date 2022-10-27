@@ -12,7 +12,7 @@ ReimuAttackW:
   FlavorText: Designed to be fired even with eyes closed.
 ReimuBlockR:
   Description: Gain {Block} |Block|.
-  Name: Exterminate Danmaku
+  Name: Bullet Exterimination
   FlavorText: The savior can stop the bullet with a wave of hand.
 YaoguaiBuster:
   Description: Deal {Damage} damage {Value1} times.
@@ -29,7 +29,7 @@ Fengmozhen:
   Description: Deal {Damage} damage.
   FlavorText: A masterpiece from Tatara Kogasa.
 
-  Name: Sealing Needle
+  Name: Persuasion Needle
 Shenyuzha:
   Description: Gain {Block} |Block|.
 
@@ -42,11 +42,11 @@ YinyangCard:
 LingfuHuti:
   Description: |-
     Gain {Block} |Block|.
-    Conjure a |Kami-Aura Talisman| into the hand.
+    Add a |Kami-Aura Talisman| to the hand.
   UpgradedDescription: |-
     Gain {Shield} |Barrier|.
-    Conjure a |Kami-Aura Talisman| into the hand.
-  Name: Amulet Protection
+    Add a |Kami-Aura Talisman| to the hand.
+  Name: Talisman Protection
   FlavorText: Armor up! End turn.
 Jinfuzhen:
   Description: |-
@@ -60,17 +60,17 @@ JingshenYishi:
   UpgradedDescription: |-
     Gain {Block} |Block|.
     |Exile| a card in the hand.
-  Name: Ritual of Purification
+  Name: Cleansing Ritual
 ShengtianKick:
   Description: |-
     Draw {Value1:plural one='% card' other='% cards'}.
-    Gain {Value2} |Temp-Firepower|.
+    Gain {Value2} |Temporary Firepower|.
   Name: Ascension Kick
 MengzhiYuzha:
   Description: |-
     Deal {Damage} damage.
-    Conjure a |Sealing Needle| into the hand.
-  Name: Amulet of Dream
+    Add a |Persuasion Needle| to the hand.
+  Name: Talisman of Dreams
 Fengmozhen4:
   Description: Deal {Damage} damage to each enemy.
 
@@ -82,32 +82,32 @@ WunvKongwu:
   Description: |-
     Gain {Value1} |Graze|.
     Draw {Value2:plural one='% card' other='% cards'}.
-  Name: Miko Sky Dance
+  Name: Maiden's Aerial Dance
 YinyangBaoyu:
   Description: |-
     Deal {Damage} damage.
-    Conjure a |Yin-Yang Orb| into the hand.
+    Add a |Yin-Yang Orb| to the hand.
   FlavorText: Poke-monster get daze!
 
-  Name: Yin-Yang Treasured Orb
+  Name: Orb of Duality
 TwoBalls:
-  Description: Conjure {Value1:plural one='% |Yin-Yang Orb|' other='% |Yin-Yang Orbs|'}
-    into the hand.
+  Description: Add {Value1:plural one='% |Yin-Yang Orb|' other='% |Yin-Yang Orbs|'}
+    to the hand.
   Name: Balanced Orbs
 ShensheRichang:
   Description: |-
     Gain {Value1} life.
     Convert all of {PlayerName}'s |Block| into |Barrier|.
-  Name: Shrine Daily Life
+  Name: Slice of Life
 Changzhizhen:
   Description: |-
-    Increase this card's damage by {Value2} this combat.
     |When Retained:| Deal {Value1} damage to a random enemy.
+    |While in hand:| Whenever {PlayerName} loses a buff, increase this card's damage by {Value2} this combat.
 
   Name: Permanent Border
 MingzhuAntou:
-  Description: Choose one of {Value1} random |Defense| cards to conjure into the hand.
-    It |temporarily costs| {Mana}.
+  Description: Choose one of {Value1} random defense cards to add to the hand. It
+    |temporarily costs| {Mana}.
 
   Name: Secret Border
 HuanxiangBlock:
@@ -117,33 +117,30 @@ HuanxiangBlock:
 JiejieAttack:
   Description: |-
     Deal {Damage} damage.
-    Then, deal damage ({ShieldDamage}) equal to {PlayerName}'s |Barrier|.
+    Then, if {PlayerName} has |Barrier|, deal damage equal to the amount of |Barrier| they have. ({ShieldDamage})
   NonbattleDescription: |-
     Deal {Damage} damage.
-    Then, deal damage equal to {PlayerName}'s |Barrier|.
-  UpgradedNonbattleDescription: |-
-    Deal {Damage} damage.
-    Then, deal damage equal to {PlayerName}'s |Barrier|.
-  Name: Border Attack
+    Then, if {PlayerName} has |Barrier|, deal damage equal to the amount of |Barrier| they have.
+  Name: Barrier Slam
 ReimuWeiyan:
   Description: Apply {Value1} |Weak| to each enemy.
 
-  Name: True Majestic
+  Name: True Majesty
 ZhujiThreeGod:
   Description: |-
     Draw {Value1:plural one='% card' other='% cards'}.
-    Whenever an |Attack| or |Defense| card is drawn this way, gain {Value2} |Temp-Firepower| or {Value2} |Temp-Spirit|, respectively.
+    Gain {Value2} |Temporary Firepower| for each attack card and {Value2} |Temporary Spirit| for each defense card drawn this way.
 
-  Name: Summoning Sumiyoshi
+  Name: Three Gods of Sumiyoshi
 OverJingjie:
-  Description: Choose one of {Value1} random |Attack| cards to conjure into the hand.
-    It |temporarily costs| {Mana}.
+  Description: Choose one of {Value1} random attack cards to add to the hand. It |temporarily
+    costs| {Mana}.
 
-  Name: Over the Realm
+  Name: Above the Realm
 Zhuizongfu:
   Description: |-
     Deal {Damage} damage to a random enemy {Value1} times.
-    If {PlayerName} has |Barrier|, add {Mana}.
+    If {PlayerName} has |Barrier|, gain {Mana}.
 
   Name: Homing Amulet
 FengyinYaomo:
@@ -156,8 +153,10 @@ DanmuDuijue:
   Description: |-
     Gain {Block} |Block|.
     Gain {Value1} |Reflection|.
-    This card is affected by |Firepower|.
-  Name: Danmaku Confrontation
+    This card is also affected by |Firepower|.
+  Name: Spell Card Duel
+  UpgradedDescription: "Gain {Shield} |Barrier|.\nGain {Value1} |Reflection|.\nThis\
+    \ card is also affected by |Firepower|."
 SmallPanding:
   Description: |-
     Gain {Value1} |Graze|.
@@ -166,74 +165,76 @@ SmallPanding:
 YakongDianxue:
   Description: |-
     Deal {Damage} damage.
-    Whenever one of {PlayerName}'s buffs expire, return this card from the discard pile to the hand.
+    Whenever {PlayerName} loses a buff, return this card from the discard pile to the hand.
   FlavorText: It's a backstab!
 
-  Name: Dimensional Hit
+  Name: Dimensional Point Rift
 ReimuLucky:
   Description: |-
     Gain {Value1} |Amulet|.
     Gain {Value2} <sprite="Point" name="Gold">.
 
-  Name: Lucky Charm
+  Name: Lucky Break
 QinggeManwu:
   Description: |-
-    Draw {Value1} cards and |Upgrade| them until end of combat.
-    For each already |Upgraded| card drawn this way, gain {Value2} |Block|.
-  Name: Miko's Silent Dance
+    Draw {Value1} cards and |Upgrade| them until the end of combat.
+  Name: Maiden's Waltz
+  UpgradedDescription: "Draw {Value1} cards and |Upgrade| them until the end of combat.\n\
+    For each already |Upgraded| card drawn this way, gain {Value2} |Block|."
 YinyangXueyin:
   Description: |-
     Lose {Value2} Life.
-    Whenever {PlayerName} plays a |Yin-Yang Orb|, gain {Value1} |Temp-Firepower| and {Value1} |Temp-Spirit|.
+    Whenever {PlayerName} plays a |Yin-Yang Orb|, gain {Value1} |Temporary Firepower| and {Value1} |Temporary Spirit|.
 
   Name: Yin-Yang Rune
 HuanxiangTouying:
   Description: |-
-    Add {Mana}.
-    Choose a random card of mana value 1, 2 or 3 to conjure into the hand. It has |Exile| and |Ethereal|.
+    Gain {Mana}.
+    Choose a random card with a total cost of 1, 2 or 3 to add to the hand. It has |Exile| and |Ethereal|.
   UpgradedDescription: |-
-    Add {Mana}.
-    Choose a random card of mana value 1, 2, 3, 4 or 5 to conjure into the hand. It has |Exile| and |Ethereal|.
+    Gain {Mana}.
+    Choose a random card with a total cost of 1, 2, 3, 4 or 5 to add to the hand. It has |Exile| and |Ethereal|.
   Name: Trace On
 ChuanyueJiejie:
   Description: |-
     Gain {Shield} |Barrier|.
-    Return target |Exiled| card to the hand.
+    Return an |Exiled| card to the hand.
 
   Name: Crossing the Border
 OutInGap:
-  Description: Choose one of {Value1} random cards of |p:any color| to conjure into
-    the hand. It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.
+  Description: Choose one of {Value1} random cards of |p:any color| to add to the
+    hand. It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.
 
   Name: Breaking Boundaries
 Jiangshen:
   Description: |-
-    Whenever {PlayerName} conjures a card, |Upgrade| it.
-    Conjure {Value1:plural one='% |Yin-Yang Orb|' other='% |Yin-Yang Orbs|'} into the hand.
+    Whenever {PlayerName} adds a card during this combat, |Upgrade| it.
+    Add {Value1:plural one='% |Yin-Yang Orb|' other='% |Yin-Yang Orbs|'} to the hand.
   Name: Faithful Meditation
 BoliDajiejie:
-  Description: Whenever {PlayerName} would gain |Block|, gain that much |Barrier|
-    instead.
+  Description: "Whenever {PlayerName} would have an amount of |Block|, gain that much\
+    \ |Barrier| instead."
 
-  Name: the Great Hakurei Barrier
+  Name: The Great Hakurei Barrier
 EvilTuiZhi:
-  Description: The next {Value1:plural one='' other='% '}|Attack| {Value1:plural one='card'
-    other='cards'} played this turn deal{Value1:plural one='s' other=''} double damage.
+  Description: The next {Value1} attack {Value1:plural one='card' other='cards'} played
+    this turn deal{Value1:plural one='s' other=''} double damage.
 
   Name: Evil Exterminate
 MomentPower:
-  Description: 'Convert all of {PlayerName}''s |Temp-Firepower| into |Firepower|.'
+  Description: 'Whenever {PlayerName} gains |Temporary Firepower| or |Temporary Spirit|,
+    convert {Value1} of it into |Firepower| or |Spirit|, respectively.'
 
   Name: Instant Dimensional Rift
 TaijiLiangyi:
   Description: 'At the start of {PlayerName}''s turn, if there are no |Yin-Yang Orbs|
-    in hand, conjure a |Yin-Yang Orb| into the hand.'
+    in hand, add a |Yin-Yang Orb| to the hand.'
 
-  Name: the Birth of Yin-yang
+  Name: The Birth of Yin-Yang
 Wunvyu:
   Description: |-
     Deal {Damage} damage {Value1} times.
-    |While in Hand:| Whenever a card is drawn, except during the draw step, increase this card's damage by {Value2} this combat.
+    |While in hand:| Whenever a card is drawn, except during the draw step, increase this card's damage by {Value2} this combat.
 
   Name: Most Evil Surprise Miko Orbs
 KuosanJiejie:
@@ -244,19 +245,19 @@ KuosanJiejie:
   Name: Expanding Border
 HuijuQiankun:
   Description: |-
-    |Exile| each card from the hand. 
-    Then, conjure a |Yin-Yang Orb| into the hand. Increase the conjured card's damage by {Value1} for each card |Exiled| this way.
+    |Exile| each card from the hand.
+    Then, add a |Yin-Yang Orb| to the hand. It deals {Value1} more damage for each card |Exiled| this way.
 
   Name: Yin-Yang Confluence
 FreeFly:
-  Description: 'At the start of {PlayerName}''s turn, add {Mana}.'
+  Description: 'At the start of {PlayerName}''s turn, gain {Mana}.'
   Name: Freely Fly
   FlavorText: The ability to fly, which is extremely rare in the outside, is only
     ordinary in Gensokyo.
 ReimuInstant:
   Description: |-
     Deal {Damage} damage.
-    End the turn. Then, {PlayerName} takes an |Extra Turn| with |Time Surge| {Mana}.
+    End the turn. Then, {PlayerName} takes an |Extra Turn| with |Time Limit| {Mana}.
 
   Name: '"Dream Seal -Blink-"'
 DoubleLianhuadie:
@@ -264,40 +265,43 @@ DoubleLianhuadie:
     to a random enemy.
   Name: Dichromatic Lotus Butterfly
 BoliPhantom:
-  Description: Whenever {PlayerName} |Exiles| a card not named |Sealing Needle|, conjure
-    a |Sealing Needle| into the hand that |temporarily costs| {Mana}.
+  Description: Whenever {PlayerName} |Exiles| a card that isn't |Persuasion Needle|,
+    add a |Persuasion Needle| to the hand that |temporarily costs| {Mana}.
 
   Name: Hakurei Illusion
 KuosanLingfu:
   Description: |-
-    Deal {Damage} damage to each enemy. Gain |Barrier| equal to the amount of unblocked damage dealt this way.
+    Deal {Damage} damage to each enemy. 
+    Gain |Barrier| equal to the amount of unblocked damage dealt this way.
 
   Name: Expanding Seal
 DanceAroundLake:
-  Description: Whenever a card is |Exiled|, draw {Value1} card.
-  Name: Dance by the pool
+  Description: Whenever a card is |Exiled|, draw {Value1:plural one='% card' other='%
+    cards'}.
+  Name: Dance by the Pool
 Qingshan:
   Description: |-
     Gain {Block} |Block|.
-    |When Exiled:| Add {Mana}.
+    |When Exiled:| Gain {Mana}.
 
   Name: The Home Where One Lays to Rest
 AutoQumobang:
   Description: |-
-    |While in hand:| Draw {Value1} more {Value1:plural one='card' other='cards'} during the draw step.
+    |While in hand:| Draw {Value1} more {Value1:plural one='card' other='cards'} during each draw step.
     When this card is |Retained| {Value2} times, |Exile| it.
   Name: Furious Purification Rod
 GapLady:
   Description: |-
     Lose {Value1} life.
-    Add {Mana}.
+    Gain {Mana}.
     Draw {Value2} cards.
 
   Name: Gap Lady
 ReimuSakura:
   Description: |-
     Deal {Damage} damage to each enemy.
-    |Growth:| Reduce this card's mana cost by {Mana}.
+    Gain {Value1} life.
+    |Growth:| Costs {Mana} less.
 
   Name: Dream Cherry Blossom Seal
 MarisaAttackB:
@@ -315,33 +319,35 @@ MarisaBlockB:
   Description: Gain {Block} |Block|.
   Name: Stardust Defense
 Potion:
-  Description: '|When drawn:| Add {Mana} and deal {Damage} damage to a random enemy.
-    Then, |Exile| this card.'
+  Description: '|When drawn:| Gain {Mana}, deal {Damage} damage to a random enemy
+    and |Exile| this card.'
   Name: Unstable Potion
   FlavorText: WARNING! Potions may explode!
 CraftPotion:
-  Description: Conjure {Value1:plural one='% |Unstable Potion|' other='% |Unstable
-    Potions|'} into the draw pile.
+  Description: Add {Value1:plural one='% |Unstable Potion|' other='% |Unstable Potions|'}
+    to the draw pile.
   UpgradedDescription: |-
-    Conjure {Value1:plural one='% |Unstable Potion|' other='% |Unstable Potions|'} into the draw pile.
+    Add {Value1:plural one='% |Unstable Potion|' other='% |Unstable Potions|'} to the draw pile.
     Draw {Value2:plural one='% card' other='% cards'}.
   Name: Craft Potion
 RedLaser:
   Description: |-
     Deal {Damage} damage.
-    |Overdrive {Value2}:| Deal {OverdriveDamage} damage instead.
+    |Overdrive {Value2}:| Deal that much damage twice instead.
   Name: Flammable Laser
 MarisaDraw:
   Description: |-
-    Draw {Value1} cards.
-    If {PlayerName} is in |Burst|, add {Mana}.
+    Draw {Value1:plural one='% card' other='% cards'}.
+    If {PlayerName} is in |Burst|, gain {Mana}.
   Name: Improvisation
 SatelliteIllusion:
-  Description: "Deal {Damage} damage.\nConjure {Value1} |Astrology| into the hand."
+  Description: "Deal {Damage} damage.\nAdd |{Value1:plural one='% Astrology' other='%\
+    \ Astrologies'}| to the hand."
 
   Name: Satellite Illusion
 DropBook:
-  Description: "Gain {Block} |Block|.\nConjure {Value1} |Astrology| into the hand."
+  Description: "Gain {Block} |Block|.\nAdd |{Value1:plural one='% Astrology' other='%\
+    \ Astrologies'}| to the hand."
   Name: Orthodox Rebellion
 DarkSatellite:
   Description: "Gain {Block} |Block|.\nIf the last card played this combat was black,\
@@ -358,8 +364,8 @@ WinterWarm:
     \ one='% card' other='% cards'}.|"
   Name: Hand Warmer
 ManaJungle:
-  Description: '|When drawn:| Conjure |{Value1:plural one=''% Rainbow'' other=''%
-    Rainbows''}| into the hand and |Exile| this card.'
+  Description: '|When drawn:| Add |{Value1:plural one=''% Rainbow'' other=''% Rainbows''}|
+    to the hand and |Exile| this card.'
   Name: Jungle Adventure
   FlavorText: "\"Eureka! I've got it!\""
 SakuyaAttackW:
@@ -382,11 +388,11 @@ Knife:
   Description: "Deal {Damage} damage.\n|When this card leaves the hand:| If it wasn't\
     \ played, deal {DropDamage} damage to the enemy with the least life."
 KnifeBounce:
-  Description: "Deal {Damage} damage.\nConjure |{Value1:plural one='% Throwing Knife'\
-    \ other='% Throwing Knives'}| into the hand."
+  Description: "Deal {Damage} damage.\nAdd |{Value1:plural one='% Throwing Knife'\
+    \ other='% Throwing Knives'}| to the hand."
   Name: Bouncing Knives
 Lijian:
-  Description: "Gain {Value1} |Graze|.\nDeal {Damage} damage.\n|When drawn|: This\
+  Description: "Gain {Value1} |Graze|.\nDeal {Damage} damage.\n|When drawn:| This\
     \ card costs {Mana} less this combat."
 
   Name: Sight of Distant Blade
@@ -394,35 +400,36 @@ Dejavu:
   Name: 'Déjà Vu'
   Description: "Place up to {Value1:plural one='% card' other='% cards'} from the\
     \ hand on top of the draw pile.\nDraw {Value1:plural one='% card' other='% cards'}.\n\
-    Add {Mana}."
+    Gain {Mana}."
 CleanRoom:
   Description: "Discard a card.\nDraw {Value1:plural one='% card' other='% cards'}.\n\
-    Upgrade {Value1:plural one='% random card' other='% random cards'} in the hand."
+    |Upgrade| {Value1:plural one='% random card' other='% random cards'} in the hand\
+    \ this combat. If a |Throwing Knife| was discarded this way, instead |Upgrade|\
+    \ all cards in the hand this combat."
 
   Name: Room Cleaning
 CoolMaid:
-  Description: "Conjure |{Value1:plural one='% Throwing Knife' other='% Throwing Knives'}|\
-    \ into the hand.\nConjure |{Value2:plural one='% Throwing Knife' other='% Throwing\
-    \ Knives'}| into the draw pile."
+  Description: "Add |{Value1:plural one='% Throwing Knife' other='% Throwing Knives'}|\
+    \ to the hand."
 
   Name: Elegant Maid
 SakuyaSnow:
-  Description: "Gain {Block} |Block|.\nConjure |{Value1:plural one='% Throwing Knife'\
-    \ other='% Throwing Knives'}| into the hand."
+  Description: "Gain {Block} |Block|.\nAdd |{Value1:plural one='% Throwing Knife'\
+    \ other='% Throwing Knives'}| to the hand."
   Name: Maid's Determination
 SakuyaWeak:
-  Description: "Apply {Value1} |Weak|.\nAdd {Mana}."
+  Description: "Apply {Value1} |Weak|.\nGain {Mana}."
   Name: Time Suppression
 DefenseDraw:
   Description: "Gain {Block} |Block|.\nDraw {Value1:plural one='% card' other='% cards'}.\n\
-    |When drawn|: The cost of this card is reduced by {Mana}."
+    |When drawn:| This card costs {Mana} less this combat."
 
   Name: Moon Phase Rotation
 SakuyaTea:
-  Description: "Draw {Value1:plural one='% card' other='% cards'}.\n|Debut|: Gain\
-    \ {Value2} life. The cost of this card is reduced by {Mana}."
+  Description: "Draw {Value1:plural one='% card' other='% cards'}.\n|Debut:| Gain\
+    \ {Value2} life. This card costs {Mana} less to play."
   ExtraDescription1: "Draw {Value1:plural one='% card' other='% cards'}.\n|d: Debut:\
-    \ Gain {Value2} life. The cost of this card is reduced by {Mana}.|"
+    \ Gain {Value2} life. This card costs {Mana} less to play.|"
   Name: Brewing Tea
 TimeAuraAttack:
   Description: "Deal {Damage} damage.\nGain {Value1} |Time Pulse|."
@@ -434,21 +441,23 @@ AttackMagic:
 
   Name: Trick Bullets
 SakuyaTwiceAttack:
-  Description: 'Deal {Damage} damage to all enemies {Value1:plural one=''% time''
-    other=''% times''}.
+  Description: 'Deal {Damage} damage to each enemy {Value1:plural one=''% time'' other=''%
+    times''}.
 
-    Conjure |{Value2:plural one=''% Throwing Knife'' other=''% Throwing Knives''}|
-    into the discard pile.'
+    Add |{Value2:plural one=''% Throwing Knife'' other=''% Throwing Knives''}| to
+    the discard pile.'
 
   Name: Flash Bouncing
 GainKnife:
-  Description: "Conjure |{Value1:plural one='% Throwing Knife' other='% Throwing Knives'}|\
-    \ into the hand.\nAt the start of {PlayerName}'s turn, Conjure |{Value2:plural\
-    \ one='% Throwing Knife' other='% Throwing Knives'}| into the hand."
+  Description: "At the start of {PlayerName}'s turn, add |{Value1:plural one='% Throwing\
+    \ Knife' other='% Throwing Knives'}| to the hand."
 
-  Name: Circle of Knife
+  Name: Circle of Knives
+  UpgradedDescription: "Add |{Value2:plural one='% Throwing Knife' other='% Throwing\
+    \ Knives'}| to the hand.\nAt the start of {PlayerName}'s turn, add |{Value1:plural\
+    \ one='% Throwing Knife' other='% Throwing Knives'}| to the hand."
 CirnoAttackU:
-  Description: "Deal {Damage} damage.\nApply |寒冷|."
+  Description: "Deal {Damage} damage."
 
   Name: Ice Shot
 CirnoBlockG:
@@ -468,7 +477,7 @@ IceLaser:
 
   Name: Freeze Shot
 SummerFlower:
-  Description: "Deal {Damage} damage.\n|Grow|: Increase damage by {Value1}."
+  Description: "Deal {Damage} damage.\n|Growth:| Increase damage by {Value1}."
 
   Name: Grooming Flowers
 KoishiAttackG:
@@ -503,19 +512,19 @@ BailianJingang:
   FlavorText: Also consistent with Byakuren's laws of motion.
 
 YunyouShengdi:
-  Name: Wander in the Heaven
+  Name: Wandering Heaven
   Description: |-
     Gain {Block} |Block|.
-    |Upgrade| target card in the hand.
+    |Upgrade| a card in the hand until the end of combat.
   UpgradedDescription: |-
     Gain {Block} |Block|.
-    |Upgrade| all cards in the hand.
+    |Upgrade| all cards in the hand until the end of combat.
   FlavorText: Home of the idlers.
 
 NazrinBaota:
   Name: The Glare of Pagoda
   Description: |-
-    Deal {Damage} damage to all enemies.
+    Deal {Damage} damage to each enemy.
     |Upgrade| {Value1} random cards, attack cards first.
   FlavorText: |-
     Don't use high beams in tunnel!
@@ -530,16 +539,22 @@ HuashanQingjing:
 
 BailianNingshen:
   Name: Meditation
-  Description: Choose one of {Value1} random Neutral cards to conjure into the hand.
-    It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.
+  Description: Choose one of {Value1} random Neutral cards to add to the hand. It
+    |temporarily costs| {Mana} and has |Exile| and |Ethereal|.
   FlavorText: Ms. Byakuren's short videos from "Voice of Myourenji" series are popular
     among middle-aged and elderly villagers and young monsters.
 
+  UpgradedDescription: "Choose one of {Value1} random Neutral cards to add to the\
+    \ hand. It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.\n|Debut:|\
+    \ Add a |Radiance| to the hand."
+  ExtraDescription1: "Choose one of {Value1} random Neutral cards to add to the hand.\
+    \ It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.\n|d:Debut: Add\
+    \ a Radiance to the hand.|"
 RingoJinghua:
-  Name: Purify the land
+  Name: Purify the Land
   Description: |-
-    Choose a maximum of {Value1} cards to |Exile|.
-    Gain {Value2} point of<sprite="Point" name="Power">.
+    |Exile| up to {Value1} cards from the hand.
+    Gain {Value2} <sprite="Point" name="Power">.
   FlavorText: The operation was named "Land Instrumentality Project"
 
 ShenziUpgradeAll:
@@ -554,7 +569,7 @@ ShenziWake:
 YuetuInvincible:
   Name: The Falling Moon-Rabbit
   Description: |-
-    Gain {Value1} round |Flawless|.
+    Gain {Value1} |Flawless|.
     Lose {Value2} |Spirit|.
   FlavorText: Escape from the purified world, to the paradise of filth.
 
@@ -566,10 +581,10 @@ PlayWithWater:
   Description: "Draw {Value1:plural one='% card' other='% cards'}.\nDiscard a card."
   Name: Play With Water
 KokoroAttack:
-  Description: "Deal {Damage} damage to all enemies.\nDiscard a random card."
+  Description: "Deal {Damage} damage to each enemy.\nDiscard a random card."
   Name: Melancholy Eruption
 NitoriUnderWater:
-  Description: 'Gain {Value1} |Camouflage|.'
+  Description: 'Gain {Value1} |Optical Camouflage|.'
   Name: Water Blanket
 ShuimiUnderWater:
   Description: 'When this card is discarded, gain {Mana}.'
@@ -579,54 +594,53 @@ HatateDiscard:
   Description: "Discard {Value1:plural one='% card' other='% cards'}.\nGain {Mana}."
   Name: News Fabrication
 LeidiBlizzard:
-  Description: 'Deal {Damage} damage all enemies.
+  Description: 'Deal {Damage} damage each enemy.
 
-    Apply {Value1} |Chill| to all enemies.'
+    Apply {Value1} |Frostbite| to each enemy.'
   Name: Lingering Cold
 GuijiZaoxingYuan:
   Description: "Gain {Block} |Block|.\nDeal {Damage} damage.\nThis card transforms\
-    \ into another |Shaping Skill| until end of combat."
+    \ into another |Shaping Skill| until the end of combat."
 
   Name: Shaping Skill - Circle
 GuijiZaoxingFang:
   Description: "Deal {Damage} damage {Value1} times.\nThis card transforms into another\
-    \ |Shaping Skill| until end of combat."
+    \ |Shaping Skill| until the end of combat."
 
   Name: Shaping Skill - Square
 GuijiZaoxingHu:
   Description: "Deal {Damage} damage.\nDraw {Value1:plural one='% card' other='% cards'}.\n\
-    This card transforms into another |Shaping Skill| until end of combat."
+    This card transforms into another |Shaping Skill| until the end of combat."
 
   Name: Shaping Skill - Curvilinear
 WaterPrincess:
-  Description: "Gain {Value1} |Barrier| for each card in your hand.\n|Debut:| Conjure\
-    \ a |水花| into your hand."
+  Description: "Gain {Value1} |Barrier| for each card in your hand.\n|Debut:| Add\
+    \ a |Splash| to your hand."
   ExtraDescription1: "Gain {Value1} |Barrier| for each card in the hand.\n|d:Debut:|\
-    \ Conjure a |水花| into the hand."
+    \ Add a |Splash| to the hand."
   Name: Princess Undine
 YonglinCard:
-  Description: 'When {PlayerName} plays their first card each turn, conjure a copy
-    of that card into the hand. It |temporarily costs| {Mana} and has |Exile| and
-    |Ethereal|.'
+  Description: 'When {PlayerName} plays their first card each turn, add a copy of
+    that card to the hand. It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.'
   Name: The Sage's Blindfold
   FlavorText: The sage of wisdom chose to hide, so is hiding an act of wisdom?
 QingeHeal:
   Name: Necromancy
   Description: |-
-    Gain {Value1} |Temp-Firepower|.
-    Gain {Value2} health, lose {Value2} health at the start of next turn.
+    Gain {Value1} |Temporary Firepower|.
+    Gain {Value2} life. At the start of {PlayerName}'s next turn, lose {Value2} life.
   FlavorText: '"You''ve powered up! Get in there!"'
 
 ToolRandomTool:
   Name: Tactical walkie-talkie
   Description: |-
-    Choose one of {Value1} random |Item| cards to conjure into the hand. It has |Limited【1】|.
+    Choose one of {Value1} random |Item| cards to add to the hand. It has |Limited【1】|.
     |Limited【{DeckCounter}】|
   FlavorText: ' "This is Pequod, airdrop incoming!"'
 
 AyaNews:
   Description: Deal {Damage} damage to a random enemy.
-  Name: Aya News
+  Name: Bunbunmaru Newspaper
 Yueguang:
   Description: '|When drawn:| Lose {Value1} random mana.'
   Name: Quiet Moonlight
@@ -638,12 +652,12 @@ Yuebiao:
   Description: '|When drawn:| Purify {Value1}.'
   Name: The Moonscape
 BuyPeace:
-  Description: 'At the end of {PlayerName}''s turn, lose {Value1} <sprite="Point"
-    name="Gold">, gain {Value2} life.'
+  Description: '|While in hand:| At the end of {PlayerName}''s turn, lose {Value1}
+    <sprite="Point" name="Gold">, gain {Value2} life.'
   Name: Buy Safety
 Pressure:
-  Description: 'At the end of {PlayerName}''s turn, lose {Value1} <sprite="Point"
-    name="Power">.'
+  Description: '|While in hand:| At the end of {PlayerName}''s turn, lose {Value1}
+    <sprite="Point" name="Power">.'
   Name: Invisible Pressure
 Misfortune:
   Name: 'Misfortune'
@@ -660,54 +674,54 @@ YuyukoMisfortune:
     life.'
   Name: Creeping Hunger
 FanzhuanChongdong:
-  Description: 'At the end of {PlayerName}''s turn, lose {Value1} life if no life
-    is gained this turn.'
+  Description: '|While in hand:| At the end of {PlayerName}''s turn, lose {Value1}
+    life if no life was gained this turn.'
   FlavorText: Price to pay to become a Vampire's minion.
 
 
   Name: Reversed Hunger
 BladePower:
-  Description: "Draw {Value2:plural one='% card' other='% cards'}.\n|When drawn|:\
-    \ If this is the only card in the hand, add {Mana}."
+  Description: "Gain {Value1} |Firepower|.\n|When drawn:| If this is the only card\
+    \ in the hand, it |temporarily costs| {Mana}."
   Name: Dazzling Dash
 SilverBullet:
-  Description: Deal {Damage} damage to all enemies.
+  Description: Deal {Damage} damage to each enemy.
   Name: Silver Loom
 SilverJump:
-  Description: "Apply {Value1} |Weak|.\nConjure |{Value2:plural one='% Throwing Knife'\
-    \ other='% Throwing Knives'}| into the draw pile and the discard pile."
+  Description: "Apply {Value1} |Vulnerable|.\nAdd |{Value2:plural one='% Throwing\
+    \ Knife' other='% Throwing Knives'}| to the draw and discard piles."
   Name: Knife of Damocles
 SakuyaDefenseRetain:
   Description: "Gain {Block} |Block|.\n|Block| is not lost at the start of {PlayerName}'s\
     \ next turn."
   Name: Guard Up
 SakuyaAttackX:
-  Description: '|For each <sprite="ManaSprite" name="1"> spent:| Deal {Damage} damage.'
+  Description: '|For each {Mana} spent:| Deal {Damage} damage.'
   Name: Silver Invasion
 PrepareParty:
-  Description: "Gain {Block} |Block|.\nPlace up to {Value1:plural one='% card' other='%\
-    \ cards'} from the hand on top of the draw pile then draw an equal number of cards."
+  Description: "Gain {Block} |Block|.\nPlace a card from the hand on top of the draw\
+    \ pile or gain {Mana}."
   Name: Preparing the Banquet
 LightSpeed:
-  Description: "Deal {Damage} damage.\nIf a card was discarded this turn, add {Mana}."
+  Description: "Deal {Damage} damage.\nIf a card was discarded this turn, gain {Mana}."
   Name: Light Speed Leapfrog
 PrivateVision:
   Description: "Deal {Damage} damage {Value1} times.\nGain |Reflection| equal to the\
-    \ unblocked damage."
+    \ amount of unblocked damage dealt this way."
   Name: Double Image
 FakeTimeline:
-  Description: "Gain {Block} |Block|.\nDeal {Damage} damage to all enemies.\nGain\
-    \ {Value1} |Time Pulse|."
+  Description: "Gain {Block} |Block|.\nDeal {Damage} damage to each enemy.\nGain {Value1}\
+    \ |Time Pulse|."
   Name: Imaginary Timeline
 SakuyaShop:
   Description: "Gain {Mana}.\nDraw {Value1:plural one='% card' other='% cards'}."
   Name: Purchasing Materials
 SilverBlade:
-  Description: Whenever {PlayerName} plays an |Attack| card, gain {Value1} |Barrier|.
-  Name: Silver Dimension
+  Description: Whenever an attack card is used, gain {Value1} |Barrier|.
+  Name: Silver Another Dimension
 KnifeHell:
-  Description: "Conjure |{Value1:plural one='% Throwing Knife' other='% Throwing Knives'}|\
-    \ into the hand.\nUpgrade all |Throwing Knives| in the hand, the draw pile, and\
+  Description: "Add |{Value1:plural one='% Throwing Knife' other='% Throwing Knives'}|\
+    \ to the hand.\nUpgrade all |Throwing Knives| in the hand, the draw pile, and\
     \ the discard pile."
   Name: Silver Elegance
 GroupOfKnife:
@@ -718,27 +732,27 @@ ClockCorpse:
     cards can't be drawn outside of the draw step.
   Name: Clock Corpse
 StopTime:
-  Description: When {PlayerName} ends their turn, they lose all but {Value1} random
-    unspent mana |d:(instead of all of it)|.
+  Description: When {PlayerName}'s turn ends, keep {Value1} random unspent mana instead
+    of losing it.
   Name: Freezing Time
 LunaClock:
-  Description: End {PlayerName}'s turn and take an |Extra Turn|. No attacks in that
-    turn will deal damage.
+  Description: End the turn. Then, take an |Extra Turn|. {PlayerName}'s attacks deal
+    no damage during that |Extra Turn|.
   Name: Luna Clock
 SpecialClock:
-  Description: At the beginning of {PlayerName}'s turn, choose up to one card from
-    the hand to discard. Draw an equal number of cards.
+  Description: At the start of {PlayerName}'s turn, discard up to 1 card from the
+    hand. Draw that many cards.
   Name: Maid's Trick
 DropToKnife:
-  Description: Discard each card without |Retain| from the hand. Conjure a |Throwing
-    Knife| into the hand for each card discarded this way.
+  Description: Discard each card without |Retain| from the hand. Add that many |Throwing
+    Knives| to the hand.
   Name: Fortress of Silver
 ExileMagic:
   Description: "|Exile| up to {Value1:plural one='% card' other='% cards'} in the\
-    \ hand. Conjure the same number of |Throwing Knives| into the hand."
+    \ hand. Add that many |Throwing Knives| to the hand."
   Name: Switcheroo
 SakuyaSleep:
-  Description: "Conjure a |Rainbow| into the hand.\nEnd the turn."
+  Description: "Add a |Rainbow| to the hand.\nEnd {PlayerName}'s turn."
   Name: Short Break
 SakuyaDraw:
   Description: '|When discarded:| Draw {Value1:plural one=''% card'' other=''% cards''}.'
@@ -750,54 +764,54 @@ MihuanJack:
   Description: At the start of {PlayerName}'s turn, gain {Value1} |Time Pulse|.
   Name: Jack of Time
 SakuyaClock:
-  Description: "Deal {Damage} damage.\n|Expel|: End the turn. Then, take an |Extra\
-    \ Turn|."
+  Description: "Deal {Damage} damage.\n|Expel:| |Exile| this card and end {PlayerName}'s\
+    \ turn. They take an |Extra Turn|."
   Name: Maid's Special Watch
 SakuyaGraze:
   Description: "Gain {Shield} |Barrier|.\nGain {Value1} |Graze|.\nWhen the draw pile\
     \ is shuffled, return this card to the hand instead of the draw pile."
   Name: Accidental Dodge
 LoyalMaid:
-  Description: "Gain {Shield} |Barrier|.\nAt the start of an |Extra turn|, return\
-    \ this card from the discard pile to the hand. The cost of this card is reduced\
-    \ by {Mana}."
+  Description: "Gain {Shield} |Barrier|.\nAt the start of each |Extra Turn|, return\
+    \ this card from the discard pile to the hand. It |temporarily costs| {Mana}."
   Name: Loyal Servant
 BackOfKnife:
-  Description: "Remove all |Exiled Throwing Knives| from combat.\nThen, conjure a\
-    \ |Sharp Knife Express| into the hand. Increase the conjured card's damage by\
-    \ {Value1} for each card removed this way."
+  Description: "Remove all |Exiled Throwing Knives| from combat.\nThen, add a |Sharp\
+    \ Knife Express| to the hand. It deals {Value1} more damage for each card removed\
+    \ this way."
   Name: My Blade Returns
 LunaDial:
-  Description: "End {PlayerName}'s turn and take an |Extra Turn|.\n|When drawn:| The\
-    \ cost of this card is reduced by {Mana}."
-  Name: Private Time
+  Description: "End the turn. Then, take an |Extra Turn|.\n|When drawn:| This card\
+    \ costs {Mana} less this combat."
+  Name: Private Square
 SakuyaDio:
-  Description: "Whenever a played |Throwing Knife| deals damage to an enemy, apply\
-    \ {Value1} |Lock-On| to it.\nEnd {PlayerName}'s turn and take an |extra turn.|\n\
-    During the |extra turn,| skip the draw phase and conjure |{Value2:plural one='%\
-    \ Throwing Knife' other='% Throwing Knives'}| into the hand instead."
+  Description: "Played |Throwing Knives| apply {Value1} |Lock-On|.\nEnd the turn.\
+    \ Then, {PlayerName} takes an |Extra Turn|.\nDuring that turn, add |{Value2:plural\
+    \ one='% Throwing Knife' other='% Throwing Knives'}| to the hand instead of drawing\
+    \ cards during the draw step."
   Name: You Are Next
 TimeWalk:
-  Description: "End {PlayerName}'s turn and take an |Extra Turn|.\nRemove all other\
-    \ copies of this card from the game until the end of combat."
+  Description: "End the turn. Then, {PlayerName} takes an |Extra Turn|.\n|Time Walks|\
+    \ lose all effects for the rest of combat."
   Name: Time Walk
+  ExtraDescription1: "|d: End the turn. Then, {PlayerName} takes an Extra Turn.|\n\
+    |Time Walks| lose all effects for the rest of combat."
 BackToFuture:
-  Description: Swap the discard pile and the draw pile.
-  UpgradedDescription: "Swap the discard pile and the draw pile.\nDraw {Value1:plural\
-    \ one='% card' other='% cards'}."
+  Description: "Swap the discard pile and the draw pile.\nDraw {Value1:plural one='%\
+    \ card' other='% cards'}."
   Name: Back to Future
 EvilMaid:
   Description: "Lose {Value1} life.\nDuring {PlayerName}'s next turn, all |Attacks|\
     \ deal double damage."
   Name: Devil's Maid
 TunnelEffect:
-  Description: "Deal {Damage} damage to a random enemy.\nAdd {Mana}.\nWhen the draw\
+  Description: "Deal {Damage} damage to a random enemy.\nGain {Mana}.\nWhen the draw\
     \ pile is shuffled, return this card to the hand instead of the draw pile."
   Name: Tunneling Effect
 SakuyaKiller:
   Description: At the end of {PlayerName}'s turn and whenever an enemy is defeated,
-    conjure |{Value1:plural one='% Throwing Knife' other='% Throwing Knives'}| into
-    the draw pile.
+    add |{Value1:plural one='% Throwing Knife' other='% Throwing Knives'}| to the
+    draw pile.
   Name: Ripper in the Fog
 SakuyaSpeedup:
   Description: Double the current |Time Pulse|.
@@ -808,23 +822,23 @@ PerfectServant:
     \ hand |temporarily costs| <sprite=\"ManaSprite\" name=\"1\"> less.\n|For each\
     \ <sprite=\"ManaSprite\" name=\"U\"> spent:| During {PlayerName}'s next turn,\
     \ draw {Value1} more {Value1:plural one='card' other='cards'} during the draw\
-    \ step and add {Mana}."
+    \ step and gain {Mana}."
   Name: Perfect Servant
   UpgradedDescription: "|For each <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\"\
     \ name=\"W\"> spent:| At the start of {PlayerName}'s next turn, each card in the\
     \ hand |temporarily costs| {Value1} random mana less.\n|For each <sprite=\"ManaSprite\"\
     \ name=\"U\"> spent:| During {PlayerName}'s next turn, draw {Value1} more {Value1:plural\
-    \ one='card' other='cards'} during the draw step and add {Mana}."
+    \ one='card' other='cards'} during the draw step and gain {Mana}."
 ExtraTurnEveryone:
-  Description: "End {PlayerName}'s turn and take an |Extra Turn|.\nEnemies also take\
-    \ an |Extra Turn| the next time it is their turn."
+  Description: "End the turn. Then, take an |Extra Turn|.\nEnemies also take an |Extra\
+    \ Turn| the next time it is their turn."
   Name: Expansion Space
 Shoot:
   Description: Deal {Damage} damage.
   Name: Shoot
 LearnAstrology:
-  Description: At the start of {PlayerName}'s turn, if there are no |Astrology| in
-    hand, conjure a |Astrology| into the hand.
+  Description: At the start of {PlayerName}'s turn, if there are no |Astrologies|
+    in hand, add an |Astrology| to the hand.
   Name: Astrology Study
   FlavorText: '"Why does she only want to look at the stars instead of me?"'
 StarShower:
@@ -838,25 +852,25 @@ ScryBlock:
   Description: Whenever {PlayerName} |scries|, gain {Value1} |Block|.
   Name: Premeditation
 PotionJungle:
-  Description: At the end of {PlayerName}'s turn, conjure {Value1:plural one='% |Unstable
-    Potion|' other='% |Unstable Potions|'} into the discard pile.
+  Description: At the end of {PlayerName}'s turn, add {Value1:plural one='% |Unstable
+    Potion|' other='% |Unstable Potions|'} to the discard pile.
   Name: Fluorescent Forest
 UpgradePotion:
-  Description: "Conjure {Value2:plural one='% |Unstable Potion|' other='% |Unstable\
-    \ Potions|'} into the discard pile.\nAt the end of {PlayerName}'s turn, increase\
-    \ the damage of all |Unstable Potions| in the draw and discard piles by {Value1}."
+  Description: "Add {Value2:plural one='% |Unstable Potion|' other='% |Unstable Potions|'}\
+    \ to the discard pile.\nAt the end of {PlayerName}'s turn, increase the damage\
+    \ of all |Unstable Potions| in the draw and discard piles by {Value1}."
   Name: Refine Potion
 HuojianSaoba:
   Description: "Gain {Value1} |Graze|.\nGain {Value2} |Charge|."
   Name: Rocket Broom
 TrueMoon:
   Name: The True Full-Moon
-  Description: "Gain {Shield} |Barrier|.\nGain {Value1} |Firepower|.\nDie after played\
-    \ {Value2} card(s)."
+  Description: "Gain {Shield} |Barrier|.\nGain {Value1} |Firepower|.\nWhen {Value2:plural\
+    \ one='% card' other='% cards'} are played, {PlayerName} loses the game."
   FlavorText: Under the true full moon, everything is a conceited fantasy.
 AsteroidBelt:
-  Description: "Deal {Damage} damage.\nIf the last card played this combat was red,\
-    \ gain {Value1} |Charge|."
+  Description: "Deal {Damage} damage {Value1:plural one='% time' other='% times'}.\n\
+    If the last card played this combat was red, gain {Value2} |Charge|."
   Name: Asteroid Belt
 MeihongPower:
   Name: The Immortal Flame
@@ -865,18 +879,17 @@ MeihongPower:
     \ life."
   FlavorText: She's a cursed immortal, living her life as an ascetic.
 MoonWorld:
-  Description: At the start of {PlayerName}'s turn, |Purify| {Value1} random card(s),
-    remove their colored cost in this battle.
+  Description: At the start of {PlayerName}'s turn, {Value1:plural one='% random card
+    in the hand gains' other='% random cards in the hand gain'} |Pure| this combat.
+    |d:(You may spend mana as though it were mana of any color to play it.)|
   Name: The Unsullied World
 HuiyeMana:
-  Name: The Taketori Monogatari
+  Name: The Tale of the Bamboo Cutter
   Description: At the start of {PlayerName}'s turn, gain {Value1} random mana; increase
     by {Value1} every turn.
   FlavorText: This nursery rhyme tell tales of shining sinners.
 JinjiBlock:
   Description: Gain {Block} |Block|.
-  UpgradedDescription: "Gain {Block} |Block|.\n|Overdrive {Value2}:| Gain {OverdriveBlock}\
-    \ |Block| instead."
   Name: Emergency Defense
 Alioth:
   Description: "|Scry| {Scry}.\nDraw {Value1:plural one='% card' other='% cards'}.\n\
@@ -892,20 +905,20 @@ NightSeeStar:
   Description: "|Scry| {Scry}.\nDraw {Value1:plural one='% card' other='% cards'}."
   Name: Stargazing
 MarisaSteal:
-  Description: "Conjure a |Rainbow| into the hand.\nAt the start of {PlayerName}'s\
-    \ next turn, lose {Value1} random mana."
-  UpgradedDescription: Conjure a |Rainbow| into the hand.
+  Description: "Add a |Rainbow| to the hand.\nAt the start of {PlayerName}'s next\
+    \ turn, lose {Value1} random mana."
+  UpgradedDescription: Add a |Rainbow| to the hand.
   Name: '"Borrow" Materials'
 RainbowStar:
   Name: Rainbow Star Blast
   Description: "Deal {Damage} damage.\n|For each <sprite=\"ManaSprite\" name=\"P\"\
-    > spent:| Increases damage dealt by {Value1}. Gain {Value2} <sprite=\"Point\"\
-    \ name=\"Power\">."
+    > spent:| Deals {Value1} more damage. Gain {Value2} <sprite=\"Point\" name=\"\
+    Power\">."
 ShibaiChanwu:
   Name: Product of Failure
-  Description: "Conjure {Value1:plural one='% |Unstable Potion|' other='% |Unstable\
-    \ Potions|'} into the discard pile.\nConjure {Value2:plural one='% |Shadow|' other='%\
-    \ |Shadows|} into the draw pile."
+  Description: "Add {Value1:plural one='% |Unstable Potion|' other='% |Unstable Potions|'}\
+    \ to the discard pile.\nAdd {Value2:plural one='% |Shadow|' other='% |Shadows|}\
+    \ to the draw pile."
   FlavorText: Even making desserts can be a risk of failure.
 Yinhe:
   Name: Milky Way
@@ -916,29 +929,31 @@ StarSky:
   Description: Gain {Value1} |Charge|.
 AccuracyLaser:
   Name: Directional Laser
-  Description: "Deal {Damage} damage.\n|When Retained:| This card costs {Mana} less\
-    \ this combat."
+  Description: "Deal {Damage} damage {Value1} times.\n|When Retained:| This card costs\
+    \ {Mana} less this combat."
 ShinningPotion:
   Name: Luminous Mushroom
-  Description: "Gain {Block} Block.\nConjure an |Unstable Potion| into the draw pile.\n\
-    |Overdrive {Value2}:| Conjure one more |Unstable Potion| into the draw pile."
+  Description: "Gain {Block} Block.\nAdd an |Unstable Potion| to the draw pile.\n\
+    |Overdrive {Value2}:| Add two of that card instead."
 MarisaEat:
   Name: Mushroom Feast
   Description: "Gain {Value1} |Concentration|.\n|Debut:| Gain {Value2} life."
   ExtraDescription1: "Gain {Value1} |Concentration|.\n|d:Debut: Gain {Value2} life.|"
 ExilePotion:
   Name: Waste Utilization
-  Description: Choose up to {Value1} target |Curse| or |Status| {Value1:plural one='card'
-    other='cards'} in the draw pile. |Exile| {Value1:plural one='that card' other='those
-    cards'}, then conjure that many |Unstable Potions| into the discard pile.
+  Description: "|Exile| up to {Value1} |Misfortune| or |Status| {Value1:plural one='card'\
+    \ other='cards'} from the draw pile. Add that many |Unstable Potions| to the discard\
+    \ pile."
+  UpgradedDescription: "|Exile| up to {Value1} |Misfortune| or |Status| {Value1:plural\
+    \ one='card' other='cards'} from the draw pile and hand. Add that many |Unstable\
+    \ Potions| to the discard pile."
 WizardStudy:
-  Name: Witch's Crucible
-  Description: "Gain {Value1} |Firepower| and |Spirit|.\nAt the start of {PlayerName}'s\
-    \ turn, lose {Value2} random mana."
+  Description: "Gain {Value1} |Firepower| and |Spirit|.\nThe first card played each\
+    \ turn costs {Mana} more to play."
 ThrowBigStar:
   Name: Red Star Explosion
-  Description: "Deal {Damage} damage to each enemy.\n|Overdrive {Value2}:| Deal {Damage}\
-    \ damage to each enemy twice instead."
+  Description: "Deal {Damage} damage to each enemy.\n|Overdrive {Value2}:| Deal that\
+    \ much damage to each enemy twice instead."
 StarFantasy:
   Name: Stardust Fantasy
   Description: "Deal {Damage} damage.\n|When Retained:| Increase this card's damage\
@@ -952,100 +967,106 @@ StarlightTaifeng:
   Description: Deal {Damage} damage {Value1:plural one='% time' other='% times'}.
 StarlightTaifengSummoner:
   Name: Convergence Starlight
-  Description: "Conjure a |星光台风| into the draw pile.\n|For each {Mana} spent:| The\
-    \ conjured card deals damage an additional time.\n|For each <sprite=\"ManaSprite\"\
-    \ name=\"R\"> spent:| Increase the conjured card's damage by {Value1}."
-  UpgradedDescription: "Conjure a |星光台风+| into the draw pile.\n|For each {Mana} spent:|\
+  Description: "Add a |Starlight Typhoon| to the draw pile.\n|For each {Mana} spent:|\
     \ The conjured card deals damage an additional time.\n|For each <sprite=\"ManaSprite\"\
     \ name=\"R\"> spent:| Increase the conjured card's damage by {Value1}."
+  UpgradedDescription: "Add a |Starlight Typhoon+| to the draw pile.\n|For each {Mana}\
+    \ spent:| The conjured card deals damage an additional time.\n|For each <sprite=\"\
+    ManaSprite\" name=\"R\"> spent:| Increase the conjured card's damage by {Value1}."
 FinalSpark:
   Name: Final Spark
   Description: Deal {Damage} damage to each enemy.
-  UpgradedDescription: "Deal {Damage} damage to each enemy.\nWhenever {PlayerName}\
-    \ enters |Burst|, return this card from the discard pile to the hand."
+  UpgradedDescription: "Deal {Damage} damage to each enemy.\nWhen {PlayerName} enters\
+    \ |Burst|, return this card from the discard pile to the hand."
 RedGiantStar:
   Name: Red Giant Falling
-  Description: "Deal {Damage} damage.\nIf {PlayerName} is in |Burst|, conjure a |火焰|\
-    \ into the hand."
+  Description: "Deal {Damage} damage.\n|Overdrive {Value2}:| Add a |Flame| to the\
+    \ hand."
+  UpgradedDescription: "Deal {Damage} damage.\n|Overdrive {Value2}:| Add a |Rainbow|\
+    \ to the hand."
 OpenUniverse:
   Name: Open Universe
-  Description: Choose target card in the draw pile. Remove the chosen card from combat,
-    then conjure two |copies| of the chosen card into the hand that |temporarily cost|
-    {Mana} and have |Exile|.
+  Description: "Remove a card in the draw pile from combat.\nAdd two |copies| of it\
+    \ to the hand that |temporarily cost| {Mana} and have |Exile|."
 IceSpark:
   Name: Frozen Laser
-  Description: "Deal {Damage} damage to each enemy.\nApply {Value1} |Hypothermia|\
-    \ to each enemy. |d:(Hypothermia causes the character to lose that much life.)|"
+  Description: "Deal {Damage} damage to each enemy.\nApply {Value1} |Frostbite| to\
+    \ each enemy."
 ChargingPotion:
   Name: Radioactive Elements
-  Description: "Conjure {Value2:plural one='% |Unstable Potion|' other='% |Unstable\
-    \ Potions|'} into the draw pile.\nWhenever an |Unstable Potion| is drawn, gain\
-    \ {Value1} |Charge|."
+  Description: "Whenever an |Unstable Potion| is used, gain {Value1} |Charge|.\nAdd\
+    \ {Value2:plural one='% |Unstable Potion|' other='% |Unstable Potions|'} to the\
+    \ hand."
 MasterOfCollection:
   Name: Master of Collection
   Description: Whenever a card is |Retained|, it costs {Value1} random mana less this
     combat.
 HinaAttack:
   Description: "Deal {Damage} damage {Value1:plural one='% time' other='% times'}.\n\
-    For each |Curse| card in the library, deal damage an additional time."
+    For each |Misfortune| card in the library, deal damage an additional time."
   Name: Misfortune's Wheel
 SatoriMemory:
-  Description: "Return {Value1} random attack cards from the discard pile to the hand.\n\
-    |Instinct:| The cost of these cards is |temporarily reduced| by {Mana}."
+  Description: "Choose one of {Value1} random cards from the discard pile to return\
+    \ to the hand.\n|Instinct:| The card that was returned |temporarily costs| {Mana}."
   Name: Deep Memories
   FlavorText: "\"What's the password for this website?\""
 GrimoireStudy:
   Description: "Lose {Value1} life.\n|For each <sprite=\"ManaSprite\" name=\"1\">\
     \ spent:| This effect lasts for an additional turn.\nAt the end of {PlayerName}'s\
-    \ turn, conjure a |Rainbow| into the hand."
+    \ turn, add a |Rainbow| to the hand."
   Name: Studying Grimoire
   FlavorText: "\"Let me check the monster's weakness...\""
+  UpgradedDescription: "Lose {Value1} life and add a |Rainbow| to the hand.\n|For\
+    \ each <sprite=\"ManaSprite\" name=\"1\"> spent:| This effect lasts for an additional\
+    \ turn. At the end of {PlayerName}'s turn, add a |Rainbow| to the hand."
 DoremyDuplicate:
-  Description: Choose an |Ability| or |Attack| card in the hand and conjure {Value1:plural
-    one='% copy' other='% copies'} into the hand.
+  Description: Choose a card in the hand and add {Value1:plural one='% |copy|' other='%
+    |copies|'} to the hand.
   Name: Losing in a Dream
 ShannvAttack:
   Description: "Deal {Damage} damage.\nApply {Value1} |Poison|."
   Name: Filled Miasma
 SatoriAttack:
-  Description: "Deal {Damage} damage to all enemies.\n|Instinct:| For each enemy with\
-    \ an attack intention, gain {Value1} |Block|."
+  Description: "Deal {Damage} damage to each enemy.\n|Instinct:| If an enemy intends\
+    \ to attack, gain {Block} |Block|."
   Name: Heart Blossoms
 RumiaBlock:
-  Description: "Gain {Block} |Block|.\nConjure a |Shadow| into the hand."
+  Description: "Gain {Block} |Block|.\nAdd a |Shadow| to the hand."
   Name: Shading
 MystiaSing:
-  Description: "Apply {Value1} |暂失火力| to all enemies.\nGain {Value2} <sprite=\"Point\"\
-    \ name=\"Power\">."
+  Description: "Apply {Value1} |Temporary Firepower Down| to each enemy.\nGain {Value2}\
+    \ <sprite=\"Point\" name=\"Power\">."
   Name: Song of the Night Sparrow
 BlackHorseZui:
-  Description: "Lose {Value1} life.\nDeal {Damage} damage to all enemies {Value2:plural\
+  Description: "Lose {Value1} life.\nDeal {Damage} damage to each enemy {Value2:plural\
     \ one='% time' other='% times'}."
   Name: The Sin of the Black Horse
 XiaoemoBook:
-  Description: "|Exile| a card from the hand.\nConjure a |灵异| into the hand.\nDraw\
-    \ {Value1:plural one='% card' other='% cards'}"
+  Description: "|Exile| a card from the hand.\nDraw {Value1:plural one='% card' other='%\
+    \ cards'}\n|Debut:| Add an |Occult| to the hand."
   Name: Book of Devils
+  ExtraDescription1: "|Exile| a card from the hand.\nDraw {Value1:plural one='% card'\
+    \ other='% cards'}\n|d:Debut: Add an Occult to the hand.|"
 ShannvAbility:
-  Description: At the start of {PlayerName}'s turn, apply {Value1} |Poison| to all
-    enemies.
+  Description: At the start of {PlayerName}'s turn, apply {Value1} |Poison| to each
+    enemy.
   Name: Unknown Fever
   FlavorText: The doctor reminds you to drink plenty of hot water.
 BailianBlack:
   Description: All non-attack, non-ability cards are reduced by {Mana} and gain |Exile|.
   Name: Embrace the Darkness
 LeiguAttack:
-  Description: "Deal {Damage} damage to all enemies.\nEnemies with |Barrier| or |Block|\
-    \ will be dealt damage twice."
+  Description: "Deal {Damage} damage to each enemy.\nEnemies with |Barrier| or |Block|\
+    \ are dealt damage twice instead."
   FlavorText: Hope your neighbor don't like this.
   Name: Bass of Taiko
 MeihongFire:
-  Description: At the end of {PlayerName}'s turn and whenever a |Curse| or |Status|
-    card is drawn, deal {Value1} damage to all enemies.
+  Description: At the end of {PlayerName}'s turn and whenever a |Misfortune| or |Status|
+    card is drawn, deal {Value1} damage to each enemy.
   Name: Indiscriminately Ignited
 TiangouOrder:
-  Description: "Deals {Damage} damage.\nWhen the target is attacked, {PlayerName}\
-    \ gains {Value1} |Block|."
+  Description: "Deal {Damage} damage.\nWhen the target is attacked, {PlayerName} gains\
+    \ {Value1} |Block|."
   Name: Order of the Great Tengu
 SeeFengshui:
   Description: "At the start of {PlayerName}'s turn, |Scry| {Value1}.\nWhenever a\
@@ -1056,10 +1077,11 @@ YukariAttack:
     \ total changed during the turn, return this card from the discard pile to the\
     \ hand. It |temporarily costs| {Mana}."
 HuaBlock:
-  Description: "Gain {Block} |Block|.\nGain {Value1} |Temp-Firepower|."
+  Description: "Gain {Block} |Block|.\nGain {Value1} |Temporary Firepower|."
   Name: Battle Stance
 YinglangHowl:
-  Description: Apply {Value1} |暂失火力| and {Value2} |Vulnerable| to each enemy.
+  Description: Apply {Value1} |Temporary Firepower Down| and {Value2} |Vulnerable|
+    to each enemy.
   Name: Full Moon Roar
 RemiliaJizao:
   Description: "Draw {Value1:plural one='% card' other='% cards'}.\nNo more cards\
@@ -1077,7 +1099,7 @@ MeilingBlock:
   Name: Crimson Energy Release
   FlavorText: Be prepared to be hit before threatening to hit others.
 BailianPower:
-  Description: Gain {Value1} |Firepower|.
+  Description: 'Gain {Value1} |Firepower|.'
   Name: Strengthens Body
   FlavorText: The scriptures talk about BMI and building muscle.
 MeihongAttack:
@@ -1085,24 +1107,23 @@ MeihongAttack:
   Name: Feng Wing Ascension
 YongyiAttack:
   Description: "Deal {Damage} damage to each enemy {Value1} times.\nIf {PlayerName}\
-    \ has |Temp-Firepower|, this card deals {Damage} damage to each enemy {Value1}+1\
-    \ times instead."
+    \ has |Temporary Firepower|, deal that much damage one additional time."
   Name: Dreadful Raging Waves
 RemiliaBat:
-  Description: "Gain {Value1} |Temp-Firepower|.\nGain {Value2} |Graze|."
-  Name: Incarnate the bat
+  Description: "Gain {Value1} |Temporary Firepower|.\nGain {Value2} |Graze|."
+  Name: Incarnate the Bat
 HuiyinAttack:
   Description: "Deal {Damage} damage.\nDiscard up to {Value1:plural one='% card' other='%\
     \ cards'}."
   Name: Mito no Mitsukuni
 ReadBook:
   Description: "Gain {Block} |Block|.\n|Debut:| Choose one of {Value1} blue and/or\
-    \ white cards to conjure into the hand."
+    \ white cards to add to the hand."
   ExtraDescription1: "Gain {Block} |Block|.\n|d:Debut: Choose one of {Value1} blue\
-    \ and/or white cards to conjure into the hand.|"
+    \ and/or white cards to add to the hand.|"
   Name: Youkai Study
 Panzi:
-  Description: "Deal {Damage} damage.\n|When drawn:| Conjure a copy of this card into\
+  Description: "Deal {Damage} damage.\n|When drawn:| Add a |copy| of this card to\
     \ the hand."
   Name: Water Plate
 ShuimuBlock:
@@ -1110,11 +1131,11 @@ ShuimuBlock:
     \ by {Value1}."
   Name: Rock Piling Up
 LanCard:
-  Description: Conjure a random rare card with mana value {Value1} into the hand.
-    It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.
+  Description: Add a random uncommon card with mana value {Value1} to the hand. It
+    |temporarily costs| {Mana} and has |Exile| and |Ethereal|.
   Name: Shiki Analytics
 RainbowMarket:
-  Description: Whenever a card is |Exiled|, conjure a random card into the hand.
+  Description: Whenever a card is |Exiled|, add a random card to the hand.
   Name: Lunar Rainbow Market
 NiuqiDefense:
   Description: "Gain {Block} |Block|.\nGain {Value1} |Block| for each card in the\
@@ -1124,17 +1145,17 @@ YuyukoDebuff:
   Description: Apply {Value1} |Weak| and |Vulnerable|.
   Name: Ageless Dream
 ArtificialJewellery:
-  Description: Gain one mana of a random color.
+  Description: Gain one random mana.
   UpgradedDescription: Gain {Mana}.
   Name: Artificial Jewelry
 LilyoftheValley:
   Name: Lily of the Valley
-  Description: "Add {Mana}.\n|Limited【{DeckCounter}】|"
+  Description: "Gain {Mana}.\n|Limited【{DeckCounter}】|"
 GainTreasure:
   Description: Gain {Value1} <sprite="Point" name="Gold">.
   Name: Money Shower
 QingeUpgrade:
-  Description: "Deal {Damage} damage.\n|Expel|: Permanently |Upgrade| a card."
+  Description: "Deal {Damage} damage.\n|Expel:| Permanently |Upgrade| a card."
   Name: Trick of Wicked Hermit
 TannvCard:
   Description: Put the top card of the draw and discard piles into the hand. Those
@@ -1145,29 +1166,29 @@ MogongAttack:
     \ is played, this card's damage becomes that card's damage."
   Name: Haniwa Front
 TianziMana:
-  Description: Add {Mana}.
+  Description: Gain {Mana}.
 HuashanDefense:
-  Description: "Gain {Block} |Block|.\nGain {Value1} |带电| until {PlayerName}'s next\
-    \ turn."
+  Description: "Gain {Block} |Block|.\nGain {Value1} |Static Charge| until {PlayerName}'s\
+    \ next turn."
 ZhenmiaowanAttack:
   Description: "Deal {Damage} damage.\n|Skill| cards cost {Mana} less this turn."
 BaitianCard:
-  UpgradedDescription: "Gain {Block} |Block|.\nPlace target card from the discard\
-    \ pile on top of the draw pile."
-  Description: "Gain {Block} |Block|.\nReturn target card from the discard pile to\
-    \ the draw pile."
+  UpgradedDescription: "Gain {Block} |Block|.\nPlace a card from the discard pile\
+    \ on top of the draw pile."
+  Description: "Gain {Block} |Block|.\nReturn a card from the discard pile to the\
+    \ draw pile."
 NueExile:
-  Description: "|Exile| a card from the hand.\nConjure a random card into the hand.\
-    \ It |temporarily costs| {Mana}."
+  Description: "|Exile| a card from the hand.\nAdd a random card to the hand. It |temporarily\
+    \ costs| {Mana}."
   Name: Heian Dark Clouds
 ReisenMana:
-  UpgradedDescription: Conjure any combination of two |水花| or |火焰| into the hand.
-  Description: Conjure two |水花| or two |火焰| into the hand.
+  UpgradedDescription: Add any combination of two |Flames| or |Splashes| to the hand.
+  Description: Add either two |Flames| or two |Splashes| to the hand.
   Name: Visionary Tuning
 FourFlan:
   Description: "Deal {Damage} damage {Value1:plural one='% time' other='% times'}.\n\
-    |At the start of combat:| Conjure {Value2} |copies| of this card into the draw\
-    \ pile. The copies don't have this effect, cost {Mana} and have |Exile| and |Ethereal|."
+    |At the start of combat:| Add {Value2} |copies| of this card to the draw pile.\
+    \ The copies don't have this effect, cost {Mana} and have |Exile| and |Ethereal|."
   ExtraDescription1: Deal {Damage} damage {Value1:plural one='% time' other='% times'}.
   Name: Four of a Kind
 ReisenAttack:
@@ -1180,9 +1201,9 @@ FangxiangHeal:
   Name: Devour Desires
 KongMana:
   Description: "|Exile| a random card from the hand. Add mana equal to that card's\
-    \ cost.\nConjure a |Rainbow| into the hand."
-  UpgradedDescription: "|Exile| target card from the hand. Add mana equal to that\
-    \ card's cost.\nConjure a |Rainbow| into the hand."
+    \ cost.\nAdd a |Rainbow| to the hand."
+  UpgradedDescription: "|Exile| a card from the hand. Add mana equal to that card's\
+    \ cost.\nAdd a |Rainbow| to the hand."
   Name: Meltdown
 RandomShoot:
   Description: Deal {Damage} damage to a random enemy {Value1:plural one='% time'
@@ -1192,7 +1213,7 @@ ToolUpgrade:
   Description: "|Upgrade| each card in the hand this combat.\n|Limited【{DeckCounter}】|"
   Name: Floppy Disk
 ToolDroneBlock:
-  Description: "Gain {Value1} |防御矩阵|.\n|Limited【{DeckCounter}】|"
+  Description: "Gain {Value1} |Drone Phalanx|.\n|Limited【{DeckCounter}】|"
   Name: Mechanical Core
 NewsPositive:
   Description: "Gain {Value1} <sprite=\"Point\" name=\"Power\">.\n|Limited【{DeckCounter}】|"
@@ -1201,7 +1222,7 @@ NewsNegative:
   Description: "Lose {Value1} <sprite=\"Point\" name=\"Power\">.\n|Limited【{DeckCounter}】|"
   Name: Negative News
 NewsTidbit:
-  Description: "Apply {Value1} |Lock-On|.\n|Limited【{DeckCounter}】|"
+  Description: "Gain {Value1} |Lock-On|.\n|Limited【{DeckCounter}】|"
   Name: Gossip
 EmpCard:
   Description: "Deal {Damage} |Attack| damage.\nIf the target is |无人机|, it cannot\
@@ -1226,13 +1247,13 @@ ToolBlock:
   Description: "Gain {Block} |Block|.\n|Limited【{DeckCounter}】|"
   Name: Ballistic Shield
 ToolMana:
-  Description: "Add {Mana}.\n|Limited【{DeckCounter}】|"
+  Description: "Gain {Mana}.\n|Limited【{DeckCounter}】|"
   Name: Energy Drinks
 ToolMicai:
-  Description: "Gain {Value1} |Camouflage|.\n|Limited【{DeckCounter}】|"
+  Description: "Gain {Value1} |Optical Camouflage|.\n|Limited【{DeckCounter}】|"
   Name: Optical Camouflage Clothing
 ToolExile:
-  Description: "|Exile| target card from the hand.\n|Limited【{DeckCounter}】|"
+  Description: "|Exile| a card from the hand.\n|Limited【{DeckCounter}】|"
   Name: Intelligent Sweeping Robot
 ToolInvincible:
   Description: "Gain {Value1} |Flawless|.\n|Limited【{DeckCounter}】|"
@@ -1247,14 +1268,15 @@ AttackWithEveryColor:
   Description: '|For each mana of a different color spent to play:| Deal {Damage}
     damage.'
 Zhulianshen:
-  Description: '|d:This card is currently in development.
+  Description: 'Gain {Block} |Block|.
 
-    Please check back in a future update!|'
+    Prevent the next {Value1} |Status| cards that would be added to the deck and |exile|
+    them instead.'
 XiaodingKill:
   Description: If the target has {Value1} or less life, defeat it.
   Name: The Ritual of Exorcism
 SijiCard:
-  Description: Choose target card in the hand. If it's a |Curse| or |Status| card,
+  Description: Choose a card in the hand. If it's a |Misfortune| or |Status| card,
     |Exile| it. Otherwise, it costs {Mana} less this combat.
   Name: Guilty or Not Guilty
 KokoroDance:
@@ -1265,34 +1287,34 @@ ChengDefense:
     \ {Block} |Block|."
   Name: Tianxian's Rumbling
 HappyNewYear:
-  Description: "Choose one of three random |Attack| or |Defense| cards to conjure\
-    \ into the hand. \nGain {Value1} |Firepower| or {Value1} |Spirit| if an |Attack|\
-    \ or |Defense| card is chosen, respectively."
+  Description: "Choose one of three random attack or defense cards to add to the hand.\
+    \ \nGain {Value1} |Firepower| if an attack card is chosen, or {Value1} |Spirit|\
+    \ if a defense card is chosen."
 XingMoney:
-  Description: "Deal {Damage} damage.\n|Expel|: Gain {Value1} <sprite=\"Point\" name=\"\
+  Description: "Deal {Damage} damage.\n|Expel:| Gain {Value1} <sprite=\"Point\" name=\"\
     Gold\">."
 PoorAttack:
-  Description: "Lose {MoneyCost} <sprite=\"Point\" name=\"Gold\">.\nDeal {Damage}\
-    \ damage."
+  Description: "Lose {Value1} <sprite=\"Point\" name=\"Gold\">.\nDeal {Damage} damage."
   Name: Fall into Poverty
 SnowGirlCard:
-  Description: Apply {Value1} |严寒|. (Target loses life equal to their |严寒|).
+  Description: Apply {Value1} |Frostbite|.
   Name: Yuki-Onna Visitation
 AliceAttack:
-  Description: "Deal {Damage} damage.\nAdd {Mana}."
+  Description: "Deal {Damage} damage.\nGain {Mana}."
   Name: Devilry Light Ray
 YukariBox:
   Description: "|Scry| {Scry}.\nDraw {Value1:plural one='% card' other='% cards'}.\n\
     Shuffle the discard pile into the draw pile."
   Name: '"Gifts" Given'
 HuiyinRetain:
-  Description: "Gain {Block} |Block|.\nReturn up to {Value1} target cards from the\
-    \ discard pile to the hand. |Retain| them this turn."
+  Description: "Gain {Block} |Block|.\nReturn up to {Value1} cards from the discard\
+    \ pile to the hand. |Retain| them this turn."
   Name: Ichijou Returning Bridge
 XiaosanReflect:
   Description: "Gain {Shield} |Barrier|.\nGain {Value1} |Reflection|."
 YijiuAttack:
-  Description: "Deal {Damage} damage.\n|Expel|: Gain {Value1} |Flawless|."
+  Description: "Deal {Damage} damage.\n|Expel:| Gain {Value1} |Flawless| and |Exile|\
+    \ this card."
 HekaHellRain:
   Description: At the end of {PlayerName}'s turn, deal {Value1} damage to each enemy
     for each card played that turn.
@@ -1302,20 +1324,20 @@ HehuanAttack:
     Draw {Value1:plural one='% card' other='% cards'}."
   Name: Machete Maniac
 FlanPlayAlone:
-  Description: "Gain {Block} |Block|.\nGain {Value1} |Temp-Firepower|.\nDiscard all\
-    \ non-|Attack| cards in the hand."
+  Description: "Gain {Block} |Block|.\nGain {Value1} |Temporary Firepower|.\nDiscard\
+    \ all non-attack cards in the hand."
   Name: Play Alone
 CloseEyeShoot:
-  Description: Deal {Damage} damage to random enemies {Value1:plural one='% time'
+  Description: Deal {Damage} damage to a random enemy {Value1:plural one='% time'
     other='% times'}
   Name: Close-Eye Shot
 RinDraw:
   Description: Whenever a |Status| card is drawn, draw {Value1:plural one='% card'
     other='% cards'}.
-  Name: Spectre Domination
+  Name: Spirit Assignment
   FlavorText: Cats are good at talking to weird things.
 Shengyan:
-  Description: "Deal {Damage} damage.\n|Expel|: Gain {Value1} maximum life."
+  Description: "Deal {Damage} damage.\n|Expel:| Gain {Value1} maximum life."
   Name: Feast
 ModuoluoFire:
   Description: Whenever <sprite="ManaSprite" name="P"> is spent, deal {Value1} damage
@@ -1359,8 +1381,8 @@ PManaCard:
 MoonPurify:
   Description: 'A random card in the hand gains |Pure| this combat. |d:(You may spend
     mana as though it were mana of any color to play it.)|'
-  UpgradedDescription: 'Target card in the hand gains |Pure| this combat. |d:(You
-    may spend mana as though it were mana of any color to play it.)|'
+  UpgradedDescription: 'A card in the hand gains |Pure| this combat. |d:(You may spend
+    mana as though it were mana of any color to play it.)|'
   Name: Remove Filth
 MultiShoot:
   Description: Deal {Damage} damage{Value1:plural one='' other=' % times'}.
@@ -1391,7 +1413,7 @@ WolfFur:
   Description: '|Limited【{DeckCounter}】|'
   Name: Wolf Fur
 Xiaozhuo:
-  Description: "Gain {Value1} |Temp-Firepower|.\n"
+  Description: "Gain {Value1} |Temporary Firepower|.\n"
   Name: Tipsy
 Riguang:
   Description: '|While in hand:| At the end of the turn, {PlayerName} takes {Value1}
@@ -1404,16 +1426,15 @@ Chunguang:
   Description: '|When drawn:| |Purify| {Value1}.'
   Name: Pure Radiance
 Payment:
-  Description: "Pay {MoneyCost} <sprite=\"Point\" name=\"Gold\">.\nThe scammer rabbit\
+  Description: "Pay {MoneyCost} <sprite=\"Point\" name=\"Gold\">.\nThe Rabbit Trickster\
     \ immediately leaves."
   Name: Funds Transfer
 FireUpBagualu:
-  Description: "The next |Attack| card played this combat deals {Value1} more damage.\n\
-    Gain {Value2} |Charge|."
+  Description: "The next attack card played deals {Value1} more damage.\nGain {Value2}\
+    \ |Charge|."
   Name: Light the Furnace
 ShootMoon:
-  Description: "Deal {Damage} damage.\nIf the target intends to |Attack|, gain {Value1}\
-    \ |Charge|."
+  Description: "Deal {Damage} damage.\n|Overdrive {Value2}:| Gain {Value1} |Graze|."
   Name: Shoot the Moon
 RunAway:
   Description: "Discard each card in the hand. Cards discarded this way |temporarily\
@@ -1429,29 +1450,30 @@ MixAndShake:
   FlavorText: Do not shake before opening.
 PotionDefense:
   Description: "Gain {Block} |Block|.\nUntil end of turn, whenever an |Unstable Potion|\
-    \ is drawn, gain {Value1} |Barrier|."
+    \ is used, gain {Value1} |Barrier|."
   Name: Shooting Echo
 EventHorizon:
-  Description: "Enter |Burst|.\nAt the start of {PlayerName}'s next turn |d:(this\
-    \ combat)|, lose the game."
+  Description: "Enter |Burst|.\nAt the start of {PlayerName}'s next turn, they lose\
+    \ the game."
   Name: Event Horizon
+  UpgradedDescription: "Enter |Burst|.\nGain {Value1} |Temporary Firepower|.\nAt the\
+    \ start of {PlayerName}'s next turn, they lose the game."
 HuoliQuankai:
   Description: "While in |Burst|, {PlayerName}'s |Attacks| deal triple damage instead\
-    \ of double.\nEnter |Burst|."
-  UpgradedDescription: "When {PlayerName} enters |Burst|, add {Mana} instead of <sprite=\"\
-    ManaSprite\" name=\"P\"><sprite=\"ManaSprite\" name=\"P\">.\nWhile in |Burst|,\
-    \ {PlayerName}'s |Attacks| deal triple damage instead of double.\nEnter |Burst|."
+    \ of double.\nGain {Value1} |Charge|."
+  UpgradedDescription: "While in |Burst|, {PlayerName}'s |Attacks| deal triple damage\
+    \ instead of double.\nEnter |Burst|."
   Name: Go All Out
 WhiteLaser:
   Description: "Deal {Damage} damage.\nGain {Shield} |Barrier|. This |Barrier| gain\
-    \ is affected by |Burst|."
+    \ is also affected by |Burst|."
   Name: Lightning Laser
 BlazingStar:
   Description: "Gain {Block} |Block|. |Block| is not lost at the start of {PlayerName}'s\
-    \ next turn.\nEnd the turn. Then, take an |Extra Turn| with |Time Surge| {Mana}."
+    \ next turn.\nEnd the turn. Then, take an |Extra Turn| with |Time Limit| {Mana}."
   Name: Blazing Star
 ChargingToMana:
-  Description: Lose all |Charge|. For each |Charge| lost this way, add {Mana} and
+  Description: Lose all |Charge|. For each |Charge| lost this way, gain {Mana} and
     draw a card.
   Name: Power Recharging
 Xuanguang:
@@ -1459,8 +1481,8 @@ Xuanguang:
 Zhukeling:
   Name: Eviction Order
 Bribery:
-  Description: "Pay {MoneyCost} <sprite=\"Point\" name=\"Gold\">.\nThe Iizunamaru\
-    \ Megumu will fight you lightly."
+  Description: "As an additional cost to play this card, pay {MoneyCost} <sprite=\"\
+    Point\" name=\"Gold\">.\nMegumu will go easier on you this combat."
   Name: Bribery
 MarisaForget:
   Name: Forgetfulness
@@ -1470,20 +1492,30 @@ Shadow:
   Name: Shadow
 SakuyaLock:
   Name: Time Lockdown
+  Description: "Trigger |Silver Lockdown|.\n( {PlayerName} takes {Value1} attack damage.\
+    \ )"
+  NonbattleDescription: Trigger |Silver Lockdown|.
 BefuddledLife:
   Name: Befuddlement
 Regret:
   Name: Regret
 LoveLetter:
   Name: Loveletter
+  Description: Give it to <color=#eab8bf>Lovesick Girl</color>, she will be happy.
 Xingguang:
   Name: Glamorous Starlight
 Jealousy:
   Name: Jealous
 ShengquanZaiwo:
   Name: Aces Up
+  Description: Gain {Mana}.
 Nightmare:
   Name: Nightmare
+  Description: "When there are {Value1} |Nightmares| in the hand, draw pile, and/or\
+    \ discard pile, {PlayerName} loses the game.\nThere {NightmareCount:plural one='is\
+    \ currently %' other='are currently %'}."
+  NonbattleDescription: When there are {Value1} |Nightmares| in the hand, draw pile,
+    and/or discard pile, {PlayerName} loses the game.
 AyaNewsSakuyaSp:
   Name: Aya News - Sakuya Special
 AyaNewsCirnoSp:
@@ -1495,16 +1527,77 @@ AyaNewsReimuSp:
 AyaNewsMarisaSp:
   Name: Aya News - Marisa Special
 ReverseJiejie:
-  Name: Reversal Boundaries
+  Name: Reverse Boundary
+  Description: Whenever {PlayerName} loses a buff, gain {Value1} |Barrier|.
 MedicineGarden:
   Name: Suzuran Garden
 YachieDefend:
   Name: Tortoiseshell Hell
+  Description: "Prevent the next {Value1:plural one='% time' other='% times'} times\
+    \ {PlayerName} would lose life.\nIf the source is an enemy, that enemy loses that\
+    \ much life instead."
 PaluxiCurse:
   Name: Shrine Visit in the Dead of Night
+  Description: "Deal {Damage} damage.\nApply {Value1} |Weak| and |Vulnerable|.\nAdd\
+    \ a random |Misfortune| to the discard pile."
 TodayYesterday:
   Name: Gensokyo, Past and Present
+  Description: "Whenever {PlayerName} grazes an attack, gain {Value1} |Firepower|.\n\
+    Gain {Value2} |Graze|."
 LigeluCard:
   Name: Glowing Night
 YuyukoSing:
   Name: Song of the Other Side
+DangerousMagician:
+  Description: Whenever a |Throwing Knife| leaves the hand, gain {Value1} |Time Pulse|.
+  Name: Dangerous Illusionist
+ToolFirstAid:
+  Description: "Remove all debuffs from {PlayerName}.\nGain {Value1} life.\n|Limited【{DeckCounter}】|"
+GreenMogu:
+  Description: Add {Value1:plural one='% |Unstable Potion|' other='% |Unstable Potions|'}
+    to the draw pile.
+ChillPotion:
+  Description: "|Unstable Potions| also apply {Value1} |Frostbite| when used.\nAdd\
+    \ {Value2:plural one='% |Unstable Potion|' other='% |Unstable Potions|'} to the\
+    \ hand."
+SenluoJiejie:
+  Description: "Gain {Shield} |Barrier|.\nAt the start of {PlayerName}'s next turn,\
+    \ lose all |Barrier| and deal that much damage to each enemy."
+FindCollection:
+  Description: Choose one of {Value1} random cards exclusive to other characters to
+    add to the hand. It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.
+ChunseXiaojing:
+  Description: Add {Value1} |新生| to the hand.
+QiqingYishi:
+  UpgradedDescription: Add a |Rainbow| and a |Radiance| to the hand.
+  Description: Add a |Rainbow| to the hand.
+PoisonPotion:
+  Description: "|Unstable Potions| also apply {Value1} |Poison| when used.\nAdd {Value2:plural\
+    \ one='% |Unstable Potion|' other='% |Unstable Potions|'} to the draw pile."
+PurpleMogu:
+  Description: Gain {Value1} life.
+BlueMogu:
+  Description: Draw {Value1:plural one='% card' other='% cards'}.
+RedMogu:
+  Description: Apply {Value1} |Poison|.
+JungleMaster:
+  Description: "Gain {Block} |Block|.\n|At the start of combat:| Gain {Value1} |Barrier|."
+Reborn:
+  Description: "Discard the leftmost card in the hand.\nDraw a card."
+CollectionDefense:
+  UpgradedNonbattleDescription: Gain |Barrier| equal to the number of cards in the
+    draw pile.
+  NonbattleDescription: Gain |Block| equal to the number of cards in the draw pile.
+  Description: Gain |Block| equal to the number of cards in the draw pile. ({Block})
+  UpgradedDescription: Gain |Barrier| equal to the number of cards in the draw pile.
+    ({Shield})
+MoguMaster:
+  Description: Choose {Value1} of {Value2} random |Mushrooms| to add to the hand.
+HatateNews:
+  Name: Kakashi Spirit News
+ZoufangSnake:
+  Description: "Lose {Value1} life.\nChoose one of {Value2} random neutral rare ability\
+    \ cards to add to the hand. It temporarily costs {Mana}."
+ZoufangWater:
+  Description: "Deal {Damage}  damage {Value1} times.\nThis damage is increased by\
+    \ {Value2} for each ability card played this combat. (Total {Additional Damage})"

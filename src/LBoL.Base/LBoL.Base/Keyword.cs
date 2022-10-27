@@ -7,14 +7,16 @@ public enum Keyword : ulong
 {
 	None = 0uL,
 	[Keyword(AutoAppend = false)]
-	Basic = 1uL,
+	GamerunInitial = 1uL,
+	[Keyword(AutoAppend = false)]
+	Basic = 2uL,
 	[Keyword(AutoAppend = false, IsVerbose = true)]
-	Ability = 2uL,
+	Ability = 4uL,
 	[Keyword(AutoAppend = false, IsVerbose = true)]
-	Misfortune = 4uL,
-	Unremovable = 8uL,
-	Tool = 0x10uL,
-	Copy = 0x20uL,
+	Misfortune = 8uL,
+	Unremovable = 0x10uL,
+	Tool = 0x20uL,
+	Copy = 0x40uL,
 	[Keyword(IsVerbose = true)]
 	Accuracy = 0x100uL,
 	[Keyword(AutoAppend = false, IsVerbose = true)]
@@ -22,7 +24,7 @@ public enum Keyword : ulong
 	[Keyword(AutoAppend = false, IsVerbose = true)]
 	Shield = 0x400uL,
 	[Keyword(AutoAppend = false, IsVerbose = true)]
-	Philosopher = 0x800uL,
+	Philosophy = 0x800uL,
 	[Keyword(AutoAppend = false, IsVerbose = true)]
 	Upgrade = 0x1000uL,
 	[Keyword(AutoAppend = false, IsVerbose = true)]

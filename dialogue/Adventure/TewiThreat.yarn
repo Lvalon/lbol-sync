@@ -11,19 +11,19 @@ title: Main
 <<set $moneyLoseAll to 150>>
 <<set $moneyLosePart to 100>>
 <<setAdventureImage "">>
-{getPlayerName("c")} sees a large bag of money dropped on the side of the road. #line:05ef949
+{getPlayerName()} sees a large bag of money dropped on the side of the road. #line:05ef949
 -> 【Take It】Get {$moneyGain} <sprite="Point" name="Gold">. #line:051369f
     <<gainMoney {$moneyGain}>>
-    {getPlayerName("c")} picks up the money and counts it. #line:0d9547c
+    {getPlayerName()} picks up the money and counts it. #line:0d9547c
     <<crossfadeAdventureImage "2" 0.2>>
     <<enemyTitle Tewi>>
     <<lEnemyName Tewi>>
-    "Wooo, it's your lucky day Miss {getPlayerName("cs")}." #line:0373789
+    "Wooo, it's your lucky day Miss {getPlayerShortName()}." #line:0373789
     <<lEnemyName Tewi>>
     "If you want good luck to be with you all along, you will have to pay a price."\n(Finger rubbing) #line:0f3adf4
     <<optionCard 1 RabbitFoot>>
     <<optionCard 3 Misfortune>>
-    -> 【Hand Over All of It】Lose  {$moneyLoseAll} <sprite="Point" name="Gold">，get |幸运兔脚| #line:05a79f6
+    -> 【Hand Over All of It】Lose  {$moneyLoseAll} <sprite="Point" name="Gold">, get |Lucky Rabbit's Foot| #line:05a79f6
         <<loseMoney {$moneyLoseAll}>>
         <<lPlayerName>>
         "Um, make sense." #line:0ef480f
@@ -45,5 +45,5 @@ title: Main
         -> 【Continue】 #line:088af67
             <<gainCards {$misfortune}>>
 -> 【Ignore】Nothing happens. #line:050bd26
-    {getPlayerName("c")} thinks it's fishy and needs to be cautious. #line:031751c
+    {getPlayerName()} thinks it's fishy and needs to be cautious. #line:031751c
 ===

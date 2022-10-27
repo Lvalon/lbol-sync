@@ -18,11 +18,11 @@ public class PuzzleToggleWidget : CommonButtonWidget
 	[SerializeField]
 	private Image lineImage;
 
-	private bool _isLock;
-
 	private SimpleTooltipSource _tooltip;
 
 	private PuzzleFlag _puzzleFlag;
+
+	private bool _isLock;
 
 	public bool IsLock
 	{

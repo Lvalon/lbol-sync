@@ -13,11 +13,11 @@ public sealed class Vulnerable : StatusEffect
 		get
 		{
 			GameRunController gameRun = GameRun;
-			if (gameRun == null || !(Owner is EnemyUnit))
+			if (gameRun == null)
 			{
 				return 50;
 			}
-			return 50 + gameRun.VulnerableExtraPercentage;
+			return 50 + ((Owner is PlayerUnit) ? gameRun.PlayerVulnerableExtraPercentage : gameRun.EnemyVulnerableExtraPercentage);
 		}
 	}
 

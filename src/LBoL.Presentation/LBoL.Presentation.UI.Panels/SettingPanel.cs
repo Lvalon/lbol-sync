@@ -117,6 +117,12 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	private SwitchWidget showRandomResultSwitch;
 
 	[SerializeField]
+	private GameObject singleEnemyAutoSelectParent;
+
+	[SerializeField]
+	private SwitchWidget singleEnemyAutoSelectSwitch;
+
+	[SerializeField]
 	private GameObject showXCostWarningParent;
 
 	[SerializeField]
@@ -153,14 +159,6 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	[SerializeField]
 	private CanvasGroup keyBindingsGroup;
 
-	private (int x, int y)[] _resolutions;
-
-	private readonly FullScreenMode[] _fullScreenModes = new FullScreenMode[2]
-	{
-		FullScreenMode.Windowed,
-		FullScreenMode.FullScreenWindow
-	};
-
 	private readonly List<LocaleItem> _locales = new List<LocaleItem>
 	{
 		new LocaleItem
@@ -184,6 +182,8 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	};
 
 	private CanvasGroup _canvasGroup;
+
+	private IReadOnlyList<Vector2Int> _resolutions;
 
 	private const float RecommendMaster = 80f;
 
@@ -211,23 +211,10 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 
 	private void ResetWindowSettings()
 	{
-		_resolutions = Screen.resolutions.Where((Resolution resolution) =>
-		{
-			Resolution resolution2 = resolution;
-			int num2 = resolution2.width * 9;
-			resolution2 = resolution;
-			return num2 == resolution2.height * 16;
-		}).Select((Resolution resolution) =>
-		{
-			Resolution resolution2 = resolution;
-			int width = resolution2.width;
-			resolution2 = resolution;
-			return (width: width, height: resolution2.height);
-		}).Distinct()
-			.ToArray();
+		_resolutions = ResolutionHelper.GetAvailableResolutions();
 		resolutionDropdown.ClearOptions();
-		resolutionDropdown.AddOptions(_resolutions.Select(((int x, int y) res) => $"{res.x} x {res.y}").ToList());
-		int num = CollectionsExtensions.IndexOf(_resolutions, (Screen.width, Screen.height));
+		resolutionDropdown.AddOptions(_resolutions.Select((Vector2Int res) => $"{res.x} x {res.y}").ToList());
+		int num = _resolutions.IndexOf(new Vector2Int(Screen.width, Screen.height));
 		if (num < 0)
 		{
 			Debug.LogError($"Current resolution ({Screen.width}x{Screen.height}) not in resolutions");
@@ -257,6 +244,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		showIllustratorSwitch.SetValueWithoutNotifier(GameMaster.ShowIllustrator);
 		tooltipSizeSwitch.SetValueWithoutNotifier(GameMaster.IsLargeTooltips);
 		showRandomResultSwitch.SetValueWithoutNotifier(GameMaster.ShowRandomResult);
+		singleEnemyAutoSelectSwitch.SetValueWithoutNotifier(GameMaster.SingleEnemyAutoSelect);
 		showXCostWarningSwitch.SetValueWithoutNotifier(GameMaster.ShowXCostEmptyUseWarning);
 		int hintLevel = (int)GameMaster.HintLevel;
 		if (hintLevel >= 0 && hintLevel < 3)
@@ -519,6 +507,11 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		GameMaster.ShowRandomResult = isOn;
 	}
 
+	public void UI_SingleEnemyAutoSelect(bool isOn)
+	{
+		GameMaster.SingleEnemyAutoSelect = isOn;
+	}
+
 	public void UI_ShowXCostEmptyUseWarning(bool isOn)
 	{
 		GameMaster.ShowXCostEmptyUseWarning = isOn;
@@ -642,6 +635,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		SimpleTooltipSource.CreateWithGeneralKey(showIllustratorParent, "Setting.Illustrator", "Setting.IllustratorDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(tooltipSizeParent, "Setting.TooltipSize", "Setting.TooltipSizeDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(showRandomResultParent, "Setting.RandomResult", "Setting.RandomResultDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
+		SimpleTooltipSource.CreateWithGeneralKey(singleEnemyAutoSelectParent, "Setting.SingleEnemyAutoSelect", "Setting.SingleEnemyAutoSelectDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(showXCostWarningParent, "Setting.XCostWarning", "Setting.XCostWarningDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		_canvasGroup = GetComponent<CanvasGroup>();
 	}

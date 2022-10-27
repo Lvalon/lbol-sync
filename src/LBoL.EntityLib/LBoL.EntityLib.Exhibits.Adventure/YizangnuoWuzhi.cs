@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using JetBrains.Annotations;
+using LBoL.Base;
+using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
-using LBoL.Core.Cards;
 using LBoL.Core.Stations;
 using LBoL.Core.Units;
-using LBoL.EntityLib.Cards.Neutral.NoColor;
 
 namespace LBoL.EntityLib.Exhibits.Adventure;
 
@@ -28,17 +28,13 @@ public sealed class YizangnuoWuzhi : Exhibit
 
 	protected override void OnEnterBattle()
 	{
-		ReactBattleEvent(Battle.Player.TurnStarted, OnPlayerTurnStarted);
+		ReactBattleEvent(Owner.TurnStarted, OnOwnerTurnStarted);
 	}
 
-	private IEnumerable<BattleAction> OnPlayerTurnStarted(GameEventArgs args)
+	private IEnumerable<BattleAction> OnOwnerTurnStarted(UnitEventArgs args)
 	{
-		if (Battle.Player.TurnCounter == 1)
-		{
-			NotifyActivating();
-			List<Card> list = new List<Card>();
-			list.AddRange(Library.CreateCards<PManaCard>(Value1));
-			yield return new AddCardsToHandAction(list);
-		}
+		NotifyActivating();
+		ManaGroup value = ManaGroup.Single(ManaColors.Colors.Sample(GameRun.BattleRng));
+		yield return new GainManaAction(value);
 	}
 }

@@ -29,11 +29,17 @@ LockedOn:
   Name: Захват
   Description: "Урон от атак по {OwnerName} увеличивается на {Level}.\nУменьшается\
     \ на 1 уровень в начале хода."
+  Brief: "{OwnerName} получает больше урона с |Атак|.\nВ конце каждого хода |Захват|\
+    \ понижается на 1."
 Amulet:
-  Description: Сопротивление {Level} к отрицательным эффектам.
+  Description: Предотвращает получение {Level:plural one='|Дебафа|' other='% |Дебафов|'}.
+  Name: Талисман
+  Brief: Предотвращает получение |Дебафов|.
 Reflect:
-  Description: При получении урона от атаки нанесите {Level} урона атакующему, затем
-    снимите этот эффект.
+  Description: При получении урона от атаки наносит {Level} урона атакующему, затем
+    этот эффект снимается.
+  Name: Отражение
+  Brief: При получении урона от атаки наносит урон атакующему.
 TempSpiritNegative:
   Description: '{OwnerName} получает на {Level} меньше |Защиты| и |Барьера| с эффектов
     карт |d:(или Защитных действии)| до конца хода.'
@@ -47,30 +53,394 @@ Fragil:
   Name: Хрупкость
   Description: '{PlayerName} получает меньше |Защиты| и |Барьера| на {Value}%. Длительность:
     {Duration}.'
+  Brief: '{PlayerName} получает на {Value}% меньше |Защиты| и |Барьера| с карт.'
 Weak:
   Name: Слабость
-  Description: 'Понижает понижает наносимый урон {OwnerName} на {Value}%. Длительность:
-    {Duration}.'
+  Description: '{OwnerName} наносит на {Value}% меньше урона. Длительность: {Duration}.'
+  Brief: '{OwnerName} наносит на {Value}% меньше урона с |Атак|.'
 Vulnerable:
   Name: Уязвимость
   Description: 'Увеличивает получаемый {OwnerName} урон на {Value}%. Длительность:
     {Duration}.'
+  Brief: '{OwnerName} получает на {Value}% больше урона с |Атак|.'
 Graze:
   Name: Уворот
+  Description: "{OwnerName} получает 0 урона заместо того урона, который должен был\
+    \ по нему пройти со следующих {Level} |Атак|.\nВ конце хода |Уворот| понижается\
+    \ на 1."
+  Brief: "{OwnerName} получает 0 урона с |Атак|.\n|Уворот| понижается на 1 в конце\
+    \ хода и при получении урона."
 ExtraTurn:
   Name: Доп. Ход
+  Brief: '{OwnerName} сделает один или более доп. ходов после этого.'
+  Description: "{OwnerName} сделает {Level:plural one='% Доп. Ход' other='% Доп. Хода'}\
+    \ после этого."
 Concentration:
-  Name: Сосредоточенность
+  Name: Cобранность
+  Brief: Активируйте эффект карты |перегрузка| бесплатно, оставляя несколько зарядов.
+  Description: Активируйте эффект карты |перегрузка| бесплатно, оставляя {Level} зарядов.
 GuangxueMicai:
   Name: Оптический камуфляж
+  Description: '{OwnerName} получает вполовину меньше урона от атак. Длительность:
+    {Duration:plural one=''ход'' other=''хода''}.'
+  Brief: '{OwnerName} получает вполовину меньше урона от атак.'
 Invincible:
   Description: '{OwnerName} получает не более 1 урона с атаки. Длительность: {Duration}.'
+  Name: Безупречность
+  Brief: '{OwnerName} не может получить больше 1 урона с атаки.'
 TurnStartDontLoseBlock:
   Name: Баррикада
   Description: '{OwnerName} не теряет |Защиту| в начале своего хода. Длительность:
     {Level}.'
+  Brief: '{OwnerName} не теряет защиту в начале хода.'
 LimitedDamage:
   Name: Лимит урона
   Description: '{OwnerName} может получить только  {Limit} урона за ход. Длительность:
     {Count}.'
   Brief: Ограничивает получаемый урон за ход.
+Electric:
+  Name: Статический разряд
+  Description: При получении урона от |Атаки| наносит {Level} урона атакующему.
+  Brief: '{OwnerName} наносит урон атакующему, когда получает урон с |Атаки|.'
+TempElectric:
+  Name: Временный разряд
+  Description: При получении урона от |Атаки| наносит {Level} урона атакующему.
+  Brief: '{OwnerName} наносит урон атакующему, когда получает урон с |Атаки|.'
+Servant:
+  Description: "При повержении призывателя, призванные существа повергаются вместе\
+    \ с ним.\nЭффект смерти при этом не срабатывает."
+  Name: Призыв
+RinSummon:
+  Name: Воскрешение духов
+MaoyuBlock:
+  Description: '{OwnerName} получает {Level} |Защиты| при получении урона от атак.'
+  Name: Пушистость
+ScarletDestiny:
+  Name: Алая судьба
+  Description: Когда разыгрывается {Limit} карт, {OwnerName} заставляет {PlayerName:a}
+    закончить ход. |d:({Count} карт осталось.)|
+Burst:
+  Description: "Когда {PlayerName} входит в состояние |Ража|, она получает {Mana}.\n\
+    Атаки наносят урон в {DamageRate} раза больше.\nСостояния |Ража| сбрасывается\
+    \ в конце раунда."
+  Name: Раж
+  Brief: "Когда {PlayerName} входит в состояние |Ража|, она получает {Mana}.\nАтаки\
+    \ наносят урон в {DamageRate} раза больше.\nСостояния |Ража| сбрасывается в конце\
+    \ раунда."
+Drowning:
+  Name: Утопление
+  Description: '{OwnerName} получает {Level} урона в конце своего хода.'
+SingleJiandaoSe:
+  Name: Лезвие гигантских ножниц
+  Description: '{PlayerName} получает {Level} урона, когда разыгрывает карту.'
+Curiosity:
+  Description: Когда {PlayerName} разыгрывает карту |Навыка|, {OwnerName} получает
+    {Level} |Огневой мощи|.
+  Name: Мне очень любопытно!
+JunkoPurify:
+  Description: Когда {PlayerName} разыгрывает карту, |Очищается| {Level}.
+  Name: Свет очищения
+PrivateSquare:
+  Description: "За каждую {Limit} сыгранную карту , {OwnerName} наносит {Level} урона\
+    \ {PlayerName:d}.\nКарт осталось {счет}."
+  Name: Серебряная блокировка
+NextAttackUp:
+  Description: Урон следующей карты |Атаки| увеличивается на {Level}.
+  Brief: Урон следующей карты |Атаки| увеличивается.
+  Name: Усиление атаки
+NextTurnLoseRandomMana:
+  Description: В начале следующего хода {OwnerName:g} потеряйте {Level} случайной
+    маны.
+  Brief: В начале следующего хода {OwnerName:g} потеряйте случайное количество маны.
+  Name: Утечка маны
+NextTurnLoseHp:
+  Description: В начале следующего своего хода {OwnerName} потеряет {Level} здоровья.
+  Brief: В начале следующего своего хода {OwnerName} потеряет некоторое количество
+    здоровья.
+  Name: Утечка жизни
+NextTurnGainBlock:
+  Description: В начале следующего своего хода {OwnerName} получит {Level} |Защиты|.
+  Brief: В начале следующего своего хода {OwnerName} получит некоторое количество
+    |Защиты|.
+  Name: Получение защитыв следующем ходу
+Vampire:
+  Name: Вампиризм
+  Description: Когда {OwnerName} наносит незаблокированный урон, она восполняет здоровье
+    равное количеству нанесённого урона. Страшно!
+Emi:
+  Name: Электромагнитные помехи
+  Description: '{OwnerName} не может действовать. Длительность: {Duration}.'
+TurnStartPurify:
+  Description: "В начале хода {PlayerName:g}, |Очищение| {Level}.\nЭтот эффект снимается\
+    \ в конце хода."
+  Name: Очищение в следующий ход
+RockHard:
+  Description: '{OwnerName} получает на {Level} меньше урона от незаблокированных
+    атак.'
+YuyukoDeath:
+  Description: "В конце хода {OwnerName} теряет {Level} здоровья.\n{OwnerName} не\
+    \ может восполнять здоровье."
+AbsorbSpirit:
+  Description: '{OwnerName} получает {Level} |Духовности| в конце своего хода.'
+  Name: Синяя сфера
+DeathExplodeCount:
+  Description: "При поражении {OwnerName} наносит {Level} урона {PlayerName:d}.\n\
+    Урон удваивается при самоуничтожении.\n{Count} ходов осталось до самоуничтожения."
+  Name: Самоуничтожение
+DeathVulnerable:
+  Description: При поражении {OwnerName:g} накладывает на {PlayerName:a} {Level} |Уязвимости|.
+  Name: Болезнь
+DroneBlock:
+  Description: В конце хода {OwnerName} получит {Level} |Защиты|.
+  Brief: В конце хода {OwnerName} получит некоторое количество |Защиты|.
+  Name: Фаланга дронов
+DeathExplodeNotCount:
+  Description: "При поражении {OwnerName} наносит {Level} урона {PlayerName:d}.\n\
+    Урон удваивается при самоуничтожении."
+  Name: Самоуничтожение
+LoveGirlDamageIncrease:
+  Description: Чувства {OwnerName:g} получили ответ. Она получают на {Rate}% больше
+    урона.
+  Name: Колеблющееся сердце
+AbsorbPower:
+  Description: '{OwnerName} получает {Level} |Огневой Мощи| в конце своего хода.'
+  Name: Красная сфера
+WindGirl:
+  Description: '{OwnerName} получает |Уклонение| в конце хода до тех пор, пока у неё
+    не будет {Level} |Уклонения|.'
+  Name: Девушка-богиня ветра
+RinAura:
+  Description: Вызванные {OwnerName} духи увеличивают урон своего эффекта смерти на
+    {Level}.
+Fengyin:
+  Description: '{PlayerName} не может разыгрывать карты |Атаки| Длительность: {Duration}
+    хода.'
+Poison:
+  Name: Отравление
+  Description: В начале хода {OwnerName} потеряйте {Level} здоровья, и один уровень
+    |отравления| уменьшается.
+  Brief: В начале хода {OwnerName} теряет несколько очков здоровья и уменьшает один
+    уровень |отравления|.
+KokoroDanceSe:
+  Description: Всякий раз, когда враг находится в отрицательном состоянии, {PlayerName}
+    наносит ему урон {Level}.
+  Brief: Всякий раз, когда враг находится в отрицательном состоянии, {PlayerName}
+    наносит ему несколько повреждений.
+CantDrawThisTurn:
+  Brief: Нельзя брать карты до конца хода.
+  Name: Отказ от взятия карт
+  Description: Нельзя брать карты до конца хода.
+Charging:
+  Name: Заряд
+  Description: '{PlayerName} когда накапливает {TriggerLevel} |заряда| переходит в
+    состояние |Раж|.'
+  Brief: '{PlayerName} когда накапливает {TriggerLevel} |заряда| переходит в состояние
+    |Раж|.'
+CantDrawNextTurn:
+  Name: Предотвращение взятия карт в следующем ходу
+  Description: Нельзя брать карты во время следующего хода. |d:(за исключением фазы
+    взятия карт)|.
+  Brief: Нельзя брать карты во время следующего хода.
+BurstUpgrade:
+  Description: Увеличивает урон от |Ража|.
+  Brief: Увеличивает урон от |Ража|.
+  Name: Усиленный раж
+NoAttackDamageNextTurn:
+  Brief: Нельзя нанести урон в следующем ходу.
+  Description: Атаки не будут наносить урон во время следующего хода.
+  Name: Распределение времени следующего хода
+NoAttackDamageThisTurn:
+  Name: Распределение времени
+  Description: Атаки не наносят урона до конца хода.
+  Brief: Атаки не наносят урона до конца хода.
+TimeIsLimited:
+  Name: Всплеск времени
+  Description: До следующего хода врагов карты стоят на {Mana} больше.
+  Brief: До следующего хода врагов карты стоят дороже.
+Sleep:
+  Description: "{OwnerName} получает |Барьер| в конце своего хода до тех пор, пока\
+    \ не наберётся {Level} |Барьера|.\nПросыпается при получении урона или через {Count}\
+    \ ходов."
+  Name: Пожиратель снов
+DreamServant:
+  Description: '{OwnerName} не может потерять здоровье.'
+  Name: Обитатель снов
+ShendengSe:
+  Description: В конце хода {OwnerName}, {PlayerName} случайным образом получает {Level}
+    |Слабости|, |Хрупкости| или |Уязвимости|.
+  Name: Чайник с длинным носиком
+MadokaBowSe:
+  Description: "В конце хода {OwnerName}, положите {Level} случайных карт |Статуса|\
+    \ в стопку добора.\n|d:(Чем выше сложность тем сильнее эти карты.)|"
+  Name: Длинный светящийся лук
+QiannianShenqiSe:
+  Description: "{PlayerName} может взять не более {Limit} карт за ход.\n|d:({Count}\
+    \ карт осталось.)|"
+  Name: Блоки в форме пирамиды
+LoveGirlDamageReduce:
+  Description: Чувства {OwnerName:g} остаются безответными. Она получают на {Rate}%
+    меньше урона.
+  Name: Томительные сожаления
+PhoneBillSe:
+  Name: Счет за телефон
+  Description: "{OwnerName} собирает {Level} <sprite=\"Point\" name=\"Gold”> за каждый\
+    \ телефонный звонок.\nПри повержении выронит {Count} <sprite=\"Point\" name=\"\
+    Gold”>."
+KokoroXi:
+  Description: В конце своего хода {OwnerName} |Призывает| ауру лица.
+KokoroNu:
+  Name: Гнев
+  Description: В конце хода {OwnerName} все враги получают {Level} |Огневой Мощи|.
+Lunatic:
+  Name: Безумие
+FirepowerIsJustice:
+  Description: '|Огневая Мощь| {OwnerName:g} никогда не будет ниже чем у {PlayerName:g}.'
+RockHardAura:
+  Description: '{OwnerName} получает на {Level} меньше урона от незаблокированных
+    атак, если находиться под защитой Краеугольного Камня.'
+LouguanJianSe:
+  Description: После атаки {OwnerName} накладывает {Level} |Захвата| на цель.
+KokoroYou:
+  Name: Тревога
+  Description: В конце хода {OwnerName:g}, {PlayerName} получает {Level} |Слабости|.
+LongEscape:
+  Description: Сбегает, если здоровье опускается ниже {Level}.
+FlatPeach:
+  Description: При получении урона восполняет себе {Level} здоровья.
+FastAttack:
+  Description: Когда {PlayerName} разыгрывает свою первую карту за ход, {OwnerName}
+    наносит ей {Level} урона.
+PowerByDefense:
+  Description: '{OwnerName} получает {Level} |Огневой мощи|, когда разыгрывается карта
+    |Защиты|.'
+LongLight:
+  Description: '{OwnerName} сияет словно звезда! Карты |Статуса| становятся сильнее.'
+InfinityGemsSe:
+  Description: В начале хода {OwnerName:g} половина карт |Изгоняется|. Карты выбираются
+    случайным образом из руки, стопки добора и стопки сброса.
+  Name: Украшенные драгоценностями перчатки
+ChillPotionSe:
+  Description: '|Нестабильное зелье| также накладывает на цель {Level} |Обморожения|.'
+PoisonPotionSe:
+  Description: '|Нестабильное зелье| также накладывает на цель {Level} |Яда|.'
+PotionJungleSe:
+  Description: В конце хода {PlayerName:g} добавляет {Level:plural one='|% Нестабильное
+    зелье|' other='|% Нестабильных зелья|'}.
+DragonBallSe:
+  Name: Стеклянный звёздный шар
+  Description: 'В начале хода {OwnerName:g} ее |желание| исполняется: {PlayerName}
+    проигрывает игру.'
+DoubleLianhuadieSe:
+  Description: Наносит {Level} уронf случайному врагу при получении |Защиты| или |Барьера|.
+  Brief: Наносит урон случайному врагу при получении |Защиты| или |Барьера|.
+  Name: Двухцветная бабочка лотоса
+SolarSystemSe:
+  Description: Даёт {Level} |Заряда| в начале хода {PlayerName:g}.
+FreeFlySe:
+  Description: Даёт {Mana} в начале хода {PlayerName:g}.
+  Name: Свободный полет
+  Brief: Даёт {Level} {Mana} в начале хода {PlayerName:g}.
+BoliDajiejieSe:
+  Description: Когда {OwnerName} получает |Защиту|, вместо этого она получает столько
+    же |Барьера|.
+  Name: Великий барьер Хакурей
+  Brief: Преобразует всю получаемую |Защиту| в |Барьер|.
+HolyGrailSe:
+  Description: В начале хода {OwnerName}, {PlayerName} теряет все не|легендарные|
+    и не|мифические редкие| |экспонаты|.
+  Name: Святой Грааль
+PerfectServantWSe:
+  Description: После следующей фазы взятия карт {OwnerName:g} стоимость всех карт
+    в руке |временно понижается| на {Anys}.
+  ExtraDescription2: После следующей фазы взятия карт {OwnerName:g} стоимость всех
+    карт в руке |временно понижается| на {Level} случайную ману.
+  ExtraDescription: После следующей фазы взятия карт {OwnerName:g} стоимость всех
+    карт в руке |временно понижается| на {Level} случайную ману.
+SakuraWandSe:
+  Name: Крылатый ключ
+  Description: '{OwnerName} удваивает количество атак.'
+JiangshenSe:
+  Description: '|Улучшает| добавляемые во время битвы карты.'
+  Name: Медитация веры
+  Brief: '|Улучшает| добавляемые во время битвы карты.'
+DanceAroundLakeSe:
+  Brief: Возьмите одну или несколько карт, когда |Изгоняется| карта.
+  Description: Возьмите {Level:plural one='% карту' other='% карты'}, когда |Изгоняется|
+    карта.
+  Name: Танец возле речки
+ScryBlockSe:
+  Description: Даёт {Level} |Защиты|, когда {PlayerName} |Предсказывает|.
+HuanxiangBlockSe:
+  Description: Даёт {Level} |Защиты|, когда |Изгоняется| карта.
+  Brief: Когда |Изгоняется| карта, {PlayerName} получает |Защиту|.
+EvilTuiZhiSe:
+  Brief: Одна или более следующих карт атаки нанесут двойной урон.
+  Description: "{Level:plural one='следующая карта атаки разыгранная в этом ходу нанесёт'\
+    \ other='% следующих карты атаки разыгранные в этом ходу нанесут'} двойной урон."
+  Name: Истребление зла
+YinyangXueyinSe:
+  Name: Руна Инь-Янь
+  Description: Даёт {Level} |Временной Огневой Мощи| и |Временной Духовности|, когда
+    разыгрывается |Сфера Инь-Янь|.
+  Brief: Даёт |Временную Огневую Мощь| и |Временную Духовность|, когда разыгрывается
+    |Сфера Инь-Янь|.
+ChillSe:
+  Description: '{OwnerName} теряет {Level} здоровья, когда подвергается воздействию
+    холода.'
+  Name: Обморожение
+BurstDrawSe:
+  Description: Возьмите {Level:plural one='% карту' other='% карты'} при вхождении
+    в |Раж|.
+MomentPowerSe:
+  Description: Когда {OwnerName} получает |Временную Огневую Мощь| или |Временную
+    Духовность| {Level} её преобразуется в |Огневую Мощь| или |Духовность| соответственно.
+  Name: Мгновенный пространственный разлом
+  Brief: Когда {OwnerName} получает |Временную Огневую Мощь| или |Временную Духовность|
+    её часть преобразуется в |Огневую Мощь| или |Духовность| соответственно.
+ReverseJiejieSe:
+  Description: Даёт {Level} |Барьера|, когда {PlayerName} теряет бафф.
+  Brief: Когда {PlayerName} теряет бафф, она получает |Барьер|.
+  Name: Обратный барьер
+WizardStudySe:
+  Description: Первая разыгрываемая карта за ход стоит на {Mana} больше.
+BoliPhantomSe:
+  Brief: Когда |Изгоняется| карта, названная не |Игла Запечатывания|, добавляет одну
+    или более |Иглу Запечатывания| в руку и её стоимость временно понижается на {Mana}.
+  Name: Фантом Хакурей
+  Description: Когда |Изгоняется| карта, названная не |Игла Запечатывания|, добавляет
+    {Value1:plural one='% |Иглу Запечатывания|' other='% |Иглы Запечатывания|'} в
+    руку, стоимость временно понижается на {Mana}.
+TaijiLiangyiSe:
+  Name: Рождение Инь-Янь
+DoremyLevel:
+  Description: Чем глубже сон, тем сильнее атаки {OwnerName:g}.
+DreamMaster:
+  Description: '{OwnerName} - владыка снов.'
+  Name: Творец снов
+EvilMaidSe:
+  Name: Горничная дьяволицы
+  Description: Атаки {OwnerName:g} наносят двойной урон в течение {Level:plural one='%
+    хода' other='% ходов'}.
+  Brief: Атаки {OwnerName:g} наносят двойной урон.
+PerfectServantUSe:
+  Description: Возьмите {Level:plural one='% карту' other='% карты'} и получите {Level}
+    {Mana} в начале следующего хода {OwnerName:g}.
+TimeAuraSe:
+  Description: "Наносит {Level} урона всем врагам в конце хода {PlayerName:g}.\nЕсли\
+    \ {PlayerName} получает урон, урон этого эффекта снижается."
+GainKnifeSe:
+  Name: Круг ножей
+  Description: Добавьте |{Level:plural one='% Метательный нож' other='% Метательных
+    ножа'}| в руку в начале хода {PlayerName:g}.
+ShannvAbilitySe:
+  Description: Накладывает {Level} |Яда| на всех врагов в начале хода {PlayerName:g}.
+LunaticTorch:
+  Name: Факел безумия
+InterviewDone:
+  Name: Завершённое интервью
+  Description: "{OwnerName} собрала все кусочки правды воедино.\nОна выпустит эксклюзивный\
+    \ выпуск Газеты Бумбуммару."
+Interview:
+  Name: Продолжительное интервью
+UseCardToLoseGame:
+  Description: Умирает после того, как сыграет {Count} карт.

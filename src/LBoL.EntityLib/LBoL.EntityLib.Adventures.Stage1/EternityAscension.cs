@@ -30,9 +30,8 @@ public sealed class EternityAscension : Adventure
 
 	protected override void InitVariables(IVariableStorage storage)
 	{
-		Card[] array = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(new RarityWeightTable(1f, 0.6f, 0.06f, 0f), OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), 2);
+		Card[] array = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(new RarityWeightTable(0f, 1f, 0f, 0f), OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), 1);
 		storage.SetValue("$card1", array[0].Id);
-		storage.SetValue("$card2", array[1].Id);
 	}
 
 	[RuntimeCommand("morphCards", "")]

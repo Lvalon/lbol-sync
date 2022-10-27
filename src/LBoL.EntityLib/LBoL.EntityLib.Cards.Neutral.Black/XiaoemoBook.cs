@@ -16,6 +16,17 @@ public sealed class XiaoemoBook : Card
 {
 	private Card oneTargetHand;
 
+	private string ExtraDescription1 => LocalizeProperty("ExtraDescription1", decorated: true);
+
+	protected override string GetBaseDescription()
+	{
+		if (!DebutActive)
+		{
+			return ExtraDescription1;
+		}
+		return base.GetBaseDescription();
+	}
+
 	public override Interaction Precondition()
 	{
 		List<Card> list = Battle.HandZone.Where((Card hand) => hand != this).ToList();
@@ -38,15 +49,17 @@ public sealed class XiaoemoBook : Card
 			if (card != null)
 			{
 				yield return new ExileCardAction(card);
-				yield return new AddCardsToHandAction(Library.CreateCard<BManaCard>());
 			}
 		}
 		else if (oneTargetHand != null)
 		{
 			yield return new ExileCardAction(oneTargetHand);
-			yield return new AddCardsToHandAction(Library.CreateCard<BManaCard>());
 			oneTargetHand = null;
 		}
 		yield return new DrawManyCardAction(Value1);
+		if (DebutActive)
+		{
+			yield return new AddCardsToHandAction(Library.CreateCard<BManaCard>());
+		}
 	}
 }

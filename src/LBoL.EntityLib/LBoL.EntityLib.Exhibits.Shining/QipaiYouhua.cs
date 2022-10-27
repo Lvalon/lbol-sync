@@ -1,5 +1,10 @@
+using System.Collections.Generic;
 using JetBrains.Annotations;
+using LBoL.Base;
+using LBoL.Base.Extensions;
 using LBoL.Core;
+using LBoL.Core.Battle;
+using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Units;
 
 namespace LBoL.EntityLib.Exhibits.Shining;
@@ -14,7 +19,19 @@ public sealed class QipaiYouhua : ShiningExhibit
 			SourceType = VisualSourceType.Entity,
 			Source = this
 		});
-		GameRun.GainMaxHp(Value2);
-		GameRun.UpgradeRandomCards(Value3);
+		GameRun.UpgradeRandomCards(Value2);
+		GameRun.GainMaxHp(Value3);
+	}
+
+	protected override void OnEnterBattle()
+	{
+		ReactBattleEvent(Owner.TurnStarted, OnOwnerTurnStarted);
+	}
+
+	private IEnumerable<BattleAction> OnOwnerTurnStarted(UnitEventArgs args)
+	{
+		NotifyActivating();
+		ManaGroup value = ManaGroup.Single(ManaColors.Colors.Sample(GameRun.BattleRng));
+		yield return new GainManaAction(value);
 	}
 }

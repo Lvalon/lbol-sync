@@ -414,7 +414,10 @@ public class GameDirector : Singleton<GameDirector>
 			case TargetType.All:
 				foreach (UnitView enemy in Enemies)
 				{
-					yield return enemy;
+					if (enemy.Unit.IsAlive)
+					{
+						yield return enemy;
+					}
 				}
 				yield break;
 			default:
@@ -539,7 +542,7 @@ public class GameDirector : Singleton<GameDirector>
 				list.Add((unit2, e.DamageInfo));
 			}
 		}
-		if (action.Cause != ActionCause.Card && action.Cause != ActionCause.Us && action.Cause != ActionCause.EnemyAction && action.Cause != ActionCause.StatusEffect && action.Cause != ActionCause.Exhibit)
+		if (action.Cause != ActionCause.Card && action.Cause != ActionCause.Us && action.Cause != ActionCause.EnemyAction && action.Cause != ActionCause.StatusEffect && action.Cause != ActionCause.Exhibit && action.Cause != ActionCause.JadeBox)
 		{
 			foreach (var (unitView, damage) in list)
 			{
@@ -867,7 +870,7 @@ public class GameDirector : Singleton<GameDirector>
 	private static IEnumerator LoseAllExhibitsViewer(LoseAllExhibitsAction action)
 	{
 		UiManager.GetPanel<PlayBoard>().FindActionSourceWorldPosition(action.Source);
-		UiManager.GetPanel<ExhibitBoard>().LoseAllExhibits(action.Args.Exhibits, action.Source);
+		UiManager.GetPanel<SystemBoard>().LoseAllExhibits(action.Args.Exhibits, action.Source);
 		yield return new WaitForSeconds(1f);
 	}
 

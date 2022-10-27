@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
@@ -53,10 +55,21 @@ public class GameEntry : MonoBehaviour
 		if (!platformHandler.Init())
 		{
 			Application.Quit();
+			return;
 		}
-		else
+		_platformHandler = platformHandler;
+		Vector2Int size = new Vector2Int(Screen.width, Screen.height);
+		if (!ResolutionHelper.IsValidAspect(size))
 		{
-			_platformHandler = platformHandler;
+			IReadOnlyList<Vector2Int> availableResolutions = ResolutionHelper.GetAvailableResolutions();
+			if (availableResolutions.Count == 0)
+			{
+				Debug.LogError($"No avaliable resolutions found for screen size {size.x} x {size.y}");
+				return;
+			}
+			Vector2Int vector2Int = availableResolutions.Last();
+			Debug.LogWarning($"Window size is invalid for this game, trying to resize to {vector2Int.x} x {vector2Int.y}");
+			Screen.SetResolution(vector2Int.x, vector2Int.y, Screen.fullScreen);
 		}
 	}
 

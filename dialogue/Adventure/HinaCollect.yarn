@@ -3,13 +3,13 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Hina>>
 <<lEnemyName Hina>>
-"Oops, Miss {getPlayerName("cs")} is haunted by misfortune." #line:017720c
+"Oops, Miss {getPlayerShortName()} is haunted by misfortune." #line:017720c
 <<lEnemyName Hina>>
 "Let me bear these curses for you." #line:0183740
 -> 【Accept】Remove all |curse| cards. #line:02dcea4
     <<uiSound HinaPurify>>
     <<yes>>
-    {getPlayerName("c")} feels that misfortune once haunted her has been swept away. #line:06b252f
+    {getPlayerName()} feels that misfortune once haunted her has been swept away. #line:06b252f
     <<if getPlayerId() == "Reimu">>
         <<lPlayerName>>
         "Not bad, today is bad enough." #line:05d4398

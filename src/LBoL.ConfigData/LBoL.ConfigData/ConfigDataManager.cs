@@ -105,6 +105,7 @@ public static class ConfigDataManager
 		CardConfig.Reload();
 		IllustratorConfig.Reload();
 		ExhibitConfig.Reload();
+		JadeBoxConfig.Reload();
 		GunConfig.Reload();
 		PieceConfig.Reload();
 		BulletConfig.Reload();

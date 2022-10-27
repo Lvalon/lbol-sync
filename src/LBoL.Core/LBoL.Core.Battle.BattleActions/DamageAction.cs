@@ -72,6 +72,10 @@ public sealed class DamageAction : BattleAction
 	public DamageAction(Unit source, IEnumerable<Unit> targets, DamageInfo damageInfo, string gunName = "Instant", GunType gunType = GunType.Single)
 	{
 		Unit[] array = targets.ToArray();
+		if (array.Any((Unit t) => t == null))
+		{
+			throw new ArgumentException("Creating DamageAction with null target");
+		}
 		DealingArgs = new DamageDealingEventArgs
 		{
 			Source = source,

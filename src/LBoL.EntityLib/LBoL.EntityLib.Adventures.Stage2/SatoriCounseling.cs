@@ -38,7 +38,7 @@ public sealed class SatoriCounseling : Adventure
 	[UsedImplicitly]
 	public IEnumerator Library(string description)
 	{
-		Card[] cards = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(new RarityWeightTable(1.5f, 1f, 0f, 0f), OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), 20);
+		Card[] cards = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(new RarityWeightTable(1.5f, 1f, 0f, 0f), OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), 20);
 		SelectCardInteraction interaction = new SelectCardInteraction(1, 1, cards)
 		{
 			CanCancel = false,
@@ -63,7 +63,7 @@ public sealed class SatoriCounseling : Adventure
 		if (array.Length < 1)
 		{
 			Storage.SetValue("$noPill", boolValue: true);
-			Card[] array2 = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyUncommon, OwnerWeightTable.Valid, CardTypeWeightTable.NormalLoot), 1);
+			Card[] array2 = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyUncommon, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), 1);
 			Storage.SetValue("$rarePill", array2[0].Id);
 			Storage.SetValue("$rarePillName", array2[0].Name);
 			List<Card> list = new List<Card>();

@@ -835,7 +835,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		targetSelector.EnableSelector(us, fromWorldPosition);
 	}
 
-	public void CancelTargetSelecting()
+	public void CancelTargetSelecting(bool refreshCards = true)
 	{
 		InteractionStatus status = _status;
 		if (status != InteractionStatus.CardSelected && status != InteractionStatus.CardTargetSelecting && status != InteractionStatus.UsTargetSelecting && status != InteractionStatus.CardUsingConfirming)
@@ -845,7 +845,10 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		status = _status;
 		if (status == InteractionStatus.CardSelected || status == InteractionStatus.CardTargetSelecting || status == InteractionStatus.CardUsingConfirming)
 		{
-			cardUi.RefreshAllCardsEdge();
+			if (refreshCards)
+			{
+				cardUi.RefreshAllCardsEdge();
+			}
 			if (_activeHand != null)
 			{
 				_activeHand.Card.PendingManaUsage = null;
@@ -893,7 +896,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 	{
 		if (_status != InteractionStatus.Normal)
 		{
-			CancelTargetSelecting();
+			CancelTargetSelecting(refreshCards: false);
 		}
 		Battle.WaitingPlayerInput -= OnWaitingPlayerInput;
 		Battle.ActionViewer.Unregister<StartBattleAction>(ViewStartBattle);
@@ -997,7 +1000,10 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 				SubTextKey = "XCostEmptyUsageTips",
 				Icon = MessageIcon.Warning,
 				Buttons = DialogButtons.ConfirmCancel,
-				OnCancel = CancelTargetSelecting,
+				OnCancel = () =>
+				{
+					CancelTargetSelecting();
+				},
 				OnConfirm = InternalConfirmUseCard
 			});
 			Cursor.visible = true;
@@ -1355,7 +1361,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		}
 		else if (source is Exhibit exhibit)
 		{
-			ExhibitWidget exhibitWidget = UiManager.GetPanel<ExhibitBoard>().FindExhibit(exhibit);
+			ExhibitWidget exhibitWidget = UiManager.GetPanel<SystemBoard>().FindExhibit(exhibit);
 			if (exhibitWidget != null)
 			{
 				return exhibitWidget.CenterWorldPosition;

@@ -1,6 +1,10 @@
+using System.Collections.Generic;
 using JetBrains.Annotations;
 using LBoL.Base.Extensions;
 using LBoL.Core;
+using LBoL.Core.Battle;
+using LBoL.Core.Battle.BattleActions;
+using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 
 namespace LBoL.EntityLib.Exhibits.Rare;
@@ -36,6 +40,24 @@ public sealed class GanzhuYao : Exhibit
 			GameRun.SetHpAndMaxHp(num, num);
 			args.CancelBy(this);
 			Counter = 1;
+			if (GameRun.Battle != null)
+			{
+				React(new ApplyStatusEffectAction<Firepower>(Owner, Value2));
+			}
+		}
+	}
+
+	protected override void OnEnterBattle()
+	{
+		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
+	}
+
+	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs args)
+	{
+		if (Counter == 1)
+		{
+			NotifyActivating();
+			yield return new ApplyStatusEffectAction<Firepower>(Owner, Value2);
 		}
 	}
 }

@@ -259,6 +259,8 @@ public class BattleController
 
 	public GameEvent<UnitEventArgs> EnemySpawned { get; } = new GameEvent<UnitEventArgs>();
 
+	public GameEvent<DieEventArgs> EnemyPointGenerating { get; } = new GameEvent<DieEventArgs>();
+
 	public GameEvent<DieEventArgs> EnemyDied { get; } = new GameEvent<DieEventArgs>();
 
 	public GameEvent<UnitEventArgs> EnemyEscaped { get; } = new GameEvent<UnitEventArgs>();
@@ -1126,7 +1128,26 @@ public class BattleController
 		return enemyUnit;
 	}
 
-	internal (int power, int bluePoint) Die(Unit unit, bool isSuicide)
+	internal (int power, int bluePoint, int money) GenerateEnemyPoints(EnemyUnit enemy)
+	{
+		RandomGen gameRunEventRng = GameRun.GameRunEventRng;
+		MinMax powerLoot = enemy.Config.PowerLoot;
+		int num = gameRunEventRng.NextInt(powerLoot.Min, powerLoot.Max) + gameRunEventRng.NextInt(GameRun.ExtraPowerLowerbound, GameRun.ExtraPowerUpperbound);
+		if (enemy.Config.Type == EnemyType.Boss && GameRun.Puzzles.HasFlag(PuzzleFlag.PoorBoss))
+		{
+			num = ((float)num * 0.5f).RoundToInt();
+		}
+		MinMax bluePointLoot = enemy.Config.BluePointLoot;
+		int num2 = gameRunEventRng.NextInt(bluePointLoot.Min, bluePointLoot.Max);
+		if (enemy.HasStatusEffect<MirrorImage>())
+		{
+			num = ((float)num * 0.25f).RoundToInt();
+			num2 = ((float)num2 * 0.25f).RoundToInt();
+		}
+		return (power: num, bluePoint: num2, money: 0);
+	}
+
+	internal void Die(Unit unit, bool isSuicide, int power, int bluePoint, int money)
 	{
 		unit.Die();
 		if (unit is PlayerUnit)
@@ -1136,33 +1157,21 @@ public class BattleController
 				Stats.PlayerSuicide = true;
 			}
 		}
-		else if (unit is EnemyUnit enemyUnit)
+		else if (unit is EnemyUnit)
 		{
-			RandomGen gameRunEventRng = GameRun.GameRunEventRng;
-			MinMax powerLoot = enemyUnit.Config.PowerLoot;
-			int num = gameRunEventRng.NextInt(powerLoot.Min, powerLoot.Max) + gameRunEventRng.NextInt(GameRun.ExtraPowerLowerbound, GameRun.ExtraPowerUpperbound);
-			if (enemyUnit.Config.Type == EnemyType.Boss && GameRun.Puzzles.HasFlag(PuzzleFlag.PoorBoss))
+			if (power > 0)
 			{
-				num = ((float)num * 0.5f).RoundToInt();
+				GameRun.InternalGainPower(power);
 			}
-			MinMax bluePointLoot = enemyUnit.Config.BluePointLoot;
-			int num2 = gameRunEventRng.NextInt(bluePointLoot.Min, bluePointLoot.Max);
-			if (enemyUnit.HasStatusEffect<MirrorImage>())
+			if (bluePoint > 0)
 			{
-				num = ((float)num * 0.25f).RoundToInt();
-				num2 = ((float)num2 * 0.25f).RoundToInt();
+				Stats.BluePoint += bluePoint;
 			}
-			if (num > 0)
+			if (money > 0)
 			{
-				GameRun.InternalGainPower(num);
+				GameRun.InternalGainMoney(money);
 			}
-			if (num2 > 0)
-			{
-				Stats.BluePoint += num2;
-			}
-			return (power: num, bluePoint: num2);
 		}
-		return (power: 0, bluePoint: 0);
 	}
 
 	internal void Escape(EnemyUnit unit)

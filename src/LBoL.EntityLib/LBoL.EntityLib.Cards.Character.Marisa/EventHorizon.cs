@@ -15,6 +15,10 @@ public sealed class EventHorizon : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return BuffAction<Burst>(1);
+		if (Value1 > 0)
+		{
+			yield return BuffAction<TempFirepower>(Value1);
+		}
 		yield return BuffAction<NextTurnLoseGame>();
 	}
 }

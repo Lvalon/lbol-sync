@@ -60,7 +60,8 @@ public sealed class XuanwuRavine : NormalStageBase
 			typeof(HinaCollect),
 			typeof(SatoriCounseling),
 			typeof(RingoEmp),
-			typeof(YachieOppression)
+			typeof(YachieOppression),
+			typeof(ShinmyoumaruForge)
 		};
 	}
 

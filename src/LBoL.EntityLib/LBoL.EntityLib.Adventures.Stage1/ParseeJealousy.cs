@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
@@ -5,50 +6,48 @@ using LBoL.Base.Extensions;
 using LBoL.ConfigData;
 using LBoL.Core;
 using LBoL.Core.Adventures;
-using LBoL.Core.Cards;
 using LBoL.Core.Randoms;
 using LBoL.EntityLib.Cards.Other.Misfortune;
 using Yarn;
 
 namespace LBoL.EntityLib.Adventures.Stage1;
 
+[AdventureInfo(WeighterType = typeof(ParseeJealousyWeighter))]
 public sealed class ParseeJealousy : Adventure
 {
-	private Card card;
+	private class ParseeJealousyWeighter : IAdventureWeighter
+	{
+		public float WeightFor(Type type, GameRunController gameRun)
+		{
+			return (gameRun.Player.Exhibits.Count((Exhibit e) => e.LosableType == ExhibitLosableType.Losable) > 0) ? 1 : 0;
+		}
+	}
 
 	protected override void InitVariables(IVariableStorage storage)
 	{
 		Exhibit exhibit = Stage.RollExhibitInAdventure(new ExhibitWeightTable(new RarityWeightTable(0.5f, 0.33f, 0.17f, 0f), new AppearanceWeightTable(1f, 0f, 1f, 0f)), (ExhibitConfig config) => config.LosableType == ExhibitLosableType.Losable);
 		storage.SetValue("$exhibitPassBy", exhibit.Id);
-		card = GameRun.BaseDeckWithOutUnremovable.Where((Card e) => e.Config.Rarity == Rarity.Rare).SampleOrDefault(GameRun.AdventureRng);
-		if (card != null)
-		{
-			storage.SetValue("$canExchangeCard", boolValue: true);
-			storage.SetValue("$card", card.Id);
-			storage.SetValue("$cardName", card.Name);
-		}
 		Jealousy jealousy = LBoL.Core.Library.CreateCard<Jealousy>();
 		storage.SetValue("$jealousy", jealousy.Id);
 		storage.SetValue("$jealousyName", jealousy.Name);
-	}
-
-	[RuntimeCommand("dropCard", "")]
-	[UsedImplicitly]
-	public void DropCard()
-	{
-		GameRun.RemoveDeckCards(new Card[1] { card }, triggerVisual: true);
 	}
 
 	[RuntimeCommand("getExhibit", "")]
 	[UsedImplicitly]
 	public void GetExhibit()
 	{
-		Exhibit exhibit = GameRun.Player.Exhibits.Where((Exhibit e) => e.LosableType == ExhibitLosableType.Losable).SampleOrDefault(GameRun.AdventureRng);
-		if (exhibit != null)
+		Exhibit[] array = GameRun.Player.Exhibits.Where((Exhibit e) => e.LosableType == ExhibitLosableType.Losable).SampleManyOrAll(2, GameRun.AdventureRng);
+		if (array[0] != null)
 		{
 			Storage.SetValue("$canExchangeExhibit", boolValue: true);
-			Storage.SetValue("$exhibit", exhibit.Id);
-			Storage.SetValue("$exhibitName", exhibit.Name);
+			Storage.SetValue("$exhibit", array[0].Id);
+			Storage.SetValue("$exhibitName", array[0].Name);
+		}
+		if (array[1] != null)
+		{
+			Storage.SetValue("$canExchangeExhibit2", boolValue: true);
+			Storage.SetValue("$exhibit2", array[1].Id);
+			Storage.SetValue("$exhibit2Name", array[1].Name);
 		}
 	}
 }

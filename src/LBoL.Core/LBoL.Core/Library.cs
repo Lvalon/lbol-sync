@@ -84,37 +84,33 @@ public static class Library
 		}), UniTask.RunOnThreadPool(() =>
 		{
 			RegisterTypes<Adventure>(asmTable);
+		}), UniTask.RunOnThreadPool(() =>
+		{
+			RegisterTypes<JadeBox>(asmTable);
 		}));
-		Dictionary<Type, IExhibitWeighter> dictionary = new Dictionary<Type, IExhibitWeighter>();
 		_exhibitWeighterTable = new Dictionary<Type, IExhibitWeighter>();
 		foreach (Type allType in TypeFactory<Exhibit>.AllTypes)
 		{
-			ExhibitInfoAttribute customAttribute = allType.GetCustomAttribute<ExhibitInfoAttribute>();
+			IExhibitWeighter exhibitWeighter = allType.GetCustomAttribute<ExhibitInfoAttribute>()?.CreateWeighter();
+			if (exhibitWeighter != null)
+			{
+				_exhibitWeighterTable.Add(allType, exhibitWeighter);
+			}
+		}
+		Dictionary<Type, IAdventureWeighter> dictionary = new Dictionary<Type, IAdventureWeighter>();
+		_adventureWeighterTable = new Dictionary<Type, IAdventureWeighter>();
+		foreach (Type allType2 in TypeFactory<Adventure>.AllTypes)
+		{
+			AdventureInfoAttribute customAttribute = allType2.GetCustomAttribute<AdventureInfoAttribute>();
 			if ((object)customAttribute?.WeighterType != null)
 			{
 				Type weighterType = customAttribute.WeighterType;
 				if (!dictionary.TryGetValue(weighterType, out var value))
 				{
-					value = (IExhibitWeighter)Activator.CreateInstance(weighterType);
+					value = (IAdventureWeighter)Activator.CreateInstance(weighterType);
 					dictionary.Add(weighterType, value);
 				}
-				_exhibitWeighterTable.Add(allType, value);
-			}
-		}
-		Dictionary<Type, IAdventureWeighter> dictionary2 = new Dictionary<Type, IAdventureWeighter>();
-		_adventureWeighterTable = new Dictionary<Type, IAdventureWeighter>();
-		foreach (Type allType2 in TypeFactory<Adventure>.AllTypes)
-		{
-			AdventureInfoAttribute customAttribute2 = allType2.GetCustomAttribute<AdventureInfoAttribute>();
-			if ((object)customAttribute2?.WeighterType != null)
-			{
-				Type weighterType2 = customAttribute2.WeighterType;
-				if (!dictionary2.TryGetValue(weighterType2, out var value2))
-				{
-					value2 = (IAdventureWeighter)Activator.CreateInstance(weighterType2);
-					dictionary2.Add(weighterType2, value2);
-				}
-				_adventureWeighterTable.Add(allType2, value2);
+				_adventureWeighterTable.Add(allType2, value);
 			}
 		}
 		_registered = true;
@@ -262,6 +258,26 @@ public static class Library
 	public static Exhibit TryCreateExhibit(string name)
 	{
 		return TypeFactory<Exhibit>.TryCreateInstance(name);
+	}
+
+	public static T CreateJadeBox<T>() where T : JadeBox
+	{
+		return TypeFactory<JadeBox>.CreateInstance<T>();
+	}
+
+	public static JadeBox CreateJadeBox(Type jadeBoxType)
+	{
+		return TypeFactory<JadeBox>.CreateInstance(jadeBoxType);
+	}
+
+	public static JadeBox CreateJadeBox(string name)
+	{
+		return TypeFactory<JadeBox>.CreateInstance(name);
+	}
+
+	public static JadeBox TryCreateJadeBox(string name)
+	{
+		return TypeFactory<JadeBox>.TryCreateInstance(name);
 	}
 
 	public static T CreatePlayerUnit<T>() where T : PlayerUnit
@@ -427,7 +443,7 @@ public static class Library
 
 	public static async UniTask ReloadLocalizationsAsync()
 	{
-		await UniTask.WhenAll(TypeFactory<Stage>.ReloadLocalizationTableAsync(), TypeFactory<Card>.ReloadLocalizationTableAsync(), TypeFactory<UltimateSkill>.ReloadLocalizationTableAsync(), TypeFactory<PlayerUnit>.ReloadLocalizationTableAsync(), TypeFactory<EnemyUnit>.ReloadLocalizationTableAsync(), TypeFactory<StatusEffect>.ReloadLocalizationTableAsync(), TypeFactory<Exhibit>.ReloadLocalizationTableAsync(), TypeFactory<GapOption>.ReloadLocalizationTableAsync(), TypeFactory<Intention>.ReloadLocalizationTableAsync(), TypeFactory<Adventure>.ReloadLocalizationTableAsync());
+		await UniTask.WhenAll(TypeFactory<Stage>.ReloadLocalizationTableAsync(), TypeFactory<Card>.ReloadLocalizationTableAsync(), TypeFactory<UltimateSkill>.ReloadLocalizationTableAsync(), TypeFactory<PlayerUnit>.ReloadLocalizationTableAsync(), TypeFactory<EnemyUnit>.ReloadLocalizationTableAsync(), TypeFactory<StatusEffect>.ReloadLocalizationTableAsync(), TypeFactory<Exhibit>.ReloadLocalizationTableAsync(), TypeFactory<GapOption>.ReloadLocalizationTableAsync(), TypeFactory<Intention>.ReloadLocalizationTableAsync(), TypeFactory<Adventure>.ReloadLocalizationTableAsync(), TypeFactory<JadeBox>.ReloadLocalizationTableAsync());
 	}
 
 	public static PlayerUnit[] GetSelectablePlayers()
@@ -519,6 +535,14 @@ public static class Library
 	public static IEnumerable<Type> EnumerateAdventureTypes()
 	{
 		return TypeFactory<Adventure>.AllTypes;
+	}
+
+	public static IEnumerable<(Type, JadeBoxConfig)> EnumerateJadeBoxTypes()
+	{
+		foreach (Type allType in TypeFactory<JadeBox>.AllTypes)
+		{
+			yield return (allType, JadeBoxConfig.FromId(allType.Name));
+		}
 	}
 
 	internal static IEnumerable<IDisplayWord> InternalEnumerateDisplayWords(GameRunController gameRun, Keyword keyword, IEnumerable<string> initEffects, bool verbose, Keyword? exceptKeywords = null)

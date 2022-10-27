@@ -1,5 +1,4 @@
 using JetBrains.Annotations;
-using LBoL.Base;
 using LBoL.Core.Units;
 
 namespace LBoL.Core.StatusEffects;
@@ -7,17 +6,6 @@ namespace LBoL.Core.StatusEffects;
 [UsedImplicitly]
 public sealed class BurstUpgrade : StatusEffect
 {
-	private string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
-
-	protected override string GetBaseDescription()
-	{
-		if (Limit != 1)
-		{
-			return base.GetBaseDescription();
-		}
-		return ExtraDescription;
-	}
-
 	protected override void OnAdded(Unit unit)
 	{
 		SetBurst();
@@ -43,7 +31,6 @@ public sealed class BurstUpgrade : StatusEffect
 		{
 			NotifyActivating();
 			statusEffect.DamageRate = 3;
-			statusEffect.Mana = ManaGroup.Philosophies((Limit == 1) ? 3 : 2);
 		}
 	}
 
@@ -53,7 +40,6 @@ public sealed class BurstUpgrade : StatusEffect
 		{
 			NotifyActivating();
 			burst.DamageRate = 3;
-			burst.Mana = ManaGroup.Philosophies((Limit == 1) ? 3 : 2);
 		}
 	}
 
@@ -63,7 +49,6 @@ public sealed class BurstUpgrade : StatusEffect
 		if (statusEffect != null)
 		{
 			statusEffect.DamageRate = 2;
-			statusEffect.Mana = ManaGroup.Philosophies(2);
 		}
 	}
 

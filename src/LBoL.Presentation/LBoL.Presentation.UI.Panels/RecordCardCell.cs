@@ -85,7 +85,7 @@ public sealed class RecordCardCell : MonoBehaviour, ICardTooltipSource, IPointer
 
 	public void OnPointerEnter(PointerEventData eventData)
 	{
-		_tooltipId = TooltipsLayer.ShowCardSelf(this);
+		_tooltipId = TooltipsLayer.ShowCard(this, showSelfInstead: true);
 	}
 
 	public void OnPointerExit(PointerEventData eventData)

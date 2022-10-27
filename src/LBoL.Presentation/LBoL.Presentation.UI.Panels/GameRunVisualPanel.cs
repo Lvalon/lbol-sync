@@ -8,6 +8,7 @@ using LBoL.ConfigData;
 using LBoL.Core;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
+using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using UnityEngine;
 using UnityEngine.UI;
@@ -100,6 +101,10 @@ public class GameRunVisualPanel : UiPanel
 				widget = UnityEngine.Object.Instantiate(cardPrefab, parent);
 				widget.Card = item;
 			}
+			if (widget.TryGetComponent<ShowingCard>(out var component))
+			{
+				component.enabled = false;
+			}
 			Transform target = widget.transform;
 			GameObject gameObject = UnityEngine.Object.Instantiate(cardFlyTrail, parent);
 			AudioManager.PlayUi("CardFly");
@@ -115,6 +120,10 @@ public class GameRunVisualPanel : UiPanel
 					.SetLoops(2, LoopType.Yoyo))
 				.Join(gameObject.transform.DOLocalMoveY(num2, 0.2f).SetEase(Ease.OutSine).SetRelative(isRelative: true)
 					.SetLoops(2, LoopType.Yoyo))
+				.AppendCallback(() =>
+				{
+					ImageBlink(_deckButton.image);
+				})
 				.AppendInterval(2f)
 				.AppendCallback(() =>
 				{
@@ -123,7 +132,6 @@ public class GameRunVisualPanel : UiPanel
 				.SetUpdate(isIndependentUpdate: true)
 				.SetLink(base.gameObject);
 		}
-		ImageBlink(_deckButton.image);
 	}
 
 	public void DebugCardFly(int count)

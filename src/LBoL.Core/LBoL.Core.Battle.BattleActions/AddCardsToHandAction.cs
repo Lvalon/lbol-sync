@@ -27,11 +27,12 @@ public class AddCardsToHandAction : SimpleEventBattleAction<CardsEventArgs>
 	protected override void MainPhase()
 	{
 		List<Card> list = new List<Card>();
-		foreach (Card item in Args.Cards.Reverse())
+		Card[] cards = Args.Cards;
+		foreach (Card card in cards)
 		{
-			if (Battle.AddCardToHand(item) == CancelCause.None)
+			if (Battle.AddCardToHand(card) == CancelCause.None)
 			{
-				list.Add(item);
+				list.Add(card);
 			}
 		}
 		if (!list.SequenceEqual(Args.Cards))

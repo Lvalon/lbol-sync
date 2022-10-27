@@ -106,7 +106,7 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 
 	private const float FlipInterval = 0.05f;
 
-	public override PanelLayer Layer { get; } = PanelLayer.Top;
+	public override PanelLayer Layer => PanelLayer.Top;
 
 	public Vector3 AbandonPos => abandon.transform.position;
 
@@ -319,6 +319,7 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 		selectCardRoot.GetComponent<CanvasGroup>().DOFade(1f, 0.2f).From(0f)
 			.SetEase(Ease.OutCubic)
 			.SetUpdate(isIndependentUpdate: true);
+		abandonButton.interactable = true;
 		List<Card> list = rewardWidget.StationReward.Cards;
 		int total = list.Count;
 		if (total > 5)
@@ -430,6 +431,7 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 							_bufferedCardWidget = widget2;
 							UnityEngine.Object.Destroy(cardInShowPile);
 							station.AcquireCardReward(rewardWidget.StationReward, widget2.Card);
+							abandonButton.interactable = false;
 							foreach (CardWidget item3 in widgets)
 							{
 								item3.gameObject.GetComponent<Button>().enabled = false;
@@ -449,7 +451,7 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 		abandonButton.onClick.RemoveAllListeners();
 		abandonButton.onClick.AddListener(() =>
 		{
-			CardSelectAbandon(rewardWidget);
+			CardSelectAbandon(rewardWidget, widgets);
 		});
 		abandonMoney.text = string.Format(_abandonMoneyString, GameRun.RewardCardAbandonMoney);
 		if (GameRun != null && GameRun.Player.HasExhibit<XiaorenWan>())
@@ -477,9 +479,13 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 		};
 	}
 
-	private void CardSelectAbandon(RewardWidget rewardWidget)
+	private void CardSelectAbandon(RewardWidget rewardWidget, List<CardWidget> cardWidgets)
 	{
 		_rewardWidgets.Remove(rewardWidget);
+		foreach (CardWidget cardWidget in cardWidgets)
+		{
+			cardWidget.gameObject.GetComponent<Button>().enabled = false;
+		}
 		Singleton<GameMaster>.Instance.CurrentGameRun.AbandonReward(rewardWidget.StationReward);
 		UnityEngine.Object.Destroy(rewardWidget.gameObject);
 		CardSelectReturn();

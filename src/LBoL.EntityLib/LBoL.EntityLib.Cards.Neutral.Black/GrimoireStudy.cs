@@ -3,7 +3,9 @@ using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
+using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
+using LBoL.EntityLib.Cards.Neutral.NoColor;
 using LBoL.EntityLib.StatusEffects.Neutral.Black;
 
 namespace LBoL.EntityLib.Cards.Neutral.Black;
@@ -21,6 +23,10 @@ public sealed class GrimoireStudy : Card
 		if (Value1 > 0)
 		{
 			yield return SacrificeAction(Value1);
+		}
+		if (IsUpgraded)
+		{
+			yield return new AddCardsToHandAction(Library.CreateCard<PManaCard>());
 		}
 		int num = SynergyAmount(consumingMana, ManaColor.Any);
 		if (num > 0)

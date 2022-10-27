@@ -21,7 +21,7 @@ public sealed class SakuyaW : ShiningExhibit
 		if (Battle.Player.TurnCounter == 1)
 		{
 			List<Card> list = new List<Card>();
-			list.AddRange(Library.CreateCards<Knife>(Value1));
+			list.AddRange(Library.CreateCards<Knife>(Value1, upgraded: true));
 			yield return new AddCardsToHandAction(list);
 		}
 	}

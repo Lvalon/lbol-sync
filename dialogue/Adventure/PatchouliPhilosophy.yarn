@@ -10,7 +10,7 @@ It seems Patchouli is studying these magical light jades. #line:03b4cbd
 <<lEnemyName Patchouli>>
 "Well, So and So ......" #line:06ad387
 <<lEnemyName Patchouli>>
-"What a coincidence, {getPlayerName("cs")}. I can help you adjust your affinity to these light jades.\n(A qualified subject for practicing.) #line:0b23fed
+"What a coincidence, {getPlayerShortName()}. I can help you adjust your affinity to these light jades.\n(A qualified subject for practicing.) #line:0b23fed
 <<varLine desc>>
 Choose a monocolor base mana, and convert it into a Chromatic mana. #line:07acb35
 -> 【Accept】{$desc}. #line:01cdad3
@@ -18,7 +18,7 @@ Choose a monocolor base mana, and convert it into a Chromatic mana. #line:07acb3
     "So, which magical light jade you'd like to choose as the material?" #line:013e396
     <<convert {escape($desc)}>>
     <<uiSound MoonP>>
-    {getPlayerName("c")} does feel that she can easily channel a powerful stream of mana. #line:0fb491d
+    {getPlayerName()} does feel that she can easily channel a powerful stream of mana. #line:0fb491d
     <<if getPlayerId() == "Sakuya">>
         <<lPlayerName>>
         "Thanks a lot, do you want me to stop by and buy some tea?" #line:0e78dc7

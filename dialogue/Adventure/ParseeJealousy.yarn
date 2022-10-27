@@ -2,28 +2,28 @@
 // <<declare $exhibitPassBy = "">>
 // <<declare $exhibit = "">>
 // <<declare $exhibitName = "">>
-// <<declare $card = "">>
-// <<declare $cardName = "">>
+// <<declare $exhibit2 = "">>
+// <<declare $exhibit2Name = "">>
 // <<declare $jealousy = "">>
 // <<declare $jealousyName = "">>
 // <<declare $option1 = "">>
 // <<declare $option2 = "">>
 // <<declare $canExchangeExhibit = false>>
-// <<declare $canExchangeCard = false>>
+// <<declare $canExchangeExhibit2 = false>>
 
 title: Main
 ---
 <<setAdventureImage "">>
-{getPlayerName("c")} sees an exhibit floating in the water. Fish for it? #line:0340a4c
+{getPlayerName()} sees an exhibit floating in the water. Fish it out? #line:0340a4c
 <<optionRandomExhibit 1 {$exhibitPassBy}>>
--> 【Fishing】Get exhibit：|{0}|. #line:0557dad
+-> \[Take it] Gain a random exhibit. #line:0557dad
     <<gainExhibit {$exhibitPassBy}>>
     <<getExhibit>>
-    Fishy rumblings coming from the bamboo forest ...… #line:0dc3dde
+    A suspicious sound comes from the bamboo forest… #line:0dc3dde
     <<jump Pick>>
--> 【Ignore】Nothing happens #line:0c4a8da
+-> \[Ignore] Nothing happens. #line:0c4a8da
     <<lPlayerName>>
-    "Who is staring at me...... " #line:0b63278
+    "Why do I feel like I'm being watched..." #line:0b63278
 ===
 
 title: Pick
@@ -31,46 +31,46 @@ title: Pick
 <<if $canExchangeExhibit>>
     <<optionExhibit 1 {$exhibit}>>
     <<varLine option1>>
-    【Hand It over】Lose exhibit |{$exhibitName}|. #line:0bbc877
+    \[Give An Exhibit] Lose exhibit |{$exhibitName}|. #line:0bbc877
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
-    【Invalid】Insufficient exhibits. #line:0eb1ea2
+    \[Invalid] Insufficient exhibits. #line:0eb1ea2
 <<endif>>
-<<if $canExchangeCard>>
-    <<optionCard 2 {$card}>>
+<<if $canExchangeExhibit2>>
+    <<optionExhibit 2 {$exhibit2}>>
     <<varLine option2>>
-    【Give a Card】Lose card |{$cardName}|. #line:0724a11
+    \[Give Another Exhibit] Lose exhibit |{$exhibit2Name}|. #line:0724a11
 <<else>>
     <<optionActive 2 false>>
     <<varLine option2>>
-    【Invalid】No rare cards. #line:0f2d695
+    \[Invalid] Insufficient exhibits. #line:0f2d695
 <<endif>>
 <<optionCard 3 {$jealousy}>>
 <<crossfadeAdventureImage "Show" 0.5>>
 <<enemyTitle Parsee>>
 <<lEnemyName Parsee>>
-"Why is it so easy for people except me to find exhibits? I'm so jealous." #line:00e3d78
+“Why does everyone find exhibits so easily? It really makes me jealous.” #line:00e3d78
 <<lEnemyName Parsee>>
-"I'll curse you for meeting all the weak exhibits tonight!" #line:028b07c
+"I'll place a curse on you! You'll only find bad exhibits tonight!" #line:028b07c
 -> {$option1} #line:0f9fdb8
     <<lPlayerName>>
-    "Nono, I have no better use for |{$exhibitName}|. Let me just give it to you." #line:0eea103
+    "Hold on, I have no use for this |{$exhibitName}|, you can have it." #line:0eea103
     <<loseExhibit {$exhibit}>>
     <<crossfadeAdventureImage "Hate" 0.2>>
     <<lEnemyName Parsee>>
-    "How can you be so generous? It just makes me jealous-" #line:094a004
+    “How can you be so charitable?! Your generosity is really making me jealous——” #line:094a004
 -> {$option2} #line:0d7d127
     <<lEnemyName Parsee>>
-    "Woo you're offering me the eye-catching |{$cardName}|? I accept it as an apology." #line:0d0c814
+    "You'd give me that accursed |{$exhibit2Name}|? Consider yourself forgiven then~" #line:0d0c814
     <<lPlayerName>>
-    "Well you certainly catch it with your green eyes." #line:0d2e77f
-    <<dropCard>>
--> 【Give Nothing】Gain curse：|{$jealousyName}| #line:03c49f5
+    "Phew, okay. But aren't your eyes green?" #line:0d2e77f
+    <<loseExhibit {$exhibit2}>>
+-> \[Give nothing] Gain curse: |{$jealousyName}| #line:03c49f5
     <<lPlayerName>>
-    "All what I saw belong to me~" #line:0b15c0b
+    “Finders keepers~” #line:0b15c0b
     <<crossfadeAdventureImage "Hate" 0.2>>
     <<lEnemyName Parsee>>
-    "Such shamelessness is making me jealous......just you wait in the Dead of Night!" #line:092a6ef
+    “Such shamelessness is really making me jealous... just you wait until the dead of night!” #line:092a6ef
     <<gainCards {$jealousy}>>
 ===

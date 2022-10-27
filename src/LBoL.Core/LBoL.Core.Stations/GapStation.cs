@@ -12,8 +12,6 @@ public sealed class GapStation : Station
 
 	public List<GapOption> GapOptions { get; } = new List<GapOption>();
 
-	public List<GapDialogSource> Dialogs { get; } = new List<GapDialogSource>();
-
 	protected internal override void OnEnter()
 	{
 		Status = StationStatus.Rest;

@@ -1,6 +1,7 @@
 // Declared variables (initial values):
 // <<declare $color = "">>
 // <<declare $desc = "">>
+// <<declare $colorName = "">>
 
 title: Main
 ---
@@ -15,7 +16,23 @@ Select one base mana and convert it into two colorless mana. #line:0833aaf
 -> 【Accept】{$desc} #line:0a3fe27
     <<convert {escape($desc)}>>
     <<sfx MoonC>>
-    {getPlayerName("c")} feels her mana of [select value={$color} W="White" U="Blue" B="Black" R="Red" G="Green" /] has been purified. #line:04cb1b4
+    <<if $color == "W">>
+        <<varLine colorName>>
+        (no English text) #line:0318a06
+    <<elseif $color == "U">>
+        <<varLine colorName>>
+        (no English text) #line:02e01ce
+    <<elseif $color == "B">>
+        <<varLine colorName>>
+        (no English text) #line:047321a
+    <<elseif $color == "R">>
+        <<varLine colorName>>
+        (no English text) #line:04a650c
+    <<else>>
+        <<varLine colorName>>
+        (no English text) #line:0fb192d
+    <<endif>>
+    {getPlayerName()} feels her mana of [select value={$colorName} W="White" U="Blue" B="Black" R="Red" G="Green" /] has been purified. #line:04cb1b4
 -> 【Refuse】Nothing happens. #line:04e31e3
     <<if getPlayerId() == "Reimu">>
         <<lPlayerName>>

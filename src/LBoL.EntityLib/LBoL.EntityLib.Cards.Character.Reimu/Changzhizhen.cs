@@ -19,11 +19,12 @@ public sealed class Changzhizhen : Card
 	{
 		if (!Battle.BattleShouldEnd)
 		{
-			EnemyUnit enemyUnit = Battle.EnemyGroup.Alives.SampleOrDefault(Battle.GameRun.BattleRng);
-			if (enemyUnit != null)
+			EnemyUnit randomEnemy = Battle.EnemyGroup.Alives.SampleOrDefault(Battle.GameRun.BattleRng);
+			if (randomEnemy != null)
 			{
 				NotifyActivating();
-				yield return new DamageAction(Battle.Player, enemyUnit, DamageInfo.Reaction(Value1));
+				yield return PerformAction.Effect(randomEnemy, "Changzhi", 0f, "ReimuBoundaryHit");
+				yield return new DamageAction(Battle.Player, randomEnemy, DamageInfo.Reaction(Value1));
 			}
 		}
 	}

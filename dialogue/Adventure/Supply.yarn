@@ -27,7 +27,7 @@ title: Main
     <<setAdventureImage "/StartBlue" 1>>
 <<endif>>
 <<varLine hasSeenBag>>
-(no English text) #line:0cd13d8
+HasSeenBag #line:0cd13d8
 <<if $FlagA>>
     <<varLine optionA>>
     【This】Gain |{$exhibitAName}|. #line:0ddbdec
@@ -52,14 +52,12 @@ title: Main
     <<noWait>>
 <<endif>>
 <<lEnemyName Reisen>>
-"It's been hard work, master asked me to bring some supplies for you."\n\nPick an |exhibit|. #line:032ca60
+"You've worked hard. Master asked me to bring some supplies for you." #line:032ca60
 <<if !hasGameRunFlag($hasSeenBag)>>
     <<if $bothFlag>>
-        <<lEnemyName Reisen>>
-        (no English text) #line:072efd0
         <<noWait>>
         <<lEnemyName Reisen>>
-        (no English text) #line:0fecb08
+        "I see you can take one more exhibit with your handbag."\n(Good, save me from carrying exhibits that no one wants at all.) #line:072efd0
         <<setGameRunFlag {escape($hasSeenBag)}>>
     <<endif>>
 <<endif>>
@@ -79,15 +77,15 @@ title: Main
 <<varLine Yes5Dialogue>>
 "Haha, being busy lately."\n(For I am responsible for the sanitation of Eientei as the only middle manager......) #line:0191c2b
 <<varLine No1Dialogue>>
-"Indeed, that's a relief to have Miss {getPlayerName("cs")} here."\n(Good indeed, less financial expenditure this quarter.) #line:0572e10
+"Indeed, that's a relief to have Miss {getPlayerShortName()} here."\n(Good indeed, less financial expenditure this quarter.) #line:0572e10
 <<varLine No2Dialogue>>
-"You're so reliable, {getPlayerName("cs")}."\n(No salary and no travel expenses - a really reliable office lady huh.) #line:05fd0a6
+"You're so reliable, {getPlayerShortName()}."\n(No salary and no travel expenses - a really reliable office lady huh.) #line:05fd0a6
 <<varLine No3Dialogue>>
-"Hm, Eientei be will very happy to see you on board, {getPlayerName("cs")}."\n(I will send you an offer when you find the Lost Branch!) #line:0b31f0d
+"Hm, Eientei be will very happy to see you on board, {getPlayerShortName()}."\n(I will send you an offer when you find the Lost Branch!) #line:0b31f0d
 <<varLine No4Dialogue>>
-"Miss {getPlayerName("cs")} is really efficient."\n(I can use the undelivered exhibits to balance the account of the 'Circle Fit' princess recently purchased. ) #line:04cdec6
+"Miss {getPlayerShortName()} is really efficient."\n(I can use the undelivered exhibits to balance the account of the 'Circle Fit' princess recently purchased. ) #line:04cdec6
 <<varLine No5Dialogue>>
-"Classic {getPlayerName("cs")}, so professional!"\n(I need to hurry back home to watch the latest series 'Alice in Shanghai'!) #line:0b66fe1
+"Classic {getPlayerShortName()}, so professional!"\n(I need to hurry back home to watch the latest series 'Alice in Shanghai'!) #line:0b66fe1
 <<getDialogues>>
 -> {$optionA} #line:09e131e
     <<gainExhibit {$exhibitA}>>

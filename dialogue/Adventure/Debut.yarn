@@ -2,11 +2,15 @@
 // <<declare $power = 0>>
 // <<declare $maxHp = 0>>
 // <<declare $money = 0>>
+// <<declare $allMoney = 0>>
 // <<declare $uncommonCard1 = "">>
 // <<declare $uncommonCard2 = "">>
 // <<declare $uncommonCard3 = "">>
 // <<declare $rareCard = "">>
 // <<declare $exhibit = "">>
+// <<declare $cardsMorph1 = "">>
+// <<declare $cardsMorph2 = "">>
+// <<declare $rareExhibit = "">>
 // <<declare $bonusNo1 = 0>>
 // <<declare $bonusNo2 = 0>>
 // <<declare $bonusOption1 = "">>
@@ -16,25 +20,32 @@
 // <<declare $option3Dialogue = "">>
 // <<declare $tip1Uncommon = 0>>
 // <<declare $tip2Rare = 0>>
+// <<declare $tip4Exhibit = 0>>
+// <<declare $tip5Transform = 0>>
 // <<declare $removeMessage = "">>
+// <<declare $transformMessage = "">>
 // <<declare $bonusTarget1 = "">>
 // <<declare $bonusTarget2 = "">>
 
 title: Main
 ---
 <<lEnemyName Eirin>>
-"{getPlayerName("cs")}, I will give you a hand." #line:086791d
+"{getPlayerShortName()}, I will give you a hand." #line:086791d
 <<varLine option1Source>>
 【Recall】From 3 random Uncommon cards, choose one to add to the deck. #line:05100b8
 <<varLine option2Source>>
 【Enlightenment】Add a random Rare card to the deck. #line:097011d
 <<varLine option3Source>>
-【Carefree】Choose two cards from the deck to remove. #line:0b72af3
+【Carefree】Choose a card from the deck to remove. #line:0b72af3
+<<varLine option4Source>>
+【Service】Lose all money, gain a random rare exhibit. #line:02cfa2c
+<<varLine option5Source>>
+【Change】Choose a card from the deck to transform. #line:067ea40
 <<rollBonus>>
+<<noWait>>
+<<lEnemyName Eirin>>
+<line-height=125%>"Feel free to take what you need."\nChoose one |Advantage| (Passing the Bamboo Forest will bring additional options). #line:06f5f1b
 <<if hasClearBonus()>>
-    <<noWait>>
-    <<lEnemyName Eirin>>
-    "Feel free to take what you need."\n\nChoose one |Advantage| (Passing the Bamboo Forest brings additional options). #line:06f5f1b
     <<optionRandomExhibit 2 {$exhibit}>>
     <<optionTooltip 2 "Explain.Title" "Explain.LoseShinning">>
     <<if $tip1Uncommon > 2>>
@@ -45,32 +56,35 @@ title: Main
     <<if $tip2Rare > 2>>
         <<optionRandomCard {$tip2Rare} {$rareCard}>>
     <<endif>>
+    <<if $tip4Exhibit > 2>>
+        <<optionRandomExhibit {$tip4Exhibit} {$rareExhibit}>>
+    <<endif>>
+    <<if $tip5Transform > 2>>
+        <<optionRandomCard {$tip5Transform} {$cardsMorph1}>>
+    <<endif>>
     -> 【Sponsorship】Gain {$money} <sprite="Point" name="Gold">. #line:01d41f9
         <<gainMoney {$money}>>
         <<if getPlayerId() == "Reimu">>
-            {getPlayerName("c")} obtains {$money} <sprite="Point" name="Gold">, and she carefully put the huge sum of money into her skirt pocket. #line:04837e2
+            {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">, and she carefully put the huge sum of money into her skirt pocket. #line:04837e2
         <<else>>
-            {getPlayerName("c")} obtains {$money} <sprite="Point" name="Gold">. #line:0a3f30d
+            {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">. #line:0a3f30d
         <<endif>>
         <<jump TakePill>>
     -> 【Swap】Lose starting exhibit and gain a random Legendary exhibit. #line:0d1b88b
         <<exchangeExhibit>>
-        {getPlayerName("c")} thinks this exhibit is quite good. #line:0921650
+        {getPlayerName()} thinks this exhibit is quite good. #line:0921650
         <<jump TakePill>>
     -> {$bonusOption1} #line:068b5ea
         <<jump {$bonusTarget1}>>
     -> {$bonusOption2} #line:0417847
         <<jump {$bonusTarget2}>>
 <<else>>
-    <<noWait>>
-    <<lEnemyName Eirin>>
-    "Feel free to take what you need."\n\nChoose one |Advantage| (Passing the Bamboo Forest brings additional options). #line:047546a
     -> 【Sponsorship】Gain {$money} <sprite="Point" name="Gold">. #line:01e74a4
         <<gainMoney {$money}>>
         <<if getPlayerId() == "Reimu">>
-            {getPlayerName("c")} obtains {$money} <sprite="Point" name="Gold">, and she carefully put the huge sum of money into her skirt pocket. #line:02d60a8
+            {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">, and she carefully put the huge sum of money into her skirt pocket. #line:02d60a8
         <<else>>
-            {getPlayerName("c")} obtains {$money} <sprite="Point" name="Gold">. #line:0a756e0
+            {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">. #line:0a756e0
         <<endif>>
         <<jump TakePill>>
 <<endif>>
@@ -81,14 +95,14 @@ title: Main
 title: Bonus1
 ---
 <<selectCards {$uncommonCard1} {$uncommonCard2} {$uncommonCard3}>>
-{getPlayerName("c")} tries to recall who made suspicious movements at the exhibition. #line:0c64843
+{getPlayerName()} tries to recall who made suspicious movements at the exhibition. #line:0c64843
 <<jump TakePill>>
 ===
 
 title: Bonus2
 ---
 <<gainCards {$rareCard}>>
-{getPlayerName("c")} chooses a direction by intuition. #line:05279de
+{getPlayerName()} chooses a direction by intuition. #line:05279de
 <<jump TakePill>>
 ===
 
@@ -96,8 +110,32 @@ title: Bonus3
 ---
 <<varLine removeMessage>>
 Remove two cards from deck. #line:08f2af3
-<<removeDeckCards {escape($removeMessage)} 2 2>>
-{getPlayerName("c")} feels less burdened. #line:0e0dfcd
+<<removeDeckCards {escape($removeMessage)} 1 1>>
+{getPlayerName()} feels less burdened. #line:0e0dfcd
+<<jump TakePill>>
+===
+
+title: Bonus4
+---
+<<lEnemyName Eirin>>
+"Want one more exhibit? That will cost you." #line:0ed5756
+<<if getPlayerId() == "Reimu">>
+    {getPlayerName()} hands over all her money with trembling hands. #line:0709f5e
+<<else>>
+    {getPlayerName()} hands over all her money. #line:071daf8
+<<endif>>
+<<consumeMoney {$allMoney}>>
+<<gainExhibit {$rareExhibit}>>
+<<jump TakePill>>
+===
+
+title: Bonus5
+---
+<<varLine transformMessage>>
+Choose two cards from the deck to transform. #line:0690705
+<<removeDeckCards {escape($transformMessage)} 1 1>>
+{getPlayerName()} feels she has changed. #line:083db87
+<<gainCards {$cardsMorph1} {$cardsMorph2}>>
 <<jump TakePill>>
 ===
 
@@ -107,10 +145,10 @@ title: TakePill
 "Here is the medicine I have carefully prepared."\n\nTake a |Pill|. #line:0e0ea19
 -> 【The Red Pill】Gain  {$power} <sprite="Point" name="Power">. #line:045177b
     <<gainPower {$power}>>
-    {getPlayerName("c")} feels powerful. #line:07c5e2f
+    {getPlayerName()} feels powerful. #line:07c5e2f
 -> 【The Blue Pill】Gain {$maxHp} maximum life. #line:0a8b17e
     <<gainMaxHp {$maxHp} false>>
-    {getPlayerName("c")} feels refreshed. #line:03568f9
+    {getPlayerName()} feels refreshed. #line:03568f9
 <<if isEasy()>>
     <<noWait>>
     <<lEnemyName Kaguya>>

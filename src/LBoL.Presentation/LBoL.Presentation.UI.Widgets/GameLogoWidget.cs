@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace LBoL.Presentation.UI.Widgets;
 
@@ -27,6 +26,9 @@ public class GameLogoWidget : MonoBehaviour
 	private float speed;
 
 	[SerializeField]
+	private LogoOrbWidget orbTemplate;
+
+	[SerializeField]
 	private List<Sprite> orbSprites;
 
 	[SerializeField]
@@ -35,65 +37,69 @@ public class GameLogoWidget : MonoBehaviour
 	[SerializeField]
 	private List<GameObject> orbParticles;
 
-	private readonly List<Transform> _orbTransList = new List<Transform>();
-
 	private float _phase;
 
 	private readonly bool[] _front = new bool[5];
 
-	private readonly List<GameObject> borderList = new List<GameObject>(5);
+	private readonly List<Transform> orbImageTransList = new List<Transform>();
+
+	private readonly List<Transform> borderTransList = new List<Transform>();
+
+	private bool Updating { get; set; }
 
 	private void Start()
 	{
 		for (int i = 0; i < 5; i++)
 		{
 			_front[i] = IsFront(i * 72);
-			GameObject gameObject = UnityEngine.Object.Instantiate(orbParticles[i], _front[i] ? effectFront : effectBack);
-			GameObject gameObject2 = new GameObject("LogoOrb" + i);
-			gameObject2.transform.SetParent(gameObject.transform, worldPositionStays: false);
-			gameObject2.AddComponent<Image>().sprite = orbSprites[i];
-			gameObject2.GetComponent<Image>().SetNativeSize();
-			GameObject gameObject3 = new GameObject("LogoOrbBorder" + i);
-			gameObject3.transform.SetParent(gameObject.transform, worldPositionStays: false);
-			gameObject3.AddComponent<Image>().sprite = orbBorderSprites[i];
-			gameObject3.GetComponent<Image>().SetNativeSize();
-			gameObject3.transform.DOLocalRotate(new Vector3(0f, 0f, 360f), 2f, RotateMode.FastBeyond360).SetLoops(-1).SetEase(Ease.Linear)
-				.SetUpdate(isIndependentUpdate: true);
-			borderList.Add(gameObject3);
-			Transform transform = gameObject.transform;
-			_orbTransList.Add(transform);
+			LogoOrbWidget logoOrbWidget = UnityEngine.Object.Instantiate(orbTemplate, _front[i] ? effectFront : effectBack);
+			logoOrbWidget.name = "Orb" + i;
+			logoOrbWidget.gameObject.SetActive(value: true);
+			Transform transform = logoOrbWidget.transform;
 			transform.localPosition = GetPosition(i * 72);
+			orbImageTransList.Add(transform);
+			logoOrbWidget.orbImage.sprite = orbSprites[4 - i];
+			logoOrbWidget.borderImage.sprite = orbBorderSprites[4 - i];
+			Transform item = logoOrbWidget.borderImage.transform;
+			borderTransList.Add(item);
+			UnityEngine.Object.Instantiate(orbParticles[4 - i], logoOrbWidget.trailParent);
 		}
 	}
 
 	private void OnEnable()
 	{
-		foreach (GameObject border in borderList)
+		Updating = true;
+		foreach (Transform borderTrans in borderTransList)
 		{
-			border.transform.DOLocalRotate(new Vector3(0f, 0f, 360f), 2f, RotateMode.FastBeyond360).SetLoops(-1).SetEase(Ease.Linear)
+			borderTrans.DOLocalRotate(new Vector3(0f, 0f, 360f), 2f, RotateMode.FastBeyond360).SetLoops(-1).SetEase(Ease.Linear)
 				.SetUpdate(isIndependentUpdate: true);
 		}
 	}
 
 	private void OnDisable()
 	{
-		foreach (GameObject border in borderList)
+		Updating = false;
+		foreach (Transform borderTrans in borderTransList)
 		{
-			border.transform.DOKill();
+			borderTrans.DOKill();
 		}
 	}
 
 	private void Update()
 	{
+		if (!Updating)
+		{
+			return;
+		}
 		_phase += speed * Time.unscaledDeltaTime;
 		for (int i = 0; i < 5; i++)
 		{
-			_orbTransList[i].localPosition = GetPosition(_phase + (float)(i * 72));
+			orbImageTransList[i].localPosition = GetPosition(_phase + (float)(i * 72));
 			bool flag = IsFront(_phase + (float)(i * 72));
 			if (flag != _front[i])
 			{
 				_front[i] = flag;
-				_orbTransList[i].SetParent(flag ? effectFront : effectBack);
+				orbImageTransList[i].SetParent(flag ? effectFront : effectBack);
 			}
 		}
 	}
@@ -106,7 +112,7 @@ public class GameLogoWidget : MonoBehaviour
 		return vector + center;
 	}
 
-	private bool IsFront(float phase)
+	private static bool IsFront(float phase)
 	{
 		return phase - (float)(Mathf.FloorToInt(phase / 360f) * 360) > 180f;
 	}

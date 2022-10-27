@@ -118,6 +118,8 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 
 	private readonly WeakReference<BattleController> _battle = new WeakReference<BattleController>(null);
 
+	public virtual bool OnAddVisual => true;
+
 	public virtual bool OnDrawVisual => true;
 
 	public virtual bool OnDiscardVisual => true;
@@ -190,7 +192,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 	public virtual DamageInfo Damage => DamageInfo.Attack(RawDamage, IsAccuracy);
 
 	[UsedImplicitly]
-	public int RawDamage => ConfigDamage + AdditionalDamage + DeltaDamage;
+	public int RawDamage => GetWanbaochuiModify(ConfigDamage + AdditionalDamage + DeltaDamage);
 
 	public int ConfigDamage
 	{
@@ -227,7 +229,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 	public BlockInfo Block => new BlockInfo(RawBlock);
 
 	[UsedImplicitly]
-	public int RawBlock => ConfigBlock + AdditionalBlock + DeltaBlock;
+	public int RawBlock => GetWanbaochuiModify(ConfigBlock + AdditionalBlock + DeltaBlock);
 
 	public int ConfigBlock
 	{
@@ -264,7 +266,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 	public ShieldInfo Shield => new ShieldInfo(RawShield);
 
 	[UsedImplicitly]
-	public int RawShield => ConfigShield + AdditionalShield + DeltaShield;
+	public int RawShield => GetWanbaochuiModify(ConfigShield + AdditionalShield + DeltaShield);
 
 	public int ConfigShield
 	{
@@ -306,7 +308,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
-	public int Value1 => ConfigValue1 + AdditionalValue1 + DeltaValue1;
+	public int Value1 => GetWanbaochuiModify(ConfigValue1 + AdditionalValue1 + DeltaValue1);
 
 	public int ConfigValue1 => ((!IsUpgraded) ? Config.Value1 : (Config.UpgradedValue1 ?? Config.Value1)) ?? throw new InvalidDataException("<" + DebugName + "> has empty Value1 config");
 
@@ -328,7 +330,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
-	public int Value2 => ConfigValue2 + AdditionalValue2 + DeltaValue2;
+	public int Value2 => GetWanbaochuiModify(ConfigValue2 + AdditionalValue2 + DeltaValue2);
 
 	public int ConfigValue2 => ((!IsUpgraded) ? Config.Value2 : (Config.UpgradedValue2 ?? Config.Value2)) ?? throw new InvalidDataException("<" + Id + "> has empty Value2 config");
 
@@ -410,7 +412,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		{
 			if (IsXCost)
 			{
-				Debug.LogError("Cannot set delta cost of " + DebugName + " because it is X-cost card");
+				Debug.LogWarning("Cannot set delta cost of " + DebugName + " because it is X-cost card");
 				return;
 			}
 			_auraCost = value;
@@ -428,7 +430,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		{
 			if (IsXCost)
 			{
-				Debug.LogError("Cannot set base cost of " + DebugName + " because it is X-cost card");
+				Debug.LogWarning("Cannot set base cost of " + DebugName + " because it is X-cost card");
 				return;
 			}
 			_baseCost = value;
@@ -449,7 +451,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		{
 			if (IsXCost)
 			{
-				Debug.LogError("Cannot set Turn cost of " + DebugName + " because it is X-cost card");
+				Debug.LogWarning("Cannot set Turn cost of " + DebugName + " because it is X-cost card");
 				return;
 			}
 			_turnCostDelta = value;
@@ -593,6 +595,18 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 	public bool IsMultiColor => Config.Colors.Count >= 1;
 
 	public Keyword Keywords { get; internal set; }
+
+	public bool IsGamerunInitial
+	{
+		get
+		{
+			return HasKeyword(Keyword.GamerunInitial);
+		}
+		set
+		{
+			SetKeyword(Keyword.GamerunInitial, value);
+		}
+	}
 
 	public bool IsBasic
 	{
@@ -876,6 +890,11 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 
 	public event Action Activating;
 
+	public virtual IEnumerable<BattleAction> OnAddToHand()
+	{
+		return null;
+	}
+
 	public virtual IEnumerable<BattleAction> OnDraw()
 	{
 		return null;
@@ -1022,8 +1041,19 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		{
 			card.Upgrade();
 		}
+		card.IsGamerunInitial = false;
 		card.DeckCounter = DeckCounter;
 		return card;
+	}
+
+	public IEnumerable<Card> Clone(int count)
+	{
+		List<Card> list = new List<Card>();
+		for (int i = 0; i < count; i++)
+		{
+			list.Add(Clone());
+		}
+		return list;
 	}
 
 	public Card CloneBattleCard()
@@ -1047,6 +1077,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 		card.DebutCardPlayedOnce = DebutCardPlayedOnce;
 		card.PlayCount = PlayCount;
+		card.IsGamerunInitial = false;
 		card.IsCopy = true;
 		return card;
 	}
@@ -1120,6 +1151,11 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 				yield return CardPerformAction(i, PerformTargetType.Player);
 			}
 		}
+		PendingManaUsage = consumingMana;
+		if (selector.Type == TargetType.SingleEnemy)
+		{
+			PendingTarget = selector.SelectedEnemy;
+		}
 		foreach (BattleAction item2 in Actions(selector, consumingMana, precondition))
 		{
 			if (item2 is DamageAction item)
@@ -1128,6 +1164,8 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 			}
 			yield return item2;
 		}
+		PendingManaUsage = null;
+		PendingTarget = null;
 	}
 
 	protected virtual IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
@@ -1462,6 +1500,21 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		return num;
 	}
 
+	private int GetWanbaochuiModify(int original)
+	{
+		GameRunController gameRun = GameRun;
+		if (gameRun != null && gameRun.WanbaochuiFlag > 0 && IsBasic && PendingManaUsage.HasValue)
+		{
+			int colorless = PendingManaUsage.Value.Colorless;
+			if (colorless > 0)
+			{
+				return original * (colorless + 1);
+			}
+			return original;
+		}
+		return original;
+	}
+
 	protected PerformAction CardPerformAction(int id, PerformTargetType? performType = PerformTargetType.Player, [CanBeNull] Unit target = null)
 	{
 		string[][] perform = Config.Perform;
@@ -1616,7 +1669,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 	{
 		if (IsXCost)
 		{
-			Debug.LogError("Cannot set turn cost of " + DebugName + " because it is X-cost card");
+			Debug.LogWarning("Cannot set turn cost of " + DebugName + " because it is X-cost card");
 		}
 		else
 		{
@@ -1628,7 +1681,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 	{
 		if (IsXCost)
 		{
-			Debug.LogError("Cannot set turn cost of " + DebugName + " because it is X-cost card");
+			Debug.LogWarning("Cannot set turn cost of " + DebugName + " because it is X-cost card");
 		}
 		else
 		{
@@ -1640,7 +1693,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 	{
 		if (IsXCost)
 		{
-			Debug.LogError("Cannot set turn cost of " + DebugName + " because it is X-cost card");
+			Debug.LogWarning("Cannot set turn cost of " + DebugName + " because it is X-cost card");
 		}
 		else
 		{
@@ -1652,7 +1705,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 	{
 		if (IsXCost)
 		{
-			Debug.LogError("Cannot set base cost of " + DebugName + " because it is X-cost card");
+			Debug.LogWarning("Cannot set base cost of " + DebugName + " because it is X-cost card");
 		}
 		else
 		{
@@ -1664,7 +1717,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 	{
 		if (IsXCost)
 		{
-			Debug.LogError("Cannot set base cost of " + DebugName + " because it is X-cost card");
+			Debug.LogWarning("Cannot set base cost of " + DebugName + " because it is X-cost card");
 		}
 		else
 		{
@@ -1676,7 +1729,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 	{
 		if (IsXCost)
 		{
-			Debug.LogError("Cannot set base cost of " + DebugName + " because it is X-cost card");
+			Debug.LogWarning("Cannot set base cost of " + DebugName + " because it is X-cost card");
 		}
 		else
 		{

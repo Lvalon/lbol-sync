@@ -25,6 +25,8 @@ public class DialogRunner
 
 	public IVariableStorage VariableStorage { get; }
 
+	public LineArgumentHandler LineArgumentHandler { get; set; }
+
 	public static async UniTask<DialogRunner> LoadAsync(string name, IVariableStorage storage, Yarn.Library library)
 	{
 		DialogProgram data = await Addressables.LoadAssetAsync<DialogProgram>("Dialogs/" + name + ".yarn");
@@ -84,7 +86,7 @@ public class DialogRunner
 		_dialogue.AddProgram(_program);
 	}
 
-	internal string LocalizeLine(string lineId, object[] args)
+	internal string LocalizeLine(string lineId, string[] args)
 	{
 		if (!_stringTable.TryGetValue(lineId, out var value))
 		{
@@ -92,14 +94,25 @@ public class DialogRunner
 		}
 		try
 		{
-			value = value.SequenceFormat(args);
+			value = value.RuntimeFormat((string key, string format) =>
+			{
+				if (!int.TryParse(key, out var result))
+				{
+					throw new ArgumentException("Invalid sequence format string");
+				}
+				if (result < 0 || result >= args.Length)
+				{
+					throw new ArgumentException("Element '" + key + "' not found when formatting with args [" + string.Join(", ", args.Select((string o) => o.ToString())) + "]'");
+				}
+				return LineArgumentHandler?.Invoke(args[result], format) ?? args[result];
+			});
 		}
 		catch (Exception ex)
 		{
 			Debug.LogError("[Localization] failed to format " + value + ": " + ex.Message);
-			value = "<Error>";
+			return "<Error>";
 		}
-		return StringDecorator.Decorate(_dialogue.ParseMarkup(value).Text);
+		return StringDecorator.Decorate(value);
 	}
 
 	public IEnumerable<DialogPhase> Phases([MaybeNull] string startNode = null)

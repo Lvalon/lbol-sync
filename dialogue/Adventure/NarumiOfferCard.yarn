@@ -11,7 +11,7 @@ title: Main
 ---
 <<setAdventureImage "">>
 <<enemyTitle Narumi>>
-{getPlayerName("c")} sees a standing Jizo statue. #line:019a707
+{getPlayerName()} sees a standing Jizo statue. #line:019a707
 <<lPlayerName>>
 Will worship her bring some fortune? #line:0a28cc1
 <<varLine option1>>
@@ -30,13 +30,13 @@ title: Misfortune
     <<damage {$hpLose}>>
     <<uiSound Crash>>
     <<shake 1>>
-    Narumi hammers her little fist on {getPlayerName("c")}'s chest. #line:0e989ef
+    Narumi hammers her little fist on {getPlayerName()}'s chest. #line:0e989ef
 ===
 
 title: Common
 ---
 <<crossfadeAdventureImage "3" 0.2>>
-Narumi smiles at {getPlayerName("c")}. #line:0502c7d
+Narumi smiles at {getPlayerName()}. #line:0502c7d
 -> 【Continue】Increase maximum life by  {$maxhpCommon}. #line:079a650
     <<gainMaxHp {$maxhpCommon}>>
 ===
@@ -44,7 +44,7 @@ Narumi smiles at {getPlayerName("c")}. #line:0502c7d
 title: Uncommon
 ---
 <<crossfadeAdventureImage "3" 0.2>>
-Narumi smiles at {getPlayerName("c")} and heals her wounds with magic. #line:0d02cdc
+Narumi smiles at {getPlayerName()} and heals her wounds with magic. #line:0d02cdc
 -> 【Continue】Restore {$healPercentageUncommon}% life，increase maximum life by  {$maxhpUncommon}. #line:0f9e764
     <<gainMaxHp {$maxhpUncommon}>>
     <<healPercentage {$healPercentageUncommon}>>
@@ -53,7 +53,7 @@ Narumi smiles at {getPlayerName("c")} and heals her wounds with magic. #line:0d0
 title: Rare
 ---
 <<crossfadeAdventureImage "3" 0.2>>
-Narumi smiles at {getPlayerName("c")} and cast magic to make her look radiant. #line:07aab8f
+Narumi smiles at {getPlayerName()} and cast magic to make her look radiant. #line:07aab8f
 -> 【Continue】Restore maximum life，increase maximum life by  {$maxhpRare}. #line:0cc67e1
     <<gainMaxHp {$maxhpRare}>>
     <<healToMax>>

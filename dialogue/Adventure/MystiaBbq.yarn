@@ -15,7 +15,7 @@ title: Main
 <<lEnemyName Mystia>>
 "Delicious skewers, come and take a look-" #line:0d373d9
 <<lEnemyName Mystia>>
-"Come on, {getPlayerName("cs")}. Hava some skewers or you will starve to lose your fight." #line:0b7dfd2
+"Come on, {getPlayerShortName()}. Hava some skewers or you will starve to lose your fight." #line:0b7dfd2
 -> 【Choose Lamprey】Restore {$hpGain} life. #line:026a5bc
     <<if hasMoney($moneyLosePart)>>
         <<varLine option1>>
@@ -68,7 +68,7 @@ title: Main
         <<lEnemyName Mystia>>
         "It's a small business but I run it with intergrity-" #line:0bf0f77
         <<commitCrime>>
--> 【不吃宵夜】Nothing happens #line:0c3600a
+-> 【No Late Night Snacks】Nothing happens. #line:0c3600a
     <<lPlayerName>>
     "I heard overeating and exercise at night are bad for health." #line:0c34697
     <<lEnemyName Mystia>>

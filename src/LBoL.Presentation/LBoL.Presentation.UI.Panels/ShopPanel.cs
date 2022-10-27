@@ -96,9 +96,9 @@ public class ShopPanel : UiPanel<ShopStation>
 
 	private bool _interactable;
 
-	private float ShakeS = 200f;
+	private const float ShakeS = 200f;
 
-	private int ShakeV = 20;
+	private const int ShakeV = 20;
 
 	private const float StartScale = 1.4f;
 
@@ -123,6 +123,8 @@ public class ShopPanel : UiPanel<ShopStation>
 	public override PanelLayer Layer => PanelLayer.Bottom;
 
 	private ShopStation ShopStation { get; set; }
+
+	public bool LockedByInteractionMinimized { get; set; }
 
 	public void Awake()
 	{
@@ -192,7 +194,7 @@ public class ShopPanel : UiPanel<ShopStation>
 		})
 			.SetAutoKill(autoKillOnCompletion: true);
 		effect.DOFade(0f, 0.2f).From(1f).SetAutoKill(autoKillOnCompletion: true);
-		root.DOShakePosition(0.2f, ShakeS, ShakeV).SetAutoKill(autoKillOnCompletion: true);
+		root.DOShakePosition(0.2f, 200f, 20).SetAutoKill(autoKillOnCompletion: true);
 		yield return new WaitForSeconds(0.2f);
 		shopBoard.SetActive(value: true);
 		yield return cover.transform.DOLocalMoveX(3840f, 0.4f).WaitForCompletion();
@@ -399,7 +401,7 @@ public class ShopPanel : UiPanel<ShopStation>
 
 	public void BuyCard(int index)
 	{
-		if (!_interactable)
+		if (!_interactable || LockedByInteractionMinimized)
 		{
 			return;
 		}
@@ -437,7 +439,7 @@ public class ShopPanel : UiPanel<ShopStation>
 
 	public void BuyExhibit(int index)
 	{
-		if (_interactable)
+		if (_interactable && !LockedByInteractionMinimized)
 		{
 			ShopItem<Exhibit> shopItem = ShopStation.ShopExhibits[index];
 			if (shopItem != null)
@@ -461,7 +463,7 @@ public class ShopPanel : UiPanel<ShopStation>
 
 	private void OnReturnButtonClicked()
 	{
-		if (_interactable)
+		if (_interactable && !LockedByInteractionMinimized)
 		{
 			AudioManager.PlayUi("WoodClick");
 			Hide();
@@ -470,15 +472,18 @@ public class ShopPanel : UiPanel<ShopStation>
 
 	private void OnRemoveCardClicked()
 	{
-		if (GameRun.Money >= ShopStation.RemoveDeckCardPrice)
+		if (!LockedByInteractionMinimized)
 		{
-			StartCoroutine(CoRemoveCard());
-			AudioManager.Button();
-		}
-		else
-		{
-			QuoteCantAfford();
-			AudioManager.PlayUi("NoMoney");
+			if (GameRun.Money >= ShopStation.RemoveDeckCardPrice)
+			{
+				StartCoroutine(CoRemoveCard());
+				AudioManager.Button();
+			}
+			else
+			{
+				QuoteCantAfford();
+				AudioManager.PlayUi("NoMoney");
+			}
 		}
 	}
 

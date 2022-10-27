@@ -51,6 +51,11 @@ public sealed class Graze : StatusEffect
 
 	public void BeenAccurate()
 	{
-		React(new RemoveStatusEffectAction(this));
+		int level = Level - 1;
+		Level = level;
+		if (Level == 0)
+		{
+			React(new RemoveStatusEffectAction(this));
+		}
 	}
 }
