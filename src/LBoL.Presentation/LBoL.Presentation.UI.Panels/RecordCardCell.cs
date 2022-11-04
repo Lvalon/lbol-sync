@@ -24,20 +24,21 @@ public sealed class RecordCardCell : MonoBehaviour, ICardTooltipSource, IPointer
 	private RectTransform rectTransform;
 
 	[SerializeField]
+	private RawImage image;
+
+	[SerializeField]
 	private TextMeshProUGUI nameText;
-
-	[SerializeField]
-	private RawImage cardMainBg;
-
-	[SerializeField]
-	private RawImage cardSubBg;
 
 	[SerializeField]
 	private TextMeshProUGUI numText;
 
-	private Card _card;
+	[SerializeField]
+	private Transform numMask;
 
-	private int _num;
+	[SerializeField]
+	private Image borderImage;
+
+	private Card _card;
 
 	private int _tooltipId;
 
@@ -57,25 +58,20 @@ public sealed class RecordCardCell : MonoBehaviour, ICardTooltipSource, IPointer
 			nameText.color = (value.IsUpgraded ? GlobalConfig.UpgradedCardNameColor : Color.white);
 			numText.color = (value.IsUpgraded ? GlobalConfig.UpgradedCardNameColor : Color.white);
 			nameText.text = (value.IsUpgraded ? (value.Name + "+") : value.Name);
-			var (texture, texture2D) = CardWidget.GetBgTexture(value);
-			cardMainBg.texture = texture;
-			cardSubBg.texture = texture2D;
-			cardSubBg.gameObject.SetActive(texture2D != null);
+			image.texture = ResourcesHelper.TryGetCardImage(value.Id);
 		}
 	}
 
-	public int Num
+	public void SetNum(int value)
 	{
-		get
-		{
-			return _num;
-		}
-		set
-		{
-			_num = value;
-			numText.text = "x" + value;
-			numText.gameObject.SetActive(_num > 1);
-		}
+		numText.text = "×" + value;
+		numText.gameObject.SetActive(value > 1);
+		numMask.gameObject.SetActive(value > 1);
+	}
+
+	public void SetBorderColor(Color color)
+	{
+		borderImage.color = color;
 	}
 
 	private void OnDisable()

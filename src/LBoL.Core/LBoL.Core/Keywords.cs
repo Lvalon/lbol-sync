@@ -50,12 +50,12 @@ public static class Keywords
 				}
 				else
 				{
-					Debug.LogError("Keyword localization for <" + text + "> is not table");
+					Debug.LogError("[Localization] Keyword for <" + text + "> is not table");
 				}
 			}
 			else
 			{
-				Debug.LogError("Keyword localization not found for <" + text + ">");
+				Debug.LogError("[Localization] Keyword not found for <" + text + ">");
 			}
 			KeywordAttribute customAttribute = typeof(Keyword).GetMember(allKeyword.ToString()).First().GetCustomAttribute<KeywordAttribute>();
 			bool isAutoAppend = customAttribute?.AutoAppend ?? true;

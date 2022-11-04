@@ -881,7 +881,6 @@ MeihongPower:
 MoonWorld:
   Description: At the start of {PlayerName}'s turn, {Value1:plural one='% random card
     in the hand gains' other='% random cards in the hand gain'} |Pure| this combat.
-    |d:(You may spend mana as though it were mana of any color to play it.)|
   Name: The Unsullied World
 HuiyeMana:
   Name: The Tale of the Bamboo Cutter
@@ -1131,8 +1130,8 @@ ShuimuBlock:
     \ by {Value1}."
   Name: Rock Piling Up
 LanCard:
-  Description: Add a random uncommon card with mana value {Value1} to the hand. It
-    |temporarily costs| {Mana} and has |Exile| and |Ethereal|.
+  Description: Choose one of {Value1} random uncommon cards to the hand. It |temporarily
+    costs| {Mana} and has |Exile| and |Ethereal|.
   Name: Shiki Analytics
 RainbowMarket:
   Description: Whenever a card is |Exiled|, add a random card to the hand.
@@ -1379,10 +1378,10 @@ PManaCard:
   Description: Gain {Mana}.
   Name: Rainbow
 MoonPurify:
-  Description: 'A random card in the hand gains |Pure| this combat. |d:(You may spend
-    mana as though it were mana of any color to play it.)|'
-  UpgradedDescription: 'A card in the hand gains |Pure| this combat. |d:(You may spend
-    mana as though it were mana of any color to play it.)|'
+  Description: 'A random card in the hand gains |Pure| this combat, removing its colored
+    mana cost component.'
+  UpgradedDescription: 'Choose a card in the hand. It gains |Pure| this combat, removing
+    its colored mana cost component.'
   Name: Remove Filth
 MultiShoot:
   Description: Deal {Damage} damage{Value1:plural one='' other=' % times'}.
@@ -1511,11 +1510,11 @@ ShengquanZaiwo:
   Description: Gain {Mana}.
 Nightmare:
   Name: Nightmare
-  Description: "When there are {Value1} |Nightmares| in the hand, draw pile, and/or\
-    \ discard pile, {PlayerName} loses the game.\nThere {NightmareCount:plural one='is\
-    \ currently %' other='are currently %'}."
-  NonbattleDescription: When there are {Value1} |Nightmares| in the hand, draw pile,
-    and/or discard pile, {PlayerName} loses the game.
+  Description: "When there is a total of {Value1} |Nightmares| in the hand, draw pile,\
+    \ and discard pile, {PlayerName} loses the game.\nThere is currently a total of\
+    \ {NightmareCount}."
+  NonbattleDescription: When there is a total of {Value1} |Nightmares| in the hand,
+    draw pile, and discard pile, {PlayerName} loses the game.
 AyaNewsSakuyaSp:
   Name: Aya News - Sakuya Special
 AyaNewsCirnoSp:

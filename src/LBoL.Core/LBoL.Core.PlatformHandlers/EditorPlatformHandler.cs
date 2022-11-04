@@ -20,21 +20,6 @@ public sealed class EditorPlatformHandler : PlatformHandler
 		return Locale.ZhHans;
 	}
 
-	public override string GetUserName()
-	{
-		return "EditorTestUser";
-	}
-
-	public override string GetLocalSettingsFolder()
-	{
-		return "SaveData";
-	}
-
-	public override string GetRoamingSettingsFolder()
-	{
-		return "SaveData";
-	}
-
 	public override string GetSaveDataFolder()
 	{
 		return "SaveData";
@@ -45,6 +30,20 @@ public sealed class EditorPlatformHandler : PlatformHandler
 	}
 
 	public override void SetGameRunInfo(GameRunController gameRun)
+	{
+	}
+
+	public override bool TryGetAchievement(string id, out bool result)
+	{
+		result = false;
+		return true;
+	}
+
+	public override void SetAchievement(string id)
+	{
+	}
+
+	public override void ClearAchievement(string id)
 	{
 	}
 }

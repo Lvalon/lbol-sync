@@ -27,7 +27,7 @@ ReimuW:
   Name: Hakurei Purification Rod
 MarisaB:
   Description: |-
-    Adds {BaseMana} to your |mana base| and allows to find cards exclusive to |Marisa|.
+    Adds {BaseMana} to the |mana base| and allows to find cards exclusive to |Marisa|.
     At the start of combat, add an |Occult| to the hand.
   Name: Dark Grimoire
 MarisaR:
@@ -71,12 +71,12 @@ KoishiB:
   Name: Imaginary friend
 PiaoliangPanzi:
   Description: |-
-    Adds {BaseMana} to your |mana base|.
+    Adds {BaseMana} to the |mana base|.
     After {PlayerName}'s first draw step each combat, upgrade {Value1} random cards in the hand until end of combat.
   Name: Beautiful Plate
 DatiangouMaifan:
   Description: |-
-    Adds {BaseMana} to your |mana base|.
+    Adds {BaseMana} to the |mana base|.
     After every {Value1:plural one='combat,' other='% combats,'} {PlayerName} gains {Value2} <sprite="Point" name="Power">.
   Name: Great Tengu's Barley Rice
 Bingzhilin:
@@ -86,67 +86,70 @@ Bingzhilin:
   Name: Ice Scale
 ShijieSuipian:
   Description: |-
-    Adds {BaseMana} to your |mana base|.
-    When acquired, transform {Value1} target cards in your library into |Rare| cards.
+    Adds {BaseMana} to the |mana base|.
+    When acquired, transform {Value1} target cards in the library into rare cards.
   Name: Fragments of the World
 Laiwating:
   Name: Lævateinn
   Description: |-
-    Adds {BaseMana} to your |mana base|.
+    Adds {BaseMana} to the |mana base|.
     |Vulnerable| enemies take {Value1}% more damage (in addition to |Vulnerable|'s effect).
+  FlavorText: It looks like a bent clock hand.
 QinaKapian:
   Description: |-
-    Adds {BaseMana} to your |mana base|.
+    Adds {BaseMana} to the |mana base|.
     Whenever {PlayerName} activates their |Spell Card|, they lose {Value1} life and draw {Value2} cards.
   Name: Zener cards
 Ganggenier:
   Name: Gungnir
   Description: |-
-    Adds {BaseMana} to your |mana base|.
-    All your |Attack| cards are |Accurate|.
+    Adds {BaseMana} to the |mana base|.
+    All attack cards are |Accurate|.
 AizheHongshi:
   Description: |-
-    Adds {BaseMana} to your |mana base|.
+    Adds {BaseMana} to the |mana base|.
     At the end of {PlayerName}'s turn, they gain {Value1} |Firepower|. Then, add {Value2} |Refraction Sunlight| to the Discard Pile.
   Name: Stone of Aja
 HouhuMen:
   Description: |-
-    Adds {BaseMana} to your |mana base|.
+    Adds {BaseMana} to the |mana base|.
     When acquired, remove up to {Value1} cards from your library.
   Name: Back Door
 BaochunRenou:
   Description: |-
-    Adds {BaseMana} to your |mana base|.
+    Adds {BaseMana} to the |mana base|.
     Whenever {PlayerName} activates their |Spell Card|, they gain {Value1} life.
   Name: Doll of announcing spring
 Wanbaochui:
   Description: |-
-    Adds {BaseMana} to your |mana base|.
+    Adds {BaseMana} to the |mana base|.
     For each {Mana} spent when playing a |Basic| card, increase its numeric effects by 100%. Spending <sprite="ManaSprite" name="P"> does not apply.
   Name: Miracle mallet
+  FlavorText: Ordinary things gain extraordinary power.
 Yuerang:
   Description: |-
-    Adds {BaseMana} to your |mana base|.
+    Adds {BaseMana} to the |mana base|.
     When acquired, add |The Moonscape| to your library.
   Name: Lunar soil
+  FlavorText: A pure land without any breath of life.
 XianzheShi:
   Description: |-
-    Adds {BaseMana} to your |mana base|.
+    Adds {BaseMana} to the |mana base|.
     Gain {Value1} more <sprite="Point" name="Gold"> when skipping a card reward.
   Name: Philosopher's stone
 KongbaiKapai:
   Description: |-
-    Adds {BaseMana} to your |mana base|.
-    The number of choices for card rewards is increased by {Value1}. You can find cards of |p:all colors|.
+    Adds {BaseMana} to the |mana base|.
+    The number of choices for card rewards is increased by {Value1}. Allows to find cards of |p:all colors|.
   Name: Blank card
 QipaiYouhua:
   Description: When acquired, gain {Value1} <sprite="Point" name="Gold">, increase
-    your maximum life by {Value2} and |Upgrade| {Value3} random cards in your library.
+    maximum life by {Value2} and |Upgrade| {Value3} random cards in the library.
   Name: The imposing oil painting
 HuiyeBaoxiang:
   Description: |-
     When acquired, gain {Value1} random |Exhibits|.
-    Add |Eviction Order| to your library.
+    Add |Eviction Order| to the library.
   Name: Kaguya's treasure box
 YizangnuoWuzhi:
   Description: |-
@@ -158,8 +161,8 @@ LouguanJian:
     On| to the target.'
   Name: Roukanken
 He3:
-  Description: Whenever you play a card of mana value {Value1} or greater, add {Mana}.
-    |d:(Mana value is the total amount of mana in a cost, regardless of color.)|
+  Description: Whenever a card with a total cost of {Value1} or greater is played,
+    add {Mana}.
   Name: Helium-3
 Baota:
   Description: |-
@@ -244,8 +247,8 @@ ShanshuoBishou:
   Name: Blink Dagger
   FlavorText: 'Original price: 2150<sprite="Point" name="Gold">.'
 Yueshan:
-  Description: 'At the start of {PlayerName}''s turn, lose only half of your |Block|
-    instead of all of it.'
+  Description: 'At the start of {PlayerName}''s turn, they lose only half of their
+    |Block| instead of all of it.'
   Name: Lunar Fan
 ZhangchibangQiu:
   Description: When acquired, gain {Value1} <sprite="Point" name="Gold">.
@@ -336,8 +339,8 @@ Shouyinji:
   Name: Radio
 SongjingMuyu:
   Description: At the start of each Boss combat, gain life equal to the number of
-    cards in your library.
-  Name: Woodblock for chanting
+    cards in the library.
+  Name: Woodblock for Chanting
 Saiqianxiang:
   Description: "Unlocks a new option at Gaps.\nYou can gain {Value1} <sprite=\"Point\"\
     \ name=\"Gold\"> at a Gap."
@@ -392,15 +395,15 @@ TiangouXiangji:
   Description: At the start of combat, apply {Value1} |Lock On| to each enemy.
   Name: Tengu's camera
 TiangouShouji:
-  Description: 'At the start of combat, draw {Value1} cards |d:(in addition to your
-    starting hand)|.'
+  Description: 'At the start of combat, draw additional {Value1} cards.'
   Name: Tengu's cellphone
 ShenmiPifeng:
-  Description: At the end of each turn, gain {Value1} |Block| for each card in your
+  Description: At the end of each turn, gain {Value1} |Block| for each card in the
     hand |d:(before discarding)|.
   Name: Secret cloak
 ChuRenou:
-  Description: Negate the next {Counter} times a |Curse| would be added to your library.
+  Description: Negate the next {Counter} times a |Misfortune| would be added to the
+    library.
   Name: Hina doll
 SunhuaiHufu:
   Description: At the start of combat, gain {Value1} |Firepower| and {Value1} |Spirit|
@@ -465,6 +468,7 @@ Zhuzi:
 Gongjuxiang:
   Description: After every {Value1} combats, gain an additional |Tool| card as a reward.
   Name: Tool box
+  FlavorText: Necessary for repairs.
 FaliJingdian:
   Description: Whenever the |Spell Card| is activated, gain {Mana}.
   Name: Sutra of dharmatic power
@@ -514,11 +518,10 @@ Moping:
     |Recharges when you visit a Gap.|
   Name: Bottle
 JingboliJing:
-  Description: 'Whenever you would |Scry| a number of cards, |Scry| that many cards
-    plus {Value1} instead.'
+  Description: 'Whenever {PlayerName} would |Scry|, they |Scry| {Value1} more cards.'
   Name: Cleansed crystal mirror
 Headphone:
-  Description: Whenever you play a card with a |Synergy| effect, perform each |Synergy|
+  Description: Whenever a card with a |Synergy| effect is played, perform each |Synergy|
     effect an additional time |d:(in addition to normal Synergy effects)|.
   Name: High fidelity headphones
 WaijieYanjing:
@@ -594,29 +597,30 @@ YueYuyi:
   Description: 'At the start of combat, gain {Value1} |Flawless|.'
 LinghunBaoshi:
   Name: Soulgem
-  Description: "At the start of the next combat, gain {Mana}.\n|Recharges when you\
-    \ visit a Gap.|"
+  Description: "At the start of the next combat, gain {Mana}.\n|Recharges when {PlayerName}\
+    \ visits a Gap.|"
 FengshouGuolan:
-  Description: "Adds {BaseMana} to your |mana base|.\nWhenever a card is added to\
-    \ the library, gain {Value1} <sprite=\"Point\" name=\"Power\">."
+  Description: "Adds {BaseMana} to the |mana base|.\nWhenever a card is added to the\
+    \ library, gain {Value1} <sprite=\"Point\" name=\"Power\">."
 ClassicWunvfu:
   Description: "Adds {BaseMana} to the mana base.\nAt the start of {PlayerName}'s\
     \ turn, gain {Value1} |Block| for each |Upgraded| card in the hand."
 TianwenWangyuanjing:
-  Description: "Adds {BaseMana} to your |mana base|.\nAt the beginning of {PlayerName}'s\
+  Description: "Adds {BaseMana} to the |mana base|.\nAt the beginning of {PlayerName}'s\
     \ first turn, add {Value1} |Astrology| to the hand."
 GuizuJiubei:
-  Description: "Adds {BaseMana} to your |mana base|.\nAt the beginning of {PlayerName}'s\
+  Description: "Adds {BaseMana} to the |mana base|.\nAt the beginning of {PlayerName}'s\
     \ turn, gain |Temp-Firepower| equal to the number of |Attack| cards played in\
     \ the previous turn."
 Modaoshu:
   Description: When acquired, choose 1 of {Value1} random neutral |Rare| cards to
     add to the library.
 PingzhuangLinghun:
-  Description: "Adds {BaseMana} to your |mana base|.\nDefeated enemies no longer drop\
+  Description: "Adds {BaseMana} to the |mana base|.\nDefeated enemies no longer drop\
     \ <sprite=\"Point\" name=\"Power\">. For each <sprite=\"Point\" name=\"Power\"\
     > that would have been dropped, gain {Value1} <sprite=\"Point\" name=\"Gold\"\
     > instead."
+  Name: Bottled Soul
 TaiguGouyu:
-  Description: "Adds {BaseMana} to your |mana base|.\nWhen acquired, {PlayerName}\
-    \ gains {Value1} maximum life."
+  Description: "Adds {BaseMana} to the |mana base|.\nWhen acquired, {PlayerName} gains\
+    \ {Value1} maximum life."

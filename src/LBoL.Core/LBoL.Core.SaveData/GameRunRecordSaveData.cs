@@ -1,3 +1,5 @@
+using System;
+using LBoL.Core.Units;
 using YamlDotNet.Serialization;
 
 namespace LBoL.Core.SaveData;
@@ -9,6 +11,9 @@ public sealed class GameRunRecordSaveData
 	public string SaveTimestamp;
 
 	public string Player;
+
+	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitNull)]
+	public PlayerType? PlayerType;
 
 	public string Us;
 
@@ -28,7 +33,8 @@ public sealed class GameRunRecordSaveData
 	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitNull)]
 	public string FailingAdventure;
 
-	public StageRecord[] Stages;
+	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitEmptyCollections)]
+	public StageRecord[] Stages = Array.Empty<StageRecord>();
 
 	public int MaxHp;
 
@@ -36,11 +42,14 @@ public sealed class GameRunRecordSaveData
 
 	public string BaseMana;
 
-	public CardRecordSaveData[] Cards;
+	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitEmptyCollections)]
+	public CardRecordSaveData[] Cards = Array.Empty<CardRecordSaveData>();
 
-	public string[] Exhibits;
+	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitEmptyCollections)]
+	public string[] Exhibits = Array.Empty<string>();
 
-	public string[] JadeBoxes;
+	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitEmptyCollections)]
+	public string[] JadeBoxes = Array.Empty<string>();
 
 	public int BluePoint;
 }

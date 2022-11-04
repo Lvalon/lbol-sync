@@ -29,11 +29,15 @@ public class ExhibitWidget : MonoBehaviour
 
 	private CanvasGroup _canvasGroup;
 
+	private RectTransform _rectTransform;
+
 	private bool _changed;
 
 	private Exhibit _exhibit;
 
 	public Image MainImage => image;
+
+	public RectTransform RectTransform => _rectTransform;
 
 	public Vector3 CenterWorldPosition
 	{
@@ -96,6 +100,7 @@ public class ExhibitWidget : MonoBehaviour
 	private void Awake()
 	{
 		_canvasGroup = GetComponent<CanvasGroup>();
+		_rectTransform = (RectTransform)transform;
 	}
 
 	private void LateUpdate()

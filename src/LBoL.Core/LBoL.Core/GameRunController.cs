@@ -1879,6 +1879,7 @@ public sealed class GameRunController
 		GameRunRecord = new GameRunRecordSaveData
 		{
 			Player = Player.Id,
+			PlayerType = PlayerType,
 			Us = Player.Us.Id,
 			Mode = Mode,
 			Difficulty = Difficulty,

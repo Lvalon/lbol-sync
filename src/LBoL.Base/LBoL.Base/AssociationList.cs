@@ -7,7 +7,7 @@ using UnityEngine;
 namespace LBoL.Base;
 
 [Serializable]
-public sealed class AssociationList<TKey, TValue> : IDictionary<TKey, TValue>, ICollection<KeyValuePair<TKey, TValue>>, IEnumerable<KeyValuePair<TKey, TValue>>, IEnumerable
+public sealed class AssociationList<TKey, TValue> : IDictionary<TKey, TValue>, ICollection<KeyValuePair<TKey, TValue>>, IEnumerable<KeyValuePair<TKey, TValue>>, IEnumerable, IReadOnlyDictionary<TKey, TValue>, IReadOnlyCollection<KeyValuePair<TKey, TValue>>
 {
 	[Serializable]
 	public sealed class Entry
@@ -58,6 +58,10 @@ public sealed class AssociationList<TKey, TValue> : IDictionary<TKey, TValue>, I
 			});
 		}
 	}
+
+	IEnumerable<TKey> IReadOnlyDictionary<TKey, TValue>.Keys => Keys;
+
+	IEnumerable<TValue> IReadOnlyDictionary<TKey, TValue>.Values => Values;
 
 	public ICollection<TKey> Keys => entries.Select((Entry e) => e.key).ToList();
 

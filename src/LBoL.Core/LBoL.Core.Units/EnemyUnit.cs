@@ -83,7 +83,7 @@ public abstract class EnemyUnit : Unit
 
 	public virtual int MovePriority => 10;
 
-	public List<Intention> Intentions { get; protected set; }
+	public List<Intention> Intentions { get; protected set; } = new List<Intention>();
 
 	public new IEnemyUnitView View { get; private set; }
 

@@ -1,5 +1,5 @@
+using System.Collections.Generic;
 using LBoL.Base;
-using LBoL.Base.Extensions;
 using UnityEngine;
 using UnityEngine.UI;
 

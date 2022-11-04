@@ -117,6 +117,12 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	private SwitchWidget showRandomResultSwitch;
 
 	[SerializeField]
+	private GameObject animatingEnvironmentEnabledParent;
+
+	[SerializeField]
+	private SwitchWidget animatingEnvironmentEnabledSwitch;
+
+	[SerializeField]
 	private GameObject singleEnemyAutoSelectParent;
 
 	[SerializeField]
@@ -244,6 +250,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		showIllustratorSwitch.SetValueWithoutNotifier(GameMaster.ShowIllustrator);
 		tooltipSizeSwitch.SetValueWithoutNotifier(GameMaster.IsLargeTooltips);
 		showRandomResultSwitch.SetValueWithoutNotifier(GameMaster.ShowRandomResult);
+		animatingEnvironmentEnabledSwitch.SetValueWithoutNotifier(GameMaster.IsAnimatingEnvironmentEnabled);
 		singleEnemyAutoSelectSwitch.SetValueWithoutNotifier(GameMaster.SingleEnemyAutoSelect);
 		showXCostWarningSwitch.SetValueWithoutNotifier(GameMaster.ShowXCostEmptyUseWarning);
 		int hintLevel = (int)GameMaster.HintLevel;
@@ -319,10 +326,12 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		case SettingsPanelType.MainMenu:
 			mainMenuGroup.SetActive(value: true);
 			inGameGroup.SetActive(value: false);
+			animatingEnvironmentEnabledParent.gameObject.SetActive(value: true);
 			break;
 		case SettingsPanelType.InGame:
 			mainMenuGroup.SetActive(value: false);
 			inGameGroup.SetActive(value: true);
+			animatingEnvironmentEnabledParent.gameObject.SetActive(value: false);
 			break;
 		default:
 			throw new ArgumentOutOfRangeException("payload", payload, null);
@@ -507,6 +516,11 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		GameMaster.ShowRandomResult = isOn;
 	}
 
+	public void UI_IsAnimatingEnvironmentEnabled(bool isOn)
+	{
+		GameMaster.IsAnimatingEnvironmentEnabled = isOn;
+	}
+
 	public void UI_SingleEnemyAutoSelect(bool isOn)
 	{
 		GameMaster.SingleEnemyAutoSelect = isOn;
@@ -635,6 +649,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		SimpleTooltipSource.CreateWithGeneralKey(showIllustratorParent, "Setting.Illustrator", "Setting.IllustratorDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(tooltipSizeParent, "Setting.TooltipSize", "Setting.TooltipSizeDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(showRandomResultParent, "Setting.RandomResult", "Setting.RandomResultDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
+		SimpleTooltipSource.CreateWithGeneralKey(animatingEnvironmentEnabledParent, "Setting.AnimatingEnvironment", "Setting.AnimatingEnvironmentDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(singleEnemyAutoSelectParent, "Setting.SingleEnemyAutoSelect", "Setting.SingleEnemyAutoSelectDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(showXCostWarningParent, "Setting.XCostWarning", "Setting.XCostWarningDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		_canvasGroup = GetComponent<CanvasGroup>();

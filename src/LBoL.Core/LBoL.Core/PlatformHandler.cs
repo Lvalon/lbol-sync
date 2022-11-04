@@ -10,15 +10,15 @@ public abstract class PlatformHandler
 
 	public abstract Locale GetDefaultLocale();
 
-	public abstract string GetUserName();
-
-	public abstract string GetLocalSettingsFolder();
-
-	public abstract string GetRoamingSettingsFolder();
-
 	public abstract string GetSaveDataFolder();
 
 	public abstract void SetMainMenuInfo(MainMenuStatus status);
 
 	public abstract void SetGameRunInfo(GameRunController gameRun);
+
+	public abstract bool TryGetAchievement(string id, out bool result);
+
+	public abstract void SetAchievement(string id);
+
+	public abstract void ClearAchievement(string id);
 }

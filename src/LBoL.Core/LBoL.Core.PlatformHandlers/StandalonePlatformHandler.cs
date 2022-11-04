@@ -32,21 +32,6 @@ public sealed class StandalonePlatformHandler : PlatformHandler
 		return Locale.ZhHans;
 	}
 
-	public override string GetUserName()
-	{
-		return "Player";
-	}
-
-	public override string GetLocalSettingsFolder()
-	{
-		return "SaveData";
-	}
-
-	public override string GetRoamingSettingsFolder()
-	{
-		return "SaveData";
-	}
-
 	public override string GetSaveDataFolder()
 	{
 		return "SaveData";
@@ -57,6 +42,20 @@ public sealed class StandalonePlatformHandler : PlatformHandler
 	}
 
 	public override void SetGameRunInfo(GameRunController gameRun)
+	{
+	}
+
+	public override bool TryGetAchievement(string id, out bool result)
+	{
+		result = false;
+		return false;
+	}
+
+	public override void SetAchievement(string id)
+	{
+	}
+
+	public override void ClearAchievement(string id)
 	{
 	}
 }

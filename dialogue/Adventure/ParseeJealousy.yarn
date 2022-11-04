@@ -16,12 +16,12 @@ title: Main
 <<setAdventureImage "">>
 {getPlayerName()} sees an exhibit floating in the water. Fish it out? #line:0340a4c
 <<optionRandomExhibit 1 {$exhibitPassBy}>>
--> \[Take it] Gain a random exhibit. #line:0557dad
+-> [Take it] Gain a random exhibit. #line:0557dad
     <<gainExhibit {$exhibitPassBy}>>
     <<getExhibit>>
     A suspicious sound comes from the bamboo forest… #line:0dc3dde
     <<jump Pick>>
--> \[Ignore] Nothing happens. #line:0c4a8da
+-> [Ignore] Nothing happens. #line:0c4a8da
     <<lPlayerName>>
     "Why do I feel like I'm being watched..." #line:0b63278
 ===
@@ -31,20 +31,20 @@ title: Pick
 <<if $canExchangeExhibit>>
     <<optionExhibit 1 {$exhibit}>>
     <<varLine option1>>
-    \[Give An Exhibit] Lose exhibit |{$exhibitName}|. #line:0bbc877
+    [Give An Exhibit] Lose exhibit |{$exhibitName}|. #line:0bbc877
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
-    \[Invalid] Insufficient exhibits. #line:0eb1ea2
+    [Invalid] Insufficient exhibits. #line:0eb1ea2
 <<endif>>
 <<if $canExchangeExhibit2>>
     <<optionExhibit 2 {$exhibit2}>>
     <<varLine option2>>
-    \[Give Another Exhibit] Lose exhibit |{$exhibit2Name}|. #line:0724a11
+    [Give Another Exhibit] Lose exhibit |{$exhibit2Name}|. #line:0724a11
 <<else>>
     <<optionActive 2 false>>
     <<varLine option2>>
-    \[Invalid] Insufficient exhibits. #line:0f2d695
+    [Invalid] Insufficient exhibits. #line:0f2d695
 <<endif>>
 <<optionCard 3 {$jealousy}>>
 <<crossfadeAdventureImage "Show" 0.5>>
@@ -66,7 +66,7 @@ title: Pick
     <<lPlayerName>>
     "Phew, okay. But aren't your eyes green?" #line:0d2e77f
     <<loseExhibit {$exhibit2}>>
--> \[Give nothing] Gain curse: |{$jealousyName}| #line:03c49f5
+-> [Give nothing] Gain curse: |{$jealousyName}| #line:03c49f5
     <<lPlayerName>>
     “Finders keepers~” #line:0b15c0b
     <<crossfadeAdventureImage "Hate" 0.2>>

@@ -69,7 +69,7 @@ public class MapPanel : UiPanel, IInputActionHandler
 	private TextMeshProUGUI bluePointText;
 
 	[SerializeField]
-	public TextMeshProUGUI playedTimeText;
+	private TextMeshProUGUI playedTimeText;
 
 	[SerializeField]
 	private List<MapPageChangeWidget> pageWidgetList;
@@ -102,6 +102,8 @@ public class MapPanel : UiPanel, IInputActionHandler
 	private MapNodeWidget[,] _mapNodeWidgets;
 
 	private Dictionary<EdgeKey, MapLineWidget> _mapLineWidgets;
+
+	private float _timerUpdateInterval = 0.5f;
 
 	private const float MaxFade = 0.9f;
 
@@ -184,7 +186,24 @@ public class MapPanel : UiPanel, IInputActionHandler
 		enemyInStageTemplate.gameObject.SetActive(value: false);
 		enemyInStageButton.onClick.AddListener(OnEnemyInStageButtonClicked);
 		enemyInStageButton.gameObject.SetActive(value: false);
+		RefreshTimer();
 		_canvasGroup = GetComponent<CanvasGroup>();
+	}
+
+	private void Update()
+	{
+		_timerUpdateInterval -= Time.deltaTime;
+		if (_timerUpdateInterval < 0f)
+		{
+			_timerUpdateInterval = 0.5f;
+			RefreshTimer();
+		}
+	}
+
+	private void RefreshTimer()
+	{
+		int num = Math.DivRem(Math.DivRem(Singleton<GameMaster>.Instance.CurrentGameRunPlayedSeconds, 60, out var result), 60, out var result2);
+		playedTimeText.text = $"{num}:{result2:00}:{result:00}";
 	}
 
 	protected override void OnShowing()
@@ -234,17 +253,12 @@ public class MapPanel : UiPanel, IInputActionHandler
 		}
 	}
 
-	public new void Hide()
-	{
-		base.Hide();
-		mainHudReturn.interactable = false;
-		AudioManager.PlayUi("MapRoll1");
-	}
-
 	protected override void OnHiding()
 	{
 		_canvasGroup.interactable = false;
 		UiManager.PopActionHandler(this);
+		mainHudReturn.interactable = false;
+		AudioManager.PlayUi("MapRoll1");
 	}
 
 	protected override void OnHided()

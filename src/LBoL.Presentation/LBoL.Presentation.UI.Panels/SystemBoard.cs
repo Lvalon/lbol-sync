@@ -54,8 +54,6 @@ public class SystemBoard : UiPanel
 
 	private float _moneyGainDelay = 0.8f;
 
-	private Coroutine _timerCoroutine;
-
 	private const float ExplodeTime = 0.3f;
 
 	private const float PauseTime = 0.2f;
@@ -213,8 +211,6 @@ public class SystemBoard : UiPanel
 
 	public override PanelLayer Layer => PanelLayer.Base;
 
-	private TextMeshProUGUI PlayedTime { get; set; }
-
 	private int HeartIndex
 	{
 		get
@@ -362,37 +358,8 @@ public class SystemBoard : UiPanel
 		SetSeed();
 		SetGameMode();
 		SetStageLevel(GameRun.CurrentStage?.Level ?? 0);
-		if (_timerCoroutine != null)
-		{
-			Debug.LogWarning("Timer coroutine is not null while entering game-run");
-		}
-		PlayedTime = UiManager.GetPanel<MapPanel>().playedTimeText;
-		PlayedTime.text = "0:00";
-		_timerCoroutine = StartCoroutine(CoTimer());
 		ResetExhibits(GameRun.Player.Exhibits);
 		UiManager.GetPanel<TopMessagePanel>().SetJadeBoxes(GameRun.JadeBox.ToList());
-	}
-
-	private IEnumerator CoTimer()
-	{
-		float delta = 0.5f;
-		while (true)
-		{
-			yield return null;
-			delta -= Time.deltaTime;
-			if (delta < 0f)
-			{
-				delta = 0.5f;
-				int num = Math.DivRem(Math.DivRem(Singleton<GameMaster>.Instance.CurrentGameRunPlayedSeconds, 60, out var result), 60, out var result2);
-				PlayedTime.text = $"{num}:{result2:00}:{result:00}";
-			}
-		}
-	}
-
-	protected override void OnLeaveGameRun()
-	{
-		PlayedTime.gameObject.SetActive(value: false);
-		StopCoroutine(_timerCoroutine);
 	}
 
 	private void OnStageEntered()

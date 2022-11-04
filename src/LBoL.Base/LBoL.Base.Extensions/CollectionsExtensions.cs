@@ -297,15 +297,6 @@ public static class CollectionsExtensions
 		}
 	}
 
-	public static TValue GetValueOrDefault<TKey, TValue>(this IDictionary<TKey, TValue> dictionary, TKey key, TValue defaultValue = default(TValue))
-	{
-		if (!dictionary.TryGetValue(key, out var value))
-		{
-			return defaultValue;
-		}
-		return value;
-	}
-
 	public static IEnumerable<(T1, T2)> Zip<T1, T2>(this IEnumerable<T1> seq1, IEnumerable<T2> seq2)
 	{
 		using IEnumerator<T1> iter1 = seq1.GetEnumerator();

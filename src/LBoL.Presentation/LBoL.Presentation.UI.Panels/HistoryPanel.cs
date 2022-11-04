@@ -3,16 +3,17 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using DG.Tweening;
 using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Adventures;
 using LBoL.Core.Cards;
+using LBoL.Core.Helpers;
 using LBoL.Core.SaveData;
-using LBoL.Core.Stations;
-using LBoL.Core.Units;
 using LBoL.EntityLib.Exhibits;
 using LBoL.Presentation.I10N;
+using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
 using UnityEngine;
@@ -24,6 +25,16 @@ namespace LBoL.Presentation.UI.Panels;
 [DisallowMultipleComponent]
 public sealed class HistoryPanel : UiPanel, IInputActionHandler
 {
+	[Serializable]
+	public sealed class AvatarGroup
+	{
+		public Sprite Normal;
+
+		public Sprite TrueEnd;
+
+		public Sprite Failure;
+	}
+
 	[SerializeField]
 	private CanvasGroup rootCanvasGroup;
 
@@ -36,17 +47,60 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 	[SerializeField]
 	private RecordRow recordRowTemplate;
 
+	[Header("Details Page")]
 	[SerializeField]
-	private RectTransform dataParent;
+	private CanvasGroup detailPageGroup;
 
 	[SerializeField]
-	private Image characterImage;
+	private Image difficultyIcon;
 
 	[SerializeField]
-	private TextMeshProUGUI characterNameText;
+	private GameObject puzzlesParent;
 
 	[SerializeField]
-	private TextMeshProUGUI topInfoText;
+	private TextMeshProUGUI puzzleText;
+
+	[SerializeField]
+	private GameObject[] puzzleIcons;
+
+	[SerializeField]
+	private GameObject jadeBoxParent;
+
+	[SerializeField]
+	private TextMeshProUGUI jadeBoxNamesText;
+
+	[SerializeField]
+	private TextMeshProUGUI manaText;
+
+	[SerializeField]
+	private RectTransform baseManaParent;
+
+	[SerializeField]
+	private TextMeshProUGUI moneyText;
+
+	[SerializeField]
+	private RectTransform entityArea;
+
+	[SerializeField]
+	private TextMeshProUGUI exhibitText;
+
+	[SerializeField]
+	private TextMeshProUGUI exhibitStatsText;
+
+	[SerializeField]
+	private RectTransform exhibitsParent;
+
+	[SerializeField]
+	private TextMeshProUGUI cardText;
+
+	[SerializeField]
+	private TextMeshProUGUI cardStatsText;
+
+	[SerializeField]
+	private RectTransform cardsParent;
+
+	[SerializeField]
+	private RecordCardCell cardCellTemplate;
 
 	[SerializeField]
 	private TextMeshProUGUI seedText;
@@ -58,24 +112,9 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 	private Button seedButton;
 
 	[SerializeField]
-	private RectTransform exhibitsParent;
-
-	[SerializeField]
-	private RectTransform cardsParent;
-
-	[SerializeField]
-	private RectTransform baseManaParent;
-
-	[SerializeField]
-	private RectTransform mapNodeParent;
-
-	[SerializeField]
-	private RecordCardCell cardCellTemplate;
+	private TextMeshProUGUI playedTimeText;
 
 	[Header("Resources")]
-	[SerializeField]
-	private MapNodeWidget mapNodeTemplate;
-
 	[SerializeField]
 	private BaseManaWidget baseManaTemplate;
 
@@ -83,13 +122,17 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 	private ExhibitWidget exhibitTemplate;
 
 	[SerializeField]
-	private AssociationList<string, Sprite> characterPortraits;
+	private AssociationList<GameDifficulty, Sprite> difficultyIcons;
 
 	[SerializeField]
-	private AssociationList<string, Sprite> characterDefeatPortraits;
+	private AssociationList<string, AvatarGroup> avatarTable;
+
+	[Header("Text Colors")]
+	[SerializeField]
+	private AssociationList<Rarity, Color> rarityColors;
 
 	[SerializeField]
-	private AssociationList<StationType, Sprite> mapIconTable;
+	private Color misfortuneColor;
 
 	private List<GameRunRecordSaveData> _records;
 
@@ -99,7 +142,6 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 	{
 		recordRowTemplate.gameObject.SetActive(value: false);
 		cardCellTemplate.gameObject.SetActive(value: false);
-		mapNodeTemplate.gameObject.SetActive(value: false);
 		seedButton.onClick.AddListener(CopySeed);
 	}
 
@@ -116,17 +158,31 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 			row.gameObject.SetActive(value: true);
 			RectTransform rectTransform = (RectTransform)row.transform;
 			rectTransform.anchoredPosition = new Vector2(0f, 0f - num);
-			row.Set(record);
-			row.IsSelected = false;
+			AvatarGroup valueOrDefault = avatarTable.GetValueOrDefault(record.Player, null);
+			Sprite sprite = ((valueOrDefault == null) ? null : (record.ResultType switch
+			{
+				GameResultType.Failure => valueOrDefault.Failure, 
+				GameResultType.NormalEnd => valueOrDefault.Normal, 
+				GameResultType.TrueEndFail => valueOrDefault.Normal, 
+				GameResultType.TrueEnd => valueOrDefault.TrueEnd, 
+				_ => throw new ArgumentOutOfRangeException(), 
+			}));
+			Sprite avatar = sprite;
+			row.Set(avatar, record);
+			row.SetSelected(selected: false, tween: false);
 			num += rectTransform.sizeDelta.y + num2;
 			row.Click += () =>
 			{
 				if ((bool)_prevSelected)
 				{
-					_prevSelected.IsSelected = false;
+					if (_prevSelected == row)
+					{
+						return;
+					}
+					_prevSelected.SetSelected(selected: false, tween: true);
 				}
 				_prevSelected = row;
-				row.IsSelected = true;
+				row.SetSelected(selected: true, tween: true);
 				SetRecord(record);
 			};
 			_prevSelected = row;
@@ -135,7 +191,7 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 		listScrollRect.ScrollToBottom();
 		if ((bool)_prevSelected)
 		{
-			_prevSelected.IsSelected = true;
+			_prevSelected.SetSelected(selected: true, tween: false);
 			SetRecord(_prevSelected.Record);
 		}
 		else
@@ -144,6 +200,20 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 		}
 		rootCanvasGroup.interactable = true;
 		UiManager.PushActionHandler(this);
+	}
+
+	public override void OnLocaleChanged()
+	{
+		if (_prevSelected != null)
+		{
+			SetRecord(_prevSelected.Record);
+		}
+		foreach (var item2 in PuzzleFlags.AllPuzzleFlags.WithIndices())
+		{
+			int item = item2.index;
+			PuzzleFlagDisplayWord displayWord = PuzzleFlags.GetDisplayWord(item2.elem);
+			SimpleTooltipSource.CreateDirect(puzzleIcons[item], displayWord.Name, displayWord.Description);
+		}
 	}
 
 	protected override void OnHiding()
@@ -163,27 +233,14 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 		Hide();
 	}
 
-	private void SetRecord(GameRunRecordSaveData record)
+	private unsafe void SetRecord(GameRunRecordSaveData record)
 	{
 		try
 		{
-			PlayerUnit playerUnit = Library.TryCreatePlayerUnit(record.Player);
-			if (playerUnit != null)
-			{
-				characterNameText.text = playerUnit.Name;
-			}
-			else
-			{
-				characterNameText.text = "<Error>";
-			}
-			if (record.ResultType != GameResultType.Failure)
-			{
-				characterImage.sprite = (characterPortraits.TryGetValue(record.Player, out var value) ? value : null);
-			}
-			else
-			{
-				characterImage.sprite = (characterDefeatPortraits.TryGetValue(record.Player, out var value2) ? value2 : null);
-			}
+			detailPageGroup.gameObject.SetActive(value: true);
+			detailPageGroup.DOKill();
+			detailPageGroup.DOFade(1f, 0.5f).From(0f).SetLink(detailPageGroup.gameObject)
+				.SetTarget(detailPageGroup);
 			StringBuilder stringBuilder = new StringBuilder();
 			if (Utils.TryParseIso8601Timestamp(record.SaveTimestamp, out var result))
 			{
@@ -239,30 +296,112 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 					_ => throw new ArgumentOutOfRangeException(), 
 				});
 			}
-			seedText.text = RandomGen.SeedToString(record.Seed);
-			topInfoText.text = stringBuilder.ToString();
+			difficultyIcon.sprite = difficultyIcons.GetValueOrDefault(record.Difficulty, null);
+			if (record.Puzzles != PuzzleFlag.None)
+			{
+				puzzlesParent.SetActive(value: true);
+				string text = "UI.Numbers".LocalizeStrings()[PuzzleFlags.EnumerateComponents(record.Puzzles).Count()];
+				puzzleText.text = "History.Puzzles".LocalizeFormat(text);
+				foreach (var (num, puzzleFlag) in PuzzleFlags.AllPuzzleFlags.WithIndices())
+				{
+					puzzleIcons[num].SetActive(record.Puzzles.HasFlag(puzzleFlag));
+				}
+			}
+			else
+			{
+				puzzlesParent.SetActive(value: false);
+			}
+			string[] jadeBoxes = record.JadeBoxes;
+			if (jadeBoxes != null && jadeBoxes.Length > 0)
+			{
+				jadeBoxParent.SetActive(value: true);
+				List<string> list = new List<string>();
+				jadeBoxes = record.JadeBoxes;
+				foreach (string text2 in jadeBoxes)
+				{
+					JadeBox jadeBox = Library.TryCreateJadeBox(text2);
+					if (jadeBox != null)
+					{
+						list.Add(jadeBox.Name);
+					}
+					else
+					{
+						Debug.LogError("JadeBox " + text2 + " not found");
+					}
+				}
+				jadeBoxNamesText.text = string.Join(" ", list);
+			}
+			else
+			{
+				jadeBoxParent.SetActive(value: false);
+			}
+			manaText.text = "History.Mana".Localize();
+			moneyText.text = "History.Money".LocalizeFormat(record.TotalMoney);
 			baseManaParent.DestroyChildren();
 			if (ManaGroup.TryParse(record.BaseMana, out var result2))
 			{
-				foreach (ManaColor item in result2.EnumerateComponents())
+				foreach (ManaColor item3 in result2.EnumerateComponents())
 				{
-					UnityEngine.Object.Instantiate(baseManaTemplate, baseManaParent).SetColor(item);
+					UnityEngine.Object.Instantiate(baseManaTemplate, baseManaParent).SetColor(item3);
 				}
 			}
+			Dictionary<Rarity, int> dictionary = new Dictionary<Rarity, int>();
 			exhibitsParent.DestroyChildren();
-			string[] exhibits = record.Exhibits;
-			foreach (string text in exhibits)
+			Vector2 sizeDelta = exhibitsParent.sizeDelta;
+			int num2 = 100;
+			int num3 = 20;
+			int num4 = 20;
+			int num5 = ((record.Exhibits.Length != 0) ? ((record.Exhibits.Length - 1) / num4 + 1) : 0);
+			foreach (var item4 in record.Exhibits.WithIndices())
 			{
-				Exhibit exhibit = Library.TryCreateExhibit(text);
+				int item = item4.index;
+				string item2 = item4.elem;
+				Exhibit exhibit = Library.TryCreateExhibit(item2);
 				if (exhibit == null)
 				{
-					Debug.LogError("[HistoryPanel] Missing " + text + " in current version");
+					Debug.LogError("[HistoryPanel] Missing " + item2 + " in current version");
 					exhibit = Library.CreateExhibit<KongZhanpinhe>();
 				}
-				UnityEngine.Object.Instantiate(exhibitTemplate, exhibitsParent).Exhibit = exhibit;
+				ExhibitWidget exhibitWidget = UnityEngine.Object.Instantiate(exhibitTemplate, exhibitsParent);
+				exhibitWidget.Exhibit = exhibit;
+				exhibitWidget.ShowCounter = false;
+				RectTransform rectTransform = exhibitWidget.RectTransform;
+				Vector2 anchorMin = (rectTransform.anchorMax = new Vector2(0f, 1f));
+				rectTransform.anchorMin = anchorMin;
+				int i = item % num4;
+				int num6 = item / num4;
+				int num7 = i;
+				int num8 = num6;
+				rectTransform.anchoredPosition = new Vector2((num2 + num3) * num7 + num2 / 2, -(num2 + num3) * num8 - num2 / 2);
+				Rarity rarity = exhibit.Config.Rarity;
+				dictionary[rarity] = dictionary.GetValueOrDefault(rarity, 0) + 1;
 			}
+			exhibitsParent.sizeDelta = new Vector2(sizeDelta.x, (num5 > 0) ? (num5 * (num2 + num3)) : 0);
+			LayoutRebuilder.MarkLayoutForRebuild(exhibitsParent);
+			exhibitText.text = "History.Exhibit".LocalizeFormat(record.Exhibits.Length);
+			List<string> list2 = new List<string>();
+			byte* ptr = stackalloc byte[20];
+			*(int*)ptr = 4;
+			*(int*)(ptr + sizeof(Rarity)) = 3;
+			*(int*)(ptr + (nint)2 * (nint)sizeof(Rarity)) = 2;
+			*(int*)(ptr + (nint)3 * (nint)sizeof(Rarity)) = 1;
+			*(int*)(ptr + (nint)4 * (nint)sizeof(Rarity)) = 0;
+			Span<Rarity> span = new Span<Rarity>(ptr, 5);
+			for (int i = 0; i < span.Length; i++)
+			{
+				Rarity key = span[i];
+				if (dictionary.TryGetValue(key, out var value))
+				{
+					Color valueOrDefault = rarityColors.GetValueOrDefault(key, Color.white);
+					string text3 = "History.StatsSegment".LocalizeFormat(("Rarity." + key).Localize(), value);
+					list2.Add(UiUtils.WrapByColor(text3, valueOrDefault));
+				}
+			}
+			exhibitStatsText.text = string.Join(" ", list2);
+			Dictionary<Rarity, int> dictionary2 = new Dictionary<Rarity, int>();
+			int num9 = 0;
 			cardsParent.DestroyChildren();
-			foreach (var item2 in from c in record.Cards
+			foreach (var item5 in from c in record.Cards
 				group c by (Id: c.Id, Upgraded: c.Upgraded) into g
 				select new
 				{
@@ -271,18 +410,50 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 					Upgraded = g.Key.Upgraded
 				})
 			{
-				Card card = Library.TryCreateCard(item2.Card.Id, item2.Upgraded);
+				Card card = Library.TryCreateCard(item5.Card.Id, item5.Upgraded);
 				if (card == null)
 				{
-					Debug.LogError("[HistoryPanel] Missing " + item2.Card.Id + " in current version");
+					Debug.LogError("[HistoryPanel] Missing " + item5.Card.Id + " in current version");
 					continue;
 				}
 				RecordCardCell recordCardCell = UnityEngine.Object.Instantiate(cardCellTemplate, cardsParent);
 				recordCardCell.Card = card;
-				recordCardCell.Num = item2.Count;
+				recordCardCell.SetNum(item5.Count);
 				recordCardCell.gameObject.SetActive(value: true);
+				Rarity rarity2 = card.Config.Rarity;
+				Color valueOrDefault2 = rarityColors.GetValueOrDefault(rarity2, Color.white);
+				recordCardCell.SetBorderColor(valueOrDefault2);
+				dictionary2[rarity2] = dictionary2.GetValueOrDefault(rarity2, 0) + 1;
+				if (card.CardType == CardType.Misfortune)
+				{
+					num9++;
+				}
 			}
-			dataParent.gameObject.SetActive(value: true);
+			cardText.text = "History.Card".LocalizeFormat(record.Cards.Length);
+			List<string> list3 = new List<string>();
+			byte* ptr2 = stackalloc byte[12];
+			*(int*)ptr2 = 2;
+			*(int*)(ptr2 + sizeof(Rarity)) = 1;
+			*(int*)(ptr2 + (nint)2 * (nint)sizeof(Rarity)) = 0;
+			span = new Span<Rarity>(ptr2, 3);
+			for (int i = 0; i < span.Length; i++)
+			{
+				Rarity key2 = span[i];
+				if (dictionary2.TryGetValue(key2, out var value2))
+				{
+					Color valueOrDefault3 = rarityColors.GetValueOrDefault(key2, Color.white);
+					string text4 = "History.StatsSegment".LocalizeFormat(("Rarity." + key2).Localize(), value2);
+					list3.Add(UiUtils.WrapByColor(text4, valueOrDefault3));
+				}
+			}
+			if (num9 > 0)
+			{
+				string text5 = "History.StatsSegment".LocalizeFormat("CardType.Misfortune".Localize(), num9);
+				list3.Add(UiUtils.WrapByColor(text5, misfortuneColor));
+			}
+			cardStatsText.text = string.Join(" ", list3);
+			seedText.text = RandomGen.SeedToString(record.Seed);
+			playedTimeText.text = "History.PlayedTime".LocalizeFormat(Utils.SecondsToHHMMSS(record.TotalSeconds));
 		}
 		catch (Exception exception)
 		{
@@ -294,7 +465,8 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 
 	private void ClearRecord()
 	{
-		dataParent.gameObject.SetActive(value: false);
+		detailPageGroup.gameObject.SetActive(value: false);
+		detailPageGroup.DOKill();
 	}
 
 	private void CopySeed()

@@ -50,6 +50,12 @@ public static class Utils
 		return DateTime.TryParse(timestamp, out result);
 	}
 
+	public static string SecondsToHHMMSS(int seconds)
+	{
+		int num = Math.DivRem(Math.DivRem(seconds, 60, out var result), 60, out var result2);
+		return $"{num:00}:{result2:00}:{result:00}";
+	}
+
 	public static string GetScenePath(Transform transform)
 	{
 		if (!transform)

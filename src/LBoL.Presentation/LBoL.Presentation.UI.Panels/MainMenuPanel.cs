@@ -111,6 +111,11 @@ public class MainMenuPanel : UiPanel
 		RefreshProfile();
 	}
 
+	public override void OnLocaleChanged()
+	{
+		RefreshProfileName();
+	}
+
 	public void UI_RestoreGameClicked()
 	{
 		GameMaster.RestoreGameRun(Singleton<GameMaster>.Instance.GameRunSaveData);
@@ -353,6 +358,11 @@ public class MainMenuPanel : UiPanel
 			newGameButton.gameObject.SetActive(value: true);
 			profileHead.sprite = UiManager.GetPanel<ProfilePanel>().GetHeadSprite(null);
 		}
+		RefreshProfileName();
+	}
+
+	private void RefreshProfileName()
+	{
 		ProfileSaveData currentProfile = Singleton<GameMaster>.Instance.CurrentProfile;
 		profileNameText.text = currentProfile?.Name ?? "";
 		profileLevelText.text = "Game.UnlockLevel".Localize() + $"   {ExpHelper.GetLevelForTotalExp(currentProfile?.Exp ?? 0)}";

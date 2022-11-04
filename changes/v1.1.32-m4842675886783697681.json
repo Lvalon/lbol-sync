@@ -1,0 +1,2975 @@
+{
+  "version": "1.1.32",
+  "build": "",
+  "previous": "v1.1.31-m6321692910007511861",
+  "entities": {
+    "Card": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "WhiteLaser": {
+          "loc.ru.Name": [
+            "Луч света",
+            "Световой лазер"
+          ]
+        },
+        "LanCard": {
+          "loc.en.Description": [
+            "Add a random uncommon card with mana value {Value1} to the hand. It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.",
+            "Choose one of {Value1} random uncommon cards to the hand. It |temporarily costs| {Mana} and has |Exile| and |Ethereal|."
+          ]
+        },
+        "MoonWorld": {
+          "loc.en.Description": [
+            "At the start of {PlayerName}'s turn, {Value1:plural one='% random card in the hand gains' other='% random cards in the hand gain'} |Pure| this combat. |d:(You may spend mana as though it were mana of any color to play it.)|",
+            "At the start of {PlayerName}'s turn, {Value1:plural one='% random card in the hand gains' other='% random cards in the hand gain'} |Pure| this combat."
+          ]
+        },
+        "MoonPurify": {
+          "loc.en.Description": [
+            "A random card in the hand gains |Pure| this combat. |d:(You may spend mana as though it were mana of any color to play it.)|",
+            "A random card in the hand gains |Pure| this combat, removing its colored mana cost component."
+          ],
+          "loc.en.UpgradedDescription": [
+            "A card in the hand gains |Pure| this combat. |d:(You may spend mana as though it were mana of any color to play it.)|",
+            "Choose a card in the hand. It gains |Pure| this combat, removing its colored mana cost component."
+          ]
+        },
+        "Nightmare": {
+          "loc.en.Description": [
+            "When there are {Value1} |Nightmares| in the hand, draw pile, and/or discard pile, {PlayerName} loses the game.\nThere {NightmareCount:plural one='is currently %' other='are currently %'}.",
+            "When there is a total of {Value1} |Nightmares| in the hand, draw pile, and discard pile, {PlayerName} loses the game.\nThere is currently a total of {NightmareCount}."
+          ],
+          "loc.en.NonbattleDescription": [
+            "When there are {Value1} |Nightmares| in the hand, draw pile, and/or discard pile, {PlayerName} loses the game.",
+            "When there is a total of {Value1} |Nightmares| in the hand, draw pile, and discard pile, {PlayerName} loses the game."
+          ]
+        }
+      }
+    },
+    "Common": {
+      "added": [
+        "History"
+      ],
+      "removed": [],
+      "changed": {
+        "MainMenu": {
+          "loc.en.LastPlayed": [
+            null,
+            "Last Played"
+          ],
+          "loc.en.PlayedTime": [
+            null,
+            "Played Time"
+          ],
+          "loc.en.StartDate": [
+            null,
+            "Start Date"
+          ],
+          "loc.zh-Hans.LastPlayed": [
+            null,
+            "最后游玩"
+          ],
+          "loc.zh-Hans.PlayedTime": [
+            null,
+            "游戏时长"
+          ],
+          "loc.zh-Hans.StartDate": [
+            null,
+            "创建日期"
+          ]
+        },
+        "StartGame": {
+          "loc.en.SelectAll": [
+            null,
+            "Select All"
+          ]
+        },
+        "Setting": {
+          "loc.en.AnimatingEnvironment": [
+            null,
+            "Animating Environment"
+          ],
+          "loc.zh-Hans.AnimatingEnvironment": [
+            null,
+            "使用动态背景"
+          ],
+          "loc.zh-Hans.AnimatingEnvironmentDescription": [
+            null,
+            "在游戏中使用动态背景。"
+          ]
+        },
+        "System": {
+          "loc.en.EA": [
+            "Early Access - Does not represent final quality of this game.",
+            "Early Access - Does not represent final quality."
+          ]
+        },
+        "Shop": {
+          "loc.en.BoughtQuotes": [
+            [],
+            [
+              "Thank you for your purchase."
+            ]
+          ],
+          "loc.en.CantAffordQuotes": [
+            [],
+            [
+              "I'm not a charity y'know.",
+              "You can't afford this.",
+              "You don't have enough money."
+            ]
+          ],
+          "loc.en.Chats": [
+            [],
+            [
+              "Over here, dear customer~",
+              "Fair prices all around! Are you sure you don't need anything?"
+            ]
+          ],
+          "loc.en.RemoveTooltip": [
+            null,
+            "Remove a card from your library and increase the price each time| {0} money|"
+          ],
+          "loc.en.WelcomeQuotes": [
+            [],
+            [
+              "Welcome!",
+              "Have a look around."
+            ]
+          ],
+          "loc.ru.BoughtQuotes": [
+            [
+              "Благодарю вас за ваше покровительство"
+            ],
+            [
+              "Благодарю за покупку."
+            ]
+          ],
+          "loc.ru.CantAffordQuotes": [
+            [
+              "Я здесь не для благотворительности",
+              "Вы не можете себе это позволить",
+              "У вас недостаточно денег"
+            ],
+            [
+              "У меня здесь не для благотворительности, знаешь ли.",
+              "Ты не можешь себе это позволить.",
+              "У тебя недостаточно денег."
+            ]
+          ],
+          "loc.ru.WelcomeQuotes": [
+            [
+              "Добро пожаловать",
+              "Просто взгляни"
+            ],
+            [
+              "Добро пожаловать!",
+              "Просто взгляни"
+            ]
+          ]
+        },
+        "CardDetail": {
+          "loc.en.SwitchCardStyle": [
+            null,
+            "Switch card style"
+          ]
+        },
+        "Gap": {
+          "loc.en.HeaderInitial": [
+            null,
+            "Time to take a break~"
+          ],
+          "loc.en.Headers": [
+            [],
+            [
+              "What should I do now~",
+              "So tired...…"
+            ]
+          ]
+        },
+        "Tooltip": {
+          "loc.en.BriefHint": [
+            null,
+            {
+              "Name": "Brief Hint"
+            }
+          ]
+        },
+        "MessageDialog": {
+          "loc.en.AlreadyInGameRun": [
+            null,
+            "Already In Game Run"
+          ],
+          "loc.en.CannotReenterStation": [
+            null,
+            "Unable to enter the level"
+          ],
+          "loc.en.CannotRestoreEndedGameRun": [
+            null,
+            "Cannot Restore Ended Game Run"
+          ],
+          "loc.en.CannotStartGameRunWithoutProfile": [
+            null,
+            "Cannot Start Game: Run Without Player Profile"
+          ],
+          "loc.en.CloseBattleHint": [
+            null,
+            "Close Battle Hint Confirm"
+          ],
+          "loc.en.CorruptedGameRunSaveData": [
+            null,
+            "Game run is corrupted"
+          ],
+          "loc.en.CorruptedSaveData": [
+            null,
+            "Save data is corrupted"
+          ],
+          "loc.en.GameRunSaveDiscardedSubText": [
+            null,
+            "Player profile is not affected by this"
+          ],
+          "loc.en.InvalidProfileName": [
+            null,
+            "Invalid Profile Name"
+          ],
+          "loc.en.ResetHintWarning": [
+            null,
+            "Reset Hint Confirm"
+          ],
+          "loc.en.ResetKeyBindingsWarning": [
+            null,
+            "Reset Key Bindings Confirm"
+          ],
+          "loc.en.SkipDialog": [
+            null,
+            "Skip Dialog?"
+          ]
+        },
+        "Cards": {
+          "loc.en.UpgradeDialog": [
+            null,
+            "Confirm Upgrade"
+          ]
+        },
+        "ErrorChat": {
+          "loc.en.CardDrunk": [
+            null,
+            "I'm not drunk!"
+          ],
+          "loc.en.CardFengyin": [
+            null,
+            "I'm Sealed"
+          ],
+          "loc.en.NoTarget": [
+            null,
+            "No legal target"
+          ],
+          "loc.en.TargetAlreadyDead": [
+            null,
+            "Target Already Dead"
+          ]
+        },
+        "Chat": {
+          "loc.en.DoremyKill": [
+            "You need not wake anymore~",
+            "You need not wake up anymore~"
+          ]
+        },
+        "GameResult": {
+          "loc.en.ClickToFold": [
+            null,
+            "Click to Fold"
+          ],
+          "loc.en.ClickToOpen": [
+            null,
+            "Click To Open"
+          ],
+          "loc.en.Deprecated": [
+            null,
+            "??? (Deprecated)"
+          ],
+          "loc.en.DifficultyFactor": [
+            null,
+            "Difficulty"
+          ],
+          "loc.en.FailReason": [
+            null,
+            "Fail Reason:"
+          ],
+          "loc.en.NormalEnd": [
+            null,
+            "But the Jeweled Branch of Hourai is still missing"
+          ],
+          "loc.en.TrueEndFail": [
+            null,
+            "The real culprit was found, but the Jeweled Branch of Hourai was not retrieved"
+          ],
+          "loc.en.Unlock": [
+            null,
+            "New Item Unlock"
+          ]
+        },
+        "JadeBoxPage": {
+          "loc.en.JadeBoxDaily": [
+            null,
+            "Daily Jade Box"
+          ],
+          "loc.en.JadeBoxHint": [
+            null,
+            "Accept Eirin's special gift, Jade box comes with powerful and weird ability, hope you are ready.\nThe game run with Jade box will not unlock achievements."
+          ],
+          "loc.en.JadeBoxLast": [
+            null,
+            "Last Jade Box"
+          ],
+          "loc.en.JadeBoxList": [
+            null,
+            "Jade Box List"
+          ],
+          "loc.en.JadeBoxRandom": [
+            null,
+            "Random Jade Box"
+          ],
+          "loc.en.JadeBoxRandomHint": [
+            null,
+            "Refresh the random result once every time you successfully enter the final level of the first act."
+          ]
+        },
+        "ManaSelect": {
+          "loc.en.Title": [
+            null,
+            "Select a mana type"
+          ]
+        }
+      }
+    },
+    "EnemyUnit": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Maoyu": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "MaoyuRed": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "MaoyuBlue": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "MaoyuBlack": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "WhiteFairy": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "BlackFairy": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "RavenWen": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "RavenGuo": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "RavenWen3": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "RavenGuo3": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "RavenTarget": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "GuihuoRed": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "GuihuoGreen": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "GuihuoBlue": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "YinyangyuRed": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "YinyangyuBlue": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "FraudRabbit": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "Scout": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "Purifier": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "Terminator": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "ScoutElite": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "PurifierElite": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "TerminatorElite": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "HetongKailang": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "HetongYinchen": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "Yaoshi": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "V"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "Bat": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "BatLord": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "SickGirl": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "WaterGirl": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "LoveGirl": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "YaTiangou": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "LangTiangou": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "Sunny": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "Luna": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "Star": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "Aya": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "Rin": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "Nitori": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "Youmu": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "Kokoro": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "MaskRed": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "MaskGreen": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "MaskBlue": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "Clownpiece": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "Siji": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "Doremy": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "Reimu": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "Marisa": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "Sakuya": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "Cirno": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Move": [
+            [
+              "",
+              "",
+              ""
+            ],
+            [
+              "Double Shooting",
+              "Danmaku",
+              "Guard"
+            ]
+          ]
+        },
+        "Koishi": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Move": [
+            [
+              "",
+              "",
+              ""
+            ],
+            [
+              "Double Shooting",
+              "Danmaku",
+              "Guard"
+            ]
+          ]
+        },
+        "Long": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "Tianzi": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "Yuyuko": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "V"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "Wangling": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "Sanae": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "Remilia": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "Junko": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            " "
+          ]
+        },
+        "Seija": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ]
+        },
+        "Yukari": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "Border of Phantasm"
+          ]
+        },
+        "Kaguya": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "Exhibition Holder"
+          ]
+        },
+        "Eirin": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "Creator of the Immortal Elixir"
+          ]
+        },
+        "Reisen": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "Diligent Rabbit Courier"
+          ]
+        },
+        "Tewi": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "Lucky White Rabbit"
+          ]
+        },
+        "Takane": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "Business Youkai of the Mountain's Recess"
+          ]
+        },
+        "Rinnosuke": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "Kourindou's Owner"
+          ]
+        },
+        "Sumireko": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "Sleepwalking High School Girl"
+          ]
+        },
+        "Nazrin": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "Tiny Treasure Hunter"
+          ]
+        },
+        "Xing": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "Symbol of Wealth"
+          ]
+        },
+        "Miko": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "Shoutoku Taoist"
+          ]
+        },
+        "Mystia": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "Barbeque Stall Owner"
+          ]
+        },
+        "Hina": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "God of Misfortune"
+          ]
+        },
+        "Rumia": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "Youkai Hiding in the Darkness"
+          ]
+        },
+        "Patchouli": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "The Girl with Knowledge of the Five Elements"
+          ]
+        },
+        "Narumi": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "The Magical Jizo who Manipulates Life"
+          ]
+        },
+        "Mike": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "Lucky Charm for Prosperous Commerce"
+          ]
+        },
+        "Kagerou": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "Furry Werewolf"
+          ]
+        },
+        "Kogasa": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "World-Shaking Karakasa Obake"
+          ]
+        },
+        "Medicine": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "Little Sweet Poison"
+          ]
+        },
+        "Hatate": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "Trend-Following Independent Journalist"
+          ]
+        },
+        "Ringo": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "Dango-Loving Military Informant"
+          ]
+        },
+        "Yachie": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "Strict Matriarch of the Kiketsu Family"
+          ]
+        },
+        "Shion": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "The Older Twin Sister who Invites Misfortune and Poverty"
+          ]
+        },
+        "Jyoon": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "The Younger Twin Sister who Invites Disaster and Lost Wealth"
+          ]
+        },
+        "Mai": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "The Backup Dancer who Brings out Life"
+          ]
+        },
+        "Satono": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "The Backup Dancer who Brings Out Mental Strength"
+          ]
+        },
+        "Mokou": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "Person Picking a Fight at the Exhibition"
+          ]
+        },
+        "Keine": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "Teacher of the Human Village"
+          ]
+        },
+        "Miyoi": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "Geidontei's Bartender"
+          ]
+        },
+        "Suika": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "Chugging Drunkard"
+          ]
+        },
+        "Eternity": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "True Midsummer God"
+          ]
+        },
+        "Satori": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "Everyone's Psychologist"
+          ]
+        },
+        "Parsee": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "Green-Eyed Jealousy"
+          ]
+        },
+        "Toyohime": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "Laid-Back Moon Emissary"
+          ]
+        },
+        "Yorihime": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            "",
+            "Leader of Eight Million Moon Rabbits"
+          ]
+        },
+        "Shinmyoumaru": {
+          "loc.en.LibraryAbility": [
+            null,
+            "Ability (WIP)"
+          ],
+          "loc.en.LibraryBelong": [
+            null,
+            "WIP"
+          ],
+          "loc.en.LibraryRace": [
+            null,
+            "Gensokry (WIP)"
+          ],
+          "loc.en.LibraryText": [
+            null,
+            "WIP"
+          ],
+          "loc.en.Title": [
+            null,
+            "Last Descendant of the Inchlings"
+          ]
+        }
+      }
+    },
+    "Exhibit": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "MadokaBow": {
+          "loc.ru.FlavorText": [
+            null,
+            "Лук Мадоки (скрытый)"
+          ],
+          "loc.ru.Name": [
+            "Длинный светящийся лук",
+            "Лук стреляющий светом"
+          ]
+        },
+        "MarisaB": {
+          "loc.en.Description": [
+            "Adds {BaseMana} to your |mana base| and allows to find cards exclusive to |Marisa|.\nAt the start of combat, add an |Occult| to the hand.",
+            "Adds {BaseMana} to the |mana base| and allows to find cards exclusive to |Marisa|.\nAt the start of combat, add an |Occult| to the hand."
+          ]
+        },
+        "PiaoliangPanzi": {
+          "loc.en.Description": [
+            "Adds {BaseMana} to your |mana base|.\nAfter {PlayerName}'s first draw step each combat, upgrade {Value1} random cards in the hand until end of combat.",
+            "Adds {BaseMana} to the |mana base|.\nAfter {PlayerName}'s first draw step each combat, upgrade {Value1} random cards in the hand until end of combat."
+          ]
+        },
+        "DatiangouMaifan": {
+          "loc.en.Description": [
+            "Adds {BaseMana} to your |mana base|.\nAfter every {Value1:plural one='combat,' other='% combats,'} {PlayerName} gains {Value2} <sprite=\"Point\" name=\"Power\">.",
+            "Adds {BaseMana} to the |mana base|.\nAfter every {Value1:plural one='combat,' other='% combats,'} {PlayerName} gains {Value2} <sprite=\"Point\" name=\"Power\">."
+          ]
+        },
+        "ShijieSuipian": {
+          "loc.en.Description": [
+            "Adds {BaseMana} to your |mana base|.\nWhen acquired, transform {Value1} target cards in your library into |Rare| cards.",
+            "Adds {BaseMana} to the |mana base|.\nWhen acquired, transform {Value1} target cards in the library into rare cards."
+          ]
+        },
+        "TianwenWangyuanjing": {
+          "loc.en.Description": [
+            "Adds {BaseMana} to your |mana base|.\nAt the beginning of {PlayerName}'s first turn, add {Value1} |Astrology| to the hand.",
+            "Adds {BaseMana} to the |mana base|.\nAt the beginning of {PlayerName}'s first turn, add {Value1} |Astrology| to the hand."
+          ]
+        },
+        "QinaKapian": {
+          "loc.en.Description": [
+            "Adds {BaseMana} to your |mana base|.\nWhenever {PlayerName} activates their |Spell Card|, they lose {Value1} life and draw {Value2} cards.",
+            "Adds {BaseMana} to the |mana base|.\nWhenever {PlayerName} activates their |Spell Card|, they lose {Value1} life and draw {Value2} cards."
+          ]
+        },
+        "PingzhuangLinghun": {
+          "loc.en.Description": [
+            "Adds {BaseMana} to your |mana base|.\nDefeated enemies no longer drop <sprite=\"Point\" name=\"Power\">. For each <sprite=\"Point\" name=\"Power\"> that would have been dropped, gain {Value1} <sprite=\"Point\" name=\"Gold\"> instead.",
+            "Adds {BaseMana} to the |mana base|.\nDefeated enemies no longer drop <sprite=\"Point\" name=\"Power\">. For each <sprite=\"Point\" name=\"Power\"> that would have been dropped, gain {Value1} <sprite=\"Point\" name=\"Gold\"> instead."
+          ],
+          "loc.en.Name": [
+            null,
+            "Bottled Soul"
+          ]
+        },
+        "Laiwating": {
+          "loc.en.Description": [
+            "Adds {BaseMana} to your |mana base|.\n|Vulnerable| enemies take {Value1}% more damage (in addition to |Vulnerable|'s effect).",
+            "Adds {BaseMana} to the |mana base|.\n|Vulnerable| enemies take {Value1}% more damage (in addition to |Vulnerable|'s effect)."
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "It looks like a bent clock hand."
+          ]
+        },
+        "Ganggenier": {
+          "loc.en.Description": [
+            "Adds {BaseMana} to your |mana base|.\nAll your |Attack| cards are |Accurate|.",
+            "Adds {BaseMana} to the |mana base|.\nAll attack cards are |Accurate|."
+          ]
+        },
+        "GuizuJiubei": {
+          "loc.en.Description": [
+            "Adds {BaseMana} to your |mana base|.\nAt the beginning of {PlayerName}'s turn, gain |Temp-Firepower| equal to the number of |Attack| cards played in the previous turn.",
+            "Adds {BaseMana} to the |mana base|.\nAt the beginning of {PlayerName}'s turn, gain |Temp-Firepower| equal to the number of |Attack| cards played in the previous turn."
+          ]
+        },
+        "AizheHongshi": {
+          "loc.en.Description": [
+            "Adds {BaseMana} to your |mana base|.\nAt the end of {PlayerName}'s turn, they gain {Value1} |Firepower|. Then, add {Value2} |Refraction Sunlight| to the Discard Pile.",
+            "Adds {BaseMana} to the |mana base|.\nAt the end of {PlayerName}'s turn, they gain {Value1} |Firepower|. Then, add {Value2} |Refraction Sunlight| to the Discard Pile."
+          ]
+        },
+        "HouhuMen": {
+          "loc.en.Description": [
+            "Adds {BaseMana} to your |mana base|.\nWhen acquired, remove up to {Value1} cards from your library.",
+            "Adds {BaseMana} to the |mana base|.\nWhen acquired, remove up to {Value1} cards from your library."
+          ]
+        },
+        "BaochunRenou": {
+          "loc.en.Description": [
+            "Adds {BaseMana} to your |mana base|.\nWhenever {PlayerName} activates their |Spell Card|, they gain {Value1} life.",
+            "Adds {BaseMana} to the |mana base|.\nWhenever {PlayerName} activates their |Spell Card|, they gain {Value1} life."
+          ]
+        },
+        "FengshouGuolan": {
+          "loc.en.Description": [
+            "Adds {BaseMana} to your |mana base|.\nWhenever a card is added to the library, gain {Value1} <sprite=\"Point\" name=\"Power\">.",
+            "Adds {BaseMana} to the |mana base|.\nWhenever a card is added to the library, gain {Value1} <sprite=\"Point\" name=\"Power\">."
+          ]
+        },
+        "Wanbaochui": {
+          "loc.en.Description": [
+            "Adds {BaseMana} to your |mana base|.\nFor each {Mana} spent when playing a |Basic| card, increase its numeric effects by 100%. Spending <sprite=\"ManaSprite\" name=\"P\"> does not apply.",
+            "Adds {BaseMana} to the |mana base|.\nFor each {Mana} spent when playing a |Basic| card, increase its numeric effects by 100%. Spending <sprite=\"ManaSprite\" name=\"P\"> does not apply."
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "Ordinary things gain extraordinary power."
+          ]
+        },
+        "Gongjuxiang": {
+          "loc.en.FlavorText": [
+            null,
+            "Necessary for repairs."
+          ]
+        },
+        "Yuerang": {
+          "loc.en.Description": [
+            "Adds {BaseMana} to your |mana base|.\nWhen acquired, add |The Moonscape| to your library.",
+            "Adds {BaseMana} to the |mana base|.\nWhen acquired, add |The Moonscape| to your library."
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "A pure land without any breath of life."
+          ]
+        },
+        "XianzheShi": {
+          "loc.en.Description": [
+            "Adds {BaseMana} to your |mana base|.\nGain {Value1} more <sprite=\"Point\" name=\"Gold\"> when skipping a card reward.",
+            "Adds {BaseMana} to the |mana base|.\nGain {Value1} more <sprite=\"Point\" name=\"Gold\"> when skipping a card reward."
+          ]
+        },
+        "TaiguGouyu": {
+          "loc.en.Description": [
+            "Adds {BaseMana} to your |mana base|.\nWhen acquired, {PlayerName} gains {Value1} maximum life.",
+            "Adds {BaseMana} to the |mana base|.\nWhen acquired, {PlayerName} gains {Value1} maximum life."
+          ]
+        },
+        "KongbaiKapai": {
+          "loc.en.Description": [
+            "Adds {BaseMana} to your |mana base|.\nThe number of choices for card rewards is increased by {Value1}. You can find cards of |p:all colors|.",
+            "Adds {BaseMana} to the |mana base|.\nThe number of choices for card rewards is increased by {Value1}. Allows to find cards of |p:all colors|."
+          ]
+        },
+        "HuiyeBaoxiang": {
+          "loc.en.Description": [
+            "When acquired, gain {Value1} random |Exhibits|.\nAdd |Eviction Order| to your library.",
+            "When acquired, gain {Value1} random |Exhibits|.\nAdd |Eviction Order| to the library."
+          ]
+        },
+        "QipaiYouhua": {
+          "loc.en.Description": [
+            "When acquired, gain {Value1} <sprite=\"Point\" name=\"Gold\">, increase your maximum life by {Value2} and |Upgrade| {Value3} random cards in your library.",
+            "When acquired, gain {Value1} <sprite=\"Point\" name=\"Gold\">, increase maximum life by {Value2} and |Upgrade| {Value3} random cards in the library."
+          ]
+        },
+        "He3": {
+          "loc.en.Description": [
+            "Whenever you play a card of mana value {Value1} or greater, add {Mana}. |d:(Mana value is the total amount of mana in a cost, regardless of color.)|",
+            "Whenever a card with a total cost of {Value1} or greater is played, add {Mana}."
+          ]
+        },
+        "Yueshan": {
+          "loc.en.Description": [
+            "At the start of {PlayerName}'s turn, lose only half of your |Block| instead of all of it.",
+            "At the start of {PlayerName}'s turn, they lose only half of their |Block| instead of all of it."
+          ]
+        },
+        "LinghunBaoshi": {
+          "loc.en.Description": [
+            "At the start of the next combat, gain {Mana}.\n|Recharges when you visit a Gap.|",
+            "At the start of the next combat, gain {Mana}.\n|Recharges when {PlayerName} visits a Gap.|"
+          ]
+        },
+        "SongjingMuyu": {
+          "loc.en.Description": [
+            "At the start of each Boss combat, gain life equal to the number of cards in your library.",
+            "At the start of each Boss combat, gain life equal to the number of cards in the library."
+          ],
+          "loc.en.Name": [
+            "Woodblock for chanting",
+            "Woodblock for Chanting"
+          ]
+        },
+        "TiangouShouji": {
+          "loc.en.Description": [
+            "At the start of combat, draw {Value1} cards |d:(in addition to your starting hand)|.",
+            "At the start of combat, draw additional {Value1} cards."
+          ]
+        },
+        "ShenmiPifeng": {
+          "loc.en.Description": [
+            "At the end of each turn, gain {Value1} |Block| for each card in your hand |d:(before discarding)|.",
+            "At the end of each turn, gain {Value1} |Block| for each card in the hand |d:(before discarding)|."
+          ]
+        },
+        "ChuRenou": {
+          "loc.en.Description": [
+            "Negate the next {Counter} times a |Curse| would be added to your library.",
+            "Negate the next {Counter} times a |Misfortune| would be added to the library."
+          ]
+        },
+        "JingboliJing": {
+          "loc.en.Description": [
+            "Whenever you would |Scry| a number of cards, |Scry| that many cards plus {Value1} instead.",
+            "Whenever {PlayerName} would |Scry|, they |Scry| {Value1} more cards."
+          ]
+        },
+        "Headphone": {
+          "loc.en.Description": [
+            "Whenever you play a card with a |Synergy| effect, perform each |Synergy| effect an additional time |d:(in addition to normal Synergy effects)|.",
+            "Whenever a card with a |Synergy| effect is played, perform each |Synergy| effect an additional time |d:(in addition to normal Synergy effects)|."
+          ]
+        }
+      }
+    },
+    "Gun": {
+      "added": [
+        "14000",
+        "14001",
+        "14010",
+        "14011",
+        "14020",
+        "14021",
+        "14030",
+        "14031",
+        "14040",
+        "14041"
+      ],
+      "removed": [],
+      "changed": {}
+    },
+    "Piece": {
+      "added": [
+        "1404000",
+        "1404001",
+        "1404002",
+        "461000",
+        "461001",
+        "461002",
+        "461003",
+        "461100",
+        "461101",
+        "462000",
+        "462001",
+        "462100",
+        "462101"
+      ],
+      "removed": [],
+      "changed": {}
+    },
+    "Puzzle": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "HalfDrug": {
+          "loc.ru.Description": [
+            "Эффект от таблетки, которую даёт Эйрин Ягокоро, уменьшится вдвое",
+            "Эффект от таблеток Эйрин уменьшается |r: вдвое|"
+          ],
+          "loc.ru.Name": [
+            "Лекарственная устойчивость",
+            "Горькое лекарство"
+          ]
+        },
+        "LowStageRegen": {
+          "loc.ru.Description": [
+            "Переход к следующей сцене восстанавливает только 50% от максимального запаса здоровья.",
+            "Переход к следующей сцене восстанавливает только |r: 50%| от максимального запаса здоровья."
+          ]
+        },
+        "PoorBoss": {
+          "loc.ru.Description": [
+            "Деньги<sprite=\"Point\" name=\"Gold\"> и энергия<sprite=\"Point\" name=\"Power\">, выпадающие с боссов, уменьшаются вдвое.",
+            "Деньги<sprite=\"Point\" name=\"Gold\"> и энергия<sprite=\"Point\" name=\"Power\">, выпадающие с боссов, уменьшаются |r:вдвое|."
+          ]
+        },
+        "LowMaxHp": {
+          "loc.ru.Description": [
+            "Максимальное количество здоровья в начале игры уменьшается на 10%",
+            "Максимальное количество здоровья в начале игры уменьшается на |r:10%|"
+          ],
+          "loc.ru.Name": [
+            "Рожденный для мертвых",
+            "Последний рубеж"
+          ]
+        },
+        "LowUpgradeRate": {
+          "loc.ru.Description": [
+            "Частота появления обновленных карт уменьшается вдвое",
+            "Частота появления |Улучшенных| карт уменьшается |r: вдвое|"
+          ],
+          "loc.ru.Name": [
+            "Обращение некачественных монет",
+            "Оборот поддельных монет"
+          ]
+        },
+        "ShopPriceRise": {
+          "loc.ru.Description": [
+            "Цены на товары, продаваемые в лавке Такны Ямасиро, выросли на 10%",
+            "Цены на товары, продаваемые в лавке Таканы Ямасиро, выросли на |r:10%|"
+          ]
+        },
+        "StartMisfortune": {
+          "loc.ru.Description": [
+            "Несчастье в начале игры : |Приказ о выселении|",
+            "Начните игру с Несчастьем |Приказ об выселении| добавленным в вашу колоду."
+          ],
+          "loc.ru.Name": [
+            "Непопулярный",
+            "Дурная слава"
+          ]
+        }
+      }
+    },
+    "StatusEffect": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Lunatic": {
+          "loc.ru.Description": [
+            null,
+            "Магический свет сияет над всеми. Доведенные до безумия, действия {OwnerName} усиливаются.\nПолучите {Mana} в начале хода {PlayerName}."
+          ]
+        },
+        "WindGirl": {
+          "loc.ru.Description": [
+            "{OwnerName} получает |Уклонение| в конце хода до тех пор, пока у неё не будет {Level} |Уклонения|.",
+            "{OwnerName} восполняет |Уворот| до {Level} в конце своего хода."
+          ]
+        },
+        "Interview": {
+          "loc.ru.Description": [
+            null,
+            "{OwnerName} проводит опросы на месте инцидента."
+          ]
+        },
+        "RinSummon": {
+          "loc.ru.Description": [
+            null,
+            "{OwnerName} может оживить {Level:plural one='% Мстительного духа' other='% Мстительных духов'}.\nВоскрешает на одного больше после каждого {Limit} хода."
+          ]
+        },
+        "RinAura": {
+          "loc.ru.Name": [
+            null,
+            "Пылающий огонь"
+          ]
+        },
+        "Fengyin": {
+          "loc.ru.Name": [
+            null,
+            "Печать"
+          ]
+        },
+        "FirepowerIsJustice": {
+          "loc.ru.Name": [
+            null,
+            "Право сильного!"
+          ]
+        },
+        "RockHard": {
+          "loc.ru.Name": [
+            null,
+            "Крепкий орешек!"
+          ]
+        },
+        "RockHardAura": {
+          "loc.ru.Name": [
+            null,
+            "Защита краеугольного камня"
+          ]
+        },
+        "LouguanJianSe": {
+          "loc.ru.Description": [
+            "После атаки {OwnerName} накладывает {Level} |Захвата| на цель.",
+            "Атаки {OwnerName:g} накладывают {Level} |Захвата| на цель."
+          ],
+          "loc.ru.Name": [
+            null,
+            "Роканкен"
+          ]
+        },
+        "KokoroXi": {
+          "loc.ru.Description": [
+            "В конце своего хода {OwnerName} |Призывает| ауру лица.",
+            "В конце своего хода {OwnerName} |Призывает| Менрейки."
+          ],
+          "loc.ru.Name": [
+            null,
+            "Счастье"
+          ]
+        },
+        "KokoroNu": {
+          "loc.ru.Description": [
+            "В конце хода {OwnerName} все враги получают {Level} |Огневой Мощи|.",
+            "В конце хода {OwnerName:g} все враги получают {Level} |Огневой Мощи|."
+          ]
+        },
+        "KokoroYou": {
+          "loc.ru.Name": [
+            "Тревога",
+            "Печаль"
+          ]
+        },
+        "LongLight": {
+          "loc.ru.Name": [
+            null,
+            "Сияющая тренога"
+          ]
+        },
+        "LongEscape": {
+          "loc.ru.Name": [
+            null,
+            "Расслабленность"
+          ]
+        },
+        "FlatPeach": {
+          "loc.ru.Description": [
+            "При получении урона восполняет себе {Level} здоровья.",
+            "При получении урона {OwnerName} восполняет себе {Level} здоровья."
+          ],
+          "loc.ru.Name": [
+            null,
+            "Райский персик"
+          ]
+        },
+        "EnemyEnergy": {
+          "loc.ru.Description": [
+            null,
+            "{OwnerName} получает <sprite=\"Point\" name=”Power”> равной полученному урону. Используется для активаций Спеллкарты."
+          ],
+          "loc.ru.Name": [
+            null,
+            "Энергия"
+          ]
+        },
+        "EnemyEnergyNegative": {
+          "loc.ru.Description": [
+            null,
+            "{OwnerName} расширяет <sprite=\"Point\" name=\"Power”>.\nЭто не должно отображаться в игровом процессе."
+          ],
+          "loc.ru.Name": [
+            null,
+            "Затрата энергии"
+          ]
+        },
+        "YuyukoDeath": {
+          "loc.ru.Name": [
+            null,
+            "Закон смертности"
+          ]
+        },
+        "PowerByDefense": {
+          "loc.ru.Name": [
+            null,
+            "Непоколебимая защита"
+          ]
+        },
+        "SijiZui": {
+          "loc.ru.Description": [
+            null,
+            "Грехи {PlayerName:g}: Незначительные."
+          ],
+          "loc.ru.ExtraDescription": [
+            null,
+            "Грехи {PlayerName}: Средние."
+          ],
+          "loc.ru.ExtraDescription2": [
+            null,
+            "Грехи {PlayerName}: Серьезные."
+          ],
+          "loc.ru.Name": [
+            null,
+            "Суждение о правильном и неправильном"
+          ]
+        },
+        "MirrorImage": {
+          "loc.ru.Description": [
+            null,
+            "Отражение {OwnerName}."
+          ],
+          "loc.ru.Name": [
+            null,
+            "Зеркальное отражение"
+          ]
+        },
+        "DoremyLevel": {
+          "loc.ru.Name": [
+            null,
+            "Степень сна"
+          ]
+        },
+        "Sleep": {
+          "loc.ru.Description": [
+            "{OwnerName} получает |Барьер| в конце своего хода до тех пор, пока не наберётся {Level} |Барьера|.\nПросыпается при получении урона или через {Count} ходов.",
+            "{OwnerName} восполняет свой |Барьер| до {Level} в конце своего хода.\nПросыпается при получении урона или по истечению {Count} ходов."
+          ]
+        },
+        "MadokaBowSe": {
+          "loc.ru.Name": [
+            "Длинный светящийся лук",
+            "Лук стреляющий светом"
+          ]
+        },
+        "SolarSystemSe": {
+          "loc.en.Name": [
+            null,
+            "Solar System"
+          ]
+        },
+        "TimeAuraSe": {
+          "loc.en.Name": [
+            null,
+            "Time Pulse"
+          ]
+        }
+      }
+    },
+    "UnitName": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "DreamRemilia": {
+          "loc.ru.Default": [
+            null,
+            "Ремилия"
+          ],
+          "loc.ru.Full": [
+            null,
+            "Ремилия Скарлет"
+          ]
+        },
+        "DreamJunko": {
+          "loc.ru.Default": [
+            null,
+            "Джунко"
+          ]
+        },
+        "BlackFairy": {
+          "loc.ru.Default": [
+            "\"Черная бабочка\"",
+            "Черная бабочка"
+          ]
+        },
+        "SickGirl": {
+          "loc.ru.Default": [
+            "Болезненная девушка",
+            "Больная девушка"
+          ]
+        },
+        "WaterGirl": {
+          "loc.ru.Default": [
+            "Утопающая девушка",
+            "Утонувшая девушка"
+          ]
+        },
+        "LoveGirl": {
+          "loc.ru.Default": [
+            "Влюбляющая девушка",
+            "Влюблённая девушка"
+          ]
+        },
+        "MaskRed": {
+          "loc.ru.Default": [
+            "Красная маска",
+            "Менрейки"
+          ]
+        },
+        "MaskGreen": {
+          "loc.ru.Default": [
+            "Зелёная маска",
+            "Менрейки"
+          ]
+        },
+        "MaskBlue": {
+          "loc.ru.Default": [
+            "Синяя маска",
+            "Менрейки"
+          ]
+        },
+        "Wangling": {
+          "loc.ru.Default": [
+            null,
+            "Бабочка смерти"
+          ]
+        }
+      }
+    }
+  },
+  "files": {
+    "added": [
+      "assets/AA/Environment/Simple/WindGodLake1simple.webp",
+      "assets/AA/Environment/Simple/WindGodLake2simple.webp",
+      "assets/AA/Environment/Simple/XuanwuRavine1simple.webp",
+      "assets/AA/Environment/Simple/XuanwuRavine3simple.webp",
+      "assets/AA/Environment/Simple/YukariRoomsimple.webp",
+      "assets/AA/Environment/Simple/bambooforest0simple.webp",
+      "assets/AA/Environment/Simple/bambooforest1simple.webp",
+      "assets/AA/Environment/Simple/bambooforest2simple.webp",
+      "assets/AA/Environment/Simple/bambooforest3simple.webp",
+      "assets/Texture2D/Bg_0.webp",
+      "assets/Texture2D/CirnoFailure.webp",
+      "assets/Texture2D/CirnoNormal.webp",
+      "assets/Texture2D/CirnoTrueEnd.webp",
+      "assets/Texture2D/KoishiFailure.webp",
+      "assets/Texture2D/KoishiNormal.webp",
+      "assets/Texture2D/KoishiTrueEnd.webp",
+      "assets/Texture2D/MarisaFailure.webp",
+      "assets/Texture2D/MarisaNormal.webp",
+      "assets/Texture2D/MarisaTrueEnd.webp",
+      "assets/Texture2D/ReimuFailure.webp",
+      "assets/Texture2D/ReimuNormal.webp",
+      "assets/Texture2D/ReimuTrueEnd.webp",
+      "assets/Texture2D/SakuyaFailure.webp",
+      "assets/Texture2D/SakuyaNormal.webp",
+      "assets/Texture2D/SakuyaTrueEnd.webp",
+      "assets/Texture2D/卡框.webp",
+      "assets/Texture2D/卡框右.webp",
+      "assets/Texture2D/背景_1.webp",
+      "assets/Texture2D/血条数字底纹_0.webp"
+    ],
+    "changed": [
+      "assets/Resources/fonts/Alibaba-PuHuiTi-Bold SDF Atlas.webp",
+      "assets/Resources/fonts/Alibaba-PuHuiTi-Medium SDF Atlas.webp",
+      "assets/Resources/fonts/FZKTK SDF Atlas.webp",
+      "assets/Resources/fonts/JXZK SDF Atlas.webp",
+      "assets/Resources/fonts/SourceHanSansSC-Regular Atlas.webp",
+      "assets/Texture2D/Bg.webp",
+      "assets/Texture2D/背景.webp",
+      "assets/Texture2D/背景_0.webp",
+      "card/Nightmare.webp",
+      "card/Remove Filth+.webp",
+      "card/Remove Filth.webp",
+      "card/Shiki Analytics+.webp",
+      "card/Shiki Analytics.webp",
+      "card/The Unsullied World+.webp",
+      "card/The Unsullied World.webp",
+      "config/GunConfig.json",
+      "config/PieceConfig.json",
+      "dialogue/Adventure/DoremyPortal.yarn",
+      "dialogue/Adventure/NarumiOfferCard.yarn",
+      "dialogue/Adventure/NazrinDetect.yarn",
+      "dialogue/Adventure/ParseeJealousy.yarn",
+      "dialogue/Adventure/SatoriCounseling.yarn",
+      "loc/en/Card.yaml",
+      "loc/en/Common.yaml",
+      "loc/en/Dialogs/Adventure/DoremyPortal.yaml",
+      "loc/en/Dialogs/Adventure/NarumiOfferCard.yaml",
+      "loc/en/Dialogs/Adventure/NazrinDetect.yaml",
+      "loc/en/Dialogs/Adventure/ParseeJealousy.yaml",
+      "loc/en/Dialogs/Adventure/SatoriCounseling.yaml",
+      "loc/en/EnemyUnit.yaml",
+      "loc/en/Exhibit.yaml",
+      "loc/en/StatusEffect.yaml",
+      "loc/ru/Card.yaml",
+      "loc/ru/Common.yaml",
+      "loc/ru/Dialogs/Adventure/AssistKagerou.yaml",
+      "loc/ru/Dialogs/Adventure/KogasaSpook.yaml",
+      "loc/ru/Dialogs/Adventure/NazrinDetect.yaml",
+      "loc/ru/Dialogs/Adventure/SatoriCounseling.yaml",
+      "loc/ru/Exhibit.yaml",
+      "loc/ru/Puzzle.yaml",
+      "loc/ru/StatusEffect.yaml",
+      "loc/ru/UnitName.yaml",
+      "loc/zh-Hans/Common.yaml",
+      "loc/zh-Hans/Dialogs/StartupSelectCard.yaml",
+      "src/LBoL.Base/LBoL.Base.Extensions/CollectionsExtensions.cs",
+      "src/LBoL.Base/LBoL.Base/AssociationList.cs",
+      "src/LBoL.Core/LBoL.Core.PlatformHandlers/EditorPlatformHandler.cs",
+      "src/LBoL.Core/LBoL.Core.PlatformHandlers/StandalonePlatformHandler.cs",
+      "src/LBoL.Core/LBoL.Core.PlatformHandlers/SteamPlatformHandler.cs",
+      "src/LBoL.Core/LBoL.Core.SaveData/GameRunRecordSaveData.cs",
+      "src/LBoL.Core/LBoL.Core.SaveData/GameSettingsSaveData.cs",
+      "src/LBoL.Core/LBoL.Core.Units/EnemyUnit.cs",
+      "src/LBoL.Core/LBoL.Core/GameRunController.cs",
+      "src/LBoL.Core/LBoL.Core/Keywords.cs",
+      "src/LBoL.Core/LBoL.Core/PlatformHandler.cs",
+      "src/LBoL.Core/LBoL.Core/Utils.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/HistoryPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/MainMenuPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/MapPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/RecordCardCell.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/RecordRow.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/SettingPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/SystemBoard.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Widgets/BaseManaWidget.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Widgets/ExhibitWidget.cs",
+      "src/LBoL.Presentation/LBoL.Presentation/Environment.cs",
+      "src/LBoL.Presentation/LBoL.Presentation/GameMaster.cs"
+    ],
+    "removed": [],
+    "renamed": []
+  }
+}

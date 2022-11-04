@@ -211,7 +211,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 			{
 				throw new InvalidOperationException("Cannot query played-seconds while CurrentGameRun is null");
 			}
-			return (DateTime.Now - _currentGameRunStartTime).Seconds + CurrentGameRun.PlayedSeconds;
+			return (DateTime.Now - _currentGameRunStartTime).TotalSeconds.CeilingToInt() + CurrentGameRun.PlayedSeconds;
 		}
 	}
 
@@ -310,6 +310,20 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		{
 			GameSettingsSaveData gameSettingsSaveData = Singleton<GameMaster>.Instance.TryGetGameSettings();
 			gameSettingsSaveData.ShowRandomResult = value;
+			Singleton<GameMaster>.Instance.TriggerSettingsChanged(gameSettingsSaveData);
+		}
+	}
+
+	public static bool IsAnimatingEnvironmentEnabled
+	{
+		get
+		{
+			return Singleton<GameMaster>.Instance.TryGetGameSettings()?.IsAnimatingEnvironmentEnabled ?? true;
+		}
+		set
+		{
+			GameSettingsSaveData gameSettingsSaveData = Singleton<GameMaster>.Instance.TryGetGameSettings();
+			gameSettingsSaveData.IsAnimatingEnvironmentEnabled = value;
 			Singleton<GameMaster>.Instance.TriggerSettingsChanged(gameSettingsSaveData);
 		}
 	}

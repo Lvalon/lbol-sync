@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using LBoL.Base.Extensions;
 using LBoL.ConfigData;
+using LBoL.Core.SaveData;
 using LBoL.Presentation.Units;
 using Spine;
 using UnityEngine;
@@ -15,6 +16,9 @@ public class Environment : MonoBehaviour
 	private Transform spineRoot;
 
 	[SerializeField]
+	private Transform spriteRoot;
+
+	[SerializeField]
 	private GameObject gapRoot;
 
 	[SerializeField]
@@ -22,6 +26,9 @@ public class Environment : MonoBehaviour
 
 	[SerializeField]
 	private List<EnvironmentObject> templates;
+
+	[SerializeField]
+	private List<Transform> simpleTemplates;
 
 	private static bool _inGapRoom;
 
@@ -55,8 +62,24 @@ public class Environment : MonoBehaviour
 		}
 	}
 
+	private void OnEnable()
+	{
+		GameMaster.SettingsChanged += OnSettingsChanged;
+	}
+
+	private void OnDisable()
+	{
+		GameMaster.SettingsChanged -= OnSettingsChanged;
+	}
+
+	private void OnSettingsChanged(GameSettingsSaveData saveData)
+	{
+		Debug.Log("AnimatingEnvironment setting changed: " + GameMaster.IsAnimatingEnvironmentEnabled);
+	}
+
 	public IEnumerator LoadEnvironment(string stageId, int stationLevel)
 	{
+		_ = GameMaster.IsAnimatingEnvironmentEnabled;
 		StageName = stageId;
 		StationLevel = stationLevel;
 		StageConfig stageConfig = StageConfig.FromId(StageName);

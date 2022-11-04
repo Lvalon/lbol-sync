@@ -72,21 +72,6 @@ public sealed class SteamPlatformHandler : PlatformHandler
 		};
 	}
 
-	public override string GetUserName()
-	{
-		return SteamFriends.GetPersonaName();
-	}
-
-	public override string GetLocalSettingsFolder()
-	{
-		return Path.Combine(Application.persistentDataPath);
-	}
-
-	public override string GetRoamingSettingsFolder()
-	{
-		return Path.Combine(Application.persistentDataPath, _steamId.ToString());
-	}
-
 	public override string GetSaveDataFolder()
 	{
 		return Path.Combine(Application.persistentDataPath, _steamId.ToString());
@@ -111,5 +96,20 @@ public sealed class SteamPlatformHandler : PlatformHandler
 		}
 		SteamFriends.SetRichPresence("difficulty", text);
 		SteamFriends.SetRichPresence("steam_display", "#StatusGameRun");
+	}
+
+	public override bool TryGetAchievement(string id, out bool result)
+	{
+		return SteamUserStats.GetAchievement(id, out result);
+	}
+
+	public override void SetAchievement(string id)
+	{
+		SteamUserStats.SetAchievement(id);
+	}
+
+	public override void ClearAchievement(string id)
+	{
+		SteamUserStats.ClearAchievement(id);
 	}
 }

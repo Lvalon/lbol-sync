@@ -23,6 +23,9 @@ public sealed class GameSettingsSaveData
 	[DefaultValue(false)]
 	public bool ShowRandomResult;
 
+	[DefaultValue(true)]
+	public bool IsAnimatingEnvironmentEnabled = true;
+
 	[DefaultValue(false)]
 	public bool SingleEnemyAutoSelect;
 
