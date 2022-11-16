@@ -1,13 +1,13 @@
 // Declared variables (initial values):
 // <<declare $sweetPoison = "">>
-// <<declare $sweetPoisonName = "">>
 // <<declare $lily = "">>
-// <<declare $lilyName = "">>
 // <<declare $hpLose = 0>>
 // <<declare $maxhp = 0>>
 
 title: Main
 ---
+<<set $sweetPoison to "SweetPoison">>
+<<set $lily to "LilyoftheValley">>
 <<set $hpLose to adventureRandom(13, 15)>>
 <<set $maxhp to adventureRandom(4, 6)>>
 <<setAdventureImage "">>
@@ -18,7 +18,7 @@ title: Main
 "Suusan?(It refers to this bunch of lily-of-valley as I remember.)" #line:05cbfe0
 <<optionCard 1 {$sweetPoison}>>
 <<optionCard 2 {$lily}>>
--> 【Accept】Increase maximum life by {$maxhp} , restore all life, gain curse：|{$sweetPoisonName}|. #line:0bf4fe7
+-> 【Accept】Increase maximum life by {$maxhp} , restore all life, gain Misfortune：|{getCardName($sweetPoison)}|. #line:0bf4fe7
     {getPlayerName()}Took the lily-of-valley from Medicine's hand. #line:0e9f8a6
     <<gainMaxHp {$maxhp}>>
     <<healToMax>>
@@ -27,7 +27,7 @@ title: Main
     (The smell is disgusting, but somehow I feel refreshed.) #line:0d37c4e
     <<lEnemyName Medicine>>
     "Suusan is also happy she helps you out~" #line:0e51858
--> 【Refuse】Lose {$hpLose} life, gain a card |{$lilyName}|. #line:05cf379
+-> 【Refuse】Lose {$hpLose} life, gain a card |{getCardName($lily)}|. #line:05cf379
     {getPlayerName()} randomly picked up a bunch of lily-of-valley. #line:0a83369
     <<damage {$hpLose}>>
     <<shake 3>>

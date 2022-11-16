@@ -24,13 +24,6 @@ public sealed class SumirekoGathering : Adventure
 	protected override void InitVariables(IVariableStorage storage)
 	{
 		IReadOnlyList<Card> baseDeck = GameRun.BaseDeck;
-		storage.SetValue("$hasConsole", GameRun.Player.HasExhibit<WaijieYouxiji>());
-		WaijieYouxiji waijieYouxiji = LBoL.Core.Library.CreateExhibit<WaijieYouxiji>();
-		storage.SetValue("$ns", waijieYouxiji.Id);
-		storage.SetValue("$nsName", waijieYouxiji.Name);
-		WaijieYanshuang waijieYanshuang = LBoL.Core.Library.CreateExhibit<WaijieYanshuang>();
-		storage.SetValue("$yanShuang", waijieYanshuang.Id);
-		storage.SetValue("$yanShuangName", waijieYanshuang.Name);
 		rareCard = baseDeck.Where((Card e) => e.Config.Rarity == Rarity.Rare && !e.Unremovable && e.CardType != CardType.Misfortune && e.CardType != CardType.Status).SampleOrDefault(GameRun.AdventureRng);
 		if (rareCard != null)
 		{

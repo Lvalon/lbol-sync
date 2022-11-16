@@ -57,9 +57,11 @@ public class L10nManager : Singleton<L10nManager>
 		Info = InfoTable[Localization.CurrentLocale];
 		await Localization.ReloadCommonAsync();
 		await UnitNameTable.ReloadLocalizationAsync();
+		await EntityNameTable.ReloadExtraLocalizationAsync();
 		await Library.ReloadLocalizationsAsync();
 		await Keywords.ReloadAsync();
 		await PuzzleFlags.ReloadAsync();
+		await Achievements.ReloadLocalizationAsync();
 		foreach (UiBase item in UiManager.EnumerateAll())
 		{
 			await item.CustomLocalizationAsync();

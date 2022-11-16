@@ -45,7 +45,7 @@ public class DialogRunner
 	{
 		_name = name;
 		_program = Program.Parser.ParseFrom(byteCode);
-		VariableStorage = variableStorage ?? new MemoryVariableStore();
+		VariableStorage = variableStorage ?? new DialogStorage();
 		_dialogue = new Dialogue(VariableStorage)
 		{
 			LanguageCode = Localization.CurrentLocale.ToAlpha2Name(),

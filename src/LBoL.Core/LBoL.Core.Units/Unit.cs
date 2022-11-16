@@ -336,6 +336,10 @@ public abstract class Unit : GameEntity
 		effect.ClampMax();
 		_statusEffects.Add(effect);
 		effect.TriggerAdded(this);
+		if (effect.Type == StatusEffectType.Positive && this is PlayerUnit && GameRun.IsAutoSeed && GameRun.JadeBox.Empty() && _statusEffects.Count((StatusEffect e) => e.Type == StatusEffectType.Positive) >= 20)
+		{
+			GameRun.AchievementHandler.UnlockAchievement(AchievementKey.JiangshenYishi);
+		}
 		return StatusEffectAddResult.Added;
 	}
 
@@ -422,7 +426,12 @@ public abstract class Unit : GameEntity
 		int num = CheckIsInt(info.Damage, "Damage is not int", "Damage is negative");
 		int num2 = CheckIsInt(info.DamageBlocked, "Damage blocked is not int", "Damage blocked is negative");
 		int num3 = CheckIsInt(info.DamageShielded, "Damage shielded is not int", "Damage shielded is negative");
-		Hp = Math.Max(Hp - num, 0);
+		Hp -= num;
+		if (Hp < 0)
+		{
+			info.OverDamage = -Hp;
+			Hp = 0;
+		}
 		if (Block < num2)
 		{
 			Debug.LogError($"{DebugName} taking damage is over-blocked (block={Block}, taking={num2})");
@@ -481,6 +490,10 @@ public abstract class Unit : GameEntity
 		int num2 = Math.Min(shield.RoundToInt(MidpointRounding.AwayFromZero), 9999 - Shield);
 		Block += num;
 		Shield += num2;
+		if (Shield >= 1000 && this is PlayerUnit && GameRun.IsAutoSeed && GameRun.JadeBox.Empty())
+		{
+			GameRun.AchievementHandler.UnlockAchievement(AchievementKey.BoliJiejie);
+		}
 		return (block: num, shield: num2);
 	}
 

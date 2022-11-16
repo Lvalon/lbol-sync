@@ -219,7 +219,7 @@ public abstract class Station
 			StationType.Shop => new ShopStation(), 
 			StationType.Adventure => new AdventureStation(), 
 			StationType.Boss => new BossStation(), 
-			StationType.BattleAdvTest => new SelectDebugContentStation(), 
+			StationType.BattleAdvTest => new BattleAdvTestStation(), 
 			StationType.Entry => new EntryStation(), 
 			StationType.Select => new SelectStation(), 
 			StationType.Trade => new TradeStation(), 

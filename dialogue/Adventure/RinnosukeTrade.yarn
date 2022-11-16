@@ -1,60 +1,59 @@
 // Declared variables (initial values):
-// <<declare $glasses = "">>
-// <<declare $glassesName = "">>
-// <<declare $ns = "">>
-// <<declare $nsName = "">>
 // <<declare $exhibit1 = "">>
-// <<declare $exhibit1Name = "">>
 // <<declare $exhibit1Price = 0>>
 // <<declare $exhibit2 = "">>
-// <<declare $exhibit2Name = "">>
 // <<declare $exhibit2Price = 0>>
 // <<declare $option1 = "">>
 // <<declare $option2 = "">>
+// <<declare $hasGlasses = false>>
+// <<declare $glasses = "">>
+// <<declare $ns = "">>
 // <<declare $canSell1 = false>>
 // <<declare $canSell2 = false>>
-// <<declare $hasGlasses = false>>
 
 title: Main
 ---
+<<set $hasGlasses to hasExhibit("WaijieYanjing")>>
+<<set $glasses to "WaijieYanjing">>
+<<set $ns to "WaijieYouxiji">>
 <<setAdventureImage "">>
 <<enemyTitle Rinnosuke>>
 <<lEnemyName Rinnosuke>>
-"I can recycle items that you no longer need." #line:03aa37a
+"I can take possession of items which you no longer need." #line:03aa37a
 <<if $canSell1>>
     <<optionExhibit 1 {$exhibit1}>>
     <<varLine option1>>
-    【Trade】Sell |{$exhibit1Name}| ，receive  {$exhibit1Price} <sprite="Point" name="Gold">. #line:01e38f2
+    [Trade] Sell |{getExhibitName($exhibit1)}| , receive  {$exhibit1Price} <sprite="Point" name="Gold">. #line:01e38f2
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
-    【Invalid】You have no items to sell. #line:0de0aae
+    [Invalid] You have no items to sell. #line:0de0aae
 <<endif>>
 <<if $canSell2>>
     <<optionExhibit 2 {$exhibit2}>>
     <<varLine option2>>
-    【Trade】Sell |{$exhibit2Name}| ，receive  {$exhibit2Price} <sprite="Point" name="Gold">. #line:06c2fe7
+    [Trade] Sell |{getExhibitName($exhibit2)}| ，receive  {$exhibit2Price} <sprite="Point" name="Gold">. #line:06c2fe7
 <<else>>
     <<optionActive 2 false>>
     <<varLine option2>>
-    【Invalid】You have no items to sell. #line:0cc8782
+    [Invalid] You have no items to sell. #line:0cc8782
 <<endif>>
 -> {$option1} #line:055489d
-    <<loseExhibit {$exhibit1}>>
+    <<sellExhibit {$exhibit1}>>
     <<gainMoney {$exhibit1Price}>>
     <<jump SellSomething>>
 -> {$option2} #line:02e28b1
-    <<loseExhibit {$exhibit2}>>
+    <<sellExhibit {$exhibit2}>>
     <<gainMoney {$exhibit2Price}>>
     <<jump SellSomething>>
--> 【Leave】Nothing happens. #line:053c5be
+-> [Leave] Nothing happens. #line:053c5be
     <<jump SellNothing>>
 ===
 
 title: SellSomething
 ---
 <<lPlayerName>>
-"Then this is it. I've always felt it was useless." #line:09bbfcf
+"You can have this then, I don't have any use for it." #line:09bbfcf
 <<lEnemyName Rinnosuke>>
 "Payment received." #line:06f5fec
 <<jump EndSell>>
@@ -64,10 +63,10 @@ title: SellNothing
 ---
 <<if $canSell1 || $canSell2>>
     <<lPlayerName>>
-    "Don't feel like selling anything, I love them all." #line:0cfaa58
+    "I'm fond of all my items thank you very much." #line:0cfaa58
 <<else>>
     <<lPlayerName>>
-    "Let me see-well there's nothing to sell." #line:0682da0
+    "Well, I don't have anything to sell." #line:0682da0
 <<endif>>
 <<jump EndSell>>
 ===
@@ -88,20 +87,20 @@ title: Trade
 <<optionExhibit 1 {$ns}>>
 <<crossfadeAdventureImage "2" 0.2>>
 <<lEnemyName Rinnosuke>>
-"Oh, isn't it......\nMiss {getPlayerShortName()}, you're carrying something that means a lot to me." #line:0bd086d
+"Oh, isn't this...\nMiss {getPlayerShortName()}, you're carrying something that means a lot to me." #line:0bd086d
 <<lEnemyName Rinnosuke>>
-"I'll trade an useful item for it." #line:0bb144b
--> 【Agree】Deliver |{$glassesName}|, gain |{$nsName}|. #line:00db216
+"I'll give you a very helpful item in exchange for it." #line:0bb144b
+-> [Agree] Deliver |{getExhibitName($glasses)}|, gain |{getExhibitName($ns)}|. #line:00db216
     <<trade 1>>
     <<crossfadeAdventureImage "3" 0.2>>
     <<lEnemyName Rinnosuke>>
-    "Bravo!" #line:0e58d44
+    "Great!" #line:0e58d44
     <<lPlayerName>>
-    "How does a square box make its use? Feel I'm cheated alrady." #line:0e77e0d
--> 【Leave】Nothing happens. #line:0431aa2
+    "How's this square box supposed to help? Feels like I got scammed." #line:0e77e0d
+-> [Leave] Nothing happens. #line:0431aa2
     <<crossfadeAdventureImage "4" 0.2>>
     <<lEnemyName Rinnosuke>>
-    "Shock!" #line:0c159c6
+    "No way!" #line:0c159c6
     <<lPlayerName>>
-    "He wants the glasses that bad?" #line:0ca56ad
+    "He wants the glasses that badly?" #line:0ca56ad
 ===

@@ -1,25 +1,25 @@
 Basic:
   Name: Basic
-  Description: 'This card is part of your starting library.'
+  Description: 'This card is part of the starting library.'
 
 Ability:
   Name: Ability
   Description: |-
     Grants a continuous effect until end of combat.
-    You may only play each copy of an |Ability| card once per combat.
+    Each copy of an |Ability| card can only be played once per combat.
 
 Misfortune:
-  Name: Curse
-  Description: 'A negative card. Remains in your library between combats.'
+  Name: Misfortune
+  Description: 'A negative card. Remains in the library between combats.'
 
 Unremovable:
   Name: Unremovable
-  Description: 'This card cannot be removed from your library.'
+  Description: 'This card cannot be removed from the library.'
 
 Tool:
   Name: Tool
   Description: |-
-    |Tool| cards are colorless and have |Limited X|. (After playing this card |X| times, remove it from your library.)
+    |Tool| cards are colorless and have |Limited X|. (After playing this card |X| times, remove it from the library.)
     Cannot be copied.
 
 Copy:
@@ -28,29 +28,29 @@ Copy:
 
 Accuracy:
   Name: Accurate
-  Description: 'Removes all |Graze| from the target before dealing damage.'
+  Description: 'Accurate attacks cannot be |Grazed|.'
 
 Block:
   Name: Block
-  Description: 'Damage reduces |Block| instead of reducing your life or |Barrier|.
-    At the start of your next turn, lose all |Block|.'
+  Description: 'Damage reduces |Block| instead of reducing life or |Barrier|. At the
+    start of a character''s turn, they lose all |Block|.'
 
 Shield:
   Name: Barrier
-  Description: 'Damage reduces |Barrier| instead of reducing your life.'
+  Description: 'Damage reduces |Barrier| instead of reducing life.'
 
 Philosophy:
-  Name: Chromatic Mana <sprite="ManaSprite" name="P">
+  Name: Philosopher's Mana <sprite="ManaSprite" name="P">
   Description: '<sprite="ManaSprite" name="P"> represents one mana that''s all colors.'
 
 Upgrade:
   Name: Upgrade
-  Description: 'Improves a card.'
+  Description: 'Improves a card''s effect or reduces its cost.'
 
 Power:
   Name: Power <sprite="Point" name="Power">
-  Description: '<sprite="Point" name="Power"> charges your |Spell Card| |d:(displayed
-    beneath your character portrait)|.'
+  Description: '<sprite="Point" name="Power"> charges the Spell Card |d:(displayed
+    beneath the character portrait)|.'
 
 Forbidden:
   Name: Unplayable
@@ -62,62 +62,60 @@ Exile:
 
 Ethereal:
   Name: Ethereal
-  Description: 'At the end of your turn, if this card is in your hand, |Exile| it.'
+  Description: 'At the end of the Player''s turn, if this card is in the hand, |Exile|
+    it.'
 
 Initial:
   Name: Innate
-  Description: 'Begin combat with this card on top of your library.'
+  Description: 'Begin combat with this card on top of the draw pile.'
 
 Retain:
   Name: Retain
-  Description: 'This card is not discarded when you end your turn.'
+  Description: 'This card is not discarded when the turn ends.'
 
 TempRetain:
   Name: Fleeting
-  Description: 'This card has |Retain| and |Exile|. When you |Retain| this card twice,
+  Description: 'This card has |Retain| and |Exile|. When this card is |Retained| twice,
     |Exile| it.'
 
 Replenish:
-  Name: Brimming
+  Name: Replenish
   Description: 'When drawn, draw a card.'
 
 Purified:
   Name: Pure
-  Description: 'You may spend mana as though it were mana of any color to play this
-    card.'
+  Description: 'Removes all colored mana from a card''s mana cost.'
 
 Debut:
   Name: Debut
-  Description: 'When you play this card for the first time each combat, its |Debut|
-    effect triggers.'
+  Description: 'Activates when this card is played for the first time each combat.'
 
 Instinct:
   Name: Instinct
-  Description: 'While this card is at the left most or right most position in your
-    hand, its |Instinct| effect triggers.'
+  Description: 'Activates if this card is the leftmost or rightmost card in the hand.'
 
 XCost:
-  Name: X cost
-  Description: 'When you play this card, your excess floating mana is spent to pay
-    for |X|.'
+  Name: X Cost
+  Description: 'When this card is played, excess floating mana is spent to pay for
+    |X|.'
 
 Synergy:
-  Name: Synergy
-  Description: 'For each Y spent to cast this card, repeat the listed effect once.'
+  Name: Synergy Y
+  Description: 'For each Y spent to play this card, repeat the listed effect once.'
 
 Scry:
   Name: Scry X
-  Description: 'Look at the top X cards of your |draw pile|. You may discard any number
-    of them.'
+  Description: 'Look at the top X cards of the draw pile. Any number of them may be
+    sent to the discard pile.'
 
 Purify:
-  Name: Cleanse X
-  Description: 'Convert X mana of your most abundant mana color to <sprite="ManaSprite"
+  Name: Purify X
+  Description: 'Convert X of the most abundant mana color to <sprite="ManaSprite"
     name="C">.'
 
 Expel:
   Name: Expel
-  Description: '|Expel| effects trigger when a non|Summon| enemy is defeated.'
+  Description: 'Activates when this card''s effect defeats a non-Summon enemy.'
 
 Morph:
   Name: Mana Cost Change
@@ -125,26 +123,28 @@ Morph:
 
 TempMorph:
   Name: Temporary Mana Cost Change
-  Description: 'The mana cost of this card is changed until it leaves your hand.'
+  Description: 'The mana cost of this card is changed until it leaves the hand.'
 
 Overdrive:
   Name: Overdrive X
-  Description: 'When you play this card, if you have at least X |Charge|, consume
-    that much |Charge| to trigger its |Overdrive| effect.'
+  Description: 'Activated if the Player has at least X |Charge|, consuming that |Charge|.'
 
 Grow:
   Name: Growth
-  Description: 'When you play this card, increase its numeric effects by the listed
-    amount for the rest of combat.'
+  Description: 'When this card is played, improve it by the listed quality until end
+    of combat.'
 
 Benwo:
   Name: Id
-  Description: 'While in the |Id| state, you deal and take double damage with/from
-    |Attacks|.'
+  Description: 'While in the |Id| state, the Player deals and takes double damage
+    from attacks.'
 
 Chaowo:
   Name: Super-ego
-  Description: 'When you leave the |Super-ego| state, add <sprite="ManaSprite" name="P"><sprite="ManaSprite"
+  Description: 'When leaving the |Super-ego| state, gain <sprite="ManaSprite" name="P"><sprite="ManaSprite"
     name="P">.'
 
 
+GamerunInitial:
+  Name: Game Run Initial
+  Description: Mark for Game Run Initial (Debug).

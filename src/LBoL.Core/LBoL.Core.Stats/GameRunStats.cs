@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using YamlDotNet.Serialization;
 
 namespace LBoL.Core.Stats;
@@ -32,4 +33,10 @@ public sealed class GameRunStats
 	public int ShopConsumed;
 
 	public int MaxHpGained;
+
+	public int TotalGainTreasure;
+
+	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitDefaults)]
+	[DefaultValue(true)]
+	public bool NoExhibitFlag = true;
 }

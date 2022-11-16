@@ -71,14 +71,18 @@ public sealed class TopMessagePanel : UiPanel
 	{
 		_messageHeight = messageTemplate.rect.height;
 		messageTemplate.gameObject.SetActive(value: false);
-		AudioManager.BgmChanged += ShowBgmHint;
 		JadeBoxDefaultPosition = jadeBoxPanel.anchoredPosition;
 		JadeBoxDefaultSize = jadeBoxPanel.sizeDelta;
 		jadeBoxTemplate.gameObject.SetActive(value: false);
 		ShowJadeBoxPanel = false;
 	}
 
-	private void OnDestroy()
+	private void OnEnable()
+	{
+		AudioManager.BgmChanged += ShowBgmHint;
+	}
+
+	private void OnDisable()
 	{
 		AudioManager.BgmChanged -= ShowBgmHint;
 	}
@@ -88,9 +92,10 @@ public sealed class TopMessagePanel : UiPanel
 		RectTransform message = UnityEngine.Object.Instantiate(messageTemplate, root);
 		message.gameObject.SetActive(value: true);
 		message.GetComponentInChildren<TextMeshProUGUI>().text = content;
-		foreach (RectTransform message2 in _messages)
+		foreach (var item in _messages.WithIndices())
 		{
-			message2.DOLocalMoveY(_messageHeight, 0.2f).SetRelative();
+			var (num, _) = item;
+			item.elem.DOLocalMoveY(_messageHeight * (float)num, 0.2f);
 		}
 		_messages.Add(message);
 		CanvasGroup orAddComponent = message.gameObject.GetOrAddComponent<CanvasGroup>();

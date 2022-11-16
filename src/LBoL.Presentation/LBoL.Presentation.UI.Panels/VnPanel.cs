@@ -137,43 +137,164 @@ public class VnPanel : UiPanel
 
 	private class AdvSlot
 	{
-		public RawImage FrontImage { get; }
+		private readonly RawImage _foreImage;
 
-		public RawImage BackImage { get; }
+		private readonly RawImage _backImage;
+
+		private string _path;
+
+		private float _scale;
+
+		private float _alpha;
 
 		public bool IsActive
 		{
 			get
 			{
-				return FrontImage.gameObject.activeSelf;
+				return _foreImage.gameObject.activeSelf;
 			}
 			set
 			{
-				FrontImage.gameObject.SetActive(value);
+				_foreImage.gameObject.SetActive(value);
+				if (!value)
+				{
+					_backImage.gameObject.SetActive(value: false);
+				}
 			}
 		}
 
-		public AdvSlot(RawImage front, RawImage back)
+		public AdvSlot(RawImage fore, RawImage back)
 		{
-			FrontImage = front;
-			BackImage = back;
+			_foreImage = fore;
+			_backImage = back;
 		}
 
-		public RawImage GetImage(bool front)
+		private RawImage GetImage(bool front)
 		{
 			if (!front)
 			{
-				return BackImage;
+				return _backImage;
 			}
-			return FrontImage;
+			return _foreImage;
+		}
+
+		public void SetImage(bool front, string path, float alpha)
+		{
+			if (front)
+			{
+				_path = path;
+				_alpha = alpha;
+				_scale = 1f;
+			}
+			Texture2D texture = ResourcesHelper.LoadAdventureImage(path);
+			RawImage image = GetImage(front);
+			image.texture = texture;
+			image.color = new Color(1f, 1f, 1f, alpha);
+		}
+
+		public void SetAlpha(bool front, float alpha)
+		{
+			if (front)
+			{
+				_alpha = alpha;
+			}
+			GetImage(front).color = new Color(1f, 1f, 1f, alpha);
+		}
+
+		public IEnumerator CrossfadeImage(string path, float time)
+		{
+			_path = path;
+			_alpha = 1f;
+			Texture2D texture = ResourcesHelper.LoadAdventureImage(path);
+			if (IsActive)
+			{
+				_backImage.texture = texture;
+				_backImage.gameObject.SetActive(value: true);
+				yield return _foreImage.DOFade(0f, time).WaitForCompletion();
+				_foreImage.texture = texture;
+				_foreImage.color = Color.white;
+				_backImage.texture = null;
+				_backImage.gameObject.SetActive(value: false);
+			}
+			else
+			{
+				IsActive = true;
+				_foreImage.texture = texture;
+				yield return _foreImage.DOFade(1f, time).From(0f).WaitForCompletion();
+			}
+		}
+
+		public YieldInstruction FadeAsync(bool front, float alpha, float time)
+		{
+			if (front)
+			{
+				_alpha = alpha;
+			}
+			return GetImage(front).DOFade(alpha, time).WaitForCompletion();
+		}
+
+		public void SetScale(bool front, float scale)
+		{
+			if (front)
+			{
+				_scale = scale;
+			}
+			GetImage(front).transform.localScale = new Vector3(scale, scale, scale);
+		}
+
+		public YieldInstruction ZoomAsync(bool front, float scale, float time)
+		{
+			if (front)
+			{
+				_scale = scale;
+			}
+			return GetImage(front: true).transform.DOScale(scale, time).SetEase(Ease.OutQuint).WaitForCompletion();
 		}
 
 		public void Clear()
 		{
 			IsActive = false;
-			FrontImage.texture = null;
-			BackImage.texture = null;
-			BackImage.gameObject.SetActive(value: false);
+			_foreImage.texture = null;
+			_foreImage.gameObject.SetActive(value: false);
+			_backImage.texture = null;
+			_backImage.gameObject.SetActive(value: false);
+		}
+
+		public AdvSlotSaveData Save()
+		{
+			if (_backImage.gameObject.activeSelf)
+			{
+				Debug.LogError("[VnPanel] Saving while back image is active");
+			}
+			if (_foreImage.gameObject.activeSelf)
+			{
+				return new AdvSlotSaveData
+				{
+					Path = _path,
+					Alpha = _alpha,
+					Scale = _scale
+				};
+			}
+			return null;
+		}
+
+		public void Restore(AdvSlotSaveData saveData)
+		{
+			if (saveData != null)
+			{
+				_path = saveData.Path;
+				_alpha = saveData.Alpha;
+				_scale = saveData.Scale;
+				Texture2D texture = ResourcesHelper.LoadAdventureImage(_path);
+				_foreImage.texture = texture;
+				_foreImage.color = new Color(1f, 1f, 1f, _alpha);
+				_foreImage.transform.localScale = new Vector3(_scale, _scale, _scale);
+				_foreImage.gameObject.SetActive(value: true);
+			}
+			else
+			{
+				Clear();
+			}
 		}
 	}
 
@@ -206,9 +327,6 @@ public class VnPanel : UiPanel
 
 	[SerializeField]
 	private AdvSlotEntry[] advSlots;
-
-	[SerializeField]
-	private GameObject advMask;
 
 	[SerializeField]
 	private Transform characterSlotRoot;
@@ -255,8 +373,7 @@ public class VnPanel : UiPanel
 	[SerializeField]
 	private MuseumExhibitWidget exhibitWidgetTemplate;
 
-	[SerializeField]
-	private Button nextButton;
+	public Button nextButton;
 
 	[SerializeField]
 	private TextMeshProUGUI nextButtonText;
@@ -287,6 +404,8 @@ public class VnPanel : UiPanel
 	private bool _allSkipping;
 
 	private VnExtraSettings _extraSettings;
+
+	private DialogStorage _storage;
 
 	private readonly List<SimpleTooltipSource> _optionTooltipList = new List<SimpleTooltipSource>();
 
@@ -451,8 +570,9 @@ public class VnPanel : UiPanel
 	{
 		if (arg.StartsWith('@'))
 		{
-			ReadOnlySpan<char> span = ((ReadOnlySpan<char>)arg)[1..];
-			if (MemoryExtensions.Equals(span, "PlayerName", StringComparison.Ordinal))
+			ReadOnlySpan<char> readOnlySpan = arg;
+			ReadOnlySpan<char> readOnlySpan2 = readOnlySpan[1..];
+			if (MemoryExtensions.Equals(readOnlySpan2, "PlayerName", StringComparison.Ordinal))
 			{
 				UnitName obj = GameRun?.Player.GetName() ?? UnitNameTable.GetDefaultPlayerName();
 				(bool colored, NounCase @case, UnitNameStyle style) tuple = UnitName.ParseFormat(format);
@@ -460,13 +580,23 @@ public class VnPanel : UiPanel
 				UnitNameStyle item2 = tuple.style;
 				return obj.ToString(colored: true, item, item2);
 			}
-			if (MemoryExtensions.Equals(span, "PlayerShortName", StringComparison.Ordinal))
+			if (MemoryExtensions.Equals(readOnlySpan2, "PlayerShortName", StringComparison.Ordinal))
 			{
 				UnitName obj2 = GameRun?.Player.GetName() ?? UnitNameTable.GetDefaultPlayerName();
 				(bool colored, NounCase @case, UnitNameStyle style) tuple2 = UnitName.ParseFormat(format);
 				NounCase item3 = tuple2.@case;
 				UnitNameStyle item4 = tuple2.style;
 				return obj2.ToString(colored: true, item3, (item4 == UnitNameStyle.Default) ? UnitNameStyle.Short : item4);
+			}
+			if (readOnlySpan2.StartsWith("Exhibit-", StringComparison.Ordinal))
+			{
+				readOnlySpan = readOnlySpan2;
+				return LBoL.Core.Library.CreateExhibit(new string(readOnlySpan["Exhibit-".Length..])).GetName(format);
+			}
+			if (readOnlySpan2.StartsWith("Card-", StringComparison.Ordinal))
+			{
+				readOnlySpan = readOnlySpan2;
+				return LBoL.Core.Library.CreateCard(new string(readOnlySpan["Card-".Length..])).GetName(format);
 			}
 			throw new ArgumentException("Invalid argument in dialog: " + arg);
 		}
@@ -481,6 +611,7 @@ public class VnPanel : UiPanel
 			_nextButtonStringIndex = index;
 		}
 		nextButton.gameObject.SetActive(active);
+		nextButton.interactable = active;
 		if (index.HasValue)
 		{
 			TextMeshProUGUI textMeshProUGUI = nextButtonText;
@@ -947,28 +1078,60 @@ public class VnPanel : UiPanel
 		}
 	}
 
-	public Coroutine RunDialog(string vnName, IVariableStorage storage, Yarn.Library library, [MaybeNull] RuntimeCommandHandler extraCommandHandler = null, [MaybeNull] string startNode = null, [MaybeNull] Adventure adventure = null, [MaybeNull] VnExtraSettings extraSettings = null)
+	private AdventureSaveData SaveAdventureState(string jumpTargetNodeName)
+	{
+		if (_runningCoroutine == null || _currentAdventure == null)
+		{
+			throw new InvalidOperationException("[VnPanel] Cannot save adventure state while not in adventure");
+		}
+		return new AdventureSaveData
+		{
+			AdventureId = _currentAdventure.Id,
+			NodeName = jumpTargetNodeName,
+			StorageJson = _storage.Save(),
+			Slots = _advSlots.Select((AdvSlot slot) => slot.Save()).ToArray()
+		};
+	}
+
+	public Coroutine RunDialog(string vnName, DialogStorage storage, Yarn.Library library, [MaybeNull] RuntimeCommandHandler extraCommandHandler = null, [MaybeNull] string startNode = null, [MaybeNull] Adventure adventure = null, [MaybeNull] VnExtraSettings extraSettings = null)
 	{
 		if (_runningCoroutine != null)
 		{
 			throw new InvalidOperationException("Already in dialog");
 		}
-		if (storage == null)
-		{
-			storage = new MemoryVariableStore();
-		}
-		if (GameRun != null)
-		{
-			string id = GameRun.Player.Id;
-			storage.SetValue("$playerId", id);
-			storage.SetValue("$playerName", GameRun.Player.NarrativeName);
-			storage.SetValue("$playerShortName", GameRun.Player.NarrativeShortName);
-			storage.SetValue("$playerFullName", GameRun.Player.NarrativeFullName);
-		}
 		_canSkipAll = false;
 		_allSkipping = false;
 		_extraSettings = extraSettings;
-		_runningCoroutine = StartCoroutine(CoRunDialog(vnName, storage, library, extraCommandHandler, startNode, adventure));
+		_storage = storage ?? new DialogStorage();
+		_runningCoroutine = StartCoroutine(CoRunDialog(vnName, _storage, library, extraCommandHandler, startNode, adventure));
+		return _runningCoroutine;
+	}
+
+	public Coroutine RestoreAdventure(string vnName, Adventure adventure, AdventureSaveData saveData, DialogStorage storage, Yarn.Library library, [MaybeNull] RuntimeCommandHandler extraCommandHandler, [MaybeNull] VnExtraSettings extraSettings = null)
+	{
+		if (_runningCoroutine != null)
+		{
+			throw new InvalidOperationException("Already in dialog");
+		}
+		_storage = storage;
+		_canSkipAll = false;
+		_allSkipping = false;
+		_extraSettings = extraSettings;
+		adventureFrame.gameObject.SetActive(value: true);
+		adventureTitle.gameObject.SetActive(value: true);
+		int num = saveData.Slots.Length;
+		foreach (var (num2, advSlot) in _advSlots.WithIndices())
+		{
+			if (num2 < num)
+			{
+				advSlot.Restore(saveData.Slots[num2]);
+			}
+			else
+			{
+				advSlot.Clear();
+			}
+		}
+		_runningCoroutine = StartCoroutine(CoRunDialog(vnName, _storage, library, extraCommandHandler, saveData.NodeName, adventure));
 		return _runningCoroutine;
 	}
 
@@ -990,7 +1153,7 @@ public class VnPanel : UiPanel
 		}
 	}
 
-	private IEnumerator CoRunDialog(string vnName, IVariableStorage storage, Yarn.Library library, [MaybeNull] RuntimeCommandHandler extraCommandHandler = null, [MaybeNull] string startNode = null, [MaybeNull] Adventure adventure = null)
+	private IEnumerator CoRunDialog(string vnName, DialogStorage storage, Yarn.Library library, [MaybeNull] RuntimeCommandHandler extraCommandHandler = null, [MaybeNull] string startNode = null, [MaybeNull] Adventure adventure = null)
 	{
 		UniTask<DialogRunner> task = DialogRunner.LoadAsync(vnName, storage, library);
 		DialogRunner runner = null;
@@ -1167,7 +1330,6 @@ public class VnPanel : UiPanel
 		adventureTitle.SetActive(value: false);
 		adventureFrame.gameObject.SetActive(value: false);
 		optionsRoot.SetActive(value: false);
-		advMask.SetActive(value: false);
 		root.SetActive(value: false);
 	}
 
@@ -1271,6 +1433,14 @@ public class VnPanel : UiPanel
 	[UsedImplicitly]
 	public void Jump(string nodeName)
 	{
+		_dialogRunner.Jump(nodeName);
+	}
+
+	[RuntimeCommand("saveAndJump", "")]
+	[UsedImplicitly]
+	public void SaveAndJump(string nodeName)
+	{
+		GameMaster.RequestSaveGameRunInAdventure(SaveAdventureState(nodeName));
 		_dialogRunner.Jump(nodeName);
 	}
 
@@ -1397,8 +1567,15 @@ public class VnPanel : UiPanel
 			Debug.Log("Cannot set adventure image without currentAdventureName, call <<setAdventure>> first");
 			return;
 		}
-		Texture2D texture = ResourcesHelper.LoadAdventureImage(_currentAdventure.Id + suffix);
-		SetAdventureImage(texture, slotIndex, alpha);
+		if (!_advSlots.TryGetValue(slotIndex, out var result))
+		{
+			Debug.LogError($"Cannot find adventure slot {slotIndex}");
+			return;
+		}
+		adventureFrame.gameObject.SetActive(value: true);
+		adventureTitle.gameObject.SetActive(value: true);
+		result.SetImage(front: true, _currentAdventure.Id + suffix, alpha);
+		result.IsActive = true;
 	}
 
 	[RuntimeCommand("setAdventureImageAlpha", "")]
@@ -1407,7 +1584,7 @@ public class VnPanel : UiPanel
 	{
 		if (_advSlots.TryGetValue(slotIndex, out var result))
 		{
-			result.GetImage(front).color = new Color(1f, 1f, 1f, alpha);
+			result.SetAlpha(front, alpha);
 		}
 		else
 		{
@@ -1421,7 +1598,21 @@ public class VnPanel : UiPanel
 	{
 		if (_advSlots.TryGetValue(slotIndex, out var result))
 		{
-			yield return result.GetImage(front).DOFade(alpha, time).WaitForCompletion();
+			yield return result.FadeAsync(front, alpha, time);
+		}
+		else
+		{
+			Debug.LogError($"Cannot find adventure slot {slotIndex}");
+		}
+	}
+
+	[RuntimeCommand("setAdventureImageScale", "")]
+	[UsedImplicitly]
+	public void SetAdventureImageScale(float scale, int slotIndex = 0, bool front = true)
+	{
+		if (_advSlots.TryGetValue(slotIndex, out var result))
+		{
+			result.SetScale(front, scale);
 		}
 		else
 		{
@@ -1431,11 +1622,11 @@ public class VnPanel : UiPanel
 
 	[RuntimeCommand("zoomAdventureImage", "")]
 	[UsedImplicitly]
-	public IEnumerator ZoomAdventureImage(float scale, float time, int slotIndex = 0, bool zoomIn = true)
+	public IEnumerator ZoomAdventureImage(float scale, float time, int slotIndex = 0, bool front = true)
 	{
 		if (_advSlots.TryGetValue(slotIndex, out var result))
 		{
-			yield return result.GetImage(front: true).transform.DOScale(scale, time).SetEase(Ease.OutQuint).WaitForCompletion();
+			yield return result.ZoomAsync(front, scale, time);
 		}
 		else
 		{
@@ -1447,30 +1638,14 @@ public class VnPanel : UiPanel
 	[UsedImplicitly]
 	public IEnumerator CrossfadeAdventureImage(string suffix, float time, int slotIndex = 0)
 	{
-		AdvSlot slot;
+		AdvSlot result;
 		if (_currentAdventure == null)
 		{
 			Debug.LogError("Cannot set adventure image while current adventure is null");
 		}
-		else if (_advSlots.TryGetValue(slotIndex, out slot))
+		else if (_advSlots.TryGetValue(slotIndex, out result))
 		{
-			Texture2D texture = ResourcesHelper.LoadAdventureImage(_currentAdventure.Id + suffix);
-			if (slot.IsActive)
-			{
-				slot.BackImage.texture = texture;
-				slot.BackImage.gameObject.SetActive(value: true);
-				yield return slot.FrontImage.DOFade(0f, time).WaitForCompletion();
-				slot.FrontImage.texture = texture;
-				slot.FrontImage.color = Color.white;
-				slot.BackImage.texture = null;
-				slot.BackImage.gameObject.SetActive(value: false);
-			}
-			else
-			{
-				slot.IsActive = true;
-				slot.FrontImage.texture = texture;
-				yield return slot.FrontImage.DOFade(1f, time).From(0f).WaitForCompletion();
-			}
+			yield return result.CrossfadeImage(_currentAdventure.Id + suffix, time);
 		}
 		else
 		{
@@ -1490,31 +1665,6 @@ public class VnPanel : UiPanel
 		{
 			Debug.LogError($"Cannot find adventure slot {slotIndex}");
 		}
-	}
-
-	private void SetAdventureImage(Texture texture, int slotIndex, float alpha = 1f, bool front = true)
-	{
-		if (!_advSlots.TryGetValue(slotIndex, out var result))
-		{
-			Debug.LogError($"Cannot find adventure slot {slotIndex}");
-			return;
-		}
-		if (texture == null)
-		{
-			result.Clear();
-			return;
-		}
-		adventureFrame.gameObject.SetActive(value: true);
-		adventureTitle.gameObject.SetActive(value: true);
-		RawImage image = result.GetImage(front);
-		image.texture = texture;
-		image.color = new Color(1f, 1f, 1f, alpha);
-		if (slotIndex == 4)
-		{
-			image.rectTransform.localScale = new Vector3(1.2f, 1.2f, 1.2f);
-			advMask.SetActive(value: true);
-		}
-		result.IsActive = true;
 	}
 
 	[RuntimeCommand("showPlayer", "")]

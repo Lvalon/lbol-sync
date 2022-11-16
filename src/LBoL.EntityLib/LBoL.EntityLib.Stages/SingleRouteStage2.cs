@@ -19,10 +19,13 @@ public sealed class SingleRouteStage2 : Stage
 		BossPool = new RepeatableRandomPool<string> { "Yuyuko" };
 	}
 
-	public override GameMap CreateMapAndBoss()
+	public override void InitBoss(RandomGen rng)
 	{
-		RandomGen rng = new RandomGen(MapSeed);
 		Boss = Library.GetEnemyGroupEntry(BossPool.SampleOrDefault(rng));
+	}
+
+	public override GameMap CreateMap()
+	{
 		return GameMap.CreateSingleRoute(Boss.Id, StationType.Enemy, StationType.Boss);
 	}
 }

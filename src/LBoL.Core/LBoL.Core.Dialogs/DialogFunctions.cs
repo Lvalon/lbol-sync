@@ -5,9 +5,6 @@ using System.Reflection;
 using System.Text;
 using JetBrains.Annotations;
 using LBoL.Base.Extensions;
-using LBoL.Core.Adventures;
-using LBoL.Core.Stations;
-using UnityEngine;
 using Yarn;
 
 namespace LBoL.Core.Dialogs;
@@ -61,6 +58,20 @@ public class DialogFunctions
 	public string GetPlayerShortName()
 	{
 		return "@PlayerShortName";
+	}
+
+	[DialogFunction("getExhibitName")]
+	[UsedImplicitly]
+	public string GetExhibitName(string id)
+	{
+		return "@Exhibit-" + id;
+	}
+
+	[DialogFunction("getCardName")]
+	[UsedImplicitly]
+	public string GetCardName(string id)
+	{
+		return "@Card-" + id;
 	}
 
 	[DialogFunction("hasClearBonus")]
@@ -177,41 +188,6 @@ public class DialogFunctions
 	public int AdventureRand(int a, int b)
 	{
 		return GetGameRun().AdventureRng.NextInt(a, b);
-	}
-
-	[DialogFunction("getAdventureName")]
-	[UsedImplicitly]
-	public string GetAdventureName()
-	{
-		Station currentStation = GetGameRun().CurrentStation;
-		Adventure adventure;
-		if (currentStation is EntryStation entryStation)
-		{
-			adventure = entryStation.DebutAdventure;
-		}
-		else if (currentStation is AdventureStation adventureStation)
-		{
-			adventure = adventureStation.Adventure;
-		}
-		else if (currentStation is SelectDebugContentStation selectDebugContentStation)
-		{
-			adventure = selectDebugContentStation.Adventure;
-		}
-		else if (currentStation is SupplyStation supplyStation)
-		{
-			adventure = supplyStation.Adventure;
-		}
-		else
-		{
-			adventure = ((!(currentStation is TradeStation tradeStation)) ? null : tradeStation.Adventure);
-		}
-		Adventure adventure2 = adventure;
-		if (adventure2 == null)
-		{
-			Debug.LogError("Cannot get adventure name for " + currentStation.GetType().Name + ": adventure is null");
-			return "<null>";
-		}
-		return adventure2.GetType().Name;
 	}
 
 	[DialogFunction("getStageLevel")]

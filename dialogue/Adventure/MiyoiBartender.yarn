@@ -1,74 +1,73 @@
 // Declared variables (initial values):
 // <<declare $randomOpponent = "">>
 // <<declare $randomExhibit = "">>
-// <<declare $randomExhibitName = "">>
-// <<declare $jingQiXi = "">>
-// <<declare $jingQiXiName = "">>
-// <<declare $drunk = "">>
-// <<declare $drunkName = "">>
 // <<declare $desc2 = "">>
 // <<declare $isSentinel = false>>
 // <<declare $title = "">>
 // <<declare $moenyGain = 0>>
+// <<declare $jingQiXi = "">>
+// <<declare $drunk = "">>
 
 title: Main
 ---
 <<set $moenyGain to 800>>
+<<set $jingQiXi to "JingQiXi">>
+<<set $drunk to "Drunk">>
 <<setAdventureImage "">>
-{getPlayerShortName()} steps into the Sanshoku Geidontei, the heavy smell of alcohol is spreading...… #line:0c9cdfa
+{getPlayerShortName()} mistakenly enters |Sanshoku Geidontei| after hours, a heavy smell of alcohol permeates the building… #line:0c9cdfa
 <<enemyTitle Miyoi>>
 <<lEnemyName Miyoi>>
-"Miss {getPlayerShortName()}, come on in! May I take your order please?" #line:0c66585
+"Miss {getPlayerShortName()}! Come in! What would you like today?" #line:0c66585
 <<lPlayerName>>
-(Sanshoku Geidontei...…It opens to youkai at night.) #line:0868bad
+(Geidontei... If I remember correctly it opens to youkai during the night.) #line:0868bad
 <<optionExhibit 1 {$jingQiXi}>>
 <<optionCard 2 {$drunk}>>
 <<optionRandomExhibit 3 {$randomExhibit}>>
 <<optionActive 4 false>>
--> 【Take One Liter】Get exhibit |{$jingQiXiName}|, remove a card from the deck. #line:061da42
+-> [A liter] Get exhibit |{getExhibitName($jingQiXi)}|, remove a card from the deck. #line:061da42
     <<lPlayerName>>
-    "That special wine that Aya drank last time, give me one too!" #line:096d262
+    "That special wine Aya drank last time, give me one too!" #line:096d262
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Miyoi>>
-    "Wow, are you sure Miss {getPlayerShortName()}?" #line:0da2517
+    "Hang on, can Miss {getPlayerShortName()} really handle it?" #line:0da2517
     <<gainExhibit {$jingQiXi}>>
     <<lPlayerName>>
-    "Er......that much?!But everybody is looking at me, there is no turning back!" #line:05ad143
+    "Ack... it's this big?! But everyone is looking at me, I can't turn back now!" #line:05ad143
     <<uiSound Wine>>
-    （{getPlayerShortName()} finally drinks up all |the Breath of Whale|, but she forgets the checkout and an important thing because of the wine.） #line:0c7c734
+    ({getPlayerShortName()} finally finishes the |Breath of the Whale|, but due to the wine she forgets the bill and something important.) #line:0c7c734
     <<varLine desc2>>
-    Can't remember it...... Choose one card to remove. #line:0269654
+    Did I forget something...? Choose one card to remove. #line:0269654
     <<removeDeckCard {escape($desc2)}>>
--> 【Compete Capacity for Alchol】Get  {$moenyGain} <sprite="Point" name="Gold"> and two curse cards |{$drunkName}|. #line:018cd9a
+-> [Drinking Competition] Get  {$moenyGain} <sprite="Point" name="Gold"> and two Misfortune cards |{getCardName($drunk)}|. #line:018cd9a
     <<lPlayerName>>
-    "What's up, Suika? You want to drink me under the table?" #line:0c77879
+    "Something wrong, Suika? You've been looking at me with a haughty face all this time. " #line:0c77879
     <<enemyTitle Suika>>
     <<lEnemyName Suika>>
-    "What's up, {getPlayerShortName()}? Miss drunk-in-one-cup dares to challenge me?" #line:0b95170
+    "What's wrong, {getPlayerShortName()}? Miss blackout-in-one-cup wants to challenge me?" #line:0b95170
     <<crossfadeAdventureImage "2" 0.2>>
-    Surrounding Youkai are shouting to turn up the heat, someone even starts to bet on the winner of the drink duel. #line:00d22c7
+    The surrounding youkai start cheering, some even make bets on who would emerge victorious. #line:00d22c7
     <<uiSound Wine>>
     <<enemyTitle Suika>>
-    "Keeping a whale inside your cup huh? There is too much Left!" #line:0bdfac4
+    "You tryin' to raise a pet whale? That ain't enough!" #line:0bdfac4
     <<gainCards {$drunk}>>
     <<uiSound Wine>>
     <<lPlayerName>>
-    "Behold my ultimate skill, the Depth Charge!" #line:0064f30
+    "Behold my ultimate attack, Depth Charge!" #line:0064f30
     <<gainCards {$drunk}>>
     <<crossfadeAdventureImage "3" 0.2>>
-    Bursting with unprecedented fighting spirit, {getPlayerShortName()} wins the duel and the prize.\nWas it worth it? #line:0c29c84
+    Overflowing with resolve, {getPlayerShortName()} emerges victorious and takes home the prize.\nWas it worth it though? #line:0c29c84
     <<gainMoney {$moenyGain}>>
--> 【Take A Sip】Fight a random group of enemies and get a random Rare exhibit. <<if !$isSentinel>> #line:0bea743
+-> [A Small Sip] Fight a random group of enemies and get a random Rare exhibit. <<if !$isSentinel>> #line:0bea743
     <<lPlayerName>>
-    "Well, the same old drink. Put the bill one the cuff, won't you?" #line:05203c5
+    "Yes yes, I'll have the usual. Keep it on my tab, alright?" #line:05203c5
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Miyoi>>
-    "Hey-you still owe me last month's bill." #line:0862f2d
+    "Hey— don't you still owe me last month's bill?" #line:0862f2d
     <<crossfadeAdventureImage "4" 0.2>>
     <<uiSound Wine>>
     <<lPlayerName>>
-    "Come on, why am I feeling a tipsy after one......glass......." #line:015f1aa
-    (In the dream, {getPlayerShortName()} senses the suspect's presence!) #line:024e390
+    "Ugh, who do I feel so sleepy after just one... glass..." #line:015f1aa
+    (In a dream, {getPlayerShortName()} senses a suspect's presence!) #line:024e390
     <<hideBackground>>
     <<setAdventureImage "2" 2 1.0>>
     <<bgmElite>>
@@ -76,16 +75,16 @@ title: Main
     <<bgmStage>>
     <<setVisible true>>
     <<lPlayerName>>
-    "Such a powerful illusion, what did you add in the wine!" #line:0e46351
+    "Such a power illusion, did you add something to the wine?!" #line:0e46351
     <<lEnemyName Miyoi>>
-    "Ah! please keep it secret." #line:0b0300d
+    "Uwah! Please take this and keep it a secret." #line:0b0300d
     <<optionExhibit 1 {$randomExhibit}>>
-    -> 【Accept】Get exhibit |{$randomExhibitName}|. #line:0b3a02b
+    -> [Accept] Get exhibit |{getExhibitName($randomExhibit)}|. #line:0b3a02b
         <<gainExhibit {$randomExhibit}>>
         <<lPlayerName>>
-        "That's how you do business. I'll come back next time~" #line:0bd13e0
-    -> 【Refuse】Nothing happens. #line:0d8166c
+        "Now that's how you do business. See you next time~" #line:0bd13e0
+    -> [Refuse] Nothing happens. #line:0d8166c
         <<lPlayerName>>
-        "No, you're not going to fool me again." #line:01b5a50
+        "No need, I'm not falling for your tricks anymore." #line:01b5a50
 -> 【Invalid】All eligible exhibits have been acquired. <<if $isSentinel>> #line:0ea1dc5
 ===

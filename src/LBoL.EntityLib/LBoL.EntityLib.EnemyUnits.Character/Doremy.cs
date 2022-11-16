@@ -48,6 +48,8 @@ public sealed class Doremy : EnemyUnit
 
 	private int DreamTurn { get; set; }
 
+	public bool IsWokeUp { get; private set; }
+
 	protected override void OnEnterBattle(BattleController battle)
 	{
 		Next = MoveType.Sleep;
@@ -183,6 +185,7 @@ public sealed class Doremy : EnemyUnit
 		{
 			UpdateTurnMoves();
 		}
+		IsWokeUp = true;
 	}
 
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()

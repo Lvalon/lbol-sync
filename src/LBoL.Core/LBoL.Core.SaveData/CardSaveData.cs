@@ -13,4 +13,7 @@ public sealed class CardSaveData
 
 	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitDefaults)]
 	public int? DeckCounter;
+
+	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitDefaults)]
+	public int? UpgradeCounter;
 }

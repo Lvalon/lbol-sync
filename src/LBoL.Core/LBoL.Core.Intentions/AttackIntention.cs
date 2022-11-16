@@ -1,5 +1,4 @@
 using JetBrains.Annotations;
-using LBoL.Core.Helpers;
 using LBoL.Core.Units;
 
 namespace LBoL.Core.Intentions;
@@ -33,28 +32,20 @@ public sealed class AttackIntention : Intention
 		}
 	}
 
-	public override string Description
+	protected override string GetBaseDescription()
 	{
-		get
+		if (!IsAccuracy)
 		{
-			string format;
-			if (IsAccuracy)
+			if (!(Times > 1))
 			{
-				format = ((Times > 1) ? AccurateMultiDamageDescription : AccurateDescription);
+				return BaseDescription;
 			}
-			else
-			{
-				format = ((Times > 1) ? MultiDamageDescription : BaseDescription);
-			}
-			return format.RuntimeFormat((string key) =>
-			{
-				if (key == "Damage")
-				{
-					return UiUtils.WrapNormalValue(CalculateDamage(Damage));
-				}
-				string result = ((key == "Times") ? (Times.HasValue ? UiUtils.WrapNormalValue(Times.Value) : "<null>") : "<null>");
-				return result;
-			});
+			return MultiDamageDescription;
 		}
+		if (!(Times > 1))
+		{
+			return AccurateDescription;
+		}
+		return AccurateMultiDamageDescription;
 	}
 }

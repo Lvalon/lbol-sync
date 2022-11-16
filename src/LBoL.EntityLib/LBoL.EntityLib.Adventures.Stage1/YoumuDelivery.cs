@@ -5,8 +5,6 @@ using LBoL.Core;
 using LBoL.Core.Adventures;
 using LBoL.Core.Cards;
 using LBoL.Core.Randoms;
-using LBoL.EntityLib.Cards.Other.Misfortune;
-using LBoL.EntityLib.Exhibits.Adventure;
 using Yarn;
 
 namespace LBoL.EntityLib.Adventures.Stage1;
@@ -30,12 +28,6 @@ public sealed class YoumuDelivery : Adventure
 
 	protected override void InitVariables(IVariableStorage storage)
 	{
-		YuyukoMisfortune yuyukoMisfortune = LBoL.Core.Library.CreateCard<YuyukoMisfortune>();
-		storage.SetValue("$hunger", yuyukoMisfortune.Id);
-		storage.SetValue("$hungerName", yuyukoMisfortune.Name);
-		SadinYuebing sadinYuebing = LBoL.Core.Library.CreateExhibit<SadinYuebing>();
-		storage.SetValue("$bing", sadinYuebing.Id);
-		storage.SetValue("$bingName", sadinYuebing.Name);
 		cardsMorph = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.EnemyCard, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), 1, applyFactors: true, (CardConfig config) => config.Colors.Count > 1);
 		storage.SetValue("$tuanziCard", cardsMorph[0].Id);
 	}

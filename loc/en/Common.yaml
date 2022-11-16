@@ -95,28 +95,29 @@ StartGame:
   InvalidSeed: Invalid seed
   OpeningComic: Watch the prologue
   StoryMode: Story mode
-  FreeMode: Free mode
+  FreeMode: Free Mode
   CheckDeck: Starting Deck
   ClearNormal: Clear
   ClearTrue: Perfect Clear
   NeedClear: Clear previous difficulty to unlock.
   LockPuzzle: Reach unlock level {0} to unlock.
-  CharacterUnset: Please select the character
-  DifficultyTitle: Please select the difficulty
+  CharacterUnset: Please select a character
+  DifficultyTitle: Please select a difficulty
   Rate: Complexity
   SetJadeBox: Set Jade Box (Work In Progress)
-  StoryDescription: "Solve the incident with Reimu Hakurei\nEnemy fixed in some Acts\n\
-    Ban some \"Friendly Encounters\"."
-  FreeDescription: "Solve the incident with your favorite characters\nEnemy fixed\
-    \ in some Acts\nBan some \"Friendly Encounters\"."
-  NotReadyHint: "This character is not ready yet,\nPlease look forward to game updates."
+  StoryDescription: "Solve the incident with Reimu Hakurei\nSome acts have fixed enemies\n\
+    Some \"Friendly Encounters\" are banned"
+  FreeDescription: "Solve the incident with your favorite characters\nMost story-dialogue\
+    \ is removed\nAll \"Friendly Encounters\" are present"
+  NotReadyHint: "This character is not ready yet,\nPlease look forward to future updates."
   IsLockHint: "This character will be available\nat Unlock Level {0}"
   Puzzle: Requests
   Puzzles: "{0:plural one='% |request|' other='% |requests|'}"
   DifficultyHint: If you haven't played "Slay the Spire", it is recommended to play
     Easy difficulty first.
   JadeBoxLock: Jade Box Mode will be available at Unlock Level 10.
-  NoStoryMode: "Story mode is not ready yet,\nPlease look forward to game updates."
+  NoClearHind: Games with seeds or jade boxes set are not counted as passes, and achievements cannot be unlocked.
+  NoStoryMode: "Story mode is not ready yet,\nPlease look forward to future updates."
   PuzzleHint: "Challenge some puzzles to increase the acquisition of blue points and\
     \ investigation experience.\nUnlocked after reaching Unlock level 4."
   SelectAll: Select All
@@ -224,7 +225,8 @@ Setting:
   SingleEnemyAutoSelect: Auto Select Single
   SingleEnemyAutoSelectDescription: Whether to use a card without selecting target
     if the card need a target enemy while there's only one enemy.
-  AnimatingEnvironment: Animating Environment
+  AnimatingEnvironment: Animated Environment
+  AnimatingEnvironmentDescription: Show dynamic backgrounds during battle.
 System:
   ReenterStation: Restart Level
   ResumeGame: Resume Game
@@ -297,6 +299,8 @@ CardDetail:
   Illustrator: 'Artist:'
 
   SwitchCardStyle: Switch card style
+  Sketch: Sketch
+
 Gap:
   Headers:
   - What should I do now~
@@ -316,7 +320,7 @@ CardType:
   Ability: Ability
   Tool: Tool
   Status: Status
-  Misfortune: Curse
+  Misfortune: Misfortune
 
 StatusEffectType:
   Positive: Buff
@@ -431,8 +435,18 @@ Tooltip:
     Character: ' Unique'
   FinalStage:
     Name: Final Act
+    Description: So close to the end of the game, let's move on!
   BriefHint:
-    Name: Brief Hint
+    Name: Brief Hints
+    Description: "Only partial hints will be displayed.\nI've played similar games,\
+      \ such as Slay the Spire."
+  DontShowHint:
+    Name: No Hints
+    Description: "Don't show any hints.\nI have played <Touhou: Lost Branch of Legend>."
+  DetailedHint:
+    Name: Detailed Hints
+    Description: "Show all hints of the game.\nIt's the first time I play a deck-building\
+      \ game."
 MessageDialog:
   GameAbandonWarning: Abandon your current run?
   ReturnToMainMenu: Return to the main menu?
@@ -443,12 +457,9 @@ MessageDialog:
   EarlyAccess: |-
     |Touhou: Lost Branch of Legend| is currently in |d:Early Access|.
     Everything you see in this build may be subject to change!
-    We're currently working on balancing cards and developing the third Act. The third Act will feature lots of |new foes| and more than 10 |new events|. After that, we'll work on |b:Cirno| and |g:Koishi|; as well as adding more dialogue and wrapping up story mode!
+    We're currently working on |b:Cirno| and |g:Koishi|; as well as adding more dialogue and wrapping up story mode!
 
-    If you have any problems with the game, feel free to ask for help in the |b:Steam Community Hub| or our |d:QQ group|. Our |d:QQ group number| is |209636617|.
-    Please understand that we're unable to provide the same level of support as we can for our live-service games.
-
-    Lastly, this is an |r:unofficial| |translation| by |Egg|. If you have any issues with wording, post about it in the |b:Steam Community Hub|.
+    Welcome to the discord server to join game community.
   CorruptedGameRunSaveData: Game run is corrupted
   CorruptedSaveData: Save data is corrupted
   CannotReenterStation: Unable to enter the level
@@ -461,9 +472,48 @@ MessageDialog:
   CannotStartGameRunWithoutProfile: 'Cannot Start Game: Run Without Player Profile'
   AlreadyInGameRun: Already In Game Run
   ResetHintWarning: Reset Hint Confirm
+  XCostEmptyUsageTips: You can set mana at the bottom-left mana panel for X-cost card.
+  DontShowHintWarning: Disable all game hints?
+  XCostEmptyUsageWarning: Use {0} without setting its mana?
 BattleHint:
   Prev: Prev
   Next: Next
+  DontShow: Show no hints
+  Detailed: Show detailed hints
+  Intro: "Welcome to Lunar Capital Exposition! Try hard to find the lost branch of\
+    \ legend!\nIf you have played any other deck-building game, you can select |Brief\
+    \ Hints| to check the special part of the game.\nSubsequent gameplay hints will\
+    \ also follow this preference. You can adjust the gameplay hints settings in the\
+    \ settings panel at any time."
+  Mana: "Right click on the card to view its details. (This also work for most of\
+    \ the panels in the game.)\nPlaying cards requires mana consumption. The card's\
+    \ mana cost is displayed in the upper right corner.\nThere are 7 types of mana\
+    \ base: colored mana <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\"\
+    \ name=\"U\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"\
+    R\"><sprite=\"ManaSprite\" name=\"G\">, colorless mana <sprite=\"ManaSprite\"\
+    \ name=\"C\"> and <sprite=\"ManaSprite\" name=\"P\"> which can fill into any mana\
+    \ cost requirement.\nGeneric cost like <sprite=\"ManaSprite\" name=\"2\"> can\
+    \ be paid with any 2 mana."
+  Brief: Show brief hints
+  BasicBattle: "Play a card from your hand to expel the enemy!\nCards played from\
+    \ your hand will be moved to the discard pile. At the end of the player's turn,\
+    \ cards that remain in your hand will also be moved to the discard pile.\nNew\
+    \ cards will be drawn at the beginning of the player's turn."
+  ManaPanel: "The mana panel shows the remaining mana for the current turn.\nLeft\
+    \ click on any mana to move mana to the pending area. The mana in the pending\
+    \ area will be consumed first.\nRight click on any mana to move all mana of that\
+    \ color to the pending area.\nMana is restored at the beginning of the player's\
+    \ turn."
+  BlockShield: "Before taking damage, play a defense card to gain |block| and |s:shield|.\n\
+    |block| and |s:shield| reduce the amount of damage that will be dealt.\n|block|\
+    \ disappears at the beginning of the main character's next turn, but |s:shield|\
+    \ does not."
+  Intention: "The enemy's intent is displayed above them.\nEnemies may have intentions\
+    \ such as attack, defend, buff, apply debuff, or cast a spell card."
+  UltimateSkill: "Cast the spell card to turn the tide of battle!\nUsing a spell card\
+    \ consumes a full tube of power. Defeated enemies drop <sprite=\"Point\" name=\"\
+    Power\">, which replenishes the power needed for the spell card.\nSpell card can\
+    \ only be used once per turn."
 Cards:
   UnUpgradable: Non-Upgradable
   IsUpgraded: Upgraded
@@ -488,6 +538,7 @@ ErrorChat:
   CardDrunk: I'm not drunk!
   CardFengyin: I'm Sealed
   TargetAlreadyDead: Target Already Dead
+  NoCardByMama: There is no such a card with the target cost.
 Explain:
   Title: Note
   LoseShinning: You can always find cards exclusive to the character you're playing
@@ -593,6 +644,13 @@ GameResult:
   TrueEndFail: The real culprit was found, but the Jeweled Branch of Hourai was not
     retrieved
   FailReason: 'Fail Reason:'
+  Abandon: Abandon
+  ReturnHint: Click anywhere to return to the main menu
+  UnlockHint: Newly unlocked exhibits and cards will appear in the future game run.
+  Win: Incident Resolved
+  TrueEnd: Solve the incident perfectly.
+  Lose: Game Over
+  BadEnd: Let's back to the past and restart.
 JadeBoxPage:
   JadeBoxDaily: Daily Jade Box
   JadeBoxHint: "Accept Eirin's special gift, Jade box comes with powerful and weird\

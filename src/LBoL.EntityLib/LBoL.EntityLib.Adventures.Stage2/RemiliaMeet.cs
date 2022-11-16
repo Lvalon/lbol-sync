@@ -5,7 +5,6 @@ using LBoL.Core;
 using LBoL.Core.Adventures;
 using LBoL.Core.Cards;
 using LBoL.EntityLib.Cards.Neutral.NoColor;
-using LBoL.EntityLib.Cards.Other.Misfortune;
 using LBoL.EntityLib.Exhibits.Rare;
 using Yarn;
 
@@ -16,18 +15,6 @@ public sealed class RemiliaMeet : Adventure
 	protected override void InitVariables(IVariableStorage storage)
 	{
 		storage.SetValue("$hasExhibit", GameRun.Player.HasExhibit<Yuhangfu>());
-		VampireShoot1 vampireShoot = LBoL.Core.Library.CreateCard<VampireShoot1>();
-		storage.SetValue("$vS1", vampireShoot.Id);
-		storage.SetValue("$vS1Name", vampireShoot.Name);
-		VampireShoot2 vampireShoot2 = LBoL.Core.Library.CreateCard<VampireShoot2>();
-		storage.SetValue("$vS2", vampireShoot2.Id);
-		storage.SetValue("$vS2Name", vampireShoot2.Name);
-		FanzhuanChongdong fanzhuanChongdong = LBoL.Core.Library.CreateCard<FanzhuanChongdong>();
-		storage.SetValue("$fZ", fanzhuanChongdong.Id);
-		storage.SetValue("$fZName", fanzhuanChongdong.Name);
-		Yuhangfu yuhangfu = LBoL.Core.Library.CreateExhibit<Yuhangfu>();
-		storage.SetValue("$yuHangfu", yuhangfu.Id);
-		storage.SetValue("$yuHangfuName", yuhangfu.Name);
 	}
 
 	[RuntimeCommand("replace", "")]

@@ -13,7 +13,11 @@ using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
+using LBoL.EntityLib.Cards.Character.Reimu;
+using LBoL.EntityLib.EnemyUnits.Character;
 using LBoL.EntityLib.EnemyUnits.Normal;
+using LBoL.EntityLib.EnemyUnits.Opponent;
+using LBoL.EntityLib.Stages.NormalStages;
 using LBoL.EntityLib.StatusEffects.Enemy;
 using LBoL.Presentation.Bullet;
 using LBoL.Presentation.Effect;
@@ -102,6 +106,7 @@ public class GameDirector : Singleton<GameDirector>
 		battle.ActionViewer.Register<SpawnEnemyAction>(SpawnViewer);
 		battle.ActionViewer.Register<DamageAction>(DamageActionViewer);
 		battle.ActionViewer.Register<ExplodeAction>(ExplodeActionViewer);
+		battle.ActionViewer.Register<StatisticalTotalDamageAction>(StatisticalTotalDamageViewer);
 		battle.ActionViewer.Register<EndShootAction>(EndShootActionViewer);
 		battle.ActionViewer.Register<HealAction>(HealActionViewer);
 		battle.ActionViewer.Register<EnemyMoveAction>(EnemyMoveViewer);
@@ -126,6 +131,7 @@ public class GameDirector : Singleton<GameDirector>
 		battle.ActionViewer.Unregister<SpawnEnemyAction>(SpawnViewer);
 		battle.ActionViewer.Unregister<DamageAction>(DamageActionViewer);
 		battle.ActionViewer.Unregister<ExplodeAction>(ExplodeActionViewer);
+		battle.ActionViewer.Unregister<StatisticalTotalDamageAction>(StatisticalTotalDamageViewer);
 		battle.ActionViewer.Unregister<EndShootAction>(EndShootActionViewer);
 		battle.ActionViewer.Unregister<HealAction>(HealActionViewer);
 		battle.ActionViewer.Unregister<EnemyMoveAction>(EnemyMoveViewer);
@@ -806,6 +812,58 @@ public class GameDirector : Singleton<GameDirector>
 		});
 	}
 
+	private IEnumerator StatisticalTotalDamageViewer(StatisticalTotalDamageAction action)
+	{
+		GameRunController gameRun = action.Battle.GameRun;
+		if (!gameRun.IsAutoSeed || !gameRun.JadeBox.Empty())
+		{
+			yield break;
+		}
+		Unit key;
+		IReadOnlyList<DamageEventArgs> value;
+		if (action.Source is YinyangCard)
+		{
+			int num = 0;
+			foreach (KeyValuePair<Unit, IReadOnlyList<DamageEventArgs>> item in action.Args.ArgsTable)
+			{
+				item.Deconstruct(out key, out value);
+				Unit unit = key;
+				IReadOnlyList<DamageEventArgs> readOnlyList = value;
+				if (!unit.IsDead)
+				{
+					continue;
+				}
+				foreach (DamageEventArgs item2 in readOnlyList)
+				{
+					DamageInfo damageInfo = item2.DamageInfo;
+					num += damageInfo.Damage.RoundToInt(MidpointRounding.AwayFromZero) + damageInfo.OverDamage;
+				}
+			}
+			if (num >= 100)
+			{
+				GameMaster.UnlockAchievement(AchievementKey.Yinyang);
+			}
+		}
+		if (!(action.Source is Card))
+		{
+			yield break;
+		}
+		int num2 = 0;
+		foreach (KeyValuePair<Unit, IReadOnlyList<DamageEventArgs>> item3 in action.Args.ArgsTable)
+		{
+			item3.Deconstruct(out key, out value);
+			foreach (DamageEventArgs item4 in value)
+			{
+				DamageInfo damageInfo2 = item4.DamageInfo;
+				num2 += damageInfo2.Damage.RoundToInt(MidpointRounding.AwayFromZero) + damageInfo2.OverDamage;
+			}
+		}
+		if (num2 >= 300)
+		{
+			GameMaster.UnlockAchievement(AchievementKey.Starlight);
+		}
+	}
+
 	private IEnumerator EndShootActionViewer(EndShootAction action)
 	{
 		UnitView unit = GetUnit(action.SourceUnit);
@@ -1123,6 +1181,33 @@ public class GameDirector : Singleton<GameDirector>
 			int bluePoint2 = bluePoint;
 			int money2 = money;
 			yield return EnemyDeathPoints(unitView.transform, red, bluePoint2, money2);
+		}
+		GameRunController gameRun = unit.GameRun;
+		if (!gameRun.IsAutoSeed || !gameRun.JadeBox.Empty())
+		{
+			yield break;
+		}
+		if (unit is Aya && !unit.HasStatusEffect<InterviewDone>())
+		{
+			GameMaster.UnlockAchievement(AchievementKey.AyaSpecial);
+			yield break;
+		}
+		if (unit is Youmu)
+		{
+			LouguanJianSe statusEffect = unit.GetStatusEffect<LouguanJianSe>();
+			if (statusEffect != null && statusEffect.TriggerCount == 0)
+			{
+				GameMaster.UnlockAchievement(AchievementKey.YoumuSpecial);
+				yield break;
+			}
+		}
+		if (unit is Doremy { IsWokeUp: not false })
+		{
+			GameMaster.UnlockAchievement(AchievementKey.DoremySpecial);
+		}
+		else if (unit is Sakuya && gameRun.CurrentStage is BambooForest && gameRun.Player.IsExtraTurn)
+		{
+			GameMaster.UnlockAchievement(AchievementKey.SakuyaSpecial);
 		}
 	}
 

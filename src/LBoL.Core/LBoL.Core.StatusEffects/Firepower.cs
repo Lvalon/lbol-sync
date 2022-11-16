@@ -1,5 +1,6 @@
 using JetBrains.Annotations;
 using LBoL.Base;
+using LBoL.Base.Extensions;
 using LBoL.Core.Units;
 
 namespace LBoL.Core.StatusEffects;
@@ -7,9 +8,28 @@ namespace LBoL.Core.StatusEffects;
 [UsedImplicitly]
 public sealed class Firepower : StatusEffect, IOpposing<FirepowerNegative>
 {
+	private void CheckAchievement()
+	{
+		if (Level >= 50 && GameRun.IsAutoSeed && GameRun.JadeBox.Empty())
+		{
+			GameRun.AchievementHandler.UnlockAchievement(AchievementKey.Firepower);
+		}
+	}
+
 	protected override void OnAdded(Unit unit)
 	{
 		HandleOwnerEvent(unit.DamageDealing, OnDamageDealing);
+		CheckAchievement();
+	}
+
+	public override bool Stack(StatusEffect other)
+	{
+		bool flag = base.Stack(other);
+		if (flag)
+		{
+			CheckAchievement();
+		}
+		return flag;
 	}
 
 	private void OnDamageDealing(DamageDealingEventArgs args)

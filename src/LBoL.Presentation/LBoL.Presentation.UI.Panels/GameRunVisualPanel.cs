@@ -71,6 +71,11 @@ public class GameRunVisualPanel : UiPanel
 		}
 		UiManager.GetPanel<SystemBoard>().CreateMoneyGainVisual(vector, action.Money, transform);
 		yield return new WaitForSeconds(1f);
+		GameRun.Stats.TotalGainTreasure += action.Money;
+		if (GameRun.Stats.TotalGainTreasure >= 800 && GameRun.IsAutoSeed && GameRun.JadeBox.Empty())
+		{
+			GameMaster.UnlockAchievement(AchievementKey.MikeAdventure);
+		}
 	}
 
 	public void PlayAddToDeckEffect(Card[] cards, IEnumerable<CardWidget> sourceWidgets = null, float waitingTime = 0f)

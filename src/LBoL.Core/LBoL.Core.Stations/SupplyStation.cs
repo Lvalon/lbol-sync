@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace LBoL.Core.Stations;
 
-public sealed class SupplyStation : Station
+public sealed class SupplyStation : Station, IAdventureStation
 {
 	public override StationType Type => StationType.Supply;
 

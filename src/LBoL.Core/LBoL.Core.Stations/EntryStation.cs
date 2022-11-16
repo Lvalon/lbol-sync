@@ -4,7 +4,7 @@ using LBoL.Core.SaveData;
 
 namespace LBoL.Core.Stations;
 
-public sealed class EntryStation : Station
+public sealed class EntryStation : Station, IAdventureStation
 {
 	private Adventure _adventure;
 
@@ -28,6 +28,8 @@ public sealed class EntryStation : Station
 			return _adventure;
 		}
 	}
+
+	Adventure IAdventureStation.Adventure => DebutAdventure;
 
 	internal override StationRecord GenerateRecord()
 	{

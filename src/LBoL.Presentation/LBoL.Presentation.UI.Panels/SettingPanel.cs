@@ -634,7 +634,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 
 	private void Awake()
 	{
-		localeGroup.SetActive(value: false);
+		localeGroup.SetActive(value: true);
 		enableKeyboardGroup.SetActive(value: false);
 		for (int i = 0; i < tabs.Count; i++)
 		{

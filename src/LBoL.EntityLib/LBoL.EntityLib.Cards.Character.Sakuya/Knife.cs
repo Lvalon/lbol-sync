@@ -13,6 +13,27 @@ namespace LBoL.EntityLib.Cards.Character.Sakuya;
 [UsedImplicitly]
 public sealed class Knife : Card
 {
+	private sealed class KnifeAchievementCounter : ICustomCounter
+	{
+		private int _counter;
+
+		public CustomCounterResetTiming AutoResetTiming => CustomCounterResetTiming.PlayerTurnStart;
+
+		public void Increase(BattleController battle)
+		{
+			_counter++;
+			if (_counter >= 10 && battle.GameRun.IsAutoSeed && battle.GameRun.JadeBox.Empty())
+			{
+				battle.GameRun.AchievementHandler.UnlockAchievement(AchievementKey.Knife);
+			}
+		}
+
+		public void Reset(BattleController battle)
+		{
+			_counter = 0;
+		}
+	}
+
 	[UsedImplicitly]
 	public DamageInfo DropDamage => DamageInfo.Attack(Value1);
 
@@ -58,6 +79,7 @@ public sealed class Knife : Card
 			int level = Battle.Player.GetStatusEffect<DangerousMagicianSe>().Level;
 			yield return BuffAction<TimeAuraSe>(level, 0, 0, 0, 0f);
 		}
+		Battle.IncreaseCounter<KnifeAchievementCounter>();
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
@@ -68,5 +90,6 @@ public sealed class Knife : Card
 			int level = Battle.Player.GetStatusEffect<DangerousMagicianSe>().Level;
 			yield return BuffAction<TimeAuraSe>(level, 0, 0, 0, 0f);
 		}
+		Battle.IncreaseCounter<KnifeAchievementCounter>();
 	}
 }

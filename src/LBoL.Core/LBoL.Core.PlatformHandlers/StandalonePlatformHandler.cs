@@ -45,17 +45,11 @@ public sealed class StandalonePlatformHandler : PlatformHandler
 	{
 	}
 
-	public override bool TryGetAchievement(string id, out bool result)
-	{
-		result = false;
-		return false;
-	}
-
-	public override void SetAchievement(string id)
+	public override void SetAchievement(string key)
 	{
 	}
 
-	public override void ClearAchievement(string id)
+	public override void ClearAchievement(string key)
 	{
 	}
 }

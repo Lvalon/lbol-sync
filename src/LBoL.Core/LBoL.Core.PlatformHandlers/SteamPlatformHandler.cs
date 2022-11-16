@@ -13,6 +13,8 @@ public sealed class SteamPlatformHandler : PlatformHandler
 
 	private ulong _steamId;
 
+	private bool _userStatsReceived;
+
 	[MonoPInvokeCallback(typeof(SteamAPIWarningMessageHook_t))]
 	private static void SteamAPIDebugTextHook(int nSeverity, StringBuilder pchDebugText)
 	{
@@ -48,7 +50,25 @@ public sealed class SteamPlatformHandler : PlatformHandler
 		}
 		SteamClient.SetWarningMessageHook(SteamAPIDebugTextHook);
 		_steamId = SteamUser.GetSteamID().m_SteamID;
+		Callback<UserStatsReceived_t>.Create(OnUserStatsReceived);
+		SteamUserStats.RequestCurrentStats();
 		return true;
+	}
+
+	private void OnUserStatsReceived(UserStatsReceived_t param)
+	{
+		if (AppId.m_AppId != param.m_nGameID)
+		{
+			Debug.LogError("");
+		}
+		else if (param.m_eResult != EResult.k_EResultOK)
+		{
+			Debug.LogError($"Request user stats failed: {param.m_eResult}");
+		}
+		else
+		{
+			_userStatsReceived = true;
+		}
 	}
 
 	public override void Update()
@@ -98,18 +118,35 @@ public sealed class SteamPlatformHandler : PlatformHandler
 		SteamFriends.SetRichPresence("steam_display", "#StatusGameRun");
 	}
 
-	public override bool TryGetAchievement(string id, out bool result)
+	public override void SetAchievement(string key)
 	{
-		return SteamUserStats.GetAchievement(id, out result);
+		if (!_userStatsReceived)
+		{
+			Debug.LogError("[Steam] Cannot set achievement before user stats received");
+		}
+		else if (!SteamUserStats.SetAchievement(key))
+		{
+			Debug.LogError("[Staem] Cannot set achievement " + key);
+		}
+		else if (!SteamUserStats.StoreStats())
+		{
+			Debug.LogError("[Steam] Failed to store stats");
+		}
 	}
 
-	public override void SetAchievement(string id)
+	public override void ClearAchievement(string key)
 	{
-		SteamUserStats.SetAchievement(id);
-	}
-
-	public override void ClearAchievement(string id)
-	{
-		SteamUserStats.ClearAchievement(id);
+		if (!_userStatsReceived)
+		{
+			Debug.LogError("[Steam] Cannot clear achievement before user stats received");
+		}
+		else if (!SteamUserStats.ClearAchievement(key))
+		{
+			Debug.LogError("[Steam] Cannot clear achievement " + key);
+		}
+		else if (!SteamUserStats.StoreStats())
+		{
+			Debug.LogError("[Steam] Failed to store stats");
+		}
 	}
 }

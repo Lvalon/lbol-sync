@@ -1,18 +1,16 @@
 // Declared variables (initial values):
 // <<declare $exhibitPassBy = "">>
 // <<declare $exhibit = "">>
-// <<declare $exhibitName = "">>
 // <<declare $exhibit2 = "">>
-// <<declare $exhibit2Name = "">>
-// <<declare $jealousy = "">>
-// <<declare $jealousyName = "">>
 // <<declare $option1 = "">>
 // <<declare $option2 = "">>
+// <<declare $jealousy = "">>
 // <<declare $canExchangeExhibit = false>>
 // <<declare $canExchangeExhibit2 = false>>
 
 title: Main
 ---
+<<set $jealousy to "Jealousy">>
 <<setAdventureImage "">>
 {getPlayerName()} sees an exhibit floating in the water. Fish it out? #line:0340a4c
 <<optionRandomExhibit 1 {$exhibitPassBy}>>
@@ -31,7 +29,7 @@ title: Pick
 <<if $canExchangeExhibit>>
     <<optionExhibit 1 {$exhibit}>>
     <<varLine option1>>
-    [Give An Exhibit] Lose exhibit |{$exhibitName}|. #line:0bbc877
+    [Give An Exhibit] Lose exhibit |{getExhibitName($exhibit)}|. #line:0bbc877
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
@@ -40,7 +38,7 @@ title: Pick
 <<if $canExchangeExhibit2>>
     <<optionExhibit 2 {$exhibit2}>>
     <<varLine option2>>
-    [Give Another Exhibit] Lose exhibit |{$exhibit2Name}|. #line:0724a11
+    [Give Another Exhibit] Lose exhibit |{getExhibitName($exhibit2)}|. #line:0724a11
 <<else>>
     <<optionActive 2 false>>
     <<varLine option2>>
@@ -55,18 +53,18 @@ title: Pick
 "I'll place a curse on you! You'll only find bad exhibits tonight!" #line:028b07c
 -> {$option1} #line:0f9fdb8
     <<lPlayerName>>
-    "Hold on, I have no use for this |{$exhibitName}|, you can have it." #line:0eea103
+    "Hold on, I have no use for this |{getExhibitName($exhibit)}|, you can have it." #line:0eea103
     <<loseExhibit {$exhibit}>>
     <<crossfadeAdventureImage "Hate" 0.2>>
     <<lEnemyName Parsee>>
     “How can you be so charitable?! Your generosity is really making me jealous——” #line:094a004
 -> {$option2} #line:0d7d127
     <<lEnemyName Parsee>>
-    "You'd give me that accursed |{$exhibit2Name}|? Consider yourself forgiven then~" #line:0d0c814
+    "You'd give me that accursed |{getExhibitName($exhibit2)}|? Consider yourself forgiven then~" #line:0d0c814
     <<lPlayerName>>
     "Phew, okay. But aren't your eyes green?" #line:0d2e77f
     <<loseExhibit {$exhibit2}>>
--> [Give nothing] Gain curse: |{$jealousyName}| #line:03c49f5
+-> [Give nothing] Gain Misfortune: |{getCardName($jealousy)}| #line:03c49f5
     <<lPlayerName>>
     “Finders keepers~” #line:0b15c0b
     <<crossfadeAdventureImage "Hate" 0.2>>

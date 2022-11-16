@@ -7,7 +7,6 @@ using LBoL.ConfigData;
 using LBoL.Core;
 using LBoL.Core.Adventures;
 using LBoL.Core.Randoms;
-using LBoL.EntityLib.Cards.Other.Misfortune;
 using Yarn;
 
 namespace LBoL.EntityLib.Adventures.Stage1;
@@ -27,9 +26,6 @@ public sealed class ParseeJealousy : Adventure
 	{
 		Exhibit exhibit = Stage.RollExhibitInAdventure(new ExhibitWeightTable(new RarityWeightTable(0.5f, 0.33f, 0.17f, 0f), new AppearanceWeightTable(1f, 0f, 1f, 0f)), (ExhibitConfig config) => config.LosableType == ExhibitLosableType.Losable);
 		storage.SetValue("$exhibitPassBy", exhibit.Id);
-		Jealousy jealousy = LBoL.Core.Library.CreateCard<Jealousy>();
-		storage.SetValue("$jealousy", jealousy.Id);
-		storage.SetValue("$jealousyName", jealousy.Name);
 	}
 
 	[RuntimeCommand("getExhibit", "")]
@@ -41,13 +37,11 @@ public sealed class ParseeJealousy : Adventure
 		{
 			Storage.SetValue("$canExchangeExhibit", boolValue: true);
 			Storage.SetValue("$exhibit", array[0].Id);
-			Storage.SetValue("$exhibitName", array[0].Name);
 		}
 		if (array[1] != null)
 		{
 			Storage.SetValue("$canExchangeExhibit2", boolValue: true);
 			Storage.SetValue("$exhibit2", array[1].Id);
-			Storage.SetValue("$exhibit2Name", array[1].Name);
 		}
 	}
 }

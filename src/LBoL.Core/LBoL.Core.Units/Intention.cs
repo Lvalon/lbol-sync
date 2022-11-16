@@ -1,29 +1,57 @@
 using System;
+using JetBrains.Annotations;
 using LBoL.Core.Attributes;
 using LBoL.Core.Intentions;
 
 namespace LBoL.Core.Units;
 
 [Localizable]
-public abstract class Intention
+public abstract class Intention : GameEntity
 {
+	internal sealed class IntentionFormatWrapper : GameEntityFormatWrapper
+	{
+		private readonly Intention _intention;
+
+		public IntentionFormatWrapper(Intention intention)
+			: base(intention)
+		{
+			_intention = intention;
+		}
+
+		protected override string FormatArgument(object arg, string format)
+		{
+			if (arg is DamageInfo damageInfo)
+			{
+				int damage = (int)damageInfo.Damage;
+				return base.FormatArgument(_intention.CalculateDamage(damage), format);
+			}
+			return base.FormatArgument(arg, format);
+		}
+	}
+
 	public abstract IntentionType Type { get; }
 
-	protected string BaseName => LocalizeProperty("Name");
-
-	public virtual string Name => BaseName;
-
-	protected string BaseDescription => LocalizeProperty("Description", decorated: true);
-
-	public virtual string Description => BaseDescription;
+	internal override GameEventPriority DefaultEventPriority
+	{
+		get
+		{
+			throw new InvalidOperationException();
+		}
+	}
 
 	public EnemyUnit Source { get; private set; }
+
+	[UsedImplicitly]
+	public override UnitName PlayerName => Source.GameRun.Player.GetName();
+
+	[UsedImplicitly]
+	public UnitName OwnerName => Source.GetName();
 
 	public string MoveName { get; private set; }
 
 	public event Action Activating;
 
-	protected string LocalizeProperty(string key, bool decorated = false, bool required = true)
+	protected override string LocalizeProperty(string key, bool decorated = false, bool required = true)
 	{
 		return TypeFactory<Intention>.LocalizeProperty(GetType().Name, key, decorated, required);
 	}
@@ -32,6 +60,11 @@ public abstract class Intention
 	{
 		Source = unit;
 		return this;
+	}
+
+	internal override GameEntityFormatWrapper CreateDescriptionWrapper()
+	{
+		return new IntentionFormatWrapper(this);
 	}
 
 	public Intention WithMoveName(string moveName)

@@ -5,6 +5,7 @@ using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Cards;
+using LBoL.Core.Intentions;
 using LBoL.Core.Units;
 
 namespace LBoL.EntityLib.Cards.Neutral.Black;
@@ -18,7 +19,7 @@ public sealed class SatoriAttack : Card
 		if (PlayInTriggered)
 		{
 			EnemyUnit[] enemies = selector.GetEnemies(Battle);
-			attackCount = enemies.Count((EnemyUnit enemy) => enemy.Intentions.Any((Intention i) => i.Type == IntentionType.Attack));
+			attackCount = enemies.Count((EnemyUnit enemy) => enemy.Intentions.Any((Intention i) => (i is AttackIntention || i is SpellCardIntention { Damage: not null }) ? true : false));
 		}
 		yield return AttackAction(selector);
 		if (attackCount > 0)

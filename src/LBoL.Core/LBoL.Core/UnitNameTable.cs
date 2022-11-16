@@ -19,23 +19,23 @@ public static class UnitNameTable
 			{
 				if (!(yamlNode3 is YamlScalarNode yamlScalarNode))
 				{
-					Debug.LogError($"[Localization] NameTable key {yamlNode3} is not scalar");
+					Debug.LogError($"[Localization] UnitName key {yamlNode3} is not scalar");
 					continue;
 				}
 				string value = yamlScalarNode.Value;
 				if (!(yamlNode4 is YamlMappingNode localization))
 				{
-					Debug.LogError($"[Localization] NameTable value of {value} is not mapping: {yamlNode4}");
+					Debug.LogError($"[Localization] UnitName value of {value} is not mapping: {yamlNode4}");
 				}
 				else if (!_table.TryAdd(value, new UnitName(localization)))
 				{
-					Debug.LogError("[Localization] Cannot add duplicated " + value + " to UnitNameTable");
+					Debug.LogError("[Localization] Cannot add duplicated " + value + " to UnitName");
 				}
 			}
 		}
 		catch (Exception ex)
 		{
-			Debug.LogError("[Localization] failed to load NameTable.yaml: " + ex.Message);
+			Debug.LogError("[Localization] failed to load UnitName.yaml: " + ex.Message);
 			_table = null;
 		}
 	}

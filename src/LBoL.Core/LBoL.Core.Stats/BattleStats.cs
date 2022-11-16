@@ -10,5 +10,9 @@ public sealed class BattleStats
 
 	public bool PlayerDamaged;
 
+	public int TotalRounds;
+
+	public int RemainCardCount;
+
 	public int MaxSingleAttackDamage;
 }

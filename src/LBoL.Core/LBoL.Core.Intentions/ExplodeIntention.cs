@@ -1,5 +1,4 @@
 using JetBrains.Annotations;
-using LBoL.Core.Helpers;
 using LBoL.Core.Units;
 
 namespace LBoL.Core.Intentions;
@@ -12,6 +11,4 @@ public sealed class ExplodeIntention : Intention
 	public int Damage { get; internal set; }
 
 	public string DamageText => CalculateDamage(Damage).ToString();
-
-	public override string Description => BaseDescription.RuntimeFormat((string key) => (key == "Damage") ? UiUtils.WrapNormalValue(CalculateDamage(Damage)) : "<null>");
 }

@@ -1,79 +1,79 @@
 // Declared variables (initial values):
-// <<declare $jingesiYushou = "">>
-// <<declare $jingesiYushouName = "">>
-// <<declare $dahuoji = "">>
-// <<declare $dahuojiName = "">>
 // <<declare $hpLose = 0>>
 // <<declare $hpLoseLow = 0>>
+// <<declare $jingesiYushou = "">>
+// <<declare $dahuoji = "">>
 
 title: Main
 ---
+<<set $jingesiYushou to "JingesiYushou">>
+<<set $dahuoji to "Dahuoji">>
 <<setAdventureImage "">>
 <<enemyTitle Kaguya>>
 <<lEnemyName Kaguya>>
-"'Game Girl Advance' is the best portable console! I won't allow you to denigrate 'Nentendo'!" #line:04ceb26
+"'Game Girl Advance' is the best portable console! I won't let you to bad-mouth 'Nentendo'!" #line:04ceb26
 <<enemyTitle Mokou>>
 <<lEnemyName Mokou>>
-"What kind of company can it be if it can't even understand the 'Moneyverse' concept? As low-end as your exhibition, right?" #line:06b80ce
+"A company that can't even understand the concept of the 'mediaverse'? It's as lousy as your exhibition!" #line:06b80ce
 <<lPlayerName>>
-(Fighting over something I don't understand. If I let them be, the thief of the Branch may take advantage of the chaos to escape.) #line:0bc6368
+(I have no idea what they're fighting over, but if they continue to fight the thief might use the chaos to get away.) #line:0bc6368
 <<optionExhibit 1 {$jingesiYushou}>>
 <<optionExhibit 2 {$dahuoji}>>
--> 【Help Kaguya】Lose {$hpLose} life, gain exhibit |{$jingesiYushouName}|. #line:008a9a4
+-> [Help Kaguya] Lose {$hpLose} life, gain exhibit |{getExhibitName($jingesiYushou)}|. #line:008a9a4
     <<if getPlayerId() == "Reimu">>
         <<lPlayerName>>
-        "Don't fight anymore! Rinnosuke once said that 'Nentendo' is a recognized 'Talent among the ordinary'!" #line:099c944
+        "Don't fight anymore! Rinnosuke once said that Nentendo's 'VR' technology is outstanding!" #line:099c944
     <<elseif getPlayerId() == "Marisa">>
         <<lPlayerName>>
-        "Don't fight anymore! The 'Ultimate Mushrio: Galaxy' of 'Nentendo' is really fun to play! #line:0848d98
+        "Don't fight anymore! Nentendo's 'Ultimate Mariso: Galaxy' is really fun to play!" #line:0848d98
     <<elseif getPlayerId() == "Sakuya">>
         <<lPlayerName>>
-        "Stop it, please! My lady also likes to play 'Scarlet Devil Castle: Symphony of the Dawn Moon' on that portable console!" #line:093aa03
+        "Stop it, please! Milady also likes to play 'Scarletvania: Symphony of the Devil' on that console!" #line:093aa03
     <<else>>
         <<lPlayerName>>
         "Don't fight anymore! Rinnosuke once said that 'Nentendo' is a recognized 'Villiage Master'!" #line:02e8c97
     <<endif>>
     <<uiSound KaguyaMokou>>
     <<shake 3>>
-    {getPlayerName()} tries to separate them with force - and in the mess, Kaguya gradually gets the upper hand. #line:07ab6fd
+    {getPlayerName()} tries to separate them by force—after blocking a few punched from Mokou, Kaguya gradually gets the upper hand. #line:07ab6fd
     <<damage {$hpLose}>>
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Mokou>>
-    "{getPlayerShortName()}, you are so nosy......" #line:0921fbf
+    "Tch,  stop being nosy, {getPlayerShortName()}" #line:0921fbf
     <<lEnemyName Kaguya>>
-    "Miss {getPlayerShortName()}, please accept this as a thank you! I'm counting on you to solve the incident." #line:0219773
+    "Miss {getPlayerShortName()}, please accept this as a token of my appreciation! I'm counting on you to solve the incident." #line:0219773
     -> 【Continue】 #line:09d8d02
         <<gainExhibit {$jingesiYushou}>>
--> 【Help Mokou】Lose {$hpLoseLow} life, gain exhibit |{$dahuojiName}| #line:0d3703c
+-> [Help Mokou] Lose {$hpLoseLow} life, gain exhibit |{getExhibitName($dahuoji)}| #line:0d3703c
     <<if getPlayerId() == "Reimu">>
         <<lPlayerName>>
-        "Don't fight anymore! I heard that 'Moneyverse' technology can bring a lot of wealth!" #line:04c819d
+        "Don't fight anymore! I heard that Moneyverse technology can bring a lot of wealth!" #line:04c819d
     <<elseif getPlayerId() == "Marisa">>
         <<lPlayerName>>
-        "Don't fight anymore! I heard that everything in the 'Moneyverse' is non-fungible!" #line:0e1beb9
+        "Don't fight anymore! I heard that everything in the Moneyverse is non-fungible!" #line:0e1beb9
     <<elseif getPlayerId() == "Sakuya">>
         <<lPlayerName>>
-        "Stop it, please! I read on 'Contemporary Management' that 'Moneyverse' can empower traditional exhibitions!" #line:0500ae3
+        "Stop it, please! I read on Contemporary Management that the Moneyverse can empower traditional exhibitions!" #line:0500ae3
     <<else>>
         <<lPlayerName>>
-        "Don't fight anymore! I heard that 'Moneyverse' technology can bring a lot of wealth!" #line:0f73a43
+        "Don't fight anymore! I heard that Moneyverse technology can bring a lot of wealth!" #line:0f73a43
     <<endif>>
     <<uiSound KaguyaMokou>>
     <<shake 3>>
-    {getPlayerName()} tries to separate them with force - and in the mess, Mokou gradually gets the upper hand. #line:04fec24
+    {getPlayerName()} tries to separate them with force—in the mess, Mokou gradually gets the upper hand. #line:04fec24
     <<damage {$hpLoseLow}>>
     <<crossfadeAdventureImage "3" 0.2>>
     <<lEnemyName Kaguya>>
-    "Hmph, this is not gonna over! #line:015db7a
+    "Hmph, this isn't over!" #line:015db7a
     <<lEnemyName Mokou>>
-    "Surely {getPlayerShortName()} thinks so too. As a comrade, please take a souvenir as my appreciation." #line:0c1db12
-    -> 【Continue】 #line:0460217
+    "It seems {getPlayerShortName()} thinks so too. As one of my people, I'll give you this souvenir as thanks." #line:0c1db12
+    -> [Continue] #line:0460217
         <<gainExhibit {$dahuoji}>>
--> 【Just Passing by】Nothing happens. #line:0db14e0
+-> [Pass by] Nothing happens. #line:0db14e0
     <<lEnemyName Kaguya>>
-    "Why you asked me 'are the game consoles Rinnosuke bought exhibited?' then?" #line:0677c42
+    "You say that, but why did you ask me 'are the game consoles Rinnosuke bought exhibited?' then?" #line:0677c42
     <<lEnemyName Mokou>>
-    "I Just want to come and evaluate the quality of your exhibition, not so good after all!" #line:0a72879
+    "I just came to see if your exhibition is as good as you claim! Turns out it's just as bad as I imagined!" #line:0a72879
     <<lPlayerName>>
-    "Just leave them be I guess......" #line:01185cd
+    "I'll just leave them alone..." #line:01185cd
 ===

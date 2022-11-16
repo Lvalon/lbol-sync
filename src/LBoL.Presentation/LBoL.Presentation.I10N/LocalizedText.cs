@@ -16,12 +16,18 @@ public class LocalizedText : MonoBehaviour
 	[SerializeField]
 	private AssociationList<Locale, float> resizeTable;
 
+	[SerializeField]
+	private AssociationList<Locale, float> spacingTable;
+
 	private float _originSize;
+
+	private float _originSpacing;
 
 	private void Awake()
 	{
 		_textComponent = GetComponent<TextMeshProUGUI>();
 		_originSize = _textComponent.fontSize;
+		_originSpacing = _textComponent.characterSpacing;
 	}
 
 	private void OnEnable()
@@ -48,6 +54,14 @@ public class LocalizedText : MonoBehaviour
 		else
 		{
 			_textComponent.fontSize = _originSize;
+		}
+		if (spacingTable.TryGetValue(Localization.CurrentLocale, out var value2))
+		{
+			_textComponent.characterSpacing = value2;
+		}
+		else
+		{
+			_textComponent.characterSpacing = _originSpacing;
 		}
 	}
 }

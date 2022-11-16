@@ -13,7 +13,7 @@ using UnityEngine.UI;
 
 namespace LBoL.Presentation.UI.Panels;
 
-public class SelectDebugPanel : UiPanel<SelectDebugContentStation>
+public class SelectDebugPanel : UiPanel<BattleAdvTestStation>
 {
 	private enum SelectionType
 	{
@@ -39,7 +39,7 @@ public class SelectDebugPanel : UiPanel<SelectDebugContentStation>
 	[SerializeField]
 	private Button selectAdventure;
 
-	private SelectDebugContentStation Station { get; set; }
+	private BattleAdvTestStation Station { get; set; }
 
 	public void Awake()
 	{
@@ -147,7 +147,7 @@ public class SelectDebugPanel : UiPanel<SelectDebugContentStation>
 		CreateAdventureButtons();
 	}
 
-	protected override void OnShowing(SelectDebugContentStation payload)
+	protected override void OnShowing(BattleAdvTestStation payload)
 	{
 		Station = payload;
 		SelectNormal();

@@ -2,9 +2,7 @@
 // <<declare $longMoney = 0>>
 // <<declare $shortMoney = 0>>
 // <<declare $cardReward = "">>
-// <<declare $cardRareName = "">>
 // <<declare $gainTreasure = "">>
-// <<declare $gainTreasureName = "">>
 // <<declare $option1 = "">>
 // <<declare $option2 = "">>
 
@@ -13,26 +11,26 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Mike>>
 <<lEnemyName Mike>>
-"Have you ever heard of 'Brick Chain', sis?" #line:04f6147
+"Hey sis, ever heard of the 'Brick Chain'?" #line:04f6147
 <<lEnemyName Mike>>
-"It can't hurt to earn some quick money, won't you take a look?" #line:0455736
+"Guaranteed returns if you invest right now, wanna learn more?" #line:0455736
 <<optionCard 1 {$gainTreasure}>>
 <<optionRandomCard 2 {$cardReward}>>
 <<if hasMoney($longMoney)>>
     <<varLine option1>>
-    【Long-Term Investment】Lose {$longMoney} <sprite="Point" name="Gold">, get a card |{$gainTreasureName}|. #line:09abc03
+    [Long-Term Investment] Lose {$longMoney} <sprite="Point" name="Gold">, gain card |{getCardName($gainTreasure)}|. #line:09abc03
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
-    【Invalid】Insufficient <sprite="Point" name="Gold">. #line:0511eb3
+    [Invalid] Insufficient <sprite="Point" name="Gold">. #line:0511eb3
 <<endif>>
 <<if hasMoney($shortMoney)>>
     <<varLine option2>>
-    【Short-Term Investment】Lose {$shortMoney} <sprite="Point" name="Gold">, get a random Rare card. #line:085816e
+    [Short-Term Investment] Lose {$shortMoney} <sprite="Point" name="Gold">, gain a random Rare card. #line:085816e
 <<else>>
     <<optionActive 2 false>>
     <<varLine option2>>
-    【Invalid】Insufficient <sprite="Point" name="Gold">. #line:03a47ea
+    [Invalid] Insufficient <sprite="Point" name="Gold">. #line:03a47ea
 <<endif>>
 -> {$option1} #line:0a24edc
     <<consumeMoney {$longMoney}>>
@@ -42,11 +40,11 @@ title: Main
     <<consumeMoney {$shortMoney}>>
     <<gainCards {$cardReward}>>
     <<jump Inverst>>
--> 【Reject】Nothing happens. #line:0b1cdeb
+-> [Reject] Nothing happens. #line:0b1cdeb
     <<lPlayerName>>
-    "Sounds suspicious and I refuse." #line:0a46919
+    "That sounds suspicious no matter how you look at it, no thanks." #line:0a46919
     <<lEnemyName Mike>>
-    "Why~" #line:0437874
+    "Oh come on." #line:0437874
 ===
 
 title: Inverst

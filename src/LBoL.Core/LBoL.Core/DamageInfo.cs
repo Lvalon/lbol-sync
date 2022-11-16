@@ -19,6 +19,8 @@ public struct DamageInfo : IEquatable<DamageInfo>
 
 	public bool IsAccuracy { get; set; }
 
+	public int OverDamage { get; set; }
+
 	public float Amount => Damage + DamageBlocked + DamageShielded;
 
 	internal DamageInfo(float damage, DamageType type, bool isGrazed = false, bool isAccuracy = false)
@@ -29,6 +31,7 @@ public struct DamageInfo : IEquatable<DamageInfo>
 		DamageType = type;
 		IsGrazed = isGrazed;
 		IsAccuracy = isAccuracy;
+		OverDamage = 0;
 	}
 
 	internal DamageInfo(float damage, float damageBlocked, float damageShielded, DamageType type, bool isGrazed = false, bool isAccuracy = false)
@@ -39,16 +42,7 @@ public struct DamageInfo : IEquatable<DamageInfo>
 		DamageType = type;
 		IsGrazed = isGrazed;
 		IsAccuracy = isAccuracy;
-	}
-
-	public DamageInfo(DamageInfo other)
-	{
-		Damage = other.Damage;
-		DamageBlocked = other.DamageBlocked;
-		DamageShielded = other.DamageShielded;
-		DamageType = other.DamageType;
-		IsGrazed = other.IsGrazed;
-		IsAccuracy = other.IsAccuracy;
+		OverDamage = 0;
 	}
 
 	internal DamageInfo ShieldBy(int shield)
@@ -118,11 +112,6 @@ public struct DamageInfo : IEquatable<DamageInfo>
 		return new DamageInfo(Damage * multiplier, DamageType, isGrazed: false, IsAccuracy);
 	}
 
-	public DamageInfo SetAccuracy(bool accuracy)
-	{
-		return new DamageInfo(Damage, DamageType, isGrazed: false, accuracy);
-	}
-
 	public override string ToString()
 	{
 		StringBuilder stringBuilder = new StringBuilder();
@@ -143,15 +132,19 @@ public struct DamageInfo : IEquatable<DamageInfo>
 		{
 			stringBuilder.Append(", Accurary");
 		}
+		if (OverDamage > 0)
+		{
+			stringBuilder.Append(", Over: ").Append(OverDamage);
+		}
 		stringBuilder.Append('}');
 		return stringBuilder.ToString();
 	}
 
 	public bool Equals(DamageInfo other)
 	{
-		if (Damage.Approximately(other.Damage) && DamageBlocked.Approximately(other.DamageBlocked) && DamageShielded.Approximately(other.DamageShielded) && DamageType == other.DamageType && IsGrazed == other.IsGrazed)
+		if (Damage.Approximately(other.Damage) && DamageBlocked.Approximately(other.DamageBlocked) && DamageShielded.Approximately(other.DamageShielded) && DamageType == other.DamageType && IsGrazed == other.IsGrazed && IsAccuracy == other.IsAccuracy)
 		{
-			return IsAccuracy == other.IsAccuracy;
+			return OverDamage == other.OverDamage;
 		}
 		return false;
 	}
@@ -167,7 +160,7 @@ public struct DamageInfo : IEquatable<DamageInfo>
 
 	public override int GetHashCode()
 	{
-		return HashCode.Combine(Damage, DamageBlocked, DamageShielded, DamageType, IsGrazed, IsAccuracy);
+		return HashCode.Combine(Damage, DamageBlocked, DamageShielded, DamageType, IsGrazed, IsAccuracy, OverDamage);
 	}
 
 	public static DamageInfo HpLose(float damage)

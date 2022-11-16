@@ -57,6 +57,8 @@ public sealed class GameRunController
 
 	public InteractionViewer InteractionViewer { get; } = new InteractionViewer();
 
+	public IGameRunAchievementHandler AchievementHandler { get; set; }
+
 	public IGameRunVisualTrigger VisualTrigger { get; set; }
 
 	public GameMode Mode { get; private set; }
@@ -76,6 +78,8 @@ public sealed class GameRunController
 	public RandomGen RootRng { get; private set; }
 
 	public RandomGen StationRng { get; private set; }
+
+	public ulong InitBossSeed { get; private set; }
 
 	public RandomGen ShopRng { get; private set; }
 
@@ -328,6 +332,7 @@ public sealed class GameRunController
 		}
 		_stages[0].DebutAdventureType = startupParameters.DebutAdventureType;
 		StationRng = new RandomGen(RootRng.NextULong());
+		InitBossSeed = RootRng.NextULong();
 		ShopRng = new RandomGen(RootRng.NextULong());
 		AdventureRng = new RandomGen(RootRng.NextULong());
 		ExhibitRng = new RandomGen(RootRng.NextULong());
@@ -341,6 +346,11 @@ public sealed class GameRunController
 		EnemyBattleRng = new RandomGen(RootRng.NextULong());
 		DebutRng = new RandomGen(RootRng.NextULong());
 		UISeed = RootRng.NextULong();
+		RandomGen rng = new RandomGen(InitBossSeed);
+		foreach (Stage stage2 in _stages)
+		{
+			stage2.InitBoss(rng);
+		}
 		Player = player;
 		PlayerType = startupParameters.PlayerType;
 		_baseDeck = new List<Card>(startupParameters.Deck);
@@ -549,7 +559,7 @@ public sealed class GameRunController
 		}
 		_stageIndex = index;
 		Stage stage = (CurrentStage = _stages[index]);
-		CurrentMap = stage.CreateMapAndBoss();
+		CurrentMap = stage.CreateMap();
 		stage.Enter();
 		StageRecords.Add(new StageRecord
 		{
@@ -709,7 +719,7 @@ public sealed class GameRunController
 		}
 	}
 
-	public void LeaveBattle(EnemyGroup enemyGroup)
+	public BattleStats LeaveBattle(EnemyGroup enemyGroup)
 	{
 		foreach (Exhibit exhibit in Player.Exhibits)
 		{
@@ -771,6 +781,7 @@ public sealed class GameRunController
 		{
 			item.LeaveGameRun();
 		}
+		return stats;
 	}
 
 	internal void FinishStation(Station station)
@@ -1685,6 +1696,11 @@ public sealed class GameRunController
 		Player.AddExhibit(exhibit);
 		ExhibitRecord.Add(exhibit.Id);
 		ExhibitRevealed?.Invoke(exhibit);
+		Rarity rarity = exhibit.Config.Rarity;
+		if (rarity != Rarity.Mythic && rarity != Rarity.Shining)
+		{
+			Stats.NoExhibitFlag = false;
+		}
 	}
 
 	private void GainJadeBox(JadeBox jadeBox)
@@ -1915,6 +1931,7 @@ public sealed class GameRunController
 			IsAutoSeed = IsAutoSeed,
 			RootRng = RootRng.State,
 			StationRng = StationRng.State,
+			InitBossSeed = InitBossSeed,
 			ShopRng = ShopRng.State,
 			AdventureRng = AdventureRng.State,
 			ExhibitRng = ExhibitRng.State,
@@ -1979,7 +1996,8 @@ public sealed class GameRunController
 				Name = item2.Id,
 				InstanceId = item2.InstanceId,
 				IsUpgraded = item2.IsUpgraded,
-				DeckCounter = item2.DeckCounter
+				DeckCounter = item2.DeckCounter,
+				UpgradeCounter = item2.UpgradeCounter
 			});
 		}
 		gameRunSaveData.DeckCardInstanceId = _deckCardInstanceId;
@@ -2033,6 +2051,7 @@ public sealed class GameRunController
 			IsAutoSeed = data.IsAutoSeed,
 			RootRng = RandomGen.FromState(data.RootRng),
 			StationRng = RandomGen.FromState(data.StationRng),
+			InitBossSeed = data.InitBossSeed,
 			ShopRng = RandomGen.FromState(data.ShopRng),
 			AdventureRng = RandomGen.FromState(data.AdventureRng),
 			ExhibitRng = RandomGen.FromState(data.ExhibitRng),
@@ -2083,6 +2102,11 @@ public sealed class GameRunController
 			stage.GameRun = gameRunController;
 			gameRunController._stages.Add(stage);
 		}
+		RandomGen rng = new RandomGen(gameRunController.InitBossSeed);
+		foreach (Stage stage6 in gameRunController._stages)
+		{
+			stage6.InitBoss(rng);
+		}
 		int? stageIndex = data.StageIndex;
 		if (stageIndex.HasValue)
 		{
@@ -2090,7 +2114,7 @@ public sealed class GameRunController
 			gameRunController._stageIndex = valueOrDefault;
 			Stage stage2 = (gameRunController.CurrentStage = gameRunController._stages[valueOrDefault]);
 			Stage stage4 = stage2;
-			GameMap gameMap = (gameRunController.CurrentMap = stage4.CreateMapAndBoss());
+			GameMap gameMap = (gameRunController.CurrentMap = stage4.CreateMap());
 			GameMap map = gameMap;
 			if (data.Path != null)
 			{
@@ -2118,6 +2142,7 @@ public sealed class GameRunController
 				card.Upgrade();
 			}
 			card.DeckCounter = item2.DeckCounter;
+			card.UpgradeCounter = item2.UpgradeCounter;
 			gameRunController._baseDeck.Add(card);
 		}
 		gameRunController._deckCardInstanceId = data.DeckCardInstanceId;
@@ -2200,6 +2225,27 @@ public sealed class GameRunController
 				battleStation.ForceFinish();
 				gameRunController.FinishStation(battleStation);
 			}
+			else if (data.Timing == SaveTiming.Adventure)
+			{
+				StationType type4 = data.EnteredStationType ?? throw new InvalidDataException($"Entered station type is null while SaveTiming = {data.Timing}");
+				MapNodeSaveData mapNodeSaveData2 = data.Path.Last();
+				MapNode node2 = gameRunController.CurrentMap.Nodes[mapNodeSaveData2.X, mapNodeSaveData2.Y];
+				Station station = gameRunController.CurrentStage.CreateStationFromType(node2, type4);
+				Adventure adventure = Library.CreateAdventure(data.AdventureState.AdventureId);
+				if (station is AdventureStation adventureStation)
+				{
+					adventureStation.Restore(adventure);
+				}
+				else
+				{
+					if (!(station is BattleAdvTestStation battleAdvTestStation))
+					{
+						throw new InvalidDataException($"Entered non-adventure station while SaveTiming = {data.Timing}");
+					}
+					battleAdvTestStation.SetAdventure(adventure);
+				}
+				gameRunController.CurrentStation = station;
+			}
 		}
 		gameRunController.PlayedSeconds = data.PlayedSeconds;
 		gameRunController.Stats = data.Stats;
@@ -2216,12 +2262,12 @@ public sealed class GameRunController
 		}
 		static Type GameEntityTypeConverter<T>(string s) where T : class
 		{
-			Type type4 = TypeFactory<T>.TryGetType(s);
-			if ((object)type4 == null)
+			Type type5 = TypeFactory<T>.TryGetType(s);
+			if ((object)type5 == null)
 			{
 				Debug.LogWarning("Cannot find " + typeof(T).Name + " type '" + s + "'");
 			}
-			return type4;
+			return type5;
 		}
 	}
 }

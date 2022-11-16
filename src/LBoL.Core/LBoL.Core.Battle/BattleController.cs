@@ -45,6 +45,8 @@ public class BattleController
 
 	private int _cardInstanceId = 1000;
 
+	private ManaGroup _turnManaGained;
+
 	private bool _forceWin;
 
 	private bool _isWaitingPlayerInput;
@@ -52,6 +54,8 @@ public class BattleController
 	private BattleAction _playerInputAction;
 
 	private string _playerInputActionRecordName;
+
+	private readonly Dictionary<Type, ICustomCounter> _customCounterTable = new Dictionary<Type, ICustomCounter>();
 
 	public BattleStats Stats { get; } = new BattleStats();
 
@@ -352,6 +356,8 @@ public class BattleController
 			item2.LeaveBattle();
 		}
 		Player.LeaveBattle();
+		Stats.TotalRounds = RoundCounter;
+		Stats.RemainCardCount = _drawZone.Count + _discardZone.Count + _handZone.Count + _playArea.Count;
 	}
 
 	internal void NotifyMessage(BattleMessage message)
@@ -721,6 +727,7 @@ public class BattleController
 		_turnDiscardHistory.Clear();
 		_turnExileHistory.Clear();
 		_turnCardUsageHistory.Clear();
+		_turnManaGained = ManaGroup.Empty;
 		if (!BattleShouldEnd)
 		{
 			React(new LoseManaAction(BattleMana), null, ActionCause.TurnEnd);
@@ -922,9 +929,14 @@ public class BattleController
 	internal ManaGroup GainMana(ManaGroup group)
 	{
 		ManaGroup manaGroup = (BattleMana + group).ClampComponentMax(99);
-		ManaGroup result = manaGroup - BattleMana;
+		ManaGroup manaGroup2 = manaGroup - BattleMana;
 		BattleMana = manaGroup;
-		return result;
+		_turnManaGained += manaGroup2;
+		if (_turnManaGained.Amount >= 30 && GameRun.IsAutoSeed && GameRun.JadeBox.Empty())
+		{
+			GameRun.AchievementHandler.UnlockAchievement(AchievementKey.LargeMana);
+		}
+		return manaGroup2;
 	}
 
 	internal ManaGroup LoseMana(ManaGroup group)
@@ -1190,6 +1202,10 @@ public class BattleController
 	{
 		_turnCardUsageHistory.Add(card);
 		_battleCardUsageHistory.Add(card);
+		if (_turnCardUsageHistory.Count == 20)
+		{
+			GameRun.AchievementHandler.UnlockAchievement(AchievementKey.CardsOneTurn);
+		}
 	}
 
 	private IEnumerator<object> PlayerTurnFlow()
@@ -1218,6 +1234,13 @@ public class BattleController
 					statusEffect.Level = turnCounter;
 				}
 			}
+			foreach (ICustomCounter value in _customCounterTable.Values)
+			{
+				if (value.AutoResetTiming.HasFlag(CustomCounterResetTiming.PlayerTurnStart))
+				{
+					value.Reset(this);
+				}
+			}
 			yield return ResolveAction(new StartPlayerTurnAction(Player, isExtra));
 			while (!PlayerTurnShouldEnd && !BattleShouldEnd)
 			{
@@ -1238,7 +1261,21 @@ public class BattleController
 				string playerInputActionRecordName = _playerInputActionRecordName;
 				_playerInputAction = null;
 				_playerInputActionRecordName = null;
+				foreach (ICustomCounter value2 in _customCounterTable.Values)
+				{
+					if (value2.AutoResetTiming.HasFlag(CustomCounterResetTiming.PlayerActionStart))
+					{
+						value2.Reset(this);
+					}
+				}
 				yield return ResolveAction(playerInputAction, playerInputActionRecordName);
+				foreach (ICustomCounter value3 in _customCounterTable.Values)
+				{
+					if (value3.AutoResetTiming.HasFlag(CustomCounterResetTiming.PlayerActionEnd))
+					{
+						value3.Reset(this);
+					}
+				}
 			}
 			if (IsWaitingPlayerInput)
 			{
@@ -1250,6 +1287,13 @@ public class BattleController
 				Debug.LogWarning("_playerInputAction is still not null: " + _playerInputAction.GetType().Name);
 				_playerInputAction = null;
 				_playerInputActionRecordName = null;
+			}
+			foreach (ICustomCounter value4 in _customCounterTable.Values)
+			{
+				if (value4.AutoResetTiming.HasFlag(CustomCounterResetTiming.PlayerTurnEnd))
+				{
+					value4.Reset(this);
+				}
 			}
 			yield return ResolveAction(new EndPlayerTurnAction(Player));
 			if (!Player.HasStatusEffect<ExtraTurn>())
@@ -1498,6 +1542,16 @@ public class BattleController
 	internal void React(Reactor reactor, [MaybeNull] GameEntity source, ActionCause cause)
 	{
 		_resolver.React(reactor, source, cause);
+	}
+
+	public void IncreaseCounter<T>() where T : ICustomCounter, new()
+	{
+		if (!_customCounterTable.TryGetValue(typeof(T), out var value))
+		{
+			value = new T();
+			_customCounterTable.Add(typeof(T), value);
+		}
+		value.Increase(this);
 	}
 
 	internal void TriggerGlobalStatusChanged()

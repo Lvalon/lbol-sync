@@ -26,7 +26,7 @@ public sealed class BailianBlackSe : StatusEffect
 
 	protected override void OnAdded(Unit unit)
 	{
-		SetManaAndExile(Battle.EnumerateAllCards());
+		SetManaAndExile(Battle.EnumerateAllCardsButExile());
 		HandleOwnerEvent(Battle.CardsAddedToDiscard, OnAddCard);
 		HandleOwnerEvent(Battle.CardsAddedToHand, OnAddCard);
 		HandleOwnerEvent(Battle.CardsAddedToExile, OnAddCard);
@@ -45,7 +45,7 @@ public sealed class BailianBlackSe : StatusEffect
 
 	private void SetManaAndExile(IEnumerable<Card> cards)
 	{
-		List<Card> list = cards.Where((Card card) => card.CardType != CardType.Attack && card.CardType != CardType.Ability && card.BaseCost != ManaGroup.Empty).ToList();
+		List<Card> list = cards.Where((Card card) => card.CardType != CardType.Attack && card.CardType != CardType.Ability).ToList();
 		if (list.Count <= 0)
 		{
 			return;
@@ -53,15 +53,18 @@ public sealed class BailianBlackSe : StatusEffect
 		NotifyActivating();
 		foreach (Card item in list)
 		{
-			item.SetBaseCost(Mana);
 			item.IsExile = true;
+			if (!item.BaseCost.IsSubset(Mana))
+			{
+				item.SetBaseCost(Mana);
+			}
 		}
 	}
 
 	public override bool Stack(StatusEffect other)
 	{
 		bool result = base.Stack(other);
-		SetManaAndExile(Battle.EnumerateAllCards());
+		SetManaAndExile(Battle.EnumerateAllCardsButExile());
 		return result;
 	}
 }

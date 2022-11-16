@@ -8,11 +8,11 @@ title: Main
     <<set $provider to trueEndProviderName()>>
     <<if isTrueEndBlocked()>>
         <<set $blocker to trueEndBlockerName()>>
-        (no English text) #line:0719a87
+        {getPlayerName()} carried |{$blocker}| interfered with |{$provider}|'s search, failed to find Jeweled Branch of Hourai #line:0719a87
     <<else>>
-        (no English text) #line:0f2a602
+        {getPlayerName()} found the real culprit lurking with the help of |{$provider}| #line:0f2a602
     <<endif>>
 <<else>>
-    (no English text) #line:08f7d54
+    {getPlayerName()} failed to find Jeweled Branch of Hourai #line:08f7d54
 <<endif>>
 ===

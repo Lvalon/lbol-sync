@@ -1,14 +1,14 @@
 // Declared variables (initial values):
-// <<declare $emp = "">>
-// <<declare $empName = "">>
-// <<declare $forget = "">>
-// <<declare $forgetName = "">>
 // <<declare $tool1 = "">>
 // <<declare $tool2 = "">>
 // <<declare $tool3 = "">>
+// <<declare $emp = "">>
+// <<declare $forget = "">>
 
 title: Main
 ---
+<<set $emp to "EmpCard">>
+<<set $forget to "MarisaForget">>
 <<setAdventureImage "">>
 <<enemyTitle Ringo>>
 <<lEnemyName Ringo>>
@@ -20,14 +20,14 @@ title: Main
 <<optionRandomCard 2 {$tool2}>>
 <<optionRandomCard 2 {$tool3}>>
 <<optionCard 2 {$forget}>>
--> 【Defend Copyright】Get card：|{$empName}|. #line:05575e9
+-> 【Defend Copyright】Get card：|{getCardName($emp)}|. #line:05575e9
     <<lPlayerName>>
     "Not sure what intellectual property is, but I will surely expel all the annoying drones." #line:09ee960
     <<lEnemyName Ringo>>
     "How kind! This new countermeasure weapon developed by the Luna Capital will definitely help you."\n(No more errands and test run~) #line:0deca08
     -> 【Continue】 #line:0ddd7b7
         <<gainCards {$emp}>>
--> 【Refuse to Help】Get three random Tool cards and the curse：|{$forgetName}|. #line:0b93b5a
+-> 【Refuse to Help】Get three random Tool cards and the Misfortune：|{getCardName($forget)}|. #line:0b93b5a
     <<lPlayerName>>
     "A little moon rabbit dares to give me order? I see you need some lessons." #line:0a26145
     <<crossfadeAdventureImage "Run1" 0.2>>

@@ -1,23 +1,23 @@
 // Declared variables (initial values):
-// <<declare $ns = "">>
-// <<declare $nsName = "">>
-// <<declare $yanShuang = "">>
-// <<declare $yanShuangName = "">>
 // <<declare $isUpgraded = false>>
 // <<declare $rareCard1 = "">>
-// <<declare $rareCard1Name = "">>
 // <<declare $rareTrade1 = "">>
 // <<declare $rareTrade2 = "">>
 // <<declare $rareTrade3 = "">>
 // <<declare $option1 = "">>
 // <<declare $option2 = "">>
+// <<declare $hasConsole = false>>
+// <<declare $ns = "">>
+// <<declare $yanShuang = "">>
 // <<declare $payment = 0>>
 // <<declare $hasRare = false>>
 // <<declare $canExchange1 = false>>
-// <<declare $hasConsole = false>>
 
 title: Main
 ---
+<<set $hasConsole to hasExhibit("WaijieYouxiji")>>
+<<set $ns to "WaijieYouxiji">>
+<<set $yanShuang to "WaijieYanshuang">>
 <<set $payment to 125>>
 <<setAdventureImage "">>
 <<enemyTitle Sumireko>>
@@ -33,7 +33,7 @@ title: Main
     <<optionCard 1 {$rareTrade2}>>
     <<optionCard 1 {$rareTrade3}>>
     <<varLine option1>>
-    【Exchange】Exchange |{$rareCard1Name}| for one of three rare cards. #line:022ef50
+    【Exchange】Exchange |{getCardName($rareCard1)}| for one of three rare cards. #line:022ef50
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
@@ -101,7 +101,7 @@ title: Trade
 "That-is the latest portable console of 'Nentendo'!" #line:060422d
 <<lEnemyName Sumireko>>
 "Can I exchange it with this high-end cosmetic? I got it in a raffle, but I am too young to use it." #line:04c2389
--> 【Agree】Deliver |{$nsName}|，Get |{$yanShuangName}| #line:0ed2833
+-> 【Agree】Deliver |{getExhibitName($ns)}|，Get |{getExhibitName($yanShuang)}| #line:0ed2833
     <<trade 1>>
     <<crossfadeAdventureImage "3" 0.2>>
     <<lEnemyName Sumireko>>

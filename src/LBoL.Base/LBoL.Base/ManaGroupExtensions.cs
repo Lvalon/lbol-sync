@@ -1,3 +1,5 @@
+using System.Linq;
+
 namespace LBoL.Base;
 
 public static class ManaGroupExtensions
@@ -88,5 +90,15 @@ public static class ManaGroupExtensions
 		mana.Colorless += mana.Any;
 		mana.Any = 0;
 		return mana;
+	}
+
+	public static bool IsSubset(this ManaGroup mana, ManaGroup other)
+	{
+		return ManaColors.ColorsWithAny.All((ManaColor manaColor) => mana.GetValue(manaColor) <= other.GetValue(manaColor));
+	}
+
+	public static bool IsSuperset(this ManaGroup mana, ManaGroup other)
+	{
+		return ManaColors.ColorsWithAny.All((ManaColor manaColor) => mana.GetValue(manaColor) >= other.GetValue(manaColor));
 	}
 }

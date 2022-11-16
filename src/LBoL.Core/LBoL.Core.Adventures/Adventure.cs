@@ -8,6 +8,7 @@ using LBoL.Base;
 using LBoL.ConfigData;
 using LBoL.Core.Battle.Interactions;
 using LBoL.Core.Cards;
+using LBoL.Core.Dialogs;
 using LBoL.Core.Stations;
 using UnityEngine;
 using Yarn;
@@ -78,7 +79,7 @@ public abstract class Adventure : IInitializable
 
 	public virtual string DialogName => GetType().Name;
 
-	public IVariableStorage Storage { get; private set; }
+	public DialogStorage Storage { get; private set; }
 
 	public void Initialize()
 	{
@@ -97,10 +98,15 @@ public abstract class Adventure : IInitializable
 		GameRun = stage.GameRun;
 	}
 
-	public void SetStorage(IVariableStorage storage)
+	public void SetStorage(DialogStorage storage)
 	{
 		Storage = storage;
 		InitVariables(storage);
+	}
+
+	public void RestoreStorage(DialogStorage storage)
+	{
+		Storage = storage;
 	}
 
 	protected virtual void InitVariables(IVariableStorage storage)
@@ -287,35 +293,6 @@ public abstract class Adventure : IInitializable
 		{
 			GameRun.RemoveDeckCards(new Card[1] { interaction.SelectedCard }, triggerVisual: true);
 		}
-	}
-
-	[RuntimeCommand("offerDeckCard", "")]
-	[UsedImplicitly]
-	public IEnumerator OfferDeckCard(string description, bool canCancel = false)
-	{
-		RemoveCardInteraction interaction = new RemoveCardInteraction(GameRun.BaseDeckWithOutUnremovable)
-		{
-			CanCancel = canCancel,
-			Description = description
-		};
-		yield return GameRun.InteractionViewer.View(interaction);
-		if (!interaction.IsCanceled)
-		{
-			GameRun.RemoveDeckCards(new Card[1] { interaction.SelectedCard }, triggerVisual: true);
-		}
-		if (interaction.SelectedCard.CardType == CardType.Misfortune)
-		{
-			Storage.SetValue("$target", "Misfortune");
-			yield break;
-		}
-		IVariableStorage storage = Storage;
-		storage.SetValue("$target", interaction.SelectedCard.Config.Rarity switch
-		{
-			Rarity.Common => "Common", 
-			Rarity.Uncommon => "Uncommon", 
-			Rarity.Rare => "Rare", 
-			_ => throw new ArgumentOutOfRangeException(), 
-		});
 	}
 
 	[RuntimeCommand("selectCards", "")]

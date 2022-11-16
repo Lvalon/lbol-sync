@@ -1,23 +1,22 @@
 // Declared variables (initial values):
 // <<declare $randomElite = "">>
 // <<declare $enemyExhibit = "">>
-// <<declare $enemyExhibitName = "">>
 // <<declare $pressure = "">>
-// <<declare $pressureName = "">>
 
 title: Main
 ---
+<<set $pressure to "Pressure">>
 <<setAdventureImage "">>
 <<enemyTitle Yachie>>
 <<lEnemyName Yachie>>
-"Mighty Miss {getPlayerShortName()}, would you sell the matriarch of the Kiketsu Family a favor?" #line:0f9238b
+"Mighty Miss {getPlayerShortName()}, would you mind doing the matriarch of the Kiketsu Family a favor?" #line:0f9238b
 <<lEnemyName Yachie>>
-"The otter spirits smell the rampaging drones of Kappa. For the sake of the land, please retreat them." #line:037c786
+"The otter spirits smell some of the kappa's rogue drones. For the sake of the land, please deal with the issue as soon as you can~" #line:037c786
 <<optionRandomExhibit 1 {$enemyExhibit}>>
 <<optionCard 2 {$pressure}>>
--> 【Expel】Fight a drone phalanx to get a random rare exhibit. #line:07acb62
+-> [Fightl] Fight a phalanx of drones and get a random rare exhibit. #line:07acb62
     <<lPlayerName>>
-    "Hmm? Yes, yeah."\n(Why I agreed without seeing the enemy......) #line:098663c
+    "Huh? Uh, sure."\n(Why did I agree without knowing what the enemy is...) #line:098663c
     <<bgmElite>>
     <<battle {$randomElite} false>>
     <<generateEliteEnemyRewards>>
@@ -26,21 +25,21 @@ title: Main
     <<clearRewards>>
     <<setVisible true>>
     <<lEnemyName Yachie>>
-    "Now we're talking, {getPlayerShortName()}! Please accept my carefully prepared gift!" #line:0970713
+    "As expected of {getPlayerShortName()}! Please accept my carefully prepared gift!" #line:0970713
     <<optionExhibit 1 {$enemyExhibit}>>
-    -> 【Accept】Get exhibit |{$enemyExhibitName}|. #line:0e2d8d9
+    -> [Accept] Get exhibit |{getExhibitName($enemyExhibit)}|. #line:0e2d8d9
         <<gainExhibit {$enemyExhibit}>>
         <<lPlayerName>>
-        "Yes, matriarch! Call me when they come agian~" #line:08457aa
-    -> 【Decline】Nothing happens. #line:01fd35f
+        "Yes, ma'am! Please call me if you need something done again~" #line:08457aa
+    -> [Decline] Nothing happens. #line:01fd35f
         <<lPlayerName>>
-        "Don't be. I, {getPlayerShortName()}, never ask for return for a good deed." #line:04ee4ff
--> 【Reject】Curse: |{$pressureName}|. #line:09e89c0
+        "I'll pass, I never ask for rewards when helping others." #line:04ee4ff
+-> [Refuse] Misfortune: |{getCardName($pressure)}|. #line:09e89c0
     <<lPlayerName>>
-    "Figh, Fighting them will do anything good for me?" #line:0e300a9
+    "W-would fighting them benefit me in any way?" #line:0e300a9
     <<lEnemyName Yachie>>
-    "People on this land are counting on you. Leave them behind for your own benefits, is that what you want?" #line:0f208e0
+    "The people of the surface are counting on you. Is it really wise to abandon them for your own selfishness?" #line:0f208e0
     <<gainCards {$pressure}>>
     <<lPlayerName>>
-    "Can't deny, you're right......"\n(I would have refuted her, but why can't I today......) #line:0abbfc7
+    "I can't deny that..."\n(Usually I'd refute her, but for some reason I...) #line:0abbfc7
 ===

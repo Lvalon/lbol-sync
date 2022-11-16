@@ -1,9 +1,7 @@
 // Declared variables (initial values):
 // <<declare $desc = "">>
 // <<declare $pill = "">>
-// <<declare $pillName = "">>
 // <<declare $rarePill = "">>
-// <<declare $rarePillName = "">>
 // <<declare $option1 = "">>
 // <<declare $payment = 0>>
 // <<declare $hpGain = 0>>
@@ -53,7 +51,7 @@ title: Main
     <<library {escape($desc)}>>
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Satori>>
-    "How can she keep thinking about |{$pillName}|?" #line:0a2a0fb
+    "How can she keep thinking about |{getCardName($pill)}|?" #line:0a2a0fb
     <<lPlayerName>>
     "I'm enlightened, Dr. Satori! After you pointing it out, I does feel I am not myself lately." #line:07f20c8
     <<gainCards {$pill}>>
@@ -103,7 +101,7 @@ title: Treatment
 <<if $noPill>>
     <<crossfadeAdventureImage "3" 0.2>>
     <<lEnemyName Satori>>
-    "Well ...... you are very very sick and can only take a lot of |{$rarePillName}|."\n\n(What was {getPlayerShortName()} thinking, can't see through her at all ......) #line:06bbd23
+    "Well ...... you are very very sick and can only take a lot of |{getCarName($rarePill)}|."\n\n(What was {getPlayerShortName()} thinking, can't see through her at all ......) #line:06bbd23
     <<gainPills>>
     <<lEnemyName Satori>>
     "Now, the treatment fee please~" #line:0abbe9a
@@ -113,7 +111,7 @@ title: Treatment
 <<else>>
     <<crossfadeAdventureImage "3" 0.2>>
     <<lEnemyName Satori>>
-    "All you need is |{$rarePillName}|! Take them in two courses~"\n\n({getPlayerShortName()}'s status has been figured, now I need to find a chance to tell |Koishi|......) #line:022ab00
+    "All you need is |{getCardName($rarePill)}|! Take them in two courses~"\n\n({getPlayerShortName()}'s status has been figured, now I need to find a chance to tell |Koishi|......) #line:022ab00
     <<gainPills>>
     <<lEnemyName Satori>>
     "Now, the treatment fee please~" #line:0854cc9

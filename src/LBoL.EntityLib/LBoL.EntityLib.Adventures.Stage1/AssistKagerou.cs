@@ -11,7 +11,6 @@ public sealed class AssistKagerou : Adventure
 	{
 		WolfFur wolfFur = LBoL.Core.Library.CreateCard<WolfFur>();
 		storage.SetValue("$wolfFur", wolfFur.Id);
-		storage.SetValue("$wolfFurName", wolfFur.Name);
 		Exhibit eliteEnemyExhibit = Stage.GetEliteEnemyExhibit();
 		storage.SetValue("$isSentinel", eliteEnemyExhibit.Config.IsSentinel);
 		Storage.SetValue("$exhibitReward", eliteEnemyExhibit.Config.Id);

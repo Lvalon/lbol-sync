@@ -144,6 +144,11 @@ public abstract class Exhibit : GameEntity, INotifyActivating
 		return LocalizeProperty("Description", decorated: true, required: false);
 	}
 
+	public string GetName(string @case)
+	{
+		return EntityNameTable.TryGetExhibit(Id, @case) ?? Name;
+	}
+
 	public override void Initialize()
 	{
 		base.Initialize();

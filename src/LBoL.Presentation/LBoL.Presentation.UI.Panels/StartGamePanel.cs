@@ -9,6 +9,7 @@ using LBoL.Base.Extensions;
 using LBoL.ConfigData;
 using LBoL.Core;
 using LBoL.Core.Cards;
+using LBoL.Core.Dialogs;
 using LBoL.Core.Helpers;
 using LBoL.Core.Units;
 using LBoL.Presentation.UI.ExtraWidgets;
@@ -285,6 +286,13 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 	[SerializeField]
 	private JadeBoxToggle jadeBoxTemplate;
 
+	private bool _setSeed;
+
+	private int _activeJadeBoxCount;
+
+	[SerializeField]
+	private TextMeshProUGUI noClearHint;
+
 	private const float FadeTime = 0.2f;
 
 	private const float CircleTweenTime = 0.3f;
@@ -391,6 +399,7 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 				characterButtonWidget.GetComponent<Image>().sprite = lockedHeadPic;
 			}
 		}
+		InitialForSeed();
 		InitialForPuzzle();
 		InitialForJadeBox();
 		characterLeftButton.onClick.AddListener(() =>
@@ -938,7 +947,7 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 	{
 		VnPanel panel = UiManager.GetPanel<VnPanel>();
 		panel.ResetComic();
-		panel.RunDialog("Opening", new MemoryVariableStore(), new Yarn.Library());
+		panel.RunDialog("Opening", new DialogStorage(), new Yarn.Library());
 	}
 
 	private void InitialForPuzzle()
@@ -1026,6 +1035,11 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		}
 	}
 
+	private void InitialForSeed()
+	{
+		_setSeed = false;
+	}
+
 	private void OnSeedButtonClicked()
 	{
 		seedPanelRoot.SetActive(value: true);
@@ -1073,7 +1087,9 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 			seedPanelRoot.SetActive(value: false);
 			if (setSeed.HasValue)
 			{
-				if (setSeed.Value)
+				_setSeed = setSeed.Value;
+				SetNoClearHint();
+				if (_setSeed)
 				{
 					if (seedSetImage.fillAmount < 1f)
 					{
@@ -1120,6 +1136,8 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 				}
 			});
 		}
+		_activeJadeBoxCount = 0;
+		SetNoClearHint();
 	}
 
 	private void SetJadeBoxStatus()
@@ -1147,7 +1165,9 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		jadeBoxCanvasGroup.DOFade(0f, 0.2f).From(1f).OnComplete(() =>
 		{
 			jadeBoxPanelRoot.SetActive(value: false);
-			if (_jadeBoxToggles.Values.Any((JadeBoxToggle toggle) => toggle.IsOn))
+			_activeJadeBoxCount = _jadeBoxToggles.Values.Count((JadeBoxToggle toggle) => toggle.IsOn);
+			SetNoClearHint();
+			if (_activeJadeBoxCount > 0)
 			{
 				if (jadeBoxSetImage.fillAmount < 1f)
 				{
@@ -1160,5 +1180,10 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 			}
 		})
 			.SetUpdate(isIndependentUpdate: true);
+	}
+
+	private void SetNoClearHint()
+	{
+		noClearHint.gameObject.SetActive(_setSeed || _activeJadeBoxCount > 0);
 	}
 }

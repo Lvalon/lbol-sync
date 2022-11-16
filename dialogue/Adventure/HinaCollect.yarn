@@ -3,31 +3,31 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Hina>>
 <<lEnemyName Hina>>
-"Oops, Miss {getPlayerShortName()} is haunted by misfortune." #line:017720c
+"Ah, Miss {getPlayerShortName()} seems to have a lot of misfortune on her." #line:017720c
 <<lEnemyName Hina>>
-"Let me bear these curses for you." #line:0183740
--> 【Accept】Remove all |curse| cards. #line:02dcea4
+"Let me bear this misfortune for you." #line:0183740
+-> [Accept] Remove all |Misfortune| cards. #line:02dcea4
     <<uiSound HinaPurify>>
     <<yes>>
-    {getPlayerName()} feels that misfortune once haunted her has been swept away. #line:06b252f
+    {getPlayerName()} feels all her misfortune fading away. #line:06b252f
     <<if getPlayerId() == "Reimu">>
         <<lPlayerName>>
-        "Not bad, today is bad enough." #line:05d4398
+        "Thank goodness, today has been bad enough already." #line:05d4398
     <<elseif getPlayerId() == "Marisa">>
         <<lPlayerName>>
-        "Looks like I can't take these souvenirs home with me......" #line:00241eb
+        "Guess I can't take these souvenirs home with me..." #line:00241eb
     <<elseif getPlayerId() == "Sakuya">>
         <<lPlayerName>>
-        "Thanks, Hina." #line:0b979b0
+        "Thank you, Hina." #line:0b979b0
     <<else>>
         <<lPlayerName>>
-        "Thanks, Hina." #line:076f484
+        "Thank you, Hina." #line:076f484
     <<endif>>
--> 【Leave】Nothing happens. #line:0a76aa4
+-> [Leave] Nothing happens. #line:0a76aa4
     <<lEnemyName Hina>>
-    "Turning down such a good offer, still so paranoid?" #line:09f1923
+    "As wary as ever huh, I nothing but pure intentions." #line:09f1923
     <<if getPlayerId() == "Marisa">>
         <<lPlayerName>>
-        "It's Misfortune, but it's also my collection......" #line:0d580ed
+        "It may be misfortune, but it's also part of my collection..." #line:0d580ed
     <<endif>>
 ===

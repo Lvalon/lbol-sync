@@ -16,6 +16,27 @@ namespace LBoL.EntityLib.Cards.Character.Marisa;
 
 public sealed class Potion : Card
 {
+	private sealed class PotionAchievementCounter : ICustomCounter
+	{
+		private int _counter;
+
+		public CustomCounterResetTiming AutoResetTiming => CustomCounterResetTiming.PlayerActionStart;
+
+		public void Increase(BattleController battle)
+		{
+			_counter++;
+			if (_counter >= 8 && battle.GameRun.IsAutoSeed && battle.GameRun.JadeBox.Empty())
+			{
+				battle.GameRun.AchievementHandler.UnlockAchievement(AchievementKey.Potion);
+			}
+		}
+
+		public void Reset(BattleController battle)
+		{
+			_counter = 0;
+		}
+	}
+
 	public override IEnumerable<BattleAction> OnDraw()
 	{
 		return EnterHandReactor();
@@ -54,6 +75,7 @@ public sealed class Potion : Card
 		{
 			yield return new StatisticalTotalDamageAction(list);
 		}
+		Battle.IncreaseCounter<PotionAchievementCounter>();
 	}
 
 	private IEnumerable<BattleAction> EnterHandReactor()
@@ -98,5 +120,6 @@ public sealed class Potion : Card
 			statusEffect4.NotifyActivating();
 			yield return DefenseAction(0, statusEffect4.Level, BlockShieldType.Direct, cast: false);
 		}
+		Battle.IncreaseCounter<PotionAchievementCounter>();
 	}
 }

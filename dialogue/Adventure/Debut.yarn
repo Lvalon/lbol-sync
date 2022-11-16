@@ -30,7 +30,7 @@
 title: Main
 ---
 <<lEnemyName Eirin>>
-"{getPlayerShortName()}, I will give you a hand." #line:086791d
+"I'll help you as much as I can, {getPlayerShortName()}" #line:086791d
 <<varLine option1Source>>
 【Recall】From 3 random Uncommon cards, choose one to add to the deck. #line:05100b8
 <<varLine option2Source>>
@@ -109,7 +109,7 @@ title: Bonus2
 title: Bonus3
 ---
 <<varLine removeMessage>>
-Remove two cards from deck. #line:08f2af3
+Remove a card from deck. #line:08f2af3
 <<removeDeckCards {escape($removeMessage)} 1 1>>
 {getPlayerName()} feels less burdened. #line:0e0dfcd
 <<jump TakePill>>
@@ -132,7 +132,7 @@ title: Bonus4
 title: Bonus5
 ---
 <<varLine transformMessage>>
-Choose two cards from the deck to transform. #line:0690705
+Choose a card from the deck to transform. #line:0690705
 <<removeDeckCards {escape($transformMessage)} 1 1>>
 {getPlayerName()} feels she has changed. #line:083db87
 <<gainCards {$cardsMorph1} {$cardsMorph2}>>

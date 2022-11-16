@@ -33,17 +33,11 @@ public sealed class EditorPlatformHandler : PlatformHandler
 	{
 	}
 
-	public override bool TryGetAchievement(string id, out bool result)
-	{
-		result = false;
-		return true;
-	}
-
-	public override void SetAchievement(string id)
+	public override void SetAchievement(string key)
 	{
 	}
 
-	public override void ClearAchievement(string id)
+	public override void ClearAchievement(string key)
 	{
 	}
 }

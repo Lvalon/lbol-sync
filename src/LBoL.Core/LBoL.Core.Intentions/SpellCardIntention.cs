@@ -1,5 +1,4 @@
 using JetBrains.Annotations;
-using LBoL.Core.Helpers;
 using LBoL.Core.Units;
 
 namespace LBoL.Core.Intentions;
@@ -41,32 +40,24 @@ public sealed class SpellCardIntention : Intention
 		}
 	}
 
-	public override string Description
+	protected override string GetBaseDescription()
 	{
-		get
+		if (!Damage.HasValue)
 		{
-			if (!Damage.HasValue)
-			{
-				return BaseDescription;
-			}
-			string format;
-			if (IsAccuracy)
-			{
-				format = ((Times > 1) ? AccurateMultiDamageDescription : AccurateDamageDescription);
-			}
-			else
-			{
-				format = ((Times > 1) ? MultiDamageDescription : DamageDescription);
-			}
-			return format.RuntimeFormat((string key) =>
-			{
-				if (key == "Damage")
-				{
-					return UiUtils.WrapNormalValue(CalculateDamage(Damage.Value));
-				}
-				string result = ((key == "Times") ? (Times.HasValue ? UiUtils.WrapNormalValue(Times.Value) : "<null>") : "<null>");
-				return result;
-			});
+			return BaseDescription;
 		}
+		if (!IsAccuracy)
+		{
+			if (!(Times > 1))
+			{
+				return DamageDescription;
+			}
+			return MultiDamageDescription;
+		}
+		if (!(Times > 1))
+		{
+			return AccurateDamageDescription;
+		}
+		return AccurateMultiDamageDescription;
 	}
 }

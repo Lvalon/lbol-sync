@@ -1,8 +1,6 @@
 // Declared variables (initial values):
 // <<declare $exhibitA = "">>
-// <<declare $exhibitAName = "">>
 // <<declare $exhibitB = "">>
-// <<declare $exhibitBName = "">>
 // <<declare $stageNo = 0>>
 // <<declare $FlagA = false>>
 // <<declare $optionA = "">>
@@ -30,7 +28,7 @@ title: Main
 HasSeenBag #line:0cd13d8
 <<if $FlagA>>
     <<varLine optionA>>
-    【This】Gain |{$exhibitAName}|. #line:0ddbdec
+    【This】Gain |{getExhibitName($exhibitA)}|. #line:0ddbdec
 <<else>>
     <<optionActive 1 false>>
     <<varLine optionA>>
@@ -38,7 +36,7 @@ HasSeenBag #line:0cd13d8
 <<endif>>
 <<if $FlagB>>
     <<varLine optionB>>
-    【That】Gain |{$exhibitBName}|. #line:0a82591
+    【That】Gain |{getExhibitName($exhibitB)}|. #line:0a82591
 <<else>>
     <<optionActive 2 false>>
     <<varLine optionB>>
@@ -93,7 +91,7 @@ HasSeenBag #line:0cd13d8
 -> {$optionB} #line:01ad76b
     <<gainExhibit {$exhibitB}>>
     <<jump Yes1>>
--> 【I Want It All】Gain both |{$exhibitAName}| and |{$exhibitBName}|. <<if $bothFlag>> #line:0671234
+-> 【I Want It All】Gain both |{getExhibitName($exhibitA)}| and |{getExhibitName($exhibitB)}|. <<if $bothFlag>> #line:0671234
     <<gainExhibit {$exhibitA}>>
     <<gainExhibit {$exhibitB}>>
     <<jump Yes1>>

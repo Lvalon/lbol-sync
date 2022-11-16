@@ -1,13 +1,13 @@
 // Declared variables (initial values):
-// <<declare $hunger = "">>
-// <<declare $hungerName = "">>
-// <<declare $bing = "">>
-// <<declare $bingName = "">>
 // <<declare $tuanziCard = "">>
 // <<declare $desc1 = "">>
+// <<declare $hunger = "">>
+// <<declare $bing = "">>
 
 title: Main
 ---
+<<set $hunger to "YuyukoMisfortune">>
+<<set $bing to "SadinYuebing">>
 <<setAdventureImage "">>
 <<enemyTitle Youmu>>
 <<lEnemyName Youmu>>
@@ -30,7 +30,7 @@ title: Main
     "I think this dango......represents the future direction of dango development!" #line:0dfa68e
     <<lEnemyName Youmu>>
     "Thanks for your compliment~" #line:0598cdd
--> 【Sardinia Mooncake】Gain exhibit |{$bingName}|, and curse: |{$hungerName}|. #line:0d7cfde
+-> 【Sardinia Mooncake】Gain exhibit |{getExhibitName($bing)}|, and |Misfortune:| |{getCardName($hunger)}|. #line:0d7cfde
     <<lPlayerName>>
     "Handpicked fine beef mixed with......dango? What kind of cuisine is this? I've never seen it before." #line:0528906
     <<lEnemyName Youmu>>

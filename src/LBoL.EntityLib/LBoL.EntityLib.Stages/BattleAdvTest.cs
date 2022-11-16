@@ -17,10 +17,13 @@ public sealed class BattleAdvTest : Stage
 		SentinelExhibitType = typeof(KongZhanpinhe);
 	}
 
-	public override GameMap CreateMapAndBoss()
+	public override void InitBoss(RandomGen rng)
 	{
-		RandomGen rng = new RandomGen(MapSeed);
 		Boss = Library.GetEnemyGroupEntry(BossPool.SampleOrDefault(rng));
+	}
+
+	public override GameMap CreateMap()
+	{
 		return GameMap.CreateSingleRoute(Boss.Id, StationType.BattleAdvTest, StationType.BattleAdvTest, StationType.BattleAdvTest, StationType.BattleAdvTest, StationType.BattleAdvTest, StationType.Boss);
 	}
 }

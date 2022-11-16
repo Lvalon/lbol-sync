@@ -1,6 +1,14 @@
+using System;
+using System.Collections;
 using JetBrains.Annotations;
+using LBoL.Base;
+using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Adventures;
+using LBoL.Core.Battle.Interactions;
+using LBoL.Core.Cards;
+using LBoL.Core.Dialogs;
+using LBoL.EntityLib.Cards.Other.Adventure;
 using UnityEngine;
 using Yarn;
 
@@ -16,14 +24,43 @@ public sealed class NarumiOfferCard : Adventure
 
 	private const int HealPercentageUncommon = 30;
 
-	private string desc;
-
 	protected override void InitVariables(IVariableStorage storage)
 	{
 		storage.SetValue("$maxhpCommon", 1f);
 		storage.SetValue("$maxhpUncommon", 5f);
 		storage.SetValue("$maxhpRare", 10f);
 		storage.SetValue("$healPercentageUncommon", 30f);
+	}
+
+	[RuntimeCommand("offerDeckCard", "")]
+	[UsedImplicitly]
+	public IEnumerator OfferDeckCard(string description)
+	{
+		RemoveCardInteraction interaction = new RemoveCardInteraction(GameRun.BaseDeckWithOutUnremovable)
+		{
+			CanCancel = false,
+			Description = description
+		};
+		yield return GameRun.InteractionViewer.View(interaction);
+		Card selectedCard = interaction.SelectedCard;
+		GameRun.RemoveDeckCards(new Card[1] { selectedCard }, triggerVisual: true);
+		if (selectedCard is ArtificialJewellery && GameRun.IsAutoSeed && GameRun.JadeBox.Empty())
+		{
+			GameRun.AchievementHandler.UnlockAchievement(AchievementKey.NarumiAdventure);
+		}
+		if (interaction.SelectedCard.CardType == CardType.Misfortune)
+		{
+			Storage.SetValue("$target", "Misfortune");
+			yield break;
+		}
+		DialogStorage storage = Storage;
+		storage.SetValue("$target", interaction.SelectedCard.Config.Rarity switch
+		{
+			Rarity.Common => "Common", 
+			Rarity.Uncommon => "Uncommon", 
+			Rarity.Rare => "Rare", 
+			_ => throw new ArgumentOutOfRangeException(), 
+		});
 	}
 
 	[RuntimeCommand("cotinueCommon", "")]

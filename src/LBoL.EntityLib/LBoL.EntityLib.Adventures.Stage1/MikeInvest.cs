@@ -34,13 +34,9 @@ public sealed class MikeInvest : Adventure
 	{
 		GainTreasure gainTreasure = LBoL.Core.Library.CreateCard<GainTreasure>();
 		storage.SetValue("$gainTreasure", gainTreasure.Id);
-		storage.SetValue("$gainTreasureName", gainTreasure.Name);
-		Card[] array = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), 1);
-		string id = array[0].Id;
-		string name = array[0].Name;
+		Card card = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), 1)[0];
 		storage.SetValue("$longMoney", 40f);
 		storage.SetValue("$shortMoney", 100f);
-		storage.SetValue("$cardReward", id);
-		storage.SetValue("$cardRareName", name);
+		storage.SetValue("$cardReward", card.Id);
 	}
 }

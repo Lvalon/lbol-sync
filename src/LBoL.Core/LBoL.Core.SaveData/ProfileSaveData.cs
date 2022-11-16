@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using JetBrains.Annotations;
 using LBoL.Base.Extensions;
 using YamlDotNet.Serialization;
 
 namespace LBoL.Core.SaveData;
 
+[UsedImplicitly(ImplicitUseTargetFlags.WithMembers)]
 public sealed class ProfileSaveData
 {
 	public string Name;
@@ -44,6 +46,12 @@ public sealed class ProfileSaveData
 
 	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitNull)]
 	public HintStatusSaveData HintStatus = new HintStatusSaveData();
+
+	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitEmptyCollections)]
+	public List<string> Achievements = new List<string>();
+
+	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitDefaults)]
+	public int PayMoneyCount;
 
 	[YamlIgnore]
 	public GameDifficulty? HighestSuccessDifficulty

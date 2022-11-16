@@ -8,9 +8,6 @@
 // <<declare $artifactA = "">>
 // <<declare $artifactB = "">>
 // <<declare $artifactC = "">>
-// <<declare $artifactAName = "">>
-// <<declare $artifactBName = "">>
-// <<declare $artifactCName = "">>
 // <<declare $characterA = "">>
 // <<declare $characterB = "">>
 // <<declare $characterC = "">>
@@ -51,11 +48,11 @@ Nameless Presence #line:01bf833
 <<lEnemyName Keine>>
 "It doesn't matter! If you pay a sponsorship for Hieda Temple School, you can win the 'Three Household Treasures of the Outer World'! #line:0285d02
 <<varLine question1Source>>
-【Mathematics Question】If you answer correctly you will win the exhibit |{$artifactAName}|. #line:0032bb0
+【Mathematics Question】If you answer correctly you will win the exhibit |{getExhibitName($artifactA)}|. #line:0032bb0
 <<varLine question2Source>>
-【History Question】If you answer correctly you will win the exhibit |{$artifactBName}|. #line:008a879
+【History Question】If you answer correctly you will win the exhibit |{getExhibitName($artifactB)}|. #line:008a879
 <<varLine question3Source>>
-【Engineering Question】If you answer correctly you will win the exhibit |{$artifactCName}|. #line:05bdc79
+【Engineering Question】If you answer correctly you will win the exhibit |{getExhibitName($artifactC)}|. #line:05bdc79
 <<rollQuestions>>
 <<setJunko {escape($junkoTitle)}>>
 <<if hasMoney($payment)>>
@@ -175,7 +172,7 @@ title: HistoryQuestion
 title: ApplianceQuestion
 ---
 <<lEnemyName Keine>>
-"Which of the following components is an important part of |{$artifactCName}|?" #line:09fb8b4
+"Which of the following components is an important part of |{getExhibitName($artifactC)}|?" #line:09fb8b4
 -> Tuner #line:00336cb
     <<applianceCheck 0>>
     <<jump ApplianceFeedback>>
@@ -192,7 +189,7 @@ title: MathFeedback
 <<if $teacherCheck>>
     <<uiSound AnswerRight>>
     <<lEnemyName Keine>>
-    "Got it right! {getPlayerShortName()}'s math level is already at the Elementary level of Hieda Temple School! Please take this |{$artifactAName}|." #line:0f6d5c4
+    "Got it right! {getPlayerShortName()}'s math level is already at the Elementary level of Hieda Temple School! Please take this |{getExhibitName($artifactA)}|." #line:0f6d5c4
     <<gainExhibit {$artifactA}>>
     <<set $Didyouknow to $artifactANo>>
     <<lEnemyName Keine>>
@@ -215,7 +212,7 @@ title: HistoryFeedback
 <<if $teacherCheck>>
     <<uiSound AnswerRight>>
     <<lEnemyName Keine>>
-    "Got it right! Good memory! Please take this |{$artifactBName}|." #line:07b6632
+    "Got it right! Good memory! Please take this |{getExhibitName($artifactB)}|." #line:07b6632
     <<gainExhibit {$artifactB}>>
     <<set $Didyouknow to $artifactBNo>>
     <<lEnemyName Keine>>
@@ -238,7 +235,7 @@ title: ApplianceFeedback
 <<if $teacherCheck>>
     <<uiSound AnswerRight>>
     <<lEnemyName Keine>>
-    "Got it right! Please take this |{$artifactCName}|." #line:0b5abbd
+    "Got it right! Please take this |{getExhibitName($artifactC)}|." #line:0b5abbd
     <<gainExhibit {$artifactC}>>
     <<set $Didyouknow to $artifactCNo>>
     <<jump DidYouKnow>>

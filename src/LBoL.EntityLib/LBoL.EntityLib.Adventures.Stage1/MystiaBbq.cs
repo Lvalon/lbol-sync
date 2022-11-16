@@ -16,6 +16,13 @@ public sealed class MystiaBbq : Adventure
 		}
 	}
 
+	[RuntimeCommand("commitPay", "")]
+	[UsedImplicitly]
+	public void CommitPay()
+	{
+		GameRun.AchievementHandler.IncreaseStats(ProfileStatsKey.PayMoney);
+	}
+
 	[RuntimeCommand("commitCrime", "")]
 	[UsedImplicitly]
 	public void CommitCrime()

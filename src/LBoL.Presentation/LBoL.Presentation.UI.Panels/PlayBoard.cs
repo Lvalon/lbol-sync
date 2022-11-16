@@ -252,6 +252,8 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 	private bool _pointerInUseZone;
 
+	private int _playerContinousTurnCounter;
+
 	private IObjectPool<Transform> _manaConsumeEffectPool;
 
 	private IObjectPool<Transform> _manaLoseEffectPool;
@@ -920,6 +922,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 	{
 		yield return UiManager.GetPanel<BattleNotifier>().ShowBattleStart();
 		GameDirector.FadeInEnemyStatus();
+		_playerContinousTurnCounter = 0;
 	}
 
 	private IEnumerator ViewStartPlayerTurn(StartPlayerTurnAction action)
@@ -932,6 +935,18 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		{
 			Debug.Log("Start player turn with requests not cleared: [" + string.Join(", ", _requests.Select((RequestEntry r) => r.GetType().Name)) + "]");
 			_requests.Clear();
+		}
+		if (action.IsExtra)
+		{
+			_playerContinousTurnCounter++;
+			if (GameRun.IsAutoSeed && GameRun.JadeBox.Empty() && _playerContinousTurnCounter >= 5)
+			{
+				GameMaster.UnlockAchievement(AchievementKey.MyTurn);
+			}
+		}
+		else
+		{
+			_playerContinousTurnCounter = 1;
 		}
 	}
 

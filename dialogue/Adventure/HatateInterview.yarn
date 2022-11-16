@@ -1,90 +1,90 @@
 // Declared variables (initial values):
 // <<declare $newsPositive = "">>
-// <<declare $newsPositiveName = "">>
 // <<declare $newsNegative = "">>
-// <<declare $newsNegativeName = "">>
 // <<declare $befuddledLife = "">>
-// <<declare $befuddledLifeName = "">>
 // <<declare $newsEntertainment = "">>
-// <<declare $newsEntertainmentName = "">>
 // <<declare $newsTidbit = "">>
-// <<declare $newsTidbitName = "">>
 // <<declare $moneyGain = 0>>
 // <<declare $hpGain = 0>>
 
 title: Main
 ---
+<<set $newsPositive to "NewsPositive">>
+<<set $newsNegative to "NewsNegative">>
+<<set $befuddledLife to "BefuddledLife">>
+<<set $newsEntertainment to "NewsEntertainment">>
+<<set $newsTidbit to "NewsTidbit">>
 <<set $moneyGain to adventureRandom(140, 150)>>
 <<set $hpGain to adventureRandom(30, 35)>>
 <<setAdventureImage "">>
 <<enemyTitle Hatate>>
 <<lEnemyName Hatate>>
-"WIth the help of the Instant Press Platform I built, I can finally get one step ahead of aya!" #line:08250c8
+"With the Instant Press Platform I built, yours truly can finally be a step ahead of Aya!" #line:08250c8
 <<lEnemyName Hatate>>
-"Miss {getPlayerShortName()}, can you do an interview?" #line:0fed9a3
--> 【Accept】Answer a question. #line:0ffc3c5
+"Miss {getPlayerShortName()}, can I have an interview?" #line:0fed9a3
+-> [Accept] Answer a question. #line:0ffc3c5
     <<optionCard 1 {$newsPositive}>>
     <<optionCard 2 {$newsNegative}>>
     <<optionCard 3 {$newsEntertainment}>>
     <<optionCard 3 {$befuddledLife}>>
     <<optionCard 4 {$newsTidbit}>>
     <<lEnemyName Hatate>>
-    "Miss {getPlayerShortName()}, why you decide to step in all these?" #line:0f1ab7b
-    -> 【To Resolve the Incident】Gain |{$newsPositiveName}|. #line:0c26759
+    "Why have you decided to take part in this incident, Miss {getPlayerShortName()}?" #line:0f1ab7b
+    -> [Incident Resolving] Gain |{getCardName($newsPositive)}|. #line:0c26759
         <<lEnemyName Hatate>>
-        "Such a noble pursuit! I will definitely promote it." #line:093187e
-        {getPlayerName()}'s righteous deed begins to spread in Gensokyo after Hatate added some 'details'. #line:0e860d0
+        "...Such a noble pursuit! I'll definitely promote it!" #line:093187e
+        {getPlayerName()}'s righteous deed begins to spread in Gensokyo after Hatate added some "details". #line:0e860d0
         <<gainCards {$newsPositive}>>
-    -> 【For Money of Course】Gain |{$newsNegativeName}|, gain {$moneyGain} <sprite="Point" name="Gold">. #line:01f1aca
+    -> [For Money] Gain |{getCardName($newsNegative)}|, gain {$moneyGain} <sprite="Point" name="Gold">. #line:01f1aca
         <<lEnemyName Hatate>>
-        "Following desires, didn't you? Then, as a thank you, please accept this appearance fee." #line:0e688d4
+        "Following your desires huh? Then as thanks, please accept this appearance fee." #line:0e688d4
         <<gainMoney {$moneyGain}>>
-        Rumors are circulating that {getPlayerName()} intends to find and sell the secret treasure of Kaguya. #line:02a8586
+        Rumors that {getPlayerName()} intend to find and sell Kaguya's secret treasure start circulating. #line:02a8586
         <<gainCards {$newsNegative}>>
-    -> 【Don't Know Either】Gain |{$newsEntertainmentName}|, Curse:|{$befuddledLifeName}|. #line:018ba4d
+    -> [No idea] Gain |{getCardName($newsEntertainment)}|, Misfortune:|{getCardName($befuddledLife)}|. #line:018ba4d
         <<lEnemyName Hatate>>
-        "Expelling so many innocent people without motives, classic {getPlayerShortName()}." #line:02ca266
+        "Exterminating so many innocent people for no reason, classic {getPlayerShortName()}." #line:02ca266
         <<gainCards {$newsEntertainment}>>
         <<if getPlayerId() == "Reimu">>
             <<lPlayerName>>
-            "This is the way of life of a shrine maiden~" #line:0d732ae
+            "That's the shrine maiden way of life~" #line:0d732ae
         <<elseif getPlayerId() == "Marisa">>
             <<lPlayerName>>
-            "Talk about motivation...... Why I am here agian?" #line:07db480
+            "My reason... why did I head out today again?" #line:07db480
         <<elseif getPlayerId() == "Sakuya">>
             <<lPlayerName>>
-            (To satisfy Missy's desire for |Spacesuit|, can't be considered as a sufficient motive, right?) #line:0baf5e6
+            (I doubt satisfying milady's desire for a |Spacesuit| suffices as a reason) #line:0baf5e6
         <<else>>
             <<lPlayerName>>
-            "Talk about motivation...... Why I am here agian?" #line:062320e
+            "My reason... why did I head out today again?" #line:062320e
         <<endif>>
         <<gainCards {$befuddledLife}>>
-    -> 【For Kaguya】Gain |{$newsTidbitName}|, heal {$hpGain} life. #line:0680a62
+    -> [For Kaguya] Gain |{getCardName($newsTidbit)}|, heal {$hpGain} life. #line:0680a62
         <<lEnemyName Hatate>>
-        "{getPlayerShortName()} confessed in the interview about her deep friendship with Miss Kaguya, which is exactly-" #line:0db4c31
+        "{getPlayerShortName()} disclosed her deep friendship with Miss Kaguya is an interview, leaving one to wonder——" #line:0db4c31
         <<gainCards {$newsTidbit}>>
-        {getPlayerName()} feels a warmth flowing through chest for no reason. #line:08f2904
+        {getPlayerName()} feels a warmth in her chest. #line:08f2904
         <<heal {$hpGain}>>
--> 【Refuse】Nothing happens. #line:0b1bfc1
+-> [Refuse] Nothing happens. #line:0b1bfc1
     <<if getPlayerId() == "Reimu">>
         <<lPlayerName>>
-        "No need, no one will take the news of tengu seriously." #line:0008753
+        "I'll pass. No one takes a tengu's news seriously anyways." #line:0008753
         <<lEnemyName Hatate>>
-        "Do you not have a phone?" #line:00c1894
+        "That's just 'cause you don't have a phone!" #line:00c1894
     <<elseif getPlayerId() == "Marisa">>
         <<lPlayerName>>
-        "No, I don't want to be an |Internet| celebrity." #line:01787e7
+        "No, I'd rather not have my name known on the |Internet|." #line:01787e7
         <<lEnemyName Hatate>>
-        "Better famous than not famous~" #line:02eb648
+        "Better to be famous than not famous~" #line:02eb648
     <<elseif getPlayerId() == "Sakuya">>
         <<lPlayerName>>
-        "I've got plenty work to be done. Excuse me." #line:0cae6fa
+        "I've plenty of work to do. Excuse me." #line:0cae6fa
         <<lEnemyName Hatate>>
         "Is this what women in the workplace are like?" #line:0bfa22a
     <<else>>
         <<lPlayerName>>
-        "No need, no one will take the news of tengu seriously." #line:070965c
+        "I'll pass. No one takes a tengu's news seriously anyways." #line:070965c
         <<lEnemyName Hatate>>
-        "Do you not have a phone?" #line:0fe3a32
+        "That's just 'cause you don't have a phone!" #line:0fe3a32
     <<endif>>
 ===

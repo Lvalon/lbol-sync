@@ -127,6 +127,11 @@ public abstract class PlayerUnit : Unit
 		us.Owner = this;
 	}
 
+	public Exhibit GetExhibit(string id)
+	{
+		return _exhibits.FirstOrDefault((Exhibit exhibit) => exhibit.Id == id);
+	}
+
 	public Exhibit GetExhibit(Type type)
 	{
 		return _exhibits.FirstOrDefault((Exhibit exhibit) => exhibit.GetType() == type);

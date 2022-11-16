@@ -37,6 +37,8 @@ public sealed class GameRunSaveData
 
 	public ulong StationRng;
 
+	public ulong InitBossSeed;
+
 	public ulong ShopRng;
 
 	public ulong AdventureRng;
@@ -137,4 +139,8 @@ public sealed class GameRunSaveData
 	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitDefaults)]
 	[CanBeNull]
 	public string BattleStationEnemyGroup;
+
+	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitDefaults)]
+	[CanBeNull]
+	public AdventureSaveData AdventureState;
 }

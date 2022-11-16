@@ -11,8 +11,16 @@ public sealed class LouguanJianSe : StatusEffect, ILouguanJian, INotifyActivatin
 {
 	int ILouguanJian.Multiplier => Level;
 
+	public int TriggerCount { get; private set; }
+
 	protected override void OnAdded(Unit unit)
 	{
 		ReactOwnerEvent(Owner.StatisticalTotalDamageDealt, ((ILouguanJian)this).OnStatisticalDamageDealt);
+	}
+
+	void ILouguanJian.OnTriggered()
+	{
+		int triggerCount = TriggerCount + 1;
+		TriggerCount = triggerCount;
 	}
 }

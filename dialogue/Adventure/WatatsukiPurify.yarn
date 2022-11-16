@@ -1,20 +1,20 @@
 // Declared variables (initial values):
-// <<declare $mPurify = "">>
-// <<declare $mPurifyName = "">>
-// <<declare $yueBiao = "">>
-// <<declare $yueBiaoName = "">>
 // <<declare $eatPeach = 0>>
 // <<declare $loseMax = 0>>
+// <<declare $mPurify = "">>
+// <<declare $yueBiao = "">>
 
 title: Main
 ---
+<<set $mPurify to "MoonPurify">>
+<<set $yueBiao to "Yuebiao">>
 <<setAdventureImage "">>
 <<enemyTitle Toyohime>>
 <<lEnemyName Toyohime>>
 "Here you are, the assistant of master Eirin. Let me give your a hand." #line:05fe9e1
 <<optionCard 1 {$mPurify}>>
 <<optionCard 2 {$yueBiao}>>
--> 【Pray to Kami】Lose {$loseMax} life, gain two |{$mPurifyName}|. #line:0220408
+-> 【Pray to Kami】Lose {$loseMax} life, gain two |{getCardName($mPurify)}|. #line:0220408
     <<crossfadeAdventureImage "Bell" 0.2>>
     <<lEnemyName Toyohime>>
     "I borrowed the Kagura bell of |Idunome| from Yorihime, let it expel your impurity." #line:08e2a8a
@@ -24,7 +24,7 @@ title: Main
     <<lPlayerName>>
     "Thank ya!" #line:022c54a
     <<gainCards {$mPurify} {$mPurify}>>
--> 【Eat a Peach】Increase maximum life by  {$eatPeach} ，gain Curse：|{$yueBiaoName}|. #line:015cd2b
+-> 【Eat a Peach】Increase maximum life by  {$eatPeach} ，gain Misfortune：|{getCardName($yueBiao)}|. #line:015cd2b
     <<crossfadeAdventureImage "Peach" 0.2>>
     <<lEnemyName Toyohime>>
     "If you don't mind, take a bite on this peach I brought, it's sweet." #line:07b8cb5

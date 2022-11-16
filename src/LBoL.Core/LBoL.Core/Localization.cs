@@ -62,7 +62,7 @@ public static class Localization
 		return (yamlStream.Documents.Count > 0) ? ((YamlMappingNode)yamlStream.Documents[0].RootNode) : new YamlMappingNode();
 	}
 
-	private static async UniTask<string> ReadFileAsync(string name)
+	private static async UniTask<string> ReadFileAsync(string name, bool logError = true)
 	{
 		string path = Path.Combine("Localization", CurrentLocale.ToTag(), name + ".yaml");
 		try
@@ -71,14 +71,17 @@ public static class Localization
 		}
 		catch (Exception arg)
 		{
-			Debug.LogError($"[Localization] Loading {path} failed: {arg}");
+			if (logError)
+			{
+				Debug.LogError($"[Localization] Loading {path} failed: {arg}");
+			}
 			return string.Empty;
 		}
 	}
 
-	internal static async UniTask<YamlMappingNode> LoadFileAsync(string name)
+	internal static async UniTask<YamlMappingNode> LoadFileAsync(string name, bool logError = true)
 	{
-		string content = await ReadFileAsync(name);
+		string content = await ReadFileAsync(name, logError);
 		return await UniTask.RunOnThreadPool(() => ParseYaml(content));
 	}
 

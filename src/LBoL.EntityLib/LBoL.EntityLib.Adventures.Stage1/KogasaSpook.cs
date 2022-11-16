@@ -7,8 +7,6 @@ using LBoL.Core;
 using LBoL.Core.Adventures;
 using LBoL.Core.Battle.Interactions;
 using LBoL.Core.Cards;
-using LBoL.EntityLib.Cards.Other.Misfortune;
-using Yarn;
 
 namespace LBoL.EntityLib.Adventures.Stage1;
 
@@ -21,13 +19,6 @@ public sealed class KogasaSpook : Adventure
 		{
 			return (gameRun.BaseDeck.Count((Card c) => c.CanUpgrade) > 1) ? 1 : 0;
 		}
-	}
-
-	protected override void InitVariables(IVariableStorage storage)
-	{
-		XiaosanJingxia xiaosanJingxia = LBoL.Core.Library.CreateCard<XiaosanJingxia>();
-		storage.SetValue("$jingXia", xiaosanJingxia.Id);
-		storage.SetValue("$jingXiaName", xiaosanJingxia.Name);
 	}
 
 	[RuntimeCommand("kogasaUpgrade", "")]

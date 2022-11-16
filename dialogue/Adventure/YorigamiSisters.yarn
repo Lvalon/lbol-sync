@@ -1,9 +1,7 @@
 // Declared variables (initial values):
-// <<declare $aJewellery = "">>
-// <<declare $aJewelleryName = "">>
-// <<declare $buyPeace = "">>
-// <<declare $buyPeaceName = "">>
 // <<declare $option1 = "">>
+// <<declare $aJewellery = "">>
+// <<declare $buyPeace = "">>
 // <<declare $multiplier = 0>>
 // <<declare $discountRate = 0>>
 // <<declare $payment = 0>>
@@ -11,6 +9,8 @@
 
 title: Main
 ---
+<<set $aJewellery to "ArtificialJewellery">>
+<<set $buyPeace to "BuyPeace">>
 <<set $multiplier to adventureRandom(3, 7)>>
 <<set $discountRate to 10 * $multiplier>>
 <<set $payment to 100 - $discountRate>>
@@ -18,16 +18,16 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Jyoon>>
 <<lEnemyName Jyoon>>
-"Yo, if it isn't {getPlayerShortName()}? Wanna have a bottom-up change in our 'Yorigami's Second-hand Jewelry Sale'?" #line:08c6cbc
+"Yo, if it isn't {getPlayerShortName()}. Want a makeover courtesy of the 'Yorigami Sisters' Second-Hand Jewelry Sale'?" #line:08c6cbc
 <<crossfadeAdventureImage "2" 0.2>>
 <<enemyTitle Shion>>
 <<lEnemyName Shion>>
-"Jewelry with a original price of $100, jewelry, can have an first-time exception discount of |g:{$discountRate}%|~" #line:0e93370
+"Their original price is 100$, but we're offering a special discount of |g:{$discountRate}%| on all first-time purchases~" #line:0e93370
 <<optionCard 1 {$aJewellery}>>
 <<optionCard 2 {$buyPeace}>>
 <<if hasMoney($payment)>>
     <<varLine option1>>
-    【Take the Money】Pay  {$payment} <sprite="Point" name="Gold"> to get: |{$aJewelleryName}|. #line:035fe0b
+    [Take the Money] Pay  {$payment} <sprite="Point" name="Gold">, get: |{getCardName($aJewellery)}|. #line:035fe0b
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
@@ -38,56 +38,56 @@ title: Main
     <<consumeMoney {$payment}>>
     <<gainCards {$aJewellery}>>
     <<lPlayerName>>
-    "Such satisfaction of shopping......when is the next sale?" #line:0b88a7e
+    "What a satisfying shopping experience... when is your next sale?!" #line:0b88a7e
     <<lEnemyName Jyoon>>
-    "'Yorigami's Second-hand Jewelry Sale' will only be held at night." #line:083ab19
+    "The 'Yorigami Sisters's Second-hand Jewelry Sale' will only be held at night." #line:083ab19
     <<crossfadeAdventureImage "4" 0.2>>
     <<lEnemyName Shion>>
-    "Since the incident brings a long night, which means-the Sale will never end!" #line:053b6d2
--> 【Refuse to Buy】Pay {$protectionFee} <sprite="Point" name="Gold">，or gain curse:|{$buyPeaceName}|. #line:03a90b9
+    "And the incident has brought us a long night, which means——there'll be a sale everyday!" #line:053b6d2
+-> [Refuse to Buy] Pay {$protectionFee} <sprite="Point" name="Gold">，or gain Misfortune:|{getCardName($buyPeace)}|. #line:03a90b9
     <<crossfadeAdventureImage "5" 0.2>>
     <<lEnemyName Shion>>
-    "So you've picked stick instead of carrot......hey, sis, go and possess her." #line:096777f
+    "So you wanna do this the hard way... hey, mind possessing her, sis?" #line:096777f
     <<crossfadeAdventureImage "6" 0.2>>
     <<lEnemyName Jyoon>>
-    "Is it a good idea to punish a poor like this? But that's not necessarily a bad thing." #line:09653e9
+    "Is it a good idea to punish someone as broke as her? Though it's not necessarily a bad thing." #line:09653e9
     <<optionCard 2 {$buyPeace}>>
-    -> 【Beg for Pardon】Pay {$protectionFee} <sprite="Point" name="Gold">. <<if hasMoney($protectionFee)>> #line:027fc29
+    -> [Spare Me] Pay {$protectionFee} <sprite="Point" name="Gold">. <<if hasMoney($protectionFee)>> #line:027fc29
         <<if getPlayerId() == "Reimu">>
             <<lPlayerName>>
-            "No! I'll have to give up my precious......" #line:0e56cca
+            "Don't! Is there nothing I can do..." #line:0e56cca
         <<elseif getPlayerId() == "Marisa">>
             <<lPlayerName>>
-            "I've got money! Stay calm!" #line:0ee5191
+            "I have money! Stay calm! " #line:0ee5191
         <<elseif getPlayerId() == "Sakuya">>
             <<lPlayerName>>
-            "Take it, don't pester me anymore. And invoice, please." #line:070d439
+            "Take it, just don't pester me anymore. I'd also like an invoice." #line:070d439
         <<else>>
             <<lPlayerName>>
-            "I've got money! Stay calm!" #line:0f29356
+            "I have money! Stay calm!" #line:0f29356
         <<endif>>
         <<consumeMoney {$protectionFee}>>
         <<crossfadeAdventureImage "3" 0.2>>
         <<lEnemyName Shion>>
-        "Now we are talking~" #line:0989e20
+        "Now we're talking~" #line:0989e20
         <<if getPlayerId() == "Sakuya">>
             <<crossfadeAdventureImage "4" 0.2>>
             <<lEnemyName Jyoon>>
-            "Please take the invoice~" #line:0ddd9ed
+            "Here you go~" #line:0ddd9ed
         <<endif>>
-    -> 【Money or Curse】Gain curse：|{$buyPeaceName}|. #line:08ee578
+    -> [I'm Broke] Gain Misfortune：|{getCardName($buyPeace)}|. #line:08ee578
         <<if getPlayerId() == "Reimu">>
             <<lPlayerName>>
-            "Stay away from me-!" #line:08987d4
+            "Stay away from me—!" #line:08987d4
         <<elseif getPlayerId() == "Marisa">>
             <<lPlayerName>>
-            "Stay away from me-!" #line:06f0eed
+            "Stay away from me—!" #line:06f0eed
         <<elseif getPlayerId() == "Sakuya">>
             <<lPlayerName>>
-            "Experience the life of the poor for a while......" #line:0503e40
+            "I suppose I'll see what it's like to be poor for a while..." #line:0503e40
         <<else>>
             <<lPlayerName>>
-            "Stay away from me-!" #line:039060c
+            "Stay away from me—!" #line:039060c
         <<endif>>
         <<gainCards {$buyPeace}>>
 ===

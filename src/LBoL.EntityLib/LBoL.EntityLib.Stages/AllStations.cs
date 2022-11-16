@@ -41,10 +41,13 @@ public sealed class AllStations : Stage
 		return base.GetShopExhibit(shopOnly);
 	}
 
-	public override GameMap CreateMapAndBoss()
+	public override void InitBoss(RandomGen rng)
 	{
-		RandomGen rng = new RandomGen(MapSeed);
 		Boss = Library.GetEnemyGroupEntry(BossPool.SampleOrDefault(rng));
+	}
+
+	public override GameMap CreateMap()
+	{
 		return GameMap.CreateMultiRoute(Boss.Id, StationType.Shop, StationType.EliteEnemy, StationType.Gap, StationType.Adventure, StationType.Shop, StationType.Enemy, StationType.Enemy, StationType.Enemy, StationType.Shop, StationType.EliteEnemy, StationType.Adventure, StationType.Supply, StationType.Shop, StationType.Enemy, StationType.Enemy, StationType.Enemy);
 	}
 }

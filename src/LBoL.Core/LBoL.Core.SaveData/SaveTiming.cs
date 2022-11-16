@@ -5,5 +5,6 @@ public enum SaveTiming
 	RunEnd,
 	EnterMapNode,
 	BattleFinish,
-	AfterBossReward
+	AfterBossReward,
+	Adventure
 }

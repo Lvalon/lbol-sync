@@ -66,6 +66,9 @@ public class MainMenuPanel : UiPanel
 	[SerializeField]
 	private Button earlyAccessBackButton;
 
+	[SerializeField]
+	private Button discordButton;
+
 	private bool shadingAnimate;
 
 	private bool _isLogoState = true;
@@ -104,6 +107,10 @@ public class MainMenuPanel : UiPanel
 			earlyAccessHint.SetActive(value: true);
 		});
 		earlyAccessHint.SetActive(value: false);
+		discordButton.onClick.AddListener(() =>
+		{
+			Application.OpenURL("https://discord.gg/2KKWzJqWxS");
+		});
 	}
 
 	protected override void OnShowing()

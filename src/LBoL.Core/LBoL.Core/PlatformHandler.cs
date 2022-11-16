@@ -16,9 +16,7 @@ public abstract class PlatformHandler
 
 	public abstract void SetGameRunInfo(GameRunController gameRun);
 
-	public abstract bool TryGetAchievement(string id, out bool result);
+	public abstract void SetAchievement(string key);
 
-	public abstract void SetAchievement(string id);
-
-	public abstract void ClearAchievement(string id);
+	public abstract void ClearAchievement(string key);
 }

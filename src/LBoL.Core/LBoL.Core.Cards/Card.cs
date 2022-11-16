@@ -112,6 +112,8 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 
 	private int? _deckCounter;
 
+	private int? _upgradeCounter;
+
 	private ManaGroup? _pendingManaUsage;
 
 	private Unit _pendingTarget;
@@ -554,7 +556,23 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
-	public bool CanUpgrade
+	public int? UpgradeCounter
+	{
+		get
+		{
+			return _upgradeCounter;
+		}
+		set
+		{
+			if (_upgradeCounter != value)
+			{
+				_upgradeCounter = value;
+				NotifyChanged();
+			}
+		}
+	}
+
+	public virtual bool CanUpgrade
 	{
 		get
 		{
@@ -578,7 +596,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
-	public bool IsUpgraded { get; private set; }
+	public virtual bool IsUpgraded { get; private set; }
 
 	public bool IsPlayerCard
 	{
@@ -982,7 +1000,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		return new MoveCardAction(this, CardZone.Discard);
 	}
 
-	public void Upgrade()
+	public virtual void Upgrade()
 	{
 		if (!Config.IsUpgradable)
 		{
@@ -993,13 +1011,18 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 			throw new InvalidOperationException(DebugName + " already upgraded");
 		}
 		IsUpgraded = true;
-		Keyword keyword = Keywords & ~Config.Keywords;
-		Keywords = Config.UpgradedKeywords | keyword;
+		ProcessKeywordUpgrade();
 		CostChangeInUpgrading();
 		NotifyChanged();
 	}
 
-	private void CostChangeInUpgrading()
+	protected void ProcessKeywordUpgrade()
+	{
+		Keyword keyword = Keywords & ~Config.Keywords;
+		Keywords = Config.UpgradedKeywords | keyword;
+	}
+
+	protected void CostChangeInUpgrading()
 	{
 		if (IsXCost || !Config.UpgradedCost.HasValue || Config.UpgradedCost == Config.Cost)
 		{
@@ -1043,6 +1066,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 		card.IsGamerunInitial = false;
 		card.DeckCounter = DeckCounter;
+		card.UpgradeCounter = UpgradeCounter;
 		return card;
 	}
 
@@ -1064,6 +1088,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 			card.Upgrade();
 		}
 		card.DeckCounter = DeckCounter;
+		card.UpgradeCounter = UpgradeCounter;
 		card.Keywords = Keywords;
 		card.DeltaDamage = DeltaDamage;
 		card.DeltaBlock = DeltaBlock;
@@ -1749,6 +1774,11 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 			Keywords ^= keyword;
 			NotifyChanged();
 		}
+	}
+
+	public string GetName(string @case)
+	{
+		return EntityNameTable.TryGetCard(Id, @case) ?? Name;
 	}
 
 	public IEnumerable<Keyword> EnumerateCardKeywords()

@@ -69,6 +69,11 @@ public static class PuzzleFlags
 		return AllPuzzleFlags.Where((PuzzleFlag c) => puzzleFlag.HasFlag(c));
 	}
 
+	public static bool IsAll(PuzzleFlag puzzleFlag)
+	{
+		return AllPuzzleFlags.All((PuzzleFlag f) => puzzleFlag.HasFlag(f));
+	}
+
 	public static PuzzleFlag FromComponents(IEnumerable<PuzzleFlag> puzzleFlags)
 	{
 		return puzzleFlags.Aggregate(PuzzleFlag.None, (PuzzleFlag current, PuzzleFlag flag) => current | flag);

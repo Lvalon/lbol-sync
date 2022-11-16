@@ -162,9 +162,8 @@ public abstract class Stage : GameEntity
 	{
 	}
 
-	public virtual GameMap CreateMapAndBoss()
+	public virtual void InitBoss(RandomGen rng)
 	{
-		RandomGen rng = new RandomGen(MapSeed);
 		string text = BossPool.SampleOrDefault(rng);
 		if (text != null)
 		{
@@ -174,7 +173,11 @@ public abstract class Stage : GameEntity
 		{
 			throw new InvalidOperationException("Cannot generate non-boss-selecting stage '" + GetType().Name + "' map with empty boss pool");
 		}
-		return GameMap.CreateNormalMap(rng, Boss?.Id, IsSelectingBoss);
+	}
+
+	public virtual GameMap CreateMap()
+	{
+		return GameMap.CreateNormalMap(new RandomGen(MapSeed), Boss?.Id, IsSelectingBoss);
 	}
 
 	public virtual void SetBoss(string enemyGroupName)

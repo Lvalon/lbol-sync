@@ -222,26 +222,24 @@ Fengyin:
     хода.'
   Name: Печать
 Poison:
-  Name: Отравление
-  Description: В начале хода {OwnerName} потеряйте {Level} здоровья, и один уровень
-    |отравления| уменьшается.
-  Brief: В начале хода {OwnerName} теряет несколько очков здоровья и уменьшает один
-    уровень |отравления|.
+  Name: Яд
+  Description: В начале своего хода {OwnerName} теряет {Level} здоровья, и |Яд| снижается
+    на 1.
+  Brief: В начале своего хода {OwnerName} теряет здоровье, и |Яд| снижается на 1.
 KokoroDanceSe:
-  Description: Всякий раз, когда враг находится в отрицательном состоянии, {PlayerName}
-    наносит ему урон {Level}.
-  Brief: Всякий раз, когда враг находится в отрицательном состоянии, {PlayerName}
-    наносит ему несколько повреждений.
+  Description: Когда враг получает |Дебафф|, {PlayerName} наносит ему {Level} урона.
+  Brief: Когда враг получает |Дебафф|, {PlayerName} наносит ему урон.
+  Name: Танец масок с пустыми сердцами
 CantDrawThisTurn:
   Brief: Нельзя брать карты до конца хода.
   Name: Отказ от взятия карт
   Description: Нельзя брать карты до конца хода.
 Charging:
   Name: Заряд
-  Description: '{PlayerName} когда накапливает {TriggerLevel} |заряда| переходит в
-    состояние |Раж|.'
-  Brief: '{PlayerName} когда накапливает {TriggerLevel} |заряда| переходит в состояние
-    |Раж|.'
+  Description: 'Когда {PlayerName} накапливает {TriggerLevel} |Заряда| она переходит
+    в состояние |Ража|.'
+  Brief: 'Когда {PlayerName} накапливает {TriggerLevel} |Заряда| она переходит в состояние
+    |Ража|.'
 CantDrawNextTurn:
   Name: Предотвращение взятия карт в следующем ходу
   Description: Нельзя брать карты во время следующего хода. |d:(за исключением фазы
@@ -299,11 +297,11 @@ KokoroNu:
   Description: В конце хода {OwnerName:g} все враги получают {Level} |Огневой Мощи|.
 Lunatic:
   Name: Безумие
-  Description: "Магический свет сияет над всеми. Доведенные до безумия, действия {OwnerName}\
-    \ усиливаются.\nПолучите {Mana} в начале хода {PlayerName}."
+  Description: "Магический свет сияет над всеми. {OwnerName} впала в безумие. Её действия\
+    \ усиливаются.\nПолучите {Mana} в начале хода {PlayerName:g}."
 FirepowerIsJustice:
   Description: '|Огневая Мощь| {OwnerName:g} никогда не будет ниже чем у {PlayerName:g}.'
-  Name: Право сильного!
+  Name: Правый тот, кто сильнее!
 RockHardAura:
   Description: '{OwnerName} получает на {Level} меньше урона от незаблокированных
     атак, если находиться под защитой Краеугольного Камня.'
@@ -323,6 +321,7 @@ FlatPeach:
 FastAttack:
   Description: Когда {PlayerName} разыгрывает свою первую карту за ход, {OwnerName}
     наносит ей {Level} урона.
+  Name: Апекс Спидстер
 PowerByDefense:
   Description: '{OwnerName} получает {Level} |Огневой мощи|, когда разыгрывается карта
     |Защиты|.'
@@ -336,11 +335,16 @@ InfinityGemsSe:
   Name: Украшенные драгоценностями перчатки
 ChillPotionSe:
   Description: '|Нестабильное зелье| также накладывает на цель {Level} |Обморожения|.'
+  Brief: '|Нестабильное зелье| также накладывает на цель |Обморожение|.'
 PoisonPotionSe:
   Description: '|Нестабильное зелье| также накладывает на цель {Level} |Яда|.'
+  Brief: '|Нестабильное зелье| также накладывает на цель |Яд|.'
 PotionJungleSe:
   Description: В конце хода {PlayerName:g} добавляет {Level:plural one='|% Нестабильное
-    зелье|' other='|% Нестабильных зелья|'}.
+    зелье|' other='|% Нестабильных зелья|'} в стопку сброса.
+  Name: Светящийся лес
+  Brief: В конце хода {PlayerName:g} добавляет несколько |Нестабильных зелий| в стопку
+    сброса.
 DragonBallSe:
   Name: Стеклянный звёздный шар
   Description: 'В начале хода {OwnerName:g} ее |желание| исполняется: {PlayerName}
@@ -351,6 +355,7 @@ DoubleLianhuadieSe:
   Name: Двухцветная бабочка лотоса
 SolarSystemSe:
   Description: Даёт {Level} |Заряда| в начале хода {PlayerName:g}.
+  Name: Солнечная система
 FreeFlySe:
   Description: Даёт {Mana} в начале хода {PlayerName:g}.
   Name: Свободный полет
@@ -361,8 +366,8 @@ BoliDajiejieSe:
   Name: Великий барьер Хакурей
   Brief: Преобразует всю получаемую |Защиту| в |Барьер|.
 HolyGrailSe:
-  Description: В начале хода {OwnerName}, {PlayerName} теряет все не|легендарные|
-    и не|мифические редкие| |экспонаты|.
+  Description: В начале хода {OwnerName:g}, {PlayerName} теряет все не-|легендарные|
+    и не-|мифические редкие| |Экспонаты|.
   Name: Святой Грааль
 PerfectServantWSe:
   Description: После следующей фазы взятия карт {OwnerName:g} стоимость всех карт
@@ -371,6 +376,8 @@ PerfectServantWSe:
     карт в руке |временно понижается| на {Level} случайную ману.
   ExtraDescription: После следующей фазы взятия карт {OwnerName:g} стоимость всех
     карт в руке |временно понижается| на {Level} случайную ману.
+  Brief: После следующей фазы взятия карт {OwnerName:g} стоимость всех карт в руке
+    |временно понижается|.
 SakuraWandSe:
   Name: Крылатый ключ
   Description: '{OwnerName} удваивает количество атак.'
@@ -385,9 +392,12 @@ DanceAroundLakeSe:
   Name: Танец возле речки
 ScryBlockSe:
   Description: Даёт {Level} |Защиты|, когда {PlayerName} |Предсказывает|.
+  Name: Преднамеренность
+  Brief: Даёт {Level} |Защиты|, когда {PlayerName} |Предсказывает|.
 HuanxiangBlockSe:
   Description: Даёт {Level} |Защиты|, когда |Изгоняется| карта.
   Brief: Когда |Изгоняется| карта, {PlayerName} получает |Защиту|.
+  Name: Грань фантазий
 EvilTuiZhiSe:
   Brief: Одна или более следующих карт атаки нанесут двойной урон.
   Description: "{Level:plural one='следующая карта атаки разыгранная в этом ходу нанесёт'\
@@ -406,6 +416,8 @@ ChillSe:
 BurstDrawSe:
   Description: Возьмите {Level:plural one='% карту' other='% карты'} при вхождении
     в |Раж|.
+  Name: Поединок скорости
+  Brief: Возьмите несколько карт при вхождении в |Раж|.
 MomentPowerSe:
   Description: Когда {OwnerName} получает |Временную Огневую Мощь| или |Временную
     Духовность| {Level} её преобразуется в |Огневую Мощь| или |Духовность| соответственно.
@@ -418,6 +430,7 @@ ReverseJiejieSe:
   Name: Обратный барьер
 WizardStudySe:
   Description: Первая разыгрываемая карта за ход стоит на {Mana} больше.
+  Brief: Первая разыгрываемая карта за ход стоит дороже.
 BoliPhantomSe:
   Brief: Когда |Изгоняется| карта, названная не |Игла Запечатывания|, добавляет одну
     или более |Иглу Запечатывания| в руку и её стоимость временно понижается на {Mana}.
@@ -437,21 +450,30 @@ EvilMaidSe:
   Name: Горничная дьяволицы
   Description: Атаки {OwnerName:g} наносят двойной урон в течение {Level:plural one='%
     хода' other='% ходов'}.
-  Brief: Атаки {OwnerName:g} наносят двойной урон.
+  Brief: Следующие несколько атак наносят двойной урон.
 PerfectServantUSe:
   Description: Возьмите {Level:plural one='% карту' other='% карты'} и получите {Level}
     {Mana} в начале следующего хода {OwnerName:g}.
+  Brief: Возьмите карты и получите {Level} {Mana} в начале следующего хода {OwnerName:g}.
 TimeAuraSe:
   Description: "Наносит {Level} урона всем врагам в конце хода {PlayerName:g}.\nЕсли\
     \ {PlayerName} получает урон, урон этого эффекта снижается."
+  Name: Всплеск времени
+  Brief: "Наносит урон всем врагам в конце хода {PlayerName:g}.\nУрон этого эффекта\
+    \ снижается, если {PlayerName} получает урон."
 GainKnifeSe:
   Name: Круг ножей
   Description: Добавьте |{Level:plural one='% Метательный нож' other='% Метательных
     ножа'}| в руку в начале хода {PlayerName:g}.
+  Brief: Добавьте |Метательные ножи| в руку в начале хода {PlayerName:g}.
 ShannvAbilitySe:
   Description: Накладывает {Level} |Яда| на всех врагов в начале хода {PlayerName:g}.
+  Brief: Накладывает |Яд| на всех врагов в начале хода {PlayerName:g}.
+  Name: Неизвестная болезнь
 LunaticTorch:
   Name: Факел безумия
+  Description: "Факел {OwnerName:g} сияет над всеми. Все враги впали в |Безумие|.\n\
+    Получите {Mana} в начале хода {PlayerName:g}."
 InterviewDone:
   Name: Завершённое интервью
   Description: "{OwnerName} собрала все кусочки правды воедино.\nОна выпустит эксклюзивный\
@@ -461,13 +483,15 @@ Interview:
   Description: '{OwnerName} проводит опросы на месте инцидента.'
 UseCardToLoseGame:
   Description: Умирает после того, как сыграет {Count} карт.
+  Name: Жить осталось совсем недолго
+  Brief: Проигрывает после того, как сыграет некоторое количество карт.
 SijiZui:
   Name: Суждение о правильном и неправильном
   Description: 'Грехи {PlayerName:g}: Незначительные.'
   ExtraDescription: 'Грехи {PlayerName}: Средние.'
   ExtraDescription2: 'Грехи {PlayerName}: Серьезные.'
 MirrorImage:
-  Description: Отражение {OwnerName}.
+  Description: Отражение {OwnerName:g}.
   Name: Зеркальное отражение
 EnemyEnergy:
   Name: Энергия
@@ -477,3 +501,170 @@ EnemyEnergyNegative:
   Description: "{OwnerName} расширяет <sprite=\"Point\" name=\"Power”>.\nЭто не должно\
     \ отображаться в игровом процессе."
   Name: Затрата энергии
+UpgradePotionSe:
+  Name: Очищающее зелье
+  Description: В конце хода {PlayerName:g} урон |Нестабильных зелий| в стопках добора
+    и сброса увеличивается на {Level}.
+  Brief: В конце хода {PlayerName:g} урон |Нестабильных зелий| в стопках добора и
+    сброса увеличивается.
+MasterOfCollectionSe:
+  Name: Эксперт коллекционирования
+  Description: Когда карта |Оставляется|, её стоимость понижается на {Level} случайную
+    ману.
+LearnAstrologySe:
+  Name: Изучение звёзд
+  Description: В начале хода {PlayerName:g}, если в руке {Level:plural one='нет' other='меньше
+    чем %'} |Астрологии| добавьте {Level:plural one='|Астрологию| в руку' other='|Астрологии|'}
+    в руку{Level:plural one='.' other=' пока их не будет %.'}
+  Brief: В начале хода {PlayerName}, если в руке меньше, чем Х |Астрологии|, добавьте
+    их в руку, пока их не станет Х.
+ChargingPotionSe:
+  Name: Радиоактивные элементы
+  Description: Даёт {Level} |Заряда|, каждый раз, когда используется |Нестабильное
+    зелье|.
+  Brief: Даёт |Заряд|, каждый раз, когда используется |Нестабильное зелье|.
+PotionDefenseSe:
+  Name: Выстрел эхом
+  Description: До конца хода даёт {Level} |Барьера|, каждый раз, когда используется
+    |Нестабильное зелье|.
+  Brief: До конца хода даёт |Барьер|, каждый раз, когда используется |Нестабильное
+    зелье|.
+YonglinCardSe:
+  Name: Повязка мудреца
+  Description: Когда разыгрывается первая карта во время хода {PlayerName:g}, в руку
+    добавляется её копия. Она |временно стоит| {Mana} и имеет эффекты |Изгнания| и
+    |Эфирности|..
+  Brief: В каждом ходу когда {PlayerName} разыгрывает свою первую карту, в руку добавляется
+    её копия. Она |временно стоит| {Mana} и имеет эффекты |Изгнания| и |Эфирности|.
+EvilMaidDoubleAttack:
+  Description: "Aтаки {PlayerName:g} наносят двойной урон. Длительность: {Duration:plural\
+    \ one='ход' other='хода'}."
+  Name: Горничная дьяволицы
+  Brief: Атаки {PlayerName:g} наносят двойной урон.
+LoseSpiritSe:
+  Brief: В начале хода {PlayerName} теряет |Духовность|.
+  Description: В начале хода {PlayerName} теряет {Level} |Духовности|.
+SeeFengshuiSe:
+  Name: Фен-Шуй манипуляции
+  Brief: Даёт |Защиту|, когда карта |Защиты| отправляется в стопку сброса во время
+    предсказывания.
+  Description: Даёт {Value2} |Защиты|, когда карта |Защиты| отправляется в стопку
+    сброса во время предсказывания.
+DangerousMagicianSe:
+  Name: Опасный иллюзионист
+  Description: Даёт {Level} |Всплеска Времени|, когда |Метательный нож| покидает руку.
+  Brief: Даёт |Всплеск Времени|, когда |Метательный нож| покидает руку.
+MihuanJackSe:
+  Description: Даёт {Level} |Всплеска времени|, в начале хода {PlayerName:g}.
+  Name: Джек Лудо Биле
+  Brief: Даёт |Всплеск времени|, в начале хода {PlayerName:g}.
+StopTimeSe:
+  Name: Остановка времени
+  Brief: В конце хода {PlayerName:g} некоторое количество маны (выбирается случайно)
+    не будет потеряно.
+  Description: В конце хода {PlayerName:g} {Level} маны (выбирается случайно) не будет
+    потеряно.
+SenluoJiejieSe:
+  Name: Агрегатный барьер
+  Description: Взрывает |Барьер| в начале следующего хода.
+  Brief: Взрывает |Барьер| в начале следующего хода.
+SakuyaKillerSe:
+  Brief: Добавьте |Метательные ножи| в стопку сброса, когда {PlayerName} заканчивает
+    ход или когда повергается враг.
+  Description: Добавьте |{Level:plural one='% Метательный нож' other='% Метательные
+    ножи'}| в стопку сброса, когда {PlayerName} заканчивает ход или когда повергается
+    враг.
+  Name: Потрошитель в тумане
+SilverBladeSe:
+  Name: Другое серебряное измерение
+  Brief: Даёт |Барьер|, когда {PlayerName} играет карту |Атаки|.
+  Description: Даёт {Level} |Барьера|, когда {PlayerName} играет карту |Атаки|.
+SpecialClockSe:
+  Name: Уловка горничной
+  Description: В начале хода {PlayerName:g} выберите {Level:plural one='карту и сбросьте
+    её' other='up to % карты и сбросьте их'}. Возьмите столько же карт.
+  Brief: В начале хода {PlayerName:g} выберите некоторое количество карт и сбросьте
+    их. Возьмите столько же карт.
+Cold:
+  Name: Холод
+AmuletForCard:
+  Name: Экзорцизм
+  Description: Сопротивление к следующим {Level} картам статуса (|Изгоните| их).
+  Brief: Сопротивление к картам статуса (|Изгоните| их).
+DrawPhaseAddKnife:
+  Name: Начало хода добавьте |Ножи| вместо взятия карт
+  Description: Пропустите фазу взятия карт в начале хода и вместо этого добавьте в
+    руку {Limit} |Ножа|.
+GrimoireStudySe:
+  Name: Изучить гримуар
+  Description: В начале хода {OwnerName}, добавляет |Радугу| в руку.
+  Brief: В конце хода {OwnerName:g}, добавляет |Радугу| в руку.
+BailianBlackSe:
+  Description: Снижает стоимость всех карт в руке на {Mana} и даёт им эффект |Изгнания|,
+    кроме карт атаки и навыков.
+  Brief: Снижает стоимость всех карт в руке и даёт им эффект |Изгнания|, кроме карт
+    атаки и навыков.
+  Name: Объятья тьмы
+MeihongFireSe:
+  Brief: Наносит урон всем врагам в конце хода {PlayerName:g} и каждый раз, когда
+    в руку берётся карта |Несчастья| или |Статуса|.
+  Description: Наносит {Level} урона всем врагам в конце хода {PlayerName:g} и каждый
+    раз, когда в руку берётся карта |Несчастья| или |Статуса|.
+  Name: Бесконтрольное пламя
+ZhenmiaowanAttackSe:
+  Description: Карты |Умений| стоят на {Mana} меньше в этом ходу.
+  ExtraDescription: Карты |Умений| и |Защиты| стоят на {Mana} меньше в этом ходу.
+  ExtraDescription2: Карты |Умений| и |Защиты| стоят меньше в этом ходу.
+  Brief: Карты |Умений| стоят меньше в этом ходу.
+  Name: Потомок Иссумбоси
+ModuoluoFireSe:
+  Name: Огонь Эны
+  Brief: Наносит урон всем врагам, когда тратится <sprite="ManaSprite" name="P">.
+  Description: Наносит {Level} урона всем врагам, когда тратится <sprite="ManaSprite"
+    name="P">.
+HekaHellRainSe:
+  Brief: В конце хода {PlayerName:g}, наносит урон всем врагам за каждую разыгранную
+    карту в этом ходу.
+  Description: В конце хода {PlayerName:g}, наносит {Level} урона всем врагам за каждую
+    разыгранную карту в этом ходу. (Текущий урон {Count})
+  Name: Дождь из ада
+TiangouOrderSe:
+  Name: Приказ великого тэнгу
+  Description: Когда {OwnerName} атакована, {PlayerName} получает {Level} |Защиты|.
+  Brief: Когда {OwnerName} атакована, {PlayerName} получает |Защиту|.
+RainbowMarketSe:
+  Name: Рынок лунной радуги
+  Description: Когда карта |Изгоняется|, добавьте {Level:plural one='% случайную карту'
+    other='% случайные карты'} в руку.
+  Brief: Когда карта |Изгоняется|, добавьте некоторое количество случайных карт в
+    руку.
+TodayYesterdaySe:
+  Name: Генсокё, прошлое и настоящее
+  Description: Даёт {Level} |Огневой Мощи|, каждый раз, когда {PlayerName} |Уворачивается|
+    от атаки.
+  Brief: Даёт |Огневую Мощь|, каждый раз, когда {PlayerName} |Уворачивается| от атаки.
+MoonWorldSe:
+  Name: Мир без грязи
+  Description: В начале хода {PlayerName:g}, |Очищает| {Level:plural one='% случайную
+    карту' other='% случайные карты'} в руке, делая их бесцветными.
+  Brief: В начале хода {PlayerName:g}, некоторое количество случайных карт в руке
+    |Очищается|, они становятся бесцветными.
+RinDrawSe:
+  Name: Призрачное господство
+  Description: Когда {PlayerName} берёт карту |Статуса|, она также берёт {Level:plural
+    one='% карту' other='% карты'}.
+  Brief: Когда {PlayerName} берёт карту |Статуса|, она также берёт карты.
+MeihongPowerSe:
+  Description: "В начале хода {PlayerName:g} даёт {Level} |Огневой Мощи|.\nВ конце\
+    \ битвы, если у {PlayerName} меньше половины здоровья, восполняет {Heal} здоровья."
+  Brief: "В начале хода {PlayerName:g} даёт {Level} |Огневой Мощи|.\nВ конце битвы,\
+    \ если у {PlayerName:g} меньше половины здоровья, восполняет ей {Heal} здоровья."
+  Name: Бессмертное пламя
+HuiyeManaSe:
+  Description: В начале хода {PlayerName:g} даёт {Count} случайной маны; количество
+    маны увеличивается на {Level} каждый ход.
+  Name: Повесть о старике Такэтори
+  Brief: В начале хода {PlayerName:g} даёт случайную ману; количество маны увеличивается
+    на {Level} каждый ход.
+YachieDefendSe:
+  Name: Черепаховый ад

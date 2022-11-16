@@ -14,6 +14,10 @@ internal interface ILouguanJian : INotifyActivating
 
 	int Multiplier { get; }
 
+	void OnTriggered()
+	{
+	}
+
 	IEnumerable<BattleAction> OnStatisticalDamageDealt(StatisticalDamageEventArgs args)
 	{
 		if (Battle.BattleShouldEnd)
@@ -40,6 +44,7 @@ internal interface ILouguanJian : INotifyActivating
 					activated = true;
 				}
 				yield return new ApplyStatusEffectAction<LockedOn>(unit2, Multiplier * num);
+				OnTriggered();
 			}
 		}
 	}

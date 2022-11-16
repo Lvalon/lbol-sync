@@ -13,64 +13,65 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Mystia>>
 <<lEnemyName Mystia>>
-"Delicious skewers, come and take a look-" #line:0d373d9
+"Delicious skewers! Come and have a look~" #line:0d373d9
 <<lEnemyName Mystia>>
-"Come on, {getPlayerShortName()}. Hava some skewers or you will starve to lose your fight." #line:0b7dfd2
--> 【Choose Lamprey】Restore {$hpGain} life. #line:026a5bc
+"Come on, {getPlayerShortName()}. Have some skewers or you won't have any energy to exterminate youkai~" #line:0b7dfd2
+-> [Grilled Lamprey] Restore {$hpGain} life. #line:026a5bc
     <<if hasMoney($moneyLosePart)>>
         <<varLine option1>>
-        【Pay Normally】Lose {$moneyLosePart} <sprite="Point" name="Gold">. #line:03e0868
+        [Pay Normally] Lose {$moneyLosePart} <sprite="Point" name="Gold">. #line:03e0868
     <<else>>
         <<optionActive 1 false>>
         <<varLine option1>>
-        【Invalid】Insufficient <sprite="Point" name="Gold">. #line:0eff719
+        [Invalid] Insufficient <sprite="Point" name="Gold">. #line:0eff719
     <<endif>>
     <<lPlayerName>>
-    "Fine. A grilled eel please." #line:08ebd93
+    "Sure, I'll have a grilled lamprey then." #line:08ebd93
     <<heal {$hpGain} Bamuman>>
     <<lEnemyName Mystia>>
-    "Gotcha~A grilled eel would be {$moneyLosePart} yen." #line:06bc591
+    "Gotcha~ one grilled lamprey, that will be {$moneyLosePart} yen." #line:06bc591
     -> {$option1} #line:05eb4e6
         <<consumeMoney {$moneyLosePart}>>
         <<lEnemyName Mystia>>
-        "Thank you for your patronage~" #line:01150b0
-    -> 【Dine And Dash】Refuse to pay. #line:0284c65
+        "Please come again~" #line:01150b0
+        <<commitPay>>
+    -> [Dine And Dash] Refuse to pay. #line:0284c65
         <<crossfadeAdventureImage "2" 0.2>>
         <<lPlayerName>>
-        "Oh, I forgot my money in a hurry. Keep my bill on the cuff, please." #line:01cb698
+        "Oops, I left my wallet at home, just put it on my tab." #line:01cb698
         <<lEnemyName Mystia>>
-        "Don't dine and dash-" #line:065edde
+        "Don't dine and dash—" #line:065edde
         <<commitCrime>>
--> 【Choose Roasted Mushrooms】Gain {$powerGain} <sprite="Point" name="Power">. #line:06598ae
+-> [Grilled Mushrooms] Gain {$powerGain} <sprite="Point" name="Power">. #line:06598ae
     <<if hasMoney($moneyLosePart)>>
         <<varLine option2>>
-        【Pay Normally】Lose {$moneyLosePart} <sprite="Point" name="Gold">. #line:0554174
+        [Pay Normally] Lose {$moneyLosePart} <sprite="Point" name="Gold">. #line:0554174
     <<else>>
         <<optionActive 1 false>>
         <<varLine option2>>
-        【Invalid】Insufficient <sprite="Point" name="Gold">. #line:03e1937
+        [Invalid] Insufficient <sprite="Point" name="Gold">. #line:03e1937
     <<endif>>
     <<lPlayerName>>
-    "Grilled mushrooms look good. One skewer please." #line:0544220
+    "Those mushrooms look nice, I'll take one skewer." #line:0544220
     <<uiSound Bamuman>>
     <<wait 0.5>>
     <<gainPower {$powerGain}>>
     <<lEnemyName Mystia>>
-    "Gotcha~Grilled mushrooms would be {$moneyLosePart} yen." #line:0f8955e
+    "Gotcha~ one skewer of grilled mushrooms, that will be {$moneyLosePart} yen." #line:0f8955e
     -> {$option2} #line:0602331
         <<consumeMoney {$moneyLosePart}>>
         <<lEnemyName Mystia>>
-        "Thank you for your patronage~" #line:0a8caeb
-    -> 【Dine And Dash】Refuse to pay. #line:0086f01
+        "Please come again~" #line:0a8caeb
+    -> [Dine And Dash] Refuse to pay. #line:0086f01
         <<crossfadeAdventureImage "3" 0.2>>
         <<lPlayerName>>
-        "Your mushrooms don't seem to be fresh, choose your ingredients carefully next time." #line:05fa0d3
+        "Your mushrooms don't taste very fresh, choose your ingredients more carefully next time." #line:05fa0d3
         <<lEnemyName Mystia>>
-        "It's a small business but I run it with intergrity-" #line:0bf0f77
+        "It's a small business but I run it with integrity—" #line:0bf0f77
         <<commitCrime>>
--> 【No Late Night Snacks】Nothing happens. #line:0c3600a
+-> [No Late Night Snacks] Nothing happens. #line:0c3600a
     <<lPlayerName>>
-    "I heard overeating and exercise at night are bad for health." #line:0c34697
+    "I heard eating and exercising at night is bad for your health." #line:0c34697
     <<lEnemyName Mystia>>
-    "One needs to have a cheat meal once in a while-" #line:0b5dafc
+    "Having a cheat meal every once in a while can't hurt—" #line:0b5dafc
 ===

@@ -1,4 +1,6 @@
 using System;
+using JetBrains.Annotations;
+using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Adventures;
 
@@ -12,6 +14,17 @@ public sealed class RumiaDriving : Adventure
 		public float WeightFor(Type type, GameRunController gameRun)
 		{
 			return (gameRun.Player.Power >= 40) ? 1 : 0;
+		}
+	}
+
+	[RuntimeCommand("damageByRumia", "")]
+	[UsedImplicitly]
+	public void DamageByRumia(int damage)
+	{
+		GameRun.Damage(damage, DamageType.HpLose, isSelf: false, triggerVisual: true, this);
+		if (GameRun.Player.IsDead)
+		{
+			GameRun.AchievementHandler.UnlockAchievement(AchievementKey.RumiaAdventure);
 		}
 	}
 }

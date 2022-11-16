@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
@@ -10,9 +11,28 @@ namespace LBoL.EntityLib.StatusEffects.Sakuya;
 
 public sealed class TimeAuraSe : StatusEffect
 {
+	private void CheckAchievement()
+	{
+		if (Level >= 200 && GameRun.IsAutoSeed && GameRun.JadeBox.Empty())
+		{
+			GameRun.AchievementHandler.UnlockAchievement(AchievementKey.TimeAura);
+		}
+	}
+
 	protected override void OnAdded(Unit unit)
 	{
 		ReactOwnerEvent(Owner.TurnEnding, OnOwnerTurnEnding);
+		CheckAchievement();
+	}
+
+	public override bool Stack(StatusEffect other)
+	{
+		bool flag = base.Stack(other);
+		if (flag)
+		{
+			CheckAchievement();
+		}
+		return flag;
 	}
 
 	private IEnumerable<BattleAction> OnOwnerTurnEnding(UnitEventArgs args)

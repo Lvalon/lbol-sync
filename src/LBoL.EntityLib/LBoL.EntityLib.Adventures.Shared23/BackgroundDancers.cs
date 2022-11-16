@@ -3,10 +3,12 @@ using System.Collections;
 using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
+using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Adventures;
 using LBoL.Core.Cards;
 using LBoL.Core.Randoms;
+using LBoL.EntityLib.Exhibits.Shop;
 using UnityEngine;
 using Yarn;
 
@@ -249,6 +251,10 @@ public sealed class BackgroundDancers : Adventure
 			SourceType = VisualSourceType.Vn,
 			Index = 1
 		});
+		if (exhibitReward is Cookie && GameRun.IsAutoSeed && GameRun.JadeBox.Empty())
+		{
+			GameRun.AchievementHandler.UnlockAchievement(AchievementKey.CookieInBackdoor);
+		}
 	}
 
 	private void ForAbility()

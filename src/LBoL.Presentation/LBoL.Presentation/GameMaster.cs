@@ -12,6 +12,7 @@ using LBoL.Core;
 using LBoL.Core.Adventures;
 using LBoL.Core.Battle;
 using LBoL.Core.Cards;
+using LBoL.Core.Dialogs;
 using LBoL.Core.SaveData;
 using LBoL.Core.Stations;
 using LBoL.Core.Stats;
@@ -29,7 +30,7 @@ using Yarn;
 
 namespace LBoL.Presentation;
 
-public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
+public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGameRunVisualTrigger
 {
 	private class GameStatisticData
 	{
@@ -386,6 +387,83 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 
 	public static event Action<GameSettingsSaveData> SettingsChanged;
 
+	public static void IncreaseStats(ProfileStatsKey key)
+	{
+		ProfileSaveData currentProfile = Singleton<GameMaster>.Instance.CurrentProfile;
+		if (currentProfile != null)
+		{
+			if (key != ProfileStatsKey.PayMoney)
+			{
+				throw new ArgumentOutOfRangeException("key", key, null);
+			}
+			int num = currentProfile.PayMoneyCount;
+			if (num < 5)
+			{
+				num = (currentProfile.PayMoneyCount = num + 1);
+			}
+			if (num >= 5)
+			{
+				UnlockAchievement(AchievementKey.MystiaAdventure);
+			}
+		}
+		else
+		{
+			Debug.LogError("Cannot increase profile stats while profile is null");
+		}
+	}
+
+	public static void UnlockAchievement(string key)
+	{
+	}
+
+	public static void UnlockAchievement(AchievementKey achievementKey)
+	{
+		UnlockAchievement(achievementKey.ToString());
+	}
+
+	public static void ClearAchievement(string key)
+	{
+		PlatformHandler.ClearAchievement(key);
+		ProfileSaveData currentProfile = Singleton<GameMaster>.Instance.CurrentProfile;
+		if (currentProfile != null)
+		{
+			currentProfile.Achievements.Remove(key);
+			Singleton<GameMaster>.Instance.SaveProfile();
+		}
+		else
+		{
+			Debug.LogError("Cannot clear achievement while profile is null");
+		}
+	}
+
+	public static void ClearAllAchievements()
+	{
+		ProfileSaveData currentProfile = Singleton<GameMaster>.Instance.CurrentProfile;
+		if (currentProfile != null)
+		{
+			foreach (string achievement in currentProfile.Achievements)
+			{
+				PlatformHandler.ClearAchievement(achievement);
+			}
+			currentProfile.Achievements.Clear();
+			Singleton<GameMaster>.Instance.SaveProfile();
+		}
+		else
+		{
+			Debug.LogError("Cannot clear achievement while profile is null");
+		}
+	}
+
+	void IGameRunAchievementHandler.IncreaseStats(ProfileStatsKey statsKey)
+	{
+		IncreaseStats(statsKey);
+	}
+
+	void IGameRunAchievementHandler.UnlockAchievement(AchievementKey achievementKey)
+	{
+		UnlockAchievement(achievementKey);
+	}
+
 	private static void ShowErrorDialog(string error)
 	{
 		UiManager.GetDialog<MessageDialog>().Show(new MessageContent
@@ -578,6 +656,12 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 			ShowErrorDialogWithKey("CorruptedGameRunSaveData");
 			yield break;
 		}
+		if (saveData.Timing == SaveTiming.Adventure && saveData.AdventureState == null)
+		{
+			Debug.LogError("[GameMaster] corrupted game-run save data: timing = Adventure, AdventureState = null");
+			ShowErrorDialogWithKey("CorruptedGameRunSaveData");
+			yield break;
+		}
 		GameRunController gameRun;
 		try
 		{
@@ -606,6 +690,9 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 			yield return CoEnterBattleStationFromFinishingSave(battleStation, saveData.Timing);
 			break;
 		}
+		case SaveTiming.Adventure:
+			yield return CoEnterAdventureFromSave(gameRun.CurrentStation, saveData.AdventureState);
+			break;
 		default:
 			throw new ArgumentOutOfRangeException();
 		}
@@ -621,6 +708,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		yield return CoLoadGameRunUi().ToCoroutine();
 		yield return GameDirector.LoadPlayerAsync(gameRun.Player).ToCoroutine();
 		gameRun.VisualTrigger = this;
+		gameRun.AchievementHandler = this;
 		gameRun.CardRevealed += (Card card) =>
 		{
 			RevealCard(card.Id);
@@ -642,6 +730,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		{
 			throw new InvalidOperationException("Not in game-run");
 		}
+		UiManager.GetPanel<VnPanel>().nextButton.interactable = false;
 		Singleton<GameMaster>.Instance.StartCoroutine(Singleton<GameMaster>.Instance.CoEnterNextStage());
 	}
 
@@ -698,30 +787,14 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		yield return CoEnterMapNode(mapNode, forced: false, save: true);
 	}
 
-	private static void EnteringMapNodeSave(GameRunSaveData saveData)
-	{
-		saveData.SaveTimestamp = Utils.ToIso8601Timestamp(DateTime.Now);
-		saveData.PlayedSeconds = Singleton<GameMaster>.Instance.CurrentGameRunPlayedSeconds;
-		Singleton<GameMaster>.Instance.SaveGameRun(saveData);
-		UiManager.GetPanel<SystemBoard>().ShowGameSaveHint();
-	}
-
-	private static void BattleEndSave(GameRunSaveData saveData)
-	{
-		saveData.SaveTimestamp = Utils.ToIso8601Timestamp(DateTime.Now);
-		saveData.PlayedSeconds = Singleton<GameMaster>.Instance.CurrentGameRunPlayedSeconds;
-		Singleton<GameMaster>.Instance.SaveGameRun(saveData);
-		UiManager.GetPanel<SystemBoard>().ShowGameSaveHint();
-	}
-
 	private IEnumerator CoEnterMapNode(MapNode mapNode, bool forced, bool save)
 	{
 		GameRunController gameRun = CurrentGameRun;
 		yield return CoLeaveStation(gameRun.CurrentStation);
-		GameRunSaveData saveData = gameRun.EnterMapNode(mapNode, forced);
+		GameRunSaveData data = gameRun.EnterMapNode(mapNode, forced);
 		if (save)
 		{
-			EnteringMapNodeSave(saveData);
+			SaveGameRun(data);
 		}
 		Station enteringStation = gameRun.CurrentStation;
 		PlatformHandler.SetGameRunInfo(gameRun);
@@ -791,7 +864,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		}
 	}
 
-	private void PlayMusicFromBattleEndSave(StationType stationType, int stageLevel)
+	private void PlayMusicFromSave(StationType stationType, int stageLevel)
 	{
 		if (stationType == StationType.Boss)
 		{
@@ -822,7 +895,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 			{
 				VnPanel panel = UiManager.GetPanel<VnPanel>();
 				panel.ResetComic();
-				yield return panel.RunDialog("Opening", new MemoryVariableStore(), new Yarn.Library(), null, null, null, new VnExtraSettings
+				yield return panel.RunDialog("Opening", new DialogStorage(), new Yarn.Library(), null, null, null, new VnExtraSettings
 				{
 					HideLoadingBeforeStart = true
 				});
@@ -852,14 +925,26 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 
 	private IEnumerator CoEnterBattleStationFromFinishingSave(BattleStation battleStation, SaveTiming saveTiming)
 	{
-		yield return SwitchToBattleStationFromFinishingSave(battleStation);
+		yield return SwitchToStationFromSave(battleStation);
 		UiManager.GetPanel<SystemBoard>().EnterStation(battleStation);
 		if (UiManager.IsShowingLoading)
 		{
 			yield return UiManager.HideLoading(0.2f).ToCoroutine();
 		}
-		PlayMusicFromBattleEndSave(battleStation.Type, battleStation.GameRun.CurrentStage.Level);
+		PlayMusicFromSave(battleStation.Type, battleStation.GameRun.CurrentStage.Level);
 		yield return BattleStationFlowFromEndSave(battleStation, saveTiming);
+	}
+
+	private IEnumerator CoEnterAdventureFromSave(Station station, AdventureSaveData saveData)
+	{
+		yield return SwitchToStationFromSave(station);
+		UiManager.GetPanel<SystemBoard>().EnterStation(station);
+		if (UiManager.IsShowingLoading)
+		{
+			yield return UiManager.HideLoading(0.2f).ToCoroutine();
+		}
+		PlayMusicFromSave(station.Type, station.GameRun.CurrentStage.Level);
+		yield return AdventureRestoreFlow(station, saveData);
 	}
 
 	public static void GameRunFailCheck()
@@ -1195,6 +1280,22 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		Debug.LogError("Cannot reenter station while not in station");
 	}
 
+	public static void RequestSaveGameRunInAdventure(AdventureSaveData advSaveData)
+	{
+		GameMaster instance = Singleton<GameMaster>.Instance;
+		GameRunController currentGameRun = instance.CurrentGameRun;
+		if (currentGameRun == null || (!(currentGameRun.CurrentStation is AdventureStation { Adventure: not null }) && !(currentGameRun.CurrentStation is BattleAdvTestStation { Adventure: not null })))
+		{
+			Debug.LogError("Cannot save adveture while not in adventure");
+			return;
+		}
+		GameRunSaveData gameRunSaveData = currentGameRun.Save();
+		gameRunSaveData.Timing = SaveTiming.Adventure;
+		gameRunSaveData.EnteredStationType = currentGameRun.CurrentStation.Type;
+		gameRunSaveData.AdventureState = advSaveData;
+		instance.SaveGameRun(gameRunSaveData);
+	}
+
 	private IEnumerator CoReenterStation(GameRunSaveData saveData)
 	{
 		yield return UiManager.ShowLoading().ToCoroutine();
@@ -1224,6 +1325,17 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 			{
 				BattleStation battleStation = (BattleStation)gameRun.CurrentStation;
 				yield return CoEnterBattleStationFromFinishingSave(battleStation, saveData.Timing);
+			}
+			else if (saveData.Timing == SaveTiming.Adventure)
+			{
+				if (gameRun.CurrentStation is AdventureStation station)
+				{
+					yield return CoEnterAdventureFromSave(station, saveData.AdventureState);
+				}
+				else if (gameRun.CurrentStation is BattleAdvTestStation station2)
+				{
+					yield return CoEnterAdventureFromSave(station2, saveData.AdventureState);
+				}
 			}
 		}
 		PlatformHandler.SetGameRunInfo(gameRun);
@@ -1265,29 +1377,54 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		}
 		Singleton<GameDirector>.Instance.EnterBattle(battle);
 		yield return gameRun.Battle.Flow();
-		gameRun.LeaveBattle(enemyGroup);
+		BattleStats battleStats = gameRun.LeaveBattle(enemyGroup);
 		UiManager.LeaveBattle();
 		Singleton<GameDirector>.Instance.LeaveBattle(battle);
 		if (hintPanel.IsVisible)
 		{
 			hintPanel.Hide();
 		}
-		if (gameRun.Status != GameRunStatus.Failure)
+		if (gameRun.Status == GameRunStatus.Failure)
 		{
-			if (enemyGroup.EnemyType == EnemyType.Boss)
+			yield break;
+		}
+		if (enemyGroup.EnemyType == EnemyType.Boss)
+		{
+			AudioManager.WinBoss();
+			if (gameRun.IsAutoSeed && gameRun.JadeBox.Empty())
 			{
-				AudioManager.WinBoss();
+				UnlockAchievement(enemyGroup.Id);
+				if (battleStats.TotalRounds <= 1)
+				{
+					UnlockAchievement(AchievementKey.FirstTurn);
+				}
+				if (!battleStats.PlayerDamaged)
+				{
+					UnlockAchievement(AchievementKey.PerfectBoss);
+				}
+				if (battleStats.RemainCardCount <= 3)
+				{
+					UnlockAchievement(AchievementKey.LowCardsBattle);
+				}
 			}
-			else
-			{
-				AudioManager.WinBattle();
-			}
+		}
+		else
+		{
+			AudioManager.WinBattle();
+		}
+		if (gameRun.Player.Hp == 1 && gameRun.IsAutoSeed && gameRun.JadeBox.Empty())
+		{
+			UnlockAchievement(AchievementKey.OneHp);
 		}
 	}
 
-	public static IEnumerator AdventureFlow(Adventure adventure)
+	private static IEnumerator AdventureFlow(Station station)
 	{
-		MemoryVariableStore storage = new MemoryVariableStore();
+		if (!(station is IAdventureStation { Adventure: var adventure }))
+		{
+			throw new InvalidOperationException("[GameMaster] Cannot run adventure from " + station.GetType().Name);
+		}
+		DialogStorage storage = new DialogStorage();
 		adventure.SetStorage(storage);
 		RuntimeCommandHandler runtimeCommandHandler = RuntimeCommandHandler.Create(adventure);
 		if (ExtraAdventureHandlers.TryGetValue(adventure.GetType(), out var handlers))
@@ -1299,14 +1436,59 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 			}
 		}
 		yield return UiManager.GetPanel<VnPanel>().RunDialog("Adventure/" + adventure.DialogName, storage, adventure.GameRun.DialogLibrary, runtimeCommandHandler, null, adventure);
-		if (handlers == null)
+		if (handlers != null)
 		{
+			foreach (IAdventureHandler item2 in handlers)
+			{
+				item2.LeaveAdventure(adventure);
+			}
+		}
+		if (!(adventure is FakeAdventure))
+		{
+			Type type = adventure.GetType();
+			station.Stage.AdventureHistory.Add(type);
+			station.GameRun.AdventureHistory.Add(type);
+		}
+		station.Finish();
+	}
+
+	private static IEnumerator AdventureRestoreFlow(Station station, AdventureSaveData saveData)
+	{
+		if (!(station is IAdventureStation { Adventure: var adventure }))
+		{
+			throw new InvalidOperationException("[GameMaster] Cannot restore adventure from " + station.GetType().Name);
+		}
+		if (adventure == null)
+		{
+			station.Finish();
 			yield break;
 		}
-		foreach (IAdventureHandler item2 in handlers)
+		DialogStorage storage = DialogStorage.Restore(saveData.StorageJson);
+		adventure.RestoreStorage(storage);
+		RuntimeCommandHandler runtimeCommandHandler = RuntimeCommandHandler.Create(adventure);
+		if (ExtraAdventureHandlers.TryGetValue(adventure.GetType(), out var handlers))
 		{
-			item2.LeaveAdventure(adventure);
+			foreach (IAdventureHandler item in handlers)
+			{
+				runtimeCommandHandler = RuntimeCommandHandler.Merge(runtimeCommandHandler, RuntimeCommandHandler.Create(item));
+				item.EnterAdventure(adventure);
+			}
 		}
+		yield return UiManager.GetPanel<VnPanel>().RestoreAdventure("Adventure/" + adventure.DialogName, adventure, saveData, storage, adventure.GameRun.DialogLibrary, runtimeCommandHandler);
+		if (handlers != null)
+		{
+			foreach (IAdventureHandler item2 in handlers)
+			{
+				item2.LeaveAdventure(adventure);
+			}
+		}
+		if (!(adventure is FakeAdventure))
+		{
+			Type type = adventure.GetType();
+			station.Stage.AdventureHistory.Add(type);
+			station.GameRun.AdventureHistory.Add(type);
+		}
+		station.Finish();
 	}
 
 	private static async UniTask LoadSharedUiTo(IList<Type> ui)
@@ -1800,6 +1982,25 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 						ShowErrorDialogWithKey("CorruptedGameRunSaveData");
 						break;
 					}
+					CharacterStatsSaveData[] characterStats = saveData.CharacterStats;
+					foreach (CharacterStatsSaveData characterStatsSaveData in characterStats)
+					{
+						if (characterStatsSaveData.HighestPerfectSuccessDifficulty == GameDifficulty.Lunatic)
+						{
+							UnlockAchievement("Normal" + characterStatsSaveData.CharacterId);
+							UnlockAchievement("True" + characterStatsSaveData.CharacterId);
+							UnlockAchievement("Lunatic" + characterStatsSaveData.CharacterId);
+						}
+						else if (characterStatsSaveData.HighestPerfectSuccessDifficulty.HasValue)
+						{
+							UnlockAchievement("Normal" + characterStatsSaveData.CharacterId);
+							UnlockAchievement("True" + characterStatsSaveData.CharacterId);
+						}
+						else if (characterStatsSaveData.HighestSuccessDifficulty.HasValue)
+						{
+							UnlockAchievement("Normal" + characterStatsSaveData.CharacterId);
+						}
+					}
 				}
 				else
 				{
@@ -1987,44 +2188,124 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 				select s).ToArray();
 		}
 		characterStatsSaveData.TotalPlaySeconds += gameRunRecord.TotalSeconds;
-		if (gameRunRecord.ResultType == GameResultType.Failure)
+		if (gameRun.IsAutoSeed && gameRunRecord.JadeBoxes.Empty())
 		{
-			characterStatsSaveData.FailCount++;
-		}
-		else
-		{
-			GameResultType resultType = gameRunRecord.ResultType;
-			if (resultType == GameResultType.NormalEnd || resultType == GameResultType.TrueEndFail)
+			if (gameRunRecord.ResultType == GameResultType.Failure)
 			{
-				characterStatsSaveData.SuccessCount++;
-				GameDifficulty? highestSuccessDifficulty = characterStatsSaveData.HighestSuccessDifficulty;
-				if (highestSuccessDifficulty.HasValue)
+				characterStatsSaveData.FailCount++;
+			}
+			else
+			{
+				GameResultType resultType = gameRunRecord.ResultType;
+				if (resultType == GameResultType.NormalEnd || resultType == GameResultType.TrueEndFail)
 				{
-					GameDifficulty valueOrDefault = highestSuccessDifficulty.GetValueOrDefault();
-					if (!gameRun.Difficulty.IsHigherThan(valueOrDefault))
+					characterStatsSaveData.SuccessCount++;
+					GameDifficulty? highestSuccessDifficulty = characterStatsSaveData.HighestSuccessDifficulty;
+					if (highestSuccessDifficulty.HasValue)
 					{
-						goto IL_01a7;
+						GameDifficulty valueOrDefault = highestSuccessDifficulty.GetValueOrDefault();
+						if (!gameRun.Difficulty.IsHigherThan(valueOrDefault))
+						{
+							goto IL_01c2;
+						}
+					}
+					characterStatsSaveData.HighestSuccessDifficulty = gameRun.Difficulty;
+				}
+				else if (gameRunRecord.ResultType == GameResultType.TrueEnd)
+				{
+					characterStatsSaveData.PerfectSuccessCount++;
+					GameDifficulty? highestSuccessDifficulty = characterStatsSaveData.HighestPerfectSuccessDifficulty;
+					if (highestSuccessDifficulty.HasValue)
+					{
+						GameDifficulty valueOrDefault2 = highestSuccessDifficulty.GetValueOrDefault();
+						if (!gameRun.Difficulty.IsHigherThan(valueOrDefault2))
+						{
+							goto IL_01c2;
+						}
+					}
+					characterStatsSaveData.HighestPerfectSuccessDifficulty = gameRun.Difficulty;
+				}
+			}
+			goto IL_01c2;
+		}
+		goto IL_035d;
+		IL_01c2:
+		string id = gameRun.Player.Id;
+		if (gameRunRecord.ResultType != GameResultType.Failure)
+		{
+			UnlockAchievement("Normal" + id);
+			if (gameRunRecord.Puzzles != PuzzleFlag.None)
+			{
+				UnlockAchievement(AchievementKey.PuzzleAny);
+			}
+			if (PuzzleFlags.IsAll(gameRunRecord.Puzzles))
+			{
+				UnlockAchievement(AchievementKey.Puzzle);
+			}
+			if (gameRunRecord.ResultType == GameResultType.TrueEnd)
+			{
+				UnlockAchievement("True" + id);
+				if (PuzzleFlags.IsAll(gameRunRecord.Puzzles))
+				{
+					UnlockAchievement(AchievementKey.PuzzleTrue);
+				}
+				if (gameRunRecord.Difficulty == GameDifficulty.Lunatic)
+				{
+					UnlockAchievement("Lunatic" + id);
+					if (PuzzleFlags.IsAll(gameRunRecord.Puzzles))
+					{
+						UnlockAchievement(AchievementKey.PuzzleLunatic);
 					}
 				}
-				characterStatsSaveData.HighestSuccessDifficulty = gameRun.Difficulty;
 			}
-			else if (gameRunRecord.ResultType == GameResultType.TrueEnd)
+			ManaGroup mana = gameRun.BaseMana;
+			if (mana.White >= 5)
 			{
-				characterStatsSaveData.PerfectSuccessCount++;
-				GameDifficulty? highestSuccessDifficulty = characterStatsSaveData.HighestPerfectSuccessDifficulty;
-				if (highestSuccessDifficulty.HasValue)
-				{
-					GameDifficulty valueOrDefault2 = highestSuccessDifficulty.GetValueOrDefault();
-					if (!gameRun.Difficulty.IsHigherThan(valueOrDefault2))
-					{
-						goto IL_01a7;
-					}
-				}
-				characterStatsSaveData.HighestPerfectSuccessDifficulty = gameRun.Difficulty;
+				UnlockAchievement(AchievementKey.White);
+			}
+			if (mana.Blue >= 5)
+			{
+				UnlockAchievement(AchievementKey.Blue);
+			}
+			if (mana.Black >= 5)
+			{
+				UnlockAchievement(AchievementKey.Black);
+			}
+			if (mana.Red >= 5)
+			{
+				UnlockAchievement(AchievementKey.Red);
+			}
+			if (mana.Green >= 5)
+			{
+				UnlockAchievement(AchievementKey.Green);
+			}
+			if (ManaColors.WUBRG.All((ManaColor c) => mana[c] > 0))
+			{
+				UnlockAchievement(AchievementKey.FiveColor);
+			}
+			if (gameRun.Stats.ShopConsumed == 0)
+			{
+				UnlockAchievement(AchievementKey.UseNoMoney);
+			}
+			if (gameRun.BaseDeck.Count <= 5)
+			{
+				UnlockAchievement(AchievementKey.LowCardsGamerun);
+			}
+			if (gameRun.Stats.NoExhibitFlag)
+			{
+				UnlockAchievement(AchievementKey.NoExhibits);
+			}
+			if (gameRunRecord.TotalSeconds <= 3600)
+			{
+				UnlockAchievement(AchievementKey.SpeedRun);
 			}
 		}
-		goto IL_01a7;
-		IL_01a7:
+		goto IL_035d;
+		IL_035d:
+		if (gameRun.JadeBox.NotEmpty())
+		{
+			UnlockAchievement(AchievementKey.JadeBox);
+		}
 		currentProfileSaveData.Exp = Math.Min(currentProfileSaveData.Exp + bluePoint, ExpHelper.MaxExp);
 		currentProfileSaveData.BluePoint += bluePoint;
 		SortedSet<string> sortedSet = new SortedSet<string>(currentProfileSaveData.CardsRevealed);
@@ -2141,6 +2422,8 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 
 	private void SaveGameRun(GameRunSaveData data)
 	{
+		data.SaveTimestamp = Utils.ToIso8601Timestamp(DateTime.Now);
+		data.PlayedSeconds = Singleton<GameMaster>.Instance.CurrentGameRunPlayedSeconds;
 		VersionInfo current = VersionInfo.Current;
 		data.GameVersion = current.Version;
 		data.GameRevision = current.Revision;
@@ -2151,6 +2434,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		}
 		WriteSaveData(GetGameRunFileName(CurrentSaveIndex.Value), SaveDataHelper.SerializeGameRun(data, compress: true));
 		GameRunSaveData = data;
+		UiManager.GetPanel<SystemBoard>().ShowGameSaveHint();
 	}
 
 	private static void RevealCardRecursive(ProfileSaveData profile, string id)
@@ -2360,7 +2644,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		}
 		foreach (StationDialogSource item in dialogSource)
 		{
-			yield return UiManager.GetPanel<VnPanel>().RunDialog(item.DialogName, new MemoryVariableStore(), CurrentGameRun.DialogLibrary, RuntimeCommandHandler.Create(item.CommandHandler));
+			yield return UiManager.GetPanel<VnPanel>().RunDialog(item.DialogName, new DialogStorage(), CurrentGameRun.DialogLibrary, RuntimeCommandHandler.Create(item.CommandHandler));
 		}
 	}
 
@@ -2424,9 +2708,9 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		}
 	}
 
-	private IEnumerator SwitchToBattleStationFromFinishingSave(BattleStation battleStation)
+	private IEnumerator SwitchToStationFromSave(Station station)
 	{
-		yield return Environment.Instance.LoadEnvironment(battleStation.Stage.Id, battleStation.Level);
+		yield return Environment.Instance.LoadEnvironment(station.Stage.Id, station.Level);
 		UiManager.GetPanel<VnPanel>().SetNextButton(active: false);
 	}
 
@@ -2452,16 +2736,8 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 			yield return BattleStationFlow((BattleStation)station);
 			break;
 		case StationType.Supply:
-		{
-			SupplyStation supplyStation = (SupplyStation)station;
-			Adventure adventure2 = supplyStation.Adventure;
-			if (adventure2 != null)
-			{
-				yield return AdventureFlow(adventure2);
-			}
-			supplyStation.Finish();
+			yield return AdventureFlow((SupplyStation)station);
 			break;
-		}
 		case StationType.Gap:
 			yield return GapStationFlow((GapStation)station);
 			break;
@@ -2469,7 +2745,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 			station.Finish();
 			break;
 		case StationType.Adventure:
-			yield return AdventureStationFlow((AdventureStation)station);
+			yield return AdventureFlow((AdventureStation)station);
 			break;
 		case StationType.Boss:
 			yield return BattleStationFlow((BattleStation)station);
@@ -2477,19 +2753,21 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		case StationType.None:
 			throw new InvalidOperationException("Enter station whose StationType == None");
 		case StationType.BattleAdvTest:
-			yield return BattleAdvTestStationFlow((SelectDebugContentStation)station);
+			yield return BattleAdvTestStationFlow((BattleAdvTestStation)station);
 			break;
 		case StationType.Entry:
 		{
 			EntryStation entryStation = (EntryStation)station;
 			bool flag = false;
-			Adventure debutAdventure = entryStation.DebutAdventure;
-			if (debutAdventure != null)
+			if (entryStation.DebutAdventure != null)
 			{
-				yield return AdventureFlow(debutAdventure);
+				yield return AdventureFlow(entryStation);
 				flag = true;
 			}
-			entryStation.Finish();
+			else
+			{
+				entryStation.Finish();
+			}
 			UiManager.GetPanel<MapPanel>().Show();
 			if (flag)
 			{
@@ -2501,16 +2779,8 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 			yield return SelectStationFlow((SelectStation)station);
 			break;
 		case StationType.Trade:
-		{
-			TradeStation tradeStation = (TradeStation)station;
-			Adventure adventure = tradeStation.Adventure;
-			if (adventure != null)
-			{
-				yield return AdventureFlow(adventure);
-			}
-			tradeStation.Finish();
+			yield return AdventureFlow((TradeStation)station);
 			break;
-		}
 		default:
 			throw new ArgumentOutOfRangeException();
 		}
@@ -2667,7 +2937,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		EnemyGroup enemyGroup = battleStation.EnemyGroup;
 		string preBattleDialogName = enemyGroup.PreBattleDialogName;
 		string postBattleDialogName = enemyGroup.PostBattleDialogName;
-		MemoryVariableStore storage = new MemoryVariableStore();
+		DialogStorage storage = new DialogStorage();
 		if (!string.IsNullOrWhiteSpace(preBattleDialogName))
 		{
 			yield return UiManager.GetPanel<VnPanel>().RunDialog("Battle/" + preBattleDialogName, storage, gameRun.DialogLibrary, RuntimeCommandHandler.Create(battleStation));
@@ -2682,7 +2952,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		gameRunSaveData.Timing = SaveTiming.BattleFinish;
 		gameRunSaveData.EnteredStationType = battleStation.Type;
 		gameRunSaveData.BattleStationEnemyGroup = battleStation.EnemyGroupEntry.Id;
-		BattleEndSave(gameRunSaveData);
+		SaveGameRun(gameRunSaveData);
 	}
 
 	private IEnumerator BattleStationFlowFromEndSave(BattleStation battleStation, SaveTiming saveTiming)
@@ -2690,14 +2960,14 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		yield return EndStationFlow(battleStation, saveTiming == SaveTiming.AfterBossReward);
 	}
 
-	private IEnumerator BattleAdvTestStationFlow(SelectDebugContentStation selectDebugContentStation)
+	private IEnumerator BattleAdvTestStationFlow(BattleAdvTestStation station)
 	{
 		SelectDebugPanel panel = UiManager.GetPanel<SelectDebugPanel>();
-		panel.Show(selectDebugContentStation);
+		panel.Show(station);
 		yield return new WaitWhile(() => panel.IsVisible);
-		GameRunController gameRun = selectDebugContentStation.GameRun;
-		EnemyGroup group = selectDebugContentStation.EnemyGroup;
-		Adventure adventure = selectDebugContentStation.Adventure;
+		GameRunController gameRun = station.GameRun;
+		EnemyGroup group = station.EnemyGroup;
+		Adventure adventure = station.Adventure;
 		if (group != null)
 		{
 			GameDirector.MovePlayer(group.PlayerRootV2);
@@ -2705,36 +2975,40 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 			{
 				yield return GameDirector.LoadEnemyAsync(item, group.FormationName).ToCoroutine();
 			}
-			EnemyGroup enemyGroup = selectDebugContentStation.EnemyGroup;
+			EnemyGroup enemyGroup = station.EnemyGroup;
 			string preBattleDialogName = enemyGroup.PreBattleDialogName;
 			string postBattleDialogName = enemyGroup.PostBattleDialogName;
-			MemoryVariableStore storage = new MemoryVariableStore();
+			DialogStorage storage = new DialogStorage();
 			if (!string.IsNullOrWhiteSpace(preBattleDialogName))
 			{
-				yield return UiManager.GetPanel<VnPanel>().RunDialog("Battle/" + preBattleDialogName, storage, gameRun.DialogLibrary, RuntimeCommandHandler.Create(selectDebugContentStation));
+				yield return UiManager.GetPanel<VnPanel>().RunDialog("Battle/" + preBattleDialogName, storage, gameRun.DialogLibrary, RuntimeCommandHandler.Create(station));
 			}
 			yield return BattleFlow(enemyGroup);
 			if (gameRun.Player.IsAlive && !string.IsNullOrWhiteSpace(postBattleDialogName))
 			{
-				yield return UiManager.GetPanel<VnPanel>().RunDialog("Battle/" + postBattleDialogName, storage, gameRun.DialogLibrary, RuntimeCommandHandler.Create(selectDebugContentStation));
+				yield return UiManager.GetPanel<VnPanel>().RunDialog("Battle/" + postBattleDialogName, storage, gameRun.DialogLibrary, RuntimeCommandHandler.Create(station));
 			}
+			station.Finish();
 		}
 		else if (adventure != null)
 		{
 			UiManager.GetPanel<BackgroundPanel>().Show("Adventure");
-			yield return AdventureFlow(adventure);
+			yield return AdventureFlow(station);
 			UiManager.Hide<BackgroundPanel>();
 			UiManager.GetPanel<VnPanel>().HideContent();
 		}
-		selectDebugContentStation.Finish();
-		if (gameRun.Player.IsAlive)
+		else
 		{
-			List<StationReward> rewards = selectDebugContentStation.Rewards;
+			station.Finish();
+		}
+		if (station.GameRun.Player.IsAlive)
+		{
+			List<StationReward> rewards = station.Rewards;
 			if (rewards != null && !rewards.Empty())
 			{
 				UiManager.GetPanel<RewardPanel>().Show(new ShowRewardContent
 				{
-					Station = selectDebugContentStation,
+					Station = station,
 					ShowNextButton = false
 				});
 			}
@@ -2748,22 +3022,10 @@ public class GameMaster : Singleton<GameMaster>, IGameRunVisualTrigger
 		gapStation.Finish();
 	}
 
-	private IEnumerator AdventureStationFlow(AdventureStation adventureStation)
-	{
-		yield return AdventureFlow(adventureStation.Adventure);
-		if (!(adventureStation.Adventure is FakeAdventure))
-		{
-			Type type = adventureStation.Adventure.GetType();
-			adventureStation.Stage.AdventureHistory.Add(type);
-			adventureStation.GameRun.AdventureHistory.Add(type);
-		}
-		adventureStation.Finish();
-	}
-
 	private IEnumerator SelectStationFlow(SelectStation selectStation)
 	{
 		EnemyUnit[] opponents = selectStation.Opponents;
-		MemoryVariableStore storage = new MemoryVariableStore();
+		DialogStorage storage = new DialogStorage();
 		int num = 0;
 		EnemyUnit[] array = opponents;
 		foreach (EnemyUnit enemyUnit in array)

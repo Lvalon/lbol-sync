@@ -32,9 +32,7 @@ public sealed class Supply : Adventure
 		storage.SetValue("$FlagB", !supplyExhibit.Config.IsSentinel);
 		storage.SetValue("$stageNo", num);
 		storage.SetValue("$exhibitA", exhibit.Id);
-		storage.SetValue("$exhibitAName", exhibit.Name);
 		storage.SetValue("$exhibitB", supplyExhibit.Id);
-		storage.SetValue("$exhibitBName", supplyExhibit.Name);
 		bool boolValue = GameRun.Player.HasExhibit<GaodangShoubao>();
 		if (exhibit.Config.IsSentinel || supplyExhibit.Config.IsSentinel)
 		{

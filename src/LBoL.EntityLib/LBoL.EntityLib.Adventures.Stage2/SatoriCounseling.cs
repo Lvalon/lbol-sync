@@ -47,7 +47,6 @@ public sealed class SatoriCounseling : Adventure
 		yield return GameRun.InteractionViewer.View(interaction);
 		Card card = interaction.SelectedCards[0];
 		Storage.SetValue("$pill", card.Id);
-		Storage.SetValue("$pillName", card.Name);
 	}
 
 	[RuntimeCommand("analyse", "")]
@@ -83,7 +82,6 @@ public sealed class SatoriCounseling : Adventure
 		else
 		{
 			Storage.SetValue("$rarePill", array[0].Id);
-			Storage.SetValue("$rarePillName", array[0].Name);
 			List<Card> list2 = new List<Card>();
 			if (list2 == null)
 			{

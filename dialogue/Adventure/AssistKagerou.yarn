@@ -1,7 +1,6 @@
 // Declared variables (initial values):
 // <<declare $exhibitReward = "">>
 // <<declare $wolfFur = "">>
-// <<declare $wolfFurName = "">>
 // <<declare $isSentinel = false>>
 // <<declare $powerGain = 0>>
 
@@ -17,7 +16,7 @@ title: Main
 <<optionRandomExhibit 1 {$exhibitReward}>>
 <<optionCard 1 {$wolfFur}>>
 <<optionActive 2 false>>
--> 【No Furry】Gain a random |Exhibit|. Add a |{$wolfFurName}| to your library. <<if !$isSentinel>> #line:09559cc
+-> 【No Furry】Gain a random |Exhibit|. Add a |{getCardName($wolfFur)}| to your library. <<if !$isSentinel>> #line:09559cc
     <<if getPlayerId() == "Reimu">>
         <<lPlayerName>>
         "You can count on me! An incident of this scale will be a cinch to solve." #line:0b52d4a
