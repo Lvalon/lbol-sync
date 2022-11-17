@@ -110,6 +110,10 @@ public class ProfileWidget : MonoBehaviour
 				{
 					gameRunInfoText.text = result2.ToLocalTime().ToString("F");
 				}
+				else
+				{
+					gameRunInfoText.text = "";
+				}
 				return;
 			}
 			catch (Exception)

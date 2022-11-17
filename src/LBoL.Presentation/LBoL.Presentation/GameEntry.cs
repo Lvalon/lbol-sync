@@ -151,7 +151,9 @@ public class GameEntry : MonoBehaviour
 			}
 			if (!locale.HasValue)
 			{
-				locale = Locale.ZhHans;
+				await UniTask.WaitUntil(() => UiManager.IsInitialized);
+				await UiManager.LoadPanelAsync<StartupSelectLocalePanel>();
+				locale = await UiManager.GetPanel<StartupSelectLocalePanel>().ShowAsync(_platformHandler.GetDefaultLocale());
 			}
 			Localization.SetInitLocale(locale.Value);
 			await L10nManager.InitializeAsync();

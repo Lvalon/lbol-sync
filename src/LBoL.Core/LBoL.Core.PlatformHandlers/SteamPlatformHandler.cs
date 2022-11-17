@@ -83,7 +83,7 @@ public sealed class SteamPlatformHandler : PlatformHandler
 
 	public override Locale GetDefaultLocale()
 	{
-		return SteamApps.GetCurrentGameLanguage() switch
+		return SteamUtils.GetSteamUILanguage() switch
 		{
 			"schinese" => Locale.ZhHans, 
 			"english" => Locale.En, 
