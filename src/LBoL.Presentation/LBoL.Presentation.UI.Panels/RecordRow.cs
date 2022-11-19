@@ -68,8 +68,8 @@ public sealed class RecordRow : MonoBehaviour, IPointerClickHandler, IEventSyste
 		textMeshProUGUI.text = record.ResultType switch
 		{
 			GameResultType.Failure => "GameResult.Lose".Localize(), 
-			GameResultType.NormalEnd => "GameResult.NormalEnd".Localize(), 
-			GameResultType.TrueEndFail => "GameResult.TrueEndFail".Localize(), 
+			GameResultType.NormalEnd => "GameResult.Win".Localize(), 
+			GameResultType.TrueEndFail => "GameResult.Win".Localize(), 
 			GameResultType.TrueEnd => "GameResult.TrueEnd".Localize(), 
 			_ => throw new ArgumentOutOfRangeException(), 
 		};

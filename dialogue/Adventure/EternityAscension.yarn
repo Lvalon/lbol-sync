@@ -40,13 +40,13 @@ title: Main
     <<damage {$hpLoseLow}>>
     <<uiSound Crash>>
     <<shake 1>>
--> [Grant Change] Lose {$hpLoseHigh} life, choose a card from the deck to transform into a rare card. #line:0786492
+-> [Grant Change] Lose {$hpLoseHigh} life, choose a card from the deck to transform into an uncommon card. #line:0786492
     <<lPlayerName>>
     "Well... anything is fine I guess?" #line:0122e22
     <<lEnemyName Eternity>>
     "Alright~ Behold my Holy Scale Powder!" #line:01a7f1c
     <<varLine desc3>>
-    Transform a card into a rare card #line:00eb35b
+    Transform a card into an uncommon card #line:00eb35b
     <<removeDeckCard {escape($desc3)}>>
     <<gainCards {$card1}>>
     <<crossfadeAdventureImage "4" 0.2>>

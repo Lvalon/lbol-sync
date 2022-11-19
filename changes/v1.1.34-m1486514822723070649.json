@@ -1,0 +1,392 @@
+{
+  "version": "1.1.34",
+  "build": "",
+  "previous": "v1.1.34-m5142299209192659587",
+  "entities": {
+    "Card": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "ExilePotion": {
+          "loc.en.Description": [
+            "|Exile| up to {Value1} |Misfortune| or |Status| {Value1:plural one='card' other='cards'} from the draw pile. Add that many |Unstable Potions| to the discard pile.",
+            "|Exile| up to {Value1} |Misfortune| or Status {Value1:plural one='card' other='cards'} from the draw pile. Add that many |Unstable Potions| to the discard pile."
+          ],
+          "loc.en.UpgradedDescription": [
+            "|Exile| up to {Value1} |Misfortune| or |Status| {Value1:plural one='card' other='cards'} from the draw pile and/or the hand. Add that many |Unstable Potions| to the discard pile.",
+            "|Exile| up to {Value1} |Misfortune| or Status {Value1:plural one='card' other='cards'} from the draw pile and/or the hand. Add that many |Unstable Potions| to the discard pile."
+          ]
+        },
+        "YuetuInvincible": {
+          "loc.ru.Description": [
+            "Даёт |Безупречность| на {Value1} раунда.\nОтнимает {Value2} |Духовности|.",
+            "Даёт |Безупречность| на {Value1} хода.\nОтнимает {Value2} |Духовности|."
+          ]
+        },
+        "MeihongFire": {
+          "loc.en.Description": [
+            "At the end of {PlayerName}'s turn and whenever a |Misfortune| or |Status| card is drawn, deal {Value1} damage to each enemy.",
+            "At the end of {PlayerName}'s turn and whenever a |Misfortune| or Status card is drawn, deal {Value1} damage to each enemy."
+          ]
+        },
+        "RinDraw": {
+          "loc.en.Description": [
+            "Whenever a |Status| card is drawn, draw {Value1:plural one='% card' other='% cards'}.",
+            "Whenever a Status card is drawn, draw {Value1:plural one='% card' other='% cards'}."
+          ]
+        },
+        "Zhulianshen": {
+          "loc.en.Description": [
+            "Gain {Block} |Block|.\nPrevent the next {Value1} |Status| cards that would be added to the deck and |exile| them instead.",
+            "Gain {Block} |Block|.\nPrevent the next {Value1} Status cards that would be added to the deck and |exile| them instead."
+          ]
+        }
+      }
+    },
+    "Common": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "MessageDialog": {
+          "loc.en.GameRunSaveDiscarded": [
+            "Due to update, the last game run has been discarded",
+            "As the game was updated, the latest run has been discarded."
+          ],
+          "loc.en.GameRunSaveDiscardedSubText": [
+            "Player profile is not affected by this",
+            "Your player profile is not affected by this"
+          ]
+        },
+        "GameResult": {
+          "loc.en.TrueEnd": [
+            "Perfectly Solve",
+            "Solve the incident perfectly."
+          ]
+        }
+      }
+    },
+    "Exhibit": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "PiaoliangPanzi": {
+          "loc.en.Description": [
+            "Adds {BaseMana} to the mana base.\nAt the start of {PlayerName}'s first turn each combat, upgrade {Value1} random cards in the hand until end of combat.",
+            "Adds {BaseMana} to the mana base.\nAt the start of {PlayerName}'s first turn each combat, upgrade {Value1} random cards in the hand until the end of combat."
+          ]
+        },
+        "LouguanJian": {
+          "loc.en.Description": [
+            "After {PlayerName} deals attack damage, apply {Value1} |Lock On| to the target(s).",
+            "After {PlayerName} deals unblocked attack damage, apply {Value1} |Lock On| to the target(s)."
+          ]
+        },
+        "Xiangrikui": {
+          "loc.en.Description": [
+            "This |Exhibit|'s counter increments at the start of your turn. When it increments to a number between {Value2} and {Value3} |d:(inclusive)|, add {Mana}. Otherwise, when it increments to {Value1}, reset it to 0.",
+            "Every {Value1} turns, at the start of turns {Value2} through {Value3}, gain {Mana}."
+          ],
+          "loc.ru.Description": [
+            "Счетчик этого |Экспоната| увеличивается в начале вашего хода. Когда он увеличится до числа между {Value2} и {Value3} |d:(включительно)|, даёт {Mana}. В противном случае, когда он увеличится до {Value1}, сбросьте его до нуля.",
+            "Даёт {Mana}, каждый {Value1} ход, если текущий ход находится между {Value2} и {Value3}, ."
+          ]
+        },
+        "LinghunBaoshi": {
+          "loc.en.Description": [
+            "At the start of the next combat, gain {Mana}.\n|Recharges when {PlayerName} visits a Gap.|",
+            "After visiting a Gap, at the start of the next combat, gain {Mana}."
+          ]
+        },
+        "TiangouYuyi": {
+          "loc.en.Description": [
+            "{PlayerName} may ignore paths when choosing the next level up to {Counter} times.",
+            "{PlayerName} may ignore paths when choosing the next level, up to {Counter} times."
+          ]
+        },
+        "WeifengHuban": {
+          "loc.en.Description": [
+            "Defeated enemies grant between {Value1} to {Value2} additional <sprite=\"Point\" name=\"Power\"> |d:(inclusive; in addition to <sprite=\"Point\" name=\"Power\"> gained normally)|.",
+            "Defeated enemies drop between {Value1} to {Value2} more <sprite=\"Point\" name=\"Power\">."
+          ]
+        },
+        "SongjingMuyu": {
+          "loc.en.Description": [
+            "At the start of each Boss combat, gain life equal to the number of cards in the library.",
+            "At the start of each Boss combat, {PlayerName} gains life equal to the number of cards in the library."
+          ]
+        },
+        "Saiqianxiang": {
+          "loc.en.Description": [
+            "Unlocks a new option at Gaps.\nYou can gain {Value1} <sprite=\"Point\" name=\"Gold\"> at a Gap.",
+            "Unlocks the ability to |Fundraise| at Gaps, granting {Value1} <sprite=\"Point\" name=\"Gold\">."
+          ]
+        },
+        "Tnt": {
+          "loc.en.Description": [
+            "At the start of {PlayerName}'s {Value1}th turn each combat, deal {Value2} damage to each enemy.",
+            "At the start of {PlayerName}'s {Value1:plural one='1st' two='2nd' few='3rd' other='%th'} turn each combat, deal {Value2} damage to each enemy."
+          ]
+        },
+        "Shaoyao": {
+          "loc.en.Description": [
+            "Whenever you spend {Value1} {Mana} in a combat, gain {Value2} life.",
+            "Whenever {Value1} {Mana} is spent, gain {Value2} life. Then, reduce this recovery by 1 until end of combat."
+          ]
+        },
+        "Bingkuai": {
+          "loc.en.Description": [
+            "Whenever {Value1} {Mana} is spent in a combat, gain {Value2} |Barrier|.",
+            "Whenever {Value1} {Mana} is spent, gain {Value2} |Barrier|. Resets at the end of combat."
+          ]
+        },
+        "HeijiaoChangpian": {
+          "loc.en.Description": [
+            "Whenever {Value1} {Mana} is spent in a combat, gain {Value2} random mana.",
+            "Whenever {Value1} {Mana} is spent, gain {Value2} random mana. Resets at end of combat."
+          ]
+        },
+        "JingwanMudan": {
+          "loc.en.Description": [
+            "Whenever {Value1} {Mana} is spent in a combat, deal {Value2} damage to each enemy.",
+            "Whenever {Value1} {Mana} is spent, deal {Value2} damage to each enemy. Resets at end of combat."
+          ]
+        },
+        "Shuye": {
+          "loc.en.Description": [
+            "Whenever {Value1} {Mana} is spent in a combat, gain {Value2} |Graze|.",
+            "Whenever {Value1} {Mana} is spent, gain {Value2} |Graze|. Resets at end of combat."
+          ]
+        },
+        "TangSan": {
+          "loc.en.Description": [
+            "At the start of combat, gain {Value1} |Block| and |Upgrade| {Value2:plural one='% random card' other='% random cards'} in the hand until end of combat.",
+            "At the start of {PlayerName}'s first turn each combat, gain {Value1} |Block| and |Upgrade| {Value2:plural one='% random card' other='% random cards'} in the hand until end of combat."
+          ]
+        },
+        "TiangouMuji": {
+          "loc.en.Description": [
+            "At the start of combat, gain {Value1} |Firepower|.",
+            "At the start of combat, {PlayerName} gains {Value1} |Firepower|."
+          ]
+        },
+        "TiangouRongqiu": {
+          "loc.en.Description": [
+            "At the start of combat, gain {Value1} |Spirit|.",
+            "At the start of combat, {PlayerName} gains {Value1} |Spirit|."
+          ]
+        },
+        "TiangouShanzi": {
+          "loc.en.Description": [
+            "At the start of combat, gain {Value1} |Graze|.",
+            "At the start of {PlayerName}'s first turn each combat, gain {Value1} |Graze|."
+          ]
+        },
+        "TiangouShouji": {
+          "loc.en.Description": [
+            "At the start of combat, draw additional {Value1} cards.",
+            "At the start of {PlayerName}'s first turn each combat, draw additional {Value1} cards."
+          ]
+        },
+        "ShenmiPifeng": {
+          "loc.en.Description": [
+            "At the end of each turn, gain {Value1} |Block| for each card in the hand |d:(before discarding)|.",
+            "At the end of {PlayerName}'s turn, gain {Value1} |Block| for each card in the hand."
+          ]
+        },
+        "ChuRenou": {
+          "loc.en.Description": [
+            "Negate the next {Counter} times a |Misfortune| would be added to the library.",
+            "Negate the next {InitialCounter} |Misfortunes| added to the library.\n{Counter} time{Counter:plural one='' other='s'} left."
+          ]
+        }
+      }
+    },
+    "GapOption": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "DrinkTea": {
+          "loc.en.AdditionalPower": [
+            "Also gain {AdditionalPower} <sprite=\"Point\" icon=\"Power\">.",
+            "Also gain {AdditionalPower} <sprite=\"Point\" name=\"Power\">."
+          ]
+        },
+        "GetMoney": {
+          "loc.en.Description": [
+            "Gain {Value} <sprite=\"Point\" icon=\"Gold\">.",
+            "Gain {Value} <sprite=\"Point\" name=\"Gold\">."
+          ],
+          "loc.en.Name": [
+            "Collect",
+            "Fundraise"
+          ]
+        }
+      }
+    },
+    "Intention": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "AddCardIntention": {
+          "loc.en.Description": [
+            "This enemy intends to conjure |Status| cards into the draw and/or discard pile(s).",
+            "This enemy intends to add Status cards to the draw and/or discard pile(s)."
+          ]
+        }
+      }
+    },
+    "StatusEffect": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "PrivateSquare": {
+          "loc.en.Name": [
+            "Silver Lock",
+            "Silver Lockdown"
+          ]
+        },
+        "LouguanJianSe": {
+          "loc.en.Description": [
+            "{OwnerName}'s attacks apply {Level} |Lock On| to the target.",
+            "{OwnerName}'s unblocked attacks apply {Level} |Lock On| to the target."
+          ]
+        },
+        "LongLight": {
+          "loc.en.Description": [
+            "{OwnerName} shines like a star! Her |Status| cards are more powerful.",
+            "{OwnerName} shines like a star! Her Status cards are more powerful."
+          ]
+        },
+        "MadokaBowSe": {
+          "loc.en.Description": [
+            "At the end of {OwnerName}'s turn, add {Level} random |Status| cards to the draw pile.\n|d:(Adds more potent cards at higher difficulties.)|",
+            "At the end of {OwnerName}'s turn, add {Level} random Status cards to the draw pile.\n|d:(Adds more potent cards at higher difficulties.)|"
+          ]
+        },
+        "LearnAstrologySe": {
+          "loc.en.Brief": [
+            "At the start of {PlayerName}'s turn, if there's less than this many |Astrology| in the hand, conjure them into the hand until there are that many.",
+            "At the start of {PlayerName}'s turn, if there's less than this many |Astrology| in the hand, add them to the hand until there are that many."
+          ],
+          "loc.en.Description": [
+            "At the start of {PlayerName}'s turn, if there are {Level:plural one='no' other='less than %'} |Astrology| in the hand, conjure {Level:plural one='a |Astrology| into' other='|Astrologies|'} into the hand{Level:plural one='.' other=' until there are %.'}",
+            "At the start of {PlayerName}'s turn, if there are {Level:plural one='no' other='less than %'} |Astrology| in the hand, add {Level:plural one='a |Astrology| into' other='|Astrologies|'} to the hand{Level:plural one='.' other=' until there are %.'}"
+          ]
+        },
+        "SakuyaKillerSe": {
+          "loc.en.Brief": [
+            "At the end of {PlayerName}'s turn and whenever an enemy is defeated, conjure |Throwing Knives| into the draw pile.",
+            "At the end of {PlayerName}'s turn and whenever an enemy is defeated, add |Throwing Knives| to the draw pile."
+          ],
+          "loc.en.Description": [
+            "At the end of {PlayerName}'s turn and whenever an enemy is defeated, conjure |{Level:plural one='% Throwing Knife' other='% Throwing Knives'}| into the draw pile.",
+            "At the end of {PlayerName}'s turn and whenever an enemy is defeated, add |{Level:plural one='% Throwing Knife' other='% Throwing Knives'}| to the draw pile."
+          ]
+        },
+        "YonglinCardSe": {
+          "loc.en.Brief": [
+            "When {PlayerName} plays their first card each turn, conjure copies of that card into the hand. They |temporarily cost| {Mana} and have |Exile| and |Ethereal|.",
+            "When {PlayerName} plays their first card each turn, add copies of that card to the hand. They |temporarily cost| {Mana} and have |Exile| and |Ethereal|."
+          ],
+          "loc.en.Description": [
+            "When {PlayerName} plays their first card each turn, conjure {Level:plural one='a copy' other='% copies'} of that card into the hand. {Level:plural one='It |temporarily costs|' other='They |temporarily cost|' {Mana} and {Level:plural one='has' other='have'} |Exile| and |Ethereal|.",
+            "When {PlayerName} plays their first card each turn, add {Level:plural one='a copy' other='% copies'} of that card to the hand. {Level:plural one='It |temporarily costs|' other='They |temporarily cost|' {Mana} and {Level:plural one='has' other='have'} |Exile| and |Ethereal|."
+          ]
+        },
+        "GrimoireStudySe": {
+          "loc.en.Brief": [
+            "At the end of {OwnerName}'s turn, conjure a |Rainbow| into the hand.",
+            "At the end of {OwnerName}'s turn, add a |Rainbow| to the hand."
+          ],
+          "loc.en.Description": [
+            "At the end of {OwnerName}'s turn, conjure a |Rainbow| into the hand.",
+            "At the end of {OwnerName}'s turn, add a |Rainbow| to the hand."
+          ]
+        },
+        "MeihongFireSe": {
+          "loc.en.Brief": [
+            "At the end of {PlayerName}'s turn and whenever a |Misfortune| or |Status| card is drawn, deal damage to each enemy.",
+            "At the end of {PlayerName}'s turn and whenever a |Misfortune| or Status card is drawn, deal damage to each enemy."
+          ],
+          "loc.en.Description": [
+            "At the end of {PlayerName}'s turn and whenever a |Misfortune| or |Status| card is drawn, deal {Level} damage to each enemy.",
+            "At the end of {PlayerName}'s turn and whenever a |Misfortune| or Status card is drawn, deal {Level} damage to each enemy."
+          ]
+        },
+        "RinDrawSe": {
+          "loc.en.Brief": [
+            "Whenever a |Status| card is drawn, draw cards.",
+            "Whenever a Status card is drawn, draw cards."
+          ],
+          "loc.en.Description": [
+            "Whenever a |Status| card is drawn, draw {Level:plural one='% card' other='% cards'}.",
+            "Whenever a Status card is drawn, draw {Level:plural one='% card' other='% cards'}."
+          ]
+        }
+      }
+    },
+    "UltimateSkill": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "MarisaUltB": {
+          "loc.en.Description": [
+            "Deal {Damage} damage. |Accurate|\nConjure {Value1:plural one='% |Unstable Potion|' other='% |Unstable Potions|'} into the draw pile.",
+            "Deal {Damage} damage. |Accurate|\nAdd {Value1:plural one='% |Unstable Potion|' other='% |Unstable Potions|'} to the draw pile."
+          ]
+        },
+        "SakuyaUltW": {
+          "loc.en.Description": [
+            "Deal {Damage} damage. |Accurate|\nConjure |{Value1:plural one='% Throwing Knife' other='% Throwing Knives'}| into the hand.",
+            "Deal {Damage} damage. |Accurate|\nAdd |{Value1:plural one='% Throwing Knife' other='% Throwing Knives'}| to the hand."
+          ]
+        }
+      }
+    }
+  },
+  "files": {
+    "added": [],
+    "changed": [
+      "card/Indiscriminate Ignition+.webp",
+      "card/Indiscriminate Ignition.webp",
+      "card/Mountain God's Rope+.webp",
+      "card/Mountain God's Rope.webp",
+      "card/Spirit Assignment+.webp",
+      "card/Spirit Assignment.webp",
+      "card/Waste Utilization+.webp",
+      "card/Waste Utilization.webp",
+      "dialogue/Adventure/EternityAscension.yarn",
+      "dialogue/Adventure/RemiliaMeet.yarn",
+      "dialogue/Adventure/SatoriCounseling.yarn",
+      "dialogue/Adventure/WatatsukiPurify.yarn",
+      "dialogue/Adventure/YoumuDelivery.yarn",
+      "dialogue/SelectOpponent.yarn",
+      "dialogue/YukariProvide.yarn",
+      "loc/en/Card.yaml",
+      "loc/en/Common.yaml",
+      "loc/en/Dialogs/Adventure/EternityAscension.yaml",
+      "loc/en/Dialogs/Adventure/SatoriCounseling.yaml",
+      "loc/en/Dialogs/Adventure/WatatsukiPurify.yaml",
+      "loc/en/Dialogs/Adventure/YoumuDelivery.yaml",
+      "loc/en/Dialogs/SelectOpponent.yaml",
+      "loc/en/Dialogs/YukariProvide.yaml",
+      "loc/en/Exhibit.yaml",
+      "loc/en/GapOption.yaml",
+      "loc/en/Intention.yaml",
+      "loc/en/StatusEffect.yaml",
+      "loc/en/UltimateSkill.yaml",
+      "loc/ru/Card.yaml",
+      "loc/ru/Dialogs/Adventure/EternityAscension.yaml",
+      "loc/ru/Dialogs/Adventure/JunkoColorless.yaml",
+      "loc/ru/Dialogs/Adventure/PatchouliPhilosophy.yaml",
+      "loc/ru/Dialogs/Adventure/RingoEmp.yaml",
+      "loc/ru/Dialogs/Adventure/Supply.yaml",
+      "loc/ru/Dialogs/Adventure/YoumuDelivery.yaml",
+      "loc/ru/Exhibit.yaml",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/RecordRow.cs",
+      "src/LBoL.Presentation/LBoL.Presentation/ResolutionHelper.cs"
+    ],
+    "removed": [],
+    "renamed": []
+  }
+}

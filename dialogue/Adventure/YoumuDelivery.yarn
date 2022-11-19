@@ -11,41 +11,41 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Youmu>>
 <<lEnemyName Youmu>>
-"Yuyuko-sama wanted to taste a cuisine she had never tasted before. I was very unconfident, so I prepared two......" #line:047fc02
+"Yuyuko-sama wanted to try a cuisine she had never tasted before. I'm not very confident, so I prepared two..." #line:047fc02
 <<lEnemyName Youmu>>
-"Miss {getPlayerShortName()}, can you take a bite before I delivering them to Yuyuko-sama?" #line:0577ef3
+"Miss {getPlayerShortName()}, could you do a taste-test for me before I deliver them to Yuyuko-sama?" #line:0577ef3
 <<optionRandomCard 1 {$tuanziCard} true>>
 <<optionExhibit 2 {$bing}>>
 <<optionCard 2 {$hunger}>>
--> 【Iced Tricolor Dango】Transform one card into an upgraded multicolor card. #line:0ea45c4
+-> [Iced Tricolor Dango] Transform one card into an upgraded multicolor card. #line:0ea45c4
     <<uiSound Bamuman>>
     <<crossfadeAdventureImage "Eat1" 0.2>>
     <<lPlayerName>>
-    "Let me have a dango."\n(Fluffy glutinous rice wrapped with sweet and sour cream and fruit pieces, such an innovative combination-) #line:07b91f2
+    "Let me have a dango."\n(Fluffy glutinous rice wrapped with sweet and sour cream fused with fruit pieces, what an innovative combination...) #line:07b91f2
     <<varLine desc1>>
-    Transform one card into an upgraded multicolor card. #line:00eb35b
+    Transform one card into an upgraded multicolor card #line:00eb35b
     <<morphDeckCard {escape($desc1)}>>
     <<gainTuanzi>>
     <<lPlayerName>>
-    "I think this dango......represents the future direction of dango development!" #line:0dfa68e
+    "I think this dango... represents the future of all dango!" #line:0dfa68e
     <<lEnemyName Youmu>>
-    "Thanks for your compliment~" #line:0598cdd
--> 【Sardinia Mooncake】Gain exhibit |{getExhibitName($bing)}|, and |Misfortune:| |{getCardName($hunger)}|. #line:0d7cfde
+    "Thanks for the compliment~" #line:0598cdd
+-> [Sardinia Mooncake] Gain exhibit |{getExhibitName($bing)}|, and |Misfortune:| |{getCardName($hunger)}|. #line:0d7cfde
     <<lPlayerName>>
-    "Handpicked fine beef mixed with......dango? What kind of cuisine is this? I've never seen it before." #line:0528906
+    "Fine beef mixed with... dango? What kind of dish is this? I've never seen it before." #line:0528906
     <<lEnemyName Youmu>>
-    "I call it 'Sardinia Mooncake'. It's surely practical to innovate a cuisine from a exotic perspective. Please have a try." #line:035f569
+    "I call it the 'Sardinia Mooncake'. Innovative dishes are best done with exotic dishes after all. Please give it a try." #line:035f569
     <<uiSound Bamuman>>
     <<crossfadeAdventureImage "Eat2" 0.2>>
     <<lPlayerName>>
-    "Wow, what can I say, it's just amazing~"\n(Rather than letting Yuyuko enjoy all them, I'd rather have them all......) #line:0815d2b
+    "Uwah, it's super delicious~"\n(Rather than let Yuyuko have it, how about I...) #line:0815d2b
     <<crossfadeAdventureImage "Run" 0.2>>
     <<uiSound Run>>
-    {getPlayerShortName()} grabs the "Sardinian Mooncake" and flees the scene at speed! #line:0661ea5
+    {getPlayerShortName()} grabs the Sardinian Mooncake and flees at breakneck speed! #line:0661ea5
     <<gainExhibit {$bing}>>
     <<lEnemyName Youmu>>
-    "Stop right there! Help! There is a robbery-" #line:03a8a3c
-    {getPlayerShortName()} feels the resentment of Yuyuko who hasn't eaten the "Sardinian mooncake" ...… #line:008037e
+    "Hey! Stop right there! Someone help, there's a robbery!!!!!" #line:03a8a3c
+    {getPlayerShortName()} feels the resentment of Yuyuko who didn't get to eat the Sardinian mooncake… #line:008037e
     <<gainCards {$hunger}>>
     <<tagYoumuMooncake>>
 ===

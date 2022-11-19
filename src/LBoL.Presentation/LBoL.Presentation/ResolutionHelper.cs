@@ -5,8 +5,6 @@ namespace LBoL.Presentation;
 
 public static class ResolutionHelper
 {
-	private static readonly Vector2Int Aspect = new Vector2Int(16, 9);
-
 	private static readonly List<Vector2Int> _resolutions = new List<Vector2Int>
 	{
 		new Vector2Int(640, 360),
@@ -23,7 +21,7 @@ public static class ResolutionHelper
 
 	public static bool IsValidAspect(Vector2Int size)
 	{
-		return size.x * Aspect.y == size.y * Aspect.x;
+		return _resolutions.Contains(size);
 	}
 
 	public static IReadOnlyList<Vector2Int> GetAvailableResolutions()
