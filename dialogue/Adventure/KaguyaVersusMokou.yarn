@@ -14,7 +14,7 @@ title: Main
 "'Game Girl Advance' is the best portable console! I won't let you to bad-mouth 'Nentendo'!" #line:04ceb26
 <<enemyTitle Mokou>>
 <<lEnemyName Mokou>>
-"A company that can't even understand the concept of the 'mediaverse'? It's as lousy as your exhibition!" #line:06b80ce
+"A company that can't even understand the concept of the 'mediaverse'? It's as lousy as your exposition!" #line:06b80ce
 <<lPlayerName>>
 (I have no idea what they're fighting over, but if they continue to fight the thief might use the chaos to get away.) #line:0bc6368
 <<optionExhibit 1 {$jingesiYushou}>>
@@ -31,7 +31,7 @@ title: Main
         "Stop it, please! Milady also likes to play 'Scarletvania: Symphony of the Devil' on that console!" #line:093aa03
     <<else>>
         <<lPlayerName>>
-        "Don't fight anymore! Rinnosuke once said that 'Nentendo' is a recognized 'Villiage Master'!" #line:02e8c97
+        "Don't fight anymore! I heard Nentendo has a strategy game about fire!" #line:02e8c97
     <<endif>>
     <<uiSound KaguyaMokou>>
     <<shake 3>>
@@ -39,10 +39,10 @@ title: Main
     <<damage {$hpLose}>>
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Mokou>>
-    "Tch,  stop being nosy, {getPlayerShortName()}" #line:0921fbf
+    "Tch, stop being nosy, {getPlayerShortName()}" #line:0921fbf
     <<lEnemyName Kaguya>>
     "Miss {getPlayerShortName()}, please accept this as a token of my appreciation! I'm counting on you to solve the incident." #line:0219773
-    -> 【Continue】 #line:09d8d02
+    -> [Continue] #line:09d8d02
         <<gainExhibit {$jingesiYushou}>>
 -> [Help Mokou] Lose {$hpLoseLow} life, gain exhibit |{getExhibitName($dahuoji)}| #line:0d3703c
     <<if getPlayerId() == "Reimu">>
@@ -73,7 +73,7 @@ title: Main
     <<lEnemyName Kaguya>>
     "You say that, but why did you ask me 'are the game consoles Rinnosuke bought exhibited?' then?" #line:0677c42
     <<lEnemyName Mokou>>
-    "I just came to see if your exhibition is as good as you claim! Turns out it's just as bad as I imagined!" #line:0a72879
+    "I just came to see if your exposition is as good as you claim! Turns out it's just as bad as I imagined!" #line:0a72879
     <<lPlayerName>>
     "I'll just leave them alone..." #line:01185cd
 ===

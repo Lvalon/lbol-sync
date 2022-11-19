@@ -97,6 +97,7 @@ public static class ConfigDataManager
 		PlayerUnitConfig.Reload();
 		UltimateSkillConfig.Reload();
 		EnemyUnitConfig.Reload();
+		DollConfig.Reload();
 		LibraryClassConfig.Reload();
 		EnemyGroupConfig.Reload();
 		UnitModelConfig.Reload();

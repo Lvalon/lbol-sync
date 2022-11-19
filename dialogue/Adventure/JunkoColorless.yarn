@@ -8,12 +8,12 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Junko>>
 <<lEnemyName Junko>>
-"What an inefficient way to utilize these mana." #line:0252f89
+"Your way of utilizing mana is quite inefficient, I must say." #line:0252f89
 <<lEnemyName Junko>>
-"With my power of purification, I will assist you in controlling their power. #line:0632b2f
+"Allow me and my powers of purification to assist you in controlling them." #line:0632b2f
 <<varLine desc>>
-Select one base mana and convert it into two colorless mana. #line:0833aaf
--> 【Accept】{$desc} #line:0a3fe27
+Select one colored mana from the mana base and convert it into two colorless mana. #line:0833aaf
+-> [Accept] {$desc} #line:0a3fe27
     <<convert {escape($desc)}>>
     <<sfx MoonC>>
     <<if $color == "W">>
@@ -32,19 +32,19 @@ Select one base mana and convert it into two colorless mana. #line:0833aaf
         <<varLine colorName>>
         Green #line:0fb192d
     <<endif>>
-    {getPlayerName()} feels her mana of [select value={$colorName} W="White" U="Blue" B="Black" R="Red" G="Green" /] has been purified. #line:04cb1b4
--> 【Refuse】Nothing happens. #line:04e31e3
+    {getPlayerName()} feels her {$colorName} mana being purified. #line:04cb1b4
+-> [Refuse] Nothing happens. #line:04e31e3
     <<if getPlayerId() == "Reimu">>
         <<lPlayerName>>
-        "Not your business." #line:03adee5
+        "None of your business." #line:03adee5
     <<elseif getPlayerId() == "Marisa">>
         <<lPlayerName>>
-        "No, not a single bit of my mana should be missing." #line:0855211
+        "No, I refuse to give up a single bit of my mana." #line:0855211
     <<elseif getPlayerId() == "Sakuya">>
         <<lPlayerName>>
-        "I have enough colorless mana. Excuse me." #line:0069a4b
+        "I already have enough colorless mana. Excuse me." #line:0069a4b
     <<else>>
         <<lPlayerName>>
-        "Not your business." #line:00b8f03
+        "None of your business." #line:00b8f03
     <<endif>>
 ===

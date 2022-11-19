@@ -28,19 +28,19 @@ title: Main
 HasSeenBag #line:0cd13d8
 <<if $FlagA>>
     <<varLine optionA>>
-    【This】Gain |{getExhibitName($exhibitA)}|. #line:0ddbdec
+    [This] Gain |{getExhibitName($exhibitA)}|. #line:0ddbdec
 <<else>>
     <<optionActive 1 false>>
     <<varLine optionA>>
-    【Invalid】All eligible exhibits have been acquired. #line:0ca5d45
+    [Invalid] All eligible exhibits have been acquired. #line:0ca5d45
 <<endif>>
 <<if $FlagB>>
     <<varLine optionB>>
-    【That】Gain |{getExhibitName($exhibitB)}|. #line:0a82591
+    [That] Gain |{getExhibitName($exhibitB)}|. #line:0a82591
 <<else>>
     <<optionActive 2 false>>
     <<varLine optionB>>
-    【Invalid】All eligible exhibits have been acquired. #line:06ab5aa
+    [Invalid] All eligible exhibits have been acquired. #line:06ab5aa
 <<endif>>
 <<enemyTitle Reisen>>
 <<if !hasGameRunFlag($hasSeenBag) && !$bothFlag>>
@@ -50,12 +50,12 @@ HasSeenBag #line:0cd13d8
     <<noWait>>
 <<endif>>
 <<lEnemyName Reisen>>
-"You've worked hard. Master asked me to bring some supplies for you." #line:032ca60
+"Thank you for your hard work. Master told me to provide you some supplies." #line:032ca60
 <<if !hasGameRunFlag($hasSeenBag)>>
     <<if $bothFlag>>
         <<noWait>>
         <<lEnemyName Reisen>>
-        "I see you can take one more exhibit with your handbag."\n(Good, save me from carrying exhibits that no one wants at all.) #line:072efd0
+        "Oh, your bag can still store another exhibit."\n(Good, now I don't have to haul these exhibits everywhere.) #line:072efd0
         <<setGameRunFlag {escape($hasSeenBag)}>>
     <<endif>>
 <<endif>>
@@ -65,25 +65,25 @@ HasSeenBag #line:0cd13d8
 <<optionExhibit 3 {$exhibitA}>>
 <<optionExhibit 3 {$exhibitB}>>
 <<varLine Yes1Dialogue>>
-"Ahaha."\n(Then why you are here?) #line:041b730
+"Ahaha."\n(Why do you think you're here?) #line:041b730
 <<varLine Yes2Dialogue>>
-"Well, I am unavailable as I am in some special circumstances."\n(Who would pay me for overtime?) #line:0c3ba74
+"Well, there are some special circumstances on my end."\n(Who'd pay me for overtime!) #line:0c3ba74
 <<varLine Yes3Dialogue>>
-"I have more important business to concern."\n(Such as cleaning the 'HappyCon' stick for the princess......) #line:0494427
+"I have more important matters to attend to."\n(Like cleaning the princess's HappyCons...) #line:0494427
 <<varLine Yes4Dialogue>>
-"About this, I've already send a team of moon rabbits on this."\n(Which is absolutely fake because they are all on their vacation and won't answer my phone.) #line:0b92ee1
+"Well, I already sent some rabbits to handle it."\n(That's a lie, they're all on vacation, and none of them will take my calls.) #line:0b92ee1
 <<varLine Yes5Dialogue>>
-"Haha, being busy lately."\n(For I am responsible for the sanitation of Eientei as the only middle manager......) #line:0191c2b
+"Haha, I'm a bit busy lately."\n(Why does Eientei's middle manager also have to work as the janitor...) #line:0191c2b
 <<varLine No1Dialogue>>
-"Indeed, that's a relief to have Miss {getPlayerShortName()} here."\n(Good indeed, less financial expenditure this quarter.) #line:0572e10
+"Indeed, it's a relief to have Miss {getPlayerShortName()} here."\n(Phew, we can reduce some of our expenses this quarter.) #line:0572e10
 <<varLine No2Dialogue>>
-"You're so reliable, {getPlayerShortName()}."\n(No salary and no travel expenses - a really reliable office lady huh.) #line:05fd0a6
+"You're so reliable, {getPlayerShortName()}."\n(No salary or travel expenses needed, what a great worker.) #line:05fd0a6
 <<varLine No3Dialogue>>
-"Hm, Eientei be will very happy to see you on board, {getPlayerShortName()}."\n(I will send you an offer when you find the Lost Branch!) #line:0b31f0d
+"Haha, Eientei be will very happy to see you on board, {getPlayerShortName()}."\n(I'll  send you an offer when you find the Lost Branch!) #line:0b31f0d
 <<varLine No4Dialogue>>
-"Miss {getPlayerShortName()} is really efficient."\n(I can use the undelivered exhibits to balance the account of the 'Circle Fit' princess recently purchased. ) #line:04cdec6
+"Miss {getPlayerShortName()} is really efficient."\n(I can use the undelivered exhibits to balance the account of the 'Circle Fit' the princess recently purchased. ) #line:04cdec6
 <<varLine No5Dialogue>>
-"Classic {getPlayerShortName()}, so professional!"\n(I need to hurry back home to watch the latest series 'Alice in Shanghai'!) #line:0b66fe1
+"Classic {getPlayerShortName()}, so professional!"\n(Hopefully I still have time to watch "Alice in Shanghai"!) #line:0b66fe1
 <<getDialogues>>
 -> {$optionA} #line:09e131e
     <<gainExhibit {$exhibitA}>>
@@ -91,11 +91,11 @@ HasSeenBag #line:0cd13d8
 -> {$optionB} #line:01ad76b
     <<gainExhibit {$exhibitB}>>
     <<jump Yes1>>
--> 【I Want It All】Gain both |{getExhibitName($exhibitA)}| and |{getExhibitName($exhibitB)}|. <<if $bothFlag>> #line:0671234
+-> [Gimme Both] Gain |{getExhibitName($exhibitA)}| and |{getExhibitName($exhibitB)}|. <<if $bothFlag>> #line:0671234
     <<gainExhibit {$exhibitA}>>
     <<gainExhibit {$exhibitB}>>
     <<jump Yes1>>
--> 【Leave】Nothing happens. #line:0e1d069
+-> [Leave] Nothing happens. #line:0e1d069
     <<jump No1>>
 ===
 
@@ -108,13 +108,13 @@ title: Yes1
 <<endif>>
 <<if getPlayerId() == "Reimu">>
     <<lPlayerName>>
-    "Thanks a lot. But why won't you get the culprit yourself?" #line:006b66b
+    "Thanks a lot. But why aren't you going after the culprit yourself?" #line:006b66b
 <<elseif getPlayerId() == "Marisa">>
     <<lPlayerName>>
-    "Woooyeah, collection grows~But aren't you more capable to solve this incident with that many exhibits?" #line:036a534
+    "Yeah, more exhibits! Though shouldn't you be even stronger since you have so many exhibits?" #line:036a534
 <<elseif getPlayerId() == "Sakuya">>
     <<lPlayerName>>
-    "Good work, Miss Reisen. Will you join me in capturing the culprit?" #line:055861b
+    "Thank you, Miss Reisen. Would you like to pursue the culprit with me?" #line:055861b
 <<endif>>
 <<wait 0.2>>
 <<crossfadeAdventureImage "/FaceYes1" 0.2 2>>
@@ -132,7 +132,7 @@ title: No1
     <<setAdventureImage "/FaceNo1" 3 0.0>>
 <<endif>>
 <<lPlayerName>>
-"No need, it's a piece of cake." #line:005e158
+"No need, for me it's a piece of cake." #line:005e158
 <<wait 0.2>>
 <<crossfadeAdventureImage "/FaceNo1" 0.2 2>>
 <<lEnemyName Reisen>>

@@ -86,6 +86,8 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 
 	private readonly List<RewardWidget> _rewardWidgets = new List<RewardWidget>();
 
+	private bool _isGainingExhibit;
+
 	private CardWidget _bufferedCardWidget;
 
 	private const float XStart = -2300f;
@@ -158,7 +160,7 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 		UiManager.GetPanel<VnPanel>().SetNextButton(active: false);
 		nextButton.gameObject.SetActive(value: true);
 		specialBg.gameObject.SetActive(value: true);
-		yield return new WaitUntil(() => !gameObject.activeSelf || _rewardWidgets.Count == 0);
+		yield return new WaitUntil(() => !gameObject.activeSelf || (_rewardWidgets.Count == 0 && !_isGainingExhibit));
 		if (gameObject.activeSelf)
 		{
 			Hide();
@@ -234,18 +236,25 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 		}
 		ResetAllPositions(approaching: false);
 		bg.transform.DOScaleY(1f, 0.2f).From(0.7f).SetUpdate(isIndependentUpdate: true);
-		GetComponent<CanvasGroup>().DOFade(1f, 0.2f).From(0f).SetUpdate(isIndependentUpdate: true);
+		CanvasGroup component = GetComponent<CanvasGroup>();
+		component.interactable = true;
+		component.DOFade(1f, 0.2f).From(0f).SetUpdate(isIndependentUpdate: true);
+		_isGainingExhibit = false;
 		RewardVisible = true;
 		CardVisible = false;
 	}
 
 	private IEnumerator CoGainExhibit(Exhibit rewardExhibit, int indexOf)
 	{
-		return GameRun.GainExhibitRunner(rewardExhibit, triggerVisual: true, new VisualSourceData
+		_isGainingExhibit = true;
+		GetComponent<CanvasGroup>().interactable = false;
+		yield return GameRun.GainExhibitRunner(rewardExhibit, triggerVisual: true, new VisualSourceData
 		{
 			SourceType = VisualSourceType.Reward,
 			Index = indexOf
 		});
+		GetComponent<CanvasGroup>().interactable = true;
+		_isGainingExhibit = false;
 	}
 
 	protected override void OnHided()

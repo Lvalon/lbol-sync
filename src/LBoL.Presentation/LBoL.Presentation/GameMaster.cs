@@ -1083,7 +1083,8 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		}
 		if (stats.Bosses.Count > 0)
 		{
-			if (stats.PerfectBoss == stats.Bosses.Count)
+			int num5 = Math.Max(gameRun.Stages.Count((Stage s) => !s.IsTrueEndFinalStage), stats.Bosses.Count);
+			if (stats.PerfectBoss == num5)
 			{
 				AddStatData("PerfectBossAll");
 			}
@@ -1153,10 +1154,10 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		}
 		if (resultType != GameResultType.Failure)
 		{
-			int num5 = PuzzleFlags.EnumerateComponents(gameRun.Puzzles).Count();
-			if (num5 > 0)
+			int num6 = PuzzleFlags.EnumerateComponents(gameRun.Puzzles).Count();
+			if (num6 > 0)
 			{
-				AddCountableStatData("Puzzles", num5);
+				AddCountableStatData("Puzzles", num6);
 			}
 		}
 		int? tempDebugExp = TempDebugExp;
@@ -1172,7 +1173,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		{
 			debugExp = 0;
 		}
-		float num6 = gameRun.Difficulty switch
+		float num7 = gameRun.Difficulty switch
 		{
 			GameDifficulty.Easy => 0.75f, 
 			GameDifficulty.Normal => 1f, 
@@ -1180,26 +1181,26 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 			GameDifficulty.Lunatic => 1.5f, 
 			_ => throw new ArgumentOutOfRangeException(), 
 		};
-		bluePoint = ((float)bluePoint * num6).RoundToInt(MidpointRounding.AwayFromZero);
+		bluePoint = ((float)bluePoint * num7).RoundToInt(MidpointRounding.AwayFromZero);
 		return new GameStatisticData
 		{
 			BluePoint = bluePoint,
 			ScoreDatas = scoreData,
-			DifficultyMultipler = num6,
+			DifficultyMultipler = num7,
 			DebugExp = debugExp
 		};
-		void AddCountableStatData(string id, int num8)
+		void AddCountableStatData(string id, int num9)
 		{
-			int? num7 = BluePointConfig.FromId(id)?.BluePoint;
-			if (num7.HasValue)
+			int? num8 = BluePointConfig.FromId(id)?.BluePoint;
+			if (num8.HasValue)
 			{
-				int valueOrDefault2 = num7.GetValueOrDefault();
-				bluePoint += num8 * valueOrDefault2;
+				int valueOrDefault2 = num8.GetValueOrDefault();
+				bluePoint += num9 * valueOrDefault2;
 				scoreData.Add(new ScoreData
 				{
 					Id = id,
-					Num = num8,
-					TotalBluePoint = num8 * valueOrDefault2
+					Num = num9,
+					TotalBluePoint = num9 * valueOrDefault2
 				});
 			}
 			else
@@ -1209,10 +1210,10 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		}
 		void AddStatData(string id)
 		{
-			int? num7 = BluePointConfig.FromId(id)?.BluePoint;
-			if (num7.HasValue)
+			int? num8 = BluePointConfig.FromId(id)?.BluePoint;
+			if (num8.HasValue)
 			{
-				int valueOrDefault2 = num7.GetValueOrDefault();
+				int valueOrDefault2 = num8.GetValueOrDefault();
 				bluePoint += valueOrDefault2;
 				scoreData.Add(new ScoreData
 				{

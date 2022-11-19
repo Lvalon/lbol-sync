@@ -42,51 +42,51 @@ Nameless Presence #line:01bf833
 <<enemyTitle Keine>>
 <<uiSound Applaud>>
 <<lEnemyName Keine>>
-"Welcome to the 'Who Wants to Be an Electrical Tycoon' TV show, and let's welcome today's first challenger - {getPlayerShortName()}!" #line:09a7a08
+"Welcome to the 'Who Wants to Be an Electrical Tycoon' TV show! Let's welcome today's first challenger—{getPlayerShortName()}!" #line:09a7a08
 <<lPlayerName>>
-"Hm? But there doesn't seem to be anyone else?" #line:0fcfabf
+"Huh? I don't see anyone else here though?" #line:0fcfabf
 <<lEnemyName Keine>>
-"It doesn't matter! If you pay a sponsorship for Hieda Temple School, you can win the 'Three Household Treasures of the Outer World'! #line:0285d02
+"That doesn't matter! Just sponsor the Hieda Temple School and stand a chance to win one of the "Three Household Treasures of the Modern World!" #line:0285d02
 <<varLine question1Source>>
-【Mathematics Question】If you answer correctly you will win the exhibit |{getExhibitName($artifactA)}|. #line:0032bb0
+[Mathematics Question] Answer correctly to win |{getExhibitName($artifactA)}|. #line:0032bb0
 <<varLine question2Source>>
-【History Question】If you answer correctly you will win the exhibit |{getExhibitName($artifactB)}|. #line:008a879
+[History Question] Answer correctly to win |{getExhibitName($artifactB)}|. #line:008a879
 <<varLine question3Source>>
-【Engineering Question】If you answer correctly you will win the exhibit |{getExhibitName($artifactC)}|. #line:05bdc79
+[Engineering Question] Answer correctly to win|{getExhibitName($artifactC)}|. #line:05bdc79
 <<rollQuestions>>
 <<setJunko {escape($junkoTitle)}>>
 <<if hasMoney($payment)>>
     <<varLine option1>>
-    【Answer】Pay {$payment} <sprite="Point" name="Gold"> to choose a question to answer. #line:07b190b
+    [Answer] Pay {$payment} <sprite="Point" name="Gold"> and choose a question to answer. #line:07b190b
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
-    【Invalid】Insufficient <sprite="Point" name="Gold">. #line:0879803
+    [Invalid] Insufficient <sprite="Point" name="Gold">. #line:0879803
 <<endif>>
 -> {$option1} #line:00066ed
     <<if getPlayerId() == "Sakuya">>
         <<lPlayerName>>
-        "Well, I do think of getting some new appliances for the mansion." #line:035a058
+        "Very well, I was just thinking of adding some new appliances to the mansion." #line:035a058
     <<else>>
         <<lPlayerName>>
-        "Well, if the appliance is that good." #line:0537088
+        "If the prize is good enough... I do have some spare time." #line:0537088
     <<endif>>
     <<consumeMoney {$payment}>>
     <<if $stageNo == 1>>
         <<lEnemyName Keine>>
-        "Really a girl of culture! Now, here's the question-" #line:06dcb37
+        "We're eager to see your performance! Please answer the following question:" #line:06dcb37
     <<else>>
         <<lEnemyName Keine>>
-        "Really a girl of culture! Now, pick one of the questions-" #line:0c57268
+        "We're eager to see your performance! Please choose one of the following questions:" #line:0c57268
     <<endif>>
     <<jump Answer>>
--> 【Leave】Lose {$punishment} <sprite="Point" name="Power">. #line:0ee3db9
+-> [Leave] Lose {$punishment} <sprite="Point" name="Power">. #line:0ee3db9
     <<if getPlayerId() == "Sakuya">>
         <<lPlayerName>>
-        "Second thought. What the electrical appliances can do, the maids can do as well." #line:0b39cfd
+        "Now that I think about it, a maid could do everything these appliances do just fine." #line:0b39cfd
     <<else>>
         <<lPlayerName>>
-        "A bit over my budget......parents don't send their kids to Hieda Temple Schoool these days alright?" #line:0b38a73
+        "That's kinda expensive... not a lot of people go to Hieda Temple School anyhow right?" #line:0b38a73
     <<endif>>
     <<if $stageNo == 1>>
         <<crossfadeAdventureImage "/Human3" 0.2>>
@@ -96,12 +96,12 @@ Nameless Presence #line:01bf833
     <<uiSound Boo>>
     <<if getPlayerId() == "Sakuya">>
         <<lEnemyName Keine>>
-        "I don't know maids of the Scarlet Devil Mansion can transmit TV signals and refrigerate food?!" #line:053ed42
+        "Are you saying the Scarlet Devil Mansion's maids can play TV shows and provide cold air?!" #line:053ed42
     <<else>>
         <<lEnemyName Keine>>
-        "Do you want to fight with illiterate and unreasonable youkai in the future because you don't support education? #line:0045670
+        "Do you want to fight illiterate and unreasonable youkai in the future because you don't support education?" #line:0045670
         <<lPlayerName>>
-        "Sounds reasonable......" #line:0e14f32
+        "That's true..." #line:0e14f32
     <<endif>>
     <<losePower {$punishment}>>
 ===
@@ -157,7 +157,7 @@ title: MathQuestion
 title: HistoryQuestion
 ---
 <<lEnemyName Keine>>
-"|{$charToAsk}| you met is also known in Gensokyo as-?" #line:0ca7a30
+"|{$charToAsk}| whom you had met, is also known in Gensokyo as...?" #line:0ca7a30
 -> {$characterA} #line:0d56d39
     <<historyCheck 0>>
     <<jump HistoryFeedback>>
@@ -172,7 +172,7 @@ title: HistoryQuestion
 title: ApplianceQuestion
 ---
 <<lEnemyName Keine>>
-"Which of the following components is an important part of |{getExhibitName($artifactC)}|?" #line:09fb8b4
+"Which of the following components is an important part of a|{getExhibitName($artifactC)}|?" #line:09fb8b4
 -> Tuner #line:00336cb
     <<applianceCheck 0>>
     <<jump ApplianceFeedback>>
@@ -189,11 +189,11 @@ title: MathFeedback
 <<if $teacherCheck>>
     <<uiSound AnswerRight>>
     <<lEnemyName Keine>>
-    "Got it right! {getPlayerShortName()}'s math level is already at the Elementary level of Hieda Temple School! Please take this |{getExhibitName($artifactA)}|." #line:0f6d5c4
+    "Correct! {getPlayerShortName()}'s math is on the level of Hieda Temple Elementary School! Please accept this |{getExhibitName($artifactA)}|." #line:0f6d5c4
     <<gainExhibit {$artifactA}>>
     <<set $Didyouknow to $artifactANo>>
     <<lEnemyName Keine>>
-    "A bonus for {getPlayerShortName()}: an electrical tip~" #line:0b5bbe0
+    "As a bonus, here's some trivia about the {getPlayerShortName()}~" #line:0b5bbe0
     <<jump DidYouKnow>>
 <<else>>
     <<if $stageNo == 1>>
@@ -203,7 +203,7 @@ title: MathFeedback
     <<endif>>
     <<uiSound AnswerWrong>>
     <<lEnemyName Keine>>
-    "Nahhhh, {getPlayerShortName()}'s math level can only be on par with the fairies......" #line:0d8ff1f
+    "That's wrong! {getPlayerShortName()}'s math is only on par with the fairies..." #line:0d8ff1f
 <<endif>>
 ===
 
@@ -212,11 +212,11 @@ title: HistoryFeedback
 <<if $teacherCheck>>
     <<uiSound AnswerRight>>
     <<lEnemyName Keine>>
-    "Got it right! Good memory! Please take this |{getExhibitName($artifactB)}|." #line:07b6632
+    "That's right! Good memory! Please accept this |{getExhibitName($artifactB)}|." #line:07b6632
     <<gainExhibit {$artifactB}>>
     <<set $Didyouknow to $artifactBNo>>
     <<lEnemyName Keine>>
-    "A bonus for {getPlayerShortName()}: an electrical tip~" #line:011047b
+    "As a bonus, here's some trivia about the {getPlayerShortName()}~" #line:011047b
     <<jump DidYouKnow>>
 <<else>>
     <<if $stageNo == 1>>
@@ -226,7 +226,7 @@ title: HistoryFeedback
     <<endif>>
     <<uiSound AnswerWrong>>
     <<lEnemyName Keine>>
-    "Nahhhh, it doesn't match the facts I observed! It seems {getPlayerShortName()} is not good at observation." #line:04402be
+    "Incorrect! That doesn't match what I observed! It seems {getPlayerShortName()} is not good at observation." #line:04402be
 <<endif>>
 ===
 
@@ -235,7 +235,7 @@ title: ApplianceFeedback
 <<if $teacherCheck>>
     <<uiSound AnswerRight>>
     <<lEnemyName Keine>>
-    "Got it right! Please take this |{getExhibitName($artifactC)}|." #line:0b5abbd
+    "Correct! Please accept this |{getExhibitName($artifactC)}|." #line:0b5abbd
     <<gainExhibit {$artifactC}>>
     <<set $Didyouknow to $artifactCNo>>
     <<jump DidYouKnow>>
@@ -247,7 +247,7 @@ title: ApplianceFeedback
     <<endif>>
     <<uiSound AnswerWrong>>
     <<lEnemyName Keine>>
-    "Nahhhh, it seems {getPlayerShortName()} has no knowledge of 'Three Household Treasures of the Outer World'." #line:0b18392
+    "Incorrect! it seems {getPlayerShortName()} lacks knowledge on the 'Three Household Treasures of the Outer World'." #line:0b18392
 <<endif>>
 ===
 
@@ -255,12 +255,12 @@ title: DidYouKnow
 ---
 <<if $Didyouknow == 0>>
     <<lEnemyName Keine>>
-    "|TVs| use |Tuners| to receive signals so that people can see images from thousands of miles away - if only Hieda Temple could teach remotely like this~" #line:020eade
+    "|TVs| use |Tuners| to receive signals so that people can see images from thousands of miles away. Imagine if the temple could teach remotely like this~" #line:020eade
 <<elseif $Didyouknow == 1>>
     <<lEnemyName Keine>>
-    "Studies have revealed that the powerful upward vortex formed by the |pulsator| of |washers| can be used in a danmaku duel." #line:07c2a4e
+    "Studies have revealed that the powerful upward vortex generated by the |pulsators| in |washing machines| can be used in spell card duels." #line:07c2a4e
 <<else>>
     <<lEnemyName Keine>>
-    "The expansion valve in the refrigerator regulates the flow of refrigerant, but I have a student who is very good at refrigeration. So, too extravagant for me~" #line:0c96111
+    "A |refrigerator|'s expansion valve regulates the flow of refrigerants, but I have a student who is very good at generating cold, so it's a bit too extravagant for me~" #line:0c96111
 <<endif>>
 ===

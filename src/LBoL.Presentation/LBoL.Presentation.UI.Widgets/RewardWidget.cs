@@ -69,7 +69,7 @@ public class RewardWidget : MonoBehaviour, IPointerEnterHandler, IEventSystemHan
 				switch (value.Type)
 				{
 				case StationRewardType.Money:
-					text.text = value.Money + "Game.Money".Localize();
+					text.text = "Reward.Money".LocalizeFormat(value.Money);
 					title.text = "Game.Money".Localize();
 					break;
 				case StationRewardType.Card:

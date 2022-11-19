@@ -27,6 +27,8 @@ public static class GlobalConfig
 
 	public const int MaxHand = 10;
 
+	public const int MaxDollSlot = 8;
+
 	public const int DeckCardInstanceIdLimit = 1000;
 
 	public const int MaxDeckCount = 9999;

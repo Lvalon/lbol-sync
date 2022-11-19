@@ -13,28 +13,28 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Medicine>>
 <<lEnemyName Medicine>>
-"Someone's here~ Can you take Suusan out?" #line:098ef4d
+"A visitor~! Can you take Suusan out to play?" #line:098ef4d
 <<lPlayerName>>
-"Suusan?(It refers to this bunch of lily-of-valley as I remember.)" #line:05cbfe0
+"Suusan? (I think she's talking about these lilies-of-the-valley)" #line:05cbfe0
 <<optionCard 1 {$sweetPoison}>>
 <<optionCard 2 {$lily}>>
 -> 【Accept】Increase maximum life by {$maxhp} , restore all life, gain Misfortune：|{getCardName($sweetPoison)}|. #line:0bf4fe7
-    {getPlayerName()}Took the lily-of-valley from Medicine's hand. #line:0e9f8a6
+    {getPlayerName()} takes the lily-of-valley from Medicine's hand. #line:0e9f8a6
     <<gainMaxHp {$maxhp}>>
     <<healToMax>>
     <<gainCards {$sweetPoison}>>
     <<lPlayerName>>
-    (The smell is disgusting, but somehow I feel refreshed.) #line:0d37c4e
+    (It smells disgusting, but somehow I don't feel tired anymore.) #line:0d37c4e
     <<lEnemyName Medicine>>
     "Suusan is also happy she helps you out~" #line:0e51858
 -> 【Refuse】Lose {$hpLose} life, gain a card |{getCardName($lily)}|. #line:05cf379
-    {getPlayerName()} randomly picked up a bunch of lily-of-valley. #line:0a83369
+    {getPlayerName()} nonchalantly picks up a bunch of lilies-of-the-valley. #line:0a83369
     <<damage {$hpLose}>>
     <<shake 3>>
     <<uiSound Crash>>
     <<gainCards {$lily}>>
     <<lPlayerName>>
-    "Aww, It hurts." #line:0570270
+    "It hurts so much I can't even feel the pain anymore..." #line:0570270
     <<lEnemyName Medicine>>
-    "Looks like Suusan is still very toxic." #line:0eba661
+    "Looks like Suusan is still very toxic~" #line:0eba661
 ===

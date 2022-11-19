@@ -6,31 +6,31 @@ title: Main
 ---
 <<setAdventureImage "">>
 <<enemyTitle Patchouli>>
-It seems Patchouli is studying these magical light jades. #line:03b4cbd
+It seems Patchouli is studying these magical jewels. #line:03b4cbd
 <<lEnemyName Patchouli>>
-"Well, So and So ......" #line:06ad387
+"Hm, I see..." #line:06ad387
 <<lEnemyName Patchouli>>
-"What a coincidence, {getPlayerShortName()}. I can help you adjust your affinity to these light jades.\n(A qualified subject for practicing.) #line:0b23fed
+"What a coincidence, {getPlayerShortName()}. I can help tune your affinity with these jewels.\n(A more than sufficient test subject.) #line:0b23fed
 <<varLine desc>>
-Choose a monocolor base mana, and convert it into a Chromatic mana. #line:07acb35
--> 【Accept】{$desc}. #line:01cdad3
+Choose a colored base mana, and convert it into philosopher's mana. #line:07acb35
+-> [Accept] {$desc}. #line:01cdad3
     <<lEnemyName Patchouli>>
-    "So, which magical light jade you'd like to choose as the material?" #line:013e396
+    "So, the mana jewel you'd like to use is?" #line:013e396
     <<convert {escape($desc)}>>
     <<uiSound MoonP>>
-    {getPlayerName()} does feel that she can easily channel a powerful stream of mana. #line:0fb491d
+    {getPlayerName()} indeed feels that she can channel a powerful stream of mana. #line:0fb491d
     <<if getPlayerId() == "Sakuya">>
         <<lPlayerName>>
-        "Thanks a lot, do you want me to stop by and buy some tea?" #line:0e78dc7
+        "Thanks a lot. Want me to buy you some tea on the way back?" #line:0e78dc7
         <<lEnemyName Patchouli>>
-        "Some 'Big Red Robe' would be great, thanks~" #line:0725f8e
+        "Some earl grey would be perfect. Please and thank you~" #line:0725f8e
     <<endif>>
--> 【Refuse】Nothing happens. #line:04eeb1a
+-> [Refuse] Nothing happens. #line:04eeb1a
     <<if getPlayerId() == "Sakuya">>
         <<lPlayerName>>
-        "No need, I will have plent of time adjusting these after I get home." #line:01c44c8
+        "No need, I can tune it as much as I want when I get home." #line:01c44c8
         <<lEnemyName Patchouli>>
-        "You won't see me go outside too often......" #line:044f4bc
+        "To think I came all the way here..." #line:044f4bc
     <<else>>
         <<lPlayerName>>
         "No need, I'm in perfect condition." #line:04b1f03

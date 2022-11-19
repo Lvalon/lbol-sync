@@ -22,9 +22,9 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Sumireko>>
 <<lEnemyName Sumireko>>
-"Miss {getPlayerShortName()}, would you like to trade the popular cards of the Outer World with me?" #line:040269b
+"Miss {getPlayerShortName()}, would you like to trade some cards from this collectible card game of the Outside World?" #line:040269b
 <<lEnemyName Sumireko>>
-"You may trade with an |Rare| card or a reasonable price~" #line:0977eb5
+"We can trade with |Rare| cards. If you don't have any, a reasonable price is also acceptable." #line:0977eb5
 <<if $hasRare>>
     <<optionCard 1 {$rareCard1} {$isUpgraded}>>
 <<endif>>
@@ -52,18 +52,18 @@ title: Main
 <<endif>>
 -> {$option1} #line:0a46227
     <<lPlayerName>>
-    "I will trade you with this card, it's a powerful one." #line:072c3d7
+    "I'll trade you this card for it, it's a pretty powerful one~" #line:072c3d7
     <<exchange>>
     <<selectCards {$rareTrade1} {$rareTrade2} {$rareTrade3}>>
     <<lEnemyName Sumireko>>
-    "Nice, my collection has grown again!“ #line:0283933
+    "Nice, my collection grows!“ #line:0283933
     <<jump EndSell>>
 -> {$option2} #line:0a9677d
     <<lPlayerName>>
-    "Can you go with {$payment}?" #line:06b5869
+    "How about {$payment}?" #line:06b5869
     <<consumeMoney {$payment}>>
     <<lEnemyName Sumireko>>
-    "Deal!"\n(That's a lot higher than the trading platform bid~) #line:05de04c
+    "Deal!"\n(That's a lot higher than the bids on trading platforms~) #line:05de04c
     <<selectCards {$rareTrade1} {$rareTrade2} {$rareTrade3}>>
     <<jump EndSell>>
 -> 【Leave】Nothing happens. #line:046c8a9
@@ -74,10 +74,10 @@ title: SellNothing
 ---
 <<if $canExchange1>>
     <<lPlayerName>>
-    "What you offered are too budgetary, I'd rather not take any of them~" #line:0073f47
+    "Your cards are too lousy, I don't need them~" #line:0073f47
 <<else>>
     <<lPlayerName>>
-    "Can't afford it, my income can't allow me to have such a hobby." #line:0d9bed0
+    "Unfortunately, my income is not enough to support such a hobby." #line:0d9bed0
 <<endif>>
 <<jump EndSell>>
 ===
@@ -88,7 +88,7 @@ title: EndSell
     <<jump Trade>>
 <<else>>
     <<lEnemyName Sumireko>>
-    "Then see you next time~" #line:0a6bd2c
+    "See you next time~" #line:0a6bd2c
 <<endif>>
 ===
 
@@ -98,20 +98,20 @@ title: Trade
 <<optionExhibit 1 {$yanShuang}>>
 <<crossfadeAdventureImage "2" 0.2>>
 <<lEnemyName Sumireko>>
-"That-is the latest portable console of 'Nentendo'!" #line:060422d
+"Th-that's Nentendo's latest console!" #line:060422d
 <<lEnemyName Sumireko>>
-"Can I exchange it with this high-end cosmetic? I got it in a raffle, but I am too young to use it." #line:04c2389
--> 【Agree】Deliver |{getExhibitName($ns)}|，Get |{getExhibitName($yanShuang)}| #line:0ed2833
+"Can I have it for this high-end cosmetic? I got it from a raffle, but young people like me have no use for it." #line:04c2389
+-> [Agree] Give |{getExhibitName($ns)}|，Get |{getExhibitName($yanShuang)}| #line:0ed2833
     <<trade 1>>
     <<crossfadeAdventureImage "3" 0.2>>
     <<lEnemyName Sumireko>>
-    "Great! I can finally play the masterpiece 'Legend of Rinkle: The Great Swordsman of the Wild'!" #line:00f4cea
+    "Awesome~ Now I can finally play the masterpiece Legend of Rinkle: Screams of the Wild!" #line:00f4cea
     <<lPlayerName>>
-    (Such mature cosmetic, doesn't seem I have a use for it either.) #line:06b0c24
+    (I don't think I can use these adult cosmetics either.) #line:06b0c24
 -> 【Leave】Nothing happens. #line:06cd2f3
     <<crossfadeAdventureImage "4" 0.2>>
     <<lEnemyName Sumireko>>
-    "Noooo, I really want party with my classmates in 'Youkai Hunter: Rise'......" #line:0b6b919
+    "Noooo, I really want party with my classmates in Youkai Hunter: Rise..." #line:0b6b919
     <<lPlayerName>>
-    (Do we guys not hunt youkai down everyday in Gensokyo?) #line:0329854
+    (Aren't there youkai hunters everywhere in Gensokyo?) #line:0329854
 ===

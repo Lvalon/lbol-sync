@@ -9,13 +9,13 @@ title: Main
 <<optionExhibit 1 WaijieYanshuang>>
 <<optionExhibit 1 JingjieGanzhiyi>>
 <<optionActive 2 false>>
--> 【赠予】交付|外界的眼霜|，获得|境界感知仪| <<if $hasYanshuang>> #line:049c1f2
+-> 【赠予】交付|外界的眼霜|，获得|境界感知仪|\n[Gift] Deliver |{0}|, gain |{1}|. <<if $hasYanshuang>> #line:049c1f2
     <<trade>>
     <<lEnemyName Yukari>>
     「Ahhhh wonderful~」 #line:0670c03
     <<lPlayerName>>
     (You'd better stay up less) #line:07eb27e
--> 【Invalid】You do not have |外界的眼霜| <<if !$hasYanshuang>> #line:092c06c
+-> 【Invalid】You do not have |Eye Cream from Outside World| <<if !$hasYanshuang>> #line:092c06c
 -> 【No】Nothing happens. #line:06cd2f3
     <<lEnemyName Yukari>>
     「I'll just go to bed early today~」 #line:0085025

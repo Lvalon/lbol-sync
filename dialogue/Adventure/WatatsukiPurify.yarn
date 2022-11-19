@@ -11,30 +11,30 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Toyohime>>
 <<lEnemyName Toyohime>>
-"Here you are, the assistant of master Eirin. Let me give your a hand." #line:05fe9e1
+"There you are, Master Eirin's assistant. Allow me to lend you a hand." #line:05fe9e1
 <<optionCard 1 {$mPurify}>>
 <<optionCard 2 {$yueBiao}>>
--> 【Pray to Kami】Lose {$loseMax} life, gain two |{getCardName($mPurify)}|. #line:0220408
+-> [Recite Prayer] Lose {$loseMax} life, gain two |{getCardName($mPurify)}|. #line:0220408
     <<crossfadeAdventureImage "Bell" 0.2>>
     <<lEnemyName Toyohime>>
-    "I borrowed the Kagura bell of |Idunome| from Yorihime, let it expel your impurity." #line:08e2a8a
+    "I borrowed the Kagura bell of |Idunome| from Yorihime, let it rid you of impurity." #line:08e2a8a
     <<sfx MoonC>>
-    Enchanted by the Kagura bell, {getPlayerShortName()} feels she's less impure. #line:050b98e
+    With the kagura bell's blessing, {getPlayerShortName()} feels a small amount of her impurity dissipate. #line:050b98e
     <<loseMaxHp {$loseMax}>>
     <<lPlayerName>>
-    "Thank ya!" #line:022c54a
+    "Thanks!" #line:022c54a
     <<gainCards {$mPurify} {$mPurify}>>
--> 【Eat a Peach】Increase maximum life by  {$eatPeach} ，gain Misfortune：|{getCardName($yueBiao)}|. #line:015cd2b
+-> [Consume Peach] Increase maximum life by  {$eatPeach} , gain Misfortune: |{getCardName($yueBiao)}|. #line:015cd2b
     <<crossfadeAdventureImage "Peach" 0.2>>
     <<lEnemyName Toyohime>>
-    "If you don't mind, take a bite on this peach I brought, it's sweet." #line:07b8cb5
+    "If you don't mind, you can eat this peach I brought. It's pretty sweet." #line:07b8cb5
     <<uiSound Bamuman>>
     Although one may smell suspected industrial additives, the peach after the Moon Capital genetic modification is still very delicious. #line:005d895
     <<gainCards {$yueBiao}>>
     <<lPlayerName>>
-    "It's the best peach I've ever had." #line:09c8a85
+    "That's just way too delicious!" #line:09c8a85
     <<gainMaxHp {$eatPeach}>>
--> 【Refuse to Help】Nothing happens. #line:0c671d8
+-> [Refuse] Nothing happens. #line:0c671d8
     <<lPlayerName>>
     "I can solve this little incident all by my own~" #line:0b9590a
     <<lEnemyName Toyohime>>

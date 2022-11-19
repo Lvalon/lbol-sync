@@ -98,17 +98,19 @@ public class EffectManager : Singleton<EffectManager>
 			return null;
 		}
 		EffectWidget effectWidget = (local ? UnityEngine.Object.Instantiate(value, trans) : UnityEngine.Object.Instantiate(value, trans.position, trans.rotation, Singleton<EffectManager>.Instance.transform));
+		GameObject gameObject = effectWidget.gameObject;
 		float num = 0f;
 		if (startActive)
 		{
 			if (delay > 0f)
 			{
+				gameObject.SetActive(value: false);
 				num = delay;
-				StartCoroutine(ActiveDelay(effectWidget.gameObject, num));
+				StartCoroutine(ActiveDelay(gameObject, num));
 			}
 			else
 			{
-				effectWidget.gameObject.SetActive(value: true);
+				gameObject.SetActive(value: true);
 			}
 		}
 		float num2 = life ?? effectConfig.Life;

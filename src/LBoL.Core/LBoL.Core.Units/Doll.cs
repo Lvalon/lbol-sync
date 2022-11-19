@@ -1,0 +1,162 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using LBoL.ConfigData;
+using LBoL.Core.Battle;
+using LBoL.Core.Battle.BattleActions;
+
+namespace LBoL.Core.Units;
+
+public abstract class Doll : GameEntity
+{
+	private int? _counter;
+
+	private readonly GameEventHandlerHolder _ownerHandlerHolder = new GameEventHandlerHolder();
+
+	private readonly WeakReference<Unit> _owner = new WeakReference<Unit>(null);
+
+	internal override GameEventPriority DefaultEventPriority => GameEventPriority.ConfigDefault;
+
+	public DollConfig Config { get; protected set; }
+
+	public int Value1 => Config.Value1 ?? throw new InvalidDataException(DebugName + " has no 'Value1' in config");
+
+	public int Value2 => Config.Value1 ?? throw new InvalidDataException(DebugName + " has no 'Value2' in config");
+
+	public int? Counter
+	{
+		get
+		{
+			return _counter;
+		}
+		protected set
+		{
+			if (_counter != value)
+			{
+				_counter = value;
+				NotifyChanged();
+			}
+		}
+	}
+
+	public Unit Owner
+	{
+		get
+		{
+			if (!_owner.TryGetTarget(out var target))
+			{
+				return null;
+			}
+			return target;
+		}
+		internal set
+		{
+			_owner.SetTarget(value);
+		}
+	}
+
+	public BattleController Battle => Owner?.Battle;
+
+	protected override string LocalizeProperty(string key, bool decorated = false, bool required = true)
+	{
+		return TypeFactory<Doll>.LocalizeProperty(Id, key, decorated, required);
+	}
+
+	public override void Initialize()
+	{
+		base.Initialize();
+		Config = DollConfig.FromId(Id);
+		if (Config == null)
+		{
+			throw new InvalidDataException("Cannot find doll config for <" + Id + ">");
+		}
+	}
+
+	protected void HandleOwnerEvent<T>(GameEvent<T> @event, GameEventHandler<T> handler, GameEventPriority priority) where T : GameEventArgs
+	{
+		_ownerHandlerHolder.HandleEvent(@event, handler, priority);
+	}
+
+	protected void HandleOwnerEvent<T>(GameEvent<T> @event, GameEventHandler<T> handler) where T : GameEventArgs
+	{
+		HandleOwnerEvent(@event, handler, DefaultEventPriority);
+	}
+
+	protected void ReactOwnerEvent<TEventArgs>(GameEvent<TEventArgs> @event, EventSequencedReactor<TEventArgs> reactor, GameEventPriority priority) where TEventArgs : GameEventArgs
+	{
+		HandleOwnerEvent(@event, (TEventArgs args) =>
+		{
+			React(reactor(args));
+		}, priority);
+	}
+
+	protected void ReactOwnerEvent<TEventArgs>(GameEvent<TEventArgs> @event, EventSequencedReactor<TEventArgs> reactor) where TEventArgs : GameEventArgs
+	{
+		ReactOwnerEvent(@event, reactor, DefaultEventPriority);
+	}
+
+	internal void TriggerAdding(PlayerUnit owner)
+	{
+		OnAdding(owner);
+	}
+
+	internal void TriggerAdded(PlayerUnit owner)
+	{
+		OnAdded(owner);
+	}
+
+	internal void TriggerRemoving(PlayerUnit owner)
+	{
+		OnRemoving(owner);
+	}
+
+	internal void TriggerRemoved(PlayerUnit owner)
+	{
+		OnRemoved(owner);
+		_ownerHandlerHolder.ClearEventHandlers();
+	}
+
+	protected virtual void OnAdding(PlayerUnit owner)
+	{
+	}
+
+	protected virtual void OnAdded(PlayerUnit owner)
+	{
+	}
+
+	protected virtual void OnRemoving(PlayerUnit owner)
+	{
+	}
+
+	protected virtual void OnRemoved(PlayerUnit owner)
+	{
+	}
+
+	internal IEnumerable<BattleAction> GetPassiveActions(List<DamageAction> damageActions)
+	{
+		foreach (BattleAction item2 in PassiveActions())
+		{
+			if (item2 is DamageAction item)
+			{
+				damageActions.Add(item);
+			}
+			yield return item2;
+		}
+	}
+
+	protected abstract IEnumerable<BattleAction> PassiveActions();
+
+	internal IEnumerable<BattleAction> GetActiveActions(List<DamageAction> damageActions)
+	{
+		foreach (BattleAction item2 in ActiveActions())
+		{
+			if (item2 is DamageAction item)
+			{
+				damageActions.Add(item);
+			}
+			yield return item2;
+		}
+	}
+
+	protected abstract IEnumerable<BattleAction> ActiveActions();
+}

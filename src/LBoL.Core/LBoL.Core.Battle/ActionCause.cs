@@ -7,6 +7,7 @@ public enum ActionCause
 	CardUse,
 	Us,
 	UsUse,
+	Doll,
 	StatusEffect,
 	Exhibit,
 	JadeBox,

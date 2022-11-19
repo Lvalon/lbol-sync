@@ -14,8 +14,6 @@ public sealed class StageConfig
 
 	public string Id { get; private set; }
 
-	public string Name { get; private set; }
-
 	public string Obj0 { get; private set; }
 
 	public string Obj1 { get; private set; }
@@ -34,10 +32,9 @@ public sealed class StageConfig
 
 	public int Level4 { get; private set; }
 
-	private StageConfig(string Id, string Name, string Obj0, string Obj1, int Level1, string Obj2, int Level2, string Obj3, int Level3, string Obj4, int Level4)
+	private StageConfig(string Id, string Obj0, string Obj1, int Level1, string Obj2, int Level2, string Obj3, int Level3, string Obj4, int Level4)
 	{
 		this.Id = Id;
-		this.Name = Name;
 		this.Obj0 = Obj0;
 		this.Obj1 = Obj1;
 		this.Level1 = Level1;
@@ -64,7 +61,7 @@ public sealed class StageConfig
 
 	public override string ToString()
 	{
-		return "{StageConfig Id=" + ConfigDataManager.System_String.ToString(Id) + ", Name=" + ConfigDataManager.System_String.ToString(Name) + ", Obj0=" + ConfigDataManager.System_String.ToString(Obj0) + ", Obj1=" + ConfigDataManager.System_String.ToString(Obj1) + ", Level1=" + ConfigDataManager.System_Int32.ToString(Level1) + ", Obj2=" + ConfigDataManager.System_String.ToString(Obj2) + ", Level2=" + ConfigDataManager.System_Int32.ToString(Level2) + ", Obj3=" + ConfigDataManager.System_String.ToString(Obj3) + ", Level3=" + ConfigDataManager.System_Int32.ToString(Level3) + ", Obj4=" + ConfigDataManager.System_String.ToString(Obj4) + ", Level4=" + ConfigDataManager.System_Int32.ToString(Level4) + "}";
+		return "{StageConfig Id=" + ConfigDataManager.System_String.ToString(Id) + ", Obj0=" + ConfigDataManager.System_String.ToString(Obj0) + ", Obj1=" + ConfigDataManager.System_String.ToString(Obj1) + ", Level1=" + ConfigDataManager.System_Int32.ToString(Level1) + ", Obj2=" + ConfigDataManager.System_String.ToString(Obj2) + ", Level2=" + ConfigDataManager.System_Int32.ToString(Level2) + ", Obj3=" + ConfigDataManager.System_String.ToString(Obj3) + ", Level3=" + ConfigDataManager.System_Int32.ToString(Level3) + ", Obj4=" + ConfigDataManager.System_String.ToString(Obj4) + ", Level4=" + ConfigDataManager.System_Int32.ToString(Level4) + "}";
 	}
 
 	private static void Load(byte[] bytes)
@@ -73,7 +70,7 @@ public sealed class StageConfig
 		StageConfig[] array = new StageConfig[binaryReader.ReadInt32()];
 		for (int i = 0; i < array.Length; i++)
 		{
-			array[i] = new StageConfig(ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_Int32.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_Int32.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_Int32.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_Int32.ReadFrom(binaryReader));
+			array[i] = new StageConfig(ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_Int32.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_Int32.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_Int32.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_Int32.ReadFrom(binaryReader));
 		}
 		_data = array;
 		_IdTable = _data.ToDictionary((StageConfig elem) => elem.Id);

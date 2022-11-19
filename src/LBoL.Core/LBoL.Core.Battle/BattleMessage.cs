@@ -4,5 +4,7 @@ public enum BattleMessage
 {
 	HandFull,
 	ZoneFull,
-	EmptyDraw
+	EmptyDraw,
+	DollSlotFull,
+	DollSlotEmpty
 }

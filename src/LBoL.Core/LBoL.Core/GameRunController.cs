@@ -292,6 +292,7 @@ public sealed class GameRunController
 	private GameRunController(GameRunStartupParameters startupParameters)
 		: this()
 	{
+		Stats = new GameRunStats();
 		HasClearBonus = startupParameters.UserProfile.HasClearBonus;
 		UnlockLevel = startupParameters.UnlockLevel;
 		PlayerUnit player = startupParameters.Player;
@@ -409,7 +410,6 @@ public sealed class GameRunController
 			}
 			GainJadeBox(jadeBox);
 		}
-		Stats = new GameRunStats();
 	}
 
 	internal void RevealCard(Card card)

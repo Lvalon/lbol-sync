@@ -121,6 +121,7 @@ StartGame:
   PuzzleHint: "Challenge some puzzles to increase the acquisition of blue points and\
     \ investigation experience.\nUnlocked after reaching Unlock level 4."
   SelectAll: Select All
+  NoClearHind: Achievements are disabled when using seeds or Jade Box.
 Museum:
   UpgradedFilter: Upgraded
   UnlockAndReveal: Cards Seen
@@ -168,7 +169,7 @@ Setting:
   Brief: Short
   DontShow: Disabled
   Illustrator: Illustration Credit
-  TooltipSize: Tooltip Size
+  TooltipSize: Tooltip Size
   Large: Large
   Small: Small
   XCostWarning: X Cost Warning?
@@ -293,12 +294,14 @@ Reward:
   AbandonMoney: Gain {0} <sprite="Gold" name="gold">
   AbandonMaxHp: Gain {0} Maximum Life
 
+  Money: '{0} Money'
 CardDetail:
   UpgradeYes: Upgraded
   UpgradeNo: Base
   Illustrator: 'Artist:'
 
   SwitchCardStyle: Switch card style
+  Sketch: Unfinished
 Gap:
   Headers:
   - What should I do now~
@@ -451,13 +454,14 @@ MessageDialog:
   QuitGame: Quit the game?
   UnsavedWarning: Your progress since the last save point won't be saved.
   GameRunSaveDiscarded: |-
-    由于版本更新，上一次游戏进程已被丢弃
+    Due to update, the last game run has been discarded
   EarlyAccess: |-
     |Touhou: Lost Branch of Legend| is currently in |d:Early Access|.
-    Everything you see in this build may be subject to change!
-    We're currently working on |b:Cirno| and |g:Koishi|; as well as adding more dialogue and wrapping up story mode!
+    Everything may be subject to change.
+    We're currently working on |b:Cirno| and green neutral cards.
+    After that we'll begin working on |g:Koishi| and story mode.
 
-    Welcome to the discord server to join game community.
+    If you encounter any bugs during gameplay, you can contact us on our Steam community or Discord server.
   CorruptedGameRunSaveData: Game run is corrupted
   CorruptedSaveData: Save data is corrupted
   CannotReenterStation: Unable to enter the level
@@ -502,9 +506,9 @@ BattleHint:
     \ area will be consumed first.\nRight click on any mana to move all mana of that\
     \ color to the pending area.\nMana is restored at the beginning of the player's\
     \ turn."
-  BlockShield: "Before taking damage, play a defense card to gain |block| and |s:shield|.\n\
-    |block| and |s:shield| reduce the amount of damage that will be dealt.\n|block|\
-    \ disappears at the beginning of the main character's next turn, but |s:shield|\
+  BlockShield: "Before taking damage, play a defense card to gain |Block| and |s:Barrier|.\n\
+    |Block| and |s:Barrier| reduce the amount of damage that will be dealt.\n|Block|\
+    \ disappears at the beginning of the main character's next turn, but |s:Barrier|\
     \ does not."
   Intention: "The enemy's intent is displayed above them.\nEnemies may have intentions\
     \ such as attack, defend, buff, apply debuff, or cast a spell card."
@@ -582,7 +586,7 @@ Chat:
   FraudRabbitOnlyOne: Why am I the only one left! Useless idiots.
   FraudRabbitLongTurn: Tch, this is taking way too long. I'm out.
   FraudRabbitPlayer: Hey! She ran away!
-  SickGirl: '*Cough*—— *cough*——'
+  SickGirl: '*Cough*—... *cough*...'
   LoveGirlPlayer: I love you!
   HetongKailang1: All done, good as new!
   Terminator:  T-800 
@@ -592,8 +596,8 @@ Chat:
   Terminator3: "CRITICAL DAMAGE SUSTAINED...\nREPAIRING..."
   Sunny1: Today we'll show {0} just how powerful we are!
   Sunny2: First to grab the exhibit gets to keep it!
-  Luna: Alright————!
-  Star: Alright————!
+  Luna: Alright!
+  Star: Alright!
   SunnySpell: Rays of light, converge on me!
   FraudRabbitStart1: I have knowledge about the culprit, it's yours for a price.
   WaterGirl: I'll make you taste my agony!
@@ -613,7 +617,7 @@ Chat:
   DoremyAwake: I just got to the best part!
   Youmu1: En garde!
   Clownpiece1: Fairies! More danmaku! More!
-  Clownpiece2: Absorb these jades of light!
+  Clownpiece2: Absorb these jewels of light!
   Siji2: How repugnant, {0}.
   SijiMystia: Dining and dashing. Sentence extended by one year.
   SijiTurn1: Excuse invalid. Sentence extended by one year.
@@ -621,7 +625,7 @@ Chat:
   DoremySleepLast: I can't eat anymore~
   DoremyMaster: You're at the border of dreams now.
   LongEscape2: This way to the Moriya Shrine~
-  YuyukoMooncake: I'm really craving some {0}——
+  YuyukoMooncake: I'm really craving some {0}...
   Nitori1: I spent a lot of time and effort modifying this.
   Nitori2: I guess its defensive capabilities need some work.
   Kokoro1: I feel like a lot of my masks have gone missing recently.
@@ -646,8 +650,8 @@ GameResult:
   ReturnHint: Click anywhere to return to the main menu
   UnlockHint: Newly unlocked exhibits and cards will appear in the future game run.
   Win: Incident Resolved
-  TrueEnd: Solve the incident perfectly.
-  Lose: Game Over
+  TrueEnd: Perfectly Solve
+  Lose: Failure
   BadEnd: Let's back to the past and restart.
 JadeBoxPage:
   JadeBoxDaily: Daily Jade Box

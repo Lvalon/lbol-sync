@@ -12,43 +12,43 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Ringo>>
 <<lEnemyName Ringo>>
-"{getPlayerShortName()}, you've seen the drones of kappa, right?" #line:0e80e9a
+"Oh, hey {getPlayerShortName()}~ You've encountered the kappa's drones, right?" #line:0e80e9a
 <<lEnemyName Ringo>>
-"That's a copycat of the patent from the Lunar Capital. Will you support us to defend our intellectual property?" #line:00a9945
+"Those are copies of our patent in the Lunar Capital, we hope you will help us defend our intellectual property." #line:00a9945
 <<optionCard 1 {$emp}>>
 <<optionRandomCard 2 {$tool1}>>
 <<optionRandomCard 2 {$tool2}>>
 <<optionRandomCard 2 {$tool3}>>
 <<optionCard 2 {$forget}>>
--> 【Defend Copyright】Get card：|{getCardName($emp)}|. #line:05575e9
+-> [Help] Get card：|{getCardName($emp)}|. #line:05575e9
     <<lPlayerName>>
-    "Not sure what intellectual property is, but I will surely expel all the annoying drones." #line:09ee960
+    "What's an intellectual property? All I know is that those drones are annoying." #line:09ee960
     <<lEnemyName Ringo>>
-    "How kind! This new countermeasure weapon developed by the Luna Capital will definitely help you."\n(No more errands and test run~) #line:0deca08
-    -> 【Continue】 #line:0ddd7b7
+    "Much appreciated! This new countermeasure weapon developed by the Lunar Capital will be of assistance."\n(Now I don't need to run errands and do test runs~) #line:0deca08
+    -> [Continue] #line:0ddd7b7
         <<gainCards {$emp}>>
--> 【Refuse to Help】Get three random Tool cards and the Misfortune：|{getCardName($forget)}|. #line:0b93b5a
+-> [Refuse] Get three random Tool cards and the Misfortune：|{getCardName($forget)}|. #line:0b93b5a
     <<lPlayerName>>
-    "A little moon rabbit dares to give me order? I see you need some lessons." #line:0a26145
+    "What some moon rabbit ordering me around for? Do I have to teach you a lesson?" #line:0a26145
     <<crossfadeAdventureImage "Run1" 0.2>>
     <<lEnemyName Ringo>>
-    "Oh, I don't dare! Forget about me, you just met a rabbit passing by to buy rice dumplings." #line:0b3160d
+    "No no no, I wouldn't dare! Forget about me, you just met a rabbit on her way to buy some dango." #line:0b3160d
     <<crossfadeAdventureImage "Run2" 0.2>>
     Ringo takes out a strange stick-shaped instrument and waves it in front of {getPlayerShortName()}, dropping a bunch of stuff and fleeing. #line:080f7f2
     <<uiSound RingoPhoto>>
     <<gainCards {$forget}>>
     <<crossfadeAdventureImage "Run3" 0.2>>
     <<lPlayerName>>
-    "...... What? A moon rabbit is buying rice dumplings on the land. Things have changed these days." #line:06797b6
+    "...Huh? A moon rabbit buying dango on earth? How strange." #line:06797b6
     <<lPlayerName>>
-    "Wow! Who dropped these items......" #line:0c1abfc
+    "Woah! Who left all these gadgets here..." #line:0c1abfc
     <<setVisible false>>
     <<dropTools>>
     <<showRewards>>
     <<clearRewards>>
--> 【None of My Business】Nothing happens. #line:095a793
+-> [None of My Business] Nothing happens. #line:095a793
     <<lPlayerName>>
-    "Eiki Shiki is really good at arbitration, may be you guys can send her an invitation." #line:0bfddbe
+    "This sounds like something Eiki would be able to handle, go ask her." #line:0bfddbe
     <<lEnemyName Ringo>>
-    "If a yama can solve the copyright dispute, then she can also handle moon rabbits' labor dispute." #line:065ee92
+    "If a yama can handle a copyright dispute, maybe she could also handle we moon rabbit's labor disputes." #line:065ee92
 ===

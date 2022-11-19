@@ -26,34 +26,34 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Satono>>
 <<lEnemyName Satono>>
-"Mai, there is another applicant." #line:02cd30b
+"Mai, we have another applicant." #line:02cd30b
 <<enemyTitle Mai>>
 <<lEnemyName Mai>>
-"At the cost of your life, see what kind of power you can find in the door of the Master" #line:0927a10
+"With your life as the price, see what power you can gain from the master's doors." #line:0927a10
 <<varLine option1Source>>
-【Fortune】 Lose {$hpLose} life, gain {$moneyGain} <sprite="Point" name="Gold">. #line:0c1f815
+[Fortune] Lose {$hpLose} life, gain {$moneyGain} <sprite="Point" name="Gold">. #line:0c1f815
 <<varLine option2Source>>
-【Utility】 Lose {$doubleHpLose} life, get two random Tool cards. #line:024f6c3
+[Utility] Lose {$doubleHpLose} life, get two random Tool cards. #line:024f6c3
 <<varLine option3Source>>
-【Stamina】 Lose {$hpLose} life, gain {$maxHpGain} maximum life. #line:0045201
+[Stamina] Lose {$hpLose} life, gain {$maxHpGain} maximum life. #line:0045201
 <<varLine option4Source>>
-【Power】Lose {$hpLose} life，gain {$power} <sprite="Point" name="Power">. #line:02c03b1
+[Power] Lose {$hpLose} life，gain {$power} <sprite="Point" name="Power">. #line:02c03b1
 <<varLine option5Source>>
-【Exhibit】 Lose {$doubleHpLose} life，gain a random exhibit. #line:0e4c0ab
+[Exhibit] Lose {$doubleHpLose} life，gain a random exhibit. #line:0e4c0ab
 <<varLine option6Source>>
-【Ability 】 Lose {$hpLose} life，gain a random ability card. #line:0ba21b9
+[Ability ] Lose {$hpLose} life，gain a random ability card. #line:0ba21b9
 <<varLine option1Dialogue>>
-"Still want money huh?Wanna countinue?" #line:0b8832a
+"You still want money in the end~ Wanna continue?" #line:0b8832a
 <<varLine option2Dialogue>>
-"Weird items are falling down!" #line:0b3cea2
+"Strange tools fall out!" #line:0b3cea2
 <<varLine option3Dialogue>>
-"Trying to become tough~ Have you lost your confidence?" #line:0579e44
+"You wanna become tougher? Lacking confidence I see~" #line:0579e44
 <<varLine option4Dialogue>>
-"In a hurry?" #line:08238a7
+"Ah, in a hurry I see." #line:08238a7
 <<varLine option5Dialogue>>
-"Scattered exhibits of the Event? Didn't see that coming in the Door ......" #line:091e5ec
+"Exhibits from the exposition?! Never thought that would be in the doors..." #line:091e5ec
 <<varLine option6Dialogue>>
-"Want to gain new abilities? Let's see how the Door will guide you-" #line:0a37d54
+"Looking to obtain new abilities? Let's see how the door guides you. " #line:0a37d54
 <<rollOptions>>
 <<set $alpha to 1>>
 <<set $alphaPlues to 0>>
@@ -77,10 +77,10 @@ title: Loop
 <<endif>>
 <<if $IsSentinel>>
     <<varLine option5Source>>
-    【Invalid】All eligible exhibits have been acquired. #line:08eea4a
+    [Invalid] All eligible exhibits have been acquired. #line:08eea4a
 <<else>>
     <<varLine option5Source>>
-    【Exhibit】 Lose {$doubleHpLose} life，gain a random exhibit. #line:0292f42
+    [Exhibit] Lose {$doubleHpLose} life, gain a random exhibit. #line:0292f42
 <<endif>>
 -> {$option1} #line:0559467
     <<lEnemyName Mai>>
@@ -103,21 +103,21 @@ title: Loop
     <<shake 2>>
     <<uiSound Crash>>
     <<jump SetAlphaAndLoop>>
--> 【Leave】Lose {$hpLose} life. #line:033d1fd
+-> [Leave] Lose {$hpLose} life. #line:033d1fd
     <<damage {$hpLose}>>
     <<shake 2>>
     <<uiSound Crash>>
     <<lEnemyName Satono>>
-    "It seems you have failed to meet the requirements of the Master~" #line:0523a82
+    "It seems you failed to meet the master's requirements~" #line:0523a82
     <<if getPlayerId() == "Reimu">>
         <<lPlayerName>>
         "What job is your master offering anyway?" #line:06691d2
     <<elseif getPlayerId() == "Marisa">>
         <<lPlayerName>>
-        "I don't want to work for a shady boss." #line:05fe005
+        "Sorry but your employer isn't to my liking." #line:05fe005
     <<elseif getPlayerId() == "Sakuya">>
         <<lPlayerName>>
-        "No intention of job-hopping yet, but I can introduce a right one for you."\n(Remeber to recommend the lazy janitor to them when I get home) #line:064b7bc
+        "I don't intend to change jobs anytime soon, but I can recommend a suitable candidate."\n(I'll give them that lazy gatekeeper when I get home) #line:064b7bc
     <<endif>>
 ===
 

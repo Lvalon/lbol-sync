@@ -340,6 +340,26 @@ public static class Library
 		return TypeFactory<StatusEffect>.TryCreateInstance(name);
 	}
 
+	public static T CreateDoll<T>() where T : Doll
+	{
+		return TypeFactory<Doll>.CreateInstance<T>();
+	}
+
+	public static Doll CreateDoll(Type dollType)
+	{
+		return TypeFactory<Doll>.CreateInstance(dollType);
+	}
+
+	public static Doll CreateDoll(string id)
+	{
+		return TypeFactory<Doll>.CreateInstance(id);
+	}
+
+	public static Doll TryCreate(string id)
+	{
+		return TypeFactory<Doll>.TryCreateInstance(id);
+	}
+
 	public static T CreateGapOption<T>() where T : GapOption
 	{
 		return TypeFactory<GapOption>.CreateInstance<T>();
@@ -443,7 +463,7 @@ public static class Library
 
 	public static async UniTask ReloadLocalizationsAsync()
 	{
-		await UniTask.WhenAll(TypeFactory<Stage>.ReloadLocalizationTableAsync(), TypeFactory<Card>.ReloadLocalizationTableAsync(), TypeFactory<UltimateSkill>.ReloadLocalizationTableAsync(), TypeFactory<PlayerUnit>.ReloadLocalizationTableAsync(), TypeFactory<EnemyUnit>.ReloadLocalizationTableAsync(), TypeFactory<StatusEffect>.ReloadLocalizationTableAsync(), TypeFactory<Exhibit>.ReloadLocalizationTableAsync(), TypeFactory<GapOption>.ReloadLocalizationTableAsync(), TypeFactory<Intention>.ReloadLocalizationTableAsync(), TypeFactory<Adventure>.ReloadLocalizationTableAsync(), TypeFactory<JadeBox>.ReloadLocalizationTableAsync());
+		await UniTask.WhenAll(TypeFactory<Stage>.ReloadLocalizationTableAsync(), TypeFactory<Card>.ReloadLocalizationTableAsync(), TypeFactory<UltimateSkill>.ReloadLocalizationTableAsync(), TypeFactory<PlayerUnit>.ReloadLocalizationTableAsync(), TypeFactory<EnemyUnit>.ReloadLocalizationTableAsync(), TypeFactory<StatusEffect>.ReloadLocalizationTableAsync(), TypeFactory<Doll>.ReloadLocalizationTableAsync(), TypeFactory<Exhibit>.ReloadLocalizationTableAsync(), TypeFactory<GapOption>.ReloadLocalizationTableAsync(), TypeFactory<Intention>.ReloadLocalizationTableAsync(), TypeFactory<Adventure>.ReloadLocalizationTableAsync(), TypeFactory<JadeBox>.ReloadLocalizationTableAsync());
 	}
 
 	public static PlayerUnit[] GetSelectablePlayers()

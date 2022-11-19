@@ -109,8 +109,8 @@ Graze:
   Description: "{OwnerName} takes 0 damage from the next {Level:plural one='attack'\
     \ other='% attacks'}.\nLose 1 |Graze| when attacked or when turn starts."
   Name: Graze
-  Brief: "{OwnerName} takes 0 damage from attacks.\nLoses 1 |Graze| when attacked\
-    \ or at the start of each turn."
+  Brief: "{OwnerName} takes 0 damage from attacks.\nLose 1 |Graze| when attacked or\
+    \ at the start of each turn."
 TurnStartDontLoseBlock:
   Description: "{OwnerName} does not lose |Block| at the start of the {Level:plural\
     \ one='next turn' other='next % turns'}."
@@ -276,7 +276,7 @@ DanceAroundLakeSe:
   Description: Whenever a card is |Exiled|, draw {Level:plural one='% card.' other='%
     cards.'}
   Brief: Whenever a card is |Exiled|, draw one or more cards.
-  Name: Dance by the Pool
+  Name: Lakeside Dance
 EvilTuiZhiSe:
   Description: The next {Level:plural one='attack card' other='% attack cards'} played
     this turn deal{Level:plural one='s' other=''} double damage.
@@ -302,13 +302,13 @@ DangerousMagicianSe:
   Description: Whenever a |Throwing Knife| is used, {PlayerName} gains {Level} |Time
     Pulse|.
 SeeFengshuiSe:
-  Name: Manipulating Feng-Shui
+  Name: Feng Shui Manipulation
   Description: "At the start of {PlayerName}'s turn, |Scry| {Scry}.\nWhenever a |Defense|\
     \ card is sent to the discard pile while |scrying|, gain {Block} |Block|."
   Brief: "At the start of {PlayerName}'s turn, |Scry| {Scry}.\nWhenever a |Defense|\
     \ card is sent to the discard pile while |scrying|, gain |Block|."
 YonglinCardSe:
-  Name: The Sage's Blindfold
+  Name: The Reclusive Sage
   Brief: When {PlayerName} plays their first card each turn, conjure copies of that
     card into the hand. They |temporarily cost| {Mana} and have |Exile| and |Ethereal|.
   Description: When {PlayerName} plays their first card each turn, conjure {Level:plural
@@ -317,15 +317,14 @@ YonglinCardSe:
     one='has' other='have'} |Exile| and |Ethereal|.
 ShannvAbilitySe:
   Name: Unknown Fever
-  Description: At the start of {PlayerName}'s turn, apply {Level} |Poison| to each
-    enemy.
-  Brief: At the start of {PlayerName}'s turn, apply |Poison| to each enemy.
+  Description: At the end of {PlayerName}'s turn, apply {Level} |Poison| to each enemy.
+  Brief: At the end of {PlayerName}'s turn, apply |Poison| to each enemy.
 BailianBlackSe:
   Name: Embrace the Darkness
   Brief: All non-attack, non-ability cards are reduced by {Mana} and gain |Exile|.
   Description: All non-attack, non-ability cards are reduced by {Mana} and gain |Exile|.
 HuiyeManaSe:
-  Name: The Tale of the Bamboo Cutter
+  Name: Tale of the Bamboo Cutter
   Description: At the start of {PlayerName}'s turn, gain {Count} random mana; increase
     by {Level} every turn.
   Brief: At the start of {PlayerName}'s turn, gain random mana; increase every turn.
@@ -340,7 +339,7 @@ RinDrawSe:
     other='% cards'}.
   Brief: Whenever a |Status| card is drawn, draw cards.
 MeihongFireSe:
-  Name: Indiscriminately Ignited
+  Name: Indiscriminate Ignition
   Description: At the end of {PlayerName}'s turn and whenever a |Misfortune| or |Status|
     card is drawn, deal {Level} damage to each enemy.
   Brief: At the end of {PlayerName}'s turn and whenever a |Misfortune| or |Status|
@@ -543,15 +542,16 @@ Charging:
   Name: Charge
 Burst:
   Name: Burst
-  Description: "When {PlayerName} enters |Burst|, add {Mana}.\nAll their attacks deal\
-    \ {DamageRate} times as much damage.\nAt the end of their turn, they lose |Burst|."
-  Brief: "When {PlayerName} enters |Burst|, add {Mana}.\nAll their attacks deal {DamageRate}\
+  Description: "When {PlayerName} enters |Burst|, gain {Mana}.\nAll their attacks\
+    \ deal {DamageRate} times as much damage.\nAt the end of their turn, they lose\
+    \ |Burst|."
+  Brief: "When {PlayerName} enters |Burst|, gain {Mana}.\nAll their attacks deal {DamageRate}\
     \ times as much damage.\nAt the end of their turn, they lose |Burst|."
 Concentration:
   Name: Concentration
-  Description: 'The next {Level:plural one='''' other=''%''} |Overdrive| effect{Level:plural
-    one='' doesn''t'' other=''s don''t''} cost |Charge| to activate.'
-  Brief: Trigger the next one or more |Overdrive| effects of cards for free.
+  Description: 'The next {Level:plural one='''' other=''% ''}|Overdrive| effect{Level:plural
+    one='' does not'' other=''s do not''} cost |Charge| to activate.'
+  Brief: The next one or more |Overdrive| effects do not cost |Charge| to activate.
 BurstUpgrade:
   Description: Increases the damage multiplier while in |Burst|.
   Name: All Out
@@ -620,12 +620,12 @@ RainbowMarketSe:
 KokoroDanceSe:
   Description: Whenever an enemy gets a |Debuff|, {PlayerName} deals {Level} damage
     to them.
-  Name: Dance of the Empty-Hearted Masks
+  Name: Noh of Darkness
   Brief: When enemy gain negative effects, {PlayerName} deals damage to her.
 TiangouOrderSe:
-  Description: When {OwnerName} is attacked, {PlayerName} gains {Level} |Block|
-  Name: Order of the Great Tengu
-  Brief: When {OwnerName} is attacked, {PlayerName} gains |Block|.
+  Description: When {OwnerName} takes attack damage, {PlayerName} gains {Level} |Block|
+  Name: Great Tengu's Decree
+  Brief: When {OwnerName} takes attack damage, {PlayerName} gains |Block|.
 Interview:
   Name: Ongoing Interview
   Description: '{OwnerName} is conducting on-site interviews of the incident.'
@@ -638,7 +638,7 @@ InterviewDone:
   Description: "{OwnerName} has pieced together the truth of the incident!\nShe will\
     \ distribute a special issue of the Bunbunmaru Newspaper."
 EnemyEnergy:
-  Description: '{OwnerName} gains <sprite="Point" name=”Power”> equal to damage taken.
+  Description: '{OwnerName} gains <sprite="Point" name="Power"> equal to damage taken.
     Used to unleash spell cards.'
   Name: Energy
 EnemyEnergyNegative:
@@ -662,8 +662,8 @@ SijiZui:
   ExtraDescription2: '{PlayerName}''s sins: Major.'
 ChillSe:
   Name: Frostbite
-  Description: '{OwnerName} takes {Level} damage after Frostbite is applied.'
-  Brief: '{OwnerName} takes damage after Frostbite is applied.'
+  Description: '{OwnerName} loses {Level} life after Frostbite is applied.'
+  Brief: '{OwnerName} loses life after Frostbite is applied.'
 SenluoJiejieSe:
   Description: Detonate |Shield| at the beginning of the next turn.
   Brief: Detonate |Shield| at the beginning of the next turn.
@@ -696,7 +696,7 @@ DrawPhaseAddKnife:
     to hand instead.
   Brief: Skip the card drawing phase of turn starting, add |Knives| to hand instead.
 HekaHellRainSe:
-  Name: Hell Rain
+  Name: Rain of Hell
   Brief: For each card played, deal damage to each enemy at the end of turn.
   Description: For each card played, deal {Level} damage to each enemy at the end
     of turn. (Currently {Count})

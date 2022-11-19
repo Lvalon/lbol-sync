@@ -30,7 +30,7 @@ public abstract class Stage : GameEntity
 
 	public int Level { get; protected internal set; }
 
-	public override string Name => Config.Name;
+	public override string Name => LocalizeProperty("Name");
 
 	public bool IsSelectingBoss { get; protected set; }
 

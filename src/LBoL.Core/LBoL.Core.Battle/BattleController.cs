@@ -259,6 +259,14 @@ public class BattleController
 
 	public GameEvent<ManaConvertingEventArgs> ManaConverted { get; } = new GameEvent<ManaConvertingEventArgs>();
 
+	public GameEvent<DollEventArgs> DollAdding { get; } = new GameEvent<DollEventArgs>();
+
+	public GameEvent<DollEventArgs> DollAdded { get; } = new GameEvent<DollEventArgs>();
+
+	public GameEvent<DollTriggeredEventArgs> DollTriggeredActive { get; } = new GameEvent<DollTriggeredEventArgs>();
+
+	public GameEvent<DollTriggeredEventArgs> DollTriggeredPassive { get; } = new GameEvent<DollTriggeredEventArgs>();
+
 	public GameEvent<UnitEventArgs> EnemySpawning { get; } = new GameEvent<UnitEventArgs>();
 
 	public GameEvent<UnitEventArgs> EnemySpawned { get; } = new GameEvent<UnitEventArgs>();
@@ -730,6 +738,10 @@ public class BattleController
 		_turnManaGained = ManaGroup.Empty;
 		if (!BattleShouldEnd)
 		{
+			if (Player.Dolls.Count > 0)
+			{
+				React(new TriggerAllDollsPassiveAction(), null, ActionCause.TurnEnd);
+			}
 			React(new LoseManaAction(BattleMana), null, ActionCause.TurnEnd);
 			foreach (Card item in _handZone)
 			{

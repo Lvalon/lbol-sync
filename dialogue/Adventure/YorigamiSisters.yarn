@@ -43,7 +43,7 @@ title: Main
     "The 'Yorigami Sisters's Second-hand Jewelry Sale' will only be held at night." #line:083ab19
     <<crossfadeAdventureImage "4" 0.2>>
     <<lEnemyName Shion>>
-    "And the incident has brought us a long night, which means——there'll be a sale everyday!" #line:053b6d2
+    "And the incident has brought us a long night, which means—there'll be a sale everyday!" #line:053b6d2
 -> [Refuse to Buy] Pay {$protectionFee} <sprite="Point" name="Gold">，or gain Misfortune:|{getCardName($buyPeace)}|. #line:03a90b9
     <<crossfadeAdventureImage "5" 0.2>>
     <<lEnemyName Shion>>
@@ -78,16 +78,16 @@ title: Main
     -> [I'm Broke] Gain Misfortune：|{getCardName($buyPeace)}|. #line:08ee578
         <<if getPlayerId() == "Reimu">>
             <<lPlayerName>>
-            "Stay away from me—!" #line:08987d4
+            "Stay away from me...!" #line:08987d4
         <<elseif getPlayerId() == "Marisa">>
             <<lPlayerName>>
-            "Stay away from me—!" #line:06f0eed
+            "Stay away from me...!" #line:06f0eed
         <<elseif getPlayerId() == "Sakuya">>
             <<lPlayerName>>
             "I suppose I'll see what it's like to be poor for a while..." #line:0503e40
         <<else>>
             <<lPlayerName>>
-            "Stay away from me—!" #line:039060c
+            "Stay away from me...!" #line:039060c
         <<endif>>
         <<gainCards {$buyPeace}>>
 ===

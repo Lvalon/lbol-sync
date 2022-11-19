@@ -32,19 +32,19 @@ title: Main
 <<lEnemyName Eirin>>
 "I'll help you as much as I can, {getPlayerShortName()}" #line:086791d
 <<varLine option1Source>>
-【Recall】From 3 random Uncommon cards, choose one to add to the deck. #line:05100b8
+[Recall] From 3 random Uncommon cards, choose one to add to the deck. #line:05100b8
 <<varLine option2Source>>
-【Enlightenment】Add a random Rare card to the deck. #line:097011d
+[Enlighten] Add a random Rare card to the deck. #line:097011d
 <<varLine option3Source>>
-【Carefree】Choose a card from the deck to remove. #line:0b72af3
+[Relieve] Choose a card from the deck to remove. #line:0b72af3
 <<varLine option4Source>>
-【Service】Lose all money, gain a random rare exhibit. #line:02cfa2c
+[Service] Lose all money, gain a random rare exhibit. #line:02cfa2c
 <<varLine option5Source>>
-【Change】Choose a card from the deck to transform. #line:067ea40
+[Alter] Choose a card from the deck to transform. #line:067ea40
 <<rollBonus>>
 <<noWait>>
 <<lEnemyName Eirin>>
-<line-height=125%>"Feel free to take what you need."\nChoose one |Advantage| (Passing the Bamboo Forest will bring additional options). #line:06f5f1b
+<line-height=125%>"Feel free to take anything you need."\nChoose one |Advantage| (Passing the Bamboo Forest will bring additional options). #line:06f5f1b
 <<if hasClearBonus()>>
     <<optionRandomExhibit 2 {$exhibit}>>
     <<optionTooltip 2 "Explain.Title" "Explain.LoseShinning">>
@@ -62,27 +62,27 @@ title: Main
     <<if $tip5Transform > 2>>
         <<optionRandomCard {$tip5Transform} {$cardsMorph1}>>
     <<endif>>
-    -> 【Sponsorship】Gain {$money} <sprite="Point" name="Gold">. #line:01d41f9
+    -> [Sponsor] Gain {$money} <sprite="Point" name="Gold">. #line:01d41f9
         <<gainMoney {$money}>>
         <<if getPlayerId() == "Reimu">>
-            {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">, and she carefully put the huge sum of money into her skirt pocket. #line:04837e2
+            {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">, and she carefully put the huge sum of money into her skirt's pocket. #line:04837e2
         <<else>>
             {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">. #line:0a3f30d
         <<endif>>
         <<jump TakePill>>
-    -> 【Swap】Lose starting exhibit and gain a random Legendary exhibit. #line:0d1b88b
+    -> [Swap] Lose starting exhibit and gain a random Legendary exhibit. #line:0d1b88b
         <<exchangeExhibit>>
-        {getPlayerName()} thinks this exhibit is quite good. #line:0921650
+        {getPlayerName()} thinks this is a nice exhibit. #line:0921650
         <<jump TakePill>>
     -> {$bonusOption1} #line:068b5ea
         <<jump {$bonusTarget1}>>
     -> {$bonusOption2} #line:0417847
         <<jump {$bonusTarget2}>>
 <<else>>
-    -> 【Sponsorship】Gain {$money} <sprite="Point" name="Gold">. #line:01e74a4
+    -> [Sponsor] Gain {$money} <sprite="Point" name="Gold">. #line:01e74a4
         <<gainMoney {$money}>>
         <<if getPlayerId() == "Reimu">>
-            {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">, and she carefully put the huge sum of money into her skirt pocket. #line:02d60a8
+            {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">, and she carefully put the huge sum of money into her skirt's pocket. #line:02d60a8
         <<else>>
             {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">. #line:0a756e0
         <<endif>>
@@ -95,14 +95,14 @@ title: Main
 title: Bonus1
 ---
 <<selectCards {$uncommonCard1} {$uncommonCard2} {$uncommonCard3}>>
-{getPlayerName()} tries to recall who made suspicious movements at the exhibition. #line:0c64843
+{getPlayerName()} tries her best to remember who acted suspicious at the exposition. #line:0c64843
 <<jump TakePill>>
 ===
 
 title: Bonus2
 ---
 <<gainCards {$rareCard}>>
-{getPlayerName()} chooses a direction by intuition. #line:05279de
+{getPlayerName()} goes where her gut tells her to go. #line:05279de
 <<jump TakePill>>
 ===
 
@@ -118,7 +118,7 @@ Remove a card from deck. #line:08f2af3
 title: Bonus4
 ---
 <<lEnemyName Eirin>>
-"Want one more exhibit? That will cost you." #line:0ed5756
+“Oh? If you want more exhibits, you'll have to pay a fee.” #line:0ed5756
 <<if getPlayerId() == "Reimu">>
     {getPlayerName()} hands over all her money with trembling hands. #line:0709f5e
 <<else>>
@@ -134,7 +134,7 @@ title: Bonus5
 <<varLine transformMessage>>
 Choose a card from the deck to transform. #line:0690705
 <<removeDeckCards {escape($transformMessage)} 1 1>>
-{getPlayerName()} feels she has changed. #line:083db87
+{getPlayerName()} feels different. #line:083db87
 <<gainCards {$cardsMorph1} {$cardsMorph2}>>
 <<jump TakePill>>
 ===
@@ -142,24 +142,24 @@ Choose a card from the deck to transform. #line:0690705
 title: TakePill
 ---
 <<lEnemyName Eirin>>
-"Here is the medicine I have carefully prepared."\n\nTake a |Pill|. #line:0e0ea19
--> 【The Red Pill】Gain  {$power} <sprite="Point" name="Power">. #line:045177b
+<line-height=125%> "Here's some medicine I've carefully prepared."\nTake a |Pill|. #line:0e0ea19
+-> [Red Pill] Gain  {$power} <sprite="Point" name="Power">. #line:045177b
     <<gainPower {$power}>>
-    {getPlayerName()} feels powerful. #line:07c5e2f
--> 【The Blue Pill】Gain {$maxHp} maximum life. #line:0a8b17e
+    {getPlayerName()} feels more powerful. #line:07c5e2f
+-> [Blue Pill] Gain {$maxHp} maximum life. #line:0a8b17e
     <<gainMaxHp {$maxHp} false>>
     {getPlayerName()} feels refreshed. #line:03568f9
 <<if isEasy()>>
     <<noWait>>
     <<lEnemyName Kaguya>>
-    "For the success of the mission, choose one you like and take it."\n\nChoose one|Secret Treasure|(Easy Difficulty extra bonus). #line:0e2540a
+    <line-height=125%>"For the success of the mission, take an item to your liking."\nChoose one|Secret Treasure| (Easy Difficulty extra bonus). #line:0e2540a
     <<optionExhibit 1 LongjingYu>>
     <<optionExhibit 2 FoyushiBo>>
     <<optionExhibit 3 HuoshuPiyi>>
     <<optionExhibit 4 YanZianbei>>
-    -> Gain |Jade of the Dragon's Neck|. #line:0a20386
+    -> Gain |Jewel from the Dragon's Neck|. #line:0a20386
         <<easyOption 1>>
-    -> Gain |Buddha's Bowl|. #line:0d20cc9
+    -> Gain |Buddha's Stone Bowl|. #line:0d20cc9
         <<easyOption 2>>
     -> Gain |Robe of Fire Rat|. #line:0d59ab2
         <<easyOption 3>>
@@ -167,5 +167,5 @@ title: TakePill
         <<easyOption 4>>
 <<endif>>
 <<lPlayerName>>
-Time to solve this incident. #line:0e5b413
+Time to resolve the incident. #line:0e5b413
 ===

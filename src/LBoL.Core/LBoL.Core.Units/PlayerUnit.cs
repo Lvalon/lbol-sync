@@ -15,6 +15,10 @@ public abstract class PlayerUnit : Unit
 {
 	private readonly List<Exhibit> _exhibits = new List<Exhibit>();
 
+	private readonly List<Doll> _dolls = new List<Doll>();
+
+	private int _dollSlotCount;
+
 	public PlayerUnitConfig Config { get; private set; }
 
 	public string ModelName
@@ -59,6 +63,10 @@ public abstract class PlayerUnit : Unit
 	public GameEvent<PowerEventArgs> PowerConsumed { get; } = new GameEvent<PowerEventArgs>();
 
 	public GameEvent<PowerEventArgs> PowerLost { get; } = new GameEvent<PowerEventArgs>();
+
+	public IReadOnlyList<Doll> Dolls => _dolls.AsReadOnly();
+
+	public int DollSlotCount => _dollSlotCount;
 
 	protected override string LocalizeProperty(string key, bool decorated = false, bool required = true)
 	{
@@ -252,6 +260,47 @@ public abstract class PlayerUnit : Unit
 		if (view is IPlayerUnitView view2)
 		{
 			View = view2;
+		}
+	}
+
+	internal bool HasDoll(Doll doll)
+	{
+		return _dolls.Contains(doll);
+	}
+
+	internal void AddDoll(Doll doll)
+	{
+		if (_dolls.Count >= _dollSlotCount)
+		{
+			throw new ArgumentException("[] Cannot add " + doll.DebugName + ": slot is full");
+		}
+		doll.Owner = this;
+		doll.TriggerAdding(this);
+		_dolls.Add(doll);
+		doll.TriggerAdded(this);
+	}
+
+	internal void RemoveDoll(Doll doll)
+	{
+		if (_dolls.Contains(doll))
+		{
+			throw new ArgumentException("[] Cannot remove " + doll.DebugName + ": " + DebugName + " doesn't have this doll");
+		}
+		doll.TriggerRemoving(this);
+		_dolls.Remove(doll);
+		doll.TriggerRemoved(this);
+		doll.Owner = null;
+	}
+
+	internal void SetDollSlot(int count)
+	{
+		if (count < 0 || count > 8)
+		{
+			throw new ArgumentException($"Cannot set slot count to {count}");
+		}
+		while (_dolls.Count > count)
+		{
+			RemoveDoll(_dolls[count]);
 		}
 	}
 }
