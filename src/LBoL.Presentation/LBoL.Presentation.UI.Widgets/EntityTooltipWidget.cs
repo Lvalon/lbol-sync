@@ -243,7 +243,15 @@ public class EntityTooltipWidget : MonoBehaviour
 	public void SetUltimateSkill(UltimateSkill skill)
 	{
 		SetContent(skill.Title + "「" + skill.Content + "」", Rarity.Shining, Enumerable.Empty<Keyword>(), skill.EnumerateDisplayWords(GameMaster.ShowVerboseKeywords), null, skill.Description);
-		rarityText.enabled = false;
+		rarityText.gameObject.SetActive(value: false);
+		root.localPosition = Vector3.zero;
+		RectTransform.sizeDelta = root.sizeDelta;
+	}
+
+	public void SetDoll(Doll doll)
+	{
+		SetContent(doll.Name, Rarity.Common, Enumerable.Empty<Keyword>(), Enumerable.Empty<IDisplayWord>(), null, doll.Description);
+		rarityText.gameObject.SetActive(value: false);
 		root.localPosition = Vector3.zero;
 		RectTransform.sizeDelta = root.sizeDelta;
 	}

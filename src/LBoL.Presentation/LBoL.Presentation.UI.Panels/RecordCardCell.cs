@@ -55,10 +55,21 @@ public sealed class RecordCardCell : MonoBehaviour, ICardTooltipSource, IPointer
 		set
 		{
 			_card = value;
-			nameText.color = (value.IsUpgraded ? GlobalConfig.UpgradedCardNameColor : Color.white);
-			numText.color = (value.IsUpgraded ? GlobalConfig.UpgradedCardNameColor : Color.white);
-			nameText.text = (value.IsUpgraded ? (value.Name + "+") : value.Name);
-			image.texture = ResourcesHelper.TryGetCardImage(value.Id);
+			nameText.color = (_card.IsUpgraded ? GlobalConfig.UpgradedCardNameColor : Color.white);
+			numText.color = (_card.IsUpgraded ? GlobalConfig.UpgradedCardNameColor : Color.white);
+			TextMeshProUGUI textMeshProUGUI = nameText;
+			string text;
+			if (!_card.IsUpgraded)
+			{
+				text = _card.Name;
+			}
+			else
+			{
+				int? upgradeCounter = _card.UpgradeCounter;
+				text = ((upgradeCounter.HasValue && upgradeCounter.GetValueOrDefault() > 0) ? (_card.Name + "+" + _card.UpgradeCounter.Value) : (_card.Name + "+"));
+			}
+			textMeshProUGUI.text = text;
+			image.texture = ResourcesHelper.TryGetCardImage(_card.Id);
 		}
 	}
 

@@ -593,7 +593,18 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 	{
 		if (_card != null)
 		{
-			nameText.text = (_card.IsUpgraded ? (_card.Name + "+") : _card.Name);
+			TextMeshProUGUI textMeshProUGUI = nameText;
+			string text;
+			if (!_card.IsUpgraded)
+			{
+				text = _card.Name;
+			}
+			else
+			{
+				int? upgradeCounter = _card.UpgradeCounter;
+				text = ((upgradeCounter.HasValue && upgradeCounter.GetValueOrDefault() > 0) ? (_card.Name + "+" + _card.UpgradeCounter.Value) : (_card.Name + "+"));
+			}
+			textMeshProUGUI.text = text;
 			typeText.text = ("CardType." + _card.Config.Type).Localize();
 			descriptionText.text = _card.Description;
 			nameText.color = (_card.IsUpgraded ? GlobalConfig.UpgradedCardNameColor : Color.white);

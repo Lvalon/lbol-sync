@@ -180,7 +180,7 @@ QinggeManwu:
     Draw {Value1} cards and |Upgrade| them until the end of combat.
   Name: Maiden's Waltz
   UpgradedDescription: "Draw {Value1} cards and |Upgrade| them until the end of combat.\n\
-    For each already |Upgraded| card drawn this way, gain {Value2} |Block|."
+    For each already |Upgraded| card drawn this way, gain {Value2} |Barrier|."
 YinyangXueyin:
   Description: |-
     Lose {Value2} life.
@@ -257,7 +257,8 @@ FreeFly:
 ReimuInstant:
   Description: |-
     Deal {Damage} damage.
-    End the turn. Then, {PlayerName} takes an |Extra Turn| with |Time Surge| {Mana}.
+    End the turn. Then, {PlayerName} takes an extra turn.
+    |Time Limit| {Mana}.
 
   Name: '"Dream Seal -Blink-"'
 DoubleLianhuadie:
@@ -539,15 +540,15 @@ HuashanQingjing:
 
 BailianNingshen:
   Name: Meditation
-  Description: Choose one of {Value1} random Neutral cards to add to the hand. It
-    |temporarily costs| {Mana} and has |Exile| and |Ethereal|.
+  Description: Choose one of {Value1} random common cards to add to the hand. It |temporarily
+    costs| {Mana} and has |Exile| and |Ethereal|.
   FlavorText: Ms. Byakuren's short videos from "Voice of Myourenji" series are popular
     among middle-aged and elderly villagers and young monsters.
 
-  UpgradedDescription: "Choose one of {Value1} random Neutral cards to add to the\
-    \ hand. It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.\n|Debut:|\
-    \ Add a |Radiance| to the hand."
-  ExtraDescription1: "Choose one of {Value1} random Neutral cards to add to the hand.\
+  UpgradedDescription: "Choose one of {Value1} random common cards to add to the hand.\
+    \ It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.\n|Debut:| Add\
+    \ a |Radiance| to the hand."
+  ExtraDescription1: "Choose one of {Value1} random common cards to add to the hand.\
     \ It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.\n|d:Debut: Add\
     \ a Radiance to the hand.|"
 RingoJinghua:
@@ -729,16 +730,16 @@ GroupOfKnife:
   Description: Deal {Damage} damage.
   Name: Sharp Knife Express
 ClockCorpse:
-  Description: End the turn. Then, take an |Extra Turn|. During that |Extra Turn|,
-    cards can't be drawn outside of the draw step.
+  Description: End the turn. Then, take an extra turn. Cards can't be drawn outside
+    of the draw step during that turn.
   Name: Shattered Watch
 StopTime:
   Description: When {PlayerName}'s turn ends, keep {Value1} random unspent mana instead
     of losing it.
   Name: Frozen Time
 LunaClock:
-  Description: End the turn. Then, take an |Extra Turn|. {PlayerName}'s attacks deal
-    no damage during that |Extra Turn|.
+  Description: End the turn. Then, take an extra turn. {PlayerName}'s attacks deal
+    no damage during that extra turn.
   Name: Luna Clock
 SpecialClock:
   Description: At the start of {PlayerName}'s turn, discard up to 1 card from the
@@ -765,15 +766,15 @@ MihuanJack:
   Description: At the start of {PlayerName}'s turn, gain {Value1} |Time Pulse|.
   Name: Jack of Time
 SakuyaClock:
-  Description: "Deal {Damage} damage.\n|Expel:| |Exile| this card and end {PlayerName}'s\
-    \ turn. They take an |Extra Turn|."
+  Description: "Deal {Damage} damage.\nWhen an enemy is defeated using this card,\
+    \ |Exile| it and end {PlayerName}'s turn. Then, take an extra turn."
   Name: Sakuya's Special Watch
 SakuyaGraze:
   Description: "Gain {Shield} |Barrier|.\nGain {Value1} |Graze|.\nWhen the draw pile\
     \ is shuffled, return this card to the hand instead of the draw pile."
   Name: Accidental Dodge
 LoyalMaid:
-  Description: "Gain {Shield} |Barrier|.\nAt the start of each |Extra Turn|, return\
+  Description: "Gain {Shield} |Barrier|.\nAt the start of each extra Turn, return\
     \ this card from the discard pile to the hand. It |temporarily costs| {Mana}."
   Name: Loyal Servant
 BackOfKnife:
@@ -782,20 +783,20 @@ BackOfKnife:
     \ this way."
   Name: My Blade Returns
 LunaDial:
-  Description: "End the turn. Then, take an |Extra Turn|.\n|When drawn:| This card\
-    \ costs {Mana} less this combat."
+  Description: "End the turn. Then, take an extra turn.\n|When drawn:| This card costs\
+    \ {Mana} less this combat."
   Name: Private Square
 SakuyaDio:
   Description: "|Throwing Knives| also apply {Value1} |Lock On| when played.\nEnd\
-    \ the turn. Then, {PlayerName} takes an |Extra Turn|.\nDuring that turn, add |{Value2:plural\
+    \ the turn. Then, {PlayerName} takes an extra turn.\nDuring that turn, add |{Value2:plural\
     \ one='% Throwing Knife' other='% Throwing Knives'}| to the hand instead of drawing\
     \ cards during the draw step."
   Name: You Are Next
 TimeWalk:
-  Description: "End the turn. Then, {PlayerName} takes an |Extra Turn|.\n|Time Walks|\
+  Description: "End the turn. Then, {PlayerName} takes an extra turn.\n|Time Walks|\
     \ lose all effects for the rest of combat."
   Name: Time Walk
-  ExtraDescription1: "|d: End the turn. Then, {PlayerName} takes an Extra Turn.|\n\
+  ExtraDescription1: "|d: End the turn. Then, {PlayerName} takes an extra turn.|\n\
     |Time Walks| lose all effects for the rest of combat."
 BackToFuture:
   Description: "Swap the draw and discard piles.\nDraw {Value1:plural one='% card'\
@@ -832,8 +833,8 @@ PerfectServant:
     \ more {Value1:plural one='card' other='cards'} during the draw step and gain\
     \ {Mana}."
 ExtraTurnEveryone:
-  Description: "End the turn. Then, take an |Extra Turn|.\nEnemies also take an |Extra\
-    \ Turn| the next time it is their turn."
+  Description: "End the turn. Then, take an extra turn.\nEnemies also take an extra\
+    \ turn the next time it's their turn."
   Name: Expansion Space
 Shoot:
   Description: Deal {Damage} damage.
@@ -849,7 +850,7 @@ StarShower:
   Name: Bask in Stardust
 SolarSystem:
   Description: At the start of {PlayerName}'s turn, gain {Value1} |Charge|.
-  Name: Orrery's Sun
+  Name: Sun Orrery
 ScryBlock:
   Description: Whenever {PlayerName} |scries|, gain {Value1} |Block|.
   Name: Premeditation
@@ -883,7 +884,7 @@ MeihongPower:
 MoonWorld:
   Description: At the start of {PlayerName}'s turn, {Value1:plural one='% random card
     in the hand gains' other='% random cards in the hand gain'} |Pure| this combat.
-  Name: The Unsullied World
+  Name: Filthless World
 HuiyeMana:
   Name: Tale of the Bamboo Cutter
   Description: At the start of {PlayerName}'s turn, gain {Value1} random mana; increase
@@ -1005,7 +1006,7 @@ MasterOfCollection:
     combat.
 HinaAttack:
   Description: "Deal {Damage} damage {Value1:plural one='% time' other='% times'}.\n\
-    For each |Misfortune| in the library, deal that damage an additional time."
+    For each |Misfortune| in the library, this card deals damage an additional time."
   Name: Wheel of Misfortune
 SatoriMemory:
   Description: "Choose one of {Value1} random cards from the discard pile to return\
@@ -1050,13 +1051,13 @@ XiaoemoBook:
   ExtraDescription1: "|Exile| a card from the hand.\nDraw {Value1:plural one='% card'\
     \ other='% cards'}\n|d:Debut: Add an Occult to the hand.|"
 ShannvAbility:
-  Description: At the start of {PlayerName}'s turn, apply {Value1} |Poison| to each
+  Description: At the end of {PlayerName}'s turn, apply {Value1} |Poison| to each
     enemy.
   Name: Unknown Fever
   FlavorText: The doctor reminds you to drink plenty of hot water.
 BailianBlack:
-  Description: All non-attack, non-ability cards are |Exiled| when played and cost
-    {Mana} this combat.
+  Description: "Whenever a non-Attack non-Ability card is played, |Exile| it.\nThey\
+    \ cost {Mana} to play until end of combat."
   Name: Embrace the Darkness
 LeiguAttack:
   Description: "Deal {Damage} damage to each enemy.\nEnemies with |Barrier| or |Block|\
@@ -1068,8 +1069,8 @@ MeihongFire:
     card is drawn, deal {Value1} damage to each enemy.
   Name: Indiscriminate Ignition
 TiangouOrder:
-  Description: "Deal {Damage} damage.\nWhenever the target takes attack damage, {PlayerName}\
-    \ gains {Value1} |Block|."
+  Description: "Deal {Damage} damage.\nWhenever that enemy is dealt attack damage,\
+    \ {PlayerName} gains {Value1} |Block|."
   Name: Great Tengu's Decree
 SeeFengshui:
   Description: "At the start of {PlayerName}'s turn, |Scry| {Value1}.\nWhenever a\
@@ -1192,8 +1193,8 @@ NueExile:
     \ costs| {Mana}."
   Name: Heian Dark Clouds
 ReisenMana:
-  UpgradedDescription: Choose two of |Flame|, |Flame|, |Splash| and |Splash| to add
-    to the hand.
+  UpgradedDescription: Choose two from among |Flame|, |Flame|, |Splash| and |Splash|
+    and add them to the hand.
   Description: Add either two |Flames| or two |Splashes| to the hand.
   Name: Visionary Tuning
 FourFlan:
@@ -1203,7 +1204,7 @@ FourFlan:
   ExtraDescription1: Deal {Damage} damage {Value1:plural one='% time' other='% times'}.
   Name: Four of a Kind
 ReisenAttack:
-  Description: '|For each <sprite="ManaSprite" name="2"> spent:| Deal {Damage} damage
+  Description: '|For every <sprite="ManaSprite" name="2"> spent:| Deal {Damage} damage
     to each enemy.'
   Name: Lunatic Dream
 FangxiangHeal:
@@ -1211,9 +1212,9 @@ FangxiangHeal:
     \ the discard pile. Gain {Value2} life for each card exiled in this way."
   Name: Devour Desires
 KongMana:
-  Description: "|Exile| a random card from the hand. Add mana equal to that card's\
+  Description: "|Exile| a random card from the hand. Gain mana equal to that card's\
     \ cost.\nAdd a |Rainbow| to the hand."
-  UpgradedDescription: "|Exile| a card from the hand. Add mana equal to that card's\
+  UpgradedDescription: "|Exile| a card from the hand. Gain mana equal to that card's\
     \ cost.\nAdd a |Rainbow| to the hand."
   Name: Meltdown
 RandomShoot:
@@ -1265,7 +1266,7 @@ ToolMicai:
   Description: "Gain {Value1} |Optical Camouflage|.\n|Limited【{DeckCounter}】|"
   Name: Optical Camouflage Clothing
 ToolExile:
-  Description: "|Exile| a card from the hand.\n|Limited【{DeckCounter}】|"
+  Description: "|Exile| any number of cards from the hand.\n|Limited【{DeckCounter}】|"
   Name: Intelligent Sweeping Robot
 ToolInvincible:
   Description: "Gain {Value1} |Flawless|.\n|Limited【{DeckCounter}】|"
@@ -1277,14 +1278,13 @@ ToolAmulet:
   Description: "Gain {Value1} |Amulet|.\n|Limited【{DeckCounter}】|"
   Name: Disposable Amulet
 AttackWithEveryColor:
-  Description: '|For each mana of a different color spent to play:| Deal {Damage}
-    damage.'
+  Description: '|For each mana of a different color spent:| Deal {Damage} damage.'
   Name: Colorful Attack
 Zhulianshen:
   Description: 'Gain {Block} |Block|.
 
-    Prevent the next {Value1} Status cards that would be added to the deck and |exile|
-    them instead.'
+    Negate the next {Value1} Status {Value1:plural one=''card'' other=''cards''} that
+    would be added. |d:(||Exile||d: them instead.|'
   Name: Mountain God's Rope
 XiaodingKill:
   Description: If the target has {Value1} or less life, defeat it.
@@ -1330,8 +1330,8 @@ XiaosanReflect:
   Description: "Gain {Shield} |Barrier|.\nGain {Value1} |Reflection|."
   Name: Counter Danmaku
 YijiuAttack:
-  Description: "Deal {Damage} damage.\n|Expel:| Gain {Value1} |Flawless| and |Exile|\
-    \ this card."
+  Description: "Deal {Damage} damage.\nWhen an enemy is defeated using this card,\
+    \ |Exile| it and gain {Value1} |Flawless|."
   Name: Dragon God's Thunderbolt
 HekaHellRain:
   Description: At the end of {PlayerName}'s turn, deal {Value1} damage to each enemy
@@ -1405,7 +1405,7 @@ MoonPurify:
   Name: Remove Filth
 MultiShoot:
   Description: Deal {Damage} damage{Value1:plural one='' other=' % times'}.
-  Name: MultiShoot
+  Name: Multi-Shot
 ToolMaxHp:
   Description: "Gain {Value1} maximum life.\n|Limited【{DeckCounter}】|"
   Name: Crispy Cucumber
@@ -1416,7 +1416,8 @@ VampireShoot2:
   Description: "Deal {Damage} damage. \nGain {Value1} life."
   Name: Devil's Rain
 WanderingSoul:
-  Description: Gain {Value1} |Flawless|.
+  Description: "Gain {Value1} |Flawless|.\nThis card is still in development.\nPlease\
+    \ look forward to a future update."
   Name: Wandering Soul
 RabbitFoot:
   Description: "|At the end of combat:| If this card isn't |Exiled|, gain {Value1}\
@@ -1489,7 +1490,7 @@ WhiteLaser:
   Name: Lightning Laser
 BlazingStar:
   Description: "Gain {Block} |Block|. |Block| is not lost at the start of {PlayerName}'s\
-    \ next turn.\nEnd the turn. Then, take an |Extra Turn| with |Time Surge| {Mana}."
+    \ next turn.\nEnd the turn. Then, take an extra turn.\n|Time Limit| {Mana}."
   Name: Blazing Star
 ChargingToMana:
   Description: Lose all |Charge|. For each |Charge| lost this way, gain {Mana} and
@@ -1511,8 +1512,8 @@ Shadow:
   Name: Shadow
 SakuyaLock:
   Name: Time Lockdown
-  Description: "Trigger |Silver Lockdown|.\n( {PlayerName} takes {Value1} attack damage.\
-    \ )"
+  Description: "Trigger |Silver Lockdown| once.\n( {PlayerName} takes {Value1} attack\
+    \ damage. )"
   NonbattleDescription: Trigger |Silver Lockdown|.
 BefuddledLife:
   Name: Befuddlement
@@ -1560,6 +1561,8 @@ ReverseJiejie:
   Description: Whenever {PlayerName} loses a buff, gain {Value1} |Barrier|.
 MedicineGarden:
   Name: Suzuran Garden
+  Description: "|d:This card is currently in development.\nPlease check back in a\
+    \ future update!|"
 YachieDefend:
   Name: Tortoiseshell Hell
   Description: "Prevent the next {Value1:plural one='% time' other='% times'} {PlayerName}\
@@ -1568,16 +1571,20 @@ YachieDefend:
 PaluxiCurse:
   Name: Grudge Returning
   Description: "Deal {Damage} damage.\nApply {Value1} |Weak| and |Vulnerable|.\nAdd\
-    \ a random |Misfortune| to the discard pile (it will not remain in the library\
-    \ after this combat)."
+    \ a random |Misfortune| to the discard pile. |d:(It won't remain in the library\
+    \ after this combat.)|"
 TodayYesterday:
   Name: Flower Land
-  Description: "Whenever {PlayerName} grazes an attack, gain {Value1} |Firepower|.\n\
+  Description: "Whenever {PlayerName} |Grazes| an attack, gain {Value1} |Firepower|.\n\
     Gain {Value2} |Graze|."
 LigeluCard:
   Name: Glowing Night
+  Description: "|d:This card is currently in development.\nPlease check back in a\
+    \ future update!|"
 YuyukoSing:
   Name: Song of Distant Shore
+  Description: "|d:This card is currently in development.\nPlease check back in a\
+    \ future update!|"
 DangerousMagician:
   Description: Whenever a |Throwing Knife| is used, gain {Value1} |Time Pulse|.
   Name: Dangerous Illusionist
@@ -1646,11 +1653,13 @@ ZoufangSnake:
   Name: Faith of Native God
 ZoufangWater:
   Description: "Deal {Damage} damage {Value1} times.\nThis damage is increased by\
-    \ {Value2} for each ability card played this combat. (Total {AdditionalDamage})"
+    \ {Value2} for each ability card played this combat. ({AdditionalDamage})"
   Name: Suwa Clear Water
 RuowujiCard:
   Name: Waves of Reversed Scale
-CirnoCangni:
-  Name: Hidden in the woods
+  Description: "|d:This card is currently in development.\nPlease check back in a\
+    \ future update!|"
 JunkoNightmare:
   Name: Shivering Nightmare
+  Description: "|d:This card is currently in development.\nPlease check back in a\
+    \ future update!|"

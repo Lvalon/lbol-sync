@@ -982,6 +982,12 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		case BattleMessage.EmptyDraw:
 			ShowErrorChat(_emptyDraw);
 			break;
+		case BattleMessage.ZoneFull:
+		case BattleMessage.DollSlotFull:
+		case BattleMessage.DollSlotEmpty:
+		case BattleMessage.DollSlotNotEnough:
+			Debug.Log($"[PlayBoard] Show battle message for {message}");
+			break;
 		default:
 			throw new ArgumentOutOfRangeException("message", message, null);
 		}

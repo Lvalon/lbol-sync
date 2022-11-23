@@ -10,18 +10,15 @@ public sealed class SpellConfig
 {
 	private static SpellConfig[] _data = Array.Empty<SpellConfig>();
 
-	private static Dictionary<string, SpellConfig> _NameTable = _data.ToDictionary((SpellConfig elem) => elem.Name);
+	private static Dictionary<string, SpellConfig> _IdTable = _data.ToDictionary((SpellConfig elem) => elem.Id);
 
-	public string Title { get; private set; }
-
-	public string Name { get; private set; }
+	public string Id { get; private set; }
 
 	public string Resource { get; private set; }
 
-	private SpellConfig(string Title, string Name, string Resource)
+	private SpellConfig(string Id, string Resource)
 	{
-		this.Title = Title;
-		this.Name = Name;
+		this.Id = Id;
 		this.Resource = Resource;
 	}
 
@@ -31,16 +28,16 @@ public sealed class SpellConfig
 		return Array.AsReadOnly(_data);
 	}
 
-	public static SpellConfig FromName(string Name)
+	public static SpellConfig FromId(string Id)
 	{
 		ConfigDataManager.Initialize();
 		SpellConfig value;
-		return (!_NameTable.TryGetValue(Name, out value)) ? null : value;
+		return (!_IdTable.TryGetValue(Id, out value)) ? null : value;
 	}
 
 	public override string ToString()
 	{
-		return "{SpellConfig Title=" + ConfigDataManager.System_String.ToString(Title) + ", Name=" + ConfigDataManager.System_String.ToString(Name) + ", Resource=" + ConfigDataManager.System_String.ToString(Resource) + "}";
+		return "{SpellConfig Id=" + ConfigDataManager.System_String.ToString(Id) + ", Resource=" + ConfigDataManager.System_String.ToString(Resource) + "}";
 	}
 
 	private static void Load(byte[] bytes)
@@ -49,10 +46,10 @@ public sealed class SpellConfig
 		SpellConfig[] array = new SpellConfig[binaryReader.ReadInt32()];
 		for (int i = 0; i < array.Length; i++)
 		{
-			array[i] = new SpellConfig(ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader));
+			array[i] = new SpellConfig(ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader));
 		}
 		_data = array;
-		_NameTable = _data.ToDictionary((SpellConfig elem) => elem.Name);
+		_IdTable = _data.ToDictionary((SpellConfig elem) => elem.Id);
 	}
 
 	internal static void Reload()

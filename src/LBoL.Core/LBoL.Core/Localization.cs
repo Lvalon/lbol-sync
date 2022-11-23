@@ -14,44 +14,28 @@ namespace LBoL.Core;
 
 public static class Localization
 {
-	private sealed class UppercaseFirstLetterHumanizer : IHumanizer
-	{
-		public string Humanize(string input)
-		{
-			if (input.Length > 0 && char.IsLower(input[0]))
-			{
-				return char.ToUpper(input[0]) + input[1..];
-			}
-			return input;
-		}
-	}
+	internal delegate string PluralRuleGetter(int n);
+
+	private delegate string Humanizer(string input);
 
 	private static readonly Dictionary<string, object> LocalizationTable = new Dictionary<string, object>();
 
 	private static readonly Dictionary<string, string> FailureTable = new Dictionary<string, string>();
 
-	private static readonly Dictionary<Locale, IHumanizer> HumanizerTable = new Dictionary<Locale, IHumanizer>
-	{
-		{
-			Locale.En,
-			new UppercaseFirstLetterHumanizer()
-		},
-		{
-			Locale.Ru,
-			new UppercaseFirstLetterHumanizer()
-		}
-	};
-
 	public static Locale CurrentLocale { get; private set; } = Locale.ZhHans;
 
-	public static void SetInitLocale(Locale locale)
-	{
-		CurrentLocale = locale;
-	}
+	internal static PluralRuleGetter CardinalRule { get; private set; } = FallbackRule;
+
+	internal static PluralRuleGetter OrdinalRule { get; private set; } = FallbackRule;
+
+	private static Humanizer CurrentHumanizer { get; set; }
 
 	public static void SetCurrentLocale(Locale locale)
 	{
 		CurrentLocale = locale;
+		CardinalRule = GetCardinalHandler(locale);
+		OrdinalRule = GetOrdinalHandler(locale);
+		CurrentHumanizer = GetHumanizer(locale);
 	}
 
 	private static YamlMappingNode ParseYaml(string content)
@@ -362,17 +346,124 @@ public static class Localization
 		return deserializer2.Deserialize<Dictionary<string, T>>(await ReadFileAsync(name)) ?? new Dictionary<string, T>();
 	}
 
-	public static IHumanizer GetHumanizer(Locale locale)
+	private static PluralRuleGetter GetCardinalHandler(Locale locale)
 	{
-		if (!HumanizerTable.TryGetValue(locale, out var value))
+		return locale switch
+		{
+			Locale.En => (PluralRuleGetter)EnglishCardinalRule, 
+			Locale.ZhHans => FallbackRule, 
+			Locale.ZhHant => FallbackRule, 
+			Locale.Ja => FallbackRule, 
+			Locale.Ru => RussianCardinalRule, 
+			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
+		};
+	}
+
+	private static PluralRuleGetter GetOrdinalHandler(Locale locale)
+	{
+		return locale switch
+		{
+			Locale.En => (PluralRuleGetter)EnglishOrdinalRule, 
+			Locale.ZhHans => FallbackRule, 
+			Locale.ZhHant => FallbackRule, 
+			Locale.Ja => FallbackRule, 
+			Locale.Ru => FallbackRule, 
+			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
+		};
+	}
+
+	private static string FallbackRule(int n)
+	{
+		return null;
+	}
+
+	private static string EnglishCardinalRule(int n)
+	{
+		if (n != 1)
 		{
 			return null;
 		}
-		return value;
+		return "one";
 	}
 
-	public static IHumanizer GetCurrentLocaleHumanizer()
+	private static string EnglishOrdinalRule(int n)
 	{
-		return GetHumanizer(CurrentLocale);
+		int num = n % 10;
+		int num2 = n % 100;
+		if (num == 1 && num2 != 11)
+		{
+			return "one";
+		}
+		if (num == 2 && num2 != 12)
+		{
+			return "two";
+		}
+		if (num == 3 && num2 != 13)
+		{
+			return "few";
+		}
+		return null;
+	}
+
+	private static string RussianCardinalRule(int n)
+	{
+		int num = n % 10;
+		int num2 = n % 100;
+		if (num == 1 && num2 != 11)
+		{
+			return "one";
+		}
+		if (num >= 2 && num <= 4 && (num2 < 12 || num2 > 14))
+		{
+			return "few";
+		}
+		bool flag;
+		switch (num)
+		{
+		case 0:
+		case 5:
+		case 6:
+		case 7:
+		case 8:
+		case 9:
+			flag = true;
+			break;
+		default:
+			flag = false;
+			break;
+		}
+		if (flag || (num2 >= 11 && num2 <= 14))
+		{
+			return "many";
+		}
+		return null;
+	}
+
+	private static Humanizer GetHumanizer(Locale locale)
+	{
+		if (locale == Locale.En || locale == Locale.Ru)
+		{
+			return UppercaseFirstLetter;
+		}
+		return Identity;
+	}
+
+	private static string Identity(string input)
+	{
+		return input;
+	}
+
+	private static string UppercaseFirstLetter(string input)
+	{
+		if (input.Length > 0 && char.IsLower(input[0]))
+		{
+			return char.ToUpper(input[0]) + input[1..];
+		}
+		return input;
+	}
+
+	public static string Humanize(string input)
+	{
+		return CurrentHumanizer?.Invoke(input) ?? input;
 	}
 }

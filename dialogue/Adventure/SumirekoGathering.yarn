@@ -33,22 +33,22 @@ title: Main
     <<optionCard 1 {$rareTrade2}>>
     <<optionCard 1 {$rareTrade3}>>
     <<varLine option1>>
-    【Exchange】Exchange |{getCardName($rareCard1)}| for one of three rare cards. #line:022ef50
+    [Trade] Trade |{getCardName($rareCard1)}| for one of three rare cards. #line:022ef50
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
-    【Invalid】You have no rare cards that can be exchanged. #line:0d7f696
+    [Invalid] You have no rare cards to trade. #line:0d7f696
 <<endif>>
 <<if hasMoney($payment)>>
     <<optionCard 2 {$rareTrade1}>>
     <<optionCard 2 {$rareTrade2}>>
     <<optionCard 2 {$rareTrade3}>>
     <<varLine option2>>
-    【Purchase】Pay {$payment} <sprite="Point" name="Gold"> to get one of three rare cards. #line:07a7bdc
+    [Purchase] Pay {$payment} <sprite="Point" name="Gold"> to get one of three rare cards. #line:07a7bdc
 <<else>>
     <<optionActive 2 false>>
     <<varLine option2>>
-    【Invalid】Insufficient <sprite="Point" name="Gold">. #line:00120ec
+    [Invalid] Insufficient <sprite="Point" name="Gold">. #line:00120ec
 <<endif>>
 -> {$option1} #line:0a46227
     <<lPlayerName>>
@@ -66,7 +66,7 @@ title: Main
     "Deal!"\n(That's a lot higher than the bids on trading platforms~) #line:05de04c
     <<selectCards {$rareTrade1} {$rareTrade2} {$rareTrade3}>>
     <<jump EndSell>>
--> 【Leave】Nothing happens. #line:046c8a9
+-> [Leave] Nothing happens. #line:046c8a9
     <<jump SellNothing>>
 ===
 
@@ -77,7 +77,7 @@ title: SellNothing
     "Your cards are too lousy, I don't need them~" #line:0073f47
 <<else>>
     <<lPlayerName>>
-    "Unfortunately, my income is not enough to support such a hobby." #line:0d9bed0
+    "Nah, my income's not enough to support such a hobby." #line:0d9bed0
 <<endif>>
 <<jump EndSell>>
 ===
@@ -88,7 +88,7 @@ title: EndSell
     <<jump Trade>>
 <<else>>
     <<lEnemyName Sumireko>>
-    "See you next time~" #line:0a6bd2c
+    "Until next time then~" #line:0a6bd2c
 <<endif>>
 ===
 
@@ -101,14 +101,14 @@ title: Trade
 "Th-that's Nentendo's latest console!" #line:060422d
 <<lEnemyName Sumireko>>
 "Can I have it for this high-end cosmetic? I got it from a raffle, but young people like me have no use for it." #line:04c2389
--> [Agree] Give |{getExhibitName($ns)}|，Get |{getExhibitName($yanShuang)}| #line:0ed2833
+-> [Agree] Give |{getExhibitName($ns)}|, Get |{getExhibitName($yanShuang)}| #line:0ed2833
     <<trade 1>>
     <<crossfadeAdventureImage "3" 0.2>>
     <<lEnemyName Sumireko>>
     "Awesome~ Now I can finally play the masterpiece Legend of Rinkle: Screams of the Wild!" #line:00f4cea
     <<lPlayerName>>
     (I don't think I can use these adult cosmetics either.) #line:06b0c24
--> 【Leave】Nothing happens. #line:06cd2f3
+-> [Leave] Nothing happens. #line:06cd2f3
     <<crossfadeAdventureImage "4" 0.2>>
     <<lEnemyName Sumireko>>
     "Noooo, I really want party with my classmates in Youkai Hunter: Rise..." #line:0b6b919

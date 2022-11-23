@@ -59,6 +59,8 @@ UI:
   CopyHint: Seed has been copied to clipboard.
   SeAmulet: '{0} Resisted'
   SeRemove: '{0} Disappeared'
+  SpellTitled: '  {0} "{1}"'
+  SpellUntitled: '"{0}"'
 MainMenu:
   NewGame: New Run
   RestoreGame: Continue Run
@@ -106,9 +108,9 @@ StartGame:
   DifficultyTitle: Please select a difficulty
   Rate: Complexity
   SetJadeBox: Set Jade Box (Work In Progress)
-  StoryDescription: "Solve the incident with Reimu Hakurei\nSome acts have fixed enemies\n\
-    Some \"Friendly Encounters\" are banned"
-  FreeDescription: "Solve the incident with your favorite characters\nMost story-dialogue\
+  StoryDescription: "Resolve the incident with Reimu Hakurei\nSome acts have fixed\
+    \ enemies\nSome \"Friendly Encounters\" are banned"
+  FreeDescription: "Resolve the incident with your favorite characters\nMost story-dialogue\
     \ is removed\nAll \"Friendly Encounters\" are present"
   NotReadyHint: "This character is not ready yet,\nPlease look forward to future updates."
   IsLockHint: "This character will be available\nat Unlock Level {0}"
@@ -132,7 +134,7 @@ Museum:
   CardType: Card Types
   ExhibitType:
     T1: Treasures
-    T2: Legendary
+    T2: Shining
     T3: Rare
     T4: Uncommon
     T5: Common
@@ -311,7 +313,7 @@ Rarity:
   Common: Common
   Uncommon: Uncommon
   Rare: Rare
-  Shining: Legendary
+  Shining: Shining
   Mythic: Mythic Rare
 
 CardType:
@@ -412,7 +414,7 @@ Tooltip:
     Name: Mana Base
     Description: |-
       At the start of each turn, you add mana equal to the mana in your |mana base|.
-      Your |mana base| can be extended by gaining |Legendary Exhibits|.
+      Your |mana base| can be extended by gaining |Shining Exhibits|.
 
       Your |mana base| also affects the types of cards you can find.
 
@@ -487,7 +489,7 @@ BattleHint:
     \ Hints| to check the special part of the game.\nSubsequent gameplay hints will\
     \ also follow this preference. You can adjust the gameplay hints settings in the\
     \ settings panel at any time."
-  Mana: "Right click on the card to view its details. (This also work for most of\
+  Mana: "Right click on the card to view its details. (This also works for most of\
     \ the panels in the game.)\nPlaying cards requires mana consumption. The card's\
     \ mana cost is displayed in the upper right corner.\nThere are 7 types of mana\
     \ base: colored mana <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\"\
@@ -544,16 +546,16 @@ ErrorChat:
 Explain:
   Title: Note
   LoseShinning: You can always find cards exclusive to the character you're playing
-    as, even if you lose their |Legendary Exhibit|.
+    as, even if you lose their |Shining Exhibit|.
   RollCard: "|Discoverable Cards through Card Rewards|\n\n You can only find cards\
     \ in Card Rewards if they meet the following criteria:\n 1: The card's mana cost\
     \ can be paid using the mana in the |mana base|.\n 2: If it's a Unique card, it\
     \ can only be found if you're playing as that character, or if you hold one of\
-    \ their |Legendary Exhibits|.\n    3: Each of that card's colors is present in\
-    \ your |mana base|. Chromatic mana doesn't count toward this rule.\n\n    As an\
-    \ example, say you're playing as Reimu and you hold |Dark Grimoire|, |Philosopher's\
-    \ Stone| and |Miracle Mallet|. |d:(You traded your Legendary Exhibit to Eirin...)|\
-    \ \n    The |mana base| holds <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\"\
+    \ their |Shining Exhibits|.\n    3: Each of that card's colors is present in your\
+    \ |mana base|. Chromatic mana doesn't count toward this rule.\n\n    As an example,\
+    \ say you're playing as Reimu and you hold |Dark Grimoire|, |Philosopher's Stone|\
+    \ and |Miracle Mallet|. |d:(You traded your Shining Exhibit to Eirin...)| \n \
+    \   The |mana base| holds <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\"\
     \ name=\"W\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"\
     R\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\"><sprite=\"\
     ManaSprite\" name=\"C\">. You can find cards Unqiue to Reimu and Marisa, since\
@@ -564,9 +566,9 @@ Explain:
     \ <sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"B\">, since\
     \ there is no <sprite=\"ManaSprite\" name=\"U\"> in the |mana base|, even if you\
     \ could pay <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\"\
-    > to play it.\n\n    P.S.\n    |Blank Card|, a |Legendary Exhibit|, allows you\
-    \ to find cards of |p:any color|.\n    Cards with mana value 5 or greater and\
-    \ have a generic mana cost component |d:(<sprite=\"ManaSprite\" name=\"1\">, <sprite=\"\
+    > to play it.\n\n    P.S.\n    |Blank Card|, a |Shining Exhibit|, allows you to\
+    \ find cards of |p:any color|.\n    Cards with mana value 5 or greater and have\
+    \ a generic mana cost component |d:(<sprite=\"ManaSprite\" name=\"1\">, <sprite=\"\
     ManaSprite\" name=\"2\">, etc.)| can still be found even if there isn't enough\
     \ mana in the |mana base| to play it. There are several ways to reduce the mana\
     \ cost of these cards."
@@ -586,7 +588,7 @@ Chat:
   FraudRabbitOnlyOne: Why am I the only one left! Useless idiots.
   FraudRabbitLongTurn: Tch, this is taking way too long. I'm out.
   FraudRabbitPlayer: Hey! She ran away!
-  SickGirl: '*Cough*—... *cough*...'
+  SickGirl: '*Cough*... *cough*...'
   LoveGirlPlayer: I love you!
   HetongKailang1: All done, good as new!
   Terminator:  T-800 
@@ -650,7 +652,7 @@ GameResult:
   ReturnHint: Click anywhere to return to the main menu
   UnlockHint: Newly unlocked exhibits and cards will appear in the future game run.
   Win: Incident Resolved
-  TrueEnd: Solve the incident perfectly.
+  TrueEnd: Resolve the incident perfectly.
   Lose: Failure
   BadEnd: Let's back to the past and restart.
 JadeBoxPage:

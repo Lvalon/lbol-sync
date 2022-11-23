@@ -2,13 +2,31 @@ using LBoL.Core.Units;
 
 namespace LBoL.Core.Battle.BattleActions;
 
-public sealed class RemoveDollSlotAction : SimpleEventBattleAction<DollEventArgs>
+public sealed class RemoveDollSlotAction : SimpleAction
 {
-	public RemoveDollSlotAction(Doll doll)
+	private readonly int _count;
+
+	public RemoveDollSlotAction(int count)
 	{
-		Args = new DollEventArgs
+		_count = count;
+	}
+
+	protected override void ResolvePhase()
+	{
+		PlayerUnit player = Battle.Player;
+		if (player.DollSlotCount < _count)
 		{
-			Doll = doll
-		};
+			Battle.NotifyMessage(BattleMessage.DollSlotNotEnough);
+			player.SetDollSlot(0);
+		}
+		else
+		{
+			player.SetDollSlot(player.DollSlotCount - _count);
+		}
+	}
+
+	public override string ExportDebugDetails()
+	{
+		return _count.ToString();
 	}
 }

@@ -269,13 +269,7 @@ public sealed class RuntimeFormatter
 		{
 			segment.Shoot(stringBuilder, argumentHandler);
 		}
-		string text = stringBuilder.ToString();
-		IHumanizer currentLocaleHumanizer = Localization.GetCurrentLocaleHumanizer();
-		if (currentLocaleHumanizer != null)
-		{
-			return currentLocaleHumanizer.Humanize(text);
-		}
-		return text;
+		return Localization.Humanize(stringBuilder.ToString());
 	}
 
 	internal string Format(GameEntityFormatWrapper formatWrapper)
@@ -423,48 +417,32 @@ public sealed class RuntimeFormatter
 		return false;
 	}
 
-	internal static string GetPluralSubstitude(int num, ReadOnlySpan<char> format)
+	private static string GetPluralSubstitude(int num, ReadOnlySpan<char> format)
 	{
 		if (num < 0)
 		{
-			throw new ArgumentException($"Cannot format {num} to {new string(format)}");
+			throw new ArgumentException($"Cannot substitude {num} in {new string(format)}");
 		}
-		string output;
-		if (num < 10)
-		{
-			switch (num)
-			{
-			case 0:
-				if (TryGetSubstitude(format, "zero", out output))
-				{
-					return output;
-				}
-				break;
-			case 1:
-				if (TryGetSubstitude(format, "one", out output) || TryGetSubstitude(format, "few", out output))
-				{
-					return output;
-				}
-				break;
-			case 2:
-				if (TryGetSubstitude(format, "two", out output) || TryGetSubstitude(format, "few", out output))
-				{
-					return output;
-				}
-				break;
-			default:
-				if (TryGetSubstitude(format, "few", out output))
-				{
-					return output;
-				}
-				break;
-			}
-		}
-		else if (TryGetSubstitude(format, "many", out output))
+		string text = Localization.CardinalRule(num);
+		if (text != null && TryGetSubstitude(format, text, out var output))
 		{
 			return output;
 		}
 		if (TryGetSubstitude(format, "other", out output))
+		{
+			return output;
+		}
+		throw new ArgumentException($"Cannot substitude {num} in '{new string(format)}'");
+	}
+
+	private static string GetOrdinalSubstitude(int num, ReadOnlySpan<char> format)
+	{
+		if (num < 0)
+		{
+			throw new ArgumentException($"Cannot substitude {num} in {new string(format)}");
+		}
+		string text = Localization.OrdinalRule(num);
+		if (TryGetSubstitude(format, text ?? "other", out var output))
 		{
 			return output;
 		}
@@ -491,6 +469,28 @@ public sealed class RuntimeFormatter
 			int num = convertible.ToInt32(null);
 			ReadOnlySpan<char> readOnlySpan = format;
 			substitude = GetPluralSubstitude(num, readOnlySpan[7..]);
+			return true;
+		}
+		if (format.StartsWith("cardinal ", StringComparison.OrdinalIgnoreCase))
+		{
+			if (!(arg is IConvertible convertible2))
+			{
+				throw new InvalidOperationException($"Cannot substitude cardinal format '{new string(format)}' with arg {arg}");
+			}
+			int num2 = convertible2.ToInt32(null);
+			ReadOnlySpan<char> readOnlySpan = format;
+			substitude = GetPluralSubstitude(num2, readOnlySpan[9..]);
+			return true;
+		}
+		if (format.StartsWith("ordinal ", StringComparison.OrdinalIgnoreCase))
+		{
+			if (!(arg is IConvertible convertible3))
+			{
+				throw new InvalidOperationException($"Cannot substitude ordinal format '{new string(format)}' with arg {arg}");
+			}
+			int num3 = convertible3.ToInt32(null);
+			ReadOnlySpan<char> readOnlySpan = format;
+			substitude = GetOrdinalSubstitude(num3, readOnlySpan[8..]);
 			return true;
 		}
 		if (format.StartsWith("select ", StringComparison.OrdinalIgnoreCase))

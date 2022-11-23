@@ -77,6 +77,9 @@ public static class Library
 			RegisterTypes<StatusEffect>(asmTable);
 		}), UniTask.RunOnThreadPool(() =>
 		{
+			RegisterTypes<Doll>(asmTable);
+		}), UniTask.RunOnThreadPool(() =>
+		{
 			RegisterTypes<GapOption>(asmTable);
 		}), UniTask.RunOnThreadPool(() =>
 		{
@@ -488,7 +491,15 @@ public static class Library
 	{
 		foreach (Type allType in TypeFactory<Card>.AllTypes)
 		{
-			yield return (cardType: allType, config: CardConfig.FromId(allType.Name));
+			CardConfig cardConfig = CardConfig.FromId(allType.Name);
+			if (cardConfig != null)
+			{
+				yield return (cardType: allType, config: cardConfig);
+			}
+			else
+			{
+				Debug.LogError("[Library] card config for '" + allType.Name + "' not found");
+			}
 		}
 	}
 
@@ -496,7 +507,15 @@ public static class Library
 	{
 		foreach (Type allType in TypeFactory<Exhibit>.AllTypes)
 		{
-			yield return (exhibitType: allType, config: ExhibitConfig.FromId(allType.Name));
+			ExhibitConfig exhibitConfig = ExhibitConfig.FromId(allType.Name);
+			if (exhibitConfig != null)
+			{
+				yield return (exhibitType: allType, config: exhibitConfig);
+			}
+			else
+			{
+				Debug.LogError("[Library] exhibit config for '" + allType.Name + "' not found");
+			}
 		}
 	}
 
@@ -504,7 +523,15 @@ public static class Library
 	{
 		foreach (Type allType in TypeFactory<StatusEffect>.AllTypes)
 		{
-			yield return (statusEffectType: allType, config: StatusEffectConfig.FromId(allType.Name));
+			StatusEffectConfig statusEffectConfig = StatusEffectConfig.FromId(allType.Name);
+			if (statusEffectConfig != null)
+			{
+				yield return (statusEffectType: allType, config: statusEffectConfig);
+			}
+			else
+			{
+				Debug.LogError("[Library] status-effect config for '" + allType.Name + "' not found");
+			}
 		}
 	}
 
@@ -512,7 +539,15 @@ public static class Library
 	{
 		foreach (Type allType in TypeFactory<EnemyUnit>.AllTypes)
 		{
-			yield return (enemyUnitType: allType, config: EnemyUnitConfig.FromId(allType.Name));
+			EnemyUnitConfig enemyUnitConfig = EnemyUnitConfig.FromId(allType.Name);
+			if (enemyUnitConfig != null)
+			{
+				yield return (enemyUnitType: allType, config: enemyUnitConfig);
+			}
+			else
+			{
+				Debug.LogError("[Library] enemy config for '" + allType.Name + "' not found");
+			}
 		}
 	}
 

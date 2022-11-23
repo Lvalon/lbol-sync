@@ -18,14 +18,11 @@ public sealed class DollConfig
 
 	public int? Value2 { get; private set; }
 
-	public int? InitCounter { get; private set; }
-
-	private DollConfig(string Id, int? Value1, int? Value2, int? InitCounter)
+	private DollConfig(string Id, int? Value1, int? Value2)
 	{
 		this.Id = Id;
 		this.Value1 = Value1;
 		this.Value2 = Value2;
-		this.InitCounter = InitCounter;
 	}
 
 	public static IReadOnlyList<DollConfig> AllConfig()
@@ -43,7 +40,7 @@ public sealed class DollConfig
 
 	public override string ToString()
 	{
-		return "{DollConfig Id=" + ConfigDataManager.System_String.ToString(Id) + ", Value1=" + ((!Value1.HasValue) ? "null" : ConfigDataManager.System_Int32.ToString(Value1.Value)) + ", Value2=" + ((!Value2.HasValue) ? "null" : ConfigDataManager.System_Int32.ToString(Value2.Value)) + ", InitCounter=" + ((!InitCounter.HasValue) ? "null" : ConfigDataManager.System_Int32.ToString(InitCounter.Value)) + "}";
+		return "{DollConfig Id=" + ConfigDataManager.System_String.ToString(Id) + ", Value1=" + ((!Value1.HasValue) ? "null" : ConfigDataManager.System_Int32.ToString(Value1.Value)) + ", Value2=" + ((!Value2.HasValue) ? "null" : ConfigDataManager.System_Int32.ToString(Value2.Value)) + "}";
 	}
 
 	private static void Load(byte[] bytes)
@@ -52,7 +49,7 @@ public sealed class DollConfig
 		DollConfig[] array = new DollConfig[binaryReader.ReadInt32()];
 		for (int i = 0; i < array.Length; i++)
 		{
-			array[i] = new DollConfig(ConfigDataManager.System_String.ReadFrom(binaryReader), (!binaryReader.ReadBoolean()) ? ((int?)null) : new int?(ConfigDataManager.System_Int32.ReadFrom(binaryReader)), (!binaryReader.ReadBoolean()) ? ((int?)null) : new int?(ConfigDataManager.System_Int32.ReadFrom(binaryReader)), (!binaryReader.ReadBoolean()) ? ((int?)null) : new int?(ConfigDataManager.System_Int32.ReadFrom(binaryReader)));
+			array[i] = new DollConfig(ConfigDataManager.System_String.ReadFrom(binaryReader), (!binaryReader.ReadBoolean()) ? ((int?)null) : new int?(ConfigDataManager.System_Int32.ReadFrom(binaryReader)), (!binaryReader.ReadBoolean()) ? ((int?)null) : new int?(ConfigDataManager.System_Int32.ReadFrom(binaryReader)));
 		}
 		_data = array;
 		_IdTable = _data.ToDictionary((DollConfig elem) => elem.Id);

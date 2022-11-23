@@ -299,6 +299,35 @@ public class TooltipsLayer : UiPanel
 		return _currentId;
 	}
 
+	public static int ShowDoll(DollTooltipSource source)
+	{
+		return UiManager.GetPanel<TooltipsLayer>().InternalShowDoll(source);
+	}
+
+	private int InternalShowDoll(DollTooltipSource source)
+	{
+		HideTooltip(_currentId);
+		Doll doll = source.Doll;
+		EntityTooltipWidget entityTooltipWidget = UnityEngine.Object.Instantiate(entityTooltipTemplate, transform);
+		GameObject gameObject = entityTooltipWidget.gameObject;
+		gameObject.name = "DollTooltip: " + doll.Name;
+		_currentTooltip.Add(gameObject);
+		_currentId++;
+		entityTooltipWidget.SetDoll(doll);
+		Vector2 sizeDelta = entityTooltipWidget.RectTransform.sizeDelta;
+		if (GameMaster.IsLargeTooltips)
+		{
+			Vector3 vector = new Vector3(1.5f, 1.5f, 1f);
+			entityTooltipWidget.RectTransform.localScale = vector;
+			sizeDelta *= (Vector2)vector;
+		}
+		TooltipPositioner tooltipPositioner = gameObject.AddComponent<TooltipPositioner>();
+		tooltipPositioner.TargetTransform = source.TargetRectTransform;
+		tooltipPositioner.TooltipPositions = source.TooltipPositions;
+		tooltipPositioner.TooltipSize = sizeDelta;
+		return _currentId;
+	}
+
 	public static void Hide(int id)
 	{
 		UiManager.GetPanel<TooltipsLayer>().HideTooltip(id);

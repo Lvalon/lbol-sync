@@ -14,7 +14,7 @@ title: Main
 <<set $jingQiXi to "JingQiXi">>
 <<set $drunk to "Drunk">>
 <<setAdventureImage "">>
-{getPlayerShortName()} mistakenly enters |Sanshoku Geidontei| after hours, a heavy smell of alcohol permeates the building… #line:0c9cdfa
+{getPlayerShortName()} mistakenly enters late-night |Sanshoku Geidontei|, a heavy smell of alcohol permeates the building… #line:0c9cdfa
 <<enemyTitle Miyoi>>
 <<lEnemyName Miyoi>>
 "Miss {getPlayerShortName()}! Come in! What would you like today?" #line:0c66585
@@ -24,7 +24,7 @@ title: Main
 <<optionCard 2 {$drunk}>>
 <<optionRandomExhibit 3 {$randomExhibit}>>
 <<optionActive 4 false>>
--> [A liter] Get exhibit |{getExhibitName($jingQiXi)}|, remove a card from the deck. #line:061da42
+-> [A Swig] Get exhibit |{getExhibitName($jingQiXi)}|, remove a card from the deck. #line:061da42
     <<lPlayerName>>
     "That special wine Aya drank last time, give me one too!" #line:096d262
     <<crossfadeAdventureImage "2" 0.2>>
@@ -40,10 +40,10 @@ title: Main
     <<removeDeckCard {escape($desc2)}>>
 -> [Drinking Competition] Get  {$moenyGain} <sprite="Point" name="Gold"> and two Misfortune cards |{getCardName($drunk)}|. #line:018cd9a
     <<lPlayerName>>
-    "Something wrong, Suika? You've been looking at me with a haughty face all this time. " #line:0c77879
+    "What's wrong, Suika? You've been giving me that smug look ever since I entered. " #line:0c77879
     <<enemyTitle Suika>>
     <<lEnemyName Suika>>
-    "What's wrong, {getPlayerShortName()}? Miss blackout-in-one-cup wants to challenge me?" #line:0b95170
+    "What's that, {getPlayerShortName()}? Miss blackout-in-one-cup issuin' me a challenge?" #line:0b95170
     <<crossfadeAdventureImage "2" 0.2>>
     The surrounding youkai start cheering, some even make bets on who would emerge victorious. #line:00d22c7
     <<uiSound Wine>>
@@ -57,7 +57,7 @@ title: Main
     <<crossfadeAdventureImage "3" 0.2>>
     Overflowing with resolve, {getPlayerShortName()} emerges victorious and takes home the prize.\nWas it worth it though? #line:0c29c84
     <<gainMoney {$moenyGain}>>
--> [A Small Sip] Fight a random group of enemies and get a random Rare exhibit. <<if !$isSentinel>> #line:0bea743
+-> [A Sip] Fight a random group of enemies and get a random Rare exhibit. <<if !$isSentinel>> #line:0bea743
     <<lPlayerName>>
     "Yes yes, I'll have the usual. Keep it on my tab, alright?" #line:05203c5
     <<crossfadeAdventureImage "2" 0.2>>
@@ -75,7 +75,7 @@ title: Main
     <<bgmStage>>
     <<setVisible true>>
     <<lPlayerName>>
-    "Such a power illusion, did you add something to the wine?!" #line:0e46351
+    "Such powerful illusions... did you add something to the wine?!" #line:0e46351
     <<lEnemyName Miyoi>>
     "Uwah! Please take this and keep it a secret." #line:0b0300d
     <<optionExhibit 1 {$randomExhibit}>>
@@ -86,5 +86,5 @@ title: Main
     -> [Refuse] Nothing happens. #line:0d8166c
         <<lPlayerName>>
         "No need, I'm not falling for your tricks anymore." #line:01b5a50
--> 【Invalid】All eligible exhibits have been acquired. <<if $isSentinel>> #line:0ea1dc5
+-> [Invalid] All eligible exhibits have been acquired. <<if $isSentinel>> #line:0ea1dc5
 ===

@@ -155,7 +155,7 @@ public class GameEntry : MonoBehaviour
 				await UiManager.LoadPanelAsync<StartupSelectLocalePanel>();
 				locale = await UiManager.GetPanel<StartupSelectLocalePanel>().ShowAsync(_platformHandler.GetDefaultLocale());
 			}
-			Localization.SetInitLocale(locale.Value);
+			Localization.SetCurrentLocale(locale.Value);
 			await L10nManager.InitializeAsync();
 			await UiManager.LoadDialogAsync<UpgradeCardDialog>();
 			await UiManager.LoadDialogAsync<MessageDialog>();

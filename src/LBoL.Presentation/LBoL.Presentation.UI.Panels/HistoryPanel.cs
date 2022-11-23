@@ -397,7 +397,7 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 					list2.Add(UiUtils.WrapByColor(text3, valueOrDefault));
 				}
 			}
-			exhibitStatsText.text = string.Join(" ", list2);
+			exhibitStatsText.text = string.Join("   ", list2);
 			Dictionary<Rarity, int> dictionary2 = new Dictionary<Rarity, int>();
 			int num9 = 0;
 			cardsParent.DestroyChildren();
@@ -451,7 +451,7 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 				string text5 = "History.StatsSegment".LocalizeFormat("CardType.Misfortune".Localize(), num9);
 				list3.Add(UiUtils.WrapByColor(text5, misfortuneColor));
 			}
-			cardStatsText.text = string.Join(" ", list3);
+			cardStatsText.text = string.Join("   ", list3);
 			seedText.text = RandomGen.SeedToString(record.Seed);
 			playedTimeText.text = "History.PlayedTime".LocalizeFormat(Utils.SecondsToHHMMSS(record.TotalSeconds));
 		}

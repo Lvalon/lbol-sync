@@ -4,16 +4,15 @@ using System.IO;
 using LBoL.ConfigData;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
+using UnityEngine;
 
 namespace LBoL.Core.Units;
 
 public abstract class Doll : GameEntity
 {
-	private int? _counter;
-
 	private readonly GameEventHandlerHolder _ownerHandlerHolder = new GameEventHandlerHolder();
 
-	private readonly WeakReference<Unit> _owner = new WeakReference<Unit>(null);
+	private readonly WeakReference<PlayerUnit> _owner = new WeakReference<PlayerUnit>(null);
 
 	internal override GameEventPriority DefaultEventPriority => GameEventPriority.ConfigDefault;
 
@@ -21,25 +20,19 @@ public abstract class Doll : GameEntity
 
 	public int Value1 => Config.Value1 ?? throw new InvalidDataException(DebugName + " has no 'Value1' in config");
 
-	public int Value2 => Config.Value1 ?? throw new InvalidDataException(DebugName + " has no 'Value2' in config");
+	public int Value2 => Config.Value2 ?? throw new InvalidDataException(DebugName + " has no 'Value2' in config");
 
-	public int? Counter
-	{
-		get
-		{
-			return _counter;
-		}
-		protected set
-		{
-			if (_counter != value)
-			{
-				_counter = value;
-				NotifyChanged();
-			}
-		}
-	}
+	public virtual int? UpCounter => null;
 
-	public Unit Owner
+	public virtual Color UpCounterColor => Color.white;
+
+	public virtual int? DownCounter => null;
+
+	public virtual Color DownCounterColor => Color.white;
+
+	protected virtual int OwnerDollLevel => Owner?.DollLevel ?? 0;
+
+	public PlayerUnit Owner
 	{
 		get
 		{

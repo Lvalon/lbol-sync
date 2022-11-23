@@ -64,6 +64,8 @@ public abstract class PlayerUnit : Unit
 
 	public GameEvent<PowerEventArgs> PowerLost { get; } = new GameEvent<PowerEventArgs>();
 
+	public int DollLevel => 0;
+
 	public IReadOnlyList<Doll> Dolls => _dolls.AsReadOnly();
 
 	public int DollSlotCount => _dollSlotCount;
@@ -282,7 +284,7 @@ public abstract class PlayerUnit : Unit
 
 	internal void RemoveDoll(Doll doll)
 	{
-		if (_dolls.Contains(doll))
+		if (!_dolls.Contains(doll))
 		{
 			throw new ArgumentException("[] Cannot remove " + doll.DebugName + ": " + DebugName + " doesn't have this doll");
 		}
@@ -302,5 +304,6 @@ public abstract class PlayerUnit : Unit
 		{
 			RemoveDoll(_dolls[count]);
 		}
+		_dollSlotCount = count;
 	}
 }

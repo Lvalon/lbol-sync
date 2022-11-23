@@ -51,14 +51,14 @@ public sealed class SatoriCounseling : Adventure
 
 	[RuntimeCommand("analyse", "")]
 	[UsedImplicitly]
-	public void Analyse(int isPlayer, int isCombat, int isColorful)
+	public void Analyse(int isPlayer, int isColorful)
 	{
 		ManaGroup value = GameRun.BaseMana;
 		if (isColorful == 0)
 		{
 			value = Convert2MonoColor(GameRun.BaseMana, GameRun.BaseMana.MaxTrivialColor);
 		}
-		Card[] array = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyUncommon, new OwnerWeightTable(isPlayer, Revert(isPlayer), 0f, Revert(isPlayer)), new CardTypeWeightTable(isCombat, isCombat, Revert(isCombat), Revert(isCombat), 0f, 0f, 0f)), 1, value, colorLimit: true, applyFactors: true, ensureCount: false, (isColorful > 0) ? ((Predicate<CardConfig>)((CardConfig config) => config.Colors.Count > 1)) : ((Predicate<CardConfig>)((CardConfig config) => config.Colors.Count <= 1)));
+		Card[] array = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyUncommon, new OwnerWeightTable(isPlayer, Revert(isPlayer), 0f, Revert(isPlayer)), CardTypeWeightTable.CanBeLoot), 1, value, colorLimit: true, applyFactors: true, ensureCount: false, (isColorful > 0) ? ((Predicate<CardConfig>)((CardConfig config) => config.Colors.Count > 1)) : ((Predicate<CardConfig>)((CardConfig config) => config.Colors.Count <= 1)));
 		if (array.Length < 1)
 		{
 			Storage.SetValue("$noPill", boolValue: true);

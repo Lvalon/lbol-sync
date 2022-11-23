@@ -6,5 +6,6 @@ public enum BattleMessage
 	ZoneFull,
 	EmptyDraw,
 	DollSlotFull,
-	DollSlotEmpty
+	DollSlotEmpty,
+	DollSlotNotEnough
 }

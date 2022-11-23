@@ -21,6 +21,9 @@ public class UnitStatusHud : UiPanel
 	private UnitInfoWidget unitInfoTemplate;
 
 	[SerializeField]
+	private DollInfoWidget dollInfoTemplate;
+
+	[SerializeField]
 	private ChatWidget chatTemplate;
 
 	public override PanelLayer Layer => PanelLayer.Bottom;
@@ -49,6 +52,13 @@ public class UnitStatusHud : UiPanel
 		UnitInfoWidget unitInfoWidget = Object.Instantiate(unitInfoTemplate, mainLayer);
 		unitInfoWidget.Unit = unit;
 		return unitInfoWidget;
+	}
+
+	public DollInfoWidget CreateDollWidget(Doll doll)
+	{
+		DollInfoWidget dollInfoWidget = Object.Instantiate(dollInfoTemplate, mainLayer);
+		dollInfoWidget.Doll = doll;
+		return dollInfoWidget;
 	}
 
 	public ChatWidget CreateChatWidget(UnitView unitView)

@@ -6,7 +6,6 @@
 // <<declare $payment = 0>>
 // <<declare $hpGain = 0>>
 // <<declare $isPlayer = 0>>
-// <<declare $isCombat = 0>>
 // <<declare $isColorful = 0>>
 // <<declare $noPill = false>>
 
@@ -36,10 +35,10 @@ title: Main
     "That will depend on the test. Have you felt invincible lately?" #line:0e5474b
     -> Yes (Wish to gain {getPlayerShortName()}'s exclusive cards). #line:0006a4e
         <<set $isPlayer to 1>>
-        <<jump WhichType>>
+        <<jump WhichColor>>
     -> No (Wish to gain neutral cards or exclusive cards of other characters). #line:0d5424a
         <<set $isPlayer to 0>>
-        <<jump WhichType>>
+        <<jump WhichColor>>
 -> 【Suggestion Therapy】Choose one of twenty uncommon or common cards to add to the deck. #line:04fdd25
     <<lPlayerName>>
     "Don't talk nonsense, I have no mental issues." #line:0a56309
@@ -71,18 +70,6 @@ title: Main
     "Please stop! That's enough or today's treatment." #line:0f61adc
 ===
 
-title: WhichType
----
-<<lEnemyName Satori>>
-"Do you often feel that spell card duels are meaningless?" #line:0514a09
--> Yes (Wish to gain |Skill| or |Ability| cards). #line:0488237
-    <<set $isCombat to 0>>
-    <<jump WhichColor>>
--> No (Wish to gain |Attack| or |Defense| cards). #line:01d4bc7
-    <<set $isCombat to 1>>
-    <<jump WhichColor>>
-===
-
 title: WhichColor
 ---
 <<lEnemyName Satori>>
@@ -97,11 +84,11 @@ title: WhichColor
 
 title: Treatment
 ---
-<<analyse {$isPlayer} {$isCombat} {$isColorful}>>
+<<analyse {$isPlayer} {$isColorful}>>
 <<if $noPill>>
     <<crossfadeAdventureImage "3" 0.2>>
     <<lEnemyName Satori>>
-    "Well... you are very, very sick, you will have to consume a lot of |{getCardName($rarePill)}|."\n\n(What was {getPlayerShortName()} thinking, I couldn't see through her at all...) #line:06bbd23
+    "Well... you are very, very sick, you will have to consume a lot of |{getCardName($rarePill)}|."\n\n(Dr.Satori hasn't found any valid card.) #line:06bbd23
     <<gainPills>>
     <<lEnemyName Satori>>
     "Now, the treatment fee please~" #line:0abbe9a

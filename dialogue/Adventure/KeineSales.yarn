@@ -52,7 +52,7 @@ Nameless Presence #line:01bf833
 <<varLine question2Source>>
 [History Question] Answer correctly to win |{getExhibitName($artifactB)}|. #line:008a879
 <<varLine question3Source>>
-[Engineering Question] Answer correctly to win|{getExhibitName($artifactC)}|. #line:05bdc79
+[Engineering Question] Answer correctly to win |{getExhibitName($artifactC)}|. #line:05bdc79
 <<rollQuestions>>
 <<setJunko {escape($junkoTitle)}>>
 <<if hasMoney($payment)>>
@@ -172,7 +172,7 @@ title: HistoryQuestion
 title: ApplianceQuestion
 ---
 <<lEnemyName Keine>>
-"Which of the following components is an important part of a|{getExhibitName($artifactC)}|?" #line:09fb8b4
+"Which of the following components is an important part of a |{getExhibitName($artifactC)}|?" #line:09fb8b4
 -> Tuner #line:00336cb
     <<applianceCheck 0>>
     <<jump ApplianceFeedback>>
@@ -193,7 +193,7 @@ title: MathFeedback
     <<gainExhibit {$artifactA}>>
     <<set $Didyouknow to $artifactANo>>
     <<lEnemyName Keine>>
-    "As a bonus, here's some trivia about the {getPlayerShortName()}~" #line:0b5bbe0
+    "As a bonus, here's some trivia about these appliances~" #line:0b5bbe0
     <<jump DidYouKnow>>
 <<else>>
     <<if $stageNo == 1>>

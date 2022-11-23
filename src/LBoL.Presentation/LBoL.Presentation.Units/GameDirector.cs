@@ -146,7 +146,7 @@ public class GameDirector : Singleton<GameDirector>
 		battle.ActionViewer.Unregister<ApplyStatusEffectAction>(ApplyStatusEffectViewer);
 		battle.ActionViewer.Unregister<RemoveStatusEffectAction>(RemoveStatusEffectViewer);
 		battle.GlobalStatusChanged -= OnGlobalStatusChanged;
-		Player.LeaveBattle();
+		Player.LeaveBattle(battle);
 	}
 
 	private void OnGlobalStatusChanged()

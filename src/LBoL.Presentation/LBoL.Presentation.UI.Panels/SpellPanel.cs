@@ -1,6 +1,10 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using DG.Tweening;
+using JetBrains.Annotations;
+using LBoL.Core;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
 using UnityEngine;
@@ -10,6 +14,15 @@ namespace LBoL.Presentation.UI.Panels;
 
 public class SpellPanel : UiPanel
 {
+	private sealed class Entry
+	{
+		[UsedImplicitly]
+		public string Title { get; set; }
+
+		[UsedImplicitly]
+		public string Name { get; set; }
+	}
+
 	[SerializeField]
 	private Transform root;
 
@@ -46,6 +59,8 @@ public class SpellPanel : UiPanel
 
 	private string _currentKey;
 
+	private IDictionary<string, Entry> _l10nTable;
+
 	public override PanelLayer Layer => PanelLayer.Top;
 
 	public void Awake()
@@ -59,16 +74,38 @@ public class SpellPanel : UiPanel
 		}
 	}
 
-	public void SetSpellName(string title, string content, string spellKey)
+	public override async UniTask CustomLocalizationAsync()
+	{
+		try
+		{
+			_l10nTable = await Localization.LoadFileAsync<Entry>("Spell");
+		}
+		catch (Exception ex)
+		{
+			Debug.LogError("[SpellPanel] localization failed: " + ex.Message);
+			_l10nTable = new Dictionary<string, Entry>();
+		}
+	}
+
+	public void SetSpellNameByKey(string configKey, string spellKey)
 	{
 		_currentKey = spellKey;
-		if (title != null)
+		if (_l10nTable == null || !_l10nTable.TryGetValue(configKey, out var value))
 		{
-			spellName.text = "  " + title + "「" + content + "」";
+			value = new Entry();
+		}
+		Entry entry = value;
+		if (entry.Name == null)
+		{
+			string text = (entry.Name = "<Empty>");
+		}
+		if (value.Title != null)
+		{
+			spellName.text = "UI.SpellTitled".LocalizeFormat(value.Title, value.Name);
 		}
 		else
 		{
-			spellName.text = "「" + content + "」";
+			spellName.text = "UI.SpellUntitled".LocalizeFormat(value.Name);
 		}
 	}
 
@@ -106,9 +143,9 @@ public class SpellPanel : UiPanel
 		spellName.DOFade(1f, 0.2f).From(0f);
 		if (_currentKey != null && declareTemplates.ContainsKey(_currentKey))
 		{
-			SpellDeclareWidget spellDeclareWidget = Object.Instantiate(declareTemplates[_currentKey], spellRoot);
+			SpellDeclareWidget spellDeclareWidget = UnityEngine.Object.Instantiate(declareTemplates[_currentKey], spellRoot);
 			spellDeclareWidget.DoAnimationIn();
-			Object.Destroy(spellDeclareWidget.gameObject, 3f);
+			UnityEngine.Object.Destroy(spellDeclareWidget.gameObject, 3f);
 			yield return new WaitForSeconds(2f);
 		}
 		else

@@ -30,9 +30,9 @@ title: Main
     <<optionCard 4 {$newsTidbit}>>
     <<lEnemyName Hatate>>
     "Why have you decided to take part in this incident, Miss {getPlayerShortName()}?" #line:0f1ab7b
-    -> [Incident Resolving] Gain |{getCardName($newsPositive)}|. #line:0c26759
+    -> [For Gensokyo] Gain |{getCardName($newsPositive)}|. #line:0c26759
         <<lEnemyName Hatate>>
-        "...Such a noble pursuit! I'll definitely promote it!" #line:093187e
+        "...Such noble goals! I'll definitely promote it!" #line:093187e
         {getPlayerName()}'s righteous deed begins to spread in Gensokyo after Hatate added some "details". #line:0e860d0
         <<gainCards {$newsPositive}>>
     -> [For Money] Gain |{getCardName($newsNegative)}|, gain {$moneyGain} <sprite="Point" name="Gold">. #line:01f1aca

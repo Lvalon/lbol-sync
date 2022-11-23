@@ -232,6 +232,10 @@ public abstract class Unit : GameEntity
 			throw new InvalidOperationException("Cannot enter battle while already in battle");
 		}
 		Battle = battle;
+		if (this is PlayerUnit playerUnit)
+		{
+			playerUnit.SetDollSlot(playerUnit.Config.InitialDollSlots);
+		}
 		OnEnterBattle(battle);
 	}
 
@@ -244,6 +248,10 @@ public abstract class Unit : GameEntity
 		TurnCounter = 0;
 		ClearBlockShield();
 		ClearStatusEffects();
+		if (this is PlayerUnit playerUnit)
+		{
+			playerUnit.SetDollSlot(0);
+		}
 		_battleHandlerHolder.ClearEventHandlers();
 		OnLeaveBattle();
 		Battle = null;

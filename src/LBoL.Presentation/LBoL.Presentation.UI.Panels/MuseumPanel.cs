@@ -212,14 +212,14 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	{
 		_characterFilterList.Add("Neutral", characterToggleTemplate);
 		characterToggleTemplate.GetComponent<CharacterToggleWidget>().SetCharacter("Tooltip.EntityTitle.Neutral".Localize(), portraitList["Neutral"], isSelectable: true);
-		foreach (PlayerUnitConfig item2 in from player in PlayerUnitConfig.AllConfig()
-			orderby player.Order
+		foreach (PlayerUnit item2 in from player in Library.GetSelectablePlayers()
+			orderby player.Config.Order
 			select player)
 		{
-			PlayerUnit playerUnit = Library.CreatePlayerUnit(item2.Id);
+			PlayerUnitConfig config = item2.Config;
 			Toggle toggle = UnityEngine.Object.Instantiate(characterToggleTemplate, characterToggleLayout);
-			_characterFilterList.Add(item2.Id, toggle);
-			toggle.GetComponent<CharacterToggleWidget>().SetCharacter(playerUnit.Name, portraitList[item2.Id], item2.IsSelectable);
+			_characterFilterList.Add(config.Id, toggle);
+			toggle.GetComponent<CharacterToggleWidget>().SetCharacter(item2.Name, portraitList[config.Id], config.IsSelectable);
 		}
 		characterToggleTemplate.transform.SetAsLastSibling();
 		GridLayoutGroup component = characterToggleLayout.GetComponent<GridLayoutGroup>();

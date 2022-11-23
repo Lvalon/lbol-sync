@@ -148,9 +148,18 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	[SerializeField]
 	private Transform infoPoint;
 
+	[SerializeField]
+	private Transform dollRoot;
+
 	[Header("Resource Ref")]
 	[SerializeField]
 	private RuntimeAnimatorController simpleUnitAnimatorController;
+
+	[SerializeField]
+	private DollSlotView dollSlotTemplate;
+
+	[SerializeField]
+	private DollView dollTemplate;
 
 	private string _unitName;
 
@@ -199,6 +208,14 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	private const string FallbackCharacter = "Koishi";
 
 	private readonly Dictionary<string, EffectWidget> _effectDictionary = new Dictionary<string, EffectWidget>();
+
+	private readonly List<DollSlotView> _slots = new List<DollSlotView>();
+
+	private readonly List<DollView> _dolls = new List<DollView>();
+
+	private const float DollTweenDuration = 0.1f;
+
+	private const float DollDeltaX = 0.7f;
 
 	private readonly List<EffectBulletView> _orbs = new List<EffectBulletView>(3);
 
@@ -586,17 +603,18 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	{
 		SpellAnimation();
 		AudioManager.PlaySfx("SpellDeclare");
-		SpellConfig spellConfig = SpellConfig.FromName(spellName);
+		SpellConfig spellConfig = SpellConfig.FromId(spellName);
 		if (spellConfig == null)
 		{
-			spellConfig = SpellConfig.FromName("未填写符卡名");
+			spellName = "未填写符卡名";
+			spellConfig = SpellConfig.FromId(spellName);
 			if (spellConfig == null)
 			{
 				throw new InvalidOperationException("丢失了默认SpellConfig字段");
 			}
 		}
 		SpellPanel panel = UiManager.GetPanel<SpellPanel>();
-		panel.SetSpellName(spellConfig.Title, spellConfig.Name, spellConfig.Resource);
+		panel.SetSpellNameByKey(spellName, spellConfig.Resource);
 		panel.CallSpellDeclare(_spellPortrait, _spellColors ?? GetDefaultSpellColors(), _spellV2.x, _spellV2.y, _spellScale);
 	}
 
@@ -1564,10 +1582,28 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	public void EnterBattle(BattleController battle)
 	{
+		if (Unit is PlayerUnit)
+		{
+			battle.ActionViewer.Register<CreateDollSlotAction>(ViewCreateDollSlot);
+			battle.ActionViewer.Register<RemoveDollSlotAction>(ViewRemoveDollSlot);
+			battle.ActionViewer.Register<CreateDollAction>(ViewCreateDoll);
+			battle.ActionViewer.Register<TriggerDollActiveAction>(ViewTriggerDollActive);
+			battle.ActionViewer.Register<TriggerDollPassiveAction>(ViewTriggerDollPassive);
+			InitDollSlots();
+		}
 	}
 
-	public void LeaveBattle()
+	public void LeaveBattle(BattleController battle)
 	{
+		if (Unit is PlayerUnit)
+		{
+			battle.ActionViewer.Register<CreateDollSlotAction>(ViewCreateDollSlot);
+			battle.ActionViewer.Register<RemoveDollSlotAction>(ViewRemoveDollSlot);
+			battle.ActionViewer.Register<CreateDollAction>(ViewCreateDoll);
+			battle.ActionViewer.Register<TriggerDollActiveAction>(ViewTriggerDollActive);
+			battle.ActionViewer.Register<TriggerDollPassiveAction>(ViewTriggerDollPassive);
+			ClearDolls();
+		}
 		UpdateShieldColliders();
 		if ((bool)_statusWidget)
 		{
@@ -1922,6 +1958,184 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		if ((bool)_infoWidget)
 		{
 			_infoWidget.ShowSePopup(content, seType, number, popType);
+		}
+	}
+
+	private void InitDollSlots()
+	{
+		if (!(Unit is PlayerUnit playerUnit))
+		{
+			return;
+		}
+		if (_slots.NotEmpty())
+		{
+			ClearDolls();
+		}
+		foreach (int item in ..playerUnit.DollSlotCount)
+		{
+			_ = item;
+			_slots.Add(CreateDollSlotView(dollRoot));
+		}
+		AdjustDollSlotsPosition(tween: false);
+		AdjustDollsPosition(tween: false);
+	}
+
+	private void ClearDolls()
+	{
+		if (!(Unit is PlayerUnit))
+		{
+			return;
+		}
+		foreach (DollSlotView slot in _slots)
+		{
+			slot.DOKill();
+			UnityEngine.Object.Destroy(slot.gameObject);
+		}
+		_slots.Clear();
+		foreach (DollView doll in _dolls)
+		{
+			doll.DOKill();
+			UnityEngine.Object.Destroy(doll.gameObject);
+		}
+		_dolls.Clear();
+	}
+
+	private DollSlotView CreateDollSlotView(Transform parent)
+	{
+		return UnityEngine.Object.Instantiate(dollSlotTemplate, parent);
+	}
+
+	private DollView CreateDollView(Doll doll, Transform parent)
+	{
+		DollView dollView = UnityEngine.Object.Instantiate(dollTemplate, parent);
+		Transform transform = dollView.transform;
+		transform.localPosition = transform.localPosition.WithZ(0.1f);
+		dollView.Doll = doll;
+		return dollView;
+	}
+
+	private void AdjustDollSlotsPosition(bool tween)
+	{
+		float num = (float)(_slots.Count - 1) * 0.7f / 2f;
+		foreach (var item3 in _slots.WithIndices())
+		{
+			int item = item3.index;
+			DollSlotView item2 = item3.elem;
+			float num2 = num - (float)item * 0.7f;
+			Transform transform = item2.transform;
+			transform.DOKill();
+			if (tween)
+			{
+				transform.DOLocalMoveX(num2, 0.1f);
+			}
+			else
+			{
+				transform.localPosition = transform.localPosition.WithX(num2);
+			}
+		}
+	}
+
+	private void AdjustDollsPosition(bool tween)
+	{
+		float num = (float)(_slots.Count - 1) * 0.7f / 2f;
+		foreach (var item3 in _dolls.WithIndices())
+		{
+			int item = item3.index;
+			DollView item2 = item3.elem;
+			float num2 = num - (float)item * 0.7f;
+			Transform transform = item2.transform;
+			transform.DOKill();
+			if (tween)
+			{
+				transform.DOLocalMoveX(num2, 0.1f);
+			}
+			else
+			{
+				transform.localPosition = transform.localPosition.WithX(num2);
+			}
+		}
+	}
+
+	public IEnumerator ViewCreateDoll(CreateDollAction action)
+	{
+		Doll doll = action.Args.Doll;
+		Debug.Log("[UnitView] Create doll " + doll.Id);
+		DollView dollView = CreateDollView(doll, dollRoot);
+		Transform transform = dollView.transform;
+		Vector3 localPosition = _slots[_dolls.Count].transform.localPosition;
+		transform.localPosition = transform.localPosition.With(localPosition.x, localPosition.y);
+		_dolls.Add(dollView);
+		yield return new WaitForSeconds(0.1f);
+	}
+
+	public IEnumerator ViewCreateDollSlot(CreateDollSlotAction action)
+	{
+		int dollSlotCount = ((PlayerUnit)Unit).DollSlotCount;
+		if (dollSlotCount < _slots.Count)
+		{
+			Debug.LogError($"[UnitView] Target doll slot count {dollSlotCount} is lesser than current ({_slots.Count})");
+			yield break;
+		}
+		for (int i = _slots.Count; i < dollSlotCount; i++)
+		{
+			_slots.Add(CreateDollSlotView(dollRoot));
+		}
+		AdjustDollSlotsPosition(tween: true);
+		AdjustDollsPosition(tween: true);
+		yield return new WaitForSeconds(0.1f);
+	}
+
+	public IEnumerator ViewRemoveDollSlot(RemoveDollSlotAction action)
+	{
+		int dollSlotCount = ((PlayerUnit)Unit).DollSlotCount;
+		if (dollSlotCount > _slots.Count)
+		{
+			Debug.LogError($"[UnitView] Target doll slot count {dollSlotCount} is lesser than current ({_slots.Count})");
+			yield break;
+		}
+		for (int i = dollSlotCount; i < _slots.Count; i++)
+		{
+			UnityEngine.Object.Destroy(_slots[i].gameObject);
+		}
+		_slots.RemoveRange(dollSlotCount, _slots.Count - dollSlotCount);
+		for (int j = dollSlotCount; j < _dolls.Count; j++)
+		{
+			UnityEngine.Object.Destroy(_dolls[j].gameObject);
+		}
+		_dolls.RemoveRange(dollSlotCount, _dolls.Count - dollSlotCount);
+		AdjustDollsPosition(tween: true);
+		AdjustDollSlotsPosition(tween: true);
+	}
+
+	public IEnumerator ViewTriggerDollActive(TriggerDollActiveAction action)
+	{
+		return ViewTrigger(action.Args);
+	}
+
+	public IEnumerator ViewTriggerDollPassive(TriggerDollPassiveAction action)
+	{
+		return ViewTrigger(action.Args);
+	}
+
+	private IEnumerator ViewTrigger(DollTriggeredEventArgs args)
+	{
+		Doll doll = args.Doll;
+		int viewIndex = _dolls.FindIndex((DollView dollView) => dollView.Doll == doll);
+		if (viewIndex >= 0)
+		{
+			DollView view = _dolls[viewIndex];
+			view.ShowTriggerEffect();
+			yield return new WaitForSeconds(0.1f);
+			if (args.Remove)
+			{
+				UnityEngine.Object.Destroy(view.gameObject);
+				_dolls.RemoveAt(viewIndex);
+				AdjustDollsPosition(tween: true);
+			}
+		}
+		else
+		{
+			Debug.LogError("[UnitView] Cannot find doll view for " + doll.DebugName);
 		}
 	}
 
