@@ -1404,6 +1404,18 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 				return CameraController.ScenePositionToWorldPositionInUI(enemy2.transform.position);
 			}
 		}
+		else if (source is Doll doll)
+		{
+			UnitView player2 = GameDirector.Player;
+			if ((bool)player2)
+			{
+				DollView dollView = player2.FindDoll(doll);
+				if ((bool)dollView)
+				{
+					return CameraController.ScenePositionToWorldPositionInUI(dollView.transform.position);
+				}
+			}
+		}
 		return null;
 	}
 

@@ -6,5 +6,9 @@ public enum Locale
 	ZhHans,
 	ZhHant,
 	Ja,
-	Ru
+	Ru,
+	Es,
+	Pl,
+	Pt,
+	Fr
 }

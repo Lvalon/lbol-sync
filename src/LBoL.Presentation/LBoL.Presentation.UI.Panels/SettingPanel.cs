@@ -20,15 +20,6 @@ namespace LBoL.Presentation.UI.Panels;
 
 public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 {
-	private class LocaleItem
-	{
-		public int Index { get; set; }
-
-		public string Name { get; set; }
-
-		public Locale Locale { get; set; }
-	}
-
 	[Header("主设置引用")]
 	[SerializeField]
 	private TMP_Dropdown resolutionDropdown;
@@ -165,28 +156,6 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	[SerializeField]
 	private CanvasGroup keyBindingsGroup;
 
-	private readonly List<LocaleItem> _locales = new List<LocaleItem>
-	{
-		new LocaleItem
-		{
-			Index = 0,
-			Name = "English",
-			Locale = Locale.En
-		},
-		new LocaleItem
-		{
-			Index = 1,
-			Name = "简体中文",
-			Locale = Locale.ZhHans
-		},
-		new LocaleItem
-		{
-			Index = 5,
-			Name = "Русский",
-			Locale = Locale.Ru
-		}
-	};
-
 	private CanvasGroup _canvasGroup;
 
 	private IReadOnlyList<Vector2Int> _resolutions;
@@ -319,8 +288,8 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		ResetPreferenceSettings();
 		ResetKeyBindings();
 		localeDropdown.ClearOptions();
-		localeDropdown.AddOptions(_locales.Select((LocaleItem l) => l.Name).ToList());
-		localeDropdown.SetValueWithoutNotify(_locales.FindIndex((LocaleItem l) => l.Locale == Localization.CurrentLocale));
+		localeDropdown.AddOptions(LocaleSettingItem.All.Select((LocaleSettingItem l) => l.Name).ToList());
+		localeDropdown.SetValueWithoutNotify(LocaleSettingItem.All.FindIndexOf((LocaleSettingItem l) => l.Locale == Localization.CurrentLocale));
 		switch (payload)
 		{
 		case SettingsPanelType.MainMenu:
@@ -374,7 +343,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 
 	public void UI_SetLocale(int index)
 	{
-		Locale locale = _locales[index].Locale;
+		Locale locale = LocaleSettingItem.All[index].Locale;
 		if (locale != Localization.CurrentLocale)
 		{
 			StartCoroutine(CoChangeLocale(locale));

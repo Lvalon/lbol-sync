@@ -129,6 +129,8 @@ public abstract class Unit : GameEntity
 
 	public GameEvent<HealEventArgs> HealingReceived { get; } = new GameEvent<HealEventArgs>();
 
+	public GameEvent<DollValueArgs> DollValueGenerating { get; } = new GameEvent<DollValueArgs>();
+
 	public GameEvent<StatusEffectApplyEventArgs> StatusEffectAdding { get; } = new GameEvent<StatusEffectApplyEventArgs>();
 
 	public GameEvent<StatusEffectApplyEventArgs> StatusEffectAdded { get; } = new GameEvent<StatusEffectApplyEventArgs>();

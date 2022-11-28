@@ -1,0 +1,664 @@
+UI:
+  Close: Fermer
+  Exit: Sortir
+  Yes: Oui
+  No: Non
+  On: Activé
+  Off: Désactivé
+  Display: Afficher
+  Hide: Cacher
+  Hiding: Caché
+  Confirm: Confirmer
+  Cancel: Annuler
+  Return: Retour
+  SaveHint: Jeu sauvegardé.
+  Numbers:
+  - '0'
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '10'
+  Divide: ','
+  SideCloseHint: Cliquez pour fermer
+  SeRemove: '{0} a Disparu'
+  SeAmulet: '{0} a Résisté'
+  SpellTitled: '  {0} "{1}"'
+  SpellUntitled: '"{0}"'
+  Take: Collecter
+  Setting: Paramètres
+  ExitGame: Sortir du Jeu
+  CopyHint: La graine a été copiée dans le presse-papiers.
+Game:
+  Hp: Santé
+  PowerPoint: Omnipotence
+  Money: Argent
+  Card: Cartes
+  Exhibit: Merveilles
+  Level: Niveau
+  Difficulty: Difficulté
+  Deck: Bibliothèque
+  DrawZone: Pioche
+  DrawZoneOutOfOrder: Pioche (non ordonnée)
+  DiscardZone: Défausse
+  ExileZone: Exil
+  EndTurn: Fin de Tour
+  BattleStart: Début du Combat
+  PlayerTurn: Joueur
+  EnemyTurn: Ennemi
+  ExtraTurn: Extra
+  TurnCounter: Tour {0}
+  Next: En Avant
+  NextSkip: Ignorer les Récompenses
+  UnlockLevel: Déverrouiller le Niveau
+  Archievement: Succès
+  DrawZoneInOrder: Pioche (ordonnée)
+  Title: 'Touhou : La Branche Légendaire Perdue'
+  NextStage: Acte Suivant
+Explain:
+  Title: Note
+  LoseShinning: Vous pouvez toujours trouver des cartes exclusives au personnage avec
+    lequel vous jouez, même si vous perdez sa |Merveille brillante|.
+  RollCard: "|Cartes à Découvrir grâce aux Récompenses de Cartes|\n\n Vous ne pouvez\
+    \ trouver des cartes dans les Récompenses de Cartes que si elles répondent aux\
+    \ critères suivants :\n 1 : Le coût de mana de la carte peut être payé en utilisant\
+    \ le mana de la |base de mana|.\n 2 : S'il s'agit d'une carte Unique, elle ne\
+    \ peut être trouvée que si vous incarnez ce personnage ou si vous détenez l'une\
+    \ de ses |Merveilles Brillantes|.\n    3 : Chacune des couleurs de cette carte\
+    \ est présente dans votre |base de mana|. Le mana chromatique ne compte pas dans\
+    \ cette règle.\n\n    Par exemple, supposons que vous incarnez Reimu et que vous\
+    \ détenez |Grimoire sombre|, |Pierre Philosophale| et |Maillet Miracle|. |d:(Vous\
+    \ avez échangé votre Merveille Brillante à Eirin...)|\n    La |base de mana| contient\
+    \ <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"W\"><sprite=\"\
+    ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"R\">< sprite=\"ManaSprite\"\
+    \ name=\"B\"><sprite=\"ManaSprite\" name=\"P\"><sprite=\"ManaSprite\" name=\"\
+    C\">. Vous pouvez trouver des cartes Uniques à Reimu et Marisa, puisque vous détenez\
+    \ |Grimoire Sombre|.\n\n    Dans ce cas, vous pouvez trouver une carte noire qui\
+    \ coûte <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"B\"> puisque\
+    \ vous pouvez payer <sprite=\"ManaSprite\" name=\"B \"><sprite=\"ManaSprite\"\
+    \ name=\"P\"> pour la jouer. Cependant, vous |r:ne pouvez pas| trouver une carte\
+    \ bleue et noire qui coûte <sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\"\
+    \ name=\"B\">, puisqu'il n'y a pas de <sprite=\"ManaSprite\" name=\"U\"> dans\
+    \ la |base de mana|, même si vous pouviez payer <sprite=\"ManaSprite\" name=\"\
+    B\"><sprite=\"ManaSprite\" name=\"P\"> pour la jouer.\n\n    PS\n    |Carte Vierge|,\
+    \ une |Merveille Brillante|, vous permet de trouver des cartes de |p:n'importe\
+    \ quelle couleur|.\n    Les cartes avec une valeur de mana de 5 ou plus et ayant\
+    \ un composant de coût de mana générique |d :(<sprite=\"ManaSprite\" name=\"1\"\
+    >, <sprite=\"ManaSprite\" name=\"2\">, etc.)| peuvent toujours être trouvées même\
+    \ s'il n'y a pas assez de mana dans la |base de mana| pour les jouer. Il existe\
+    \ plusieurs façons de réduire le coût en mana de ces cartes."
+MainMenu:
+  RestoreGame: Continuer la Partie
+  AbandonGame: Abandonner la Partie
+  Setting: Paramètres
+  Collection: Collection
+  Database: Extras
+  ComplexRules: Règles Avancées
+  Characters: Personnages
+  LifeData: Statistiques
+  Credits: Crédits
+  Changelog: Journal des Modifications
+  MusicRoom: Salle de Musique
+  Licenses: Licenses
+  ExitGame: Quitter le Jeu
+  SelectProfile: Choisissez un profil
+  InputName: Nom d'Entrée
+  EmptyProfile: Emplacement Vide
+  DeleteYes: Effacer
+  DeleteNo: Retour
+  EarlyAccess: Annonces
+  StartDate: Date de Début
+  PlayedTime: Temps Joué
+  LastPlayed: Dernier Joué
+  NewGame: Nouvelle Partie
+  History: Historique des parties
+  DeleteProfile: Supprimer ce profil ?
+StartGame:
+  CharacterUnset: Veuillez sélectionner un personnage
+  Rate: Complexité
+  Seed: Graine
+  SetSeed: Modifier la graine
+  InvalidSeed: Graine invalide
+  SetJadeBox: Préparer la Boite de Jade (Travaux en Cours)
+  NoClearHind: Les succès sont désactivées lors de l'utilisation de graines ou de
+    la Boîte de Jade.
+  OpeningComic: Regarder le prologue
+  StoryMode: Mode histoire
+  FreeMode: Mode Libre
+  NoStoryMode: "Le mode histoire n'est pas encore prêt,\nVeuillez attendre les futures\
+    \ mises à jour."
+  NotReadyHint: "Ce personnage n'est pas encore prêt,\nVeuillez attendre les futures\
+    \ mises à jour."
+  IsLockHint: "Ce personnage sera disponible\nen déverrouillant le niveau {0}"
+  CheckDeck: Paquet de Départ
+  SkillSpellCard: Carte de Sort
+  SkillExhibit: Merveille de Départ
+  StartMoney: Argent de Départ
+  ClearNormal: Terminé
+  ClearTrue: Terminé Parfaitement
+  NeedClear: Terminer la difficulté précédente pour déverrouiller.
+  DifficultyTitle: Veuillez sélectionner la difficulté
+  JadeBoxLock: Le Mode Boîte de Jade sera disponible en déverrouillant le Niveau 10.
+  StoryDescription: "Résoudre l'incident avec Reimu Hakurei\nCertains actes ont des\
+    \ ennemis prédéfinis\nCertaines \"Rencontres amicales\" sont impossibles"
+  FreeDescription: "Résolvez l'incident avec vos personnages préférés\nLa plupart\
+    \ des dialogues d'histoire sont supprimés\nToutes les \"Rencontres amicales\"\
+    \ sont possibles"
+  StartHp: Santé de Départ
+  DifficultyHint: Si vous n'avez pas joué à "Slay the Spire", il est recommandé de
+    jouer d'abord en difficulté Facile.
+  Puzzle: Objectifs
+  SelectAll: Tout Sélectionner
+  PuzzleHint: "Résolvez des énigmes pour gagner des points bleus et de l'expérience\
+    \ d'enquête.\nDébloqué après avoir atteint le niveau 4."
+  Puzzles: "{0:plural one='% |objectif|' other='% |objectifs|'}"
+  LockPuzzle: Déverrouillé au niveau {0} .
+JadeBoxPage:
+  JadeBoxHint: "Acceptez le cadeau spécial d'Eirin, la Boîte de Jade contient une\
+    \ capacité puissante et étrange, j'espère que vous êtes prêt.\nLes parties jouées\
+    \ avec la Boîte de Jade ne débloquent pas de succès."
+  JadeBoxDaily: Boîte de Jade du Jour
+  JadeBoxRandom: Boîte de Jade Aléatoire
+  JadeBoxRandomHint: Actualisez le résultat aléatoire une fois à chaque fois que vous
+    parvenez à entrer dans le dernier niveau du premier acte.
+  JadeBoxLast: Dernière Boîte de Jade
+  JadeBoxList: Liste des Boîtes de Jade
+Museum:
+  UpgradedFilter: Amélioré
+  CardStyleFilter: Style de Carte
+  CardStyleTooltip: "Seules les cartes qui ont des illustrations alternatives sont\
+    \ affichées.\nChoisissez l'illustration que vous souhaitez utiliser dans le panneau\
+    \ détaillé de la carte."
+  UnlockAndReveal: Cartes Vues
+  Rarity: Rareté
+  ManaCost: Valeur de Mana
+  Character: Personnages
+  ManaType: Couleurs
+  CardType: Types de Cartes
+  UnRevealCard: Carte inconnue
+  UnRevealExhibit: Merveille inconnue
+  LockExhibit: Merveille verrouillée
+  ExhibitType:
+    T1: Trésors
+    T2: Brillant
+    T3: Rare
+    T4: Peu Commun
+    T5: Commun
+    T6: Boutique
+    T7: Événement
+Setting:
+  Main: Géneral
+  Preference: Jouabilité
+  Key: Contrôles
+  ResetDefault: Par Défaut
+  Resolution: Résolution
+  VideoQuality: Qualité
+  RenderScale: Échelle de résolution
+  FullScreen: Plein écran
+  ScreenVibration: Secousses de l'écran
+  Language: Langue
+  AudioMaster: Volume Principal
+  AudioBgm: Volume BGM
+  AudioUi: Volume UI
+  AudioSfx: Volume SFX
+  RecommendVolume: Réinitialiser
+  LostFocusMute: Muet en Arrière-plan
+  TurboModeDescription: Permet à la plupart des animations et des effets d'être joués
+    |significativement plus rapidement|.
+  Keyword: Mots clés
+  Detailed: Détail
+  Brief: Bref
+  DontShow: Inactif
+  RefreshRate: Taux de Rafraîchissement
+  Vsync: Synchronisation Verticale
+  TurboMode: Mode Turbo
+  KeywordDescription: "Lorsque positionné sur |Bref|, les descriptions d'info-bulles\
+    \ pour les mots-clés et mécanismes courants ne sont plus affichées.\n|r:Recommandé\
+    \ uniquement aux joueurs expérimentés.|\n|d :(Les mots-clés et mécanismes courants\
+    \ incluent ||Puissance||d :,| |Esprit||d :,| |Bouclier||d :,| |Barrière||d :,|\
+    \ |Esquive||d :,| |Précis||d :,| |Mana Chromatique||d :,| |Amélioration| |d:et|\
+    \ |Capacités||d :.)|"
+  Illustrator: Crédit d'Illustration
+  TooltipSize: Taille de l'info-bulle
+  TooltipSizeDescription: Ajuste la taille globale des info-bulles pour les cartes,
+    les merveilles, etc.
+  IllustratorDescription: Affiche ou non le nom de l'illustrateur sur la carte.
+  Large: Grand
+  Small: Petit
+  RandomResult: Afficher les résultats aléatoires
+  RandomResultDescription: "affiche les résultats aléatoires (cartes, merveilles,\
+    \ etc.) dans les événements.\nLes résultats aléatoires sont déterminés pour cette\
+    \ partie et ne changeront pas lorsque vous restaurerez le jeu."
+  Show: Montrer
+  Hide: Cacher
+  AnimatingEnvironment: Environnement Animé
+  AnimatingEnvironmentDescription: Affiche des arrière-plans dynamiques pendant les
+    combats.
+  SingleEnemyAutoSelect: Solo Sélection Automatique
+  SingleEnemyAutoSelectDescription: Pour utiliser une carte sans sélectionner de cible
+    lorsqu'il n'y a qu'un seul ennemi.
+  Enable: Actif
+  Disable: Inactif
+  XCostWarning: Avertissement sur le coût X
+  XCostWarningDescription: Si vous souhaitez afficher un avertissement lorsque vous
+    utilisez une carte de coût X sans choisir manuellement le mana.
+  Warn: Avertir
+  DontWarn: Non
+  HintLevel: Conseils de Jeu
+  ResetHint: Réinitialiser les Conseils
+  EnableKeyboard: Activer le Clavier
+  Actions:
+    Action: Action
+    Button: Touche
+    Select1: Sélectionner 1
+    Select2: Sélectionner 2
+    Select3: Sélectionner 3
+    Select4: Sélectionner 4
+    Select5: Sélectionner 5
+    Select6: Sélectionner 6
+    Select9: Sélectionner 9
+    Select10: Sélectionner 10
+    UseUs: Utiliser le Sort
+    EndTurn: Fin du Tour
+    ToggleBaseDeck: Afficher le Paquet
+    ToggleDrawZone: Afficher la Pioche
+    ToggleDiscardZone: Afficher la Défausse
+    SkipDialog: Avance Rapide du Dialogue (maintenir)
+    ShowEnemyMoveOrder: Afficher l'Ordre du Tour Ennemi (maintenir)
+    ToggleMap: Afficher le Plan
+    Select7: Sélectionner 7
+    Select8: Sélectionner 8
+    ToggleExileZone: Afficher la zone d'Exil
+    RebindMessage: Veuillez appuyer sur la touche pour "{0}", appuyez sur ESC pour
+      annuler.
+History:
+  Puzzles: '{0} Puzzle'
+  Mana: Mana
+  Money: Argent {0}
+  Exhibit: 'Merveille : {0}'
+  Card: 'Cartes : {0}'
+  StatsSegment: '{0} : {1}'
+  PlayedTime: 'Temps de Jeu : {0}'
+System:
+  ReenterStation: Recommencer le Niveau
+  ResumeGame: Reprendre la Partie
+  ReturnMainMenu: Menu Principal
+  SystemMenu: Pause et Paramètres
+  DoremyLevel: Strate de rêve {0}
+  NoJadeBox:
+    Title: Aucun Effet de Boîte de Jade
+    Description: Rien de spécial.
+  EA: Accès anticipé - Ne représente pas la qualité finale.
+Map:
+  Map: Plan
+  Hint: Cliquez n'importe où en dehors du plan pour le fermer
+  Previous: Précédent
+  Next: Suivant
+  Enemy: Ennemi
+  EliteEnemy: Élite
+  Supply: Soutien de Reisen
+  Gap: Inter-dimension
+  Shop: Boutique de Takane
+  Adventure: Événement
+  Boss: Boss
+  Entry: Départ
+  Select: Sélection du Boss
+  Trade: Échange
+  BattleAdvTest: Test
+CardDetail:
+  SwitchCardStyle: Autre image
+  UpgradeYes: Amélioré
+  UpgradeNo: Base
+  Illustrator: 'Artiste :'
+  Sketch: Inachevé
+Chat:
+  FraudRabbitStart1: J'ai des indices sur le coupable, c'est à vous pour un bon prix.
+  FraudRabbitStart2: J'ai la dernière technologie de la lune, c'est à vous pour un
+    bon prix.
+  FraudRabbitOnlyOne: Pourquoi suis-je la seule qui reste ! Bande d'idiots inutiles.
+  FraudRabbitNoMoney: Il ne reste même pas un centime ? Pathétique.
+  FraudRabbitLongTurn: Tch, ça prend beaucoup trop de temps. Je m'en vais.
+  FraudRabbitPlayer: Hé ! Elle s'est enfuie !
+  SickGirl: '*Tousse tousse*...'
+  WaterGirl: Je vais te faire goûter à ma douleur !
+  LoveGirlPlayer: Je t'aime !
+  HetongKailang1: Terminé, il est comme neuf !
+  HetongKailang2: Eh bien, je suppose que ceux-ci feront l'affaire pour l'instant.
+  HetongKailang3: Allez tout le monde, vous pouvez le faire !
+  HetongYinchen1: Oh non, vous avez cassé {0}.
+  HetongYinchen2: '{0} !'
+  Scout: Sonde
+  Purifier: Baymax
+  Terminator0: DIAGNOSTIC EN COURS...
+  Terminator1: "SYSTÈMES OPÉRATIONNELS...\nSUPPRESSION DES LIMITEURS."
+  Terminator2: "DOMMAGES SUBIS...\nRÉPARATION..."
+  Sunny1: Aujourd'hui, nous allons montrer à {0} à quel point nous sommes puissantes
+    !
+  Luna: Compris !
+  Star: Compris !
+  SunnySpell: Rayons de lumière, convergez vers moi !
+  LunaSpell: Que le danmaku soit silencieux.
+  StarSpell: Je peux capter chacun de tes petits mouvements~
+  Aya2: Nous avons un suspect mécontent qui essaie de perturber l'entretien !
+  Aya3: Regardez ce que {0} a entre les mains ! C'est la preuve qu'elle est la coupable
+    !
+  Rin1: C'est un joli {0} que tu as là ! Je le veux vraiment !
+  Nitori1: J'ai passé beaucoup de temps et d'efforts à modifier ça.
+  Nitori2: Je suppose que ses capacités défensives ont besoin d'une petite révision.
+  Youmu1: En garde !
+  YoumuMooncake: Rendez-moi mon {0} !
+  Kokoro1: J'ai l'impression que beaucoup de mes masques ont disparu récemment.
+  Clownpiece1: Fées ! Plus de danmaku ! Plus !
+  Clownpiece2: Absorbez ces joyaux de lumière !
+  Clownpiece3: C'est l'heure de la folie !
+  Siji2: Comme c'est répugnant, {0}.
+  SijiMystia: Manger et partir sans payer. Peine prolongée d'un an.
+  SijiTurn1: Excuse invalide. Peine prolongée d'un an.
+  SijiTurn3: Dire que je suis petite. Peine prolongée de deux ans.
+  DoremySleep: Zzzzz~
+  DoremySleepLast: Je ne peux plus rien avaler ~
+  DoremyKill: Tu n'a plus besoin de te réveiller ~
+  DoremyAwake: Je venais d'arriver à la meilleure partie !
+  LongBribery1: Exactement ce qu'il me fallait~
+  LongBribery2: Bien. bien.
+  LongEscape1: Oh non, je suis vaincu.
+  LongEscape2: Par ici vers le sanctuaire Moriya ~
+  YuyukoMooncake: J'ai vraiment envie de {0}...
+  LoveGirlRespond: Je suis tellement heureuse !
+  LoveGirlEscape: Je n'ai toujours pas trouvé mon véritable amour.
+  Terminator:  T-800 
+  Terminator3: "DOMMAGES CRITIQUES REÇUS...\nRÉPARATION..."
+  Sunny2: La première à saisir la merveille peut la garder !
+  Aya1: La vérité derrière les troubles de ce soir à Eientei, présentée par le journal
+    Bunbunmaru.
+  Rin2: Aie ! Tu es trop cruelle~
+  YoumuTuanzi: Quand vous voudrez plus de Dango Tricolore Glacé, revenez me voir !
+  Siji1: Voler des merveilles sous prétexte d'enquêter sur un incident.
+  SijiTurn2: Outrage au tribunal. Peine prolongée d'un an.
+  DoremyMaster: Tu es à la frontière des rêves maintenant.
+ErrorChat:
+  LowMana: Je n'ai pas assez de mana.
+  LowPower: Je n'ai pas assez de pouvoir.
+  CardNotInHand: La carte spécifiée n'est pas déjà en main.
+  CardCostChanged: Le coût de la carte spécifiée a changé.
+  CardDrunk: Je ne suis pas ivre !
+  UsUsedThisBattle: J'ai déjà utilisé le sort à ce combat
+  CardFengyin: je suis scellé
+  TargetAlreadyDead: Cible déjà morte
+  NoTarget: Aucune cible valide
+  HandFull: Ma main est déjà pleine.
+  EmptyDraw: La pioche est vide.
+  NoCardByMama: Il n'y a pas une telle carte ayant le coût ciblé.
+  MoneyNotEnough: Je n'ai pas assez d'argent.
+  CardNotUsable: Impossible d'utiliser cette carte.
+  UsUsedThisTurn: J'ai déjà utilisé le sort ce tour-ci.
+Debut:
+  EirinChats:
+  - Arrête de tourner en rond, {0}
+  - Le médicament perdra effet si tu ne pars pas bientôt ~
+  KaguyaChats:
+  - Je vais aussi aller voir ce qui se passe
+  - Je te laisse t'occuper de la maison, Eirin
+  - Rappelle-toi de revenir avant l’aube ~
+Shop:
+  Skip: Passer
+  Close: Fermer
+  Remove: Supprimer la carte
+  RemoveSoldOut: Épuisé
+  BoughtQuotes:
+  - Merci pour votre achat.
+  CantAffordQuotes:
+  - Je ne suis pas un organisme de bienfaisance, vous savez.
+  - Vous ne pouvez pas vous le permettre.
+  - Vous n'avez pas assez d'argent.
+  WelcomeQuotes:
+  - Bienvenue !
+  - Jetez un coup d'œil.
+  Chats:
+  - Par ici, cher client ~
+  - Des prix équitables partout ! Êtes-vous sûr de n'avoir besoin de rien ?
+  RemoveTooltip: Retire une carte de votre bibliothèque et augmente le prix à chaque
+    fois | {0} argent|
+Cards:
+  UpgradeTips: Choisissez une carte à améliorer
+  RemoveTips: Choisissez une carte à supprimer
+  Size:  {0:plural one='% carte' other='% cartes'}
+  Show: Survolez ou faites un clic droit sur les cartes pour voir les détails
+  Remove: Retirez {0} cartes de la bibliothèque.
+  IsUpgraded: Amélioré
+  UpgradeDialog: Confirmer l'amélioration
+  UnUpgradable: Non-Améliorable
+Reward:
+  Headers:
+  - Excellent !
+  - Réclamer des Prix
+  - Réclamer des Récompenses
+  Money: '{0} Argent'
+  CardHeader: Choisissez une Carte
+  Card: Ajoutez une carte à votre bibliothèque.
+  Abandon: Passer la Carte
+  AbandonMoney: Gagnez {0} <sprite="Gold" name="gold">
+  AbandonMaxHp: Gagnez {0} Santé Max
+  Skip: Passer les Récompenses
+ManaSelect:
+  Title: Sélectionnez un type de mana
+TopInfo:
+  Original: 'Original :'
+  Artist: 'Arrangement :'
+Gap:
+  Headers:
+  - Que vais-je faire maintenant ~
+  - Si fatigué...…
+  HeaderInitial: Il est temps de faire une pause ~
+GameResult:
+  Score: Score
+  DifficultyFactor: Difficulté
+  Lose: Échec
+  Win: Incident Résolu
+  ClickToFold: Cliquez pour Fermer
+  TrueEnd: Résoudre parfaitement l'incident.
+  NormalEnd: Mais la Branche Ornée de Joyaux d'Hourai est toujours portée disparue
+  BadEnd: Revenons dans le passé et recommençons.
+  FailReason: "Raison de l'Échec :"
+  Abandon: Abandonner
+  ReturnHint: Cliquez n'importe où pour revenir au menu principal
+  Deprecated: '? ? ? (Obsolète)'
+  Unlock: Déverrouillage d'un Nouvel Objet
+  ClickToOpen: Cliquez pour Ouvrir
+  TrueEndFail: Le vrai coupable a été trouvé, mais la Branche Ornée de Joyaux d'Hourai
+    n'a pas été récupérée
+  UnlockHint: Les merveilles et cartes nouvellement déverrouillées apparaîtront dans
+    les prochaines parties.
+Rarity:
+  Common: Commun
+  Uncommon: Peu Commun
+  Rare: Rare
+  Shining: Brillant
+  Mythic: Rare Mythique
+CardType:
+  Attack: Attaque
+  Defense: Défense
+  Ability: Pouvoir
+  Tool: Outil
+  Status: Statut
+  Misfortune: Infortune
+  Skill: Talent
+StatusEffectType:
+  Positive: Bonus
+  Negative: Malus
+  Special: Spécial
+Tooltip:
+  Character:
+    Name: '{0}'
+    Description: C'est le personnage que vous incarnez.
+  Hp:
+    Name: Santé：{0}
+    Description: Lorsque votre santé atteint 0, vous |r:perdez la partie|.
+  Money:
+    Name: Argent：{0}
+    Description: Peut être échangé contre des marchandises à la boutique de Takane.
+  Stage:
+    Name: Act {0}
+    Description: Battez le boss à la fin de chaque plan pour terminer l'acte.
+  FinalStage:
+    Name: Acte Final
+    Description: Si proche de la fin du jeu, alors allons-y !
+  Level:
+    Name: Niveau {0}
+    Description: Votre progression dans l'Acte actuel.
+  DifficultyEasy:
+    Name: 'Difficulté : Facile'
+    Description: "Commencez chaque partie avec l'un des |Trésors| de Kaguya.\nVous\
+      \ |r:ne pouvez pas| atteindre l'Acte final."
+  DifficultyNormal:
+    Name: 'Difficulté : Normale'
+    Description: Difficulté standard.
+  DifficultyHard:
+    Name: 'Difficulté : Difficile'
+    Description: Les ennemis ont plus de vie et frappent plus fort.
+  DifficultyLunatic:
+    Name: 'Difficulté : Lunatique'
+    Description: Les ennemis ont plus de vie, frappent plus fort et ont des actions
+      plus dangereuses.
+  DrawZone:
+    Name: Bibliothèque
+    Description: "Durant votre étape de pioche, vous piochez {0} cartes de votre bibliothèque.\
+      \ |d :(Votre étape de pioche se produit au début de chaque tour, avant les effets\
+      \ de début de tour.)|\nÀ chaque fois que votre bibliothèque est vide, les cartes\
+      \ de votre défausse sont mélangées dans votre bibliothèque.\n\nCliquez pour\
+      \ voir quelles cartes restent dans votre bibliothèque. |Cela ne révèle pas l'ordre\
+      \ des cartes dans votre bibliothèque.|"
+  DiscardZone:
+    Name: Défausse
+    Description: "Chaque fois que vous vous défaussez d'une carte, vous l'envoyez\
+      \ ici.\nÀ la fin de votre tour, vous défaussez également les cartes restantes\
+      \ de votre main |d:(sans déclencher d'effets de défausse)|.\n\nCliquez pour\
+      \ voir quelles cartes se trouvent dans votre défausse."
+  ExileZone:
+    Name: Exil
+    Description: "Les cartes |Exilées| sont envoyées ici.\n\nCliquez pour voir les\
+      \ cartes |Exilées| durant ce combat."
+  EndTurn:
+    Name: Fin de Tour
+    Description: "Cliquez pour terminer votre tour.\n\nVous défaussez votre main |d:(sans\
+      \ déclencher d'effets de défausse)|, puis chaque ennemi agit en fonction de\
+      \ ses |Intentions|.\nAprès que chaque ennemi a agi, un nouveau tour commence."
+  BattleMana:
+    Name: Réserve de Mana
+    Description: "Le mana non dépensé est affiché ici.\nVous avez besoin de mana pour\
+      \ jouer des cartes et payer des coûts |X| .\n\nCliquez sur une icône de mana\
+      \ dans votre réserve de mana pour la faire \"flotter\", pour qu'elle soit dépensée\
+      \ en premier ou pour payer un coût |X| .\nCliquez sur une icône de mana flottante\
+      \ pour la remettre dans votre réserve de mana."
+  BaseMana:
+    Name: Base de Mana
+    Description: "Au début de chaque tour, vous ajoutez du mana égal au mana de votre\
+      \ |base de mana|.\nVotre |base de mana| peut être augmentée en obtenant des\
+      \ |Merveilles Brillantes|.\n\nVotre |base de mana| affecte également les types\
+      \ de cartes que vous pouvez trouver."
+  GameSeed:
+    Name: Graine
+    Description: "Chaque partie génère une graine aléatoire. Deux parties avec la\
+      \ même graine seront identiques.\n\nCliquez pour copier la graine dans votre\
+      \ presse-papiers."
+  EntityTitle:
+    Character: ' Unique'
+    Neutral: Neutre
+    White: Blanc
+    Blue: Bleu
+    Black: Noir
+    Red: Rouge
+    Green: Vert
+    Colorless: Incolore
+    MultiColor: Multicolore
+  DetailedHint:
+    Name: Conseils Détaillés
+    Description: "Affiche tous les indices du jeu.\nC'est la première fois que je\
+      \ joue à un jeu de construction de deck."
+  BriefHint:
+    Name: Conseils Brefs
+    Description: "Seuls des conseils partiels seront affichés.\nJ'ai joué à des jeux\
+      \ similaires, comme Slay the Spire."
+  DontShowHint:
+    Name: Aucun Conseil
+    Description: "Ne montre aucun conseil.\nJ'ai déjà joué à <Touhou : La Branche\
+      \ Légendaire Perdue>."
+BattleHint:
+  Detailed: Afficher des conseils détaillés
+  Brief: Afficher des conseils brefs
+  DontShow: Ne montrer aucun conseil
+  Prev: Précédent
+  Next: Suivant
+  ManaPanel: "Le panneau de mana affiche le mana restant pour le tour en cours.\n\
+    Faites un clic gauche sur n'importe quel mana pour déplacer le mana vers la zone\
+    \ d'attente. Le mana dans la zone d'attente sera consommé en premier.\nFaites\
+    \ un clic droit sur n'importe quel mana pour déplacer tous les manas de cette\
+    \ couleur vers la zone d'attente.\nLe mana est restauré au début du tour du joueur."
+  BlockShield: "Avant de subir des dégâts, jouez une carte de défense pour gagner\
+    \ |Bouclier| et |s:Barrière|.\n|Bouclier| et |s:Barrière| réduisent la quantité\
+    \ des dégâts qui seront infligés.\n|Bouclier| disparaît au début du prochain tour\
+    \ du personnage principal, mais |s:Barrière| ne disparaît pas."
+  Intention: "Les intentions des ennemis sont affichées au-dessus d'eux.\nLes ennemis\
+    \ peuvent avoir des intentions telles qu'attaquer, défendre, améliorer, appliquer\
+    \ un bonus, appliquer un malus, ou lancer une carte de sort."
+  Intro: "Bienvenue à l'Exposition de la Capitale Lunaire ! Essayez de trouver la\
+    \ Branche Légendaire Perdue !\nSi vous avez déjà joué à un autre jeu de construction\
+    \ de deck, vous pouvez sélectionner |Conseils Brefs| pour ne lire que les particularités\
+    \ de ce jeu.\nLes conseils de jeu sous-jacent suivront également cette préférence.\
+    \ Vous pouvez ajuster les paramètres des conseils de jeu dans le panneau des paramètres\
+    \ à tout moment."
+  BasicBattle: "Jouez une carte de votre main pour expulser l'ennemi !\nLes cartes\
+    \ jouées depuis votre main seront placées dans la pile de défausse. À la fin du\
+    \ tour du joueur, les cartes qui restent dans votre main seront également placées\
+    \ dans la pile de défausse.\nDe nouvelles cartes seront piochées au début du tour\
+    \ du joueur."
+  Mana: "Faites un clic droit sur la carte pour afficher ses détails. (Cela fonctionne\
+    \ également pour la plupart des panneaux du jeu.)\nJouer des cartes nécessite\
+    \ une consommation de mana. Le coût en mana de la carte est affiché dans le coin\
+    \ supérieur droit.\nIl existe 7 types de base de mana différents : mana coloré\
+    \ <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"U\"><sprite=\"\
+    ManaSprite\" name=\"B\"><sprite=\" ManaSprite\" name=\"R\"><sprite=\"ManaSprite\"\
+    \ name=\"G\">, mana incolore <sprite=\"ManaSprite\" name=\"C\"> et mana multicolore\
+    \ <sprite=\"ManaSprite\" name=\"P\"> qui peut payer n'importe quel type de coût\
+    \ de mana.\nUn coût générique comme <sprite=\"ManaSprite\" name=\"2\"> peut être\
+    \ payé avec n'importe quelle paire de mana."
+  UltimateSkill: "Lancez la carte de sort pour inverser le cours de la bataille !\n\
+    Utiliser une carte de sort consomme un plein tube d'omnipotence. Les ennemis vaincus\
+    \ laissent tomber <sprite=\"Point\" name=\"Power\">, qui reconstitue l'omnipotence\
+    \ nécessaire à la carte de sort.\nLa carte de sort ne peut être utilisée qu'une\
+    \ seule fois par tour."
+MessageDialog:
+  GameAbandonWarning: Abandonner votre partie actuelle ?
+  ReturnToMainMenu: Revenir au menu principal ?
+  QuitGame: Quitter le jeu ?
+  UnsavedWarning: Votre progression depuis le dernier point de sauvegarde ne sera
+    pas enregistrée.
+  XCostEmptyUsageWarning: Utiliser {0} sans définir son mana ?
+  XCostEmptyUsageTips: Vous pouvez définir le mana dans le panneau de mana en bas
+    à gauche pour une carte à coût X.
+  DontShowHintWarning: Désactiver tous les conseils de jeu ?
+  ResetHintWarning: Confirmer la réinitialisation des Conseils ?
+  CloseBattleHint: Confirmer la fermeture des Conseils ?
+  SkipDialog: Passer les Dialogues ?
+  ResetKeyBindingsWarning: Confirmer la réinitialisation des raccourcis clavier ?
+  GameRunSaveDiscarded: Comme le jeu a été mis à jour, la dernière partie a été rejetée.
+  GameRunSaveDiscardedSubText: Votre profil de joueur n'est pas affecté par cela
+  CannotStartGameRunWithoutProfile: 'Impossible de démarrer le jeu : partie sans profil
+    de joueur'
+  AlreadyInGameRun: Déjà en cours de partie
+  InvalidProfileName: Nom de profil invalide
+  CannotRestoreEndedGameRun: Impossible de restaurer une partie terminée
+  CorruptedSaveData: Les données de sauvegarde sont corrompues
+  CorruptedGameRunSaveData: La partie est corrompue
+  CannotReenterStation: Impossible d'entrer dans le niveau
+  EarlyAccess: "|Touhou : La Branche Légendaire Perdue| est actuellement en |d:Early\
+    \ Access|.\nTout peut être sujet à changement.\nNous travaillons actuellement\
+    \ sur |b:Cirno| et les cartes vertes neutres.\nAprès cela, nous commencerons à\
+    \ travailler sur |g:Koishi| et le mode histoire.\n\nSi vous rencontrez des bugs\
+    \ pendant le jeu, vous pouvez nous contacter sur notre communauté Steam ou notre\
+    \ serveur Discord."

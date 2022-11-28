@@ -13,7 +13,7 @@ public sealed class ChaojiMogu : Exhibit
 	{
 		public float WeightFor(Type type, GameRunController gameRun)
 		{
-			return (gameRun.Player.Power < 150) ? 1 : 0;
+			return (gameRun.Player.Power < 100) ? 1 : 0;
 		}
 	}
 

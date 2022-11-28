@@ -34,11 +34,11 @@ public sealed class DollView : MonoBehaviour
 			{
 				if (_doll != null)
 				{
-					_doll.PropertyChanged -= OnChanged;
+					UnregisterEventHandlers(_doll);
 				}
 				if (value != null)
 				{
-					value.PropertyChanged += OnChanged;
+					RegisterEventHandlers(value);
 					_infoWidget = UiManager.GetPanel<UnitStatusHud>().CreateDollWidget(value);
 					_infoWidget.TargetTransform = transform;
 				}
@@ -52,7 +52,7 @@ public sealed class DollView : MonoBehaviour
 	{
 		if (_doll != null)
 		{
-			_doll.PropertyChanged += OnChanged;
+			RegisterEventHandlers(_doll);
 			_infoWidget = UiManager.GetPanel<UnitStatusHud>().CreateDollWidget(_doll);
 			_infoWidget.TargetTransform = transform;
 		}
@@ -67,12 +67,26 @@ public sealed class DollView : MonoBehaviour
 	{
 		if (_doll != null)
 		{
-			_doll.PropertyChanged -= OnChanged;
+			UnregisterEventHandlers(_doll);
 		}
 		if ((bool)_infoWidget)
 		{
 			Object.Destroy(_infoWidget.gameObject);
 		}
+	}
+
+	private void RegisterEventHandlers(Doll doll)
+	{
+		doll.PropertyChanged += OnChanged;
+		doll.PassiveActivating += OnPassiveActivating;
+		doll.ActiveActivating += OnActiveActivating;
+	}
+
+	private void UnregisterEventHandlers(Doll doll)
+	{
+		doll.PropertyChanged -= OnChanged;
+		doll.PassiveActivating -= OnPassiveActivating;
+		doll.ActiveActivating -= OnActiveActivating;
 	}
 
 	private void LateUpdate()
@@ -84,12 +98,22 @@ public sealed class DollView : MonoBehaviour
 		}
 	}
 
-	private void OnChanged()
+	public void OnChanged()
 	{
 		_changed = true;
 	}
 
-	public void ShowTriggerEffect()
+	private void OnPassiveActivating()
+	{
+		ShowTriggerEffect();
+	}
+
+	private void OnActiveActivating()
+	{
+		ShowTriggerEffect();
+	}
+
+	private void ShowTriggerEffect()
 	{
 		spriteRenderer.DOFade(0f, 0.1f).SetLoops(2, LoopType.Yoyo).SetLink(gameObject);
 	}

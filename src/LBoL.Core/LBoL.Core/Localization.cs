@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Security.Cryptography;
+using System.Text;
 using Cysharp.Threading.Tasks;
 using LBoL.Core.Helpers;
 using UnityEngine;
@@ -350,11 +352,15 @@ public static class Localization
 	{
 		return locale switch
 		{
-			Locale.En => (PluralRuleGetter)EnglishCardinalRule, 
+			Locale.En => (PluralRuleGetter)OneOtherCardinalRule, 
 			Locale.ZhHans => FallbackRule, 
 			Locale.ZhHant => FallbackRule, 
 			Locale.Ja => FallbackRule, 
 			Locale.Ru => RussianCardinalRule, 
+			Locale.Es => OneOtherCardinalRule, 
+			Locale.Pl => PolishCardinalRule, 
+			Locale.Pt => FrenchPortugueseCardinalRule, 
+			Locale.Fr => FrenchPortugueseCardinalRule, 
 			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
 		};
 	}
@@ -368,6 +374,10 @@ public static class Localization
 			Locale.ZhHant => FallbackRule, 
 			Locale.Ja => FallbackRule, 
 			Locale.Ru => FallbackRule, 
+			Locale.Es => FallbackRule, 
+			Locale.Pl => FallbackRule, 
+			Locale.Pt => FallbackRule, 
+			Locale.Fr => OneOtherCardinalRule, 
 			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
 		};
 	}
@@ -377,7 +387,7 @@ public static class Localization
 		return null;
 	}
 
-	private static string EnglishCardinalRule(int n)
+	private static string OneOtherCardinalRule(int n)
 	{
 		if (n != 1)
 		{
@@ -417,31 +427,72 @@ public static class Localization
 		{
 			return "few";
 		}
-		bool flag;
-		switch (num)
+		return null;
+	}
+
+	private static string PolishCardinalRule(int n)
+	{
+		if (n == 1)
 		{
-		case 0:
-		case 5:
-		case 6:
-		case 7:
-		case 8:
-		case 9:
-			flag = true;
-			break;
-		default:
-			flag = false;
-			break;
+			return "one";
 		}
-		if (flag || (num2 >= 11 && num2 <= 14))
+		int num = n % 10;
+		int num2 = n % 100;
+		if (num >= 2 && num <= 4 && (num2 < 12 || num2 > 14))
+		{
+			return "few";
+		}
+		return null;
+	}
+
+	private static string FrenchPortugueseCardinalRule(int n)
+	{
+		if (n <= 1)
+		{
+			return "one";
+		}
+		if (n % 1000000 == 0)
 		{
 			return "many";
 		}
 		return null;
 	}
 
+	public static void TestCardinal(Locale locale, string one, string few, string many, string other)
+	{
+		StringBuilder stringBuilder = new StringBuilder();
+		PluralRuleGetter handler = GetCardinalHandler(locale);
+		stringBuilder.AppendLine(Get(0));
+		for (int i = 1; i <= 50; i++)
+		{
+			for (int j = 0; j < 3; j++)
+			{
+				stringBuilder.Append(Get(i + 50 * j).PadRight(16));
+			}
+			stringBuilder.AppendLine();
+		}
+		string text = stringBuilder.ToString();
+		string text2 = string.Concat(from n in SHA256.Create().ComputeHash(new UTF8Encoding(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: true).GetBytes(text))
+			select n.ToString("x2"));
+		Debug.Log(text + "\n\nHash: " + text2);
+		string Get(int n)
+		{
+			string text3 = handler(n);
+			string text4 = n.ToString().PadLeft(2);
+			return text4 + " " + ((text3 switch
+			{
+				null => other, 
+				"one" => one ?? other, 
+				"few" => few ?? other, 
+				"many" => many ?? other, 
+				_ => throw new ArgumentOutOfRangeException(), 
+			}) ?? ("<" + text3 + ">"));
+		}
+	}
+
 	private static Humanizer GetHumanizer(Locale locale)
 	{
-		if (locale == Locale.En || locale == Locale.Ru)
+		if (locale == Locale.En || (uint)(locale - 4) <= 3u)
 		{
 			return UppercaseFirstLetter;
 		}

@@ -738,11 +738,11 @@ public class BattleController
 		_turnManaGained = ManaGroup.Empty;
 		if (!BattleShouldEnd)
 		{
+			React(new LoseManaAction(BattleMana), null, ActionCause.TurnEnd);
 			if (Player.Dolls.Count > 0)
 			{
 				React(new TriggerAllDollsPassiveAction(), null, ActionCause.TurnEnd);
 			}
-			React(new LoseManaAction(BattleMana), null, ActionCause.TurnEnd);
 			foreach (Card item in _handZone)
 			{
 				if (item.IsEthereal)
@@ -1018,7 +1018,7 @@ public class BattleController
 		return Math.Max(0, damageInfo.Damage.RoundToInt(MidpointRounding.AwayFromZero));
 	}
 
-	public (int block, int shield) CalculateBlockShield(GameEntity actionSource, float baseBlock, float baseShield)
+	public (int block, int shield) CalculateBlockShield(GameEntity actionSource, float baseBlock, float baseShield, BlockShieldType type = BlockShieldType.Normal)
 	{
 		BlockShieldEventArgs e = new BlockShieldEventArgs
 		{
@@ -1027,6 +1027,7 @@ public class BattleController
 			Block = baseBlock,
 			Shield = baseShield,
 			ActionSource = actionSource,
+			Type = type,
 			Cause = ActionCause.OnlyCalculate
 		};
 		Player.BlockShieldCasting.Execute(e);
@@ -1044,6 +1045,18 @@ public class BattleController
 		};
 		Scrying.Execute(e);
 		return e.ScryInfo.Count;
+	}
+
+	public int CalculateDollValue(GameEntity actionSource, int value)
+	{
+		DollValueArgs dollValueArgs = new DollValueArgs
+		{
+			ActionSource = actionSource,
+			Value = value,
+			Cause = ActionCause.OnlyCalculate
+		};
+		Player.DollValueGenerating.Execute(dollValueArgs);
+		return Math.Max(0, dollValueArgs.Value);
 	}
 
 	internal DamageInfo Damage(Unit target, DamageInfo info, GameEntity source)

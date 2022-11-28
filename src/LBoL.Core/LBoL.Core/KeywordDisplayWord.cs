@@ -15,13 +15,16 @@ public class KeywordDisplayWord : IDisplayWord, IEquatable<IDisplayWord>
 
 	public bool IsVerbose { get; }
 
-	internal KeywordDisplayWord(Keyword keyword, string name, string description, bool isAutoAppend, bool isVerbose)
+	public bool IsHidden { get; }
+
+	internal KeywordDisplayWord(Keyword keyword, string name, string description, bool isAutoAppend, bool isVerbose, bool isHidden)
 	{
 		Keyword = keyword;
 		Name = name;
 		Description = description;
 		IsAutoAppend = isAutoAppend;
 		IsVerbose = isVerbose;
+		IsHidden = isHidden;
 	}
 
 	public bool Equals(IDisplayWord other)

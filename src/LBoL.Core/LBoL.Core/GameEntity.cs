@@ -83,10 +83,10 @@ public abstract class GameEntity : IInitializable, INotifyChanged
 	public virtual void Initialize()
 	{
 		Id = GetType().Name;
-		FormatWrapper = CreateDescriptionWrapper();
+		FormatWrapper = CreateFormatWrapper();
 	}
 
-	internal virtual GameEntityFormatWrapper CreateDescriptionWrapper()
+	internal virtual GameEntityFormatWrapper CreateFormatWrapper()
 	{
 		return new GameEntityFormatWrapper(this);
 	}

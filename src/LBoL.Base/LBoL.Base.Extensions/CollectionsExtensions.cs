@@ -241,6 +241,18 @@ public static class CollectionsExtensions
 		return -1;
 	}
 
+	public static int FindIndexOf<T>(this IReadOnlyList<T> list, Predicate<T> predicator)
+	{
+		for (int i = 0; i < list.Count; i++)
+		{
+			if (predicator(list[i]))
+			{
+				return i;
+			}
+		}
+		return -1;
+	}
+
 	public static T TryGetValue<T>(this T[] array, int index)
 	{
 		if (index < 0 || index >= array.Length)

@@ -15,7 +15,7 @@ public sealed class Sleep : StatusEffect
 	{
 		if (unit is EnemyUnit && Owner.Shield < Level)
 		{
-			React(new CastBlockShieldAction(Owner, Owner, new ShieldInfo(Level - Owner.Shield), BlockShieldType.Direct, cast: false));
+			React(new CastBlockShieldAction(Owner, Owner, new ShieldInfo(Level - Owner.Shield, BlockShieldType.Direct), cast: false));
 		}
 		ReactOwnerEvent(Owner.TurnEnding, OnOwnerTurnEnding);
 	}
@@ -24,7 +24,7 @@ public sealed class Sleep : StatusEffect
 	{
 		if (Owner.Shield < Level)
 		{
-			yield return new CastBlockShieldAction(Owner, Owner, new ShieldInfo(Level - Owner.Shield), BlockShieldType.Direct, cast: false);
+			yield return new CastBlockShieldAction(Owner, Owner, new ShieldInfo(Level - Owner.Shield, BlockShieldType.Direct), cast: false);
 		}
 	}
 }

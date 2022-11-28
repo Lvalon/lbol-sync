@@ -60,7 +60,8 @@ public static class Keywords
 			KeywordAttribute customAttribute = typeof(Keyword).GetMember(allKeyword.ToString()).First().GetCustomAttribute<KeywordAttribute>();
 			bool isAutoAppend = customAttribute?.AutoAppend ?? true;
 			bool isVerbose = customAttribute?.IsVerbose ?? false;
-			KeywordTable.Add(allKeyword, new KeywordDisplayWord(allKeyword, text, StringDecorator.Decorate(source), isAutoAppend, isVerbose));
+			bool isHidden = customAttribute?.Hidden ?? false;
+			KeywordTable.Add(allKeyword, new KeywordDisplayWord(allKeyword, text, StringDecorator.Decorate(source), isAutoAppend, isVerbose, isHidden));
 		}
 	}
 

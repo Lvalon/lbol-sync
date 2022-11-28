@@ -8,6 +8,8 @@ public sealed class KeywordAttribute : Attribute
 
 	public bool AutoAppend = true;
 
+	public bool Hidden;
+
 	public const bool DefaultIsVerbose = false;
 
 	public bool IsVerbose;

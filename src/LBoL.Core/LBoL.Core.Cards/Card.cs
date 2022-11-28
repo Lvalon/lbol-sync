@@ -1871,7 +1871,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
-	internal override GameEntityFormatWrapper CreateDescriptionWrapper()
+	internal override GameEntityFormatWrapper CreateFormatWrapper()
 	{
 		return new CardFormatWrapper(this);
 	}

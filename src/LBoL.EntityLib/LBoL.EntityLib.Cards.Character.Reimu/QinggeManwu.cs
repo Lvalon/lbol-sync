@@ -35,6 +35,6 @@ public sealed class QinggeManwu : Card
 		{
 			item.NotifyActivating();
 		}
-		yield return new CastBlockShieldAction(Battle.Player, new ShieldInfo(Value2 * upgraded.Count), BlockShieldType.Direct, cast: false);
+		yield return new CastBlockShieldAction(Battle.Player, new ShieldInfo(Value2 * upgraded.Count, BlockShieldType.Direct), cast: false);
 	}
 }

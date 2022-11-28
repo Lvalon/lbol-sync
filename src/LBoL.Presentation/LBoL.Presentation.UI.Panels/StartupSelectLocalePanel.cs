@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Cysharp.Threading.Tasks;
+using LBoL.Base.Extensions;
 using LBoL.Core;
 using TMPro;
 using UnityEngine;
@@ -10,13 +11,6 @@ namespace LBoL.Presentation.UI.Panels;
 
 public class StartupSelectLocalePanel : UiPanel<Locale>
 {
-	private class LocaleItem
-	{
-		public string Name { get; set; }
-
-		public Locale Locale { get; set; }
-	}
-
 	private static readonly Dictionary<Locale, string> TitleTable = new Dictionary<Locale, string>
 	{
 		{
@@ -30,6 +24,22 @@ public class StartupSelectLocalePanel : UiPanel<Locale>
 		{
 			Locale.Ru,
 			"Пожалуйста, выберите язык игры:"
+		},
+		{
+			Locale.Es,
+			"Please select game language:"
+		},
+		{
+			Locale.Pl,
+			"Please select game language:"
+		},
+		{
+			Locale.Pt,
+			"Selecione o idioma do jogo:"
+		},
+		{
+			Locale.Fr,
+			"Please select game language:"
 		}
 	};
 
@@ -46,25 +56,22 @@ public class StartupSelectLocalePanel : UiPanel<Locale>
 		{
 			Locale.Ru,
 			"Принять"
-		}
-	};
-
-	private readonly List<LocaleItem> _locales = new List<LocaleItem>
-	{
-		new LocaleItem
-		{
-			Name = "English",
-			Locale = Locale.En
 		},
-		new LocaleItem
 		{
-			Name = "简体中文",
-			Locale = Locale.ZhHans
+			Locale.Es,
+			"Confirm"
 		},
-		new LocaleItem
 		{
-			Name = "Русский",
-			Locale = Locale.Ru
+			Locale.Pl,
+			"Confirm"
+		},
+		{
+			Locale.Pt,
+			"Confirmar"
+		},
+		{
+			Locale.Fr,
+			"Confirm"
 		}
 	};
 
@@ -84,14 +91,14 @@ public class StartupSelectLocalePanel : UiPanel<Locale>
 
 	private void Awake()
 	{
-		dropDown.AddOptions(_locales.Select((LocaleItem l) => l.Name).ToList());
+		dropDown.AddOptions(LocaleSettingItem.All.Select((LocaleSettingItem l) => l.Name).ToList());
 	}
 
 	private void Start()
 	{
 		dropDown.onValueChanged.AddListener((int value) =>
 		{
-			_locale = _locales[value].Locale;
+			_locale = LocaleSettingItem.All[value].Locale;
 			title.text = TitleTable[_locale];
 			continueText.text = ConfirmTable[_locale];
 		});
@@ -100,7 +107,7 @@ public class StartupSelectLocalePanel : UiPanel<Locale>
 
 	protected override void OnShowing(Locale payload)
 	{
-		int num = _locales.FindIndex((LocaleItem i) => i.Locale == payload);
+		int num = LocaleSettingItem.All.FindIndexOf((LocaleSettingItem i) => i.Locale == payload);
 		if (num >= 0)
 		{
 			_locale = payload;

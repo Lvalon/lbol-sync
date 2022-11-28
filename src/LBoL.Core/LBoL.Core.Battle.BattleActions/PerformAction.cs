@@ -19,6 +19,19 @@ public class PerformAction : SimpleAction
 		public float OccupationTime { get; set; }
 	}
 
+	public sealed class DollArgs : PerformArgs
+	{
+		public Doll Doll { get; set; }
+
+		public Unit Target { get; set; }
+
+		public string GunId { get; set; }
+
+		public float OccupationTime { get; set; }
+
+		public string DebugString { get; set; }
+	}
+
 	public sealed class AnimationArgs : PerformArgs
 	{
 		public Unit Source { get; set; }
@@ -125,6 +138,18 @@ public class PerformAction : SimpleAction
 			Target = target,
 			GunId = gunId,
 			OccupationTime = occupationTime
+		});
+	}
+
+	public static PerformAction Doll(Doll doll, Unit target, string gunId, float occupationTime, string debugString = "")
+	{
+		return new PerformAction(new DollArgs
+		{
+			Doll = doll,
+			Target = target,
+			GunId = gunId,
+			OccupationTime = occupationTime,
+			DebugString = debugString
 		});
 	}
 

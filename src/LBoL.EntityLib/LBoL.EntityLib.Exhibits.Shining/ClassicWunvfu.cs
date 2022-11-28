@@ -22,7 +22,7 @@ public sealed class ClassicWunvfu : ShiningExhibit
 		if (num > 0)
 		{
 			NotifyActivating();
-			yield return new CastBlockShieldAction(Owner, Owner, new BlockInfo(num * Value1), BlockShieldType.Direct, cast: false);
+			yield return new CastBlockShieldAction(Owner, Owner, new BlockInfo(num * Value1, BlockShieldType.Direct), cast: false);
 		}
 	}
 }

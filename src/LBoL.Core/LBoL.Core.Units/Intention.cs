@@ -20,9 +20,8 @@ public abstract class Intention : GameEntity
 
 		protected override string FormatArgument(object arg, string format)
 		{
-			if (arg is DamageInfo damageInfo)
+			if (arg is DamageInfo damage)
 			{
-				int damage = (int)damageInfo.Damage;
 				return base.FormatArgument(_intention.CalculateDamage(damage), format);
 			}
 			return base.FormatArgument(arg, format);
@@ -62,7 +61,7 @@ public abstract class Intention : GameEntity
 		return this;
 	}
 
-	internal override GameEntityFormatWrapper CreateDescriptionWrapper()
+	internal override GameEntityFormatWrapper CreateFormatWrapper()
 	{
 		return new IntentionFormatWrapper(this);
 	}
@@ -73,10 +72,10 @@ public abstract class Intention : GameEntity
 		return this;
 	}
 
-	protected int CalculateDamage(int damage)
+	protected int CalculateDamage(DamageInfo damage)
 	{
 		EnemyUnit source = Source;
-		return source.Battle.CalculateDamage(source, source, source.Battle.Player, DamageInfo.Attack(damage));
+		return source.Battle.CalculateDamage(source, source, source.Battle.Player, damage);
 	}
 
 	public void NotifyActivating()
@@ -87,7 +86,7 @@ public abstract class Intention : GameEntity
 	public static Intention Attack(int damage, int times, bool isAccuracy = false)
 	{
 		AttackIntention attackIntention = TypeFactory<Intention>.CreateInstance<AttackIntention>();
-		attackIntention.Damage = damage;
+		attackIntention.Damage = DamageInfo.Attack(damage, isAccuracy);
 		attackIntention.Times = times;
 		attackIntention.IsAccuracy = isAccuracy;
 		return attackIntention;
@@ -96,7 +95,7 @@ public abstract class Intention : GameEntity
 	public static Intention Attack(int damage, bool isAccuracy = false)
 	{
 		AttackIntention attackIntention = TypeFactory<Intention>.CreateInstance<AttackIntention>();
-		attackIntention.Damage = damage;
+		attackIntention.Damage = DamageInfo.Attack(damage, isAccuracy);
 		attackIntention.IsAccuracy = isAccuracy;
 		return attackIntention;
 	}
@@ -144,7 +143,7 @@ public abstract class Intention : GameEntity
 	public static Intention Explode(int damage)
 	{
 		ExplodeIntention explodeIntention = TypeFactory<Intention>.CreateInstance<ExplodeIntention>();
-		explodeIntention.Damage = damage;
+		explodeIntention.Damage = DamageInfo.Attack(damage);
 		return explodeIntention;
 	}
 
@@ -184,7 +183,17 @@ public abstract class Intention : GameEntity
 	{
 		SpellCardIntention spellCardIntention = TypeFactory<Intention>.CreateInstance<SpellCardIntention>();
 		spellCardIntention.MoveName = name;
-		spellCardIntention.Damage = damage;
+		DamageInfo? damage2;
+		if (damage.HasValue)
+		{
+			int valueOrDefault = damage.GetValueOrDefault();
+			damage2 = DamageInfo.Attack(valueOrDefault, isAccuracy);
+		}
+		else
+		{
+			damage2 = null;
+		}
+		spellCardIntention.Damage = damage2;
 		spellCardIntention.IsAccuracy = isAccuracy;
 		return spellCardIntention;
 	}
@@ -193,7 +202,17 @@ public abstract class Intention : GameEntity
 	{
 		SpellCardIntention spellCardIntention = TypeFactory<Intention>.CreateInstance<SpellCardIntention>();
 		spellCardIntention.MoveName = name;
-		spellCardIntention.Damage = damage;
+		DamageInfo? damage2;
+		if (damage.HasValue)
+		{
+			int valueOrDefault = damage.GetValueOrDefault();
+			damage2 = DamageInfo.Attack(valueOrDefault, isAccuracy);
+		}
+		else
+		{
+			damage2 = null;
+		}
+		spellCardIntention.Damage = damage2;
 		spellCardIntention.Times = times;
 		spellCardIntention.IsAccuracy = isAccuracy;
 		return spellCardIntention;
@@ -203,7 +222,17 @@ public abstract class Intention : GameEntity
 	{
 		SpellCardIntention spellCardIntention = TypeFactory<Intention>.CreateInstance<SpellCardIntention>();
 		spellCardIntention.MoveName = name;
-		spellCardIntention.Damage = damage;
+		DamageInfo? damage2;
+		if (damage.HasValue)
+		{
+			int valueOrDefault = damage.GetValueOrDefault();
+			damage2 = DamageInfo.Attack(valueOrDefault, isAccuracy);
+		}
+		else
+		{
+			damage2 = null;
+		}
+		spellCardIntention.Damage = damage2;
 		spellCardIntention.Times = times;
 		spellCardIntention.IconName = iconName;
 		spellCardIntention.IsAccuracy = isAccuracy;

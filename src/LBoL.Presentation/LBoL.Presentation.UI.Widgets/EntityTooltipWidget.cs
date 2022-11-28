@@ -101,7 +101,7 @@ public class EntityTooltipWidget : MonoBehaviour
 		foreach (Keyword keyWord in keyWords)
 		{
 			KeywordDisplayWord displayWord = Keywords.GetDisplayWord(keyWord);
-			if (!displayWord.IsVerbose || showVerboseKeywords)
+			if (!displayWord.IsHidden && (!displayWord.IsVerbose || showVerboseKeywords))
 			{
 				TextMeshProUGUI textMeshProUGUI = UnityEngine.Object.Instantiate(dwNameTemplate, root);
 				textMeshProUGUI.gameObject.SetActive(value: true);

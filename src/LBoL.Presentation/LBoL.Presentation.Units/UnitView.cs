@@ -169,6 +169,8 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private bool _flipModel;
 
+	private int _dieLevel;
+
 	private Vector2 _boxSize;
 
 	private float _shieldRadius;
@@ -418,8 +420,6 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	public Unit Unit { get; set; }
 
-	public int DieLargeExplode { get; private set; }
-
 	public int RootIndex { get; set; }
 
 	public int AngleIndex { get; set; }
@@ -527,14 +527,10 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private IEnumerator DieRunner()
 	{
+		DeathAnimation();
 		string effectName = "UnitDeath";
 		float seconds = 1f;
-		int deathMode = DieLargeExplode;
-		if (!(Unit is EnemyUnit))
-		{
-			deathMode = 1;
-		}
-		switch (deathMode)
+		switch (_dieLevel)
 		{
 		case 0:
 			effectName = "UnitDeathSmall";
@@ -549,12 +545,12 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			seconds = 1.8f;
 			break;
 		default:
-			Debug.Log(ToString() + "配置的DieLargeExplode未定义");
+			Debug.Log(this?.ToString() + "配置的DieLargeExplode未定义");
 			break;
 		}
 		EffectManager.CreateEffect(effectName, transform);
 		yield return new WaitForSeconds(seconds);
-		switch (deathMode)
+		switch (_dieLevel)
 		{
 		case 0:
 			AudioManager.PlaySfx("UnitDeathExplodeSmall");
@@ -1225,7 +1221,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		spineSkeleton.Update(0f);
 	}
 
-	private void SetAnimation(string order, float speed = 1f)
+	private void SetAnimation(string order, float speed = 1f, bool stop = false)
 	{
 		speed *= 1f;
 		if (UsingSpine)
@@ -1243,23 +1239,20 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			if (AllAnimationNames.Contains(order))
 			{
 				State.SetAnimation(1, order, loop: false).TimeScale = speed;
-				SpineIdle(add: true);
+				if (!stop)
+				{
+					SpineIdle(add: true);
+				}
 				return;
 			}
-			string text = null;
-			string text2 = order;
-			for (int i = 0; i < text2.Length; i++)
-			{
-				char c = text2[i];
-				if (!char.IsNumber(c))
-				{
-					text += c;
-				}
-			}
+			string text = order.Where((char c) => !char.IsNumber(c)).Aggregate(null, (string current, char c) => current + c);
 			if (AllAnimationNames.Contains(text))
 			{
 				State.SetAnimation(1, text, loop: false).TimeScale = speed;
-				SpineIdle(add: true);
+				if (!stop)
+				{
+					SpineIdle(add: true);
+				}
 			}
 			else
 			{
@@ -1453,6 +1446,12 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			SetAnimation("hit");
 			LastHitTime = LifeTime;
 		}
+	}
+
+	private void DeathAnimation()
+	{
+		_invincible = true;
+		SetAnimation("hit", 0.1f, stop: true);
 	}
 
 	private void SpellAnimation()
@@ -1683,7 +1682,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			_type = (ModelType)config.Type;
 			_offset = config.Offset;
 			_flipModel = config.Flip;
-			DieLargeExplode = config.DieLargeExplode;
+			_dieLevel = config.Dielevel;
 			_boxSize = config.Box;
 			_shieldRadius = config.Shield;
 			_blockRadius = config.Block;
@@ -1961,6 +1960,14 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		}
 	}
 
+	public void OnGlobalStatusChanged()
+	{
+		foreach (DollView doll in _dolls)
+		{
+			doll.OnChanged();
+		}
+	}
+
 	private void InitDollSlots()
 	{
 		if (!(Unit is PlayerUnit playerUnit))
@@ -2056,7 +2063,12 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		}
 	}
 
-	public IEnumerator ViewCreateDoll(CreateDollAction action)
+	public DollView FindDoll(Doll doll)
+	{
+		return _dolls.FirstOrDefault((DollView d) => d.Doll == doll);
+	}
+
+	private IEnumerator ViewCreateDoll(CreateDollAction action)
 	{
 		Doll doll = action.Args.Doll;
 		Debug.Log("[UnitView] Create doll " + doll.Id);
@@ -2068,7 +2080,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		yield return new WaitForSeconds(0.1f);
 	}
 
-	public IEnumerator ViewCreateDollSlot(CreateDollSlotAction action)
+	private IEnumerator ViewCreateDollSlot(CreateDollSlotAction action)
 	{
 		int dollSlotCount = ((PlayerUnit)Unit).DollSlotCount;
 		if (dollSlotCount < _slots.Count)
@@ -2085,7 +2097,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		yield return new WaitForSeconds(0.1f);
 	}
 
-	public IEnumerator ViewRemoveDollSlot(RemoveDollSlotAction action)
+	private IEnumerator ViewRemoveDollSlot(RemoveDollSlotAction action)
 	{
 		int dollSlotCount = ((PlayerUnit)Unit).DollSlotCount;
 		if (dollSlotCount > _slots.Count)
@@ -2107,36 +2119,33 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		AdjustDollSlotsPosition(tween: true);
 	}
 
-	public IEnumerator ViewTriggerDollActive(TriggerDollActiveAction action)
+	private IEnumerator ViewTriggerDollActive(TriggerDollActiveAction action)
 	{
 		return ViewTrigger(action.Args);
 	}
 
-	public IEnumerator ViewTriggerDollPassive(TriggerDollPassiveAction action)
+	private IEnumerator ViewTriggerDollPassive(TriggerDollPassiveAction action)
 	{
 		return ViewTrigger(action.Args);
 	}
 
 	private IEnumerator ViewTrigger(DollTriggeredEventArgs args)
 	{
-		Doll doll = args.Doll;
-		int viewIndex = _dolls.FindIndex((DollView dollView) => dollView.Doll == doll);
-		if (viewIndex >= 0)
+		DollView dollView = FindDoll(args.Doll);
+		if (dollView != null)
 		{
-			DollView view = _dolls[viewIndex];
-			view.ShowTriggerEffect();
-			yield return new WaitForSeconds(0.1f);
 			if (args.Remove)
 			{
-				UnityEngine.Object.Destroy(view.gameObject);
-				_dolls.RemoveAt(viewIndex);
+				UnityEngine.Object.Destroy(dollView.gameObject);
+				_dolls.Remove(dollView);
 				AdjustDollsPosition(tween: true);
 			}
 		}
 		else
 		{
-			Debug.LogError("[UnitView] Cannot find doll view for " + doll.DebugName);
+			Debug.LogError("[UnitView] Cannot find doll view for " + args.Doll.DebugName);
 		}
+		yield break;
 	}
 
 	public void UpdateIntentions()

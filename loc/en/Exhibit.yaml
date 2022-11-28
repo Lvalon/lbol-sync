@@ -151,8 +151,8 @@ KongbaiKapai:
   Name: Blank Card
 QipaiYouhua:
   Description: "At the start of {PlayerName}'s turn, gain one random mana.\nWhen acquired,\
-    \ gain {Value1} <sprite=\"Point\" name=\"Gold\">, increase maximum life by {Value2}\
-    \ and |Upgrade| {Value3} random cards in the library."
+    \ gain {Value1} <sprite=\"Point\" name=\"Gold\">, |Upgrade| {Value2} random card{Value2:plural\
+    \ one='' other='s'} in the library and increase maximum life by {Value3}."
   Name: Imposing Oil Painting
 HuiyeBaoxiang:
   Description: |-
@@ -166,8 +166,8 @@ YizangnuoWuzhi:
     Elite combats reward an additional |Exhibit|.
   Name: Izanagi Object
 LouguanJian:
-  Description: 'After {PlayerName} deals ungrazed attack damage, apply {Value1} |Lock
-    On| to the target(s).'
+  Description: 'After {PlayerName} deals attack damage, apply {Value1} |Lock On| to
+    the target(s).'
   Name: Roukanken
 He3:
   Description: Whenever {Value1} or more mana is spent to play a card, gain {Mana}.
@@ -606,7 +606,8 @@ SakuraWand:
   FlavorText: Cardcaptor Sakura's Sealing Wand (hidden)
 YueYuyi:
   Name: Lunar Veil
-  Description: 'At the start of combat, gain {Value1} |Flawless|.'
+  Description: 'At the start of combat, gain |Flawless| for {Value1} turn{Value1:plural
+    one='''' other=''s''}.'
 LinghunBaoshi:
   Name: Soulgem
   Description: "After visiting a Gap, at the start of the next combat, gain {Mana}."

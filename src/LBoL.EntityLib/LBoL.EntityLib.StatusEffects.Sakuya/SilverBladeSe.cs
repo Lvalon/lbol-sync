@@ -23,7 +23,7 @@ public sealed class SilverBladeSe : StatusEffect
 		if (args.Cause == ActionCause.Card && args.ActionSource is Card { CardType: CardType.Attack })
 		{
 			NotifyActivating();
-			yield return new CastBlockShieldAction(Battle.Player, new ShieldInfo(Level), BlockShieldType.Direct, cast: false);
+			yield return new CastBlockShieldAction(Battle.Player, new ShieldInfo(Level, BlockShieldType.Direct), cast: false);
 		}
 	}
 }

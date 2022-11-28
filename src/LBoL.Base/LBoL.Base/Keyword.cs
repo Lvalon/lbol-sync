@@ -6,7 +6,7 @@ namespace LBoL.Base;
 public enum Keyword : ulong
 {
 	None = 0uL,
-	[Keyword(AutoAppend = false)]
+	[Keyword(AutoAppend = false, Hidden = true)]
 	GamerunInitial = 1uL,
 	[Keyword(AutoAppend = false)]
 	Basic = 2uL,

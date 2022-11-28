@@ -456,7 +456,7 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 		}
 	}
 
-	internal override GameEntityFormatWrapper CreateDescriptionWrapper()
+	internal override GameEntityFormatWrapper CreateFormatWrapper()
 	{
 		return new StatusEffectFormatWrapper(this);
 	}

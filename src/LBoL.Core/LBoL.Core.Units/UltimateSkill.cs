@@ -177,7 +177,7 @@ public abstract class UltimateSkill : GameEntity
 		}
 	}
 
-	internal override GameEntityFormatWrapper CreateDescriptionWrapper()
+	internal override GameEntityFormatWrapper CreateFormatWrapper()
 	{
 		return new UsFormatWrapper(this);
 	}

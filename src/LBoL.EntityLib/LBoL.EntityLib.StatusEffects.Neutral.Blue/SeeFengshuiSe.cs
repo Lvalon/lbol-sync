@@ -33,7 +33,7 @@ public sealed class SeeFengshuiSe : StatusEffect
 	{
 		if (args.ActionSource == this && args.Card.CardType == CardType.Defense)
 		{
-			yield return new CastBlockShieldAction(Battle.Player, new BlockInfo(Block), BlockShieldType.Direct, cast: false);
+			yield return new CastBlockShieldAction(Battle.Player, new BlockInfo(Block, BlockShieldType.Direct), cast: false);
 		}
 	}
 }

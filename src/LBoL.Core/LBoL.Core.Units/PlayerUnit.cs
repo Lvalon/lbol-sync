@@ -64,8 +64,6 @@ public abstract class PlayerUnit : Unit
 
 	public GameEvent<PowerEventArgs> PowerLost { get; } = new GameEvent<PowerEventArgs>();
 
-	public int DollLevel => 0;
-
 	public IReadOnlyList<Doll> Dolls => _dolls.AsReadOnly();
 
 	public int DollSlotCount => _dollSlotCount;

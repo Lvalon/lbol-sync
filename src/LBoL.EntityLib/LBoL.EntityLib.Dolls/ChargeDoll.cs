@@ -13,13 +13,14 @@ public sealed class ChargeDoll : Doll
 {
 	private int _counter;
 
+	[UsedImplicitly]
 	public DamageInfo Damage => DamageInfo.Reaction(_counter);
 
 	public override int? UpCounter => _counter;
 
 	public override Color UpCounterColor => Color.cyan;
 
-	public override int? DownCounter => Config.Value1 + OwnerDollLevel;
+	public override int? DownCounter => Value1;
 
 	public override void Initialize()
 	{
@@ -29,13 +30,15 @@ public sealed class ChargeDoll : Doll
 
 	protected override IEnumerable<BattleAction> PassiveActions()
 	{
-		_counter += Config.Value1.GetValueOrDefault();
+		NotifyPassiveActivating();
+		_counter += Value1;
 		NotifyChanged();
-		yield break;
+		yield return PerformAction.Doll(this, null, "", 0.1f, "ChargeDoll charge");
 	}
 
 	protected override IEnumerable<BattleAction> ActiveActions()
 	{
+		NotifyActiveActivating();
 		yield return new DamageAction(Owner, Battle.RandomAliveEnemy, Damage);
 	}
 }

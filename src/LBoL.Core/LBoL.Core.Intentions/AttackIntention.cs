@@ -14,7 +14,7 @@ public sealed class AttackIntention : Intention
 
 	private string AccurateMultiDamageDescription => LocalizeProperty("AccurateMultiDamageDescription", decorated: true);
 
-	public int Damage { get; internal set; }
+	public DamageInfo Damage { get; internal set; }
 
 	public int? Times { get; internal set; }
 

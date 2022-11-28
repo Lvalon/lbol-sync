@@ -22,7 +22,7 @@ public sealed class UnitModelConfig
 
 	public bool Flip { get; private set; }
 
-	public int DieLargeExplode { get; private set; }
+	public int Dielevel { get; private set; }
 
 	public Vector2 Box { get; private set; }
 
@@ -64,14 +64,14 @@ public sealed class UnitModelConfig
 
 	public IReadOnlyList<Color32> SpellColor { get; private set; }
 
-	private UnitModelConfig(string Name, int Type, string EffectName, Vector2 Offset, bool Flip, int DieLargeExplode, Vector2 Box, float Shield, float Block, Vector2 Hp, float HpLength, Vector2 Info, Vector2 Select, IReadOnlyList<float> ShootStartTime, IReadOnlyList<Vector2> ShootPoint, IReadOnlyList<Vector2> ShooterPoint, Vector2 Hit, float HitRep, float GuardRep, Vector2 Chat, Vector2 ChatPortraitXY, Vector2 ChatPortraitWH, bool HasSpellPortrait, Vector2 SpellPosition, float SpellScale, IReadOnlyList<Color32> SpellColor)
+	private UnitModelConfig(string Name, int Type, string EffectName, Vector2 Offset, bool Flip, int Dielevel, Vector2 Box, float Shield, float Block, Vector2 Hp, float HpLength, Vector2 Info, Vector2 Select, IReadOnlyList<float> ShootStartTime, IReadOnlyList<Vector2> ShootPoint, IReadOnlyList<Vector2> ShooterPoint, Vector2 Hit, float HitRep, float GuardRep, Vector2 Chat, Vector2 ChatPortraitXY, Vector2 ChatPortraitWH, bool HasSpellPortrait, Vector2 SpellPosition, float SpellScale, IReadOnlyList<Color32> SpellColor)
 	{
 		this.Name = Name;
 		this.Type = Type;
 		this.EffectName = EffectName;
 		this.Offset = Offset;
 		this.Flip = Flip;
-		this.DieLargeExplode = DieLargeExplode;
+		this.Dielevel = Dielevel;
 		this.Box = Box;
 		this.Shield = Shield;
 		this.Block = Block;
@@ -109,7 +109,7 @@ public sealed class UnitModelConfig
 
 	public override string ToString()
 	{
-		return "{UnitModelConfig Name=" + ConfigDataManager.System_String.ToString(Name) + ", Type=" + ConfigDataManager.System_Int32.ToString(Type) + ", EffectName=" + ConfigDataManager.System_String.ToString(EffectName) + ", Offset=" + ConfigDataManager.UnityEngine_Vector2.ToString(Offset) + ", Flip=" + ConfigDataManager.System_Boolean.ToString(Flip) + ", DieLargeExplode=" + ConfigDataManager.System_Int32.ToString(DieLargeExplode) + ", Box=" + ConfigDataManager.UnityEngine_Vector2.ToString(Box) + ", Shield=" + ConfigDataManager.System_Single.ToString(Shield) + ", Block=" + ConfigDataManager.System_Single.ToString(Block) + ", Hp=" + ConfigDataManager.UnityEngine_Vector2.ToString(Hp) + ", HpLength=" + ConfigDataManager.System_Single.ToString(HpLength) + ", Info=" + ConfigDataManager.UnityEngine_Vector2.ToString(Info) + ", Select=" + ConfigDataManager.UnityEngine_Vector2.ToString(Select) + ", ShootStartTime=[" + string.Join(", ", ShootStartTime.Select((float v1) => ConfigDataManager.System_Single.ToString(v1))) + "], ShootPoint=[" + string.Join(", ", ShootPoint.Select((Vector2 v2) => ConfigDataManager.UnityEngine_Vector2.ToString(v2))) + "], ShooterPoint=[" + string.Join(", ", ShooterPoint.Select((Vector2 v2) => ConfigDataManager.UnityEngine_Vector2.ToString(v2))) + "], Hit=" + ConfigDataManager.UnityEngine_Vector2.ToString(Hit) + ", HitRep=" + ConfigDataManager.System_Single.ToString(HitRep) + ", GuardRep=" + ConfigDataManager.System_Single.ToString(GuardRep) + ", Chat=" + ConfigDataManager.UnityEngine_Vector2.ToString(Chat) + ", ChatPortraitXY=" + ConfigDataManager.UnityEngine_Vector2.ToString(ChatPortraitXY) + ", ChatPortraitWH=" + ConfigDataManager.UnityEngine_Vector2.ToString(ChatPortraitWH) + ", HasSpellPortrait=" + ConfigDataManager.System_Boolean.ToString(HasSpellPortrait) + ", SpellPosition=" + ConfigDataManager.UnityEngine_Vector2.ToString(SpellPosition) + ", SpellScale=" + ConfigDataManager.System_Single.ToString(SpellScale) + ", SpellColor=[" + string.Join(", ", SpellColor.Select((Color32 v2) => ConfigDataManager.UnityEngine_Color32.ToString(v2))) + "]}";
+		return "{UnitModelConfig Name=" + ConfigDataManager.System_String.ToString(Name) + ", Type=" + ConfigDataManager.System_Int32.ToString(Type) + ", EffectName=" + ConfigDataManager.System_String.ToString(EffectName) + ", Offset=" + ConfigDataManager.UnityEngine_Vector2.ToString(Offset) + ", Flip=" + ConfigDataManager.System_Boolean.ToString(Flip) + ", Dielevel=" + ConfigDataManager.System_Int32.ToString(Dielevel) + ", Box=" + ConfigDataManager.UnityEngine_Vector2.ToString(Box) + ", Shield=" + ConfigDataManager.System_Single.ToString(Shield) + ", Block=" + ConfigDataManager.System_Single.ToString(Block) + ", Hp=" + ConfigDataManager.UnityEngine_Vector2.ToString(Hp) + ", HpLength=" + ConfigDataManager.System_Single.ToString(HpLength) + ", Info=" + ConfigDataManager.UnityEngine_Vector2.ToString(Info) + ", Select=" + ConfigDataManager.UnityEngine_Vector2.ToString(Select) + ", ShootStartTime=[" + string.Join(", ", ShootStartTime.Select((float v1) => ConfigDataManager.System_Single.ToString(v1))) + "], ShootPoint=[" + string.Join(", ", ShootPoint.Select((Vector2 v2) => ConfigDataManager.UnityEngine_Vector2.ToString(v2))) + "], ShooterPoint=[" + string.Join(", ", ShooterPoint.Select((Vector2 v2) => ConfigDataManager.UnityEngine_Vector2.ToString(v2))) + "], Hit=" + ConfigDataManager.UnityEngine_Vector2.ToString(Hit) + ", HitRep=" + ConfigDataManager.System_Single.ToString(HitRep) + ", GuardRep=" + ConfigDataManager.System_Single.ToString(GuardRep) + ", Chat=" + ConfigDataManager.UnityEngine_Vector2.ToString(Chat) + ", ChatPortraitXY=" + ConfigDataManager.UnityEngine_Vector2.ToString(ChatPortraitXY) + ", ChatPortraitWH=" + ConfigDataManager.UnityEngine_Vector2.ToString(ChatPortraitWH) + ", HasSpellPortrait=" + ConfigDataManager.System_Boolean.ToString(HasSpellPortrait) + ", SpellPosition=" + ConfigDataManager.UnityEngine_Vector2.ToString(SpellPosition) + ", SpellScale=" + ConfigDataManager.System_Single.ToString(SpellScale) + ", SpellColor=[" + string.Join(", ", SpellColor.Select((Color32 v2) => ConfigDataManager.UnityEngine_Color32.ToString(v2))) + "]}";
 	}
 
 	private static void Load(byte[] bytes)

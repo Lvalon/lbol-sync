@@ -86,8 +86,14 @@ public sealed class SteamPlatformHandler : PlatformHandler
 		return SteamUtils.GetSteamUILanguage() switch
 		{
 			"schinese" => Locale.ZhHans, 
+			"tchinses" => Locale.ZhHant, 
 			"english" => Locale.En, 
 			"russian" => Locale.Ru, 
+			"japanese" => Locale.Ja, 
+			"polish" => Locale.Pl, 
+			"portuguese" => Locale.Pt, 
+			"spanish" => Locale.Es, 
+			"french" => Locale.Fr, 
 			_ => Locale.En, 
 		};
 	}

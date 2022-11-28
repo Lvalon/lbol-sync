@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using LBoL.Base;
 using LBoL.Core;
 using TMPro;
@@ -8,6 +10,46 @@ namespace LBoL.Presentation.I10N;
 [RequireComponent(typeof(TextMeshProUGUI))]
 public class LocalizedText : MonoBehaviour
 {
+	private static readonly Dictionary<Locale, float> FinalFallbackResizeTable = new Dictionary<Locale, float>
+	{
+		{
+			Locale.En,
+			0.8f
+		},
+		{
+			Locale.ZhHans,
+			1f
+		},
+		{
+			Locale.ZhHant,
+			1f
+		},
+		{
+			Locale.Ja,
+			1f
+		},
+		{
+			Locale.Ru,
+			0.8f
+		},
+		{
+			Locale.Es,
+			0.8f
+		},
+		{
+			Locale.Pl,
+			0.8f
+		},
+		{
+			Locale.Pt,
+			0.8f
+		},
+		{
+			Locale.Fr,
+			0.8f
+		}
+	};
+
 	private TextMeshProUGUI _textComponent;
 
 	[SerializeField]
@@ -22,6 +64,32 @@ public class LocalizedText : MonoBehaviour
 	private float _originSize;
 
 	private float _originSpacing;
+
+	private float GetResize(Locale locale)
+	{
+		if (resizeTable.TryGetValue(locale, out var value))
+		{
+			return value;
+		}
+		Locale locale2 = locale switch
+		{
+			Locale.En => Locale.En, 
+			Locale.ZhHans => Locale.ZhHans, 
+			Locale.ZhHant => Locale.ZhHans, 
+			Locale.Ja => Locale.ZhHans, 
+			Locale.Ru => Locale.En, 
+			Locale.Es => Locale.En, 
+			Locale.Pl => Locale.En, 
+			Locale.Pt => Locale.En, 
+			Locale.Fr => Locale.En, 
+			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
+		};
+		if (locale2 != locale && resizeTable.TryGetValue(locale2, out var value2))
+		{
+			return value2;
+		}
+		return FinalFallbackResizeTable[locale];
+	}
 
 	private void Awake()
 	{
@@ -43,21 +111,15 @@ public class LocalizedText : MonoBehaviour
 
 	private void OnLocaleChanged()
 	{
+		Locale currentLocale = Localization.CurrentLocale;
 		if (!string.IsNullOrWhiteSpace(key))
 		{
 			_textComponent.text = Localization.Localize(key);
 		}
-		if (resizeTable.TryGetValue(Localization.CurrentLocale, out var value))
+		_textComponent.fontSize = _originSize * GetResize(currentLocale);
+		if (spacingTable.TryGetValue(currentLocale, out var value))
 		{
-			_textComponent.fontSize = _originSize * value;
-		}
-		else
-		{
-			_textComponent.fontSize = _originSize;
-		}
-		if (spacingTable.TryGetValue(Localization.CurrentLocale, out var value2))
-		{
-			_textComponent.characterSpacing = value2;
+			_textComponent.characterSpacing = value;
 		}
 		else
 		{

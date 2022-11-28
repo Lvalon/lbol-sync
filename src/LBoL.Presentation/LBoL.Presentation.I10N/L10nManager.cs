@@ -45,6 +45,38 @@ public class L10nManager : Singleton<L10nManager>
 			PreferShortName = true,
 			HideExhibitRarity = true,
 			Culture = new CultureInfo("ru")
+		},
+		[Locale.Es] = new L10nInfo
+		{
+			VnTextRevealSpeed = 50f,
+			VnTextRevealAhead = 8f,
+			PreferShortName = true,
+			HideExhibitRarity = true,
+			Culture = new CultureInfo("es")
+		},
+		[Locale.Pl] = new L10nInfo
+		{
+			VnTextRevealSpeed = 50f,
+			VnTextRevealAhead = 8f,
+			PreferShortName = true,
+			HideExhibitRarity = true,
+			Culture = new CultureInfo("pl")
+		},
+		[Locale.Pt] = new L10nInfo
+		{
+			VnTextRevealSpeed = 50f,
+			VnTextRevealAhead = 8f,
+			PreferShortName = true,
+			HideExhibitRarity = true,
+			Culture = new CultureInfo("pt")
+		},
+		[Locale.Fr] = new L10nInfo
+		{
+			VnTextRevealSpeed = 50f,
+			VnTextRevealAhead = 8f,
+			PreferShortName = true,
+			HideExhibitRarity = true,
+			Culture = new CultureInfo("fr")
 		}
 	};
 

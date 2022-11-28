@@ -849,7 +849,18 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 			AudioManager.EnterStage(stageLevel);
 			if (enemyId == "Seija")
 			{
-				AudioManager.PlayBossBgm(new HashSet<string> { "Sanae", "Remilia", "Junko" }.Sample(CurrentGameRun.GameRunEventRng));
+				HashSet<string> hashSet = new HashSet<string> { "Sanae", "Remilia", "Junko" };
+				Stage stage = CurrentGameRun.Stages.TryGetValue(2);
+				if (stage != null)
+				{
+					string id = stage.Boss.Id;
+					if (hashSet.Contains(id))
+					{
+						Debug.Log("Removing: " + id);
+						hashSet.Remove(id);
+					}
+				}
+				AudioManager.PlayBossBgm(hashSet.Sample(CurrentGameRun.GameRunEventRng));
 			}
 			else
 			{

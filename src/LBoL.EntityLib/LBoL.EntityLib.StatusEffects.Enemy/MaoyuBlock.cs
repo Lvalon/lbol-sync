@@ -28,7 +28,7 @@ public sealed class MaoyuBlock : StatusEffect
 				if (item.DamageInfo.DamageType == DamageType.Attack && item.DamageInfo.Amount > 0f)
 				{
 					NotifyActivating();
-					yield return new CastBlockShieldAction(Owner, new BlockInfo(Level), BlockShieldType.Direct, cast: false);
+					yield return new CastBlockShieldAction(Owner, new BlockInfo(Level, BlockShieldType.Direct), cast: false);
 					yield return new RemoveStatusEffectAction(this);
 					yield break;
 				}

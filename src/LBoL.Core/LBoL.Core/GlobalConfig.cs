@@ -113,8 +113,6 @@ public static class GlobalConfig
 
 	public const int GapDefaultHealRatio = 30;
 
-	public const int GapMoney = 100;
-
 	public const int RewardCardAbandonMoneyInitial = 5;
 
 	public static readonly int[] EnemyStationMoney = new int[2] { 10, 20 };

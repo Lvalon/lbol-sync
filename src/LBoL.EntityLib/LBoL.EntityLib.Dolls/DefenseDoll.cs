@@ -10,19 +10,23 @@ namespace LBoL.EntityLib.Dolls;
 [UsedImplicitly]
 public sealed class DefenseDoll : Doll
 {
-	public BlockInfo Block1 => new BlockInfo(Value1 + OwnerDollLevel);
+	[UsedImplicitly]
+	public BlockInfo Block1 => new BlockInfo(Value1, BlockShieldType.Direct);
 
-	public BlockInfo Block2 => new BlockInfo(Value2 + OwnerDollLevel);
+	[UsedImplicitly]
+	public BlockInfo Block2 => new BlockInfo(Value2, BlockShieldType.Direct);
 
-	public override int? DownCounter => Value1 + OwnerDollLevel;
+	public override int? DownCounter => CalculateBlock(Block1);
 
 	protected override IEnumerable<BattleAction> PassiveActions()
 	{
-		yield return new CastBlockShieldAction(Owner, Owner, Block1, BlockShieldType.Direct);
+		NotifyPassiveActivating();
+		yield return new CastBlockShieldAction(Owner, Owner, Block1);
 	}
 
 	protected override IEnumerable<BattleAction> ActiveActions()
 	{
-		yield return new CastBlockShieldAction(Owner, Owner, Block2, BlockShieldType.Direct);
+		NotifyActiveActivating();
+		yield return new CastBlockShieldAction(Owner, Owner, Block2);
 	}
 }

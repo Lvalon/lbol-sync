@@ -13,6 +13,10 @@ public static class LocaleExtensions
 			Locale.ZhHant => "zh-Hant", 
 			Locale.Ja => "ja", 
 			Locale.Ru => "ru", 
+			Locale.Es => "es", 
+			Locale.Pl => "pl", 
+			Locale.Pt => "pt", 
+			Locale.Fr => "fr", 
 			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
 		};
 	}
@@ -26,6 +30,10 @@ public static class LocaleExtensions
 			Locale.ZhHant => "zh", 
 			Locale.Ja => "ja", 
 			Locale.Ru => "ru", 
+			Locale.Es => "es", 
+			Locale.Pl => "pl", 
+			Locale.Pt => "pt", 
+			Locale.Fr => "fr", 
 			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
 		};
 	}
@@ -39,6 +47,10 @@ public static class LocaleExtensions
 			"zh-Hant" => Locale.ZhHant, 
 			"ja" => Locale.Ja, 
 			"ru" => Locale.Ru, 
+			"es" => Locale.Es, 
+			"pl" => Locale.Pl, 
+			"pt" => Locale.Pt, 
+			"fr" => Locale.Fr, 
 			_ => null, 
 		};
 	}

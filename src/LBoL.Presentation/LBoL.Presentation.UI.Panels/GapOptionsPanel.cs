@@ -212,10 +212,14 @@ public class GapOptionsPanel : UiPanel<GapStation>
 
 	private void GetMoney()
 	{
-		GapStation.GameRun.GainMoney(100, triggerVisual: true, new VisualSourceData
+		GetMoney getMoney = GapStation.GapOptions.OfType<GetMoney>().FirstOrDefault();
+		if (getMoney != null)
 		{
-			SourceType = VisualSourceType.Gap
-		});
+			GapStation.GameRun.GainMoney(getMoney.Value, triggerVisual: true, new VisualSourceData
+			{
+				SourceType = VisualSourceType.Gap
+			});
+		}
 		SelectedAndHide();
 	}
 

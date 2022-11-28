@@ -31,7 +31,7 @@ public sealed class KuosanJiejie : Card
 			bool cast = true;
 			for (int i = 0; i < white; i++)
 			{
-				yield return new CastBlockShieldAction(Battle.Player, Battle.Player, Block, BlockShieldType.Normal, cast);
+				yield return new CastBlockShieldAction(Battle.Player, Battle.Player, Block, cast);
 				cast = false;
 			}
 		}

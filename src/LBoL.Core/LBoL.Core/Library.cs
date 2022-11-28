@@ -609,7 +609,7 @@ public static class Library
 		foreach (Keyword item in Keywords.EnumerateComponents(keyword))
 		{
 			KeywordDisplayWord displayWord = Keywords.GetDisplayWord(item);
-			if (verbose || !displayWord.IsVerbose)
+			if (!displayWord.IsHidden && (!displayWord.IsVerbose || verbose))
 			{
 				queue.Enqueue(displayWord);
 			}
@@ -645,12 +645,12 @@ public static class Library
 						traveledKeywords |= keywordDisplayWord.Keyword;
 						yield return front;
 					}
-					goto IL_01ed;
+					goto IL_01f5;
 				}
 			}
 			yield return front;
-			goto IL_01ed;
-			IL_01ed:
+			goto IL_01f5;
+			IL_01f5:
 			if (!(front is StatusEffect statusEffect2))
 			{
 				continue;
@@ -662,7 +662,7 @@ public static class Library
 				{
 					traveledKeywords |= item3;
 					KeywordDisplayWord displayWord2 = Keywords.GetDisplayWord(item3);
-					if (verbose || !displayWord2.IsVerbose)
+					if (!displayWord2.IsHidden && (!displayWord2.IsVerbose || verbose))
 					{
 						queue.Enqueue(displayWord2);
 					}

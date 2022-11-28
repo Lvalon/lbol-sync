@@ -8,7 +8,7 @@ public sealed class ExplodeIntention : Intention
 {
 	public override IntentionType Type => IntentionType.Explode;
 
-	public int Damage { get; internal set; }
+	public DamageInfo Damage { get; internal set; }
 
 	public string DamageText => CalculateDamage(Damage).ToString();
 }

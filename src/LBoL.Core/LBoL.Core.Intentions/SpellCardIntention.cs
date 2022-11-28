@@ -18,7 +18,7 @@ public sealed class SpellCardIntention : Intention
 
 	public string IconName { get; internal set; }
 
-	public int? Damage { get; internal set; }
+	public DamageInfo? Damage { get; internal set; }
 
 	public int? Times { get; internal set; }
 
@@ -28,15 +28,17 @@ public sealed class SpellCardIntention : Intention
 	{
 		get
 		{
-			if (!Damage.HasValue)
+			DamageInfo? damage = Damage;
+			if (damage.HasValue)
 			{
-				return null;
+				DamageInfo valueOrDefault = damage.GetValueOrDefault();
+				if (!(Times > 1))
+				{
+					return CalculateDamage(valueOrDefault).ToString();
+				}
+				return CalculateDamage(valueOrDefault) + "x" + Times;
 			}
-			if (!(Times > 1))
-			{
-				return CalculateDamage(Damage.Value).ToString();
-			}
-			return CalculateDamage(Damage.Value) + "x" + Times;
+			return null;
 		}
 	}
 

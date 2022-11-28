@@ -4,8 +4,11 @@ public struct ShieldInfo
 {
 	public int Shield { get; set; }
 
-	public ShieldInfo(int shield)
+	public BlockShieldType Type { get; set; }
+
+	public ShieldInfo(int shield, BlockShieldType type = BlockShieldType.Normal)
 	{
 		Shield = shield;
+		Type = type;
 	}
 }

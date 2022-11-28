@@ -151,10 +151,15 @@ public class GameDirector : Singleton<GameDirector>
 
 	private void OnGlobalStatusChanged()
 	{
+		if ((bool)PlayerUnitView)
+		{
+			PlayerUnitView.OnGlobalStatusChanged();
+		}
 		foreach (UnitView enemyUnitView in EnemyUnitViews)
 		{
 			if ((bool)enemyUnitView)
 			{
+				enemyUnitView.OnGlobalStatusChanged();
 				enemyUnitView.UpdateIntentions();
 			}
 		}
@@ -548,29 +553,38 @@ public class GameDirector : Singleton<GameDirector>
 				list.Add((unit2, e.DamageInfo));
 			}
 		}
-		if (action.Cause != ActionCause.Card && action.Cause != ActionCause.Us && action.Cause != ActionCause.EnemyAction && action.Cause != ActionCause.StatusEffect && action.Cause != ActionCause.Exhibit && action.Cause != ActionCause.JadeBox)
+		ActionCause cause = action.Cause;
+		if (cause == ActionCause.Card || cause == ActionCause.Us || cause == ActionCause.EnemyAction || cause == ActionCause.StatusEffect || cause == ActionCause.Exhibit || cause == ActionCause.JadeBox)
 		{
-			foreach (var (unitView, damage) in list)
+			string text = action.GunName;
+			if (action.GunName == null)
 			{
-				if (unitView.Unit is PlayerUnit)
-				{
-					UiManager.GetPanel<SystemBoard>().OnHpChanged();
-				}
-				unitView.OnDamageReceived(damage);
+				Debug.LogWarning("Action [" + (action.Source?.DebugName ?? "<null>") + "]: GunName is null");
+				text = "Empty";
+			}
+			else if (text.IsNullOrEmpty() || text == "Empty")
+			{
+				Debug.LogWarning("Action [" + (action.Source?.DebugName ?? "<null>") + "]: GunName is empty");
+			}
+			return GunShootAction(unit, list, text, action.GunType);
+		}
+		if (action.Source is Doll doll)
+		{
+			if ((bool)unit.FindDoll(doll))
+			{
+				return GunShootAction(unit, list, "Empty", action.GunType);
 			}
 			return null;
 		}
-		string text = action.GunName;
-		if (action.GunName == null)
+		foreach (var (unitView, damage) in list)
 		{
-			Debug.LogWarning("Action [" + (action.Source?.DebugName ?? "<null>") + "]: GunName is null");
-			text = "Empty";
+			if (unitView.Unit is PlayerUnit)
+			{
+				UiManager.GetPanel<SystemBoard>().OnHpChanged();
+			}
+			unitView.OnDamageReceived(damage);
 		}
-		else if (text.IsNullOrEmpty() || text == "Empty")
-		{
-			Debug.LogWarning("Action [" + (action.Source?.DebugName ?? "<null>") + "]: GunName is empty");
-		}
-		return GunShootAction(unit, list, text, action.GunType);
+		return null;
 	}
 
 	private static IEnumerator ExplodeActionViewer(ExplodeAction action)
@@ -937,150 +951,161 @@ public class GameDirector : Singleton<GameDirector>
 		PerformAction.PerformArgs args = action.Args;
 		if (!(args is PerformAction.GunArgs gunArgs))
 		{
-			if (!(args is PerformAction.AnimationArgs animationArgs))
+			if (!(args is PerformAction.DollArgs dollArgs))
 			{
-				if (!(args is PerformAction.SfxArgs sfxArgs))
+				if (!(args is PerformAction.AnimationArgs animationArgs))
 				{
-					if (!(args is PerformAction.ChatArgs chatArgs))
+					if (!(args is PerformAction.SfxArgs sfxArgs))
 					{
-						if (!(args is PerformAction.SpellArgs spellArgs))
+						if (!(args is PerformAction.ChatArgs chatArgs))
 						{
-							if (!(args is PerformAction.EffectArgs effectArgs))
+							if (!(args is PerformAction.SpellArgs spellArgs))
 							{
-								if (!(args is PerformAction.EffectMessageArgs effectMessageArgs))
+								if (!(args is PerformAction.EffectArgs effectArgs))
 								{
-									if (!(args is PerformAction.SePopArgs sePopArgs))
+									if (!(args is PerformAction.EffectMessageArgs effectMessageArgs))
 									{
-										if (!(args is PerformAction.DoremyArgs doremyArgs))
+										if (!(args is PerformAction.SePopArgs sePopArgs))
 										{
-											throw new ArgumentOutOfRangeException();
-										}
-										UiManager.GetPanel<SystemBoard>().SetDoremyLevel(doremyArgs.DoremyLevel, doremyArgs.DoremyShow);
-										if (doremyArgs.DoremyShow)
-										{
-											DoremyEnvironmentEffects.Add(EffectManager.CreateEffect("DreamL" + doremyArgs.DoremyLevel, Environment.Instance.transform));
+											if (!(args is PerformAction.DoremyArgs doremyArgs))
+											{
+												throw new ArgumentOutOfRangeException();
+											}
+											UiManager.GetPanel<SystemBoard>().SetDoremyLevel(doremyArgs.DoremyLevel, doremyArgs.DoremyShow);
+											if (doremyArgs.DoremyShow)
+											{
+												DoremyEnvironmentEffects.Add(EffectManager.CreateEffect("DreamL" + doremyArgs.DoremyLevel, Environment.Instance.transform));
+											}
+											else
+											{
+												ClearDoremyEnvironment();
+											}
 										}
 										else
 										{
-											ClearDoremyEnvironment();
+											UnitView unit = GetUnit(sePopArgs.Source);
+											if (unit == null)
+											{
+												Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + sePopArgs.Source.DebugName);
+											}
+											else if (unit.Unit.IsAlive)
+											{
+												unit.ShowSePopup(sePopArgs.PopContent, StatusEffectType.Positive, 0, UnitInfoWidget.SePopType.Amulet);
+											}
 										}
 									}
 									else
 									{
-										UnitView unit = GetUnit(sePopArgs.Source);
-										if (unit == null)
+										UnitView unit2 = GetUnit(effectMessageArgs.Source);
+										if (unit2 == null)
 										{
-											Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + sePopArgs.Source.DebugName);
+											Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + effectMessageArgs.Source.DebugName);
 										}
-										else if (unit.Unit.IsAlive)
+										else
 										{
-											unit.ShowSePopup(sePopArgs.PopContent, StatusEffectType.Positive, 0, UnitInfoWidget.SePopType.Amulet);
+											unit2.SendEffectMessage(effectMessageArgs.EffectName, effectMessageArgs.Message, effectMessageArgs.Args);
 										}
 									}
+									yield break;
+								}
+								UnitView unit3 = GetUnit(effectArgs.Source);
+								if (unit3 == null)
+								{
+									Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + effectArgs.Source.DebugName);
+									yield break;
+								}
+								switch (effectArgs.EffectType)
+								{
+								case PerformAction.EffectBehavior.PlayOneShot:
+									unit3.PlayEffectOneShot(effectArgs.EffectName, effectArgs.Delay);
+									break;
+								case PerformAction.EffectBehavior.Add:
+									unit3.PlayEffectLoop(effectArgs.EffectName);
+									break;
+								case PerformAction.EffectBehavior.Remove:
+									unit3.EndEffectLoop(effectArgs.EffectName);
+									break;
+								default:
+									throw new ArgumentOutOfRangeException();
+								}
+								if (!effectArgs.SfxId.IsNullOrEmpty())
+								{
+									AudioManager.PlaySfx(effectArgs.SfxId, effectArgs.SfxDelay);
+								}
+							}
+							else
+							{
+								UnitView unit4 = GetUnit(spellArgs.Source);
+								if (unit4 == null)
+								{
+									Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + spellArgs.Source.DebugName);
 								}
 								else
 								{
-									UnitView unit2 = GetUnit(effectMessageArgs.Source);
-									if (unit2 == null)
-									{
-										Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + effectMessageArgs.Source.DebugName);
-									}
-									else
-									{
-										unit2.SendEffectMessage(effectMessageArgs.EffectName, effectMessageArgs.Message, effectMessageArgs.Args);
-									}
+									yield return unit4.SpellDeclare(spellArgs.SpellName);
 								}
-								yield break;
-							}
-							UnitView unit3 = GetUnit(effectArgs.Source);
-							if (unit3 == null)
-							{
-								Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + effectArgs.Source.DebugName);
-								yield break;
-							}
-							switch (effectArgs.EffectType)
-							{
-							case PerformAction.EffectBehavior.PlayOneShot:
-								unit3.PlayEffectOneShot(effectArgs.EffectName, effectArgs.Delay);
-								break;
-							case PerformAction.EffectBehavior.Add:
-								unit3.PlayEffectLoop(effectArgs.EffectName);
-								break;
-							case PerformAction.EffectBehavior.Remove:
-								unit3.EndEffectLoop(effectArgs.EffectName);
-								break;
-							default:
-								throw new ArgumentOutOfRangeException();
-							}
-							if (!effectArgs.SfxId.IsNullOrEmpty())
-							{
-								AudioManager.PlaySfx(effectArgs.SfxId, effectArgs.SfxDelay);
 							}
 						}
 						else
 						{
-							UnitView unit4 = GetUnit(spellArgs.Source);
-							if (unit4 == null)
+							UnitView unit5 = GetUnit(chatArgs.Source);
+							if (unit5 == null)
 							{
-								Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + spellArgs.Source.DebugName);
+								Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + chatArgs.Source.DebugName);
+								yield break;
+							}
+							UnitView unitView = unit5;
+							string content = chatArgs.Content;
+							float chatTime = chatArgs.ChatTime;
+							ChatWidget.CloudType type;
+							if (chatArgs.Talk)
+							{
+								type = ((unit5 == Player) ? ChatWidget.CloudType.LeftTalk : ChatWidget.CloudType.RightTalk);
 							}
 							else
 							{
-								yield return unit4.SpellDeclare(spellArgs.SpellName);
+								type = ((!(unit5 == Player)) ? ChatWidget.CloudType.RightThink : ChatWidget.CloudType.LeftThink);
 							}
+							unitView.Chat(content, chatTime, type, chatArgs.Delay);
+							yield return new WaitForSecondsRealtime(chatArgs.OccupationTime);
 						}
 					}
 					else
 					{
-						UnitView unit5 = GetUnit(chatArgs.Source);
-						if (unit5 == null)
-						{
-							Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + chatArgs.Source.DebugName);
-							yield break;
-						}
-						UnitView unitView = unit5;
-						string content = chatArgs.Content;
-						float chatTime = chatArgs.ChatTime;
-						ChatWidget.CloudType type;
-						if (chatArgs.Talk)
-						{
-							type = ((unit5 == Player) ? ChatWidget.CloudType.LeftTalk : ChatWidget.CloudType.RightTalk);
-						}
-						else
-						{
-							type = ((!(unit5 == Player)) ? ChatWidget.CloudType.RightThink : ChatWidget.CloudType.LeftThink);
-						}
-						unitView.Chat(content, chatTime, type, chatArgs.Delay);
-						yield return new WaitForSecondsRealtime(chatArgs.OccupationTime);
+						AudioManager.PlaySfx(sfxArgs.SfxId, sfxArgs.SfxDelay);
 					}
+					yield break;
 				}
-				else
+				if (!animationArgs.SfxId.IsNullOrEmpty())
 				{
-					AudioManager.PlaySfx(sfxArgs.SfxId, sfxArgs.SfxDelay);
+					AudioManager.PlaySfx(animationArgs.SfxId, animationArgs.SfxDelay);
 				}
-				yield break;
+				if (animationArgs.ShakeLevel >= 0)
+				{
+					Shake(animationArgs.ShakeLevel);
+				}
+				if (animationArgs.AnimationName.IsNullOrEmpty())
+				{
+					Debug.LogWarning("Action need a animation name.");
+					yield break;
+				}
+				UnitView unit6 = GetUnit(animationArgs.Source);
+				if (unit6 == null)
+				{
+					Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + animationArgs.Source.DebugName);
+					yield break;
+				}
+				unit6.PlayAnimation(animationArgs.AnimationName);
+				yield return new WaitForSeconds(animationArgs.OccupationTime);
 			}
-			if (!animationArgs.SfxId.IsNullOrEmpty())
+			else
 			{
-				AudioManager.PlaySfx(animationArgs.SfxId, animationArgs.SfxDelay);
+				if (!string.IsNullOrWhiteSpace(dollArgs.DebugString))
+				{
+					Debug.Log("[PerformViewer] Doll perform: " + dollArgs.DebugString);
+				}
+				yield return new WaitForSeconds(dollArgs.OccupationTime);
 			}
-			if (animationArgs.ShakeLevel >= 0)
-			{
-				Shake(animationArgs.ShakeLevel);
-			}
-			if (animationArgs.AnimationName.IsNullOrEmpty())
-			{
-				Debug.LogWarning("Action need a animation name.");
-				yield break;
-			}
-			UnitView unit6 = GetUnit(animationArgs.Source);
-			if (unit6 == null)
-			{
-				Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + animationArgs.Source.DebugName);
-				yield break;
-			}
-			unit6.PlayAnimation(animationArgs.AnimationName);
-			yield return new WaitForSeconds(animationArgs.OccupationTime);
 		}
 		else if (gunArgs.GunId.IsNullOrEmpty() || gunArgs.GunId == "Empty")
 		{

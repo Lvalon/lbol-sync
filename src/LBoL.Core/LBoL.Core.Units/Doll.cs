@@ -10,6 +10,42 @@ namespace LBoL.Core.Units;
 
 public abstract class Doll : GameEntity
 {
+	private sealed class DollFormatWrapper : GameEntityFormatWrapper
+	{
+		private readonly Doll _doll;
+
+		public DollFormatWrapper(Doll doll)
+			: base(doll)
+		{
+			_doll = doll;
+		}
+
+		protected override object GetArgument(string key)
+		{
+			if (!(key == "OwnerName"))
+			{
+				return base.GetArgument(key);
+			}
+			return _doll.Owner?.GetName() ?? UnitNameTable.GetDefaultOwnerName();
+		}
+
+		protected override string FormatArgument(object arg, string format)
+		{
+			if (arg is DamageInfo damageInfo)
+			{
+				int num = (int)damageInfo.Damage;
+				BattleController battle = _doll.Battle;
+				if (battle == null)
+				{
+					return GameEntityFormatWrapper.WrappedFormatNumber(num, num, format);
+				}
+				int value = battle.CalculateDamage(_doll, battle.Player, null, damageInfo);
+				return GameEntityFormatWrapper.WrappedFormatNumber(num, value, format);
+			}
+			return base.FormatArgument(arg, format);
+		}
+	}
+
 	private readonly GameEventHandlerHolder _ownerHandlerHolder = new GameEventHandlerHolder();
 
 	private readonly WeakReference<PlayerUnit> _owner = new WeakReference<PlayerUnit>(null);
@@ -18,9 +54,23 @@ public abstract class Doll : GameEntity
 
 	public DollConfig Config { get; protected set; }
 
-	public int Value1 => Config.Value1 ?? throw new InvalidDataException(DebugName + " has no 'Value1' in config");
+	public int Value1
+	{
+		get
+		{
+			int value = Config.Value1 ?? throw new InvalidDataException(DebugName + " has no 'Value1' in config");
+			return CalculateDollValue(value);
+		}
+	}
 
-	public int Value2 => Config.Value2 ?? throw new InvalidDataException(DebugName + " has no 'Value2' in config");
+	public int Value2
+	{
+		get
+		{
+			int value = Config.Value2 ?? throw new InvalidDataException(DebugName + " has no 'Value2' in config");
+			return CalculateDollValue(value);
+		}
+	}
 
 	public virtual int? UpCounter => null;
 
@@ -29,8 +79,6 @@ public abstract class Doll : GameEntity
 	public virtual int? DownCounter => null;
 
 	public virtual Color DownCounterColor => Color.white;
-
-	protected virtual int OwnerDollLevel => Owner?.DollLevel ?? 0;
 
 	public PlayerUnit Owner
 	{
@@ -50,6 +98,10 @@ public abstract class Doll : GameEntity
 
 	public BattleController Battle => Owner?.Battle;
 
+	public event Action PassiveActivating;
+
+	public event Action ActiveActivating;
+
 	protected override string LocalizeProperty(string key, bool decorated = false, bool required = true)
 	{
 		return TypeFactory<Doll>.LocalizeProperty(Id, key, decorated, required);
@@ -63,6 +115,27 @@ public abstract class Doll : GameEntity
 		{
 			throw new InvalidDataException("Cannot find doll config for <" + Id + ">");
 		}
+	}
+
+	internal override GameEntityFormatWrapper CreateFormatWrapper()
+	{
+		return new DollFormatWrapper(this);
+	}
+
+	protected int CalculateDamage(DamageInfo damage)
+	{
+		PlayerUnit owner = Owner;
+		return owner.Battle.CalculateDamage(this, owner, null, damage);
+	}
+
+	protected int CalculateBlock(BlockInfo block)
+	{
+		return Owner.Battle.CalculateBlockShield(this, block.Block, 0f, block.Type).block;
+	}
+
+	protected int CalculateDollValue(int value)
+	{
+		return Owner?.Battle?.CalculateDollValue(this, value) ?? value;
 	}
 
 	protected void HandleOwnerEvent<T>(GameEvent<T> @event, GameEventHandler<T> handler, GameEventPriority priority) where T : GameEventArgs
@@ -152,4 +225,14 @@ public abstract class Doll : GameEntity
 	}
 
 	protected abstract IEnumerable<BattleAction> ActiveActions();
+
+	protected void NotifyPassiveActivating()
+	{
+		PassiveActivating?.Invoke();
+	}
+
+	protected void NotifyActiveActivating()
+	{
+		ActiveActivating?.Invoke();
+	}
 }
