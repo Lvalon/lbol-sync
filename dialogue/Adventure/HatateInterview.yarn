@@ -35,7 +35,7 @@ title: Main
         "...Such noble goals! I'll definitely promote it!" #line:093187e
         {getPlayerName()}'s righteous deed begins to spread in Gensokyo after Hatate added some "details". #line:0e860d0
         <<gainCards {$newsPositive}>>
-    -> [For Money] Gain |{getCardName($newsNegative)}|, gain {$moneyGain} <sprite="Point" name="Gold">. #line:01f1aca
+    -> [For Money] Gain |{getCardName($newsNegative)}|, gain {$moneyGain} <sprite="Point" name="Gold">. #line:01f1aca
         <<lEnemyName Hatate>>
         "Following your desires huh? Then as thanks, please accept this appearance fee." #line:0e688d4
         <<gainMoney {$moneyGain}>>
@@ -59,7 +59,7 @@ title: Main
             "My reason... why did I head out today again?" #line:062320e
         <<endif>>
         <<gainCards {$befuddledLife}>>
-    -> [For Kaguya] Gain |{getCardName($newsTidbit)}|, heal {$hpGain} life. #line:0680a62
+    -> [For Kaguya] Gain |{getCardName($newsTidbit)}|, heal {$hpGain} life. #line:0680a62
         <<lEnemyName Hatate>>
         "{getPlayerShortName()} disclosed her deep friendship with Miss Kaguya is an interview, leaving one to wonder..." #line:0db4c31
         <<gainCards {$newsTidbit}>>

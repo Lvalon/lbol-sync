@@ -27,7 +27,7 @@ title: Main
 <<optionCard 2 {$buyPeace}>>
 <<if hasMoney($payment)>>
     <<varLine option1>>
-    [Take the Money] Pay  {$payment} <sprite="Point" name="Gold">, get: |{getCardName($aJewellery)}|. #line:035fe0b
+    [Take the Money] Pay {$payment} <sprite="Point" name="Gold">, get: |{getCardName($aJewellery)}|. #line:035fe0b
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
@@ -44,7 +44,7 @@ title: Main
     <<crossfadeAdventureImage "4" 0.2>>
     <<lEnemyName Shion>>
     "And the incident has brought us a long night, which means—there'll be a sale everyday!" #line:053b6d2
--> [Refuse to Buy] Pay {$protectionFee} <sprite="Point" name="Gold">，or gain Misfortune:|{getCardName($buyPeace)}|. #line:03a90b9
+-> [Refuse to Buy] Pay {$protectionFee} <sprite="Point" name="Gold">, or gain Misfortune:|{getCardName($buyPeace)}|. #line:03a90b9
     <<crossfadeAdventureImage "5" 0.2>>
     <<lEnemyName Shion>>
     "So you wanna do this the hard way... hey, mind possessing her, sis?" #line:096777f
@@ -52,7 +52,7 @@ title: Main
     <<lEnemyName Jyoon>>
     "Is it a good idea to punish someone as broke as her? Though it's not necessarily a bad thing." #line:09653e9
     <<optionCard 2 {$buyPeace}>>
-    -> [Spare Me] Pay {$protectionFee} <sprite="Point" name="Gold">. <<if hasMoney($protectionFee)>> #line:027fc29
+    -> [Spare Me] Pay {$protectionFee} <sprite="Point" name="Gold">. <<if hasMoney($protectionFee)>> #line:027fc29
         <<if getPlayerId() == "Reimu">>
             <<lPlayerName>>
             "Don't! Is there nothing I can do..." #line:0e56cca

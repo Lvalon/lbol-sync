@@ -1,1 +1,76 @@
-{}
+AddCardIntention:
+  Description: '{OwnerName} zamierza dodać |kartę Statusu| z negatywnymi efektami.'
+  Name: Status
+SleepIntention:
+  Description: '{OwnerName} śpi. |d:Zzz~|'
+  Name: Sen
+ExplodeIntention:
+  Description: "{OwnerName} zamierza się |zdetonować|, zadawając {Damage:plural one='%\
+    \ obrażenie' few='% obrażenia' many='% obrażeń'}."
+  Name: Detonacja
+AttackIntention:
+  Name: Atak
+  Description: "{OwnerName} ma zamiar |Zaatakować|, zadawając {Damage:plural one='%\
+    \ obrażenie' few='% obrażenia' many='% obrażeń'}."
+  MultiDamageDescription: "{OwnerName} ma zamiar |Zaatakować|, zadawając {Damage:plural\
+    \ one='% obrażenie' few='% obrażenia' many='% obrażeń'} {Times} razy."
+  AccurateDescription: "{OwnerName} ma zamiar |Zaatakować|, zadawając {Damage:plural\
+    \ one='% obrażenie' few='% obrażenia' many='% obrażeń'}. Jest nie do |Uniknięcia|."
+  AccurateMultiDamageDescription: "{OwnerName} ma zamiar |Zaatakować|, zadawając {Damage:plural\
+    \ one='% obrażenie' few='% obrażenia' many='% obrażeń'} {Times} razy. Jest nie\
+    \ do |Uniknięcia|."
+PositiveEffectIntention:
+  Name: Buff
+  Description: '{OwnerName} zamierza nałożyć |pozytywny efekt| na swoich sojuszników.'
+NegativeEffectIntention:
+  Name: Debuff
+  Description: '{OwnerName} zamierza nałożyć |negatywny efekt| na {PlayerName}.'
+DefendIntention:
+  Name: Obrona
+  Description: '{OwnerName} zamierza nałożyć |defensywny efekt| na swoich sojuszników.'
+GrazeIntention:
+  Name: Unik
+  Description: '{OwnerName} zamierza nałożyć |Unik| na swoich sojuszników.'
+SpawnIntention:
+  Name: Przyzwanie
+  Description: '{OwnerName} zamierza |przyzwać| dodatkowych wrogów.'
+StunIntention:
+  Name: Oszołomienie
+  Description: '{OwnerName} nie może wykonać ruchu w tej turze.'
+EscapeIntention:
+  Name: Ucieczka
+  Description: '{OwnerName} zamierza |uciec|.'
+ExplodeAllyIntention:
+  Name: Zdetonuj
+  Description: '{OwnerName} zamierza |zdetonować| wroga, który ma najmniej życia.'
+CountDownIntention:
+  Name: Odliczanie
+  Description: "{OwnerName} zamierza wywołać swoją |Kartę Zaklęć| {Counter:plural\
+    \ one='w następnej turze' few='za % tury' many='za % tur'}."
+HealIntention:
+  Description: '{OwnerName} zamierza |uleczyć| swoich sojuszników, odnawiając im zdrowie.'
+  Name: Leczenie
+RepairIntention:
+  Description: '{OwnerName} zamierza |naprawić| swoich sojuszników, odnawiając im
+    zdrowie.'
+  Name: Naprawa
+SpellCardIntention:
+  DamageDescription: "{OwnerName} zamierza wywołać swoją |Kartę Zaklęć|, zadawając\
+    \ {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}."
+  AccurateDamageDescription: "{OwnerName} zamierza wywołać swoją |Kartę Zaklęć|, zadawając\
+    \ {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\nJest\
+    \ nie do |Uniknięcia|."
+  Name: Karta Zaklęć
+  Description: '{OwnerName} zamierza wywołać swoją |Kartę Zaklęć|.'
+  MultiDamageDescription: "{OwnerName} zamierza wywołać swoją |Kartę Zaklęć|, zadawając\
+    \ {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'} {Times}\
+    \ razy."
+  AccurateMultiDamageDescription: "{OwnerName} zamierza wywołać swoją |Kartę Zaklęć|,\
+    \ zadawając {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}\
+    \ {Times} razy.\nJest nie do |Uniknięcia|."
+ChargeIntention:
+  Name: Ładowanie
+  Description: '{OwnerName} zbiera swoją siłę...'
+UnknownIntention:
+  Name: Nieznany
+  Description: '{OwnerName} zamierza zrobić... coś.'

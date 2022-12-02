@@ -24,6 +24,7 @@
 // <<declare $tip5Transform = 0>>
 // <<declare $removeMessage = "">>
 // <<declare $transformMessage = "">>
+// <<declare $huiyeFlag = false>>
 // <<declare $bonusTarget1 = "">>
 // <<declare $bonusTarget2 = "">>
 
@@ -62,12 +63,12 @@ title: Main
     <<if $tip5Transform > 2>>
         <<optionRandomCard {$tip5Transform} {$cardsMorph1}>>
     <<endif>>
-    -> [Sponsor] Gain {$money} <sprite="Point" name="Gold">. #line:01d41f9
+    -> [Sponsor] Gain {$money} <sprite="Point" name="Gold">. #line:01d41f9
         <<gainMoney {$money}>>
         <<if getPlayerId() == "Reimu">>
-            {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">, and she carefully put the huge sum of money into her skirt's pocket. #line:04837e2
+            {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">, and she carefully put the huge sum of money into her skirt's pocket. #line:04837e2
         <<else>>
-            {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">. #line:0a3f30d
+            {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">. #line:0a3f30d
         <<endif>>
         <<jump TakePill>>
     -> [Swap] Lose starting exhibit and gain a random Shining exhibit. #line:0d1b88b
@@ -79,12 +80,12 @@ title: Main
     -> {$bonusOption2} #line:0417847
         <<jump {$bonusTarget2}>>
 <<else>>
-    -> [Sponsor] Gain {$money} <sprite="Point" name="Gold">. #line:01e74a4
+    -> [Sponsor] Gain {$money} <sprite="Point" name="Gold">. #line:01e74a4
         <<gainMoney {$money}>>
         <<if getPlayerId() == "Reimu">>
-            {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">, and she carefully put the huge sum of money into her skirt's pocket. #line:02d60a8
+            {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">, and she carefully put the huge sum of money into her skirt's pocket. #line:02d60a8
         <<else>>
-            {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">. #line:0a756e0
+            {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">. #line:0a756e0
         <<endif>>
         <<jump TakePill>>
 <<endif>>
@@ -143,13 +144,13 @@ title: TakePill
 ---
 <<lEnemyName Eirin>>
 <line-height=125%> "Here's some medicine I've carefully prepared."\nTake a |Pill|. #line:0e0ea19
--> [Red Pill] Gain  {$power} <sprite="Point" name="Power">. #line:045177b
+-> [Red Pill] Gain {$power} <sprite="Point" name="Power">. #line:045177b
     <<gainPower {$power}>>
     {getPlayerName()} feels more powerful. #line:07c5e2f
--> [Blue Pill] Gain {$maxHp} maximum life. #line:0a8b17e
+-> [Blue Pill] Gain {$maxHp} maximum life. #line:0a8b17e
     <<gainMaxHp {$maxHp} false>>
     {getPlayerName()} feels refreshed. #line:03568f9
-<<if isEasy()>>
+<<if $huiyeFlag>>
     <<noWait>>
     <<lEnemyName Kaguya>>
     <line-height=125%>"For the success of the mission, take an item to your liking."\nChoose one|Secret Treasure| (Easy Difficulty extra bonus). #line:0e2540a
@@ -157,14 +158,21 @@ title: TakePill
     <<optionExhibit 2 FoyushiBo>>
     <<optionExhibit 3 HuoshuPiyi>>
     <<optionExhibit 4 YanZianbei>>
+    <<optionExhibit 5 PenglaiYuzhi>>
     -> Gain |Jewel from the Dragon's Neck|. #line:0a20386
-        <<easyOption 1>>
+        <<gainExhibit LongjingYu>>
     -> Gain |Buddha's Stone Bowl|. #line:0d20cc9
-        <<easyOption 2>>
+        <<gainExhibit FoyushiBo>>
     -> Gain |Robe of Fire Rat|. #line:0d59ab2
-        <<easyOption 3>>
+        <<gainExhibit HuoshuPiyi>>
     -> Gain |Swallow's Cowrie Shell|. #line:02f1bc3
-        <<easyOption 4>>
+        <<gainExhibit YanZianbei>>
+    -> (no English text) <<if hasGameRunFlag("DebutYuzhi")>> #line:04fa547
+        <<gainExhibit PenglaiYuzhi>>
+        <<lPlayerName>>
+        (no English text) #line:0cee586
+        <<lEnemyName Kaguya>>
+        (no English text) #line:099415d
 <<endif>>
 <<lPlayerName>>
 Time to resolve the incident. #line:0e5b413

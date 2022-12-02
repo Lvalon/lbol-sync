@@ -34,20 +34,21 @@ public sealed class Junko : EnemyUnit
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
 	{
-		yield return new ApplyStatusEffectAction<JunkoPurify>(this, Count2);
+		yield return new ApplyStatusEffectAction<JunkoPurify>(this, 1);
 	}
 
 	private IEnumerable<BattleAction> StartActions()
 	{
 		yield return PerformAction.Spell(this, "掌上的纯光");
+		yield return PerformAction.Animation(this, "skill1");
 		yield return PerformAction.Gun(this, Battle.Player, "Junko3", 1f);
 		yield return new AddCardsToDiscardAction(Library.CreateCards<Chunguang>(Count1));
-		yield return PerformAction.Animation(this, "skill1", 0.5f);
 	}
 
 	private IEnumerable<BattleAction> BuffAndClear()
 	{
 		yield return new EnemyMoveAction(this, GetSpellCardName(null, 3));
+		yield return PerformAction.Animation(this, "skill1");
 		yield return PerformAction.Gun(this, Battle.Player, "Junko3B", 1f);
 		yield return new ApplyStatusEffectAction<Firepower>(this, 2);
 		yield return PerformAction.Sfx("JingHua");
@@ -56,7 +57,14 @@ public sealed class Junko : EnemyUnit
 		{
 			yield return new RemoveStatusEffectAction(item);
 		}
-		yield return new AddCardsToDiscardAction(Library.CreateCards<Chunguang>(2));
+		if (Difficulty == GameDifficulty.Lunatic)
+		{
+			yield return new ApplyStatusEffectAction<JunkoPurify>(this, 1);
+		}
+		else
+		{
+			yield return new AddCardsToDiscardAction(Library.CreateCards<Chunguang>(1));
+		}
 	}
 
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()

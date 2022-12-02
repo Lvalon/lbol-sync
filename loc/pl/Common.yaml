@@ -317,14 +317,14 @@ Chat:
   Terminator0: PROWADZENIE DIAGNOSTYK...
   Terminator1: "SYSTEMY W DOBRYM STANIE...\nUSUWANIE INHIBITORÓW"
   Terminator3: "OTRZYMANO KRYTYCZNE USZKODZENIA...\nPROWADZENIE NAPRAW..."
-  Sunny1: Dziś pokażemy {0:l} jak silne jesteśmy!
+  Sunny1: Dziś pokażemy {0:cl} jak potężne jesteśmy!
   Sunny2: Kto pierwszy po eksponaty ten lepszy!
   Luna: Okej!
   Star: Okej!
   LunaSpell: Niech danmaku się zatrzyma.
   StarSpell: Wyłapię twój najdrobniejszy ruch~
   Aya2: Mamy gderliwą podejrzaną próbującą zakłucić wywiad!
-  Aya3: Spójrzcie, co {0} ma w swoich rękach! Do dowód, że to ona jest sprawcą!
+  Aya3: Spójrzcie, co {0:cs} ma w swoich rękach! Do dowód, że to ona jest sprawczynią!
   Rin2: Oh! Jakżeż ty jesteś okrutna, panienko~
   Nitori1: Tyle się natrudziłam, modyfikując to.
   Youmu1: En garde!
@@ -354,6 +354,12 @@ Chat:
   SijiTurn3: Nazwanie mnie niską. Wyrok wydłużony o dwa lata.
   DoremyKill: Już nie musisz się budzić~
   LongEscape2: Tędy dojdziesz do Świątyni Moriyi~
+  Siji2: Jak perfidnie, {0:cfv}.
+  HetongYinchen1: O nie, zniszczyłaś {0:a}.
+  HetongYinchen2: '{0:v}!'
+  Rin1: Och panienko! Widzę, że masz {0:a}! Podoba mi się! Daj mi!
+  YoumuMooncake: Zwróć moje {0:a}!
+  YuyukoMooncake: Bardzo mocno pragnę sobie zjeść {0:a}...
 ErrorChat:
   MoneyNotEnough: Nie starczy mi pieniędzy.
   LowMana: Nie starczy mi many.
@@ -372,7 +378,7 @@ ErrorChat:
   HandFull: Moja dłoń jest już pełna.
 Debut:
   EirinChats:
-  - 
+  - Nie marnuj czasu, {0:cv}
   - Efekt pigułki się skończy jeżeli nie wyruszysz~
   KaguyaChats:
   - Ja też sprawdzę, co się stało.
@@ -427,3 +433,199 @@ CardDetail:
   Illustrator: 'Artysta:'
 TopInfo:
   Original: 'Oryginał:'
+  Artist: 'Aranżacja:'
+Gap:
+  HeaderInitial: Czas sobie odpocząć~
+  Headers:
+  - Co by teraz zrobić~
+  - Tak zmęczona…
+GameResult:
+  Score: Wynik
+  DifficultyFactor: Poziom Trudności
+  Win: Incydent Rozwiązany
+  Lose: Porażka
+  ClickToOpen: Kliknij, aby Otworzyć
+  ClickToFold: Kliknij aby Zwinąć
+  NormalEnd: Ale Gałąź z Hourai Obsadzona Klejnotami nadal nie ma
+  TrueEndFail: "Znaleziono prawdziwą sprawczyni, ale nie udało się odzyskać Gałęzi\
+    \ z Hourai Obsadzonej Klejnotami.\n(Zostało odnotowane jako zwykła wygrana)"
+  TrueEnd: Perfekcyjnie rozwiązano incydent.
+  BadEnd: Cofnijmy czas i spróbujmy ponownie.
+  FailReason: 'Powód Przegranej:'
+  Deprecated: ??? (Przestarzałe)
+  Abandon: Opuszczono
+  ReturnHint: Kliknij gdziekolwiek, aby wrócić do głównego menu
+  Unlock: Odblokowano Nowe Przedmioty
+  UnlockHint: Nowo odblokowane eksponaty i karty pojawią się w przyszłych grach.
+Rarity:
+  Common: Pospolite
+  Uncommon: Niepospolite
+  Rare: Rzadkie
+  Shining: Lśniące
+  Mythic: Mityczne
+CardType:
+  Attack: Atak
+  Defense: Obrona
+  Skill: Umiejętność
+  Ability: Zdolność
+  Tool: Narzędzie
+  Status: Status
+  Misfortune: Nieszczęście
+StatusEffectType:
+  Positive: Buff
+  Negative: Debuff
+  Special: Specjalny
+Tooltip:
+  Character:
+    Name: '{0}'
+    Description: Grasz tą postacią.
+  Hp:
+    Name: 'Życie : {0}'
+    Description: Kiedy życie spadnie do 0, |r:przegrywasz grę|.
+  Money:
+    Name: 'Złoto : {0}'
+    Description: Może być wydane w sklepie Takany.
+  Stage:
+    Name: Akt {0}
+    Description: Pokonaj bossa na końcu każdej mapy aby przejść Akt.
+  FinalStage:
+    Name: Finałowy Akt
+    Description: Tak blisko do końca gry, dajesz!
+  Level:
+    Name: Poziom {0}
+    Description: Twój postęp w tym Akcie.
+  DifficultyEasy:
+    Name: 'Poziom Trudności: Łatwy'
+    Description: "Rozpoczynasz gażdą grę z jednym ze |Skarbów| Kaguyi.\n|r:Nie możesz|\
+      \ wejść do finałowego Aktu."
+  DifficultyNormal:
+    Name: 'Poziom Trudności: Zwykły'
+    Description: Standardowy poziom trudności.
+  DifficultyHard:
+    Name: 'Poziom Trudności: Trudny'
+    Description: Wogowie są silniejsi i wytrwalsi.
+  DifficultyLunatic:
+    Name: 'Poziom Trudności: Obłąkany'
+    Description: Wrogowie są znacznie silniejsi, wytrwalsi i niebezpieczniejsi.
+  DrawZone:
+    Name: Stos Doboru
+    Description: "Podczas swojego kroku doboru, dobierz {0} kart ze stosu doboru.\
+      \ |d:(Twój krok doboru dzieje się na początku każdej tury przed efektami turowymi.)|\n\
+      Jeżeli twój stos doboru jest pusty, to karty że stosu zrzutek zostaną przetasowane\
+      \ do w stos doboru.\n\nKliknij, aby zobaczyć jakie karty masz w stosie doboru.\
+      \ |Pokazane karty nie są w kolejności dobierania.|"
+  DiscardZone:
+    Name: Stos Zrzutek
+    Description: "Gdy zrzucasz kartę, wędruje ona tutaj.\nNa końcu twojej tury zrzucasz\
+      \ wszystkie karty w dłoni. |d:(Bez aktywowania efektów zrzucania)|\n\nKliknij,\
+      \ aby zobaczyć jakie karty są w tym stosie."
+  ExileZone:
+    Name: Wygnane Karty
+    Description: "Tutaj są wysyłane Wygnane Karty.\n\nKliknij, aby zobaczyć |Wygnane|\
+      \ Karty w tej walce."
+  EndTurn:
+    Name: Zakończ Turę
+    Description: "Kliknij, aby zakończyć swoją turę.\n\nZrzucasz swoją dłoń |d:(bez\
+      \ aktywowania efektów zrzucania)|, po czym wszyscy wrogowie działają zgodnie\
+      \ ze swoimi |Zamiarami|.\nGdy wszyscy wrogowie już wykonali ruch, zaczynasz\
+      \ nową turę."
+  BattleMana:
+    Name: Zapas Many
+    Description: "Pozostała mana jest tutaj pokazywana.\nPotrzebujesz many aby używać\
+      \ kart i płacić z koszt |X|.\n\nKliknij na ikonkę many aby ją \"nastawić\",\
+      \ przez co będzie wydawana jako pierwsza albo zostanie wydana na koszt |X|.\n\
+      Kliknij na ikonkę nastawionej many aby ją zwrócić do zapasu many."
+  BaseMana:
+    Name: Baza Many
+    Description: "Na początku każdej tury dodaj manę równej tej w twojej |bazie many|.\n\
+      Twoja |baza many| może być rozszerzyć poprzez zdobywanie |Lśniących Eksponatów|.\n\
+      \nTwoja |baza many| również wpływa na rodzaje kart, na które napotykasz."
+  GameSeed:
+    Name: Nasienie
+    Description: "Każda gra generuje losowe Nasienie. Dwie rozgrywki z tym samym Nasieniem\
+      \ będą identyczne.\n\nKliknij, aby skopiować Nasienie do schowka."
+  EntityTitle:
+    Character: ' Unikalna'
+    Neutral: Neutralna
+    White: Biała
+    Blue: Niebieska
+    Black: Czarna
+    Red: Czerwona
+    Green: Zielona
+    Colorless: Bezkolorowa
+    MultiColor: Wielokolorowa
+  DetailedHint:
+    Name: Szczegółowe Wskazówki
+    Description: "Pokaż wszystkie wskazówki.\nPierwszy raz gram w deckbuildera."
+  DontShowHint:
+    Name: Bez Wskazówek
+    Description: "Nie pokazuj żadnych wskazówek.\nGrałem w <Touhou: Lost Branch of\
+      \ Legends>."
+  BriefHint:
+    Name: Drobne Wskazówki
+    Description: "Występują tylko częściowe wskazówki.\nGrałem w podobne gry jak Slay\
+      \ the Spire."
+  UsTitle: '{0} 「{1}」'
+BattleHint:
+  Detailed: Pokaż szczegółowe wskazówki
+  Brief: Pokaż drobne wskazówki
+  DontShow: Nie pokazuj wskazówek
+  Prev: Poprz.
+  Next: Nast.
+  Intro: "Witaj na Wystawie Stolicy Księżyca! Postaraj się znaleźć zaginioną gałęź\
+    \ mitów!\nJeżeli już grałeś w jakiegokolwiek innego deckbuildera, może wybrać\
+    \ |Drobne Wskazówki| aby obczaić specjalną część gry.\nKolejne wskazówki będą\
+    \ się trzymały tej preferencji. Możesz dostosować ustawienia wskazówek w każdej\
+    \ chwili w zakładce ustawień."
+  BasicBattle: "Użyj kart w swojej dłoni aby pozbyć się przeciwników.\nZagrane karty\
+    \ są przenoszone do stosu zrzutek. Na końcu twojej tury, karty, które zostały\
+    \ w twojej dłoni, są przenoszone do stosu zrzutek.\nNowe karty zostaną dobrane\
+    \ na początku twojej tury."
+  ManaPanel: "Tabliczka many pokazuje jaka mana ci pozostała na aktualną turę.\nKliknij\
+    \ na którąkolwiek manę, aby przenieść ją do strefy oczekującej. Mana w strefie\
+    \ oczekującej mają pierwszeństwo.\nKliknij prawym aby przenieść całą manę danego\
+    \ koloru do strefy oczekującej.\nMana jest regenerowana na początku każdej tury."
+  BlockShield: "Zanim otrzymasz obrażenia, zagraj kartą bloku aby zyskać |Blok| i\
+    \ |s:Barierę|.\n|Blok| i |s:Bariera| redukują ilość obrażeń, które zostaną zadane.\n\
+    |Blok| znika na początku tury, ale nie |s:Bariera|."
+  Intention: "Zamiary wrogów są nad nimi wyświetlane.\nWrogowie mogą mieć takie zamiary\
+    \ jak atakowanie, obranianie, buffowanie, debuffowanie czy rzucanie kart Zaklęć."
+  UltimateSkill: "Rzuć kartą zaklęć aby odwrócić bieg walki.\nUżycie karty Zaklęć\
+    \ wymaga pełnego paska energii. Pokonani przeciwnicy upuszczają <sprite=\"Point\"\
+    \ name=\"Power\">, które uzupełniają energię potrzebną na kartę zaklęć.\nKartę\
+    \ zaklęć można użyć tylko raz na turę."
+  Mana: "Kliknij prawym na kartę aby wyświetlić szczegóły. (To też działa w większości\
+    \ innych menu w grze.)\nGranie kartami wymaga wydawania many. Koszt karty znajduje\
+    \ się w jej prawym górnym rogu.\nJest 7 rodzajów bazowej many: mana kolorowa <sprite=\"\
+    ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\"\
+    \ name=\"B\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"\
+    G\">, mana beż koloru <sprite=\"ManaSprite\" name=\"C\"> oraz <sprite=\"ManaSprite\"\
+    \ name=\"P\">, która może zastąpić każdą inną manę.\nOgólny koszt jak <sprite=\"\
+    ManaSprite\" name=\"2\"> można zapłacić dwoma dowolnymi manami."
+MessageDialog:
+  GameAbandonWarning: Zakończyć to przejście?
+  ReturnToMainMenu: Wrócić do głównego menu?
+  QuitGame: Wyjść z gry?
+  UnsavedWarning: Twój postęp od ostatniego punktu zapisu nie zostanie zapisany.
+  XCostEmptyUsageTips: Możesz nastawić manę w lewym dolnym rogu dla karty z kosztem
+    X.
+  DontShowHintWarning: Wyłączyć wszystkie wskazówki?
+  ResetHintWarning: Potwierdź Zresetowanie Wskazówek
+  CloseBattleHint: Potwierdź Zamknięcie Wskazówki Walki
+  SkipDialog: Pominąć Dialog?
+  ResetKeyBindingsWarning: Potwierdź Przywrócenie Sterowania do Domyślnych Ustawień
+  GameRunSaveDiscarded: Gra została zaktualizowana, tymczasowe przejście zostało odrzucone.
+  GameRunSaveDiscardedSubText: To nie ma wpływu na twój profil
+  InvalidProfileName: Nieprawidłowa Nazwa Profilu
+  AlreadyInGameRun: Aktualnie w Grze
+  CannotStartGameRunWithoutProfile: 'Nie Można Rozpocząć Gry: Brak Profilu'
+  CannotRestoreEndedGameRun: Nie Można Odzyskać Zakończoną Grę
+  CorruptedSaveData: Pliki zapisu zostały uszkodzone
+  CorruptedGameRunSaveData: Przejście zostało uszkodzone
+  CannotReenterStation: Nie można przejść do tego poziomu
+  EarlyAccess: "|Touhou: Lost Branch of Legends| jest w |d:Wczesnym Dostępie|.\nWszystko\
+    \ może być poddane zmianom.\nAktualnie pracujemy nad |b:Cirno| i zielonymi neutralnymi\
+    \ kartami.\nNastępnie zaczniemy pracę nad |g:Koishi| oraz trybem fabularnym.\n\
+    \nJeśli napotkasz jakiekolwiek bugi podczas gry, możesz się z nami skontaktować\
+    \ w naszej społeczności Steam lub na naszym serwerze Discord."
+  XCostEmptyUsageWarning: Użyć {0:g} bez ustawiania many?

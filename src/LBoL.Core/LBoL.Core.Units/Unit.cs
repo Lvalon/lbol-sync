@@ -59,12 +59,6 @@ public abstract class Unit : GameEntity
 
 	public string FullName => GetName().ToString(UnitNameStyle.Full);
 
-	public string NarrativeName => GetName().ToString(colored: true);
-
-	public string NarrativeShortName => GetName().ToString(colored: true, NounCase.Nominative, UnitNameStyle.Short);
-
-	public string NarrativeFullName => GetName().ToString(colored: true, NounCase.Nominative, UnitNameStyle.Full);
-
 	public BattleController Battle
 	{
 		get

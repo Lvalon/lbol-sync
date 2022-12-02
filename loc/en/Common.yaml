@@ -293,8 +293,8 @@ Reward:
   Card: Add a card to your library.
   Skip: Skip Rewards
   Abandon: Skip Card
-  AbandonMoney: Gain {0} <sprite="Gold" name="gold">
-  AbandonMaxHp: Gain {0} Maximum Life
+  AbandonMoney: Gain {0} <sprite="Gold" name="gold">
+  AbandonMaxHp: Gain {0} Maximum Life
 
   Money: '{0} Money'
 CardDetail:
@@ -374,7 +374,7 @@ Tooltip:
     Name: Draw Pile
     Description: |-
       During your draw step, you draw {0} cards from your draw pile. |d:(Your draw step happens at the start of each turn, before start of turn effects.)|
-      Whenever your draw pileis empty, the cards in your Discard are shuffled back into your draw pile.
+      Whenever your draw pile is empty, the cards in the discard pile are shuffled back into your draw pile.
 
       Click to see what cards are left in your draw pile. |This does not reveal the order of the cards in your draw pile.|
 
@@ -450,6 +450,7 @@ Tooltip:
     Name: Detailed Hints
     Description: "Show all hints of the game.\nIt's the first time I play a deck-building\
       \ game."
+  UsTitle: '{1}'
 MessageDialog:
   GameAbandonWarning: Abandon your current run?
   ReturnToMainMenu: Return to the main menu?
@@ -499,10 +500,10 @@ BattleHint:
     \ cost requirement.\nGeneric cost like <sprite=\"ManaSprite\" name=\"2\"> can\
     \ be paid with any 2 mana."
   Brief: Show brief hints
-  BasicBattle: "Play a card from your hand to expel the enemy!\nCards played from\
-    \ your hand will be moved to the discard pile. At the end of the player's turn,\
-    \ cards that remain in your hand will also be moved to the discard pile.\nNew\
-    \ cards will be drawn at the beginning of the player's turn."
+  BasicBattle: "Play cards from your hand to expel the enemy!\nCards played from your\
+    \ hand will be moved to the discard pile. At the end of the player's turn, cards\
+    \ that remain in your hand will also be moved to the discard pile.\nNew cards\
+    \ will be drawn at the beginning of the player's turn."
   ManaPanel: "The mana panel shows the remaining mana for the current turn.\nLeft\
     \ click on any mana to move mana to the pending area. The mana in the pending\
     \ area will be consumed first.\nRight click on any mana to move all mana of that\
@@ -654,7 +655,7 @@ GameResult:
   Win: Incident Resolved
   TrueEnd: Resolve the incident perfectly.
   Lose: Failure
-  BadEnd: Let's back to the past and restart.
+  BadEnd: Let's go back in time and try that again...
 JadeBoxPage:
   JadeBoxDaily: Daily Jade Box
   JadeBoxHint: "Accept Eirin's special gift, Jade box comes with powerful and weird\

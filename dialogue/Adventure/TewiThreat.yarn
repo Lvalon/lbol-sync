@@ -12,7 +12,7 @@ title: Main
 <<set $moneyLosePart to 100>>
 <<setAdventureImage "">>
 {getPlayerName()} sees a large bag of money on the side of the road. #line:05ef949
--> [Take It] Get {$moneyGain} <sprite="Point" name="Gold">. #line:051369f
+-> [Take It] Get {$moneyGain} <sprite="Point" name="Gold">. #line:051369f
     <<gainMoney {$moneyGain}>>
     {getPlayerName()} picks up the money and counts it. #line:0d9547c
     <<crossfadeAdventureImage "2" 0.2>>
@@ -23,7 +23,7 @@ title: Main
     "If you want your luck to stay, it'll cost you a tiny bit."\n*Finger rubbing* #line:0f3adf4
     <<optionCard 1 RabbitFoot>>
     <<optionCard 3 Misfortune>>
-    -> [Give All] Lose  {$moneyLoseAll} <sprite="Point" name="Gold">, get |Lucky Rabbit's Foot| #line:05a79f6
+    -> [Give All] Lose {$moneyLoseAll} <sprite="Point" name="Gold">, get |Lucky Rabbit's Foot| #line:05a79f6
         <<loseMoney {$moneyLoseAll}>>
         <<lPlayerName>>
         "Sounds reasonable enough." #line:0ef480f
@@ -31,7 +31,7 @@ title: Main
         "Oh! I didn't expect you to be so kind. I wish you all the best tonight!" #line:0592bad
         -> [Continue] #line:0c8a7ad
             <<gainCards RabbitFoot>>
-    -> [Give Some] Lose  {$moneyLosePart} <sprite="Point" name="Gold">. #line:083edbe
+    -> [Give Some] Lose {$moneyLosePart} <sprite="Point" name="Gold">. #line:083edbe
         <<loseMoney {$moneyLosePart}>>
         <<lPlayerName>>
         "Fair enough, let's split it." #line:0e5f78f

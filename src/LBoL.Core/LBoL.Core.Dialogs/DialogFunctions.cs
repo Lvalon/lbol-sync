@@ -145,6 +145,7 @@ public class DialogFunctions
 	}
 
 	[DialogFunction("isTrueEndBlocked")]
+	[UsedImplicitly]
 	public bool IsTrueEndBlocked()
 	{
 		GameRunController gameRun = GetGameRun();

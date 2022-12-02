@@ -40,18 +40,9 @@ public static class EntityNameTable
 		}
 	}
 
-	internal static string TryGetExhibit(string id, string @case)
+	internal static string TryGet(string qualifiedId, string @case)
 	{
-		if (_extraTable != null && _extraTable.TryGetValue("Exhibit." + id + ":" + @case, out var value))
-		{
-			return value;
-		}
-		return null;
-	}
-
-	internal static string TryGetCard(string id, string @case)
-	{
-		if (_extraTable != null && _extraTable.TryGetValue("Card." + id + ":" + @case, out var value))
+		if (_extraTable != null && _extraTable.TryGetValue(qualifiedId + ":" + @case, out var value))
 		{
 			return value;
 		}

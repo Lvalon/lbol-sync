@@ -97,7 +97,7 @@ public sealed class Aya : EnemyUnit
 		AyaNewsCountDown = 3;
 		if (AyaNewsHappenCount == 3)
 		{
-			string content = string.Format("Chat.Aya3".Localize(), Battle.Player.NarrativeShortName);
+			string content = "Chat.Aya3".LocalizeFormat(Battle.Player.GetName());
 			yield return PerformAction.Chat(this, content, 3f, 1f);
 			yield return new ApplyStatusEffectAction<InterviewDone>(this);
 		}

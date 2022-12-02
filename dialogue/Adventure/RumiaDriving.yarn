@@ -16,13 +16,13 @@ title: Main
 {getPlayerName()} sees a dusk youkai speeding towards her. #line:05e7754
 <<if hasPower($powerLose)>>
     <<varLine option2>>
-    [Dodge] Lose  {$powerLose} <sprite="Point" name="Power">. #line:0311c57
+    [Dodge] Lose {$powerLose} <sprite="Point" name="Power">. #line:0311c57
 <<else>>
     <<optionActive 2 false>>
     <<varLine option2>>
     [Invalid] Insufficient <sprite="Point" name="Power">. #line:0e9c72e
 <<endif>>
--> [Crash] Lose {$hpLose} life, gain  {$moneyGain} <sprite="Point" name="Gold">. #line:0240015
+-> [Crash] Lose {$hpLose} life, gain {$moneyGain} <sprite="Point" name="Gold">. #line:0240015
     <<damageByRumia {$hpLose}>>
     <<uiSound RumiaCrash>>
     <<shake 99>>

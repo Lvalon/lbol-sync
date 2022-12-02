@@ -25,7 +25,7 @@ title: Main
 "What do you say, {getPlayerShortName()}? Just pay a small fee and it's yours..." #line:062ca0e
 <<if hasMoney($payment)>>
     <<varLine option1>>
-    [Hire] Pay {$payment} <sprite="Point" name="Gold">, get a random reward. #line:0b435bf
+    [Hire] Pay {$payment} <sprite="Point" name="Gold">, get a random reward. #line:0b435bf
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
@@ -37,7 +37,7 @@ title: Main
     <<roll {$spinIndex}>>
     <<if $spinIndex == 0>>
         <<varLine result>>
-        Nazrin finds some ancient coins! Gain {$moneyReward} <sprite="Point" name="Gold">. #line:0aa76a7
+        Nazrin finds some ancient coins! Gain {$moneyReward} <sprite="Point" name="Gold">. #line:0aa76a7
         <<gainMoney {$moneyReward}>>
         <<hideWheel>>
     <<elseif $spinIndex == 1>>

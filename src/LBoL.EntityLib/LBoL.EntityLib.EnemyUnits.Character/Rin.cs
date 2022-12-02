@@ -94,7 +94,7 @@ public sealed class Rin : EnemyUnit<IRinView>
 		IReadOnlyList<Exhibit> exhibits = Battle.Player.Exhibits;
 		int index = UnityEngine.Random.Range(0, exhibits.Count);
 		Exhibit exhibit = exhibits[index];
-		string content = string.Format("Chat.Rin1".Localize(), exhibit.Name);
+		string content = "Chat.Rin1".LocalizeFormat(exhibit.GetName());
 		yield return PerformAction.Chat(this, content, 3.5f, 0.5f);
 	}
 

@@ -11,6 +11,7 @@ using LBoL.Core.Adventures;
 using LBoL.Core.Battle;
 using LBoL.Core.Cards;
 using LBoL.Core.Dialogs;
+using LBoL.Core.JadeBoxes;
 using LBoL.Core.Randoms;
 using LBoL.Core.SaveData;
 using LBoL.Core.Stations;
@@ -64,6 +65,18 @@ public sealed class GameRunController
 	public GameMode Mode { get; private set; }
 
 	public GameDifficulty Difficulty { get; private set; }
+
+	public bool KaguyaInDebut
+	{
+		get
+		{
+			if (Difficulty != GameDifficulty.Easy)
+			{
+				return JadeBox.Any((JadeBox jb) => jb is StartWithMythic);
+			}
+			return true;
+		}
+	}
 
 	public PuzzleFlag Puzzles { get; private set; }
 
@@ -409,6 +422,14 @@ public sealed class GameRunController
 				hashSet.Add(item8);
 			}
 			GainJadeBox(jadeBox);
+		}
+		if (Difficulty == GameDifficulty.Easy || _jadeBoxes.NotEmpty())
+		{
+			CharacterStatsSaveData characterStatsSaveData = startupParameters.UserProfile.CharacterStats.FirstOrDefault((CharacterStatsSaveData s) => s.CharacterId == player.Id);
+			if (characterStatsSaveData != null && characterStatsSaveData.HighestPerfectSuccessDifficulty.HasValue)
+			{
+				ExtraFlags.Add("DebutYuzhi");
+			}
 		}
 	}
 

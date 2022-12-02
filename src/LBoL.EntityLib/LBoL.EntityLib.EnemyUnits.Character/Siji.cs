@@ -54,7 +54,7 @@ public sealed class Siji : EnemyUnit
 			break;
 		}
 		yield return PerformAction.Chat(this, "Chat.Siji1".Localize(), 3f, 0f, 3.2f);
-		string content = string.Format("Chat.Siji2".Localize(), Battle.Player.NarrativeFullName);
+		string content = "Chat.Siji2".LocalizeFormat(Battle.Player.GetName());
 		yield return PerformAction.Chat(this, content, 3f, 0f, 3.2f);
 		yield return PerformAction.Spell(this, spellcard);
 		yield return new SpawnEnemyAction(this, type, 2, 0f, 0.3f, isServant: false);

@@ -19,7 +19,7 @@ title: Main
 (I have no idea what they're fighting over, but if they continue to fight the thief might use the chaos to get away.) #line:0bc6368
 <<optionExhibit 1 {$jingesiYushou}>>
 <<optionExhibit 2 {$dahuoji}>>
--> [Help Kaguya] Lose {$hpLose} life, gain exhibit |{getExhibitName($jingesiYushou)}|. #line:008a9a4
+-> [Help Kaguya] Lose {$hpLose} life, gain exhibit |{getExhibitName($jingesiYushou)}|. #line:008a9a4
     <<if getPlayerId() == "Reimu">>
         <<lPlayerName>>
         "Don't fight anymore! Rinnosuke once said that Nentendo's 'VR' technology is outstanding!" #line:099c944
@@ -44,7 +44,7 @@ title: Main
     "Miss {getPlayerShortName()}, please accept this as a token of my appreciation! I'm counting on you to resolve the incident." #line:0219773
     -> [Continue] #line:09d8d02
         <<gainExhibit {$jingesiYushou}>>
--> [Help Mokou] Lose {$hpLoseLow} life, gain exhibit |{getExhibitName($dahuoji)}| #line:0d3703c
+-> [Help Mokou] Lose {$hpLoseLow} life, gain exhibit |{getExhibitName($dahuoji)}| #line:0d3703c
     <<if getPlayerId() == "Reimu">>
         <<lPlayerName>>
         "Don't fight anymore! I heard that Moneyverse technology can bring a lot of wealth!" #line:04c819d

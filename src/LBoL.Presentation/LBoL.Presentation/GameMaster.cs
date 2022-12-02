@@ -856,7 +856,6 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 					string id = stage.Boss.Id;
 					if (hashSet.Contains(id))
 					{
-						Debug.Log("Removing: " + id);
 						hashSet.Remove(id);
 					}
 				}
@@ -2698,7 +2697,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		case StationType.Entry:
 			if (((EntryStation)station).DebutAdventure != null)
 			{
-				if (CurrentGameRun.Difficulty == GameDifficulty.Easy)
+				if (CurrentGameRun.KaguyaInDebut)
 				{
 					yield return GameDirector.LoadLoreCharacterAsync(typeof(Eirin), ClickOnEirin).ToCoroutine();
 					yield return GameDirector.LoadLoreCharacterAsync(typeof(Kaguya), ClickOnKaguya, 1).ToCoroutine();
@@ -2783,7 +2782,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 			UiManager.GetPanel<MapPanel>().Show();
 			if (flag)
 			{
-				GameDirector.DebutChat(CurrentGameRun.Difficulty == GameDifficulty.Easy, CurrentGameRun.Player.NarrativeShortName);
+				GameDirector.DebutChat(CurrentGameRun.KaguyaInDebut, CurrentGameRun.Player.GetName().ToString(UnitNameStyle.Short));
 			}
 			break;
 		}
@@ -3044,7 +3043,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		{
 			num++;
 			storage.SetValue($"$opponent{num}", enemyUnit.Name);
-			storage.SetValue($"$name{num}", enemyUnit.NarrativeName);
+			storage.SetValue($"$name{num}", enemyUnit.GetName().ToString(colored: true));
 		}
 		yield return UiManager.GetPanel<VnPanel>().RunDialog("SelectOpponent", storage, CurrentGameRun.DialogLibrary);
 		selectStation.Finish();

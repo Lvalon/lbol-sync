@@ -46,6 +46,15 @@ public sealed class UnitName : IFormattable
 			case 'a':
 				item2 = NounCase.Accusative;
 				break;
+			case 'i':
+				item2 = NounCase.Instrumental;
+				break;
+			case 'l':
+				item2 = NounCase.Locative;
+				break;
+			case 'v':
+				item2 = NounCase.Vocative;
+				break;
 			}
 		}
 		return (colored: item, @case: item2, style: item3);

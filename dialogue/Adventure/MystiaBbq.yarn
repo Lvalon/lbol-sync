@@ -16,10 +16,10 @@ title: Main
 "Delicious skewers! Come and have a look~" #line:0d373d9
 <<lEnemyName Mystia>>
 "Come on, {getPlayerShortName()}. Have some skewers or you won't have any energy to exterminate youkai~" #line:0b7dfd2
--> [Grilled Lamprey] Restore {$hpGain} life. #line:026a5bc
+-> [Grilled Lamprey] Restore {$hpGain} life. #line:026a5bc
     <<if hasMoney($moneyLosePart)>>
         <<varLine option1>>
-        [Pay Normally] Lose {$moneyLosePart} <sprite="Point" name="Gold">. #line:03e0868
+        [Pay Normally] Lose {$moneyLosePart} <sprite="Point" name="Gold">. #line:03e0868
     <<else>>
         <<optionActive 1 false>>
         <<varLine option1>>
@@ -42,10 +42,10 @@ title: Main
         <<lEnemyName Mystia>>
         "Don't dine and dash—" #line:065edde
         <<commitCrime>>
--> [Grilled Mushrooms] Gain {$powerGain} <sprite="Point" name="Power">. #line:06598ae
+-> [Grilled Mushrooms] Gain {$powerGain} <sprite="Point" name="Power">. #line:06598ae
     <<if hasMoney($moneyLosePart)>>
         <<varLine option2>>
-        [Pay Normally] Lose {$moneyLosePart} <sprite="Point" name="Gold">. #line:0554174
+        [Pay Normally] Lose {$moneyLosePart} <sprite="Point" name="Gold">. #line:0554174
     <<else>>
         <<optionActive 1 false>>
         <<varLine option2>>

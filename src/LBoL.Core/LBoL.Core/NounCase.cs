@@ -5,5 +5,8 @@ public enum NounCase
 	Nominative,
 	Genitive,
 	Dative,
-	Accusative
+	Accusative,
+	Instrumental,
+	Locative,
+	Vocative
 }

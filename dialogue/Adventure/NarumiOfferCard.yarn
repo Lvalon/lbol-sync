@@ -26,7 +26,7 @@ title: Misfortune
 <<crossfadeAdventureImage "2" 0.2>>
 <<lEnemyName Narumi>>
 "Hey, this isn't a recycling bin! Take this!" #line:08fd27d
--> [Continue] Lose {$hpLose} life. #line:0ff3d42
+-> [Continue] Lose {$hpLose} life. #line:0ff3d42
     <<damage {$hpLose}>>
     <<uiSound Crash>>
     <<shake 1>>
@@ -37,7 +37,7 @@ title: Common
 ---
 <<crossfadeAdventureImage "3" 0.2>>
 Narumi smiles at {getPlayerName()}. #line:0502c7d
--> [Continue] Increase maximum life by  {$maxhpCommon}. #line:079a650
+-> [Continue] Increase maximum life by {$maxhpCommon}. #line:079a650
     <<gainMaxHp {$maxhpCommon}>>
 ===
 
@@ -45,7 +45,7 @@ title: Uncommon
 ---
 <<crossfadeAdventureImage "3" 0.2>>
 Narumi smiles at {getPlayerName()} and heals her wounds with magic. #line:0d02cdc
--> [Continue] Restore {$healPercentageUncommon}% life，increase maximum life by  {$maxhpUncommon}. #line:0f9e764
+-> [Continue] Restore {$healPercentageUncommon}% life, increase maximum life by {$maxhpUncommon}. #line:0f9e764
     <<gainMaxHp {$maxhpUncommon}>>
     <<healPercentage {$healPercentageUncommon}>>
 ===
@@ -54,7 +54,7 @@ title: Rare
 ---
 <<crossfadeAdventureImage "3" 0.2>>
 Narumi smiles at {getPlayerName()}, casting magic to make herself look radiant. #line:07aab8f
--> [Continue] Restore life to max, increase maximum life by  {$maxhpRare}. #line:0cc67e1
+-> [Continue] Restore life to max, increase maximum life by {$maxhpRare}. #line:0cc67e1
     <<gainMaxHp {$maxhpRare}>>
     <<healToMax>>
 ===

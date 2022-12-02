@@ -14,11 +14,13 @@ public sealed class QiuSeed : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		IEnumerable<GManaCard> enumerable = Library.CreateCards<GManaCard>(1, IsUpgraded);
-		foreach (GManaCard item in enumerable)
+		if (IsUpgraded)
 		{
-			item.IsReplenish = true;
+			yield return new AddCardsToDrawZoneAction(Library.CreateCards<PManaCard>(1), DrawZoneTarget.Top);
 		}
-		yield return new AddCardsToDrawZoneAction(enumerable, DrawZoneTarget.Top);
+		else
+		{
+			yield return new AddCardsToDrawZoneAction(Library.CreateCards<GManaCard>(1), DrawZoneTarget.Top);
+		}
 	}
 }

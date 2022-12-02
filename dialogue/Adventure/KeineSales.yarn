@@ -57,7 +57,7 @@ Nameless Presence #line:01bf833
 <<setJunko {escape($junkoTitle)}>>
 <<if hasMoney($payment)>>
     <<varLine option1>>
-    [Answer] Pay {$payment} <sprite="Point" name="Gold"> and choose a question to answer. #line:07b190b
+    [Answer] Pay {$payment} <sprite="Point" name="Gold"> and choose a question to answer. #line:07b190b
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
@@ -80,7 +80,7 @@ Nameless Presence #line:01bf833
         "We're eager to see your performance! Please choose one of the following questions:" #line:0c57268
     <<endif>>
     <<jump Answer>>
--> [Leave] Lose {$punishment} <sprite="Point" name="Power">. #line:0ee3db9
+-> [Leave] Lose {$punishment} <sprite="Point" name="Power">. #line:0ee3db9
     <<if getPlayerId() == "Sakuya">>
         <<lPlayerName>>
         "Now that I think about it, a maid could do everything these appliances do just fine." #line:0b39cfd

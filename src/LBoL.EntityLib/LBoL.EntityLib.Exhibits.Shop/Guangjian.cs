@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
@@ -13,14 +14,33 @@ public sealed class Guangjian : Exhibit
 {
 	protected override void OnEnterBattle()
 	{
-		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
+		Counter = 0;
+		ReactBattleEvent(Battle.Player.StatisticalTotalDamageDealt, OnStatisticalDamageDealt);
 	}
 
-	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs args)
+	private IEnumerable<BattleAction> OnStatisticalDamageDealt(StatisticalDamageEventArgs args)
 	{
-		if (Battle.EnemyGroup.EnemyType == EnemyType.Boss)
+		if (Battle.BattleShouldEnd || Counter == 1)
 		{
-			yield return new ApplyStatusEffectAction<Firepower>(Owner, Value1);
+			yield break;
+		}
+		bool activated = false;
+		foreach (var (unit2, source) in args.ArgsTable)
+		{
+			if (unit2.IsAlive && source.Count((DamageEventArgs damageAgs) =>
+			{
+				DamageInfo damageInfo = damageAgs.DamageInfo;
+				return damageInfo.DamageType == DamageType.Attack && damageInfo.Amount > 0f;
+			}) > 0)
+			{
+				if (!activated)
+				{
+					NotifyActivating();
+					activated = true;
+				}
+				yield return new ApplyStatusEffectAction<LockedOn>(unit2, Value1);
+				Counter = 1;
+			}
 		}
 	}
 }

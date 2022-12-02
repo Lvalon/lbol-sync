@@ -554,11 +554,11 @@ public class VnPanel : UiPanel
 		}
 		if (_leftCharacterNameUnit != null)
 		{
-			leftCharacterNameText.text = (L10nManager.Info.PreferShortName ? _leftCharacterNameUnit.NarrativeShortName : _leftCharacterNameUnit.NarrativeName);
+			leftCharacterNameText.text = (L10nManager.Info.PreferShortName ? _leftCharacterNameUnit.GetName().ToString(colored: true, NounCase.Nominative, UnitNameStyle.Short) : _leftCharacterNameUnit.GetName().ToString(colored: true));
 		}
 		if (_rightCharacterNameUnit != null)
 		{
-			rightCharacterNameText.text = (L10nManager.Info.PreferShortName ? _rightCharacterNameUnit.NarrativeShortName : _rightCharacterNameUnit.NarrativeName);
+			rightCharacterNameText.text = (L10nManager.Info.PreferShortName ? _rightCharacterNameUnit.GetName().ToString(colored: true, NounCase.Nominative, UnitNameStyle.Short) : _rightCharacterNameUnit.GetName().ToString(colored: true));
 		}
 		if (_currentAdventure != null)
 		{
@@ -591,12 +591,12 @@ public class VnPanel : UiPanel
 			if (readOnlySpan2.StartsWith("Exhibit-", StringComparison.Ordinal))
 			{
 				readOnlySpan = readOnlySpan2;
-				return LBoL.Core.Library.CreateExhibit(new string(readOnlySpan["Exhibit-".Length..])).GetName(format);
+				return LBoL.Core.Library.CreateExhibit(new string(readOnlySpan["Exhibit-".Length..])).GetName().ToString(format);
 			}
 			if (readOnlySpan2.StartsWith("Card-", StringComparison.Ordinal))
 			{
 				readOnlySpan = readOnlySpan2;
-				return LBoL.Core.Library.CreateCard(new string(readOnlySpan["Card-".Length..])).GetName(format);
+				return LBoL.Core.Library.CreateCard(new string(readOnlySpan["Card-".Length..])).GetName().ToString(format);
 			}
 			throw new ArgumentException("Invalid argument in dialog: " + arg);
 		}
@@ -932,7 +932,7 @@ public class VnPanel : UiPanel
 				leftCharacterNameRoot.SetActive(value: true);
 				rightCharacterNameRoot.SetActive(value: false);
 				_leftCharacterNameUnit = _nextLineCharacterName.Unit;
-				leftCharacterNameText.text = (L10nManager.Info.PreferShortName ? _leftCharacterNameUnit.NarrativeShortName : _leftCharacterNameUnit.NarrativeName);
+				leftCharacterNameText.text = (L10nManager.Info.PreferShortName ? _leftCharacterNameUnit.GetName().ToString(colored: true, NounCase.Nominative, UnitNameStyle.Short) : _leftCharacterNameUnit.GetName().ToString(colored: true));
 				_rightCharacterNameUnit = null;
 			}
 			else
@@ -940,7 +940,7 @@ public class VnPanel : UiPanel
 				leftCharacterNameRoot.SetActive(value: false);
 				rightCharacterNameRoot.SetActive(value: true);
 				_rightCharacterNameUnit = _nextLineCharacterName.Unit;
-				rightCharacterNameText.text = (L10nManager.Info.PreferShortName ? _rightCharacterNameUnit.NarrativeShortName : _rightCharacterNameUnit.NarrativeName);
+				rightCharacterNameText.text = (L10nManager.Info.PreferShortName ? _rightCharacterNameUnit.GetName().ToString(colored: true, NounCase.Nominative, UnitNameStyle.Short) : _rightCharacterNameUnit.GetName().ToString(colored: true));
 				_leftCharacterNameUnit = null;
 			}
 			_nextLineCharacterName = null;

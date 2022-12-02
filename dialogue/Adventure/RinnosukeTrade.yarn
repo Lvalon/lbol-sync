@@ -23,7 +23,7 @@ title: Main
 <<if $canSell1>>
     <<optionExhibit 1 {$exhibit1}>>
     <<varLine option1>>
-    [Trade] Sell |{getExhibitName($exhibit1)}| , receive  {$exhibit1Price} <sprite="Point" name="Gold">. #line:01e38f2
+    [Trade] Sell |{getExhibitName($exhibit1)}|, receive {$exhibit1Price} <sprite="Point" name="Gold">. #line:01e38f2
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
@@ -32,7 +32,7 @@ title: Main
 <<if $canSell2>>
     <<optionExhibit 2 {$exhibit2}>>
     <<varLine option2>>
-    [Trade] Sell |{getExhibitName($exhibit2)}| ，receive  {$exhibit2Price} <sprite="Point" name="Gold">. #line:06c2fe7
+    [Trade] Sell |{getExhibitName($exhibit2)}|, receive {$exhibit2Price} <sprite="Point" name="Gold">. #line:06c2fe7
 <<else>>
     <<optionActive 2 false>>
     <<varLine option2>>

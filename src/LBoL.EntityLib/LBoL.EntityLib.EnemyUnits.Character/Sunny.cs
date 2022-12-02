@@ -63,7 +63,7 @@ public sealed class Sunny : LightFairy
 				luna = allAliveEnemy;
 			}
 		}
-		string content = ((!(Random.Range(0f, 1f) > 0.5f)) ? "Chat.Sunny2".Localize() : string.Format("Chat.Sunny1".Localize(), Battle.Player.NarrativeShortName));
+		string content = ((!(Random.Range(0f, 1f) > 0.5f)) ? "Chat.Sunny2".Localize() : "Chat.Sunny1".LocalizeFormat(Battle.Player.GetName()));
 		yield return PerformAction.Chat(this, content, 3.2f, 0.5f);
 		yield return PerformAction.Chat(luna, "Chat.Luna".Localize(), 2f, 4f);
 		yield return PerformAction.Chat(star, "Chat.Star".Localize(), 2f, 4f);

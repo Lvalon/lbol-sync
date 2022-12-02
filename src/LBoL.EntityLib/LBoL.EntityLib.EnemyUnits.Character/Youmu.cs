@@ -44,7 +44,7 @@ public sealed class Youmu : EnemyUnit
 		if (GameRun.ExtraFlags.Contains("YoumuMooncake"))
 		{
 			SadinYuebing sadinYuebing = Library.CreateExhibit<SadinYuebing>();
-			string content = string.Format("Chat.YoumuMooncake".Localize(), sadinYuebing.Name);
+			string content = "Chat.YoumuMooncake".LocalizeFormat(sadinYuebing.GetName());
 			yield return PerformAction.Chat(this, content, 3f, 1f);
 		}
 		else if (GameRun.ExtraFlags.Contains("YoumuTuanzi"))

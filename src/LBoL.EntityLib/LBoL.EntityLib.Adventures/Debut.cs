@@ -6,8 +6,6 @@ using LBoL.Core;
 using LBoL.Core.Adventures;
 using LBoL.Core.Cards;
 using LBoL.Core.Randoms;
-using LBoL.EntityLib.Exhibits.Mythic;
-using UnityEngine;
 using Yarn;
 
 namespace LBoL.EntityLib.Adventures;
@@ -48,6 +46,7 @@ public sealed class Debut : Adventure
 		storage.SetValue("$allMoney", money);
 		Exhibit exhibit = Stage.RollExhibitInAdventure(new ExhibitWeightTable(RarityWeightTable.OnlyRare, new AppearanceWeightTable(1f, 0f, 1f, 0f)));
 		storage.SetValue("$rareExhibit", exhibit.Id);
+		storage.SetValue("$huiyeFlag", GameRun.KaguyaInDebut);
 	}
 
 	[RuntimeCommand("rollBonus", "")]
@@ -92,30 +91,6 @@ public sealed class Debut : Adventure
 			case 2:
 				break;
 			}
-		}
-	}
-
-	[RuntimeCommand("easyOption", "")]
-	[UsedImplicitly]
-	public IEnumerator EasyOption(int index)
-	{
-		switch (index)
-		{
-		case 1:
-			yield return GameRun.GainExhibitRunner(LBoL.Core.Library.CreateExhibit(typeof(LongjingYu)));
-			break;
-		case 2:
-			yield return GameRun.GainExhibitRunner(LBoL.Core.Library.CreateExhibit(typeof(FoyushiBo)));
-			break;
-		case 3:
-			yield return GameRun.GainExhibitRunner(LBoL.Core.Library.CreateExhibit(typeof(HuoshuPiyi)));
-			break;
-		case 4:
-			yield return GameRun.GainExhibitRunner(LBoL.Core.Library.CreateExhibit(typeof(YanZianbei)));
-			break;
-		default:
-			Debug.LogWarning("EasyOption index for debut adventure is out of range.");
-			break;
 		}
 	}
 

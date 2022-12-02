@@ -427,7 +427,7 @@ public static class Localization
 		{
 			return "few";
 		}
-		return null;
+		return "many";
 	}
 
 	private static string PolishCardinalRule(int n)
@@ -442,7 +442,7 @@ public static class Localization
 		{
 			return "few";
 		}
-		return null;
+		return "many";
 	}
 
 	private static string FrenchPortugueseCardinalRule(int n)

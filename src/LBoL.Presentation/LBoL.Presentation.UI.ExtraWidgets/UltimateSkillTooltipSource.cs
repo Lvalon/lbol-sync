@@ -1,3 +1,4 @@
+using LBoL.Core;
 using LBoL.Core.Units;
 using LBoL.Presentation.UI.Panels;
 using LBoL.Presentation.UI.Widgets;
@@ -34,7 +35,7 @@ public class UltimateSkillTooltipSource : TooltipSource
 
 	public override TooltipPosition[] TooltipPositions => DefaultTooltipPositions;
 
-	public override string Title => skill.Title + "「" + skill.Content + "」";
+	public override string Title => "Tooltip.UsTitle".LocalizeFormat(skill.Title, skill.Content);
 
 	public override string Description => skill.Description;
 

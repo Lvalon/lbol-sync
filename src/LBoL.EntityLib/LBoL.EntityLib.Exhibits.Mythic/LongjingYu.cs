@@ -12,7 +12,10 @@ public sealed class LongjingYu : Exhibit
 {
 	protected override void OnAdded(PlayerUnit player)
 	{
-		GameRun.TrueEndingBlockers.Add(this);
+		if (GameRun.Difficulty == GameDifficulty.Easy)
+		{
+			GameRun.TrueEndingBlockers.Add(this);
+		}
 	}
 
 	protected override void OnRemoved(PlayerUnit player)
