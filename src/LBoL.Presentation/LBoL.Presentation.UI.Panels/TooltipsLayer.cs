@@ -108,10 +108,13 @@ public class TooltipsLayer : UiPanel
 		{
 			rectTransform2 = CreateReferenceCardWidget(rectTransform, card);
 		}
-		Card singleReferenceCard = GetSingleReferenceCard(card.EnumerateRelativeCards(), card.DebugName);
-		if (singleReferenceCard != null)
+		else
 		{
-			rectTransform2 = CreateReferenceCardWidget(rectTransform, singleReferenceCard);
+			Card singleReferenceCard = GetSingleReferenceCard(card.EnumerateRelativeCards(), card.DebugName);
+			if (singleReferenceCard != null)
+			{
+				rectTransform2 = CreateReferenceCardWidget(rectTransform, singleReferenceCard);
+			}
 		}
 		Vector2 tooltipSize;
 		if (!(rectTransform2 != null))

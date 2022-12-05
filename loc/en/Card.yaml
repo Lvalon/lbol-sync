@@ -622,8 +622,8 @@ WaterPrincess:
     \ Add a |Splash| to the hand."
   Name: Princess Undine
 YonglinCard:
-  Description: 'When {PlayerName} plays their first card each turn, add a copy of
-    that card to the hand. It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.'
+  Description: 'When {PlayerName} plays the first card each turn, add a copy of that
+    card to the hand. It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.'
   Name: The Reclusive Sage
   FlavorText: The sage of wisdom chose to hide, so is hiding an act of wisdom?
 QingeHeal:
@@ -1056,8 +1056,8 @@ ShannvAbility:
   Name: Unknown Fever
   FlavorText: The doctor reminds you to drink plenty of hot water.
 BailianBlack:
-  Description: "Whenever a non-Attack non-Ability card is played, |Exile| it.\nThey\
-    \ cost {Mana} to play until end of combat."
+  Description: "Whenever a non-attack non-ability card is played, |Exile| it.\nThey\
+    \ cost {Mana} until the end of combat."
   Name: Embrace the Darkness
 LeiguAttack:
   Description: "Deal {Damage} damage to each enemy.\nEnemies with |Barrier| or |Block|\
@@ -1285,7 +1285,7 @@ Zhulianshen:
   Description: 'Gain {Block} |Block|.
 
     Negate the next {Value1} Status {Value1:plural one=''card'' other=''cards''} that
-    would be added. |d:(||Exile||d: them instead.)|'
+    would be added. |d:(||Exile||d: {Value1:plural one=''it'' other=''them''} instead.)|'
   Name: Mountain God's Rope
 XiaodingKill:
   Description: If the target has {Value1} or less life, defeat it.

@@ -153,7 +153,7 @@ title: TakePill
 <<if $huiyeFlag>>
     <<noWait>>
     <<lEnemyName Kaguya>>
-    <line-height=125%>"For the success of the mission, take an item to your liking."\nChoose one|Secret Treasure| (Easy Difficulty extra bonus). #line:0e2540a
+    <line-height=125%>"For the success of the mission, take an item to your liking."\nChoose one |Secret Treasure| (Easy Difficulty extra bonus). #line:0e2540a
     <<optionExhibit 1 LongjingYu>>
     <<optionExhibit 2 FoyushiBo>>
     <<optionExhibit 3 HuoshuPiyi>>
@@ -167,12 +167,12 @@ title: TakePill
         <<gainExhibit HuoshuPiyi>>
     -> Gain |Swallow's Cowrie Shell|. #line:02f1bc3
         <<gainExhibit YanZianbei>>
-    -> (no English text) <<if hasGameRunFlag("DebutYuzhi")>> #line:04fa547
+    -> Gain |Jeweled Branch of Hourai| <<if hasGameRunFlag("DebutYuzhi")>> #line:04fa547
         <<gainExhibit PenglaiYuzhi>>
         <<lPlayerName>>
-        (no English text) #line:0cee586
+        "Hey isn't the Jeweled Branch literally right here?!" #line:0cee586
         <<lEnemyName Kaguya>>
-        (no English text) #line:099415d
+        "No no, this is the one you found from a previous run! Just don't sweat the details, alright?" #line:099415d
 <<endif>>
 <<lPlayerName>>
 Time to resolve the incident. #line:0e5b413

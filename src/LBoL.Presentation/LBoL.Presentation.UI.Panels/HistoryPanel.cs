@@ -82,6 +82,12 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 	private RectTransform entityArea;
 
 	[SerializeField]
+	private RectTransform manaMoneyTitle;
+
+	[SerializeField]
+	private RectTransform exhibitsTitle;
+
+	[SerializeField]
 	private TextMeshProUGUI exhibitText;
 
 	[SerializeField]
@@ -89,6 +95,9 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 
 	[SerializeField]
 	private RectTransform exhibitsParent;
+
+	[SerializeField]
+	private RectTransform cardsTitle;
 
 	[SerializeField]
 	private TextMeshProUGUI cardText;
@@ -340,9 +349,9 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 			baseManaParent.DestroyChildren();
 			if (ManaGroup.TryParse(record.BaseMana, out var result2))
 			{
-				foreach (ManaColor item3 in result2.EnumerateComponents())
+				foreach (ManaColor item5 in result2.EnumerateComponents())
 				{
-					UnityEngine.Object.Instantiate(baseManaTemplate, baseManaParent).SetColor(item3);
+					UnityEngine.Object.Instantiate(baseManaTemplate, baseManaParent).SetColor(item5);
 				}
 			}
 			Dictionary<Rarity, int> dictionary = new Dictionary<Rarity, int>();
@@ -352,10 +361,10 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 			int num3 = 20;
 			int num4 = 20;
 			int num5 = ((record.Exhibits.Length != 0) ? ((record.Exhibits.Length - 1) / num4 + 1) : 0);
-			foreach (var item4 in record.Exhibits.WithIndices())
+			foreach (var item6 in record.Exhibits.WithIndices())
 			{
-				int item = item4.index;
-				string item2 = item4.elem;
+				int item = item6.index;
+				string item2 = item6.elem;
 				Exhibit exhibit = Library.TryCreateExhibit(item2);
 				if (exhibit == null)
 				{
@@ -377,7 +386,6 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 				dictionary[rarity] = dictionary.GetValueOrDefault(rarity, 0) + 1;
 			}
 			exhibitsParent.sizeDelta = new Vector2(sizeDelta.x, (num5 > 0) ? (num5 * (num2 + num3)) : 0);
-			LayoutRebuilder.MarkLayoutForRebuild(exhibitsParent);
 			exhibitText.text = "History.Exhibit".LocalizeFormat(record.Exhibits.Length);
 			List<string> list2 = new List<string>();
 			byte* ptr = stackalloc byte[20];
@@ -401,36 +409,50 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 			Dictionary<Rarity, int> dictionary2 = new Dictionary<Rarity, int>();
 			int num9 = 0;
 			cardsParent.DestroyChildren();
-			foreach (var item5 in from c in record.Cards
+			var list3 = (from c in record.Cards
 				group c by (Id: c.Id, Upgraded: c.Upgraded) into g
 				select new
 				{
 					Card = g.First(),
 					Count = g.Count(),
 					Upgraded = g.Key.Upgraded
-				})
+				}).ToList();
+			foreach (var item7 in list3.WithIndices())
 			{
-				Card card = Library.TryCreateCard(item5.Card.Id, item5.Upgraded);
+				int item3 = item7.index;
+				var item4 = item7.elem;
+				Card card = Library.TryCreateCard(item4.Card.Id, item4.Upgraded);
 				if (card == null)
 				{
-					Debug.LogError("[HistoryPanel] Missing " + item5.Card.Id + " in current version");
+					Debug.LogError("[HistoryPanel] Missing " + item4.Card.Id + " in current version");
 					continue;
 				}
 				RecordCardCell recordCardCell = UnityEngine.Object.Instantiate(cardCellTemplate, cardsParent);
 				recordCardCell.Card = card;
-				recordCardCell.SetNum(item5.Count);
+				recordCardCell.SetNum(item4.Count);
 				recordCardCell.gameObject.SetActive(value: true);
-				Rarity rarity2 = card.Config.Rarity;
-				Color valueOrDefault2 = rarityColors.GetValueOrDefault(rarity2, Color.white);
-				recordCardCell.SetBorderColor(valueOrDefault2);
-				dictionary2[rarity2] = dictionary2.GetValueOrDefault(rarity2, 0) + 1;
 				if (card.CardType == CardType.Misfortune)
 				{
-					num9++;
+					recordCardCell.SetBorderColor(misfortuneColor);
+					num9 += item4.Count;
 				}
+				else
+				{
+					Rarity rarity2 = card.Config.Rarity;
+					Color valueOrDefault2 = rarityColors.GetValueOrDefault(rarity2, Color.white);
+					recordCardCell.SetBorderColor(valueOrDefault2);
+					dictionary2[rarity2] = dictionary2.GetValueOrDefault(rarity2, 0) + item4.Count;
+				}
+				int i = item3 / 4;
+				int num10 = item3 % 4;
+				int num11 = i;
+				int num12 = num10;
+				recordCardCell.RectTransform.anchoredPosition = new Vector2(656 * num12, -104 * num11);
 			}
+			int num13 = (list3.Count + 1) / 4 * 104;
+			cardsParent.sizeDelta = cardsParent.sizeDelta.WithY(num13);
 			cardText.text = "History.Card".LocalizeFormat(record.Cards.Length);
-			List<string> list3 = new List<string>();
+			List<string> list4 = new List<string>();
 			byte* ptr2 = stackalloc byte[12];
 			*(int*)ptr2 = 2;
 			*(int*)(ptr2 + sizeof(Rarity)) = 1;
@@ -443,15 +465,27 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 				{
 					Color valueOrDefault3 = rarityColors.GetValueOrDefault(key2, Color.white);
 					string text4 = "History.StatsSegment".LocalizeFormat(("Rarity." + key2).Localize(), value2);
-					list3.Add(UiUtils.WrapByColor(text4, valueOrDefault3));
+					list4.Add(UiUtils.WrapByColor(text4, valueOrDefault3));
 				}
 			}
 			if (num9 > 0)
 			{
 				string text5 = "History.StatsSegment".LocalizeFormat("CardType.Misfortune".Localize(), num9);
-				list3.Add(UiUtils.WrapByColor(text5, misfortuneColor));
+				list4.Add(UiUtils.WrapByColor(text5, misfortuneColor));
 			}
-			cardStatsText.text = string.Join("   ", list3);
+			cardStatsText.text = string.Join("   ", list4);
+			Vector2 zero = Vector2.zero;
+			manaMoneyTitle.anchoredPosition = zero;
+			zero.y -= manaMoneyTitle.sizeDelta.y;
+			exhibitsTitle.anchoredPosition = zero;
+			zero.y -= exhibitsTitle.sizeDelta.y;
+			exhibitsParent.anchoredPosition = zero;
+			zero.y -= exhibitsParent.sizeDelta.y;
+			cardsTitle.anchoredPosition = zero;
+			zero.y -= cardsTitle.sizeDelta.y;
+			cardsParent.anchoredPosition = zero;
+			zero.y -= cardsParent.sizeDelta.y;
+			entityArea.sizeDelta = entityArea.sizeDelta.WithY(0f - zero.y);
 			seedText.text = RandomGen.SeedToString(record.Seed);
 			playedTimeText.text = "History.PlayedTime".LocalizeFormat(Utils.SecondsToHHMMSS(record.TotalSeconds));
 		}

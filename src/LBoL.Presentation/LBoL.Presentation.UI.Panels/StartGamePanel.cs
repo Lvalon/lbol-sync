@@ -307,9 +307,9 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		_confirmTooltip = SimpleTooltipSource.CreateWithGeneralKey(difficultyConfirmButton.gameObject, "Explain.Title", "StartGame.NoStoryMode").WithPosition(TooltipDirection.Top, TooltipAlignment.Center);
 		_puzzleTooltip = SimpleTooltipSource.CreateWithGeneralKey(puzzleHint, "StartGame.Puzzle", "StartGame.PuzzleHint").WithPosition(TooltipDirection.Top, TooltipAlignment.Max);
 		_jadeBoxTooltip = SimpleTooltipSource.CreateWithGeneralKey(jadeBoxButton.gameObject, "Explain.Title", "StartGame.JadeBoxLock").WithPosition(TooltipDirection.Top, TooltipAlignment.Center);
-		_players = (from player in LBoL.Core.Library.GetSelectablePlayers()
-			orderby player.Config.ShowOrder
-			select player).ToArray();
+		_players = (from playerUnit in LBoL.Core.Library.GetSelectablePlayers()
+			orderby playerUnit.Config.ShowOrder
+			select playerUnit).ToArray();
 		jadeBoxTemplate.gameObject.SetActive(value: false);
 		for (int num = 0; num < 2; num++)
 		{
@@ -354,50 +354,44 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 				deckReturnButton.interactable = true;
 			});
 		}
-		foreach (PlayerUnitConfig config in PlayerUnitConfig.AllConfig())
+		PlayerUnit[] players = _players;
+		foreach (PlayerUnit player in players)
 		{
 			CharacterButtonWidget characterButtonWidget = UnityEngine.Object.Instantiate(characterSelectButtonTemplate, characterSelectPanel.transform);
-			_playerButtons.Add(config, characterButtonWidget);
-			if (_players.Select((PlayerUnit player) => player.Config.Id).Contains(config.Id))
+			_playerButtons.Add(player.Config, characterButtonWidget);
+			characterButtonWidget.GetComponent<Button>().onClick.AddListener(() =>
 			{
-				characterButtonWidget.GetComponent<Button>().onClick.AddListener(() =>
+				int num3 = _players.FindIndexOf((PlayerUnit p) => p.Id == player.Id);
+				SelectPlayer(num3, instant: true);
+				_currentPanelPhase = 2;
+				characterSelectPanel.blocksRaycasts = false;
+				backgroundManaGroup.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+				Sequence s = DOTween.Sequence();
+				s.Append(characterSelectPanel.DOFade(0f, 0.2f).OnComplete(() =>
 				{
-					int num2 = CollectionsExtensions.IndexOf(_players.Select((PlayerUnit player) => player.Config.Id).ToArray(), config.Id);
-					SelectPlayer(num2, instant: true);
-					_currentPanelPhase = 2;
-					characterSelectPanel.blocksRaycasts = false;
-					backgroundManaGroup.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
-					Sequence s = DOTween.Sequence();
-					s.Append(characterSelectPanel.DOFade(0f, 0.2f).OnComplete(() =>
-					{
-						characterSelectPanel.gameObject.SetActive(value: false);
-						characterSelectPanel.blocksRaycasts = true;
-					})).Join(backgroundRotationRoot.DOLocalRotate(Vector3.zero, 0.4f).From(new Vector3(-66f, 0f, 0f))).Join(backgroundManaPanel.transform.DOScale(2.5f, 0.6f))
-						.Join(backgroundRotationRoot.DOScale(Vector3.one, 0.6f));
-					foreach (Transform value2 in backgroundManaList.Values)
-					{
-						value2.transform.localEulerAngles = Vector3.zero;
-						Image component = value2.GetChild(0).GetComponent<Image>();
-						s.Join(component.DOFade(0f, 0.6f).From(1f));
-					}
-					s.AppendCallback(() =>
-					{
-						characterPanelTopRoot.gameObject.SetActive(value: true);
-					}).Append(characterPanelTopRoot.DOFade(1f, 0.2f).From(0f)).Join(characterPanelBottomRoot.DOFade(1f, 0.2f).From(0f))
-						.Join(backgroundOuterRing.GetComponent<Image>().DOFade(0.2f, 0.2f).From(0f))
-						.Join(backgroundRotationRoot.DOLocalRotate(new Vector3(0f, 0f, (num2 - 1) * 72), 0.2f))
-						.SetUpdate(isIndependentUpdate: true);
-					foreach (Transform value3 in backgroundManaList.Values)
-					{
-						s.Join(value3.DOLocalRotate(new Vector3(0f, 0f, (num2 - 1) * -72), 0.2f));
-					}
-				});
-				characterButtonWidget.GetComponent<Image>().sprite = (headPicList.TryGetValue(config.Id, out var value) ? value : lockedHeadPic);
-			}
-			else
-			{
-				characterButtonWidget.GetComponent<Image>().sprite = lockedHeadPic;
-			}
+					characterSelectPanel.gameObject.SetActive(value: false);
+					characterSelectPanel.blocksRaycasts = true;
+				})).Join(backgroundRotationRoot.DOLocalRotate(Vector3.zero, 0.4f).From(new Vector3(-66f, 0f, 0f))).Join(backgroundManaPanel.transform.DOScale(2.5f, 0.6f))
+					.Join(backgroundRotationRoot.DOScale(Vector3.one, 0.6f));
+				foreach (Transform value2 in backgroundManaList.Values)
+				{
+					value2.transform.localEulerAngles = Vector3.zero;
+					Image component = value2.GetChild(0).GetComponent<Image>();
+					s.Join(component.DOFade(0f, 0.6f).From(1f));
+				}
+				s.AppendCallback(() =>
+				{
+					characterPanelTopRoot.gameObject.SetActive(value: true);
+				}).Append(characterPanelTopRoot.DOFade(1f, 0.2f).From(0f)).Join(characterPanelBottomRoot.DOFade(1f, 0.2f).From(0f))
+					.Join(backgroundOuterRing.GetComponent<Image>().DOFade(0.2f, 0.2f).From(0f))
+					.Join(backgroundRotationRoot.DOLocalRotate(new Vector3(0f, 0f, (num3 - 1) * 72), 0.2f))
+					.SetUpdate(isIndependentUpdate: true);
+				foreach (Transform value3 in backgroundManaList.Values)
+				{
+					s.Join(value3.DOLocalRotate(new Vector3(0f, 0f, (num3 - 1) * -72), 0.2f));
+				}
+			});
+			characterButtonWidget.GetComponent<Image>().sprite = (headPicList.TryGetValue(player.Id, out var value) ? value : lockedHeadPic);
 		}
 		InitialForSeed();
 		InitialForPuzzle();
@@ -464,8 +458,8 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 						}
 					}
 					Vector3 normalized = (backgroundManaList[list[1]].position - backgroundManaList[list[0]].position).normalized;
-					float num2 = Vector3.Distance(backgroundManaList[list[1]].position, backgroundManaList[list[0]].position);
-					characterButtonWidget3.transform.position = normalized * (num2 * 0.5f) + backgroundManaList[list[0]].position;
+					float num3 = Vector3.Distance(backgroundManaList[list[1]].position, backgroundManaList[list[0]].position);
+					characterButtonWidget3.transform.position = normalized * (num3 * 0.5f) + backgroundManaList[list[0]].position;
 				}
 				characterSelectPanel.gameObject.SetActive(value: true);
 			}).SetUpdate(isIndependentUpdate: true);

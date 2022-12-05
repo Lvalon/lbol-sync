@@ -14,7 +14,7 @@ public static class SaveDataHelper
 
 	private static readonly UTF8Encoding Utf8 = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: true);
 
-	private static string DecodeYaml(byte[] bytes)
+	internal static string DecodeYaml(byte[] bytes)
 	{
 		if (bytes.Take(Flag.Length).SequenceEqual(Flag))
 		{
@@ -33,7 +33,7 @@ public static class SaveDataHelper
 		return Utf8.GetString(bytes);
 	}
 
-	private static byte[] EncodeYaml(string text, bool compress)
+	internal static byte[] EncodeYaml(string text, bool compress)
 	{
 		byte[] array = Utf8.GetBytes(text);
 		if (compress)
