@@ -1,3 +1,4 @@
+using LBoL.Core.Cards;
 using LBoL.Core.Units;
 
 namespace LBoL.Core.Battle.BattleActions;
@@ -6,6 +7,13 @@ public class PerformAction : SimpleAction
 {
 	public abstract class PerformArgs
 	{
+	}
+
+	public sealed class ViewCardArgs : PerformArgs
+	{
+		public Card Card { get; set; }
+
+		public CardZone Zone { get; set; }
 	}
 
 	public sealed class GunArgs : PerformArgs
@@ -84,6 +92,8 @@ public class PerformAction : SimpleAction
 
 		public float Delay { get; set; }
 
+		public float OccupationTime { get; set; }
+
 		public string SfxId { get; set; }
 
 		public float SfxDelay { get; set; }
@@ -128,6 +138,15 @@ public class PerformAction : SimpleAction
 	private PerformAction(PerformArgs args)
 	{
 		Args = args;
+	}
+
+	public static PerformAction ViewCard(Card card, CardZone zone)
+	{
+		return new PerformAction(new ViewCardArgs
+		{
+			Card = card,
+			Zone = zone
+		});
 	}
 
 	public static PerformAction Gun(Unit source, Unit target, string gunId, float occupationTime = 0f)
@@ -197,7 +216,7 @@ public class PerformAction : SimpleAction
 		});
 	}
 
-	public static PerformAction Effect(Unit source, string effectName, float delay = 0f, string sfxId = null, float sfxDelay = 0f, EffectBehavior effectType = EffectBehavior.PlayOneShot)
+	public static PerformAction Effect(Unit source, string effectName, float delay = 0f, string sfxId = null, float sfxDelay = 0f, EffectBehavior effectType = EffectBehavior.PlayOneShot, float occupationTime = 0f)
 	{
 		return new PerformAction(new EffectArgs
 		{

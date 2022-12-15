@@ -23,6 +23,12 @@ public sealed class TradeStation : Station, IAdventureStation
 		Adventure.SetStation(this);
 	}
 
+	public void Restore(Adventure adventure)
+	{
+		Adventure = adventure;
+		Adventure.SetStation(this);
+	}
+
 	internal override StationRecord GenerateRecord()
 	{
 		return new StationRecord

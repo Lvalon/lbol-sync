@@ -1,3 +1,5 @@
+using LBoL.Base;
+
 namespace LBoL.Presentation.UI;
 
 public interface IInputActionHandler
@@ -34,6 +36,10 @@ public interface IInputActionHandler
 	{
 	}
 
+	void OnPoolMana(ManaColor color)
+	{
+	}
+
 	void OnUseUs()
 	{
 	}
@@ -59,6 +65,10 @@ public interface IInputActionHandler
 	}
 
 	void OnToggleMap()
+	{
+	}
+
+	void OnToggleMinimize()
 	{
 	}
 

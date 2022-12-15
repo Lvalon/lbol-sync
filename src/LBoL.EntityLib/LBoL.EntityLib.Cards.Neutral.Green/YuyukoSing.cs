@@ -1,4 +1,9 @@
+using System;
+using System.Collections.Generic;
 using JetBrains.Annotations;
+using LBoL.Base;
+using LBoL.Core;
+using LBoL.Core.Battle;
 using LBoL.Core.Cards;
 
 namespace LBoL.EntityLib.Cards.Neutral.Green;
@@ -47,5 +52,13 @@ public sealed class YuyukoSing : Card
 		ProcessKeywordUpgrade();
 		CostChangeInUpgrading();
 		NotifyChanged();
+	}
+
+	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
+	{
+		int? upgradeCounter = UpgradeCounter;
+		int val = ((upgradeCounter.HasValue && upgradeCounter.GetValueOrDefault() > 0) ? UpgradeCounter.Value : 0);
+		string gunName = "蝶之羽风" + Math.Min(val, 4);
+		yield return AttackAction(selector, gunName);
 	}
 }

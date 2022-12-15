@@ -1,0 +1,629 @@
+Game:
+  Deck: Kütüphane
+  DrawZoneOutOfOrder: Deste (Sırasız)
+  NextStage: Sonraki Sahne
+  UnlockLevel: Kilit Açma Seviyesi
+  Hp: Sağlık
+  PowerPoint: Güç
+  Money: Para
+  Card: Kartlar
+  Exhibit: Yadigarlar
+  Level: Seviye
+  Difficulty: Zorluluk
+  DrawZone: Deste
+  DrawZoneInOrder: Deste (Sıralanmış)
+  DiscardZone: Iskarta Yığını
+  ExileZone: Sürgün
+  EndTurn: Turu Sonlandır
+  BattleStart: Mücadele Başlangıcı
+  PlayerTurn: Oyuncu
+  EnemyTurn: Düşman
+  ExtraTurn: Ekstra
+  TurnCounter: Tur {0}
+  Next: İleri
+  NextSkip: Ödülleri Es Geç
+  Archievement: Başarımlar
+  Title: 'Touhou: Lost Branch of Legend'
+Explain:
+  LoseShinning: Sahip oldukları |Parıldayan Yadigarı| kaybetmiş olsan bile, karakterine
+    özel kartları bulabilirsin.
+  RollCard: "|Ödüller ile Keşif Edilebilen Kartlar|\n\nSadece aşağıdaki kriterleri\
+    \ sağlayan kartları Kart Ödülleri’nde bulabilirsin:\n1: Kartın mana bedeli |mana\
+    \ haznesi|nden ödenebilir.\n2:Özel kartları bulabilmek için, belirli karakterler\
+    \ olarak oynuyor olmak veya onların |Parlak Yadigarlar|ını bulundurmak gerekmektedir.\n\
+    3: Kartın her rengi |mana haznesi|nde bulunmaktadır. Kromatik mana bu kurala dahil\
+    \ değildir.\n\nAs an example, say you're playing as Reimu and you hold |Dark Grimoire|,\
+    \ |Philosopher's Stone| and |Miracle Mallet|. |d:(You traded your Shining Exhibit\
+    \ to Eirin...)|\nThe |mana base| holds <sprite=\"ManaSprite\" name=\"W\"><sprite=\"\
+    ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\"\
+    \ name=\"R\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"\
+    P\"><sprite=\"ManaSprite\" name=\"C\">. You can find cards Unique to Reimu and\
+    \ Marisa, since you hold |Dark Grimoire|.\n\nIn this case, you can find a black\
+    \ card that costs <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"\
+    B\"> since you can pay <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\"\
+    \ name=\"P\"> to play it. However, you |r:cannot| find a blue and black card that\
+    \ costs <sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"B\">,\
+    \ since there is no <sprite=\"ManaSprite\" name=\"U\"> in the |mana base|, even\
+    \ if you could pay <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"\
+    P\"> to play it.\n\nP.S.\n|Blank Card|, a |Shining Exhibit|, allows you to find\
+    \ cards of |p:any color|.\nCards with mana value 5 or greater and have a generic\
+    \ mana cost component |d:(<sprite=\"ManaSprite\" name=\"1\">, <sprite=\"ManaSprite\"\
+    \ name=\"2\">, etc.)| can still be found even if there isn't enough mana in the\
+    \ |mana base| to play it. There are several ways to reduce the mana cost of these\
+    \ cards."
+  Title: Not
+UI:
+  Take: Topla
+  CopyHint: Seed panoya kopyalandı.
+  Numbers:
+  - '0'
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '10'
+  SideCloseHint: Kapatmak için tıkla
+  Yes: Evet
+  No: Hayır
+  On: Açık
+  Off: Kapalı
+  Display: Göster
+  Hide: Sakla
+  Hiding: Gizle
+  Confirm: Onayla
+  Cancel: İptal
+  Return: Geri
+  Close: Kapat
+  Setting: Ayarlar
+  Exit: Çıkış
+  ExitGame: Oyundan Çıkış
+  SaveHint: Oyun kayıt edildi.
+  Divide: ','
+  SeRemove: '{0} Kayıp oldu'
+  SeAmulet: '{0} Direndi'
+  SpellTitled: '  {0} "{1}"'
+  SpellUntitled: '"{0}"'
+MainMenu:
+  Characters: Karakterler
+  SelectProfile: Profil Seç
+  NewGame: Yeni Tur
+  RestoreGame: Tura Devam et
+  AbandonGame: Turu Bırak
+  Setting: Ayarlar
+  Collection: Koleksiyon
+  Database: Ekstralar
+  ComplexRules: Gelişmiş Kurallar
+  LifeData: İstatistikler
+  History: Tur Geçmişi
+  MusicRoom: Müzik Odası
+  Changelog: Yenilikler
+  Credits: Katkıda Bulunanlar
+  Licenses: Lisanslar
+  ExitGame: Oyundan Çıkış
+  InputName: İsim Girin
+  DeleteProfile: Bu Profili Sil?
+  EmptyProfile: Boş Slot
+  DeleteYes: Sil
+  DeleteNo: İptal
+  EarlyAccess: Erken Erişim
+  StartDate: Başlama Tarihi
+  PlayedTime: Oynanmış Süre
+  LastPlayed: Son Oynanan
+StartGame:
+  DifficultyTitle: Lütfen bir zorluk seçin
+  Rate: Karmaşıklılık
+  Seed: Seed
+  SetSeed: Seed Düzenle
+  InvalidSeed: Geçersiz Seed
+  SetJadeBox: Yeşim Kutusu Ayarları
+  NoClearHind: Yeşim Kutular veya seed kullanır iken başarımlar devre dışıdır.
+  OpeningComic: Prologu Izle
+  StoryMode: Hikaye modu
+  FreeMode: Serbest Mod
+  CharacterUnset: Lütfen bir karakter seçin
+  JadeBoxLock: Yeşim Kutu Modu 10. Seviyede açılacaktır.
+  PuzzleHint: "Mavi puanların edinilmesini arttırmak için kendini bulmacalar ile sına.\n\
+    Kilit açma seviyesi 4 veya üstünde erişilebilir."
+  NoStoryMode: "Hikaye modu şu anlık hazır değildir.\nLütfen gelecekteki güncellemeleri\
+    \ bekleyiniz."
+  NotReadyHint: "Bu karakter şu anlık hazır değildir.\nLütfen gelecekteki güncellemeleri\
+    \ bekleyiniz."
+  IsLockHint: "Bu karakter kilit açma seviyesi\n{0} veya üstünde kullanılabilir."
+  CheckDeck: Başlangıç Destesi
+  SkillSpellCard: Büyü Kartı
+  SkillExhibit: Başlangıç Yadigarı
+  StartMoney: Başlangıç Parası
+  StartHp: Başlangıç Sağlığı
+  ClearNormal: Tamamlandı
+  ClearTrue: Mükemmel Tamamlandı
+  NeedClear: Açmak için önceki zorluğu tamamlayınız.
+  Puzzle: Hedefler
+  SelectAll: Hepsini Seç
+  Puzzles: "{0:plural one='% |hedef|' other='% |hedefler|'}"
+  LockPuzzle: Kilit açma seviyesi {0} gereklidir.
+  DifficultyHint: '"Slay the Spire" yapımını deneyim etmemiş iseniz, öncelikle Kolay
+    zorluğunda oynamanız önerilir.'
+  FreeDescription: "Vakayı favori karakterlerin ile gider \nÇoğu hikaye-diyalogları\
+    \ kaldırılmıştır \nTüm \"Dostçul Rastlanmalar\" mevcuttur"
+  StoryDescription: "Vakayı Reimu Hakurei ile gider \nBazı sahnelerin düşmanları her\
+    \ seferinde aynıdır\nBazı \"Dostçul Rastlanmalar\" yasaklanmıştır"
+JadeBoxPage:
+  JadeBoxDaily: Günlük Yeşim Kutusu
+  JadeBoxRandom: Rastgele Yeşim Kutusu
+  JadeBoxLast: Son Yeşim Kutusu
+  JadeBoxList: Yeşim Kutusu Listesi
+  JadeBoxHint: "Eirin'in özel hediyesini kabul et, Yeşim kutusu güçlü ve tuhaf bir\
+    \ yetenek sunar, umarım ki hazırsındır.\nYeşim kutusu ile olan oyun turlarında\
+    \ başarımlar açılamaz."
+  JadeBoxRandomHint: İlk sahnenin son bölümüne her girdiğinde rastgele sonucu yenile.
+Museum:
+  UpgradedFilter: Yükseltilmiş
+  CardStyleFilter: Kart Stili
+  UnlockAndReveal: Görülen Kartlar
+  Rarity: Nadirlik
+  ManaCost: Mana Değeri
+  CardStyleTooltip: "Sadece birden fazla stili olan kartlar gösterilir.\nSunmak istediğin\
+    \ kart çizimini kart detayı panelinde seçebilirsin."
+  Character: Karakterler
+  ManaType: Renkler
+  CardType: Kart Türleri
+  UnRevealCard: Bilinmeyen kart
+  UnRevealExhibit: Bilinmeyen yadigar
+  LockExhibit: Kilitli yadigar
+  ExhibitType:
+    T1: Hazineler
+    T2: Parlak
+    T3: Nadir
+    T4: Sıradışı
+    T5: Sıradan
+    T6: Mağaza
+    T7: Etkinlik
+Setting:
+  Main: Genel
+  Preference: Oynanış
+  Key: Kontroller
+  ResetDefault: Varsayılan
+  Resolution: Çözünürlük
+  RefreshRate: Yenileme Hızı
+  VideoQuality: Kalite
+  RenderScale: Çözünürlük Ölçeği
+  FullScreen: Tam Ekran
+  Vsync: Düşey Senkronizasyon
+  Actions:
+    Select2: 2'yi Seç
+    Select9: 9'u Seç
+    ToggleExileZone: Sürgün Kartları Göster
+    RebindMessage: Lütfen "{0}" için tuşa basın, iptal etmek için ESC butonuna basın.
+    Action: Eylem
+    Button: Anahtar
+    Select1: 1'i Seç
+    Select3: 3'ü Seç
+    Select4: 4'ü Seç
+    Select5: 5'i Seç
+    Select6: 6'yı Seç
+    Select7: 7'yi seç
+    Select8: 8'i seç
+    Select10: 10'u Seç
+    UseUs: Büyü Kullan
+    EndTurn: Turu Sonlandır
+    ToggleBaseDeck: Desteyi Göster
+    ToggleDrawZone: Desteyi Göster
+    ToggleDiscardZone: Iskarta Yığınını Göster
+    ToggleMap: Haritayı Göster
+    SkipDialog: Diyaloğu İleri Sarma (Basılı Tutun)
+    ShowEnemyMoveOrder: Düşmanların Tur Sırasını Göster (Basılı Tutun)
+  AudioMaster: Ana Ses
+  AudioBgm: BGM Sesi
+  AudioUi: UI Sesi
+  AudioSfx: SFX Sesi
+  RecommendVolume: Sıfırla
+  LostFocusMute: Arka planda Sustur
+  TurboMode: Turbo Modu
+  Keyword: Anahtar Kelimeler
+  Detailed: Detaylı
+  Brief: Kısa
+  DontShow: Kapalı
+  Illustrator: Çizim Kredisi
+  TooltipSize: Bilgi Çubuğu Boyutu
+  IllustratorDescription: Ressamın ismini kartta göstermek veya göstermemek için.
+  Large: Büyük
+  Small: Küçük
+  RandomResult: Rastgele sonuçları görüntüle
+  TooltipSizeDescription: Kartlar, yadigarlar vs. gibi şeylerin genel boyutunu ayarlar.
+  Show: Göster
+  Hide: Sakla
+  AnimatingEnvironment: Animasyonlu Çevre
+  AnimatingEnvironmentDescription: Savaş içerisinde dinamik arka planlar gösterir
+  SingleEnemyAutoSelect: Otomatik Tek Seçim
+  SingleEnemyAutoSelectDescription: Eğer sadece bir hedef varsa, düşman seçmeden kartı
+    oynamayı sağlar.
+  Enable: Etkin
+  Disable: Kapalı
+  XCostWarning: X Bedeli Uyarısı
+  XCostWarningDescription: Elle mana seçmeden X bedelli bir kart oynadığınızda uyarı
+    göstermesini veya göstermemesini sağlar.
+  DontWarn: Kapalı
+  Warn: Açık
+  HintLevel: Oyun İpuçları
+  ResetHint: İpuçları Sıfırla
+  EnableKeyboard: Klavyeyi etkinleştir
+  TurboModeDescription: Çoğu animasyonların ve efektlerin |çok daha hızlı| oynamasını
+    sağlar.
+  KeywordDescription: "|Kısa|ya ayarlandığında, sıradan anahtar kelimelerin açıklamaları\
+    \ bilgi çubuğunda gösterilmeyecektir.\n|r:Yanlızca deneyimli oyuncular için önerilir.|\n\
+    |d:(Sıradan anahtar kelimeler ve mekanikler bunları içerir: ||Ateşgücü||d:,| |Ruh||d:,|\
+    \ |Blok||d:,| |Bariyer||d:,| |Sıyrılma||d:,| |İsabetli||d:,|\n|Kromatik Mana||d:,|\
+    \ |Yükseltme| |d:ve| |Yetenekler||d:.)|"
+  RandomResultDescription: "Etkinliklerin rastgele sonuçlarının göstermek veya göstermemek\
+    \ için.\nRastgele sonuçlar bu tur için belirlidir ve oyunu geri açtığınızda değişmeyecektir."
+  ScreenVibration: Ekran Sarsıntısı
+  Language: Dil
+System:
+  EA: Erken Erişim - Finaldeki kaliteyi temsil etmez.
+  ReenterStation: Bölümü Tekrarla
+  ResumeGame: Oyuna Devam Et
+  ReturnMainMenu: Ana Menü
+  SystemMenu: Duraklatma ve Ayarlar
+  DoremyLevel: Rüya Katmanı {0}
+  NoJadeBox:
+    Title: Yeşim Kutusu Efekti Yok
+    Description: Önemli bir şey değil.
+History:
+  Puzzles: '{0} Bulmaca'
+  Mana: Mana
+  Money: Para {0}
+  Exhibit: 'Yadigarlar: {0}'
+  Card: 'Kartlar: {0}'
+  StatsSegment: '{0}: {1}'
+  PlayedTime: 'Oynanılan Süre: {0}'
+Map:
+  Map: Harita
+  Hint: Kapatmak için harita dışında herhangi bir yere tıkla
+  Previous: Önceki
+  Next: Sıradaki
+  Enemy: Düşman
+  EliteEnemy: Elit
+  Supply: Reisen'in Malzemeleri
+  Gap: Boşluk
+  Shop: Takane'nin Mağazası
+  Adventure: Etkinlik
+  BattleAdvTest: Test
+  Boss: Boss
+  Entry: Başlangıç
+  Select: Boss Seçimi
+  Trade: Takas
+Chat:
+  SijiMystia: Ödeme yapmadan yemek. Cezalandırma bir yıl uzatıldı.
+  FraudRabbitStart1: Suçlu hakkında bilgim var, fiyatını verirsen senindir.
+  FraudRabbitStart2: Ay'ın en yeni teknolojileri bende, fiyatı karşılığında senin
+    olur.
+  FraudRabbitNoMoney: Tek bir kuruş bile kalmamış mı? Ne kadar da hayal kırıcı.
+  FraudRabbitLongTurn: Eh, bu çok uzun sürüyor. Ben kaçar.
+  FraudRabbitPlayer: Nasıl kaçtı?!
+  SickGirl: Öhö... öhö...
+  WaterGirl: Sana ızdırabımı tattıracağım!
+  LoveGirlPlayer: Seni seviyorum!
+  LoveGirlRespond: Çok mutluyum!
+  HetongKailang1: Hepsi bitti, yeni gibi oldu!
+  HetongKailang2: Peki, sanırsam şimdilik bunlarla halletmeye çalışacağım.
+  HetongKailang3: Hadi millet, yapabilirsiniz!
+  HetongYinchen1: Olamaz, {0}'ı kırdın.
+  HetongYinchen2: '{0}!'
+  Scout: İnceleme
+  Purifier: Baymax
+  Terminator:  T-800 
+  Terminator0: TEHŞİS EDİLİYOR...
+  Terminator1: "SİSTEMLER ETKİN...\nLİMİTLEYİCİLER KALDIRILIYOR."
+  Terminator2: "HASAR ALINDI...\nTAMİR EDİLİYOR..."
+  Terminator3: "AĞIR HASAR ALINDI...\nTAMİR EDİLİYOR..."
+  Sunny1: Bugün {0}'a ne kadar da güçlü olduğumuzu göstereceğiz!
+  Sunny2: Yadigarı ilk kim alırsa onundur!
+  Luna: Tamamdır!
+  Star: Tamamdır!
+  SunnySpell: Aydınlığın ışınları, üzerimde toplanın!
+  LunaSpell: Danmaku sabit kalsın.
+  StarSpell: Her ufak hareketini görebiliyorum-
+  Aya1: Eientei'de bu akşamın rahatsızlığını, ve ardındaki gerçekleri Bunbunmaru haber
+    bülteni sunar.
+  Aya3: "{0}'ın elindekine bakın! Suçlu olduğunun kanıtı işte!"
+  Rin1: Çok tatlı bir {0}'ın var! Bende istiyorum!
+  Rin2: Çok acımasızsın-
+  Nitori1: Bunu modifiye ederken çok zaman ve emek harcadım.
+  Youmu1: En garde!
+  YoumuTuanzi: Daha çok Soğuk Üçrenkli Dango istiyorsan, lütfen hemen geri dön!
+  Kokoro1: Son zamanlarda maskelerimden birçoğunun kaybolmuş olduğunu hissediyorum.
+  Clownpiece1: Periler! Daha çok danmaku! Daha çok!
+  Clownpiece2: Aydınlığın mücevherlerini em!
+  Clownpiece3: It's lunatic time!
+  Siji1: Vaka soruşturması adına yadigarlar çalmak.
+  Siji2: Ne kadar iğrenç {0}.
+  SijiTurn1: Geçersiz bahane. Cezalandırma bir yıl uzatıldı.
+  SijiTurn2: Yargıya hakaret. Cezalandırma bir yıl uzatıldı.
+  SijiTurn3: Bana kısa demek. Cezalandırman iki yıl uzatıldı.
+  DoremySleep: Zzzzz~
+  DoremySleepLast: Artık yiyemiyorum~
+  DoremyKill: Artık uyanmana gerek yok~
+  DoremyAwake: Daha yeni en güzel kısmına geldim!
+  DoremyMaster: Şimdi hayallerin sınırlarındasın.
+  LongBribery1: İşte gerekli olan şey~
+  FraudRabbitOnlyOne: Neden sadece ben kaldım! İşe yaramaz aptallar.
+  LoveGirlEscape: Hala gerçek aşkımı bulamadım.
+  Aya2: Mükalat'a müdahale etmeye çalışan hoşnutsuz bir şüphelimiz var!
+  Nitori2: Sanırsam savunma kabiliyetlerinin üzerinde durulması gerekiyor.
+  YoumuMooncake: "{0}'ımı geri ver!"
+  LongBribery2: Peki. Peki.
+  LongEscape1: Olamaz, yenildim.
+  LongEscape2: Moriya Tapınağı bu tarafta~
+  YuyukoMooncake: Canım çok {0} çekiyor...
+Debut:
+  EirinChats:
+  - Boşta durmayı bırak, {0}
+  - Yakın bir zamanda yola çıkmazsan ilacın etkisi geçecek~
+  KaguyaChats:
+  - Ben de durumu kontrol edeceğim.
+  - Evi sana bırakıyorum, Eirin
+  - Gün doğumundan önce gelmeyi unutma~
+Cards:
+  Show: Kartların detaylarını görmek için üzerine gelin veya sağ tıklayın
+  RemoveTips: Kaldırmak için bir kart seç
+  Remove: Kütüphaneden {0} kart kaldır
+  IsUpgraded: Yükseltilmiş
+  UnUpgradable: Yükseltilemez
+  UpgradeTips: Yükseltmek için bir kart seç
+  UpgradeDialog: Yükseltmeyi Onayla
+  Size:  {0:plural one='% kart' other='% kartlar'}
+Shop:
+  RemoveTooltip: Kütüphanenden bir tane kart kaldır ve her defa fiyatını arttır |
+    {0} para|
+  Skip: Atla
+  Close: Kapat
+  Remove: Bir Kart Kaldır
+  RemoveSoldOut: Stok Tükendi
+  BoughtQuotes:
+  - Alışverişin için teşekkürler.
+  CantAffordQuotes:
+  - Hayır işi yönetmiyorum.
+  - Buna paran yetmiyor.
+  - Yeterince paran yok.
+  WelcomeQuotes:
+  - Hoş geldiniz!
+  - Eşyalara bir göz gezdir.
+  Chats:
+  - Bu tarafa, sayın müşterim~
+  - Fiyatlarımızın hepsi çok uygundur! bir şey istemediğinizden emin misiniz?
+TopInfo:
+  Original: 'Orijinal:'
+  Artist: 'Aranjman:'
+Gap:
+  HeaderInitial: Mola zamanı~
+  Headers:
+  - Acaba şimdi ne yapmalıyım~
+  - Çok yorgunum...…
+GameResult:
+  TrueEnd: Vaka kusursuz bir şekilde çözüldü.
+  UnlockHint: Yeni açılmış yadigarlar ve kartlar gelecek turlarında kullanılabileceklerdir.
+  Score: Skor
+  DifficultyFactor: Zorluk
+  Win: Vaka Çözüldü
+  Lose: Başarısız
+  ClickToOpen: Açmak için Tıkla
+  ClickToFold: Kapatmak için Tıkla
+  BadEnd: Zamanda geri gidip bunu tekrardan deneyelim...
+  FailReason: 'Kaybetme Nedeni:'
+  Abandon: Terk et
+  ReturnHint: Ana menüye dönmek için herhangi bir yere tıkla
+  Deprecated: ??? (Eski)
+  Unlock: Yeni Eşya Açıldı
+  TrueEndFail: Gerçek suçlu bulundu, ama Hourai'nın Mücevherli Dalı kurtarılamadı
+  NormalEnd: Ama Hourai'nın Mücevherli Dalı hala kayıp.
+CardType:
+  Ability: Yetenek
+  Misfortune: Şanssızlık
+  Attack: Saldırı
+  Defense: Defans
+  Skill: Beceri
+  Tool: Araç
+  Status: Durum
+Tooltip:
+  Stage:
+    Description: Sahneyi geçmek için her haritanın sonundaki bossu alt et.
+    Name: Sahne {0}
+  DifficultyHard:
+    Description: Düşmanların daha çok sağlığı vardır ve daha fazla hasar vururlar.
+    Name: 'Zorluk: Zor'
+  Character:
+    Name: '{0}'
+    Description: Bu oynadığınız karakterdir.
+  Hp:
+    Name: 'Sağlık: {0}'
+    Description: Sağlığın 0'a geldiğinde, |r:oyunu kaybedersin|.
+  Money:
+    Name: 'Para: {0}'
+    Description: Takane'nin mağazasında eşyalar için harcanılabilir.
+  FinalStage:
+    Name: Sonuncu Sahne
+    Description: Oyunun sonuna çok yakınız, hadi hareket edelim!
+  Level:
+    Name: '{0}. Seviye'
+    Description: Şuan ki sahnede ki ilerlemen.
+  DifficultyEasy:
+    Name: 'Zorluk: Kolay'
+    Description: "Her tur Kaguya'nın Hazinelerinden| biri ile başlar.\nSon sahneye\
+      \ |r:erişemezsin|."
+  DifficultyNormal:
+    Name: 'Zorluk: Normal'
+    Description: Standart zorluk.
+  DifficultyLunatic:
+    Name: 'Zorluk: Lunatik'
+    Description: Düşmanların daha çok sağlığı, daha fazla hasarları ve daha tehlikeli
+      hareketleri vardır.
+  DrawZone:
+    Name: Deste
+    Description: "Kart çekme adımında, destenden {0} kart çekersin. |d:(Kart çekme\
+      \ adımı, tur başlangıcı öncesi efektlerinden önce, her turun başında yaşanır.)|\n\
+      Destendeki kartların bittiğinde, ıskarta yığınındaki kartların destene tekrardan\
+      \ karıştırılır.\n \nDestenizdeki kartları görmek için tıklayın. |Bu kartlarının\
+      \ çekilme sıralarını göstermez.|"
+  DetailedHint:
+    Name: Detaylı İpuçları
+    Description: "Oyundaki tüm ipuçlarını göster.\nİlk defa bir deste-kurma oyunu\
+      \ oynuyorum."
+  DontShowHint:
+    Name: İpuçları Kapalı
+    Description: "Hiç bir ipucu gösterme.\nDaha önce <Touhou: Lost Branch of Legend>\
+      \ oynadım."
+  DiscardZone:
+    Name: Iskarta
+    Description: "Ne zaman bir kartı ıskartalarsan buraya gönderirsin.\nTurunun sonunda,\
+      \ elinde kalan tüm kartları |d:(efektlerini çalıştırmadan)| ıskartalarsın."
+  ExileZone:
+    Name: Sürgün
+    Description: "|Sürgünlenmiş| kartların buraya gönderilir.\n\n|Sürgünlenmiş| kartlarını\
+      \ görmek için buraya tıkla."
+  EndTurn:
+    Name: Turu Sonlandır
+    Description: "Turunu sonlandırmak için buraya tıklayın.\n\nTüm elini |d:(ıskarta\
+      \ efektlerini çalıştırmadan)| ıskartalarsın, ondan sonra her düşman |Amaç|ına\
+      \ göre hareket eder.\nHer düşman hareket ettikten sonra, yeni bir tur başlar."
+  BattleMana:
+    Name: Mana Havuzu
+    Description: "Harcanmamış mana burada gösterilir.\nKart oynamak ve |X| bedellerini\
+      \ ödemek için mana gereklidir.\n\nBir manayı \"yüzdürmek\" için ona tıklayın,\
+      \ bu o mananın ilk harcanmasını veya |X| bedelini ödemesini sağlar.\nMana havuzunuza\
+      \ geri göndermek için yüzen bir manaya tıklayın."
+  BaseMana:
+    Name: Mana Haznesi
+    Description: "Her bir turun başında, |mana haznesi|ndeki manaya eşit değerinde\
+      \ mana kazanırsın\n|Mana haznen|, |Parlak Yadigarlar| elde edilerek genişletilebilir.\n\
+      \n|Mana haznen| bulabildiğin kartları da etkiler."
+  GameSeed:
+    Name: Seed
+    Description: "Her bir yeni oyun farklı bir seed oluşturur. Aynı Seed'e sahip olan\
+      \ turlar birebir aynı olacaktır.\n\nSeed'i panoya kopyalamak için tıklayın."
+  EntityTitle:
+    Character: Özel
+    Neutral: Nötr
+    White: Beyaz
+    Blue: Mavi
+    Black: Siyah
+    Red: Kırmızı
+    Green: Yeşil
+    Colorless: Renksiz
+    MultiColor: Rengarenk
+  BriefHint:
+    Name: Bazı İpuçları
+    Description: "Sadece kısmi ipuçları gösterilecektir.\nSlay the Spire gibi benzer\
+      \ oyunlar oynadım."
+  UsTitle: '{1}'
+ErrorChat:
+  MoneyNotEnough: Yeterince param yok.
+  LowMana: Yeterince manam yok.
+  LowPower: Yeterine gücüm yok.
+  CardNotInHand: Belirtilen kart elinizde değil.
+  CardNotUsable: Bu kart kullanılamaz.
+  CardCostChanged: Belirtilmiş kartın bedeli değişti.
+  CardFengyin: Mühürlüyüm
+  CardDrunk: Sarhoş değilim!
+  UsUsedThisTurn: Bu büyüyü tur içerisinde zaten kullandım.
+  TargetAlreadyDead: Hedef Zaten Ölü
+  NoTarget: Geçerli bir hedef yok
+  HandFull: Elim zaten dolu.
+  EmptyDraw: Deste boş
+  NoCardByMama: Bu bedele sahip bir kart yok.
+  UsUsedThisBattle: Bu büyüyü zaten savaş içerisinde kullandım
+Reward:
+  Headers:
+  - Mükemmel!
+  - Ödülleri Al
+  - Ödülleri Al
+  CardHeader: Bir Kart Seç
+  Card: Kütüphanene bir kart ekle.
+  Money: '{0} Para'
+  Skip: Ödülleri Atla
+  Abandon: Kartı Atla
+  AbandonMoney: '{0} <sprite="Gold" name="gold"> Kazan'
+  AbandonMaxHp: '{0} Maksimum Sağlık Edin'
+ManaSelect:
+  Title: Bir mana tipi seç
+CardDetail:
+  UpgradeYes: Yükseltilmiş
+  UpgradeNo: Normal
+  Illustrator: 'Çizer:'
+  SwitchCardStyle: Kart stilini değiştir
+  Sketch: Tamamlanmamış
+Rarity:
+  Common: Sıradan
+  Uncommon: Sıra dışı
+  Rare: Nadir
+  Shining: Parlak
+  Mythic: Efsanevi
+StatusEffectType:
+  Special: Özel
+  Positive: Buff
+  Negative: Debuff
+BattleHint:
+  Detailed: Detaylı ipuçları göster
+  Brief: Kısa ipuçları göster
+  DontShow: Hiçbir ipucu gösterme
+  Prev: Önceki
+  Next: Sonraki
+  ManaPanel: "Soldaki mana paneli turdaki kalan mana miktarını gösterir.\nHerhangi\
+    \ bir manaya sol tıklayarak bekleme alanına götür. Beklemede olan manalar önceliklilerdir\
+    \ ve ilk onlar kullanılır.\nSağ tıklama ile aynı renkte olan bütün manalara öncelik\
+    \ verebilirsin.\nMana her oyuncu turunun başlangıcında yenilenir."
+  UltimateSkill: "Savaşının gidişini değiştirmek için bir büyü kartı kullan!\nYenilmiş\
+    \ düşmanlar <sprite=\"Point\" name=\"Güç\"> düşürür ve büyü kartı ibreni doldurur.\n\
+    Büyü kartları tur başı sadece bir sefer kullanılabilir."
+  Intention: "Düşmanların saldırmak, savunmak, büyü kartı kullanmak, buff veya debuff\
+    \ vermek gibi niyetleri olabilir.\nBunu üzerlerindeki ikon araclılığı ile görebilirsin."
+  BlockShield: "Hasar almadan önce, |Blok| veya |s:Bariyer| edinmek için defans kartları\
+    \ oyna.\nBu verilen hasarın miktarını azaltacaktır.\n|Blok| oyuncunun sıradaki\
+    \ turunda kaybolur, |s:Bariyer| kaybolmaz."
+  Mana: "Bir kartın detaylarını görmek için sağ tıkla. (Oyundaki birçok panel de size\
+    \ bu şekilde bilgi verebilir.)\nKart oynamak mana gerektirir. Kart'ın mana bedeli\
+    \ kartın sağ üst köşesinde gösterilir.\n7 farklı çeşit mana bulunmaktadır: renkli\
+    \ mana <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"U\"><sprite=\"\
+    ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\"\
+    \ name=\"G\">, renksiz mana <sprite=\"ManaSprite\" name=\"C\"> ve bütün manalar\
+    \ olarak kullanılabilen <sprite=\"ManaSprite\" name=\"P\"> .\n<sprite=\"ManaSprite\"\
+    \ name=\"2\"> gibi sıradan bedeller herhangi bir renk mana ile ödenebilir."
+  Intro: "Lunar Başkentinin Sergisine hoş geldiniz! Kayıp olan efsanelerdeki dalı\
+    \ bulmaya çalışın!\nDaha önce deste-kurma oyunları oynadıysanız, |Kısa İpuçlar|ı\
+    \ seçerek oyuna özel olan mekanikler hakkında ipuçları alabilirsin.\nBundan sonraki\
+    \ oynanış ipuçları da bu seçeneği tercih edecektir. Oynanış ipuçlarını ayarlardan\
+    \ istediğiniz bir zaman değiştirebilirsiniz."
+  BasicBattle: "Düşmanları yok etmek için elinizdeki kartları oynayın!\nElinizden\
+    \ oynanan kartlar ıskarta yığınına gidecektir. Turunuz sonlandığında, elinizde\
+    \ kalan kartlarda ıskarta yığınına gidecektir.\nTurunuz başladığında elinize yeni\
+    \ kart çekebileceksiniz."
+MessageDialog:
+  XCostEmptyUsageWarning: Mana ayarlamadan {0} 'ı kullan?
+  GameAbandonWarning: Şu anki turu yarıda bırak?
+  ReturnToMainMenu: Ana menüye dön?
+  QuitGame: Oyundan ayrıl?
+  UnsavedWarning: Son kayıt noktasın devamı kayıt edilmeyecektir.
+  XCostEmptyUsageTips: X bedelli kartlar için ekranın sol alt kısmında mana seçebilirsin.
+  DontShowHintWarning: Bütün ipuçlarını kapat?
+  ResetHintWarning: İpuçlarını yenilemeyi onayla?
+  CloseBattleHint: İpuçlarını yenilemeyi kapat?
+  SkipDialog: Diyaloğu geç?
+  ResetKeyBindingsWarning: Tuş ayarlarını yenilemeyi onayla?
+  GameRunSaveDiscarded: Oyun güncellendiğinden dolayı son turunuza erişemezsiniz.
+  GameRunSaveDiscardedSubText: Oyuncu profiliniz bundan etkilenmez
+  InvalidProfileName: Geçersiz Profil İsmi
+  AlreadyInGameRun: Zaten bir tur oynuyorsunuz.
+  CannotStartGameRunWithoutProfile: 'Hata: Oyuncu profili olmadan tur başlatılamaz'
+  CannotRestoreEndedGameRun: Bitirilmiş turlara geri dönemezsiniz
+  CorruptedSaveData: Kayıt dosyası verileri bozuk
+  CorruptedGameRunSaveData: Oyun turu verileri bozuk
+  CannotReenterStation: Bölüme giriş yapılamıyor
+  EarlyAccess: "|Touhou: Lost Branch of Legend| şu anda |d:Erken Erişimde|. \nHer\
+    \ şey değişikliğe tabi olabilir. \nŞu anda |b:Cirno| ve yeşil doğal kartlar üzerinde\
+    \ çalışıyoruz. \nOndan sonra ise |g:Koishi| ve hikaye moduna odaklanacağız. \n\
+    \ \nOynanış esnasında herhangi bir hata ile karşılaşırsanız, Steam topluluğunda\
+    \ veya Discord sunucusunda bizimle iletişime geçebilirsiniz."

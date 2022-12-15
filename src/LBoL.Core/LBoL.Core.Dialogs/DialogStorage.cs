@@ -1,12 +1,34 @@
 using System;
 using System.Collections.Generic;
-using UnityEngine;
+using YamlDotNet.Core;
+using YamlDotNet.Serialization;
+using YamlDotNet.Serialization.EventEmitters;
 using Yarn;
 
 namespace LBoL.Core.Dialogs;
 
 public sealed class DialogStorage : IVariableStorage
 {
+	private sealed class MultilineScalarFlowStyleEmitter : ChainedEventEmitter
+	{
+		public MultilineScalarFlowStyleEmitter(IEventEmitter nextEmitter)
+			: base(nextEmitter)
+		{
+		}
+
+		public override void Emit(ScalarEventInfo eventInfo, IEmitter emitter)
+		{
+			if (typeof(string).IsAssignableFrom(eventInfo.Source.Type) && eventInfo.Source.Value is string)
+			{
+				eventInfo = new ScalarEventInfo(eventInfo.Source)
+				{
+					Style = ScalarStyle.Literal
+				};
+			}
+			nextEmitter.Emit(eventInfo, emitter);
+		}
+	}
+
 	private Dictionary<string, object> _storage = new Dictionary<string, object>();
 
 	public void SetValue(string variableName, string stringValue)
@@ -46,14 +68,15 @@ public sealed class DialogStorage : IVariableStorage
 
 	public string Save()
 	{
-		return JsonUtility.ToJson(_storage);
+		return new SerializerBuilder().WithEventEmitter((IEventEmitter emitter) => new MultilineScalarFlowStyleEmitter(emitter)).Build().Serialize(_storage);
 	}
 
-	public static DialogStorage Restore(string json)
+	public static DialogStorage Restore(string yaml)
 	{
+		Dictionary<string, object> storage = new Deserializer().Deserialize<Dictionary<string, object>>(yaml);
 		return new DialogStorage
 		{
-			_storage = JsonUtility.FromJson<Dictionary<string, object>>(json)
+			_storage = storage
 		};
 	}
 }

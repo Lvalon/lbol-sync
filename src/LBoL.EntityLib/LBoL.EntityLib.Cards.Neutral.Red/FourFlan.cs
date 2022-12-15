@@ -4,6 +4,7 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
+using UnityEngine;
 
 namespace LBoL.EntityLib.Cards.Neutral.Red;
 
@@ -35,16 +36,24 @@ public sealed class FourFlan : Card
 	{
 		if (!IsCopy)
 		{
-			List<Card> list = new List<Card>();
+			List<Card> cards = new List<Card>();
 			for (int i = 0; i < Value2; i++)
 			{
 				Card card = CloneBattleCard();
 				card.SetTurnCost(Mana);
 				card.IsExile = true;
 				card.IsEthereal = true;
-				list.Add(card);
+				cards.Add(card);
 			}
-			yield return new AddCardsToDrawZoneAction(list, DrawZoneTarget.Random);
+			if (Zone == CardZone.Draw)
+			{
+				yield return PerformAction.ViewCard(this, CardZone.Draw);
+			}
+			else
+			{
+				Debug.LogError("Triggering BattleStarted while not in draw zone");
+			}
+			yield return new AddCardsToDrawZoneAction(cards, DrawZoneTarget.Random);
 		}
 	}
 }

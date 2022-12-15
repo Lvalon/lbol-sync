@@ -361,6 +361,7 @@ public static class Localization
 			Locale.Pl => PolishCardinalRule, 
 			Locale.Pt => FrenchPortugueseCardinalRule, 
 			Locale.Fr => FrenchPortugueseCardinalRule, 
+			Locale.Tr => OneOtherCardinalRule, 
 			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
 		};
 	}
@@ -378,6 +379,7 @@ public static class Localization
 			Locale.Pl => FallbackRule, 
 			Locale.Pt => FallbackRule, 
 			Locale.Fr => OneOtherCardinalRule, 
+			Locale.Tr => FallbackRule, 
 			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
 		};
 	}
@@ -492,11 +494,18 @@ public static class Localization
 
 	private static Humanizer GetHumanizer(Locale locale)
 	{
-		if (locale == Locale.En || (uint)(locale - 4) <= 3u)
+		switch (locale)
 		{
+		case Locale.En:
+		case Locale.Ru:
+		case Locale.Es:
+		case Locale.Pl:
+		case Locale.Pt:
+		case Locale.Tr:
 			return UppercaseFirstLetter;
+		default:
+			return Identity;
 		}
-		return Identity;
 	}
 
 	private static string Identity(string input)

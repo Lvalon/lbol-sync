@@ -1973,6 +1973,18 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		} / synergyColorAmount + GameRun.SynergyAdditionalCount;
 	}
 
+	protected int SynergyAmountComplexMana(ManaGroup cost, ManaGroup synergyMana)
+	{
+		int num = 0;
+		ManaGroup empty = ManaGroup.Empty;
+		while (cost.CanAfford(empty + synergyMana))
+		{
+			empty += synergyMana;
+			num++;
+		}
+		return num + GameRun.SynergyAdditionalCount;
+	}
+
 	public void Verify()
 	{
 		if (CardType == CardType.Defense && !HasBlock && !HasShield)

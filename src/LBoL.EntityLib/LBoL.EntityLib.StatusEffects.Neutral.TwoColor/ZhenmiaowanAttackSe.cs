@@ -54,7 +54,7 @@ public sealed class ZhenmiaowanAttackSe : StatusEffect
 		bool flag = true;
 		foreach (Card card in cards)
 		{
-			if (card.CardType == CardType.Skill)
+			if (Limit == 1)
 			{
 				if (flag)
 				{
@@ -63,7 +63,7 @@ public sealed class ZhenmiaowanAttackSe : StatusEffect
 				}
 				card.AuraCost -= Mana;
 			}
-			if (card.CardType == CardType.Defense && Limit == 1)
+			else if (card.CardType == CardType.Skill)
 			{
 				if (flag)
 				{
@@ -75,12 +75,12 @@ public sealed class ZhenmiaowanAttackSe : StatusEffect
 		}
 	}
 
-	private void SetDefenseMana(IEnumerable<Card> cards)
+	private void SetManaWhenStack(IEnumerable<Card> cards)
 	{
 		bool flag = true;
 		foreach (Card card in cards)
 		{
-			if (card.CardType == CardType.Defense)
+			if (card.CardType != CardType.Skill)
 			{
 				if (flag)
 				{
@@ -96,11 +96,11 @@ public sealed class ZhenmiaowanAttackSe : StatusEffect
 	{
 		foreach (Card card in cards)
 		{
-			if (card.CardType == CardType.Skill)
+			if (Limit == 1)
 			{
 				card.AuraCost += Mana;
 			}
-			if (card.CardType == CardType.Defense && Limit == 1)
+			else if (card.CardType == CardType.Skill)
 			{
 				card.AuraCost += Mana;
 			}
@@ -111,7 +111,7 @@ public sealed class ZhenmiaowanAttackSe : StatusEffect
 	{
 		if (Limit == 0 && other.Limit == 1)
 		{
-			SetDefenseMana(Battle.EnumerateAllCards());
+			SetManaWhenStack(Battle.EnumerateAllCards());
 		}
 		return base.Stack(other);
 	}

@@ -1092,6 +1092,20 @@ public class BattleManaPanel : UiPanel
 		SetPoolBgActive(active: false);
 	}
 
+	public bool TryPoolSingle(ManaColor color)
+	{
+		if (_unpooledCollection.TotalMana[color] <= 0)
+		{
+			return false;
+		}
+		ManaGroup manaGroup = ManaGroup.Single(color);
+		_unpooledCollection.ResetAllManas(_unpooledCollection.TotalMana - manaGroup);
+		_pooledCollection.ResetAllManas(_pooledCollection.TotalMana + manaGroup);
+		SetPoolBgActive(active: true);
+		UpdateHighlightManaForCard();
+		return true;
+	}
+
 	public void OnBattleManaClicked(BattleManaWidget widget, bool rightClick)
 	{
 		if (rightClick)
@@ -1146,10 +1160,12 @@ public class BattleManaPanel : UiPanel
 				{
 					_unpooledCollection.ClearHighlight();
 					_pooledCollection.ClearHighlight();
+					currentHighlightingCost.Card.PendingManaUsage = ManaGroup.Empty;
 					return;
 				}
 				_unpooledCollection.SetHighlightMana(unpooledPayment);
 				_pooledCollection.SetHighlightMana(pooledPayment);
+				currentHighlightingCost.Card.PendingManaUsage = unpooledPayment + pooledPayment;
 			}
 			else
 			{
@@ -1157,10 +1173,12 @@ public class BattleManaPanel : UiPanel
 				{
 					_unpooledCollection.ClearHighlight();
 					_pooledCollection.ClearHighlight();
+					currentHighlightingCost.Card.PendingManaUsage = ManaGroup.Empty;
 					return;
 				}
 				_unpooledCollection.SetHighlightMana(unpooledPayment2);
 				_pooledCollection.SetHighlightMana(pooledPayment2);
+				currentHighlightingCost.Card.PendingManaUsage = unpooledPayment2 + pooledPayment2;
 			}
 		}
 		else

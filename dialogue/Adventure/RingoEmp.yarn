@@ -20,14 +20,14 @@ title: Main
 <<optionRandomCard 2 {$tool2}>>
 <<optionRandomCard 2 {$tool3}>>
 <<optionCard 2 {$forget}>>
--> [Help] Get card：|{getCardName($emp)}|. #line:05575e9
+-> [Help] Get card: |{getCardName($emp)}|. #line:05575e9
     <<lPlayerName>>
     "What's an intellectual property? All I know is that those drones are annoying." #line:09ee960
     <<lEnemyName Ringo>>
     "Much appreciated! This new countermeasure weapon developed by the Lunar Capital will be of assistance."\n(Now I don't need to run errands and do test runs~) #line:0deca08
     -> [Continue] #line:0ddd7b7
         <<gainCards {$emp}>>
--> [Refuse] Get three random Tool cards and the Misfortune：|{getCardName($forget)}|. #line:0b93b5a
+-> [Refuse] Get three random Tool cards and the Misfortune: |{getCardName($forget)}|. #line:0b93b5a
     <<lPlayerName>>
     "What some moon rabbit ordering me around for? Do I have to teach you a lesson?" #line:0a26145
     <<crossfadeAdventureImage "Run1" 0.2>>

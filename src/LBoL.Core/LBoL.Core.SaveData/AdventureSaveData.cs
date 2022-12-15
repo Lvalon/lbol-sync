@@ -6,7 +6,7 @@ public sealed class AdventureSaveData
 
 	public string NodeName;
 
-	public string StorageJson;
+	public string StorageYaml;
 
 	public AdvSlotSaveData[] Slots;
 }

@@ -47,6 +47,10 @@ public class LocalizedText : MonoBehaviour
 		{
 			Locale.Fr,
 			0.8f
+		},
+		{
+			Locale.Tr,
+			0.8f
 		}
 	};
 
@@ -82,6 +86,7 @@ public class LocalizedText : MonoBehaviour
 			Locale.Pl => Locale.En, 
 			Locale.Pt => Locale.En, 
 			Locale.Fr => Locale.En, 
+			Locale.Tr => Locale.En, 
 			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
 		};
 		if (locale2 != locale && resizeTable.TryGetValue(locale2, out var value2))

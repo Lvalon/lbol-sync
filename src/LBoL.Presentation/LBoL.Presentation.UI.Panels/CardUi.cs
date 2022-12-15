@@ -208,6 +208,14 @@ public class CardUi : MonoBehaviour
 		return _handWidgets.Where((HandCard hand) => !hand.PendingUse);
 	}
 
+	public void SetPendingCardsAlpha(float alpha)
+	{
+		foreach (HandCard pendingUseWidget in _pendingUseWidgets)
+		{
+			pendingUseWidget.CanvasGroup.alpha = alpha;
+		}
+	}
+
 	private CardWidget CreateCardWidget(Card card, Transform parent)
 	{
 		CardWidget cardWidget = UnityEngine.Object.Instantiate(cardPrefab, parent);
@@ -262,9 +270,16 @@ public class CardUi : MonoBehaviour
 		HandCard handCard = FindHandWidget(card);
 		if (handCard != null)
 		{
-			if (handCard.PendingUse && !_pendingUseWidgets.Remove(handCard))
+			if (handCard.PendingUse)
 			{
-				Debug.LogWarning("[CardUi] Removing pending use " + card.DebugName + " from pendingWidgets failed");
+				if (!_pendingUseWidgets.Remove(handCard))
+				{
+					Debug.LogWarning("[CardUi] Removing pending use " + card.DebugName + " from pendingWidgets failed");
+				}
+				else
+				{
+					handCard.CanvasGroup.alpha = 1f;
+				}
 			}
 			if (!_handWidgets.Remove(handCard))
 			{
@@ -293,6 +308,10 @@ public class CardUi : MonoBehaviour
 			if (!_pendingUseWidgets.Remove(handCard))
 			{
 				Debug.LogError("[CardUi] Remove hand " + card.DebugName + " from pendingUseWidgets failed.");
+			}
+			else
+			{
+				handCard.CanvasGroup.alpha = 1f;
 			}
 			AdjustPendingCardsLocation();
 			AdjustCardsPosition();
@@ -1283,6 +1302,34 @@ public class CardUi : MonoBehaviour
 		})
 			.SetUpdate(isIndependentUpdate: true)
 			.SetAutoKill(autoKillOnCompletion: true);
+	}
+
+	public IEnumerator ViewCardFromZone(Card card, CardZone zone)
+	{
+		Vector3 vector = zone switch
+		{
+			CardZone.Draw => drawZoneButton.transform.localPosition + new Vector3(200f, 500f), 
+			CardZone.Discard => discardZoneButton.transform.localPosition + new Vector3(-200f, 500f), 
+			CardZone.Exile => exileZoneButton.transform.localPosition + new Vector3(-200f, 500f), 
+			_ => throw new ArgumentOutOfRangeException("zone", zone, $"Cannot view cards from zone {zone}"), 
+		};
+		CardWidget widget = CreateCardWidget(card);
+		Transform transform = widget.transform;
+		transform.SetParent(base.transform);
+		transform.localPosition = vector + new Vector3(-50f, 0f);
+		widget.Card = card;
+		CanvasGroup canvasGroup = widget.CanvasGroup;
+		canvasGroup.interactable = false;
+		DOTween.Sequence().Join(canvasGroup.DOFade(1f, 0.1f)).Join(transform.DOLocalMoveX(50f, 0.1f).SetRelative(isRelative: true).SetEase(Ease.OutCubic))
+			.Insert(0.8f, canvasGroup.DOFade(0f, 0.1f).SetLink(widget.gameObject))
+			.Insert(0.8f, transform.DOLocalMoveX(50f, 0.1f).SetRelative(isRelative: true).SetEase(Ease.OutCubic))
+			.SetUpdate(isIndependentUpdate: true)
+			.SetLink(widget.gameObject)
+			.OnComplete(() =>
+			{
+				UnityEngine.Object.Destroy(widget.gameObject);
+			});
+		yield return new WaitForSeconds(0.5f);
 	}
 
 	private void Awake()

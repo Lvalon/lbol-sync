@@ -15,22 +15,14 @@ public sealed class ExilePotion : Card
 {
 	public override Interaction Precondition()
 	{
-		List<Card> list = new List<Card>();
-		list.AddRange(Battle.DrawZone);
-		if (IsUpgraded)
-		{
-			list.AddRange(Battle.HandZone);
-		}
-		List<Card> list2 = list.Where((Card card) =>
-		{
-			CardType cardType = card.CardType;
-			return cardType == CardType.Misfortune || cardType == CardType.Status;
-		}).ToList();
-		if (list2.Count <= 0)
+		List<Card> list = (from card in Battle.EnumerateAllCardsButExile()
+			where card != this
+			select card).ToList();
+		if (list.Count <= 0)
 		{
 			return null;
 		}
-		return new SelectCardInteraction(0, Value1, list2);
+		return new SelectCardInteraction(0, Value1, list);
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)

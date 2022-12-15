@@ -12,7 +12,7 @@ namespace LBoL.EntityLib.StatusEffects.Neutral.Blue;
 public sealed class SeeFengshuiSe : StatusEffect
 {
 	[UsedImplicitly]
-	public int Block = 3;
+	public int Block = 5;
 
 	[UsedImplicitly]
 	public ScryInfo Scry => new ScryInfo(Level);

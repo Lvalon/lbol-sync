@@ -5,7 +5,6 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
-using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 
 namespace LBoL.EntityLib.Cards.Character.Sakuya;
@@ -21,8 +20,7 @@ public sealed class Lijian : Card
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		EnemyUnit targets = selector.GetEnemy(Battle);
-		yield return new ApplyStatusEffectAction<Graze>(Battle.Player, Value1);
-		yield return new DamageAction(Battle.Player, targets, Damage, GunName);
+		EnemyUnit enemy = selector.GetEnemy(Battle);
+		yield return new DamageAction(Battle.Player, enemy, Damage, GunName);
 	}
 }

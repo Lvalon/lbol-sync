@@ -15,21 +15,12 @@ public sealed class ReisenMana : Card
 {
 	public override Interaction Precondition()
 	{
-		List<Card> list = new List<Card>();
-		int num = 0;
-		if (IsUpgraded)
+		List<Card> cards = new List<Card>
 		{
-			list.AddRange(Library.CreateCards<UManaCard>(2));
-			list.AddRange(Library.CreateCards<RManaCard>(2));
-			num = 2;
-		}
-		else
-		{
-			list.Add(Library.CreateCard<UManaCard>());
-			list.Add(Library.CreateCard<RManaCard>());
-			num = 1;
-		}
-		return new SelectCardInteraction(num, num, list);
+			Library.CreateCard<UManaCard>(),
+			Library.CreateCard<RManaCard>()
+		};
+		return new SelectCardInteraction(1, 1, cards);
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
@@ -37,11 +28,6 @@ public sealed class ReisenMana : Card
 		if (precondition != null)
 		{
 			SelectCardInteraction selectCardInteraction = (SelectCardInteraction)precondition;
-			if (IsUpgraded)
-			{
-				yield return new AddCardsToHandAction(selectCardInteraction.SelectedCards);
-				yield break;
-			}
 			List<Card> cards = new List<Card>
 			{
 				selectCardInteraction.SelectedCards[0],

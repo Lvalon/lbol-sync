@@ -286,6 +286,21 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 		_selectCardWidgets.Clear();
 	}
 
+	public bool SwitchMinimized()
+	{
+		if (!IsVisible)
+		{
+			return false;
+		}
+		CanvasGroup component = GetComponent<CanvasGroup>();
+		if (!component || !component.interactable)
+		{
+			return false;
+		}
+		minimizedButton.SwitchMinimized();
+		return true;
+	}
+
 	private void Confirm()
 	{
 		SelectedCards = new List<Card>();

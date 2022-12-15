@@ -197,7 +197,7 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 		dialogGroup.alpha = 0f;
 		_tempPauseStartTime = 0.0;
 		_tempPauseEndTime = 0.0;
-		loopToggle.isOn = false;
+		loopToggle.SetIsOnWithoutNotify(value: false);
 		playButton.SetIsOnWithoutNotify(value: true);
 		playButton.interactable = false;
 		loopToggle.interactable = false;
@@ -317,6 +317,10 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 		audioSourceList[1].clip = null;
 		playButton.SetIsOnWithoutNotify(value: true);
 		playButton.interactable = false;
+		Transform transform = loopImage.transform;
+		transform.DOKill();
+		transform.localEulerAngles = Vector3.zero;
+		loopToggle.SetIsOnWithoutNotify(value: false);
 		armParent.DOKill();
 		armParent.DORotate(new Vector3(0f, 0f, 0f), 0.4f).SetEase(Ease.Linear).SetLink(gameObject)
 			.SetUpdate(isIndependentUpdate: true);

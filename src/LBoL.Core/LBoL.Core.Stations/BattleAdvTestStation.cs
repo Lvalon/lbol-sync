@@ -8,7 +8,7 @@ using LBoL.Core.Units;
 
 namespace LBoL.Core.Stations;
 
-public sealed class BattleAdvTestStation : Station, IAdventureStation
+public sealed class BattleAdvTestStation : Station
 {
 	private EnemyGroupEntry _enemy;
 

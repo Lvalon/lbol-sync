@@ -10,5 +10,6 @@ public enum Locale
 	Es,
 	Pl,
 	Pt,
-	Fr
+	Fr,
+	Tr
 }

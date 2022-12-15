@@ -254,6 +254,8 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 	private int _playerContinousTurnCounter;
 
+	private bool _isTempLockedFromMinimize;
+
 	private IObjectPool<Transform> _manaConsumeEffectPool;
 
 	private IObjectPool<Transform> _manaLoseEffectPool;
@@ -270,7 +272,18 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 	public Transform ActiveHandParent => targetSelector.transform;
 
-	public bool IsTempLocked { get; set; }
+	public bool IsTempLockedFromMinimize
+	{
+		get
+		{
+			return _isTempLockedFromMinimize;
+		}
+		set
+		{
+			_isTempLockedFromMinimize = value;
+			cardUi.SetPendingCardsAlpha(value ? 0.2f : 1f);
+		}
+	}
 
 	public void Awake()
 	{
@@ -527,7 +540,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 	{
 		if (eventData.button == PointerEventData.InputButton.Left)
 		{
-			if (IsTempLocked)
+			if (IsTempLockedFromMinimize)
 			{
 				return;
 			}
@@ -728,7 +741,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 	public bool HandleCancelAction()
 	{
-		if (IsTempLocked || Battle == null)
+		if (IsTempLockedFromMinimize || Battle == null)
 		{
 			return false;
 		}
@@ -750,7 +763,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 	public void HandleSelectionFromKey(int index)
 	{
-		if (IsTempLocked || Battle == null)
+		if (IsTempLockedFromMinimize || Battle == null)
 		{
 			return;
 		}
@@ -795,9 +808,17 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		}
 	}
 
+	public void HandlePoolMana(ManaColor color)
+	{
+		if (!IsTempLockedFromMinimize && Battle != null && !UiManager.GetPanel<BattleManaPanel>().TryPoolSingle(color))
+		{
+			Debug.LogWarning($"Cannot pool mana {color}");
+		}
+	}
+
 	public void HandleUseUsFromKey()
 	{
-		if (!IsTempLocked && Battle != null)
+		if (!IsTempLockedFromMinimize && Battle != null)
 		{
 			switch (_status)
 			{
@@ -821,7 +842,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 	public void HandleEndTurnFromKey()
 	{
-		if (!IsTempLocked && Battle != null && endTurnButton.gameObject.activeSelf)
+		if (!IsTempLockedFromMinimize && Battle != null && endTurnButton.gameObject.activeSelf)
 		{
 			RequestEndTurn();
 		}
@@ -889,7 +910,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		Battle.Notification += OnNotification;
 		_status = InteractionStatus.Normal;
 		_hoveringIndex = null;
-		IsTempLocked = false;
+		IsTempLockedFromMinimize = false;
 		Battle.GlobalStatusChanged += OnGlobalStatusChanged;
 		Show();
 	}
@@ -1065,7 +1086,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 	private void UI_EndTurn()
 	{
-		if (!IsTempLocked)
+		if (!IsTempLockedFromMinimize)
 		{
 			RequestEndTurn();
 		}

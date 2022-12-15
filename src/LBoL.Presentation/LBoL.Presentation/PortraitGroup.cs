@@ -6,17 +6,17 @@ namespace LBoL.Presentation;
 
 public class PortraitGroup
 {
-	private readonly Dictionary<string, Texture> _spriteTable = new Dictionary<string, Texture>();
+	private readonly Dictionary<string, Sprite> _spriteTable = new Dictionary<string, Sprite>();
 
 	private AsyncOperationHandle? _handle;
 
 	public static PortraitGroup Load(string charName)
 	{
 		PortraitGroup portraitGroup = new PortraitGroup();
-		Texture[] array = Resources.LoadAll<Texture>("Portraits/" + charName);
-		foreach (Texture texture in array)
+		Sprite[] array = Resources.LoadAll<Sprite>("Portraits/" + charName);
+		foreach (Sprite sprite in array)
 		{
-			portraitGroup._spriteTable.Add(texture.name, texture);
+			portraitGroup._spriteTable.Add(sprite.name, sprite);
 		}
 		return portraitGroup;
 	}
@@ -30,7 +30,7 @@ public class PortraitGroup
 		_spriteTable.Clear();
 	}
 
-	public Texture Get(string name)
+	public Sprite Get(string name)
 	{
 		if (!_spriteTable.TryGetValue(name, out var value))
 		{

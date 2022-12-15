@@ -16,10 +16,12 @@ public sealed class RingoJinghua : Card
 {
 	public override Interaction Precondition()
 	{
-		List<Card> list = Battle.HandZone.Where((Card hand) => hand != this).ToList();
+		List<Card> list = (IsUpgraded ? (from card in Battle.EnumerateAllCardsButExile()
+			where card != this
+			select card).ToList() : Battle.HandZone.Where((Card card) => card != this).ToList());
 		if (!list.Empty())
 		{
-			return new SelectHandInteraction(0, Value1, list);
+			return new SelectCardInteraction(0, Value1, list);
 		}
 		return null;
 	}
@@ -28,7 +30,7 @@ public sealed class RingoJinghua : Card
 	{
 		if (precondition != null)
 		{
-			IReadOnlyList<Card> selectedCards = ((SelectHandInteraction)precondition).SelectedCards;
+			IReadOnlyList<Card> selectedCards = ((SelectCardInteraction)precondition).SelectedCards;
 			if (selectedCards.Count > 0)
 			{
 				yield return new ExileManyCardAction(selectedCards);

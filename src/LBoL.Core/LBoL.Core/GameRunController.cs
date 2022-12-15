@@ -2253,18 +2253,11 @@ public sealed class GameRunController
 				MapNode node2 = gameRunController.CurrentMap.Nodes[mapNodeSaveData2.X, mapNodeSaveData2.Y];
 				Station station = gameRunController.CurrentStage.CreateStationFromType(node2, type4);
 				Adventure adventure = Library.CreateAdventure(data.AdventureState.AdventureId);
-				if (station is AdventureStation adventureStation)
+				if (!(station is IAdventureStation adventureStation))
 				{
-					adventureStation.Restore(adventure);
+					throw new InvalidDataException($"Entered non-adventure station while SaveTiming = {data.Timing}");
 				}
-				else
-				{
-					if (!(station is BattleAdvTestStation battleAdvTestStation))
-					{
-						throw new InvalidDataException($"Entered non-adventure station while SaveTiming = {data.Timing}");
-					}
-					battleAdvTestStation.SetAdventure(adventure);
-				}
+				adventureStation.Restore(adventure);
 				gameRunController.CurrentStation = station;
 			}
 		}

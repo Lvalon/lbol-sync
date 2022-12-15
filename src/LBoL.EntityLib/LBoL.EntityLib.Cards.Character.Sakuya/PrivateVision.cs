@@ -1,9 +1,13 @@
 using System.Collections.Generic;
+using System.Linq;
 using JetBrains.Annotations;
+using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
+using LBoL.Core.Battle.BattleActions;
+using LBoL.Core.Battle.Interactions;
 using LBoL.Core.Cards;
-using LBoL.Core.Units;
+using LBoL.Core.StatusEffects;
 using LBoL.EntityLib.StatusEffects.Basic;
 
 namespace LBoL.EntityLib.Cards.Character.Sakuya;
@@ -11,37 +15,45 @@ namespace LBoL.EntityLib.Cards.Character.Sakuya;
 [UsedImplicitly]
 public sealed class PrivateVision : Card
 {
-	protected override void SetGuns()
-	{
-		CardGuns = new Guns(GunName, Value1);
-	}
+	private Card oneTargetHand;
 
-	protected override void OnEnterBattle(BattleController battle)
+	public override Interaction Precondition()
 	{
-		ReactBattleEvent(Battle.Player.StatisticalTotalDamageDealt, OnPlayerDamageDealt);
-	}
-
-	private IEnumerable<BattleAction> OnPlayerDamageDealt(StatisticalDamageEventArgs args)
-	{
-		if (Battle.BattleShouldEnd || args.Cause != ActionCause.Card || args.ActionSource != this)
+		List<Card> list = Battle.HandZone.Where((Card hand) => hand != this).ToList();
+		if (list.Count == 1)
 		{
-			yield break;
+			oneTargetHand = list[0];
 		}
-		int num = 0;
-		foreach (KeyValuePair<Unit, IReadOnlyList<DamageEventArgs>> item in args.ArgsTable)
+		if (list.Count <= 1)
 		{
-			item.Deconstruct(out var _, out var value);
-			foreach (DamageEventArgs item2 in value)
+			return null;
+		}
+		return new SelectHandInteraction(1, 1, list);
+	}
+
+	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
+	{
+		if (precondition != null)
+		{
+			Card card = ((SelectHandInteraction)precondition).SelectedCards[0];
+			if (card != null)
 			{
-				num += (int)item2.DamageInfo.Damage;
+				yield return new DiscardAction(card);
 			}
 		}
-		if (num > 0)
+		else if (oneTargetHand != null)
 		{
-			yield return BuffAction<Reflect>(num);
-			if (Battle.Player.HasStatusEffect<Reflect>())
+			yield return new DiscardAction(oneTargetHand);
+			oneTargetHand = null;
+		}
+		yield return BuffAction<Graze>(Value1);
+		if (Value2 > 0)
+		{
+			yield return BuffAction<Reflect>(Value2);
+			Reflect statusEffect = Battle.Player.GetStatusEffect<Reflect>();
+			if (statusEffect != null)
 			{
-				Battle.Player.GetStatusEffect<Reflect>().Gun = GunName;
+				statusEffect.Gun = Config.GunName;
 			}
 		}
 	}

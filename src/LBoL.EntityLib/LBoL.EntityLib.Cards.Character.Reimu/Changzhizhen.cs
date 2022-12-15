@@ -23,7 +23,7 @@ public sealed class Changzhizhen : Card
 			if (randomEnemy != null)
 			{
 				NotifyActivating();
-				yield return PerformAction.Effect(randomEnemy, "Changzhi", 0f, "ReimuBoundaryHit");
+				yield return PerformAction.Effect(randomEnemy, "Changzhi", 0f, "ReimuBoundaryHit", 0f, PerformAction.EffectBehavior.PlayOneShot, 0.3f);
 				yield return new DamageAction(Battle.Player, randomEnemy, DamageInfo.Reaction(Value1));
 			}
 		}

@@ -402,7 +402,7 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 
 	public void OnPointerDown(PointerEventData eventData)
 	{
-		if (_interactable && eventData.button == PointerEventData.InputButton.Left && !UiManager.GetPanel<PlayBoard>().IsTempLocked)
+		if (_interactable && eventData.button == PointerEventData.InputButton.Left && !UiManager.GetPanel<PlayBoard>().IsTempLockedFromMinimize)
 		{
 			UltimateSkillButtonClicked();
 		}

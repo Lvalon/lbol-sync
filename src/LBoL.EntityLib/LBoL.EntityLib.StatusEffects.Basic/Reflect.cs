@@ -21,7 +21,7 @@ public sealed class Reflect : StatusEffect
 
 	private IEnumerable<BattleAction> OnDamageReceived(DamageEventArgs args)
 	{
-		if (args.Source != Owner && args.Source.IsAlive && args.DamageInfo.DamageType == DamageType.Attack && args.DamageInfo.Amount > 0f)
+		if (args.Source != Owner && args.Source.IsAlive && args.DamageInfo.DamageType == DamageType.Attack)
 		{
 			NotifyActivating();
 			yield return new DamageAction(Owner, args.Source, DamageInfo.Reaction(Level), Gun);

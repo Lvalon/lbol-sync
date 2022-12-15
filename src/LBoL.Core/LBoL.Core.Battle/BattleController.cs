@@ -305,18 +305,18 @@ public class BattleController
 
 	public IEnumerable<Card> EnumerateAllCards()
 	{
-		return _drawZone.Concat(_handZone).Concat(_playArea).Concat(_discardZone)
+		return _handZone.Concat(_playArea).Concat(_drawZone).Concat(_discardZone)
 			.Concat(_exileZone);
 	}
 
 	public IEnumerable<Card> EnumerateAllCardsButExile()
 	{
-		return _drawZone.Concat(_handZone).Concat(_playArea).Concat(_discardZone);
+		return _handZone.Concat(_playArea).Concat(_drawZone).Concat(_discardZone);
 	}
 
 	public IEnumerable<Card> EnumerateAllCardsButPlayArea()
 	{
-		return _drawZone.Concat(_handZone).Concat(_discardZone).Concat(_exileZone);
+		return _handZone.Concat(_drawZone).Concat(_discardZone).Concat(_exileZone);
 	}
 
 	internal BattleController(GameRunController gameRun, EnemyGroup enemyGroup, IEnumerable<Card> deck)

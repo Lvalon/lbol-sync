@@ -16,8 +16,28 @@ public sealed class PlayWithWater : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return new DrawManyCardAction(Value1);
+		if (Battle.BattleShouldEnd)
+		{
+			yield break;
+		}
 		List<Card> list = Battle.HandZone.ToList();
-		if (list.Count > 1)
+		if (IsUpgraded)
+		{
+			if (list.Count > 0)
+			{
+				SelectHandInteraction interaction = new SelectHandInteraction(0, 1, Battle.HandZone)
+				{
+					Source = this
+				};
+				yield return new InteractionAction(interaction);
+				Card card = interaction.SelectedCards.FirstOrDefault();
+				if (card != null)
+				{
+					yield return new DiscardAction(card);
+				}
+			}
+		}
+		else if (list.Count > 1)
 		{
 			SelectHandInteraction interaction = new SelectHandInteraction(1, 1, list)
 			{

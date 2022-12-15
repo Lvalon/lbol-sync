@@ -7,7 +7,6 @@ using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using JetBrains.Annotations;
 using LBoL.Base.Extensions;
-using LBoL.ConfigData;
 using LBoL.Core;
 using LBoL.Core.Adventures;
 using LBoL.Core.Cards;
@@ -56,7 +55,7 @@ public class VnPanel : UiPanel
 	{
 		private PortraitGroup _portraits;
 
-		public RawImage Image { get; }
+		public Image Image { get; }
 
 		public string Name { get; }
 
@@ -72,7 +71,7 @@ public class VnPanel : UiPanel
 			}
 		}
 
-		public ProtraitSlot(RawImage i, string n)
+		public ProtraitSlot(Image i, string n)
 		{
 			Image = i;
 			Name = n;
@@ -81,24 +80,19 @@ public class VnPanel : UiPanel
 		public void Load(string portraitName, string defaultSprite)
 		{
 			_portraits = PortraitGroup.Load(portraitName);
-			Image.texture = GetTexture(defaultSprite);
-			UnitModelConfig unitModelConfig = UnitModelConfig.AllConfig().FirstOrDefault((UnitModelConfig c) => c.Name == portraitName);
-			if (unitModelConfig != null)
-			{
-				Image.uvRect = new Rect(unitModelConfig.ChatPortraitXY, unitModelConfig.ChatPortraitWH);
-			}
-			IsActive = GetTexture(defaultSprite) != null;
+			Image.sprite = Get(defaultSprite);
+			IsActive = Get(defaultSprite) != null;
 		}
 
 		public void Release()
 		{
 			IsActive = false;
-			Image.texture = null;
+			Image.sprite = null;
 			_portraits?.Release();
 			_portraits = null;
 		}
 
-		public Texture GetTexture(string spriteName)
+		public Sprite Get(string spriteName)
 		{
 			return _portraits.Get(spriteName);
 		}
@@ -641,7 +635,7 @@ public class VnPanel : UiPanel
 		_commandHandler = RuntimeCommandHandler.Create(this);
 		foreach (Transform item in characterSlotRoot)
 		{
-			RawImage component = item.GetComponent<RawImage>();
+			Image component = item.GetComponent<Image>();
 			if ((bool)component)
 			{
 				ProtraitSlot protraitSlot = new ProtraitSlot(component, item.name);
@@ -852,7 +846,7 @@ public class VnPanel : UiPanel
 		{
 			Debug.LogError("[Dialog]: Cannot show character at slot '" + slotName + "': no such slot.");
 		}
-		value.Load(unit.Id, defaultSprite);
+		value?.Load(unit.Id, defaultSprite);
 	}
 
 	private IEnumerator HideCharacter(string slotName)
@@ -912,7 +906,7 @@ public class VnPanel : UiPanel
 			}
 			if (text2 != null)
 			{
-				value.Image.texture = value.GetTexture(text2);
+				value.Image.sprite = value.Get(text2);
 			}
 			value.Image.color = Color.white;
 		}
@@ -1088,7 +1082,7 @@ public class VnPanel : UiPanel
 		{
 			AdventureId = _currentAdventure.Id,
 			NodeName = jumpTargetNodeName,
-			StorageJson = _storage.Save(),
+			StorageYaml = _storage.Save(),
 			Slots = _advSlots.Select((AdvSlot slot) => slot.Save()).ToArray()
 		};
 	}
@@ -1669,14 +1663,14 @@ public class VnPanel : UiPanel
 
 	[RuntimeCommand("showPlayer", "")]
 	[UsedImplicitly]
-	public void ShowPlayer(string slotName, string defaultSprite = "normal")
+	public void ShowPlayer(string slotName, string defaultSprite = "默认")
 	{
 		ShowCharacter(slotName, GameRun.Player, defaultSprite);
 	}
 
 	[RuntimeCommand("showEnemy", "")]
 	[UsedImplicitly]
-	public void ShowEnemy(string slotName, string enemyId, string defaultSprite = "normal")
+	public void ShowEnemy(string slotName, string enemyId, string defaultSprite = "默认")
 	{
 		EnemyUnit unit = LBoL.Core.Library.CreateEnemyUnit(enemyId);
 		ShowCharacter(slotName, unit, defaultSprite);

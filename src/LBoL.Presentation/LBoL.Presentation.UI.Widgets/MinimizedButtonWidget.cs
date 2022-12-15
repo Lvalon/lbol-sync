@@ -31,13 +31,18 @@ public class MinimizedButtonWidget : CommonButtonWidget
 	public override void OnPointerClick(PointerEventData eventData)
 	{
 		base.OnPointerClick(eventData);
+		SwitchMinimized();
+	}
+
+	public void SwitchMinimized()
+	{
 		if (_isMinimized)
 		{
 			minimizedRoot.alpha = 1f;
 			minimizedRoot.blocksRaycasts = true;
 			tipText.SetActive(value: false);
 			icon.sprite = onSprite;
-			UiManager.GetPanel<PlayBoard>().IsTempLocked = false;
+			UiManager.GetPanel<PlayBoard>().IsTempLockedFromMinimize = false;
 			UiManager.GetPanel<VnPanel>().IsTempLocked = false;
 			UiManager.GetPanel<ShopPanel>().LockedByInteractionMinimized = false;
 			backIcon.DOFade(0f, 1f).From(1f).SetLoops(-1)
@@ -56,7 +61,7 @@ public class MinimizedButtonWidget : CommonButtonWidget
 			minimizedRoot.blocksRaycasts = false;
 			tipText.SetActive(value: true);
 			icon.sprite = offSprite;
-			UiManager.GetPanel<PlayBoard>().IsTempLocked = true;
+			UiManager.GetPanel<PlayBoard>().IsTempLockedFromMinimize = true;
 			UiManager.GetPanel<VnPanel>().IsTempLocked = true;
 			UiManager.GetPanel<ShopPanel>().LockedByInteractionMinimized = true;
 			icon.DOKill();
@@ -73,7 +78,7 @@ public class MinimizedButtonWidget : CommonButtonWidget
 		minimizedRoot.blocksRaycasts = true;
 		tipText.SetActive(value: false);
 		icon.sprite = onSprite;
-		UiManager.GetPanel<PlayBoard>().IsTempLocked = false;
+		UiManager.GetPanel<PlayBoard>().IsTempLockedFromMinimize = false;
 		UiManager.GetPanel<VnPanel>().IsTempLocked = false;
 		UiManager.GetPanel<ShopPanel>().LockedByInteractionMinimized = false;
 		backIcon.DOFade(0f, 1f).From(1f).SetLoops(-1)

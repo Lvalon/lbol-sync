@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Cysharp.Threading.Tasks;
+using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
@@ -66,6 +67,8 @@ public sealed class UiManager : MonoBehaviour
 
 	private InputAction[] _selectNs;
 
+	private SortedDictionary<ManaColor, InputAction> _poolColor;
+
 	private InputAction _useUs;
 
 	private InputAction _endTurn;
@@ -79,6 +82,8 @@ public sealed class UiManager : MonoBehaviour
 	private InputAction _toggleExileZone;
 
 	private InputAction _toggleMap;
+
+	private InputAction _toogleMinimize;
 
 	private InputAction _skipDialogAction;
 
@@ -173,6 +178,11 @@ public sealed class UiManager : MonoBehaviour
 		_shortcutsMap.Enable();
 		_selectNs = (from num in Enumerable.Range(1, 10)
 			select _shortcutsMap["Select" + num]).ToArray();
+		_poolColor = new SortedDictionary<ManaColor, InputAction>();
+		foreach (ManaColor item in ManaColors.WUBRGCP)
+		{
+			_poolColor.Add(item, _shortcutsMap["Pool" + item.ToShortName()]);
+		}
 		_useUs = _shortcutsMap["UseUs"];
 		_endTurn = _shortcutsMap["EndTurn"];
 		_toggleBaseDeck = _shortcutsMap["ToggleBaseDeck"];
@@ -180,6 +190,7 @@ public sealed class UiManager : MonoBehaviour
 		_toggleDiscardZone = _shortcutsMap["ToggleDiscardZone"];
 		_toggleExileZone = _shortcutsMap["ToggleExileZone"];
 		_toggleMap = _shortcutsMap["ToggleMap"];
+		_toogleMinimize = _shortcutsMap["ToggleMinimize"];
 		_skipDialogAction = _shortcutsMap["SkipDialog"];
 		_showEnemyMoveOrder = _shortcutsMap["ShowEnemyMoveOrder"];
 		_skipDialogAction.performed += (InputAction.CallbackContext ctx) =>
@@ -198,12 +209,20 @@ public sealed class UiManager : MonoBehaviour
 		{
 			TryGetInputHandler(ctx, disableIfKeyboardDisabled: true)?.EndShowEnemyMoveOrder();
 		};
-		foreach (var item in _selectNs.WithIndices())
+		foreach (var item2 in _selectNs.WithIndices())
 		{
-			var (i, _) = item;
-			item.elem.performed += (InputAction.CallbackContext ctx) =>
+			var (i, _) = item2;
+			item2.elem.performed += (InputAction.CallbackContext ctx) =>
 			{
 				TryGetInputHandler(ctx, disableIfKeyboardDisabled: true)?.OnSelect(i);
+			};
+		}
+		foreach (KeyValuePair<ManaColor, InputAction> item3 in _poolColor)
+		{
+			var (c, inputAction5) = item3;
+			inputAction5.performed += (InputAction.CallbackContext ctx) =>
+			{
+				TryGetInputHandler(ctx, disableIfKeyboardDisabled: true)?.OnPoolMana(c);
 			};
 		}
 		_useUs.performed += (InputAction.CallbackContext ctx) =>
@@ -234,21 +253,30 @@ public sealed class UiManager : MonoBehaviour
 		{
 			TryGetInputHandler(ctx, disableIfKeyboardDisabled: true)?.OnToggleMap();
 		};
+		_toogleMinimize.performed += (InputAction.CallbackContext ctx) =>
+		{
+			TryGetInputHandler(ctx, disableIfKeyboardDisabled: true)?.OnToggleMinimize();
+		};
 	}
 
 	public static IEnumerable<ActionMapping> EnumerateRebindableActions()
 	{
 		UiManager instance = Instance;
-		int i = 0;
-		while (i < instance._selectNs.Length)
+		foreach (var (num, inputAction) in instance._selectNs.WithIndices())
 		{
 			yield return new ActionMapping
 			{
-				Id = "Select" + (i + 1),
-				InputAction = _instance._selectNs.TryGetValue(i)
+				Id = "Select" + (num + 1),
+				InputAction = inputAction
 			};
-			int num = i + 1;
-			i = num;
+		}
+		foreach (var (color, inputAction3) in instance._poolColor)
+		{
+			yield return new ActionMapping
+			{
+				Id = "Pool" + color.ToShortName(),
+				InputAction = inputAction3
+			};
 		}
 		yield return new ActionMapping
 		{

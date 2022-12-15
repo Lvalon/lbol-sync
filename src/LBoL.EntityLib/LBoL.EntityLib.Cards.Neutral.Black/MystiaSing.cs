@@ -18,6 +18,7 @@ public sealed class MystiaSing : Card
 		{
 			yield return item;
 		}
-		yield return new GainPowerAction(Value2);
+		yield return new GainPowerAction(Value1);
+		yield return new AddCardsToDiscardAction(Library.CreateCards<Shadow>(Value2));
 	}
 }

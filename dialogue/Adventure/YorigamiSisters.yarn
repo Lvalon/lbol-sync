@@ -31,7 +31,7 @@ title: Main
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
-    【Invalid】Insufficient <sprite="Point" name="Gold">. #line:0af9f64
+    [Invalid] Insufficient <sprite="Point" name="Gold">. #line:0af9f64
 <<endif>>
 -> {$option1} #line:0f92fba
     <<crossfadeAdventureImage "3" 0.2>>
@@ -75,7 +75,7 @@ title: Main
             <<lEnemyName Jyoon>>
             "Here you go~" #line:0ddd9ed
         <<endif>>
-    -> [I'm Broke] Gain Misfortune：|{getCardName($buyPeace)}|. #line:08ee578
+    -> [I'm Broke] Gain Misfortune: |{getCardName($buyPeace)}|. #line:08ee578
         <<if getPlayerId() == "Reimu">>
             <<lPlayerName>>
             "Stay away from me...!" #line:08987d4

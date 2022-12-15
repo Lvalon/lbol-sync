@@ -29,7 +29,7 @@ public sealed class BaitianCard : Card
 		Card card = ((SelectCardInteraction)precondition)?.SelectedCards.FirstOrDefault();
 		if (card != null)
 		{
-			yield return new MoveCardToDrawZoneAction(card, (!IsUpgraded) ? DrawZoneTarget.Random : DrawZoneTarget.Top);
+			yield return new MoveCardToDrawZoneAction(card, DrawZoneTarget.Top);
 		}
 	}
 }

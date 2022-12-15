@@ -72,6 +72,21 @@ public class SelectBaseManaPanel : UiPanel<SelectBaseManaPayload>
 		GameRun.InteractionViewer.Unregister<SelectBaseManaInteraction>(ViewSelectBaseMana);
 	}
 
+	public bool SwitchMinimized()
+	{
+		if (!IsVisible)
+		{
+			return false;
+		}
+		CanvasGroup component = GetComponent<CanvasGroup>();
+		if (!component || !component.interactable)
+		{
+			return false;
+		}
+		minimizedButton.SwitchMinimized();
+		return true;
+	}
+
 	protected override void OnShowing(SelectBaseManaPayload payload)
 	{
 		minimizedButton.Init();
