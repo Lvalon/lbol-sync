@@ -394,8 +394,8 @@ KnifeBounce:
     \ other='% Throwing Knives'}| to the hand."
   Name: Bouncing Knives
 Lijian:
-  Description: "Gain {Value1} |Graze|.\nDeal {Damage} damage.\n|When drawn:| This\
-    \ card costs {Mana} less this combat."
+  Description: "Deal {Damage} damage.\n|When drawn:| This card costs {Mana} less this\
+    \ combat."
 
   Name: Sight of Distant Blade
 Dejavu:
@@ -439,7 +439,7 @@ TimeAuraAttack:
   Name: Time Magic
 AttackMagic:
   Description: "Deal {Damage} damage.\nDraw {Value1:plural one='% card' other='% cards'}.\n\
-    Discard {Value2:plural one='% card' other='% cards'}."
+    Add {Value2} |Throwing Kni{Value2: one='fe' other='ves'}| to the hand."
 
   Name: Trick Bullets
 SakuyaTwiceAttack:
@@ -559,6 +559,8 @@ RingoJinghua:
     Gain {Value2} <sprite="Point" name="Power">.
   FlavorText: The operation was named "Land Instrumentality Project"
 
+  UpgradedDescription: "|Exile| up to {Value1} cards from the hand, draw pile, and\
+    \ discard pile.\nGain {Value2} <sprite=\"Point\" name=\"Power\">."
 ShenziUpgradeAll:
   Name: Apotheosis
   Description: '|Upgrade| all cards until the end of combat.'
@@ -709,9 +711,9 @@ LightSpeed:
   Description: "Deal {Damage} damage.\nIf a card was discarded this turn, gain {Mana}."
   Name: C. Ricochet
 PrivateVision:
-  Description: "Deal {Damage} damage {Value1} times.\nGain |Reflection| equal to the\
-    \ amount of unblocked damage dealt this way."
-  Name: Dual Vanish
+  Description: "Discard a card.\nGain {Value1} |Graze|."
+  Name: Private Vision
+  UpgradedDescription: "Discard a card.\nGain {Value1} |Graze|.\nGain {Value2} |Reflect|."
 FakeTimeline:
   Description: "Gain {Block} |Block|.\nDeal {Damage} damage to each enemy.\nGain {Value1}\
     \ |Time Pulse|."
@@ -747,8 +749,8 @@ SpecialClock:
     hand. Draw that many cards.
   Name: Maid's Trick
 DropToKnife:
-  Description: Discard each card without |Retain| from the hand. Add that many |Throwing
-    Knives| to the hand.
+  Description: "Discard up to {Value1} card{Value1:plural one='' other='s'} from the\
+    \ hand.\nAdd that many |Throwing Knives| to the hand."
   Name: Fortress of Silver
 ExileMagic:
   Description: "|Exile| up to {Value1:plural one='% card' other='% cards'} in the\
@@ -943,9 +945,8 @@ MarisaEat:
   ExtraDescription1: "Gain {Value1} |Concentration|.\n|d:Debut: Gain {Value2} life.|"
 ExilePotion:
   Name: Waste Utilization
-  Description: "|Exile| up to {Value1} |Misfortune| or Status {Value1:plural one='card'\
-    \ other='cards'} from the draw pile. Add that many |Unstable Potions| to the discard\
-    \ pile."
+  Description: "Choose up to {Value1} cards from the hand, draw pile and discard pile.\
+    \ |Exile| them and add that many |Unstable Potions| to the discard pile."
 WizardStudy:
   Description: "Gain {Value1} |Firepower| and |Spirit|.\nThe first card played each\
     \ turn costs {Mana} more to play."
@@ -1034,8 +1035,9 @@ RumiaBlock:
   Description: "Gain {Block} |Block|.\nAdd a |Shadow| to the hand."
   Name: Shade
 MystiaSing:
-  Description: "Apply {Value1} |Temporary Firepower Down| to each enemy.\nGain {Value2}\
-    \ <sprite=\"Point\" name=\"Power\">."
+  Description: "Apply {Value1} |Temporary Firepower Down| to each enemy.\nGain {Value1}\
+    \ <sprite=\"Point\" name=\"Power\">.\nAdd {Value2} |Shadow{Value2:plural one=''\
+    \ other='s'}| to the discard pile."
   Name: Song of the Night Sparrow
 BlackHorseZui:
   Description: "Lose {Value1} life.\nDeal {Damage} damage to each enemy {Value2:plural\
@@ -1074,8 +1076,8 @@ SeeFengshui:
     \ |Defense| card is sent to the discard pile this way, gain {Value2} |Block|."
   Name: Feng Shui Manipulation
 YukariAttack:
-  Description: "Deal {Damage} damage.\nAt the end of the turn, if {PlayerName}'s life\
-    \ total changed during the turn, return this card from the discard pile to the\
+  Description: "Deal {Damage} damage.\nAt the end of {PlayerName}'s turn, if their\
+    \ life total changed that turn, return this card from the discard pile to the\
     \ hand. It |temporarily costs| {Mana}."
   Name: Boundary of Life and Death
 HuaBlock:
@@ -1116,7 +1118,7 @@ RemiliaBat:
   Name: Bat Incarnation
 HuiyinAttack:
   Description: "Deal {Damage} damage.\nDiscard up to {Value1:plural one='% card' other='%\
-    \ cards'}."
+    \ cards'}, then draw that many cards."
   Name: Mito no Mitsukuni
 ReadBook:
   Description: "Gain {Block} |Block|.\n|Debut:| Choose 1 of {Value1} blue and/or white\
@@ -1177,11 +1179,10 @@ HuashanDefense:
 ZhenmiaowanAttack:
   Description: "Deal {Damage} damage.\n|Skill| cards cost {Mana} less this turn."
   Name: Descendent of the Inchlings
-  UpgradedDescription: "Deal {Damage} damage.\n|Skill| and |Defense| cards cost {Mana}\
-    \ less this turn."
+  UpgradedDescription: "Deal {Damage} damage.\nCards cost {Mana} less this turn."
 BaitianCard:
   Description: "Gain {Block} |Block|.\nReturn a card from the discard pile to the\
-    \ draw pile."
+    \ top of the draw pile."
   Name: Transmigration of Hieda
 NueExile:
   Description: "|Exile| a card from the hand.\nAdd a random card to the hand. It |temporarily\
@@ -1318,8 +1319,9 @@ YukariBox:
     Shuffle the discard pile into the draw pile."
   Name: '"Gifts" Given'
 HuiyinRetain:
-  Description: "Gain {Block} |Block|.\nReturn up to {Value1:plural one='% card' other='%\
-    \ cards'} from the discard pile to the hand. |Retain| them this turn."
+  Description: "Return up to {Value1:plural one='% card' other='% cards'} from the\
+    \ discard pile to the hand. |Retain| them this turn.\nEnd the turn. Then, {PlayerName}\
+    \ takes an additional turn.\n|Time Limit| {Mana}"
   Name: Ichijou Returning Bridge
 XiaosanReflect:
   Description: "Gain {Shield} |Barrier|.\nGain {Value1} |Reflection|."
@@ -1555,14 +1557,12 @@ ReverseJiejie:
   Name: Reverse Boundary
   Description: Whenever {PlayerName} loses a buff, gain {Value1} |Barrier|.
 MedicineGarden:
-  Name: Suzuran Garden
-  Description: "|d:This card is currently in development.\nPlease check back in a\
-    \ future update!|"
+  Name: Melancholic Garden
+  Description: "Each enemy gains {Value1} life.\nApply {Value1} |Poison| to each enemy."
 YachieDefend:
   Name: Tortoiseshell Hell
   Description: "Prevent the next {Value1:plural one='% time' other='% times'} {PlayerName}\
-    \ would lose life.\nIf the source is an enemy, that enemy loses that much life\
-    \ instead."
+    \ would lose life.\nIf that life loss was from an enemy, they lose that much life."
 PaluxiCurse:
   Name: Grudge Returning
   Description: "Deal {Damage} damage.\nApply {Value1} |Weak| and |Vulnerable|.\nAdd\
@@ -1573,15 +1573,15 @@ TodayYesterday:
   Description: "Whenever {PlayerName} |Grazes| an attack, gain {Value1} |Firepower|.\n\
     Gain {Value2} |Graze|."
 LigeluCard:
-  Name: Glowing Night
-  Description: "|d:This card is currently in development.\nPlease check back in a\
-    \ future update!|"
+  Name: Luminescent Night
+  Description: "Gain {Block} |Block|.\nGain {Value1} <sprite=\"Point\" name=\"Power\"\
+    >."
 YuyukoSing:
-  Name: Song of Distant Shore
-  Description: "Deal {Damage} damage.\nThis card can be |Upgdraded| any number of\
-    \ times."
+  Name: Butterfly's Wingbeats
+  Description: "Deal {Damage} damage.\nThis card can be |Upgraded| any number of times."
 DangerousMagician:
-  Description: Whenever a |Throwing Knife| is used, gain {Value1} |Time Pulse|.
+  Description: "Whenever a |Throwing Knife| is used, gain {Value1} |Time Pulse|.\n\
+    Add {Value2} |Throwing Kni{Value2:plural one='fe' other='ves'}| to the draw pile."
   Name: Dangerous Illusionist
 ToolFirstAid:
   Description: "Remove all debuffs from {PlayerName}.\nGain {Value1} life.\n|Limited【{DeckCounter}】|"
@@ -1604,7 +1604,7 @@ FindCollection:
     to the hand. It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.
   Name: Remote Support
 ChunseXiaojing:
-  Description: Add {Value1} |Newborn| to the hand.
+  Description: "Gain {Mana}.\nDraw {Value1} card{Value1:plural one='' other='s'}."
   Name: Spring-Colored Path
 QiqingYishi:
   UpgradedDescription: Add a |Rainbow| and a |Radiance| to the hand.
@@ -1626,9 +1626,6 @@ RedMogu:
 JungleMaster:
   Description: "Gain {Block} |Block|.\n|At the start of combat:| Gain {Value1} |Barrier|."
   Name: Forest Dwellers
-Reborn:
-  Description: "Discard the leftmost card in the hand.\nDraw a card."
-  Name: Newborn
 CollectionDefense:
   UpgradedNonbattleDescription: Gain |Barrier| equal to the number of cards in the
     draw pile.
@@ -1652,21 +1649,50 @@ ZoufangWater:
   Name: Suwa Clear Water
 RuowujiCard:
   Name: Waves of Reversed Scale
-  Description: "|d:This card is currently in development.\nPlease check back in a\
-    \ future update!|"
+  Description: "Deal {Damage} damage to each enemy.\n|For each sprite=\"ManaSprite\"\
+    \ name=\"U\"><sprite=\"ManaSprite\" name=\"U\"> spent:| Gain <sprite=\"ManaSprite\"\
+    \ name=\"G\">.\n|For each <sprite=\"ManaSprite\" name=\"G\"><sprite=\"ManaSprite\"\
+    \ name=\"G\"> spent:| Gain <sprite=\"ManaSprite\" name=\"U\">."
 JunkoNightmare:
   Name: Shivering Nightmare
   Description: "|d:This card is currently in development.\nPlease check back in a\
     \ future update!|"
 MorphDog:
   Description: Gain {Value1} |Firepower|.
-DizangLove:
-  Description: At the end of combat, gain {Value1} life.
 QianGui:
-  Description: "Deal {Damage} damage.\nGain {Value1} |Temporary Spirit|."
-QiuSeed:
-  Description: Add a |Vitality| with |Replenish| to the top of the draw pile.
+  Description: "Deal {Damage} damage.\n|Debut:| Gain {Value1} |Graze|."
+  ExtraDescription1: "Deal {Damage} damage.\n|d:Debut: Gain {Value1} Graze.|"
 MorphBird:
   Description: Gain {Value1} |Graze|.
 MorphFrog:
   Description: Gain {Value1} maximum life.
+DanmuJade:
+  Name: Rainbow Danmaku Dupion
+  Description: "Deal {Damage} damage to each enemy.\nAdd {Value1} |Rainbow{Value1:plural\
+    \ one='' other='s'}| to the hand.\n|For each {Mana} spent:| Gain {Value2} |Firepower|\
+    \ and |Spirit|."
+JingyeGraze:
+  Name: Frantic Falling Leaves
+  Description: "Gain {Value1} |Graze|.\nGain {Value2} |Temporary Firepower| for each\
+    \ |Graze| {PlayerName} has."
+RangziSeed:
+  Description: Add a |Vitality| to the top of the draw pile. It has |Replenish|.
+  UpgradedDescription: Add a |Rainbow| to the top of the draw pile. It has |Replenish|.
+  Name: Autumnal Harvest
+RangziFanshu:
+  Description: At the end of combat, gain {Value1} life.
+  Name: Sweet Sweet Potato
+LilyChun:
+  Description: Add {Value1} random card{Value1:plural one='' other='s'} that {Value1:plural
+    one='has' other='have'} a total cost of 1 to the hand. {Value1:plural one='It
+    has' other='They have'} |Exile| and |Ethereal|.
+  UpgradedDescription: Add {Value1} random card{Value1:plural one='' other='s'} that
+    {Value1:plural one='has' other='have'} a total cost of 1 to the hand. {Value1:plural
+    one='It |temporarily costs|' other='They |temporarily cost|'} {Mana} and {Value1:plural
+    one='has' other='have'} |Exile| and |Ethereal|.
+  Name: It's Spring!
+SkyWater:
+  Description: "Draw {Value1} card{Value1:plural one='' other='s'}.\nAt the end of\
+    \ {PlayerName}'s turn, gain {Value2} |Block| for each card discarded while ending\
+    \ the turn."
+  Name: Heavenly Water Miracle

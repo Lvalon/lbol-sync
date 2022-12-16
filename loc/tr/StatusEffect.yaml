@@ -42,7 +42,7 @@ Fragil:
   Name: Kırılgan
   Description: "{PlayerName} {Duration:plural one='turun sonuna kadar' other='sıradaki\
     \ % tur'} kart etkilerinden %{Value} daha az |Blok| ve |Bariyer| edinir."
-  Brief: '{PlayerName} kartlardan %{Value} daha az |Blok| ve |Bariyer| edinir.'
+  Brief: '{PlayerName:sg} kartlardan |Blok| ve |Bariyer| edinişi %{Value} azalır.'
 Weak:
   Name: Zayıf
   Description: "{OwnerName:sg} saldırıları {Duration:plural one='turun sonuna kadar'\
@@ -108,18 +108,18 @@ Vulnerable:
   Brief: '{OwnerName} saldırılardan %{Value} daha fazla hasar alır.'
   Name: Savunmasız
 LockedOn:
-  Description: "{OwnerName} saldırılardan fazladan {Level} hasar alır.\nHer turun\
+  Description: "{OwnerName:sg} saldırılardan aldığı hasar {Level} artar.\nHer turun\
     \ başlangıcında 1 |Kenetlenme| kaybedersin."
   Brief: "{OwnerName} saldırılardan daha fazla hasar alır.\nHer turun başlangıcında\
-    \ 1 |Kenetlenme| kaybet."
+    \ 1 |Kenetlenme| kaybedersin."
   Name: Kenetlenme
 Graze:
   Description: "{OwnerName} sıradaki {Level:plural one='saldırıdan' other='% saldırıdan'}\
     \ hasar almaz.\nSaldırıldığında veya sıradaki turun başlangıcında 1 |Sıyrılma|\
-    \ kaybet."
+    \ kaybedersin."
   Name: Sıyrılma
   Brief: "{OwnerName} saldırılardan hasar almaz.\nSaldırıldığında veya her turun başlangıcında\
-    \ 1 |Sıyrılma| kaybet."
+    \ 1 |Sıyrılma| kaybedersin."
 ExtraTurn:
   Description: "{OwnerName} bu turun bitişinde {Level:plural one='% ekstra tur' other='%\
     \ ekstra tur'} daha oynayacak."
@@ -137,8 +137,8 @@ Invincible:
   Brief: "{OwnerName} tek seferde 1'den daha fazla sağlık kaybedemez."
 SolarSystemSe:
   Name: Orerry'nin Güneşi
-  Description: '{PlayerName:sg} turu başladığında, {Level} |Hücum| elde eder.'
-  Brief: '{PlayerName:sg} turu başladığında, biraz |Hücum| elde eder.'
+  Description: '{PlayerName:sg} turu başladığında, {Level} |Enerji| elde eder.'
+  Brief: '{PlayerName:sg} turu başladığında, bir miktar |Enerji| elde eder.'
 LearnAstrologySe:
   Description: "{PlayerName:sg} turu başladığında, elinde {Level:plural one='0' other='%'den\
     \ az'} |Astroloji| bulunuyorsa, ele {Level:plural one='bir |Astroloji|' other='%\
@@ -151,10 +151,10 @@ SenluoJiejieSe:
   Description: Sıradaki turun başlangıcında, |Bariyer|i patlat.
   Brief: Sıradaki turun başlangıcında, |Bariyer|i patlat.
 Charging:
-  Name: Hücum
-  Description: '{PlayerName:sg} ne zaman {TriggerLevel} veya fazlası |Hücum|u varsa,
+  Name: Enerji
+  Description: '{PlayerName:sg} ne zaman {TriggerLevel} veya fazlası |Enerji|si varsa,
     kendisi |Patlama|ya girer.'
-  Brief: '{PlayerName:sg} ne zaman {TriggerLevel} veya fazlası |Hücum|u varsa, kendisi
+  Brief: '{PlayerName:sg} {TriggerLevel} veya fazla |Enerji|si olduğunda, kendisi
     |Patlama|ya girer.'
 Burst:
   Name: Patlama
@@ -165,8 +165,8 @@ Burst:
 Concentration:
   Name: Konsantre
   Description: Sonraki {Level:plural one='' other='% '}|Aşırı| efekt{Level:plural
-    one='ini' other='lerini'} çalıştırmak için |Hücum| harcanması gerekmez.
-  Brief: Sıradaki bir veya daha fazla |Aşırı| efektlerini çalıştırmak için |Hücum|
+    one='ini' other='lerini'} çalıştırmak için |Enerji| harcanması gerekmez.
+  Brief: Sıradaki bir veya daha fazla |Aşırı| efektlerini çalıştırmak için |Enerji|
     harcanması gerekmez.
 BurstUpgrade:
   Name: Tüm Gücünle
@@ -230,13 +230,13 @@ PhoneBillSe:
     \" name=\\\"Gold\\\"> toplar.\nYenildiğinde {Count} <sprite=\\\"Point\\\" name=\\\
     \"Gold\\\"> düşürür."
 DroneBlock:
-  Brief: '{OwnerName:sg} turu sonlandığında, Biraz |Blok| elde eder.'
+  Brief: '{OwnerName:sg} turu sonlandığında, bir miktar |Blok| edinir.'
   Name: Defans Mekanizimi
-  Description: '{OwnerName:sg} turu sonlandığında, {Level} |Blok| elde eder.'
+  Description: '{OwnerName:sg} turu sonlandığında, {Level} |Blok| edinir.'
 Servant:
-  Name: Çağılmış
-  Description: "Çağıran kişi yenildiğinde, çağırılan her şeyde yenilir.\nÖlüm efektlerini\
-    \ çalıştırmaz."
+  Name: Çağırma
+  Description: "Çağıranın yenilmesi çağırılanların da yenilmesine sebep olur.\nÖlüm\
+    \ efektlerini çalıştırmaz."
 DeathExplodeNotCount:
   Name: İntikam Mermisi
   Description: "{OwnerName} yenildiğinde, {PlayerName} {Level} hasar yer.\nEğer Patlarsa\
@@ -246,7 +246,7 @@ DeathExplodeCount:
   Description: "{OwnerName} yenildiğinde, {PlayerName} {Level} hasar yer.\n{Count}\
     \ tur sonra patlayarak verilen hasarı iki katına çıkarır."
 Drowning:
-  Name: Boğulmak
+  Name: Boğulma
   Description: '{OwnerName:sg} turu sonlandığında, {Level} hasar yer.'
 LoveGirlDamageReduce:
   Name: Ayrılmayan Pişmanlıklar
@@ -258,31 +258,33 @@ LoveGirlDamageIncrease:
     alır.'
 AbsorbSpirit:
   Name: Mavi Küre
-  Description: '{OwnerName:sg} turu sonlandığında, {Level} |Ruh| elde eder.'
+  Description: '{OwnerName:sg} turunun sonunda {Level} |Ruh| elde eder.'
 Lunatic:
-  Name: Çılgınlık
-  Description: "Herkesin üzerine büyülü bir ışık parlar. Çılgınlığa sürülmüş, {OwnerName:sg}\
-    \ hareketleri güçlenmiştir.\n{PlayerName:sg} sıradaki turunun başlangıcında {Mana}\
-    \ elde et."
+  Name: Delilik
+  Description: "Herkesin üstünde fevkalade bir aydınlık parıldar. Deliliğe sürüklenmiş\
+    \ olan {OwnerName:sg} hareketleri güçlenir.\n{PlayerName:sg} turunun başlangıcında\
+    \ {Mana} elde et."
 WindGirl:
-  Name: Rüzgarların Tanrıçası
+  Name: Rüzgarların Kızı
   Description: '{OwnerName:sg} turu sonlandığında, |Sıyrılma|sı {Level} olana kadar
     yenilenir.'
 FirepowerIsJustice:
   Name: Kudretli Haklıdır!
-  Description: '{OwnerName:sg} |Ateşgücü|sü asla {PlayerName:s}kinden az olmaz.'
+  Description: '{OwnerName:sg} kendi |Ateşgücü| asla {PlayerName:sl}n az olmaz.'
 PrivateSquare:
-  Name: Gümüş Kilitlenmesi
-  Description: "Oynanmış her {Limit} kart için, {OwnerName} {PlayerName:sd} {Level}\
+  Name: Gümüş Kısıtlama
+  Description: "{OwnerName} {PlayerName:sd} oynanmış her {Limit} kart için {Level}\
     \ hasar verir.\n{Count} kart kaldı."
 AmuletForCard:
   Name: Egzorsizm
+  Brief: Eklenecek sıradaki durum kartlarını engelleyip |Sürgün| et.
+  Description: Eklenecek sıradaki {Level} durum kartını engelleyip |Sürgün| et.
 CantDrawThisTurn:
-  Name: Çekme Anlaşması
+  Name: Çekme Engeli
   Description: Turun sonuna kadar kart çekilemez.
   Brief: Turun sonuna kadar kart çekilemez.
 CantDrawNextTurn:
-  Name: Sıradaki Tur Çekme Anlaşması
+  Name: Sıradaki Tur Çekme Engeli
   Description: Sıradaki tur kart çekme fazından sonra kart çekilemez.
   Brief: Sıradaki tur kart çekme fazından sonra kart çekilemez.
 NoAttackDamageNextTurn:
@@ -297,3 +299,197 @@ TimeIsLimited:
   Name: Zaman Limiti
   Description: Düşmanların sıradaki turuna kadar, kart oynamak daha fazla {Mana} ister.
   Brief: Düşmanların sıradaki turuna kadar, kart oynamak daha fazla mana ister.
+GuangxueMicai:
+  Name: Optik Kamuflaj
+  Description: "{OwnerName:sg} aldığı hasar {Duration:plural one='turun sonuna kadar'\
+    \ other='sıradaki % tur'} yarıya iner."
+  Brief: '{OwnerName} saldırılardan hasarın yarısını alır.'
+MaoyuBlock:
+  Name: Tüylü
+  Description: '{OwnerName} saldırıldığında {Level} |Blok| edinir.'
+DeathVulnerable:
+  Name: Akça Ölüm
+  Description: '{OwnerName} yenildiğinde {PlayerName} {Level} tur |Savunmasız| kalır.'
+AbsorbPower:
+  Name: Kırmızı Orb
+  Description: '{OwnerName:sg} turunun sonunda {Level} |Ateşgücü| edin.'
+LunaticTorch:
+  Name: Divane Meşale
+  Description: '{OwnerName:sg} meşalesi acayip bir ışık ile parıldar, her düşman |Deliliğe|'
+Interview:
+  Description: '{OwnerName} olay yerinde vaka hakkında soruşturma yürütmekte.'
+  Name: Süregiden Görüşme
+InterviewDone:
+  Name: Tamamlanmış Görüşme
+  Description: "{OwnerName} vakanın gerçeklerini bir araya getirdi! \nBunbunmaru gazetesinde\
+    \ özel sayı yayınlayacak."
+RinSummon:
+  Name: Ruhsal Diriliş
+  Description: "{OwnerName} {Level} Hıçlı Ruhu canlandırabilir.\nHer {Limit} tur başı\
+    \ yeni bir tane eklenir."
+RinAura:
+  Name: Coşkun Alev
+  Description: '{OwnerName} tarafından çağırılmış Hıçlı Ruhlar intikam mermileri ile
+    {Level} hasar verirler.'
+Fengyin:
+  Name: Mühürlenme
+  Description: "{PlayerName} {Duration:plural one='turun sonuna kadar' other= 'sıradaki\
+    \ % tur'} saldırı kartları kullanamaz."
+Emi:
+  Name: Elektromanyetik Müdahale
+  Description: "{OwnerName} {Duration:plural one='turun sonuna kadar' other='sıradaki\
+    \ % tur'} hareket edemez."
+TurnStartPurify:
+  Name: Sıradaki Tur Saflaştırma
+PerfectServantWSe:
+  Name: Mükemmel Hizmetçi
+  Description: '{OwnerName:sg} gelecek kart çekme aşamasından sonra, elindeki tüm
+    kartlar |geçici olarak| daha az {Anys} ister.'
+  ExtraDescription: '{OwnerName:sg} gelecek kart çekme aşamasından sonra, elindeki
+    tüm kartlar |geçici olarak| {Level} rastgele mana daha az ister.'
+  Brief: Sıradaki tur kart çektikten sonra, elindeki her kartın |geçici olarak bedeli|
+    azalır.
+  ExtraDescription2: '{OwnerName:sg} gelecek kart çekme aşamasından sonra, elindeki
+    tüm kartlar |geçici olarak| {Level} rastgele mana daha az ister.'
+EvilMaidSe:
+  Brief: Gelecek bir kaç tur boyunca verilen hasar ikiye katlanır.
+  Name: Şeytanın Hizmetkarı
+  Description: "{OwnerName:sg} saldırıları {Level:plural one='turun sonuna kadar'\
+    \ other='% tur boyunca'} iki katı daha fazla hasar verir."
+MihuanJackSe:
+  Description: '{PlayerName:sg} turu başladığında, {Level} |Zaman Titreşimi| elde
+    eder.'
+  Brief: '{PlayerName:sg} turu başladığında, |Zaman Titreşimi| elde eder.'
+StopTimeSe:
+  Brief: '{PlayerName:sg} turu sonlandığında, harcanmamış bazı rastgele manayı kaybetmek
+    yerine sakla.'
+  Name: Donmuş Zaman
+  Description: '{PlayerName:sg} turu sonlandığında, harcanmamış {Level} tane rastgele
+    manayı kaybetmek yerine sakla.'
+SakuyaKillerSe:
+  Brief: '{PlayerName:sg} turu sonlandığında veya ne zaman bir düşman yenilirse, desteye
+    |Fırlatma Bıçağı| ekle'
+  Name: Sisteki Yırtıcı
+  Description: '{PlayerName:sg} turu sonlandığında veya ne zaman bir düşman yenilirse,
+    desteye |% Fırlatma Bıçağı| ekle'
+SpecialClockSe:
+  Description: "{PlayerName:sg} turu başladığında, elinden {Level:plural one='bir\
+    \ kartı' other='%'e kadar kart'} seçip ıskarta edebilir, ve o kadar kart çekebilirsin."
+  Name: Özel Kronometre
+  Brief: '{PlayerName:sg} turu başladığında, elindeki bazı kartları seçip, onları
+    ıskartlayın ve o kadar kart seçin'
+LoseSpiritSe:
+  Description: '{PlayerName:sg} turu başladığında, {Level} |Ruh| kaybet.'
+  Brief: '{PlayerName:sg} turu başladığında, biraz |Ruh| kaybet.'
+SeeFengshuiSe:
+  Description: "{PlayerName:sg} turu başladığında, {Scry} |Kehanet|le.\nBu yöntem\
+    \ ile ne zaman bir |Defans| kartı ıskarta edilirse, {Block} |Blok| elde et."
+  Name: Feng Shui Manipülasyonu
+  Brief: "{PlayerName:sg} turu başladığında, |Kehanet|le.\nBu yöntem ile ne zaman\
+    \ bir |Defans| kartı ıskarta edilirse, |Blok| elde et."
+YonglinCardSe:
+  Description: "{PlayerName} turdaki ilk kartı oynadığında, eline oynanan kartın {Level:plural\
+    \ one='kopyasını' other='% tane kopyasını'} ekle.\nKopyaları |geçici olarak| {Mana}\
+    \ ister ve Kopyalarda |Sürgün| ve |Eterik| vardır."
+  Name: Münzevi Büyücü
+  Brief: "{PlayerName} turdaki ilk kartı oynadığında, eline oynanan kartın kopyalarını\
+    \ ekle.\nKopyaları |geçici olarak| {Mana} ister ve Kopyalarda |Sürgün| ve |Eterik|\
+    \ vardır."
+GrimoireStudySe:
+  Description: '{OwnerName:sg} turu sonlandığında, ele |Gökkuşağı| ekle'
+  Brief: '{OwnerName:sg} turu sonlandığında, ele |Gökkuşağı| ekle'
+BailianBlackSe:
+  Description: Saldırı veya yetenek olmayan tüm kartlar bedeli {Mana} olur ve |Sürgün|
+    elde ederler.
+  Name: Karanlığı Kucakla
+  Brief: Saldırı veya yetenek olmayan tüm kartlar bedeli {Mana} olur ve |Sürgün| elde
+    ederler.
+MeihongFireSe:
+  Brief: '{PlayerName:sg} turu sonlandığında ve ne zaman bir |Şanssızlık| veya Durum
+    kartı çekildiğinde, her düşmana hasar ver.'
+  Name: Ayrım Yapmayan Tutuşma
+  Description: '{PlayerName:sg} turu sonlandığında ve ne zaman bir |Şanssızlık| veya
+    Durum kartı çekildiğinde, her düşmana {Level} hasar ver.'
+MeihongPowerSe:
+  Brief: "{PlayerName:sg} turu başladığında, |Ateşgücü| elde et.\nSavaşın sonunda,\
+    \ eğer {PlayerName:sg} sağlığı yarıdan az ise, sağlık elde et."
+  Name: Ebedi Alev
+  Description: "{PlayerName:sg} turu başladığında, {Level} |Ateşgücü| elde et.\nSavaşın\
+    \ sonunda, eğer {PlayerName:sg} sağlığı yarıdan az ise, {Heal} sağlık elde et."
+EvilMaidDoubleAttack:
+  Name: Şeytanın Hizmetkarı
+  Description: '{PlayerName:sg} verdiği hasarı ikiye katlar (kalan süre: {Duration}
+    tur).'
+  Brief: '{PlayerName:sg} verdiği hasarı ikiye katlar.'
+SilverBladeSe:
+  Name: Gümüş Boyutu
+  Description: Ne zaman bir saldırı kartı kullanılırsa, {Level} |Bariyer| elde et.
+  Brief: Ne zaman bir saldırı kartı kullanılırsa, |Bariyer| elde et.
+KnifeWithLockedOn:
+  Name: Sıradaki Sensin!
+  Description: '|Fırlatma Bıçakları|, oynandığında hedefe {Level} |Kenetlenme| uygular.'
+  Brief: '|Fırlatma Bıçakları|, oynandığında |Kenetlenme| uygular.'
+DrawPhaseAddKnife:
+  Name: Tur Başlangıcı Kart Çekmek yerine |Bıçak| Elde Et
+  Description: Turun başlangıcında desteden kart çekmek yerine, eline {Limit} |Bıçak|
+    ekle.
+  Brief: Turun başlangıcında desteden kart çekmek yerine, eline |Bıçak| ekle.
+DangerousMagicianSe:
+  Name: Tehlikeli Sihirbaz
+  Description: Ne zaman bir |Fırlatma Bıçağı| kullanılırsa, {PlayerName} {Level} |Zaman
+    Titreşimi| elde eder.
+  Brief: Ne zaman bir |Fırlatma Bıçağı| kullanılırsa, {PlayerName} biraz |Zaman Titreşimi|
+    elde eder.
+Cold:
+  Name: Soğuk
+  Description: '{OwnerName:sg} elleri soğuktan titriyor! Sıcaklık sonraki turun başlangıcında
+    yenilenir.'
+  Brief: '{OwnerName:sg} elleri soğuktan titriyor! Sıcaklık sonraki turun başlangıcında
+    yenilenir.'
+ChillSe:
+  Name: Donma
+  Description: Donma uygulandığında, {OwnerName} {Level} sağlık kaybeder.
+  Brief: Donma uygulandığında, {OwnerName} sağlık kaybeder.
+UseCardToLoseGame:
+  Name: Kısa Yaşam Beklentisi
+  Description: '{Count} tane kart oynadıktan sonra oyunu kaybeder.'
+  Brief: Belirli sayıda kart oynadıktan sonra oyunu kaybeder.
+NextTurnLoseGame:
+  Name: Sonraki Tur Kaybet
+  Description: Sonraki turda oyunu kaybet.
+  Brief: Sonraki turda oyunu kaybet.
+ShannvAbilitySe:
+  Name: Bilinmeyen Hastalık
+  Description: '{PlayerName:sg} turu sonlandığında, Her düşmana {Level} |Zehir| uygula.'
+  Brief: '{PlayerName:sg} turu sonlandığında, Her düşmana |Zehir| uygula.'
+HuiyeManaSe:
+  Name: Bambu Kesicinin Öyküsü
+  Brief: '{PlayerName:sg} turu sonlandığında, {Count} rastgele mana elde et; her tur
+    {Level} artar.'
+  Description: '{PlayerName:sg} turu sonlandığında, {Count} rastgele mana elde et;
+    bu efekt her tur {Level} artar.'
+ZhenmiaowanAttackSe:
+  Name: Issun-Boushi Neslinden gelen
+  Description: Beceri kartların bedeli bu tur boyunca {Mana] azalır.
+  Brief: Beceri kartların bedeli bu tur boyunca {Mana] azalır.
+  ExtraDescription: Beceri ve defans kartların bedeli bu tur boyunca {Mana] azalır.
+  ExtraDescription2: Beceri ve defans kartların bedeli bu tur boyunca {Mana] azalır.
+ModuoluoFireSe:
+  Name: Ena'nın Ateşi
+  Description: Ne zaman <sprite="ManaSprite" name="P"> harcanırsa, her düşmana {Level}
+    hasar vur.
+  Brief: Ne zaman <sprite="ManaSprite" name="P"> harcanırsa, her düşmana hasar vur.
+RinDrawSe:
+  Name: Ruh Ataması
+  Description: Ne zaman bir durum kartı çekilirse, {Level:plural one='% tane kart'
+    other='% tane kart'} çek.
+  Brief: Ne zaman bir durum kartı çekilirse, kart çek.
+HekaHellRainSe:
+  Name: Cehennemin Yağmuru
+  Description: Oynanan her kart için, turun sonunda her düşmana {Level} hasar vur.
+    (Şuanda {Count})
+  Brief: Oynanan her kart için, turun sonunda her düşmana hasar vur.
+TiangouOrderSe:
+  Description: '{OwnerName} hasar yediğinde, {PlayerName} {Level} |Blok| elde eder.'
+  Name: Güçlü Tengu'nun Emri
+  Brief: '{OwnerName} hasar yediğinde, {PlayerName} |Blok| elde eder.'

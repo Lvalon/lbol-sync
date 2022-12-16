@@ -1359,19 +1359,22 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		}
 	}
 
-	public ManaGroup GetHandTotalCost()
+	public ManaGroup GetHandRemainCostExcept(Card exceptCard)
 	{
 		ManaGroup empty = ManaGroup.Empty;
 		foreach (HandCard unpendingHand in cardUi.GetUnpendingHands())
 		{
 			Card card = unpendingHand.Card;
-			if (card.IsXCost)
+			if (card != exceptCard)
 			{
-				empty += card.XCostRequiredMana;
-			}
-			else
-			{
-				empty += card.Cost;
+				if (card.IsXCost)
+				{
+					empty += card.XCostRequiredMana;
+				}
+				else
+				{
+					empty += card.Cost;
+				}
 			}
 		}
 		return empty;

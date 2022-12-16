@@ -34,7 +34,7 @@ public sealed class SijiCard : Card
 				yield return new ExileCardAction(card);
 				yield break;
 			}
-			card.DecreaseTurnCost(Mana);
+			card.DecreaseBaseCost(Mana);
 			card.IsTempRetain = true;
 		}
 	}

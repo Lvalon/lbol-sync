@@ -1,0 +1,3812 @@
+{
+  "version": "1.1.37",
+  "build": "",
+  "previous": "v1.1.37-m3801834501933532291",
+  "entities": {
+    "BluePoint": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Robber2": {
+          "loc.ru.Description": [
+            "Есть более 30 экспонатов",
+            "Заполучите более чем 20 экспонатов."
+          ]
+        },
+        "Librarian1": {
+          "loc.ru.Description": [
+            "Количество карт в колоде превышает 30",
+            "Количество карт в колоде превышает 30."
+          ],
+          "loc.ru.Name": [
+            "Неподвижная Великая библиотека",
+            "Неподвижная великая библиотека"
+          ]
+        },
+        "Librarian2": {
+          "loc.ru.Description": [
+            "Количество карт в колоде превышает 40",
+            "Количество карт в колоде превышает 40."
+          ]
+        },
+        "Universe": {
+          "loc.ru.Description": [
+            "В колоде нет двух одинаковых карт",
+            "В колоде нет двух одинаковых карт."
+          ]
+        },
+        "OneHit": {
+          "loc.ru.Description": [
+            "Наносит 100 или более урона за одну атаку",
+            "Нанесите 100 или более урона за одну атаку."
+          ]
+        },
+        "Rich1": {
+          "loc.ru.Description": [
+            "Потратьте более 1000 денег в магазине",
+            "Потратьте более 1000 денег в магазине."
+          ],
+          "loc.ru.Name": [
+            "Богатый",
+            "Богатcтво"
+          ]
+        },
+        "Rich2": {
+          "loc.ru.Description": [
+            "Потратьте в магазине более 2000 денег",
+            "Потратьте в магазине более 2000 денег."
+          ],
+          "loc.ru.Name": [
+            "Возьми мои деньги",
+            "Забери мои деньги"
+          ]
+        },
+        "Rich3": {
+          "loc.ru.Description": [
+            "Потратьте в магазине более 3000 денег",
+            "Потратьте в магазине более 3000 денег."
+          ]
+        },
+        "Food1": {
+          "loc.ru.Description": [
+            "Максимальное здоровье увеличено более чем на 20 (Синяя таблетка не в счет)",
+            "Максимальное здоровье увеличено более чем на 20 (Синяя таблетка не идёт в счет)."
+          ]
+        },
+        "Food2": {
+          "loc.ru.Description": [
+            "Максимальное здоровье увеличено более чем на 30 (Синяя таблетка не в счет)",
+            "Максимальное здоровье увеличено более чем на 30 (Синяя таблетка не идёт в счет)."
+          ]
+        },
+        "Puzzles": {
+          "loc.ru.Description": [
+            "Число активных паззлов",
+            "Число активных Паззлов"
+          ],
+          "loc.ru.Name": [
+            "Пазл",
+            "Паззлы"
+          ]
+        }
+      }
+    },
+    "Card": {
+      "added": [],
+      "removed": [
+        "DizangLove",
+        "QiuSeed"
+      ],
+      "changed": {
+        "ChunseXiaojing": {
+          "loc.en.Description": [
+            "Add {Value1} |Newborn| to the hand.",
+            "Gain {Mana}.\nDraw {Value1} card{Value1:plural one='' other='s'}."
+          ]
+        },
+        "ExilePotion": {
+          "loc.en.Description": [
+            "|Exile| up to {Value1} |Misfortune| or Status {Value1:plural one='card' other='cards'} from the draw pile. Add that many |Unstable Potions| to the discard pile.",
+            "Choose up to {Value1} cards from the hand, draw pile and discard pile. |Exile| them and add that many |Unstable Potions| to the discard pile."
+          ]
+        },
+        "Lijian": {
+          "loc.en.Description": [
+            "Gain {Value1} |Graze|.\nDeal {Damage} damage.\n|When drawn:| This card costs {Mana} less this combat.",
+            "Deal {Damage} damage.\n|When drawn:| This card costs {Mana} less this combat."
+          ]
+        },
+        "PrivateVision": {
+          "loc.en.Description": [
+            "Deal {Damage} damage {Value1} times.\nGain |Reflection| equal to the amount of unblocked damage dealt this way.",
+            "Discard a card.\nGain {Value1} |Graze|."
+          ],
+          "loc.en.Name": [
+            "Dual Vanish",
+            "Private Vision"
+          ],
+          "loc.en.UpgradedDescription": [
+            null,
+            "Discard a card.\nGain {Value1} |Graze|.\nGain {Value2} |Reflect|."
+          ]
+        },
+        "AttackMagic": {
+          "loc.en.Description": [
+            "Deal {Damage} damage.\nDraw {Value1:plural one='% card' other='% cards'}.\nDiscard {Value2:plural one='% card' other='% cards'}.",
+            "Deal {Damage} damage.\nDraw {Value1:plural one='% card' other='% cards'}.\nAdd {Value2} |Throwing Kni{Value2: one='fe' other='ves'}| to the hand."
+          ]
+        },
+        "DangerousMagician": {
+          "loc.en.Description": [
+            "Whenever a |Throwing Knife| is used, gain {Value1} |Time Pulse|.",
+            "Whenever a |Throwing Knife| is used, gain {Value1} |Time Pulse|.\nAdd {Value2} |Throwing Kni{Value2:plural one='fe' other='ves'}| to the draw pile."
+          ]
+        },
+        "DropToKnife": {
+          "loc.en.Description": [
+            "Discard each card without |Retain| from the hand. Add that many |Throwing Knives| to the hand.",
+            "Discard up to {Value1} card{Value1:plural one='' other='s'} from the hand.\nAdd that many |Throwing Knives| to the hand."
+          ]
+        },
+        "RingoJinghua": {
+          "loc.en.UpgradedDescription": [
+            null,
+            "|Exile| up to {Value1} cards from the hand, draw pile, and discard pile.\nGain {Value2} <sprite=\"Point\" name=\"Power\">."
+          ]
+        },
+        "MystiaSing": {
+          "loc.en.Description": [
+            "Apply {Value1} |Temporary Firepower Down| to each enemy.\nGain {Value2} <sprite=\"Point\" name=\"Power\">.",
+            "Apply {Value1} |Temporary Firepower Down| to each enemy.\nGain {Value1} <sprite=\"Point\" name=\"Power\">.\nAdd {Value2} |Shadow{Value2:plural one='' other='s'}| to the discard pile."
+          ]
+        },
+        "RangziSeed": {
+          "Index": [
+            1502,
+            1501
+          ],
+          "loc.en.Description": [
+            null,
+            "Add a |Vitality| to the top of the draw pile. It has |Replenish|."
+          ],
+          "loc.en.Name": [
+            null,
+            "Autumnal Harvest"
+          ],
+          "loc.en.UpgradedDescription": [
+            null,
+            "Add a |Rainbow| to the top of the draw pile. It has |Replenish|."
+          ],
+          "loc.ru.Description": [
+            null,
+            "Добавьте |Жизнь| на верх стопки добора. Она имеет эффект |Изобилующая|."
+          ],
+          "loc.ru.UpgradedDescription": [
+            null,
+            "Добавьте |Радугу| на верх стопки добора. Она имеет эффект |Изобилующая|."
+          ]
+        },
+        "QianGui": {
+          "Index": [
+            1504,
+            1503
+          ],
+          "loc.en.Description": [
+            "Deal {Damage} damage.\nGain {Value1} |Temporary Spirit|.",
+            "Deal {Damage} damage.\n|Debut:| Gain {Value1} |Graze|."
+          ],
+          "loc.en.ExtraDescription1": [
+            null,
+            "Deal {Damage} damage.\n|d:Debut: Gain {Value1} Graze.|"
+          ],
+          "loc.ru.Description": [
+            null,
+            "Наносит {Damage} урона.\n|Дебют:| Даёт {Value1} |Уворота|."
+          ],
+          "loc.ru.ExtraDescription1": [
+            null,
+            "Наносит {Damage} урона.\n|d:Дебют:| Даёт {Value1} |Уворота|."
+          ],
+          "loc.zh-Hans.Description": [
+            "造成 {Damage} 点伤害。\n|初见：|获得{Value1}层闪避。",
+            "造成 {Damage} 点伤害。\n|初见：|获得{Value1}层|闪避|。"
+          ]
+        },
+        "RangziFanshu": {
+          "Index": [
+            1506,
+            1504
+          ],
+          "loc.en.Description": [
+            null,
+            "At the end of combat, gain {Value1} life."
+          ],
+          "loc.en.Name": [
+            null,
+            "Sweet Sweet Potato"
+          ]
+        },
+        "DeepForest": {
+          "Index": [
+            1507,
+            1505
+          ]
+        },
+        "YuyukoSing": {
+          "Index": [
+            1505,
+            1506
+          ],
+          "loc.en.Description": [
+            "Deal {Damage} damage.\nThis card can be |Upgdraded| any number of times.",
+            "Deal {Damage} damage.\nThis card can be |Upgraded| any number of times."
+          ],
+          "loc.en.Name": [
+            "Song of Distant Shore",
+            "Butterfly's Wingbeats"
+          ],
+          "loc.ru.Name": [
+            "Песня с другой стороны",
+            "Биение крыльев бабочки"
+          ]
+        },
+        "DanmuJade": {
+          "Index": [
+            1508,
+            1507
+          ],
+          "loc.en.Description": [
+            null,
+            "Deal {Damage} damage to each enemy.\nAdd {Value1} |Rainbow{Value1:plural one='' other='s'}| to the hand.\n|For each {Mana} spent:| Gain {Value2} |Firepower| and |Spirit|."
+          ],
+          "loc.en.Name": [
+            null,
+            "Rainbow Danmaku Dupion"
+          ],
+          "loc.ru.Description": [
+            null,
+            "Наносит {Damage} урона всем врагам.\nДобавляет {Value1:plural one='% |Радугу|' other='% |Радуги|'} в руку.\n|За каждую затраченную этой картой {Mana}:| Даёт {Value2} Огневой Мощи и Духовности."
+          ],
+          "loc.zh-Hans.Description": [
+            "对所有敌人造成 {Damage} 点伤害。\n将 {Value1} 张|幻虹|加入手牌。\n|每支付{Mana}：|获得 {Value2} 点火力和灵力。",
+            "对所有敌人造成 {Damage} 点伤害。\n将 {Value1} 张|幻虹|加入手牌。\n|每支付{Mana}：|获得 {Value2} 点|火力|和|灵力|。"
+          ]
+        },
+        "Danmaku10Morph": {
+          "Index": [
+            1509,
+            1508
+          ]
+        },
+        "MorphFrog": {
+          "Index": [
+            1510,
+            1509
+          ]
+        },
+        "MorphBird": {
+          "Index": [
+            1511,
+            1510
+          ],
+          "loc.zh-Hans.Description": [
+            "获得 {Value1} 层闪避",
+            "获得 {Value1} 层|闪避|。"
+          ]
+        },
+        "MorphMan": {
+          "Index": [
+            1512,
+            1511
+          ]
+        },
+        "MorphDog": {
+          "Index": [
+            1513,
+            1512
+          ]
+        },
+        "EryanMana": {
+          "Index": [
+            1514,
+            1513
+          ]
+        },
+        "HuiyeMana": {
+          "Index": [
+            1515,
+            1514
+          ]
+        },
+        "HuiyinAttack": {
+          "loc.en.Description": [
+            "Deal {Damage} damage.\nDiscard up to {Value1:plural one='% card' other='% cards'}.",
+            "Deal {Damage} damage.\nDiscard up to {Value1:plural one='% card' other='% cards'}, then draw that many cards."
+          ]
+        },
+        "YukariAttack": {
+          "loc.en.Description": [
+            "Deal {Damage} damage.\nAt the end of the turn, if {PlayerName}'s life total changed during the turn, return this card from the discard pile to the hand. It |temporarily costs| {Mana}.",
+            "Deal {Damage} damage.\nAt the end of {PlayerName}'s turn, if their life total changed that turn, return this card from the discard pile to the hand. It |temporarily costs| {Mana}."
+          ]
+        },
+        "ZhenmiaowanAttack": {
+          "loc.en.UpgradedDescription": [
+            "Deal {Damage} damage.\n|Skill| and |Defense| cards cost {Mana} less this turn.",
+            "Deal {Damage} damage.\nCards cost {Mana} less this turn."
+          ]
+        },
+        "BaitianCard": {
+          "loc.en.Description": [
+            "Gain {Block} |Block|.\nReturn a card from the discard pile to the draw pile.",
+            "Gain {Block} |Block|.\nReturn a card from the discard pile to the top of the draw pile."
+          ]
+        },
+        "HuiyinRetain": {
+          "loc.en.Description": [
+            "Gain {Block} |Block|.\nReturn up to {Value1:plural one='% card' other='% cards'} from the discard pile to the hand. |Retain| them this turn.",
+            "Return up to {Value1:plural one='% card' other='% cards'} from the discard pile to the hand. |Retain| them this turn.\nEnd the turn. Then, {PlayerName} takes an additional turn.\n|Time Limit| {Mana}"
+          ]
+        },
+        "LilyChun": {
+          "loc.en.Description": [
+            null,
+            "Add {Value1} random card{Value1:plural one='' other='s'} that {Value1:plural one='has' other='have'} a total cost of 1 to the hand. {Value1:plural one='It has' other='They have'} |Exile| and |Ethereal|."
+          ],
+          "loc.en.Name": [
+            null,
+            "It's Spring!"
+          ],
+          "loc.en.UpgradedDescription": [
+            null,
+            "Add {Value1} random card{Value1:plural one='' other='s'} that {Value1:plural one='has' other='have'} a total cost of 1 to the hand. {Value1:plural one='It |temporarily costs|' other='They |temporarily cost|'} {Mana} and {Value1:plural one='has' other='have'} |Exile| and |Ethereal|."
+          ],
+          "loc.ru.Description": [
+            null,
+            "Добавляет в руку {Value1:plural one='% случайную карту' other='% случайные карты'} с суммарной стоимостью 1. {Value1:plural one='Она имеет' other='Они имеют'} эффекты |Изгнания| и |Эфирности|."
+          ],
+          "loc.ru.UpgradedDescription": [
+            null,
+            "Добавляет в руку {Value1:plural one='% случайную карту' other='% случайные карты'} с суммарной стоимостью 1. {Value1:plural one='Она |временно стоит|' other='Они |временно стоят|'} {Mana} и {Value1:plural one='имеет' other='имеют'} эффекты |Изгнания| и |Эфирности|."
+          ]
+        },
+        "ZoufangWater": {
+          "GunName": [
+            "Simple1",
+            "诹访清流"
+          ],
+          "GunNameBurst": [
+            "Simple1",
+            "诹访清流B"
+          ]
+        },
+        "RuowujiCard": {
+          "GunName": [
+            "Simple1",
+            "逆鳞的惊涛"
+          ],
+          "GunNameBurst": [
+            "Simple1",
+            "逆鳞的惊涛B"
+          ],
+          "loc.en.Description": [
+            "|d:This card is currently in development.\nPlease check back in a future update!|",
+            "Deal {Damage} damage to each enemy.\n|For each sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"U\"> spent:| Gain <sprite=\"ManaSprite\" name=\"G\">.\n|For each <sprite=\"ManaSprite\" name=\"G\"><sprite=\"ManaSprite\" name=\"G\"> spent:| Gain <sprite=\"ManaSprite\" name=\"U\">."
+          ],
+          "loc.ru.Description": [
+            "|d:Эта карта находится в разработке.\nПожалуйста, следите за обновлениями!|",
+            "Наносит {Damage} урона всем врагам.\n|За каждую затраченную этой картой <sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"U\">:| Даёт <sprite=\"ManaSprite\" name=\"G\">\n|За каждую затраченную этой картой <sprite=\"ManaSprite\" name=\"G\"><sprite=\"ManaSprite\" name=\"G\">:| Даёт <sprite=\"ManaSprite\" name=\"U\">."
+          ]
+        },
+        "SkyWater": {
+          "loc.en.Description": [
+            null,
+            "Draw {Value1} card{Value1:plural one='' other='s'}.\nAt the end of {PlayerName}'s turn, gain {Value2} |Block| for each card discarded while ending the turn."
+          ],
+          "loc.en.Name": [
+            null,
+            "Heavenly Water Miracle"
+          ],
+          "loc.ru.Description": [
+            null,
+            "Возьмите {Value1:plural one='% карту' other='% карты'}.\nДаёт {Value2} |Защиты| в конце хода {PlayerName:g} за каждую сброшенную карту в этом ходу."
+          ]
+        },
+        "LigeluCard": {
+          "loc.en.Description": [
+            "|d:This card is currently in development.\nPlease check back in a future update!|",
+            "Gain {Block} |Block|.\nGain {Value1} <sprite=\"Point\" name=\"Power\">."
+          ],
+          "loc.en.Name": [
+            "Glowing Night",
+            "Luminescent Night"
+          ],
+          "loc.ru.Description": [
+            "|d:Эта карта находится в разработке.\nПожалуйста, следите за обновлениями!|",
+            "Даёт {Block} |Защиты|.\nДаёт {Value1} <sprite=\"Point\" name=\"Power\">."
+          ]
+        },
+        "PaluxiCurse": {
+          "GunName": [
+            "Simple1",
+            "丑时参拜"
+          ],
+          "GunNameBurst": [
+            "Simple1",
+            "丑时参拜B"
+          ],
+          "loc.ru.Name": [
+            "Посещение храма глубокой ночью",
+            "Возвращение злобы"
+          ]
+        },
+        "MedicineGarden": {
+          "loc.en.Description": [
+            "|d:This card is currently in development.\nPlease check back in a future update!|",
+            "Each enemy gains {Value1} life.\nApply {Value1} |Poison| to each enemy."
+          ],
+          "loc.en.Name": [
+            "Suzuran Garden",
+            "Melancholic Garden"
+          ],
+          "loc.ru.Description": [
+            "|d:Эта карта находится в разработке.\nПожалуйста, следите за обновлениями!|",
+            "Все враги восполняют {Value1} здоровья.\nНакладывает {Value1} |Яда| на всех врагов."
+          ],
+          "loc.ru.Name": [
+            "Сад Сузуран",
+            "Сад Меланхолии"
+          ]
+        },
+        "ZoufangSnake": {
+          "loc.ru.Name": [
+            "Поклонение местным богам",
+            "Вера в коренных богов"
+          ]
+        },
+        "YachieDefend": {
+          "loc.en.Description": [
+            "Prevent the next {Value1:plural one='% time' other='% times'} {PlayerName} would lose life.\nIf the source is an enemy, that enemy loses that much life instead.",
+            "Prevent the next {Value1:plural one='% time' other='% times'} {PlayerName} would lose life.\nIf that life loss was from an enemy, they lose that much life."
+          ]
+        },
+        "JingyeGraze": {
+          "loc.en.Description": [
+            null,
+            "Gain {Value1} |Graze|.\nGain {Value2} |Temporary Firepower| for each |Graze| {PlayerName} has."
+          ],
+          "loc.en.Name": [
+            null,
+            "Frantic Falling Leaves"
+          ],
+          "loc.ru.Description": [
+            null,
+            "Даёт {Value1} |Уворота|.\nДаёт {Value2} |Временной Огневой Мощи| за каждый |Уворот| {PlayerName:g}."
+          ]
+        },
+        "Reborn": {
+          "loc.en.Description": [
+            "Discard the leftmost card in the hand.\nDraw a card.",
+            null
+          ],
+          "loc.en.Name": [
+            "Newborn",
+            null
+          ],
+          "loc.pl.Name": [
+            "Noworodek",
+            null
+          ],
+          "loc.ru.Description": [
+            "Сбросьте левую крайнюю карту с руки.\nВозьмите карту.",
+            null
+          ],
+          "loc.ru.Name": [
+            "Новая жизнь",
+            null
+          ]
+        }
+      }
+    },
+    "Common": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "UI": {
+          "loc.ru.SpellTitled": [
+            null,
+            "  {0} \"{1}\""
+          ],
+          "loc.ru.SpellUntitled": [
+            null,
+            "\"{0}\""
+          ]
+        },
+        "Tooltip": {
+          "loc.ru.UsTitle": [
+            null,
+            "{1}"
+          ]
+        },
+        "Chat": {
+          "loc.ru.Sunny1": [
+            "Сегодня мы покажем {0}, насколько мы сильны!",
+            "Сегодня мы покажем {0:d}, насколько мы сильны!"
+          ]
+        }
+      }
+    },
+    "EnemyUnit": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Maoyu": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.fr.LibraryBelong": [
+            "Gensokyo",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ],
+          "loc.ru.LibraryRace": [
+            "Житель Генсокё (WIP)",
+            null
+          ]
+        },
+        "MaoyuRed": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.fr.LibraryBelong": [
+            "Gensokyo",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "MaoyuBlue": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryBelong": [
+            "WIP",
+            null
+          ]
+        },
+        "MaoyuBlack": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "WhiteFairy": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.fr.LibraryBelong": [
+            "Gensokyo",
+            null
+          ],
+          "loc.pl.LibraryAbility": [
+            "Zdolność (WIP)",
+            null
+          ],
+          "loc.pl.LibraryBelong": [
+            "WIP",
+            null
+          ]
+        },
+        "BlackFairy": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "RavenWen": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "RavenGuo": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "RavenWen3": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "RavenGuo3": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "RavenTarget": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "GuihuoRed": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryBelong": [
+            "WIP",
+            null
+          ]
+        },
+        "GuihuoGreen": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "GuihuoBlue": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "YinyangyuRed": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryBelong": [
+            "WIP",
+            null
+          ]
+        },
+        "YinyangyuBlue": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryText": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "FraudRabbit": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Scout": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Purifier": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryText": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Terminator": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryText": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "ScoutElite": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryText": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryBelong": [
+            "WIP",
+            null
+          ]
+        },
+        "PurifierElite": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "TerminatorElite": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "HetongKailang": {
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.en.LibraryText": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "HetongYinchen": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Yaoshi": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Bat": {
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.en.LibraryText": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "BatLord": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryText": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "SickGirl": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryText": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "WaterGirl": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryAbility": [
+            "Zdolność (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "LoveGirl": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ]
+        },
+        "YaTiangou": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "LangTiangou": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryText": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Sunny": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Luna": {
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.en.LibraryText": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Star": {
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.en.LibraryText": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Aya": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryText": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryAbility": [
+            "Zdolność (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Rin": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Nitori": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryBelong": [
+            "WIP",
+            null
+          ]
+        },
+        "Youmu": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Kokoro": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "MaskRed": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "MaskGreen": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryText": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "MaskBlue": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Clownpiece": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Siji": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryText": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Doremy": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Reimu": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Marisa": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Sakuya": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Cirno": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryBelong": [
+            "WIP",
+            null
+          ]
+        },
+        "Koishi": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Long": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryBelong": [
+            "WIP",
+            null
+          ]
+        },
+        "Tianzi": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryBelong": [
+            "WIP",
+            null
+          ]
+        },
+        "Yuyuko": {
+          "loc.en.LibraryBelong": [
+            "V",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Wangling": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryBelong": [
+            "WIP",
+            null
+          ]
+        },
+        "Sanae": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Remilia": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Junko": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Seija": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Yukari": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Kaguya": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Eirin": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Reisen": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryText": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Tewi": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryBelong": [
+            "WIP",
+            null
+          ]
+        },
+        "Takane": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryText": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Rinnosuke": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Sumireko": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryText": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Nazrin": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Xing": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryAbility": [
+            "Zdolność (WIP)",
+            null
+          ],
+          "loc.pl.LibraryBelong": [
+            "WIP",
+            null
+          ]
+        },
+        "Miko": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryText": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Mystia": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryAbility": [
+            "Zdolność (WIP)",
+            null
+          ],
+          "loc.pl.LibraryBelong": [
+            "WIP",
+            null
+          ]
+        },
+        "Hina": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryText": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Rumia": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryAbility": [
+            "Zdolność (WIP)",
+            null
+          ],
+          "loc.pl.LibraryBelong": [
+            "WIP",
+            null
+          ]
+        },
+        "Patchouli": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Narumi": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ]
+        },
+        "Mike": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryText": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Kagerou": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Kogasa": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryAbility": [
+            "Zdolność (WIP)",
+            null
+          ],
+          "loc.pl.LibraryBelong": [
+            "WIP",
+            null
+          ]
+        },
+        "Medicine": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Hatate": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryAbility": [
+            "Zdolność (WIP)",
+            null
+          ],
+          "loc.pl.LibraryBelong": [
+            "WIP",
+            null
+          ]
+        },
+        "Ringo": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryText": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Yachie": {
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.en.LibraryText": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryAbility": [
+            "Zdolność (WIP)",
+            null
+          ],
+          "loc.pl.LibraryBelong": [
+            "WIP",
+            null
+          ]
+        },
+        "Shion": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Jyoon": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Mai": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Satono": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Mokou": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryBelong": [
+            "WIP",
+            null
+          ]
+        },
+        "Keine": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryAbility": [
+            "Zdolność (WIP)",
+            null
+          ],
+          "loc.pl.LibraryBelong": [
+            "WIP",
+            null
+          ]
+        },
+        "Miyoi": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Suika": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Eternity": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryText": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Satori": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Parsee": {
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.en.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryAbility": [
+            "Zdolność (WIP)",
+            null
+          ],
+          "loc.pl.LibraryBelong": [
+            "WIP",
+            null
+          ]
+        },
+        "Toyohime": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryText": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        },
+        "Yorihime": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.en.LibraryBelong": [
+            "WIP",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ]
+        },
+        "Shinmyoumaru": {
+          "loc.en.LibraryAbility": [
+            "Ability (WIP)",
+            null
+          ],
+          "loc.pl.LibraryRace": [
+            "Gensokry (WIP)",
+            null
+          ],
+          "loc.pl.LibraryText": [
+            "WIP",
+            null
+          ]
+        }
+      }
+    },
+    "Exhibit": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "LongjingYu": {
+          "loc.fr.Description": [
+            null,
+            "Au début du combat, gagnez {Mana}."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "「 Balle de dragon brillante 」"
+          ],
+          "loc.fr.Name": [
+            null,
+            "Joyau du Cou du Dragon"
+          ]
+        },
+        "FoyushiBo": {
+          "loc.fr.Description": [
+            null,
+            "Chaque fois qu'une carte de défense est jouée, gagnez {Value1} mana aléatoire."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "「Diamant bouddhiste」"
+          ],
+          "loc.fr.Name": [
+            null,
+            "Bol en Pierre de Bouddha"
+          ]
+        },
+        "HuoshuPiyi": {
+          "loc.fr.Description": [
+            null,
+            "Au début du combat, gagnez {Value1} |Barrière| et {Valeur2} |Puissance|."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "「Bouclier Salamandre」"
+          ],
+          "loc.fr.Name": [
+            null,
+            "Robe du Rat de Feu"
+          ]
+        },
+        "YanZianbei": {
+          "loc.fr.Description": [
+            null,
+            "Au début du tour de {PlayerName}, elle gagne {Value1} santé."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "「Source de Vie Infini」"
+          ],
+          "loc.fr.Name": [
+            null,
+            "Cauri d'Hirondelle"
+          ]
+        },
+        "PenglaiYuzhi": {
+          "loc.fr.Description": [
+            null,
+            "Chaque fois que {PlayerName} gagne une quantité de mana, elle gagne autant de <sprite=\"ManaSprite\" name=\"P\"> à la place.\nLe mana non dépensé n'est pas perdu à la fin de chaque tour."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "「Le Pays des Couleurs de Rêve」"
+          ],
+          "loc.fr.Name": [
+            null,
+            "Branche Ornée de Joyaux d'Hourai"
+          ]
+        },
+        "SingleJiandao": {
+          "loc.fr.FlavorText": [
+            null,
+            "Lame de Ciseaux Kill la Kill (caché)"
+          ],
+          "loc.fr.Name": [
+            null,
+            "Lame de Ciseaux Géante"
+          ]
+        },
+        "MadokaBow": {
+          "loc.fr.FlavorText": [
+            null,
+            "Arc de Madoka (caché)"
+          ],
+          "loc.fr.Name": [
+            null,
+            "Arc Long Brillant"
+          ]
+        },
+        "QiannianShenqi": {
+          "loc.fr.FlavorText": [
+            null,
+            "Puzzle du Millennium (caché)"
+          ],
+          "loc.fr.Name": [
+            null,
+            "Puzzle en Forme de Pyramide"
+          ]
+        },
+        "InfinityGems": {
+          "loc.fr.FlavorText": [
+            null,
+            "Gant de l'Infini (caché)"
+          ],
+          "loc.fr.Name": [
+            null,
+            "Gants Incrustés de Gemmes"
+          ]
+        },
+        "SakuraWand": {
+          "loc.fr.FlavorText": [
+            null,
+            "Baguette de Scellement de Cardcaptor Sakura (caché)"
+          ],
+          "loc.fr.Name": [
+            null,
+            "Clé Ailée"
+          ]
+        },
+        "HolyGrail": {
+          "loc.fr.FlavorText": [
+            null,
+            "Saint Graal de la Série Fate (caché)"
+          ],
+          "loc.fr.Name": [
+            null,
+            "Coupe en Or Surdécorée"
+          ]
+        },
+        "DragonBall": {
+          "loc.fr.FlavorText": [
+            null,
+            "Dragon Ball (caché)"
+          ],
+          "loc.fr.Name": [
+            null,
+            "Boule Cristalline Étoilée"
+          ]
+        },
+        "Shendeng": {
+          "loc.fr.FlavorText": [
+            null,
+            "Lampe Magique d'Aladdin (caché)"
+          ],
+          "loc.fr.Name": [
+            null,
+            "Théière à Long Bec"
+          ]
+        },
+        "ReimuR": {
+          "Value2": [
+            2,
+            3
+          ],
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Reimu| sont ajoutés aux cartes disponibles.\nChaque fois qu'un ennemi est vaincu, {PlayerName} gagne {Value1} |Puissance| et {Value2} santé."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Ça doit faire mal d'être touché par ça."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Orbe Yin-Yang Sanguinaire"
+          ]
+        },
+        "ReimuW": {
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Reimu| sont ajoutés aux cartes disponibles.\nÀ la fin du tour de {PlayerName}, s'il reste du mana non dépensé, gagnez {Value1} |Barrière|."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Accessoire très polyvalent, utilisé pour lancer des barrages, créer des enchantements, purifier des malédictions, etc."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Bâton de Purification Hakurei"
+          ]
+        },
+        "MarisaB": {
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Marisa| sont ajoutées aux cartes disponibles.\nAu début du combat, ajoutez un |Occulte| à la main."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Il contient une connaissance  Dark♂  vraiment terrifiante."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Grimoire Sombre"
+          ]
+        },
+        "MarisaR": {
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Marisa| sont ajoutés aux cartes disponibles.\nChaque fois que {Mana} est dépensé pour jouer une attaque, {PlayerName} gagne {Value1} |Charge|."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Ce qui est imprimé dessus, ce sont les commérages innés de Fuxi."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Mini-Hakkero"
+          ]
+        },
+        "SakuyaW": {
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Sakuya| sont ajoutés aux cartes disponibles.\nAu début du combat, ajoutez {Value1:plural one='% |Couteau de Lancer+|' other='% |Couteaux de lancer+|'} à la main."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Tant qu'il y a suffisamment de couteaux en réserve, il n'est pas nécessaire de reprendre le couteau de lancer."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Couteaux à Lancer de Rechange"
+          ]
+        },
+        "SakuyaU": {
+          "loc.en.Description": [
+            "Adds {BaseMana} to the mana base. Cards unique to |Sakuya| are added to the card pool.\nDuring {PlayerName}'s first {Value2:plural one='turn' other='% turns'} each combat, draw {Value1} more {Value1:plural one='card' other='cards'} during the draw step.",
+            "Adds {BaseMana} to the mana base. Cards unique to |Sakuya| are added to the card pool.\nDraw {Value1} more {Value1:plural one='card' other='cards'} during the draw step."
+          ],
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Sakuya| sont ajoutés aux cartes disponibles.\nPendant {Value2:plural one='le premier tour' other='Les % premiers tours'} de chaque combat de {PlayerName}, piochez {Value1} {Value1:plural one='carte' other='cartes'} de plus pendant l'étape de pioche."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Femme de chambre appliquée, distribuant des cartes en rafale."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Poker Magique"
+          ]
+        },
+        "CirnoU": {
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Cirno| sont ajoutées aux cartes disponibles.\nLes cartes d'attaque bleues appliquent également le |Froid| à leur(s) cible(s)."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Cristal de Glace de Cirno"
+          ]
+        },
+        "CirnoG": {
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Cirno| sont ajoutés aux cartes disponibles."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Branche Verte de la Fée"
+          ]
+        },
+        "KoishiG": {
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Koishi| sont ajoutés aux cartes disponibles."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Rose Épineuse"
+          ]
+        },
+        "KoishiB": {
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Koishi| sont ajoutés aux cartes disponibles."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Ami Imaginaire"
+          ]
+        },
+        "PiaoliangPanzi": {
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana.\nAu début du premier tour de {PlayerName} à chaque combat, améliorez {Value1} cartes aléatoires dans la main jusqu'à la fin du combat."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "La méthode d'utilisation consiste à la jeter et à la casser."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Belle Assiette"
+          ]
+        },
+        "DatiangouMaifan": {
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana.\nAprès chaque {Value1:plural one='combat,' other='suite de % combats,'} {PlayerName} gagne {Value2} <sprite=\"Point\" name=\"Power\">."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Le goût est moyen."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Riz d'Orge du Grand Tengu"
+          ]
+        },
+        "ClassicWunvfu": {
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana.\nAu début du tour de {PlayerName}, gagnez {Value1} |Boucliers| pour chaque carte |Améliorée| dans la main."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Style classique."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Costume de Miko à l'Ancienne"
+          ]
+        },
+        "Bingzhilin": {
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana.\nChaque fois qu'une capacité est jouée, {Value1:plural one='% carte aléatoire' other='% cartes aléatoires'} dans la main |coûte{Value1:plural one='' other='nt'} temporairement| {Mana} moins à jouer."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Elle ne fond pas au feu."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Écaille de Glace"
+          ]
+        },
+        "ShijieSuipian": {
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana.\nUne fois acquis, transformez {Value1} cartes de la bibliothèque en cartes rares."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "A travers ces fragments, vous pouvez observer la situation de jeu des autres joueurs."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Fragments du Monde"
+          ]
+        },
+        "TianwenWangyuanjing": {
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana.\nAu début du premier tour de {PlayerName} à chaque combat, ajoutez {Value1} |Astrologie{Value1:plural one='' other='s'}| à la main."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "La lune et la Grande Ourse peuvent être observées attentivement."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Télescope Astronomique"
+          ]
+        },
+        "QinaKapian": {
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana.\nÀ chaque fois que {PlayerName} active sa |Carte Sort|, perdez {Value1} santé et pioche {Value2} cartes."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Selon les rumeurs du monde extérieur :\n\"Devinez quel motif est dessus, et vous développerez des super pouvoirs\"."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Cartes Zener"
+          ]
+        },
+        "PingzhuangLinghun": {
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana.\nLes ennemis vaincus ne laissent plus tomber <sprite=\"Point\" name=\"Power\">. Pour chaque <sprite=\"Point\" name=\"Power\"> qui aurait dû tomber, gagnez {Value1} <sprite=\"Point\" name=\"Gold\"> à la place."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "\"J'espère que vous ne vous retrouverez pas avec une fin dévastatrice.\""
+          ],
+          "loc.fr.Name": [
+            null,
+            "Âme en Bouteille"
+          ]
+        },
+        "Laiwating": {
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana.\nL'effet de |Vulnérable| est augmenté de {Value1} % lorsqu'il est appliqué aux ennemis.\nL'effet de |Vulnerable| est augmenté de {Value2} % lorsqu'il est appliqué à {PlayerName}."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Cela ressemble à une aiguille d'horloge tordue."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Lævateinn"
+          ]
+        },
+        "Ganggenier": {
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana.\nToutes les cartes d'attaque sont |Précises|."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Un coup sûr. Mais dans de nombreux cas, les gens peuvent quand même l'éviter."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Gungnir"
+          ]
+        },
+        "GuizuJiubei": {
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana.\nAu début du tour de {PlayerName}, gagnez une |Puissance temporaire| égale au nombre d'attaques jouées au dernier tour de ce combat."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Il ressemble plus à un grand bol."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Plat à Saké Oni"
+          ]
+        },
+        "AizheHongshi": {
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana.\nÀ la fin du tour de {PlayerName}, gagnez {Value1} |Puissance|. Ensuite, ajoutez {Value2} |Lumière{Value2:plural one=' Solaire Réfractée' other='s Solaires Réfractées'}| à la défausse."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Peut être utilisé pour faire fondre les écailles de glace."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Pierre d'Aja"
+          ]
+        },
+        "HouhuMen": {
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana.\nUne fois acquise, retirez jusqu'à {Value1} cartes de la bibliothèque."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Porte dérobée qui mène à un emplacement aléatoire ce qui en fait une poubelle pratique."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Porte Dérobée"
+          ]
+        },
+        "BaochunRenou": {
+          "loc.en.FlavorText": [
+            null,
+            "Spring Is Here!"
+          ],
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana.\nÀ chaque fois que {PlayerName} active sa |Carte Sort|, gagnez {Value1} santé."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Le printemps arrive !"
+          ],
+          "loc.fr.Name": [
+            null,
+            "Poupée d'Annonce du Printemps"
+          ]
+        },
+        "FengshouGuolan": {
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana.\nChaque fois qu'une carte est ajoutée à la bibliothèque, gagnez {Value1} <sprite=\"Point\" name=\"Power\">."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "L'automne est là !"
+          ],
+          "loc.fr.Name": [
+            null,
+            "Corbeille de Fruits de la Récolte"
+          ]
+        },
+        "Wanbaochui": {
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana.\nPour chaque {Mana} dépensé pour jouer une carte |Basique|, augmentez ses effets numériques de 100%. (Dépenser <sprite=\"ManaSprite\" name=\"P\"> ne s'applique pas.)"
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Les choses ordinaires acquièrent un pouvoir extraordinaire."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Maillet du Miracle"
+          ]
+        },
+        "Gongjuxiang": {
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana.\nAprès chaque {Value1:plural one='combat' other='suite de % combats'}, gagnez une carte |Outil| comme récompense supplémentaire."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Nécessaire pour les réparations."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Boîte à Outils"
+          ]
+        },
+        "Yuerang": {
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana.\nUne fois acquis, ajoutez |Le Paysage Lunaire| à la bibliothèque."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Une terre pure sans aucun souffle de vie."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Sol Lunaire"
+          ]
+        },
+        "XianzheShi": {
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana.\nGagnez {Value1} <sprite=\"Point\" name=\"Gold\"> de plus lorsque vous ignorez une récompense de carte."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Alors que les pierres philosophales sont la quête d'alchimie ultime, Patchouli les tire en grappes de balles."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Pierre Philosophale"
+          ]
+        },
+        "TaiguGouyu": {
+          "loc.fr.Description": [
+            null,
+            "Ajoute {BaseMana} à la base de mana.\nUne fois acquis, {PlayerName} gagne {Value1} de santé maximale."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Plus vous avez de gemmes, plus votre santé maximale est élevée."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Magatama Antique"
+          ]
+        },
+        "KongbaiKapai": {
+          "loc.fr.Name": [
+            null,
+            "Carte Vierge"
+          ]
+        }
+      }
+    },
+    "Gun": {
+      "added": [
+        "25120",
+        "25121",
+        "25130",
+        "25131",
+        "25140",
+        "25141"
+      ],
+      "removed": [],
+      "changed": {}
+    },
+    "Keyword": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Overdrive": {
+          "loc.tr.Description": [
+            "Eğer Oyuncunun X değerinde |Hücum|u varsa, o kadar |Hücum|u harcayarak aktiflenir.",
+            "Eğer oyuncunun en az X değerinde |Enerji|si varsa, o |Enerji|yi harcayarak aktifleşir."
+          ]
+        }
+      }
+    },
+    "Piece": {
+      "added": [
+        "2512000",
+        "2512001",
+        "2512002",
+        "2512100",
+        "2512101",
+        "2512102",
+        "2513000",
+        "2513001",
+        "2513100",
+        "2513101",
+        "2514000",
+        "2514001",
+        "2514100",
+        "2514101"
+      ],
+      "removed": [],
+      "changed": {}
+    },
+    "StatusEffect": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Fragil": {
+          "loc.tr.Brief": [
+            "{PlayerName} kartlardan %{Value} daha az |Blok| ve |Bariyer| edinir.",
+            "{PlayerName:sg} kartlardan |Blok| ve |Bariyer| edinişi %{Value} azalır."
+          ]
+        },
+        "LockedOn": {
+          "loc.tr.Brief": [
+            "{OwnerName} saldırılardan daha fazla hasar alır.\nHer turun başlangıcında 1 |Kenetlenme| kaybet.",
+            "{OwnerName} saldırılardan daha fazla hasar alır.\nHer turun başlangıcında 1 |Kenetlenme| kaybedersin."
+          ],
+          "loc.tr.Description": [
+            "{OwnerName} saldırılardan fazladan {Level} hasar alır.\nHer turun başlangıcında 1 |Kenetlenme| kaybedersin.",
+            "{OwnerName:sg} saldırılardan aldığı hasar {Level} artar.\nHer turun başlangıcında 1 |Kenetlenme| kaybedersin."
+          ]
+        },
+        "Graze": {
+          "loc.tr.Brief": [
+            "{OwnerName} saldırılardan hasar almaz.\nSaldırıldığında veya her turun başlangıcında 1 |Sıyrılma| kaybet.",
+            "{OwnerName} saldırılardan hasar almaz.\nSaldırıldığında veya her turun başlangıcında 1 |Sıyrılma| kaybedersin."
+          ],
+          "loc.tr.Description": [
+            "{OwnerName} sıradaki {Level:plural one='saldırıdan' other='% saldırıdan'} hasar almaz.\nSaldırıldığında veya sıradaki turun başlangıcında 1 |Sıyrılma| kaybet.",
+            "{OwnerName} sıradaki {Level:plural one='saldırıdan' other='% saldırıdan'} hasar almaz.\nSaldırıldığında veya sıradaki turun başlangıcında 1 |Sıyrılma| kaybedersin."
+          ]
+        },
+        "AmuletForCard": {
+          "loc.tr.Brief": [
+            null,
+            "Eklenecek sıradaki durum kartlarını engelleyip |Sürgün| et."
+          ],
+          "loc.tr.Description": [
+            null,
+            "Eklenecek sıradaki {Level} durum kartını engelleyip |Sürgün| et."
+          ]
+        },
+        "CantDrawThisTurn": {
+          "loc.tr.Name": [
+            "Çekme Anlaşması",
+            "Çekme Engeli"
+          ]
+        },
+        "CantDrawNextTurn": {
+          "loc.tr.Name": [
+            "Sıradaki Tur Çekme Anlaşması",
+            "Sıradaki Tur Çekme Engeli"
+          ]
+        },
+        "GuangxueMicai": {
+          "loc.tr.Brief": [
+            null,
+            "{OwnerName} saldırılardan hasarın yarısını alır."
+          ],
+          "loc.tr.Description": [
+            null,
+            "{OwnerName:sg} aldığı hasar {Duration:plural one='turun sonuna kadar' other='sıradaki % tur'} yarıya iner."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Optik Kamuflaj"
+          ]
+        },
+        "DroneBlock": {
+          "loc.tr.Brief": [
+            "{OwnerName:sg} turu sonlandığında, Biraz |Blok| elde eder.",
+            "{OwnerName:sg} turu sonlandığında, bir miktar |Blok| edinir."
+          ],
+          "loc.tr.Description": [
+            "{OwnerName:sg} turu sonlandığında, {Level} |Blok| elde eder.",
+            "{OwnerName:sg} turu sonlandığında, {Level} |Blok| edinir."
+          ]
+        },
+        "MaoyuBlock": {
+          "loc.tr.Description": [
+            null,
+            "{OwnerName} saldırıldığında {Level} |Blok| edinir."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Tüylü"
+          ]
+        },
+        "Servant": {
+          "loc.tr.Description": [
+            "Çağıran kişi yenildiğinde, çağırılan her şeyde yenilir.\nÖlüm efektlerini çalıştırmaz.",
+            "Çağıranın yenilmesi çağırılanların da yenilmesine sebep olur.\nÖlüm efektlerini çalıştırmaz."
+          ],
+          "loc.tr.Name": [
+            "Çağılmış",
+            "Çağırma"
+          ]
+        },
+        "DeathVulnerable": {
+          "loc.tr.Description": [
+            null,
+            "{OwnerName} yenildiğinde {PlayerName} {Level} tur |Savunmasız| kalır."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Akça Ölüm"
+          ]
+        },
+        "Drowning": {
+          "loc.tr.Name": [
+            "Boğulmak",
+            "Boğulma"
+          ]
+        },
+        "AbsorbPower": {
+          "loc.tr.Description": [
+            null,
+            "{OwnerName:sg} turunun sonunda {Level} |Ateşgücü| edin."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Kırmızı Orb"
+          ]
+        },
+        "AbsorbSpirit": {
+          "loc.tr.Description": [
+            "{OwnerName:sg} turu sonlandığında, {Level} |Ruh| elde eder.",
+            "{OwnerName:sg} turunun sonunda {Level} |Ruh| elde eder."
+          ]
+        },
+        "Lunatic": {
+          "loc.tr.Description": [
+            "Herkesin üzerine büyülü bir ışık parlar. Çılgınlığa sürülmüş, {OwnerName:sg} hareketleri güçlenmiştir.\n{PlayerName:sg} sıradaki turunun başlangıcında {Mana} elde et.",
+            "Herkesin üstünde fevkalade bir aydınlık parıldar. Deliliğe sürüklenmiş olan {OwnerName:sg} hareketleri güçlenir.\n{PlayerName:sg} turunun başlangıcında {Mana} elde et."
+          ],
+          "loc.tr.Name": [
+            "Çılgınlık",
+            "Delilik"
+          ]
+        },
+        "LunaticTorch": {
+          "loc.tr.Description": [
+            null,
+            "{OwnerName:sg} meşalesi acayip bir ışık ile parıldar, her düşman |Deliliğe|"
+          ],
+          "loc.tr.Name": [
+            null,
+            "Divane Meşale"
+          ]
+        },
+        "WindGirl": {
+          "loc.tr.Name": [
+            "Rüzgarların Tanrıçası",
+            "Rüzgarların Kızı"
+          ]
+        },
+        "Interview": {
+          "loc.tr.Description": [
+            null,
+            "{OwnerName} olay yerinde vaka hakkında soruşturma yürütmekte."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Süregiden Görüşme"
+          ]
+        },
+        "InterviewDone": {
+          "loc.tr.Description": [
+            null,
+            "{OwnerName} vakanın gerçeklerini bir araya getirdi! \nBunbunmaru gazetesinde özel sayı yayınlayacak."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Tamamlanmış Görüşme"
+          ]
+        },
+        "RinSummon": {
+          "loc.tr.Description": [
+            null,
+            "{OwnerName} {Level} Hıçlı Ruhu canlandırabilir.\nHer {Limit} tur başı yeni bir tane eklenir."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Ruhsal Diriliş"
+          ]
+        },
+        "RinAura": {
+          "loc.tr.Description": [
+            null,
+            "{OwnerName} tarafından çağırılmış Hıçlı Ruhlar intikam mermileri ile {Level} hasar verirler."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Coşkun Alev"
+          ]
+        },
+        "Fengyin": {
+          "loc.tr.Description": [
+            null,
+            "{PlayerName} {Duration:plural one='turun sonuna kadar' other= 'sıradaki % tur'} saldırı kartları kullanamaz."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Mühürlenme"
+          ]
+        },
+        "FirepowerIsJustice": {
+          "loc.tr.Description": [
+            "{OwnerName:sg} |Ateşgücü|sü asla {PlayerName:s}kinden az olmaz.",
+            "{OwnerName:sg} kendi |Ateşgücü| asla {PlayerName:sl}n az olmaz."
+          ]
+        },
+        "PrivateSquare": {
+          "loc.tr.Description": [
+            "Oynanmış her {Limit} kart için, {OwnerName} {PlayerName:sd} {Level} hasar verir.\n{Count} kart kaldı.",
+            "{OwnerName} {PlayerName:sd} oynanmış her {Limit} kart için {Level} hasar verir.\n{Count} kart kaldı."
+          ],
+          "loc.tr.Name": [
+            "Gümüş Kilitlenmesi",
+            "Gümüş Kısıtlama"
+          ]
+        },
+        "Emi": {
+          "loc.tr.Description": [
+            null,
+            "{OwnerName} {Duration:plural one='turun sonuna kadar' other='sıradaki % tur'} hareket edemez."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Elektromanyetik Müdahale"
+          ]
+        },
+        "TurnStartPurify": {
+          "loc.tr.Name": [
+            null,
+            "Sıradaki Tur Saflaştırma"
+          ]
+        },
+        "Charging": {
+          "loc.tr.Brief": [
+            "{PlayerName:sg} ne zaman {TriggerLevel} veya fazlası |Hücum|u varsa, kendisi |Patlama|ya girer.",
+            "{PlayerName:sg} {TriggerLevel} veya fazla |Enerji|si olduğunda, kendisi |Patlama|ya girer."
+          ],
+          "loc.tr.Description": [
+            "{PlayerName:sg} ne zaman {TriggerLevel} veya fazlası |Hücum|u varsa, kendisi |Patlama|ya girer.",
+            "{PlayerName:sg} ne zaman {TriggerLevel} veya fazlası |Enerji|si varsa, kendisi |Patlama|ya girer."
+          ],
+          "loc.tr.Name": [
+            "Hücum",
+            "Enerji"
+          ]
+        },
+        "Concentration": {
+          "loc.tr.Brief": [
+            "Sıradaki bir veya daha fazla |Aşırı| efektlerini çalıştırmak için |Hücum| harcanması gerekmez.",
+            "Sıradaki bir veya daha fazla |Aşırı| efektlerini çalıştırmak için |Enerji| harcanması gerekmez."
+          ],
+          "loc.tr.Description": [
+            "Sonraki {Level:plural one='' other='% '}|Aşırı| efekt{Level:plural one='ini' other='lerini'} çalıştırmak için |Hücum| harcanması gerekmez.",
+            "Sonraki {Level:plural one='' other='% '}|Aşırı| efekt{Level:plural one='ini' other='lerini'} çalıştırmak için |Enerji| harcanması gerekmez."
+          ]
+        },
+        "SolarSystemSe": {
+          "loc.tr.Brief": [
+            "{PlayerName:sg} turu başladığında, biraz |Hücum| elde eder.",
+            "{PlayerName:sg} turu başladığında, bir miktar |Enerji| elde eder."
+          ],
+          "loc.tr.Description": [
+            "{PlayerName:sg} turu başladığında, {Level} |Hücum| elde eder.",
+            "{PlayerName:sg} turu başladığında, {Level} |Enerji| elde eder."
+          ]
+        },
+        "PerfectServantWSe": {
+          "loc.tr.Brief": [
+            null,
+            "Sıradaki tur kart çektikten sonra, elindeki her kartın |geçici olarak bedeli| azalır."
+          ],
+          "loc.tr.Description": [
+            null,
+            "{OwnerName:sg} gelecek kart çekme aşamasından sonra, elindeki tüm kartlar |geçici olarak| daha az {Anys} ister."
+          ],
+          "loc.tr.ExtraDescription": [
+            null,
+            "{OwnerName:sg} gelecek kart çekme aşamasından sonra, elindeki tüm kartlar |geçici olarak| {Level} rastgele mana daha az ister."
+          ],
+          "loc.tr.ExtraDescription2": [
+            null,
+            "{OwnerName:sg} gelecek kart çekme aşamasından sonra, elindeki tüm kartlar |geçici olarak| {Level} rastgele mana daha az ister."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Mükemmel Hizmetçi"
+          ]
+        },
+        "EvilMaidSe": {
+          "loc.tr.Brief": [
+            null,
+            "Gelecek bir kaç tur boyunca verilen hasar ikiye katlanır."
+          ],
+          "loc.tr.Description": [
+            null,
+            "{OwnerName:sg} saldırıları {Level:plural one='turun sonuna kadar' other='% tur boyunca'} iki katı daha fazla hasar verir."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Şeytanın Hizmetkarı"
+          ]
+        },
+        "EvilMaidDoubleAttack": {
+          "loc.tr.Brief": [
+            null,
+            "{PlayerName:sg} verdiği hasarı ikiye katlar."
+          ],
+          "loc.tr.Description": [
+            null,
+            "{PlayerName:sg} verdiği hasarı ikiye katlar (kalan süre: {Duration} tur)."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Şeytanın Hizmetkarı"
+          ]
+        },
+        "MihuanJackSe": {
+          "loc.tr.Brief": [
+            null,
+            "{PlayerName:sg} turu başladığında, |Zaman Titreşimi| elde eder."
+          ],
+          "loc.tr.Description": [
+            null,
+            "{PlayerName:sg} turu başladığında, {Level} |Zaman Titreşimi| elde eder."
+          ]
+        },
+        "StopTimeSe": {
+          "loc.tr.Brief": [
+            null,
+            "{PlayerName:sg} turu sonlandığında, harcanmamış bazı rastgele manayı kaybetmek yerine sakla."
+          ],
+          "loc.tr.Description": [
+            null,
+            "{PlayerName:sg} turu sonlandığında, harcanmamış {Level} tane rastgele manayı kaybetmek yerine sakla."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Donmuş Zaman"
+          ]
+        },
+        "SakuyaKillerSe": {
+          "loc.tr.Brief": [
+            null,
+            "{PlayerName:sg} turu sonlandığında veya ne zaman bir düşman yenilirse, desteye |Fırlatma Bıçağı| ekle"
+          ],
+          "loc.tr.Description": [
+            null,
+            "{PlayerName:sg} turu sonlandığında veya ne zaman bir düşman yenilirse, desteye |% Fırlatma Bıçağı| ekle"
+          ],
+          "loc.tr.Name": [
+            null,
+            "Sisteki Yırtıcı"
+          ]
+        },
+        "SilverBladeSe": {
+          "loc.tr.Brief": [
+            null,
+            "Ne zaman bir saldırı kartı kullanılırsa, |Bariyer| elde et."
+          ],
+          "loc.tr.Description": [
+            null,
+            "Ne zaman bir saldırı kartı kullanılırsa, {Level} |Bariyer| elde et."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Gümüş Boyutu"
+          ]
+        },
+        "SpecialClockSe": {
+          "loc.tr.Brief": [
+            null,
+            "{PlayerName:sg} turu başladığında, elindeki bazı kartları seçip, onları ıskartlayın ve o kadar kart seçin"
+          ],
+          "loc.tr.Description": [
+            null,
+            "{PlayerName:sg} turu başladığında, elinden {Level:plural one='bir kartı' other='%'e kadar kart'} seçip ıskarta edebilir, ve o kadar kart çekebilirsin."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Özel Kronometre"
+          ]
+        },
+        "KnifeWithLockedOn": {
+          "loc.tr.Brief": [
+            null,
+            "|Fırlatma Bıçakları|, oynandığında |Kenetlenme| uygular."
+          ],
+          "loc.tr.Description": [
+            null,
+            "|Fırlatma Bıçakları|, oynandığında hedefe {Level} |Kenetlenme| uygular."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Sıradaki Sensin!"
+          ]
+        },
+        "DrawPhaseAddKnife": {
+          "loc.tr.Brief": [
+            null,
+            "Turun başlangıcında desteden kart çekmek yerine, eline |Bıçak| ekle."
+          ],
+          "loc.tr.Description": [
+            null,
+            "Turun başlangıcında desteden kart çekmek yerine, eline {Limit} |Bıçak| ekle."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Tur Başlangıcı Kart Çekmek yerine |Bıçak| Elde Et"
+          ]
+        },
+        "DangerousMagicianSe": {
+          "loc.tr.Brief": [
+            null,
+            "Ne zaman bir |Fırlatma Bıçağı| kullanılırsa, {PlayerName} biraz |Zaman Titreşimi| elde eder."
+          ],
+          "loc.tr.Description": [
+            null,
+            "Ne zaman bir |Fırlatma Bıçağı| kullanılırsa, {PlayerName} {Level} |Zaman Titreşimi| elde eder."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Tehlikeli Sihirbaz"
+          ]
+        },
+        "Cold": {
+          "loc.tr.Brief": [
+            null,
+            "{OwnerName:sg} elleri soğuktan titriyor! Sıcaklık sonraki turun başlangıcında yenilenir."
+          ],
+          "loc.tr.Description": [
+            null,
+            "{OwnerName:sg} elleri soğuktan titriyor! Sıcaklık sonraki turun başlangıcında yenilenir."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Soğuk"
+          ]
+        },
+        "LoseSpiritSe": {
+          "loc.tr.Brief": [
+            null,
+            "{PlayerName:sg} turu başladığında, biraz |Ruh| kaybet."
+          ],
+          "loc.tr.Description": [
+            null,
+            "{PlayerName:sg} turu başladığında, {Level} |Ruh| kaybet."
+          ]
+        },
+        "SeeFengshuiSe": {
+          "loc.tr.Brief": [
+            null,
+            "{PlayerName:sg} turu başladığında, |Kehanet|le.\nBu yöntem ile ne zaman bir |Defans| kartı ıskarta edilirse, |Blok| elde et."
+          ],
+          "loc.tr.Description": [
+            null,
+            "{PlayerName:sg} turu başladığında, {Scry} |Kehanet|le.\nBu yöntem ile ne zaman bir |Defans| kartı ıskarta edilirse, {Block} |Blok| elde et."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Feng Shui Manipülasyonu"
+          ]
+        },
+        "YonglinCardSe": {
+          "loc.tr.Brief": [
+            null,
+            "{PlayerName} turdaki ilk kartı oynadığında, eline oynanan kartın kopyalarını ekle.\nKopyaları |geçici olarak| {Mana} ister ve Kopyalarda |Sürgün| ve |Eterik| vardır."
+          ],
+          "loc.tr.Description": [
+            null,
+            "{PlayerName} turdaki ilk kartı oynadığında, eline oynanan kartın {Level:plural one='kopyasını' other='% tane kopyasını'} ekle.\nKopyaları |geçici olarak| {Mana} ister ve Kopyalarda |Sürgün| ve |Eterik| vardır."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Münzevi Büyücü"
+          ]
+        },
+        "ChillSe": {
+          "loc.tr.Brief": [
+            null,
+            "Donma uygulandığında, {OwnerName} sağlık kaybeder."
+          ],
+          "loc.tr.Description": [
+            null,
+            "Donma uygulandığında, {OwnerName} {Level} sağlık kaybeder."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Donma"
+          ]
+        },
+        "UseCardToLoseGame": {
+          "loc.tr.Brief": [
+            null,
+            "Belirli sayıda kart oynadıktan sonra oyunu kaybeder."
+          ],
+          "loc.tr.Description": [
+            null,
+            "{Count} tane kart oynadıktan sonra oyunu kaybeder."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Kısa Yaşam Beklentisi"
+          ]
+        },
+        "NextTurnLoseGame": {
+          "loc.tr.Brief": [
+            null,
+            "Sonraki turda oyunu kaybet."
+          ],
+          "loc.tr.Description": [
+            null,
+            "Sonraki turda oyunu kaybet."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Sonraki Tur Kaybet"
+          ]
+        },
+        "GrimoireStudySe": {
+          "loc.tr.Brief": [
+            null,
+            "{OwnerName:sg} turu sonlandığında, ele |Gökkuşağı| ekle"
+          ],
+          "loc.tr.Description": [
+            null,
+            "{OwnerName:sg} turu sonlandığında, ele |Gökkuşağı| ekle"
+          ]
+        },
+        "ShannvAbilitySe": {
+          "loc.tr.Brief": [
+            null,
+            "{PlayerName:sg} turu sonlandığında, Her düşmana |Zehir| uygula."
+          ],
+          "loc.tr.Description": [
+            null,
+            "{PlayerName:sg} turu sonlandığında, Her düşmana {Level} |Zehir| uygula."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Bilinmeyen Hastalık"
+          ]
+        },
+        "BailianBlackSe": {
+          "loc.tr.Brief": [
+            null,
+            "Saldırı veya yetenek olmayan tüm kartlar bedeli {Mana} olur ve |Sürgün| elde ederler."
+          ],
+          "loc.tr.Description": [
+            null,
+            "Saldırı veya yetenek olmayan tüm kartlar bedeli {Mana} olur ve |Sürgün| elde ederler."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Karanlığı Kucakla"
+          ]
+        },
+        "MeihongFireSe": {
+          "loc.tr.Brief": [
+            null,
+            "{PlayerName:sg} turu sonlandığında ve ne zaman bir |Şanssızlık| veya Durum kartı çekildiğinde, her düşmana hasar ver."
+          ],
+          "loc.tr.Description": [
+            null,
+            "{PlayerName:sg} turu sonlandığında ve ne zaman bir |Şanssızlık| veya Durum kartı çekildiğinde, her düşmana {Level} hasar ver."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Ayrım Yapmayan Tutuşma"
+          ]
+        },
+        "MeihongPowerSe": {
+          "loc.tr.Brief": [
+            null,
+            "{PlayerName:sg} turu başladığında, |Ateşgücü| elde et.\nSavaşın sonunda, eğer {PlayerName:sg} sağlığı yarıdan az ise, sağlık elde et."
+          ],
+          "loc.tr.Description": [
+            null,
+            "{PlayerName:sg} turu başladığında, {Level} |Ateşgücü| elde et.\nSavaşın sonunda, eğer {PlayerName:sg} sağlığı yarıdan az ise, {Heal} sağlık elde et."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Ebedi Alev"
+          ]
+        },
+        "HuiyeManaSe": {
+          "loc.tr.Brief": [
+            null,
+            "{PlayerName:sg} turu sonlandığında, {Count} rastgele mana elde et; her tur {Level} artar."
+          ],
+          "loc.tr.Description": [
+            null,
+            "{PlayerName:sg} turu sonlandığında, {Count} rastgele mana elde et; bu efekt her tur {Level} artar."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Bambu Kesicinin Öyküsü"
+          ]
+        },
+        "RangziFanshuSe": {
+          "loc.en.Name": [
+            null,
+            "Sweet Sweet Potato"
+          ]
+        },
+        "ZhenmiaowanAttackSe": {
+          "loc.tr.Brief": [
+            null,
+            "Beceri kartların bedeli bu tur boyunca {Mana] azalır."
+          ],
+          "loc.tr.Description": [
+            null,
+            "Beceri kartların bedeli bu tur boyunca {Mana] azalır."
+          ],
+          "loc.tr.ExtraDescription": [
+            null,
+            "Beceri ve defans kartların bedeli bu tur boyunca {Mana] azalır."
+          ],
+          "loc.tr.ExtraDescription2": [
+            null,
+            "Beceri ve defans kartların bedeli bu tur boyunca {Mana] azalır."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Issun-Boushi Neslinden gelen"
+          ]
+        },
+        "ModuoluoFireSe": {
+          "loc.tr.Brief": [
+            null,
+            "Ne zaman <sprite=\"ManaSprite\" name=\"P\"> harcanırsa, her düşmana hasar vur."
+          ],
+          "loc.tr.Description": [
+            null,
+            "Ne zaman <sprite=\"ManaSprite\" name=\"P\"> harcanırsa, her düşmana {Level} hasar vur."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Ena'nın Ateşi"
+          ]
+        },
+        "RinDrawSe": {
+          "loc.tr.Brief": [
+            null,
+            "Ne zaman bir durum kartı çekilirse, kart çek."
+          ],
+          "loc.tr.Description": [
+            null,
+            "Ne zaman bir durum kartı çekilirse, {Level:plural one='% tane kart' other='% tane kart'} çek."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Ruh Ataması"
+          ]
+        },
+        "HekaHellRainSe": {
+          "loc.tr.Brief": [
+            null,
+            "Oynanan her kart için, turun sonunda her düşmana hasar vur."
+          ],
+          "loc.tr.Description": [
+            null,
+            "Oynanan her kart için, turun sonunda her düşmana {Level} hasar vur. (Şuanda {Count})"
+          ],
+          "loc.tr.Name": [
+            null,
+            "Cehennemin Yağmuru"
+          ]
+        },
+        "TiangouOrderSe": {
+          "loc.tr.Brief": [
+            null,
+            "{OwnerName} hasar yediğinde, {PlayerName} |Blok| elde eder."
+          ],
+          "loc.tr.Description": [
+            null,
+            "{OwnerName} hasar yediğinde, {PlayerName} {Level} |Blok| elde eder."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Güçlü Tengu'nun Emri"
+          ]
+        },
+        "SkyWaterSe": {
+          "loc.en.Name": [
+            null,
+            "Heavenly Water Miracle"
+          ]
+        }
+      }
+    },
+    "UnitName": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "DefaultPlayer": {
+          "loc.tr.AccusativeDefault": [
+            null,
+            "Oyuncuyu"
+          ],
+          "loc.tr.DativeDefault": [
+            null,
+            "Oyuncuya"
+          ],
+          "loc.tr.LocativeDefault": [
+            null,
+            "Oyuncuda"
+          ]
+        },
+        "Reimu": {
+          "loc.tr.AccusativeDefault": [
+            null,
+            "Reimu Hakurei'yi"
+          ],
+          "loc.tr.AccusativeShort": [
+            null,
+            "Reimu'yu"
+          ],
+          "loc.tr.DativeDefault": [
+            null,
+            "Reimu Hakurei'ye"
+          ],
+          "loc.tr.DativeShort": [
+            null,
+            "Reimu'ya"
+          ],
+          "loc.tr.LocativeDefault": [
+            null,
+            "Reimu Hakurei'de"
+          ],
+          "loc.tr.LocativeShort": [
+            null,
+            "Reimu'da"
+          ]
+        },
+        "Marisa": {
+          "loc.tr.AccusativeDefault": [
+            null,
+            "Marisa Kirisame'yi"
+          ],
+          "loc.tr.AccusativeShort": [
+            null,
+            "Marisa'yı"
+          ],
+          "loc.tr.DativeDefault": [
+            null,
+            "Marisa Kirisame'ye"
+          ],
+          "loc.tr.DativeShort": [
+            null,
+            "Marisa'ya"
+          ],
+          "loc.tr.LocativeDefault": [
+            null,
+            "Marisa Kirisame'de"
+          ],
+          "loc.tr.LocativeShort": [
+            null,
+            "Marisa'da"
+          ]
+        },
+        "Sakuya": {
+          "loc.tr.AccusativeDefault": [
+            null,
+            "Sakuya İzayoi'yi"
+          ],
+          "loc.tr.AccusativeShort": [
+            null,
+            "Sakuya'yı"
+          ],
+          "loc.tr.DativeDefault": [
+            null,
+            "Sakuya İzayoi'ye"
+          ],
+          "loc.tr.DativeShort": [
+            null,
+            "Sakuya'ya"
+          ],
+          "loc.tr.LocativeDefault": [
+            null,
+            "Sakuya İzayoi'de"
+          ],
+          "loc.tr.LocativeShort": [
+            null,
+            "Sakuya'da"
+          ]
+        },
+        "Cirno": {
+          "loc.tr.AccusativeDefault": [
+            null,
+            "Cirno'yu"
+          ],
+          "loc.tr.DativeDefault": [
+            null,
+            "Cirno'ya"
+          ],
+          "loc.tr.LocativeDefault": [
+            null,
+            "Cirno'da"
+          ]
+        },
+        "Koishi": {
+          "loc.tr.AccusativeDefault": [
+            null,
+            "Koishi Komeiji'yi"
+          ],
+          "loc.tr.AccusativeShort": [
+            null,
+            "Koishi'yi"
+          ],
+          "loc.tr.DativeDefault": [
+            null,
+            "Koishi Komeiji'ye"
+          ],
+          "loc.tr.DativeShort": [
+            null,
+            "Koishi'ye"
+          ],
+          "loc.tr.LocativeDefault": [
+            null,
+            "Koishi Komeiji'de"
+          ],
+          "loc.tr.LocativeShort": [
+            null,
+            "Koishi'de"
+          ]
+        }
+      }
+    }
+  },
+  "files": {
+    "added": [
+      "assets/AA/UI/StatusEffects/25.Green/RangziFanshuSe.webp",
+      "assets/AA/UI/StatusEffects/26.TwoColors/SkyWaterSe.webp",
+      "card/Autumnal Harvest+.webp",
+      "card/Autumnal Harvest.webp",
+      "card/Butterfly's Wingbeats+.webp",
+      "card/Butterfly's Wingbeats.webp",
+      "card/Frantic Falling Leaves+.webp",
+      "card/Frantic Falling Leaves.webp",
+      "card/Heavenly Water Miracle+.webp",
+      "card/Heavenly Water Miracle.webp",
+      "card/It's Spring!+.webp",
+      "card/It's Spring!.webp",
+      "card/Luminescent Night+.webp",
+      "card/Luminescent Night.webp",
+      "card/Melancholic Garden+.webp",
+      "card/Melancholic Garden.webp",
+      "card/Private Vision+.webp",
+      "card/Private Vision.webp",
+      "card/Rainbow Danmaku Dupion+.webp",
+      "card/Rainbow Danmaku Dupion.webp",
+      "card/Sweet Sweet Potato+.webp",
+      "card/Sweet Sweet Potato.webp"
+    ],
+    "changed": [
+      "assets/AA/Units/SpellPortraits/Seija.webp",
+      "card/Boundary of Life and Death+.webp",
+      "card/Boundary of Life and Death.webp",
+      "card/Dangerous Illusionist+.webp",
+      "card/Dangerous Illusionist.webp",
+      "card/Descendent of the Inchlings+.webp",
+      "card/Fortress of Silver+.webp",
+      "card/Fortress of Silver.webp",
+      "card/Ichijou Returning Bridge+.webp",
+      "card/Ichijou Returning Bridge.webp",
+      "card/Mito no Mitsukuni+.webp",
+      "card/Mito no Mitsukuni.webp",
+      "card/Purify the Land+.webp",
+      "card/Sight of Distant Blade+.webp",
+      "card/Sight of Distant Blade.webp",
+      "card/Song of the Night Sparrow+.webp",
+      "card/Song of the Night Sparrow.webp",
+      "card/Spring-Colored Path+.webp",
+      "card/Spring-Colored Path.webp",
+      "card/Tortoiseshell Hell+.webp",
+      "card/Tortoiseshell Hell.webp",
+      "card/Transmigration of Hieda+.webp",
+      "card/Transmigration of Hieda.webp",
+      "card/Trick Bullets+.webp",
+      "card/Trick Bullets.webp",
+      "card/Waste Utilization+.webp",
+      "card/Waste Utilization.webp",
+      "card/Waves of Reversed Scale+.webp",
+      "card/Waves of Reversed Scale.webp",
+      "card/_DeepForest.Name_.webp",
+      "card/_QianGui.Name_+.webp",
+      "card/_QianGui.Name_.webp",
+      "card/index.json",
+      "config/BulletConfig.json",
+      "config/CardConfig.json",
+      "config/EffectConfig.json",
+      "config/ExhibitConfig.json",
+      "config/GunConfig.json",
+      "config/PieceConfig.json",
+      "loc/en/Card.yaml",
+      "loc/en/EnemyUnit.yaml",
+      "loc/en/Exhibit.yaml",
+      "loc/en/StatusEffect.yaml",
+      "loc/fr/EnemyUnit.yaml",
+      "loc/fr/Exhibit.yaml",
+      "loc/pl/Card.yaml",
+      "loc/pl/EnemyUnit.yaml",
+      "loc/ru/BluePoint.yaml",
+      "loc/ru/Card.yaml",
+      "loc/ru/Common.yaml",
+      "loc/ru/EnemyUnit.yaml",
+      "loc/tr/Keyword.yaml",
+      "loc/tr/StatusEffect.yaml",
+      "loc/tr/UnitName.yaml",
+      "loc/zh-Hans/Card.yaml",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Neutral.Black/SijiCard.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Neutral.Green/LilyChun.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/BattleManaPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/PlayBoard.cs"
+    ],
+    "removed": [
+      "card/Dual Vanish+.webp",
+      "card/Dual Vanish.webp",
+      "card/Glowing Night+.webp",
+      "card/Glowing Night.webp",
+      "card/Song of Distant Shore+.webp",
+      "card/Song of Distant Shore.webp",
+      "card/Suzuran Garden+.webp",
+      "card/Suzuran Garden.webp",
+      "card/_DanmuJade.Name_+.webp",
+      "card/_DanmuJade.Name_.webp",
+      "card/_JingyeGraze.Name_+.webp",
+      "card/_JingyeGraze.Name_.webp",
+      "card/_LilyChun.Name_+.webp",
+      "card/_LilyChun.Name_.webp",
+      "card/_RangziFanshu.Name_+.webp",
+      "card/_RangziFanshu.Name_.webp",
+      "card/_RangziSeed.Name_+.webp",
+      "card/_RangziSeed.Name_.webp",
+      "card/_SkyWater.Name_+.webp",
+      "card/_SkyWater.Name_.webp"
+    ],
+    "renamed": []
+  }
+}

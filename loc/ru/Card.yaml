@@ -1357,13 +1357,14 @@ DoremyDuplicate:
     её |копий|'} в руку.
   Name: Сон во сне
 MedicineGarden:
-  Description: "|d:Эта карта находится в разработке.\nПожалуйста, следите за обновлениями!|"
-  Name: Сад Сузуран
+  Description: "Все враги восполняют {Value1} здоровья.\nНакладывает {Value1} |Яда|\
+    \ на всех врагов."
+  Name: Сад Меланхолии
 PaluxiCurse:
   Description: "Наносит {Damage} урона.\nНакладывает {Value1} |Слабости| и |Уязвимости|.\n\
     Добавляет случайное |Несчастье| в стопку сброса. (После этой битвы оно исчезнет\
     \ из колоды )"
-  Name: Посещение храма глубокой ночью
+  Name: Возвращение злобы
 TodayYesterday:
   Description: "Даёт {Value2} |Уворота|.\nДаёт {Value1} |Огневой Мощи|, каждый раз,\
     \ когда {PlayerName} |Уворачивается| от атаки."
@@ -1407,16 +1408,21 @@ Zhulianshen:
 YuyukoSing:
   Description: "Наносит {Damage} урона.\nМожно |улучшать| неограниченное количество\
     \ раз."
-  Name: Песня с другой стороны
+  Name: Биение крыльев бабочки
 LigeluCard:
-  Description: "|d:Эта карта находится в разработке.\nПожалуйста, следите за обновлениями!|"
+  Description: "Даёт {Block} |Защиты|.\nДаёт {Value1} <sprite=\"Point\" name=\"Power\"\
+    >."
   Name: Светлая ночь
 YachieDefend:
   Description: "Предотвращает получение урона {Value1:plural one='% раз' other='%\
     \ раза'}.\nЕсли источником урона является враг, то он получает урон вместо {PlayerName:g}."
   Name: Черепаховый ад
 RuowujiCard:
-  Description: "|d:Эта карта находится в разработке.\nПожалуйста, следите за обновлениями!|"
+  Description: "Наносит {Damage} урона всем врагам.\n|За каждую затраченную этой картой\
+    \ <sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"U\">:| Даёт\
+    \ <sprite=\"ManaSprite\" name=\"G\">\n|За каждую затраченную этой картой <sprite=\"\
+    ManaSprite\" name=\"G\"><sprite=\"ManaSprite\" name=\"G\">:| Даёт <sprite=\"ManaSprite\"\
+    \ name=\"U\">."
   Name: Волны обратного масштаба
 ZoufangWater:
   Description: "Наносит {Damage} урона {Value1:plural one='% раз' other='% раза'}.\n\
@@ -1426,7 +1432,7 @@ ZoufangWater:
 ZoufangSnake:
   Description: "Отнимает {Value1} здоровья.\nВыберите одну из {Value2} случайных нейтральных\
     \ редких карт |Навыков| и добавьте ее в руку. Она |временно стоит| {Мана}."
-  Name: Поклонение местным богам
+  Name: Вера в коренных богов
 JunkoNightmare:
   Description: "|d:Эта карта находится в разработке.\nПожалуйста, следите за обновлениями!|"
   Name: Дрожащий кошмар
@@ -1497,9 +1503,6 @@ FindCollection:
 JungleMaster:
   Description: "Даёт {Block} |Защиты|.\n|В начале битвы:| Даёт {Value1} |Барьера|."
   Name: Лесные жители
-Reborn:
-  Name: Новая жизнь
-  Description: "Сбросьте левую крайнюю карту с руки.\nВозьмите карту."
 ChillPotion:
   Description: "|Нестабильные зелья| накладывают {Value1} |Обморожения| при использовании.\n\
     Добавляет {Value2:plural one='% |Нестабильное зелье|' other='% |Нестабильных зелий|'}\
@@ -1523,3 +1526,27 @@ BlueMogu:
   Description: Возьмите {Value1:plural one='% карту' other='% карты'}.
 HatateNews:
   Name: Новости о духе Какаси
+RangziSeed:
+  UpgradedDescription: Добавьте |Радугу| на верх стопки добора. Она имеет эффект |Изобилующая|.
+  Description: Добавьте |Жизнь| на верх стопки добора. Она имеет эффект |Изобилующая|.
+QianGui:
+  ExtraDescription1: "Наносит {Damage} урона.\n|d:Дебют:| Даёт {Value1} |Уворота|."
+  Description: "Наносит {Damage} урона.\n|Дебют:| Даёт {Value1} |Уворота|."
+DanmuJade:
+  Description: "Наносит {Damage} урона всем врагам.\nДобавляет {Value1:plural one='%\
+    \ |Радугу|' other='% |Радуги|'} в руку.\n|За каждую затраченную этой картой {Mana}:|\
+    \ Даёт {Value2} Огневой Мощи и Духовности."
+LilyChun:
+  Description: Добавляет в руку {Value1:plural one='% случайную карту' other='% случайные
+    карты'} с суммарной стоимостью 1. {Value1:plural one='Она имеет' other='Они имеют'}
+    эффекты |Изгнания| и |Эфирности|.
+  UpgradedDescription: Добавляет в руку {Value1:plural one='% случайную карту' other='%
+    случайные карты'} с суммарной стоимостью 1. {Value1:plural one='Она |временно
+    стоит|' other='Они |временно стоят|'} {Mana} и {Value1:plural one='имеет' other='имеют'}
+    эффекты |Изгнания| и |Эфирности|.
+SkyWater:
+  Description: "Возьмите {Value1:plural one='% карту' other='% карты'}.\nДаёт {Value2}\
+    \ |Защиты| в конце хода {PlayerName:g} за каждую сброшенную карту в этом ходу."
+JingyeGraze:
+  Description: "Даёт {Value1} |Уворота|.\nДаёт {Value2} |Временной Огневой Мощи| за\
+    \ каждый |Уворот| {PlayerName:g}."
