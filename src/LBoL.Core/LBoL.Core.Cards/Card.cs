@@ -1778,7 +1778,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 
 	public EntityName GetName()
 	{
-		return new EntityName(Id, Name);
+		return new EntityName("Card." + Id, Name);
 	}
 
 	public IEnumerable<Keyword> EnumerateCardKeywords()

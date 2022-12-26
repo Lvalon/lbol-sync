@@ -74,6 +74,7 @@ BaochunRenou:
   Description: "Dodaje {BaseMana} do bazy many.\nGdy {PlayerName} aktywuje swoją |Kartę\
     \ Zaklęć|, ulecz {Value1} życia."
   Name: Kukiełka Ogłoszająca Wiosnę
+  FlavorText: Jest Wiosna!
 Wanbaochui:
   Description: "Dodaje {BaseMana} do bazy many.\nZa każde {Mana} wydane na zagranie\
     \ |Podstawowej| karty zwiększ jej efekty liczbowe o 100%. (<sprite=\"ManaSprite\"\
@@ -176,9 +177,8 @@ SakuyaW:
 SakuyaU:
   Name: Magiczny Poker
   Description: "Dodaje {BaseMana} do bazy many. Karty unikalne dla |Sakuyi| są dodane\
-    \ do puli kart.\nPodczas pierwsz{Value2:plural one='ej tury' few='ych % tur' many='ych\
-    \ % tur'} dobierz o {Value1:plural one='% kartę' few='% karty' many='% kart'}\
-    \ więcej podczas fazy doboru."
+    \ do puli kart.\nDobieraj o {Value1:plural one='% kartę' few='% karty' many='%\
+    \ kart'} więcej podczas fazy doboru."
 CirnoU:
   Name: Kryształ Lodu Cirno
   Description: "Dodaje {BaseMana} do bazy many. Karty unikalne dla |Cirno| są dodane\
@@ -311,7 +311,7 @@ DiyuChepiao:
     few='% karty' many='% kart'}.
 ShoushiYubi:
   Name: Gohei Moriyi
-  Description: Odblokowywuje opcję usuwania kart w Szparach.
+  Description: Odblokowywuje zdolność |Oczyszczenia| do usuwania kart w Szparach.
 ZhanshuDaoliqi:
   Name: Taktyczny Przewodnik
   Description: Karty umiejętności kosztują o {Mana} mniej.
@@ -328,7 +328,7 @@ Yaoshi:
   Description: Gdy {PlayerName} otrzyma obrażenia poraz pierwszy w walce, zyskaj {Mana}.
 Mengriji:
   Name: Pamiętnik Snów
-  Description: Na początku tury {PlayerName:g}, jeżeli w ostatniej turze nie zagrano
+  Description: Na początku tury {PlayerName:g}, jeżeli w poprzedniej turze nie zagrano
     karty obrony, zyskaj {Mana}.
 Heilianhua:
   Name: Czarny Lotus
@@ -443,7 +443,7 @@ SunhuaiHufu:
   Name: Zepsuty Amulet
   ExtraDescription: "Na początku walki zyskaj {Value1} |Mocy| i {Value1} |Uduchowienia|\
     \ za każdą kartę |Nieszczęścia| w bibliotece.\nW bibliotece jest {Misfortunes:plural\
-    \ one='% kartę' few='% karty' many='% kart'} |Nieszczęścia|. "
+    \ one='% karta' few='% karty' many='% kart'} |Nieszczęścia|. "
 Jiaobu:
   Description: Gdy nabyta, |Ulepsz| {Value1:plural one='% losową kartę' few='% losowe
     karty' many='% losowych kart'} obrony w bibliotece.
@@ -465,8 +465,8 @@ Shiyou:
   Description: Gdy zyskany lub tracony jest <sprite="Point" name="Gold">, zyskaj {Mana}.
   Name: Olej
 Duandai:
-  Description: Na początku tury {PlayerName:g} podczas walki z elitarnymi wrogami
-    bądź bossami zyskaj {Mana}.
+  Description: Na początku tury {PlayerName:g} podczas walki z Elitarnymi Wrogami
+    bądź Bossami zyskaj {Mana}.
   Name: Wstążka
 BoliHufu:
   Description: Na początku walki zyskaj {Value1:plural one='% |Amulet|' few='% |Amulety|'
@@ -496,8 +496,8 @@ Moping:
     >.\n|Odnawiane, gdy wejdziesz w Szparę.|"
 Modaoshu:
   Name: Magiczny Przewodnik
-  Description: Gdy nabyta, dodaj jedną z {Value1} losowych |Rzadkich| neutralnych
-    kart aby dodać do biblioteki.
+  Description: Gdy nabyta, dodaj jedną z {Value1} losowych rzadkich neutralnych kart
+    aby dodać do biblioteki.
 Shaoyao:
   Name: Piwonia
   Description: Za każde wydane {Value1} {Mana} ulecz {Value2} życia. Następnie zmniejsz
@@ -516,7 +516,7 @@ Shuye:
     few='% |Uniki|' many='% |Uników|'}. Resetowane na końcu walki.
 Putao:
   Name: Winogrony
-  Description: Gdy nabyta, {PlayerName} zyskuje {Value1} maksymalnego życia.
+  Description: Gdy nabyta, zyskaj {Value1} maksymalnego życia.
 TiangouMuji:
   Name: Chodaki Tengu
   Description: Na początku walki {PlayerName} zyskuje {Value1} |Mocy|.
@@ -588,8 +588,8 @@ LuoboMoxing:
   Description: Na początku walki z Elitarnym wrogiem lub Bossem zyskaj {Value1} |Mocy|.
 JingboliJing:
   Name: Oczyszczone Kryształowe Zwierciadło
-  Description: Gdy {PlayerName} zrobi |Przewidzenie|, |Przweidź| o {Value1:plural
-    one='% kartę' few='% karty' many='% kart'} więcej.
+  Description: Podczas |Przewidzeń|, |Przweidź| o {Value1:plural one='% kartę' few='%
+    karty' many='% kart'} więcej.
 Headphone:
   Name: Słuchawki Wysokiej Jakości
   Description: Gdy karta z efektem |Synergii| jest zagrana, wykonaj każdy efekt |Synergii|
