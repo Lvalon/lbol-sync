@@ -19,14 +19,17 @@ public sealed class InfinityGemsSe : StatusEffect
 
 	private IEnumerable<BattleAction> OnOwnerTurnStarted(UnitEventArgs args)
 	{
-		NotifyActivating();
-		List<Card> list = new List<Card>();
-		list.AddRange(Battle.DrawZone);
-		list.AddRange(Battle.DiscardZone);
-		list.AddRange(Battle.HandZone);
-		Card[] exileCards = list.SampleMany(list.Count / 2, GameRun.EnemyBattleRng);
-		yield return PerformAction.Animation(Owner, "shoot3", 0.5f, "FingerSnap", 0.3f);
-		yield return new ExileManyCardAction(exileCards);
+		if (!Owner.HasStatusEffect<DragonBallSe>())
+		{
+			NotifyActivating();
+			List<Card> list = new List<Card>();
+			list.AddRange(Battle.DrawZone);
+			list.AddRange(Battle.DiscardZone);
+			list.AddRange(Battle.HandZone);
+			Card[] exileCards = list.SampleMany(list.Count / 2, GameRun.EnemyBattleRng);
+			yield return PerformAction.Animation(Owner, "shoot3", 0.5f, "FingerSnap", 0.3f);
+			yield return new ExileManyCardAction(exileCards);
+		}
 	}
 
 	private IEnumerable<BattleAction> FirstGain(Unit unit)

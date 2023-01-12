@@ -624,7 +624,11 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 
 	void IInputActionHandler.OnConfirm()
 	{
-		if (_currentPanelPhase == 2 && characterConfirmButton.interactable)
+		if (seedPanelRoot.gameObject.activeSelf)
+		{
+			seedConfirmButton.onClick.Invoke();
+		}
+		else if (_currentPanelPhase == 2 && characterConfirmButton.interactable)
 		{
 			characterConfirmButton.onClick.Invoke();
 		}

@@ -39,6 +39,8 @@ public sealed class Reimu : EnemyUnit
 		MoveType.ShootDebuff
 	};
 
+	private bool _summonTwoBalls;
+
 	private int _summonTimes;
 
 	private int _defendCount;
@@ -56,6 +58,7 @@ public sealed class Reimu : EnemyUnit
 		CountDown = 5;
 		_defendCount = 2;
 		_summonTimes = 0;
+		_summonTwoBalls = Difficulty == GameDifficulty.Lunatic;
 		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
 	}
 
@@ -86,6 +89,13 @@ public sealed class Reimu : EnemyUnit
 	{
 		yield return new EnemyMoveAction(this, GetMove(4));
 		yield return PerformAction.Animation(this, "shoot2", 0.5f);
+		if (_summonTwoBalls)
+		{
+			yield return new SpawnEnemyAction<YinyangyuRed>(this, 0);
+			yield return new SpawnEnemyAction<YinyangyuBlue>(this, 1);
+			_summonTimes += 2;
+			yield break;
+		}
 		switch (_summonTimes)
 		{
 		case 0:

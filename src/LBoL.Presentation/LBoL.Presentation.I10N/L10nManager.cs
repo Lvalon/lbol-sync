@@ -85,6 +85,12 @@ public class L10nManager : Singleton<L10nManager>
 			PreferShortName = true,
 			HideExhibitRarity = true,
 			Culture = new CultureInfo("tr")
+		},
+		[Locale.Ko] = new L10nInfo
+		{
+			VnTextRevealSpeed = 20f,
+			VnTextRevealAhead = 4f,
+			Culture = new CultureInfo("ko")
 		}
 	};
 

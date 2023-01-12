@@ -80,4 +80,18 @@ public sealed class WizardStudySe : StatusEffect
 		Active = false;
 		ActiveLevel = 0;
 	}
+
+	protected override void OnRemoved(Unit unit)
+	{
+		if (!Active)
+		{
+			return;
+		}
+		foreach (Card item in unit.Battle.EnumerateAllCards())
+		{
+			item.AuraCost -= ManaGroup.Anys(ActiveLevel);
+		}
+		Active = false;
+		ActiveLevel = 0;
+	}
 }

@@ -853,8 +853,12 @@ public class SystemBoard : UiPanel
 	{
 		new List<ExhibitWidget>();
 		float num = 0.1f;
-		foreach (Exhibit exhibit in exhibits)
+		foreach (var (num2, exhibit) in exhibits.WithIndices())
 		{
+			if (num2 == 0)
+			{
+				AudioManager.PlayUi("ExhibitChoose");
+			}
 			ExhibitWidget exhibitWidget = FindExhibit(exhibit);
 			if (source is StatusEffect { Owner: not null })
 			{

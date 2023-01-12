@@ -11,5 +11,6 @@ public enum Locale
 	Pl,
 	Pt,
 	Fr,
-	Tr
+	Tr,
+	Ko
 }

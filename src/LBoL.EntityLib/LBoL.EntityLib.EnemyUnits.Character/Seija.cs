@@ -24,12 +24,13 @@ public sealed class Seija : EnemyUnit
 		BuffAndClear
 	}
 
-	private List<Type> lastThree = new List<Type>
+	private readonly List<Type> _pool = new List<Type>
 	{
-		typeof(InfinityGemsSe),
-		typeof(SakuraWandSe),
+		typeof(ShendengSe),
 		typeof(HolyGrailSe)
 	};
+
+	private int _itemCount;
 
 	private MoveType Next { get; set; }
 
@@ -45,7 +46,12 @@ public sealed class Seija : EnemyUnit
 		}
 	}
 
-	private int ItemCount { get; set; }
+	private int QiannianLimit => Difficulty switch
+	{
+		GameDifficulty.Lunatic => 8, 
+		GameDifficulty.Hard => 9, 
+		_ => 10, 
+	};
 
 	private int MultiShootDamage => 5;
 
@@ -70,20 +76,14 @@ public sealed class Seija : EnemyUnit
 		yield return PerformAction.Effect(this, "RenzhenAura", 0f, null, 0f, PerformAction.EffectBehavior.Add);
 		yield return PerformAction.Effect(this, "SeijaExhibitLoop", 0f, null, 0f, PerformAction.EffectBehavior.Add);
 		yield return new ApplyStatusEffectAction<SingleJiandaoSe>(this, (GameRun.Difficulty != GameDifficulty.Lunatic) ? 1 : 2);
-		ItemCount = 1;
+		_itemCount = 1;
 	}
 
 	private IEnumerable<BattleAction> StartActions()
 	{
 		yield return PerformAction.Spell(this, "天下翻覆");
-		if (EnemyMoveRng.NextInt(0, 1) == 0)
-		{
-			yield return new ApplyStatusEffectAction<ShendengSe>(this, ShendengLevel);
-		}
-		else
-		{
-			yield return new ApplyStatusEffectAction<MadokaBowSe>(this, 2);
-		}
+		yield return BuffByType(_pool);
+		_itemCount = 2;
 	}
 
 	private IEnumerable<BattleAction> BuffAndClear()
@@ -96,49 +96,56 @@ public sealed class Seija : EnemyUnit
 		{
 			yield return new RemoveStatusEffectAction(item);
 		}
-		switch (ItemCount)
+		switch (_itemCount)
 		{
-		case 1:
-			if (HasStatusEffect<MadokaBowSe>())
-			{
-				yield return new ApplyStatusEffectAction<ShendengSe>(this, ShendengLevel);
-			}
-			else
-			{
-				yield return new ApplyStatusEffectAction<MadokaBowSe>(this, 2);
-			}
-			break;
 		case 2:
-		{
-			int value = GameRun.Difficulty switch
-			{
-				GameDifficulty.Hard => 9, 
-				GameDifficulty.Lunatic => 8, 
-				_ => 10, 
-			};
-			Seija target = this;
-			int? limit = value;
-			yield return new ApplyStatusEffectAction<QiannianShenqiSe>(target, null, null, null, limit);
+			_pool.Add(typeof(MadokaBowSe));
+			_pool.Add(typeof(QiannianShenqiSe));
+			yield return BuffByType(_pool);
 			break;
-		}
 		case 3:
-			lastThree.Shuffle(EnemyMoveRng);
-			yield return new ApplyStatusEffectAction(lastThree[0], this);
+			_pool.Add(typeof(InfinityGemsSe));
+			_pool.Add(typeof(SakuraWandSe));
+			yield return BuffByType(_pool);
 			break;
 		case 4:
-			yield return new ApplyStatusEffectAction(lastThree[1], this);
+			yield return BuffByType(_pool);
 			break;
 		case 5:
-			yield return new ApplyStatusEffectAction(lastThree[2], this);
+			yield return BuffByType(_pool);
 			break;
 		case 6:
 			yield return new ApplyStatusEffectAction<DragonBallSe>(this);
 			break;
 		}
-		int itemCount = ItemCount + 1;
-		ItemCount = itemCount;
-		itemCount = BigRoundCount + 1;
-		BigRoundCount = itemCount;
+		_itemCount++;
+		int bigRoundCount = BigRoundCount + 1;
+		BigRoundCount = bigRoundCount;
+	}
+
+	private BattleAction BuffByType(ICollection<Type> pool)
+	{
+		Type type = pool.Sample(EnemyMoveRng);
+		pool.Remove(type);
+		return BuffByType(type);
+	}
+
+	private BattleAction BuffByType(Type type)
+	{
+		if (type == typeof(ShendengSe))
+		{
+			return new ApplyStatusEffectAction<ShendengSe>(this, ShendengLevel);
+		}
+		if (type == typeof(MadokaBowSe))
+		{
+			return new ApplyStatusEffectAction<MadokaBowSe>(this, 2);
+		}
+		if (type == typeof(QiannianShenqiSe))
+		{
+			int? limit = QiannianLimit;
+			return new ApplyStatusEffectAction<QiannianShenqiSe>(this, null, null, null, limit);
+		}
+		return new ApplyStatusEffectAction(type, this);
 	}
 
 	private IEnumerable<BattleAction> PlayerLose()

@@ -79,7 +79,7 @@ public sealed class Marisa : EnemyUnit
 			break;
 		case MoveType.ShootAddCard:
 			yield return AttackMove(GetMove(1), Gun2, Damage2, 1, isAccuracy: false, multiGun: false, withSpell: true);
-			yield return AddCardMove(null, typeof(Riguang), Count2);
+			yield return AddCardMove(null, typeof(Riguang));
 			break;
 		case MoveType.ShootGraze:
 			yield return AttackMove(GetMove(2), Gun3, Damage3, 1, isAccuracy: false, multiGun: false, withSpell: true);
@@ -134,7 +134,7 @@ public sealed class Marisa : EnemyUnit
 			CountDown = EnemyMoveRng.NextInt(5, 6);
 			return;
 		}
-		if (CountDown == 1)
+		if (CountDown == 1 && Difficulty != GameDifficulty.Lunatic)
 		{
 			Next = MoveType.Charge;
 			return;

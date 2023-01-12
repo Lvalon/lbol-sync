@@ -33,14 +33,14 @@ TempFirepower:
   Name: Puissance Temporaire
   Description: "Jusqu'à la fin du tour, gagnez {Level} |Puissance|.\n(|Puissance|\
     \ augmente les dégâts infligés par les attaques.)"
-  Brief: "|Puissance| augmentée jusqu'à la fin du tour.\n(|Puissance| augmente les\
-    \ dégâts infligés par les attaques.)"
+  Brief: "|Puissance| augmentée jusqu'à la fin du tour.\n(la |Puissance| augmente\
+    \ les dégâts infligés par les attaques.)"
 Firepower:
   Name: Puissance
   Description: "Gagnez {Level} |Puissance|.\n(|Puissance| augmente les dégâts infligés\
     \ par les attaques.)"
-  Brief: "|Puissance| augmentée.\n(|Puissance| augmente les dégâts infligés par les\
-    \ attaques.)"
+  Brief: "|Puissance| augmentée.\n(la |Puissance| augmente les dégâts infligés par\
+    \ les attaques.)"
 TempFirepowerNegative:
   Description: "Jusqu'à la fin du tour, perdez {Level} |Puissance|.\n(|Puissance|\
     \ augmente les dégâts infligés par les attaques.)"
@@ -175,8 +175,8 @@ AbsorbPower:
   Description: À la fin du tour de {OwnerName}, gagnez {Level} |Puissance|.
   Name: Orbe Rouge
 Lunatic:
-  Description: "La lumière magique brille sur tout le monde. Poussé à la folie, les\
-    \ actions de {OwnerName} sont amplifiées.\nGagnez {Mana} au début du tour de {PlayerName}."
+  Description: "Une étrange lueur affecte tout le monde. Poussé à la folie, les actions\
+    \ de {OwnerName} sont amplifiées.\nGagnez {Mana} au début du tour de {PlayerName}."
   Name: Folie
 WindGirl:
   Description: l'|Esquive| de {OwnerName} est réapprovisionné à {Level} à la fin de
@@ -192,8 +192,9 @@ RinAura:
     supplémentaires avec leur frappe de vengeance.
   Name: Feu Ardent
 PrivateSquare:
-  Description: "Toutes les {Limit} cartes jouées, {OwnerName} inflige {Level} dégâts\
-    \ à {PlayerName}.\n{Count} carte{Count:plural one=' restante' other='s restantes'}."
+  Description: "Toutes les {Limit} cartes jouées, {OwnerName} inflige {Level} dégât{Level:plural\
+    \ one='' other='s'} à {PlayerName}.\n{Count} carte{Count:plural one=' restante'\
+    \ other='s restantes'}."
   Name: Blocus d'Argent
 RockHardAura:
   Description: '{OwnerName} est protégé par une clé de voûte, subissant {Level} moins
@@ -216,7 +217,7 @@ YuyukoDeath:
   Name: Loi de la Mortalité
 FastAttack:
   Description: Après avoir joué la première carte du tour, {PlayerName} reçoit {Level}
-    dégâts de {OwnerName}.
+    dégât{Level:plural one='' other='s'} de {OwnerName}.
   Name: Vitesse Pure
 DoremyLevel:
   Description: Plus on s'enfonce dans le rêve, plus les attaques de {OwnerName} sont
@@ -227,10 +228,11 @@ DreamServant:
   Name: Habitant du Rêve
 ScarletDestiny:
   Description: "Après {Limit} cartes jouées, {OwnerName} termine le tour de {PlayerName}.\n\
-    |d:({Count:pluriel one='% carte restante' autre='% cartes restantes'})|"
+    |d:({Count:plural one='% carte restante' other='% cartes restantes'})|"
   Name: Destin Écarlate
 SingleJiandaoSe:
-  Description: Chaque fois que {PlayerName} joue une carte, subissez {Level} dégâts.
+  Description: Chaque fois que {PlayerName} joue une carte, subissez {Level} dégât{Level:plural
+    one='' other='s'}.
   Name: Lame de Ciseaux Géante
 MadokaBowSe:
   Description: "À la fin du tour de {OwnerName}, ajoutez {Level} cartes Statut aléatoires\
@@ -252,7 +254,7 @@ BoliDajiejieSe:
   Brief: les |Boucliers| de {OwnerName} sont converti en |Barrières|.
 DoubleLianhuadieSe:
   Description: Chaque fois que {PlayerName} gagne |Bouclier| ou |Barrière|, il inflige
-    {Niveau} dégâts à un ennemi aléatoire.
+    {Level} dégât{Level:plural one='' other='s'} à un ennemi aléatoire.
   Name: Papillon Lotus Dichromatique
   Brief: Chaque fois que {PlayerName} gagne |Bouclier| ou |Barrière|, il inflige des
     dégâts à un ennemi aléatoire.
@@ -279,10 +281,11 @@ BoliPhantomSe:
 TaijiLiangyiSe:
   Description: Au début du tour de {PlayerName}, s'il {Level:plural one="n'y a aucune
     |Orbe Yin-Yang|" other="y a moins de % |Orbes Yin-Yang|"} dans la main, ajoutez
-    {Level:plural one='une |Orbe Yin-Yang|' other='des |Orbes Yin-Yang|'} à la main{Niveau
-    :pluriel="." other=" jusqu'à ce qu'il y en ait %."}
-  Brief: Au début du tour de {PlayerName}, s'il y a moins que cette quantité d'|Orbes
-    Yin-Yang| dans la main, ajoutez-les à la main jusqu'à ce qu'il y en ait suffisamment.
+    {Level:plural one='une |Orbe Yin-Yang|' other='des |Orbes Yin-Yang|'} à la main{Level:plural
+    one="." other=" jusqu'à ce qu'il y en ait %."}
+  Brief: Au début du tour de {PlayerName}, s'il y a moins d'une certaine quantité
+    d'|Orbes Yin-Yang| dans la main, ajoutez-en à la main jusqu'à ce qu'il y en ait
+    suffisamment.
   Name: La Naissance du Yin-Yang
 GuangxueMicai:
   Description: "{OwnerName} subit la moitié des dégâts des attaques {Duration:plural\
@@ -324,30 +327,30 @@ BurstDrawSe:
   Description: En entrant en |Saturation|, piochez {Level:plural one='% carte' other='%
     cartes'}.
 SolarSystemSe:
-  Brief: Au début du tour de {PlayerName}, gagnez des |Charges|.
+  Brief: Lorsque {PlayerName} débute son tour, gagnez des |Charges|.
   Name: Soleil d'Orrery
-  Description: Au début du tour de {PlayerName}, gagnez {Level} |Charge{Level:plural
+  Description: Lorsque {PlayerName} débute son tour, gagnez {Level} |Charge{Level:plural
     one='' other='s'}|.
 LearnAstrologySe:
-  Description: Au début du tour de {PlayerName}, s'il {Level:plural one="n'y a aucune"
-    other="y a moins de %"} |Astrologie| dans la main, ajoutez {Level:plural one='une
-    |Astrologie| dans' other='des |Astrologie|'} à la main{Niveau:pluriel="." other="
-    jusqu'à ce qu'il y en ait %."}
+  Description: Lorsque {PlayerName} débute son tour, s'il {Level:plural one="n'y a
+    aucune" other="y a moins de %"} |Astrologie| dans la main, ajoutez {Level:plural
+    one='une |Astrologie| dans' other='des |Astrologies|'} à la main{Level:plural
+    one="." other=" jusqu'à ce qu'il y en ait %."}
   Name: Étude d'Astrologie
-  Brief: Au début du tour de {PlayerName}, s'il y a moins que cette quantité d'|Astrologie|
+  Brief: Lorsque {PlayerName} débute son tour, s'il y a moins que cette quantité d'|Astrologie|
     dans la main, ajoutez-les à la main jusqu'à ce qu'il y en ait suffisamment.
 PotionJungleSe:
-  Description: À la fin du tour de {PlayerName}, ajoutez {Level:plural one='|% Potion
-    instable|' other='|% Potions instables|'} à la pile de défausse.
+  Description: Lorsque {PlayerName} finit son tour, ajoutez {Level:plural one='|%
+    Potion instable|' other='|% Potions instables|'} à la pile de défausse.
   Name: Forêt Fluorescente
-  Brief: À la fin du tour de {PlayerName}, ajoutez plusieurs |Potions instables| dans
-    la défausse.
+  Brief: Lorsque {PlayerName} finit son tour, ajoutez plusieurs |Potions instables|
+    dans la défausse.
 UpgradePotionSe:
-  Description: À la fin du tour de {PlayerName}, augmentez les dégâts infligés par
-    les |Potions instables| dans les piles de pioche et de défausse par {Level}.
+  Description: Lorsque {PlayerName} finit son tour, augmentez les dégâts infligés
+    par les |Potions instables| dans les piles de pioche et de défausse par {Level}.
   Name: Potion Raffinée
-  Brief: À la fin du tour de {PlayerName}, les dégâts de |Potion instable| dans la
-    pioche et la pile de défausse augmente.
+  Brief: Lorsque {PlayerName} finit son tour, les dégâts de |Potion instable| dans
+    la pioche et la pile de défausse augmente.
 PotionDefenseSe:
   Description: Jusqu'à la fin du tour, chaque fois qu'une |Potion instable| est utilisée,
     gagnez {Level} |Barrière{Level:plural one='' other='s'}|.
@@ -366,16 +369,17 @@ ChillPotionSe:
     des |Gelures| à sa cible.
   Name: Produits Chimiques Surgelés
 TimeAuraSe:
-  Description: "À la fin du tour de {PlayerName}, infligez {Level} dégâts à tous les\
-    \ ennemis.\nPerdez un niveau pour chaque ennemi endommagé."
+  Description: "Lorsque {PlayerName} finit son tour, infligez {Level} dégât{Level:plural\
+    \ one='' other='s'} à tous les ennemis.\nPerdez un niveau pour chaque ennemi endommagé."
   Name: Impulsion Temporelle
-  Brief: "À la fin du tour de {PlayerName}, infligez des dégâts à chaque ennemi.\n\
+  Brief: "Lorsque {PlayerName} finit son tour, infligez des dégâts à chaque ennemi.\n\
     Diminuez le niveau chaque fois que vous blessez un ennemi."
 GainKnifeSe:
-  Description: Au début du tour de {PlayerName}, ajoutez {Level} |Couteau{Level:plural
+  Description: Lorsque {PlayerName} débute son tour, ajoutez {Level} |Couteau{Level:plural
     one='' other='x'} de lancer| à la main.
   Name: Danse de l'Épée Étoilée
-  Brief: Au début du tour de {PlayerName}, ajoutez des |Couteaux de lancer| à la main.
+  Brief: Lorsque {PlayerName} débute son tour, ajoutez des |Couteaux de lancer| à
+    la main.
 PerfectServantUSe:
   Description: Au début du prochain tour de {OwnerName}, il ajoute {Level} {Mana}
     et pioche {Level:plural one='% carte' other='% cartes'}.
@@ -438,7 +442,8 @@ AbsorbSpirit:
 LunaticTorch:
   Name: Torche Lunatique
   Description: "La torche de {OwnerName} brille d'une lumière particulière, tous les\
-    \ ennemis sont poussés à la |Folie|.\nGagnez {Mana} au début du tour de {PlayerName}."
+    \ ennemis sont poussés à la |Folie|.\nGagnez {Mana} lorsque {PlayerName} débute\
+    \ son tour."
 Interview:
   Name: Interview en Cours
   Description: "{OwnerName} réalise des interviews sur place concernant l'incident."
@@ -455,9 +460,9 @@ Emi:
   Description: "{OwnerName} ne peut pas agir {Duration:plural one=\"jusqu'à la fin\
     \ du tour\" other=\"pendant % tours\"}."
 TurnStartPurify:
-  Name: Purification au Prochain tour
-  Description: "Au début du prochain tour de {PlayerName}, |Purifie| {Level}.\nRetirez\
-    \ cet effet à la fin du tour."
+  Name: Purification Imminente
+  Description: "Lorsque {PlayerName} débute son prochain tour, |Purifie| {Level}.\n\
+    Retirez cet effet à la fin du tour."
 RockHard:
   Name: Tête Dure !
   Description: '{OwnerName} subit {Level} dégâts en moins des attaques non bloquées.'
@@ -502,7 +507,8 @@ MirrorImage:
 Sleep:
   Name: Dévoreur de Rêves
   Description: "La |Barrière| de {OwnerName} est reconstituée à {Level} à la fin de\
-    \ son tour.\nSe réveille lorsqu'il subit des dégâts ou après {Count} tours."
+    \ son tour.\nSe réveille lorsqu'il subit des dégâts ou après {Count} tour{Count:plural\
+    \ one='' other='s'}."
 DreamMaster:
   Name: Créateur de Rêves
   Description: '{OwnerName} est le maître des rêves.'
@@ -534,8 +540,8 @@ JiangshenSe:
   Brief: Chaque fois qu'une carte est ajoutée pendant le combat, |Améliorez|-la.
 FreeFlySe:
   Name: Vol Libre
-  Description: Au début du tour de {PlayerName}, ajoutez {Level} {Mana}.
-  Brief: Au début du tour de {PlayerName}, ajoutez {Level} {Mana}.
+  Description: Lorsque {PlayerName} débute son tour, ajoutez {Level} {Mana}.
+  Brief: Lorsque {PlayerName} débute son tour, ajoutez {Level} {Mana}.
 YinyangXueyinSe:
   Name: Rune Yin-Yang
   Description: Après avoir joué une |Orbe Yin-Yang|, gagnez {Level} |Puissance temporaire|
@@ -646,7 +652,8 @@ BailianBlackSe:
 MeihongFireSe:
   Name: Allumage sans Distinction
   Description: À la fin du tour de {PlayerName} et chaque fois qu'un |Malheur| ou
-    une carte Statut est piochée, infligez {Level} dégâts à chaque ennemi.
+    une carte Statut est piochée, infligez {Level} dégât{Level:plural one='' other='s'}
+    à chaque ennemi.
   Brief: À la fin du tour de {PlayerName} et chaque fois qu'un |Malheur| ou une carte
     Statut est piochée, infligez des dégâts à chaque ennemi.
 HuiyeManaSe:
@@ -658,13 +665,13 @@ HuiyeManaSe:
 RangziFanshuSe:
   Name: Patate Douce Douce
 RinDrawSe:
-  Description: À chaque fois qu'une carte Statut est tirée, piochez {Level:plural
+  Description: À chaque fois qu'une carte Statut est piochée, piochez {Level:plural
     one='% carte' other='% cartes'}.
-  Brief: À chaque fois qu'une carte Statut est tirée, piochez des cartes.
+  Brief: À chaque fois qu'une carte Statut est piochée, piochez des cartes.
   Name: Affectation Spirituelle
 HekaHellRainSe:
-  Description: Pour chaque carte jouée, infligez {Level} dégâts à chaque ennemi à
-    la fin du tour. (Actuellement {Count})
+  Description: Pour chaque carte jouée, infligez {Level} dégât{Level:plural one=''
+    other='s'} à chaque ennemi à la fin du tour. (Actuellement {Count})
   Brief: Pour chaque carte jouée, infligez des dégâts à chaque ennemi à la fin du
     tour.
   Name: Pluie de l'Enfer
@@ -682,11 +689,11 @@ RainbowMarketSe:
 KokoroDanceSe:
   Name: Nô des Ténèbres
   Description: Chaque fois qu'un ennemi reçoit un |Malus|, {PlayerName} lui inflige
-    {Level} dégâts.
+    {Level} dégât{Level:plural one='' other='s'}.
   Brief: Lorsque l'ennemi gagne des effets négatifs, {PlayerName} lui inflige des
     dégâts.
 YachieDefendSe:
-  Name: Enfer d'Écaille de Tortue
+  Name: Enfer des Tortues
   Brief: "Empêchez les prochaines fois {OwnerName} de perdre de la vie.\nSi la source\
     \ est un ennemi, cet ennemi perd autant de points de vie à la place."
   Description: "Empêchez {Level:plural one='la prochaine' other='les % prochaines'}\
@@ -714,7 +721,7 @@ ZhenmiaowanAttackSe:
 ModuoluoFireSe:
   Name: Feu d'Ena
   Description: Chaque fois que <sprite="ManaSprite" name="P"> est dépensé, infligez
-    {Level} dégâts à chaque ennemi.
+    {Level} dégât{Level:plural one='' other='s'} à chaque ennemi.
   Brief: Chaque fois que <sprite="ManaSprite" name="P"> est dépensé, infligez des
     dégâts à chaque ennemi.
 MeihongPowerSe:
@@ -783,7 +790,7 @@ MoonWorldSe:
   Name: Monde Pur
   Description: Au début du tour de {PlayerName}, {Level} carte{Level:plural one='
     aléatoire' other='s aléatoires'} dans la main gagne{Level:plural one='' other='ent'}
-    |Pure| ce combat.
+    |Pur| ce combat.
   Brief: Au début du tour de {PlayerName}, {Level:plural one='une carte aléatoire'
     other='des cartes aléatoires'} dans la main gagne{Level:plural one='' other='ent'}
-    |Pure| ce combat.
+    |Pur| ce combat.

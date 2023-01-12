@@ -5,6 +5,7 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
+using LBoL.Core.StatusEffects;
 
 namespace LBoL.EntityLib.Cards.Character.Reimu;
 
@@ -13,13 +14,12 @@ public sealed class Zhuizongfu : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		bool hasShield = Battle.Player.Shield > 0;
 		CardGuns = new Guns(GunName, Value1);
 		foreach (GunPair gunPair in CardGuns.GunPairs)
 		{
 			yield return AttackAction(selector, gunPair);
 		}
-		if (hasShield)
+		if (Battle.Player.HasStatusEffect<TempFirepower>())
 		{
 			yield return new GainManaAction(Mana);
 		}
