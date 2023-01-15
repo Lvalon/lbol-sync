@@ -217,6 +217,8 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 
 	public GameRunController CurrentGameRun { get; private set; }
 
+	public static bool ShowPoseAnimation { get; set; }
+
 	public int CurrentGameRunPlayedSeconds
 	{
 		get
@@ -653,6 +655,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 	{
 		yield return CoSetupGameRun(gameRun);
 		yield return CoEnterNextStage();
+		ShowPoseAnimation = true;
 	}
 
 	private IEnumerator CoRestoreGameRun(GameRunSaveData saveData)
@@ -709,6 +712,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		default:
 			throw new ArgumentOutOfRangeException();
 		}
+		ShowPoseAnimation = true;
 		PlatformHandler.SetGameRunInfo(gameRun);
 	}
 

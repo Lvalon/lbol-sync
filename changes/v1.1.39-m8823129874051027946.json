@@ -1,0 +1,3793 @@
+{
+  "version": "1.1.39",
+  "build": "",
+  "previous": "v1.1.38-m488312280940422263",
+  "entities": {
+    "Card": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "DoubleJiejie": {
+          "loc.tr.Description": [
+            "{Damage} hasar ver.\nEğer bariyerin varsa iki kere hasar verir.",
+            "{Damage} hasar ver.\nEğer {PlayerName:sg} |Bariyeri| varsa iki sefer hasar verir."
+          ]
+        },
+        "MengzhiYuzha": {
+          "loc.tr.Description": [
+            "{Damage} hasar ver.\nEline bir |İkna İğnesi| ekler.",
+            "{Damage} hasar ver.\nEline bir |Temizleyici İğne| ekler."
+          ],
+          "loc.tr.Name": [
+            "Hayallerin Muskası",
+            "Hayali Muska"
+          ]
+        },
+        "Zhuizongfu": {
+          "loc.ru.Description": [
+            "Наносит {Damage} урона случайному врагу {Value1:plural one='% раз' other='% раза'}.\nДаёт {Mana}, если у {PlayerName:g} есть |Барьер|.",
+            "Наносит {Damage} урона случайному врагу {Value1:plural one='% раз' other='% раза'}.\nДобавляет {Mana}, если у {PlayerName:g} есть |Барьер|."
+          ]
+        },
+        "ReimuFestival": {
+          "loc.en.Description": [
+            null,
+            "At the start of {PlayerName}'s turn, gain 2 |Temporary Firepower|."
+          ],
+          "loc.en.Name": [
+            null,
+            "Endless Banquets"
+          ],
+          "loc.fr.Description": [
+            null,
+            "{PlayerName} gagne {Value1} point{Value1:plural one='' other='s'} de |Puissance Temporaire| au début de son tour."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Banquet Interminable"
+          ]
+        },
+        "FreeFly": {
+          "loc.ru.Description": [
+            "В начале хода {PlayerName:g} даёт {Mana}.",
+            "В начале хода {PlayerName:g} добавляет {Mana}."
+          ]
+        },
+        "YinyangXueyin": {
+          "UpgradedValue2": [
+            3,
+            1
+          ]
+        },
+        "HuanxiangTouying": {
+          "loc.ru.Description": [
+            "Даёт {Mana}.\nВыберите случайную карту со стоимостью 1, 2, или 3 и возьмите её в руку. Она получает эффекты |Изгнания| и |Эфирности|.",
+            "Добавляет {Mana}.\nВыберите случайную карту со стоимостью 1, 2, или 3 и возьмите её в руку. Она получает эффекты |Изгнания| и |Эфирности|."
+          ],
+          "loc.ru.UpgradedDescription": [
+            "Даёт {Mana}.\nВыберите случайную карту со стоимостью 1, 2, 3, 4 или 5 и возьмите её в руку. Она получает эффекты |Изгнания| и |Эфирности|.",
+            "Добавляет {Mana}.\nВыберите случайную карту со стоимостью 1, 2, 3, 4 или 5 и возьмите её в руку. Она получает эффекты |Изгнания| и |Эфирности|."
+          ]
+        },
+        "OutInGap": {
+          "loc.tr.Name": [
+            "Sınırları Aşmak",
+            "Sınırların Ötesinde"
+          ]
+        },
+        "Jiangshen": {
+          "loc.tr.Description": [
+            null,
+            "{PlayerName} savaş esnasında bir kart eklediğinde |Yükseltilir|.\nEle {Value1:plural one='% |Yin-Yang Küresi|' other='% |Yin-Yang Küresi|'} ekler."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Vefalı Meditasyon"
+          ]
+        },
+        "HuijuQiankun": {
+          "loc.tr.Description": [
+            null,
+            "Elden her kartı |Sürgün| et ve bir |Yin-Yang Küresi| ekle. \n|Sürgün| edilen her kart için |Yin-Yang Küresi| {Value1} daha fazla hasar verir."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Yin-Yang Birleşmesi"
+          ]
+        },
+        "ReimuInstant": {
+          "loc.tr.Description": [
+            null,
+            "{Damage} hasar ver.\nTuru sonlandırır ve {PlayerName} ekstra bir tur daha oynar.\n|Zaman Sınırı| {Mana}."
+          ],
+          "loc.tr.Name": [
+            null,
+            "\"Hayali Mühür -Flaş-\""
+          ]
+        },
+        "DoubleLianhuadie": {
+          "loc.tr.Description": [
+            null,
+            "{PlayerName} |Blok| veya |Bariyer| edindiğinde rastgele bir düşmana {Value1} hasar ver."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Renkli Nilüfer Kelebeği"
+          ]
+        },
+        "BoliPhantom": {
+          "loc.tr.Description": [
+            null,
+            "{PlayerName} |Temizleyici İğne| olmayan bir kartı |Sürgün| ettiğinde, ele |geçici olarak| {Mana} bedelinde bir |Temizleyici İğne| ekle."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Hakurei İllüzyonu"
+          ]
+        },
+        "KuosanJiejie": {
+          "loc.tr.Description": [
+            null,
+            "|Harcanan her <sprite=\"ManaSprite\" name=\"W\"> için:| {Block} |Blok| edin.\n|Harcanan her <sprite=\"ManaSprite\" name=\"R\"> için:| Her düşmana {Damage} hasar ver."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Genişleyen Sınır"
+          ]
+        },
+        "Qingshan": {
+          "loc.ru.Description": [
+            "Даёт {Block} |Защиты|.\nДаёт {Mana}, когда {PlayerName} |Изгоняет| эту карту.",
+            "Даёт {Block} |Защиты|.\nДобавляет {Mana}, когда {PlayerName} |Изгоняет| эту карту."
+          ]
+        },
+        "GapLady": {
+          "loc.ru.Description": [
+            "Отнимает {Value1} здоровья.\nДаёт {Mana}.\nВозьмите {Value2} карты.",
+            "Отнимает {Value1} здоровья.\nДобавляет {Mana}.\nВозьмите {Value2} карты."
+          ]
+        },
+        "ChunseXiaojing": {
+          "loc.ru.Description": [
+            "Даёт {Mana}.\nВозьмите {Value1:plural one='% карту' other='% карты'}.",
+            "Добавляет {Mana}.\nВозьмите {Value1:plural one='% карту' other='% карты'}."
+          ]
+        },
+        "Potion": {
+          "loc.ru.Description": [
+            "|Когда попадает в руку:| Даёт {Mana}, наносит {Damage} урона случайному врагу и |Изгоняется|.",
+            "|Когда попадает в руку:| Добавляет {Mana}, наносит {Damage} урона случайному врагу и |Изгоняется|."
+          ]
+        },
+        "MarisaDraw": {
+          "loc.ru.Description": [
+            "Возьмите {Value1} карты.\nДаёт {Mana}, если у {PlayerName:g} есть эффект |Ража|.",
+            "Возьмите {Value1} карты.\nДобавляет {Mana}, если у {PlayerName:g} есть эффект |Ража|."
+          ]
+        },
+        "Dejavu": {
+          "loc.ru.Description": [
+            "Положите {Value1} карту из руки на верх стопки добора.\nВозьмите {Value1:plural one='% карту' other='% карты'}.\nДаёт {Mana}.",
+            "Положите {Value1} карту из руки на верх стопки добора.\nВозьмите {Value1:plural one='% карту' other='% карты'}.\nДобавляет {Mana}."
+          ]
+        },
+        "SakuyaWeak": {
+          "loc.ru.Description": [
+            "Накладывает {Value1} |Слабости|.\nДаёт {Mana}.",
+            "Накладывает {Value1} |Слабости|.\nДобавляет {Mana}."
+          ]
+        },
+        "ShengquanZaiwo": {
+          "loc.ru.Description": [
+            "Даёт {Mana}.",
+            "Добавляет {Mana}."
+          ]
+        },
+        "LightSpeed": {
+          "loc.ru.Description": [
+            "Наносит {Damage} урона.\nДаёт {Mana}, если в этом ходу была сброшена карта.",
+            "Наносит {Damage} урона.\nДобавляет {Mana}, если в этом ходу была сброшена карта."
+          ]
+        },
+        "SakuyaShop": {
+          "loc.ru.Description": [
+            "Даёт {Mana}.\nВозьмите {Value1:plural one='% карту' other='% карты'}.",
+            "Добавляет {Mana}.\nВозьмите {Value1:plural one='% карту' other='% карты'}."
+          ]
+        },
+        "TunnelEffect": {
+          "loc.ru.Description": [
+            "Наносит {Damage} урона случайному врагу.\nДаёт {Mana}.\nКогда стопка добора перемешивается, эта карта возвращается в руку заместо стопки добора.",
+            "Наносит {Damage} урона случайному врагу.\nДобавляет {Mana}.\nКогда стопка добора перемешивается, эта карта возвращается в руку заместо стопки добора."
+          ]
+        },
+        "ShuimiUnderWater": {
+          "loc.ru.Description": [
+            "Даёт {Mana}, когда эта карта сбрасывается.",
+            "Добавляет {Mana}, когда эта карта сбрасывается."
+          ]
+        },
+        "HatateDiscard": {
+          "loc.ru.Description": [
+            "Сбросьте {Value1:plural one='% карту' other='% карты'}.\nДаёт {Mana}.",
+            "Сбросьте {Value1:plural one='% карту' other='% карты'}.\nДобавляет {Mana}."
+          ]
+        },
+        "MeihongFire": {
+          "loc.pl.Description": [
+            "Na końcu każdej tury {PlayerName:g} oraz gdy dobierana jest karta |Nieszczęścia| bądź Statusu, Zadaj {Value1:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'} wszystkim wrogom.",
+            "Na końcu każdej tury {PlayerName:g} zadaj {Value1:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'} wszystkim wrogom. To się dzieje również gdy dobierana jest karta Nieszczęścia bądź Statusu."
+          ]
+        },
+        "TianziMana": {
+          "loc.ru.Description": [
+            "Даёт {Mana}.",
+            "Добавляет {Mana}."
+          ]
+        },
+        "AliceAttack": {
+          "loc.ru.Description": [
+            "Наносит {Damage} урона.\nДаёт {Mana}.",
+            "Наносит {Damage} урона.\nДобавляет {Mana}."
+          ]
+        },
+        "FakeHuiye": {
+          "loc.en.Name": [
+            null,
+            "Tale of the Bamboo Cutter ( forged)"
+          ]
+        },
+        "Shoot": {
+          "loc.tr.Description": [
+            null,
+            "{Damage} hasar ver."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Saldır"
+          ]
+        },
+        "Boundary": {
+          "loc.tr.Description": [
+            null,
+            "{Block} |Blok| edin."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Sınır"
+          ]
+        },
+        "Astrology": {
+          "Revealable": [
+            true,
+            false
+          ],
+          "loc.tr.Description": [
+            null,
+            "{Scry} |Kehanet|.\n{Value1} kart çek."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Astroloji"
+          ]
+        },
+        "WManaCard": {
+          "Revealable": [
+            true,
+            false
+          ],
+          "loc.ru.Description": [
+            "Даёт {Mana}.",
+            "Добавляет {Mana}."
+          ],
+          "loc.tr.Description": [
+            null,
+            "{Mana} edin."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Aydınlık"
+          ]
+        },
+        "UManaCard": {
+          "Revealable": [
+            true,
+            false
+          ],
+          "loc.ru.Description": [
+            "Даёт {Mana}.",
+            "Добавляет {Mana}."
+          ],
+          "loc.tr.Description": [
+            null,
+            "{Mana} edin."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Sıçrama"
+          ]
+        },
+        "BManaCard": {
+          "Revealable": [
+            true,
+            false
+          ],
+          "loc.ru.Description": [
+            "Даёт {Mana}.",
+            "Добавляет {Mana}."
+          ],
+          "loc.tr.Description": [
+            null,
+            "{Mana} edin."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Esrarengiz"
+          ]
+        },
+        "RManaCard": {
+          "Revealable": [
+            true,
+            false
+          ],
+          "loc.ru.Description": [
+            "Даёт {Mana}.",
+            "Добавляет {Mana}."
+          ],
+          "loc.tr.Description": [
+            null,
+            "{Mana} edin."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Alev"
+          ]
+        },
+        "GManaCard": {
+          "Revealable": [
+            true,
+            false
+          ],
+          "loc.ru.Description": [
+            "Даёт {Mana}.",
+            "Добавляет {Mana}."
+          ],
+          "loc.tr.Description": [
+            null,
+            "{Mana} edin."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Zindelik"
+          ]
+        },
+        "CManaCard": {
+          "Revealable": [
+            true,
+            false
+          ],
+          "loc.ru.Description": [
+            "Даёт {Mana}.",
+            "Добавляет {Mana}."
+          ],
+          "loc.tr.Description": [
+            null,
+            "{Mana} edin."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Saf"
+          ]
+        },
+        "PManaCard": {
+          "Revealable": [
+            true,
+            false
+          ],
+          "loc.ru.Description": [
+            "Даёт {Mana}.",
+            "Добавляет {Mana}."
+          ],
+          "loc.tr.Description": [
+            null,
+            "{Mana} edin."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Rengarenk"
+          ]
+        },
+        "MoonPurify": {
+          "Index": [
+            9081,
+            9080
+          ],
+          "loc.tr.Description": [
+            null,
+            "Bu savaşlığına rastgele bir kartın mana bedeli |Saflaşarak| rengini kaybeder."
+          ],
+          "loc.tr.Name": [
+            null,
+            "Kirliliği Arındır"
+          ],
+          "loc.tr.UpgradedDescription": [
+            null,
+            "Bu savaşlığına seçtiğin bir kartın mana bedeli |Saflaşarak| rengini kaybeder."
+          ]
+        },
+        "MoonWorld": {
+          "Index": [
+            9080,
+            9081
+          ],
+          "loc.tr.Description": [
+            null,
+            "{PlayerName:sg} turu başlangıcında {Value1} rastgele kart bu savaşlığına |Saflaşır|"
+          ]
+        },
+        "ToolMana": {
+          "loc.ru.Description": [
+            "Даёт {Mana}.\n|Кол-во использовании [{DeckCounter}]|",
+            "Добавляет {Mana}.\n|Кол-во использовании [{DeckCounter}]|"
+          ]
+        },
+        "ArtificialJewellery": {
+          "loc.ru.UpgradedDescription": [
+            "Даёт {Mana}.",
+            "Добавляет {Mana}."
+          ]
+        },
+        "LilyoftheValley": {
+          "loc.ru.Description": [
+            "Даёт {Mana}.\n|Кол-во использовании [{DeckCounter}]|",
+            "Добавляет {Mana}.\n|Кол-во использовании [{DeckCounter}]|"
+          ]
+        },
+        "EmpCard": {
+          "Damage": [
+            10,
+            12
+          ],
+          "GunName": [
+            "Simple1",
+            "EMP"
+          ],
+          "GunNameBurst": [
+            "Simple1",
+            "EMP"
+          ]
+        }
+      }
+    },
+    "Common": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Tooltip": {
+          "loc.en.BaseMana": [
+            {
+              "Name": "Mana Base",
+              "Description": "At the start of each turn, you add mana equal to the mana in your |mana base|.\nYour |mana base| can be extended by gaining |Shining Exhibits|.\n\nYour |mana base| also affects the types of cards you can find."
+            },
+            {
+              "Name": "Mana Base",
+              "Description": "At the start of each turn, you gain mana equal to the mana in your |mana base|.\nYour |mana base| can be extended by collecting |Shining Exhibits|.\n\nYour |mana base| also affects the types of cards you can find."
+            }
+          ],
+          "loc.tr.EntityTitle": [
+            {
+              "Character": "Özel",
+              "Neutral": "Nötr",
+              "White": "Beyaz",
+              "Blue": "Mavi",
+              "Black": "Siyah",
+              "Red": "Kırmızı",
+              "Green": "Yeşil",
+              "Colorless": "Renksiz",
+              "MultiColor": "Rengarenk"
+            },
+            {
+              "Character": "Özel",
+              "Neutral": "Genel",
+              "White": "Beyaz",
+              "Blue": "Mavi",
+              "Black": "Siyah",
+              "Red": "Kırmızı",
+              "Green": "Yeşil",
+              "Colorless": "Renksiz",
+              "MultiColor": "Rengarenk"
+            }
+          ]
+        }
+      }
+    },
+    "EnemyUnit": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Nitori": {
+          "Damage1": [
+            9,
+            10
+          ],
+          "Damage1Hard": [
+            10,
+            11
+          ],
+          "Damage1Lunatic": [
+            11,
+            12
+          ]
+        },
+        "Doremy": {
+          "Count2": [
+            20,
+            30
+          ],
+          "Count2Hard": [
+            25,
+            40
+          ],
+          "Count2Lunatic": [
+            30,
+            50
+          ]
+        },
+        "Long": {
+          "Damage3Lunatic": [
+            40,
+            null
+          ],
+          "Damage4": [
+            8,
+            null
+          ],
+          "Damage4Hard": [
+            9,
+            null
+          ],
+          "Damage4Lunatic": [
+            10,
+            null
+          ],
+          "MaxHp": [
+            360,
+            380
+          ],
+          "MaxHpHard": [
+            380,
+            400
+          ],
+          "MaxHpLunatic": [
+            400,
+            420
+          ]
+        },
+        "Yuyuko": {
+          "MaxHp": [
+            340,
+            360
+          ],
+          "MaxHpHard": [
+            360,
+            380
+          ],
+          "MaxHpLunatic": [
+            380,
+            400
+          ]
+        },
+        "Sanae": {
+          "Gun1": [
+            [
+              "ESanaeShoot2"
+            ],
+            [
+              "ESanaeShoot3"
+            ]
+          ],
+          "Gun2": [
+            [
+              "ESanaeShoot1"
+            ],
+            [
+              "ESanaeShoot1",
+              "ESanaeShoot2"
+            ]
+          ]
+        }
+      }
+    },
+    "Exhibit": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "LongjingYu": {
+          "loc.ru.Description": [
+            "В начале битвы даёт {Mana}.",
+            "В начале битвы добавляет {Mana}."
+          ]
+        },
+        "ReimuR": {
+          "loc.en.FlavorText": [
+            null,
+            "It should hurt to get hit by it."
+          ],
+          "loc.zh-Hans.Description": [
+            "提供基础法力 {BaseMana} ，|灵梦|的专属卡牌会加入牌池。\n每当一名敌人被击败，{PlayerName}获得 {Value1} 点|火力|，恢复 {Value2} 点生命值。",
+            "提供基础法力 {BaseMana} ，|灵梦|的专属卡牌会加入牌池。\n每当一名敌人被击败，{PlayerName}获得 {Value1} 点|火力|，恢复 {Value2} 点生命。"
+          ]
+        },
+        "ReimuW": {
+          "loc.en.FlavorText": [
+            null,
+            "A very versatile prop that is used to launch projectiles, create boundaries, purify curses, etc."
+          ]
+        },
+        "MarisaB": {
+          "loc.en.FlavorText": [
+            null,
+            "It contains a terrific amount of Dark♂ knowledge."
+          ]
+        },
+        "MarisaR": {
+          "loc.en.FlavorText": [
+            null,
+            "Printed on it are the Primordial Bagua."
+          ]
+        },
+        "SakuyaW": {
+          "loc.en.FlavorText": [
+            null,
+            "As long as there are enough spares, you don't have to pick up the thrown flyers again."
+          ]
+        },
+        "SakuyaU": {
+          "loc.en.FlavorText": [
+            null,
+            "Hardworking maids, online licensing (Chinese meme)."
+          ]
+        },
+        "PiaoliangPanzi": {
+          "loc.en.FlavorText": [
+            null,
+            "Use by throwing it out and breaking it."
+          ]
+        },
+        "DatiangouMaifan": {
+          "loc.en.FlavorText": [
+            null,
+            "The taste is average."
+          ]
+        },
+        "ClassicWunvfu": {
+          "loc.en.FlavorText": [
+            null,
+            "Classic style."
+          ]
+        },
+        "Bingzhilin": {
+          "loc.en.FlavorText": [
+            null,
+            "It doesn't even melt when you hold it over a fire."
+          ]
+        },
+        "ShijieSuipian": {
+          "loc.en.FlavorText": [
+            null,
+            "Through these fragments, it is possible to observe the play of other players."
+          ]
+        },
+        "TianwenWangyuanjing": {
+          "loc.en.FlavorText": [
+            null,
+            "The moon and the Big Dipper can be observed closely."
+          ]
+        },
+        "PingzhuangLinghun": {
+          "loc.en.FlavorText": [
+            null,
+            "\"I hope you won't come to a devastating end.\""
+          ]
+        },
+        "Ganggenier": {
+          "loc.en.FlavorText": [
+            null,
+            "A must-hit shot. But in quite a few storys, people always manage to avoid it."
+          ]
+        },
+        "GuizuJiubei": {
+          "loc.en.FlavorText": [
+            null,
+            "It looks more like a large bowl."
+          ]
+        },
+        "AizheHongshi": {
+          "loc.en.FlavorText": [
+            null,
+            "It can be used to melt the Ice Scale."
+          ]
+        },
+        "HouhuMen": {
+          "loc.en.FlavorText": [
+            null,
+            "A door leading to a random location for easy rubbish disposal."
+          ]
+        },
+        "BaochunRenou": {
+          "loc.en.FlavorText": [
+            "Spring Is Here!",
+            "It's Spring!"
+          ]
+        },
+        "FengshouGuolan": {
+          "loc.en.FlavorText": [
+            null,
+            "It's Autumn!"
+          ]
+        },
+        "XianzheShi": {
+          "loc.en.FlavorText": [
+            null,
+            "While the Philosopher's Stones are the ultimate alchemical pursuit, Patchouli fires them as Bullets."
+          ]
+        },
+        "TaiguGouyu": {
+          "loc.en.FlavorText": [
+            null,
+            "The more hooks you have, the higher the maximum life value ."
+          ]
+        },
+        "KongbaiKapai": {
+          "loc.en.FlavorText": [
+            null,
+            "A dangerous exhibit that makes you wonder \"what kind of existence are the cards\"."
+          ]
+        },
+        "HuiyeBaoxiang": {
+          "loc.en.FlavorText": [
+            null,
+            "When you open this treasure chest, there are three brocades inside."
+          ]
+        },
+        "QipaiYouhua": {
+          "loc.en.FlavorText": [
+            null,
+            "Solve the riddle on the painting and you will inherit Kaguya's entire estate.\nOnly after her death, of course."
+          ]
+        },
+        "YizangnuoWuzhi": {
+          "loc.en.FlavorText": [
+            null,
+            "A mysterious raw material that can be used to create various divine weapons, the origin of which is the Rainbow Dragon Cave."
+          ]
+        },
+        "LouguanJian": {
+          "loc.en.FlavorText": [
+            null,
+            "\"Chopped!\""
+          ]
+        },
+        "He3": {
+          "loc.en.FlavorText": [
+            null,
+            "The local specialties of The Moonscape."
+          ],
+          "loc.ru.Description": [
+            "Даёт {Mana}, когда разыгрывается карта с суммарной стоимостью в {Value1} или больше маны.",
+            "Добавляет {Mana}, когда разыгрывается карта с суммарной стоимостью в {Value1} или больше маны."
+          ]
+        },
+        "Baota": {
+          "loc.en.FlavorText": [
+            null,
+            "It has been lost once again."
+          ]
+        },
+        "XijianSan": {
+          "loc.en.FlavorText": [
+            null,
+            "In this game, it is not possible to cross the border of the screen."
+          ],
+          "loc.ru.Description": [
+            "Даёт {Mana} и {Value1} |Защиты| в начале вашего третьего хода.",
+            "Добавляет {Mana} и даёт {Value1} |Защиты| в начале вашего третьего хода."
+          ]
+        },
+        "Taozi": {
+          "loc.en.FlavorText": [
+            null,
+            "Many people think it is from the hat of Tenshi, but in fact it comes from the capital of the moon."
+          ]
+        },
+        "PenzaiYoutan": {
+          "loc.en.FlavorText": [
+            null,
+            "It's actually fine if you can't find the lost branch of legend."
+          ]
+        },
+        "Yuhangfu": {
+          "loc.en.FlavorText": [
+            null,
+            "It was quite popular decades ago in outside world."
+          ]
+        },
+        "GanzhuYao": {
+          "loc.en.FlavorText": [
+            null,
+            "I died and became stronger."
+          ]
+        },
+        "Xunlongchi": {
+          "loc.en.FlavorText": [
+            null,
+            "Its former owner decided to have a real adventure and left them behind."
+          ]
+        },
+        "TiangouDunpai": {
+          "loc.en.FlavorText": [
+            null,
+            "As if to tell the Maple Story."
+          ]
+        },
+        "BaochuanMoxing": {
+          "loc.en.FlavorText": [
+            null,
+            "A 1:100 model of the Star Lotus ship, commissioned by Kaguya and made by Keiki Haniyasushin."
+          ]
+        },
+        "GaodangShoubao": {
+          "loc.en.FlavorText": [
+            null,
+            "A bag of famous brand in the outside world, many girls throw their money away for it."
+          ]
+        },
+        "WanglingTideng": {
+          "loc.en.FlavorText": [
+            null,
+            "Transforms the bearer into a ghostly form for an early experience of the world after death."
+          ]
+        },
+        "Zijing": {
+          "loc.en.FlavorText": [
+            null,
+            "Your card is great, but the next second ...... it becomes two."
+          ]
+        },
+        "JimuWanju": {
+          "loc.en.FlavorText": [
+            null,
+            "Toys that develop children's hobbies and interests. It looks so familiar."
+          ]
+        },
+        "Zuoshan": {
+          "loc.en.FlavorText": [
+            null,
+            "Who did you steal it from, Yakumo or Yuyuko?"
+          ]
+        },
+        "HuanxiangxiangYuanqi": {
+          "loc.en.FlavorText": [
+            null,
+            "A well-preserved codex."
+          ]
+        },
+        "DiyuChepiao": {
+          "loc.en.FlavorText": [
+            null,
+            "The more it takes effect, the closer you get to hell."
+          ]
+        },
+        "ShoushiYubi": {
+          "loc.en.FlavorText": [
+            null,
+            "Much more powerful than the Hakurei Purification Rod!"
+          ]
+        },
+        "ShanliangDengpao": {
+          "loc.en.FlavorText": [
+            null,
+            "Eureka!"
+          ]
+        },
+        "ZhanshuDaoliqi": {
+          "loc.en.FlavorText": [
+            null,
+            "There is only one long chain on it, which is perfect for spell casting."
+          ]
+        },
+        "Yashemao": {
+          "loc.en.FlavorText": [
+            null,
+            "Wear this hat and you'll be writing tear-jerking stories."
+          ]
+        },
+        "Yueshan": {
+          "loc.en.FlavorText": [
+            null,
+            "I'm told it was previously used in attacks."
+          ]
+        },
+        "ZhangchibangQiu": {
+          "loc.en.FlavorText": [
+            null,
+            "It flies fast and fetches a good price."
+          ]
+        },
+        "YueYuyi": {
+          "loc.en.FlavorText": [
+            null,
+            "Not very useful when fighting bosses."
+          ]
+        },
+        "FeixiangJian": {
+          "loc.en.FlavorText": [
+            null,
+            "In my last game, it was a shotgun."
+          ]
+        },
+        "YuekuangQiang": {
+          "loc.en.Description": [
+            "Whenever a card is discarded, except at the end of the turn, deal {Value1} damage to a random enemy.",
+            "Whenever a card is discarded during {PlayerName}'s turn, deal {Value1} damage to a random enemy."
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "In my last game, it was a automatic rifle."
+          ],
+          "loc.pl.Description": [
+            "Gdy karta zostanie zrzucona poza końcem tury, zadaj {Value1:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'} losowemu wrogowi.",
+            "Gdy karta zostanie zrzucona podczas tury {PlayerName:g}, zadaj {Value1:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'} losowemu wrogowi."
+          ]
+        },
+        "Yaoshi": {
+          "loc.en.FlavorText": [
+            null,
+            "\"Come again, come again!\""
+          ],
+          "loc.ru.Description": [
+            "Даёт {Mana}, когда {PlayerName} получает урон первый раз за битву.",
+            "Добавляет {Mana}, когда {PlayerName} получает урон первый раз за битву."
+          ]
+        },
+        "Mengriji": {
+          "loc.en.FlavorText": [
+            null,
+            "\"The contents need to be viewed with a parent.\""
+          ],
+          "loc.ru.Description": [
+            "Даёт {Mana}, если в прошлом ходу не было разыграно карт |Защита|.",
+            "Добавляет {Mana}, если в прошлом ходу не было разыграно карт |Защиты|."
+          ]
+        },
+        "Heilianhua": {
+          "loc.ru.Description": [
+            "Даёт {Mana}, в начале битвы.",
+            "Добавляет {Mana}, в начале битвы."
+          ]
+        },
+        "Bianhua": {
+          "loc.en.FlavorText": [
+            null,
+            "Code name for the secret police force."
+          ],
+          "loc.ru.Description": [
+            "Даёт {Mana}, за каждого побеждённого врага.",
+            "Добавляет {Mana}, за каждого побеждённого врага."
+          ]
+        },
+        "Xiangrikui": {
+          "loc.en.FlavorText": [
+            null,
+            "We still don’t know the name of the brave man who picked the flower that day."
+          ],
+          "loc.ru.Description": [
+            "Даёт {Mana}, каждый {Value1} ход, если текущий ход находится между {Value2} и {Value3}.",
+            "Добавляет {Mana}, каждый {Value1} ход, если текущий ход находится между {Value2} и {Value3}."
+          ]
+        },
+        "LinghunBaoshi": {
+          "loc.en.FlavorText": [
+            null,
+            "When it becomes cloudy, be careful."
+          ],
+          "loc.pl.Description": [
+            "После посещения Разрыва, даёт {Mana} в начале следующей битвы.",
+            "После посещения Разрыва, добавляет {Mana} в начале следующей битвы."
+          ],
+          "loc.ru.Description": [
+            "В битве следующей, после посещения Разрыва, даёт {Mana}.",
+            "В битве следующей, после посещения Разрыва, добавляет {Mana}."
+          ]
+        },
+        "ZheyangSan": {
+          "loc.en.FlavorText": [
+            null,
+            "Tonight, its owner don't need it anymore."
+          ]
+        },
+        "Pingguo": {
+          "loc.en.FlavorText": [
+            null,
+            "The place of production is the fruit garden of the Scarlet Devil Mansion."
+          ]
+        },
+        "PortalGun": {
+          "loc.en.FlavorText": [
+            null,
+            "Aperture science assists you to travel freely between the earth and the moon. AKA: Lunar Veil."
+          ]
+        },
+        "BoreMianju": {
+          "Index": [
+            411,
+            410
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "Pronounced 'Bojar'."
+          ]
+        },
+        "HuliMianju": {
+          "Index": [
+            412,
+            411
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "The most common style of mask."
+          ]
+        },
+        "HuonanMianju": {
+          "Index": [
+            413,
+            412
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "If you look closely, you can even see the nose hairs."
+          ]
+        },
+        "XiwangMianju": {
+          "Index": [
+            414,
+            413
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "The hope of being rediscovered."
+          ]
+        },
+        "DiyinLeigu": {
+          "Index": [
+            415,
+            414
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "Children love to knock a few times for fun when they pass by."
+          ]
+        },
+        "LoushuiShaozi": {
+          "Index": [
+            416,
+            415
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "It failed to stop the wreck."
+          ]
+        },
+        "WeifengHuban": {
+          "Index": [
+            417,
+            416
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "Shiny and sparkly! You can even hear the sound effects."
+          ]
+        },
+        "Zixingche": {
+          "Index": [
+            418,
+            417
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "Classic style in 1950s."
+          ]
+        },
+        "Fengrenji": {
+          "Index": [
+            419,
+            418
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "The foot pedal provides the power."
+          ]
+        },
+        "Shoubiao": {
+          "Index": [
+            420,
+            419
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "The knob needs to be tightened to ensure punctuality."
+          ]
+        },
+        "Shouyinji": {
+          "Index": [
+            421,
+            420
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "The tengus seem to have skipped the broadcast media era."
+          ]
+        },
+        "SongjingMuyu": {
+          "Index": [
+            422,
+            421
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "Use this to chant at the enemy, dealing magic damage."
+          ]
+        },
+        "Saiqianxiang": {
+          "Index": [
+            423,
+            422
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "The inside is empty."
+          ]
+        },
+        "Shanbibu": {
+          "Index": [
+            424,
+            423
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "It felt like a piece had been ripped from Hatate's skirt."
+          ]
+        },
+        "XiaorenWan": {
+          "Index": [
+            425,
+            424
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "Alias: Ship of Shinmyoumaru Sukuna."
+          ]
+        },
+        "Tnt": {
+          "Index": [
+            426,
+            425
+          ]
+        },
+        "Modaoshu": {
+          "Index": [
+            427,
+            426
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "It contains a very deep knowledge of magic."
+          ]
+        },
+        "Shaoyao": {
+          "Value3": [
+            null,
+            2
+          ],
+          "loc.en.Description": [
+            "Whenever {Value1} {Mana} is spent, gain {Value2} life. Then, reduce this recovery by 1. Resets at the end of combat.",
+            "Whenever {Value1} {Mana} is spent, gain {Value2} life. Take effect up to {Value3} times per battle, Resets at the end of combat."
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "A medicinal plant cultivated, grown and managed by Eientei."
+          ],
+          "loc.zh-Hans.Description": [
+            "每使用 {Value1} 点{Mana}，恢复 {Value2} 点生命值。每次生效后减少一点恢复量，战斗结束时重置计数。",
+            "每使用 {Value1} 点{Mana}，恢复 {Value2} 点生命值。每场战斗最多触发 {Value3} 次，战斗结束时重置计数。"
+          ]
+        },
+        "Bingkuai": {
+          "loc.en.FlavorText": [
+            null,
+            "Because she had been advised that it was too violent, Kyruno no longer used ice to freeze the frogs (Chinese meme)."
+          ]
+        },
+        "Shiyou": {
+          "Appearance": [
+            "ShopOnly",
+            "Anywhere"
+          ],
+          "BaseManaRequirement": [
+            null,
+            "Black"
+          ],
+          "HasCounter": [
+            false,
+            true
+          ],
+          "Index": [
+            603,
+            503
+          ],
+          "Value1": [
+            null,
+            5
+          ],
+          "Value2": [
+            null,
+            10
+          ],
+          "Value3": [
+            null,
+            2
+          ],
+          "loc.en.Description": [
+            "Whenever <sprite=\"Point\" name=\"Gold\"> is gained or lost, gain {Mana}.",
+            "Whenever you spend {Value1} {Mana} in a combat, gain {Value2} <sprite=\"Point\" name=\"Gold\">. Take effect up to {Value3} times per battle, Resets at the end of combat."
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "Known in the outside world as liquid gold, it should be worth a lot of money."
+          ],
+          "loc.ru.Description": [
+            "Даёт {Mana} при получении или потере <sprite=\"Point\" name=\"Gold\"> во время битвы.",
+            "Добавляет {Mana} при получении или потере <sprite=\"Point\" name=\"Gold\"> во время битвы."
+          ],
+          "loc.zh-Hans.Description": [
+            "每当获得或失去<sprite=\"Point\" name=\"Gold\">时，获得{Mana}。",
+            "每使用 {Value1} 点{Mana}，获得 {Value2} <sprite=\"Point\" name=\"Gold\">。每场战斗最多触发 {Value3} 次，战斗结束时重置计数。"
+          ]
+        },
+        "JingwanMudan": {
+          "loc.en.FlavorText": [
+            null,
+            "A type of hematite ore, the full name of which is \"Kyomaru Mudan Sparrowstone\"."
+          ]
+        },
+        "Shuye": {
+          "loc.en.FlavorText": [
+            null,
+            "Leaves of common broadleaf plants, the raw material used by demon civets to cheat people."
+          ]
+        },
+        "TangSan": {
+          "loc.en.FlavorText": [
+            null,
+            "A childhood friend of Kogasa."
+          ]
+        },
+        "Putao": {
+          "loc.en.FlavorText": [
+            null,
+            "Courtesy of Monoriko Aki, God of Harvest."
+          ]
+        },
+        "TiangouMuji": {
+          "loc.en.FlavorText": [
+            null,
+            "Even if a human wears them, they can jump once more in the air, alias \"Boots of Double Jump\"."
+          ]
+        },
+        "TiangouRongqiu": {
+          "loc.en.FlavorText": [
+            null,
+            "It's a symbol of strength and status amoung tengus, the higher the status the more pom-poms the tengu will wear."
+          ]
+        },
+        "TiangouShanzi": {
+          "loc.en.FlavorText": [
+            null,
+            "It makes the bearer feel lighter and reduces the speed of falling from the air."
+          ]
+        },
+        "TiangouXiangji": {
+          "loc.en.FlavorText": [
+            null,
+            "It looks very smart."
+          ]
+        },
+        "TiangouShouji": {
+          "loc.en.FlavorText": [
+            null,
+            "The photographic function is also very good."
+          ]
+        },
+        "TiangouYuyi": {
+          "Index": [
+            410,
+            513
+          ],
+          "Rarity": [
+            "Uncommon",
+            "Common"
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "The raven tengus rely on it for the reason they run faster than anyone else."
+          ]
+        },
+        "ShenmiPifeng": {
+          "Index": [
+            513,
+            514
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "Inside, it is written in Runes"
+          ],
+          "loc.zh-Hans.FlavorText": [
+            "里面写的是卢恩文字",
+            "里面写的是卢恩文字。"
+          ]
+        },
+        "ChuRenou": {
+          "Index": [
+            514,
+            515
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "She will bear the bad luck and misfortune in your place."
+          ]
+        },
+        "SunhuaiHufu": {
+          "Index": [
+            515,
+            516
+          ],
+          "loc.en.ExtraDescription": [
+            "At the start of combat, gain {Value1} |Firepower| and {Value1} |Spirit| for each |Misfortune| in the library.\nCurrent |Misfortunes|: {Misfortunes} ",
+            "At the start of combat, gain {Value1} |Firepower| and {Value1} |Spirit| for each |Misfortune| in the library.\nCurrent |Misfortunes|: {Counter}. "
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "“Sorry, you are not God-tier.” (Mugen reference)"
+          ],
+          "loc.zh-Hans.ExtraDescription": [
+            "牌库中每有一张|厄运|，{PlayerName}在战斗开始时获得 {Value1} 点|火力|和|灵力|。\n当前|厄运|： {Misfortunes} ",
+            "牌库中每有一张|厄运|，{PlayerName}在战斗开始时获得 {Value1} 点|火力|和|灵力|。\n当前|厄运|： {Counter} 张。"
+          ]
+        },
+        "Chaidao": {
+          "Index": [
+            516,
+            517
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "「嘘だッ！」"
+          ]
+        },
+        "Jiaobu": {
+          "Index": [
+            517,
+            518
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "\"SImply by the existence of these two boundaries+, defense of all bullets is possible for me. What do you think, everyone?\""
+          ]
+        },
+        "ChaojiMogu": {
+          "Index": [
+            518,
+            519
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "You feel like the world has gotten a little smaller."
+          ]
+        },
+        "Tuanzi": {
+          "Index": [
+            519,
+            520
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "Suzumiya's special desserts are popular with hunters in human villages for their high calorie content."
+          ]
+        },
+        "JingzhiChaju": {
+          "Index": [
+            520,
+            521
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "Courtesy of Scarlet Devil Mansion, showcasing a 'sophisticated living' atmosphere."
+          ]
+        },
+        "DiannaoPeijian": {
+          "Index": [
+            521,
+            522
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "An accessory to improve your computer's computing skills.\nCan also be added to tea to help Onee-sama relax."
+          ]
+        },
+        "HuangyouJiqiren": {
+          "Index": [
+            522,
+            523
+          ]
+        },
+        "Bumengwang": {
+          "Index": [
+            523,
+            524
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "Also known as a 'hoover', it is mainly used to catch ghosts."
+          ]
+        },
+        "JudaShaozi": {
+          "Index": [
+            524,
+            525
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "Its owner comes and eats everything."
+          ]
+        },
+        "JiangyouPing": {
+          "Index": [
+            525,
+            526
+          ]
+        },
+        "YinzhiHuaibiao": {
+          "loc.en.FlavorText": [
+            null,
+            "\"It's a special pocket watch that moves even when time is stopped.\"\n\"in other words, it's not accurate.\""
+          ],
+          "loc.ru.Description": [
+            "Даёт {Mana}, когда разыгрывается {Value1} карт.",
+            "Добавляет {Mana}, когда разыгрывается {Value1} карт."
+          ]
+        },
+        "ShiyanQicai": {
+          "loc.en.FlavorText": [
+            null,
+            "\"Eirin says they can bring power far beyond Gensoukyo itself\""
+          ],
+          "loc.ru.Description": [
+            "Даёт {Mana}, при перемешивании колоды.",
+            "Добавляет {Mana}, при перемешивании колоды."
+          ]
+        },
+        "HeijiaoChangpian": {
+          "Appearance": [
+            "Anywhere",
+            "ShopOnly"
+          ],
+          "BaseManaRequirement": [
+            "Black",
+            null
+          ],
+          "HasCounter": [
+            true,
+            false
+          ],
+          "Index": [
+            503,
+            603
+          ],
+          "Value1": [
+            5,
+            null
+          ],
+          "Value2": [
+            1,
+            null
+          ],
+          "loc.en.Description": [
+            "Whenever {Value1} {Mana} is spent, gain {Value2} random mana. Resets at the end of combat.",
+            "Whenever a Status card is drawn, gain {Mana}."
+          ],
+          "loc.en.FlavorText": [
+            null,
+            "In the outside world, it became a symbol of a luxury hobby."
+          ],
+          "loc.ru.Description": [
+            "Даёт {Mana}, когда вы сбрасываете первую карту за ход.",
+            "Добавляет случайную ману, когда тратится {Mana}. Обновляется в конце битвы."
+          ],
+          "loc.zh-Hans.Description": [
+            "每使用 {Value1} 点{Mana}，获得 {Value2} 点随机法力。战斗结束时重置计数。",
+            "每抽到一张状态牌，获得{Mana}。"
+          ]
+        },
+        "Duandai": {
+          "loc.en.FlavorText": [
+            null,
+            "\"I heard that unlocking it would release the sealed demonic power. That's nonsense. I'm alive and well.\""
+          ],
+          "loc.ru.Description": [
+            "Даёт {Mana} в начале хода {PlayerName:g} в Элитной битве и битве против Босса.",
+            "Добавляет {Mana} в начале хода {PlayerName:g} в Элитной битве и битве против Босса."
+          ]
+        },
+        "Zhuzi": {
+          "loc.en.FlavorText": [
+            null,
+            "Is there any need to exhibit something that can be found everywhere in the bamboo forest?"
+          ],
+          "loc.ru.Description": [
+            "Даёт {Mana}, когда {PlayerName} |Уворачивается| от |Атаки|.",
+            "Добавляет {Mana}, когда {PlayerName} |Уворачивается| от |Атаки|."
+          ]
+        },
+        "FaliJingdian": {
+          "loc.en.FlavorText": [
+            null,
+            "\"The sutra scrolls that have been enlightened by Byakuren Hiziri are very rare.\""
+          ],
+          "loc.ru.Description": [
+            "Даёт {Mana}, при активации |Спеллкарты|.",
+            "Добавляет {Mana}, при активации |Спеллкарты|."
+          ]
+        },
+        "Huiyuanka": {
+          "loc.en.FlavorText": [
+            null,
+            "\"Vip Membership! You only need to spend once to get your money back, so what are you waiting for?\""
+          ]
+        },
+        "BoliHufu": {
+          "loc.en.FlavorText": [
+            null,
+            "It is believed that the amulet of the Boli Shrine wards off negative effects, as it does in other games."
+          ]
+        },
+        "Yushenqian": {
+          "loc.en.FlavorText": [
+            null,
+            "\"I got it from Moriya Shrine on the mountain.\""
+          ]
+        },
+        "Cookie": {
+          "loc.en.FlavorText": [
+            null,
+            "\"It's a good day.\""
+          ]
+        },
+        "ZhinengYinxiang": {
+          "loc.en.FlavorText": [
+            null,
+            "\"Alexx, draw this card for me.\""
+          ]
+        },
+        "ShoubiaoMazuiqiang": {
+          "loc.en.FlavorText": [
+            null,
+            "\"Very concealed and undetectable to the enemy when useing.\""
+          ]
+        },
+        "ZhuQingting": {
+          "loc.en.FlavorText": [
+            null,
+            "Allows the bearer to fly freely, though it seems redundant in Gensoukyo."
+          ]
+        },
+        "Pijiu": {
+          "loc.en.FlavorText": [
+            null,
+            "People love it."
+          ]
+        },
+        "HeiseBijiben": {
+          "loc.en.FlavorText": [
+            null,
+            "\"It is said that writing the name will kill the person.\""
+          ]
+        },
+        "Guangjian": {
+          "loc.en.FlavorText": [
+            null,
+            "\"A weapon made in the capital of the moon that makes a humming sound when wielded.\""
+          ]
+        },
+        "LuoboMoxing": {
+          "loc.en.FlavorText": [
+            null,
+            "\"I think the miko at the shrine on the hill would really like this.\""
+          ]
+        },
+        "Moping": {
+          "loc.en.FlavorText": [
+            null,
+            "\"You can also bottle all kinds of divine power into it and use it at the right time.\""
+          ]
+        },
+        "JingboliJing": {
+          "loc.en.FlavorText": [
+            null,
+            "You can see from inside what the weather will be like tomorrow."
+          ]
+        },
+        "Headphone": {
+          "loc.en.FlavorText": [
+            null,
+            "\"Low frequency dive, high frequency transparency.\""
+          ]
+        },
+        "WaijieYanjing": {
+          "loc.en.FlavorText": [
+            null,
+            "Glasses that allow the user to see the objects of fantasy, they've entered Gensoukyo due to poor popularity."
+          ]
+        },
+        "WaijieYouxiji": {
+          "loc.en.FlavorText": [
+            null,
+            "The latest console from Nimtenda, the best-selling game on it was always be used as an example of 'Metaverse'."
+          ]
+        },
+        "WaijieYanshuang": {
+          "loc.en.FlavorText": [
+            null,
+            "There's advertising slogan on it: \"Fight ageing for a more youthful appearance.\""
+          ]
+        },
+        "JingjieGanzhiyi": {
+          "loc.en.FlavorText": [
+            null,
+            "\"Why is this a Mythic Rare rank when it's obviously useless?\""
+          ]
+        },
+        "Dahuoji": {
+          "loc.en.FlavorText": [
+            null,
+            "\"I have no use for it.\""
+          ]
+        },
+        "JingesiYushou": {
+          "loc.en.FlavorText": [
+            null,
+            "This was the gosho before Kinkaku-ji was opened to visitors and was later replaced by the same style of ticket."
+          ]
+        },
+        "JingQiXi": {
+          "loc.en.FlavorText": [
+            null,
+            "Sanshoku Geidontei is open to visitors only."
+          ]
+        },
+        "Dianshiji": {
+          "loc.en.FlavorText": [
+            null,
+            "A box that displays a picture of the outside world, which the Tengus love."
+          ]
+        },
+        "Xiyiji": {
+          "loc.en.FlavorText": [
+            null,
+            "A box that cleans the clothes, which the fairy maids love."
+          ]
+        },
+        "Bingxiang": {
+          "loc.en.FlavorText": [
+            null,
+            "A box that can freeze ingredients, which the Kappas love."
+          ]
+        },
+        "SadinYuebing": {
+          "loc.en.FlavorText": [
+            null,
+            "Food critics such as Prismriver sisters and Ms. Hong Meiling expressed strong dissatisfaction with this."
+          ]
+        },
+        "KongZhanpinhe": {
+          "loc.en.FlavorText": [
+            null,
+            "The exquisitely cut glass box is beyond the level of common sense in Gensoukyo."
+          ]
+        }
+      }
+    },
+    "Gun": {
+      "added": [
+        "6173",
+        "14050",
+        "14051"
+      ],
+      "removed": [],
+      "changed": {
+        "14000": {
+          "Name": [
+            "完美冰川使者",
+            "冰锥射击"
+          ]
+        },
+        "14001": {
+          "Name": [
+            "完美冰川使者B",
+            "冰锥射击B"
+          ]
+        },
+        "14010": {
+          "Name": [
+            "碎冰龙卷",
+            "绿叶飞镖"
+          ]
+        },
+        "14011": {
+          "Name": [
+            "碎冰龙卷B",
+            "绿叶飞镖B"
+          ]
+        },
+        "14020": {
+          "Name": [
+            "冰袭方阵",
+            "冰冻光线"
+          ]
+        },
+        "14021": {
+          "Name": [
+            "冰袭方阵B",
+            "冰冻光线B"
+          ]
+        },
+        "14030": {
+          "Name": [
+            "负热激光",
+            "盛夏之花"
+          ]
+        },
+        "14031": {
+          "Name": [
+            "负热激光B",
+            "盛夏之花B"
+          ]
+        },
+        "14040": {
+          "Name": [
+            "小小冰山",
+            "凉爽清风"
+          ]
+        },
+        "14041": {
+          "Name": [
+            "小小冰山B",
+            "凉爽清风B"
+          ]
+        }
+      }
+    },
+    "Keyword": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Purified": {
+          "loc.tr.Name": [
+            "Saf",
+            "Saflaşma"
+          ]
+        }
+      }
+    },
+    "Piece": {
+      "added": [
+        "617300",
+        "617301",
+        "617302",
+        "407301",
+        "407302",
+        "407303",
+        "407304",
+        "407305",
+        "1400000",
+        "1400001",
+        "1400002",
+        "1400100",
+        "1400101",
+        "1400102",
+        "1400103",
+        "1402000",
+        "1402001",
+        "1402100",
+        "1402101",
+        "1402102",
+        "1402103",
+        "1405000",
+        "1405001",
+        "1405100",
+        "1405101"
+      ],
+      "removed": [
+        "407104",
+        "1404000",
+        "1404001",
+        "1404002"
+      ],
+      "changed": {
+        "407100": {
+          "Aim": [
+            1,
+            0
+          ],
+          "Color": [
+            [
+              [
+                6
+              ]
+            ],
+            [
+              [
+                8
+              ]
+            ]
+          ],
+          "EvDuration": [
+            [
+              [
+                [
+                  60
+                ]
+              ],
+              [
+                [
+                  60
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  14
+                ]
+              ],
+              [
+                [
+                  80
+                ]
+              ],
+              [
+                [
+                  200
+                ]
+              ],
+              [
+                [
+                  60
+                ]
+              ]
+            ]
+          ],
+          "EvNumber": [
+            [
+              [
+                [
+                  15
+                ]
+              ],
+              [
+                [
+                  7
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  1
+                ]
+              ],
+              [
+                [
+                  20
+                ]
+              ],
+              [
+                [
+                  -40
+                ]
+              ],
+              [
+                [
+                  10
+                ]
+              ]
+            ]
+          ],
+          "EvStart": [
+            [
+              [
+                [
+                  30
+                ]
+              ],
+              [
+                [
+                  60
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  0
+                ]
+              ],
+              [
+                [
+                  20
+                ]
+              ],
+              [
+                [
+                  0
+                ]
+              ],
+              [
+                [
+                  20
+                ]
+              ]
+            ]
+          ],
+          "EvType": [
+            [
+              [
+                1,
+                1
+              ],
+              [
+                5
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                5
+              ]
+            ]
+          ],
+          "GAngle": [
+            [
+              [
+                0
+              ],
+              [
+                -72
+              ]
+            ],
+            [
+              [
+                0
+              ]
+            ]
+          ],
+          "GInterval": [
+            1,
+            0
+          ],
+          "Group": [
+            20,
+            1
+          ],
+          "Life": [
+            180,
+            60
+          ],
+          "Projectile": [
+            "DanmaStar",
+            "SanaeStar"
+          ],
+          "Range": [
+            [
+              [
+                360
+              ]
+            ],
+            [
+              [
+                120
+              ]
+            ]
+          ],
+          "Scale": [
+            0.7,
+            2
+          ],
+          "StartSpeed": [
+            [
+              [
+                0
+              ]
+            ],
+            [
+              [
+                15
+              ]
+            ]
+          ],
+          "VanishV3": [
+            {
+              "x": 0.08,
+              "y": 0.08,
+              "z": 0.08
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            }
+          ],
+          "X": [
+            [
+              [
+                0.515
+              ],
+              [
+                -0.08335
+              ]
+            ],
+            []
+          ],
+          "Y": [
+            [
+              [
+                2.563
+              ],
+              [
+                -0.2563
+              ]
+            ],
+            []
+          ],
+          "ZeroHitNotDie": [
+            true,
+            false
+          ]
+        },
+        "407101": {
+          "Aim": [
+            1,
+            0
+          ],
+          "Color": [
+            [
+              [
+                7
+              ]
+            ],
+            [
+              [
+                9
+              ]
+            ]
+          ],
+          "EvDuration": [
+            [
+              [
+                [
+                  60
+                ]
+              ],
+              [
+                [
+                  60
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  60
+                ]
+              ]
+            ]
+          ],
+          "EvNumber": [
+            [
+              [
+                [
+                  15
+                ]
+              ],
+              [
+                [
+                  7
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  0
+                ]
+              ]
+            ]
+          ],
+          "EvStart": [
+            [
+              [
+                [
+                  30
+                ]
+              ],
+              [
+                [
+                  60
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  0
+                ]
+              ]
+            ]
+          ],
+          "EvType": [
+            [
+              [
+                1,
+                1
+              ],
+              [
+                5
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ]
+            ]
+          ],
+          "GAngle": [
+            [
+              [
+                0
+              ],
+              [
+                -72
+              ]
+            ],
+            [
+              [
+                180
+              ]
+            ]
+          ],
+          "GInterval": [
+            1,
+            0
+          ],
+          "Group": [
+            20,
+            1
+          ],
+          "HitAmount": [
+            1,
+            0
+          ],
+          "LastWave": [
+            false,
+            true
+          ],
+          "Life": [
+            180,
+            60
+          ],
+          "Projectile": [
+            "DanmaStar",
+            "SanaeStar"
+          ],
+          "Scale": [
+            0.7,
+            1
+          ],
+          "ShootType": [
+            0,
+            3
+          ],
+          "StartSpeed": [
+            [
+              [
+                0
+              ]
+            ],
+            [
+              [
+                15
+              ]
+            ]
+          ],
+          "StartTime": [
+            5,
+            0
+          ],
+          "Way": [
+            [
+              [
+                1
+              ]
+            ],
+            [
+              [
+                5
+              ]
+            ]
+          ],
+          "X": [
+            [
+              [
+                -1.151
+              ],
+              [
+                0.21795
+              ]
+            ],
+            []
+          ],
+          "Y": [
+            [
+              [
+                -2.563
+              ],
+              [
+                0.1583
+              ]
+            ],
+            []
+          ]
+        },
+        "407102": {
+          "Aim": [
+            1,
+            0
+          ],
+          "Color": [
+            [
+              [
+                8
+              ]
+            ],
+            [
+              [
+                9
+              ]
+            ]
+          ],
+          "EvDuration": [
+            [
+              [
+                [
+                  60
+                ]
+              ],
+              [
+                [
+                  60
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  60
+                ]
+              ],
+              [
+                [
+                  1
+                ]
+              ]
+            ]
+          ],
+          "EvNumber": [
+            [
+              [
+                [
+                  15
+                ]
+              ],
+              [
+                [
+                  7
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  -10
+                ]
+              ],
+              [
+                [
+                  18
+                ]
+              ]
+            ]
+          ],
+          "EvStart": [
+            [
+              [
+                [
+                  30
+                ]
+              ],
+              [
+                [
+                  60
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  10
+                ]
+              ],
+              [
+                [
+                  10
+                ]
+              ]
+            ]
+          ],
+          "EvType": [
+            [
+              [
+                1,
+                1
+              ],
+              [
+                5
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                2
+              ]
+            ]
+          ],
+          "GAngle": [
+            [
+              [
+                0
+              ],
+              [
+                -72
+              ]
+            ],
+            [
+              [
+                180
+              ]
+            ]
+          ],
+          "GInterval": [
+            1,
+            3
+          ],
+          "Group": [
+            20,
+            10
+          ],
+          "LastWave": [
+            false,
+            true
+          ],
+          "Life": [
+            180,
+            80
+          ],
+          "Projectile": [
+            "DanmaStar",
+            "DanmaOval"
+          ],
+          "Radius": [
+            [],
+            [
+              [
+                1
+              ],
+              [
+                0.4
+              ]
+            ]
+          ],
+          "Scale": [
+            0.7,
+            1
+          ],
+          "ShootType": [
+            0,
+            3
+          ],
+          "StartSpeed": [
+            [
+              [
+                0
+              ]
+            ],
+            [
+              [
+                6
+              ]
+            ]
+          ],
+          "StartTime": [
+            10,
+            0
+          ],
+          "Way": [
+            [
+              [
+                1
+              ]
+            ],
+            [
+              [
+                5
+              ]
+            ]
+          ],
+          "X": [
+            [
+              [
+                3.208
+              ],
+              [
+                -0.2693
+              ]
+            ],
+            []
+          ],
+          "Y": [
+            [
+              [
+                0.603
+              ]
+            ],
+            []
+          ]
+        },
+        "407103": {
+          "Aim": [
+            1,
+            0
+          ],
+          "EvDuration": [
+            [
+              [
+                [
+                  60
+                ]
+              ],
+              [
+                [
+                  60
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  60
+                ]
+              ],
+              [
+                [
+                  1
+                ]
+              ]
+            ]
+          ],
+          "EvNumber": [
+            [
+              [
+                [
+                  15
+                ]
+              ],
+              [
+                [
+                  7
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  -10
+                ]
+              ],
+              [
+                [
+                  -18
+                ]
+              ]
+            ]
+          ],
+          "EvStart": [
+            [
+              [
+                [
+                  30
+                ]
+              ],
+              [
+                [
+                  60
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  10
+                ]
+              ],
+              [
+                [
+                  10
+                ]
+              ]
+            ]
+          ],
+          "EvType": [
+            [
+              [
+                1,
+                1
+              ],
+              [
+                5
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                2
+              ]
+            ]
+          ],
+          "GAngle": [
+            [
+              [
+                0
+              ],
+              [
+                -72
+              ]
+            ],
+            [
+              [
+                180
+              ]
+            ]
+          ],
+          "GInterval": [
+            1,
+            3
+          ],
+          "Group": [
+            20,
+            10
+          ],
+          "LastWave": [
+            false,
+            true
+          ],
+          "Life": [
+            180,
+            80
+          ],
+          "Projectile": [
+            "DanmaStar",
+            "DanmaOval"
+          ],
+          "Radius": [
+            [],
+            [
+              [
+                1
+              ],
+              [
+                0.4
+              ]
+            ]
+          ],
+          "Scale": [
+            0.7,
+            1
+          ],
+          "ShootType": [
+            0,
+            3
+          ],
+          "StartSpeed": [
+            [
+              [
+                0
+              ]
+            ],
+            [
+              [
+                6
+              ]
+            ]
+          ],
+          "StartTime": [
+            15,
+            0
+          ],
+          "Way": [
+            [
+              [
+                1
+              ]
+            ],
+            [
+              [
+                5
+              ]
+            ]
+          ],
+          "X": [
+            [
+              [
+                -2.178
+              ],
+              [
+                0.21795
+              ]
+            ],
+            []
+          ],
+          "Y": [
+            [
+              [
+                0.603
+              ],
+              [
+                -0.1583
+              ]
+            ],
+            []
+          ]
+        },
+        "407200": {
+          "Aim": [
+            1,
+            0
+          ],
+          "Color": [
+            [
+              [
+                6
+              ]
+            ],
+            [
+              [
+                8
+              ]
+            ]
+          ],
+          "EvDuration": [
+            [
+              [
+                [
+                  30
+                ]
+              ],
+              [
+                [
+                  150
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  50
+                ]
+              ],
+              [
+                [
+                  50
+                ]
+              ]
+            ]
+          ],
+          "EvNumber": [
+            [
+              [
+                [
+                  2
+                ]
+              ],
+              [
+                [
+                  30
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  1
+                ]
+              ],
+              [
+                [
+                  40
+                ]
+              ]
+            ]
+          ],
+          "EvStart": [
+            [
+              [
+                [
+                  20
+                ]
+              ],
+              [
+                [
+                  50
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  0
+                ]
+              ],
+              [
+                [
+                  0
+                ]
+              ]
+            ]
+          ],
+          "EvType": [
+            [
+              [
+                1
+              ],
+              [
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                2
+              ]
+            ]
+          ],
+          "GAngle": [
+            [
+              [
+                0
+              ],
+              [
+                -45
+              ]
+            ],
+            [
+              [
+                -40
+              ]
+            ]
+          ],
+          "GInterval": [
+            1,
+            0
+          ],
+          "Group": [
+            20,
+            1
+          ],
+          "LastWave": [
+            true,
+            false
+          ],
+          "Life": [
+            180,
+            120
+          ],
+          "Projectile": [
+            "DanmaStar2",
+            "SanaeStar"
+          ],
+          "RootType": [
+            1,
+            0
+          ],
+          "Scale": [
+            0.7,
+            1.7
+          ],
+          "StartSpeed": [
+            [
+              [
+                0
+              ]
+            ],
+            [
+              [
+                15
+              ]
+            ]
+          ],
+          "Way": [
+            [
+              [
+                1
+              ]
+            ],
+            []
+          ],
+          "X": [
+            [
+              [
+                1.5
+              ]
+            ],
+            []
+          ],
+          "Y": [
+            [
+              [
+                4
+              ],
+              [
+                -0.4
+              ]
+            ],
+            []
+          ]
+        },
+        "407201": {
+          "Aim": [
+            1,
+            0
+          ],
+          "Color": [
+            [
+              [
+                7
+              ]
+            ],
+            [
+              [
+                8
+              ]
+            ]
+          ],
+          "EvDuration": [
+            [
+              [
+                [
+                  30
+                ]
+              ],
+              [
+                [
+                  150
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  60
+                ]
+              ]
+            ]
+          ],
+          "EvNumber": [
+            [
+              [
+                [
+                  2
+                ]
+              ],
+              [
+                [
+                  30
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  2
+                ]
+              ]
+            ]
+          ],
+          "EvStart": [
+            [
+              [
+                [
+                  20
+                ]
+              ],
+              [
+                [
+                  50
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  20
+                ]
+              ]
+            ]
+          ],
+          "EvType": [
+            [
+              [
+                1
+              ],
+              [
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ]
+            ]
+          ],
+          "GAngle": [
+            [
+              [
+                0
+              ],
+              [
+                -45
+              ]
+            ],
+            [
+              [
+                0
+              ],
+              [
+                -4.5
+              ]
+            ]
+          ],
+          "GInterval": [
+            1,
+            0
+          ],
+          "Group": [
+            20,
+            8
+          ],
+          "LastWave": [
+            false,
+            true
+          ],
+          "Projectile": [
+            "DanmaStar2",
+            "DanmaStar"
+          ],
+          "RootType": [
+            1,
+            0
+          ],
+          "Scale": [
+            0.7,
+            1.5
+          ],
+          "ShootType": [
+            0,
+            2
+          ],
+          "StartSpeed": [
+            [
+              [
+                0
+              ]
+            ],
+            [
+              [
+                5
+              ],
+              [
+                -0.3
+              ]
+            ]
+          ],
+          "StartTime": [
+            10,
+            50
+          ],
+          "Way": [
+            [
+              [
+                1
+              ]
+            ],
+            [
+              [
+                5
+              ]
+            ]
+          ],
+          "X": [
+            [
+              [
+                -1.5
+              ]
+            ],
+            []
+          ],
+          "Y": [
+            [
+              [
+                -4
+              ],
+              [
+                0.4
+              ]
+            ],
+            []
+          ]
+        },
+        "407202": {
+          "Aim": [
+            1,
+            0
+          ],
+          "EvDuration": [
+            [
+              [
+                [
+                  30
+                ]
+              ],
+              [
+                [
+                  150
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  60
+                ]
+              ]
+            ]
+          ],
+          "EvNumber": [
+            [
+              [
+                [
+                  2
+                ]
+              ],
+              [
+                [
+                  30
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  2
+                ]
+              ]
+            ]
+          ],
+          "EvStart": [
+            [
+              [
+                [
+                  20
+                ]
+              ],
+              [
+                [
+                  50
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  20
+                ]
+              ]
+            ]
+          ],
+          "EvType": [
+            [
+              [
+                1
+              ],
+              [
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ]
+            ]
+          ],
+          "GAngle": [
+            [
+              [
+                0
+              ],
+              [
+                -45
+              ]
+            ],
+            [
+              [
+                0
+              ],
+              [
+                4.5
+              ]
+            ]
+          ],
+          "GInterval": [
+            1,
+            0
+          ],
+          "Group": [
+            20,
+            8
+          ],
+          "LastWave": [
+            false,
+            true
+          ],
+          "Projectile": [
+            "DanmaStar2",
+            "DanmaStar"
+          ],
+          "RootType": [
+            1,
+            0
+          ],
+          "Scale": [
+            0.7,
+            1.5
+          ],
+          "ShootType": [
+            0,
+            2
+          ],
+          "StartSpeed": [
+            [
+              [
+                0
+              ]
+            ],
+            [
+              [
+                5
+              ],
+              [
+                -0.3
+              ]
+            ]
+          ],
+          "StartTime": [
+            20,
+            50
+          ],
+          "Way": [
+            [
+              [
+                1
+              ]
+            ],
+            [
+              [
+                5
+              ]
+            ]
+          ],
+          "X": [
+            [
+              [
+                4
+              ],
+              [
+                -0.4
+              ]
+            ],
+            []
+          ],
+          "Y": [
+            [
+              [
+                1.5
+              ]
+            ],
+            []
+          ]
+        },
+        "407203": {
+          "Aim": [
+            1,
+            0
+          ],
+          "Color": [
+            [
+              [
+                9
+              ]
+            ],
+            [
+              [
+                1
+              ],
+              [
+                7,
+                8
+              ]
+            ]
+          ],
+          "EvDuration": [
+            [
+              [
+                [
+                  30
+                ]
+              ],
+              [
+                [
+                  150
+                ]
+              ]
+            ],
+            []
+          ],
+          "EvNumber": [
+            [
+              [
+                [
+                  2
+                ]
+              ],
+              [
+                [
+                  30
+                ]
+              ]
+            ],
+            []
+          ],
+          "EvStart": [
+            [
+              [
+                [
+                  20
+                ]
+              ],
+              [
+                [
+                  50
+                ]
+              ]
+            ],
+            []
+          ],
+          "EvType": [
+            [
+              [
+                1
+              ],
+              [
+                1
+              ]
+            ],
+            []
+          ],
+          "GAngle": [
+            [
+              [
+                0
+              ],
+              [
+                -45
+              ]
+            ],
+            [
+              [
+                90,
+                45
+              ]
+            ]
+          ],
+          "Group": [
+            20,
+            70
+          ],
+          "LastWave": [
+            false,
+            true
+          ],
+          "Life": [
+            180,
+            300
+          ],
+          "Projectile": [
+            "DanmaStar2",
+            "HighTechLine"
+          ],
+          "Range": [
+            [
+              [
+                360
+              ]
+            ],
+            []
+          ],
+          "RootType": [
+            1,
+            0
+          ],
+          "Scale": [
+            0.7,
+            1
+          ],
+          "ShootType": [
+            0,
+            2
+          ],
+          "StartSpeed": [
+            [
+              [
+                0
+              ]
+            ],
+            [
+              [
+                10
+              ],
+              [
+                1
+              ]
+            ]
+          ],
+          "StartTime": [
+            30,
+            40
+          ],
+          "Way": [
+            [
+              [
+                1
+              ]
+            ],
+            []
+          ],
+          "X": [
+            [
+              [
+                -4
+              ],
+              [
+                0.4
+              ]
+            ],
+            []
+          ],
+          "Y": [
+            [
+              [
+                -1.5
+              ]
+            ],
+            []
+          ]
+        },
+        "407300": {
+          "Aim": [
+            0,
+            1
+          ],
+          "Color": [
+            [
+              [
+                13
+              ]
+            ],
+            [
+              [
+                3
+              ],
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            ]
+          ],
+          "EvDuration": [
+            [
+              [
+                [
+                  13
+                ]
+              ],
+              [
+                [
+                  50
+                ]
+              ],
+              [
+                [
+                  50
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  40
+                ]
+              ]
+            ]
+          ],
+          "EvNumber": [
+            [
+              [
+                [
+                  1
+                ]
+              ],
+              [
+                [
+                  50
+                ]
+              ],
+              [
+                [
+                  0
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  50
+                ]
+              ]
+            ]
+          ],
+          "EvStart": [
+            [
+              [
+                [
+                  0
+                ]
+              ],
+              [
+                [
+                  20
+                ]
+              ],
+              [
+                [
+                  21
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  10
+                ]
+              ]
+            ]
+          ],
+          "EvType": [
+            [
+              [
+                1,
+                1
+              ],
+              [
+                1
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            [
+              [
+                1
+              ]
+            ]
+          ],
+          "GAngle": [
+            [
+              [
+                -18
+              ],
+              [
+                144
+              ]
+            ],
+            [
+              [
+                180
+              ]
+            ]
+          ],
+          "GInterval": [
+            4,
+            2
+          ],
+          "Group": [
+            5,
+            10
+          ],
+          "Projectile": [
+            "DanmaMagicStar",
+            "SanaeLine"
+          ],
+          "Range": [
+            [
+              [
+                360
+              ]
+            ],
+            []
+          ],
+          "RootType": [
+            0,
+            2
+          ],
+          "Scale": [
+            0.85,
+            2
+          ],
+          "StartSpeed": [
+            [
+              [
+                15
+              ]
+            ],
+            [
+              [
+                2
+              ]
+            ]
+          ],
+          "StartTime": [
+            10,
+            20
+          ],
+          "Way": [
+            [
+              [
+                1
+              ]
+            ],
+            []
+          ],
+          "X": [
+            [],
+            [
+              [
+                8
+              ]
+            ]
+          ],
+          "Y": [
+            [],
+            [
+              [
+                -4.5
+              ],
+              [
+                1
+              ]
+            ]
+          ],
+          "ZeroHitNotDie": [
+            false,
+            true
+          ]
+        },
+        "605401": {
+          "RootType": [
+            0,
+            1
+          ]
+        }
+      }
+    },
+    "StatusEffect": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "TimeIsLimited": {
+          "loc.tr.Name": [
+            "Zaman Limiti",
+            "Zaman Sınırı"
+          ]
+        },
+        "Lunatic": {
+          "loc.ru.Description": [
+            "Магический свет сияет над всеми. {OwnerName} впала в безумие. Её действия усиливаются.\nДаёт {Mana} в начале хода {PlayerName:g}.",
+            "Магический свет сияет над всеми. {OwnerName} впала в безумие. Её действия усиливаются.\nДобавляет {Mana} в начале хода {PlayerName:g}."
+          ]
+        },
+        "LunaticTorch": {
+          "loc.ru.Description": [
+            "Факел {OwnerName:g} сияет странным светом над всеми. Все враги впали в |Безумие|.\nДаёт {Mana} в начале хода {PlayerName:g}.",
+            "Факел {OwnerName:g} сияет странным светом над всеми. Все враги впали в |Безумие|.\nДобавляет {Mana} в начале хода {PlayerName:g}."
+          ]
+        },
+        "TurnStartPurify": {
+          "loc.tr.Name": [
+            "Sıradaki Tur Saflaştırma",
+            "Sıradaki Tur Saflaşma"
+          ]
+        },
+        "FreeFlySe": {
+          "loc.ru.Description": [
+            "Даёт {Mana} в начале хода {PlayerName:g}.",
+            "Добавляет {Mana} в начале хода {PlayerName:g}."
+          ]
+        },
+        "SkyWaterSe": {
+          "loc.en.Brief": [
+            null,
+            "At the end of {PlayerName}'s turn, gain |Block| for each card discarded that way."
+          ],
+          "loc.en.Description": [
+            null,
+            "At the end of {PlayerName}'s turn, gain {Level} |Block| for each card discarded that way."
+          ]
+        }
+      }
+    }
+  },
+  "files": {
+    "added": [
+      "assets/AA/Effect/Bullet/Reimu/Mat/SanaeStar.webp",
+      "assets/AA/UI/StatusEffects/4.Reimu/ReimuFestivalSe.webp",
+      "card/Endless Banquets+.webp",
+      "card/Endless Banquets.webp",
+      "card/Tale of the Bamboo Cutter ( forged)+.webp",
+      "card/Tale of the Bamboo Cutter ( forged).webp",
+      "src/LBoL.Presentation/LBoL.Presentation.Effect/SanaeSuck.cs"
+    ],
+    "changed": [
+      "card/EMP Device.webp",
+      "card/Filthless World.webp",
+      "card/Remove Impurity.webp",
+      "card/Yin-Yang Rune+.webp",
+      "card/index.json",
+      "config/BulletConfig.json",
+      "config/CardConfig.json",
+      "config/EffectConfig.json",
+      "config/EnemyUnitConfig.json",
+      "config/ExhibitConfig.json",
+      "config/GunConfig.json",
+      "config/PieceConfig.json",
+      "loc/en/Card.yaml",
+      "loc/en/Common.yaml",
+      "loc/en/Exhibit.yaml",
+      "loc/en/StatusEffect.yaml",
+      "loc/fr/Card.yaml",
+      "loc/pl/Card.yaml",
+      "loc/pl/Exhibit.yaml",
+      "loc/ru/Card.yaml",
+      "loc/ru/Dialogs/Adventure/KaguyaVersusMokou.yaml",
+      "loc/ru/Exhibit.yaml",
+      "loc/ru/StatusEffect.yaml",
+      "loc/tr/Card.yaml",
+      "loc/tr/Common.yaml",
+      "loc/tr/Dialogs/Adventure/AssistKagerou.yaml",
+      "loc/tr/Dialogs/Adventure/KaguyaVersusMokou.yaml",
+      "loc/tr/Dialogs/Adventure/PatchouliPhilosophy.yaml",
+      "loc/tr/Dialogs/Adventure/RingoEmp.yaml",
+      "loc/tr/Dialogs/Adventure/RinnosukeTrade.yaml",
+      "loc/tr/Dialogs/Adventure/RumiaDriving.yaml",
+      "loc/tr/Dialogs/Adventure/SatoriCounseling.yaml",
+      "loc/tr/Keyword.yaml",
+      "loc/tr/StatusEffect.yaml",
+      "loc/zh-Hans/Card.yaml",
+      "loc/zh-Hans/Exhibit.yaml",
+      "src/LBoL.Core/LBoL.Core.Battle.BattleActions/DamageAction.cs",
+      "src/LBoL.Core/LBoL.Core.Battle.BattleActions/ExplodeAction.cs",
+      "src/LBoL.Core/LBoL.Core.Battle/BattleController.cs",
+      "src/LBoL.Core/LBoL.Core.SaveData/GameRunSaveData.cs",
+      "src/LBoL.Core/LBoL.Core/GameRunController.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Other.Enemy/Bribery.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.EnemyUnits.Character/Long.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.EnemyUnits.Character/Seija.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.EnemyUnits.Normal/SickGirl.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.EnemyUnits.Normal/WaterGirl.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/Bingkuai.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/HeijiaoChangpian.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/JingwanMudan.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/Shaoyao.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/Shiyou.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/Shuye.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/ShopPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/VnPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.Units/UnitView.cs",
+      "src/LBoL.Presentation/LBoL.Presentation/GameMaster.cs"
+    ],
+    "removed": [
+      "card/_FakeHuiye.Name_+.webp",
+      "card/_FakeHuiye.Name_.webp",
+      "card/_ReimuFestival.Name_+.webp",
+      "card/_ReimuFestival.Name_.webp"
+    ],
+    "renamed": []
+  }
+}

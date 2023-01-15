@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using JetBrains.Annotations;
 using LBoL.Base.Extensions;
@@ -10,39 +11,37 @@ namespace LBoL.EntityLib.Exhibits.Common;
 [UsedImplicitly]
 public sealed class Shaoyao : Exhibit
 {
-	private int HealAmount { get; set; }
+	private int _remainTimes;
 
 	protected override void OnEnterBattle()
 	{
-		HealAmount = Value2;
+		_remainTimes = Value3;
 		ReactBattleEvent(Battle.ManaConsumed, OnManaConsumed);
 	}
 
 	private IEnumerable<BattleAction> OnManaConsumed(ManaEventArgs args)
 	{
-		Counter += args.Value.White;
-		Counter += args.Value.Philosophy;
-		(int result, int remainder) tuple = Counter.DivRem(Value1);
-		int item = tuple.result;
-		int item2 = tuple.remainder;
-		Counter = item2;
-		if (item == 0 || HealAmount <= 0)
+		if (_remainTimes <= 0)
 		{
 			yield break;
 		}
-		NotifyActivating();
-		int num = 0;
-		for (int i = 0; i < item; i++)
+		Counter += args.Value.White;
+		Counter += args.Value.Philosophy;
+		(int, int) tuple = Counter.DivRem(Value1);
+		int div = tuple.Item1;
+		int item = tuple.Item2;
+		Counter = item;
+		if (div != 0)
 		{
-			num += HealAmount;
-			int healAmount = HealAmount - 1;
-			HealAmount = healAmount;
-			if (HealAmount == 0)
+			div = Math.Min(div, _remainTimes);
+			NotifyActivating();
+			yield return new HealAction(Owner, Owner, Value2 * div);
+			_remainTimes -= div;
+			if (_remainTimes <= 0)
 			{
-				break;
+				Counter = 0;
 			}
 		}
-		yield return new HealAction(Owner, Owner, num);
 	}
 
 	protected override void OnLeaveBattle()

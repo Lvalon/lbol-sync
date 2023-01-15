@@ -95,7 +95,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private const float PoseMin = 30f;
 
-	private const float PoseMax = 36f;
+	private const float PoseMax = 35f;
 
 	private bool _isHidden;
 
@@ -456,7 +456,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 					Blink();
 				}
 			}
-			if (_posing)
+			if (_posing && GameMaster.ShowPoseAnimation)
 			{
 				_poseTimer -= 1f / 60f;
 				if (_poseTimer < 0f)
@@ -1308,7 +1308,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private void StartPosing()
 	{
-		_poseTimer = UnityEngine.Random.Range(30f, 36f);
+		_poseTimer = UnityEngine.Random.Range(30f, 35f);
 		if (Time.timeScale > 0f)
 		{
 			_poseTimer *= Time.timeScale;

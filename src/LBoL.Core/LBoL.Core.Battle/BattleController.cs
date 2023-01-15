@@ -1059,10 +1059,10 @@ public class BattleController
 		return Math.Max(0, dollValueArgs.Value);
 	}
 
-	internal DamageInfo Damage(Unit target, DamageInfo info, GameEntity source)
+	internal DamageInfo Damage(Unit source, Unit target, DamageInfo info, GameEntity actionSource)
 	{
 		DamageInfo result = target.TakeDamage(info);
-		if (target is PlayerUnit && result.Damage > 0f)
+		if (source != Player && target == Player && result.Damage > 0f)
 		{
 			Stats.PlayerDamaged = true;
 		}

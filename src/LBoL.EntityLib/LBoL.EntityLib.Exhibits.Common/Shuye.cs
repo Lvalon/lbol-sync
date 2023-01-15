@@ -27,7 +27,7 @@ public sealed class Shuye : Exhibit
 		if (item != 0)
 		{
 			NotifyActivating();
-			yield return new ApplyStatusEffectAction<Graze>(Battle.Player, 1);
+			yield return new ApplyStatusEffectAction<Graze>(Battle.Player, item);
 		}
 	}
 

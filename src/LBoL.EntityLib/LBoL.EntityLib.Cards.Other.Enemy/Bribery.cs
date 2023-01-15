@@ -31,6 +31,6 @@ public sealed class Bribery : Card
 		}
 		EnemyUnit longUnit = list.First();
 		yield return PerformAction.Chat(longUnit, ("Chat.LongBribery" + (Battle.BattleCardUsageHistory.Count((Card card) => card is Bribery) % 2 + 1)).Localize(), 3f);
-		yield return DebuffAction<LongEscape>(longUnit, 50);
+		yield return DebuffAction<LongEscape>(longUnit, 80);
 	}
 }

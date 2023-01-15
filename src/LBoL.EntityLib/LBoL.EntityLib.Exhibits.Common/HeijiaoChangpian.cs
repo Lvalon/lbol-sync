@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using JetBrains.Annotations;
 using LBoL.Base;
-using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
@@ -13,27 +12,15 @@ public sealed class HeijiaoChangpian : Exhibit
 {
 	protected override void OnEnterBattle()
 	{
-		ReactBattleEvent(Battle.ManaConsumed, OnManaConsumed);
+		ReactBattleEvent(Battle.CardDrawn, OnCardDrawn);
 	}
 
-	private IEnumerable<BattleAction> OnManaConsumed(ManaEventArgs args)
+	private IEnumerable<BattleAction> OnCardDrawn(CardEventArgs args)
 	{
-		Counter += args.Value.Black;
-		Counter += args.Value.Philosophy;
-		(int result, int remainder) tuple = Counter.DivRem(Value1);
-		int item = tuple.result;
-		int item2 = tuple.remainder;
-		Counter = item2;
-		if (item != 0)
+		if (args.Card.CardType == CardType.Status)
 		{
 			NotifyActivating();
-			ManaGroup value = ManaGroup.Single(ManaColors.Colors.Sample(GameRun.BattleRng));
-			yield return new GainManaAction(value);
+			yield return new GainManaAction(Mana);
 		}
-	}
-
-	protected override void OnLeaveBattle()
-	{
-		Counter = 0;
 	}
 }

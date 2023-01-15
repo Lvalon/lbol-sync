@@ -202,7 +202,7 @@ public sealed class ExplodeAction : BattleAction
 				{
 					break;
 				}
-				e6.DamageInfo = Battle.Damage(e6.Target, e6.DamageInfo, Source);
+				e6.DamageInfo = Battle.Damage(e6.Source, e6.Target, e6.DamageInfo, Source);
 				e6.IsModified = true;
 			}
 		}, hasViewer: true);

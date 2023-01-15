@@ -26,7 +26,7 @@ public sealed class Bingkuai : Exhibit
 		if (item != 0)
 		{
 			NotifyActivating();
-			yield return new CastBlockShieldAction(Owner, Owner, 0, Value2, BlockShieldType.Normal, cast: false);
+			yield return new CastBlockShieldAction(Owner, Owner, 0, Value2 * item, BlockShieldType.Normal, cast: false);
 		}
 	}
 

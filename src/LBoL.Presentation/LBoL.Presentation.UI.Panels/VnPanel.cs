@@ -693,6 +693,16 @@ public class VnPanel : UiPanel
 		GameMaster.SettingsChanged -= OnSettingsChanged;
 	}
 
+	protected override void OnShowing()
+	{
+		GameMaster.ShowPoseAnimation = false;
+	}
+
+	protected override void OnHided()
+	{
+		GameMaster.ShowPoseAnimation = true;
+	}
+
 	public void UserSkipDialog(bool skip)
 	{
 		if (skip)

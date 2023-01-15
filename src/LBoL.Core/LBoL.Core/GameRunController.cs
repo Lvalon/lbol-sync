@@ -118,6 +118,8 @@ public sealed class GameRunController
 
 	public RandomGen DebutRng { get; private set; }
 
+	public RandomGen FinalBossRng { get; private set; }
+
 	public ulong UISeed { get; private set; }
 
 	public Yarn.Library DialogLibrary { get; }
@@ -359,6 +361,7 @@ public sealed class GameRunController
 		EnemyMoveRng = new RandomGen(RootRng.NextULong());
 		EnemyBattleRng = new RandomGen(RootRng.NextULong());
 		DebutRng = new RandomGen(RootRng.NextULong());
+		FinalBossRng = new RandomGen(RootRng.NextULong());
 		UISeed = RootRng.NextULong();
 		RandomGen rng = new RandomGen(InitBossSeed);
 		foreach (Stage stage2 in _stages)
@@ -1965,6 +1968,7 @@ public sealed class GameRunController
 			EnemyMoveRng = EnemyMoveRng.State,
 			EnemyBattleRng = EnemyBattleRng.State,
 			DebutRng = DebutRng.State,
+			FinalBossRng = FinalBossRng.State,
 			UISeed = UISeed,
 			HasClearBonus = HasClearBonus,
 			UnlockLevel = UnlockLevel
@@ -2085,6 +2089,7 @@ public sealed class GameRunController
 			EnemyMoveRng = RandomGen.FromState(data.EnemyMoveRng),
 			EnemyBattleRng = RandomGen.FromState(data.EnemyBattleRng),
 			DebutRng = RandomGen.FromState(data.DebutRng),
+			FinalBossRng = RandomGen.FromState(data.FinalBossRng),
 			UISeed = data.UISeed,
 			HasClearBonus = data.HasClearBonus,
 			UnlockLevel = data.UnlockLevel

@@ -63,7 +63,7 @@ ReimuR:
   Name: 渴望鲜血的阴阳玉
   Description: |-
     提供基础法力 {BaseMana} ，|灵梦|的专属卡牌会加入牌池。
-    每当一名敌人被击败，{PlayerName}获得 {Value1} 点|火力|，恢复 {Value2} 点生命值。
+    每当一名敌人被击败，{PlayerName}获得 {Value1} 点|火力|，恢复 {Value2} 点生命。
   FlavorText: 被它砸中应该很痛。
 
 ReimuW:
@@ -486,11 +486,6 @@ PortalGun:
   Description: 商店会自动补货。所有商品打折 {Value1}% 。
   FlavorText: 光 x 科技协助你自由往返地月之间。别名：月之羽衣。
 
-TiangouYuyi:
-  Name: 鸦天狗的羽翼
-  Description: '{PlayerName}选择下一关时可以无视路线，剩余 {Counter} 次。'
-  FlavorText: 幻想乡里，鸦天狗们之所以跑得比谁都快，仰赖的就是它。
-
 BoreMianju:
   Name: 般若面具
   Description: 每当{PlayerName}在一回合内打出 {Value1} 张攻击牌，就获得 {Value2} 点|火力|。
@@ -578,7 +573,7 @@ Modaoshu:
 
 Shaoyao:
   Name: 芍药
-  Description: 每使用 {Value1} 点{Mana}，恢复 {Value2} 点生命值。每次生效后减少一点恢复量，战斗结束时重置计数。
+  Description: 每使用 {Value1} 点{Mana}，恢复 {Value2} 点生命值。每场战斗最多触发 {Value3} 次，战斗结束时重置计数。
   FlavorText: 由永远亭培育、种植并管理的药用植物。
 
 Bingkuai:
@@ -586,10 +581,10 @@ Bingkuai:
   Description: 每使用 {Value1} 点{Mana}，获得 {Value2} 点护盾。战斗结束时重置计数。
   FlavorText: 因为被劝告说太过暴力，琪露诺已经不用冰块冻住青蛙了。
 
-HeijiaoChangpian:
-  Name: 黑胶唱片
-  Description: 每使用 {Value1} 点{Mana}，获得 {Value2} 点随机法力。战斗结束时重置计数。
-  FlavorText: 在外界，它成了一种奢侈爱好的象征。
+Shiyou:
+  Name: 石油
+  Description: 每使用 {Value1} 点{Mana}，获得 {Value2} <sprite="Point" name="Gold">。每场战斗最多触发 {Value3} 次，战斗结束时重置计数。
+  FlavorText: 在外界被誉为液体的黄金，应该很值钱。
 
 JingwanMudan:
   Name: 京丸牡丹
@@ -636,10 +631,15 @@ TiangouShouji:
   Description: '{PlayerName}的第一回合开始时，额外抽 {Value1} 张牌。'
   FlavorText: 拍照功能也很不错。
 
+TiangouYuyi:
+  Name: 鸦天狗的羽翼
+  Description: '{PlayerName}选择下一关时可以无视路线，剩余 {Counter} 次。'
+  FlavorText: 幻想乡里，鸦天狗们之所以跑得比谁都快，仰赖的就是它。
+
 ShenmiPifeng:
   Name: 神秘的披风
   Description: 在{PlayerName}回合结束时，每一张手牌获得 {Value1} 点格挡。
-  FlavorText: 里面写的是卢恩文字
+  FlavorText: 里面写的是卢恩文字。
 
 ChuRenou:
   Name: 雏人偶
@@ -651,7 +651,7 @@ SunhuaiHufu:
   Description: 牌库中每有一张|厄运|，{PlayerName}在战斗开始时获得 {Value1} 点|火力|和|灵力|。
   ExtraDescription: |-
     牌库中每有一张|厄运|，{PlayerName}在战斗开始时获得 {Value1} 点|火力|和|灵力|。
-    当前|厄运|： {Misfortunes} 
+    当前|厄运|： {Counter} 张。
   FlavorText: 「对不起，你不是准神。」
 
 Chaidao:
@@ -720,10 +720,10 @@ ShiyanQicai:
   Description: 每次洗牌时，获得{Mana}。
   FlavorText: 「永琳说它们能带来远超幻想乡的力量」
 
-Shiyou:
-  Name: 石油
-  Description: 每当获得或失去<sprite="Point" name="Gold">时，获得{Mana}。
-  FlavorText: 在外界被誉为液体的黄金，应该很值钱。
+HeijiaoChangpian:
+  Name: 黑胶唱片
+  Description: 每抽到一张状态牌，获得{Mana}。
+  FlavorText: 在外界，它成了一种奢侈爱好的象征。
 
 Duandai:
   Name: 缎带

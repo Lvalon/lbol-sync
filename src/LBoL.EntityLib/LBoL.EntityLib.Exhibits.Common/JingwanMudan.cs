@@ -28,7 +28,7 @@ public sealed class JingwanMudan : Exhibit
 			if (item != 0)
 			{
 				NotifyActivating();
-				yield return new DamageAction(Owner, Battle.EnemyGroup.Alives, DamageInfo.Reaction(Value2), "ExhMudan");
+				yield return new DamageAction(Owner, Battle.EnemyGroup.Alives, DamageInfo.Reaction(Value2 * item), "ExhMudan");
 			}
 		}
 	}

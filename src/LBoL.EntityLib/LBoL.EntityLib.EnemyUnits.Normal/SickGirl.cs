@@ -56,7 +56,7 @@ public sealed class SickGirl : EnemyUnit
 		if (CountDown <= 0)
 		{
 			Next = MoveType.Buff;
-			CountDown = ((GameRun.EnemyMoveRng.NextFloat(0f, 1f) < 0.8f) ? 3 : 2);
+			CountDown = ((EnemyMoveRng.NextFloat(0f, 1f) < 0.8f) ? 3 : 2);
 		}
 		else
 		{

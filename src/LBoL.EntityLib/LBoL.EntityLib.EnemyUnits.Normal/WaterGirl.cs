@@ -60,7 +60,7 @@ public sealed class WaterGirl : EnemyUnit
 		if (CountDown <= 0)
 		{
 			Next = (Battle.Player.HasStatusEffect<Drowning>() ? MoveType.AttackLarge : MoveType.Debuff);
-			CountDown = ((GameRun.EnemyMoveRng.NextFloat(0f, 1f) < 0.8f) ? 3 : 2);
+			CountDown = ((EnemyMoveRng.NextFloat(0f, 1f) < 0.8f) ? 3 : 2);
 		}
 		else
 		{

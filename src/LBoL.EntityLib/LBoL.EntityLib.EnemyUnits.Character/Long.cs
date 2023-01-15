@@ -6,6 +6,7 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
+using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 using LBoL.EntityLib.Cards.Other.Enemy;
 using LBoL.EntityLib.StatusEffects.Enemy;
@@ -27,6 +28,8 @@ public sealed class Long : EnemyUnit
 	private MoveType Next { get; set; }
 
 	private Type SpecialReport { get; set; }
+
+	private int CurrentLevel => GetStatusEffect<LongLight>()?.Level ?? 0;
 
 	protected override void OnEnterBattle(BattleController battle)
 	{
@@ -61,10 +64,7 @@ public sealed class Long : EnemyUnit
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
 	{
-		if (Difficulty == GameDifficulty.Lunatic)
-		{
-			yield return new ApplyStatusEffectAction<LongLight>(this, 1);
-		}
+		yield return new ApplyStatusEffectAction<LongLight>(this, (Difficulty != GameDifficulty.Lunatic) ? 1 : 2);
 		yield return new AddCardsToDrawZoneAction(Library.CreateCards<Bribery>(1), DrawZoneTarget.Random);
 	}
 
@@ -106,13 +106,21 @@ public sealed class Long : EnemyUnit
 		}
 	}
 
-	private IEnumerable<BattleAction> SpellActions(int currentLevel)
+	private IEnumerable<BattleAction> SpellActions()
 	{
-		foreach (BattleAction item in AttackActions(null, Gun3, Damage3 + Damage4 * Math.Max(0, currentLevel - 4), 1, isAccuracy: true))
+		foreach (BattleAction item in AttackActions(null, Gun3, Damage3, 1, isAccuracy: true))
 		{
 			yield return item;
 		}
-		yield return new ApplyStatusEffectAction<LongLight>(this, 1);
+		if (CurrentLevel < 4)
+		{
+			yield return new ApplyStatusEffectAction<LongLight>(this, 1);
+			yield return new ApplyStatusEffectAction<Firepower>(this, 1);
+		}
+		else
+		{
+			yield return new ApplyStatusEffectAction<Firepower>(this, 2);
+		}
 		if (!Battle.EnumerateAllCardsButExile().Any((Card card) => card is Bribery))
 		{
 			yield return new AddCardsToDrawZoneAction(Library.CreateCards<Bribery>(1), DrawZoneTarget.Random);
@@ -128,62 +136,39 @@ public sealed class Long : EnemyUnit
 
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()
 	{
-		int currentLevel = 0;
-		if (HasStatusEffect<LongLight>())
-		{
-			currentLevel = GetStatusEffect<LongLight>().Level;
-		}
 		switch (Next)
 		{
 		case MoveType.ShootAddCard:
 		{
 			yield return AttackMove(GetMove(0), Gun1, Damage1, 3, isAccuracy: false, multiGun: false, withSpell: true);
-			IEnumerable<Card> cards = null;
-			if (currentLevel < 4)
+			int currentLevel = CurrentLevel;
+			Card[] array = ((currentLevel >= 4) ? new Card[3]
 			{
-				switch (currentLevel)
-				{
-				case 0:
-					cards = new Card[2]
-					{
-						Library.CreateCard<Xingguang>(),
-						Library.CreateCard<AyaNews>()
-					};
-					break;
-				case 1:
-					cards = new Card[2]
-					{
-						Library.CreateCard<Xuanguang>(),
-						Library.CreateCard<AyaNews>()
-					};
-					break;
-				case 2:
-					cards = new Card[3]
-					{
-						Library.CreateCard<Xuanguang>(),
-						Library.CreateCard<AyaNews>(),
-						Library.CreateCard<Xingguang>()
-					};
-					break;
-				case 3:
-					cards = new Card[3]
-					{
-						Library.CreateCard<Xuanguang>(),
-						Library.CreateCard<AyaNews>(),
-						Library.CreateCard<Xuanguang>()
-					};
-					break;
-				}
-			}
-			else
+				Library.CreateCard<Xuanguang>(),
+				Library.CreateCard(SpecialReport),
+				Library.CreateCard<Xuanguang>()
+			} : (currentLevel switch
 			{
-				cards = new Card[3]
+				1 => new Card[2]
 				{
-					Library.CreateCard<Xuanguang>(),
+					Library.CreateCard<Xingguang>(),
+					Library.CreateCard<AyaNews>()
+				}, 
+				2 => new Card[3]
+				{
+					Library.CreateCard<Xingguang>(),
+					Library.CreateCard<AyaNews>(),
+					Library.CreateCard<Xuanguang>()
+				}, 
+				3 => new Card[3]
+				{
+					Library.CreateCard<Xingguang>(),
 					Library.CreateCard(SpecialReport),
 					Library.CreateCard<Xuanguang>()
-				};
-			}
+				}, 
+				_ => null, 
+			}));
+			IEnumerable<Card> cards = array;
 			yield return AddCardMove(null, cards);
 			break;
 		}
@@ -192,7 +177,7 @@ public sealed class Long : EnemyUnit
 			yield return DefendMove(this, null, 0, 0, Defend, cast: false);
 			break;
 		case MoveType.Spell:
-			yield return new SimpleEnemyMove(Intention.SpellCard(GetSpellCardName(2, 3), Damage3 + Damage4 * Math.Max(0, currentLevel - 4), isAccuracy: true), SpellActions(currentLevel));
+			yield return new SimpleEnemyMove(Intention.SpellCard(GetSpellCardName(2, 3), Damage3, isAccuracy: true), SpellActions());
 			break;
 		case MoveType.Escape:
 			yield return new SimpleEnemyMove(Intention.SpellCard(GetSpellCardName(null, 4)), EscapeActions());
@@ -202,8 +187,8 @@ public sealed class Long : EnemyUnit
 		}
 		if (Next != MoveType.Escape)
 		{
-			int countDown = CountDown;
-			if (countDown == 1 || countDown == 2)
+			int currentLevel = CountDown;
+			if (currentLevel == 1 || currentLevel == 2)
 			{
 				yield return new SimpleEnemyMove(Intention.CountDown(CountDown));
 			}

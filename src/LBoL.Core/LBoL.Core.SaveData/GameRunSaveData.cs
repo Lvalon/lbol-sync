@@ -63,6 +63,8 @@ public sealed class GameRunSaveData
 
 	public ulong DebutRng;
 
+	public ulong FinalBossRng;
+
 	public ulong UISeed;
 
 	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitDefaults)]

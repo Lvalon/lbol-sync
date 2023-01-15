@@ -165,6 +165,7 @@ public class ShopPanel : UiPanel<ShopStation>
 		_quotedSomething = false;
 		SetShop();
 		_interactable = false;
+		GameMaster.ShowPoseAnimation = false;
 	}
 
 	protected override void OnShown()
@@ -261,6 +262,7 @@ public class ShopPanel : UiPanel<ShopStation>
 		{
 			UnityEngine.Object.Destroy(_bufferedCardWidget.gameObject);
 		}
+		GameMaster.ShowPoseAnimation = true;
 	}
 
 	private void Close()

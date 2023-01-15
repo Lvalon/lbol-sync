@@ -125,7 +125,7 @@ public sealed class Seija : EnemyUnit
 
 	private BattleAction BuffByType(ICollection<Type> pool)
 	{
-		Type type = pool.Sample(EnemyMoveRng);
+		Type type = pool.Sample(GameRun.FinalBossRng);
 		pool.Remove(type);
 		return BuffByType(type);
 	}
