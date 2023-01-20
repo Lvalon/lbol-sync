@@ -160,15 +160,18 @@ ReimuR:
   Description: "Dodaje {BaseMana} do bazy many. Karty unikalne dla |Reimu| są dodane\
     \ do puli kart.\nGdy wróg zostanie pokonany {PlayerName} zyskuje {Value1} |Mocy|\
     \ oraz leczy {Value2} życia."
+  FlavorText: Cios od tego powinien być bolesny.
 MarisaB:
   Name: Mroczna Księga Czarów
   Description: "Dodaje {BaseMana} do bazy many. Karty unikalne dla |Marisy| są dodane\
     \ do puli kart.\nNa początku walki dodaj |Okultyzm| do ręki."
+  FlavorText: Posiada przerażająco wiele mrocznej♂ wiedzy.
 MarisaR:
   Name: Mini-Hakkero
   Description: "Dodaje {BaseMana} do bazy many. Karty unikalne dla |Marisy| są dodane\
     \ do puli kart.\nGdy {Mana} zostanie wydana na atak, {PlayerName} zyskuje {Value1}\
     \ |Ładunku|."
+  FlavorText: Namalowana jest na niej Pierwotna Bagua.
 SakuyaW:
   Name: Zapasowe Sztylety do Rzucania
   Description: "Dodaje {BaseMana} do bazy many. Karty unikalne dla |Sakuyi| są dodane\
@@ -400,6 +403,8 @@ ReimuW:
   Description: "Dodaje {BaseMana} do bazy many. Karty unikalne dla |Reimu| są dodane\
     \ do puli kart.\nNa końcu tury , jeżeli jest jakaś niewydana mana, zyskaj {Value1}\
     \ |Bariery|."
+  FlavorText: Bardzo wszechstronny rekwizyt używany do wystrzeliwania pocisków, kreowania
+    granic, puryfikacji itd.
 Shanbibu:
   Name: Płótno Zwinności
   Description: Na początku drugiej tury {PlayerName:g} zyskaj {Value1:plural one='%
@@ -413,9 +418,10 @@ Tnt:
   Description: Na początku {Value1}-ej tury {PlayerName:g} zadaj {Value2:plural one='%
     obrażenie' few='% obrażenia' many='% obrażeń'} wszystkim wrogom.
 HeijiaoChangpian:
-  Description: Za każde wydane {Value1} {Mana} zyskaj {Value2:plural one='% losową
-    manę' few='% losowe many' many='% losowych man'}. Resetowane na końcu walki.
+  Description: Gdy dobrana zostanie karta Statusu, zyskaj {Mana}. Resetowane na końcu
+    walki.
   Name: Płyta Winylowa
+  FlavorText: W świecie zewnętrznym jest to symbol luksusowego hobby.
 TangSan:
   Description: Na początku pierwszej tury {PlayerName:g} zyskaj {Value1} |Bloku| i
     |Ulepsz| {Value2:plural one='% losową kartę' few='% losowe karty' many='% losowych
@@ -442,8 +448,9 @@ SunhuaiHufu:
     za każdą kartę |Nieszczęścia| w bibliotece.
   Name: Zepsuty Amulet
   ExtraDescription: "Na początku walki zyskaj {Value1} |Mocy| i {Value1} |Uduchowienia|\
-    \ za każdą kartę |Nieszczęścia| w bibliotece.\nW bibliotece jest {Misfortunes:plural\
-    \ one='% karta' few='% karty' many='% kart'} |Nieszczęścia|. "
+    \ za każdą kartę |Nieszczęścia| w bibliotece.\nW bibliotece jest {Counter:plural\
+    \ one='% karta' few='% karty' many='% kart'} |Nieszczęścia|."
+  FlavorText: '"Wybacz, ale nie jesteś na szczycie tierlist."'
 Jiaobu:
   Description: Gdy nabyta, |Ulepsz| {Value1:plural one='% losową kartę' few='% losowe
     karty' many='% losowych kart'} obrony w bibliotece.
@@ -462,8 +469,12 @@ JiangyouPing:
     <sprite="Point" name="Power">.
   Name: Butelka Sosu Sojowego
 Shiyou:
-  Description: Gdy zyskany lub tracony jest <sprite="Point" name="Gold">, zyskaj {Mana}.
+  Description: Za każde wydane {Value1} {Mana} zyskaj {Value2} <sprite="Point" name="Gold">.
+    Ten efekt aktywuje się jedynie {Value3:plural one="raz" other="razy"} na walkę.
+    Resetowane na końcu walki.
   Name: Olej
+  FlavorText: Znane jako płynne złoto w świecie zewnętrznym powinno być wartę niezłą
+    sumę.
 Duandai:
   Description: Na początku tury {PlayerName:g} podczas walki z Elitarnymi Wrogami
     bądź Bossami zyskaj {Mana}.
@@ -500,8 +511,10 @@ Modaoshu:
     aby dodać do biblioteki.
 Shaoyao:
   Name: Piwonia
-  Description: Za każde wydane {Value1} {Mana} ulecz {Value2} życia. Następnie zmniejsz
-    tą regenerację o 1. Resetowane na końcu walki.
+  Description: Za każde wydane {Value1} {Mana} ulecz {Value2} życia. Ten efekt aktywuje
+    się jedynie {Value3:plural one="raz" other="razy"} na walkę. Resetowane na końcu
+    walki.
+  FlavorText: Roślina lecznicza kultywowana przez Eientei.
 Bingkuai:
   Name: Kostka Lodu
   Description: Za każde wydane {Value1} {Mana} zyskaj {Value2} |Bariery|. Resetowane
