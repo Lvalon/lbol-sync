@@ -172,7 +172,7 @@ public class VnPanel : UiPanel
 			return _foreImage;
 		}
 
-		public void SetImage(bool front, string path, float alpha)
+		public void SetImage(bool front, string path, float alpha, bool isSlotFour = false)
 		{
 			if (front)
 			{
@@ -184,6 +184,10 @@ public class VnPanel : UiPanel
 			RawImage image = GetImage(front);
 			image.texture = texture;
 			image.color = new Color(1f, 1f, 1f, alpha);
+			if (isSlotFour)
+			{
+				image.rectTransform.localScale = new Vector3(1.2f, 1.2f, 1.2f);
+			}
 		}
 
 		public void SetAlpha(bool front, float alpha)
@@ -1578,7 +1582,7 @@ public class VnPanel : UiPanel
 		}
 		adventureFrame.gameObject.SetActive(value: true);
 		adventureTitle.gameObject.SetActive(value: true);
-		result.SetImage(front: true, _currentAdventure.Id + suffix, alpha);
+		result.SetImage(front: true, _currentAdventure.Id + suffix, alpha, slotIndex == 4);
 		result.IsActive = true;
 	}
 

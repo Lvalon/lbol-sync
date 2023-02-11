@@ -15,7 +15,7 @@ public sealed class OpenUniverse : Card
 {
 	public override Interaction Precondition()
 	{
-		List<Card> list = Battle.DrawZone.Where((Card card) => card.CardType != CardType.Tool && card.CardType != CardType.Misfortune && card.CardType != CardType.Status).ToList();
+		List<Card> list = Battle.DrawZoneIndexOrder.Where((Card card) => card.CardType != CardType.Tool).ToList();
 		if (list.Count <= 0)
 		{
 			return null;

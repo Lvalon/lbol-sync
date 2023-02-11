@@ -13,20 +13,24 @@ public sealed class Modaoshu : Exhibit
 {
 	protected override IEnumerator SpecialGain(PlayerUnit player)
 	{
-		base.OnGain(player);
+		OnGain(player);
 		Card[] array = GameRun.RollCards(GameRun.CardRng, new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.OnlyNeutral, CardTypeWeightTable.CanBeLoot), Value1);
 		if (array.Length != 0)
 		{
-			MiniSelectCardInteraction interaction = new MiniSelectCardInteraction(array, hasSlideInAnimation: true, isAddCardToDeck: true)
+			GameRun.UpgradeNewDeckCardOnFlags(array);
+			MiniSelectCardInteraction interaction = new MiniSelectCardInteraction(array, hasSlideInAnimation: true, isAddCardToDeck: true, canSkip: true)
 			{
 				Source = this
 			};
 			yield return GameRun.InteractionViewer.View(interaction);
 			Card selectedCard = interaction.SelectedCard;
-			GameRun.AddDeckCard(selectedCard, triggerVisual: true, new VisualSourceData
+			if (selectedCard != null)
 			{
-				SourceType = VisualSourceType.CardSelect
-			});
+				GameRun.AddDeckCard(selectedCard, triggerVisual: true, new VisualSourceData
+				{
+					SourceType = VisualSourceType.CardSelect
+				});
+			}
 		}
 	}
 }

@@ -8,7 +8,7 @@ using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Battle.Interactions;
 using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
-using LBoL.EntityLib.StatusEffects.Reimu;
+using LBoL.EntityLib.StatusEffects.Neutral;
 
 namespace LBoL.EntityLib.Cards.Neutral.White;
 

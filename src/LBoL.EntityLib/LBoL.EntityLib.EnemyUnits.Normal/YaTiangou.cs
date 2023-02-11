@@ -41,7 +41,9 @@ public sealed class YaTiangou : EnemyUnit
 		yield return PerformAction.Animation(this, "defend", 0.3f);
 		foreach (EnemyUnit allAliveEnemy in AllAliveEnemies)
 		{
-			yield return new ApplyStatusEffectAction<Graze>(allAliveEnemy, Defend);
+			int? level = Defend;
+			bool startAutoDecreasing = allAliveEnemy.RootIndex <= RootIndex;
+			yield return new ApplyStatusEffectAction<Graze>(allAliveEnemy, level, null, null, null, 0f, startAutoDecreasing);
 		}
 	}
 

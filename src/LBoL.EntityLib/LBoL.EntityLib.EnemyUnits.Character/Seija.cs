@@ -4,6 +4,7 @@ using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Base.Extensions;
+using LBoL.ConfigData;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
@@ -34,24 +35,11 @@ public sealed class Seija : EnemyUnit
 
 	private MoveType Next { get; set; }
 
-	private int ShendengLevel
-	{
-		get
-		{
-			if (Difficulty == GameDifficulty.Lunatic)
-			{
-				return 3;
-			}
-			return 2;
-		}
-	}
+	private int ShendengLevel => 3;
 
-	private int QiannianLimit => Difficulty switch
-	{
-		GameDifficulty.Lunatic => 8, 
-		GameDifficulty.Hard => 9, 
-		_ => 10, 
-	};
+	private int QiannianLimit => 10;
+
+	private string LastType { get; set; }
 
 	private int MultiShootDamage => 5;
 
@@ -61,22 +49,29 @@ public sealed class Seija : EnemyUnit
 
 	protected override void OnEnterBattle(BattleController battle)
 	{
-		Next = MoveType.Start;
-		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
+		Next = ((Difficulty == GameDifficulty.Lunatic) ? MoveType.MultiShoot : MoveType.Start);
 		BigRoundCount = 0;
+		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
 	}
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
 	{
+		yield return PerformAction.Spell(this, "道具的救世主");
+		yield return PerformAction.Animation(this, "shoot3", 0.5f);
+		yield return PerformAction.Effect(this, "GuirenAura", 0f, "GuirenAura", 0f, PerformAction.EffectBehavior.Add);
 		Seija target = this;
 		int? limit = 300;
 		yield return new ApplyStatusEffectAction<LimitedDamage>(target, null, null, null, limit);
-		yield return PerformAction.Spell(this, "道具的救世主");
-		yield return PerformAction.Animation(this, "shoot3", 0.5f);
-		yield return PerformAction.Effect(this, "RenzhenAura", 0f, null, 0f, PerformAction.EffectBehavior.Add);
 		yield return PerformAction.Effect(this, "SeijaExhibitLoop", 0f, null, 0f, PerformAction.EffectBehavior.Add);
-		yield return new ApplyStatusEffectAction<SingleJiandaoSe>(this, (GameRun.Difficulty != GameDifficulty.Lunatic) ? 1 : 2);
+		Seija target2 = this;
+		GameDifficulty difficulty = GameRun.Difficulty;
+		yield return new ApplyStatusEffectAction<SingleJiandaoSe>(target2, (difficulty != GameDifficulty.Lunatic && difficulty != GameDifficulty.Hard) ? 1 : 2);
 		_itemCount = 1;
+		if (Difficulty == GameDifficulty.Lunatic)
+		{
+			yield return BuffByType(_pool);
+			_itemCount = 2;
+		}
 	}
 
 	private IEnumerable<BattleAction> StartActions()
@@ -127,6 +122,7 @@ public sealed class Seija : EnemyUnit
 	{
 		Type type = pool.Sample(GameRun.FinalBossRng);
 		pool.Remove(type);
+		LastType = type.Name;
 		return BuffByType(type);
 	}
 
@@ -172,7 +168,7 @@ public sealed class Seija : EnemyUnit
 		{
 			for (int i = 0; i < attackTimes; i++)
 			{
-				yield return AttackMove(GetMove(2), Gun1, MultiShootDamage + BigRoundCount, 8, isAccuracy: false, multiGun: false, withSpell: true);
+				yield return AttackMove(GetMove(2), GetGunName(2), MultiShootDamage + BigRoundCount, 8, isAccuracy: false, multiGun: false, withSpell: true);
 			}
 			break;
 		}
@@ -180,7 +176,7 @@ public sealed class Seija : EnemyUnit
 		{
 			for (int i = 0; i < attackTimes; i++)
 			{
-				yield return AttackMove(GetMove(3), Gun2, ShootAccuracyDamage + BigRoundCount * 2, 2, isAccuracy: true, multiGun: false, withSpell: true);
+				yield return AttackMove(GetMove(3), GetGunName(1), ShootAccuracyDamage + BigRoundCount * 2, 2, isAccuracy: true, multiGun: false, withSpell: true);
 			}
 			break;
 		}
@@ -192,19 +188,25 @@ public sealed class Seija : EnemyUnit
 		}
 	}
 
+	private string GetGunName(int gunIndex)
+	{
+		string text = LastType + gunIndex;
+		if (GunConfig.FromName(text) != null)
+		{
+			return text;
+		}
+		return "SingleJiandaoSe" + gunIndex;
+	}
+
 	protected override void UpdateMoveCounters()
 	{
-		switch (TurnCounter % 3)
+		Next = Next switch
 		{
-		case 1:
-			Next = MoveType.MultiShoot;
-			break;
-		case 2:
-			Next = MoveType.ShootAccuracy;
-			break;
-		case 0:
-			Next = MoveType.BuffAndClear;
-			break;
-		}
+			MoveType.Start => MoveType.MultiShoot, 
+			MoveType.MultiShoot => MoveType.ShootAccuracy, 
+			MoveType.ShootAccuracy => MoveType.BuffAndClear, 
+			MoveType.BuffAndClear => MoveType.MultiShoot, 
+			_ => throw new ArgumentOutOfRangeException(), 
+		};
 	}
 }

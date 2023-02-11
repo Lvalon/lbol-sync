@@ -5,7 +5,7 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Units;
-using LBoL.EntityLib.StatusEffects.Enemy;
+using LBoL.EntityLib.StatusEffects.Basic;
 
 namespace LBoL.EntityLib.EnemyUnits.Normal;
 
@@ -23,8 +23,8 @@ public sealed class WaterGirl : EnemyUnit
 
 	protected override void OnEnterBattle(BattleController battle)
 	{
-		CountDown = ((Difficulty == GameDifficulty.Lunatic) ? 1 : EnemyMoveRng.NextInt(1, 2));
-		UpdateMoveCounters();
+		Next = MoveType.Debuff;
+		CountDown = 2;
 	}
 
 	private IEnumerable<BattleAction> DrownActions()
@@ -40,10 +40,10 @@ public sealed class WaterGirl : EnemyUnit
 		switch (Next)
 		{
 		case MoveType.Attack:
-			yield return AttackMove(GetMove(0), Gun1, Damage1);
+			yield return AttackMove(GetMove(0), Gun1, Damage1, 2);
 			break;
 		case MoveType.AttackLarge:
-			yield return AttackMove(GetMove(1), Gun2, Damage2);
+			yield return AttackMove(GetMove(1), Gun2, Damage2, 1, isAccuracy: true);
 			break;
 		case MoveType.Debuff:
 			yield return new SimpleEnemyMove(Intention.NegativeEffect(), DrownActions());

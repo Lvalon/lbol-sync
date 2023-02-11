@@ -11,6 +11,8 @@ public sealed class AppearanceWeightTable
 
 	public static readonly AppearanceWeightTable OnlyNonShop = new AppearanceWeightTable(0f, 0f, 1f, 0f);
 
+	public static readonly AppearanceWeightTable NotInShop = new AppearanceWeightTable(1f, 0f, 1f, 0f);
+
 	public float Anywhere { get; }
 
 	public float ShopOnly { get; }

@@ -2,7 +2,7 @@
 // <<declare $desc = "">>
 // <<declare $desc2 = "">>
 // <<declare $desc3 = "">>
-// <<declare $card1 = "">>
+// <<declare $cardsMorph = "">>
 // <<declare $hpLoseLow = 0>>
 // <<declare $hpLoseHigh = 0>>
 
@@ -16,7 +16,7 @@ title: Main
 "Such strong life force... I've finally accomplished the last step of ascension!" #line:0b4215c
 <<lEnemyName Eternity>>
 "Come and receive the blessing of the God of Evernight, {getPlayerShortName()}!" #line:0e35dc4
-<<optionRandomCard 3 {$card1}>>
+<<optionRandomCard 3 {$cardsMorph}>>
 -> [Grant Enlightenment] Upgrade a card. #line:0122dcf
     <<lPlayerName>>
     "Er... could you spare me some power?" #line:0f513e5
@@ -47,8 +47,8 @@ title: Main
     "Alright~ Behold my Holy Scale Powder!" #line:01a7f1c
     <<varLine desc3>>
     Transform a card into an uncommon card #line:00eb35b
-    <<removeDeckCard {escape($desc3)}>>
-    <<gainCards {$card1}>>
+    <<morphDeckCard {escape($desc3)}>>
+    <<gainCards {$cardsMorph}>>
     <<crossfadeAdventureImage "4" 0.2>>
     Eternity's wings gives off an extremely foul-smelling powder... {getPlayerShortName()} blacks out from the smell… #line:0c16a46
     <<damage {$hpLoseHigh}>>

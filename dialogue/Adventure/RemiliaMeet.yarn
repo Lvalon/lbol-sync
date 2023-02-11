@@ -20,6 +20,7 @@ title: Main
 <<lEnemyName Remilia>>
 "If you beg for it, I'm more than happy to lend you a hand~" #line:0c6dafc
 <<if $hasExhibit>>
+    <<optionTooltip 2 "Explain.Title" "Explain.RemiliaMeet">>
     <<varLine option2>>
     [Deal] Replace basic attack card, lose |{getExhibitName($yuHangfu)}|. #line:0aa0a2f
 <<else>>
@@ -33,6 +34,7 @@ title: Main
 <<optionCard 2 {$vS1}>>
 <<optionCard 2 {$vS2}>>
 <<optionExhibit 2 {$yuHangfu}>>
+<<optionTooltip 1 "Explain.Title" "Explain.RemiliaMeet">>
 -> [Seek Help] Replace basic attack cards with |Devil's Attack| , Misfortune: |{getCardName($fZ)}|. #line:0b0f1b1
     <<replace>>
     <<crossfadeAdventureImage "Accept" 0.2>>

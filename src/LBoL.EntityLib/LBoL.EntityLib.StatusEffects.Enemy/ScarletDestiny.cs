@@ -13,7 +13,7 @@ public sealed class ScarletDestiny : StatusEffect
 {
 	protected override void OnAdded(Unit unit)
 	{
-		HandleOwnerEvent(Battle.Player.TurnStarting, (UnitEventArgs args) =>
+		HandleOwnerEvent(Battle.Player.TurnStarting, (UnitEventArgs _) =>
 		{
 			Count = Limit;
 		});
@@ -32,7 +32,7 @@ public sealed class ScarletDestiny : StatusEffect
 			}
 			NotifyActivating();
 			EnemyUnit enemy = (EnemyUnit)Owner;
-			yield return new EnemyMoveAction(enemy, enemy.GetMove(1));
+			yield return new EnemyMoveAction(enemy, enemy.GetMove(1), closeMoveName: false);
 			yield return PerformAction.Animation(enemy, "SKill1", 0.5f);
 			yield return new RequestEndPlayerTurnAction();
 			Count = Limit;

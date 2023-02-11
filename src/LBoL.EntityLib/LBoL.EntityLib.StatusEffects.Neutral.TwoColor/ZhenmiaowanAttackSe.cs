@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
@@ -11,7 +12,8 @@ namespace LBoL.EntityLib.StatusEffects.Neutral.TwoColor;
 
 public sealed class ZhenmiaowanAttackSe : StatusEffect
 {
-	public ManaGroup Mana => ManaGroup.Anys(1);
+	[UsedImplicitly]
+	public ManaGroup Mana => ManaGroup.Anys(Level);
 
 	private string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
 
@@ -36,7 +38,13 @@ public sealed class ZhenmiaowanAttackSe : StatusEffect
 
 	protected override void OnRemoved(Unit unit)
 	{
-		RecoveryMana(Battle.EnumerateAllCards());
+		foreach (Card item in Battle.EnumerateAllCards())
+		{
+			if (Limit == 1 || item.CardType == CardType.Skill)
+			{
+				item.AuraCost += Mana;
+			}
+		}
 	}
 
 	private void OnAddCard(CardsEventArgs args)
@@ -54,7 +62,7 @@ public sealed class ZhenmiaowanAttackSe : StatusEffect
 		bool flag = true;
 		foreach (Card card in cards)
 		{
-			if (Limit == 1)
+			if (Limit == 1 || card.CardType == CardType.Skill)
 			{
 				if (flag)
 				{
@@ -62,56 +70,34 @@ public sealed class ZhenmiaowanAttackSe : StatusEffect
 					flag = false;
 				}
 				card.AuraCost -= Mana;
-			}
-			else if (card.CardType == CardType.Skill)
-			{
-				if (flag)
-				{
-					NotifyActivating();
-					flag = false;
-				}
-				card.AuraCost -= Mana;
-			}
-		}
-	}
-
-	private void SetManaWhenStack(IEnumerable<Card> cards)
-	{
-		bool flag = true;
-		foreach (Card card in cards)
-		{
-			if (card.CardType != CardType.Skill)
-			{
-				if (flag)
-				{
-					NotifyActivating();
-					flag = false;
-				}
-				card.AuraCost -= Mana;
-			}
-		}
-	}
-
-	private void RecoveryMana(IEnumerable<Card> cards)
-	{
-		foreach (Card card in cards)
-		{
-			if (Limit == 1)
-			{
-				card.AuraCost += Mana;
-			}
-			else if (card.CardType == CardType.Skill)
-			{
-				card.AuraCost += Mana;
 			}
 		}
 	}
 
 	public override bool Stack(StatusEffect other)
 	{
-		if (Limit == 0 && other.Limit == 1)
+		IEnumerable<Card> enumerable = Battle.EnumerateAllCards();
+		bool flag = true;
+		foreach (Card item in enumerable)
 		{
-			SetManaWhenStack(Battle.EnumerateAllCards());
+			if (Limit == 1 || item.CardType == CardType.Skill)
+			{
+				if (flag)
+				{
+					NotifyActivating();
+					flag = false;
+				}
+				item.AuraCost -= ManaGroup.Anys(other.Level);
+			}
+			else if (other.Limit == 1)
+			{
+				if (flag)
+				{
+					NotifyActivating();
+					flag = false;
+				}
+				item.AuraCost -= ManaGroup.Anys(Level + other.Level);
+			}
 		}
 		return base.Stack(other);
 	}

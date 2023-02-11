@@ -5,6 +5,7 @@ using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 using LBoL.EntityLib.EnemyUnits.Character;
+using LBoL.EntityLib.StatusEffects.Enemy;
 
 namespace LBoL.EntityLib.EnemyUnits.Normal;
 
@@ -26,18 +27,23 @@ public sealed class Wangling : EnemyUnit
 	{
 		yield return new EnemyMoveAction(this, GetMove(1));
 		yield return PerformAction.Animation(this, "shoot3", 0.3f);
-		yield return new ApplyStatusEffectAction<Graze>(_grazeTarget ?? this, Count1);
+		EnemyUnit target = _grazeTarget ?? this;
+		int? level = 2;
+		bool startAutoDecreasing = _grazeTarget.RootIndex <= RootIndex;
+		yield return new ApplyStatusEffectAction<Graze>(target, level, null, null, null, 0f, startAutoDecreasing);
 	}
 
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()
 	{
 		if ((TurnCounter + RootIndex) % 3 == 0)
 		{
-			yield return new SimpleEnemyMove(Intention.Defend(), Graze());
+			yield return new SimpleEnemyMove(Intention.Graze(), Graze());
+			yield break;
 		}
-		else
+		yield return AttackMove(GetMove(0), Gun1, Damage1);
+		if (TurnCounter > 1)
 		{
-			yield return AttackMove(GetMove(0), Gun1, Damage1);
+			yield return NegativeMove(null, typeof(YuyukoDeath), 1);
 		}
 	}
 }

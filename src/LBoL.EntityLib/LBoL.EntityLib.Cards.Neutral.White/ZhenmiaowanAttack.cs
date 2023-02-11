@@ -14,6 +14,6 @@ public sealed class ZhenmiaowanAttack : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return AttackAction(selector);
-		yield return BuffAction<ZhenmiaowanAttackSe>(0, 0, IsUpgraded ? 1 : 0);
+		yield return BuffAction<ZhenmiaowanAttackSe>(1, 0, IsUpgraded ? 1 : 0);
 	}
 }

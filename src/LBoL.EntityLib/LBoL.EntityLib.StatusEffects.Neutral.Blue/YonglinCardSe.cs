@@ -12,6 +12,8 @@ namespace LBoL.EntityLib.StatusEffects.Neutral.Blue;
 
 public sealed class YonglinCardSe : StatusEffect
 {
+	private bool _active;
+
 	[UsedImplicitly]
 	public ManaGroup Mana
 	{
@@ -27,18 +29,22 @@ public sealed class YonglinCardSe : StatusEffect
 
 	protected override void OnAdded(Unit unit)
 	{
+		HandleOwnerEvent(Battle.Player.TurnStarting, OnPlayerTurnStarting);
 		ReactOwnerEvent(Battle.CardUsed, OnCardUsed);
+		_active = false;
+	}
+
+	private void OnPlayerTurnStarting(UnitEventArgs args)
+	{
+		_active = true;
 	}
 
 	private IEnumerable<BattleAction> OnCardUsed(CardUsingEventArgs args)
 	{
-		if (Battle.TurnCardUsageHistory.Count > 1)
-		{
-			yield break;
-		}
 		Card card = args.Card;
-		if (card != SourceCard && card.CardType != CardType.Tool)
+		if (_active && card != SourceCard && card.CardType != CardType.Tool)
 		{
+			_active = false;
 			NotifyActivating();
 			List<Card> list = new List<Card>();
 			for (int i = 0; i < Level; i++)

@@ -21,7 +21,7 @@ public sealed class BuyPeace : Card
 		{
 			NotifyActivating();
 			yield return new LoseMoneyAction(Value1);
-			yield return new HealAction(Battle.Player, Battle.Player, Value2);
+			yield return HealAction(Value2);
 		}
 	}
 }

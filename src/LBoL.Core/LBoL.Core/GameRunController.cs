@@ -214,6 +214,10 @@ public sealed class GameRunController
 
 	public int PlayerVulnerableExtraPercentage { get; set; }
 
+	public int BasicAttackCardExtraDamage1 { get; set; }
+
+	public int BasicAttackCardExtraDamage2 { get; set; }
+
 	public HashSet<GameEntity> TrueEndingBlockers { get; } = new HashSet<GameEntity>();
 
 	public HashSet<GameEntity> TrueEndingProviders { get; } = new HashSet<GameEntity>();
@@ -363,10 +367,14 @@ public sealed class GameRunController
 		DebutRng = new RandomGen(RootRng.NextULong());
 		FinalBossRng = new RandomGen(RootRng.NextULong());
 		UISeed = RootRng.NextULong();
-		RandomGen rng = new RandomGen(InitBossSeed);
+		RandomGen randomGen = new RandomGen(InitBossSeed);
 		foreach (Stage stage2 in _stages)
 		{
-			stage2.InitBoss(rng);
+			stage2.InitBoss(randomGen);
+		}
+		foreach (Stage stage3 in _stages)
+		{
+			stage3.InitFirstAdventure(randomGen);
 		}
 		Player = player;
 		PlayerType = startupParameters.PlayerType;
@@ -521,6 +529,14 @@ public sealed class GameRunController
 			return !TrueEndingBlockers.Empty();
 		}
 		return false;
+	}
+
+	public void UpgradeNewDeckCardOnFlags(IEnumerable<Card> cards)
+	{
+		foreach (Card card in cards)
+		{
+			UpgradeNewDeckCardOnFlags(card);
+		}
 	}
 
 	public void UpgradeNewDeckCardOnFlags(Card card)
@@ -1067,7 +1083,7 @@ public sealed class GameRunController
 		{
 			Type item = item4.Item1;
 			CardConfig item2 = item4.Item2;
-			if (!item2.IsPooled || item2.IsDebug || (filter != null && !filter(item2)))
+			if (!item2.IsPooled || item2.DebugLevel > 0 || (filter != null && !filter(item2)))
 			{
 				continue;
 			}
@@ -1241,6 +1257,11 @@ public sealed class GameRunController
 	public Card[] RollCards(RandomGen rng, CardWeightTable weightTable, int count, bool applyFactors = true, [MaybeNull] Predicate<CardConfig> filter = null)
 	{
 		return RollCards(rng, weightTable, count, BaseMana, RewardAndShopCardColorLimitFlag == 0, applyFactors, ensureCount: false, filter);
+	}
+
+	public Card RollCard(RandomGen rng, CardWeightTable weightTable, bool applyFactors = true, [MaybeNull] Predicate<CardConfig> filter = null)
+	{
+		return RollCards(rng, weightTable, 1, applyFactors, filter)[0];
 	}
 
 	public Card[] RollCardsWithoutManaLimit(RandomGen rng, CardWeightTable weightTable, int count, bool applyFactors = true, [MaybeNull] Predicate<CardConfig> filter = null)
@@ -2128,10 +2149,14 @@ public sealed class GameRunController
 			stage.GameRun = gameRunController;
 			gameRunController._stages.Add(stage);
 		}
-		RandomGen rng = new RandomGen(gameRunController.InitBossSeed);
+		RandomGen randomGen = new RandomGen(gameRunController.InitBossSeed);
 		foreach (Stage stage6 in gameRunController._stages)
 		{
-			stage6.InitBoss(rng);
+			stage6.InitBoss(randomGen);
+		}
+		foreach (Stage stage7 in gameRunController._stages)
+		{
+			stage7.InitFirstAdventure(randomGen);
 		}
 		int? stageIndex = data.StageIndex;
 		if (stageIndex.HasValue)

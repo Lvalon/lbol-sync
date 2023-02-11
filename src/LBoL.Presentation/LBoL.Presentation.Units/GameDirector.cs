@@ -55,6 +55,14 @@ public class GameDirector : Singleton<GameDirector>
 	[SerializeField]
 	private Transform lore1;
 
+	private static UnitView _source;
+
+	private static IList<(UnitView target, DamageInfo damageInfo)> _pairs;
+
+	private static string _gunName;
+
+	private static bool _someoneCrashing;
+
 	private static readonly List<int> ShakeFloors = new List<int> { 5, 10, 15, 20, 30 };
 
 	private const float DefaultShakeScale = 0.08f;
@@ -643,15 +651,15 @@ public class GameDirector : Singleton<GameDirector>
 		int power = i;
 		int bluepoint = bluePoint;
 		return InternalExplodeViewer(unit, list, text, gunType, unit3, power, bluepoint);
-		static IEnumerator InternalExplodeViewer(UnitView source2, IList<(UnitView, DamageInfo)> targetpairs, string gunname, GunType guntype, Unit explodingunit, int red, int bluePoint2)
+		static IEnumerator InternalExplodeViewer(UnitView source2, IList<(UnitView, DamageInfo)> targetPairs, string gunName, GunType type, Unit explodingUnit, int red, int bluePoint2)
 		{
-			yield return GunShootAction(source2, targetpairs, gunname, guntype);
-			UnitView unitView2 = GetUnit(explodingunit);
+			yield return GunShootAction(source2, targetPairs, gunName, type);
+			UnitView unitView2 = GetUnit(explodingUnit);
 			if (unitView2 != null)
 			{
 				yield return unitView2.DieViewer();
 			}
-			if (explodingunit is EnemyUnit)
+			if (explodingUnit is EnemyUnit)
 			{
 				yield return EnemyDeathPoints(unitView2.transform, red, bluePoint2, 0);
 			}
@@ -689,8 +697,21 @@ public class GameDirector : Singleton<GameDirector>
 			DamageInfo item2 = pair.damageInfo;
 			item.ComingDamage = item2;
 		}
+		_source = source;
+		_pairs = pairs;
+		_gunName = gunName;
 		yield return source.Shoot(gunName, type);
-		float num3 = 0f;
+		yield return new WaitWhile(() => _someoneCrashing);
+	}
+
+	public static void OnPresentation()
+	{
+		GunHitPresentation(_source, _pairs, _gunName);
+	}
+
+	private static void GunHitPresentation(UnitView source, IList<(UnitView target, DamageInfo damageInfo)> pairs, string gunName)
+	{
+		float num = 0f;
 		float shakePower = 1f;
 		GunConfig gunConfig = GunConfig.FromName(gunName);
 		if (gunConfig != null)
@@ -699,9 +720,9 @@ public class GameDirector : Singleton<GameDirector>
 		}
 		foreach (var (unitView, damage) in pairs)
 		{
-			if (num3 < damage.Amount)
+			if (num < damage.Amount)
 			{
-				num3 = damage.Amount;
+				num = damage.Amount;
 			}
 			unitView.HitEnd();
 			if (unitView.Unit is PlayerUnit)
@@ -711,11 +732,18 @@ public class GameDirector : Singleton<GameDirector>
 			unitView.OnDamageReceived(damage);
 			PopupHud.Instance.DamagePopupFromScene(damage, unitView.transform.position, source == Player);
 		}
-		ShakeWithDamage(num3, shakePower);
+		ShakeWithDamage(num, shakePower);
 		if (pairs.Any(((UnitView target, DamageInfo damageInfo) pair) => pair.target.WillCrash))
 		{
-			yield return new WaitForSeconds(0.3f);
+			Singleton<GameDirector>.Instance.StartCoroutine(CrashingTimer());
 		}
+	}
+
+	private static IEnumerator CrashingTimer()
+	{
+		_someoneCrashing = true;
+		yield return new WaitForSeconds(0.3f);
+		_someoneCrashing = false;
 	}
 
 	private static void ShakeWithDamage(float damage, float shakePower)
@@ -826,7 +854,7 @@ public class GameDirector : Singleton<GameDirector>
 		});
 	}
 
-	private IEnumerator StatisticalTotalDamageViewer(StatisticalTotalDamageAction action)
+	private static IEnumerator StatisticalTotalDamageViewer(StatisticalTotalDamageAction action)
 	{
 		GameRunController gameRun = action.Battle.GameRun;
 		if (!gameRun.IsAutoSeed || !gameRun.JadeBox.Empty())
@@ -878,7 +906,7 @@ public class GameDirector : Singleton<GameDirector>
 		}
 	}
 
-	private IEnumerator EndShootActionViewer(EndShootAction action)
+	private static IEnumerator EndShootActionViewer(EndShootAction action)
 	{
 		UnitView unit = GetUnit(action.SourceUnit);
 		if (unit != null)
@@ -934,7 +962,7 @@ public class GameDirector : Singleton<GameDirector>
 		UnitView enemy2 = GetEnemy(enemy);
 		if ((bool)enemy2)
 		{
-			enemy2.ShowMovePopup(moveName);
+			enemy2.ShowMovePopup(moveName, action.CloseMoveName);
 		}
 		yield break;
 	}
@@ -1373,12 +1401,12 @@ public class GameDirector : Singleton<GameDirector>
 			}
 			unit.ShowSePopup(effect.Name, effect.Type, number);
 			unit.OnAddStatusEffect(args.Effect, args.AddResult.Value);
-			if (effect.Config.SFX.IsNullOrEmpty() || effect.Config.SFX == "Empty")
+			if (effect.Config.SFX.IsNullOrEmpty() || effect.Config.SFX == "Default")
 			{
 				switch (effect.Config.Type)
 				{
 				case StatusEffectType.Positive:
-					AudioManager.PlaySfx("Buff");
+					AudioManager.PlaySfx("Firepower");
 					break;
 				case StatusEffectType.Negative:
 					AudioManager.PlaySfx("Debuff");

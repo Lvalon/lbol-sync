@@ -23,6 +23,8 @@ public abstract class LightFairy : EnemyUnit
 
 	protected string SpellCard => GetSpellCardName(3, 4);
 
+	protected virtual int AttackTimes => 1;
+
 	public void Spell()
 	{
 		Next = MoveType.Spell;
@@ -58,7 +60,7 @@ public abstract class LightFairy : EnemyUnit
 	{
 		yield return Next switch
 		{
-			MoveType.Shoot => (IEnemyMove)new SimpleEnemyMove(Intention.Attack(Damage1), AttackActions(GetMove(0), Gun1, Damage1)), 
+			MoveType.Shoot => AttackMove(GetMove(0), Gun1, Damage1 + EnemyBattleRng.NextInt(0, Damage2), AttackTimes), 
 			MoveType.Light => new SimpleEnemyMove(Intention.AddCard(), LightActions()), 
 			MoveType.Spell => new SimpleEnemyMove(Intention.SpellCard(SpellCard), SpellActions()), 
 			_ => throw new ArgumentOutOfRangeException(), 

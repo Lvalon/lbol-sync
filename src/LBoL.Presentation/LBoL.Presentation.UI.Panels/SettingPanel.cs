@@ -396,7 +396,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		PlayerPrefs.SetFloat("UiVolume", uiVolume);
 	}
 
-	public void OnPointerDownPlaySampleUi()
+	public void UI_OnPointerDownPlaySampleUi()
 	{
 		if (!uiPlaying)
 		{
@@ -405,7 +405,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		}
 	}
 
-	public void OnPointerUpPlaySampleUi()
+	public void UI_OnPointerUpPlaySampleUi()
 	{
 		if (uiPlaying)
 		{
@@ -413,7 +413,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		}
 	}
 
-	public void OnPointerDownPlaySampleSfx()
+	public void UI_OnPointerDownPlaySampleSfx()
 	{
 		if (!sfxPlaying)
 		{
@@ -422,7 +422,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		}
 	}
 
-	public void OnPointerUpPlaySampleSfx()
+	public void UI_OnPointerUpPlaySampleSfx()
 	{
 		if (sfxPlaying)
 		{

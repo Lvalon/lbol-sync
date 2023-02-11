@@ -1317,13 +1317,13 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 	{
 		if (Battle != null)
 		{
-			List<Card> cards = new List<Card>(Battle.DrawZone).OrderBy((Card card) => card.Config.Index).ToList();
 			ShowCardsPayload payload = new ShowCardsPayload
 			{
 				Name = "Game.DrawZoneOutOfOrder".Localize(),
 				Description = "Cards.Show".Localize(),
-				Cards = cards,
-				ShowType = ShowCardsType.None
+				Cards = Battle.DrawZone,
+				ShowType = ShowCardsType.None,
+				HideActualOrder = true
 			};
 			UiManager.GetPanel<ShowCardsPanel>().Show(payload);
 		}

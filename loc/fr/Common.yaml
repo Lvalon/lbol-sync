@@ -34,6 +34,7 @@ UI:
   Setting: Paramètres
   ExitGame: Sortir du Jeu
   CopyHint: La graine a été copiée dans le presse-papiers.
+  Skip: Passer
 Game:
   Hp: Vie
   PowerPoint: Omnipotence
@@ -51,15 +52,29 @@ Game:
   BattleStart: Début du Combat
   PlayerTurn: Joueur
   EnemyTurn: Ennemi
-  ExtraTurn: Extra
+  ExtraTurn: Tour Supplémentaire
   TurnCounter: Tour {0}
   Next: En Avant
   NextSkip: Ignorer les Récompenses
-  UnlockLevel: Déverrouiller le Niveau
-  Archievement: Succès
+  UnlockLevel: Niveau Déverrouillé
   DrawZoneInOrder: Pioche (ordonnée)
   Title: 'Touhou : La Branche Légendaire Perdue'
   NextStage: Acte Suivant
+  IndexOrder: Ordre des Cartes
+  IndexOrderExplain: "Les cartes sont affichées dans l'ordre de l'interface de collecte.\n\
+    Les cartes portant le même nom sont affichées dans l'ordre réel."
+  TypeOrder: Type d'Ordre
+  RarityOrder: Rareté
+  RarityOrderExplain: "Les cartes de la même rareté sont affichées dans l'ordre des\
+    \ cartes.\nLes cartes portant le même nom sont affichées dans l'ordre réel."
+  ActualOrder: Ordre Réel
+  ActualOrderExplain: "Les cartes sont affichées dans l'ordre dans lequel elles sont\
+    \ entrées en jeu.\n\nBibliothèque de cartes : l'ordre dans lequel elles sont obtenues\
+    \ dans une partie.\nPioche : La première carte est le \"haut de la pile\".\nPile\
+    \ de défausse : La dernière carte est le \"haut de la pile\".\n\nPar défaut, vous\
+    \ ne pouvez pas afficher les pioches dans cet ordre."
+  TypeOrderExplain: "Les cartes du même type sont affichées dans l'ordre des cartes.\n\
+    Les cartes portant le même nom sont affichées dans l'ordre réel."
 Explain:
   Title: Note
   LoseShinning: Vous pouvez toujours trouver des cartes exclusives au personnage avec
@@ -69,29 +84,33 @@ Explain:
     \ critères suivants :\n 1 : Le coût de mana de la carte peut être payé en utilisant\
     \ le mana de la |base de mana|.\n 2 : S'il s'agit d'une carte Unique, elle ne\
     \ peut être trouvée que si vous incarnez son personnage ou si vous détenez l'une\
-    \ de ses |Merveilles Brillantes|.\n    3 : Chacune des couleurs de cette carte\
-    \ est présente dans votre |base de mana|. Le mana chromatique ne compte pas dans\
-    \ cette règle.\n\n    Par exemple, supposons que vous incarnez Reimu et que vous\
-    \ détenez |Grimoire sombre|, |Pierre Philosophale| et |Maillet Miracle|. |d:(Vous\
-    \ avez échangé votre Merveille Brillante à Eirin...)|\n    La |base de mana| contient\
-    \ <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"W\"><sprite=\"\
-    ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\"\
-    \ name=\"B\"><sprite=\"ManaSprite\" name=\"P\"><sprite=\"ManaSprite\" name=\"\
-    C\">. Vous pouvez trouver des cartes Uniques à Reimu et Marisa, puisque vous détenez\
-    \ |Grimoire Sombre|.\n\n    Dans ce cas, vous pouvez trouver une carte noire qui\
-    \ coûte <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"B\"> puisque\
-    \ vous pouvez payer <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"\
-    P\"> pour la jouer. Cependant, vous |r:ne pouvez pas| trouver une carte bleue\
-    \ et noire qui coûte <sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\"\
-    \ name=\"B\">, puisqu'il n'y a pas de <sprite=\"ManaSprite\" name=\"U\"> dans\
-    \ la |base de mana|, même si vous pouviez payer <sprite=\"ManaSprite\" name=\"\
-    B\"><sprite=\"ManaSprite\" name=\"P\"> pour la jouer.\n\n    PS\n    |Carte Vierge|,\
-    \ une |Merveille Brillante|, vous permet de trouver des cartes de |p:n'importe\
-    \ quelle couleur|.\n    Les cartes avec une valeur de mana de 5 ou plus et ayant\
-    \ un composant de coût de mana générique |d:(<sprite=\"ManaSprite\" name=\"1\"\
-    >, <sprite=\"ManaSprite\" name=\"2\">, etc.)| peuvent toujours être trouvées même\
-    \ s'il n'y a pas assez de mana dans la |base de mana| pour les jouer. Il existe\
-    \ plusieurs façons de réduire le coût en mana de ces cartes."
+    \ de ses |Merveilles Brillantes|.\n 3 : Chacune des couleurs de cette carte est\
+    \ présente dans votre |base de mana|. Le mana chromatique ne compte pas dans cette\
+    \ règle.\n\nPar exemple, supposons que vous incarnez Reimu et que vous détenez\
+    \ |Grimoire sombre|, |Pierre Philosophale| et |Maillet Miracle|. |d:(Vous avez\
+    \ échangé votre Merveille Brillante à Eirin...)|\nLa |base de mana| contient <sprite=\"\
+    ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\"\
+    \ name=\"R\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"\
+    B\"><sprite=\"ManaSprite\" name=\"P\"><sprite=\"ManaSprite\" name=\"C\">. Vous\
+    \ pouvez trouver des cartes Uniques à Reimu et Marisa, puisque vous détenez |Grimoire\
+    \ Sombre|.\n\nDans ce cas, vous pouvez trouver une carte noire qui coûte <sprite=\"\
+    ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"B\"> puisque vous pouvez\
+    \ payer <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\"> pour\
+    \ la jouer. Cependant, vous |r:ne pouvez pas| trouver une carte bleue et noire\
+    \ qui coûte <sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"B\"\
+    >, puisqu'il n'y a pas de <sprite=\"ManaSprite\" name=\"U\"> dans la |base de\
+    \ mana|, même si vous pouviez payer <sprite=\"ManaSprite\" name=\"B\"><sprite=\"\
+    ManaSprite\" name=\"P\"> pour la jouer.\n\nPS\n|Carte Vierge|, une |Merveille\
+    \ Brillante|, vous permet de trouver des cartes de |p:n'importe quelle couleur|.\n\
+    Les cartes avec une valeur de mana de 5 ou plus et ayant un composant de coût\
+    \ de mana générique |d:(<sprite=\"ManaSprite\" name=\"1\">, <sprite=\"ManaSprite\"\
+    \ name=\"2\">, etc.)| peuvent toujours être trouvées même s'il n'y a pas assez\
+    \ de mana dans la |base de mana| pour les jouer. Il existe plusieurs façons de\
+    \ réduire le coût en mana de ces cartes."
+  RemiliaMeet: "1. Les cartes sont remplacées par des cartes suceuses de sang du même\
+    \ coût.\n2. Vous conservez l'évolution des cartes lors de leur remplacement."
+  ShinmyoumaruForge: Les cartes d'attaque sont remplacées par des cartes d'attaque
+    et les cartes de défense sont remplacées par des cartes de défense.
 MainMenu:
   RestoreGame: Continuer la Partie
   AbandonGame: Abandonner la Partie
@@ -152,11 +171,11 @@ StartGame:
   StartHp: Vie de Départ
   DifficultyHint: Si vous n'avez pas joué à "Slay the Spire", il est recommandé de
     jouer d'abord en difficulté Facile.
-  Puzzle: Objectifs
-  SelectAll: Tout Sélectionner
-  PuzzleHint: "Résolvez des énigmes pour gagner des points bleus et de l'expérience\
-    \ d'enquête.\nDébloqué après avoir atteint le niveau 4."
-  Puzzles: "{0:plural one='% |objectif|' other='% |objectifs|'}"
+  Puzzle: Obstacles
+  SelectAll: Tout Prendre
+  PuzzleHint: "Rajoutez des complications pour augmenter le gain de points bleus et\
+    \ d'expérience d'enquête.\nDébloqué après avoir atteint le niveau 4."
+  Puzzles: "{0:plural one='% |obstacle|' other='% |obstacles|'}"
   LockPuzzle: Déverrouillé au niveau {0} .
 JadeBoxPage:
   JadeBoxHint: "Acceptez le cadeau spécial d'Eirin, la Boîte de Jade contient une\
@@ -167,7 +186,7 @@ JadeBoxPage:
   JadeBoxRandomHint: Actualisez le résultat aléatoire une fois à chaque fois que vous
     parvenez à entrer dans le dernier niveau du premier acte.
   JadeBoxLast: Dernière Boîte de Jade
-  JadeBoxList: Liste des Boîtes de Jade
+  JadeBoxList: Liste de la Boîte de Jade
 Museum:
   UpgradedFilter: Amélioré
   CardStyleFilter: Style de Carte
@@ -190,7 +209,9 @@ Museum:
     T4: Inhabituel
     T5: Commun
     T6: Boutique
-    T7: Événement
+    T7: Événements et autres
+  CardNotReady: "Cette carte n'est pas encore prête.\nVeuillez attendre les mises\
+    \ à jour du jeu avec impatience."
 Setting:
   Main: Géneral
   Preference: Jouabilité
@@ -236,8 +257,7 @@ Setting:
   Show: Montrer
   Hide: Cacher
   AnimatingEnvironment: Environnement Animé
-  AnimatingEnvironmentDescription: Affiche des arrière-plans dynamiques pendant les
-    combats.
+  AnimatingEnvironmentDescription: Affiche des arrière-plans dynamiques dans les failles.
   SingleEnemyAutoSelect: Solo Sélect Automatique
   SingleEnemyAutoSelectDescription: Pour utiliser une carte sans sélectionner de cible
     lorsqu'il n'y a qu'un seul ennemi.
@@ -275,8 +295,16 @@ Setting:
     ToggleExileZone: Afficher la zone d'Exil
     RebindMessage: Veuillez appuyer sur la touche pour "{0}", appuyez sur ESC pour
       annuler.
+    PoolW: Déplacez <sprite="ManaSprite" name="W"> vers la zone de payement
+    PoolR: Déplacez <sprite="ManaSprite" name="R"> vers la zone de payement
+    PoolU: Déplacez <sprite="ManaSprite" name="U"> vers la zone de payement
+    PoolB: Déplacez <sprite="ManaSprite" name="B"> vers la zone de payement
+    PoolG: Déplacez <sprite="ManaSprite" name="G"> vers la zone de payement
+    PoolC: Déplacez <sprite="ManaSprite" name="C"> vers la zone de payement
+    PoolP: Déplacez <sprite="ManaSprite" name="P"> vers la zone de payement
+    ToggleMinimize: Masquer temporairement l'interface
 History:
-  Puzzles: '{0} Puzzle'
+  Puzzles: '{0:plural one=''% Obstacle'' other=''% Obstacles''}'
   Mana: Mana
   Money: Argent {0}
   Exhibit: 'Merveille : {0}'
@@ -458,11 +486,11 @@ GameResult:
   Score: Score
   DifficultyFactor: Difficulté
   Lose: Échec
-  Win: Incident Résolu
+  Win: Incident résolu
   ClickToFold: Cliquez pour Fermer
-  TrueEnd: Résoudre parfaitement l'incident.
+  TrueEnd: Incident résolu parfaitement
   NormalEnd: Mais la Branche Ornée de Joyaux d'Hourai est toujours portée disparue
-  BadEnd: Revenons dans le passé et recommençons.
+  BadEnd: Revenons dans le passé et recommençons…
   FailReason: "Raison de l'Échec :"
   Abandon: Abandonner
   ReturnHint: Cliquez n'importe où pour revenir au menu principal
@@ -531,7 +559,7 @@ Tooltip:
       \ de début de tour.)|\nÀ chaque fois que votre bibliothèque est vide, les cartes\
       \ de votre défausse sont mélangées dans votre bibliothèque.\n\nCliquez pour\
       \ voir quelles cartes restent dans votre bibliothèque. |Cela ne révèle pas l'ordre\
-      \ des cartes dans votre bibliothèque.|"
+      \ réel des cartes dans votre bibliothèque.|"
   DiscardZone:
     Name: Défausse
     Description: "Chaque fois que vous vous défaussez d'une carte, vous l'envoyez\
@@ -646,8 +674,9 @@ MessageDialog:
   CloseBattleHint: Confirmer la fermeture des Conseils ?
   SkipDialog: Passer les Dialogues ?
   ResetKeyBindingsWarning: Confirmer la réinitialisation des raccourcis clavier ?
-  GameRunSaveDiscarded: Comme le jeu a été mis à jour, la dernière partie a été rejetée.
-  GameRunSaveDiscardedSubText: Votre profil de joueur n'est pas affecté par cela
+  GameRunSaveDiscarded: En raison de la mise à jour du jeu, votre dernière partie
+    inachevée a été annulée.
+  GameRunSaveDiscardedSubText: Les profils de joueurs ne sont pas affectés.
   CannotStartGameRunWithoutProfile: 'Impossible de démarrer le jeu : partie sans profil
     de joueur'
   AlreadyInGameRun: Déjà en cours de partie

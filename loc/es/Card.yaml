@@ -1,18 +1,19 @@
 ReimuAttackR:
   Name: Amuleto Hakurei
-  Description: Inflige {Damage} puntos de daño.
+  Description: Inflige {Damage} {Damage:plural one='punto' other='puntos'} de daño.
+  FlavorText: Si el danmaku es disparado en diagonal, hay necesidad de hacerlo autoguiado?
 ReimuBlockW:
-  Description: Obtén {Block} puntos de |Bloqueo|.
-  Name: Protección Danmaku
-  FlavorText: No pasarás!
+  Description: Obtén {Block} {Block:plural one='punto' other='puntos'} de |Bloqueo|.
+  Name: Protección contra Danmaku
+  FlavorText: No hay entrada sin permiso!
 ReimuAttackW:
-  FlavorText: Diseñado para ser disparado incluso con los ojos cerrados.
+  FlavorText: Diseñado para ser disparado incluso a ciegas.
   Name: Disparo de Talismán
-  Description: Inflige {Damage} puntos de daño.
+  Description: Inflige {Damage} {Damage:plural one='punto' other='puntos'} de daño.
 ReimuBlockR:
-  Description: Obtén {Block} puntos de |Bloqueo|.
-  FlavorText: Aquella que pueda parar danmaku con una mano, puede llamarse salvadora.
-  Name: Exterminio de Balas
+  Description: Obtén {Block} {Block:plural one='punto' other='puntos'} de |Bloqueo|.
+  FlavorText: Una salvadora puede parar danmaku con una mano.
+  Name: Exterminio con Balas
 DoubleJiejie:
   UpgradedDescription: "Inflige {Damage} puntos de daño.\nSi {PlayerName} tiene |Barrera|\
     \ o |Bloqueo|, haz {Damage} puntos de daño dos veces."
@@ -22,7 +23,8 @@ DoubleJiejie:
   FlavorText: Solo se necesitan dos espejos, para ver el mundo en un bucle infinito.
 YaoguaiBuster:
   Name: Cazadora de Youkai
-  Description: Inflige {Damage} puntos de daño {Value1} veces.
+  Description: Inflige {Damage} {Damage:plural one='punto' other='puntos'} de puntos
+    de daño {Value1} {Damage:plural one='vez' other='veces'}.
 Fengmozhen:
   Name: Aguja Persuasiva
   Description: Inflige {Damage} puntos de daño.
@@ -123,3 +125,5 @@ ShensheRichang:
 TwoBalls:
   Name: Orbes Balanceados
   Description: Añade {Value1} |Orbe Yin-Yang| a tu mano.
+Misfortune:
+  Name: Desafortunado

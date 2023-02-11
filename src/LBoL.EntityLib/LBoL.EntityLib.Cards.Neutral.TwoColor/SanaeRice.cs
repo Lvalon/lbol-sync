@@ -1,47 +1,26 @@
 using System.Collections.Generic;
+using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
-using LBoL.Core.Units;
+using LBoL.Core.StatusEffects;
 
 namespace LBoL.EntityLib.Cards.Neutral.TwoColor;
 
 [UsedImplicitly]
 public sealed class SanaeRice : Card
 {
-	protected override int AdditionalDamage => Battle.ExileZone.Count;
-
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return AttackAction(selector);
-	}
-
-	protected override void OnEnterBattle(BattleController battle)
-	{
-		ReactBattleEvent(Battle.Player.StatisticalTotalDamageDealt, OnPlayerDamageDealt);
-	}
-
-	private IEnumerable<BattleAction> OnPlayerDamageDealt(StatisticalDamageEventArgs args)
-	{
-		if (Battle.BattleShouldEnd || args.Cause != ActionCause.Card || args.ActionSource != this)
+		List<StatusEffect> list = Battle.Player.StatusEffects.Where((StatusEffect se) => se.Type == StatusEffectType.Negative).ToList();
+		yield return PerformAction.Sfx("JingHua");
+		foreach (StatusEffect item in list)
 		{
-			yield break;
+			yield return new RemoveStatusEffectAction(item);
 		}
-		int num = 0;
-		foreach (KeyValuePair<Unit, IReadOnlyList<DamageEventArgs>> item in args.ArgsTable)
-		{
-			item.Deconstruct(out var _, out var value);
-			foreach (DamageEventArgs item2 in value)
-			{
-				num += (int)item2.DamageInfo.Damage;
-			}
-		}
-		if (num > 0)
-		{
-			yield return new HealAction(Battle.Player, Battle.Player, num);
-		}
+		yield return HealAction(Value1);
 	}
 }

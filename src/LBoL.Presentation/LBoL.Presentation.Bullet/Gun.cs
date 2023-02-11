@@ -31,7 +31,7 @@ public class Gun : MonoBehaviour
 
 	public bool ForceHitAnimation { get; private set; }
 
-	public float? ForceShootTime { get; private set; }
+	public float? ForceShowEndStartTime { get; private set; }
 
 	public string Shooter { get; private set; }
 
@@ -62,7 +62,7 @@ public class Gun : MonoBehaviour
 		Animation = config.Animation;
 		ForceHitTime = config.ForceHitTime;
 		ForceHitAnimation = config.ForceHitAnimation;
-		ForceShootTime = config.ForceShootEnd;
+		ForceShowEndStartTime = config.ForceShowEndStartTime;
 		Shooter = config.Shooter;
 		int num = Id * 100;
 		bool flag = false;

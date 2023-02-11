@@ -41,7 +41,7 @@ SpiritNegative:
   Description: "Strać {Level} |Uduchowienia|.\n(|Uduchowienie| zwiększa ilość |Bloku|\
     \ i |Bariery| zdobywanego z obrony.)"
 Fragil:
-  Name: Kruchy
+  Name: Kruchość
   Description: "{PlayerName} zyskuje o {Value}% mniej |Bloku| i |Bariery| z kart {Duration:plural\
     \ one='do końca tej tury' few='przez kolejne % tury' many='przez kolejne % tur}."
   Brief: '{PlayerName} zyskuje o {Value}% mniej |Bloku| i |Bariery| z kart.'
@@ -51,7 +51,7 @@ Weak:
     one='do końca tej tury' few='przez kolejne % tury' many='przez kolejne % tur}.
   Brief: Ataki {OwnerName:g} zadawają o {Value}% mniej obrażeń.
 Graze:
-  Description: "{OwnerName} niweluje {Level:plural one='następn otrzymanyy atak' few='naztępne\
+  Description: "{OwnerName} niweluje {Level:plural one='następny otrzymany atak' few='następne\
     \ % otrzymane ataki' many='następne % otrzymanych ataków'}.\nStrać 1 |Unik| po\
     \ otrzymanym ataku lub na początku każdej tury."
   Name: Unik
@@ -161,8 +161,8 @@ Servant:
   Name: Przyzwany
 DeathExplodeCount:
   Description: "Zadaj {Level:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}\
-    \ {PlayerName:d} gdy {OwnerName} zostenie pokonana.\nZadaj zdetonuj się za {Count:plural\
-    \ one='% turę' few='% tury' many='% tur'}, zadawając dwukrotne obrażenia."
+    \ {PlayerName:d} gdy {OwnerName} zostenie pokonana.\nZdetonuj się za {Count:plural\
+    \ one='% turę' few='% tury' many='% tur'}, zadając dwukrotne obrażenia."
   Name: Pocisk Zemsty
 DeathVulnerable:
   Description: Gdy {OwnerName} zostanie pokonana, nałóż {PlayerName:d} {Level:plural
@@ -232,14 +232,14 @@ LunaticTorch:
   Description: "Pochodnia {OwnerName:g} świeci osobliwym światłem. Wszyscy wrogowie\
     \ są pchnięci ku |Szaleństwu|.\nZyskaj {Mana} na początku tury {PlayerName:g}."
 WindGirl:
-  Name: Dziewczyna Boga Wiatru
+  Name: Bogini Wiatru
   Description: '|Unik| {OwnerName:g} jest uzupełniany do {Level} na końcu jej tury.'
 Interview:
   Name: Trwający Wywiad
   Description: '{OwnerName} prowadzi wywiady o incydencie na miejscu.'
 RinSummon:
   Name: Wskrzeszenie Duszy
-  Description: "{OwnerName} can revive {Level:plural one='% Mściwą Duszę' other='%\
+  Description: "{OwnerName} może wskrzesić {Level:plural one='% Mściwą Duszę' other='%\
     \ Mściwe Dusze'}.\nJedna jest dodana co {Limit:plural one='turę' few='% tury'\
     \ many='% tur'}."
 Fengyin:
@@ -280,8 +280,8 @@ JunkoPurify:
   Description: Gdy {PlayerName} zagra kartę, |Oczyść| {Level}.
   Name: Oczyszczające Światło
 SingleJiandaoSe:
-  Description: Gdy {PlayerName} zagra kartę, zadaj {Level:plural one:'% obrażenie'
-    few:'% obrażenia' many:'% obrażeń'}.
+  Description: Gdy {PlayerName} zagra kartę, zadaj {Level:plural one='% obrażenie'
+    few='% obrażenia' many='% obrażeń'}.
   Name: Gigantyczne Ostrze Nożycy
 ShendengSe:
   Description: Na końcu tury {OwnerName:g} nałóż na {PlayerName:a} {Level} |Osłabienia|,
@@ -289,8 +289,7 @@ ShendengSe:
   Name: Czajnik z Długim Dziobkiem
 MadokaBowSe:
   Description: "Na końcu tury {OwnerName:g} dodaj {Level:plural few='% losowe karty'\
-    \ many='% losowych kart'} Statusu do stosu doboru.\n|d:(Na wyższych poziomach\
-    \ trudności te karty stają się silniejsze.)|"
+    \ many='% losowych kart'} Statusu do stosu doboru."
   Name: Łuk Strzelający Światłem
 InfinityGemsSe:
   Description: Na początku każdej tury {OwnerName:g} |Wygnaj| połowę kart w grze,
@@ -306,7 +305,7 @@ FreeFlySe:
   Brief: Na początku tury {PlayerName:g} zyskaj {Level} {Mana}.
 DoubleLianhuadieSe:
   Description: Gdy {PlayerName} zyskuje |Blok| lub |Barierę|, zadaj {Level:plural
-    one:'% obrażenie' few:'% obrażenia' many:'% obrażeń'} losowemu wrogowie.
+    one='% obrażenie' few='% obrażenia' many='% obrażeń'} losowemu wrogowie.
   Name: Dwubarwny Motyl Lotusu
   Brief: Gdy {PlayerName} zyskuje |Blok| lub |Barierę|, zadaj trochę losowemu wrogowi.
 EvilTuiZhiSe:
@@ -336,8 +335,8 @@ HuanxiangBlockSe:
 PrivateSquare:
   Name: Srebrne Oblężenie
   Description: "Za {Limit:plural one='każdą zagraną kartę' few='każde % zagrane karty'\
-    \ many='każde % zagranych kart'} zadaj {PlayerName:d} {Level:plural one:'% obrażenie'\
-    \ few:'% obrażenia' many:'% obrażeń'}.\n{Count:plural one='Została 1 karta' few='Zostały\
+    \ many='każde % zagranych kart'} zadaj {PlayerName:d} {Level:plural one='% obrażenie'\
+    \ few='% obrażenia' many='% obrażeń'}.\n{Count:plural one='Została 1 karta' few='Zostały\
     \ % karty' many='Zostało % kart'}."
 Emi:
   Name: Intenferencja Elektromagnetyczna
@@ -354,12 +353,12 @@ RockHard:
 RockHardAura:
   Name: Ochrona Filara
   Description: "{OwnerName} jest chroniona przez filar, otrzymując o {Level:plural\
-    \ one:'% obrażenie' few:'% obrażenia' many:'% obrażeń'} mniej od niezablokowanych\
+    \ one='% obrażenie' few='% obrażenia' many='% obrażeń'} mniej od niezablokowanych\
     \ ataków."
 LouguanJianSe:
   Name: Roukanken
   Description: "{OwnerName} nakłada {Level:plural one='% |Namiar|' few='% |Namiary|'\
-    \ many='% |Namiarów|'} zadawając obrażenia atakami."
+    \ many='% |Namiarów|'} zadając obrażenia atakami."
 KokoroYou:
   Name: Smutek
   Description: Na końcu tury {OwnerName:g} nałóż {Level} |Osłabienia| na {PlayerName:a}.
@@ -381,7 +380,7 @@ Vampire:
 FastAttack:
   Name: Szczytowy Pędziwiatr
   Description: Po zagraniu pierwszej karty w turze, {OwnerName} zadaje {PlayerName:d}
-    {Level:plural one:'% obrażenie' few:'% obrażenia' many:'% obrażeń'}.
+    {Level:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.
 SijiZui:
   Name: Osąd Dobra i Zła
   Description: 'Grzechy {PlayerName:g}: Drobne'
@@ -466,7 +465,7 @@ Charging:
     stan |Zrywu|.
   Brief: Gdy {PlayerName} ma conajmniej {TriggerLevel} |Ładunku|, wchodzi w stan |Zrywu|.
 Concentration:
-  Name: Concentracja
+  Name: Koncentracja
   Description: Następne {Level:plural one='|Załadowanie|' few='% |Załadowania|' many='%
     |Załadowań|'} {Level:plural one='nie będzie' other='nie będą'} wymagać |Ładunku|.
   Brief: Następne |Załadowania| nie będą wymagały |Ładunku| do aktywowania.
@@ -555,21 +554,14 @@ ChillPotionSe:
 PerfectServantWSe:
   Name: Sługa Idealny
   Description: Po następnej fazie doboru {OwnerName:g}, wszystkie karty w dłoni |tymczasowo
-    kosztują| o {Anys} mniej.
+    kosztują| o {Level} mniej.
   Brief: Po doborze kart na początku następnej tury wszystkie karty w dłoni |tymczasowo
     kosztują mniej|.
-  ExtraDescription: Po następnej fazie doboru {OwnerName:g}, wszystkie karty w dłoni
-    |tymczasowo kosztują| o {Level:plural one='% losową manę' few='% losowe many'
-    many='% losowych man'} mniej.
-  ExtraDescription2: Po następnej fazie doboru {OwnerName:g}, wszystkie karty w dłoni
-    |tymczasowo kosztują| o {Level:plural one='% losową manę' few='% losowe many'
-    many='% losowych man'} mniej.
 ZhenmiaowanAttackSe:
   Name: Potomkini Kobito
   Brief: Koszt kart umiejętności jest mniejszy o {Mana} w tej turze.
   ExtraDescription: Koszt kart jest mniejszy o {Mana} w tej turze.
   Description: Koszt kart umiejętności jest mniejszy o {Mana} w tej turze.
-  ExtraDescription2: Koszt kart jest mniejszy o {Mana} w tej turze.
 StopTimeSe:
   Brief: Gdy {PlayerName} zakończy turę, przetrzymaj trochę losowej niewydanej many
     zamiast ich stracenia.
@@ -633,14 +625,15 @@ ShannvAbilitySe:
   Brief: Na końcu tury {PlayerName} nałóż |Truciznę| na wszystkich wrogów.
 MeihongFireSe:
   Description: Na końcu tury {PlayerName:g} oraz gdy karta Statusu lub |Nieszczęścia|
-    zostanie dobrana zadaj {Level:plural one:'% obrażenie' few:'% obrażenia' many:'%
+    zostanie dobrana zadaj {Level:plural one='% obrażenie' few='% obrażenia' many='%
     obrażeń'} wszystkim wrogom.
   Name: Masowy Zapłon
   Brief: Na końcu tury {PlayerName} oraz gdy karta Statusu lub |Nieszczęścia| zostanie
     dobrana zadaj obrażenia wszystkim wrogom.
 MeihongPowerSe:
   Description: "Na początku tury {PlayerName:g} zyskaj {Level} |Mocy|.\nNa końcu walki,\
-    \ jeżeli {PlayerName} ma mniej niż pół zdrowia, ulecz {Heal} życia."
+    \ jeżeli {PlayerName} ma mniej niż pół zdrowia, ulecz {Heal:plural one='% punkt'\
+    \ few='% punkty' many='% punktów'} życia."
   Name: Nieśmiertelny Płomień
   Brief: "Na początku tury {PlayerName:g} zyskaj |Moc|.\nNa końcu walki, jeżeli {PlayerName}\
     \ ma mniej niż pół zdrowia, ulecz się."
@@ -684,10 +677,10 @@ MoonWorldSe:
   Name: Czysty Świat
   Brief: Na początku tury {PlayerName:g} losowe karty w dłoni zyskują |Czystość|.
 Poison:
-  Description: Na początku tury {OwnerName:g} traci {Level} życia, po czym traci 1
-    |Trucizny|.
+  Description: Na początku tury {OwnerName:g} traci {Level:plural one='% punkt' few='%
+    punkty' many='% punktów'} życia, po czym traci 1 |Trucizny|.
   Name: Trucizna
-  Brief: Na początku tury {OwnerName} strać trochę życia, po czym strać trochę |Trucizny|.
+  Brief: Na początku tury {OwnerName} traci trochę życia, po czym traci trochę |Trucizny|.
 EvilMaidSe:
   Name: Pokojówka Diabła
   Description: Ataki {PlayerName:g} zadawają podwójne obrażenia {Duration:plural one='do
@@ -714,7 +707,7 @@ Cold:
   Brief: Ręce {OwnerName:g} trzęsą się z zimna! Ocieplą się w następnej turze.
 ChillSe:
   Name: Odmrożenie
-  Description: '{OwnerName} traci {Level} gdy zostanie nałożone Odmrożenie.'
+  Description: '{OwnerName} traci {Level} życia gdy zostanie nałożone Odmrożenie.'
   Brief: '{OwnerName} traci życie gdy zostanie nałożone Odmrożenie.'
 UseCardToLoseGame:
   Name: Krótki Żywot
@@ -749,3 +742,17 @@ SkyWaterSe:
     zrzucania.
   Description: Na końcu tury {PlayerName:g} zyskaj {Value2} |Bloku| za każdą zrzuconą
     kartę w fazie zrzucania.
+RangziFanshuSe:
+  Name: Słodki Batat
+  Description: Na końcu walki ulecz {Level:plural one='% punkt' few='% punkty' many='%
+    punktów'} życia.
+  Brief: Na końcu walki ulecz trochę życia.
+ReimuFestivalSe:
+  Description: Na początku tury {PlayerName:g} zyskaj {Level} |Tymczasowej Mocy|.
+  Name: Niekończące się Bankiety
+  Brief: Na początku tury {PlayerName:g} zyskaj |Tymczasową Moc|.
+MeilingAbilitySe:
+  Brief: Gdy {OwnerName} zyskuje |Moc| lub |Tymczasową Moc|, zyskuje trochę |Bariery|.
+  Description: Gdy {OwnerName} zyskuje |Moc| lub |Tymczasową Moc|, zyskuje {Level}
+    |Bariery|.
+  Name: Piękny Słodki Kwiat

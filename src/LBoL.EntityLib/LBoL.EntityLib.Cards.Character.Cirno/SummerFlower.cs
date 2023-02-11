@@ -6,5 +6,5 @@ namespace LBoL.EntityLib.Cards.Character.Cirno;
 [UsedImplicitly]
 public sealed class SummerFlower : Card
 {
-	protected override int AdditionalDamage => PlayCount * Value1;
+	protected override int AdditionalDamage => GrowCount * Value1;
 }

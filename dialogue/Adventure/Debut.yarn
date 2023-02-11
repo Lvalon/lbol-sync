@@ -8,8 +8,7 @@
 // <<declare $uncommonCard3 = "">>
 // <<declare $rareCard = "">>
 // <<declare $exhibit = "">>
-// <<declare $cardsMorph1 = "">>
-// <<declare $cardsMorph2 = "">>
+// <<declare $cardsMorph = "">>
 // <<declare $rareExhibit = "">>
 // <<declare $bonusNo1 = 0>>
 // <<declare $bonusNo2 = 0>>
@@ -61,7 +60,7 @@ title: Main
         <<optionRandomExhibit {$tip4Exhibit} {$rareExhibit}>>
     <<endif>>
     <<if $tip5Transform > 2>>
-        <<optionRandomCard {$tip5Transform} {$cardsMorph1}>>
+        <<optionRandomCard {$tip5Transform} {$cardsMorph}>>
     <<endif>>
     -> [Sponsor] Gain {$money} <sprite="Point" name="Gold">. #line:01d41f9
         <<gainMoney {$money}>>
@@ -111,7 +110,7 @@ title: Bonus3
 ---
 <<varLine removeMessage>>
 Remove a card from deck. #line:08f2af3
-<<removeDeckCards {escape($removeMessage)} 1 1>>
+<<removeDeckCard {escape($removeMessage)}>>
 {getPlayerName()} feels less burdened. #line:0e0dfcd
 <<jump TakePill>>
 ===
@@ -134,9 +133,9 @@ title: Bonus5
 ---
 <<varLine transformMessage>>
 Choose a card from the deck to transform. #line:0690705
-<<removeDeckCards {escape($transformMessage)} 1 1>>
+<<removeDeckCard {escape($transformMessage)}>>
 {getPlayerName()} feels different. #line:083db87
-<<gainCards {$cardsMorph1} {$cardsMorph2}>>
+<<gainCards {$cardsMorph}>>
 <<jump TakePill>>
 ===
 

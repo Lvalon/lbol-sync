@@ -87,6 +87,8 @@ public class BattleController
 
 	public IReadOnlyList<Card> DrawZone => _drawZone.AsReadOnly();
 
+	public IReadOnlyList<Card> DrawZoneIndexOrder => _drawZone.OrderBy((Card card) => card.Config.Index).ToList().AsReadOnly();
+
 	public IReadOnlyList<Card> HandZone => _handZone.AsReadOnly();
 
 	public IReadOnlyList<Card> PlayArea => _playArea.AsReadOnly();

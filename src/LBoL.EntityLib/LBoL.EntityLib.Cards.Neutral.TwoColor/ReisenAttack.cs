@@ -17,7 +17,7 @@ public sealed class ReisenAttack : Card
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		int num = SynergyAmount(consumingMana, ManaColor.Any, 2);
+		int num = SynergyAmount(consumingMana, ManaColor.Any);
 		if (num <= 0)
 		{
 			yield break;

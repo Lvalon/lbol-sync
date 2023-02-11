@@ -154,7 +154,7 @@ public class GunManager : Singleton<GunManager>
 	{
 		if (gun.NoPiece)
 		{
-			gun.ShootEnd = gun.ForceShootTime.GetValueOrDefault();
+			gun.ShootEnd = gun.ForceShowEndStartTime.GetValueOrDefault();
 			return gun;
 		}
 		int gunStartTick = Mathf.FloorToInt((instant ? 0f : gun.StartTime) * 60f);
@@ -199,7 +199,7 @@ public class GunManager : Singleton<GunManager>
 		GameObject gameObject = gun.gameObject;
 		gameObject.SetActive(value: true);
 		UnityEngine.Object.Destroy(gameObject, 10f);
-		gun.ShootEnd = gun.ForceShootTime ?? ((float)num * (1f / 60f));
+		gun.ShootEnd = gun.ForceShowEndStartTime ?? ((float)num * (1f / 60f));
 		return gun;
 	}
 

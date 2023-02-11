@@ -53,7 +53,7 @@ public sealed class DamageAction : BattleAction
 			{
 				return DealingArgs.IsCanceled;
 			}
-			return DamageArgs.Any((DamageEventArgs arg) => arg.IsCanceled);
+			return DamageArgs.All((DamageEventArgs arg) => arg.IsCanceled);
 		}
 	}
 

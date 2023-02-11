@@ -19,7 +19,7 @@ public sealed class Remilia : EnemyUnit
 	private enum MoveType
 	{
 		MultiAttack,
-		ShootDefend,
+		ShootGraze,
 		ShootAccuracy,
 		GrazeBuff,
 		SpellVampire
@@ -139,16 +139,16 @@ public sealed class Remilia : EnemyUnit
 		{
 			_nextSe = _negativeSePool.Without(_lastSe).Sample(EnemyBattleRng);
 			_lastSe = _nextSe;
-			yield return AttackMove(GetSpellCardName(null, 2), Gun1, Damage1, Count1, isAccuracy: false, multiGun: false, withSpell: true);
+			yield return AttackMove(GetSpellCardName(null, 2), Gun1, Damage1, 4, isAccuracy: false, multiGun: false, withSpell: true);
 			Remilia remilia = this;
 			Type nextSe = _nextSe;
 			int? duration = Count1;
 			yield return remilia.NegativeMove(null, nextSe, null, duration, startAutoDecreasing: false);
 			break;
 		}
-		case MoveType.ShootDefend:
+		case MoveType.ShootGraze:
 			yield return AttackMove(GetSpellCardName(null, 3), Gun2, Damage2, 2, isAccuracy: false, multiGun: false, withSpell: true);
-			yield return DefendMove(this, null, 0, 0, 2, cast: false);
+			yield return DefendMove(this, null, 0, 0, Defend, cast: false);
 			break;
 		case MoveType.ShootAccuracy:
 			yield return new SimpleEnemyMove(Intention.SpellCard(SpellGungnir, Damage3, isAccuracy: true), GungnirActions());
@@ -159,6 +159,7 @@ public sealed class Remilia : EnemyUnit
 			break;
 		case MoveType.SpellVampire:
 			yield return new SimpleEnemyMove(Intention.SpellCard(SpellDevil), DevilActions());
+			CountDown = 3;
 			break;
 		default:
 			throw new ArgumentOutOfRangeException();
@@ -189,7 +190,7 @@ public sealed class Remilia : EnemyUnit
 		}
 		else
 		{
-			Next = ((CountDown % 2 != 1) ? MoveType.ShootDefend : MoveType.MultiAttack);
+			Next = ((CountDown % 2 != 1) ? MoveType.ShootGraze : MoveType.MultiAttack);
 		}
 	}
 }

@@ -284,7 +284,7 @@ public sealed class UnitInfoWidget : MonoBehaviour
 		moveOrderText.text = order.ToString();
 	}
 
-	public void ShowMovePopup(string moveName)
+	public void ShowMovePopup(string moveName, bool closeMoveName)
 	{
 		Transform target = movePopupText.transform;
 		this.DOKill(complete: true);
@@ -304,6 +304,10 @@ public sealed class UnitInfoWidget : MonoBehaviour
 			.OnComplete(() =>
 			{
 				movePopupText.gameObject.SetActive(value: false);
+				if (!closeMoveName)
+				{
+					moveNameText.gameObject.SetActive(value: true);
+				}
 			});
 	}
 

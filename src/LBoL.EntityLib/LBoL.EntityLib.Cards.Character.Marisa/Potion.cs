@@ -37,6 +37,18 @@ public sealed class Potion : Card
 		}
 	}
 
+	protected override int AdditionalDamage
+	{
+		get
+		{
+			if (Battle == null)
+			{
+				return 0;
+			}
+			return (Battle.Player?.GetStatusEffect<PotionBaseDamageSe>())?.Level ?? 0;
+		}
+	}
+
 	public override IEnumerable<BattleAction> OnDraw()
 	{
 		return EnterHandReactor();

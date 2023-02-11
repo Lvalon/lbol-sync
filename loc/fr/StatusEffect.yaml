@@ -31,50 +31,50 @@ Graze:
     \ attaqué ou au début du tour."
 TempFirepower:
   Name: Puissance Temporaire
-  Description: "Jusqu'à la fin du tour, gagnez {Level} |Puissance|.\n(|Puissance|\
-    \ augmente les dégâts infligés par les attaques.)"
+  Description: "Jusqu'à la fin du tour, gagnez {Level} |Puissance{Level:plural one=''\
+    \ other='s'}|.\n(|Puissance| augmente les dégâts infligés par les attaques.)"
   Brief: "|Puissance| augmentée jusqu'à la fin du tour.\n(la |Puissance| augmente\
     \ les dégâts infligés par les attaques.)"
 Firepower:
   Name: Puissance
-  Description: "Gagnez {Level} |Puissance|.\n(|Puissance| augmente les dégâts infligés\
-    \ par les attaques.)"
+  Description: "Gagnez {Level} |Puissance{Level:plural one='' other='s'}|.\n(|Puissance|\
+    \ augmente les dégâts infligés par les attaques.)"
   Brief: "|Puissance| augmentée.\n(la |Puissance| augmente les dégâts infligés par\
     \ les attaques.)"
 TempFirepowerNegative:
-  Description: "Jusqu'à la fin du tour, perdez {Level} |Puissance|.\n(|Puissance|\
-    \ augmente les dégâts infligés par les attaques.)"
+  Description: "Jusqu'à la fin du tour, perdez {Level} |Puissance{Level:plural one=''\
+    \ other='s'}|.\n(|Puissance| augmente les dégâts infligés par les attaques.)"
   Brief: "|Puissance| diminuée jusqu'à la fin du tour.\n(|Puissance| augmente les\
     \ dégâts infligés par les attaques.)"
   Name: Diminution Temporaire de la Puissance
 FirepowerNegative:
-  Description: "Perdez {Level} |Puissance|.\n(|Puissance| augmente les dégâts infligés\
-    \ par les attaques.)"
+  Description: "Perdez {Level} |Puissance{Level:plural one='' other='s'}|.\n(|Puissance|\
+    \ augmente les dégâts infligés par les attaques.)"
   Brief: "|Puissance| diminuée.\n(|Puissance| augmente les dégâts infligés par les\
     \ attaques.)"
   Name: Puissance Diminuée
 TempSpirit:
   Name: Esprit Temporaire
-  Description: "Jusqu'à la fin du tour, gagnez {Level} |Esprit|.\n(|Esprit| augmente\
-    \ les |Boucliers| et |Barrières| obtenus en défendant.)"
+  Description: "Jusqu'à la fin du tour, gagnez {Level} |Esprit{Level:plural one=''\
+    \ other='s'}|.\n(|Esprit| augmente les |Boucliers| et |Barrières| obtenus en défendant.)"
   Brief: "|Esprit| augmenté jusqu'à la fin du tour.\n(|Esprit| augmente les |Boucliers|\
     \ et |Barrières| obtenus en défendant.)"
 Spirit:
   Name: Esprit
-  Description: "Gagnez {Level} |Esprit|.\n(|Esprit| augmente les |Boucliers| et |Barrières|\
-    \ obtenus en défendant.)"
+  Description: "Gagnez {Level} |Esprit{Level:plural one='' other='s'}|.\n(|Esprit|\
+    \ augmente les |Boucliers| et |Barrières| obtenus en défendant.)"
   Brief: "|Esprit| augmenté.\n(|Esprit| augmente les |Boucliers| et |Barrières| obtenus\
     \ en défendant.)"
 TempSpiritNegative:
   Name: Diminution Temporaire de l'Esprit
-  Description: "Jusqu'à la fin du tour, perdez {Level} |Esprit|.\n(|Esprit| augmente\
-    \ les |Boucliers| et |Barrières| obtenus en défendant.)"
+  Description: "Jusqu'à la fin du tour, perdez {Level} |Esprit{Level:plural one=''\
+    \ other='s'}|.\n(|Esprit| augmente les |Boucliers| et |Barrières| obtenus en défendant.)"
   Brief: "Esprit diminué jusqu'à la fin du tour.\n(|Esprit| augmente les |Boucliers|\
     \ et |Barrières| obtenus en défendant.)"
 SpiritNegative:
   Name: Esprit Diminué
-  Description: "Perdez {Level} |Esprit|.\n(|Esprit| augmente les |Boucliers| et |Barrières|\
-    \ obtenus en défendant.)"
+  Description: "Perdez {Level} |Esprit{Level:plural one='' other='s'}|.\n(|Esprit|\
+    \ augmente les |Boucliers| et |Barrières| obtenus en défendant.)"
   Brief: "|Esprit| diminué.\n(|Esprit| augmente les |Boucliers| et |Barrières| obtenus\
     \ en défendant.)"
 Invincible:
@@ -83,8 +83,8 @@ Invincible:
   Name: Perfection
   Brief: '{OwnerName} ne perdra pas plus de 1 point de vie à la fois.'
 AmuletForCard:
-  Description: Annulez [Level:plural one='la prochaine carte Statut qui est ajoutée'
-    other='les % prochaines cartes Statut qui sont ajoutées'} (|Exilez|-{Level:plural
+  Description: Annulez {Level:plural one='la prochaine carte Statut qui est ajoutée'
+    other='les % prochaines cartes Statut qui sont ajoutées'} et (|Exilez|-{Level:plural
     one='la' other='les'} à la place).
   Name: Exorcisme
   Brief: Annule les prochaines cartes Statut qui sont ajoutées (|Exilez|-les à la
@@ -172,7 +172,8 @@ LoveGirlDamageIncrease:
     de dégâts supplémentaires.
   Name: Cœur Indécis
 AbsorbPower:
-  Description: À la fin du tour de {OwnerName}, gagnez {Level} |Puissance|.
+  Description: À la fin du tour de {OwnerName}, gagnez {Level} |Puissance{Level:plural
+    one='' other='s'}|.
   Name: Orbe Rouge
 Lunatic:
   Description: "Une étrange lueur affecte tout le monde. Poussé à la folie, les actions\
@@ -188,8 +189,9 @@ RinSummon:
     \ other='s'}."
   Name: Résurrection Spirituelle
 RinAura:
-  Description: Les esprits vengeurs invoqués par {OwnerName} infligent {Level} dégâts
-    supplémentaires avec leur frappe de vengeance.
+  Description: Les esprits vengeurs invoqués par {OwnerName} infligent {Level} dégât{Level:plural
+    one='' other='s'} supplémentaire{Level:plural one='' other='s'} avec leur frappe
+    de vengeance.
   Name: Feu Ardent
 PrivateSquare:
   Description: "Toutes les {Limit} cartes jouées, {OwnerName} inflige {Level} dégât{Level:plural\
@@ -201,7 +203,8 @@ RockHardAura:
     de dégâts des attaques non bloquées.'
   Name: Protection de la Clé de Voûte
 KokoroNu:
-  Description: À la fin du tour de {OwnerName}, tous les ennemis gagnent {Level} |Puissance|.
+  Description: À la fin du tour de {OwnerName}, tous les ennemis gagnent {Level} |Puissance{Level:plural
+    one='' other='s'}|.
   Name: Colère
 LongEscape:
   Description: '{OwnerName} quittera la bataille lorsque sa vie sera inférieure à
@@ -236,8 +239,7 @@ SingleJiandaoSe:
   Name: Lame de Ciseaux Géante
 MadokaBowSe:
   Description: "À la fin du tour de {OwnerName}, ajoutez {Level} cartes Statut aléatoires\
-    \ à la pioche.\n|d :(Ajoute des cartes plus puissantes à des difficultés plus\
-    \ élevées.)|"
+    \ à la pioche."
   Name: Arc qui Tire de la Lumière
 HolyGrailSe:
   Description: Au début du tour de {OwnerName}, {PlayerName} perd toutes ses |merveilles|
@@ -297,17 +299,17 @@ Fengyin:
     \ one=\"jusqu'à la fin du tour\" other=\"pendant % tours\"}."
   Name: Scellé
 MomentPowerSe:
-  Description: Chaque fois que {OwnerName} gagne de la |Puissance temporaire| ou de
-    l'|Esprit temporaire|, convertissez-en {Level} en |Puissance| ou |Esprit|, respectivement.
+  Description: Chaque fois que {OwnerName} gagne de la |Puissance Temporaire| ou de
+    l'|Esprit Temporaire|, convertissez-en {Level} en |Puissance| ou |Esprit|, respectivement.
   Name: Faille Dimensionnelle Instantanée
-  Brief: Chaque fois que {OwnerName} gagne de la |Puissance temporaire| ou de l'|Esprit
-    temporaire|, convertissez-en une partie en |Puissance| ou |Esprit|, respectivement.
+  Brief: Chaque fois que {OwnerName} gagne de la |Puissance Temporaire| ou de l'|Esprit
+    Temporaire|, convertissez-en une partie en |Puissance| ou |Esprit|, respectivement.
 Charging:
-  Description: Lorsque {PlayerName} a {TriggerLevel} ou plus de |Charge|, {PlayerName:string
-    'ce joueur'='il' other='elle'} entre en |Saturation|.
+  Description: Lorsque {PlayerName} a {TriggerLevel} ou plus de |Charge|, {PlayerName}
+    entre en |Saturation|.
   Name: Charge
-  Brief: Lorsque {PlayerName} a {TriggerLevel} ou plus de |Charge|, {PlayerName:string
-    'ce joueur'='il' other='elle'} entre en |Saturation|.
+  Brief: Lorsque {PlayerName} a {TriggerLevel} ou plus de |Charge|, {PlayerName} entre
+    en |Saturation|.
 Burst:
   Description: "Lorsque {PlayerName} entre en |Saturation|, gagnez {Mana}.\nToutes\
     \ les attaques infligent {DamageRate} fois plus de dégâts.\nÀ la fin du tour,\
@@ -388,15 +390,11 @@ PerfectServantUSe:
   Brief: Au début du prochain tour de {OwnerName}, gagnez {Mana}, piochez des cartes
     supplémentaires.
 PerfectServantWSe:
-  ExtraDescription: Après la prochaine étape de pioche de {OwnerName}, toutes les
-    cartes de la main |coûtent temporairement| {Level} mana aléatoire de moins à jouer.
   Name: Parfait Serviteur
   Description: Après la prochaine étape de pioche de {OwnerName}, toutes les cartes
-    de la main |coûtent temporairement| {Anys} de moins à jouer.
+    de la main |coûtent temporairement| {Level} de moins à jouer.
   Brief: Après avoir pioché au début du tour suivant, chaque carte de la main a un
-    |coût temporaire réduit|.
-  ExtraDescription2: Après la prochaine étape de pioche de {OwnerName}, toutes les
-    cartes de la main |coûtent temporairement| {Level} mana aléatoire de moins à jouer.
+    |coût temporaire| réduit aléatoirement.
 TimeIsLimited:
   Description: Jusqu'au prochain tour de l'ennemi, les cartes coûtent {Mana} de plus
     pour être jouées.
@@ -428,6 +426,7 @@ DeathExplodeCount:
 Drowning:
   Name: Noyade
   Description: '{OwnerName} subit {Level} dégâts à la fin de son tour.'
+  Brief: Lorsque {OwnerName} finit son tour, il subit des dégâts.
 LoveGirlDamageReduce:
   Name: Regrets Persistants
   Description: Les sentiments de {OwnerName} ne sont pas partagés. Elle subit {Rate}
@@ -439,7 +438,8 @@ PhoneBillSe:
     \ fois vaincu."
 AbsorbSpirit:
   Name: Orbe Bleue
-  Description: À la fin du tour de {OwnerName}, gagnez {Level} |Esprit|.
+  Description: À la fin du tour de {OwnerName}, gagnez {Level} |Esprit{Level:plural
+    one='' other='s'}|.
 LunaticTorch:
   Name: Torche Lunatique
   Description: "La torche de {OwnerName} brille d'une lumière particulière, tous les\
@@ -476,11 +476,12 @@ KokoroXi:
   Description: À la fin du tour de {OwnerName}, invoque un Menreiki.
 KokoroYou:
   Name: Tristesse
-  Description: À la fin du tour de {OwnerName}, {PlayerName} gagne {Level} |Faible|.
+  Description: À la fin du tour de {OwnerName}, {PlayerName} gagne {Level} |Faible{Level:plural
+    one='' other='s'}|.
 LongLight:
   Name: Trépied Brillant
-  Description: '{OwnerName} brille comme une étoile ! Ses cartes de statut sont plus
-    puissantes.'
+  Description: '{OwnerName} brille comme une étoile ! Elle fait plus de dégâts, et
+    ses cartes de statut sont plus puissantes.'
 FlatPeach:
   Name: Pêche Céleste
   Description: Chaque fois que {OwnerName} subit des blessures, elle gagne {Level}
@@ -496,7 +497,7 @@ Vampire:
 PowerByDefense:
   Name: Bouclier Infaillible
   Description: Chaque fois qu'une carte de défense est jouée, {OwnerName} gagne {Level}
-    |Puissance|.
+    |Puissance{Level:plural one='' other='s'}|.
 SijiZui:
   Name: Jugement du Bien et du Mal
   Description: 'Péchés de {PlayerName} : mineurs.'
@@ -516,13 +517,14 @@ DreamMaster:
 Curiosity:
   Name: Je Suis Vraiment Curieuse !
   Description: Chaque fois que {PlayerName} joue une carte de pouvoir, {OwnerName}
-    gagne {Level} |Puissance|.
+    gagne {Level} |Puissance{Level:plural one='' other='s'}|.
 JunkoPurify:
   Name: Lumière Purifiante
   Description: Chaque fois que {PlayerName} joue une carte, |Purifie| {Level}.
 ShendengSe:
   Description: À la fin du tour de {OwnerName}, {PlayerName} gagne aléatoirement {Level}
-    |Faible|, |Fragile| ou |Vulnérable|.
+    |Faible{Level:plural one='' other='s'}|, |Fragile{Level:plural one='' other='s'}|
+    ou |Vulnérable{Level:plural one='' other='s'}|.
   Name: Lampe à Huile Orientale
 QiannianShenqiSe:
   Name: Puzzle Pyramidal
@@ -545,9 +547,10 @@ FreeFlySe:
   Brief: Lorsque {PlayerName} débute son tour, ajoutez {Level} {Mana}.
 YinyangXueyinSe:
   Name: Rune Yin-Yang
-  Description: Après avoir joué une |Orbe Yin-Yang|, gagnez {Level} |Puissance temporaire|
-    et |Esprit Temporaire|.
-  Brief: Après avoir joué une |Orbe Yin-Yang|, gagnez de la |Puissance temporaire|
+  Description: Après avoir joué une |Orbe Yin-Yang|, gagnez {Level} |Puissance{Level:plural
+    one=' Temporaire' other='s Temporaires'}| et |Esprit{Level:plural one=' Temporaire'
+    other='s Temporaires'}|.
+  Brief: Après avoir joué une |Orbe Yin-Yang|, gagnez de la |Puissance Temporaire|
     et de l'|Esprit Temporaire|.
 HuanxiangBlockSe:
   Name: Bord de la Fantaisie
@@ -599,13 +602,14 @@ EvilMaidDoubleAttack:
     \ one='' other='s'})."
   Brief: Doublez les dégâts d'attaque de {PlayerName}.
 MihuanJackSe:
-  Name: Jack Psychédélique
+  Name: Jack the Ludo Bile
   Description: Au début du tour de {PlayerName}, gagnez {Level} {Level:plural one='|Impulsion
     Temporelle|' other='|Impulsions Temporelles|'} .
   Brief: Au début du tour de {PlayerName}, gagnez de l'|Impulsion Temporelle|.
 LoseSpiritSe:
   Name: Plumage Perdu
-  Description: Au début du tour de {PlayerName}, perdez {Level} |Esprit|.
+  Description: Au début du tour de {PlayerName}, perdez {Level} |Esprit{Level:plural
+    one='' other='s'}|.
   Brief: Au début du tour de {PlayerName}, perdez de l'|Esprit|.
 SeeFengshuiSe:
   Name: Manipulation Feng Shui
@@ -626,7 +630,8 @@ YonglinCardSe:
 ChillSe:
   Name: Gelure
   Brief: "{OwnerName} perd de la vie après l'application de Gelure."
-  Description: "{OwnerName} perd {Level} points de vie après l'application de Gelure."
+  Description: "{OwnerName} perd {Level} point{Level:plural one='' other='s'} de vie\
+    \ après l'application de Gelure."
 UseCardToLoseGame:
   Name: Espérance de Vie Courte
   Description: Perdez la partie après avoir joué {Count:plural one='% carte' other='%
@@ -641,8 +646,8 @@ GrimoireStudySe:
   Brief: À la fin du tour de {OwnerName}, ajoutez un |Arc-en-ciel| à la main.
   Description: À la fin du tour de {OwnerName}, ajoutez un |Arc-en-ciel| à la main.
 ShannvAbilitySe:
-  Description: À la fin du tour de {PlayerName}, appliquez {Level} |Poison| à chaque
-    ennemi.
+  Description: À la fin du tour de {PlayerName}, appliquez {Level} |Poison{Level:plural
+    one='' other='s'}| à chaque ennemi.
   Brief: À la fin du tour de {PlayerName}, appliquez du |Poison| à chaque ennemi.
   Name: Fièvre Inconnue
 BailianBlackSe:
@@ -706,7 +711,8 @@ YachieDefendSe:
 TodayYesterdaySe:
   Name: Gensokyo, Passé et Présent
   Brief: Chaque fois que {OwnerName} esquive une attaque, il gagne de la |Puissance|.
-  Description: Chaque fois que {OwnerName} esquive une attaque, il gagne {Level} |Puissance|.
+  Description: Chaque fois que {OwnerName} esquive une attaque, il gagne {Level} |Puissance{Level:plural
+    one='' other='s'}|.
 SkyWaterSe:
   Name: Miracle de l'Eau Céleste
   Description: Lorsque {PlayerName} finit son tour, gagnez {Level} |Bouclier{Level:plural
@@ -719,13 +725,10 @@ Poison:
   Description: Au début du tour de {OwnerName}, il perd {Level} points de vie, puis
     perd 1 |Poison|.
 ZhenmiaowanAttackSe:
-  ExtraDescription: Le coût des cartes de talent et de défense diminuent de {Mana}
-    ce tour-ci.
+  ExtraDescription: Le coût des cartes diminue de {Mana} ce tour-ci.
   Brief: Le coût des cartes de talent diminuent de {Mana} ce tour-ci.
   Name: Descendant d'Issun-Boushi
   Description: Le coût des cartes de talent diminuent de {Mana} ce tour-ci.
-  ExtraDescription2: Le coût des cartes de talent et de défense diminuent de {Mana}
-    ce tour-ci.
 ModuoluoFireSe:
   Name: Feu d'Ena
   Description: Chaque fois que <sprite="ManaSprite" name="P"> est dépensé, infligez
@@ -734,9 +737,10 @@ ModuoluoFireSe:
     dégâts à chaque ennemi.
 MeihongPowerSe:
   Name: La Flamme Immortelle
-  Description: "Au début du tour de {PlayerName}, gagnez {Level} |Puissance|\nÀ la\
-    \ fin du combat, si les points de vie de {PlayerName} sont inférieurs à la moitié,\
-    \ gagnez {Heal} points de vie."
+  Description: "Au début du tour de {PlayerName}, gagnez {Level} |Puissance{Level:plural\
+    \ one='' other='s'}|\nÀ la fin du combat, si les points de vie de {PlayerName}\
+    \ sont inférieurs à la moitié, gagnez {Heal} point{Heal:plural one='' other='s'}\
+    \ de vie."
   Brief: "Au début du tour de {PlayerName}, gagnez de la |Puissance|\nÀ la fin du\
     \ combat, si les points de vie de {PlayerName} sont inférieurs à la moitié, gagnez\
     \ des points de vie."
@@ -815,17 +819,6 @@ ClownAbilitySe:
     \ de 1 (aléatoire)"
   Brief: "À chaque fois que vous piochez une carte dans votre main, résolvez un effet\
     \ aléatoire :\n- coût augmenté de 1\n- coût diminué de 1 (aléatoire)"
-EryanManaSe:
-  Brief: Les cartes réduisent aléatoirement les coûts de mana après avoir été jouées.
-  Name: Île Sauvage
-  Description: Les cartes réduisent {Level} point{Level:plural one='' other='s'} de
-    consommation de mana aléatoire après avoir été jouées.
-YequePoisonSe:
-  Brief: Jusqu'à la fin du tour, applique du |Poison| pour chaque dégât d'attaque
-    non-bloqué infligé.
-  Description: Jusqu'à la fin du tour, appliquez {Level} |Poison| pour chaque dégât
-    d'attaque non-bloqué infligé.
-  Name: Poudre d'Écailles de Papillon
 BrainOverclockSe:
   Description: "Jusqu'à la fin du tour, chaque fois que {PlayerName} joue une carte,\
     \ piochez 2 cartes ;\nLorsque {PlayerName} a plus de {Level} cartes en main ou\
@@ -850,18 +843,17 @@ GlacialPlatingSe:
     \ Temporaire|."
   Name: Armure des Glaciers
   Description: "Le coût de la première carte jouée à chaque tour augmente de {Mana}.\n\
-    Après le début du tour de {PlayerName}, gagnez {TotalTemp} |Puissance Temporaire|\
-    \ et {TotalTemp} |Esprit Temporaire|."
+    Après le début du tour de {PlayerName}, gagnez {TotalTemp} |Puissance{TotalTemp:plural\
+    \ one=' Temporaire' other='s Temporaires'}| et {TotalTemp} |Esprit{TotalTemp:plural\
+    \ one=' Temporaire' other='s Temporaires'}|."
 KaguyaTreeSeeSe:
   Name: Mer d'Arbres de Hourai
   Description: Toutes les cartes |Exilées| sont perdues.
   Brief: Toutes les cartes |Exilées| sont perdues.
 MeilingAbilitySe:
-  Name: Magnifique Jeunesse
-  Description: Gagnez {Level} |Bouclier{Level:plural one='' other='s'}| chaque fois
-    que vous gagnez de la |Puissance| ou de la |Puissance Temporaire|.
-  Brief: Gagnez du |Bouclier| chaque fois que vous gagnez de la |Puissance| ou de
-    la |Puissance Temporaire|.
+  Name: Véritable Poing Ardent Arc-en-ciel
+  Description: '{PlayerName} gagne le double de |Puissance| et |Puissance Temporaire|.'
+  Brief: '{PlayerName} gagne le double de |Puissance| et |Puissance Temporaire|.'
 ExtraDraw:
   Name: Tirage Supplémentaire
   Description: Au début du tour de {PlayerName}, piochez {Level} carte{Level:plural
@@ -873,3 +865,40 @@ FairyTreeSe:
     à chaque tour, obtenez {Mana} et piochez 1 carte.
   Brief: La première fois que vous ajoutez une carte de talent à votre main à chaque
     tour, gagnez du mana et piochez 1 carte.
+PotionBaseDamageSe:
+  Brief: Les dégâts de base de |Potion instable| ont été augmentés.
+  Name: Ingrédients explosifs
+  Description: Les dégâts de base de |Potion instable| sont augmentés de {Level}.
+Magic:
+  Name: (WIP) Magie
+MagicNegative:
+  Name: (WIP) Perdre de la magie
+TempMagic:
+  Name: (WIP) Pouvoir magique temporaire
+TempMagicNegative:
+  Name: (WIP) Magie perdue
+ReimuShrineSe:
+  Name: Grande Foire du Temple
+  Description: "{PlayerName} gagne {Level} |Esprit{Level:plural one=' Temporaire'\
+    \ other='s Temporaires'}| au début du tour."
+  Brief: "{PlayerName} gagne de l'|Esprit Temporaire| au début du tour."
+ReimuFreeAttackSe:
+  Description: Le coût {Level:plural one='de la prochaine carte' other='des % prochaines
+    cartes'} d'attaque de ce tour est de {Mana}.
+  Name: Poing sans Ombre
+  Brief: Le coût des prochaines cartes d'attaque de ce tour est de {Mana}.
+YouxiangManaSe:
+  Description: Les cartes réduisent {Level} points de consommation de mana aléatoire
+    après avoir été jouées.
+DizangLoveSe:
+  Description: Après avoir joué une carte commune, {OwnerName} obtient {Level} |Puissance{Level:plural
+    one=' Temporaire' other='s Temporaires'}|.
+  Name: Bodhi Instantané
+  Brief: Après avoir joué une carte commune, {OwnerName} obtient de la |Puissance
+    Temporaire|.
+BlackPoisonSe:
+  Name: Danse Sombre
+  Description: "{PlayerName} applique {Level} |Poison{Level:plural one='' other='s'}|\
+    \ chaque fois qu'il attaque en infligeant des dégâts non bloqués."
+  Brief: Appliquez du |Poison| chaque fois que {PlayerName} attaque en infligeant
+    des dégâts non bloqués.

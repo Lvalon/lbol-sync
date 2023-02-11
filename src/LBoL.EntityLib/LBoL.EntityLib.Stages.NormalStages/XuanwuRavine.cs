@@ -1,11 +1,10 @@
 using System;
 using JetBrains.Annotations;
-using LBoL.Base.Extensions;
 using LBoL.Core.Randoms;
 using LBoL.EntityLib.Adventures.Common;
-using LBoL.EntityLib.Adventures.Series;
+using LBoL.EntityLib.Adventures.FirstPlace;
+using LBoL.EntityLib.Adventures.Shared12;
 using LBoL.EntityLib.Adventures.Shared23;
-using LBoL.EntityLib.Adventures.Stage1;
 using LBoL.EntityLib.Adventures.Stage2;
 
 namespace LBoL.EntityLib.Stages.NormalStages;
@@ -13,6 +12,8 @@ namespace LBoL.EntityLib.Stages.NormalStages;
 [UsedImplicitly]
 public sealed class XuanwuRavine : NormalStageBase
 {
+	private const float W = 1.4f;
+
 	public XuanwuRavine()
 	{
 		Level = 2;
@@ -47,35 +48,35 @@ public sealed class XuanwuRavine : NormalStageBase
 			"Tianzi",
 			"Yuyuko"
 		};
+		FirstAdventurePool = new UniqueRandomPool<Type>
+		{
+			typeof(PatchouliPhilosophy),
+			typeof(JunkoColorless),
+			typeof(RemiliaMeet)
+		};
 		AdventurePool = new UniqueRandomPool<Type>(fallback: true)
 		{
-			typeof(NarumiOfferCard),
 			typeof(YorigamiSisters),
 			typeof(KeineSales),
-			typeof(BackgroundDancers),
-			typeof(HatateInterview),
-			typeof(NazrinDetect),
+			typeof(MikeInvest),
 			typeof(YoumuDelivery),
-			typeof(MedicinePoison),
+			typeof(HatateInterview),
 			typeof(HinaCollect),
-			typeof(SatoriCounseling),
-			typeof(RingoEmp),
-			typeof(YachieOppression),
-			typeof(ShinmyoumaruForge)
-		};
-	}
-
-	public override Type GetAdventure()
-	{
-		if (AdventureHistory.Count == 0)
-		{
-			return new Type[3]
+			typeof(KogasaSpook),
+			typeof(NarumiOfferCard),
+			typeof(NazrinDetect),
 			{
-				typeof(RemiliaMeet),
-				typeof(JunkoColorless),
-				typeof(PatchouliPhilosophy)
-			}.Sample(GameRun.StationRng);
-		}
-		return base.GetAdventure();
+				typeof(YachieOppression),
+				1.4f
+			},
+			{
+				typeof(ShinmyoumaruForge),
+				1.4f
+			},
+			{
+				typeof(RingoEmp),
+				1.4f
+			}
+		};
 	}
 }

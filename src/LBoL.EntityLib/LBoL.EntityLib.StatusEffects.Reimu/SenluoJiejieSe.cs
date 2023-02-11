@@ -23,7 +23,7 @@ public sealed class SenluoJiejieSe : StatusEffect
 			NotifyActivating();
 			int shield = Owner.Shield;
 			yield return new LoseBlockShieldAction(Owner, 0, shield);
-			yield return new DamageAction(Owner, Battle.EnemyGroup.Alives, DamageInfo.Reaction(shield));
+			yield return new DamageAction(Owner, Battle.EnemyGroup.Alives, DamageInfo.Reaction(shield), "森罗");
 		}
 		yield return new RemoveStatusEffectAction(this);
 	}

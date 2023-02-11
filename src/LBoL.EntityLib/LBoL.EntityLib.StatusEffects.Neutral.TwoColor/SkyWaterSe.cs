@@ -12,16 +12,29 @@ namespace LBoL.EntityLib.StatusEffects.Neutral.TwoColor;
 [UsedImplicitly]
 public sealed class SkyWaterSe : StatusEffect
 {
+	private int _discardCount;
+
 	protected override void OnAdded(Unit unit)
 	{
-		ReactOwnerEvent(Battle.CardMoved, OnCardMoved);
+		HandleOwnerEvent(Battle.CardMoved, OnCardMoved);
+		ReactOwnerEvent(Battle.Player.TurnEnded, OnTurnEnded);
 	}
 
-	private IEnumerable<BattleAction> OnCardMoved(CardMovingEventArgs args)
+	private void OnCardMoved(CardMovingEventArgs args)
 	{
 		if (args.SourceZone == CardZone.Hand && args.DestinationZone == CardZone.Discard && args.Cause == ActionCause.TurnEnd)
 		{
-			yield return new CastBlockShieldAction(Battle.Player, Level, 0, BlockShieldType.Direct, cast: false);
+			_discardCount++;
+		}
+	}
+
+	private IEnumerable<BattleAction> OnTurnEnded(UnitEventArgs args)
+	{
+		if (_discardCount > 0)
+		{
+			NotifyActivating();
+			yield return new CastBlockShieldAction(Battle.Player, _discardCount * Level, 0, BlockShieldType.Direct, cast: false);
+			_discardCount = 0;
 		}
 	}
 }

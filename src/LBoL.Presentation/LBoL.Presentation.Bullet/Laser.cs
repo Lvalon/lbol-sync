@@ -162,7 +162,7 @@ public sealed class Laser : Projectile
 
 	private void HitBody(Transform hitPoint)
 	{
-		AudioManager.PlaySfx(Config.HitBodySfx);
+		AudioManager.PlaySfx(Piece.LaunchSfx.IsNullOrEmpty() ? Config.HitBodySfx : Piece.HitBodySfx);
 		EffectWidget effect = EffectManager.CreateEffect(HitBodyEffect, hitPoint);
 		ModifyEffect(effect);
 	}

@@ -17,7 +17,8 @@ public sealed class TiangouOrderSe : StatusEffect
 
 	private IEnumerable<BattleAction> OnDamageReceived(DamageEventArgs args)
 	{
-		if (args.DamageInfo.DamageType == DamageType.Attack && args.DamageInfo.Amount > 0f)
+		DamageInfo damageInfo = args.DamageInfo;
+		if (damageInfo.DamageType == DamageType.Attack && damageInfo.Amount > 0f)
 		{
 			yield return new CastBlockShieldAction(Battle.Player, Battle.Player, Level, 0, BlockShieldType.Direct, cast: false);
 		}

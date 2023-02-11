@@ -15,7 +15,7 @@ public sealed class Tianzi : EnemyUnit
 {
 	private enum MoveType
 	{
-		DoubleShoot,
+		Shoot,
 		AttackAndDebuff,
 		DefendAndBuff,
 		SpellAttack
@@ -37,9 +37,9 @@ public sealed class Tianzi : EnemyUnit
 
 	protected override void OnEnterBattle(BattleController battle)
 	{
-		Next = MoveType.DoubleShoot;
-		CountDown = 3;
-		DebuffCountDown = 0;
+		Next = MoveType.AttackAndDebuff;
+		DebuffCountDown = 4;
+		CountDown = 2;
 		SpellAttackTimes = 0;
 		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
 	}
@@ -90,11 +90,11 @@ public sealed class Tianzi : EnemyUnit
 	{
 		switch (Next)
 		{
-		case MoveType.DoubleShoot:
-			yield return AttackMove(GetMove(3), Gun1, Damage1, 2, isAccuracy: false, multiGun: false, withSpell: true);
+		case MoveType.Shoot:
+			yield return AttackMove(GetMove(3), Gun1, Damage1, 3, isAccuracy: false, multiGun: false, withSpell: true);
 			break;
 		case MoveType.AttackAndDebuff:
-			yield return AttackMove(GetMove(4), Gun2, Damage2, 1, isAccuracy: false, multiGun: false, withSpell: true);
+			yield return AttackMove(GetMove(4), Gun2, Damage2, 2, isAccuracy: false, multiGun: false, withSpell: true);
 			yield return new SimpleEnemyMove(Intention.NegativeEffect(), DebuffActions());
 			break;
 		case MoveType.DefendAndBuff:
@@ -132,7 +132,7 @@ public sealed class Tianzi : EnemyUnit
 		}
 		else
 		{
-			Next = MoveType.DoubleShoot;
+			Next = MoveType.Shoot;
 		}
 	}
 }

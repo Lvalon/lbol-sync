@@ -22,6 +22,10 @@ public class StartupSelectLocalePanel : UiPanel<Locale>
 			"请选择游戏语言："
 		},
 		{
+			Locale.Ja,
+			"Please select game language:"
+		},
+		{
 			Locale.Ru,
 			"Пожалуйста, выберите язык игры:"
 		},
@@ -31,7 +35,7 @@ public class StartupSelectLocalePanel : UiPanel<Locale>
 		},
 		{
 			Locale.Pl,
-			"Please select game language:"
+			"Proszę wybrać język gry:"
 		},
 		{
 			Locale.Pt,
@@ -39,7 +43,7 @@ public class StartupSelectLocalePanel : UiPanel<Locale>
 		},
 		{
 			Locale.Fr,
-			"Please select game language:"
+			"Veuillez sélectionner la langue du jeu:"
 		},
 		{
 			Locale.Tr,
@@ -62,6 +66,10 @@ public class StartupSelectLocalePanel : UiPanel<Locale>
 			"确认"
 		},
 		{
+			Locale.Ja,
+			"Confirm"
+		},
+		{
 			Locale.Ru,
 			"Принять"
 		},
@@ -71,7 +79,7 @@ public class StartupSelectLocalePanel : UiPanel<Locale>
 		},
 		{
 			Locale.Pl,
-			"Confirm"
+			"Akceptuj"
 		},
 		{
 			Locale.Pt,
@@ -79,7 +87,7 @@ public class StartupSelectLocalePanel : UiPanel<Locale>
 		},
 		{
 			Locale.Fr,
-			"Confirm"
+			"Confirmer"
 		},
 		{
 			Locale.Tr,

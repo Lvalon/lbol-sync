@@ -16,22 +16,7 @@ namespace LBoL.EntityLib.StatusEffects.Enemy;
 
 public sealed class MadokaBowSe : StatusEffect
 {
-	private readonly RepeatableRandomPool<Type> _normalPool = new RepeatableRandomPool<Type>
-	{
-		typeof(Riguang),
-		typeof(Yueguang),
-		typeof(Xingguang),
-		typeof(Xuanguang)
-	};
-
-	private readonly RepeatableRandomPool<Type> _hardPool = new RepeatableRandomPool<Type>
-	{
-		typeof(Riguang),
-		typeof(Yueguang),
-		typeof(Xuanguang)
-	};
-
-	private readonly RepeatableRandomPool<Type> _lunaticPool = new RepeatableRandomPool<Type>
+	private readonly RepeatableRandomPool<Type> _pool = new RepeatableRandomPool<Type>
 	{
 		typeof(Riguang),
 		typeof(Yueguang),
@@ -51,12 +36,7 @@ public sealed class MadokaBowSe : StatusEffect
 		{
 			Debug.LogError("Too high level for MadokaBow.");
 		}
-		List<Card> cards = (from type in (GameRun.Difficulty switch
-			{
-				GameDifficulty.Hard => (IEnumerable<RandomPoolEntry<Type>>)_hardPool, 
-				GameDifficulty.Lunatic => _lunaticPool, 
-				_ => _normalPool, 
-			}).SampleManyOrAll(Level, GameRun.EnemyBattleRng)
+		List<Card> cards = (from type in _pool.SampleManyOrAll(Level, GameRun.EnemyBattleRng)
 			select Library.CreateCard(type.Elem)).ToList();
 		yield return new AddCardsToDrawZoneAction(cards, DrawZoneTarget.Random);
 	}

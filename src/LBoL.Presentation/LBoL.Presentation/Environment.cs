@@ -25,6 +25,9 @@ public class Environment : MonoBehaviour
 	private YukariRoom yukariRoom;
 
 	[SerializeField]
+	private GameObject yukariRoomSimple;
+
+	[SerializeField]
 	private List<EnvironmentObject> templates;
 
 	[SerializeField]
@@ -51,6 +54,8 @@ public class Environment : MonoBehaviour
 		Instance = this;
 		spineRoot.gameObject.SetActive(value: true);
 		gapRoot.SetActive(value: false);
+		yukariRoom.gameObject.SetActive(value: false);
+		yukariRoomSimple.SetActive(value: false);
 	}
 
 	private void Update()
@@ -154,7 +159,12 @@ public class Environment : MonoBehaviour
 		Instance.spineRoot.gameObject.SetActive(value: false);
 		Instance.gapRoot.SetActive(value: true);
 		GameDirector.HideAll();
-		Instance.yukariRoom.Enter();
+		if (GameMaster.IsAnimatingEnvironmentEnabled)
+		{
+			Instance.yukariRoom.Enter();
+		}
+		Instance.yukariRoom.gameObject.SetActive(GameMaster.IsAnimatingEnvironmentEnabled);
+		Instance.yukariRoomSimple.SetActive(!GameMaster.IsAnimatingEnvironmentEnabled);
 	}
 
 	public static void LeaveGapRoom()
@@ -167,7 +177,10 @@ public class Environment : MonoBehaviour
 		_inGapRoom = false;
 		Instance.spineRoot.gameObject.SetActive(value: true);
 		Instance.gapRoot.SetActive(value: false);
-		Instance.yukariRoom.Leave();
 		GameDirector.RevealAll();
+		if (GameMaster.IsAnimatingEnvironmentEnabled)
+		{
+			Instance.yukariRoom.Leave();
+		}
 	}
 }

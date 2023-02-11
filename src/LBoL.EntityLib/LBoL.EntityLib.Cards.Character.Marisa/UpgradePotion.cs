@@ -14,7 +14,11 @@ public sealed class UpgradePotion : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return new AddCardsToDiscardAction(Library.CreateCards<Potion>(Value2));
-		yield return BuffAction<UpgradePotionSe>(Value1);
+		yield return new AddCardsToDrawZoneAction(Library.CreateCards<Potion>(Value2), DrawZoneTarget.Random);
+		yield return BuffAction<PotionBaseDamageSe>(Value1);
+		if (IsUpgraded)
+		{
+			yield return BuffAction<UpgradePotionSe>(Value1);
+		}
 	}
 }

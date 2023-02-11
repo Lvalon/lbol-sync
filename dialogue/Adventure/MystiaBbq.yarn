@@ -29,7 +29,7 @@ title: Main
     "Sure, I'll have a grilled lamprey then." #line:08ebd93
     <<heal {$hpGain} Bamuman>>
     <<lEnemyName Mystia>>
-    "Gotcha~ one grilled lamprey, that will be {$moneyLosePart} yen." #line:06bc591
+    "Gotcha~ one grilled lamprey, that will be {$moneyLosePart} <sprite="Point" name="Gold">." #line:06bc591
     -> {$option1} #line:05eb4e6
         <<consumeMoney {$moneyLosePart}>>
         <<lEnemyName Mystia>>
@@ -57,7 +57,7 @@ title: Main
     <<wait 0.5>>
     <<gainPower {$powerGain}>>
     <<lEnemyName Mystia>>
-    "Gotcha~ one skewer of grilled mushrooms, that will be {$moneyLosePart} yen." #line:0f8955e
+    "Gotcha~ one skewer of grilled mushrooms, that will be {$moneyLosePart} <sprite="Point" name="Gold">." #line:0f8955e
     -> {$option2} #line:0602331
         <<consumeMoney {$moneyLosePart}>>
         <<lEnemyName Mystia>>

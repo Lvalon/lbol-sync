@@ -13,6 +13,10 @@ public sealed class MeihongAttack : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return SacrificeAction(Value1);
-		yield return AttackAction(selector);
+		CardGuns = new Guns(GunName, Value2);
+		foreach (GunPair gunPair in CardGuns.GunPairs)
+		{
+			yield return AttackAction(selector, gunPair);
+		}
 	}
 }

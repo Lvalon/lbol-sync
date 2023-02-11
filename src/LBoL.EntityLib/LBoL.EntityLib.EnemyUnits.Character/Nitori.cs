@@ -57,6 +57,7 @@ public sealed class Nitori : EnemyUnit
 	private IEnumerable<BattleAction> SummonActions()
 	{
 		yield return new EnemyMoveAction(this, GetMove(0));
+		yield return PerformAction.Sfx("DroneSummon");
 		yield return PerformAction.Animation(this, "shoot2", 0.3f);
 		yield return new SpawnEnemyAction(this, _droneTypes.Sample(EnemyBattleRng), 0, 0f, 0.3f, isServant: false);
 		yield return PerformAction.Chat(this, "Chat.Nitori1".Localize(), 3f);

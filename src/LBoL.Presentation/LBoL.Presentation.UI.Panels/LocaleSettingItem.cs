@@ -21,6 +21,16 @@ public sealed class LocaleSettingItem
 		{
 			Name = "Русский",
 			Locale = Locale.Ru
+		},
+		new LocaleSettingItem
+		{
+			Name = "Polski",
+			Locale = Locale.Pl
+		},
+		new LocaleSettingItem
+		{
+			Name = "Français",
+			Locale = Locale.Fr
 		}
 	};
 

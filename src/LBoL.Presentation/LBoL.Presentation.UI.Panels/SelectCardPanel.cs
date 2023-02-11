@@ -5,6 +5,7 @@ using System.Linq;
 using DG.Tweening;
 using LBoL.Base.Extensions;
 using LBoL.Core;
+using LBoL.Core.Battle;
 using LBoL.Core.Battle.Interactions;
 using LBoL.Core.Cards;
 using LBoL.Presentation.UI.ExtraWidgets;
@@ -18,19 +19,13 @@ namespace LBoL.Presentation.UI.Panels;
 public class SelectCardPanel : UiPanel<SelectCardPayload>
 {
 	[SerializeField]
-	private Transform cardParent;
+	private RectTransform cardParent;
 
 	[SerializeField]
-	private Button confirmButton;
+	private TextMeshProUGUI titleTmp;
 
 	[SerializeField]
-	private Button cancelButton;
-
-	[SerializeField]
-	private TextMeshProUGUI displayText;
-
-	[SerializeField]
-	private GameObject displayRoot;
+	private RectTransform titleRoot;
 
 	[SerializeField]
 	private CardWidget cardTemplate;
@@ -39,10 +34,22 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 	private GameObject selectParticle;
 
 	[SerializeField]
-	private GameObject normalSelectCardRoot;
+	private RectTransform normalSelectCardRoot;
 
 	[SerializeField]
-	private GameObject miniSelectCardRoot;
+	private Button confirmButton;
+
+	[SerializeField]
+	private Button cancelButton;
+
+	[SerializeField]
+	private RectTransform miniSelectCardRoot;
+
+	[SerializeField]
+	private CanvasGroup miniCg;
+
+	[SerializeField]
+	private Button skipButton;
 
 	[SerializeField]
 	private GameObject selectCardLayout;
@@ -50,17 +57,23 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 	[SerializeField]
 	private MinimizedButtonWidget minimizedButton;
 
-	[SerializeField]
-	private float normalDisplayerY;
-
-	[SerializeField]
-	private float miniDisplayerY;
-
 	private readonly List<SelectCardWidget> _selectCardWidgets = new List<SelectCardWidget>();
 
 	private readonly List<int> _selectIndexOrder = new List<int>();
 
 	private CardWidget _bufferedCardWidget;
+
+	private const int CardsPerRow = 5;
+
+	private const float NormalHigh1 = 1200f;
+
+	private const float NormalHigh2 = 1600f;
+
+	private const float TitleNormalY1 = -400f;
+
+	private const float TitleNormalY2 = -200f;
+
+	private const float TitleMiniY = -300f;
 
 	private const float XStart = -2300f;
 
@@ -94,30 +107,186 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 	{
 		confirmButton.onClick.AddListener(Confirm);
 		cancelButton.onClick.AddListener(Cancel);
+		skipButton.onClick.AddListener(Skip);
 		cardParent.transform.DestroyChildren();
 	}
 
 	protected override void OnEnterGameRun()
 	{
-		GameRun.InteractionViewer.Register<MiniSelectCardInteraction>(ViewMiniSelect);
 		GameRun.InteractionViewer.Register<SelectHandInteraction>(ViewSelectHand);
-		GameRun.InteractionViewer.Register<SelectCardInteraction>(ViewSelectPiled);
+		GameRun.InteractionViewer.Register<SelectCardInteraction>(ViewSelectCard);
+		GameRun.InteractionViewer.Register<MiniSelectCardInteraction>(ViewMiniSelect);
 	}
 
 	protected override void OnLeaveGameRun()
 	{
 		GameRun.InteractionViewer.Unregister<SelectHandInteraction>(ViewSelectHand);
-		GameRun.InteractionViewer.Unregister<SelectCardInteraction>(ViewSelectPiled);
+		GameRun.InteractionViewer.Unregister<SelectCardInteraction>(ViewSelectCard);
 		GameRun.InteractionViewer.Unregister<MiniSelectCardInteraction>(ViewMiniSelect);
+	}
+
+	protected override void OnShowing(SelectCardPayload payload)
+	{
+		minimizedButton.Init();
+		foreach (SelectCardWidget selectCardWidget2 in _selectCardWidgets)
+		{
+			UnityEngine.Object.Destroy(selectCardWidget2.gameObject);
+		}
+		_selectCardWidgets.Clear();
+		_selectIndexOrder.Clear();
+		cancelButton.gameObject.SetActive(payload.CanCancel);
+		Min = payload.Min;
+		Max = payload.Max;
+		confirmButton.interactable = 0 >= Min;
+		SelectedCards = null;
+		IsCanceled = false;
+		foreach (Card card in payload.Cards)
+		{
+			CardWidget cardWidget = UnityEngine.Object.Instantiate(cardTemplate, cardParent);
+			cardWidget.Card = card;
+			cardWidget.gameObject.AddComponent<ShowingCard>().SetScale(1f, 1.2f);
+			SelectCardWidget selectCardWidget = cardWidget.gameObject.AddComponent<SelectCardWidget>();
+			selectCardWidget.SelectParticle = UnityEngine.Object.Instantiate(selectParticle, selectCardWidget.transform);
+			selectCardWidget.SelectParticle.SetActive(value: false);
+			selectCardWidget.SelectedChanged += (object sender, EventArgs args) =>
+			{
+				SelectCardWidget widget = sender as SelectCardWidget;
+				if ((object)widget != null)
+				{
+					if (widget.IsSelected && !_selectIndexOrder.Exists((int t) => t == _selectCardWidgets.IndexOf(widget)))
+					{
+						_selectIndexOrder.Add(_selectCardWidgets.IndexOf(widget));
+					}
+					if (!widget.IsSelected)
+					{
+						_selectIndexOrder.Remove(_selectCardWidgets.IndexOf(widget));
+					}
+				}
+				int num = _selectCardWidgets.Count((SelectCardWidget w) => w.IsSelected);
+				if (num > Max)
+				{
+					_selectCardWidgets[_selectIndexOrder[0]].SetSelected(select: false, notify: false);
+					_selectIndexOrder.RemoveAt(0);
+				}
+				num = _selectCardWidgets.Count((SelectCardWidget w) => w.IsSelected);
+				confirmButton.interactable = num >= Min && num <= Max;
+			};
+			_selectCardWidgets.Add(selectCardWidget);
+		}
+		cardParent.anchoredPosition = Vector2.zero;
+	}
+
+	protected override void OnHided()
+	{
+		foreach (SelectCardWidget selectCardWidget in _selectCardWidgets)
+		{
+			UnityEngine.Object.Destroy(selectCardWidget.gameObject);
+		}
+		_selectCardWidgets.Clear();
+	}
+
+	public bool SwitchMinimized()
+	{
+		if (!IsVisible)
+		{
+			return false;
+		}
+		CanvasGroup component = GetComponent<CanvasGroup>();
+		if (!component || !component.interactable)
+		{
+			return false;
+		}
+		minimizedButton.SwitchMinimized();
+		return true;
+	}
+
+	private void Confirm()
+	{
+		SelectedCards = new List<Card>();
+		foreach (SelectCardWidget selectCardWidget in _selectCardWidgets)
+		{
+			if (selectCardWidget.IsSelected)
+			{
+				SelectedCards.Add(selectCardWidget.Card);
+			}
+		}
+		IsCanceled = false;
+		Hide();
+	}
+
+	private void Cancel()
+	{
+		IsCanceled = true;
+		Hide();
+	}
+
+	private void Skip()
+	{
+		Hide();
+	}
+
+	public IEnumerator ShowAsync(SelectCardPayload payload)
+	{
+		Show(payload);
+		yield return new WaitWhile(() => IsVisible);
+	}
+
+	private IEnumerator ViewSelectHand(SelectHandInteraction interaction)
+	{
+		miniSelectCardRoot.gameObject.SetActive(value: false);
+		normalSelectCardRoot.gameObject.SetActive(value: true);
+		normalSelectCardRoot.sizeDelta = normalSelectCardRoot.sizeDelta.WithY((interaction.PendingCards.Count > 5) ? 1600f : 1200f);
+		titleRoot.anchoredPosition = new Vector2(0f, (interaction.PendingCards.Count > 5) ? (-200f) : (-400f));
+		confirmButton.gameObject.SetActive(value: true);
+		SetTitle(interaction);
+		yield return ShowAsync(new SelectCardPayload
+		{
+			Cards = interaction.PendingCards,
+			Min = interaction.Min,
+			Max = interaction.Max,
+			CanCancel = interaction.CanCancel
+		});
+		if (IsCanceled)
+		{
+			interaction.Cancel();
+			yield break;
+		}
+		interaction.SelectedCards = SelectedCards;
+		SelectedCards = null;
+	}
+
+	private IEnumerator ViewSelectCard(SelectCardInteraction interaction)
+	{
+		miniSelectCardRoot.gameObject.SetActive(value: false);
+		normalSelectCardRoot.gameObject.SetActive(value: true);
+		normalSelectCardRoot.sizeDelta = normalSelectCardRoot.sizeDelta.WithY((interaction.PendingCards.Count > 5) ? 1600f : 1200f);
+		titleRoot.anchoredPosition = new Vector2(0f, (interaction.PendingCards.Count > 5) ? (-200f) : (-400f));
+		confirmButton.gameObject.SetActive(value: true);
+		SetTitle(interaction);
+		yield return ShowAsync(new SelectCardPayload
+		{
+			Cards = interaction.PendingCards,
+			Min = interaction.Min,
+			Max = interaction.Max,
+			CanCancel = interaction.CanCancel
+		});
+		if (IsCanceled)
+		{
+			interaction.Cancel();
+			yield break;
+		}
+		interaction.SelectedCards = SelectedCards;
+		SelectedCards = null;
 	}
 
 	private IEnumerator ViewMiniSelect(MiniSelectCardInteraction interaction)
 	{
 		selectCardLayout.transform.DestroyChildren();
-		miniSelectCardRoot.SetActive(value: true);
-		normalSelectCardRoot.SetActive(value: false);
-		displayRoot.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, miniDisplayerY);
-		confirmButton.gameObject.SetActive(value: false);
+		miniSelectCardRoot.gameObject.SetActive(value: true);
+		normalSelectCardRoot.gameObject.SetActive(value: false);
+		titleRoot.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -300f);
+		skipButton.gameObject.SetActive(interaction.CanSkip);
+		SetTitle(interaction);
 		IReadOnlyList<Card> cards = interaction.PendingCards;
 		int total = cards.Count;
 		if (total > 5)
@@ -126,20 +295,10 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 			cards = cards.Take(total).ToList();
 			Debug.LogError("Too many cards in reward.");
 		}
-		GameEntity source = interaction.Source;
-		if (source != null)
-		{
-			displayRoot.SetActive(value: true);
-			displayText.text = source.Name;
-		}
-		else
-		{
-			displayRoot.SetActive(value: false);
-		}
 		if (interaction.HasSlideInAnimation)
 		{
 			bool slidePlayed = false;
-			DOTween.Sequence().Insert(0f, miniSelectCardRoot.GetComponent<CanvasGroup>().DOFade(1f, 0.2f).From(0f)).SetLink(miniSelectCardRoot)
+			DOTween.Sequence().Insert(0f, miniCg.DOFade(1f, 0.2f).From(0f)).SetLink(miniSelectCardRoot.gameObject)
 				.OnComplete(() =>
 				{
 					foreach (var item4 in cards.WithIndices())
@@ -191,7 +350,7 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 		}
 		else
 		{
-			DOTween.Sequence().Insert(0f, miniSelectCardRoot.GetComponent<CanvasGroup>().DOFade(1f, 0.4f).From(0f));
+			DOTween.Sequence().Insert(0f, miniCg.DOFade(1f, 0.4f).From(0f));
 			foreach (var item5 in cards.WithIndices())
 			{
 				int item = item5.index;
@@ -220,179 +379,34 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 			Max = 1,
 			CanCancel = interaction.CanCancel
 		});
-		miniSelectCardRoot.GetComponent<CanvasGroup>().DOFade(0f, 0.2f).From(1f)
-			.OnComplete(() =>
+		miniCg.DOFade(0f, 0.2f).From(1f).OnComplete(() =>
+		{
+			miniSelectCardRoot.gameObject.SetActive(value: false);
+		});
+	}
+
+	private void SetTitle(Interaction interaction)
+	{
+		string description = interaction.Description;
+		GameEntity source = interaction.Source;
+		if (description != null)
+		{
+			titleTmp.text = description;
+			titleRoot.gameObject.SetActive(value: true);
+		}
+		else if (source != null)
+		{
+			titleTmp.text = source.Name;
+			if (source is Card { IsUpgraded: not false })
 			{
-				miniSelectCardRoot.SetActive(value: false);
-			});
-	}
-
-	protected override void OnShowing(SelectCardPayload payload)
-	{
-		minimizedButton.Init();
-		foreach (SelectCardWidget selectCardWidget2 in _selectCardWidgets)
-		{
-			UnityEngine.Object.Destroy(selectCardWidget2.gameObject);
-		}
-		_selectCardWidgets.Clear();
-		_selectIndexOrder.Clear();
-		cancelButton.gameObject.SetActive(payload.CanCancel);
-		Min = payload.Min;
-		Max = payload.Max;
-		confirmButton.interactable = 0 >= Min;
-		SelectedCards = null;
-		IsCanceled = false;
-		foreach (Card card in payload.Cards)
-		{
-			CardWidget cardWidget = UnityEngine.Object.Instantiate(cardTemplate, cardParent);
-			cardWidget.Card = card;
-			cardWidget.gameObject.AddComponent<ShowingCard>().SetScale(1f, 1.2f);
-			SelectCardWidget selectCardWidget = cardWidget.gameObject.AddComponent<SelectCardWidget>();
-			selectCardWidget.SelectParticle = UnityEngine.Object.Instantiate(selectParticle, selectCardWidget.transform);
-			selectCardWidget.SelectParticle.SetActive(value: false);
-			selectCardWidget.SelectedChanged += (object sender, EventArgs args) =>
-			{
-				SelectCardWidget widget = sender as SelectCardWidget;
-				if ((object)widget != null)
-				{
-					if (widget.IsSelected && !_selectIndexOrder.Exists((int t) => t == _selectCardWidgets.IndexOf(widget)))
-					{
-						_selectIndexOrder.Add(_selectCardWidgets.IndexOf(widget));
-					}
-					if (!widget.IsSelected)
-					{
-						_selectIndexOrder.Remove(_selectCardWidgets.IndexOf(widget));
-					}
-				}
-				int num = _selectCardWidgets.Count((SelectCardWidget w) => w.IsSelected);
-				if (num > Max)
-				{
-					_selectCardWidgets[_selectIndexOrder[0]].SetSelected(select: false, notify: false);
-					_selectIndexOrder.RemoveAt(0);
-				}
-				num = _selectCardWidgets.Count((SelectCardWidget w) => w.IsSelected);
-				confirmButton.interactable = num >= Min && num <= Max;
-			};
-			_selectCardWidgets.Add(selectCardWidget);
-		}
-	}
-
-	protected override void OnHided()
-	{
-		foreach (SelectCardWidget selectCardWidget in _selectCardWidgets)
-		{
-			UnityEngine.Object.Destroy(selectCardWidget.gameObject);
-		}
-		_selectCardWidgets.Clear();
-	}
-
-	public bool SwitchMinimized()
-	{
-		if (!IsVisible)
-		{
-			return false;
-		}
-		CanvasGroup component = GetComponent<CanvasGroup>();
-		if (!component || !component.interactable)
-		{
-			return false;
-		}
-		minimizedButton.SwitchMinimized();
-		return true;
-	}
-
-	private void Confirm()
-	{
-		SelectedCards = new List<Card>();
-		foreach (SelectCardWidget selectCardWidget in _selectCardWidgets)
-		{
-			if (selectCardWidget.IsSelected)
-			{
-				SelectedCards.Add(selectCardWidget.Card);
+				titleTmp.text += "+";
 			}
-		}
-		IsCanceled = false;
-		Hide();
-	}
-
-	private void Cancel()
-	{
-		IsCanceled = true;
-		Hide();
-	}
-
-	public IEnumerator ShowAsync(SelectCardPayload payload)
-	{
-		Show(payload);
-		yield return new WaitWhile(() => IsVisible);
-	}
-
-	private IEnumerator ViewSelectHand(SelectHandInteraction interaction)
-	{
-		miniSelectCardRoot.SetActive(value: false);
-		normalSelectCardRoot.SetActive(value: true);
-		displayRoot.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, normalDisplayerY);
-		confirmButton.gameObject.SetActive(value: true);
-		GameEntity source = interaction.Source;
-		if (source != null)
-		{
-			displayRoot.SetActive(value: true);
-			displayText.text = source.Name;
+			titleRoot.gameObject.SetActive(value: true);
 		}
 		else
 		{
-			displayRoot.SetActive(value: false);
+			titleRoot.gameObject.SetActive(value: false);
 		}
-		yield return ShowAsync(new SelectCardPayload
-		{
-			Cards = interaction.PendingCards,
-			Min = interaction.Min,
-			Max = interaction.Max,
-			CanCancel = interaction.CanCancel
-		});
-		if (IsCanceled)
-		{
-			interaction.Cancel();
-			yield break;
-		}
-		interaction.SelectedCards = SelectedCards;
-		SelectedCards = null;
-	}
-
-	private IEnumerator ViewSelectPiled(SelectCardInteraction interaction)
-	{
-		miniSelectCardRoot.SetActive(value: false);
-		normalSelectCardRoot.SetActive(value: true);
-		displayRoot.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, normalDisplayerY);
-		confirmButton.gameObject.SetActive(value: true);
-		GameEntity source = interaction.Source;
-		if (source != null)
-		{
-			displayRoot.SetActive(value: true);
-			displayText.text = source.Name;
-		}
-		else if (interaction.Description != null)
-		{
-			displayText.text = interaction.Description;
-		}
-		else
-		{
-			displayRoot.SetActive(value: false);
-		}
-		yield return ShowAsync(new SelectCardPayload
-		{
-			Cards = interaction.PendingCards,
-			Min = interaction.Min,
-			Max = interaction.Max,
-			CanCancel = interaction.CanCancel
-		});
-		if (IsCanceled)
-		{
-			interaction.Cancel();
-			yield break;
-		}
-		interaction.SelectedCards = SelectedCards;
-		SelectedCards = null;
 	}
 
 	public CardWidget ExtractBufferedCard()

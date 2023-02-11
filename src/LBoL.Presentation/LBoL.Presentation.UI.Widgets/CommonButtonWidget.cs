@@ -14,7 +14,7 @@ public class CommonButtonWidget : MonoBehaviour, IPointerEnterHandler, IEventSys
 	protected Button button;
 
 	[SerializeField]
-	[Range(1f, 2f)]
+	[Range(1f, 1.2f)]
 	protected float hoverScale = 1f;
 
 	[SerializeField]

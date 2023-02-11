@@ -14,20 +14,6 @@ namespace LBoL.EntityLib.StatusEffects.Sakuya;
 [UsedImplicitly]
 public sealed class PerfectServantWSe : StatusEffect
 {
-	[UsedImplicitly]
-	public ManaGroup Anys => ManaGroup.Anys(Level);
-
-	private string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
-
-	protected override string GetBaseDescription()
-	{
-		if (Limit != 1)
-		{
-			return base.GetBaseDescription();
-		}
-		return ExtraDescription;
-	}
-
 	protected override void OnAdded(Unit unit)
 	{
 		ReactOwnerEvent(Owner.TurnStarted, OnOwnerTurnStarted);
@@ -36,19 +22,15 @@ public sealed class PerfectServantWSe : StatusEffect
 	private IEnumerable<BattleAction> OnOwnerTurnStarted(UnitEventArgs args)
 	{
 		NotifyActivating();
-		foreach (Card item in Battle.HandZone)
+		if (Battle.HandZone.NotEmpty())
 		{
-			if (Limit == 1)
+			foreach (Card item in Battle.HandZone)
 			{
-				if (item.Cost.Amount > 0)
+				if (!(item.Cost == ManaGroup.Empty))
 				{
 					ManaColor[] components = item.Cost.EnumerateComponents().SampleManyOrAll(Level, GameRun.BattleRng);
 					item.DecreaseTurnCost(ManaGroup.FromComponents(components));
 				}
-			}
-			else
-			{
-				item.DecreaseTurnCost(Anys);
 			}
 		}
 		yield return new RemoveStatusEffectAction(this);

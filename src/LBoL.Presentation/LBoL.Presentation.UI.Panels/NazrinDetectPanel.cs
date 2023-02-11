@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using DG.Tweening;
 using JetBrains.Annotations;
 using LBoL.Core;
-using LBoL.EntityLib.Adventures.Stage2;
+using LBoL.EntityLib.Adventures.Shared23;
 using UnityEngine;
 using UnityEngine.UI;
 

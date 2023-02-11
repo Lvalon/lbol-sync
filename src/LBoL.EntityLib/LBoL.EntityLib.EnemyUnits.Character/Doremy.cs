@@ -11,7 +11,7 @@ using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 using LBoL.EntityLib.Cards.Other.Enemy;
 using LBoL.EntityLib.EnemyUnits.Character.DreamServants;
-using LBoL.EntityLib.Exhibits.Shop;
+using LBoL.EntityLib.Exhibits.Common;
 using LBoL.EntityLib.JadeBoxes;
 using LBoL.EntityLib.StatusEffects.Enemy;
 
@@ -179,7 +179,7 @@ public sealed class Doremy : EnemyUnit
 		}
 		else
 		{
-			CountDown = 6;
+			CountDown = 6 - DoremyLevel;
 		}
 		if (updateTurnMove)
 		{
@@ -206,7 +206,7 @@ public sealed class Doremy : EnemyUnit
 		{
 			if (MoveCountDown == 2)
 			{
-				yield return AttackMove(GetMove(2), Gun1, (DoremyLevel >= 2) ? (Damage1 + Damage2) : Damage1, 3);
+				yield return AttackMove(GetMove(2), Gun1, (DoremyLevel >= 2) ? (Damage1 + Damage2) : Damage1, 4);
 			}
 			else
 			{

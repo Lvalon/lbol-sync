@@ -42,17 +42,20 @@ public class MainMenuButtonWidget : CommonButtonWidget
 	public override void OnPointerClick(PointerEventData eventData)
 	{
 		base.OnPointerClick(eventData);
-		_highlight = false;
-		Sequence sequence = DOTween.Sequence();
-		sequence.Insert(0f, select.transform.DOScaleX(1.4f, time / 2f).From(1f));
-		sequence.Insert(0f, select.transform.DOScaleY(0.6f, time / 2f).From(1f));
-		sequence.Insert(time / 2f, select.transform.DOScaleX(0f, time).From(0.8f));
-		sequence.Insert(time / 2f, select.transform.DOScaleY(1.5f, time).From(1.2f));
-		sequence.SetLink(gameObject);
-		sequence.onComplete = (TweenCallback)Delegate.Combine(sequence.onComplete, (TweenCallback)(() =>
+		if (eventData.button == PointerEventData.InputButton.Left)
 		{
-			select.SetActive(value: false);
 			_highlight = false;
-		}));
+			Sequence sequence = DOTween.Sequence();
+			sequence.Insert(0f, select.transform.DOScaleX(1.4f, time / 2f).From(1f));
+			sequence.Insert(0f, select.transform.DOScaleY(0.6f, time / 2f).From(1f));
+			sequence.Insert(time / 2f, select.transform.DOScaleX(0f, time).From(0.8f));
+			sequence.Insert(time / 2f, select.transform.DOScaleY(1.5f, time).From(1.2f));
+			sequence.SetLink(gameObject);
+			sequence.onComplete = (TweenCallback)Delegate.Combine(sequence.onComplete, (TweenCallback)(() =>
+			{
+				select.SetActive(value: false);
+				_highlight = false;
+			}));
+		}
 	}
 }

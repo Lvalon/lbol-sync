@@ -5,9 +5,9 @@ using LBoL.Core;
 using LBoL.Core.Randoms;
 using LBoL.Core.Stations;
 using LBoL.EntityLib.Adventures;
-using LBoL.EntityLib.Adventures.Stage3;
+using LBoL.EntityLib.Adventures.FirstPlace;
 using LBoL.EntityLib.Exhibits;
-using LBoL.EntityLib.Exhibits.Shop;
+using LBoL.EntityLib.Exhibits.Common;
 
 namespace LBoL.EntityLib.Stages;
 

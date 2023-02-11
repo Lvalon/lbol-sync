@@ -17,8 +17,8 @@ public abstract class TerminatorOrigin : Drone
 {
 	private enum MoveType
 	{
-		Shoot,
 		TripleShoot,
+		ShootAccuracy,
 		Repair,
 		Stun
 	}
@@ -29,8 +29,8 @@ public abstract class TerminatorOrigin : Drone
 
 	private readonly RepeatableRandomPool<MoveType> _pool = new RepeatableRandomPool<MoveType>
 	{
-		MoveType.Shoot,
-		MoveType.TripleShoot
+		MoveType.TripleShoot,
+		MoveType.ShootAccuracy
 	};
 
 	private MoveType Last { get; set; }
@@ -39,7 +39,7 @@ public abstract class TerminatorOrigin : Drone
 
 	protected override void EnterBattle()
 	{
-		Next = MoveType.Shoot;
+		Next = MoveType.ShootAccuracy;
 		CountDown = 4;
 		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
 	}
@@ -89,8 +89,8 @@ public abstract class TerminatorOrigin : Drone
 	{
 		yield return Next switch
 		{
-			MoveType.Shoot => AttackMove(GetMove(0), Gun1, Damage1, 1, isAccuracy: true), 
-			MoveType.TripleShoot => AttackMove(GetMove(1), Gun2, Damage2, 3), 
+			MoveType.TripleShoot => AttackMove(GetMove(1), Gun2, Damage1, 3), 
+			MoveType.ShootAccuracy => AttackMove(GetMove(0), Gun1, Damage2, 1, isAccuracy: true), 
 			MoveType.Repair => new SimpleEnemyMove(Intention.Repair(), RepairActions()), 
 			MoveType.Stun => new SimpleEnemyMove(Intention.Stun(), PerformActions(GetMove(3), PerformAction.Animation(this, "defend", 0.5f))), 
 			_ => throw new ArgumentOutOfRangeException(), 

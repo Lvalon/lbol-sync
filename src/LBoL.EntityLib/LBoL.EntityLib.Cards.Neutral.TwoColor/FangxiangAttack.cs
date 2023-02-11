@@ -15,7 +15,11 @@ public sealed class FangxiangAttack : Card
 	{
 		if (selector.SelectedEnemy.HasStatusEffect<Poison>())
 		{
-			yield return AttackAction(selector);
+			CardGuns = new Guns(GunName, Value2);
+			foreach (GunPair gunPair in CardGuns.GunPairs)
+			{
+				yield return AttackAction(selector, gunPair);
+			}
 		}
 		else
 		{

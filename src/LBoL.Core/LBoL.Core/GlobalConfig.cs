@@ -79,7 +79,7 @@ public static class GlobalConfig
 
 	public const float TurboModeTimeScale = 1.6f;
 
-	public const float DefaultAnimationOccupationTime = 0.3f;
+	public const float DefaultAnimationOccupationTime = 0.2f;
 
 	public const float DefaultSeOccupationTime = 0.4f;
 

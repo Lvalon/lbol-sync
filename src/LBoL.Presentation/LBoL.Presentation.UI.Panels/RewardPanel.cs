@@ -12,7 +12,7 @@ using LBoL.Core;
 using LBoL.Core.Battle.Interactions;
 using LBoL.Core.Cards;
 using LBoL.Core.Stations;
-using LBoL.EntityLib.Exhibits.Uncommon;
+using LBoL.EntityLib.Exhibits.Common;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
@@ -491,6 +491,7 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 	private void CardSelectAbandon(RewardWidget rewardWidget, List<CardWidget> cardWidgets)
 	{
 		_rewardWidgets.Remove(rewardWidget);
+		abandonButton.interactable = false;
 		foreach (CardWidget cardWidget in cardWidgets)
 		{
 			cardWidget.gameObject.GetComponent<Button>().enabled = false;

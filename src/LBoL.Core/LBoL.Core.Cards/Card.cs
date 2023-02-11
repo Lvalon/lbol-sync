@@ -194,7 +194,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 	public virtual DamageInfo Damage => DamageInfo.Attack(RawDamage, IsAccuracy);
 
 	[UsedImplicitly]
-	public int RawDamage => GetWanbaochuiModify(ConfigDamage + AdditionalDamage + DeltaDamage);
+	public int RawDamage => BasicCardModify(ConfigDamage + AdditionalDamage + DeltaDamage, isDamage: true);
 
 	public int ConfigDamage
 	{
@@ -231,7 +231,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 	public BlockInfo Block => new BlockInfo(RawBlock);
 
 	[UsedImplicitly]
-	public int RawBlock => GetWanbaochuiModify(ConfigBlock + AdditionalBlock + DeltaBlock);
+	public int RawBlock => BasicCardModify(ConfigBlock + AdditionalBlock + DeltaBlock);
 
 	public int ConfigBlock
 	{
@@ -268,7 +268,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 	public ShieldInfo Shield => new ShieldInfo(RawShield);
 
 	[UsedImplicitly]
-	public int RawShield => GetWanbaochuiModify(ConfigShield + AdditionalShield + DeltaShield);
+	public int RawShield => BasicCardModify(ConfigShield + AdditionalShield + DeltaShield);
 
 	public int ConfigShield
 	{
@@ -310,7 +310,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
-	public int Value1 => GetWanbaochuiModify(ConfigValue1 + AdditionalValue1 + DeltaValue1);
+	public int Value1 => BasicCardModify(ConfigValue1 + AdditionalValue1 + DeltaValue1);
 
 	public int ConfigValue1 => ((!IsUpgraded) ? Config.Value1 : (Config.UpgradedValue1 ?? Config.Value1)) ?? throw new InvalidDataException("<" + DebugName + "> has empty Value1 config");
 
@@ -332,7 +332,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
-	public int Value2 => GetWanbaochuiModify(ConfigValue2 + AdditionalValue2 + DeltaValue2);
+	public int Value2 => BasicCardModify(ConfigValue2 + AdditionalValue2 + DeltaValue2);
 
 	public int ConfigValue2 => ((!IsUpgraded) ? Config.Value2 : (Config.UpgradedValue2 ?? Config.Value2)) ?? throw new InvalidDataException("<" + Id + "> has empty Value2 config");
 
@@ -422,11 +422,17 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
+	public bool FreeBaseCost { get; set; }
+
 	public ManaGroup BaseCost
 	{
 		get
 		{
-			return _baseCost;
+			if (!FreeBaseCost)
+			{
+				return _baseCost;
+			}
+			return ManaGroup.Empty;
 		}
 		private set
 		{
@@ -517,6 +523,18 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 				_playCount = value;
 				NotifyChanged();
 			}
+		}
+	}
+
+	public int GrowCount
+	{
+		get
+		{
+			if (Battle != null && Battle.Player.HasStatusEffect<YouxiangGrowSe>())
+			{
+				return PlayCount + Battle.Player.GetStatusEffect<YouxiangGrowSe>().Level;
+			}
+			return PlayCount;
 		}
 	}
 
@@ -1104,6 +1122,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		card.PlayCount = PlayCount;
 		card.IsGamerunInitial = false;
 		card.IsCopy = true;
+		card.FreeBaseCost = FreeBaseCost;
 		return card;
 	}
 
@@ -1142,12 +1161,20 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		_handlerHolder.HandleEvent(@event, handler, priority);
 	}
 
-	protected void ReactBattleEvent<TEventArgs>(GameEvent<TEventArgs> @event, EventSequencedReactor<TEventArgs> reactor, GameEventPriority priority = (GameEventPriority)0) where TEventArgs : GameEventArgs
+	protected void ReactBattleEvent<TEventArgs>(GameEvent<TEventArgs> @event, EventSequencedReactor<TEventArgs> reactor, GameEventPriority priority) where TEventArgs : GameEventArgs
 	{
 		HandleBattleEvent(@event, (TEventArgs args) =>
 		{
 			React(reactor(args));
 		}, priority);
+	}
+
+	protected void ReactBattleEvent<TEventArgs>(GameEvent<TEventArgs> @event, EventSequencedReactor<TEventArgs> reactor) where TEventArgs : GameEventArgs
+	{
+		HandleBattleEvent(@event, (TEventArgs args) =>
+		{
+			React(reactor(args));
+		}, DefaultEventPriority);
 	}
 
 	protected override void React(Reactor reactor)
@@ -1169,12 +1196,23 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 
 	internal IEnumerable<BattleAction> GetActions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition, IList<DamageAction> damageActions)
 	{
-		if (Config.AutoPerform)
+		if (Config.Perform.Length != 0)
 		{
-			for (int i = 0; i < Config.Perform.Length; i++)
+			if (Config.AutoPerform)
 			{
-				yield return CardPerformAction(i, PerformTargetType.Player);
+				for (int i = 0; i < Config.Perform.Length; i++)
+				{
+					yield return CardPerformAction(i, PerformTargetType.Player);
+				}
 			}
+		}
+		else if (CardType == CardType.Skill)
+		{
+			yield return PerformAction.Animation(Battle.Player, "skill", 0.2f);
+		}
+		else if (CardType == CardType.Ability)
+		{
+			yield return PerformAction.Animation(Battle.Player, "spell", 0.2f);
 		}
 		PendingManaUsage = consumingMana;
 		if (selector.Type == TargetType.SingleEnemy)
@@ -1525,19 +1563,25 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		return num;
 	}
 
-	private int GetWanbaochuiModify(int original)
+	private int BasicCardModify(int original, bool isDamage = false)
 	{
-		GameRunController gameRun = GameRun;
-		if (gameRun != null && gameRun.WanbaochuiFlag > 0 && IsBasic && PendingManaUsage.HasValue)
+		int num = original;
+		if (IsBasic && GameRun != null)
 		{
-			int colorless = PendingManaUsage.Value.Colorless;
-			if (colorless > 0)
+			if (isDamage && CardType == CardType.Attack)
 			{
-				return original * (colorless + 1);
+				num += ((Config.Cost.Amount > 1) ? GameRun.BasicAttackCardExtraDamage2 : GameRun.BasicAttackCardExtraDamage1);
 			}
-			return original;
+			if (GameRun.WanbaochuiFlag > 0 && PendingManaUsage.HasValue)
+			{
+				int colorless = PendingManaUsage.Value.Colorless;
+				if (colorless > 0)
+				{
+					num *= colorless + 1;
+				}
+			}
 		}
-		return original;
+		return num;
 	}
 
 	protected PerformAction CardPerformAction(int id, PerformTargetType? performType = PerformTargetType.Player, [CanBeNull] Unit target = null)
@@ -1595,7 +1639,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 			flag = false;
 			goto IL_0191;
 		case 3:
-			return PerformAction.Animation(Battle.Player, array[1], (array.Length > 2) ? num : 0.3f);
+			return PerformAction.Animation(Battle.Player, array[1], (array.Length > 2) ? num : 0.2f);
 		case 4:
 			return PerformAction.Sfx(array[1]);
 		default:
@@ -1798,6 +1842,9 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 			break;
 		case CardType.Tool:
 			keyword |= Keyword.Tool;
+			break;
+		case CardType.Misfortune:
+			keyword |= Keyword.Misfortune;
 			break;
 		}
 		if (IsXCost)

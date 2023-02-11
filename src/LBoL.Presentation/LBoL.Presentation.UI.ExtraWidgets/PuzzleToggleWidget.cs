@@ -2,19 +2,12 @@ using LBoL.ConfigData;
 using LBoL.Core;
 using LBoL.Presentation.UI.Widgets;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace LBoL.Presentation.UI.ExtraWidgets;
 
-public class PuzzleToggleWidget : CommonButtonWidget
+public class PuzzleToggleWidget : CommonToggleWidget
 {
-	[SerializeField]
-	private Toggle toggle;
-
-	[SerializeField]
-	private Image lockImage;
-
 	[SerializeField]
 	private Image lineImage;
 
@@ -23,6 +16,8 @@ public class PuzzleToggleWidget : CommonButtonWidget
 	private PuzzleFlag _puzzleFlag;
 
 	private bool _isLock;
+
+	public Toggle Toggle => toggle;
 
 	public bool IsLock
 	{
@@ -33,8 +28,8 @@ public class PuzzleToggleWidget : CommonButtonWidget
 		set
 		{
 			_isLock = value;
-			lockImage.gameObject.SetActive(value);
 			toggle.interactable = !value;
+			SetLock(!value);
 			if (value)
 			{
 				PuzzleConfig puzzleConfig = PuzzleConfig.FromId(_puzzleFlag.ToString());
@@ -49,23 +44,15 @@ public class PuzzleToggleWidget : CommonButtonWidget
 		}
 	}
 
-	public Toggle Toggle => toggle;
-
 	public void SetEnd()
 	{
 		lineImage.gameObject.SetActive(value: false);
 	}
 
-	public void Init(PuzzleFlag flag)
+	public void SetPuzzle(PuzzleFlag flag)
 	{
 		_puzzleFlag = flag;
 		PuzzleFlagDisplayWord displayWord = PuzzleFlags.GetDisplayWord(flag);
 		_tooltip = SimpleTooltipSource.CreateDirect(gameObject, displayWord.Name, displayWord.Description);
-	}
-
-	public override void OnPointerClick(PointerEventData eventData)
-	{
-		base.OnPointerClick(eventData);
-		AudioManager.Button(audioIndex);
 	}
 }

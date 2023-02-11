@@ -3,7 +3,6 @@ using JetBrains.Annotations;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
-using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
 using LBoL.EntityLib.Cards.Other.Enemy;
 
@@ -14,21 +13,13 @@ public sealed class AizheHongshi : ShiningExhibit
 {
 	protected override void OnEnterBattle()
 	{
-		ReactBattleEvent(Battle.Player.TurnEnded, OnPlayerTurnEnded);
+		ReactBattleEvent(Battle.Player.TurnStarted, OnPlayerTurnStarted);
 	}
 
-	private IEnumerable<BattleAction> OnPlayerTurnEnded(GameEventArgs args)
+	private IEnumerable<BattleAction> OnPlayerTurnStarted(GameEventArgs args)
 	{
-		if (!Battle.BattleShouldEnd)
-		{
-			NotifyActivating();
-			yield return new ApplyStatusEffectAction<Firepower>(Owner, Value1);
-			List<Card> list = new List<Card>();
-			for (int i = 0; i < Value2; i++)
-			{
-				list.Add(Library.CreateCard<Riguang>());
-			}
-			yield return new AddCardsToDiscardAction(list);
-		}
+		NotifyActivating();
+		yield return new ApplyStatusEffectAction<Firepower>(Owner, Value1);
+		yield return new AddCardsToDiscardAction(Library.CreateCards<Riguang>(Value2));
 	}
 }

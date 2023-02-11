@@ -26,12 +26,9 @@ public sealed class Luna : LightFairy
 		bool anime = true;
 		foreach (EnemyUnit enemy in AllAliveEnemies)
 		{
-			int num = Count1;
-			if (enemy.RootIndex > RootIndex)
-			{
-				num++;
-			}
-			yield return new ApplyStatusEffectAction<Graze>(enemy, num);
+			int? level = Count1;
+			bool startAutoDecreasing = enemy.RootIndex <= RootIndex;
+			yield return new ApplyStatusEffectAction<Graze>(enemy, level, null, null, null, 0f, startAutoDecreasing);
 			yield return new CastBlockShieldAction(this, enemy, 0, Defend, BlockShieldType.Normal, anime);
 			anime = false;
 		}

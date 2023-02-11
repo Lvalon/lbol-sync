@@ -1136,7 +1136,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 				AddCountableStatData("PerfectBoss", stats.PerfectBoss);
 			}
 		}
-		int count = gameRun.Player.Exhibits.Count;
+		int count = gameRun.ExhibitRecord.Count;
 		if (count >= 30)
 		{
 			AddStatData("Robber2");

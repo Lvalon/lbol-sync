@@ -92,7 +92,7 @@ public class SelectDebugPanel : UiPanel<BattleAdvTestStation>
 		{
 			Adventure adv = Library.CreateAdventure(item);
 			Button button = UnityEngine.Object.Instantiate(buttonTemplate, layout);
-			button.transform.GetComponentInChildren<TextMeshProUGUI>().text = adv.Config.HostName + ": " + adv.Title;
+			button.transform.GetComponentInChildren<TextMeshProUGUI>().text = adv.HostName + ": " + adv.Title;
 			button.onClick.AddListener(() =>
 			{
 				Station.SetAdventure(adv);

@@ -21,8 +21,8 @@ Shendeng:
 ReimuR:
   Description: "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Reimu|\
     \ sont ajoutées aux cartes disponibles.\nChaque fois qu'un ennemi est vaincu,\
-    \ {PlayerName} gagne {Value1} |Puissance| et {Value2} point{Value2:plural one=''\
-    \ other='s'} de vie."
+    \ {PlayerName} gagne {Value1} |Puissance{Value1:plural one='' other='s'}| et {Value2}\
+    \ point{Value2:plural one='' other='s'} de vie."
   Name: Orbe Yin-Yang Sanguinaire
   FlavorText: Ça doit faire mal d'être touché par ça.
 ReimuW:
@@ -71,7 +71,8 @@ Bingzhilin:
   FlavorText: Elle ne fond pas au feu.
 ShijieSuipian:
   Description: "Ajoute {BaseMana} à la base de mana.\nUne fois acquis, transformez\
-    \ {Value1} cartes de la bibliothèque en cartes rares."
+    \ jusqu'à {Value1} carte{Value1:plural one='' other='s'} de la bibliothèque en\
+    \ une carte rare et une carte inhabituelle."
   Name: Fragments du Monde
   FlavorText: A travers ces fragments, vous pouvez observer la situation de jeu des
     autres joueurs.
@@ -89,7 +90,7 @@ LongjingYu:
 HuoshuPiyi:
   Name: Robe du Rat de Feu
   Description: Au début du combat, gagnez {Value1} |Barrière{Value1:plural one=''
-    other='s'}| et {Value2} |Puissance|.
+    other='s'}| et {Value2} |Puissance{Value2:plural one='' other='s'}|.
   FlavorText: 「Bouclier Salamandre」
 YanZianbei:
   Name: Cauri d'Hirondelle
@@ -195,9 +196,10 @@ GuizuJiubei:
   FlavorText: Il ressemble plus à un grand bol.
 AizheHongshi:
   Name: Pierre d'Aja
-  Description: "Ajoute {BaseMana} à la base de mana.\nLorsque {PlayerName} finit son\
-    \ tour, gagnez {Value1} |Puissance|. Ensuite, ajoutez {Value2} |Lumière{Value2:plural\
-    \ one=' Solaire Réfractée' other='s Solaires Réfractées'}| à la défausse."
+  Description: "Ajoute {BaseMana} à la base de mana.\nLorsque {PlayerName} débute\
+    \ son tour, gagnez {Value1} |Puissance{Value1:plural one='' other='s'}|, et ajoutez\
+    \ {Value2} |Lumière{Value2:plural one=' Solaire Réfractée' other='s Solaires Réfractées'}|\
+    \ à la pile de défausse."
   FlavorText: Peut être utilisé pour faire fondre les écailles de glace.
 HouhuMen:
   Name: Porte Dérobée
@@ -233,26 +235,26 @@ KongbaiKapai:
   Description: "Ajoute {BaseMana} à la base de mana.\nLes récompenses de carte ont\
     \ {Value1} option{Value1:plural one=''others='s'} en plus. Des cartes de toutes\
     \ les couleurs sont ajoutées aux cartes disponibles."
-  FlavorText: Des accessoires dangereux qui amènent les gens à se demander "quel genre
-    d'existence est une carte".
+  FlavorText: Une merveille dangereuse qui vous amène à vous demander "quel genre
+    d'existence sont les cartes".
 HuiyeBaoxiang:
   Name: Coffre au Trésor de Kaguya
   Description: "Lorsque {PlayerName} débute son tour, gagnez 1 mana aléatoire.\nUne\
-    \ fois acquis, gagnez {Value1} |Merveilles| aléatoires.\nEnsuite, ajoutez une\
-    \ |Ordonnance d'Expulsion| à la bibliothèque."
-  FlavorText: Après avoir ouvert ce coffre au trésor, il y a trois kits à l'intérieur.
+    \ fois acquis, gagnez {Value1} |Merveilles| aléatoires.\nEnsuite, ajoutez un |Ordre\
+    \ d'Expulsion| à la bibliothèque."
+  FlavorText: Lorsque vous ouvrez ce coffre au trésor, il y a trois brocarts à l'intérieur.
 QipaiYouhua:
   Name: Peinture à l'Huile Imposante
   Description: "Lorsque {PlayerName} débute son tour, gagnez 1 mana aléatoire.\nUne\
-    \ fois acquis, gagnez {Value1} <sprite=\"Point\" name=\"Gold\">, {Value2} {Value2:plural\
-    \ one='carte |Améliorée| aléatoire' other='cartes |Améliorées| aléatoires'} dans\
-    \ la bibliothèque et augmente la vie maximum de {Value3}."
+    \ fois acquis, gagnez {Value1} <sprite=\"Point\" name=\"Gold\">, |améliorez| {Value2}\
+    \ {Value2:plural one='carte aléatoire' other='cartes aléatoires'} dans la bibliothèque\
+    \ et augmentez la vie maximum de {Value3}."
   FlavorText: "Résolvez les énigmes du tableau et vous pourrez obtenir tout l'héritage\
     \ de Kaguya.\nBien sûr, il faudra attendre après sa mort."
 Baota:
-  Description: "Au début du combat, gagnez {Counter} {Mana} et {Counter} |Puissance|.\n\
-    Cette |Merveille| peut être améliorée à une Faille, jusqu'à un maximum de {Value1}\
-    \ fois."
+  Description: "Au début du combat, gagnez {Counter} {Mana} et {Counter} |Puissance{Counter:plural\
+    \ one='' other='s'}|.\nCette |Merveille| peut être améliorée à une Faille, jusqu'à\
+    \ un maximum de {Value1} fois."
   Name: Pagode Ornée de Bijoux de Bishamonten
   FlavorText: Elle a de nouveau été perdue.
 PenzaiYoutan:
@@ -270,7 +272,8 @@ GanzhuYao:
   Description: "La prochaine fois que {PlayerName} est vaincu, guérissez à la place\
     \ jusqu'à son maximum de points de vie. Cet effet ne fonctionne qu'une seule fois.\n\
     Après que cette |Merveille| a pris effet, {PlayerName} a sa vie maximum réduite\
-    \ de {Value1} % et au début du combat, gagne {Value2} |Puissance|."
+    \ de {Value1} % et au début du combat, gagne {Value2} |Puissance{Value2:plural\
+    \ one='' other='s'}|.\nNe sera pas perdue."
   Name: Élixir d'Orbe Outremer
   FlavorText: Je suis mort et je suis devenu plus fort.
 YizangnuoWuzhi:
@@ -282,7 +285,7 @@ YizangnuoWuzhi:
 LouguanJian:
   Name: Roukanken
   Description: Après que {PlayerName} ait infligé des dégâts d'attaque, appliquez
-    {Value1} |Verrouillé| à la ou les cibles.
+    {Value1} |Verrouillé{Value1:plural one='' other='s'}| à la ou les cibles.
   FlavorText: '"Hacher !"'
 He3:
   Name: Helium-3
@@ -365,9 +368,9 @@ ShanliangDengpao:
   FlavorText: Eurêka !
 ZhanshuDaoliqi:
   Name: Guide Tactique
-  Description: Les cartes de Talent coûtent {Mana} de moins.
+  Description: En combat, les cartes de Talent coûtent {Mana} de moins.
   FlavorText: Il n'y a qu'une longue chaîne dessus, ce qui est bien pour lancer des
-    sorts
+    sorts.
 Yashemao:
   Name: Casquette Plate
   Description: Piochez {Value1} {Value1:plural one='carte' other='cartes'} de plus
@@ -383,7 +386,7 @@ Yueshan:
   Name: Éventail Lunaire
   Description: Lorsque {PlayerName} débute son tour, ne perd que la moitié de ses
     |Boucliers| au lieu de la totalité.
-  FlavorText: J'ai entendu dire qu'il était utilisé en infraction auparavant.
+  FlavorText: J'ai entendu dire qu'il était autrefois utilisé dans des combats.
 ZhangchibangQiu:
   Name: Balle avec des Ailes
   FlavorText: Elle vole vite et rapporte un bon prix.
@@ -397,17 +400,17 @@ FeixiangJian:
   Name: Épée d'Hisou
   Description: Lorsque {PlayerName} débute son tour, infligez {Value1} dégât{Value1:plural
     one='' other='s'} à chaque ennemi.
-  FlavorText: Dans les travaux précédents, c'était un fusil de chasse.
+  FlavorText: Dans mon jeu précédent, c'était un fusil de chasse.
 YuekuangQiang:
   Name: Pistolet Lunaire
-  Description: Chaque fois qu'une carte est défaussée, sauf à la fin du tour, inflige
-    {Value1} dégât{Value1:plural one='' other='s'} à un ennemi aléatoire.
-  FlavorText: Dans les travaux précédents, c'était un fusil automatique.
+  Description: Pour chaque carte défaussée, {PlayerName} inflige {Value1} dégât{Value1:plural
+    one='' other='s'} à un ennemi aléatoire.
+  FlavorText: Dans mon jeu précédent, c'était un fusil automatique.
 Yaoshi:
   Name: Clé de Voûte
   Description: Lorsque {PlayerName} subit des dégâts pour la première fois à chaque
     combat, gagnez {Mana}.
-  FlavorText: '"Répète !"'
+  FlavorText: '"Reviens, reviens !"'
 Mengriji:
   Description: Lorsque {PlayerName} débute son tour, si aucune carte de défense n'a
     été jouée au dernier tour, gagnez {Mana}.
@@ -437,7 +440,8 @@ ZheyangSan:
   Name: Parasol
   FlavorText: Ce soir, son propriétaire n'en a pas besoin.
   Description: Lorsque {PlayerName} débute son deuxième tour à chaque combat, gagnez
-    {Value1} |Bouclier{Value1:plural one='' other='s'}| et {Value2} |Puissance temporaire|.
+    {Value1} |Bouclier{Value1:plural one='' other='s'}| et {Value2} |Puissance{Value2:plural
+    one=' Temporaire' other='s Temporaires'}|.
 Pingguo:
   Name: Pomme
   Description: Une fois acquise, gagnez {Value1} point{Value1:plural one='' other='s'}
@@ -458,7 +462,8 @@ TiangouYuyi:
 BoreMianju:
   Name: Masque Hannya
   Description: Chaque fois que {Value1} cartes d'attaque sont jouées dans un tour,
-    {PlayerName} gagne {Value2} |Puissance|.
+    {PlayerName} gagne {Value2} |Puissance{Value2:plural one='' other='s'}|.
+  FlavorText: Souvent utilisé au théâtre Nô.
 HuliMianju:
   Name: Masque de Renard
   Description: Chaque fois que {Value1} cartes d'attaque sont jouées dans un tour,
@@ -514,11 +519,12 @@ SongjingMuyu:
   Name: Poisson en Bois
   Description: Au début de chaque combat contre un Boss, {PlayerName} gagne un nombre
     de points de vie égal au nombre de cartes dans la bibliothèque.
-  FlavorText: Utilisez-le pour chanter sur un ennemi, infligeant des dégâts magiques.
+  FlavorText: Utilisez-le pour réciter des incantations sur un ennemi, infligeant
+    des dégâts magiques.
 Saiqianxiang:
   Name: Boîte de Dons
-  Description: Déverrouille la capacité de | Collecter des fonds | dans les Failles,
-    accordant {Value1} <sprite="Point" name="Gold">.
+  Description: Déverrouille la capacité de |Lever des fonds| dans les Failles, accordant
+    {Value1} <sprite="Point" name="Gold">.
   FlavorText: Elle est vide.
 Shanbibu:
   Name: Tissu Agile
@@ -538,18 +544,18 @@ Tnt:
     à chaque ennemi.
 Modaoshu:
   Name: Guide Magique
-  Description: Une fois acquis, choisissez 1 carte rare neutre aléatoire parmi {Value1}
-    à ajouter à la bibliothèque.
+  Description: Une fois acquis, choisissez jusqu'à 1 carte rare neutre parmi {Value1}
+    aléatoires à ajouter à la bibliothèque.
   FlavorText: Il contient des connaissances magiques très profondes.
 Shaoyao:
   Name: Pivoine
-  Description: Chaque fois que {Value1} {Mana} est dépensé, gagnez {Value2} point{Value2:plural
+  Description: Chaque fois que {Value1} {Mana} ont été dépensés, gagnez {Value2} point{Value2:plural
     one='' other='s'} de vie. Prend effet jusqu'à {Value3} fois par bataille, se réinitialise
     à la fin du combat.
   FlavorText: Plante médicinale cultivée, plantée et gérée par le Pavillon de l'Éternité.
 Bingkuai:
   Name: Glaçon
-  Description: Chaque fois que {Value1} {Mana} est dépensé, gagnez {Value2} |Barrière{Value2:plural
+  Description: Chaque fois que {Value1} {Mana} ont été dépensés, gagnez {Value2} |Barrière{Value2:plural
     one='' other='s'}|. Se réinitialise à la fin du combat.
   FlavorText: Cirno ne gèle plus les grenouilles avec de la glace car on lui a dit
     que c'était trop violent.
@@ -560,14 +566,15 @@ HeijiaoChangpian:
   Description: Chaque fois qu'une carte Statut est piochée, gagnez {Mana}.
 JingwanMudan:
   Name: Pivoine en Pierre
-  Description: Chaque fois que {Value1} {Mana} est dépensé, inflige {Value2} dégât{Value2:plural
-    one='' other='s'} à chaque ennemi. Se réinitialise à la fin du combat.
+  Description: Chaque fois que {Value1} {Mana} ont été dépensés, inflige {Value2}
+    dégât{Value2:plural one='' other='s'} à chaque ennemi. Se réinitialise à la fin
+    du combat.
   FlavorText: Une sorte d'hématite, le nom complet est "Pivoine Kyomaru".
 Shuye:
   Name: Feuille
   FlavorText: Les feuilles des plantes communes à feuilles larges sont les matières
     premières utilisées par les tanukis pour tromper les gens.
-  Description: Chaque fois que {Value1} {Mana} est dépensé, gagnez {Value2} |Esquive{Value2:plural
+  Description: Chaque fois que {Value1} {Mana} ont été dépensés, gagnez {Value2} |Esquive{Value2:plural
     one='' other='s'}|. Se réinitialise à la fin du combat.
 TangSan:
   Name: Karakasa
@@ -583,7 +590,8 @@ Putao:
   FlavorText: Fourni par Aki Minoriko, déesse de la moisson.
 TiangouMuji:
   Name: Sabots de Tengu
-  Description: Au début du combat, {PlayerName} gagne {Value1} |Puissance|.
+  Description: Au début du combat, {PlayerName} gagne {Value1} |Puissance{Value1:plural
+    one='' other='s'}|.
   FlavorText: Même s'ils sont portés par des humains, ils permettent encore de sauter
     dans les airs, et sont également connus sous le nom de "bottes de saut à deux
     étages".
@@ -600,7 +608,8 @@ TiangouShanzi:
     dans l'air.
 TiangouXiangji:
   Name: Appareil Photo de Tengu
-  Description: Au début du combat, appliquez {Value1} |Verrouillé| à chaque ennemi.
+  Description: Au début du combat, appliquez {Value1} |Verrouillé{Value1:plural one=''
+    other='s'}| à chaque ennemi.
   FlavorText: Il a l'air très sophistiqué.
 TiangouShouji:
   Name: Téléphone Tengu
@@ -610,7 +619,7 @@ TiangouShouji:
     other='s'}.
 ShenmiPifeng:
   Name: Cape Mystérieuse
-  FlavorText: L'intérieur est brodé de runes
+  FlavorText: L'intérieur est brodé de runes.
   Description: Lorsque {PlayerName} finit son tour, gagnez {Value1} |Bouclier{Value1:plural
     one='' other='s'}| pour chaque carte dans la main.
 ChuRenou:
@@ -621,12 +630,13 @@ ChuRenou:
     \ one='' other='s'}."
 SunhuaiHufu:
   Name: Amulette Brisée
-  ExtraDescription: "Au début du combat, {PlayerName} gagne {Value1} |Puissance| et\
-    \ {Value1} |Esprit| pour chaque |Malheur| dans la bibliothèque.\nActuels |Malheurs|\
-    \ : {Counter}"
+  ExtraDescription: "Au début du combat, {PlayerName} gagne {Value1} |Puissance{Value1:plural\
+    \ one='' other='s'}| et {Value1} |Esprit{Value1:plural one='' other='s'}| pour\
+    \ chaque |Malheur| dans la bibliothèque.\nActuels |Malheurs| : {Counter}."
   FlavorText: "\"Désolé, tu n'es pas un quasi-dieu.\""
-  Description: Au début du combat, {PlayerName} gagne {Value1} |Puissance| et {Value1}
-    |Esprit| pour chaque |Malheur| dans la bibliothèque.
+  Description: Au début du combat, {PlayerName} gagne {Value1} |Puissance{Value1:plural
+    one='' other='s'}| et {Value1} |Esprit{Value1:plural one='' other='s'}| pour chaque
+    |Malheur| dans la bibliothèque.
 Chaidao:
   Name: Hachoir
   Description: Une fois acquis, |Améliorez| {Value1} carte{Value1:plural one='' other='s'}
@@ -666,7 +676,8 @@ Guangjian:
   FlavorText: '"Une arme fabriquée dans la Capitale Lunaire, elle émet un bourdonnement
     lors de mouvements amples."'
   Description: Lorsque {PlayerName} inflige des dégâts pour la première fois à chaque
-    combat, appliquez {Value1} |Verrouillé| à la ou aux cibles.
+    combat, appliquez {Value1} |Verrouillé{Value1:plural one='' other='s'}| à la ou
+    aux cibles.
 Moping:
   Description: "À la fin de vos {Value2} prochains combats, gagnez {Value1} points\
     \ de vie et {Value1} <sprite=\"Point\" name=\"Power\">.\n|Se recharge lorsque\
@@ -689,7 +700,7 @@ WaijieYanshuang:
 JingjieGanzhiyi:
   FlavorText: '"Cette chose est évidemment inutile, pourquoi est-ce un trésor caché
     ?"'
-  Name: Radar de Bordure
+  Name: Radar de Frontière
   Description: '|p:Permet de percevoir la vraie nature de la réalité.|'
 JingesiYushou:
   Description: Chaque fois que {PlayerName} gagne un malus pour la première fois à
@@ -716,8 +727,8 @@ Jiaobu:
   Name: Ruban Adhésif
   Description: Une fois acquis, |Améliore| {Value1} carte{Value1:plural one='' other='s'}
     de défense aléatoire{Value1:plural one='' other='s'} dans la bibliothèque.
-  FlavorText: Rien que par l'existence de ces deux frontières+, je peux me défendre
-    contre tous les tirs. Vous en pensez quoi, tous ?
+  FlavorText: "\"Rien que par l'existence de ces deux frontières+, je peux me défendre\
+    \ contre tous les tirs. Vous en pensez quoi, tous ?\""
 ChaojiMogu:
   Name: Super Champignon
   Description: Une fois acquis, gagnez {Value1} <sprite="Point" name="Power">.
@@ -759,6 +770,7 @@ JiangyouPing:
   Name: Bouteille de Sauce Soja
   Description: Chaque fois que {PlayerName} rend visite à Takane, gagnez {Value1}
     points de vie et {Value2} <sprite="Point" name="Power">.
+  FlavorText: '"Je suis là pour la sauce, Mipa."'
 YinzhiHuaibiao:
   Name: Montre de Poche en Argent
   Description: Chaque fois que {Value1} cartes sont jouées, gagnez {Mana}.
@@ -767,12 +779,13 @@ YinzhiHuaibiao:
 ShiyanQicai:
   Name: Appareil de Laboratoire
   Description: Chaque fois que la pioche est mélangée, gagnez {Mana}.
-  FlavorText: "\"Eirin a dit qu'il pouvait amener le pouvoir bien au-delà de Gensokyo\""
+  FlavorText: "\"Eirin a dit que cela pouvait étendre leur pouvoir bien au-delà de\
+    \ Gensokyo\""
 Shiyou:
   Name: Pétrole
-  Description: Chaque fois que vous dépensez {Value1} {Mana} dans un combat, gagnez
-    {Value2} <sprite="Point" name="Gold">. Prend effet jusqu'à {Value3} fois par bataille,
-    se réinitialise à la fin du combat.
+  Description: Chaque fois que {Value1} {Mana} ont été dépensés, gagnez {Value2} <sprite="Point"
+    name="Gold">. Prend effet jusqu'à {Value3} fois par combat. Se réinitialise à
+    la fin du combat.
   FlavorText: Connu sous le nom d'or liquide dans le monde extérieur, il doit être
     très précieux.
 Duandai:
@@ -780,7 +793,7 @@ Duandai:
   Description: Pendant un combat contre un boss ou un combat d'élite, lorsque {PlayerName}
     débute son tour, gagnez {Mana}.
   FlavorText: "\"J'ai entendu dire que si vous le détachez, vous pouvez libérer le\
-    \ pouvoir du démon scellé. Ça n'a aucun sens. Je suis tout à fait normale\""
+    \ pouvoir du démon scellé. Ça n'a aucun sens. Je suis tout à fait normale.\""
 FaliJingdian:
   Name: Sutra du Pouvoir Dharmatique
   Description: Chaque fois que la |Carte Sort| est activée, gagnez {Mana}.
@@ -797,13 +810,14 @@ Yushenqian:
   FlavorText: "\"J'ai reçu un présage du sanctuaire Moriya sur la montagne.\""
 ShoubiaoMazuiqiang:
   Name: Montre à Pistolet Anesthésiant
-  Description: Au début du combat, appliquez {Value1} |Faible| ou |Vulnérable| à chaque
-    ennemi.
+  Description: Au début du combat, appliquez {Value1} |Faible{Value1:plural one=''
+    other='s'}| ou |Vulnérable{Value1:plural one='' other='s'}| à chaque ennemi.
   FlavorText: "\"Très furtif, l'ennemi ne pourra pas le repérer lorsqu'on l'utilise.\""
 Pijiu:
   Name: Bière
-  Description: "Au début du combat, {PlayerName} gagne {Value1} |Puissance temporaire|.\n\
-    Une fois acquise, ajoutez |Pompette| à la bibliothèque."
+  Description: "Au début du combat, {PlayerName} gagnez {Value1} |Puissance{Value1:plural\
+    \ one=' Temporaire' other='s Temporaires'}| et ajoutez {Value2} |Pompette{Value2:plural\
+    \ one='' other='s'}| à la bibliothèque."
   FlavorText: Tout le monde l'aime.
 HeiseBijiben:
   Name: Cahier Noir
@@ -813,7 +827,7 @@ HeiseBijiben:
 LuoboMoxing:
   Name: Modèle de Robot
   Description: Au début de chaque combat d'élite et de boss, {PlayerName} gagne {Value1}
-    |Puissance|.
+    |Puissance{Value1:plural one='' other='s'}|.
   FlavorText: "\"Je pense que la jeune fille du sanctuaire de la montagne l'aimerait\
     \ beaucoup.\""
 JingboliJing:
@@ -833,7 +847,8 @@ WaijieYouxiji:
 Dahuoji:
   Name: Briquet
   Description: Lorsque {PlayerName} inflige des dégâts d'attaque pour la première
-    fois à chaque combat, appliquez {Value1} |Vulnérable| à la ou aux cibles.
+    fois à chaque combat, appliquez {Value1} |Vulnérable{Value1:plural one='' other='s'}|
+    à la ou aux cibles.
   FlavorText: "\"Je n'en ai aucune utilité.\""
 Dianshiji:
   Name: Télévision
@@ -852,3 +867,21 @@ KongZhanpinhe:
   Description: Les |Merveilles| ne peuvent plus être trouvées.
   FlavorText: La boîte en verre finement taillée dépasse le niveau du bon sens de
     Gensokyo.
+InitialAttackDoll:
+  Name: (WIP) Poupée d'Attaque
+  Description: (WIP) Configurez une Poupée d'Attaque au début du combat
+InitialDefenseDoll:
+  Name: (WIP) Poupée de Défense
+  Description: (WIP) Configurez une Poupée d'Attaque au début du combat
+PingfanDao:
+  Name: Couteau Ordinaire
+  Description: "Augmente les dégâts d'attaque des cartes de base.\nLe coût initial\
+    \ augmente de {Mana}, et les dégâts augmentent de {Value2}."
+  FlavorText: Juste un des nombreux couteaux de Gensokyo.
+IdolTshirt:
+  Name: T-Shirt d'Idole
+  Description: Au début du combat, {PlayerName} gagne {Value1} point{Value1:plural
+    one='' other='s'} de vie maximum, et {Value2} |Verrouillé{Value2:plural one=''
+    other='s'}|.
+  FlavorText: "(En travaux)\nEn portant cela, vous attirez beaucoup les regards des\
+    \ gens autour de vous et cela vous endurcit."

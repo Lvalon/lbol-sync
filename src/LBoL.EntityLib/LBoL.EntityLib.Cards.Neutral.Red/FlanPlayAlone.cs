@@ -15,7 +15,6 @@ public sealed class FlanPlayAlone : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return DefenseAction();
 		yield return BuffAction<TempFirepower>(Value1);
 		List<Card> cards = Battle.HandZone.Where((Card card) => card.CardType != CardType.Attack).ToList();
 		yield return new DiscardManyAction(cards);

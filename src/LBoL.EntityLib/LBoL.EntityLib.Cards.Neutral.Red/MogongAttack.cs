@@ -1,5 +1,8 @@
+using System;
+using System.Collections.Generic;
 using JetBrains.Annotations;
 using LBoL.Base;
+using LBoL.ConfigData;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Cards;
@@ -10,6 +13,8 @@ namespace LBoL.EntityLib.Cards.Neutral.Red;
 public sealed class MogongAttack : Card
 {
 	private int CopiedDamage { get; set; }
+
+	private int CopiedBlock { get; set; }
 
 	protected override int AdditionalDamage
 	{
@@ -23,6 +28,18 @@ public sealed class MogongAttack : Card
 		}
 	}
 
+	protected override int AdditionalBlock
+	{
+		get
+		{
+			if (Battle == null)
+			{
+				return 0;
+			}
+			return CopiedBlock;
+		}
+	}
+
 	protected override void OnEnterBattle(BattleController battle)
 	{
 		HandleBattleEvent(Battle.CardUsed, OnCardUsed);
@@ -30,9 +47,22 @@ public sealed class MogongAttack : Card
 
 	private void OnCardUsed(CardUsingEventArgs args)
 	{
-		if (Zone == CardZone.Hand && args.Card.CardType == CardType.Attack)
+		if (Zone == CardZone.Hand)
 		{
-			CopiedDamage = args.Card.RawDamage;
+			Card card = args.Card;
+			CardConfig config = card.Config;
+			if (config.Damage.HasValue && card.RawDamage > 0)
+			{
+				CopiedDamage = Math.Max(args.Card.RawDamage, CopiedDamage);
+			}
+			if (config.Block.HasValue && card.RawBlock > 0)
+			{
+				CopiedBlock = Math.Max(args.Card.RawBlock, CopiedBlock);
+			}
+			if (config.Shield.HasValue && card.RawShield > 0)
+			{
+				CopiedBlock = Math.Max(args.Card.RawShield, CopiedBlock);
+			}
 			NotifyChanged();
 		}
 	}
@@ -41,6 +71,13 @@ public sealed class MogongAttack : Card
 	{
 		base.OnLeaveHand();
 		CopiedDamage = 0;
+		CopiedBlock = 0;
 		NotifyChanged();
+	}
+
+	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
+	{
+		yield return AttackAction(selector);
+		yield return DefenseAction(cast: false);
 	}
 }

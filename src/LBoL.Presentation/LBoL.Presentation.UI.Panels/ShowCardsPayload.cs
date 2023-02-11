@@ -14,4 +14,6 @@ public class ShowCardsPayload
 	public bool CanCancel { get; set; } = true;
 
 	public ShowCardsType ShowType { get; set; }
+
+	public bool HideActualOrder { get; set; }
 }

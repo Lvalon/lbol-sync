@@ -35,6 +35,7 @@ public sealed class SelectCard : JadeBox
 	public IEnumerator Select()
 	{
 		Card[] cards = GameRun.RollCards(GameRun.CardRng, new CardWeightTable(RarityWeightTable.EnemyCard, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), 3);
+		GameRun.UpgradeNewDeckCardOnFlags(cards);
 		MiniSelectCardInteraction interaction = new MiniSelectCardInteraction(cards)
 		{
 			Source = this,

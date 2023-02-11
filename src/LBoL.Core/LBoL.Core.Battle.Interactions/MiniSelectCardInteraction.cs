@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using LBoL.Core.Cards;
 
@@ -6,7 +5,7 @@ namespace LBoL.Core.Battle.Interactions;
 
 public class MiniSelectCardInteraction : Interaction
 {
-	private Card _selectedCard;
+	public Card SelectedCard { get; set; }
 
 	public IReadOnlyList<Card> PendingCards { get; }
 
@@ -14,26 +13,13 @@ public class MiniSelectCardInteraction : Interaction
 
 	public bool IsAddCardToDeck { get; }
 
-	public Card SelectedCard
-	{
-		get
-		{
-			return _selectedCard;
-		}
-		set
-		{
-			if (value == null)
-			{
-				throw new ArgumentNullException();
-			}
-			_selectedCard = value;
-		}
-	}
+	public bool CanSkip { get; }
 
-	public MiniSelectCardInteraction(IEnumerable<Card> cards, bool hasSlideInAnimation = false, bool isAddCardToDeck = false)
+	public MiniSelectCardInteraction(IEnumerable<Card> cards, bool hasSlideInAnimation = false, bool isAddCardToDeck = false, bool canSkip = false)
 	{
 		PendingCards = new List<Card>(cards).AsReadOnly();
 		HasSlideInAnimation = hasSlideInAnimation;
 		IsAddCardToDeck = isAddCardToDeck;
+		CanSkip = canSkip;
 	}
 }

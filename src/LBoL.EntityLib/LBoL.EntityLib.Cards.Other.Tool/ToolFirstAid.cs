@@ -21,6 +21,6 @@ public sealed class ToolFirstAid : Card
 		{
 			yield return new RemoveStatusEffectAction(item);
 		}
-		yield return new HealAction(Battle.Player, Battle.Player, Value1);
+		yield return HealAction(Value1);
 	}
 }

@@ -1,0 +1,22 @@
+using JetBrains.Annotations;
+using LBoL.Core;
+using LBoL.Core.Units;
+
+namespace LBoL.EntityLib.Exhibits.Common;
+
+[UsedImplicitly]
+public sealed class BaochuanMoxing : Exhibit
+{
+	protected override void OnAdded(PlayerUnit player)
+	{
+		HandleGameRunEvent(GameRun.StationEntered, (StationEventArgs _) =>
+		{
+			GameRun.GainMoney(Value1, triggerVisual: true, new VisualSourceData
+			{
+				SourceType = VisualSourceType.Entity,
+				Source = this
+			});
+			NotifyActivating();
+		});
+	}
+}

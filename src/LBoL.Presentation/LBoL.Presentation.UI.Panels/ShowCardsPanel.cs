@@ -8,6 +8,7 @@ using LBoL.Core;
 using LBoL.Core.Battle.Interactions;
 using LBoL.Core.Cards;
 using LBoL.Presentation.UI.Dialogs;
+using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using UnityEngine;
 using UnityEngine.UI;
@@ -16,20 +17,37 @@ namespace LBoL.Presentation.UI.Panels;
 
 public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 {
-	[Range(0f, 10f)]
-	public int sampleCount;
+	private enum OrderStatus
+	{
+		Actual,
+		Index,
+		Type,
+		Rarity
+	}
 
 	[SerializeField]
 	private Button returnButton;
 
 	[SerializeField]
-	private DeckWidget deckWidget;
+	private DeckHolder deckHolder;
 
 	[SerializeField]
 	private Button topHideButton;
 
 	[SerializeField]
 	private Image portrait;
+
+	[SerializeField]
+	private CommonToggleWidget actualOrderToggle;
+
+	[SerializeField]
+	private CommonToggleWidget indexOrderToggle;
+
+	[SerializeField]
+	private CommonToggleWidget typeOrderToggle;
+
+	[SerializeField]
+	private CommonToggleWidget rarityOrderToggle;
 
 	[SerializeField]
 	private AssociationList<string, Sprite> characterPortraits;
@@ -51,21 +69,44 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 
 	public Card SelectedCard { get; private set; }
 
+	private ShowCardsPayload Payload { get; set; }
+
 	public void Awake()
 	{
 		returnButton.onClick.AddListener(CancelHide);
 		topHideButton.onClick.AddListener(CancelHide);
-		deckWidget.Init();
+		deckHolder.Clear();
 		_canvasGroup = GetComponent<CanvasGroup>();
+		actualOrderToggle.toggle.onValueChanged.AddListener((bool on) =>
+		{
+			CardOrder(on, OrderStatus.Actual);
+		});
+		indexOrderToggle.toggle.onValueChanged.AddListener((bool on) =>
+		{
+			CardOrder(on, OrderStatus.Index);
+		});
+		typeOrderToggle.toggle.onValueChanged.AddListener((bool on) =>
+		{
+			CardOrder(on, OrderStatus.Type);
+		});
+		rarityOrderToggle.toggle.onValueChanged.AddListener((bool on) =>
+		{
+			CardOrder(on, OrderStatus.Rarity);
+		});
+		SimpleTooltipSource.CreateWithGeneralKey(actualOrderToggle.gameObject, "Game.ActualOrder", "Game.ActualOrderExplain");
+		SimpleTooltipSource.CreateWithGeneralKey(indexOrderToggle.gameObject, "Game.IndexOrder", "Game.IndexOrderExplain");
+		SimpleTooltipSource.CreateWithGeneralKey(typeOrderToggle.gameObject, "Game.TypeOrder", "Game.TypeOrderExplain");
+		SimpleTooltipSource.CreateWithGeneralKey(rarityOrderToggle.gameObject, "Game.RarityOrder", "Game.RarityOrderExplain");
 	}
 
 	public override void OnLocaleChanged()
 	{
-		deckWidget.OnLocaleChanged();
+		deckHolder.OnLocaleChanged();
 	}
 
 	protected override void OnShowing(ShowCardsPayload payload)
 	{
+		Payload = payload;
 		IsCanceled = false;
 		int order = GameRun.Player.Config.Order;
 		if (order != _currentCharacterIndex)
@@ -74,46 +115,95 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 			portrait.sprite = characterPortraits[GameRun.Player.Config.Id];
 		}
 		portrait.rectTransform.DOLocalMoveX(-400f, 0.3f).From(-1400f).SetEase(Ease.OutCubic);
-		deckWidget.SetTitle(payload.Name, payload.Description);
-		foreach (Card card in payload.Cards)
+		deckHolder.SetTitle(payload.Name, payload.Description);
+		if (Payload.HideActualOrder)
 		{
-			CardWidget cardWidget = deckWidget.AddCardWidget(card);
-			switch (payload.ShowType)
-			{
-			case ShowCardsType.Upgrade:
-				cardWidget.gameObject.AddComponent<Button>().onClick.AddListener(() =>
-				{
-					UiManager.GetDialog<UpgradeCardDialog>().Show(new UpgradeCardContent
-					{
-						Card = card,
-						OnConfirm = () =>
-						{
-							SelectedCard = card;
-							Hide();
-						}
-					});
-				});
-				break;
-			case ShowCardsType.Delete:
-				cardWidget.gameObject.AddComponent<Button>().onClick.AddListener(() =>
-				{
-					SelectedCard = card;
-					Hide();
-				});
-				break;
-			default:
-				throw new ArgumentOutOfRangeException();
-			case ShowCardsType.None:
-				break;
-			}
+			SetCards(OrderStatus.Index);
+			indexOrderToggle.toggle.SetIsOnWithoutNotify(value: true);
+			actualOrderToggle.toggle.interactable = false;
+			actualOrderToggle.SetLock(interactable: false);
 		}
-		_ = payload.Cards.Count;
+		else
+		{
+			SetCards(OrderStatus.Actual);
+			actualOrderToggle.toggle.SetIsOnWithoutNotify(value: true);
+			actualOrderToggle.toggle.interactable = true;
+			actualOrderToggle.SetLock(interactable: true);
+		}
 		_canCancel = payload.CanCancel;
 		minimizedButton.SetActive(!payload.CanCancel);
 		_showType = payload.ShowType;
 		returnButton.gameObject.SetActive(_canCancel);
 		_canvasGroup.interactable = true;
 		UiManager.PushActionHandler(this);
+	}
+
+	private void SetCards(OrderStatus order, bool create = true)
+	{
+		if (Payload == null)
+		{
+			return;
+		}
+		List<Card> list = order switch
+		{
+			OrderStatus.Actual => Payload.Cards.ToList(), 
+			OrderStatus.Index => Payload.Cards.OrderBy((Card card2) => card2.Config.Index).ToList(), 
+			OrderStatus.Type => (from card2 in Payload.Cards
+				orderby card2.CardType, card2.Config.Index
+				select card2).ToList(), 
+			OrderStatus.Rarity => (from card2 in Payload.Cards
+				orderby card2.Config.Rarity, card2.Config.Index
+				select card2).ToList(), 
+			_ => throw new ArgumentOutOfRangeException("order", order, null), 
+		};
+		if (create)
+		{
+			deckHolder.Clear();
+			{
+				foreach (Card card in list)
+				{
+					CardWidget cardWidget = deckHolder.AddCardWidget(card);
+					switch (Payload.ShowType)
+					{
+					case ShowCardsType.Upgrade:
+						cardWidget.gameObject.AddComponent<Button>().onClick.AddListener(() =>
+						{
+							UiManager.GetDialog<UpgradeCardDialog>().Show(new UpgradeCardContent
+							{
+								Card = card,
+								OnConfirm = () =>
+								{
+									SelectedCard = card;
+									Hide();
+								}
+							});
+						});
+						break;
+					case ShowCardsType.Delete:
+						cardWidget.gameObject.AddComponent<Button>().onClick.AddListener(() =>
+						{
+							SelectedCard = card;
+							Hide();
+						});
+						break;
+					default:
+						throw new ArgumentOutOfRangeException();
+					case ShowCardsType.None:
+						break;
+					}
+				}
+				return;
+			}
+		}
+		deckHolder.SetOrder(list);
+	}
+
+	private void CardOrder(bool on, OrderStatus orderStatus)
+	{
+		if (on)
+		{
+			SetCards(orderStatus);
+		}
 	}
 
 	protected override void OnShown()
@@ -130,7 +220,7 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 
 	protected override void OnHided()
 	{
-		deckWidget.Clear();
+		deckHolder.Clear();
 	}
 
 	private void CancelHide()
@@ -184,7 +274,7 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 
 	public void RemoveCardsIfContains(IEnumerable<Card> cards)
 	{
-		deckWidget.RemoveCardsIfContains(cards);
+		deckHolder.RemoveCardsIfContains(cards);
 	}
 
 	protected override void OnEnterGameRun()
@@ -203,14 +293,14 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 	{
 		if (interaction.Description != null)
 		{
-			deckWidget.SetTitle("Game.Deck".Localize(), interaction.Description);
+			deckHolder.SetTitle("Game.Deck".Localize(), interaction.Description);
 		}
 		else
 		{
 			GameEntity source = interaction.Source;
 			if (source != null)
 			{
-				deckWidget.SetTitle("Game.Deck".Localize(), source.Name + ": " + source.Description);
+				deckHolder.SetTitle("Game.Deck".Localize(), source.Name + ": " + source.Description);
 			}
 		}
 		ShowCardsPayload showCardsPayload = new ShowCardsPayload
@@ -236,14 +326,14 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 	{
 		if (interaction.Description != null)
 		{
-			deckWidget.SetTitle("Game.Deck".Localize(), interaction.Description);
+			deckHolder.SetTitle("Game.Deck".Localize(), interaction.Description);
 		}
 		else
 		{
 			GameEntity source = interaction.Source;
 			if (source != null)
 			{
-				deckWidget.SetTitle("Game.Deck".Localize(), source.Name + ": " + source.Description);
+				deckHolder.SetTitle("Game.Deck".Localize(), source.Name + ": " + source.Description);
 			}
 		}
 		ShowCardsPayload showCardsPayload = new ShowCardsPayload

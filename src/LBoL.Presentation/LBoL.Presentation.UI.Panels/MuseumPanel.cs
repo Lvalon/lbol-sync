@@ -11,7 +11,6 @@ using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace LBoL.Presentation.UI.Panels;
@@ -48,14 +47,24 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		}
 	}
 
+	private enum OrderStatus
+	{
+		Index,
+		Rarity,
+		ManaAmountOrder
+	}
+
 	private const int CardsPerRow = 5;
 
 	[Header("分页栏引用")]
 	[SerializeField]
-	private Toggle cardsPanelToggle;
+	private CommonToggleWidget cardsTab;
 
 	[SerializeField]
-	private Toggle exhibitsPanelToggle;
+	private CommonToggleWidget exhibitsTab;
+
+	[SerializeField]
+	private CommonToggleWidget achievementTab;
 
 	[SerializeField]
 	private Button returnButton;
@@ -71,10 +80,19 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	private ScrollRect cardsFilterScrollRect;
 
 	[SerializeField]
-	private Toggle cardUpgradedFilter;
+	private CommonToggleWidget cardIndexToggle;
 
 	[SerializeField]
-	private Toggle cardStyleFilter;
+	private CommonToggleWidget cardRarityToggle;
+
+	[SerializeField]
+	private CommonToggleWidget cardManaToggle;
+
+	[SerializeField]
+	private CommonToggleWidget cardUpgradedToggle;
+
+	[SerializeField]
+	private CommonToggleWidget cardStyleToggle;
 
 	[SerializeField]
 	private RectTransform characterToggleLayout;
@@ -84,6 +102,18 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 
 	[SerializeField]
 	private TextMeshProUGUI cardCountText;
+
+	[SerializeField]
+	private AssociationList<ManaColor, Toggle> manaFilterList;
+
+	[SerializeField]
+	private AssociationList<CardType, Toggle> typeFilterList;
+
+	[SerializeField]
+	private AssociationList<string, Sprite> portraitList;
+
+	[SerializeField]
+	private AssociationList<Rarity, Sprite> boothList;
 
 	[Header("展品面板引用")]
 	[SerializeField]
@@ -122,35 +152,11 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	[SerializeField]
 	private MuseumExhibitTooltip museumExhibitTooltip;
 
-	[Header("敌人面板引用")]
-	[SerializeField]
-	private RectTransform enemiesRoot;
+	private const float EXHIBIT_WIDGET_SPACE_X = 470f;
 
-	[FormerlySerializedAs("exhibitwidgetSpaceX")]
-	[SerializeField]
-	private float exhibitWidgetSpaceX;
+	private const float EXHIBIT_WIDGET_SPACE_Y = 280f;
 
-	[FormerlySerializedAs("exhibitwidgetSpaceY")]
-	[SerializeField]
-	private float exhibitWidgetSpaceY;
-
-	[FormerlySerializedAs("exhibitwidgetRowMax")]
-	[SerializeField]
-	private int exhibitWidgetRowMax;
-
-	[FormerlySerializedAs("ManaFilterList")]
-	[SerializeField]
-	private AssociationList<ManaColor, Toggle> manaFilterList;
-
-	[FormerlySerializedAs("TypeFilterList")]
-	[SerializeField]
-	private AssociationList<CardType, Toggle> typeFilterList;
-
-	[SerializeField]
-	private AssociationList<string, Sprite> portraitList;
-
-	[SerializeField]
-	private AssociationList<Rarity, Sprite> boothList;
+	private const int EXHIBIT_WIDGET_ROW_MAX = 5;
 
 	private readonly Dictionary<string, Toggle> _characterFilterList = new Dictionary<string, Toggle>();
 
@@ -164,49 +170,11 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 
 	private const string NEUTRAL_CHARACTER = "Neutral";
 
-	private bool _initialization;
+	private bool _initialized;
 
 	private CanvasGroup _canvasGroup;
 
-	public bool Initialization()
-	{
-		if (Singleton<GameMaster>.Instance.CurrentProfile == null)
-		{
-			return false;
-		}
-		if (!_initialization)
-		{
-			IEnumerable<Type> enumerable = SortCardByMana().Intersect(SortCardByType()).Intersect(SortCardByCharacter());
-			List<Card> list = new List<Card>();
-			int num = 0;
-			foreach (Type item in enumerable)
-			{
-				Card card = Library.CreateCard(item);
-				if (!card.Config.IsDebug)
-				{
-					if (IsCardLocked(card.Id) || !IsCardRevealed(card.Id))
-					{
-						num++;
-					}
-					if (card.CanUpgrade)
-					{
-						list.Add(Library.CreateCard(item, cardUpgradedFilter.isOn));
-					}
-					else
-					{
-						list.Add(card);
-					}
-				}
-			}
-			SortCardOrder(list);
-			cardsScrollRect.ReloadData(new CardsRows(5, list));
-			_lastCardData = list;
-			_lastCardLockCount = num;
-			_initialization = true;
-			return true;
-		}
-		return false;
-	}
+	private static OrderStatus _orderStatus;
 
 	public void Awake()
 	{
@@ -222,10 +190,6 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			toggle.GetComponent<CharacterToggleWidget>().SetCharacter(item2.Name, portraitList[config.Id], config.IsSelectable);
 		}
 		characterToggleTemplate.transform.SetAsLastSibling();
-		GridLayoutGroup component = characterToggleLayout.GetComponent<GridLayoutGroup>();
-		float x = component.cellSize.x;
-		float num = component.cellSize.y + component.spacing.y;
-		characterToggleLayout.sizeDelta = new Vector2(x, num * (float)(PlayerUnitConfig.AllConfig().Count + 1));
 		List<(Type, ExhibitConfig)> source = (from entry in Library.EnumerateExhibitTypes()
 			orderby entry.config.Index
 			select entry).ToList();
@@ -254,14 +218,66 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			}
 			_exhibitWidgetDic.Add(i, list2);
 		}
-		SimpleTooltipSource.CreateWithGeneralKey(cardStyleFilter.gameObject, "Museum.CardStyleFilter", "Museum.CardStyleTooltip");
+		SimpleTooltipSource.CreateWithGeneralKey(cardStyleToggle.gameObject, "Museum.CardStyleFilter", "Museum.CardStyleTooltip");
 		_canvasGroup = GetComponent<CanvasGroup>();
 	}
 
-	private void Start()
+	public bool Initialization()
 	{
-		cardsPanelToggle.onValueChanged.AddListener(UI_ShowCards);
-		exhibitsPanelToggle.onValueChanged.AddListener(UI_ShowExhibits);
+		if (Singleton<GameMaster>.Instance.CurrentProfile == null || _initialized)
+		{
+			return false;
+		}
+		IEnumerable<Type> enumerable = FilterCardByMana().Intersect(FilterCardByType()).Intersect(FilterCardByCharacter());
+		List<Card> list = new List<Card>();
+		int num = 0;
+		foreach (Type item in enumerable)
+		{
+			Card card = Library.CreateCard(item);
+			if (card.Config.DebugLevel <= 1)
+			{
+				if (IsCardLocked(card.Id) || !IsCardRevealed(card))
+				{
+					num++;
+				}
+				if (card.CanUpgrade)
+				{
+					list.Add(Library.CreateCard(item, cardUpgradedToggle.toggle.isOn));
+				}
+				else
+				{
+					list.Add(card);
+				}
+			}
+		}
+		list = SortCards(list);
+		cardsScrollRect.ReloadData(new CardsRows(5, list));
+		_lastCardData = list;
+		_lastCardLockCount = num;
+		cardsTab.toggle.onValueChanged.AddListener(CardTabToggle);
+		exhibitsTab.toggle.onValueChanged.AddListener(ExhibitTabToggle);
+		cardUpgradedToggle.toggle.onValueChanged.AddListener((bool on) =>
+		{
+			RefreshCards();
+		});
+		cardStyleToggle.toggle.onValueChanged.AddListener((bool on) =>
+		{
+			RefreshCards();
+		});
+		cardIndexToggle.toggle.onValueChanged.AddListener((bool on) =>
+		{
+			CardOrder(on, OrderStatus.Index);
+		});
+		cardRarityToggle.toggle.onValueChanged.AddListener((bool on) =>
+		{
+			CardOrder(on, OrderStatus.Rarity);
+		});
+		cardManaToggle.toggle.onValueChanged.AddListener((bool on) =>
+		{
+			CardOrder(on, OrderStatus.ManaAmountOrder);
+		});
+		_initialized = true;
+		return true;
 	}
 
 	public override void OnLocaleChanged()
@@ -281,13 +297,13 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			PlayerUnit playerUnit = Library.CreatePlayerUnit(characterFilter.Key);
 			characterFilter.Value.GetComponent<CharacterToggleWidget>().SetCharacter(playerUnit.Name, portraitList[characterFilter.Key], playerUnit.Config.IsSelectable);
 		}
-		_initialization = false;
+		_initialized = false;
 		Initialization();
 	}
 
 	private void SetExhibitWidgetPositionAnim()
 	{
-		int num = exhibitWidgetRowMax * 2 - 1;
+		int num = 9;
 		float num2 = -100f;
 		float num3 = 0f;
 		foreach (var (num5, list2) in _exhibitWidgetDic)
@@ -303,10 +319,10 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			{
 				int num6 = i / num;
 				int num7 = i % num;
-				float num8 = ((num7 / 5 >= 1) ? (exhibitWidgetSpaceX * (0.5f + (float)(num7 % 5))) : (exhibitWidgetSpaceX * (float)num7));
+				float num8 = ((num7 / 5 >= 1) ? (470f * (0.5f + (float)(num7 % 5))) : (470f * (float)num7));
 				num8 += 100f;
-				float num9 = ((num7 / 5 >= 1) ? exhibitWidgetSpaceY : 0f);
-				num3 = (float)(-2 * num6) * exhibitWidgetSpaceY - num9 + num2;
+				float num9 = ((num7 / 5 >= 1) ? 280f : 0f);
+				num3 = (float)(-2 * num6) * 280f - num9 + num2;
 				list2[i].GetComponent<CanvasGroup>().alpha = 1f;
 				list2[i].GetComponent<RectTransform>().anchoredPosition = new Vector2(num8, num3);
 			}
@@ -368,12 +384,13 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		{
 			typeFilter.Value.SetIsOnWithoutNotify(value: true);
 		}
-		cardUpgradedFilter.SetIsOnWithoutNotify(value: false);
-		cardStyleFilter.SetIsOnWithoutNotify(value: false);
+		cardUpgradedToggle.toggle.SetIsOnWithoutNotify(value: false);
+		cardStyleToggle.toggle.SetIsOnWithoutNotify(value: false);
+		cardIndexToggle.toggle.SetIsOnWithoutNotify(value: true);
 		cardsScrollRect.scrollRect.normalizedPosition = Vector2.one;
 		cardsScrollRect.OnValueChangedListener(Vector2.one);
 		cardsFilterScrollRect.normalizedPosition = Vector2.one;
-		SortCardByFilter();
+		RefreshCards();
 	}
 
 	public void ResetExhibitTab()
@@ -383,23 +400,23 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		exhibitScrollRect.normalizedPosition = Vector2.one;
 	}
 
-	public void SortCardByFilter()
+	public void RefreshCards()
 	{
-		IEnumerable<Type> enumerable = SortCardByMana().Intersect(SortCardByType()).Intersect(SortCardByCharacter());
+		IEnumerable<Type> enumerable = FilterCardByMana().Intersect(FilterCardByType()).Intersect(FilterCardByCharacter());
 		List<Card> list = new List<Card>();
 		int num = 0;
 		foreach (Type item in enumerable)
 		{
 			Card card = Library.CreateCard(item);
-			if (!card.Config.IsDebug && (!cardStyleFilter.isOn || card.Config.SubIllustrator.Count != 0))
+			if (card.Config.DebugLevel <= 1 && (!cardStyleToggle.toggle.isOn || card.Config.SubIllustrator.Count != 0))
 			{
-				if (IsCardLocked(card.Id) || !IsCardRevealed(card.Id))
+				if (IsCardLocked(card.Id) || !IsCardRevealed(card))
 				{
 					num++;
 				}
 				if (card.CanUpgrade)
 				{
-					list.Add(Library.CreateCard(item, cardUpgradedFilter.isOn));
+					list.Add(Library.CreateCard(item, cardUpgradedToggle.toggle.isOn));
 				}
 				else
 				{
@@ -407,13 +424,13 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 				}
 			}
 		}
-		SortCardOrder(list);
+		list = SortCards(list);
 		bool flag = false;
 		if (num != _lastCardLockCount && _lastCardLockCount != -1)
 		{
 			flag = true;
 		}
-		else if (_lastCardData.Count() == list.Count)
+		else if (_lastCardData.Count == list.Count)
 		{
 			for (int i = 0; i < _lastCardData.Count; i++)
 			{
@@ -436,12 +453,31 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		cardCountText.text = "Museum.UnlockAndReveal".Localize() + $" {list.Count - num}/{list.Count}";
 	}
 
-	private void SortCardOrder(List<Card> cards)
+	private static List<Card> SortCards(IEnumerable<Card> cards)
 	{
-		cards.Sort(CompareMuseumCard);
+		return _orderStatus switch
+		{
+			OrderStatus.Index => cards.OrderBy((Card card) => card.Config.Index).ToList(), 
+			OrderStatus.Rarity => (from card in cards
+				orderby card.Config.Rarity, card.Config.Index
+				select card).ToList(), 
+			OrderStatus.ManaAmountOrder => (from card in cards
+				orderby card.IsForbidden, card.Config.IsXCost, card.Cost.Amount, card.Config.Index
+				select card).ToList(), 
+			_ => throw new ArgumentOutOfRangeException(), 
+		};
 	}
 
-	private List<Type> SortCardByCharacter()
+	private void CardOrder(bool on, OrderStatus orderStatus)
+	{
+		if (on)
+		{
+			_orderStatus = orderStatus;
+			RefreshCards();
+		}
+	}
+
+	private IEnumerable<Type> FilterCardByCharacter()
 	{
 		List<Type> list = new List<Type>();
 		string[] array = (from kv in _characterFilterList
@@ -465,7 +501,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		return list;
 	}
 
-	private List<Type> SortCardByMana()
+	private IEnumerable<Type> FilterCardByMana()
 	{
 		List<Type> list = new List<Type>();
 		ManaColor[] array = (from kv in manaFilterList
@@ -497,7 +533,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		return list;
 	}
 
-	private List<Type> SortCardByType()
+	private IEnumerable<Type> FilterCardByType()
 	{
 		List<Type> list = new List<Type>();
 		CardType[] array = (from kv in typeFilterList
@@ -517,12 +553,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		return list;
 	}
 
-	private int CompareMuseumCard(Card a, Card b)
-	{
-		return a.Config.Index.CompareTo(b.Config.Index);
-	}
-
-	private void HideTabRoot(GameObject root)
+	private static void HideTabRoot(GameObject root)
 	{
 		if (root.activeSelf)
 		{
@@ -533,7 +564,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		}
 	}
 
-	private void ShowTabRoot(GameObject root)
+	private static void ShowTabRoot(GameObject root)
 	{
 		root.SetActive(value: true);
 		root.GetComponent<CanvasGroup>().DOFade(1f, 0.2f).From(0f);
@@ -541,10 +572,8 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 
 	protected override void OnShowing()
 	{
-		base.OnShowing();
-		exhibitsPanelToggle.SetIsOnWithoutNotify(value: false);
-		cardsPanelToggle.SetIsOnWithoutNotify(value: true);
-		UI_ShowCards();
+		cardsTab.toggle.SetIsOnWithoutNotify(value: true);
+		CardTabToggle(on: true);
 		cardsScrollRect.ShowWithDelay();
 		SetExhibitWidgetPositionAnim();
 		GameMaster.PlatformHandler.SetMainMenuInfo(MainMenuStatus.Museum);
@@ -564,22 +593,19 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		returnButton.onClick.Invoke();
 	}
 
-	public void UI_ShowCards(bool active = true)
+	private void CardTabToggle(bool on)
 	{
-		if (active)
+		if (on && !cardsRoot.gameObject.activeSelf)
 		{
+			ShowTabRoot(cardsRoot.gameObject);
+			HideTabRoot(exhibitsRoot.gameObject);
 			ResetCardTab();
-			if (!cardsRoot.gameObject.activeSelf)
-			{
-				HideTabRoot(exhibitsRoot.gameObject);
-				ShowTabRoot(cardsRoot.gameObject);
-			}
 		}
 	}
 
-	public void UI_ShowExhibits(bool active = true)
+	private void ExhibitTabToggle(bool on)
 	{
-		if (active && !exhibitsRoot.gameObject.activeSelf)
+		if (on && !exhibitsRoot.gameObject.activeSelf)
 		{
 			HideTabRoot(cardsRoot.gameObject);
 			ShowTabRoot(exhibitsRoot.gameObject);
@@ -588,26 +614,16 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		}
 	}
 
-	public void UI_ShowEnemies()
-	{
-		if (!enemiesRoot.gameObject.activeSelf)
-		{
-			HideTabRoot(cardsRoot.gameObject);
-			HideTabRoot(exhibitsRoot.gameObject);
-			ShowTabRoot(enemiesRoot.gameObject);
-		}
-	}
-
 	public static bool IsCardLocked(string cardId)
 	{
 		return ExpHelper.GetCardUnlockLevel(cardId) > Singleton<GameMaster>.Instance.CurrentProfileLevel;
 	}
 
-	public static bool IsCardRevealed(string cardId)
+	public static bool IsCardRevealed(Card card)
 	{
-		if (CardConfig.FromId(cardId).Revealable)
+		if (card.Config.Revealable && card.Config.DebugLevel <= 0)
 		{
-			return Singleton<GameMaster>.Instance.CurrentProfile.CardsRevealed.Contains(cardId);
+			return Singleton<GameMaster>.Instance.CurrentProfile.CardsRevealed.Contains(card.Id);
 		}
 		return true;
 	}

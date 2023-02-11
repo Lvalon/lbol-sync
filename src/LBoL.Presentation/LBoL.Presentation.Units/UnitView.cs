@@ -662,7 +662,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			ShootStartActs(gun, ShootStatus.Direct);
 			_gunInShooting = GunManager.GunShoot(gun);
 			ShootEndActs(_gunInShooting, instant: false);
-			yield return StartCoroutine(WaitForShootEnd(_gunInShooting.ShootEnd));
+			yield return StartCoroutine(WaitForShowEnd(_gunInShooting.ShootEnd));
 			ShowEndActs();
 		}
 		else
@@ -697,7 +697,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			{
 				_complexFirstGun = _gunInShooting;
 			}
-			yield return StartCoroutine(WaitForShootEnd(_gunInShooting.ShootEnd));
+			yield return StartCoroutine(WaitForShowEnd(_gunInShooting.ShootEnd));
 		}
 		else
 		{
@@ -745,11 +745,13 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		throw new InvalidOperationException("ComplexForceEnd called in wrong ShootType.");
 	}
 
-	private IEnumerator WaitForShootEnd(float shootEnd)
+	private IEnumerator WaitForShowEnd(float shootEnd)
 	{
 		float shootMinTime = Mathf.Max(shootEnd, 0.1f);
 		ShootTimeSwitch(on: true);
-		yield return new WaitUntil(() => (_shootTime > shootMinTime && _gunInShooting.LastWaveHitFlag) || _shootTime > 5f);
+		yield return new WaitUntil(() => _gunInShooting.LastWaveHitFlag || _shootTime > 5f);
+		GameDirector.OnPresentation();
+		yield return new WaitUntil(() => _shootTime > shootMinTime || _shootTime > 5f);
 		ShootTimeSwitch(on: false);
 	}
 
@@ -2172,11 +2174,11 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		}
 	}
 
-	public void ShowMovePopup(string moveName)
+	public void ShowMovePopup(string moveName, bool closeMoveName)
 	{
 		if ((bool)_infoWidget)
 		{
-			_infoWidget.ShowMovePopup(moveName);
+			_infoWidget.ShowMovePopup(moveName, closeMoveName);
 		}
 	}
 

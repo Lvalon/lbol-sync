@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
+using JetBrains.Annotations;
 using LBoL.Base.Extensions;
 using LBoL.ConfigData;
 using LBoL.Core;
@@ -13,7 +14,8 @@ namespace LBoL.Presentation.UI.Panels;
 
 public class ComplexRulesPanel : UiPanel, IInputActionHandler
 {
-	private struct StringTableEntry
+	[UsedImplicitly]
+	private sealed class StringTableEntry
 	{
 		public string Name;
 
@@ -56,6 +58,10 @@ public class ComplexRulesPanel : UiPanel, IInputActionHandler
 	public override async UniTask CustomLocalizationAsync()
 	{
 		_stringTable = await Localization.LoadFileAsync<StringTableEntry>("Rule");
+		foreach (StringTableEntry value in _stringTable.Values)
+		{
+			value.Description = StringDecorator.Decorate(value.Description);
+		}
 	}
 
 	public override void OnLocaleChanged()
@@ -102,31 +108,42 @@ public class ComplexRulesPanel : UiPanel, IInputActionHandler
 		{
 			GameObject gameObject = Object.Instantiate(titleTemplate, titleRoot);
 			gameObject.SetActive(value: true);
-			_stringTable.TryGetValue(config.Id, out var entry);
-			gameObject.GetComponentInChildren<TextMeshProUGUI>().text = entry.Name;
+			_stringTable.TryGetValue(config.Id, out var value);
+			gameObject.GetComponentInChildren<TextMeshProUGUI>().text = ((value != null) ? value.Name : "");
 			gameObject.GetComponent<Button>().onClick.AddListener(() =>
 			{
-				descriptionText.text = entry.Description;
-				_entityList.Clear();
-				entityContent.DestroyChildren();
-				foreach (string cardId in config.CardIds)
-				{
-					CardWidget cardWidget = Object.Instantiate(cardTemplate, entityContent);
-					cardWidget.Card = Library.CreateCard(cardId);
-					cardWidget.GetComponent<ShowingCard>().SetScale(1f, 1.2f);
-					cardWidget.gameObject.SetActive(value: true);
-					_entityList.Add(cardWidget.gameObject);
-				}
-				foreach (string exhibitId in config.ExhibitIds)
-				{
-					MuseumExhibitWidget museumExhibitWidget = Object.Instantiate(exhibitTemplate, entityContent);
-					museumExhibitWidget.Exhibit = Library.CreateExhibit(exhibitId);
-					museumExhibitWidget.gameObject.SetActive(value: true);
-					_entityList.Add(museumExhibitWidget.gameObject);
-				}
-				SetContentSize();
+				SetDescription(config);
 			});
 		}
+		RuleConfig ruleConfig = RuleConfig.FromId("General");
+		if (ruleConfig != null)
+		{
+			SetDescription(ruleConfig);
+		}
+	}
+
+	private void SetDescription(RuleConfig ruleConfig)
+	{
+		_stringTable.TryGetValue(ruleConfig.Id, out var value);
+		descriptionText.text = ((value != null) ? value.Description : "");
+		_entityList.Clear();
+		entityContent.DestroyChildren();
+		foreach (string cardId in ruleConfig.CardIds)
+		{
+			CardWidget cardWidget = Object.Instantiate(cardTemplate, entityContent);
+			cardWidget.Card = Library.CreateCard(cardId);
+			cardWidget.GetComponent<ShowingCard>().SetScale(1f, 1.2f);
+			cardWidget.gameObject.SetActive(value: true);
+			_entityList.Add(cardWidget.gameObject);
+		}
+		foreach (string exhibitId in ruleConfig.ExhibitIds)
+		{
+			MuseumExhibitWidget museumExhibitWidget = Object.Instantiate(exhibitTemplate, entityContent);
+			museumExhibitWidget.Exhibit = Library.CreateExhibit(exhibitId);
+			museumExhibitWidget.gameObject.SetActive(value: true);
+			_entityList.Add(museumExhibitWidget.gameObject);
+		}
+		SetContentSize();
 	}
 
 	private void SetContentSize()

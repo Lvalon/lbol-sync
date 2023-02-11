@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
+using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
@@ -15,14 +16,14 @@ public sealed class ExilePotion : Card
 {
 	public override Interaction Precondition()
 	{
-		List<Card> list = (from card in Battle.EnumerateAllCardsButExile()
+		List<Card> list = (IsUpgraded ? (from card in Battle.HandZone.Concat(Battle.DrawZoneIndexOrder).Concat(Battle.DiscardZone)
 			where card != this
-			select card).ToList();
-		if (list.Count <= 0)
+			select card).ToList() : Battle.HandZone.Where((Card card) => card != this).ToList());
+		if (!list.Empty())
 		{
-			return null;
+			return new SelectCardInteraction(0, Value1, list);
 		}
-		return new SelectCardInteraction(0, Value1, list);
+		return null;
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)

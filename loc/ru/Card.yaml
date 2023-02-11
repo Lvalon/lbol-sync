@@ -1,36 +1,33 @@
 ReimuAttackW:
-  Description: Наносит {Damage} урона.
-  Name: Выстрел амулетами
-  FlavorText: Можно стрелять с закрытыми глазами.
+  Description: Наносит {Damage} урона.
+  Name: Метание талисманов
 ReimuAttackR:
-  Name: Хакурейский амулет
+  Name: Хакурейский талисман
   Description: Наносит {Damage} урона.
 ReimuBlockW:
-  Description: Даёт {Block} |Защиты|.
-  Name: Защита от даммаку
-  FlavorText: Не входить без разрешения!
+  Description: Даёт {Block} |Защиты|.
+  Name: Даммаку-щит
 ReimuBlockR:
-  Description: Даёт {Block}  |Защиты|.
-  Name: Уничтожение даммаку
-  FlavorText: Спаситель может остановить пулю взмахом руки
+  Description: Даёт {Block} |Защиты|.
+  Name: Истребление даммаку
 YaoguaiBuster:
-  Description: Наносит {Damage} урона {Value1} раза.
-  Name: Ёкай бастер
+  Description: Наносит {Damage} урона {Value1} {Value1:plural one='раз' few='раза'
+    many='раз' other='раза'}.
+  Name: Истребитель ёкаев
 DoubleJiejie:
-  UpgradedDescription: "Наносит {Damage} урона.\nЕсли у {PlayerName} есть |Барьер|\
+  UpgradedDescription: "Наносит {Damage} урона.\nЕсли у {PlayerName:g} есть |Барьер|\
     \ или |Защита|, вместо этого наносит {Damage} урона дважды."
   Description: "Наносит {Damage} урона.\nЕсли у {PlayerName:g} есть |Барьер|, вместо\
     \ этого наносит {Damage} урона дважды."
   Name: Двухуровневый барьер
 Fengmozhen:
-  Description: Наносит {Damage} урона.
-  Name: Игла убеждения
-  FlavorText: Шедевр от Когасы Татары
+  Description: Наносит {Damage} урона.
+  Name: Очищающие иглы
 Shenyuzha:
-  Description: Даёт {Block} |Защиты|.
-  Name: Талисман Ауры Ками
+  Description: Даёт {Block} |Защиты|.
+  Name: Талисман божественной ауры
 YinyangCard:
-  Name: Сфера Инь-Янь
+  Name: Сфера Инь-ян
   Description: "Наносит {Damage} урона.\nДаёт {Shield} |Барьера|."
 LingfuHuti:
   Description: "Даёт {Block} |Защиты|.\nДобавляет |Талисман Ауры Ками| в руку."
@@ -79,7 +76,7 @@ WunvKongwu:
 ShengtianKick:
   Description: "Возьмите {Value1:plural one='% карту' other='% карты'}.\nДаёт {Value2}\
     \ |Временной Огневой Мощи|."
-  Name: Восходящий пинок
+  Name: Восходящий удар ногой
 ShensheRichang:
   Description: "Восполняет {Value1} здоровья.\nПреобразует всю |Защиту| {PlayerName:g}\
     \ в |Барьер|."
@@ -529,13 +526,6 @@ PerfectServant:
     \ В начале следующего хода {PlayerName} возьмёт {Value1:plural one='% дополнительную\
     \ карту' other='% дополнительные карты'} и получит {Mana}."
   Name: Идеальная служанка
-  UpgradedDescription: "|За каждую затраченную этой картой <sprite=\"ManaSprite\"\
-    \ name=\"W\"><sprite=\"ManaSprite\" name=\"W\">:| В начале хода {PlayerName:g}\
-    \ стоимость каждой карты в руке |временно понижается| на {Value1:plural one='%\
-    \ случайную ману' other='% случайные маны'}.\n|За каждую затраченную этой картой\
-    \ <sprite=\"ManaSprite\" name=\"U\">:| В начале следующего хода {PlayerName} возьмёт\
-    \ {Value1:plural one='% дополнительную карту' other='% дополнительные карты'}\
-    \ и получит {Mana}."
 EvilMaid:
   Description: "Отнимает {Value1} здоровья.\nВо время следующего хода {PlayerName:g}\
     \ все |Атаки| наносят двойной урон."
@@ -737,7 +727,7 @@ FanzhuanChongdong:
 Misfortune:
   Description: '|Пока находиться в руке:| В конце хода {PlayerName} теряет {Value1}
     здоровья за каждые 100 <sprite="Point" name="Gold"> в кармане.'
-  Name: Несчастье
+  Name: Плохие приметы
 YuyukoMisfortune:
   Description: '|Пока находиться в руке:| Отнимает {Value1} здоровья, когда {PlayerName}
     разыгрывает карту.'
@@ -1109,8 +1099,8 @@ FangxiangHeal:
     \ сброса. Восполните {Value2} здоровья за каждую |Изгнанную| таким способом карту."
   Name: Сожрать желания
 FlanPlayAlone:
-  Description: "Даёт {Block} |Защиты|.\nДаёт {Value1} |Временной Огневой Мощи|.\n\
-    Сбросьте все карты с руки кроме |Атак|."
+  Description: "Даёт {Value1} |Временной Огневой Мощи|.\nСбросьте все карты с руки\
+    \ кроме |Атак|."
   Name: Игра в одиночку
 HekaHellRain:
   Description: В конце хода {PlayerName:g}, наносит {Value1} урона всем врагам за
@@ -1576,3 +1566,14 @@ CoolBreeze:
     \ наносит на {Value1} больше урона."
 MorphBird:
   Description: Даёт {Value1} |Уворота|.
+ReimuFestival:
+  Name: Вечное пиршество
+  Description: '{PlayerName} получает {Value1} |Временной огневой мощи| в начале своего
+    хода.'
+Psychedelic:
+  Description: В конце своего хода {PlayerName} теряет {Value1} здоровья и получает
+    {Value2} <sprite="Point" name="Power">.
+  Name: Психодел
+FangxiangAttack:
+  Description: Если цель находится под действием |Яда|, нанести {Damage} урона. Иначе,
+    наложить на цель {Value1} |Яда|.

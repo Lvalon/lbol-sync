@@ -49,7 +49,7 @@ public abstract class PurifierOrigin : Drone
 		switch (Next)
 		{
 		case MoveType.Shoot:
-			yield return AttackMove(GetMove(0), Gun1, Damage1);
+			yield return AttackMove(GetMove(0), Gun1, Damage1, 2);
 			break;
 		case MoveType.Defend:
 			yield return DefendMove(this, GetMove(1), Defend, Defend);

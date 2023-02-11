@@ -136,22 +136,26 @@ public class EffectWidget : MonoBehaviour
 		ParticleSystemElement[] array = particleSystemElements;
 		foreach (ParticleSystemElement particleSystemElement in array)
 		{
-			if (particleSystemElement.changeColor)
+			if (!particleSystemElement.changeColor)
 			{
-				ParticleSystem particleSystem = particleSystemElement.particleSystem;
-				ParticleSystem.MainModule main = particleSystem.main;
-				switch (main.startColor.mode)
-				{
-				case ParticleSystemGradientMode.Color:
-					main.startColor = ReplaceHue(main.startColor.color, hue, isDecolor);
-					break;
-				case ParticleSystemGradientMode.Gradient:
-					main.startColor = ReplaceHue(main.startColor.gradient, hue, isDecolor);
-					break;
-				default:
-					Debug.LogWarning($"Changing color of type {main.startColor.mode} not supported");
-					break;
-				}
+				continue;
+			}
+			ParticleSystem particleSystem = particleSystemElement.particleSystem;
+			ParticleSystem.MainModule main = particleSystem.main;
+			switch (main.startColor.mode)
+			{
+			case ParticleSystemGradientMode.Color:
+				main.startColor = ReplaceHue(main.startColor.color, hue, isDecolor);
+				break;
+			case ParticleSystemGradientMode.Gradient:
+				main.startColor = ReplaceHue(main.startColor.gradient, hue, isDecolor);
+				break;
+			default:
+				Debug.LogWarning($"Changing color of type {main.startColor.mode} not supported");
+				break;
+			}
+			if (particleSystem.colorOverLifetime.enabled)
+			{
 				ParticleSystem.ColorOverLifetimeModule colorOverLifetime = particleSystem.colorOverLifetime;
 				switch (colorOverLifetime.color.mode)
 				{
@@ -162,7 +166,7 @@ public class EffectWidget : MonoBehaviour
 					colorOverLifetime.color = ReplaceHue(colorOverLifetime.color.gradient, hue, isDecolor);
 					break;
 				default:
-					Debug.LogWarning($"Changing color of type {colorOverLifetime.color.mode} not supported");
+					Debug.LogWarning("particleSystemElements" + $"Changing color of type {colorOverLifetime.color.mode} not supported");
 					break;
 				}
 			}

@@ -11,6 +11,8 @@ namespace LBoL.EntityLib.EnemyUnits.Character;
 [UsedImplicitly]
 public sealed class Star : LightFairy
 {
+	protected override int AttackTimes => 2;
+
 	protected override IEnumerable<BattleAction> LightActions()
 	{
 		yield return new EnemyMoveAction(this, LightMove);

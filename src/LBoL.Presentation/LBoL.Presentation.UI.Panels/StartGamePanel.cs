@@ -16,6 +16,7 @@ using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 using Yarn;
 
@@ -97,8 +98,9 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 	[SerializeField]
 	private GameObject characterHintRoot;
 
+	[FormerlySerializedAs("deckWidget")]
 	[SerializeField]
-	private DeckWidget deckWidget;
+	private DeckHolder deckHolder;
 
 	[SerializeField]
 	private Button deckReturnButton;
@@ -321,7 +323,7 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 			});
 			startSetupWidget.DeckButton.onClick.AddListener(() =>
 			{
-				deckWidget.Clear();
+				deckHolder.Clear();
 				switch (index)
 				{
 				case 0:
@@ -329,10 +331,10 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 					foreach (string item2 in _player.Config.DeckA)
 					{
 						Card card2 = LBoL.Core.Library.CreateCard(item2);
-						deckWidget.AddCardWidget(card2);
+						deckHolder.AddCardWidget(card2);
 					}
 					string t2 = _player.ShortName + "Game.Deck".Localize() + "A";
-					deckWidget.SetTitle(t2, "Cards.Show".Localize());
+					deckHolder.SetTitle(t2, "Cards.Show".Localize());
 					break;
 				}
 				case 1:
@@ -340,17 +342,17 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 					foreach (string item3 in _player.Config.DeckB)
 					{
 						Card card = LBoL.Core.Library.CreateCard(item3);
-						deckWidget.AddCardWidget(card);
+						deckHolder.AddCardWidget(card);
 					}
 					string t = _player.ShortName + "Game.Deck".Localize() + "B";
-					deckWidget.SetTitle(t, "Cards.Show".Localize());
+					deckHolder.SetTitle(t, "Cards.Show".Localize());
 					break;
 				}
 				}
-				CanvasGroup component = deckWidget.GetComponent<CanvasGroup>();
+				CanvasGroup component = deckHolder.GetComponent<CanvasGroup>();
 				component.DOKill();
 				component.DOFade(1f, 0.4f).From(0f).SetUpdate(isIndependentUpdate: true);
-				deckWidget.gameObject.SetActive(value: true);
+				deckHolder.gameObject.SetActive(value: true);
 				deckReturnButton.interactable = true;
 			});
 		}
@@ -415,12 +417,12 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		deckReturnButton.onClick.AddListener(() =>
 		{
 			deckReturnButton.interactable = false;
-			CanvasGroup component = deckWidget.GetComponent<CanvasGroup>();
+			CanvasGroup component = deckHolder.GetComponent<CanvasGroup>();
 			component.DOKill();
 			TweenerCore<float, float, FloatOptions> tweenerCore = component.DOFade(0f, 0.4f).SetUpdate(isIndependentUpdate: true).From(1f);
 			tweenerCore.onComplete = (TweenCallback)Delegate.Combine(tweenerCore.onComplete, (TweenCallback)(() =>
 			{
-				deckWidget.gameObject.SetActive(value: false);
+				deckHolder.gameObject.SetActive(value: false);
 			}));
 		});
 		reviewCharacterButton.onClick.AddListener(() =>
@@ -644,7 +646,7 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		{
 			seedCancelButton.onClick.Invoke();
 		}
-		else if (deckWidget.gameObject.activeSelf)
+		else if (deckHolder.gameObject.activeSelf)
 		{
 			deckReturnButton.onClick.Invoke();
 		}
@@ -960,7 +962,7 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 			{
 				puzzleToggleWidget.SetEnd();
 			}
-			puzzleToggleWidget.Init(PuzzleFlags.AllPuzzleFlags[i]);
+			puzzleToggleWidget.SetPuzzle(PuzzleFlags.AllPuzzleFlags[i]);
 			puzzleToggleWidget.Toggle.isOn = false;
 			puzzleToggleWidget.Toggle.onValueChanged.AddListener((bool on) =>
 			{

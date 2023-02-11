@@ -9,7 +9,7 @@ using LBoL.Core.Cards;
 using LBoL.Core.GapOptions;
 using LBoL.Core.Randoms;
 using LBoL.Core.Stations;
-using LBoL.EntityLib.Exhibits.Rare;
+using LBoL.EntityLib.Exhibits.Common;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
 using UnityEngine;
@@ -249,8 +249,8 @@ public class GapOptionsPanel : UiPanel<GapStation>
 
 	private void GetRareCard()
 	{
-		Card[] cards = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), 1);
-		GameRun.AddDeckCards(cards);
+		Card card = GameRun.RollCard(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot));
+		GameRun.AddDeckCard(card);
 		SelectedAndHide();
 	}
 

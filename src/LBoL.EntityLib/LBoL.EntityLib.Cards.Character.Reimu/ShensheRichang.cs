@@ -13,7 +13,7 @@ public sealed class ShensheRichang : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return new HealAction(Battle.Player, Battle.Player, Value1);
+		yield return HealAction(Value1);
 		int block = Battle.Player.Block;
 		if (block > 0)
 		{

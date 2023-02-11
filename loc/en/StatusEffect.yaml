@@ -2,76 +2,76 @@ TempFirepower:
   Name: Temporary Firepower
   Description: |-
     Until end of turn, gain {Level} |Firepower|.
-    (|Firepower| increases damage dealt with attacks.)
+    |Firepower| increases damage dealt with attacks.
   Brief: |-
     |Firepower| increased until end of turn.
-    (|Firepower| increases damage dealt with attacks.)
+    |Firepower| increases damage dealt with attacks.
 
 Firepower:
   Name: Firepower
   Description: |-
     Gain {Level} |Firepower|.
-    (|Firepower| increases damage dealt with attacks.)
+    |Firepower| increases damage dealt with attacks.
   Brief: |-
     Gain increased |Firepower|.
-    (|Firepower| increases damage dealt with attacks.)
+    |Firepower| increases damage dealt with attacks.
 
 TempFirepowerNegative:
   Name: Temporary Firepower Down
   Description: |-
     Until end of turn, lose {Level} |Firepower|.
-    (|Firepower| increases damage dealt with attacks.)
+    |Firepower| increases damage dealt with attacks.
   Brief: |-
     |Firepower| decreased until end of turn.
-    (|Firepower| increases damage dealt with attacks.)
+    |Firepower| increases damage dealt with attacks.
 
 FirepowerNegative:
   Name: Firepower Down
   Description: |-
     Lose {Level} |Firepower|.
-    (|Firepower| increases damage dealt with attacks.)
+    |Firepower| increases damage dealt with attacks.
   Brief: |-
     Has decreased |Firepower|.
-    (|Firepower| increases damage dealt with attacks.)
+    |Firepower| increases damage dealt with attacks.
 
 TempSpirit:
   Name: Temporary Spirit
   Description: |-
     Until end of turn, gain {Level} |Spirit|.
-    (|Spirit| increases |Block| and |Barrier| gained from defending.)
+    |Spirit| increases |Block| and |Barrier| gained from defending.
   Brief: |-
     |Spirit| increased until end of turn.
-    (|Spirit| increases |Block| and |Barrier| gained from defending.)
+    |Spirit| increases |Block| and |Barrier| gained from defending.
 
 Spirit:
   Name: Spirit
   Description: |-
     Gain {Level} |Spirit|.
-    (|Spirit| increases |Block| and |Barrier| gained from defending.)
+    |Spirit| increases |Block| and |Barrier| gained from defending.
   Brief: |-
     |Spirit| increased.
-    (|Spirit| increases |Block| and |Barrier| gained from defending.)
+    |Spirit| increases |Block| and |Barrier| gained from defending.
 
 TempSpiritNegative:
   Name: Temporary Spirit Down
   Description: |-
     Until end of turn, lose {Level} |Spirit|.
-    (|Spirit| increases |Block| and |Barrier| gained from defending.)
+    |Spirit| increases |Block| and |Barrier| gained from defending.
   Brief: |-
     Spirit decreased until end of turn.
-    (|Spirit| increases |Block| and |Barrier| gained from defending.)
+    |Spirit| increases |Block| and |Barrier| gained from defending.
 
 SpiritNegative:
   Description: |-
     Lose {Level} |Spirit|.
-    (|Spirit| increases |Block| and |Barrier| gained from defending.)
+    |Spirit| increases |Block| and |Barrier| gained from defending.
   Brief: |-
     |Spirit| decreased.
-    (|Spirit| increases |Block| and |Barrier| gained from defending.)
+    |Spirit| increases |Block| and |Barrier| gained from defending.
 
   Name: Spirit Down
 Invincible:
-  Name: Flawless
+  Name: Seamless
   Description: "{OwnerName} will not lose more than 1 life at once {Duration:plural\
     \ one='until end of turn' other='for the next % turns'}."
   Brief: '{OwnerName} will not lose more than 1 life at once.'
@@ -87,7 +87,7 @@ LearnAstrologySe:
 Fragil:
   Name: Frail
   Brief: '{PlayerName} gains {Value}% less |Block| and |Barrier| from cards.'
-  Description: "{PlayerName} gains {Value}% less |Block| and |Barrier| from card effects\
+  Description: "{PlayerName} gains {Value}% less |Block| and |Barrier| from cards\
     \ {Duration:plural one='until end of turn' other='for the next % turns'}."
 Weak:
   Name: Weak
@@ -101,21 +101,21 @@ Vulnerable:
   Brief: '{OwnerName} takes {Value}% more damage from attacks.'
 LockedOn:
   Description: "{OwnerName} takes {Level} more damage from attacks.\nLose 1 |Lock\
-    \ On| at the start of each turn."
+    \ On| at the start of each round."
   Name: Lock On
-  Brief: "{OwnerName} takes more damage from attacks.\nLoses 1 |Lock On| at the start\
-    \ of each turn."
+  Brief: "{OwnerName} takes more damage from attacks.\nLose 1 |Lock On| at the start\
+    \ of each round."
 Graze:
   Description: "{OwnerName} takes 0 damage from the next {Level:plural one='attack'\
     \ other='% attacks'}.\nLose 1 |Graze| when attacked or when turn starts."
   Name: Graze
   Brief: "{OwnerName} takes 0 damage from attacks.\nLose 1 |Graze| when attacked or\
-    \ at the start of each turn."
+    \ at the start of each round."
 TurnStartDontLoseBlock:
   Description: "{OwnerName} does not lose |Block| at the start of the {Level:plural\
     \ one='next turn' other='next % turns'}."
   Name: Retain Block
-  Brief: '{OwnerName} does not lose |Block| at the start of each turn.'
+  Brief: '{OwnerName} does not lose |Block| at the start of each round.'
 Electric:
   Brief: 'When damaged, deal damage back to the attacker.'
   Name: Static Charge
@@ -146,7 +146,7 @@ ScarletDestiny:
     |d:({Count:plural one='% card left' other='% cards left'})|"
 QiannianShenqiSe:
   Name: Pyramid-Shaped Puzzle
-  Description: "{PlayerName} may only draw up to {Limit} cards each turn.\n|d:({Count}\
+  Description: "{PlayerName} may only draw up to {Limit} cards each round.\n|d:({Count}\
     \ cards left.)|"
 HolyGrailSe:
   Name: Overdecorated Gold Cup
@@ -303,15 +303,15 @@ DangerousMagicianSe:
     Pulse|.
 SeeFengshuiSe:
   Name: Feng Shui Manipulation
-  Description: "At the start of {PlayerName}'s turn, |Scry| {Scry}.\nWhenever a |Defense|\
-    \ card is sent to the discard pile this way, gain {Block} |Block|."
-  Brief: "At the start of {PlayerName}'s turn, |Scry|.\nWhenever a |Defense| card\
-    \ is sent to the discard pile this way, gain |Block|."
+  Description: "At the start of {PlayerName}'s turn, |Scry| {Scry}.\nWhenever a defense\
+    \ card is sent to the discard pile while |Scrying|, gain {Block} |Block|."
+  Brief: "At the start of {PlayerName}'s turn, |Scry|.\nWhenever a defense card is\
+    \ sent to the discard pile while |Scrying|, gain |Block|."
 YonglinCardSe:
   Name: The Reclusive Sage
-  Brief: When {PlayerName} plays the first card each turn, add copies of that card
+  Brief: When {PlayerName} plays the first card each round, add copies of that card
     to the hand. They |temporarily cost| {Mana} and have |Exile| and |Ethereal|.
-  Description: When {PlayerName} plays the first card each turn, add {Level:plural
+  Description: When {PlayerName} plays the first card each round, add {Level:plural
     one='a copy' other='% copies'} of that card to the hand. {Level:plural one='It
     |temporarily costs|' other='They |temporarily cost|'} {Mana} and {Level:plural
     one='has' other='have'} |Exile| and |Ethereal|.
@@ -340,10 +340,10 @@ RinDrawSe:
   Brief: Whenever a Status card is drawn, draw cards.
 MeihongFireSe:
   Name: Indiscriminate Ignition
-  Description: At the end of {PlayerName}'s turn and whenever a |Misfortune| or Status
-    card is drawn, deal {Level} damage to each enemy.
-  Brief: At the end of {PlayerName}'s turn and whenever a |Misfortune| or Status card
-    is drawn, deal damage to each enemy.
+  Description: "At the end of {PlayerName}'s turn, deal {Level} damage to each enemy.\n\
+    This also happens when a |Misfortune| or Status card is drawn."
+  Brief: "At the end of {PlayerName}'s turn, deal damage to each enemy.\nThis also\
+    \ happens when a |Misfortune| or Status card is drawn."
 MeihongPowerSe:
   Name: The Immortal Flame
   Brief: "At the start of {PlayerName}'s turn, gain |Firepower|\nAt the end of combat,\
@@ -396,7 +396,7 @@ Reflect:
     effect.
   Brief: When damaged, deal damage back to the attacker and remove this effect.
 NextTurnLoseRandomMana:
-  Brief: At the start of {OwnerName}'s next turn, lose random mana.
+  Brief: At the start of {OwnerName}'s next turn, lose some mana at random.
   Name: Next Turn Mana Loss
   Description: At the start of {OwnerName}'s next turn, lose {Level} random mana.
 NextAttackUp:
@@ -426,6 +426,7 @@ DeathVulnerable:
 Drowning:
   Name: Drowning
   Description: '{OwnerName} takes {Level} damage at the end of her turn.'
+  Brief: '{OwnerName} takes damage at the end of her turn.'
 LoveGirlDamageReduce:
   Description: "{OwnerName}'s feelings remain unrequited. She takes {Rate}% less damage."
   Name: Lingering Regrets
@@ -477,8 +478,8 @@ TurnStartPurify:
   Description: "At the start of {PlayerName}'s next turn, |Purify| {Level}.\nRemove\
     \ this effect at the end of the round."
 LouguanJianSe:
-  Description: 'After {OwnerName} deals attack damage, {Level} |Lock On| is applied
-    to the target.'
+  Description: 'After {OwnerName} deals attack damage, apply {Level} |Lock-On| to
+    the target.'
   Name: Roukanken
 RockHardAura:
   Description: '{OwnerName} is protected by a keystone, taking {Level} less damage
@@ -550,7 +551,7 @@ Concentration:
   Name: Concentration
   Description: 'The next {Level:plural one='''' other=''% ''}|Overdrive| effect{Level:plural
     one='' does not'' other=''s do not''} cost |Charge| to activate.'
-  Brief: The next 1 or more |Overdrive| effects do not cost |Charge| to activate.
+  Brief: The next |Overdrive| effect does not cost |Charge| to activate.
 BurstUpgrade:
   Description: Increases the damage multiplier while in |Burst|.
   Name: All Out
@@ -558,7 +559,7 @@ BurstUpgrade:
 SolarSystemSe:
   Description: At the start of {PlayerName}'s turn, gain {Level} |Charge|.
   Name: Orrery's Sun
-  Brief: At the start of {PlayerName}'s turn, gain some |Charge|.
+  Brief: At the start of {PlayerName}'s turn, gain |Charge|.
 ScryBlockSe:
   Description: Whenever {PlayerName} |scries|, they gain {Level} |Block|.
   Name: Premeditation
@@ -576,15 +577,15 @@ ChillPotionSe:
     its target.
   Name: Fast-Frozen Chemicals
 WizardStudySe:
-  Description: The first card played each turn costs {Mana} more to play.
+  Description: The first card played each round costs {Mana} more to play.
   Brief: The first card used in every turn cost more.
   Name: Magic Converter
 TimeAuraSe:
   Description: "At the end of {PlayerName}'s turn, deal {Level} damage to all enemies.\n\
     Lose a level for each damaged enemy."
   Name: Time Pulse
-  Brief: "At the end of {PlayerName}'s turn, deal damage to each enemy.\nDecrease\
-    \ level whenever damaged an enemy."
+  Brief: "At the end of {PlayerName}'s turn, deal damage to each enemy.\nLose a level\
+    \ for each enemy damaged."
 PerfectServantUSe:
   Description: At the start of {OwnerName}'s next turn, they add {Level} {Mana} and
     draw {Level:plural one='% card' other='% cards'}.
@@ -593,13 +594,9 @@ PerfectServantUSe:
   Name: Perfect Servant
 PerfectServantWSe:
   Description: After {OwnerName}'s next draw step, all cards in the hand |temporarily
-    cost| {Anys} less to play.
-  ExtraDescription: After {OwnerName}'s next draw step, all cards in the hand |temporarily
-    cost| {Level} random mana less to play.
-  ExtraDescription2: After {OwnerName}'s next draw step, all cards in the hand |temporarily
-    cost| {Level} random mana less to play.
-  Brief: After drawing card at the start of the next turn, each hand |temp reduce
-    cost|.
+    cost| {Level} less to play.
+  Brief: After {OwnerName}'s next draw step, all cards in the hand |temporarily cost|
+    some random mana less to play.
   Name: Perfect Servant
 Poison:
   Description: At the start of {OwnerName}'s turn, they lose {Level} life, then lose
@@ -609,8 +606,8 @@ Poison:
 MoonWorldSe:
   Description: At the start of {PlayerName}'s turn, {Level} random card{Level:plural
     one='' other='s'} in the hand gain |Pure| this combat.
-  Brief: At the start of {PlayerName}'s turn, some random card{Level:plural one=''
-    other='s'} in the hand gain |Pure| this combat.
+  Brief: At the start of {PlayerName}'s turn, a number of random cards in the hand
+    gain |Pure| this combat.
   Name: Pure World
 RainbowMarketSe:
   Description: Whenever a card is |Exiled|, add {Level} random card{Level:plural one=''
@@ -623,7 +620,7 @@ KokoroDanceSe:
   Name: Noh of Darkness
   Brief: When enemy gain negative effects, {PlayerName} deals damage to her.
 TiangouOrderSe:
-  Description: When {OwnerName} takes attack damage, {PlayerName} gains {Level} |Block|
+  Description: When {OwnerName} takes attack damage, {PlayerName} gains {Level} |Block|.
   Name: Great Tengu's Decree
   Brief: When {OwnerName} takes attack damage, {PlayerName} gains |Block|.
 Interview:
@@ -639,7 +636,7 @@ InterviewDone:
     \ distribute a special issue of the Bunbunmaru Newspaper."
 EnemyEnergy:
   Description: '{OwnerName} gains <sprite="Point" name="Power"> equal to damage taken.
-    Used to unleash spell cards.'
+    Used to unleash Spell Cards.'
   Name: Energy
 EnemyEnergyNegative:
   Description: "{OwnerName} has expended <sprite=\"Point\" name=\"Power”>.\nThis should\
@@ -665,18 +662,20 @@ ChillSe:
   Description: '{OwnerName} loses {Level} life after Frostbite is applied.'
   Brief: '{OwnerName} loses life after Frostbite is applied.'
 SenluoJiejieSe:
-  Description: Detonate |Barrier| at the beginning of the next turn.
-  Brief: Detonate |Barrier| at the beginning of the next turn.
+  Description: At the start of {OwnerName}'s next turn, detonate all their |Barrier|.
+  Brief: At the start of {OwnerName}'s next turn, detonate all their |Barrier|.
   Name: Aggregate Border
 YachieDefendSe:
   Name: Tortoiseshell Hell
   Description: "Prevent the next {Level:plural one='% time' other='% times'} {OwnerName}\
     \ would lose life.\nIf the source is an enemy, that enemy loses that much life\
     \ instead."
+  Brief: "Prevents the next time {OwnerName} would lose life.\nIf the source is an\
+    \ enemy, that enemy loses that much life instead."
 TodayYesterdaySe:
   Name: Gensokyo, Past and Present
-  Brief: Whenever {OwnerName} grazes an attack, they gain some |Firepower|.
-  Description: Whenever {OwnerName} grazes an attack, they gain {Level} |Firepower|.
+  Brief: Whenever {OwnerName} |Grazes| an attack, they gain some |Firepower|.
+  Description: Whenever {OwnerName} |Grazes| an attack, they gain {Level} |Firepower|.
 UseCardToLoseGame:
   Brief: Lose the game after playing a certain number of cards.
   Name: Short Life Expectancy
@@ -698,9 +697,10 @@ DrawPhaseAddKnife:
   Brief: Skip the card drawing phase of turn starting, add |Knives| to hand instead.
 HekaHellRainSe:
   Name: Rain of Hell
-  Brief: For each card played, deal damage to each enemy at the end of turn.
-  Description: For each card played, deal {Level} damage to each enemy at the end
-    of turn. (Currently {Count})
+  Brief: At the end of {OwnerName}'s turn, deal damage to each enemy for each card
+    played that turn.
+  Description: "At the end of {OwnerName}'s turn, deal {Level} damage to each enemy\
+    \ for each card played that turn.\n({Count} cards were played this turn.)"
 KnifeWithLockedOn:
   Description: '|Throwing Knives| apply {Level} |Lock On| when played.'
   Brief: '|Throwing Knives| apply |Lock On| when played.'
@@ -708,10 +708,7 @@ KnifeWithLockedOn:
 ZhenmiaowanAttackSe:
   Description: Cost of skill card decrease by {Mana} in this turn.
   Brief: Cost of skill card decrease by {Mana} in this turn.
-  ExtraDescription: Cost of skill card and defense card decrease by {Mana} in this
-    turn.
-  ExtraDescription2: Cost of skill card and defense card decrease by {Mana} in this
-    turn.
+  ExtraDescription: Cards cost {Mana} less to play this turn.
   Name: Descendant of Issun-Boushi
 StopTimeSe:
   Name: Frozen Time
@@ -722,6 +719,7 @@ StopTimeSe:
 LoseSpiritSe:
   Description: At the start of {PlayerName}'s turn, lose {Level} |Spirit|.
   Brief: At the start of {PlayerName}'s turn, lose some |Spirit|.
+  Name: Lost Cloak of Feathers
 NextTurnLoseGame:
   Description: Lose the game next turn.
   Brief: Lose the game next turn.
@@ -734,6 +732,8 @@ Cold:
     \ at the start of the next turn."
 RangziFanshuSe:
   Name: Sweet Sweet Potato
+  Description: After this combat, gain {Level} life.
+  Brief: Gain some life at the end of combat.
 SkyWaterSe:
   Name: Heavenly Water Miracle
   Brief: At the end of {PlayerName}'s turn, gain |Block| for each card discarded that
@@ -743,3 +743,70 @@ SkyWaterSe:
 ReimuFestivalSe:
   Description: At the start of {PlayerName}'s turn, gain {Level} |Temporary Firepower|.
   Brief: At the start of {PlayerName}'s turn, gain |Temporary Firepower|.
+  Name: Endless Banquets
+ClownAbilitySe:
+  Name: Eclipse of Hell
+  Description: "Whenever a card is drawn, do one at random {Level} time{Level:plural\
+    \ one='' other='s'}:\n• It costs 1 more.\n• It costs 1 random mana less."
+  Brief: "Whenever a card is drawn, do one at random:\n• It costs 1 more.\n• It costs\
+    \ 1 random mana less."
+BrainOverclockSe:
+  Name: Brain Overclocking
+  Description: "Until end of turn, whenever {PlayerName} plays a card, draw 2 cards.\n\
+    When {PlayerName} has more than {Level} cards in the hand, or discards any cards,\
+    \ end the turn."
+  Brief: "Until end of turn, whenever {PlayerName} plays a card, draw 2 cards.\nWhen\
+    \ {PlayerName} has more than a number of cards in the hand, or discards any cards,\
+    \ end the turn."
+GlacialPlatingSe:
+  Name: Glacial Plating
+  Brief: "The first card played each turn costs more to play.\nAt the start of {PlayerName}'s\
+    \ turn, gain 4 |Temporary Firepower| and 4 |Temporary Spirit|."
+  Description: "The first card played each turn costs {Mana} more to play.\nAt the\
+    \ start of {PlayerName}'s turn, gain {TotalTemp} |Temporary Firepower| and {TotalTemp}\
+    \ |Temporary Spirit|."
+PotionBaseDamageSe:
+  Name: Explosive Components
+  Brief: '|Unstable Potions| deal more damage.'
+  Description: '|Unstable Potions| deal {Level} more damage.'
+WhiteWorldSe:
+  Brief: "At the end of {PlayerName}'s turn, gain 1 |Glacial Plating|.\n|Glacial Plating|:\
+    \ The first card played each turn costs more to play.\nAt the start of {PlayerName}'s\
+    \ turn, gain 4 |Temporary Firepower| and 4 |Temporary Spirit|."
+  Name: Pure White World
+  Description: "At the end of {PlayerName}'s turn, gain 1 |Glacial Plating|.\n|Glacial\
+    \ Plating|: The first card played each turn costs {Mana} more to play.\nAt the\
+    \ start of {PlayerName}'s turn, gain 4 |Temporary Firepower| and 4 |Temporary\
+    \ Spirit|."
+ExtraDraw:
+  Name: Extra Draw
+  Description: At the start of {PlayerName}'s turn, draw {Level} card{Level:plural
+    one='' other='s'}.
+  Brief: At the start of {PlayerName}'s turn, draw a card.
+FairyTreeSe:
+  Name: Great Fairy Tree
+  Description: When a skill card enters the hand for the first time each turn, gain
+    {Mana} and draw 1 card.
+  Brief: When a skill card enters the hand for the first time each turn, gain mana
+    and draw 1 card.
+NextTurnColdAll:
+  Name: Winter is Coming
+  Description: At the start of {PlayerName}'s next turn, apply |Cold| to each enemy.
+  Brief: At the start of {PlayerName}'s next turn, apply |Cold| to each enemy.
+KaguyaTreeSeeSe:
+  Description: All cards lose |Exile|.
+  Brief: All cards lose |Exile|.
+  Name: Tree-Ocean of Hourai
+MeilingAbilitySe:
+  Description: Whenever {OwnerName} gains |Firepower| or |Temporary Firepower|, gain
+    {Level} |Barrier|.
+  Brief: Whenever {OwnerName} gains |Firepower| or |Temporary Firepower|, gain some
+    |Barrier|.
+  Name: Gorgeous Sweet Flower
+NextTurnGainShield:
+  Description: At the start of {OwnerName}'s next turn, gain {Level} |Barrier|.
+  Brief: At the start of {OwnerName}'s next turn, gain some |Barrier|.
+YouxiangGrowSe:
+  Brief: In this battle, |Growth| trigger extra times.
+  Name: Flowers, Birds, Wind and Moon
+  Description: In this battle, |Growth| trigger {Level} extra times.

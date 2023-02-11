@@ -27,6 +27,8 @@ public abstract class Adventure : IInitializable
 
 	public string Title => TypeFactory<Adventure>.LocalizeProperty(Id, "Title", decorated: false, required: true);
 
+	public string HostName => TypeFactory<Adventure>.LocalizeProperty(Id, "HostName", decorated: false, required: true);
+
 	public AdventureConfig Config { get; private set; }
 
 	public Station Station
@@ -299,22 +301,17 @@ public abstract class Adventure : IInitializable
 	[UsedImplicitly]
 	public IEnumerator SelectCards(params string[] cardList)
 	{
-		List<Card> list = new List<Card>();
-		foreach (string name in cardList)
-		{
-			list.Add(Library.CreateCard(name));
-		}
-		MiniSelectCardInteraction interaction = new MiniSelectCardInteraction(list, hasSlideInAnimation: true)
+		List<Card> cards = cardList.Select(Library.CreateCard).ToList();
+		GameRun.UpgradeNewDeckCardOnFlags(cards);
+		MiniSelectCardInteraction interaction = new MiniSelectCardInteraction(cards, hasSlideInAnimation: true, isAddCardToDeck: true)
 		{
 			CanCancel = false
 		};
 		yield return GameRun.InteractionViewer.View(interaction);
-		if (!interaction.IsCanceled)
+		GameRun.AddDeckCard(interaction.SelectedCard, triggerVisual: true, new VisualSourceData
 		{
-			List<Card> list2 = new List<Card>();
-			list2.Add(interaction.SelectedCard);
-			GameRun.AddDeckCards(list2, triggerVisual: true);
-		}
+			SourceType = VisualSourceType.CardSelect
+		});
 	}
 
 	[RuntimeCommand("generateEnemyRewards", "")]

@@ -1,18 +1,17 @@
 // Declared variables (initial values):
 // <<declare $desc = "">>
 // <<declare $pill = "">>
-// <<declare $rarePill = "">>
 // <<declare $option1 = "">>
 // <<declare $payment = 0>>
 // <<declare $hpGain = 0>>
-// <<declare $isPlayer = 0>>
-// <<declare $isColorful = 0>>
+// <<declare $isPlayer = false>>
+// <<declare $isColorful = false>>
 // <<declare $noPill = false>>
 
 title: Main
 ---
-<<set $payment to 75>>
-<<set $hpGain to adventureRandom(15, 20)>>
+<<set $payment to adventureRandom(50, 60)>>
+<<set $hpGain to adventureRandom(10, 15)>>
 <<setAdventureImage "">>
 <<enemyTitle Satori>>
 <<lEnemyName Satori>>
@@ -21,7 +20,7 @@ title: Main
 "Please lie down and tell me about your condition." #line:0595176
 <<if hasMoney($payment)>>
     <<varLine option1>>
-    [Talk Therapy] Pay {$payment} <sprite="Point" name="Gold">, gain two same upgraded uncommon cards. #line:0f753ad
+    [Talk Therapy] Pay {$payment} <sprite="Point" name="Gold">, select one of the three upgraded uncommon cards to get. #line:0f753ad
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
@@ -34,10 +33,10 @@ title: Main
     <<lEnemyName Satori>>
     "That will depend on the test. Have you felt invincible lately?" #line:0e5474b
     -> Yes (Wish to gain {getPlayerShortName()}'s exclusive cards). #line:0006a4e
-        <<set $isPlayer to 1>>
+        <<set $isPlayer to true>>
         <<jump WhichColor>>
     -> No (Wish to gain neutral cards or exclusive cards of other characters). #line:0d5424a
-        <<set $isPlayer to 0>>
+        <<set $isPlayer to false>>
         <<jump WhichColor>>
 -> [Suggestion Therapy] Choose one of twenty uncommon or common cards to add to the deck. #line:04fdd25
     <<lPlayerName>>
@@ -75,34 +74,40 @@ title: WhichColor
 <<lEnemyName Satori>>
 "Do you prefer fighting stylishly to fighting efficiently?" #line:096a8a5
 -> Yes (Wish to gain |Multicolor| cards). #line:09916e8
-    <<set $isColorful to 1>>
+    <<set $isColorful to true>>
     <<jump Treatment>>
 -> No (Wish to gain |Monocolor| cards). #line:0a0f2c8
-    <<set $isColorful to 0>>
+    <<set $isColorful to false>>
     <<jump Treatment>>
 ===
 
 title: Treatment
 ---
-<<analyse {$isPlayer} {$isColorful}>>
+<<lEnemyName Satori>>
+"Let's see..." #line:0d9a7bc
+<<varLine desc>>
+The best fit for {getPlayerShortName()} is ...… #line:051eb81
+<<analyse {$isPlayer} {$isColorful} {escape($desc)}>>
 <<if $noPill>>
     <<crossfadeAdventureImage "3" 0.2>>
     <<lEnemyName Satori>>
-    "Well... you are very, very sick, you will have to consume a lot of |{getCardName($rarePill)}|."\n\n(Dr.Satori hasn't found any valid card.) #line:06bbd23
-    <<gainPills>>
+    "Well... you are very, very sick, you will have to consume a lot of |{getCardName($pill)}|."\n\n(Dr.Satori hasn't found any valid card.) #line:06bbd23
+    <<treat>>
     <<lEnemyName Satori>>
     "Now, the treatment fee please~" #line:0abbe9a
     <<consumeMoney {$payment}>>
+    <<uiSound Bought>>
     <<lPlayerName>>
     "Dr. Komeiji, please prescribe me more medicine..." #line:0391ed0
 <<else>>
     <<crossfadeAdventureImage "3" 0.2>>
     <<lEnemyName Satori>>
-    "All you need is |{getCardName($rarePill)}|! Take them in two courses."\n\n(I have {getPlayerShortName()} all figured out, now I need to find a chance to tell |Koishi|......) #line:022ab00
-    <<gainPills>>
+    "All you need is |{getCardName($pill)}|! Take them in two courses."\n\n(I have {getPlayerShortName()} all figured out, now I need to find a chance to tell |Koishi|......) #line:022ab00
+    <<treat>>
     <<lEnemyName Satori>>
     "Now, the treatment fee please~" #line:0854cc9
     <<consumeMoney {$payment}>>
+    <<uiSound Bought>>
     <<lPlayerName>>
     "Dr. Komeji is truly one of a kind~" #line:04bce6e
 <<endif>>

@@ -159,7 +159,9 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 	[SerializeField]
 	private Texture defaultCardImage;
 
-	public bool IsReveal { get; set; } = true;
+	public bool NotReveal { get; set; }
+
+	public bool NotReadyInMuseum { get; set; }
 
 	public RectTransform RectTransform => rectTransform;
 
@@ -506,8 +508,8 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		{
 			cardIdText.text = _card.GetType().Name;
 			cardIdText.gameObject.SetActive(GameMaster.ShowCardId);
-			otherInfo.text = (_card.Config.IsDebug ? "Debug" : null);
-			otherInfo.gameObject.SetActive(_card.Config.IsDebug);
+			otherInfo.text = ((_card.Config.DebugLevel > 0) ? "Debug" : null);
+			otherInfo.gameObject.SetActive(_card.Config.DebugLevel > 0);
 			RefreshCardImage();
 			illustrator.gameObject.SetActive(GameMaster.ShowIllustrator);
 			_dontShowMana = _card.IsForbidden;
@@ -609,7 +611,11 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 			descriptionText.text = _card.Description;
 			nameText.color = (_card.IsUpgraded ? GlobalConfig.UpgradedCardNameColor : Color.white);
 			costWidget.SetCost(_card, _card.Zone == CardZone.Hand);
-			if (!IsReveal)
+			if (NotReadyInMuseum)
+			{
+				descriptionText.text = "Museum.CardNotReady".Localize();
+			}
+			else if (NotReveal)
 			{
 				descriptionText.text = "???";
 				nameText.text = "Museum.UnRevealCard".Localize();

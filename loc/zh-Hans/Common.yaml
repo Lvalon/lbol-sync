@@ -8,6 +8,28 @@ Game:
   Level: 关卡
   Difficulty: 难度
   Deck: 牌库
+  ActualOrder: 实际顺序
+  ActualOrderExplain: |-
+    按照卡牌进入牌堆的顺序显示。
+
+    牌库：这局游戏中的获取顺序。
+    抽牌堆：第一张是「牌堆顶」。
+    弃牌堆：最后一张是「牌堆顶」。
+
+    在默认情况下，你无法按照此顺序显示抽牌堆。
+  IndexOrder: 牌张顺序
+  IndexOrderExplain: |-
+    按照收藏界面顺序显示卡牌。
+    同名卡牌之间按照实际顺序显示。
+  TypeOrder: 类型顺序
+  TypeOrderExplain: |-
+    同类型的卡牌之间按照牌张顺序显示。
+    同名卡牌之间按照实际顺序显示。
+  RarityOrder: 稀有度
+  RarityOrderExplain: |-
+    同稀有度的卡牌之间按照牌张顺序显示。
+    同名卡牌之间按照实际顺序显示。
+  ManaAmountOrder: 总费用数
   DrawZone: 抽牌堆
   DrawZoneInOrder: 顺序抽牌堆
   DrawZoneOutOfOrder: 抽牌堆
@@ -22,12 +44,11 @@ Game:
   Next: 前进
   NextSkip: 跳过奖励
   NextStage: 进入下一幕
-  Archievement: 成就
+  Achievement: 成就
   UnlockLevel: 调查等级
 
 Explain:
   Title: 说明
-  LoseShinning: '你总是能获取正在操控角色的专属卡牌，即使你失去了初始展品。'
   RollCard: |-
     「奖励卡牌池」备选规则：
 
@@ -45,6 +66,11 @@ Explain:
 
     * 光耀展品：空白卡牌 会直接让规则 3 失效。
     * 一张总费用不少于 5 的卡牌，其数字费用部分<sprite="ManaSprite" name="X">不受规则 1 约束。它们往往具备减少数字费用的办法。
+  LoseShinning: '你总是能获取正在操控角色的专属卡牌，即使你失去了初始展品。'
+  RemiliaMeet: |-
+    1.替换为相同费用的吸血牌。
+    2.替换时保留卡牌的升级性。
+  ShinmyoumaruForge: '攻击牌替换为攻击牌，防御牌替换为防御牌。'
 
 UI:
   Yes: 是
@@ -59,6 +85,7 @@ UI:
   Return: 返回
   Close: 关闭
   Take: 拿走
+  Skip: 跳过
   Setting: 设定
   Exit: 退出
   ExitGame: 退出游戏
@@ -157,7 +184,7 @@ JadeBoxPage:
   JadeBoxList: 查看所有玉匣
 
 Museum:
-  UpgradedFilter: 查看升级版
+  UpgradedFilter: 升级
   CardStyleFilter: 异画
   CardStyleTooltip: |-
     只显示拥有多张异画的卡牌。
@@ -168,6 +195,9 @@ Museum:
   Character: 角色
   ManaType: 法力类型
   CardType: 卡牌类型
+  CardNotReady: |-
+    这张牌还没有准备好。
+    请期待游戏更新。
   UnRevealCard: 未知卡牌
   UnRevealExhibit: 未发现展品
   LockExhibit: 未解锁展品
@@ -178,7 +208,7 @@ Museum:
     T4: 罕见
     T5: 普通
     T6: 商店
-    T7: 事件
+    T7: 事件&其它
 
 Setting:
   Main: 综合
@@ -225,7 +255,7 @@ Setting:
   Hide: 隐藏
   AnimatingEnvironment: 使用动态背景
   AnimatingEnvironmentDescription: |-
-    在游戏中使用动态背景。
+    在隙间小屋使用动态背景。
   SingleEnemyAutoSelect: 自动选择单个敌人
   SingleEnemyAutoSelectDescription: 是否在剩下单个敌人时自动打出需要选择目标的牌。
   Enable: 启用
@@ -311,11 +341,11 @@ Map:
 
 Chat:
   #诈骗兔子
-  FraudRabbitStart1: 我有关于犯人的情报，只要你肯付钱就告诉你
-  FraudRabbitStart2: 我有最新的月球科技产品，只要你肯付钱就给你
-  FraudRabbitOnlyOne: 怎么只剩我一个了！真是群没用的家伙
-  FraudRabbitNoMoney: 一分钱都没有了啊，真是个穷鬼
-  FraudRabbitLongTurn: 这都不上钩，不和她浪费时间，走了
+  FraudRabbitStart1: 我有关于犯人的情报，只要你肯付钱就告诉你。
+  FraudRabbitStart2: 我有最新的月球科技产品，只要你肯付钱就给你。
+  FraudRabbitOnlyOne: 怎么只剩我一个了！真是群没用的家伙。
+  FraudRabbitNoMoney: 一分钱都没有了啊，真是个穷鬼。
+  FraudRabbitLongTurn: 这都不上钩，不和她浪费时间，走了。
   FraudRabbitPlayer: 哎！她怎么跑了！
   #怨灵少女
   SickGirl: 咳——咳——
@@ -323,6 +353,7 @@ Chat:
   LoveGirlPlayer: 我喜欢你！
   LoveGirlRespond: 好高兴！
   LoveGirlEscape: 还是，没能找到相爱之人。
+  LoveGirlFallInLove: 我的心愿终于如愿以偿了。
   #河童
   HetongKailang1: 修好了，简直就和新的一样！
   HetongKailang2: 嘛~，先这么凑合用用吧。
@@ -352,7 +383,7 @@ Chat:
   LunaSpell: 就让弹幕安静下来吧。
   StarSpell: 所有的小动作都会被我侦察到哟~
   #射命丸文
-  Aya1: 今天晚上永远亭骚乱的真相，就由我来为大家带来一手的报道
+  Aya1: 今天晚上永远亭骚乱的真相，就由我来为大家带来一手的报道。
   Aya2: 有嫌疑人恼羞成怒，出手干扰采访了！
   Aya3: 看看{0:cs}手上拿的东西，这就是证据！你就是犯人！
   #火焰猫燐
@@ -394,7 +425,7 @@ Chat:
   LongEscape2: 这个方向前往守矢神社哦~
   #天子
   #幽幽子
-  YuyukoMooncake: 好想吃「{0}」啊——
+  YuyukoMooncake: 好想吃「{0}」啊~
 
   #早苗
   #雷米
@@ -581,7 +612,7 @@ Tooltip:
       你的每个回合开始时，从这里抽 {0} 张牌。
       如果你的抽牌堆空了，弃牌堆中的牌会打乱顺序，洗入抽牌堆中。
 
-      点击这里查看抽牌堆中的牌，不过你无法看到它们的顺序。
+      点击这里查看抽牌堆中的牌，不过你无法看到它们的实际顺序。
 
   DiscardZone:
     Name: 弃牌堆
@@ -675,7 +706,7 @@ BattleHint:
   Mana: |-
     鼠标右键点击卡牌可查看详情。（游戏中的大多数卡牌面板均可如此操作。）
     打出卡牌需要消费法力。卡牌的法力费用显示在右上角。
-    法力的种类有<sprite="ManaSprite" name="W"><sprite="ManaSprite" name="U"><sprite="ManaSprite" name="B"><sprite="ManaSprite" name="R"><sprite="ManaSprite" name="G">五种颜色的基础法力，无色法力<sprite="ManaSprite" name="C">及可以用于支付任意费用的<sprite="ManaSprite" name="P">。
+    法力的种类有<sprite="ManaSprite" name="W"><sprite="ManaSprite" name="U"><sprite="ManaSprite" name="B"><sprite="ManaSprite" name="R"><sprite="ManaSprite" name="G">五种颜色的基础法力，无色法力<sprite="ManaSprite" name="C">及可以用于支付任意费用的彩色法力<sprite="ManaSprite" name="P">。
     如同<sprite="ManaSprite" name="2">的数字费用，表示该费用可以使用任意的 2 点法力支付。
   ManaPanel: |-
     法力面板显示了主角当前回合剩余的法力。

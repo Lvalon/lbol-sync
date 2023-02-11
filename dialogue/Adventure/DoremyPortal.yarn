@@ -1,16 +1,40 @@
+// Declared variables (initial values):
+// <<declare $randomExhibit = "">>
+// <<declare $isSentinel = false>>
+// <<declare $moenyGain = 0>>
+
 title: Main
 ---
+<<set $moenyGain to 100>>
 <<setAdventureImage "">>
 <<enemyTitle Doremy>>
 <<lEnemyName Doremy>>
 "I had already noticed who the culprit is at the exposition." #line:0d4ca3c
 <<lEnemyName Doremy>>
 "If you wish to find her quickly, I have a shortcut right here." #line:0af435d
--> [Enter] Start boss fight immediately. #line:0891a52
+<<optionExhibit 1 JingjieGanzhiyi>>
+<<optionRandomExhibit 2 {$randomExhibit}>>
+<<optionCard 2 Psychedelic>>
+-> [Use Tunnel] Start boss fight immediately. Gain |Border Sensor|. #line:0891a52
+    <<gainExhibit JingjieGanzhiyi>>
+    <<lEnemyName Doremy>>
+    "Ah, remember to take this with you." #line:05751d7
     {getPlayerName()} enters the Dream World and, after a short while, arrives at the exit. #line:098d18c
     -> [Continue] #line:0e60178
     <<uiSound Portal>>
     <<teleportBoss>>
+-> [Search For Treasure] Gain a random exhibit and {$moenyGain} <sprite="Point" name="Gold">. Misfortune: |Psychedelic| #line:0f1da28
+    {getPlayerName()} enters the Dream World, but loses herself in finding treasures and battling the Dream World's residents. #line:0ecb56e
+    -> [Continue] #line:029fd89
+    <<gainMoney {$moenyGain}>>
+    <<if !$isSentinel>>
+        <<gainExhibit {$randomExhibit}>>
+    <<endif>>
+    <<lPlayerName>>
+    "Am I back in reality?" #line:0121d21
+    <<gainCards Psychedelic>>
+    <<lEnemyName Doremy>>
+    "If you love battling and finding treasures in the Dream World so much, why not give Dreamland of Infinity a try!" #line:0dc28a0
 -> [Leave] Nothing happens. #line:0298994
     <<if getPlayerId() == "Reimu">>
         {getPlayerName()} wants to earn money for a bit longer. #line:0969368

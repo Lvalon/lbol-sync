@@ -1,11 +1,10 @@
 using System;
 using JetBrains.Annotations;
-using LBoL.Base.Extensions;
 using LBoL.Core.Randoms;
 using LBoL.EntityLib.Adventures;
 using LBoL.EntityLib.Adventures.Common;
+using LBoL.EntityLib.Adventures.FirstPlace;
 using LBoL.EntityLib.Adventures.Shared23;
-using LBoL.EntityLib.Adventures.Stage2;
 using LBoL.EntityLib.Adventures.Stage3;
 
 namespace LBoL.EntityLib.Stages.NormalStages;
@@ -13,6 +12,8 @@ namespace LBoL.EntityLib.Stages.NormalStages;
 [UsedImplicitly]
 public sealed class WindGodLake : NormalStageBase
 {
+	private const float W = 1.2f;
+
 	public WindGodLake()
 	{
 		Level = 3;
@@ -22,17 +23,17 @@ public sealed class WindGodLake : NormalStageBase
 		{
 			"31",
 			"32",
-			"33"
+			{ "33", 2f }
 		};
 		EnemyPoolAct2 = new UniqueRandomPool<string>(fallback: true)
 		{
-			"34",
+			{ "34", 2f },
 			"35",
 			"36"
 		};
 		EnemyPoolAct3 = new UniqueRandomPool<string>(fallback: true)
 		{
-			"37",
+			{ "37", 2f },
 			"38",
 			"39"
 		};
@@ -48,30 +49,33 @@ public sealed class WindGodLake : NormalStageBase
 			"Remilia",
 			"Junko"
 		};
+		FirstAdventurePool = new UniqueRandomPool<Type>
+		{
+			typeof(MiyoiBartender),
+			typeof(WatatsukiPurify),
+			typeof(DoremyPortal)
+		};
 		AdventurePool = new UniqueRandomPool<Type>(fallback: true)
 		{
-			typeof(NarumiOfferCard),
+			typeof(YorigamiSisters),
 			typeof(HatateInterview),
-			typeof(MedicinePoison),
-			typeof(NazrinDetect),
-			typeof(BackgroundDancers),
-			typeof(DoremyPortal),
 			typeof(HinaCollect),
-			typeof(SatoriCounseling)
+			typeof(KogasaSpook),
+			typeof(NarumiOfferCard),
+			typeof(NazrinDetect),
+			{
+				typeof(MedicinePoison),
+				1.2f
+			},
+			{
+				typeof(BackgroundDancers),
+				1.2f
+			},
+			{
+				typeof(SatoriCounseling),
+				1.2f
+			}
 		};
 		TradeAdventureType = typeof(SumirekoGathering);
-	}
-
-	public override Type GetAdventure()
-	{
-		if (AdventureHistory.Count == 0)
-		{
-			return new Type[2]
-			{
-				typeof(MiyoiBartender),
-				typeof(WatatsukiPurify)
-			}.Sample(GameRun.StationRng);
-		}
-		return base.GetAdventure();
 	}
 }

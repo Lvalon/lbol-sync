@@ -15,8 +15,8 @@ ExtraTurn:
 Capital:
   Description: "Lorsque {PlayerName} finit son tour, pour chaque {Value1}<sprite=\"\
     Point\" name=\"Gold\"> détenu, perdez {Value2} point{Value2:plural one='' other='s'}\
-    \ de vie.\nÀ la fin du combat, gagnez <sprite=\"Point\" name=\"Gold\"> égal à\
-    \ {Value3} % des <sprite=\"Point\" name=\"Gold\"> actuellement détenus."
+    \ de vie. À la fin du combat, gagnez <sprite=\"Point\" name=\"Gold\"> égal à {Value3}\
+    \ % des <sprite=\"Point\" name=\"Gold\"> détenus."
   Name: Capitalisation
 Start50:
   Name: Dominateur Chromatique
@@ -25,25 +25,23 @@ Start50:
     \ en {Mana}."
 SlowMana:
   Name: Transcendance
-  Description: "Au début du combat, les cartes non communes coûtent {Mana} de plus.\n\
-    Chaque fois qu'une carte non commune est jouée, réduisez son coût de {Value1}\
-    \ mana aléatoire."
+  Description: "Au début du combat, les cartes non communes coûtent {Mana} de plus.\
+    \ Quand une carte non commune est jouée, réduisez son coût de {Value1} mana aléatoire."
 SelectCard:
   Name: Meilleure Collection
-  Description: "Au début de la partie, draftez 10 cartes. Ils deviennent la bibliothèque\
-    \ de départ.\nEnsuite, ajoutez une |Ordonnance d'Expulsion| à la bibliothèque."
+  Description: "Au début de la partie, draftez 10 cartes constituant votre bibliothèque.\n\
+    Ensuite, ajoutez un |Ordre d'Expulsion| à la bibliothèque."
 AllCharacterCards:
   Name: Synesthésie
   Description: Toutes les cartes exclusives aux personnages peuvent être trouvées.
 FourCards:
   Name: Existence Quadruple
-  Description: Chaque fois qu'une carte est ajoutée à la bibliothèque à partir d'une
-    récompense ou d'un magasin, s'il s'agit d'une carte commune/inhabituelle, ajoutez
-    {Value1}/{Value2} copies supplémentaires de cette carte à la bibliothèque.
+  Description: Lorsqu'une carte est ajoutée à la bibliothèque, s'il s'agit d'une carte
+    commune/inhabituelle, rajoutez {Value1}/{Value2} copies.
 StartWithMythic:
   Description: "Choisissez l'un des |Trésors Secrets| de Kaguya pour commencer le\
-    \ jeu, vous pouvez faire l'|b:Acte final| avec une difficulté supérieure à la\
-    \ normale.\nNotez que cela rend le jeu très facile."
+    \ jeu, et faites l'|b:Acte final| avec une difficulté supérieure. Rend le jeu\
+    \ très facile."
   Name: Trésor Secret de Kaguya
 DefensePhilosophy:
   Name: Rêve de Cocon Fantastique
@@ -51,11 +49,11 @@ DefensePhilosophy:
     la carte la plus à gauche de la main.
 HpToPower:
   Name: Danse du Sang Bouillonnant
-  Description: "Chaque fois que {PlayerName} perd des points de vie, gagnez {Value1}\
-    \ <sprite=\"Point\" name=\"Power\"> pour chaque point de vie perdu.\nÀ chaque\
-    \ fois que {PlayerName} active sa Carte Sort, il perd {Value2} points de vie max."
+  Description: "Lorsque {PlayerName} perd de la vie, gagnez {Value1} <sprite=\"Point\"\
+    \ name=\"Power\"> par point perdu.\nÀ chaque fois que {PlayerName} active sa Carte\
+    \ Sort, il perd {Value2} points de vie max."
 QuickAct1:
   Name: Coups de Foudre
-  Description: "Au début du combat, s'il s'agit de la première étape de l'acte en\
-    \ cours, tous les ennemis perdent la moitié de leur vie.\nAu début de chaque acte,\
-    \ {PlayerName} perd {Value1} % de sa vie actuelle."
+  Description: "Début du combat, si c'est la première étape de l'acte, les ennemis\
+    \ perdent la moitié de leur vie. Début d'acte, {PlayerName} perd {Value1} % de\
+    \ sa vie."

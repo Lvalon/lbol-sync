@@ -8,9 +8,12 @@ public class EnemyMoveAction : SimpleAction
 
 	public string MoveName { get; }
 
-	public EnemyMoveAction(EnemyUnit enemy, string moveName)
+	public bool CloseMoveName { get; }
+
+	public EnemyMoveAction(EnemyUnit enemy, string moveName, bool closeMoveName = true)
 	{
 		Enemy = enemy;
 		MoveName = moveName;
+		CloseMoveName = closeMoveName;
 	}
 }

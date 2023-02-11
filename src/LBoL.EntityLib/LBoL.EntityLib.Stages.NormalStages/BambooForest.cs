@@ -6,15 +6,16 @@ using LBoL.Core.SaveData;
 using LBoL.Core.Stations;
 using LBoL.Core.Units;
 using LBoL.EntityLib.Adventures.Common;
-using LBoL.EntityLib.Adventures.Series;
+using LBoL.EntityLib.Adventures.Shared12;
 using LBoL.EntityLib.Adventures.Stage1;
-using LBoL.EntityLib.Adventures.Stage2;
 
 namespace LBoL.EntityLib.Stages.NormalStages;
 
 [UsedImplicitly]
 public sealed class BambooForest : NormalStageBase
 {
+	private const float W = 1.2f;
+
 	private const string ForceSanyueFlag = "ForceSanyue";
 
 	private const string Force11Flag = "Force11";
@@ -54,20 +55,38 @@ public sealed class BambooForest : NormalStageBase
 		};
 		AdventurePool = new UniqueRandomPool<Type>(fallback: true)
 		{
-			typeof(NarumiOfferCard),
 			typeof(YorigamiSisters),
 			typeof(KeineSales),
-			typeof(NazrinDetect),
-			typeof(AssistKagerou),
-			typeof(ParseeJealousy),
-			typeof(KaguyaVersusMokou),
-			typeof(KogasaSpook),
 			typeof(MikeInvest),
-			typeof(MystiaBbq),
-			typeof(RumiaDriving),
-			typeof(TewiThreat),
-			typeof(EternityAscension),
-			typeof(YoumuDelivery)
+			typeof(YoumuDelivery),
+			{
+				typeof(AssistKagerou),
+				1.2f
+			},
+			{
+				typeof(EternityAscension),
+				1.2f
+			},
+			{
+				typeof(KaguyaVersusMokou),
+				1.2f
+			},
+			{
+				typeof(MystiaBbq),
+				1.2f
+			},
+			{
+				typeof(ParseeJealousy),
+				1.2f
+			},
+			{
+				typeof(RumiaDriving),
+				1.2f
+			},
+			{
+				typeof(TewiThreat),
+				1.2f
+			}
 		};
 	}
 

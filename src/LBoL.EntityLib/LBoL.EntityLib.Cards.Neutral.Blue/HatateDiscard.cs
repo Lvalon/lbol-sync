@@ -26,7 +26,7 @@ public sealed class HatateDiscard : Card
 		{
 			return null;
 		}
-		return new SelectHandInteraction(Value1, Value1, list);
+		return new SelectHandInteraction(Value1, Value2, list);
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)

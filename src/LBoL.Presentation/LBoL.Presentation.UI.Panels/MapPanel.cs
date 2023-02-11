@@ -5,6 +5,7 @@ using System.Linq;
 using DG.Tweening;
 using LBoL.Base;
 using LBoL.Base.Extensions;
+using LBoL.ConfigData;
 using LBoL.Core;
 using LBoL.Core.Adventures;
 using LBoL.Core.Randoms;
@@ -67,6 +68,9 @@ public class MapPanel : UiPanel, IInputActionHandler
 
 	[SerializeField]
 	private TextMeshProUGUI bluePointText;
+
+	[SerializeField]
+	private TextMeshProUGUI moneyText;
 
 	[SerializeField]
 	private TextMeshProUGUI playedTimeText;
@@ -231,6 +235,7 @@ public class MapPanel : UiPanel, IInputActionHandler
 			num += GameRun.Stats.Stages.Sum((StageStats s) => s.EliteEnemyBluePoint);
 			num += GameRun.Stats.Stages.Sum((StageStats s) => s.BossBluePoint);
 			bluePointText.text = num.ToString();
+			moneyText.text = GameRun.Money.ToString();
 		}
 		DOTween.Sequence().AppendInterval(1f).Append(hintText.DOFade(0.1f, 0.7f).SetEase(Ease.OutSine))
 			.Append(hintText.DOFade(0.9f, 0.7f).SetEase(Ease.InSine))
@@ -576,33 +581,33 @@ public class MapPanel : UiPanel, IInputActionHandler
 		CreateWidget("第一节敌人", isTitle: true);
 		foreach (RandomPoolEntry<string> item2 in stage.EnemyPoolAct1)
 		{
-			CreateWidget(item2.Elem, isTitle: false);
+			CreateWidgetForEnemy(item2.Elem);
 		}
 		CreateWidget("第二节敌人", isTitle: true);
 		foreach (RandomPoolEntry<string> item3 in stage.EnemyPoolAct2)
 		{
-			CreateWidget(item3.Elem, isTitle: false);
+			CreateWidgetForEnemy(item3.Elem);
 		}
 		CreateWidget("第三节敌人", isTitle: true);
 		foreach (RandomPoolEntry<string> item4 in stage.EnemyPoolAct3)
 		{
-			CreateWidget(item4.Elem, isTitle: false);
+			CreateWidgetForEnemy(item4.Elem);
 		}
 		CreateWidget("精英敌人", isTitle: true);
 		foreach (RandomPoolEntry<string> item5 in stage.EliteEnemyPool)
 		{
-			CreateWidget(item5.Elem, isTitle: false);
+			CreateWidgetForEnemy(item5.Elem);
 		}
 		CreateWidget("Boss", isTitle: true);
 		foreach (RandomPoolEntry<string> item6 in stage.BossPool)
 		{
-			CreateWidget(item6.Elem, isTitle: false);
+			CreateWidgetForEnemy(item6.Elem);
 		}
 		CreateWidget("冒险", isTitle: true);
 		foreach (RandomPoolEntry<Type> item7 in stage.AdventurePool)
 		{
 			Adventure adventure = Library.CreateAdventure(item7.Elem.Name);
-			CreateWidget(adventure.Config.HostName + ": " + adventure.Title, isTitle: false);
+			CreateWidget(adventure.HostName + ": " + adventure.Title, isTitle: false);
 		}
 		void CreateWidget(string text, bool isTitle)
 		{
@@ -621,6 +626,11 @@ public class MapPanel : UiPanel, IInputActionHandler
 				component.text = text;
 			}
 			image.gameObject.SetActive(value: true);
+		}
+		void CreateWidgetForEnemy(string enemyGroupId)
+		{
+			EnemyGroupConfig enemyGroupConfig = EnemyGroupConfig.FromId(enemyGroupId);
+			CreateWidget((enemyGroupConfig != null) ? enemyGroupConfig.Name : enemyGroupId, isTitle: false);
 		}
 	}
 }

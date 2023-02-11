@@ -15,16 +15,16 @@ public sealed class YuyukoDeath : StatusEffect
 
 	protected override void OnAdded(Unit unit)
 	{
-		ReactOwnerEvent(Owner.TurnEnding, OnOwnerTurnEnding);
+		ReactOwnerEvent(Owner.TurnEnded, OnOwnerTurnEnded);
 		HandleOwnerEvent(Owner.HealingReceiving, OnOwnerHealing);
 	}
 
-	private IEnumerable<BattleAction> OnOwnerTurnEnding(GameEventArgs args)
+	private IEnumerable<BattleAction> OnOwnerTurnEnded(GameEventArgs args)
 	{
 		if (!Battle.BattleShouldEnd)
 		{
 			NotifyActivating();
-			yield return PerformAction.Effect(Owner, "YuyukoDeathHit");
+			yield return PerformAction.Effect(Owner, "YuyukoDeathHit", 0f, "YuyukoDeathHit");
 			yield return new DamageAction(Owner, Owner, DamageInfo.HpLose(Level));
 		}
 	}

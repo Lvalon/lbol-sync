@@ -5,7 +5,6 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
-using LBoL.Core.Randoms;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 using LBoL.EntityLib.Cards.Other.Enemy;
@@ -19,25 +18,18 @@ public sealed class Aya : EnemyUnit
 {
 	private enum MoveType
 	{
-		Shoot,
+		ShootAccuracy,
 		DoubleShoot,
 		AyaNews
 	}
-
-	private readonly RepeatableRandomPool<MoveType> _pool = new RepeatableRandomPool<MoveType>
-	{
-		{
-			MoveType.Shoot,
-			1.2f
-		},
-		MoveType.DoubleShoot
-	};
 
 	private MoveType Next { get; set; }
 
 	private int AyaNewsHappenCount { get; set; }
 
 	private int AyaNewsCountDown { get; set; }
+
+	private int ShootCountDown { get; set; }
 
 	private Type SpecialReport { get; set; }
 
@@ -48,6 +40,7 @@ public sealed class Aya : EnemyUnit
 		Next = MoveType.AyaNews;
 		AyaNewsHappenCount = 0;
 		AyaNewsCountDown = 3;
+		ShootCountDown = 2;
 		switch (GameRun.Player.Id)
 		{
 		case "Reimu":
@@ -67,7 +60,7 @@ public sealed class Aya : EnemyUnit
 			break;
 		default:
 			SpecialReport = typeof(AyaNewsReimuSp);
-			Debug.LogWarning("This player needs a new special report in Aya battle.");
+			Debug.LogWarning("This character needs a new special report in Aya battle.");
 			break;
 		}
 		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
@@ -116,11 +109,11 @@ public sealed class Aya : EnemyUnit
 	{
 		switch (Next)
 		{
-		case MoveType.DoubleShoot:
-			yield return AttackMove(GetMove(1), Gun1, Damage1, 2);
+		case MoveType.ShootAccuracy:
+			yield return AttackMove(GetMove(0), Gun2, Damage2 + EnemyBattleRng.NextInt(0, 2), 1, isAccuracy: true, multiGun: false, withSpell: true);
 			break;
-		case MoveType.Shoot:
-			yield return AttackMove(GetMove(0), Gun2, Damage2);
+		case MoveType.DoubleShoot:
+			yield return AttackMove(GetMove(1), Gun1, Damage1 + EnemyBattleRng.NextInt(0, 1), 2, isAccuracy: false, multiGun: false, withSpell: true);
 			break;
 		case MoveType.AyaNews:
 			yield return new SimpleEnemyMove(Intention.AddCard().WithMoveName(GetMove(2)), AyaNewsActions());
@@ -140,7 +133,17 @@ public sealed class Aya : EnemyUnit
 		}
 		else if (HasStatusEffect<InterviewDone>() || AyaIsDamaged)
 		{
-			Next = _pool.Sample(EnemyMoveRng);
+			ayaNewsCountDown = ShootCountDown - 1;
+			ShootCountDown = ayaNewsCountDown;
+			if (ShootCountDown <= 0)
+			{
+				Next = MoveType.ShootAccuracy;
+				ShootCountDown = EnemyMoveRng.NextInt(2, 3);
+			}
+			else
+			{
+				Next = MoveType.DoubleShoot;
+			}
 		}
 		else
 		{

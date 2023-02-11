@@ -11,7 +11,29 @@ public sealed class Panzi : Card
 {
 	public override IEnumerable<BattleAction> OnDraw()
 	{
+		return EnterHandReactor();
+	}
+
+	public override IEnumerable<BattleAction> OnMove(CardZone srcZone, CardZone dstZone)
+	{
+		if (dstZone != CardZone.Hand)
+		{
+			return null;
+		}
+		return EnterHandReactor();
+	}
+
+	private IEnumerable<BattleAction> EnterHandReactor()
+	{
 		Card card = CloneBattleCard();
 		yield return new AddCardsToHandAction(card);
+	}
+
+	protected override void OnEnterBattle(BattleController battle)
+	{
+		if (Zone == CardZone.Hand && !IsCopy)
+		{
+			React(EnterHandReactor());
+		}
 	}
 }

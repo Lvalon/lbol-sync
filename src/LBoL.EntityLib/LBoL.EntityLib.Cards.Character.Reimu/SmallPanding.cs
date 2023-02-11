@@ -14,6 +14,9 @@ public sealed class SmallPanding : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return BuffAction<Graze>(Value1);
-		yield return DebuffAction<Vulnerable>(Battle.Player, 0, Value2);
+		if (Value2 > 0)
+		{
+			yield return DebuffAction<Vulnerable>(Battle.Player, 0, Value2);
+		}
 	}
 }

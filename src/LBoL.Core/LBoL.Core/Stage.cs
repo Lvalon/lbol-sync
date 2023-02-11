@@ -55,6 +55,12 @@ public abstract class Stage : GameEntity
 
 	public EnemyGroupEntry Boss { get; protected set; }
 
+	public RepeatableRandomPool<string> BossPool { get; set; } = new RepeatableRandomPool<string>();
+
+	public Type FirstAdventure { get; protected set; }
+
+	public UniqueRandomPool<Type> FirstAdventurePool { get; set; } = new UniqueRandomPool<Type>();
+
 	public UniqueRandomPool<Type> AdventurePool { get; set; } = new UniqueRandomPool<Type>();
 
 	public UniqueRandomPool<string> EnemyPoolAct1 { get; set; } = new UniqueRandomPool<string>(fallback: true);
@@ -64,8 +70,6 @@ public abstract class Stage : GameEntity
 	public UniqueRandomPool<string> EnemyPoolAct3 { get; set; } = new UniqueRandomPool<string>(fallback: true);
 
 	public UniqueRandomPool<string> EliteEnemyPool { get; set; } = new UniqueRandomPool<string>(fallback: true);
-
-	public RepeatableRandomPool<string> BossPool { get; set; } = new RepeatableRandomPool<string>();
 
 	public List<Type> AdventureHistory { get; } = new List<Type>();
 
@@ -173,6 +177,11 @@ public abstract class Stage : GameEntity
 		{
 			throw new InvalidOperationException("Cannot generate non-boss-selecting stage '" + GetType().Name + "' map with empty boss pool");
 		}
+	}
+
+	public void InitFirstAdventure(RandomGen initBossRng)
+	{
+		FirstAdventure = (FirstAdventurePool.IsEmpty ? null : FirstAdventurePool.Sample(initBossRng));
 	}
 
 	public virtual GameMap CreateMap()

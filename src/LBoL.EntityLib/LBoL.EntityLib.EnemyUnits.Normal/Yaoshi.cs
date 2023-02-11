@@ -27,7 +27,7 @@ public sealed class Yaoshi : EnemyUnit
 	protected override void OnEnterBattle(BattleController battle)
 	{
 		Next = ((RootIndex % 2 != 0) ? MoveType.Buff : MoveType.Shoot);
-		CountDown = EnemyMoveRng.NextInt(2, 3);
+		CountDown = EnemyMoveRng.NextInt(1, 2);
 		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
 	}
 
@@ -96,7 +96,7 @@ public sealed class Yaoshi : EnemyUnit
 		if (CountDown <= 0)
 		{
 			Next = MoveType.Lightning;
-			CountDown = EnemyMoveRng.NextInt(3, 5);
+			CountDown = EnemyMoveRng.NextInt(3, 4);
 			return;
 		}
 		Next = Next switch

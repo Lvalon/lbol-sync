@@ -163,7 +163,7 @@ public sealed class Bullet : Projectile
 
 	private void HitBody()
 	{
-		AudioManager.PlaySfx(Config.HitBodySfx);
+		AudioManager.PlaySfx(Piece.LaunchSfx.IsNullOrEmpty() ? Config.HitBodySfx : Piece.HitBodySfx);
 		EffectWidget effect = EffectManager.CreateEffect(HitBodyEffect, transform);
 		ModifyEffect(effect);
 		LookAtTarget(effect);

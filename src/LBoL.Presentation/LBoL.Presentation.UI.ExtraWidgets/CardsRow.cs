@@ -39,23 +39,29 @@ public class CardsRow : RecyclableScrollRectWidget.RecyclableCell
 		{
 			while (enumerator.MoveNext() && i < cardsWidgets.Length)
 			{
-				bool flag = MuseumPanel.IsCardRevealed(enumerator.Current?.Id);
-				cardsWidgets[i].TooltipEnabled = flag;
-				cardsWidgets[i].IsReveal = flag;
-				cardsWidgets[i].GetComponent<ShowingCard>().enabled = flag;
-				cardsWidgets[i].Card = enumerator.Current;
+				CardWidget obj = cardsWidgets[i];
+				bool flag = MuseumPanel.IsCardRevealed(enumerator.Current);
+				Card current = enumerator.Current;
+				bool flag2 = current != null && current.Config.DebugLevel == 1;
+				obj.TooltipEnabled = flag;
+				obj.NotReveal = !flag;
+				Card current2 = enumerator.Current;
+				obj.NotReadyInMuseum = current2 != null && current2.Config.DebugLevel == 1;
+				obj.GetComponent<ShowingCard>().enabled = flag && !flag2;
+				obj.Card = enumerator.Current;
 				cardLockMaskList[i].SetActive(MuseumPanel.IsCardLocked(enumerator.Current?.Id));
-				cardsWidgets[i].name = $"Card[{index},{i}] ({enumerator.Current.DebugName})";
-				cardsWidgets[i].gameObject.SetActive(!MuseumPanel.IsCardLocked(enumerator.Current?.Id));
-				cardsWidgets[i].GetComponent<ShowingCard>().SetScale(0.8f, 1f);
+				obj.name = $"Card[{index},{i}] ({enumerator.Current.DebugName})";
+				obj.gameObject.SetActive(!MuseumPanel.IsCardLocked(enumerator.Current?.Id));
+				obj.GetComponent<ShowingCard>().SetScale(0.8f, 1f);
 				i++;
 			}
 		}
 		for (; i < cardsWidgets.Length; i++)
 		{
-			cardsWidgets[i].Card = null;
-			cardsWidgets[i].name = $"Card[{index},{i}] (null)";
-			cardsWidgets[i].gameObject.SetActive(value: false);
+			CardWidget obj2 = cardsWidgets[i];
+			obj2.Card = null;
+			obj2.name = $"Card[{index},{i}] (null)";
+			obj2.gameObject.SetActive(value: false);
 			cardLockMaskList[i].SetActive(value: false);
 		}
 	}

@@ -4,6 +4,7 @@ using JetBrains.Annotations;
 using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
+using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
 
@@ -14,18 +15,29 @@ public sealed class QingeUpgrade : Card
 {
 	protected override void OnEnterBattle(BattleController battle)
 	{
-		HandleBattleEvent(Battle.EnemyDied, OnEnemyDied);
+		ReactBattleEvent(Battle.EnemyDied, OnEnemyDied);
 	}
 
-	private void OnEnemyDied(DieEventArgs args)
+	private IEnumerable<BattleAction> OnEnemyDied(DieEventArgs args)
 	{
-		if (args.DieSource == this && !args.Unit.HasStatusEffect<Servant>())
+		if (args.DieSource != this || args.Unit.HasStatusEffect<Servant>())
 		{
-			Card thisInDeck = GameRun.GetDeckCardByInstanceId(InstanceId);
-			List<Card> list = GameRun.BaseDeck.Where((Card card) => card.CanUpgradeAndPositive && card != thisInDeck).ToList();
-			if (list.Count > 0)
+			yield break;
+		}
+		Card thisInDeck = GameRun.GetDeckCardByInstanceId(InstanceId);
+		List<Card> list = GameRun.BaseDeck.Where((Card card2) => card2.CanUpgradeAndPositive && card2 != thisInDeck).ToList();
+		if (list.Count <= 0)
+		{
+			yield break;
+		}
+		Card card = list.Sample(GameRun.GameRunEventRng);
+		GameRun.UpgradeDeckCard(card);
+		foreach (Card item in Battle.EnumerateAllCards())
+		{
+			if (item.InstanceId == card.InstanceId)
 			{
-				GameRun.UpgradeDeckCard(list.Sample(GameRun.GameRunEventRng));
+				yield return new UpgradeCardAction(item);
+				break;
 			}
 		}
 	}

@@ -35,9 +35,6 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 	private CanvasGroup dialogGroup;
 
 	[SerializeField]
-	private Toggle playButton;
-
-	[SerializeField]
 	private MusicWidget musicTemplate;
 
 	[SerializeField]
@@ -48,6 +45,9 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 
 	[SerializeField]
 	private Transform armParent;
+
+	[SerializeField]
+	private Toggle playToggle;
 
 	[SerializeField]
 	private Toggle loopToggle;
@@ -132,7 +132,7 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 			}
 		}
 		returnButton.onClick.AddListener(Hide);
-		playButton.onValueChanged.AddListener((bool isOn) =>
+		playToggle.onValueChanged.AddListener((bool isOn) =>
 		{
 			if (!isOn)
 			{
@@ -198,8 +198,8 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 		_tempPauseStartTime = 0.0;
 		_tempPauseEndTime = 0.0;
 		loopToggle.SetIsOnWithoutNotify(value: false);
-		playButton.SetIsOnWithoutNotify(value: true);
-		playButton.interactable = false;
+		playToggle.SetIsOnWithoutNotify(value: true);
+		playToggle.interactable = false;
 		loopToggle.interactable = false;
 		AudioManager.EnterMusicRoomFadeOutBgm();
 		GameMaster.PlatformHandler.SetMainMenuInfo(MainMenuStatus.Music);
@@ -247,8 +247,8 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 			audioSourceList[0].clip = audioClip;
 			audioSourceList[0].Play();
 			audioSourceList[1].clip = audioClip;
-			playButton.isOn = false;
-			playButton.interactable = true;
+			playToggle.isOn = false;
+			playToggle.interactable = true;
 			loopToggle.interactable = true;
 			_currentAudioIndex = 0;
 			_loopAudioIndex = 0;
@@ -315,8 +315,8 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 		audioSourceList[0].clip = null;
 		audioSourceList[1].Stop();
 		audioSourceList[1].clip = null;
-		playButton.SetIsOnWithoutNotify(value: true);
-		playButton.interactable = false;
+		playToggle.SetIsOnWithoutNotify(value: true);
+		playToggle.interactable = false;
 		Transform transform = loopImage.transform;
 		transform.DOKill();
 		transform.localEulerAngles = Vector3.zero;
@@ -407,11 +407,11 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 
 	private void Update()
 	{
-		if (AudioSettings.dspTime + (double)((_loopEnd - _loopStart) / 2f) > (double)_nextLoop && loopToggle.isOn && !playButton.isOn)
+		if (AudioSettings.dspTime + (double)((_loopEnd - _loopStart) / 2f) > (double)_nextLoop && loopToggle.isOn && !playToggle.isOn)
 		{
 			PrepareLoop();
 		}
-		if (AudioSettings.dspTime > (double)_currentLoop && loopToggle.isOn && !playButton.isOn)
+		if (AudioSettings.dspTime > (double)_currentLoop && loopToggle.isOn && !playToggle.isOn)
 		{
 			_currentAudioIndex = 1 - _currentAudioIndex;
 			_currentLoop += _loopEnd - _loopStart;
@@ -427,7 +427,7 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 			discImage.localEulerAngles = new Vector3(0f, 0f, audioSourceList[_currentAudioIndex].time * 4f);
 			audioSourceList[_currentAudioIndex].GetSpectrumData(_spectrumData, 0, windowFunction);
 		}
-		else if (!loopToggle.isOn && !playButton.isOn && CurrentWidgetIndex != -1 && !_isLoading)
+		else if (!loopToggle.isOn && !playToggle.isOn && CurrentWidgetIndex != -1 && !_isLoading)
 		{
 			if (CurrentWidgetIndex == _musicWidgets.Count - 1)
 			{

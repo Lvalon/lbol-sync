@@ -21,9 +21,9 @@ Game:
   Next: Naprzód
   NextSkip: Pomiń Nagrody
   NextStage: Następny Akt
-  Archievement: Osiągnięcia
   UnlockLevel: Poziom Odblokowania
   EnemyTurn: Wróg
+  RarityOrder: Rzadkość
 MainMenu:
   ExitGame: Wyjdź z Gry
   SelectProfile: Wybierz Profil
@@ -110,13 +110,13 @@ UI:
   - '10'
   Divide: ','
   SideCloseHint: Kliknij, aby zamknąć
-  SeRemove: '{0} Zniknęło'
+  SeRemove: '{0} Znika'
   SeAmulet: '{0} Odparte'
   SpellTitled: '  {0} "{1}"'
   SpellUntitled: '"{0}"'
 StartGame:
   DifficultyTitle: Proszę wybrać poziom trudności
-  Rate: Utrudnienia
+  Rate: Złożoność
   Seed: Nasienie
   InvalidSeed: Nieprawidłowe nasienie
   SetSeed: Edytuj nasienie
@@ -173,9 +173,10 @@ Museum:
     T3: Rzadkie
     T4: Niepospolity
     T6: Sklep
-    T7: Wydarzenie
+    T7: Z Wydarzeń
     T5: Pospolity
   LockExhibit: Zablokowany eksponat
+  CardNotReady: "Ta karta jeszcze nie jest gotowa.\nProszę poczekać do następnej aktualizacji."
 Setting:
   Main: Ogólne
   Preference: Rozgrywka
@@ -199,7 +200,7 @@ Setting:
   AudioUi: Głośność UI
   TurboModeDescription: Sprawia, że większość animacji gra |znacznie szybciej|.
   KeywordDescription: "W ustawieniu |Krótkie|, chmurki nie będą już wyjaśniały pospolitych\
-    \ mechanik.\n|r:Zalecane tylko doświadczonym graczkom.|\n|d:Pospolite mechaniki\
+    \ mechanik.\n|r:Zalecane tylko doświadczonym graczkom.|\n|d:(Pospolite mechaniki\
     \ zawierają ||Moc||d:,| |Uduchowienie||d:,| |Blok||d:,| |Barierę||d:,| |Unik||d:,|\
     \ |Celną||d:,| |Manę Chromatyczną||d:,| |Ulepszenie| |d:oraz| |Zdolności||d:)|"
   Detailed: Dokładne
@@ -283,8 +284,8 @@ Map:
   EliteEnemy: Elitarny Wróg
   Supply: Dostawa Reisen
   Gap: Szpara
-  Shop: Sklep Takany
-  Adventure: Wydażenie
+  Shop: Sklep Takane
+  Adventure: Wydarzenie
   Boss: Boss
   Entry: Start
   Select: Wybór Bossa
@@ -323,7 +324,7 @@ Chat:
   Star: Okej!
   LunaSpell: Niech danmaku się zatrzyma.
   StarSpell: Wyłapię twój najdrobniejszy ruch~
-  Aya2: Mamy gderliwą podejrzaną próbującą zakłucić wywiad!
+  Aya2: Mamy gderliwą podejrzaną próbującą zakłócić wywiad!
   Aya3: Spójrzcie, co {0:cs} ma w swoich rękach! Do dowód, że to ona jest sprawczynią!
   Rin2: Oh! Jakżeż ty jesteś okrutna, panienko~
   Nitori1: Tyle się natrudziłam, modyfikując to.
@@ -331,7 +332,7 @@ Chat:
   YoumuTuanzi: Jeśli chcesz więcej Trójkolorowego Mrożonego Dango, proszę sobie pójść!
   Kokoro1: Wydaje mi się, jakby wiele z moich masek gdzieś zniknęło.
   Clownpiece1: Wróżki! Więcej danmaku! Więcej!
-  Clownpiece3: Czas na lunatyzm!
+  Clownpiece3: It's lunatic time!
   Siji1: Ukradanie eksponatów pod przykrywką śledztwa incydentu.
   SijiMystia: Jedzenie w restauracji beż płacenia. Wyrok wydłużony o rok.
   SijiTurn2: Pogardą wobec sądu. Wyrok wydłużony o rok.
@@ -484,7 +485,7 @@ Tooltip:
     Description: Kiedy życie spadnie do 0, |r:przegrywasz grę|.
   Money:
     Name: 'Złoto : {0}'
-    Description: Może być wydane w sklepie Takany.
+    Description: Może być wydane w sklepie Takane.
   Stage:
     Name: Akt {0}
     Description: Pokonaj bossa na końcu każdej mapy aby przejść Akt.
@@ -573,7 +574,7 @@ BattleHint:
   Prev: Poprz.
   Next: Nast.
   Intro: "Witaj na Wystawie Stolicy Księżyca! Postaraj się znaleźć zaginioną gałęź\
-    \ mitów!\nJeżeli już grałeś w jakiegokolwiek innego deckbuildera, może wybrać\
+    \ mitów!\nJeżeli już grałeś w jakiegokolwiek innego deckbuildera, możesz wybrać\
     \ |Drobne Wskazówki| aby obczaić specjalną część gry.\nKolejne wskazówki będą\
     \ się trzymały tej preferencji. Możesz dostosować ustawienia wskazówek w każdej\
     \ chwili w zakładce ustawień."
@@ -599,7 +600,7 @@ BattleHint:
     \ się w jej prawym górnym rogu.\nJest 7 rodzajów bazowej many: mana kolorowa <sprite=\"\
     ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\"\
     \ name=\"B\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"\
-    G\">, mana beż koloru <sprite=\"ManaSprite\" name=\"C\"> oraz <sprite=\"ManaSprite\"\
+    G\">, mana bez koloru <sprite=\"ManaSprite\" name=\"C\"> oraz <sprite=\"ManaSprite\"\
     \ name=\"P\">, która może zastąpić każdą inną manę.\nOgólny koszt jak <sprite=\"\
     ManaSprite\" name=\"2\"> można zapłacić dwoma dowolnymi manami."
 MessageDialog:

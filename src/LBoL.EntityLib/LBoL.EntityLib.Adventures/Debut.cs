@@ -32,19 +32,19 @@ public sealed class Debut : Adventure
 		storage.SetValue("$money", 100f);
 		storage.SetValue("$maxHp", num);
 		storage.SetValue("$power", num2);
-		Card[] array = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyUncommon, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), 3);
-		Card[] array2 = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), 1);
+		Card[] array = GameRun.RollCards(GameRun.DebutRng, new CardWeightTable(RarityWeightTable.OnlyUncommon, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), 3);
+		Card[] array2 = GameRun.RollCards(GameRun.DebutRng, new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), 1);
 		_exhibit = Stage.GetNeutralShiningExhibit();
 		storage.SetValue("$uncommonCard1", array[0].Id);
 		storage.SetValue("$uncommonCard2", array[1].Id);
 		storage.SetValue("$uncommonCard3", array[2].Id);
 		storage.SetValue("$rareCard", array2[0].Id);
 		storage.SetValue("$exhibit", _exhibit.Id);
-		Card[] array3 = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(new RarityWeightTable(1f, 0.6f, 0.06f, 0f), OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), 2);
-		storage.SetValue("$cardsMorph1", array3[0].Id);
+		Card card = GameRun.RollCard(GameRun.DebutRng, new CardWeightTable(RarityWeightTable.EliteCard, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot));
+		storage.SetValue("$cardsMorph", card.Id);
 		int money = GameRun.Money;
 		storage.SetValue("$allMoney", money);
-		Exhibit exhibit = Stage.RollExhibitInAdventure(new ExhibitWeightTable(RarityWeightTable.OnlyRare, new AppearanceWeightTable(1f, 0f, 1f, 0f)));
+		Exhibit exhibit = Stage.RollExhibitInAdventure(new ExhibitWeightTable(RarityWeightTable.OnlyRare, AppearanceWeightTable.NotInShop));
 		storage.SetValue("$rareExhibit", exhibit.Id);
 		storage.SetValue("$huiyeFlag", GameRun.KaguyaInDebut);
 	}
@@ -60,7 +60,7 @@ public sealed class Debut : Adventure
 			2,
 			3,
 			4
-		}.SampleMany(GameRun.AdventureRng, 2);
+		}.SampleMany(GameRun.DebutRng, 2);
 		Storage.SetValue("$bonusNo1", _bonusNos[0]);
 		Storage.SetValue("$bonusNo2", _bonusNos[1]);
 		for (int i = 0; i < 5; i++)

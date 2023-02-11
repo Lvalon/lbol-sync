@@ -14,7 +14,7 @@ using LBoL.EntityLib.StatusEffects.Enemy;
 namespace LBoL.EntityLib.EnemyUnits.Character;
 
 [UsedImplicitly]
-public sealed class Yuyuko : EnemyUnit
+public sealed class Yuyuko : EnemyUnit<IRinView>
 {
 	private enum MoveType
 	{
@@ -25,9 +25,11 @@ public sealed class Yuyuko : EnemyUnit
 		Spell
 	}
 
-	private MoveType Next { get; set; }
+	private int _attackWithDebuffTurn;
 
-	private int ShootCount { get; set; }
+	private int _shootIndicator;
+
+	private MoveType Next { get; set; }
 
 	private string SpellCard => GetSpellCardName(5, 6);
 
@@ -39,15 +41,33 @@ public sealed class Yuyuko : EnemyUnit
 
 	protected override void OnEnterBattle(BattleController battle)
 	{
-		Next = MoveType.Summon;
-		CountDown = ((GameRun.Difficulty == GameDifficulty.Lunatic) ? 1 : 2);
-		ShootCount = 1;
+		if (Difficulty == GameDifficulty.Lunatic)
+		{
+			Next = MoveType.Shoot;
+			CountDown = 1;
+			_attackWithDebuffTurn = 3;
+		}
+		else
+		{
+			Next = MoveType.Summon;
+			CountDown = 2;
+			_attackWithDebuffTurn = 4;
+		}
 		DebuffCount = 2;
 		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
+		View?.SetOrb("YuyukoTrail", 0);
+		View?.SetOrb("YuyukoTrail", 1);
 	}
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
 	{
+		if (Difficulty == GameDifficulty.Lunatic)
+		{
+			foreach (BattleAction item in SummonActions())
+			{
+				yield return item;
+			}
+		}
 		if (GameRun.ExtraFlags.Contains("YoumuMooncake"))
 		{
 			SadinYuebing sadinYuebing = Library.CreateExhibit<SadinYuebing>();
@@ -81,12 +101,14 @@ public sealed class Yuyuko : EnemyUnit
 		yield return PerformAction.Animation(this, "shoot3");
 		Type typeFromHandle = typeof(Weak);
 		PlayerUnit player = Battle.Player;
-		int? duration = Count1;
-		yield return new ApplyStatusEffectAction(typeFromHandle, player, null, duration, null, null, 0.3f, startAutoDecreasing: false);
+		int? duration = 3;
+		yield return new ApplyStatusEffectAction(typeFromHandle, player, null, duration, null, null, 0f, startAutoDecreasing: false);
+		yield return PerformAction.Animation(Battle.Player, "Hit", 0.3f);
 		Type typeFromHandle2 = typeof(Fragil);
 		PlayerUnit player2 = Battle.Player;
-		duration = Count1;
+		duration = 3;
 		yield return new ApplyStatusEffectAction(typeFromHandle2, player2, null, duration, null, null, 0.3f, startAutoDecreasing: false);
+		yield return PerformAction.Animation(Battle.Player, "Hit", 0.3f);
 	}
 
 	private IEnumerable<BattleAction> SummonActions()
@@ -115,21 +137,22 @@ public sealed class Yuyuko : EnemyUnit
 
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()
 	{
-		int shootCount;
 		switch (Next)
 		{
 		case MoveType.Shoot:
-			if (ShootCount > 0)
+			if (_shootIndicator == 0)
 			{
-				yield return AttackMove(GetMove(0), Gun1, Damage1, 1, isAccuracy: false, multiGun: false, withSpell: true);
-				shootCount = ShootCount - 1;
-				ShootCount = shootCount;
+				yield return AttackMove(GetMove(0), Gun1, Damage1, 3, isAccuracy: false, multiGun: false, withSpell: true);
+				_shootIndicator = 1;
 			}
 			else
 			{
-				yield return AttackMove(GetMove(1), Gun2, Damage2, 1, isAccuracy: false, multiGun: false, withSpell: true);
+				yield return AttackMove(GetMove(1), Gun2, Damage2, 2, isAccuracy: false, multiGun: false, withSpell: true);
+				_shootIndicator = 0;
+			}
+			if (TurnCounter > _attackWithDebuffTurn)
+			{
 				yield return NegativeMove(null, typeof(YuyukoDeath), 1);
-				ShootCount = EnemyMoveRng.NextInt(1, 2);
 			}
 			break;
 		case MoveType.DefendBuff:
@@ -149,8 +172,8 @@ public sealed class Yuyuko : EnemyUnit
 		default:
 			throw new ArgumentOutOfRangeException();
 		}
-		shootCount = CountDown;
-		if (shootCount == 1 || shootCount == 2)
+		int countDown = CountDown;
+		if (countDown == 1 || countDown == 2)
 		{
 			yield return new SimpleEnemyMove(Intention.CountDown(CountDown));
 		}

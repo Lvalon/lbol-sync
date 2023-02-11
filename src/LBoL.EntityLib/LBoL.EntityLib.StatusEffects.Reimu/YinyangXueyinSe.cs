@@ -19,7 +19,7 @@ public sealed class YinyangXueyinSe : StatusEffect
 
 	private IEnumerable<BattleAction> OnCardUsed(CardUsingEventArgs args)
 	{
-		if (!Battle.BattleShouldEnd && args.Card is YinyangCard)
+		if (!Battle.BattleShouldEnd && args.Card is YinyangCardBase)
 		{
 			NotifyActivating();
 			yield return new ApplyStatusEffectAction<TempFirepower>(Owner, Level);

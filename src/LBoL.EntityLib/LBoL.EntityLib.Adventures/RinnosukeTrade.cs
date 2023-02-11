@@ -8,7 +8,7 @@ using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Adventures;
 using LBoL.EntityLib.Exhibits.Adventure;
-using LBoL.EntityLib.Exhibits.Rare;
+using LBoL.EntityLib.Exhibits.Common;
 using UnityEngine;
 using Yarn;
 

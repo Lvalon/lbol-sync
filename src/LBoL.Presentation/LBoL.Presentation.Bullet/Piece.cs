@@ -84,11 +84,11 @@ public class Piece
 
 	public float LaserLastWave { get; }
 
-	public float PieceShakePower { get; }
-
 	public bool LastWave { get; }
 
 	public string LaunchSfx { get; }
+
+	public string HitBodySfx { get; }
 
 	public Piece(PieceConfig config)
 	{
@@ -129,5 +129,6 @@ public class Piece
 		LaserLastWave = config.LaserLastWave;
 		LastWave = config.LastWave;
 		LaunchSfx = config.LaunchSfx;
+		HitBodySfx = config.HitBodySfx;
 	}
 }

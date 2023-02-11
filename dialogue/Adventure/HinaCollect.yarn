@@ -1,3 +1,6 @@
+// Declared variables (initial values):
+// <<declare $card = "">>
+
 title: Main
 ---
 <<setAdventureImage "">>
@@ -6,7 +9,8 @@ title: Main
 "Ah, Miss {getPlayerShortName()} seems to have a lot of misfortune on her." #line:017720c
 <<lEnemyName Hina>>
 "Let me bear this misfortune for you." #line:0183740
--> [Accept] Remove all |Misfortune| cards. #line:02dcea4
+<<optionRandomCard 2 {$card}>>
+-> [Accept Help] Remove all |Misfortune| cards. #line:02dcea4
     <<uiSound HinaPurify>>
     <<yes>>
     {getPlayerName()} feels all her misfortune fading away. #line:06b252f
@@ -18,11 +22,15 @@ title: Main
         "Guess I can't take these souvenirs home with me..." #line:00241eb
     <<elseif getPlayerId() == "Sakuya">>
         <<lPlayerName>>
-        "Thank you, Hina." #line:0b979b0
+        "You cleaned up pretty well, Hina." #line:0b979b0
     <<else>>
         <<lPlayerName>>
         "Thank you, Hina." #line:076f484
     <<endif>>
+-> [Embrace Her] Gain a random |Misfortune|. #line:00dc670
+    <<gainCards {$card}>>
+    <<lPlayerName>>
+    "No, this time I'll bear it for you." #line:037bd0d
 -> [Leave] Nothing happens. #line:0a76aa4
     <<lEnemyName Hina>>
     "As wary as ever huh, I have nothing but pure intentions." #line:09f1923
