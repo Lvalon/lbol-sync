@@ -63,11 +63,11 @@ public sealed class Youmu : EnemyUnit
 		switch (Next)
 		{
 		case MoveType.DoubleAttack:
-			yield return AttackMove(Move0, Gun1, Damage1, Count1, isAccuracy: false, multiGun: true);
+			yield return AttackMove(Move0, Gun1, Damage1, Count1, isAccuracy: false, multiGun: true, withSpell: true);
 			yield return DefendMove(this, null, 0, 0, Defend, cast: false);
 			break;
 		case MoveType.AttackAndAddCard:
-			yield return AttackMove(Move1, Gun2, Damage2);
+			yield return AttackMove(Move1, Gun2, Damage2, 1, isAccuracy: false, multiGun: false, withSpell: true);
 			yield return AddCardMove(null, Library.CreateCards<Wushuai>(Count2), 1);
 			break;
 		case MoveType.Spell:

@@ -443,7 +443,11 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 							abandonButton.interactable = false;
 							foreach (CardWidget item3 in widgets)
 							{
-								item3.gameObject.GetComponent<Button>().enabled = false;
+								Button component = item3.GetComponent<Button>();
+								if (component != null)
+								{
+									component.enabled = false;
+								}
 							}
 							if (_bufferedCardWidget != null)
 							{
@@ -494,7 +498,11 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 		abandonButton.interactable = false;
 		foreach (CardWidget cardWidget in cardWidgets)
 		{
-			cardWidget.gameObject.GetComponent<Button>().enabled = false;
+			Button component = cardWidget.GetComponent<Button>();
+			if (component != null)
+			{
+				component.enabled = false;
+			}
 		}
 		Singleton<GameMaster>.Instance.CurrentGameRun.AbandonReward(rewardWidget.StationReward);
 		UnityEngine.Object.Destroy(rewardWidget.gameObject);
