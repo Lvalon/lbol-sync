@@ -20,9 +20,11 @@ public class EnemyGroup : IEnumerable<EnemyUnit>, IEnumerable
 
 	public Vector2 PlayerRootV2 { get; }
 
-	public string PreBattleDialogName { get; private set; }
+	public string PreBattleDialogName { get; }
 
-	public string PostBattleDialogName { get; private set; }
+	public string PostBattleDialogName { get; }
+
+	public float DebutTime { get; }
 
 	public int Count => _enemies.Count;
 
@@ -30,7 +32,7 @@ public class EnemyGroup : IEnumerable<EnemyUnit>, IEnumerable
 
 	public IEnumerable<EnemyUnit> Deads => _enemies.Where((EnemyUnit e) => e.IsDead);
 
-	internal EnemyGroup(string id, IEnumerable<EnemyGroupEntry.EntrySource> entries, EnemyType enemyType, string formationName, Vector2 playerRootV2, string preBattleDialogName = null, string postBattleDialogName = null)
+	internal EnemyGroup(string id, IEnumerable<EnemyGroupEntry.EntrySource> entries, EnemyType enemyType, string formationName, Vector2 playerRootV2, string preBattleDialogName, string postBattleDialogName, float debutTime)
 	{
 		Id = id;
 		_enemies = new List<EnemyUnit>();
@@ -46,6 +48,7 @@ public class EnemyGroup : IEnumerable<EnemyUnit>, IEnumerable
 		PlayerRootV2 = playerRootV2;
 		PreBattleDialogName = preBattleDialogName;
 		PostBattleDialogName = postBattleDialogName;
+		DebutTime = debutTime;
 	}
 
 	public IEnumerator<EnemyUnit> GetEnumerator()

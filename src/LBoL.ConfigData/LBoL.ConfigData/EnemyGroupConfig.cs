@@ -23,6 +23,8 @@ public sealed class EnemyGroupConfig
 
 	public EnemyType EnemyType { get; private set; }
 
+	public float DebutTime { get; private set; }
+
 	public bool RollBossExhibit { get; private set; }
 
 	public Vector2 PlayerRoot { get; private set; }
@@ -31,13 +33,14 @@ public sealed class EnemyGroupConfig
 
 	public string PostBattleDialogName { get; private set; }
 
-	private EnemyGroupConfig(string Id, string Name, string FormationName, IReadOnlyList<string> Enemies, EnemyType EnemyType, bool RollBossExhibit, Vector2 PlayerRoot, string PreBattleDialogName, string PostBattleDialogName)
+	private EnemyGroupConfig(string Id, string Name, string FormationName, IReadOnlyList<string> Enemies, EnemyType EnemyType, float DebutTime, bool RollBossExhibit, Vector2 PlayerRoot, string PreBattleDialogName, string PostBattleDialogName)
 	{
 		this.Id = Id;
 		this.Name = Name;
 		this.FormationName = FormationName;
 		this.Enemies = Enemies;
 		this.EnemyType = EnemyType;
+		this.DebutTime = DebutTime;
 		this.RollBossExhibit = RollBossExhibit;
 		this.PlayerRoot = PlayerRoot;
 		this.PreBattleDialogName = PreBattleDialogName;
@@ -59,7 +62,7 @@ public sealed class EnemyGroupConfig
 
 	public override string ToString()
 	{
-		return "{EnemyGroupConfig Id=" + ConfigDataManager.System_String.ToString(Id) + ", Name=" + ConfigDataManager.System_String.ToString(Name) + ", FormationName=" + ConfigDataManager.System_String.ToString(FormationName) + ", Enemies=[" + string.Join(", ", Enemies.Select((string v1) => ConfigDataManager.System_String.ToString(v1))) + "], EnemyType=" + EnemyType.ToString() + ", RollBossExhibit=" + ConfigDataManager.System_Boolean.ToString(RollBossExhibit) + ", PlayerRoot=" + ConfigDataManager.UnityEngine_Vector2.ToString(PlayerRoot) + ", PreBattleDialogName=" + ConfigDataManager.System_String.ToString(PreBattleDialogName) + ", PostBattleDialogName=" + ConfigDataManager.System_String.ToString(PostBattleDialogName) + "}";
+		return "{EnemyGroupConfig Id=" + ConfigDataManager.System_String.ToString(Id) + ", Name=" + ConfigDataManager.System_String.ToString(Name) + ", FormationName=" + ConfigDataManager.System_String.ToString(FormationName) + ", Enemies=[" + string.Join(", ", Enemies.Select((string v1) => ConfigDataManager.System_String.ToString(v1))) + "], EnemyType=" + EnemyType.ToString() + ", DebutTime=" + ConfigDataManager.System_Single.ToString(DebutTime) + ", RollBossExhibit=" + ConfigDataManager.System_Boolean.ToString(RollBossExhibit) + ", PlayerRoot=" + ConfigDataManager.UnityEngine_Vector2.ToString(PlayerRoot) + ", PreBattleDialogName=" + ConfigDataManager.System_String.ToString(PreBattleDialogName) + ", PostBattleDialogName=" + ConfigDataManager.System_String.ToString(PostBattleDialogName) + "}";
 	}
 
 	private static void Load(byte[] bytes)
@@ -68,7 +71,7 @@ public sealed class EnemyGroupConfig
 		EnemyGroupConfig[] array = new EnemyGroupConfig[binaryReader.ReadInt32()];
 		for (int i = 0; i < array.Length; i++)
 		{
-			array[i] = new EnemyGroupConfig(ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.ReadList(binaryReader, (BinaryReader r1) => ConfigDataManager.System_String.ReadFrom(r1)), (EnemyType)binaryReader.ReadInt32(), ConfigDataManager.System_Boolean.ReadFrom(binaryReader), ConfigDataManager.UnityEngine_Vector2.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader));
+			array[i] = new EnemyGroupConfig(ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.ReadList(binaryReader, (BinaryReader r1) => ConfigDataManager.System_String.ReadFrom(r1)), (EnemyType)binaryReader.ReadInt32(), ConfigDataManager.System_Single.ReadFrom(binaryReader), ConfigDataManager.System_Boolean.ReadFrom(binaryReader), ConfigDataManager.UnityEngine_Vector2.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader));
 		}
 		_data = array;
 		_IdTable = _data.ToDictionary((EnemyGroupConfig elem) => elem.Id);

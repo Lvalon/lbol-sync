@@ -3038,20 +3038,21 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 
 	private IEnumerator PreloadEnemyGroup(EnemyGroup group)
 	{
-		GameDirector.HidePlayer();
 		GameDirector.MovePlayer(group.PlayerRootV2);
 		foreach (EnemyUnit item in group)
 		{
 			yield return GameDirector.LoadEnemyAsync(item, group.FormationName).ToCoroutine();
 		}
+		GameDirector.HideAll();
 	}
 
 	private IEnumerator BattleStationFlow(BattleStation battleStation)
 	{
-		GameDirector.RevealPlayer();
-		GameDirector.PlayerDebutAnimation();
+		GameDirector.RevealAll();
+		GameDirector.DebutAnimation();
 		GameRunController gameRun = battleStation.GameRun;
 		EnemyGroup enemyGroup = battleStation.EnemyGroup;
+		yield return new WaitForSeconds(enemyGroup.DebutTime);
 		string preBattleDialogName = enemyGroup.PreBattleDialogName;
 		string postBattleDialogName = enemyGroup.PostBattleDialogName;
 		DialogStorage storage = new DialogStorage();
@@ -3092,7 +3093,9 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 			{
 				yield return GameDirector.LoadEnemyAsync(item, group.FormationName).ToCoroutine();
 			}
+			GameDirector.DebutAnimation();
 			EnemyGroup enemyGroup = station.EnemyGroup;
+			yield return new WaitForSeconds(enemyGroup.DebutTime);
 			string preBattleDialogName = enemyGroup.PreBattleDialogName;
 			string postBattleDialogName = enemyGroup.PostBattleDialogName;
 			DialogStorage storage = new DialogStorage();

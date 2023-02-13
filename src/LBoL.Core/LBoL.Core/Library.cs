@@ -433,7 +433,7 @@ public static class Library
 
 	private static EnemyGroupEntry CreateEnemyGroupEntryFromConfig(EnemyGroupConfig config)
 	{
-		EnemyGroupEntry enemyGroupEntry = new EnemyGroupEntry(config.Id, config.EnemyType, config.RollBossExhibit, config.FormationName, config.PlayerRoot, config.PreBattleDialogName, config.PostBattleDialogName);
+		EnemyGroupEntry enemyGroupEntry = new EnemyGroupEntry(config);
 		foreach (var (rootIndex, text) in config.Enemies.WithIndices())
 		{
 			if (text != "Empty")

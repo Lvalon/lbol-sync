@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using LBoL.Base;
+using LBoL.ConfigData;
 using UnityEngine;
 
 namespace LBoL.Core.Units;
@@ -26,30 +27,27 @@ public class EnemyGroupEntry : IEnumerable<EnemyGroupEntry.EntrySource>, IEnumer
 
 	private List<EntrySource> _list;
 
-	public string Id { get; }
+	public EnemyGroupConfig Config { get; }
 
-	public EnemyType EnemyType { get; }
+	public string Id => Config.Id;
 
-	public bool RollBossExhibit { get; }
+	public EnemyType EnemyType => Config.EnemyType;
 
-	public string FormationName { get; }
+	public bool RollBossExhibit => Config.RollBossExhibit;
 
-	public Vector2 PlayerRootV2 { get; }
+	public string FormationName => Config.FormationName;
 
-	public string PreBattleDialogName { get; }
+	public Vector2 PlayerRootV2 => Config.PlayerRoot;
 
-	public string PostBattleDialogName { get; }
+	public string PreBattleDialogName => Config.PreBattleDialogName;
 
-	public EnemyGroupEntry(string id, EnemyType enemyType, bool rollBossExhibit, string formationName = null, Vector2 playerRootV2 = default(Vector2), string preBattleDialogName = null, string postBattleDialogName = null)
+	public string PostBattleDialogName => Config.PostBattleDialogName;
+
+	public float DebutTime => Config.DebutTime;
+
+	public EnemyGroupEntry(EnemyGroupConfig config)
 	{
-		bool flag = rollBossExhibit;
-		Id = id;
-		EnemyType = enemyType;
-		RollBossExhibit = flag;
-		FormationName = formationName;
-		PlayerRootV2 = playerRootV2;
-		PreBattleDialogName = preBattleDialogName;
-		PostBattleDialogName = postBattleDialogName;
+		Config = config;
 	}
 
 	public void Add(Type type)
@@ -64,7 +62,7 @@ public class EnemyGroupEntry : IEnumerable<EnemyGroupEntry.EntrySource>, IEnumer
 
 	internal EnemyGroup Generate(GameRunController gameRun)
 	{
-		EnemyGroup enemyGroup = new EnemyGroup(Id, _entries, EnemyType, FormationName, PlayerRootV2, PreBattleDialogName, PostBattleDialogName);
+		EnemyGroup enemyGroup = new EnemyGroup(Id, _entries, EnemyType, FormationName, PlayerRootV2, PreBattleDialogName, PostBattleDialogName, DebutTime);
 		foreach (EnemyUnit item in enemyGroup)
 		{
 			item.EnterGameRun(gameRun);

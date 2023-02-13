@@ -414,9 +414,13 @@ public class GameDirector : Singleton<GameDirector>
 		return Singleton<GameDirector>.Instance.EnemyUnitViews.FirstOrDefault((UnitView e) => e.Unit == enemy);
 	}
 
-	public static void PlayerDebutAnimation()
+	public static void DebutAnimation()
 	{
-		Player.PlayAnimation("debut");
+		Player.DebutAnimation();
+		foreach (UnitView enemy in Enemies)
+		{
+			enemy.DebutAnimation();
+		}
 	}
 
 	public static IEnumerable<UnitView> EnumeratePotentialTargets(TargetType targetType)

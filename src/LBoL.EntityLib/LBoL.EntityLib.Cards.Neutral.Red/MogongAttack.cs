@@ -77,7 +77,7 @@ public sealed class MogongAttack : Card
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return AttackAction(selector);
 		yield return DefenseAction(cast: false);
+		yield return AttackAction(selector);
 	}
 }

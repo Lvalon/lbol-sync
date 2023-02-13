@@ -42,7 +42,7 @@ public sealed class ReimuFreeAttackSe : StatusEffect
 		{
 			if (card.CardType == CardType.Attack)
 			{
-				card.FreeBaseCost = true;
+				card.FreeCost = true;
 			}
 		}
 	}
@@ -53,7 +53,7 @@ public sealed class ReimuFreeAttackSe : StatusEffect
 		{
 			if (item.CardType == CardType.Attack)
 			{
-				item.FreeBaseCost = false;
+				item.FreeCost = false;
 			}
 		}
 	}

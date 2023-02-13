@@ -20,7 +20,7 @@ public sealed class SingleRoute : Stage
 		EnemyPoolAct2 = new UniqueRandomPool<string>(fallback: true) { "14" };
 		EnemyPoolAct3 = new UniqueRandomPool<string>(fallback: true) { "17" };
 		EliteEnemyPool = new UniqueRandomPool<string>(fallback: true) { "Aya" };
-		BossPool = new RepeatableRandomPool<string> { "Junko" };
+		BossPool = new RepeatableRandomPool<string> { "Seija" };
 		AdventurePool = new UniqueRandomPool<Type>(fallback: true) { typeof(DoremyPortal) };
 	}
 

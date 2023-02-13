@@ -40,7 +40,7 @@ public sealed class Junko : EnemyUnit
 	private IEnumerable<BattleAction> StartActions()
 	{
 		yield return PerformAction.Spell(this, "掌上的纯光");
-		yield return PerformAction.Animation(this, "skill1");
+		yield return PerformAction.Animation(this, "spell");
 		yield return PerformAction.Gun(this, Battle.Player, "Junko3", 1f);
 		yield return new AddCardsToDiscardAction(Library.CreateCards<Chunguang>(Count1));
 	}
@@ -48,7 +48,7 @@ public sealed class Junko : EnemyUnit
 	private IEnumerable<BattleAction> BuffAndClear()
 	{
 		yield return new EnemyMoveAction(this, GetSpellCardName(null, 3));
-		yield return PerformAction.Animation(this, "skill1");
+		yield return PerformAction.Animation(this, "spell");
 		yield return PerformAction.Gun(this, Battle.Player, "Junko3B", 1f);
 		yield return new ApplyStatusEffectAction<Firepower>(this, 2);
 		yield return PerformAction.Sfx("JingHua");

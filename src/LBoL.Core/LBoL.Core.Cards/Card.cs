@@ -391,16 +391,22 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
+	public bool FreeCost { get; set; }
+
 	public ManaGroup Cost
 	{
 		get
 		{
 			ManaGroup corrected = (TurnCost + AuraCost).Corrected;
-			if (!IsPurified)
+			if (!FreeCost)
 			{
-				return corrected;
+				if (!IsPurified)
+				{
+					return corrected;
+				}
+				return corrected.WithoutTrivial();
 			}
-			return corrected.WithoutTrivial();
+			return ManaGroup.Empty;
 		}
 	}
 
@@ -422,17 +428,11 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
-	public bool FreeBaseCost { get; set; }
-
 	public ManaGroup BaseCost
 	{
 		get
 		{
-			if (!FreeBaseCost)
-			{
-				return _baseCost;
-			}
-			return ManaGroup.Empty;
+			return _baseCost;
 		}
 		private set
 		{
@@ -1122,7 +1122,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		card.PlayCount = PlayCount;
 		card.IsGamerunInitial = false;
 		card.IsCopy = true;
-		card.FreeBaseCost = FreeBaseCost;
+		card.FreeCost = FreeCost;
 		return card;
 	}
 

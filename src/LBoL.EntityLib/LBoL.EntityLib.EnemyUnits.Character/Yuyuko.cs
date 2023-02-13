@@ -114,7 +114,7 @@ public sealed class Yuyuko : EnemyUnit<IRinView>
 	private IEnumerable<BattleAction> SummonActions()
 	{
 		yield return new EnemyMoveAction(this, GetMove(4));
-		yield return PerformAction.Animation(this, "shoot3", 0.5f);
+		yield return PerformAction.Animation(this, "shoot2", 0.5f);
 		int i;
 		for (i = 0; i < 2; i++)
 		{

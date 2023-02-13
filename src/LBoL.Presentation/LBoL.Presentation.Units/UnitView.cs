@@ -330,6 +330,8 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	public Action ClickHandler { get; set; }
 
+	private bool IsPlayer { get; set; }
+
 	public bool Flip
 	{
 		get
@@ -597,7 +599,10 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private void SpellDeclareHandler(string spellName)
 	{
-		SpellAnimation();
+		if (IsPlayer)
+		{
+			SpellAnimation();
+		}
 		AudioManager.PlaySfx("SpellDeclare");
 		SpellConfig spellConfig = SpellConfig.FromId(spellName);
 		if (spellConfig == null)
@@ -1206,17 +1211,6 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		AudioManager.PlaySfx(e.Data.Name);
 	}
 
-	public void PlayUnityAnime(string animationName, float delay)
-	{
-		StartCoroutine(CoPlayUnityAnime(animationName, delay));
-	}
-
-	private IEnumerator CoPlayUnityAnime(string animationName, float delay)
-	{
-		yield return new WaitForSeconds(delay);
-		SetTrigger(animationName);
-	}
-
 	public void PlayAnimation(string animationName)
 	{
 		SetAnimation(animationName);
@@ -1459,6 +1453,14 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	private void SpellAnimation()
 	{
 		SetAnimation("spell");
+	}
+
+	public void DebutAnimation()
+	{
+		if (AllAnimationNames.Contains("debut"))
+		{
+			PlayAnimation("debut");
+		}
 	}
 
 	private void SetTrigger(string triggerName)
@@ -1773,6 +1775,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			if (player)
 			{
 				name = _unitName + "(Player)";
+				IsPlayer = true;
 			}
 			else
 			{

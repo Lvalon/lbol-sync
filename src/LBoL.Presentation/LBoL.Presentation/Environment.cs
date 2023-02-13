@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using LBoL.Base.Extensions;
 using LBoL.ConfigData;
-using LBoL.Core.SaveData;
 using LBoL.Presentation.Units;
 using Spine;
 using UnityEngine;
@@ -13,10 +12,7 @@ namespace LBoL.Presentation;
 public class Environment : MonoBehaviour
 {
 	[SerializeField]
-	private Transform spineRoot;
-
-	[SerializeField]
-	private Transform spriteRoot;
+	private Transform stageRoot;
 
 	[SerializeField]
 	private GameObject gapRoot;
@@ -31,7 +27,7 @@ public class Environment : MonoBehaviour
 	private List<EnvironmentObject> templates;
 
 	[SerializeField]
-	private List<Transform> simpleTemplates;
+	private List<EnvironmentObject> simpleTemplates;
 
 	private static bool _inGapRoom;
 
@@ -52,7 +48,7 @@ public class Environment : MonoBehaviour
 	private void Awake()
 	{
 		Instance = this;
-		spineRoot.gameObject.SetActive(value: true);
+		stageRoot.gameObject.SetActive(value: true);
 		gapRoot.SetActive(value: false);
 		yukariRoom.gameObject.SetActive(value: false);
 		yukariRoomSimple.SetActive(value: false);
@@ -67,24 +63,8 @@ public class Environment : MonoBehaviour
 		}
 	}
 
-	private void OnEnable()
-	{
-		GameMaster.SettingsChanged += OnSettingsChanged;
-	}
-
-	private void OnDisable()
-	{
-		GameMaster.SettingsChanged -= OnSettingsChanged;
-	}
-
-	private void OnSettingsChanged(GameSettingsSaveData saveData)
-	{
-		Debug.Log("AnimatingEnvironment setting changed: " + GameMaster.IsAnimatingEnvironmentEnabled);
-	}
-
 	public IEnumerator LoadEnvironment(string stageId, int stationLevel)
 	{
-		_ = GameMaster.IsAnimatingEnvironmentEnabled;
 		StageName = stageId;
 		StationLevel = stationLevel;
 		StageConfig stageConfig = StageConfig.FromId(StageName);
@@ -111,16 +91,30 @@ public class Environment : MonoBehaviour
 		}
 		if (text == CurrentEnvironmentName && CurrentEnvironment != null)
 		{
-			spineRoot.gameObject.SetActive(value: true);
+			stageRoot.gameObject.SetActive(value: true);
 			yield break;
 		}
-		EnvironmentObject original = templates[0];
-		foreach (EnvironmentObject template in templates)
+		EnvironmentObject original = simpleTemplates[0];
+		if (GameMaster.IsAnimatingEnvironmentEnabled)
 		{
-			if (template.name == text)
+			foreach (EnvironmentObject template in templates)
 			{
-				original = template;
-				break;
+				if (template.name == text)
+				{
+					original = template;
+					break;
+				}
+			}
+		}
+		else
+		{
+			foreach (EnvironmentObject simpleTemplate in simpleTemplates)
+			{
+				if (simpleTemplate.name == text)
+				{
+					original = simpleTemplate;
+					break;
+				}
 			}
 		}
 		if (CurrentEnvironment != null)
@@ -128,17 +122,17 @@ public class Environment : MonoBehaviour
 			ClearEnvironment();
 		}
 		CurrentEnvironmentName = text;
-		CurrentEnvironment = UnityEngine.Object.Instantiate(original, spineRoot);
+		CurrentEnvironment = UnityEngine.Object.Instantiate(original, stageRoot);
 		if (CurrentEnvironment.skeletonAnimation != null)
 		{
 			TryToSetAnimation = true;
 		}
-		spineRoot.gameObject.SetActive(value: true);
+		stageRoot.gameObject.SetActive(value: true);
 	}
 
 	public void ClearEnvironment()
 	{
-		spineRoot.gameObject.SetActive(value: false);
+		stageRoot.gameObject.SetActive(value: false);
 		UnityEngine.Object.Destroy(CurrentEnvironment.gameObject);
 		StageName = null;
 		CurrentEnvironment = null;
@@ -156,7 +150,7 @@ public class Environment : MonoBehaviour
 			return;
 		}
 		_inGapRoom = true;
-		Instance.spineRoot.gameObject.SetActive(value: false);
+		Instance.stageRoot.gameObject.SetActive(value: false);
 		Instance.gapRoot.SetActive(value: true);
 		GameDirector.HideAll();
 		if (GameMaster.IsAnimatingEnvironmentEnabled)
@@ -175,7 +169,7 @@ public class Environment : MonoBehaviour
 			return;
 		}
 		_inGapRoom = false;
-		Instance.spineRoot.gameObject.SetActive(value: true);
+		Instance.stageRoot.gameObject.SetActive(value: true);
 		Instance.gapRoot.SetActive(value: false);
 		GameDirector.RevealAll();
 		if (GameMaster.IsAnimatingEnvironmentEnabled)

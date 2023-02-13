@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.ConfigData;
@@ -99,21 +98,6 @@ public class SelectDebugPanel : UiPanel<BattleAdvTestStation>
 				Hide();
 			});
 			button.gameObject.SetActive(value: true);
-		}
-	}
-
-	private static IEnumerable<EnemyGroupEntry> EnumerateEnemyUnitEntries()
-	{
-		foreach (var (type, enemyUnitConfig) in Library.EnumerateEnemyUnitTypes())
-		{
-			if (enemyUnitConfig == null)
-			{
-				Debug.LogWarning("Cannot find EnemyConfig for " + type.Name + ", skipped");
-			}
-			else if (!enemyUnitConfig.OnlyLore)
-			{
-				yield return new EnemyGroupEntry(enemyUnitConfig.Id, enemyUnitConfig.Type, rollBossExhibit: false, "Single", new Vector2(-3f, 0.5f)) { type };
-			}
 		}
 	}
 

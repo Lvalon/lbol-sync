@@ -33,11 +33,9 @@ public sealed class Seija : EnemyUnit
 
 	private int _itemCount;
 
+	private const float BuffTime = 1f;
+
 	private MoveType Next { get; set; }
-
-	private int ShendengLevel => 3;
-
-	private int QiannianLimit => 10;
 
 	private string LastType { get; set; }
 
@@ -57,7 +55,7 @@ public sealed class Seija : EnemyUnit
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
 	{
 		yield return PerformAction.Spell(this, "道具的救世主");
-		yield return PerformAction.Animation(this, "shoot3", 0.5f);
+		yield return PerformAction.Animation(this, "spell");
 		yield return PerformAction.Effect(this, "GuirenAura", 0f, "GuirenAura", 0f, PerformAction.EffectBehavior.Add);
 		Seija target = this;
 		int? limit = 300;
@@ -65,7 +63,7 @@ public sealed class Seija : EnemyUnit
 		yield return PerformAction.Effect(this, "SeijaExhibitLoop", 0f, null, 0f, PerformAction.EffectBehavior.Add);
 		Seija target2 = this;
 		GameDifficulty difficulty = GameRun.Difficulty;
-		yield return new ApplyStatusEffectAction<SingleJiandaoSe>(target2, (difficulty != GameDifficulty.Lunatic && difficulty != GameDifficulty.Hard) ? 1 : 2);
+		yield return new ApplyStatusEffectAction<SingleJiandaoSe>(target2, (difficulty != GameDifficulty.Lunatic && difficulty != GameDifficulty.Hard) ? 1 : 2, null, null, null, 1f);
 		_itemCount = 1;
 		if (Difficulty == GameDifficulty.Lunatic)
 		{
@@ -77,6 +75,7 @@ public sealed class Seija : EnemyUnit
 	private IEnumerable<BattleAction> StartActions()
 	{
 		yield return PerformAction.Spell(this, "天下翻覆");
+		yield return PerformAction.Animation(this, "spell", 0.6f);
 		yield return BuffByType(_pool);
 		_itemCount = 2;
 	}
@@ -84,7 +83,7 @@ public sealed class Seija : EnemyUnit
 	private IEnumerable<BattleAction> BuffAndClear()
 	{
 		yield return PerformAction.Spell(this, "逆转攻势");
-		yield return PerformAction.Animation(this, "shoot3", 0.5f);
+		yield return PerformAction.Animation(this, "spell", 0.6f);
 		yield return PerformAction.Sfx("JingHua");
 		List<StatusEffect> list = StatusEffects.Where((StatusEffect se) => se.Type == StatusEffectType.Negative).ToList();
 		foreach (StatusEffect item in list)
@@ -130,18 +129,18 @@ public sealed class Seija : EnemyUnit
 	{
 		if (type == typeof(ShendengSe))
 		{
-			return new ApplyStatusEffectAction<ShendengSe>(this, ShendengLevel);
+			return new ApplyStatusEffectAction<ShendengSe>(this, 3, null, null, null, 1f);
 		}
 		if (type == typeof(MadokaBowSe))
 		{
-			return new ApplyStatusEffectAction<MadokaBowSe>(this, 2);
+			return new ApplyStatusEffectAction<MadokaBowSe>(this, 2, null, null, null, 1f);
 		}
 		if (type == typeof(QiannianShenqiSe))
 		{
-			int? limit = QiannianLimit;
-			return new ApplyStatusEffectAction<QiannianShenqiSe>(this, null, null, null, limit);
+			int? limit = 10;
+			return new ApplyStatusEffectAction<QiannianShenqiSe>(this, null, null, null, limit, 1f);
 		}
-		return new ApplyStatusEffectAction(type, this);
+		return new ApplyStatusEffectAction(type, this, null, null, null, null, 1f);
 	}
 
 	private IEnumerable<BattleAction> PlayerLose()
