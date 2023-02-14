@@ -145,7 +145,7 @@ public sealed class Rin : EnemyUnit<IRinView>
 		yield return new EnemyMoveAction(this, GetMove(1));
 		yield return PerformAction.Animation(this, "shoot3");
 		int summonAmountMax = SummonSe.Level;
-		int num = AllAliveEnemies.Count((EnemyUnit enemyUnit) => enemyUnit is Guihuo);
+		int num = AllAliveEnemies.Count((EnemyUnit enemy) => enemy is Guihuo);
 		if (summonAmountMax + num > 3)
 		{
 			Debug.LogError("Rin is Trying to summon too many guihuos, which should not happen.");
@@ -159,7 +159,7 @@ public sealed class Rin : EnemyUnit<IRinView>
 			{
 				_summonRootIndex++;
 				_summonRootIndex %= 3;
-				if (AllAliveEnemies.All((EnemyUnit enemyUnit) => enemyUnit.RootIndex != _summonRootIndex))
+				if (!Battle.IsAnyoneInRootIndex(_summonRootIndex))
 				{
 					summonIndex = _summonRootIndex;
 					break;
@@ -171,8 +171,11 @@ public sealed class Rin : EnemyUnit<IRinView>
 			}
 			SummonSe.Level--;
 			yield return new SpawnEnemyAction(this, GetGuihuoType(rinOrbData.Color), summonIndex);
-			EnemyUnit enemy = AllAliveEnemies.FirstOrDefault((EnemyUnit enemyUnit) => enemyUnit.RootIndex == summonIndex);
-			yield return new WaitForCoroutineAction(View?.MoveOrbToEnemy(enemy));
+			EnemyUnit enemyByRootIndex = Battle.GetEnemyByRootIndex(summonIndex);
+			if (enemyByRootIndex != null)
+			{
+				yield return new WaitForCoroutineAction(View?.MoveOrbToEnemy(enemyByRootIndex));
+			}
 		}
 	}
 

@@ -4,33 +4,27 @@ using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
+using LBoL.EntityLib.EnemyUnits.Character;
 
-namespace LBoL.EntityLib.StatusEffects.Enemy;
+namespace LBoL.EntityLib.StatusEffects.Enemy.SeijaItems;
 
-public sealed class QiannianShenqiSe : StatusEffect
+public sealed class SihunYuSe : StatusEffect
 {
 	protected override void OnAdded(Unit unit)
 	{
-		HandleOwnerEvent(Battle.Player.TurnStarting, (UnitEventArgs _) =>
-		{
-			Count = Limit;
-		});
-		HandleOwnerEvent(Battle.Predraw, OnPredraw);
+		ReactOwnerEvent(Owner.TurnEnded, OnOwnerTurnEnded);
 		React(FirstGain(unit));
 	}
 
-	private void OnPredraw(CardEventArgs args)
+	private IEnumerable<BattleAction> OnOwnerTurnEnded(UnitEventArgs args)
 	{
-		if (Count > 0)
+		if (Owner is Seija { ItemCount: >=4 })
 		{
-			int count = Count - 1;
-			Count = count;
+			for (int i = 0; i < 5; i++)
+			{
+			}
 		}
-		else
-		{
-			NotifyActivating();
-			args.CancelBy(this);
-		}
+		return null;
 	}
 
 	private IEnumerable<BattleAction> FirstGain(Unit unit)

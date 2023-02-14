@@ -4,7 +4,7 @@ using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Randoms;
 using LBoL.Core.Stations;
-using LBoL.EntityLib.Adventures.FirstPlace;
+using LBoL.EntityLib.Adventures.Stage2;
 using LBoL.EntityLib.Exhibits;
 using LBoL.EntityLib.Exhibits.Shining;
 
@@ -21,7 +21,7 @@ public sealed class SingleRoute : Stage
 		EnemyPoolAct3 = new UniqueRandomPool<string>(fallback: true) { "17" };
 		EliteEnemyPool = new UniqueRandomPool<string>(fallback: true) { "Aya" };
 		BossPool = new RepeatableRandomPool<string> { "Seija" };
-		AdventurePool = new UniqueRandomPool<Type>(fallback: true) { typeof(DoremyPortal) };
+		AdventurePool = new UniqueRandomPool<Type>(fallback: true) { typeof(BuduSuanming) };
 	}
 
 	public override void InitBoss(RandomGen rng)

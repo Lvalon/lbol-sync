@@ -1,0 +1,40 @@
+// Declared variables (initial values):
+// <<declare $money = 0>>
+// <<declare $bossId = "">>
+// <<declare $bossName = "">>
+// <<declare $hostId = "">>
+// <<declare $hostName = "">>
+// <<declare $debutName = "">>
+
+title: Main
+---
+<<setAdventureImage "">>
+<<enemyTitle Budu>>
+<<lEnemyName Budu>>
+(no English text) #line:0b3de88
+<<optionTooltip 1 "Explain.Title" "Explain.SaveWhenSelect">>
+<<optionTooltip 2 "Explain.Title" "Explain.SaveWhenSelect">>
+-> (no English text) #line:07cdbe4
+    <<saveAndJump Boss>>
+-> (no English text) #line:0152f90
+    <<saveAndJump Debut>>
+-> (no English text) #line:028834f
+    <<lPlayerName>>
+    (no English text) #line:010d2bd
+===
+
+title: Boss
+---
+<<consumeMoney {$money}>>
+<<uiSound Bought>>
+<<lEnemyName Budu>>
+(no English text) #line:0b5f8ae
+===
+
+title: Debut
+---
+<<consumeMoney {$money}>>
+<<uiSound Bought>>
+<<lEnemyName Budu>>
+(no English text) #line:0607cc8
+===

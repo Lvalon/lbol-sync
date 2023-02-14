@@ -5,26 +5,31 @@ using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 
-namespace LBoL.EntityLib.StatusEffects.Enemy;
+namespace LBoL.EntityLib.StatusEffects.Enemy.SeijaItems;
 
-public sealed class HolyGrailSe : StatusEffect
+public sealed class QiannianShenqiSe : StatusEffect
 {
-	private bool _done;
-
 	protected override void OnAdded(Unit unit)
 	{
-		_done = false;
-		ReactOwnerEvent(Owner.TurnStarted, OnOwnerTurnStarted);
+		HandleOwnerEvent(Battle.Player.TurnStarting, (UnitEventArgs _) =>
+		{
+			Count = Limit;
+		});
+		HandleOwnerEvent(Battle.Predraw, OnPredraw);
 		React(FirstGain(unit));
 	}
 
-	private IEnumerable<BattleAction> OnOwnerTurnStarted(UnitEventArgs args)
+	private void OnPredraw(CardEventArgs args)
 	{
-		if (!_done)
+		if (Count > 0)
+		{
+			int count = Count - 1;
+			Count = count;
+		}
+		else
 		{
 			NotifyActivating();
-			yield return new LoseAllExhibitsAction();
-			_done = true;
+			args.CancelBy(this);
 		}
 	}
 

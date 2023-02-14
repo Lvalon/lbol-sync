@@ -10,7 +10,7 @@ using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
-using LBoL.EntityLib.StatusEffects.Enemy;
+using LBoL.EntityLib.StatusEffects.Enemy.SeijaItems;
 
 namespace LBoL.EntityLib.EnemyUnits.Character;
 
@@ -31,11 +31,11 @@ public sealed class Seija : EnemyUnit
 		typeof(HolyGrailSe)
 	};
 
-	private int _itemCount;
-
 	private const float BuffTime = 1f;
 
 	private MoveType Next { get; set; }
+
+	public int ItemCount { get; private set; }
 
 	private string LastType { get; set; }
 
@@ -64,11 +64,11 @@ public sealed class Seija : EnemyUnit
 		Seija target2 = this;
 		GameDifficulty difficulty = GameRun.Difficulty;
 		yield return new ApplyStatusEffectAction<SingleJiandaoSe>(target2, (difficulty != GameDifficulty.Lunatic && difficulty != GameDifficulty.Hard) ? 1 : 2, null, null, null, 1f);
-		_itemCount = 1;
+		ItemCount = 1;
 		if (Difficulty == GameDifficulty.Lunatic)
 		{
 			yield return BuffByType(_pool);
-			_itemCount = 2;
+			ItemCount = 2;
 		}
 	}
 
@@ -77,7 +77,7 @@ public sealed class Seija : EnemyUnit
 		yield return PerformAction.Spell(this, "天下翻覆");
 		yield return PerformAction.Animation(this, "spell", 0.6f);
 		yield return BuffByType(_pool);
-		_itemCount = 2;
+		ItemCount = 2;
 	}
 
 	private IEnumerable<BattleAction> BuffAndClear()
@@ -90,7 +90,7 @@ public sealed class Seija : EnemyUnit
 		{
 			yield return new RemoveStatusEffectAction(item);
 		}
-		switch (_itemCount)
+		switch (ItemCount)
 		{
 		case 2:
 			_pool.Add(typeof(MadokaBowSe));
@@ -112,9 +112,10 @@ public sealed class Seija : EnemyUnit
 			yield return new ApplyStatusEffectAction<DragonBallSe>(this);
 			break;
 		}
-		_itemCount++;
-		int bigRoundCount = BigRoundCount + 1;
-		BigRoundCount = bigRoundCount;
+		int itemCount = ItemCount + 1;
+		ItemCount = itemCount;
+		itemCount = BigRoundCount + 1;
+		BigRoundCount = itemCount;
 	}
 
 	private BattleAction BuffByType(ICollection<Type> pool)

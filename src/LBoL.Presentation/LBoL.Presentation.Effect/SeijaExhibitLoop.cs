@@ -29,15 +29,16 @@ public class SeijaExhibitLoop : MonoBehaviour
 	public void OnPropertyChanged(StatusEffect effect)
 	{
 		Sprite sprite = ResourcesHelper.TryGetSprite<StatusEffect>(effect.Id);
-		if ((object)sprite != null)
+		if (sprite != null)
 		{
-			Sprite sprite2 = sprite;
 			GameObject gameObject = Object.Instantiate(particleTemplate, root);
 			gameObject.transform.localEulerAngles = new Vector3(Random.Range(-180, 180), Random.Range(-180, 180), 0f);
-			gameObject.GetComponentInChildren<ParticleSystemRenderer>().material = new Material(particleMaterial)
+			ParticleSystemRenderer componentInChildren = gameObject.GetComponentInChildren<ParticleSystemRenderer>();
+			Material material = new Material(particleMaterial)
 			{
-				mainTexture = sprite2.texture
+				mainTexture = sprite.texture
 			};
+			componentInChildren.material = material;
 			gameObject.SetActive(value: true);
 			_particleDic.Add(effect.Id, gameObject);
 		}

@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using JetBrains.Annotations;
 using LBoL.Base.Extensions;
@@ -16,7 +15,7 @@ public sealed class Debut : Adventure
 
 	private int[] _bonusNos;
 
-	private readonly string[] _optionTitles = new string[5];
+	private readonly string[] _optionTitles = new string[6];
 
 	private const int Money = 100;
 
@@ -59,11 +58,12 @@ public sealed class Debut : Adventure
 			1,
 			2,
 			3,
-			4
+			4,
+			5
 		}.SampleMany(GameRun.DebutRng, 2);
 		Storage.SetValue("$bonusNo1", _bonusNos[0]);
 		Storage.SetValue("$bonusNo2", _bonusNos[1]);
-		for (int i = 0; i < 5; i++)
+		for (int i = 0; i < 6; i++)
 		{
 			_optionTitles[i] = Storage.GetValue<string>($"$option{i + 1}Source");
 		}
@@ -75,20 +75,16 @@ public sealed class Debut : Adventure
 			switch (_bonusNos[j])
 			{
 			case 0:
-				Storage.SetValue("$tip1Uncommon", j + 3);
+				Storage.SetValue("$tipUncommonCard", j + 3);
 				break;
 			case 1:
-				Storage.SetValue("$tip2Rare", j + 3);
+				Storage.SetValue("$tipRareCard", j + 3);
 				break;
-			case 3:
-				Storage.SetValue("$tip4Exhibit", j + 3);
-				break;
-			case 4:
-				Storage.SetValue("$tip5Transform", j + 3);
-				break;
-			default:
-				throw new ArgumentException();
 			case 2:
+				Storage.SetValue("$tipRareExhibit", j + 3);
+				break;
+			case 5:
+				Storage.SetValue("$tipTransformCard", j + 3);
 				break;
 			}
 		}

@@ -207,7 +207,7 @@ JunkoPurify:
   Name: Purifying Light
 MadokaBowSe:
   Description: "At the end of {OwnerName}'s turn, add {Level} random Status cards\
-    \ to the draw pile.\n|d:(Adds more potent cards at higher difficulties.)|"
+    \ to the draw pile."
   Name: Bow Which Shoots Light
 ShendengSe:
   Description: At the end of {OwnerName}'s turn, {PlayerName} randomly gains {Level}
@@ -518,7 +518,8 @@ DreamServant:
   Description: "{OwnerName} cannot be harmed."
   Name: Dream Inhabitant
 LongLight:
-  Description: '{OwnerName} shines like a star! Her Status cards are more powerful.'
+  Description: '{OwnerName} shines like a star! She deals more damage and her Status
+    cards are more powerful.'
   Name: Shining Tripod
 Vampire:
   Description: '{OwnerName} gains life equal to unblocked damage dealt. Scary!'
@@ -798,8 +799,7 @@ KaguyaTreeSeeSe:
   Brief: All cards lose |Exile|.
   Name: Tree-Ocean of Hourai
 MeilingAbilitySe:
-  Description: Whenever {OwnerName} gains |Firepower| or |Temporary Firepower|, gain
-    {Level} |Barrier|.
+  Description: '{PlayerName} gains twice as much |Firepower| and |Temporary Firepower|.'
   Brief: Whenever {OwnerName} gains |Firepower| or |Temporary Firepower|, gain some
     |Barrier|.
   Name: Gorgeous Sweet Flower
@@ -807,6 +807,24 @@ NextTurnGainShield:
   Description: At the start of {OwnerName}'s next turn, gain {Level} |Barrier|.
   Brief: At the start of {OwnerName}'s next turn, gain some |Barrier|.
 YouxiangGrowSe:
-  Brief: In this battle, |Growth| trigger extra times.
+  Brief: All |Growth| effects trigger an additional number of times.
   Name: Flowers, Birds, Wind and Moon
-  Description: In this battle, |Growth| trigger {Level} extra times.
+  Description: All |Growth| effects trigger {Level} additional time{Level:plural one=''
+    other='s'}.
+ReimuShrineSe:
+  Description: At the start of {PlayerName}'s turn, gain {Level} |Temporary Spirit|.
+ReimuFreeAttackSe:
+  Description: The next {Level} attack card{Level:plural one='' other='s'} played
+    this turn cost {Mana} to play.
+  Name: Fleeting Fantasy
+  Brief: The next few attack cards played this turn cost {Mana} to play.
+DizangLoveSe:
+  Description: Whenever a common card is played, {OwnerName} gains {Level} |Temporary
+    Firepower|.
+  Name: Instant Bodhi
+BlackPoisonSe:
+  Description: Every time {PlayerName} deals unblocked damage to an enemy, add {level}
+    |Poison| to that enemy.
+  Name: Dance in the Dark
+  Brief: Every time {PlayerName} deals unblocked damage to an enemy, add stacks of
+    |Poison| to that enemy.

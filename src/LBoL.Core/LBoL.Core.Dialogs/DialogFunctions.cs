@@ -5,6 +5,7 @@ using System.Reflection;
 using System.Text;
 using JetBrains.Annotations;
 using LBoL.Base.Extensions;
+using LBoL.Core.Stations;
 using Yarn;
 
 namespace LBoL.Core.Dialogs;
@@ -78,7 +79,16 @@ public class DialogFunctions
 	[UsedImplicitly]
 	public bool HasClearBonus()
 	{
-		return GetGameRun().HasClearBonus;
+		if (!GetGameRun().HasClearBonus)
+		{
+			Station currentStation = GetGameRun().CurrentStation;
+			if (currentStation != null)
+			{
+				return currentStation.Type == StationType.BattleAdvTest;
+			}
+			return false;
+		}
+		return true;
 	}
 
 	[DialogFunction("isEasy")]

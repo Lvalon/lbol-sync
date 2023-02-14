@@ -71,13 +71,13 @@ public abstract class EnemyUnit : Unit
 
 	protected int Count2 => GuardedGetAdjustedConfigValue(Config.Count2, Config.Count2Hard, Config.Count2Lunatic, "Count2");
 
-	public int CountDown { get; set; }
+	protected int CountDown { get; set; }
+
+	protected IEnumerable<EnemyUnit> AllAliveEnemies => Battle.AllAliveEnemies;
 
 	protected RandomGen EnemyMoveRng => Battle.GameRun.EnemyMoveRng;
 
 	protected RandomGen EnemyBattleRng => Battle.GameRun.EnemyBattleRng;
-
-	protected IEnumerable<EnemyUnit> AllAliveEnemies => Battle.EnemyGroup.Alives;
 
 	protected GameDifficulty Difficulty { get; private set; }
 

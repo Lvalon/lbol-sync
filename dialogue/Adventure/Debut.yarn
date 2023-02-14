@@ -17,10 +17,11 @@
 // <<declare $option1Dialogue = "">>
 // <<declare $option2Dialogue = "">>
 // <<declare $option3Dialogue = "">>
-// <<declare $tip1Uncommon = 0>>
-// <<declare $tip2Rare = 0>>
-// <<declare $tip4Exhibit = 0>>
-// <<declare $tip5Transform = 0>>
+// <<declare $tipUncommonCard = 0>>
+// <<declare $tipRareCard = 0>>
+// <<declare $tipRareExhibit = 0>>
+// <<declare $tipTransformCard = 0>>
+// <<declare $upgradeMessage = "">>
 // <<declare $removeMessage = "">>
 // <<declare $transformMessage = "">>
 // <<declare $huiyeFlag = false>>
@@ -36,10 +37,12 @@ title: Main
 <<varLine option2Source>>
 [Enlighten] Add a random Rare card to the deck. #line:097011d
 <<varLine option3Source>>
-[Relieve] Choose a card from the deck to remove. #line:0b72af3
-<<varLine option4Source>>
 [Service] Lose all money, gain a random rare exhibit. #line:02cfa2c
+<<varLine option4Source>>
+(no English text) #line:00b97f5
 <<varLine option5Source>>
+[Relieve] Choose a card from the deck to remove. #line:0b72af3
+<<varLine option6Source>>
 [Alter] Choose a card from the deck to transform. #line:067ea40
 <<rollBonus>>
 <<noWait>>
@@ -48,19 +51,19 @@ title: Main
 <<if hasClearBonus()>>
     <<optionRandomExhibit 2 {$exhibit}>>
     <<optionTooltip 2 "Explain.Title" "Explain.LoseShinning">>
-    <<if $tip1Uncommon > 2>>
-        <<optionRandomCard {$tip1Uncommon} {$uncommonCard1}>>
-        <<optionRandomCard {$tip1Uncommon} {$uncommonCard2}>>
-        <<optionRandomCard {$tip1Uncommon} {$uncommonCard3}>>
+    <<if $tipUncommonCard > 2>>
+        <<optionRandomCard {$tipUncommonCard} {$uncommonCard1}>>
+        <<optionRandomCard {$tipUncommonCard} {$uncommonCard2}>>
+        <<optionRandomCard {$tipUncommonCard} {$uncommonCard3}>>
     <<endif>>
-    <<if $tip2Rare > 2>>
-        <<optionRandomCard {$tip2Rare} {$rareCard}>>
+    <<if $tipRareCard > 2>>
+        <<optionRandomCard {$tipRareCard} {$rareCard}>>
     <<endif>>
-    <<if $tip4Exhibit > 2>>
-        <<optionRandomExhibit {$tip4Exhibit} {$rareExhibit}>>
+    <<if $tipRareExhibit > 2>>
+        <<optionRandomExhibit {$tipRareExhibit} {$rareExhibit}>>
     <<endif>>
-    <<if $tip5Transform > 2>>
-        <<optionRandomCard {$tip5Transform} {$cardsMorph}>>
+    <<if $tipTransformCard > 2>>
+        <<optionRandomCard {$tipTransformCard} {$cardsMorph}>>
     <<endif>>
     -> [Sponsor] Gain {$money} <sprite="Point" name="Gold">. #line:01d41f9
         <<gainMoney {$money}>>
@@ -108,15 +111,6 @@ title: Bonus2
 
 title: Bonus3
 ---
-<<varLine removeMessage>>
-Remove a card from deck. #line:08f2af3
-<<removeDeckCard {escape($removeMessage)}>>
-{getPlayerName()} feels less burdened. #line:0e0dfcd
-<<jump TakePill>>
-===
-
-title: Bonus4
----
 <<lEnemyName Eirin>>
 “Oh? If you want more exhibits, you'll have to pay a fee.” #line:0ed5756
 <<if getPlayerId() == "Reimu">>
@@ -129,11 +123,29 @@ title: Bonus4
 <<jump TakePill>>
 ===
 
+title: Bonus4
+---
+<<varLine upgradeMessage>>
+(no English text) #line:09bba19
+<<upgradeDeckCards {escape($upgradeMessage)}>>
+(no English text) #line:0e467ab
+<<jump TakePill>>
+===
+
 title: Bonus5
+---
+<<varLine removeMessage>>
+Remove a card from deck. #line:08f2af3
+<<removeDeckCard {escape($removeMessage)}>>
+{getPlayerName()} feels less burdened. #line:0e0dfcd
+<<jump TakePill>>
+===
+
+title: Bonus6
 ---
 <<varLine transformMessage>>
 Choose a card from the deck to transform. #line:0690705
-<<removeDeckCard {escape($transformMessage)}>>
+<<morphDeckCard {escape($transformMessage)}>>
 {getPlayerName()} feels different. #line:083db87
 <<gainCards {$cardsMorph}>>
 <<jump TakePill>>

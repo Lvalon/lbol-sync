@@ -143,6 +143,8 @@ public class BattleController
 		}
 	}
 
+	public IEnumerable<EnemyUnit> AllAliveEnemies => EnemyGroup.Alives;
+
 	public bool IsWaitingPlayerInput
 	{
 		get
@@ -1420,6 +1422,16 @@ public class BattleController
 			}
 		}
 		yield return ResolveAction(new EndBattleAction());
+	}
+
+	public EnemyUnit GetEnemyByRootIndex(int rootIndex)
+	{
+		return AllAliveEnemies.FirstOrDefault((EnemyUnit enemy) => enemy.RootIndex == rootIndex);
+	}
+
+	public bool IsAnyoneInRootIndex(int rootIndex)
+	{
+		return AllAliveEnemies.Any((EnemyUnit enemy) => enemy.RootIndex == rootIndex);
 	}
 
 	public Card[] RollCards(CardWeightTable weightTable, int count, [MaybeNull] Predicate<CardConfig> filter = null)

@@ -1,0 +1,668 @@
+{
+  "version": "1.2.3",
+  "build": "",
+  "previous": "v1.2.3-m6724258787977216904",
+  "entities": {
+    "Adventure": {
+      "added": [
+        "BuduSuanming"
+      ],
+      "removed": [],
+      "changed": {}
+    },
+    "Card": {
+      "added": [],
+      "removed": [
+        "YouxiangMana"
+      ],
+      "changed": {
+        "ReimuFreeAttack": {
+          "loc.en.Description": [
+            "Gain {Block} |Block|.\nThe next {Value1} attack card{Value1:plural one='' other='s'} played cost {Mana} less to play.",
+            "Gain {Block} |Block|.\nThe next {Value1} attack card{Value1:plural one='' other='s'} played cost {Mana} to play."
+          ]
+        },
+        "KuosanJiejie": {
+          "loc.en.Description": [
+            "|For each <sprite=\"ManaSprite\" name=\"W\"> spent:| Gain {Block} |Block|.\n|For each <sprite=\"ManaSprite\" name=\"R\"> spent:| Deal {Damage} damage to each enemy.",
+            "|For each <sprite=\"ManaSprite\" name=\"W\"> spent|: Gain {Block} |Block|.\n|For each <sprite=\"ManaSprite\" name=\"R\"> spent|: Deal {Damage} damage to each enemy."
+          ]
+        },
+        "YuetuInvincible": {
+          "loc.en.Description": [
+            "Gain |Flawless| for {Value1} turn{Value1:plural one='' other='s'}.\nAdd {Value2} |Lost Quills| to the draw pile.",
+            "Gain |Seamless| for {Value1} turn{Value1:plural one='' other='s'}.\nAdd {Value2} |Lost Raiments| to the draw pile."
+          ]
+        },
+        "YuetuYuyi": {
+          "loc.en.Description": [
+            "Gain |Flawless| for {Value1:plural one='% turn' other='% turns'}.",
+            "Gain |Seamless| for {Value1:plural one='% turn' other='% turns'}."
+          ]
+        },
+        "HatateDiscard": {
+          "loc.en.UpgradedDescription": [
+            "Discard between {Value1} to {Value3} cards.\nGain {Mana}.",
+            "Discard between {Value1} to {Value2} cards.\nGain {Mana}."
+          ]
+        },
+        "XiaoemoBook": {
+          "loc.fr.Description": [
+            "|Exilez| une carte de la main.\nPiochez {Value1:plural one='% carte' other='% cartes'}\n|Début| : Ajoute un |Occulte| à la main.",
+            "|Exilez| une carte de la main.\nPiochez {Value1:plural one='% carte' other='% cartes'}.\n|Début| : Ajoute un |Occulte| à la main."
+          ],
+          "loc.fr.ExtraDescription1": [
+            "|Exilez| une carte de la main.\nPiochez {Value1:plural one='% carte' other='% cartes'}\n|d:Début : Ajoute un Occulte à la main.|",
+            "|Exilez| une carte de la main.\nPiochez {Value1:plural one='% carte' other='% cartes'}.\n|d:Début : Ajoute un Occulte à la main.|"
+          ]
+        },
+        "MeihongAttack": {
+          "loc.en.Description": [
+            "Lose {Value1} life.\nDeal {Damage} damage.",
+            "Lose {Value1} life.\nDeal {Damage} damage {Value2} time{Value2:plural one='' other='s'}."
+          ],
+          "loc.en.Name": [
+            "Feng Wing Ascension",
+            "Phoenix Wings Rise"
+          ]
+        },
+        "DizangLove": {
+          "loc.en.Description": [
+            "{PlayerName} gain {Value1} |Temporary Firepower| after playing a card with a |d:Common Rarity|.\n",
+            "Whenever {PlayerName} plays a |d:common| card, gain {Value1} |Temporary Firepower|.\n"
+          ]
+        },
+        "YouxiangGrow": {
+          "loc.en.Description": [
+            "In this battle, |Growth| trigger {Level} extra times.",
+            "All |Growth| effects trigger {Value1} additional time{Value1:plural one='' other='s'}."
+          ],
+          "loc.fr.Description": [
+            null,
+            "Durant ce combat, la |Croissance| s'applique {Value1} fois supplémentaire{Value1:plural one='' other='s'}."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Fleurs et Oiseaux"
+          ]
+        },
+        "MogongAttack": {
+          "loc.en.Description": [
+            "Gain {Block} |Block|.\nDeal {Damage} damage.\n|While in hand:| Whenever another card is played, increase this card's damage and |Block| until it's the same as the enemy's base attack and |Block|.",
+            "Gain {Block} |Block|.\nDeal {Damage} damage.\n|While in hand|: Whenever another card is played, increase this card's damage and |Block| to match that card's base damage and |Block|."
+          ],
+          "loc.fr.Description": [
+            "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.\nInfligez {Damage} dégât{Damage:plural one='' other='s'}.\n|En main| : Lorsque vous jouez d'autres cartes, augmentez les dégâts et le |Bouclier| de cette carte jusqu'à ce qu'il soit égal à la valeur de base de l'adversaire.",
+            "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.\nInfligez {Damage} dégât{Damage:plural one='' other='s'}.\n|En main| : Lorsque vous jouez d'autres cartes, augmentez les dégâts et le |Bouclier| de cette carte jusqu'à ce qu'ils soient égaux aux valeurs de base correspondantes de la carte jouée."
+          ]
+        },
+        "PoorAttack": {
+          "loc.en.Description": [
+            "Lose {Value1} <sprite=\"Point\" name=\"Gold\">.\nDeal {Damage} damage.",
+            "Lose {Value1} <sprite=\"Point\" name=\"Gold\">.\nDeal {Damage} damage {Value2} time{Value2:plural one='' other='s'}."
+          ]
+        },
+        "YijiuAttack": {
+          "loc.en.Description": [
+            "Deal {Damage} damage.\nWhen an enemy is defeated using this card, |Exile| it and gain |Flawless| for {Value1} turn{Value1:plural one='' other='s'}.",
+            "Deal {Damage} damage.\nWhen an enemy is defeated using this card, |Exile| it and gain |Seamless| for {Value1} turn{Value1:plural one='' other='s'}."
+          ]
+        },
+        "MeilingRain": {
+          "loc.en.Description": [
+            "Deal {Damage} damage to each enemy {AttackTimes} times.\n|For every {Mana} paid:| Deal that damage to each enemy an additional time.",
+            "Deal {Damage} damage to each enemy {AttackTimes} times.\n|For each {Mana} spent:| Deal that damage to each enemy an additional time."
+          ]
+        },
+        "RuowujiCard": {
+          "loc.en.Description": [
+            "Deal {Damage} damage to each enemy, apply {Value1} |Drowning|.",
+            "Deal {Damage} damage to each enemy. \nApply {Value1} |Drowning|."
+          ]
+        },
+        "FangxiangAttack": {
+          "loc.en.Name": [
+            "Poison Murder",
+            "Poison Raze"
+          ]
+        },
+        "ToolInvincible": {
+          "loc.en.Description": [
+            "Gain |Flawless| for {Value1} turn{Value1:plural one='' other='s'}.\n|Limited【{DeckCounter}】|",
+            "Gain |Seamless| for {Value1} turn{Value1:plural one='' other='s'}.\n|Limited【{DeckCounter}】|"
+          ]
+        },
+        "WanderingSoul": {
+          "loc.en.Description": [
+            "Gain |Flawless| for {Value1} turn{Value1:plural one='' other='s'}.\nThis card is still in development.\nPlease look forward to a future update.",
+            "Gain |Seamless| for {Value1} turn{Value1:plural one='' other='s'}.\nThis card is still in development.\nPlease look forward to a future update."
+          ]
+        }
+      }
+    },
+    "Common": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Game": {
+          "loc.fr.Achievement": [
+            null,
+            "Réalisations"
+          ],
+          "loc.fr.ActualOrderExplain": [
+            "Les cartes sont affichées dans l'ordre dans lequel elles sont entrées en jeu.\n\nBibliothèque de cartes : l'ordre dans lequel elles sont obtenues dans une partie.\nPioche : La première carte est le \"haut de la pile\".\nPile de défausse : La dernière carte est le \"haut de la pile\".\n\nPar défaut, vous ne pouvez pas afficher les pioches dans cet ordre.",
+            "Les cartes sont affichées dans l'ordre dans lequel elles sont arrivées.\n\nBibliothèque de cartes : l'ordre dans lequel elles sont obtenues dans une partie.\nPioche : La première carte est le \"haut de la pile\".\nPile de défausse : La dernière carte est le \"haut de la pile\".\n\nPar défaut, vous ne pouvez pas afficher les pioches dans cet ordre."
+          ],
+          "loc.fr.IndexOrder": [
+            "Ordre des Cartes",
+            "Ordre Général"
+          ],
+          "loc.fr.IndexOrderExplain": [
+            "Les cartes sont affichées dans l'ordre de l'interface de collecte.\nLes cartes portant le même nom sont affichées dans l'ordre réel.",
+            "Les cartes sont affichées dans l'ordre de collection générale.\nLes cartes portant le même nom sont affichées dans leur ordre d'arrivée."
+          ],
+          "loc.fr.ManaAmountOrder": [
+            null,
+            "Coût Total"
+          ],
+          "loc.fr.RarityOrderExplain": [
+            "Les cartes de la même rareté sont affichées dans l'ordre des cartes.\nLes cartes portant le même nom sont affichées dans l'ordre réel.",
+            "Les cartes de la même rareté sont affichées dans l'ordre de collection générale.\nLes cartes portant le même nom sont affichées dans leur ordre d'arrivée."
+          ],
+          "loc.fr.TypeOrder": [
+            "Type d'Ordre",
+            "Ordre par Type"
+          ],
+          "loc.fr.TypeOrderExplain": [
+            "Les cartes du même type sont affichées dans l'ordre des cartes.\nLes cartes portant le même nom sont affichées dans l'ordre réel.",
+            "Les cartes du même type sont affichées dans l'ordre de collection générale.\nLes cartes portant le même nom sont affichées dans leur ordre d'arrivée."
+          ]
+        },
+        "MessageDialog": {
+          "loc.zh-Hans.AlreadyInGameRun": [
+            "已经在游戏进程中",
+            "已经在游戏进度中"
+          ],
+          "loc.zh-Hans.CannotRestoreEndedGameRun": [
+            "无法恢复已经结束的游戏进程",
+            "无法恢复已经结束的游戏进度"
+          ],
+          "loc.zh-Hans.CorruptedGameRunSaveData": [
+            "游戏进程存档文件损坏",
+            "游戏进度存档文件损坏"
+          ],
+          "loc.zh-Hans.GameAbandonWarning": [
+            "确定放弃已有的游戏进程？",
+            "确定放弃已有的游戏进度？"
+          ],
+          "loc.zh-Hans.GameRunSaveDiscarded": [
+            "由于版本更新\n上一次游戏进程已被丢弃",
+            "由于版本更新\n上一次游戏进度已被丢弃"
+          ],
+          "loc.zh-Hans.UnsavedWarning": [
+            "任何未保存的进程将丢失。",
+            "任何未保存的进度将丢失。"
+          ]
+        },
+        "Explain": {
+          "loc.zh-Hans.SaveWhenSelect": [
+            null,
+            "选择此项后会立刻保存进度。"
+          ]
+        },
+        "Chat": {
+          "loc.fr.LoveGirlFallInLove": [
+            null,
+            "Mon souhait s'est enfin réalisé."
+          ]
+        }
+      }
+    },
+    "EnemyGroup": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Seija": {
+          "Enemies": [
+            [
+              "Seija"
+            ],
+            [
+              "Empty",
+              "Empty",
+              "Seija"
+            ]
+          ],
+          "FormationName": [
+            "Single",
+            "Seija"
+          ]
+        }
+      }
+    },
+    "EnemyUnit": {
+      "added": [
+        "Budu"
+      ],
+      "removed": [],
+      "changed": {
+        "BatLord": {
+          "Damage1Lunatic": [
+            null,
+            12
+          ],
+          "Damage2Lunatic": [
+            null,
+            5
+          ],
+          "MaxHp": [
+            60,
+            70
+          ],
+          "MaxHpHard": [
+            64,
+            75
+          ],
+          "MaxHpLunatic": [
+            68,
+            80
+          ],
+          "PowerHard": [
+            null,
+            4
+          ],
+          "PowerLunatic": [
+            4,
+            5
+          ]
+        },
+        "LoveGirl": {
+          "loc.fr.Move": [
+            [
+              "Fleurs de Cerisier du Destin",
+              "Regrets d'Amour"
+            ],
+            [
+              "Fleurs de Cerisier du Destin",
+              "Regrets d'Amour",
+              "Trouver le Vrai Amour"
+            ]
+          ]
+        },
+        "Jyoon": {
+          "loc.fr.Title": [
+            "La Plus Jeune des Sœurs Jumelles qui Invite le Désastre et la Perte de Richesse",
+            "La Cadette des Sœurs Jumelles qui Invite le Désastre et la Ruine"
+          ]
+        },
+        "Mokou": {
+          "loc.zh-Hans.Title": [
+            "展会的找茬人",
+            "万象展的找茬人"
+          ]
+        },
+        "Hecatia": {
+          "loc.zh-Hans.Title": [
+            "地狱的女神",
+            "辉夜应援团团长"
+          ]
+        }
+      }
+    },
+    "Exhibit": {
+      "added": [
+        "SihunYu"
+      ],
+      "removed": [],
+      "changed": {
+        "Shendeng": {
+          "Index": [
+            118,
+            112
+          ]
+        },
+        "HolyGrail": {
+          "Index": [
+            116,
+            113
+          ]
+        },
+        "MadokaBow": {
+          "Index": [
+            112,
+            115
+          ]
+        },
+        "QiannianShenqi": {
+          "Index": [
+            113,
+            116
+          ]
+        },
+        "InfinityGems": {
+          "Index": [
+            114,
+            117
+          ]
+        },
+        "SakuraWand": {
+          "Index": [
+            115,
+            118
+          ]
+        },
+        "DragonBall": {
+          "Index": [
+            117,
+            119
+          ]
+        },
+        "PingfanDao": {
+          "loc.en.FlavorText": [
+            null,
+            "Just another knife found in Gensokyo, nothing special."
+          ],
+          "loc.en.Name": [
+            null,
+            "Just-a-Cutlass"
+          ]
+        },
+        "Qingshu": {
+          "loc.fr.Description": [
+            null,
+            "Une fois acquise, la santé maximale de {PlayerName} est augmentée de {Value1} points."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "\"Je sais que notre temps est limité, mais je veux quand même passer chaque seconde avec toi.\""
+          ],
+          "loc.fr.Name": [
+            null,
+            "Lettre d'Amour"
+          ]
+        }
+      }
+    },
+    "GapOption": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "DrinkTea": {
+          "loc.fr.Description": [
+            "Guérissez {Rate} % de la vie maximum. ({Value})",
+            "Guérissez de {Rate} %. ({Value})"
+          ]
+        }
+      }
+    },
+    "StatusEffect": {
+      "added": [
+        "SihunYuSe"
+      ],
+      "removed": [
+        "YouxiangManaSe"
+      ],
+      "changed": {
+        "LongLight": {
+          "loc.en.Description": [
+            "{OwnerName} shines like a star! Her Status cards are more powerful.",
+            "{OwnerName} shines like a star! She deals more damage and her Status cards are more powerful."
+          ]
+        },
+        "MadokaBowSe": {
+          "loc.en.Description": [
+            "At the end of {OwnerName}'s turn, add {Level} random Status cards to the draw pile.\n|d:(Adds more potent cards at higher difficulties.)|",
+            "At the end of {OwnerName}'s turn, add {Level} random Status cards to the draw pile."
+          ]
+        },
+        "ReimuShrineSe": {
+          "loc.en.Description": [
+            null,
+            "At the start of {PlayerName}'s turn, gain {Level} |Temporary Spirit|."
+          ]
+        },
+        "ReimuFreeAttackSe": {
+          "loc.en.Brief": [
+            null,
+            "The next few attack cards played this turn cost {Mana} to play."
+          ],
+          "loc.en.Description": [
+            null,
+            "The next {Level} attack card{Level:plural one='' other='s'} played this turn cost {Mana} to play."
+          ],
+          "loc.en.Name": [
+            null,
+            "Fleeting Fantasy"
+          ],
+          "loc.fr.Name": [
+            "Poing sans Ombre",
+            "Fantasme"
+          ]
+        },
+        "YouxiangGrowSe": {
+          "loc.en.Brief": [
+            "In this battle, |Growth| trigger extra times.",
+            "All |Growth| effects trigger an additional number of times."
+          ],
+          "loc.en.Description": [
+            "In this battle, |Growth| trigger {Level} extra times.",
+            "All |Growth| effects trigger {Level} additional time{Level:plural one='' other='s'}."
+          ],
+          "loc.fr.Brief": [
+            null,
+            "Durant le combat, la |Croissance| s'applique plusieurs fois."
+          ],
+          "loc.fr.Description": [
+            null,
+            "Durant ce combat, la |Croissance| s'applique {Level} fois supplémentaires."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Fleurs et Oiseaux"
+          ]
+        },
+        "DizangLoveSe": {
+          "loc.en.Description": [
+            null,
+            "Whenever a common card is played, {OwnerName} gains {Level} |Temporary Firepower|."
+          ],
+          "loc.en.Name": [
+            null,
+            "Instant Bodhi"
+          ]
+        },
+        "BlackPoisonSe": {
+          "loc.en.Brief": [
+            null,
+            "Every time {PlayerName} deals unblocked damage to an enemy, add stacks of |Poison| to that enemy."
+          ],
+          "loc.en.Description": [
+            null,
+            "Every time {PlayerName} deals unblocked damage to an enemy, add {level} |Poison| to that enemy."
+          ],
+          "loc.en.Name": [
+            null,
+            "Dance in the Dark"
+          ]
+        },
+        "MeilingAbilitySe": {
+          "loc.en.Description": [
+            "Whenever {OwnerName} gains |Firepower| or |Temporary Firepower|, gain {Level} |Barrier|.",
+            "{PlayerName} gains twice as much |Firepower| and |Temporary Firepower|."
+          ]
+        }
+      }
+    },
+    "UnitName": {
+      "added": [
+        "Budu"
+      ],
+      "removed": [],
+      "changed": {}
+    }
+  },
+  "files": {
+    "added": [
+      "assets/AA/AdventureImage/BuduSuanming.webp",
+      "assets/AA/UI/Exhibits/Seija/SihunYu.webp",
+      "assets/AA/UI/StatusEffects/2.Basic/AmuletForCard.webp",
+      "assets/AA/UI/StatusEffects/3.Enemy/Seija/SihunYuSe.webp",
+      "card/Phoenix Wings Rise+.webp",
+      "card/Phoenix Wings Rise.webp",
+      "card/Poison Raze+.webp",
+      "card/Poison Raze.webp",
+      "dialogue/Adventure/BuduSuanming.yarn",
+      "loc/zh-Hans/Dialogs/Adventure/BuduSuanming.yaml",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Adventures.Stage2/BuduSuanming.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.EnemyUnits.Lore/Budu.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Seija/SihunYu.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Enemy.SeijaItems/SihunYuSe.cs"
+    ],
+    "changed": [
+      "assets/AA/AdventureImage/HecatiaTshirt.webp",
+      "assets/AA/UI/Background/DefaultBackground.webp",
+      "assets/AA/UI/StatusEffects/5.Marisa/PoisonPotionSe.webp",
+      "assets/AA/UI/StatusEffects/5.Marisa/UpgradePotionSe.webp",
+      "assets/AA/UI/StatusEffects/Temp/PoisonPotionSe.webp",
+      "assets/Resources/fonts/Alibaba-PuHuiTi-Bold SDF Atlas.webp",
+      "assets/Resources/fonts/FZKTK SDF Atlas.webp",
+      "card/Angel's Raiment.webp",
+      "card/Dragon God's Thunderbolt+.webp",
+      "card/Dragon God's Thunderbolt.webp",
+      "card/Expanding Border+.webp",
+      "card/Expanding Border.webp",
+      "card/Fall into Poverty+.webp",
+      "card/Fall into Poverty.webp",
+      "card/Fleeting Fantasy+.webp",
+      "card/Fleeting Fantasy.webp",
+      "card/Flowers, Birds, Wind and Moon+.webp",
+      "card/Flowers, Birds, Wind and Moon.webp",
+      "card/Haniwa Front+.webp",
+      "card/Haniwa Front.webp",
+      "card/Instant Bodhi+.webp",
+      "card/Instant Bodhi.webp",
+      "card/Lost Raiment+.webp",
+      "card/Lost Raiment.webp",
+      "card/News Fabrication+.webp",
+      "card/The Falling Moon-Rabbit+.webp",
+      "card/The Falling Moon-Rabbit.webp",
+      "card/Vivid Color Downpour+.webp",
+      "card/Vivid Color Downpour.webp",
+      "card/Wandering Soul+.webp",
+      "card/Wandering Soul.webp",
+      "card/Waves of Reversed Scale+.webp",
+      "card/Waves of Reversed Scale.webp",
+      "card/index.json",
+      "config/AdventureConfig.json",
+      "config/EnemyGroupConfig.json",
+      "config/EnemyUnitConfig.json",
+      "config/ExhibitConfig.json",
+      "config/StatusEffectConfig.json",
+      "dialogue/Adventure/Debut.yarn",
+      "loc/en/Card.yaml",
+      "loc/en/Exhibit.yaml",
+      "loc/en/StatusEffect.yaml",
+      "loc/fr/Card.yaml",
+      "loc/fr/Common.yaml",
+      "loc/fr/Dialogs/Adventure/RemiliaMeet.yaml",
+      "loc/fr/Dialogs/Adventure/YorigamiSisters.yaml",
+      "loc/fr/EnemyUnit.yaml",
+      "loc/fr/Exhibit.yaml",
+      "loc/fr/GapOption.yaml",
+      "loc/fr/StatusEffect.yaml",
+      "loc/zh-Hans/Adventure.yaml",
+      "loc/zh-Hans/Common.yaml",
+      "loc/zh-Hans/Dialogs/Adventure/Debut.yaml",
+      "loc/zh-Hans/EnemyUnit.yaml",
+      "loc/zh-Hans/Exhibit.yaml",
+      "loc/zh-Hans/StatusEffect.yaml",
+      "loc/zh-Hans/UnitName.yaml",
+      "src/LBoL.Core/LBoL.Core.Battle/BattleController.cs",
+      "src/LBoL.Core/LBoL.Core.Dialogs/DialogFunctions.cs",
+      "src/LBoL.Core/LBoL.Core.Units/EnemyUnit.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Adventures/Debut.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Character.Reimu/Wunvyu.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.EnemyUnits.Character/Kokoro.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.EnemyUnits.Character/Rin.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.EnemyUnits.Character/Seija.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Stages/SingleRoute.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.Effect/SeijaExhibitLoop.cs"
+    ],
+    "removed": [
+      "card/Feng Wing Ascension+.webp",
+      "card/Feng Wing Ascension.webp",
+      "card/Poison Murder+.webp",
+      "card/Poison Murder.webp"
+    ],
+    "renamed": [
+      [
+        "assets/AA/UI/StatusEffects/3.Enemy/DragonBallSe.webp",
+        "assets/AA/UI/StatusEffects/3.Enemy/Seija/DragonBallSe.webp"
+      ],
+      [
+        "assets/AA/UI/StatusEffects/3.Enemy/HolyGrailSe.webp",
+        "assets/AA/UI/StatusEffects/3.Enemy/Seija/HolyGrailSe.webp"
+      ],
+      [
+        "assets/AA/UI/StatusEffects/3.Enemy/InfinityGemsSe.webp",
+        "assets/AA/UI/StatusEffects/3.Enemy/Seija/InfinityGemsSe.webp"
+      ],
+      [
+        "assets/AA/UI/StatusEffects/3.Enemy/LouguanJianSe.webp",
+        "assets/AA/UI/StatusEffects/3.Enemy/Seija/LouguanJianSe.webp"
+      ],
+      [
+        "assets/AA/UI/StatusEffects/3.Enemy/MadokaBowSe.webp",
+        "assets/AA/UI/StatusEffects/3.Enemy/Seija/MadokaBowSe.webp"
+      ],
+      [
+        "assets/AA/UI/StatusEffects/3.Enemy/QiannianShenqiSe.webp",
+        "assets/AA/UI/StatusEffects/3.Enemy/Seija/QiannianShenqiSe.webp"
+      ],
+      [
+        "assets/AA/UI/StatusEffects/3.Enemy/SakuraWandSe.webp",
+        "assets/AA/UI/StatusEffects/3.Enemy/Seija/SakuraWandSe.webp"
+      ],
+      [
+        "assets/AA/UI/StatusEffects/3.Enemy/ShendengSe.webp",
+        "assets/AA/UI/StatusEffects/3.Enemy/Seija/ShendengSe.webp"
+      ],
+      [
+        "assets/AA/UI/StatusEffects/3.Enemy/SingleJiandaoSe.webp",
+        "assets/AA/UI/StatusEffects/3.Enemy/Seija/SingleJiandaoSe.webp"
+      ],
+      [
+        "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Enemy/DragonBallSe.cs",
+        "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Enemy.SeijaItems/DragonBallSe.cs"
+      ],
+      [
+        "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Enemy/HolyGrailSe.cs",
+        "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Enemy.SeijaItems/HolyGrailSe.cs"
+      ],
+      [
+        "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Enemy/InfinityGemsSe.cs",
+        "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Enemy.SeijaItems/InfinityGemsSe.cs"
+      ],
+      [
+        "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Enemy/MadokaBowSe.cs",
+        "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Enemy.SeijaItems/MadokaBowSe.cs"
+      ],
+      [
+        "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Enemy/QiannianShenqiSe.cs",
+        "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Enemy.SeijaItems/QiannianShenqiSe.cs"
+      ],
+      [
+        "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Enemy/SakuraWandSe.cs",
+        "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Enemy.SeijaItems/SakuraWandSe.cs"
+      ],
+      [
+        "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Enemy/ShendengSe.cs",
+        "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Enemy.SeijaItems/ShendengSe.cs"
+      ],
+      [
+        "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Enemy/SingleJiandaoSe.cs",
+        "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Enemy.SeijaItems/SingleJiandaoSe.cs"
+      ]
+    ]
+  }
+}

@@ -6,7 +6,7 @@ using LBoL.Core.Cards;
 namespace LBoL.EntityLib.Cards.Character.Reimu;
 
 [UsedImplicitly]
-public sealed class Wunvyu : Card
+public sealed class Wunvyu : YinyangCardBase
 {
 	protected override void OnEnterBattle(BattleController battle)
 	{

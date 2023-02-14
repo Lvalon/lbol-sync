@@ -12,7 +12,7 @@ using LBoL.Core.Units;
 using LBoL.EntityLib.Cards.Other.Enemy;
 using UnityEngine;
 
-namespace LBoL.EntityLib.StatusEffects.Enemy;
+namespace LBoL.EntityLib.StatusEffects.Enemy.SeijaItems;
 
 public sealed class MadokaBowSe : StatusEffect
 {

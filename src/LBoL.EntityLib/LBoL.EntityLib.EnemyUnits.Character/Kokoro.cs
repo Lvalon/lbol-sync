@@ -85,7 +85,7 @@ public sealed class Kokoro : EnemyUnit
 			{
 				_summonRootIndex++;
 				_summonRootIndex %= 3;
-				if (AllAliveEnemies.All((EnemyUnit enemy) => enemy.RootIndex != _summonRootIndex))
+				if (!Battle.IsAnyoneInRootIndex(_summonRootIndex))
 				{
 					num = _summonRootIndex;
 					break;

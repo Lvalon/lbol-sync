@@ -990,9 +990,9 @@ XiaoemoBook:
   FlavorText: Il contient des tabous tels que "mettre du sucre dans le soda".
   Name: Codex du Diable
   Description: "|Exilez| une carte de la main.\nPiochez {Value1:plural one='% carte'\
-    \ other='% cartes'}\n|Début| : Ajoute un |Occulte| à la main."
+    \ other='% cartes'}.\n|Début| : Ajoute un |Occulte| à la main."
   ExtraDescription1: "|Exilez| une carte de la main.\nPiochez {Value1:plural one='%\
-    \ carte' other='% cartes'}\n|d:Début : Ajoute un Occulte à la main.|"
+    \ carte' other='% cartes'}.\n|d:Début : Ajoute un Occulte à la main.|"
 GrimoireStudy:
   UpgradedDescription: "Perdez {Value1} point{Value1:plural one='' other='s'} de vie.\n\
     Ajoutez un |Arc-en-ciel| à la main.\n|Pour chaque <sprite=\"ManaSprite\" name=\"\
@@ -1372,7 +1372,7 @@ MogongAttack:
   Description: "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.\nInfligez\
     \ {Damage} dégât{Damage:plural one='' other='s'}.\n|En main| : Lorsque vous jouez\
     \ d'autres cartes, augmentez les dégâts et le |Bouclier| de cette carte jusqu'à\
-    \ ce qu'il soit égal à la valeur de base de l'adversaire."
+    \ ce qu'ils soient égaux aux valeurs de base correspondantes de la carte jouée."
 TianziMana:
   Name: Vol Céleste
   Description: Gagnez {Mana}.
@@ -2250,10 +2250,6 @@ LimaoSchool:
   Name: École de Transformation Tanuki
   Description: Sélectionnez {Value2} parmi {Value1} |Transformations Tanuki| aléatoires
     qui {Value2:plural one='prend' other='prennent'} effet.
-YouxiangMana:
-  Description: "Après avoir joué une carte, réduisez son coût aléatoirement de {Value1}\
-    \ jusqu'à la fin du combat.\nPour chaque groupe de {Value2} cartes dans la bibliothèque,\
-    \ le coût de cette carte est réduit de {Mana}."
 YinyangQueen:
   Name: Reine des Orbes Yin-Yang
   Description: Ajoutez {Value1} |Orbe{Value1:plural one='' other='s'} Yin-Yang Dragon
@@ -2280,3 +2276,7 @@ BlackPoison:
   Name: Danse Sombre
   Description: Appliquez {Value1} |Poison{Value1:plural one='' other='s'}| chaque
     fois que {PlayerName} attaque en infligeant des dégâts non bloqués.
+YouxiangGrow:
+  Name: Fleurs et Oiseaux
+  Description: Durant ce combat, la |Croissance| s'applique {Value1} fois supplémentaire{Value1:plural
+    one='' other='s'}.
