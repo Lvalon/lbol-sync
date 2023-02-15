@@ -21,6 +21,7 @@ public sealed class DizangLoveSe : StatusEffect
 	{
 		if (args.Card.Config.Rarity == Rarity.Common)
 		{
+			NotifyActivating();
 			yield return new ApplyStatusEffectAction<TempFirepower>(Owner, Level);
 		}
 	}

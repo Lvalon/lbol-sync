@@ -37,9 +37,9 @@ title: Main
 <<varLine option2Source>>
 [Enlighten] Add a random Rare card to the deck. #line:097011d
 <<varLine option3Source>>
-[Service] Lose all money, gain a random rare exhibit. #line:02cfa2c
+[Trade] Lose all money, gain a random rare exhibit. #line:02cfa2c
 <<varLine option4Source>>
-(no English text) #line:00b97f5
+[Training] Choose 1 card to upgrade. #line:00b97f5
 <<varLine option5Source>>
 [Relieve] Choose a card from the deck to remove. #line:0b72af3
 <<varLine option6Source>>
@@ -126,9 +126,9 @@ title: Bonus3
 title: Bonus4
 ---
 <<varLine upgradeMessage>>
-(no English text) #line:09bba19
+Choose 1 card to upgrade. #line:09bba19
 <<upgradeDeckCards {escape($upgradeMessage)}>>
-(no English text) #line:0e467ab
+{getPlayerName()} recalled her favorite danmaku moves. #line:0e467ab
 <<jump TakePill>>
 ===
 
@@ -137,7 +137,7 @@ title: Bonus5
 <<varLine removeMessage>>
 Remove a card from deck. #line:08f2af3
 <<removeDeckCard {escape($removeMessage)}>>
-{getPlayerName()} feels less burdened. #line:0e0dfcd
+{getPlayerName()} think there is no need to think too much, after all, the incident will always be solved, right? #line:0e0dfcd
 <<jump TakePill>>
 ===
 
@@ -146,7 +146,7 @@ title: Bonus6
 <<varLine transformMessage>>
 Choose a card from the deck to transform. #line:0690705
 <<morphDeckCard {escape($transformMessage)}>>
-{getPlayerName()} feels different. #line:083db87
+{getPlayerName()} Feel the need to use some extraordinary ways to solve the problem tonight. #line:083db87
 <<gainCards {$cardsMorph}>>
 <<jump TakePill>>
 ===
