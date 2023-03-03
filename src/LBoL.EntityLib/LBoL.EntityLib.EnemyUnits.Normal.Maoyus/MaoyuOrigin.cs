@@ -68,6 +68,11 @@ public abstract class MaoyuOrigin : EnemyUnit
 		yield return new ApplyStatusEffectAction<MaoyuBlock>(this, Defend + EnemyBattleRng.NextInt(0, 2));
 	}
 
+	public override void OnSpawn(EnemyUnit spawner)
+	{
+		React(new ApplyStatusEffectAction<MaoyuBlock>(this, Defend + EnemyBattleRng.NextInt(0, 2)));
+	}
+
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()
 	{
 		switch (Next)

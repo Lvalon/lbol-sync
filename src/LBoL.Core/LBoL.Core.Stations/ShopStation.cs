@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using LBoL.Base;
-using LBoL.Base.Extensions;
 using LBoL.Core.Cards;
 using LBoL.Core.SaveData;
 using UnityEngine;
@@ -21,7 +20,7 @@ public sealed class ShopStation : Station
 
 	public bool CanRemoveDeckCard { get; internal set; } = true;
 
-	public int RemoveDeckCardPrice => (((float?)GameRun.ShopRemoveCardPriceOverride) ?? ((float)(GameRun.ShopRemoveCardCounter * 25) + 50f * GameRun.ShopPriceMultiplier)).RoundToInt(MidpointRounding.AwayFromZero);
+	public int RemoveDeckCardPrice => GameRun.ShopRemoveCardPriceOverride ?? (50 + GameRun.ShopRemoveCardCounter * 25);
 
 	protected internal override void OnEnter()
 	{
@@ -65,10 +64,6 @@ public sealed class ShopStation : Station
 		})));
 		float num2 = GameRun.ShopRng.NextFloat(-0.05f, 0.05f) + 1f;
 		num *= num2;
-		if (GameRun.Puzzles.HasFlag(PuzzleFlag.ShopPriceRise))
-		{
-			num *= 1.1f;
-		}
 		if (isDiscounted)
 		{
 			num /= 2f;
@@ -86,12 +81,7 @@ public sealed class ShopStation : Station
 			_ => throw new ArgumentOutOfRangeException(), 
 		};
 		float num2 = GameRun.ShopRng.NextFloat(-0.05f, 0.05f) + 1f;
-		num *= num2;
-		if (GameRun.Puzzles.HasFlag(PuzzleFlag.ShopPriceRise))
-		{
-			num *= 1.1f;
-		}
-		return Mathf.RoundToInt(num);
+		return Mathf.RoundToInt(num * num2);
 	}
 
 	public void BuyCard(ShopItem<Card> cardItem)

@@ -244,6 +244,8 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 	private InteractionStatus _status;
 
+	private bool _pointerUpUse;
+
 	private int? _hoveringIndex;
 
 	private HandCard _activeHand;
@@ -556,6 +558,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 					_activeHand = activeHand;
 					_activeHand.IsActiveHand = true;
 					_status = InteractionStatus.CardSelected;
+					_pointerUpUse = true;
 					targetSelector.EnableSelector(_activeHand);
 				}
 				break;
@@ -628,7 +631,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		switch (_status)
 		{
 		case InteractionStatus.CardTargetSelecting:
-			if (_pointerInUseZone)
+			if (_pointerUpUse && _pointerInUseZone)
 			{
 				UnitSelector confirmUseSelector2 = targetSelector.GetConfirmUseSelector(eventData.position);
 				if (confirmUseSelector2 != null)
@@ -638,15 +641,17 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 			}
 			break;
 		case InteractionStatus.UsTargetSelecting:
-		{
-			UnitSelector confirmUseSelector = targetSelector.GetConfirmUseSelector(eventData.position);
-			if (confirmUseSelector != null)
+			if (_pointerUpUse)
 			{
-				ConfirmUseUsWithSelection(confirmUseSelector);
+				UnitSelector confirmUseSelector = targetSelector.GetConfirmUseSelector(eventData.position);
+				if (confirmUseSelector != null)
+				{
+					ConfirmUseUsWithSelection(confirmUseSelector);
+				}
 			}
 			break;
 		}
-		}
+		_pointerUpUse = false;
 	}
 
 	private void InstantSelectCard(HandCard hand)
@@ -848,13 +853,17 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		}
 	}
 
-	public void EnableSelector(UltimateSkill us, Vector3 fromWorldPosition)
+	public void EnableSelector(UltimateSkill us, Vector3 fromWorldPosition, bool fromClick)
 	{
 		if (_status != InteractionStatus.Normal)
 		{
 			Debug.LogError($"Cannot enable selector for US while status is {_status}");
 		}
 		_status = InteractionStatus.UsTargetSelecting;
+		if (fromClick)
+		{
+			_pointerUpUse = true;
+		}
 		targetSelector.EnableSelector(us, fromWorldPosition);
 	}
 
@@ -886,6 +895,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		}
 		targetSelector.DisableSelector();
 		_status = InteractionStatus.Normal;
+		_pointerUpUse = false;
 		EndHoveringCard();
 	}
 
@@ -1029,7 +1039,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 			}
 			else
 			{
-				card.PendingManaUsage = null;
+				CancelTargetSelecting();
 			}
 		}
 		else if (card.IsXCost && consuming.Pooled.IsEmpty && GameMaster.ShowXCostEmptyUseWarning)

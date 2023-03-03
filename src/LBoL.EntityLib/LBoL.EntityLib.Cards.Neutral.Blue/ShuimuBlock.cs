@@ -28,7 +28,7 @@ public sealed class ShuimuBlock : Card
 		yield return DefenseAction();
 	}
 
-	public override BattleAction AfterUseAction()
+	public override IEnumerable<BattleAction> AfterUseAction()
 	{
 		DeckCounter += Value1;
 		Card deckCardByInstanceId = Battle.GameRun.GetDeckCardByInstanceId(InstanceId);

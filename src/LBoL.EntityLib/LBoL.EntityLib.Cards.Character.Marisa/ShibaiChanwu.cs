@@ -14,7 +14,7 @@ public sealed class ShibaiChanwu : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return new AddCardsToDiscardAction(Library.CreateCards<Potion>(Value1));
-		yield return new AddCardsToDrawZoneAction(Library.CreateCards<Shadow>(Value2), DrawZoneTarget.Random);
+		yield return new AddCardsToDrawZoneAction(Library.CreateCards<Potion>(Value1), DrawZoneTarget.Random);
+		yield return new AddCardsToHandAction(Library.CreateCards<Shadow>(Value2));
 	}
 }

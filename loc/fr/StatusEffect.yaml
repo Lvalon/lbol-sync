@@ -84,7 +84,7 @@ Invincible:
   Brief: '{OwnerName} ne perdra pas plus de 1 point de vie à la fois.'
 AmuletForCard:
   Description: Annulez {Level:plural one='la prochaine carte Statut qui est ajoutée'
-    other='les % prochaines cartes Statut qui sont ajoutées'} et (|Exilez|-{Level:plural
+    other='les % prochaines cartes Statut qui sont ajoutées'} (|Exilez|-{Level:plural
     one='la' other='les'} à la place).
   Name: Exorcisme
   Brief: Annule les prochaines cartes Statut qui sont ajoutées (|Exilez|-les à la
@@ -120,7 +120,7 @@ ExtraTurn:
     \ tours supplémentaires'} après celui-ci."
   Brief: Lorsque le tour de {OwnerName} se termine, jouez un autre tour.
 LimitedDamage:
-  Name: Limiteur de Dégâts
+  Name: Libérateur d'Accessoires
   Brief: "{OwnerName} ne peut subir qu'un nombre limité de dégâts à chaque tour."
   Description: '{OwnerName} ne peut subir que {Limit} dégâts à chaque tour. Peut encore
     subir {Count} dégâts ce tour-ci.'
@@ -494,6 +494,8 @@ Vampire:
   Name: Vampire
   Description: '{OwnerName} gagne un nombre de points de vie égal aux dégâts non bloqués
     infligés. Angoissant !'
+  Brief: Lorsque {OwnerName} inflige des dégâts non bloqués, restaurez ce nombre de
+    points de vie. Terrifiant !
 PowerByDefense:
   Name: Bouclier Infaillible
   Description: Chaque fois qu'une carte de défense est jouée, {OwnerName} gagne {Level}
@@ -812,13 +814,6 @@ ReimuFestivalSe:
     \ |Puissance Temporaire| au début de son tour."
   Brief: '{PlayerName} gagne des points de |Puissance Temporaire| au début de son
     tour.'
-ClownAbilitySe:
-  Name: Éclipse d'Enfer
-  Description: "À chaque fois que vous piochez une carte dans votre main, résolvez\
-    \ aléatoirement un effet {Level} fois :\n- coût augmenté de 1\n- coût diminué\
-    \ de 1 (aléatoire)"
-  Brief: "À chaque fois que vous piochez une carte dans votre main, résolvez un effet\
-    \ aléatoire :\n- coût augmenté de 1\n- coût diminué de 1 (aléatoire)"
 BrainOverclockSe:
   Description: "Jusqu'à la fin du tour, chaque fois que {PlayerName} joue une carte,\
     \ piochez 2 cartes ;\nLorsque {PlayerName} a plus de {Level} cartes en main ou\
@@ -884,8 +879,8 @@ ReimuShrineSe:
   Brief: "{PlayerName} gagne de l'|Esprit Temporaire| au début du tour."
 ReimuFreeAttackSe:
   Description: Le coût {Level:plural one='de la prochaine carte' other='des % prochaines
-    cartes'} d'attaque de ce tour est de {Mana}.
-  Name: Fantasme
+    cartes'} d'attaque est de {Mana}.
+  Name: Fantasme Récurrent
   Brief: Le coût des prochaines cartes d'attaque de ce tour est de {Mana}.
 DizangLoveSe:
   Description: Après avoir joué une carte commune, {OwnerName} obtient {Level} |Puissance{Level:plural
@@ -901,5 +896,54 @@ BlackPoisonSe:
     des dégâts non bloqués.
 YouxiangGrowSe:
   Name: Fleurs et Oiseaux
-  Brief: Durant le combat, la |Croissance| s'applique plusieurs fois.
-  Description: Durant ce combat, la |Croissance| s'applique {Level} fois supplémentaires.
+  Brief: Les effets de |Croissance| s'appliquent plusieurs fois.
+  Description: Les effets de |Croissance| s'appliquent {Level} fois supplémentaire{Level:plural
+    one='' other='s'}.
+SihunYuSe:
+  Description: Lorsque {OwnerName} finit son tour, attirez des ennemis aléatoires
+    dans le combat.
+  Name: Pendentif du Mal
+NoBaseManaNextTurn:
+  Brief: Ne gagne pas de mana de base au début du tour suivant.
+  Name: Chronologie Brisée au Prochain Tour
+  Description: Ne gagne pas de mana de base au début du tour suivant.
+NoBaseManaThisTurn:
+  Name: Chronologie Brisée
+  Description: Ne gagne pas de mana de base au début du tour.
+  Brief: Ne gagne pas de mana de base au début du tour.
+Benwo:
+  Name: Ego
+  Description: Infligez et recevez des dégâts d'attaque doublés lorsque vous êtes
+    dans l'état d'|Ego|.
+  Brief: Infligez et recevez des dégâts d'attaque doublés lorsque vous êtes dans l'état
+    d'|Ego|.
+Chaowo:
+  Name: Super-ego
+  Description: Gagnez {Mana} en quittant l'état de |Super-ego|.
+  Brief: Gagnez {Mana} en quittant l'état de |Super-ego|.
+FoxCharm:
+  Name: Charme de Renard
+  Description: "Seules {Limit} cartes peuvent être jouées en un tour, il reste {Compte}\
+    \ carte{Compte:plural one='' other='s'}.\nVaincre le renard supprime cet effet."
+DeathPoison:
+  Name: Poison de la Mort
+  Description: "{PlayerName} reçoit {Level} |Poison{Level:plural one='' other='s'}|\
+    \ lorsque {OwnerName} est vaincu."
+PisiSkillSe:
+  Name: Éclipse d'Enfer
+  Description: Jusqu'à la fin du tour, chaque fois que vous gagnez du |Bouclier|,
+    infligez à la place {Level} fois la valeur en dégâts à des ennemis aléatoires.
+  Brief: Jusqu'à la fin du tour, chaque fois que vous gagnez du |Bouclier|, infligez
+    à la place plusieurs fois la valeur en dégâts à des ennemis aléatoires.
+DaiyoSe:
+  Name: Assistance de Daiyousei
+  Description: Après que votre prochaine attaque inflige des dégâts, {Level} dégât{Level:plural
+    one=' supplémentaire' other='s supplémentaires'} seront ajoutés.
+  Brief: Après que votre prochaine attaque inflige des dégâts, des dégâts supplémentaires
+    seront ajoutés.
+MinengZhuruSe:
+  Name: Infusion Arcanique
+  Description: L'effet de |Soutien Fée| déclenché à la fin du tour est augmenté de
+    {Level} fois.
+  Brief: L'effet de |Soutien Fée| déclenché à la fin du tour est augmenté plusieurs
+    fois.

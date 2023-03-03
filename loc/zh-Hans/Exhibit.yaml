@@ -110,22 +110,28 @@ CirnoU:
   Description: |-
     提供基础法力{BaseMana}，|琪露诺|的专属卡牌会加入牌池。
     蓝色的攻击牌施加|寒冷|。
-  FlavorText: （尚未完成）
+  FlavorText: （设计有可能改动）
 
 CirnoG:
   Name: 妖精的绿枝
-  Description: 提供基础法力{BaseMana}，|琪露诺|的专属卡牌会加入牌池。
-  FlavorText: （尚未完成）
+  Description: |-
+    提供基础法力{BaseMana}，|琪露诺|的专属卡牌会加入牌池。
+    |成长|卡牌计数时，额外增加 {Value1} 次。
+  FlavorText: （设计有可能改动）
 
 KoishiG:
   Name: 带刺的蔷薇
-  Description: 提供基础法力{BaseMana}，|恋|的专属卡牌会加入牌池。
-  FlavorText: （尚未完成）
+  Description: |-
+    提供基础法力{BaseMana}，|恋|的专属卡牌会加入牌池。
+    战斗开始时，{PlayerName}进入|超我|。
+  FlavorText: （设计有可能改动）
 
 KoishiB:
   Name: 假想的朋友
-  Description: 提供基础法力{BaseMana}，|恋|的专属卡牌会加入牌池。
-  FlavorText: （尚未完成）
+  Description: |-
+    提供基础法力{BaseMana}，|恋|的专属卡牌会加入牌池。
+    {PlayerName}进入|本我|时，获得 {Value1} 点|护盾|。
+  FlavorText: （设计有可能改动）
 
 PiaoliangPanzi:
   Name: 漂亮的盘子
@@ -308,7 +314,7 @@ LouguanJian:
 
 He3:
   Name: 氦-3
-  Description: 打出一张卡牌后，如果实际支付的法力不少于 {Value1} ，获得{Mana}。
+  Description: 打出一张卡牌后，如果实际支付的法力总数不少于 {Value1} ，获得{Mana}。
   FlavorText: 表之月的土特产。
 
 Baota:
@@ -722,7 +728,7 @@ PingfanDao:
 
 YinzhiHuaibiao:
   Name: 银质怀表
-  Description: 每打出 {Value1} 张牌，获得{Mana}。
+  Description: 每打出 {Value1} 张牌，获得{Mana}，战斗结束时重置计数。
   FlavorText: |-
     「这是即使在时停时都会走动的特质怀表」
     「换句话说，它其实不准呗」
@@ -876,9 +882,7 @@ SadinYuebing:
 IdolTshirt:
   Name: 偶像 T 恤
   Description: 战斗开始时，{PlayerName}的最大生命值提高 {Value1} 点，受到 {Value2} 层|锁定|。
-  FlavorText: |-
-    （图标未完成）
-    穿着这个，你受到了周围人们的侧目，脸皮也变厚了。
+  FlavorText: 穿着这个，你受到了周围人们的侧目，脸皮也变厚了。
 
 Qingshu:
   Name: 情书

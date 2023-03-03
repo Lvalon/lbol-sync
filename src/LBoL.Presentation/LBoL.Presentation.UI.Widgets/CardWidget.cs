@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using DG.Tweening;
 using LBoL.Base;
 using LBoL.Base.Extensions;
-using LBoL.ConfigData;
 using LBoL.Core;
 using LBoL.Core.Cards;
 using LBoL.Core.SaveData;
@@ -27,17 +26,21 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		Activating
 	}
 
-	private static Dictionary<(ManaColor, Rarity), Texture2D> _bgTextureTable;
+	private static Dictionary<(ManaColor, Rarity, bool), Texture2D> _bgTextureTable;
 
-	private static Dictionary<Rarity, Texture2D> _rainbowBgTextureTable;
+	private static Dictionary<(Rarity, bool), Texture2D> _rainbowBgTextureTable;
 
-	private static Dictionary<Rarity, Texture2D> _toolBgTextureTable;
+	private static Dictionary<(Rarity, bool), Texture2D> _toolBgTextureTable;
 
-	private static Dictionary<Rarity, Texture2D> _misfortuneBgTextureTable;
+	private static Dictionary<(Rarity, bool), Texture2D> _misfortuneBgTextureTable;
 
 	private static Dictionary<string, Sprite> _ownerSpriteTable;
 
 	private static Dictionary<CardType, Sprite> _typeSpriteTable;
+
+	private const string BgTexturePath = "Sprite/Card/Bg/";
+
+	private const string BgCloneTexturePath = "Sprite/Card/Bg/Clone/";
 
 	private bool _awaken;
 
@@ -234,18 +237,19 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		*(int*)(ptr + sizeof(Rarity)) = 1;
 		*(int*)(ptr + (nint)2 * (nint)sizeof(Rarity)) = 2;
 		Span<Rarity> span = new Span<Rarity>(ptr, 3);
-		byte* ptr2 = stackalloc byte[24];
+		byte* ptr2 = stackalloc byte[28];
 		*(int*)ptr2 = 0;
 		*(int*)(ptr2 + sizeof(ManaColor)) = 1;
 		*(int*)(ptr2 + (nint)2 * (nint)sizeof(ManaColor)) = 2;
 		*(int*)(ptr2 + (nint)3 * (nint)sizeof(ManaColor)) = 3;
 		*(int*)(ptr2 + (nint)4 * (nint)sizeof(ManaColor)) = 4;
 		*(int*)(ptr2 + (nint)5 * (nint)sizeof(ManaColor)) = 5;
-		Span<ManaColor> span2 = new Span<ManaColor>(ptr2, 6);
-		_bgTextureTable = new Dictionary<(ManaColor, Rarity), Texture2D>();
-		_rainbowBgTextureTable = new Dictionary<Rarity, Texture2D>();
-		_toolBgTextureTable = new Dictionary<Rarity, Texture2D>();
-		_misfortuneBgTextureTable = new Dictionary<Rarity, Texture2D>();
+		*(int*)(ptr2 + (nint)6 * (nint)sizeof(ManaColor)) = 6;
+		Span<ManaColor> span2 = new Span<ManaColor>(ptr2, 7);
+		_bgTextureTable = new Dictionary<(ManaColor, Rarity, bool), Texture2D>();
+		_rainbowBgTextureTable = new Dictionary<(Rarity, bool), Texture2D>();
+		_toolBgTextureTable = new Dictionary<(Rarity, bool), Texture2D>();
+		_misfortuneBgTextureTable = new Dictionary<(Rarity, bool), Texture2D>();
 		_ownerSpriteTable = new Dictionary<string, Sprite>();
 		_typeSpriteTable = new Dictionary<CardType, Sprite>();
 		Span<Rarity> span3 = span;
@@ -255,41 +259,95 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 			Span<ManaColor> span4 = span2;
 			for (int j = 0; j < span4.Length; j++)
 			{
-				ManaColor item = span4[j];
-				string text = "Sprite/Card/Bg/" + rarity.ToString() + item;
+				ManaColor manaColor = span4[j];
+				string text;
+				string text2;
+				if (manaColor == ManaColor.Colorless)
+				{
+					text = "Sprite/Card/Bg/" + rarity.ToString() + ManaColor.Any;
+					text2 = "Sprite/Card/Bg/Clone/" + rarity.ToString() + ManaColor.Any;
+				}
+				else
+				{
+					text = "Sprite/Card/Bg/" + rarity.ToString() + manaColor;
+					text2 = "Sprite/Card/Bg/Clone/" + rarity.ToString() + manaColor;
+				}
 				Texture2D texture2D = Resources.Load<Texture2D>(text);
 				if ((bool)texture2D)
 				{
-					_bgTextureTable.Add((item, rarity), texture2D);
+					_bgTextureTable.Add((manaColor, rarity, false), texture2D);
 				}
 				else
 				{
 					Debug.LogError("Cannot load card bg sprite '" + text + "'");
 				}
+				texture2D = Resources.Load<Texture2D>(text2);
+				if ((bool)texture2D)
+				{
+					_bgTextureTable.Add((manaColor, rarity, true), texture2D);
+				}
+				else
+				{
+					Debug.LogError("Cannot load card bg sprite '" + text2 + "'");
+				}
 			}
-			Texture2D texture2D2 = Resources.Load<Texture2D>("Sprite/Card/Bg/" + rarity.ToString() + "Rainbow");
+			string text3 = "Sprite/Card/Bg/" + rarity.ToString() + "Rainbow";
+			Texture2D texture2D2 = Resources.Load<Texture2D>(text3);
 			if ((bool)texture2D2)
 			{
-				_rainbowBgTextureTable.Add(rarity, texture2D2);
-			}
-			string text2 = "Sprite/Card/Bg/" + rarity.ToString() + "Tool";
-			Texture2D texture2D3 = Resources.Load<Texture2D>(text2);
-			if ((bool)texture2D3)
-			{
-				_toolBgTextureTable.Add(rarity, texture2D3);
+				_rainbowBgTextureTable.Add((rarity, false), texture2D2);
 			}
 			else
 			{
-				Debug.LogError("Cannot load card bg sprite '" + text2 + "'");
+				Debug.LogError("Cannot load card bg sprite '" + text3 + "'");
+			}
+			text3 = "Sprite/Card/Bg/Clone/" + rarity.ToString() + "Rainbow";
+			texture2D2 = Resources.Load<Texture2D>(text3);
+			if ((bool)texture2D2)
+			{
+				_rainbowBgTextureTable.Add((rarity, true), texture2D2);
+			}
+			else
+			{
+				Debug.LogError("Cannot load card bg sprite '" + text3 + "'");
+			}
+			string text4 = "Sprite/Card/Bg/" + rarity.ToString() + "Tool";
+			Texture2D texture2D3 = Resources.Load<Texture2D>(text4);
+			if ((bool)texture2D3)
+			{
+				_toolBgTextureTable.Add((rarity, false), texture2D3);
+			}
+			else
+			{
+				Debug.LogError("Cannot load card bg sprite '" + text4 + "'");
+			}
+			text4 = "Sprite/Card/Bg/Clone/" + rarity.ToString() + "Tool";
+			texture2D3 = Resources.Load<Texture2D>(text4);
+			if ((bool)texture2D3)
+			{
+				_toolBgTextureTable.Add((rarity, true), texture2D3);
+			}
+			else
+			{
+				Debug.LogError("Cannot load card bg sprite '" + text4 + "'");
 			}
 			Texture2D texture2D4 = Resources.Load<Texture2D>("Sprite/Card/Bg/" + rarity.ToString() + "Misfortune");
 			if ((bool)texture2D4)
 			{
-				_misfortuneBgTextureTable.Add(rarity, texture2D4);
+				_misfortuneBgTextureTable.Add((rarity, false), texture2D4);
 			}
 			else
 			{
-				Debug.LogError("Cannot load card bg sprite '" + text2 + "'");
+				Debug.LogError("Cannot load card bg sprite '" + text4 + "'");
+			}
+			texture2D4 = Resources.Load<Texture2D>("Sprite/Card/Bg/Clone/" + rarity.ToString() + "Misfortune");
+			if ((bool)texture2D4)
+			{
+				_misfortuneBgTextureTable.Add((rarity, true), texture2D4);
+			}
+			else
+			{
+				Debug.LogError("Cannot load card bg sprite '" + text4 + "'");
 			}
 		}
 		Sprite[] array = Resources.LoadAll<Sprite>("Sprite/Card/Owner/");
@@ -309,15 +367,15 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		for (int i = 0; i < span5.Length; i++)
 		{
 			CardType key = span5[i];
-			string text3 = "Sprite/Card/Type/" + key;
-			Sprite sprite2 = Resources.Load<Sprite>(text3);
+			string text5 = "Sprite/Card/Type/" + key;
+			Sprite sprite2 = Resources.Load<Sprite>(text5);
 			if ((bool)sprite2)
 			{
 				_typeSpriteTable.Add(key, sprite2);
 			}
 			else
 			{
-				Debug.LogError("Cannot load card type sprite '" + text3 + "'");
+				Debug.LogError("Cannot load card type sprite '" + text5 + "'");
 			}
 		}
 	}
@@ -326,7 +384,7 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 	{
 		if (card.CardType == CardType.Tool)
 		{
-			if (_toolBgTextureTable.TryGetValue(card.Config.Rarity, out var value))
+			if (_toolBgTextureTable.TryGetValue((card.Config.Rarity, card.IsCopy), out var value))
 			{
 				return (main: value, sub: null);
 			}
@@ -335,7 +393,7 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		}
 		if (card.CardType == CardType.Misfortune)
 		{
-			if (_misfortuneBgTextureTable.TryGetValue(card.Config.Rarity, out var value2))
+			if (_misfortuneBgTextureTable.TryGetValue((card.Config.Rarity, card.IsCopy), out var value2))
 			{
 				return (main: value2, sub: null);
 			}
@@ -356,7 +414,7 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		IReadOnlyList<ManaColor> readOnlyList3 = readOnlyList;
 		if (readOnlyList3.Count >= 3)
 		{
-			if (_rainbowBgTextureTable.TryGetValue(card.Config.Rarity, out var value3))
+			if (_rainbowBgTextureTable.TryGetValue((card.Config.Rarity, card.IsCopy), out var value3))
 			{
 				return (main: value3, sub: null);
 			}
@@ -365,18 +423,18 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		}
 		if (readOnlyList3.Count == 2)
 		{
-			if (!_bgTextureTable.TryGetValue((readOnlyList3[0], rarity), out var value4))
+			if (!_bgTextureTable.TryGetValue((readOnlyList3[0], rarity, card.IsCopy), out var value4))
 			{
 				Debug.LogError($"Cannot find BG texture for '{readOnlyList3[0]}-{rarity}'");
 			}
-			if (!_bgTextureTable.TryGetValue((readOnlyList3[1], rarity), out var value5))
+			if (!_bgTextureTable.TryGetValue((readOnlyList3[1], rarity, card.IsCopy), out var value5))
 			{
 				Debug.LogError($"Cannot find BG texture for '{readOnlyList3[1]}-{rarity}'");
 			}
 			return (main: value4, sub: value5);
 		}
 		ManaColor item = ((readOnlyList3.Count > 0) ? readOnlyList3[0] : ManaColor.Any);
-		if (!_bgTextureTable.TryGetValue((item, rarity), out var value6))
+		if (!_bgTextureTable.TryGetValue((item, rarity, card.IsCopy), out var value6))
 		{
 			Debug.LogError($"Cannot find BG texture for '{readOnlyList3[0]}-{rarity}'");
 		}
@@ -539,9 +597,9 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		}
 		if (text != null && text != "")
 		{
-			int index = _card.Config.SubIllustrator.IndexOf(text);
-			illustrator.text = IllustratorConfig.FromId(text).Name;
-			unfinished.gameObject.SetActive(_card.Config.SubUnfinished.TryGetValue(index));
+			_card.Config.SubIllustrator.IndexOf(text);
+			illustrator.text = text;
+			unfinished.gameObject.SetActive(value: false);
 		}
 		else if (_card.Config.Illustrator.IsNullOrEmpty())
 		{

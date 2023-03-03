@@ -14,7 +14,8 @@ public sealed class InfinityGemsSe : StatusEffect
 	protected override void OnAdded(Unit unit)
 	{
 		ReactOwnerEvent(Owner.TurnStarted, OnOwnerTurnStarted);
-		React(FirstGain(unit));
+		React(PerformAction.Sfx("GuirenItem"));
+		React(PerformAction.EffectMessage(unit, "SeijaExhibitManager", "AddExhibit", this));
 	}
 
 	private IEnumerable<BattleAction> OnOwnerTurnStarted(UnitEventArgs args)
@@ -27,13 +28,8 @@ public sealed class InfinityGemsSe : StatusEffect
 			list.AddRange(Battle.DiscardZone);
 			list.AddRange(Battle.HandZone);
 			Card[] exileCards = list.SampleMany(list.Count / 2, GameRun.EnemyBattleRng);
-			yield return PerformAction.Animation(Owner, "shoot3", 0.5f, "FingerSnap", 0.3f);
+			yield return PerformAction.Animation(Owner, "skill1", 0.8f);
 			yield return new ExileManyCardAction(exileCards);
 		}
-	}
-
-	private IEnumerable<BattleAction> FirstGain(Unit unit)
-	{
-		yield return PerformAction.EffectMessage(unit, "SeijaExhibitLoop", "OnPropertyChanged", this);
 	}
 }

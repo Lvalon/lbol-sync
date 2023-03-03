@@ -7,7 +7,7 @@ namespace LBoL.Core.StatusEffects;
 [UsedImplicitly]
 public sealed class Graze : StatusEffect
 {
-	public override string UnitEffectName => "Graze";
+	public override string UnitEffectName => "GrazeLoop";
 
 	protected override void OnAdded(Unit unit)
 	{

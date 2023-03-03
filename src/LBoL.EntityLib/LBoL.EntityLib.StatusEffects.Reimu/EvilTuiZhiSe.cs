@@ -24,7 +24,6 @@ public sealed class EvilTuiZhiSe : StatusEffect
 		_activated = false;
 		HandleOwnerEvent(unit.DamageDealing, OnDamageDealing);
 		ReactOwnerEvent(unit.StatisticalTotalDamageDealt, OnStatisticalTotalDamageDealt);
-		ReactOwnerEvent(unit.TurnEnded, OnTurnEnded);
 	}
 
 	private void OnDamageDealing(DamageDealingEventArgs args)
@@ -62,10 +61,5 @@ public sealed class EvilTuiZhiSe : StatusEffect
 				break;
 			}
 		}
-	}
-
-	private IEnumerable<BattleAction> OnTurnEnded(UnitEventArgs args)
-	{
-		yield return new RemoveStatusEffectAction(this);
 	}
 }

@@ -25,8 +25,8 @@ public sealed class GuijiZaoxingHu : Card
 		}
 	}
 
-	public override BattleAction AfterUseAction()
+	public override IEnumerable<BattleAction> AfterUseAction()
 	{
-		return new RemoveCardAction(this);
+		yield return new RemoveCardAction(this);
 	}
 }

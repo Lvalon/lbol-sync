@@ -970,7 +970,6 @@ public class AudioManager : Singleton<AudioManager>
 
 	public static void PlayBossBgm(string enemyId)
 	{
-		Debug.Log(enemyId);
 		PlayInLayer1((BgmConfig.FromID(enemyId) != null) ? enemyId : "Elite1");
 	}
 

@@ -1,6 +1,7 @@
 // Declared variables (initial values):
 // <<declare $randomExhibit = "">>
 // <<declare $isSentinel = false>>
+// <<declare $hasGanzhiyi = false>>
 // <<declare $moenyGain = 0>>
 
 title: Main
@@ -16,9 +17,11 @@ title: Main
 <<optionRandomExhibit 2 {$randomExhibit}>>
 <<optionCard 2 Psychedelic>>
 -> [Use Tunnel] Start boss fight immediately. Gain |Border Sensor|. #line:0891a52
-    <<gainExhibit JingjieGanzhiyi>>
-    <<lEnemyName Doremy>>
-    "Ah, remember to take this with you." #line:05751d7
+    <<if !$hasGanzhiyi>>
+        <<gainExhibit JingjieGanzhiyi>>
+        <<lEnemyName Doremy>>
+        "Ah, remember to take this with you." #line:05751d7
+    <<endif>>
     {getPlayerName()} enters the Dream World and, after a short while, arrives at the exit. #line:098d18c
     -> [Continue] #line:0e60178
     <<uiSound Portal>>

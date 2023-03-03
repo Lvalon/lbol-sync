@@ -285,6 +285,8 @@ public class BattleController
 
 	public GameEvent<ScryEventArgs> Scried { get; } = new GameEvent<ScryEventArgs>();
 
+	public int CardExtraGrowAmount { get; set; }
+
 	public event Action GlobalStatusChanged;
 
 	public event Action WaitingPlayerInput;

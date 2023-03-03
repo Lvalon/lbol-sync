@@ -35,6 +35,12 @@ public sealed class YaTiangou : EnemyUnit
 		yield return new ApplyStatusEffectAction<FastAttack>(this, Power);
 	}
 
+	public override void OnSpawn(EnemyUnit spawner)
+	{
+		React(new ApplyStatusEffectAction<Graze>(this, Defend));
+		React(new ApplyStatusEffectAction<FastAttack>(this, Power));
+	}
+
 	private IEnumerable<BattleAction> GrazeToAll()
 	{
 		yield return new EnemyMoveAction(this, GetMove(1));

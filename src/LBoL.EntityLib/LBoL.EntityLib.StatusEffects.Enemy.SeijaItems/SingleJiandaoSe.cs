@@ -12,7 +12,8 @@ public sealed class SingleJiandaoSe : StatusEffect
 	protected override void OnAdded(Unit unit)
 	{
 		ReactOwnerEvent(Battle.CardUsed, OnCardUsed);
-		React(FirstGain(unit));
+		React(PerformAction.Sfx("GuirenItem"));
+		React(PerformAction.EffectMessage(unit, "SeijaExhibitManager", "AddExhibit", this));
 	}
 
 	private IEnumerable<BattleAction> OnCardUsed(CardUsingEventArgs args)
@@ -22,10 +23,5 @@ public sealed class SingleJiandaoSe : StatusEffect
 			NotifyActivating();
 			yield return new DamageAction(Owner, Battle.Player, DamageInfo.Reaction(Level));
 		}
-	}
-
-	private IEnumerable<BattleAction> FirstGain(Unit unit)
-	{
-		yield return PerformAction.EffectMessage(unit, "SeijaExhibitLoop", "OnPropertyChanged", this);
 	}
 }

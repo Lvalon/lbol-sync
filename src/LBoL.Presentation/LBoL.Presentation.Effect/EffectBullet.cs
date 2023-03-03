@@ -1,3 +1,4 @@
+using LBoL.Base.Extensions;
 using LBoL.Core;
 using UnityEngine;
 
@@ -31,7 +32,10 @@ public abstract class EffectBullet
 
 	public virtual void FirstTick()
 	{
-		EffectManager.CreateEffect(EffectName, EffectBulletView.widgetRoot, 0f, 0f, local: true);
+		if (!EffectName.IsNullOrEmpty())
+		{
+			EffectManager.CreateEffect(EffectName, EffectBulletView.widgetRoot, 0f, 0f, local: true);
+		}
 		FirstTickFlag = false;
 	}
 

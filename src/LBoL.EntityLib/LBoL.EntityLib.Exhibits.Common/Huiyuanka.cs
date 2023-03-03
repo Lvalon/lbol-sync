@@ -11,11 +11,11 @@ public sealed class Huiyuanka : Exhibit
 
 	protected override void OnAdded(PlayerUnit player)
 	{
-		GameRun.ShopPriceMultiplier *= Multiplier;
+		GameRun.InnerShopPriceMultiplier *= Multiplier;
 	}
 
 	protected override void OnRemoved(PlayerUnit player)
 	{
-		GameRun.ShopPriceMultiplier /= Multiplier;
+		GameRun.InnerShopPriceMultiplier /= Multiplier;
 	}
 }

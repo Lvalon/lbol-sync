@@ -30,7 +30,7 @@ public sealed class SpiritNegative : StatusEffect, IOpposing<Spirit>
 			if (args.Type != BlockShieldType.Direct)
 			{
 				ActionCause cause = args.Cause;
-				if (cause == ActionCause.Card || cause == ActionCause.OnlyCalculate)
+				if (cause == ActionCause.Card || cause == ActionCause.OnlyCalculate || cause == ActionCause.Us)
 				{
 					if (args.Block != 0f)
 					{

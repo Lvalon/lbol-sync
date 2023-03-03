@@ -46,6 +46,10 @@ public sealed class WaijieYanshuang : Exhibit
 
 	protected override void OnAdded(PlayerUnit player)
 	{
+		if (player.HasExhibit<JingjieGanzhiyi>())
+		{
+			Counter++;
+		}
 		HandleGameRunEvent(GameRun.StationEntering, (StationEventArgs args) =>
 		{
 			if (args.Station is GapStation gapStation && Counter == 0)

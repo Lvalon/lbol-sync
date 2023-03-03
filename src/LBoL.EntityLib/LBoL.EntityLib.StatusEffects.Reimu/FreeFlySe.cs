@@ -22,7 +22,10 @@ public sealed class FreeFlySe : StatusEffect
 
 	private IEnumerable<BattleAction> OnTurnStarted(UnitEventArgs args)
 	{
-		yield return new GainManaAction(ManaGroup.Philosophies(Level));
-		NotifyActivating();
+		if (!Battle.BattleShouldEnd)
+		{
+			NotifyActivating();
+			yield return new GainManaAction(ManaGroup.Philosophies(Level));
+		}
 	}
 }

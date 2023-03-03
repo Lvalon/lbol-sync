@@ -43,6 +43,23 @@ public sealed class Yaoshi : EnemyUnit
 		}
 	}
 
+	public override void OnSpawn(EnemyUnit spawner)
+	{
+		React(SpawnIntoBattle());
+	}
+
+	private IEnumerable<BattleAction> SpawnIntoBattle()
+	{
+		yield return new ApplyStatusEffectAction<RockHard>(this, Count1);
+		foreach (EnemyUnit allAliveEnemy in AllAliveEnemies)
+		{
+			if (!(allAliveEnemy is Yaoshi) && !allAliveEnemy.HasStatusEffect<RockHardAura>())
+			{
+				yield return new ApplyStatusEffectAction<RockHardAura>(allAliveEnemy, Count2);
+			}
+		}
+	}
+
 	protected override void OnDie()
 	{
 		React(DieReactor());

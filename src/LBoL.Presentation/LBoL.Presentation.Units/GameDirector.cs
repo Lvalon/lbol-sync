@@ -566,7 +566,7 @@ public class GameDirector : Singleton<GameDirector>
 			}
 		}
 		ActionCause cause = action.Cause;
-		if (cause == ActionCause.Card || cause == ActionCause.Us || cause == ActionCause.EnemyAction || cause == ActionCause.StatusEffect || cause == ActionCause.Exhibit || cause == ActionCause.JadeBox)
+		if (cause == ActionCause.Card || cause == ActionCause.Us || cause == ActionCause.EnemyAction || cause == ActionCause.StatusEffect || cause == ActionCause.Exhibit || cause == ActionCause.JadeBox || cause == ActionCause.Unit)
 		{
 			string text = action.GunName;
 			if (action.GunName == null)
@@ -974,8 +974,7 @@ public class GameDirector : Singleton<GameDirector>
 	private static IEnumerator LoseAllExhibitsViewer(LoseAllExhibitsAction action)
 	{
 		UiManager.GetPanel<PlayBoard>().FindActionSourceWorldPosition(action.Source);
-		UiManager.GetPanel<SystemBoard>().LoseAllExhibits(action.Args.Exhibits, action.Source);
-		yield return new WaitForSeconds(1f);
+		yield return UiManager.GetPanel<SystemBoard>().LoseAllExhibits(action.Args.Exhibits, action.Source);
 	}
 
 	private static IEnumerator PerformViewer(PerformAction action)
@@ -1410,7 +1409,7 @@ public class GameDirector : Singleton<GameDirector>
 				switch (effect.Config.Type)
 				{
 				case StatusEffectType.Positive:
-					AudioManager.PlaySfx("Firepower");
+					AudioManager.PlaySfx("Buff");
 					break;
 				case StatusEffectType.Negative:
 					AudioManager.PlaySfx("Debuff");
@@ -1425,12 +1424,16 @@ public class GameDirector : Singleton<GameDirector>
 			{
 				AudioManager.PlaySfx(effect.Config.SFX);
 			}
+			if (!effect.Config.VFX.IsNullOrEmpty() && !(effect.Config.VFX == "Default"))
+			{
+				EffectManager.CreateEffect(effect.Config.VFX, unit.EffectRoot);
+			}
 			string unitEffectName = effect.UnitEffectName;
 			if (unitEffectName != null && args.AddResult == StatusEffectAddResult.Added)
 			{
 				unit.TryPlayEffectLoop(unitEffectName);
 				unit.SendEffectMessage(unitEffectName, "OnPropertyChanged", effect);
-				yield return new WaitForSeconds(0.4f);
+				yield return new WaitForSeconds(0.3f);
 			}
 		}
 		yield return new WaitForSeconds(args.OccupationTime);

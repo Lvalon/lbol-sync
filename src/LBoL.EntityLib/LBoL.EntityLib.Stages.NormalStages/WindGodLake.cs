@@ -23,17 +23,17 @@ public sealed class WindGodLake : NormalStageBase
 		{
 			"31",
 			"32",
-			{ "33", 2f }
+			"33"
 		};
 		EnemyPoolAct2 = new UniqueRandomPool<string>(fallback: true)
 		{
-			{ "34", 2f },
+			"34",
 			"35",
 			"36"
 		};
 		EnemyPoolAct3 = new UniqueRandomPool<string>(fallback: true)
 		{
-			{ "37", 2f },
+			"37",
 			"38",
 			"39"
 		};

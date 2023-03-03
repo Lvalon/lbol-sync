@@ -138,7 +138,7 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 			{
 				audioSourceList[_currentAudioIndex].Play();
 				armParent.DOKill();
-				armParent.DORotate(new Vector3(0f, 0f, -25f), 0.4f).SetEase(Ease.Linear).SetLink(gameObject)
+				armParent.DOLocalRotate(new Vector3(0f, 0f, -25f), 0.4f).SetEase(Ease.Linear).SetLink(gameObject)
 					.SetUpdate(isIndependentUpdate: true);
 				_tempPauseEndTime = AudioSettings.dspTime;
 				_currentLoop += (float)(_tempPauseEndTime - _tempPauseStartTime);
@@ -156,7 +156,7 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 				audioSourceList[0].Pause();
 				audioSourceList[1].Pause();
 				armParent.DOKill();
-				armParent.DORotate(new Vector3(0f, 0f, 0f), 0.4f).SetEase(Ease.Linear).SetLink(gameObject)
+				armParent.DOLocalRotate(new Vector3(0f, 0f, 0f), 0.4f).SetEase(Ease.Linear).SetLink(gameObject)
 					.SetUpdate(isIndependentUpdate: true);
 				_tempPauseStartTime = AudioSettings.dspTime;
 			}
@@ -165,7 +165,8 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 		{
 			if (isOn)
 			{
-				loopImage.transform.DOLocalRotate(new Vector3(0f, 0f, 360f), 5f, RotateMode.FastBeyond360).SetLoops(-1).SetEase(Ease.Linear)
+				loopImage.transform.DOLocalRotate(new Vector3(0f, 0f, -360f), 5f, RotateMode.FastBeyond360).SetEase(Ease.Linear).From(Vector3.zero)
+					.SetLoops(-1)
 					.SetUpdate(isIndependentUpdate: true)
 					.SetLink(gameObject);
 			}
@@ -235,7 +236,7 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 			musicWidget.IsSelect = false;
 		}
 		armParent.DOKill();
-		armParent.DORotate(new Vector3(0f, 0f, -25f), 0.4f).SetEase(Ease.Linear).SetLink(gameObject)
+		armParent.DOLocalRotate(new Vector3(0f, 0f, -25f), 0.4f).SetEase(Ease.Linear).SetLink(gameObject)
 			.SetUpdate(isIndependentUpdate: true);
 		string path = config.Folder + "/" + config.Path;
 		try
@@ -322,7 +323,7 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 		transform.localEulerAngles = Vector3.zero;
 		loopToggle.SetIsOnWithoutNotify(value: false);
 		armParent.DOKill();
-		armParent.DORotate(new Vector3(0f, 0f, 0f), 0.4f).SetEase(Ease.Linear).SetLink(gameObject)
+		armParent.DOLocalRotate(new Vector3(0f, 0f, 0f), 0.4f).SetEase(Ease.Linear).SetLink(gameObject)
 			.SetUpdate(isIndependentUpdate: true);
 	}
 
@@ -424,7 +425,7 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 			{
 				length -= length - _loopEnd;
 			}
-			discImage.localEulerAngles = new Vector3(0f, 0f, audioSourceList[_currentAudioIndex].time * 4f);
+			discImage.localEulerAngles = new Vector3(0f, 0f, audioSourceList[_currentAudioIndex].time * -10f);
 			audioSourceList[_currentAudioIndex].GetSpectrumData(_spectrumData, 0, windowFunction);
 		}
 		else if (!loopToggle.isOn && !playToggle.isOn && CurrentWidgetIndex != -1 && !_isLoading)

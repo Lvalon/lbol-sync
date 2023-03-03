@@ -49,7 +49,7 @@ CirnoU:
     \ sont ajoutées aux cartes disponibles.\nLes cartes d'attaque bleues appliquent\
     \ également le |Froid| à leur(s) cible(s)."
   Name: Cristal de Glace de Cirno
-  FlavorText: (Travail en cours...)
+  FlavorText: (conception sujette à changement)
 PiaoliangPanzi:
   Description: "Ajoute {BaseMana} à la base de mana.\nAu début du premier tour à chaque\
     \ combat, {PlayerName} améliore {Value1} cartes aléatoires dans la main jusqu'à\
@@ -65,7 +65,7 @@ DatiangouMaifan:
 Bingzhilin:
   Description: "Ajoute {BaseMana} à la base de mana.\nChaque fois qu'un pouvoir est\
     \ joué, {Value1:plural one='% carte aléatoire' other='% cartes aléatoires'} dans\
-    \ la main |coûte{Value1:plural one='' other='nt'} temporairement| {Mana} moins\
+    \ la main |coûte{Value1:plural one='' other='nt'} temporairement| {Mana} de moins\
     \ à jouer."
   Name: Écaille de Glace
   FlavorText: Elle ne fond pas au feu.
@@ -127,19 +127,22 @@ SakuyaW:
     de reprendre le couteau de lancer.
 CirnoG:
   Name: Branche Verte de la Fée
-  Description: Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Cirno| sont
-    ajoutées aux cartes disponibles.
-  FlavorText: (Travail en cours...)
+  Description: "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Cirno|\
+    \ sont ajoutées aux cartes disponibles.\nLorsqu'une |Croissance| de carte est\
+    \ effectuée, elle se produit {Value1} fois supplémentaire."
+  FlavorText: (conception sujette à changement)
 KoishiG:
   Name: Rose Épineuse
-  Description: Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Koishi|
-    sont ajoutées aux cartes disponibles.
-  FlavorText: (Travail en cours...)
+  Description: "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Koishi|\
+    \ sont ajoutées aux cartes disponibles.\nLorsque le combat commence, {PlayerName}\
+    \ entre en état de |Super-ego|."
+  FlavorText: (conception sujette à changement)
 KoishiB:
   Name: Ami Imaginaire
-  Description: Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Koishi|
-    sont ajoutées aux cartes disponibles.
-  FlavorText: (Travail en cours...)
+  Description: "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Koishi|\
+    \ sont ajoutées aux cartes disponibles.\n{PlayerName} gagne {Value1} point{Value1:plural\
+    \ one='' other='s'} de |Barrière| en entrant dans l'état d'|Ego|."
+  FlavorText: (conception sujette à changement)
 ClassicWunvfu:
   Name: Costume de Miko à l'Ancienne
   Description: "Ajoute {BaseMana} à la base de mana.\nLorsque {PlayerName} débute\
@@ -162,9 +165,9 @@ PingzhuangLinghun:
 Gongjuxiang:
   FlavorText: Nécessaire pour les réparations.
   Name: Boîte à Outils
-  Description: "Ajoute {BaseMana} à la base de mana.\nAprès chaque {Value1:plural\
-    \ one='combat' other='suite de % combats'}, gagnez une carte |Outil| comme récompense\
-    \ supplémentaire."
+  Description: "Ajoute {BaseMana} à la base de mana.\nLorsque obtenue, et après chaque\
+    \ {Value1:plural one='combat' other='suite de % combats'}, gagnez une carte |Outil|\
+    \ comme récompense supplémentaire."
 Yuerang:
   FlavorText: Une terre pure sans aucun souffle de vie.
   Name: Sol Lunaire
@@ -773,7 +776,8 @@ JiangyouPing:
   FlavorText: '"Je suis là pour la sauce, Mipa."'
 YinzhiHuaibiao:
   Name: Montre de Poche en Argent
-  Description: Chaque fois que {Value1} cartes sont jouées, gagnez {Mana}.
+  Description: Chaque fois que {Value1} cartes sont jouées, gagnez {Mana}. Se réinitialise
+    à la fin du combat.
   FlavorText: "\"C'est une montre de poche unique qui fonctionne même lorsque le temps\
     \ est arrêté.\"\n\"En d'autres termes, elle n'est pas précise.\""
 ShiyanQicai:
@@ -883,11 +887,14 @@ IdolTshirt:
   Description: Au début du combat, {PlayerName} gagne {Value1} point{Value1:plural
     one='' other='s'} de vie maximum, et {Value2} |Verrouillé{Value2:plural one=''
     other='s'}|.
-  FlavorText: "(En travaux)\nEn portant cela, vous attirez beaucoup les regards des\
-    \ gens autour de vous et cela vous endurcit."
+  FlavorText: "En portant cela, vous attirez beaucoup les regards des gens autour\
+    \ de vous et cela vous endurcit."
 Qingshu:
   Name: Lettre d'Amour
   Description: Une fois acquise, la santé maximale de {PlayerName} est augmentée de
     {Value1} points.
   FlavorText: '"Je sais que notre temps est limité, mais je veux quand même passer
     chaque seconde avec toi."'
+SihunYu:
+  Name: Pendentif du Mal
+  FlavorText: Orbe des Quatre Âmes

@@ -26,4 +26,9 @@ public sealed class YinzhiHuaibiao : Exhibit
 			}
 		}
 	}
+
+	protected override void OnLeaveBattle()
+	{
+		Counter = 0;
+	}
 }

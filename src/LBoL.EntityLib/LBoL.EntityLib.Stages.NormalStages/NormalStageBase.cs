@@ -43,7 +43,7 @@ public abstract class NormalStageBase : Stage
 
 	public override Type GetAdventure()
 	{
-		if ((AdventureHistory.Count == 0 || (AdventureHistory.Count == 1 && (AdventureHistory[0] == typeof(RinnosukeTrade) || AdventureHistory[0] == typeof(SumirekoGathering)))) && FirstAdventure != null)
+		if (AdventureHistory.Count == 0 && FirstAdventure != null)
 		{
 			return FirstAdventure;
 		}

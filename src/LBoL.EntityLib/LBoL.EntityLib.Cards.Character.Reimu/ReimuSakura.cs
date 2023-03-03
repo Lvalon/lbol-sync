@@ -14,6 +14,15 @@ public sealed class ReimuSakura : Card
 	protected override void OnEnterBattle(BattleController battle)
 	{
 		HandleBattleEvent(Battle.Player.StatusEffectAdded, OnStatusEffectAdded);
+		HandleBattleEvent(Battle.BattleStarted, OnBattleStarted);
+	}
+
+	private void OnBattleStarted(GameEventArgs args)
+	{
+		if (Battle.CardExtraGrowAmount > 0)
+		{
+			DecreaseBaseCost(Mana * Battle.CardExtraGrowAmount);
+		}
 	}
 
 	private void OnStatusEffectAdded(StatusEffectApplyEventArgs args)
@@ -31,7 +40,7 @@ public sealed class ReimuSakura : Card
 		yield return HealAction(Value1);
 	}
 
-	public override BattleAction AfterUseAction()
+	public override IEnumerable<BattleAction> AfterUseAction()
 	{
 		DecreaseBaseCost(Mana);
 		return base.AfterUseAction();

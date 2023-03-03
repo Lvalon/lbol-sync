@@ -27,7 +27,8 @@ public sealed class MadokaBowSe : StatusEffect
 	protected override void OnAdded(Unit unit)
 	{
 		ReactOwnerEvent(Owner.TurnEnded, OnOwnerTurnEnded);
-		React(FirstGain(unit));
+		React(PerformAction.Sfx("GuirenItem"));
+		React(PerformAction.EffectMessage(unit, "SeijaExhibitManager", "AddExhibit", this));
 	}
 
 	private IEnumerable<BattleAction> OnOwnerTurnEnded(UnitEventArgs args)
@@ -39,10 +40,5 @@ public sealed class MadokaBowSe : StatusEffect
 		List<Card> cards = (from type in _pool.SampleManyOrAll(Level, GameRun.EnemyBattleRng)
 			select Library.CreateCard(type.Elem)).ToList();
 		yield return new AddCardsToDrawZoneAction(cards, DrawZoneTarget.Random);
-	}
-
-	private IEnumerable<BattleAction> FirstGain(Unit unit)
-	{
-		yield return PerformAction.EffectMessage(unit, "SeijaExhibitLoop", "OnPropertyChanged", this);
 	}
 }

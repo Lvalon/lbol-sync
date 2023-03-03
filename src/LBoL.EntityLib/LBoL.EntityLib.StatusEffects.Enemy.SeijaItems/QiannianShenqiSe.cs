@@ -1,6 +1,4 @@
-using System.Collections.Generic;
 using LBoL.Core;
-using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
@@ -16,7 +14,8 @@ public sealed class QiannianShenqiSe : StatusEffect
 			Count = Limit;
 		});
 		HandleOwnerEvent(Battle.Predraw, OnPredraw);
-		React(FirstGain(unit));
+		React(PerformAction.Sfx("GuirenItem"));
+		React(PerformAction.EffectMessage(unit, "SeijaExhibitManager", "AddExhibit", this));
 	}
 
 	private void OnPredraw(CardEventArgs args)
@@ -31,10 +30,5 @@ public sealed class QiannianShenqiSe : StatusEffect
 			NotifyActivating();
 			args.CancelBy(this);
 		}
-	}
-
-	private IEnumerable<BattleAction> FirstGain(Unit unit)
-	{
-		yield return PerformAction.EffectMessage(unit, "SeijaExhibitLoop", "OnPropertyChanged", this);
 	}
 }

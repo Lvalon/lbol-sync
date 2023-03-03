@@ -12,6 +12,9 @@ namespace LBoL.EntityLib.UltimateSkills;
 [UsedImplicitly]
 public sealed class ReimuUltW : UltimateSkill
 {
+	[UsedImplicitly]
+	public ShieldInfo Shield => new ShieldInfo(Value2);
+
 	public ReimuUltW()
 	{
 		TargetType = TargetType.AllEnemies;
@@ -22,7 +25,7 @@ public sealed class ReimuUltW : UltimateSkill
 	{
 		Unit[] targets = selector.GetUnits(Battle);
 		yield return PerformAction.Spell(Owner, "八方鬼缚阵");
-		yield return new CastBlockShieldAction(Owner, Owner, 0, Value2, BlockShieldType.Normal, cast: false);
+		yield return new CastBlockShieldAction(Owner, Owner, Shield, cast: false);
 		yield return new DamageAction(Owner, targets, Damage, GunName);
 		Unit[] array = targets;
 		foreach (Unit unit in array)

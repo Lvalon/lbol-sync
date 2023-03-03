@@ -526,13 +526,15 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
+	public int PlayTime => PlayCount + 1;
+
 	public int GrowCount
 	{
 		get
 		{
-			if (Battle != null && Battle.Player.HasStatusEffect<YouxiangGrowSe>())
+			if (Battle != null)
 			{
-				return PlayCount + Battle.Player.GetStatusEffect<YouxiangGrowSe>().Level;
+				return PlayCount + Battle.CardExtraGrowAmount;
 			}
 			return PlayCount;
 		}
@@ -848,6 +850,18 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
+	public bool IsEcho
+	{
+		get
+		{
+			return HasKeyword(Keyword.Echo);
+		}
+		set
+		{
+			SetKeyword(Keyword.Echo, value);
+		}
+	}
+
 	public virtual bool CanUse => true;
 
 	public ManaGroup? PendingManaUsage
@@ -968,7 +982,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
-	public virtual BattleAction AfterUseAction()
+	public virtual IEnumerable<BattleAction> AfterUseAction()
 	{
 		switch (CardType)
 		{
@@ -986,7 +1000,8 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 				{
 					Battle.GameRun.RemoveDeckCards(new Card[1] { deckCardByInstanceId });
 				}
-				return new RemoveCardAction(this);
+				yield return new RemoveCardAction(this);
+				yield break;
 			}
 			if (deckCardByInstanceId != null)
 			{
@@ -995,11 +1010,13 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 			break;
 		}
 		case CardType.Ability:
-			return new RemoveCardAction(this);
+			yield return new RemoveCardAction(this);
+			yield break;
 		}
-		if (IsExile)
+		if (IsEcho && !IsCopy)
 		{
-			return new ExileCardAction(this);
+			Card card = CloneBattleCard();
+			yield return new AddCardsToHandAction(card);
 		}
 		int playCount = PlayCount + 1;
 		PlayCount = playCount;
@@ -1011,11 +1028,14 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		{
 			IsTempRetain = false;
 		}
-		if (Zone != CardZone.PlayArea)
+		if (IsExile)
 		{
-			return null;
+			yield return new ExileCardAction(this);
 		}
-		return new MoveCardAction(this, CardZone.Discard);
+		if (Zone == CardZone.PlayArea)
+		{
+			yield return new MoveCardAction(this, CardZone.Discard);
+		}
 	}
 
 	public virtual void Upgrade()
@@ -1371,7 +1391,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		return new CastBlockShieldAction(Battle.Player, block, shield, type, cast);
 	}
 
-	protected BattleAction BuffAction(Type type, int level = 0, int duration = 0, int limit = 0, int count = 0, float occupationTime = 0.4f)
+	protected BattleAction BuffAction(Type type, int level = 0, int duration = 0, int limit = 0, int count = 0, float occupationTime = 0.3f)
 	{
 		return new ApplyStatusEffectAction(type, Battle.Player, level, duration, limit: limit, count: count, occupationTime: occupationTime)
 		{
@@ -1385,12 +1405,12 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		};
 	}
 
-	protected BattleAction BuffAction<TEffect>(int level = 0, int duration = 0, int limit = 0, int count = 0, float occupationTime = 0.4f)
+	protected BattleAction BuffAction<TEffect>(int level = 0, int duration = 0, int limit = 0, int count = 0, float occupationTime = 0.3f)
 	{
 		return BuffAction(typeof(TEffect), level, duration, limit, count, occupationTime);
 	}
 
-	protected BattleAction DebuffAction(Type type, Unit target, int level = 0, int duration = 0, int limit = 0, int count = 0, bool startAutoDecreasing = true, float occupationTime = 0.4f)
+	protected BattleAction DebuffAction(Type type, Unit target, int level = 0, int duration = 0, int limit = 0, int count = 0, bool startAutoDecreasing = true, float occupationTime = 0.3f)
 	{
 		int? level2 = level;
 		int? duration2 = duration;
@@ -1409,12 +1429,12 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		};
 	}
 
-	protected BattleAction DebuffAction<TEffect>(Unit target, int level = 0, int duration = 0, int limit = 0, int count = 0, bool startAutoDecreasing = true, float occupationTime = 0.4f)
+	protected BattleAction DebuffAction<TEffect>(Unit target, int level = 0, int duration = 0, int limit = 0, int count = 0, bool startAutoDecreasing = true, float occupationTime = 0.3f)
 	{
 		return DebuffAction(typeof(TEffect), target, level, duration, limit, count, startAutoDecreasing, occupationTime);
 	}
 
-	protected IEnumerable<BattleAction> DebuffAction(Type type, IEnumerable<Unit> targets, int level = 0, int duration = 0, int limit = 0, int count = 0, bool startAutoDecreasing = true, float occupationTime = 0.4f)
+	protected IEnumerable<BattleAction> DebuffAction(Type type, IEnumerable<Unit> targets, int level = 0, int duration = 0, int limit = 0, int count = 0, bool startAutoDecreasing = true, float occupationTime = 0.3f)
 	{
 		List<Unit> list = targets.ToList();
 		foreach (Unit item in list)
@@ -1428,7 +1448,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
-	protected IEnumerable<BattleAction> DebuffAction<TEffect>(IEnumerable<Unit> targets, int level = 0, int duration = 0, int limit = 0, int count = 0, bool startAutoDecreasing = true, float occupationTime = 0.4f)
+	protected IEnumerable<BattleAction> DebuffAction<TEffect>(IEnumerable<Unit> targets, int level = 0, int duration = 0, int limit = 0, int count = 0, bool startAutoDecreasing = true, float occupationTime = 0.3f)
 	{
 		return DebuffAction(typeof(TEffect), targets, level, duration, limit, count, startAutoDecreasing, occupationTime);
 	}

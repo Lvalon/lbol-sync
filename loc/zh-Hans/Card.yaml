@@ -108,9 +108,6 @@ JingshenYishi:
   Name: 净身仪式
   Description: |-
     获得 {Block} 点|格挡|。
-    |放逐|一张随机的手牌。
-  UpgradedDescription: |-
-    获得 {Block} 点|格挡|。
     选择一张手牌|放逐|。
   FlavorText: 与铜臭绝缘的巫女好像没有这么做的必要。
 
@@ -265,7 +262,7 @@ ReimuDrink:
 
 EvilTuiZhi:
   Name: 妖邪退治
-  Description: 这个回合内的下 {Value1} 张攻击牌造成双倍伤害。
+  Description: 下 {Value1} 张攻击牌造成双倍伤害。
 
 TaijiLiangyi:
   Name: 太极生两仪
@@ -285,18 +282,18 @@ ChuanyueJiejie:
   Name: 穿越结界
   Description: |-
     获得 {Shield} 点|护盾|。
-    从|放逐区|选择一张牌移回手牌。
+    从|放逐|区选择一张牌移回手中。
 
 HuanxiangTouying:
   Name: 幻想投影
   Description: |-
     获得{Mana}。
     从 {Value1} 张卡牌中选择一张加入手中，它具有|放逐|、|虚无|。
-    这些卡牌的费用总数为一二三。
+    这些卡牌的费用总数分别为一二三。
   UpgradedDescription: |-
     获得{Mana}。
     从 {Value1} 张卡牌中选择一张加入手中，它具有|放逐|、|虚无|。
-    这些卡牌的费用总数为一二三四五。
+    这些卡牌的费用总数分别为一二三四五。
   FlavorText: 「────投影，开始。」
 
 OutInGap:
@@ -537,8 +534,8 @@ ScryBlock:
 ShibaiChanwu:
   Name: 失败产物
   Description: |-
-    将 {Value1} 张|不稳定魔药|洗入弃牌堆。
-    将 {Value2} 张|暗影|洗入抽牌堆。
+    将 {Value1} 张|不稳定魔药|洗入抽牌堆。
+    将 {Value2} 张|暗影|加入手中。
   FlavorText: 即便是制作甜品都可能有风险。
 
 ShinningPotion:
@@ -717,7 +714,7 @@ FinalSpark:
   Description: 对所有敌人造成 {Damage} 点伤害。
   UpgradedDescription: |-
     对所有敌人造成 {Damage} 点伤害。
-    {PlayerName}进入爆发时，从弃牌堆回到手中。
+    {PlayerName}进入|爆发|时，从弃牌堆回到手中。
   FlavorText: 「弹幕最重要的就是火力！」
 
 HuoliQuankai:
@@ -894,6 +891,13 @@ SakuyaTwiceAttack:
     对所有敌人造成 {Damage} 点伤害 {Value1} 次。
     将 {Value2} 张|飞刀|洗入弃牌堆。
 
+SakuyaGoOut:
+  Name: 出行准备
+  Description: |-
+    抽 {Value1} 张牌。
+    选择 {Value1} 张手牌丢弃。
+    获得{Mana}。
+
 SakuyaWeak:
   Name: 时空压制
   Description: |-
@@ -970,6 +974,12 @@ BladePower:
     获得 {Value1} 点|火力|。
     |进入手中时|：如果本牌是唯一的手牌，|暂塑|为{Mana}。
 
+SakuyaInvestigate:
+  Name: 时停侦探
+  Description: |-
+    施加 {Value1} 层|锁定|。
+    在额外回合开始时，从|放逐|区回到手中，|暂塑|为{Mana}。
+
 SakuyaDefenseRetain:
   Name: 时刻警戒
   Description: |-
@@ -984,11 +994,17 @@ SakuyaDraw:
   Name: 毫无破绽
   Description: 当此牌被主动弃掉时，抽 {Value1} 张牌 。
 
+VampireHunter:
+  Name: 吸血鬼猎手
+  Description: |-
+    造成 {Damage} 点伤害。
+    如果目标具有|吸血鬼|效果，造成 {Value1} 倍伤害。
+
 PrepareParty:
   Name: 准备宴会
   Description: |-
+    将至多一张手牌置于抽牌堆顶。
     获得 {Block} 点|格挡|。
-    将一张手牌置于抽牌堆顶，否则获得{Mana}。
 
 MihuanJack:
   Name: 迷幻杰克
@@ -1034,6 +1050,13 @@ DropToKnife:
   Description: |-
     选择 {Value1} 张手牌丢弃。
     每丢弃一张牌，将一张|飞刀|加入手中。
+
+SakuyaFuneral:
+  Name: 过早的埋葬
+  Description: |-
+    失去 {Value1} 点生命。
+    从|放逐|区选择一张牌移回手中，它暂塑为{Mana}。
+  FlavorText: 「我还没死呢，大小姐。」
 
 FakeTimeline:
   Name: 假想时轴
@@ -1123,6 +1146,7 @@ BackToFuture:
   Description: |-
     对调抽牌堆和弃牌堆。
     抽 {Value1} 张牌。
+  FlavorText: Roads? Where we're going, we don't need roads.
 
 EvilMaid:
   Name: 恶魔的女仆
@@ -1149,9 +1173,29 @@ SakuyaKiller:
     回合结束时将 {Value1} 张|飞刀|洗入抽牌堆。
     每当一名敌人被击败时亦如此。
 
+BrokenTimeline:
+  Name: 破碎的时间线
+  Description: 结束{PlayerName}的回合，进行一个额外的回合，这一回合开始时不会从基础法力中获得法力。
+  FlavorText: 这条时间线不能要了，下一把。
+
+SakuyaDetective:
+  Name: 追查真凶
+  Description: |-
+    对阵真正的犯人时，战斗开始就对她造成 {Value1} 点伤害。
+    （已累计 {BossDamage} 点）
+  FlavorText: 虽然大家可能已经忘记了，其实本作品是一款查案游戏。
+
 SakuyaSpeedup:
   Name: 加速时空
   Description: 将|时域冲击|的层数翻倍。
+  FlavorText: 我在你背后。
+
+SakuyaUsage:
+  Name: 咲夜的正确用法
+  Description: |-
+    抽 {Value1} 张牌。
+    第 {Value2} 次打出时：改为|放逐|本牌，结束{PlayerName}的回合，进行一个额外的回合。
+  FlavorText: 就是时停做家务。
 
 CirnoAttackU:
   Name: 冰锥射击
@@ -1162,7 +1206,7 @@ CirnoBlockG:
   Description: 获得 {Block} 点|格挡|。
 
 CirnoAttackG:
-  Name: 绿叶飞镖
+  Name: 霜叶飞镖
   Description: 造成 {Damage} 点伤害。
 
 CirnoBlockU:
@@ -1181,6 +1225,10 @@ SummerFlower:
     造成 {Damage} 点伤害。
     |成长|：伤害提高 {Value1} 点。
 
+XisuiBinbao:
+  Name: 细碎冰雹
+  Description: 造成 {Damage} 点伤害。
+
 CoolBreeze:
   Name: 凉爽清风
   Description: |-
@@ -1197,7 +1245,11 @@ CallFriend:
   Name: 呼朋唤友
   Description: |-
     获得 {Value1} 层闪避。
-    从 {Value2} 张附带|应援|的卡牌中选择一张加入你的手牌。
+    从 {Value2} 张附带|妖精支援|的卡牌中选择一张加入你的手牌。
+
+YiwaiHuakai:
+  Name: 意外花开
+  Description: 获得 {Block} 点|格挡|。
 
 IceSword:
   Name: 塑冰成剑
@@ -1216,19 +1268,31 @@ IceBlock:
     获得 {Block} 点格挡，然后结束本回合。
     如果这是本回合你打出的第一张牌，下个回合开始时，对所有敌人施加|寒冷|并获得 {Shield} 点护盾。
 
+IceJiguanqiang:
+  Name: 冰柱机枪
+  Description: 造成伤害。
+
 FairyIntellect:
   Name: 妖精智慧
   Description: |-
     抽 {Value1} 张牌。
     {PlayerName}回合开始时，抽 {Value2} 张牌。
 
+MinengZhuru:
+  Name: 秘能注入
+  Description: 回合结束时触发的|妖精援助|效果增加 {Value1} 倍。
+
 FairyTree:
   Name: 妖精的大树
   Description: 每回合第一次你将一张技能卡加入手中后，获得{Mana}并抽1张牌。
 
-SenlinTanxian:
-  Name: 森林探险
-  Description: 向牌库加入一个随机工具牌（无法在本场战斗中使用）。（没写）
+BestFairy:
+  Name: 最强的妖精
+  Description: 手中每有一张|妖精支援|牌，获得 {Value1} 点|临时火力|。
+
+FairyHeal:
+  Name: 妖精再生
+  Description: 123
 
 DaiyoDefense:
   Name: 大妖精
@@ -1246,8 +1310,11 @@ GatherFairy:
   Name: 妖精集结
   Description: |-
     代码没写
-    抽4张牌，手牌上限提升至12。
-    这个效果给一张蓝绿中立牌。
+    手牌上限提升至12，抽4张牌。
+
+IceTornado:
+  Name: 碎冰龙卷
+  Description: 123
 
 FairyWar:
   Name: 妖精大战争
@@ -1259,17 +1326,17 @@ Jubin:
     对所有敌人造成 {Damage} 点伤害。
     移除所有敌人的寒冷，每移除一个寒冷，将一张水流加入手中。
 
-FairyEzuoju:
-  Name: 妖精恶作剧
-  Description: |-
-    将{Value1}张随机|妖精支援|牌洗入弃牌堆，使其附带|填充|。
-    将一张{Value2}张|黑暗残留|洗入弃牌堆。
-
 StarAttack:
   Name: 星辰阵雨
   Description: |-
     对目标造成{Value1}次{Damage}点伤害。
     将一张|斯塔的侦察|加入你的手牌。
+
+FairyEzuoju:
+  Name: 妖精恶作剧
+  Description: |-
+    将{Value1}张随机|妖精支援|牌洗入弃牌堆，使其附带|填充|。
+    将一张{Value2}张|黑暗残留|洗入弃牌堆。
 
 LunaAttack:
   Name: 沐浴月光
@@ -1296,13 +1363,11 @@ SunnyDefense:
     获得{Block}点格挡，获得等量于{PlayerName}当前|反射|层数的护盾。
     将一张|桑尼的折射|加入你的手牌。
 
-ClownAbility:
-  Name: 地狱之蚀
+PisiSkill:
+  Name: 寒狱之蚀
   Description: |-
-    将一张|皮斯的疯狂|加入你的手牌。
-    每当你抽取到一张手牌时，随机结算一个效果：
-    - 费用增加{Mana}
-    - 移除{Value1}点随机费用
+    抽 {Value1} 张牌。
+    直至回合结束，每当你获得|格挡|时，改为对随机敌人造成 {Value2} 倍的伤害。
 
 FairySupportLarva:
   Name: 拉尔瓦的振翅
@@ -1310,36 +1375,34 @@ FairySupportLarva:
 
 FairySupportDaiyo:
   Name: 大妖精的协同
-  Description: '|妖精支援|：将抽牌堆中的一张基本攻击牌的伤害提高 {Value1}。（如果没有，则选择抽牌堆或弃牌堆的基本攻击牌）'
+  Description: |-
+    |妖精支援|：使你下一次攻击牌的伤害额外附带一次 {Value1} 点伤害。
+    （没写，闪电球的变体）
 
 FairySupportLily:
   Name: 莉莉白的报春
-  Description: '|妖精支援|：获得{Mana}并保留。'
+  Description: '|妖精支援|：获得{Mana}。'
 
 FairySupportSunny:
   Name: 桑尼的折射
-  Description: '|妖精支援|：获得 {Value1} 点反射。'
+  Description: |-
+    |被放逐|：对生命值最高的敌人造成 {Value1} 点伤害。
+    |妖精支援|：使伤害提高 {Value2} 点。
 
 FairySupportLuna:
   Name: 露娜的静谧
-  Description: '|妖精支援|：获得 {Value1} 层庇邪，每有1层庇邪获得 {Value2} 点格挡。'
+  Description: '|妖精支援|：获得 {Value1} 层庇邪，每有1层庇邪获得 {Value2} 点反射。'
 
 FairySupportStar:
   Name: 斯塔的侦测
   Description: '|妖精支援|：对随机敌人施加 {Value1} 层虚弱，{Value1} 层易伤，{Value2} 层锁定。'
-
-FairySupportClown:
-  Name: 皮斯的疯狂
-  Description: |-
-    每当你支付合计 3 点以上的费用打出一张卡牌时，翻倍这张卡牌的伤害。
-    |妖精支援|：对随机敌人造成 {Value1} 点伤害。
 
 KoishiAttackG:
   Name: 蔷薇花开
   Description: 造成 {Damage} 点伤害。
 
 KoishiBlockB:
-  Name: 忘我之爱
+  Name: 入梦
   Description: 获得 {Block} 点|格挡|。
 
 KoishiAttackB:
@@ -1350,17 +1413,24 @@ KoishiBlockG:
   Name: 蔷薇花谢
   Description: 获得 {Block} 点|格挡|。
 
-Benwo:
+BenwoCard:
   Name: 本我
   Description: |-
     造成 {Damage} 点伤害。
     进入|本我|。
 
-Chaowo:
+ChaowoCard:
   Name: 超我
   Description: |-
     获得 {Block} 点|格挡|。
     进入|超我|。
+
+ZiwoCard:
+  Name: 忘我之爱
+  Description: |-
+    造成 {Damage} 点伤害。
+    恢复自我，离开其它|精神状态|。
+    |直觉|：改为进入|本我|。
 
 BailianJingang:
   Name: 金刚体
@@ -1534,7 +1604,7 @@ RumiaBlock:
   Name: 遮光
   Description: |-
     获得 {Block} 点|格挡|。
-    将一张|暗影|加入手中。
+    将 {Value1} 张|暗影|加入手中。
   FlavorText: 没看见就是 0 伤害。
 
 YuyukoDebuff:
@@ -1560,7 +1630,7 @@ MystiaSing:
   Description: |-
     对所有敌人施加 {Value1} 点|暂失火力|。
     获得 {Value1} 点<sprite="Point" name="Power">。
-    将 {Value2} 张|暗影|洗入弃牌堆。
+    将 {Value2} 张|暗影|加入手中。
   FlavorText: 夜雀能唱出小号和煤气灶的音色吗？
 
 SatoriMemory:
@@ -1603,9 +1673,7 @@ HinaAttack:
 
 BailianBlack:
   Name: 拥抱黑暗
-  Description: |-
-    所有非攻击非|能力|的牌，打出后被|放逐|。
-    它们的费用降至{Mana}。
+  Description: 所有非攻击非|能力|的牌，打出后被|放逐|，它们的费用降至{Mana}。
   FlavorText: 妖术通念过，佛祖心中留。世人若学我，如同进魔道。
 
 GrimoireStudy:
@@ -1743,6 +1811,10 @@ DanmuJade:
     将 {Value1} 张|幻虹|加入手中。
     |每支付{Mana}|：获得 {Value2} 点|火力|和|灵力|。
 
+YouxiangGrow:
+  Name: 花鸟风月
+  Description: '|成长|卡牌计数时，额外增加 {Value1} 次。'
+
 LimaoSchool:
   Name: 狸猫的变身学校
   Description: 从 {Value1} 张随机的|狸猫变化|中选择 {Value2} 张生效。
@@ -1762,10 +1834,6 @@ MorphFrog:
 MorphMan:
   Name: 灵长变化
   Description: 获得 {Value1} 点<sprite="Point" name="Power">。
-
-YouxiangGrow:
-  Name: 花鸟风月
-  Description: 本场战斗中，|成长|额外增加 {Value1} 次。
 
 HuiyeMana:
   Name: 竹取的物语
@@ -2009,8 +2077,7 @@ CloseEyeShoot:
 
 KongMana:
   Name: 炉心融解
-  Description: 选择一张手牌|放逐|，获得相当于它费用的法力。
-  UpgradedDescription: |-
+  Description: |-
     选择一张手牌|放逐|，获得相当于它费用的法力。
     将一张|幻虹|加入手中。
 

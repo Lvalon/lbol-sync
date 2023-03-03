@@ -21,7 +21,7 @@ public class RinOrb : EffectBullet
 
 	public bool clockwise;
 
-	public float OrbitAnglePerSecond = 3f;
+	public float orbitAnglePerSecond = 3f;
 
 	private float _angle;
 
@@ -52,7 +52,7 @@ public class RinOrb : EffectBullet
 
 	public override void Calculation()
 	{
-		_orbitAngle = Time * OrbitAnglePerSecond + orbitAngleOffset;
+		_orbitAngle = Time * orbitAnglePerSecond + orbitAngleOffset;
 		_angle = Time / cycleTime * 2f * MathF.PI + phase;
 		if (clockwise)
 		{

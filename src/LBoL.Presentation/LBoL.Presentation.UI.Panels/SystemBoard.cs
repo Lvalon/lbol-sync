@@ -198,6 +198,8 @@ public class SystemBoard : UiPanel
 
 	private GameEntity _losingSource;
 
+	private const float LoseExhibitInterval = 0.1f;
+
 	[Header("JadeBox")]
 	public RectTransform jadeBoxHint;
 
@@ -278,7 +280,7 @@ public class SystemBoard : UiPanel
 		if (_losingExhibitWidgets.Count > 0 && _losingSource is StatusEffect { Owner: not null } statusEffect)
 		{
 			scrollRect.normalizedPosition = Vector2.zero;
-			GameObject particle = GameDirector.GetUnit(statusEffect.Owner).EffectRoot.GetComponentInChildren<SeijaExhibitLoop>().GetParticle("HolyGrailSe");
+			Transform exhibitTransform = GameDirector.GetUnit(statusEffect.Owner).EffectRoot.GetComponentInChildren<SeijaExhibitManager>().GetExhibitTransform("HolyGrailSe");
 			foreach (ExhibitWidget item in (from pair in _losingExhibitWidgets
 				where pair.Value < 0f
 				select pair.Key).ToList())
@@ -289,7 +291,7 @@ public class SystemBoard : UiPanel
 				SortExhibits();
 				GridExhibits();
 				Vector3 cubic = item.transform.position - new Vector3(UnityEngine.Random.Range(-3, 3), UnityEngine.Random.Range(2, 4), 0f);
-				item.gameObject.AddComponent<CubicBezierMoving>().Init(0.6f, cubic, particle.transform, stp: true);
+				item.gameObject.AddComponent<CubicBezierMoving>().Init(0.6f, cubic, exhibitTransform.transform, stp: true);
 				_losingExhibitWidgets.Remove(item);
 			}
 			Dictionary<ExhibitWidget, float> dictionary = new Dictionary<ExhibitWidget, float>();
@@ -849,13 +851,16 @@ public class SystemBoard : UiPanel
 		UnityEngine.Object.Destroy(widget.gameObject, duration + 0.1f);
 	}
 
-	public void LoseAllExhibits(IEnumerable<Exhibit> exhibits, GameEntity source)
+	public IEnumerator LoseAllExhibits(IEnumerable<Exhibit> exhibits, GameEntity source)
 	{
-		new List<ExhibitWidget>();
-		float num = 0.1f;
-		foreach (var (num2, exhibit) in exhibits.WithIndices())
+		List<Exhibit> list = exhibits.ToList();
+		if (list.Count <= 0)
 		{
-			if (num2 == 0)
+			yield break;
+		}
+		foreach (var (num, exhibit) in list.WithIndices())
+		{
+			if (num == 0)
 			{
 				AudioManager.PlayUi("ExhibitChoose");
 			}
@@ -863,14 +868,14 @@ public class SystemBoard : UiPanel
 			if (source is StatusEffect { Owner: not null })
 			{
 				_losingSource = source;
-				_losingExhibitWidgets.Add(exhibitWidget, num);
-				num += 0.1f;
+				_losingExhibitWidgets.Add(exhibitWidget, (float)num * 0.1f);
 			}
 			else
 			{
 				UnityEngine.Object.Destroy(exhibitWidget.gameObject);
 			}
 		}
+		yield return new WaitForSeconds(1f + 0.1f * (float)list.Count);
 	}
 
 	public RectTransform GetRectForHint()

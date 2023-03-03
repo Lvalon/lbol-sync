@@ -14,6 +14,6 @@ public sealed class RumiaBlock : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return DefenseAction();
-		yield return new AddCardsToHandAction(Library.CreateCard<Shadow>());
+		yield return new AddCardsToHandAction(Library.CreateCards<Shadow>(Value1));
 	}
 }

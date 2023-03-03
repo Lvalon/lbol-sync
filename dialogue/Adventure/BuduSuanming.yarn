@@ -2,6 +2,7 @@
 // <<declare $money = 0>>
 // <<declare $bossId = "">>
 // <<declare $bossName = "">>
+// <<declare $firstFlag = false>>
 // <<declare $hostId = "">>
 // <<declare $hostName = "">>
 // <<declare $debutName = "">>
@@ -11,16 +12,16 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Budu>>
 <<lEnemyName Budu>>
-(no English text) #line:0b3de88
+"I can help you predict your future destiny." #line:0b3de88
 <<optionTooltip 1 "Explain.Title" "Explain.SaveWhenSelect">>
 <<optionTooltip 2 "Explain.Title" "Explain.SaveWhenSelect">>
--> (no English text) #line:07cdbe4
+-> [Fortune Telling] Pay {$money} <sprite="Point" name="Gold">, Reveal the third act boss #line:07cdbe4
     <<saveAndJump Boss>>
--> (no English text) #line:0152f90
-    <<saveAndJump Debut>>
--> (no English text) #line:028834f
+-> [Dream Interpretation] Pay {$money} <sprite="Point" name="Gold">, Reveal the third act first "Friendly Encounters" <<if $firstFlag>> #line:0152f90
+    <<saveAndJump FirstAdventure>>
+-> [Leave] Nothing happens. #line:028834f
     <<lPlayerName>>
-    (no English text) #line:010d2bd
+    "What are you talking about? #line:010d2bd
 ===
 
 title: Boss
@@ -28,13 +29,41 @@ title: Boss
 <<consumeMoney {$money}>>
 <<uiSound Bought>>
 <<lEnemyName Budu>>
-(no English text) #line:0b5f8ae
+"You will fight with {$bossName}" #line:0b5f8ae
+<<if $bossId == "Sanae">>
+    <<lEnemyName Budu>>
+    "Her abilities are quite comprehensive. Be careful not to drag out the battle too long" #line:0abc92c
+<<endif>>
+<<if $bossId == "Remilia">>
+    <<lEnemyName Budu>>
+    "She will limit the number of cards you can play. Remenber bring some high-cost cards." #line:0c5922a
+<<endif>>
+<<if $bossId == "Junko">>
+    <<lEnemyName Budu>>
+    "She will purify your mana. Bring cards that does not cost colored mana; or find a way to generate Philosopher's mana, they won't be purified" #line:055e092
+<<endif>>
+<<lPlayerName>>
+"Not bad for a Hermits !" #line:0150d74
 ===
 
-title: Debut
+title: FirstAdventure
 ---
 <<consumeMoney {$money}>>
 <<uiSound Bought>>
 <<lEnemyName Budu>>
-(no English text) #line:0607cc8
+"You will meet {$hostName}" #line:0607cc8
+<<if $hostId == "Doremy">>
+    <<lEnemyName Budu>>
+    "She will help you find the real killer, so some exhibits are no longer necessary" #line:0d00686
+<<endif>>
+<<if $hostId == "Miyoi">>
+    <<lEnemyName Budu>>
+    "If there is a way to deal with drunkenness, it is actually a very good choice to get a lot of money by competing with alcohol. #line:07f3e64
+<<endif>>
+<<if $hostId == "Toyohime">>
+    <<lEnemyName Budu>>
+    "Eating peaches is a solid choice. If there are a few cards that need to be played multiple times and they are good for being purified, consider letting her help as well" #line:088d295
+<<endif>>
+<<lPlayerName>>
+"Not bad for a Hermits !" #line:078d2f8
 ===

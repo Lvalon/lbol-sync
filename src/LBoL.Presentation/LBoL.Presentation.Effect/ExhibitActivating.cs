@@ -24,14 +24,15 @@ public class ExhibitActivating : MonoBehaviour
 	public void OnPropertyChanged(Exhibit exhibit)
 	{
 		Sprite sprite = ResourcesHelper.TryGetSprite<Exhibit>(exhibit.Id);
-		if ((object)sprite != null)
+		if (sprite != null)
 		{
-			Sprite sprite2 = sprite;
 			GameObject gameObject = Object.Instantiate(particleTemplate, root);
-			gameObject.GetComponentInChildren<ParticleSystemRenderer>().material = new Material(particleMaterial)
+			ParticleSystemRenderer componentInChildren = gameObject.GetComponentInChildren<ParticleSystemRenderer>();
+			Material material = new Material(particleMaterial)
 			{
-				mainTexture = sprite2.texture
+				mainTexture = sprite.texture
 			};
+			componentInChildren.material = material;
 			gameObject.SetActive(value: true);
 		}
 	}

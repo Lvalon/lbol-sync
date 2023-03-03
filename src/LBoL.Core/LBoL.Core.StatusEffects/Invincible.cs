@@ -6,7 +6,7 @@ namespace LBoL.Core.StatusEffects;
 [UsedImplicitly]
 public sealed class Invincible : StatusEffect
 {
-	public override string UnitEffectName => "Invincible";
+	public override string UnitEffectName => "InvincibleLoop";
 
 	protected override void OnAdded(Unit unit)
 	{

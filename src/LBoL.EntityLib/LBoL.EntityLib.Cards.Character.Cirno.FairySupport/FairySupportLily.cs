@@ -10,6 +10,6 @@ public sealed class FairySupportLily : FairySupport
 {
 	protected override IEnumerable<BattleAction> FairySupportActions(int times)
 	{
-		yield return new GainManaAction(Mana);
+		yield return new GainManaAction(Mana * times);
 	}
 }

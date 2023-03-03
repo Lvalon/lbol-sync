@@ -50,8 +50,8 @@ public sealed class BlackFairy : EnemyUnit
 		if (spawner is Clownpiece)
 		{
 			React(new ApplyStatusEffectAction<Lunatic>(this));
-			React(new CastBlockShieldAction(this, this, 0, Count1, BlockShieldType.Normal, cast: false));
 		}
+		React(new CastBlockShieldAction(this, this, 0, Count1, BlockShieldType.Normal, cast: false));
 	}
 
 	private IEnumerable<BattleAction> BuffActions()

@@ -5,7 +5,6 @@ using DG.Tweening;
 using DG.Tweening.Core;
 using DG.Tweening.Plugins.Options;
 using LBoL.Base.Extensions;
-using LBoL.ConfigData;
 using LBoL.Core.Cards;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
@@ -107,9 +106,11 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 			if (_cardStyleDic[value] == "")
 			{
 				cardStyleIllustratorText.text = value.Card.Config.Illustrator;
-				return;
 			}
-			cardStyleIllustratorText.text = IllustratorConfig.AllConfig().FirstOrDefault((IllustratorConfig ill) => ill.Id == _cardStyleDic[value])?.Name;
+			else
+			{
+				cardStyleIllustratorText.text = _cardStyleDic[value];
+			}
 		}
 	}
 
@@ -300,7 +301,7 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 		string preferredCardIllustrator = GameMaster.GetPreferredCardIllustrator(_card.Id);
 		if (preferredCardIllustrator != null)
 		{
-			illustratorText.text = IllustratorConfig.FromId(preferredCardIllustrator).Name;
+			illustratorText.text = preferredCardIllustrator;
 			illustratorTitle.gameObject.SetActive(value: true);
 		}
 		else if (_card.Config.Illustrator.IsNullOrEmpty())

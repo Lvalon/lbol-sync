@@ -33,6 +33,11 @@ public sealed class LangTiangou : EnemyUnit
 		yield return new ApplyStatusEffectAction<PowerByDefense>(this, Power);
 	}
 
+	public override void OnSpawn(EnemyUnit spawner)
+	{
+		React(new ApplyStatusEffectAction<PowerByDefense>(this, Power));
+	}
+
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()
 	{
 		switch (Next)

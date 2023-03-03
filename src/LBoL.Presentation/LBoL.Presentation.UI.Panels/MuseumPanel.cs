@@ -252,6 +252,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		}
 		list = SortCards(list);
 		cardsScrollRect.ReloadData(new CardsRows(5, list));
+		cardCountText.text = "Museum.UnlockAndReveal".Localize() + $" {list.Count - num}/{list.Count}";
 		_lastCardData = list;
 		_lastCardLockCount = num;
 		cardsTab.toggle.onValueChanged.AddListener(CardTabToggle);

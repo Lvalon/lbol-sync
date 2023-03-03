@@ -8,7 +8,7 @@ using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Randoms;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
-using LBoL.EntityLib.StatusEffects.Enemy;
+using LBoL.EntityLib.StatusEffects.Basic;
 
 namespace LBoL.EntityLib.EnemyUnits.Normal.Bats;
 
@@ -56,6 +56,12 @@ public abstract class BatOrigin : EnemyUnit
 	{
 		yield return new ApplyStatusEffectAction<Vampire>(this);
 		yield return new ApplyStatusEffectAction<Graze>(this, Count1);
+	}
+
+	public override void OnSpawn(EnemyUnit spawner)
+	{
+		React(new ApplyStatusEffectAction<Vampire>(this));
+		React(new ApplyStatusEffectAction<Graze>(this, Count1));
 	}
 
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()

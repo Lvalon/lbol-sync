@@ -4,15 +4,16 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
+using LBoL.EntityLib.StatusEffects.Cirno;
 
 namespace LBoL.EntityLib.Cards.Character.Cirno.FairySupport;
 
 [UsedImplicitly]
 public class FairySupport : Card
 {
-	public int TurnEndTimes => 1;
+	private int TurnEndTimes => 1 + (Battle.Player.HasStatusEffect<MinengZhuruSe>() ? Battle.Player.GetStatusEffect<MinengZhuruSe>().Level : 0);
 
-	public int TriggerTimes => 3;
+	private int TriggerTimes => 2;
 
 	protected override void OnEnterBattle(BattleController battle)
 	{
@@ -75,6 +76,15 @@ public class FairySupport : Card
 			yield return item;
 		}
 		yield return new ExileCardAction(this);
+	}
+
+	public IEnumerable<BattleAction> TriggerFairySupportActions(int times)
+	{
+		NotifyActivating();
+		foreach (BattleAction item in FairySupportActions(TriggerTimes))
+		{
+			yield return item;
+		}
 	}
 
 	protected virtual IEnumerable<BattleAction> FairySupportActions(int times)

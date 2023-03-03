@@ -114,6 +114,7 @@ Explain:
     \ coût.\n2. Vous conservez l'évolution des cartes lors de leur remplacement."
   ShinmyoumaruForge: Les cartes d'attaque sont remplacées par des cartes d'attaque
     et les cartes de défense sont remplacées par des cartes de défense.
+  SaveWhenSelect: Cette option enregistrera immédiatement votre progression.
 MainMenu:
   RestoreGame: Continuer la Partie
   AbandonGame: Abandonner la Partie
@@ -174,11 +175,12 @@ StartGame:
   StartHp: Vie de Départ
   DifficultyHint: Si vous n'avez pas joué à "Slay the Spire", il est recommandé de
     jouer d'abord en difficulté Facile.
-  Puzzle: Obstacles
+  Puzzle: Exigences
   SelectAll: Tout Prendre
-  PuzzleHint: "Rajoutez des complications pour augmenter le gain de points bleus et\
-    \ d'expérience d'enquête.\nDébloqué après avoir atteint le niveau 4."
-  Puzzles: "{0:plural one='% |obstacle|' other='% |obstacles|'}"
+  PuzzleHint: "Cédez aux exigences de Kaguya : rajoutez des complications pour augmenter\
+    \ le gain de points bleus et d'expérience d'enquête.\nDébloqué après avoir atteint\
+    \ le niveau 4."
+  Puzzles: "{0:plural one='% |exigence|' other='% |exigences|'}"
   LockPuzzle: Déverrouillé au niveau {0} .
 JadeBoxPage:
   JadeBoxHint: "Acceptez le cadeau spécial d'Eirin, la Boîte de Jade contient une\
@@ -260,7 +262,8 @@ Setting:
   Show: Montrer
   Hide: Cacher
   AnimatingEnvironment: Environnement Animé
-  AnimatingEnvironmentDescription: Affiche des arrière-plans dynamiques dans les failles.
+  AnimatingEnvironmentDescription: Affiche des arrière-plans dynamiques dans les failles
+    et les combats.
   SingleEnemyAutoSelect: Solo Sélect Automatique
   SingleEnemyAutoSelectDescription: Pour utiliser une carte sans sélectionner de cible
     lorsqu'il n'y a qu'un seul ennemi.
@@ -307,7 +310,7 @@ Setting:
     PoolP: Déplacez <sprite="ManaSprite" name="P"> vers la zone de payement
     ToggleMinimize: Masquer temporairement l'interface
 History:
-  Puzzles: '{0:plural one=''% Obstacle'' other=''% Obstacles''}'
+  Puzzles: '{0:plural one=''% Exigence'' other=''% Exigences''}'
   Mana: Mana
   Money: Argent {0}
   Exhibit: 'Merveille : {0}'
@@ -377,7 +380,7 @@ Chat:
   Aya2: Nous avons un suspect mécontent qui essaie de perturber l'entretien !
   Aya3: Regardez ce que {0} a entre les mains ! C'est la preuve qu'elle est la coupable
     !
-  Rin1: C'est un joli {0} que tu as là ! Je le veux vraiment !
+  Rin1: Superbe {0} que tu as là ! Je veux aussi !
   Nitori1: J'ai passé beaucoup de temps et d'efforts à modifier ça.
   Nitori2: Je suppose que ses capacités défensives ont besoin d'une petite révision.
   Youmu1: En garde !
@@ -412,22 +415,26 @@ Chat:
   SijiTurn2: Outrage au tribunal. Peine prolongée d'un an.
   DoremyMaster: Tu es à la frontière des rêves maintenant.
   LoveGirlFallInLove: Mon souhait s'est enfin réalisé.
+  Fox0: Oooh, Quelle jolie fille ~
+  Fox1: Chérie, tu vas adorer ça ~
+  Fox2: Bébé, j'ai encore beaucoup de mouvements ~
 ErrorChat:
   LowMana: Je n'ai pas assez de mana.
   LowPower: Je n'ai pas assez de pouvoir.
   CardNotInHand: La carte spécifiée n'est pas déjà en main.
   CardCostChanged: Le coût de la carte spécifiée a changé.
   CardDrunk: Je ne suis pas ivre !
-  UsUsedThisBattle: J'ai déjà utilisé le sort à ce combat
-  CardFengyin: je suis scellé
-  TargetAlreadyDead: Cible déjà morte
-  NoTarget: Aucune cible valide
+  UsUsedThisBattle: J'ai déjà utilisé le sort à ce combat.
+  CardFengyin: je suis scellé.
+  TargetAlreadyDead: Cible déjà morte.
+  NoTarget: Aucune cible valide.
   HandFull: Ma main est déjà pleine.
   EmptyDraw: La pioche est vide.
   NoCardByMama: Il n'y a pas une telle carte ayant le coût ciblé.
   MoneyNotEnough: Je n'ai pas assez d'argent.
   CardNotUsable: Impossible d'utiliser cette carte.
   UsUsedThisTurn: J'ai déjà utilisé le sort ce tour-ci.
+  CardCharm: Je suis confus.
 Debut:
   EirinChats:
   - Arrête de tourner en rond, {0}
@@ -454,7 +461,7 @@ Shop:
   - Par ici, cher client ~
   - Des prix équitables partout ! Êtes-vous sûr de n'avoir besoin de rien ?
   RemoveTooltip: Retire une carte de votre bibliothèque et augmente le prix à chaque
-    fois | {0} argent|
+    fois de |{0}|<sprite="Point" name="Gold">
 Cards:
   UpgradeTips: Choisissez une carte à améliorer
   RemoveTips: Choisissez une carte à supprimer
@@ -492,7 +499,7 @@ GameResult:
   Lose: Échec
   Win: Incident résolu
   ClickToFold: Cliquez pour Fermer
-  TrueEnd: Incident résolu parfaitement
+  TrueEnd: "Incident résolu\nparfaitement"
   NormalEnd: Mais la Branche Ornée de Joyaux d'Hourai est toujours portée disparue
   BadEnd: Revenons dans le passé et recommençons…
   FailReason: "Raison de l'Échec :"
@@ -559,7 +566,7 @@ Tooltip:
   DrawZone:
     Name: Bibliothèque
     Description: "Durant votre étape de pioche, vous piochez {0} cartes de votre bibliothèque.\
-      \ |d :(Votre étape de pioche se produit au début de chaque tour, avant les effets\
+      \ |d:(Votre étape de pioche se produit au début de chaque tour, avant les effets\
       \ de début de tour.)|\nÀ chaque fois que votre bibliothèque est vide, les cartes\
       \ de votre défausse sont mélangées dans votre bibliothèque.\n\nCliquez pour\
       \ voir quelles cartes restent dans votre bibliothèque. |Cela ne révèle pas l'ordre\
@@ -665,11 +672,10 @@ BattleHint:
     \ nécessaire à la carte de sort.\nLa carte de sort ne peut être utilisée qu'une\
     \ seule fois par tour."
 MessageDialog:
-  GameAbandonWarning: Abandonner votre partie actuelle ?
+  GameAbandonWarning: Êtes-vous sûr de vouloir abandonner votre partie actuelle ?
   ReturnToMainMenu: Revenir au menu principal ?
   QuitGame: Quitter le jeu ?
-  UnsavedWarning: Votre progression depuis le dernier point de sauvegarde ne sera
-    pas enregistrée.
+  UnsavedWarning: Toute progression non enregistrée sera perdue.
   XCostEmptyUsageWarning: Utiliser {0} sans définir son mana ?
   XCostEmptyUsageTips: Vous pouvez définir le mana dans le panneau de mana en bas
     à gauche pour une carte à coût X.
@@ -678,16 +684,16 @@ MessageDialog:
   CloseBattleHint: Confirmer la fermeture des Conseils ?
   SkipDialog: Passer les Dialogues ?
   ResetKeyBindingsWarning: Confirmer la réinitialisation des raccourcis clavier ?
-  GameRunSaveDiscarded: En raison de la mise à jour du jeu, votre dernière partie
-    inachevée a été annulée.
+  GameRunSaveDiscarded: En raison de la mise à jour de la version, votre dernière
+    partie inachevée a été supprimée.
   GameRunSaveDiscardedSubText: Les profils de joueurs ne sont pas affectés.
   CannotStartGameRunWithoutProfile: 'Impossible de démarrer le jeu : partie sans profil
     de joueur'
   AlreadyInGameRun: Déjà en cours de partie
   InvalidProfileName: Nom de profil invalide
-  CannotRestoreEndedGameRun: Impossible de restaurer une partie terminée
+  CannotRestoreEndedGameRun: Impossible de restaurer la progression d'une partie terminée
   CorruptedSaveData: Les données de sauvegarde sont corrompues
-  CorruptedGameRunSaveData: La partie est corrompue
+  CorruptedGameRunSaveData: Le fichier de sauvegarde de la partie en cours est corrompu
   CannotReenterStation: Impossible d'entrer dans le niveau
   EarlyAccess: "|Touhou : Lost Branch of Legend| est actuellement en |d:Early Access|.\n\
     Tout peut être sujet à changement.\nNous travaillons actuellement sur |b:Cirno|\

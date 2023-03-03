@@ -47,10 +47,7 @@ public sealed class KongMana : Card
 			yield return new GainManaAction(GetMana(oneTargetHand));
 			oneTargetHand = null;
 		}
-		if (IsUpgraded)
-		{
-			yield return new AddCardsToHandAction(Library.CreateCard<PManaCard>());
-		}
+		yield return new AddCardsToHandAction(Library.CreateCard<PManaCard>());
 	}
 
 	private ManaGroup GetMana(Card card)

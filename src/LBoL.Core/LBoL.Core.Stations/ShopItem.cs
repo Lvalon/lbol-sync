@@ -18,7 +18,7 @@ public sealed class ShopItem<T> where T : GameEntity
 			{
 				return _basePrice;
 			}
-			return (int)(target.ShopPriceMultiplier * (float)_basePrice);
+			return (int)(target.FinalShopPriceMultiplier * (float)_basePrice);
 		}
 	}
 

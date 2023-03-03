@@ -39,6 +39,7 @@ YinyangCard:
   Description: |-
     Deal {Damage} damage.
     Gain {Shield} |Barrier|.
+  FlavorText: Tamatsukuri Misumaru will provide after-sales service.
 LingfuHuti:
   Description: |-
     Gain {Block} |Block|.
@@ -55,9 +56,6 @@ Jinfuzhen:
   Name: Binding Border
 JingshenYishi:
   Description: |-
-    Gain {Block} |Block|.
-    |Exile| a random card from the hand.
-  UpgradedDescription: |-
     Gain {Block} |Block|.
     |Exile| a card from the hand.
   Name: Cleansing Ritual
@@ -221,7 +219,7 @@ BoliDajiejie:
   Name: The Great Hakurei Barrier
 EvilTuiZhi:
   Description: The next {Value1} attack {Value1:plural one='card' other='cards'} played
-    this turn deal{Value1:plural one='s' other=''} double damage.
+    deal{Value1:plural one='s' other=''} double damage.
 
   Name: Evil Exterminate
 MomentPower:
@@ -471,7 +469,7 @@ CirnoBlockG:
 CirnoAttackG:
   Description: 'Deal {Damage} damage.'
 
-  Name: Razor Leaf
+  Name: Frosty Leaf Razor
 CirnoBlockU:
   Description: 'Gain {Block} |Block|.'
 
@@ -500,14 +498,6 @@ KoishiBlockG:
   Description: 'Gain {Block} |Block|.'
 
   Name: Roses' Withering
-Benwo:
-  Name: 'Id'
-  Description: "Deal {Damage} damage.\nEnter the |Id| state."
-
-Chaowo:
-  Name: 'Super-ego'
-  Description: "Gain {Block} |Block|.\nEnter the |Super-ego| state."
-
 BailianJingang:
   Name: Entrench Body
   Description: |-
@@ -575,7 +565,7 @@ ShenziWake:
 YuetuInvincible:
   Name: The Falling Moon-Rabbit
   Description: |-
-    Gain |Seamless| for {Value1} turn{Value1:plural one='' other='s'}.
+    Gain |Flawless| for {Value1} turn{Value1:plural one='' other='s'}.
     Add {Value2} |Lost Raiments| to the draw pile.
   FlavorText: Escape from the purified world, to the paradise of filth.
 
@@ -709,8 +699,8 @@ SakuyaAttackX:
   Description: '|For each {Mana} spent:| Deal {Damage} damage.'
   Name: Propelling Silver
 PrepareParty:
-  Description: "Gain {Block} |Block|.\nPlace a card from the hand on top of the draw\
-    \ pile or gain {Mana}."
+  Description: "Place up to one card from the hand on top of the draw pile.\nGain\
+    \ {Block} |Block|."
   Name: Preparing the Banquet
 LightSpeed:
   Description: "Deal {Damage} damage.\nIf a card was discarded this turn, gain {Mana}."
@@ -922,8 +912,8 @@ RainbowStar:
 ShibaiChanwu:
   Name: Product of Failure
   Description: "Add {Value1:plural one='% |Unstable Potion|' other='% |Unstable Potions|'}\
-    \ to the discard pile.\nAdd {Value2:plural one='% |Shadow|' other='% |Shadows|}\
-    \ to the draw pile."
+    \ to the draw pile.\nAdd {Value2:plural one='% |Shadow|' other='% |Shadows|} to\
+    \ the hand."
   FlavorText: Even making desserts can be a risk of failure.
 Yinhe:
   Name: Milky Way
@@ -1035,12 +1025,12 @@ SatoriAttack:
     \ to attack, gain {Block} |Block|."
   Name: Heart Blossoms
 RumiaBlock:
-  Description: "Gain {Block} |Block|.\nAdd a |Shadow| to the hand."
+  Description: "Gain {Block} |Block|.\nAdd {Value1} |Shadow| to the hand."
   Name: Shade
 MystiaSing:
   Description: "Apply {Value1} |Temporary Firepower Down| to each enemy.\nGain {Value1}\
     \ <sprite=\"Point\" name=\"Power\">.\nAdd {Value2} |Shadow{Value2:plural one=''\
-    \ other='s'}| to the discard pile."
+    \ other='s'}| to the hand."
   Name: Song of the Night Sparrow
 BlackHorseZui:
   Description: "Lose {Value1} life.\nDeal {Damage} damage to each enemy {Value2:plural\
@@ -1211,8 +1201,6 @@ FangxiangHeal:
   Name: Devour Desires
 KongMana:
   Description: "|Exile| a card from the hand. Gain mana equal to that card's cost."
-  UpgradedDescription: "|Exile| a card from the hand. Gain mana equal to that card's\
-    \ cost.\nAdd a |Rainbow| to the hand."
   Name: Meltdown
 RandomShoot:
   Description: Deal {Damage} damage to a random enemy {Value1:plural one='% time'
@@ -1266,7 +1254,7 @@ ToolExile:
   Description: "|Exile| any number of cards from the hand.\n|Limited【{DeckCounter}】|"
   Name: Intelligent Sweeping Robot
 ToolInvincible:
-  Description: "Gain |Seamless| for {Value1} turn{Value1:plural one='' other='s'}.\n\
+  Description: "Gain |Flawless| for {Value1} turn{Value1:plural one='' other='s'}.\n\
     |Limited【{DeckCounter}】|"
   Name: Angel's Raiment
 XiaosanJingxia:
@@ -1332,7 +1320,7 @@ XiaosanReflect:
   Name: Counter Danmaku
 YijiuAttack:
   Description: "Deal {Damage} damage.\nWhen an enemy is defeated using this card,\
-    \ |Exile| it and gain |Seamless| for {Value1} turn{Value1:plural one='' other='s'}."
+    \ |Exile| it and gain |Flawless| for {Value1} turn{Value1:plural one='' other='s'}."
   Name: Dragon God's Thunderbolt
 HekaHellRain:
   Description: At the end of {PlayerName}'s turn, deal {Value1} damage to each enemy
@@ -1416,11 +1404,14 @@ ToolMaxHp:
 VampireShoot1:
   Description: "Deal {Damage} damage. \nGain {Value1} life."
   Name: Devil's Shot
+  FlavorText: '"I can suck the blood even if you block it!"'
 VampireShoot2:
   Description: "Deal {Damage} damage. \nGain {Value1} life."
   Name: Devil's Rain
+  FlavorText: '"I can suck the blood even if you shield it!" --The price of becoming
+    a vampire is gingivitis'
 WanderingSoul:
-  Description: "Gain |Seamless| for {Value1} turn{Value1:plural one='' other='s'}.\n\
+  Description: "Gain |Flawless| for {Value1} turn{Value1:plural one='' other='s'}.\n\
     This card is still in development.\nPlease look forward to a future update."
   Name: Wandering Soul
 RabbitFoot:
@@ -1732,6 +1723,7 @@ ReimuDrink:
   Name: Omiki
 CallFriend:
   Description: no need to translate
+  Name: Call on Friends
 IceBlock:
   Description: no need to translate
 Jubin:
@@ -1740,10 +1732,9 @@ FairyEzuoju:
   Description: no need to translate
 WhiteWorld:
   Description: no need to translate
-ClownAbility:
-  Description: no need to translate
 FairySupportLily:
   Description: no need to translate
+  Name: Lily White's Announcing
 LarvaSkill:
   Description: no need to translate
 IceSword:
@@ -1766,6 +1757,7 @@ LilyAttack:
   Description: no need to translate
 GatherFairy:
   Description: no need to translate
+  Name: Fairy Gathering
 FairyWar:
   Description: no need to translate
 BrainOverclock:
@@ -1776,17 +1768,19 @@ FairySupportLarva:
   Description: no need to translate
 FairySupportDaiyo:
   Description: no need to translate
+  Name: Daiyousei's Assistance
 FairySupportSunny:
   Description: no need to translate
+  Name: Sunny's Refraction
 FairySupportLuna:
   Description: no need to translate
+  Name: Luna's Silence
 FairySupportStar:
   Description: no need to translate
-FairySupportClown:
-  Description: no need to translate
+  Name: Star's Detection
 YuetuYuyi:
   Name: Lost Raiment
-  Description: Gain |Seamless| for {Value1:plural one='% turn' other='% turns'}.
+  Description: Gain |Flawless| for {Value1:plural one='% turn' other='% turns'}.
 DizangLove:
   Name: Instant Bodhi
   Description: "Whenever {PlayerName} plays a |d:common| card, gain {Value1} |Temporary\
@@ -1851,9 +1845,6 @@ MeilingRain:
   Description: "Deal {Damage} damage to each enemy {AttackTimes} times.\n|For each\
     \ {Mana} spent:| Deal that damage to each enemy an additional time."
   Name: Vivid Color Downpour
-SenlinTanxian:
-  Description: Add a random Tool card to the library. (It's not available during this
-    combat.)
 KanakoWalk:
   Description: "Draw {Value1} card{Value1:plural one='' other='s'}. |Exile| all status\
     \ and |Misfortune| cards drawn this way.\nEnd the turn. |Retain| the hand and\
@@ -1873,3 +1864,47 @@ YouxiangGrow:
   Name: Flowers, Birds, Wind and Moon
   Description: All |Growth| effects trigger {Value1} additional time{Value1:plural
     one='' other='s'}.
+SakuyaGoOut:
+  Name: Travel Preparation
+  Description: "Draw {Value1:plural one='% card' other='% cards'}.\nDiscard {Value1}\
+    \ card{Value1:plural one='' other='s'}.\nGain{Mana}."
+SakuyaInvestigate:
+  Name: Time Stop Detective
+  Description: "Apply {Value1} |Lock On|.\nAt the start of each extra turn, return\
+    \ this card to the hand. It |temporarily costs| {Mana}."
+VampireHunter:
+  Name: Vampire Huntress
+  Description: "Deal {Damage} damage.\nIf the target has |Vampire|, deal {Value1}\
+    \ times as much damage."
+SakuyaFuneral:
+  Name: Premature Burial
+  Description: "Lose {Value1} life.\nChoose an |Exiled| card. Return it to the hand,\
+    \ it |temporarily costs| {Mana}."
+  FlavorText: "\"I'm not dead yet, Ojousama.\""
+BrokenTimeline:
+  FlavorText: Can't deal with this timeline, next game.
+  Name: Broken Timeline
+  Description: End the turn. Then, take an extra turn. Gained no mana from base mana
+    at the beginning of this turn.
+SakuyaDetective:
+  Name: Tracking Down Culprit
+  Description: "When playing against a real culprit, deal {Value1} damage to her at\
+    \ the beginning of the battle.\n({BossDamage} damage have been accumulated)"
+  FlavorText: Although you may have forgotten, this game is actually a crime investigation
+    game.
+SakuyaUsage:
+  FlavorText: Just stop time and do housework.
+  Name: Sakuya Manuals
+  Description: "Draw {Value1:plural one='% card' other='% cards'}.\n|When played at\
+    \ {Value2} times|: |Exile| this card instead, end the turn. Then, {PlayerName}\
+    \ takes an extra turn."
+YiwaiHuakai:
+  Name: Unexpected Blossom
+IceJiguanqiang:
+  Name: Icicle Machine Gun
+MinengZhuru:
+  Name: Injecting Mental Energy
+FairyHeal:
+  Name: Fairy Regeneration
+IceTornado:
+  Name: Crushing Ice Tornado

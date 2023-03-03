@@ -31,22 +31,25 @@ public sealed class TempSpirit : StatusEffect, IOpposing<TempSpiritNegative>
 		});
 		HandleOwnerEvent(Owner.BlockShieldGaining, (BlockShieldEventArgs args) =>
 		{
-			ActionCause cause = args.Cause;
-			if ((cause == ActionCause.Card || cause == ActionCause.OnlyCalculate) && args.Type != BlockShieldType.Direct)
+			if (args.Type != BlockShieldType.Direct)
 			{
-				if (args.Block != 0f)
+				ActionCause cause = args.Cause;
+				if (cause == ActionCause.Card || cause == ActionCause.OnlyCalculate || cause == ActionCause.Us)
 				{
-					args.Block += Level;
-				}
-				if (args.Shield != 0f)
-				{
-					args.Shield += Level;
+					if (args.Block != 0f)
+					{
+						args.Block += Level;
+					}
+					if (args.Shield != 0f)
+					{
+						args.Shield += Level;
+					}
 				}
 			}
 		});
 		HandleOwnerEvent(Owner.BlockShieldCasting, (BlockShieldEventArgs args) =>
 		{
-			if (args.Cause == ActionCause.EnemyAction && args.Type != BlockShieldType.Direct)
+			if (args.Type != BlockShieldType.Direct && args.Cause == ActionCause.EnemyAction)
 			{
 				if (args.Block != 0f)
 				{

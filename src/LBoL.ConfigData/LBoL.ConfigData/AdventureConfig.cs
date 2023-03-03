@@ -24,7 +24,9 @@ public sealed class AdventureConfig
 
 	public bool HideUlt { get; private set; }
 
-	private AdventureConfig(int No, string Id, string HostId, string HostId2, int Music, bool HideUlt)
+	public bool TempArt { get; private set; }
+
+	private AdventureConfig(int No, string Id, string HostId, string HostId2, int Music, bool HideUlt, bool TempArt)
 	{
 		this.No = No;
 		this.Id = Id;
@@ -32,6 +34,7 @@ public sealed class AdventureConfig
 		this.HostId2 = HostId2;
 		this.Music = Music;
 		this.HideUlt = HideUlt;
+		this.TempArt = TempArt;
 	}
 
 	public static IReadOnlyList<AdventureConfig> AllConfig()
@@ -49,7 +52,7 @@ public sealed class AdventureConfig
 
 	public override string ToString()
 	{
-		return "{AdventureConfig No=" + ConfigDataManager.System_Int32.ToString(No) + ", Id=" + ConfigDataManager.System_String.ToString(Id) + ", HostId=" + ConfigDataManager.System_String.ToString(HostId) + ", HostId2=" + ConfigDataManager.System_String.ToString(HostId2) + ", Music=" + ConfigDataManager.System_Int32.ToString(Music) + ", HideUlt=" + ConfigDataManager.System_Boolean.ToString(HideUlt) + "}";
+		return "{AdventureConfig No=" + ConfigDataManager.System_Int32.ToString(No) + ", Id=" + ConfigDataManager.System_String.ToString(Id) + ", HostId=" + ConfigDataManager.System_String.ToString(HostId) + ", HostId2=" + ConfigDataManager.System_String.ToString(HostId2) + ", Music=" + ConfigDataManager.System_Int32.ToString(Music) + ", HideUlt=" + ConfigDataManager.System_Boolean.ToString(HideUlt) + ", TempArt=" + ConfigDataManager.System_Boolean.ToString(TempArt) + "}";
 	}
 
 	private static void Load(byte[] bytes)
@@ -58,7 +61,7 @@ public sealed class AdventureConfig
 		AdventureConfig[] array = new AdventureConfig[binaryReader.ReadInt32()];
 		for (int i = 0; i < array.Length; i++)
 		{
-			array[i] = new AdventureConfig(ConfigDataManager.System_Int32.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_Int32.ReadFrom(binaryReader), ConfigDataManager.System_Boolean.ReadFrom(binaryReader));
+			array[i] = new AdventureConfig(ConfigDataManager.System_Int32.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_Int32.ReadFrom(binaryReader), ConfigDataManager.System_Boolean.ReadFrom(binaryReader), ConfigDataManager.System_Boolean.ReadFrom(binaryReader));
 		}
 		_data = array;
 		_IdTable = _data.ToDictionary((AdventureConfig elem) => elem.Id);

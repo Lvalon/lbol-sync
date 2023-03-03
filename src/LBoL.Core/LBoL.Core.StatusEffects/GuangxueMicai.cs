@@ -7,7 +7,7 @@ namespace LBoL.Core.StatusEffects;
 [UsedImplicitly]
 public sealed class GuangxueMicai : StatusEffect
 {
-	public override string UnitEffectName => "GuangxueMicai";
+	public override string UnitEffectName => "GuangxueMicaiLoop";
 
 	protected override void OnAdded(Unit unit)
 	{

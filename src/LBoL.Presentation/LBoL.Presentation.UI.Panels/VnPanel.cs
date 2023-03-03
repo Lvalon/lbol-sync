@@ -379,6 +379,9 @@ public class VnPanel : UiPanel
 	[SerializeField]
 	private Image skipIcon;
 
+	[SerializeField]
+	private TextMeshProUGUI tempArtText;
+
 	private readonly List<CardWidget> _cardWidgets = new List<CardWidget>();
 
 	private readonly List<MuseumExhibitWidget> _exhibitWidgets = new List<MuseumExhibitWidget>();
@@ -689,6 +692,7 @@ public class VnPanel : UiPanel
 		});
 		nextButton.gameObject.SetActive(value: false);
 		skipIcon.gameObject.SetActive(value: false);
+		tempArtText.gameObject.SetActive(value: false);
 		GameMaster.SettingsChanged += OnSettingsChanged;
 	}
 
@@ -1197,6 +1201,7 @@ public class VnPanel : UiPanel
 				{
 					UiManager.GetPanel<UltimateSkillPanel>().ShowInDialog();
 				}
+				tempArtText.gameObject.SetActive(adventure.Config.TempArt);
 				if (music != 0)
 				{
 					AudioManager.PlayAdventureBgm(music);
@@ -1338,6 +1343,7 @@ public class VnPanel : UiPanel
 		adventureTitle.SetActive(value: false);
 		adventureFrame.gameObject.SetActive(value: false);
 		optionsRoot.SetActive(value: false);
+		tempArtText.gameObject.SetActive(value: false);
 		root.SetActive(value: false);
 	}
 

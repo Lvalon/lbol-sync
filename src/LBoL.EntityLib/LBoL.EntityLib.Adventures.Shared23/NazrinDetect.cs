@@ -1,10 +1,8 @@
 using System;
 using JetBrains.Annotations;
-using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Adventures;
 using LBoL.Core.Cards;
-using LBoL.EntityLib.Cards.Other.Misfortune;
 using Yarn;
 
 namespace LBoL.EntityLib.Adventures.Shared23;
@@ -29,8 +27,8 @@ public sealed class NazrinDetect : Adventure
 	[UsedImplicitly]
 	public void RewardCard()
 	{
-		Card card = LBoL.Core.Library.CreateCard(Misfortunes.AllRemovableMisfortunes.Sample(GameRun.AdventureRng));
-		Storage.SetValue("$cardReward", card.ToString());
+		Card randomCurseCard = GameRun.GetRandomCurseCard(GameRun.AdventureRng);
+		Storage.SetValue("$cardReward", randomCurseCard.ToString());
 	}
 
 	[RuntimeCommand("exhibitReward", "")]

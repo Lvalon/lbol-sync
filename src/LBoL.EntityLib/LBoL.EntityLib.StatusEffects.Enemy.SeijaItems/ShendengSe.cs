@@ -27,7 +27,8 @@ public sealed class ShendengSe : StatusEffect
 			typeof(Vulnerable)
 		};
 		ReactOwnerEvent(Owner.TurnEnded, OnOwnerTurnEnded);
-		React(FirstGain(unit));
+		React(PerformAction.Sfx("GuirenItem"));
+		React(PerformAction.EffectMessage(unit, "SeijaExhibitManager", "AddExhibit", this));
 	}
 
 	private IEnumerable<BattleAction> OnOwnerTurnEnded(UnitEventArgs args)
@@ -40,13 +41,8 @@ public sealed class ShendengSe : StatusEffect
 		Type type = Types[Counter % 3];
 		PlayerUnit player = Battle.Player;
 		int? duration = Level;
-		yield return new ApplyStatusEffectAction(type, player, null, duration, null, null, 0.4f, startAutoDecreasing: false);
+		yield return new ApplyStatusEffectAction(type, player, null, duration, null, null, 0f, startAutoDecreasing: false);
 		int counter = Counter + 1;
 		Counter = counter;
-	}
-
-	private IEnumerable<BattleAction> FirstGain(Unit unit)
-	{
-		yield return PerformAction.EffectMessage(unit, "SeijaExhibitLoop", "OnPropertyChanged", this);
 	}
 }

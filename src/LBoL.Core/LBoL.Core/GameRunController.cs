@@ -218,11 +218,25 @@ public sealed class GameRunController
 
 	public int BasicAttackCardExtraDamage2 { get; set; }
 
+	public int FinalBossInitialDamage { get; set; }
+
 	public HashSet<GameEntity> TrueEndingBlockers { get; } = new HashSet<GameEntity>();
 
 	public HashSet<GameEntity> TrueEndingProviders { get; } = new HashSet<GameEntity>();
 
-	public float ShopPriceMultiplier { get; set; } = 1f;
+	public float InnerShopPriceMultiplier { get; set; } = 1f;
+
+	public float FinalShopPriceMultiplier
+	{
+		get
+		{
+			if (!Puzzles.HasFlag(PuzzleFlag.ShopPriceRise))
+			{
+				return InnerShopPriceMultiplier;
+			}
+			return InnerShopPriceMultiplier * 1.1f;
+		}
+	}
 
 	public int ShopResupplyFlag { get; set; }
 
@@ -1269,13 +1283,12 @@ public sealed class GameRunController
 		return RollCards(rng, weightTable, count, null, colorLimit: false, applyFactors, ensureCount: false, filter);
 	}
 
-	public Card GetRandomCurseCard()
+	public Card GetRandomCurseCard(RandomGen rng, bool containUnremovable = false)
 	{
 		UniqueRandomPool<Type> uniqueRandomPool = new UniqueRandomPool<Type>();
-		foreach (var item in Library.EnumerateCardTypes())
+		foreach (var (elem, cardConfig) in Library.EnumerateCardTypes())
 		{
-			var (elem, _) = item;
-			if (item.config.Type == CardType.Misfortune)
+			if (cardConfig.Type == CardType.Misfortune && (containUnremovable || !cardConfig.Keywords.HasFlag(Keyword.Unremovable)))
 			{
 				uniqueRandomPool.Add(elem);
 			}
@@ -1285,7 +1298,7 @@ public sealed class GameRunController
 			Debug.Log("No curse card in library found");
 			return null;
 		}
-		return TypeFactory<Card>.CreateInstance(uniqueRandomPool.Sample(CardRng));
+		return TypeFactory<Card>.CreateInstance(uniqueRandomPool.Sample(rng));
 	}
 
 	public void GainMaxHp(int amount, bool triggerVisual = true, bool stats = true)
@@ -1992,7 +2005,8 @@ public sealed class GameRunController
 			FinalBossRng = FinalBossRng.State,
 			UISeed = UISeed,
 			HasClearBonus = HasClearBonus,
-			UnlockLevel = UnlockLevel
+			UnlockLevel = UnlockLevel,
+			FinalBossInitialDamage = FinalBossInitialDamage
 		};
 		foreach (Stage stage in _stages)
 		{
@@ -2113,7 +2127,8 @@ public sealed class GameRunController
 			FinalBossRng = RandomGen.FromState(data.FinalBossRng),
 			UISeed = data.UISeed,
 			HasClearBonus = data.HasClearBonus,
-			UnlockLevel = data.UnlockLevel
+			UnlockLevel = data.UnlockLevel,
+			FinalBossInitialDamage = data.FinalBossInitialDamage
 		};
 		gameRunController._stages = new List<Stage>();
 		foreach (StageSaveData stage5 in data.Stages)

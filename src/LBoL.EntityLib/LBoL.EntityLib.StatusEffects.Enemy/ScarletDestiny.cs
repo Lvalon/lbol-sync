@@ -13,6 +13,7 @@ public sealed class ScarletDestiny : StatusEffect
 {
 	protected override void OnAdded(Unit unit)
 	{
+		Count = Limit;
 		HandleOwnerEvent(Battle.Player.TurnStarting, (UnitEventArgs _) =>
 		{
 			Count = Limit;

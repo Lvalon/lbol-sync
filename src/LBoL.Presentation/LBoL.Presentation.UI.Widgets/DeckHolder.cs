@@ -104,16 +104,24 @@ public class DeckHolder : MonoBehaviour
 
 	public void RemoveCardsIfContains(IEnumerable<Card> cards)
 	{
-		foreach (Card card in cards)
+		Card card = null;
+		CardWidget cardWidget = null;
+		foreach (Card card4 in cards)
 		{
-			foreach (KeyValuePair<Card, CardWidget> card2 in _cards)
+			foreach (var (card3, cardWidget3) in _cards)
 			{
-				if (card2.Key == card)
+				if (card3 == card4)
 				{
-					Object.Destroy(card2.Value.gameObject);
-					_cards.Remove(card2);
+					card = card3;
+					cardWidget = cardWidget3;
+					break;
 				}
 			}
+		}
+		if (card != null)
+		{
+			_cards.Remove(card);
+			Object.Destroy(cardWidget.gameObject);
 		}
 	}
 }

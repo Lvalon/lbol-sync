@@ -15,7 +15,8 @@ public sealed class HolyGrailSe : StatusEffect
 	{
 		_done = false;
 		ReactOwnerEvent(Owner.TurnStarted, OnOwnerTurnStarted);
-		React(FirstGain(unit));
+		React(PerformAction.Sfx("GuirenItem"));
+		React(PerformAction.EffectMessage(unit, "SeijaExhibitManager", "AddExhibit", this));
 	}
 
 	private IEnumerable<BattleAction> OnOwnerTurnStarted(UnitEventArgs args)
@@ -23,13 +24,9 @@ public sealed class HolyGrailSe : StatusEffect
 		if (!_done)
 		{
 			NotifyActivating();
+			yield return PerformAction.Animation(Owner, "skill1", 0.8f);
 			yield return new LoseAllExhibitsAction();
 			_done = true;
 		}
-	}
-
-	private IEnumerable<BattleAction> FirstGain(Unit unit)
-	{
-		yield return PerformAction.EffectMessage(unit, "SeijaExhibitLoop", "OnPropertyChanged", this);
 	}
 }

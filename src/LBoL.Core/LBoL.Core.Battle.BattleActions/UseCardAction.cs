@@ -101,10 +101,10 @@ public sealed class UseCardAction : BattleAction
 		}
 		yield return CreatePhase("AfterUse", () =>
 		{
-			BattleAction battleAction = Args.Card.AfterUseAction();
-			if (battleAction != null)
+			IEnumerable<BattleAction> enumerable = Args.Card.AfterUseAction();
+			if (enumerable != null)
 			{
-				Battle.React(battleAction, null, ActionCause.CardUse);
+				Battle.React(new Reactor(enumerable), null, ActionCause.CardUse);
 			}
 		});
 		yield return CreatePhase("Record", () =>

@@ -85,6 +85,11 @@ public abstract class Raven : EnemyUnit
 		yield return new ApplyStatusEffectAction(typeof(Graze), this, Count1);
 	}
 
+	public override void OnSpawn(EnemyUnit spawner)
+	{
+		React(new ApplyStatusEffectAction(typeof(Graze), this, Count1));
+	}
+
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()
 	{
 		switch (Next)

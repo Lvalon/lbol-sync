@@ -56,6 +56,8 @@ public sealed class BambooForest : NormalStageBase
 		AdventurePool = new UniqueRandomPool<Type>(fallback: true)
 		{
 			typeof(YorigamiSisters),
+			typeof(BuduSuanming),
+			typeof(HecatiaTshirt),
 			typeof(KeineSales),
 			typeof(MikeInvest),
 			typeof(YoumuDelivery),

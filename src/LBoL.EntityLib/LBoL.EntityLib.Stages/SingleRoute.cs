@@ -4,7 +4,7 @@ using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Randoms;
 using LBoL.Core.Stations;
-using LBoL.EntityLib.Adventures.Stage2;
+using LBoL.EntityLib.Adventures.Shared12;
 using LBoL.EntityLib.Exhibits;
 using LBoL.EntityLib.Exhibits.Shining;
 
@@ -20,7 +20,7 @@ public sealed class SingleRoute : Stage
 		EnemyPoolAct2 = new UniqueRandomPool<string>(fallback: true) { "14" };
 		EnemyPoolAct3 = new UniqueRandomPool<string>(fallback: true) { "17" };
 		EliteEnemyPool = new UniqueRandomPool<string>(fallback: true) { "Aya" };
-		BossPool = new RepeatableRandomPool<string> { "Tianzi" };
+		BossPool = new RepeatableRandomPool<string> { "Yuyuko" };
 		AdventurePool = new UniqueRandomPool<Type>(fallback: true) { typeof(BuduSuanming) };
 	}
 
@@ -31,7 +31,7 @@ public sealed class SingleRoute : Stage
 
 	public override GameMap CreateMap()
 	{
-		return GameMap.CreateSingleRoute(Boss.Id, StationType.Adventure, StationType.Gap, StationType.Boss);
+		return GameMap.CreateSingleRoute(Boss.Id, StationType.Adventure, StationType.Boss);
 	}
 
 	public override Exhibit[] GetBossExhibits()

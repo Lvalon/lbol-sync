@@ -2,11 +2,9 @@ using System;
 using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
-using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Adventures;
 using LBoL.Core.Cards;
-using LBoL.EntityLib.Cards.Other.Misfortune;
 using Yarn;
 
 namespace LBoL.EntityLib.Adventures.Shared23;
@@ -24,8 +22,8 @@ public sealed class HinaCollect : Adventure
 
 	protected override void InitVariables(IVariableStorage storage)
 	{
-		Card card = LBoL.Core.Library.CreateCard(Misfortunes.AllRemovableMisfortunes.Sample(GameRun.AdventureRng));
-		storage.SetValue("$card", card.Id);
+		Card randomCurseCard = GameRun.GetRandomCurseCard(GameRun.AdventureRng);
+		storage.SetValue("$card", randomCurseCard.Id);
 	}
 
 	[RuntimeCommand("yes", "")]

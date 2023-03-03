@@ -1515,7 +1515,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 				item2.LeaveAdventure(adventure2);
 			}
 		}
-		if (!(adventure2 is FakeAdventure))
+		if (station.Type == StationType.Adventure && !(adventure2 is FakeAdventure))
 		{
 			Type type = adventure2.GetType();
 			station.Stage.AdventureHistory.Add(type);
@@ -1564,7 +1564,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 				item2.LeaveAdventure(adventure2);
 			}
 		}
-		if (!(adventure2 is FakeAdventure))
+		if (station.Type == StationType.Adventure && !(adventure2 is FakeAdventure))
 		{
 			Type type = adventure2.GetType();
 			station.Stage.AdventureHistory.Add(type);

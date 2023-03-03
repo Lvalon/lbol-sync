@@ -26,15 +26,11 @@ public sealed class PrepareParty : Card
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return DefenseAction();
 		Card card = ((SelectHandInteraction)precondition)?.SelectedCards.FirstOrDefault();
 		if (card != null)
 		{
 			yield return new MoveCardToDrawZoneAction(card, DrawZoneTarget.Top);
 		}
-		else
-		{
-			yield return new GainManaAction(Mana);
-		}
+		yield return DefenseAction();
 	}
 }

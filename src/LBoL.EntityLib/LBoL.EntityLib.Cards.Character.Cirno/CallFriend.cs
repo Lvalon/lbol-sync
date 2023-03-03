@@ -30,7 +30,6 @@ public sealed class CallFriend : Card
 			if (Battle.TurnMana.HasColor(ManaColor.Red))
 			{
 				list.Add(Library.CreateCard<FairySupportSunny>());
-				list.Add(Library.CreateCard<FairySupportClown>());
 			}
 			if (Battle.TurnMana.HasColor(ManaColor.Black))
 			{

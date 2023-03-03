@@ -81,7 +81,7 @@ public static class GlobalConfig
 
 	public const float DefaultAnimationOccupationTime = 0.2f;
 
-	public const float DefaultSeOccupationTime = 0.4f;
+	public const float DefaultSeOccupationTime = 0.3f;
 
 	public const float BaseTimeStep = 1f / 60f;
 

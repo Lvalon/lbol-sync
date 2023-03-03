@@ -11,6 +11,6 @@ public sealed class FairySupportLarva : FairySupport
 {
 	protected override IEnumerable<BattleAction> FairySupportActions(int times)
 	{
-		yield return new CastBlockShieldAction(Battle.Player, Value1, 0, BlockShieldType.Direct, cast: false);
+		yield return new CastBlockShieldAction(Battle.Player, Value1 * times, 0, BlockShieldType.Direct, cast: false);
 	}
 }

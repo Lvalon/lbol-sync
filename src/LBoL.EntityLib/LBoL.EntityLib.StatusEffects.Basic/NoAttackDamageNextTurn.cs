@@ -13,10 +13,10 @@ public sealed class NoAttackDamageNextTurn : StatusEffect
 {
 	protected override void OnAdded(Unit unit)
 	{
-		ReactOwnerEvent(Owner.TurnStarted, OnOwnerTurnStarted);
+		ReactOwnerEvent(Owner.TurnStarting, OnOwnerTurnStarting);
 	}
 
-	private IEnumerable<BattleAction> OnOwnerTurnStarted(UnitEventArgs args)
+	private IEnumerable<BattleAction> OnOwnerTurnStarting(UnitEventArgs args)
 	{
 		yield return new ApplyStatusEffectAction<NoAttackDamageThisTurn>(Owner);
 		yield return new RemoveStatusEffectAction(this);

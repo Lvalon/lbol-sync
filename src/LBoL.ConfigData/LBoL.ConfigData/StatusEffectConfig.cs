@@ -47,9 +47,11 @@ public sealed class StatusEffectConfig
 
 	public IReadOnlyList<string> RelativeEffects { get; private set; }
 
+	public string VFX { get; private set; }
+
 	public string SFX { get; private set; }
 
-	private StatusEffectConfig(string Id, int Order, StatusEffectType Type, bool IsVerbose, bool IsStackable, int? StackActionTriggerLevel, bool HasLevel, StackType? LevelStackType, bool HasDuration, StackType? DurationStackType, DurationDecreaseTiming DurationDecreaseTiming, bool HasCount, StackType? CountStackType, StackType? LimitStackType, bool ShowPlusByLimit, Keyword Keywords, IReadOnlyList<string> RelativeEffects, string SFX)
+	private StatusEffectConfig(string Id, int Order, StatusEffectType Type, bool IsVerbose, bool IsStackable, int? StackActionTriggerLevel, bool HasLevel, StackType? LevelStackType, bool HasDuration, StackType? DurationStackType, DurationDecreaseTiming DurationDecreaseTiming, bool HasCount, StackType? CountStackType, StackType? LimitStackType, bool ShowPlusByLimit, Keyword Keywords, IReadOnlyList<string> RelativeEffects, string VFX, string SFX)
 	{
 		this.Id = Id;
 		this.Order = Order;
@@ -68,6 +70,7 @@ public sealed class StatusEffectConfig
 		this.ShowPlusByLimit = ShowPlusByLimit;
 		this.Keywords = Keywords;
 		this.RelativeEffects = RelativeEffects;
+		this.VFX = VFX;
 		this.SFX = SFX;
 	}
 
@@ -86,7 +89,7 @@ public sealed class StatusEffectConfig
 
 	public override string ToString()
 	{
-		return "{StatusEffectConfig Id=" + ConfigDataManager.System_String.ToString(Id) + ", Order=" + ConfigDataManager.System_Int32.ToString(Order) + ", Type=" + Type.ToString() + ", IsVerbose=" + ConfigDataManager.System_Boolean.ToString(IsVerbose) + ", IsStackable=" + ConfigDataManager.System_Boolean.ToString(IsStackable) + ", StackActionTriggerLevel=" + ((!StackActionTriggerLevel.HasValue) ? "null" : ConfigDataManager.System_Int32.ToString(StackActionTriggerLevel.Value)) + ", HasLevel=" + ConfigDataManager.System_Boolean.ToString(HasLevel) + ", LevelStackType=" + ((!LevelStackType.HasValue) ? "null" : LevelStackType.Value.ToString()) + ", HasDuration=" + ConfigDataManager.System_Boolean.ToString(HasDuration) + ", DurationStackType=" + ((!DurationStackType.HasValue) ? "null" : DurationStackType.Value.ToString()) + ", DurationDecreaseTiming=" + DurationDecreaseTiming.ToString() + ", HasCount=" + ConfigDataManager.System_Boolean.ToString(HasCount) + ", CountStackType=" + ((!CountStackType.HasValue) ? "null" : CountStackType.Value.ToString()) + ", LimitStackType=" + ((!LimitStackType.HasValue) ? "null" : LimitStackType.Value.ToString()) + ", ShowPlusByLimit=" + ConfigDataManager.System_Boolean.ToString(ShowPlusByLimit) + ", Keywords=" + Keywords.ToString() + ", RelativeEffects=[" + string.Join(", ", RelativeEffects.Select((string v1) => ConfigDataManager.System_String.ToString(v1))) + "], SFX=" + ConfigDataManager.System_String.ToString(SFX) + "}";
+		return "{StatusEffectConfig Id=" + ConfigDataManager.System_String.ToString(Id) + ", Order=" + ConfigDataManager.System_Int32.ToString(Order) + ", Type=" + Type.ToString() + ", IsVerbose=" + ConfigDataManager.System_Boolean.ToString(IsVerbose) + ", IsStackable=" + ConfigDataManager.System_Boolean.ToString(IsStackable) + ", StackActionTriggerLevel=" + ((!StackActionTriggerLevel.HasValue) ? "null" : ConfigDataManager.System_Int32.ToString(StackActionTriggerLevel.Value)) + ", HasLevel=" + ConfigDataManager.System_Boolean.ToString(HasLevel) + ", LevelStackType=" + ((!LevelStackType.HasValue) ? "null" : LevelStackType.Value.ToString()) + ", HasDuration=" + ConfigDataManager.System_Boolean.ToString(HasDuration) + ", DurationStackType=" + ((!DurationStackType.HasValue) ? "null" : DurationStackType.Value.ToString()) + ", DurationDecreaseTiming=" + DurationDecreaseTiming.ToString() + ", HasCount=" + ConfigDataManager.System_Boolean.ToString(HasCount) + ", CountStackType=" + ((!CountStackType.HasValue) ? "null" : CountStackType.Value.ToString()) + ", LimitStackType=" + ((!LimitStackType.HasValue) ? "null" : LimitStackType.Value.ToString()) + ", ShowPlusByLimit=" + ConfigDataManager.System_Boolean.ToString(ShowPlusByLimit) + ", Keywords=" + Keywords.ToString() + ", RelativeEffects=[" + string.Join(", ", RelativeEffects.Select((string v1) => ConfigDataManager.System_String.ToString(v1))) + "], VFX=" + ConfigDataManager.System_String.ToString(VFX) + ", SFX=" + ConfigDataManager.System_String.ToString(SFX) + "}";
 	}
 
 	private static void Load(byte[] bytes)
@@ -95,7 +98,7 @@ public sealed class StatusEffectConfig
 		StatusEffectConfig[] array = new StatusEffectConfig[binaryReader.ReadInt32()];
 		for (int i = 0; i < array.Length; i++)
 		{
-			array[i] = new StatusEffectConfig(ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_Int32.ReadFrom(binaryReader), (StatusEffectType)binaryReader.ReadInt32(), ConfigDataManager.System_Boolean.ReadFrom(binaryReader), ConfigDataManager.System_Boolean.ReadFrom(binaryReader), (!binaryReader.ReadBoolean()) ? ((int?)null) : new int?(ConfigDataManager.System_Int32.ReadFrom(binaryReader)), ConfigDataManager.System_Boolean.ReadFrom(binaryReader), (!binaryReader.ReadBoolean()) ? ((StackType?)null) : new StackType?((StackType)binaryReader.ReadInt32()), ConfigDataManager.System_Boolean.ReadFrom(binaryReader), (!binaryReader.ReadBoolean()) ? ((StackType?)null) : new StackType?((StackType)binaryReader.ReadInt32()), (DurationDecreaseTiming)binaryReader.ReadInt32(), ConfigDataManager.System_Boolean.ReadFrom(binaryReader), (!binaryReader.ReadBoolean()) ? ((StackType?)null) : new StackType?((StackType)binaryReader.ReadInt32()), (!binaryReader.ReadBoolean()) ? ((StackType?)null) : new StackType?((StackType)binaryReader.ReadInt32()), ConfigDataManager.System_Boolean.ReadFrom(binaryReader), (Keyword)binaryReader.ReadInt64(), ConfigDataManager.ReadList(binaryReader, (BinaryReader r1) => ConfigDataManager.System_String.ReadFrom(r1)), ConfigDataManager.System_String.ReadFrom(binaryReader));
+			array[i] = new StatusEffectConfig(ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_Int32.ReadFrom(binaryReader), (StatusEffectType)binaryReader.ReadInt32(), ConfigDataManager.System_Boolean.ReadFrom(binaryReader), ConfigDataManager.System_Boolean.ReadFrom(binaryReader), (!binaryReader.ReadBoolean()) ? ((int?)null) : new int?(ConfigDataManager.System_Int32.ReadFrom(binaryReader)), ConfigDataManager.System_Boolean.ReadFrom(binaryReader), (!binaryReader.ReadBoolean()) ? ((StackType?)null) : new StackType?((StackType)binaryReader.ReadInt32()), ConfigDataManager.System_Boolean.ReadFrom(binaryReader), (!binaryReader.ReadBoolean()) ? ((StackType?)null) : new StackType?((StackType)binaryReader.ReadInt32()), (DurationDecreaseTiming)binaryReader.ReadInt32(), ConfigDataManager.System_Boolean.ReadFrom(binaryReader), (!binaryReader.ReadBoolean()) ? ((StackType?)null) : new StackType?((StackType)binaryReader.ReadInt32()), (!binaryReader.ReadBoolean()) ? ((StackType?)null) : new StackType?((StackType)binaryReader.ReadInt32()), ConfigDataManager.System_Boolean.ReadFrom(binaryReader), (Keyword)binaryReader.ReadInt64(), ConfigDataManager.ReadList(binaryReader, (BinaryReader r1) => ConfigDataManager.System_String.ReadFrom(r1)), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader));
 		}
 		_data = array;
 		_IdTable = _data.ToDictionary((StatusEffectConfig elem) => elem.Id);

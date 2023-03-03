@@ -123,7 +123,7 @@ ExtraTurn:
   Brief: '{OwnerName}的回合结束后，进行额外的回合。'
 
 LimitedDamage:
-  Name: 有限伤害
+  Name: 道具的解放者
   Description: '{OwnerName}每回合只能受到 {Limit} 点伤害，剩余 {Count} 点。'
   Brief: '{OwnerName}每回合只能受到一定数量的伤害。'
 
@@ -201,15 +201,25 @@ CantDrawNextTurn:
   Description: 下回合抽牌阶段结束后无法再抽牌。
   Brief: 下回合抽牌阶段结束后无法再抽牌。
 
+NoAttackDamageThisTurn:
+  Name: 时空破损
+  Description: 这回合内无法造成攻击伤害。
+  Brief: 这回合内无法造成攻击伤害。
+
 NoAttackDamageNextTurn:
   Name: 下回合时空破损
   Description: 下回合无法造成攻击伤害。
   Brief: 下回合无法造成攻击伤害。
 
-NoAttackDamageThisTurn:
-  Name: 时空破损
-  Description: 这回合内无法造成攻击伤害。
-  Brief: 这回合内无法造成攻击伤害。
+NoBaseManaThisTurn:
+  Name: 破碎的时间线
+  Description: 这回合开始时不会从基础法力中获得法力。
+  Brief: 这回合开始时不会从基础法力中获得法力。
+
+NoBaseManaNextTurn:
+  Name: 下回合破碎时间线
+  Description: 下回合开始时不会从基础法力中获得法力。
+  Brief: 下回合开始时不会从基础法力中获得法力。
 
 TimeIsLimited:
   Name: 时间有限
@@ -230,6 +240,11 @@ Drowning:
   Name: 溺水
   Description: '{OwnerName}的回合结束时，受到 {Level} 点伤害。'
   Brief: '{OwnerName}的回合结束时，受到若干点伤害。'
+
+Vampire:
+  Name: 吸血鬼
+  Description: '{OwnerName}造成未被阻挡的伤害时，恢复等量的生命。真可怕！'
+  Brief: '{OwnerName}造成未被阻挡的伤害时，恢复等量的生命。真可怕！'
 
 MaoyuBlock:
   Name: 毛茸茸
@@ -270,6 +285,16 @@ PhoneBillSe:
   Description: |-
     {OwnerName}打电话时收取{PlayerName} {Level} 点<sprite="Point" name="Gold">。
     被击败时掉落 {Count} 点<sprite="Point" name="Gold">。
+
+FoxCharm:
+  Name: 妖狐魅惑
+  Description: |-
+    一回合只能打出 {Limit} 张牌，剩余 {Count} 张。
+    击败妖狐移除本效果。
+
+DeathPoison:
+  Name: 死亡剧毒
+  Description: '{OwnerName}被击败时对{PlayerName}施加 {Level} 层|毒|。'
 
 AbsorbPower:
   Name: 红玉之力
@@ -391,10 +416,6 @@ YuyukoDeath:
     {OwnerName}的回合结束时，失去 {Level} 点生命。
     {OwnerName}无法恢复生命值。
 
-Vampire:
-  Name: 吸血鬼
-  Description: '{OwnerName}造成未被阻挡的伤害时，恢复等量的生命。真可怕！'
-
 FastAttack:
   Name: 唯快不破
   Description: 每回合使用第一张牌后，{OwnerName}就会对{PlayerName}造成 {Level} 点伤害。
@@ -508,8 +529,8 @@ DanceAroundLakeSe:
 
 EvilTuiZhiSe:
   Name: 妖邪退治
-  Description: 这个回合内的下 {Level} 张攻击牌造成双倍伤害。
-  Brief: 这个回合内的下若干张攻击牌造成双倍伤害。
+  Description: 下 {Level} 张攻击牌造成双倍伤害。
+  Brief: 下若干张攻击牌造成双倍伤害。
 
 YinyangXueyinSe:
   Name: 阴阳血印
@@ -548,8 +569,8 @@ ReverseJiejieSe:
 
 ReimuFreeAttackSe:
   Name: 幻想一重
-  Description: 这个回合内的下 {Level} 张攻击牌费用为{Mana}。
-  Brief: 这个回合内的下若干张攻击牌费用为{Mana}。
+  Description: 下 {Level} 张攻击牌费用为{Mana}。
+  Brief: 下若干张攻击牌费用为{Mana}。
 
 MomentPowerSe:
   Name: 刹那亚空穴
@@ -779,16 +800,30 @@ FairyTreeSe:
   Description: 每回合第一次你将一张技能卡加入手牌后，获得{Mana}并抽1张牌。
   Brief: 每回合第一次你将一张技能卡加入手牌后，获得法力并抽1张牌。
 
-ClownAbilitySe:
-  Name: 地狱之蚀
-  Description: |-
-    每当你抽取到一张手牌时，随机结算一个效果{Level}次：
-    - 费用增加1
-    - 移除1点随机费用
-  Brief: |-
-    每当你抽取到一张手牌时，随机结算一个效果：
-    - 费用增加1
-    - 移除1点随机费用
+PisiSkillSe:
+  Name: 寒狱之蚀
+  Description: 直至回合结束，每当你获得|格挡|时，改为对随机敌人造成 {Level} 倍的伤害。
+  Brief: 直至回合结束，每当你获得|格挡|时，改为对随机敌人造成若干倍的伤害。
+
+DaiyoSe:
+  Name: 大妖精的协同
+  Description: 在你下一次攻击造成伤害后，额外追加一次 {Level} 点的伤害。
+  Brief: 在你下一次攻击造成伤害后，额外追加一次若干点的伤害。
+
+MinengZhuruSe:
+  Name: 秘能注入
+  Description: 因回合结束触发的|妖精支援|效果增加 {Level} 倍。
+  Brief: 因回合结束触发的|妖精支援|效果增加若干倍。
+
+Benwo:
+  Name: 本我
+  Description: 在|本我|状态时，造成和受到双倍的攻击伤害。
+  Brief: 在|本我|状态时，造成和受到双倍的攻击伤害。
+
+Chaowo:
+  Name: 超我
+  Description: 离开|超我|状态时，获得{Mana}。
+  Brief: 离开|超我|状态时，获得{Mana}。
 
 LoseSpiritSe:
   Name: 丢失的羽衣
@@ -868,8 +903,8 @@ HuiyeManaSe:
 
 YouxiangGrowSe:
   Name: 花鸟风月
-  Description: 本场战斗中，|成长|额外增加 {Level} 次。
-  Brief: 本场战斗中，|成长|额外增加若干次。
+  Description: '|成长|卡牌计数时，额外增加 {Level} 次。'
+  Brief: '|成长|卡牌计数时，额外增加若干次。'
 
 RangziFanshuSe:
   Name: 香甜的番薯

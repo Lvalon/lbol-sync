@@ -145,4 +145,6 @@ public sealed class GameRunSaveData
 	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitDefaults)]
 	[CanBeNull]
 	public AdventureSaveData AdventureState;
+
+	public int FinalBossInitialDamage;
 }

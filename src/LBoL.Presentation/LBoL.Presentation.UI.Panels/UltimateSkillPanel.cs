@@ -264,11 +264,11 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 	{
 		if (_interactable)
 		{
-			UltimateSkillButtonClicked();
+			StartUsingUltimateSkill(fromClick: false);
 		}
 	}
 
-	private void UltimateSkillButtonClicked()
+	private void StartUsingUltimateSkill(bool fromClick)
 	{
 		if (_pendingUse || !Battle.Player.IsInTurn)
 		{
@@ -301,7 +301,7 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 		_pendingUse = true;
 		if (us.TargetType == TargetType.SingleEnemy)
 		{
-			UiManager.GetPanel<PlayBoard>().EnableSelector(us, skillImage.transform.position);
+			UiManager.GetPanel<PlayBoard>().EnableSelector(us, skillImage.transform.position, fromClick);
 			return;
 		}
 		UnitSelector selector = us.TargetType switch
@@ -404,7 +404,7 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 	{
 		if (_interactable && eventData.button == PointerEventData.InputButton.Left && !UiManager.GetPanel<PlayBoard>().IsTempLockedFromMinimize)
 		{
-			UltimateSkillButtonClicked();
+			StartUsingUltimateSkill(fromClick: true);
 		}
 	}
 

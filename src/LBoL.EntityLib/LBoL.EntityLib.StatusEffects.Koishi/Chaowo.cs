@@ -1,0 +1,30 @@
+using JetBrains.Annotations;
+using LBoL.Base;
+using LBoL.Core.Battle.BattleActions;
+using LBoL.Core.StatusEffects;
+using LBoL.Core.Units;
+
+namespace LBoL.EntityLib.StatusEffects.Koishi;
+
+public sealed class Chaowo : StatusEffect
+{
+	[UsedImplicitly]
+	public ManaGroup Mana { get; set; } = ManaGroup.Philosophies(3);
+
+	protected override void OnAdded(Unit unit)
+	{
+		Benwo statusEffect = unit.GetStatusEffect<Benwo>();
+		if (statusEffect != null)
+		{
+			React(new RemoveStatusEffectAction(statusEffect));
+		}
+	}
+
+	protected override void OnRemoved(Unit unit)
+	{
+		if (!Battle.BattleShouldEnd)
+		{
+			React(new GainManaAction(Mana));
+		}
+	}
+}

@@ -35,7 +35,7 @@ public sealed class TempSpiritNegative : StatusEffect, IOpposing<TempSpirit>
 			if (args.Type != BlockShieldType.Direct)
 			{
 				ActionCause cause = args.Cause;
-				if (cause == ActionCause.Card || cause == ActionCause.OnlyCalculate)
+				if (cause == ActionCause.Card || cause == ActionCause.OnlyCalculate || cause == ActionCause.Us)
 				{
 					if (args.Block != 0f)
 					{
