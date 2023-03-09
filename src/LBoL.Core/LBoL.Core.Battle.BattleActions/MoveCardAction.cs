@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using LBoL.Base.Extensions;
 using LBoL.Core.Cards;
 
@@ -21,6 +22,20 @@ public class MoveCardAction : EventBattleAction<CardMovingEventArgs>
 
 	internal override IEnumerable<Phase> GetPhases()
 	{
+		if (Args.DestinationZone == CardZone.Hand && Battle.HandZone.Count == Battle.MaxHand)
+		{
+			while (Battle.HandZone.Count == Battle.MaxHand && Battle.HandZone.Any((Card card) => card.IsAutoExile))
+			{
+				Card firstAutoExile = Battle.HandZone.FirstOrDefault((Card card) => card.IsAutoExile);
+				if (firstAutoExile != null)
+				{
+					yield return CreatePhase("AutoExile", () =>
+					{
+						Battle.React(new ExileCardAction(firstAutoExile), Args.Card, ActionCause.Card);
+					});
+				}
+			}
+		}
 		yield return CreateEventPhase("Moving", Args, Battle.CardMoving);
 		CardZone srcZone = Args.Card.Zone;
 		IEnumerable<BattleAction> reactor = null;

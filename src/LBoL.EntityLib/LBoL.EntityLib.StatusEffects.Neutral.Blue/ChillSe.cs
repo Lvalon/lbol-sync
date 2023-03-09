@@ -22,6 +22,6 @@ public sealed class ChillSe : StatusEffect
 
 	private BattleAction DealDamage()
 	{
-		return new DamageAction(Owner, Owner, DamageInfo.HpLose(Level));
+		return new DamageAction(Owner, Owner, DamageInfo.HpLose(Level), "Chill");
 	}
 }

@@ -29,7 +29,7 @@ public sealed class WaterPrincess : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return DefenseAction();
-		if (DebutActive)
+		if (PlayInTriggered)
 		{
 			yield return new AddCardsToHandAction(Library.CreateCard<UManaCard>());
 		}

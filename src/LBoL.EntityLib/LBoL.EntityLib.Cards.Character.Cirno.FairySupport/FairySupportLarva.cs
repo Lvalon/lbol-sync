@@ -3,14 +3,30 @@ using JetBrains.Annotations;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
+using LBoL.Core.Cards;
 
 namespace LBoL.EntityLib.Cards.Character.Cirno.FairySupport;
 
 [UsedImplicitly]
-public sealed class FairySupportLarva : FairySupport
+public sealed class FairySupportLarva : Card
 {
-	protected override IEnumerable<BattleAction> FairySupportActions(int times)
+	public override bool OnRetainVisual => false;
+
+	public override IEnumerable<BattleAction> OnRetain()
 	{
-		yield return new CastBlockShieldAction(Battle.Player, Value1 * times, 0, BlockShieldType.Direct, cast: false);
+		if (!Battle.BattleShouldEnd)
+		{
+			NotifyActivating();
+			yield return new CastBlockShieldAction(Battle.Player, Value1, 0, BlockShieldType.Direct, cast: false);
+		}
+	}
+
+	public override IEnumerable<BattleAction> OnExile(CardZone srcZone)
+	{
+		if (!Battle.BattleShouldEnd)
+		{
+			NotifyActivating();
+			yield return new CastBlockShieldAction(Battle.Player, Value2, 0, BlockShieldType.Direct, cast: false);
+		}
 	}
 }

@@ -25,7 +25,7 @@ public sealed class QianGui : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return AttackAction(selector);
-		if (DebutActive)
+		if (PlayInTriggered)
 		{
 			yield return BuffAction<Graze>(Value1);
 		}

@@ -38,6 +38,7 @@ public enum Keyword : ulong
 	TempRetain = 0x400000uL,
 	Replenish = 0x800000uL,
 	Purified = 0x1000000uL,
+	AutoExile = 0x2000000uL,
 	[Keyword(AutoAppend = false, IsVerbose = true)]
 	Debut = 0x10000000uL,
 	[Keyword(AutoAppend = false)]
@@ -61,7 +62,5 @@ public enum Keyword : ulong
 	[Keyword(AutoAppend = false)]
 	Grow = 0x40000000000uL,
 	[Keyword(AutoAppend = false)]
-	Agent = 0x80000000000uL,
-	[Keyword(AutoAppend = false)]
-	FairySupport = 0x100000000000uL
+	Agent = 0x80000000000uL
 }

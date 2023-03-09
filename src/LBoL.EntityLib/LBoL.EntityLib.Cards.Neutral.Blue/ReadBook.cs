@@ -29,7 +29,7 @@ public sealed class ReadBook : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return DefenseAction();
-		if (Battle.BattleShouldEnd || !DebutActive)
+		if (Battle.BattleShouldEnd || !PlayInTriggered)
 		{
 			yield break;
 		}

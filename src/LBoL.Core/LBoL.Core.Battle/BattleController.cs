@@ -285,6 +285,8 @@ public class BattleController
 
 	public GameEvent<ScryEventArgs> Scried { get; } = new GameEvent<ScryEventArgs>();
 
+	public int MaxHand { get; set; } = 10;
+
 	public int CardExtraGrowAmount { get; set; }
 
 	public event Action GlobalStatusChanged;
@@ -404,7 +406,7 @@ public class BattleController
 
 	internal Card DrawCard()
 	{
-		if (_handZone.Count >= 10)
+		if (_handZone.Count >= MaxHand)
 		{
 			NotifyMessage(BattleMessage.HandFull);
 			return null;
@@ -424,7 +426,7 @@ public class BattleController
 
 	internal Card DrawSelectedCard(Card card)
 	{
-		if (_handZone.Count >= 10)
+		if (_handZone.Count >= MaxHand)
 		{
 			NotifyMessage(BattleMessage.HandFull);
 			return null;
@@ -555,7 +557,7 @@ public class BattleController
 		{
 			throw new InvalidOperationException($"Fatal: {card.Zone} does not contain card '{card.DebugName}'.");
 		}
-		if (dstZone == CardZone.Hand && _handZone.Count >= 10)
+		if (dstZone == CardZone.Hand && _handZone.Count >= MaxHand)
 		{
 			NotifyMessage(BattleMessage.HandFull);
 			return CancelCause.HandFull;
@@ -649,7 +651,7 @@ public class BattleController
 		{
 			throw new InvalidOperationException(string.Format("Cannot add {0} from {1} to hand zone, use {2} or other actions instead", card.DebugName, card.Zone, "MoveCardAction"));
 		}
-		if (_handZone.Count >= 10)
+		if (_handZone.Count >= MaxHand)
 		{
 			NotifyMessage(BattleMessage.HandFull);
 			return CancelCause.HandFull;
@@ -728,7 +730,7 @@ public class BattleController
 			Player.Us.TurnAvailable = true;
 		}
 		React(new GainManaAction(TurnMana), null, ActionCause.TurnStart);
-		int num = GameRun.DrawCardCount.Clamp(0, 10);
+		int num = GameRun.DrawCardCount.Clamp(0, MaxHand);
 		if (num > 0)
 		{
 			React(new DrawManyCardAction(num), null, ActionCause.TurnStart);

@@ -57,7 +57,7 @@ public sealed class XiaoemoBook : Card
 			oneTargetHand = null;
 		}
 		yield return new DrawManyCardAction(Value1);
-		if (DebutActive)
+		if (PlayInTriggered)
 		{
 			yield return new AddCardsToHandAction(Library.CreateCard<BManaCard>());
 		}

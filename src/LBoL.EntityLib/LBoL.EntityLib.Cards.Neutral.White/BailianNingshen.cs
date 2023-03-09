@@ -38,7 +38,7 @@ public sealed class BailianNingshen : Card
 		selectedCard.IsEthereal = true;
 		selectedCard.IsExile = true;
 		yield return new AddCardsToHandAction(selectedCard);
-		if (DebutActive && IsUpgraded)
+		if (PlayInTriggered)
 		{
 			yield return new AddCardsToHandAction(Library.CreateCard<WManaCard>());
 		}

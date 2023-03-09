@@ -1285,20 +1285,43 @@ public sealed class GameRunController
 
 	public Card GetRandomCurseCard(RandomGen rng, bool containUnremovable = false)
 	{
-		UniqueRandomPool<Type> uniqueRandomPool = new UniqueRandomPool<Type>();
-		foreach (var (elem, cardConfig) in Library.EnumerateCardTypes())
+		List<Type> list = new List<Type>();
+		foreach (var (item, cardConfig) in Library.EnumerateCardTypes())
 		{
 			if (cardConfig.Type == CardType.Misfortune && (containUnremovable || !cardConfig.Keywords.HasFlag(Keyword.Unremovable)))
 			{
-				uniqueRandomPool.Add(elem);
+				list.Add(item);
 			}
 		}
-		if (uniqueRandomPool.IsEmpty)
+		if (list.Count == 0)
 		{
 			Debug.Log("No curse card in library found");
 			return null;
 		}
-		return TypeFactory<Card>.CreateInstance(uniqueRandomPool.Sample(rng));
+		return TypeFactory<Card>.CreateInstance(list.Sample(rng));
+	}
+
+	public IEnumerable<Card> GetRandomAutoExileCard(RandomGen rng, int amount = 1, bool onlyCommon = true)
+	{
+		List<Type> list = new List<Type>();
+		foreach (var (item, cardConfig) in Library.EnumerateCardTypes())
+		{
+			if (cardConfig.Keywords.HasFlag(Keyword.AutoExile) && (!onlyCommon || cardConfig.Rarity == Rarity.Common))
+			{
+				list.Add(item);
+			}
+		}
+		if (list.Count == 0)
+		{
+			Debug.Log("No auto exile card in library found");
+			yield break;
+		}
+		Type[] array = list.SampleManyOrAll(amount, rng);
+		Type[] array2 = array;
+		foreach (Type type in array2)
+		{
+			yield return TypeFactory<Card>.CreateInstance(type);
+		}
 	}
 
 	public void GainMaxHp(int amount, bool triggerVisual = true, bool stats = true)

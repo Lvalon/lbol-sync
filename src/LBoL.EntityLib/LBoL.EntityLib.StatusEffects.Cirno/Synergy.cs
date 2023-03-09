@@ -4,6 +4,6 @@ using LBoL.Core.StatusEffects;
 namespace LBoL.EntityLib.StatusEffects.Cirno;
 
 [UsedImplicitly]
-public sealed class DaiyoSe : StatusEffect
+public sealed class Synergy : StatusEffect
 {
 }

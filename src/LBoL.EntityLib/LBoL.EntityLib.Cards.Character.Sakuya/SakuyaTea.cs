@@ -25,7 +25,7 @@ public sealed class SakuyaTea : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return new DrawManyCardAction(Value1);
-		if (DebutActive)
+		if (PlayInTriggered)
 		{
 			if (Value2 > 0)
 			{

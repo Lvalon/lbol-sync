@@ -120,8 +120,6 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 
 	private readonly WeakReference<BattleController> _battle = new WeakReference<BattleController>(null);
 
-	public virtual bool OnAddVisual => true;
-
 	public virtual bool OnDrawVisual => true;
 
 	public virtual bool OnDiscardVisual => true;
@@ -632,6 +630,18 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 
 	public bool IsMultiColor => Config.Colors.Count >= 1;
 
+	public bool UseTransparentTexture
+	{
+		get
+		{
+			if (!IsCopy)
+			{
+				return IsAutoExile;
+			}
+			return true;
+		}
+	}
+
 	public Keyword Keywords { get; internal set; }
 
 	public bool IsGamerunInitial
@@ -658,39 +668,39 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
-	public bool IsEthereal
+	public bool Unremovable
 	{
 		get
 		{
-			return HasKeyword(Keyword.Ethereal);
+			return HasKeyword(Keyword.Unremovable);
 		}
 		set
 		{
-			SetKeyword(Keyword.Ethereal, value);
+			SetKeyword(Keyword.Unremovable, value);
 		}
 	}
 
-	public bool IsExile
+	public bool IsCopy
 	{
 		get
 		{
-			return HasKeyword(Keyword.Exile);
+			return HasKeyword(Keyword.Copy);
 		}
 		set
 		{
-			SetKeyword(Keyword.Exile, value);
+			SetKeyword(Keyword.Copy, value);
 		}
 	}
 
-	public bool IsInitial
+	public bool IsAccuracy
 	{
 		get
 		{
-			return HasKeyword(Keyword.Initial);
+			return HasKeyword(Keyword.Accuracy);
 		}
 		set
 		{
-			SetKeyword(Keyword.Initial, value);
+			SetKeyword(Keyword.Accuracy, value);
 		}
 	}
 
@@ -706,15 +716,51 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
-	public bool Unremovable
+	public bool IsExile
 	{
 		get
 		{
-			return HasKeyword(Keyword.Unremovable);
+			return HasKeyword(Keyword.Exile);
 		}
 		set
 		{
-			SetKeyword(Keyword.Unremovable, value);
+			SetKeyword(Keyword.Exile, value);
+		}
+	}
+
+	public bool IsEcho
+	{
+		get
+		{
+			return HasKeyword(Keyword.Echo);
+		}
+		set
+		{
+			SetKeyword(Keyword.Echo, value);
+		}
+	}
+
+	public bool IsEthereal
+	{
+		get
+		{
+			return HasKeyword(Keyword.Ethereal);
+		}
+		set
+		{
+			SetKeyword(Keyword.Ethereal, value);
+		}
+	}
+
+	public bool IsInitial
+	{
+		get
+		{
+			return HasKeyword(Keyword.Initial);
+		}
+		set
+		{
+			SetKeyword(Keyword.Initial, value);
 		}
 	}
 
@@ -754,27 +800,27 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
-	public bool IsCopy
+	public bool IsPurified
 	{
 		get
 		{
-			return HasKeyword(Keyword.Copy);
+			return HasKeyword(Keyword.Purified);
 		}
 		set
 		{
-			SetKeyword(Keyword.Copy, value);
+			SetKeyword(Keyword.Purified, value);
 		}
 	}
 
-	public bool IsAccuracy
+	public bool IsAutoExile
 	{
 		get
 		{
-			return HasKeyword(Keyword.Accuracy);
+			return HasKeyword(Keyword.AutoExile);
 		}
 		set
 		{
-			SetKeyword(Keyword.Accuracy, value);
+			SetKeyword(Keyword.AutoExile, value);
 		}
 	}
 
@@ -835,30 +881,6 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		set
 		{
 			SetKeyword(Keyword.Overdrive, value);
-		}
-	}
-
-	public bool IsPurified
-	{
-		get
-		{
-			return HasKeyword(Keyword.Purified);
-		}
-		set
-		{
-			SetKeyword(Keyword.Purified, value);
-		}
-	}
-
-	public bool IsEcho
-	{
-		get
-		{
-			return HasKeyword(Keyword.Echo);
-		}
-		set
-		{
-			SetKeyword(Keyword.Echo, value);
 		}
 	}
 
@@ -939,11 +961,6 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 	}
 
 	public event Action Activating;
-
-	public virtual IEnumerable<BattleAction> OnAddToHand()
-	{
-		return null;
-	}
 
 	public virtual IEnumerable<BattleAction> OnDraw()
 	{

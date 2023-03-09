@@ -1,27 +1,36 @@
 using System.Collections.Generic;
 using JetBrains.Annotations;
-using LBoL.Base.Extensions;
+using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
-using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
-using LBoL.Core.Units;
+using LBoL.Core.StatusEffects;
 
 namespace LBoL.EntityLib.Cards.Character.Cirno.FairySupport;
 
 [UsedImplicitly]
-public sealed class FairySupportSunny : FairySupport
+public sealed class FairySupportSunny : Card
 {
-	public override IEnumerable<BattleAction> OnExile(CardZone srcZone)
+	protected override void OnEnterBattle(BattleController battle)
 	{
-		EnemyUnit unit = Battle.EnemyGroup.Alives.MaxBy((EnemyUnit enemyUnit) => enemyUnit.Hp);
-		yield return new DamageAction(Battle.Player, unit, DamageInfo.Reaction(Value1), "gun1");
+		HandleBattleEvent(Battle.Player.DamageDealing, OnDamageDealing);
 	}
 
-	protected override IEnumerable<BattleAction> FairySupportActions(int times)
+	private void OnDamageDealing(DamageDealingEventArgs args)
 	{
-		DeltaValue1 += Value2 * times;
-		NotifyChanged();
-		yield return null;
+		if (Zone == CardZone.Hand && args.DamageInfo.DamageType == DamageType.Attack)
+		{
+			args.DamageInfo = args.DamageInfo.IncreaseBy(Value1);
+			args.AddModifier(this);
+		}
+	}
+
+	public override IEnumerable<BattleAction> OnExile(CardZone srcZone)
+	{
+		if (!Battle.BattleShouldEnd)
+		{
+			NotifyActivating();
+			yield return BuffAction<Firepower>(Value1);
+		}
 	}
 }

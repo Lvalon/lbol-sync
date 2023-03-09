@@ -1,10 +1,11 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using LBoL.Core.Cards;
 
 namespace LBoL.Core.Battle.BattleActions;
 
-public class AddCardsToHandAction : SimpleEventBattleAction<CardsEventArgs>
+public class AddCardsToHandAction : EventBattleAction<CardsEventArgs>
 {
 	public AddCardsToHandAction(params Card[] cards)
 		: this((IEnumerable<Card>)cards)
@@ -19,31 +20,45 @@ public class AddCardsToHandAction : SimpleEventBattleAction<CardsEventArgs>
 		};
 	}
 
-	protected override void PreEventPhase()
+	internal override IEnumerable<Phase> GetPhases()
 	{
-		Trigger(Battle.CardsAddingToHand);
-	}
-
-	protected override void MainPhase()
-	{
-		List<Card> list = new List<Card>();
-		Card[] cards = Args.Cards;
-		foreach (Card card in cards)
+		while (Battle.HandZone.Count((Card card) => card.IsAutoExile) > 0 && Battle.HandZone.Count + Args.Cards.Length - Battle.MaxHand > 0)
 		{
-			if (Battle.AddCardToHand(card) == CancelCause.None)
+			List<Card> autoExiles = Battle.HandZone.Where((Card card) => card.IsAutoExile).ToList();
+			int count = Battle.HandZone.Count + Args.Cards.Length - Battle.MaxHand;
+			if (autoExiles.Count > 0 && count > 0)
 			{
-				list.Add(card);
+				yield return CreatePhase("AutoExile", () =>
+				{
+					Battle.React(new ExileManyCardAction(autoExiles.GetRange(0, Math.Min(autoExiles.Count, count))), Args.Cards.First(), ActionCause.Card);
+				});
 			}
 		}
-		if (!list.SequenceEqual(Args.Cards))
+		yield return CreatePhase("PreEvent", () =>
 		{
-			Args.Cards = list.ToArray();
-			Args.IsModified = true;
-		}
-	}
-
-	protected override void PostEventPhase()
-	{
-		Trigger(Battle.CardsAddedToHand);
+			Battle.CardsAddingToHand.Execute(Args);
+		});
+		yield return CreatePhase("Main", () =>
+		{
+			List<Card> list = new List<Card>();
+			Card[] cards = Args.Cards;
+			foreach (Card card in cards)
+			{
+				if (Battle.AddCardToHand(card) == CancelCause.None)
+				{
+					list.Add(card);
+				}
+			}
+			if (!list.SequenceEqual(Args.Cards))
+			{
+				Args.Cards = list.ToArray();
+				Args.IsModified = true;
+			}
+			Args.CanCancel = false;
+		}, hasViewer: true);
+		yield return CreatePhase("PostEvent", () =>
+		{
+			Battle.CardsAddedToHand.Execute(Args);
+		});
 	}
 }

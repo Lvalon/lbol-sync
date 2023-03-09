@@ -11,6 +11,8 @@ namespace LBoL.EntityLib.StatusEffects.Cirno;
 [UsedImplicitly]
 public sealed class Cold : StatusEffect
 {
+	public override string UnitEffectName => "ColdLoop";
+
 	protected override void OnAdded(Unit unit)
 	{
 		ReactOwnerEvent(Owner.TurnStarting, OnOwnerTurnStarting);

@@ -384,7 +384,7 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 	{
 		if (card.CardType == CardType.Tool)
 		{
-			if (_toolBgTextureTable.TryGetValue((card.Config.Rarity, card.IsCopy), out var value))
+			if (_toolBgTextureTable.TryGetValue((card.Config.Rarity, card.UseTransparentTexture), out var value))
 			{
 				return (main: value, sub: null);
 			}
@@ -393,7 +393,7 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		}
 		if (card.CardType == CardType.Misfortune)
 		{
-			if (_misfortuneBgTextureTable.TryGetValue((card.Config.Rarity, card.IsCopy), out var value2))
+			if (_misfortuneBgTextureTable.TryGetValue((card.Config.Rarity, card.UseTransparentTexture), out var value2))
 			{
 				return (main: value2, sub: null);
 			}
@@ -414,7 +414,7 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		IReadOnlyList<ManaColor> readOnlyList3 = readOnlyList;
 		if (readOnlyList3.Count >= 3)
 		{
-			if (_rainbowBgTextureTable.TryGetValue((card.Config.Rarity, card.IsCopy), out var value3))
+			if (_rainbowBgTextureTable.TryGetValue((card.Config.Rarity, card.UseTransparentTexture), out var value3))
 			{
 				return (main: value3, sub: null);
 			}
@@ -423,18 +423,18 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		}
 		if (readOnlyList3.Count == 2)
 		{
-			if (!_bgTextureTable.TryGetValue((readOnlyList3[0], rarity, card.IsCopy), out var value4))
+			if (!_bgTextureTable.TryGetValue((readOnlyList3[0], rarity, card.UseTransparentTexture), out var value4))
 			{
 				Debug.LogError($"Cannot find BG texture for '{readOnlyList3[0]}-{rarity}'");
 			}
-			if (!_bgTextureTable.TryGetValue((readOnlyList3[1], rarity, card.IsCopy), out var value5))
+			if (!_bgTextureTable.TryGetValue((readOnlyList3[1], rarity, card.UseTransparentTexture), out var value5))
 			{
 				Debug.LogError($"Cannot find BG texture for '{readOnlyList3[1]}-{rarity}'");
 			}
 			return (main: value4, sub: value5);
 		}
 		ManaColor item = ((readOnlyList3.Count > 0) ? readOnlyList3[0] : ManaColor.Any);
-		if (!_bgTextureTable.TryGetValue((item, rarity, card.IsCopy), out var value6))
+		if (!_bgTextureTable.TryGetValue((item, rarity, card.UseTransparentTexture), out var value6))
 		{
 			Debug.LogError($"Cannot find BG texture for '{readOnlyList3[0]}-{rarity}'");
 		}

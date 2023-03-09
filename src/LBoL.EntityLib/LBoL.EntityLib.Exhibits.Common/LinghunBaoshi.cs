@@ -38,7 +38,8 @@ public sealed class LinghunBaoshi : Exhibit
 
 	protected override void OnGain(PlayerUnit player)
 	{
-		Counter = 1;
+		GameRunController gameRun = GameRun;
+		Counter = ((gameRun == null || gameRun.CurrentStation?.Type != StationType.Gap) ? 1 : 0);
 	}
 
 	protected override void OnEnterBattle()

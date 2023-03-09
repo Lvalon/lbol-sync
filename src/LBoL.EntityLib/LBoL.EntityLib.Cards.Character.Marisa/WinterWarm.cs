@@ -26,7 +26,7 @@ public sealed class WinterWarm : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return BuffAction<Concentration>(Value1);
-		if (DebutActive)
+		if (PlayInTriggered)
 		{
 			yield return new DrawManyCardAction(Value2);
 		}

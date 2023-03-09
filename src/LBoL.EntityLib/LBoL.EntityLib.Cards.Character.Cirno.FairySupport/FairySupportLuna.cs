@@ -1,19 +1,33 @@
 using System.Collections.Generic;
 using JetBrains.Annotations;
+using LBoL.Core;
 using LBoL.Core.Battle;
-using LBoL.EntityLib.StatusEffects.Basic;
+using LBoL.Core.Battle.BattleActions;
+using LBoL.Core.Cards;
+using LBoL.Core.StatusEffects;
 
 namespace LBoL.EntityLib.Cards.Character.Cirno.FairySupport;
 
 [UsedImplicitly]
-public sealed class FairySupportLuna : FairySupport
+public sealed class FairySupportLuna : Card
 {
-	protected override IEnumerable<BattleAction> FairySupportActions(int times)
+	public override bool OnRetainVisual => false;
+
+	public override IEnumerable<BattleAction> OnRetain()
 	{
-		yield return BuffAction<AmuletForCard>(times);
-		if (Battle.Player.HasStatusEffect<AmuletForCard>())
+		if (!Battle.BattleShouldEnd)
 		{
-			yield return BuffAction<Reflect>(Battle.Player.GetStatusEffect<AmuletForCard>().Level * times);
+			NotifyActivating();
+			yield return BuffAction<Graze>(Value1);
+		}
+	}
+
+	public override IEnumerable<BattleAction> OnExile(CardZone srcZone)
+	{
+		if (!Battle.BattleShouldEnd)
+		{
+			NotifyActivating();
+			yield return new CastBlockShieldAction(Battle.Player, 0, Value2, BlockShieldType.Direct, cast: false);
 		}
 	}
 }

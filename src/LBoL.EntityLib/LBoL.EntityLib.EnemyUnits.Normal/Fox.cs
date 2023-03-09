@@ -74,7 +74,7 @@ public sealed class Fox : EnemyUnit
 			yield return new SimpleEnemyMove(Intention.SpellCard(GetMove(1), Damage2, isAccuracy: true), SpellActions());
 			break;
 		case MoveType.Debuff:
-			yield return new SimpleEnemyMove(Intention.NegativeEffect().WithMoveName(GetMove(2)), CharmActions());
+			yield return new SimpleEnemyMove(Intention.NegativeEffect("Charm").WithMoveName(GetMove(2)), CharmActions());
 			break;
 		default:
 			throw new ArgumentOutOfRangeException();

@@ -1,5 +1,6 @@
 using System;
 using JetBrains.Annotations;
+using LBoL.Base.Extensions;
 using LBoL.Core.Attributes;
 using LBoL.Core.Intentions;
 
@@ -27,6 +28,8 @@ public abstract class Intention : GameEntity
 			return base.FormatArgument(arg, format);
 		}
 	}
+
+	public string SpecialIconName;
 
 	public abstract IntentionType Type { get; }
 
@@ -115,9 +118,14 @@ public abstract class Intention : GameEntity
 		return TypeFactory<Intention>.CreateInstance<PositiveEffectIntention>();
 	}
 
-	public static Intention NegativeEffect()
+	public static Intention NegativeEffect(string specialIconName = null)
 	{
-		return TypeFactory<Intention>.CreateInstance<NegativeEffectIntention>();
+		NegativeEffectIntention negativeEffectIntention = TypeFactory<Intention>.CreateInstance<NegativeEffectIntention>();
+		if (!specialIconName.IsNullOrEmpty())
+		{
+			negativeEffectIntention.SpecialIconName = specialIconName;
+		}
+		return negativeEffectIntention;
 	}
 
 	public static Intention Spawn()

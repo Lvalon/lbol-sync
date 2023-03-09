@@ -1,15 +1,31 @@
 using System.Collections.Generic;
 using JetBrains.Annotations;
 using LBoL.Core.Battle;
+using LBoL.Core.Cards;
 using LBoL.EntityLib.StatusEffects.Cirno;
 
 namespace LBoL.EntityLib.Cards.Character.Cirno.FairySupport;
 
 [UsedImplicitly]
-public sealed class FairySupportDaiyo : FairySupport
+public sealed class FairySupportDaiyo : Card
 {
-	protected override IEnumerable<BattleAction> FairySupportActions(int times)
+	public override bool OnRetainVisual => false;
+
+	public override IEnumerable<BattleAction> OnRetain()
 	{
-		yield return BuffAction<DaiyoSe>(Value1 * times);
+		if (!Battle.BattleShouldEnd)
+		{
+			NotifyActivating();
+			yield return BuffAction<Synergy>(Value1);
+		}
+	}
+
+	public override IEnumerable<BattleAction> OnExile(CardZone srcZone)
+	{
+		if (!Battle.BattleShouldEnd)
+		{
+			NotifyActivating();
+			yield return BuffAction<Synergy>(Value2);
+		}
 	}
 }

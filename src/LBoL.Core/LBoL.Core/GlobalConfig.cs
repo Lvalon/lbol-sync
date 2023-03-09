@@ -25,7 +25,9 @@ public static class GlobalConfig
 
 	public const int DrawCardCount = 5;
 
-	public const int MaxHand = 10;
+	public const int MaxHandInitial = 10;
+
+	public const int MaxHandMax = 12;
 
 	public const int MaxDollSlot = 8;
 

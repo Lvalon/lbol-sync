@@ -176,7 +176,7 @@ public sealed class UiManager : MonoBehaviour
 		};
 		_shortcutsMap = inputActions.FindActionMap("Shortcuts");
 		_shortcutsMap.Enable();
-		_selectNs = (from num in Enumerable.Range(1, 10)
+		_selectNs = (from num in Enumerable.Range(1, 12)
 			select _shortcutsMap["Select" + num]).ToArray();
 		_poolColor = new SortedDictionary<ManaColor, InputAction>();
 		foreach (ManaColor item in ManaColors.WUBRGCP)

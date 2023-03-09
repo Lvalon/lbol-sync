@@ -19,25 +19,25 @@ public sealed class SadinYuebing : Exhibit
 
 	private IEnumerable<BattleAction> OnPlayerTurnStarted(UnitEventArgs args)
 	{
-		NotifyActivating();
-		List<Card> source = Battle.HandZone.Where((Card c) => c.CanUpgradeAndPositive).ToList();
-		List<Card> multis = source.Where((Card c) => c.Config.Colors.Count > 1).ToList();
-		List<Card> monos = source.Where((Card c) => c.Config.Colors.Count < 2).ToList();
-		if (multis.Count > 0)
+		if (Battle.BattleShouldEnd)
 		{
-			Card card = multis.Sample(GameRun.BattleRng);
-			yield return new UpgradeCardAction(card);
-			multis.Remove(card);
+			yield break;
 		}
-		else if (monos.Count > 0)
+		List<Card> list = Battle.HandZone.Where((Card c) => c.CanUpgradeAndPositive).ToList();
+		if (list.Count > 0)
 		{
-			Card card = monos.Sample(GameRun.BattleRng);
-			yield return new UpgradeCardAction(card);
-			monos.Remove(card);
-		}
-		else
-		{
-			yield return null;
+			NotifyActivating();
+			List<Card> list2 = list.Where((Card c) => c.Config.Colors.Count > 1).ToList();
+			if (list2.Count > 0)
+			{
+				Card card = list2.Sample(GameRun.BattleRng);
+				yield return new UpgradeCardAction(card);
+			}
+			else
+			{
+				Card card2 = list.Sample(GameRun.BattleRng);
+				yield return new UpgradeCardAction(card2);
+			}
 		}
 	}
 }

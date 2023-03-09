@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using LBoL.Base.Extensions;
 using LBoL.Core.Cards;
 
@@ -18,13 +19,24 @@ public sealed class DrawSelectedCardAction : EventBattleAction<CardEventArgs>
 
 	internal override IEnumerable<Phase> GetPhases()
 	{
-		if (Battle.HandZone.Count == 10)
+		if (Battle.HandZone.Count == Battle.MaxHand)
 		{
-			yield return CreatePhase("HandFull", () =>
+			Card firstAutoExile = Battle.HandZone.FirstOrDefault((Card card) => card.IsAutoExile);
+			if (firstAutoExile != null)
 			{
-				Battle.NotifyMessage(BattleMessage.HandFull);
-				Args.ForceCancelBecause(CancelCause.HandFull);
-			});
+				yield return CreatePhase("AutoExile", () =>
+				{
+					Battle.React(new ExileCardAction(firstAutoExile), Args.Card, ActionCause.Card);
+				});
+			}
+			else
+			{
+				yield return CreatePhase("HandFull", () =>
+				{
+					Battle.NotifyMessage(BattleMessage.HandFull);
+					Args.ForceCancelBecause(CancelCause.HandFull);
+				});
+			}
 		}
 		yield return CreateEventPhase("CardDrawing", Args, Battle.CardDrawing);
 		IEnumerable<BattleAction> reactor = null;

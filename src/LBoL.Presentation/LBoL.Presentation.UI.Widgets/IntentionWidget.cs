@@ -1,4 +1,5 @@
 using DG.Tweening;
+using LBoL.Base.Extensions;
 using LBoL.Core.Intentions;
 using LBoL.Core.Units;
 using LBoL.Presentation.I10N;
@@ -138,7 +139,12 @@ public class IntentionWidget : MonoBehaviour
 
 	public void UpdateProperties()
 	{
-		Sprite sprite = ResourcesHelper.TryGetIntention(_intention.GetType().Name);
+		string specialIconName = _intention.GetType().Name;
+		if (!_intention.SpecialIconName.IsNullOrEmpty())
+		{
+			specialIconName = _intention.SpecialIconName;
+		}
+		Sprite sprite = ResourcesHelper.TryGetIntention(specialIconName);
 		if ((object)sprite != null)
 		{
 			intentionImage.sprite = sprite;

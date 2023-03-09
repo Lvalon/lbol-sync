@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using LBoL.Base.Extensions;
 using LBoL.Core.Cards;
 using UnityEngine;
@@ -17,13 +18,27 @@ public sealed class DrawCardAction : EventBattleAction<CardEventArgs>
 	internal override IEnumerable<Phase> GetPhases()
 	{
 		yield return CreateEventPhase("Predraw", Args, Battle.Predraw);
-		if (Battle.HandZone.Count == 10)
+		if (Battle.HandZone.Count == Battle.MaxHand)
 		{
-			yield return CreatePhase("HandFull", () =>
+			while (Battle.HandZone.Count == Battle.MaxHand && Battle.HandZone.Any((Card card) => card.IsAutoExile))
 			{
-				Battle.NotifyMessage(BattleMessage.HandFull);
-				Args.ForceCancelBecause(CancelCause.HandFull);
-			});
+				Card firstAutoExile = Battle.HandZone.FirstOrDefault((Card card) => card.IsAutoExile);
+				if (firstAutoExile != null)
+				{
+					yield return CreatePhase("AutoExile", () =>
+					{
+						Battle.React(new ExileCardAction(firstAutoExile), Args.Card, ActionCause.Card);
+					});
+				}
+			}
+			if (Battle.HandZone.Count == Battle.MaxHand)
+			{
+				yield return CreatePhase("HandFull", () =>
+				{
+					Battle.NotifyMessage(BattleMessage.HandFull);
+					Args.ForceCancelBecause(CancelCause.HandFull);
+				});
+			}
 		}
 		if (Battle.DrawZone.Empty() && !Battle.DiscardZone.Empty())
 		{
@@ -31,13 +46,24 @@ public sealed class DrawCardAction : EventBattleAction<CardEventArgs>
 			{
 				Battle.React(new ReshuffleAction(), null, ActionCause.None);
 			});
-			if (Battle.HandZone.Count == 10)
+			if (Battle.HandZone.Count == Battle.MaxHand)
 			{
-				yield return CreatePhase("HandFull", () =>
+				Card firstAutoExile2 = Battle.HandZone.FirstOrDefault((Card card) => card.IsAutoExile);
+				if (firstAutoExile2 != null)
 				{
-					Battle.NotifyMessage(BattleMessage.HandFull);
-					Args.ForceCancelBecause(CancelCause.HandFull);
-				});
+					yield return CreatePhase("AutoExile", () =>
+					{
+						Battle.React(new ExileCardAction(firstAutoExile2), Args.Card, ActionCause.Card);
+					});
+				}
+				else
+				{
+					yield return CreatePhase("HandFull", () =>
+					{
+						Battle.NotifyMessage(BattleMessage.HandFull);
+						Args.ForceCancelBecause(CancelCause.HandFull);
+					});
+				}
 			}
 		}
 		if (Battle.DrawZone.Empty())

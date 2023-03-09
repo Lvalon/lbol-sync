@@ -13,7 +13,7 @@ public sealed class NewsEntertainment : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		int num = 10 - Battle.HandZone.Count;
+		int num = Battle.MaxHand - Battle.HandZone.Count;
 		if (num > 0)
 		{
 			yield return new DrawManyCardAction(num);

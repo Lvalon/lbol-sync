@@ -1342,7 +1342,7 @@ public class CardUi : MonoBehaviour
 		SimpleTooltipSource.CreateWithTooltipKey(discardZoneButton.gameObject, "DiscardZone").WithPosition(TooltipDirection.Top, TooltipAlignment.Max);
 		exileZoneButton.onClick.AddListener(_playBoard.ShowExileZone);
 		SimpleTooltipSource.CreateWithTooltipKey(exileZoneButton.gameObject, "ExileZone").WithPosition(TooltipDirection.Top, TooltipAlignment.Max);
-		for (int i = 0; i < 10; i++)
+		for (int i = 0; i < 12; i++)
 		{
 			CardBaseV2List.Add(Vector2.zero);
 			CardBaseRotateList.Add(0f);
