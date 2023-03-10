@@ -2086,7 +2086,13 @@ LilyAttack:
     \ ennemis.\nAjoutez |Héraut de Lily White| à votre main."
 GatherFairy:
   Name: Assemblée de Fées
-  Description: "(code non écrit)\nAugmentez la limite de main à 12, piochez 4 cartes."
+  Description: "Limite de main augmentée à {MaxHand} cartes.\nPiochez {Value1} carte{Value1:plural\
+    \ one='' other='s'}."
+  UpgradedDescription: "Limite de main augmentée à {MaxHand} cartes.\nAjoutez {Value2}\
+    \ carte{Value2:plural one='' other='s'} |Soutien Fée| aléatoire{Value2:plural\
+    \ one='' other='s'} à votre main.\nPiochez {Value1} carte{Value1:plural one=''\
+    \ other='s'}."
+  FlavorText: Vous êtes toutes mes ailes.
 Jubin:
   Name: Brise Iceberg
   Description: "Inflige {Damage} dégât{Damage:plural one='' other='s'} à tous les\
@@ -2142,7 +2148,9 @@ FairySupportStar:
     et {Value2} |Verrouillé{Value2:plural one='''' other=''s''}|.'
 FairySupportLarva:
   Name: Ailes de Larva
-  Description: "|Soutien Fée| : gagnez {Value1} |Bouclier{Value1:plural one='' other='s'}|."
+  Description: "|Lorsque retenue| : Gagnez {Value1} |Bouclier{Value1:plural one=''\
+    \ other='s'}|.\n|Quand Exilé| : Gagnez {Value2} |Bouclier{Value2:plural one=''\
+    \ other='s'}|."
 FairySupportDaiyo:
   Name: Assistance de Daiyousei
   Description: "|Soutien Fée| : ajoute {Value1} dégâts supplémentaires aux dégâts\
@@ -2328,10 +2336,12 @@ BestFairy:
     Temporaires'| pour chaque carte |Soutien Fée| en main.
 FairyHeal:
   Name: Renaissance des Fées
+  Description: Retour du sang
 IceTornado:
   Name: Tornade de Glace
+  Description: AOE
 PisiSkill:
   Name: Éclipse d'Enfer
   Description: "Piochez {Value1} carte{Value1:plural one='' other='s'}.\nJusqu'à la\
     \ fin du tour, chaque fois que vous gagnez du |Bouclier|, infligez à la place\
-    \ {Valeur2} fois cette valeur en dégâts à un ennemi aléatoire."
+    \ {Value2} fois cette valeur en dégâts à un ennemi aléatoire."

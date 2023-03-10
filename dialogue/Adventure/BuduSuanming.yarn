@@ -12,16 +12,16 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Budu>>
 <<lEnemyName Budu>>
-"I can help you predict your future destiny." #line:0b3de88
+"I can help divine your ultimate foe, or what destiny may befall you next." #line:0b3de88
 <<optionTooltip 1 "Explain.Title" "Explain.SaveWhenSelect">>
 <<optionTooltip 2 "Explain.Title" "Explain.SaveWhenSelect">>
--> [Fortune Telling] Pay {$money} <sprite="Point" name="Gold">, Reveal the third act boss #line:07cdbe4
+-> [Fortune Telling] Pay {$money} <sprite="Point" name="Gold">. Reveal the Boss of the third Act. #line:07cdbe4
     <<saveAndJump Boss>>
--> [Dream Interpretation] Pay {$money} <sprite="Point" name="Gold">, Reveal the third act first "Friendly Encounters" <<if $firstFlag>> #line:0152f90
+-> [Dream Interpretation] Pay {$money} <sprite="Point" name="Gold">. Reveal the first Friend Event in the third Act. <<if $firstFlag>> #line:0152f90
     <<saveAndJump FirstAdventure>>
 -> [Leave] Nothing happens. #line:028834f
     <<lPlayerName>>
-    "What are you talking about? #line:010d2bd
+    "What are you talking about?" #line:010d2bd
 ===
 
 title: Boss
@@ -29,21 +29,21 @@ title: Boss
 <<consumeMoney {$money}>>
 <<uiSound Bought>>
 <<lEnemyName Budu>>
-"You will fight with {$bossName}" #line:0b5f8ae
+"You'll be fighting {$bossName}." #line:0b5f8ae
 <<if $bossId == "Sanae">>
     <<lEnemyName Budu>>
-    "Her abilities are quite comprehensive. Be careful not to drag out the battle too long" #line:0abc92c
+    "Her abilities are quite comprehensive. Take care not to drag the fight on too long." #line:0abc92c
 <<endif>>
 <<if $bossId == "Remilia">>
     <<lEnemyName Budu>>
-    "She will limit the number of cards you can play. Remenber bring some high-cost cards." #line:0c5922a
+    "She'll limit the number of cards you can play. Be sure to bring some high-cost cards." #line:0c5922a
 <<endif>>
 <<if $bossId == "Junko">>
     <<lEnemyName Budu>>
-    "She will purify your mana. Bring cards that does not cost colored mana; or find a way to generate Philosopher's mana, they won't be purified" #line:055e092
+    "She'll purify your mana. Bring cards that only have a generic mana cost, or find a way to gain philosopher's mana, since it can't be purified." #line:055e092
 <<endif>>
 <<lPlayerName>>
-"Not bad for a Hermits !" #line:0150d74
+"Not bad for a hermit!" #line:0150d74
 ===
 
 title: FirstAdventure
@@ -51,19 +51,19 @@ title: FirstAdventure
 <<consumeMoney {$money}>>
 <<uiSound Bought>>
 <<lEnemyName Budu>>
-"You will meet {$hostName}" #line:0607cc8
+"You'll meet {$hostName}." #line:0607cc8
 <<if $hostId == "Doremy">>
     <<lEnemyName Budu>>
-    "She will help you find the real killer, so some exhibits are no longer necessary" #line:0d00686
+    "She'll help you uncover the true culprit. Those exhibits from the outside world won't be necessary." #line:0d00686
 <<endif>>
 <<if $hostId == "Miyoi">>
     <<lEnemyName Budu>>
-    "If there is a way to deal with drunkenness, it is actually a very good choice to get a lot of money by competing with alcohol. #line:07f3e64
+    "If you have a way to deal with the drunkenness, you'll earn lots of money if you have a drinking contest." #line:07f3e64
 <<endif>>
 <<if $hostId == "Toyohime">>
     <<lEnemyName Budu>>
-    "Eating peaches is a solid choice. If there are a few cards that need to be played multiple times and they are good for being purified, consider letting her help as well" #line:088d295
+    "Eating peaches is a solid choice. If there are some cards you use frequently, you might want to consider letting her purify them. Of course, only if it's beneficial to you." #line:088d295
 <<endif>>
 <<lPlayerName>>
-"Not bad for a Hermits !" #line:078d2f8
+"Not bad for a hermit!" #line:078d2f8
 ===

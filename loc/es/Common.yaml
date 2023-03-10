@@ -1,7 +1,7 @@
 Game:
   Title: 'Touhou: Lost Branch of Legend'
   Hp: Vida
-  PowerPoint: Poder
+  PowerPoint: Energia
   Money: Dinero
   Card: Cartas
   Exhibit: Exposiciones
@@ -119,7 +119,7 @@ Chat:
   Purifier: Baymax
   Terminator:  T-800 
   Terminator0: EJECUTANDO DIAGNÓSTICO...
-  SunnySpell: ¡Rayos de luz convergen sobre mí!
+  SunnySpell: ¡Rayos de luz converjan sobre mí!
   Clownpiece1: ¡Hadas! ¡Mas Danmaku! ¡Mas!
   Siji2: Qué repugnante, {0}.
   SijiTurn1: Excusa inválida. Sentencia extendida por un año.
@@ -162,7 +162,7 @@ UI:
   Confirm: Confirmar
   On: Activado
   No: No
-  Off: Desactivado
+  Off: Apagado
   Return: Atrás
   Divide: ','
   SpellUntitled: '"{0}"'
@@ -183,13 +183,13 @@ MainMenu:
   Collection: Colección
   Changelog: Registro de Cambios
   Credits: Créditos
-  StartDate: Fecha de inicio
-  PlayedTime: Tiempo Jugado
+  StartDate: <size=90%>Fecha de inicio
+  PlayedTime: <size=90%>Tiempo Jugado
   NewGame: Nueva Partida
   RestoreGame: Continuar Partida
   SelectProfile: Seleccionar Perfil
   InputName: Introducir Nombre
-  LastPlayed: Ultimo Juego
+  LastPlayed: <size=90%>Ultimo Juego
   Characters: Personajes
   LifeData: Estadísticas
   AbandonGame: Abandonar Partida
@@ -209,7 +209,7 @@ StartGame:
   NoStoryMode: "El modo historia aún no está listo,\nEspere a futuras actualizaciones."
   ClearNormal: Completado
   ClearTrue: Completado Perfectamente
-  Puzzles: 0:plural one='% |petición|' other='% |peticiones|'}
+  Puzzles: "{0:plural one='% |petición|' other='% |peticiones|'}"
   Rate: Complejidad
   SetJadeBox: Establecer la Caja de Jade (Trabajo en progreso)
   OpeningComic: Mirar el Prologo
@@ -218,7 +218,7 @@ StartGame:
   CharacterUnset: Por favor seleccione un personaje
   NotReadyHint: "Este personaje aún no está listo,\nEspere a futuras actualizaciones."
   IsLockHint: "Este personaje estará disponible.\nal desbloquear el nivel {0}"
-  SelectAll: Seleccionar Todo
+  SelectAll: Elegir Todo
   FreeMode: Modo Libre
   DifficultyTitle: Por favor seleccione una dificultad
   Seed: Semilla
@@ -287,14 +287,14 @@ Setting:
   TurboModeDescription: Permite que la mayoría de las animaciones y efectos se reproduzcan
     |significativamente más rápido|.
   Illustrator: Crédito de ilustración
-  TooltipSize: Tamaño de la descripción emergente
+  TooltipSize: Descripción emergente
   TooltipSizeDescription: Ajuste el tamaño general de la información sobre herramientas
     para cartas, exhibiciones, etc.
-  DontShow: Desactivado
+  DontShow: Apagado
   AnimatingEnvironment: Entorno Animado
   AnimatingEnvironmentDescription: Muestra fondos dinámicos en el cuarto de Yukari
     y peleas.
-  SingleEnemyAutoSelect: Selección Automática Individual
+  SingleEnemyAutoSelect: <size=87%>Selección Automática Individual
   Hide: Ocultar
   Enable: Activar
   SingleEnemyAutoSelectDescription: Usar una carta sin seleccionar un objetivo cuando
@@ -316,13 +316,13 @@ Setting:
     |r:Recomendado solo para jugadores experimentados.|\n|d:(Las palabras clave y\
     \ mecánicas comunes incluyen ||Poder||d:,| |Espíritu||d:,| |Bloqueo||d:,| |Barrera||d:,|\
     \ |Rozar||d:,| |Preciso||d:,| |Maná cromático||d:,| |Mejora| |d:y| |Habilidades||d:.)|"
-  Detailed: Detallado
-  Brief: Corto
+  Detailed: <size=90%>Detallado
+  Brief: <size=90%>Corto
   Large: Grande
   Small: Pequeño
   Disable: Desactivar
-  RandomResult: Mostrar resultados aleatorios
-  XCostWarning: ¿Advertencia de costo X?
+  RandomResult: <size=90%>Mostrar resultados aleatorios
+  XCostWarning: Advertencia de costo X
   XCostWarningDescription: Ya sea para mostrar una advertencia cuando usa una tarjeta
     de costo X sin elegir maná manualmente.
   ResetHint: Restablecer Consejos
@@ -454,7 +454,7 @@ Tooltip:
     Description: Se puede cambiar por productos en la tienda de Takane.
     Name: 'Dinero: {0}'
   DifficultyHard:
-    Description: Las enemigas tienen más vida y golpean más fuerte.
+    Description: Los enemigos tienen más vida y golpean más fuerte.
     Name: 'Dificultad: Difícil'
   Character:
     Name: '{0}'
@@ -522,7 +522,34 @@ Tooltip:
       \ cartas que puedes encontrar."
 MessageDialog:
   CannotReenterStation: No se puede ingresar al nivel
-  CorruptedGameRunSaveData: El archivo guardado del juego actual está corrompido
+  CorruptedGameRunSaveData: El archivo de guardado de la partida actual están corruptos
+  GameAbandonWarning: ¿Abandonar la partida actual?
+  ReturnToMainMenu: ¿Volver al menú principal?
+  QuitGame: ¿Salir del juego?
+  XCostEmptyUsageWarning: ¿Usar {0} sin especificar su maná?
+  XCostEmptyUsageTips: Puede configurar el maná en el panel de maná inferior izquierdo
+    para la tarjeta de costo X.
+  DontShowHintWarning: ¿Deshabilitar todas las sugerencias del juego?
+  InvalidProfileName: Nombre de Perfil no Válido
+  CorruptedSaveData: Los datos de guardados están corruptos
+  AlreadyInGameRun: Ya en una partida jugando
+  SkipDialog: ¿Omitir Diálogos?
+  ResetKeyBindingsWarning: ¿Confirma el reinicio de los atajos del teclado?
+  GameRunSaveDiscarded: A medida que se actualiza el juego, se descarta la última
+    partida.
+  GameRunSaveDiscardedSubText: Tu perfil de jugador no se ve afectado por esto.
+  ResetHintWarning: ¿Confirma el reinicio de sugerencias?
+  CloseBattleHint: ¿Confirmar cerrar sugerencias de batalla?
+  CannotStartGameRunWithoutProfile: 'No se puede iniciar el juego: partida sin perfil
+    de jugador'
+  CannotRestoreEndedGameRun: Imposible de restaurar la progresión de una partida completada
+  UnsavedWarning: Tu progreso desde el último punto de guardado no se guardará.
+  EarlyAccess: "|Touhou: Lost Branch of Legend| se encuentra actualmente en |d:Acceso\
+    \ anticipado|.\nTodo puede estar sujeto a cambios.\nActualmente estamos trabajando\
+    \ en |b:Cirno| y las tarjetas neutrales verdes.\nDespués de eso, comenzaremos\
+    \ a trabajar en |g:Koishi| y en el modo historia.\n\nSi encuentra algún error\
+    \ durante el juego, puede contactarnos en nuestra comunidad Steam o servidor de\
+    \ Discord."
 Debut:
   KaguyaChats:
   - Voy a comprobar la situación también.
@@ -540,7 +567,7 @@ Reward:
   Money: '{0} Dinero'
   Card: Agrega una carta a tu biblioteca.
   Skip: Saltar Recompensas
-  Abandon: Saltar Carta
+  Abandon: Omitir
   AbandonMoney: Gana {0} <sprite="Gold" name="gold">
   AbandonMaxHp: Gana {0} Vida Máxima
 JadeBoxPage:
@@ -558,7 +585,7 @@ Shop:
   Skip: Pasar
   Remove: Remover Carta
   CantAffordQuotes:
-  - No soy una organización benéfica, ¿sabes?
+  - No soy una organización benéfica.
   - No te lo puedes permitir.
   - No tienes suficiente dinero.
   RemoveSoldOut: Agotado
@@ -635,3 +662,28 @@ BattleHint:
     \ de tu mano se moverán a la pila de descarte. Al final del turno del jugador,\
     \ las cartas que quedan en tu mano también se moverán a la pila de descarte.\n\
     Se sacarán nuevas cartas al comienzo del turno del jugador."
+  Intention: "La intención del enemigo se muestra encima de ellos.\nLos enemigos pueden\
+    \ tener intenciones como atacar, defender, mejorar a sus aliados, aplicar desventajas\
+    \ o lanzar una Carta Mágica."
+  Mana: "Haga clic derecho en una tarjeta para ver sus detalles. (Esto también funciona\
+    \ para la mayoría de los otros lugares donde ves cartas en el juego).\nUsar cartas\
+    \ cuesta maná. El coste de maná de la carta se muestra en la esquina superior\
+    \ derecha.\nHay 7 tipos de maná base: maná de color <sprite=\"ManaSprite\" name=\"\
+    W\"><sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"\
+    \ ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"G\">, maná incoloro <sprite=\"\
+    ManaSprite\" name=\"C\"> y <sprite=\"ManaSprite\" name=\"P\"> que pueden rellenar\
+    \ cualquier requisito de coste de maná.\nLos costes genéricos como <sprite=\"\
+    ManaSprite\" name=\"2\"> con cualquier par de maná."
+  ManaPanel: "El panel de maná muestra cuánto maná queda.\nHaz clic izquierdo en un\
+    \ símbolo de maná para \"flotarlo\". El maná flotante se gastará antes que el\
+    \ resto del maná.\nHaz clic con el botón derecho en un símbolo de maná para hacer\
+    \ flotar todo el maná de ese color.\nEl maná se restaura al comienzo del turno\
+    \ del jugador."
+  BlockShield: "Antes de recibir daño, juega una carta de defensa para ganar |Bloqueo|\
+    \ y |s:Barrera|.\n|Bloqueo| y |s:Barrera| reducirá la cantidad de daño que se\
+    \ ha infligido.\n|Bloqueo| desaparecerá al comienzo del siguiente turno del personaje\
+    \ principal, pero la |s:Barrera| no lo hará."
+  UltimateSkill: "¡Lanza la Carta Mágica para cambiar el rumbo de la batalla!\nEl\
+    \ uso de una Carta Mágica consume una barra completa de potencia. Los enemigos\
+    \ derrotados sueltan <sprite=\"Point\" name=\"Power\">, que repone el poder necesario\
+    \ para la Carta Mágica.\nLas Cartas Mágicas solo se pueden usar una vez por turno."

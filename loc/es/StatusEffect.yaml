@@ -57,10 +57,10 @@ Vulnerable:
   Description: "{OwnerName} es dañado un {Value}% mas por ataques {Duration:plural\
     \ one='hasta el final del turno' other='durante los próximos % turnos'}."
 LockedOn:
-  Name: Fijación
+  Name: Marcado
   Description: "{OwnerName} es infligida {Level} mas puntos de daño por cada ataque.\n\
-    |Fijación| disminuye en 1 punto al inicio de cada turno."
-  Brief: "{OwnerName} es infligida mas puntos de daño por cada ataque.\n|Fijación|\
+    |Marcado| disminuye en 1 punto al inicio de cada turno."
+  Brief: "{OwnerName} es infligida mas puntos de daño por cada ataque.\n|Marcado|\
     \ disminuye en 1 punto al inicio de cada turno."
 Graze:
   Name: Roce
@@ -75,7 +75,7 @@ ExtraTurn:
   Description: "{OwnerName} obtendrá {Level:plural one='% turno extra' other='% turnos\
     \ extra'} al terminar su turno actual."
 LimitedDamage:
-  Name: Limitador de Daño
+  Name: Liberador de articulos
   Description: '{OwnerName} solo puede ser infligida {Limit} puntos de daño cada turno.
     Todavía puede ser dañada {Count} puntos este turno.'
   Brief: '{OwnerName} solo puede ser infligida una cierta cantidad de puntos de daño
@@ -200,6 +200,7 @@ DeathVulnerable:
 Drowning:
   Name: Ahogo
   Description: '{OwnerName} es infligida {Level} puntos de daño al final de cada turno.'
+  Brief: '{OwnerName} recibe daño al final de su turno.'
 LoveGirlDamageReduce:
   Name: Persistentes Remordimientos
   Description: Los sentimientos de {OwnerName} siguen siendo no correspondidos. Ella
@@ -215,19 +216,19 @@ PhoneBillSe:
     > al ser vencida."
 AbsorbPower:
   Name: Orbe Rojo
-  Description: Al final del turno de {OwnerName}, obtén {Level} puntos de |Poder|.
+  Description: Al final del turno del {OwnerName}, obtiene {Level} puntos de |Poder|.
 AbsorbSpirit:
   Name: Orbe Azul
-  Description: Al final del turno de {OwnerName}, obtén {Level} puntos de |Espíritu|.
+  Description: Al final del turno de {OwnerName}, obtiene {Level} puntos de |Espíritu|.
 Lunatic:
   Name: Locura
-  Description: "Luz mágica brilla sobre todos. Llevada a la locura, las acciones de\
-    \ {OwnerName} son amplificadas.\nObtén {Mana} puntos de maná al inicio del turno\
+  Description: "Luz mágica brilla sobre todos. Llevando a la locura, las acciones\
+    \ de {OwnerName} se amplifican.\nGana {Mana} puntos de maná al inicio del turno\
     \ de {PlayerName}."
 LunaticTorch:
   Name: Antorcha Lunática
   Description: "La antorcha de {OwnerName} brilla con una luz peculiar, todos los\
-    \ enemigos so llevados a la |Locura|.\nObtén {Mana} puntos de mana al inicio del\
+    \ enemigos son llevados a la |Locura|.\nGana {Mana} puntos de mana al inicio del\
     \ turno de {PlayerName}."
 WindGirl:
   Name: Chica Diosa del Viento
@@ -235,11 +236,11 @@ WindGirl:
     de su turno.
 Interview:
   Name: Entrevista en Curso
-  Description: '{OwnerName} está conduciendo entrevistas en el sitio del incidente.'
+  Description: '{OwnerName} lleva a cabo entrevistas en el sitio con respecto al incidente.'
 RinSummon:
   Name: Resurrección de Espectros
-  Description: "{OwnerName} puede resurreccionar {Level} Espíritus Vengativos.\nUno\
-    \ es añadido cada {Limit} turnos."
+  Description: "{OwnerName} puede resucitar {Level:plural one=' Espiritu Vengativo'\
+    \ other='s Espíritus Vengativos'}.\nUno es añadido cada {Limit} turnos."
 RinAura:
   Name: Fuego Abrasador
   Description: Espiritus Vengativos invocados por {OwnerName} infligen {Level} mas
@@ -249,7 +250,7 @@ Fengyin:
   Description: "{PlayerName} no puede jugar cartas de ataque {Duration:plural one='hasta\
     \ el final de su turno' other='durante los próximos % turnos'}."
 FirepowerIsJustice:
-  Name: ¡La Fuerza da la Razón!
+  Name: ¡El Poder lo es todo!
   Description: El |Poder| de {OwnerName} nunca será más bajo que el de {PlayerName}.
 PrivateSquare:
   Name: Encierro Plateado
@@ -257,14 +258,116 @@ PrivateSquare:
     \ de daño a {PlayerName}.\n{Count:plural one='% carta restante' other='% cartas\
     \ restantes'}."
 TurnStartPurify:
-  Name: Purificación en Próximo Turno
+  Name: Purificación Inminente
   Description: "Al inicio del próximo turno de {PlayerName}, se realiza una |Purificación|\
     \ nivel {Level}.\nEste efecto es removido al final del turno."
 InterviewDone:
   Name: Entrevista Completa
-  Description: "{OwnerName} ha descubierto la verdad del incidente!\nElla distribuirá\
+  Description: "¡{OwnerName} ha descubierto la verdad del incidente!\nElla distribuirá\
     \ una edición especial del Diario Bunbunmaru."
 Emi:
   Name: Interferencia Electromagnética
   Description: "{OwnerName} no puede actuar {Duration:plural one='hasta el final del\
     \ turno' other='durante los próximos % turnos'}."
+NoBaseManaThisTurn:
+  Brief: No obtienes maná del maná base al comienzo de este turno.
+  Name: Línea Temporal Rota
+  Description: No obtienes maná del maná base al comienzo de este turno.
+NoBaseManaNextTurn:
+  Brief: No obtienes maná del maná base al comienzo del siguiente turno.
+  Name: Línea Temporal Rota del Siguiente Turno
+  Description: No obtienes maná del maná base al comienzo del siguiente turno.
+Vampire:
+  Brief: '{OwnerName} gana vida igual al daño infligido sin bloquear. ¡Que miedo!'
+  Name: Vampiro
+  Description: '{OwnerName} gana vida igual al daño infligido sin bloquear. ¡Que miedo!'
+FoxCharm:
+  Name: Encanto del Zorro
+  Description: "Solo {Limit} cartas se pueden jugar cada turno, {Count} cartas restantes.\n\
+    Derrota a |Zorro Youkai| para eliminar este efecto."
+DeathPoison:
+  Name: Veneno Mortal
+  Description: "{PlayerName} recibe {Level} |Poison{Level:plural one='' other='s'}|\
+    \ cuando la {OwnerName} es derrotado."
+LouguanJianSe:
+  Name: Roukanken
+  Description: Después de que {OwnerName} inflija daño de ataque, aplica {Level} |Marcado|
+    al objetivo
+RockHard:
+  Name: ¡Roca Dura!
+  Description: '{OwnerName} recibe {Level} menos daño de los ataques no bloqueados.'
+RockHardAura:
+  Description: '{OwnerName} está protegido por una piedra angular, por lo que recibe
+    {Level} menos daño de los ataques no bloqueados.'
+  Name: Protección de Piedra Angular
+KokoroXi:
+  Name: Alegría
+  Description: Al final del turno de {OwnerName}, invoca un Menreiki.
+KokoroNu:
+  Name: Ira
+  Description: Al final del turno de {OwnerName}, todos los enemigos obtienen {Nivel}
+    |Poder|.
+LongLight:
+  Name: Trípode Brillante
+  Description: ¡{OwnerName} brilla como una estrella! Hace más daño y sus cartas de
+    Estado son más poderosas.
+YuyukoDeath:
+  Name: Ley de la Mortalidad
+  Description: "Al final del turno de {OwnerName}, pierde {Level} vida.\n{OwnerName}\
+    \ no puede recuperar vida."
+KokoroYou:
+  Description: Al final del turno de {OwnerName}, {PlayerName} gana {Level} |Débil|.
+  Name: Tristeza
+LongEscape:
+  Name: Facilitar
+  Description: '{OwnerName} dejará la batalla cuando su vida sea inferior a {Level}.'
+FlatPeach:
+  Name: Melocotón Celestial
+  Description: Cada vez que {OwnerName} recibe daño, gana {Level} de vida.
+EnemyEnergyNegative:
+  Name: Gasto Energético
+  Description: "{OwnerName} ha gastado <sprite=\"Point\" name=\"Power”>.\nEsto no\
+    \ debería mostrarse en el juego."
+EnemyEnergy:
+  Name: Energía
+  Description: '{OwnerName} gana <sprite="Point" name="Power"> igual al daño recibido.
+    Se usa para desatar cartas mágicas.'
+FastAttack:
+  Description: Después de jugar la primera carta de un turno, {OwnerName} inflige
+    {Nivel} de daño a {PlayerName}.
+  Name: Velocidad Pura
+PowerByDefense:
+  Name: Escudo Inquebrantable
+  Description: Cada vez que se juega una carta de defensa, {OwnerName} gana {Level}
+    de |Poder|.
+SijiZui:
+  Name: Juicio de lo Correcto y lo Incorrecto
+  ExtraDescription: 'Pecados de {PlayerName}: Promedio.'
+  Description: 'Pecados de {PlayerName}: Menor.'
+  ExtraDescription2: 'Pecados de {PlayerName}: Mayor'
+MirrorImage:
+  Name: Imagen del Espejo
+  Description: Un reflejo de {OwnerName}.
+Curiosity:
+  Description: Cada vez que {PlayerName} juega una carta de habilidad, {OwnerName}
+    gana {Level} |Firepower|.
+  Name: ¡Soy Muy Curiosa!
+DoremyLevel:
+  Description: Cuanto más profundo te adentres en el sueño, más fuertes se vuelven
+    los ataques de {OwnerName}.
+  Name: Nivel de Sueño
+Sleep:
+  Name: Devoradora de Sueños
+  Description: "La |Barrera| de {OwnerName} se repone a {Nivel} al final de su turno.\n\
+    Se despierta cuando recibe daño o después de {Count} turnos."
+DreamMaster:
+  Name: Creadora de Sueños
+  Description: '{OwnerName} es la gobernante de los sueños.'
+DreamServant:
+  Name: Habitante de los Sueños
+  Description: '{OwnerName} no puede sufrir daños.'
+ScarletDestiny:
+  Name: Destino Escarlata
+  Description: "Después de jugar {Limit:plural one='% carta' other='% cartas'}, {OwnerName}\
+    \ finaliza el turno de {PlayerName}.\n|d:({Count:plural one='% carta restante'\
+    \ other='% cartas restantes'})|"

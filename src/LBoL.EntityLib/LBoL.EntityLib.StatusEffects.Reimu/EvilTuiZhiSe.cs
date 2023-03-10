@@ -28,7 +28,7 @@ public sealed class EvilTuiZhiSe : StatusEffect
 
 	private void OnDamageDealing(DamageDealingEventArgs args)
 	{
-		if (args.DamageInfo.DamageType == DamageType.Attack && args.ActionSource is Card)
+		if (args.DamageInfo.DamageType == DamageType.Attack && args.ActionSource is Card { CardType: CardType.Attack })
 		{
 			args.DamageInfo = args.DamageInfo.MultiplyBy(DamageRate);
 			args.AddModifier(this);
