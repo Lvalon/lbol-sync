@@ -6,7 +6,7 @@ using LBoL.Core.Adventures;
 using UnityEngine;
 using Yarn;
 
-namespace LBoL.EntityLib.Adventures.Shared12;
+namespace LBoL.EntityLib.Adventures.Stage2;
 
 [AdventureInfo(WeighterType = typeof(BuduSuanmingWeighter))]
 public sealed class BuduSuanming : Adventure

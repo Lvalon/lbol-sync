@@ -1,0 +1,73 @@
+{
+  "version": "1.2.5",
+  "build": "",
+  "previous": "v1.2.5-m5641280762412217127",
+  "entities": {
+    "Card": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "SuikaOut": {
+          "loc.zh-Hans.Description": [
+            "选择一张手牌|放逐|。\n抵挡接下来受到的 {Value1} 张状态牌。",
+            "选择一张手牌|放逐|。\n获得 {Value1} 层|庇护|。"
+          ]
+        },
+        "Wunvyu": {
+          "loc.zh-Hans.Description": [
+            "造成 {Damage} 点伤害 {Value1} 次。 \n|手牌中|：抽牌阶段外每抽一张牌，伤害提高 {Value2} 。",
+            "造成 {Damage} 点伤害 {Value1} 次。 \n|手牌中|：抽牌阶段外每抽一张牌，本场战斗中伤害提高 {Value2} 。"
+          ]
+        },
+        "Zhulianshen": {
+          "loc.zh-Hans.Description": [
+            "获得 {Block} 点|格挡|。\n抵挡接下来受到的 {Value1} 张状态牌。",
+            "获得 {Block} 点|格挡|。\n获得 {Value1} 层|庇护|。"
+          ]
+        },
+        "PrismriverAll": {
+          "UpgradedRelativeCards": [
+            [],
+            [
+              "Riguang",
+              "Yueguang",
+              "Xingguang"
+            ]
+          ]
+        }
+      }
+    },
+    "StatusEffect": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "AmuletForCard": {
+          "loc.zh-Hans.Name": [
+            "庇邪",
+            "庇护"
+          ]
+        }
+      }
+    }
+  },
+  "files": {
+    "added": [],
+    "changed": [
+      "assets/AA/Units/Sprite/Fox.webp",
+      "config/CardConfig.json",
+      "loc/zh-Hans/Card.yaml",
+      "loc/zh-Hans/StatusEffect.yaml",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Stages.NormalStages/BambooForest.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Stages.NormalStages/XuanwuRavine.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Stages/SingleRoute.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.Bullet/Projectile.cs"
+    ],
+    "removed": [],
+    "renamed": [
+      [
+        "src/LBoL.EntityLib/LBoL.EntityLib.Adventures.Shared12/BuduSuanming.cs",
+        "src/LBoL.EntityLib/LBoL.EntityLib.Adventures.Stage2/BuduSuanming.cs"
+      ]
+    ]
+  }
+}

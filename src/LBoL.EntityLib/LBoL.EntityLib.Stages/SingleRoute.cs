@@ -4,7 +4,7 @@ using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Randoms;
 using LBoL.Core.Stations;
-using LBoL.EntityLib.Adventures.Shared12;
+using LBoL.EntityLib.Adventures.Stage2;
 using LBoL.EntityLib.Exhibits;
 using LBoL.EntityLib.Exhibits.Shining;
 

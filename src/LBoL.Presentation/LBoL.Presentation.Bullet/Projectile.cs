@@ -206,6 +206,18 @@ public abstract class Projectile : MonoBehaviour
 					case 15:
 						bulletEvent.Delta = EventDataInitiProcess(transform.localScale.x, bulletEvent.EventNumber, bulletEvent.EventType, Launcher.GroupIndex, Launcher.WayIndex, bulletEvent.EventDuration);
 						break;
+					case 16:
+						bulletEvent.Delta = EventDataInitiProcess(Position.x, bulletEvent.EventNumber, bulletEvent.EventType, Launcher.GroupIndex, Launcher.WayIndex, bulletEvent.EventDuration);
+						break;
+					case 17:
+						bulletEvent.Delta = EventDataInitiProcess(Position.y, bulletEvent.EventNumber, bulletEvent.EventType, Launcher.GroupIndex, Launcher.WayIndex, bulletEvent.EventDuration);
+						break;
+					case 18:
+						bulletEvent.Delta = EventDataInitiProcess(Position.x, bulletEvent.EventNumber, bulletEvent.EventType, Launcher.GroupIndex, Launcher.WayIndex, bulletEvent.EventDuration);
+						break;
+					case 19:
+						bulletEvent.Delta = EventDataInitiProcess(Position.y, bulletEvent.EventNumber, bulletEvent.EventType, Launcher.GroupIndex, Launcher.WayIndex, bulletEvent.EventDuration);
+						break;
 					default:
 						throw new InvalidOperationException("unknown bullet event type" + bulletEvent.EventType[0]);
 					case 8:
@@ -380,6 +392,22 @@ public abstract class Projectile : MonoBehaviour
 					break;
 				case 15:
 					transform.localScale += new Vector3(bulletEvent.Delta, 0f, 0f);
+					VelocityUpdating = true;
+					break;
+				case 16:
+					Position += new Vector3(Mathf.Cos(num2 * (MathF.PI / 180f)) * bulletEvent.Delta, Mathf.Sin(num2 * (MathF.PI / 180f)) * bulletEvent.Delta, 0f);
+					VelocityUpdating = true;
+					break;
+				case 17:
+					Position += new Vector3(Mathf.Sin(num2 * (MathF.PI / 180f)) * bulletEvent.Delta, Mathf.Cos(num2 * (MathF.PI / 180f)) * bulletEvent.Delta, 0f);
+					VelocityUpdating = true;
+					break;
+				case 18:
+					Position += new Vector3(Mathf.Cos(num4 * (MathF.PI / 180f)) * bulletEvent.Delta, Mathf.Sin(num4 * (MathF.PI / 180f)) * bulletEvent.Delta, 0f);
+					VelocityUpdating = true;
+					break;
+				case 19:
+					Position += new Vector3(Mathf.Sin(num4 * (MathF.PI / 180f)) * bulletEvent.Delta, Mathf.Cos(num4 * (MathF.PI / 180f)) * bulletEvent.Delta, 0f);
 					VelocityUpdating = true;
 					break;
 				default:

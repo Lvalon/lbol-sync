@@ -57,7 +57,6 @@ public sealed class XuanwuRavine : NormalStageBase
 		AdventurePool = new UniqueRandomPool<Type>(fallback: true)
 		{
 			typeof(YorigamiSisters),
-			typeof(BuduSuanming),
 			typeof(HecatiaTshirt),
 			typeof(KeineSales),
 			typeof(MikeInvest),
@@ -67,6 +66,7 @@ public sealed class XuanwuRavine : NormalStageBase
 			typeof(KogasaSpook),
 			typeof(NarumiOfferCard),
 			typeof(NazrinDetect),
+			typeof(BuduSuanming),
 			{
 				typeof(YachieOppression),
 				1.4f
