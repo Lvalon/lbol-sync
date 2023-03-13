@@ -412,7 +412,7 @@ CleanRoom:
   Name: Room Cleaning
 CoolMaid:
   Description: "Add |{Value1:plural one='% Throwing Knife' other='% Throwing Knives'}|\
-    \ to the hand."
+    \ to the hand.\nGain {Mana}."
 
   Name: Elegant Maid
 SakuyaSnow:
@@ -720,9 +720,8 @@ SilverBlade:
   Description: Whenever an attack card is used, gain {Value1} |Barrier|.
   Name: Silver Dimension
 KnifeHell:
-  Description: "Add |{Value1:plural one='% Throwing Knife' other='% Throwing Knives'}|\
-    \ to the hand.\nUpgrade all |Throwing Knives| in the hand, the draw pile, and\
-    \ the discard pile."
+  Description: "Upgrade all |Throwing Knives| in the hand, the draw pile, and the\
+    \ discard pile.\nFor the rest of combat, |Throwing Knives| has |Auto Exile|."
   Name: Silver Elegance
 GroupOfKnife:
   Description: Deal {Damage} damage.
@@ -1200,7 +1199,8 @@ FangxiangHeal:
     \ the discard pile. Gain {Value2} life for each card exiled in this way."
   Name: Devour Desires
 KongMana:
-  Description: "|Exile| a card from the hand. Gain mana equal to that card's cost."
+  Description: "|Exile| a card from the hand. Gain mana equal to that card's cost.\n\
+    Add a |Rainbow| to the hand."
   Name: Meltdown
 RandomShoot:
   Description: Deal {Damage} damage to a random enemy {Value1:plural one='% time'
@@ -1270,8 +1270,7 @@ AttackWithEveryColor:
 Zhulianshen:
   Description: 'Gain {Block} |Block|.
 
-    Negate the next {Value1} status {Value1:plural one=''card'' other=''cards''} that
-    would be added.'
+    Gain {Value1} |Exorcism|.'
   Name: Mountain God's Rope
 XiaodingKill:
   Description: If the target has {Value1} or less life, defeat it.
@@ -1709,8 +1708,7 @@ Psychedelic:
 StarAttack:
   Description: no need to translate
 SuikaOut:
-  Description: "|Exile| a card from the hand.\nNegate the next {Value1} status card{Value1:plural\
-    \ one='' other='s'} that would be added."
+  Description: "|Exile| a card from the hand.\nGain {Value1} |Exorcism|."
   Name: Exorcise Plague Evil
 ReimuShrine:
   Description: 'At the start of {PlayerName}''s turn, gain {Value1} |Temporary Spirit|.'
@@ -1871,7 +1869,7 @@ SakuyaGoOut:
 SakuyaInvestigate:
   Name: Time Stop Detective
   Description: "Apply {Value1} |Lock On|.\nAt the start of each extra turn, return\
-    \ this card to the hand. It |temporarily costs| {Mana}."
+    \ this card from the |Exile| zone to the hand. It |temporarily costs| {Mana}."
 VampireHunter:
   Name: Vampire Huntress
   Description: "Deal {Damage} damage.\nIf the target has |Vampire|, deal {Value1}\

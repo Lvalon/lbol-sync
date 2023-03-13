@@ -4,6 +4,7 @@ using LBoL.Core.Cards;
 using LBoL.Presentation.Effect;
 using LBoL.Presentation.UI.Panels;
 using LBoL.Presentation.UI.Widgets;
+using TMPro;
 using UnityEngine;
 
 namespace LBoL.Presentation.UI.ExtraWidgets;
@@ -23,6 +24,9 @@ public class HandCard : MonoBehaviour
 
 	[SerializeField]
 	private RectTransform rectTransform;
+
+	[SerializeField]
+	private TextMeshProUGUI shortcutText;
 
 	private const float ApproachingRatePerTick = 0.12f;
 
@@ -45,6 +49,8 @@ public class HandCard : MonoBehaviour
 	public const float ActiveHandScale = 1f;
 
 	public const float SpecialReactingScale = 1.2f;
+
+	private bool _showShortcut;
 
 	private bool _specialReacting;
 
@@ -73,6 +79,22 @@ public class HandCard : MonoBehaviour
 	public Vector3 SpecialReactingPosition { get; set; }
 
 	public Quaternion SpecialReactingRotation { get; set; }
+
+	public int HandIndex { get; set; }
+
+	public bool ShowShortcut
+	{
+		get
+		{
+			return _showShortcut;
+		}
+		set
+		{
+			_showShortcut = value;
+			shortcutText.gameObject.SetActive(value);
+			shortcutText.text = GetShortcut(HandIndex);
+		}
+	}
 
 	public Vector3 PendingUsePosition { get; set; }
 
@@ -159,9 +181,23 @@ public class HandCard : MonoBehaviour
 
 	public bool CanUse { get; private set; }
 
+	private void Awake()
+	{
+		ShowShortcut = GameMaster.ShowShortcut;
+	}
+
 	public void RefreshStatus()
 	{
 		CardWidget.RefreshStatus();
+		if (ShowShortcut)
+		{
+			shortcutText.text = GetShortcut(HandIndex);
+		}
+	}
+
+	private static string GetShortcut(int index)
+	{
+		return UiManager.GetShortcut(index);
 	}
 
 	private void Update()

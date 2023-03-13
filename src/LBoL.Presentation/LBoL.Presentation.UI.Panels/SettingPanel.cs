@@ -126,6 +126,12 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	private SwitchWidget showXCostWarningSwitch;
 
 	[SerializeField]
+	private GameObject showShortcutParent;
+
+	[SerializeField]
+	private SwitchWidget showShortcutSwitch;
+
+	[SerializeField]
 	private GameObject hintLevelParent;
 
 	[SerializeField]
@@ -222,6 +228,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		animatingEnvironmentEnabledSwitch.SetValueWithoutNotifier(GameMaster.IsAnimatingEnvironmentEnabled);
 		singleEnemyAutoSelectSwitch.SetValueWithoutNotifier(GameMaster.SingleEnemyAutoSelect);
 		showXCostWarningSwitch.SetValueWithoutNotifier(GameMaster.ShowXCostEmptyUseWarning);
+		showShortcutSwitch.SetValueWithoutNotifier(GameMaster.ShowShortcut);
 		int hintLevel = (int)GameMaster.HintLevel;
 		if (hintLevel >= 0 && hintLevel < 3)
 		{
@@ -500,6 +507,16 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		GameMaster.ShowXCostEmptyUseWarning = isOn;
 	}
 
+	public void UI_ShowShortcut(bool isOn)
+	{
+		GameMaster.ShowShortcut = isOn;
+		HandCard[] array = UnityEngine.Object.FindObjectsOfType<HandCard>();
+		for (int i = 0; i < array.Length; i++)
+		{
+			array[i].ShowShortcut = isOn;
+		}
+	}
+
 	public void UI_ChangeHintLevel(int index)
 	{
 		GameMaster.HintLevel = (HintLevel)index;
@@ -621,6 +638,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		SimpleTooltipSource.CreateWithGeneralKey(animatingEnvironmentEnabledParent, "Setting.AnimatingEnvironment", "Setting.AnimatingEnvironmentDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(singleEnemyAutoSelectParent, "Setting.SingleEnemyAutoSelect", "Setting.SingleEnemyAutoSelectDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(showXCostWarningParent, "Setting.XCostWarning", "Setting.XCostWarningDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
+		SimpleTooltipSource.CreateWithGeneralKey(showShortcutParent, "Setting.ShowShortcut", "Setting.ShowShortcutDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		_canvasGroup = GetComponent<CanvasGroup>();
 	}
 

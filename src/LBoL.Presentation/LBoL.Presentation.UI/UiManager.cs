@@ -89,6 +89,8 @@ public sealed class UiManager : MonoBehaviour
 
 	private InputAction _showEnemyMoveOrder;
 
+	private static readonly Dictionary<int, string> ShortcutDict = new Dictionary<int, string>();
+
 	private readonly Stack<IInputActionHandler> _actionHandlerStack = new Stack<IInputActionHandler>();
 
 	private bool _isHidingUI;
@@ -169,15 +171,24 @@ public sealed class UiManager : MonoBehaviour
 			IInputActionHandler inputActionHandler = TryGetInputHandler(ctx);
 			if (inputActionHandler != null)
 			{
-				var (num3, num4) = ctx.ReadValue<Vector2>();
-				NavigateDirection dir = ((!(Math.Abs(num3) > Math.Abs(num4))) ? ((num4 > 0f) ? NavigateDirection.Up : NavigateDirection.Down) : ((!(num3 < 0f)) ? NavigateDirection.Right : NavigateDirection.Left));
+				var (num4, num5) = ctx.ReadValue<Vector2>();
+				NavigateDirection dir = ((!(Math.Abs(num4) > Math.Abs(num5))) ? ((num5 > 0f) ? NavigateDirection.Up : NavigateDirection.Down) : ((!(num4 < 0f)) ? NavigateDirection.Right : NavigateDirection.Left));
 				inputActionHandler.OnNavigate(dir);
 			}
 		};
 		_shortcutsMap = inputActions.FindActionMap("Shortcuts");
 		_shortcutsMap.Enable();
-		_selectNs = (from num in Enumerable.Range(1, 12)
-			select _shortcutsMap["Select" + num]).ToArray();
+		_selectNs = (from num2 in Enumerable.Range(1, 12)
+			select _shortcutsMap["Select" + num2]).ToArray();
+		for (int num = 0; num < 12; num++)
+		{
+			string text = Instance._selectNs[num].bindings.First().path;
+			if (text.StartsWith("<Keyboard>/"))
+			{
+				text = text.RemoveStart("<Keyboard>/");
+			}
+			ShortcutDict.Add(num, text);
+		}
 		_poolColor = new SortedDictionary<ManaColor, InputAction>();
 		foreach (ManaColor item in ManaColors.WUBRGCP)
 		{
@@ -345,6 +356,11 @@ public sealed class UiManager : MonoBehaviour
 				inputAction.RemoveBindingOverride(bindingIndex);
 			}
 		}
+	}
+
+	public static string GetShortcut(int index)
+	{
+		return ShortcutDict[index];
 	}
 
 	private IInputActionHandler TryGetInputHandler(InputAction.CallbackContext context, bool disableIfKeyboardDisabled = false)

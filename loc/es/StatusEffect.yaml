@@ -1,56 +1,52 @@
 Firepower:
   Name: Poder
-  Description: "Obtén {Level} puntos de |Poder|.\n(|Poder| aumenta el daño hecho con\
-    \ ataques.)"
+  Description: "Obtén {Level} de |Poder|.\n(|Poder| aumenta el daño hecho con ataques.)"
   Brief: "|Poder| aumentado.\n(|Poder| aumenta el daño hecho con ataques.)"
 TempFirepowerNegative:
-  Description: "Hasta el final del turno, pierde {Level} puntos de |Poder|.\n(|Poder|\
-    \ aumenta el daño hecho con ataques.)"
+  Description: "Hasta el final del turno, pierde {Level} de |Poder|.\n(|Poder| aumenta\
+    \ el daño hecho con ataques.)"
   Name: Reducción Temporal de Poder
   Brief: "|Poder| disminuido hasta el final del turno.\n(|Poder| aumenta el daño hecho\
     \ con ataques.)"
 FirepowerNegative:
   Name: Reducción de Poder
-  Description: "Pierde {Level} puntos de |Poder|.\n(|Poder| aumenta el daño hecho\
-    \ con ataques.)"
+  Description: "Pierde {Level} de |Poder|.\n(|Poder| aumenta el daño hecho con ataques.)"
   Brief: "|Poder| disminuido.\n(|Poder| aumenta el daño hecho con ataques.)"
 TempSpirit:
   Name: Espíritu Temporal
-  Description: "Hasta el final del turno, obtén {Level} puntos de |Espíritu|.\n(|Espíritu|\
+  Description: "Hasta el final del turno, obtén {Level} de |Espíritu|.\n(|Espíritu|\
     \ aumenta el |Bloqueo| y |Barrera| obtenidos al defender.)"
   Brief: "|Espíritu| aumentado hasta el final del turno.\n(|Espíritu| aumenta el |Bloqueo|\
     \ y |Barrera| obtenidos al defender.)"
 Spirit:
   Name: Espíritu
-  Description: "Obtén {Level} puntos de |Espíritu|.\n(|Espíritu| aumenta el |Bloqueo|\
-    \ y |Barrera| obtenidos al defender.)"
+  Description: "Obtén {Level} de |Espíritu|.\n(|Espíritu| aumenta el |Bloqueo| y |Barrera|\
+    \ obtenidos al defender.)"
   Brief: "|Espíritu| aumentado.\n(|Espíritu| aumenta el |Bloqueo| y |Barrera| obtenidos\
     \ al defender.)"
 TempSpiritNegative:
   Brief: "|Espíritu| disminuido hasta el final del turno.\n(|Espíritu| aumenta el\
     \ |Bloqueo| y |Barrera| obtenidos al defender.)"
   Name: Reducción Temporal de Espíritu
-  Description: "Hasta el final del turno, pierde {Level} puntos de |Espíritu|.\n(|Espíritu|\
+  Description: "Hasta el final del turno, pierde {Level} de |Espíritu|.\n(|Espíritu|\
     \ aumenta el |Bloqueo| y |Barrera| obtenidos al defender.)"
 SpiritNegative:
   Name: Reducción de Espíritu
-  Description: "Pierde {Level} puntos de |Espíritu|.\n(|Espíritu| aumenta el |Bloqueo|\
-    \ y |Barrera| obtenidos al defender.)"
+  Description: "Pierde {Level} de |Espíritu|.\n(|Espíritu| aumenta el |Bloqueo| y\
+    \ |Barrera| obtenidos al defender.)"
   Brief: "|Espíritu| disminuido.\n(|Espíritu| aumenta el |Bloqueo| y |Barrera| obtenidos\
     \ al defender.)"
 Fragil:
   Name: Frágil
-  Description: "{PlayerName} obtiene {Value}% menos de puntos de |Bloqueo| y |Barrera|\
-    \ a través de efectos de cartas {Duration:plural one='hasta el final del turno'\
-    \ other='durante los próximos % turnos'}."
-  Brief: '{PlayerName} obtiene {Value}% menos de puntos de |Bloqueo| y |Barrera| de
-    cartas.'
+  Description: "{PlayerName} obtiene {Value}% menos |Bloqueo| y |Barrera| a través\
+    \ de efectos de cartas {Duration:plural one='hasta el final del turno' other='durante\
+    \ los próximos % turnos'}."
+  Brief: '{PlayerName} obtiene {Value}% menos de |Bloqueo| y |Barrera| por cartas.'
 Weak:
   Name: Débil
-  Brief: Los ataques de {OwnerName} infligen {Value}% menos puntos de daño.
-  Description: Los ataques de {OwnerName} infligen {Value}% menos de puntos de daño
-    {Duration:plural one='hasta el final del turno' other='durante los próximos %
-    turnos'}.
+  Brief: Los ataques de {OwnerName} infligen {Value}% menos de daño.
+  Description: Los ataques de {OwnerName} infligen {Value}% menos de daño {Duration:plural
+    one='hasta el final del turno' other='durante los próximos % turnos'}.
 Vulnerable:
   Name: Vulnerable
   Brief: '{OwnerName} es dañado un {Value}% mas por ataques.'
@@ -58,17 +54,17 @@ Vulnerable:
     \ one='hasta el final del turno' other='durante los próximos % turnos'}."
 LockedOn:
   Name: Marcado
-  Description: "{OwnerName} es infligida {Level} mas puntos de daño por cada ataque.\n\
-    |Marcado| disminuye en 1 punto al inicio de cada turno."
-  Brief: "{OwnerName} es infligida mas puntos de daño por cada ataque.\n|Marcado|\
-    \ disminuye en 1 punto al inicio de cada turno."
+  Description: "{OwnerName} recibe {Level} de daño por cada ataque.\nPierde 1 |Marcado|\
+    \ al inicio de cada turno."
+  Brief: "{OwnerName} recibe mas daño por cada ataque.\nPierde 1 |Marcado| al inicio\
+    \ de cada turno."
 Graze:
   Name: Roce
-  Brief: "{OwnerName} es infligida 0 puntos de daño causado por ataques.\n|Roce| disminuye\
-    \ en 1 punto al inicio de cada turno, o al ser atacada."
-  Description: "{OwnerName} es infligida 0 puntos de daño {Level:plural one='del próximo\
-    \ ataque' other='de los próximos % ataques'}.\n|Roce| disminuye en 1 punto al\
-    \ inicio de cada turno, o al ser atacada."
+  Brief: "{OwnerName} recibe 0 de daño causado por ataques.\nPierde 1 |Roce| al inicio\
+    \ de cada turno, o al ser atacada."
+  Description: "{OwnerName} recibe 0 de daño {Level:plural one='del próximo ataque'\
+    \ other='de los próximos % ataques'}.\nPierde 1 |Roce| al inicio de cada turno,\
+    \ o al ser atacada."
 ExtraTurn:
   Name: Turno Extra
   Brief: Al terminar su turno, {OwnerName} obtiene otro turno.
@@ -76,26 +72,24 @@ ExtraTurn:
     \ extra'} al terminar su turno actual."
 LimitedDamage:
   Name: Liberador de articulos
-  Description: '{OwnerName} solo puede ser infligida {Limit} puntos de daño cada turno.
-    Todavía puede ser dañada {Count} puntos este turno.'
-  Brief: '{OwnerName} solo puede ser infligida una cierta cantidad de puntos de daño
-    cada turno.'
+  Description: '{OwnerName} solo puede recibir {Limit} de daño cada turno. Todavía
+    se le puede recibir {Count} daño este turno.'
+  Brief: '{OwnerName} solo puede ser infligida una cierta cantidad de daño cada turno.'
 Invincible:
   Name: Perfección
-  Description: "{OwnerName} no perderá mas de 1 punto de vida cada vez que pierda\
-    \ vida {Duration:plural one='hasta el final de su turno' other='durante los próximos\
-    \ % turnos'}."
-  Brief: '{OwnerName} no perderá mas de 1 punto de vida de una vez.'
+  Description: "{OwnerName} no perderá mas de 1 de vida cada vez que reciba daño {Duration:plural\
+    \ one='hasta el final de su turno' other='durante los próximos % turnos'}."
+  Brief: '{OwnerName} no perderá mas de 1 de vida cada vez.'
 TurnStartDontLoseBlock:
   Name: Bloqueo Conservado
-  Brief: '{OwnerName} no pierde puntos de |Bloqueo| al inicio de cada turno.'
-  Description: "{OwnerName} no pierde sus puntos de |Bloqueo| al inicio {Level:plural\
-    \ one='del próximo turno' other='de los próximos % turnos'}."
+  Brief: '{OwnerName} no pierde |Bloqueo| al inicio de cada turno.'
+  Description: "{OwnerName} no pierde |Bloqueo| al inicio {Level:plural one='del próximo\
+    \ turno' other='de los próximos % turnos'}."
 Amulet:
   Name: Amuleto
   Description: Niega {Level:plural one='el siguiente debuff' other='los siguientes
     % debuffs'}.
-  Brief: Niega debuffs causados.
+  Brief: Niega el siguiente debuff.
 AmuletForCard:
   Brief: Resiste las próximas cartas de estado que recibas (Las vas a |Exiliar|).
   Name: Exorcismo
@@ -104,11 +98,11 @@ AmuletForCard:
 Electric:
   Name: Descarga Estática
   Brief: Al ser dañada, inflige daño al atacante.
-  Description: Al ser dañada, inflige {level} puntos de daño al atacante.
+  Description: Al ser dañada, inflige {level} de daño al atacante.
 TempElectric:
   Name: Descarga Estática Temporal
-  Description: "Al ser dañada, inflige {level} puntos de daño al atacante.\nEste efecto\
-    \ es removido al inicio del próximo turno de {OwnerName}."
+  Description: "Al ser dañada, inflige {level} de daño al atacante.\nEste efecto es\
+    \ removido al inicio del próximo turno de {OwnerName}."
   Brief: "Al ser dañada, inflige daño al atacante.\nEste efecto es removido al inicio\
     \ del próximo turno de {OwnerName}."
 Reflect:
@@ -117,28 +111,25 @@ Reflect:
   Brief: Al ser dañada, inflige daño al atacante, y este efecto se remueve.
 NextAttackUp:
   Name: Ataque Aumentado
-  Description: La próxima carta de |Ataque| inflige {Level} puntos de daño más.
+  Description: La próxima carta de |Ataque| inflige {Level} mas de daño.
   Brief: La próxima carta de |Ataque| inflige un mayor daño.
 NextTurnLoseRandomMana:
   Name: Pérdida de Maná en Próximo Turno
-  Description: Al inicio del próximo turno de {OwnerName}, pierde {Level} puntos de
-    maná aleatorios.
-  Brief: Al inicio del próximo turno de {OwnerName}, pierde puntos de maná aleatorios.
+  Description: Al inicio del próximo turno de {OwnerName}, pierde {Level} de maná
+    aleatorio.
+  Brief: Al inicio del próximo turno de {OwnerName}, pierde maná aleatorio.
 NextTurnLoseHp:
   Name: Pérdida de Vida en Próximo Turno
-  Description: Al inicio del próximo turno de {OwnerName}, pierde {Level} puntos de
-    vida.
-  Brief: Al inicio del próximo turno de {OwnerName}, pierde puntos de vida.
+  Description: Al inicio del próximo turno de {OwnerName}, pierde {Level} de vida.
+  Brief: Al inicio del próximo turno de {OwnerName}, pierde de vida.
 NextTurnGainBlock:
-  Brief: Al inicio del próximo turno de {OwnerName}, obtén puntos de |Bloqueo|.
+  Brief: Al inicio del próximo turno de {OwnerName}, obtén |Bloqueo|.
   Name: Bloqueo en Próximo Turno
-  Description: Al inicio del próximo turno de {OwnerName}, obtén {Level} puntos de
-    |Bloqueo|.
+  Description: Al inicio del próximo turno de {OwnerName}, obtén {Level} de |Bloqueo|.
 NextTurnGainShield:
   Name: Barrera en Próximo Turno
-  Brief: Al inicio del próximo turno de {OwnerName}, obtén puntos de |Barrera|.
-  Description: Al inicio del próximo turno de {OwnerName}, obtén {Level} puntos de
-    |Barrera|.
+  Brief: Al inicio del próximo turno de {OwnerName}, obtén |Barrera|.
+  Description: Al inicio del próximo turno de {OwnerName}, obtén {Level} de |Barrera|.
 CantDrawThisTurn:
   Name: Negación de Saque
   Description: No puedes sacar cartas hasta el final del turno.
@@ -150,8 +141,8 @@ CantDrawNextTurn:
     obligatoria.
 TempFirepower:
   Name: Poder Temporal
-  Description: "Hasta el final del turno, obtén {Level} puntos de |Poder|.\n(|Poder|\
-    \ aumenta el daño hecho con ataques.)"
+  Description: "Hasta el final del turno, obtén {Level} de |Poder|.\n(|Poder| aumenta\
+    \ el daño hecho con ataques.)"
   Brief: "|Poder| aumentado hasta el final del turno.\n(|Poder| aumenta el daño hecho\
     \ con ataques.)"
 NoAttackDamageNextTurn:
@@ -165,50 +156,49 @@ NoAttackDamageThisTurn:
 TimeIsLimited:
   Name: Limite de Tiempo
   Description: Hasta el próximo turno del enemigo, las cartas necesitan {Mana} más
-    de maná para ser jugadas.
+    maná para ser jugadas.
   Brief: Hasta el próximo turno del enemigo, las cartas necesitan más maná para ser
     jugadas.
 GuangxueMicai:
-  Brief: '{OwnerName} es infligida la mitad de daño de ataques.'
+  Brief: '{OwnerName} recibe la mitad de daño de ataques.'
   Name: Camuflaje Óptico
-  Description: "{OwnerName} es infligida la mitad de daño de ataques {Duration:plural\
-    \ one='hasta el final del turno' other='por los próximos % turnos'}."
+  Description: "{OwnerName} recibe la mitad de daño de ataques {Duration:plural one='hasta\
+    \ el final del turno' other='por los próximos % turnos'}."
 DroneBlock:
   Name: Matriz Defensiva
-  Description: Al final del turno de {OwnerName}, obtén {Level} puntos de |Bloqueo|.
-  Brief: Al final del turno de {OwnerName}, obtén puntos de |Bloqueo|.
+  Description: Al final del turno de {OwnerName}, obtén {Level} de |Bloqueo|.
+  Brief: Al final del turno de {OwnerName}, obtén |Bloqueo|.
 MaoyuBlock:
   Name: Mullida
-  Description: '{OwnerName} obtiene {Level} puntos de |Bloqueo| al ser atacada.'
+  Description: '{OwnerName} obtiene {Level} de |Bloqueo| al ser atacada.'
 Servant:
   Name: Invocación
   Description: "Cuando el invocador es vencido, todas sus invocaciones son vencidas\
     \ también.\nNo desencadena efectos de muerte."
 DeathExplodeNotCount:
   Name: Balas Vengativas
-  Description: "Inflige {Level} puntos de daño a {PlayerName} cuando {OwnerName} es\
-    \ vencida.\nInflige el doble de daño si es detonado activamente."
+  Description: "Inflige {Level} de daño a {PlayerName} cuando {OwnerName} es vencida.\n\
+    Inflige el doble de daño si se detona."
 DeathExplodeCount:
   Name: Balas Vengativas
-  Description: "Inflige {Level} puntos de daño a {PlayerName} cuando {OwnerName} es\
-    \ vencida.\nDetonará después de {Count} {Count:plural one='turno' other='turnos'},\
-    \ infligiendo el doble de daño."
+  Description: "Inflige {Level} de daño a {PlayerName} cuando {OwnerName} es vencida.\n\
+    Detonará después de {Count} {Count:plural one='turno' other='turnos'}, infligiendo\
+    \ el doble de daño."
 DeathVulnerable:
   Name: Palidez Mortal
-  Description: Cuando {OwnerName} es vencida, {PlayerName} obtiene {Level} puntos
-    de |Vulnerable|.
+  Description: Cuando {OwnerName} es vencida, {PlayerName} obtiene {Level} de |Vulnerable|.
 Drowning:
   Name: Ahogo
-  Description: '{OwnerName} es infligida {Level} puntos de daño al final de cada turno.'
+  Description: '{OwnerName} recibe {Level} de daño al final de cada turno.'
   Brief: '{OwnerName} recibe daño al final de su turno.'
 LoveGirlDamageReduce:
   Name: Persistentes Remordimientos
   Description: Los sentimientos de {OwnerName} siguen siendo no correspondidos. Ella
-    es infligida {Rate}% menos puntos de daño.
+    recibe {Rate}% menos de daño.
 LoveGirlDamageIncrease:
   Name: Corazón Revoloteado
-  Description: Los sentimientos de {OwnerName} son correspondidos. Ella es infligida
-    {Rate}% más puntos de daño.
+  Description: Los sentimientos de {OwnerName} son correspondidos. Ella recibe {Rate}%
+    más de daño.
 PhoneBillSe:
   Name: Cuenta Telefónica
   Description: "{OwnerName} recolecta {Level} <sprite=\"Point\" name=\"Gold\"> por\
@@ -216,24 +206,23 @@ PhoneBillSe:
     > al ser vencida."
 AbsorbPower:
   Name: Orbe Rojo
-  Description: Al final del turno del {OwnerName}, obtiene {Level} puntos de |Poder|.
+  Description: Al final del turno del {OwnerName}, obtiene {Level} de |Poder|.
 AbsorbSpirit:
   Name: Orbe Azul
-  Description: Al final del turno de {OwnerName}, obtiene {Level} puntos de |Espíritu|.
+  Description: Al final del turno de {OwnerName}, obtiene {Level} de |Espíritu|.
 Lunatic:
   Name: Locura
-  Description: "Luz mágica brilla sobre todos. Llevando a la locura, las acciones\
-    \ de {OwnerName} se amplifican.\nGana {Mana} puntos de maná al inicio del turno\
-    \ de {PlayerName}."
+  Description: "Una luz mágica brilla sobre todos. Llevando a la locura, las acciones\
+    \ de {OwnerName} se amplifican.\nGana {Mana} de maná al inicio del turno de {PlayerName}."
 LunaticTorch:
   Name: Antorcha Lunática
   Description: "La antorcha de {OwnerName} brilla con una luz peculiar, todos los\
-    \ enemigos son llevados a la |Locura|.\nGana {Mana} puntos de mana al inicio del\
-    \ turno de {PlayerName}."
+    \ enemigos son llevados a la |Locura|.\nGana {Mana} de mana al inicio del turno\
+    \ de {PlayerName}."
 WindGirl:
   Name: Chica Diosa del Viento
-  Description: El |Roce| de {OwnerName} es reabastecido hasta {Level} puntos al final
-    de su turno.
+  Description: El |Roce| de {OwnerName} es reabastecido hasta {Level} al final de
+    su turno.
 Interview:
   Name: Entrevista en Curso
   Description: '{OwnerName} lleva a cabo entrevistas en el sitio con respecto al incidente.'
@@ -244,7 +233,7 @@ RinSummon:
 RinAura:
   Name: Fuego Abrasador
   Description: Espiritus Vengativos invocados por {OwnerName} infligen {Level} mas
-    puntos de daño con Balas Vengativas.
+    de daño con Balas Vengativas.
 Fengyin:
   Name: Sellada
   Description: "{PlayerName} no puede jugar cartas de ataque {Duration:plural one='hasta\
@@ -254,9 +243,8 @@ FirepowerIsJustice:
   Description: El |Poder| de {OwnerName} nunca será más bajo que el de {PlayerName}.
 PrivateSquare:
   Name: Encierro Plateado
-  Description: "Por cada {Limit} cartas jugadas, {OwnerName} inflige {Level} puntos\
-    \ de daño a {PlayerName}.\n{Count:plural one='% carta restante' other='% cartas\
-    \ restantes'}."
+  Description: "Por cada {Limit} cartas jugadas, {OwnerName} inflige {Level} de daño\
+    \ a {PlayerName}.\n{Count:plural one='% carta restante' other='% cartas restantes'}."
 TurnStartPurify:
   Name: Purificación Inminente
   Description: "Al inicio del próximo turno de {PlayerName}, se realiza una |Purificación|\
@@ -305,7 +293,7 @@ KokoroXi:
   Description: Al final del turno de {OwnerName}, invoca un Menreiki.
 KokoroNu:
   Name: Ira
-  Description: Al final del turno de {OwnerName}, todos los enemigos obtienen {Nivel}
+  Description: Al final del turno de {OwnerName}, todos los enemigos obtienen {Level}
     |Poder|.
 LongLight:
   Name: Trípode Brillante
@@ -334,7 +322,7 @@ EnemyEnergy:
     Se usa para desatar cartas mágicas.'
 FastAttack:
   Description: Después de jugar la primera carta de un turno, {OwnerName} inflige
-    {Nivel} de daño a {PlayerName}.
+    {Level} de daño a {PlayerName}.
   Name: Velocidad Pura
 PowerByDefense:
   Name: Escudo Inquebrantable
@@ -344,13 +332,13 @@ SijiZui:
   Name: Juicio de lo Correcto y lo Incorrecto
   ExtraDescription: 'Pecados de {PlayerName}: Promedio.'
   Description: 'Pecados de {PlayerName}: Menor.'
-  ExtraDescription2: 'Pecados de {PlayerName}: Mayor'
+  ExtraDescription2: 'Pecados de {PlayerName}: Mayor.'
 MirrorImage:
   Name: Imagen del Espejo
   Description: Un reflejo de {OwnerName}.
 Curiosity:
   Description: Cada vez que {PlayerName} juega una carta de habilidad, {OwnerName}
-    gana {Level} |Firepower|.
+    gana {Level} |Poder|.
   Name: ¡Soy Muy Curiosa!
 DoremyLevel:
   Description: Cuanto más profundo te adentres en el sueño, más fuertes se vuelven
@@ -358,7 +346,7 @@ DoremyLevel:
   Name: Nivel de Sueño
 Sleep:
   Name: Devoradora de Sueños
-  Description: "La |Barrera| de {OwnerName} se repone a {Nivel} al final de su turno.\n\
+  Description: "La |Barrera| de {OwnerName} se repone {level} al final de su turno.\n\
     Se despierta cuando recibe daño o después de {Count} turnos."
 DreamMaster:
   Name: Creadora de Sueños
@@ -371,3 +359,121 @@ ScarletDestiny:
   Description: "Después de jugar {Limit:plural one='% carta' other='% cartas'}, {OwnerName}\
     \ finaliza el turno de {PlayerName}.\n|d:({Count:plural one='% carta restante'\
     \ other='% cartas restantes'})|"
+JunkoPurify:
+  Name: Luz Purificadora
+  Description: Siempre que {PlayerName} juegue una carta, |Purifica| {Level}.
+JiangshenSe:
+  Name: Meditación Fiel
+  Brief: Cada vez que se agrega una carta durante el combate, se |Mejora|.
+  Description: Cada vez que se agrega una carta durante el combate, se |Mejora|.
+FreeFlySe:
+  Name: Vuelo Libre
+  Description: Al comienzo del turno de {PlayerName}, agrega {Level} {Mana}.
+  Brief: Al comienzo del turno de {PlayerName}, agrega {Level} {Mana}.
+SihunYuSe:
+  Description: Al final del turno de {OwnerName}, atrae enemigos aleatorios a la batalla.
+  Name: Pendiente Maligno
+QiannianShenqiSe:
+  Description: "{PlayerName} solo puede robar hasta {Limit} cartas en cada ronda.\n\
+    |d:(Count:plural one='% carta restante' other='% cartas restantes')|"
+  Name: Rompecabezas Piramidal
+SingleJiandaoSe:
+  Name: Espada de Tijera Gigante
+  Description: Siempre que {PlayerName} juegue una carta, recibe {Level} de daño.
+BoliDajiejieSe:
+  Name: Gran Barrera Hakurei
+  Description: Siempre que {OwnerName} tenga |Bloqueo|, gana esa cantidad de |Barrera|
+    en su lugar.
+  Brief: '|Bloqueo| de {OwnerName} se convierte en |Barrera|.'
+DoubleLianhuadieSe:
+  Name: Mariposa de Loto Dicromática
+  Description: Siempre que {PlayerName} gana |Bloqueo| o |Barrera|, inflige {Level}
+    de daño a un enemigo aleatorio.
+  Brief: Siempre que {PlayerName} gana |Bloqueo| o |Barrera|, inflige algo daño a
+    un enemigo aleatorio.
+DanceAroundLakeSe:
+  Name: Danza Junto al Lago
+  Brief: Siempre que una carta esté |Exiliada|, roba 1 o más cartas.
+  Description: Siempre que una carta esté |Exiliada|, roba {Level:plural one='% carta.'
+    other='% cartas.'}
+EvilTuiZhiSe:
+  Name: Exterminar el Mal
+  Description: "{Level:plural one='La siguiente carta' other='% Las siguientes cartas'}\
+    \ de ataque jugado {Level:plural one='inflige' other='infligen'} el doble de daño."
+  Brief: La siguiente 1 o más cartas de ataque jugadas en este turno infligen el doble
+    de daño.
+HolyGrailSe:
+  Description: Al comienzo del turno de {OwnerName}, {PlayerName} pierde todo lo que
+    no sea |Exhibiciones| |Brillantes| y |Mítico Raro|.
+  Name: Copa de Oro Sobredecorada
+MadokaBowSe:
+  Name: Arco que Dispara Luz
+  Description: Al final del turno de {OwnerName}, agrega {Level} cartas de estado
+    aleatorias a la pila de cartas.
+InfinityGemsSe:
+  Name: Guante con Gemas Incrustadas
+  Description: Al comienzo del turno de {OwnerName}, |Exilia| la mitad de todas las
+    cartas en combate, independientemente de dónde se encuentren.
+SakuraWandSe:
+  Name: Llave Alada
+  Description: '{OwnerName} ataca el doble de veces seguidas.'
+DragonBallSe:
+  Description: 'Al comienzo del turno de {OwnerName}, su |deseo| se concede: {PlayerName}
+    pierde el juego.'
+  Name: Bola Cristalina Estrellada
+ShendengSe:
+  Name: Lampara Oriental Larga
+  Description: Al final del turno de {OwnerName}, {PlayerName} gana aleatoriamente
+    {Level} |Débil|, |Frágil| o |Vulnerable|.
+TaijiLiangyiSe:
+  Description: Al comienzo del turno de {PlayerName}, si {Level:plural one='no hay'
+    other='hay menos de %'} |Orbe Yin-Yang| en la mano, agregue {Level:plural one='un
+    |Orbe Yin-Yang|' other='|Orbes Yin-Yang|'} a la mano{Level:plural one='.' other='
+    hasta que haya %.'}
+  Name: El Nacimiento del Yin-Yang
+  Brief: Al comienzo del turno de {PlayerName}, si hay menos |Orbes Yin-Yang| en la
+    mano, agrégalos a la mano hasta que haya tantos.
+ReimuShrineSe:
+  Description: Al comienzo del turno de {PlayerName}, gana {Level} de |Espíritu Temporal|.
+  Name: Feria del Templo Hakurei
+  Brief: Al comienzo del turno de {PlayerName}, gana |Espíritu Temporal|.
+ReimuFreeAttackSe:
+  Brief: Las siguientes cartas de ataque jugadas cuestan {Mana} para jugar.
+  Name: Fantasía Fugaz
+  Description: El coste de ataque de la siguiente {Level:plural one='carta' other='%
+    cartas'} de ataque es de coste {Mana}.
+MomentPowerSe:
+  Description: Siempre que {OwnerName} gana |Poder Temporal| o |Espíritu temporal|,
+    convierte {Level} de ellos en |Poder| o |Espíritu|, respectivamente.
+  Name: Grieta Dimensional Instantánea
+  Brief: Siempre que {OwnerName} gana |Poder Temporal| o |Espíritu Temporal|, convierte
+    parte de él en |Poder| o |Espíritu|, respectivamente.
+ReimuFestivalSe:
+  Name: Banquetes Sin Fin
+  Brief: Al comienzo del turno de {PlayerName}, gana |Poder Temporal|.
+  Description: Al comienzo del turno de {PlayerName}, gana {Level} de |Poder Temporal|.
+ReverseJiejieSe:
+  Description: Cada vez que {PlayerName} pierde un |Buff|, gana {Level} de |Barrera|.
+  Brief: Cada vez que {PlayerName} pierde un |Buff|, gana algo de |Barrera|.
+  Name: Limite Inverso
+SenluoJiejieSe:
+  Name: Frontera Agregada
+  Description: Al comienzo del próximo turno de {OwnerName}, detona toda su |Barrera|.
+  Brief: Al comienzo del próximo turno de {OwnerName}, detona toda su |Barrera|.
+YinyangXueyinSe:
+  Name: Runa Yin-Tang
+  Description: Después de jugar un |Orbe Yin-Yang|, gana {Level} de |Poder Temporal|
+    y |Espíritu Temporal|.
+  Brief: Después de jugar un |Orbe Yin-Yang|, gana algo de |Poder Temporal| y |Espíritu
+    Temporal|.
+BoliPhantomSe:
+  Name: Espectro Hakurei
+  Description: Siempre que una carta que no sea |Aguja Persuasiva| está |Exiliado|,
+    agregue {Level} |{Nivel:plural uno='Aguja Persuasiva' otro='Agujas Persuasivas'}|
+    a la mano con |costó temporal| {Mana}.
+  Brief: Siempre que una carta que no sea |Aguja Persuasiva| está |Exiliado|, añade
+    1 o más Agujas Persuasivas a la mano que |cuesta temporalmente| {Mana}.
+HuanxiangBlockSe:
+  Description: Cada vez que una carta es |Exiliada|, {PlayerName} gana {Level} de
+    |Bloqueo|.
+  Brief: Cada vez que una carta es |Exiliada|, {PlayerName} gana algo de |Bloqueo|.

@@ -32,6 +32,9 @@ public sealed class GameSettingsSaveData
 	[DefaultValue(true)]
 	public bool ShowXCostEmptyUseWarning = true;
 
+	[DefaultValue(true)]
+	public bool ShowShortcut;
+
 	[DefaultValue(HintLevel.Detailed)]
 	public HintLevel HintLevel;
 

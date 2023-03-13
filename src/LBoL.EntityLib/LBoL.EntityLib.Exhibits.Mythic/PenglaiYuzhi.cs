@@ -40,7 +40,7 @@ public sealed class PenglaiYuzhi : Exhibit
 
 	private void OnManaLosing(ManaEventArgs args)
 	{
-		if (args.Cause == ActionCause.TurnEnd)
+		if (args.Cause == ActionCause.TurnEnd && !args.Value.IsEmpty)
 		{
 			NotifyActivating();
 			args.CancelBy(this);

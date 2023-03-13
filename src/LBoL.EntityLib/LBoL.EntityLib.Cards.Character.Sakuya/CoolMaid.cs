@@ -14,5 +14,6 @@ public sealed class CoolMaid : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return new AddCardsToHandAction(Library.CreateCards<Knife>(Value1));
+		yield return new GainManaAction(Mana);
 	}
 }

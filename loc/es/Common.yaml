@@ -4,7 +4,7 @@ Game:
   PowerPoint: Energia
   Money: Dinero
   Card: Cartas
-  Exhibit: Exposiciones
+  Exhibit: Exhibiciones
   Level: Nivel
   Difficulty: Dificultad
   Deck: Biblioteca
@@ -39,18 +39,18 @@ Game:
   ManaAmountOrder: Cantidad de Maná
   ExileZone: Exilio
   EnemyTurn: Enemigo
-  Achievement: Logro
+  Achievement: Logros
 Explain:
   Title: Nota
   RollCard: "|Descubre Cartas a través de Recompensas de Carta|\n\n Solo puedes encontrar\
     \ ciertas cartas en Recompensas de Carta, si cumplen las siguientes características:\n\
     \ 1: El costo de maná de la carta puede ser pagado usando el maná del |maná base|.\n\
     \ 2: Si es una carta Única, solo puede ser encontrada si estas jugando como su\
-    \ personaje correspondiente, o si tienes una de sus |Exposiciones Brillantes|.\n\
+    \ personaje correspondiente, o si tienes una de sus |Exhibiciones Brillantes|.\n\
     \ 3: Cada uno de los colores de la carta esta presente en tu |maná base|. Maná\
     \ cromático no cuenta para esta regla.\n\n Por ejemplo, supongamos que estás jugando\
     \ como Reimu y obtienes |Grimorio Oscuro|, |Piedra Filosofal| y |Mazo Milagroso|\
-    \ como Exposiciones. |d:(Cambiaste tu Exposición Brillante con Eirin...)| \n El\
+    \ como Exhibiciones. |d:(Cambiaste tu Exhibicion Brillante con Eirin...)| \n El\
     \ |maná base| tendría <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\"\
     \ name=\"W\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"\
     R\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\"><sprite=\"\
@@ -62,14 +62,14 @@ Explain:
     \ y azul que cueste <sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"\
     B\">, dado que no hay <sprite=\"ManaSprite\" name=\"U\"> en el |maná base|, incluso\
     \ si pudieras pagar <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"\
-    P\"> para usarla.\n\n P.S.\n |Carta Blanca|, una |Exposición Brillante|, permite\
-    \ encontrar cartas de |p:cualquier color|.\n Cards with mana value 5 or greater\
-    \ and have a generic mana cost component |d:(<sprite=\"ManaSprite\" name=\"1\"\
-    >, <sprite=\"ManaSprite\" name=\"2\">, etc.)| can still be found even if there\
-    \ isn't enough mana in the |mana base| to play it. There are several ways to reduce\
-    \ the mana cost of these cards."
+    P\"> para usarla.\n\n P.S.\n |Carta Blanca|, una |Exhibición Brillante|, permite\
+    \ encontrar cartas de |p:cualquier color|.\nCartas con un valor de maná de 5 o\
+    \ más y tienen un componente de coste de maná genérico |d:(<sprite=\"ManaSprite\"\
+    \ name=\"1\">, <sprite=\"ManaSprite\" name=\"2\">, etc.)| todavía se puede encontrar\
+    \ incluso si no hay suficiente maná en el |base de maná| para jugarlo Hay varias\
+    \ formas de reducir el coste de maná de estas cartas."
   LoseShinning: Siempre puedes encontrar cartas exclusivas del personaje con el que
-    estás jugando, incluso si pierde su |Exposición Inicial|.
+    estás jugando, incluso si pierde su |Exhibición Inicial|.
   RemiliaMeet: "1. Reemplace las tarjetas con el mismo costo.\n2. Mantenga las carta\
     \ mejorada cuando la reemplaces."
   ShinmyoumaruForge: Las cartas de ataque se reemplazan con cartas de ataque y las
@@ -230,7 +230,7 @@ StartGame:
   FreeDescription: "Resuelve el incidente con tu personaje favorito\nSe elimina la\
     \ mayor parte del diálogo de la historia.\nTodos los \"Encuentros Amistosos\"\
     \ están presentes"
-  PuzzleHint: "Acepte solicitudes adicionales para aumentar puntos azules y su experiencia\
+  PuzzleHint: "Acepta solicitudes adicionales para aumentar puntos azules y experiencia\
     \ de investigación.\nDesbloqueado después de alcanzar el nivel 4."
   LockPuzzle: Desbloqueado en el nivel {0} de investigación.
   NoClearHind: Los logros están deshabilitados cuando se usan semillas o la Caja de
@@ -424,7 +424,7 @@ Rarity:
   Shining: Brillante
   Uncommon: Poco Común
   Rare: Raro
-  Mythic: Raro Mítico
+  Mythic: Mítico Raro
 Tooltip:
   Stage:
     Description: Derrota al jefe al final de cada mapa para completar el acto.
@@ -494,7 +494,7 @@ Tooltip:
     Black: Negro
     MultiColor: Multicolor
     Neutral: Neutral
-    Character: Único
+    Character: ' Único'
     White: Blanco
   UsTitle: '{1}'
   DiscardZone:
@@ -505,13 +505,13 @@ Tooltip:
   DetailedHint:
     Description: "Mostrar todas las sugerencias.\nEste es el primer juego de creación\
       \ de mazos que he jugado..."
-    Name: Sugerencias detalladas
+    Name: Sugerencia detallada
   DontShowHint:
     Name: Sin Sugerencias
     Description: "No muestres ninguna sugerencia.\nHe jugado Touhou: Lost Branch of\
       \ Legend antes."
   BriefHint:
-    Name: Sugerencias cortas
+    Name: Sugerencia corta
     Description: "Solo se mostrarán sugerencias relevantes para la mecánica única\
       \ de este juego.\nHe jugado juegos similares, como Slay the Spire."
   BaseMana:
@@ -647,11 +647,11 @@ StatusEffectType:
 ManaSelect:
   Title: Selecciona un tipo de mana
 BattleHint:
-  DontShow: Mostrar no sugerencias
+  DontShow: No mostrar sugerencia
   Prev: Atrás
   Next: Siguiente
-  Detailed: Mostrar sugerencias detalladas
-  Brief: Mostrar sugerencias cortas
+  Detailed: Mostrar sugerencia detallada
+  Brief: Mostrar sugerencia corta
   Intro: "¡Bienvenidos a la Exposición de la Capital Lunar! ¡Haz tu mejor esfuerzo\
     \ para encontrar la legendaria rama perdida!\nSi ya has jugado a otros juegos\
     \ de construcción de mazos, puedes elegir |Sugerencias cortas| para mostrar solo\
@@ -670,10 +670,10 @@ BattleHint:
     \ cuesta maná. El coste de maná de la carta se muestra en la esquina superior\
     \ derecha.\nHay 7 tipos de maná base: maná de color <sprite=\"ManaSprite\" name=\"\
     W\"><sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"\
-    \ ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"G\">, maná incoloro <sprite=\"\
+    ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"G\">, maná incoloro <sprite=\"\
     ManaSprite\" name=\"C\"> y <sprite=\"ManaSprite\" name=\"P\"> que pueden rellenar\
     \ cualquier requisito de coste de maná.\nLos costes genéricos como <sprite=\"\
-    ManaSprite\" name=\"2\"> con cualquier par de maná."
+    ManaSprite\" name=\"2\"> se usan cualquier par de maná."
   ManaPanel: "El panel de maná muestra cuánto maná queda.\nHaz clic izquierdo en un\
     \ símbolo de maná para \"flotarlo\". El maná flotante se gastará antes que el\
     \ resto del maná.\nHaz clic con el botón derecho en un símbolo de maná para hacer\

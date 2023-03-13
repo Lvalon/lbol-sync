@@ -372,6 +372,20 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		}
 	}
 
+	public static bool ShowShortcut
+	{
+		get
+		{
+			return Singleton<GameMaster>.Instance.TryGetGameSettings()?.ShowShortcut ?? false;
+		}
+		set
+		{
+			GameSettingsSaveData gameSettingsSaveData = Singleton<GameMaster>.Instance.TryGetGameSettings();
+			gameSettingsSaveData.ShowShortcut = value;
+			Singleton<GameMaster>.Instance.TriggerSettingsChanged(gameSettingsSaveData);
+		}
+	}
+
 	public static HintLevel HintLevel
 	{
 		get

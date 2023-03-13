@@ -352,8 +352,6 @@ WhiteLaser:
   Description: "Inflige {Damage} dégât{Damage:plural one='' other='s'}.\nGagnez {Shield}\
     \ |Barrière{Shield:plural one='' other='s'}|. Ce gain de |Barrière| est affecté\
     \ par la |Saturation|."
-  FlavorText: "\"Un moine doit abandonner tout bien matériel ; c'est facile, ce n'est\
-    \ pas à moi de toute façon.\""
 BlazingStar:
   Name: Étoile Flamboyante
   Description: "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|. {PlayerName}\
@@ -1765,7 +1763,7 @@ Shengyan:
   Description: "Inflige {Damage} dégât{Damage:plural one='' other='s'}.\n|Extermination|\
     \ : Gagnez {Value1} point{Value1:plural one='' other='s'} de vie maximum."
 ModuoluoFire:
-  Name: Feu d'Ena
+  Name: Flammes d'Ena
   Description: Chaque fois que <sprite="ManaSprite" name="P"> est dépensé, inflige
     {Value1} dégât{Value1:plural one='' other='s'} à chaque ennemi.
 MedicineGarden:
@@ -2129,32 +2127,39 @@ SunnyDefense:
     \ un bouclier égal à la |Réflexion| que {PlayerName} possède.\nAjoutez une |Réfraction\
     \ de Sunny| à votre main."
 FairySupportLily:
-  Description: '|Soutien Fée| : gagnez {Mana}.'
+  Description: '|Au début du tour| : Gagnez {Mana}.
+
+    |Quand exilée| : Gagnez {ExileMana}.'
   Name: Primevère de Lily White
 FairySupportSunny:
-  Description: '|Exilé| : inflige {Value1} dégât{Value1:plural one='''' other=''s''}
-    à l''ennemi avec la santé la plus élevée.
+  Description: '|Lorsque retenue| : dégâts augmentés de {Value2} point{Value2:plural
+    one='''' other=''s''}.
 
-    |Soutien Fée| : augmente de {Value2} les dégâts.'
+    |Quand exilée| : infligez {Value1} dégât{Value1:plural one='''' other=''s''} à
+    l''ennemi avec la santé la plus élevée.'
   Name: Réfraction de Sunny
 FairySupportLuna:
   Name: Tranquillité de Luna
-  Description: "|Soutien Fée| : gagnez {Value1} |Amulette{Value1:plural one='' other='s'}|\
-    \ et gagnez {Value2} |Réflexion{Value2:plural one='' other='s'}| pour chaque |Amulette|."
+  Description: "|Lorsque retenue| : Gagnez {Value1} |Esquive{Value1:plural one=''\
+    \ other='s'}|.\n|Quand exilée| : Gagnez {Value2} |Barrière{Value2:plural one=''\
+    \ other='s'}|."
 FairySupportStar:
   Name: Détection par les Étoiles
-  Description: '|Soutien Fée| : applique aléatoirement aux ennemis {Value1} |Faible{Value1:plural
-    one='''' other=''s''}|, {Value1} |Vulnérable{Value1:plural one='''' other=''s''}|,
-    et {Value2} |Verrouillé{Value2:plural one='''' other=''s''}|.'
+  Description: '|Au début du tour| : Appliquez {Value1} |Perte{Value1:plural one=''''
+    other=''s''} de Puissance Temporaire| à tous les ennemis.
+
+    |Quand exilée| : Appliquez {Value2} |Verrouillé{Value2:plural one='''' other=''s''}|
+    à un ennemi aléatoire.'
 FairySupportLarva:
   Name: Ailes de Larva
   Description: "|Lorsque retenue| : Gagnez {Value1} |Bouclier{Value1:plural one=''\
-    \ other='s'}|.\n|Quand Exilé| : Gagnez {Value2} |Bouclier{Value2:plural one=''\
+    \ other='s'}|.\n|Quand exilée| : Gagnez {Value2} |Bouclier{Value2:plural one=''\
     \ other='s'}|."
 FairySupportDaiyo:
   Name: Assistance de Daiyousei
-  Description: "|Soutien Fée| : ajoute {Value1} dégâts supplémentaires aux dégâts\
-    \ de votre prochaine carte d'attaque.\n(Non écrit, variante de Lightning Ball)"
+  Description: "|Lorsque retenue| : Gagnez {Value1} |Synergie{Value1:plural one=''\
+    \ other='s'}|.\n|Quand exilée| : Gagnez {Value2} |Synergie{Value2:plural one=''\
+    \ other='s'}|."
 ReimuFestival:
   Description: "{PlayerName} gagne {Value1} point{Value1:plural one='' other='s'}\
     \ de |Puissance Temporaire| au début de son tour."
@@ -2345,3 +2350,56 @@ PisiSkill:
   Description: "Piochez {Value1} carte{Value1:plural one='' other='s'}.\nJusqu'à la\
     \ fin du tour, chaque fois que vous gagnez du |Bouclier|, infligez à la place\
     \ {Value2} fois cette valeur en dégâts à un ennemi aléatoire."
+FairySupportClownpiece:
+  Name: Folie de Clownpiece
+  Description: "|En main| : dégâts d'attaque augmentés de {Value1} points.\n|Quand\
+    \ exilée| : Gagnez {Value1} |Puissance{Value1:plural one='' other='s'}|."
+PrismriverWhite:
+  Name: Solo de Trompette
+  Description: "Gagnez {Mana}.\nPiochez {Value1:plural one='% carte' other='% cartes'}.\n\
+    Ajoutez {Light} |{Light:plural one='Lumière Solaire Réfractée' other='Lumières\
+    \ Solaires Réfractées'}| à la pile de défausse."
+  ExtraDescription1: "Gagnez {Mana}.\nPiochez {Value1:plural one='% carte' other='%\
+    \ cartes'}.\nAjoutez {Light} |{Light:plural one='Lumière Solaire Réfractée' other='Lumières\
+    \ Solaires Réfractées'}| à la pile de défausse.\n|d:Début : Gagnez {Value2} <sprite=\"\
+    Point\" name=\"Power\">.|"
+  UpgradedDescription: "Gagnez {Mana}.\nPiochez {Value1:plural one='% carte' other='%\
+    \ cartes'}.\nAjoutez {Light} |{Light:plural one='Lumière Solaire Réfractée' other='Lumières\
+    \ Solaires Réfractées'}| à la pile de défausse.\n|Début| : Gagnez {Value2} <sprite=\"\
+    Point\" name=\"Power\">."
+PrismriverBlack:
+  Name: Solo de Violon
+  Description: "Gagnez {Mana}.\nPiochez {Value1:plural one='% carte' other='% cartes'}.\n\
+    Ajoutez {Light} |Clair{Light:plural one='' other='s'} de Lune Calme|' à la pile\
+    \ de défausse."
+  ExtraDescription1: "Gagnez {Mana}.\nPiochez {Value1:plural one='% carte' other='%\
+    \ cartes'}.\nAjoutez {Light} |Clair{Light:plural one='' other='s'} de Lune Calme|'\
+    \ à la pile de défausse.\n|d:Début : Gagnez {Value2} <sprite=\"Point\" name=\"\
+    Power\">.|"
+  UpgradedDescription: "Gagnez {Mana}.\nPiochez {Value1:plural one='% carte' other='%\
+    \ cartes'}.\nAjoutez {Light} |Clair{Light:plural one='' other='s'} de Lune Calme|'\
+    \ à la pile de défausse.\n|Début| : Gagnez {Value2} <sprite=\"Point\" name=\"\
+    Power\">."
+PrismriverRed:
+  Name: Solo de Claviériste
+  Description: "Gagnez {Mana}.\nPiochez {Value1:plural one='% carte' other='% cartes'}.\n\
+    Ajoutez {Light} |{Light:plural one='Lumière des Étoiles Glamour' other='Lumières\
+    \ des Étoiles Glamours'}|' à la pile de défausse."
+  UpgradedDescription: "Gagnez {Mana}.\nPiochez {Value1:plural one='% carte' other='%\
+    \ cartes'}.\nAjoutez {Light} |{Light:plural one='Lumière des Étoiles Glamour'\
+    \ other='Lumières des Étoiles Glamours'}|' à la pile de défausse.\n|Début| : Gagnez\
+    \ {Value2} <sprite=\"Point\" name=\"Power\">."
+  ExtraDescription1: "Gagnez {Mana}.\nPiochez {Value1:plural one='% carte' other='%\
+    \ cartes'}.\nAjoutez {Light} |{Light:plural one='Lumière des Étoiles Glamour'\
+    \ other='Lumières des Étoiles Glamours'}|' à la pile de défausse.\n|d:Début :\
+    \ Gagnez {Value2} <sprite=\"Point\" name=\"Power\">.|"
+PrismriverAll:
+  Name: Concert funèbre "Concerto prismatique"
+  Description: "Gagnez {Mana}.\nConvertissez tout le mana que {PlayerName} gagne ce\
+    \ combat en <sprite=\"ManaSprite\" name=\"P\">.\nAjoutez une |Lumière Solaire\
+    \ Réfractée|, un |Clair de Lune Calme| et une |Lumière des Étoiles Glamour| à\
+    \ la pile de défausse."
+  UpgradedDescription: "Gagnez {Mana}.\nConvertissez tout le mana que {PlayerName}\
+    \ gagne ce combat en <sprite=\"ManaSprite\" name=\"P\">.\nAjoutez une |Lumière\
+    \ Solaire Réfractée|, un |Clair de Lune Calme| et une |Lumière des Étoiles Glamour|\
+    \ à la pile de défausse."

@@ -1259,9 +1259,12 @@ public class CardUi : MonoBehaviour
 
 	public void RefreshAll()
 	{
-		foreach (HandCard handWidget in _handWidgets)
+		foreach (var item3 in _handWidgets.WithIndices())
 		{
-			handWidget.RefreshStatus();
+			int item = item3.index;
+			HandCard item2 = item3.elem;
+			item2.HandIndex = item;
+			item2.RefreshStatus();
 		}
 		RefreshAllCardsEdge();
 	}

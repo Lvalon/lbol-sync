@@ -60,6 +60,7 @@ public sealed class SihunYuSe : StatusEffect
 		_twoPoolStrong.Shuffle(GameRun.FinalBossRng);
 		_onePoolStrong.Shuffle(GameRun.FinalBossRng);
 		ReactOwnerEvent(Owner.TurnEnded, OnOwnerTurnEnded);
+		React(PerformAction.Sfx("GuirenItem"));
 		React(PerformAction.EffectMessage(unit, "SeijaExhibitManager", "AddExhibit", this));
 	}
 
