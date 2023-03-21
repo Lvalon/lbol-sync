@@ -14,6 +14,7 @@ Shenyuzha:
 YinyangCard:
   Name: 陰陽玉
   Description: "{Damage}のダメージを与える\n{Block}|ブロック|を得る"
+  FlavorText: 玉造魅須丸のアフターサービス
 ShengtianKick:
   Name: 昇天脚
   Description: "カードを{Value1}枚引く\n|臨時火力|{Value2}を得る"
@@ -30,6 +31,7 @@ LingfuHuti:
   Name: 護身の霊符
   Description: "{Block}|ブロック|を得る\n|神域札|を1枚手札に加える"
   UpgradedDescription: "{Shield}|バリア|を得る\n|神域札| を1枚手札に加える"
+  FlavorText: シールドを付与してターンを終える
 Jinfuzhen:
   Name: 緊縛陣
   Description: "{Damage}のダメージを与える\n{PlayerName}に|バリア|がある時、|脆弱化|{Value1}を与える"
@@ -64,6 +66,7 @@ YaoguaiBuster:
 Fengmozhen:
   Name: 封魔針
   Description: '{Damage}のダメージを与える'
+  FlavorText: わちき製の小傘
 Fengmozhen4:
   Name: 封魔陣
   Description: 敵全体に{Damage}のダメージを与える
@@ -209,7 +212,7 @@ CraftPotion:
   UpgradedDescription: "|不安定なポーション|を{Value1}枚山札に加える\nカードを{Value2}枚引く"
 RedLaser:
   Name: バーニングレーザー
-  Description: "{Damage}のダメージを与える\n|オーバーロード{Value2}：|ダメージを2回与える"
+  Description: "{Damage}のダメージを与える\n|オーバードライブ{Value2}|：ダメージを2回与える"
 SatelliteIllusion:
   Name: サテライトイリュージョン
   Description: "{Damage}のダメージを与える\n|星占い|を{Value1}枚手札に加える"
@@ -256,3 +259,107 @@ MarisaSteal:
   Description: "|幻虹|を1枚手札に加える\n次の自分のターン開始時、ランダムな魔力を{1}失う"
 RainbowStar:
   Name: レインボースターインパクト
+  Description: "{Damage}のダメージを与える\n|<sprite=\"ManaSprite\" name=\"P\">|につき、ダメージが{Value1}増加\n\
+    |<sprite=\"ManaSprite\" name=\"P\">|につき、{Value2}<sprite=\"Point\" name=\"Power\"\
+    >を得る"
+ReimuShrine:
+  Name: 博麗縁日
+  Description: ターン開始時に{PlayerName}が|臨時霊力|{Value1}を得る
+ReimuFreeAttack:
+  Description: "{Block}を得る\n次の{Value1}つの攻撃カードのコストを{Mana}にする"
+  Name: 幻想一重
+SuikaOut:
+  Name: 厄祓い
+  Description: "加護手札を1枚|廃棄|する\n|庇護|{Value}を得る"
+ReimuDrink:
+  Name: 御神酒
+  Description: "HP{Value1}回復\n|ちょい飲み|を{Value2}枚手札に加える"
+  UpgradedDescription: "HP{Value1}回復\n|臨時火力|{Value1}を得る\n|ちょい飲み|を{Value2}枚手札に加える"
+ShibaiChanwu:
+  Name: 失敗の産物
+  Description: "|不安定なポーション|を{Value1}枚山札に加える\n|シャドウ|を{Value2}枚手札に加える"
+ShinningPotion:
+  Name: ヤコウタケ
+  Description: "{Block}ブロックを得る\n|不安定なポーション|を1枚山札に加える\n|オーバードライブ{Value2}|：2枚を加える"
+AccuracyLaser:
+  Name: ダイレクティドレイザー
+  Description: "{Damage}のダメージを{Value1}回与える\nこのカードが|保留|されるたびに、戦闘終了までコストを{Mana}減らす"
+CollectionDefense:
+  NonbattleDescription: 山札にあるカードの数だけ|ブロック|を得る
+  UpgradedNonbattleDescription: 山札にあるカードの数だけ|バリア|を得る
+  Name: 大きすぎて潰せない
+  Description: 山札にあるカードの数だけ|ブロック|を得る（ブロック{Block}）
+  UpgradedDescription: 山札にあるカードの数だけ|バリア|を得る（バリア{Shield}）
+MarisaEat:
+  Name: ドカ食い
+  Description: "|専念|{Value1}を得る\n|初見|：HP{Value2}回復"
+  ExtraDescription1: "|専念|{Value1}を得る\n|d:初見|：HP{Value2}回復"
+BurstDraw:
+  Description: '|バースト|発生時、カードを{Value1}枚引く'
+  Name: スピードバトル
+PoisonPotion:
+  Description: "|毒|{Value1}を敵に与える効果を|不安定なポーション|に追加する\n|不安定なポーション|を{Value2}枚山札に加える"
+  Name: 魔女の大釜
+LearnAstrology:
+  Description: '{PlayerName}のターン開始時、手札に|星占い|がない場合、|星占い|1枚を手札に加える'
+  Name: 天文研修
+StarFantasy:
+  Name: スターダストレヴァリエ
+  Description: "{Damage}のダメージを与える\nこのカードが|保留|されるたびに、戦闘終了までダメージ{Value1}増加"
+ScryBlock:
+  Description: '|星見|をするたび、{PlayerName}が{Value1}|ブロック|を得る'
+  Name: 権謀術数
+PotionJungle:
+  Name: 蛍光の森
+  Description: '{PlayerName}のターン終了時、|不安定なポーション|を{Value1}枚捨て札に加える'
+Yinhe:
+  Name: 銀河
+  Description: "{Block}ブロックを得る\nこのカードが|保留|されるたびに、戦闘終了まで|ブロック|{Value1}増加"
+StarSky:
+  Name: ブライトスターリースカイ
+  Description: '|チャージ|{Value1}を得る'
+StarShower:
+  Name: スターダスト・シャワー
+  Description: "{Block}|ブロック|を得る\n{PlayerName}が|チャージ|を持っていない場合、|チャージ|{Value2}を得る\n\
+    そうでない場合|チャージ|{Value1}を得る"
+FireUpBagualu:
+  Description: "|チャージ|{Value1}を得る\n|火力|{Value2}を得る\n火力増加効果は|バースト|の影響を受ける"
+  Name: イグニッション
+ThrowBigStar:
+  Description: "敵全体に{Damage}のダメージを与える\n|オーバードライブ{Value2}|：ダメージを2回与える"
+  Name: レッドドワーフ・エクスプロージョン
+ShootMoon:
+  Name: シュート・ザ・ムーン
+  Description: "{Damage}のダメージを与える\n|オーバードライブ{Value2}|：|グレイズ|{Value1}を得る"
+EventHorizon:
+  Description: "|バースト|状態になる\n次の{PlayerName}のターン、{PlayerName}に即死ダメージを与える"
+  UpgradedDescription: "|バースト|状態になる\n|臨時火力|{Value1}を得る\n次の{PlayerName}のターン、{PlayerName}に即死ダメージを与える"
+  Name: イベント・ホライゾン
+  FlavorText: ブラックホールの重力など「天衣無縫」の前ではないに等しい。
+RunAway:
+  UpgradedDescription: "手札をすべて捨て、捨てたカードのコストを|臨時に|{Mana}減らす\n|グレイズ|{Value1}を得る\nカードを{Value2}枚引く"
+  Name: やり逃げ
+  Description: "手札をすべて捨て、捨てたカードのコストを|臨時に|{Mana}減らす\n|グレイズ|{Value1}を得る"
+PotionDefense:
+  Description: "{Block}|ブロック|を得る\nこのターン、|不安定なポーション|の効果が発動するたびに、{Value1}|バリア|を得る"
+  Name: 伴星飛行
+MixAndShake:
+  Name: 花火のポーション
+  Description: "敵全体に{Damage}のダメージを与える\n山札と捨て札にある|不安定なポーション|1枚につき、ダメージ{Value1}増加"
+WizardStudy:
+  Name: マジックコンバーター
+  Description: "|火力|{Value1}を得る\n|霊力|{Value1}を得る\nターンの最初にプレイするカードのコストを{Mana}増加"
+ExilePotion:
+  Name: リサイクル
+  Description: "手札からカードを{Value1}枚まで選び|廃棄|する\n|廃棄|した枚数分だけ|不安定なポーション|を捨て札に加える"
+  UpgradedDescription: "手札、山札、または捨て札からカードを{Value1}枚まで選び、|廃棄|する\n|廃棄|した枚数分だけ|不安定なポーション|を捨て札に加える"
+UpgradePotion:
+  Name: ポーションの精錬
+  Description: "|不安定なポーション|を{Value2}枚山札に加える\n|不安定なポーション|のベースダメージを{Value1}増加"
+  UpgradedDescription: "|不安定なポーション|を{Value2}枚山札に加える\n|不安定なポーション|のベースダメージを{Value1}増加\n\
+    {PlayerName}のターン終了時、山札と捨て札にある|不安定なポーション|のダメージを{Value1}増加"
+RedGiantStar:
+  Name: レッドジャイアント・ノヴァ
+OpenUniverse:
+  Name: 宇宙の開放
+  Description: "山札から1枚のカードを選び、この戦闘から除外する\nそのカードを2枚コピーし、|廃棄|を与え、|臨時コスト|を{Mana}にする"

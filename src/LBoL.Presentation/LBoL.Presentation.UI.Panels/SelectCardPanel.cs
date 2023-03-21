@@ -16,7 +16,7 @@ using UnityEngine.UI;
 
 namespace LBoL.Presentation.UI.Panels;
 
-public class SelectCardPanel : UiPanel<SelectCardPayload>
+public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 {
 	[SerializeField]
 	private RectTransform cardParent;
@@ -174,6 +174,12 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>
 			_selectCardWidgets.Add(selectCardWidget);
 		}
 		cardParent.anchoredPosition = Vector2.zero;
+		UiManager.PushActionHandler(this);
+	}
+
+	protected override void OnHiding()
+	{
+		UiManager.PopActionHandler(this);
 	}
 
 	protected override void OnHided()

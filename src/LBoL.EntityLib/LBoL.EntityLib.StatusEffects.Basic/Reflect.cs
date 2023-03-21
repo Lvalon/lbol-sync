@@ -12,7 +12,7 @@ namespace LBoL.EntityLib.StatusEffects.Basic;
 [UsedImplicitly]
 public sealed class Reflect : StatusEffect
 {
-	public string Gun { get; set; } = "Empty";
+	public string Gun { get; set; } = "Instant";
 
 	protected override void OnAdded(Unit unit)
 	{

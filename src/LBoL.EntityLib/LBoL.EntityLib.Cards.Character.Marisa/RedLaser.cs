@@ -12,13 +12,21 @@ public sealed class RedLaser : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		if (Overdrive(Value2))
+		if (IsUpgraded)
 		{
-			yield return OverdriveAction(Value2);
-			CardGuns = new Guns(new string[2] { GunName, GunName });
+			CardGuns = new Guns(GunName, Value1);
 			foreach (GunPair gunPair in CardGuns.GunPairs)
 			{
 				yield return AttackAction(selector, gunPair);
+			}
+		}
+		else if (Overdrive(Value2))
+		{
+			yield return OverdriveAction(Value2);
+			CardGuns = new Guns(GunName, Value1);
+			foreach (GunPair gunPair2 in CardGuns.GunPairs)
+			{
+				yield return AttackAction(selector, gunPair2);
 			}
 		}
 		else

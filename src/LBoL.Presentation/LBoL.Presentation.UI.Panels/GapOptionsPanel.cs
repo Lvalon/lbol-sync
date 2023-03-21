@@ -53,6 +53,8 @@ public class GapOptionsPanel : UiPanel<GapStation>
 
 	private bool _selected;
 
+	private bool _optionActive;
+
 	public override PanelLayer Layer => PanelLayer.Bottom;
 
 	public override void OnLocaleChanged()
@@ -72,6 +74,7 @@ public class GapOptionsPanel : UiPanel<GapStation>
 		GapStation = gapStation;
 		header.text = _headerInitial;
 		HeaderChanged = false;
+		_optionActive = true;
 		List<GapOption> list = GapStation.GapOptions.ToList();
 		Vector3 vector = new Vector3(optionPadding.x + (float)(list.Count * 10), optionPadding.y);
 		bool flag = list.Count > 4;
@@ -138,33 +141,36 @@ public class GapOptionsPanel : UiPanel<GapStation>
 
 	public void OptionClicked(GapOption option)
 	{
-		switch (option.Type)
+		if (_optionActive)
 		{
-		case GapOptionType.DrinkTea:
-			DrinkTea(option);
-			break;
-		case GapOptionType.UpgradeCard:
-			UpgradeCard();
-			break;
-		case GapOptionType.FindExhibit:
-			FindExhibit();
-			break;
-		case GapOptionType.GetMoney:
-			GetMoney();
-			break;
-		case GapOptionType.RemoveCard:
-			RemoveCard();
-			break;
-		case GapOptionType.GetRareCard:
-			GetRareCard();
-			break;
-		case GapOptionType.UpgradeBaota:
-			UpgradeBaota();
-			break;
-		default:
-			Debug.LogWarning("Option " + option.Name + " doesn't work now!");
-			SelectedAndHide();
-			break;
+			switch (option.Type)
+			{
+			case GapOptionType.DrinkTea:
+				DrinkTea(option);
+				break;
+			case GapOptionType.UpgradeCard:
+				UpgradeCard();
+				break;
+			case GapOptionType.FindExhibit:
+				FindExhibit();
+				break;
+			case GapOptionType.GetMoney:
+				GetMoney();
+				break;
+			case GapOptionType.RemoveCard:
+				RemoveCard();
+				break;
+			case GapOptionType.GetRareCard:
+				GetRareCard();
+				break;
+			case GapOptionType.UpgradeBaota:
+				UpgradeBaota();
+				break;
+			default:
+				Debug.LogWarning("Option " + option.Name + " doesn't work now!");
+				SelectedAndHide();
+				break;
+			}
 		}
 	}
 
@@ -206,6 +212,7 @@ public class GapOptionsPanel : UiPanel<GapStation>
 
 	private IEnumerator CoFindExhibit()
 	{
+		_optionActive = false;
 		yield return GapStation.FindExhibitRunner();
 		SelectedAndHide();
 	}

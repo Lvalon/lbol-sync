@@ -236,7 +236,7 @@ KongbaiKapai:
     \ {Value1} opci{Value1:plural one='ón' others='ones'}. Se añaden cartas de todos\
     \ los colores a la recompensas de cartas."
 HuiyeBaoxiang:
-  Name: Cofre del tesoro de Kaguya
+  Name: Cofre del Tesoro de Kaguya
   Description: "Al comienzo del turno de {PlayerName}, gana 1 maná aleatorio.\nCuando\
     \ se adquiere, gana {Value1} |Exhibiciones| aleatorias.\nLuego, se agregara un\
     \ |Orden de desalojo| a la biblioteca."
@@ -334,7 +334,7 @@ DiyuChepiao:
     other='% cartas'}.
   FlavorText: Cuanto más hace efecto, más te acercas al infierno.
 ShoushiYubi:
-  Name: Vara de purificación Moriya
+  Name: Vara de Purificación Moriya
   Description: Desbloquea la habilidad de |Purificar| en las Brechas para eliminar
     una carta de la biblioteca.
   FlavorText: ¡Mucho más poderosa que la Vara de Purificación Hakurei!
@@ -465,7 +465,7 @@ HuonanMianju:
   FlavorText: Si miras de cerca, incluso puedes ver los pelos de la nariz.
 Shanbibu:
   Description: Al comienzo del segundo turno de {PlayerName} de cada combate, gana
-    {Value1} de |Roce|.
+    {Value1} de |Evasión|.
   Name: Tela Sagaz
   FlavorText: Parece como si le hubieran arrancado un pedazo de la falda de Hatate.
 XiaorenWan:
@@ -528,13 +528,13 @@ Shaoyao:
     solo hasta {Value3} veces en cada combate. Se reinicia al final del combate.
 Shuye:
   Name: Hoja
-  Description: Cada vez que se gasta {Value1} {Mana}, gana {Value2} de |Roce|. Se
-    reinicia al final del combate.
+  Description: Cada vez que se gasta {Value1} {Mana}, gana {Value2} de |Evasión|.
+    Se reinicia al final del combate.
   FlavorText: Las hojas de plantas comunes de hoja ancha es la materia prima utilizada
     por los tanukis para engañar a la gente.
 Bingkuai:
   Name: Cubo de Hielo
-  Description: Cada vez que se gasta {Value1} de {Mana}, gana {Value2} de |Barrera|.
+  Description: Cada vez que se gasta {Value1} {Mana}, gana {Value2} de |Barrera|.
     Se reinicia al final del combate.
   FlavorText: Cirno ya no congela las ranas con hielo porque le dijeron que era demasiada
     violenta.
@@ -573,7 +573,7 @@ TiangouRongqiu:
 TiangouShanzi:
   Name: Abanico Tengu
   Description: Al comienzo del primer turno de {PlayerName} de cada combate, gana
-    {Value1} de |Roce|.
+    {Value1} de |Evasión|.
   FlavorText: Hace que el portador se sienta más ligero y reduzca la velocidad de
     caída desde el aire.
 TiangouXiangji:
@@ -589,7 +589,7 @@ TiangouShouji:
 TiangouYuyi:
   Name: Ala de Cuervo Tengu
   Description: "{PlayerName} puede ignorar las rutas que puede elegir del siguiente\
-    \ nivel, hasta {Counter} {Counter:plural one='% vez' other='% veces'}."
+    \ nivel, hasta {Counter:plural one='% vez' other='% veces'}."
   FlavorText: En Gensokyo, la razón por la que los Tengus Cuervo se mueven más rápido
     que nadie es por esto.
 ShenmiPifeng:
@@ -604,7 +604,7 @@ Tuanzi:
   Description: Al final de cada combate, {PlayerName} gana {Value1} de vida y {Value2}
     <sprite="Point" name="Power">.
 JingzhiChaju:
-  Name: Juego de té Exquisito
+  Name: Juego de Té Exquisito
   Description: '|Beber té| en una Brecha recupera {Value1} más de vida.'
   FlavorText: Cortesía de la Mansión Scarlet Devil, mostrando un ambiente de "vida
     sofisticada".
@@ -646,7 +646,7 @@ ShoubiaoMazuiqiang:
   FlavorText: '"Muy sigiloso, el enemigo no podrá detectarlo cuando se use."'
 ZhuQingting:
   Name: Take-Coptero
-  Description: Cada {Value1} turnos, {PlayerName} gana {Value2} de |Roce|.
+  Description: Cada {Value1} turnos, {PlayerName} gana {Value2} de |Evasión|.
   FlavorText: Permite al portador volar libremente, aunque parezca redundante en Gensokyo.
 Pijiu:
   Name: Cerveza
@@ -663,7 +663,7 @@ Guangjian:
   FlavorText: '"Un arma fabricada en la capital lunar que emite un zumbido cuando
     se mueve."'
   Description: Cuando {PlayerName} inflige daño por primera vez en cada combate, aplica
-    {Value1} |Marcado| al objetivo.
+    {Value1} |Marcado| al objetivo o objetivos.
 LuoboMoxing:
   Name: Modelo de Robot
   Description: Al comienzo de cada combate Elite y Boss, gana {Value1} de |Poder|.
@@ -735,7 +735,7 @@ Xiyiji:
   FlavorText: Una caja que limpia la ropa, que a las hadas sirvienta les encanta.
   Description: '{PlayerName} es inmune al estado |Vulnerable|.'
 Bingxiang:
-  Name: Refrigerador
+  Name: Refrigeradora
   Description: '{PlayerName} es inmune al estado |Frágil|.'
   FlavorText: Una caja que puede congelar ingredientes, que a los Kappas les encanta.
 KongZhanpinhe:
@@ -793,7 +793,7 @@ PingfanDao:
     \ lo contrario, inflige {Value2} más de daño."
   FlavorText: Solo otro cuchillo encontrado en Gensokyo, nada especial.
 Zhuzi:
-  Description: Siempre que {PlayerName} |Roza| un ataque, gana {Mana}.
+  Description: Siempre que {PlayerName} |Evada| un ataque, gana {Mana}.
   FlavorText: ¿Es realmente necesario exhibir algo que se puede encontrar en todas
     partes del bosque de bambú?
   Name: Bambú
@@ -837,6 +837,6 @@ Dahuoji:
 JingesiYushou:
   Name: Amuleto Kinkaku-Ji
   Description: Cada vez que {PlayerName} obtiene un debuff por primera vez en cada
-    combate, obtiene {Valor1} de |Barrera|.
+    combate, obtiene {Value1} de |Barrera|.
   FlavorText: Era el gosho antes de que Kinkaku-ji se abriera a los visitantes y luego
     fue reemplazado por el mismo estilo de boleto.

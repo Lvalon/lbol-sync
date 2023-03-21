@@ -21,7 +21,7 @@ public sealed class FairyEzuoju : Card
 			List<Card> list = new List<Card>();
 			if (Battle.TurnMana.HasColor(ManaColor.Green))
 			{
-				list.Add(Library.CreateCard<FairySupportDaiyo>());
+				list.Add(Library.CreateCard<FairySupportDayaojing>());
 				list.Add(Library.CreateCard<FairySupportLarva>());
 				list.Add(Library.CreateCard<FairySupportLily>());
 			}

@@ -335,8 +335,9 @@ CraftPotion:
 RedLaser:
   Description: |-
     Deal {Damage} damage.
-    |Overdrive {Value2}:| Deal that much damage twice instead.
+    |Overdrive {Value2}:| Deal damage {Value1} times.
   Name: Flammable Laser
+  UpgradedDescription: Deal {Damage} damage {Value1} times.
 MarisaDraw:
   Description: |-
     Draw {Value1:plural one='% card' other='% cards'}.
@@ -481,7 +482,7 @@ IceLaser:
 SummerFlower:
   Description: "Deal {Damage} damage.\n|Growth:| Increase damage by {Value1}."
 
-  Name: Grooming Flowers
+  Name: Midsummer Flowers
 KoishiAttackG:
   Description: 'Deal {Damage} damage.'
 
@@ -631,7 +632,7 @@ QingeHeal:
   FlavorText: '"You''ve powered up! Get in there!"'
 
 ToolRandomTool:
-  Name: Tactical walkie-talkie
+  Name: Tactical Walkie-Talkie
   Description: |-
     Choose 1 of {Value1} random |Item| cards to add to the hand. It has |Limited【1】|.
     |Limited【{DeckCounter}】|
@@ -720,8 +721,9 @@ SilverBlade:
   Description: Whenever an attack card is used, gain {Value1} |Barrier|.
   Name: Silver Dimension
 KnifeHell:
-  Description: "Upgrade all |Throwing Knives| in the hand, the draw pile, and the\
-    \ discard pile.\nFor the rest of combat, |Throwing Knives| has |Auto Exile|."
+  Description: "Add |{Value1:plural one='% Throwing Knife' other='% Throwing Knives'}|\
+    \ into the hand.\nUpgrade all |Throwing Knives| in the hand, the draw pile, and\
+    \ the discard pile."
   Name: Silver Elegance
 GroupOfKnife:
   Description: Deal {Damage} damage.
@@ -1172,7 +1174,7 @@ HuashanDefense:
   Name: Servant Lightning Strike
 ZhenmiaowanAttack:
   Description: "Deal {Damage} damage.\nSkill cards cost {Mana} less this turn."
-  Name: Descendent of the Inchlings
+  Name: Descendant of the Inchlings
   UpgradedDescription: "Deal {Damage} damage.\nCards cost {Mana} less this turn."
 BaitianCard:
   Description: "Gain {Block} |Block|.\nReturn a card from the discard pile to the\
@@ -1278,7 +1280,7 @@ XiaodingKill:
 SijiCard:
   Description: Choose a card in the hand. If it's a |Misfortune| or Status card, |Exile|
     it. Otherwise, it costs {Mana} less this combat and can be |Retained| once.
-  Name: Judgement of Black and White
+  Name: Judgement of Sins
 KokoroDance:
   Description: Whenever an enemy gains a debuff, deal {Value1} damage to it.
   Name: Noh of Darkness
@@ -1328,7 +1330,7 @@ HekaHellRain:
 HehuanAttack:
   Description: "Deal {Damage} damage {Value1:plural one='% time' other='% times'}.\n\
     Draw {Value1:plural one='% card' other='% cards'}."
-  Name: Machete Maniac
+  Name: Serial Cleaver
 FlanPlayAlone:
   Description: "Gain {Value1} |Temporary Firepower|.\nDiscard all non-attack cards\
     \ from the hand."
@@ -1593,7 +1595,7 @@ ChillPotion:
   Description: "|Unstable Potions| also apply {Value1} |Frostbite| when used.\nAdd\
     \ {Value2:plural one='% |Unstable Potion|' other='% |Unstable Potions|'} to the\
     \ draw pile."
-  Name: Fast-Frozen Chemicals
+  Name: Freezing Chemicals
 SenluoJiejie:
   Description: "Gain {Shield} |Barrier|.\nAt the start of {PlayerName}'s next turn,\
     \ lose all |Barrier| and deal that much damage to each enemy."
@@ -1655,13 +1657,13 @@ JunkoNightmare:
     \ cards.\nPlease check back in a future update!|"
 MorphDog:
   Description: Gain {Value1} |Firepower|.
-  Name: Carnivorous Transformation
+  Name: Form of Carnivora
 QianGui:
   Description: "Deal {Damage} damage.\n|Debut:| Gain {Value1} |Graze|."
   ExtraDescription1: "Deal {Damage} damage.\n|d:Debut: Gain {Value1} Graze.|"
 MorphBird:
   Description: Gain {Value1} |Graze|.
-  Name: Avian Transformation
+  Name: Form of Aves
 MorphFrog:
   Description: Gain {Value1} maximum life.
   Name: Amphibian Transformation
@@ -1689,7 +1691,7 @@ LilyChun:
     {Value1:plural one='has' other='have'} a total cost of 1 to the hand. {Value1:plural
     one='It |temporarily costs|' other='They |temporarily cost|'} {Mana} and {Value1:plural
     one='has' other='have'} |Exile| and |Ethereal|.
-  Name: It's Spring!
+  Name: Spring is Here!
 SkyWater:
   Description: "Draw {Value1} card{Value1:plural one='' other='s'}.\nAt the end of\
     \ {PlayerName}'s turn, gain {Value2} |Block| for each card discarded while ending\
@@ -1699,7 +1701,7 @@ CoolBreeze:
   Description: "If the target is |Cold|, this card deals {Value1} more damage.\nDeal\
     \ {Damage} damage."
 ReimuFestival:
-  Name: Endless Banquets
+  Name: Endless Banquet
   Description: At the start of {PlayerName}'s turn, gain {Value1} |Temporary Firepower|.
 Psychedelic:
   Name: Psychedelic
@@ -1709,7 +1711,7 @@ StarAttack:
   Description: no need to translate
 SuikaOut:
   Description: "|Exile| a card from the hand.\nGain {Value1} |Exorcism|."
-  Name: Exorcise Plague Evil
+  Name: Cleansing Exorcism
 ReimuShrine:
   Description: 'At the start of {PlayerName}''s turn, gain {Value1} |Temporary Spirit|.'
   Name: Hakurei Temple Fair
@@ -1718,7 +1720,7 @@ ReimuDrink:
     \ to your hand."
   UpgradedDescription: "Gain {Value1} life.\nGain {Value1} |Temporary Firepower|.\n\
     Add {Value2} |Tipsy{Value2:plural one='' other='s'}| to your hand."
-  Name: Omiki
+  Name: Sake Offering
 CallFriend:
   Description: no need to translate
   Name: Call on Friends
@@ -1732,7 +1734,7 @@ WhiteWorld:
   Description: no need to translate
 FairySupportLily:
   Description: no need to translate
-  Name: Lily White's Announcing
+  Name: Lily White's Announcement
 LarvaSkill:
   Description: no need to translate
 IceSword:
@@ -1749,13 +1751,11 @@ FrostNova:
   Description: no need to translate
 FairyTree:
   Description: no need to translate
-DaiyoDefense:
-  Description: no need to translate
 LilyAttack:
   Description: no need to translate
 GatherFairy:
   Description: no need to translate
-  Name: Fairy Gathering
+  Name: Fairy Assembly
 FairyWar:
   Description: no need to translate
 BrainOverclock:
@@ -1764,9 +1764,7 @@ SunnyDefense:
   Description: no need to translate
 FairySupportLarva:
   Description: no need to translate
-FairySupportDaiyo:
-  Description: no need to translate
-  Name: Daiyousei's Assistance
+  Name: Larva's Wings
 FairySupportSunny:
   Description: no need to translate
   Name: Sunny's Refraction
@@ -1784,7 +1782,7 @@ DizangLove:
   Description: "Whenever {PlayerName} plays a |d:common| card, gain {Value1} |Temporary\
     \ Firepower|.\n"
 LimaoSchool:
-  Name: Tanuki's School
+  Name: Shapeshift Academy
   Description: Choose {Value2} of {Value1} random |Animal Transformations|. Gain their
     effects.
 MorphMan:
@@ -1803,18 +1801,18 @@ FangxiangAttack:
   Description: "If the target is |Poisoned|, deal {Damage} damage {Value2} time{Value2:plural\
     \ one='' other='s'}.\nOtherwise, apply {Value1} |Poison|."
 YinyangQueen:
-  Name: Queen of Yin-Yang Sphere
+  Name: Queen of Yin-Yang Orb
   Description: Add {Value1} random |Rainbow Jade Yin-Yang Orb{Value1:plural one=''
     other='s'}| to the hand.
 ShuihuoCard:
-  Name: Sphere of Water and Fire
+  Name: Orb of Water and Fire
   Description: "Deal {Damage} damage.\nGain {Block} |Block|."
 FengleiCard:
-  Name: Sphere of Wind and Thunder
+  Name: Orb of Wind and Thunder
   Description: Deal {Damage} damage to each enemy {Value1} time{Value1:plural one=''
     other='s'}.
 ShanyuCard:
-  Name: Sphere of Mountain and Rain
+  Name: Orb of Mountain and Rain
   Description: "Gain {Block} |Block|.\nGain {Shield} |Barrier|."
 SanaeRice:
   Name: Bumper Crop Rice Shower
@@ -1859,7 +1857,7 @@ SanaeMiracle:
   ExtraDescription1: "|d:Deal {Damage} damage to each enemy {Value1} time{Value1:plural\
     \ one='' other='s'}.|\nCan only be played if the draw pile is empty."
 YouxiangGrow:
-  Name: Flowers, Birds, Wind and Moon
+  Name: Beauties of Nature
   Description: All |Growth| effects trigger {Value1} additional time{Value1:plural
     one='' other='s'}.
 SakuyaGoOut:
@@ -1885,7 +1883,7 @@ BrokenTimeline:
   Description: End the turn. Then, take an extra turn. Gained no mana from base mana
     at the beginning of this turn.
 SakuyaDetective:
-  Name: Tracking Down Culprit
+  Name: All-Points Bulletin
   Description: "When playing against a real culprit, deal {Value1} damage to her at\
     \ the beginning of the battle.\n({BossDamage} damage have been accumulated)"
   FlavorText: Although you may have forgotten, this game is actually a crime investigation
@@ -1894,8 +1892,11 @@ SakuyaUsage:
   FlavorText: Just stop time and do housework.
   Name: Sakuya Manuals
   Description: "Draw {Value1:plural one='% card' other='% cards'}.\n|When played at\
-    \ {Value2} times|: |Exile| this card instead, end the turn. Then, {PlayerName}\
-    \ takes an extra turn."
+    \ {Value2} times|: Remove this card from this battle. end the turn. Place a |Circular\
+    \ Steps| on top of the draw pile."
+  ExtraDescription1: "Draw {Value1:plural one='% card' other='% cards'}.\n|When played\
+    \ at {Value2} times|: Remove this card from this battle. end the turn. Place a\
+    \ |Circular Steps| on top of the draw pile. ({PlayCount} times played)"
 YiwaiHuakai:
   Name: Unexpected Blossom
 IceJiguanqiang:
@@ -1905,7 +1906,7 @@ MinengZhuru:
 FairyHeal:
   Name: Fairy Regeneration
 IceTornado:
-  Name: Crushing Ice Tornado
+  Name: Crushed Ice Tornado
 PrismriverWhite:
   Name: Trumpet Solo
   Description: "Gain {Mana}.\nDraw {Value1:plural one='% card' other='% cards'}.\n\
@@ -1928,7 +1929,7 @@ PrismriverBlack:
     add {Light} |Quiet Moonlight{Light:plural one='' other='s'}| to the discard pile.\n\
     |d:Debut: Gain {Value2} <sprite=\"Point\" name=\"Power\">.|"
 PrismriverRed:
-  Name: Keyboardist Solo
+  Name: Keyboard Solo
   UpgradedDescription: "Gain {Mana}.\nDraw {Value1:plural one='% card' other='% cards'}.\n\
     Add {Light} |Glamorous Starlight{Light:plural one='' other='s'}| to the discard\
     \ pile.\n|Debut:| Gain {Value2} <sprite=\"Point\" name=\"Power\">."
@@ -1939,7 +1940,7 @@ PrismriverRed:
     Add {Light} |Glamorous Starlight{Light:plural one='' other='s'}| to the discard\
     \ pile.\n|d:Debut: Gain {Value2} <sprite=\"Point\" name=\"Power\">.|"
 PrismriverAll:
-  Name: Funeral Concert "Prism Concerto"
+  Name: Prism Concerto
   Description: "Gain {Mana}.\nConvert all mana {PlayerName} would gain this combat\
     \ to <sprite=\"ManaSprite\" name=\"P\">.\nAdd a |Refracted Sunlight|, |Quiet Moonlight|\
     \ and |Glamorous Starlight| to the discard pile."
@@ -1947,3 +1948,12 @@ PrismriverAll:
     Convert all mana {PlayerName} would gain this combat to <sprite=\"ManaSprite\"\
     \ name=\"P\">.\nAdd a |Refracted Sunlight|, |Quiet Moonlight| and |Glamorous Starlight|\
     \ to the discard pile."
+FairySupportMaid:
+  Name: Fairy Maid's Cleanup
+FairySupportClownpiece:
+  Name: Clownpiece's Lunacy
+AutoKnife:
+  Name: Bewitched Silver Knife
+SakuyaUsage2:
+  Name: Circular Steps
+  Description: End the turn. Then, {PlayerName} takes an extra turn.

@@ -452,7 +452,8 @@ RedLaser:
   Name: 火热射线
   Description: |-
     造成 {Damage} 点伤害。
-    |超载 {Value2} |：造成两次伤害。
+    |超载 {Value2} |：造成 {Value1} 次伤害。
+  UpgradedDescription: 造成 {Damage} 点伤害 {Value1} 次。
   FlavorText: 对策冬日异变的招式之一。
 
 Potion:
@@ -1120,8 +1121,8 @@ SilverBlade:
 KnifeHell:
   Name: 银之优雅
   Description: |-
-    本场战斗中，|飞刀|具有|自动放逐|。
     将 {Value1} 张|飞刀|加入手中。
+    |升级|所有的|飞刀|。
 
 BackOfKnife:
   Name: 吾刃回归
@@ -1214,6 +1215,13 @@ BrokenTimeline:
   Description: 结束{PlayerName}的回合，进行一个额外的回合，这一回合开始时不会从基础法力中获得法力。
   FlavorText: 这条时间线不能要了，下一把。
 
+AutoKnife:
+  Name: 妖器「银质飞刀」
+  Description: |-
+    本场战斗中，|飞刀|具有|自动放逐|。
+    将 {Value1} 张|飞刀|加入手中。
+  FlavorText: 将宠物的攻击方式设置为主动攻击。
+
 SakuyaDetective:
   Name: 追查真凶
   Description: |-
@@ -1227,10 +1235,18 @@ SakuyaSpeedup:
   FlavorText: 我在你背后。
 
 SakuyaUsage:
-  Name: 咲夜的正确用法
+  Name: 咲夜的错误用法
   Description: |-
     抽 {Value1} 张牌。
-    第 {Value2} 次打出时：改为|放逐|本牌，结束{PlayerName}的回合，进行一个额外的回合。
+    第 {Value2} 次打出后，移出本场战斗；将一张|咲夜的正确用法|置于抽牌堆顶。
+  ExtraDescription1: |-
+    抽 {Value1} 张牌。
+    第 {Value2} 次打出后，移出本场战斗；将一张|咲夜的正确用法|置于抽牌堆顶。（已打出 {PlayCount} 次）
+  FlavorText: 时停然后把别人搬下楼梯。
+
+SakuyaUsage2:
+  Name: 咲夜的正确用法
+  Description: 结束{PlayerName}的回合，进行一个额外的回合。
   FlavorText: 就是时停做家务。
 
 CirnoAttackU:
@@ -1330,7 +1346,7 @@ FairyHeal:
   Name: 妖精再生
   Description: 回血
 
-DaiyoDefense:
+DayaojingDefense:
   Name: 大妖精
   Description: |-
     获得{Shield}点护盾。
@@ -1416,7 +1432,7 @@ FairySupportLarva:
     |保留时|：获得 {Value1} 点|格挡|。
     |被放逐时|：获得 {Value2} 点|格挡|。
 
-FairySupportDaiyo:
+FairySupportDayaojing:
   Name: 大妖精的协同
   Description: |-
     |保留时|：获得 {Value1} 层|协同|。

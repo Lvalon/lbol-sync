@@ -59,11 +59,11 @@ LockedOn:
   Brief: "{OwnerName} recibe mas daño por cada ataque.\nPierde 1 |Marcado| al inicio\
     \ de cada turno."
 Graze:
-  Name: Roce
-  Brief: "{OwnerName} recibe 0 de daño causado por ataques.\nPierde 1 |Roce| al inicio\
-    \ de cada turno, o al ser atacada."
+  Name: Evasión
+  Brief: "{OwnerName} recibe 0 de daño causado por ataques.\nPierde 1 |Evasión| al\
+    \ inicio de cada turno, o al ser atacada."
   Description: "{OwnerName} recibe 0 de daño {Level:plural one='del próximo ataque'\
-    \ other='de los próximos % ataques'}.\nPierde 1 |Roce| al inicio de cada turno,\
+    \ other='de los próximos % ataques'}.\nPierde 1 |Evasión| al inicio de cada turno,\
     \ o al ser atacada."
 ExtraTurn:
   Name: Turno Extra
@@ -79,7 +79,7 @@ Invincible:
   Name: Perfección
   Description: "{OwnerName} no perderá mas de 1 de vida cada vez que reciba daño {Duration:plural\
     \ one='hasta el final de su turno' other='durante los próximos % turnos'}."
-  Brief: '{OwnerName} no perderá mas de 1 de vida cada vez.'
+  Brief: '{OwnerName} no perderá mas de 1 de vida a la vez.'
 TurnStartDontLoseBlock:
   Name: Bloqueo Conservado
   Brief: '{OwnerName} no pierde |Bloqueo| al inicio de cada turno.'
@@ -131,7 +131,7 @@ NextTurnGainShield:
   Brief: Al inicio del próximo turno de {OwnerName}, obtén |Barrera|.
   Description: Al inicio del próximo turno de {OwnerName}, obtén {Level} de |Barrera|.
 CantDrawThisTurn:
-  Name: Negación de Saque
+  Name: Negación de Robo
   Description: No puedes sacar cartas hasta el final del turno.
   Brief: No puedes sacar cartas hasta el final del turno.
 CantDrawNextTurn:
@@ -221,8 +221,8 @@ LunaticTorch:
     \ de {PlayerName}."
 WindGirl:
   Name: Chica Diosa del Viento
-  Description: El |Roce| de {OwnerName} es reabastecido hasta {Level} al final de
-    su turno.
+  Description: La |Evasión| de {OwnerName} es reabastecido hasta {Level} al final
+    de su turno.
 Interview:
   Name: Entrevista en Curso
   Description: '{OwnerName} lleva a cabo entrevistas en el sitio con respecto al incidente.'
@@ -247,8 +247,8 @@ PrivateSquare:
     \ a {PlayerName}.\n{Count:plural one='% carta restante' other='% cartas restantes'}."
 TurnStartPurify:
   Name: Purificación Inminente
-  Description: "Al inicio del próximo turno de {PlayerName}, se realiza una |Purificación|\
-    \ nivel {Level}.\nEste efecto es removido al final del turno."
+  Description: "Al inicio del próximo turno de {PlayerName}, se |Purifica|{Level}.\n\
+    Este efecto es removido al final del turno."
 InterviewDone:
   Name: Entrevista Completa
   Description: "¡{OwnerName} ha descubierto la verdad del incidente!\nElla distribuirá\
@@ -438,10 +438,10 @@ ReimuShrineSe:
   Name: Feria del Templo Hakurei
   Brief: Al comienzo del turno de {PlayerName}, gana |Espíritu Temporal|.
 ReimuFreeAttackSe:
-  Brief: Las siguientes cartas de ataque jugadas cuestan {Mana} para jugar.
+  Brief: Las siguientes cartas de ataque jugadas cuesta {Mana} para jugar.
   Name: Fantasía Fugaz
-  Description: El coste de ataque de la siguiente {Level:plural one='carta' other='%
-    cartas'} de ataque es de coste {Mana}.
+  Description: "{Value1:plural one='La siguiente carta' other='Las siguientes % cartas'}\
+    \ de ataque jugada cuesta {Mana} para usarse."
 MomentPowerSe:
   Description: Siempre que {OwnerName} gana |Poder Temporal| o |Espíritu temporal|,
     convierte {Level} de ellos en |Poder| o |Espíritu|, respectivamente.
@@ -449,7 +449,7 @@ MomentPowerSe:
   Brief: Siempre que {OwnerName} gana |Poder Temporal| o |Espíritu Temporal|, convierte
     parte de él en |Poder| o |Espíritu|, respectivamente.
 ReimuFestivalSe:
-  Name: Banquetes Sin Fin
+  Name: Banquete Interminable
   Brief: Al comienzo del turno de {PlayerName}, gana |Poder Temporal|.
   Description: Al comienzo del turno de {PlayerName}, gana {Level} de |Poder Temporal|.
 ReverseJiejieSe:
@@ -461,7 +461,7 @@ SenluoJiejieSe:
   Description: Al comienzo del próximo turno de {OwnerName}, detona toda su |Barrera|.
   Brief: Al comienzo del próximo turno de {OwnerName}, detona toda su |Barrera|.
 YinyangXueyinSe:
-  Name: Runa Yin-Tang
+  Name: Runa Yin-Yang
   Description: Después de jugar un |Orbe Yin-Yang|, gana {Level} de |Poder Temporal|
     y |Espíritu Temporal|.
   Brief: Después de jugar un |Orbe Yin-Yang|, gana algo de |Poder Temporal| y |Espíritu
@@ -469,7 +469,7 @@ YinyangXueyinSe:
 BoliPhantomSe:
   Name: Espectro Hakurei
   Description: Siempre que una carta que no sea |Aguja Persuasiva| está |Exiliado|,
-    agregue {Level} |{Nivel:plural uno='Aguja Persuasiva' otro='Agujas Persuasivas'}|
+    agregue {Level} |{Level:plural one='Aguja Persuasiva' other='Agujas Persuasivas'}|
     a la mano con |costó temporal| {Mana}.
   Brief: Siempre que una carta que no sea |Aguja Persuasiva| está |Exiliado|, añade
     1 o más Agujas Persuasivas a la mano que |cuesta temporalmente| {Mana}.

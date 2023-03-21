@@ -92,7 +92,7 @@ public class HandCard : MonoBehaviour
 		{
 			_showShortcut = value;
 			shortcutText.gameObject.SetActive(value);
-			shortcutText.text = GetShortcut(HandIndex);
+			shortcutText.text = UiManager.GetHandShortcutDisplayString(HandIndex);
 		}
 	}
 
@@ -191,13 +191,8 @@ public class HandCard : MonoBehaviour
 		CardWidget.RefreshStatus();
 		if (ShowShortcut)
 		{
-			shortcutText.text = GetShortcut(HandIndex);
+			shortcutText.text = UiManager.GetHandShortcutDisplayString(HandIndex);
 		}
-	}
-
-	private static string GetShortcut(int index)
-	{
-		return UiManager.GetShortcut(index);
 	}
 
 	private void Update()

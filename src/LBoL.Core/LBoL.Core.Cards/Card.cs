@@ -524,8 +524,6 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
-	public int PlayTime => PlayCount + 1;
-
 	public int GrowCount
 	{
 		get
