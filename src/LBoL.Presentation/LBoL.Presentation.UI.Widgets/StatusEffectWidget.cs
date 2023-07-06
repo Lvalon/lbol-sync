@@ -166,7 +166,7 @@ public class StatusEffectWidget : MonoBehaviour
 		else if (_statusEffect.HasLevel)
 		{
 			downText.text = _statusEffect.Level.ToString();
-			downText.color = GlobalConfig.SeLevelColor;
+			downText.color = GlobalConfig.UiRed;
 			if (_statusEffect.HasDuration)
 			{
 				Debug.LogWarning(name + " has both Level and Duration, which cause UI display problem.");
@@ -175,7 +175,7 @@ public class StatusEffectWidget : MonoBehaviour
 		else if (_statusEffect.HasDuration)
 		{
 			downText.text = _statusEffect.Duration.ToString();
-			downText.color = GlobalConfig.SeDurationColor;
+			downText.color = GlobalConfig.UiBlue;
 		}
 		else
 		{

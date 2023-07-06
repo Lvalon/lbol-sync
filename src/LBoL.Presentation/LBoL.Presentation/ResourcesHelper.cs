@@ -26,6 +26,8 @@ public static class ResourcesHelper
 
 	private static readonly Dictionary<string, Sprite> IntentionSprites = new Dictionary<string, Sprite>();
 
+	private static readonly Dictionary<string, Sprite> AchievementSprites = new Dictionary<string, Sprite>();
+
 	private static bool _loaded;
 
 	public static async UniTask InitializeAsync()
@@ -39,6 +41,7 @@ public static class ResourcesHelper
 			await LoadAllByLabel("CardImages", CardImages);
 			await LoadAllByLabel("UI/BossIcons", BossIcons);
 			await LoadAllByLabel("UI/Intention", IntentionSprites);
+			await LoadAllByLabel("UI/Achievement", AchievementSprites);
 			_loaded = true;
 		}
 	}
@@ -114,6 +117,15 @@ public static class ResourcesHelper
 		return value;
 	}
 
+	public static Sprite TryGetAchievementSprite(string id)
+	{
+		if (!AchievementSprites.TryGetValue(id, out var value))
+		{
+			return null;
+		}
+		return value;
+	}
+
 	public static Sprite TryGetIntention(string id)
 	{
 		if (id.EndsWith("Intention"))
@@ -162,6 +174,11 @@ public static class ResourcesHelper
 	{
 		string text = characterName.ToLowerInvariant();
 		return await Addressables.LoadAssetAsync<SkeletonDataAsset>("Assets/AA/Units/Spine/" + text + "/" + text + "_SkeletonData.asset");
+	}
+
+	public static async UniTask<Sprite> LoadSimpleDollSpriteAsync(string dollName)
+	{
+		return await Addressables.LoadAssetAsync<Sprite>("Assets/AA/Doll/Sprite/" + dollName + ".png");
 	}
 
 	public static async UniTask<AudioClip> LoadBgmAsync(string path)

@@ -18,7 +18,14 @@ public sealed class RainbowMarketSe : StatusEffect
 
 	private IEnumerable<BattleAction> OnCardExiled(CardEventArgs args)
 	{
-		Card[] cards = Battle.RollCards(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), Level);
-		yield return new AddCardsToHandAction(cards);
+		if (args.Cause != ActionCause.AutoExile)
+		{
+			Card[] array = Battle.RollCards(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), Level);
+			if (array.Length != 0)
+			{
+				NotifyActivating();
+				yield return new AddCardsToHandAction(array);
+			}
+		}
 	}
 }

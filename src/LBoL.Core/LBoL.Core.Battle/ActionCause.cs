@@ -5,6 +5,7 @@ public enum ActionCause
 	None,
 	Card,
 	CardUse,
+	AutoExile,
 	Us,
 	UsUse,
 	Doll,

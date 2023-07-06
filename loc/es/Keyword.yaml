@@ -9,7 +9,7 @@ Ability:
   Description: "Otorga un efecto continuo hasta el final del combate.\nCada copia\
     \ de una carta de |Habilidad| solo se puede jugar una vez por combate."
 Misfortune:
-  Name: Infortunio
+  Name: Desgracia
   Description: Una carta negativa. Permanece en la biblioteca entre cada combate.
 Unremovable:
   Name: Inamovible
@@ -54,9 +54,9 @@ Ethereal:
 Initial:
   Name: Innato
   Description: Comienza el combate con esta carta en la parte superior de la pila
-    de cartas.
+    de robo.
 Retain:
-  Name: Retención
+  Name: Retener
   Description: Esta carta no se descarta al final de cada turno.
 TempRetain:
   Name: Retención Temporal
@@ -64,8 +64,8 @@ TempRetain:
     que se juegue esta carta, o al comienzo del siguiente turno.
 Echo:
   Name: Eco
-  Description: Si esta carta no es una |Copia|, agrega una copia a tu mano después
-    de jugarla.
+  Description: Cuando se juega, si esta carta no es una |Copia|, añade una copia a
+    la mano, tiene |Exilio|. Luego se elimina el |Eco|.
 Debut:
   Name: Debut
   Description: Se activa el efecto cuando se juega esta carta solo por primera vez
@@ -76,19 +76,20 @@ Instinct:
     derecha de la mano.
 XCost:
   Name: Coste X
-  Description: Cuando se juega esta carta, el exceso de maná flotante se gasta para
-    pagar |X|.
+  Description: "Cuando se juega esta carta, el exceso de maná flotante se gasta para\
+    \ pagar |X|.\n(El coste establecido en el panel de maná de la esquina inferior\
+    \ izquierda)"
 Synergy:
   Name: Sinergia Y
-  Description: Por cada Y gastado para jugar esta carta, repite el efecto indicado
-    una vez.
+  Description: Por cada Y de maná gastado, hace que las cartas con coste X gastado
+    se repetían sus efectos una vez más.
 Scry:
   Name: Explora X
-  Description: Mira las X cartas superiores de la pila de cartas. Cualquier número
-    de ellos puede enviarse a la pila de descarte.
+  Description: Mira las X cartas de la parte superior de la pila de robo en orden.
+    Cualquier número de ellos puede enviarse a la pila de descarte.
 Purify:
   Description: Convierte X del color de maná más abundante en <sprite="ManaSprite"
-    name="C">.
+    name="C"> maná incoloro.
   Name: Purificar X
 Expel:
   Description: Se activa cuando esta carta se usa para derrotar a un enemigo que no
@@ -106,15 +107,49 @@ Overdrive:
     |Carga|.
 Grow:
   Name: Crecimiento
-  Description: Cuando se juegue esta carta, mejórala según la cualidad indicada hasta
-    el final del combate.
+  Description: Cuando se juega, mejora esta carta por el efecto del |Crecimiento|
+    hasta el final del combate.
 Replenish:
   Name: Reponer
-  Description: Cuando robas una carta, roba otra carta extra.
+  Description: Cuando robas una carta con |Reponer|, roba otra carta extra.
 AutoExile:
   Name: Auto Exilio
-  Description: "Cuando tu mano esté a punto de sobrepasar el límite, se |Exilia| automáticamente.\n\
-    (Prioriza las cartas con |Auto Exilio| situadas más a la izquierda)"
+  Description: "Cuando estés a punto de exceder el tamaño de tu mano, |Exilia| esta\
+    \ carta.\n(Prioriza las cartas con |Auto Exilio| situadas más a la izquierda)\n\
+    No activa ciertos efectos que pueden generar bucles infinitos."
 Purified:
   Name: Puro
   Description: El coste de mana de todos los colores es removido de la carta.
+Agent:
+  Description: Solo puedes tener un |Estado Mental| activo a la vez.
+  Name: Estado Mental
+Overdraft:
+  Description: "Al comienzo del próximo turno, pierde X maná aleatoriamente.\n(Indicado\
+    \ en la parte superior izquierda de la pantalla.)"
+  Name: Sobregiro X
+CopyHint:
+  Name: Copia
+  Description: Una |Copia| de una carta creada en mitad del combate. Las |Copias|
+    no pueden ser copiadas.
+FriendCard:
+  Name: Compañera
+  Description: "Una vez convocadas, las |Compañeras| pueden proporcionar una variedad\
+    \ de efectos diferentes."
+Friend:
+  Name: Compañera
+  Description: "Usa la carta para convocar a una |Compañera|.\nSu <sprite=\"Passive\"\
+    \ name=\"x\">|f:Habilidad Pasiva| se activa solo una vez por turno (generalmente\
+    \ al final del turno).\nEsta carta se puede volver a jugar para activar su <sprite=\"\
+    Active\" name=\"x\">|a:Habilidad Activa| o <sprite=\"Ultimate\" name=\"x\">|u:Habilidad\
+    \ Definitiva|."
+FriendSummoned:
+  Description: "Permanece en la mano entre cada turno.\nLa <sprite=\"Passive\" name=\"\
+    x\">|f:Habilidad Pasiva| se activa en cada turno (generalmente al final del turno).\n\
+    Esta carta se puede jugar para activar su <sprite=\"Active\" name=\"x\">|a:Habilidad\
+    \ Activa| o <sprite=\"Ultimate\" name=\"x\">|u:Habilidad Definitiva|."
+  Name: Compañera (Convocada)
+Loyalty:
+  Name: Influencia
+  Description: "Se usa para activar las |a:Habilidades Activas| y |u:Habilidades Definitivas|.\n\
+    Después de ser reducido a cero o usar su |u:Habilidad Definitiva|, elimina a la\
+    \ carta |Compañera| del combate."

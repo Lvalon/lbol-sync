@@ -13,7 +13,20 @@ namespace LBoL.EntityLib.Cards.Neutral.Blue;
 [UsedImplicitly]
 public sealed class WaterPrincess : Card
 {
-	protected override int AdditionalShield => Value1 * Battle.HandZone.Count((Card card) => card != this);
+	[UsedImplicitly]
+	public int Special
+	{
+		get
+		{
+			if (Battle != null)
+			{
+				return Value1 * Battle.HandZone.Count((Card card) => card != this);
+			}
+			return 0;
+		}
+	}
+
+	protected override int AdditionalShield => Special;
 
 	private string ExtraDescription1 => LocalizeProperty("ExtraDescription1", decorated: true);
 

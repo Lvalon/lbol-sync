@@ -157,8 +157,10 @@ public class GameEntry : MonoBehaviour
 			}
 			Localization.SetCurrentLocale(locale.Value);
 			await L10nManager.InitializeAsync();
-			await UiManager.LoadDialogAsync<UpgradeCardDialog>();
 			await UiManager.LoadDialogAsync<MessageDialog>();
+			await UiManager.LoadDialogAsync<UpgradeCardDialog>();
+			await UiManager.LoadDialogAsync<RemoveCardDialog>();
+			await UiManager.LoadDialogAsync<TransformCardDialog>();
 			await UiManager.LoadPanelAsync<TopMessagePanel>(show: true);
 		}
 		catch (Exception exception2)

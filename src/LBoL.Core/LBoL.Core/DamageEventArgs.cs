@@ -10,6 +10,8 @@ public class DamageEventArgs : GameEventArgs
 
 	public DamageInfo DamageInfo { get; set; }
 
+	public bool Kill { get; set; }
+
 	protected override string GetBaseDebugString()
 	{
 		return $"{GameEventArgs.DebugString(Source)} --- {DamageInfo} --> {GameEventArgs.DebugString(Target)}";

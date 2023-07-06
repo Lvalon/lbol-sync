@@ -19,6 +19,13 @@ namespace LBoL.Core.Units;
 [Localizable]
 public abstract class EnemyUnit : Unit
 {
+	public enum AddCardZone
+	{
+		Discard,
+		Draw,
+		Hand
+	}
+
 	private readonly List<IEnemyMove> _turnMoves = new List<IEnemyMove>();
 
 	public EnemyUnitConfig Config { get; private set; }
@@ -331,7 +338,7 @@ public abstract class EnemyUnit : Unit
 		return new SimpleEnemyMove((block > 0 || shield > 0) ? Intention.Defend() : Intention.Graze(), DefendActions(target, move, block, shield, graze, cast, performAction));
 	}
 
-	protected IEnumerable<BattleAction> AddCardActions([CanBeNull] string move, IEnumerable<Card> cards, int zoneIndex = 0, PerformAction perform = null)
+	protected IEnumerable<BattleAction> AddCardActions([CanBeNull] string move, IEnumerable<Card> cards, AddCardZone zone = AddCardZone.Discard, PerformAction perform = null)
 	{
 		if (move != null)
 		{
@@ -341,33 +348,25 @@ public abstract class EnemyUnit : Unit
 		{
 			yield return perform;
 		}
-		switch (zoneIndex)
+		yield return zone switch
 		{
-		case 0:
-			yield return new AddCardsToDiscardAction(cards);
-			break;
-		case 1:
-			yield return new AddCardsToDrawZoneAction(cards, DrawZoneTarget.Random);
-			break;
-		case 2:
-			yield return new AddCardsToHandAction(cards);
-			break;
-		case 3:
-			yield return new AddCardsToExileAction(cards);
-			break;
-		}
+			AddCardZone.Discard => (BattleAction)new AddCardsToDiscardAction(cards), 
+			AddCardZone.Draw => new AddCardsToDrawZoneAction(cards, DrawZoneTarget.Random), 
+			AddCardZone.Hand => new AddCardsToHandAction(cards), 
+			_ => throw new ArgumentOutOfRangeException("zone", zone, null), 
+		};
 	}
 
-	protected IEnemyMove AddCardMove([CanBeNull] string move, IEnumerable<Card> cards, int zoneIndex = 0, PerformAction perform = null, bool withSpell = false)
+	protected IEnemyMove AddCardMove([CanBeNull] string move, IEnumerable<Card> cards, AddCardZone zone = AddCardZone.Discard, PerformAction perform = null, bool withSpell = false)
 	{
 		if (!withSpell)
 		{
-			return new SimpleEnemyMove(Intention.AddCard(), AddCardActions(move, cards, zoneIndex, perform));
+			return new SimpleEnemyMove(Intention.AddCard(), AddCardActions(move, cards, zone, perform));
 		}
-		return new SimpleEnemyMove(Intention.AddCard().WithMoveName(move), AddCardActions(move, cards, zoneIndex, perform));
+		return new SimpleEnemyMove(Intention.AddCard().WithMoveName(move), AddCardActions(move, cards, zone, perform));
 	}
 
-	protected IEnemyMove AddCardMove([CanBeNull] string move, Type cardType, int amount = 1, int zoneIndex = 0, PerformAction perform = null, bool withSpell = false)
+	protected IEnemyMove AddCardMove([CanBeNull] string move, Type cardType, int amount = 1, AddCardZone zone = AddCardZone.Discard, PerformAction perform = null, bool withSpell = false)
 	{
 		List<Card> list = new List<Card>();
 		if (amount > 1)
@@ -383,9 +382,9 @@ public abstract class EnemyUnit : Unit
 		}
 		if (!withSpell)
 		{
-			return new SimpleEnemyMove(Intention.AddCard(), AddCardActions(move, list, zoneIndex, perform));
+			return new SimpleEnemyMove(Intention.AddCard(), AddCardActions(move, list, zone, perform));
 		}
-		return new SimpleEnemyMove(Intention.AddCard().WithMoveName(move), AddCardActions(move, list, zoneIndex, perform));
+		return new SimpleEnemyMove(Intention.AddCard().WithMoveName(move), AddCardActions(move, list, zone, perform));
 	}
 
 	protected IEnumerable<BattleAction> PositiveActions([CanBeNull] string move, Type type, int? level = null, int? duration = null, float occupationTime = 0f, PerformAction performAction = null)

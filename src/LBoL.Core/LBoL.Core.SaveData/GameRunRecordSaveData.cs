@@ -52,4 +52,12 @@ public sealed class GameRunRecordSaveData
 	public string[] JadeBoxes = Array.Empty<string>();
 
 	public int BluePoint;
+
+	public bool IsAutoSeed;
+
+	public bool ShowRandomResult;
+
+	public int ReloadTimes;
+
+	public string GameVersion;
 }

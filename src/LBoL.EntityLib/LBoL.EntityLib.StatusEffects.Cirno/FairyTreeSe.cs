@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
@@ -14,28 +13,18 @@ namespace LBoL.EntityLib.StatusEffects.Cirno;
 [UsedImplicitly]
 public sealed class FairyTreeSe : StatusEffect
 {
-	private bool isActived { get; set; }
-
-	public ManaGroup Mana => ManaGroup.Philosophies(Level);
-
 	protected override void OnAdded(Unit unit)
 	{
-		isActived = true;
-		HandleOwnerEvent(Battle.Player.TurnStarted, (UnitEventArgs _) =>
-		{
-			isActived = true;
-		});
-		ReactOwnerEvent(Battle.CardsAddedToHand, OnCardsAddedToHand);
+		ReactOwnerEvent(Battle.CardUsed, OnCardUsed);
 	}
 
-	private IEnumerable<BattleAction> OnCardsAddedToHand(CardsEventArgs args)
+	private IEnumerable<BattleAction> OnCardUsed(CardUsingEventArgs args)
 	{
-		if (args.Cards.Any((Card c) => c.CardType == CardType.Skill) && isActived)
+		Card card = args.Card;
+		if (card.CardType == CardType.Friend && card.Summoning)
 		{
 			NotifyActivating();
-			yield return new GainManaAction(Mana);
-			yield return new DrawManyCardAction(Level);
-			isActived = false;
+			yield return new CastBlockShieldAction(Battle.Player, Battle.Player, Level, 0, BlockShieldType.Direct);
 		}
 	}
 }

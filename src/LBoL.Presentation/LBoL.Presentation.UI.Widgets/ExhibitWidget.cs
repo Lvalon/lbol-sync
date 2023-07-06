@@ -29,15 +29,15 @@ public class ExhibitWidget : MonoBehaviour
 
 	private CanvasGroup _canvasGroup;
 
-	private RectTransform _rectTransform;
-
 	private bool _changed;
+
+	private Tween _activeTween;
 
 	private Exhibit _exhibit;
 
 	public Image MainImage => image;
 
-	public RectTransform RectTransform => _rectTransform;
+	public RectTransform RectTransform { get; private set; }
 
 	public Vector3 CenterWorldPosition
 	{
@@ -100,7 +100,7 @@ public class ExhibitWidget : MonoBehaviour
 	private void Awake()
 	{
 		_canvasGroup = GetComponent<CanvasGroup>();
-		_rectTransform = (RectTransform)transform;
+		RectTransform = (RectTransform)transform;
 	}
 
 	private void LateUpdate()
@@ -119,6 +119,16 @@ public class ExhibitWidget : MonoBehaviour
 			{
 				image.sprite = sprite;
 			}
+		}
+		if (_activeTween == null && _exhibit.Active)
+		{
+			_activeTween = image.DOColor(new Color(0.6f, 0.6f, 0.6f, 1f), 0.6f).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.InCubic);
+		}
+		if (_activeTween != null && !_exhibit.Active)
+		{
+			_activeTween.Kill();
+			image.color = Color.white;
+			_activeTween = null;
 		}
 	}
 

@@ -1,8 +1,13 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using LBoL.Base;
+using LBoL.Base.Extensions;
 using LBoL.ConfigData;
 using LBoL.Core;
 using LBoL.Core.Adventures;
+using LBoL.EntityLib.Exhibits.Seija;
+using LBoL.EntityLib.Stages.NormalStages;
 using UnityEngine;
 using Yarn;
 
@@ -20,6 +25,13 @@ public sealed class BuduSuanming : Adventure
 	}
 
 	private const int CostMoney = 30;
+
+	private readonly List<Type> _pool = new List<Type>
+	{
+		typeof(Shendeng),
+		typeof(HolyGrail),
+		typeof(SihunYu)
+	};
 
 	protected override void InitVariables(IVariableStorage storage)
 	{
@@ -44,6 +56,23 @@ public sealed class BuduSuanming : Adventure
 			storage.SetValue("$hostId", hostId);
 			storage.SetValue("$hostName", hostName);
 			storage.SetValue("$firstName", title);
+		}
+		FinalStage finalStage = null;
+		foreach (Stage stage2 in GameRun.Stages)
+		{
+			if (stage2 is FinalStage finalStage2)
+			{
+				finalStage = finalStage2;
+				break;
+			}
+		}
+		if (finalStage != null)
+		{
+			RandomGen rand = new RandomGen(GameRun.FinalBossSeed);
+			Exhibit exhibit = LBoL.Core.Library.CreateExhibit(_pool.Sample(rand));
+			storage.SetValue("$seijaFlag", boolValue: true);
+			storage.SetValue("$seijaItem", exhibit.Id);
+			storage.SetValue("$seijaItemName", exhibit.Name);
 		}
 	}
 }

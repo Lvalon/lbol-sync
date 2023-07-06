@@ -6,7 +6,6 @@ using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Units;
 using LBoL.EntityLib.StatusEffects.Cirno;
-using LBoL.EntityLib.StatusEffects.Neutral.Blue;
 
 namespace LBoL.EntityLib.UltimateSkills;
 
@@ -15,18 +14,24 @@ public sealed class CirnoUltU : UltimateSkill
 {
 	public CirnoUltU()
 	{
-		TargetType = TargetType.SingleEnemy;
-		GunName = "FrozenOrb";
+		TargetType = TargetType.AllEnemies;
+		GunName = "完美冻结";
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector)
 	{
-		EnemyUnit enemy = selector.GetEnemy(Battle);
-		yield return new DamageAction(Owner, Battle.AllAliveEnemies, Damage, GunName);
-		if (!Battle.BattleShouldEnd && (enemy == null || enemy.IsAlive))
+		yield return new DamageAction(Owner, selector.GetUnits(Battle), Damage, GunName);
+		if (Battle.BattleShouldEnd)
 		{
-			yield return new ApplyStatusEffectAction<Cold>(enemy);
-			yield return new ApplyStatusEffectAction<ChillSe>(enemy, Value1);
+			yield break;
+		}
+		Unit[] units = selector.GetUnits(Battle);
+		foreach (Unit unit in units)
+		{
+			if (unit.IsAlive)
+			{
+				yield return new ApplyStatusEffectAction<Cold>(unit);
+			}
 		}
 	}
 }

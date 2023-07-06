@@ -18,6 +18,11 @@ public sealed class Chaowo : StatusEffect
 		{
 			React(new RemoveStatusEffectAction(statusEffect));
 		}
+		Dunwu statusEffect2 = unit.GetStatusEffect<Dunwu>();
+		if (statusEffect2 != null)
+		{
+			React(new RemoveStatusEffectAction(statusEffect2));
+		}
 	}
 
 	protected override void OnRemoved(Unit unit)

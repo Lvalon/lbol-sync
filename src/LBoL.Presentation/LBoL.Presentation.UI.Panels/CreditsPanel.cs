@@ -1,4 +1,7 @@
+using System.Collections;
 using DG.Tweening;
+using LBoL.Core;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,7 +16,7 @@ public class CreditsPanel : UiPanel, IInputActionHandler
 	private Button returnButton;
 
 	[SerializeField]
-	private GameObject tipText;
+	private TextMeshProUGUI tipText;
 
 	[SerializeField]
 	private RawImage scrollBg;
@@ -25,23 +28,32 @@ public class CreditsPanel : UiPanel, IInputActionHandler
 	private RawImage bg2;
 
 	[SerializeField]
-	private float totalDuration = 60f;
+	private float totalDuration = 40f;
 
 	[SerializeField]
 	private float totalLength;
 
 	private Sequence _mainSequence;
 
+	private Coroutine _closer;
+
 	private void Awake()
 	{
 		returnButton.onClick.AddListener(Hide);
-		tipText.SetActive(value: false);
 	}
 
 	protected override void OnShowing()
 	{
-		tipText.SetActive(value: false);
 		UiManager.PushActionHandler(this);
+		tipText.text = string.Format("UI.SkipHint".Localize(), UiManager.GetSkipString());
+		tipText.gameObject.SetActive(value: true);
+		_closer = StartCoroutine("Closer");
+	}
+
+	private IEnumerator Closer()
+	{
+		yield return new WaitForSeconds(5f);
+		tipText.gameObject.SetActive(value: false);
 	}
 
 	protected override void OnShown()
@@ -64,7 +76,12 @@ public class CreditsPanel : UiPanel, IInputActionHandler
 		_mainSequence.SetUpdate(isIndependentUpdate: true).SetDelay(2f).SetLink(gameObject)
 			.OnComplete(() =>
 			{
-				tipText.SetActive(value: true);
+				if (_closer != null)
+				{
+					StopCoroutine(_closer);
+				}
+				tipText.text = "UI.SideCloseHint".Localize();
+				tipText.gameObject.SetActive(value: true);
 			});
 	}
 

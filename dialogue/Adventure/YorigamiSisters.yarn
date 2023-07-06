@@ -22,7 +22,7 @@ title: Main
 <<crossfadeAdventureImage "2" 0.2>>
 <<enemyTitle Shion>>
 <<lEnemyName Shion>>
-"Their original price is 100$, but we're offering a special discount of |g:{$discountRate}%| on all first-time purchases~" #line:0e93370
+"Their original price is 100<sprite="Point" name="Gold">, but we're offering a special discount of |g:{$discountRate}%| on all first-time purchases~" #line:0e93370
 <<optionCard 1 {$aJewellery}>>
 <<optionCard 2 {$buyPeace}>>
 <<if hasMoney($payment)>>
@@ -37,19 +37,24 @@ title: Main
     <<crossfadeAdventureImage "3" 0.2>>
     <<consumeMoney {$payment}>>
     <<gainCards {$aJewellery}>>
-    <<lPlayerName>>
-    "What a satisfying shopping experience... when is your next sale?!" #line:0b88a7e
+    <<if getPlayerId() == "Cirno">>
+        <<lPlayerName>>
+        "I like the cold stuff the best~ When is the next stocking?" #line:0f93cc6
+    <<else>>
+        <<lPlayerName>>
+        "What a satisfying shopping experience... when is your next sale?!" #line:0b88a7e
+    <<endif>>
     <<lEnemyName Jyoon>>
     "The 'Yorigami Sisters's Second-hand Jewelry Sale' will only be held at night." #line:083ab19
     <<crossfadeAdventureImage "4" 0.2>>
     <<lEnemyName Shion>>
     "And the incident has brought us a long night, which means—there'll be a sale everyday!" #line:053b6d2
--> [Refuse to Buy] Pay {$protectionFee} <sprite="Point" name="Gold">, or gain Misfortune:|{getCardName($buyPeace)}|. #line:03a90b9
+-> [Refuse to Buy] Pay {$protectionFee} <sprite="Point" name="Gold">, or gain Misfortune: |{getCardName($buyPeace)}|. #line:03a90b9
     <<crossfadeAdventureImage "5" 0.2>>
-    <<lEnemyName Shion>>
+    <<lEnemyName Jyoon>>
     "So you wanna do this the hard way... hey, mind possessing her, sis?" #line:096777f
     <<crossfadeAdventureImage "6" 0.2>>
-    <<lEnemyName Jyoon>>
+    <<lEnemyName Shion>>
     "Is it a good idea to punish someone as broke as her? Though it's not necessarily a bad thing." #line:09653e9
     <<optionCard 2 {$buyPeace}>>
     -> [Spare Me] Pay {$protectionFee} <sprite="Point" name="Gold">. <<if hasMoney($protectionFee)>> #line:027fc29
@@ -62,6 +67,9 @@ title: Main
         <<elseif getPlayerId() == "Sakuya">>
             <<lPlayerName>>
             "Take it, just don't pester me anymore. I'd also like an invoice." #line:070d439
+        <<elseif getPlayerId() == "Cirno">>
+            <<lPlayerName>>
+            "Take it, take it, little paper for shiny." #line:0c347c6
         <<else>>
             <<lPlayerName>>
             "I have money! Stay calm!" #line:0f29356
@@ -85,6 +93,9 @@ title: Main
         <<elseif getPlayerId() == "Sakuya">>
             <<lPlayerName>>
             "I suppose I'll see what it's like to be poor for a while..." #line:0503e40
+        <<elseif getPlayerId() == "Cirno">>
+            <<lPlayerName>>
+            "My money is frozen..." #line:0d151bd
         <<else>>
             <<lPlayerName>>
             "Stay away from me...!" #line:039060c

@@ -15,6 +15,9 @@ public sealed class FakeTimeline : Card
 	{
 		yield return DefenseAction(cast: false);
 		yield return AttackAction(selector);
-		yield return BuffAction<TimeAuraSe>(Value1);
+		if (!Battle.BattleShouldEnd)
+		{
+			yield return BuffAction<TimeAuraSe>(Value1);
+		}
 	}
 }

@@ -1,12 +1,8 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Linq;
-using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Adventures;
-using LBoL.Core.Battle.Interactions;
 using LBoL.Core.Cards;
 using LBoL.Core.Randoms;
 using Yarn;
@@ -30,27 +26,7 @@ public sealed class EternityAscension : Adventure
 
 	protected override void InitVariables(IVariableStorage storage)
 	{
-		Card card = GameRun.RollCard(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyUncommon, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot));
-		storage.SetValue("$cardsMorph", card.Id);
-	}
-
-	[RuntimeCommand("morphCards", "")]
-	[UsedImplicitly]
-	public IEnumerator MorphCards(string description)
-	{
-		List<Card> deck = GameRun.BaseDeckWithOutUnremovable.Where((Card c) => c.CardType != CardType.Misfortune && c.CardType != CardType.Status).ToList();
-		int count = Math.Min(deck.Count, 2);
-		if (count == 0)
-		{
-			yield return null;
-		}
-		SelectCardInteraction interaction = new SelectCardInteraction(count, count, deck)
-		{
-			CanCancel = false,
-			Description = description
-		};
-		yield return GameRun.InteractionViewer.View(interaction);
-		IReadOnlyList<Card> selectedCards = interaction.SelectedCards;
-		GameRun.RemoveDeckCards(selectedCards, triggerVisual: true);
+		Card card = GameRun.RollTransformCard(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyUncommon, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot));
+		storage.SetValue("$transformCard", card.Id);
 	}
 }

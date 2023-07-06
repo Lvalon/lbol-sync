@@ -8,7 +8,7 @@
 // <<declare $uncommonCard3 = "">>
 // <<declare $rareCard = "">>
 // <<declare $exhibit = "">>
-// <<declare $cardsMorph = "">>
+// <<declare $transformCard = "">>
 // <<declare $rareExhibit = "">>
 // <<declare $bonusNo1 = 0>>
 // <<declare $bonusNo2 = 0>>
@@ -63,7 +63,7 @@ title: Main
         <<optionRandomExhibit {$tipRareExhibit} {$rareExhibit}>>
     <<endif>>
     <<if $tipTransformCard > 2>>
-        <<optionRandomCard {$tipTransformCard} {$cardsMorph}>>
+        <<optionRandomCard {$tipTransformCard} {$transformCard}>>
     <<endif>>
     -> [Sponsor] Gain {$money} <sprite="Point" name="Gold">. #line:01d41f9
         <<gainMoney {$money}>>
@@ -145,9 +145,8 @@ title: Bonus6
 ---
 <<varLine transformMessage>>
 Choose a card from the deck to transform. #line:0690705
-<<morphDeckCard {escape($transformMessage)}>>
+<<transformDeckCard {escape($transformMessage)} {$transformCard}>>
 {getPlayerName()} Feel the need to use some extraordinary ways to solve the problem tonight. #line:083db87
-<<gainCards {$cardsMorph}>>
 <<jump TakePill>>
 ===
 

@@ -111,7 +111,15 @@ public abstract class Station
 		}
 		int money = ((Act == 3) ? GameRun.GameRunEventRng.NextInt(GlobalConfig.EliteStationMoney[0], GlobalConfig.EliteStationMoney[1]) : GameRun.GameRunEventRng.NextInt(GlobalConfig.EnemyStationMoney[0], GlobalConfig.EnemyStationMoney[1]));
 		int money2 = GameRun.ModifyMoneyReward(money);
-		AddRewards(StationReward.CreateMoney(money2), Stage.GetEnemyCardReward());
+		if (GameRun.ExtraExhibitReward != null)
+		{
+			AddRewards(StationReward.CreateMoney(money2), Stage.GetEnemyCardReward(), StationReward.CreateExhibit(GameRun.ExtraExhibitReward));
+			GameRun.ExtraExhibitReward = null;
+		}
+		else
+		{
+			AddRewards(StationReward.CreateMoney(money2), Stage.GetEnemyCardReward());
+		}
 		GameRun.StationRewardGenerating.Execute(new StationEventArgs
 		{
 			Station = this,

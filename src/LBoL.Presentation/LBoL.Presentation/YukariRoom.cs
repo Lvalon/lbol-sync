@@ -5,7 +5,6 @@ using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Rendering;
-using UnityEngine.Rendering.Universal;
 using UnityEngine.Serialization;
 
 namespace LBoL.Presentation;
@@ -104,9 +103,7 @@ public class YukariRoom : MonoBehaviour
 		_volume.profile = yukariBloom;
 		_volume.weight = 1f;
 		CameraController.MainVolume.weight = 0f;
-		Camera mainCamera = CameraController.MainCamera;
-		mainCamera.GetUniversalAdditionalCameraData().renderPostProcessing = true;
-		int cullingMask = mainCamera.cullingMask;
+		int cullingMask = CameraController.MainCamera.cullingMask;
 		cullingMask &= ~LayerMask.GetMask("Background");
 		_overlayCam = CameraController.SplitSceneCameraByLayer("Yukari Camera", cullingMask);
 		_floatingTimer = 0f;
@@ -171,7 +168,6 @@ public class YukariRoom : MonoBehaviour
 		_floatingTransition = 0f;
 		CameraController.DestroySceneSubCamera(_overlayCam);
 		_overlayCam = null;
-		CameraController.MainCamera.GetUniversalAdditionalCameraData().renderPostProcessing = false;
 		CameraController.MainVolume.weight = 1f;
 		_volume.weight = 0f;
 		UnityEngine.Object.Destroy(_volume.gameObject);

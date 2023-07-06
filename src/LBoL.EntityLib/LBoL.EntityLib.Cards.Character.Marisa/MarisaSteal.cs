@@ -6,7 +6,6 @@ using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
 using LBoL.EntityLib.Cards.Neutral.NoColor;
-using LBoL.EntityLib.StatusEffects.Basic;
 
 namespace LBoL.EntityLib.Cards.Character.Marisa;
 
@@ -15,10 +14,10 @@ public sealed class MarisaSteal : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return new AddCardsToHandAction(Library.CreateCard<PManaCard>());
-		if (Value1 > 0)
+		yield return new AddCardsToHandAction(Library.CreateCards<PManaCard>(Value1));
+		if (Value2 > 0)
 		{
-			yield return DebuffAction<NextTurnLoseRandomMana>(Battle.Player, Value1);
+			yield return new LockRandomTurnManaAction(Value2);
 		}
 	}
 }

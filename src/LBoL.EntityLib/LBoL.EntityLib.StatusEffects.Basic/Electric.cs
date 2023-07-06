@@ -19,10 +19,14 @@ public sealed class Electric : StatusEffect
 
 	private IEnumerable<BattleAction> OnDamageReceived(DamageEventArgs args)
 	{
-		if (args.Source != Owner && args.Source.IsAlive && args.DamageInfo.DamageType == DamageType.Attack && args.DamageInfo.Amount > 0f)
+		if (args.Source != Owner && args.Source.IsAlive)
 		{
-			NotifyActivating();
-			yield return new DamageAction(Owner, args.Source, DamageInfo.Reaction(Level));
+			DamageInfo damageInfo = args.DamageInfo;
+			if (damageInfo.DamageType == DamageType.Attack && damageInfo.Amount > 0f)
+			{
+				NotifyActivating();
+				yield return new DamageAction(Owner, args.Source, DamageInfo.Reaction(Level));
+			}
 		}
 	}
 }

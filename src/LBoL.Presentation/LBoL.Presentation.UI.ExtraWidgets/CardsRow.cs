@@ -42,11 +42,10 @@ public class CardsRow : RecyclableScrollRectWidget.RecyclableCell
 				CardWidget obj = cardsWidgets[i];
 				bool flag = MuseumPanel.IsCardRevealed(enumerator.Current);
 				Card current = enumerator.Current;
-				bool flag2 = current != null && current.Config.DebugLevel == 1;
+				bool flag2 = current != null && current.Config.DebugLevel == 1 && !GameMaster.ShowAllCardsInMuseum;
 				obj.TooltipEnabled = flag;
 				obj.NotReveal = !flag;
-				Card current2 = enumerator.Current;
-				obj.NotReadyInMuseum = current2 != null && current2.Config.DebugLevel == 1;
+				obj.NotReadyInMuseum = flag2;
 				obj.GetComponent<ShowingCard>().enabled = flag && !flag2;
 				obj.Card = enumerator.Current;
 				cardLockMaskList[i].SetActive(MuseumPanel.IsCardLocked(enumerator.Current?.Id));

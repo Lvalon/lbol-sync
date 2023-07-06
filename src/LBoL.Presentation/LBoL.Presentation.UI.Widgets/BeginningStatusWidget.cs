@@ -40,7 +40,7 @@ public class BeginningStatusWidget : MonoBehaviour
 		{
 			for (int i = 0; i < mana.GetValue(color); i++)
 			{
-				Object.Instantiate(manaPrefab, manaLayout.transform).SetColor(color);
+				Object.Instantiate(manaPrefab, manaLayout.transform).SetBaseMana(color);
 			}
 		}
 		healthValue.text = health.ToString();

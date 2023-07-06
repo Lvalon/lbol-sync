@@ -11,6 +11,8 @@ public sealed class GameRunStartupParameters
 {
 	public GameMode Mode { get; set; }
 
+	public bool ShowRandomResult { get; set; }
+
 	public ulong? Seed { get; set; }
 
 	public GameDifficulty Difficulty { get; set; }

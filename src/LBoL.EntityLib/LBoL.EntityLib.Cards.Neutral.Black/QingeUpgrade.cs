@@ -24,8 +24,7 @@ public sealed class QingeUpgrade : Card
 		{
 			yield break;
 		}
-		Card thisInDeck = GameRun.GetDeckCardByInstanceId(InstanceId);
-		List<Card> list = GameRun.BaseDeck.Where((Card card2) => card2.CanUpgradeAndPositive && card2 != thisInDeck).ToList();
+		List<Card> list = GameRun.BaseDeck.Where((Card card2) => card2.CanUpgradeAndPositive).ToList();
 		if (list.Count <= 0)
 		{
 			yield break;

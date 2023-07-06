@@ -693,12 +693,6 @@ public class VnPanel : UiPanel
 		nextButton.gameObject.SetActive(value: false);
 		skipIcon.gameObject.SetActive(value: false);
 		tempArtText.gameObject.SetActive(value: false);
-		GameMaster.SettingsChanged += OnSettingsChanged;
-	}
-
-	public void OnDestroy()
-	{
-		GameMaster.SettingsChanged -= OnSettingsChanged;
 	}
 
 	protected override void OnShowing()
@@ -724,22 +718,6 @@ public class VnPanel : UiPanel
 		else
 		{
 			SetUserSkipping(value: false);
-		}
-	}
-
-	private void OnSettingsChanged(GameSettingsSaveData setting)
-	{
-		if (!setting.ShowRandomResult)
-		{
-			ClearOptionSource();
-		}
-		OptionWidget[] array = optionWidgets;
-		foreach (OptionWidget optionWidget in array)
-		{
-			if (optionWidget.isActiveAndEnabled)
-			{
-				optionWidget.UpdateData();
-			}
 		}
 	}
 
@@ -1481,14 +1459,17 @@ public class VnPanel : UiPanel
 
 	[RuntimeCommand("optionCard", "")]
 	[UsedImplicitly]
-	public void OptionCard(int index, string cardId, bool isUpgraded = false)
+	public void OptionCard(int index, string cardId, bool? isUpgraded = null)
 	{
 		Card card = LBoL.Core.Library.CreateCard(cardId);
-		if (isUpgraded)
+		if (!isUpgraded.HasValue)
+		{
+			GameRun?.UpgradeNewDeckCardOnFlags(card);
+		}
+		else if (isUpgraded.Value)
 		{
 			card.Upgrade();
 		}
-		GameRun?.UpgradeNewDeckCardOnFlags(card);
 		GetOptionDataCache(index - 1).AddCard(card, isRandomResult: false);
 		GameMaster.RevealCard(cardId);
 	}

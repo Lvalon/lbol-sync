@@ -4,6 +4,6 @@ using LBoL.Core;
 namespace LBoL.EntityLib.Exhibits.Seija;
 
 [UsedImplicitly]
-public class SihunYu : Exhibit
+public sealed class SihunYu : Exhibit
 {
 }

@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using System.Linq;
 using LBoL.Base;
 using LBoL.Core.Cards;
+using LBoL.Core.Exhibits;
 
 namespace LBoL.Core.Battle.BattleActions;
 
@@ -49,6 +51,7 @@ public sealed class UseCardAction : BattleAction
 
 	internal override IEnumerable<Phase> GetPhases()
 	{
+		Battle.PlayedCardInCirnoFreezing = Battle.CirnoFreezing;
 		yield return CreateEventPhase("CardUsing", Args, Battle.CardUsing);
 		yield return CreatePhase("Precondition", () =>
 		{
@@ -89,7 +92,11 @@ public sealed class UseCardAction : BattleAction
 			if (precondition == null || !precondition.IsCanceled)
 			{
 				Card card = Args.Card;
-				Battle.React(new Reactor(card.GetActions(Args.Selector, Args.ConsumingMana, _precondition, damageActions)), card, ActionCause.Card);
+				if (card.CardType == CardType.Friend)
+				{
+					card.Summoning = !card.Summoned;
+				}
+				Battle.React(new Reactor(card.GetActions(Args.Selector, Args.ConsumingMana, _precondition, damageActions, card.Summoning)), card, ActionCause.Card);
 			}
 		});
 		if (damageActions.Count > 0)
@@ -105,6 +112,27 @@ public sealed class UseCardAction : BattleAction
 			if (enumerable != null)
 			{
 				Battle.React(new Reactor(enumerable), null, ActionCause.CardUse);
+			}
+			if (Battle.PlayedCardInCirnoFreezing)
+			{
+				Card card = Battle.HandZone.FirstOrDefault((Card card2) => card2 is CirnoFreeze);
+				if (card != null)
+				{
+					Battle.React(new ExileCardAction(card), null, ActionCause.CardUse);
+				}
+				Battle.PlayedCardInCirnoFreezing = false;
+			}
+			if (Battle.DrawAfterDiscard > 0)
+			{
+				int drawAfterDiscard = Battle.DrawAfterDiscard;
+				Battle.DrawAfterDiscard = 0;
+				Battle.React(new DrawManyCardAction(drawAfterDiscard), null, ActionCause.CardUse);
+			}
+			if (Battle.GameRun.YichuiPiaoFlag > 0 && Battle.HandZone.Count == 0)
+			{
+				YichuiPiao exhibit = Battle.Player.GetExhibit<YichuiPiao>();
+				exhibit.NotifyActivating();
+				Battle.React(new DrawCardAction(), exhibit, ActionCause.Exhibit);
 			}
 		});
 		yield return CreatePhase("Record", () =>

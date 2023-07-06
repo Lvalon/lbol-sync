@@ -26,6 +26,6 @@ public sealed class StarlightTaifengSummoner : Card
 		StarlightTaifeng starlightTaifeng = Library.CreateCard<StarlightTaifeng>(IsUpgraded);
 		starlightTaifeng.DeltaDamage = SynergyAmount(consumingMana, ManaColor.Red) * Value1;
 		starlightTaifeng.DeltaValue1 = SynergyAmount(consumingMana, ManaColor.Black, 2);
-		yield return new AddCardsToDrawZoneAction(new StarlightTaifeng[1] { starlightTaifeng }, DrawZoneTarget.Random);
+		yield return new AddCardsToDrawZoneAction(new StarlightTaifeng[1] { starlightTaifeng }, (!IsUpgraded) ? DrawZoneTarget.Random : DrawZoneTarget.Top);
 	}
 }

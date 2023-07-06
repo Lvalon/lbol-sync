@@ -28,17 +28,15 @@ public sealed class RemiliaMeet : Adventure
 			if (item.CardType == CardType.Attack && item.IsBasic)
 			{
 				list.Add(item);
-				if (item.Cost.Amount == 1)
+				Card card = ((item.Cost.Amount != 1) ? ((Card)LBoL.Core.Library.CreateCard<VampireShoot2>()) : ((Card)LBoL.Core.Library.CreateCard<VampireShoot1>()));
+				if (item.IsUpgraded)
 				{
-					list2.Add(LBoL.Core.Library.CreateCard<VampireShoot1>());
+					card.Upgrade();
 				}
-				else
-				{
-					list2.Add(LBoL.Core.Library.CreateCard<VampireShoot2>());
-				}
+				list2.Add(card);
 			}
 		}
-		GameRun.RemoveDeckCards(list);
+		GameRun.RemoveDeckCards(list, triggerVisual: false);
 		GameRun.AddDeckCards(list2, triggerVisual: true);
 	}
 

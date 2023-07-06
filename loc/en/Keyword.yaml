@@ -97,7 +97,9 @@ Instinct:
 XCost:
   Name: X Cost
   Description: 'When this card is played, excess floating mana is spent to pay for
-    |X|.'
+    |X|.
+
+    (set cost in the lower left corner mana panel)'
 
 Synergy:
   Name: Synergy Y
@@ -105,13 +107,13 @@ Synergy:
 
 Scry:
   Name: Scry X
-  Description: 'Look at the top X cards of the draw pile. Any number of them may be
-    sent to the discard pile.'
+  Description: 'Look at the top X cards of the draw pile in order. Any number of them
+    may be sent to the discard pile.'
 
 Purify:
   Name: Purify X
   Description: 'Convert X of the most abundant mana color to <sprite="ManaSprite"
-    name="C">.'
+    name="C"> colorless mana.'
 
 Expel:
   Name: Expel
@@ -131,20 +133,50 @@ Overdrive:
 
 Grow:
   Name: Growth
-  Description: 'When this card is played, improve it by the listed quality until end
-    of combat.'
+  Description: 'When played, improve this card by its |Growth| effect until end of
+    combat.'
 
 GamerunInitial:
   Name: Game Run Initial
   Description: Mark for Game Run Initial (Debug).
 Echo:
   Name: Echo
-  Description: If this card is not a |Copy|, add a copy to your hand after playing
-    it.
+  Description: When played, if this card isn't a |Copy|, add a copy of it to your
+    hand. It has |Exile| and loses |Echo|.
 AutoExile:
   Name: Auto Exile
-  Description: "When you're about to exceed your hand size, |Exile| this card.\n(The\
-    \ left-most card in the hand with |Auto Exile| is |Exiled| first.)"
+  Description: "When you're about to exceed your hand size, |Exile| this card.\nThe\
+    \ leftmost card in the hand with |Auto-Exile| is |Exiled| first.\nDoesn't trigger\
+    \ certain effects that may lead to infinite loops."
 Agent:
   Name: Mental State
   Description: You may only have one |Mental State| active at once.
+Overdraft:
+  Name: Overdraft X
+  Description: "At the start of your next turn, lose X mana at random.\n(Indicated\
+    \ at the top left of the screen.)"
+CopyHint:
+  Name: Copy
+  Description: A |Copy| of a card that was added during combat. |Copies| can't be
+    copied.
+Loyalty:
+  Name: Unity
+  Description: "Used to activate |a:Active Skills| and |u:Ultimate Skills|.\nAfter\
+    \ being reduced to zero or using their |u:Ultimate Skill|, remove that |Teammate|\
+    \ card from combat."
+FriendCard:
+  Name: Teammate
+  Description: "After being summoned, |Teammates| can grant a variety of different\
+    \ effects."
+Friend:
+  Name: Teammate
+  Description: "When played, summons a |Teammate|.\nIts <sprite=\"Passive\" name=\"\
+    x\"> |f:Passive Skill| triggers only once each turn (usually, at the end of your\
+    \ turn).\nThis card can be played again to trigger its <sprite=\"Active\" name=\"\
+    x\"> |a:Active Skill| or <sprite=\"Ultimate\" name=\"x\"> |u:Ultimate Skill|."
+FriendSummoned:
+  Name: Teammate (Summoned)
+  Description: "Remains in the hand between turns.\nIts <sprite=\"Passive\" name=\"\
+    x\"> |f:Passive Skill| triggers only once each turn (usually, at the end of your\
+    \ turn).\nThis card can be played to trigger its <sprite=\"Active\" name=\"x\"\
+    > |a:Active Skill| or <sprite=\"Ultimate\" name=\"x\"> |u:Ultimate Skill|."

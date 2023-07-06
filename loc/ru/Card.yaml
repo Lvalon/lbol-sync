@@ -15,17 +15,18 @@ YaoguaiBuster:
     many='раз' other='раза'}.
   Name: Истребитель ёкаев
 DoubleJiejie:
-  UpgradedDescription: "Наносит {Damage} урона.\nЕсли у {PlayerName:g} есть |Барьер|\
-    \ или |Защита|, вместо этого наносит {Damage} урона дважды."
+  UpgradedDescription: "Наносит {Damage} урона {Value1} {Value1:plural one='раз' few='раза'\
+    \ many='раз' other='раза'}.\n"
   Description: "Наносит {Damage} урона.\nЕсли у {PlayerName:g} есть |Барьер|, вместо\
-    \ этого наносит {Damage} урона дважды."
+    \ этого наносит столько же урона {Value1} {Value1:plural one='раз' few='раза'\
+    \ many='раз' other='раза'}."
   Name: Двухуровневый барьер
 Fengmozhen:
   Description: Наносит {Damage} урона.
-  Name: Очищающие иглы
+  Name: Усмиряющие иглы
 Shenyuzha:
   Description: Даёт {Block} |Защиты|.
-  Name: Талисман божественной ауры
+  Name: Божественный талисман
 YinyangCard:
   Name: Сфера Инь-ян
   Description: "Наносит {Damage} урона.\nДаёт {Shield} |Барьера|."
@@ -40,7 +41,7 @@ Jinfuzhen:
     \ {PlayerName:g} есть |Барьер|."
   Name: Связывающий барьер
 JingshenYishi:
-  Description: "Даёт {Block} |Защиты|.\n|Изгоняет| случайную карту из руки."
+  Description: "Даёт {Block} |Защиты|.\n|Изгоните| карту из руки."
   Name: Ритуал очищения
 MengzhiYuzha:
   Description: "Наносит {Damage} урона.\nДобавляет |Иглу запечатывания| в руку."
@@ -49,6 +50,8 @@ MengzhiYuzha:
 Fengmozhen4:
   Description: Наносит {Damage} урона всем врагам.
   Name: Круг, запечатывающий зло
+  UpgradedDescription: Наносит {Damage} урона всем врагам {Value1} {Value1:plural
+    one='раз' few='раза' many='раз' other='раза'}.
 YinyangBaoyu:
   Description: "Наносит {Damage} урона.\nДобавляет |Сферу Инь-Янь| в руку."
   Name: Сфера двойственности
@@ -58,9 +61,9 @@ TwoBalls:
     в руку.
   Name: Сбалансированные сферы
 Changzhizhen:
-  Description: "|Пока находиться в руке:| Урон этой карты увеличивается на {Value2}\
-    \ в этом бою, когда один из бафов {PlayerName:g} исчезает.\n|Когда оставляется:|\
-    \ Наносит {Value1} урона случайному врагу."
+  Description: "|Пока находится в руке:| Урон этой карты в текущем бою увеличивается\
+    \ на {Value2}, когда {PlayerName:g} теряет поз. эффект.\n|В конце хода:| Наносит\
+    \ {Value1} урона случайному врагу."
   Name: Постоянный барьер
 TuimofuLuanwu:
   Description: Наносит {Damage} урона случайному врагу {Value1:plural one='% раз'
@@ -87,7 +90,8 @@ ZhujiThreeGod:
   Name: Призыв Сумиёси
 Zhuizongfu:
   Description: "Наносит {Damage} урона случайному врагу {Value1:plural one='% раз'\
-    \ other='% раза'}.\nДобавляет {Mana}, если у {PlayerName:g} есть |Барьер|."
+    \ other='% раза'}.\nЕсли у {PlayerName:g} есть |Временная огневая мощь|, даёт\
+    \ {Mana} маны."
   Name: Амулет наведения
 YakongDianxue:
   Description: "Наносит {Damage} урона.\nЭта карта возвращается из Сброса в руку,\
@@ -145,6 +149,7 @@ DanmuDuijue:
 SmallPanding:
   Description: "Даёт {Value1} |Уворота|.\nДаёт {Value2} |Уязвимости|."
   Name: Маленький хитбокс
+  UpgradedDescription: Даёт {Value1} |Уворота|.
 ReimuLucky:
   Description: "Даёт {Value1} |Талисман|.\nДаёт {Value2} <sprite=\"Point\" name=\"\
     Gold\">."
@@ -201,7 +206,7 @@ Wunvyu:
     \ урон этой карты увеличивается на {Value2} в этой битве."
   Name: Самые зловещие сферы Хакурей
 FreeFly:
-  Description: В начале хода {PlayerName:g} добавляет {Mana}.
+  Description: В начале хода {PlayerName:g} получает {Mana}.
   Name: Свободный полёт
   FlavorText: Способность летать - это чрезвычайная редкость во внешнем мире, однако
     в Генсокё - это обыденность.
@@ -249,8 +254,6 @@ MarisaBlockB:
 CraftPotion:
   Description: Добавляет {Value1:plural one='% |Нестабильное зелье|' other='% |Нестабильных
     зелий|'} в стопку добора.
-  UpgradedDescription: "Добавляет {Value1} |Нестабильное зелье| в стопку добора.\n\
-    Возьмите {Value1:plural one='% карту' other='% карты'}."
   Name: Зельеварение
 SakuyaAttackW:
   Description: Наносит {Damage} урона.
@@ -421,10 +424,6 @@ HatateDiscard:
   Description: "Сбросьте {Value1:plural one='% карту' other='% карты'}.\nДобавляет\
     \ {Mana}."
   Name: Производство новостей
-LeidiBlizzard:
-  Description: "Наносит {Damage} урона всем врагам.\nНакладывает {Value1} |Обморожения|\
-    \ на всех врагов."
-  Name: Затяжные холода
 GuijiZaoxingYuan:
   Description: "Даёт {Block} |Защиты|.\nНаносит {Damage} урона.\nЭта карта превратится\
     \ в другую |Скульптуру| до конца битвы."
@@ -540,10 +539,6 @@ Astrology:
   Description: "Предскажите {Scry:plural one='% карту' other='% карты'}.\nВозьмите\
     \ {Value1:plural one='% карту' other='% карты'}."
   Name: Астрология
-RandomShoot:
-  Description: Наносит {Damage} урона случайному врагу {Value1:plural one='% раз'
-    other='% раза'}.
-  Name: Непроизвольный выстрел
 DropBook:
   Description: "Даёт {Block} |Защиты|.\nДобавляет {Value1:plural one='% |Астрологию|'\
     \ other='% |Астрологии|'} в руку."
@@ -553,8 +548,6 @@ DarkSatellite:
     \ карта в этом бою была чёрной."
   Name: Темный спутник
 WinterWarm:
-  ExtraDescription1: "Даёт {Value1} |Собранности|.\n|d:Дебют:| Возьмите {Value2:plural\
-    \ one='% карту' other='% карты'}."
   Description: "Даёт {Value1} |Собранности|.\n|Дебют:| Возьмите {Value2:plural one='%\
     \ карту' other='% карты'}."
   Name: Рукогрейка
@@ -692,9 +685,6 @@ CManaCard:
 PManaCard:
   Description: Добавляет {Mana}.
   Name: Радуга
-MultiShoot:
-  Description: Наносит {Damage} урона {Value1:plural one='% раз' other='% раза'}.
-  Name: Многократный выстрел
 Yuebiao:
   Description: '|Когда берётся в руку:| |Очищает| {Value1}.'
   Name: Лунный пейзаж
@@ -751,8 +741,7 @@ AyaNewsSakuyaSp:
     |Духовности|.'
   Name: Газета Бумбуммару - эксклюзив с Сакуей
 AyaNewsCirnoSp:
-  Description: '|Пока находиться в руке:| В конце хода {PlayerName:g} отнимает {Value1}
-    |Духовности|.'
+  Description: '|В конце хода:| Отнимает {Value1} |Духовности|.'
   Name: Газета Бумбуммару - эксклюзив с Чирно
 AyaNewsKoishiSp:
   Description: '|Пока находиться в руке:| В конце хода {PlayerName:g} отнимает {Value1}
@@ -761,7 +750,7 @@ AyaNewsKoishiSp:
 Riguang:
   Description: '|Пока находиться в руке:| В конце хода {PlayerName} получает {Value1}
     урона.'
-  Name: Преломление солнечного света
+  Name: Преломлённый солнечный свет
 Yueguang:
   Description: '|Когда берётся в руку:| Отнимает {Value1} случайной маны.'
   Name: Тихий лунный свет
@@ -776,7 +765,6 @@ MarisaSteal:
   Name: '"Одолжить" материалы'
   Description: "Добавляет |Радугу| в руку.\nВ начале следующего хода {PlayerName:g},\
     \ отнимает {Value1} случайной маны."
-  UpgradedDescription: Добавляет |Радугу| в руку.
   FlavorText: '"Есть ли у вас дома какие-нибудь хорошие магические материалы?"'
 AccuracyLaser:
   Name: Направленный лазер
@@ -950,7 +938,7 @@ SakuyaSpeedup:
   Description: Удваивает текущий |Всплеск Времени|.
   Name: Ускорить время
 RabbitFoot:
-  Description: '|В конце битвы:| Если эта карта не |Изгонялась|, получите {Value1}
+  Description: '|В конце битвы:| Если {SelfName} не |Изгонялась|, получите {Value1}
     <sprite="Point" name="Gold">.'
   Name: Кроличья лапка
 NewsPositive:
@@ -965,7 +953,7 @@ EmpCard:
     \ действовать {Value1} хода.\n|Кол-во использовании [{DeckCounter}]|"
   Name: ЭМИ-Пушка
 VampireShoot1:
-  Description: Наносит {Damage} урона. Восполняет {Value1} здоровья
+  Description: Наносит {Damage} урона. Восполняет {Value1} здоровья.
   Name: Выстрел вампира
 ToolRandomTool:
   Description: "Выберите одну из {Value1} случайных карт |Предметов| и добавьте её\
@@ -976,7 +964,7 @@ WanderingSoul:
     Эта карта все еще находится в разработке.\nПожалуйста, ожидайте грядущих обновлений."
   Name: Блуждающая душа
 VampireShoot2:
-  Description: Наносит {Damage} урона. Восполняет {Value1} здоровья
+  Description: Наносит {Damage} урона. Восполняет {Value1} здоровья.
   Name: Выпад вампира
 ToolDroneBlock:
   Description: "Даёт {Value1} |Оборонной матрицы|.\n|Кол-во использовании [{DeckCounter}]|"
@@ -1027,11 +1015,13 @@ ToolHeal:
   Description: "Восполняет {Value1} здоровья.\n|Кол-во использовании [{DeckCounter}]|"
   Name: Консервы
 MoonPurify:
-  UpgradedDescription: Выбранная карта в руке становится |Чистой| до конца битвы.
-    |d:(Её можно разыграть любым типом маны.)|
+  UpgradedDescription: Выбранная карта в руке становиться |Чистой| до конца битвы,
+    что убирает компонент цвета маны из стоимости. Приоритет отдаётся картам с цветной
+    маной в цене.
   Name: Убрать грязь
-  Description: Случайная карта в руке становиться |Чистой| до конца битвы. |d:(Её
-    можно разыграть любым типом маны.)|
+  Description: Случайная карта в руке становиться |Чистой| до конца битвы, что убирает
+    компонент цвета маны из стоимости. Приоритет отдаётся картам с цветной маной в
+    цене.
 ModuoluoFire:
   Description: Наносит {Value1} урона всем врагам, когда тратится <sprite="ManaSprite"
     name="P">.
@@ -1380,13 +1370,8 @@ SeeFengshui:
     \ |Защиты|, когда карта |Защиты| отправляется в стопку сброса во время |предсказывания|\
     \ этой картой."
   Name: Фен-Шуй манипуляции
-FakeHuiye:
-  Description: "|d:Эта карта пока в разработке.\nПожалуйста, следите за обновлениями!|"
 FlanBlack:
   Description: "|d:Эта карта находится в разработке.\nПожалуйста, следите за обновлениями!|"
-AttackWithEveryColor:
-  Description: '|За каждую затраченную этой картой ману разного цвета:| Наносит {Damage} урона.'
-  Name: Красочная атака
 Zhulianshen:
   Description: "Даёт {Block} |Защиты|.\nПредотвращает добавление в колоду следующих\
     \ {Value1} карт |Статуса|. (Они сразу |Изгоняются|.)"
@@ -1420,11 +1405,15 @@ ZoufangSnake:
     \ редких карт |Навыков| и добавьте ее в руку. Она |временно стоит| {Мана}."
   Name: Вера в коренных богов
 JunkoNightmare:
-  Description: "|d:Эта карта находится в разработке.\nПожалуйста, следите за обновлениями!|"
+  Description: "Наносит {Damage} урона всем врагам {Value1:plural one='% раз' other='%\
+    \ раза'}.\n|Изгоните| все карты с руки. Добавьте столько же карт |Чистоты|."
   Name: Дрожащий кошмар
+  UpgradedDescription: "Выберите до {Value2} карт.\nНаносит {Damage} урона всем врагам\
+    \ {Value1:plural one='% раз' other='% раза'}.\n|Изгоните| все остальные карты\
+    \ с руки. Добавьте столько же карт |Чистоты|."
 ToolMana:
   Name: Энергетик
-  Description: "Добавляет {Mana}.\n|Кол-во использовании [{DeckCounter}]|"
+  Description: "Добавляет {Mana}..\n|Кол-во использовании [{DeckCounter}]|"
 Xingguang:
   Name: Гламурный звездный свет
 Xuanguang:
@@ -1491,11 +1480,6 @@ FindCollection:
 JungleMaster:
   Description: "Даёт {Block} |Защиты|.\n|В начале битвы:| Даёт {Value1} |Барьера|."
   Name: Лесные жители
-ChillPotion:
-  Description: "|Нестабильные зелья| накладывают {Value1} |Обморожения| при использовании.\n\
-    Добавляет {Value2:plural one='% |Нестабильное зелье|' other='% |Нестабильных зелий|'}\
-    \ в стопку добора."
-  Name: Замораживающие химикаты
 RedMogu:
   Description: Накладывает {Value1} |Яда|.
   Name: Мухомор красный
@@ -1519,9 +1503,6 @@ RangziSeed:
     |Добор|.
   Description: Добавьте |Жизнь| на верх стопки добора. Она получает эффект |Добор|.
   Name: Осеняя жатва
-QianGui:
-  ExtraDescription1: "Наносит {Damage} урона.\n|d:Дебют:| Даёт {Value1} |Уворота|."
-  Description: "Наносит {Damage} урона.\n|Дебют:| Даёт {Value1} |Уворота|."
 DanmuJade:
   Description: "Наносит {Damage} урона всем врагам.\nДобавляет {Value1:plural one='%\
     \ |Радугу|' other='% |Радуги|'} в руку.\n|За каждую затраченную этой картой {Mana}:|\
@@ -1567,3 +1548,60 @@ Psychedelic:
 FangxiangAttack:
   Description: Если цель находится под действием |Яда|, нанести {Damage} урона. Иначе,
     наложить на цель {Value1} |Яда|.
+ReimuHeavyAttack:
+  Name: Кулак Хакурей
+  Description: "Наносит {Damage} урона.\nКаждая |Огневая мощь| дополнительно увеличивает\
+    \ урон этой карты на {Value1}."
+ReimuFreeAttack:
+  Description: "Даёт {Block} |Защиты|.\n{Value1:plural one='Следующая' other='Следующие'}\
+    \ {Value1} {Value1:plural one='атака' few='атаки' many='атак' other='атаки'} будут\
+    \ стоить {Mana} {Mana:plural one='ману' other='маны'}"
+ReimuShrine:
+  Name: Праздник в храме
+  Description: В начале хода {PlayerName} получает {Value1} |Временной духовности|.
+SuikaOut:
+  Name: Очищающий экзорцизм
+TigerNeijin:
+  Name: Тихий гнев
+MeilingAbility:
+  Description: '{PlayerName} получает в два раза больше |Огневой Мощи| и |Временной
+    Огневой Мощи|'
+PrismriverAll:
+  UpgradedDescription: "Добавляет {Mana}..\nВозьмите {Value1:plural one='% карту'\
+    \ other='% карты'}.\nПревращает всю ману, которую {PlayerName} получит в <sprite=\"\
+    ManaSprite\" name=\"P\">.\nДобавляет |Преломлённый солнечный свет|, |Тихий лунный\
+    \ свет и |Гламурный звездный свет| в стопку сброса."
+  Description: "Добавляет {Mana}..\nПревращает всю ману, которую {PlayerName} получит\
+    \ в <sprite=\"ManaSprite\" name=\"P\">.\nДобавляет |Преломлённый солнечный свет|,\
+    \ |Тихий лунный свет и |Гламурный звездный свет| в стопку сброса."
+BailianFire:
+  UpgradedDescription: "В начале хода {PlayerName:g}, добавляет случайную карту умения\
+    \ в руку. Она |временно стоит| {Mana} и имеет эффекты |Изгнания| и |Эфирности|.\n\
+    Вступает в силу немедленно."
+  Description: В начале хода {PlayerName:g}, добавляет случайную карту умения в руку.
+    Она |временно стоит| {Mana} и имеет эффекты |Изгнания| и |Эфирности|.
+  Name: Огни Хоккая
+LimaoAttack:
+  Description: "Наносит {Damage} урона всем врагам.\nДаёт {GainMana}.\n|Рост|: Даёт\
+    \ ещё {Mana}."
+PatchouliLibrary:
+  Description: "Добавляет {Mana}..\nВыберите одну из {Value1} редких карт и добавьте\
+    \ её в руку. Она имеет эффекты |Изгнания| и |Эфирности|."
+  UpgradedDescription: "Добавляет {Mana}..\nВыберите 1 из {Value1} редких карт или\
+    \ 1 из необычных карт и добавьте её в руку. Она имеет эффекты |Изгнания| и |Эфирности|."
+MoonTipsBag:
+  Name: Мешочек советов Юкари
+  Description: "Выберите {Value1} |Совет против луны|.\n|Кол-во использовании [{DeckCounter}]|"
+MoonTipsDefense:
+  Description: Даёт {Value1} |Барьера|.
+LarvaCure:
+  Description: "Убирает Яд с {PlayerName:g}.\n|Кол-во использовании [{DeckCounter}]|"
+  Name: Антидот
+Thought:
+  UpgradedDescription: "|Когда {SelfName} попадает в руку|: |Изгоните| её.\nДобавьте\
+    \ случайную |Улучшенную| карту с суммарной стоимостью в {Value1} маны в руку.\
+    \ Она |временно стоит| {Mana} и имеет эффекты |Изгнания| и |Эфирности|."
+  Name: Идея
+  Description: "|Когда {SelfName} попадает в руку|: |Изгоните| её.\nДобавьте случайную\
+    \ карту с суммарной стоимостью в {Value1} маны в руку. Она |временно стоит| {Mana}\
+    \ и имеет эффекты |Изгнания| и |Эфирности|."

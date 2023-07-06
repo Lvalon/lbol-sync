@@ -11,6 +11,9 @@ public class CostWidget : MonoBehaviour
 	public RectTransform rectTransform;
 
 	[SerializeField]
+	private GameObject costParent;
+
+	[SerializeField]
 	private TextMeshProUGUI costTmp;
 
 	[SerializeField]
@@ -22,9 +25,47 @@ public class CostWidget : MonoBehaviour
 	[SerializeField]
 	private GameObject costDown;
 
+	[SerializeField]
+	private GameObject loyaltyParent;
+
+	[SerializeField]
+	private TextMeshProUGUI loyaltyTmp;
+
+	private bool _showLoyalty;
+
+	public bool ShowLoyalty
+	{
+		get
+		{
+			return _showLoyalty;
+		}
+		set
+		{
+			if (_showLoyalty != value)
+			{
+				_showLoyalty = value;
+				if (_showLoyalty)
+				{
+					costParent.SetActive(value: false);
+					loyaltyParent.SetActive(value: true);
+				}
+				else
+				{
+					costParent.SetActive(value: true);
+					loyaltyParent.SetActive(value: false);
+				}
+			}
+		}
+	}
+
 	public void SetCost(Card card, bool hasEffect = true)
 	{
-		if (card.IsXCost)
+		ShowLoyalty = card.Summoned;
+		if (card.Summoned)
+		{
+			loyaltyTmp.text = card.Loyalty.ToString();
+		}
+		else if (card.IsXCost)
 		{
 			ManaGroup xCostRequiredMana = card.XCostRequiredMana;
 			if (xCostRequiredMana.IsEmpty)

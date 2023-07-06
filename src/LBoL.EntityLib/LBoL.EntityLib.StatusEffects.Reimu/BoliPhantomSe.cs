@@ -24,7 +24,7 @@ public sealed class BoliPhantomSe : StatusEffect
 
 	private IEnumerable<BattleAction> OnCardExiled(CardEventArgs args)
 	{
-		if (!(args.Card is Fengmozhen))
+		if (args.Cause != ActionCause.AutoExile && !(args.Card is Fengmozhen))
 		{
 			List<Card> list = new List<Card>();
 			for (int i = 0; i < Level; i++)

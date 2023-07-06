@@ -11,12 +11,43 @@ public sealed class Poison : StatusEffect
 {
 	protected override void OnAdded(Unit unit)
 	{
-		ReactOwnerEvent(Owner.TurnStarted, OnOwnerTurnStarted);
+		if (unit is EnemyUnit)
+		{
+			ReactOwnerEvent(Battle.EnemyRoundStarted, OnEnemyRoundStarted);
+			ReactOwnerEvent(Owner.TurnStarted, OnEnemyTurnStarted);
+		}
+		else
+		{
+			ReactOwnerEvent(Owner.TurnStarted, OnPlayerTurnStarted);
+		}
 	}
 
-	private IEnumerable<BattleAction> OnOwnerTurnStarted(UnitEventArgs args)
+	private IEnumerable<BattleAction> OnEnemyRoundStarted(GameEventArgs args)
 	{
-		if (!Battle.BattleShouldEnd)
+		return TakeEffect();
+	}
+
+	private IEnumerable<BattleAction> OnEnemyTurnStarted(UnitEventArgs args)
+	{
+		Unit owner = Owner;
+		if (owner == null || !owner.IsExtraTurn)
+		{
+			yield break;
+		}
+		foreach (BattleAction item in TakeEffect())
+		{
+			yield return item;
+		}
+	}
+
+	private IEnumerable<BattleAction> OnPlayerTurnStarted(UnitEventArgs args)
+	{
+		return TakeEffect();
+	}
+
+	public IEnumerable<BattleAction> TakeEffect()
+	{
+		if (Owner != null && !Battle.BattleShouldEnd)
 		{
 			NotifyActivating();
 			yield return DamageAction.LoseLife(Owner, Level, "Poison");

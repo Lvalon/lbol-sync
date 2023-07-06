@@ -12,7 +12,7 @@ public sealed class BattleAdvTest : Stage
 {
 	public BattleAdvTest()
 	{
-		Level = 2;
+		Level = 3;
 		BossPool = new RepeatableRandomPool<string> { "Remilia" };
 		SentinelExhibitType = typeof(KongZhanpinhe);
 	}

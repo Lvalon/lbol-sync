@@ -20,20 +20,27 @@ public sealed class SpecialClockSe : StatusEffect
 
 	private IEnumerable<BattleAction> OnOwnerTurnStarted(UnitEventArgs args)
 	{
-		if (!Battle.BattleShouldEnd)
+		if (Battle.BattleShouldEnd)
 		{
-			NotifyActivating();
-			SelectHandInteraction interaction = new SelectHandInteraction(0, Level, Battle.HandZone)
+			yield break;
+		}
+		NotifyActivating();
+		SelectHandInteraction interaction = new SelectHandInteraction(0, Level, Battle.HandZone)
+		{
+			Source = this
+		};
+		yield return new InteractionAction(interaction);
+		IReadOnlyList<Card> cards = interaction.SelectedCards;
+		if (cards.Count > 0)
+		{
+			yield return new DiscardManyAction(cards);
+			if (Battle.DrawAfterDiscard > 0)
 			{
-				Source = this
-			};
-			yield return new InteractionAction(interaction);
-			IReadOnlyList<Card> cards = interaction.SelectedCards;
-			if (cards.Count > 0)
-			{
-				yield return new DiscardManyAction(cards);
-				yield return new DrawManyCardAction(cards.Count);
+				int drawAfterDiscard = Battle.DrawAfterDiscard;
+				Battle.DrawAfterDiscard = 0;
+				yield return new DrawManyCardAction(drawAfterDiscard);
 			}
+			yield return new DrawManyCardAction(cards.Count);
 		}
 	}
 }

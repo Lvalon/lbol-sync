@@ -26,15 +26,19 @@ public sealed class SijiCard : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		Card card = ((SelectHandInteraction)precondition)?.SelectedCards[0];
-		if (card != null)
+		if (card == null)
 		{
-			CardType cardType = card.CardType;
-			if (cardType == CardType.Status || cardType == CardType.Misfortune)
-			{
-				yield return new ExileCardAction(card);
-				yield break;
-			}
-			card.DecreaseBaseCost(Mana);
+			yield break;
+		}
+		CardType cardType = card.CardType;
+		if (cardType == CardType.Status || cardType == CardType.Misfortune)
+		{
+			yield return new ExileCardAction(card);
+			yield break;
+		}
+		card.DecreaseBaseCost(Mana);
+		if (!card.IsRetain && !card.Summoned)
+		{
 			card.IsTempRetain = true;
 		}
 	}

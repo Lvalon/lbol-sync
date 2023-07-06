@@ -20,6 +20,8 @@ public abstract class Exhibit : GameEntity, INotifyActivating
 {
 	private readonly WeakReference<PlayerUnit> _owner = new WeakReference<PlayerUnit>(null);
 
+	private bool _active;
+
 	private int _counter;
 
 	private readonly GameEventHandlerHolder _gameRunHandlerHolder = new GameEventHandlerHolder();
@@ -101,6 +103,22 @@ public abstract class Exhibit : GameEntity, INotifyActivating
 	public int InitialCounter => Config.InitialCounter.GetValueOrDefault();
 
 	public virtual bool ShowCounter => true;
+
+	public bool Active
+	{
+		get
+		{
+			return _active;
+		}
+		set
+		{
+			if (_active != value)
+			{
+				_active = value;
+				NotifyChanged();
+			}
+		}
+	}
 
 	public int Counter
 	{

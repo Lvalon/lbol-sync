@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
@@ -38,9 +39,9 @@ public class ExileCoverEffect : MonoBehaviour
 
 	private static readonly int Alpha = Shader.PropertyToID("_Alpha");
 
-	public GameObject CardWidget { get; set; }
+	public readonly List<GameObject> CloseObjects = new List<GameObject>();
 
-	public GameObject HandCard { get; set; }
+	public GameObject RootObject { get; set; }
 
 	private void Awake()
 	{
@@ -50,7 +51,6 @@ public class ExileCoverEffect : MonoBehaviour
 
 	public void Exile()
 	{
-		CardWidget.SetActive(value: true);
 		cover.rectTransform.sizeDelta = coverOriginRect;
 		edge.rectTransform.sizeDelta = edgeOriginRect;
 		_coverMaterial = Object.Instantiate(cover.material);
@@ -60,14 +60,17 @@ public class ExileCoverEffect : MonoBehaviour
 		cover.material.SetFloat(Alpha, 1f);
 		DOTween.Sequence("Exile").Append(DOTween.To(ExileGrowth, 0f, 1f, growthTime).SetEase(growthEase)).AppendCallback(() =>
 		{
-			CardWidget.SetActive(value: false);
+			foreach (GameObject closeObject in CloseObjects)
+			{
+				closeObject.SetActive(value: false);
+			}
 			flare.Play();
 			particles.Play();
 		})
 			.Append(DOTween.To(ExileFade, 0f, 1f, fadeTime).SetEase(fadeEase))
 			.OnComplete(() =>
 			{
-				Object.Destroy(HandCard, 2f);
+				Object.Destroy(RootObject, 2f);
 			})
 			.SetUpdate(isIndependentUpdate: true)
 			.SetAutoKill(autoKillOnCompletion: true);

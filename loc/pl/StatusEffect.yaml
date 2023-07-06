@@ -6,7 +6,7 @@ TempFirepower:
 Firepower:
   Name: Moc
   Brief: "Zyskaj zwiększoną |Moc|.\n(|Moc| zwiększa obrażenia zadawane atakami.)"
-  Description: "Zyskaj {Level} |Mocy|.\n(|Moc| zwiększa obrażenia zadawane atakami.)"
+  Description: "Zyskaj {Level} |Mocy|.\n|Moc| zwiększa obrażenia zadawane atakami."
 TempFirepowerNegative:
   Name: Tymczasowa Utrata Mocy
   Description: "Do końca tury strać {Level} |Mocy|.\n(|Moc| zwiększa obrażenia zadawane\
@@ -66,7 +66,7 @@ LimitedDamage:
   Description: "{OwnerName} może otrzymać co najwyżej {Limit} obrażeń w każdej turze.\
     \ Może jeszcze otrzymać {Count:plural one='% obrażenie' few='% obrażenia' many='%\
     \ obrażeń'} w tej turze."
-  Name: Ogranicznik Obrażeń
+  Name: Oswobodzicielka Przedmiotów
   Brief: '{OwnerName} może otrzymać tylko ograniczoną ilość obrażeń.'
 TurnStartDontLoseBlock:
   Description: "{OwnerName} nie utraci |Bloku| na początku {Level:plural one='następnej\
@@ -76,7 +76,7 @@ TurnStartDontLoseBlock:
 AmuletForCard:
   Description: Oprzyj się {Level:plural one='kolejnej karcie statusu, którą' other='kolejnym
     % kartom statusu, które'} otrzymasz (zostają |Wygnane|).
-  Name: Egzorcyzm
+  Name: Odparcie
   Brief: Oprzyj się następnym kartom statusu, które otrzymasz (zostają |Wygnane|).
 Vulnerable:
   Name: Wrażliwy
@@ -119,11 +119,6 @@ Reflect:
   Description: Gdy trafiony, oddaj {Level:plural one='% obrażenie' few='% obrażenia'
     many='% obrażeń'} napastnikowi i usuń ten efekt.
   Brief: Gdy trafiony, oddaj napastnikowi i usuń ten efekt.
-NextTurnLoseRandomMana:
-  Name: Utrata Many w Następnej Turze
-  Description: Na początku następnej tury {OwnerName:g} strać {Level:plural one='%
-    losowy punkt' few='% losowe punkty' many='% losowych punktów'} many.
-  Brief: Na początku następnej tury {OwnerName:g} strać losowe punkty many.
 NextTurnLoseHp:
   Description: Na początku następnej tury {OwnerName:g} strać {Level:plural one='%
     punkt' few='% punky' many='% punktów'} życia.
@@ -217,6 +212,7 @@ Drowning:
   Name: Tonięcie
   Description: "{OwnerName} otrzymuje {Level:plural one='% obrażenie' few='% obrażenia'\
     \ many='% obrażeń'} na końcu każdej swojej tury."
+  Brief: '{OwnerName} otrzymuje obrażenia na końcu tury.'
 LoveGirlDamageIncrease:
   Name: Trzepotające się Serce
   Description: Uczucia {OwnerName:g} zostały odwzajemnione. Otrzymuje o {Rate}% więcej
@@ -292,8 +288,9 @@ MadokaBowSe:
     \ many='% losowych kart'} Statusu do stosu doboru."
   Name: Łuk Strzelający Światłem
 InfinityGemsSe:
-  Description: Na początku każdej tury {OwnerName:g} |Wygnaj| połowę kart w grze,
-    niezależnie od ich położenia.
+  Description: "Na początku każdej tury {OwnerName:g} |Wygnaj| połowę kart w grze,\
+    \ niezależnie od ich położenia.\nZostał{Count:plural one=' % raz' few='y % razy'\
+    \ many='o % razy'}."
   Name: Rękawica Obsadzona Kryształami
 DragonBallSe:
   Description: 'Na początku tury {OwnerName} jej |życzenie| zostanie spełnione: {PlayerName}
@@ -310,10 +307,9 @@ DoubleLianhuadieSe:
   Brief: Gdy {PlayerName} zyskuje |Blok| lub |Barierę|, zadaj trochę losowemu wrogowi.
 EvilTuiZhiSe:
   Description: "{Level:plural one='Następna karta' few='Następne % karty' many='Następne\
-    \ % kart'} ataku {Level:plural one='zada' other='zadadzą'} dwukrotne obrażenia\
-    \ w tej turze."
+    \ % kart'} ataku {Level:plural one='zada' other='zadadzą'} dwukrotne obrażenia."
   Name: Ztępić Zło
-  Brief: Następne karty ataku zadadzą dwukrotne obrażenia w tej turze.
+  Brief: Kilka następnych kart ataku zada dwukrotne obrażenia.
 BoliPhantomSe:
   Description: Gdy karta inna od |Igły Perswazji| zostanie |Wygnana|, dodaj {Level:plural
     one='% |Igłę|' few='% |Igły|' many='% |Igieł|'} |Perswazji| do ręki |tymczasowo
@@ -377,6 +373,7 @@ Vampire:
   Name: Vampir
   Description: '{OwnerName} uzdrawia życie równe zadanym niezablokowanym obrażeniom.
     Straszne!'
+  Brief: '{OwnerName} uzdrawia życie równe zadanym niezablokowanym obrażeniom. Straszne!'
 FastAttack:
   Name: Szczytowy Pędziwiatr
   Description: Po zagraniu pierwszej karty w turze, {OwnerName} zadaje {PlayerName:d}
@@ -498,16 +495,12 @@ PoisonPotionSe:
   Name: Tygielek Czarownicy
   Description: "|Niestabilne Mikstury| nakładają na cel {Level:plural one='% punkt'\
     \ few='% punkty' many='% punktów'} |Trucizny|."
-WizardStudySe:
-  Description: Pierwsza karta zagrana w każdej turze kosztuje o {Mana} więcej.
-  Name: Przewrotnica Magii
-  Brief: Pierwsza karta zagrana w każdej turze kosztuje więcej.
 TimeAuraSe:
   Description: "Na końcu tury {PlayerName:g} zadaj {Level:plural one='% obrażenie'\
-    \ few='% obrażenia' many='% obrażeń'} wszystkim wrogom.\nStrać stopień za każdego\
+    \ few='% obrażenia' many='% obrażeń'} wszystkim wrogom.\nStrać ilość za każdego\
     \ trafionego wroga."
   Name: Puls Czasu
-  Brief: "Na końcu tury {PlayerName:g} zadaj obrażenia wszystkim wrogom.\nStrać stopień\
+  Brief: "Na końcu tury {PlayerName:g} zadaj obrażenia wszystkim wrogom.\nStrać ilość\
     \ za każdego trafionego wroga."
 GainKnifeSe:
   Brief: Na początku każdej tury {PlayerName:g} dodaj |Sztylety do Rzucania| do ręki.
@@ -546,11 +539,6 @@ PotionDefenseSe:
   Description: Do końca tury gdy zostanie użyta |Niestabilna Mikstura|, zyskaj {Level:plural
     one='% punkt' few='% punkty' many='% punktów'} |Bariery|.
   Brief: Do końca tury gdy zostanie użyta |Niestabilna Mikstura|, zyskaj |Barierę|.
-ChillPotionSe:
-  Name: Płyn Chłodzący
-  Description: "|Niestabilne Mikstury| nakładają na cel {Level:plural one='% punkt'\
-    \ few='% punkty' many='% punktów'} |Odmrożenia|."
-  Brief: '|Niestabilne Mikstury| nakładają na cel trochę |Odmrożenia|.'
 PerfectServantWSe:
   Name: Sługa Idealny
   Description: Po następnej fazie doboru {OwnerName:g}, wszystkie karty w dłoni |tymczasowo
@@ -601,6 +589,7 @@ DangerousMagicianSe:
 LoseSpiritSe:
   Description: Na początku tury {PlayerName:g} zmniejsz |Uduchowienie| o {Level}.
   Brief: Na początku tury {PlayerName:g} strać trochę |Uduchowienia|.
+  Name: Zagubiony Płaszcz Piór
 SeeFengshuiSe:
   Description: "Na początku tury {PlayerName:g} |Przewidź| {Scry}.\nZa każdą kartę\
     \ |Obrony| wysłaną do stosu zrzutek podczas tego |Przewidywania| zyskaj {Block}\
@@ -703,12 +692,13 @@ SilverBladeSe:
   Brief: Gdy zostanie użyta karta ataku, zyskaj |Barierę|.
 Cold:
   Name: Zimno
-  Description: Ręce {OwnerName:g} trzęsą się z zimna! Ocieplą się w następnej turze.
-  Brief: Ręce {OwnerName:g} trzęsą się z zimna! Ocieplą się w następnej turze.
-ChillSe:
-  Name: Odmrożenie
-  Description: '{OwnerName} traci {Level} życia gdy zostanie nałożone Odmrożenie.'
-  Brief: '{OwnerName} traci życie gdy zostanie nałożone Odmrożenie.'
+  Description: "Na początku tury, {OwnerName} traci {BaseDamage:plural one='% punkt'\
+    \ few='% punkty' many='% punktów'} życia i traci |Chłód|.\nJak |Chłód| zostanie\
+    \ nałożony na {OwnerName:a} to straci {StackMultiply:plural one='% raz' other='%\
+    \ razy'} tyle życia. ({StackDamage} życia.)"
+  Brief: "Na początku tury, {OwnerName} traci {BaseDamage:plural one='% punkt' few='%\
+    \ punkty' many='% punktów'} życia i traci |Chłód|.\nJak |Chłód| zostanie nałożony\
+    \ na {OwnerName:a} to straci dwa razy tyle życia."
 UseCardToLoseGame:
   Name: Krótki Żywot
   Description: Po zagraniu jeszcze {Count:plural one='% karty' other='% kart'} przegraj
@@ -756,3 +746,156 @@ MeilingAbilitySe:
   Description: Gdy {OwnerName} zyskuje |Moc| lub |Tymczasową Moc|, zyskuje {Level}
     |Bariery|.
   Name: Piękny Słodki Kwiat
+PrismriverSe:
+  Brief: Gdy {PlayerName} ma zyskać jakąś ilość many, zyskuje zamiast tego tą samą
+    ilość <sprite="ManaSprite" name="P">.
+  Name: Concert Prism
+  Description: Gdy {PlayerName} ma zyskać jakąś ilość many, zyskuje zamiast tego tą
+    samą ilość <sprite="ManaSprite" name="P">.
+ManaFreezed:
+  Name: Zamrożenie Many
+  Brief: Pierwsza karta zagrana w każdej turze kosztuje więcej.
+  Description: Pierwsza karta zagrana w każdej turze kosztuje o {Mana} więcej.
+PurifyModule:
+  Name: Moduł Oczyszczający
+  Description: Gdy {OwnerName} trafia {PlayerName:a} atakami, |Oczyść| {Level} na
+    początku następnej tury {PlayerName:g}.
+LightingModule:
+  Name: Moduł Błyskowy
+  Description: Gdy {OwnerName} trafia {PlayerName:a} atakami, dodaj {Level:plural
+    one='% |Olśniewające Gwiazdy|' few='% |Olśniewające Gwiazdy|' many='% |Olśniewające
+    Gwiazdy|'} do stosu doboru.
+AccuracyModule:
+  Name: Moduł Naprowadzający
+  Description: Ataki {OwnerName:g} są |Celne|.
+EnemyTuanzi:
+  Name: Pyszne Dango
+  Description: Na końcu tury {OwnerName:g} leczy {Level:plural one='% punkt' few='%
+    punkty' many='% punktów'} życia.
+ReimuShrineSe:
+  Name: Jarmark Świątyni Hakurei
+  Description: Na początku tury {PlayerName:g} zyskaj {Level} |Tymczasowego Uduchowienia|.
+  Brief: Na początku tury {PlayerName:g} zyskaj |Tymczasowe Uduchowienie|.
+PotionBaseDamageSe:
+  Brief: '|Niestabilne Mikstury| zadają więcej obrażeń.'
+  Name: Wybuchowe Składniki
+  Description: '|Niestabilne Mikstury| zadają o {Level} więcej obrażeń.'
+ColdPotionSe:
+  Name: Czynnik Chłodzący
+  Description: '|Niestabilne Mikstury| nakładają |Chłód|.'
+  Brief: '|Niestabilne Mikstury| nakładają |Chłód|.'
+SplitPotionSe:
+  Name: Podwójne Chemikalia
+  Brief: '|Niestabilne Mikstury| zadają obrażenia dodatkowemu wrogowi.'
+  Description: "|Niestabilne Mikstury| zadają obrażenia {Level:plural one='% dodatkowy\
+    \ raz' few='% dodatkowe razy' many='% dodatkowych razy'}."
+ColdUp:
+  Brief: Mnożnik obrażeń ponownego nałożenia |Chłodu| jest zwiększony.
+  Name: Zamarznięcie do Szpiku Kości
+  Description: Mnożnik obrażeń ponownego nałożenia |Chłodu| wzrasta o {Level}.
+NextTurnColdAll:
+  Description: Na początku następnej tury {OwnerName:g} nałóż |Chłód| na wszystkich
+    wrogów {Level:plural one='% raz' few='% razy' many='% razy'}.
+  Name: Nadciąga Zima
+  Brief: Na początku następnej tury {OwnerName:g} nałóż |Chłód| na wszystkich wrogów.
+ExtraDraw:
+  Brief: Na początku tury {PlayerName:g} dobierz kartę.
+  Name: Dodatkowy Dobór
+  Description: Na początku tury {PlayerName:g} dobierz {Level:plural one='% kartę'
+    few='% karty' many='% kart'}.
+AutoKnifeSe:
+  Name: Opętany Miecz "Srebrne Ostrze"
+  Description: Wszystkie |Sztylety do Rzucania| zyskują |Samowygnanie|.
+  Brief: Wszystkie |Sztylety do Rzucania| zyskują |Samowygnanie|.
+ReimuFreeAttackSe:
+  Description: "{Level:plural one='Następna karta' few='Następne % karty' many='Następne\
+    \ % kart'} ataku kosztuj{Level:plural one='e' few='ą' many='e'} {Mana}."
+  Brief: Następne kilka kart ataku kosztuje {Mana}.
+  Name: Chwilowa Fantazja
+BlackPoisonSe:
+  Name: Taniec w Ciemnościach
+  Description: Za każdym razem, gdy {PlayerName} zada niezablokowane obrażenia wrogom,
+    nakłada im {Level} |Trucizny|.
+  Brief: Za każdym razem, gdy {PlayerName} zada niezablokowane obrażenia wrogom, nakłada
+    im |Truciznę|.
+SihunYuSe:
+  Name: Wisiorki Wydzielające Złowrogie Dusze
+  Description: Na końcu tury {OwnerName:g} przyciąga ona więcej wrogów.
+DizangLoveSe:
+  Description: Gdy pospolita karta zostanie zagrana {OwnerName} zyskuje {Level} |Tymczasowej
+    Mocy|.
+  Name: Natychmiastowa Bodhi
+NoBaseManaThisTurn:
+  Name: Zniszczona Linia Czasowa
+  Description: Na początku tury zaneguj jakąkolwiek manę która byłaby zyskana z bazy
+    many.
+  Brief: Na początku tury zaneguj jakąkolwiek manę która byłaby zyskana z bazy many.
+NoBaseManaNextTurn:
+  Name: Zniszczona Linia Czasowa w Następnej Turze
+  Description: Na początku następnej tury zaneguj jakąkolwiek manę która byłaby zyskana
+    z bazy many.
+  Brief: Na początku następnej tury zaneguj jakąkolwiek manę która byłaby zyskana
+    z bazy many.
+ForeverCoolSe:
+  Name: Fantazja Wiecznie Mroźnej Pory Roku
+Benwo:
+  Name: Id
+  Description: Zadawaj i dostawaj podwójne obrażenia w stanie |Id|.
+  Brief: Zadawaj i dostawaj podwójne obrażenia w stanie |Id|.
+Chaowo:
+  Name: Super-ego
+YouxiangMoonSe:
+  Name: Piękności Natury
+KaguyaTreeSeeSe:
+  Name: Ocean Drzew Hourai
+  Description: Wszystkie karty tracą |Wygnanie|.
+  Brief: Wszystkie karty tracą |Wygnanie|.
+FoxCharm:
+  Name: Lisi Urok
+  Description: "Można zagrać co najwyżej {Limit:plural one='% kartę' few='% karty'\
+    \ many='% kart'} w jednej turze.\n{Count:plural one='Została % karta' few='Zostały\
+    \ % karty' many='Zostało % kart}.\nPokonaj |Lisią Youkai|, aby usunąć ten efekt."
+DeathPoison:
+  Name: Trucizna Śmierci
+  Description: Po pokonaniu {OwnerName:g} {PlayerName} zyskuje {Level} |Trucizny|.
+WhiteWorldSe:
+  Name: Czysto Biały Świat
+FairyTreeSe:
+  Name: Wielkie Drzewo Wróżek
+EnemyMaid:
+  Description: Na końcu tury {OwnerName:g} zadaj {PlayerName:i} {Level:plural one='%
+    obrażenie' few='% obrażenia' many='% obrażeń'}.
+  Name: Sprzątanie Kasumi
+EnemyLily:
+  Description: Działania {OwnerName:g} są potężniejsze.
+  Name: Ogłoszenie Lily White
+InvincibleEternal:
+  Name: Nieskazitelność
+  Description: '{OwnerName} nie będzie tracić więcej niż 1 punkt życia na raz.'
+  Brief: '{OwnerName} nie będzie tracić więcej niż 1 punkt życia na raz.'
+EnemyDayaojing:
+  Name: Wspólność Daiyousei
+  Description: Na końcu tury {OwnerName:g} ulecz {Level:plural one='% punkt' few='%
+    punky' many='% punktów'} życia.
+EnemyLarva:
+  Name: Skrzydła Larvy
+  Description: Gdy {PlayerName} zadaje {OwnerName:i} obrażenia atakami, zyskuje {Level}
+    |Trucizny|.
+KnifeTarget:
+  Name: Na Celowniku
+  Description: '|Sztylety do Rzucania| będą celowały w {OwnerName:a} gdy zostaną użyte.'
+  Brief: '|Sztylety do Rzucania| będą celowały w {OwnerName:a}.'
+FrostArmor:
+  Name: Zbroja z Lodu
+Immune:
+  Brief: '{OwnerName} nie może stracić życia.'
+  Name: Kostka Lodu
+  Description: "{OwnerName} nie może stracić życia na {Duration:plural one='% turę'\
+    \ few='% tury' many='% tur'}."
+IceMatrixSe:
+  Name: Zamrożona Matryca
+  Description: Gdy {OwnerName} otrzymuje obrażenia strać o {Level} więcej |Zbroi z
+    Lodu| aby nałożyć |Chłód| na atakującego {Level:plural one='% raz' few='% razy'
+    many='% razy'}.
+  Brief: Gdy {OwnerName} otrzymuje obrażenia od ataku, strać dodatkową |Zbroję z Lodu|
+    aby nałożyć |Chłód| na atakującego.

@@ -81,7 +81,13 @@ public class BattleController
 
 	public EnemyGroup EnemyGroup { get; }
 
-	public ManaGroup TurnMana { get; private set; }
+	public ManaGroup BaseTurnMana => GameRun.BaseMana;
+
+	public ManaGroup ExtraTurnMana { get; private set; }
+
+	public ManaGroup TurnMana => BaseTurnMana - LockedTurnMana + ExtraTurnMana;
+
+	public ManaGroup LockedTurnMana { get; private set; }
 
 	public ManaGroup BattleMana { get; private set; }
 
@@ -109,6 +115,8 @@ public class BattleController
 
 	public int RoundCounter { get; private set; }
 
+	public int DrawCardCount { get; set; }
+
 	internal bool PlayerTurnShouldEnd { get; set; }
 
 	public bool BattleShouldEnd
@@ -123,7 +131,15 @@ public class BattleController
 		}
 	}
 
-	public EnemyUnit RandomAliveEnemy => EnemyGroup.Where((EnemyUnit e) => e.IsAlive).SampleOrDefault(GameRun.BattleRng);
+	public EnemyUnit RandomAliveEnemy => EnemyGroup.Alives.SampleOrDefault(GameRun.BattleRng);
+
+	public EnemyUnit FirstAliveEnemy => EnemyGroup.Alives.MinByOrDefault((EnemyUnit unit) => unit.RootIndex);
+
+	public EnemyUnit LastAliveEnemy => EnemyGroup.Alives.MaxByOrDefault((EnemyUnit unit) => unit.RootIndex);
+
+	public EnemyUnit LowestHpEnemy => EnemyGroup.Alives.MinByOrDefault((EnemyUnit unit) => unit.Hp);
+
+	public EnemyUnit HighestHpEnemy => EnemyGroup.Alives.MaxByOrDefault((EnemyUnit unit) => unit.Hp);
 
 	public IEnumerable<Unit> AllAliveUnits
 	{
@@ -172,6 +188,10 @@ public class BattleController
 	public GameEvent<GameEventArgs> RoundStarting { get; } = new GameEvent<GameEventArgs>();
 
 	public GameEvent<GameEventArgs> RoundStarted { get; } = new GameEvent<GameEventArgs>();
+
+	public GameEvent<GameEventArgs> EnemyRoundStarting { get; } = new GameEvent<GameEventArgs>();
+
+	public GameEvent<GameEventArgs> EnemyRoundStarted { get; } = new GameEvent<GameEventArgs>();
 
 	public GameEvent<GameEventArgs> RoundEnding { get; } = new GameEvent<GameEventArgs>();
 
@@ -247,6 +267,22 @@ public class BattleController
 
 	public GameEvent<GameEventArgs> UsUsingCanceled { get; } = new GameEvent<GameEventArgs>();
 
+	public GameEvent<ManaEventArgs> TurnManaLocking { get; } = new GameEvent<ManaEventArgs>();
+
+	public GameEvent<ManaEventArgs> TurnManaLocked { get; } = new GameEvent<ManaEventArgs>();
+
+	public GameEvent<ManaEventArgs> TurnManaUnlocking { get; } = new GameEvent<ManaEventArgs>();
+
+	public GameEvent<ManaEventArgs> TurnManaUnlocked { get; } = new GameEvent<ManaEventArgs>();
+
+	public GameEvent<ManaEventArgs> TurnManaGaining { get; } = new GameEvent<ManaEventArgs>();
+
+	public GameEvent<ManaEventArgs> TurnManaGained { get; } = new GameEvent<ManaEventArgs>();
+
+	public GameEvent<ManaEventArgs> TurnManaLosing { get; } = new GameEvent<ManaEventArgs>();
+
+	public GameEvent<ManaEventArgs> TurnManaLost { get; } = new GameEvent<ManaEventArgs>();
+
 	public GameEvent<ManaEventArgs> ManaGaining { get; } = new GameEvent<ManaEventArgs>();
 
 	public GameEvent<ManaEventArgs> ManaGained { get; } = new GameEvent<ManaEventArgs>();
@@ -287,7 +323,17 @@ public class BattleController
 
 	public int MaxHand { get; set; } = 10;
 
+	public int DrawAfterDiscard { get; set; }
+
 	public int CardExtraGrowAmount { get; set; }
+
+	public bool CirnoFreezing { get; set; }
+
+	public bool PlayedCardInCirnoFreezing { get; set; }
+
+	public int FriendPassiveTimes { get; set; } = 1;
+
+	public bool PlayerSummonAFriendThisTurn { get; set; }
 
 	public event Action GlobalStatusChanged;
 
@@ -333,8 +379,8 @@ public class BattleController
 		_resolver = new ActionResolver(this);
 		Player = gameRun.Player;
 		EnemyGroup = enemyGroup;
-		TurnMana = gameRun.BaseMana;
 		BattleMana = default;
+		DrawCardCount = GameRun.DrawCardCount;
 		List<Card> list = new List<Card>();
 		List<Card> list2 = new List<Card>();
 		foreach (Card item in deck)
@@ -463,6 +509,7 @@ public class BattleController
 		{
 			throw new InvalidOperationException("Playing card " + card.Name + " not in hand zone: {" + ", ".Join(_handZone.Select((Card c) => c.Name)) + "}");
 		}
+		card.HandIndexWhenPlaying = _handZone.IndexOf(card);
 		_handZone.Remove(card);
 		_playArea.Add(card);
 		card.Zone = CardZone.PlayArea;
@@ -730,7 +777,19 @@ public class BattleController
 			Player.Us.TurnAvailable = true;
 		}
 		React(new GainManaAction(TurnMana), null, ActionCause.TurnStart);
-		int num = GameRun.DrawCardCount.Clamp(0, MaxHand);
+		if (!LockedTurnMana.IsEmpty)
+		{
+			React(new UnlockAllTurnManaAction(), null, ActionCause.TurnStart);
+		}
+		if (!ExtraTurnMana.IsEmpty)
+		{
+			React(new LoseTurnManaAction(ExtraTurnMana), null, ActionCause.TurnStart);
+		}
+		if (Player.Dolls.Count > 0)
+		{
+			React(new TriggerAllDollsPassiveAction(), null, ActionCause.TurnEnd);
+		}
+		int num = DrawCardCount.Clamp(0, MaxHand);
 		if (num > 0)
 		{
 			React(new DrawManyCardAction(num), null, ActionCause.TurnStart);
@@ -747,28 +806,27 @@ public class BattleController
 		if (!BattleShouldEnd)
 		{
 			React(new LoseManaAction(BattleMana), null, ActionCause.TurnEnd);
-			if (Player.Dolls.Count > 0)
-			{
-				React(new TriggerAllDollsPassiveAction(), null, ActionCause.TurnEnd);
-			}
 			foreach (Card item in _handZone)
 			{
 				if (item.IsEthereal)
 				{
 					React(new ExileCardAction(item), null, ActionCause.TurnEnd);
 				}
-				else if (item.IsRetain)
+				else if (!item.Summoned)
 				{
-					React(new RetainAction(item), null, ActionCause.TurnEnd);
-				}
-				else if (item.IsTempRetain)
-				{
-					item.IsTempRetain = false;
-					React(new RetainAction(item), null, ActionCause.TurnEnd);
-				}
-				else
-				{
-					React(new MoveCardAction(item, CardZone.Discard), null, ActionCause.TurnEnd);
+					if (item.IsRetain)
+					{
+						React(new RetainAction(item), null, ActionCause.TurnEnd);
+					}
+					else if (item.IsTempRetain)
+					{
+						item.IsTempRetain = false;
+						React(new RetainAction(item), null, ActionCause.TurnEnd);
+					}
+					else
+					{
+						React(new MoveCardAction(item, CardZone.Discard), null, ActionCause.TurnEnd);
+					}
 				}
 			}
 		}
@@ -924,6 +982,10 @@ public class BattleController
 		}
 	}
 
+	internal void EnemyRound()
+	{
+	}
+
 	internal void EndRound()
 	{
 		RoundEndDecreaseDurations();
@@ -964,6 +1026,37 @@ public class BattleController
 		ManaGroup battleMana = BattleMana;
 		BattleMana = (BattleMana - group).Corrected;
 		return battleMana - BattleMana;
+	}
+
+	internal ManaGroup LockTurnMana(ManaGroup group)
+	{
+		ManaGroup a = LockedTurnMana + group;
+		a = ManaGroup.Intersect(a, BaseTurnMana);
+		ManaGroup result = a - LockedTurnMana;
+		LockedTurnMana = a;
+		return result;
+	}
+
+	internal ManaGroup UnlockTurnMana(ManaGroup group)
+	{
+		ManaGroup lockedTurnMana = LockedTurnMana;
+		LockedTurnMana = (LockedTurnMana - group).Corrected;
+		return lockedTurnMana - LockedTurnMana;
+	}
+
+	internal ManaGroup GainTurnMana(ManaGroup group)
+	{
+		ManaGroup manaGroup = (ExtraTurnMana + group).ClampComponentMax(99);
+		ManaGroup result = manaGroup - ExtraTurnMana;
+		ExtraTurnMana = manaGroup;
+		return result;
+	}
+
+	internal ManaGroup LoseTurnMana(ManaGroup group)
+	{
+		ManaGroup extraTurnMana = ExtraTurnMana;
+		ExtraTurnMana = (ExtraTurnMana - group).Corrected;
+		return extraTurnMana - ExtraTurnMana;
 	}
 
 	internal bool ConvertMana(ManaGroup input, ManaGroup output, bool allowPartial, out ManaGroup resultInput, out ManaGroup resultOutput)
@@ -1074,28 +1167,15 @@ public class BattleController
 		{
 			Stats.PlayerDamaged = true;
 		}
+		if (source is PlayerUnit && info.DamageType == DamageType.Attack)
+		{
+			Stats.MaxSingleAttackDamage = Math.Max(Stats.MaxSingleAttackDamage, (int)info.Amount);
+		}
 		return result;
 	}
 
 	internal void StatisticalTotalDamage(Unit damageSource, IReadOnlyDictionary<Unit, IReadOnlyList<DamageEventArgs>> argsTable)
 	{
-		if (!(damageSource is PlayerUnit))
-		{
-			return;
-		}
-		int num = 0;
-		foreach (KeyValuePair<Unit, IReadOnlyList<DamageEventArgs>> item in argsTable)
-		{
-			item.Deconstruct(out var _, out var value);
-			foreach (DamageEventArgs item2 in value)
-			{
-				if (item2.DamageInfo.DamageType == DamageType.Attack)
-				{
-					num += (int)item2.DamageInfo.Amount;
-				}
-			}
-		}
-		Stats.MaxSingleAttackDamage = Math.Max(Stats.MaxSingleAttackDamage, num);
 	}
 
 	internal void ForceKill(Unit source, Unit target)
@@ -1401,6 +1481,10 @@ public class BattleController
 			}
 			if (!BattleShouldEnd)
 			{
+				yield return ResolveAction(new EnemyRoundAction());
+			}
+			if (!BattleShouldEnd)
+			{
 				yield return EnemyTurnFlow();
 			}
 			if (!BattleShouldEnd)
@@ -1440,7 +1524,7 @@ public class BattleController
 
 	public Card[] RollCards(CardWeightTable weightTable, int count, [MaybeNull] Predicate<CardConfig> filter = null)
 	{
-		return GameRun.RollCards(GameRun.BattleCardRng, weightTable, count, applyFactors: true, filter);
+		return GameRun.RollCards(GameRun.BattleCardRng, weightTable, count, applyFactors: false, filter);
 	}
 
 	public Card RollCard(CardWeightTable weightTable, [MaybeNull] Predicate<CardConfig> filter = null)
@@ -1450,7 +1534,7 @@ public class BattleController
 
 	public Card[] RollCardsWithoutManaLimit(CardWeightTable weightTable, int count, [MaybeNull] Predicate<CardConfig> filter = null)
 	{
-		return GameRun.RollCardsWithoutManaLimit(GameRun.BattleCardRng, weightTable, count, applyFactors: true, filter);
+		return GameRun.RollCardsWithoutManaLimit(GameRun.BattleCardRng, weightTable, count, applyFactors: false, filter);
 	}
 
 	public bool CanAffordUs()

@@ -35,6 +35,7 @@ UI:
   ExitGame: Sortir du Jeu
   CopyHint: La graine a été copiée dans le presse-papiers.
   Skip: Passer
+  SkipHint: Appuyez sur {0} pour passer
 Game:
   Hp: Vie
   PowerPoint: Omnipotence
@@ -77,7 +78,8 @@ Game:
   TypeOrderExplain: "Les cartes du même type sont affichées dans l'ordre de collection\
     \ générale.\nLes cartes portant le même nom sont affichées dans leur ordre d'arrivée."
   ManaAmountOrder: Coût Total
-  Achievement: Réalisations
+  Achievement: Succès
+  Passive:  Passif
 Explain:
   Title: Note
   LoseShinning: Vous pouvez toujours trouver des cartes exclusives au personnage avec
@@ -147,7 +149,7 @@ StartGame:
   Seed: Graine
   SetSeed: Modifier la graine
   InvalidSeed: Graine invalide
-  SetJadeBox: Préparer la Boite de Jade (Travaux en Cours)
+  SetJadeBox: Préparer la Boîte de Jade (Travaux en Cours)
   NoClearHind: Les succès sont désactivées lors de l'utilisation de graines ou de
     la Boîte de Jade.
   OpeningComic: Regarder le prologue
@@ -182,16 +184,21 @@ StartGame:
     \ le niveau 4."
   Puzzles: "{0:plural one='% |exigence|' other='% |exigences|'}"
   LockPuzzle: Déverrouillé au niveau {0} .
-JadeBoxPage:
-  JadeBoxHint: "Acceptez le cadeau spécial d'Eirin, la Boîte de Jade contient une\
-    \ capacité puissante et étrange, j'espère que vous êtes prêt.\nLes parties jouées\
-    \ avec la Boîte de Jade ne débloquent pas de succès."
-  JadeBoxDaily: Boîte de Jade du Jour
-  JadeBoxRandom: Boîte de Jade Aléatoire
-  JadeBoxRandomHint: Actualisez le résultat aléatoire une fois à chaque fois que vous
-    parvenez à entrer dans le dernier niveau du premier acte.
-  JadeBoxLast: Dernière Boîte de Jade
-  JadeBoxList: Liste de la Boîte de Jade
+  JadeBoxSelectedCount: '{0}/{1} sélectionné'
+  ShowRandomResult: Destin Révélé
+  ShowRandomResultTitle: Destin Préétabli Révélé
+  NotShowRandomResultTitle: Destin Préétabli Non Révélé
+  NotShowRandomResultDescription: "Afficher ou non les résultats des cartes, expositions,\
+    \ etc… obtenues au hasard dans les options de l'événement \"Rencontre amicale\"\
+    .\nLes résultats aléatoires sont déterminés pour cette partie et ne changeront\
+    \ pas après un redémarrage du jeu.\n\n<color=#dd7473> Vous n'avez pas besoin de\
+    \ mon aide, hum !"
+  NotShowRandomResult: Destin Inconnu
+  ShowRandomResultDescription: "Afficher ou non les résultats des cartes, expositions,\
+    \ etc… obtenues au hasard dans les options de l'événement \"Rencontre amicale\"\
+    .\nLes résultats aléatoires sont déterminés pour cette partie et ne changeront\
+    \ pas après un redémarrage du jeu.\n\n<color=#dd7473>Ohohohoho—ressentez mon pouvoir\
+    \ !"
 Museum:
   UpgradedFilter: Amélioré
   CardStyleFilter: Style de Carte
@@ -217,6 +224,13 @@ Museum:
     T7: Événements et autres
   CardNotReady: "Cette carte n'est pas encore prête.\nVeuillez attendre les mises\
     \ à jour du jeu avec impatience."
+  AchievementCount: Succès obtenus
+  All: Tous
+  Unlock: Gagné
+  NotUnlock: Non Obtenu
+  Hidden: Succès Caché
+  HiddenDescription: Les détails de ce succès ne seront révélés qu'une fois obtenu.
+  TextFilterHint: Recherche
 Setting:
   Main: Géneral
   Preference: Jouabilité
@@ -255,10 +269,6 @@ Setting:
   IllustratorDescription: Affiche ou non le nom de l'illustrateur sur la carte.
   Large: Grand
   Small: Petit
-  RandomResult: Afficher les aléatoires
-  RandomResultDescription: "affiche les résultats aléatoires (cartes, merveilles,\
-    \ etc.) dans les événements.\nLes résultats aléatoires sont déterminés pour cette\
-    \ partie et ne changeront pas lorsque vous restaurerez le jeu."
   Show: Montrer
   Hide: Cacher
   AnimatingEnvironment: Environnement Animé
@@ -311,14 +321,23 @@ Setting:
     ToggleMinimize: Masquer temporairement l'interface
     Select11: Sélectionner 11
     Select12: Sélectionner 12
+  ShowShortcut: Afficher les raccourcis
+  ShowShortcutDescription: Affiche les raccourcis au-dessus des cartes de la main
+  Shake: Tremblement de l'Écran
+  ShakeDescription: Les dégâts en combat font vibrer l'écran
+  ShowReload: Afficher les retours
+  ShowReloadDescription: Sur l'interface de la carte, affiche le nombre de retour
+    dans le passé effectué dans cette partie, et s'il faut révéler le destin
 History:
   Puzzles: '{0:plural one=''% Exigence'' other=''% Exigences''}'
   Mana: Mana
-  Money: Argent {0}
   Exhibit: 'Merveille : {0}'
   Card: 'Cartes : {0}'
   StatsSegment: '{0} : {1}'
   PlayedTime: 'Temps de Jeu : {0}'
+  AutoSeed: Graine Aléatoire
+  NotAutoSeed: Graine Choisie
+  ReloadTimes: 'Retours dans le temps : {0}'
 System:
   ReenterStation: Refaire le Niveau
   ResumeGame: Reprendre le Jeu
@@ -419,7 +438,10 @@ Chat:
   LoveGirlFallInLove: Mon souhait s'est enfin réalisé.
   Fox0: Oooh, Quelle jolie fille ~
   Fox1: Chérie, tu vas adorer ça ~
-  Fox2: Bébé, j'ai encore beaucoup de mouvements ~
+  Fox2: Tu n'as encore rien vu, chérie ~
+  HardworkRabbit2: Je dois travailler plus dur !
+  LazyRabbit: Pff, elle est inutile, pas moyen de se la couler douce.
+  HardworkRabbit1: Cible humanoïde terrestre repérée !
 ErrorChat:
   LowMana: Je n'ai pas assez de mana.
   LowPower: Je n'ai pas assez de pouvoir.
@@ -427,7 +449,7 @@ ErrorChat:
   CardCostChanged: Le coût de la carte spécifiée a changé.
   CardDrunk: Je ne suis pas ivre !
   UsUsedThisBattle: J'ai déjà utilisé le sort à ce combat.
-  CardFengyin: je suis scellé.
+  CardFengyin: Je suis scellé.
   TargetAlreadyDead: Cible déjà morte.
   NoTarget: Aucune cible valide.
   HandFull: Ma main est déjà pleine.
@@ -437,6 +459,8 @@ ErrorChat:
   CardNotUsable: Impossible d'utiliser cette carte.
   UsUsedThisTurn: J'ai déjà utilisé le sort ce tour-ci.
   CardCharm: Je suis confus.
+  LowLoyalty: Soutien insuffisant de l'alliée
+  CardHuiye: Pas assez de temps.
 Debut:
   EirinChats:
   - Arrête de tourner en rond, {0}
@@ -460,7 +484,7 @@ Shop:
   - Bienvenue !
   - Jetez un coup d'œil.
   Chats:
-  - Par ici, cher client ~
+  - Par ici, chère cliente ~
   - Des prix équitables partout ! Êtes-vous sûr de n'avoir besoin de rien ?
   RemoveTooltip: Retire une carte de votre bibliothèque et augmente le prix à chaque
     fois de| {0}|<sprite="Point" name="Gold">
@@ -473,6 +497,9 @@ Cards:
   IsUpgraded: Amélioré
   UpgradeDialog: Confirmer l'amélioration
   UnUpgradable: Non-Améliorable
+  TransformTips: Choisissez une carte à transformer
+  RemoveDialog: Voulez-vous vraiment supprimer la carte ?
+  TransformDialog: Voulez-vous vraiment changer de carte ?
 Reward:
   Headers:
   - Excellent !
@@ -528,6 +555,7 @@ CardType:
   Status: Statut
   Misfortune: Malheur
   Skill: Talent
+  Friend: Alliée
 StatusEffectType:
   Positive: Bonus
   Negative: Malus

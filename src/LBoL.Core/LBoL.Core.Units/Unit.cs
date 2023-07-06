@@ -230,7 +230,7 @@ public abstract class Unit : GameEntity
 		Battle = battle;
 		if (this is PlayerUnit playerUnit)
 		{
-			playerUnit.SetDollSlot(playerUnit.Config.InitialDollSlots);
+			playerUnit.SetDollSlot(4);
 		}
 		OnEnterBattle(battle);
 	}

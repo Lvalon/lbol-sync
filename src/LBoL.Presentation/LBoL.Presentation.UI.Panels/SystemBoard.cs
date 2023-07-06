@@ -8,6 +8,7 @@ using DG.Tweening.Plugins.Options;
 using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.Core;
+using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Stations;
 using LBoL.Core.StatusEffects;
 using LBoL.Presentation.Effect;
@@ -17,7 +18,6 @@ using LBoL.Presentation.Units;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace LBoL.Presentation.UI.Panels;
@@ -49,6 +49,8 @@ public class SystemBoard : UiPanel
 	private IList<string> _numbers;
 
 	private readonly List<BaseManaWidget> _baseManaWidgets = new List<BaseManaWidget>();
+
+	private readonly List<BaseManaWidget> _extraTurnManaWidgets = new List<BaseManaWidget>();
 
 	private bool _hasMoneyGainVisual;
 
@@ -96,12 +98,6 @@ public class SystemBoard : UiPanel
 
 	[SerializeField]
 	private TextMeshProUGUI stageValue;
-
-	[SerializeField]
-	private GameObject moneyParticle;
-
-	[SerializeField]
-	private GameObject bigMoneyParticle;
 
 	[Header("Buttons")]
 	[SerializeField]
@@ -153,9 +149,14 @@ public class SystemBoard : UiPanel
 	[SerializeField]
 	private BaseManaWidget baseManaTemplate;
 
-	[FormerlySerializedAs("baseManalayout")]
 	[SerializeField]
-	private Transform baseManaLayout;
+	private Transform baseManaContent;
+
+	[SerializeField]
+	private Transform baseManaParent;
+
+	[SerializeField]
+	private Transform extraManaParent;
 
 	[SerializeField]
 	private TextMeshProUGUI doremyLevel;
@@ -248,9 +249,20 @@ public class SystemBoard : UiPanel
 		}
 	}
 
+	public List<BaseManaWidget> GetNotLockedBaseManaWidgets()
+	{
+		return _baseManaWidgets.Where((BaseManaWidget widget) => !widget.IsLocked).ToList();
+	}
+
+	public List<BaseManaWidget> GetExtraTurnManaWidgets()
+	{
+		return _extraTurnManaWidgets.ToList();
+	}
+
 	private void Awake()
 	{
-		baseManaLayout.DestroyChildren();
+		baseManaParent.DestroyChildren();
+		extraManaParent.DestroyChildren();
 		mapButton.onClick.AddListener(ToggleMapPanel);
 		deckButton.onClick.AddListener(ShowBaseDeck);
 		menuButton.onClick.AddListener(OnMenuClicked);
@@ -264,7 +276,7 @@ public class SystemBoard : UiPanel
 		SimpleTooltipSource.CreateWithGeneralKey(mapButton.gameObject, "Map.Map").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Max);
 		SimpleTooltipSource.CreateWithGeneralKey(deckButton.gameObject, "Game.Deck").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Max);
 		SimpleTooltipSource.CreateWithGeneralKey(menuButton.gameObject, "System.SystemMenu").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Max);
-		SimpleTooltipSource.CreateWithTooltipKey(baseManaLayout.gameObject, "BaseMana").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
+		SimpleTooltipSource.CreateWithTooltipKey(baseManaContent.gameObject, "BaseMana").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		InitialVersionAndSeed();
 		doremyLevel.gameObject.SetActive(value: false);
 		ExhibitPanelShortSize = exhibitPanel.sizeDelta;
@@ -340,11 +352,11 @@ public class SystemBoard : UiPanel
 
 	protected override void OnEnterGameRun()
 	{
-		HandleGameRunEvent(GameRun.StageEntered, (GameEventArgs args) =>
+		HandleGameRunEvent(GameRun.StageEntered, (GameEventArgs _) =>
 		{
 			OnStageEntered();
 		});
-		HandleGameRunEvent(GameRun.BaseManaChanged, (GameEventArgs args) =>
+		HandleGameRunEvent(GameRun.BaseManaChanged, (GameEventArgs _) =>
 		{
 			SetBaseMana(GameRun.BaseMana);
 		});
@@ -362,6 +374,26 @@ public class SystemBoard : UiPanel
 		SetStageLevel(GameRun.CurrentStage?.Level ?? 0);
 		ResetExhibits(GameRun.Player.Exhibits);
 		UiManager.GetPanel<TopMessagePanel>().SetJadeBoxes(GameRun.JadeBox.ToList());
+	}
+
+	protected override void OnEnterBattle()
+	{
+		SetBaseManaLockStatus(Battle.LockedTurnMana);
+		Battle.ActionViewer.Register<LockTurnManaAction>(ViewLockMana);
+		Battle.ActionViewer.Register<UnlockTurnManaAction>(ViewUnlockMana);
+		Battle.ActionViewer.Register<GainTurnManaAction>(ViewGainTurnMana);
+		Battle.ActionViewer.Register<LoseTurnManaAction>(ViewLoseTurnMana);
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		UnlockAllBaseManaWidgets();
+		extraManaParent.DestroyChildren();
+		_extraTurnManaWidgets.Clear();
+		Battle.ActionViewer.Unregister<LockTurnManaAction>(ViewLockMana);
+		Battle.ActionViewer.Unregister<UnlockTurnManaAction>(ViewUnlockMana);
+		Battle.ActionViewer.Unregister<GainTurnManaAction>(ViewGainTurnMana);
+		Battle.ActionViewer.Unregister<LoseTurnManaAction>(ViewLoseTurnMana);
 	}
 
 	private void OnStageEntered()
@@ -396,22 +428,82 @@ public class SystemBoard : UiPanel
 
 	private void SetBaseMana(ManaGroup baseMana)
 	{
-		foreach (BaseManaWidget baseManaWidget2 in _baseManaWidgets)
-		{
-			UnityEngine.Object.Destroy(baseManaWidget2.gameObject);
-		}
+		baseManaParent.DestroyChildren();
 		_baseManaWidgets.Clear();
 		foreach (ManaColor item in baseMana.EnumerateComponents())
 		{
-			BaseManaWidget baseManaWidget = UnityEngine.Object.Instantiate(baseManaTemplate, baseManaLayout);
-			baseManaWidget.SetColor(item);
+			BaseManaWidget baseManaWidget = UnityEngine.Object.Instantiate(baseManaTemplate, baseManaParent);
+			baseManaWidget.SetBaseMana(item);
 			_baseManaWidgets.Add(baseManaWidget);
 		}
 	}
 
-	public IReadOnlyList<BaseManaWidget> GetBaseManaWidgets()
+	private IEnumerator ViewLockMana(LockTurnManaAction action)
 	{
-		return _baseManaWidgets.AsReadOnly();
+		SetBaseManaLockStatus(Battle.LockedTurnMana);
+		yield break;
+	}
+
+	private IEnumerator ViewUnlockMana(UnlockTurnManaAction action)
+	{
+		SetBaseManaLockStatus(Battle.LockedTurnMana);
+		yield break;
+	}
+
+	private void SetBaseManaLockStatus(ManaGroup lockMana)
+	{
+		foreach (ManaColor color in ManaColors.Colors)
+		{
+			foreach (var item in _baseManaWidgets.Where((BaseManaWidget widget) => widget.ManaColor == color).WithIndices())
+			{
+				var (num, _) = item;
+				item.elem.IsLocked = num < lockMana.GetValue(color);
+			}
+		}
+	}
+
+	private void UnlockAllBaseManaWidgets()
+	{
+		foreach (BaseManaWidget baseManaWidget in _baseManaWidgets)
+		{
+			baseManaWidget.IsLocked = false;
+		}
+	}
+
+	private IEnumerator ViewGainTurnMana(GainTurnManaAction action)
+	{
+		SetExtraTurnMana(Battle.ExtraTurnMana);
+		yield break;
+	}
+
+	private IEnumerator ViewLoseTurnMana(LoseTurnManaAction action)
+	{
+		SetExtraTurnMana(Battle.ExtraTurnMana);
+		yield break;
+	}
+
+	private void SetExtraTurnMana(ManaGroup extraTurnMana)
+	{
+		foreach (ManaColor color in ManaColors.Colors)
+		{
+			BaseManaWidget baseManaWidget = _extraTurnManaWidgets.FirstOrDefault((BaseManaWidget widget) => widget.ManaColor == color);
+			if (extraTurnMana.HasColor(color))
+			{
+				if (baseManaWidget != null)
+				{
+					baseManaWidget.SetBattleMana(color, extraTurnMana.GetValue(color));
+					continue;
+				}
+				baseManaWidget = UnityEngine.Object.Instantiate(baseManaTemplate, extraManaParent);
+				baseManaWidget.SetBattleMana(color, extraTurnMana.GetValue(color));
+				_extraTurnManaWidgets.Add(baseManaWidget);
+			}
+			else if (baseManaWidget != null)
+			{
+				UnityEngine.Object.Destroy(baseManaWidget.gameObject);
+				_extraTurnManaWidgets.Remove(baseManaWidget);
+			}
+		}
 	}
 
 	private void SetLevel(int level)

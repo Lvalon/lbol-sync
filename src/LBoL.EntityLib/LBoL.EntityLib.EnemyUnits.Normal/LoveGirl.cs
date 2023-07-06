@@ -4,7 +4,6 @@ using JetBrains.Annotations;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
-using LBoL.Core.Stations;
 using LBoL.Core.Units;
 using LBoL.EntityLib.Cards.Other.Enemy;
 using LBoL.EntityLib.Cards.Other.Misfortune;
@@ -69,9 +68,9 @@ public sealed class LoveGirl : EnemyUnit
 	private IEnumerable<BattleAction> FallInLoveActions()
 	{
 		yield return PerformAction.Chat(this, "Chat.LoveGirlFallInLove".Localize(), 3f, 0f, 3f);
-		if (GameRun.CurrentStation != null && !GameRun.Player.HasExhibit<Qingshu>())
+		if (!GameRun.Player.HasExhibit<Qingshu>())
 		{
-			GameRun.CurrentStation.Rewards.Add(StationReward.CreateExhibit(Library.CreateExhibit(typeof(Qingshu))));
+			GameRun.ExtraExhibitReward = Library.CreateExhibit<Qingshu>();
 		}
 		yield return new EscapeAction(this);
 	}

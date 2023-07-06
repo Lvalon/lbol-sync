@@ -18,23 +18,30 @@ public sealed class ShanshuoBishou : Exhibit
 
 	private IEnumerable<BattleAction> OnPlayerTurnStarted(UnitEventArgs args)
 	{
-		if (Battle.Player.TurnCounter == 1)
+		if (Battle.Player.TurnCounter != 1)
 		{
-			NotifyActivating();
-			IReadOnlyList<Card> handZone = Battle.HandZone;
-			int count = handZone.Count;
-			SelectHandInteraction interaction = new SelectHandInteraction(0, count, handZone)
+			yield break;
+		}
+		NotifyActivating();
+		IReadOnlyList<Card> handZone = Battle.HandZone;
+		int count = handZone.Count;
+		SelectHandInteraction interaction = new SelectHandInteraction(0, count, handZone)
+		{
+			Source = this,
+			CanCancel = false
+		};
+		yield return new InteractionAction(interaction);
+		IReadOnlyList<Card> cards = interaction.SelectedCards;
+		if (cards.Count > 0)
+		{
+			yield return new DiscardManyAction(cards);
+			if (Battle.DrawAfterDiscard > 0)
 			{
-				Source = this,
-				CanCancel = false
-			};
-			yield return new InteractionAction(interaction);
-			IReadOnlyList<Card> cards = interaction.SelectedCards;
-			if (cards.Count > 0)
-			{
-				yield return new DiscardManyAction(cards);
-				yield return new DrawManyCardAction(cards.Count);
+				int drawAfterDiscard = Battle.DrawAfterDiscard;
+				Battle.DrawAfterDiscard = 0;
+				yield return new DrawManyCardAction(drawAfterDiscard);
 			}
+			yield return new DrawManyCardAction(cards.Count);
 		}
 	}
 }

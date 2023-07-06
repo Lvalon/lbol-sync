@@ -251,4 +251,9 @@ public abstract class Intention : GameEntity
 	{
 		return TypeFactory<Intention>.CreateInstance<UnknownIntention>();
 	}
+
+	public static Intention DoNothing()
+	{
+		return TypeFactory<Intention>.CreateInstance<DoNothingIntention>();
+	}
 }

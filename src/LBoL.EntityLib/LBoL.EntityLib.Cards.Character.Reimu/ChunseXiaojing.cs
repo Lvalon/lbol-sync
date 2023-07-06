@@ -15,5 +15,6 @@ public sealed class ChunseXiaojing : Card
 	{
 		yield return new GainManaAction(Mana);
 		yield return new DrawManyCardAction(Value1);
+		yield return new LockRandomTurnManaAction(Value2);
 	}
 }

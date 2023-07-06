@@ -49,20 +49,20 @@ public sealed class BlackFairy : EnemyUnit
 		EnterBattle();
 		if (spawner is Clownpiece)
 		{
-			React(new ApplyStatusEffectAction<Lunatic>(this));
+			React(new ApplyStatusEffectAction<LBoL.EntityLib.StatusEffects.Enemy.Lunatic>(this));
 		}
 		React(new CastBlockShieldAction(this, this, 0, Count1, BlockShieldType.Normal, cast: false));
 	}
 
 	private IEnumerable<BattleAction> BuffActions()
 	{
-		if (HasStatusEffect<Lunatic>())
+		if (HasStatusEffect<LBoL.EntityLib.StatusEffects.Enemy.Lunatic>())
 		{
 			yield return new ApplyStatusEffectAction<Firepower>(this, Power);
 		}
 		else
 		{
-			yield return new ApplyStatusEffectAction<Lunatic>(this);
+			yield return new ApplyStatusEffectAction<LBoL.EntityLib.StatusEffects.Enemy.Lunatic>(this);
 		}
 		CountDown = EnemyMoveRng.NextInt(4, 5);
 		HighDamageTurn = EnemyMoveRng.NextInt(1, 3);
@@ -70,7 +70,7 @@ public sealed class BlackFairy : EnemyUnit
 
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()
 	{
-		if (!HasStatusEffect<Lunatic>())
+		if (!HasStatusEffect<LBoL.EntityLib.StatusEffects.Enemy.Lunatic>())
 		{
 			switch (Next)
 			{

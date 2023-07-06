@@ -30,7 +30,7 @@ public class AddCardsToHandAction : EventBattleAction<CardsEventArgs>
 			{
 				yield return CreatePhase("AutoExile", () =>
 				{
-					Battle.React(new ExileManyCardAction(autoExiles.GetRange(0, Math.Min(autoExiles.Count, count))), Args.Cards.First(), ActionCause.Card);
+					Battle.React(new ExileManyCardAction(autoExiles.GetRange(0, Math.Min(autoExiles.Count, count))), Args.Cards.First(), ActionCause.AutoExile);
 				});
 			}
 		}

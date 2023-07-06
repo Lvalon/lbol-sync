@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using JetBrains.Annotations;
-using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
@@ -62,7 +60,7 @@ public sealed class Remilia : EnemyUnit
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
 	{
 		Remilia target = this;
-		int? limit = 5;
+		int? limit = Count2;
 		yield return new ApplyStatusEffectAction<ScarletDestiny>(target, null, null, null, limit);
 		yield return new ApplyStatusEffectAction<Graze>(this, 3);
 	}
@@ -102,12 +100,7 @@ public sealed class Remilia : EnemyUnit
 	{
 		yield return PerformAction.Spell(this, "Queen of Midnight");
 		yield return PerformAction.Animation(this, "skill1", 0.5f);
-		List<StatusEffect> list = StatusEffects.Where((StatusEffect se) => se.Type == StatusEffectType.Negative).ToList();
-		yield return PerformAction.Sfx("JingHua");
-		foreach (StatusEffect item in list)
-		{
-			yield return new RemoveStatusEffectAction(item);
-		}
+		yield return new RemoveAllNegativeStatusEffectAction(this);
 		yield return new ApplyStatusEffectAction<Graze>(this, Defend);
 		yield return new ApplyStatusEffectAction<Firepower>(this, Power);
 		CountDown = 4;
@@ -119,12 +112,7 @@ public sealed class Remilia : EnemyUnit
 		yield return PerformAction.Effect(this, "RenzhenAura", 0f, "RenzhenAura", 0f, PerformAction.EffectBehavior.Add);
 		yield return PerformAction.Animation(this, "skill1", 0.5f);
 		yield return new HealAction(this, this, 50);
-		List<StatusEffect> list = StatusEffects.Where((StatusEffect se) => se.Type == StatusEffectType.Negative).ToList();
-		yield return PerformAction.Sfx("JingHua");
-		foreach (StatusEffect item in list)
-		{
-			yield return new RemoveStatusEffectAction(item);
-		}
+		yield return new RemoveAllNegativeStatusEffectAction(this);
 		yield return new ApplyStatusEffectAction<Vampire>(this);
 		Remilia target = this;
 		int? duration = 1;

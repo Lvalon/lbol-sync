@@ -28,8 +28,6 @@ public class SwitchWidget : CommonButtonWidget
 
 	private bool _isOn;
 
-	private bool _lock;
-
 	public bool IsOn
 	{
 		get
@@ -44,17 +42,7 @@ public class SwitchWidget : CommonButtonWidget
 		}
 	}
 
-	public bool Lock
-	{
-		get
-		{
-			return _lock;
-		}
-		set
-		{
-			_lock = value;
-		}
-	}
+	public bool Lock { get; set; }
 
 	public void SetValueWithoutNotifier(bool value, bool instant = true)
 	{
@@ -64,7 +52,7 @@ public class SwitchWidget : CommonButtonWidget
 
 	public override void OnPointerEnter(PointerEventData eventData)
 	{
-		if (gameObject.activeInHierarchy && !_lock)
+		if (gameObject.activeInHierarchy && !Lock)
 		{
 			AudioManager.Button(2);
 		}
@@ -72,7 +60,7 @@ public class SwitchWidget : CommonButtonWidget
 
 	public override void OnPointerClick(PointerEventData eventData)
 	{
-		if (!_lock)
+		if (!Lock)
 		{
 			base.OnPointerClick(eventData);
 			IsOn = !IsOn;

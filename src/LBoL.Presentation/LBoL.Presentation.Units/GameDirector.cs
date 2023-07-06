@@ -55,7 +55,7 @@ public class GameDirector : Singleton<GameDirector>
 	[SerializeField]
 	private Transform lore1;
 
-	private static UnitView _source;
+	private static bool _sourceIsPlayer;
 
 	private static IList<(UnitView target, DamageInfo damageInfo)> _pairs;
 
@@ -582,9 +582,20 @@ public class GameDirector : Singleton<GameDirector>
 		}
 		if (action.Source is Doll doll)
 		{
-			if ((bool)unit.FindDoll(doll))
+			DollView dollView = unit.FindDoll(doll);
+			if ((bool)dollView)
 			{
-				return GunShootAction(unit, list, "Empty", action.GunType);
+				string text2 = action.GunName;
+				if (action.GunName == null)
+				{
+					Debug.LogWarning("Action [" + (action.Source?.DebugName ?? "<null>") + "]: GunName is null");
+					text2 = "Empty";
+				}
+				else if (text2.IsNullOrEmpty() || text2 == "Empty")
+				{
+					Debug.LogWarning("Action [" + (action.Source?.DebugName ?? "<null>") + "]: GunName is empty");
+				}
+				return GunShootAction(dollView, list, text2, action.GunType);
 			}
 			return null;
 		}
@@ -701,19 +712,53 @@ public class GameDirector : Singleton<GameDirector>
 			DamageInfo item2 = pair.damageInfo;
 			item.ComingDamage = item2;
 		}
-		_source = source;
+		_sourceIsPlayer = source == Player;
 		_pairs = pairs;
 		_gunName = gunName;
 		yield return source.Shoot(gunName, type);
 		yield return new WaitWhile(() => _someoneCrashing);
 	}
 
-	public static void OnPresentation()
+	private static IEnumerator GunShootAction(DollView doll, IList<(UnitView target, DamageInfo damageInfo)> pairs, string gunName, GunType type)
 	{
-		GunHitPresentation(_source, _pairs, _gunName);
+		List<UnitView> list = pairs.Select(((UnitView target, DamageInfo damageInfo) p) => p.target).ToList();
+		UnitView mainTarget = list.First();
+		if (list.Count > 2)
+		{
+			int num = (list.Count - 1) / 2;
+			List<UnitView> list2 = list.ToList();
+			List<UnitView> list3 = new List<UnitView>();
+			for (int num2 = 0; num2 <= num; num2++)
+			{
+				UnitView smallOne = list2.First();
+				foreach (UnitView item3 in list2.Where((UnitView u) => u.AngleIndex < smallOne.AngleIndex))
+				{
+					smallOne = item3;
+				}
+				list3.Add(smallOne);
+				list2.Remove(smallOne);
+			}
+			mainTarget = list3[num];
+		}
+		foreach (var pair in pairs)
+		{
+			UnitView item = pair.target;
+			DamageInfo item2 = pair.damageInfo;
+			item.ComingDamage = item2;
+		}
+		_sourceIsPlayer = true;
+		_pairs = pairs;
+		_gunName = gunName;
+		yield return doll.Shoot(gunName, type, mainTarget, list);
+		yield return new WaitWhile(() => _someoneCrashing);
 	}
 
-	private static void GunHitPresentation(UnitView source, IList<(UnitView target, DamageInfo damageInfo)> pairs, string gunName)
+	public static void OnGunHit()
+	{
+		GunHitPresentation(_sourceIsPlayer, _pairs, _gunName);
+	}
+
+	private static void GunHitPresentation(bool sourceIsPlayer, IList<(UnitView target, DamageInfo damageInfo)> pairs, string gunName)
 	{
 		float num = 0f;
 		float shakePower = 1f;
@@ -734,9 +779,12 @@ public class GameDirector : Singleton<GameDirector>
 				UiManager.GetPanel<SystemBoard>().OnHpChanged();
 			}
 			unitView.OnDamageReceived(damage);
-			PopupHud.Instance.DamagePopupFromScene(damage, unitView.transform.position, source == Player);
+			PopupHud.Instance.DamagePopupFromScene(damage, unitView.transform.position, sourceIsPlayer);
 		}
-		ShakeWithDamage(num, shakePower);
+		if (GameMaster.Shake)
+		{
+			ShakeWithDamage(num, shakePower);
+		}
 		if (pairs.Any(((UnitView target, DamageInfo damageInfo) pair) => pair.target.WillCrash))
 		{
 			Singleton<GameDirector>.Instance.StartCoroutine(CrashingTimer());
@@ -1002,16 +1050,24 @@ public class GameDirector : Singleton<GameDirector>
 											{
 												if (!(args is PerformAction.DoremyArgs doremyArgs))
 												{
-													throw new ArgumentOutOfRangeException();
-												}
-												UiManager.GetPanel<SystemBoard>().SetDoremyLevel(doremyArgs.DoremyLevel, doremyArgs.DoremyShow);
-												if (doremyArgs.DoremyShow)
-												{
-													DoremyEnvironmentEffects.Add(EffectManager.CreateEffect("DreamL" + doremyArgs.DoremyLevel, Environment.Instance.transform));
+													if (!(args is PerformAction.SummonFriendArgs summonFriendArgs))
+													{
+														throw new ArgumentOutOfRangeException();
+													}
+													UiManager.GetPanel<PlayBoard>().CardUi.PlaySummonEffect(summonFriendArgs.Card);
+													yield return new WaitForSeconds(0.5f);
 												}
 												else
 												{
-													ClearDoremyEnvironment();
+													UiManager.GetPanel<SystemBoard>().SetDoremyLevel(doremyArgs.DoremyLevel, doremyArgs.DoremyShow);
+													if (doremyArgs.DoremyShow)
+													{
+														DoremyEnvironmentEffects.Add(EffectManager.CreateEffect("DreamL" + doremyArgs.DoremyLevel, Environment.Instance.transform));
+													}
+													else
+													{
+														ClearDoremyEnvironment();
+													}
 												}
 											}
 											else
@@ -1433,7 +1489,7 @@ public class GameDirector : Singleton<GameDirector>
 			{
 				unit.TryPlayEffectLoop(unitEffectName);
 				unit.SendEffectMessage(unitEffectName, "OnPropertyChanged", effect);
-				yield return new WaitForSeconds(0.3f);
+				yield return new WaitForSeconds(0.2f);
 			}
 		}
 		yield return new WaitForSeconds(args.OccupationTime);
@@ -1490,6 +1546,10 @@ public class GameDirector : Singleton<GameDirector>
 		if (PlayerUnitView != null)
 		{
 			PlayerUnitView.Tick();
+			foreach (DollView doll in PlayerUnitView.Dolls)
+			{
+				doll.Tick();
+			}
 		}
 		foreach (UnitView enemyUnitView in EnemyUnitViews)
 		{

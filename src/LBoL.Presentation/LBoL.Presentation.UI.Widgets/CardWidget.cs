@@ -6,6 +6,7 @@ using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Cards;
 using LBoL.Core.SaveData;
+using LBoL.Presentation.Effect;
 using LBoL.Presentation.I10N;
 using LBoL.Presentation.UI.Panels;
 using TMPro;
@@ -56,6 +57,8 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 
 	private string _rawPath;
 
+	private bool _marginAsFriend;
+
 	private bool _dontShowMana;
 
 	private bool _showManaHand;
@@ -71,6 +74,8 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 	private GameObject _edgeActivatingOnce;
 
 	private GameObject _edgeActivatingLoop;
+
+	private bool _showExhibit;
 
 	private static readonly TooltipPosition[] DefaultTooltipPositions = new TooltipPosition[5]
 	{
@@ -93,6 +98,9 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 
 	[SerializeField]
 	private CostWidget costWidget;
+
+	[SerializeField]
+	private RectTransform root;
 
 	[SerializeField]
 	private RectTransform costRegularRect;
@@ -125,10 +133,19 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 	private Image cardBack;
 
 	[SerializeField]
+	private Transform exileLayer;
+
+	[SerializeField]
 	private RectTransform rectTransform;
 
 	[SerializeField]
 	private CanvasGroup canvasGroup;
+
+	[SerializeField]
+	private GameObject baseLoyaltyObj;
+
+	[SerializeField]
+	private TextMeshProUGUI baseLoyalty;
 
 	[Header("SubInfos")]
 	[SerializeField]
@@ -142,6 +159,9 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 
 	[SerializeField]
 	private TextMeshProUGUI illustrator;
+
+	[SerializeField]
+	private Image exhibit;
 
 	[Header("资源引用")]
 	[SerializeField]
@@ -160,7 +180,14 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 	private GameObject edgeActivating;
 
 	[SerializeField]
+	private GameObject friendEffect;
+
+	[SerializeField]
 	private Texture defaultCardImage;
+
+	public ExileCoverEffect cardExile;
+
+	public RemoveCoverEffect cardRemove;
 
 	public bool NotReveal { get; set; }
 
@@ -202,6 +229,22 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		}
 	}
 
+	public bool MarginAsFriend
+	{
+		get
+		{
+			return _marginAsFriend;
+		}
+		set
+		{
+			if (_marginAsFriend != value)
+			{
+				_marginAsFriend = value;
+				descriptionText.margin = (_marginAsFriend ? Vector4.zero : new Vector4(77f, 0f, 0f, 0f));
+			}
+		}
+	}
+
 	public bool ShowManaHand
 	{
 		get
@@ -223,6 +266,19 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 	}
 
 	public EdgeStatus Edge { get; set; }
+
+	public bool ShowExhibit
+	{
+		get
+		{
+			return _showExhibit;
+		}
+		set
+		{
+			_showExhibit = value;
+			exhibit.gameObject.SetActive(value);
+		}
+	}
 
 	public TooltipPosition[] TooltipPositions { get; set; } = DefaultTooltipPositions;
 
@@ -355,7 +411,7 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		{
 			_ownerSpriteTable.Add(sprite.name, sprite);
 		}
-		byte* ptr3 = stackalloc byte[28];
+		byte* ptr3 = stackalloc byte[32];
 		*(int*)ptr3 = 1;
 		*(int*)(ptr3 + sizeof(CardType)) = 2;
 		*(int*)(ptr3 + (nint)2 * (nint)sizeof(CardType)) = 3;
@@ -363,7 +419,8 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		*(int*)(ptr3 + (nint)4 * (nint)sizeof(CardType)) = 5;
 		*(int*)(ptr3 + (nint)5 * (nint)sizeof(CardType)) = 6;
 		*(int*)(ptr3 + (nint)6 * (nint)sizeof(CardType)) = 7;
-		Span<CardType> span5 = new Span<CardType>(ptr3, 7);
+		*(int*)(ptr3 + (nint)7 * (nint)sizeof(CardType)) = 8;
+		Span<CardType> span5 = new Span<CardType>(ptr3, 8);
 		for (int i = 0; i < span5.Length; i++)
 		{
 			CardType key = span5[i];
@@ -579,6 +636,8 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 			Sprite typeSprite = GetTypeSprite(_card);
 			cardTypeIcon.sprite = typeSprite;
 			cardTypeIcon.gameObject.SetActive(typeSprite != null);
+			baseLoyaltyObj.SetActive(_card.CardType == CardType.Friend);
+			MarginAsFriend = _card.CardType == CardType.Friend && !NotReveal;
 		}
 	}
 
@@ -597,7 +656,6 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		}
 		if (text != null && text != "")
 		{
-			_card.Config.SubIllustrator.IndexOf(text);
 			illustrator.text = text;
 			unfinished.gameObject.SetActive(value: false);
 		}
@@ -611,7 +669,12 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 			illustrator.text = ((!_card.Config.Illustrator.IsNullOrEmpty()) ? _card.Config.Illustrator : "");
 			unfinished.gameObject.SetActive(_card.Config.Unfinished);
 		}
-		Texture texture = ResourcesHelper.TryGetCardImage(_card.Id + text);
+		string text2 = _card.Id;
+		if (_card.UpgradeReplaceImage && _card.IsUpgraded)
+		{
+			text2 += "Upgrade";
+		}
+		Texture texture = ResourcesHelper.TryGetCardImage(text2 + text);
 		cardImage.texture = (texture ? texture : defaultCardImage);
 	}
 
@@ -623,7 +686,7 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		cardSubBg.gameObject.SetActive(texture2D != null);
 	}
 
-	private void OnActivating()
+	public void OnActivating()
 	{
 		if (!this)
 		{
@@ -632,7 +695,7 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		else
 		{
 			SetActivatingEdge();
-			DOTween.Sequence().Join(transform.DOScale(1.2f, 0.2f)).AppendInterval(0.3f)
+			DOTween.Sequence().Append(transform.DOScale(1.2f, 0.2f)).AppendInterval(0.3f)
 				.Append(transform.DOScale(1f, 0.2f))
 				.SetUpdate(isIndependentUpdate: true)
 				.SetLink(gameObject);
@@ -651,37 +714,58 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 
 	private void SetProperties()
 	{
-		if (_card != null)
+		if (_card == null)
 		{
-			TextMeshProUGUI textMeshProUGUI = nameText;
-			string text;
-			if (!_card.IsUpgraded)
+			return;
+		}
+		TextMeshProUGUI textMeshProUGUI = nameText;
+		string text;
+		if (!_card.IsUpgraded)
+		{
+			text = _card.Name;
+		}
+		else
+		{
+			int? upgradeCounter = _card.UpgradeCounter;
+			text = ((upgradeCounter.HasValue && upgradeCounter.GetValueOrDefault() > 0) ? (_card.Name + "+" + _card.UpgradeCounter.Value) : (_card.Name + "+"));
+		}
+		textMeshProUGUI.text = text;
+		typeText.text = ("CardType." + _card.Config.Type).Localize();
+		descriptionText.text = _card.Description;
+		nameText.color = (_card.IsUpgraded ? GlobalConfig.UpgradedGreen : Color.white);
+		costWidget.SetCost(_card, _card.Zone == CardZone.Hand);
+		if (_card.CardType == CardType.Friend)
+		{
+			baseLoyaltyObj.SetActive(!_card.Summoned);
+			if (!_card.Summoned)
 			{
-				text = _card.Name;
+				baseLoyalty.text = _card.Loyalty.ToString();
 			}
-			else
-			{
-				int? upgradeCounter = _card.UpgradeCounter;
-				text = ((upgradeCounter.HasValue && upgradeCounter.GetValueOrDefault() > 0) ? (_card.Name + "+" + _card.UpgradeCounter.Value) : (_card.Name + "+"));
-			}
-			textMeshProUGUI.text = text;
-			typeText.text = ("CardType." + _card.Config.Type).Localize();
-			descriptionText.text = _card.Description;
-			nameText.color = (_card.IsUpgraded ? GlobalConfig.UpgradedCardNameColor : Color.white);
-			costWidget.SetCost(_card, _card.Zone == CardZone.Hand);
-			if (NotReadyInMuseum)
-			{
-				descriptionText.text = "Museum.CardNotReady".Localize();
-			}
-			else if (NotReveal)
-			{
-				descriptionText.text = "???";
-				nameText.text = "Museum.UnRevealCard".Localize();
-			}
-			SetBgTexture(_card);
-			descriptionText.ForceMeshUpdate();
-			int lineCount = descriptionText.textInfo.lineCount;
-			descriptionText.alignment = ((lineCount > 1) ? TextAlignmentOptions.Left : TextAlignmentOptions.Center);
+		}
+		if (NotReadyInMuseum)
+		{
+			descriptionText.text = "Museum.CardNotReady".Localize();
+		}
+		else if (NotReveal)
+		{
+			descriptionText.text = "???";
+			nameText.text = "Museum.UnRevealCard".Localize();
+		}
+		SetBgTexture(_card);
+		if (_card.UpgradeReplaceImage)
+		{
+			RefreshCardImage();
+		}
+		MarginAsFriend = _card.CardType == CardType.Friend && !NotReveal;
+		descriptionText.ForceMeshUpdate();
+		int lineCount = descriptionText.textInfo.lineCount;
+		if (NotReveal)
+		{
+			descriptionText.alignment = TextAlignmentOptions.Center;
+		}
+		else
+		{
+			descriptionText.alignment = ((lineCount > 1 || _card.CardType == CardType.Friend) ? TextAlignmentOptions.Left : TextAlignmentOptions.Center);
 		}
 	}
 
@@ -753,6 +837,13 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		_edgeActivatingOnce.GetComponentInChildren<ParticleSystem>().Play(withChildren: true);
 	}
 
+	public void PlayFriendEffect()
+	{
+		GameObject gameObject = UnityEngine.Object.Instantiate(friendEffect, effectFront);
+		gameObject.GetComponentInChildren<ParticleSystem>().Play(withChildren: true);
+		UnityEngine.Object.Destroy(gameObject, 2f);
+	}
+
 	public void SetEndingNotify()
 	{
 		if (!_edgeEndNotify)
@@ -766,6 +857,24 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 	public void SetCardBack(bool active)
 	{
 		cardBack.gameObject.SetActive(active);
+	}
+
+	public void Exile()
+	{
+		AudioManager.PlayUi("CardExile");
+		ExileCoverEffect exileCoverEffect = UnityEngine.Object.Instantiate(cardExile, exileLayer);
+		exileCoverEffect.CloseObjects.AddRange(new GameObject[6] { root.gameObject, effectBack.gameObject, effectFront.gameObject, costWidget.gameObject, cardBack.gameObject, descriptionText.gameObject });
+		exileCoverEffect.RootObject = gameObject;
+		exileCoverEffect.Exile();
+	}
+
+	public void Remove()
+	{
+		AudioManager.PlayUi("CardExile");
+		RemoveCoverEffect removeCoverEffect = UnityEngine.Object.Instantiate(cardRemove, exileLayer);
+		removeCoverEffect.CloseObjects.AddRange(new GameObject[6] { root.gameObject, effectBack.gameObject, effectFront.gameObject, costWidget.gameObject, cardBack.gameObject, descriptionText.gameObject });
+		removeCoverEffect.RootObject = gameObject;
+		removeCoverEffect.Remove();
 	}
 
 	public void ShowTooltip()

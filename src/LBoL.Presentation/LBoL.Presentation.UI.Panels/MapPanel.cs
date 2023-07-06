@@ -8,6 +8,7 @@ using LBoL.Base.Extensions;
 using LBoL.ConfigData;
 using LBoL.Core;
 using LBoL.Core.Adventures;
+using LBoL.Core.Helpers;
 using LBoL.Core.Randoms;
 using LBoL.Core.Stations;
 using LBoL.Core.Stats;
@@ -74,6 +75,9 @@ public class MapPanel : UiPanel, IInputActionHandler
 
 	[SerializeField]
 	private TextMeshProUGUI playedTimeText;
+
+	[SerializeField]
+	private TextMeshProUGUI historyStatusText;
 
 	[SerializeField]
 	private List<MapPageChangeWidget> pageWidgetList;
@@ -236,6 +240,18 @@ public class MapPanel : UiPanel, IInputActionHandler
 			num += GameRun.Stats.Stages.Sum((StageStats s) => s.BossBluePoint);
 			bluePointText.text = num.ToString();
 			moneyText.text = GameRun.Money.ToString();
+			if (GameMaster.ShowReload)
+			{
+				string text = "";
+				text = ((!GameRun.ShowRandomResult) ? (text + UiUtils.WrapByColor("StartGame.NotShowRandomResult".Localize(), GlobalConfig.UiRed)) : (text + UiUtils.WrapByColor("StartGame.ShowRandomResult".Localize(), GlobalConfig.UiRed)));
+				text = text + "    " + UiUtils.WrapByColor("History.ReloadTimes".LocalizeFormat(GameRun.ReloadTimes), GlobalConfig.UiBlue);
+				historyStatusText.text = text;
+				historyStatusText.gameObject.SetActive(value: true);
+			}
+			else
+			{
+				historyStatusText.gameObject.SetActive(value: false);
+			}
 		}
 		DOTween.Sequence().AppendInterval(1f).Append(hintText.DOFade(0.1f, 0.7f).SetEase(Ease.OutSine))
 			.Append(hintText.DOFade(0.9f, 0.7f).SetEase(Ease.InSine))

@@ -269,6 +269,11 @@ public sealed class UiManager : MonoBehaviour
 		return inputAction.GetBindingDisplayString();
 	}
 
+	public static string GetSkipString()
+	{
+		return Instance._skipDialogAction.GetBindingDisplayString();
+	}
+
 	public static IEnumerable<ActionMapping> EnumerateRebindableActions()
 	{
 		UiManager instance = Instance;

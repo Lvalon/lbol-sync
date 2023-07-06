@@ -9,13 +9,11 @@ namespace LBoL.Presentation.Bullet;
 
 public class Gun : MonoBehaviour
 {
-	public UnitView Owner { get; private set; }
+	public bool BelongToPlayer { get; set; }
 
 	public UnitView Target { get; private set; }
 
 	public List<UnitView> Targets { get; private set; }
-
-	public bool BelongToPlayer => Owner == GameDirector.Player;
 
 	public int Id { get; private set; }
 
@@ -130,9 +128,9 @@ public class Gun : MonoBehaviour
 		}
 	}
 
-	public void Aim(UnitView owner, UnitView target, List<UnitView> targets)
+	public void Aim(bool belongToPlayer, UnitView target, List<UnitView> targets)
 	{
-		Owner = owner;
+		BelongToPlayer = belongToPlayer;
 		Target = target;
 		Targets = targets;
 	}

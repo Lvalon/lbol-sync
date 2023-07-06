@@ -9,21 +9,24 @@ namespace LBoL.EntityLib.Exhibits.Common;
 [UsedImplicitly]
 public sealed class Yaoshi : Exhibit
 {
-	private bool _active;
-
 	protected override void OnEnterBattle()
 	{
-		_active = true;
+		Active = true;
 		ReactBattleEvent(Battle.Player.DamageReceived, OnPlayerDamageReceived);
 	}
 
 	private IEnumerable<BattleAction> OnPlayerDamageReceived(DamageEventArgs args)
 	{
-		if (_active && args.DamageInfo.Damage > 0f)
+		if (Active && args.DamageInfo.Damage > 0f)
 		{
 			NotifyActivating();
-			_active = false;
+			Active = false;
 			yield return new GainManaAction(Mana);
 		}
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Active = false;
 	}
 }

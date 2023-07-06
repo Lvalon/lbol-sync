@@ -16,6 +16,10 @@ public sealed class RangziFanshuSe : StatusEffect
 
 	private IEnumerable<BattleAction> OnBattleEnding(GameEventArgs args)
 	{
-		yield return new HealAction(Battle.Player, Battle.Player, Level);
+		if (Battle.Player.IsAlive)
+		{
+			NotifyActivating();
+			yield return new HealAction(Battle.Player, Battle.Player, Level);
+		}
 	}
 }

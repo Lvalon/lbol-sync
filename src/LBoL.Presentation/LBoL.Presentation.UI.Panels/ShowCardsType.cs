@@ -4,5 +4,6 @@ public enum ShowCardsType
 {
 	None,
 	Upgrade,
-	Delete
+	Remove,
+	Transform
 }

@@ -12,17 +12,22 @@ public sealed class JingesiYushou : Exhibit
 {
 	protected override void OnEnterBattle()
 	{
-		Counter = 0;
+		Active = true;
 		ReactBattleEvent(GameRun.Player.StatusEffectAdding, OnStatusEffectAdding);
 	}
 
 	private IEnumerable<BattleAction> OnStatusEffectAdding(StatusEffectApplyEventArgs args)
 	{
-		if (Counter == 0 && args.Effect.Type == StatusEffectType.Negative)
+		if (Active && args.Effect.Type == StatusEffectType.Negative)
 		{
-			Counter = 1;
 			NotifyActivating();
 			yield return new CastBlockShieldAction(Battle.Player, 0, Value1, BlockShieldType.Normal, cast: false);
+			Active = false;
 		}
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Active = false;
 	}
 }

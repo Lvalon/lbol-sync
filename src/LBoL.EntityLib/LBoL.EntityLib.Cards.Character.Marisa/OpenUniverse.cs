@@ -15,7 +15,7 @@ public sealed class OpenUniverse : Card
 {
 	public override Interaction Precondition()
 	{
-		List<Card> list = Battle.DrawZoneIndexOrder.Where((Card card) => card.CardType != CardType.Tool).ToList();
+		List<Card> list = Battle.DrawZoneIndexOrder.Where((Card card) => card.CardType != CardType.Tool && !card.IsCopy).ToList();
 		if (list.Count <= 0)
 		{
 			return null;
@@ -25,11 +25,7 @@ public sealed class OpenUniverse : Card
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		if (precondition == null)
-		{
-			yield break;
-		}
-		Card card = ((SelectCardInteraction)precondition).SelectedCards[0];
+		Card card = ((SelectCardInteraction)precondition)?.SelectedCards[0];
 		if (card != null)
 		{
 			List<Card> cards = new List<Card>();

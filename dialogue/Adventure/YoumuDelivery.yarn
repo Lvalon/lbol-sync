@@ -1,5 +1,5 @@
 // Declared variables (initial values):
-// <<declare $tuanziCard = "">>
+// <<declare $transformCard = "">>
 // <<declare $desc1 = "">>
 // <<declare $hunger = "">>
 // <<declare $bing = "">>
@@ -14,7 +14,7 @@ title: Main
 "Yuyuko-sama wanted to try a cuisine she had never tasted before. I'm not very confident, so I prepared two..." #line:047fc02
 <<lEnemyName Youmu>>
 "Miss {getPlayerShortName()}, could you do a taste-test for me before I deliver them to Yuyuko-sama?" #line:0577ef3
-<<optionRandomCard 1 {$tuanziCard} true>>
+<<optionRandomCard 1 {$transformCard} true>>
 <<optionExhibit 2 {$bing}>>
 <<optionCard 2 {$hunger}>>
 -> [Iced Tricolor Dango] Transform one card into an upgraded multicolor card. #line:0ea45c4
@@ -24,7 +24,7 @@ title: Main
     "Let me have a dango."\n(Fluffy glutinous rice wrapped with sweet and sour cream fused with fruit pieces, what an innovative combination...) #line:07b91f2
     <<varLine desc1>>
     Transform one card into an upgraded multicolor card #line:00eb35b
-    <<morphDeckCard {escape($desc1)}>>
+    <<transformDeckCard {escape($desc1)} {$transformCard} true>>
     <<gainTuanzi>>
     <<lPlayerName>>
     "I think this dango... represents the future of all dango!" #line:0dfa68e

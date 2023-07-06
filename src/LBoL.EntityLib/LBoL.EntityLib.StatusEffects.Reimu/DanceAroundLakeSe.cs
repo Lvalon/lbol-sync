@@ -18,7 +18,10 @@ public sealed class DanceAroundLakeSe : StatusEffect
 
 	private IEnumerable<BattleAction> OnCardExiled(CardEventArgs args)
 	{
-		NotifyActivating();
-		yield return new DrawManyCardAction(Level);
+		if (args.Cause != ActionCause.AutoExile)
+		{
+			NotifyActivating();
+			yield return new DrawManyCardAction(Level);
+		}
 	}
 }

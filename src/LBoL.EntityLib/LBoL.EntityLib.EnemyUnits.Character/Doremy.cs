@@ -218,7 +218,7 @@ public sealed class Doremy : EnemyUnit
 			}
 			if (DoremyLevel >= 1)
 			{
-				yield return AddCardMove(null, Library.CreateCards<Nightmare>(1), 2);
+				yield return AddCardMove(null, Library.CreateCards<Nightmare>(1), AddCardZone.Hand);
 			}
 			int moveCountDown = MoveCountDown - 1;
 			MoveCountDown = moveCountDown;
@@ -234,7 +234,7 @@ public sealed class Doremy : EnemyUnit
 			{
 				yield return new SimpleEnemyMove(Intention.Spawn(), DreamMasterActions());
 			}
-			yield return AddCardMove(null, Library.CreateCards<Nightmare>(1), 2);
+			yield return AddCardMove(null, Library.CreateCards<Nightmare>(1), AddCardZone.Hand);
 			Next = MoveType.Shoot;
 			MoveCountDown = 2;
 			break;

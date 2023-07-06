@@ -43,7 +43,7 @@ public sealed class NarumiOfferCard : Adventure
 		};
 		yield return GameRun.InteractionViewer.View(interaction);
 		Card selectedCard = interaction.SelectedCard;
-		GameRun.RemoveDeckCards(new Card[1] { selectedCard }, triggerVisual: true);
+		GameRun.RemoveDeckCards(new Card[1] { selectedCard });
 		if (selectedCard is ArtificialJewellery && GameRun.IsAutoSeed && GameRun.JadeBox.Empty())
 		{
 			GameRun.AchievementHandler.UnlockAchievement(AchievementKey.NarumiAdventure);

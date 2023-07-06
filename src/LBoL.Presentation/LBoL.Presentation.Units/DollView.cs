@@ -1,5 +1,11 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using DG.Tweening;
+using LBoL.Core.Cards;
 using LBoL.Core.Units;
+using LBoL.Presentation.Bullet;
 using LBoL.Presentation.UI;
 using LBoL.Presentation.UI.Panels;
 using LBoL.Presentation.UI.Widgets;
@@ -17,6 +23,12 @@ public sealed class DollView : MonoBehaviour
 	private bool _changed;
 
 	private Doll _doll;
+
+	private Gun _gunInShooting;
+
+	private bool _shootCounting;
+
+	private float _shootTime;
 
 	public Doll Doll
 	{
@@ -45,7 +57,18 @@ public sealed class DollView : MonoBehaviour
 			}
 			_doll = value;
 			_changed = true;
+			if (_doll != null)
+			{
+				LoadSpriteAsync(_doll.Id);
+			}
 		}
+	}
+
+	private async UniTask LoadSpriteAsync(string dollName)
+	{
+		SpriteRenderer spriteRenderer = this.spriteRenderer;
+		spriteRenderer.sprite = await ResourcesHelper.LoadSimpleDollSpriteAsync(dollName);
+		this.spriteRenderer.color = Color.white;
 	}
 
 	private void OnEnable()
@@ -58,7 +81,7 @@ public sealed class DollView : MonoBehaviour
 		}
 		else if ((bool)_infoWidget)
 		{
-			Object.Destroy(_infoWidget.gameObject);
+			UnityEngine.Object.Destroy(_infoWidget.gameObject);
 		}
 		_changed = true;
 	}
@@ -71,7 +94,7 @@ public sealed class DollView : MonoBehaviour
 		}
 		if ((bool)_infoWidget)
 		{
-			Object.Destroy(_infoWidget.gameObject);
+			UnityEngine.Object.Destroy(_infoWidget.gameObject);
 		}
 	}
 
@@ -116,5 +139,70 @@ public sealed class DollView : MonoBehaviour
 	private void ShowTriggerEffect()
 	{
 		spriteRenderer.DOFade(0f, 0.1f).SetLoops(2, LoopType.Yoyo).SetLink(gameObject);
+	}
+
+	public void Tick()
+	{
+		if (!_shootCounting)
+		{
+			return;
+		}
+		_shootTime += 1f / 60f;
+		if (_gunInShooting.LastWaveHitFlag || !_gunInShooting.ForceHitTime.HasValue || !(_shootTime >= _gunInShooting.ForceHitTime))
+		{
+			return;
+		}
+		if (_gunInShooting.ForceHitAnimation)
+		{
+			foreach (UnitView target in _gunInShooting.Targets)
+			{
+				target.Hit(lastWave: true);
+			}
+		}
+		_gunInShooting.LastWaveHit();
+	}
+
+	public IEnumerator Shoot(string gunName, GunType type, UnitView mainTarget, List<UnitView> targets)
+	{
+		Gun gun = GunManager.CreateGun(gunName);
+		gun.ShootV2 = new Vector2(0.5f, 0.1f);
+		gun.transform.position = transform.position + (Vector3)gun.ShootV2;
+		gun.Aim(belongToPlayer: true, mainTarget, targets);
+		if (type == GunType.Single)
+		{
+			_gunInShooting = GunManager.GunShoot(gun);
+			yield return StartCoroutine(WaitForShowEnd(_gunInShooting.ShootEnd));
+			ShowEndActs();
+			yield break;
+		}
+		throw new InvalidOperationException("Doll can only shoot a direct gun now.");
+	}
+
+	private void ShowEndActs()
+	{
+		_gunInShooting = null;
+	}
+
+	private IEnumerator WaitForShowEnd(float shootEnd)
+	{
+		float shootMinTime = Mathf.Max(shootEnd, 0.1f);
+		ShootTimeSwitch(on: true);
+		yield return new WaitUntil(() => _gunInShooting.LastWaveHitFlag || _shootTime > 5f);
+		GameDirector.OnGunHit();
+		yield return new WaitUntil(() => _shootTime > shootMinTime || _shootTime > 5f);
+		ShootTimeSwitch(on: false);
+	}
+
+	private void ShootTimeSwitch(bool on)
+	{
+		if (on)
+		{
+			_shootCounting = true;
+			_shootTime = 0f;
+		}
+		else
+		{
+			_shootCounting = false;
+		}
 	}
 }

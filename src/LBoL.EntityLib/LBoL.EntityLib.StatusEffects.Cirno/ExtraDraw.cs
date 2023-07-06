@@ -13,11 +13,13 @@ public sealed class ExtraDraw : StatusEffect
 {
 	protected override void OnAdded(Unit unit)
 	{
-		ReactOwnerEvent(Battle.Player.TurnStarting, OnTurnStarting);
+		ReactOwnerEvent(Battle.Player.TurnStarted, OnTurnStarted);
 	}
 
-	private IEnumerable<BattleAction> OnTurnStarting(UnitEventArgs args)
+	private IEnumerable<BattleAction> OnTurnStarted(UnitEventArgs args)
 	{
+		NotifyActivating();
 		yield return new DrawManyCardAction(Level);
+		yield return new RemoveStatusEffectAction(this);
 	}
 }

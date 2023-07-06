@@ -244,19 +244,21 @@ public class GapOptionsPanel : UiPanel<GapStation>
 			Description = "Cards.RemoveTips".Localize(),
 			Cards = GameRun.BaseDeckWithOutUnremovable.ToList(),
 			CanCancel = true,
-			ShowType = ShowCardsType.Delete
+			ShowType = ShowCardsType.Remove
 		});
 		if (!panel.IsCanceled)
 		{
 			Card selectedCard = panel.SelectedCard;
 			GapStation.GameRun.RemoveDeckCards(new Card[1] { selectedCard });
 			SelectedAndHide();
+			AudioManager.PlayUi("Jingshen");
 		}
 	}
 
 	private void GetRareCard()
 	{
-		Card card = GameRun.RollCard(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot));
+		Card card = GameRun.RollCard(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), applyFactors: true);
+		AudioManager.PlayUi("Faxiang");
 		GameRun.AddDeckCard(card);
 		SelectedAndHide();
 	}
@@ -267,6 +269,7 @@ public class GapOptionsPanel : UiPanel<GapStation>
 		if (exhibit != null)
 		{
 			exhibit.GapOption();
+			AudioManager.PlayUi("Baota");
 		}
 		else
 		{

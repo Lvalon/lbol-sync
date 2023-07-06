@@ -59,7 +59,7 @@ public enum AchievementKey
 	LargeMana,
 	FirstTurn,
 	PerfectBoss,
-	LowCardsGamerun,
+	LowCardsGameRun,
 	LowCardsBattle,
 	NoExhibits,
 	SpeedRun,

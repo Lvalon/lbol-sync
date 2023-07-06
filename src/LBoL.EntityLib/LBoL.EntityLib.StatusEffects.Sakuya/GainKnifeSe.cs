@@ -19,7 +19,10 @@ public sealed class GainKnifeSe : StatusEffect
 
 	private IEnumerable<BattleAction> OnOwnerTurnStarted(UnitEventArgs args)
 	{
-		NotifyActivating();
-		yield return new AddCardsToHandAction(Library.CreateCards<Knife>(Level));
+		if (!Battle.BattleShouldEnd)
+		{
+			NotifyActivating();
+			yield return new AddCardsToHandAction(Library.CreateCards<Knife>(Level));
+		}
 	}
 }

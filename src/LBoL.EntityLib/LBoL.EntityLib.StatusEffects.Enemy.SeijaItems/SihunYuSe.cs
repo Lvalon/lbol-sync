@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
@@ -26,7 +27,7 @@ public sealed class SihunYuSe : StatusEffect
 	private readonly List<Type> _onePool = new List<Type>
 	{
 		typeof(WhiteFairy),
-		typeof(DuRenou),
+		typeof(DollBlue),
 		typeof(Yaoshi),
 		typeof(Scout)
 	};
@@ -55,10 +56,11 @@ public sealed class SihunYuSe : StatusEffect
 	protected override void OnAdded(Unit unit)
 	{
 		Counter = 0;
-		_twoPool.Shuffle(GameRun.FinalBossRng);
-		_onePool.Shuffle(GameRun.FinalBossRng);
-		_twoPoolStrong.Shuffle(GameRun.FinalBossRng);
-		_onePoolStrong.Shuffle(GameRun.FinalBossRng);
+		RandomGen rand = new RandomGen(GameRun.FinalBossSeed);
+		_twoPool.Shuffle(rand);
+		_onePool.Shuffle(rand);
+		_twoPoolStrong.Shuffle(rand);
+		_onePoolStrong.Shuffle(rand);
 		ReactOwnerEvent(Owner.TurnEnded, OnOwnerTurnEnded);
 		React(PerformAction.Sfx("GuirenItem"));
 		React(PerformAction.EffectMessage(unit, "SeijaExhibitManager", "AddExhibit", this));

@@ -1,1 +1,64 @@
-{}
+AttackIntention:
+  Description: '{OwnerName}は{Damage}のダメージを与える攻撃を予定している。'
+  Name: 攻撃
+  MultiDamageDescription: '{OwnerName}は{Damage}のダメージを与える攻撃を{Times}回予定している。'
+  AccurateDescription: '{OwnerName}は{Damage}のダメージを与える|グレイズ|できない攻撃を予定している。'
+  AccurateMultiDamageDescription: '{OwnerName}は{Damage}のダメージを与える|グレイズ|できない攻撃を{Times}回予定している。'
+PositiveEffectIntention:
+  Name: 強化
+  Description: '{OwnerName}は味方へのバフの付与を予定している。'
+NegativeEffectIntention:
+  Name: デバフ
+  Description: '{OwnerName}は{PlayerName}へのデバフの付与を予定している。'
+AddCardIntention:
+  Name: 状態異常
+  Description: '{OwnerName}は|状態異常|カードを加えることを予定している。'
+DefendIntention:
+  Name: 防御
+  Description: '{OwnerName}は味方への|防御効果|の付与を予定している。'
+GrazeIntention:
+  Name: グレイズ
+  Description: '{OwnerName}は味方への|グレイズ|の付与を予定している。'
+SpawnIntention:
+  Name: 召喚
+  Description: '{OwnerName}は|使い魔の召喚|を予定している。'
+SleepIntention:
+  Name: 熟睡中
+  Description: '{OwnerName}は夢の中。zzz~'
+StunIntention:
+  Name: 気絶
+  Description: '{OwnerName}はこのターン行動できない。'
+EscapeIntention:
+  Name: 逃走
+  Description: '{OwnerName}は|逃走|しそうだ。'
+ExplodeIntention:
+  Name: 爆発
+  Description: '{OwnerName}は|爆発|を予定し、 {Damage} 点のダメージを与えようとしている。'
+ExplodeAllyIntention:
+  Name: 起爆
+  Description: '{OwnerName}はライフが最も低い味方を|起爆|しようとしている。'
+CountDownIntention:
+  Name: カウントダウン
+  Description: '{OwnerName}は {Counter} ターン後に|スペルカード|を使用する。'
+ChargeIntention:
+  Description: '{OwnerName}は力を溜めている。'
+  Name: 充填中
+HealIntention:
+  Name: 治療
+  Description: '{OwnerName}は味方の|治療|を予定し、体力を回復させようとしている。'
+RepairIntention:
+  Name: 修理
+  Description: '{OwnerName}は味方の|修理|を予定し、体力を回復させようとしている。'
+SpellCardIntention:
+  Name: スペルカード
+  Description: '{OwnerName}は|スペルカード|の使用を予定している。'
+  MultiDamageDescription: "{OwnerName}は|スペルカード|の使用を予定している。\n{Damage} 点のダメージを {Times} 回与えようとしている。"
+  AccurateDamageDescription: "{OwnerName}は|スペルカード|の使用を予定している。\n{Damage} 点のダメージを与えようとしている。|グレイズ|できない。"
+  AccurateMultiDamageDescription: "{OwnerName}は|スペルカード|の使用を予定している。\n{Damage} 点のダメージを {Times} 回与えようとしている。|グレイズ|できない。"
+  DamageDescription: "{OwnerName}は|スペルカード|の使用を予定している。\n{Damage} 点のダメージを与えようとしている。"
+DoNothingIntention:
+  Name: 何もしない
+  Description: '{OwnerName}は何もせず、次のターンをパスする。'
+UnknownIntention:
+  Name: 不明
+  Description: '{OwnerName}の意図は不明だ。'

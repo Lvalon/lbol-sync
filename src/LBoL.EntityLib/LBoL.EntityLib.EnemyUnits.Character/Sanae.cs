@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using JetBrains.Annotations;
-using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
@@ -68,12 +66,7 @@ public sealed class Sanae : EnemyUnit
 		yield return new EnemyMoveAction(this, HealMove);
 		yield return PerformAction.Animation(this, "shoot3", 0.5f);
 		yield return new HealAction(this, this, Count1);
-		yield return PerformAction.Sfx("JingHua");
-		List<StatusEffect> list = StatusEffects.Where((StatusEffect se) => se.Type == StatusEffectType.Negative).ToList();
-		foreach (StatusEffect item in list)
-		{
-			yield return new RemoveStatusEffectAction(item);
-		}
+		yield return new RemoveAllNegativeStatusEffectAction(this);
 		yield return new ApplyStatusEffectAction<Amulet>(this, 2);
 		HealCountDown = EnemyMoveRng.NextInt(4, 5);
 	}

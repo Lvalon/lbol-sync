@@ -7,6 +7,7 @@ using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle.Interactions;
 using LBoL.Core.Cards;
+using LBoL.EntityLib.Exhibits.Common;
 using LBoL.Presentation.UI.Dialogs;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
@@ -68,6 +69,8 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 	public bool IsCanceled { get; private set; }
 
 	public Card SelectedCard { get; private set; }
+
+	public Card TransformCard { get; private set; }
 
 	private ShowCardsPayload Payload { get; set; }
 
@@ -163,6 +166,14 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 				foreach (Card card in list)
 				{
 					CardWidget cardWidget = deckHolder.AddCardWidget(card);
+					if (GameRun.Player.HasExhibit<ZhinengYinxiang>())
+					{
+						int? cardInstanceId = GameRun.Player.GetExhibit<ZhinengYinxiang>().CardInstanceId;
+						if (cardInstanceId.HasValue && cardInstanceId.Value == card.InstanceId)
+						{
+							cardWidget.ShowExhibit = true;
+						}
+					}
 					switch (Payload.ShowType)
 					{
 					case ShowCardsType.Upgrade:
@@ -179,11 +190,33 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 							});
 						});
 						break;
-					case ShowCardsType.Delete:
+					case ShowCardsType.Remove:
 						cardWidget.gameObject.AddComponent<Button>().onClick.AddListener(() =>
 						{
-							SelectedCard = card;
-							Hide();
+							UiManager.GetDialog<RemoveCardDialog>().Show(new RemoveCardContent
+							{
+								Card = card,
+								OnConfirm = () =>
+								{
+									SelectedCard = card;
+									Hide();
+								}
+							});
+						});
+						break;
+					case ShowCardsType.Transform:
+						cardWidget.gameObject.AddComponent<Button>().onClick.AddListener(() =>
+						{
+							UiManager.GetDialog<TransformCardDialog>().Show(new TransformCardContent
+							{
+								Card = card,
+								TransformCard = TransformCard,
+								OnConfirm = () =>
+								{
+									SelectedCard = card;
+									Hide();
+								}
+							});
 						});
 						break;
 					default:
@@ -279,14 +312,16 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 
 	protected override void OnEnterGameRun()
 	{
-		GameRun.InteractionViewer.Register<RemoveCardInteraction>(ViewRemoveCard);
 		GameRun.InteractionViewer.Register<UpgradeCardInteraction>(ViewUpgradeCard);
+		GameRun.InteractionViewer.Register<RemoveCardInteraction>(ViewRemoveCard);
+		GameRun.InteractionViewer.Register<TransformCardInteraction>(ViewTransformCard);
 	}
 
 	protected override void OnLeaveGameRun()
 	{
-		GameRun.InteractionViewer.Unregister<RemoveCardInteraction>(ViewRemoveCard);
 		GameRun.InteractionViewer.Unregister<UpgradeCardInteraction>(ViewUpgradeCard);
+		GameRun.InteractionViewer.Unregister<RemoveCardInteraction>(ViewRemoveCard);
+		GameRun.InteractionViewer.Unregister<TransformCardInteraction>(ViewTransformCard);
 	}
 
 	private IEnumerator ViewUpgradeCard(UpgradeCardInteraction interaction)
@@ -342,7 +377,41 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 			Description = (interaction.Description ?? "Cards.RemoveTips".Localize()),
 			Cards = interaction.PendingCards.ToList(),
 			CanCancel = interaction.CanCancel,
-			ShowType = ShowCardsType.Delete
+			ShowType = ShowCardsType.Remove
+		};
+		showCardsPayload.CanCancel = interaction.CanCancel;
+		yield return ShowAsync(showCardsPayload);
+		if (IsCanceled)
+		{
+			interaction.Cancel();
+			yield break;
+		}
+		interaction.SelectedCard = SelectedCard;
+		SelectedCard = null;
+	}
+
+	private IEnumerator ViewTransformCard(TransformCardInteraction interaction)
+	{
+		if (interaction.Description != null)
+		{
+			deckHolder.SetTitle("Game.Deck".Localize(), interaction.Description);
+		}
+		else
+		{
+			GameEntity source = interaction.Source;
+			if (source != null)
+			{
+				deckHolder.SetTitle("Game.Deck".Localize(), source.Name + ": " + source.Description);
+			}
+		}
+		TransformCard = interaction.TransformCard;
+		ShowCardsPayload showCardsPayload = new ShowCardsPayload
+		{
+			Name = "Game.Deck".Localize(),
+			Description = (interaction.Description ?? "Cards.TransformTips".Localize()),
+			Cards = interaction.PendingCards.ToList(),
+			CanCancel = interaction.CanCancel,
+			ShowType = ShowCardsType.Transform
 		};
 		showCardsPayload.CanCancel = interaction.CanCancel;
 		yield return ShowAsync(showCardsPayload);

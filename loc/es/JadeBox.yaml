@@ -24,11 +24,11 @@ Start50:
 ExtraTurn:
   Name: Trastorno del Tiempo
   Description: Después de cada {Value1} turnos que {PlayerName} toma en cada combate,
-    agrega un |Inflation Square| a la mano que cuesta {Mana}.
+    agrega un |Expansión del Crono-Espacio| a la mano que cuesta {Mana}.
 Capital:
   Name: Acumulación de Capital
   Description: "Al final del turno de {PlayerName}, por cada {Value1}<sprite=\"Point\"\
-    \ name=\"Gold\"> que tenga, recibe {Value2} de daño.\nAl final del combate, gana\
+    \ name=\"Gold\"> que tenga, pierde {Value2} de vida.\nAl final del combate, gana\
     \ <sprite=\"Point\" name=\"Gold\"> igual al {Value3}% del <sprite=\"Point\" name=\"\
     Gold\"> que tienes actualmente."
 SlowMana:
@@ -44,7 +44,7 @@ FastMana:
 SelectCard:
   Name: Pulcra Colección
   Description: "Al comienzo de la partida, seleccione 10 cartas. Se convierten en\
-    \ la biblioteca inicial.\nDespues, agregue un |Orden de Desalojo| a la biblioteca."
+    \ la biblioteca inicial.\nDespués, agregue un |Orden de Desalojo| a la biblioteca."
 AllCharacterCards:
   Name: Sinestesia
   Description: Se pueden encontrar todas las cartas exclusivas de cada personaje.
@@ -57,3 +57,12 @@ QuickAct1:
   Description: "Al comienzo del combate, si esta es la primera Etapa del Acto actual,\
     \ todos los enemigos pierden la mitad de su vida.\nAl comienzo de cada Acto, {PlayerName}\
     \ pierde {Value1}% de su vida actual."
+CatchGoblin:
+  Description: Al comienzo del combate, un enemigo aleatorio recibe un 33 % menos
+    de daño, pero recompensa con 50 <sprite="Point" name="Gold"> por {Value1} turno{Value1:plural
+    one='' other='s'}.
+  Name: Prueba de la Fortuna
+StartEthereal:
+  Description: Al comienzo del primer turno de {PlayerName} en cada combate, cada
+    carta en la mano gana |Etéreo|.
+  Name: Despertando de un Sueño

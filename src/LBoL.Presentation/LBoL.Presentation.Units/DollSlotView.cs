@@ -5,5 +5,5 @@ namespace LBoL.Presentation.Units;
 public sealed class DollSlotView : MonoBehaviour
 {
 	[SerializeField]
-	private SpriteRenderer spriteRenderer;
+	private SpriteRenderer emptySlot;
 }

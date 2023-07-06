@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using LBoL.Core.Units;
-using UnityEngine;
 
 namespace LBoL.Core.Battle.BattleActions;
 
@@ -39,27 +38,19 @@ public sealed class StatisticalTotalDamageAction : EventBattleAction<Statistical
 		SortedDictionary<Unit, IReadOnlyList<DamageEventArgs>> sortedDictionary = new SortedDictionary<Unit, IReadOnlyList<DamageEventArgs>>(new UnitComparer());
 		foreach (DamageEventArgs item in allBattleActions.SelectMany((DamageAction a) => a.DamageArgs))
 		{
-			if (item.IsCanceled)
+			if (!item.IsCanceled)
 			{
-				continue;
-			}
-			if (unit != null)
-			{
-				if (unit != item.Source)
+				if (unit == null)
 				{
-					Debug.LogError("StatisticalTotalDamage has multiple source " + unit.DebugName + " and " + item.Source.DebugName);
+					unit = item.Source;
 				}
+				if (!sortedDictionary.TryGetValue(item.Target, out var value))
+				{
+					value = new List<DamageEventArgs>();
+					sortedDictionary.Add(item.Target, value);
+				}
+				((List<DamageEventArgs>)value).Add(item);
 			}
-			else
-			{
-				unit = item.Source;
-			}
-			if (!sortedDictionary.TryGetValue(item.Target, out var value))
-			{
-				value = new List<DamageEventArgs>();
-				sortedDictionary.Add(item.Target, value);
-			}
-			((List<DamageEventArgs>)value).Add(item);
 		}
 		Args = new StatisticalDamageEventArgs
 		{

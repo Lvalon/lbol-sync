@@ -17,30 +17,30 @@ namespace LBoL.EntityLib.Adventures;
 
 public sealed class SumirekoGathering : Adventure
 {
-	private Card rareCard;
+	private Card _rareCard;
 
-	private bool hasRare;
+	private bool _hasRare;
 
 	protected override void InitVariables(IVariableStorage storage)
 	{
 		IReadOnlyList<Card> baseDeck = GameRun.BaseDeck;
-		rareCard = baseDeck.Where((Card e) => e.Config.Rarity == Rarity.Rare && !e.Unremovable && e.CardType != CardType.Misfortune && e.CardType != CardType.Status).SampleOrDefault(GameRun.AdventureRng);
-		if (rareCard != null)
+		_rareCard = baseDeck.Where((Card e) => e.Config.Rarity == Rarity.Rare && !e.Unremovable && e.CardType != CardType.Misfortune && e.CardType != CardType.Status).SampleOrDefault(GameRun.AdventureRng);
+		if (_rareCard != null)
 		{
-			hasRare = true;
-			storage.SetValue("$isUpgraded", rareCard.IsUpgraded);
+			_hasRare = true;
+			storage.SetValue("$isUpgraded", _rareCard.IsUpgraded);
 		}
-		storage.SetValue("$hasRare", hasRare);
+		storage.SetValue("$hasRare", _hasRare);
 		CardWeightTable weightTable = new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot);
-		Card[] array = GameRun.RollCards(GameRun.AdventureRng, weightTable, 3, applyFactors: true, (rareCard != null) ? ((Predicate<CardConfig>)((CardConfig config) => config.Id != rareCard.Id)) : null);
+		Card[] array = GameRun.RollCards(GameRun.AdventureRng, weightTable, 3, applyFactors: false, (_rareCard != null) ? ((Predicate<CardConfig>)((CardConfig config) => config.Id != _rareCard.Id)) : null);
 		storage.SetValue("$rareTrade1", array[0].Id);
 		storage.SetValue("$rareTrade2", array[1].Id);
 		storage.SetValue("$rareTrade3", array[2].Id);
-		if (rareCard != null)
+		if (_rareCard != null)
 		{
 			storage.SetValue("$canExchange1", boolValue: true);
-			storage.SetValue("$rareCard1", rareCard.Id);
-			storage.SetValue("$rareCard1Name", rareCard.Name);
+			storage.SetValue("$rareCard1", _rareCard.Id);
+			storage.SetValue("$rareCard1Name", _rareCard.Name);
 		}
 		else
 		{
@@ -52,7 +52,7 @@ public sealed class SumirekoGathering : Adventure
 	[UsedImplicitly]
 	public void Exchange()
 	{
-		GameRun.RemoveDeckCards(new Card[1] { rareCard }, triggerVisual: true);
+		GameRun.RemoveDeckCards(new Card[1] { _rareCard }, triggerVisual: false);
 	}
 
 	[RuntimeCommand("trade", "")]

@@ -231,11 +231,25 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		}
 	}
 
+	public static bool ShowRandomResult
+	{
+		get
+		{
+			if (Singleton<GameMaster>.Instance.CurrentGameRun != null)
+			{
+				return Singleton<GameMaster>.Instance.CurrentGameRun.ShowRandomResult;
+			}
+			return false;
+		}
+	}
+
 	public static PlatformHandler PlatformHandler => PlatformHandlerRunner.Instance.PlatformHandler;
 
 	public static bool ShowCardId { get; set; }
 
 	public static int? TempDebugExp { get; set; }
+
+	public static bool ShowAllCardsInMuseum { get; set; }
 
 	private static UnitView PlayerView => Singleton<GameDirector>.Instance.PlayerUnitView;
 
@@ -316,20 +330,6 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		}
 	}
 
-	public static bool ShowRandomResult
-	{
-		get
-		{
-			return Singleton<GameMaster>.Instance.TryGetGameSettings()?.ShowRandomResult ?? true;
-		}
-		set
-		{
-			GameSettingsSaveData gameSettingsSaveData = Singleton<GameMaster>.Instance.TryGetGameSettings();
-			gameSettingsSaveData.ShowRandomResult = value;
-			Singleton<GameMaster>.Instance.TriggerSettingsChanged(gameSettingsSaveData);
-		}
-	}
-
 	public static bool IsAnimatingEnvironmentEnabled
 	{
 		get
@@ -386,6 +386,34 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		}
 	}
 
+	public static bool ShowReload
+	{
+		get
+		{
+			return Singleton<GameMaster>.Instance.TryGetGameSettings()?.ShowReload ?? false;
+		}
+		set
+		{
+			GameSettingsSaveData gameSettingsSaveData = Singleton<GameMaster>.Instance.TryGetGameSettings();
+			gameSettingsSaveData.ShowReload = value;
+			Singleton<GameMaster>.Instance.TriggerSettingsChanged(gameSettingsSaveData);
+		}
+	}
+
+	public static bool Shake
+	{
+		get
+		{
+			return Singleton<GameMaster>.Instance.TryGetGameSettings()?.Shake ?? false;
+		}
+		set
+		{
+			GameSettingsSaveData gameSettingsSaveData = Singleton<GameMaster>.Instance.TryGetGameSettings();
+			gameSettingsSaveData.Shake = value;
+			Singleton<GameMaster>.Instance.TriggerSettingsChanged(gameSettingsSaveData);
+		}
+	}
+
 	public static HintLevel HintLevel
 	{
 		get
@@ -397,6 +425,20 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 			GameSettingsSaveData gameSettingsSaveData = Singleton<GameMaster>.Instance.TryGetGameSettings();
 			gameSettingsSaveData.HintLevel = value;
 			Singleton<GameMaster>.Instance.SaveProfile();
+			Singleton<GameMaster>.Instance.TriggerSettingsChanged(gameSettingsSaveData);
+		}
+	}
+
+	public static bool DefaultShowRandomResult
+	{
+		get
+		{
+			return Singleton<GameMaster>.Instance.TryGetGameSettings()?.ShowRandomResult ?? false;
+		}
+		set
+		{
+			GameSettingsSaveData gameSettingsSaveData = Singleton<GameMaster>.Instance.TryGetGameSettings();
+			gameSettingsSaveData.ShowRandomResult = value;
 			Singleton<GameMaster>.Instance.TriggerSettingsChanged(gameSettingsSaveData);
 		}
 	}
@@ -567,7 +609,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		}
 		try
 		{
-			GameRunController gameRunController = GameRunController.Restore(gameRunSaveData);
+			GameRunController gameRunController = GameRunController.Restore(gameRunSaveData, plusOne: false);
 			gameRunController.AbandonGameRun();
 			GameRunRecordSaveData gameRunRecord = gameRunController.GameRunRecord;
 			gameRunRecord.TotalSeconds = gameRunController.PlayedSeconds;
@@ -609,12 +651,12 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		yield return new WaitWhile(() => panel.IsVisible);
 	}
 
-	public static void StartGame(GameDifficulty difficulty, PuzzleFlag puzzles, PlayerUnit player, PlayerType playerType, Exhibit initExhibit, int? initMoneyOverride, IEnumerable<Card> deck, IEnumerable<Stage> stages, Type debutAdventureType, IEnumerable<JadeBox> jadeBoxes, GameMode gameMode = GameMode.FreeMode)
+	public static void StartGame(GameDifficulty difficulty, PuzzleFlag puzzles, PlayerUnit player, PlayerType playerType, Exhibit initExhibit, int? initMoneyOverride, IEnumerable<Card> deck, IEnumerable<Stage> stages, Type debutAdventureType, IEnumerable<JadeBox> jadeBoxes, GameMode gameMode = GameMode.FreeMode, bool showRandomResult = true)
 	{
-		StartGame(null, difficulty, puzzles, player, playerType, initExhibit, initMoneyOverride, deck, stages, debutAdventureType, jadeBoxes, gameMode);
+		StartGame(null, difficulty, puzzles, player, playerType, initExhibit, initMoneyOverride, deck, stages, debutAdventureType, jadeBoxes, gameMode, showRandomResult);
 	}
 
-	public static void StartGame(ulong? seed, GameDifficulty difficulty, PuzzleFlag puzzles, PlayerUnit player, PlayerType playerType, Exhibit initExhibit, int? initMoneyOverride, IEnumerable<Card> deck, IEnumerable<Stage> stages, Type debutAdventureType, IEnumerable<JadeBox> jadeBoxes, GameMode gameMode = GameMode.FreeMode)
+	public static void StartGame(ulong? seed, GameDifficulty difficulty, PuzzleFlag puzzles, PlayerUnit player, PlayerType playerType, Exhibit initExhibit, int? initMoneyOverride, IEnumerable<Card> deck, IEnumerable<Stage> stages, Type debutAdventureType, IEnumerable<JadeBox> jadeBoxes, GameMode gameMode = GameMode.FreeMode, bool showRandomResult = true)
 	{
 		if (Singleton<GameMaster>.Instance.CurrentGameRun != null)
 		{
@@ -630,6 +672,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		GameRunController gameRun = GameRunController.Create(new GameRunStartupParameters
 		{
 			Mode = gameMode,
+			ShowRandomResult = showRandomResult,
 			Seed = seed,
 			Difficulty = difficulty,
 			Puzzles = puzzles,
@@ -696,6 +739,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		try
 		{
 			gameRun = GameRunController.Restore(saveData);
+			SaveGameRun(saveData, normalSave: false);
 		}
 		catch (Exception exception)
 		{
@@ -1376,6 +1420,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		Resources.UnloadUnusedAssets();
 		Environment.Instance.ClearEnvironment();
 		GameRunController gameRun = GameRunController.Restore(saveData);
+		SaveGameRun(saveData, normalSave: false);
 		yield return CoSetupGameRun(gameRun);
 		if (saveData.Timing == SaveTiming.EnterMapNode)
 		{
@@ -1903,6 +1948,10 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		{
 			panel.RemoveCardsIfContains(cards);
 		}
+		if (triggerVisual)
+		{
+			UiManager.GetPanel<GameRunVisualPanel>().ViewRemoveDeckCards(cards);
+		}
 	}
 
 	public void OnUpgradeDeckCards(Card[] cards, bool triggerVisual)
@@ -1945,28 +1994,23 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 
 	public void OnLoseExhibit(Exhibit exhibit, bool triggerVisual)
 	{
-		Debug.Log($"GameRun visual: OnLoseExhibit({exhibit.DebugName}, visual: {triggerVisual})");
 		UiManager.GetPanel<SystemBoard>().OnExhibitRemoved(exhibit);
 	}
 
 	public void OnSetBaseMana(ManaGroup mana, bool triggerVisual)
 	{
-		Debug.Log($"GameRun visual: OnSetBaseMana({mana}, visual: {triggerVisual})");
 	}
 
 	public void OnGainBaseMana(ManaGroup mana, bool triggerVisual)
 	{
-		Debug.Log($"GameRun visual: OnGainBaseMana({mana}, visual: {triggerVisual})");
 	}
 
 	public void OnLoseBaseMana(ManaGroup mana, bool triggerVisual)
 	{
-		Debug.Log($"GameRun visual: OnLoseBaseMana({mana}, visual: {triggerVisual})");
 	}
 
 	public void CustomVisual(string visualName, bool triggerVisual)
 	{
-		Debug.Log($"GameRun custom visual '{visualName}', visual: {triggerVisual}");
 	}
 
 	private static string GetProfileFileName(int index)
@@ -2383,9 +2427,9 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 			{
 				UnlockAchievement(AchievementKey.UseNoMoney);
 			}
-			if (gameRun.BaseDeck.Count <= 5)
+			if (gameRun.BaseDeck.Count <= 8)
 			{
-				UnlockAchievement(AchievementKey.LowCardsGamerun);
+				UnlockAchievement(AchievementKey.LowCardsGameRun);
 			}
 			if (gameRun.Stats.NoExhibitFlag)
 			{
@@ -2516,10 +2560,13 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		return true;
 	}
 
-	private void SaveGameRun(GameRunSaveData data)
+	private void SaveGameRun(GameRunSaveData data, bool normalSave = true)
 	{
 		data.SaveTimestamp = Utils.ToIso8601Timestamp(DateTime.Now);
-		data.PlayedSeconds = Singleton<GameMaster>.Instance.CurrentGameRunPlayedSeconds;
+		if (normalSave)
+		{
+			data.PlayedSeconds = Singleton<GameMaster>.Instance.CurrentGameRunPlayedSeconds;
+		}
 		VersionInfo current = VersionInfo.Current;
 		data.GameVersion = current.Version;
 		data.GameRevision = current.Revision;
@@ -2530,7 +2577,10 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		}
 		WriteSaveData(GetGameRunFileName(CurrentSaveIndex.Value), SaveDataHelper.SerializeGameRun(data, compress: true));
 		GameRunSaveData = data;
-		UiManager.GetPanel<SystemBoard>().ShowGameSaveHint();
+		if (normalSave)
+		{
+			UiManager.GetPanel<SystemBoard>().ShowGameSaveHint();
+		}
 	}
 
 	private static void RevealCardRecursive(ProfileSaveData profile, string id)

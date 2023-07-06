@@ -1,14 +1,14 @@
 Game:
   Title: 'Touhou: Lost Branch of Legend'
   Hp: Vida
-  PowerPoint: Energia
+  PowerPoint: Energía
   Money: Dinero
   Card: Cartas
   Exhibit: Exhibiciones
   Level: Nivel
   Difficulty: Dificultad
   Deck: Biblioteca
-  DrawZone: Pila de Cartas
+  DrawZone: Pila de Robo
   TurnCounter: Turno {0}
   ExtraTurn: Extra
   Next: Adelante
@@ -26,20 +26,21 @@ Game:
   RarityOrder: Rareza
   RarityOrderExplain: "Cartas de la misma rareza son mostradas en su orden de colección.\n\
     Cartas con el mismo nombre son mostradas de acuerdo al orden real de cada una."
-  DrawZoneOutOfOrder: Pila de Cartas (No Ordenada)
+  DrawZoneOutOfOrder: Pila de Robo (No Ordenada)
   BattleStart: Empieza la Batalla
   PlayerTurn: Jugador
   EndTurn: Fin del Turno
-  ActualOrderExplain: "Muestra las cartas en el orden en que entran la pila.\n\nMazo:\
-    \ El orden en que las cartas fueron adquiridas en este juego.\nPila de carta:\
+  ActualOrderExplain: "Muestra las cartas en el orden en que entran en la pila.\n\n\
+    Mazo: El orden en que las cartas fueron adquiridas en este juego.\nPila de robo:\
     \ La primera está en la \"parte superior\" de la pila.\nPila de descarte: La última\
-    \ está en la \"parte superior\" de la pila.\n\nPor defecto, no puedes ver la pila\
-    \ de extracción en este orden."
-  DrawZoneInOrder: Pila de Cartas (Ordenada)
-  ManaAmountOrder: Cantidad de Maná
+    \ está en la \"parte superior\" de la pila.\n\nPor defecto, no puedes ver el orden\
+    \ de la pila de robo."
+  DrawZoneInOrder: Pila de Robo (Ordenada)
+  ManaAmountOrder: Coste
   ExileZone: Exilio
   EnemyTurn: Enemigo
   Achievement: Logros
+  Passive:  Pasivo
 Explain:
   Title: Nota
   RollCard: "|Descubre Cartas a través de Recompensas de Carta|\n\n Solo puedes encontrar\
@@ -48,7 +49,7 @@ Explain:
     \ 2: Si es una carta Única, solo puede ser encontrada si estas jugando como su\
     \ personaje correspondiente, o si tienes una de sus |Exhibiciones Brillantes|.\n\
     \ 3: Cada uno de los colores de la carta esta presente en tu |maná base|. Maná\
-    \ cromático no cuenta para esta regla.\n\n Por ejemplo, supongamos que estás jugando\
+    \ Filosofal no cuenta para esta regla.\n\n Por ejemplo, supongamos que estás jugando\
     \ como Reimu y obtienes |Grimorio Oscuro|, |Piedra Filosofal| y |Mazo Milagroso|\
     \ como Exhibiciones. |d:(Cambiaste tu Exhibicion Brillante con Eirin...)| \n El\
     \ |maná base| tendría <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\"\
@@ -63,8 +64,8 @@ Explain:
     B\">, dado que no hay <sprite=\"ManaSprite\" name=\"U\"> en el |maná base|, incluso\
     \ si pudieras pagar <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"\
     P\"> para usarla.\n\n P.S.\n |Carta Blanca|, una |Exhibición Brillante|, permite\
-    \ encontrar cartas de |p:cualquier color|.\nCartas con un valor de maná de 5 o\
-    \ más y tienen un componente de coste de maná genérico |d:(<sprite=\"ManaSprite\"\
+    \ encontrar cartas de |p:cualquier color|.\nCartas con un coste total de 5 o más\
+    \ y tienen un componente de coste de maná genérico |d:(<sprite=\"ManaSprite\"\
     \ name=\"1\">, <sprite=\"ManaSprite\" name=\"2\">, etc.)| todavía se puede encontrar\
     \ incluso si no hay suficiente maná en el |base de maná| para jugarlo Hay varias\
     \ formas de reducir el coste de maná de estas cartas."
@@ -80,19 +81,19 @@ Chat:
   FraudRabbitNoMoney: ¿No te queda ni un céntimo? Patético.
   FraudRabbitLongTurn: Tch, esto está tomando demasiado tiempo. Me largo.
   Siji1: Robar exhibiciones con el pretexto de investigar un incidente.
-  Fox0: Oooh, Que linda chica~
-  Fox1: Cariño, te va a encantar esto~
-  Fox2: Bebé, todavía tengo muchos movimientos ~
+  Fox0: ¡Oh vaya! Que linda jovencita~
+  Fox1: Oh, te va a encantar esto, cariño~
+  Fox2: Aún no has visto nada, cariño~
   YoumuTuanzi: ¡Si quieres más Helado de Dango Tricolor, por favor vuelve a verme!
   WaterGirl: ¡Haré que pruebes mi agonía!
   DoremyMaster: Estás en la frontera de los sueños ahora.
   YuyukoMooncake: Tengo muchas ganas de {0}...
   Scout: Sonda
-  YoumuMooncake: Regrésame mi {0}!
+  YoumuMooncake: ¡Regrésame mi {0}!
   Clownpiece3: It's lunatic time!
   FraudRabbitStart1: Tengo pistas sobre el culpable, es tuyo por un buen precio.
-  FraudRabbitStart2: Tengo la última tecnología de la luna, es tuya por un precio.
-  FraudRabbitOnlyOne: ¡Por qué soy el único que queda! Montón de idiotas inútiles.
+  FraudRabbitStart2: Tengo la última tecnología de la Luna, es tuya por un precio.
+  FraudRabbitOnlyOne: ¡Por qué soy la única que queda! Montón de idiotas inútiles.
   SickGirl: '*Cof*... *cof*...'
   FraudRabbitPlayer: ¡Oye! ¡Se ha escapado!
   LoveGirlEscape: Todavía no he encontrado a mi verdadero amor.
@@ -108,11 +109,11 @@ Chat:
   HetongKailang2: Bueno~, supongo que esto tendrá que ser suficiente por ahora.
   HetongYinchen1: Oh no, has roto {0}.
   HetongYinchen2: ¡Mi {0}!
-  HetongKailang3: ¡Vamos todos, puedes hacerlo!
+  HetongKailang3: ¡Vamos chicos, pueden hacerlo!
   LoveGirlPlayer: ¡Te amo!
   LoveGirlRespond: ¡Estoy tan feliz!
   LoveGirlFallInLove: Mi deseo finalmente se hizo realidad.
-  Sunny1: ¡Hoy vamos a mostrarle a {0} lo poderosos que somos!
+  Sunny1: ¡Hoy vamos a mostrarle a {0:cs} lo poderosos que somos!
   Luna: ¡Entendido!
   SijiTurn3: Decir que soy pequeña. Sentencia extendida por un año.
   DoremySleep: Zzzzz~
@@ -121,26 +122,30 @@ Chat:
   Terminator0: EJECUTANDO DIAGNÓSTICO...
   SunnySpell: ¡Rayos de luz converjan sobre mí!
   Clownpiece1: ¡Hadas! ¡Mas Danmaku! ¡Mas!
-  Siji2: Qué repugnante, {0}.
+  Siji2: Qué repugnante, {0:cf}.
   SijiTurn1: Excusa inválida. Sentencia extendida por un año.
   DoremyKill: Ya no necesitas despertarte~
   DoremyAwake: ¡Acababa de llegar a la mejor parte!
   SijiTurn2: Desacato al tribunal. Sentencia extendida por un año.
   LongBribery1: Ese es el boleto~
-  LongBribery2: Genial. genial.
+  LongBribery2: Muy bien.
   LongEscape1: Oh no, estoy derrotada.
   LongEscape2: Dirígete al Santuario de Moriya en esta dirección~
   Clownpiece2: ¡Absorbe estas joyas de luz!
   StarSpell: Puedo captar cada pequeño movimiento tuyo~
   Aya1: La verdad detrás de los disturbios de esta noche en Eientei, presentada por
     el periódico Bunbunmaru.
-  Rin1: ¡Qué bonito {0} que tienes ahí! Yo también lo quiero!
+  Rin1: ¡Qué bonito {0} que tienes ahí! ¡Yo también lo quiero!
   Aya2: ¡Tenemos una sospechosa descontenta tratando de interrumpir la entrevista!
-  Aya3: ¡Mira lo que {0} tiene en sus manos! ¡Esa es la prueba de que ella es la culpable!
+  Aya3: ¡Mira lo que {0:cs} tiene en sus manos! ¡Esa es la prueba de que ella es la
+    culpable!
   Nitori1: Pasé mucho tiempo y esfuerzo modificando esto.
   Nitori2: Supongo que sus capacidades defensivas necesitan algo de trabajo.
   Youmu1: ¡En Guardia!
   Kokoro1: Siento que muchas de mis máscaras se han perdido recientemente.
+  HardworkRabbit1: ¡Objetivo terrícola avistado!
+  HardworkRabbit2: ¡Tendré que esforzarme mas!
+  LazyRabbit: Oh, a este ritmo, no hay forma de tomárselo con calma.
 UI:
   Cancel: Cancelar
   Numbers:
@@ -178,6 +183,7 @@ UI:
   ExitGame: Salir del Juego
   CopyHint: La semilla se ha copiado en el portapapeles.
   SaveHint: Juego Guardado
+  SkipHint: Pulsa {0} para omitir
 MainMenu:
   Setting: Configuración
   Collection: Colección
@@ -189,7 +195,7 @@ MainMenu:
   RestoreGame: Continuar Partida
   SelectProfile: Seleccionar Perfil
   InputName: Introducir Nombre
-  LastPlayed: <size=90%>Ultimo Juego
+  LastPlayed: Ultimo Juego
   Characters: Personajes
   LifeData: Estadísticas
   AbandonGame: Abandonar Partida
@@ -197,7 +203,7 @@ MainMenu:
   EmptyProfile: Espacio vacío
   DeleteYes: Eliminar
   DeleteNo: Cancelar
-  EarlyAccess: Noticias EA
+  EarlyAccess: Noticias
   ComplexRules: Reglas Avanzadas
   History: Historial de Partidas
   MusicRoom: Sala de Música
@@ -211,7 +217,7 @@ StartGame:
   ClearTrue: Completado Perfectamente
   Puzzles: "{0:plural one='% |petición|' other='% |peticiones|'}"
   Rate: Complejidad
-  SetJadeBox: Establecer la Caja de Jade (Trabajo en progreso)
+  SetJadeBox: Prepara la Caja de Jade
   OpeningComic: Mirar el Prologo
   CheckDeck: Mazo Inicial
   Puzzle: Peticiones
@@ -241,12 +247,25 @@ StartGame:
   StartHp: Vida Inicial
   DifficultyHint: Si no has jugado "Slay the Spire", se recomienda jugar primero en
     dificultad Fácil.
-  NeedClear: Completa la dificultad anterior para desbloquear.
+  NeedClear: Completa la dificultad anterior para desbloquearlo.
+  JadeBoxSelectedCount: '{0}/{1} seleccionado'
+  ShowRandomResult: Destino Revelado
+  NotShowRandomResult: Destino Desconocido
+  ShowRandomResultTitle: Destino Revelado
+  NotShowRandomResultTitle: Destino Desconocido
+  ShowRandomResultDescription: "Muestra o no los resultados de las cartas, exhibiciones,\
+    \ etc. obtenidos al azar en las opciones de los eventos de \"Encuentros Amistosos\"\
+    .\nLos resultados aleatorios se determinan para este juego y no cambiarán después\
+    \ de reiniciar el juego.\n\n<color=#dd7473>¡Ohohohoho, siente mi verdadero poder!"
+  NotShowRandomResultDescription: "Muestra o no los resultados de las cartas, exhibiciones,\
+    \ etc. obtenidos al azar en las opciones de los eventos de \"Encuentros Amistosos\"\
+    .\nLos resultados aleatorios se determinan para este juego y no cambiarán después\
+    \ de reiniciar el juego.\n\n<color=#dd7473>¡No necesitas mi ayuda, hum!"
 Setting:
   Key: Controles
   ResetDefault: Por Defecto
   AudioMaster: Volumen Maestro
-  IllustratorDescription: Mostrar o no el nombre del ilustrador en el carta.
+  IllustratorDescription: Muestra el nombre del ilustrador en el carta.
   Warn: Advertir
   Actions:
     Select1: Seleccionar 1
@@ -255,16 +274,16 @@ Setting:
     Button: Tecla
     UseUs: Usar Spell
     EndTurn: Finalizar Turno
-    ToggleBaseDeck: Mostrar Mazo
-    ToggleDrawZone: Mostrar Pila de Cartas
-    ToggleDiscardZone: Mostrar Pila de Descartes
+    ToggleBaseDeck: Mostrar la Biblioteca
+    ToggleDrawZone: Mostrar Pila de Robo
+    ToggleDiscardZone: Mostrar Pila de Descarte
     SkipDialog: Avance Rápido de Diálogo (Mantener)
     PoolC: Mover <sprite="ManaSprite" name="C"> a la selección de paga
     ToggleMap: Mostrar el Mapa
     PoolW: Mover <sprite="ManaSprite" name="W"> a la selección de paga
     PoolU: Mover <sprite="ManaSprite" name="U"> a la selección de paga
     PoolP: Mover <sprite="ManaSprite" name="P"> a la selección de paga
-    ToggleMinimize: Ocultado temporalmente el interfaz
+    ToggleMinimize: Ocultar temporalmente el interfaz
     ShowEnemyMoveOrder: Mostrar Orden de Turno del Enemigo (Mantener)
     RebindMessage: Presione la tecla para "{0}", presione ESC para cancelar.
     Action: Acción
@@ -290,7 +309,7 @@ Setting:
     |significativamente más rápido|.
   Illustrator: Crédito de ilustración
   TooltipSize: Descripción emergente
-  TooltipSizeDescription: Ajuste el tamaño general de la información sobre herramientas
+  TooltipSizeDescription: Ajusta el tamaño general de la información sobre herramientas
     para cartas, exhibiciones, etc.
   DontShow: Apagado
   AnimatingEnvironment: Entorno Animado
@@ -299,8 +318,8 @@ Setting:
   SingleEnemyAutoSelect: <size=87%>Selección Automática Individual
   Hide: Ocultar
   Enable: Activar
-  SingleEnemyAutoSelectDescription: Usar una carta sin seleccionar un objetivo cuando
-    solo hay un enemigo.
+  SingleEnemyAutoSelectDescription: Usa una carta sin seleccionar a un objetivo, solo
+    cuando queda un solo enemigo.
   Vsync: VSync
   RecommendVolume: Reiniciar
   Main: General
@@ -314,35 +333,41 @@ Setting:
   LostFocusMute: Silenciar en Segundo Plano
   Keyword: Palabra Clave
   KeywordDescription: "Cuando se establece en |Corto|, ya no se muestran las descripciones\
-    \ de información sobre herramientas para palabras clave y mecánicas comunes.\n\
-    |r:Recomendado solo para jugadores experimentados.|\n|d:(Las palabras clave y\
-    \ mecánicas comunes incluyen ||Poder||d:,| |Espíritu||d:,| |Bloqueo||d:,| |Barrera||d:,|\
-    \ |Evasión||d:,| |Certero||d:,| |Maná cromático||d:,| |Mejora| |d:y| |Habilidades||d:.)|"
+    \ de información para las palabras clave y mecánicas comunes.\n|r:Recomendado\
+    \ solo para jugadores experimentados.|\n|d:(Las palabras clave y mecánicas comunes\
+    \ incluyen ||Poder||d:,| |Espíritu||d:,| |Bloqueo||d:,| |Barrera||d:,| |Evasión||d:,|\
+    \ |Certero||d:,| |Maná Filosofal||d:,| |Mejora| |d:y| |Habilidades||d:.)|"
   Detailed: <size=90%>Detallado
   Brief: <size=90%>Corto
   Large: Grande
   Small: Pequeño
   Disable: Desactivar
-  RandomResult: <size=90%>Mostrar resultados aleatorios
-  XCostWarning: Advertencia de costo X
-  XCostWarningDescription: Ya sea para mostrar una advertencia cuando usa una tarjeta
-    de costo X sin elegir maná manualmente.
+  XCostWarning: Advertencia de coste X
+  XCostWarningDescription: Muestra una advertencia cuando se usa una carta de coste
+    X sin elegir el maná manualmente.
   ResetHint: Restablecer Consejos
   EnableKeyboard: Activar Teclado
-  RandomResultDescription: "Muestra resultados aleatorios (tarjetas, exhibiciones,\
-    \ etc.) en el evento.\nLos resultados aleatorios se determinan para esta partida\
-    \ y no cambiarán cuando reinicie el juego."
   Show: Mostrar
   DontWarn: No Advertir
   HintLevel: Consejos del juego
+  ShowShortcutDescription: Muestra los Atajos que están encima de las cartas de la
+    mano
+  ShowShortcut: <size=73%>Mostrar Atajos de las Cartas de la Mano
+  Shake: Vibración de Pantalla
+  ShakeDescription: Establece si la pantalla vibre cuando se inflige daño.
+  ShowReload: <size=72%>Mostrar el número de veces reiniciados
+  ShowReloadDescription: El número de veces que has retrocedido en el tiempo en este
+    juego y si has decidido o no tu destino esto se mostrará en la pantalla del mapa.
 History:
   StatsSegment: '{0}: {1}'
   Puzzles: "{0:plural one='% Solicitud' other='% Solicitudes'}"
   PlayedTime: 'Tiempo Jugado: {0}'
   Card: Cartas {0}
-  Money: Dinero {0}
   Mana: Mana
   Exhibit: 'Exhibición: {0}'
+  ReloadTimes: 'Reinicios Usados: {0}'
+  NotAutoSeed: Semilla Especifica
+  AutoSeed: Semilla Aleatoria
 Map:
   Gap: Brecha
   Shop: Tienda de Takane
@@ -360,21 +385,22 @@ Map:
   BattleAdvTest: Prueba
   EliteEnemy: Elite
 CardType:
-  Misfortune: Infortunio
+  Misfortune: Desgracia
   Ability: Habilidad
   Defense: Defensa
   Skill: Técnica
   Tool: Herramienta
   Status: Estado
   Attack: Ataque
+  Friend: Compañera
 Museum:
   ManaType: Colores
   CardType: Tipos de Cartas
   Character: Personajes
   UpgradedFilter: Mejorado
-  CardStyleFilter: Estilo de Carta
+  CardStyleFilter: Estilo
   UnlockAndReveal: Cartas Vistas
-  ManaCost: Valor de maná
+  ManaCost: Coste Total
   CardNotReady: "Esta carta aún no está lista.\nEspera la próxima actualización del\
     \ juego."
   UnRevealCard: Carta Desconocida
@@ -392,6 +418,13 @@ Museum:
     T6: Tienda
     T7: Eventos y otros
     T4: Poco Común
+  AchievementCount: Logros Obtenidos
+  All: Todo
+  Unlock: Obtenido
+  NotUnlock: No Obtenido
+  Hidden: Oculto
+  HiddenDescription: Los detalles de este logro no se revelarán hasta que se desbloquee.
+  TextFilterHint: Buscar
 System:
   EA: 'Acceso Anticipado: No representa la calidad final.'
   NoJadeBox:
@@ -439,13 +472,13 @@ Tooltip:
       más peligrosos.
     Name: 'Dificultad: Lunático'
   DrawZone:
-    Name: Pila de Cartas
-    Description: "Durante tu fase de robar, robas {0} cartas de tu pila de cartas.\
-      \ |d:(Tu fase de robar ocurre al comienzo de cada turno, antes de los efectos\
-      \ del comienzo del turno.)|\nCada vez que su pila de cartas esté vacía, las\
-      \ cartas de la pila de descarte se barajan de nuevo en su pila de cartas.\n\n\
-      Haz clic para ver qué cartas quedan en tu pila de cartas. |Esto no revela el\
-      \ orden de las cartas en tu mazo.|"
+    Name: Pila de Robo
+    Description: "Durante tu fase de robar, robas {0} cartas de tu pila de robo. |d:(Tu\
+      \ fase de robar ocurre al comienzo de cada turno, antes de los efectos del comienzo\
+      \ del turno.)|\nCada vez que su pila de robo esté vacía, las cartas de la pila\
+      \ de descarte se barajan de nuevo en su pila de robo.\n\nHaz clic para ver qué\
+      \ cartas quedan en tu pila de robo. |Esto no revela el orden de las cartas en\
+      \ tu mazo.|"
   Hp:
     Name: 'Vida: {0}'
     Description: Cuando tu vida llega a 0, |r:pierdes el juego|.
@@ -471,18 +504,18 @@ Tooltip:
   ExileZone:
     Name: Exilio
     Description: "|Exiliado| Las tarjetas se envían aquí.\n\nPulsa para ver las cartas\
-      \ |Exiliadas| este combate."
+      \ |Exiliadas| en este combate."
   EndTurn:
     Name: Finalizar Turno
     Description: "Haz clic para finalizar tu turno.\n\nDescartas tu mano |d:(sin desencadenar\
-      \ efectos de descarte)|, luego cada enemigo actúa en función de su |Intención|.\n\
-      Después de que cada enemigo haya actuado, {0} toma su siguiente turno."
+      \ efectos de descarte)|.\nCada enemigo actúa en función de su |Intención|, luego\
+      \ robas {0} cartas y tomas tu próximo turno."
   BattleMana:
     Name: Reserva de maná
     Description: "Aquí se muestra el maná no gastado.\nNecesitas maná para lanzar\
       \ cartas y pagar |X| costos\n\nHaz clic en un icono de maná en tu reserva de\
       \ maná para que \"flote\", lo que hará que se gaste primero o se gaste para\
-      \ pagar una |X| costo.\nHaz clic en un icono de maná flotante para devolverlo\
+      \ pagar un |X| costo.\nHaz clic en un icono de maná flotante para devolverlo\
       \ a tu reserva de maná."
   GameSeed:
     Description: "Cada partida genera una semilla aleatoria. Dos partidas con la misma\
@@ -520,8 +553,8 @@ Tooltip:
     Name: Base de maná
     Description: "Al comienzo de cada turno, obtienes maná igual al maná en tu |base\
       \ de maná|.\nTu |base de maná| se puede ampliar mediante la recopilación de\
-      \ |Exhibiciones brillantes|.\n\nTu |base de maná| también afecta los tipos de\
-      \ cartas que puedes encontrar."
+      \ |Exhibiciones brillantes|.\n\nTu |base de maná| también afecta qué cartas\
+      \ puedes encontrar."
 MessageDialog:
   CannotReenterStation: No se puede ingresar al nivel
   CorruptedGameRunSaveData: El archivo de guardado de la partida actual están corruptos
@@ -548,10 +581,9 @@ MessageDialog:
   UnsavedWarning: Tu progreso desde el último punto de guardado no se guardará.
   EarlyAccess: "|Touhou: Lost Branch of Legend| se encuentra actualmente en |d:Acceso\
     \ anticipado|.\nTodo puede estar sujeto a cambios.\nActualmente estamos trabajando\
-    \ en |b:Cirno| y las tarjetas neutrales verdes.\nDespués de eso, comenzaremos\
-    \ a trabajar en |g:Koishi| y en el modo historia.\n\nSi encuentra algún error\
-    \ durante el juego, puede contactarnos en nuestra comunidad Steam o servidor de\
-    \ Discord."
+    \ en |b:Cirno| y las cartas neutrales verdes.\nDespués de eso, comenzaremos a\
+    \ trabajar en |g:Koishi| y en el modo historia.\n\nSi encuentra algún error durante\
+    \ el juego, puede contactarnos en nuestra comunidad Steam o servidor de Discord."
 Debut:
   KaguyaChats:
   - Voy a comprobar la situación también.
@@ -572,16 +604,6 @@ Reward:
   Abandon: Omitir
   AbandonMoney: Gana {0} <sprite="Gold" name="gold">
   AbandonMaxHp: Gana {0} Vida Máxima
-JadeBoxPage:
-  JadeBoxList: Lista de la Caja de Jade
-  JadeBoxHint: "El regalo especial de Eirin. La Caja de Jade contiene modificadores\
-    \ extraños y poderosos. ¡Espero que estés listo para enfrentarlos!\nNo puedes\
-    \ desbloquear logros mientras usas la Caja de Jade."
-  JadeBoxDaily: Caja de Jade Diaria
-  JadeBoxLast: Última Caja de Jade
-  JadeBoxRandom: Caja de Jade Aleatoria
-  JadeBoxRandomHint: Actualice el resultado aleatorio una vez cada vez que logre ingresar
-    con éxito al nivel final del primer acto.
 Shop:
   Close: Cerrar
   Skip: Pasar
@@ -616,10 +638,13 @@ Cards:
   Size:  {0:plural one='% carta' other='% cartas'}
   Show: Pase el cursor o haga clic con el botón derecho en las cartas para ver los
     detalles
+  TransformTips: Elige una carta para Transformar
+  RemoveDialog: Confirmar Eliminación
+  TransformDialog: Confirmar Transformación
 CardDetail:
   Sketch: Inacabado
   Illustrator: 'Artista:'
-  SwitchCardStyle: Cambiar estilo de carta
+  SwitchCardStyle: Cambiar Arte
   UpgradeYes: Mejorado
   UpgradeNo: Base
 ErrorChat:
@@ -631,14 +656,16 @@ ErrorChat:
   CardCostChanged: El costo de la carta especificada ha cambiado.
   CardFengyin: Estoy sellado.
   CardDrunk: ¡No estoy borracha!
-  UsUsedThisTurn: Ya he usado la Spell en este turno.
-  UsUsedThisBattle: Ya he usado la spell en esta batalla.
+  UsUsedThisTurn: Ya he usado el Hechizo en este turno.
+  UsUsedThisBattle: Ya he usado el Hechizo en esta batalla.
   NoTarget: Objetivo no Valido
   CardCharm: Me siento confundida.
   TargetAlreadyDead: Objetivo ya ha muerto
   HandFull: Mi mano ya está llena.
-  EmptyDraw: La pila de cartas esta vacía.
+  EmptyDraw: La pila de robo esta vacía.
   NoCardByMama: No existe tal carta con el costo objetivo.
+  LowLoyalty: No tengo suficiente Influencia con esta compañera.
+  CardHuiye: No se puede reiniciar
 TopInfo:
   Original: 'Original:'
   Artist: 'Arreglo:'
@@ -660,7 +687,7 @@ BattleHint:
     \ sugerencias sobre la mecánica única de este juego.\nLas sugerencias de partidas\
     \ posteriores también seguirán esta preferencia. Puedes ajustar la configuración\
     \ de las sugerencias de juego en el panel de configuración en cualquier momento."
-  BasicBattle: "¡Juega cartas de tu mano para expulsar al enemigo!\nLas cartas jugadas\
+  BasicBattle: "¡Juega cartas de tu mano para derrotar al enemigo!\nLas cartas jugadas\
     \ de tu mano se moverán a la pila de descarte. Al final del turno del jugador,\
     \ las cartas que quedan en tu mano también se moverán a la pila de descarte.\n\
     Se sacarán nuevas cartas al comienzo del turno del jugador."

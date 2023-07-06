@@ -15,6 +15,6 @@ public sealed class FengshouGuolan : ShiningExhibit
 	private void OnDeckCardAdded(CardsEventArgs args)
 	{
 		NotifyActivating();
-		GameRun.GainPower(args.Cards.Length * Value1);
+		GameRun.GainPower(args.Cards.Length * Value1, triggerVisual: true);
 	}
 }

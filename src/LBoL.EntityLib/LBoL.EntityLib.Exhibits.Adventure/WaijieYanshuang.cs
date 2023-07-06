@@ -1,9 +1,6 @@
 using System.Collections;
-using System.Collections.Generic;
 using JetBrains.Annotations;
 using LBoL.Core;
-using LBoL.Core.Battle;
-using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Stations;
 using LBoL.Core.Units;
 using UnityEngine;
@@ -61,14 +58,13 @@ public sealed class WaijieYanshuang : Exhibit
 		});
 	}
 
-	protected override void OnEnterBattle()
+	protected override void OnLeaveBattle()
 	{
-		ReactBattleEvent(Battle.BattleEnding, OnBattleEnding);
-	}
-
-	private IEnumerable<BattleAction> OnBattleEnding(GameEventArgs args)
-	{
-		NotifyActivating();
-		yield return new HealAction(Owner, Owner, Value1);
+		PlayerUnit owner = Owner;
+		if (owner != null && owner.IsAlive)
+		{
+			NotifyActivating();
+			GameRun.Heal(Value1);
+		}
 	}
 }

@@ -113,36 +113,43 @@ public sealed class SimpleTooltipSource : TooltipSource
 	public void SetDirect(string title, [CanBeNull] string description = null)
 	{
 		_contentGetter = new DirectContentGetter(title, description);
+		Refresh();
 	}
 
 	public void SetWithGetter(Func<string> titleGetter, [CanBeNull] Func<string> descriptionGetter = null)
 	{
 		_contentGetter = new FuncContentGetter(titleGetter, descriptionGetter);
+		Refresh();
 	}
 
 	public void SetWithGeneralKey(string titleKey, [CanBeNull] string descriptionKey = null)
 	{
 		_contentGetter = new LocalizedContentGetter(titleKey, descriptionKey, null);
+		Refresh();
 	}
 
 	public void SetWithGeneralKeyAndArgs(string titleKey, [CanBeNull] string descriptionKey, params object[] args)
 	{
 		_contentGetter = new LocalizedContentGetter(titleKey, descriptionKey, args);
+		Refresh();
 	}
 
 	public void SetWithGeneralKeyAndArgs(string titleKey, params object[] args)
 	{
 		_contentGetter = new LocalizedContentGetter(titleKey, null, args);
+		Refresh();
 	}
 
 	public void SetWithTooltipKey(string tooltipKey)
 	{
 		_contentGetter = new LocalizedContentGetter("Tooltip." + tooltipKey + ".Name", "Tooltip." + tooltipKey + ".Description", null);
+		Refresh();
 	}
 
 	public void SetWithTooltipKeyAndArgs(string tooltipKey, params object[] args)
 	{
 		_contentGetter = new LocalizedContentGetter("Tooltip." + tooltipKey + ".Name", "Tooltip." + tooltipKey + ".Description", args);
+		Refresh();
 	}
 
 	public static SimpleTooltipSource CreateDirect(GameObject gameObject, string title, [CanBeNull] string description = null)

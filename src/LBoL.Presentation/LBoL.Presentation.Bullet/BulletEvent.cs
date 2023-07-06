@@ -14,7 +14,7 @@ public class BulletEvent
 
 	public bool EvSetup { get; set; }
 
-	public float EvTimer { get; set; }
+	public int EvTimer { get; set; }
 
 	public float Delta { get; set; }
 

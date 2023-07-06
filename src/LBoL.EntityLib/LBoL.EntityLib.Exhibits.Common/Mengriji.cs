@@ -10,11 +10,8 @@ namespace LBoL.EntityLib.Exhibits.Common;
 [UsedImplicitly]
 public sealed class Mengriji : Exhibit
 {
-	private bool _active;
-
 	protected override void OnEnterBattle()
 	{
-		_active = false;
 		ReactBattleEvent(Battle.Player.TurnStarted, OnPlayerTurnStarted);
 		HandleBattleEvent(Battle.CardUsed, OnCardUsed);
 	}
@@ -23,17 +20,22 @@ public sealed class Mengriji : Exhibit
 	{
 		if (args.Card.CardType == CardType.Defense)
 		{
-			_active = false;
+			Active = false;
 		}
 	}
 
 	private IEnumerable<BattleAction> OnPlayerTurnStarted(UnitEventArgs args)
 	{
-		if (_active)
+		if (Active)
 		{
 			NotifyActivating();
 			yield return new GainManaAction(Mana);
 		}
-		_active = true;
+		Active = true;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Active = false;
 	}
 }

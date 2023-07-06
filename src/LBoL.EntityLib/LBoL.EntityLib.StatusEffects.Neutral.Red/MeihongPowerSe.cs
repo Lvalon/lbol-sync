@@ -27,7 +27,7 @@ public sealed class MeihongPowerSe : StatusEffect
 
 	private IEnumerable<BattleAction> OnBattleEnding(GameEventArgs args)
 	{
-		if (Battle.Player.Hp <= (Battle.Player.MaxHp + 1) / 2)
+		if (Battle.Player.IsAlive && Battle.Player.Hp <= (Battle.Player.MaxHp + 1) / 2)
 		{
 			NotifyActivating();
 			yield return new HealAction(Battle.Player, Battle.Player, Heal);

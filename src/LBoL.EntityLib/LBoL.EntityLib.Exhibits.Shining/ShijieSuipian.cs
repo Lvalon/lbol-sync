@@ -33,16 +33,16 @@ public sealed class ShijieSuipian : ShiningExhibit
 		IReadOnlyList<Card> selectedCards = interaction.SelectedCards;
 		if (selectedCards.Count != 0)
 		{
-			List<Card> list2 = new List<Card> { GameRun.RollCard(GameRun.GameRunEventRng, new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot)) };
+			List<Card> list2 = new List<Card> { GameRun.RollTransformCard(GameRun.GameRunEventRng, new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot)) };
 			if (selectedCards.Count > 1)
 			{
-				list2.Add(GameRun.RollCard(GameRun.GameRunEventRng, new CardWeightTable(RarityWeightTable.OnlyUncommon, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot)));
+				list2.Add(GameRun.RollTransformCard(GameRun.GameRunEventRng, new CardWeightTable(RarityWeightTable.OnlyUncommon, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot)));
 			}
 			if (selectedCards.Count > 2)
 			{
 				Debug.LogError("目前世界碎片只支持变化2张的情况");
 			}
-			GameRun.RemoveDeckCards(selectedCards, triggerVisual: true);
+			GameRun.RemoveDeckCards(selectedCards, triggerVisual: false);
 			GameRun.AddDeckCards(list2, triggerVisual: true);
 		}
 	}

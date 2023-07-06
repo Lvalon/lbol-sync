@@ -16,6 +16,12 @@ public abstract class Projectile : MonoBehaviour
 
 	private float _speed;
 
+	private Vector2 _accVector;
+
+	private Vector2? _lastVector;
+
+	private Vector2 _rUnitVector;
+
 	protected string WidgetEffect { get; set; }
 
 	protected string GrazeEffect { get; set; }
@@ -78,11 +84,35 @@ public abstract class Projectile : MonoBehaviour
 		}
 	}
 
+	private Vector2 AccVector
+	{
+		get
+		{
+			return _accVector;
+		}
+		set
+		{
+			_accVector = value;
+		}
+	}
+
+	private Vector2 LastVector
+	{
+		get
+		{
+			return _lastVector.GetValueOrDefault();
+		}
+		set
+		{
+			_lastVector = value;
+		}
+	}
+
 	private float AccAngle { get; set; }
 
 	private bool HasAcc { get; set; }
 
-	private Vector2 RUnitVector => new Vector2(Mathf.Cos(Angle * (MathF.PI / 180f)), Mathf.Sin(Angle * (MathF.PI / 180f)));
+	private Vector2 RUnitVector => Quaternion.Euler(0f, 0f, _angle) * Vector2.right;
 
 	private bool VelocityUpdating { get; set; }
 
@@ -149,10 +179,11 @@ public abstract class Projectile : MonoBehaviour
 		float num2 = Angle;
 		float num3 = Acc;
 		float num4 = AccAngle;
+		bool flag = false;
 		if (EventRemoving)
 		{
 			EventRemoving = false;
-			BulletEvents.RemoveAll((BulletEvent be) => be.EvTimer >= (float)be.EventDuration);
+			BulletEvents.RemoveAll((BulletEvent bulletEvent) => bulletEvent.EvTimer >= bulletEvent.EventDuration);
 			if (BulletEvents.Count == 0)
 			{
 				EventExist = false;
@@ -162,85 +193,89 @@ public abstract class Projectile : MonoBehaviour
 		{
 			foreach (BulletEvent bulletEvent in BulletEvents)
 			{
-				if (LifeTick <= bulletEvent.EventStart)
+				BulletEvent be = bulletEvent;
+				if (LifeTick <= be.EventStart)
 				{
 					continue;
 				}
-				if (!bulletEvent.EvSetup)
+				if (!be.EvSetup)
 				{
-					switch (bulletEvent.EventType[0])
+					switch (be.EventType[0])
 					{
 					case 1:
-						bulletEvent.Delta = EventDataInitiProcess(Speed, bulletEvent.EventNumber, bulletEvent.EventType, Launcher.GroupIndex, Launcher.WayIndex, bulletEvent.EventDuration);
+						be.Delta = EventDataInitiProcess(Speed, be.EventNumber, be.EventType, Launcher.GroupIndex, Launcher.WayIndex, be.EventDuration);
 						break;
 					case 2:
-						bulletEvent.Delta = EventDataInitiProcess(Angle, bulletEvent.EventNumber, bulletEvent.EventType, Launcher.GroupIndex, Launcher.WayIndex, bulletEvent.EventDuration);
+						be.Delta = EventDataInitiProcess(Angle, be.EventNumber, be.EventType, Launcher.GroupIndex, Launcher.WayIndex, be.EventDuration);
 						break;
 					case 3:
-						bulletEvent.Delta = EventDataInitiProcess(Acc, bulletEvent.EventNumber, bulletEvent.EventType, Launcher.GroupIndex, Launcher.WayIndex, bulletEvent.EventDuration);
+						be.Delta = EventDataInitiProcess(Acc, be.EventNumber, be.EventType, Launcher.GroupIndex, Launcher.WayIndex, be.EventDuration);
 						break;
 					case 4:
-						bulletEvent.Delta = EventDataInitiProcess(AccAngle, bulletEvent.EventNumber, bulletEvent.EventType, Launcher.GroupIndex, Launcher.WayIndex, bulletEvent.EventDuration);
+						be.Delta = EventDataInitiProcess(AccAngle, be.EventNumber, be.EventType, Launcher.GroupIndex, Launcher.WayIndex, be.EventDuration);
 						break;
 					case 5:
-						bulletEvent.Delta = ArrayCalcu(bulletEvent.EventNumber, Launcher.GroupIndex, Launcher.WayIndex);
+						be.Delta = ArrayCalcu(be.EventNumber, Launcher.GroupIndex, Launcher.WayIndex);
 						break;
 					case 9:
-						bulletEvent.Delta = ArrayCalcu(bulletEvent.EventNumber, Launcher.GroupIndex, Launcher.WayIndex);
+						be.Delta = ArrayCalcu(be.EventNumber, Launcher.GroupIndex, Launcher.WayIndex);
 						break;
 					case 10:
-						bulletEvent.Delta = ArrayCalcu(bulletEvent.EventNumber, Launcher.GroupIndex, Launcher.WayIndex);
+						be.Delta = ArrayCalcu(be.EventNumber, Launcher.GroupIndex, Launcher.WayIndex);
 						break;
 					case 11:
-						bulletEvent.Delta = EventDataInitiProcess(Position.x, bulletEvent.EventNumber, bulletEvent.EventType, Launcher.GroupIndex, Launcher.WayIndex, bulletEvent.EventDuration);
+						be.Delta = EventDataInitiProcess(Position.x, be.EventNumber, be.EventType, Launcher.GroupIndex, Launcher.WayIndex, be.EventDuration);
 						break;
 					case 12:
-						bulletEvent.Delta = EventDataInitiProcess(Position.y, bulletEvent.EventNumber, bulletEvent.EventType, Launcher.GroupIndex, Launcher.WayIndex, bulletEvent.EventDuration);
+						be.Delta = EventDataInitiProcess(Position.y, be.EventNumber, be.EventType, Launcher.GroupIndex, Launcher.WayIndex, be.EventDuration);
 						break;
 					case 13:
-						bulletEvent.Delta = EventDataInitiProcess(transform.localScale.x, bulletEvent.EventNumber, bulletEvent.EventType, Launcher.GroupIndex, Launcher.WayIndex, bulletEvent.EventDuration);
+						be.Delta = EventDataInitiProcess(transform.localScale.x, be.EventNumber, be.EventType, Launcher.GroupIndex, Launcher.WayIndex, be.EventDuration);
 						break;
 					case 14:
-						bulletEvent.Delta = EventDataInitiProcess(transform.localScale.y, bulletEvent.EventNumber, bulletEvent.EventType, Launcher.GroupIndex, Launcher.WayIndex, bulletEvent.EventDuration);
+						be.Delta = EventDataInitiProcess(transform.localScale.y, be.EventNumber, be.EventType, Launcher.GroupIndex, Launcher.WayIndex, be.EventDuration);
 						break;
 					case 15:
-						bulletEvent.Delta = EventDataInitiProcess(transform.localScale.x, bulletEvent.EventNumber, bulletEvent.EventType, Launcher.GroupIndex, Launcher.WayIndex, bulletEvent.EventDuration);
+						be.Delta = EventDataInitiProcess(transform.localScale.x, be.EventNumber, be.EventType, Launcher.GroupIndex, Launcher.WayIndex, be.EventDuration);
 						break;
 					case 16:
-						bulletEvent.Delta = EventDataInitiProcess(Position.x, bulletEvent.EventNumber, bulletEvent.EventType, Launcher.GroupIndex, Launcher.WayIndex, bulletEvent.EventDuration);
+						be.Delta = EventDataInitiProcess(Position.x, be.EventNumber, be.EventType, Launcher.GroupIndex, Launcher.WayIndex, be.EventDuration);
 						break;
 					case 17:
-						bulletEvent.Delta = EventDataInitiProcess(Position.y, bulletEvent.EventNumber, bulletEvent.EventType, Launcher.GroupIndex, Launcher.WayIndex, bulletEvent.EventDuration);
+						be.Delta = EventDataInitiProcess(Position.y, be.EventNumber, be.EventType, Launcher.GroupIndex, Launcher.WayIndex, be.EventDuration);
 						break;
 					case 18:
-						bulletEvent.Delta = EventDataInitiProcess(Position.x, bulletEvent.EventNumber, bulletEvent.EventType, Launcher.GroupIndex, Launcher.WayIndex, bulletEvent.EventDuration);
+						be.Delta = EventDataInitiProcess(Position.x, be.EventNumber, be.EventType, Launcher.GroupIndex, Launcher.WayIndex, be.EventDuration);
 						break;
 					case 19:
-						bulletEvent.Delta = EventDataInitiProcess(Position.y, bulletEvent.EventNumber, bulletEvent.EventType, Launcher.GroupIndex, Launcher.WayIndex, bulletEvent.EventDuration);
+						be.Delta = EventDataInitiProcess(Position.y, be.EventNumber, be.EventType, Launcher.GroupIndex, Launcher.WayIndex, be.EventDuration);
+						break;
+					case 99:
+						be.Delta = ArrayCalcu(be.EventNumber, Launcher.GroupIndex, Launcher.WayIndex);
 						break;
 					default:
-						throw new InvalidOperationException("unknown bullet event type" + bulletEvent.EventType[0]);
+						throw new InvalidOperationException("unknown bullet event type" + be.EventType[0]);
 					case 8:
 						break;
 					}
-					bulletEvent.EvSetup = true;
+					be.EvSetup = true;
 				}
-				switch (bulletEvent.EventType[0])
+				switch (be.EventType[0])
 				{
 				case 1:
-					num += bulletEvent.Delta;
+					num += be.Delta;
 					VelocityUpdating = true;
 					break;
 				case 2:
-					num2 += bulletEvent.Delta;
+					num2 += be.Delta;
 					VelocityUpdating = true;
 					break;
 				case 3:
-					num3 += bulletEvent.Delta;
+					num3 += be.Delta;
 					VelocityUpdating = true;
 					break;
 				case 4:
-					num4 += bulletEvent.Delta;
+					num4 += be.Delta;
 					VelocityUpdating = true;
 					break;
 				case 5:
@@ -249,18 +284,18 @@ public abstract class Projectile : MonoBehaviour
 						VelocityUpdating = true;
 						Vector2 vector8 = TargetPosition - (Vector2)transform.position;
 						vector8.Normalize();
-						num2 = ((bulletEvent.Delta != 0f) ? (num2 + (0f - Vector3.Cross(vector8, transform.right).z) * bulletEvent.Delta) : (Mathf.Atan2(vector8.y, vector8.x) * 57.29578f));
+						num2 = ((be.Delta != 0f) ? (num2 + (0f - Vector3.Cross(vector8, transform.right).z) * be.Delta) : (Mathf.Atan2(vector8.y, vector8.x) * 57.29578f));
 					}
 					break;
 				case 8:
 					Debug.Log("todo BulletEvent Type 8");
 					break;
 				case 9:
-					if (bulletEvent.Delta >= 0f)
+					if (be.Delta >= 0f)
 					{
 						if ((double)transform.position.y > 4.5 || (double)transform.position.y < -4.5)
 						{
-							if (bulletEvent.Delta == 0f && bulletEvent.EventType.Length == 2 && bulletEvent.EventType[1] == 1)
+							if (be.Delta == 0f && be.EventType.Length == 2 && be.EventType[1] == 1)
 							{
 								Vector2 vector5 = TargetPosition - (Vector2)transform.position;
 								num2 = Mathf.Atan2(vector5.y, vector5.x) * 57.29578f;
@@ -270,12 +305,12 @@ public abstract class Projectile : MonoBehaviour
 								num2 = 0f - num2;
 							}
 							VelocityUpdating = true;
-							bulletEvent.Delta--;
+							be.Delta--;
 							break;
 						}
 						if (transform.position.x > 8f && !Gun.BelongToPlayer)
 						{
-							if (bulletEvent.Delta == 0f && bulletEvent.EventType.Length == 2 && bulletEvent.EventType[1] == 1)
+							if (be.Delta == 0f && be.EventType.Length == 2 && be.EventType[1] == 1)
 							{
 								Vector2 vector6 = TargetPosition - (Vector2)transform.position;
 								num2 = Mathf.Atan2(vector6.y, vector6.x) * 57.29578f;
@@ -285,12 +320,12 @@ public abstract class Projectile : MonoBehaviour
 								num2 = 0f - num2 + 180f;
 							}
 							VelocityUpdating = true;
-							bulletEvent.Delta--;
+							be.Delta--;
 							break;
 						}
 						if (transform.position.x < -8f && Gun.BelongToPlayer)
 						{
-							if (bulletEvent.Delta == 0f && bulletEvent.EventType.Length == 2 && bulletEvent.EventType[1] == 1)
+							if (be.Delta == 0f && be.EventType.Length == 2 && be.EventType[1] == 1)
 							{
 								Vector2 vector7 = TargetPosition - (Vector2)transform.position;
 								num2 = Mathf.Atan2(vector7.y, vector7.x) * 57.29578f;
@@ -300,21 +335,21 @@ public abstract class Projectile : MonoBehaviour
 								num2 = 0f - num2 + 180f;
 							}
 							VelocityUpdating = true;
-							bulletEvent.Delta--;
+							be.Delta--;
 							break;
 						}
 					}
-					if (bulletEvent.Delta < 0f)
+					if (be.Delta < 0f)
 					{
-						bulletEvent.EvTimer = bulletEvent.EventDuration + 1;
+						be.EvTimer = be.EventDuration + 1;
 					}
 					break;
 				case 10:
-					if (bulletEvent.Delta >= 0f)
+					if (be.Delta >= 0f)
 					{
 						if ((double)transform.position.y > 4.5)
 						{
-							if (bulletEvent.Delta == 0f && bulletEvent.EventType.Length == 2 && bulletEvent.EventType[1] == 1)
+							if (be.Delta == 0f && be.EventType.Length == 2 && be.EventType[1] == 1)
 							{
 								Vector2 vector = TargetPosition - (Vector2)transform.position;
 								num2 = Mathf.Atan2(vector.y, vector.x) * 57.29578f;
@@ -324,11 +359,11 @@ public abstract class Projectile : MonoBehaviour
 								num2 = -90f;
 							}
 							VelocityUpdating = true;
-							bulletEvent.Delta--;
+							be.Delta--;
 						}
 						if ((double)transform.position.y < -4.5)
 						{
-							if (bulletEvent.Delta == 0f && bulletEvent.EventType.Length == 2 && bulletEvent.EventType[1] == 1)
+							if (be.Delta == 0f && be.EventType.Length == 2 && be.EventType[1] == 1)
 							{
 								Vector2 vector2 = TargetPosition - (Vector2)transform.position;
 								num2 = Mathf.Atan2(vector2.y, vector2.x) * 57.29578f;
@@ -338,11 +373,11 @@ public abstract class Projectile : MonoBehaviour
 								num2 = 90f;
 							}
 							VelocityUpdating = true;
-							bulletEvent.Delta--;
+							be.Delta--;
 						}
 						if (transform.position.x > 8f && !Gun.BelongToPlayer)
 						{
-							if (bulletEvent.Delta == 0f && bulletEvent.EventType.Length == 2 && bulletEvent.EventType[1] == 1)
+							if (be.Delta == 0f && be.EventType.Length == 2 && be.EventType[1] == 1)
 							{
 								Vector2 vector3 = TargetPosition - (Vector2)transform.position;
 								num2 = Mathf.Atan2(vector3.y, vector3.x) * 57.29578f;
@@ -352,11 +387,11 @@ public abstract class Projectile : MonoBehaviour
 								num2 = 180f;
 							}
 							VelocityUpdating = true;
-							bulletEvent.Delta--;
+							be.Delta--;
 						}
 						if (transform.position.x < -8f && Gun.BelongToPlayer)
 						{
-							if (bulletEvent.Delta == 0f && bulletEvent.EventType.Length == 2 && bulletEvent.EventType[1] == 1)
+							if (be.Delta == 0f && be.EventType.Length == 2 && be.EventType[1] == 1)
 							{
 								Vector2 vector4 = TargetPosition - (Vector2)transform.position;
 								num2 = Mathf.Atan2(vector4.y, vector4.x) * 57.29578f;
@@ -366,57 +401,72 @@ public abstract class Projectile : MonoBehaviour
 								num2 = 0f;
 							}
 							VelocityUpdating = true;
-							bulletEvent.Delta--;
+							be.Delta--;
 						}
 					}
-					else if (bulletEvent.Delta < 0f)
+					else if (be.Delta < 0f)
 					{
-						bulletEvent.EvTimer = bulletEvent.EventDuration + 1;
+						be.EvTimer = be.EventDuration + 1;
 					}
 					break;
 				case 11:
-					Position += new Vector3(bulletEvent.Delta, 0f, 0f);
+					Position += new Vector3(be.Delta, 0f, 0f);
 					VelocityUpdating = true;
 					break;
 				case 12:
-					Position += new Vector3(0f, bulletEvent.Delta, 0f);
+					Position += new Vector3(0f, be.Delta, 0f);
 					VelocityUpdating = true;
 					break;
 				case 13:
-					transform.localScale += new Vector3(bulletEvent.Delta, bulletEvent.Delta, 0f);
+					transform.localScale += new Vector3(be.Delta, be.Delta, 0f);
 					VelocityUpdating = true;
 					break;
 				case 14:
-					transform.localScale += new Vector3(0f, bulletEvent.Delta, 0f);
+					transform.localScale += new Vector3(0f, be.Delta, 0f);
 					VelocityUpdating = true;
 					break;
 				case 15:
-					transform.localScale += new Vector3(bulletEvent.Delta, 0f, 0f);
+					transform.localScale += new Vector3(be.Delta, 0f, 0f);
 					VelocityUpdating = true;
 					break;
 				case 16:
-					Position += new Vector3(Mathf.Cos(num2 * (MathF.PI / 180f)) * bulletEvent.Delta, Mathf.Sin(num2 * (MathF.PI / 180f)) * bulletEvent.Delta, 0f);
+					Position += new Vector3(Mathf.Cos(num2 * (MathF.PI / 180f)) * be.Delta, Mathf.Sin(num2 * (MathF.PI / 180f)) * be.Delta, 0f);
 					VelocityUpdating = true;
 					break;
 				case 17:
-					Position += new Vector3(Mathf.Sin(num2 * (MathF.PI / 180f)) * bulletEvent.Delta, Mathf.Cos(num2 * (MathF.PI / 180f)) * bulletEvent.Delta, 0f);
+					Position += new Vector3(Mathf.Sin(num2 * (MathF.PI / 180f)) * be.Delta, Mathf.Cos(num2 * (MathF.PI / 180f)) * be.Delta, 0f);
 					VelocityUpdating = true;
 					break;
 				case 18:
-					Position += new Vector3(Mathf.Cos(num4 * (MathF.PI / 180f)) * bulletEvent.Delta, Mathf.Sin(num4 * (MathF.PI / 180f)) * bulletEvent.Delta, 0f);
+					Position += new Vector3(Mathf.Cos(num4 * (MathF.PI / 180f)) * be.Delta, Mathf.Sin(num4 * (MathF.PI / 180f)) * be.Delta, 0f);
 					VelocityUpdating = true;
+					flag = true;
 					break;
 				case 19:
-					Position += new Vector3(Mathf.Sin(num4 * (MathF.PI / 180f)) * bulletEvent.Delta, Mathf.Cos(num4 * (MathF.PI / 180f)) * bulletEvent.Delta, 0f);
+					Position += new Vector3(Mathf.Sin(num4 * (MathF.PI / 180f)) * be.Delta, Mathf.Cos(num4 * (MathF.PI / 180f)) * be.Delta, 0f);
+					VelocityUpdating = true;
+					flag = true;
+					break;
+				case 99:
+				{
+					float y = Huali(be.EvTimer) - Huali(be.EvTimer - 1);
+					Position += new Vector3(0.07f, y, 0f);
 					VelocityUpdating = true;
 					break;
-				default:
-					throw new InvalidOperationException("unknown bullet event type" + bulletEvent.EventType[0]);
 				}
-				bulletEvent.EvTimer++;
-				if (bulletEvent.EvTimer >= (float)bulletEvent.EventDuration)
+				default:
+					throw new InvalidOperationException("unknown bullet event type" + be.EventType[0]);
+				}
+				be.EvTimer++;
+				if (be.EvTimer >= be.EventDuration)
 				{
 					EventRemoving = true;
+				}
+				float Huali(int timer)
+				{
+					float delta = be.Delta;
+					float num5 = (float)timer * delta;
+					return 0.5f * Mathf.Sin(num5) * num5;
 				}
 			}
 		}
@@ -428,13 +478,20 @@ public abstract class Projectile : MonoBehaviour
 		{
 			AccAngle = num4;
 		}
+		if (Math.Abs(num4 - AccAngle) > 0.01f)
+		{
+			AccAngle = num4;
+		}
+		if (flag)
+		{
+			AccVector = num3 * new Vector2(Mathf.Cos(num4 * (MathF.PI / 180f)), Mathf.Sin(num4 * (MathF.PI / 180f)));
+		}
 		if (HasAcc)
 		{
-			Vector2 vector9 = num3 * new Vector2(Mathf.Cos(num4 * (MathF.PI / 180f)), Mathf.Sin(num4 * (MathF.PI / 180f)));
-			Vector2 vector10 = num * new Vector2(Mathf.Cos(num2 * (MathF.PI / 180f)), Mathf.Sin(num2 * (MathF.PI / 180f)));
-			Vector2 vector11 = vector9 + vector10;
-			num = vector11.magnitude;
-			num2 = Mathf.Atan2(vector11.y, vector11.x) * 57.29578f;
+			Vector2 vector9 = ((!_lastVector.HasValue || VelocityUpdating) ? (num * new Vector2(Mathf.Cos(num2 * (MathF.PI / 180f)), Mathf.Sin(num2 * (MathF.PI / 180f)))) : LastVector);
+			Vector2 vector10 = (LastVector = AccVector + vector9);
+			num = vector10.magnitude;
+			num2 = Mathf.Atan2(vector10.y, vector10.x) * 57.29578f;
 		}
 		if (Math.Abs(num - Speed) > 0.01f)
 		{
@@ -447,6 +504,7 @@ public abstract class Projectile : MonoBehaviour
 		if (HasAcc)
 		{
 			SetVelocity();
+			VelocityUpdating = false;
 		}
 		else if (VelocityUpdating)
 		{
@@ -463,7 +521,7 @@ public abstract class Projectile : MonoBehaviour
 		foreach (BulletEvent bulletEvent in BulletEvents)
 		{
 			bulletEvent.Delta = 0f;
-			bulletEvent.EvTimer = 0f;
+			bulletEvent.EvTimer = 0;
 		}
 		HitRemainAmount = Launcher.Piece.HitAmount;
 		EventExist = BulletEvents.Count > 0;
@@ -485,6 +543,8 @@ public abstract class Projectile : MonoBehaviour
 		}
 		SetVelocity();
 		Position = transform.localPosition;
+		_rUnitVector = Quaternion.Euler(0f, 0f, _angle) * Vector2.right;
+		AccVector = Acc * new Vector2(Mathf.Cos(AccAngle * (MathF.PI / 180f)), Mathf.Sin(AccAngle * (MathF.PI / 180f)));
 	}
 
 	protected virtual void Vanish()

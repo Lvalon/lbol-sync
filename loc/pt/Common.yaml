@@ -10,8 +10,8 @@ Game:
   DrawZoneInOrder: Pilha de Compra (Ordenado)
   DrawZoneOutOfOrder: Pilha de Compra (Não Ordenada)
   DiscardZone: Pilha de Descarte
-  ExileZone: Exile
-  EndTurn: Fim de Turno
+  ExileZone: Exílio
+  EndTurn: Fim do Turno
   BattleStart: Início do Combate
   EnemyTurn: Inimigo
   ExtraTurn: Extra
@@ -19,41 +19,63 @@ Game:
   Next: Adiante
   NextSkip: Ignorar Recompensas
   NextStage: Próximo Ato
-  UnlockLevel: Nível de Desbloqueio
+  UnlockLevel: Nível Desbloqueado
   Title: 'Touhou: Lost Branch of Legend'
   DrawZone: Pilha de Compra
   PlayerTurn: Jogador
+  ActualOrderExplain: "Exibe as cartas na ordem em que entraram na pilha.\n\nbaralho:\
+    \ A ordem em que as cartas são adquiridas neste jogo.\npilha de compra: O primeiro\
+    \ é \"topo da pilha\".\nPilha de Descarte: A última é \"topo da pilha\".\n\nPor\
+    \ padrão, você não pode exibir a pilha de compras nesta ordem."
+  TypeOrder: Tipo
+  TypeOrderExplain: "As cartas do mesmo tipo são exibidas na ordem entre elas.\nAs\
+    \ cartas com o mesmo nome são exibidas na ordem delas mesmas."
+  ActualOrder: ordem atual
+  IndexOrder: Índice
+  IndexOrderExplain: "As cartas são exibidas na ordem da coleção.\nAs cartas com o\
+    \ mesmo nome são exibidas na ordem real umas das outras."
+  RarityOrder: Raridade
+  RarityOrderExplain: "Cartas da mesma raridade são exibidas na ordem delas na coleção.\n\
+    Cartas com o mesmo nome são exibidas na ordem real entre eles."
+  ManaAmountOrder: Custo
+  Passive:  passiva
+  Achievement: Conquista
 Explain:
-  Title: Observação
+  Title: Nota
   LoseShinning: Você sempre pode encontrar cartas exclusivas para o personagem que
-    está usando, mesmo que perca sua |Exposição Inicial|.
-  RollCard: "|Cartas Encontraveis como Prémios de Carta|\n\n Você apenas pode encontrar\
+    está usando, mesmo que perca sua |Exposição Brilhante| inicial.
+  RollCard: "|Regra de possíveis cartas como recompensa|\n\n Você apenas pode encontrar\
     \ cartas como Prémios de Carta se os seguintes critérios se aplicarem:\n 1: O\
-    \ custo de mana da carta pode ser pago usando a mana disponivel na sua |base de\
-    \ mana|.\n 2: Se for uma carta Única, somente pode ser encontrada se você estiver\
-    \ a jogar com a respetiva personagem, ou se você tiver uma das suas |Exibições\
-    \ Brilhantes|.\n    3: Todas as cores da carta estão presentes na sua |base de\
-    \ mana|. Mana cromática não é considerada para este requisito.\n\n    Como exemplo,\
-    \ digamos que você está a jogar de Reimu e possui o |Grimório Negro|, a |Pedra\
-    \ Filosofal| e o |Martelo Milagroso|. |d:(Você trocou a sua Exibição Brilhante\
-    \ com a Eirin...)|\n    A |base de mana| contém <sprite=\"ManaSprite\" name=\"\
-    W\"><sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"\
-    ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\"\
-    \ name=\"P\"><sprite=\"ManaSprite\" name=\"C\">. Você pode encontrar cartas Únicas\
-    \ da Reimu e da Marisa, visto que possui o |Grimório Negro|.\n\n    Neste case,\
-    \ pode encontrar uma carta preta que custe <sprite=\"ManaSprite\" name=\"B\"><sprite=\"\
-    ManaSprite\" name=\"B\"> visto que você pode pagar <sprite=\"ManaSprite\" name=\"\
-    B\"><sprite=\"ManaSprite\" name=\"P\"> para a jogar. Contudo, você |r:não pode|\
-    \ encontrar uma carta azul e preta que custe <sprite=\"ManaSprite\" name=\"U\"\
-    ><sprite=\"ManaSprite\" name=\"B\">, visto que não existe nenhum <sprite=\"ManaSprite\"\
-    \ name=\"U\"> na |base de mana|, mesmo que pudesse pagar <sprite=\"ManaSprite\"\
-    \ name=\"B\"><sprite=\"ManaSprite\" name=\"P\"> para a jogar.\n\n    P.S.\n  \
-    \  A |Carta Branca|, uma |Exibição Brilhante|, permite ao jogador encontrar cartas\
-    \ de |p:qualquer cor|.\n    Cartas com um custo de mana de 5 ou acima e que tenham\
-    \ um componente de custo genérico |d:(<sprite=\"ManaSprite\" name=\"1\">, <sprite=\"\
-    ManaSprite\" name=\"2\">, etc.)| podem sempre ser encontradas mesmo que a |base\
-    \ de mana| não tenha mana suficiente para a pagar. Existem várias maneiras de\
-    \ reduzir o custo de mana dessas cartas."
+    \ custo de mana da carta pode ser pago usando a mana disponível na sua |base de\
+    \ mana|.\n 2: Se for uma carta Exclusiva da personagem, ela pode ser encontrada\
+    \ se estiver usando a respectiva personagem, ou se você tiver uma das suas |Exposições\
+    \ Brilhantes|.\n    3: Todas as cores de qualquer carta na biblioteca estão presentes\
+    \ na sua |base de mana|. Não considera Mana Colorida para esta regra .\n\n   \
+    \ Como exemplo, digamos que você está jogando de Reimu e possui o |Grimório Negro|,\
+    \ a |Pedra Filosofal| e o |Martelo Milagroso|. |d:(Você trocou a sua Exposição\
+    \ Brilhante com a Eirin...)|\n    A |base de mana| contém <sprite=\"ManaSprite\"\
+    \ name=\"W\"><sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"\
+    R\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"\
+    ManaSprite\" name=\"P\"><sprite=\"ManaSprite\" name=\"C\">. Você pode encontrar\
+    \ cartas Únicas da Reimu e da Marisa, visto que possui o |Grimório Negro|.\n\n\
+    \    Neste case, pode encontrar uma carta preta que custe <sprite=\"ManaSprite\"\
+    \ name=\"B\"><sprite=\"ManaSprite\" name=\"B\"> visto que você pode pagar <sprite=\"\
+    ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\"> para a jogar. Contudo,\
+    \ você |r:não pode| encontrar uma carta azul e roxa que custe <sprite=\"ManaSprite\"\
+    \ name=\"U\"><sprite=\"ManaSprite\" name=\"B\">, visto que não existe nenhum <sprite=\"\
+    ManaSprite\" name=\"U\"> na |base de mana|, mesmo que pudesse pagar <sprite=\"\
+    ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\"> para a jogar.\n\n \
+    \   P.S.\n    A |Carta Branca|, uma |Exibição Brilhante|, permite ao jogador encontrar\
+    \ cartas de |p:qualquer cor|.\n    Cartas com um custo de mana de 5 ou acima e\
+    \ que tenham um componente de custo genérico |d:(<sprite=\"ManaSprite\" name=\"\
+    1\">, <sprite=\"ManaSprite\" name=\"2\">, etc.)| podem sempre ser encontradas\
+    \ mesmo que a |base de mana| não tenha mana suficiente para a pagar. Existem várias\
+    \ maneiras de reduzir o custo de mana dessas cartas."
+  RemiliaMeet: "1. Substitua as cartas com o mesmo custo.\n2.Mantenha a melhoria de\
+    \ uma carta ao substituir."
+  ShinmyoumaruForge: Cartas de ataque são substituídas por cartas de ataque e as cartas
+    de defesa são substituídas por cartas de defesa.
+  SaveWhenSelect: Selecionar isso salvará o progresso imediatamente.
 UI:
   Yes: Sim
   No: Não
@@ -85,11 +107,13 @@ UI:
   - '10'
   Divide: ','
   SideCloseHint: Clique para fechar
-  SeRemove: '{0} Desaparecido'
+  SeRemove: '{0} Removido'
   SeAmulet: '{0} Resistido'
   SpellTitled: '  {0} "{1}"'
   SpellUntitled: '"{0}"'
-  CopyHint: A seed foi copiada.
+  CopyHint: A Seed foi copiada.
+  Skip: Pular
+  SkipHint: Pressione {0} para pular
 MainMenu:
   RestoreGame: Continuar
   AbandonGame: Abandonar Jogo
@@ -100,13 +124,13 @@ MainMenu:
   Characters: Personagens
   LifeData: Estatísticas
   MusicRoom: Sala de Música
-  Changelog: Changelog
+  Changelog: Registro
   Credits: Créditos
   NewGame: Novo Jogo
   History: Histórico de Partida
   Licenses: Licenças
   ExitGame: Sair do Jogo
-  SelectProfile: Selecione o Perfil
+  SelectProfile: Selecionar Perfil
   InputName: Digite o nome
   DeleteProfile: Deletar esse Perfil?
   EmptyProfile: Espaço Vazio
@@ -131,9 +155,9 @@ StartGame:
   NotReadyHint: "Essa personagem ainda não está pronta.\nFique de olho em atualizações\
     \ futuras."
   IsLockHint: "Essa personagem estará disponível\ndesbloqueando o Nível {0}"
-  CheckDeck: Deck Inicial
+  CheckDeck: Baralho Inicial
   SkillSpellCard: Spell Card
-  SkillExhibit: Exibição Inicial
+  SkillExhibit: Exposição Inicial
   StartMoney: Dinheiro Inicial
   StartHp: Vida Inicial
   ClearNormal: Concluído
@@ -142,40 +166,44 @@ StartGame:
   Puzzle: Solicitações
   SelectAll: Selecionar Tudo
   Puzzles: "{0:plural one='% |solicitação|' other='% |solicitações|'}"
-  StoryDescription: "Resolva o incidente com a Reimu Hakurei\nAlguns atos têm inimigos\
+  StoryDescription: "Resolva o incidente com Reimu Hakurei\nAlguns atos têm inimigos\
     \ fixos\nAlguns \"Encontros Amigáveis\" são banidos"
   FreeDescription: "Resolva o incidente com a sua personagem favorita\nA maioria dos\
-    \ diálogos de história é removido\nTodos \"Encontros Amigáveis\" são presentes"
+    \ diálogos de história são removidos\nTodos os \"Encontros Amigáveis\" são presentes"
   DifficultyHint: Se você não jogou "Slay the Spire", é recomendável jogar no Fácil
     primeiro.
   LockPuzzle: Desbloqueado após atingir o nível {0} de investigação.
-  SetJadeBox: Defina a Caixa de Jade (Trabalho em andamento)
+  SetJadeBox: Definir Caixa de Jade
   JadeBoxLock: Modo Caixa de Jade estará disponível desbloqueando o Nível 10.
-  NoClearHind: Conquistas são desativadas quando usando seeds ou Caixa de Jade.
-  PuzzleHint: "Resolva enigmas para aumentar o ganho de pontos azuis e sua experiência\
-    \ de investigação.\nDesbloqueado após atingir no Nível 4."
-JadeBoxPage:
-  JadeBoxRandomHint: Atualize o resultado aleatório uma vez sempre que conseguir entrar
-    no nível final do primeiro ato.
-  JadeBoxHint: "Aceite o presente especial da Eirin, Caixa de Jade vem com uma habilidade\
-    \ poderosa e estranha, espero que esteja pronto.\nJogos com Caixa de Jade não\
-    \ desbloqueiam conquistas."
-  JadeBoxDaily: Caixa de Jade Diária
-  JadeBoxRandom: Caixa de Jade Aleatória
-  JadeBoxLast: Última Caixa de Jade
-  JadeBoxList: Lista de Caixas de Jade
+  NoClearHind: Conquistas são desativadas quando usar seeds ou Caixa de Jade.
+  PuzzleHint: "Aceite solicitações e torne o jogo mais desafiador para aumentar o\
+    \ ganho de pontos azuis e sua experiência de investigação.\nDesbloqueado após\
+    \ atingir no Nível 4."
+  JadeBoxSelectedCount: '{0}/{1} selecionado'
+  ShowRandomResult: Revelar Destino
+  NotShowRandomResult: Destino Desconhecido
+  ShowRandomResultTitle: Revelar Destino
+  NotShowRandomResultTitle: Destino Desconhecido
+  ShowRandomResultDescription: "Se os resultados aleatórios devem ser exibidos nas\
+    \ opções do evento, como resultados de cartas, exibições etc.\nOs resultados aleatórios\
+    \ são pré-determinados para este jogo e não serão alterados após o reinício do\
+    \ mesmo."
+  NotShowRandomResultDescription: "Se os resultados aleatórios devem ser exibidos\
+    \ nas opções do evento, como resultados de cartas, exibições etc.\nOs resultados\
+    \ aleatórios são pré-determinados para este jogo e não serão alterados após o\
+    \ reinício do mesmo."
 Museum:
-  UpgradedFilter: Aprimorada
+  UpgradedFilter: Melhorado
   CardStyleFilter: Estilo de Carta
   UnlockAndReveal: Cartas Vistas
   Rarity: Raridade
-  ManaCost: Valor de Mana
+  ManaCost: Custo de Mana
   Character: Personagens
   ManaType: Cores
   CardType: Tipos de Cartas
   UnRevealCard: Carta desconhecida
-  UnRevealExhibit: Exibição desconhecida
-  LockExhibit: Exibição bloqueada
+  UnRevealExhibit: Exposição desconhecida
+  LockExhibit: Exposição bloqueada
   ExhibitType:
     T1: Tesouros
     T2: Brilhante
@@ -183,9 +211,19 @@ Museum:
     T4: Incomum
     T5: Comum
     T6: Loja
-    T7: Evento
+    T7: Eventos & Outros
   CardStyleTooltip: "Somente cartas que possuem múltiplos estilos são exibidas.\n\
     Escolha a ilustração que você deseja exibir no painel de detalhes da carta."
+  CardNotReady: "Esta carta ainda não está pronta.\nPor favor, aguarde atualizações\
+    \ do jogo."
+  AchievementCount: Conquistas obtidas
+  All: Todos
+  Unlock: Obtido
+  NotUnlock: Não Obtido
+  Hidden: Oculto
+  HiddenDescription: Os detalhes desta conquista não serão revelados até que ela seja
+    desbloqueada.
+  TextFilterHint: Pesquisar texto
 Setting:
   Main: Geral
   Preference: Jogabilidade
@@ -212,19 +250,19 @@ Setting:
   TooltipSize: Tamanho da Dica
   Large: Grande
   Small: Pequeno
-  RandomResult: Mostrar resultados aleatórios
   Show: Mostrar
   Hide: Ocultar
   AnimatingEnvironment: Fundo Animado
-  AnimatingEnvironmentDescription: Mostrar fundos dinâmicos durante a batalha.
-  SingleEnemyAutoSelect: Auto-Alvejo Único
-  SingleEnemyAutoSelectDescription: Se deseja usar uma carta sem ter que selecionar
-    o alvo se apenas houver um inimigo.
+  AnimatingEnvironmentDescription: Mostrar fundos dinâmicos durante a batalha e também
+    na sala da Yukari.
+  SingleEnemyAutoSelect: Auto-seleção de alvo único
+  SingleEnemyAutoSelectDescription: Selecione esta opção se desejar selecionar o alvo
+    automaticamente na presença de apenas um único inimigo.
   Enable: Habilitar
   Disable: Desabilitar
   XCostWarning: Aviso de Custo X
-  XCostWarningDescription: Se deseja ver um aviso quando uma carta de custo X for
-    usada sem escolher manualmente a mana.
+  XCostWarningDescription: Habilite para ver um aviso quando uma carta de custo X
+    for usada sem escolher manualmente a mana.
   Warn: Avisar
   DontWarn: Não Avisar
   HintLevel: Dicas de Jogo
@@ -242,9 +280,9 @@ Setting:
     Select10: Selecionar 10
     UseUs: Usar Spell
     EndTurn: Finalizar Turno
-    ToggleBaseDeck: Mostrar Deck
+    ToggleBaseDeck: Mostrar Baralho
     ToggleDrawZone: Mostrar Pilha de Compra
-    ToggleDiscardZone: Mostrar Pilha de Discarte
+    ToggleDiscardZone: Mostrar Pilha de Descarte
     ToggleMap: Mostrar Mapa
     SkipDialog: Avanço Rápido de Diálogo (Segure)
     ShowEnemyMoveOrder: Mostrar Ordem do Turno Inimigo (Segure)
@@ -253,38 +291,54 @@ Setting:
     Select9: Selecionar 9
     ToggleExileZone: Mostrar Exilados
     RebindMessage: Pressione a tecla para "{0}", pressione ESC para cancelar.
-  TooltipSizeDescription: Ajusta o tamanho geral das dicas para cartas, exibições,
+    PoolC: Mova <sprite="ManaSprite" name="C"> para a seleção selecionada
+    PoolR: Mova <sprite="ManaSprite" name="R"> para a seleção selecionada
+    PoolG: Mova <sprite="ManaSprite" name="G"> para a seleção selecionada
+    PoolW: Mova <sprite="ManaSprite" name="W"> para a seleção selecionada
+    PoolU: Mova <sprite="ManaSprite" name="U"> para a seleção selecionada
+    PoolB: Mova <sprite="ManaSprite" name="B"> para a seleção selecionada
+    Select11: Selecionar 11
+    Select12: Selecionar 12
+    PoolP: Mova <sprite="ManaSprite" name="P"> para a seleção selecionada
+    ToggleMinimize: Ocultar Interface Temporariamente
+  TooltipSizeDescription: Ajusta o tamanho geral das dicas para cartas, Exposições,
     etc.
   Resolution: Resolução
   RefreshRate: Taxa de Atualização
   ScreenVibration: Tremor de Tela
   TurboModeDescription: Faz com que a maioria das animações e efeitos sejam |significativamente
     mais rápidos|.
-  RandomResultDescription: "Se deseja mostrar os resultados aleatórios (cartas, exibições,\
-    \ etc) dos eventos.\nOs resultados aleatórios são predeterminados para essa partida\
-    \ e não mudarão quando você reiniciar o jogo."
   KeywordDescription: "Quando definido como |Breve|, descrições para palavras-chave\
     \ e mecânicas comuns deixam de ser exibidas nas dicas.\n|r: Somente recomendado\
-    \ para jogadores experientes.|\n|d:(Palavras-chave e mecânicas comuns inclui ||Poder||d:,|\
-    \ |Espírito||d:,| |Proteção||d:,| |Barreira||d:,| |Preciso||d:,| |Mana Cromática||d:,|\
-    \ Aprimorar| |d: e| |Habilidades||d:.)|"
+    \ para jogadores experientes.|\n|d:(Palavras-chave e mecânicas comuns inclui ||Poder\
+    \ de Fogo||d:,| |Espírito||d:,| |Bloqueio||d:,| |Barreira||d:,| |Esquiva||d:,|\
+    \ |Mana Colorida||d:,| Melhorar| |d: e| |Talentos||d:.)|"
+  ShowShortcut: Atalhos de Cartas na Mão
+  ShowShortcutDescription: Mostra o atalho acima das cartas que estão na mão
+  ShakeDescription: Selecione se deseja um efeito de tremor de tela causado por dano
+    de batalha.
+  Shake: Tremer Tela
+  ShowReload: Mostrar Reinícios
+  ShowReloadDescription: O número de vezes que você voltou no tempo neste jogo e alterou
+    seu destino.
 Chat:
-  Sunny1: Hoje mostraremos {0} quão poderosas somos!
+  Sunny1: Hoje mostraremos à {0} o quão poderosas somos!
   Aya3: Veja o que {0} tem em suas mãos! Essa é a prova de sua culpa!
-  Siji2: Que repugnante, {0}.
+  Siji2: Que repugnante, {0:cf}.
   Terminator2: "DANOS LEVES...\nREPARANDO..."
   StarSpell: Posso detectar cada movimento seu~
   Aya2: Temos um suspeito insatisfeito tentando interromper a entrevista!
-  Nitori2: Acho que suas capacidades defensivas precisam de alguma revisão.
-  Clownpiece2: Absorva essas jóias da luz!
+  Nitori2: Parece que suas capacidades defensivas carecem de uma revisão e aprimoramento.
+  Clownpiece2: Absorva essas joias da luz!
   SijiTurn1: Desculpa inválida. Sentença estendida por um ano.
   DoremyKill: Você não precisa mais acordar~
-  LongEscape2: Por aqui para o Santuário Moriya~
-  FraudRabbitStart1: Tenho informações sobre o culpado, é seu por um preço.
-  FraudRabbitStart2: Eu tenho a tecnologia mais recente da lua, é sua por um preço
-  FraudRabbitOnlyOne: Por que sou a única sobrando? Idiotas inúteis.
+  LongEscape2: Siga por aqui para o Santuário Moriya~
+  FraudRabbitStart1: Tenho informações sobre o culpado, é seu, mas por um preço.
+  FraudRabbitStart2: Eu tenho a tecnologia mais recente da lua, é sua, mas por um
+    preço.
+  FraudRabbitOnlyOne: Por que sou a única que restou? Idiotas inúteis.
   FraudRabbitNoMoney: Nem mesmo um centavo? Patético.
-  FraudRabbitLongTurn: Tsc, isso está demorando muito. Tô fora.
+  FraudRabbitLongTurn: Tsc, isso está demorando muito. Tô pulando fora.
   FraudRabbitPlayer: Ei! Ela fugiu!
   SickGirl: '*Cof*... *cof*...'
   WaterGirl: Vou fazer você provar a minha dor!
@@ -294,25 +348,25 @@ Chat:
   HetongKailang1: Tudo pronto, novo em folha!
   HetongKailang2: Bem~, acho que isso servirá por enquanto.
   HetongKailang3: Vamos lá pessoal, vocês conseguem!
-  HetongYinchen1: Oh não, você quebrou {0}.
-  HetongYinchen2: '{0}!'
+  HetongYinchen1: Oh não, {0} está quebrado.
+  HetongYinchen2: '{0}!!!'
   Scout: Sonda
   Purifier: Baymax
   Terminator:  T-800 
-  Terminator0: DIAGNÓSTICOS EM ANDAMENTO...
+  Terminator0: EXECUTANDO VARREDURA...
   Terminator1: "SISTEMA FUNCIONAL...\nREMOVENDO LIMITADORES."
-  Terminator3: "DANOS CRÍTICOS...\nREPARANDO..."
+  Terminator3: "DANOS CRÍTICOS...\nREPARO DE EMERGÊNCIA..."
   Sunny2: O primeiro a pegar a exposição fica com ela!
   Luna: Certo!
   Star: Certo!
-  SunnySpell: Raios de luz! Convergem em mim!
+  SunnySpell: Raios de luz! Concentrem em mim!
   LunaSpell: Que o danmaku permaneça imóvel.
-  Aya1: A verdade por trás da perturbação desta noite em Eientei, trazida até você
+  Aya1: A verdade por trás da perturbação desta noite em Eientei, em primeira mão
     pelo Jornal Bunbunmaru.
-  Rin1: Que fofo {0} que você tem aí, mana! Eu realmente quero isso!
-  Rin2: Ai! Você é tão cruel mana~
+  Rin1: Que {0} mais adorável, hein, maninha! Eu realmente quero isso!
+  Rin2: Ai! Você é tão cruel, mana~
   Nitori1: Eu gastei muito tempo e esforço modificando isso.
-  Youmu1: En garde!
+  Youmu1: Em Guarda!
   YoumuTuanzi: Se você quiser mais Dango Congelado, volte imediatamente!
   YoumuMooncake: Devolve o meu {0}!
   Kokoro1: Sinto como se muitas das minhas máscaras tivessem desaparecido recentemente.
@@ -320,45 +374,55 @@ Chat:
   Siji1: Roubar exposições sob o pretexto de investigação de incidentes.
   SijiMystia: Comer e sair sem pagar. Sentença estendida por um ano.
   SijiTurn2: Desrespeito ao tribunal. Sentença estendida por um ano.
-  SijiTurn3: Dizer que sou pequena. Sentença estendida por dois anos.
+  SijiTurn3: Dizer que sou baixinha. Sentença estendida por dois anos.
   DoremySleep: Zzzzz~
   DoremySleepLast: Não consigo mais comer~
-  DoremyAwake: Acabei de chegar na melhor parte!
+  DoremyAwake: Poxa, na melhor parte!
   DoremyMaster: Agora você está na fronteira dos sonhos.
   Clownpiece3: É hora da lunática!
   LongBribery1: É isso mesmo~
   LongBribery2: Legal. Legal.
   LongEscape1: Oh não, fui derrotada.
-  YuyukoMooncake: Estou realmente desejando um pouco {0}...
+  YuyukoMooncake: Eu queria tanto um {0}...
+  LoveGirlFallInLove: Meu desejo finalmente se tornou realidade.
+  Fox0: Oh meu Deus! Que jovem mais adorável~
+  HardworkRabbit1: Alvo terráqueo avistado!
+  HardworkRabbit2: Vamos trabalhar duro!
+  Fox1: Oh, você vai amar isso, fofuxa~
+  Fox2: Você ainda não viu nada, querida~
+  LazyRabbit: Não vou mais pegar leve...
 ErrorChat:
   MoneyNotEnough: Não tenho dinheiro suficiente.
   CardNotInHand: A carta específica não está mais em mãos.
-  UsUsedThisBattle: Já usei o spell nessa batalha.
+  UsUsedThisBattle: Já usei o spellcard nessa batalha.
   LowMana: Não tenho mana suficiente.
   LowPower: Não tenho poder suficiente.
-  CardNotUsable: Não pode usar essa carta.
+  CardNotUsable: Não posso usar essa carta.
   CardCostChanged: O custo da carta especificada mudou.
   CardFengyin: Estou Selada
   CardDrunk: Não estou bêbada!
-  UsUsedThisTurn: Já usei o spell nesse turno.
+  UsUsedThisTurn: Já usei o spellcard nesse turno.
   TargetAlreadyDead: Alvo Já Morto
   NoTarget: Nenhum alvo legítimo
   HandFull: Minha mão está cheia.
   EmptyDraw: A pilha de compra está vazia.
-  NoCardByMama: Não existe carta com esse tipo de custo.
+  NoCardByMama: Não existem cartas com esse custo.
+  LowLoyalty: Não tenho Influência suficiente com este companheiro.
+  CardCharm: Estou confusa
+  CardHuiye: Não é possível reiniciar
 Debut:
   EirinChats:
-  - Pare de andar em círculos, {0}
+  - Pare de perder tempo, {0}
   - O medicamento perderá seu efeito se você não sair em breve~
   KaguyaChats:
   - Vou verificar a situação também
   - Vou deixar a casa aos seus cuidados, Eirin
   - Lembre-se de estar de volta ao nascer do sol~
 Shop:
-  RemoveTooltip: Remova uma carta de sua pilha e aumenta o preço cada vez | {0} dinheiro|
+  RemoveTooltip: Remova uma carta do baralho e aumente o preço cada vez | {0} dinheiro|
   Chats:
   - Aqui, querida cliente~
-  - Preços justos em toda parte! Você tem certeza de que não precisa de nada?
+  - Tudo pela metade do dobro! Tem certeza de que não precisa de nada?
   Skip: Pular
   Close: Fechar
   Remove: Remover Carta
@@ -367,7 +431,7 @@ Shop:
   - Obrigada pela compra.
   CantAffordQuotes:
   - Eu não sou uma instituição de caridade.
-  - Você não pode pagar isso.
+  - Você não pode pagar por isso.
   - Você não tem dinheiro suficiente.
   WelcomeQuotes:
   - Bem-vinda!
@@ -377,25 +441,30 @@ Cards:
     ver os detalhes.
   RemoveTips: Escolha uma carta para Remover
   Size:  {0:plural one='% carta' other='% cartas'}
-  Remove: Remova {0} cartas da pilha.
-  UpgradeTips: Escolha uma carta para Aprimorar
+  Remove: Remova {0} cartas do baralho.
+  UpgradeTips: Escolha uma carta para Melhorar
   UpgradeDialog: Confirmar Melhoria
   IsUpgraded: Melhorada
   UnUpgradable: Não-Melhorável
+  TransformTips: Escolha uma carta para Transformar
+  RemoveDialog: Confirmar Remoção
+  TransformDialog: Confirmar Transformação
 CardDetail:
   UpgradeYes: Melhorada
   UpgradeNo: Base
   Illustrator: 'Artista:'
   SwitchCardStyle: Mudar estilo da carta
-  Sketch: Inicabado
+  Sketch: Incompleto
 History:
   Mana: Mana
-  Money: Dinheiro {0}
-  Exhibit: 'Exibições: {0}'
+  Exhibit: 'Exposições: {0}'
   Card: 'Cartas: {0}'
   StatsSegment: '{0}: {1}'
-  PlayedTime: Tempo Jogado
-  Puzzles: '{0} Enigma'
+  PlayedTime: 'Tempo Jogado: {0}'
+  Puzzles: '{0} Solicitações'
+  AutoSeed: Seed Aleatória
+  NotAutoSeed: Seed Específica
+  ReloadTimes: 'Reinícios usados: {0}'
 System:
   ReenterStation: Reiniciar Nível
   ResumeGame: Continuar Jogo
@@ -414,7 +483,7 @@ Map:
   Enemy: Inimigo
   EliteEnemy: Elite
   Supply: Apoio da Reisen
-  Gap: Fenda
+  Gap: Fronteira
   Shop: Loja da Takane
   Adventure: Evento
   Boss: Chefe
@@ -428,12 +497,12 @@ Reward:
   - Coletar Prêmios
   - Coletar Recompensas
   CardHeader: Escolha uma Carta
-  Card: Adicione uma carta à sua pilha.
-  Money: '{0} Dinheiro'
+  Card: Adicione uma carta ao baralho
+  Money: '{0} de Dinheiro'
   Skip: Pular Recompensas
   Abandon: Pular Carta
   AbandonMoney: Ganha  {0} <sprite="Gold" name="gold">
-  AbandonMaxHp: Ganha {0} Vida Máxima
+  AbandonMaxHp: Ganha {0} de Vida Máxima
 Tooltip:
   DifficultyLunatic:
     Name: 'Dificuldade: Lunático'
@@ -450,7 +519,7 @@ Tooltip:
     Description: Quando sua vida chega a 0, você |r:perde o jogo|.
   Money:
     Name: Dinheiro：{0}
-    Description: Pode ser usado para comprar na loja da Takane.
+    Description: Pode ser usado para comprar coisas na loja da Takane.
   FinalStage:
     Name: Ato Final
     Description: Quase no fim do jogo, vamos lá!
@@ -462,28 +531,29 @@ Tooltip:
       \ pode| alcançar o Ato Final."
     Name: 'Dificuldade: Fácil'
   DrawZone:
-    Description: "Durante a sua fase de compra, você compra {0} cartas da sua pilha\
-      \ de compra. |d:(A sua fase de compra acontece no início do seu turno, antes\
-      \ dos efeitos de início de turno)|\nSempre que a sua pilha de compra estiver\
-      \ vazia, as cartas na sua pilha de discartes são novamente baralhadas para a\
-      \ sua pilha de compra.\n\nClique para ver que cartas ainda estão na sua pilha\
-      \ de compra. |Isto não revela a ordem das cartas na sua pilha de compra.|"
+    Description: "Durante a sua fase de compra, você compra {0} cartas do baralho.\
+      \ |d:(A sua fase de compra acontece no início do seu turno, antes dos efeitos\
+      \ de início de turno)|\nSempre que o baralho estiver vazio, as cartas na sua\
+      \ pilha de descartes são novamente baralhadas para a sua pilha de compra.\n\n\
+      Clique para ver que cartas ainda estão na sua pilha de compra. |Isto não revela\
+      \ a ordem das cartas a serem compradas.|"
     Name: Pilha de Compra
   EndTurn:
-    Description: "Clique para terminar o seu turno.\n\nVocê descarta a sua mão |d:(sem\
-      \ ativar os seus efeitos de descarte)|, e depois cada inimigo atua consoante\
-      \ o seu |Intuito|.\nApós todos os inimigos terem atuado, começa um turno novo."
+    Description: "Clique para terminar o turno.\n\nVocê descarta a sua mão |d:(sem\
+      \ ativar os seus efeitos de descarte)|, e depois cada inimigo atua de acordo\
+      \ com o seu respectivo |Intuito|.\nApós todos os inimigos terem atuado, um novo\
+      \ turno começa."
     Name: Terminar Turno
   BattleMana:
     Description: "Mana que não tenha sido gasta aparece aqui.\nVocê precisa de mana\
       \ para jogar cartas e para pagar para custos |X|.\n\nClique num símbolo de mana\
       \ para o \"flutuar\", para que seja o primeiro a ser gasto ou para o usar para\
-      \ pagar um custo |X|.\nClique num símbolo de mana flutoado para o retornar à\
-      \ sua reserva de mana."
+      \ pagar um custo |X|.\nClique num símbolo de mana flutuando para o retornar\
+      \ à sua reserva de mana."
     Name: Reserva de Mana
-  UsTitle: '{1}'
+  UsTitle: '{0} "{1}"'
   DetailedHint:
-    Description: "Mostra todas as dicas do jogo.\nÉ a minha primeira vez a jogar um\
+    Description: "Mostra todas as dicas do jogo.\nÉ a minha primeira vez jogando um\
       \ jogo de deck-building."
     Name: Dicas Detalhadas
   DontShowHint:
@@ -496,19 +566,19 @@ Tooltip:
     Name: 'Dificuldade: Difícil'
     Description: Inimigos possuem mais vida e causam mais dano.
   DiscardZone:
-    Name: Pilha de Descarte
-    Description: "Sempre que voçe descarta uma carta, ela vem para aqui.\nNo fim do\
-      \ seu turno, todas as cartas que sobrarem na sua mão também são descartadas\
+    Name: Descarte
+    Description: "Sempre que você descarta uma carta, ela vai para a pilha de descarte.\n\
+      No fim do seu turno, todas as cartas que sobrarem na sua mão também são descartadas\
       \ |d:(sem ativar os seus efeitos de descarte)|.\n\nClique para ver as cartas\
       \ que estão na sua pilha de descarte."
   ExileZone:
     Name: Exílio
-    Description: "Cartas |Exiladas| vêm para aqui.\n\nClique para ver as cartas que\
-      \ foram |Exiladas| neste combate."
+    Description: "Cartas |Exiladas| são enviadas para esta pilha.\n\nClique para ver\
+      \ as cartas que foram |Exiladas| neste combate."
   BaseMana:
     Name: Base de Mana
-    Description: "No inicio de cada turno, você obtem mana igual à mana presente na\
-      \ sua |base de mana|.\nA sua |base de mana| pode aumentar adquirindo |Exibições\
+    Description: "No inicio de cada turno, você obtém mana igual à mana presente na\
+      \ sua |base de mana|.\nA sua |base de mana| pode aumentar adquirindo |Exposições\
       \ Brilhantes|.\n\nA sua |base de mana| também afeta os tipos de cartas que você\
       \ pode encontrar."
   GameSeed:
@@ -516,7 +586,7 @@ Tooltip:
     Description: "Cada partida gera uma Seed aleatória. Duas partidas com a mesma\
       \ Seed serão idênticas.\n\nClique para copiar a Seed para a sua área de transferência."
   EntityTitle:
-    Neutral: Neutra
+    Neutral: Neutro
     White: Branca
     Blue: Azul
     Black: Preta
@@ -524,17 +594,18 @@ Tooltip:
     Green: Verde
     Colorless: Incolor
     MultiColor: Multicolorida
+    Character: Único
   BriefHint:
     Name: Dicas Breves
-    Description: "Apenas dicas parciais serão mostradas.\nJá joguei jogos parecidos,\
-      \ como Slay the Spire."
+    Description: "Apenas dicas relevantes para mecânicas exclusivas deste jogo serão\
+      \ exibidas.\nJá joguei jogos parecidos, como Slay the Spire."
 Gap:
   Headers:
   - O que devo fazer agora~
   - Tão cansada...…
   HeaderInitial: Hora de fazer uma pausa~
 GameResult:
-  NormalEnd: Mas o Ramo de Jóias continua desaparecido
+  NormalEnd: Mas o Ramo de Joias continua desaparecido
   BadEnd: Vamos voltar no tempo e tentar novamente...
   UnlockHint: Exposições e cartas recém desbloqueadas irão aparecer em jogos futuros.
   Score: Pontuação
@@ -543,9 +614,9 @@ GameResult:
   Lose: Fracasso
   ClickToOpen: Clique para Abrir
   ClickToFold: Clique para Recolher
-  TrueEndFail: O verdadeiro culpado foi encontrado, porém o Ramo com Jóias do Hourai
+  TrueEndFail: O verdadeiro culpado foi encontrado, porém o Ramo com Joias do Hourai
     não foi recuperado.
-  TrueEnd: Resolva o incidente perfeitamente.
+  TrueEnd: incidente resolvido perfeitamente.
   FailReason: 'Motivo do Fracasso:'
   Deprecated: ??? (Desatualizado)
   Abandon: Abandonar
@@ -565,78 +636,80 @@ Rarity:
 CardType:
   Attack: Ataque
   Defense: Defesa
-  Skill: Skill
-  Ability: Habilidade
+  Skill: Habilidade
+  Ability: Talento
   Tool: Ferramenta
   Status: Status
   Misfortune: Infortúnio
+  Friend: Companheiro
 StatusEffectType:
   Positive: Buff
   Negative: Debuff
   Special: Especial
 BattleHint:
-  Intro: "Sejam bem-vindos à Exposição da Capital Lunar! Faça o seu melhor para achar\
+  Intro: "Sejam bem-vindos à Exibição da Capital Lunar! Faça o seu melhor para achar\
     \ o ramo perdido das lendas!\nSe já jogou um jogo de deck-building antes, você\
     \ pode escolher |Dicas Breve| para ver a parte especial do jogo.\nAs dicas de\
     \ jogo seguintes também seguirão esta preferência. Você pode ajustar as dicas\
-    \ de jogo no ecrã de configurações a qualquer altura."
-  Mana: "Clique com o botão direito na carta para uma vista detalhada. (Isto também\
-    \ funciona com a maioria dos ecrãs do jogo.)\nJogar cartas requer gastar mana.\
-    \ O custo de mana da carta é mostreado no canto superior direito.\nExistem 7 tipos\
-    \ de base de mana: mana colorida <sprite=\"ManaSprite\" name=\"W\"><sprite=\"\
-    ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\"\
-    \ name=\"R\"><sprite=\"ManaSprite\" name=\"G\">, mana incolor <sprite=\"ManaSprite\"\
-    \ name=\"C\"> e <sprite=\"ManaSprite\" name=\"P\"> que pode ser usado para pagar\
-    \ qualquer custo de mana.\nCustos genéricos como <sprite=\"ManaSprite\" name=\"\
-    2\"> podem ser pagos com 2 manas quaisqueres."
-  UltimateSkill: "Use o seu spell card para alterar o rumo do combate!\nUsar um spell\
-    \ gasta um nível inteiro de poder. Inimigos derrotados largam <sprite=\"Point\"\
-    \ name=\"Power\">, que recupera poder necessário para usar spells.\nSpells só\
-    \ podem ser usados uma vez por turno."
+    \ de jogo no painel de configurações a qualquer momento."
+  Mana: "Clique com o botão direito na carta para ver detalhes. (Isto também funciona\
+    \ com a maioria dos painéis do jogo.)\nJogar cartas custa uma quantidade de mana.\
+    \ O custo de mana da carta é mostrado no canto superior direito.\nExistem 7 tipos\
+    \ de mana: mana colorida <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\"\
+    \ name=\"U\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"\
+    R\"><sprite=\"ManaSprite\" name=\"G\">, mana incolor <sprite=\"ManaSprite\" name=\"\
+    C\"> e <sprite=\"ManaSprite\" name=\"P\"> que podem ser usadas para pagar qualquer\
+    \ custo de mana.\nCustos genéricos como <sprite=\"ManaSprite\" name=\"2\"> podem\
+    \ ser pagos com 2 manas de qualquer cor."
+  UltimateSkill: "Use o seu spellcard para alterar o rumo do combate!\nUsar um spellcard\
+    \ gasta um nível inteiro de poder. Inimigos derrotados te darão <sprite=\"Point\"\
+    \ name=\"Power\">, que recupera poder necessário para usar spellcards.\nSpellcards\
+    \ só podem ser usados uma vez por turno."
   Detailed: Mostrar dicas detalhadas
   Brief: Mostrar dicas breves
   DontShow: Não mostrar dicas
-  Prev: Atrás
-  Next: Próx.
-  BasicBattle: "Jogue cartas da mão para expelir o inimigo!\nCartas jogadas de sua\
-    \ maõ são movidas para a pilha de descarters. No fim do turno do jogador, as cartas\
+  Prev: Anterior
+  Next: Seguinte
+  BasicBattle: "Jogue cartas da mão para derrotar o inimigo!\nCartas jogadas da sua\
+    \ mão são movidas para a pilha de descarte. No fim do turno do jogador, as cartas\
     \ que restarem na sua mão também serão movidas para a pilha de descartes.\nNo\
     \ início do turno do jogador, um novo conjunto de cartas é comprado."
-  ManaPanel: "A barra de mana mostra a mana disponivel para o resto do turno atual.\n\
+  ManaPanel: "O painel de mana mostra a mana disponível para o resto do turno atual.\n\
     Clique com o botão esquerdo em qualquer mana para a mover para a zona pendente.\
     \ A mana na zona pendente é gasta primeiro.\nClique com o botão direito em qualquer\
     \ mana para mover toda a mana dessa cor para a zona pendente.\nA mana é restaurada\
     \ no início do turno do jogador."
-  BlockShield: "Antes de sofrer dano, jogue uma carta de defesa para ganhar |Proteção|\
-    \ e |s:Barreira|.\n|Proteção| e |s:Barreira| reduzem o dano que vai ser provocado.\n\
-    |Proteção| desaparece no início do turno da personagem, mas |s:Barreira| não."
+  BlockShield: "Antes de sofrer dano, jogue uma carta de defesa para ganhar |Bloqueio|\
+    \ e |s:Barreira|.\n|Bloqueio| e |s:Barreira| reduzem o dano que vai ser provocado\
+    \ pelo inimigo.\n|Bloqueio| desaparece no início do turno da personagem, mas a\
+    \ |s:Barreira| não."
   Intention: "O intuito do inimigo é mostrado por cima dele.\nInimigos podem ter várias\
-    \ intenções, como atacar, defender, aplicar buffs e debuffs, ou usar spells."
+    \ intenções, como atacar, defender, aplicar buffs e debuffs, ou usar spellcards."
 MessageDialog:
   ResetKeyBindingsWarning: Confirmar Redefinição de Mapeamento de Controles
   GameRunSaveDiscarded: Visto que o jogo foi atualizado, a partida mais recente foi
     descartada.
   EarlyAccess: "|Touhou: Lost Branch of Legend| é um jogo em |d: Acesso Antecipado|.\n\
-    Tudo poderá está sujeito a alterações.\nDe momento, estamos a trabalhar na |b:Cirno|\
-    \ e em cartas neutras verdes.\nDepois disso iremos trabalhar na |g:Koishi| e no\
-    \ Modo História.\n\nSe encontrar bugs durante o jogo, pode entrar em contato connosco\
-    \ na nossa comunidade Steam ou no nosso servidor de Discord."
+    Tudo está sujeito a alterações futuras.\nDe momento, estamos trabalhando na personagem\
+    \ |b:Cirno| e em cartas neutras verdes.\nDepois disso iremos trabalhar na personagem\
+    \ |g:Koishi| e no Modo História.\n\nSe encontrar bugs durante o jogo, entre em\
+    \ contato conosco na nossa comunidade Steam ou no nosso servidor do Discord."
   GameRunSaveDiscardedSubText: O seu perfil de jogador não será afetado.
   GameAbandonWarning: Abandonar a partida atual?
   ReturnToMainMenu: Retornar ao menu principal?
   QuitGame: Sair do jogo?
-  UnsavedWarning: O seu progresso desde o último ponto de gravação será perdido.
+  UnsavedWarning: Seu progresso não salvo será perdido.
   XCostEmptyUsageWarning: Usar {0} sem especificar o custo?
-  XCostEmptyUsageTips: Você pode escolher que mana usar para cartas de custo X na
+  XCostEmptyUsageTips: Você pode escolher quais mana usar para cartas de custo X na
     barra de mana no canto inferior esquerdo.
   DontShowHintWarning: Desativar todas as dicas?
   ResetHintWarning: Confirmar Redefinição de Dicas
   CloseBattleHint: Fechar Confirmação de Dica de Combate
-  SkipDialog: Saltar Diálogo?
+  SkipDialog: Pular Diálogo?
   InvalidProfileName: Nome de Perfil Inválido
-  CannotStartGameRunWithoutProfile: 'Não é Possível Começar o Jogo: Partida Sem Perfil
-    de Jogador'
+  CannotStartGameRunWithoutProfile: 'Não é Possível Começar o Jogo: Perfil não encontrado'
   CannotRestoreEndedGameRun: Não é Possível Restaurar Partida Terminada
-  CorruptedSaveData: Dados de gravação corrompidos
+  CorruptedSaveData: Dados corrompidos
   CorruptedGameRunSaveData: Partida corrompida
   CannotReenterStation: Impossível entrar no nível
+  AlreadyInGameRun: Já está em uma partida

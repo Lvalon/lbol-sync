@@ -10,21 +10,21 @@ ManaColor:
     \ combinar los personajes de Touhou con un sistema de maná coloreado como el que\
     \ se encuentra en Magic.\nHay 7 tipos de maná diferentes en el juego.\n5 normales\
     \ de color simple: blanco, azul, negro, rojo y verde, maná incoloro que no tiene\
-    \ color y maná filosofal que tiene todos los colores. Los costes de maná genéricos\
+    \ color y maná filosofal que tiene todos los colores. Los costes de maná incoloros\
     \ se pueden pagar con cualquier color y se representan con un número.\nLos costos\
-    \ de algunas cartas requieren maná de un solo color, específicamente.\nEs importante\
-    \ mencionar que el Mana Filosofal, al ser todos los colores a la vez, puede ser\
-    \ más poderosa que las multicolores del Magic. Por ejemplo, si el jugador tiene\
-    \ la exhibición |Peonía de Piedra| que requiere gastar maná rojo y |Cubo de Hielo|\
-    \ que requiere que se gastes maná azul, un solo maná de filosofal gastado se aplicará\
-    \ para ambos efectos."
+    \ de algunas cartas requieren maná de un solo color, específicamente, como la\
+    \ carta \"Mundo Purgado\".\nEs importante mencionar que el Mana Filosofal, al\
+    \ ser todos los colores a la vez, puede ser más poderosa que las multicolores\
+    \ del Magic. Por ejemplo, si el jugador tiene la exhibición |Peonía de Piedra|\
+    \ que requiere gastar maná rojo y |Cubo de Hielo| que requiere que se gastes maná\
+    \ azul, un solo maná de filosofal gastado se aplicará para ambos efectos."
 CardPool:
   Description: "Solo puede encontrar cartas especificas en las recompensas de cartas\
     \ si cumplen con los siguientes criterios:\n1: El costo de maná de la carta se\
     \ puede pagar por completo usando maná en la base de maná.\n2: Si es una carta\
     \ Única, solo se puede encontrar si juegas como ese personaje o si tienes una\
     \ de sus Exhibiciones Brillantes.\n3: Cada uno de los colores de esa carta está\
-    \ presente en tu base de maná. El maná cromático no cuenta para esta regla.\n\n\
+    \ presente en tu base de maná. El maná Filosofal no cuenta para esta regla.\n\n\
     Como ejemplo, supongamos que juegas como Reimu y tienes el Grimorio Oscuro, la\
     \ Piedra Filosofal y el Mazo Milagroso. (Cambiaste tu Exhibición inicial a Eirin...)\n\
     La base de maná contendrá <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\"\
@@ -70,7 +70,6 @@ DamageType:
     \ reduce con Bloqueo y Barrera. La animación visual suele ser un proyectil o un\
     \ láser.\n\"Daño directo\" y \"Pérdida de vida\" son efectos que no interactúan\
     \ con la mayoría de las palabras clave; el \"Daño directo\" también se reduce\
-    \ con Bloqueo y Barrera, pero no lo es la pérdida de vida.\nSería engorroso enumerar\
-    \ uno por uno los dos primeros tipos de daño, por lo que el texto no hará una\
-    \ distinción; básicamente, cualquier daño que no sea por ataques es \"Daño Directo\"\
-    ."
+    \ con Bloqueo y Barrera, pero no es la vida pérdida.\nSería confuso enumerar uno\
+    \ por uno los dos primeros tipos de daño, por lo que el texto no hará una distinción;\
+    \ básicamente, cualquier daño que no sea por ataques es \"Daño Directo\"."

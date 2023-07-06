@@ -45,6 +45,7 @@ public sealed class TempSpiritNegative : StatusEffect, IOpposing<TempSpirit>
 					{
 						args.Shield = Math.Max(args.Shield - (float)Level, 0f);
 					}
+					args.AddModifier(this);
 				}
 			}
 		});
@@ -60,6 +61,7 @@ public sealed class TempSpiritNegative : StatusEffect, IOpposing<TempSpirit>
 				{
 					args.Shield = Math.Max(args.Shield - (float)Level, 0f);
 				}
+				args.AddModifier(this);
 			}
 		});
 	}

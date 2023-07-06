@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
+using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
@@ -30,6 +31,7 @@ public sealed class BaitianCard : Card
 		if (card != null)
 		{
 			yield return new MoveCardToDrawZoneAction(card, DrawZoneTarget.Top);
+			card.DecreaseTurnCost(ManaGroup.FromComponents(card.Cost.EnumerateComponents().SampleManyOrAll(1, BattleRng)));
 		}
 	}
 }

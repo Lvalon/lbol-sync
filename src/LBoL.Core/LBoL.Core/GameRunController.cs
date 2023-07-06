@@ -118,9 +118,11 @@ public sealed class GameRunController
 
 	public RandomGen DebutRng { get; private set; }
 
-	public RandomGen FinalBossRng { get; private set; }
+	public ulong FinalBossSeed { get; private set; }
 
 	public ulong UISeed { get; private set; }
+
+	public int CardValidDebugLevel { get; private set; }
 
 	public Yarn.Library DialogLibrary { get; }
 
@@ -141,6 +143,12 @@ public sealed class GameRunController
 	public int Money { get; private set; }
 
 	public int TotalMoney { get; private set; }
+
+	public int UltimateUseCount { get; set; }
+
+	public int ReloadTimes { get; private set; }
+
+	public bool ShowRandomResult { get; private set; }
 
 	public BattleController Battle { get; private set; }
 
@@ -182,6 +190,8 @@ public sealed class GameRunController
 
 	public int WanbaochuiFlag { get; set; }
 
+	public int YichuiPiaoFlag { get; set; }
+
 	public int AllCharacterCardsFlag { get; set; }
 
 	public int LootCardCommonDupeCount { get; set; }
@@ -219,6 +229,10 @@ public sealed class GameRunController
 	public int BasicAttackCardExtraDamage2 { get; set; }
 
 	public int FinalBossInitialDamage { get; set; }
+
+	public Exhibit ExtraExhibitReward { get; set; }
+
+	public int ExtraLoyalty { get; set; }
 
 	public HashSet<GameEntity> TrueEndingBlockers { get; } = new HashSet<GameEntity>();
 
@@ -331,6 +345,7 @@ public sealed class GameRunController
 		PlayerUnit player = startupParameters.Player;
 		Exhibit initExhibit = startupParameters.InitExhibit;
 		Mode = startupParameters.Mode;
+		ShowRandomResult = startupParameters.ShowRandomResult;
 		Difficulty = startupParameters.Difficulty;
 		Puzzles = startupParameters.Puzzles;
 		_stages = new List<Stage>(startupParameters.Stages);
@@ -379,7 +394,7 @@ public sealed class GameRunController
 		EnemyMoveRng = new RandomGen(RootRng.NextULong());
 		EnemyBattleRng = new RandomGen(RootRng.NextULong());
 		DebutRng = new RandomGen(RootRng.NextULong());
-		FinalBossRng = new RandomGen(RootRng.NextULong());
+		FinalBossSeed = RootRng.NextULong();
 		UISeed = RootRng.NextULong();
 		RandomGen randomGen = new RandomGen(InitBossSeed);
 		foreach (Stage stage2 in _stages)
@@ -392,6 +407,7 @@ public sealed class GameRunController
 		}
 		Player = player;
 		PlayerType = startupParameters.PlayerType;
+		player.Us.GameRun = this;
 		_baseDeck = new List<Card>(startupParameters.Deck);
 		foreach (Card item5 in _baseDeck)
 		{
@@ -588,6 +604,7 @@ public sealed class GameRunController
 		default:
 			throw new ArgumentOutOfRangeException();
 		case CardType.Unknown:
+		case CardType.Friend:
 		case CardType.Tool:
 		case CardType.Status:
 		case CardType.Misfortune:
@@ -874,7 +891,7 @@ public sealed class GameRunController
 		{
 			uniqueRandomPool.Add(item);
 		}
-		return uniqueRandomPool.SampleMany(StationRng, 2).Select(Library.CreateEnemyUnit).ToArray();
+		return uniqueRandomPool.SampleMany(StationRng, 3).Select(Library.CreateEnemyUnit).ToArray();
 	}
 
 	internal Exhibit RollNormalExhibit(RandomGen rng, ExhibitWeightTable weightTable, Func<Exhibit> fallback, [MaybeNull] Predicate<ExhibitConfig> filter = null)
@@ -1097,7 +1114,7 @@ public sealed class GameRunController
 		{
 			Type item = item4.Item1;
 			CardConfig item2 = item4.Item2;
-			if (!item2.IsPooled || item2.DebugLevel > 0 || (filter != null && !filter(item2)))
+			if (!item2.IsPooled || item2.DebugLevel > CardValidDebugLevel || (filter != null && !filter(item2)))
 			{
 				continue;
 			}
@@ -1144,7 +1161,7 @@ public sealed class GameRunController
 		List<Card> cards = new List<Card>();
 		if (count > 0)
 		{
-			Card[] collection = RollCards(CardRng, playerWeightTable, 1, BaseMana, RewardAndShopCardColorLimitFlag == 0);
+			Card[] collection = RollCards(CardRng, playerWeightTable, 1, BaseMana, RewardAndShopCardColorLimitFlag == 0, applyFactors: true);
 			cards.AddRange(collection);
 		}
 		if (count > 1)
@@ -1162,7 +1179,7 @@ public sealed class GameRunController
 			{
 				neutralWeightTable = ModifyRare(neutralWeightTable, 0f);
 			}
-			Card[] collection3 = RollCards(CardRng, neutralWeightTable, 1, BaseMana, RewardAndShopCardColorLimitFlag == 0);
+			Card[] collection3 = RollCards(CardRng, neutralWeightTable, 1, BaseMana, RewardAndShopCardColorLimitFlag == 0, applyFactors: true);
 			cards.AddRange(collection3);
 		}
 		if (count > 3)
@@ -1204,51 +1221,9 @@ public sealed class GameRunController
 		}
 	}
 
-	internal Card[] GetShopCards(CardWeightTable atkWeightTable, CardWeightTable defWeightTable, CardWeightTable sklWeightTable, CardWeightTable ablWeightTable, int count)
+	internal Card[] GetShopCards(int count, CardWeightTable weightTable, List<string> exclude = null)
 	{
-		List<Card> list = new List<Card>();
-		for (int i = 1; i < count / 2 + 1; i++)
-		{
-			switch (i % 4)
-			{
-			case 1:
-			{
-				Card[] collection4 = RollCards(ShopRng, atkWeightTable, 2, BaseMana, RewardAndShopCardColorLimitFlag == 0);
-				list.AddRange(collection4);
-				break;
-			}
-			case 2:
-			{
-				Card[] collection3 = RollCards(ShopRng, defWeightTable, 2, BaseMana, RewardAndShopCardColorLimitFlag == 0);
-				list.AddRange(collection3);
-				break;
-			}
-			case 3:
-			{
-				Card[] collection2 = RollCards(ShopRng, sklWeightTable, 2, BaseMana, RewardAndShopCardColorLimitFlag == 0);
-				list.AddRange(collection2);
-				break;
-			}
-			case 0:
-			{
-				Card[] collection = RollCards(ShopRng, ablWeightTable, 2, BaseMana, RewardAndShopCardColorLimitFlag == 0);
-				list.AddRange(collection);
-				break;
-			}
-			default:
-				throw new ArgumentException();
-			}
-		}
-		foreach (Card item in list)
-		{
-			UpgradeNewDeckCardOnFlags(item);
-		}
-		return list.ToArray();
-	}
-
-	internal Card[] GetShopToolCards(CardWeightTable weightTable, int count)
-	{
-		Card[] array = RollCards(ShopRng, weightTable, count, BaseMana, RewardAndShopCardColorLimitFlag == 0);
+		Card[] array = RollCards(ShopRng, weightTable, count, BaseMana, RewardAndShopCardColorLimitFlag == 0, applyFactors: true, ensureCount: false, (CardConfig config) => exclude == null || !exclude.Contains(config.Id));
 		Card[] array2 = array;
 		foreach (Card card in array2)
 		{
@@ -1257,7 +1232,12 @@ public sealed class GameRunController
 		return array;
 	}
 
-	public Card[] RollCards(RandomGen rng, CardWeightTable weightTable, int count, ManaGroup? manaLimit, bool colorLimit, bool applyFactors = true, bool ensureCount = false, [MaybeNull] Predicate<CardConfig> filter = null)
+	internal int CountValidShopCards(CardWeightTable weightTable)
+	{
+		return CreateValidCardsPool(weightTable, BaseMana, RewardAndShopCardColorLimitFlag == 0, applyFactors: false).Count();
+	}
+
+	public Card[] RollCards(RandomGen rng, CardWeightTable weightTable, int count, ManaGroup? manaLimit, bool colorLimit, bool applyFactors = false, bool ensureCount = false, [MaybeNull] Predicate<CardConfig> filter = null)
 	{
 		Card[] array = CreateValidCardsPool(weightTable, manaLimit, colorLimit, applyFactors, filter).SampleMany(rng, count, ensureCount).Select(Library.CreateCard).ToArray();
 		Card[] array2 = array;
@@ -1268,17 +1248,30 @@ public sealed class GameRunController
 		return array;
 	}
 
-	public Card[] RollCards(RandomGen rng, CardWeightTable weightTable, int count, bool applyFactors = true, [MaybeNull] Predicate<CardConfig> filter = null)
+	public Card[] RollCards(RandomGen rng, CardWeightTable weightTable, int count, bool applyFactors = false, [MaybeNull] Predicate<CardConfig> filter = null)
 	{
 		return RollCards(rng, weightTable, count, BaseMana, RewardAndShopCardColorLimitFlag == 0, applyFactors, ensureCount: false, filter);
 	}
 
-	public Card RollCard(RandomGen rng, CardWeightTable weightTable, bool applyFactors = true, [MaybeNull] Predicate<CardConfig> filter = null)
+	public Card RollCard(RandomGen rng, CardWeightTable weightTable, bool applyFactors = false, [MaybeNull] Predicate<CardConfig> filter = null)
 	{
-		return RollCards(rng, weightTable, 1, applyFactors, filter)[0];
+		return RollCards(rng, weightTable, 1, applyFactors, filter).FirstOrDefault();
 	}
 
-	public Card[] RollCardsWithoutManaLimit(RandomGen rng, CardWeightTable weightTable, int count, bool applyFactors = true, [MaybeNull] Predicate<CardConfig> filter = null)
+	public Card RollTransformCard(RandomGen rng, CardWeightTable weightTable, bool applyFactors = false, [MaybeNull] Predicate<CardConfig> filter = null)
+	{
+		List<string> deck = new List<string>();
+		foreach (Card item in BaseDeck)
+		{
+			if (!deck.Contains(item.Id))
+			{
+				deck.Add(item.Id);
+			}
+		}
+		return RollCard(rng, weightTable, applyFactors, (CardConfig config) => !deck.Contains(config.Id) && filter != null && filter(config)) ?? RollCard(rng, weightTable, applyFactors, filter);
+	}
+
+	public Card[] RollCardsWithoutManaLimit(RandomGen rng, CardWeightTable weightTable, int count, bool applyFactors = false, [MaybeNull] Predicate<CardConfig> filter = null)
 	{
 		return RollCards(rng, weightTable, count, null, colorLimit: false, applyFactors, ensureCount: false, filter);
 	}
@@ -1299,29 +1292,6 @@ public sealed class GameRunController
 			return null;
 		}
 		return TypeFactory<Card>.CreateInstance(list.Sample(rng));
-	}
-
-	public IEnumerable<Card> GetRandomAutoExileCard(RandomGen rng, int amount = 1, bool onlyCommon = true)
-	{
-		List<Type> list = new List<Type>();
-		foreach (var (item, cardConfig) in Library.EnumerateCardTypes())
-		{
-			if (cardConfig.Keywords.HasFlag(Keyword.AutoExile) && (!onlyCommon || cardConfig.Rarity == Rarity.Common))
-			{
-				list.Add(item);
-			}
-		}
-		if (list.Count == 0)
-		{
-			Debug.Log("No auto exile card in library found");
-			yield break;
-		}
-		Type[] array = list.SampleManyOrAll(amount, rng);
-		Type[] array2 = array;
-		foreach (Type type in array2)
-		{
-			yield return TypeFactory<Card>.CreateInstance(type);
-		}
 	}
 
 	public void GainMaxHp(int amount, bool triggerVisual = true, bool stats = true)
@@ -1652,7 +1622,7 @@ public sealed class GameRunController
 		RemoveDeckCards(new Card[1] { card });
 	}
 
-	public void RemoveDeckCards(IEnumerable<Card> cards, bool triggerVisual = false)
+	public void RemoveDeckCards(IEnumerable<Card> cards, bool triggerVisual = true)
 	{
 		Card[] array = cards.ToArray();
 		Card[] array2 = array;
@@ -1683,7 +1653,7 @@ public sealed class GameRunController
 
 	public void RemoveGamerunInitialCards()
 	{
-		RemoveDeckCards(_baseDeck.Where((Card card) => card.IsGamerunInitial));
+		RemoveDeckCards(_baseDeck.Where((Card card) => card.IsGamerunInitial), triggerVisual: false);
 	}
 
 	public void UpgradeDeckCard(Card card, bool triggerVisual = false)
@@ -1726,7 +1696,7 @@ public sealed class GameRunController
 		List<Card> list = new List<Card>();
 		foreach (Card item in _baseDeck)
 		{
-			if (item.IsUpgraded || !item.CanUpgrade)
+			if (!item.CanUpgradeAndPositive)
 			{
 				continue;
 			}
@@ -1758,10 +1728,10 @@ public sealed class GameRunController
 			throw new ArgumentException("Cannot add duplicated Exhibit.", "exhibit");
 		}
 		exhibit.GameRun = this;
+		ExhibitRecord.Add(exhibit.Id);
 		yield return VisualTrigger?.OnGainExhibit(exhibit, triggerVisual, exhibitSource);
 		yield return exhibit.TriggerGain(Player);
 		Player.AddExhibit(exhibit);
-		ExhibitRecord.Add(exhibit.Id);
 		ExhibitRevealed?.Invoke(exhibit);
 	}
 
@@ -1992,10 +1962,15 @@ public sealed class GameRunController
 			Cards = _baseDeck.Select((Card c) => new CardRecordSaveData
 			{
 				Id = c.Id,
-				Upgraded = c.IsUpgraded
+				Upgraded = c.IsUpgraded,
+				UpgradeCounter = c.UpgradeCounter
 			}).ToArray(),
 			Exhibits = ExhibitRecord.ToArray(),
-			JadeBoxes = _jadeBoxes.Select((JadeBox j) => j.Id).ToArray()
+			JadeBoxes = _jadeBoxes.Select((JadeBox j) => j.Id).ToArray(),
+			IsAutoSeed = IsAutoSeed,
+			ShowRandomResult = ShowRandomResult,
+			ReloadTimes = ReloadTimes,
+			GameVersion = VersionInfo.Current.Version
 		};
 	}
 
@@ -2025,11 +2000,14 @@ public sealed class GameRunController
 			EnemyMoveRng = EnemyMoveRng.State,
 			EnemyBattleRng = EnemyBattleRng.State,
 			DebutRng = DebutRng.State,
-			FinalBossRng = FinalBossRng.State,
+			FinalBossSeed = FinalBossSeed,
 			UISeed = UISeed,
 			HasClearBonus = HasClearBonus,
 			UnlockLevel = UnlockLevel,
-			FinalBossInitialDamage = FinalBossInitialDamage
+			FinalBossInitialDamage = FinalBossInitialDamage,
+			ExtraExhibitReward = ExtraExhibitReward?.Id,
+			ReloadTimes = ReloadTimes,
+			ShowRandomResult = ShowRandomResult
 		};
 		foreach (Stage stage in _stages)
 		{
@@ -2087,6 +2065,7 @@ public sealed class GameRunController
 		gameRunSaveData.Money = Money;
 		gameRunSaveData.TotalMoney = TotalMoney;
 		gameRunSaveData.ShopRemoveCardCounter = ShopRemoveCardCounter;
+		gameRunSaveData.UltimateUseCount = UltimateUseCount;
 		foreach (Exhibit exhibit in Player.Exhibits)
 		{
 			gameRunSaveData.Exhibits.Add(new ExhibitSaveData
@@ -2121,8 +2100,12 @@ public sealed class GameRunController
 		return gameRunSaveData;
 	}
 
-	public static GameRunController Restore(GameRunSaveData data)
+	public static GameRunController Restore(GameRunSaveData data, bool plusOne = true)
 	{
+		if (plusOne)
+		{
+			data.ReloadTimes++;
+		}
 		GameRunController gameRunController = new GameRunController
 		{
 			Status = data.Status,
@@ -2147,11 +2130,14 @@ public sealed class GameRunController
 			EnemyMoveRng = RandomGen.FromState(data.EnemyMoveRng),
 			EnemyBattleRng = RandomGen.FromState(data.EnemyBattleRng),
 			DebutRng = RandomGen.FromState(data.DebutRng),
-			FinalBossRng = RandomGen.FromState(data.FinalBossRng),
+			FinalBossSeed = data.FinalBossSeed,
 			UISeed = data.UISeed,
 			HasClearBonus = data.HasClearBonus,
 			UnlockLevel = data.UnlockLevel,
-			FinalBossInitialDamage = data.FinalBossInitialDamage
+			FinalBossInitialDamage = data.FinalBossInitialDamage,
+			ExtraExhibitReward = ((data.ExtraExhibitReward != null) ? Library.TryCreateExhibit(data.ExtraExhibitReward) : null),
+			ReloadTimes = data.ReloadTimes,
+			ShowRandomResult = data.ShowRandomResult
 		};
 		gameRunController._stages = new List<Stage>();
 		foreach (StageSaveData stage5 in data.Stages)
@@ -2218,6 +2204,7 @@ public sealed class GameRunController
 		playerUnit.SetMaxHp(data.Player.Hp, data.Player.MaxHp);
 		playerUnit.Power = data.Player.Power;
 		gameRunController.Player = playerUnit;
+		gameRunController.Player.Us.GameRun = gameRunController;
 		gameRunController.PlayerType = data.PlayerType;
 		gameRunController.BaseMana = ManaGroup.Parse(data.Mana);
 		gameRunController._baseDeck = new List<Card>();
@@ -2238,6 +2225,7 @@ public sealed class GameRunController
 		gameRunController.Money = data.Money;
 		gameRunController.TotalMoney = data.TotalMoney;
 		gameRunController.ShopRemoveCardCounter = data.ShopRemoveCardCounter;
+		gameRunController.UltimateUseCount = data.UltimateUseCount;
 		gameRunController._cardRareWeightFactor = data.CardRareWeightFactor;
 		gameRunController._cardRewardWeightFactors = new Dictionary<string, float>();
 		foreach (CardWeightFactorSaveData cardRewardWeightFactor in data.CardRewardWeightFactors)

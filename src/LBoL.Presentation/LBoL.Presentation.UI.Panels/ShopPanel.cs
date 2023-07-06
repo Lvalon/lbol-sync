@@ -498,7 +498,7 @@ public class ShopPanel : UiPanel<ShopStation>
 			Description = "Cards.RemoveTips".Localize(),
 			Cards = GameRun.BaseDeckWithOutUnremovable.ToList(),
 			CanCancel = true,
-			ShowType = ShowCardsType.Delete
+			ShowType = ShowCardsType.Remove
 		});
 		if (!panel.IsCanceled)
 		{

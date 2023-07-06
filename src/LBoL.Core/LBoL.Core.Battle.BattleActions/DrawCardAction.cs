@@ -27,7 +27,7 @@ public sealed class DrawCardAction : EventBattleAction<CardEventArgs>
 				{
 					yield return CreatePhase("AutoExile", () =>
 					{
-						Battle.React(new ExileCardAction(firstAutoExile), Args.Card, ActionCause.Card);
+						Battle.React(new ExileCardAction(firstAutoExile), Args.Card, ActionCause.AutoExile);
 					});
 				}
 			}
@@ -53,7 +53,7 @@ public sealed class DrawCardAction : EventBattleAction<CardEventArgs>
 				{
 					yield return CreatePhase("AutoExile", () =>
 					{
-						Battle.React(new ExileCardAction(firstAutoExile2), Args.Card, ActionCause.Card);
+						Battle.React(new ExileCardAction(firstAutoExile2), Args.Card, ActionCause.AutoExile);
 					});
 				}
 				else

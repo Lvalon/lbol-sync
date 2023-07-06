@@ -12,17 +12,20 @@ namespace LBoL.EntityLib.UltimateSkills;
 public sealed class CirnoUltG : UltimateSkill
 {
 	[UsedImplicitly]
-	public ManaGroup Mana => ManaGroup.Blues(1) + ManaGroup.Greens(2) + ManaGroup.Philosophies(1);
+	public ManaGroup GainMana => ManaGroup.Philosophies((GameRun == null) ? 1 : (GameRun.UltimateUseCount + 1));
+
+	[UsedImplicitly]
+	public ManaGroup Mana => ManaGroup.Philosophies(1);
 
 	public CirnoUltG()
 	{
 		TargetType = TargetType.AllEnemies;
-		GunName = "FrozenOrb";
+		GunName = "冰晶绽放";
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector)
 	{
 		yield return new DamageAction(Owner, selector.GetEnemies(Battle), Damage, GunName);
-		yield return new GainManaAction(Mana);
+		yield return new GainManaAction(GainMana);
 	}
 }

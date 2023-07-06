@@ -13,7 +13,6 @@ using LBoL.Presentation.UI.Widgets;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.UI.Extensions;
 
 namespace LBoL.Presentation.UI.Panels;
 
@@ -21,7 +20,7 @@ public class CardUi : MonoBehaviour
 {
 	private readonly WeakReference<BattleController> _battle = new WeakReference<BattleController>(null);
 
-	private readonly List<HandCard> _handWidgets = new List<HandCard>();
+	private List<HandCard> _handWidgets = new List<HandCard>();
 
 	private readonly List<HandCard> _pendingUseWidgets = new List<HandCard>();
 
@@ -77,6 +76,9 @@ public class CardUi : MonoBehaviour
 
 	[SerializeField]
 	private RectTransform cardHandParent;
+
+	[SerializeField]
+	private RectTransform cardHandReorderCache;
 
 	[SerializeField]
 	private RectTransform cardHoveredParent;
@@ -319,6 +321,36 @@ public class CardUi : MonoBehaviour
 		}
 	}
 
+	public void CardReturnToHand(Card card)
+	{
+		HandCard handCard = FindHandWidget(card);
+		if (handCard != null)
+		{
+			handCard.SetToInactiveWithoutAudio();
+			handCard.PendingUse = false;
+			if (!_pendingUseWidgets.Remove(handCard))
+			{
+				Debug.LogError("[CardUi] Remove hand " + card.DebugName + " from pendingUseWidgets failed.");
+			}
+			else
+			{
+				handCard.CanvasGroup.alpha = 1f;
+			}
+			AdjustPendingCardsLocation();
+			AdjustCardsPosition(reOrder: true);
+			handCard.ReturnToHand();
+		}
+	}
+
+	public void PlaySummonEffect(Card card)
+	{
+		HandCard handCard = FindHandWidget(card);
+		if (handCard != null)
+		{
+			handCard.Summon();
+		}
+	}
+
 	private IEnumerator InternalViewDrawCard(Card card, CardTransitionType transitionType)
 	{
 		switch (transitionType)
@@ -554,7 +586,6 @@ public class CardUi : MonoBehaviour
 				{
 					_playBoard.CancelTargetSelectingIfCardIs(handCard);
 					handCard.IsDisappearing = true;
-					AudioManager.PlayUi("CardExile");
 					handCard.Exile();
 					AdjustPendingCardsLocation();
 					DelayedAdjustCardsPosition();
@@ -615,7 +646,6 @@ public class CardUi : MonoBehaviour
 					s.Join(transform.DOLocalMove(Vector3.zero, 0.3f)).SetEase(Ease.OutSine);
 					yield return s.AppendInterval(0.3f).SetUpdate(isIndependentUpdate: true).WaitForCompletion();
 				}
-				AudioManager.PlayUi("CardExile");
 				cardWidget.Exile();
 			}
 			RefreshAll();
@@ -654,7 +684,6 @@ public class CardUi : MonoBehaviour
 				{
 					cardWidget.IsDisappearing = true;
 					cardWidget.SpecialReacting = false;
-					AudioManager.PlayUi("CardExile");
 					cardWidget.Exile();
 					AdjustPendingCardsLocation();
 					AdjustCardsPosition();
@@ -677,16 +706,11 @@ public class CardUi : MonoBehaviour
 
 	private IEnumerator ViewRemoveCard(RemoveCardAction action)
 	{
-		HandCard hand = ExtractHandWidget(action.Args.Card);
-		if (hand != null)
+		HandCard handCard = ExtractHandWidget(action.Args.Card);
+		if (handCard != null)
 		{
-			_playBoard.CancelTargetSelectingIfCardIs(hand);
-			hand.transform.DOScale(new Vector3(3f, 3f), 0.2f).SetLink(hand.gameObject);
-			hand.gameObject.GetOrAddComponent<CanvasGroup>().DOFade(0f, 0.2f).SetLink(hand.gameObject)
-				.OnComplete(() =>
-				{
-					UnityEngine.Object.Destroy(hand.gameObject);
-				});
+			_playBoard.CancelTargetSelectingIfCardIs(handCard);
+			handCard.Remove();
 			AdjustPendingCardsLocation();
 			AdjustCardsPosition();
 			RefreshAllCardsEdge();
@@ -1050,93 +1074,100 @@ public class CardUi : MonoBehaviour
 	private IEnumerator ViewMoveCard(MoveCardAction action)
 	{
 		CardMovingEventArgs args = action.Args;
-		CardZone sourceZone = args.SourceZone;
-		if (sourceZone == CardZone.Hand || sourceZone == CardZone.PlayArea)
+		if (args.DestinationZone == CardZone.Hand && args.SourceZone == CardZone.PlayArea)
 		{
-			CardTransitionType transitionType = action.TransitionType;
-			switch (transitionType)
-			{
-			case CardTransitionType.Normal:
-			{
-				HandCard handCard = ExtractHandWidget(args.Card);
-				if (handCard == null)
-				{
-					Debug.LogError("[CardUi] Cannot find hand widget for " + args.Card.DebugName);
-					yield break;
-				}
-				_playBoard.CancelTargetSelectingIfCardIs(handCard);
-				if (args.DestinationZone == CardZone.Discard)
-				{
-					yield return MoveCardToDiscard(handCard, args.Cause != ActionCause.TurnEnd);
-				}
-				else
-				{
-					FastRemoveHand(handCard);
-				}
-				break;
-			}
-			case CardTransitionType.SpecialBegin:
-			{
-				HandCard handCard2 = ExtractHandWidget(args.Card);
-				if (handCard2 == null)
-				{
-					Debug.LogError("[CardUi] Cannot find hand widget for " + args.Card.DebugName);
-					yield break;
-				}
-				_specialReactingWidgets.Add(handCard2);
-				handCard2.SpecialReacting = true;
-				break;
-			}
-			case CardTransitionType.SpecialEnd:
-			{
-				HandCard hand = _specialReactingWidgets.FirstOrDefault((HandCard w) => w.Card == args.Card);
-				if (hand == null)
-				{
-					Debug.LogError("[CardUi] Cannot find moving widget for " + args.Card.DebugName);
-					yield break;
-				}
-				yield return new WaitForSeconds(0.3f);
-				_specialReactingWidgets.Remove(hand);
-				hand.SpecialReacting = false;
-				if (args.DestinationZone == CardZone.Discard)
-				{
-					yield return MoveCardToDiscard(hand, args.Cause != ActionCause.TurnEnd);
-				}
-				else
-				{
-					FastRemoveHand(hand);
-				}
-				break;
-			}
-			default:
-				Debug.LogError(string.Format("[{0}] Cannot recognize transition type of {1}: {2}", "CardUi", "DrawCardAction", transitionType));
-				break;
-			}
-		}
-		else if (args.DestinationZone == CardZone.Hand)
-		{
-			CardTransitionType transitionType2 = action.TransitionType;
-			if (transitionType2 == CardTransitionType.Normal || transitionType2 == CardTransitionType.SpecialBegin)
-			{
-				HandCard handCard3 = CreateHandWidget(args.Card);
-				Vector3 position = args.SourceZone switch
-				{
-					CardZone.Discard => discardZoneButton.transform.position, 
-					CardZone.Draw => drawZoneButton.transform.position, 
-					CardZone.Exile => exileZoneButton.transform.position, 
-					_ => throw new ArgumentOutOfRangeException($"[CardUi] Cannot view card move from {args.SourceZone} to {args.DestinationZone}"), 
-				};
-				Transform transform = handCard3.transform;
-				transform.position = position;
-				transform.localScale = Vector3.zero;
-				_handWidgets.Add(handCard3);
-				AdjustCardsPosition();
-				RefreshAllCardsEdge();
-			}
+			CardReturnToHand(args.Card);
 		}
 		else
 		{
-			yield return SimpleCardFlyEffect(args.SourceZone, args.DestinationZone);
+			CardZone sourceZone = args.SourceZone;
+			if (sourceZone == CardZone.Hand || sourceZone == CardZone.PlayArea)
+			{
+				CardTransitionType transitionType = action.TransitionType;
+				switch (transitionType)
+				{
+				case CardTransitionType.Normal:
+				{
+					HandCard handCard = ExtractHandWidget(args.Card);
+					if (handCard == null)
+					{
+						Debug.LogError("[CardUi] Cannot find hand widget for " + args.Card.DebugName);
+						yield break;
+					}
+					_playBoard.CancelTargetSelectingIfCardIs(handCard);
+					if (args.DestinationZone == CardZone.Discard)
+					{
+						yield return MoveCardToDiscard(handCard, args.Cause != ActionCause.TurnEnd);
+					}
+					else
+					{
+						FastRemoveHand(handCard);
+					}
+					break;
+				}
+				case CardTransitionType.SpecialBegin:
+				{
+					HandCard handCard2 = ExtractHandWidget(args.Card);
+					if (handCard2 == null)
+					{
+						Debug.LogError("[CardUi] Cannot find hand widget for " + args.Card.DebugName);
+						yield break;
+					}
+					_specialReactingWidgets.Add(handCard2);
+					handCard2.SpecialReacting = true;
+					break;
+				}
+				case CardTransitionType.SpecialEnd:
+				{
+					HandCard hand = _specialReactingWidgets.FirstOrDefault((HandCard w) => w.Card == args.Card);
+					if (hand == null)
+					{
+						Debug.LogError("[CardUi] Cannot find moving widget for " + args.Card.DebugName);
+						yield break;
+					}
+					yield return new WaitForSeconds(0.3f);
+					_specialReactingWidgets.Remove(hand);
+					hand.SpecialReacting = false;
+					if (args.DestinationZone == CardZone.Discard)
+					{
+						yield return MoveCardToDiscard(hand, args.Cause != ActionCause.TurnEnd);
+					}
+					else
+					{
+						FastRemoveHand(hand);
+					}
+					break;
+				}
+				default:
+					Debug.LogError(string.Format("[{0}] Cannot recognize transition type of {1}: {2}", "CardUi", "DrawCardAction", transitionType));
+					break;
+				}
+			}
+			else if (args.DestinationZone == CardZone.Hand)
+			{
+				CardTransitionType transitionType2 = action.TransitionType;
+				if (transitionType2 == CardTransitionType.Normal || transitionType2 == CardTransitionType.SpecialBegin)
+				{
+					HandCard handCard3 = CreateHandWidget(args.Card);
+					Vector3 position = args.SourceZone switch
+					{
+						CardZone.Discard => discardZoneButton.transform.position, 
+						CardZone.Draw => drawZoneButton.transform.position, 
+						CardZone.Exile => exileZoneButton.transform.position, 
+						_ => throw new ArgumentOutOfRangeException($"[CardUi] Cannot view card move from {args.SourceZone} to {args.DestinationZone}"), 
+					};
+					Transform transform = handCard3.transform;
+					transform.position = position;
+					transform.localScale = Vector3.zero;
+					_handWidgets.Add(handCard3);
+					AdjustCardsPosition();
+					RefreshAllCardsEdge();
+				}
+			}
+			else
+			{
+				yield return SimpleCardFlyEffect(args.SourceZone, args.DestinationZone);
+			}
 		}
 		RefreshAll();
 		UpdateAllZoneCount();
@@ -1219,9 +1250,13 @@ public class CardUi : MonoBehaviour
 		}
 	}
 
-	private void AdjustCardsPosition()
+	private void AdjustCardsPosition(bool reOrder = false)
 	{
 		float num = _rectTransform.rect.width / curvatureRatio;
+		if (reOrder)
+		{
+			ReOrderHands();
+		}
 		List<HandCard> list = GetUnpendingHands().ToList();
 		float num2 = (float)list.Count / 2f - 0.5f;
 		for (int i = 0; i < list.Count; i++)
@@ -1237,6 +1272,16 @@ public class CardUi : MonoBehaviour
 			CardBaseV2List[i] += HalfScreenV2;
 			handCard.HoveredPosition = new Vector3(num4, hoveredY) + new Vector3(handOffset.x, handOffset.y);
 			handCard.HoveredRotation = Quaternion.identity;
+		}
+	}
+
+	private void ReOrderHands()
+	{
+		_handWidgets = _handWidgets.OrderBy((HandCard hand) => Battle.HandZone.IndexOf(hand.Card)).ToList();
+		foreach (HandCard handWidget in _handWidgets)
+		{
+			handWidget.MoveToParentWhenReordering(cardHandReorderCache);
+			handWidget.MoveToParentWhenReordering(cardHandParent);
 		}
 	}
 

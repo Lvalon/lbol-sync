@@ -224,8 +224,8 @@ UpgradePotionSe:
   Brief: At the end of {PlayerName}'s turn, the damage of |Unstable Potion| in the
     draw pile and discard pile increases.
 InfinityGemsSe:
-  Description: At the start of {OwnerName}'s turn, |Exile| half of all cards in combat,
-    regardless of where they are located.
+  Description: "At the start of {OwnerName}'s turn, |Exile| half of all cards in combat,\
+    \ regardless of where they are located.\n{Count} times remain."
   Name: Glove With Embedded Gems
 GainKnifeSe:
   Name: Starry Sword Dance
@@ -308,20 +308,20 @@ SeeFengshuiSe:
     \ sent to the discard pile while |Scrying|, gain |Block|."
 YonglinCardSe:
   Name: The Reclusive Sage
-  Brief: When {PlayerName} plays the first card each round, add copies of that card
-    to the hand. They |temporarily cost| {Mana} and have |Exile| and |Ethereal|.
-  Description: When {PlayerName} plays the first card each round, add {Level:plural
-    one='a copy' other='% copies'} of that card to the hand. {Level:plural one='It
-    |temporarily costs|' other='They |temporarily cost|'} {Mana} and {Level:plural
-    one='has' other='have'} |Exile| and |Ethereal|.
+  Brief: At the end of {PlayerName}'s turn, add several |False Moons| to the draw
+    pile.
+  Description: At the end of {PlayerName}'s turn, add {Level} |False Moon{Level:plural
+    one='' other='s'}| to the draw pile.
 ShannvAbilitySe:
   Name: Unknown Fever
   Description: At the end of {PlayerName}'s turn, apply {Level} |Poison| to each enemy.
   Brief: At the end of {PlayerName}'s turn, apply |Poison| to each enemy.
 BailianBlackSe:
   Name: Embrace the Darkness
-  Brief: All non-attack, non-ability cards cost {Mana} and gain |Exile|.
-  Description: All non-attack, non-ability cards cost {Mana} and gain |Exile|.
+  Brief: All non-attack, non-ability cards' costs are reduced to {Mana}. They have
+    |Exile|.
+  Description: All non-attack, non-ability cards' costs are reduced to {Mana}. They
+    have |Exile|.
 HuiyeManaSe:
   Name: Tale of the Bamboo Cutter
   Description: At the start of {PlayerName}'s turn, gain {Count} random mana; increase
@@ -394,10 +394,6 @@ Reflect:
   Description: When damaged, deal {Level} damage back to the attacker and remove this
     effect.
   Brief: When damaged, deal damage back to the attacker and remove this effect.
-NextTurnLoseRandomMana:
-  Brief: At the start of {OwnerName}'s next turn, lose some mana at random.
-  Name: Next Turn Mana Loss
-  Description: At the start of {OwnerName}'s next turn, lose {Level} random mana.
 NextAttackUp:
   Name: Attack Boost
   Description: The next attack card played deals {Level} more damage.
@@ -440,7 +436,7 @@ AbsorbSpirit:
   Description: At the end of {OwnerName}'s turn, gain {Level} |Spirit|.
   Name: Blue Orb
 Lunatic:
-  Name: Madness
+  Name: Lunacy
   Description: "Magical light shines over everyone. Driven to madness, {OwnerName}'s\
     \ actions are amplified.\nGain {Mana} at the start of {PlayerName}'s turn."
 WindGirl:
@@ -497,7 +493,7 @@ LongEscape:
   Description: '{OwnerName} will leave the battle when her life is less than {Level}.'
   Name: Ease Up
 FlatPeach:
-  Description: Whenever {OwnerName} is dealt damage, she gains {Level} life.
+  Description: Whenever {OwnerName} takes damage, she gains {Level} life.
   Name: Heavenly Peach
 Sleep:
   Description: "{OwnerName}'s |Barrier| is replenished to {Level} at the end of her\
@@ -525,8 +521,8 @@ Vampire:
   Name: Vampire
   Brief: '{OwnerName} gains life equal to unblocked damage dealt. Scary!'
 FastAttack:
-  Description: After playing the first card each turn, {OwnerName} deals {Level} damage
-    to {PlayerName}.
+  Description: After playing the first card each turn, {OwnerName} deals {Level} |Attack|
+    damage to {PlayerName}.
   Name: Apex Speedster
 HuanxiangBlockSe:
   Description: Whenever a card is |Exiled|, {PlayerName} gains {Level} |Block|.
@@ -571,42 +567,31 @@ PoisonPotionSe:
   Brief: Whenever an |Unstable Potion| is used, it also applies some |Poison| to its
     target.
   Name: Witch's Crucible
-ChillPotionSe:
-  Description: Whenever an |Unstable Potion| is used, it also applies {Level} |Frostbite|
-    to its target.
-  Brief: Whenever an |Unstable Potion| is used, it also applies some |Frostbite| to
-    its target.
-  Name: Fast-Frozen Chemicals
-WizardStudySe:
-  Description: The first card played each round costs {Mana} more to play.
-  Brief: The first card used in every turn cost more.
-  Name: Magic Converter
 TimeAuraSe:
   Description: "At the end of {PlayerName}'s turn, deal {Level} damage to all enemies.\n\
-    Lose a level for each damaged enemy."
+    Lose a level for each enemy damaged this way."
   Name: Time Pulse
   Brief: "At the end of {PlayerName}'s turn, deal damage to each enemy.\nLose a level\
-    \ for each enemy damaged."
+    \ for each enemy damaged this way."
 PerfectServantUSe:
-  Description: At the start of {OwnerName}'s next turn, they add {Level} {Mana} and
-    draw {Level:plural one='% card' other='% cards'}.
-  Brief: At the start of the next turn of {OwnerName}, gain some {Mana}, draw extra
-    cards.
+  Description: At the start of {OwnerName}'s next turn, gain {Level} {Mana} and draw
+    {Level:plural one='% card' other='% cards'}.
+  Brief: At the start of {OwnerName}'s next turn, gain {Mana} and draw extra cards.
   Name: Additional Solutions
 PerfectServantWSe:
   Description: After {OwnerName}'s next draw step, all cards in the hand |temporarily
-    cost| {Level} less to play.
+    cost| {Level} random mana less to play.
   Brief: After {OwnerName}'s next draw step, all cards in the hand |temporarily cost|
     some random mana less to play.
-  Name: Ready to go
+  Name: Ready to Go
 Poison:
   Description: At the start of {OwnerName}'s turn, they lose {Level} life, then lose
     1 |Poison|.
   Name: Poison
-  Brief: At the start of {OwnerName}'s turn, they lose some life, then lose some |Poison|.
+  Brief: At the start of {OwnerName}'s turn, they lose some life, then lose 1 |Poison|.
 MoonWorldSe:
-  Description: At the start of {PlayerName}'s turn, {Level} random card{Level:plural
-    one='' other='s'} in the hand gain |Pure| this combat.
+  Description: At the start of {PlayerName}'s turn, {Level} random card{ Level:plural
+    one='' other='s'} in the hand gain |Pure|.
   Brief: At the start of {PlayerName}'s turn, a number of random cards in the hand
     gain |Pure| this combat.
   Name: Pure World
@@ -658,10 +643,6 @@ SijiZui:
   Description: '{PlayerName}''s sins: Minor.'
   ExtraDescription: '{PlayerName}''s sins: Average.'
   ExtraDescription2: '{PlayerName}''s sins: Major.'
-ChillSe:
-  Name: Frostbite
-  Description: '{OwnerName} loses {Level} life after Frostbite is applied.'
-  Brief: '{OwnerName} loses life after Frostbite is applied.'
 SenluoJiejieSe:
   Description: At the start of {OwnerName}'s next turn, she detonates all of her |Barrier|.
   Brief: At the start of {OwnerName}'s next turn, she detonates all of her |Barrier|.
@@ -727,85 +708,61 @@ NextTurnLoseGame:
   Name: Next Turn Lose
 Cold:
   Name: Cold
-  Description: "{OwnerName}'s hands are shaking from the cold! The temperature will\
-    \ be restored at the start of the next turn."
-  Brief: "{OwnerName}'s hands are shaking from the cold! The temperature will be restored\
-    \ at the start of the next turn."
+  Description: "At the start of {OwnerName}'s turn, they lose {BaseDamage} life and\
+    \ lose |Cold|.\nWhenever |Cold| is applied to {OwnerName}, they lose {StackMultiply}\
+    \ times that much life. ({StackDamage} life.)"
+  Brief: "At the start of {OwnerName}'s turn, they lose {BaseDamage} life and lose\
+    \ |Cold|.\nWhenever |Cold| is applied to {OwnerName}, they lose even more life."
 RangziFanshuSe:
   Name: Sweet Sweet Potato
   Description: After this combat, gain {Level} life.
   Brief: Gain some life at the end of combat.
 SkyWaterSe:
   Name: Heavenly Water Miracle
-  Brief: At the end of {PlayerName}'s turn, gain |Block| for each card discarded that
-    way.
-  Description: At the end of {PlayerName}'s turn, gain {Level} |Block| for each card
-    discarded that way.
+  Brief: Draw more cards during each draw step.
+  Description: Draw {Level} more {Level:plural one='card' other='cards'} during each
+    draw step.
 ReimuFestivalSe:
   Description: At the start of {PlayerName}'s turn, gain {Level} |Temporary Firepower|.
   Brief: At the start of {PlayerName}'s turn, gain |Temporary Firepower|.
-  Name: Endless Banquets
-BrainOverclockSe:
-  Name: Brain Overclocking
-  Description: "Until end of turn, whenever {PlayerName} plays a card, draw 2 cards.\n\
-    When {PlayerName} has more than {Level} cards in the hand, or discards any cards,\
-    \ end the turn."
-  Brief: "Until end of turn, whenever {PlayerName} plays a card, draw 2 cards.\nWhen\
-    \ {PlayerName} has more than a number of cards in the hand, or discards any cards,\
-    \ end the turn."
-GlacialPlatingSe:
-  Name: Glacial Plating
-  Brief: "The first card played each turn costs more to play.\nAt the start of {PlayerName}'s\
-    \ turn, gain 4 |Temporary Firepower| and 4 |Temporary Spirit|."
-  Description: "The first card played each turn costs {Mana} more to play.\nAt the\
-    \ start of {PlayerName}'s turn, gain {TotalTemp} |Temporary Firepower| and {TotalTemp}\
-    \ |Temporary Spirit|."
+  Name: Dance of Sacred Sakura
 PotionBaseDamageSe:
   Name: Explosive Components
   Brief: '|Unstable Potions| deal more damage.'
   Description: '|Unstable Potions| deal {Level} more damage.'
 WhiteWorldSe:
-  Brief: "At the end of {PlayerName}'s turn, gain 1 |Glacial Plating|.\n|Glacial Plating|:\
-    \ The first card played each turn costs more to play.\nAt the start of {PlayerName}'s\
-    \ turn, gain 4 |Temporary Firepower| and 4 |Temporary Spirit|."
+  Brief: "At the end of {PlayerName}'s turn, apply |Cold| to each enemy several times."
   Name: Pure White World
-  Description: "At the end of {PlayerName}'s turn, gain 1 |Glacial Plating|.\n|Glacial\
-    \ Plating|: The first card played each turn costs {Mana} more to play.\nAt the\
-    \ start of {PlayerName}'s turn, gain 4 |Temporary Firepower| and 4 |Temporary\
-    \ Spirit|."
+  Description: "At the start of {PlayerName}'s turn, apply |Cold| to each enemy {Level:plural\
+    \ one='' other='% times'}."
 ExtraDraw:
-  Name: Extra Draw
-  Description: At the start of {PlayerName}'s turn, draw {Level} card{Level:plural
+  Name: Fairy Intellect
+  Description: At the start of {OwnerName}'s next turn, draw {Level} additional card{Level:plural
     one='' other='s'}.
-  Brief: At the start of {PlayerName}'s turn, draw a card.
+  Brief: At the start of {OwnerName}'s next turn, draw several additional cards.
 FairyTreeSe:
-  Name: Great Fairy Tree
-  Description: When a skill card enters the hand for the first time each turn, gain
-    {Mana} and draw 1 card.
-  Brief: When a skill card enters the hand for the first time each turn, gain mana
-    and draw 1 card.
+  Name: Fairies' Abode
+  Description: Whenever a |Teammate| is summoned by playing |Teammate| card, gain
+    {Level} |Block|.
+  Brief: Whenever a |Teammate| is summoned by playing |Teammate| card, gain |Block|.
 NextTurnColdAll:
   Name: Winter is Coming
-  Description: At the start of {PlayerName}'s next turn, apply |Cold| to each enemy.
-  Brief: At the start of {PlayerName}'s next turn, apply |Cold| to each enemy.
+  Description: At the start of {OwnerName}'s next turn, apply |Cold| to each enemy
+    {Level} time.
+  Brief: At the start of {OwnerName}'s next turn, apply |Cold| to each enemy several
+    times.
 KaguyaTreeSeeSe:
   Description: All cards lose |Exile|.
   Brief: All cards lose |Exile|.
   Name: Tree-Ocean of Hourai
 MeilingAbilitySe:
   Description: '{PlayerName} gains twice as much |Firepower| and |Temporary Firepower|.'
-  Brief: Whenever {OwnerName} gains |Firepower| or |Temporary Firepower|, gain some
-    |Barrier|.
+  Brief: Whenever {OwnerName} gains twice as much |Firepower| and |Temporary Firepower|.
   Name: Gorgeous Sweet Flower
 NextTurnGainShield:
   Description: At the start of {OwnerName}'s next turn, gain {Level} |Barrier|.
   Brief: At the start of {OwnerName}'s next turn, gain some |Barrier|.
   Name: Next Turn Barrier
-YouxiangGrowSe:
-  Brief: All |Growth| effects trigger an additional number of times.
-  Name: Flowers, Birds, Wind and Moon
-  Description: All |Growth| effects trigger {Level} additional time{Level:plural one=''
-    other='s'}.
 ReimuShrineSe:
   Description: At the start of {PlayerName}'s turn, gain {Level} |Temporary Spirit|.
   Name: Hakurei Temple Fair
@@ -820,13 +777,13 @@ DizangLoveSe:
     Firepower|.
   Name: Instant Bodhi
 BlackPoisonSe:
-  Description: Every time {PlayerName} deals unblocked damage to an enemy, add {level}
+  Description: Every time {PlayerName} deals unblocked damage to an enemy, apply {level}
     |Poison| to that enemy.
   Name: Dance in the Dark
-  Brief: Every time {PlayerName} deals unblocked damage to an enemy, add stacks of
-    |Poison| to that enemy.
+  Brief: Every time {PlayerName} deals unblocked damage to an enemy, apply some |Poison|
+    to that enemy.
 SihunYuSe:
-  Name: Pendants that emit evil spirits
+  Name: Pendants That Emit Evil Spirits
   Description: At the end of {OwnerName}'s turn, she attracts more enemies into this
     combat.
 NoBaseManaNextTurn:
@@ -847,7 +804,7 @@ FoxCharm:
     \ each turn.\n{Count} card{Count:plural one='' other='s'} left.\nDefeat the |Fox\
     \ Youkai| to remove this effect."
 DeathPoison:
-  Name: Death Poison
+  Name: Poison Death
   Description: When {OwnerName} is defeated, {PlayerName} gains {Level} |Poison|.
 PrismriverSe:
   Name: Prism Concerto
@@ -859,3 +816,150 @@ AutoKnifeSe:
   Description: All |Throwing Knives| are |Auto Exile|.
   Brief: All |Throwing Knives| are |Auto Exile|.
   Name: Bewitched Silver Knife
+ManaFreezed:
+  Name: Mana Freeze
+  Description: The first card played each turn costs {Mana} more to play.
+  Brief: The first card played each turn costs more mana to play.
+ColdPotionSe:
+  Name: Cooling Agent
+  Description: '|Unstable Potions| also apply |Cold| when used.'
+  Brief: '|Unstable Potions| also apply |Cold| when used.'
+ColdUp:
+  Name: Bone-chilling Cold
+  Description: The damage multiplier when re-applying |Cold| is increased by {Level}.
+  Brief: The damage multiplier when re-applying |Cold| is increased.
+YouxiangMoonSe:
+  Name: Beauties of Nature
+  Description: At the start of {PlayerName}'s turn, add {Level} |Midsummer Flowers|
+    to the hand. {Level:plural one='It has' other='They have'} |Ethereal|.
+  Brief: At the start of {PlayerName}'s turn, add several |Midsummer Flowers| to the
+    hand. They have |Ethereal|.
+ForeverCoolSe:
+  Name: The Ever Cool Season Fantasia
+  Description: "Whenever a |Teammate|'s |a:Active Skill| or |u:Ultimate Skill| is\
+    \ used, apply |Cold| to a random enemy {Level} time{Level:plural one='' other='s'}.\n\
+    Whenever an enemy gains |Cold|, a random |Teammate| in the hand gains {Level}\
+    \ |Unity|."
+  Brief: "Whenever a |Teammate|'s |a:Active Skill| or |u:Ultimate Skill| is used,\
+    \ apply |Cold| to a random enemy.\nWhenever an enemy gains |Cold|, a random |Teammate|\
+    \ in the hand gains some |Unity|."
+PurifyModule:
+  Name: Purification Module
+  Description: Whenever {OwnerName} hits {PlayerName} with an attack, |Purify|{Level}
+    at the start of {PlayerName}'s next turn.
+LightingModule:
+  Name: Flash Module
+  Description: Whenever {OwnerName} hits {PlayerName} with an attack, add {Level}
+    |Glamorous Starlight{Level:plural one='' other='s'}| to the draw pile.
+AccuracyModule:
+  Name: Guidance Module
+  Description: "{OwnerName}'s attacks are |Accurate|."
+EnemyTuanzi:
+  Name: Delicious Dango
+  Description: 'At the end of {OwnerName}''s turn, they gain {Level} life.'
+SplitPotionSe:
+  Name: Twofold Chemicals
+  Description: "|Unstable Potions| deal damage {Level} additional time{Level:plural\
+    \ one='' other='s'}."
+  Brief: '|Unstable Potions| deal damage to an additional target.'
+MoreFriendsSe:
+  Name: Social Butterfly
+  Brief: "At the end of {PlayerName}'s turn, add several random |Teammate| cards to\
+    \ the hand.\nThey have |Ethereal| and lose |Ethereal| when summoned."
+  Description: "At the start of {PlayerName}'s turn, add {Level} random |Teammate|\
+    \ card{Level:plural one='' other='s'} to the hand.\n{Level:plural one='It has'\
+    \ other='They have'} |Ethereal| and lose{Level:plural one='s' other=''} |Ethereal|\
+    \ when summoned."
+InvincibleEternal:
+  Name: Flawless
+  Description: '{OwnerName} can''t lose more than 1 life at once.'
+  Brief: '{OwnerName} can''t lose more than 1 life at once.'
+FrozenThroneSe:
+  Name: Frozen Throne
+  Brief: At the start of {PlayerName}'s turn, add several |Glacier+s| to the hand.
+  Description: At the start of {PlayerName}'s turn, add {Level} |Glacier+{Level:plural
+    one='' other='s'}| to the hand.
+IceMatrixSe:
+  Name: Frozen Matrix
+  Description: Whenever {PlayerName} applies |Cold| to an enemy, gain {Level} |Frost
+    Armor|.
+  Brief: Whenever {PlayerName} applies |Cold| to an enemy, gain |Frost Armor|.
+Immune:
+  Name: Ice Block
+  Description: "{OwnerName} can't lose life for {Duration} turn{Duration:plural one=''\
+    \ other='s'}."
+  Brief: '{OwnerName} can''t lose life.'
+Benwo:
+  Name: Id
+EnemyLarva:
+  Name: Larva's Wings
+  Description: Whenever {PlayerName} deals attack damage to {OwnerName}, she gains
+    {Level} |Poison|.
+EnemyLily:
+  Name: Lily White's Announcement
+  Description: "{OwnerName}'s actions are more powerful."
+EnemyDayaojing:
+  Name: Daiyousei's Support
+  Description: 'At the end of {OwnerName}''s turn, they gain {Level} life.'
+EnemyMaid:
+  Name: Kasumi's Cleanup
+  Description: At the end of {OwnerName}'s turn, she deals {Level} damage to {PlayerName}.
+KnifeTarget:
+  Name: Lock-On Target
+  Description: '|Throwing Knives| will target {OwnerName} when used.'
+  Brief: '|Throwing Knives| will target {OwnerName}.'
+FrostArmor:
+  Name: Frost Armor
+  Description: "At the start of {OwnerName}'s turn, gain {Level} |Block| and lose\
+    \ 1 |Frost Armor|.\nWhenever {OwnerName} is dealt attack damage, they lose 1 |Frost\
+    \ Armor|."
+  Brief: "Whenever {PlayerName} gains |Frost Armor|, gain that much |Block|.\nAt the\
+    \ start of {OwnerName}'s turn, gain |Block| and lose 1 |Frost Armor|.\nWhenever\
+    \ {OwnerName} is dealt attack damage, they lose 1 |Frost Armor|."
+ExtraBlizzard:
+  Name: Blizzard's Advent
+  Description: At the start of {OwnerName}'s next turn, she deals {Damage} |Accurate|
+    damage and applies |Cold| to each enemy.
+  Brief: At the start of {OwnerName}'s next turn, they deal |Accurate| damage and
+    applies |Cold| to each enemy.
+Chaowo:
+  Name: Super-ego
+MinengZhuruSe:
+  Name: Mental Energy Injection
+  Description: "The passive effects of summoned |Teammate| cards in the hand trigger\
+    \ {Level} additional time{Level:plural one='' other's'}."
+  Brief: "The passive effects of summoned |Teammate| cards in the hand trigger additional\
+    \ times."
+IceVulnerable:
+  Name: Deep Freeze
+  Description: "{OwnerName} loses twice as much life.\nAt the end of {OwnerName}'s\
+    \ turn, they lose |Deep Freeze|."
+  Brief: "{OwnerName} loses twice as much life.\nAt the end of {OwnerName}'s turn,\
+    \ they lose |Deep Freeze|."
+BailianFireSe:
+  Name: Fires of Hokkai
+  Description: "At the start of {PlayerName}'s turn, add {Level} random skill card{Level:plural\
+    \ one='' other='s'} to the hand. \n{Level:plural one='It' other='They'} |temporarily\
+    \ cost{Level:plural one='s' other=''}| {Mana} and ha{Level:plural one='s' other='ve'}\
+    \ |Exile| and |Ethereal|."
+  Brief: "At the start of {PlayerName}'s turn, add random skill cards to the hand.\n\
+    They |temporarily cost| {Mana} and have |Exile| and |Ethereal|."
+YonglinUpgradeSe:
+  Description: At the start of {PlayerName}'s turn, |upgrade| {Value1} random card{Value1:plural
+    one='' other='s'} in the hand.
+  Name: Lunar Rabbit Incense
+  Brief: At the start of {PlayerName}'s turn, |upgrade| random cards in the hand.
+CatchGoblinSe:
+  Name: Fortuna's Trial
+MaidFriendSe:
+  Description: '{SourceCardName}s deal {Level} additional damage.'
+  Brief: '{SourceCardName}s deal additional damage.'
+SummerFlowerSe:
+  Description: '{SourceCardName} deals {Level} additional damage.'
+  Brief: '{SourceCardName} deals additional damage.'
+StarFriendSe:
+  Description: When {SourceCardName} deals damage, apply {Level} |Lock-On|.
+  Brief: When {SourceCardName} deals damage, apply |Lock-On|.
+HuiyeTimeSe:
+  Name: Between Instantaneous
+  Description: Only {Limit} cards may be played each turn. ( {Count} left )

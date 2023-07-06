@@ -24,12 +24,10 @@ public sealed class YoumuDelivery : Adventure
 		}
 	}
 
-	private Card cardsMorph;
-
 	protected override void InitVariables(IVariableStorage storage)
 	{
-		cardsMorph = GameRun.RollCard(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.EnemyCard, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), applyFactors: true, (CardConfig config) => config.Colors.Count > 1);
-		storage.SetValue("$tuanziCard", cardsMorph.Id);
+		Card card = GameRun.RollTransformCard(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.EliteCard, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), applyFactors: false, (CardConfig config) => config.Colors.Count > 1);
+		storage.SetValue("$transformCard", card.Id);
 	}
 
 	[RuntimeCommand("gainTuanzi", "")]
@@ -37,8 +35,6 @@ public sealed class YoumuDelivery : Adventure
 	public void GainTuanzi()
 	{
 		GameRun.ExtraFlags.Add("YoumuTuanzi");
-		cardsMorph.Upgrade();
-		GameRun.AddDeckCard(cardsMorph, triggerVisual: true);
 	}
 
 	[RuntimeCommand("tagYoumuMooncake", "")]

@@ -115,6 +115,9 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 	private SwitchWidget gameModeSwitch;
 
 	[SerializeField]
+	private SwitchWidget randomResultSwitch;
+
+	[SerializeField]
 	private Button characterConfirmButton;
 
 	[SerializeField]
@@ -207,6 +210,8 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 
 	private SimpleTooltipSource _modeTooltip;
 
+	private SimpleTooltipSource _randomTooltip;
+
 	private SimpleTooltipSource _confirmTooltip;
 
 	private SimpleTooltipSource _puzzleTooltip;
@@ -288,9 +293,10 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 	[SerializeField]
 	private JadeBoxToggle jadeBoxTemplate;
 
-	private bool _setSeed;
+	[SerializeField]
+	private TextMeshProUGUI jadeBoxCount;
 
-	private int _activeJadeBoxCount;
+	private bool _setSeed;
 
 	[SerializeField]
 	private TextMeshProUGUI noClearHint;
@@ -301,11 +307,16 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 
 	private const int JadeBoxUnlockLevel = 10;
 
+	private const int MaxJadeBox = 3;
+
 	private PuzzleToggleState ToggleStatus { get; set; }
+
+	private int ActiveJadeBoxCount => _jadeBoxToggles.Values.Count((JadeBoxToggle toggle) => toggle.IsOn);
 
 	private void Awake()
 	{
-		_modeTooltip = SimpleTooltipSource.CreateWithGeneralKey(gameModeSwitch.gameObject, "StartGame.StoryMode", "StartGame.StoryDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Max);
+		_modeTooltip = SimpleTooltipSource.CreateWithGeneralKey(gameModeSwitch.gameObject, "StartGame.FreeMode", "StartGame.FreeDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Max);
+		_randomTooltip = SimpleTooltipSource.CreateWithGeneralKey(randomResultSwitch.gameObject, "StartGame.NotShowRandomResultTitle", "StartGame.NotShowRandomResultDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Max);
 		_confirmTooltip = SimpleTooltipSource.CreateWithGeneralKey(difficultyConfirmButton.gameObject, "Explain.Title", "StartGame.NoStoryMode").WithPosition(TooltipDirection.Top, TooltipAlignment.Center);
 		_puzzleTooltip = SimpleTooltipSource.CreateWithGeneralKey(puzzleHint, "StartGame.Puzzle", "StartGame.PuzzleHint").WithPosition(TooltipDirection.Top, TooltipAlignment.Max);
 		_jadeBoxTooltip = SimpleTooltipSource.CreateWithGeneralKey(jadeBoxButton.gameObject, "Explain.Title", "StartGame.JadeBoxLock").WithPosition(TooltipDirection.Top, TooltipAlignment.Center);
@@ -536,11 +547,11 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 			ulong result;
 			if (_seedString == null)
 			{
-				GameMaster.StartGame(_selectedDifficulty, puzzles, playerUnit, playerType, _typeCandidate.Exhibit, null, _typeCandidate.Deck, _stages, _debutAdventure, jadeBoxes, (!gameModeSwitch.IsOn) ? GameMode.FreeMode : GameMode.StoryMode);
+				GameMaster.StartGame(_selectedDifficulty, puzzles, playerUnit, playerType, _typeCandidate.Exhibit, null, _typeCandidate.Deck, _stages, _debutAdventure, jadeBoxes, (!gameModeSwitch.IsOn) ? GameMode.FreeMode : GameMode.StoryMode, randomResultSwitch.IsOn);
 			}
 			else if (RandomGen.TryParseSeed(_seedString, out result))
 			{
-				GameMaster.StartGame(result, _selectedDifficulty, puzzles, playerUnit, playerType, _typeCandidate.Exhibit, null, _typeCandidate.Deck, _stages, _debutAdventure, jadeBoxes, (!gameModeSwitch.IsOn) ? GameMode.FreeMode : GameMode.StoryMode);
+				GameMaster.StartGame(result, _selectedDifficulty, puzzles, playerUnit, playerType, _typeCandidate.Exhibit, null, _typeCandidate.Deck, _stages, _debutAdventure, jadeBoxes, (!gameModeSwitch.IsOn) ? GameMode.FreeMode : GameMode.StoryMode, randomResultSwitch.IsOn);
 			}
 		});
 		gameModeSwitch.AddListener((bool flag) =>
@@ -554,6 +565,18 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 				_modeTooltip.SetWithGeneralKey("StartGame.FreeMode", "StartGame.FreeDescription");
 			}
 			RefreshDifficultyConfirm();
+		});
+		randomResultSwitch.AddListener((bool flag) =>
+		{
+			GameMaster.DefaultShowRandomResult = flag;
+			if (flag)
+			{
+				_randomTooltip.SetWithGeneralKey("StartGame.ShowRandomResultTitle", "StartGame.ShowRandomResultDescription");
+			}
+			else
+			{
+				_randomTooltip.SetWithGeneralKey("StartGame.NotShowRandomResultTitle", "StartGame.NotShowRandomResultDescription");
+			}
 		});
 		seedButton.onClick.AddListener(OnSeedButtonClicked);
 		seedConfirmButton.onClick.AddListener(OnSeedConfirmButtonClicked);
@@ -607,6 +630,7 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 			value.GetChild(0).GetComponent<Image>().DOFade(0f, 0f);
 		}
 		SelectPlayer(0, instant: true);
+		randomResultSwitch.IsOn = GameMaster.DefaultShowRandomResult;
 	}
 
 	protected override void OnHiding()
@@ -1134,9 +1158,9 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 					}
 					toggle.Toggle.SetIsOnWithoutNotify(value: true);
 				}
+				RefreshJadeBoxIcon();
 			});
 		}
-		_activeJadeBoxCount = 0;
 		SetNoClearHint();
 	}
 
@@ -1157,6 +1181,39 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 			jadeBoxCanvasGroup.interactable = true;
 		})
 			.SetUpdate(isIndependentUpdate: true);
+		RefreshJadeBoxIcon();
+	}
+
+	public void OnJadeBoxCLicked()
+	{
+		RefreshJadeBoxIcon();
+	}
+
+	private void RefreshJadeBoxIcon()
+	{
+		jadeBoxCount.text = "StartGame.JadeBoxSelectedCount".LocalizeFormat(ActiveJadeBoxCount, 3);
+		jadeBoxCount.color = ((ActiveJadeBoxCount < 3) ? Color.white : Color.yellow);
+		foreach (KeyValuePair<JadeBox, JadeBoxToggle> jadeBoxToggle in _jadeBoxToggles)
+		{
+			jadeBoxToggle.Value.bg.color = (jadeBoxToggle.Value.IsOn ? Color.white : new Color(1f, 1f, 1f, 0.2f));
+		}
+		if (ActiveJadeBoxCount >= 3)
+		{
+			foreach (KeyValuePair<JadeBox, JadeBoxToggle> jadeBoxToggle2 in _jadeBoxToggles)
+			{
+				if (!jadeBoxToggle2.Value.IsOn)
+				{
+					jadeBoxToggle2.Value.icon.color = new Color(0.5f, 0.5f, 0.5f, 0.5f);
+					jadeBoxToggle2.Value.Toggle.enabled = false;
+				}
+			}
+			return;
+		}
+		foreach (KeyValuePair<JadeBox, JadeBoxToggle> jadeBoxToggle3 in _jadeBoxToggles)
+		{
+			jadeBoxToggle3.Value.icon.color = Color.white;
+			jadeBoxToggle3.Value.Toggle.enabled = true;
+		}
 	}
 
 	private void OnJadeBoxReTurnButtonClicked()
@@ -1165,9 +1222,8 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		jadeBoxCanvasGroup.DOFade(0f, 0.2f).From(1f).OnComplete(() =>
 		{
 			jadeBoxPanelRoot.SetActive(value: false);
-			_activeJadeBoxCount = _jadeBoxToggles.Values.Count((JadeBoxToggle toggle) => toggle.IsOn);
 			SetNoClearHint();
-			if (_activeJadeBoxCount > 0)
+			if (ActiveJadeBoxCount > 0)
 			{
 				if (jadeBoxSetImage.fillAmount < 1f)
 				{
@@ -1184,6 +1240,6 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 
 	private void SetNoClearHint()
 	{
-		noClearHint.gameObject.SetActive(_setSeed || _activeJadeBoxCount > 0);
+		noClearHint.gameObject.SetActive(_setSeed || ActiveJadeBoxCount > 0);
 	}
 }

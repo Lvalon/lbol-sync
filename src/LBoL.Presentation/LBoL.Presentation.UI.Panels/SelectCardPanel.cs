@@ -8,6 +8,7 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.Interactions;
 using LBoL.Core.Cards;
+using LBoL.EntityLib.Exhibits.Common;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
@@ -49,7 +50,10 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 	private CanvasGroup miniCg;
 
 	[SerializeField]
-	private Button skipButton;
+	private Button miniSkipButton;
+
+	[SerializeField]
+	private Button miniCancelButton;
 
 	[SerializeField]
 	private GameObject selectCardLayout;
@@ -107,7 +111,8 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 	{
 		confirmButton.onClick.AddListener(Confirm);
 		cancelButton.onClick.AddListener(Cancel);
-		skipButton.onClick.AddListener(Skip);
+		miniSkipButton.onClick.AddListener(Skip);
+		miniCancelButton.onClick.AddListener(Cancel);
 		cardParent.transform.DestroyChildren();
 	}
 
@@ -135,6 +140,7 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 		_selectCardWidgets.Clear();
 		_selectIndexOrder.Clear();
 		cancelButton.gameObject.SetActive(payload.CanCancel);
+		miniCancelButton.gameObject.SetActive(payload.CanCancel);
 		Min = payload.Min;
 		Max = payload.Max;
 		confirmButton.interactable = 0 >= Min;
@@ -144,6 +150,14 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 		{
 			CardWidget cardWidget = UnityEngine.Object.Instantiate(cardTemplate, cardParent);
 			cardWidget.Card = card;
+			if (GameRun.Player.HasExhibit<ZhinengYinxiang>())
+			{
+				int? cardInstanceId = GameRun.Player.GetExhibit<ZhinengYinxiang>().CardInstanceId;
+				if (cardInstanceId.HasValue && cardInstanceId.Value == card.InstanceId)
+				{
+					cardWidget.ShowExhibit = true;
+				}
+			}
 			cardWidget.gameObject.AddComponent<ShowingCard>().SetScale(1f, 1.2f);
 			SelectCardWidget selectCardWidget = cardWidget.gameObject.AddComponent<SelectCardWidget>();
 			selectCardWidget.SelectParticle = UnityEngine.Object.Instantiate(selectParticle, selectCardWidget.transform);
@@ -291,7 +305,7 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 		miniSelectCardRoot.gameObject.SetActive(value: true);
 		normalSelectCardRoot.gameObject.SetActive(value: false);
 		titleRoot.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -300f);
-		skipButton.gameObject.SetActive(interaction.CanSkip);
+		miniSkipButton.gameObject.SetActive(interaction.CanSkip);
 		SetTitle(interaction);
 		IReadOnlyList<Card> cards = interaction.PendingCards;
 		int total = cards.Count;
@@ -389,6 +403,10 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 		{
 			miniSelectCardRoot.gameObject.SetActive(value: false);
 		});
+		if (IsCanceled)
+		{
+			interaction.Cancel();
+		}
 	}
 
 	private void SetTitle(Interaction interaction)

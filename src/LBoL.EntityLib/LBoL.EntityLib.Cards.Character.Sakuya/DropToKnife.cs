@@ -13,14 +13,14 @@ namespace LBoL.EntityLib.Cards.Character.Sakuya;
 [UsedImplicitly]
 public sealed class DropToKnife : Card
 {
-	private List<Card> allHand;
+	private List<Card> _allHand;
 
 	public override Interaction Precondition()
 	{
 		List<Card> list = Battle.HandZone.Where((Card hand) => hand != this).ToList();
 		if (list.Count <= Value1)
 		{
-			allHand = list;
+			_allHand = list;
 		}
 		if (list.Count <= Value1)
 		{
@@ -41,11 +41,11 @@ public sealed class DropToKnife : Card
 				yield return new DiscardManyAction(selectedCards);
 			}
 		}
-		else if (allHand.Count > 0)
+		else if (_allHand.Count > 0)
 		{
-			drop = allHand.Count;
-			yield return new DiscardManyAction(allHand);
-			allHand = null;
+			drop = _allHand.Count;
+			yield return new DiscardManyAction(_allHand);
+			_allHand = null;
 		}
 		if (drop > 0)
 		{

@@ -102,12 +102,6 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	private SwitchWidget tooltipSizeSwitch;
 
 	[SerializeField]
-	private GameObject showRandomResultParent;
-
-	[SerializeField]
-	private SwitchWidget showRandomResultSwitch;
-
-	[SerializeField]
 	private GameObject animatingEnvironmentEnabledParent;
 
 	[SerializeField]
@@ -130,6 +124,18 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 
 	[SerializeField]
 	private SwitchWidget showShortcutSwitch;
+
+	[SerializeField]
+	private GameObject showReloadParent;
+
+	[SerializeField]
+	private SwitchWidget showReloadSwitch;
+
+	[SerializeField]
+	private GameObject shakeParent;
+
+	[SerializeField]
+	private SwitchWidget shakeSwitch;
 
 	[SerializeField]
 	private GameObject hintLevelParent;
@@ -221,14 +227,25 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	private void ResetPreferenceSettings()
 	{
 		turboModeSwitch.SetValueWithoutNotifier(GameMaster.IsTurboMode);
+		turboModeSwitch.AddListener(UI_IsTurboMode);
 		keywordSwitch.SetValueWithoutNotifier(GameMaster.ShowVerboseKeywords);
+		keywordSwitch.AddListener(UI_ShowVerboseKeywords);
 		showIllustratorSwitch.SetValueWithoutNotifier(GameMaster.ShowIllustrator);
+		showIllustratorSwitch.AddListener(UI_ShowIllustrator);
 		tooltipSizeSwitch.SetValueWithoutNotifier(GameMaster.IsLargeTooltips);
-		showRandomResultSwitch.SetValueWithoutNotifier(GameMaster.ShowRandomResult);
+		tooltipSizeSwitch.AddListener(UI_IsLargeTooltips);
 		animatingEnvironmentEnabledSwitch.SetValueWithoutNotifier(GameMaster.IsAnimatingEnvironmentEnabled);
+		animatingEnvironmentEnabledSwitch.AddListener(UI_IsAnimatingEnvironmentEnabled);
 		singleEnemyAutoSelectSwitch.SetValueWithoutNotifier(GameMaster.SingleEnemyAutoSelect);
+		singleEnemyAutoSelectSwitch.AddListener(UI_SingleEnemyAutoSelect);
 		showXCostWarningSwitch.SetValueWithoutNotifier(GameMaster.ShowXCostEmptyUseWarning);
+		showXCostWarningSwitch.AddListener(UI_ShowXCostEmptyUseWarning);
 		showShortcutSwitch.SetValueWithoutNotifier(GameMaster.ShowShortcut);
+		showShortcutSwitch.AddListener(UI_ShowShortcut);
+		showReloadSwitch.SetValueWithoutNotifier(GameMaster.ShowReload);
+		showReloadSwitch.AddListener(UI_ShowReload);
+		shakeSwitch.SetValueWithoutNotifier(GameMaster.Shake);
+		shakeSwitch.AddListener(UI_Shake);
 		int hintLevel = (int)GameMaster.HintLevel;
 		if (hintLevel >= 0 && hintLevel < 3)
 		{
@@ -487,11 +504,6 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		GameMaster.IsLargeTooltips = isOn;
 	}
 
-	public void UI_ShowRandomResult(bool isOn)
-	{
-		GameMaster.ShowRandomResult = isOn;
-	}
-
 	public void UI_IsAnimatingEnvironmentEnabled(bool isOn)
 	{
 		GameMaster.IsAnimatingEnvironmentEnabled = isOn;
@@ -515,6 +527,16 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		{
 			array[i].ShowShortcut = isOn;
 		}
+	}
+
+	public void UI_ShowReload(bool isOn)
+	{
+		GameMaster.ShowReload = isOn;
+	}
+
+	public void UI_Shake(bool isOn)
+	{
+		GameMaster.Shake = isOn;
 	}
 
 	public void UI_ChangeHintLevel(int index)
@@ -634,11 +656,12 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		SimpleTooltipSource.CreateWithGeneralKey(keywordParent, "Setting.Keyword", "Setting.KeywordDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(showIllustratorParent, "Setting.Illustrator", "Setting.IllustratorDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(tooltipSizeParent, "Setting.TooltipSize", "Setting.TooltipSizeDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
-		SimpleTooltipSource.CreateWithGeneralKey(showRandomResultParent, "Setting.RandomResult", "Setting.RandomResultDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(animatingEnvironmentEnabledParent, "Setting.AnimatingEnvironment", "Setting.AnimatingEnvironmentDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(singleEnemyAutoSelectParent, "Setting.SingleEnemyAutoSelect", "Setting.SingleEnemyAutoSelectDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(showXCostWarningParent, "Setting.XCostWarning", "Setting.XCostWarningDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(showShortcutParent, "Setting.ShowShortcut", "Setting.ShowShortcutDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
+		SimpleTooltipSource.CreateWithGeneralKey(showReloadParent, "Setting.ShowReload", "Setting.ShowReloadDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
+		SimpleTooltipSource.CreateWithGeneralKey(shakeParent, "Setting.Shake", "Setting.ShakeDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		_canvasGroup = GetComponent<CanvasGroup>();
 	}
 

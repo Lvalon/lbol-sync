@@ -62,5 +62,23 @@ public enum Keyword : ulong
 	[Keyword(AutoAppend = false)]
 	Grow = 0x40000000000uL,
 	[Keyword(AutoAppend = false)]
-	Agent = 0x80000000000uL
+	Agent = 0x80000000000uL,
+	[Keyword(AutoAppend = false)]
+	Overdraft = 0x100000000000uL,
+	[Keyword(AutoAppend = false)]
+	CopyHint = 0x200000000000uL,
+	[Keyword(AutoAppend = false)]
+	FriendCard = 0x1000000000000uL,
+	[Keyword(AutoAppend = false)]
+	Friend = 0x2000000000000uL,
+	[Keyword(AutoAppend = false)]
+	FriendSummoned = 0x4000000000000uL,
+	[Keyword(AutoAppend = false)]
+	Loyalty = 0x8000000000000uL,
+	[Keyword(AutoAppend = false)]
+	Deploy = 0x10000000000000uL,
+	[Keyword(AutoAppend = false)]
+	Magic = 0x20000000000000uL,
+	[Keyword(AutoAppend = false)]
+	Leave = 0x40000000000000uL
 }

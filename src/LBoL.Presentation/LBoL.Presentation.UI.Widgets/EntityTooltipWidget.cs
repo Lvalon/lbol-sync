@@ -250,7 +250,7 @@ public class EntityTooltipWidget : MonoBehaviour
 
 	public void SetDoll(Doll doll)
 	{
-		SetContent(doll.Name, Rarity.Common, Enumerable.Empty<Keyword>(), Enumerable.Empty<IDisplayWord>(), null, doll.Description);
+		SetContent(doll.Name, Rarity.Common, Enumerable.Empty<Keyword>(), doll.EnumerateDisplayWords(GameMaster.ShowVerboseKeywords), null, doll.Description);
 		rarityText.gameObject.SetActive(value: false);
 		root.localPosition = Vector3.zero;
 		RectTransform.sizeDelta = root.sizeDelta;

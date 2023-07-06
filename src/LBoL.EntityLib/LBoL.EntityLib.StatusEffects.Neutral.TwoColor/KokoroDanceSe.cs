@@ -12,9 +12,9 @@ public sealed class KokoroDanceSe : StatusEffect
 {
 	protected override void OnAdded(Unit unit)
 	{
-		foreach (EnemyUnit alife in Battle.EnemyGroup.Alives)
+		foreach (EnemyUnit allAliveEnemy in Battle.AllAliveEnemies)
 		{
-			ReactOwnerEvent(alife.StatusEffectAdded, OnEnemyStatusEffectAdded);
+			ReactOwnerEvent(allAliveEnemy.StatusEffectAdded, OnEnemyStatusEffectAdded);
 		}
 		HandleOwnerEvent(Battle.EnemySpawned, OnEnemySpawned);
 	}

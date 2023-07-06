@@ -236,15 +236,19 @@ public abstract class Adventure : IInitializable
 	[UsedImplicitly]
 	public IEnumerator UpgradeDeckCards(string description, bool canCancel = false)
 	{
-		UpgradeCardInteraction interaction = new UpgradeCardInteraction(GameRun.BaseDeck.Where((Card c) => c.CanUpgrade))
+		List<Card> list = GameRun.BaseDeck.Where((Card c) => c.CanUpgrade).ToList();
+		if (list.Count > 0)
 		{
-			CanCancel = canCancel,
-			Description = description
-		};
-		yield return GameRun.InteractionViewer.View(interaction);
-		if (!interaction.IsCanceled)
-		{
-			GameRun.UpgradeDeckCards(new Card[1] { interaction.SelectedCard }, triggerVisual: true);
+			UpgradeCardInteraction interaction = new UpgradeCardInteraction(list)
+			{
+				CanCancel = canCancel,
+				Description = description
+			};
+			yield return GameRun.InteractionViewer.View(interaction);
+			if (!interaction.IsCanceled)
+			{
+				GameRun.UpgradeDeckCards(new Card[1] { interaction.SelectedCard }, triggerVisual: true);
+			}
 		}
 	}
 
@@ -252,15 +256,19 @@ public abstract class Adventure : IInitializable
 	[UsedImplicitly]
 	public IEnumerator RemoveDeckCards(string description, int min, int max, bool canCancel = false)
 	{
-		SelectCardInteraction interaction = new SelectCardInteraction(min, max, GameRun.BaseDeckWithOutUnremovable)
+		List<Card> list = GameRun.BaseDeckWithOutUnremovable.ToList();
+		if (list.Count > 0)
 		{
-			CanCancel = canCancel,
-			Description = description
-		};
-		yield return GameRun.InteractionViewer.View(interaction);
-		if (!interaction.IsCanceled)
-		{
-			GameRun.RemoveDeckCards(interaction.SelectedCards, triggerVisual: true);
+			SelectCardInteraction interaction = new SelectCardInteraction(min, max, list)
+			{
+				CanCancel = canCancel,
+				Description = description
+			};
+			yield return GameRun.InteractionViewer.View(interaction);
+			if (!interaction.IsCanceled)
+			{
+				GameRun.RemoveDeckCards(interaction.SelectedCards);
+			}
 		}
 	}
 
@@ -268,32 +276,43 @@ public abstract class Adventure : IInitializable
 	[UsedImplicitly]
 	public IEnumerator RemoveDeckCards(string description, bool canCancel = false)
 	{
-		RemoveCardInteraction interaction = new RemoveCardInteraction(GameRun.BaseDeckWithOutUnremovable)
+		List<Card> list = GameRun.BaseDeckWithOutUnremovable.ToList();
+		if (list.Count > 0)
 		{
-			CanCancel = canCancel,
-			Description = description
-		};
-		yield return GameRun.InteractionViewer.View(interaction);
-		if (!interaction.IsCanceled)
-		{
-			GameRun.RemoveDeckCards(new Card[1] { interaction.SelectedCard }, triggerVisual: true);
+			RemoveCardInteraction interaction = new RemoveCardInteraction(list)
+			{
+				CanCancel = canCancel,
+				Description = description
+			};
+			yield return GameRun.InteractionViewer.View(interaction);
+			if (!interaction.IsCanceled)
+			{
+				GameRun.RemoveDeckCards(new Card[1] { interaction.SelectedCard });
+			}
 		}
 	}
 
-	[RuntimeCommand("morphDeckCard", "")]
+	[RuntimeCommand("transformDeckCard", "")]
 	[UsedImplicitly]
-	public IEnumerator MorphDeckCard(string description, bool canCancel = false)
+	public IEnumerator TransformDeckCard(string description, string transformCard, bool upgrade = false, bool canCancel = false)
 	{
-		List<Card> cards = GameRun.BaseDeckWithOutUnremovable.Where((Card c) => c.CardType != CardType.Misfortune).ToList();
-		RemoveCardInteraction interaction = new RemoveCardInteraction(cards)
+		List<Card> list = GameRun.BaseDeckWithOutUnremovable.Where((Card c) => c.CardType != CardType.Misfortune).ToList();
+		if (list.Count > 0)
 		{
-			CanCancel = canCancel,
-			Description = description
-		};
-		yield return GameRun.InteractionViewer.View(interaction);
-		if (!interaction.IsCanceled)
-		{
-			GameRun.RemoveDeckCards(new Card[1] { interaction.SelectedCard }, triggerVisual: true);
+			Card tCard = Library.CreateCard(transformCard, upgrade);
+			GameRun.UpgradeNewDeckCardOnFlags(tCard);
+			TransformCardInteraction interaction = new TransformCardInteraction(list)
+			{
+				TransformCard = tCard,
+				CanCancel = canCancel,
+				Description = description
+			};
+			yield return GameRun.InteractionViewer.View(interaction);
+			if (!interaction.IsCanceled)
+			{
+				GameRun.RemoveDeckCards(new Card[1] { interaction.SelectedCard }, triggerVisual: false);
+				GameRun.AddDeckCard(tCard);
+			}
 		}
 	}
 

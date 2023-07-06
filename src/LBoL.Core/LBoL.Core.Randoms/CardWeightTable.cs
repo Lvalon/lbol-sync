@@ -10,15 +10,17 @@ public sealed class CardWeightTable
 
 	public static readonly CardWeightTable WithoutTool = new CardWeightTable(RarityWeightTable.AllOnes, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot);
 
-	public static readonly CardWeightTable OnlyTool = new CardWeightTable(RarityWeightTable.AllOnes, OwnerWeightTable.Valid, CardTypeWeightTable.OnlyTool);
+	public static readonly CardWeightTable OnlyTool = new CardWeightTable(RarityWeightTable.ShopCard, OwnerWeightTable.Valid, CardTypeWeightTable.OnlyTool);
 
-	public static readonly CardWeightTable ShopAtk = new CardWeightTable(RarityWeightTable.AllOnes, OwnerWeightTable.Valid, CardTypeWeightTable.OnlyAttack);
+	public static readonly CardWeightTable ShopAtk = new CardWeightTable(RarityWeightTable.ShopCard, OwnerWeightTable.Hierarchy, CardTypeWeightTable.OnlyAttack);
 
-	public static readonly CardWeightTable ShopDef = new CardWeightTable(RarityWeightTable.AllOnes, OwnerWeightTable.Valid, CardTypeWeightTable.OnlyDefense);
+	public static readonly CardWeightTable ShopDef = new CardWeightTable(RarityWeightTable.ShopCard, OwnerWeightTable.Hierarchy, CardTypeWeightTable.OnlyDefense);
 
-	public static readonly CardWeightTable ShopSkl = new CardWeightTable(RarityWeightTable.AllOnes, OwnerWeightTable.Valid, CardTypeWeightTable.OnlySkill);
+	public static readonly CardWeightTable ShopSkl = new CardWeightTable(RarityWeightTable.ShopCard, OwnerWeightTable.Hierarchy, CardTypeWeightTable.OnlySkill);
 
-	public static readonly CardWeightTable ShopAbl = new CardWeightTable(RarityWeightTable.AllOnes, OwnerWeightTable.Valid, CardTypeWeightTable.OnlyAbility);
+	public static readonly CardWeightTable ShopAbl = new CardWeightTable(RarityWeightTable.ShopCard, OwnerWeightTable.Hierarchy, CardTypeWeightTable.OnlyAbility);
+
+	public static readonly CardWeightTable ShopFri = new CardWeightTable(RarityWeightTable.ShopCard, OwnerWeightTable.Hierarchy, CardTypeWeightTable.OnlyFriend);
 
 	public RarityWeightTable RarityTable { get; }
 

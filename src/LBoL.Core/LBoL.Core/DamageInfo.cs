@@ -23,6 +23,18 @@ public struct DamageInfo : IEquatable<DamageInfo>
 
 	public float Amount => Damage + DamageBlocked + DamageShielded;
 
+	public bool ZeroDamage
+	{
+		get
+		{
+			if (Damage == 0f && DamageBlocked == 0f)
+			{
+				return DamageShielded == 0f;
+			}
+			return false;
+		}
+	}
+
 	internal DamageInfo(float damage, DamageType type, bool isGrazed = false, bool isAccuracy = false)
 	{
 		Damage = damage;

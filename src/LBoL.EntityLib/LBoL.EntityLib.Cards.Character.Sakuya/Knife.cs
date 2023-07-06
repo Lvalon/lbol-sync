@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Base.Extensions;
@@ -6,6 +7,7 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Cards;
 using LBoL.Core.Units;
+using LBoL.EntityLib.StatusEffects.Reimu;
 using LBoL.EntityLib.StatusEffects.Sakuya;
 
 namespace LBoL.EntityLib.Cards.Character.Sakuya;
@@ -72,12 +74,17 @@ public sealed class Knife : Card
 
 	private IEnumerable<BattleAction> LeaveHandReactor()
 	{
-		EnemyUnit unit = Battle.EnemyGroup.Alives.MinBy((EnemyUnit enemyUnit) => enemyUnit.Hp);
-		yield return AttackAction(unit, DropDamage, IsUpgraded ? "TSakuyaKnifeAutoB" : "TSakuyaKnifeAuto");
+		EnemyUnit target = Battle.EnemyGroup.Alives.FirstOrDefault((EnemyUnit enemy) => enemy.HasStatusEffect<KnifeTarget>()) ?? Battle.EnemyGroup.Alives.MinBy((EnemyUnit unit) => unit.Hp);
+		yield return AttackAction(target, DropDamage, IsUpgraded ? "TSakuyaKnifeAutoB" : "TSakuyaKnifeAuto");
 		if (Battle.Player.HasStatusEffect<DangerousMagicianSe>())
 		{
 			int level = Battle.Player.GetStatusEffect<DangerousMagicianSe>().Level;
 			yield return BuffAction<TimeAuraSe>(level, 0, 0, 0, 0f);
+		}
+		if (Battle.Player.HasStatusEffect<EvilTuiZhiSe>())
+		{
+			EvilTuiZhiSe statusEffect = Battle.Player.GetStatusEffect<EvilTuiZhiSe>();
+			yield return statusEffect.TakeEffect();
 		}
 		Battle.IncreaseCounter<KnifeAchievementCounter>();
 	}

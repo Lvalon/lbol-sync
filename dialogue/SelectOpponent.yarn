@@ -4,6 +4,7 @@
 // <<declare $name3 = "">>
 // <<declare $opponent1 = "">>
 // <<declare $opponent2 = "">>
+// <<declare $opponent3 = "">>
 // <<declare $name = "">>
 // <<declare $selection = 0>>
 
@@ -18,6 +19,9 @@ Who do you think might have a clue to the culprit? \n \nChoose your |opponent|, 
 -> [{$opponent2}] #line:01fb81d
     <<set $selection to 2>>
     <<set $name to $name2>>
+-> [{$opponent3}] #line:02a4885
+    <<set $selection to 3>>
+    <<set $name to $name3>>
 <<lPlayerName>>
 It feels like {$name} might know something. #line:0c1b5b8
 {getPlayerName()} decided to exit the bamboo forest #line:0e23a56

@@ -11,7 +11,7 @@ public class CommonButtonWidget : MonoBehaviour, IPointerEnterHandler, IEventSys
 	protected int audioIndex;
 
 	[SerializeField]
-	protected Button button;
+	public Button button;
 
 	[SerializeField]
 	[Range(1f, 1.2f)]

@@ -40,16 +40,18 @@ MarisaR:
   FlavorText: Les trigrammes des éléments primordiaux sont imprimés dessus.
 SakuyaU:
   Description: "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Sakuya|\
-    \ sont ajoutées aux cartes disponibles.\nPiochez {Value1} {Value1:plural one='carte'\
-    \ other='cartes'} de plus pendant l'étape de pioche."
+    \ sont ajoutées aux cartes disponibles.\nÀ chaque combat, Piochez {Value1} {Value1:plural\
+    \ one='carte' other='cartes'} de plus à l'étape de pioche pendant {Value2:plural\
+    \ one='% tour' other='% tours'}."
   Name: Poker Magique
   FlavorText: Femme de chambre appliquée, distribuant des cartes en rafale.
 CirnoU:
   Description: "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Cirno|\
-    \ sont ajoutées aux cartes disponibles.\nLes cartes d'attaque bleues appliquent\
-    \ également le |Froid| à leur(s) cible(s)."
-  Name: Cristal de Glace de Cirno
-  FlavorText: (conception sujette à changement)
+    \ sont ajoutées aux cartes disponibles.\nAu début du premier tour que {PlayerName}\
+    \ effectue, ajoutez {Value1} |Crista{Value1:plural one='l' other='ux'} de glace|\
+    \ à votre main."
+  Name: Ailes de Cristal de Glace
+  FlavorText: La manière dont ça permet de voler est inconnue.
 PiaoliangPanzi:
   Description: "Ajoute {BaseMana} à la base de mana.\nAu début du premier tour à chaque\
     \ combat, {PlayerName} améliore {Value1} cartes aléatoires dans la main jusqu'à\
@@ -57,9 +59,8 @@ PiaoliangPanzi:
   Name: Pile d'Assiettes
   FlavorText: La méthode d'utilisation consiste à les jeter et à les casser.
 DatiangouMaifan:
-  Description: "Ajoute {BaseMana} à la base de mana.\nAprès chaque {Value1:plural\
-    \ one='combat,' other='suite de % combats,'} {PlayerName} gagne {Value2} <sprite=\"\
-    Point\" name=\"Power\">."
+  Description: "Ajoute {BaseMana} à la base de mana.\nÀ la fin de chaque combat, {PlayerName}\
+    \ gagne {Value1} <sprite=\"Point\" name=\"Power\">."
   Name: Riz d'Orge du Grand Tengu
   FlavorText: Le goût est moyen.
 Bingzhilin:
@@ -126,11 +127,12 @@ SakuyaW:
   FlavorText: Tant qu'il y a suffisamment de couteaux en réserve, il n'est pas nécessaire
     de reprendre le couteau de lancer.
 CirnoG:
-  Name: Branche Verte de la Fée
+  Name: Branche Verte Luxuriante
   Description: "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Cirno|\
-    \ sont ajoutées aux cartes disponibles.\nLorsqu'une |Croissance| de carte est\
-    \ effectuée, elle se produit {Value1} fois supplémentaire."
-  FlavorText: (conception sujette à changement)
+    \ sont ajoutées aux cartes disponibles.\nLorsque {PlayerName} commence son premier\
+    \ tour, ajoutez {Value1} |Fleur{Value1:plural one='' other='s'} d'Été| à votre\
+    \ main."
+  FlavorText: Prospérera même face à l'adversité.
 KoishiG:
   Name: Rose Épineuse
   Description: "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Koishi|\
@@ -314,8 +316,9 @@ Xunlongchi:
     et a laissé le duo derrière lui.
 TiangouDunpai:
   Name: Bouclier du Loup Tengu
-  Description: Chaque fois que {PlayerName} devrait subir {Value1} dégâts non bloqués
-    ou moins, elle subit {Value2} dégâts à la place.
+  Description: Lorsque {PlayerName} joue une carte de défense pour la première fois
+    dans un tour, gagnez {Value1} |Puissance{Value1:plural one=' temporaire' other='s
+    temporaires'}|.
   FlavorText: Il semble raconter l'histoire de la feuille d'érable.
 BaochuanMoxing:
   Name: Modèle de Bateau au Trésor
@@ -486,9 +489,13 @@ XiwangMianju:
   FlavorText: Un espoir retrouvé.
 DiyinLeigu:
   Name: Grosse Caisse Lourde
-  Description: Chaque fois que {Value1} cartes de défense sont jouées dans un tour,
-    infligez {Value2} dégât{Value2:plural one='' other='s'} à chaque ennemi.
+  Description: "Dans le même tour, lorsque la carte jouée partage une couleur avec\
+    \ la précédente, {PlayerName} gagne {Value1:plural one='% |Puissance temporaire|'\
+    \ other='% |Puissances temporaires|'}."
   FlavorText: Quand les enfants passent, ils aiment jouer avec et frapper dessus.
+  ExtraDescription: "Dans le même tour, lorsque la carte jouée partage une couleur\
+    \ avec la précédente, {PlayerName} gagne {Value1:plural one='% |Puissance temporaire|'\
+    \ other='% |Puissances temporaires|'}.\nLa dernière couleur est {LastColor}."
 LoushuiShaozi:
   Name: Louche qui Fuit
   Description: Chaque fois que {Value1} carte{Value1:plural one='' other='s'} de talent
@@ -871,16 +878,12 @@ KongZhanpinhe:
   Description: Les |Merveilles| ne peuvent plus être trouvées.
   FlavorText: La boîte en verre finement taillée dépasse le niveau du bon sens de
     Gensokyo.
-InitialAttackDoll:
-  Name: (WIP) Poupée d'Attaque
-  Description: (WIP) Configurez une Poupée d'Attaque au début du combat
-InitialDefenseDoll:
-  Name: (WIP) Poupée de Défense
-  Description: (WIP) Configurez une Poupée d'Attaque au début du combat
 PingfanDao:
   Name: Couteau Ordinaire
-  Description: "Augmente les dégâts d'attaque des cartes de base.\nLe coût initial\
-    \ augmente de {Mana}, et les dégâts augmentent de {Value2}."
+  Description: "Augmente les dégâts d'attaque des cartes de base.\nSi une carte d'attaque\
+    \ de base a un coût initial de {Mana}, elle inflige {Value1} dégât{Value1:plural\
+    \ one=' supplémentaire' other='s supplémentaires'}. Sinon, elle inflige {Value2}\
+    \ dégât{Value1:plural one=' supplémentaire' other='s supplémentaires'}."
   FlavorText: Juste un des nombreux couteaux de Gensokyo.
 IdolTshirt:
   Name: T-Shirt d'Idole
@@ -898,3 +901,25 @@ Qingshu:
 SihunYu:
   Name: Pendentif du Mal
   FlavorText: Orbe des Quatre Âmes
+MaorongWanju:
+  Description: Toutes les cartes |alliées| obtiennent {Value1} point{Value1:plural
+    one='' other='s'} de |soutien| supplémentaire{Value1:plural one='' other='s'}.
+  Name: Peluche
+  FlavorText: '"Personne ne peut résister à la tentation de la toucher."'
+YichuiPiao:
+  Description: Pendant que {PlayerName} effectue son tour, si la main est vide, piochez
+    une carte.
+  Name: Gourde Ibuki
+  FlavorText: Peut verser du saké indéfiniment.
+AliceW:
+  Name: Poupée Shanghai
+  Description: "Ajoute {BaseMana} à la base de mana. Les cartes exclusives de |Alice|\
+    \ sont ajoutées aux cartes disponibles.\nAu début du combat, déployez une |e:Poupée\
+    \ Shanghai|."
+  FlavorText: (conception sujette à changement)
+AliceB:
+  Name: Détonateur
+  Description: "Ajoute {BaseMana} à la base de mana. Les cartes exclusives de |Alice|\
+    \ sont ajoutées aux cartes disponibles.\n|Évacuer||e:Poupée Hourai| Inflige des\
+    \ dégâts doublés."
+  FlavorText: (conception sujette à changement)

@@ -31,6 +31,21 @@ public sealed class LocaleSettingItem
 		{
 			Name = "Français",
 			Locale = Locale.Fr
+		},
+		new LocaleSettingItem
+		{
+			Name = "한국어",
+			Locale = Locale.Ko
+		},
+		new LocaleSettingItem
+		{
+			Name = "Español",
+			Locale = Locale.Es
+		},
+		new LocaleSettingItem
+		{
+			Name = "日本語",
+			Locale = Locale.Ja
 		}
 	};
 

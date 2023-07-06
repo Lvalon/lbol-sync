@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Base.Extensions;
@@ -38,6 +37,8 @@ public sealed class Seija : EnemyUnit
 
 	private MoveType Next { get; set; }
 
+	public RandomGen SeijaRng { get; set; }
+
 	public int ItemCount { get; private set; }
 
 	private string LastType { get; set; }
@@ -52,6 +53,7 @@ public sealed class Seija : EnemyUnit
 	{
 		Next = ((Difficulty == GameDifficulty.Lunatic) ? MoveType.MultiShoot : MoveType.Start);
 		BigRoundCount = 0;
+		SeijaRng = new RandomGen(GameRun.FinalBossSeed);
 		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
 	}
 
@@ -70,7 +72,7 @@ public sealed class Seija : EnemyUnit
 		ItemCount = 1;
 		if (Difficulty == GameDifficulty.Lunatic)
 		{
-			yield return BuffByType(_pool);
+			yield return RandomBuff();
 			ItemCount = 2;
 		}
 		if (GameRun.FinalBossInitialDamage > 0)
@@ -96,7 +98,7 @@ public sealed class Seija : EnemyUnit
 	{
 		yield return PerformAction.Spell(this, "天下翻覆");
 		yield return PerformAction.Animation(this, "spell", 1f);
-		yield return BuffByType(_pool);
+		yield return RandomBuff();
 		ItemCount = 2;
 	}
 
@@ -104,29 +106,24 @@ public sealed class Seija : EnemyUnit
 	{
 		yield return PerformAction.Spell(this, "逆转攻势");
 		yield return PerformAction.Animation(this, "spell", 1f);
-		yield return PerformAction.Sfx("JingHua");
-		List<StatusEffect> list = StatusEffects.Where((StatusEffect se) => se.Type == StatusEffectType.Negative).ToList();
-		foreach (StatusEffect item in list)
-		{
-			yield return new RemoveStatusEffectAction(item);
-		}
+		yield return new RemoveAllNegativeStatusEffectAction(this);
 		switch (ItemCount)
 		{
 		case 2:
 			_pool.Add(typeof(MadokaBowSe));
 			_pool.Add(typeof(QiannianShenqiSe));
-			yield return BuffByType(_pool);
+			yield return RandomBuff();
 			break;
 		case 3:
 			_pool.Add(typeof(InfinityGemsSe));
 			_pool.Add(typeof(SakuraWandSe));
-			yield return BuffByType(_pool);
+			yield return RandomBuff();
 			break;
 		case 4:
-			yield return BuffByType(_pool);
+			yield return RandomBuff();
 			break;
 		case 5:
-			yield return BuffByType(_pool);
+			yield return RandomBuff();
 			break;
 		case 6:
 			yield return new ApplyStatusEffectAction<DragonBallSe>(this, null, null, null, null, 1f);
@@ -138,16 +135,11 @@ public sealed class Seija : EnemyUnit
 		BigRoundCount = itemCount;
 	}
 
-	private BattleAction BuffByType(ICollection<Type> pool)
+	private BattleAction RandomBuff()
 	{
-		Type type = pool.Sample(GameRun.FinalBossRng);
-		pool.Remove(type);
+		Type type = _pool.Sample(SeijaRng);
+		_pool.Remove(type);
 		LastType = type.Name;
-		return BuffByType(type);
-	}
-
-	private BattleAction BuffByType(Type type)
-	{
 		if (type == typeof(ShendengSe))
 		{
 			return new ApplyStatusEffectAction<ShendengSe>(this, 3, null, null, null, 1f);

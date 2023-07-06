@@ -12,6 +12,18 @@ namespace LBoL.EntityLib.Exhibits.Adventure;
 [UsedImplicitly]
 public sealed class Dahuoji : Exhibit
 {
+	public override string OverrideIconName
+	{
+		get
+		{
+			if (Counter != 0)
+			{
+				return Id + "Inactive";
+			}
+			return Id;
+		}
+	}
+
 	protected override void OnEnterBattle()
 	{
 		Counter = 0;

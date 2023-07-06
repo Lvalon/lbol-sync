@@ -104,7 +104,7 @@ public sealed class Marisa : EnemyUnit
 				break;
 			}
 			list.Shuffle(EnemyMoveRng);
-			yield return AddCardMove(GetMove(3), list, 0, PerformAction.Animation(this, "defend"), withSpell: true);
+			yield return AddCardMove(GetMove(3), list, AddCardZone.Discard, PerformAction.Animation(this, "defend"), withSpell: true);
 			break;
 		}
 		case MoveType.Charge:

@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Core;
 using LBoL.Core.Battle;
@@ -14,15 +13,34 @@ public sealed class NextTurnColdAll : StatusEffect
 {
 	protected override void OnAdded(Unit unit)
 	{
-		ReactOwnerEvent(Owner.TurnStarting, OnOwnerTurnStarting);
+		ReactOwnerEvent(Owner.TurnStarted, OnOwnerTurnStarted);
 	}
 
-	private IEnumerable<BattleAction> OnOwnerTurnStarting(UnitEventArgs args)
+	private IEnumerable<BattleAction> OnOwnerTurnStarted(UnitEventArgs args)
 	{
-		foreach (EnemyUnit item in Battle.EnemyGroup.Where((EnemyUnit u) => u.IsAlive))
+		if (Battle.BattleShouldEnd)
 		{
-			yield return new ApplyStatusEffectAction<Cold>(item);
+			yield break;
 		}
-		yield return new RemoveStatusEffectAction(this);
+		NotifyActivating();
+		int i = 0;
+		while (true)
+		{
+			if (i < Level)
+			{
+				if (Battle.BattleShouldEnd)
+				{
+					break;
+				}
+				foreach (EnemyUnit allAliveEnemy in Battle.AllAliveEnemies)
+				{
+					yield return new ApplyStatusEffectAction<Cold>(allAliveEnemy);
+				}
+				i++;
+				continue;
+			}
+			yield return new RemoveStatusEffectAction(this);
+			break;
+		}
 	}
 }

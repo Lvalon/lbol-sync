@@ -63,7 +63,7 @@ public sealed class GameRunSaveData
 
 	public ulong DebutRng;
 
-	public ulong FinalBossRng;
+	public ulong FinalBossSeed;
 
 	public ulong UISeed;
 
@@ -95,6 +95,12 @@ public sealed class GameRunSaveData
 	public int Money;
 
 	public int TotalMoney;
+
+	public int UltimateUseCount;
+
+	public int ReloadTimes;
+
+	public bool ShowRandomResult;
 
 	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitDefaults)]
 	public int ShopRemoveCardCounter;
@@ -147,4 +153,6 @@ public sealed class GameRunSaveData
 	public AdventureSaveData AdventureState;
 
 	public int FinalBossInitialDamage;
+
+	public string ExtraExhibitReward;
 }

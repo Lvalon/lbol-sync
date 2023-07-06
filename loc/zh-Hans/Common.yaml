@@ -46,6 +46,7 @@ Game:
   NextStage: 进入下一幕
   Achievement: 成就
   UnlockLevel: 调查等级
+  Passive: ' 被动'
 
 Explain:
   Title: 说明
@@ -95,6 +96,7 @@ UI:
   Numbers: ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"]
   Divide: 、
   SideCloseHint: 点击边缘处关闭
+  SkipHint: 按下{0}以快进
   SeRemove: '{0} 消失'
   SeAmulet: '抵挡 {0}'
   SpellTitled: '  {0}「{1}」'
@@ -136,6 +138,7 @@ StartGame:
   InvalidSeed: 无效种子
   SetJadeBox: 设定玉匣
   JadeBoxLock: 玉匣系统将在调查等级10级时解锁。
+  JadeBoxSelectedCount: 已选择 {0}/{1}
   NoClearHind: 设定了种子或玉匣的游戏，不被计入通关，也无法解锁成就。
   OpeningComic: 观看序幕剧情
   StoryMode: 故事模式
@@ -173,16 +176,20 @@ StartGame:
     调查等级达到 4 级后开始解锁。
   Puzzles: '{0}个难题'
   LockPuzzle: 调查等级达到 {0} 级后解锁
+  ShowRandomResult: '揭示命运'
+  NotShowRandomResult: '未知命运'
+  ShowRandomResultTitle: '揭示既定的命运'
+  NotShowRandomResultTitle: '不揭示既定的命运'
+  ShowRandomResultDescription: |-
+    是否在「友好相遇」事件选项中显示随机获得的卡牌、展品等结果。
+    随机结果对于本场游戏是确定的，且不会由于重开游戏而改变。
 
-JadeBoxPage:
-  JadeBoxHint: |-
-    接受永琳的特制道具，玉匣附带强力且怪异的能力，希望你做好了掌握这份能力的准备。
-    使用玉匣的游戏将不会视为通关，且无法解锁成就。
-  JadeBoxDaily: 每日玉匣
-  JadeBoxRandom: 随机玉匣
-  JadeBoxRandomHint: 每当成功进入第一幕的最终关卡后，刷新一次随机结果。
-  JadeBoxLast: 继承上次玉匣
-  JadeBoxList: 查看所有玉匣
+    <color=#dd7473>哦吼吼吼——感受我的力量吧！
+  NotShowRandomResultDescription: |-
+    是否在「友好相遇」事件选项中显示随机获得的卡牌、展品等结果。
+    随机结果对于本场游戏是确定的，且不会由于重开游戏而改变。
+
+    <color=#dd7473>不需要我的帮助吗，哼！
 
 Museum:
   UpgradedFilter: 升级
@@ -210,6 +217,13 @@ Museum:
     T5: 普通
     T6: 商店
     T7: 事件&其它
+  AchievementCount: 已获得成就
+  All: 全部
+  Unlock: 已获得
+  NotUnlock: 未获得
+  Hidden: 隐藏成就
+  HiddenDescription: 这个成就的细节在解锁后才会显示。
+  TextFilterHint: 检索文本
 
 Setting:
   Main: 综合
@@ -248,10 +262,6 @@ Setting:
   TooltipSizeDescription: 调整卡牌、展品等提示框的整体大小。
   Large: 大
   Small: 小
-  RandomResult: 事件中显示随机结果
-  RandomResultDescription: |-
-    是否在事件对话中显示随机获得的卡牌、展品等结果。
-    随机结果对于本场游戏是确定的，且不会由于重开游戏而改变。
   Show: 显示
   Hide: 隐藏
   AnimatingEnvironment: 使用动态背景
@@ -260,6 +270,10 @@ Setting:
   SingleEnemyAutoSelectDescription: 是否在剩下单个敌人时自动打出需要选择目标的牌。
   ShowShortcut: 显示手牌快捷键
   ShowShortcutDescription: 在手牌上方显示快速选择按键文本
+  ShowReload: 显示回到过去次数
+  ShowReloadDescription: 在地图界面显示本次游戏的回到过去次数、是否揭示命运状态
+  Shake: 屏幕震动
+  ShakeDescription: 战斗内的伤害是否产生屏幕震动
   Enable: 启用
   Disable: 禁用
   XCostWarning: 费用 X 空法力提示
@@ -308,10 +322,12 @@ Setting:
 History:
   Puzzles: '{0}个难题'
   Mana: 法力
-  Money: 金钱 {0}
   Exhibit: 展品总数：{0}
   Card: 卡牌总数：{0}
   StatsSegment: '{0}：{1}'
+  AutoSeed: '随机的种子'
+  NotAutoSeed: '设置的种子'
+  ReloadTimes: '回到过去次数：{0}'
   PlayedTime: '调查花费时间：{0}'
 
 System:
@@ -381,6 +397,10 @@ Chat:
   Terminator3: |-
     严重损伤...
     修复中...
+  #月兔
+  HardworkRabbit1: 发现地球人型目标！
+  HardworkRabbit2: 我还要再加把劲！
+  LazyRabbit: 小玉真没用啊，这下我都没法摸鱼了。
   
   #三月精
   Sunny1: 今天一定要让{0:cs}见识我们的厉害！
@@ -443,12 +463,14 @@ ErrorChat:
   MoneyNotEnough: 没有足够金钱
   LowMana: 没有足够的法力
   LowPower: 没有足够的能量
+  LowLoyalty: 同伴的支援度不足
   CardNotInHand: 指定的牌已不在手牌中
   CardNotUsable: 无法使用这张牌
   CardCostChanged: 指定的牌费用已发生改变
   CardFengyin: 我被封印了
   CardDrunk: 我没醉！
   CardCharm: 我使不上劲了
+  CardHuiye: 时间不够了
   UsUsedThisBattle: 这场战斗中已经使用过符卡了
   UsUsedThisTurn: 这回合已经使用过符卡了
   TargetAlreadyDead: 目标已经死亡
@@ -489,7 +511,10 @@ Shop:
 Cards:
   UpgradeTips: 请选择一张牌进行升级
   RemoveTips: 请选择一张牌永久移除
+  TransformTips: 请选择一张牌变化
   UpgradeDialog: 确定升级卡牌？
+  RemoveDialog: 确定移除卡牌？
+  TransformDialog: 确定变化卡牌？
   Size: ' {0} 张牌'
   Show: 悬停/右键卡牌，以查看详细信息
   Remove: 从牌库中移除 {0} 张牌
@@ -561,6 +586,7 @@ CardType:
   Defense: 防御
   Skill: 技能
   Ability: 能力
+  Friend: 同伴
   Tool: 道具
   Status: 状态
   Misfortune: 厄运

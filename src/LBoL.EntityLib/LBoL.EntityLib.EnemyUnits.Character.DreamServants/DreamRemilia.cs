@@ -12,7 +12,7 @@ public sealed class DreamRemilia : EnemyUnit
 	public override void OnSpawn(EnemyUnit spawner)
 	{
 		React(new ApplyStatusEffectAction<DreamServant>(this));
-		int? limit = 5;
+		int? limit = Count2;
 		React(new ApplyStatusEffectAction<ScarletDestiny>(this, null, null, null, limit));
 	}
 

@@ -11,7 +11,7 @@ namespace LBoL.EntityLib.Cards.Neutral.Green;
 [UsedImplicitly]
 public sealed class YuyukoSing : Card
 {
-	public override bool CanUpgrade => true;
+	public override bool CanUpgrade => UpgradeCounter < 99;
 
 	public override bool IsUpgraded
 	{
@@ -35,7 +35,7 @@ public sealed class YuyukoSing : Card
 			{
 				return 0;
 			}
-			return UpgradeCounter.Value * (UpgradeCounter.Value + 5);
+			return (UpgradeCounter.Value + 5) * UpgradeCounter.Value;
 		}
 	}
 

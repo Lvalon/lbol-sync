@@ -6,6 +6,9 @@
 // <<declare $hostId = "">>
 // <<declare $hostName = "">>
 // <<declare $debutName = "">>
+// <<declare $seijaFlag = false>>
+// <<declare $seijaItem = "">>
+// <<declare $seijaItemName = "">>
 
 title: Main
 ---
@@ -15,10 +18,13 @@ title: Main
 "I can help divine your ultimate foe, or what destiny may befall you next." #line:0b3de88
 <<optionTooltip 1 "Explain.Title" "Explain.SaveWhenSelect">>
 <<optionTooltip 2 "Explain.Title" "Explain.SaveWhenSelect">>
+<<optionTooltip 3 "Explain.Title" "Explain.SaveWhenSelect">>
 -> [Fortune Telling] Pay {$money} <sprite="Point" name="Gold">. Reveal the Boss of the third Act. #line:07cdbe4
     <<saveAndJump Boss>>
 -> [Dream Interpretation] Pay {$money} <sprite="Point" name="Gold">. Reveal the first Friend Event in the third Act. <<if $firstFlag>> #line:0152f90
     <<saveAndJump FirstAdventure>>
+-> [Face Observation] Pay {$money} <sprite="Point" name="Gold">. Reveal the first item of True Final Boss. <<if $seijaFlag>> #line:09db3f2
+    <<saveAndJump Seija>>
 -> [Leave] Nothing happens. #line:028834f
     <<lPlayerName>>
     "What are you talking about?" #line:010d2bd
@@ -66,4 +72,26 @@ title: FirstAdventure
 <<endif>>
 <<lPlayerName>>
 "Not bad for a hermit!" #line:078d2f8
+===
+
+title: Seija
+---
+<<consumeMoney {$money}>>
+<<uiSound Bought>>
+<<lEnemyName Budu>>
+"Her first item is {$seijaItemName}." #line:02c2c1f
+<<if $seijaItem == "Shendeng">>
+    <<lEnemyName Budu>>
+    "It will impose a negative status on you. Be careful to prepare medical equipment; or ask Keine for a magic item." #line:07e0edb
+<<endif>>
+<<if $seijaItem == "HolyGrail">>
+    <<lEnemyName Budu>>
+    "It takes away all your non-Shining exhibits. Don't buy exhibits unless they take effect on the first turn" #line:0062be2
+<<endif>>
+<<if $seijaItem == "SihunYu">>
+    <<lEnemyName Budu>>
+    "It will attract more and more enemies. Be prepared for some danmaku deal damage to all enemies!" #line:0d65829
+<<endif>>
+<<lPlayerName>>
+"Not bad for a hermit!" #line:0a49e01
 ===

@@ -55,31 +55,29 @@ SakuyaW:
 SakuyaU:
   Description: |-
     Adds {BaseMana} to the mana base. Cards unique to |Sakuya| are added to the card pool.
-    Draw {Value1} more {Value1:plural one='card' other='cards'} during each draw step.
+    During the first {Value2} turn{Value2:plural one='' other='s'} of each combat, draw {Value1} more {Value1:plural one='card' other='cards'} during the draw step.
   Name: Magic Poker
   FlavorText: Hardworking maids, online licensing (Chinese meme).
 CirnoU:
   Description: "Adds {BaseMana} to the mana base. Cards unique to |Cirno| are added\
-    \ to the card pool.\nBlue attack cards also apply |Cold|."
-  FlavorText: '{Work in progress...)'
-
-  Name: Cirno's Ice Crystal
+    \ to the card pool.\nAt the start of {PlayerName}'s first turn each combat, add\
+    \ {Value1} |Glacier{Value1:plural one='' other='s'}| to the hand."
+  Name: Ice Crystal Wings
 CirnoG:
   Description: "Adds {BaseMana} to the mana base. Cards unique to |Cirno| are added\
-    \ to the card pool."
-  FlavorText: '(Work in progress...)'
-
+    \ to the card pool.\nAt the start of {PlayerName}'s first turn each combat, add\
+    \ {Value1} |Midsummer Flowers| to the hand."
   Name: Fairy's Green Branch
 KoishiG:
   Description: "Adds {BaseMana} to the mana base. Cards unique to |Koishi| are added\
-    \ to the card pool."
-  FlavorText: '(Work in progress...)'
+    \ to the card pool.\nAt the start of each combat, {PlayerName} enters |Super-Ego|."
+  FlavorText: '(Subject to change.)'
 
   Name: Thorny Rose
 KoishiB:
   Description: "Adds {BaseMana} to the mana base. Cards unique to |Koishi| are added\
-    \ to the card pool."
-  FlavorText: '(Work in progress...)'
+    \ to the card pool.\nWhenever {PlayerName} enters |Id|, gain {Value1} |Barrier|."
+  FlavorText: '(Subject to change.)'
 
   Name: Imaginary Friend
 PiaoliangPanzi:
@@ -91,13 +89,13 @@ PiaoliangPanzi:
 DatiangouMaifan:
   Description: |-
     Adds {BaseMana} to the mana base.
-    After every {Value1:plural one='combat,' other='% combats,'} {PlayerName} gains {Value2} <sprite="Point" name="Power">.
+    After each combat, {PlayerName} gains {Value1} <sprite="Point" name="Power">.
   Name: Great Tengu's Barley Rice
   FlavorText: The taste is average.
 Bingzhilin:
   Description: |-
     Adds {BaseMana} to the mana base.
-    Whenever an ability is played, {Value1:plural one='% random card' other='% random cards'} in the hand |temporarily cost{Value1:plural one='s' other=''}| {Mana} less.
+    Whenever an ability card is played, {Value1:plural one='% random card' other='% random cards'} in the hand |temporarily cost{Value1:plural one='s' other=''}| {Mana} less.
   Name: Ice Scale
   FlavorText: It doesn't even melt when you hold it over a fire.
 ShijieSuipian:
@@ -216,7 +214,7 @@ Taozi:
   Description: When acquired, {PlayerName} gains {Value1} maximum life.
   Name: Peach
   FlavorText: Many people think it is from the hat of Tenshi, but in fact it comes
-    from the capital of the moon.
+    from the Lunar Capital.
 PenzaiYoutan:
   Description: Unspent mana isn't lost at the end of each turn.
   Name: Potted Udonge
@@ -237,8 +235,8 @@ Xunlongchi:
   Name: Dowsing Rods
   FlavorText: Its former owner decided to have a real adventure and left them behind.
 TiangouDunpai:
-  Description: Whenever {PlayerName} would be dealt {Value1} or less unblocked damage,
-    they are dealt {Value2} damage instead.
+  Description: When {PlayerName} plays a defense card for the first time each turn,
+    gain {Value1} |Temporary Firepower|.
   Name: Wolf Tengu's Shield
   FlavorText: As if to tell the Maple Story.
 BaochuanMoxing:
@@ -360,8 +358,8 @@ PortalGun:
   Name: Portal Gun
   Description: Takane's shop prices are {Value1}% cheaper. Takane's shop no longer
     runs out of things to buy.
-  FlavorText: 'Aperture science assists you to travel freely between the earth and
-    the moon. AKA: Lunar Veil.'
+  FlavorText: 'Aperture science assists you to travel freely between the Earth and
+    the Moon. AKA: Lunar Veil.'
 TiangouYuyi:
   Description: '{PlayerName} may ignore paths when choosing the next level, up to
     {Counter} times.'
@@ -389,10 +387,13 @@ XiwangMianju:
   Name: Mask of Hope
   FlavorText: The hope of being rediscovered.
 DiyinLeigu:
-  Description: Whenever {Value1} defense cards are played in a turn, deal {Value2}
-    damage to each enemy.
+  Description: Whenever {PlayerName} plays a card that has the same color as the last
+    card played this turn, gain {Value1} |Temporary Firepower|.
   Name: Heavy Bass Drum
   FlavorText: Children love to knock a few times for fun when they pass by.
+  ExtraDescription: "Whenever {PlayerName} plays a card that has the same color as\
+    \ the last card played this turn, gain {Value1} |Temporary Firepower|.\nThe last\
+    \ card played was {LastColor}."
 LoushuiShaozi:
   Description: Whenever {Value1} skill cards are played in a turn, draw {Value2} cards.
   Name: Leaky Ladle
@@ -508,7 +509,7 @@ ShenmiPifeng:
   Description: At the end of {PlayerName}'s turn, gain {Value1} |Block| for each card
     in the hand.
   Name: Secret Cloak
-  FlavorText: Inside, it is written in Runes
+  FlavorText: Inside, it is written in Runes.
 ChuRenou:
   Description: "Negate the next {InitialCounter} |Misfortunes| added to the library.\n\
     {Counter} time{Counter:plural one='' other='s'} left."
@@ -542,7 +543,7 @@ Tuanzi:
   FlavorText: Suzumiya's special desserts are popular with hunters in human villages
     for their high calorie content.
 JingzhiChaju:
-  Description: '|Drinking tea| at a Gap recovers {Value1} more life.'
+  Description: '|Drinking Tea| at a Gap recovers {Value1} more life.'
   Name: Exquisite Tea Set
   FlavorText: Courtesy of Scarlet Devil Mansion, showcasing a 'sophisticated living'
     atmosphere.
@@ -608,7 +609,7 @@ Gongjuxiang:
 FaliJingdian:
   Description: Whenever the |Spell Card| is activated, gain {Mana}.
   Name: Sutra of Dharmatic Power
-  FlavorText: '"The sutra scrolls that have been enlightened by Byakuren Hiziri are
+  FlavorText: '"The sutra scrolls that have been enlightened by Byakuren Hijiri are
     very rare."'
 Huiyuanka:
   Description: Takane's shop prices are {Value1}% cheaper.
@@ -661,8 +662,8 @@ Guangjian:
   Description: When {PlayerName} deals damage for the first time each combat, apply
     {Value1} |Lock On| to the target(s).
   Name: Lightsaber
-  FlavorText: '"A weapon made in the capital of the moon that makes a humming sound
-    when wielded."'
+  FlavorText: '"A weapon made in the Lunar Capital that makes a humming sound when
+    wielded."'
 LuoboMoxing:
   Description: At the start of each Elite and Boss combat, gain {Value1} |Firepower|.
   Name: Robot Model
@@ -675,12 +676,11 @@ Moping:
   FlavorText: '"You can also bottle all kinds of divine power into it and use it at
     the right time."'
 JingboliJing:
-  Description: 'When |Scrying|, |Scry| {Value1} more cards.'
+  Description: 'Whenever {PlayerName} |scries|, |Scry| {Value1} additional cards.'
   Name: Cleansed Crystal Mirror
   FlavorText: You can see from inside what the weather will be like tomorrow.
 Headphone:
-  Description: Whenever a card with a |Synergy| effect is played, perform each |Synergy|
-    effect an additional time |d:(in addition to normal Synergy effects)|.
+  Description: Perform all |Synergy| effects of cards an additional time.
   Name: High Fidelity Headphones
   FlavorText: '"Low frequency dive, high frequency transparency."'
 WaijieYanjing:
@@ -837,3 +837,9 @@ Qingshu:
 SihunYu:
   Name: Pendants that emit evil spirits
   FlavorText: The Jewel of Four Souls
+MaorongWanju:
+  Description: Each |Teammate| card starts with {Value1} additional |Unity|.
+  Name: Plushie
+YichuiPiao:
+  Name: Ibuki Gourd
+  Description: During {PlayerName}'s turn, if the hand is empty, draw a card.

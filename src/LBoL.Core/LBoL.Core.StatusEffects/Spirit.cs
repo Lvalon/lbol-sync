@@ -39,6 +39,7 @@ public sealed class Spirit : StatusEffect, IOpposing<SpiritNegative>
 					{
 						args.Shield += Level;
 					}
+					args.AddModifier(this);
 				}
 			}
 		});
@@ -54,6 +55,7 @@ public sealed class Spirit : StatusEffect, IOpposing<SpiritNegative>
 				{
 					args.Shield += Level;
 				}
+				args.AddModifier(this);
 			}
 		});
 	}

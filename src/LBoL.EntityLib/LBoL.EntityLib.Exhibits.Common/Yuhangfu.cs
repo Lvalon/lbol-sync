@@ -1,3 +1,4 @@
+using LBoL.Base.Extensions;
 using LBoL.Core;
 
 namespace LBoL.EntityLib.Exhibits.Common;
@@ -11,7 +12,7 @@ public sealed class Yuhangfu : Exhibit
 
 	private void OnPlayerDamageTaking(DamageEventArgs args)
 	{
-		if ((int)args.DamageInfo.Damage > 0)
+		if (args.DamageInfo.Damage.RoundToInt() > 0)
 		{
 			NotifyActivating();
 			args.DamageInfo = args.DamageInfo.ReduceActualDamageBy(Value1);

@@ -31,7 +31,7 @@ public class MoveCardAction : EventBattleAction<CardMovingEventArgs>
 				{
 					yield return CreatePhase("AutoExile", () =>
 					{
-						Battle.React(new ExileCardAction(firstAutoExile), Args.Card, ActionCause.Card);
+						Battle.React(new ExileCardAction(firstAutoExile), Args.Card, ActionCause.AutoExile);
 					});
 				}
 			}

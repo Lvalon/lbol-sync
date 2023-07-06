@@ -65,7 +65,7 @@ public sealed class YaTiangou : EnemyUnit
 			break;
 		case MoveType.Buff:
 			yield return PositiveMove(GetMove(2), typeof(FastAttack), Power / 2, null, withSpell: true);
-			yield return AddCardMove(null, typeof(AyaNews), Count1, 1);
+			yield return AddCardMove(null, typeof(AyaNews), Count1, AddCardZone.Draw);
 			break;
 		default:
 			throw new ArgumentOutOfRangeException();

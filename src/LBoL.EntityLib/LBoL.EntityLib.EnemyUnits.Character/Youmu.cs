@@ -68,7 +68,7 @@ public sealed class Youmu : EnemyUnit
 			break;
 		case MoveType.AttackAndAddCard:
 			yield return AttackMove(Move1, Gun2, Damage2, 1, isAccuracy: false, multiGun: false, withSpell: true);
-			yield return AddCardMove(null, Library.CreateCards<Wushuai>(Count2), 1);
+			yield return AddCardMove(null, Library.CreateCards<Wushuai>(Count2), AddCardZone.Draw);
 			break;
 		case MoveType.Spell:
 			yield return new SimpleEnemyMove(Intention.SpellCard(SpellCard, Damage3, 3, isAccuracy: true), AttackActions(SpellCard, Gun3, Damage3, 3, isAccuracy: true));

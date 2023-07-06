@@ -16,6 +16,12 @@ public class JadeBoxToggle : MonoBehaviour
 	[SerializeField]
 	private Toggle toggle;
 
+	[SerializeField]
+	public Image icon;
+
+	[SerializeField]
+	public Image bg;
+
 	public bool IsOn => toggle.isOn;
 
 	public Toggle Toggle => toggle;

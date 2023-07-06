@@ -13,7 +13,6 @@ public sealed class Capital : JadeBox
 	protected override void OnEnterBattle()
 	{
 		ReactBattleEvent(Battle.Player.TurnEnding, OnTurnEnding);
-		ReactBattleEvent(Battle.BattleEnding, OnBattleEnding);
 	}
 
 	private IEnumerable<BattleAction> OnTurnEnding(UnitEventArgs args)
@@ -28,9 +27,8 @@ public sealed class Capital : JadeBox
 		}
 	}
 
-	private IEnumerable<BattleAction> OnBattleEnding(GameEventArgs args)
+	protected override void OnLeaveBattle()
 	{
-		int money = Mathf.CeilToInt((float)(GameRun.Money * Value3) / 100f);
-		yield return new GainMoneyAction(money);
+		GameRun.GainMoney(Mathf.CeilToInt((float)(GameRun.Money * Value3) / 100f));
 	}
 }

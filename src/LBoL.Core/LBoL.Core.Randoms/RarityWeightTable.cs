@@ -9,13 +9,13 @@ public sealed class RarityWeightTable
 
 	public static readonly RarityWeightTable BattleCard = new RarityWeightTable(1f, 1f, 0.5f, 0f);
 
+	public static readonly RarityWeightTable NoneRare = new RarityWeightTable(1f, 1f, 0f, 0f);
+
 	public static readonly RarityWeightTable EnemyCard = new RarityWeightTable(1f, 0.5f, 0.05f, 0f);
 
 	public static readonly RarityWeightTable EliteCard = new RarityWeightTable(1f, 0.8f, 0.15f, 0f);
 
 	public static readonly RarityWeightTable ShopCard = new RarityWeightTable(1f, 0.7f, 0.15f, 0f);
-
-	public static readonly RarityWeightTable ShopTool = new RarityWeightTable(1f, 0.4f, 0.15f, 0f);
 
 	public static readonly RarityWeightTable OnlyCommon = new RarityWeightTable(1f, 0f, 0f, 0f);
 

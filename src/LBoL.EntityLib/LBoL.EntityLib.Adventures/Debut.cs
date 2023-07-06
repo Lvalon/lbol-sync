@@ -39,8 +39,8 @@ public sealed class Debut : Adventure
 		storage.SetValue("$uncommonCard3", array[2].Id);
 		storage.SetValue("$rareCard", array2[0].Id);
 		storage.SetValue("$exhibit", _exhibit.Id);
-		Card card = GameRun.RollCard(GameRun.DebutRng, new CardWeightTable(RarityWeightTable.EliteCard, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot));
-		storage.SetValue("$cardsMorph", card.Id);
+		Card card = GameRun.RollTransformCard(GameRun.DebutRng, new CardWeightTable(RarityWeightTable.EliteCard, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot));
+		storage.SetValue("$transformCard", card.Id);
 		int money = GameRun.Money;
 		storage.SetValue("$allMoney", money);
 		Exhibit exhibit = Stage.RollExhibitInAdventure(new ExhibitWeightTable(RarityWeightTable.OnlyRare, AppearanceWeightTable.NotInShop));

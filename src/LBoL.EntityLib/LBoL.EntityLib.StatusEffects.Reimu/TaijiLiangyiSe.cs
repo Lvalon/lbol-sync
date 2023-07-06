@@ -20,11 +20,14 @@ public sealed class TaijiLiangyiSe : StatusEffect
 
 	private IEnumerable<BattleAction> OnOwnerTurnStarted(UnitEventArgs args)
 	{
-		List<YinyangCard> list = Battle.HandZone.OfType<YinyangCard>().ToList();
-		if (list.Count < Level)
+		if (!Battle.BattleShouldEnd)
 		{
-			NotifyActivating();
-			yield return new AddCardsToHandAction(Library.CreateCards<YinyangCard>(Level - list.Count));
+			List<YinyangCard> list = Battle.HandZone.OfType<YinyangCard>().ToList();
+			if (list.Count < Level)
+			{
+				NotifyActivating();
+				yield return new AddCardsToHandAction(Library.CreateCards<YinyangCard>(Level - list.Count));
+			}
 		}
 	}
 }

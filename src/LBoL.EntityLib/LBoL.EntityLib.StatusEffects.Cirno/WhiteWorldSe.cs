@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using JetBrains.Annotations;
-using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
@@ -12,15 +11,28 @@ namespace LBoL.EntityLib.StatusEffects.Cirno;
 [UsedImplicitly]
 public sealed class WhiteWorldSe : StatusEffect
 {
-	public ManaGroup Mana => ManaGroup.Anys(Level);
-
 	protected override void OnAdded(Unit unit)
 	{
-		ReactOwnerEvent(Owner.TurnEnding, OnOwnerTurnEnding);
+		ReactOwnerEvent(Owner.TurnStarted, OnPlayerTurnStarted);
 	}
 
-	private IEnumerable<BattleAction> OnOwnerTurnEnding(UnitEventArgs args)
+	private IEnumerable<BattleAction> OnPlayerTurnStarted(UnitEventArgs args)
 	{
-		yield return new ApplyStatusEffectAction<GlacialPlatingSe>(Owner, Level);
+		if (Battle.BattleShouldEnd)
+		{
+			yield break;
+		}
+		NotifyActivating();
+		for (int i = 0; i < Level; i++)
+		{
+			if (Battle.BattleShouldEnd)
+			{
+				break;
+			}
+			foreach (EnemyUnit allAliveEnemy in Battle.AllAliveEnemies)
+			{
+				yield return new ApplyStatusEffectAction<Cold>(allAliveEnemy);
+			}
+		}
 	}
 }

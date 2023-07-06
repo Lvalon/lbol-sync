@@ -33,12 +33,15 @@ public sealed class MadokaBowSe : StatusEffect
 
 	private IEnumerable<BattleAction> OnOwnerTurnEnded(UnitEventArgs args)
 	{
-		if (Level > 3)
+		if (!Battle.BattleShouldEnd)
 		{
-			Debug.LogError("Too high level for MadokaBow.");
+			if (Level > 3)
+			{
+				Debug.LogError("Too high level for MadokaBow.");
+			}
+			List<Card> cards = (from type in _pool.SampleManyOrAll(Level, GameRun.EnemyBattleRng)
+				select Library.CreateCard(type.Elem)).ToList();
+			yield return new AddCardsToDrawZoneAction(cards, DrawZoneTarget.Random);
 		}
-		List<Card> cards = (from type in _pool.SampleManyOrAll(Level, GameRun.EnemyBattleRng)
-			select Library.CreateCard(type.Elem)).ToList();
-		yield return new AddCardsToDrawZoneAction(cards, DrawZoneTarget.Random);
 	}
 }

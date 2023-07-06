@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
@@ -7,9 +6,10 @@ using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
+using LBoL.EntityLib.StatusEffects.Cirno;
 using LBoL.EntityLib.StatusEffects.Marisa;
-using LBoL.EntityLib.StatusEffects.Neutral.Blue;
 using LBoL.EntityLib.StatusEffects.Others;
+using LBoL.EntityLib.StatusEffects.Reimu;
 using UnityEngine;
 
 namespace LBoL.EntityLib.Cards.Character.Marisa;
@@ -102,35 +102,50 @@ public sealed class Potion : Card
 			yield break;
 		}
 		yield return new GainManaAction(Mana);
-		EnemyUnit target = Battle.EnemyGroup.Where((EnemyUnit u) => u.IsAlive).Sample(GameRun.BattleRng);
-		if (target != null && target.IsAlive)
+		int num = 1;
+		SplitPotionSe statusEffect = Battle.Player.GetStatusEffect<SplitPotionSe>();
+		if (statusEffect != null)
 		{
-			yield return AttackAction(target);
-			PoisonPotionSe statusEffect = Battle.Player.GetStatusEffect<PoisonPotionSe>();
-			if (statusEffect != null && target.IsAlive)
+			num += statusEffect.Level;
+		}
+		EnemyUnit[] array = Battle.EnemyGroup.Alives.SampleManyOrAll(num, GameRun.BattleRng);
+		EnemyUnit[] array2 = array;
+		foreach (EnemyUnit target in array2)
+		{
+			if (target != null && target.IsAlive)
 			{
-				statusEffect.NotifyActivating();
-				yield return DebuffAction<Poison>(target, statusEffect.Level);
-			}
-			ChillPotionSe statusEffect2 = Battle.Player.GetStatusEffect<ChillPotionSe>();
-			if (statusEffect2 != null && target.IsAlive)
-			{
-				statusEffect2.NotifyActivating();
-				yield return DebuffAction<ChillSe>(target, statusEffect2.Level);
+				yield return AttackAction(target);
+				PoisonPotionSe statusEffect2 = Battle.Player.GetStatusEffect<PoisonPotionSe>();
+				if (statusEffect2 != null && target.IsAlive)
+				{
+					statusEffect2.NotifyActivating();
+					yield return DebuffAction<Poison>(target, statusEffect2.Level, 0, 0, 0, startAutoDecreasing: true, 0.1f);
+				}
+				ColdPotionSe statusEffect3 = Battle.Player.GetStatusEffect<ColdPotionSe>();
+				if (statusEffect3 != null && target.IsAlive)
+				{
+					statusEffect3.NotifyActivating();
+					yield return DebuffAction<Cold>(target, 0, 0, 0, 0, startAutoDecreasing: true, 0.1f);
+				}
 			}
 		}
 		yield return new ExileCardAction(this);
-		ChargingPotionSe statusEffect3 = Battle.Player.GetStatusEffect<ChargingPotionSe>();
-		if (statusEffect3 != null)
-		{
-			statusEffect3.NotifyActivating();
-			yield return BuffAction<Charging>(statusEffect3.Level);
-		}
-		PotionDefenseSe statusEffect4 = Battle.Player.GetStatusEffect<PotionDefenseSe>();
+		ChargingPotionSe statusEffect4 = Battle.Player.GetStatusEffect<ChargingPotionSe>();
 		if (statusEffect4 != null)
 		{
 			statusEffect4.NotifyActivating();
-			yield return DefenseAction(0, statusEffect4.Level, BlockShieldType.Direct, cast: false);
+			yield return BuffAction<Charging>(statusEffect4.Level);
+		}
+		PotionDefenseSe statusEffect5 = Battle.Player.GetStatusEffect<PotionDefenseSe>();
+		if (statusEffect5 != null)
+		{
+			statusEffect5.NotifyActivating();
+			yield return DefenseAction(0, statusEffect5.Level, BlockShieldType.Direct, cast: false);
+		}
+		if (Battle.Player.HasStatusEffect<EvilTuiZhiSe>())
+		{
+			EvilTuiZhiSe statusEffect6 = Battle.Player.GetStatusEffect<EvilTuiZhiSe>();
+			yield return statusEffect6.TakeEffect();
 		}
 		Battle.IncreaseCounter<PotionAchievementCounter>();
 	}

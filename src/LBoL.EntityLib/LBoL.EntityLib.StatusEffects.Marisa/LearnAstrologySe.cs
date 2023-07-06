@@ -18,11 +18,14 @@ public sealed class LearnAstrologySe : StatusEffect
 
 	private IEnumerable<BattleAction> OnOwnerTurnStarted(UnitEventArgs args)
 	{
-		List<Astrology> list = Battle.HandZone.OfType<Astrology>().ToList();
-		if (list.Count < Level)
+		if (!Battle.BattleShouldEnd)
 		{
-			NotifyActivating();
-			yield return new AddCardsToHandAction(Library.CreateCards<Astrology>(Level - list.Count));
+			List<Astrology> list = Battle.HandZone.OfType<Astrology>().ToList();
+			if (list.Count < Level)
+			{
+				NotifyActivating();
+				yield return new AddCardsToHandAction(Library.CreateCards<Astrology>(Level - list.Count));
+			}
 		}
 	}
 }

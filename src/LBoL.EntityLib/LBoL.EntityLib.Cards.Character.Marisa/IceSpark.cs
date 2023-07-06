@@ -4,7 +4,7 @@ using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Cards;
-using LBoL.EntityLib.StatusEffects.Neutral.Blue;
+using LBoL.EntityLib.StatusEffects.Cirno;
 
 namespace LBoL.EntityLib.Cards.Character.Marisa;
 
@@ -14,7 +14,7 @@ public sealed class IceSpark : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return AttackAction(selector);
-		foreach (BattleAction item in DebuffAction<ChillSe>(selector.GetUnits(Battle), Value1))
+		foreach (BattleAction item in DebuffAction<Cold>(Battle.AllAliveEnemies, 0, 0, 0, 0, startAutoDecreasing: true, 0.1f))
 		{
 			yield return item;
 		}

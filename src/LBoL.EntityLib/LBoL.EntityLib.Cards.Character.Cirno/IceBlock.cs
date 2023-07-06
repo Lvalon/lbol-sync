@@ -5,7 +5,7 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
-using LBoL.EntityLib.StatusEffects.Basic;
+using LBoL.Core.StatusEffects;
 using LBoL.EntityLib.StatusEffects.Cirno;
 
 namespace LBoL.EntityLib.Cards.Character.Cirno;
@@ -15,16 +15,19 @@ public sealed class IceBlock : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return new CastBlockShieldAction(Battle.Player, Block.Block, 0);
-		yield return new RequestEndPlayerTurnAction();
-		if (Battle.TurnCardUsageHistory.Count == 0)
+		yield return BuffAction<Immune>(0, 1);
+		yield return new LoseBlockShieldAction(Battle.Player, Battle.Player.Block, Battle.Player.Shield);
+		if (Battle.Player.HasStatusEffect<Graze>())
 		{
-			yield return new ApplyStatusEffectAction<NextTurnColdAll>(Battle.Player);
-			int item = Battle.CalculateBlockShield(this, 0f, Shield.Shield).shield;
-			if (item > 0)
+			yield return new RemoveStatusEffectAction(Battle.Player.GetStatusEffect<Graze>());
+		}
+		foreach (Card item in Battle.HandZone)
+		{
+			if (!item.IsRetain && !item.Summoned)
 			{
-				yield return BuffAction<NextTurnGainShield>(item);
+				item.IsTempRetain = true;
 			}
 		}
+		yield return new RequestEndPlayerTurnAction();
 	}
 }

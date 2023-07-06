@@ -7,6 +7,9 @@ namespace LBoL.Presentation.UI.Widgets;
 public class DollInfoWidget : MonoBehaviour
 {
 	[SerializeField]
+	private TextMeshProUGUI magicText;
+
+	[SerializeField]
 	private TextMeshProUGUI upCounterText;
 
 	[SerializeField]
@@ -71,6 +74,15 @@ public class DollInfoWidget : MonoBehaviour
 			else
 			{
 				downCounterText.text = "";
+			}
+			if (_doll.HasMagic)
+			{
+				magicText.gameObject.SetActive(value: true);
+				magicText.text = _doll.Magic + "/" + _doll.ActiveMagic;
+			}
+			else
+			{
+				magicText.gameObject.SetActive(value: false);
 			}
 		}
 	}

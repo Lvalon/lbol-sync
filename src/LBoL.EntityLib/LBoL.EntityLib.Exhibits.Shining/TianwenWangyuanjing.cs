@@ -3,7 +3,6 @@ using JetBrains.Annotations;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
-using LBoL.Core.Cards;
 using LBoL.EntityLib.Cards.Neutral.NoColor;
 
 namespace LBoL.EntityLib.Exhibits.Shining;
@@ -21,9 +20,7 @@ public sealed class TianwenWangyuanjing : ShiningExhibit
 		if (Battle.Player.TurnCounter == 1)
 		{
 			NotifyActivating();
-			List<Card> list = new List<Card>();
-			list.AddRange(Library.CreateCards<Astrology>(Value1));
-			yield return new AddCardsToHandAction(list);
+			yield return new AddCardsToHandAction(Library.CreateCards<Astrology>(Value1));
 		}
 	}
 }

@@ -23,7 +23,7 @@ public class StartupSelectLocalePanel : UiPanel<Locale>
 		},
 		{
 			Locale.Ja,
-			"Please select game language:"
+			"言語を選択してください:"
 		},
 		{
 			Locale.Ru,
@@ -31,7 +31,7 @@ public class StartupSelectLocalePanel : UiPanel<Locale>
 		},
 		{
 			Locale.Es,
-			"Please select game language:"
+			"Seleccione el idioma del juego:"
 		},
 		{
 			Locale.Pl,
@@ -47,11 +47,19 @@ public class StartupSelectLocalePanel : UiPanel<Locale>
 		},
 		{
 			Locale.Tr,
-			"Please select game language:"
+			"Lütfen oyun dilini seçiniz:"
 		},
 		{
 			Locale.Ko,
 			"게임 언어를 선택해 주세요."
+		},
+		{
+			Locale.Vi,
+			"Hãy chọn ngôn ngữ của trò chơi:"
+		},
+		{
+			Locale.It,
+			"Please select game language:"
 		}
 	};
 
@@ -67,7 +75,7 @@ public class StartupSelectLocalePanel : UiPanel<Locale>
 		},
 		{
 			Locale.Ja,
-			"Confirm"
+			"はい"
 		},
 		{
 			Locale.Ru,
@@ -75,7 +83,7 @@ public class StartupSelectLocalePanel : UiPanel<Locale>
 		},
 		{
 			Locale.Es,
-			"Confirm"
+			"Confirmar"
 		},
 		{
 			Locale.Pl,
@@ -91,11 +99,19 @@ public class StartupSelectLocalePanel : UiPanel<Locale>
 		},
 		{
 			Locale.Tr,
-			"Confirm"
+			"Onayla"
 		},
 		{
 			Locale.Ko,
 			"확인"
+		},
+		{
+			Locale.Vi,
+			"Xác nhận"
+		},
+		{
+			Locale.It,
+			"Confirm"
 		}
 	};
 

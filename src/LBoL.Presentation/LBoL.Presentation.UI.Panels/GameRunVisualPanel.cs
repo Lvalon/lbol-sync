@@ -78,7 +78,7 @@ public class GameRunVisualPanel : UiPanel
 		}
 	}
 
-	public void PlayAddToDeckEffect(Card[] cards, IEnumerable<CardWidget> sourceWidgets = null, float waitingTime = 0f)
+	public void PlayAddToDeckEffect(IEnumerable<Card> cards, IEnumerable<CardWidget> sourceWidgets = null, float waitingTime = 0f)
 	{
 		List<Card> list = cards.ToList();
 		using IEnumerator<CardWidget> enumerator = (sourceWidgets ?? Enumerable.Empty<CardWidget>()).GetEnumerator();
@@ -136,6 +136,21 @@ public class GameRunVisualPanel : UiPanel
 				})
 				.SetUpdate(isIndependentUpdate: true)
 				.SetLink(base.gameObject);
+		}
+	}
+
+	public void ViewRemoveDeckCards(IEnumerable<Card> cards)
+	{
+		List<Card> list = cards.ToList();
+		int count = list.Count;
+		foreach (var item3 in list.WithIndices())
+		{
+			int item = item3.index;
+			Card item2 = item3.elem;
+			CardWidget cardWidget = UnityEngine.Object.Instantiate(cardPrefab, cardFlyLayer);
+			cardWidget.Card = item2;
+			cardWidget.RectTransform.localPosition = new Vector3(((float)item + (float)(1 - count) / 2f) * 400f, 0f, 0f);
+			cardWidget.Remove();
 		}
 	}
 

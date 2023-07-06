@@ -1,6 +1,10 @@
+using System.Collections.Generic;
 using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
+using LBoL.Core.Battle;
+using LBoL.Core.Battle.BattleActions;
+using LBoL.Core.StatusEffects;
 
 namespace LBoL.EntityLib.Exhibits.Common;
 
@@ -9,21 +13,25 @@ public sealed class TiangouDunpai : Exhibit
 {
 	protected override void OnEnterBattle()
 	{
-		HandleBattleEvent(Battle.Player.DamageTaking, OnPlayerDamageTaking);
+		HandleBattleEvent(Battle.Player.TurnStarting, (UnitEventArgs _) =>
+		{
+			Active = true;
+		});
+		ReactBattleEvent(Battle.CardUsed, OnCardUsed);
 	}
 
-	private void OnPlayerDamageTaking(DamageEventArgs args)
+	private IEnumerable<BattleAction> OnCardUsed(CardUsingEventArgs args)
 	{
-		DamageInfo damageInfo = args.DamageInfo;
-		if (damageInfo.DamageType == DamageType.Attack)
+		if (Active && args.Card.CardType == CardType.Defense)
 		{
-			int num = (int)damageInfo.Damage;
-			if (num <= Value1 && num > Value2)
-			{
-				NotifyActivating();
-				args.DamageInfo = damageInfo.ReduceActualDamageBy(num - Value2);
-				args.AddModifier(this);
-			}
+			NotifyActivating();
+			Active = false;
+			yield return new ApplyStatusEffectAction<TempFirepower>(Battle.Player, Value1);
 		}
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Active = false;
 	}
 }

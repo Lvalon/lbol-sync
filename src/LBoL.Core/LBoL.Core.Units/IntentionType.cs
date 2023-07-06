@@ -19,5 +19,6 @@ public enum IntentionType
 	Escape,
 	Explode,
 	ExplodeAlly,
-	Charge
+	Charge,
+	DoNothing
 }

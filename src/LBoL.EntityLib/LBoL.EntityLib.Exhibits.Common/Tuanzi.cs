@@ -1,26 +1,20 @@
-using System.Collections.Generic;
 using JetBrains.Annotations;
 using LBoL.Core;
-using LBoL.Core.Battle;
-using LBoL.Core.Battle.BattleActions;
+using LBoL.Core.Units;
 
 namespace LBoL.EntityLib.Exhibits.Common;
 
 [UsedImplicitly]
 public sealed class Tuanzi : Exhibit
 {
-	protected override void OnEnterBattle()
+	protected override void OnLeaveBattle()
 	{
-		ReactBattleEvent(Battle.BattleEnding, OnBattleEnding);
-	}
-
-	private IEnumerable<BattleAction> OnBattleEnding(GameEventArgs args)
-	{
-		if (Owner.IsAlive)
+		PlayerUnit owner = Owner;
+		if (owner != null && owner.IsAlive)
 		{
 			NotifyActivating();
-			yield return new HealAction(Owner, Owner, Value1);
-			yield return new GainPowerAction(Value2);
+			GameRun.Heal(Value1);
+			GameRun.GainPower(Value2);
 		}
 	}
 }

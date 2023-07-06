@@ -19,8 +19,8 @@ public sealed class SuikaBigball : Card
 	{
 		EnemyUnit target = selector.GetEnemy(Battle);
 		yield return AttackAction(target);
-		List<Unit> units = Battle.EnemyGroup.Alives.Where((EnemyUnit enemy) => enemy != target).Cast<Unit>().ToList();
-		yield return AttackAction(units, "Instant", HalfDamage);
+		List<Unit> targets = Battle.EnemyGroup.Alives.Where((EnemyUnit enemy) => enemy != target).Cast<Unit>().ToList();
+		yield return AttackAction(targets, "Instant", HalfDamage);
 		yield return DebuffAction<FirepowerNegative>(Battle.Player, Value1);
 	}
 }

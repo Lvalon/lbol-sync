@@ -5,6 +5,7 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
+using LBoL.EntityLib.Cards.Neutral.Green;
 
 namespace LBoL.EntityLib.Cards.Character.Reimu;
 
@@ -28,7 +29,7 @@ public sealed class ReimuSakura : Card
 	private void OnStatusEffectAdded(StatusEffectApplyEventArgs args)
 	{
 		StatusEffect effect = args.Effect;
-		if (effect is YouxiangGrowSe)
+		if (effect is YouxiangMoonSe)
 		{
 			DecreaseBaseCost(Mana * effect.Level);
 		}

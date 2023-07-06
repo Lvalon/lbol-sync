@@ -1,1 +1,803 @@
-{}
+TimeAuraSe:
+  Name: 시간 펄스
+  Brief: "내 턴 종료 시 모든 적에게 피해를 약간 줍니다.\n피해를 입힌 적 하나마다 스택이 1 감소합니다."
+  Description: "내 턴 종료 시 모든 적에게 피해를 {Level} 줍니다.\n피해를 입힌 적 하나마다 스택이 1 감소합니다."
+TempFirepower:
+  Name: 일시 화력
+  Description: "턴이 끝날 때까지 화력을 {Level} 얻습니다.\n화력은 공격력을 높여줍니다."
+  Brief: "턴이 끝날 때까지 화력을 얻습니다.\n화력은 공격력을 높여줍니다."
+Firepower:
+  Name: 화력
+  Description: "화력을 {Level} 얻습니다.\n화력은 공격력을 높여줍니다."
+  Brief: "화력을 얻습니다.\n화력은 공격력을 높여줍니다."
+TempFirepowerNegative:
+  Name: 일시 화력 저하
+  Description: "턴이 끝날 때까지 화력을 {Level} 잃습니다.\n화력은 공격력을 높여줍니다."
+  Brief: "턴이 끝날 때까지 화력을 잃습니다.\n화력은 공격력을 높여줍니다."
+IceVulnerable:
+  Name: 딥 프리즈
+  Description: "받는 모든 피해가 두 배가 됩니다.\n턴이 끝날 시 |딥 프리즈|는 제거됩니다."
+  Brief: "받는 모든 피해가 두 배가 됩니다.\n턴이 끝날 시 |딥 프리즈|는 제거됩니다."
+Cold:
+  Name: 빙결
+  Brief: "턴 시작 시 체력을 {BaseDamage}만큼 잃고, 그 후 |빙결|을 잃습니다.\n|빙결|이 있는 상태에서 다시 적용될 경우 더\
+    \ 많은 체력을 잃습니다."
+  Description: "턴 시작 시 체력을 {BaseDamage}만큼 잃고, 그 후 |빙결|을 잃습니다.\n|빙결|이 있는 상태에서 다시 적용될\
+    \ 경우 {StackMultiply}배의 체력을 잃습니다 ({StackDamage})."
+FrostArmor:
+  Name: 얼음 갑옷
+  Brief: "|얼음 갑옷|을 얻을 시 그 만큼의 |방어|를 얻습니다.\n턴 시작 시 가진 얼음 갑옷만큼의 |방어|를 얻고 스택을 1 감소시킵니다.\n\
+    공격 피해를 받을 시 스택이 1 감소됩니다."
+  Description: "턴 시작 시 |방어|를 {Level} 얻고 스택을 1 감소시킵니다.\n공격 피해를 받을 시 스택이 1 감소됩니다."
+Weak:
+  Brief: 가하는 공격 피해가 {Value}% 감소합니다. 몇 턴 간 지속됩니다.
+  Name: 허약
+  Description: 가하는 공격 피해가 {Value}% 감소합니다. {Duration}턴 지속됩니다.
+Spirit:
+  Description: "영력을 {Level} 얻습니다.\n영력은 |보호막|과 |방어|의 효과를 높여줍니다."
+  Name: 영력
+  Brief: "영력을 얻습니다.\n영력은 |보호막|과 |방어|의 효과를 높여줍니다."
+TempSpiritNegative:
+  Description: "턴이 끝날 때까지 영력을 {Level} 잃습니다.\n영력은 |보호막|과 |방어|의 효과를 높여줍니다."
+  Name: 일시 영력 소실
+  Brief: "턴이 끝날 때까지 영력을 잃습니다.\n영력은 |보호막|과 |방어|의 효과를 높여줍니다."
+FirepowerNegative:
+  Name: 화력 소실
+  Description: "화력을 {Level} 잃습니다.\n화력은 공격력을 높여줍니다."
+  Brief: "화력을 잃습니다.\n화력은 공격력을 높여줍니다."
+TempSpirit:
+  Name: 일시 영력
+  Description: "턴이 끝날 때까지 영력을 {Level} 얻습니다.\n영력은 |보호막|과 |방어|의 효과를 높여줍니다."
+  Brief: "턴이 끝날 때까지 영력을 얻습니다.\n영력은 |보호막|과 |방어|의 효과를 높여줍니다."
+Graze:
+  Name: 그레이즈
+  Description: "다음에 받는 {Level}번의 공격으로부터 피해를 받지 않습니다.\n공격을 받거나 턴이 시작되면 스택이 1 감소합니다."
+  Brief: "다음에 받는 공격으로부터 피해를 받지 않습니다.\n공격을 받거나 턴이 시작되면 스택이 1 감소합니다."
+LockedOn:
+  Name: 록온
+  Description: "받는 피해가 {Level} 상승합니다.\n턴이 시작되면 스택이 1 감소합니다."
+  Brief: "받는 피해가 약간 상승합니다.\n턴이 시작되면 스택이 1 감소합니다."
+Fragil:
+  Name: 연약
+  Description: '|보호막|이나 |방어|의 효과가 {Value}% 감소합니다. {Duration}턴 지속됩니다.'
+  Brief: '|보호막|이나 |방어|의 효과가 {Value}% 감소합니다. 몇 턴 간 지속됩니다.'
+Vulnerable:
+  Name: 취약
+  Description: 받는 공격 피해가 {Value}% 늘어납니다. {Duration}턴 지속됩니다.
+  Brief: 받는 공격 피해가 {Value}% 늘어납니다. 몇 턴 간 지속됩니다.
+SpiritNegative:
+  Name: 영력 소실
+  Description: "영력을 {Level} 잃습니다.\n영력은 |보호막|과 |방어|의 효과를 높여줍니다."
+  Brief: "영력을 잃습니다.\n영력은 |보호막|과 |방어|의 효과를 높여줍니다."
+Benwo:
+  Brief: '|자아| 상태에 있는 동안엔 두 배의 피해를 가하지만 역으로 두 배의 피해를 받습니다.'
+  Name: 자아
+  Description: '|자아| 상태에 있는 동안엔 두 배의 피해를 가하지만 역으로 두 배의 피해를 받습니다.'
+Poison:
+  Name: 중독
+  Description: 턴 시작 시 {Level}의 피해를 받고 |중독| 스택이 1 감소합니다.
+  Brief: 턴 시작 시 약간의 피해를 받고 |중독| 스택이 1 감소합니다.
+Chaowo:
+  Description: '|초자아| 상태에서 벗어날 시 {Mana}를 얻습니다.'
+  Brief: '|초자아| 상태에서 벗어날 시 {Mana}를 얻습니다.'
+  Name: 초자아
+Burst:
+  Description: "|버스트| 상태일 시 {Mana}를 얻습니다.\n공격이 {DamageRate}배의 피해를 가합니다.\n턴 종료 시 |버스트|\
+    \ 상태가 끝납니다."
+  Brief: "|버스트| 상태일 시 {Mana}를 얻습니다.\n공격이 {DamageRate}배의 피해를 가합니다.\n턴 종료 시 |버스트| 상태가\
+    \ 끝납니다."
+  Name: 버스트
+TurnStartDontLoseBlock:
+  Name: 방어 보존
+  Description: 다음 턴이 시작해도 |방어|를 잃지 않습니다. {Level}턴 지속됩니다.
+  Brief: 다음 턴이 시작해도 |방어|를 잃지 않습니다. 어느정도 지속됩니다.
+Concentration:
+  Description: 다음 {Level}번의 |과충전| 효과 발동 시에는 |충전|을 소모하지 않습니다.
+  Brief: 다음 몇 번의 |과충전| 효과 발동 시에는 |충전|을 소모하지 않습니다.
+  Name: 집중
+Charging:
+  Name: 충전
+  Brief: '|충전|이 {TriggerLevel} 이상일 시 |버스트| 상태가 됩니다.'
+  Description: '|충전|이 {TriggerLevel} 이상일 시 |버스트| 상태가 됩니다.'
+TimeIsLimited:
+  Name: 시간 제한
+  Description: 다음 적 턴이 될 때까지 카드의 코스트가 {Mana} 증가합니다.
+  Brief: 다음 적 턴이 될 때까지 카드의 코스트가 약간 증가합니다.
+Vampire:
+  Brief: 막히지 않은 피해만큼 체력을 회복합니다. 무서워라!
+  Name: 흡혈귀
+  Description: 막히지 않은 피해만큼 체력을 회복합니다. 무서워라!
+Amulet:
+  Name: 부적
+  Description: 다음 {Level}번의 부정적 효과를 무효화합니다.
+  Brief: 다음 몇 번의 부정적 효과를 무효화합니다.
+AmuletForCard:
+  Name: 비호
+  Description: 다음 {Level}번의 상태 카드 추가를 무효화합니다 (해당 카드들을 |소멸|시킵니다).
+  Brief: 다음 몇 번의 상태 카드 추가를 무효화합니다 (해당 카드들을 |소멸|시킵니다).
+Reflect:
+  Name: 반사
+  Description: 공격자에게 {Level}만큼의 피해를 되돌려준 후 이 효과를 제거합니다.
+  Brief: 공격자에게 약간의 피해를 되돌려준 후 이 효과를 제거합니다.
+ManaFreezed:
+  Brief: 매 턴 처음 사용하는 카드의 코스트가 약간 증가합니다.
+  Name: 마나 동결
+  Description: 매 턴 처음 사용하는 카드의 코스트가 {Mana} 증가합니다.
+InvincibleEternal:
+  Brief: 받는 피해가 무조건 1이 됩니다.
+  Name: 천의무봉
+  Description: 받는 피해가 무조건 1이 됩니다.
+CantDrawThisTurn:
+  Brief: 턴이 끝날 때까지 카드를 뽑지 못합니다.
+  Description: 턴이 끝날 때까지 카드를 뽑지 못합니다.
+  Name: 카드 뽑기 금지
+CantDrawNextTurn:
+  Brief: 다음 턴 처음 카드를 뽑은 이후에 추가로 카드를 뽑지 못합니다.
+  Name: 다음 턴 카드 뽑기 금지
+  Description: 다음 턴 처음 카드를 뽑은 이후에 추가로 카드를 뽑지 못합니다.
+NoBaseManaThisTurn:
+  Brief: 이번 턴 시작 시 기본 마나를 얻지 못합니다.
+  Name: 브로큰 타임라인
+  Description: 이번 턴 시작 시 기본 마나를 얻지 못합니다.
+WindGirl:
+  Description: '{OwnerName}의 턴 종료 시 |그레이즈|를 {Level}까지 보충합니다.'
+  Name: 풍신소녀
+PrivateSquare:
+  Description: "{Limit}장의 카드를 사용할 때마다 피해를 {Level} 받습니다.\n{Count}장 남았습니다."
+  Name: 실버 락다운
+  Brief: 카드를 어느정도 사용하면 <color=#B7F0FF>사쿠야</color>가 {PlayerName}에게 약간의 피해를 줍니다.
+Emi:
+  Description: '{OwnerName}는 행동할 수 없게 됩니다. {Duration}턴 지속됩니다.'
+  Name: 전자기 간섭
+Electric:
+  Description: 공격을 받을 시 공격자에게 {Level}의 피해를 줍니다.
+  Brief: 공격을 받을 시 공격자에게 약간의 피해를 줍니다.
+  Name: 정전기
+TempElectric:
+  Description: "공격을 받을 시 공격자에게 {Level}의 피해를 줍니다.\n다음 턴 효과가 사라집니다."
+  Brief: "공격을 받을 시 공격자에게 약간의 피해를 줍니다.\n다음 턴 효과가 사라집니다."
+  Name: 정전기
+NextAttackUp:
+  Name: 공격력 증가
+  Description: 이 다음에 사용하는 |공격 카드|의 피해량이 {Level} 증가합니다.
+  Brief: 이 다음에 사용하는 |공격 카드|의 피해량이 약간 증가합니다.
+NextTurnLoseHp:
+  Name: 다음 턴 체력 상실
+  Description: 다음 턴 시작 시 체력을 {Level} 잃습니다.
+  Brief: 다음 턴 시작 시 체력을 약간 잃습니다.
+NextTurnGainBlock:
+  Name: 다음 턴 방어
+  Description: 다음 턴 시작 시 |방어|를 {Level} 얻습니다.
+  Brief: 다음 턴 시작 시 |방어|를 약간 얻습니다.
+NextTurnGainShield:
+  Name: 다음 턴 보호막
+  Description: 다음 턴 시작 시 |보호막|을 {Level} 얻습니다.
+  Brief: 다음 턴 시작 시 |보호막|을 약간 얻습니다.
+NoAttackDamageThisTurn:
+  Name: 시공간 파열
+  Brief: 이번 턴 피해를 주지 못합니다.
+  Description: 이번 턴 피해를 주지 못합니다.
+GuangxueMicai:
+  Name: 광학미채
+  Description: 받는 피해가 반감됩니다. {Duration}턴 지속됩니다.
+  Brief: 받는 피해가 반감됩니다. 약간 지속됩니다.
+DroneBlock:
+  Name: 방어 매트릭스
+  Description: 턴 종료 시 |방어|를 {Level} 얻습니다.
+  Brief: 턴 종료 시 |방어|를 약간 얻습니다.
+DeathExplodeNotCount:
+  Name: 반격탄
+  Description: "쓰러질 시 플레이어에게 {Level}의 피해를 줍니다.\n기폭될 시 두 배의 피해를 줍니다."
+Lunatic:
+  Description: "신비로운 빛이 모두를 감쌉니다. 광기 상태에 들어가 모든 행동이 강화됩니다.\n{PlayerName}의 턴 시작 시 {Mana}를\
+    \ 얻습니다."
+  Name: 광기
+LunaticTorch:
+  Name: 광기의 횃불
+  Description: "횃불이 이상한 빛을 내뿜습니다. 모든 적이 |광기|에 빠집니다.\n{PlayerName}의 턴 시작 시 {Mana}를\
+    \ 얻습니다."
+Interview:
+  Name: 취재중
+  Description: '{OwnerName}는 최전선에서 이변을 취재하고 있습니다.'
+InterviewDone:
+  Name: 취재 완료
+  Description: "{OwnerName}가 이변의 진상을 파헤쳤습니다!\n|붕붕마루 신문 특간호|가 발행됩니다."
+RinSummon:
+  Name: 원령부활
+  Description: "{Level}마리의 원령을 더 부활시킬 수 있게 됩니다.\n매 {Limit}턴마다 1씩 추가됩니다."
+RinAura:
+  Name: 작열지옥
+  Description: '{OwnerName}이 소환한 원령의 |반격탄| 피해량이 {Level} 증가합니다.'
+Fengyin:
+  Name: 봉인
+  Description: '{PlayerName}는 공격 카드를 사용할 수 없게 됩니다. {Duration}턴 지속됩니다.'
+FirepowerIsJustice:
+  Name: 화력은 정의!
+  Description: '{OwnerName}의 |화력|은 절대 {PlayerName}보다 낮아지지 않습니다.'
+LouguanJianSe:
+  Name: 누관검
+  Description: '{OwnerName}가 공격한 후 대상에게 |록온|을 {Level} 줍니다.'
+KokoroXi:
+  Name: 기쁨
+  Description: '{OwnerName}의 턴 종료 시 멘레이키를 소환합니다.'
+KokoroNu:
+  Name: 성남
+  Description: '{OwnerName}의 턴 종료 시 모든 적이 |화력|을 {Level} 얻습니다.'
+KokoroYou:
+  Name: 슬픔
+  Description: '{OwnerName}의 턴 종료 시 {PlayerName}가 |허약|을 {Level} 받습니다.'
+ExtraTurn:
+  Name: 추가 턴
+  Description: 자신의 턴이 종료될 시 추가 턴을 한 차례 진행합니다. {Level}번 발동합니다.
+  Brief: 자신의 턴이 종료될 시 추가 턴을 한 차례 진행합니다.
+LimitedDamage:
+  Description: '{OwnerName}가 각 턴마다 피해를 최대 {Limit}까지만 받습니다. 이번 턴에는 아직 {Count}의 피해를
+    가할 수 있습니다.'
+  Brief: 각 턴마다 받는 피해의 양이 일정 한도로 제한됩니다.
+  Name: 도구의 해방자
+Invincible:
+  Name: 천의무봉
+  Description: 받는 피해가 무조건 1이 됩니다. {Duration}턴 지속됩니다.
+  Brief: 받는 피해가 무조건 1이 됩니다.
+NoAttackDamageNextTurn:
+  Name: 다음 턴 시공간 파열
+  Description: 다음 턴 피해를 주지 못합니다.
+  Brief: 다음 턴 피해를 주지 못합니다.
+NoBaseManaNextTurn:
+  Name: 다음 턴 브로큰 타임라인
+  Description: 다음 턴 시작 시 기본 마나를 얻지 못합니다.
+  Brief: 다음 턴 시작 시 기본 마나를 얻지 못합니다.
+EnemyDayaojing:
+  Name: 대요정의 지원
+  Description: '{OwnerName}의 턴 종료 시 체력이 {Level} 회복됩니다.'
+EnemyLarva:
+  Name: 라바의 날갯짓
+  Description: '{OwnerName}에게 공격을 가할 시 |중독|을 {Level} 받습니다.'
+EnemyLily:
+  Name: 릴리의 봄 알림
+  Description: '{OwnerName}의 모든 행동이 강화됩니다.'
+EnemyMaid:
+  Name: 요정 메이드의 청소
+  Description: '{OwnerName}의 턴 종료 시 {PlayerName}에게 피해를 {Level} 줍니다.'
+DeathExplodeCount:
+  Name: 반격탄
+  Description: "쓰러질 시 플레이어에게 {Level}의 피해를 줍니다.\n{Count}턴 후 자폭해 두 배의 피해를 줍니다."
+DeathVulnerable:
+  Name: 병약
+  Description: 쓰러질 시 플레이어에게 |취약|을 {Level} 줍니다.
+Drowning:
+  Brief: 턴 종료 시 피해를 약간 받습니다.
+  Name: 침수
+  Description: 턴 종료 시 피해를 {Level} 받습니다.
+MaoyuBlock:
+  Name: 복슬복슬
+  Description: 공격을 받을 시 |방어|를 {Level} 얻습니다.
+Servant:
+  Name: 사역마
+  Description: "주인이 쓰러질 시 사역마는 자동으로 사라집니다.\n이 때 사망 효과는 발동되지 않습니다."
+RockHardAura:
+  Description: 요석에 의해 보호받습니다. 방어하지 않은 피해를 {Level} 덜 받습니다.
+  Name: 요석의 비호
+LongLight:
+  Description: '{OwnerName}는 눈부시게 빛납니다. 가하는 피해가 증가하고, 덱에 집어넣는 상태 카드를 강화시킵니다.'
+  Name: 빛나는 삼각대
+PhoneBillSe:
+  Name: 전화 요금
+  Description: "{OwnerName}가 통화하면서 {PlayerName}로부터 <sprite=\"Point\" name=\"Gold\"\
+    >{Level}을 가져갑니다.\n{OwnerName}가 쓰러질 시 <sprite=\"Point\" name=\"Gold\">{Count}을\
+    \ 떨굽니다."
+DeathPoison:
+  Name: 잔류 독성
+  Description: 쓰러질 시 {PlayerName}에게 |중독|을 {Level} 줍니다.
+AbsorbPower:
+  Name: 붉은 음양옥
+  Description: 턴 종료 시 |화력|을 {Level} 얻습니다.
+AbsorbSpirit:
+  Name: 푸른 음양옥
+  Description: 턴 종료 시 |영력|을 {Level} 얻습니다.
+RockHard:
+  Description: 방어하지 않은 피해를 {Level} 덜 받습니다.
+  Name: 단단하게!
+LongEscape:
+  Description: '{OwnerName}의 체력이 {Level} 이하일 시 전투에서 이탈합니다.'
+  Name: 봐주기
+FlatPeach:
+  Name: 선도
+  Description: '{OwnerName}가 피해를 받을 시 체력을 {Level} 회복합니다.'
+EnemyEnergyNegative:
+  Name: 에너지 소모
+  Description: "<sprite=\"Point\" name=\"Power\">를 소모했습니다.\n게임 중 표시되지 않습니다."
+EnemyEnergy:
+  Name: 에너지
+  Description: 피해를 받을 시 그 만큼의 <sprite="Point" name="Power">를 얻습니다. 스펠을 사용할 수 있습니다.
+YuyukoDeath:
+  Name: 생자필멸
+  Description: "{OwnerName}의 턴 종료 시 체력을 {Level} 잃습니다.\n{OwnerName}는 체력을 회복하지 못합니다."
+TurnStartPurify:
+  Name: 소독 완료
+  Description: 내 턴 시작 시 |순화| {Level}. 턴 종료 시 효과가 사라집니다.
+FoxCharm:
+  Name: 요호의 매력
+  Description: "한 턴에 카드를 최대 {Limit}장까지 낼 수 있습니다. {Count}장 남았습니다.\n|요호|를 쓰러트릴 시 효과가\
+    \ 사라집니다."
+LoveGirlDamageIncrease:
+  Name: 흔들리는 마음
+  Description: '{OwnerName}의 감정이 진정되었습니다. 받는 피해가 {Rate}% 증가합니다.'
+LoveGirlDamageReduce:
+  Name: 속세의 미련
+  Description: '{OwnerName}에게 아직 못다한 사랑이 남은 것 같습니다. 받는 피해가 {Rate}% 경감됩니다.'
+FastAttack:
+  Name: 최속
+  Description: 카드를 처음 사용할 시 {OwnerName}가 {PlayerName}에게 |공격| 피해를 {Level} 줍니다.
+AccuracyModule:
+  Name: 유도 모듈
+  Description: '{OwnerName}의 공격이 |명중|합니다.'
+EnemyTuanzi:
+  Description: '{OwnerName}의 턴 종료 시 체력이 {Level} 회복됩니다.'
+  Name: 맛있는 경단
+SijiZui:
+  Name: 시비곡직
+  Description: '{PlayerName}의 죄질: 얕음.'
+  ExtraDescription: '{PlayerName}의 죄질: 보통.'
+  ExtraDescription2: '{PlayerName}의 죄질: 깊음.'
+Sleep:
+  Name: 꿈을 먹는 자
+  Description: "{OwnerName}의 턴 종료 시 |보호막|을 {Level}까지 재생합니다.\n보호막이 깨지거나 {Count}턴 후에\
+    \ 깨어납니다."
+SihunYuSe:
+  Description: '{OwnerName}의 턴 종료 시 무작위 적을 전투에 끌어들입니다.'
+  Name: 악한 기운을 내뿜는 펜던트
+SakuraWandSe:
+  Name: 날개 달린 열쇠
+  Description: '{OwnerName}가 두 배로 공격합니다.'
+JiangshenSe:
+  Description: 이번 전투에서 카드를 얻을 시 |강화|합니다.
+  Brief: 이번 전투에서 카드를 얻을 시 |강화|합니다.
+  Name: 정신 수행
+BoliDajiejieSe:
+  Name: 하쿠레이 대결계
+  Brief: 이번 전투에서 얻는 |방어|가 |보호막|으로 전환됩니다.
+  Description: 이번 전투에서 얻는 |방어|가 |보호막|으로 전환됩니다.
+DoubleLianhuadieSe:
+  Name: 이색연화접
+  Description: '|방어|나 |보호막|을 얻을 시 무작위 적에게 피해를 {Level} 줍니다.'
+  Brief: '|방어|나 |보호막|을 얻을 시 무작위 적에게 피해를 약간 줍니다.'
+TaijiLiangyiSe:
+  Name: 음양의 탄생
+  Brief: 내 턴 시작 시 손에 |음양옥|이 부족하다면 |음양옥|을 몇 장 얻습니다.
+  Description: 내 턴 시작 시 손에 |음양옥|이 {Level}장 미만이라면 |음양옥|을 {Level}장 얻습니다.
+HuanxiangBlockSe:
+  Name: 환상방어
+  Brief: 카드가 |소멸|될 때마다 |방어|를 약간 얻습니다.
+  Description: 카드가 |소멸|될 때마다 |방어|를 {Level} 얻습니다.
+ReimuFestivalSe:
+  Name: 카미자쿠라 무도
+  Description: 내 턴 시작 시 |일시 화력|을 {Level} 얻습니다.
+  Brief: 내 턴 시작 시 |일시 화력|을 약간 얻습니다.
+ReimuShrineSe:
+  Name: 하쿠레이 잿날 축제
+  Description: 내 턴 시작 시 |일시 영력|을 {Level} 얻습니다.
+  Brief: 내 턴 시작 시 |일시 영력|을 약간 얻습니다.
+ReverseJiejieSe:
+  Name: 역전결계
+  Description: 버프를 잃을 때마다 |보호막|을 {Level} 얻습니다.
+  Brief: 버프를 잃을 때마다 |보호막|을 약간 얻습니다.
+ReimuFreeAttackSe:
+  Description: 앞으로 사용할 {Level}장의 공격 카드의 코스트가 {Mana}가 됩니다.
+  Brief: 앞으로 사용할 몇 장의 공격 카드의 코스트가 {Mana}가 됩니다.
+  Name: 환상일중
+MomentPowerSe:
+  Name: 찰나아공혈
+  Description: '|일시 화력|이나 |일시 영력|을 얻을 시 그 중 {Level}만큼을 |화력|이나 |영력|으로 전환합니다.'
+  Brief: '|일시 화력|이나 |일시 영력|을 얻을 시 그 중 일부를 |화력|이나 |영력|으로 전환합니다.'
+SenluoJiejieSe:
+  Name: 삼라결계
+  Description: 다음 턴 |보호막|을 전부 폭발시킵니다.
+  Brief: 다음 턴 |보호막|을 전부 폭발시킵니다.
+BurstUpgrade:
+  Description: '|버스트| 상태일 시 가하는 피해 배율이 증가합니다.'
+  Brief: '|버스트| 상태일 시 가하는 피해 배율이 증가합니다.'
+  Name: 화력 전개
+BurstDrawSe:
+  Description: '|버스트| 상태일 시 카드를 {Level}장 뽑습니다.'
+  Brief: '|버스트| 상태일 시 카드를 몇 장 뽑습니다.'
+  Name: 속도 대결
+SolarSystemSe:
+  Name: 오러리스 선
+  Description: 내 턴 시작 시 |충전|을 {Level} 얻습니다.
+  Brief: 내 턴 시작 시 |충전|을 약간 얻습니다.
+ScryBlockSe:
+  Name: 사전계획
+  Description: '|예지|할 시 |방어|를 {Level} 얻습니다.'
+  Brief: '|예지|할 시 |방어|를 약간 얻습니다.'
+LearnAstrologySe:
+  Name: 천문 연구
+  Description: 내 턴 시작 시 손에 |점성술|이 {Level}장 미만이라면 {Level}장 얻습니다.
+  Brief: 내 턴 시작 시 손에 |점성술|이 어느 정도 없다면 몇 장 얻습니다.
+PotionJungleSe:
+  Name: 반딧불의 숲
+  Description: 내 턴 종료 시 버린 카드 더미에 |불안정한 물약|을 {Level}장 섞어넣습니다.
+  Brief: 내 턴 종료 시 버린 카드 더미에 |불안정한 물약|을 약간 섞어넣습니다.
+UpgradePotionSe:
+  Name: 포션 정제
+  Description: 내 턴 종료 시 뽑을 카드 더미와 버린 카드 더미에 있는 |불안정한 물약|의 피해량이 {Level} 증가합니다.
+  Brief: 내 턴 종료 시 뽑을 카드 더미와 버린 카드 더미에 있는 |불안정한 물약|의 피해량이 약간 증가합니다.
+PotionBaseDamageSe:
+  Name: 폭약 성분
+  Description: '|불안정한 물약|의 기본 피해가 {Level} 증가합니다.'
+  Brief: '|불안정한 물약|의 기본 피해가 약간 증가합니다.'
+MasterOfCollectionSe:
+  Name: 수집 전문가
+  Description: 카드가 |보존|될 시 해당 카드의 코스트를 {Level} 낮춥니다.
+  Brief: 카드가 |보존|될 시 해당 카드의 코스트를 약간 낮춥니다.
+ColdPotionSe:
+  Description: '|불안정한 물약|이 |빙결|을 줍니다.'
+  Name: 냉각제
+  Brief: '|불안정한 물약|이 |빙결|을 줍니다.'
+DoremyLevel:
+  Name: 꿈의 단계
+  Description: 더 깊은 꿈에 빠져들수록 {OwnerName}는 강력해집니다.
+DragonBallSe:
+  Description: '{OwnerName}의 턴 시작 시 |소원|이 이루어집니다─{PlayerName}가 패배합니다.'
+  Name: 별이 그려진 유리 구슬
+FreeFlySe:
+  Description: 내 턴 시작 시 {Mana}를 {Level} 얻습니다.
+  Brief: 내 턴 시작 시 {Mana}를 {Level} 얻습니다.
+  Name: 자유 비행
+DreamServant:
+  Name: 꿈의 주민
+  Description: 피해를 받지 않습니다.
+PurifyModule:
+  Name: 정화 모듈
+  Description: '{OwnerName}의 공격이 명중할 시 다음 턴 |정화| {Level}.'
+LightingModule:
+  Name: 섬광 모듈
+  Description: '{OwnerName}의 공격이 명중할 시 뽑을 카드 더미에 |찬란한 별빛|을 {Level}장 집어넣습니다.'
+DreamMaster:
+  Name: 꿈의 창조자
+  Description: '{OwnerName}는 꿈의 지배자입니다.'
+DanceAroundLakeSe:
+  Description: 카드가 |소멸|될 때마다 카드를 {Level}장 뽑습니다.
+  Brief: 카드가 |소멸|될 때마다 카드를 몇 장 뽑습니다.
+  Name: 호숫가의 춤
+EvilTuiZhiSe:
+  Name: 악령 퇴치
+  Description: 다음 {Level}장의 공격 카드가 피해를 두 배로 줍니다.
+  Brief: 다음 몇 장의 공격 카드가 피해를 두 배로 줍니다.
+YinyangXueyinSe:
+  Name: 음양혈인
+  Brief: '|음양옥|을 사용하면 |일시 화력|과 |일시 영력|을 약간 얻습니다.'
+  Description: '|음양옥|을 사용하면 |일시 화력|과 |일시 영력|을 {Level} 얻습니다.'
+JunkoPurify:
+  Description: 카드를 사용할 시 |순화| {Level}.
+  Name: 순화되는 빛
+SingleJiandaoSe:
+  Name: 반쪽도검가위
+  Description: 카드를 사용할 시 피해를 {Level} 받습니다.
+Curiosity:
+  Name: 저, 신경쓰여요!
+  Description: '{PlayerName}가 능력 카드를 사용할 시 |화력|을 {Level} 얻습니다.'
+ScarletDestiny:
+  Name: 비색의 운명
+  Description: 한 턴에 카드를 {Limit}장 사용할 시 턴이 강제로 종료됩니다. {Count}장 남았습니다.
+PowerByDefense:
+  Name: 흐트러짐 없는 견고함
+  Description: 방어 카드를 사용할 시 {OwnerName}가 |화력|을 {Level} 얻습니다.
+MirrorImage:
+  Name: 거울상
+  Description: '{OwnerName}의 거울상입니다.'
+BoliPhantomSe:
+  Description: '|봉마침|이 아닌 카드가 |소멸|될 때마다 |일시 코스트| {Mana}인 |봉마침|을 {Level}장 얻습니다.'
+  Brief: '|봉마침|이 아닌 카드가 |소멸|될 때마다 |일시 코스트| {Mana}인 |봉마침|을 몇 장 얻습니다.'
+  Name: 하쿠레이 환영
+ChargingPotionSe:
+  Name: 방사성 원소
+  Description: '|불안정한 물약|이 발동될 시 |충전|을 {Level} 얻습니다.'
+  Brief: '|불안정한 물약|이 발동될 시 |충전|을 약간 얻습니다.'
+PotionDefenseSe:
+  Name: 유성의 공명
+  Description: 이번 턴동안 |불안정한 물약|이 발동될 시 |보호막|을 {Level} 얻습니다.
+  Brief: 이번 턴동안 |불안정한 물약|이 발동될 시 |보호막|을 약간 얻습니다.
+PoisonPotionSe:
+  Name: 마녀의 도가니
+  Description: '|불안정한 물약|이 |중독|을 {Level} 줍니다.'
+  Brief: '|불안정한 물약|이 |중독|을 약간 줍니다.'
+SplitPotionSe:
+  Description: '|불안정한 물약|의 공격 대상이 {Level}명 늘어납니다.'
+  Brief: '|불안정한 물약|의 공격 대상이 늘어납니다.'
+  Name: 이중활성제
+QiannianShenqiSe:
+  Name: 피라미드 모양의 퍼즐
+  Description: 한 턴에 뽑을 수 있는 카드가 최대 {Limit}장으로 제한됩니다. {Count}장 남았습니다.
+ShendengSe:
+  Name: 주둥이가 긴 램프
+  Description: '{OwnerName}의 턴 종료 시 {PlayerName}에게 |허약|, |취약|, |연약| 중 무작위 하나를 {Level}만큼
+    줍니다.'
+HolyGrailSe:
+  Name: 휘황찬란한 금잔
+  Description: '{OwnerName}의 다음 턴 시작 시 {PlayerName}가 가진 전시품을 잃습니다. |신화| 및 |환상| 등급은
+    잃지 않습니다.'
+MadokaBowSe:
+  Name: 빛나는 장궁
+  Description: '{OwnerName}의 턴 종료 시 뽑을 카드 더미에 무작위 상태 카드를 {Level}장 섞어넣습니다.'
+InfinityGemsSe:
+  Name: 보석이 박힌 장갑
+  Description: '{OwnerName}의 턴 시작 시 무작위 카드 절반을 |소멸|시킵니다. {Count}번 남았습니다.'
+GainKnifeSe:
+  Name: 성검비무
+  Brief: 내 턴 시작 시 |단검|을 몇 장 얻습니다.
+  Description: 내 턴 시작 시 |단검|을 {Level}장 얻습니다.
+EvilMaidSe:
+  Brief: 다음 몇 턴 간 공격 피해가 두 배가 됩니다.
+  Name: 악마의 메이드
+  Description: 다음 {Level}턴 간 공격 피해가 두 배가 됩니다.
+EvilMaidDoubleAttack:
+  Description: '{PlayerName}의 공격이 두 배의 피해를 가합니다. {Duration}턴 지속됩니다.'
+  Brief: '{PlayerName}의 공격이 두 배의 피해를 가합니다. 잠시 지속됩니다.'
+  Name: 악마의 힘
+PerfectServantUSe:
+  Description: 다음 턴 시작 시 {Mana}를 {Level}개 얻고 카드를 {Level}장 더 뽑습니다.
+  Name: 추가 답안
+  Brief: 다음 턴 시작 시 {Mana}를 좀 얻고 카드를 몇 장 더 뽑습니다.
+PerfectServantWSe:
+  Description: 다음 턴 시작 후 카드를 뽑고 난 뒤 손에 있는 모든 카드의 코스트가 |일시적으로| {Level} 감소합니다.
+  Name: 준비 완료
+  Brief: 다음 턴 시작 후 카드를 뽑고 난 뒤 손에 있는 모든 카드의 코스트가 |일시적으로| 감소합니다.
+MihuanJackSe:
+  Name: 미스테리어스 잭
+  Brief: 턴 시작 시 |시간 펄스|를 얻습니다.
+  Description: 턴 시작 시 |시간 펄스|를 {Level} 얻습니다.
+StopTimeSe:
+  Name: 프로즌 타임
+  Description: 내 턴 종료 시 사용되지 않은 무작위 마나 {Level}개를 잃지 않고 남깁니다.
+  Brief: 내 턴 종료 시 사용되지 않은 무작위 마나를 몇 개 잃지 않고 남깁니다.
+SakuyaKillerSe:
+  Brief: "내 턴 종료 시 |단검|을 몇 장 뽑을 카드 더미에 섞어넣습니다.\n적이 쓰러질 때도 효과가 발동합니다."
+  Name: 밤안개의 환영 살인귀
+  Description: "내 턴 종료 시 |단검|을 {Level}장 뽑을 카드 더미에 섞어넣습니다.\n적이 쓰러질 때도 효과가 발동합니다."
+SilverBladeSe:
+  Name: 실버 디멘션
+  Description: 공격 카드를 사용할 때마다 |보호막|을 {Level} 얻습니다.
+  Brief: 공격 카드를 사용할 때마다 |보호막|을 약간 얻습니다.
+DangerousMagicianSe:
+  Brief: '|단검|이 사용될 때마다 |시간 펄스|를 얻습니다.'
+  Name: 위험한 마술사
+  Description: '|단검|이 사용될 때마다 |시간 펄스|를 {Level} 얻습니다.'
+NextTurnColdAll:
+  Brief: 다음 턴 시작 시 모든 적에게 |빙결|을 가합니다. 어느정도 지속됩니다.
+  Description: 다음 턴 시작 시 모든 적에게 |빙결|을 가합니다. {Level}턴 지속됩니다.
+  Name: 링거링 콜드
+DrawPhaseAddKnife:
+  Description: 내 턴 시작 시 카드를 뽑지 않고 |단검|을 {Limit}장 얻습니다.
+  Name: 드로우 페이즈에 단검 획득
+  Brief: 내 턴 시작 시 카드를 뽑지 않고 |단검|을 얻습니다.
+IceMatrixSe:
+  Brief: 적에게 |빙결|을 가할 시 |얼음 갑옷|을 얻습니다.
+  Description: 적에게 |빙결|을 가할 시 |얼음 갑옷|을 {Level} 얻습니다.
+  Name: 냉동 매트릭스
+SpecialClockSe:
+  Brief: 내 턴 시작 시 손에서 몇 장을 골라 버린 뒤 그만큼 새로 뽑습니다.
+  Description: 내 턴 시작 시 손에서 최대 {Level}장을 골라 버린 뒤 그만큼 새로 뽑습니다.
+  Name: 사쿠야 특제 스톱워치
+KnifeWithLockedOn:
+  Name: 네 차례다!
+  Brief: '|단검|을 사용할 때 대상에게 |록온|을 줍니다.'
+  Description: '|단검|을 사용할 때 대상에게 |록온|을 {Level} 줍니다.'
+AutoKnifeSe:
+  Description: 모든 |단검|에 |자동 소멸|이 붙습니다.
+  Name: 요기 「실버 블레이드」
+  Brief: 모든 |단검|에 |자동 소멸|이 붙습니다.
+KnifeTarget:
+  Description: '|단검|이 {OwnerName}를 우선 공격합니다.'
+  Brief: '|단검|이 {OwnerName}를 우선 공격합니다.'
+  Name: 타겟 록온
+ColdUp:
+  Name: 오한
+  Description: '|빙결|을 두 번 가할 때 주는 피해 배율이 {Level} 증가합니다.'
+  Brief: '|빙결|을 두 번 가할 때 주는 피해 배율이 증가합니다.'
+Immune:
+  Name: 얼음 장벽
+  Description: 모든 피해를 무시합니다. {Duration}턴 지속됩니다.
+  Brief: 모든 피해를 무시합니다.
+BailianBlackSe:
+  Brief: 방어, 스킬, 상태 카드에 |소멸|이 붙고, 해당 카드들은 코스트가 {Mana}로 감소합니다.
+  Name: 어둠의 수용
+  Description: 방어, 스킬, 상태 카드에 |소멸|이 붙고, 해당 카드들은 코스트가 {Mana}로 감소합니다.
+ModuoluoFireSe:
+  Name: 예나의 불
+  Description: <sprite="ManaSprite" name="P">가 사용될 때마다 모든 적에게 피해를 {Level} 줍니다.
+  Brief: <sprite="ManaSprite" name="P">가 사용될 때마다 모든 적에게 피해를 약간 줍니다.
+FairyTreeSe:
+  Brief: "|동료|를 소환시킬때마다 |방어|를 약간 얻습니다."
+  Name: 요정의 집
+  Description: "|동료| 카드로 |동료|를 소환시킬때마다 |방어|를 {Level} 얻습니다."
+YouxiangMoonSe:
+  Name: 화조풍월
+  Description: 내 턴 시작 시 |휘발성|이 붙은 |한여름의 꽃|을 {Level}장 얻습니다.
+  Brief: 내 턴 시작 시 |휘발성|이 붙은 |한여름의 꽃|을 얻습니다.
+HuiyeManaSe:
+  Brief: 내 턴 시작 시 무작위 마나를 얻습니다. 얻는 개수는 매 턴마다 증가합니다.
+  Name: 타케토리모노가타리
+  Description: "내 턴 시작 시 무작위 마나를 {Count}개 얻습니다.\n매 턴마다 {Level}씩 증가합니다."
+KokoroDanceSe:
+  Brief: 적이 부정적 효과를 받을시 피해를 줍니다.
+  Name: 암흑노가쿠
+  Description: 적이 부정적 효과를 받을시 피해를 {Level} 줍니다.
+FrozenThroneSe:
+  Name: 얼어붙은 왕좌
+  Description: 내 턴 시작 시 |얼음 조각+|을 {Level}장 얻습니다.
+  Brief: 내 턴 시작 시 |얼음 조각+|을 얻습니다.
+YonglinCardSe:
+  Name: 은퇴한 현자
+  Description: 내 턴 종료 시 뽑을 카드 더미에 |거짓된 달|을 {Level}장 섞어넣습니다.
+  Brief: 내 턴 종료 시 뽑을 카드 더미에 |거짓된 달|을 섞어넣습니다.
+RangziFanshuSe:
+  Description: 전투 종료 시 체력을 {Level} 회복합니다.
+  Name: 달콤한 고구마
+  Brief: 전투 종료 시 체력을 회복합니다.
+KaguyaTreeSeeSe:
+  Brief: 모든 카드에 |소멸|이 사라집니다.
+  Name: 봉래의 수해
+  Description: 모든 카드가 |소멸|을 잃습니다.
+BlackPoisonSe:
+  Name: 암흑연무
+  Brief: 막히지 않은 피해를 가할 때마다 |중독|을 줍니다.
+  Description: 막히지 않은 피해를 가할 때마다 |중독|을 {Level} 줍니다.
+MeilingAbilitySe:
+  Description: 앞으로 얻는 |화력|과 |일시 화력|이 두 배가 됩니다.
+  Name: 열홍진권
+  Brief: 앞으로 얻는 |화력|과 |일시 화력|이 두 배가 됩니다.
+PrismriverSe:
+  Name: 프리즘 콘체르토
+  Description: 이번 전투에서 얻는 모든 마나가 |무지갯빛 마나|가 됩니다.
+  Brief: 이번 전투에서 얻는 모든 마나가 |무지갯빛 마나|가 됩니다.
+SeeFengshuiSe:
+  Name: 풍수 고찰
+  Description: '내 턴 시작 시: |예지| {Scry}. 방어 카드를 |예지|로 선택해 버릴 시 |방어|를 {Block} 얻습니다.'
+  Brief: '내 턴 시작 시: |예지|합니다. 방어 카드를 |예지|로 선택해 버릴 시 |방어|를 약간 얻습니다.'
+LoseSpiritSe:
+  Brief: 내 턴 시작 시 |영력|을 약간 잃습니다.
+  Name: 잃어버린 깃옷
+  Description: 내 턴 시작 시 |영력|을 {Level} 잃습니다.
+ExtraBlizzard:
+  Name: 폭풍설
+  Description: 다음 턴 시작 시 모든 적에게 |명중|하는 피해를 {Damage} 주고 |빙결|을 가합니다.
+  Brief: 다음 턴 시작 시 모든 적에게 |명중|하는 피해를 주고 |빙결|을 가합니다.
+NextTurnLoseGame:
+  Description: 다음 턴 시작 시 사망합니다.
+  Name: 관짝행
+  Brief: 다음 턴 시작 시 사망합니다.
+TiangouOrderSe:
+  Name: 대텐구의 호령
+  Brief: 소유자가 피해를 받을 시 {PlayerName}가 |방어|를 얻습니다.
+  Description: 소유자가 피해를 받을 시 {PlayerName}가 |방어|를 {Level} 얻습니다.
+ExtraDraw:
+  Description: 다음 턴 시작 시 카드를 {Level}장 더 뽑습니다.
+  Brief: 다음 턴 시작 시 카드를 더 뽑습니다.
+  Name: 요정의 지혜
+ZhenmiaowanAttackSe:
+  ExtraDescription: 이번 턴 모든 카드의 코스트가 {Mana} 감소합니다.
+  Description: 이번 턴 스킬 카드의 코스트가 {Mana} 감소합니다.
+  Brief: 이번 턴 스킬 카드의 코스트가 {Mana} 감소합니다.
+  Name: 잇슨보시의 후예
+HekaHellRainSe:
+  Brief: 턴 종료 시 모든 적에게 이번 턴 카드를 사용한 횟수만큼 피해를 줍니다.
+  Description: "턴 종료 시 모든 적에게 이번 턴 카드를 사용한 횟수만큼 피해를 {Level} 줍니다.\n(현재 누적 {Count}회)"
+  Name: 지옥에 내리는 비
+UseCardToLoseGame:
+  Brief: 앞으로 카드를 몇 장 더 사용할 시 사망합니다.
+  Name: 짧은 여생
+  Description: 앞으로 카드를 {Count}장 더 사용할 시 사망합니다.
+BailianFireSe:
+  Description: 내 턴 시작 시 무작위 스킬 카드를 {Level}장 얻습니다. 그 카드는 |일시적으로| {Mana}의 코스트를 갖고, |소멸|과
+    |휘발성|을 지닙니다.
+  Name: 법계의 불
+  Brief: 내 턴 시작 시 무작위 스킬 카드를 얻습니다. 그 카드는 |일시적으로| {Mana}의 코스트를 갖고, |소멸|과 |휘발성|을 지닙니다.
+MoonWorldSe:
+  Description: 내 턴 시작 시 손의 무작위 카드 {Level}장을 |정화|해 유색 코스트를 전부 제거합니다.
+  Brief: 내 턴 시작 시 손의 무작위 카드를 |정화|해 유색 코스트를 전부 제거합니다.
+  Name: 더러움 없는 세계
+ForeverCoolSe:
+  Brief: "|동료| 카드의 |a:액티브 능력|을 발동하거나 |u:궁극기|를 사용할 때 무작위 적에게 |빙결|을 가합니다.\n적이 |빙결|을\
+    \ 받을 시 손에 있는 무작위 |동료| 카드가 |지원력|을 1 얻습니다."
+  Name: 영원히 상쾌한 환상의 사계
+  Description: "|동료| 카드의 |a:액티브 능력|을 발동하거나 |u:궁극기|를 사용할 때 무작위 적 {Level}명에게 |빙결|을 가합니다.\n\
+    적이 |빙결|을 받을 시 손에 있는 무작위 |동료| 카드 {Level}장이 |지원력|을 1 얻습니다."
+DizangLoveSe:
+  Description: 일반 카드를 사용할 시 |일시 화력|을 {Level} 얻습니다.
+  Name: 인스턴트 보디
+  Brief: 일반 카드를 사용할 시 |일시 화력|을 얻습니다.
+RainbowMarketSe:
+  Description: 카드가 |소멸|될 때마다 무작위 카드를 {Level}장 얻습니다.
+  Brief: 카드가 |소멸|될 때마다 무작위 카드를 얻습니다.
+  Name: 달무지개 시장
+YachieDefendSe:
+  Name: 귀갑지옥
+  Description: "{OwnerName}가 다음 {Level}번의 피해로부터 체력을 잃는 걸 방지합니다.\n적에 의해 피해를 입을 뻔 했다면\
+    \ 대신 그 적이 피해를 입습니다."
+  Brief: "{OwnerName}가 다음 몇 번의 피해로부터 체력을 잃는 걸 방지합니다.\n적에 의해 피해를 입을 뻔 했다면 대신 그 적이 피해를\
+    \ 입습니다."
+ShannvAbilitySe:
+  Name: 원인불명의 열병
+  Description: 내 턴 종료 시 모든 적에게 |중독|을 {Level} 줍니다.
+  Brief: 내 턴 종료 시 모든 적에게 |중독|을 줍니다.
+WhiteWorldSe:
+  Name: 순백의 세계
+  Description: '내 턴 시작 시 모든 적에게 |빙결|을 {Level} 가합니다.'
+  Brief: '내 턴 시작 시 모든 적에게 |빙결|을 가합니다.'
+MinengZhuruSe:
+  Name: 비능의 주입
+  Description: "소환된 |동료| 카드의 패시브 능력이 추가로 {Level}번 더 발동합니다."
+  Brief: "소환된 |동료| 카드의 패시브 능력이 추가로 발동합니다."
+MoreFriendsSe:
+  Name: 사교의 달인
+  Description: "내 턴 시작 시 무작위 |동료| 카드를 {Level}장 얻습니다.\n획득한 |동료| 카드는 |휘발성|을 지니며, 소환할\
+    \ 시 |휘발성|은 사라집니다."
+  Brief: "내 턴 시작 시 무작위 |동료| 카드를 얻습니다.\n획득한 |동료| 카드는 |휘발성|을 지니며, 소환할 시 |휘발성|은 사라집니다."
+GrimoireStudySe:
+  Name: 암흑 마도서
+  Description: 내 턴 종료 시 |채홍|을 얻습니다.
+  Brief: 내 턴 종료 시 |채홍|을 얻습니다.
+MeihongFireSe:
+  Name: 무차별 발화의 부적
+  Description: "내 턴 종료 시 모든 적에게 피해를 {Level} 줍니다.\n|액운|이나 |상태| 카드를 뽑을 시에도 효과가 발동합니다."
+  Brief: "내 턴 종료 시 모든 적에게 피해를 줍니다.\n|액운|이나 |상태| 카드를 뽑을 시에도 효과가 발동합니다."
+MeihongPowerSe:
+  Name: 불사의 불꽃
+  Description: "내 턴 시작 시 |화력|을 {Level} 얻습니다.\n전투 종료 시 체력이 절반 이하일 경우 {Heal} 회복합니다."
+  Brief: "내 턴 시작 시 |화력|을 얻습니다.\n전투 종료 시 체력이 절반 이하일 경우 회복합니다."
+RinDrawSe:
+  Name: 원령 지배
+  Description: 상태 카드를 뽑을 시 카드를 {Level}장 뽑습니다.
+  Brief: 상태 카드를 뽑을 시 카드를 뽑습니다.
+TodayYesterdaySe:
+  Name: 금석환상향
+  Description: 피해를 |그레이즈|로 피할 시 |화력|을 {Level} 얻습니다.
+  Brief: 피해를 |그레이즈|로 피할 시 |화력|을 얻습니다.
+SkyWaterSe:
+  Name: 천수의 기적
+  Description: 매 턴 시작 시 카드를 {Level}장 더 뽑습니다.
+  Brief: 매 턴 시작 시 카드를 좀 더 뽑습니다.
+YonglinUpgradeSe:
+  Name: 선향옥토
+  Description: 내 턴 시작 시 손의 무작위 카드 {Level}장을 강화합니다.
+  Brief: 내 턴 시작 시 손의 무작위 카드 몇 장을 강화합니다.
+MaidFriendSe:
+  Name: 투검 훈련
+  Description: '{SourceCardName}의 피해량이 {Level} 증가합니다.'
+  Brief: '{SourceCardName}의 피해량이 증가합니다.'
+SummerFlowerSe:
+  Name: 한여름 꽃의 개화
+  Description: '{SourceCardName}의 피해량이 {Level} 증가합니다.'
+  Brief: '{SourceCardName}의 피해량이 증가합니다.'
+StarFriendSe:
+  Name: 성라기포
+  Description: '{SourceCardName}가 피해를 줄 시 대상에게 |록온|을 {Level} 줍니다.'
+  Brief: '{SourceCardName}가 피해를 줄 시 대상에게 |록온|을 줍니다.'
+YinyangQueenSe:
+  Name: 장인 미스마루
+  Description: 모든 |음양옥|의 효과가 {Level}배가 됩니다.
+  Brief: 모든 |음양옥|의 효과가 증가합니다.
+CatchGoblinSe:
+  Name: 빛나는 행운의 별
+  Description: 받는 피해가 33% 감소합니다. 격퇴 시 <sprite="Point" name="Gold">를 50 떨굽니다.
+  Brief: 받는 피해가 33% 감소합니다. 격퇴 시 <sprite="Point" name="Gold">를 50 떨굽니다.
+HuiyeTimeSe:
+  Name: 찰나의 순간
+  Description: 이번 턴에 카드를 {Limit}장까지만 낼 수 있습니다. {Count}장 남았습니다.
+TempControl:
+  Name: 일시 조종력
+  Brief: "턴이 끝날 때까지 조종력을 얻습니다.\n조종력은 인형의 효과를 일부 상승시킵니다."
+  Description: "턴이 끝날 때까지 조종력을 {Level} 얻습니다.\n조종력은 인형의 효과를 일부 상승시킵니다."
+Control:
+  Name: 조종력
+  Description: "조종력을 {Level} 얻습니다.\n조종력은 인형의 효과를 일부 상승시킵니다."
+  Brief: "조종력을 얻습니다.\n조종력은 인형의 효과를 일부 상승시킵니다."
+TempControlNegative:
+  Name: 일시 조종력 소실
+  Description: "턴이 끝날 때까지 조종력을 {Level} 잃습니다.\n조종력은 인형의 효과를 일부 상승시킵니다."
+  Brief: "턴이 끝날 때까지 조종력을 잃습니다.\n조종력은 인형의 효과를 일부 상승시킵니다."
+ControlNegative:
+  Name: 조종력 소실
+  Description: "조종력을 {Level} 잃습니다.\n조종력은 인형의 효과를 일부 상승시킵니다."
+  Brief: "조종력을 잃습니다.\n조종력은 인형의 효과를 일부 상승시킵니다."

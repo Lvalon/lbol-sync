@@ -175,7 +175,7 @@ public static class Library
 		return card;
 	}
 
-	public static Card CreateCard(string name, bool upgraded)
+	public static Card CreateCard(string name, bool upgraded, int? upgradeCounter = null)
 	{
 		Card card = TypeFactory<Card>.CreateInstance(name);
 		if (upgraded)
@@ -183,6 +183,10 @@ public static class Library
 			if (card.CanUpgrade)
 			{
 				card.Upgrade();
+				if (upgradeCounter.HasValue && upgradeCounter.GetValueOrDefault() > 0)
+				{
+					card.UpgradeCounter = upgradeCounter;
+				}
 			}
 			else
 			{
@@ -192,7 +196,7 @@ public static class Library
 		return card;
 	}
 
-	public static Card TryCreateCard(string name, bool upgraded)
+	public static Card TryCreateCard(string name, bool upgraded, int? upgradeCounter = null)
 	{
 		Card card = TypeFactory<Card>.TryCreateInstance(name);
 		if (card == null)
@@ -204,6 +208,10 @@ public static class Library
 			if (card.CanUpgrade)
 			{
 				card.Upgrade();
+				if (upgradeCounter.HasValue && upgradeCounter.GetValueOrDefault() > 0)
+				{
+					card.UpgradeCounter = upgradeCounter;
+				}
 			}
 			else
 			{

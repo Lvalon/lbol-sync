@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.ConfigData;
@@ -15,17 +16,20 @@ public sealed class LilyChun : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		Card[] array = Battle.RollCards(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.AllOnes, CardTypeWeightTable.CanBeLoot), Value1, (CardConfig config) => config.Cost.Amount == 1 && config.Id != Id);
-		Card[] array2 = array;
-		foreach (Card card in array2)
+		List<Card> list = ((!IsUpgraded) ? Battle.RollCards(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.AllOnes, CardTypeWeightTable.CanBeLoot), Value1, (CardConfig config) => config.Cost.Amount == 1 && config.Id != Id).ToList() : Battle.RollCardsWithoutManaLimit(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.AllOnes, CardTypeWeightTable.CanBeLoot), Value1, (CardConfig config) => config.Cost.Amount == 1 && config.Id != Id).ToList());
+		if (list.Count <= 0)
+		{
+			yield break;
+		}
+		foreach (Card item in list)
 		{
 			if (IsUpgraded)
 			{
-				card.SetTurnCost(Mana);
+				item.SetTurnCost(Mana);
 			}
-			card.IsEthereal = true;
-			card.IsExile = true;
+			item.IsEthereal = true;
+			item.IsExile = true;
 		}
-		yield return new AddCardsToHandAction(array);
+		yield return new AddCardsToHandAction(list);
 	}
 }

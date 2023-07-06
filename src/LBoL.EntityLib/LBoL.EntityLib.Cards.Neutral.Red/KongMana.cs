@@ -38,24 +38,15 @@ public sealed class KongMana : Card
 			if (card != null)
 			{
 				yield return new ExileCardAction(card);
-				yield return new GainManaAction(GetMana(card));
+				yield return new GainManaAction(card.ConfigCostAnyToColorless(baseCost: false));
 			}
 		}
 		else if (oneTargetHand != null)
 		{
 			yield return new ExileCardAction(oneTargetHand);
-			yield return new GainManaAction(GetMana(oneTargetHand));
+			yield return new GainManaAction(oneTargetHand.ConfigCostAnyToColorless(baseCost: false));
 			oneTargetHand = null;
 		}
 		yield return new AddCardsToHandAction(Library.CreateCard<PManaCard>());
-	}
-
-	private ManaGroup GetMana(Card card)
-	{
-		if (!card.IsXCost)
-		{
-			return card.Cost.AnyToColorless();
-		}
-		return card.ConfigCost.AnyToColorless();
 	}
 }

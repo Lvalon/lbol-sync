@@ -19,6 +19,7 @@ public sealed class PotionJungleSe : StatusEffect
 	{
 		if (!Battle.BattleShouldEnd)
 		{
+			NotifyActivating();
 			yield return new AddCardsToDiscardAction(Library.CreateCards<Potion>(Level));
 		}
 	}

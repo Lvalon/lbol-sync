@@ -16,6 +16,6 @@ public sealed class WizardStudy : Card
 	{
 		yield return BuffAction<Firepower>(Value1);
 		yield return BuffAction<Spirit>(Value1);
-		yield return DebuffAction<WizardStudySe>(Battle.Player, Mana.Any);
+		yield return DebuffAction<ManaFreezed>(Battle.Player, Mana.Any);
 	}
 }

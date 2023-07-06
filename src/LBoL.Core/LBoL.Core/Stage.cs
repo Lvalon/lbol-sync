@@ -119,6 +119,8 @@ public abstract class Stage : GameEntity
 
 	protected CardWeightTable ShopNormalAblWeight { get; set; } = CardWeightTable.ShopAbl;
 
+	protected CardWeightTable ShopNormalFriWeight { get; set; } = CardWeightTable.ShopFri;
+
 	protected CardWeightTable ShopToolCardWeight { get; set; } = CardWeightTable.OnlyTool;
 
 	protected override string LocalizeProperty(string key, bool decorated = false, bool required = true)
@@ -261,14 +263,42 @@ public abstract class Stage : GameEntity
 		return type3;
 	}
 
-	public virtual Card[] GetShopNormalCards(int count)
+	public virtual Card[] GetShopNormalCards()
 	{
-		return GameRun.GetShopCards(ShopNormalAtkWeight, ShopNormalDefWeight, ShopNormalSklWeight, ShopNormalAblWeight, count);
+		List<Card> list = new List<Card>();
+		list.AddRange(GameRun.GetShopCards(2, ShopNormalAtkWeight));
+		list.AddRange(GameRun.GetShopCards(2, ShopNormalDefWeight));
+		list.AddRange(GameRun.GetShopCards(2, ShopNormalSklWeight));
+		int num = GameRun.CountValidShopCards(ShopNormalFriWeight);
+		if (GameRun.CardRng.NextFloat(0f, 1f) < 0.4f * (float)num)
+		{
+			list.AddRange(GameRun.GetShopCards(1, ShopNormalAblWeight));
+			list.AddRange(GameRun.GetShopCards(1, ShopNormalFriWeight));
+		}
+		else
+		{
+			list.AddRange(GameRun.GetShopCards(2, ShopNormalAblWeight));
+		}
+		return list.ToArray();
 	}
 
 	public virtual Card[] GetShopToolCards(int count)
 	{
-		return GameRun.GetShopToolCards(ShopToolCardWeight, count);
+		return GameRun.GetShopCards(count, ShopToolCardWeight);
+	}
+
+	public virtual Card SupplyShopCard(Card justBought, List<string> nowCardIds)
+	{
+		return justBought.CardType switch
+		{
+			CardType.Attack => GameRun.GetShopCards(1, ShopNormalAtkWeight, nowCardIds)[0], 
+			CardType.Defense => GameRun.GetShopCards(1, ShopNormalDefWeight, nowCardIds)[0], 
+			CardType.Skill => GameRun.GetShopCards(1, ShopNormalSklWeight, nowCardIds)[0], 
+			CardType.Ability => GameRun.GetShopCards(1, ShopNormalAblWeight, nowCardIds)[0], 
+			CardType.Friend => GameRun.GetShopCards(1, ShopNormalFriWeight, nowCardIds)[0], 
+			CardType.Tool => GameRun.GetShopCards(1, ShopToolCardWeight, nowCardIds)[0], 
+			_ => throw new InvalidOperationException($"Bought a card:{justBought.DebugName} with wrong card type:{justBought.CardType}."), 
+		};
 	}
 
 	public virtual Exhibit GetShopExhibit(bool shopOnly)

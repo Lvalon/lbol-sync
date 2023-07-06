@@ -99,7 +99,7 @@ public sealed class Sakuya : EnemyUnit
 			yield return DefendMove(this, GetMove(2), 0, Defend, Count1);
 			break;
 		case MoveType.AddCards:
-			yield return AddCardMove(GetMove(3), typeof(SakuyaLock), 2, 1, PerformAction.Animation(this, "shoot3", 0.3f), withSpell: true);
+			yield return AddCardMove(GetMove(3), typeof(SakuyaLock), 2, AddCardZone.Draw, PerformAction.Animation(this, "shoot3", 0.3f), withSpell: true);
 			break;
 		case MoveType.Spell:
 			yield return new SimpleEnemyMove(Intention.SpellCard(SpellCardName, Damage4, isAccuracy: true), SpellActions());

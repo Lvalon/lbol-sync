@@ -1,23 +1,18 @@
 using JetBrains.Annotations;
-using LBoL.Core;
+using LBoL.Core.Units;
 
 namespace LBoL.EntityLib.Exhibits.Shining;
 
 [UsedImplicitly]
 public sealed class DatiangouMaifan : ShiningExhibit
 {
-	protected override void OnEnterBattle()
+	protected override void OnLeaveBattle()
 	{
-		HandleBattleEvent(Battle.BattleEnded, OnBattleEnded);
-	}
-
-	private void OnBattleEnded(GameEventArgs args)
-	{
-		Counter = (Counter + 1) % Value1;
-		if (Counter == 0)
+		PlayerUnit owner = Owner;
+		if (owner != null && owner.IsAlive)
 		{
 			NotifyActivating();
-			GameRun.GainPower(Value2, triggerVisual: true);
+			GameRun.GainPower(Value1, triggerVisual: true);
 		}
 	}
 }

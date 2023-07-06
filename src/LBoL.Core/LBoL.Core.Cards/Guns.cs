@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 
 namespace LBoL.Core.Cards;
 
@@ -68,12 +69,16 @@ public class Guns
 		_gunNames = new List<string> { gunName };
 	}
 
-	public Guns(string gunName, int times)
+	public Guns(string gunName, int times, bool multiGun = true)
 	{
-		_gunNames = new List<string>();
-		for (int i = 0; i < times; i++)
+		if (times < 1)
 		{
-			_gunNames.Add(gunName);
+			Debug.LogError("Creating Guns with times blow 0.");
+		}
+		_gunNames = new List<string> { gunName };
+		for (int i = 1; i < times; i++)
+		{
+			_gunNames.Add(multiGun ? gunName : "Instant");
 		}
 	}
 

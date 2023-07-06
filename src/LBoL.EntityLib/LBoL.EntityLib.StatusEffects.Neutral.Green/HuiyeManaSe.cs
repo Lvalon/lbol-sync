@@ -14,10 +14,10 @@ public sealed class HuiyeManaSe : StatusEffect
 	protected override void OnAdded(Unit unit)
 	{
 		Count = 0;
-		ReactOwnerEvent(Owner.TurnStarting, OnOwnerStarting);
+		ReactOwnerEvent(Owner.TurnStarted, OnOwnerStarted);
 	}
 
-	private IEnumerable<BattleAction> OnOwnerStarting(UnitEventArgs args)
+	private IEnumerable<BattleAction> OnOwnerStarted(UnitEventArgs args)
 	{
 		NotifyActivating();
 		Count += Level;

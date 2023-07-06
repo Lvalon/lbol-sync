@@ -13,6 +13,6 @@ public sealed class MinengZhuru : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return BuffAction<MinengZhuruSe>(Value1);
+		yield return BuffAction<MinengZhuruSe>(1);
 	}
 }

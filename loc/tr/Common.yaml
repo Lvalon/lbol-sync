@@ -2,7 +2,7 @@ Game:
   Deck: Kütüphane
   DrawZoneOutOfOrder: Deste (Sırasız)
   NextStage: Sonraki Sahne
-  UnlockLevel: Kilit Açma Seviyesi
+  UnlockLevel: Oyuncu Seviyesi
   Hp: Sağlık
   PowerPoint: Güç
   Money: Para
@@ -15,14 +15,15 @@ Game:
   DiscardZone: Iskarta Yığını
   ExileZone: Sürgün
   EndTurn: Turu Sonlandır
-  BattleStart: Mücadele Başlangıcı
+  BattleStart: Savaş Başlangıcı
   PlayerTurn: Oyuncu
   EnemyTurn: Düşman
   ExtraTurn: Ekstra
   TurnCounter: Tur {0}
   Next: İleri
-  NextSkip: Ödülleri Es Geç
+  NextSkip: Ödülleri Atla
   Title: 'Touhou: Lost Branch of Legend'
+  Achievement: Başarım
 Explain:
   LoseShinning: Sahip oldukları |Parıldayan Yadigarı| kaybetmiş olsan bile, karakterine
     özel kartları bulabilirsin.
@@ -151,15 +152,6 @@ StartGame:
     \ kaldırılmıştır \nTüm \"Dostçul Rastlanmalar\" mevcuttur"
   StoryDescription: "Vakayı Reimu Hakurei ile gider \nBazı sahnelerin düşmanları her\
     \ seferinde aynıdır\nBazı \"Dostçul Rastlanmalar\" yasaklanmıştır"
-JadeBoxPage:
-  JadeBoxDaily: Günlük Yeşim Kutusu
-  JadeBoxRandom: Rastgele Yeşim Kutusu
-  JadeBoxLast: Son Yeşim Kutusu
-  JadeBoxList: Yeşim Kutusu Listesi
-  JadeBoxHint: "Eirin'in özel hediyesini kabul et, Yeşim kutusu güçlü ve tuhaf bir\
-    \ yetenek sunar, umarım ki hazırsındır.\nYeşim kutusu ile olan oyun turlarında\
-    \ başarımlar açılamaz."
-  JadeBoxRandomHint: İlk sahnenin son bölümüne her girdiğinde rastgele sonucu yenile.
 Museum:
   UpgradedFilter: Yükseltilmiş
   CardStyleFilter: Kart Stili
@@ -232,7 +224,6 @@ Setting:
   IllustratorDescription: Ressamın ismini kartta göstermek veya göstermemek için.
   Large: Büyük
   Small: Küçük
-  RandomResult: Rastgele sonuçları görüntüle
   TooltipSizeDescription: Kartlar, yadigarlar vs. gibi şeylerin genel boyutunu ayarlar.
   Show: Göster
   Hide: Sakla
@@ -258,8 +249,6 @@ Setting:
     |d:(Sıradan anahtar kelimeler ve mekanikler bunları içerir: ||Ateşgücü||d:,| |Ruh||d:,|\
     \ |Blok||d:,| |Bariyer||d:,| |Sıyrılma||d:,| |İsabetli||d:,|\n|Kromatik Mana||d:,|\
     \ |Yükseltme| |d:ve| |Yetenekler||d:.)|"
-  RandomResultDescription: "Etkinliklerin rastgele sonuçlarının göstermek veya göstermemek\
-    \ için.\nRastgele sonuçlar bu tur için belirlidir ve oyunu geri açtığınızda değişmeyecektir."
   ScreenVibration: Ekran Sarsıntısı
   Language: Dil
 System:
@@ -275,7 +264,6 @@ System:
 History:
   Puzzles: '{0} Bulmaca'
   Mana: Mana
-  Money: Para {0}
   Exhibit: 'Yadigarlar: {0}'
   Card: 'Kartlar: {0}'
   StatsSegment: '{0}: {1}'
@@ -621,8 +609,8 @@ MessageDialog:
   CorruptedSaveData: Kayıt dosyası verileri bozuk
   CorruptedGameRunSaveData: Oyun turu verileri bozuk
   CannotReenterStation: Bölüme giriş yapılamıyor
-  EarlyAccess: "|Touhou: Lost Branch of Legend| şu anda |d:Erken Erişimde|. \nHer\
-    \ şey değişikliğe tabi olabilir. \nŞu anda |b:Cirno| ve yeşil doğal kartlar üzerinde\
-    \ çalışıyoruz. \nOndan sonra ise |g:Koishi| ve hikaye moduna odaklanacağız. \n\
-    \ \nOynanış esnasında herhangi bir hata ile karşılaşırsanız, Steam topluluğunda\
+  EarlyAccess: "|Touhou: Lost Branch of Legend| şu anda |d:Erken Erişimde|. \nDolayısıyla\
+    \ her şey değişikliği tabi olabilir.\nŞu anda |b:Cirno| ve yeşil doğal kartlar\
+    \ üzerinde çalışıyoruz. \nOndan sonra ise |g:Koishi| ve hikaye moduna odaklanacağız.\
+    \ \n \nOynanış esnasında herhangi bir hata ile karşılaşırsanız, Steam topluluğunda\
     \ veya Discord sunucusunda bizimle iletişime geçebilirsiniz."

@@ -29,6 +29,8 @@ public static class GlobalConfig
 
 	public const int MaxHandMax = 12;
 
+	public const int DefaultDollSlot = 4;
+
 	public const int MaxDollSlot = 8;
 
 	public const int DeckCardInstanceIdLimit = 1000;
@@ -49,6 +51,10 @@ public static class GlobalConfig
 
 	public const int MaxCounter = 999;
 
+	public const int MaxUpgradeTimes = 99;
+
+	public const int MaxLoyalty = 9;
+
 	public const int MaxApplyingLevel = 9999;
 
 	public const int MaxLevel = 999;
@@ -61,9 +67,13 @@ public static class GlobalConfig
 
 	public const int MaxCount = 999;
 
+	public const int ShopNormalCardCount = 8;
+
 	public const int ShopToolCardCount = 2;
 
 	public const int ShopExhibitCount = 3;
+
+	public const float ShopHasFriendFactor = 0.4f;
 
 	public const int ShopRemoveCardPrice = 50;
 
@@ -77,13 +87,13 @@ public static class GlobalConfig
 
 	public const float PriceRange = 5f;
 
-	public const int OpponentCandidateCount = 2;
+	public const int OpponentCandidateCount = 3;
 
 	public const float TurboModeTimeScale = 1.6f;
 
 	public const float DefaultAnimationOccupationTime = 0.2f;
 
-	public const float DefaultSeOccupationTime = 0.3f;
+	public const float DefaultSeOccupationTime = 0.2f;
 
 	public const float BaseTimeStep = 1f / 60f;
 
@@ -123,33 +133,39 @@ public static class GlobalConfig
 
 	public static readonly int[] BossStationMoney = new int[2] { 95, 105 };
 
+	public static readonly Color DefaultGeneralColor = new Color32(82, 112, 239, byte.MaxValue);
+
 	public static readonly Color DefaultKeywordColor = new Color32(239, 200, 81, byte.MaxValue);
 
-	public static readonly Color DefaultGeneralColor = new Color32(82, 112, 239, byte.MaxValue);
+	public static readonly Color EntityColor = new Color(0.6f, 1f, 1f, 1f);
+
+	public static readonly Color NormalColor = new Color(0.7f, 1f, 1f, 1f);
 
 	public static readonly Color IncreaseColor = new Color(1f, 0.58f, 0f);
 
 	public static readonly Color DecreaseColor = new Color(1f, 0.6f, 1f);
 
-	public static readonly Color NormalColor = new Color(0.7f, 1f, 1f, 1f);
+	public static readonly Color UiRed = new Color32(221, 116, 115, byte.MaxValue);
 
-	public static readonly Color SeCountColor = new Color32(139, 200, 138, byte.MaxValue);
+	public static readonly Color UiGreen = new Color32(139, 200, 138, byte.MaxValue);
 
-	public static readonly Color SeLevelColor = new Color32(221, 116, 115, byte.MaxValue);
+	public static readonly Color UiBlue = new Color32(138, 181, 200, byte.MaxValue);
 
-	public static readonly Color SeDurationColor = new Color32(138, 181, 200, byte.MaxValue);
-
-	public static readonly Color UpgradedCardNameColor = new Color32(95, byte.MaxValue, 153, byte.MaxValue);
+	public static readonly Color UpgradedGreen = new Color32(95, byte.MaxValue, 153, byte.MaxValue);
 
 	public static readonly IReadOnlyDictionary<char, Color> ColorCodeTable = new Dictionary<char, Color>
 	{
 		['b'] = DefaultGeneralColor,
+		['e'] = EntityColor,
+		['p'] = new Color32(200, 80, 200, byte.MaxValue),
+		['s'] = new Color32(55, 129, 225, byte.MaxValue),
+		['d'] = new Color(1f, 1f, 1f, 0.33f),
+		['f'] = UiGreen,
+		['a'] = UiBlue,
+		['u'] = UiRed,
 		['y'] = Color.yellow,
 		['c'] = Color.cyan,
 		['r'] = Color.red,
-		['g'] = Color.green,
-		['p'] = new Color32(200, 80, 200, byte.MaxValue),
-		['s'] = new Color32(55, 129, 225, byte.MaxValue),
-		['d'] = new Color(1f, 1f, 1f, 0.33f)
+		['g'] = Color.green
 	};
 }

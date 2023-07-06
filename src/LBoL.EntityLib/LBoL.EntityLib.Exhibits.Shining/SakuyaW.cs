@@ -3,7 +3,6 @@ using JetBrains.Annotations;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
-using LBoL.Core.Cards;
 using LBoL.EntityLib.Cards.Character.Sakuya;
 
 namespace LBoL.EntityLib.Exhibits.Shining;
@@ -20,9 +19,8 @@ public sealed class SakuyaW : ShiningExhibit
 	{
 		if (Battle.Player.TurnCounter == 1)
 		{
-			List<Card> list = new List<Card>();
-			list.AddRange(Library.CreateCards<Knife>(Value1, upgraded: true));
-			yield return new AddCardsToHandAction(list);
+			NotifyActivating();
+			yield return new AddCardsToHandAction(Library.CreateCards<Knife>(Value1, upgraded: true));
 		}
 	}
 }

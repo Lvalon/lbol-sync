@@ -76,7 +76,7 @@ public class StartStatusWidget : MonoBehaviour
 			for (int j = 0; j < totalMana.GetValue(color); j++)
 			{
 				BaseManaWidget baseManaWidget = Object.Instantiate(manaPrefab, manaLayout.transform);
-				baseManaWidget.SetColor(color);
+				baseManaWidget.SetBaseMana(color);
 				baseManaWidget.gameObject.SetActive(value: true);
 			}
 		}

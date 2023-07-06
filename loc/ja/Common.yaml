@@ -1,25 +1,25 @@
 Game:
   Hp: ライフ
   PowerPoint: パワー
-  Money: お金
+  Money: 資金力
   Card: カード
   Level: レベル
   Difficulty: 難易度
   Deck: デッキ
-  ExtraTurn: Extra
+  ExtraTurn: 追加ターン
   TurnCounter: ターン {0}
-  Next: 前述
-  EndTurn: ターンエンド
-  ActualOrderExplain: "各場所にカードが追加された順番で表示します。 \n \nデッキ：ゲーム中に獲得した順番 \n山札：\n捨て札：\n \n\
-    通常、山札をこの順番で表示することはできません。"
+  Next: 進む
+  EndTurn: ターン終了
+  ActualOrderExplain: "各場所にはカードが追加された順番で表示されます。 \n \nデッキ：ゲーム中に獲得した順番 \n山札：先頭のカードが山札の一番上\n\
+    捨て札：最後尾のカードが捨て札の一番上\n \n通常、山札をこの順番で表示することはできません。"
   EnemyTurn: エネミー
   BattleStart: 戦闘開始
   PlayerTurn: プレイヤー
-  ManaAmountOrder: マナコスト
-  NextSkip: 報酬をスキップする
-  NextStage: 次のターン
+  ManaAmountOrder: コスト
+  NextSkip: 報酬をスキップ
+  NextStage: 次の章へ
   Achievement: 実績
-  UnlockLevel: Unlock Level
+  UnlockLevel: 調査レベル
   IndexOrder: 索引順
   TypeOrder: 種類順
   ActualOrder: 追加順
@@ -31,19 +31,39 @@ Game:
   RarityOrder: レア度
   RarityOrderExplain: "同じレア度のカードを索引順に表示します。\n同名カードは追加順で並べられます。"
   DiscardZone: 捨て札
+  Exhibit: 展示品
+  Title: 東方光耀夜 ~ Lost Branch of Legend
+  ExileZone: 廃棄場
+  Passive:  自動
 Explain:
   Title: 説明
-  RemiliaMeet: "1．同じコストでカートを交換できる\n2．交換の際、カードのアップグレードは維持したまま"
-  SaveWhenSelect: セーブ
+  RemiliaMeet: "1．同じコストのカードに置き換えられる。\n2．交換の際、カードのアップグレード状態は維持される。"
+  SaveWhenSelect: 選んだ時点でセーブされる。
+  LoseShinning: 操作キャラクターの専用カードは対応する展示物を持っていなくても出現する。
+  ShinmyoumaruForge: 攻撃カードは攻撃カードに、防御カードは防御カードに変化する。
+  RollCard: "カード報酬のルール：\n\n報酬で出現するカードは、以下のすべての条件を満たしている必要があります。\n1. マナ基盤の範囲(数)でそのカードを使用できる。\n\
+    2. キャラクター専用のカードの場合、そのキャラクターでプレイしているか、そのキャラクターのカードが報酬に追加される光耀展示物(ボス報酬)を持っている。\n\
+    3. マナベースの色に、そのカードのすべての色が少なくとも一つ含まれている。現時点ではカード出現条件に関して、彩色マナは別の色とみなされない。\n\n例えば霊夢でプレイ中、以下の光耀展示物(ボス報酬)を所有していると：黒魔術の本、賢者の石、打ち出の小槌\n\
+    マナ基盤は<sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"W\"><sprite=\"\
+    ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\"\
+    \ name=\"B\"><sprite=\"ManaSprite\" name=\"P\"><sprite=\"ManaSprite\" name=\"\
+    C\">計7点で、霊夢専用、魔理沙専用、共通のカードを獲得できます。\n\nこのときコストが<sprite=\"ManaSprite\" name=\"B\"\
+    ><sprite=\"ManaSprite\" name=\"B\">の黒のカードは取得できます。マナ基盤にコストを支払うのに十分な量<sprite=\"\
+    ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\">があるからです。\n<sprite=\"\
+    ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"B\">のコストを持つ青と黒のカードは、<sprite=\"\
+    ManaSprite\" name=\"U\">を持っていないため、<sprite=\"ManaSprite\" name=\"B\"><sprite=\"\
+    ManaSprite\" name=\"P\">でコストを支払えても取得できません。\nこれは彩色マナがカードプールを混乱させて、「賢者の石」をピックしたくないという事態を防ぐためです。\n\
+    \nボス報酬「空白のカード」はルール3を直接無効にします。\nコストの合計が5以上のカードで、数字部分<sprite=\"ManaSprite\" name=\"\
+    X\">を含めると現在のマナ基盤で支払うことのできないカードはルール１の対象外です。数字部分を軽減する方法は多くあります。"
 UI:
   Yes: はい
   No: いいえ
   On: オン
   Off: オフ
-  Display: Show
+  Display: 表示
   Setting: 設定
-  ExitGame: Exit Game
-  Exit: Exit
+  ExitGame: ゲーム終了
+  Exit: 退出
   Numbers:
   - '0'
   - '1'
@@ -56,52 +76,119 @@ UI:
   - '8'
   - '9'
   - '10'
-  Hide: Hide
-  Confirm: 確認
+  Hide: 隠す
+  Confirm: 決定
   Skip: スキップ
   Divide: 、
-  Take: 集める
+  Take: 取得
   Cancel: キャンセル
-  Return: バック
+  Return: 戻る
   Close: 閉じる
-  CopyHint: シード値をコピーする
+  CopyHint: シード値をコピーしました
   SaveHint: セーブしました
-  SideCloseHint: Click to close
+  SideCloseHint: クリックで閉じる
+  Hiding: UI非表示
+  SpellUntitled: 「{0}」
+  SeRemove: '{0} 消失'
+  SpellTitled: '  {0}「{1}」'
+  SeAmulet: '{0} 無効化'
+  SkipHint: '{0}で早送り'
 MainMenu:
-  NewGame: New Run
-  Licenses: Licenses
-  SelectProfile: Select Profile
-  RestoreGame: Continue Run
-  Setting: Settings
-  Database: Extras
-  ComplexRules: Advanced Rules
-  ExitGame: Exit Game
-  AbandonGame: Abandon Run
-  Collection: Collection
+  NewGame: 新規攻略
+  Licenses: ライセンス
+  SelectProfile: セーブデータ切り替え
+  RestoreGame: 攻略続行
+  Setting: 設定
+  Database: 資料室
+  ComplexRules: 詳細ルール
+  ExitGame: ゲーム終了
+  AbandonGame: あきらめる
+  Collection: コレクション
   DeleteProfile: このセーブデータを削除しますか？
   InputName: 名前を入力
-  EmptyProfile: Empty Slot
+  EmptyProfile: 空きスロット
   DeleteYes: 削除
   DeleteNo: 戻る
   StartDate: 作成日
   PlayedTime: プレイ時間
+  MusicRoom: 音楽室
+  Credits: クレジット
+  History: プレイ履歴
+  Changelog: 更新内容
+  EarlyAccess: 早期アクセス情報
+  LastPlayed: 最後にプレイ
+  Characters: 登場人物
+  LifeData: 統計
 StartGame:
   DifficultyTitle: 難易度を選択
   SetSeed: シード値を設定
   Seed: シード値
-  StartHp: ライフ
+  StartHp: 初期ライフ
   DifficultyHint: 「Slay the Spire」を遊んだことが無い場合、Easyを最初にプレイすることを推奨します。
-  NeedClear: 前の難易度クリアでプレイ可能
+  NeedClear: 前の難易度をクリアすると解放される
   CheckDeck: 初期デッキ
-  StartMoney: 所持金
+  StartMoney: 初期資金力
   CharacterUnset: 主人公を選択
   SkillSpellCard: スペルカード
+  Puzzle: 難題
+  Rate: 複雑さ
+  InvalidSeed: 無効なシード値
+  SetJadeBox: 玉匣を設定
+  SkillExhibit: 初期展示物
+  OpeningComic: プロローグを見る
+  ClearTrue: 完全クリア
+  SelectAll: 全選択
+  Puzzles: "{0:plural one='% |request|' other='% |難題|'}"
+  LockPuzzle: 調査レベル{0}でアンロックされます。
+  ClearNormal: クリア
+  PuzzleHint: "難題に挑戦することで、スコアと経験値を多く獲得することができます。\n調査レベル4でアンロックされます。"
+  JadeBoxLock: 玉匣は調査レベル10でアンロックされます。
+  NoClearHind: シード値や玉匣を設定した場合、クリアと実績の達成は記録されない。
+  IsLockHint: "このキャラクターは、\n調査レベル{0}で解放できます"
+  StoryMode: ストーリーモード
+  NoStoryMode: "ストーリーモードはまだ実装されてません\nアップデートを楽しみに待ってね"
+  NotReadyHint: "このキャラクターはまだ実装されてません\nアップデートを楽しみに待ってね"
+  FreeMode: フリーモード
+  StoryDescription: "博麗霊夢を操作して異変を解決しよう。\n一部で固定の敵が出現します。\n一部の「友好的な遭遇」が発生しません。"
+  FreeDescription: "好きなキャラクターで異変を解決しよう\n多くのストーリー会話が発生しません\n全ての「友好的イベント」は発生します"
+  ShowRandomResult: 運命を知る
+  NotShowRandomResult: 運命に従う
+  ShowRandomResultTitle: 定められた運命を明らかにする
+  NotShowRandomResultTitle: 定められた運命を知らないことを選ぶ
+  ShowRandomResultDescription: "「友好的な遭遇」イベントでランダムに手に入れるカードや展示品の抽選結果を事前に見ることができるか、できないかのオプションです。\n\
+    この抽選結果はオプションと全く関係なく、新規攻略がスタートされた時点で既に決めており、同じ攻略で何度リロードしても抽選結果は変わりません。\n\n<color=#dd7473>おっほっほっほ～私の力、その身で味わいなさい！"
+  NotShowRandomResultDescription: "「友好的な遭遇」イベントでランダムに手に入れるカードや展示品の抽選結果を事前に見ることができるか、できないかのオプションです。\n\
+    この抽選結果はオプションと全く関係なく、新規攻略がスタートされた時点で既に決めており、同じ攻略で何度リロードしても抽選結果は変わりません。\n\n<color=#dd7473>私の手助けがいらないって？フッ！"
+  JadeBoxSelectedCount: '{0}/{1}を選択'
 Museum:
-  UpgradedFilter: アップグレード
+  UpgradedFilter: アップ　グレード
   UnlockAndReveal: 発見したカード
   CardStyleTooltip: "イラストが複数種類あるカードが表示されます。\n各カードの詳細画面から表示するイラストを選択できます。"
   Rarity: レア度
   Character: キャラクター
+  ManaCost: マナコスト
+  CardStyleFilter: イラスト違い
+  ExhibitType:
+    T1: 秘宝
+    T2: 光耀
+    T4: アンコモン
+    T5: ノーマル
+    T3: レア
+    T7: イベント＆その他
+    T6: ショップ
+  UnRevealCard: 不明カード
+  CardType: カードタイプ
+  LockExhibit: 未解禁の展示品
+  UnRevealExhibit: 未発見の展示品
+  Hidden: 秘密の実績
+  CardNotReady: "このカードは未実装です。\nアップデートをお楽しみに。"
+  ManaType: マナタイプ
+  AchievementCount: 達成済み
+  All: 全て
+  Unlock: 獲得済み
+  NotUnlock: 未獲得
+  HiddenDescription: この実績の詳細は獲得するまで表示されない。
+  TextFilterHint: 検索テキスト
 Setting:
   Resolution: 解像度
   Key: 操作
@@ -109,10 +196,10 @@ Setting:
   Vsync: 垂直同期
   ScreenVibration: 画面揺れ
   Language: 言語
-  AudioMaster: 主音量
-  AudioBgm: BGM音量
+  AudioMaster: 全体の音量
+  AudioBgm: BGMの音量
   LostFocusMute: 非アクティブ時ミュート
-  RecommendVolume: 音量リセット
+  RecommendVolume: 音量のリセット
   TurboMode: 高速モード
   TurboModeDescription: 戦闘アニメーションの高速化。
   Keyword: キーワード
@@ -120,19 +207,18 @@ Setting:
   Detailed: 詳細
   TooltipSize: ツールチップサイズ
   RenderScale: 解像度スケール
-  AudioUi: UI音量
-  AudioSfx: SFX音量
+  AudioUi: UIの音量
+  AudioSfx: effectの音量
   Illustrator: イラストクレジット表記
   IllustratorDescription: カードのイラストレーターの名前の表示。
   DontShow: 非表示
-  KeywordDescription: "簡潔モードにすると、以下の基本的なキーワードの説明が表示されません。\nゲームに慣れてからの利用をお勧めします。"
+  KeywordDescription: "簡潔モードにすると、以下の基本的なキーワードの説明が表示されません。\nゲームに慣れてからの利用をお勧めします。\n\
+    火力、霊力、ブロック、バリア、グレイズ、精確、彩色、アップグレード、能力。"
   RefreshRate: リフレッシュレート
   VideoQuality: 品質
-  TooltipSizeDescription: カードや展示品などのツールチップのサイズ調整。
+  TooltipSizeDescription: カードや展示物などのツールチップのサイズ調整。
   Large: 大
-  RandomResult: ランダム抽選の結果表示
   Small: 小
-  RandomResultDescription: "イベント中のランダム抽選の結果の表示。\nあるランでのランダム抽選の結果は固定なので、再開しても変化しません。"
   Show: 表示
   Hide: 隠す
   AnimatingEnvironment: 背景アニメーション
@@ -143,3 +229,395 @@ Setting:
   Enable: 有効
   ShowShortcut: 手札のショートカット表示
   ShowShortcutDescription: 手札の上のショートカットキー表示。
+  ResetDefault: デフォルトに戻す
+  Preference: ゲーム設定
+  XCostWarning: Xコストカードの警告
+  EnableKeyboard: キーボードの使用
+  Actions:
+    Select1: カード選択 1
+    Select2: カード選択 2
+    Select3: カード選択 3
+    Action: 操作
+    Button: キー
+    Select6: カード選択 6
+    Select7: カード選択 7
+    Select8: カード選択 8
+    Select9: カード選択 9
+    Select10: カード選択 10
+    Select4: カード選択 4
+    Select5: カード選択 5
+    Select11: カード選択 11
+    Select12: カード選択 12
+    EndTurn: ターン終了
+    PoolU: <sprite="ManaSprite" name="U">を候補地に移動させる
+    PoolB: <sprite="ManaSprite" name="B">を候補地に移動させる
+    PoolR: <sprite="ManaSprite" name="R">を候補地に移動させる
+    PoolG: <sprite="ManaSprite" name="G">を候補地に移動させる
+    PoolC: <sprite="ManaSprite" name="C">を候補地に移動させる
+    PoolW: <sprite="ManaSprite" name="W">を候補地に移動させる
+    PoolP: <sprite="ManaSprite" name="P">を候補地に移動させる
+    UseUs: スペルカードの使用
+    ToggleMinimize: UIを一時的に隠す
+    ShowEnemyMoveOrder: エネミーの行動順を表示（長押し）
+    SkipDialog: メッセージのスキップ（長押し）
+    ToggleExileZone: 廃棄済の表示
+    ToggleBaseDeck: デッキの表示
+    ToggleDrawZone: 山札の表示
+    ToggleDiscardZone: 捨て札の表示
+    ToggleMap: マップの表示
+    RebindMessage: '{0}に割り当てるキーを押してください。Escでキャンセル'
+  XCostWarningDescription: 手動でマナを選択せずにコストXのカードをプレイするとき、プレイヤーに警告します。
+  Warn: 表示
+  DontWarn: 非表示
+  HintLevel: ヒントの表示
+  ResetHint: ヒントのリセット
+  Main: 一般
+  Shake: 画面揺れ
+  ShakeDescription: ダメージによる画面の振動
+  ShowReload: 時戻しの回数を表示
+  ShowReloadDescription: 今回の攻略で行われた時戻しの回数と、運命の可視状態をマップに表示するオプション。
+Tooltip:
+  EntityTitle:
+    Character: 専用
+    Neutral: 共通
+    White: 白
+    Red: 赤
+    Green: 緑
+    Colorless: 無色
+    MultiColor: 多色
+    Blue: 青
+    Black: 黒
+  UsTitle: '{1}'
+  DifficultyLunatic:
+    Description: 敵の攻撃力と体力が増加し、より強力な行動をするようになる。
+    Name: 難易度：Lunatic
+  DrawZone:
+    Name: 山札
+    Description: "各ターンの開始時、ここから {0} 枚のカードを引く。\n山札が空になった場合、捨て札を戻してシャッフルする。\nクリックすることで山札にあるカードを確認できる。|(順番はランダム)|"
+  DifficultyHard:
+    Description: 敵の攻撃力と体力が増加する。
+    Name: 難易度：Hard
+  DiscardZone:
+    Name: 捨て札
+    Description: "使用した、あるいは捨てたカードをここに置く。\nターン終了時、手札に残ったカードをここに置く。 |d:(「捨てた時」の効果は発動しない)|。\n\
+      クリックすることで捨て札のカードを表示する。"
+  EndTurn:
+    Name: ターン終了
+    Description: "ターンを終了する。\n\n手札に残ったカードを捨て |d:(「捨てた時」の効果は発動しない)|、敵のターンを開始する。\n敵のターンが終了した後、カードを{0}枚引き自分のターンを開始する。"
+  BattleMana:
+    Name: マナ
+    Description: "現在持っている未使用のマナ。ターン毎にリセットされる。\n\n左クリックしたマナ、右クリックしたマナと同じ色のマナは候補地に移動する。\n\
+      候補地のマナは優先して使用されるほか、|X|コストの支払いに充てられる。"
+  BaseMana:
+    Name: マナ基盤
+    Description: "ターン開始時、マナ基盤と等しいマナを獲得します。\nマナ基盤は光耀展示品を集めることで拡張できます。\n\nマナ基盤はドロップするカードにも影響します。"
+  DifficultyEasy:
+    Name: 難易度：Easy
+    Description: "輝夜の秘宝を持って調査を始めましょう。\n最終章はプレイできません"
+  DifficultyNormal:
+    Name: 難易度：Normal
+    Description: 標準的な難易度。
+  ExileZone:
+    Description: "|廃棄|されたカードをここに置く。\n\nクリックしてこの戦闘中に|廃棄|したカードを見る。"
+    Name: 廃棄済
+  Character:
+    Name: '{0}'
+    Description: あなたがプレイしているキャラクター
+  GameSeed:
+    Name: シード
+    Description: "ゲーム内容はシードによって生成されます。\n\nクリックしてクリップボードにシードをコピーします。"
+  BriefHint:
+    Name: 簡易ヒント
+    Description: "本作特有のシステムに関するヒントのみが表示されます。\n『Slay the Spire』などの似たゲームをプレイした方向け。"
+  FinalStage:
+    Description: もうすぐこのゲームの終点だ、先へ進もう！
+    Name: 最終章
+  Money:
+    Description: 主にショップで物を買う際に使われる
+    Name: 資金力：{0}
+  Hp:
+    Description: ライフが0になった時、ゲームオーバーとなる
+    Name: ライフ：{0}
+  Level:
+    Name: レベル{0}
+    Description: 現在の章の進度
+  Stage:
+    Name: 第{0}章
+    Description: 本作では、各章が一つのマップで構成されています。
+  DontShowHint:
+    Name: ヒント非表示
+    Description: "ヒントを一切表示しません。\n『東方光耀夜』をプレイ済みの方向け"
+  DetailedHint:
+    Name: 詳細ヒント
+    Description: "全てのヒントを表示します。\nデッキ構築ゲームが初めての方向け。"
+BattleHint:
+  ManaPanel: "マナパネルには残りのマナが表示されます。\nマナを左クリックすると、候補地に移動できます。候補地のマナは先に消費されます。\nプレイヤーのターン開始時にマナが回復します。"
+  Prev: 前のページ
+  Next: 次のページ
+  Brief: 簡易ヒントを表示
+  Intro: "月都万象展へようこそ！蓬莱の玉の枝の行方を探しましょう！\nデッキ構築ゲームを遊んだことがある場合は、|簡易ヒント|をを選択して、本作の特別な部分を確認できます。\n\
+    以後のゲームプレイヒントもこの設定に従います。またメニューからいつでも変更できます。"
+  DontShow: ヒントを表示しない
+  BasicBattle: "手札からカードを使用して敵を倒しましょう！\n手札から使用されたカードは捨て札に送られます。プレイヤーのターン終了時、手札に残っているカードも捨て札に送られます。\n\
+    次のプレイヤーのターン開始時に手札に新しくカードが引かれます"
+  BlockShield: "ダメージを受ける前に、防御カードを使用して|ブロック|と|s:バリア|を得ましょう。\n|ブロック|と|s:バリア|は受けるダメージを数値分減らします。\n\
+    |ブロック|はキャラクターの次のターン開始時に消滅しますが、|s:バリア|は残ります。"
+  Intention: "敵の行動予定が頭上に表示されます。\n敵は攻撃、防御、バフ、デバフ、スペルカードなどの行動予定を示します。"
+  UltimateSkill: "スペルカードで戦いの流れを変えましょう！\nスペルカードを使用するためにはパワーゲージが一本（100P）必要です。倒した敵はパワーを補充する\
+    \ <sprite=\"Point\" name=\"Power\">をドロップします。\nスペルカードは一ターンに一回まで使用できます。"
+  Detailed: 詳細ヒントを表示する
+  Mana: "カードを右クリックして詳細を表示します。 (報酬画面などゲーム内のほとんどのカードパネルで機能します。)\nカードを使用するにはマナを消費する必要があります。カードのマナコストは右上隅に表示されます。\n\
+    マナの種類は<sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"U\"><sprite=\"\
+    ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\"\
+    \ name=\"G\">, 無色のマナ <sprite=\"ManaSprite\" name=\"C\"> 、そして任意のコストの支払いに使用できる彩色マナ<sprite=\"\
+    ManaSprite\" name=\"P\"> があります。\n数字部分の<sprite=\"ManaSprite\" name=\"2\">のようなコストは任意の2マナで支払うことができるという意味です。"
+History:
+  Puzzles: '{0}個の難題'
+  Mana: マナ
+  Exhibit: 展示品数：{0}
+  Card: カード枚数：{0}
+  StatsSegment: '{0}：{1}'
+  PlayedTime: プレイ時間：{0}
+  AutoSeed: シード値未設定
+  NotAutoSeed: シード設定
+  ReloadTimes: 時戻しの回数：{0}
+CardType:
+  Attack: 攻撃
+  Defense: 防御
+  Status: 状態異常
+  Tool: 道具
+  Ability: 能力
+  Skill: スキル
+  Misfortune: 厄災
+  Friend: パートナー
+StatusEffectType:
+  Special: 特殊効果
+  Positive: バフ
+  Negative: デバフ
+Shop:
+  CantAffordQuotes:
+  - 慈善団体じゃないんだからね
+  - 財布にゆとりがないみたいだね
+  - 資金が足りないよ
+  Remove: カードを捨てる
+  BoughtQuotes:
+  - まいどあり～
+  Skip: スキップ
+  Close: 閉じる
+  RemoveSoldOut: 売り切れ
+  WelcomeQuotes:
+  - いらっしゃいませ
+  - 見るだけ見て行って
+  Chats:
+  - そこの姉さん、こちらを見てくれ
+  - 市販より安いぞ！本当に要らないのか！？
+  RemoveTooltip: デッキからカード一枚を取り除く、利用するたびに費用が| {0} 金|ずつ上がる
+Map:
+  Shop: ショップ
+  Adventure: イベント
+  Select: ボス選択
+  Boss: Boss
+  BattleAdvTest: テスト
+  Entry: スタート
+  EliteEnemy: エリート
+  Enemy: 敵
+  Supply: 補給
+  Gap: スキマ
+  Hint: 地図を閉じる場合は端をクリックしてください
+  Map: 地図
+  Previous: 前のページ
+  Next: 次のページ
+  Trade: 取引
+Chat:
+  SickGirl: ゴホッ・・・ゴホッ・・・
+  Kokoro1: 最近大量のお面が無くなってる気がする。
+  Clownpiece2: この宝石たちの光を受けなさい！
+  Clownpiece3: イッツ、ルナティックターイム！
+  Clownpiece1: 妖精たちよ、もっと弾幕出していこうよ！
+  WaterGirl: 私の苦しみ…お前も味わえ！
+  DoremySleep: Zzzzz~
+  Terminator:  T-800 
+  DoremyMaster: 夢の辺境へと辿り着いたようね。
+  DoremyKill: もう夢から覚めなくていいのよ～
+  DoremyAwake: 今一番いいところだったのに！
+  FraudRabbitStart1: 犯人の情報を教えてあげるわ、金を払えるならね。
+  LongBribery1: あんた中々やるわね～
+  DoremySleepLast: もう食べきれないよ～
+  LongEscape1: おっと、どうやら私の負けだ。
+  LongEscape2: ここから先は守矢神社への道よ～
+  YuyukoMooncake: 美味しそうな「{0}」ね～
+  LongBribery2: 中々悪くないわ。
+  LoveGirlPlayer: あなたのことが好きだ！
+  LoveGirlRespond: うれしい！
+  HetongYinchen2: 私の{0}！
+  HetongYinchen1: おい、お前は{0}を壊した。
+  Fox1: これから、君に目を離させないわよ～
+  Fox0: あらあら、可愛いお嬢さんだこと～
+  LoveGirlFallInLove: 私の願望がついに叶った。
+  HetongKailang1: 新品のように直りました！
+  HetongKailang2: まあまあ～、これで間に合わせよう。
+  FraudRabbitStart2: 月の都の最新技術、金を払えれば手に入りますよ。
+  FraudRabbitPlayer: あっ！あいつ逃げた！
+  Fox2: まだまだ夜は長いぞ、ハニ～
+  LoveGirlEscape: 結局、本当の愛を見つけることができなかったな。
+  HetongKailang3: みんな、頑張ってね！
+  Scout: 「探査機」
+  Purifier: 「ベイマックス」
+  HardworkRabbit2: もっと頑張らないと！
+  Sunny2: 展示品を奪った者が持ち主だ！
+  StarSpell: あんたのわずかな動きも私にはお見通しよ～
+  Nitori2: どうやら、防御性能に改善の余地があるみたいね。
+  Youmu1: 斬！
+  YoumuTuanzi: もしまだ「冷やし三色団子」が欲しいなら、ここで引き返しなさい！
+  Siji1: 異変調査の裏で展示品を盗む。
+  SijiMystia: 食い逃げ、罪を重ねる。
+  SijiTurn3: 私を背が低いと言って辱める、罪を重ねに重ねる。
+  LunaSpell: 弾幕よ、沈黙せよ。
+  SijiTurn2: 法廷侮辱、罪を重ねる。
+  Sunny1: 今日は{0:cs}に、私たちの力を見せてあげるわ！
+  HardworkRabbit1: 地球人を発見！
+  Luna: おーーー！
+  Aya2: 逆上した不審者が取材を妨害しています！
+  Aya3: '{0:cs}の手に持ってるものを見てください！彼女が犯人である証拠です！'
+  Terminator3: "致命的損傷を検知...\n自己修復中..."
+  Rin2: いてえ！ お姉さんは全く薄情だよ～
+  Nitori1: これは私が精一杯努力して改装した機体よ。
+  Star: おーーー！
+  SunnySpell: 全ての光よここに集まれ！
+  YoumuMooncake: 「{0}」を返して！
+  SijiTurn1: 反対無効、罪を重ねる。
+  Siji2: 美しくないよ、{0:cf}。
+  Terminator1: "システムチェック終了...\n制限を解除します"
+  Rin1: お姉さん、貴方の「{0}」本当に可愛い！家まで持って帰っちゃいたい！
+  Terminator0: 診断実行中...
+  Terminator2: "損傷を検知...\n自己修復中..."
+  LazyRabbit: 使えないやつだなー、もうサボれないじゃないか。
+  Aya1: 今宵の永遠亭騒動の真相に迫る！現場から私、射命丸がお伝えします。
+  FraudRabbitOnlyOne: 残ったのは私だけ！？ほんと役立たず共ね。
+  FraudRabbitNoMoney: 一銭も無いのか、この貧乏人が。
+  FraudRabbitLongTurn: これでも引っかからないとか、もういい、帰る。
+ErrorChat:
+  MoneyNotEnough: 資金力が足りません
+  LowMana: マナが足りません
+  CardCostChanged: このカードのコストは変更されました
+  LowPower: パワーが足りません
+  CardNotInHand: そのカードを手札にありません
+  CardNotUsable: このカードは使用できません
+  CardDrunk: 酔ってないもん！
+  CardFengyin: 封印されているわ
+  UsUsedThisTurn: このターンはスペルカードを使用済みです
+  CardCharm: これ以上動けない
+  TargetAlreadyDead: ターゲットは撃破済みです
+  NoTarget: 選択できるターゲットが居ません
+  HandFull: 手札が満杯です
+  EmptyDraw: 山札が空っぽです
+  NoCardByMama: 支払うコストを指定していません
+  UsUsedThisBattle: この戦闘ではスペルカードを使用済みです
+  LowLoyalty: パートナーの支援度が足りません
+  CardHuiye: 時間切りです
+Cards:
+  Show: 右クリックか、カーソルを合わせると詳細が表示されます。
+  Remove: 'デッキからカード{0}枚を捨てる'
+  IsUpgraded: アップグレード済み
+  UnUpgradable: アップグレードできません
+  UpgradeTips: アップグレードするカードを選んでください
+  RemoveTips: 捨てるカードを選んでください
+  UpgradeDialog: アップグレードしますか？
+  TransformTips: 変化させるカードを一枚選んでください
+  TransformDialog: 本当にこれらのカードを変化させますか？
+  RemoveDialog: 本当にこれらのカードを捨てますか？
+  Size:  {0} 枚のカード
+TopInfo:
+  Original: 原曲：
+  Artist: アーティスト：
+GameResult:
+  Abandon: 放棄
+  ReturnHint: クリックするとタイトルに戻ります
+  Lose: 満身創痍
+  Unlock: 新しいアイテムをアンロック
+  UnlockHint: アンロックされた展示品とカードは次回以降に使用できます
+  Score: スコア
+  DifficultyFactor: 難易度
+  Win: 異変解決
+  NormalEnd: 蓬莱の玉の枝はまだ見つかっていない
+  BadEnd: もう一度挑戦してみよう
+  FailReason: 敗因：
+  ClickToOpen: 詳細を開く
+  TrueEnd: 事件は完全に解決した
+  TrueEndFail: "犯人は見つかったが、蓬莱の枝は取り返せず\n（ノーマルエンディング）"
+  Deprecated: ？？？（期限切れ）
+  ClickToFold: 詳細を閉じる
+ManaSelect:
+  Title: マナタイプを選択してください
+CardDetail:
+  UpgradeYes: アップグレード済み
+  UpgradeNo: 通常
+  Illustrator: イラストレーター：
+  SwitchCardStyle: イラスト違い
+  Sketch: 少女描画中
+Gap:
+  HeaderInitial: 一休み一休みっと
+  Headers:
+  - どうしよっかな～
+  - 疲れた～
+Reward:
+  Headers:
+  - エクセレント
+  - 戦利品
+  - 報酬
+  CardHeader: カード選択
+  Card: カードを1枚デッキに加えます
+  Money: '{0}資金力'
+  Skip: 報酬をスキップ
+  Abandon: スキップ
+  AbandonMoney: '<sprite="Gold" name="gold">{0}入手'
+  AbandonMaxHp: '最大ライフが{0}増える'
+MessageDialog:
+  GameAbandonWarning: 現在のランの進行状況を放棄してよいですか？
+  EarlyAccess: "《東方光耀夜》はアーリーアクセスで、デザインは変更される場合があります。\n現在プレイヤーキャラのチルノと緑色のカードを作成中です。\n\
+    その後古明地こいしやストーリーモードを製作していきます。\n\nゲーム中に問題が発生した場合は、 steam コミュニティやDiscordなどでご連絡ください。\n\
+    頻繁なアップデートによる追加、変更が行われるため、日本語訳の協力も募集しています。\n機械翻訳の手直しや、カードの説明を同じ効果の先例を参考に訳すだけでも助かります。\n\
+    詳しくはストアページ掲載のDiscordの日本語チャンネルをご覧ください。"
+  QuitGame: ゲームを終了しますか？
+  ReturnToMainMenu: タイトルに戻りますか？
+  InvalidProfileName: この名前は使用できません
+  AlreadyInGameRun: '既にゲーム進行中'
+  UnsavedWarning: 最後のセーブポイントからの記録は保存されません。
+  SkipDialog: 会話をスキップしますか？
+  ResetKeyBindingsWarning: キーバインドをリセットしますか？
+  GameRunSaveDiscarded: "バージョンが更新されました\n中断されていたランの進行状況は破棄されます"
+  GameRunSaveDiscardedSubText: プレイヤーのプロフィールはこの影響を受けません
+  CannotStartGameRunWithoutProfile: ゲームを開始できません：プロフィールが作成されていません
+  CannotReenterStation: ステージに再入場できません
+  XCostEmptyUsageWarning: マナを設定せずに{0}を使用しますか？
+  DontShowHintWarning: 全てのヒントを非表示にしますか？
+  ResetHintWarning: 全てのヒントをリセットしてよろしいですか？
+  CloseBattleHint: 戦闘ヒントを閉じますか？
+  CorruptedGameRunSaveData: ゲーム進行状況のセーブファイルが破損しています
+  CannotRestoreEndedGameRun: 終了したゲームの進行状況を復元できません
+  CorruptedSaveData: セーブファイルが破損しています
+  XCostEmptyUsageTips: 左下のマナパネルから X コストカードに使用するマナを設定できます
+Rarity:
+  Shining: 光耀
+  Uncommon: アンコモン
+  Common: 普通
+  Rare: レア
+  Mythic: 秘宝
+Debut:
+  KaguyaChats:
+  - 丁度準備してたところよ
+  - 家は任せたわ、永琳
+  - 夜明け前に帰ってくることよ～
+  EirinChats:
+  - もうサボってないで、{0}
+  - もたもたしてると、薬の効き目が切れるわよ～
+System:
+  ResumeGame: ゲームを続ける
+  NoJadeBox:
+    Description: 特別なことは何もない
+    Title: 玉匣の効果なし
+  EA: ゲームはアーリーアクセスであり、最終的な品質を示しません。
+  ReenterStation: フロアやり直す
+  ReturnMainMenu: タイトルに戻る
+  SystemMenu: ポーズ＆設定
+  DoremyLevel: 夢の深度 {0}

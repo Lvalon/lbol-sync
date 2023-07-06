@@ -40,7 +40,8 @@ Game:
   RarityOrderExplain: "Cards of the same rarity are displayed in card order between\
     \ them.\nCards with the same name are displayed in the actual order between them."
   Achievement: Achievement
-  ManaAmountOrder: Mana Amount
+  ManaAmountOrder: Cost
+  Passive:  Passive
 UI:
   Display: Show
   Hide: Hide
@@ -78,6 +79,7 @@ UI:
   SpellTitled: '  {0} "{1}"'
   SpellUntitled: '"{0}"'
   Skip: Skip
+  SkipHint: Press {0} to skip
 MainMenu:
   NewGame: New Run
   RestoreGame: Continue Run
@@ -124,7 +126,7 @@ StartGame:
   CharacterUnset: Please select a character
   DifficultyTitle: Please select a difficulty
   Rate: Complexity
-  SetJadeBox: Set Jade Box (Work In Progress)
+  SetJadeBox: Set Jade Box
   StoryDescription: "Resolve the incident with Reimu Hakurei\nSome acts have fixed\
     \ enemies\nSome \"Friendly Encounters\" are banned"
   FreeDescription: "Resolve the incident with your favorite characters\nMost story-dialogue\
@@ -141,11 +143,22 @@ StartGame:
     \ experience.\nUnlocked after reaching Unlock Level 4."
   SelectAll: Select All
   NoClearHind: Achievements are disabled when using seeds or Jade Box.
+  JadeBoxSelectedCount: Selected {0}/{1}
+  ShowRandomResult: Reveal Fate
+  NotShowRandomResult: Unknown Fate
+  ShowRandomResultTitle: Reveal Fate
+  NotShowRandomResultTitle: Unknown Fate
+  ShowRandomResultDescription: "Whether to show random results in the event options,\
+    \ such as the results of cards, exhibits, etc.\nRandom results are determined\
+    \ for this game and will not change after restarting the game."
+  NotShowRandomResultDescription: "Whether to show random results in the event options,\
+    \ such as the results of cards, exhibits, etc.\nRandom results are determined\
+    \ for this game and will not change after restarting the game."
 Museum:
   UpgradedFilter: Upgraded
   UnlockAndReveal: Cards Seen
   Rarity: Rarity
-  ManaCost: Mana Value
+  ManaCost: Total Cost
   Character: Characters
   ManaType: Colors
   CardType: Card Types
@@ -162,10 +175,18 @@ Museum:
   UnRevealCard: Unknown card
   UnRevealExhibit: Unknown exhibit
   LockExhibit: Locked exhibit
-  CardStyleFilter: Card Style
+  CardStyleFilter: Styles
   CardStyleTooltip: "Only cards that have multiple card styles are displayed.\nChoose\
     \ the card illustration you like to display at the card detail panel."
   CardNotReady: "This card is not ready yet.\nPlease wait for the game update."
+  AchievementCount: Achievements Obtained
+  All: All
+  Unlock: Obtained
+  NotUnlock: Not Obtained
+  Hidden: Hidden
+  HiddenDescription: The details of this achievement won't be revealed until it's
+    unlocked.
+  TextFilterHint: Search text
 Setting:
   Main: General
   Preference: Gameplay
@@ -201,7 +222,7 @@ Setting:
   KeywordDescription: "When set to |Short|, tooltip descriptions for common keywords\
     \ and mechanics are no longer displayed.\n|r:Recommended only for experienced\
     \ players.|\n|d:(Common keywords and mechanics include ||Firepower||d:,| |Spirit||d:,|\
-    \ |Block||d:,| |Barrier||d:,| |Graze||d:,| |Accurate||d:,| |Chromatic Mana||d:,|\
+    \ |Block||d:,| |Barrier||d:,| |Graze||d:,| |Accurate||d:,| |Philosopher's Mana||d:,|\
     \ |Upgrade| |d:and| |Abilities||d:.)|"
   DontWarn: Don't Warn
   Warn: Warn
@@ -245,10 +266,6 @@ Setting:
   XCostWarningDescription: Whether to display a warning when you use an X cost card
     without manually chosing mana.
   Hide: Hide
-  RandomResult: Display random results
-  RandomResultDescription: "Whether to show the random results (cards, exhibits, etc.)\
-    \ in the event.\nRandom results are determined for this run and will not change\
-    \ when you restore the game."
   Show: Show
   ResetDefault: Default
   Enable: Enable
@@ -261,6 +278,8 @@ Setting:
     battle.
   ShowShortcutDescription: Show Shortcut above the hand cards
   ShowShortcut: Show Hand Cards Shortcut
+  Shake: Screenshake
+  ShakeDescription: Toggles screenshake caused by battle damage.
 System:
   ReenterStation: Restart Level
   ResumeGame: Resume Game
@@ -356,6 +375,7 @@ CardType:
   Status: Status
   Misfortune: Misfortune
 
+  Friend: Teammate
 StatusEffectType:
   Positive: Buff
   Negative: Debuff
@@ -429,8 +449,8 @@ Tooltip:
     Description: |-
       Click to end your turn.
 
-      You discard your hand |d:(without triggering discard effects)|, then each enemy acts based on their |Intent|.
-      After each enemy has acted, {0} takes their next turn.
+      You discard your hand |d:(without triggering discard effects)|.
+      Each enemy acts based on their |Intent|, then you draw {0} cards and take your next turn.
 
   BattleMana:
     Name: Mana Pool
@@ -447,7 +467,7 @@ Tooltip:
       At the start of each turn, you gain mana equal to the mana in your |mana base|.
       Your |mana base| can be extended by collecting |Shining Exhibits|.
 
-      Your |mana base| also affects the types of cards you can find.
+      Your |mana base| also affects what cards you can find.
 
   GameSeed:
     Name: Seed
@@ -558,6 +578,9 @@ Cards:
   UpgradeTips: Choose a card to Upgrade
   RemoveTips: Choose a card to Remove
   UpgradeDialog: Confirm Upgrade
+  RemoveDialog: Confirm Removal
+  TransformTips: Choose a card to Transform
+  TransformDialog: Confirm Transformation
 ErrorChat:
   CardCostChanged: The cost of specified card has changed.
   UsUsedThisBattle: I've used spell this battle already
@@ -575,6 +598,7 @@ ErrorChat:
   TargetAlreadyDead: Target Already Dead
   NoCardByMama: There is no such a card with the target cost.
   CardCharm: I feel confused.
+  LowLoyalty: I don't have enough Unity with this teammate.
 Explain:
   Title: Note
   LoseShinning: You can always find cards exclusive to the character you're playing
@@ -584,10 +608,10 @@ Explain:
     \ can be paid using the mana in the |mana base|.\n 2: If it's a Unique card, it\
     \ can only be found if you're playing as that character, or if you hold one of\
     \ their |Shining Exhibits|.\n    3: Each of that card's colors is present in your\
-    \ |mana base|. Chromatic mana doesn't count toward this rule.\n\n    As an example,\
-    \ say you're playing as Reimu and you hold |Dark Grimoire|, |Philosopher's Stone|\
-    \ and |Miracle Mallet|. |d:(You traded your Shining Exhibit to Eirin...)| \n \
-    \   The |mana base| holds <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\"\
+    \ |mana base|. Philosopher's mana doesn't count toward this rule.\n\n    As an\
+    \ example, say you're playing as Reimu and you hold |Dark Grimoire|, |Philosopher's\
+    \ Stone| and |Miracle Mallet|. |d:(You traded your Shining Exhibit to Eirin...)|\
+    \ \n    The |mana base| holds <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\"\
     \ name=\"W\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"\
     R\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\"><sprite=\"\
     ManaSprite\" name=\"C\">. You can find cards Unique to Reimu and Marisa, since\
@@ -599,7 +623,7 @@ Explain:
     \ there is no <sprite=\"ManaSprite\" name=\"U\"> in the |mana base|, even if you\
     \ could pay <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\"\
     > to play it.\n\n    P.S.\n    |Blank Card|, a |Shining Exhibit|, allows you to\
-    \ find cards of |p:any color|.\n    Cards with mana value 5 or greater and have\
+    \ find cards of |p:any color|.\n    Cards with total cost 5 or greater and have\
     \ a generic mana cost component |d:(<sprite=\"ManaSprite\" name=\"1\">, <sprite=\"\
     ManaSprite\" name=\"2\">, etc.)| can still be found even if there isn't enough\
     \ mana in the |mana base| to play it. There are several ways to reduce the mana\
@@ -621,7 +645,7 @@ Chat:
   Scout: 'Probe'
   Purifier: 'Baymax'
   HetongYinchen1: Oh no, you broke {0}.
-  FraudRabbitStart2: I have the moon's latest tech, it's yours for a price.
+  FraudRabbitStart2: I have the Moon's latest tech, it's yours for a price.
   FraudRabbitOnlyOne: Why am I the only one left! Useless idiots.
   FraudRabbitLongTurn: Tch, this is taking way too long. I'm out.
   FraudRabbitPlayer: Hey! She ran away!
@@ -633,7 +657,7 @@ Chat:
   Terminator1: "SYSTEMS GREEN...\nREMOVING LIMITERS."
   Terminator2: "DAMAGE SUSTAINED...\nREPAIRING..."
   Terminator3: "CRITICAL DAMAGE SUSTAINED...\nREPAIRING..."
-  Sunny1: Today we'll show {0} just how powerful we are!
+  Sunny1: Today we'll show {0:cs} just how powerful we are!
   Sunny2: First to grab the exhibit gets to keep it!
   Luna: Alright!
   Star: Alright!
@@ -643,7 +667,7 @@ Chat:
   DoremySleep: Zzzzz~
   Rin2: Ouch! You're too cruel, sis~
   Rin1: That's a cute {0} you got there, sis! I really want it!
-  Aya3: Look at what {0} has in her hands! That's proof she's the culprit!
+  Aya3: Look at what {0:cs} has in her hands! That's proof she's the culprit!
   LongEscape1: Oh no, I am defeated.
   YoumuTuanzi: If you want more Iced Tricolor Dango, please turn back immediately!
   YoumuMooncake: Return my {0}!
@@ -657,7 +681,7 @@ Chat:
   Youmu1: En garde!
   Clownpiece1: Fairies! More danmaku! More!
   Clownpiece2: Absorb these jewels of light!
-  Siji2: How repugnant, {0}.
+  Siji2: How repugnant, {0:cf}.
   SijiMystia: Dining and dashing. Sentence extended by one year.
   SijiTurn1: Excuse invalid. Sentence extended by one year.
   SijiTurn2: Contempt of court. Sentence extended by one year.
@@ -675,6 +699,8 @@ Chat:
   Fox0: Oh my! What a lovely young lady~
   Fox1: Oh, I'll make you love this, sweetie~
   Fox2: You haven't seen nothing yet, honey~
+  HardworkRabbit1: Earthling target spotted!
+  HardworkRabbit2: I'll have to step it up!
 TopInfo:
   Original: 'Original:'
   Artist: 'Arrangement:'
@@ -693,26 +719,18 @@ GameResult:
   ReturnHint: Click anywhere to return to the main menu
   UnlockHint: Newly unlocked exhibits and cards will appear in future runs.
   Win: Incident Resolved
-  TrueEnd: Resolve the incident perfectly.
+  TrueEnd: Resolved the incident perfectly.
   Lose: Failure
   BadEnd: Let's go back in time and try that again...
-JadeBoxPage:
-  JadeBoxDaily: Daily Jade Box
-  JadeBoxHint: "Eirin's special gift. The Jade Box contains weird and powerful modifiers.\
-    \ Hope you're ready to take them on!\nYou can't unlock achievements while using\
-    \ the Jade Box."
-  JadeBoxRandom: Random Jade Box
-  JadeBoxLast: Last Jade Box
-  JadeBoxRandomHint: Refresh the random result once every time you successfully enter
-    the final level of the first act.
-  JadeBoxList: Jade Box List
 History:
   StatsSegment: '{0}: {1}'
   Card: 'Cards: {0}'
   Exhibit: 'Exhibit: {0}'
   Mana: Mana
-  Money: Money {0}
   Puzzles: '{0} Requests'
   PlayedTime: 'Played Time: {0}'
+  AutoSeed: Random Seed
+  NotAutoSeed: Specified Seed
+  ReloadTimes: 'Reload Times: {0}'
 ManaSelect:
   Title: Select a mana type

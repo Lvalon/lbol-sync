@@ -13,7 +13,7 @@ using LBoL.EntityLib.StatusEffects.Neutral;
 namespace LBoL.EntityLib.Cards.Neutral.White;
 
 [UsedImplicitly]
-public sealed class HuiyinRetain : Card
+public sealed class HuiyinRetain : LimitedStopTimeCard
 {
 	public override Interaction Precondition()
 	{
@@ -36,14 +36,17 @@ public sealed class HuiyinRetain : Card
 			}
 			foreach (Card item2 in cards)
 			{
-				if (item2.Zone == CardZone.Hand && !item2.IsRetain)
+				if (item2.Zone == CardZone.Hand && !item2.IsRetain && !item2.Summoned)
 				{
 					item2.IsTempRetain = true;
 				}
 			}
 		}
 		yield return BuffAction<ExtraTurn>(1);
-		yield return DebuffAction<TimeIsLimited>(Battle.Player, 1);
+		if (Limited)
+		{
+			yield return DebuffAction<TimeIsLimited>(Battle.Player, 1);
+		}
 		yield return new RequestEndPlayerTurnAction();
 	}
 }

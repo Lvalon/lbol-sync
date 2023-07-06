@@ -227,6 +227,7 @@ public sealed class DamageAction : BattleAction
 					_ => throw new ArgumentOutOfRangeException(), 
 				};
 				deadUnits.Add((target, item3));
+				e3.Kill = true;
 			}
 		}
 		if (deadUnits.Count > 0)

@@ -1,18 +1,37 @@
 using JetBrains.Annotations;
-using LBoL.Core.Units;
+using LBoL.Core;
 
 namespace LBoL.EntityLib.Exhibits.Shining;
 
 [UsedImplicitly]
 public sealed class SakuyaU : ShiningExhibit
 {
-	protected override void OnAdded(PlayerUnit player)
+	protected override void OnEnterBattle()
 	{
-		GameRun.DrawCardCount += Value1;
+		Counter = Value2;
+		Battle.DrawCardCount += Value1;
+		HandleBattleEvent(Owner.TurnStarted, OnPlayerTurnStarted);
 	}
 
-	protected override void OnRemoved(PlayerUnit player)
+	private void OnPlayerTurnStarted(UnitEventArgs args)
 	{
-		GameRun.DrawCardCount -= Value1;
+		if (Counter > 0)
+		{
+			int counter = Counter - 1;
+			Counter = counter;
+			if (Counter == 0)
+			{
+				Battle.DrawCardCount -= Value1;
+			}
+		}
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		if (Counter > 0)
+		{
+			Counter = 0;
+			Battle.DrawCardCount -= Value1;
+		}
 	}
 }

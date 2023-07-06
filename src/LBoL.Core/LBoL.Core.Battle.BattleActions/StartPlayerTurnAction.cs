@@ -1,4 +1,7 @@
 using System.Collections.Generic;
+using System.Linq;
+using LBoL.Base.Extensions;
+using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 
@@ -60,7 +63,33 @@ public sealed class StartPlayerTurnAction : SimpleAction
 		{
 			Battle.StartPlayerTurn();
 		});
+		List<Card> list = Battle.HandZone.ToList();
+		foreach (Card card in list)
+		{
+			if (card.Zone != CardZone.Hand)
+			{
+				continue;
+			}
+			IEnumerable<BattleAction> reactor = card.OnTurnStartedInHand();
+			if (reactor == null)
+			{
+				continue;
+			}
+			List<DamageAction> damageActions = new List<DamageAction>();
+			yield return CreatePhase("SpecialHandInTurnStarted", () =>
+			{
+				React(new Reactor(StatisticalTotalDamageAction.WrapReactorWithStats(reactor, damageActions)), card, ActionCause.Card);
+			});
+			if (damageActions.NotEmpty())
+			{
+				yield return CreatePhase("Statistics", () =>
+				{
+					Battle.React(new StatisticalTotalDamageAction(damageActions), card, ActionCause.Card);
+				});
+			}
+		}
 		yield return CreateEventPhase("TurnStarted", Args, Battle.Player.TurnStarted);
+		Battle.PlayerSummonAFriendThisTurn = false;
 		yield return CreatePhase("InTurn", () =>
 		{
 			Battle.Player.IsInTurn = true;

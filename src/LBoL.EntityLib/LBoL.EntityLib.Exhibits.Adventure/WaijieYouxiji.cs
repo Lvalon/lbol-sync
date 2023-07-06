@@ -1,22 +1,19 @@
-using System.Collections.Generic;
 using JetBrains.Annotations;
 using LBoL.Core;
-using LBoL.Core.Battle;
-using LBoL.Core.Battle.BattleActions;
+using LBoL.Core.Units;
 
 namespace LBoL.EntityLib.Exhibits.Adventure;
 
 [UsedImplicitly]
 public sealed class WaijieYouxiji : Exhibit
 {
-	protected override void OnEnterBattle()
+	protected override void OnLeaveBattle()
 	{
-		ReactBattleEvent(Battle.BattleEnding, OnBattleEnding);
-	}
-
-	private IEnumerable<BattleAction> OnBattleEnding(GameEventArgs args)
-	{
-		NotifyActivating();
-		yield return new GainPowerAction(Value1);
+		PlayerUnit owner = Owner;
+		if (owner != null && owner.IsAlive)
+		{
+			NotifyActivating();
+			GameRun.GainPower(Value1, triggerVisual: true);
+		}
 	}
 }

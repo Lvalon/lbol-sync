@@ -73,7 +73,7 @@ public sealed class ShinmyoumaruForge : Adventure
 		yield return GameRun.InteractionViewer.View(interaction);
 		if (!interaction.IsCanceled)
 		{
-			GameRun.RemoveDeckCards(new Card[1] { interaction.SelectedCard }, triggerVisual: true);
+			GameRun.RemoveDeckCards(new Card[1] { interaction.SelectedCard });
 		}
 	}
 
@@ -88,13 +88,13 @@ public sealed class ShinmyoumaruForge : Adventure
 		List<Card> list = GameRun.BaseDeckWithOutUnremovable.Where((Card c) => c.IsBasic && c.CardType == CardType.Attack).ToList();
 		List<Card> oldDef = GameRun.BaseDeckWithOutUnremovable.Where((Card c) => c.IsBasic && c.CardType == CardType.Defense).ToList();
 		GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyCommon, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), list.Count);
-		GameRun.RemoveDeckCards(list.Concat(oldDef));
+		GameRun.RemoveDeckCards(list.Concat(oldDef), triggerVisual: false);
 		if (list.Count > 0)
 		{
 			List<Card> list2 = new List<Card>();
 			for (int num = 0; num < list.Count; num++)
 			{
-				list2.Add(GameRun.RollCard(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyCommon, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), applyFactors: true, (CardConfig config) => config.Type == CardType.Attack));
+				list2.Add(GameRun.RollCard(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyCommon, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), applyFactors: false, (CardConfig config) => config.Type == CardType.Attack));
 			}
 			GameRun.AddDeckCards(list2, triggerVisual: true);
 			yield return new WaitForSeconds(2.5f);
@@ -106,7 +106,7 @@ public sealed class ShinmyoumaruForge : Adventure
 		List<Card> list3 = new List<Card>();
 		for (int num2 = 0; num2 < oldDef.Count; num2++)
 		{
-			list3.Add(GameRun.RollCard(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyCommon, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), applyFactors: true, (CardConfig config) => config.Type == CardType.Defense));
+			list3.Add(GameRun.RollCard(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyCommon, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), applyFactors: false, (CardConfig config) => config.Type == CardType.Defense));
 		}
 		GameRun.AddDeckCards(list3, triggerVisual: true);
 		yield return new WaitForSeconds(2.5f);

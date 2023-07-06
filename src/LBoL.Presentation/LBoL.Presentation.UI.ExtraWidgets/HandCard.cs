@@ -14,9 +14,6 @@ public class HandCard : MonoBehaviour
 	public Transform cardRoot;
 
 	[SerializeField]
-	private ExileCoverEffect cardExile;
-
-	[SerializeField]
 	private Transform effectFront;
 
 	[SerializeField]
@@ -181,6 +178,16 @@ public class HandCard : MonoBehaviour
 
 	public bool CanUse { get; private set; }
 
+	public void SetToInactiveWithoutAudio()
+	{
+		if (_isActiveHand)
+		{
+			_isActiveHand = false;
+			CanvasGroup.blocksRaycasts = true;
+			MoveToParent(_isHovered ? HoveredParent : NormalParent);
+		}
+	}
+
 	private void Awake()
 	{
 		ShowShortcut = GameMaster.ShowShortcut;
@@ -258,6 +265,22 @@ public class HandCard : MonoBehaviour
 		}
 	}
 
+	public void MoveToParentWhenReordering(Transform parent)
+	{
+		if (parent == null)
+		{
+			throw new ArgumentNullException("parent");
+		}
+		if (placeHolder.parent == rectTransform)
+		{
+			transform.SetParent(parent);
+		}
+		else
+		{
+			placeHolder.SetParent(parent);
+		}
+	}
+
 	private void ApproachTick(Vector3 position, Quaternion rotation, float scale)
 	{
 		if (rectTransform.localPosition != position)
@@ -317,19 +340,42 @@ public class HandCard : MonoBehaviour
 
 	public void CancelUse()
 	{
-		if (this != null)
-		{
-			IsActiveHand = false;
-			UpdateEdge(CanUse);
-			EndHover();
-		}
+		IsActiveHand = false;
+		UpdateEdge(CanUse);
+		EndHover();
+	}
+
+	public void ReturnToHand()
+	{
+		SetToInactiveWithoutAudio();
+		UpdateEdge(CanUse);
+		EndHover();
 	}
 
 	public void Exile()
 	{
-		ExileCoverEffect exileCoverEffect = UnityEngine.Object.Instantiate(cardExile, effectFront);
-		exileCoverEffect.CardWidget = cardRoot.gameObject;
-		exileCoverEffect.HandCard = gameObject;
+		AudioManager.PlayUi("CardExile");
+		ShowShortcut = false;
+		ExileCoverEffect exileCoverEffect = UnityEngine.Object.Instantiate(CardWidget.cardExile, effectFront);
+		exileCoverEffect.CloseObjects.Add(cardRoot.gameObject);
+		exileCoverEffect.RootObject = gameObject;
 		exileCoverEffect.Exile();
+	}
+
+	public void Remove()
+	{
+		AudioManager.PlayUi("CardExile");
+		ShowShortcut = false;
+		RemoveCoverEffect removeCoverEffect = UnityEngine.Object.Instantiate(CardWidget.cardRemove, effectFront);
+		removeCoverEffect.CloseObjects.Add(cardRoot.gameObject);
+		removeCoverEffect.RootObject = gameObject;
+		removeCoverEffect.Remove();
+	}
+
+	public void Summon()
+	{
+		CardWidget.ShowManaHand = true;
+		CardWidget.PlayFriendEffect();
+		AudioManager.PlayUi("SummonFriend");
 	}
 }

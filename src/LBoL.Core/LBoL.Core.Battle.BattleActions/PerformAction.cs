@@ -126,6 +126,11 @@ public class PerformAction : SimpleAction
 		public bool DoremyShow { get; set; }
 	}
 
+	public sealed class SummonFriendArgs : PerformArgs
+	{
+		public Card Card { get; set; }
+	}
+
 	public enum EffectBehavior
 	{
 		PlayOneShot,
@@ -255,6 +260,14 @@ public class PerformAction : SimpleAction
 		{
 			DoremyLevel = doremyLevel,
 			DoremyShow = doremyShow
+		});
+	}
+
+	public static PerformAction SummonFriend(Card card)
+	{
+		return new PerformAction(new SummonFriendArgs
+		{
+			Card = card
 		});
 	}
 }

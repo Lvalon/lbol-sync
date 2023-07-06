@@ -27,20 +27,23 @@ public sealed class BailianNingshen : Card
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		Card[] cards = Battle.RollCards(new CardWeightTable(RarityWeightTable.OnlyCommon, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), Value1);
-		MiniSelectCardInteraction interaction = new MiniSelectCardInteraction(cards)
+		Card[] array = Battle.RollCards(new CardWeightTable(RarityWeightTable.OnlyCommon, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), Value1);
+		if (array.Length != 0)
 		{
-			Source = this
-		};
-		yield return new InteractionAction(interaction);
-		Card selectedCard = interaction.SelectedCard;
-		selectedCard.SetTurnCost(Mana);
-		selectedCard.IsEthereal = true;
-		selectedCard.IsExile = true;
-		yield return new AddCardsToHandAction(selectedCard);
-		if (PlayInTriggered)
-		{
-			yield return new AddCardsToHandAction(Library.CreateCard<WManaCard>());
+			MiniSelectCardInteraction interaction = new MiniSelectCardInteraction(array)
+			{
+				Source = this
+			};
+			yield return new InteractionAction(interaction);
+			Card selectedCard = interaction.SelectedCard;
+			selectedCard.SetTurnCost(Mana);
+			selectedCard.IsEthereal = true;
+			selectedCard.IsExile = true;
+			yield return new AddCardsToHandAction(selectedCard);
+			if (PlayInTriggered)
+			{
+				yield return new AddCardsToHandAction(Library.CreateCard<WManaCard>());
+			}
 		}
 	}
 }

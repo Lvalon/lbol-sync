@@ -3,9 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
 using LBoL.Base;
+using LBoL.Base.Extensions;
 using LBoL.ConfigData;
 using LBoL.Core;
 using LBoL.Core.Cards;
+using LBoL.Core.SaveData;
 using LBoL.Core.Units;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
@@ -54,9 +56,16 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		ManaAmountOrder
 	}
 
+	private enum AchievementStatus
+	{
+		All,
+		Unlock,
+		NotUnlock
+	}
+
 	private const int CardsPerRow = 5;
 
-	[Header("分页栏引用")]
+	[Header("General")]
 	[SerializeField]
 	private CommonToggleWidget cardsTab;
 
@@ -69,7 +78,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	[SerializeField]
 	private Button returnButton;
 
-	[Header("卡牌面板引用")]
+	[Header("Card")]
 	[SerializeField]
 	private RectTransform cardsRoot;
 
@@ -115,7 +124,13 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	[SerializeField]
 	private AssociationList<Rarity, Sprite> boothList;
 
-	[Header("展品面板引用")]
+	[SerializeField]
+	private CommonButtonWidget clearTextFilter;
+
+	[SerializeField]
+	private TMP_InputField textFilter;
+
+	[Header("Exhibit")]
 	[SerializeField]
 	private RectTransform exhibitsRoot;
 
@@ -152,11 +167,36 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	[SerializeField]
 	private MuseumExhibitTooltip museumExhibitTooltip;
 
-	private const float EXHIBIT_WIDGET_SPACE_X = 470f;
+	[Header("Achievement")]
+	[SerializeField]
+	private RectTransform achievementRoot;
 
-	private const float EXHIBIT_WIDGET_SPACE_Y = 280f;
+	[SerializeField]
+	private RectTransform achievementParent;
 
-	private const int EXHIBIT_WIDGET_ROW_MAX = 5;
+	[SerializeField]
+	private AchievementWidget achievementTemplate;
+
+	[SerializeField]
+	private TextMeshProUGUI achievementCountText;
+
+	[SerializeField]
+	private CommonToggleWidget allAchievementToggle;
+
+	[SerializeField]
+	private CommonToggleWidget unlockAchievementToggle;
+
+	[SerializeField]
+	private CommonToggleWidget notUnlockAchievementToggle;
+
+	[SerializeField]
+	private ScrollRect achievementScrollRect;
+
+	private const float ExhibitWidgetSpaceX = 470f;
+
+	private const float ExhibitWidgetSpaceY = 280f;
+
+	private const int ExhibitWidgetRowMax = 5;
 
 	private readonly Dictionary<string, Toggle> _characterFilterList = new Dictionary<string, Toggle>();
 
@@ -168,13 +208,17 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 
 	private int _lastCardLockCount;
 
-	private const string NEUTRAL_CHARACTER = "Neutral";
+	private const string NeutralCharacter = "Neutral";
 
 	private bool _initialized;
 
 	private CanvasGroup _canvasGroup;
 
 	private static OrderStatus _orderStatus;
+
+	private const int AchievementPerRow = 6;
+
+	private static AchievementStatus _achievementStatus { get; set; }
 
 	public void Awake()
 	{
@@ -220,6 +264,11 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		}
 		SimpleTooltipSource.CreateWithGeneralKey(cardStyleToggle.gameObject, "Museum.CardStyleFilter", "Museum.CardStyleTooltip");
 		_canvasGroup = GetComponent<CanvasGroup>();
+		clearTextFilter.button.onClick.AddListener(() =>
+		{
+			ClearTextFilter();
+		});
+		textFilter.onValueChanged.AddListener(TextFilter);
 	}
 
 	public bool Initialization()
@@ -234,20 +283,13 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		foreach (Type item in enumerable)
 		{
 			Card card = Library.CreateCard(item);
-			if (card.Config.DebugLevel <= 1)
+			if ((GameMaster.ShowAllCardsInMuseum || card.Config.DebugLevel <= 1) && !card.Config.HideMesuem)
 			{
 				if (IsCardLocked(card.Id) || !IsCardRevealed(card))
 				{
 					num++;
 				}
-				if (card.CanUpgrade)
-				{
-					list.Add(Library.CreateCard(item, cardUpgradedToggle.toggle.isOn));
-				}
-				else
-				{
-					list.Add(card);
-				}
+				list.Add(card.CanUpgrade ? Library.CreateCard(item, cardUpgradedToggle.toggle.isOn) : card);
 			}
 		}
 		list = SortCards(list);
@@ -257,6 +299,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		_lastCardLockCount = num;
 		cardsTab.toggle.onValueChanged.AddListener(CardTabToggle);
 		exhibitsTab.toggle.onValueChanged.AddListener(ExhibitTabToggle);
+		achievementTab.toggle.onValueChanged.AddListener(AchievementTabToggle);
 		cardUpgradedToggle.toggle.onValueChanged.AddListener((bool on) =>
 		{
 			RefreshCards();
@@ -276,6 +319,18 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		cardManaToggle.toggle.onValueChanged.AddListener((bool on) =>
 		{
 			CardOrder(on, OrderStatus.ManaAmountOrder);
+		});
+		allAchievementToggle.toggle.onValueChanged.AddListener((bool on) =>
+		{
+			AchievementFilter(on, AchievementStatus.All);
+		});
+		unlockAchievementToggle.toggle.onValueChanged.AddListener((bool on) =>
+		{
+			AchievementFilter(on, AchievementStatus.Unlock);
+		});
+		notUnlockAchievementToggle.toggle.onValueChanged.AddListener((bool on) =>
+		{
+			AchievementFilter(on, AchievementStatus.NotUnlock);
 		});
 		_initialized = true;
 		return true;
@@ -391,6 +446,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		cardsScrollRect.scrollRect.normalizedPosition = Vector2.one;
 		cardsScrollRect.OnValueChangedListener(Vector2.one);
 		cardsFilterScrollRect.normalizedPosition = Vector2.one;
+		ClearTextFilter(refresh: false);
 		RefreshCards();
 	}
 
@@ -409,19 +465,16 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		foreach (Type item in enumerable)
 		{
 			Card card = Library.CreateCard(item);
-			if (card.Config.DebugLevel <= 1 && (!cardStyleToggle.toggle.isOn || card.Config.SubIllustrator.Count != 0))
+			if ((GameMaster.ShowAllCardsInMuseum || card.Config.DebugLevel <= 1) && !card.Config.HideMesuem && (!cardStyleToggle.toggle.isOn || card.Config.SubIllustrator.Count != 0))
 			{
 				if (IsCardLocked(card.Id) || !IsCardRevealed(card))
 				{
 					num++;
 				}
-				if (card.CanUpgrade)
+				string text = textFilter.text.ToLower();
+				if (text.IsNullOrEmpty() || Filter(card, text))
 				{
-					list.Add(Library.CreateCard(item, cardUpgradedToggle.toggle.isOn));
-				}
-				else
-				{
-					list.Add(card);
+					list.Add(card.CanUpgrade ? Library.CreateCard(item, cardUpgradedToggle.toggle.isOn) : card);
 				}
 			}
 		}
@@ -449,9 +502,9 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		{
 			cardsScrollRect.ReloadData(new CardsRows(5, list));
 		}
+		cardCountText.text = "Museum.UnlockAndReveal".Localize() + $" {list.Count - num}/{list.Count}";
 		_lastCardData = list;
 		cardsScrollRect.scrollRect.normalizedPosition = Vector2.one;
-		cardCountText.text = "Museum.UnlockAndReveal".Localize() + $" {list.Count - num}/{list.Count}";
 	}
 
 	private static List<Card> SortCards(IEnumerable<Card> cards)
@@ -469,11 +522,11 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		};
 	}
 
-	private void CardOrder(bool on, OrderStatus orderStatus)
+	private void CardOrder(bool on, OrderStatus status)
 	{
 		if (on)
 		{
-			_orderStatus = orderStatus;
+			_orderStatus = status;
 			RefreshCards();
 		}
 	}
@@ -574,7 +627,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	protected override void OnShowing()
 	{
 		cardsTab.toggle.SetIsOnWithoutNotify(value: true);
-		CardTabToggle(on: true);
+		ResetToCardTab();
 		cardsScrollRect.ShowWithDelay();
 		SetExhibitWidgetPositionAnim();
 		GameMaster.PlatformHandler.SetMainMenuInfo(MainMenuStatus.Museum);
@@ -594,12 +647,21 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		returnButton.onClick.Invoke();
 	}
 
+	private void ResetToCardTab()
+	{
+		ShowTabRoot(cardsRoot.gameObject);
+		HideTabRoot(exhibitsRoot.gameObject);
+		HideTabRoot(achievementRoot.gameObject);
+		ResetCardTab();
+	}
+
 	private void CardTabToggle(bool on)
 	{
 		if (on && !cardsRoot.gameObject.activeSelf)
 		{
 			ShowTabRoot(cardsRoot.gameObject);
 			HideTabRoot(exhibitsRoot.gameObject);
+			HideTabRoot(achievementRoot.gameObject);
 			ResetCardTab();
 		}
 	}
@@ -608,10 +670,22 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	{
 		if (on && !exhibitsRoot.gameObject.activeSelf)
 		{
-			HideTabRoot(cardsRoot.gameObject);
 			ShowTabRoot(exhibitsRoot.gameObject);
+			HideTabRoot(cardsRoot.gameObject);
+			HideTabRoot(achievementRoot.gameObject);
 			ResetExhibitTab();
 			RefreshExhibits();
+		}
+	}
+
+	private void AchievementTabToggle(bool on)
+	{
+		if (on && !achievementRoot.gameObject.activeSelf)
+		{
+			ShowTabRoot(achievementRoot.gameObject);
+			HideTabRoot(cardsRoot.gameObject);
+			HideTabRoot(exhibitsRoot.gameObject);
+			ResetAchievement();
 		}
 	}
 
@@ -641,5 +715,87 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			return Singleton<GameMaster>.Instance.CurrentProfile.ExhibitsRevealed.Contains(exhibitId);
 		}
 		return true;
+	}
+
+	private void ClearTextFilter(bool refresh = true)
+	{
+		textFilter.SetTextWithoutNotify("");
+		clearTextFilter.gameObject.SetActive(value: false);
+		if (refresh)
+		{
+			RefreshCards();
+		}
+	}
+
+	private void TextFilter(string text)
+	{
+		clearTextFilter.gameObject.SetActive(!text.IsNullOrEmpty());
+		RefreshCards();
+	}
+
+	private static bool Filter(Card card, string filter)
+	{
+		if (("CardType." + card.CardType).Localize().IndexOf(filter, StringComparison.CurrentCultureIgnoreCase) < 0 && card.Name.IndexOf(filter, StringComparison.CurrentCultureIgnoreCase) < 0)
+		{
+			return card.Description.IndexOf(filter, StringComparison.CurrentCultureIgnoreCase) >= 0;
+		}
+		return true;
+	}
+
+	private void ResetAchievement()
+	{
+		allAchievementToggle.toggle.SetIsOnWithoutNotify(value: true);
+		unlockAchievementToggle.toggle.SetIsOnWithoutNotify(value: false);
+		notUnlockAchievementToggle.toggle.SetIsOnWithoutNotify(value: false);
+		_achievementStatus = AchievementStatus.All;
+		RefreshAchievement();
+		achievementScrollRect.normalizedPosition = Vector2.one;
+	}
+
+	private void RefreshAchievement()
+	{
+		achievementParent.DestroyChildren();
+		ProfileSaveData currentProfile = Singleton<GameMaster>.Instance.CurrentProfile;
+		int num = 0;
+		int num2 = 0;
+		foreach (AchievementConfig item in AchievementConfig.AllConfig())
+		{
+			bool flag = currentProfile.Achievements.Contains(item.Id);
+			if (flag)
+			{
+				num++;
+			}
+			num2++;
+			switch (_achievementStatus)
+			{
+			case AchievementStatus.Unlock:
+				if (!flag)
+				{
+					continue;
+				}
+				break;
+			case AchievementStatus.NotUnlock:
+				if (flag)
+				{
+					continue;
+				}
+				break;
+			default:
+				throw new ArgumentOutOfRangeException();
+			case AchievementStatus.All:
+				break;
+			}
+			UnityEngine.Object.Instantiate(achievementTemplate, achievementParent).SetAchievement(item, currentProfile.Achievements.Contains(item.Id), num2 % 6 == 0);
+		}
+		achievementCountText.text = "Museum.AchievementCount".Localize() + $" {num}/{num2}";
+	}
+
+	private void AchievementFilter(bool on, AchievementStatus status)
+	{
+		if (on)
+		{
+			_achievementStatus = status;
+			RefreshAchievement();
+		}
 	}
 }

@@ -33,16 +33,19 @@ public sealed class ShendengSe : StatusEffect
 
 	private IEnumerable<BattleAction> OnOwnerTurnEnded(UnitEventArgs args)
 	{
-		if (Counter % 3 == 0)
+		if (!Battle.BattleShouldEnd)
 		{
-			Types.Shuffle(GameRun.EnemyBattleRng);
+			if (Counter % 3 == 0)
+			{
+				Types.Shuffle(GameRun.EnemyBattleRng);
+			}
+			NotifyActivating();
+			Type type = Types[Counter % 3];
+			PlayerUnit player = Battle.Player;
+			int? duration = Level;
+			yield return new ApplyStatusEffectAction(type, player, null, duration, null, null, 0f, startAutoDecreasing: false);
+			int counter = Counter + 1;
+			Counter = counter;
 		}
-		NotifyActivating();
-		Type type = Types[Counter % 3];
-		PlayerUnit player = Battle.Player;
-		int? duration = Level;
-		yield return new ApplyStatusEffectAction(type, player, null, duration, null, null, 0f, startAutoDecreasing: false);
-		int counter = Counter + 1;
-		Counter = counter;
 	}
 }

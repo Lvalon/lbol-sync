@@ -25,7 +25,8 @@ public sealed class MaoyuBlock : StatusEffect
 		{
 			foreach (DamageEventArgs item in readOnlyList2)
 			{
-				if (item.DamageInfo.DamageType == DamageType.Attack && item.DamageInfo.Amount > 0f)
+				DamageInfo damageInfo = item.DamageInfo;
+				if (damageInfo.DamageType == DamageType.Attack && damageInfo.Amount > 0f)
 				{
 					NotifyActivating();
 					yield return new CastBlockShieldAction(Owner, new BlockInfo(Level, BlockShieldType.Direct), cast: false);

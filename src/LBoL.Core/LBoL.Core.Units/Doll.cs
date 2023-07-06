@@ -46,6 +46,8 @@ public abstract class Doll : GameEntity
 		}
 	}
 
+	private int _magic;
+
 	private readonly GameEventHandlerHolder _ownerHandlerHolder = new GameEventHandlerHolder();
 
 	private readonly WeakReference<PlayerUnit> _owner = new WeakReference<PlayerUnit>(null);
@@ -71,6 +73,23 @@ public abstract class Doll : GameEntity
 			return CalculateDollValue(value);
 		}
 	}
+
+	public int Magic
+	{
+		get
+		{
+			return _magic;
+		}
+		set
+		{
+			_magic = value;
+			NotifyChanged();
+		}
+	}
+
+	public int ActiveMagic => Config.ActiveMagic;
+
+	public bool HasMagic => Config.HasMagic;
 
 	public virtual int? UpCounter => null;
 
@@ -98,6 +117,8 @@ public abstract class Doll : GameEntity
 
 	public BattleController Battle => Owner?.Battle;
 
+	public bool Usable { get; set; }
+
 	public event Action PassiveActivating;
 
 	public event Action ActiveActivating;
@@ -115,6 +136,11 @@ public abstract class Doll : GameEntity
 		{
 			throw new InvalidDataException("Cannot find doll config for <" + Id + ">");
 		}
+	}
+
+	public IEnumerable<IDisplayWord> EnumerateDisplayWords(bool verbose)
+	{
+		return Library.InternalEnumerateDisplayWords(GameRun, Config.Keywords, Config.RelativeEffects, verbose);
 	}
 
 	internal override GameEntityFormatWrapper CreateFormatWrapper()
@@ -210,7 +236,10 @@ public abstract class Doll : GameEntity
 		}
 	}
 
-	protected abstract IEnumerable<BattleAction> PassiveActions();
+	protected virtual IEnumerable<BattleAction> PassiveActions()
+	{
+		return null;
+	}
 
 	internal IEnumerable<BattleAction> GetActiveActions(List<DamageAction> damageActions)
 	{
@@ -225,6 +254,23 @@ public abstract class Doll : GameEntity
 	}
 
 	protected abstract IEnumerable<BattleAction> ActiveActions();
+
+	internal IEnumerable<BattleAction> GetUseActions(List<DamageAction> damageActions)
+	{
+		foreach (BattleAction item2 in UseActions())
+		{
+			if (item2 is DamageAction item)
+			{
+				damageActions.Add(item);
+			}
+			yield return item2;
+		}
+	}
+
+	protected virtual IEnumerable<BattleAction> UseActions()
+	{
+		return null;
+	}
 
 	protected void NotifyPassiveActivating()
 	{

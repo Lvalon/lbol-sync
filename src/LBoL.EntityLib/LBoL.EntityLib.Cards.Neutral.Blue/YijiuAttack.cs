@@ -13,12 +13,12 @@ public sealed class YijiuAttack : Card
 {
 	protected override void OnEnterBattle(BattleController battle)
 	{
-		ReactBattleEvent(Battle.EnemyDied, OnEnemyDied);
+		ReactBattleEvent(Battle.Player.DamageDealt, OnPlayerDamageDealt);
 	}
 
-	private IEnumerable<BattleAction> OnEnemyDied(DieEventArgs args)
+	private IEnumerable<BattleAction> OnPlayerDamageDealt(DamageEventArgs args)
 	{
-		if (args.DieSource == this)
+		if (args.ActionSource == this && args.Kill)
 		{
 			yield return new ExileCardAction(this);
 			yield return BuffAction<Invincible>(0, Value1);

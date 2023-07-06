@@ -17,8 +17,8 @@ Block:
   Name: Bouclier
 Power:
   Name: Omnipotence <sprite="Point" name="Power">
-  Description: <sprite="Point" name="Power"> charge la Carte de Sort |d:(affichée
-    sous le portrait du personnage)|.
+  Description: "<sprite=\"Point\" name=\"Power\"> charge la Carte de Sort.\n|d:(affichée\
+    \ sous le portrait du personnage)|"
 Exile:
   Description: Retiré du jeu jusqu'à la fin du combat.
   Name: Exil
@@ -26,16 +26,16 @@ Initial:
   Description: Commencez le combat avec cette carte au-dessus de la pioche.
   Name: Inné
 TempRetain:
-  Description: Cette carte n'est pas défaussée à la fin du tour. Cet effet dure jusqu'à
-    ce que cette carte soit jouée, ou au début du tour suivant.
+  Description: "Cette carte n'est pas défaussée à la fin du tour. \nCet effet dure\
+    \ jusqu'à ce que cette carte ait quitté la main, ou au début du tour suivant."
   Name: Retenue Temporaire
 Instinct:
   Description: S'active si cette carte est la carte la plus à gauche ou la plus à
     droite de la main.
   Name: Instinct
 Scry:
-  Description: Regardez les X premières cartes de la pioche. N'importe quel nombre
-    d'entre elles peut être envoyé à la pile de défausse.
+  Description: Regardez les X premières cartes de la pioche dans l'ordre. N'importe
+    quel nombre d'entre elles peut être envoyé à la pile de défausse.
   Name: Sonde X
 Morph:
   Description: Le coût de cette carte est modifié jusqu'à la fin du combat.
@@ -77,7 +77,7 @@ Retain:
   Description: Cette carte n'est pas défaussée à la fin de chaque tour.
 Replenish:
   Name: Renfloue
-  Description: Lorsque pioché, piochez une carte.
+  Description: Lorsque piochée, piochez une carte.
 Purified:
   Name: Purifié
   Description: Tous les symboles de mana colorés sont retirés du coût de cette carte.
@@ -105,17 +105,59 @@ Overdrive:
   Description: Activé si le Joueur a au moins X |Charge|, consommant cette |Charge|.
 Grow:
   Name: Croissance
-  Description: Chaque fois que la carte est jouée, l'effet de |Croissance| augmentera
-    une fois jusqu'à la fin du combat.
+  Description: Chaque fois que la carte est jouée, l'effet de |Croissance| améliore
+    sa prochaine utilisation jusqu'à la fin du combat.
 Agent:
   Name: État Mental
   Description: Il ne peut y avoir qu'un seul |État Mental| à la fois.
 Echo:
   Name: Écho
-  Description: Si cette carte n'est pas une copie, ajoutez une copie à votre main
-    après l'avoir jouée.
+  Description: Lorsque jouée, si cette carte n'est pas une |copie|, ajoutez-en une
+    copie à votre main. Elle a |Exil| et perd |Écho|.
 AutoExile:
-  Name: Exil Automatique
-  Description: "|Exilé| automatiquement lorsque la main est sur le point de dépasser\
-    \ sa taille limite.\n(Donne la priorité aux cartes |Exil Automatique| les plus\
-    \ à gauche)"
+  Name: Auto-exil
+  Description: "|Exilé| automatiquement lorsque la main dépasse sa taille limite.\n\
+    (Donne la priorité aux cartes |Auto-exil| les plus à gauche)\nCertains effets\
+    \ qui pourraient provoquer une boucle infinie ne se déclencheront pas."
+Overdraft:
+  Name: Découvert X
+  Description: "Verrouillez X manas de base aléatoires, qui ne peuvent pas être obtenus\
+    \ au début du tour suivant.\n(coin supérieur gauche de l'écran)"
+CopyHint:
+  Name: Copie
+  Description: '|Copie| est une carte copiée en combat et ne peut généralement pas
+    être copiée à nouveau.'
+FriendCard:
+  Name: Alliée
+  Description: "Après avoir été invoqué, une |alliée| peut fournir une variété d'effets\
+    \ différents."
+Friend:
+  Description: "Jouez la carte pour invoquer cette |alliée|.\n <sprite=\"Passive\"\
+    \ name=\"x\">|f:compétence passive| prend effet à chaque tour (généralement à\
+    \ la fin du tour).\nPeut être rejouée pour utiliser <sprite=\"Active\" name=\"\
+    x\">|a:compétence active| ou <sprite=\"Ultimate\" name=\"x\">|u:ultime|."
+  Name: Alliée
+FriendSummoned:
+  Description: "Reste en main en fin de tour.\n<sprite=\"Passive\" name=\"x\">|f:compétence\
+    \ passive| prend effet à chaque tour (généralement à la fin du tour).\nJouez la\
+    \ carte pour utiliser <sprite=\"Active\" name=\"x\">|a:compétence active| ou <sprite=\"\
+    Ultimate\" name=\"x\">|u:ultime|."
+  Name: Alliée (invoquée)
+Loyalty:
+  Name: Soutien
+  Description: "Utilisé pour payer les |a:compétences actives| et les |u:ultimes|\
+    \ des |alliées|.\nAprès avoir été réduit à zéro ou utilisé un |u:ultime|, la carte\
+    \ |alliée| est retirée du combat."
+Deploy:
+  Name: Déployer
+  Description: "Mettez une marionnette sur le champ de bataille.\nLorsque leur nombre\
+    \ dépasse la limite, la marionnette la plus ancienne active son |effet de manipulation|\
+    \ et quitte le combat."
+Magic:
+  Name: Magie
+  Description: Lorsque la valeur critique est atteinte, du mana est consommé pour
+    activer l'|effet de manipulation| de la poupée.
+Leave:
+  Name: Évacuer
+  Description: Invoque l'|effet de manipulation| d'une marionnette et la fait quitter
+    le combat.

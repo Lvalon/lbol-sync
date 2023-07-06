@@ -7,6 +7,7 @@ public enum CardType
 	Defense,
 	Skill,
 	Ability,
+	Friend,
 	Tool,
 	Status,
 	Misfortune

@@ -1,8 +1,5 @@
-using System.Collections.Generic;
 using JetBrains.Annotations;
 using LBoL.Core;
-using LBoL.Core.Battle;
-using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Stations;
 using LBoL.Core.Units;
 
@@ -35,20 +32,16 @@ public sealed class Moping : Exhibit
 		});
 	}
 
-	protected override void OnEnterBattle()
+	protected override void OnLeaveBattle()
 	{
-		ReactBattleEvent(Battle.BattleEnded, OnBattleEnded);
-	}
-
-	private IEnumerable<BattleAction> OnBattleEnded(GameEventArgs args)
-	{
-		if (Counter > 0 && (Battle.Player.Hp < Battle.Player.MaxHp || Battle.Player.Power < Battle.Player.MaxPower))
+		PlayerUnit owner = Owner;
+		if (owner != null && owner.IsAlive && Counter > 0 && (Owner.Hp < Owner.MaxHp || Owner.Power < Owner.MaxPower))
 		{
 			int counter = Counter - 1;
 			Counter = counter;
 			NotifyActivating();
-			yield return new HealAction(Battle.Player, Battle.Player, Value1);
-			yield return new GainPowerAction(Value1);
+			GameRun.Heal(Value1);
+			GameRun.GainPower(Value1);
 		}
 	}
 }

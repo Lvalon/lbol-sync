@@ -48,7 +48,7 @@ public class DeckHolder : MonoBehaviour
 	{
 		CardWidget cardWidget = Object.Instantiate(cardTemplate, cardLayout);
 		cardWidget.Card = card;
-		cardWidget.name = "Card:" + card.Name;
+		cardWidget.name = "Card:" + card.Id;
 		if (needShowing)
 		{
 			cardWidget.gameObject.AddComponent<ShowingCard>().SetScale(0.8f, 0.9f);

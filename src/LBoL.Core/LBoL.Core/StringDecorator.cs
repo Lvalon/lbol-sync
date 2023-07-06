@@ -77,4 +77,9 @@ public static class StringDecorator
 	{
 		return Decorate(source, GlobalConfig.DefaultKeywordColor);
 	}
+
+	public static string GetEntityName(string rawName)
+	{
+		return "<color=#" + ColorUtility.ToHtmlStringRGBA(GlobalConfig.EntityColor) + ">" + rawName + "</color>";
+	}
 }

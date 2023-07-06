@@ -1,4 +1,5 @@
 using JetBrains.Annotations;
+using LBoL.Base.Extensions;
 using LBoL.Core.Units;
 
 namespace LBoL.Core.StatusEffects;
@@ -16,7 +17,7 @@ public sealed class Invincible : StatusEffect
 	private void OnDamageTaking(DamageEventArgs args)
 	{
 		DamageInfo damageInfo = args.DamageInfo;
-		int num = (int)damageInfo.Damage;
+		int num = damageInfo.Damage.RoundToInt();
 		if (num > 1)
 		{
 			NotifyActivating();

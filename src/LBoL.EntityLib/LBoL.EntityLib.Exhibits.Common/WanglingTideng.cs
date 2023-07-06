@@ -1,4 +1,5 @@
 using JetBrains.Annotations;
+using LBoL.Base.Extensions;
 using LBoL.Core;
 
 namespace LBoL.EntityLib.Exhibits.Common;
@@ -36,7 +37,7 @@ public sealed class WanglingTideng : Exhibit
 		if (Counter == 0)
 		{
 			DamageInfo damageInfo = args.DamageInfo;
-			int num = (int)damageInfo.Damage;
+			int num = damageInfo.Damage.RoundToInt();
 			if (num >= 1)
 			{
 				NotifyActivating();

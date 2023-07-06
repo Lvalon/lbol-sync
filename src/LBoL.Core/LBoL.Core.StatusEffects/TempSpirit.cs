@@ -44,6 +44,7 @@ public sealed class TempSpirit : StatusEffect, IOpposing<TempSpiritNegative>
 					{
 						args.Shield += Level;
 					}
+					args.AddModifier(this);
 				}
 			}
 		});
@@ -59,6 +60,7 @@ public sealed class TempSpirit : StatusEffect, IOpposing<TempSpiritNegative>
 				{
 					args.Shield += Level;
 				}
+				args.AddModifier(this);
 			}
 		});
 	}

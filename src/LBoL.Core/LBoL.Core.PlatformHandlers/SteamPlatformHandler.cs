@@ -97,6 +97,8 @@ public sealed class SteamPlatformHandler : PlatformHandler
 			"french" => Locale.Fr, 
 			"turkish" => Locale.Tr, 
 			"koreana" => Locale.Ko, 
+			"vietnamese" => Locale.Vi, 
+			"italian" => Locale.It, 
 			_ => Locale.En, 
 		};
 	}

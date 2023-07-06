@@ -72,6 +72,7 @@ public sealed class UseUsAction : BattleAction
 				Battle.React(new StatisticalTotalDamageAction(damageActions), Args.Us, ActionCause.Us);
 			});
 		}
+		Battle.GameRun.UltimateUseCount++;
 		yield return CreateEventPhase("UsUsed", Args, Battle.UsUsed);
 	}
 

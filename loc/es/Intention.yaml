@@ -44,7 +44,7 @@ ExplodeAllyIntention:
   Description: '{OwnerName} tiene la intención de |detonar| al enemigo con menos vida.'
 CountDownIntention:
   Name: Cuenta Regresiva
-  Description: "{OwnerName} tiene la intención de liberar su |Spell Card| después\
+  Description: "{OwnerName} tiene la intención de liberar su |Carta Mágica| después\
     \ de {Counter} turno{Counter:plural one='' other='s'}."
 ChargeIntention:
   Name: Carga
@@ -60,15 +60,18 @@ RepairIntention:
 SpellCardIntention:
   Name: Spell Card
   Description: '{OwnerName} tiene la intención de usar su |Spell Card|.'
-  DamageDescription: '{OwnerName} tiene la intención de desatar su |Spell Card| e
-    infligir {Damage} de daño.'
-  MultiDamageDescription: "{OwnerName} tiene la intención de desatar su |Spell Card|,\
-    \ infligiendo {Damage} daño {Times} {Times:plural one='vez' other='veces'}."
-  AccurateDamageDescription: "{OwnerName} tiene la intención de desatar su |Spell\
-    \ Card| e infligir {Damage} de daño.\nNo se puede |Evadir|."
+  DamageDescription: '{OwnerName} tiene la intención de desatar su |Carta Mágica|
+    e infligir {Damage} de daño.'
+  MultiDamageDescription: "{OwnerName} tiene la intención de desatar su |Carta Magica|,\
+    \ infligiendo {Damage} de daño {Times} {Times:plural one='vez' other='veces'}."
+  AccurateDamageDescription: "{OwnerName} tiene la intención de desatar su |Carta\
+    \ Magica| e infligir {Damage} de daño.\nNo se puede |Evadir|."
   AccurateMultiDamageDescription: "{OwnerName} tiene la intención de desatar su |Spell\
     \ Card| infligiendo {Damage} daño {Times} {Times:plural one='vez' other='veces'}.\n\
     No se puede |Evadir|."
 UnknownIntention:
   Name: Desconocido
   Description: '{OwnerName} tiene la intención de hacer... algo.'
+DoNothingIntention:
+  Name: No hacer nada
+  Description: '{OwnerName} no hará nada y se saltará al siguiente turno.'

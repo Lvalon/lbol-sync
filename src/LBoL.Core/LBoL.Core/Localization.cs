@@ -363,6 +363,8 @@ public static class Localization
 			Locale.Fr => FrenchPortugueseCardinalRule, 
 			Locale.Tr => OneOtherCardinalRule, 
 			Locale.Ko => FallbackRule, 
+			Locale.Vi => FallbackRule, 
+			Locale.It => FallbackRule, 
 			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
 		};
 	}
@@ -382,6 +384,8 @@ public static class Localization
 			Locale.Fr => OneOtherCardinalRule, 
 			Locale.Tr => FallbackRule, 
 			Locale.Ko => FallbackRule, 
+			Locale.Vi => FallbackRule, 
+			Locale.It => FallbackRule, 
 			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
 		};
 	}

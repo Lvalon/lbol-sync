@@ -13,6 +13,7 @@ public sealed class InfinityGemsSe : StatusEffect
 {
 	protected override void OnAdded(Unit unit)
 	{
+		Count = 2;
 		ReactOwnerEvent(Owner.TurnStarted, OnOwnerTurnStarted);
 		React(PerformAction.Sfx("GuirenItem"));
 		React(PerformAction.EffectMessage(unit, "SeijaExhibitManager", "AddExhibit", this));
@@ -20,8 +21,10 @@ public sealed class InfinityGemsSe : StatusEffect
 
 	private IEnumerable<BattleAction> OnOwnerTurnStarted(UnitEventArgs args)
 	{
-		if (!Owner.HasStatusEffect<DragonBallSe>())
+		if (!Battle.BattleShouldEnd && !Owner.HasStatusEffect<DragonBallSe>() && Owner.IsAlive && Count != 0)
 		{
+			int count = Count - 1;
+			Count = count;
 			NotifyActivating();
 			List<Card> list = new List<Card>();
 			list.AddRange(Battle.DrawZone);

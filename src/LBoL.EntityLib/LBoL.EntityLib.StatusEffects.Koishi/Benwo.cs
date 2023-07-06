@@ -22,6 +22,11 @@ public sealed class Benwo : StatusEffect
 		{
 			React(new RemoveStatusEffectAction(statusEffect));
 		}
+		Dunwu statusEffect2 = unit.GetStatusEffect<Dunwu>();
+		if (statusEffect2 != null)
+		{
+			React(new RemoveStatusEffectAction(statusEffect2));
+		}
 	}
 
 	private void OnDamageDealing(DamageDealingEventArgs args)

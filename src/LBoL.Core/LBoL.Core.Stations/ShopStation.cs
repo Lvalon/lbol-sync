@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using LBoL.Base;
 using LBoL.Core.Cards;
 using LBoL.Core.SaveData;
@@ -16,6 +17,8 @@ public sealed class ShopStation : Station
 
 	public List<ShopItem<Card>> ShopCards { get; private set; }
 
+	private List<string> ShopCardIds => ShopCards.Select((ShopItem<Card> shopCard) => shopCard.Content.Id).ToList();
+
 	public List<ShopItem<Exhibit>> ShopExhibits { get; private set; }
 
 	public bool CanRemoveDeckCard { get; internal set; } = true;
@@ -26,7 +29,7 @@ public sealed class ShopStation : Station
 	{
 		List<ShopItem<Card>> list = new List<ShopItem<Card>>();
 		DiscountCardNo = GameRun.ShopRng.NextInt(0, 7);
-		Card[] shopNormalCards = Stage.GetShopNormalCards(8);
+		Card[] shopNormalCards = Stage.GetShopNormalCards();
 		foreach (Card card in shopNormalCards)
 		{
 			list.Add(new ShopItem<Card>(GameRun, card, GetPrice(card, list.Count == DiscountCardNo)));
@@ -96,11 +99,9 @@ public sealed class ShopStation : Station
 			throw new ArgumentException(cardItem.Content.Name + " is already sold out.");
 		}
 		GameRun.BuyCard(cardItem);
-		bool flag = cardItem.Content.CardType == CardType.Tool;
 		if (GameRun.ShopResupplyFlag > 0)
 		{
-			Card card = (flag ? Stage.GetShopToolCards(1)[0] : Stage.GetShopNormalCards(8)[num]);
-			GameRun.UpgradeNewDeckCardOnFlags(card);
+			Card card = Stage.SupplyShopCard(cardItem.Content, ShopCardIds);
 			ShopCards[num] = new ShopItem<Card>(GameRun, card, GetPrice(card, isDiscounted: false));
 		}
 	}

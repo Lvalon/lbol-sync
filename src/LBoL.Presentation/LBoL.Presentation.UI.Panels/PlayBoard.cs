@@ -230,6 +230,8 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 	private string _lowPower;
 
+	private string _lowLoyalty;
+
 	private string _handFull;
 
 	private string _emptyDraw;
@@ -301,6 +303,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		_moneyNotEnough = "ErrorChat.MoneyNotEnough".Localize();
 		_lowMana = "ErrorChat.LowMana".Localize();
 		_lowPower = "ErrorChat.LowPower".Localize();
+		_lowLoyalty = "ErrorChat.LowLoyalty".Localize();
 		_cardNotInHand = "ErrorChat.CardNotInHand".Localize();
 		_cardNotUsable = "ErrorChat.CardNotUsable".Localize();
 		_cardCostChanged = "ErrorChat.CardCostChanged".Localize();
@@ -1155,6 +1158,14 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 				return false;
 			}
 		}
+		if (card.Summoned && card.Loyalty < -card.MinFriendCost)
+		{
+			if (showErrorChat)
+			{
+				ShowLowLoyalty();
+			}
+			return false;
+		}
 		if (!UiManager.GetPanel<BattleManaPanel>().AvailableMana.CanAfford(card.IsXCost ? card.XCostRequiredMana : card.Cost))
 		{
 			if (showErrorChat)
@@ -1212,6 +1223,11 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 				ShowMoneyNotEnough();
 				return false;
 			}
+		}
+		if (card.Summoned && card.Loyalty < -card.MinFriendCost)
+		{
+			ShowLowLoyalty();
+			return false;
 		}
 		if (!(isCommitting ? Battle.BattleMana : UiManager.GetPanel<BattleManaPanel>().AvailableMana).CanAfford(consumingMana.TotalMana))
 		{
@@ -1306,6 +1322,11 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 	public void ShowLowPower()
 	{
 		ShowErrorChat(_lowPower);
+	}
+
+	public void ShowLowLoyalty()
+	{
+		ShowErrorChat(_lowLoyalty);
 	}
 
 	public void ShowUsUsedThisTurn()

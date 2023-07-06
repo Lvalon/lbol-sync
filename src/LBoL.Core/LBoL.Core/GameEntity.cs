@@ -21,6 +21,9 @@ public abstract class GameEntity : IInitializable, INotifyChanged
 	public virtual string Name => BaseName;
 
 	[UsedImplicitly]
+	public string SelfName => StringDecorator.GetEntityName(Name);
+
+	[UsedImplicitly]
 	public virtual UnitName PlayerName => GameRun?.Player.GetName() ?? UnitNameTable.GetDefaultPlayerName();
 
 	public virtual string Description

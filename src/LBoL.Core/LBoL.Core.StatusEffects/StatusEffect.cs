@@ -9,6 +9,7 @@ using LBoL.Core.Attributes;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
+using LBoL.Core.Helpers;
 using LBoL.Core.Units;
 using UnityEngine;
 
@@ -70,17 +71,28 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 
 		protected override string FormatArgument(object arg, string format)
 		{
-			if (arg is ScryInfo { Count: var count })
+			if (!(arg is DamageInfo damageInfo))
 			{
-				BattleController battle = _effect.Battle;
-				if (battle == null)
+				if (arg is ScryInfo { Count: var count })
 				{
-					return GameEntityFormatWrapper.WrappedFormatNumber(count, count, format);
+					BattleController battle = _effect.Battle;
+					if (battle == null)
+					{
+						return GameEntityFormatWrapper.WrappedFormatNumber(count, count, format);
+					}
+					int value = battle.CalculateScry(_effect, count);
+					return GameEntityFormatWrapper.WrappedFormatNumber(count, value, format);
 				}
-				int value = battle.CalculateScry(_effect, count);
-				return GameEntityFormatWrapper.WrappedFormatNumber(count, value, format);
+				return base.FormatArgument(arg, format);
 			}
-			return base.FormatArgument(arg, format);
+			int num = (int)damageInfo.Damage;
+			BattleController battle2 = _effect.Battle;
+			if (battle2 == null)
+			{
+				return GameEntityFormatWrapper.WrappedFormatNumber(num, num, format);
+			}
+			int value2 = battle2.CalculateDamage(_effect, battle2.Player, null, damageInfo);
+			return GameEntityFormatWrapper.WrappedFormatNumber(num, value2, format);
 		}
 	}
 
@@ -276,6 +288,9 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 	}
 
 	public virtual string UnitEffectName => null;
+
+	[UsedImplicitly]
+	public string SourceCardName => UiUtils.WrapByColor(SourceCard.Name, GlobalConfig.EntityColor);
 
 	public event Action Activating;
 
@@ -577,5 +592,19 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 	public virtual bool ShouldPreventCardUsage(Card card)
 	{
 		return false;
+	}
+
+	public int GetSeLevel(Type seType)
+	{
+		if (Battle == null || !Battle.Player.HasStatusEffect(seType))
+		{
+			return 0;
+		}
+		return Battle.Player.GetStatusEffect(seType).Level;
+	}
+
+	public int GetSeLevel<T>() where T : StatusEffect
+	{
+		return GetSeLevel(typeof(T));
 	}
 }

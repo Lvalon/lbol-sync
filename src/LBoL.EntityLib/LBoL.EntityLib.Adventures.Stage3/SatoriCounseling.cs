@@ -36,7 +36,7 @@ public sealed class SatoriCounseling : Adventure
 	public IEnumerator Analyse(bool isPlayer, bool isColorful, string description)
 	{
 		List<Card> list = new List<Card>();
-		Card[] array = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyUncommon, new OwnerWeightTable(isPlayer ? 1 : 0, (!isPlayer) ? 1 : 0, 0f, (!isPlayer) ? 1 : 0), CardTypeWeightTable.CanBeLoot), 3, applyFactors: true, isColorful ? ((Predicate<CardConfig>)((CardConfig config) => config.Colors.Count > 1)) : ((Predicate<CardConfig>)((CardConfig config) => config.Colors.Count <= 1)));
+		Card[] array = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyUncommon, new OwnerWeightTable(isPlayer ? 1 : 0, (!isPlayer) ? 1 : 0, 0f, (!isPlayer) ? 1 : 0), CardTypeWeightTable.CanBeLoot), 3, applyFactors: false, isColorful ? ((Predicate<CardConfig>)((CardConfig config) => config.Colors.Count > 1)) : ((Predicate<CardConfig>)((CardConfig config) => config.Colors.Count <= 1)));
 		list.AddRange(array);
 		if (array.Length < 3)
 		{

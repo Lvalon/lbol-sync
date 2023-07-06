@@ -34,11 +34,6 @@ public abstract class NormalStageBase : Stage
 		BossCardFriendWeight = new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.PlayerAndFriend, CardTypeWeightTable.CanBeLoot);
 		BossCardNeutralWeight = new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.OnlyNeutral, CardTypeWeightTable.CanBeLoot);
 		BossCardWeight = new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Hierarchy, CardTypeWeightTable.CanBeLoot);
-		ShopNormalAtkWeight = new CardWeightTable(RarityWeightTable.ShopCard, OwnerWeightTable.Hierarchy, CardTypeWeightTable.OnlyAttack);
-		ShopNormalDefWeight = new CardWeightTable(RarityWeightTable.ShopCard, OwnerWeightTable.Hierarchy, CardTypeWeightTable.OnlyDefense);
-		ShopNormalSklWeight = new CardWeightTable(RarityWeightTable.ShopCard, OwnerWeightTable.Hierarchy, CardTypeWeightTable.OnlySkill);
-		ShopNormalAblWeight = new CardWeightTable(RarityWeightTable.ShopCard, OwnerWeightTable.Hierarchy, CardTypeWeightTable.OnlyAbility);
-		ShopToolCardWeight = new CardWeightTable(RarityWeightTable.ShopTool, OwnerWeightTable.Hierarchy, CardTypeWeightTable.OnlyTool);
 	}
 
 	public override Type GetAdventure()

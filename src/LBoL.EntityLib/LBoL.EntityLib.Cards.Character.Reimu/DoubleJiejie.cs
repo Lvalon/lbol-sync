@@ -16,7 +16,7 @@ public sealed class DoubleJiejie : Card
 		Guns cardGuns;
 		if (IsUpgraded)
 		{
-			cardGuns = ((Battle.Player.Shield > 0 || Battle.Player.Block > 0) ? Guns2 : Guns1);
+			cardGuns = Guns2;
 		}
 		else
 		{

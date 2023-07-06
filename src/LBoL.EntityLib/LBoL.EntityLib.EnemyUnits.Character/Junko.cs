@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using JetBrains.Annotations;
-using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
@@ -51,12 +49,7 @@ public sealed class Junko : EnemyUnit
 		yield return PerformAction.Animation(this, "spell");
 		yield return PerformAction.Gun(this, Battle.Player, "Junko3B", 1f);
 		yield return new ApplyStatusEffectAction<Firepower>(this, 2);
-		yield return PerformAction.Sfx("JingHua");
-		List<StatusEffect> list = StatusEffects.Where((StatusEffect se) => se.Type == StatusEffectType.Negative).ToList();
-		foreach (StatusEffect item in list)
-		{
-			yield return new RemoveStatusEffectAction(item);
-		}
+		yield return new RemoveAllNegativeStatusEffectAction(this);
 		if (Difficulty == GameDifficulty.Lunatic)
 		{
 			yield return new ApplyStatusEffectAction<JunkoPurify>(this, 1);

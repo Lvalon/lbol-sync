@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
@@ -17,11 +18,15 @@ public sealed class GatherFairy : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		Battle.MaxHand = MaxHand;
-		if (Value2 > 0)
-		{
-			IEnumerable<Card> randomAutoExileCard = GameRun.GetRandomAutoExileCard(GameRun.BattleCardRng, Value2);
-			yield return new AddCardsToHandAction(randomAutoExileCard);
-		}
 		yield return new DrawManyCardAction(Value1);
+		if (Value2 <= 0)
+		{
+			yield break;
+		}
+		foreach (Card item in Battle.HandZone.Where((Card card) => card.CardType == CardType.Friend))
+		{
+			item.NotifyActivating();
+			item.Loyalty += Value2;
+		}
 	}
 }

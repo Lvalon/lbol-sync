@@ -16,7 +16,7 @@ public sealed class Drowning : StatusEffect
 
 	private IEnumerable<BattleAction> OnOwnerTurnEnded(UnitEventArgs args)
 	{
-		if (!Battle.BattleShouldEnd)
+		if (Owner != null && !Battle.BattleShouldEnd)
 		{
 			NotifyActivating();
 			yield return DamageAction.Reaction(Owner, Level, (Level >= 15) ? "溺水BuffB" : "溺水BuffA");

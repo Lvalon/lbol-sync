@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using JetBrains.Annotations;
+using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
@@ -24,7 +25,7 @@ public sealed class YachieDefendSe : StatusEffect
 	private void OnPlayerDamageTaking(DamageEventArgs args)
 	{
 		DamageInfo damageInfo = args.DamageInfo;
-		int num = (int)damageInfo.Damage;
+		int num = damageInfo.Damage.RoundToInt();
 		if (num >= 1 && ActiveTimes < Level)
 		{
 			NotifyActivating();

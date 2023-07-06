@@ -9,7 +9,7 @@ namespace LBoL.Core.Battle;
 
 internal class ActionResolver
 {
-	private const int MaxStackDepth = 20;
+	private const int MaxStackDepth = 99;
 
 	private readonly BattleController _battle;
 
@@ -46,9 +46,9 @@ internal class ActionResolver
 			throw new InvalidOperationException($"{action} has already been resolved. (Reenter)");
 		}
 		action.Resolved = true;
-		if (depth > 20)
+		if (depth > 99)
 		{
-			Debug.LogError($"ActionResolver stack depth over {20}, reactions regarded");
+			Debug.LogError($"ActionResolver stack depth over {99}, reactions regarded");
 			yield break;
 		}
 		ActionRecord actionRecord = new ActionRecord(action, recordName);

@@ -16,11 +16,11 @@ public sealed class SingleRoute : Stage
 	public SingleRoute()
 	{
 		Level = 1;
-		EnemyPoolAct1 = new UniqueRandomPool<string>(fallback: true) { "11" };
+		EnemyPoolAct1 = new UniqueRandomPool<string>(fallback: true) { "33" };
 		EnemyPoolAct2 = new UniqueRandomPool<string>(fallback: true) { "14" };
 		EnemyPoolAct3 = new UniqueRandomPool<string>(fallback: true) { "17" };
 		EliteEnemyPool = new UniqueRandomPool<string>(fallback: true) { "Aya" };
-		BossPool = new RepeatableRandomPool<string> { "Yuyuko" };
+		BossPool = new RepeatableRandomPool<string> { "Cirno" };
 		AdventurePool = new UniqueRandomPool<Type>(fallback: true) { typeof(BuduSuanming) };
 	}
 
@@ -31,7 +31,7 @@ public sealed class SingleRoute : Stage
 
 	public override GameMap CreateMap()
 	{
-		return GameMap.CreateSingleRoute(Boss.Id, StationType.Adventure, StationType.Boss);
+		return GameMap.CreateSingleRoute(Boss.Id, StationType.Enemy, StationType.Adventure, StationType.Boss);
 	}
 
 	public override Exhibit[] GetBossExhibits()

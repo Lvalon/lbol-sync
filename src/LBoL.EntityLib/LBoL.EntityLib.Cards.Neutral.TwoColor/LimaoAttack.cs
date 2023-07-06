@@ -11,9 +11,12 @@ namespace LBoL.EntityLib.Cards.Neutral.TwoColor;
 [UsedImplicitly]
 public sealed class LimaoAttack : Card
 {
+	[UsedImplicitly]
+	public ManaGroup GainMana => Mana * (GrowCount + 1);
+
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return AttackAction(selector);
-		yield return new GainManaAction(Mana * (GrowCount + 1));
+		yield return new GainManaAction(GainMana);
 	}
 }

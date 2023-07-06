@@ -17,7 +17,7 @@ HuoshuPiyi:
 
 YanZianbei:
   Name: 燕的子安贝
-  Description: '{PlayerName}的回合开始时，恢复 {Value1} 点生命值。'
+  Description: '{PlayerName}的回合开始时，恢复 {Value1} 点生命。'
   FlavorText: 「无限的生命之泉」
 
 PenglaiYuzhi:
@@ -102,22 +102,22 @@ SakuyaU:
   Name: 魔术扑克
   Description: |-
     提供基础法力{BaseMana}，|咲夜|的专属卡牌会加入牌池。
-    抽牌阶段多抽 {Value1} 张牌。
+    每场战斗的前 {Value2} 回合，抽牌阶段多抽 {Value1} 张牌。
   FlavorText: 勤劳女仆，在线发牌。
 
 CirnoU:
-  Name: 琪露诺的冰晶
+  Name: 冰晶翅膀
   Description: |-
     提供基础法力{BaseMana}，|琪露诺|的专属卡牌会加入牌池。
-    蓝色的攻击牌施加|寒冷|。
-  FlavorText: （设计有可能改动）
+    {PlayerName}的第一回合开始时，将 {Value1} 张|冰晶|加入手中。
+  FlavorText: 飞行原理不明。
 
 CirnoG:
-  Name: 妖精的绿枝
+  Name: 茂盛的绿枝
   Description: |-
     提供基础法力{BaseMana}，|琪露诺|的专属卡牌会加入牌池。
-    |成长|卡牌计数时，额外增加 {Value1} 次。
-  FlavorText: （设计有可能改动）
+    {PlayerName}的第一回合开始时，将 {Value1} 张|盛夏之花|加入手中。
+  FlavorText: 即使面对困境也会茁壮的生长。
 
 KoishiG:
   Name: 带刺的蔷薇
@@ -133,6 +133,20 @@ KoishiB:
     {PlayerName}进入|本我|时，获得 {Value1} 点|护盾|。
   FlavorText: （设计有可能改动）
 
+AliceW:
+  Name: 上海人偶
+  Description: |-
+    提供基础法力{BaseMana}，|爱丽丝|的专属卡牌会加入牌池。
+    战斗开始时，部署一个|e:上海人偶|。
+  FlavorText: （设计有可能改动）
+
+AliceB:
+  Name: 引爆装置
+  Description: |-
+    提供基础法力{BaseMana}，|爱丽丝|的专属卡牌会加入牌池。
+    |撤离||e:蓬莱人偶|时造成双倍伤害。
+  FlavorText: （设计有可能改动）
+
 PiaoliangPanzi:
   Name: 漂亮的盘子
   Description: |-
@@ -144,7 +158,7 @@ DatiangouMaifan:
   Name: 大天狗的麦饭
   Description: |-
     提供基础法力{BaseMana}。
-    每进行 {Value1} 场战斗，{PlayerName}获得 {Value2} 点<sprite="Point" name="Power">。
+    战斗结束时，{PlayerName}获得 {Value1} 点<sprite="Point" name="Power">。
   FlavorText: 味道一般。
 
 ClassicWunvfu:
@@ -158,7 +172,7 @@ Bingzhilin:
   Name: 冰之鳞
   Description: |-
     提供基础法力{BaseMana}。
-    打出一张能力牌后， {Value1} 张随机的手牌费用|临时减少|{Mana}。
+    打出一张能力牌后， {Value1} 张随机的手牌费用|临时降低|{Mana}。
   FlavorText: 拿火烤都不会融化。
 
 ShijieSuipian:
@@ -341,7 +355,7 @@ PenzaiYoutan:
 
 Yuhangfu:
   Name: 宇航服
-  Description: 在战斗中，{PlayerName}因为任何原因减少生命值时，减少量降低 {Value1} 点。
+  Description: 在战斗中，{PlayerName}因为任何原因减少生命时，减少量降低 {Value1} 点。
   FlavorText: 外面世界几十年前相当流行的服饰。
 
 GanzhuYao:
@@ -372,11 +386,6 @@ WanglingTideng:
   Description: 在战斗中，阻挡{PlayerName}的第一次生命损失。
   FlavorText: 让持有者变成幽灵形态，提前体验死后的世界。
 
-Zijing:
-  Name: 紫镜
-  Description: 获取时，选择 {Value1} 张牌库里的牌，获得其复制。
-  FlavorText: 你的卡片很不错，但是下一秒……它就变成两张了。
-
 SunhuaiHufu:
   Name: 损坏的护符
   Description: 牌库中每有一张|厄运|，{PlayerName}在战斗开始时获得 {Value1} 点|火力|和|灵力|。
@@ -395,6 +404,11 @@ Zuoshan:
   Description: 每场战斗中使用第一张牌后，将一张该牌|暂塑|为{Mana}的复制加入手中，这张复制具有|放逐|。
   FlavorText: 到底是从谁那儿偷来的，八云紫还是幽幽子？
 
+Zijing:
+  Name: 紫镜
+  Description: 获取时，选择 {Value1} 张牌库里的牌，获得其复制。
+  FlavorText: 你的卡片很不错，但是下一秒……它就变成两张了。
+
 HuanxiangxiangYuanqi:
   Name: 幻想乡缘起
   Description: '{PlayerName}每打出一张能力牌，恢复 {Value1} 生命。'
@@ -405,11 +419,6 @@ DiyuChepiao:
   Description: '{PlayerName}每次失去生命时，抽 {Value1} 张牌。'
   FlavorText: 越发动能力就越接近地狱。
 
-ShoushiYubi:
-  Name: 守矢御币
-  Description: 可以在隙间小屋|净身|，移除一张牌库中的牌。
-  FlavorText: 比博丽御币厉害多了！
-
 ShanliangDengpao:
   Name: 闪亮的灯泡
   Description: 可以在隙间小屋|发想|，获得一张随机的稀有牌。
@@ -417,7 +426,7 @@ ShanliangDengpao:
 
 ZhanshuDaoliqi:
   Name: 战术导力器
-  Description: 在战斗中，{PlayerName}的技能牌费用减少{Mana}。
+  Description: 在战斗中，{PlayerName}的技能牌费用降低{Mana}。
   FlavorText: 上面只有一条长链，很适合用于施法。
 
 Yashemao:
@@ -454,6 +463,11 @@ YuekuangQiang:
   Name: 月狂枪
   Description: 每丢弃一张牌，{PlayerName}对一个随机敌人造成 {Value1} 点伤害。
   FlavorText: 在上一款作品里，它是一把自动步枪。
+
+YichuiPiao:
+  Name: 伊吹瓢
+  Description: 在{PlayerName}的回合内，如果手牌为空，抽一张牌。
+  FlavorText: 能够无限地涌出酒来。
 
 Yaoshi:
   Name: 要石
@@ -522,7 +536,10 @@ XiwangMianju:
 
 DiyinLeigu:
   Name: 低音的雷鼓
-  Description: 每当{PlayerName}在一回合内打出 {Value1} 张防御牌，就对所有敌人造成 {Value2} 点伤害。
+  Description: 在一回合内，打出的卡牌与上一张颜色有交集时，{PlayerName}获得 {Value1} 点|暂得火力|。
+  ExtraDescription: |-
+    在一回合内，打出的卡牌与上一张颜色有交集时，{PlayerName}获得 {Value1} 点|暂得火力|。
+    上一张颜色是{LastColor}。
   FlavorText: 小朋友路过时，都喜欢敲几下玩。
 
 LoushuiShaozi:
@@ -557,8 +574,13 @@ Shouyinji:
 
 SongjingMuyu:
   Name: 诵经的木鱼
-  Description: 对战Boss时，{PlayerName}恢复等同于牌库数量的生命值。
+  Description: 对战Boss时，{PlayerName}恢复等同于牌库数量的生命。
   FlavorText: 用这个对着敌人念经，造成魔法伤害。
+
+ShoushiYubi:
+  Name: 守矢御币
+  Description: 可以在隙间小屋|净身|，移除一张牌库中的牌。
+  FlavorText: 比博丽御币厉害多了！
 
 Saiqianxiang:
   Name: 赛钱箱
@@ -585,14 +607,9 @@ Modaoshu:
   Description: 获取时，从 {Value1} 张中立稀有卡牌里，选择至多一张加入牌组。
   FlavorText: 里面蕴含着十分深奥的魔法知识。
 
-TiangouDunpai:
-  Name: 狼天狗的盾牌
-  Description: 每当{PlayerName}受到不大于 {Value1} 点未被阻挡的攻击伤害时，将伤害降为 {Value2} 。
-  FlavorText: 仿佛在诉说枫叶的故事。
-
 Shaoyao:
   Name: 芍药
-  Description: 每使用 {Value1} 点{Mana}，恢复 {Value2} 点生命值。每场战斗最多触发 {Value3} 次，战斗结束时重置计数。
+  Description: 每使用 {Value1} 点{Mana}，恢复 {Value2} 点生命。每场战斗最多触发 {Value3} 次，战斗结束时重置计数。
   FlavorText: 由永远亭培育、种植并管理的药用植物。
 
 Bingkuai:
@@ -655,6 +672,11 @@ TiangouYuyi:
   Description: '{PlayerName}选择下一关时可以无视路线，剩余 {Counter} 次。'
   FlavorText: 幻想乡里，鸦天狗们之所以跑得比谁都快，仰赖的就是它。
 
+TiangouDunpai:
+  Name: 狼天狗的盾牌
+  Description: 打出防御牌时，{PlayerName}获得 {Value1} 点|暂得火力|，每回合只能生效一次。
+  FlavorText: 仿佛在诉说枫叶的故事。
+
 ShenmiPifeng:
   Name: 神秘的披风
   Description: 在{PlayerName}回合结束时，每一张手牌获得 {Value1} 点格挡。
@@ -682,12 +704,12 @@ ChaojiMogu:
 
 Tuanzi:
   Name: 团子
-  Description: 战斗结束时，{PlayerName}恢复 {Value1} 点生命值，获得 {Value2} 点<sprite="Point" name="Power">。
+  Description: 战斗结束时，{PlayerName}恢复 {Value1} 点生命，获得 {Value2} 点<sprite="Point" name="Power">。
   FlavorText: 铃瑚屋特制的甜点，因高热量深受人类村庄的猎人喜爱。
 
 JingzhiChaju:
   Name: 精致的茶具
-  Description: 在隙间小屋时，|饮茶|额外恢复 {Value1} 点生命值。
+  Description: 在隙间小屋时，|饮茶|额外恢复 {Value1} 点生命。
   FlavorText: 由红魔馆提供，展现出「精致生活」的氛围。
 
 DiannaoPeijian:
@@ -775,7 +797,7 @@ Yushenqian:
 
 Cookie:
   Name: 好吃的曲奇
-  Description: 获取时，{PlayerName}的最大生命值提高 {Value1} 点，并恢复全部生命值。
+  Description: 获取时，{PlayerName}的最大生命值提高 {Value1} 点，并恢复全部生命。
   FlavorText: 「今天也是好天气。」
 
 ShoubiaoMazuiqiang:
@@ -836,6 +858,11 @@ ZhinengYinxiang:
     当前：| {HoldedCard} |
   FlavorText: 「小 x 同学，帮我抽这张牌。」
 
+MaorongWanju:
+  Name: 毛绒玩具
+  Description: 所有|同伴|牌额外获得 {Value1} 点|支援度|。
+  FlavorText: 「没有人能够抗拒摸摸它的诱惑。」
+
 WaijieYanjing:
   Name: 外界的高科技眼镜
   Description: 战斗结束时，{PlayerName}获得的<sprite="Point" name="Gold">奖励提高 {Value1}% 。
@@ -848,7 +875,7 @@ WaijieYouxiji:
 
 WaijieYanshuang:
   Name: 外界的眼霜
-  Description: 战斗结束时，{PlayerName}恢复 {Value1} 点生命值。
+  Description: 战斗结束时，{PlayerName}恢复 {Value1} 点生命。
   FlavorText: 上面印着广告标语：「对抗老化，更显年轻。」
 
 JingjieGanzhiyi:
@@ -908,13 +935,5 @@ KongZhanpinhe:
   Name: 空的展品盒
   Description: 已经找不到更多的展览品了。
   FlavorText: 切割工艺精致的玻璃盒子，超出了幻想乡的常识水平。
-
-InitialAttackDoll:
-  Name: (WIP) AttackDoll
-  Description: (WIP) 战斗开始时配置一个 AttackDoll
-
-InitialDefenseDoll:
-  Name: (WIP) DefenseDoll
-  Description: (WIP) 战斗开始时配置一个 AttackDoll
 
 

@@ -11,6 +11,7 @@ using LBoL.Core.Adventures;
 using LBoL.Core.Cards;
 using LBoL.Core.Helpers;
 using LBoL.Core.SaveData;
+using LBoL.EntityLib.Cards;
 using LBoL.EntityLib.Exhibits;
 using LBoL.Presentation.I10N;
 using LBoL.Presentation.UI.ExtraWidgets;
@@ -146,6 +147,8 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 	private List<GameRunRecordSaveData> _records;
 
 	private RecordRow _prevSelected;
+
+	private string seedString;
 
 	private void Awake()
 	{
@@ -345,13 +348,13 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 				jadeBoxParent.SetActive(value: false);
 			}
 			manaText.text = "History.Mana".Localize();
-			moneyText.text = "History.Money".LocalizeFormat(record.TotalMoney);
+			moneyText.text = "<sprite=\"Point\" name=\"Heart\"> " + record.MaxHp + "  <sprite=\"Point\" name=\"Gold\"> " + record.TotalMoney + "  <sprite=\"Point\" name=\"Point\"> " + record.BluePoint;
 			baseManaParent.DestroyChildren();
 			if (ManaGroup.TryParse(record.BaseMana, out var result2))
 			{
 				foreach (ManaColor item5 in result2.EnumerateComponents())
 				{
-					UnityEngine.Object.Instantiate(baseManaTemplate, baseManaParent).SetColor(item5);
+					UnityEngine.Object.Instantiate(baseManaTemplate, baseManaParent).SetBaseMana(item5);
 				}
 			}
 			Dictionary<Rarity, int> dictionary = new Dictionary<Rarity, int>();
@@ -410,22 +413,24 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 			int num9 = 0;
 			cardsParent.DestroyChildren();
 			var list3 = (from c in record.Cards
-				group c by (Id: c.Id, Upgraded: c.Upgraded) into g
+				group c by (Id: c.Id, Upgraded: c.Upgraded, UpgradeCounter: c.UpgradeCounter) into g
 				select new
 				{
 					Card = g.First(),
 					Count = g.Count(),
-					Upgraded = g.Key.Upgraded
+					Upgraded = g.Key.Upgraded,
+					UpgradeCounter = g.Key.UpgradeCounter
 				}).ToList();
 			foreach (var item7 in list3.WithIndices())
 			{
 				int item3 = item7.index;
 				var item4 = item7.elem;
-				Card card = Library.TryCreateCard(item4.Card.Id, item4.Upgraded);
+				Card card = Library.TryCreateCard(item4.Card.Id, item4.Upgraded, item4.UpgradeCounter);
 				if (card == null)
 				{
-					Debug.LogError("[HistoryPanel] Missing " + item4.Card.Id + " in current version");
-					continue;
+					HistoryCard historyCard = Library.CreateCard<HistoryCard>(item4.Upgraded);
+					historyCard.CardId = item4.Card.Id;
+					card = historyCard;
 				}
 				RecordCardCell recordCardCell = UnityEngine.Object.Instantiate(cardCellTemplate, cardsParent);
 				recordCardCell.Card = card;
@@ -486,8 +491,28 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 			cardsParent.anchoredPosition = zero;
 			zero.y -= cardsParent.sizeDelta.y;
 			entityArea.sizeDelta = entityArea.sizeDelta.WithY(0f - zero.y);
-			seedText.text = RandomGen.SeedToString(record.Seed);
-			playedTimeText.text = "History.PlayedTime".LocalizeFormat(Utils.SecondsToHHMMSS(record.TotalSeconds));
+			seedString = RandomGen.SeedToString(record.Seed);
+			if (record.GameVersion.IsNullOrEmpty())
+			{
+				seedText.text = seedString;
+			}
+			else if (record.IsAutoSeed)
+			{
+				seedText.text = seedString + "    " + "History.AutoSeed".Localize();
+			}
+			else
+			{
+				seedText.text = seedString + "    " + "History.NotAutoSeed".Localize();
+			}
+			string text6 = "";
+			if (!record.GameVersion.IsNullOrEmpty())
+			{
+				text6 = text6 + record.GameVersion + "    ";
+				text6 = ((!record.ShowRandomResult) ? (text6 + UiUtils.WrapByColor("StartGame.NotShowRandomResult".Localize(), GlobalConfig.UiRed)) : (text6 + UiUtils.WrapByColor("StartGame.ShowRandomResult".Localize(), GlobalConfig.UiRed)));
+				text6 = text6 + "    " + UiUtils.WrapByColor("History.ReloadTimes".LocalizeFormat(record.ReloadTimes), GlobalConfig.UiBlue) + "    ";
+			}
+			text6 += "History.PlayedTime".LocalizeFormat(Utils.SecondsToHHMMSS(record.TotalSeconds));
+			playedTimeText.text = text6;
 		}
 		catch (Exception exception)
 		{
@@ -505,7 +530,7 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 
 	private void CopySeed()
 	{
-		GUIUtility.systemCopyBuffer = seedText.text;
+		GUIUtility.systemCopyBuffer = seedString;
 		StartCoroutine(CopySeedRunner());
 	}
 

@@ -8,4 +8,6 @@ public sealed class CardRecordSaveData
 
 	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitDefaults)]
 	public bool Upgraded;
+
+	public int? UpgradeCounter;
 }

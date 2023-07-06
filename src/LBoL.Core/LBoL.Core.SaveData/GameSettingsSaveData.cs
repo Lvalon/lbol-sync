@@ -20,9 +20,6 @@ public sealed class GameSettingsSaveData
 	[DefaultValue(false)]
 	public bool IsLargeTooltips;
 
-	[DefaultValue(false)]
-	public bool ShowRandomResult;
-
 	[DefaultValue(true)]
 	public bool IsAnimatingEnvironmentEnabled = true;
 
@@ -32,11 +29,20 @@ public sealed class GameSettingsSaveData
 	[DefaultValue(true)]
 	public bool ShowXCostEmptyUseWarning = true;
 
-	[DefaultValue(true)]
+	[DefaultValue(false)]
 	public bool ShowShortcut;
+
+	[DefaultValue(false)]
+	public bool ShowReload;
+
+	[DefaultValue(true)]
+	public bool Shake = true;
 
 	[DefaultValue(HintLevel.Detailed)]
 	public HintLevel HintLevel;
+
+	[DefaultValue(false)]
+	public bool ShowRandomResult;
 
 	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitNull)]
 	public Dictionary<string, string> KeyboardBindings = new Dictionary<string, string>();

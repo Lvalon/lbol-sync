@@ -3,159 +3,314 @@ ReimuAttackW:
   FlavorText: Projetado para ser disparado mesmo com os olhos fechados.
   Name: Disparo do Talismã
 YaoguaiBuster:
-  Description: Cause {Damage} de dano {Value1} vezes.
+  Description: Cause {Damage} de dano {Value1} vez{Value1:plural one='' other='es'}.
   Name: Exterminador de Youkai
+  FlavorText: Você não só pode fazer um youkai chorar duas vezes com esta carta, como
+    também pode fazê-lo chorar uma terceira vez após melhora-la!
 Fengmozhen:
   Description: Cause {Damage} de dano.
-  Name: Agulha da Persuasão
+  Name: Agulha Persuasiva
   FlavorText: Uma obra-prima forjada por Kogasa Tatara.
 MengzhiYuzha:
   Name: Talismã dos Sonhos
-  Description: "Cause {Damage} de dano.\nAdicione |Agulha da Persuasão| à sua mão."
+  Description: "Cause {Damage} de dano.\nAdicione |Agulha Persuasiva| à sua mão."
+  FlavorText: Uma agulha escondida na manga.
 TuimofuLuanwu:
   Description: Cause {Damage} de dano a um inimigo aleatório {Value1} vezes.
   Name: Dança do Exorcismo Selvagem
+  FlavorText: '"Então você é o único que sobrou."'
 DoubleJiejie:
-  Description: "Cause {Damage} de dano.\nSe {PlayerName} possui |Barreira|, cause\
-    \ {Damage} duas vezes."
-  Name: Barreira Duplex
-  UpgradedDescription: "Cause {Damage} de dano.\nSe {PlayerName} possui |Barreira|\
-    \ ou |Proteção|, cause {Damage} duas vezes."
+  Description: "Cause {Damage} de dano.\nSe {PlayerName} possuir |Barreira|, em vez\
+    \ disso cause {Value1} vezes esse dano."
+  Name: Barreira Dupla
+  UpgradedDescription: "Cause {Damage} de dano {Value1} vez{Value1:plural one='' other='s'}.\n"
+  FlavorText: Um mundo refletido infinito pode ser visto usando apenas dois espelhos.
 ReimuWeiyan:
-  Description: Aplica {Value1} |Fraqueza| a cada inimigo.
+  Description: Aplica {Value1} de |Fraqueza| a cada inimigo.
   Name: Majestade Verdadeira
+  FlavorText: Na versão pirata, Reimu bebe chá preto em vez de chá verde.
 FengyinYaomo:
-  Description: "Cause {Damage} de dano.\nAplica {Value1} |Fraqueza| e |Vulnerável|."
+  Description: "Cause {Damage} de dano.\nAplica {Value1} de |Fraqueza| e |Vulnerável|."
   Name: Círculo Matador de Dragões
 ReimuAttackR:
   Description: Cause {Damage} de dano.
   Name: Amuleto Hakurei
+  FlavorText: Não há necessidade de rastrear o inimigo, quando os amuletos já o fazem
+    por si só.
 Fengmozhen4:
   Description: Cause {Damage} de dano a cada inimigo.
   Name: Círculo de Selamento do Mal
+  FlavorText: Essa técnica não é para lidar com bandidos, mas com pessoas ao lado
+    direito da tela.
+  UpgradedDescription: Cause {Damage} de dano a cada inimigo {Value1} vez{Value1:plural
+    one='' other='es'}.
 Jinfuzhen:
-  Description: "Cause {Damage}.\nSe {PlayerName} possui |Barreira|, aplica {Value1}\
-    \ |Vulnerável|."
-  Name: Barreira de Ligação
+  Description: "Cause {Damage} de dano.\nSe {PlayerName} possui |Barreira|, aplica\
+    \ {Value1} |Vulnerável|."
+  Name: Barreira Amarrada
+  FlavorText: Contanto que você não tente escapar, essa técnica não é tão forte quanto
+    parece.
 Zhuizongfu:
-  Description: "Cause {Damage} de dano à um inimigo aleatório {Value1} vezes.\nSe\
-    \ {PlayerName} possui |Barreira|, ganhe {Mana}."
+  Description: "Cause {Damage} de dano a um inimigo aleatório {Value1} vez{Value1:plural\
+    \ one='' other='es'}.\nSe {PlayerName} tiver |Poder de Fogo Temporário|, ganhe\
+    \ {Mana}."
   Name: Amuleto Teleguiado
 ReverseJiejie:
-  Description: Sempre que {PlayerName} perder um buff. ganhe {Value1} |Barreira|.
+  Description: Sempre que {PlayerName} perder um buff. ganhe {Value1} de |Barreira|.
   Name: Limite Reverso
 ReimuBlockW:
   Name: Proteção Danmaku
-  Description: Ganha {Block} de |Proteção|.
+  Description: Ganha {Block} de |Bloqueio|.
   FlavorText: Não entre sem autorização!
 ReimuBlockR:
-  Description: Ganha {Block} de |Proteção|.
-  Name: Exterminação com Balas
-  FlavorText: O salvador pode parar a bala com a onda com uma mão.
+  Description: Ganha {Block} de |Bloqueio|.
+  Name: Nulificar Balas
+  FlavorText: O salvador pode parar a bala com o acenar de uma mão.
 Shenyuzha:
   Name: Talismã Sagrado
-  Description: Ganha {Block} de |Proteção|.
+  Description: Ganha {Block} de |Bloqueio|.
+  FlavorText: '"Domínio dos deuses, não entre"'
 YinyangCard:
   Name: Orbe Yin-Yang
   Description: "Cause {Damage} de dano.\nGanha {Shield} de |Barreira|."
+  FlavorText: Tamatsukuri Misumaru fornecerá serviços pós-venda.
 ShengtianKick:
   Name: Chute Ascendente
   Description: "Compre {Value1:plural one'% carta' other='% cartas'}.\nGanha {Value2}\
     \ de |Poder de Fogo Temporário|."
+  FlavorText: Uma técnica que faz as pessoas sorrirem se executada com maestria.
 WunvKongwu:
   Name: Dança Aérea da Donzela
-  Description: "Ganha {Value1} |Esquiva|.\nCompre {Value2:plural one='% carta' other='%\
+  Description: "Ganhe {Value1} |Esquiva|.\nCompre {Value2:plural one='% carta' other='%\
     \ cartas'}."
+  FlavorText: Não tente fazer isso em casa (a menos que você seja um espírito)
 LingfuHuti:
   Name: Proteção do Talismã
-  Description: "Ganha {Block} de |Proteção|.\nAdicione |Talismã Sagrado| à sua mão."
-  UpgradedDescription: "Ganha {Block} |Barreira|.\nAdicione |Talismã Sagrado| à sua\
-    \ mão."
+  Description: "Ganha {Block} de |Bloqueio|.\nAdicione |Talismã Sagrado| à sua mão."
+  UpgradedDescription: "Ganha {Block} de |Barreira|.\nAdicione |Talismã Sagrado| à\
+    \ sua mão."
+  FlavorText: Armadura! Terminar Turno.
 JingshenYishi:
   Name: Ritual de Limpeza
-  Description: "Ganha {Block} de |Proteção|.\n|Exile| uma carta aleatória à sua mão."
+  Description: "Ganha {Block} de |Bloqueio|.\n|Exile| uma carta da mão."
+  FlavorText: Uma sacerdotisa isolada do resto do mundo não parece que precisa disso.
 YinyangBaoyu:
   Name: Orbe da Dualidade
   Description: "Cause {Damage} de dano.\nAdicione |Orbe Yin-Yang| à sua mão."
-  FlavorText: Poke-monster fique atordoado!
+  FlavorText: Poke-monstros serão pegos daze!
 ZhujiThreeGod:
-  Name: Os Três Deuses de Sumiyoshi
-  Description: "Compre {Value1:plural one='% carta' other='% cartas'}\nGanha {Value2}\
+  Name: Três Deuses de Sumiyoshi
+  Description: "Compre {Value1:plural one='% carta' other='% cartas'}\nGanhe {Value2}\
     \ |Poder de Fogo Temporário| para cada carta de ataque e {Value2} |Espírito Temporário|\
-    \ para cada carta de defesa comprado."
+    \ para cada carta de defesa comprada."
 OverJingjie:
   Name: Acima do Reino
   Description: Escolha uma de {Value1} cartas de ataque aleatórias e adicione à sua
     mão. Seu |Custo Temporário| é de {Mana}.
 SmallPanding:
   Name: Hitbox Pequena
-  Description: "Ganha {Value1} |Esquiva|.\nGanha {Value2} |Vulnerável|."
+  Description: "Ganha {Value1} de |Esquiva|.\nGanha {Value2} |Vulnerável|."
+  UpgradedDescription: Ganhe {Value1} de |Desvio|.
 DanmuDuijue:
-  Name: Duelo de Feitiços
-  Description: "Ganha {Block} de |Proteção|.\nGanha {Value1} de |Reflexo|.\nEssa carta\
-    \ é afetada por |Poder|."
-  UpgradedDescription: "Ganha {Shield} |Barreira|.\nGanha {Value1} |Reflexo|.\nEssa\
-    \ carta é afetada por |Poder de Fogo|."
+  Name: Duelo de SpellCard
+  Description: "Ganhe {Block} de |Bloqueio|.\nGanhe {Value1} de |Reflexo|.\nEsta carta\
+    \ é afetada por |Poder de Fogo|."
+  UpgradedDescription: "Ganhe {Block} de |Barreira|.\nGanhe {Value1} de |Reflexo|.\n\
+    Esta carta é afetada por |Poder de Fogo|."
 ReimuLucky:
   Name: Golpe de Sorte
-  Description: "Ganha {Value1} |Amuleto|.\nGanha {Value2} <sprite=\"Point\" name=\"\
+  Description: "Ganhe {Value1} |Amuleto|.\nGanhe {Value2} <sprite=\"Point\" name=\"\
     Gold\">."
 ShensheRichang:
   Name: Vida Cotidiana
   FlavorText: Hoje é o dia da folga.
-  Description: "Ganha {Value1} de vida.\nConverte toda |Proteção| da {PlayerName}\
+  Description: "Ganha {Value1} de vida.\nConverte todo |Bloqueio| de {PlayerName}\
     \ em |Barreira|."
 TwoBalls:
   Name: Orbes Balanceados
   Description: Adicione {Value1:plural one='% |Orbe Yin-Yang|' other='% |Orbes Yin-Yang|'}
     em sua mão.
 HuanxiangBlock:
-  Name: Fenda da Fantasia
-  Description: Sempre que uma carta é |Exilada|, ganha {Value1} de |Proteção|.
+  Name: Borda da Fantasia
+  Description: Sempre que uma carta é |Exilada|, ganhe {Value1} de |Bloqueio|.
 JiejieAttack:
-  Name: Barreira Esmagadora
-  Description: "Cause {damage} de dano.\nCause dano adicional igual a {PlayerName}\
-    \ |Barreira|. ({ShieldDamage})"
+  Name: Golpe com Barreira
+  Description: "Cause {damage} de dano.\nCause dano adicional igual a |Barreira| de\
+    \ {PlayerName}. ({ShieldDamage})"
   NonbattleDescription: "Cause {damage} de dano.\nCause dano adicional igual a {PlayerName}\
     \ |Barreira|."
 YakongDianxue:
   Name: Fenda do Ponto Dimensional
-  Description: "Cause {damage} de dano.\nSempre que {PlayerName} perder um buff, retorne\
+  Description: "Cause {Damage} de dano.\nSempre que {PlayerName} perder um buff, retorne\
     \ essa carta da pilha de descarte para sua mão."
   FlavorText: É uma apunhalada!
 QinggeManwu:
   Name: Valsa da Donzela
-  Description: Compre {Value1} cartas e |Aprimore| elas até o fim do combate.
-  UpgradedDescription: "Compre {Value1} cartas e |Aprimore| elas até o fim do combate.\n\
-    Para cada carta já |Aprimorada| comprada, ganha {Value2} |Barreira|."
+  Description: Compre {Value1} carta{Value1:plural one='e |Melhore-a|' other='s e
+    |Melhore-as|'} até o fim do combate.
+  UpgradedDescription: "Compre {Value1} carta{Value1:plural one='e |Melhore-a|' other='s\
+    \ e |Melhore-as|'} até o fim do combate.\nPara cada carta já |Melhorada| comprada,\
+    \ ganha {Value2} de |Barreira|."
 FreeFly:
-  Name: Freefly
-  Description: No começo do turno da (PlayerName}, ganha {Mana}.
+  Name: Voo Livre
+  Description: No início do turno de {PlayerName}, ganhe {Mana}.
   FlavorText: A capacidade de voar é extremamente rara no exterior, porém é comum
     em Gensokyo.
 YinyangXueyin:
   Name: Runa Yin-Yang
   Description: "Perca {Value2} de vida.\nSempre que {PlayerName} jogar |Orbe Yin-Yang|,\
-    \ ganha {Value1} |Poder de Fogo Temporário| e {Value1} |Espírito Temporário|."
+    \ ganhe {Value1} de |Poder de Fogo Temporário| e {Value1} de |Espírito Temporário|."
 EvilTuiZhi:
   Name: Exterminador do Mal
-  Description: A próxima {Value1} {Value1:plural one='carta' other='cartas'} de ataque
-    jogada nesse turno causa dano duplo.
+  Description: "{Value1:plural one='A próxima % carta de ataque jogada causa' other='As\
+    \ próximas % cartas de ataque jogadas causam'} dano duplo."
 TaijiLiangyi:
   Name: O Nascimento do Yin-Yang
-  Description: No começo do turno da (PlayerName}, se não possuir |Orbe Yin-Yang|
-    em mão, adicione |Orbe Yin-Yang|.
+  Description: No começo do turno de {PlayerName}, se não possuir nenhum |Orbe Yin-Yang|
+    na mão, adicione um |Orbe Yin-Yang|.
 Wunvyu:
-  Name: Os Orbes Malignos de Hakurei
-  Description: "Cause {Dmage} de dano {Value1} vezes.\n|Enquanto em mão|: Sempre que\
-    \ uma carta for comprada, exceto durante o início do turno, aumenta o valor desta\
-    \ carta em {Value2} nesse combate."
+  Name: Orbe Maligno de Hakurei
+  Description: "Cause {Damage} de dano {Value1} vezes.\n|Enquanto na mão|: Sempre\
+    \ que uma carta for comprada, exceto a compra inicial do turno, aumenta o dano\
+    \ desta carta em {Value2} nesse combate."
 Changzhizhen:
   Name: Borda Permanente
-  Description: "|Quando Redita:| Cause {Value1} de dano a um inimigo aleatório.\n\
-    |Enquanto em mão:| Sempre que {PlayerName} perder um buff, aumenta o dano dessa\
-    \ carta em {Value2} esse combate."
+  Description: "|No final do turno|: Cause {Value1} de dano a um inimigo aleatório.\n\
+    |Enquanto na mão|: Sempre que {PlayerName} perder um buff, aumente o dano de {SelfName}\
+    \ em {Value2} neste combate."
 MingzhuAntou:
   Name: Borda Secreta
   Description: Escolha uma de {Value1} cartas de defesa aleatórias e adicione à sua
     mão. Seu |Custo Temporário| é de {Mana}.
+Misfortune:
+  Name: Infortúnio
+  Description: '|No final do turno|: Perca {Value1} pontos de vida para cada 100 <sprite="Point"
+    name="Gold"> retidos.'
+Xingguang:
+  Name: Reluzente Luz Estelar
+Lunatic:
+  Name: Loucura
+MomentPower:
+  Name: Fenda Dimensional Instantânea
+  Description: Sempre que {PlayerName} ganha |Poder de fogo temporário| ou |Espírito
+    Temporário|, converta {Value1} dele em |Poder de Fogo| ou |Espírito|, respectivamente.
+ReimuFestival:
+  Name: Dança da Sakura Sagrada
+  Description: No início do turno de {PlayerName}, ganhe {Value1} |Poder de Fogo Temporário|.
+ReimuFreeAttack:
+  Name: Fantasia Passageira
+  Description: "Ganhe {Block} de |Bloqueio|.\n{Value1:plural one='A próxima % carta\
+    \ de ataque jogada custa' other='As próximas % cartas de ataque jogadas custam'}\
+    \ de {Mana}."
+ReimuShrine:
+  Description: No início do turno de {PlayerName}, ganhe {Value1} de |Espírito Temporário|.
+  Name: Feira do Templo Hakurei
+Xiaozhuo:
+  Name: Bêbado
+SuikaOut:
+  FlavorText: Parece ineficaz contra inimigos com 999 de poder de fogo.
+  Name: Exorcismo higiênico
+  Description: "|Exile| uma carta da mão.\nGanhe {Value1} |Exorcismo|."
+ReimuHeavyAttack:
+  Name: Punho Hakurei
+  Description: "Cause {Damage} de dano.\n|Poder de fogo| aumenta o dano de {SelfName}\
+    \ em {Value1} vez{Value1:plural um='' outros='es'}."
+ReimuDrink:
+  Name: Oferenda de Saquê
+  Description: "Ganhe {Value1} pontos de vida.\nAdicione {Value2} |Bêbado| à sua mão."
+  UpgradedDescription: "Ganhe {Value1} pontos de vida.\nGanhe {Value1} |Poder de fogo\
+    \ temporário|.\nAdicionar {Valor2} |Bêbado| à sua mão."
+HuijuQiankun:
+  Description: "|Exile| cada carta da mão.\nadicione um |Orbe Yin-Yang| para a mão\
+    \ e aumente seu dano em {Value1} para cada carta |Exilada| dessa forma."
+  Name: Confluência Yin-Yang
+QiqingYishi:
+  UpgradedDescription: Adicione um |Arco-íris| e um |Radiante| para a mão.
+  Name: Oração do Sol
+  Description: Adicione um |Arco-íris| para a mão.
+DanceAroundLake:
+  Description: Sempre que uma carta for |Exilada|, compre {Value1:plural one='% carta'
+    other='% cartas'}.
+  Name: Dança à Beira do Lago
+AutoQumobang:
+  Description: "|Enquanto na mão|: Compre {Value1:plural one='% carta' other='% cartas'}\
+    \ a mais durante cada etapa de compra.\nQuando {SelfName} ser |Retida| {Value2}\
+    \ vezes, |Exile-a|."
+  Name: Vara de Purificação Furiosa
+SenluoJiejie:
+  Description: "Ganhe {Shield} de |Barreira|.\nNo início do próximo turno de {PlayerName},\
+    \ perca toda a |Barreira| e cause o mesmo valor em dano a cada inimigo."
+  Name: Agregar Bordas
+Jiangshen:
+  Name: Meditação Fiel
+  Description: "Sempre que {PlayerName} adicionar uma carta durante este combate,\
+    \ |Melhore-a|.\nAdicione {Value1} |Orbe Yin-Yang| para a mão."
+ReimuInstant:
+  Description: "Cause {Damage} de dano.\nTermine o turno. {PlayerName} faz um turno\
+    \ extra.\n|Limite de Tempo| {Mana}."
+  Name: '"Selo do Sonho -Centelha-"'
+  ExtraDescription1: "Cause {Damage} de dano.\nTermine o turno. {PlayerName} faz um\
+    \ turno extra.\n|d:Limite de Tempo| {Mana}."
+GapLady:
+  Description: "Perca {Value1} pontos de vida.\nGanhe {Mana}.\nCompre {Value2} cartas."
+  Name: Dama da Fenda
+ChunseXiaojing:
+  Name: Caminho Colorido da Primavera
+  Description: "Ganhe {Mana}.\nCompre {Value1} carta{Value1:plural one='' other='s'}.\n\
+    |Débito| {Value2}"
+ChuanyueJiejie:
+  Name: Cruzando a Fronteira
+  Description: "Ganhe {Shield} de |Barreira|.\nRetorne uma carta |Exilada| para a\
+    \ mão."
+MarisaAttackB:
+  Name: Laser Ilusório
+OutInGap:
+  Description: "Escolha 1 de {Valor1} cartas |p:completamente aleatórias| para adicionar\
+    \ à mão. Ela |custa temporariamente| {Mana} e tem |Exilar| e |Etéreo|.\nEstas\
+    \ |e:cartas alternativas| ignoram a mana total, cor de mana e restrições de personagem."
+  Name: Quebrando Fronteiras
+BoliDajiejie:
+  Name: A Grande Barreira Hakurei
+  Description: Para o resto do combate, o |Bloqueio| de {PlayerName} é convertido
+    em |Barreira|.
+KuosanJiejie:
+  Description: "|Para cada <sprite=\"ManaSprite\" name=\"W\"> gasto|: Ganhe {Block}\
+    \ de |Bloqueio|.\n|Para cada <sprite=\"ManaSprite\" name=\"R\"> gasto|: Cause\
+    \ {Damage} de dano a cada inimigo."
+  Name: Expandir Fronteira
+HuanxiangTouying:
+  Name: Projeção da Fantasia
+  Description: "Ganhe {Mana}.\nEscolha 1 de {Value1} cartas aleatórias para adicionar\
+    \ à mão. Tal carta tem |Exilar| e |Etéreo|.\nEssas cartas têm um custo total de\
+    \ 1, 2 e 3, respectivamente."
+  UpgradedDescription: "Ganhe {Mana}.\nEscolha 1 de {Value1} cartas aleatórias para\
+    \ adicionar à mão. Tal carta tem |Exilar| e |Etéreo|.\nEssas cartas têm um custo\
+    \ total de 1, 2, 3, 4 e 5, respectivamente."
+DoubleLianhuadie:
+  Name: Borboleta de Lótus Dicromática
+  Description: Sempre que {PlayerName} ganhar |Bloqueio| ou |Barreira|, cause {Value1}
+    de dano a um inimigo aleatório.
+BoliPhantom:
+  Name: Ilusão Hakurei
+  Description: Sempre que {PlayerName} |Exilar| uma carta que não seja |Agulha Persuasiva|,
+    adicione uma |Agulha Persuasiva| à mão que |custa temporariamente| {Mana}.
+KuosanLingfu:
+  Name: Amuleto de Difusão
+  Description: "Cause {Damage} de dano a cada inimigo.\nGanhe |Barreira| igual à quantidade\
+    \ de dano não bloqueado causado desta forma."
+Qingshan:
+  Name: A Última Moradia
+  Description: "Ganhe {Block} de |Bloqueio|.\n|Quando exilado|: Ganhe {Mana}."
+ReimuSakura:
+  Name: Selo da Fantasia Florescente
+  Description: "Cause {Damage} de dano a cada inimigo.\nGanhe {Value1} pontos de vida.\n\
+    |Crescimento|: Custa {Mana} a menos."
+IceBarrier:
+  Name: Barreira de Gelo
+  Description: Ganhe {Value1} |Armadura de Gelo|.
+Boundary:
+  Name: Proteção
+  Description: Ganhe {Block} de |Bloqueio|.
+Shoot:
+  Name: Disparo
+  Description: Cause {Damage} de Dano.

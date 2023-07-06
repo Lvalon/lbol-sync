@@ -44,4 +44,15 @@ public sealed class ZhanshuDaoliqi : Exhibit
 			}
 		}
 	}
+
+	protected override void OnLeaveBattle()
+	{
+		foreach (Card item in Battle.EnumerateAllCards())
+		{
+			if (item.CardType == CardType.Skill)
+			{
+				item.AuraCost += Mana;
+			}
+		}
+	}
 }

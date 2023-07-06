@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using LBoL.Base.Extensions;
+using LBoL.Core.Cards;
 using LBoL.Core.Units;
 
 namespace LBoL.Core.Battle.BattleActions;
@@ -34,6 +37,31 @@ public sealed class EndPlayerTurnAction : BattleAction
 		{
 			Battle.Player.IsInTurn = false;
 		});
+		List<Card> list = Battle.HandZone.ToList();
+		foreach (Card card in list)
+		{
+			if (card.Zone != CardZone.Hand)
+			{
+				continue;
+			}
+			IEnumerable<BattleAction> reactor = card.OnTurnEndingInHand();
+			if (reactor == null)
+			{
+				continue;
+			}
+			List<DamageAction> damageActions = new List<DamageAction>();
+			yield return CreatePhase("SpecialHandInTurnEnding", () =>
+			{
+				React(new Reactor(StatisticalTotalDamageAction.WrapReactorWithStats(reactor, damageActions)), card, ActionCause.Card);
+			});
+			if (damageActions.NotEmpty())
+			{
+				yield return CreatePhase("Statistics", () =>
+				{
+					Battle.React(new StatisticalTotalDamageAction(damageActions), card, ActionCause.Card);
+				});
+			}
+		}
 		yield return CreateEventPhase("TurnEnding", Args, Battle.Player.TurnEnding);
 		yield return CreatePhase("Main", Battle.EndPlayerTurn, hasViewer: true);
 		yield return CreatePhase("DecreaseDuration", () =>

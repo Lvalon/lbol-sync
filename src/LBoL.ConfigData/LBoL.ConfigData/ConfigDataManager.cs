@@ -95,14 +95,15 @@ public static class ConfigDataManager
 		SfxConfig.Reload();
 		UiSoundConfig.Reload();
 		EffectConfig.Reload();
+		SpineEventConfig.Reload();
 		StatusEffectConfig.Reload();
 		PlayerUnitConfig.Reload();
 		UltimateSkillConfig.Reload();
 		EnemyUnitConfig.Reload();
-		DollConfig.Reload();
 		EnemyGroupConfig.Reload();
 		UnitModelConfig.Reload();
 		SequenceConfig.Reload();
+		DollConfig.Reload();
 		SpellConfig.Reload();
 		CardConfig.Reload();
 		ExhibitConfig.Reload();

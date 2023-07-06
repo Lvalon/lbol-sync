@@ -1379,67 +1379,69 @@ public class BattleManaPanel : UiPanel
 		PlayBoard panel = UiManager.GetPanel<PlayBoard>();
 		if (action.Args.Cause == ActionCause.TurnStart)
 		{
-			IReadOnlyList<BaseManaWidget> baseManaWidgets = UiManager.GetPanel<SystemBoard>().GetBaseManaWidgets();
+			List<BaseManaWidget> notLockedBaseManaWidgets = UiManager.GetPanel<SystemBoard>().GetNotLockedBaseManaWidgets();
 			SortedDictionary<ManaColor, List<BaseManaWidget>> sortedDictionary = new SortedDictionary<ManaColor, List<BaseManaWidget>>();
+			List<BaseManaWidget> extraTurnManaWidgets = UiManager.GetPanel<SystemBoard>().GetExtraTurnManaWidgets();
 			if (value == Battle.TurnMana)
 			{
-				foreach (ManaColor item4 in value.EnumerateColors())
+				foreach (ManaColor item3 in value.EnumerateColors())
 				{
-					List<BaseManaWidget> value2 = baseManaWidgets.EnumerateEqualRange(item4, (BaseManaWidget w) => w.ManaColor).ToList();
-					sortedDictionary.Add(item4, value2);
-				}
-			}
-			else if (value.Amount == baseManaWidgets.Count)
-			{
-				foreach (var (key, item) in value.EnumerateComponents().Zip(baseManaWidgets))
-				{
-					if (sortedDictionary.TryGetValue(key, out var value3))
-					{
-						value3.Add(item);
-						continue;
-					}
-					sortedDictionary.Add(key, new List<BaseManaWidget> { item });
+					List<BaseManaWidget> value2 = notLockedBaseManaWidgets.EnumerateEqualRange(item3, (BaseManaWidget w) => w.ManaColor).ToList();
+					sortedDictionary.Add(item3, value2);
 				}
 			}
 			ManaColor[] colors = Colors;
-			foreach (ManaColor manaColor in colors)
+			foreach (ManaColor color in colors)
 			{
-				if (value[manaColor] == 0)
+				if (value[color] == 0)
 				{
 					continue;
 				}
-				List<BaseManaWidget> list2 = (sortedDictionary.TryGetValue(manaColor, out var value4) ? value4 : new List<BaseManaWidget>());
-				Range range = list.EqualRange(manaColor, (BattleManaWidget w) => w.ManaColor);
+				List<BaseManaWidget> list2 = (sortedDictionary.TryGetValue(color, out var value3) ? value3 : new List<BaseManaWidget>());
+				Range range = list.EqualRange(color, (BattleManaWidget w) => w.ManaColor);
+				BaseManaWidget baseManaWidget = extraTurnManaWidgets.FirstOrDefault((BaseManaWidget baseManaWidget2) => baseManaWidget2.ManaColor == color);
+				int num3 = ((baseManaWidget != null) ? baseManaWidget.BattleManaAmount : 0);
 				if (range.Count() == 1)
 				{
 					BattleManaWidget widget = list[range.Start];
-					foreach (BaseManaWidget item5 in list2)
+					foreach (BaseManaWidget item4 in list2)
 					{
-						num = Math.Max(panel.PlayManaGainEffect(manaColor, item5.CenterWorldPosition, GetTargetCenterWorldPosition(widget)), num);
+						num = Math.Max(panel.PlayManaGainEffect(color, item4.CenterWorldPosition, GetTargetCenterWorldPosition(widget)), num);
+					}
+					if (baseManaWidget != null)
+					{
+						num = Math.Max(panel.PlayManaGainEffect(color, baseManaWidget.CenterWorldPosition, GetTargetCenterWorldPosition(widget)), num);
 					}
 				}
-				else if (list2.Count == range.Count())
+				else if (list2.Count + num3 == range.Count())
 				{
-					foreach (var item6 in list2.Zip(range.AsEnumerable()))
+					foreach (var item5 in list2.Zip(range.AsEnumerable()))
 					{
-						BaseManaWidget item2 = item6.Item1;
-						int item3 = item6.Item2;
-						BattleManaWidget widget2 = list[item3];
-						num = Math.Max(panel.PlayManaGainEffect(manaColor, item2.CenterWorldPosition, GetTargetCenterWorldPosition(widget2)), num);
+						BaseManaWidget item = item5.Item1;
+						int item2 = item5.Item2;
+						BattleManaWidget widget2 = list[item2];
+						num = Math.Max(panel.PlayManaGainEffect(color, item.CenterWorldPosition, GetTargetCenterWorldPosition(widget2)), num);
+					}
+					if (baseManaWidget != null)
+					{
+						for (int num4 = range.Start.Value + list2.Count; num4 < range.End.Value; num4++)
+						{
+							num = Math.Max(panel.PlayManaGainEffect(color, baseManaWidget.CenterWorldPosition, GetTargetCenterWorldPosition(list[num4])), num);
+						}
 					}
 				}
 				else
 				{
-					UnityEngine.Debug.LogWarning($"[BattleManaPanel] Base widget count for color {manaColor.ToShortName()} not equal to Battle widget count {range}");
+					UnityEngine.Debug.LogWarning($"[BattleManaPanel] Base widget count for color {color.ToShortName()} not equal to Battle widget count {range}");
 				}
 			}
 		}
 		else
 		{
 			Vector3? fromPosition = panel.FindActionSourceWorldPosition(action.Source);
-			foreach (BattleManaWidget item7 in list)
+			foreach (BattleManaWidget item6 in list)
 			{
-				num = Math.Max(panel.PlayManaGainEffect(item7.ManaColor, fromPosition, GetTargetCenterWorldPosition(item7)), num);
+				num = Math.Max(panel.PlayManaGainEffect(item6.ManaColor, fromPosition, GetTargetCenterWorldPosition(item6)), num);
 			}
 		}
 		ReleaseManaWidgetList(list);

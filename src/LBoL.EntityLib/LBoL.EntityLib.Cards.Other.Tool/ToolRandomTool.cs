@@ -16,17 +16,20 @@ public sealed class ToolRandomTool : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		Card[] array = Battle.RollCards(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.OnlyTool), Value1);
-		Card[] array2 = array;
-		foreach (Card obj in array2)
+		if (array.Length != 0)
 		{
-			obj.DeckCounter = 1;
-			obj.IsCopy = true;
+			Card[] array2 = array;
+			foreach (Card obj in array2)
+			{
+				obj.DeckCounter = 1;
+				obj.IsCopy = true;
+			}
+			MiniSelectCardInteraction interaction = new MiniSelectCardInteraction(array)
+			{
+				Source = this
+			};
+			yield return new InteractionAction(interaction);
+			yield return new AddCardsToHandAction(interaction.SelectedCard);
 		}
-		SelectCardInteraction interaction = new SelectCardInteraction(1, 1, array)
-		{
-			Source = this
-		};
-		yield return new InteractionAction(interaction);
-		yield return new AddCardsToHandAction(interaction.SelectedCards[0]);
 	}
 }

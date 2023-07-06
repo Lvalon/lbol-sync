@@ -1,4 +1,8 @@
+using System.Collections.Generic;
+using System.Linq;
 using JetBrains.Annotations;
+using LBoL.Base;
+using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Cards;
@@ -10,23 +14,25 @@ namespace LBoL.EntityLib.Cards.Character.Cirno;
 [UsedImplicitly]
 public sealed class IceLaser : Card
 {
-	[UsedImplicitly]
-	public int DamageRate { get; set; } = 2;
-
-	protected override void OnEnterBattle(BattleController battle)
+	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		HandleBattleEvent(Battle.Player.DamageDealing, OnDamageDealing);
-	}
-
-	private void OnDamageDealing(DamageDealingEventArgs args)
-	{
-		if (args.ActionSource == this)
+		yield return AttackAction(selector);
+		if (Battle.BattleShouldEnd)
 		{
-			Unit[] targets = args.Targets;
-			if (targets != null && targets.Length > 0 && args.Targets[0].HasStatusEffect<Cold>())
+			yield break;
+		}
+		yield return DebuffAction<Cold>(selector.SelectedEnemy, 0, 0, 0, 0, startAutoDecreasing: true, 0.1f);
+		if (!IsUpgraded || Battle.BattleShouldEnd)
+		{
+			yield break;
+		}
+		EnemyUnit target = Battle.AllAliveEnemies.Where((EnemyUnit enemy) => enemy != selector.SelectedEnemy).SampleOrDefault(GameRun.BattleRng);
+		if (target != null)
+		{
+			yield return AttackAction(target);
+			if (!Battle.BattleShouldEnd)
 			{
-				args.DamageInfo = args.DamageInfo.MultiplyBy(DamageRate);
-				args.AddModifier(this);
+				yield return DebuffAction<Cold>(target, 0, 0, 0, 0, startAutoDecreasing: true, 0.1f);
 			}
 		}
 	}
