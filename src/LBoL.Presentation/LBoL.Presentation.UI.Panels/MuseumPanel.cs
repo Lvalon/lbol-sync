@@ -821,8 +821,8 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		totalBp.SetValue(currentProfile.BluePoint);
 		int num = Math.DivRem(Math.DivRem(currentProfile.TotalPlaySeconds, 60, out var result), 60, out var result2);
 		time.SetValue($"{num}:{result2:00}:{result:00}");
-		game.SetValue(currentProfile.FailCount + currentProfile.SuccessCount);
-		win.SetValue(currentProfile.SuccessCount);
+		game.SetValue(currentProfile.FailCount + currentProfile.SuccessCount + currentProfile.PerfectSuccessCount);
+		win.SetValue(currentProfile.SuccessCount + currentProfile.PerfectSuccessCount);
 		perfect.SetValue(currentProfile.PerfectSuccessCount);
 	}
 }
