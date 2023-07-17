@@ -7,6 +7,7 @@ using LBoL.Core.Battle;
 using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
 using LBoL.EntityLib.Cards.Character.Cirno.Friend;
+using LBoL.EntityLib.StatusEffects.Others;
 
 namespace LBoL.EntityLib.Cards.Character.Cirno;
 
@@ -28,10 +29,6 @@ public sealed class LarvaDefense : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return DefenseAction();
-		if (!PlayInTriggered)
-		{
-			yield break;
-		}
 		foreach (BattleAction item in DebuffAction<Weak>(Battle.AllAliveEnemies, 0, Value1, 0, 0, startAutoDecreasing: true, 0.1f))
 		{
 			yield return item;
@@ -39,6 +36,14 @@ public sealed class LarvaDefense : Card
 		foreach (BattleAction item2 in DebuffAction<Vulnerable>(Battle.AllAliveEnemies, 0, Value1, 0, 0, startAutoDecreasing: true, 0.1f))
 		{
 			yield return item2;
+		}
+		if (!PlayInTriggered)
+		{
+			yield break;
+		}
+		foreach (BattleAction item3 in DebuffAction<Poison>(Battle.AllAliveEnemies, Value2, 0, 0, 0, startAutoDecreasing: true, 0.1f))
+		{
+			yield return item3;
 		}
 	}
 }

@@ -25,8 +25,13 @@ public sealed class FrozenThroneSe : StatusEffect
 	{
 		if (!Battle.BattleShouldEnd)
 		{
-			NotifyActivating();
-			yield return new AddCardsToHandAction(Library.CreateCards<Ice>(Level, upgraded: true));
+			yield return TakeEffect();
 		}
+	}
+
+	public BattleAction TakeEffect()
+	{
+		NotifyActivating();
+		return new AddCardsToHandAction(Library.CreateCards<Ice>(Level, upgraded: true));
 	}
 }

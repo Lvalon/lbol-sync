@@ -6,6 +6,7 @@ using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
+using LBoL.EntityLib.Cards.Character.Reimu;
 
 namespace LBoL.EntityLib.UltimateSkills;
 
@@ -27,6 +28,10 @@ public sealed class ReimuUltW : UltimateSkill
 		yield return PerformAction.Spell(Owner, "八方鬼缚阵");
 		yield return new CastBlockShieldAction(Owner, Owner, Shield, cast: false);
 		yield return new DamageAction(Owner, targets, Damage, GunName);
+		if (Battle.BattleShouldEnd)
+		{
+			yield break;
+		}
 		Unit[] array = targets;
 		foreach (Unit unit in array)
 		{
@@ -35,5 +40,6 @@ public sealed class ReimuUltW : UltimateSkill
 				yield return new ApplyStatusEffectAction<Weak>(unit, null, Value1);
 			}
 		}
+		yield return new AddCardsToHandAction(Library.CreateCard<YinyangCard>());
 	}
 }

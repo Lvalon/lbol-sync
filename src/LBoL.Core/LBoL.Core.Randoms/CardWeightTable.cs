@@ -20,7 +20,7 @@ public sealed class CardWeightTable
 
 	public static readonly CardWeightTable ShopAbl = new CardWeightTable(RarityWeightTable.ShopCard, OwnerWeightTable.Hierarchy, CardTypeWeightTable.OnlyAbility);
 
-	public static readonly CardWeightTable ShopFri = new CardWeightTable(RarityWeightTable.ShopCard, OwnerWeightTable.Hierarchy, CardTypeWeightTable.OnlyFriend);
+	public static readonly CardWeightTable ShopSkillAndFriend = new CardWeightTable(RarityWeightTable.ShopCard, OwnerWeightTable.Hierarchy, CardTypeWeightTable.ShopSkillAndFriend);
 
 	public RarityWeightTable RarityTable { get; }
 

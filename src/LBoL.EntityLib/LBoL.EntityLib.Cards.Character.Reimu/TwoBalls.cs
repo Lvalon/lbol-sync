@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
@@ -13,6 +14,14 @@ public sealed class TwoBalls : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return new AddCardsToHandAction(Library.CreateCards<YinyangCard>(Value1));
+		List<YinyangCard> list = Library.CreateCards<YinyangCard>(Value1).ToList();
+		if (Battle.Player.Shield > 0)
+		{
+			foreach (YinyangCard item in list)
+			{
+				item.DecreaseTurnCost(Mana);
+			}
+		}
+		yield return new AddCardsToHandAction(list);
 	}
 }

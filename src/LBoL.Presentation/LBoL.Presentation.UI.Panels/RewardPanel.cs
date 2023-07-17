@@ -412,16 +412,29 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 							});
 						}
 					}
-					if (GameMaster.ShowBriefHint && GameMaster.ShouldShowHint("ToolCard"))
+					if (GameMaster.ShowDetailedHint && GameMaster.ShouldShowHint("FriendCard"))
 					{
-						CardWidget cardWidget4 = widgets.FirstOrDefault((CardWidget w) => w.Card.CardType == CardType.Tool);
+						CardWidget cardWidget4 = widgets.FirstOrDefault((CardWidget w) => w.Card.CardType == CardType.Friend);
 						if ((object)cardWidget4 != null)
 						{
 							await UiManager.GetPanel<HintPanel>().ShowAsync(new HintPayload
 							{
-								HintKey = "ToolCard",
+								HintKey = "FriendCard",
 								Target = cardWidget4.RectTransform,
 								CopyedGameObject = CloneCardWidget(cardWidget4).RectTransform
+							});
+						}
+					}
+					if (GameMaster.ShowBriefHint && GameMaster.ShouldShowHint("ToolCard"))
+					{
+						CardWidget cardWidget5 = widgets.FirstOrDefault((CardWidget w) => w.Card.CardType == CardType.Tool);
+						if ((object)cardWidget5 != null)
+						{
+							await UiManager.GetPanel<HintPanel>().ShowAsync(new HintPayload
+							{
+								HintKey = "ToolCard",
+								Target = cardWidget5.RectTransform,
+								CopyedGameObject = CloneCardWidget(cardWidget5).RectTransform
 							});
 						}
 					}

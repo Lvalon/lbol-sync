@@ -211,13 +211,14 @@ AbsorbSpirit:
   Description: Al final del turno de {OwnerName}, obtiene {Level} de |Espíritu|.
 Lunatic:
   Name: Locura
-  Description: "Una luz mágica brilla sobre todos. Llevando a la locura, las acciones\
-    \ de {OwnerName} se amplifican.\nGana {Mana} de maná al inicio del turno de {PlayerName}."
+  Description: "Una luz mágica brilla sobre todos. Llevando a la locura y amplificando\
+    \ las acciones de la {OwnerName}.\n{PlayerName} gana maná {Mana} al inicio del\
+    \ turno."
 LunaticTorch:
   Name: Antorcha Lunática
   Description: "La antorcha de {OwnerName} brilla con una luz peculiar. Todos los\
-    \ enemigos son llevados a la |Locura|.\nGana {Mana} de mana al inicio del turno\
-    \ de {PlayerName}."
+    \ enemigos son llevados a la |Locura|.\n{PlayerName} gana maná {Mana} al inicio\
+    \ del turno."
 WindGirl:
   Name: Chica de la Diosa del Viento
   Description: La |Evasión| de {OwnerName} es reabastecido hasta {Level} al final
@@ -875,12 +876,17 @@ IceMatrixSe:
     |Armadura de Escarcha|.'
 Benwo:
   Name: Id
-  Description: Inflige y recibe el doble de daño mientras esta en el estado |Id|.
-  Brief: Inflige y recibe el doble de daño mientras esta en el estado |Id|.
+  Description: "El |Id| es un tipo de |estado mental| y solo puedes tener una |estado\
+    \ mental| a la vez.\nInflige y recibe el doble de daño mientras esta en el estado\
+    \ |Id|."
+  Brief: "El |Id| es un tipo de |estado mental| y solo puedes tener una |estado mental|\
+    \ a la vez.\nInflige y recibe el doble de daño mientras esta en el estado |Id|."
 Chaowo:
   Name: Super-ego
-  Brief: Gana {Mana} al salir del estado |Super-ego|.
-  Description: Gana {Mana} al salir del estado |Super-ego|.
+  Brief: "El |Super-ego| es un tipo de |estado mental| y solo puedes tener una |estado\
+    \ mental| a la vez.\nGana {Mana} al salir del estado |Super-ego|."
+  Description: "El |Super-ego| es un tipo de |estado mental| y solo puedes tener una\
+    \ |estado mental| a la vez.\nGana {Mana} al salir del estado |Super-ego|."
 IceVulnerable:
   Name: Congelación Profunda
   Brief: "{OwnerName} pierde el doble de vida.\nAl final del turno de {OwnerName},\
@@ -992,10 +998,21 @@ CatchGoblinSe:
   Name: Prueba de la Fortuna
 YinyangQueenSe:
   Brief: El efecto de todos los |Orbes Yin Yang| se incrementa varias veces.
-  Description: El efecto de todos los |Orbes Yin Yang| se incrementa {Level} veces.
+  Description: El efecto de todos los |Orbes Yin Yang| se incrementa {Level} ve{Level:plural
+    one='z' other='ces'} mas.
   Name: Misumaru, Artesana Habilidosa
 HuiyeTimeSe:
   Description: Solo {Limit} carta{Limit:plural one='' other='s'} se pueden jugar en
     cada turno. ( {Count} Carta{Count:plural one=' restante' other='s restantes'}.
     )
   Name: Momento Fugaz
+Dunwu:
+  Name: Epifanía
+Starfall:
+  Name: Estrellas Fugaces
+DanmakuMBTIse:
+  Name: Danmaku de MBTI
+DoubleJKSe:
+  Name: Doppelgänger del Siglo
+ShirenKunchongSe:
+  Name: Insecto Caníbal

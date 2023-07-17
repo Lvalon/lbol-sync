@@ -192,6 +192,21 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	[SerializeField]
 	private ScrollRect achievementScrollRect;
 
+	[SerializeField]
+	private LifetimeWidget totalBp;
+
+	[SerializeField]
+	private LifetimeWidget time;
+
+	[SerializeField]
+	private LifetimeWidget game;
+
+	[SerializeField]
+	private LifetimeWidget win;
+
+	[SerializeField]
+	private LifetimeWidget perfect;
+
 	private const float ExhibitWidgetSpaceX = 470f;
 
 	private const float ExhibitWidgetSpaceY = 280f;
@@ -218,7 +233,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 
 	private const int AchievementPerRow = 6;
 
-	private static AchievementStatus _achievementStatus { get; set; }
+	private static AchievementStatus CurrentAchievementStatus { get; set; }
 
 	public void Awake()
 	{
@@ -332,6 +347,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		{
 			AchievementFilter(on, AchievementStatus.NotUnlock);
 		});
+		RefreshLifetimeData();
 		_initialized = true;
 		return true;
 	}
@@ -747,7 +763,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		allAchievementToggle.toggle.SetIsOnWithoutNotify(value: true);
 		unlockAchievementToggle.toggle.SetIsOnWithoutNotify(value: false);
 		notUnlockAchievementToggle.toggle.SetIsOnWithoutNotify(value: false);
-		_achievementStatus = AchievementStatus.All;
+		CurrentAchievementStatus = AchievementStatus.All;
 		RefreshAchievement();
 		achievementScrollRect.normalizedPosition = Vector2.one;
 	}
@@ -766,7 +782,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 				num++;
 			}
 			num2++;
-			switch (_achievementStatus)
+			switch (CurrentAchievementStatus)
 			{
 			case AchievementStatus.Unlock:
 				if (!flag)
@@ -794,8 +810,19 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	{
 		if (on)
 		{
-			_achievementStatus = status;
+			CurrentAchievementStatus = status;
 			RefreshAchievement();
 		}
+	}
+
+	private void RefreshLifetimeData()
+	{
+		ProfileSaveData currentProfile = Singleton<GameMaster>.Instance.CurrentProfile;
+		totalBp.SetValue(currentProfile.BluePoint);
+		int num = Math.DivRem(Math.DivRem(currentProfile.TotalPlaySeconds, 60, out var result), 60, out var result2);
+		time.SetValue($"{num}:{result2:00}:{result:00}");
+		game.SetValue(currentProfile.FailCount + currentProfile.SuccessCount);
+		win.SetValue(currentProfile.SuccessCount);
+		perfect.SetValue(currentProfile.PerfectSuccessCount);
 	}
 }

@@ -78,7 +78,7 @@ public sealed class Reimu : EnemyUnit
 	private IEnumerable<BattleAction> HakureiDefend()
 	{
 		yield return new EnemyMoveAction(this, GetMove(3));
-		yield return new CastBlockShieldAction(this, 0, Defend - EnemyBattleRng.NextInt(0, 2));
+		yield return new CastBlockShieldAction(this, 0, Defend + EnemyBattleRng.NextInt(0, 2));
 		if (!HasStatusEffect<Amulet>())
 		{
 			yield return new ApplyStatusEffectAction<Amulet>(this, 1);
@@ -171,7 +171,7 @@ public sealed class Reimu : EnemyUnit
 			CountDown = EnemyMoveRng.NextInt(5, 6);
 			return;
 		}
-		if (_summonTimes == 1 || (_summonTimes == 0 && (Hp <= MaxHp / 2 || TurnCounter >= 8)))
+		if (_summonTimes == 1 || (_summonTimes == 0 && (Hp <= MaxHp / 2 || TurnCounter >= 7)))
 		{
 			Next = MoveType.Summon;
 			return;

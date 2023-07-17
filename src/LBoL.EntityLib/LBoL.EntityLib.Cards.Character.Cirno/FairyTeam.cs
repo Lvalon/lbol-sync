@@ -26,14 +26,15 @@ public sealed class FairyTeam : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		IReadOnlyList<Card> cards = ((SelectHandInteraction)precondition)?.SelectedCards;
-		if (cards == null || cards.Count <= 0)
+		int gunTimes = 1;
+		if (cards != null && cards.Count > 0)
 		{
-			yield break;
+			gunTimes += cards.Count;
+			yield return new ExileManyCardAction(cards);
+			ManaGroup value = cards.Aggregate(ManaGroup.Empty, (ManaGroup manaGroup, Card card) => manaGroup + card.ConfigCostAnyToColorless(baseCost: true));
+			yield return new GainManaAction(value);
 		}
-		yield return new ExileManyCardAction(cards);
-		ManaGroup value = cards.Aggregate(ManaGroup.Empty, (ManaGroup manaGroup, Card card) => manaGroup + card.ConfigCostAnyToColorless(baseCost: true));
-		yield return new GainManaAction(value);
-		CardGuns = new Guns(GunName, cards.Count);
+		CardGuns = new Guns(GunName, gunTimes);
 		foreach (GunPair gunPair in CardGuns.GunPairs)
 		{
 			yield return AttackAction(selector, gunPair);

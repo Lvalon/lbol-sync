@@ -30,7 +30,7 @@ public sealed class CoolBreeze : Card
 		yield return DefenseAction();
 		if (PlayInTriggered)
 		{
-			yield return UpgradeRandomHandAction(Value1, CardType.Skill);
+			yield return UpgradeRandomHandAction(Value1);
 		}
 	}
 }

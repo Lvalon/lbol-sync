@@ -1,11 +1,14 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using JetBrains.Annotations;
+using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
+using LBoL.EntityLib.StatusEffects.Koishi;
 using UnityEngine;
 
 namespace LBoL.EntityLib.Cards.Neutral.NoColor;
@@ -57,11 +60,38 @@ public sealed class Thought : Card
 		}
 		yield return new ExileCardAction(this);
 		List<Type> list = new List<Type>();
-		foreach (var (item, cardConfig) in Library.EnumerateCardTypes())
+		DanmakuMBTIse statusEffect = Battle.Player.GetStatusEffect<DanmakuMBTIse>();
+		if (statusEffect == null)
 		{
-			if (cardConfig.Cost.Amount == 2 && !cardConfig.IsXCost && cardConfig.IsPooled)
+			foreach (var (item, cardConfig) in Library.EnumerateCardTypes())
 			{
-				list.Add(item);
+				if (cardConfig.Cost.Amount == 2 && !cardConfig.IsXCost && cardConfig.IsPooled && cardConfig.DebugLevel == 0)
+				{
+					list.Add(item);
+				}
+			}
+		}
+		else
+		{
+			List<ManaColor> list2 = statusEffect.SelectedMana.EnumerateColors().ToList();
+			foreach (var (item2, cardConfig2) in Library.EnumerateCardTypes())
+			{
+				if (cardConfig2.Cost.Amount != 2 || cardConfig2.IsXCost || !cardConfig2.IsPooled || cardConfig2.DebugLevel != 0)
+				{
+					continue;
+				}
+				bool flag = true;
+				foreach (ManaColor color in cardConfig2.Colors)
+				{
+					if (!list2.Contains(color))
+					{
+						flag = false;
+					}
+				}
+				if (flag)
+				{
+					list.Add(item2);
+				}
 			}
 		}
 		if (list.Count == 0)

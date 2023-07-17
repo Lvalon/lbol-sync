@@ -226,16 +226,29 @@ public class ShopPanel : UiPanel<ShopStation>
 				});
 			}
 		}
-		if (GameMaster.ShowBriefHint && GameMaster.ShouldShowHint("ToolCard"))
+		if (GameMaster.ShowDetailedHint && GameMaster.ShouldShowHint("FriendCard"))
 		{
-			ShopCard shopCard3 = shopCardList.FirstOrDefault((ShopCard w) => w.Card.CardType == CardType.Tool);
+			ShopCard shopCard3 = shopCardList.FirstOrDefault((ShopCard w) => w.Card.CardType == CardType.Friend);
 			if ((object)shopCard3 != null)
 			{
 				yield return UiManager.GetPanel<HintPanel>().ShowAsync(new HintPayload
 				{
-					HintKey = "ToolCard",
+					HintKey = "FriendCard",
 					Target = shopCard3.CardRectTransform,
 					CopyedGameObject = shopCard3.CloneCardWidget().RectTransform
+				});
+			}
+		}
+		if (GameMaster.ShowBriefHint && GameMaster.ShouldShowHint("ToolCard"))
+		{
+			ShopCard shopCard4 = shopCardList.FirstOrDefault((ShopCard w) => w.Card.CardType == CardType.Tool);
+			if ((object)shopCard4 != null)
+			{
+				yield return UiManager.GetPanel<HintPanel>().ShowAsync(new HintPayload
+				{
+					HintKey = "ToolCard",
+					Target = shopCard4.CardRectTransform,
+					CopyedGameObject = shopCard4.CloneCardWidget().RectTransform
 				});
 			}
 		}

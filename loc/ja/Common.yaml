@@ -3,7 +3,7 @@ Game:
   PowerPoint: パワー
   Money: 資金力
   Card: カード
-  Level: レベル
+  Level: フロア
   Difficulty: 難易度
   Deck: デッキ
   ExtraTurn: 追加ターン
@@ -12,9 +12,9 @@ Game:
   EndTurn: ターン終了
   ActualOrderExplain: "各場所にはカードが追加された順番で表示されます。 \n \nデッキ：ゲーム中に獲得した順番 \n山札：先頭のカードが山札の一番上\n\
     捨て札：最後尾のカードが捨て札の一番上\n \n通常、山札をこの順番で表示することはできません。"
-  EnemyTurn: エネミー
+  EnemyTurn: 相手のターン
   BattleStart: 戦闘開始
-  PlayerTurn: プレイヤー
+  PlayerTurn: あなたのターン
   ManaAmountOrder: コスト
   NextSkip: 報酬をスキップ
   NextStage: 次の章へ
@@ -81,7 +81,7 @@ UI:
   Skip: スキップ
   Divide: 、
   Take: 取得
-  Cancel: キャンセル
+  Cancel: 取り消す
   Return: 戻る
   Close: 閉じる
   CopyHint: シード値をコピーしました
@@ -196,10 +196,10 @@ Setting:
   Vsync: 垂直同期
   ScreenVibration: 画面揺れ
   Language: 言語
-  AudioMaster: 全体の音量
-  AudioBgm: BGMの音量
+  AudioMaster: 全体
+  AudioBgm: BGM
   LostFocusMute: 非アクティブ時ミュート
-  RecommendVolume: 音量のリセット
+  RecommendVolume: デフォルト
   TurboMode: 高速モード
   TurboModeDescription: 戦闘アニメーションの高速化。
   Keyword: キーワード
@@ -207,8 +207,8 @@ Setting:
   Detailed: 詳細
   TooltipSize: ツールチップサイズ
   RenderScale: 解像度スケール
-  AudioUi: UIの音量
-  AudioSfx: effectの音量
+  AudioUi: UI
+  AudioSfx: SE・弾幕
   Illustrator: イラストクレジット表記
   IllustratorDescription: カードのイラストレーターの名前の表示。
   DontShow: 非表示
@@ -399,7 +399,7 @@ Shop:
   - 慈善団体じゃないんだからね
   - 財布にゆとりがないみたいだね
   - 資金が足りないよ
-  Remove: カードを捨てる
+  Remove: カード除去
   BoughtQuotes:
   - まいどあり～
   Skip: スキップ
@@ -480,7 +480,7 @@ Chat:
   Aya2: 逆上した不審者が取材を妨害しています！
   Aya3: '{0:cs}の手に持ってるものを見てください！彼女が犯人である証拠です！'
   Terminator3: "致命的損傷を検知...\n自己修復中..."
-  Rin2: いてえ！ お姉さんは全く薄情だよ～
+  Rin2: おっと！ 容赦ないねぇ、お姉さん～
   Nitori1: これは私が精一杯努力して改装した機体よ。
   Star: おーーー！
   SunnySpell: 全ての光よここに集まれ！
@@ -562,7 +562,7 @@ Gap:
   - 疲れた～
 Reward:
   Headers:
-  - エクセレント
+  - お見事
   - 戦利品
   - 報酬
   CardHeader: カード選択
@@ -600,7 +600,7 @@ MessageDialog:
 Rarity:
   Shining: 光耀
   Uncommon: アンコモン
-  Common: 普通
+  Common: コモン
   Rare: レア
   Mythic: 秘宝
 Debut:
@@ -621,3 +621,50 @@ System:
   ReturnMainMenu: タイトルに戻る
   SystemMenu: ポーズ＆設定
   DoremyLevel: 夢の深度 {0}
+Credits:
+  UnuseArt: グラフィック(未実装)
+  Russian: ロシア語協力
+  English: 英語協力
+  Polish: ポーランド語協力
+  Korean: 韓国語協力
+  Spanish: スペイン語協力
+  Japanese: 日本語協力
+  Portuguese: ポルトガル語協力
+  Turkish: トルコ語協力
+  Vietnamese: ベトナム語協力
+  DG: ゲームプロトタイプ協力
+  NoiseClub: 効果音
+  French: フランス語協力
+  Italian: イタリア語協力
+  Alioth: Alioth Studio
+  Alice: ゲームデザイン・プログラミング
+  Yutopia: アートディレクター・エフェクト
+  Salyu: プログラミング
+  MainPartners: 重要協力者
+  DD: グラフィック
+  MW: キャラクターアニメーション
+  LuvChan: ゲームデザイン
+  FK5: プログラミング・エフェクト
+  Jiejiezi: キャライラスト・立ち絵
+  NeetRudong: シナリオ漫画・イベントグラフィック
+  SignalE: 音楽
+  Zackary: 効果音
+  Sana: キャラ立ち絵
+  Kyu: キャラ立ち絵・環境グラフィック
+  Zaochuan: 環境グラフィック
+  Anima: キャラクターアニメーション
+  Illustrator: カードイラスト
+  Thanks: スペシャルサンクス
+  Jiong: 事務サポート
+  Liya: エフェクト
+  Wuqiqi: 2Dグラフィック
+  Aeolian: エフェクト・効果音
+Lifetime:
+  TotalBp: 合計<sprite="Point" name="Point">
+  Time: プレー時間
+  Game: トリップ数
+  Win: 勝利数
+  Perfect: 完全勝利数
+  Puzzle: 難題
+  Title: 統計データ
+  HighestBp: 最高得点<sprite="Point" name="Point">

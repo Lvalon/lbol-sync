@@ -1,6 +1,4 @@
-using System.Collections.Generic;
 using JetBrains.Annotations;
-using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Cards;
@@ -10,14 +8,20 @@ namespace LBoL.EntityLib.Cards.Character.Cirno;
 [UsedImplicitly]
 public sealed class FruitShake : Card
 {
-	public override bool Triggered => Battle?.PlayerSummonAFriendThisTurn ?? false;
+	public override bool Triggered => FreeCost;
 
-	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
+	public override bool FreeCost => Battle?.PlayerSummonAFriendThisTurn ?? false;
+
+	protected override void OnEnterBattle(BattleController battle)
 	{
-		yield return AttackAction(selector);
-		if (!Battle.BattleShouldEnd && PlayInTriggered)
+		HandleBattleEvent(Battle.Player.TurnStarted, OnPlayerTurnStarted);
+	}
+
+	private void OnPlayerTurnStarted(UnitEventArgs args)
+	{
+		if (Zone == CardZone.Hand)
 		{
-			yield return AttackAction(Battle.AllAliveEnemies);
+			NotifyChanged();
 		}
 	}
 }

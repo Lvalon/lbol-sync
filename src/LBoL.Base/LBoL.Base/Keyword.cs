@@ -68,6 +68,8 @@ public enum Keyword : ulong
 	[Keyword(AutoAppend = false)]
 	CopyHint = 0x200000000000uL,
 	[Keyword(AutoAppend = false)]
+	Battlefield = 0x400000000000uL,
+	[Keyword(AutoAppend = false)]
 	FriendCard = 0x1000000000000uL,
 	[Keyword(AutoAppend = false)]
 	Friend = 0x2000000000000uL,

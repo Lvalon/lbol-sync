@@ -37,7 +37,7 @@ MarisaB:
   FlavorText: Contiene una gran cantidad de conocimiento Oscuro♂.
   Description: "Agrega {BaseMana} al maná base. Cartas exclusivas de |Marisa| se agregan\
     \ al grupo de cartas.\nAl comienzo del primer turno de {PlayerName} en cada combate,\
-    \ agrega un |Oculto| a la mano."
+    \ agrega un |Ocultismo| a la mano."
 MarisaR:
   Name: Mini-Hakkero
   FlavorText: En él están impresos el Bagua Primordial.
@@ -87,7 +87,7 @@ HuoshuPiyi:
   FlavorText: 「Escudo Salamandra」
 YanZianbei:
   Name: Concha de Cauri de Golondrina
-  Description: Al comienzo del turno de {PlayerName}, cura {Value1} de vida.
+  Description: Al comienzo de cada turno de {PlayerName}, cura {Value1} de vida.
   FlavorText: 「Fuente de Vida Infinita」
 PenglaiYuzhi:
   Name: Rama Enjoyada de Hourai
@@ -181,7 +181,7 @@ GuizuJiubei:
   FlavorText: Se parece más a un cuenco grande.
 AizheHongshi:
   Name: Piedra Roja de Aja
-  Description: "Agrega {BaseMana} al maná base.\nAl comienzo del turno de {PlayerName},\
+  Description: "Agrega {BaseMana} al maná base.\nAl comienzo de cada turno de {PlayerName},\
     \ gana {Value1} de |Poder| y agrega {Value2} |Luz Solar Refractada{Value2:plural\
     \ one='' other='s'}| a la pila de descarte."
   FlavorText: Se puede usar para derretir la Escama de Hielo.
@@ -237,24 +237,24 @@ KongbaiKapai:
     \ todos los colores a la recompensas de cartas."
 HuiyeBaoxiang:
   Name: Cofre del Tesoro de Kaguya
-  Description: "Al comienzo del turno de {PlayerName}, gana 1 maná aleatorio.\nCuando\
-    \ se adquiere, gana {Value1} |Exhibiciones| aleatorias.\nLuego, se agregara un\
-    \ |Orden de desalojo| a la biblioteca."
+  Description: "Al comienzo de cada turno de {PlayerName}, gana 1 maná aleatorio.\n\
+    Cuando se adquiere, gana {Value1} |Exhibiciones| aleatorias.\nLuego, se agregara\
+    \ un |Orden de desalojo| a la biblioteca."
   FlavorText: Cuando abres el cofre del tesoro, hay tres brocados adentro.
 QipaiYouhua:
   Name: Pintura al Óleo Imponente
   FlavorText: "Resuelve el acertijo de la pintura y heredarás todo las propiedades\
     \ de Kaguya.\nSólo después de su muerte, por supuesto."
-  Description: "Al comienzo del turno de {PlayerName}, gana 1 maná aleatorio.\nCuando\
-    \ se adquiere, gana {Value2} {Value2:plural one='carta aleatoria' other='cartas\
+  Description: "Al comienzo de cada turno de {PlayerName}, gana 1 maná aleatorio.\n\
+    Cuando se adquiere, gana {Value2} {Value2:plural one='carta aleatoria' other='cartas\
     \ aleatorias'} para la biblioteca y la vida máxima de {PlayerName} aumenta en\
     \ {Value3}."
 YizangnuoWuzhi:
   Name: Objeto Izanagi
   FlavorText: Una materia prima misteriosa que se puede usar para crear varias armas
     divinas, cuyo origen es la Cueva del Dragón Arcoíris.
-  Description: "Al comienzo del turno de {PlayerName}, gana 1 maná aleatorio.\nLos\
-    \ combates élite recompensan con una |Exhibición| adicional."
+  Description: "Al comienzo de cada turno de {PlayerName}, gana 1 maná aleatorio.\n\
+    Los combates élite recompensan con una |Exhibición| adicional."
 LouguanJian:
   Name: Roukanken
   Description: Después de que {PlayerName} inflija daño por un ataque, aplica {Value1}
@@ -359,7 +359,8 @@ ShanshuoBishou:
   FlavorText: 'Precio original: 2150<sprite="Point" name="Gold">.'
 Yueshan:
   Name: Abanico Lunar
-  Description: Al comienzo del turno de {PlayerName}, solo pierde la mitad del |Bloqueo|.
+  Description: Al comienzo de cada turno de {PlayerName}, solo pierde la mitad del
+    |Bloqueo|.
   FlavorText: Me han dicho que se usó anteriormente en batallas.
 ZhangchibangQiu:
   Description: Cuando se adquiere, gana {Value1} <sprite="Point" name="Gold">.
@@ -372,8 +373,8 @@ YueYuyi:
   FlavorText: No es muy útil cuando se lucha contra jefes.
 FeixiangJian:
   Name: Espada de Hisou
-  Description: Al comienzo del turno de {PlayerName}, inflige {Value1} de daño a cada
-    enemigo.
+  Description: Al comienzo de cada turno de {PlayerName}, inflige {Value1} de daño
+    a cada enemigo.
   FlavorText: En mi última partida, fue una escopeta.
 YuekuangQiang:
   Description: Cada vez que se descarta una carta, inflige {Value1} de daño a un enemigo
@@ -399,8 +400,8 @@ Yaoshi:
   Name: Piedra Angular
 Mengriji:
   Name: Diario de los Sueños
-  Description: Al comienzo del turno de {PlayerName}, si no se jugaron cartas de defensa
-    en el último turno, gana {Mana}.
+  Description: Al comienzo de cada turno de {PlayerName}, si no se jugaron cartas
+    de defensa en el último turno, gana {Mana}.
   FlavorText: '"El contenido interior debe verse en compañía de los padres."'
 Heilianhua:
   Name: Loto Negro
@@ -439,7 +440,7 @@ Pingguo:
   FlavorText: El lugar de producción es el jardín de frutas de la Mansión Scarlet
     Devil.
 PortalGun:
-  Name: Pistola de Portal
+  Name: Pistola de Portales
   Description: Los precios de la tienda de Takane son {Value1}% más baratos. La tienda
     de Takane ya no se queda sin objetos para comprar.
   FlavorText: 'La ciencia de portales te ayuda a viajar libremente entre la Tierra
@@ -501,8 +502,8 @@ Fengrenji:
   FlavorText: El pedal proporciona la energía.
 SongjingMuyu:
   Name: Pescado de Madera
-  Description: Al comienzo de cada combate de Jefe, {PlayerName} se cura tanta vida
-    igual al número de cartas que tiene en la biblioteca.
+  Description: Al comienzo de cada combate contra un Jefe, {PlayerName} se cura tanta
+    vida igual al número de cartas que tiene en la biblioteca.
   FlavorText: Usa esto para recitar encantamientos al enemigo, infligiendo daño mágico.
 Saiqianxiang:
   Name: Caja de Donación
@@ -597,14 +598,14 @@ TiangouYuyi:
     que nadie es por esto.
 ShenmiPifeng:
   Name: Capa Secreta
-  Description: Al final del turno de {PlayerName}, gana {Value1} de |Bloqueo| por
-    cada carta en la mano.
+  Description: Al final de cada turno de {PlayerName}, gana {Value1} de |Bloqueo|
+    por cada carta en la mano.
   FlavorText: En el interior, está bordado con Runas.
 Tuanzi:
   FlavorText: Los postres especiales de Suzumiya son populares entre los cazadores
     de la aldea humana por su alto contenido en calorías.
   Name: Dango
-  Description: Al final de cada combate, {PlayerName} cura {Value1} de vida y {Value2}
+  Description: Al final del combate, {PlayerName} cura {Value1} de vida y {Value2}
     <sprite="Point" name="Power">.
 JingzhiChaju:
   Name: Juego de Té Exquisito
@@ -669,7 +670,8 @@ Guangjian:
     {Value1} |Marcado| al objetivo o objetivos.
 LuoboMoxing:
   Name: Modelo de Robot
-  Description: Al comienzo de cada combate Elite y Boss, gana {Value1} de |Poder|.
+  Description: Al comienzo de cada combate contra un Elite o Jefe, gana {Value1} de
+    |Poder|.
   FlavorText: '"Creo que a la miko del santuario de la montaña realmente le gustaría
     esto."'
 Moping:
@@ -686,7 +688,7 @@ JingboliJing:
   FlavorText: Puedes ver adentro cómo estará el clima de mañana.
 Headphone:
   Name: Auriculares de Alta Fidelidad
-  Description: Realizar todos los efectos de |Sinergia| de las cartas una vez adicional.
+  Description: Realiza todos los efectos de las cartas |Sinergia| una vez adicional.
   FlavorText: '"Inmersión de baja frecuencia, transparencia de alta frecuencia."'
 ZhinengYinxiang:
   Name: Altavoz Inteligente
@@ -704,12 +706,12 @@ WaijieYanjing:
     en Gensokyo debido a la poca popularidad.
 WaijieYouxiji:
   Name: Consola de Videojuego del Mundo Exterior
-  Description: Al final de cada combate, gana {Value1} <sprite="Point" name="Power">.
+  Description: Al final del combate, gana {Value1} <sprite="Point" name="Power">.
   FlavorText: La última consola de Nentendo, el juego más vendido de el, siempre se
     ha utilizado como ejemplo de "Metaverso".
 WaijieYanshuang:
   Name: Crema para los Ojos del Mundo Exterior
-  Description: Al final de cada combate, curas {Value1} de vida.
+  Description: Al final del combate, te curas {Value1} de vida.
   FlavorText: 'Tiene un eslogan publicitario: "Lucha contra el envejecimiento por
     una apariencia más juvenil."'
 JingjieGanzhiyi:
@@ -725,7 +727,7 @@ SadinYuebing:
 IdolTshirt:
   FlavorText: Usando esto, recibiste miradas de reojo de las personas a tu alrededor
     y te endurece.
-  Description: Al comienzo de cada combate, {PlayerName} gana {Value1} de vida máxima,
+  Description: Al comienzo del combate, {PlayerName} gana {Value1} de vida máxima,
     luego gana {Value2} de |Marcado|.
   Name: Camiseta de ídolo
 Dianshiji:
@@ -816,8 +818,8 @@ BoliHufu:
     como ocurre en otros juegos.
 Duandai:
   Name: Listón
-  Description: Durante el combate de Jefes o Elites, al comienzo del turno de {PlayerName},
-    gana {Mana}.
+  Description: Durante el combate de Jefes o Elites, al comienzo de cada turno de
+    {PlayerName}, gana {Mana}.
   FlavorText: '"Escuché que quitarlo liberaría un poder demoníaco sellado. Eso es
     una tontería. Estoy muy vivo."'
 JingQiXi:
@@ -850,5 +852,11 @@ YichuiPiao:
 AliceW:
   FlavorText: (Trabajo en progreso)
   Name: Muñeca Shanghai
+  Description: "Agrega {BaseMana} al maná base. Cartas exclusivas de |Alice| se agregan\
+    \ al grupo de cartas.\nAl comienzo del primer turno de cada combate, coloca una\
+    \ |e:Muñeca Shanghai|."
 AliceB:
   FlavorText: (Trabajo en progreso)
+  Name: Detonadora
+  Description: "Agrega {BaseMana} al maná base. Cartas exclusivas de |Alice| se agregan\
+    \ al grupo de cartas.\n|Evacuar| una |e:Muñeca Hourai| Inflige el doble de daño."

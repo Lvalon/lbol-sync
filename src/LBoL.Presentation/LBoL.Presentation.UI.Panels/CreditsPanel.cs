@@ -1,5 +1,9 @@
+using System;
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using DG.Tweening;
+using LBoL.ConfigData;
 using LBoL.Core;
 using TMPro;
 using UnityEngine;
@@ -33,12 +37,51 @@ public class CreditsPanel : UiPanel, IInputActionHandler
 	[SerializeField]
 	private float totalLength;
 
+	[SerializeField]
+	private RectTransform illuLayout;
+
+	[SerializeField]
+	private TextMeshProUGUI illuName;
+
 	private Sequence _mainSequence;
 
 	private Coroutine _closer;
 
 	private void Awake()
 	{
+		IEnumerable<(Type cardType, CardConfig config)> enumerable = from c in Library.EnumerateCardTypes()
+			where c.config.DebugLevel == 0
+			select c;
+		List<string> list = enumerable.Select(((Type cardType, CardConfig config) c) => c.config.Illustrator).ToList();
+		foreach (var item in enumerable)
+		{
+			if (item.config.SubIllustrator == null)
+			{
+				continue;
+			}
+			foreach (string item2 in item.config.SubIllustrator)
+			{
+				list.Add(item2);
+			}
+		}
+		List<string> list2 = (from x in list
+			group x by x into x
+			orderby x.Count() descending
+			select x.Key).ToList();
+		bool flag = false;
+		foreach (string item3 in list2)
+		{
+			if (item3 != null && !item3.EndsWith("(草稿)") && item3 != "乌鸦" && item3 != "射命丸文" && item3 != "AliothStudio")
+			{
+				if (flag)
+				{
+					UnityEngine.Object.Instantiate(illuName, illuLayout).text = item3;
+					continue;
+				}
+				illuName.text = item3;
+				flag = true;
+			}
+		}
 		returnButton.onClick.AddListener(Hide);
 	}
 

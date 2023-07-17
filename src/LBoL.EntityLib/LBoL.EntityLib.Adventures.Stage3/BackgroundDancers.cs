@@ -91,7 +91,7 @@ public sealed class BackgroundDancers : Adventure
 		toolCards = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.EliteCard, OwnerWeightTable.Valid, CardTypeWeightTable.OnlyTool), 2);
 		Storage.SetValue("$reward2Rare", toolCards[0].Id);
 		Storage.SetValue("$reward2Rare2", toolCards[1].Id);
-		exhibitReward = Stage.GetEliteEnemyExhibit();
+		exhibitReward = Stage.GetSpecialAdventureExhibit();
 		Storage.SetValue("$IsSentinel", exhibitReward.Config.IsSentinel);
 		Storage.SetValue("$reward5Exhibit", exhibitReward.Config.Id);
 		abilityCard = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(CardTypeWeightTable.OnlyAbility), 1);
@@ -171,7 +171,7 @@ public sealed class BackgroundDancers : Adventure
 		}
 		if (selected == 4)
 		{
-			exhibitReward = Stage.GetEliteEnemyExhibit();
+			exhibitReward = Stage.GetSpecialAdventureExhibit();
 			Storage.SetValue("$IsSentinel", exhibitReward.Config.IsSentinel);
 			Storage.SetValue("$reward5Exhibit", exhibitReward.Config.Id);
 		}
@@ -219,47 +219,65 @@ public sealed class BackgroundDancers : Adventure
 	private void ForMoney()
 	{
 		GameRun.Damage(_1Out10Hp, DamageType.HpLose, isSelf: true, triggerVisual: true, this);
-		GameRun.GainMoney(_money, triggerVisual: true, new VisualSourceData
+		if (GameRun.Status != GameRunStatus.Failure)
 		{
-			SourceType = VisualSourceType.Vn
-		});
+			GameRun.GainMoney(_money, triggerVisual: true, new VisualSourceData
+			{
+				SourceType = VisualSourceType.Vn
+			});
+		}
 	}
 
 	private void ForTechnique()
 	{
 		GameRun.Damage(_2Out10Hp, DamageType.HpLose, isSelf: true, triggerVisual: true, this);
-		GameRun.AddDeckCards(toolCards);
+		if (GameRun.Status != GameRunStatus.Failure)
+		{
+			GameRun.AddDeckCards(toolCards);
+		}
 	}
 
 	private void ForStrength()
 	{
 		GameRun.Damage(_1Out10Hp, DamageType.HpLose, isSelf: true, triggerVisual: true, this);
-		GameRun.GainMaxHp(_maxHp);
+		if (GameRun.Status != GameRunStatus.Failure)
+		{
+			GameRun.GainMaxHp(_maxHp);
+		}
 	}
 
 	private void ForPower()
 	{
 		GameRun.Damage(_1Out10Hp, DamageType.HpLose, isSelf: true, triggerVisual: true, this);
-		GameRun.GainPower(_power);
+		if (GameRun.Status != GameRunStatus.Failure)
+		{
+			GameRun.GainPower(_power);
+		}
 	}
 
 	private IEnumerator ForExhibit()
 	{
 		GameRun.Damage(_2Out10Hp, DamageType.HpLose, isSelf: true, triggerVisual: true, this);
-		yield return GameRun.GainExhibitRunner(exhibitReward, triggerVisual: true, new VisualSourceData
+		if (GameRun.Status != GameRunStatus.Failure)
 		{
-			SourceType = VisualSourceType.Vn,
-			Index = 1
-		});
-		if (exhibitReward is Cookie && GameRun.IsAutoSeed && GameRun.JadeBox.Empty())
-		{
-			GameRun.AchievementHandler.UnlockAchievement(AchievementKey.CookieInBackdoor);
+			yield return GameRun.GainExhibitRunner(exhibitReward, triggerVisual: true, new VisualSourceData
+			{
+				SourceType = VisualSourceType.Vn,
+				Index = 1
+			});
+			if (exhibitReward is Cookie && GameRun.IsAutoSeed && GameRun.JadeBox.Empty())
+			{
+				GameRun.AchievementHandler.UnlockAchievement(AchievementKey.CookieInBackdoor);
+			}
 		}
 	}
 
 	private void ForAbility()
 	{
 		GameRun.Damage(_1Out10Hp, DamageType.HpLose, isSelf: true, triggerVisual: true, this);
-		GameRun.AddDeckCards(abilityCard);
+		if (GameRun.Status != GameRunStatus.Failure)
+		{
+			GameRun.AddDeckCards(abilityCard);
+		}
 	}
 }

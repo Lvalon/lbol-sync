@@ -18,16 +18,20 @@ public sealed class YouxiangMoonSe : StatusEffect
 
 	private IEnumerable<BattleAction> OnOwnerTurnStarted(UnitEventArgs args)
 	{
-		if (Battle.BattleShouldEnd)
+		if (!Battle.BattleShouldEnd)
 		{
-			yield break;
+			yield return TakeEffect();
 		}
+	}
+
+	public BattleAction TakeEffect()
+	{
 		NotifyActivating();
 		List<SummerFlower> list = Library.CreateCards<SummerFlower>(Level).ToList();
 		foreach (SummerFlower item in list)
 		{
 			item.IsEthereal = true;
 		}
-		yield return new AddCardsToHandAction(list);
+		return new AddCardsToHandAction(list);
 	}
 }

@@ -6,6 +6,8 @@ public static class HintKeys
 
 	public const string AbilityCard = "AbilityCard";
 
+	public const string FriendCard = "FriendCard";
+
 	public const string ToolCard = "ToolCard";
 
 	public const string Exhibit = "Exhibit";

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using LBoL.Base;
 using LBoL.Core;
+using LBoL.Presentation.UI;
 using TMPro;
 using UnityEngine;
 
@@ -81,6 +82,10 @@ public class LocalizedText : MonoBehaviour
 
 	private float _originSpacing;
 
+	private TMP_FontAsset _originFont;
+
+	private Material _originFontMat;
+
 	private float GetResize(Locale locale)
 	{
 		if (resizeTable.TryGetValue(locale, out var value))
@@ -116,6 +121,8 @@ public class LocalizedText : MonoBehaviour
 		_textComponent = GetComponent<TextMeshProUGUI>();
 		_originSize = _textComponent.fontSize;
 		_originSpacing = _textComponent.characterSpacing;
+		_originFont = _textComponent.font;
+		_originFontMat = _textComponent.fontSharedMaterial;
 	}
 
 	private void OnEnable()
@@ -144,6 +151,24 @@ public class LocalizedText : MonoBehaviour
 		else
 		{
 			_textComponent.characterSpacing = _originSpacing;
+		}
+		if (currentLocale == Locale.Ja)
+		{
+			UiManager.LocaleFontReplacePair[] localeFontReplaceTable = UiManager.Instance.localeFontReplaceTable;
+			foreach (UiManager.LocaleFontReplacePair localeFontReplacePair in localeFontReplaceTable)
+			{
+				if (localeFontReplacePair.locale == currentLocale && localeFontReplacePair.originFont == _originFont && localeFontReplacePair.originMaterial.name == _originFontMat.name.Replace(" (Instance)", ""))
+				{
+					_textComponent.font = localeFontReplacePair.replaceFont;
+					_textComponent.fontSharedMaterial = localeFontReplacePair.replaceMaterial;
+					break;
+				}
+			}
+		}
+		else
+		{
+			_textComponent.font = _originFont;
+			_textComponent.fontSharedMaterial = _originFontMat;
 		}
 	}
 }

@@ -22,7 +22,10 @@ public class ExhibitWidget : MonoBehaviour
 	private TextMeshProUGUI counter;
 
 	[SerializeField]
-	private AssociationList<Rarity, ParticleSystem> obtainedParticle;
+	private RectTransform effectRoot;
+
+	[SerializeField]
+	private AssociationList<Rarity, GameObject> effectTemplates;
 
 	[SerializeField]
 	private ExhibitActivating activatingParticle;
@@ -179,21 +182,11 @@ public class ExhibitWidget : MonoBehaviour
 
 	public void ShowObtained(bool instant = false)
 	{
-		if (!obtainedParticle.TryGetValue(_exhibit.Config.Rarity, out var value))
+		if (effectTemplates.TryGetValue(_exhibit.Config.Rarity, out var value))
 		{
-			return;
+			GameObject gameObject = Object.Instantiate(value, effectRoot);
+			gameObject.GetComponentInChildren<ParticleSystem>().Play();
+			Object.Destroy(gameObject, 2f);
 		}
-		if (!instant)
-		{
-			value.Play();
-			return;
-		}
-		float t = 0.6f;
-		if (_exhibit.Config.Rarity >= Rarity.Shining)
-		{
-			t = 1f;
-		}
-		value.Simulate(t, withChildren: true, restart: true);
-		value.Play();
 	}
 }

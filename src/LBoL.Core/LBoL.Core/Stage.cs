@@ -75,15 +75,15 @@ public abstract class Stage : GameEntity
 
 	public HashSet<string> ExtraFlags { get; internal set; } = new HashSet<string>();
 
-	protected ExhibitWeightTable ShopExhibitWeightTable { get; set; } = new ExhibitWeightTable(new RarityWeightTable(1f, 1f, 1f, 0f), new AppearanceWeightTable(1f, 1f, 0f, 0f));
+	protected ExhibitWeightTable ShopExhibitWeightTable { get; set; } = new ExhibitWeightTable(new RarityWeightTable(0.5f, 0.33f, 0.17f, 0f), new AppearanceWeightTable(1f, 2f, 0f, 0f));
 
-	protected ExhibitWeightTable ShopExhibitWeightTableShopOnly { get; set; } = AppearanceWeightTable.OnlyShopOnly;
+	protected ExhibitWeightTable ShopExhibitWeightTableShopOnly { get; set; } = new ExhibitWeightTable(new RarityWeightTable(0.5f, 0.33f, 0.17f, 0f), AppearanceWeightTable.OnlyShopOnly);
 
-	protected ExhibitWeightTable EliteEnemyExhibitWeightTable { get; set; } = new AppearanceWeightTable(1f, 0f, 1f, 0f);
+	protected ExhibitWeightTable EliteEnemyExhibitWeightTable { get; set; } = new ExhibitWeightTable(new RarityWeightTable(0.5f, 0.33f, 0.17f, 0f), new AppearanceWeightTable(1f, 0f, 1f, 0f));
 
-	protected ExhibitWeightTable SupplyExhibitWeightTable { get; set; } = ExhibitWeightTable.AllOnes;
+	protected ExhibitWeightTable SupplyExhibitWeightTable { get; set; } = new ExhibitWeightTable(new RarityWeightTable(0.3f, 0.5f, 0.2f, 0f), new AppearanceWeightTable(1f, 0f, 1f, 0f));
 
-	protected CardWeightTable DrinkTeaAdditionalCardWeight { get; set; } = CardWeightTable.WithoutTool;
+	protected CardWeightTable DrinkTeaAdditionalCardWeight { get; set; } = new CardWeightTable(RarityWeightTable.EnemyCard, OwnerWeightTable.Hierarchy, CardTypeWeightTable.CanBeLoot);
 
 	public float CardUpgradedChance { get; protected set; }
 
@@ -119,7 +119,7 @@ public abstract class Stage : GameEntity
 
 	protected CardWeightTable ShopNormalAblWeight { get; set; } = CardWeightTable.ShopAbl;
 
-	protected CardWeightTable ShopNormalFriWeight { get; set; } = CardWeightTable.ShopFri;
+	protected CardWeightTable ShopSkillAndFriendWeight { get; set; } = CardWeightTable.ShopSkillAndFriend;
 
 	protected CardWeightTable ShopToolCardWeight { get; set; } = CardWeightTable.OnlyTool;
 
@@ -268,17 +268,9 @@ public abstract class Stage : GameEntity
 		List<Card> list = new List<Card>();
 		list.AddRange(GameRun.GetShopCards(2, ShopNormalAtkWeight));
 		list.AddRange(GameRun.GetShopCards(2, ShopNormalDefWeight));
-		list.AddRange(GameRun.GetShopCards(2, ShopNormalSklWeight));
-		int num = GameRun.CountValidShopCards(ShopNormalFriWeight);
-		if (GameRun.CardRng.NextFloat(0f, 1f) < 0.4f * (float)num)
-		{
-			list.AddRange(GameRun.GetShopCards(1, ShopNormalAblWeight));
-			list.AddRange(GameRun.GetShopCards(1, ShopNormalFriWeight));
-		}
-		else
-		{
-			list.AddRange(GameRun.GetShopCards(2, ShopNormalAblWeight));
-		}
+		list.AddRange(GameRun.GetShopCards(1, ShopNormalSklWeight));
+		list.AddRange(GameRun.GetShopCards(1, ShopSkillAndFriendWeight));
+		list.AddRange(GameRun.GetShopCards(2, ShopNormalAblWeight));
 		return list.ToArray();
 	}
 
@@ -293,9 +285,9 @@ public abstract class Stage : GameEntity
 		{
 			CardType.Attack => GameRun.GetShopCards(1, ShopNormalAtkWeight, nowCardIds)[0], 
 			CardType.Defense => GameRun.GetShopCards(1, ShopNormalDefWeight, nowCardIds)[0], 
-			CardType.Skill => GameRun.GetShopCards(1, ShopNormalSklWeight, nowCardIds)[0], 
+			CardType.Skill => GameRun.GetShopCards(1, ShopSkillAndFriendWeight, nowCardIds)[0], 
 			CardType.Ability => GameRun.GetShopCards(1, ShopNormalAblWeight, nowCardIds)[0], 
-			CardType.Friend => GameRun.GetShopCards(1, ShopNormalFriWeight, nowCardIds)[0], 
+			CardType.Friend => GameRun.GetShopCards(1, ShopSkillAndFriendWeight, nowCardIds)[0], 
 			CardType.Tool => GameRun.GetShopCards(1, ShopToolCardWeight, nowCardIds)[0], 
 			_ => throw new InvalidOperationException($"Bought a card:{justBought.DebugName} with wrong card type:{justBought.CardType}."), 
 		};
@@ -314,6 +306,11 @@ public abstract class Stage : GameEntity
 	public virtual Exhibit GetSupplyExhibit()
 	{
 		return GameRun.RollNormalExhibit(GameRun.ExhibitRng, SupplyExhibitWeightTable, GetSentinelExhibit);
+	}
+
+	public Exhibit GetSpecialAdventureExhibit()
+	{
+		return GameRun.RollNormalExhibit(GameRun.ExhibitRng, new ExhibitWeightTable(new RarityWeightTable(0.5f, 0.33f, 0.17f, 0f), new AppearanceWeightTable(1f, 1f, 1f, 0f)), GetSentinelExhibit);
 	}
 
 	public virtual Exhibit GetNeutralShiningExhibit()

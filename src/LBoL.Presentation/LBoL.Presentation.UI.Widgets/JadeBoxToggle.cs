@@ -22,18 +22,36 @@ public class JadeBoxToggle : MonoBehaviour
 	[SerializeField]
 	public Image bg;
 
+	private JadeBox _jadeBox;
+
 	public bool IsOn => toggle.isOn;
 
 	public Toggle Toggle => toggle;
 
-	public void SetJadeBox(JadeBox jadeBox)
+	public JadeBox JadeBox
 	{
-		if (jadeBox == null)
+		get
+		{
+			return _jadeBox;
+		}
+		set
+		{
+			if (_jadeBox != value)
+			{
+				_jadeBox = value;
+				Refresh();
+			}
+		}
+	}
+
+	public void Refresh()
+	{
+		if (_jadeBox == null)
 		{
 			gameObject.SetActive(value: false);
 			return;
 		}
-		title.text = jadeBox.Name;
-		description.text = jadeBox.Description;
+		title.text = _jadeBox.Name;
+		description.text = _jadeBox.Description;
 	}
 }

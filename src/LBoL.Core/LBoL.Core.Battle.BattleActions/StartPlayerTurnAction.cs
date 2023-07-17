@@ -88,8 +88,8 @@ public sealed class StartPlayerTurnAction : SimpleAction
 				});
 			}
 		}
-		yield return CreateEventPhase("TurnStarted", Args, Battle.Player.TurnStarted);
 		Battle.PlayerSummonAFriendThisTurn = false;
+		yield return CreateEventPhase("TurnStarted", Args, Battle.Player.TurnStarted);
 		yield return CreatePhase("InTurn", () =>
 		{
 			Battle.Player.IsInTurn = true;

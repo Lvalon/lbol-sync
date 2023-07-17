@@ -158,6 +158,9 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 	[SerializeField]
 	private List<TextMeshProUGUI> difficultyText;
 
+	[SerializeField]
+	private GameObject difficultyHint;
+
 	[Header("资源")]
 	[SerializeField]
 	private AssociationList<string, Sprite> standPicList;
@@ -631,6 +634,12 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		}
 		SelectPlayer(0, instant: true);
 		randomResultSwitch.IsOn = GameMaster.DefaultShowRandomResult;
+		GameDifficulty? gameDifficulty = null;
+		if (Singleton<GameMaster>.Instance.CurrentProfile != null)
+		{
+			gameDifficulty = Singleton<GameMaster>.Instance.CurrentProfile.HighestSuccessDifficulty;
+		}
+		difficultyHint.SetActive(!gameDifficulty.HasValue);
 	}
 
 	protected override void OnHiding()
@@ -646,6 +655,7 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		{
 			difficultyText[i].text = ("Tooltip.Difficulty" + Difficulties[i].ToString() + ".Description").Localize();
 		}
+		JadeBoxLocalize();
 	}
 
 	void IInputActionHandler.OnConfirm()
@@ -1139,12 +1149,13 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		{
 			JadeBoxToggle toggle = UnityEngine.Object.Instantiate(jadeBoxTemplate, jadeBoxContent);
 			JadeBox jadeBox = LBoL.Core.Library.CreateJadeBox(item.Id);
-			toggle.SetJadeBox(jadeBox);
+			toggle.JadeBox = jadeBox;
 			toggle.gameObject.SetActive(value: true);
 			_jadeBoxToggles.Add(jadeBox, toggle);
 			List<string> labels = item.Group.ToList();
 			toggle.Toggle.onValueChanged.AddListener((bool isOn) =>
 			{
+				AudioManager.Button((!isOn) ? 1 : 0);
 				if (isOn)
 				{
 					foreach (string group in labels)
@@ -1164,6 +1175,14 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		SetNoClearHint();
 	}
 
+	private void JadeBoxLocalize()
+	{
+		foreach (JadeBoxToggle value in _jadeBoxToggles.Values)
+		{
+			value.Refresh();
+		}
+	}
+
 	private void SetJadeBoxStatus()
 	{
 		bool flag = Singleton<GameMaster>.Instance.CurrentProfileLevel >= 10;
@@ -1181,11 +1200,6 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 			jadeBoxCanvasGroup.interactable = true;
 		})
 			.SetUpdate(isIndependentUpdate: true);
-		RefreshJadeBoxIcon();
-	}
-
-	public void OnJadeBoxCLicked()
-	{
 		RefreshJadeBoxIcon();
 	}
 

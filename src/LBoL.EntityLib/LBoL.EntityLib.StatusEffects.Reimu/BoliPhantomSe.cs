@@ -30,6 +30,7 @@ public sealed class BoliPhantomSe : StatusEffect
 			for (int i = 0; i < Level; i++)
 			{
 				Fengmozhen fengmozhen = Library.CreateCard<Fengmozhen>();
+				fengmozhen.IsPhantom = true;
 				fengmozhen.SetTurnCost(Mana);
 				list.Add(fengmozhen);
 			}

@@ -19,6 +19,8 @@ public sealed class CardTypeWeightTable
 
 	public static readonly CardTypeWeightTable OnlyFriend = new CardTypeWeightTable(0f, 0f, 0f, 0f, 1f, 0f, 0f, 0f);
 
+	public static readonly CardTypeWeightTable ShopSkillAndFriend = new CardTypeWeightTable(0f, 0f, 1f, 0f, 5f, 0f, 0f, 0f);
+
 	public static readonly CardTypeWeightTable OnlyTool = new CardTypeWeightTable(0f, 0f, 0f, 0f, 0f, 0f, 0f, 1f);
 
 	public float Attack { get; }

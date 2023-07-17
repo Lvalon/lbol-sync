@@ -1232,11 +1232,6 @@ public sealed class GameRunController
 		return array;
 	}
 
-	internal int CountValidShopCards(CardWeightTable weightTable)
-	{
-		return CreateValidCardsPool(weightTable, BaseMana, RewardAndShopCardColorLimitFlag == 0, applyFactors: false).Count();
-	}
-
 	public Card[] RollCards(RandomGen rng, CardWeightTable weightTable, int count, ManaGroup? manaLimit, bool colorLimit, bool applyFactors = false, bool ensureCount = false, [MaybeNull] Predicate<CardConfig> filter = null)
 	{
 		Card[] array = CreateValidCardsPool(weightTable, manaLimit, colorLimit, applyFactors, filter).SampleMany(rng, count, ensureCount).Select(Library.CreateCard).ToArray();
@@ -1268,7 +1263,7 @@ public sealed class GameRunController
 				deck.Add(item.Id);
 			}
 		}
-		return RollCard(rng, weightTable, applyFactors, (CardConfig config) => !deck.Contains(config.Id) && filter != null && filter(config)) ?? RollCard(rng, weightTable, applyFactors, filter);
+		return RollCard(rng, weightTable, applyFactors, (CardConfig config) => (filter == null || filter(config)) && !deck.Contains(config.Id)) ?? RollCard(rng, weightTable, applyFactors, filter);
 	}
 
 	public Card[] RollCardsWithoutManaLimit(RandomGen rng, CardWeightTable weightTable, int count, bool applyFactors = false, [MaybeNull] Predicate<CardConfig> filter = null)

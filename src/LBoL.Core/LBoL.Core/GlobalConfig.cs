@@ -73,7 +73,7 @@ public static class GlobalConfig
 
 	public const int ShopExhibitCount = 3;
 
-	public const float ShopHasFriendFactor = 0.4f;
+	public const int FriendWeight = 5;
 
 	public const int ShopRemoveCardPrice = 50;
 
