@@ -15,6 +15,8 @@ namespace LBoL.EntityLib.Cards.Character.Sakuya;
 [UsedImplicitly]
 public sealed class KnifeAim : Card
 {
+	public override bool DiscardCard => true;
+
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return AttackAction(selector);

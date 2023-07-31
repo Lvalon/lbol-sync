@@ -22,5 +22,6 @@ public sealed class Lijian : Card
 	{
 		EnemyUnit enemy = selector.GetEnemy(Battle);
 		yield return new DamageAction(Battle.Player, enemy, Damage, GunName);
+		yield return new DrawManyCardAction(Value1);
 	}
 }

@@ -149,7 +149,7 @@ public class GapOptionsPanel : UiPanel<GapStation>
 				DrinkTea(option);
 				break;
 			case GapOptionType.UpgradeCard:
-				UpgradeCard();
+				UpgradeCard(option);
 				break;
 			case GapOptionType.FindExhibit:
 				FindExhibit();
@@ -180,12 +180,12 @@ public class GapOptionsPanel : UiPanel<GapStation>
 		SelectedAndHide();
 	}
 
-	private void UpgradeCard()
+	private void UpgradeCard(GapOption option)
 	{
-		StartCoroutine(UpgradeCardRunner());
+		StartCoroutine(UpgradeCardRunner((UpgradeCard)option));
 	}
 
-	private IEnumerator UpgradeCardRunner()
+	private IEnumerator UpgradeCardRunner(UpgradeCard upgradeCard)
 	{
 		ShowCardsPanel upgradeCardPanel = UiManager.GetPanel<ShowCardsPanel>();
 		ShowCardsPayload payload = new ShowCardsPayload
@@ -194,13 +194,21 @@ public class GapOptionsPanel : UiPanel<GapStation>
 			Description = "Cards.UpgradeTips".Localize(),
 			Cards = GapStation.GameRun.BaseDeck.Where((Card card) => card.CanUpgrade).ToList(),
 			CanCancel = true,
-			ShowType = ShowCardsType.Upgrade
+			ShowType = ShowCardsType.Upgrade,
+			Price = upgradeCard.Price,
+			Money = GameRun.Money,
+			PayCards = GapStation.GameRun.BaseDeck.Where((Card card) => card.CanUpgrade && !card.IsBasic).ToList()
 		};
 		yield return upgradeCardPanel.ShowAsync(payload);
 		if (!upgradeCardPanel.IsCanceled)
 		{
 			Card selectedCard = upgradeCardPanel.SelectedCard;
 			GapStation.GameRun.UpgradeDeckCards(new Card[1] { selectedCard });
+			if (upgradeCard.Price > 0 && !selectedCard.IsBasic)
+			{
+				GapStation.GameRun.ConsumeMoney(upgradeCard.Price);
+				AudioManager.PlayUi("Bought");
+			}
 			SelectedAndHide();
 		}
 	}

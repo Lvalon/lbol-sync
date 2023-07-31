@@ -16,15 +16,14 @@ ReimuBlockR:
   FlavorText: Una salvadora puede parar danmaku con una mano.
   Name: Exterminio de Balas
 DoubleJiejie:
-  UpgradedDescription: "Inflige {Damage} de daño {Value1} {Value1:plural one='vez'\
-    \ other='veces'}.\n"
   Name: Barrera Dúplex
   Description: "Inflige {Damage} de daño.\nSi {PlayerName} tiene |Barrera|, inflige\
     \ {Value1} veces ese daño en su lugar."
   FlavorText: Se puede ver un mundo que se refleja infinitamente con solo dos espejos.
 YaoguaiBuster:
   Name: Cazadora de Youkais
-  Description: Inflige {Damage} de daño {Value1} {Damage:plural one='vez' other='veces'}.
+  Description: "Inflige {Damage} de daño {Value1} {Damage:plural one='vez' other='veces'}.\n\
+    Aplica {Value2} de |Débil|."
   FlavorText: ¡Los Youkais no solo gritan "AUCH", sino también "AARGH" después de
     que se mejore la carta!
 Fengmozhen:
@@ -135,8 +134,10 @@ ShensheRichang:
 TwoBalls:
   Name: Orbes Balanceados
   Description: "Añade {Value1:plural one='% |Orbe Yin-Yang|' other='% |Orbes Yin-Yang|'}\
-    \ a tu mano.\nSi {PlayerName} tiene |Barrera|, los |Orbes Yin-Yang| añadidos cuestan\
-    \ {Mana} menos."
+    \ a la mano."
+  UpgradedDescription: Añade {Value1:plural one='% |Orbe Yin-Yang|' other='% |Orbes
+    Yin-Yang|'} a la mano. {Value1:plural one='Cuesta' other='Cuestan'} {Mana} menos
+    para jugar.
 Misfortune:
   Name: Desafortunada
   Description: '|Al final del turno|: Pierde {Value1} de vida por cada 100 <sprite="Point"
@@ -191,8 +192,8 @@ Astrology:
   Name: Astrología
   Description: "|Explora| {Scry}.\nRoba {Value1:plural one='% carta' other='% cartas'}."
 ReimuFestival:
-  Description: Al comienzo de cada turno de {PlayerName}, gana {Value1} de |Poder
-    Temporal|.
+  Description: "Gana {Value1} de |Poder Temporal|.\nAl comienzo de cada turno de {PlayerName},\
+    \ gana {Value1} de |Poder Temporal|."
   Name: Danza de la Sagrada Sakura
 SuikaOut:
   Name: Exorcismo de Limpieza
@@ -439,15 +440,15 @@ IceLaser:
   UpgradedDescription: "Inflige {Damage} de daño.\nAplica |Frío|.\nSe repite el efecto\
     \ en otro enemigo aleatorio."
 NewsTidbit:
-  Description: "Gana {Value1} |Marcados|.\n|Limitado【{DeckCounter}】|"
+  Description: "Ganas {Value1} de |Marcado|.\n|Limitado【{DeckCounter}】|"
   Name: Chismes
 WolfFur:
   Name: Pelaje de Lobo
   Description: '|Limitado【{DeckCounter}】|'
 ReimuShrine:
   Name: Feria del Templo Hakurei
-  Description: Al comienzo de cada turno de {PlayerName}, gana {Value1} de |Espíritu
-    Temporal|.
+  Description: "Gana {Value1} de |Espíritu Temporal|.\nAl comienzo de cada turno de\
+    \ {PlayerName}, gana {Value1} de |Espíritu Temporal|."
   FlavorText: '"Feria del Templo Hakurei" es un juego de simulador de citas románticas
     basado en un shooter en tercera persona.'
 MarisaBlockB:
@@ -475,7 +476,7 @@ ToolUpgrade:
 Zhukeling:
   Name: Orden de Desalojo
 Wushuai:
-  Description: '|Cuando se roba|: Gana {Value1} |Marcado| y se |Exilia| {SelfName}.'
+  Description: '|Cuando se roba|: Gana {Value1} de |Marcado| y se |Exilia| {SelfName}.'
   Name: Espada Brillante
 XiaosanJingxia:
   Description: '|Al final del turno|: Gana {Value1} |Débil|.'
@@ -627,10 +628,10 @@ SenluoJiejie:
   Description: "Gana {Shield} |Barrera|.\nAl comienzo del próximo turno de {PlayerName},\
     \ pierde toda la |Barrera| e infligiendo el mismo daño a cada enemigo."
 RedLaser:
-  Description: "Inflige {Damage} de daño.\n|Sobrecarga {Value2}|: Inflige {Value1}\
-    \ veces seguidas en su lugar."
+  Description: "Inflige {Damage} de daño.\n|Sobrecarga {Value2}|: Inflige {UpgradeDamage}\
+    \ de daño y aplica {Value1} de |Vulnerable|."
   Name: Láser Inflamable
-  UpgradedDescription: Inflige {Damage} de daño {Value1} veces.
+  UpgradedDescription: "Inflige {Damage} de daño.\nAplica {Value1} de |Vulnerable|."
   FlavorText: Uno de las habilidades para afrontar la época de invierno.
 Potion:
   Name: Poción Inestable
@@ -658,7 +659,8 @@ ReimuSakura:
     |Crecimiento|: Cuesta {Mana} menos."
 Qingshan:
   Name: El Último Hogar de Uno
-  Description: "Obtén {Block} de |Bloqueo|.\n|Cuando se exilia|: Gana {Mana}."
+  Description: "Obtén {Block} de |Bloqueo|.\n|Exilia| {Value1} carta{Value1:plural\
+    \ one=' aleatoria' other='s aleatorias'} de |Desgracia| y/o de Estado de la mano."
 CraftPotion:
   Description: "Agrega {Value1:plural one='% |Poción Inestable|' other='% |Pociones\
     \ Inestables|'} a la pila de robo.\nRoba {Value2} carta{Value2:plural one='' other='s'}."
@@ -677,7 +679,7 @@ ChunseXiaojing:
   Description: "Gana {Mana}.\nRoba {Value1} carta{Value1:plural one='' other='s'}.\n\
     |Sobregiro| {Value2}."
 ReimuInstant:
-  Name: '"Sello de Ensueño -Destello-"'
+  Name: '"Sello de Ensueño -Traslación-"'
   Description: "Inflige {Damage} de daño.\nFinaliza el turno. Luego {PlayerName} toma\
     \ un turno extra.\n|Límite de Tiempo| {Mana}."
   ExtraDescription1: "Inflige {Damage} de daño.\nFinaliza el turno. Después {PlayerName}\
@@ -834,7 +836,8 @@ MixAndShake:
   Description: "Inflige {Damage} de daño a cada enemigo.\n{SelfName} inflige {Value1}\
     \ más de daño por cada |Poción Inestable| en las pilas de robo y de descarte."
 ShootMoon:
-  Description: "Inflige {Damage} de daño.\n|Sobrecarga {Value2}|: Gana {Value1} |Evasión|."
+  Description: "Inflige {Damage} de daño {AttackTimes} veces.\n|Sobrecarga {Value2}|:\
+    \ Gana {Value1} de |Evasión|."
   Name: Disparar a la Luna
 PotionDefense:
   Description: "Obtén {Shield} de |Barrera|.\nHasta el final del turno, siempre que\
@@ -884,7 +887,7 @@ GreenMogu:
     Inestables|'} a la pila de robo.
 JungleMaster:
   Name: Habitante del Bosque
-  Description: "Obtén {Block} de |Bloqueo|.\n|Al comienzo del combate|: Obtén {Value1}\
+  Description: "|Al comienzo del combate|: se |Exilia| {SelfName}, obtén {Value1}\
     \ de |Barrera|."
 ChargingPotion:
   Description: "Siempre que una |Poción Inestable| se usa, gana {Value1} |Carga{Value1:plural\
@@ -924,8 +927,9 @@ BlueMogu:
   Description: Roba {Value1:plural one='% carta' other='% cartas'}.
 MasterOfCollection:
   Name: Maestra Coleccionista
-  Description: Cada vez que una carta es |Retenida|, cuesta {Value1} de maná aleatorio
-    menos en este combate.
+  Description: "Elige hasta {Value2} carta{Value2:plural one='' other='s'} en la mano.\
+    \ {Value2:plural one='Tiene' other='Tienen'} |Retener|.\nCada vez que una carta\
+    \ es |Retenida|, cuesta {Value1} de maná aleatorio menos en este combate."
 PurpleMogu:
   Description: Cura {Value1} de vida.
   Name: Amethystus Laccaria
@@ -972,9 +976,12 @@ KnifeBounce:
     \ other='% Cuchillos Arrojadizos'}| a la mano."
   FlavorText: Los cuchillos arrojadizos lanzados por Sakuya parecen ser bastantes,
     pero todos fueron recogidos del suelo después de que detuvo el tiempo.
+  UpgradedDescription: "Inflige {Damage} de daño.\nAñade |{Value1:plural one='% Cuchillo\
+    \ Arrojadizo' other='% Cuchillos Arrojadizos'}| a la mano.\nAplica {Value2} de\
+    \ |Marcado|."
 Lijian:
-  Description: "Inflige {Damage} de daño.\n|Cuando se roba|: {SelfName} cuesta {Mana}\
-    \ menos en este combate."
+  Description: "Inflige {Damage} de daño.\nRoba {Value1} carta{Value1:plural one=''\
+    \ other='s'}.\n|Cuando se roba|: {SelfName} cuesta {Mana} menos en este combate."
   Name: Vista de Hoja Distante
 CoolMaid:
   Description: "Añade |{Value1:plural one='% Cuchillo Arrojadizo' other='% Cuchillos\
@@ -1000,6 +1007,7 @@ SakuyaGoOut:
 SakuyaSleep:
   Description: "Añade un |Arcoíris| a la mano.\nTermina el turno de {PlayerName}."
   Name: Breve Descanso
+  UpgradedDescription: Añade un |Arcoíris| a la mano.
 SakuyaDefenseRetain:
   Name: Vigilancia
   Description: "Obtén {Block} de |Bloqueo|.\nEl |Bloqueo| no se pierde de {PlayerName}\
@@ -1074,8 +1082,9 @@ EvilMaid:
   Name: Sirvienta del Demonio
 SakuyaDetective:
   Name: Rastreando al Culpable
-  Description: "Cuando luches contra el verdadero culpable, inflige {Value1} de daño\
-    \ al comienzo de la batalla.\n(Se han acumulado {BossDamage} de daño)"
+  Description: "Roba {Value2} carta{Value2:plural one='' other='s'}.\nCuando luches\
+    \ contra el verdadero culpable, inflige {Value1} de daño al comienzo de la batalla.\n\
+    (Se han acumulado {BossDamage} de daño)"
   FlavorText: Aunque es posible que lo hayas olvidado, este juego es en realidad un
     juego de investigación criminal.
 TimeAuraAttack:
@@ -1126,7 +1135,8 @@ AutoKnife:
     \ Arrojadizos'} a la mano."
 SakuyaDraw:
   Name: Conseguir la Perfección
-  Description: "|Cuando se descarta|: Roba {Value1:plural one='% carta' other='% cartas'}."
+  Description: "|Cuando se descarta o Exilia|: Roba {Value1:plural one='% carta' other='%\
+    \ cartas'}."
 ShengquanZaiwo:
   Name: Apuesta Segura
   Description: Gana {Mana}.
@@ -1152,8 +1162,8 @@ ExileMagic:
     \ mano. Añade esa cantidad de |Cuchillos Arrojadizos| a la mano."
 SakuyaInvestigate:
   Name: Detective del Tiempo Detenido
-  Description: "Aplica {Value1} |Marcado|.\nAl comienzo de cada turno extra, devuelve\
-    \ {SelfName} del |Exilio| a la mano. |Cuesta temporalmente| {Mana}."
+  Description: "Aplica {Value1} de |Marcado|.\nAl comienzo de cada turno extra, devuelve\
+    \ {SelfName} del |Exilio| a la mano."
 SakuyaAttackX:
   Name: Propulsión Plateada
   Description: '|Por cada {Mana} gastado|: Inflige {Damage} de daño.'
@@ -1180,9 +1190,9 @@ SpecialClock:
     Después roba esa misma cantidad de cartas.
   FlavorText: 'Tiempo de limpieza de la sala de descanso: 0,4 segundos'
 SakuyaDio:
-  Name: Tu eres el Siguiente
+  Name: Tu eres el Siguiente!
   Description: "Cuando un |Cuchillo Arrojadizo| es usado, ahora también aplica {Value1}\
-    \ |Marcado|.\nFinaliza el turno. Luego, {PlayerName} toma un turno extra. Durante\
+    \ de |Marcado|.\nFinaliza el turno. Luego, {PlayerName} toma un turno extra. Durante\
     \ ese turno, añade |{Value2:plural one='% Cuchillo Arrojadizo' other='% Cuchillos\
     \ Arrojadizos'}| a la mano en lugar de robar cartas durante el fase de robo."
 TunnelEffect:
@@ -1206,8 +1216,9 @@ SilverJump:
     \ Arrojadizo' other='% Cuchillos Arrojadizos'}| a las pilas de robo y descarte."
 BladePower:
   Name: Carrera Deslumbrante
-  Description: "Obtén {Value1} de |Poder|.\n|Cuando se roba|: Si {SelfName} es la\
-    \ única carta en la mano, |cuesta temporalmente| {Mana}."
+  Description: "Gana {Value1} de |Poder|.\n|Cuando se roba|: Si {SelfName} es la única\
+    \ carta en la mano, sus efectos se duplican. (Esto se aplica hasta que sale de\
+    \ la mano)"
 SakuyaUsage2:
   Name: Escaleras Circulares
   Description: Finaliza el turno. Luego, {PlayerName} toma un turno extra.
@@ -1317,7 +1328,7 @@ YonglinCard:
 BailianJingang:
   Name: Cuerpo Reforzado
   Description: "Obtén {Block} de |Bloqueo|.\nObtén {Value1} de |Reflejo|."
-  FlavorText: También es consistente con las leyes de movimiento de Byakuren.
+  FlavorText: También es consistente con la fuerza de movimiento de Byakuren.
 PrismriverWhite:
   UpgradedDescription: "Gana {Mana}.\nRoba {Value1:plural one='% carta' other='% cartas'}.\n\
     Añade {Light} |{Light:plural one='Luz Solar Refractada' other='Luces Solares Refractadas'}|\
@@ -1365,7 +1376,7 @@ KokoroAttack:
   FlavorText: Estoy seriamente preocupada por la cuestión de qué llevar para mi próxima
     comida.
 ShuimiUnderWater:
-  Description: '|Cuando se descarta|: Gana {Mana}.'
+  Description: '|Cuando se descarta o Exilia|: Gana {Mana}.'
   Name: Fantasma del Barco
 DoremyDuplicate:
   Name: Perdido en el Paraíso
@@ -1399,6 +1410,8 @@ XiaoemoBook:
 ShannvAttack:
   Name: Miasma Filtrado
   Description: "Inflige {Damage} de daño.\nAplica {Value1} de |Veneno|."
+  UpgradedDescription: "Inflige {Damage} de daño.\nAplica {Value1} de |Veneno| a cada\
+    \ enemigo."
 YuyukoDebuff:
   Name: Sueño Eterno
   Description: Aplica {Value1} de |Débil| y |Vulnerable|.
@@ -1522,9 +1535,9 @@ KokoroDance:
     de daño.
 YukariAttack:
   Name: Límite de la Vida y la Muerte
-  Description: "Inflige {Damage} de daño.\nAl final del turno de {PlayerName}, si\
-    \ su total de vida cambió en ese turno, devuelve {SelfName} de la pila de descarte\
-    \ a la mano. |Cuesta temporalmente| {Mana}."
+  Description: "Inflige {Damage} de daño {Value1} ve{Value1:plural one='z' other='ces'}.\n\
+    Al final del turno de {PlayerName}, si su total de vida cambió en ese turno, devuelve\
+    \ {SelfName} de la pila de descarte a la mano. |Cuesta temporalmente| {Mana}."
 TannvCard:
   Name: Cambiando las Tornas
   Description: Coloca la carta superior de la pila de robo y la de descarte a la mano.
@@ -1573,7 +1586,7 @@ DizangLove:
   Name: Bodhi Instantáneo
 HuiyeMana:
   FlavorText: Esta canción de cuna cuenta una historia de privilegiados pecadores.
-  Description: Al comienzo del turno de {PlayerName}, gana {Value1} de maná aleatorio;
+  Description: Al comienzo del turno de {PlayerName}, gana {Value1} de maná {Mana},
     aumenta en {Value1} cada turno.
   Name: Cuento del Cortador de Bambú
 TianziMana:
@@ -1783,7 +1796,8 @@ LimaoAttack:
     \ Gana {Mana} más."
 RuowujiCard:
   Name: Olas de Escala Invertida
-  Description: "Inflige {Damage} de daño y aplica {Value1} de |Ahogar| a cada enemigo."
+  Description: "Inflige {Damage} de daño y aplica {Value1} de |Ahogar| a cada enemigo.\n\
+    El efecto |Ahogar| no se acumula."
 PrismriverAll:
   Name: Concierto Prísmico
   Description: "Gana {Mana}.\nConvierte todo el maná que {PlayerName} ganaría en este\
@@ -1813,7 +1827,8 @@ YinyangQueen:
   ExtraDescription1: "{FriendA}Añade {Value1} |Orbe{Value1:plural one='' other='s'}\
     \ Yin-Yang del Arcoíris| aleatorio{Value1:plural one='' other='s'} a la mano."
   ExtraDescription2: '{FriendU}Durante el resto del combate, los efectos de los |Orbes
-    Yin-Yang| se duplican. Inmediatamente obtienes un |Orbe Yin-Yang del Arcoíris|.'
+    Yin-Yang| se duplican. Inmediatamente obtienes {Value1} |Orbe{Value1:plural one=''''
+    other=''s''} Yin-Yang del Arcoíris|.'
 ShuihuoCard:
   Name: Orbe de Agua y Fuego
   Description: "Inflige {Damage} de daño.\nObtén {Block} de |Bloqueo|.\n|Cuando se\
@@ -1840,9 +1855,9 @@ SkyWater:
     \ other='s'} más durante la fase de robo."
 LifeGame:
   Name: Juego de la Vida
-  Description: "Las cartas que estaban adyacentes a esta carta |cuestan temporalmente|\
+  Description: "Las cartas que estaban adyacentes a {SelfName} |cuestan temporalmente|\
     \ {Mana}."
-  UpgradedDescription: Las cartas que estaban adyacentes a esta carta |cuestan temporalmente|
+  UpgradedDescription: Las cartas que estaban adyacentes a {SelfName} |cuestan temporalmente|
     {Mana} y son |Mejoradas|
 GatherFairy:
   Name: Asamblea de Hadas
@@ -1923,7 +1938,7 @@ ReimuHeavyAttack:
     \ {Value1} {Value1:plural one='vez' other='veces'}."
   FlavorText: '"¡Tu ya estás muerto!"'
 BulletStudy:
-  Description: "Inflige {Damage} de daño.\n|Sobrecarga {Value2}| : Obtén {Shield}\
+  Description: "Obtén {Block} de |Bloqueo|.\n|Sobrecarga {Value2}| : Obtén {Shield}\
     \ de |Barrera|."
   Name: Estudio del Danmaku
 SplitPotion:
@@ -1973,11 +1988,6 @@ FlanBlack:
   Name: Demonización
   Description: "|d:Esta carta está actualmente en desarrollo.\nVuelva a mirar en una\
     \ futura actualización.|"
-TigerNeijin:
-  Description: "Obtén {Value1} de |Poder|.\nCuando recibes daño no bloqueado por un\
-    \ ataque, pon esta carta del exilio hacia la mano y aumenta el poder proporcionado\
-    \ de {SelfName} en {Value2}."
-  Name: Cólera Silenciosa
 LongArm:
   Description: "Inflige {Damage} de daño.\nSi hay {Value1} o más carta{Value1:plural\
     \ one='' other='s'} en la mano antes de jugar {SelfName}, gana {Mana}."
@@ -2024,7 +2034,7 @@ UnlimitedTime:
   Name: Parada de Tiempo Perfecta
 ZeroK:
   Name: Cero Absoluto
-  Description: "Aumenta el daño infligido al acumular |Frío| {Value1} vez.\nAplica\
+  Description: "Aumenta el daño infligido al acumular |Frío| {Value1} vez mas.\nAplica\
     \ |Frío| a cada enemigo."
 Blizzard:
   Name: Ventisca
@@ -2104,8 +2114,8 @@ Xiguadao:
     \ a un enemigo aleatorio como nuevo objetivo."
 CirnoFire:
   Name: Hielo Inflamable
-  Description: "Gana {Value1} de |Poder|.\nPor cada enemigo con |Frío|, {SelfName}\
-    \ cuesta {Mana} menos para jugar."
+  Description: "Gana {Value1} de |Poder|.\nPor cada enemigo con |Frío|, aumentar el\
+    \ |Poder| de {SelfName} por {Value2}."
 FrozenThrone:
   Name: Trono de Hielo
   FlavorText: Now, we are one!
@@ -2124,6 +2134,9 @@ DiamondBlizzard:
   Name: Pilar de Diamante
   Description: "Inflige {Damage} de daño a todos los enemigos.\n|Elegir|: Aplica |Frío|\
     \ a todos los enemigos; o obtén {Block} de |Bloqueo|."
+  ExtraDescription1: "Inflige {Damage} de daño a cada enemigo.\nAplica |Frío| a cada\
+    \ enemigo."
+  ExtraDescription2: "Inflige {Damage} de daño a cada enemigo.\nObtén {Block} de |Bloqueo|."
 FreezeRiver:
   Name: Hielo Flotante
   Description: Agrega a la mano la carta que esta en la parte inferior de la pila
@@ -2158,6 +2171,8 @@ CirnoConsider:
   Name: Cuidadosa Deliberación
   Description: "|Elegir|: Obtén {Block} de |Bloqueo|, o roba {Value1} carta{Value1:plural\
     \ one='' other='s'}."
+  ExtraDescription1: Obtén {Block} de |Bloqueo|.
+  ExtraDescription2: Roba {Value1} carta{Value1:plural one='' other='s'}.
 ColdSnap:
   Name: Frescor Rápido
   Description: "Obtén {Block} de |Bloqueo|.\nRoba {Value1} carta{Value1:plural one=''\
@@ -2171,12 +2186,6 @@ FairyAllOut:
   Name: Chicas, Manos a la Obra
   Description: "Inflige {Damage} de daño a todos los enemigos.\nTodas las |Compañeras|\
     \ convocadas en la mano activan su |f:Habilidad Pasiva|."
-DiamondBlizzardCold:
-  Name: 'Pilar de Diamante: Frío'
-  Description: Inflige daño y después aplica |Frío|.
-DiamondBlizzardDefense:
-  Name: 'Pilar de Diamante: Barrera'
-  Description: Inflige daño y después obtén |Bloqueo|.
 FakeMoon:
   Name: Luna Falsa
   Description: "Elige una carta en la mano. Añade {Value1} |copia{Value1:plural one=''\
@@ -2188,18 +2197,12 @@ FakeMoon:
 OptBottom:
   Name: Hundirse
   Description: Coloca {TargetName} en la parte inferior de la pila de robo.
-CirnoConsiderDefense:
-  Name: 'Cuidadosa Deliberación: Silencio'
-  Description: Obtén |Bloqueo|.
-CirnoConsiderDraw:
-  Name: 'Cuidadosa Deliberación: Epifanía'
-  Description: Roba Cartas
 LarvaCure:
   Name: Antídoto
   Description: "Elimina el |Veneno| de {PlayerName}.\n|Limitado【{DeckCounter}】|"
 CirnoFreeze:
-  Description: "Por cada {SelfName} en la mano, todas las cartas cuestan {Mana} maná\
-    \ más para jugar.\nCada vez que se juega una carta, se |Exilia| un {SelfName}\
+  Description: "Si hay algún {SelfName} en la mano, todas las cartas cuestan {Mana}\
+    \ maná más para jugar.\nCada vez que se juega una carta, se |Exilia| un {SelfName}\
     \ de la mano."
   Name: Maná Congelado
 Thought:
@@ -2254,9 +2257,9 @@ DayaojingFriend:
   Name: Daiyousei, Asistente Animada
 ChooseFriend:
   Name: Encuentro en el Lago Brumoso
-  Description: "Elige {Value2} de {Value1} cartas |Compañeras| aleatorias para añadirla\
-    \ a la mano. Se puede gastar maná de cualquier color para pagar sus costes de\
-    \ maná.\nLas |e:Cartas alternativas| ignoran el maná total, el color del maná\
+  Description: "Elige hasta {Value2} de {Value1} cartas |Compañeras| aleatorias para\
+    \ añadirla a la mano. Se puede gastar maná de cualquier color para pagar sus costes\
+    \ de maná.\nLas |e:Cartas alternativas| ignoran el maná total, el color del maná\
     \ y las restricciones de los personajes."
 InstantFreeze:
   Description: "Aplica |Frío| a todos los enemigos.\nTermina el turno de {PlayerName}.\
@@ -2272,10 +2275,10 @@ LilyFriend:
   Name: Lily White, Heraldo de la Primavera
 MaidFriend:
   Description: '{FriendP}Inflige {Damage} de daño al enemigo con menos vida.'
-  ExtraDescription2: "{FriendU}Inflige daño inmediatamente. Todas las {SelfName} infligen\
-    \ {Value1} de daño adicional."
+  ExtraDescription2: "{FriendU}Inmediatamente inflige {Damage} de daño. Todas las\
+    \ {SelfName} infligen {Value1} de daño adicional."
   Name: Kasumi, Sirvienta de la Mansión
-  ExtraDescription1: "{FriendA}Inflige daño inmediatamente. Añade {Value2} |Cuchillo{Value2:plural\
+  ExtraDescription1: "{FriendA}Inflige {Value1} de daño. Añade {Value2} |Cuchillo{Value2:plural\
     \ one=' Arrojadizo' other='s Arrojadizos'}| a la mano."
 LarvaFriend:
   Description: '{FriendP}Aplica {Value1} de |Veneno| a un enemigo aleatorio.'
@@ -2301,15 +2304,18 @@ SunnyFriend:
     \ one=''other='s'}."
   ExtraDescription2: "{FriendU}Inflige {Damage} de daño {Value1} veces.\nObtén {Value2}\
     \ de |Poder|."
-  Name: Sunny, Brillante Luz solar
+  Name: Sunny, Brillante Luz Solar
 StarFriend:
   Description: '{FriendP}Inflige {Damage} de daño a cada enemigo.'
-  ExtraDescription1: '{FriendA}Inflige {Value1} de daño inmediatamente.'
+  ExtraDescription1: '{FriendA}Inflige {Damage} de daño a cada enemigo {Value1} veces.'
   ExtraDescription2: "{FriendU}Siempre que {SelfName} inflija daño, aplica {Light}\
-    \ |Marcado|.\nInflige daño inmediatamente {Value2} veces."
+    \ de |Marcado|.\nInmediatamente inflige {Damage} de daño a cada enemigo {Value2}\
+    \ veces."
   Name: Star, Lluvia de Luz Estelar
 ClownpieceFriend:
-  Description: '{FriendS}Gana {StartMana}.'
+  Description: '{FriendS}Gana {StartMana}.
+
+    {FriendP}Gana {Value2} de |Poder Temporal|.'
   ExtraDescription1: "{FriendA}Roba {Value1} carta{Value1:plural one='' other='s'}\
     \ y agrega una |Locura| a la pila de descarte."
   UpgradedExtraDescription1: "{FriendA}Roba {Value1:plural one='% carta' other='%\
@@ -2387,7 +2393,7 @@ HatateShot:
   Name: Foto Panorámico
 DoubleDajiejie:
   Description: "Obtén {Block} de |Bloqueo|.\nObtén {Shield} de |Barrera|."
-  Name: Gran Barrera Duplex
+  Name: Gran Barrera Dúplex
 AliceBlockU:
   Description: Obtén {Block} de |Bloqueo|.
   Name: Barrera de Danmaku
@@ -2440,14 +2446,57 @@ PoisonTeaParty:
   Description: "Aplica {Value1} de |Veneno|.\nGana |Bloqueo| igual al |Veneno| del\
     \ objetivo"
 KisumeAttack:
-  Name: Colectora de Baldes
+  Name: Aparición en un Balde
   Description: Inflige daño igual al número de cartas en la pila de robo. (Total {Damage}
     )
+  NonbattleDescription: Inflige daño igual al número de cartas en la pila de robo.
 ShirenKunchong:
   Name: Insecto Caníbal
+  Description: "Inflige {Damage} de daño a cada enemigo.\nCada vez que un enemigo\
+    \ gana un |Efecto Negativo|, {PlayerName} gana {Value1} de |Bloqueo|."
 DoubleJK:
-  Name: Doppelgänger del Siglo
+  Name: Doble Esper del Siglo
+  Description: "{PlayerName} solo puede jugar hasta {Value1} carta{Value1:plural one=''\
+    \ other='s'} en cada turno.\nAl final del turno de {PlayerName}, si no fue un\
+    \ turno extra, toma un turno extra, reteniendo todo el |Bloqueo| ganado."
 KoishiMoveAttack:
   Name: Mirar Eso
 KoishiMoveDefense:
   Name: Mirar Aquello
+AnimalSpirit:
+  Description: "Todas las demás cartas en la mano estarán poseídas por los espíritus\
+    \ de los animales, otorgándoles uno de los siguientes efectos:\nLobo: Ganan |Eco|.\n\
+    Nutria: Ganan |Reponer|.\nÁguila: Cuestan temporalmente {Mana}."
+  Name: Alzamiento del Reino de las Bestias
+  UpgradedDescription: "Todas las demás cartas en la mano y {Value1} carta{Value1:plural\
+    \ one='' other='s'} en la pila de robo estarán poseídas por los espíritus de los\
+    \ animales, otorgándoles uno de los siguientes efectos:\nLobo: Ganan |Eco|.\n\
+    Nutria: Ganan |Reponer|.\nÁguila: Cuestan temporalmente {Mana}."
+YukariFriend:
+  Name: Yukari, Frontera de la Fantasía
+  ExtraDescription2: '{FriendU}Al comienzo de cada turno de {PlayerName}, agrega una
+    carta neutral de tres colores y aleatoria a la mano. |Cuesta temporalmente| {Mana}
+    y tiene |Etéreo|.'
+  Description: '{FriendP}Gana |Poder| igual a la cantidad de cartas de defensa jugadas
+    en este turno. (Poder conseguido {Fire})'
+  ExtraDescription1: '{FriendA}Elige una carta |Exiliada| y devuélvelo a la mano.'
+NightMana1:
+  Description: "Si hay una {SelfName} en la mano, todas las cartas cuestan {Mana}\
+    \ maná más para jugar.\nCada vez que se juega {FreezeTimes} carta, se |Exilia|\
+    \ una {SelfName}."
+  Name: 'Noche Larga: 11PM'
+NightMana2:
+  Name: 'Noche Larga: 1AM'
+  Description: "Si hay una {SelfName} en la mano, todas las cartas cuestan {Mana}\
+    \ maná más para jugar.\nCada vez que se juega {FreezeTimes} carta, se |Exilia|\
+    \ una {SelfName}."
+NightMana3:
+  Name: 'Noche Larga: 3AM'
+  Description: "Si hay una {SelfName} en la mano, todas las cartas cuestan {Mana}\
+    \ maná más para jugar.\nCada vez que se juega {FreezeTimes} carta, se |Exilia|\
+    \ una {SelfName}."
+NightMana4:
+  Name: 'Noche Larga: 5AM'
+  Description: "Si hay una {SelfName} en la mano, todas las cartas cuestan {Mana}\
+    \ maná más para jugar.\nCada vez que se juega {FreezeTimes} carta, se |Exilia|\
+    \ una {SelfName}."

@@ -195,6 +195,10 @@ public abstract class Unit : GameEntity
 			throw new InvalidOperationException("Cannot enter game-run while already in game-run");
 		}
 		GameRun = gameRun;
+		if (this is PlayerUnit playerUnit && gameRun.Puzzles.HasFlag(PuzzleFlag.LowPower))
+		{
+			playerUnit.Us.MaxPowerLevel = Math.Max(1, playerUnit.Us.MaxPowerLevel - 1);
+		}
 		OnEnterGameRun(gameRun);
 	}
 

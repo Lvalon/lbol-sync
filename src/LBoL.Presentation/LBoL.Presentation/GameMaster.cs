@@ -2995,7 +2995,19 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		}
 		else
 		{
-			UiManager.GetPanel<VnPanel>().SetNextButton(active: true, 0, UiManager.Show<MapPanel>);
+			UiManager.GetPanel<VnPanel>().SetNextButton(active: true, 0, () =>
+			{
+				UiManager.Show<MapPanel>();
+				int? nextButtonStringIndex = UiManager.GetPanel<VnPanel>().NextButtonStringIndex;
+				if (nextButtonStringIndex != 0 && nextButtonStringIndex != 1 && ShowBriefHint && ShouldShowHint("SkipReward"))
+				{
+					UiManager.GetPanel<HintPanel>().Show(new HintPayload
+					{
+						HintKey = "SkipReward"
+					});
+					MarkHintAsShown("SkipReward");
+				}
+			});
 		}
 		if (!station.GameRun.Player.IsDead && station is BattleStation battleStation)
 		{

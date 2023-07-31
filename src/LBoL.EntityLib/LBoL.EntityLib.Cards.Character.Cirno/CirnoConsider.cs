@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
@@ -14,17 +15,19 @@ public sealed class CirnoConsider : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		List<Card> cards = new List<Card>
-		{
-			Library.CreateCard<CirnoConsiderDefense>(),
-			Library.CreateCard<CirnoConsiderDraw>()
-		};
-		MiniSelectCardInteraction interaction = new MiniSelectCardInteraction(cards)
+		List<CirnoConsider> list = Library.CreateCards<CirnoConsider>(2, IsUpgraded).ToList();
+		CirnoConsider first = list[0];
+		CirnoConsider cirnoConsider = list[1];
+		first.ShowWhichDescription = 1;
+		cirnoConsider.ShowWhichDescription = 2;
+		first.SetBattle(Battle);
+		cirnoConsider.SetBattle(Battle);
+		MiniSelectCardInteraction interaction = new MiniSelectCardInteraction(list)
 		{
 			Source = this
 		};
 		yield return new InteractionAction(interaction);
-		if (interaction.SelectedCard is CirnoConsiderDefense)
+		if (interaction.SelectedCard == first)
 		{
 			yield return DefenseAction();
 		}

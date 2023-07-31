@@ -22,7 +22,6 @@ public sealed class SakuyaInvestigate : Card
 		if (Battle.Player.IsExtraTurn && Zone == CardZone.Exile)
 		{
 			yield return new MoveCardAction(this, CardZone.Hand);
-			SetTurnCost(Mana);
 		}
 	}
 

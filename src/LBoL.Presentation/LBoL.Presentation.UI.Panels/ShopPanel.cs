@@ -37,34 +37,31 @@ public class ShopPanel : UiPanel<ShopStation>
 	private List<ShopCard> shopCardList;
 
 	[SerializeField]
-	private List<ShopExhibit> shopEquipList;
+	private List<ShopExhibit> shopExhibitList;
 
 	[SerializeField]
 	private Button returnButton;
 
 	[SerializeField]
-	private TextMeshProUGUI returnText;
+	private GameObject cardServiceRoot;
 
 	[SerializeField]
-	private TextMeshProUGUI moneyText;
+	private GameObject soldOutRoot;
 
 	[SerializeField]
-	private GameObject removeRoot;
+	private Button cardServiceButton;
 
 	[SerializeField]
-	private GameObject removeSoldOutRoot;
+	private Button upgradeButton;
 
 	[SerializeField]
 	private Button removeButton;
 
 	[SerializeField]
-	private TextMeshProUGUI removeText;
+	private TextMeshProUGUI upgradePrice;
 
 	[SerializeField]
 	private TextMeshProUGUI removePrice;
-
-	[SerializeField]
-	private TextMeshProUGUI removeSoldOutText;
 
 	[SerializeField]
 	private RectTransform talkRoot;
@@ -96,6 +93,8 @@ public class ShopPanel : UiPanel<ShopStation>
 
 	private bool _interactable;
 
+	private bool _showDetailCardService;
+
 	private const float ShakeS = 200f;
 
 	private const int ShakeV = 20;
@@ -126,6 +125,20 @@ public class ShopPanel : UiPanel<ShopStation>
 
 	public bool LockedByInteractionMinimized { get; set; }
 
+	public bool ShowDetailCardService
+	{
+		get
+		{
+			return _showDetailCardService;
+		}
+		set
+		{
+			_showDetailCardService = value;
+			upgradeButton.gameObject.SetActive(value);
+			removeButton.gameObject.SetActive(value);
+		}
+	}
+
 	public void Awake()
 	{
 		foreach (var item5 in shopCardList.WithIndices())
@@ -135,7 +148,7 @@ public class ShopPanel : UiPanel<ShopStation>
 			item2.ShopPanel = this;
 			item2.Index = item;
 		}
-		foreach (var item6 in shopEquipList.WithIndices())
+		foreach (var item6 in shopExhibitList.WithIndices())
 		{
 			int item3 = item6.index;
 			ShopExhibit item4 = item6.elem;
@@ -143,8 +156,11 @@ public class ShopPanel : UiPanel<ShopStation>
 			item4.Index = item3;
 		}
 		returnButton.onClick.AddListener(OnReturnButtonClicked);
-		removeButton.onClick.AddListener(OnRemoveCardClicked);
-		SimpleTooltipSource.CreateWithGeneralKeyAndArgs(removeButton.gameObject, "Shop.Remove", "Shop.RemoveTooltip", 25).WithPosition(TooltipDirection.Top, TooltipAlignment.Min);
+		cardServiceButton.onClick.AddListener(OnCardServiceClicked);
+		upgradeButton.onClick.AddListener(OnUpgradeClicked);
+		removeButton.onClick.AddListener(OnRemoveClicked);
+		SimpleTooltipSource.CreateWithGeneralKeyAndArgs(upgradeButton.gameObject, "Shop.Upgrade", "Shop.UpgradeTooltip", 50).WithPosition(TooltipDirection.Left, TooltipAlignment.Max);
+		SimpleTooltipSource.CreateWithGeneralKeyAndArgs(removeButton.gameObject, "Shop.Remove", "Shop.RemoveTooltip", 25, 100).WithPosition(TooltipDirection.Left, TooltipAlignment.Max);
 		Close();
 	}
 
@@ -153,10 +169,19 @@ public class ShopPanel : UiPanel<ShopStation>
 		_welcomeQuotes = "Shop.WelcomeQuotes".LocalizeStrings();
 		_boughtQuotes = "Shop.BoughtQuotes".LocalizeStrings();
 		_cantAffordQuotes = "Shop.CantAffordQuotes".LocalizeStrings();
-		returnText.text = "Shop.Close".Localize();
-		removeSoldOutText.text = "Shop.RemoveSoldOut".Localize();
-		string text = "Shop.Remove".Localize();
-		removeText.text = text;
+		SetCardServicePrice();
+	}
+
+	private void SetCardServicePrice()
+	{
+		if (GameRun != null)
+		{
+			bool flag = GameRun.Money >= ShopStation.RemoveDeckCardPrice;
+			upgradePrice.text = string.Format("Shop.ShopUpgradePrice".Localize(), ShopStation.UpgradeDeckCardPrice);
+			removePrice.text = string.Format("Shop.ShopRemovePrice".Localize(), ShopStation.RemoveDeckCardPrice);
+			upgradePrice.color = (flag ? EnoughColor : NotEnoughColor);
+			removePrice.color = (flag ? EnoughColor : NotEnoughColor);
+		}
 	}
 
 	protected override void OnShowing(ShopStation shopStation)
@@ -291,7 +316,6 @@ public class ShopPanel : UiPanel<ShopStation>
 	public void SetShopAfterBuying()
 	{
 		int money = ShopStation.GameRun.Money;
-		moneyText.text = money.ToString();
 		int num = Math.Min(ShopStation.ShopCards.Count, MaxCardCount);
 		_ = ShopStation.DiscountCardNo;
 		for (int i = 0; i < num; i++)
@@ -315,23 +339,22 @@ public class ShopPanel : UiPanel<ShopStation>
 			ShopItem<Exhibit> shopItem2 = ShopStation.ShopExhibits[j];
 			if (shopItem2 != null && !shopItem2.IsSoldOut)
 			{
-				if (shopItem2.Content != shopEquipList[j].Exhibit)
+				if (shopItem2.Content != shopExhibitList[j].Exhibit)
 				{
-					shopEquipList[j].SetExhibit(shopItem2.Content, shopItem2.Price, money >= shopItem2.Price);
+					shopExhibitList[j].SetExhibit(shopItem2.Content, shopItem2.Price, money >= shopItem2.Price);
 				}
 				else
 				{
-					shopEquipList[j].SetPrice(shopItem2.Price, money >= shopItem2.Price);
+					shopExhibitList[j].SetPrice(shopItem2.Price, money >= shopItem2.Price);
 				}
 			}
 		}
-		SetRemoveCardPriceAndButton();
+		SetCardService();
 	}
 
 	private void SetShop()
 	{
 		int money = ShopStation.GameRun.Money;
-		moneyText.text = money.ToString();
 		if (ShopStation.ShopCards.Count > MaxCardCount)
 		{
 			Debug.LogWarning("there's too many shopCards to show.");
@@ -364,41 +387,40 @@ public class ShopPanel : UiPanel<ShopStation>
 			ShopItem<Exhibit> shopItem2 = ShopStation.ShopExhibits[j];
 			if (shopItem2 != null)
 			{
-				if (shopItem2.Content != shopEquipList[j].Exhibit)
+				if (shopItem2.Content != shopExhibitList[j].Exhibit)
 				{
-					shopEquipList[j].SetExhibit(shopItem2.Content, shopItem2.Price, money >= shopItem2.Price);
+					shopExhibitList[j].SetExhibit(shopItem2.Content, shopItem2.Price, money >= shopItem2.Price);
 				}
 				else if (shopItem2.IsSoldOut)
 				{
-					shopEquipList[j].Close();
+					shopExhibitList[j].Close();
 				}
 				else
 				{
-					shopEquipList[j].SetExhibit(shopItem2.Content, shopItem2.Price, money >= shopItem2.Price);
+					shopExhibitList[j].SetExhibit(shopItem2.Content, shopItem2.Price, money >= shopItem2.Price);
 				}
 			}
 			else
 			{
-				shopEquipList[j].Close();
+				shopExhibitList[j].Close();
 			}
 		}
-		SetRemoveCardPriceAndButton();
+		ShowDetailCardService = false;
+		SetCardService();
 	}
 
-	private void SetRemoveCardPriceAndButton()
+	private void SetCardService()
 	{
-		if (ShopStation.CanRemoveDeckCard)
+		if (ShopStation.CanUseCardService)
 		{
-			bool flag = GameRun.Money >= ShopStation.RemoveDeckCardPrice;
-			removeRoot.SetActive(value: true);
-			removeSoldOutRoot.SetActive(value: false);
-			removePrice.text = ShopStation.RemoveDeckCardPrice.ToString();
-			removePrice.color = (flag ? EnoughColor : NotEnoughColor);
+			cardServiceRoot.SetActive(value: true);
+			soldOutRoot.SetActive(value: false);
+			SetCardServicePrice();
 		}
 		else
 		{
-			removeRoot.SetActive(value: false);
-			removeSoldOutRoot.SetActive(value: true);
+			cardServiceRoot.SetActive(value: false);
+			soldOutRoot.SetActive(value: true);
 		}
 	}
 
@@ -408,9 +430,9 @@ public class ShopPanel : UiPanel<ShopStation>
 		{
 			shopCard.Close();
 		}
-		foreach (ShopExhibit shopEquip in shopEquipList)
+		foreach (ShopExhibit shopExhibit in shopExhibitList)
 		{
-			shopEquip.Close();
+			shopExhibit.Close();
 		}
 	}
 
@@ -449,7 +471,7 @@ public class ShopPanel : UiPanel<ShopStation>
 
 	public Vector3 GetExhibitPosition(int index)
 	{
-		return shopEquipList[index].transform.position;
+		return shopExhibitList[index].transform.position;
 	}
 
 	public void BuyExhibit(int index)
@@ -471,7 +493,7 @@ public class ShopPanel : UiPanel<ShopStation>
 		ShopItem<Exhibit> shopItem = ShopStation.ShopExhibits[index];
 		if (exhibitItem == shopItem)
 		{
-			shopEquipList[index].Close();
+			shopExhibitList[index].Close();
 		}
 		SetShopAfterBuying();
 	}
@@ -485,7 +507,29 @@ public class ShopPanel : UiPanel<ShopStation>
 		}
 	}
 
-	private void OnRemoveCardClicked()
+	private void OnCardServiceClicked()
+	{
+		ShowDetailCardService = !ShowDetailCardService;
+	}
+
+	private void OnUpgradeClicked()
+	{
+		if (!LockedByInteractionMinimized)
+		{
+			if (GameRun.Money >= ShopStation.UpgradeDeckCardPrice)
+			{
+				StartCoroutine(CoUpgradeCard());
+				AudioManager.Button();
+			}
+			else
+			{
+				QuoteCantAfford();
+				AudioManager.PlayUi("NoMoney");
+			}
+		}
+	}
+
+	private void OnRemoveClicked()
 	{
 		if (!LockedByInteractionMinimized)
 		{
@@ -499,6 +543,27 @@ public class ShopPanel : UiPanel<ShopStation>
 				QuoteCantAfford();
 				AudioManager.PlayUi("NoMoney");
 			}
+		}
+	}
+
+	public IEnumerator CoUpgradeCard()
+	{
+		ShowCardsPanel panel = UiManager.GetPanel<ShowCardsPanel>();
+		yield return panel.ShowAsync(new ShowCardsPayload
+		{
+			Name = "Game.Deck".Localize(),
+			Description = "Cards.UpgradeTips".Localize(),
+			Cards = GameRun.BaseDeck.Where((Card c) => c.CanUpgrade).ToList(),
+			CanCancel = true,
+			ShowType = ShowCardsType.Upgrade
+		});
+		if (!panel.IsCanceled)
+		{
+			Card selectedCard = panel.SelectedCard;
+			ShopStation.UpgradeDeckCard(selectedCard);
+			QuoteBought();
+			AudioManager.PlayUi("Bought");
+			SetShopAfterBuying();
 		}
 	}
 

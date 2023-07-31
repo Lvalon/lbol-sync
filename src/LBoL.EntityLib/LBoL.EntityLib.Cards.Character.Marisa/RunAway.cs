@@ -13,6 +13,8 @@ namespace LBoL.EntityLib.Cards.Character.Marisa;
 [UsedImplicitly]
 public sealed class RunAway : Card
 {
+	public override bool DiscardCard => true;
+
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		List<Card> hand = Battle.HandZone.Where((Card card) => card != this).ToList();

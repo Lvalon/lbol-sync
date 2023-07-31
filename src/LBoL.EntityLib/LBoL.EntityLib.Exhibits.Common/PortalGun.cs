@@ -11,7 +11,7 @@ public sealed class PortalGun : Exhibit
 
 	protected override void OnAdded(PlayerUnit player)
 	{
-		GameRun.InnerShopPriceMultiplier *= Multiplier;
+		GameRun.ShopPriceMultiplier *= Multiplier;
 		GameRunController gameRun = GameRun;
 		int shopResupplyFlag = gameRun.ShopResupplyFlag + 1;
 		gameRun.ShopResupplyFlag = shopResupplyFlag;
@@ -19,7 +19,7 @@ public sealed class PortalGun : Exhibit
 
 	protected override void OnRemoved(PlayerUnit player)
 	{
-		GameRun.InnerShopPriceMultiplier /= Multiplier;
+		GameRun.ShopPriceMultiplier /= Multiplier;
 		GameRunController gameRun = GameRun;
 		int shopResupplyFlag = gameRun.ShopResupplyFlag - 1;
 		gameRun.ShopResupplyFlag = shopResupplyFlag;

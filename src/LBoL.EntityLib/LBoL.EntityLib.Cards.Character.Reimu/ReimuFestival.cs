@@ -4,6 +4,7 @@ using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Cards;
+using LBoL.Core.StatusEffects;
 using LBoL.EntityLib.StatusEffects.Reimu;
 
 namespace LBoL.EntityLib.Cards.Character.Reimu;
@@ -13,6 +14,7 @@ public sealed class ReimuFestival : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
+		yield return BuffAction<TempFirepower>(Value1);
 		yield return BuffAction<ReimuFestivalSe>(Value1);
 	}
 }

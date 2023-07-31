@@ -14,6 +14,16 @@ public sealed class ShannvAttack : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return AttackAction(selector);
-		yield return DebuffAction<Poison>(selector.SelectedEnemy, Value1);
+		if (IsUpgraded)
+		{
+			foreach (BattleAction item in DebuffAction<Poison>(Battle.AllAliveEnemies, Value1, 0, 0, 0, startAutoDecreasing: true, 0.1f))
+			{
+				yield return item;
+			}
+		}
+		else
+		{
+			yield return DebuffAction<Poison>(selector.SelectedEnemy, Value1);
+		}
 	}
 }

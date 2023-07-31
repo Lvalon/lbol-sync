@@ -11,6 +11,12 @@ public sealed class SakuyaDraw : Card
 	public override IEnumerable<BattleAction> OnDiscard(CardZone srcZone)
 	{
 		Battle.DrawAfterDiscard += Value1;
-		return null;
+		return base.OnDiscard(srcZone);
+	}
+
+	public override IEnumerable<BattleAction> OnExile(CardZone srcZone)
+	{
+		Battle.DrawAfterDiscard += Value1;
+		return base.OnExile(srcZone);
 	}
 }

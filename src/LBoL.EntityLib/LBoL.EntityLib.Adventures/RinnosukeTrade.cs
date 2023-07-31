@@ -53,7 +53,7 @@ public sealed class RinnosukeTrade : Adventure
 			Rarity.Rare => GlobalConfig.ExhibitPrices[2], 
 			_ => throw new InvalidOperationException("exhibit rarity out of range."), 
 		};
-		float num2 = GameRun.ShopRng.NextFloat(-0.05f, 0.05f) + 1f;
+		float num2 = GameRun.ShopRng.NextFloat(-0.08f, 0f) + 1f;
 		return Mathf.RoundToInt((float)Mathf.RoundToInt((float)num * num2) * 60f / 100f);
 	}
 

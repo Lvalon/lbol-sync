@@ -412,8 +412,6 @@ public class VnPanel : UiPanel
 
 	private Action _nextButtonHandler;
 
-	private int? _nextButtonStringIndex;
-
 	private readonly Vector2 _debutSize = new Vector2(3840f, 800f);
 
 	private const float AppearDelay = 0.5f;
@@ -470,6 +468,8 @@ public class VnPanel : UiPanel
 	public override PanelLayer Layer => PanelLayer.VisualNovel;
 
 	public bool IsTempLocked { get; set; }
+
+	public int? NextButtonStringIndex { get; private set; }
 
 	public bool AllScreenMode
 	{
@@ -529,7 +529,7 @@ public class VnPanel : UiPanel
 		_skipString = "Reward.Skip".Localize();
 		_skipShopString = "Shop.Skip".Localize();
 		TextMeshProUGUI textMeshProUGUI = nextButtonText;
-		textMeshProUGUI.text = _nextButtonStringIndex switch
+		textMeshProUGUI.text = NextButtonStringIndex switch
 		{
 			0 => _nextString, 
 			1 => _nextStageString, 
@@ -609,12 +609,12 @@ public class VnPanel : UiPanel
 		if (call != null)
 		{
 			_nextButtonHandler = call;
-			_nextButtonStringIndex = index;
 		}
 		nextButton.gameObject.SetActive(active);
 		nextButton.interactable = active;
 		if (index.HasValue)
 		{
+			NextButtonStringIndex = index;
 			TextMeshProUGUI textMeshProUGUI = nextButtonText;
 			textMeshProUGUI.text = index switch
 			{

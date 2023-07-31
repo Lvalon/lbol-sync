@@ -26,7 +26,7 @@ public class BossStation : BattleStation
 			Debug.LogError("GenerateRewards invoked while already has rewards");
 		}
 		float num = GameRun.GameRunEventRng.NextInt(GlobalConfig.BossStationMoney[0], GlobalConfig.BossStationMoney[1]);
-		if (GameRun.Puzzles.HasFlag(PuzzleFlag.PoorBoss))
+		if (GameRun.Puzzles.HasFlag(PuzzleFlag.LowStageRegen))
 		{
 			num *= 0.5f;
 		}

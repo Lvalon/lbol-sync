@@ -13,6 +13,8 @@ namespace LBoL.EntityLib.Cards.Neutral.TwoColor;
 [UsedImplicitly]
 public sealed class HuiyinAttack : Card
 {
+	public override bool DiscardCard => true;
+
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return AttackAction(selector);

@@ -15,7 +15,7 @@ public sealed class TwoBalls : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		List<YinyangCard> list = Library.CreateCards<YinyangCard>(Value1).ToList();
-		if (Battle.Player.Shield > 0)
+		if (IsUpgraded)
 		{
 			foreach (YinyangCard item in list)
 			{

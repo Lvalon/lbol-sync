@@ -12,6 +12,11 @@ public sealed class YukariAttack : Card
 {
 	private bool TurnEndReturn { get; set; }
 
+	protected override void SetGuns()
+	{
+		CardGuns = new Guns(GunName, Value1);
+	}
+
 	protected override void OnEnterBattle(BattleController battle)
 	{
 		HandleBattleEvent(Battle.Player.DamageTaking, OnPlayerDamageTaking);

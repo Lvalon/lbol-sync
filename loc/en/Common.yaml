@@ -150,10 +150,12 @@ StartGame:
   NotShowRandomResultTitle: Unknown Fate
   ShowRandomResultDescription: "Whether to show random results in the event options,\
     \ such as the results of cards, exhibits, etc.\nRandom results are determined\
-    \ for this game and will not change after restarting the game."
+    \ for this game and will not change after restarting the game.\n\n<color=#dd7473>Ohohoho!\
+    \ Have a taste of my power!"
   NotShowRandomResultDescription: "Whether to show random results in the event options,\
     \ such as the results of cards, exhibits, etc.\nRandom results are determined\
-    \ for this game and will not change after restarting the game."
+    \ for this game and will not change after restarting the game.\n\n<color=#dd7473>You\
+    \ don't need my help? Hmph!"
 Museum:
   UpgradedFilter: Upgraded
   UnlockAndReveal: Cards Seen
@@ -334,10 +336,17 @@ Shop:
   - Fair prices all around! Are you sure you don't need anything?
   Skip: Skip
   Remove: Remove Card
-  RemoveSoldOut: Sold-out
   Close: Close
   RemoveTooltip: Remove a card from your library and increase the price each time|
-    {0} money|
+    {0} money|, {1} money max.
+  CardService: Card Service
+  SoldOut: Sold Out
+  Upgrade: Upgrade Card
+  UpgradeService: 'Upgrade:'
+  ShopUpgradePrice: '{0}<sprite="Gold" name="gold">'
+  UpgradeTooltip: "Upgrade a card in the library.\nCost {0} Gold."
+  RemoveService: 'Remove:'
+  ShopRemovePrice: '{0} <sprite="Gold" name="gold">'
 Reward:
   Headers:
   - Excellent!
@@ -585,6 +594,8 @@ Cards:
   RemoveDialog: Confirm Removal
   TransformTips: Choose a card to Transform
   TransformDialog: Confirm Transformation
+  UpgradePrice: "Cost {0} <sprite=\"Gold\" name=\"gold\">\nGold {1} <sprite=\"Gold\"\
+    \ name=\"gold\">"
 ErrorChat:
   CardCostChanged: The cost of specified card has changed.
   UsUsedThisBattle: I've used spell this battle already
@@ -603,6 +614,7 @@ ErrorChat:
   NoCardByMama: There is no such a card with the target cost.
   CardCharm: I feel confused.
   LowLoyalty: I don't have enough Unity with this teammate.
+  CardHuiye: Time is up.
 Explain:
   Title: Note
   LoseShinning: You can always find cards exclusive to the character you're playing
@@ -637,6 +649,9 @@ Explain:
   RemiliaMeet: "1. Replace the cards with the same cost.\n2. Keep the upgrade of the\
     \ card when replacing"
   SaveWhenSelect: Selecting this will save the progress immediately.
+  Power: Power<sprite="Point" name="Power">
+  PowerDescription: "Using a Spell Card consumes a full power gauge.\n(displayed beneath\
+    \ the character portrait)"
 Chat:
   FraudRabbitNoMoney: Not even a single penny left? How lame.
   LoveGirlRespond: I'm so happy!

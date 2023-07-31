@@ -13,6 +13,8 @@ namespace LBoL.EntityLib.Cards.Neutral.Red;
 [UsedImplicitly]
 public sealed class FlanPlayAlone : Card
 {
+	public override bool DiscardCard => true;
+
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return BuffAction<TempFirepower>(Value1);

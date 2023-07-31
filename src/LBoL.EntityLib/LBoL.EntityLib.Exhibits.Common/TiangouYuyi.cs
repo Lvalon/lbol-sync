@@ -5,7 +5,7 @@ using LBoL.Core.Units;
 namespace LBoL.EntityLib.Exhibits.Common;
 
 [UsedImplicitly]
-[ExhibitInfo(ExpireStageLevel = 2)]
+[ExhibitInfo(ExpireStageLevel = 3, ExpireStationLevel = 9)]
 public sealed class TiangouYuyi : Exhibit, IMapModeOverrider
 {
 	public GameRunMapMode? MapMode

@@ -117,6 +117,9 @@ Explain:
   ShinmyoumaruForge: Les cartes d'attaque sont remplacées par des cartes d'attaque
     et les cartes de défense sont remplacées par des cartes de défense.
   SaveWhenSelect: Cette option enregistrera immédiatement votre progression.
+  PowerDescription: "L'utilisation d'une Carte de Sort consomme une pleine jauge d'omnipotence.\n\
+    (affichée sous le portrait du personnage)"
+  Power: Omnipotence<sprite="Point" name="Power">
 MainMenu:
   RestoreGame: Continuer la Partie
   AbandonGame: Abandonner la Partie
@@ -473,7 +476,6 @@ Shop:
   Skip: Passer
   Close: Fermer
   Remove: Supprimer Carte
-  RemoveSoldOut: Épuisé
   BoughtQuotes:
   - Merci pour votre achat.
   CantAffordQuotes:
@@ -486,8 +488,18 @@ Shop:
   Chats:
   - Par ici, chère cliente ~
   - Des prix équitables partout ! Êtes-vous sûr de n'avoir besoin de rien ?
-  RemoveTooltip: Retire une carte de votre bibliothèque et augmente le prix à chaque
-    fois de| {0}|<sprite="Point" name="Gold">
+  RemoveTooltip: "Retirez une carte de la bibliothèque.\nChaque fois que vous l'utiliserez\
+    \ dans cette partie, le prix augmentera de |{0}|<sprite=\"Point\" name=\"Gold\"\
+    > (maximum {1})."
+  CardService: Service de Carte
+  SoldOut: Épuisé
+  Upgrade: Améliorer une Carte
+  UpgradeService: 'Améliorer :'
+  ShopUpgradePrice: '{0}<sprite="Gold" name="gold">'
+  UpgradeTooltip: "Améliorez une carte de la bibliothèque.\nCoûte {0} <sprite=\"Point\"\
+    \ name=\"Gold\">."
+  RemoveService: 'Retirer :'
+  ShopRemovePrice: '{0} <sprite="Gold" name="gold">'
 Cards:
   UpgradeTips: Choisissez une carte à améliorer
   RemoveTips: Choisissez une carte à supprimer
@@ -500,6 +512,8 @@ Cards:
   TransformTips: Choisissez une carte à transformer
   RemoveDialog: Voulez-vous vraiment supprimer la carte ?
   TransformDialog: Voulez-vous vraiment changer de carte ?
+  UpgradePrice: "Coût {0} <sprite=\"Gold\" name=\"gold\">\nArgent {1} <sprite=\"Gold\"\
+    \ name=\"gold\">"
 Reward:
   Headers:
   - Excellent !
@@ -742,8 +756,8 @@ Credits:
   Zackary: Audio
   Sana: Dessin de personnage
   Anima: Animation
-  Zaochuan: Illustration de scène
-  Kyu: Illustration de personnage et de scène
+  Zaochuan: Illustration de Scène
+  Kyu: Illustration de Personnage et Scène
   Illustrator: Illustration des cartes
   Thanks: Remerciements
   Jiong: Service après vente
@@ -768,3 +782,12 @@ Credits:
   English: Localisation anglaise
   Portuguese: Localisation portugaise
   UnuseArt: Art non présenté
+Lifetime:
+  TotalBp: Total des Points Bleus<sprite="Point" name="Point">
+  Perfect: Résoudre Parfaitement l'Incident
+  Title: Statistiques
+  HighestBp: Meilleur Score<sprite="Point" name="Point">
+  Time: Temps de Jeu
+  Game: Nombre de Parties
+  Win: Nombre de Victoires
+  Puzzle: Nombre d'Exigences Surmontées

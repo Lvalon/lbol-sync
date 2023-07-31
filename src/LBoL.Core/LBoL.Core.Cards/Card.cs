@@ -385,6 +385,8 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 
 	private string UpgradedExtraDescription2 => LocalizeProperty("UpgradedExtraDescription2", decorated: true, required: false);
 
+	public int ShowWhichDescription { get; set; }
+
 	private string BaseFlavorText => LocalizeProperty("FlavorText", decorated: false, required: false);
 
 	public string FlavorText => BaseFlavorText?.RuntimeFormat(this);
@@ -416,6 +418,10 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 	{
 		get
 		{
+			if (IsXCost)
+			{
+				return BaseCost;
+			}
 			if (FreeCost || Summoned)
 			{
 				return ManaGroup.Empty;
@@ -423,9 +429,9 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 			ManaGroup corrected = (TurnCost + AdditionalCost + AuraCost).Corrected;
 			corrected = (IsPurified ? corrected.WithoutTrivial() : corrected);
 			BattleController battle = Battle;
-			if (battle != null && battle.CirnoFreezing && Zone == CardZone.Hand)
+			if (battle != null && battle.ManaFreezeLevel > 0 && Zone == CardZone.Hand)
 			{
-				return corrected + ManaGroup.Anys(1);
+				return corrected + ManaGroup.Anys(Battle.ManaFreezeLevel);
 			}
 			return corrected;
 		}
@@ -642,6 +648,8 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 	public virtual bool IsUpgraded { get; private set; }
 
 	public virtual bool UpgradeReplaceImage => false;
+
+	public virtual bool DiscardCard => false;
 
 	public bool IsPlayerCard
 	{
@@ -1043,6 +1051,18 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
+	public Keyword ConfigRelativeKeywords
+	{
+		get
+		{
+			if (!IsUpgraded)
+			{
+				return Config.RelativeKeyword;
+			}
+			return Config.UpgradedRelativeKeyword;
+		}
+	}
+
 	public virtual string PreventCardUsageMessage
 	{
 		get
@@ -1409,6 +1429,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 
 	internal IEnumerable<BattleAction> GetActions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition, IList<DamageAction> damageActions, bool summoning)
 	{
+		bool overrideAnima = false;
 		if (Config.Perform.Length != 0)
 		{
 			if (Config.AutoPerform)
@@ -1418,14 +1439,25 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 					yield return CardPerformAction(i, PerformTargetType.Player);
 				}
 			}
+			string[][] perform = Config.Perform;
+			for (int j = 0; j < perform.Length; j++)
+			{
+				if (int.Parse(perform[j][0]) == 3)
+				{
+					overrideAnima = true;
+				}
+			}
 		}
-		else if (CardType == CardType.Skill)
+		if (!overrideAnima)
 		{
-			yield return SkillAnime;
-		}
-		else if (CardType == CardType.Ability)
-		{
-			yield return SpellAnime;
+			if (CardType == CardType.Skill)
+			{
+				yield return SkillAnime;
+			}
+			else if (CardType == CardType.Ability)
+			{
+				yield return SpellAnime;
+			}
 		}
 		PendingManaUsage = consumingMana;
 		if (selector.Type == TargetType.SingleEnemy)
@@ -2025,32 +2057,50 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		{
 			return string.Empty;
 		}
-		if (Battle != null)
+		switch (ShowWhichDescription)
 		{
+		case 1:
 			if (!IsUpgraded)
 			{
-				return BaseDescription;
+				return ExtraDescription1;
 			}
-			return UpgradedBaseDescription ?? BaseDescription;
-		}
-		string text2;
-		if (!IsUpgraded)
-		{
-			text2 = NonbattleBaseDescription;
-			if (text2 == null)
+			return UpgradedExtraDescription1 ?? ExtraDescription1;
+		case 2:
+			if (!IsUpgraded)
 			{
-				return BaseDescription;
+				return ExtraDescription2;
 			}
-		}
-		else
+			return UpgradedExtraDescription2 ?? ExtraDescription2;
+		default:
 		{
-			text2 = UpgradedNonbattleBaseDescription ?? UpgradedBaseDescription;
-			if (text2 == null)
+			if (Battle != null)
 			{
-				text2 = NonbattleBaseDescription ?? BaseDescription;
+				if (!IsUpgraded)
+				{
+					return BaseDescription;
+				}
+				return UpgradedBaseDescription ?? BaseDescription;
 			}
+			string text2;
+			if (!IsUpgraded)
+			{
+				text2 = NonbattleBaseDescription;
+				if (text2 == null)
+				{
+					return BaseDescription;
+				}
+			}
+			else
+			{
+				text2 = UpgradedNonbattleBaseDescription ?? UpgradedBaseDescription;
+				if (text2 == null)
+				{
+					text2 = NonbattleBaseDescription ?? BaseDescription;
+				}
+			}
+			return text2;
 		}
-		return text2;
+		}
 	}
 
 	public virtual ManaGroup GetXCostFromPooled(ManaGroup pooledMana)
@@ -2166,6 +2216,11 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 	public virtual IEnumerable<BattleAction> GetPassiveActions()
 	{
 		return null;
+	}
+
+	public void SetBattle(BattleController battle)
+	{
+		Battle = battle;
 	}
 
 	public EntityName GetName()

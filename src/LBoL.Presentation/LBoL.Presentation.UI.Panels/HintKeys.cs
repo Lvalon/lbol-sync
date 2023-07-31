@@ -15,4 +15,6 @@ public static class HintKeys
 	public const string EmptyDrawZone = "EmptyDrawZone";
 
 	public const string Reward = "Reward";
+
+	public const string SkipReward = "SkipReward";
 }

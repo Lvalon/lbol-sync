@@ -6,6 +6,8 @@ namespace LBoL.Presentation.Bullet;
 
 public class Piece
 {
+	public PieceConfig Config { get; }
+
 	public int Id { get; }
 
 	public bool Type { get; }
@@ -90,8 +92,11 @@ public class Piece
 
 	public string HitBodySfx { get; }
 
+	public float HitAnimationSpeed { get; }
+
 	public Piece(PieceConfig config)
 	{
+		Config = config;
 		Id = config.Id;
 		Type = config.Type;
 		ProjectileName = config.Projectile;
@@ -130,5 +135,6 @@ public class Piece
 		LastWave = config.LastWave;
 		LaunchSfx = config.LaunchSfx;
 		HitBodySfx = config.HitBodySfx;
+		HitAnimationSpeed = config.HitAnimationSpeed;
 	}
 }

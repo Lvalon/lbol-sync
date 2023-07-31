@@ -238,17 +238,17 @@ public sealed class GameRunController
 
 	public HashSet<GameEntity> TrueEndingProviders { get; } = new HashSet<GameEntity>();
 
-	public float InnerShopPriceMultiplier { get; set; } = 1f;
+	public float ShopPriceMultiplier { get; set; } = 1f;
 
 	public float FinalShopPriceMultiplier
 	{
 		get
 		{
-			if (!Puzzles.HasFlag(PuzzleFlag.ShopPriceRise))
+			if (!Puzzles.HasFlag(PuzzleFlag.LowUpgradeRate))
 			{
-				return InnerShopPriceMultiplier;
+				return ShopPriceMultiplier;
 			}
-			return InnerShopPriceMultiplier * 1.1f;
+			return ShopPriceMultiplier * 1.1f;
 		}
 	}
 
@@ -444,9 +444,9 @@ public sealed class GameRunController
 			item7.GameRun = this;
 		}
 		player.EnterGameRun(this);
-		if (Puzzles.HasFlag(PuzzleFlag.LowMaxHp))
+		if (Puzzles.HasFlag(PuzzleFlag.HalfDrug))
 		{
-			int num = ((float)player.MaxHp * 0.9f).CeilingToInt();
+			int num = Math.Max(1, player.MaxHp - 10);
 			player.SetMaxHp(num, num);
 		}
 		GainExhibitInstantly(initExhibit);
@@ -1615,6 +1615,11 @@ public sealed class GameRunController
 			return;
 		}
 		RemoveDeckCards(new Card[1] { card });
+	}
+
+	public void RemoveDeckCard(Card card, bool triggerVisual = false)
+	{
+		RemoveDeckCards(new Card[1] { card }, triggerVisual);
 	}
 
 	public void RemoveDeckCards(IEnumerable<Card> cards, bool triggerVisual = true)

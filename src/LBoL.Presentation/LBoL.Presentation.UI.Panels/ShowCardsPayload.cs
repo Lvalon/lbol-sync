@@ -16,4 +16,10 @@ public class ShowCardsPayload
 	public ShowCardsType ShowType { get; set; }
 
 	public bool HideActualOrder { get; set; }
+
+	public IReadOnlyList<Card> PayCards { get; set; }
+
+	public int Money { get; set; }
+
+	public int Price { get; set; }
 }

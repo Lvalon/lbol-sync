@@ -51,9 +51,9 @@ title: Main
     <<removeDeckCard {escape($desc2)}>>
     <<crossfadeAdventureImage "2" 0.2>>
     A foul-smelling powder wafts from Eternity's wings... {getPlayerShortName()} feels dizzy… #line:04ad2ac
-    <<damage {$hpLoseLow}>>
     <<uiSound Crash>>
     <<shake 1>>
+    <<damage {$hpLoseLow}>>
 -> [Grant Change] Lose {$hpLoseHigh} life, choose a card from the deck to transform into an uncommon card. #line:0786492
     <<if getPlayerId() == "Cirno">>
         <<lPlayerName>>
@@ -71,7 +71,7 @@ title: Main
     <<transformDeckCard {escape($desc3)} {$transformCard}>>
     <<crossfadeAdventureImage "4" 0.2>>
     Eternity's wings gives off an extremely foul-smelling powder... {getPlayerShortName()} blacks out from the smell… #line:0c16a46
-    <<damage {$hpLoseHigh}>>
     <<uiSound Crash>>
     <<shake 2>>
+    <<damage {$hpLoseHigh}>>
 ===

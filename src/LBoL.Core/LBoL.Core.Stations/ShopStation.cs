@@ -21,9 +21,11 @@ public sealed class ShopStation : Station
 
 	public List<ShopItem<Exhibit>> ShopExhibits { get; private set; }
 
-	public bool CanRemoveDeckCard { get; internal set; } = true;
+	public bool CanUseCardService { get; internal set; } = true;
 
-	public int RemoveDeckCardPrice => GameRun.ShopRemoveCardPriceOverride ?? (50 + GameRun.ShopRemoveCardCounter * 25);
+	public int UpgradeDeckCardPrice => 50;
+
+	public int RemoveDeckCardPrice => GameRun.ShopRemoveCardPriceOverride ?? Math.Min(50 + GameRun.ShopRemoveCardCounter * 25, 100);
 
 	protected internal override void OnEnter()
 	{
@@ -65,7 +67,7 @@ public sealed class ShopStation : Station
 			Rarity.Rare => GlobalConfig.ToolPrices[2], 
 			_ => throw new ArgumentOutOfRangeException(), 
 		})));
-		float num2 = GameRun.ShopRng.NextFloat(-0.05f, 0.05f) + 1f;
+		float num2 = GameRun.ShopRng.NextFloat(-0.08f, 0f) + 1f;
 		num *= num2;
 		if (isDiscounted)
 		{
@@ -83,7 +85,7 @@ public sealed class ShopStation : Station
 			Rarity.Rare => GlobalConfig.ExhibitPrices[2], 
 			_ => throw new ArgumentOutOfRangeException(), 
 		};
-		float num2 = GameRun.ShopRng.NextFloat(-0.05f, 0.05f) + 1f;
+		float num2 = GameRun.ShopRng.NextFloat(-0.08f, 0f) + 1f;
 		return Mathf.RoundToInt(num * num2);
 	}
 
@@ -133,6 +135,18 @@ public sealed class ShopStation : Station
 		}
 	}
 
+	public void UpgradeDeckCard(Card card)
+	{
+		GameRunController gameRun = GameRun;
+		if (gameRun.Money < UpgradeDeckCardPrice)
+		{
+			throw new InvalidOperationException("Insufficient fund");
+		}
+		gameRun.ConsumeMoney(UpgradeDeckCardPrice);
+		gameRun.UpgradeDeckCard(card, triggerVisual: true);
+		CanUseCardService = false;
+	}
+
 	public void RemoveDeckCard(Card card)
 	{
 		GameRunController gameRun = GameRun;
@@ -141,8 +155,8 @@ public sealed class ShopStation : Station
 			throw new InvalidOperationException("Insufficient fund");
 		}
 		gameRun.ConsumeMoney(RemoveDeckCardPrice);
-		gameRun.RemoveDeckCards(new Card[1] { card });
-		CanRemoveDeckCard = false;
+		gameRun.RemoveDeckCard(card, triggerVisual: true);
+		CanUseCardService = false;
 		int shopRemoveCardCounter = gameRun.ShopRemoveCardCounter + 1;
 		gameRun.ShopRemoveCardCounter = shopRemoveCardCounter;
 	}

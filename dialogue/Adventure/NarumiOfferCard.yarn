@@ -27,10 +27,10 @@ title: Misfortune
 <<lEnemyName Narumi>>
 "Hey, this isn't a recycling bin! Take this!" #line:08fd27d
 -> [Continue] Lose {$hpLose} life. #line:0ff3d42
-    <<damage {$hpLose}>>
     <<uiSound Crash>>
     <<shake 1>>
     Narumi hammers her little fist on {getPlayerName()}'s chest. #line:0e989ef
+    <<damage {$hpLose}>>
 ===
 
 title: Common

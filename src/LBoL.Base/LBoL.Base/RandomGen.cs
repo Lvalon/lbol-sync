@@ -190,6 +190,6 @@ public sealed class RandomGen
 
 	public float NextFloat(float a, float b)
 	{
-		return NextFloat() * (b - a);
+		return a + NextFloat() * (b - a);
 	}
 }

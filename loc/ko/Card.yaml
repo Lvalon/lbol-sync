@@ -13,9 +13,8 @@ ReimuBlockR:
 YaoguaiBuster:
   FlavorText: 요괴가 "아악"이라고 울 뿐만 아니라, 업그레이드 하고 나면 "아아악"하고 운다니까요!
   Name: 요괴 버스터
-  Description: 피해를 {Damage}씩 {Value1}번 줍니다.
+  Description: "피해를 {Damage}씩 {Value1}번 줍니다.\n|허약|을 {Value2} 줍니다."
 DoubleJiejie:
-  UpgradedDescription: "피해를 {Damage}씩 {Value1}번 줍니다.\n"
   Name: 이중결계
   Description: "피해를 {Damage} 줍니다.\n만약 {PlayerName}가 |보호막|을 갖고 있다면,\n피해를 {Damage}씩\
     \ {Value1}번 줍니다."
@@ -211,7 +210,7 @@ KuosanJiejie:
   FlavorText: 유색 마나가 필요해... 더... 많이...!
 ReimuFestival:
   Name: 카미자쿠라 무도
-  Description: 내 턴 시작 시 |일시 화력|을 {Value1} 얻습니다.
+  Description: "|일시 화력|을 {Value1} 얻습니다.\n내 턴 시작 시 |일시 화력|을 {Value1} 얻습니다."
   FlavorText: 하쿠레이 신사의 새로운 주 수입원(인기 만점).
 ReimuLucky:
   Name: 길첨개운
@@ -223,10 +222,9 @@ ShensheRichang:
   FlavorText: 오늘도 좋은 날씨!
 TwoBalls:
   Name: 균형의 구슬
-  Description: '|음양옥|을 {Value1}장 얻습니다.
-
-    |보호막|이 있다면 |음양옥|의 코스트가 {Mana} 감소합니다.'
+  Description: '|음양옥|을 {Value1}장 얻습니다.'
   FlavorText: 무극에서 태극이 나오고, 태극에서 음양이 나온다.
+  UpgradedDescription: 코스트가 {Mana} 감소한 |음양옥|을 {Value1}장 얻습니다.
 HuanxiangBlock:
   Name: 환상의 테두리
   Description: 카드가 |소멸|될 때마다 |방어|를 {Value1} 얻습니다.
@@ -333,7 +331,7 @@ DanceAroundLake:
   FlavorText: 가장 일찍 일어난 나는, 그 냉혹하고 과격한 무용에 오랫동안 매료되어 있었다. 이윽고 비가 내리기 시작해 정신이 들었을 때
     그 무녀의 모습은 어디에도 없었다.
 Qingshan:
-  Description: "|방어|를 {Block} 얻습니다. \n이 카드가 |소멸|되면 {Mana}를 얻습니다."
+  Description: "|방어|를 {Block} 얻습니다. \n손에 있는 무작위 |액운|이나 상태 카드를 {Value1}장 |소멸|시킵니다."
   Name: 가는 곳마다 청산
 MarisaAttackB:
   Name: 일루전 레이저
@@ -365,6 +363,7 @@ WinterWarm:
 NightSeeStar:
   Description: "|예지| {Scry}.\n카드를 {Value1}장 뽑습니다."
   Name: 밤하늘 관측
+  FlavorText: 별 하나에 야간 비행과, 별 하나에 포션 정제와, 별 하나에 이중촉발제와, 별 하나에 물약, 물약...
 RainbowStar:
   Description: "피해를 {Damage} 줍니다.\n|<sprite=\"ManaSprite\" name=\"1\">를 지불할 시|: 피해가\
     \ {Value1} 증가합니다.\n|<sprite=\"ManaSprite\" name=\"P\">를 지불할 시|: 피해가 {Value2} 증가합니다."
@@ -374,9 +373,10 @@ ShinningPotion:
     \ 대신 두 장을 섞어 넣습니다."
   Name: 야광 버섯
 RedLaser:
-  Description: "피해를 {Damage} 줍니다.\n|과충전 {Value2}|: 대신 피해를 {Damage}씩 {Value1}번 줍니다."
+  Description: "피해를 {Damage} 줍니다.\n|과충전 {Value2}|: 대신 피해를 {UpgradeDamage} 주고, 추가로\
+    \ |취약|을 {Value1} 줍니다."
   Name: 가연 레이저
-  UpgradedDescription: 피해를 {Damage}씩 {Value1}번 줍니다.
+  UpgradedDescription: "피해를 {Damage} 줍니다.\n|취약|을 {Value1} 줍니다."
   FlavorText: 겨울철 동파 사고 예방 조치.
 Potion:
   Name: 불안정한 물약
@@ -409,12 +409,14 @@ HuojianSaoba:
 JinjiBlock:
   Name: 긴급방어
   Description: '|방어|를 {Block} 얻습니다.'
+  FlavorText: '"휴~ 위험했네, 이제 내 차례야!"'
 Alioth:
   Description: "|예지| {Scry}.\n카드를 {Value1}장 뽑습니다.\n|충전|을 {Value2} 얻습니다."
   Name: 알리오스
 ScryAttack:
   Description: "피해를 {Damage} 줍니다.\n|예지|할 때마다 이 카드를 버린 카드 더미에서 손으로 가져옵니다."
   Name: 인도하는 별
+  FlavorText: 바깥 세계에서는 밤하늘에서 북두칠성을 찾는 길찾기 방법이 더는 전해지지 않는다고 합니다.
 ScryBlock:
   Name: 사전계획
   Description: '|예지|할 때마다 |방어|를 {Value1} 얻습니다.'
@@ -476,7 +478,8 @@ ThrowBigStar:
     \ 두 번 줍니다."
 ShootMoon:
   Name: 슛 더 문
-  Description: "피해를 {Damage} 줍니다.\n|과충전 {Value2}|: 추가로 |그레이즈|를 {Value1} 얻습니다."
+  Description: "피해를 {Damage}씩 {AttackTimes}번 줍니다.\n|과충전 {Value2}|: 추가로 |그레이즈|를 {Value1}\
+    \ 얻습니다."
 Psychedelic:
   Name: 환혹
   Description: '|턴 종료 시|: 체력을 {Value1} 잃고, <sprite="Point" name="Power">를 {Value2}
@@ -499,7 +502,7 @@ Xiaozhuo:
 ReimuShrine:
   FlavorText: '"하쿠레이 잿날 축제"는 3인칭 슈팅 경영 연애 시뮬레이션 게임이다... (더보기)'
   Name: 하쿠레이 잿날 축제
-  Description: 내 턴 시작 시 |일시 영력|을 {Value1} 얻습니다.
+  Description: "|일시 영력|을 {Value1} 얻습니다.\n내 턴 시작 시 |일시 영력|을 {Value1} 얻습니다."
 ReimuDrink:
   UpgradedDescription: "체력을 {Value1} 회복합니다.\n|일시 화력|을 {Value1} 얻습니다.\n|가벼운 한 잔|을 {Value2}장 얻습니다."
   Name: 어신주
@@ -794,9 +797,11 @@ AttackMagic:
 SakuyaSleep:
   Name: 잠깐의 휴식
   Description: "|채홍|을 한 장 얻습니다.\n턴을 종료합니다."
+  UpgradedDescription: '|채홍|을 한 장 얻습니다.'
 Lijian:
   Name: 흐릿한 칼날
-  Description: "피해를 {Damage} 줍니다.\n|카드를 뽑을 시|: 이번 전투에서 코스트가 {Mana} 감소합니다."
+  Description: "피해를 {Damage} 줍니다.\n카드를 {Value1}장 뽑습니다.\n|카드를 뽑을 시|: 이번 전투에서 코스트가 {Mana}\
+    \ 감소합니다."
 SakuyaBlockU:
   Name: 위험 감지
   Description: '|방어|를 {Block} 얻습니다.'
@@ -834,8 +839,8 @@ SakuyaGoOut:
   Name: 출진 준비
   Description: "카드를 {Value1}장 뽑습니다.\n손에서 카드 {Value1}장을 골라 버립니다.\n{Mana}를 얻습니다."
 BladePower:
-  Description: "|화력|을 {Value1} 얻습니다.\n|카드를 뽑을 시|: 손에 {SelfName}만이 있다면 |일시적으로| 코스트가\
-    \ {Mana}가 됩니다."
+  Description: "|화력|을 {Value1} 얻습니다.\n|카드를 뽑을 시|: 손에 {SelfName}만이 있다면 효과가 두 배가 됩니다.\
+    \ 단 손에서 떠날 시 효과를 잃습니다."
   Name: 은빛 질주
 ReimuHeavyAttack:
   Name: 하쿠레이 일격
@@ -895,7 +900,7 @@ GainKnife:
   Description: 내 턴 시작 시 |단검|을 {Value1}장 얻습니다.
 BulletStudy:
   Name: 탄막 연구
-  Description: "피해를 {Damage} 줍니다.\n|과충전 {Value2}|: 추가로 |보호막|을 {Shield} 얻습니다."
+  Description: "|방어|를 {Block} 얻습니다.\n|과충전 {Value2}|: 추가로 |보호막|을 {Shield} 얻습니다."
   FlavorText: 상대의 탄막을 자신의 지식으로 바꿔 연구하는 마리사는 어리지만서도 벌써 여러 권의 책을 낸 경험이 있습니다.
 EventHorizon:
   Name: 이벤트 호라이즌
@@ -907,7 +912,8 @@ HuoliQuankai:
   Description: "|버스트| 시 세 배의 피해를 가합니다.\n|충전|을 {Value1} 얻습니다."
 MasterOfCollection:
   Name: 수집 전문가
-  Description: 카드가 |보존|될 시 해당 카드의 코스트를 이번 전투동안 무작위 마나 {Value1}개 낮춥니다.
+  Description: "손에서 카드를 최대 {Value2}장까지 골라 |보존|합니다.\n카드가 |보존|될 시 해당 카드의 코스트를 이번 전투동안\
+    \ 무작위 마나 {Value1}개 낮춥니다."
 ChargingPotion:
   Name: 방사성 원소
   Description: "|불안정한 물약|이 발동될 때마다 |충전|을 {Value1} 얻습니다.\n|불안정한 물약|을 {Value2}장 얻습니다."
@@ -981,12 +987,13 @@ ManaJungle:
 KnifeBounce:
   Name: 나이프 도탄
   Description: "피해를 {Damage} 줍니다.\n|단검|을 {Value1}장 얻습니다."
+  UpgradedDescription: "피해를 {Damage} 줍니다.\n|단검|을 {Value1}장 얻습니다.\n|록온|을 {Value2} 줍니다."
 ChargingToMana:
   Name: 차지 컨버터
   Description: 모든 |충전|을 잃습니다. 이렇게 잃은 |충전|만큼 {Mana}를 얻고 카드를 한 장 뽑습니다.
 JungleMaster:
   Name: 숲의 주민
-  Description: "|방어|를 {Block} 얻습니다.\n|전투 시작 시|: |보호막|을 {Value1} 얻습니다."
+  Description: "|전투 시작 시|: {SelfName}을 |소멸|시키고 |보호막|을 {Value1} 얻습니다."
 MarisaHoldCard:
   Name: 버리기 아까운 것
   Description: "손의 카드를 최대 {Value1}장 골라 한 턴 간 |보존|합니다.\n|방어|를 {Block} 얻습니다."
@@ -1005,8 +1012,7 @@ IceSpark:
   Description: 모든 적에게 피해를 {Damage} 주고, |빙결|을 가합니다.
 SakuyaInvestigate:
   Name: 일시정지 탐정
-  Description: "|록온|을 {Value1} 줍니다.\n추가 턴을 진행할 시 |소멸|된 카드 더미에서 이 카드를 |일시적으로| {Mana}\
-    \ 코스트로 만들고 가져옵니다."
+  Description: "|록온|을 {Value1} 줍니다.\n추가 턴을 진행할 시 |소멸|된 카드 더미에서 이 카드를 가져옵니다."
 AyaNewsReimuSp:
   Description: '|턴 종료 시|: |영력|을 {Value1} 잃습니다.'
   Name: 붕붕마루 레이무 특간호
@@ -1074,7 +1080,7 @@ AyaNewsCirnoSp:
   Description: '|턴 종료 시|: |영력|을 {Value1} 잃습니다.'
   FlavorText: 월도만상전 특집! {PlayerName}와 관련된 유언비어들을 한데 모았다!
 SakuyaDraw:
-  Description: '|버릴 시|: 카드를 {Value1}장 뽑습니다.'
+  Description: '|버리거나 소멸될 시|: 카드를 {Value1}장 뽑습니다.'
   Name: 흠 없는 완벽함
 PrepareParty:
   Description: "손의 카드 한 장을 뽑을 카드 더미의 맨 위에 올려놓습니다.\n|방어|를 {Block} 얻습니다."
@@ -1110,7 +1116,7 @@ TimeLord:
   Description: '|시간 펄스|를 {Value1} 얻습니다.'
   Name: 시공의 지배자
 SakuyaDio:
-  Name: 네 차례다
+  Name: 다음은 너다!
   Description: "|단검|을 사용할 때, 적에게 |록온|을 {Value1} 줍니다.\n지금 턴을 종료하고, 내 턴을 한 차례 더 진행합니다.\n\
     해당 추가 턴 시작 시, 카드를 뽑지 않고 |단검|을 {Value2}장 얻습니다."
 ShengquanZaiwo:
@@ -1141,7 +1147,8 @@ SakuyaSpeedup:
 SakuyaDetective:
   Name: 지명수배
   FlavorText: 잊고 계셨겠지만, 범인을 쫓는게 주 스토리라구요.
-  Description: "이변의 진범을 상대할 시, 전투 시작 시 피해를 {Value1} 줍니다.\n(누계 {BossDamage})"
+  Description: "카드를 {Value2}장 뽑습니다.\n이변의 진범을 상대할 시, 전투 시작 시 피해를 {Value1} 줍니다.\n(누계\
+    \ {BossDamage})"
 AutoKnife:
   Description: "이번 전투동안 |단검|이 전부 |자동 소멸|합니다.\n|단검|을 {Value1}장 얻습니다."
   FlavorText: 우리 애는 잘 물어요.
@@ -1315,7 +1322,7 @@ NitoriUnderWater:
   Description: '|광학미채|를 {Value1} 얻습니다.'
 ShuimiUnderWater:
   Name: 가라앉은 뱃유령
-  Description: '|버릴 시|: {Mana}를 얻습니다.'
+  Description: '|버리거나 소멸될 시|: {Mana}를 얻습니다.'
 SakuyaLock:
   Name: 타임 락다운
   Description: "<color=#B7F0FF>사쿠야</color>의 |실버 락다운|을 발동시킵니다.\n(피해를 {Value1} 받습니다.)"
@@ -1351,9 +1358,8 @@ ColdSnap:
 DiamondBlizzard:
   Name: 다이아몬드 블리자드
   Description: "모든 적에게 피해를 {Damage} 줍니다.\n|선택|: 모든 적에게 |빙결|을 가합니다; 혹은 |방어|를 {Block} 얻습니다."
-DiamondBlizzardCold:
-  Description: 피해와 함께 |빙결|을 가합니다.
-  Name: '다이아몬드 블리자드: 한랭'
+  ExtraDescription1: "모든 적에게 피해를 {Damage} 줍니다.\n모든 적에게 |빙결|을 가합니다."
+  ExtraDescription2: "모든 적에게 피해를 {Damage} 줍니다.\n|방어|를 {Block} 얻습니다."
 ColdChain:
   Description: 뽑을 카드 더미에서 최대 {Value1}장을 골라 손으로 가져옵니다. 해당 카드는 |보존|이 붙습니다.
   Name: 콜드 체인
@@ -1395,21 +1401,14 @@ HuiyinRetain:
 CirnoConsider:
   Name: 심사숙고
   Description: '|선택|: |방어|를 {Block} 얻습니다; 혹은 카드를 {Value1}장 뽑습니다.'
-CirnoConsiderDefense:
-  Name: '심사숙고: 적막'
-  Description: '|방어|를 얻습니다.'
-CirnoConsiderDraw:
-  Name: '심사숙고: 각성'
-  Description: 카드를 뽑습니다.
+  ExtraDescription1: '|방어|를 {Block} 얻습니다.'
+  ExtraDescription2: 카드를 {Value1}장 뽑습니다.
 FairyWrath:
   Name: 자연의 분노
   Description: "모든 적에게 피해를 {Damage} 줍니다.\n손에 소환된 |탐험 조수, 대요정|이 있을 경우 |한여름의 꽃|을 {Value1}장\
     \ 얻습니다."
   UpgradedDescription: "모든 적에게 피해를 {Damage} 줍니다.\n손에 소환된 |탐험 조수, 대요정|이 있을 경우 |한여름의\
     \ 꽃+|을 {Value1}장 얻습니다."
-DiamondBlizzardDefense:
-  Name: '다이아몬드 블리자드: 방어'
-  Description: 피해를 가하면서 |방어|를 얻습니다.
 FairyAllOut:
   Name: 전원 출동
   Description: "모든 적에게 피해를 {Damage} 줍니다.\n손에 있는 모든 소환된 |동료| 카드의 |f:패시브 능력|을 발동시킵니다."
@@ -1440,7 +1439,7 @@ ArtificialJewellery:
   Name: 인공 보석
 CirnoFire:
   Name: 불타는 얼음
-  Description: "|화력|을 {Value1} 얻습니다.\n|빙결|이 있는 적 한 명마다 코스트가 {Mana} 감소합니다."
+  Description: "|화력|을 {Value1} 얻습니다.\n|빙결|이 있는 적 한 명마다 효과가 {Value2} 상승합니다."
 FrozenThrone:
   Name: 얼어붙은 왕좌
   Description: 내 턴 시작 시 |얼음 조각+|을 한 장 얻습니다.
@@ -1457,7 +1456,7 @@ Xiguadao:
   FlavorText: 초⑨무신패참!
 HuiyeMana:
   Name: 타케토리모노가타리
-  Description: 내 턴 시작 시 무작위 마나를 {Value1}개 얻습니다. 매 턴마다 {Value1}씩 증가합니다.
+  Description: 내 턴 시작 시 {Mana}를 {Value1}개 얻습니다. 매 턴마다 {Value1}씩 증가합니다.
   FlavorText: 반짝이는 죄인의 전설을 들려주는 자장가.
 RangziSeed:
   UpgradedDescription: 뽑을 카드 더미의 맨 위에 |보충|이 붙은 |채홍|을 한 장 추가합니다.
@@ -1479,6 +1478,7 @@ ReadBook:
 FlanBlack:
   Description: "|d:해당 카드는 아직 준비중입니다.\n차후의 업데이트를 기다려 주세요!|"
   Name: 악마화
+  FlavorText: 사랑과 오웬의 이름으로 너를 용서하지 않겠다!
 LarvaCure:
   Description: "|중독|을 제거합니다.\n|사용 제한 [{DeckCounter}]|"
   Name: 해독제
@@ -1487,8 +1487,8 @@ TriggerAllPassive:
   Description: 모든 인형의 패시브 효과를 전부 발동시킵니다.
 CirnoFreeze:
   Name: 마나 동결
-  Description: "손에 {SelfName}이 있을 경우, 손에 있는 다른 모든 카드의 코스트가 {Mana} 증가합니다.\n카드를 사용할\
-    \ 때마다 손에 있는 {SelfName}을 한 장씩 |소멸|시킵니다."
+  Description: "손에 {SelfName}가 있을 경우, 손에 있는 다른 모든 카드의 코스트가 {Mana}씩 증가합니다.\n다른 카드를\
+    \ {FreezeTimes}번 낸 후 {SelfName}를 |소멸|시킵니다."
 Wushuai:
   Name: 능렬검광
   Description: '|카드를 뽑을 시|: |록온|을 {Value1} 받습니다. 이후 {SelfName}은 |소멸|됩니다.'
@@ -1533,10 +1533,6 @@ BlackPoison:
 LimaoAttack:
   Name: 보름달의 폼포코링
   Description: "모든 적에게 피해를 {Damage} 주고 {Mana}를 얻습니다.\n|성장|: {Mana}를 추가로 얻습니다."
-TigerNeijin:
-  Name: 적막한 분노
-  Description: "|화력|을 {Value1} 얻습니다.\n막히지 않은 공격 피해를 받을 시 소멸된 카드 더미에서 이 카드를 손으로 가져오고,\
-    \ {SelfName}로 얻는 화력이 {Value2} 상승합니다."
 FangxiangAttack:
   Description: "목표가 |중독|된 상태라면 피해를 {Damage}만큼 {Value2}번 줍니다.\n|중독|되지 않았다면 |중독|을 {Value1}\
     \ 줍니다."
@@ -1579,6 +1575,7 @@ VampireShoot1:
 ShannvAttack:
   Description: "피해를 {Damage} 줍니다.\n|중독|을 {Value1} 줍니다."
   Name: 필드 미아즈마
+  UpgradedDescription: "피해를 {Damage} 줍니다.\n모든 적에게 |중독|을 {Value1} 줍니다."
 YuyukoDebuff:
   Name: 무수의 꿈
   Description: '|허약|과 |취약|을 {Value1} 줍니다.'
@@ -1753,7 +1750,7 @@ LilyChun:
     \ 카드군|은 마나, 색상 및 소유자 제한에서 자유롭습니다."
 XiangziEcho:
   Name: 마운틴 에코
-  Description: 손에서 카드를 {Value1}장 고릅니다. 해당 카드에 |메아리|를 붙입니다.
+  Description: 손에서 카드를 {Value1}장 고르고, 해당 카드에 |메아리|를 붙입니다.
   FlavorText: 「야————호————」
 YukariBox:
   Name: 열린 패물함
@@ -1785,7 +1782,7 @@ YinyangQueen:
   Name: 장인 미스마루
   Description: '{FriendP}|방어|와 |보호막|을 {Value2} 얻습니다.'
   ExtraDescription1: '{FriendA}무작위 |홍룡음양옥| {Value1}장을 얻습니다.'
-  ExtraDescription2: '{FriendU}이번 전투 중 모든 |음양옥|의 효과가 두 배가 됩니다. 즉시 |홍룡음양옥|을 획득합니다.'
+  ExtraDescription2: '{FriendU}이번 전투 중 모든 |음양옥|의 기본 효과가 두 배가 됩니다. 즉시 |홍룡음양옥|을 획득합니다.'
 SanaeRice:
   Name: 오곡풍양 라이스 샤워
   Description: "지니고 있는 모든 부정적 효과를 제거합니다.\n체력을 {Value1} 회복합니다."
@@ -1826,7 +1823,7 @@ LongArm:
     \ 시 {Mana}를 얻습니다."
 RuowujiCard:
   Name: 역린의 거친 파도
-  Description: 모든 적에게 피해를 {Damage} 주고 |침수|를 {Value1} 줍니다.
+  Description: "모든 적에게 피해를 {Damage} 주고 |침수|를 {Value1} 줍니다.\n|침수| 스택은 누적되지 않습니다."
 BaitianCard:
   Description: "|방어|를 {Block} 얻습니다.\n버린 카드 더미에서 카드를 한 장 골라 뽑을 카드 더미의 맨 위로 보내고, 해당\
     \ 카드의 무작위 코스트를 {Value1} 감소시킵니다."
@@ -1939,7 +1936,9 @@ SunnyFriend:
   Description: '{FriendP}무작위 적에게 피해를 {Damage}씩 {Value1}번 줍니다.'
 ClownpieceFriend:
   Name: 광기의 요정, 클라운피스
-  Description: '{FriendS}{StartMana}를 얻습니다.'
+  Description: '{FriendS}{StartMana}를 얻습니다.
+
+    {FriendP}|일시 화력|을 {Value2} 얻습니다.'
   UpgradedExtraDescription1: '{FriendA}카드를 {Value1}장 뽑습니다.'
   ExtraDescription2: '{FriendU}{Mana}를 얻습니다. 버린 카드 더미에 |광기|를 한 장 섞어넣습니다.'
   ExtraDescription1: '{FriendA}카드를 {Value1}장 뽑습니다. 버린 카드 더미에 |광기|를 한 장 섞어넣습니다.'
@@ -2117,3 +2116,32 @@ DoubleJK:
   Name: 세기의 더블 에스퍼
   Description: "앞으로 매 턴 최대 {Limit}장까지만 사용할 수 있게 됩니다.\n{PlayerName}의 턴 종료 시 해당 턴이 추가\
     \ 턴이 아닌 경우 가진 방어를 보존하고 추가 턴을 진행합니다."
+AnimalSpirit:
+  Name: 축생계 폭동
+  Description: "손에 있는 다른 카드들에 동물령이 깃들어, 다음 무작위 효과들 중 하나를 얻습니다.\n늑대령: |메아리|를 얻습니다.\n\
+    수달령: |보충|을 얻습니다.\n수리령: 일시적으로 코스트가 {Mana}가 됩니다."
+  UpgradedDescription: "손에 있는 다른 카드들과 뽑을 카드 더미의 무작위 카드 {Value1}장에 동물령이 깃들어, 다음 무작위\
+    \ 효과들 중 하나를 얻습니다.\n늑대령: |메아리|를 얻습니다.\n수달령: |보충|을 얻습니다.\n수리령: 일시적으로 코스트가 {Mana}가\
+    \ 됩니다."
+YukariFriend:
+  Name: 환상의 경계, 야쿠모 유카리
+  Description: '{FriendP}이번 턴 사용한 방어 카드의 수만큼({Fire}장) |화력|을 얻습니다.'
+  ExtraDescription1: '{FriendA}|소멸|된 카드를 한 장 골라 다시 손으로 가져옵니다.'
+  ExtraDescription2: '{FriendU}내 턴 시작 시 손에 무작위 중립 삼색 카드를 한 장 가져옵니다. 그 카드는 |일시적으로|
+    {Mana}의 코스트를 갖고, |휘발성|을 지닙니다.'
+NightMana2:
+  Description: "손에 {SelfName}가 있을 경우, 손에 있는 다른 모든 카드의 코스트가 {Mana}씩 증가합니다.\n다른 카드를\
+    \ {FreezeTimes}번 낸 후 {SelfName}를 |소멸|시킵니다."
+  Name: '기나긴 밤: 축시'
+NightMana1:
+  Name: '기나긴 밤: 자시'
+  Description: "손에 {SelfName}가 있을 경우, 손에 있는 다른 모든 카드의 코스트가 {Mana}씩 증가합니다.\n다른 카드를\
+    \ {FreezeTimes}번 낸 후 {SelfName}를 |소멸|시킵니다."
+NightMana3:
+  Name: '기나긴 밤: 인시'
+  Description: "손에 {SelfName}가 있을 경우, 손에 있는 다른 모든 카드의 코스트가 {Mana}씩 증가합니다.\n다른 카드를\
+    \ {FreezeTimes}번 낸 후 {SelfName}를 |소멸|시킵니다."
+NightMana4:
+  Name: '기나긴 밤: 묘시'
+  Description: "손에 {SelfName}가 있을 경우, 손에 있는 다른 모든 카드의 코스트가 {Mana}씩 증가합니다.\n다른 카드를\
+    \ {FreezeTimes}번 낸 후 {SelfName}를 |소멸|시킵니다."

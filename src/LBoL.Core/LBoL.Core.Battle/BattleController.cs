@@ -327,9 +327,9 @@ public class BattleController
 
 	public int CardExtraGrowAmount { get; set; }
 
-	public bool CirnoFreezing { get; set; }
+	public int ManaFreezeLevel { get; set; }
 
-	public bool PlayedCardInCirnoFreezing { get; set; }
+	public int PlayedCardInManaFreezeLevel { get; set; }
 
 	public int FriendPassiveTimes { get; set; } = 1;
 
@@ -1258,7 +1258,7 @@ public class BattleController
 		RandomGen gameRunEventRng = GameRun.GameRunEventRng;
 		MinMax powerLoot = enemy.Config.PowerLoot;
 		int num = gameRunEventRng.NextInt(powerLoot.Min, powerLoot.Max) + gameRunEventRng.NextInt(GameRun.ExtraPowerLowerbound, GameRun.ExtraPowerUpperbound);
-		if (enemy.Config.Type == EnemyType.Boss && GameRun.Puzzles.HasFlag(PuzzleFlag.PoorBoss))
+		if (enemy.Config.Type == EnemyType.Boss && GameRun.Puzzles.HasFlag(PuzzleFlag.LowStageRegen))
 		{
 			num = ((float)num * 0.5f).RoundToInt();
 		}
@@ -1689,5 +1689,26 @@ public class BattleController
 	internal void TriggerWaitingPlayerInput()
 	{
 		WaitingPlayerInput?.Invoke();
+	}
+
+	public void CheckManaFreeze()
+	{
+		ManaFreezeLevel = 0;
+		List<ManaFreezer> list = new List<ManaFreezer>();
+		foreach (Card item2 in HandZone)
+		{
+			if (item2 is ManaFreezer item)
+			{
+				list.Add(item);
+			}
+		}
+		if (list.Count <= 0)
+		{
+			return;
+		}
+		foreach (ManaFreezer item3 in list.Where((ManaFreezer card) => card.FreezeLevel > ManaFreezeLevel))
+		{
+			ManaFreezeLevel = item3.FreezeLevel;
+		}
 	}
 }

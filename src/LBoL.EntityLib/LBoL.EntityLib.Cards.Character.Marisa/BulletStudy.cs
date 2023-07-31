@@ -12,11 +12,14 @@ public sealed class BulletStudy : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return AttackAction(selector);
 		if (Overdrive(Value2))
 		{
 			yield return OverdriveAction(Value2);
-			yield return DefenseAction(cast: false);
+			yield return DefenseAction();
+		}
+		else
+		{
+			yield return DefenseAction(Block.Block, 0);
 		}
 	}
 }

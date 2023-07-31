@@ -16,6 +16,8 @@ namespace LBoL.EntityLib.Cards.Character.Cirno;
 [UsedImplicitly]
 public sealed class IceSaber : Card
 {
+	public override bool DiscardCard => true;
+
 	public override Interaction Precondition()
 	{
 		List<Card> list = (from c in Battle.HandZone

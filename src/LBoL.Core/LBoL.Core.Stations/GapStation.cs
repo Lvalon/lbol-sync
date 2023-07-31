@@ -22,8 +22,12 @@ public sealed class GapStation : Station
 		drinkTea.AdditionalPower = GameRun.DrinkTeaAdditionalEnergy;
 		drinkTea.AdditionalCardReward = GameRun.DrinkTeaCardRewardFlag;
 		GapOptions.Add(drinkTea);
-		UpgradeCard item = Library.CreateGapOption<UpgradeCard>();
-		GapOptions.Add(item);
+		UpgradeCard upgradeCard = Library.CreateGapOption<UpgradeCard>();
+		if (GameRun.Puzzles.HasFlag(PuzzleFlag.PayForUpgrade))
+		{
+			upgradeCard.Price = 25;
+		}
+		GapOptions.Add(upgradeCard);
 		GameRun.GapOptionsGenerating.Execute(new StationEventArgs
 		{
 			Station = this,

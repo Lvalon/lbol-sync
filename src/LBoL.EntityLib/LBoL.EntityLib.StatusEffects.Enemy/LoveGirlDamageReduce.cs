@@ -1,6 +1,7 @@
 using System;
 using JetBrains.Annotations;
 using LBoL.Core;
+using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 
@@ -14,6 +15,7 @@ public sealed class LoveGirlDamageReduce : StatusEffect, IOpposing<LoveGirlDamag
 	protected override void OnAdded(Unit unit)
 	{
 		HandleOwnerEvent(unit.DamageReceiving, OnDamageReceiving);
+		React(PerformAction.EffectMessage(unit, "LoveGirlEffectManager", "Add", Level));
 	}
 
 	private void OnDamageReceiving(DamageEventArgs args)
@@ -26,6 +28,7 @@ public sealed class LoveGirlDamageReduce : StatusEffect, IOpposing<LoveGirlDamag
 
 	public OpposeResult Oppose(LoveGirlDamageIncrease other)
 	{
+		React(PerformAction.EffectMessage(Owner, "LoveGirlEffectManager", "Remove", other.Level));
 		if (Level < other.Level)
 		{
 			other.Level -= Level;

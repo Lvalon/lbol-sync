@@ -1,6 +1,8 @@
 using System;
+using LBoL.Core;
 using LBoL.Core.Cards;
 using LBoL.Presentation.UI.Widgets;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -19,6 +21,9 @@ public class UpgradeCardDialog : UiDialog<UpgradeCardContent>, IInputActionHandl
 
 	[SerializeField]
 	private Button cancelButton;
+
+	[SerializeField]
+	private TextMeshProUGUI moneyText;
 
 	private UpgradeCardContent _content;
 
@@ -48,6 +53,17 @@ public class UpgradeCardDialog : UiDialog<UpgradeCardContent>, IInputActionHandl
 		Card card = payload.Card.Clone();
 		card.Upgrade();
 		upgradedCard.Card = card;
+		if (payload.Price > 0)
+		{
+			moneyText.text = string.Format("Cards.UpgradePrice".Localize(), payload.Price, payload.Money);
+			moneyText.gameObject.SetActive(value: true);
+			confirmButton.interactable = payload.Price <= payload.Money;
+		}
+		else
+		{
+			moneyText.gameObject.SetActive(value: false);
+			confirmButton.interactable = true;
+		}
 		_canvasGroup.interactable = true;
 		UiManager.PushActionHandler(this);
 	}

@@ -104,9 +104,9 @@ title: Loop
     <<uiSound Crash>>
     <<jump SetAlphaAndLoop>>
 -> [Leave] Lose {$hpLose} life. #line:033d1fd
-    <<damage {$hpLose}>>
     <<shake 2>>
     <<uiSound Crash>>
+    <<damage {$hpLose}>>
     <<lEnemyName Satono>>
     "It seems you failed to meet the master's requirements~" #line:0523a82
     <<if getPlayerId() == "Reimu">>

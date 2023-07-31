@@ -1,10 +1,10 @@
 using System.Collections.Generic;
+using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
-using UnityEngine;
 
 namespace LBoL.EntityLib.Cards.Character.Marisa;
 
@@ -18,14 +18,12 @@ public sealed class JungleMaster : Card
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs args)
 	{
-		if (Zone == CardZone.Draw)
+		if (this == Battle.EnumerateAllCards().First((Card card) => card is JungleMaster))
 		{
-			yield return PerformAction.ViewCard(this, CardZone.Draw);
+			List<Card> list = Battle.DrawZone.Where((Card card) => card is JungleMaster).ToList();
+			int block = list.Sum((Card card) => card.Value1);
+			yield return new ExileManyCardAction(list);
+			yield return DefenseAction(0, block, BlockShieldType.Direct, cast: false);
 		}
-		else
-		{
-			Debug.LogError("Triggering BattleStarted while not in draw zone");
-		}
-		yield return DefenseAction(0, Value1, BlockShieldType.Direct, cast: false);
 	}
 }

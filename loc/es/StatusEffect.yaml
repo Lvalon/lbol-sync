@@ -532,7 +532,7 @@ PotionBaseDamageSe:
 MasterOfCollectionSe:
   Description: Siempre que una carta sea |Retenida|, reduce su coste de maná aleatorio
     en {Level} en este combate.
-  Name: Maestra de la Colección
+  Name: Maestra Coleccionista
   Brief: Cada vez que una carta es |Retenida|, reduce su coste un poco el maná aleatorio
     en este combate.
 BurstUpgrade:
@@ -665,7 +665,7 @@ MeihongFireSe:
   Brief: "Al final del turno de {PlayerName}, inflige daño a cada enemigo.\nEsto también\
     \ sucede cuando se roba una |Desgracia| o una carta de Estado."
 PrismriverSe:
-  Name: Concierto Prismriver
+  Name: Concierto Prísmico
   Description: Cada vez que {PlayerName} gana una cantidad de maná, gana esa cantidad
     <sprite="ManaSprite" name="P"> en su lugar.
   Brief: Cada vez que {PlayerName} gana una cantidad de maná, gana esa cantidad <sprite="ManaSprite"
@@ -685,10 +685,10 @@ YonglinCardSe:
     de robo.
 HuiyeManaSe:
   Name: Cuento del Cortador de Bambú
-  Description: Al comienzo del turno de {PlayerName}, gana {Count} maná aleatorio;
-    aumenta en {Level} cada turno.
-  Brief: Al comienzo del turno de {PlayerName}, gana maná aleatorio; aumenta en cada
-    turno.
+  Description: Al comienzo del turno de {PlayerName}, gana {Count} de maná <sprite="ManaSprite"
+    name="P">, aumenta en {Level} cada turno.
+  Brief: Al comienzo del turno de {PlayerName}, gana maná <sprite="ManaSprite" name="P">,
+    aumenta en cada turno.
 ZhenmiaowanAttackSe:
   Brief: El costo de las cartas técnicas disminuye en {Mana} en este turno.
   Name: Descendiente de Issun-Boushi
@@ -804,10 +804,6 @@ TodayYesterdaySe:
   Name: Gensokyo, Pasado y Presente
   Description: Siempre que {OwnerName} |Evada| un ataque, gana {Level} de |Poder|.
   Brief: Siempre que {OwnerName} |Evada| un ataque, ganan algo de |Poder|.
-KaguyaTreeSeeSe:
-  Name: Océano de Arboles Hourai
-  Description: Todas las cartas pierden |Exilio|.
-  Brief: Todas las cartas pierden |Exilio|.
 NextTurnColdAll:
   Name: El Invierno se Acerca
   Description: Al comienzo del próximo turno de {OwnerName}, aplica |Frío| a cada
@@ -985,11 +981,11 @@ SummerFlowerSe:
 MaidFriendSe:
   Brief: '{SourceCardName} inflige daño adicional.'
   Description: '{SourceCardName} inflige {Level} de daño adicional.'
-  Name: Cuchillo Arrojadizo de Combate
+  Name: Entrenador de Cuchillos Arrojadizos
 StarFriendSe:
   Description: Cuando {SourceCardName} inflige daño, aplica {Level} de |Marcado|.
   Brief: Cuando {SourceCardName} inflige daño, aplica |Marcado|.
-  Name: Puntos de Estrellas
+  Name: Como Estrellas en el Cielo
 CatchGoblinSe:
   Description: Daño recibido reducido en un 33%, Otorga 50<sprite="Point" name="Gold">
     al ser derrotado.
@@ -1013,6 +1009,27 @@ Starfall:
 DanmakuMBTIse:
   Name: Danmaku de MBTI
 DoubleJKSe:
-  Name: Doppelgänger del Siglo
+  Name: Doble Esper del Siglo
+  Description: "{PlayerName} solo puede jugar hasta {Limit} carta{Value1:plural one=''\
+    \ other='s'} en cada turno. ({Count} Carta{Value1:plural one=' restante' other='s\
+    \ restantes'})\nAl final del turno de {PlayerName}, si no fue un turno extra,\
+    \ toma un turno extra, reteniendo todo el |Bloqueo| ganado."
+  Brief: "{PlayerName} solo puede jugar hasta una cantidad determinada de cartas en\
+    \ cada turno.\nAl final del turno de {PlayerName}, si no fue un turno extra, toma\
+    \ un turno extra, reteniendo todo el |Bloqueo| ganado."
 ShirenKunchongSe:
   Name: Insecto Caníbal
+  Brief: Cada vez que {OwnerName} gana una |Efecto Negativo|, {PlayerName} gana algo
+    de |Bloqueo|.
+  Description: Cada vez que {OwnerName} gana una |Efecto Negativo|, {PlayerName} gana
+    {Level} de |Bloqueo|.
+YukariFriendSe:
+  Name: Frontera de la Fantasía
+  Brief: Al comienzo de cada turno de {PlayerName}, agrega cartas neutrales aleatorias
+    de tres colores a la mano. |Cuestan temporalmente| {Mana} y tienen |Etéreo|.
+  Description: Al comienzo de cada turno de {PlayerName}, agrega {Level} carta{Level:plural
+    one=' neutral aleatoria' other='s neutrales aleatorias'} de tres colores a la
+    mano. |Cuesta{Level:plural one=' ' other='n '}temporalmente| {Mana} y tiene{Level:plural
+    one='' other='n'} |Etéreo|.
+HademanSe:
+  Name: La Chica Youkai de Hartmann

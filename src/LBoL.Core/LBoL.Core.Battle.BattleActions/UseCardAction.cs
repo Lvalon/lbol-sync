@@ -51,7 +51,7 @@ public sealed class UseCardAction : BattleAction
 
 	internal override IEnumerable<Phase> GetPhases()
 	{
-		Battle.PlayedCardInCirnoFreezing = Battle.CirnoFreezing;
+		Battle.PlayedCardInManaFreezeLevel = Battle.ManaFreezeLevel;
 		yield return CreateEventPhase("CardUsing", Args, Battle.CardUsing);
 		yield return CreatePhase("Precondition", () =>
 		{
@@ -113,14 +113,39 @@ public sealed class UseCardAction : BattleAction
 			{
 				Battle.React(new Reactor(enumerable), null, ActionCause.CardUse);
 			}
-			if (Battle.PlayedCardInCirnoFreezing)
+			if (Battle.PlayedCardInManaFreezeLevel > 0)
 			{
-				Card card = Battle.HandZone.FirstOrDefault((Card card2) => card2 is CirnoFreeze);
-				if (card != null)
+				List<ManaFreezer> list = new List<ManaFreezer>();
+				foreach (Card item2 in Battle.HandZone)
 				{
-					Battle.React(new ExileCardAction(card), null, ActionCause.CardUse);
+					if (item2 is ManaFreezer item)
+					{
+						list.Add(item);
+					}
 				}
-				Battle.PlayedCardInCirnoFreezing = false;
+				if (list.Count > 0)
+				{
+					for (int num = Battle.PlayedCardInManaFreezeLevel; num > 0; num--)
+					{
+						int l = num;
+						ManaFreezer manaFreezer = list.FirstOrDefault((ManaFreezer card) => card.FreezeLevel == l);
+						if (manaFreezer != null)
+						{
+							manaFreezer.FreezeTimes--;
+							if (manaFreezer.FreezeTimes <= 0)
+							{
+								Battle.React(new ExileCardAction(manaFreezer), null, ActionCause.CardUse);
+							}
+							else
+							{
+								manaFreezer.NotifyActivating();
+							}
+							break;
+						}
+					}
+				}
+				Battle.CheckManaFreeze();
+				Battle.PlayedCardInManaFreezeLevel = 0;
 			}
 			if (Battle.DrawAfterDiscard > 0)
 			{

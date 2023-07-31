@@ -11,7 +11,7 @@ namespace LBoL.Core;
 public static class PuzzleFlags
 {
 	public static readonly IReadOnlyList<PuzzleFlag> AllPuzzleFlags = (from k in EnumHelper<PuzzleFlag>.GetValues()
-		where k != PuzzleFlag.None
+		where k > PuzzleFlag.None && k <= PuzzleFlag.NightMana
 		select k).ToList().AsReadOnly();
 
 	private static readonly Dictionary<PuzzleFlag, PuzzleFlagDisplayWord> PuzzleFlagTable = new Dictionary<PuzzleFlag, PuzzleFlagDisplayWord>();

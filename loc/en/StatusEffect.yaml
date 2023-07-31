@@ -324,9 +324,10 @@ BailianBlackSe:
     have |Exile|.
 HuiyeManaSe:
   Name: Tale of the Bamboo Cutter
-  Description: At the start of {PlayerName}'s turn, gain {Count} random mana; increase
-    by {Level} every turn.
-  Brief: At the start of {PlayerName}'s turn, gain random mana; increase every turn.
+  Description: At the start of {PlayerName}'s turn, gain {Count} <sprite="ManaSprite"
+    name="P">; increase by {Level} every turn.
+  Brief: At the start of {PlayerName}'s turn, gain <sprite="ManaSprite" name="P">;
+    increase every turn.
 ModuoluoFireSe:
   Name: Fire of Ena
   Brief: Whenever <sprite="ManaSprite" name="P"> is spent, deal damage to each enemy.
@@ -751,14 +752,10 @@ NextTurnColdAll:
     {Level} time.
   Brief: At the start of {OwnerName}'s next turn, apply |Cold| to each enemy several
     times.
-KaguyaTreeSeeSe:
-  Description: All cards lose |Exile|.
-  Brief: All cards lose |Exile|.
-  Name: Tree-Ocean of Hourai
 MeilingAbilitySe:
   Description: '{PlayerName} gains twice as much |Firepower| and |Temporary Firepower|.'
   Brief: Whenever {OwnerName} gains twice as much |Firepower| and |Temporary Firepower|.
-  Name: Gorgeous Sweet Flower
+  Name: Intense Rainbow Fist
 NextTurnGainShield:
   Description: At the start of {OwnerName}'s next turn, gain {Level} |Barrier|.
   Brief: At the start of {OwnerName}'s next turn, gain some |Barrier|.
@@ -776,6 +773,7 @@ DizangLoveSe:
   Description: Whenever a common card is played, {OwnerName} gains {Level} |Temporary
     Firepower|.
   Name: Instant Bodhi
+  Brief: Whenever a common card is played, {OwnerName} gains some |Temporary Firepower|.
 BlackPoisonSe:
   Description: Every time {PlayerName} deals unblocked damage to an enemy, apply {level}
     |Poison| to that enemy.
@@ -951,15 +949,48 @@ YonglinUpgradeSe:
   Brief: At the start of {PlayerName}'s turn, |upgrade| random cards in the hand.
 CatchGoblinSe:
   Name: Fortuna's Trial
+  Description: '{OwnerName} takes 33% less damage and drops 50<sprite="Point" name="Gold">
+    when defeated.'
+  Brief: '{OwnerName} takes 33% less damage and drops 50<sprite="Point" name="Gold">
+    when defeated.'
 MaidFriendSe:
   Description: '{SourceCardName}s deal {Level} additional damage.'
   Brief: '{SourceCardName}s deal additional damage.'
+  Name: Throwing Knife Coach
 SummerFlowerSe:
   Description: '{SourceCardName} deals {Level} additional damage.'
   Brief: '{SourceCardName} deals additional damage.'
+  Name: Midsummer Blossoms
 StarFriendSe:
   Description: When {SourceCardName} deals damage, apply {Level} |Lock-On|.
   Brief: When {SourceCardName} deals damage, apply |Lock-On|.
+  Name: Like Stars In The Sky
 HuiyeTimeSe:
   Name: Between Instantaneous
   Description: Only {Limit} cards may be played each turn. ( {Count} left )
+DoubleJKSe:
+  Name: Double ESPer of the Century
+  Brief: "{PlayerName} can only play up to a certain amount of cards each turn.\n\
+    At the end of {PlayerName}'s turn, if it wasn't an extra turn, then take an extra\
+    \ turn, retaining all |Block| gained."
+  Description: "{PlayerName} can only play up to {Limit} card{Limit:plural one=''\
+    \ other='s'} each turn. ({Count} card{Count:plural one='' other='s'} left)\nAt\
+    \ the end of {PlayerName}'s turn, if it wasn't an extra turn, then take an extra\
+    \ turn, retaining all |Block| gained."
+YukariFriendSe:
+  Description: At the start of {PlayerName}'s turn, add {Level} random three-colored
+    neutral card{Level:plural one='' other='s'} to the hand. {Level:plural one='It
+    |temporarily costs|' other='They |temporarily cost|'} {Mana} and {Level:plural
+    one='has' other='have'} |Ethereal|.
+  Name: Boundary of Fantasy
+  Brief: At the start of {PlayerName}'s turn, add random three-colored neutral cards
+    to the hand. They |temporarily cost| {Mana} and have |Ethereal|.
+ShirenKunchongSe:
+  Name: Cannibalistic Insect
+  Description: Whenever {OwnerName} gains a |Debuff|, {PlayerName} gains {Level} |Block|.
+  Brief: Whenever {OwnerName} gains a |Debuff|, {PlayerName} gains some |Block|.
+YinyangQueenSe:
+  Description: The effects of all |Yin-Yang Orbs| are increased by {Level} time{Level:plural
+    one'' other='s'}
+  Brief: The effects of all |Yin-Yang Orbs| are increased by multiple times.
+  Name: Misumaru, Skilled Crafter

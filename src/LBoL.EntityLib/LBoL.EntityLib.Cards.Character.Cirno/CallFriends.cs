@@ -4,6 +4,7 @@ using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Base.Extensions;
+using LBoL.ConfigData;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
@@ -29,7 +30,7 @@ public sealed class CallFriends : Card
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		List<Card> cards = Battle.RollCards(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.OnlyFriend), Value1).ToList();
+		List<Card> cards = Battle.RollCards(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.OnlyFriend), Value1, (CardConfig config) => config.Cost.Amount < 5).ToList();
 		if (IsUpgraded)
 		{
 			List<Type> list = _types.Where((Type type) => cards.All((Card card) => card.GetType() != type)).ToList();

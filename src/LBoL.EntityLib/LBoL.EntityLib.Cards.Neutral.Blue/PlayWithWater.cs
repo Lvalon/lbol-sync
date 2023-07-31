@@ -13,6 +13,8 @@ namespace LBoL.EntityLib.Cards.Neutral.Blue;
 [UsedImplicitly]
 public sealed class PlayWithWater : Card
 {
+	public override bool DiscardCard => true;
+
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return new DrawManyCardAction(Value1);

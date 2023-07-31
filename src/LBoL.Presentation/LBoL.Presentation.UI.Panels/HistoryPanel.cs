@@ -62,6 +62,9 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 	private TextMeshProUGUI puzzleText;
 
 	[SerializeField]
+	private TextMeshProUGUI oldPuzzleText;
+
+	[SerializeField]
 	private GameObject[] puzzleIcons;
 
 	[SerializeField]

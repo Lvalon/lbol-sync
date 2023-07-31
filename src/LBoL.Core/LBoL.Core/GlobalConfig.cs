@@ -9,15 +9,17 @@ public static class GlobalConfig
 
 	public const float HalfDrugRate = 0.5f;
 
+	public const int LowMaxHp = 10;
+
 	public const float LowStageRegenRate = 0.5f;
 
 	public const float PoorBossRate = 0.5f;
 
-	public const float LowMaxHpRate = 0.1f;
-
 	public const float LowUpgradeRate = 0.5f;
 
 	public const float ShopPriceRiseRate = 0.1f;
+
+	public const int UpgradePrice = 25;
 
 	public const int RewardCardCount = 3;
 
@@ -75,17 +77,21 @@ public static class GlobalConfig
 
 	public const int FriendWeight = 5;
 
+	public const int ShopUpgradeCardPrice = 50;
+
 	public const int ShopRemoveCardPrice = 50;
 
 	public const int ShopRemoveCardPriceIncrement = 25;
 
+	public const int ShopRemoveCardPriceMax = 100;
+
 	public static readonly int[] CardPrices = new int[3] { 50, 75, 150 };
 
-	public static readonly int[] ExhibitPrices = new int[3] { 150, 225, 300 };
+	public static readonly int[] ExhibitPrices = new int[3] { 150, 200, 300 };
 
-	public static readonly int[] ToolPrices = new int[3] { 50, 75, 100 };
+	public static readonly int[] ToolPrices = new int[3] { 50, 70, 100 };
 
-	public const float PriceRange = 5f;
+	public const float PriceRange = 8f;
 
 	public const int OpponentCandidateCount = 3;
 

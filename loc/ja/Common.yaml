@@ -55,6 +55,8 @@ Explain:
     ManaSprite\" name=\"P\">でコストを支払えても取得できません。\nこれは彩色マナがカードプールを混乱させて、「賢者の石」をピックしたくないという事態を防ぐためです。\n\
     \nボス報酬「空白のカード」はルール3を直接無効にします。\nコストの合計が5以上のカードで、数字部分<sprite=\"ManaSprite\" name=\"\
     X\">を含めると現在のマナ基盤で支払うことのできないカードはルール１の対象外です。数字部分を軽減する方法は多くあります。"
+  PowerDescription: "スペルカードを使用するために用いる。\n（画面左上）"
+  Power: パワー<sprite="Point" name="Power">
 UI:
   Yes: はい
   No: いいえ
@@ -355,11 +357,11 @@ BattleHint:
   Prev: 前のページ
   Next: 次のページ
   Brief: 簡易ヒントを表示
-  Intro: "月都万象展へようこそ！蓬莱の玉の枝の行方を探しましょう！\nデッキ構築ゲームを遊んだことがある場合は、|簡易ヒント|をを選択して、本作の特別な部分を確認できます。\n\
+  Intro: "月都万象展へようこそ！蓬莱の玉の枝の行方を探しましょう！\nデッキ構築ゲームを遊んだことがある場合は、|簡易ヒント|を選択して、本作の特別な部分を確認できます。\n\
     以後のゲームプレイヒントもこの設定に従います。またメニューからいつでも変更できます。"
   DontShow: ヒントを表示しない
   BasicBattle: "手札からカードを使用して敵を倒しましょう！\n手札から使用されたカードは捨て札に送られます。プレイヤーのターン終了時、手札に残っているカードも捨て札に送られます。\n\
-    次のプレイヤーのターン開始時に手札に新しくカードが引かれます"
+    次のプレイヤーのターン開始時に手札に新しくカードが引かれます。"
   BlockShield: "ダメージを受ける前に、防御カードを使用して|ブロック|と|s:バリア|を得ましょう。\n|ブロック|と|s:バリア|は受けるダメージを数値分減らします。\n\
     |ブロック|はキャラクターの次のターン開始時に消滅しますが、|s:バリア|は残ります。"
   Intention: "敵の行動予定が頭上に表示されます。\n敵は攻撃、防御、バフ、デバフ、スペルカードなどの行動予定を示します。"
@@ -404,14 +406,22 @@ Shop:
   - まいどあり～
   Skip: スキップ
   Close: 閉じる
-  RemoveSoldOut: 売り切れ
   WelcomeQuotes:
   - いらっしゃいませ
   - 見るだけ見て行って
   Chats:
-  - そこの姉さん、こちらを見てくれ
-  - 市販より安いぞ！本当に要らないのか！？
-  RemoveTooltip: デッキからカード一枚を取り除く、利用するたびに費用が| {0} 金|ずつ上がる
+  - お姉さん、どうぞ見てって～
+  - 安心価格だよ！本当に何も要らないの？
+  RemoveTooltip: "デッキからカード1枚を取り除く。\n利用するたびに費用が<sprite=\"Gold\" name=\"gold\">{0}ずつ上がる。（最大で<sprite=\"\
+    Gold\" name=\"gold\">{1}）"
+  CardService: カードサービス
+  SoldOut: 売り切る
+  Upgrade: アップグレード
+  UpgradeService: 'カード強化：'
+  ShopUpgradePrice: '{0}<sprite="Gold" name="gold">'
+  UpgradeTooltip: "デッキのカードを1枚アップグレードする。\n費用は{0}<sprite=\"Gold\" name=\"gold\">。"
+  RemoveService: 'カード除去：'
+  ShopRemovePrice: '{0}<sprite="Gold" name="gold">'
 Map:
   Shop: ショップ
   Adventure: イベント
@@ -431,7 +441,7 @@ Map:
 Chat:
   SickGirl: ゴホッ・・・ゴホッ・・・
   Kokoro1: 最近大量のお面が無くなってる気がする。
-  Clownpiece2: この宝石たちの光を受けなさい！
+  Clownpiece2: その宝珠の光を奪い取ってやる！
   Clownpiece3: イッツ、ルナティックターイム！
   Clownpiece1: 妖精たちよ、もっと弾幕出していこうよ！
   WaterGirl: 私の苦しみ…お前も味わえ！
@@ -441,35 +451,35 @@ Chat:
   DoremyKill: もう夢から覚めなくていいのよ～
   DoremyAwake: 今一番いいところだったのに！
   FraudRabbitStart1: 犯人の情報を教えてあげるわ、金を払えるならね。
-  LongBribery1: あんた中々やるわね～
+  LongBribery1: 中々気が利くね～
   DoremySleepLast: もう食べきれないよ～
   LongEscape1: おっと、どうやら私の負けだ。
   LongEscape2: ここから先は守矢神社への道よ～
   YuyukoMooncake: 美味しそうな「{0}」ね～
-  LongBribery2: 中々悪くないわ。
+  LongBribery2: 悪くない。悪くない。
   LoveGirlPlayer: あなたのことが好きだ！
   LoveGirlRespond: うれしい！
   HetongYinchen2: 私の{0}！
   HetongYinchen1: おい、お前は{0}を壊した。
-  Fox1: これから、君に目を離させないわよ～
-  Fox0: あらあら、可愛いお嬢さんだこと～
-  LoveGirlFallInLove: 私の願望がついに叶った。
-  HetongKailang1: 新品のように直りました！
-  HetongKailang2: まあまあ～、これで間に合わせよう。
-  FraudRabbitStart2: 月の都の最新技術、金を払えれば手に入りますよ。
+  Fox1: ダーリン、虜にしてあげるわ～
+  Fox0: あら！可愛いお嬢さんね～
+  LoveGirlFallInLove: 私の悲願がついに叶った。
+  HetongKailang1: 修理よし、これで新品同様！
+  HetongKailang2: まあ、やれることはやろう。
+  FraudRabbitStart2: 月の都の最新技術の品をあげるわ、金を払えるならね。
   FraudRabbitPlayer: あっ！あいつ逃げた！
-  Fox2: まだまだ夜は長いぞ、ハニ～
-  LoveGirlEscape: 結局、本当の愛を見つけることができなかったな。
+  Fox2: いい子ね、まだまだこれからよ～
+  LoveGirlEscape: やっぱり、本当の愛は見つからなかった。
   HetongKailang3: みんな、頑張ってね！
   Scout: 「探査機」
   Purifier: 「ベイマックス」
   HardworkRabbit2: もっと頑張らないと！
   Sunny2: 展示品を奪った者が持ち主だ！
   StarSpell: あんたのわずかな動きも私にはお見通しよ～
-  Nitori2: どうやら、防御性能に改善の余地があるみたいね。
+  Nitori2: どうやら、防御性能に改善の余地があるみたいだね。
   Youmu1: 斬！
-  YoumuTuanzi: もしまだ「冷やし三色団子」が欲しいなら、ここで引き返しなさい！
-  Siji1: 異変調査の裏で展示品を盗む。
+  YoumuTuanzi: 「冷やし三色団子」がもっと欲しいなら、ここで引き返して！
+  Siji1: 異変調査の大義名分の下、展示品を盗む。
   SijiMystia: 食い逃げ、罪を重ねる。
   SijiTurn3: 私を背が低いと言って辱める、罪を重ねに重ねる。
   LunaSpell: 弾幕よ、沈黙せよ。
@@ -481,12 +491,12 @@ Chat:
   Aya3: '{0:cs}の手に持ってるものを見てください！彼女が犯人である証拠です！'
   Terminator3: "致命的損傷を検知...\n自己修復中..."
   Rin2: おっと！ 容赦ないねぇ、お姉さん～
-  Nitori1: これは私が精一杯努力して改装した機体よ。
+  Nitori1: こいつは私が精一杯努力して改装した機体さ。
   Star: おーーー！
   SunnySpell: 全ての光よここに集まれ！
   YoumuMooncake: 「{0}」を返して！
   SijiTurn1: 反対無効、罪を重ねる。
-  Siji2: 美しくないよ、{0:cf}。
+  Siji2: なんとも卑劣ですね、{0:cf}。
   Terminator1: "システムチェック終了...\n制限を解除します"
   Rin1: お姉さん、貴方の「{0}」本当に可愛い！家まで持って帰っちゃいたい！
   Terminator0: 診断実行中...
@@ -514,7 +524,7 @@ ErrorChat:
   NoCardByMama: 支払うコストを指定していません
   UsUsedThisBattle: この戦闘ではスペルカードを使用済みです
   LowLoyalty: パートナーの支援度が足りません
-  CardHuiye: 時間切りです
+  CardHuiye: 時間切れです
 Cards:
   Show: 右クリックか、カーソルを合わせると詳細が表示されます。
   Remove: 'デッキからカード{0}枚を捨てる'
@@ -527,6 +537,8 @@ Cards:
   TransformDialog: 本当にこれらのカードを変化させますか？
   RemoveDialog: 本当にこれらのカードを捨てますか？
   Size:  {0} 枚のカード
+  UpgradePrice: "必要な<sprite=\"Gold\" name=\"gold\">：{0}\n現在の<sprite=\"Gold\" name=\"\
+    gold\">：{1}"
 TopInfo:
   Original: 原曲：
   Artist: アーティスト：
@@ -607,7 +619,7 @@ Debut:
   KaguyaChats:
   - 丁度準備してたところよ
   - 家は任せたわ、永琳
-  - 夜明け前に帰ってくることよ～
+  - 夜明け前には帰ってくることね～
   EirinChats:
   - もうサボってないで、{0}
   - もたもたしてると、薬の効き目が切れるわよ～

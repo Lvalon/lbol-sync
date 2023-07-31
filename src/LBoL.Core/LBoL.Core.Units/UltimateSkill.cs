@@ -108,7 +108,7 @@ public abstract class UltimateSkill : GameEntity
 
 	public int PowerPerLevel => Config.PowerPerLevel;
 
-	public int MaxPowerLevel => Config.MaxPowerLevel;
+	public int MaxPowerLevel { get; set; }
 
 	[UsedImplicitly]
 	public virtual DamageInfo Damage => DamageInfo.Attack(Config.Damage, isAccuracy: true);
@@ -175,6 +175,7 @@ public abstract class UltimateSkill : GameEntity
 		{
 			throw new InvalidDataException("Cannot find ultimate-skill config for <" + Id + ">");
 		}
+		MaxPowerLevel = Config.MaxPowerLevel;
 	}
 
 	internal override GameEntityFormatWrapper CreateFormatWrapper()

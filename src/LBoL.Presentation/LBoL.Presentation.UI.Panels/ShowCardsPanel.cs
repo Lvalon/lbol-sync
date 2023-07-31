@@ -177,6 +177,24 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 					switch (Payload.ShowType)
 					{
 					case ShowCardsType.Upgrade:
+						if (Payload.PayCards != null && Payload.PayCards.Contains(card))
+						{
+							cardWidget.gameObject.AddComponent<Button>().onClick.AddListener(() =>
+							{
+								UiManager.GetDialog<UpgradeCardDialog>().Show(new UpgradeCardContent
+								{
+									Card = card,
+									OnConfirm = () =>
+									{
+										SelectedCard = card;
+										Hide();
+									},
+									Price = Payload.Price,
+									Money = Payload.Money
+								});
+							});
+							break;
+						}
 						cardWidget.gameObject.AddComponent<Button>().onClick.AddListener(() =>
 						{
 							UiManager.GetDialog<UpgradeCardDialog>().Show(new UpgradeCardContent

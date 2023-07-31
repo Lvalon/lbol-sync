@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
@@ -15,18 +16,20 @@ public sealed class DiamondBlizzard : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		List<Card> cards = new List<Card>
-		{
-			Library.CreateCard<DiamondBlizzardCold>(),
-			Library.CreateCard<DiamondBlizzardDefense>()
-		};
-		MiniSelectCardInteraction interaction = new MiniSelectCardInteraction(cards)
+		List<DiamondBlizzard> list = Library.CreateCards<DiamondBlizzard>(2, IsUpgraded).ToList();
+		DiamondBlizzard first = list[0];
+		DiamondBlizzard diamondBlizzard = list[1];
+		first.ShowWhichDescription = 1;
+		diamondBlizzard.ShowWhichDescription = 2;
+		first.SetBattle(Battle);
+		diamondBlizzard.SetBattle(Battle);
+		MiniSelectCardInteraction interaction = new MiniSelectCardInteraction(list)
 		{
 			Source = this
 		};
 		yield return new InteractionAction(interaction);
 		Card card = interaction.SelectedCard;
-		if (card is DiamondBlizzardCold)
+		if (card == first)
 		{
 			yield return AttackAction(selector, GunName + "Cold");
 		}
@@ -38,7 +41,7 @@ public sealed class DiamondBlizzard : Card
 		{
 			yield break;
 		}
-		if (card is DiamondBlizzardCold)
+		if (card == first)
 		{
 			foreach (BattleAction item in DebuffAction<Cold>(Battle.AllAliveEnemies, 0, 0, 0, 0, startAutoDecreasing: true, 0.1f))
 			{

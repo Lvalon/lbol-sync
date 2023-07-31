@@ -50,7 +50,7 @@ public sealed class Bullet : Projectile
 		{
 			if (target != null && target.ActiveCollider != null && bulletCollider.IsTouching(target.ActiveCollider))
 			{
-				target.Hit(Piece.LastWave);
+				target.Hit(Piece.LastWave, Piece.HitAnimationSpeed);
 				HitTarget(target.HitType);
 			}
 		}

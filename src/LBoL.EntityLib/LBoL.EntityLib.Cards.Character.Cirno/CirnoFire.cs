@@ -14,7 +14,7 @@ namespace LBoL.EntityLib.Cards.Character.Cirno;
 [UsedImplicitly]
 public sealed class CirnoFire : Card
 {
-	protected override ManaGroup AdditionalCost => Mana * -ColdEnemies;
+	protected override int AdditionalValue1 => ColdEnemies * Value2;
 
 	private int ColdEnemies
 	{

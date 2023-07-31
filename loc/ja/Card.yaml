@@ -8,7 +8,6 @@ ReimuAttackW:
   FlavorText: 眼を閉じながらでも打てるように設計された弾幕。
 DoubleJiejie:
   Name: 二重結界
-  UpgradedDescription: "{Damage}ダメージを{Value1}回与える。\n"
   Description: "{Damage}ダメージを与える。\n{PlayerName}に|バリア|がある時、ダメージを2回与える。"
   FlavorText: 鏡を2面用意するだけで、無限に循環された世界が見れる。
 Shenyuzha:
@@ -38,7 +37,7 @@ WunvKongwu:
 LingfuHuti:
   Name: 護身の霊符
   Description: "{Block}|ブロック|を得る。\n|神域札|を1枚手札に加える。"
-  UpgradedDescription: "{Shield}|バリア|を得る。\n|神域札| を1枚手札に加える。"
+  UpgradedDescription: "{Shield}|バリア|を得る。\n|神域札|を1枚手札に加える。"
   FlavorText: シールドを付与してターンを終える。
 Jinfuzhen:
   Name: 緊縛陣
@@ -50,7 +49,7 @@ JingshenYishi:
   FlavorText: 守銭奴でなくなった巫女がこんな事をする必要は無いと思うが。
 YinyangBaoyu:
   Name: 陰陽宝玉
-  Description: "{Damage}ダメージを与える。\n|陰陽玉| を1枚手札に加える。"
+  Description: "{Damage}ダメージを与える。\n|陰陽玉|を1枚手札に加える。"
   FlavorText: 小さめな妖怪とはいえ、当てられたとして本当に捕まえられるのだろうか？
 ReimuWeiyan:
   Description: 敵全体に|脱力|{Value1}を与える。
@@ -79,7 +78,9 @@ ReimuBlockR:
   FlavorText: 手を一振りしただけで迫る弾幕を止めたというのなら、その者は救世主と称されることだろう。
 YaoguaiBuster:
   Name: 妖怪バスター
-  Description: '{Damage}ダメージを{Value1}回与える。'
+  Description: '{Damage}ダメージを{Value1}回与える。
+
+    |脱力|{Value2}を与える。'
   FlavorText: 「ぎゃふん」と言わせるだけじゃ足りないわ！進化して「ぎゃふん！！ぎゃふん！！」と言わせるのよ！
 Fengmozhen:
   Name: 封魔針
@@ -92,11 +93,11 @@ Fengmozhen4:
   FlavorText: この技は悪者に当たるのではない。画面右に居る者に当たるのだ。
 Zhuizongfu:
   Name: ホーミングアミュレット
-  Description: "ランダムな敵に {Damage} のダメージを {Value1} 回与える。\n{PlayerName}に|臨時火力|がある時、{Mana}を得る。"
+  Description: "ランダムな敵に{Damage}のダメージを{Value1}回与える。\n{PlayerName}に|臨時火力|がある時、{Mana}を得る。"
   FlavorText: '"『臨時火力』と『火力』って同じ物じゃないのか。"初見の方たちは恐らくそう思われたであろう。'
 ReimuFestival:
   Name: 桜の舞
-  Description: ターン開始時に{PlayerName}が|臨時火力|{Value1}を得る。
+  Description: "|臨時火力|{Value1}を得る。\nターン開始時に{PlayerName}が|臨時火力|{Value1}を得る。"
   FlavorText: 博麗神社新設の有料観光スポット、めっちゃ人気らしい。
 FengyinYaomo:
   Name: 龍殺陣
@@ -119,21 +120,20 @@ ReimuLucky:
   FlavorText: 永遠に大吉を引こうとする輩はいつでも居るものだ。
 ShensheRichang:
   Name: 神社の日常
-  Description: "ライフを{Value1}回復する。\n{PlayerName}のブロックを0まで減らし、減らした分を|バリア|に加える。"
+  Description: "ライフを{Value1}回復する。\n{PlayerName}の|ブロック|を0まで減らし、減らした分を|バリア|に加える。"
   FlavorText: 今日は休日よぉ。
 TwoBalls:
   Name: 均衡の玉
-  Description: '|陰陽玉|を{Value1}枚手札に加える。
-
-    {PlayerName}に|バリア|がある時、加えた|陰陽玉|のコストを{Mana}減少。'
+  Description: '|陰陽玉|を{Value1}枚手札に加える。'
   FlavorText: 陰と陽は万物の根源である太極から生じた二極である。
+  UpgradedDescription: "|陰陽玉|を{Value1}枚手札に加える。\nそれらのコストを{Mana}減らす。"
 MingzhuAntou:
   Name: 明珠暗投
   Description: "敵全体に{Damage}のダメージを与える。\n{Value1}枚の|虹龍陰陽玉|から1枚を選び、手札に加える。\n|フィールド|に存在する|陰陽玉|1枚につき{SelfName}のコストを{Mana}減少。"
   FlavorText: 玉を投げるたびに確率で「フロアやり直し」を発動させることはある。
 HuanxiangBlock:
   Name: 幻想辺境
-  Description: カードを|廃棄|するたび、{Value1}ブロックを得る。
+  Description: カードを|廃棄|するたび、{Value1}|ブロック|を得る。
   FlavorText: 異世界転生小説の流行り以来、霊夢の仕事がより忙しくなった。
 JiejieAttack:
   Name: 結界猛撃
@@ -151,7 +151,7 @@ YakongDianxue:
 QinggeManwu:
   Name: 長袖善舞
   Description: "カードを{Value1}枚引く。\n引いたカードを戦闘終了までアップグレードする。"
-  UpgradedDescription: "カードを{Value1}枚引く。\n引いたカードを戦闘終了までアップグレードする。\nこの方法でアップグレードされたカード1枚につき{Value2}|バリア|を得る。"
+  UpgradedDescription: "カードを{Value1}枚引く。\n引いたカードを戦闘終了までアップグレードする。\nこの効果で引いたアップグレード済みのカード1枚につき{Value2}|バリア|を得る。"
 FreeFly:
   Name: 自由自在
   Description: '{PlayerName}のターン開始時、{Mana}を得る。'
@@ -205,13 +205,13 @@ ReimuInstant:
   Name: 「夢想封印　瞬」
   Description: "{Damage}ダメージを与える。\nこのターンを終了し、次の自分のターンを開始する。\n|時間制限|{Mana}。"
   FlavorText: そのスペルは、"死ぬまでに一度は眼にしたい"という噂で持ち切りだ。
-  ExtraDescription1: "{Damage}ダメージを与える。。\n{PlayerName}はターンを終了し，|追加ターン|を得る。\n|d:時間制限{Mana}。|"
+  ExtraDescription1: "{Damage}ダメージを与える。。\n{PlayerName}はターンを終了し，追加ターンを得る。\n|d:時間制限{Mana}。|"
 BoliPhantom:
   Name: 博麗幻影
   Description: '|封魔針|以外のカードを|廃棄|するたび、|封魔針|を1枚手札に加え、臨時コストを{Mana}にする。'
 KuosanJiejie:
   Name: 拡散結界
-  Description: "|<sprite=\"ManaSprite\" name=\"W\">につき|：{Block}ブロックを得る。\n|<sprite=\"\
+  Description: "|<sprite=\"ManaSprite\" name=\"W\">につき|：{Block}|ブロック|を得る。\n|<sprite=\"\
     ManaSprite\" name=\"R\">につき|：敵全体に{Damage}ダメージを与える。"
 QiqingYishi:
   Name: 祈晴の儀式
@@ -225,7 +225,7 @@ DanceAroundLake:
   Description: カードを|廃棄|するたび、カードを{Value1}枚引く。
 Qingshan:
   Name: 人間到る処青山あり
-  Description: "{Block}ブロックを得る。\nこのカードを廃棄する時、{Mana}を得る。"
+  Description: "{Block}|ブロック|を得る。\n手札にある|厄災|または状態異常カードを{Value1}枚廃棄する。"
 DoubleLianhuadie:
   Name: 二色蓮花蝶
   Description: '{PlayerName}が|ブロック|か|バリア|を得るたび、ランダムな敵に{Value1}のダメージを与える。'
@@ -237,7 +237,7 @@ GapLady:
   Description: "ライフを{Value1}失う。\n{Mana}を得る。\nカードを{Value2}枚引く。"
 ChunseXiaojing:
   Name: 春色小径
-  Description: "{Mana}を得る。\nカード{Value1}枚を引く。\n|オーバードラフト| {Value2} 。"
+  Description: "{Mana}を得る。\nカード{Value1}枚を引く。\n|オーバードラフト|{Value2}。"
 ReimuSakura:
   Name: 夢想桜花封印
   Description: "敵全体に{Damage}ダメージを与える。\nライフを{Value1}回復する。\n|成長|：コストを{Mana}減らす。"
@@ -262,19 +262,21 @@ MarisaBlockB:
   FlavorText: もし幻想郷に隕石が墜落するような事があれば、彼女に助けを求めろ。
 CraftPotion:
   Name: ポーション錬成
-  Description: '|不安定なポーション|を{Value1}枚山札に加える。
+  Description: '|ポーション|を{Value1}枚山札に加える。
 
     カードを{Value2}枚引く。'
 RedLaser:
   Name: バーニングレーザー
-  Description: "{Damage}ダメージを与える。\n|オーバードライブ{Value2}|：ダメージを2回与える。"
-  UpgradedDescription: '{Damage}ダメージを{Value1}回与える。'
+  Description: "{Damage}ダメージを与える。\n|オーバードライブ{Value2}|：代わりに{UpgradeDamage}ダメージと|弱体|{Vulnerable}を与える。"
+  UpgradedDescription: '{Damage}ダメージを与える。
+
+    |弱体|{Value1}を与える。'
 SatelliteIllusion:
   Name: サテライトイリュージョン
   Description: "{Damage}ダメージを与える。\n|星占い|を{Value1}枚手札に加える。"
 DropBook:
   Name: 逆張り
-  Description: "{Block}ブロックを得る。\n|星占い|を{Value1}枚手札に加える。"
+  Description: "{Block}|ブロック|を得る。\n|星占い|を{Value1}枚手札に加える。"
   FlavorText: 「伝統の魔法とやらに興味なんて無いわ，だからもう来ないで！」
 MarisaDraw:
   Name: 臨機応変
@@ -286,7 +288,7 @@ DarkSatellite:
   FlavorText: 弾をもって弾を制する！
 ReadyForBurst:
   Name: チャージ
-  Description: "{Block}ブロックを得る。\n|チャージ|{Value1}を得る。"
+  Description: "{Block}|ブロック|を得る。\n|チャージ|{Value1}を得る。"
 WinterWarm:
   Name: 冬日和
   Description: "|集中|{Value1}を得る。"
@@ -303,27 +305,27 @@ JinjiBlock:
   Description: '{Block}|ブロック|を得る。'
 Alioth:
   Name: アリオト
-  Description: "|星見|{Scry}。\nカード{Value1}枚を引く。\n|チャージ|{Value2}を得る。"
+  Description: "|占術|{Scry}。\nカード{Value1}枚を引く。\n|チャージ|{Value2}を得る。"
 ScryAttack:
   Name: ナビゲーションスター
-  Description: "{Damage}ダメージを与える。\n|星見|をするたび、捨て札からこのカードを手札に加える。"
+  Description: "{Damage}ダメージを与える。\n|占術|をするたび、捨て札からこのカードを手札に加える。"
 Potion:
   Name: 不安定なポーション
   Description: '|手札に加わった時|：{Mana}を得る。ランダムな敵に{Damage}ダメージを与え、このカードを|廃棄|する。'
   FlavorText: 警告！このポーションは爆発寸前！
 NightSeeStar:
   Name: スターゲイジング
-  Description: "|星見|{Scry}。\nカードを{Value1}枚引く。"
+  Description: "|占術|{Scry}。\nカードを{Value1}枚引く。"
 MarisaSteal:
   Name: 借りてくぜ
-  Description: "|幻虹|を1枚手札に加える。\n|オーバードラフト| {Value2} 。"
+  Description: "|幻虹|を{Value1}枚手札に加える。\n|オーバードラフト|{Value2}。"
 RainbowStar:
   Name: レインボースターインパクト
   Description: "{Damage}ダメージを与える。\n|<sprite=\"ManaSprite\" name=\"1\">につき|：ダメージが{Value1}増加。\n\
     |<sprite=\"ManaSprite\" name=\"P\">につき|：ダメージが{Value2}増加。"
 ReimuShrine:
   Name: 博麗縁日
-  Description: ターン開始時に{PlayerName}が|臨時霊力|{Value1}を得る。
+  Description: "|臨時霊力|{Value1}を得る。\nターン開始時に{PlayerName}が|臨時霊力|{Value1}を得る。"
   FlavorText: 博麗の縁日(はくれいのえんにち)とは、三人称シューティングを軸においた、育成型経営式恋愛ノベルシュミレーションゲームである。
 ReimuFreeAttack:
   Description: "{Block}|ブロック|を得る。\n次の{Value1}つの攻撃カードのコストを{Mana}にする。"
@@ -339,11 +341,11 @@ ReimuDrink:
   FlavorText: 三国時代の武将は、酒を飲んだ後に燃えた刀で鎖に縛られた藤甲兵をめった斬りにしたらしい。
 ShibaiChanwu:
   Name: 失敗の産物
-  Description: "|不安定なポーション|を{Value1}枚山札に加える。\n|暗闇|を{Value2}枚手札に加える。"
+  Description: "|ポーション|を{Value1}枚山札に加える。\n|暗闇|を{Value2}枚手札に加える。"
   FlavorText: お菓子を作るのにすら危険が伴う。
 ShinningPotion:
   Name: ヤコウタケ
-  Description: "{Block}ブロックを得る。\n|不安定なポーション|を1枚山札に加える。\n|オーバードライブ{Value2}|：代わりに2枚加える。"
+  Description: "{Block}|ブロック|を得る。\n|ポーション|を1枚山札に加える。\n|オーバードライブ{Value2}|：代わりに2枚加える。"
 AccuracyLaser:
   Name: ダイレクティドレイザー
   Description: "{Damage}ダメージを{Value1}回与える。\nこのカードが|保留|されるたびに、戦闘終了までコストを{Mana}減らす。"
@@ -364,7 +366,7 @@ BurstDraw:
   Name: スピードバトル
   FlavorText: 対話？交渉？忖度？弾幕で直接決めてりゃなんの問題もないじゃないか。
 PoisonPotion:
-  Description: "|不安定なポーション|は命中した敵に|毒|{Value1}を与える。\n|不安定なポーション|を{Value2}枚山札に加える。"
+  Description: "|ポーション|は命中した敵に|毒|{Value1}を与える。\n|ポーション|を{Value2}枚山札に加える。"
   Name: 魔女の大釜
   FlavorText: 毒キノコを入れて、それと古びたヒールのかかと部分も少々。
 LearnAstrology:
@@ -375,15 +377,15 @@ StarFantasy:
   Name: スターダストレヴァリエ
   Description: "{Damage}ダメージを与える。\nこのカードが|保留|されるたびに、戦闘終了までダメージ{Value1}増加。"
 ScryBlock:
-  Description: '|星見|をするたび、{PlayerName}が{Value1}|ブロック|を得る。'
-  Name: 権謀術数
+  Description: '|占術|をするたび、{PlayerName}が{Value1}|ブロック|を得る。'
+  Name: 計画通り
   FlavorText: 「夕食後はいつも外へ出て確認してるぜ。誰の家に忍び込めるか——じゃなくてお邪魔できるかをだな——」
 PotionJungle:
   Name: 蛍光の森
-  Description: '{PlayerName}のターン終了時、|不安定なポーション|を{Value1}枚捨て札に加える。'
+  Description: '{PlayerName}のターン終了時、|ポーション|を{Value1}枚捨て札に加える。'
 Yinhe:
   Name: 銀河
-  Description: "{Block}ブロックを得る。\nこのカードが|保留|されるたびに、戦闘終了まで|ブロック|{Value1}増加。"
+  Description: "{Block}|ブロック|を得る。\nこのカードが|保留|されるたびに、戦闘終了まで|ブロック|{Value1}増加。"
 StarSky:
   Name: ブライトスターリースカイ
   Description: '|チャージ|{Value1}を得る。'
@@ -399,7 +401,7 @@ ThrowBigStar:
   Name: レッドドワーフ・エクスプロージョン
 ShootMoon:
   Name: シュート・ザ・ムーン
-  Description: "{Damage}ダメージを与える。\n|オーバードライブ{Value2}|：|グレイズ|{Value1}を得る。"
+  Description: "{Damage}ダメージを{AttackTimes}回与える。\n|オーバードライブ{Value2}|：|グレイズ|{Value1}を得る。"
 EventHorizon:
   Description: "|バースト|状態になる。\n次の{PlayerName}のターン、{PlayerName}に即死ダメージを与える。"
   UpgradedDescription: "|バースト|状態になる。\n|臨時火力|{Value1}を得る。\n次の{PlayerName}のターン、{PlayerName}に即死ダメージを与える。"
@@ -411,23 +413,22 @@ RunAway:
   Name: やり逃げ
   Description: "手札をすべて捨て、捨てたカードのコストを|臨時に|{Mana}減らす。\n|グレイズ|{Value1}を得る。"
 PotionDefense:
-  Description: "{Shield}|バリア|を得る。\nこのターン、|不安定なポーション|の効果が発動するたびに、{Value1}|バリア|を得る。"
+  Description: "{Shield}|バリア|を得る。\nこのターン、|ポーション|の効果が発動するたびに、{Value1}|バリア|を得る。"
   Name: 伴星飛行
 MixAndShake:
   Name: 花火のポーション
-  Description: "敵全体に{Damage}ダメージを与える。\n山札と捨て札にある|不安定なポーション|1枚につき、ダメージ{Value1}増加。"
+  Description: "敵全体に{Damage}ダメージを与える。\n山札と捨て札にある|ポーション|1枚につき、ダメージ{Value1}増加。"
 WizardStudy:
   Name: マジックコンバーター
   Description: "|火力|{Value1}を得る。\n|霊力|{Value1}を得る。\nターンの最初にプレイするカードのコストを{Mana}増加。"
 ExilePotion:
   Name: リサイクル
-  Description: "手札からカードを{Value1}枚まで選び|廃棄|する。\n|廃棄|した枚数分だけ|不安定なポーション|を捨て札に加える。"
-  UpgradedDescription: "手札、山札、または捨て札からカードを{Value1}枚まで選び、|廃棄|する。\n|廃棄|した枚数分だけ|不安定なポーション|を捨て札に加える。"
+  Description: "手札からカードを{Value1}枚まで選び|廃棄|する。\n|廃棄|した枚数分だけ|ポーション|を捨て札に加える。"
+  UpgradedDescription: "手札、山札、または捨て札からカードを{Value1}枚まで選び、|廃棄|する。\n|廃棄|した枚数分だけ|ポーション|を捨て札に加える。"
 UpgradePotion:
   Name: ポーションの精錬
-  Description: "|不安定なポーション|を{Value2}枚山札に加える。\n|不安定なポーション|のベースダメージを{Value1}増加。"
-  UpgradedDescription: "|不安定なポーション|を{Value2}枚山札に加える。\n|不安定なポーション|のベースダメージを{Value1}増加。\n\
-    {PlayerName}のターン終了時、山札と捨て札にある|不安定なポーション|のダメージを{Value1}増加。"
+  Description: "|ポーション|を{Value2}枚山札に加える。\n|ポーション|のベースダメージを{Value1}増加。"
+  UpgradedDescription: "|ポーション|を{Value2}枚山札に加える。\n|ポーション|のベースダメージを{Value1}増加。\n{PlayerName}のターン終了時、山札と捨て札にある|ポーション|のダメージを{Value1}増加。"
 RedGiantStar:
   Name: レッドジャイアント・ノヴァ
   UpgradedDescription: "{Damage}ダメージを与える。\n|オーバードライブ{Value2}|：|幻虹|を1枚手札に加える。"
@@ -436,8 +437,8 @@ OpenUniverse:
   Name: オープンユニバース
   Description: "山札から1枚のカードを選び、この戦闘から除外する。\nそのカードを2枚コピーし、|廃棄|を与え、|臨時コスト|を{Mana}にする。"
 TimeWalk:
-  Description: "{PlayerName}はこのターンを終了し、|追加ターン|を得る。\n|「時渡り」|の効果は各戦闘で1回しか発動しない。"
-  ExtraDescription1: "|d:{PlayerName}はこのターンを終了し、|追加ターン|を得る。|\n|「時渡り」|の効果は各戦闘で1回しか発動しない。"
+  Description: "{PlayerName}はこのターンを終了し、追加ターンを得る。\n|「時渡り」|の効果は各戦闘で1回しか発動しない。"
+  ExtraDescription1: "|d:{PlayerName}はこのターンを終了し、追加ターンを得る。|\n|「時渡り」|の効果は各戦闘で1回しか発動しない。"
   Name: 時渡り
   FlavorText: この能力で熟成されたワインはまさに「ヴィンテージ級」の一品。
 SolarSystem:
@@ -473,7 +474,7 @@ CirnoBlockG:
   Description: '{Block}|ブロック|を得る。'
   Name: グリーンカバー
 FanzhuanChongdong:
-  Name: 吸血衝動
+  Name: 反転衝動
   Description: '|ターン終了時|：このターンにライフを得ていなかった場合、ライフを{Value1}失う。'
 CirnoAttackG:
   Description: '{Damage}ダメージを与える。'
@@ -522,7 +523,7 @@ CManaCard:
   Description: '{Mana}を得る。'
 Astrology:
   Name: 星占い
-  Description: "|星見|{Scry}。\nカードを{Value1}枚引く。"
+  Description: "|占術|{Scry}。\nカードを{Value1}枚引く。"
 RManaCard:
   Name: 火焔
   Description: '{Mana}を得る。'
@@ -716,7 +717,7 @@ Zhukeling:
   Name: 立ち退き命令
 ExtraTurnEveryone:
   Name: 膨張する空間
-  Description: "{PlayerName}はターンを終了し、|追加ターン|を得る。\n全ての敵は次の行動開始時、|追加ターン|を行う。"
+  Description: "{PlayerName}はターンを終了し、追加ターンを得る。\n全ての敵は次の行動開始時、追加ターンを行う。"
 YachieDefend:
   Name: 亀甲地獄
   Description: "次の{Value1}回、{PlayerName}がライフを失うときそれを無効化する。\nその発生源が敵である場合、その敵は同量のライフを失う。"
@@ -724,7 +725,7 @@ JunkoNightmare:
   Name: 震え凍える悪夢
   UpgradedDescription: "{Value2}枚までの手札を選択する。\n敵全体に{Damage}ダメージを{Value1}回与える。\n選んだカード以外の手札を廃棄して，等量の|純粋|を手札に加える\
     \ 。"
-  Description: "敵全体に {Damage} のダメージを {Value1} 回与える 。\nすべての手札を廃棄して，等量の|純粋|を手札に加える。"
+  Description: "敵全体に{Damage}のダメージを{Value1}回与える 。\nすべての手札を廃棄して，等量の|純粋|を手札に加える。"
 PatchouliLibrary:
   Name: 動かない大図書館
   Description: "{Mana}を得る。\n{Value1}枚のランダムなレアカードから1枚を選んで手札に加える。そのカードは|廃棄|と|虚無|を得る。"
@@ -781,7 +782,7 @@ NiuqiDefense:
   Description: "{Block}|ブロック|を得る。\n捨て札のカード1枚につき得る|ブロック|が{Value1}増える。"
 YukariAttack:
   Name: 生と死の境界
-  Description: "{Damage}ダメージを与える。\n|ターン終了時|：{PlayerName}のライフがこのターン中に増減していた場合、捨て札から{SelfName}を|臨時コスト|を{Mana}にして手札に戻す。"
+  Description: "{Damage}ダメージを{Value1}回与える。\n|ターン終了時|：{PlayerName}のライフがこのターン中に増減していた場合、捨て札から{SelfName}を|臨時コスト|を{Mana}にして手札に戻す。"
 SijiCard:
   Description: 手札のカードを1枚選ぶ。それが|厄災|か|状態異常|ならばそれを|廃棄|する。それ以外の場合、それはこのターンの間|保留|を得て、この戦闘中コストが{Mana}少なくなる。
   Name: 白黒はっきり
@@ -799,7 +800,7 @@ KokoroDance:
   Name: 暗黒能楽
 MogongAttack:
   Name: 埴輪の造形
-  Description: "{Damage}ダメージを与える。\n{Block}|ブロック|を得る。\n{SelfName}が与えるダメージやブロックの値は、{SelfName}が手札にある間に使用した他のカードのダメージやブロックの最大値にする。"
+  Description: "{Damage}ダメージを与える。\n{Block}|ブロック|を得る。\n{SelfName}が与えるダメージや|ブロック|の値は、{SelfName}が手札にある間に使用した他のカードのダメージや|ブロック|の最大値にする。"
 HappyNewYear:
   Name: 初詣
   Description: "3枚のランダムな攻撃または防御カードから1枚選び手札に加える。\n攻撃カードを選んだ場合|火力|{Value1}を得る。\n防御カードを選んだ場合|霊力|{Value1}を得る。"
@@ -844,7 +845,7 @@ VampireHunter:
   Description: "{Damage}ダメージを与える。\n対象が|吸血鬼|を持っている場合、与えるダメージを{Value1}倍する。"
 LunaDial:
   Name: プライベートスクウェア
-  Description: "ターンを終了し、|追加ターン|を得る。\nこのカードを引いた時、戦闘終了までコストを{Mana}減らす。"
+  Description: "ターンを終了し、追加ターンを得る。\nこのカードを引いた時、戦闘終了までコストを{Mana}減らす。"
 ShengquanZaiwo:
   Description: '{Mana}を得る。'
   Name: イカサマ
@@ -855,15 +856,16 @@ PrivateVision:
 KnifeBounce:
   Description: "{Damage}ダメージを与える。\n|投げナイフ|を{Value1}枚手札に加える。"
   Name: 跳弾するナイフ
+  UpgradedDescription: "{Damage}ダメージを与える。\n|投げナイフ|{Value1}枚を手札に加える。\n|ロックオン|{Value2}を与える。"
 Lijian:
   Name: 離剣乱舞
-  Description: "{Damage}ダメージを与える。\nこのカードを引くたび、戦闘終了までこのカードのコストを{Mana}少なくする。"
+  Description: "{Damage}ダメージを与える。\nカードを{Value1}枚引く。\nこのカードを引くたび、戦闘終了までこのカードのコストを{Mana}少なくする。"
 SakuyaDetective:
   Name: 指名手配
-  Description: "黒幕との戦闘で、戦闘開始時に{Value1}ダメージを与える。\n（累計 {BossDamage}ダメージ ）"
+  Description: "カードを{Value2}枚引く。\n黒幕との戦闘で、戦闘開始時に{Value1}ダメージを与える。\n（累計{BossDamage}ダメージ）"
 SakuyaKiller:
   Name: 夜霧の幻影殺人鬼
-  Description: "{PlayerName}はターン終了時、 {Value1} 枚の|投げナイフ|を山札に加える。\nまた、敵を一体撃破した場合にもこれと同じ効果を発動する。"
+  Description: "{PlayerName}はターン終了時、{Value1}枚の|投げナイフ|を山札に加える。\nまた、敵を一体撃破した場合にもこれと同じ効果を発動する。"
 SakuyaTea:
   Name: ティータイム
   ExtraDescription1: "カードを {Value1} 枚引く。\n|d:初見：ライフを {Value2} 回復し、戦闘終了までこのカードのコストを{Mana}減らす。|"
@@ -875,10 +877,10 @@ SakuyaShop:
 BackToFuture:
   Name: 未来逆行
   FlavorText: Roads? Where we're going, we don't need roads.
-  Description: "捨て札と山札にあるカードを入れ替える。\nカードを {Value1} 枚引く。"
+  Description: "捨て札と山札にあるカードを入れ替える。\nカードを{Value1}枚引く。"
 SakuyaClock:
   Name: 咲夜特製ストップウォッチ
-  Description: "{Damage}ダメージを与える。\n{SelfName}で敵を撃破した場合、これを|廃棄|した後{PlayerName}のターンを終了して|追加ターン|を得る。"
+  Description: "{Damage}ダメージを与える。\n{SelfName}で敵を撃破した場合、これを|廃棄|した後{PlayerName}のターンを終了して追加ターンを得る。"
 SakuyaWeak:
   Description: "|脱力|{Value1}を与える。\n{Mana}を得る。"
   Name: 拘束時間
@@ -896,7 +898,7 @@ CoolMaid:
   Name: 瀟洒なメイド
   Description: "|投げナイフ|を{Value1}枚手札に加える。\n{Mana}を得る。"
 BladePower:
-  Description: "|火力|{Value1}を得る。\nこのカードを引いた時、手札に他のカードが無い場合このカードの|臨時コスト|を{Mana}にする。"
+  Description: "|火力|{Value1}を得る。\n|手札に加わった時|：手札に他のカードが無い場合、このカードの効果は倍になる。（手札にある間のみ）"
   Name: シルバーダッシュ
 Dejavu:
   Name: デジャヴ
@@ -909,6 +911,7 @@ CleanRoom:
 SakuyaSleep:
   Name: 一休み
   Description: "|幻虹|を手札に加える。\n{PlayerName}のターンを終了する。"
+  UpgradedDescription: '|幻虹|を手札に加える。'
 TimeAuraAttack:
   Name: タイムマジック
   Description: "{Damage}ダメージを与える。\n|タイムパルス| {Value1} を得る。"
@@ -933,7 +936,7 @@ SakuyaGoOut:
   Description: "カードを{Value1}枚引く。\n手札を{Value1}枚捨てる。\n{Mana}を得る。"
 LunaClock:
   Name: ルナクロック
-  Description: '{PlayerName}はこのターンを終了し、|追加ターン|を得る。
+  Description: '{PlayerName}はこのターンを終了し、追加ターンを得る。
 
     そのターンの間、{PlayerName}は攻撃によるダメージを与えられない。'
 MihuanJack:
@@ -944,26 +947,26 @@ LightSpeed:
   Description: "{Damage}ダメージを与える。\nこのターンにカードを捨てていた場合、{Mana}を得る。"
 SilverBlade:
   Name: 銀色のアナザーディメンジョン
-  Description: 攻撃カードの効果が発動する度、バリアを {Value1} 得る。
+  Description: 攻撃カードの効果が発動する度、{Value1}|バリア|を得る。
 ClockCorpse:
   Name: クロックコープス
-  Description: '{PlayerName}はこのターンを終了し、|追加ターン|を得る。
+  Description: '{PlayerName}はこのターンを終了し、追加ターンを得る。
 
     そのターン中、ドローフェイズの終了後にカードを追加で引く事が出来ない。'
 BackOfKnife:
   Name: マイナイフリカージョン
-  NonbattleDescription: "|閃刀エクスプレス|一枚を手札に加え、|廃棄済み|にある|投げナイフ|全てをこの戦闘から消滅させる。\n加えた|閃刀エクスプレス|は消滅させた|投げナイフ|一枚ごとに、 {Value1} ダメージを追加で与えるようになる。"
-  Description: "|閃刀エクスプレス|一枚を手札に加え、|廃棄済み|にある|投げナイフ|全てをこの戦闘から消滅させる。\n加えた|閃刀エクスプレス|は消滅させた|投げナイフ|一枚ごとに、 {Value1} ダメージを追加で与えるようになる。\n\
+  NonbattleDescription: "|閃刀エクスプレス|一枚を手札に加え、|廃棄済み|にある|投げナイフ|全てをこの戦闘から消滅させる。\n加えた|閃刀エクスプレス|は消滅させた|投げナイフ|一枚ごとに、{Value1}ダメージを追加で与えるようになる。"
+  Description: "|閃刀エクスプレス|一枚を手札に加え、|廃棄済み|にある|投げナイフ|全てをこの戦闘から消滅させる。\n加えた|閃刀エクスプレス|は消滅させた|投げナイフ|一枚ごとに、{Value1}ダメージを追加で与えるようになる。\n\
     （ {IncreasedDamage} 点の追加ダメージ）"
 FakeTimeline:
   Name: イマジナリバーチカルタイム
   Description: "{Block}|ブロック|を得る。\n敵全体に{Damage}ダメージを与える。\n|タイムパルス|{Value1}を得る。"
 SakuyaDefenseRetain:
   Name: 時間厳守
-  Description: "{Block}|ブロック|を得る。\n次の{PlayerName}のターンの開始時、ブロックを失わない。"
+  Description: "{Block}|ブロック|を得る。\n|ブロック保留|。"
 SakuyaInvestigate:
   Name: 時停探偵咲夜
-  Description: "|ロックオン|{Value1}を与える。\n追加ターンの開始時、|廃棄|された{SelfName}を|臨時コスト|{Mana}にして手札に戻す。"
+  Description: "|ロックオン|{Value1}を与える。\n追加ターンの開始時、このカードは|廃棄|場から手札に戻す。"
 WaterPrincess:
   Name: プリンセスウンディネ
   Description: "{Shield}|バリア|を得る。\n手札1枚につき得られる|バリア|が{Value1}増える。（合計：{Special}）\n|初見|：|水沫|を手札に加える。"
@@ -974,7 +977,7 @@ SakuyaAttackX:
   Description: '|{Mana}につき|：{Damage}ダメージを与える。'
   Name: シルバープッシュ
 SakuyaDraw:
-  Description: このカードを捨てた時、カードを{Value1}枚引く。
+  Description: このカードを捨てるか|廃棄|した時、カードを{Value1}枚引く。
   Name: 完全無欠
 SakuyaGraze:
   Name: 偶然の回避
@@ -990,7 +993,7 @@ KnifeAim:
   Description: "{Damage}ダメージを与える。\n手札の|投げナイフ|を全て捨て、その敵を対象に効果を発動する。"
 KnifeHell:
   Name: シルバーエレガント
-  Description: "|投げナイフ|を {Value1} 枚手札に加える。\n全ての|投げナイフ|を|アップグレード|させる。"
+  Description: "|投げナイフ|を{Value1}枚手札に加える。\n全ての|投げナイフ|を|アップグレード|させる。"
 FindCollection:
   Name: リモートサポート
   Description: '{Value1}枚のランダムな{PlayerName}専用でないカードから1枚選び、手札に加える。それは|臨時コスト|{Mana}となり、|廃棄|、|虚無|を持つ。'
@@ -999,11 +1002,11 @@ IceSaber:
   Description: "{Damage}ダメージを{Value1}回与える。\n|冷気|を与える。\n手札の青のカードを任意の枚数捨てる。捨てた枚数と同じ数だけ追加で攻撃する。"
 IceLaser:
   Name: 冷凍ビーム
-  UpgradedDescription: "{Damage} ダメージを与え、|冷気|を与える。\nこれを他のランダムな敵にもう一度発動する。"
-  Description: '{Damage} ダメージを与え、|冷気|を与える。'
+  UpgradedDescription: "{Damage}ダメージを与え、|冷気|を与える。\nこれを他のランダムな敵にもう一度発動する。"
+  Description: '{Damage}ダメージを与え、|冷気|を与える。'
 IceGun:
   Name: アイシクルマシンガン
-  Description: "ランダムな敵に {Damage} ダメージを {Value1} 回与える。\n|冷気|が付与されている敵には {Value2} 倍のダメージ。"
+  Description: "ランダムな敵に{Damage}ダメージを{Value1}回与える。\n|冷気|が付与されている敵には{Value2}倍のダメージ。"
   FlavorText: 槍の次は銃ってか！？
 TunnelEffect:
   Description: "ランダムな敵に{Damage}ダメージを与える。\n{Mana}を得る。\n山札をシャッフルした時、このカードを手札に戻す。"
@@ -1034,7 +1037,7 @@ NitoriUnderWater:
   Description: '|光学迷彩|{Value1}を得る。'
   Name: ウォーターカーペット
 YuetuInvincible:
-  Description: "|天衣無縫|{Value1}を得る。\n山札に|月の羽衣|{Value2}枚を加える。"
+  Description: "{Value1}ターンの|天衣無縫|を得る。\n山札に|月の羽衣|{Value2}枚を加える。"
   FlavorText: お師匠様！空から玉兎が！
   Name: 兎は地に落ちた
 PlayWithWater:
@@ -1043,7 +1046,7 @@ PlayWithWater:
   UpgradedDescription: "カードを{Value1}枚引く。\n手札のカードを最大1枚まで捨てる。"
 QinglanAttack:
   Name: 兎は舞い降りた
-  Description: "{Damage}ダメージを与える。\n|星見|{Scry}。\nカードを{Value2}枚引く。"
+  Description: "{Damage}ダメージを与える。\n|占術|{Scry}。\nカードを{Value2}枚引く。"
 KokoroAttack:
   Name: 杞人地を憂う
   Description: "敵全体に{Damage}ダメージを与える。\n手札をランダムに1枚捨てる。"
@@ -1051,7 +1054,7 @@ YuetuYuyi:
   Description: '|天衣無縫|{Value1}を得る。'
   Name: 月の羽衣
 ShuimiUnderWater:
-  Description: このカードを捨てた時、{Mana}を得る。
+  Description: このカードを捨てるか|廃棄|した時、{Mana}を得る。
   Name: 船底の念縛霊
 DropToKnife:
   Description: "手札を{Value1}枚捨てる。\n捨てた枚数と同じ数の|投げナイフ|を手札に加える。"
@@ -1068,7 +1071,7 @@ HuaBlock:
   Name: 作戦姿勢
 HuiyeMana:
   Name: 竹取物語
-  Description: '{PlayerName}のターン開始時にランダムなマナ{Value1}点を得る。ターン毎に得るマナが{Value1}点増える。'
+  Description: '{PlayerName}のターン開始時に{Mana}を{Value1}点得る。ターン毎に得るマナが{Value1}点増える。'
 MeihongPower:
   Name: 不死の炎
   Description: "{PlayerName}のターンが開始時、|火力|{Value1}を得る。\n戦闘終了時、{PlayerName} のライフが半分以下の場合、ライフを{Value2}回復する。"
@@ -1090,7 +1093,7 @@ SakuraBlade:
   Description: "{Damage}ダメージを{Value1}回与える。\n|ロックオン|{Value1}を与える。\n|グレイズ|{Value1}を得る。"
 RuowujiCard:
   Name: 逆鱗の荒波
-  Description: 敵全体に{Damage}ダメージを与える、|溺水|{Value1}を与える。
+  Description: "敵全体に{Damage}ダメージを与え、|溺水|{Value1}を与える。\n|溺水|は重複しない。"
 LifeGame:
   Name: 生命遊戯-ライフゲーム-
   Description: "隣接するカードの|臨時コスト|を{Mana}にする。"
@@ -1099,7 +1102,7 @@ YinyangQueen:
   Name: 本物の勾玉職人、魅須丸
   Description: '{FriendP}|ブロック|と|バリア|を{Value2}ずつ得る。'
   ExtraDescription1: '{FriendA}ランダムな|虹龍陰陽玉|を{Value1}枚手札に加える。'
-  ExtraDescription2: '{FriendU}この戦闘中、全ての|陰陽玉|の効果は倍になる。ランダムな|虹龍陰陽玉|を2枚手札に加える。'
+  ExtraDescription2: '{FriendU}この戦闘中、全ての|陰陽玉|の効果の基本値は倍になる。ランダムな|虹龍陰陽玉|を2枚手札に加える。'
 SkyWater:
   Name: お天水の奇跡
   Description: "{Shield}|バリア|を得る。\nドローフェイズで追加で{Value1}枚のカードを引く。"
@@ -1138,29 +1141,29 @@ ChargingToMana:
   Name: エネルギー変換
   Description: "全ての|チャージ|を失う。\n失った|チャージ|と同じ回数分、{Mana}を得てカードを1枚引く。"
 ColdPotion:
-  Description: "|不安定なポーション|は敵に|冷気|を与えるようになる。\n|不安定なポーション|を{Value1}枚山札に加える。"
+  Description: "|ポーション|は敵に|冷気|を与えるようになる。\n|ポーション|を{Value1}枚山札に加える。"
   Name: 冷却剤
 BulletStudy:
   Name: ダンマクノート
-  Description: "{Damage}ダメージを与える。\n|オーバードライブ{Value2}|：{Shield}|バリア|を得る。"
+  Description: "{Block}|ブロック|を得る。\n|オーバードライブ{Value2}|：{Shield}|バリア|を得る。"
 MoguMaster:
   Name: キノコの専門家
-  Description: '{Value1} 枚のランダムな|キノコ|から {Value2} 枚を選び、手札に加える。'
+  Description: '{Value1} 枚のランダムな|キノコ|から{Value2}枚を選び、手札に加える。'
 ReimuHeavyAttack:
   Name: 博霊神拳
   FlavorText: 「あんたはもう死んでいる」
-  Description: "{Damage}ダメージを与える。\n|火力|から受ける効果 {Value1} 倍。"
+  Description: "{Damage}ダメージを与える。\n|火力|から受ける効果{Value1}倍。"
 TimeLord:
   Name: 時間支配
   Description: '|タイムパルス|{Value1}を得る。'
 SakuyaUsage2:
   Name: 咲夜の正しい使い方
-  Description: '{PlayerName}はターンを終了し，|追加ターン|を得る。'
+  Description: '{PlayerName}はターンを終了し，追加ターンを得る。'
 SakuyaUsage:
   Name: 咲夜の間違った使い方
-  ExtraDescription1: "カードを {Value1} 枚引く。\nこの戦闘中にこのカードを{Value2}回使用した時このカードを戦闘から取り除き、|咲夜の正しい使い方|を山札の一番上に置く。\n\
-    （現在のプレイ回数： {PlayCount} 回）"
-  Description: "カードを {Value1} 枚引く。\nこの戦闘中にこのカードを{Value2}回使用した時このカードを戦闘から取り除き、|咲夜の正しい使い方|を山札の一番上に置く。"
+  ExtraDescription1: "カードを{Value1}枚引く。\nこの戦闘中にこのカードを{Value2}回使用した時このカードを戦闘から取り除き、|咲夜の正しい使い方|を山札の一番上に置く。\n\
+    （現在のプレイ回数：{PlayCount}回）"
+  Description: "カードを{Value1}枚引く。\nこの戦闘中にこのカードを{Value2}回使用した時このカードを戦闘から取り除き、|咲夜の正しい使い方|を山札の一番上に置く。"
 ZoufangWater:
   Name: 諏訪清水
   Description: "{Damage}ダメージを{Value1}回与える。\nこの戦闘中に使用した|能力|カード1枚につきダメージが{Value2}増加する。\n\
@@ -1186,30 +1189,30 @@ DizangLove:
   Description: "コモンカードをプレイするたび、{PlayerName}が|臨時火力|{Value1}を得る。\n"
 LoyalMaid:
   Name: 忠実なる召使い
-  Description: "{Shield} の|バリア|を得る。\n|追加ターン|を得る度、捨て札から手札へと加えられ、|臨時コスト|{Mana}となる。"
+  Description: "{Shield} の|バリア|を得る。\n追加ターンを得る度、捨て札から手札へと加えられ、|臨時コスト|{Mana}となる。"
 EvilMaid:
   Name: 悪魔のメイド
-  Description: "ライフを {Value1} 失う。\n{PlayerName}は次のターン、カードによる全てのダメージが倍となる。"
+  Description: "ライフを{Value1}失う。\n{PlayerName}は次のターン、カードによる全てのダメージが倍となる。"
 SakuyaDio:
-  Name: 次は貴様だ
-  Description: "直接使用された|投げナイフ|は {Value1}層の|ロックオン|を与えるようになる。\n{PlayerName}はターンを終了し，|追加ターン|を得る。\n\
-    その追加ターンはドローフェイズが無くなる代わり、 {Value2} 枚の|投げナイフ|が手札に加えられる。"
+  Name: 次は貴様だ！
+  Description: "直接使用された|投げナイフ|は {Value1}層の|ロックオン|を与えるようになる。\n{PlayerName}はターンを終了し，追加ターンを得る。\n\
+    その追加ターンはドローフェイズが無くなる代わり、{Value2}枚の|投げナイフ|が手札に加えられる。"
 BrokenTimeline:
   Name: 壊れた時間軸
-  Description: '{PlayerName}はターンを終了し、|追加ターン|を得る。
+  Description: '{PlayerName}はターンを終了し、追加ターンを得る。
 
-    そのターンは開始時に得られるマナが0となる'
+    そのターンはターン開始時にマナ基盤のマナを得ることができない。'
 UnlimitedTime:
   Name: 完全なる時停め
   FlavorText: すまないわね、ここから先は私の時間よ。
-  Description: "{Value1} 枚のランダムな|時間制限|を持つカードから一つを選び、手札に加える。\nそれは|臨時コスト|{Mana}となり、|廃棄|と|虚無|を持つ。\n\
+  Description: "{Value1}枚のランダムな|時間制限|を持つカードから一つを選び、手札に加える。\nそれは|臨時コスト|{Mana}となり、|廃棄|と|虚無|を持つ。\n\
     それが持つ|時間制限|は失われる。"
 GroupOfKnife:
   Name: 閃刀エクスプレス
   Description: '{Damage}ダメージを与える。'
 StopTime:
   Name: 凝固する時間
-  Description: '{PlayerName}はターン終了時に余剰のマナがある場合、ランダムなマナ {Value1} つを次のターンへ持ち越せるようになる。'
+  Description: '{PlayerName}はターン終了時に余剰のマナがある場合、ランダムなマナ{Value1}つを次のターンへ持ち越せるようになる。'
 PerfectServant:
   Name: 完全で瀟洒な従者
   Description: "|<sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"\
@@ -1225,18 +1228,20 @@ TodayYesterday:
 MarisaHoldCard:
   FlavorText: 「ヒトツダケナンテエラベナイヨー！」
   Name: 勿体無い
-  Description: "手札を {Value1} 枚選び、1ターン|保留|する。\n{Block}|ブロック|を得る。"
+  Description: "手札を{Value1}枚まで選び、1ターン|保留|する。\n{Block}|ブロック|を得る。"
 Xingguang:
   Name: 星の煌めき
 WhiteLaser:
   Name: ラジエーションレーザー
-  Description: "{Damage}ダメージを与える。\n {Shield} の|バリア|を得る、これは|バースト|の効果対象となる。"
+  Description: "{Damage}ダメージを与える。\n{Shield}|バリア|を得る、これは|バースト|の効果対象となる。"
 MasterOfCollection:
   Name: アイテムコレクター
-  Description: 'カードを|保留|する度、そのカードのマナコストを戦闘終了時までランダムに{Value1}つ減らす。'
+  Description: '手札からカードを{Value2}枚まで選び、|保留|を与える。
+
+    カードを|保留|する度、そのカードのマナコストを戦闘終了時までランダムに{Value1}つ減らす。'
 ChargingPotion:
   Name: 元素放射
-  Description: "|不安定なポーション|を使用する度、|チャージ|{Value1}を得る。\n|不安定なポーション|を{Value2}枚手札に加える。"
+  Description: "|ポーション|を使用する度、|チャージ|{Value1}を得る。\n|ポーション|を{Value2}枚手札に加える。"
 StarlightTaifengSummoner:
   Name: アンリミテッドスターライト
   Description: "|スターライトタイフーン|を一枚山札に加える。\n|{Mana}につき|：それのダメージを与える回数を+1する。\n|<sprite=\"\
@@ -1245,27 +1250,27 @@ StarlightTaifengSummoner:
     |<sprite=\"ManaSprite\" name=\"R\">につき|：それのダメージを{Value1}増やす。"
 SplitPotion:
   Name: 膨張剤
-  Description: "|不安定なポーション|は追加で一人多くの敵にダメージを与えるようになる。\n|不安定なポーション|を {Value1} 枚山札に加える。"
+  Description: "|ポーション|は追加で一人多くの敵にダメージを与えるようになる。\n|ポーション|を{Value1}枚山札に加える。"
 RedMogu:
   Name: テングタケ
   Description: '{Value1} 層の|毒|を与える。'
 JungleMaster:
   Name: 森の住民
-  Description: "{Block}|ブロック|を得る。\n|戦闘開始時|： {Value1} バリアを得る。"
+  Description: "|戦闘開始時|：{SelfName}を廃棄し、{Value1}|バリア|を得る。"
 BlueMogu:
   Name: スカイブルーマッシュルーム
-  Description: カードを {Value1} 枚引く。
+  Description: カードを{Value1}枚引く。
 ManaJungle:
-  Description: このカードを引いた時、 {Value1} 枚の|幻虹|を手札に加え、{SelfName}を|廃棄|する。
+  Description: このカードを引いた時、{Value1}枚の|幻虹|を手札に加え、{SelfName}を|廃棄|する。
   Name: 森林探検
 GreenMogu:
-  Description: '|不安定なポーション|を{Value1}枚山札に加える。'
+  Description: '|ポーション|を{Value1}枚山札に加える。'
   Name: ワサビタケ
 PurpleMogu:
   Description: 体力を{Value1}回復する。
   Name: ウラムラサキ
 AutoKnife:
-  Description: "この戦闘中、|投げナイフ|は|自動廃棄|を持つ。\n|投げナイフ|を {Value1} 枚手札に加える。"
+  Description: "この戦闘中、|投げナイフ|は|自動廃棄|を持つ。\n|投げナイフ|を{Value1}枚手札に加える。"
   Name: 妖器「銀製ナイフ」
 SummerIce:
   Name: かき氷
@@ -1274,12 +1279,12 @@ Opt:
   Name: 薄氷を踏む
   Description: "山札の先頭のカードを展示する、それを山札の最後尾に置くかどうか選択する。\nカードを一枚引く。\n{Mana}を獲得する。"
 SummerFlower:
-  Description: "{Damage} ダメージを与える。\nこの戦闘中、全ての{SelfName}のダメージが {Value1} 増加する。"
+  Description: "{Damage}ダメージを与える。\nこの戦闘中、全ての{SelfName}のダメージが{Value1}増加する。"
   Name: 真夏の花
 BlueRose:
   Name: 氷の薔薇
-  Description: "{Damage} ダメージを与える。\n目標に|冷気|が付与されている場合、 {Block} |ブロック|を得る。"
-  UpgradedDescription: "{Damage} ダメージを与える。\n目標に|冷気|が付与されている場合、 {Shield} |バリア|を得る。"
+  Description: "{Damage}ダメージを与える。\n目標に|冷気|が付与されている場合、{Block}|ブロック|を得る。"
+  UpgradedDescription: "{Damage}ダメージを与える。\n目標に|冷気|が付与されている場合、{Shield}|バリア|を得る。"
 ColdBreath:
   Description: 'ランダムな敵に{Damage}ダメージを与える。
 
@@ -1291,31 +1296,27 @@ OptBottom:
   Name: 沈没
   Description: '{TargetName}を山札の最後尾に置く。'
 FreezeBullet:
-  Description: "{Block}|ブロック|を得る。\n|フロストアーマー|を {Value1} 得る。"
+  Description: "{Block}|ブロック|を得る。\n|フロストアーマー|を{Value1}得る。"
   Name: 凍結弾幕
 IceLance:
   Name: 氷槍術
-  Description: "{Damage} ダメージを与える。\n目標に|冷気|が付与されている場合、ダメージ {Value1} 倍。"
+  Description: "{Damage}ダメージを与える。\n目標に|冷気|が付与されている場合、ダメージ{Value1}倍。"
 CirnoConsider:
   Name: 審念熟慮
-  Description: '|チョイス|：{Block}|ブロック|を得る、もしくはカードを {Value1} 枚引く。'
+  Description: '|チョイス|：{Block}|ブロック|を得る、もしくはカードを{Value1}枚引く。'
+  ExtraDescription1: '{Block}|ブロック|を得る。'
+  ExtraDescription2: カードを{Value1}枚引く。
 CoolBreeze:
   Name: 夏の爽風
-  Description: "{Block} |ブロック|を得る。\nいずれかの敵に|冷気|が付与されている場合、手札のカードを{Value1}枚|アップグレード|する。"
-CirnoConsiderDefense:
-  Name: 審念熟慮：静寂
-  Description: '|ブロック|を得る。'
+  Description: "{Block}|ブロック|を得る。\nいずれかの敵に|冷気|が付与されている場合、手札のカードを{Value1}枚|アップグレード|する。"
 FrostGarden:
   Name: 冷霧の花園
   UpgradedDescription: "敵全体に|冷気|を与える。\n次のターン開始時これを再度行う。\n手札に召喚済みの|パートナー|が居る場合、{SelfName}のコストは{Mana}となる。"
   Description: "敵全体に|冷気|を与える。\n手札に召喚済みの|パートナー|が居る場合、{SelfName}のコストは{Mana}となる。"
-CirnoConsiderDraw:
-  Name: 審念熟慮：目覚め
-  Description: カードを引く。
 ZhenmiaowanAttack:
   Name: 一寸法師の末裔
   Description: "{Damage}ダメージを与える。\nこのターン、スキルカードのコストを{Mana}減らす。"
-  UpgradedDescription: "{Damage} のダメージを与える。\nこのターン、全てのカードのコストを{Mana}減らす。"
+  UpgradedDescription: "{Damage} ダメージを与える。\nこのターン、全てのカードのコストを{Mana}減らす。"
 SnowGirlCard:
   Name: 雪女の来訪
   Description: ランダムな敵に|冷気|を{Value1}回与える。
@@ -1323,7 +1324,7 @@ AliceAttack:
   Name: デヴィリーライトレイ
   Description: "{Damage}ダメージを与える。\n{Mana}を得る。"
 BaitianCard:
-  Description: "{Block} ブロックを得る。\n捨て札からカードを1枚選び、山札の一番上に置く。\nそのカードのマナコストは{Value1}少なくなる。"
+  Description: "{Block}|ブロック|を得る。\n捨て札からカードを1枚選び、山札の一番上に置く。\nそのカードのマナコストは{Value1}少なくなる。"
   Name: 稗田の転生
 HuashanDefense:
   Name: 務光の雷弾
@@ -1366,10 +1367,10 @@ ZoufangSnake:
   Description: "ライフを{Value1}失う。\n{Value2}枚のランダムな共通の|能力|レアカードから1枚選び、|臨時コスト|{Mana}にして手札に加える。\n\
     候補になるカードは色の制限を無視して選ばれる。"
 FlanPlayAlone:
-  Description: "|臨時火力|{Value1}を得る\n攻撃カード以外のカードをすべて捨てる。"
+  Description: "|臨時火力|{Value1}を得る。\n攻撃カード以外のカードをすべて捨てる。"
   Name: ひとり遊び
 YijiuAttack:
-  Description: "{Damage}ダメージを与える。\n{SelfName}で敵を撃破した場合、{SelfName}を|廃棄|した後{Value1}天衣無縫を得る。"
+  Description: "{Damage}ダメージを与える。\n{SelfName}で敵を撃破した場合、{SelfName}を|廃棄|した後{Value1}|天衣無縫|を得る。"
   Name: 龍神の稲光り
 PaluxiCurse:
   Name: 丑の刻参り
@@ -1394,12 +1395,12 @@ FengleiCard:
   Description: 敵全体に{Damage}ダメージを{Value1}回与える。
 CirnoInForest:
   Name: 完璧な偽装
-  Description: "{Block}|ブロック|を得る。\n|オーバードラフト| {Value1} 。"
+  Description: "{Block}|ブロック|を得る。\n|オーバードラフト|{Value1}。"
   UpgradedDescription: '{Block}|ブロック|を得る。'
 DayaojingFriend:
   Name: 異変調査助手、大妖精
   ExtraDescription1: '{FriendA}{Block}|ブロック|を得る。'
-  UpgradedExtraDescription1: '{FriendA}{Block}ブロックと{Shield}バリアを得る。'
+  UpgradedExtraDescription1: '{FriendA}{Block}|ブロック|と{Shield}|バリア|を得る。'
   UpgradedExtraDescription2: '{FriendU}|真夏の花+|を{Value1}枚手札に加える。'
   Description: '{FriendP}ランダムな敵に{Damage}ダメージを与える。'
   ExtraDescription2: '{FriendU}|真夏の花|を{Value1}枚手札に加える。'
@@ -1440,14 +1441,15 @@ SunnyFriend:
 ClownpieceFriend:
   Name: 狂気なる妖精、クラウンピース
   ExtraDescription2: '{FriendU}{Mana}を得る。|狂気|を1枚捨て札に加える。'
-  Description: '{FriendS}{StartMana}を得る。'
+  Description: '{FriendS}{StartMana}を得る。
+
+    {FriendP}|臨時火力|{Value2}を得る。'
   ExtraDescription1: '{FriendA}カードを{Value1}枚引く。|狂気|を1枚捨て札に加える。'
   UpgradedExtraDescription1: '{FriendA}カードを{Value1}枚引く。'
 YonglinCard:
   Name: 賢者の帰依
-  Description: '{PlayerName}のターン終了時、|偽物の月 |を{Value1}枚山札に加える。'
-  UpgradedDescription: "{PlayerName}のターン終了時、|偽物の月 |を{Value1}枚山札に加える。\n{Value2}枚の|\
-    \ 偽物の月 |を山札の一番前へ加える。"
+  Description: '{PlayerName}のターン終了時、|偽物の月|を{Value1}枚山札に加える。'
+  UpgradedDescription: "{PlayerName}のターン終了時、|偽物の月|を{Value1}枚山札に加える。\n{Value2}枚の|偽物の月|を山札の一番前へ加える。"
 HatateDiscard:
   UpgradedDescription: "{Value1} または {Value2} のカードを捨てる。\n{Mana}を得る。"
   Description: "カードを{Value1}枚捨てる。\n{Mana}を得る。"
@@ -1463,11 +1465,12 @@ GuijiZaoxingFang:
 ShannvAttack:
   Description: "{Damage}ダメージを与える。\n|毒|{Value1}を与える。"
   Name: フィルドミアズマ
+  UpgradedDescription: "{Damage}ダメージを与える。\n敵全体に|毒|{Value1}を与える。"
 ShannvAbility:
   Name: 原因不明の熱病
   Description: '{PlayerName}のターン終了時、敵全体に|毒|{Value1}を与える。'
 SatoriMemory:
-  Name: 深い思い出
+  Name: 深層記憶
   Description: "捨て札で{Value1}枚のランダムなカードからを1枚選んで手札に戻す。\n|直感|：|臨時コスト|を{Mana}にする。"
 MystiaSing:
   Description: "敵全体に|臨時火力ダウン|{Value1}を与える。\n<sprite=\"Point\" name=\"Power\">{Value1}を得る。\n\
@@ -1488,55 +1491,51 @@ FreezeToIce:
   Description: 手札を最大{Value1}枚|廃棄|する。同数の|氷晶|を手札に加える。
 CirnoFestival:
   Name: 宴会潜入
-  Description: "|グレイズ|を {Value1} 得る。\n手札のランダムな {Value2} 枚のカードのランダムなマナコストを1減らす。"
+  Description: "|グレイズ|を{Value1}得る。\n手札のランダムな{Value2}枚のカードのランダムなマナコストを1減らす。"
 DiamondBlizzard:
   Name: ダイヤプリズム
   Description: "敵全体に{Damage}ダメージを与える。\n|チョイス|： 敵全体に|冷気|を与える； {Block}|ブロック|を得る。"
-DiamondBlizzardDefense:
-  Name: ダイヤプリズム：護身
-  Description: ダメージを与え、|ブロック|を得る。
+  ExtraDescription1: "敵全体に{Damage}ダメージを与える。\n敵全体に|冷気|を与える。"
+  ExtraDescription2: "敵全体に{Damage}ダメージを与える。\n{Block}|ブロック|を得る。"
 FruitShake:
   Name: フルーツクラッシュアイス
-  Description: "{Damage} ダメージを与える。\nこのターン中に|パートナー|を召喚している場合、{SelfName}のコストを{Mana}にする。"
-DiamondBlizzardCold:
-  Name: ダイヤプリズム：冷気
-  Description: ダメージを与え、|冷気|を与える。
+  Description: "敵全体に{Damage}ダメージを与える。\nこのターン中に|パートナー|を召喚した場合、{SelfName}のコストを{Mana}にする。"
 FairyTeam:
   Name: 妖精大戦争
   Description: "手札の|パートナー|カードを任意の枚数|廃棄|し、それらのマナコストに等しいマナを得る。\nランダムな敵に{Damage}ダメージを与える。\n\
     |廃棄|した枚数分だけダメージの回数を追加する。"
 FairyTree:
   Name: 妖精の家
-  Description: '|パートナー|を召喚する度、|ブロック|{Value1}を得る。'
+  Description: 'パートナーカードを使用して|パートナー|を召喚する度、|ブロック|{Value1}を得る。'
 SummerParty:
   Name: 冰爽なるパーティー
-  Description: "|フロストアーマー| {Value1} を得る。\n手札の全ての|パートナー|は|支援度| {Value2} を得る。"
+  Description: "|フロストアーマー|{Value1}を得る。\n手札の全ての|パートナー|は|支援度|{Value2}を得る。"
 MoreFriends:
-  Name: 交際マスター
+  Name: 社交的な妖精
   Description: "{PlayerName}のターン開始時、ランダムな|パートナー|カードを1枚手札に加える。\nそのカードは召喚されるまで|虚無|を持つ。"
 CallFriends:
   Name: 友を呼ぶ
-  UpgradedDescription: "{Value1}枚のランダムな|パートナー|カードから1枚を選び、それを召喚して手札に加える。\nランダムな|e:三月精|が追加の選択肢に出現する。"
-  Description: '{Value1}枚のランダムな|パートナー|カードから1枚選び、それを召喚して手札に加える。'
+  UpgradedDescription: "{Value1}枚のランダムな|パートナー|カードから1枚を選び、それを召喚済みの状態で手札に加える。\nランダムな|e:三月精|が追加の選択肢に出現する。"
+  Description: '{Value1}枚のランダムな|パートナー|カードから1枚選び、それを召喚済みの状態で手札に加える。'
 CirnoFire:
   Name: 燃える氷
-  Description: "|火力|{Value1}を得る。\n|冷気|が付与されている敵1体につき、コストが{Mana}減る。"
+  Description: "|火力|{Value1}を得る。\n|冷気|が付与されている敵1体につき、追加で火力{Value2}を得る。"
 Blizzard:
   Name: 猛吹雪
   Description: "敵全体に{Damage}ダメージを与え、|冷気|を与える。\n手札に召喚済みの|真冬の化身、レティ|が存在する場合、次のターン開始時にこの攻撃をもう一度行う。"
 FairyOnIce:
   Name: 氷上の妖精
-  Description: "カードを{Value1}枚引く。\n|冷気|が付与されている敵1体につき、{PlayerName}は|グレイズ| {Value2} を得る。 "
+  Description: "カードを{Value1}枚引く。\n|冷気|が付与されている敵1体につき、{PlayerName}は|グレイズ|{Value2}を得る。 "
 ColdSnap:
   Name: 高速なる下熱
   Description: "{Block}|ブロック|を得る。\nカードを{Value1}枚引く。\n手札を一枚山札の最後尾に置く。"
 IceBarrier:
-  Description: '|フロストアーマー|を {Value1} 得る。'
+  Description: '|フロストアーマー|を{Value1}得る。'
   Name: アイスシールド
 LeidiFriend:
   Description: '{FriendP}ランダムな敵一体に|冷気|を与える。'
   Name: 真冬の化身、レティ
-  ExtraDescription2: '{FriendU}敵全体に {Damage} ダメージを与え、|冷気|を与える。'
+  ExtraDescription2: '{FriendU}敵全体に{Damage}ダメージを与え、|冷気|を与える。'
   FlavorText: 冬は至れり。冬は来たり。あの日へ還ろう。戦の冬へ。
 XiaoemoBook:
   Name: 悪魔の典籍
@@ -1564,13 +1563,13 @@ LanCard:
   Description: "{Value1}枚のランダムなアンコモンカードから１枚を選び、手札に加える。\nそのカードの|臨時コスト|を{Mana}にして、|廃棄|と|虚無|を与える。"
   Name: 式神の護り
 TiangouOrder:
-  Description: "{Damage}ダメージを与える。\n敵にダメージを与えた時、{PlayerName}は{Value1}|ブロック|を得る。"
+  Description: "{Damage}ダメージを与える。\nその敵が攻撃によるダメージを受ける度、{PlayerName}は{Value1}|ブロック|を得る。"
   Name: 大天狗の号令
 RemiliaBat:
   Description: "|臨時火力|{Value1}を得る。\n|グレイズ|{Value2}を得る。"
   Name: 蝙蝠変化
 SeeFengshui:
-  Description: "{PlayerName}のターン開始時、|星見|{Value1}。\nこの|星見|で捨てた防御カード1枚につき{Value2}|ブロック|を得る。"
+  Description: "{PlayerName}のターン開始時、|占術|{Value1}。\nこの|占術|で捨てた防御カード1枚につき{Value2}|ブロック|を得る。"
   Name: 風水の洞察
 YuyukoSing:
   Description: "{Damage}ダメージを与える。\nこのカードは複数回 |アップグレード| できる。"
@@ -1587,26 +1586,26 @@ DeepFreeze:
   Description: "敵全体に{Damage}ダメージを与える。\n敵全体に|冷気|を与える、敵が既に|冷気|を持っている場合、|冷気|の代わりに|凍結深度|を与える。"
   Name: つららの舞
 IceBlock:
-  Name: アイスバリア
+  Name: アイスブロック
   Description: "一ターンの間こちらはあらゆるダメージを受け無くなる。\n全ての|ブロック|、|バリア|、|グレイズ|を無くす。\n全ての手札を一ターン|保留|し、{PlayerName}のターンを終了する。"
 ColdChain:
-  Description: 山札から {Value1} 枚のカードを選んで手札に加え、それに|保留|を与える。
+  Description: 山札から{Value1}枚のカードを選んで手札に加え、それに|保留|を与える。
   Name: コールドチェーン
 ZeroK:
-  Description: "|冷気|の重ね掛けによるダメージを {Value1} 倍分増やす。\n敵全体に|冷気|を与える。"
+  Description: "|冷気|の重ね掛けによるダメージを{Value1}倍分増やす。\n敵全体に|冷気|を与える。"
   Name: 絶対零度
 IceMatrix:
-  Description: "{PlayerName}は敵に|冷気|を与える度、|フロストアーマー| {Value1} を得る。\n敵全体に|冷気|を与える。"
+  Description: "{PlayerName}は敵に|冷気|を与える度、|フロストアーマー|{Value1}を得る。\n敵全体に|冷気|を与える。"
   Name: フリーズマトリックス
 InstantFreeze:
   Name: スイフトクールダウン
-  Description: "敵全体に|冷気|を与える。\n{PlayerName}はターンを終了し、|追加ターン|を得る。\n|時間制限|{Mana}。"
-  ExtraDescription1: "敵全体に|冷気|を与える。\n{PlayerName}はターンを終了し、|追加ターン|を得る。\n|d:時間制限||{Mana}。"
+  Description: "敵全体に|冷気|を与える。\n{PlayerName}はターンを終了し、追加ターンを得る。\n|時間制限|{Mana}。"
+  ExtraDescription1: "敵全体に|冷気|を与える。\n{PlayerName}はターンを終了し、追加ターンを得る。\n|d:時間制限{Mana}。|"
 CirnoEcho:
   Name: 自然な贈り物
   Description: 捨て札から{Value1}枚のカードを手札に加える、|反復|を与える。
 YukariBox:
-  Description: "|星見|{Scry}、カードを{Value1}枚引く。\n捨て札を山札に加え、山札をシャッフルする。"
+  Description: "|占術|{Scry}、カードを{Value1}枚引く。\n捨て札を山札に加え、山札をシャッフルする。"
   Name: 開いた玉匣
 NewsTidbit:
   Description: "|ロックオン|{Value1}を得る。\n|消耗品【{DeckCounter}】|"
@@ -1635,8 +1634,8 @@ FairyAllOut:
   Description: "敵全体に{Damage}ダメージを与える。\n手札にある召喚済みの|パートナー|の|f:自動能力|を発動する。"
 FairyTrick:
   Name: 妖精の悪戯
-  Description: "ライフを{Value1}失う。\n|e:三月精|3体を召喚し1枚を選んで手札に、残りを山札に加える。"
-  UpgradedDescription: "ライフを{Value1}失う。\n|e:三月精|4体を召喚し1枚を選んで手札に、残りを山札に加える。"
+  Description: "ライフを{Value1}失う。\n召喚済みの|e:三月精|3体のうちランダムな1枚を手札に、残りを山札に加える。"
+  UpgradedDescription: "ライフを{Value1}失う。\n召喚済みの|e:三月精|4体のうちランダムな1枚を手札に、残りを山札に加える。"
 ChooseFriend:
   Name: 待ち合わせ
   Description: "ランダムな{Value1}枚の|パートナー|カードから最大{Value2}枚を選び、手札に加える。\nそれらのカードはマナの色に関係なく使用できる。\n\
@@ -1721,7 +1720,7 @@ SanaeMiracle:
   Name: 白昼の客星
   Description: "敵全体に{Damage}ダメージを{Value1}回与える。\n山札が0枚の場合、このカードのコストは{Mana}。"
 FangxiangHeal:
-  Description: ランダムな {Value1} 枚の捨て札を|廃棄|する。|廃棄|したカード一枚ごとに {Value2} のライフを回復する。
+  Description: ランダムな{Value1}枚の捨て札を|廃棄|する。|廃棄|したカード一枚ごとに{Value2}のライフを回復する。
   Name: スコアデザイアイーター
 YouxiangAttack:
   Name: 幻想郷の開花
@@ -1834,8 +1833,42 @@ MoonTipsAttack:
   Name: 弾幕補充
   Description: '|ショット|を{Value1}枚山札に加え、|補充|を与える。'
 DoubleDajiejie:
-  Name: 二重結界
+  Name: 二重大結界
   Description: "{Block}|ブロック|を得る。\n{Shield}|バリア|を得る。"
 MojingShanjie:
   Name: 魔浄閃結
   Description: "{Value1}枚のランダムな防御カードから1枚を選び、手札に加える。\n選んだカードの|臨時コスト|を{Mana}にする。"
+PoisonTeaParty:
+  Description: "|毒|{Value1}を与える。\nその敵の|毒|の数値に等しい|ブロック|を得る。"
+  Name: 疑惑のティーパーティー
+ShirenKunchong:
+  Name: 人喰い虫
+  Description: "敵全体に{Damage}ダメージを与える。\nそれらの敵がデバフを受ける度、{PlayerName}は{Value1}|ブロック|を得る。"
+KisumeAttack:
+  Description: 現在の山札の枚数と同じダメージを与える。（{Damage}ダメージ）
+  NonbattleDescription: 現在の山札の枚数と同じダメージを与える。
+  Name: 釣瓶落としの怪
+DoubleJK:
+  Description: "{PlayerName}は各ターンにカードを{Value1}枚しか使用できない。\n{PlayerName}が|追加ターン|でないターンを終了する度、ブロックを|保留|した状態で|追加ターン|を開始する。"
+AnimalSpirit:
+  Name: 畜生界の大反乱
+  Description: "手札の他のカードが動物霊に憑依され、以下の効果を得る。\nオオカミ霊：|反復|を得る。\nカワウソ霊：|補充|を得る。\nオオワシ霊：臨時コスト{Mana}になる。"
+  UpgradedDescription: "手札の他のカードと山札のランダムな{Value1}枚のカードが動物霊に憑依され、以下の効果を得る。\nオオカミ霊：|反復|を得る。\n\
+    カワウソ霊：|補充|を得る。\nオオワシ霊：臨時コスト{Mana}になる。"
+YukariFriend:
+  Name: 幻想の境界、八雲紫
+  Description: '{FriendP}このターンに使用した防御カードの枚数分（{Fire}）の|火力|を得る。'
+  ExtraDescription2: '{FriendU}{PlayerName}のターン開始時、このカード以外のランダムな三色の共通カードを１枚手札に加える。それは臨時コスト{Mana}と|虚無|を持つ。'
+  ExtraDescription1: '{FriendA}|廃棄済み|のカードを1枚選んで手札に戻す。'
+NightMana2:
+  Name: 永き夜：丑の刻
+  Description: "{SelfName}が手札にある間、全てのカードのマナコストが{Mana}増える。\n{FreezeTimes}枚のカードをプレイした後、{SelfName}を|廃棄|する。"
+NightMana3:
+  Name: 永き夜：寅の刻
+  Description: "{SelfName}が手札にある間、全てのカードのマナコストが{Mana}増える。\n{FreezeTimes}枚のカードをプレイした後、{SelfName}を|廃棄|する。"
+NightMana4:
+  Name: 永き夜：卯の刻
+  Description: "{SelfName}が手札にある間、全てのカードのマナコストが{Mana}増える。\n{FreezeTimes}枚のカードをプレイした後、{SelfName}を|廃棄|する。"
+NightMana1:
+  Name: 永き夜：子の刻
+  Description: "{SelfName}が手札にある間、全てのカードのマナコストが{Mana}増える。\n{FreezeTimes}枚のカードをプレイした後、{SelfName}を|廃棄|する。"

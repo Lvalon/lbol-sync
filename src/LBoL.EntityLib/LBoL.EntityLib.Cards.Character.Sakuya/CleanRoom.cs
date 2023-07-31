@@ -15,6 +15,8 @@ public sealed class CleanRoom : Card
 {
 	private Card oneTargetHand;
 
+	public override bool DiscardCard => true;
+
 	public override Interaction Precondition()
 	{
 		List<Card> list = Battle.HandZone.Where((Card hand) => hand != this).ToList();

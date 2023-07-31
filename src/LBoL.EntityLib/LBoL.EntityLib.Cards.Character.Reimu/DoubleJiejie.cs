@@ -12,16 +12,6 @@ public sealed class DoubleJiejie : Card
 
 	protected override void SetGuns()
 	{
-		DoubleJiejie doubleJiejie = this;
-		Guns cardGuns;
-		if (IsUpgraded)
-		{
-			cardGuns = Guns2;
-		}
-		else
-		{
-			cardGuns = ((Battle.Player.Shield > 0) ? Guns2 : Guns1);
-		}
-		doubleJiejie.CardGuns = cardGuns;
+		CardGuns = ((Battle.Player.Shield > 0) ? Guns2 : Guns1);
 	}
 }

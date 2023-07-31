@@ -12,6 +12,8 @@ namespace LBoL.EntityLib.StatusEffects.Basic;
 [UsedImplicitly]
 public sealed class Electric : StatusEffect
 {
+	public override string UnitEffectName => "ElectricLoop";
+
 	protected override void OnAdded(Unit unit)
 	{
 		ReactOwnerEvent(Owner.DamageReceived, OnDamageReceived);

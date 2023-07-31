@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,8 +12,21 @@ using UnityEngine;
 namespace LBoL.EntityLib.Exhibits.Common;
 
 [UsedImplicitly]
+[ExhibitInfo(WeighterType = typeof(ZijingWeighter))]
 public sealed class Zijing : Exhibit
 {
+	private class ZijingWeighter : IExhibitWeighter
+	{
+		public float WeightFor(Type type, GameRunController gameRun)
+		{
+			if (gameRun.CurrentStage.Level <= 1 && gameRun.CurrentStation.Level <= 5)
+			{
+				return 0f;
+			}
+			return 1f;
+		}
+	}
+
 	protected override IEnumerator SpecialGain(PlayerUnit player)
 	{
 		int num = Value1;

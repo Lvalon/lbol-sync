@@ -20,7 +20,7 @@ QinaKapian:
   FlavorText: "「カードの模様を推測することで超能力が養われる」\n…と外の世界では噂されているらしい。"
 LongjingYu:
   Name: 龍の頸の玉
-  Description: ターン開始時、{Mana}を得る。
+  Description: 戦闘開始時、{Mana}を得る。
   FlavorText: 「ブリリアントドラゴンバレッタ」
 FoyushiBo:
   Name: 仏の御石の鉢
@@ -51,14 +51,14 @@ SakuyaU:
   Name: マジックポーカー
 PiaoliangPanzi:
   Description: "マナ基盤に{BaseMana}を加える。\n戦闘開始時、手札のカード{Value1}枚を戦闘終了時までアップグレードする。"
-  Name: 美しいお皿
+  Name: きれいなお皿
   FlavorText: 放り投げて割って使おう。
 DatiangouMaifan:
   Name: 大天狗の麦飯
   Description: "マナ基盤に{BaseMana}を加える。\n各戦闘終了時、<sprite=\"Point\" name=\"Power\">{Value1}を得る。"
   FlavorText: まあまあの味だ。
 ClassicWunvfu:
-  Description: "マナ基盤に{BaseMana}を加える。\n各ターンの開始時、手札にある|アップグレード|されたカード1枚につき {Value1} |ブロック|を得る。"
+  Description: "マナ基盤に{BaseMana}を加える。\n各ターンの開始時、手札にある|アップグレード|されたカード1枚につき{Value1}|ブロック|を得る。"
   Name: 昔の巫女服
   FlavorText: 古典的。
 Bingzhilin:
@@ -75,7 +75,7 @@ Ganggenier:
   FlavorText: 絶対当たる一撃のはずだが、人々はかなりの物語の中でこれを避けている。
 PingzhuangLinghun:
   Name: 霊力の標本瓶
-  Description: "マナ基盤に{BaseMana}を加える。\n敵が<sprite=\"Point\" name=\"Power\">の代わりにその {Value1} 倍の<sprite=\"\
+  Description: "マナ基盤に{BaseMana}を加える。\n敵が<sprite=\"Point\" name=\"Power\">の代わりにその{Value1}倍の<sprite=\"\
     Point\" name=\"Gold\">をドロップするようになる。"
   FlavorText: 「悲惨な結末を迎えないことを祈ります。」
 Laiwating:
@@ -146,7 +146,7 @@ YinzhiHuaibiao:
   Description: "カードを{Value1}枚使用する度、{Mana}を得る。\n各戦闘ごとにカウントはリセットされる。"
 JingboliJing:
   Name: 浄玻璃鏡
-  Description: '|星見|を行う時、追加で{Value1}枚のカードを見る。'
+  Description: '|占術|を行う時、追加で{Value1}枚のカードを見る。'
 Xiyiji:
   Description: '{PlayerName}は|弱体|に耐性を持つ。'
   Name: 洗濯機
@@ -187,6 +187,7 @@ YizangnuoWuzhi:
 LouguanJian:
   Name: 楼観剣
   Description: '{PlayerName}が攻撃ダメージを与えたあと、ターゲットに{Value1}|ロックオン|を与える。'
+  FlavorText: 「一刀両断！」
 FengshouGuolan:
   Name: 果物盛り合わせ
   Description: "マナ基盤に{BaseMana}を加える。\nデッキにカードを加える度、{PlayerName}は<sprite=\"Point\"\
@@ -458,7 +459,8 @@ Jiaobu:
   Description: 取得時、ランダムな{Value1}枚の防御カードを|アップグレード|する。
 Bumengwang:
   Name: ドリームキャッチャー
-  Description: たかねの店でのカード削除の値段が常に<sprite="Point" name="Gold">{Value1}になる。
+  Description: 取得時、{Value1}枚のカードをデッキから削除する、ライフを{Value2}回復する、{Value3}<sprite="Point"
+    name="Power">を得る。
 Guangjian:
   Name: ライトセイバー
   Description: 各戦闘で{PlayerName}が最初に攻撃でダメージを与えた敵に|ロックオン|{Value1}を与える。
@@ -521,7 +523,7 @@ WaijieYouxiji:
   Description: 各戦闘終了時、{Value1} <sprite="Point" name="Power">を得る。
 JingesiYushou:
   Name: 金閣寺のお守り
-  Description: 各戦闘において、{PlayerName}が初めてデバフを得るたびに、{Value1}バリアを得る。
+  Description: 各戦闘において、{PlayerName}が初めてデバフを得るたびに、{Value1}|バリア|を得る。
 WaijieYanshuang:
   FlavorText: キャッチフレーズ曰く、「老化に抗い、若々しく。」
   Description: 戦闘終了時、{PlayerName}の体力を{Value1}回復する。
@@ -550,9 +552,9 @@ Zuoshan:
   Name: 左団扇
   Description: 各戦闘で最初にカードを使用した時、|臨時コスト|{Mana}と|廃棄|を持つコピーを手札に加える。
 DiyinLeigu:
-  Description: 1ターンの間、プレイするカードがその直前にプレイしたカードと色が交じっている場合、{PlayerName}が|臨時火力|{Value1}を得る。
+  Description: 1ターンの間、プレイするカードの色がその直前にプレイしたカードの色と交わる場合、{PlayerName}が|臨時火力|{Value1}を得る。
   Name: 重低音バスドラム
-  ExtraDescription: "1ターンの間、プレイするカードがその直前にプレイしたカードと色が交じっている場合、{PlayerName}が|臨時火力|{Value1}を得る。\n\
+  ExtraDescription: "1ターンの間、プレイするカードの色がその直前にプレイしたカードの色と交わる場合、{PlayerName}が|臨時火力|{Value1}を得る。\n\
     前のカードの色は{LastColor}。"
 LoushuiShaozi:
   Name: 底抜け柄杓

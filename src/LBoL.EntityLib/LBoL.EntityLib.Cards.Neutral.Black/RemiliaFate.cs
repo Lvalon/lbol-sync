@@ -14,6 +14,8 @@ namespace LBoL.EntityLib.Cards.Neutral.Black;
 [UsedImplicitly]
 public sealed class RemiliaFate : Card
 {
+	public override bool DiscardCard => true;
+
 	public override Interaction Precondition()
 	{
 		List<Card> list = Battle.HandZone.Where((Card hand) => hand != this).ToList();

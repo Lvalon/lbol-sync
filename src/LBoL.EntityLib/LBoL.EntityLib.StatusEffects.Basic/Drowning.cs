@@ -9,6 +9,8 @@ namespace LBoL.EntityLib.StatusEffects.Basic;
 
 public sealed class Drowning : StatusEffect
 {
+	public override string UnitEffectName => "DrowningLoop";
+
 	protected override void OnAdded(Unit unit)
 	{
 		ReactOwnerEvent(Owner.TurnEnded, OnOwnerTurnEnded);

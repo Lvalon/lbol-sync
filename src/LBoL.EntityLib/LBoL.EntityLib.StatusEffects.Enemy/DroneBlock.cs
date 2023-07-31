@@ -11,6 +11,8 @@ namespace LBoL.EntityLib.StatusEffects.Enemy;
 [UsedImplicitly]
 public sealed class DroneBlock : StatusEffect
 {
+	public override string UnitEffectName => "DroneBlockLoop";
+
 	protected override void OnAdded(Unit unit)
 	{
 		if (unit is EnemyUnit)

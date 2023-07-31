@@ -76,6 +76,9 @@ Explain:
   ShinmyoumaruForge: Las cartas de ataque se reemplazan con cartas de ataque y las
     cartas de defensa se reemplazan con cartas de defensa.
   SaveWhenSelect: Al seleccionar esto, se guardará el progreso inmediatamente.
+  PowerDescription: "El uso de una Carta Mágica consume una barra completa de energía.\n\
+    (se muestra debajo del retrato del personaje)"
+  Power: Energía<sprite="Point" name="Power">
 Chat:
   DoremySleepLast: Ya no puedo comer~
   FraudRabbitNoMoney: ¿No te queda ni un céntimo? Patético.
@@ -189,13 +192,13 @@ MainMenu:
   Collection: Colección
   Changelog: Registro de Cambios
   Credits: Créditos
-  StartDate: <size=90%>Fecha de inicio
-  PlayedTime: <size=90%>Tiempo Jugado
+  StartDate: <size=80%>Fecha de inicio
+  PlayedTime: <size=80%>Tiempo Jugado
   NewGame: Nueva Partida
   RestoreGame: Continuar Partida
   SelectProfile: Seleccionar Perfil
   InputName: Introducir Nombre
-  LastPlayed: Ultimo Juego
+  LastPlayed: <size=85%>Ultima Partida
   Characters: Personajes
   LifeData: Estadísticas
   AbandonGame: Abandonar Partida
@@ -253,14 +256,14 @@ StartGame:
   NotShowRandomResult: Destino Desconocido
   ShowRandomResultTitle: Destino Revelado
   NotShowRandomResultTitle: Destino Desconocido
-  ShowRandomResultDescription: "Muestra o no los resultados de las cartas, exhibiciones,\
-    \ etc. obtenidos al azar en las opciones de los eventos de \"Encuentros Amistosos\"\
-    .\nLos resultados aleatorios se determinan para este juego y no cambiarán después\
-    \ de reiniciar el juego.\n\n<color=#dd7473>¡Ohohohoho, siente mi verdadero poder!"
-  NotShowRandomResultDescription: "Muestra o no los resultados de las cartas, exhibiciones,\
-    \ etc. obtenidos al azar en las opciones de los eventos de \"Encuentros Amistosos\"\
-    .\nLos resultados aleatorios se determinan para este juego y no cambiarán después\
-    \ de reiniciar el juego.\n\n<color=#dd7473>¡No necesitas mi ayuda, hum!"
+  ShowRandomResultDescription: "Muestra los resultados de las cartas, exhibiciones,\
+    \ etc. obtenidos al azar en los eventos de los \"Encuentros Amistosos\".\nLos\
+    \ resultados aleatorios se determinan para este juego y no cambiarán después de\
+    \ reiniciar el juego.\n\n<color=#dd7473>¡Ohohohoho, siente mi verdadero poder!"
+  NotShowRandomResultDescription: "Muestra los resultados de las cartas, exhibiciones,\
+    \ etc. obtenidos al azar en los eventos de los \"Encuentros Amistosos\".\nLos\
+    \ resultados aleatorios se determinan para este juego y no cambiarán después de\
+    \ reiniciar el juego.\n\n<color=#dd7473>¡No necesitas mi ayuda, humph!"
 Setting:
   Key: Controles
   ResetDefault: Por Defecto
@@ -338,7 +341,7 @@ Setting:
     \ incluyen ||Poder||d:,| |Espíritu||d:,| |Bloqueo||d:,| |Barrera||d:,| |Evasión||d:,|\
     \ |Certero||d:,| |Maná Filosofal||d:,| |Mejora| |d:y| |Habilidades||d:.)|"
   Detailed: <size=90%>Detallado
-  Brief: <size=90%>Corto
+  Brief: Corto
   Large: Grande
   Small: Pequeño
   Disable: Desactivar
@@ -613,9 +616,8 @@ Shop:
   - No soy una organización benéfica.
   - No te lo puedes permitir.
   - No tienes suficiente dinero.
-  RemoveSoldOut: Agotado
   RemoveTooltip: Elimina una carta de tu biblioteca y aumenta el precio cada vez en
-    |{0}|<sprite="Point" name="Gold">
+    |{0}|<sprite="Point" name="Gold">, (Un máximo de {1} de dinero)
   BoughtQuotes:
   - Gracias por su compra.
   WelcomeQuotes:
@@ -624,6 +626,14 @@ Shop:
   Chats:
   - Por aquí, querida cliente~
   - ¡Precios justos por todas partes! ¿Estás seguro de que no necesitas nada?
+  CardService: Servicio de Cartas.
+  ShopUpgradePrice: '{0}<sprite="Gold" name="gold">'
+  SoldOut: Agotado
+  Upgrade: Mejorar Carta
+  UpgradeService: 'Mejorar:'
+  UpgradeTooltip: "Mejora una carta de la biblioteca.\nCuesta {0} de oro."
+  RemoveService: 'Remover:'
+  ShopRemovePrice: '{0} <sprite="Gold" name="gold">'
 Gap:
   Headers:
   - Que debo hacer ahora~
@@ -642,6 +652,8 @@ Cards:
   TransformTips: Elige una carta para Transformar
   RemoveDialog: Confirmar Eliminación
   TransformDialog: Confirmar Transformación
+  UpgradePrice: "Coste {0} <sprite=\"Gold\" name=\"gold\">\nOro {1} <sprite=\"Gold\"\
+    \ name=\"gold\">"
 CardDetail:
   Sketch: Inacabado
   Illustrator: 'Artista:'
@@ -652,7 +664,7 @@ ErrorChat:
   MoneyNotEnough: No tengo suficiente dinero.
   LowMana: No tengo suficiente maná.
   CardNotUsable: No puedo usar esta carta.
-  LowPower: No tengo suficiente poder.
+  LowPower: No tengo suficiente energía.
   CardNotInHand: La carta especificada aún no está en la mano.
   CardCostChanged: El costo de la carta especificada ha cambiado.
   CardFengyin: Estoy sellado.
@@ -714,7 +726,7 @@ BattleHint:
     \ ha infligido.\n|Bloqueo| desaparecerá al comienzo del siguiente turno del personaje\
     \ principal, pero la |s:Barrera| no lo hará."
   UltimateSkill: "¡Lanza la Carta Mágica para cambiar el rumbo de la batalla!\nEl\
-    \ uso de una Carta Mágica consume una barra completa de potencia. Los enemigos\
+    \ uso de una Carta Mágica consume una barra completa de energía. Los enemigos\
     \ derrotados sueltan <sprite=\"Point\" name=\"Power\">, que repone el poder necesario\
     \ para la Carta Mágica.\nLas Cartas Mágicas solo se pueden usar una vez por turno."
 Credits:
@@ -737,7 +749,7 @@ Credits:
   Kyu: Ilustración de escenas y personajes
   Anima: Animaciones
   Illustrator: Ilustración de cartas
-  Thanks: Gracias especiales
+  Thanks: Agradecimientos especiales
   Wuqiqi: Arte 2D
   Liya: Efectos visuales
   Aeolian: Efectos visuales y sonido
@@ -755,3 +767,12 @@ Credits:
   Turkish: Localización - Turco
   Vietnamese: Localización - Vietnamita
   Italian: Localización - Italiano
+Lifetime:
+  Title: Estadística Total
+  HighestBp: Puntuación más Alta<sprite="Point" name="Point">
+  TotalBp: Total de Puntos Azules<sprite="Point" name="Point">
+  Time: Tiempo Jugado
+  Win: <size=80%>Incidentes Resueltos
+  Perfect: <size=80%>Incidentes Resueltos Perfectamente
+  Game: <size=80%>Partidas Jugadas
+  Puzzle: Peticiones Completadas

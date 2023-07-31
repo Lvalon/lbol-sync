@@ -14,7 +14,7 @@ public sealed class ShirenKunchong : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return AttackAction(selector);
-		foreach (BattleAction item in DebuffAction<ShirenKunchongSe>(selector.GetUnits(Battle), 0, Value2))
+		foreach (BattleAction item in DebuffAction<ShirenKunchongSe>(selector.GetUnits(Battle), Value1))
 		{
 			yield return item;
 		}

@@ -22,7 +22,7 @@ public class CommonButtonWidget : MonoBehaviour, IPointerEnterHandler, IEventSys
 
 	private void Awake()
 	{
-		if (button != null)
+		if (button != null && audioIndex >= 0)
 		{
 			button.onClick.AddListener(() =>
 			{

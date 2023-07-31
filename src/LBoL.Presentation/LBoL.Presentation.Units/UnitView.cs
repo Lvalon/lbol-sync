@@ -1033,29 +1033,29 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		EffectManager.ModifyEffect(EffectManager.CreateEffect(effectName, effectRoot, local: true), isShield ? _shieldRadius : _blockRadius);
 	}
 
-	public void Hit(bool lastWave = false)
+	public void Hit(bool lastWave = false, float animationSpeed = 1f)
 	{
 		switch (HitType)
 		{
 		case HitType.Graze:
-			GrazeAnimation();
+			GrazeAnimation(animationSpeed);
 			break;
 		case HitType.Block:
 			if (!ComingDamage.ZeroDamage)
 			{
-				HitBlock(lastWave);
+				HitBlock(lastWave, animationSpeed);
 			}
 			break;
 		case HitType.Shield:
 			if (!ComingDamage.ZeroDamage)
 			{
-				HitShield(lastWave);
+				HitShield(lastWave, animationSpeed);
 			}
 			break;
 		case HitType.Body:
 			if (!ComingDamage.ZeroDamage)
 			{
-				HitAnimation();
+				HitAnimation(animationSpeed);
 			}
 			break;
 		default:
@@ -1063,7 +1063,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		}
 	}
 
-	private void HitBlock(bool lastWave)
+	private void HitBlock(bool lastWave, float speed)
 	{
 		if (WillCrash)
 		{
@@ -1073,16 +1073,16 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			}
 			else
 			{
-				Guard(_bothShield, block: true);
+				Guard(_bothShield, block: true, speed);
 			}
 		}
 		else
 		{
-			Guard(_bothShield, block: true);
+			Guard(_bothShield, block: true, speed);
 		}
 	}
 
-	private void HitShield(bool lastWave)
+	private void HitShield(bool lastWave, float speed)
 	{
 		if (WillCrash)
 		{
@@ -1092,18 +1092,18 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			}
 			else
 			{
-				Guard(shield: true, block: false);
+				Guard(shield: true, block: false, speed);
 			}
 		}
 		else
 		{
-			Guard(shield: true, block: false);
+			Guard(shield: true, block: false, speed);
 		}
 	}
 
-	private void Guard(bool shield, bool block)
+	private void Guard(bool shield, bool block, float speed)
 	{
-		GuardAnimation();
+		GuardAnimation(speed);
 		GuardTime = 0f;
 		if (Guarding)
 		{
@@ -1463,19 +1463,19 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		SetAnimation("defend");
 	}
 
-	private void GrazeAnimation()
+	private void GrazeAnimation(float speed = 1f)
 	{
 		if (!_invincible)
 		{
-			SetAnimation("graze");
+			SetAnimation("graze", speed);
 		}
 	}
 
-	private void GuardAnimation()
+	private void GuardAnimation(float speed = 1f)
 	{
 		if (!_invincible && LifeTime - LastGuardTime > _guardRep)
 		{
-			SetAnimation("guard");
+			SetAnimation("guard", speed);
 			LastGuardTime = LifeTime;
 		}
 	}
@@ -1488,11 +1488,11 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		}
 	}
 
-	private void HitAnimation()
+	private void HitAnimation(float speed = 1f)
 	{
 		if (!_invincible && LifeTime - LastHitTime > _hitRep)
 		{
-			SetAnimation("hit");
+			SetAnimation("hit", speed);
 			LastHitTime = LifeTime;
 		}
 	}

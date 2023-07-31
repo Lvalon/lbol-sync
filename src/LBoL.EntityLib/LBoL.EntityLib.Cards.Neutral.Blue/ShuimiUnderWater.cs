@@ -13,4 +13,9 @@ public sealed class ShuimiUnderWater : Card
 	{
 		yield return new GainManaAction(Mana);
 	}
+
+	public override IEnumerable<BattleAction> OnExile(CardZone srcZone)
+	{
+		yield return new GainManaAction(Mana);
+	}
 }

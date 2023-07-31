@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using JetBrains.Annotations;
+using LBoL.ConfigData;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
@@ -26,7 +27,7 @@ public sealed class MoreFriendsSe : StatusEffect
 			yield break;
 		}
 		NotifyActivating();
-		List<Card> list = Battle.RollCards(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.OnlyFriend), Level).ToList();
+		List<Card> list = Battle.RollCards(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.OnlyFriend), Level, (CardConfig config) => config.Cost.Amount < 5).ToList();
 		if (list.Count <= 0)
 		{
 			yield break;

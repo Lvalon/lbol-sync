@@ -15,6 +15,8 @@ public sealed class DropToKnife : Card
 {
 	private List<Card> _allHand;
 
+	public override bool DiscardCard => true;
+
 	public override Interaction Precondition()
 	{
 		List<Card> list = Battle.HandZone.Where((Card hand) => hand != this).ToList();

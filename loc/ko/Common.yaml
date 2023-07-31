@@ -324,11 +324,11 @@ StartGame:
   NotShowRandomResult: 알 수 없는 운명
   ShowRandomResultTitle: 정해진 운명
   ShowRandomResultDescription: "일부 「친근한 조우」 선택지에서 획득한 카드, 전시품 등 결과가 무작위로 표시되는지에 대한\
-    \ 여부입니다.\n무작위 결과는 이 게임에 한해 고정되며, 게임을 재시작해도 변경되지 않습니다.\n\n<color=#dd7473>오호호호─똑똑히\
-    \ 봐라! 나의 진정한 힘을!"
+    \ 여부입니다.\n무작위 결과는 이 게임에 한해 고정되며, 게임을 재시작해도 변경되지 않습니다.\n\n<color=#dd7473>그럼 나의\
+    \ 운명 맛좀 쬐끔만 보거라!"
   NotShowRandomResultDescription: "일부 「친근한 조우」 선택지에서 획득한 카드, 전시품 등 결과가 무작위로 표시되는지에\
-    \ 대한 여부입니다.\n무작위 결과는 이 게임에 한해 고정되며, 게임을 재시작해도 변경되지 않습니다.\n\n<color=#dd7473>흥,\
-    \ 네 도움 따위는 필요 없다!"
+    \ 대한 여부입니다.\n무작위 결과는 이 게임에 한해 고정되며, 게임을 재시작해도 변경되지 않습니다.\n\n<color=#dd7473>내 도움이\
+    \ 필요 없다구? 흥!"
   NotShowRandomResultTitle: 정해지지 않은 운명
 History:
   Exhibit: 수집한 전시품 {0}개
@@ -362,6 +362,8 @@ Explain:
   RemiliaMeet: "1. 같은 코스트의 카드를 바꿉니다.\n2. 카드를 바꿀 시 업그레이드 여부는 유지됩니다."
   ShinmyoumaruForge: 공격 카드는 공격 카드로, 방어 카드는 방어 카드로 바뀝니다.
   SaveWhenSelect: 선택 시 게임이 저장됩니다.
+  PowerDescription: "스펠을 사용하는 데 필요합니다.\n(화면 좌측 상단에 위치)"
+  Power: 파워 <sprite="Point" name="Power">
 Museum:
   Rarity: 희귀도
   ManaCost: 마나 비용
@@ -550,6 +552,8 @@ Cards:
   TransformTips: 변화시킬 카드를 선택하세요
   RemoveDialog: 이 카드를 제거합니까?
   TransformDialog: 이 카드를 변화시킵니까?
+  UpgradePrice: "필요 <sprite=\"Gold\" name=\"gold\">: {0}\n현재 <sprite=\"Gold\" name=\"\
+    gold\">: {1}"
 ErrorChat:
   LowMana: 마나가 부족해.
   CardNotUsable: 이 카드는 쓸 수 없어.
@@ -581,10 +585,9 @@ Shop:
   Close: 떠나기
   BoughtQuotes:
   - 사줘서 고마워!
-  RemoveSoldOut: 매진
   Skip: 넘기기
   Remove: 카드 제거
-  RemoveTooltip: 덱에서 카드를 제거합니다. 사용할 때마다 가격이 올라갑니다. |{0}|
+  RemoveTooltip: "덱에서 카드를 제거합니다.\n제거할 때마다 가격이 {0}원씩 올라갑니다. (최대 {1})"
   CantAffordQuotes:
   - 자선 사업이 아니란말야.
   - 지금 가진 돈으론 살 수 없을걸.
@@ -595,6 +598,14 @@ Shop:
   Chats:
   - 여기야! 한번 둘러보라구~
   - 싸다 싸! 뭔가 필요한 거 없어?
+  CardService: 카드 서비스
+  SoldOut: 매진
+  Upgrade: 카드 강화
+  UpgradeService: '강화:'
+  ShopUpgradePrice: '{0}<sprite="Gold" name="gold">'
+  UpgradeTooltip: "덱에 있는 카드를 강화합니다.\n금전이 {0} 소모됩니다."
+  RemoveService: '제거:'
+  ShopRemovePrice: '{0} <sprite="Gold" name="gold">'
 CardDetail:
   UpgradeNo: 기본
   UpgradeYes: 강화됨
@@ -637,3 +648,50 @@ Gap:
   - 어떻게 해야 할까~
   - 피곤해……
   HeaderInitial: 좀 쉬어볼까~
+Lifetime:
+  Title: 전체 데이터
+  HighestBp: 최고 점수<sprite="Point" name="Point">
+  Time: 플레이 시간
+  Game: 도전 횟수
+  Win: 승리한 횟수
+  Perfect: 완전 클리어 횟수
+  Puzzle: 공략한 난제
+  TotalBp: 총합 <sprite="Point" name="Point">
+Credits:
+  UnuseArt: 일러스트 (미실장)
+  NoiseClub: 사운드 이펙트
+  English: 영어 번역
+  Polish: 폴란드어 번역
+  French: 프랑스어 번역
+  Korean: 한국어 번역
+  Spanish: 스페인어 번역
+  Japanese: 일본어 번역
+  Portuguese: 포르투갈어 번역
+  Vietnamese: 베트남어 번역
+  Italian: 이탈리아어 번역
+  DG: 게임 프로토타입 협력
+  SignalE: 음악
+  Zackary: 사운드 이펙트
+  Russian: 러시아어 번역
+  Turkish: 터키어 번역
+  Yutopia: 아트 디렉터 및 VFX
+  Alioth: Alioth Studio
+  Alice: 게임 디자인 및 프로그래밍
+  Salyu: 프로그래밍
+  MainPartners: 주 협력자
+  FK5: 프로그래밍 및 이펙트
+  Jiejiezi: 캐릭터 일러스트
+  NeetRudong: 이벤트 일러스트
+  DD: 그래픽
+  MW: 캐릭터 애니메이션
+  LuvChan: 게임 디자인
+  Jiong: 서비스 지원
+  Liya: VFX
+  Wuqiqi: 2D 그래픽
+  Aeolian: VFX 및 효과음
+  Sana: 캐릭터 일러스트
+  Kyu: 캐릭터 및 배경 일러스트
+  Zaochuan: 배경 일러스트
+  Anima: 캐릭터 애니메이션
+  Illustrator: 카드 일러스트
+  Thanks: 도움을 주신 분들

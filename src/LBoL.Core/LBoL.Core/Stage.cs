@@ -268,8 +268,9 @@ public abstract class Stage : GameEntity
 		List<Card> list = new List<Card>();
 		list.AddRange(GameRun.GetShopCards(2, ShopNormalAtkWeight));
 		list.AddRange(GameRun.GetShopCards(2, ShopNormalDefWeight));
-		list.AddRange(GameRun.GetShopCards(1, ShopNormalSklWeight));
-		list.AddRange(GameRun.GetShopCards(1, ShopSkillAndFriendWeight));
+		Card card = GameRun.GetShopCards(1, ShopNormalSklWeight).First();
+		list.Add(card);
+		list.AddRange(GameRun.GetShopCards(1, ShopSkillAndFriendWeight, new List<string> { card.Id }));
 		list.AddRange(GameRun.GetShopCards(2, ShopNormalAblWeight));
 		return list.ToArray();
 	}
