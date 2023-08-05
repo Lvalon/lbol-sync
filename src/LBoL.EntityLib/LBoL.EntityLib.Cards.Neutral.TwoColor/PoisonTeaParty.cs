@@ -3,7 +3,6 @@ using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
-using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
 using LBoL.EntityLib.StatusEffects.Others;
 
@@ -14,11 +13,8 @@ public sealed class PoisonTeaParty : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return DebuffAction<Poison>(selector.SelectedEnemy, Value1);
-		Poison statusEffect = selector.SelectedEnemy.GetStatusEffect<Poison>();
-		if (statusEffect != null)
-		{
-			yield return new CastBlockShieldAction(Battle.Player, Battle.Player, new BlockInfo(statusEffect.Level));
-		}
+		yield return HealAction(Value1);
+		yield return DebuffAction<Poison>(Battle.Player, Value1);
+		yield return DebuffAction<Poison>(selector.SelectedEnemy, Value2);
 	}
 }

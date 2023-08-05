@@ -1059,11 +1059,15 @@ public sealed class GameRunController
 			_ => throw new InvalidDataException($"Invalid cost pattern {cost} of card '{config.Id}'"), 
 		};
 		float num2 = 1f;
-		if (config.Colors.Count == 0)
+		int count = config.Colors.Count;
+		if (count <= 0)
 		{
-			num2 = 0.8f;
+			if (count == 0)
+			{
+				num2 = 0.8f;
+			}
 		}
-		if (config.Colors.Count > 0)
+		else
 		{
 			foreach (ManaColor color in config.Colors)
 			{

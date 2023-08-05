@@ -915,7 +915,7 @@ public class GameDirector : Singleton<GameDirector>
 		}
 		Unit key;
 		IReadOnlyList<DamageEventArgs> value;
-		if (action.Source is YinyangCard)
+		if (action.Source is YinyangCardBase)
 		{
 			int num = 0;
 			foreach (KeyValuePair<Unit, IReadOnlyList<DamageEventArgs>> item in action.Args.ArgsTable)

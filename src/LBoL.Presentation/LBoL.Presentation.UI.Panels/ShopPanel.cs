@@ -176,10 +176,11 @@ public class ShopPanel : UiPanel<ShopStation>
 	{
 		if (GameRun != null)
 		{
-			bool flag = GameRun.Money >= ShopStation.RemoveDeckCardPrice;
 			upgradePrice.text = string.Format("Shop.ShopUpgradePrice".Localize(), ShopStation.UpgradeDeckCardPrice);
 			removePrice.text = string.Format("Shop.ShopRemovePrice".Localize(), ShopStation.RemoveDeckCardPrice);
+			bool flag = GameRun.Money >= ShopStation.UpgradeDeckCardPrice;
 			upgradePrice.color = (flag ? EnoughColor : NotEnoughColor);
+			flag = GameRun.Money >= ShopStation.RemoveDeckCardPrice;
 			removePrice.color = (flag ? EnoughColor : NotEnoughColor);
 		}
 	}

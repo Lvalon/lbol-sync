@@ -87,6 +87,13 @@ public sealed class TopMessagePanel : UiPanel
 		AudioManager.BgmChanged -= ShowBgmHint;
 	}
 
+	public void UnlockAchievement(string key)
+	{
+		AudioManager.PlayUi("UnlockAchievement");
+		IDisplayWord achievementDisplayWord = Achievements.GetAchievementDisplayWord(key);
+		UiManager.GetPanel<TopMessagePanel>().ShowMessage("Unlock " + achievementDisplayWord.Name);
+	}
+
 	public void ShowMessage(string content)
 	{
 		RectTransform message = UnityEngine.Object.Instantiate(messageTemplate, root);

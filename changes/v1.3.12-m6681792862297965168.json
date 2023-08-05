@@ -1,0 +1,1494 @@
+{
+  "version": "1.3.12",
+  "build": "",
+  "previous": "v1.3.11-m4691878311215212202",
+  "entities": {
+    "Achievement": {
+      "added": [
+        "Cold",
+        "Friend"
+      ],
+      "removed": [],
+      "changed": {
+        "PuzzleTrue": {
+          "loc.ko.Name": [
+            "완벽한 답안",
+            "모범 답안"
+          ]
+        },
+        "Potion": {
+          "loc.ja.Description": [
+            "不安定なポーションを８回連続で使用する。",
+            "不安定なポーションを８回連続でプレイする。"
+          ]
+        },
+        "NarumiAdventure": {
+          "loc.ko.Name": [
+            "이것이 연민이라는 감정",
+            "이것이... 연민이라는 감정..."
+          ]
+        }
+      }
+    },
+    "Adventure": {
+      "added": [
+        "MikoDonation"
+      ],
+      "removed": [],
+      "changed": {}
+    },
+    "Card": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "OutInGap": {
+          "loc.en.Description": [
+            "Choose 1 of {Value1} |p:completely random| cards to add to the hand. It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.\nThese |e:alternative cards| ignore total mana, mana color and character restrictions.",
+            "Choose 1 of {Value1} |p:completely random| cards to add to the hand. It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.\nThese |e:alternate cards| ignore total mana, mana color and character restrictions."
+          ]
+        },
+        "HuijuQiankun": {
+          "UpgradedRelativeKeyword": [
+            "Exile",
+            "Shield, Exile"
+          ],
+          "UpgradedValue1": [
+            8,
+            null
+          ],
+          "UpgradedValue2": [
+            null,
+            4
+          ],
+          "Value2": [
+            null,
+            0
+          ],
+          "loc.en.UpgradedDescription": [
+            null,
+            "|Exile| each card from the hand.\nThen, add a |Yin-Yang Orb| to the hand. Increase its damage by {Value1} and its |Barrier| by {Value2} for each card |Exiled| this way."
+          ],
+          "loc.es.UpgradedDescription": [
+            null,
+            "|Exilia| cada carta de la mano.\nLuego, agrega un |Orbe Yin-Yang| a la mano. Aumenta su daño en {Value1} y su |Barrera| por {Value2} por cada carta |Exiliada| de esta manera."
+          ],
+          "loc.fr.UpgradedDescription": [
+            null,
+            "|Exilez| chaque carte de la main.\nAjoutez ensuite une |Orbe Yin-Yang| à la main. Augmentez ses dégâts de {Value1} et sa |Barrière| de {Value2} pour chaque carte |exilée| de cette façon."
+          ],
+          "loc.ja.Description": [
+            "|陰陽玉|1枚手札に加える。\nこのカード以外の手札をすべて|廃棄|し、廃棄されたカード1枚につき|陰陽玉|のダメージを{Value1}増加。",
+            "|陰陽玉|1枚手札に加える。\nこのカード以外の手札をすべて|廃棄|し、廃棄されたカード1枚につきその|陰陽玉|のダメージを{Value1}増加。"
+          ],
+          "loc.ja.UpgradedDescription": [
+            null,
+            "|陰陽玉|1枚手札に加える。\nこのカード以外の手札をすべて|廃棄|し、廃棄されたカード1枚につきその|陰陽玉|のダメージを{Value1}、|バリア|を{Value2}増加。"
+          ],
+          "loc.ko.UpgradedDescription": [
+            null,
+            "손에 있는 모든 카드를 |소멸|시키고, |음양옥|을 1장 얻습니다.\n|소멸|시킨 카드 한 장마다 그 |음양옥|의 피해량이 {Value1}, |보호막|이 {Value2}씩 증가합니다."
+          ],
+          "loc.zh-Hans.UpgradedDescription": [
+            null,
+            "将一张|阴阳玉|加入手中。\n|放逐|所有其它手牌，每|放逐|一张牌，|阴阳玉|伤害提高 {Value1} 点，|护盾|提高 {Value2} 点。"
+          ]
+        },
+        "ReimuInstant": {
+          "loc.ja.FlavorText": [
+            "そのスペルは、\"死ぬまでに一度は眼にしたい\"という噂で持ち切りだ。",
+            "「境界上空で一番引きたいカード選手権」優勝"
+          ]
+        },
+        "CraftPotion": {
+          "UpgradedKeywords": [
+            "None",
+            "Debut"
+          ],
+          "loc.en.ExtraDescription1": [
+            null,
+            "Add {Value1} |Unstable Potion{Value1:plural one='' other='s'}| to the draw pile.\nDraw {Value2} card{Value2:plural one='' other='s'}.\n|d:Debut: Draw one more card.|"
+          ],
+          "loc.en.UpgradedDescription": [
+            null,
+            "Add {Value1} |Unstable Potion{Value1:plural one='' other='s'}| to the draw pile.\nDraw {Value2} card{Value2:plural one='' other='s'}.\n|Debut|: Draw one more card."
+          ],
+          "loc.es.ExtraDescription1": [
+            null,
+            "Agrega {Value1:plural one='% |Poción Inestable|' other='% |Pociones Inestables|'} a la pila de robo.\nRoba {Value2} carta{Value2:plural one='' other='s'}.\n|d:Debut: Roba una carta más.|"
+          ],
+          "loc.es.UpgradedDescription": [
+            null,
+            "Agrega {Value1:plural one='% |Poción Inestable|' other='% |Pociones Inestables|'} a la pila de robo.\nRoba {Value2} carta{Value2:plural one='' other='s'}.\n|Debut|: Roba una carta más."
+          ],
+          "loc.fr.ExtraDescription1": [
+            null,
+            "Ajoutez {Value1} |Potion{Value1:plural one=' instable' other='s instables'}| à la pioche.\nPiochez {Value2} carte{Value2:plural one='' other='s'}.\n|d:Début : Piochez une carte de plus.|"
+          ],
+          "loc.fr.UpgradedDescription": [
+            null,
+            "Ajoutez {Value1} |Potion{Value1:plural one=' instable' other='s instables'}| à la pioche.\nPiochez {Value2} carte{Value2:plural one='' other='s'}.\n|Début| : Piochez une carte de plus."
+          ],
+          "loc.ja.ExtraDescription1": [
+            null,
+            "|ポーション|を{Value1}枚山札に加える。\nカードを{Value2}枚引く。\n|d:初見：追加でカードを1枚引く。|"
+          ],
+          "loc.ja.UpgradedDescription": [
+            null,
+            "|ポーション|を{Value1}枚山札に加える。\nカードを{Value2}枚引く。\n|初見|：追加でカードを1枚引く。"
+          ],
+          "loc.ko.ExtraDescription1": [
+            null,
+            "|불안정한 물약| {Value1}개를 뽑을 카드 더미에 섞어 넣습니다.\n카드를 {Value2}장 뽑습니다.\n|d:선보임: 카드를 추가로 한 장 더 뽑습니다.|"
+          ],
+          "loc.ko.UpgradedDescription": [
+            null,
+            "|불안정한 물약| {Value1}개를 뽑을 카드 더미에 섞어 넣습니다.\n카드를 {Value2}장 뽑습니다.\n|선보임|: 카드를 추가로 한 장 더 뽑습니다."
+          ],
+          "loc.zh-Hans.ExtraDescription1": [
+            null,
+            "将 {Value1} 张|不稳定魔药|洗入抽牌堆。\n抽 {Value2} 张牌。\n|d:初见：额外抽一张牌。|"
+          ],
+          "loc.zh-Hans.UpgradedDescription": [
+            null,
+            "将 {Value1} 张|不稳定魔药|洗入抽牌堆。\n抽 {Value2} 张牌。\n|初见|：额外抽一张牌。"
+          ]
+        },
+        "RedLaser": {
+          "UpgradedDamage": [
+            18,
+            12
+          ],
+          "loc.en.Description": [
+            "Deal {Damage} damage.\n|Overdrive {Value2}|: Deal {UpgradeDamage} damage and apply {Value1} |Vulnerable| instead.",
+            "Deal {Damage} damage.\n|Overdrive {Value2}|: Deal {UpgradeDamage} damage {AttackTimes} times and apply {Value1} |Vulnerable| instead."
+          ],
+          "loc.en.UpgradedDescription": [
+            "Deal {Damage} damage.\nApply {Value1} |Vulnerable|.",
+            "Deal {Damage} damage {AttackTimes} times.\nApply {Value1} |Vulnerable|."
+          ],
+          "loc.es.Description": [
+            "Inflige {Damage} de daño.\n|Sobrecarga {Value2}|: Inflige {UpgradeDamage} de daño y aplica {Value1} de |Vulnerable|.",
+            "Inflige {Damage} de daño.\n|Sobrecarga {Value2}|: Inflige {UpgradeDamage} de daño {AttackTimes:plural one='% vez' other='% veces'} y aplica {Value1} de |Vulnerable|."
+          ],
+          "loc.es.UpgradedDescription": [
+            "Inflige {Damage} de daño.\nAplica {Value1} de |Vulnerable|.",
+            "Inflige {Damage} de daño {AttackTimes:plural one='% vez' other='% veces'}.\nAplica {Value1} de |Vulnerable|."
+          ],
+          "loc.fr.Description": [
+            "Infligez {Damage} dégât{Damage:plural one='' other='s'}.\n|Surcharge {Value2}| : Infligez {UpgradeDamage} dégât{UpgradeDamage:plural one='' other='s'} et appliquez {Value1} |Vulnérable{Value1:plural one='' other='s'}| à la place.",
+            "Infligez {Damage} dégât{Damage:plural one='' other='s'}.\n|Surcharge {Value2}| : Infligez {UpgradeDamage} dégât{UpgradeDamage:plural one='' other='s'} {AttackTimes} fois et appliquez {Value1} |Vulnérable{Value1:plural one='' other='s'}| à la place."
+          ],
+          "loc.fr.UpgradedDescription": [
+            "Infligez {Damage} dégât{Damage:plural one='' other='s'}.\nAppliquez {Value1} |Vulnérable{Vulnerable:plural one='' other='s'}|.",
+            "Infligez {Damage} dégât{Damage:plural one='' other='s'} {AttackTimes} fois.\nAppliquez {Value1} |Vulnérable{Vulnerable:plural one='' other='s'}|."
+          ],
+          "loc.ja.Description": [
+            "{Damage}ダメージを与える。\n|オーバードライブ{Value2}|：代わりに{UpgradeDamage}ダメージと|弱体|{Vulnerable}を与える。",
+            "{Damage}ダメージを与える。\n|オーバードライブ{Value2}|：代わりに{UpgradeDamage}ダメージを{AttackTimes}回与え、|弱体|{Vulnerable}を与える。"
+          ],
+          "loc.ja.UpgradedDescription": [
+            "{Damage}ダメージを与える。\n|弱体|{Value1}を与える。",
+            "{Damage}ダメージを{AttackTimes}回与える。\n|弱体|{Value1}を与える。"
+          ],
+          "loc.ko.Description": [
+            "피해를 {Damage} 줍니다.\n|과충전 {Value2}|: 대신 피해를 {UpgradeDamage} 주고, 추가로 |취약|을 {Value1} 줍니다.",
+            "피해를 {Damage} 줍니다.\n|과충전 {Value2}|: 대신 피해를 {UpgradeDamage}씩 {AttackTimes}번 주고, 추가로 |취약|을 {Value1} 줍니다."
+          ],
+          "loc.ko.UpgradedDescription": [
+            "피해를 {Damage} 줍니다.\n|취약|을 {Value1} 줍니다.",
+            "피해를 {Damage}씩 {AttackTimes}번 줍니다.\n|취약|을 {Value1} 줍니다."
+          ],
+          "loc.zh-Hans.Description": [
+            "造成 {Damage} 点伤害。\n|超载 {Value2} |：改为造成 {UpgradeDamage} 点伤害，施加 {Value1} 回合|易伤|。",
+            "造成 {Damage} 点伤害。\n|超载 {Value2} |：改为造成 {UpgradeDamage} 点伤害 {AttackTimes} 次，施加 {Value1} 回合|易伤|。"
+          ],
+          "loc.zh-Hans.UpgradedDescription": [
+            "造成 {Damage} 点伤害。\n施加 {Value1} 回合|易伤|。",
+            "造成 {Damage} 点伤害 {AttackTimes} 次。\n施加 {Value1} 回合|易伤|。"
+          ]
+        },
+        "Potion": {
+          "loc.ja.Name": [
+            "不安定なポーション",
+            "ポーション"
+          ]
+        },
+        "DarkSatellite": {
+          "loc.ja.Description": [
+            "{Block}|ブロック|を得る。\nこの戦闘中、このカードの前にプレイしたカードが黒色を含めた場合、カード{Value1}枚を引く。",
+            "{Block}|ブロック|を得る。\nこの戦闘中、このカードの前にプレイしたカードが色が黒を含む場合、カード{Value1}枚を引く。"
+          ]
+        },
+        "ShibaiChanwu": {
+          "UpgradedValue2": [
+            null,
+            2
+          ]
+        },
+        "MixAndShake": {
+          "loc.ja.Name": [
+            "花火のポーション",
+            "花火の調合"
+          ]
+        },
+        "UpgradePotion": {
+          "loc.en.Description": [
+            "Add {Value2:plural one='% |Unstable Potion|' other='% |Unstable Potions|'} to the discard pile.\nIncrease the damage of |Unstable Potions| by {Value1}.",
+            "Add {Value2:plural one='% |Unstable Potion|' other='% |Unstable Potions|'} to the draw pile.\nIncrease the damage of |Unstable Potions| by {Value1}."
+          ],
+          "loc.en.UpgradedDescription": [
+            "Add {Value2:plural one='% |Unstable Potion|' other='% |Unstable Potions|'} to the discard pile.\nIncrease the damage of |Unstable Potions| by {Value1}.\nAt the end of {PlayerName}'s turn, increase the damage of all |Unstable Potions| in the draw and discard piles by {Value1}.",
+            "Add {Value2:plural one='% |Unstable Potion|' other='% |Unstable Potions|'} to the draw pile.\nIncrease the damage of |Unstable Potions| by {Value1}.\nAt the end of {PlayerName}'s turn, increase the damage of all |Unstable Potions| in the draw and discard piles by {Value1}."
+          ]
+        },
+        "MasterOfCollection": {
+          "loc.es.Description": [
+            "Elige hasta {Value2} carta{Value2:plural one='' other='s'} en la mano. {Value2:plural one='Tiene' other='Tienen'} |Retener|.\nCada vez que una carta es |Retenida|, cuesta {Value1} de maná aleatorio menos en este combate.",
+            "Elige hasta {Value2} carta{Value2:plural one='' other='s'} en la mano. {Value2:plural one='Obtendrá' other='Obtendrán'} |Retener|.\nCada vez que una carta es |Retenida|, cuesta {Value1} de maná aleatorio menos en este combate."
+          ]
+        },
+        "ChargingPotion": {
+          "loc.ja.Description": [
+            "|ポーション|を使用する度、|チャージ|{Value1}を得る。\n|ポーション|を{Value2}枚手札に加える。",
+            "|ポーション|をプレイする度、|チャージ|{Value1}を得る。\n|ポーション|を{Value2}枚手札に加える。"
+          ]
+        },
+        "SakuyaAttackW": {
+          "loc.ja.Name": [
+            "誤投",
+            "フェイント投げ"
+          ]
+        },
+        "DangerousMagician": {
+          "loc.ja.Description": [
+            "|投げナイフ|を使用する度、タイムパルス{Value1}を得る。\n|投げナイフ|{Value2}枚を山札に加える。",
+            "|投げナイフ|をプレイする度、タイムパルス{Value1}を得る。\n|投げナイフ|{Value2}枚を山札に加える。"
+          ]
+        },
+        "SakuyaFuneral": {
+          "loc.ja.Description": [
+            "ライフを{Value1}失う。\n|廃棄済|のカードを1枚選び、|臨時コスト|{Mana}にして手札に加える。",
+            "ライフを{Value1}失う。\n|廃棄場|のカードを1枚選び、|臨時コスト|{Mana}にして手札に加える。"
+          ]
+        },
+        "KnifeAim": {
+          "Illustrator": [
+            "酒醉的蝴蝶",
+            "二阶堂"
+          ],
+          "SubIllustrator": [
+            [],
+            [
+              "酒醉的蝴蝶"
+            ]
+          ]
+        },
+        "SilverBlade": {
+          "loc.ja.Description": [
+            "攻撃カードの効果が発動する度、{Value1}|バリア|を得る。",
+            "攻撃カードが発動する度、{Value1}|バリア|を得る。"
+          ]
+        },
+        "BackOfKnife": {
+          "loc.ja.Description": [
+            "|閃刀エクスプレス|一枚を手札に加え、|廃棄済み|にある|投げナイフ|全てをこの戦闘から消滅させる。\n加えた|閃刀エクスプレス|は消滅させた|投げナイフ|一枚ごとに、{Value1}ダメージを追加で与えるようになる。\n（ {IncreasedDamage} 点の追加ダメージ）",
+            "|閃刀エクスプレス|一枚を手札に加え、|廃棄場|にある|投げナイフ|全てをこの戦闘から消滅させる。\n加えた|閃刀エクスプレス|は消滅させた|投げナイフ|一枚ごとに、{Value1}ダメージを追加で与えるようになる。\n（ {IncreasedDamage} 点の追加ダメージ）"
+          ],
+          "loc.ja.NonbattleDescription": [
+            "|閃刀エクスプレス|一枚を手札に加え、|廃棄済み|にある|投げナイフ|全てをこの戦闘から消滅させる。\n加えた|閃刀エクスプレス|は消滅させた|投げナイフ|一枚ごとに、{Value1}ダメージを追加で与えるようになる。",
+            "|閃刀エクスプレス|一枚を手札に加え、|廃棄場|にある|投げナイフ|全てをこの戦闘から消滅させる。\n加えた|閃刀エクスプレス|は消滅させた|投げナイフ|一枚ごとに、{Value1}ダメージを追加で与えるようになる。"
+          ]
+        },
+        "FairyWrath": {
+          "loc.es.Description": [
+            "Inflige {Damage} de daño a cada enemigo.\nSi hay una |Daiyousei, Asistente Animada| convocado en la mano, añade {Value1} |Flores de verano| a la mano.",
+            "Inflige {Damage} de daño a cada enemigo.\nSi hay una |Daiyousei, Asistente Animada| convocada en la mano, añade {Value1} |Flores de verano| a la mano."
+          ],
+          "loc.es.UpgradedDescription": [
+            "Inflige {Damage} de daño a cada enemigo.\nSi hay una |Daiyousei, Asistente Animada| convocado en la mano, añade {Value1} |Flores de verano+| a la mano.",
+            "Inflige {Damage} de daño a cada enemigo.\nSi hay una |Daiyousei, Asistente Animada| convocada en la mano, añade {Value1} |Flores de verano+| a la mano."
+          ]
+        },
+        "LarvaDefense": {
+          "loc.en.Description": [
+            "Gain {Block} |Block|.\nApply {Value1} |Weak| and |Vunerable| to each enemy.\nIf there's a summoned |Larva, God of Evernight| in the hand, apply {Value2} |Poison| to each enemy.",
+            "Gain {Block} |Block|.\nApply {Value1} |Weak| and |Vulnerable| to each enemy.\nIf there's a summoned |Larva, God of Evernight| in the hand, apply {Value2} |Poison| to each enemy."
+          ]
+        },
+        "ForeverCool": {
+          "loc.ja.Description": [
+            "|パートナー|の|a:起動能力|か|u:奥義|を使用する度、ランダムな敵に|冷気|を与える。\n|冷気|を与える度、手札のランダムな|パートナー|は|支援度|1を得る。",
+            "|パートナー|の|a:起動能力|か|u:奥義|をプレイする度、ランダムな敵に|冷気|を与える。\n|冷気|を与える度、手札のランダムな|パートナー|は|支援度|1を得る。"
+          ]
+        },
+        "ChooseFriend": {
+          "loc.en.Description": [
+            "Choose up to {Value2} of {Value1} random |Teammate| cards to add to the hand. Mana of any color can be spent to pay their mana costs.\nThese |e:altered cards| ignore total mana, mana color and character restrictions.",
+            "Choose up to {Value2} of {Value1} random |Teammate| cards to add to the hand. Mana of any color can be spent to pay their mana costs.\nThese |e:alternate cards| ignore total mana, mana color and character restrictions."
+          ]
+        },
+        "BlackHorseZui": {
+          "UpgradedValue1": [
+            1,
+            null
+          ],
+          "Value1": [
+            2,
+            1
+          ]
+        },
+        "HuiyeAttack": {
+          "Illustrator": [
+            null,
+            "breedo"
+          ],
+          "Unfinished": [
+            false,
+            true
+          ]
+        },
+        "OtherBlock": {
+          "Keywords": [
+            "Ethereal",
+            "None"
+          ],
+          "UpgradedValue1": [
+            null,
+            2
+          ]
+        },
+        "OtherSkill": {
+          "loc.ja.Description": [
+            "カードを{Value1}枚引く。\n{GainMana}を得る。\n{PlayerName}以外のキャラクター専用カードを使用する度、{SelfName}によって得るマナを<sprite=\"ManaSprite\" name=\"C\">増やす。",
+            "カードを{Value1}枚引く。\n{GainMana}を得る。\n{PlayerName}以外のキャラクター専用カードをプレイする度、{SelfName}によって得るマナを<sprite=\"ManaSprite\" name=\"C\">増やす。"
+          ]
+        },
+        "HuiyinRetain": {
+          "loc.ja.Description": [
+            "捨て札から{Value1}枚までのカードを選び手札に加える、１ターンを|保留|する。\nこのターンを終了し、次の自分のターンを開始する。\n|時間制限|{Mana}。",
+            "捨て札から{Value1}枚までのカードを選び手札に加える。それらを1ターンの間|保留|する。\nこのターンを終了し、次の自分のターンを開始する。\n|時間制限|{Mana}。"
+          ],
+          "loc.ja.ExtraDescription1": [
+            "捨て札から{Value1}枚までのカードを選び手札に加える、１ターンを|保留|する。\nこのターンを終了し、次の自分のターンを開始する。\n|d:時間制限{Mana}。|",
+            "捨て札から{Value1}枚までのカードを選び手札に加える。それらを1ターンの間|保留|する。\nこのターンを終了し、次の自分のターンを開始する。\n|d:時間制限{Mana}。|"
+          ]
+        },
+        "LilyChun": {
+          "loc.ja.Description": [
+            "{Value1}枚のランダムなマナ総量が1のカードから1枚を選び、手札に加える。それは|廃棄|と|虚無|を得る。\n候補になるカードはキャラクターの制限を無視して選ばれる。",
+            "ランダムなマナ総量が1のカードを{Value1}枚手札に加える。それらは|廃棄|と|虚無|を得る。\n加えられるカードはキャラクターの制限を無視して選ばれる。"
+          ],
+          "loc.ja.UpgradedDescription": [
+            "{Value1}枚のランダムなマナ総量が1のカードから1枚を選び、手札に加える。それは|臨時コスト|{Mana}と|廃棄|、|虚無|を得る。\n候補になるカードはキャラクターと色の制限を無視して選ばれる。",
+            "ランダムなマナ総量が1のカードを{Value1}枚手札に加える。それらは|臨時コスト|{Mana}と|廃棄|、|虚無|を得る。\n加えられるカードはキャラクターと色の制限を無視して選ばれる。"
+          ]
+        },
+        "PoisonTeaParty": {
+          "DebugLevel": [
+            1,
+            0
+          ],
+          "Illustrator": [
+            null,
+            "tojorin"
+          ],
+          "Index": [
+            2803,
+            2801
+          ],
+          "RelativeKeyword": [
+            "Block",
+            "None"
+          ],
+          "Unfinished": [
+            false,
+            true
+          ],
+          "UpgradedCost": [
+            "1",
+            null
+          ],
+          "UpgradedRelativeKeyword": [
+            "Block",
+            "None"
+          ],
+          "UpgradedValue2": [
+            null,
+            15
+          ],
+          "Value1": [
+            5,
+            3
+          ],
+          "Value2": [
+            null,
+            12
+          ],
+          "loc.en.Description": [
+            "Apply {Value1} |Poison|.\nGain |Block| equal to the target's |Poison|.",
+            "{PlayerName} gains {Value1} life and {Value1} |Poison|.\nApply {Value2} |Poison|."
+          ],
+          "loc.es.Description": [
+            "Aplica {Value1} de |Veneno|.\nGana |Bloqueo| igual al |Veneno| del objetivo",
+            "{PlayerName} gana {Value1} de vida y {Value1} de |Veneno|.\nAplica {Value2} de |Veneno|."
+          ],
+          "loc.fr.Description": [
+            "Appliquez {Value1} |Poison{Value1:plural one='' other='s'}|.\nGagnez un |Bouclier| égal au |Poison| sur la cible.",
+            "{PlayerName} gagne {Value1} point{Value1:plural one='' other='s'} de vie et {Value1} |Poison{Value1:plural one='' other='s'}|.\nAppliquez {Valeur2} |Poison{Value2:plural one='' other='s'}|."
+          ],
+          "loc.ja.Description": [
+            "|毒|{Value1}を与える。\nその敵の|毒|の数値に等しい|ブロック|を得る。",
+            "{PlayerName}はライフを{Value1}回復し、|毒|{Value1}を受ける。\n|毒|{Value2}を与える。"
+          ],
+          "loc.ko.Description": [
+            "|중독|을 {Value1} 줍니다.\n대상이 가진 |중독|만큼 |방어|를 얻습니다.",
+            "체력을 {Value1} 회복하고, |중독|을 {Value1} 받습니다.\n적에게 |중독|을 {Value2} 가합니다."
+          ],
+          "loc.zh-Hans.Description": [
+            "施加 {Value1} 层|中毒|。\n获得等量于目标|中毒|层数的|格挡|。",
+            "{PlayerName}恢复 {Value1} 点生命，受到 {Value1} |中毒|。\n施加 {Value2} 层|中毒|。"
+          ]
+        },
+        "LigeluCard": {
+          "Block": [
+            12,
+            20
+          ],
+          "Cost": [
+            "BG",
+            "1BG"
+          ],
+          "Index": [
+            2801,
+            2802
+          ],
+          "UpgradedBlock": [
+            16,
+            25
+          ],
+          "UpgradedValue1": [
+            16,
+            15
+          ],
+          "Value1": [
+            12,
+            10
+          ]
+        },
+        "PaluxiCurse": {
+          "Keywords": [
+            "None",
+            "Accuracy"
+          ],
+          "UpgradedCost": [
+            "2",
+            null
+          ],
+          "UpgradedKeywords": [
+            "None",
+            "Accuracy"
+          ]
+        },
+        "KisumeAttack": {
+          "Block": [
+            null,
+            14
+          ],
+          "Cost": [
+            "BG",
+            "1BG"
+          ],
+          "Damage": [
+            0,
+            14
+          ],
+          "DebugLevel": [
+            1,
+            0
+          ],
+          "GunName": [
+            "Simple1",
+            "钓瓶落之怪"
+          ],
+          "GunNameBurst": [
+            "Simple1",
+            "钓瓶落之怪B"
+          ],
+          "Keywords": [
+            "Exile, Initial",
+            "None"
+          ],
+          "RelativeEffects": [
+            [],
+            [
+              "LockedOn"
+            ]
+          ],
+          "RelativeKeyword": [
+            "None",
+            "Block"
+          ],
+          "UpgradedBlock": [
+            null,
+            17
+          ],
+          "UpgradedCost": [
+            "2",
+            null
+          ],
+          "UpgradedDamage": [
+            0,
+            17
+          ],
+          "UpgradedKeywords": [
+            "Exile, Echo, Initial",
+            "None"
+          ],
+          "UpgradedRelativeEffects": [
+            [],
+            [
+              "LockedOn"
+            ]
+          ],
+          "UpgradedRelativeKeyword": [
+            "None",
+            "Block"
+          ],
+          "UpgradedValue1": [
+            null,
+            3
+          ],
+          "Value1": [
+            null,
+            2
+          ],
+          "loc.en.Description": [
+            "Deal damage equal to the number of cards in the draw pile. ({Damage})",
+            "Gain {Block} |Block|.\nDeal {Damage} damage.\nIf {SelfName} was the first card played this turn, apply {Value1} |Lock On|."
+          ],
+          "loc.en.NonbattleDescription": [
+            "Deal damage equal to the number of cards in the draw pile.",
+            null
+          ],
+          "loc.es.Description": [
+            "Inflige daño igual al número de cartas en la pila de robo. (Total {Damage} )",
+            "Obtén {Block} de |Bloqueo|.\nInflige {Damage} de daño.\nSi {SelfName} fue la primera carta jugada en este turno, aplica {Value1} |Marcado|."
+          ],
+          "loc.es.NonbattleDescription": [
+            "Inflige daño igual al número de cartas en la pila de robo.",
+            null
+          ],
+          "loc.fr.Description": [
+            "Inflige des dégâts égaux au nombre de cartes dans la pioche. ({Damage} dégât{Damage:plural one='' other='s'})",
+            "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.\nInfligez {Damage} dégât{Damage:plural one='' other='s'}.\nSi {SelfName} est la première carte jouée ce tour, appliquez {Value1} |Verrouillé{Value1:plural one='' other='s'}|."
+          ],
+          "loc.fr.NonbattleDescription": [
+            "Inflige des dégâts égaux au nombre de cartes dans la pioche.",
+            null
+          ],
+          "loc.ja.Description": [
+            "現在の山札の枚数と同じダメージを与える。（{Damage}ダメージ）",
+            "{Damage}ダメージを与える。\n{Block}|ブロック|を得る。\n{SelfName}がターンの最初に使用されたカードである場合、|ロックオン|{Value1}を与える。"
+          ],
+          "loc.ja.NonbattleDescription": [
+            "現在の山札の枚数と同じダメージを与える。",
+            null
+          ],
+          "loc.ko.Description": [
+            "뽑을 카드 더미에 있는 카드의 개수만큼 피해를 줍니다. ({Damage})",
+            "|방어|를 {Block} 얻습니다.\n피해를 {Damage} 줍니다.\n{SelfName}가 이번 턴에서 제일 처음 사용되었다면, |록온|을 {Value1} 줍니다."
+          ],
+          "loc.ko.NonbattleDescription": [
+            "뽑을 카드 더미에 있는 카드의 개수만큼 피해를 줍니다.",
+            null
+          ],
+          "loc.zh-Hans.Description": [
+            "造成相当于抽牌堆数量的伤害。（{Damage} 点）",
+            "获得 {Block} 点|格挡|。\n造成 {Damage} 点伤害。\n如果{SelfName}是本回合打出的第一张牌，施加 {Value1} 层|锁定|。"
+          ],
+          "loc.zh-Hans.NonbattleDescription": [
+            "造成相当于抽牌堆数量的伤害。",
+            null
+          ]
+        },
+        "YachieDefend": {
+          "loc.en.Description": [
+            "Prevent the next {Value1:plural one='% time' other='% times'} {PlayerName} would lose life.\nIf that life loss was from an enemy, redirect that life loss to that enemy,",
+            "Prevent the next {Value1:plural one='% time' other='% times'} {PlayerName} would lose life.\nIf that life loss was from an enemy, redirect that life loss to that enemy."
+          ]
+        },
+        "YukariFriend": {
+          "loc.ja.ExtraDescription1": [
+            "{FriendA}|廃棄済み|のカードを1枚選んで手札に戻す。",
+            "{FriendA}|廃棄場|のカードを1枚選んで手札に戻す。"
+          ]
+        },
+        "NewsTidbit": {
+          "loc.ja.Description": [
+            "|ロックオン|{Value1}を得る。\n|消耗品【{DeckCounter}】|",
+            "|ロックオン|{Value1}を受ける。\n|消耗品【{DeckCounter}】|"
+          ]
+        },
+        "CirnoFreeze": {
+          "loc.es.Description": [
+            "Si hay algún {SelfName} en la mano, todas las cartas cuestan {Mana} maná más para jugar.\nCada vez que se juega una carta, se |Exilia| un {SelfName} de la mano.",
+            "Si hay algún {SelfName} en la mano, todas las cartas cuestan {Mana} maná más para jugar.\nCada vez que se juega {FreezeTimes} carta{FreezeTimes:plural one='' other='s'}, se |Exilia| un {SelfName} en la mano."
+          ],
+          "loc.ja.Description": [
+            "{SelfName}が手札にある間、全てのカードのマナコストが{Mana}増える。\nカードをプレイした時、手札の{SelfName}を1枚|廃棄|する。",
+            "{SelfName}が手札にある間、全てのカードのマナコストが{Mana}増える。\nコストが増加したカードを{FreezeTimes}枚使用した時、{SelfName}を|廃棄|する。"
+          ]
+        },
+        "Nightmare": {
+          "loc.fr.Description": [
+            "Lorsqu'il y a un total de {Value1} {SelfName} dans la main, la pioche et la pile de défausse réunies, {PlayerName} perd la partie.\nIl y a actuellement un total de {NightmareCount}.",
+            "Lorsqu'il y a un total de {Value1} {SelfName}{Value1:plural one='' other='|c:s|'} dans la main, la pioche et la pile de défausse réunies, {PlayerName} perd la partie.\nIl y a actuellement un total de {NightmareCount}."
+          ],
+          "loc.fr.NonbattleDescription": [
+            "Lorsqu'il y a un total de {Value1} {SelfName} dans la main, la pioche et la pile de défausse réunies, {PlayerName} perd la partie.",
+            "Lorsqu'il y a un total de {Value1} {SelfName}{Value1:plural one='' other='|c:s|'} dans la main, la pioche et la pile de défausse réunies, {PlayerName} perd la partie."
+          ]
+        },
+        "NightMana1": {
+          "loc.fr.Description": [
+            "S'il y a des {SelfName} dans la main, toutes les cartes coûtent {Mana} de plus pour être jouées.\nÀ chaque fois que {FreezeTimes} carte{FreezeTimes:plural one=' est jouée' other='s sont jouées'}, |exilez| une {SelfName} dans la main.",
+            "S'il y a des {SelfName} dans la main, toutes les cartes coûtent {Mana} de plus pour être jouées.\nÀ chaque fois que {FreezeTimes} carte{FreezeTimes:plural one=' est jouée' other='s sont jouées'}, |exilez| une {SelfName} de la main."
+          ]
+        },
+        "NightMana2": {
+          "loc.fr.Description": [
+            "S'il y a des {SelfName} dans la main, toutes les cartes coûtent {Mana} de plus pour être jouées.\nÀ chaque fois que {FreezeTimes} carte{FreezeTimes:plural one=' est jouée' other='s sont jouées'}, |exilez| une {SelfName} dans la main.",
+            "S'il y a des {SelfName} dans la main, toutes les cartes coûtent {Mana} de plus pour être jouées.\nÀ chaque fois que {FreezeTimes} carte{FreezeTimes:plural one=' est jouée' other='s sont jouées'}, |exilez| une {SelfName} de la main."
+          ]
+        },
+        "NightMana3": {
+          "loc.fr.Description": [
+            "S'il y a des {SelfName} dans la main, toutes les cartes coûtent {Mana} de plus pour être jouées.\nÀ chaque fois que {FreezeTimes} carte{FreezeTimes:plural one=' est jouée' other='s sont jouées'}, |exilez| une {SelfName} dans la main.",
+            "S'il y a des {SelfName} dans la main, toutes les cartes coûtent {Mana} de plus pour être jouées.\nÀ chaque fois que {FreezeTimes} carte{FreezeTimes:plural one=' est jouée' other='s sont jouées'}, |exilez| une {SelfName} de la main."
+          ]
+        },
+        "NightMana4": {
+          "loc.fr.Description": [
+            "S'il y a des {SelfName} dans la main, toutes les cartes coûtent {Mana} de plus pour être jouées.\nÀ chaque fois que {FreezeTimes} carte{FreezeTimes:plural one=' est jouée' other='s sont jouées'}, |exilez| une {SelfName} dans la main.",
+            "S'il y a des {SelfName} dans la main, toutes les cartes coûtent {Mana} de plus pour être jouées.\nÀ chaque fois que {FreezeTimes} carte{FreezeTimes:plural one=' est jouée' other='s sont jouées'}, |exilez| une {SelfName} de la main."
+          ]
+        },
+        "YuyukoMisfortune": {
+          "loc.ja.Description": [
+            "|手札にある間|：{PlayerName}はカードを使用する度、ライフを{Value1}失う。",
+            "|手札にある間|：{PlayerName}はカードをプレイする度、ライフを{Value1}失う。"
+          ]
+        }
+      }
+    },
+    "Common": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "StartGame": {
+          "loc.fr.PuzzleHint": [
+            "Cédez aux exigences de Kaguya : rajoutez des complications pour augmenter le gain de points bleus et d'expérience d'enquête.\nDébloqué après avoir atteint le niveau 4.",
+            "Cédez aux exigences de Kaguya, en rajoutant des complications pour augmenter le gain de points bleus et d'expérience d'enquête.\nDébloqué après avoir atteint le niveau 4."
+          ]
+        },
+        "Setting": {
+          "loc.ja.Actions": [
+            {
+              "Select1": "カード選択 1",
+              "Select2": "カード選択 2",
+              "Select3": "カード選択 3",
+              "Action": "操作",
+              "Button": "キー",
+              "Select6": "カード選択 6",
+              "Select7": "カード選択 7",
+              "Select8": "カード選択 8",
+              "Select9": "カード選択 9",
+              "Select10": "カード選択 10",
+              "Select4": "カード選択 4",
+              "Select5": "カード選択 5",
+              "Select11": "カード選択 11",
+              "Select12": "カード選択 12",
+              "EndTurn": "ターン終了",
+              "PoolU": "<sprite=\"ManaSprite\" name=\"U\">を候補地に移動させる",
+              "PoolB": "<sprite=\"ManaSprite\" name=\"B\">を候補地に移動させる",
+              "PoolR": "<sprite=\"ManaSprite\" name=\"R\">を候補地に移動させる",
+              "PoolG": "<sprite=\"ManaSprite\" name=\"G\">を候補地に移動させる",
+              "PoolC": "<sprite=\"ManaSprite\" name=\"C\">を候補地に移動させる",
+              "PoolW": "<sprite=\"ManaSprite\" name=\"W\">を候補地に移動させる",
+              "PoolP": "<sprite=\"ManaSprite\" name=\"P\">を候補地に移動させる",
+              "UseUs": "スペルカードの使用",
+              "ToggleMinimize": "UIを一時的に隠す",
+              "ShowEnemyMoveOrder": "エネミーの行動順を表示（長押し）",
+              "SkipDialog": "メッセージのスキップ（長押し）",
+              "ToggleExileZone": "廃棄済の表示",
+              "ToggleBaseDeck": "デッキの表示",
+              "ToggleDrawZone": "山札の表示",
+              "ToggleDiscardZone": "捨て札の表示",
+              "ToggleMap": "マップの表示",
+              "RebindMessage": "{0}に割り当てるキーを押してください。Escでキャンセル"
+            },
+            {
+              "Select1": "カード選択 1",
+              "Select2": "カード選択 2",
+              "Select3": "カード選択 3",
+              "Action": "操作",
+              "Button": "キー",
+              "Select6": "カード選択 6",
+              "Select7": "カード選択 7",
+              "Select8": "カード選択 8",
+              "Select9": "カード選択 9",
+              "Select10": "カード選択 10",
+              "Select4": "カード選択 4",
+              "Select5": "カード選択 5",
+              "Select11": "カード選択 11",
+              "Select12": "カード選択 12",
+              "EndTurn": "ターン終了",
+              "PoolU": "<sprite=\"ManaSprite\" name=\"U\">を候補地に移動させる",
+              "PoolB": "<sprite=\"ManaSprite\" name=\"B\">を候補地に移動させる",
+              "PoolR": "<sprite=\"ManaSprite\" name=\"R\">を候補地に移動させる",
+              "PoolG": "<sprite=\"ManaSprite\" name=\"G\">を候補地に移動させる",
+              "PoolC": "<sprite=\"ManaSprite\" name=\"C\">を候補地に移動させる",
+              "PoolW": "<sprite=\"ManaSprite\" name=\"W\">を候補地に移動させる",
+              "PoolP": "<sprite=\"ManaSprite\" name=\"P\">を候補地に移動させる",
+              "UseUs": "スペルカードの使用",
+              "ToggleMinimize": "UIを一時的に隠す",
+              "ShowEnemyMoveOrder": "エネミーの行動順を表示（長押し）",
+              "SkipDialog": "メッセージのスキップ（長押し）",
+              "ToggleExileZone": "廃棄場の表示",
+              "ToggleBaseDeck": "デッキの表示",
+              "ToggleDrawZone": "山札の表示",
+              "ToggleDiscardZone": "捨て札の表示",
+              "ToggleMap": "マップの表示",
+              "RebindMessage": "{0}に割り当てるキーを押してください。Escでキャンセル"
+            }
+          ]
+        },
+        "Shop": {
+          "loc.es.CardService": [
+            "Servicio de Cartas.",
+            "Servicio de Cartas"
+          ],
+          "loc.fr.Remove": [
+            "Supprimer Carte",
+            "Retirer une Carte"
+          ],
+          "loc.ja.SoldOut": [
+            "売り切る",
+            "売り切れ"
+          ]
+        },
+        "Tooltip": {
+          "loc.ja.ExileZone": [
+            {
+              "Description": "|廃棄|されたカードをここに置く。\n\nクリックしてこの戦闘中に|廃棄|したカードを見る。",
+              "Name": "廃棄済"
+            },
+            {
+              "Description": "|廃棄|されたカードをここに置く。\n\nクリックしてこの戦闘中に|廃棄|したカードを見る。",
+              "Name": "廃棄場"
+            }
+          ]
+        },
+        "MessageDialog": {
+          "loc.ja.XCostEmptyUsageTips": [
+            "左下のマナパネルから X コストカードに使用するマナを設定できます",
+            "左下のマナパネルから X コストカードにプレイするマナを設定できます"
+          ]
+        },
+        "BattleHint": {
+          "loc.es.BasicBattle": [
+            "¡Juega cartas de tu mano para derrotar al enemigo!\nLas cartas jugadas de tu mano se moverán a la pila de descarte. Al final del turno del jugador, las cartas que quedan en tu mano también se moverán a la pila de descarte.\nSe sacarán nuevas cartas al comienzo del turno del jugador.",
+            "¡Juega cartas de tu mano para derrotar al enemigo!\nLas cartas jugadas de tu mano se moverán a la pila de descarte. Al final del turno del jugador, las cartas que quedan en tu mano también se moverán a la pila de descarte.\nSe robarán nuevas cartas al comienzo del turno del jugador."
+          ],
+          "loc.ja.Mana": [
+            "カードを右クリックして詳細を表示します。 (報酬画面などゲーム内のほとんどのカードパネルで機能します。)\nカードを使用するにはマナを消費する必要があります。カードのマナコストは右上隅に表示されます。\nマナの種類は<sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"G\">, 無色のマナ <sprite=\"ManaSprite\" name=\"C\"> 、そして任意のコストの支払いに使用できる彩色マナ<sprite=\"ManaSprite\" name=\"P\"> があります。\n数字部分の<sprite=\"ManaSprite\" name=\"2\">のようなコストは任意の2マナで支払うことができるという意味です。",
+            "カードを右クリックして詳細を表示します。 (報酬画面などゲーム内のほとんどのカードパネルで機能します。)\nカードをプレイするにはマナを消費する必要があります。カードのマナコストは右上隅に表示されます。\nマナの種類は<sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"G\">, 無色のマナ <sprite=\"ManaSprite\" name=\"C\"> 、そして任意のコストの支払いに使用できる彩色マナ<sprite=\"ManaSprite\" name=\"P\"> があります。\n数字部分の<sprite=\"ManaSprite\" name=\"2\">のようなコストは任意の2マナで支払うことができるという意味です。"
+          ],
+          "loc.ja.UltimateSkill": [
+            "スペルカードで戦いの流れを変えましょう！\nスペルカードを使用するためにはパワーゲージが一本（100P）必要です。倒した敵はパワーを補充する <sprite=\"Point\" name=\"Power\">をドロップします。\nスペルカードは一ターンに一回まで使用できます。",
+            "スペルカードで戦いの流れを変えましょう！\nスペルカードをプレイするためにはパワーゲージが一本（100P）必要です。倒した敵はパワーを補充する <sprite=\"Point\" name=\"Power\">をドロップします。\nスペルカードは一ターンに一回まで使用できます。"
+          ]
+        },
+        "Explain": {
+          "loc.ja.PowerDescription": [
+            "スペルカードを使用するために用いる。\n（画面左上）",
+            "スペルカードをプレイするために用いる。\n（画面左上）"
+          ]
+        },
+        "Chat": {
+          "loc.en.LazyRabbit": [
+            null,
+            "Tama's really useless... Now I have to stop lazing around."
+          ],
+          "loc.es.LazyRabbit": [
+            "Oh, a este ritmo, no hay forma de tomárselo con calma.",
+            "Tama es bastante inútil... Ahora tendré que dejar de holgazanear."
+          ]
+        }
+      }
+    },
+    "Exhibit": {
+      "added": [
+        "JuanzengZhengming"
+      ],
+      "removed": [],
+      "changed": {
+        "MarisaR": {
+          "loc.ja.Description": [
+            "マナ基盤に{BaseMana}を加え、|魔理沙|専用のカードが出現するようになる。\n{Mana}を支払って攻撃カードを使用するたび、|チャージ|{Value1}を得る。",
+            "マナ基盤に{BaseMana}を加え、|魔理沙|専用のカードが出現するようになる。\n{Mana}を支払って攻撃カードをプレイするたび、|チャージ|{Value1}を得る。"
+          ]
+        },
+        "CirnoU": {
+          "loc.en.FlavorText": [
+            null,
+            "It's not clear why they hover on their own."
+          ]
+        },
+        "CirnoG": {
+          "loc.en.FlavorText": [
+            null,
+            "Thriving even in the face of adversity."
+          ]
+        },
+        "Bingzhilin": {
+          "loc.ja.Description": [
+            "マナ基盤に{BaseMana}を加える。\n|能力|カードを使用するたび、手札のランダムな{Value1}枚のカードに|一時コスト減少|{Mana}を付与する。",
+            "マナ基盤に{BaseMana}を加える。\n|能力|カードをプレイするたび、手札のランダムな{Value1}枚のカードに|一時コスト減少|{Mana}を付与する。"
+          ]
+        },
+        "QinaKapian": {
+          "loc.en.FlavorText": [
+            null,
+            "\"Guessing the pattterns on these cards can help develop psychic powers.\"\nSo it is rumored in the outside world."
+          ],
+          "loc.ja.Description": [
+            "マナ基盤に{BaseMana}を加える。\nスペルカードを使用する度ライフを{Value1}失い、カードを{Value2}枚引く。",
+            "マナ基盤に{BaseMana}を加える。\nスペルカードをプレイする度ライフを{Value1}失い、カードを{Value2}枚引く。"
+          ]
+        },
+        "BaochuanMoxing": {
+          "loc.en.FlavorText": [
+            "A 1:100 model of the Star Lotus ship, commissioned by Kaguya and made by Keiki Haniyasushin.",
+            "A 1:100 model of the Palanquin ship, commissioned by Kaguya and made by Keiki Haniyasushin."
+          ],
+          "loc.es.FlavorText": [
+            "Una maqueta a escala 1:100 de la nave Loto Estelar, encargada por Kaguya y fabricada por Keiki Haniyasushin.",
+            "Una maqueta a escala 1:100 del Palanquín, encargada por Kaguya y fabricada por Keiki Haniyasushin."
+          ]
+        },
+        "HuanxiangxiangYuanqi": {
+          "loc.ja.Description": [
+            "|能力|カードを使用する度、{PlayerName}のライフを{Value1}回復する。",
+            "|能力|カードをプレイする度、{PlayerName}のライフを{Value1}回復する。"
+          ]
+        },
+        "Yashemao": {
+          "loc.es.Description": [
+            "Saca {Value1} {Value1:plural one='carta' other='cartas'} más durante la fase de robar.",
+            "Roba {Value1} {Value1:plural one='carta' other='cartas'} más durante la fase de robar."
+          ]
+        },
+        "YichuiPiao": {
+          "loc.en.FlavorText": [
+            null,
+            "Contains an infinite amount of sake."
+          ]
+        },
+        "LoushuiShaozi": {
+          "loc.ja.Description": [
+            "1ターン中にスキルカードを{Value1}枚使用する度、カードを{Value2}枚引く。",
+            "1ターン中にスキルカードを{Value1}枚プレイする度、カードを{Value2}枚引く。"
+          ]
+        },
+        "Shaoyao": {
+          "loc.ja.Description": [
+            "{Mana}を{Value1}点使用する度、ライフを{Value2}回復する。（1戦闘につき{Value3}回まで）\n各戦闘ごとにカウントがリセットされる。",
+            "{Mana}を{Value1}点プレイする度、ライフを{Value2}回復する。（1戦闘につき{Value3}回まで）\n各戦闘ごとにカウントがリセットされる。"
+          ]
+        },
+        "Bingkuai": {
+          "loc.ja.Description": [
+            "{Mana}を{Value1}点使用する度、|バリア|{Value2}を得る。\n各戦闘ごとにカウントがリセットされる。",
+            "{Mana}を{Value1}点プレイする度、|バリア|{Value2}を得る。\n各戦闘ごとにカウントがリセットされる。"
+          ]
+        },
+        "Shiyou": {
+          "loc.ja.Description": [
+            "{Mana}を{Value1}点使用する度、<sprite=\"Point\" name=\"Gold\">{Value2}を得る。（1戦闘につき{Value3}回まで）\n各戦闘ごとにカウントがリセットされる。",
+            "{Mana}を{Value1}点プレイする度、<sprite=\"Point\" name=\"Gold\">{Value2}を得る。（1戦闘につき{Value3}回まで）\n各戦闘ごとにカウントがリセットされる。"
+          ]
+        },
+        "JingwanMudan": {
+          "loc.ja.Description": [
+            "{Mana}を{Value1}点使用する度、敵全体に{Value2}ダメージを与える。\n各戦闘ごとにカウントがリセットされる。",
+            "{Mana}を{Value1}点プレイする度、敵全体に{Value2}ダメージを与える。\n各戦闘ごとにカウントがリセットされる。"
+          ]
+        },
+        "Shuye": {
+          "loc.ja.Description": [
+            "{Mana}を{Value1}点使用する度、|グレイズ|{Value2}を得る。\n各戦闘ごとにカウントがリセットされる。",
+            "{Mana}を{Value1}点プレイする度、|グレイズ|{Value2}を得る。\n各戦闘ごとにカウントがリセットされる。"
+          ]
+        },
+        "ChuRenou": {
+          "loc.es.Description": [
+            "Niega {InitialCounter:plural one='la siguiente |Desgracia| añadida' other='las siguientes |Desgracias| añadidas'} a la biblioteca.\n{Counter} {Counter:plural one='vez' other='veces'} restantes.",
+            "Niega {InitialCounter:plural one='la siguiente |Desgracia| añadida' other='las siguientes |Desgracias| añadidas'} a la biblioteca.\nTiene {Counter} uso{Counter:plural one=' restante' other='s restantes'}."
+          ]
+        },
+        "Tuanzi": {
+          "loc.en.FlavorText": [
+            "Suzumiya's special desserts are popular with hunters in human villages for their high calorie content.",
+            "Ringo's special desserts are popular with hunters in human villages for their high calorie content."
+          ],
+          "loc.es.FlavorText": [
+            "Los postres especiales de Suzumiya son populares entre los cazadores de la aldea humana por su alto contenido en calorías.",
+            "Los postres especiales de Ringo son populares entre los cazadores de la aldea humana por su alto contenido en calorías."
+          ]
+        },
+        "PingfanDao": {
+          "loc.en.Name": [
+            "Just-a-Cutlass",
+            "Just-a-Knife"
+          ]
+        },
+        "YinzhiHuaibiao": {
+          "loc.ja.Description": [
+            "カードを{Value1}枚使用する度、{Mana}を得る。\n各戦闘ごとにカウントはリセットされる。",
+            "カードを{Value1}枚プレイする度、{Mana}を得る。\n各戦闘ごとにカウントはリセットされる。"
+          ]
+        },
+        "ShiyanQicai": {
+          "loc.en.FlavorText": [
+            "\"Eirin says they can bring power far beyond Gensoukyo itself\"",
+            "\"Eirin says they can bring power far beyond Gensokyo itself\""
+          ]
+        },
+        "BoliHufu": {
+          "loc.en.FlavorText": [
+            "It is believed that the amulet of the Boli Shrine wards off negative effects, as it does in other games.",
+            "It is believed that the amulet of the Hakurei Shrine wards off negative effects, as it does in other games."
+          ]
+        },
+        "LuoboMoxing": {
+          "loc.en.FlavorText": [
+            "\"I think the miko at the shrine on the hill would really like this.\"",
+            "\"I think the miko at the shrine on the mountain would really like this.\""
+          ]
+        },
+        "MaorongWanju": {
+          "loc.en.FlavorText": [
+            null,
+            "\"Nobody can resist the urge to touch it.\""
+          ]
+        }
+      }
+    },
+    "Gun": {
+      "added": [
+        "1100",
+        "25190",
+        "25191"
+      ],
+      "removed": [],
+      "changed": {}
+    },
+    "Hint": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "EmptyDrawZone": {
+          "loc.es.Content": [
+            "Cuando se va a sacar una carta pero no quedan cartas en la pila de robo, la pila de descarte se baraja y se convierte en la nueva pila de robo.",
+            "Cuando se va a robar una carta pero no quedan cartas en la pila de robo, la pila de descarte se baraja y se convierte en una nueva pila de robo."
+          ]
+        },
+        "FriendCard": {
+          "loc.ja.Content": [
+            "使用することでパートナーを召喚します。\nパートナーは手札に残り続け、「自動能力」を毎ターン使用します。（基本的にはターン終了時）\n手札から再度使用することで「起動能力」や「奥義」を使用することができます。",
+            "プレイすることでパートナーを召喚します。\nパートナーは手札に残り続け、「自動能力」を毎ターン使用します。（基本的にはターン終了時）\n手札から再度プレイすることで「起動能力」や「奥義」をプレイすることができます。"
+          ]
+        },
+        "SkipReward": {
+          "loc.ja.Content": [
+            null,
+            "報酬・ショップのスキップはマップを開くだけの機能です。\n不本意でクリックした場合はマップを閉じて報酬・ショップ画面へ戻れます。"
+          ],
+          "loc.ja.Title": [
+            null,
+            "スキップの仕様について"
+          ]
+        }
+      }
+    },
+    "Intention": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "CountDownIntention": {
+          "loc.ja.Description": [
+            "{OwnerName}は {Counter} ターン後に|スペルカード|を使用する。",
+            "{OwnerName}は {Counter} ターン後に|スペルカード|をプレイする。"
+          ]
+        },
+        "DoNothingIntention": {
+          "loc.en.Description": [
+            null,
+            "{OwnerName} doesn't intend to do anything this turn."
+          ],
+          "loc.en.Name": [
+            null,
+            "Do Nothing"
+          ],
+          "loc.es.Description": [
+            "{OwnerName} no hará nada y se saltará al siguiente turno.",
+            "{OwnerName} no hará nada y se saltará este turno."
+          ]
+        }
+      }
+    },
+    "Keyword": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Accuracy": {
+          "loc.es.Description": [
+            "Los ataques precisos no pueden ser |Evadidos|.",
+            "Los ataques certeros no pueden ser |Evadidos|."
+          ]
+        },
+        "Power": {
+          "loc.es.Description": [
+            "<sprite=\"Point\" name=\"Power\"> carga la Carta Mágica |d:(mostrada debajo del retrato del personaje)|.",
+            "La <sprite=\"Point\" name=\"Power\"> carga la Carta Mágica. \n|d:(Es mostrado debajo del retrato del personaje)|."
+          ],
+          "loc.ja.Description": [
+            "スペルカードを使用する際に消費する。\n（画面左上）",
+            "スペルカードをプレイする際に消費する。\n（画面左上）"
+          ]
+        },
+        "Debut": {
+          "loc.ja.Description": [
+            "このカードを各戦闘で最初に使用する時のみこの効果を得る。",
+            "このカードを各戦闘で最初にプレイする時のみこの効果を得る。"
+          ]
+        },
+        "XCost": {
+          "loc.ja.Description": [
+            "画面左下で選択したマナを全て使用する。",
+            "画面左下で選択したマナを全てプレイする。"
+          ]
+        },
+        "Grow": {
+          "loc.ja.Description": [
+            "このカードを使用する度、戦闘終了時までこのカードが|成長|の効果を追加で得る。",
+            "このカードをプレイする度、戦闘終了時までこのカードが|成長|の効果を追加で得る。"
+          ]
+        }
+      }
+    },
+    "Piece": {
+      "added": [
+        "110000",
+        "110001",
+        "2519000",
+        "2519001",
+        "2519100",
+        "2519101"
+      ],
+      "removed": [],
+      "changed": {
+        "610001": {
+          "GInterval": [
+            4,
+            5
+          ],
+          "Group": [
+            3,
+            6
+          ],
+          "Scale": [
+            4,
+            1.8
+          ],
+          "StartTime": [
+            45,
+            40
+          ]
+        }
+      }
+    },
+    "PlayerUnit": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Alice": {
+          "ModleName": [
+            "Reimu",
+            null
+          ]
+        }
+      }
+    },
+    "Puzzle": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "StartMisfortune": {
+          "loc.pt.Description": [
+            "Comece o jogo com |Ordem de Despejo| embaralhada em sua biblioteca.",
+            "Comece o jogo com a carta |Ordem de Despejo| embaralhada em sua biblioteca."
+          ]
+        },
+        "HalfDrug": {
+          "loc.es.Description": [
+            "Las pastillas de Eirin son |r:la mitad| de efectivos y se reduce 10 de vida máxima.",
+            "Las pastillas de Eirin son la |r:mitad| de efectivos y se reduce 10 de vida máxima."
+          ],
+          "loc.pt.Description": [
+            "As pílulas de Eirin tem eficácia reduzida pela |r:metade|.",
+            "As pílulas de Eirin tem eficácia reduzida pela |r:metade| e a vida máxima é reduzida em 10."
+          ]
+        },
+        "LowStageRegen": {
+          "loc.pt.Description": [
+            "Você só recupera |r:50%| de sua vida máxima entre Atos.",
+            "Dinheiro <sprite=\"Point\" name=\"Gold\">, Poder <sprite=\"Point\" name=\"Power\"> e vida adquirida após os chefes é reduzida pela metade."
+          ],
+          "loc.pt.Name": [
+            "Exaustão",
+            "Sem descanso"
+          ]
+        },
+        "LowUpgradeRate": {
+          "loc.pt.Description": [
+            "Você tem |r:metade| da probabilidade de encontrar cartas |Melhoradas|.",
+            "Você tem |r:metade| da probabilidade de encontrar cartas |Melhoradas| e os preços da loja da takane são 10% mais caros."
+          ],
+          "loc.pt.Name": [
+            "Falsificado",
+            "Inflação"
+          ]
+        },
+        "LowPower": {
+          "loc.pt.Description": [
+            null,
+            "A capacidade máxima da SpellCard é reduzida em 1."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Bateria viciada"
+          ]
+        },
+        "PayForUpgrade": {
+          "loc.pt.Description": [
+            null,
+            "Melhorar cartas não básicas em Fronteiras custa 25 <sprite=\"Point\" name=\"Gold\">."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Treinamento por um Preço"
+          ]
+        },
+        "NightMana": {
+          "loc.pt.Description": [
+            null,
+            "No início do combate, adicione a carta |Noite Longa| para a mão."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Fadiga noturna"
+          ]
+        }
+      }
+    },
+    "StatusEffect": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "NextAttackUp": {
+          "loc.ja.Brief": [
+            "次に使用する|攻撃カード|のダメージが増加する。",
+            "次にプレイする|攻撃カード|のダメージが増加する。"
+          ],
+          "loc.ja.Description": [
+            "次に使用する|攻撃カード|のダメージが{Level}点増加する。",
+            "次にプレイする|攻撃カード|のダメージが{Level}点増加する。"
+          ]
+        },
+        "ManaFreezed": {
+          "loc.ja.Brief": [
+            "各ターン最初に使用するカードのコストが増える。",
+            "各ターン最初にプレイするカードのコストが増える。"
+          ],
+          "loc.ja.Description": [
+            "各ターン最初に使用するカードのコストが{Mana}増える。",
+            "各ターン最初にプレイするカードのコストが{Mana}増える。"
+          ]
+        },
+        "CantDrawThisTurn": {
+          "loc.es.Brief": [
+            "No puedes sacar cartas hasta el final del turno.",
+            "No puedes robar cartas hasta el final del turno."
+          ],
+          "loc.es.Description": [
+            "No puedes sacar cartas hasta el final del turno.",
+            "No puedes robar cartas hasta el final del turno."
+          ]
+        },
+        "CantDrawNextTurn": {
+          "loc.es.Brief": [
+            "No puedes sacar cartas el próximo turno, después de la fase de robo.",
+            "No puede robar cartas el próximo turno, después de la fase de robo."
+          ],
+          "loc.es.Description": [
+            "No puedes sacar cartas el próximo turno, después de la fase de robo obligatoria.",
+            "No puede robar cartas el próximo turno, después de la fase de robo."
+          ]
+        },
+        "PrivateSquare": {
+          "loc.ja.Brief": [
+            "カードを何枚か使用するたび、<color=#B7F0FF>十六夜咲夜</color>は{PlayerName}にダメージを与える。",
+            "カードを何枚かプレイするたび、<color=#B7F0FF>十六夜咲夜</color>は{PlayerName}にダメージを与える。"
+          ],
+          "loc.ja.Description": [
+            "カードを{Limit}枚使用するごとに、{OwnerName}は{PlayerName}に{Level}点のダメージを与える。\n残り{Count}枚。",
+            "カードを{Limit}枚プレイするごとに、{OwnerName}は{PlayerName}に{Level}点のダメージを与える。\n残り{Count}枚。"
+          ]
+        },
+        "PowerByDefense": {
+          "loc.ja.Description": [
+            "防御カードを使用するたび、{OwnerName}は{Level}点の|火力|を得る。",
+            "防御カードをプレイするたび、{OwnerName}は{Level}点の|火力|を得る。"
+          ]
+        },
+        "ScarletDestiny": {
+          "loc.ja.Description": [
+            "一ターンのうちに{Limit}枚のカードを使用すると、{OwnerName}は{PlayerName}のターンを終了する。\n残り{Count}枚。",
+            "一ターンのうちに{Limit}枚のカードをプレイすると、{OwnerName}は{PlayerName}のターンを終了する。\n残り{Count}枚。"
+          ]
+        },
+        "JunkoPurify": {
+          "loc.ja.Description": [
+            "{PlayerName}がカードを使用するたび、|純化|{Level}。",
+            "{PlayerName}がカードをプレイするたび、|純化|{Level}。"
+          ]
+        },
+        "SingleJiandaoSe": {
+          "loc.ja.Description": [
+            "{PlayerName}はカードを使用するたびに、{Level}ダメージを受ける。",
+            "{PlayerName}はカードをプレイするたびに、{Level}ダメージを受ける。"
+          ]
+        },
+        "ScryBlockSe": {
+          "loc.ja.Name": [
+            "権謀術数",
+            "計画通り"
+          ]
+        },
+        "SilverBladeSe": {
+          "loc.ja.Brief": [
+            "攻撃カードを使用するたび、|バリア|を得る。",
+            "攻撃カードが発動するするたび、|バリア|を得る。"
+          ],
+          "loc.ja.Description": [
+            "攻撃カードを使用するたび、{Level}|バリア|を得る。",
+            "攻撃カードが発動するたび、{Level}|バリア|を得る。"
+          ]
+        },
+        "ForeverCoolSe": {
+          "loc.ja.Brief": [
+            "|パートナー|の|a:起動能力|か|u:奥義|を使用する度、ランダムな敵に|冷気|を与える。\n|冷気|を与える度、手札のランダムな|パートナー|は|支援度|1を得る。",
+            "|パートナー|の|a:起動能力|か|u:奥義|をプレイする度、ランダムな敵に|冷気|を与える。\n|冷気|を与える度、手札のランダムな|パートナー|は|支援度|1を得る。"
+          ],
+          "loc.ja.Description": [
+            "|パートナー|の|a:起動能力|か|u:奥義|を使用する度、ランダムな敵に|冷気|を{Level}回与える。\n|冷気|を与える度、手札のランダムな|パートナー|は|支援度|{Level}を得る。",
+            "|パートナー|の|a:起動能力|か|u:奥義|をプレイする度、ランダムな敵に|冷気|を{Level}回与える。\n|冷気|を与える度、手札のランダムな|パートナー|は|支援度|{Level}を得る。"
+          ]
+        },
+        "DizangLoveSe": {
+          "loc.ja.Brief": [
+            "コモンカードを使用するたび、{OwnerName}は|臨時火力|を得る。",
+            "コモンカードをプレイするたび、{OwnerName}は|臨時火力|を得る。"
+          ],
+          "loc.ja.Description": [
+            "コモンカードを使用するたび、{OwnerName}は{Level}点の|臨時火力|を得る。",
+            "コモンカードをプレイするたび、{OwnerName}は{Level}点の|臨時火力|を得る。"
+          ]
+        },
+        "HekaHellRainSe": {
+          "loc.ja.Brief": [
+            "カードを使用するたび、ターン終了時にすべての敵にダメージを与える。",
+            "カードをプレイするたび、ターン終了時にすべての敵にダメージを与える。"
+          ],
+          "loc.ja.Description": [
+            "カードを使用するたび、ターン終了時にすべての敵に{Level}のダメージを与える。\nこのターン中 {Count} 枚のカードを使用した。",
+            "カードをプレイするたび、ターン終了時にすべての敵に{Level}のダメージを与える。\nこのターン中 {Count} 枚のカードを使用した。"
+          ]
+        }
+      }
+    },
+    "UltimateSkill": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "CirnoUltG": {
+          "loc.ja.Description": [
+            "敵全体に{Damage}点の|精密|ダメージを与える。\n{GainMana}を得る。\nゲーム終了まで、使用するたびに追加の{Mana}を得る。",
+            "敵全体に{Damage}点の|精密|ダメージを与える。\n{GainMana}を得る。\nゲーム終了まで、プレイするたびに追加の{Mana}を得る。"
+          ]
+        }
+      }
+    }
+  },
+  "files": {
+    "added": [
+      "assets/AA/AdventureImage/MikoDonation.webp",
+      "assets/AA/CardImages/Character/3.Sakuya/KnifeAim酒醉的蝴蝶.webp",
+      "assets/AA/CardImages/Neutral/5.Green/HuiyeAttack.webp",
+      "assets/AA/Doll/Sprite/ShanghaiDD.webp",
+      "assets/AA/UI/Achievement/玩家角色特色/Cold.webp",
+      "assets/AA/UI/Achievement/玩家角色特色/Friend.webp",
+      "assets/AA/Units/SpellPortraits/Alice.webp",
+      "assets/AA/Units/Sprite/Alice.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/3.Sakuya/KnifeAim酒醉的蝴蝶.webp",
+      "assets/card-art-adjusted/AA/CardImages/Neutral/5.Green/HuiyeAttack.webp",
+      "dialogue/Adventure/MikoDonation.yarn",
+      "loc/en/Dialogs/Adventure/MikoDonation.yaml",
+      "loc/es/Dialogs/Adventure/MikoDonation.yaml",
+      "loc/fr/Dialogs/Adventure/MikoDonation.yaml",
+      "loc/it/Dialogs/Adventure/MikoDonation.yaml",
+      "loc/ja/Dialogs/Adventure/MikoDonation.yaml",
+      "loc/ko/Dialogs/Adventure/MikoDonation.yaml",
+      "loc/pl/Dialogs/Adventure/MikoDonation.yaml",
+      "loc/pt/Dialogs/Adventure/MikoDonation.yaml",
+      "loc/ru/Dialogs/Adventure/MikoDonation.yaml",
+      "loc/tr/Dialogs/Adventure/MikoDonation.yaml",
+      "loc/vi/Dialogs/Adventure/MikoDonation.yaml",
+      "loc/zh-Hans/Dialogs/Adventure/MikoDonation.yaml",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Adventures.Stage3/MikoDonation.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Adventure/JuanzengZhengming.cs"
+    ],
+    "changed": [
+      "assets/AA/CardImages/Character/3.Sakuya/KnifeAim.webp",
+      "assets/AA/CardImages/Character/4.Cirno/CoolBreeze.webp",
+      "assets/AA/Doll/Sprite/Shanghai.webp",
+      "assets/Resources/fonts/Alibaba-PuHuiTi-Bold SDF Atlas.webp",
+      "assets/Resources/fonts/FZKTK SDF Atlas.webp",
+      "assets/Resources/fonts/SourceHanSansSC-Regular Atlas.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/3.Sakuya/KnifeAim.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/4.Cirno/CoolBreeze.webp",
+      "card/Breaking Boundaries+.webp",
+      "card/Breaking Boundaries.webp",
+      "card/Bucket Apparition+.webp",
+      "card/Bucket Apparition.webp",
+      "card/Craft Potion+.webp",
+      "card/Deflation World+.webp",
+      "card/Deflation World.webp",
+      "card/Dubious Tea Party+.webp",
+      "card/Dubious Tea Party.webp",
+      "card/Flammable Laser+.webp",
+      "card/Flammable Laser.webp",
+      "card/Grudge Returning+.webp",
+      "card/Grudge Returning.webp",
+      "card/Luminescent Night+.webp",
+      "card/Luminescent Night.webp",
+      "card/Misty Lake Rendezvous+.webp",
+      "card/Misty Lake Rendezvous.webp",
+      "card/Product of Failure+.webp",
+      "card/Refine Potion+.webp",
+      "card/Refine Potion.webp",
+      "card/Refreshing Breeze+.webp",
+      "card/Refreshing Breeze.webp",
+      "card/Sin of the Black Horse.webp",
+      "card/Tortoiseshell Hell+.webp",
+      "card/Tortoiseshell Hell.webp",
+      "card/Tree-Ocean of Hourai+.webp",
+      "card/Tree-Ocean of Hourai.webp",
+      "card/Wingbeats Flight+.webp",
+      "card/Wingbeats Flight.webp",
+      "card/Yin-Yang Confluence+.webp",
+      "card/_OtherBlock.Name_+.webp",
+      "card/_OtherBlock.Name_.webp",
+      "config/AchievementConfig.json",
+      "config/AdventureConfig.json",
+      "config/CardConfig.json",
+      "config/ExhibitConfig.json",
+      "config/GunConfig.json",
+      "config/PieceConfig.json",
+      "config/PlayerUnitConfig.json",
+      "config/UiSoundConfig.json",
+      "config/UnitModelConfig.json",
+      "loc/en/Achievement.yaml",
+      "loc/en/Adventure.yaml",
+      "loc/en/Card.yaml",
+      "loc/en/Common.yaml",
+      "loc/en/Exhibit.yaml",
+      "loc/en/Intention.yaml",
+      "loc/es/Achievement.yaml",
+      "loc/es/Adventure.yaml",
+      "loc/es/Card.yaml",
+      "loc/es/Common.yaml",
+      "loc/es/Exhibit.yaml",
+      "loc/es/Hint.yaml",
+      "loc/es/Intention.yaml",
+      "loc/es/Keyword.yaml",
+      "loc/es/Puzzle.yaml",
+      "loc/es/StatusEffect.yaml",
+      "loc/fr/Achievement.yaml",
+      "loc/fr/Adventure.yaml",
+      "loc/fr/Card.yaml",
+      "loc/fr/Common.yaml",
+      "loc/fr/Dialogs/Battle/Cirno1.yaml",
+      "loc/fr/Exhibit.yaml",
+      "loc/ja/Achievement.yaml",
+      "loc/ja/Card.yaml",
+      "loc/ja/Common.yaml",
+      "loc/ja/Dialogs/Adventure/HinaCollect.yaml",
+      "loc/ja/Dialogs/Adventure/JunkoColorless.yaml",
+      "loc/ja/Dialogs/Adventure/KaguyaVersusMokou.yaml",
+      "loc/ja/Dialogs/Adventure/KeineSales.yaml",
+      "loc/ja/Dialogs/Adventure/MedicinePoison.yaml",
+      "loc/ja/Dialogs/Adventure/MikeInvest.yaml",
+      "loc/ja/Dialogs/Adventure/MiyoiBartender.yaml",
+      "loc/ja/Dialogs/Adventure/MystiaBbq.yaml",
+      "loc/ja/Dialogs/Adventure/NazrinDetect.yaml",
+      "loc/ja/Dialogs/Adventure/ShinmyoumaruForge.yaml",
+      "loc/ja/Dialogs/Adventure/Supply.yaml",
+      "loc/ja/Exhibit.yaml",
+      "loc/ja/Hint.yaml",
+      "loc/ja/Intention.yaml",
+      "loc/ja/Keyword.yaml",
+      "loc/ja/StatusEffect.yaml",
+      "loc/ja/UltimateSkill.yaml",
+      "loc/ko/Achievement.yaml",
+      "loc/ko/Adventure.yaml",
+      "loc/ko/Card.yaml",
+      "loc/ko/Exhibit.yaml",
+      "loc/pt/Puzzle.yaml",
+      "loc/zh-Hans/Achievement.yaml",
+      "loc/zh-Hans/Adventure.yaml",
+      "loc/zh-Hans/Card.yaml",
+      "loc/zh-Hans/Exhibit.yaml",
+      "src/LBoL.Core/LBoL.Core.Battle.BattleActions/UseCardAction.cs",
+      "src/LBoL.Core/LBoL.Core.Battle/BattleController.cs",
+      "src/LBoL.Core/LBoL.Core/AchievementKey.cs",
+      "src/LBoL.Core/LBoL.Core/GameRunController.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Character.Marisa/CraftPotion.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Character.Marisa/RedLaser.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Character.Reimu/HuijuQiankun.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Character.Reimu/OutInGap.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Neutral.TwoColor/KisumeAttack.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Neutral.TwoColor/PoisonTeaParty.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Basic/Electric.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Basic/TempElectric.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Cirno/Cold.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/ShopPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/TopMessagePanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.Units/GameDirector.cs"
+    ],
+    "removed": [],
+    "renamed": []
+  }
+}

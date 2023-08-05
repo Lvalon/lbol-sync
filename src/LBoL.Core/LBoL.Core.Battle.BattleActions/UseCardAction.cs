@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using LBoL.Base;
+using LBoL.Base.Extensions;
 using LBoL.Core.Cards;
 using LBoL.Core.Exhibits;
 
@@ -158,6 +159,10 @@ public sealed class UseCardAction : BattleAction
 				YichuiPiao exhibit = Battle.Player.GetExhibit<YichuiPiao>();
 				exhibit.NotifyActivating();
 				Battle.React(new DrawCardAction(), exhibit, ActionCause.Exhibit);
+			}
+			if (Battle.GameRun.IsAutoSeed && Battle.GameRun.JadeBox.Empty() && Battle.HandZoneAndPlayArea.Count((Card card) => card.Summoned) >= 9)
+			{
+				Battle.GameRun.AchievementHandler.UnlockAchievement(AchievementKey.Friend);
 			}
 		});
 		yield return CreatePhase("Record", () =>

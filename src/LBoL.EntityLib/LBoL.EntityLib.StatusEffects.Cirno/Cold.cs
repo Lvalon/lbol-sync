@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using JetBrains.Annotations;
+using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
@@ -22,6 +23,8 @@ public sealed class Cold : StatusEffect
 
 	public static bool CanPlayEffect { get; set; }
 
+	public int Times { get; private set; }
+
 	public override string UnitEffectName => "ColdLoop";
 
 	protected override void OnAdded(Unit unit)
@@ -33,6 +36,7 @@ public sealed class Cold : StatusEffect
 		ReactOwnerEvent(Battle.EnemyRoundStarted, OnEnemyRoundStarted);
 		ReactOwnerEvent(Owner.TurnStarted, OnOwnerTurnStarted);
 		React(PerformAction.Animation(unit, "hit", 0.3f));
+		Times = 1;
 	}
 
 	private IEnumerable<BattleAction> OnEnemyRoundStarted(GameEventArgs args)
@@ -61,6 +65,12 @@ public sealed class Cold : StatusEffect
 
 	public override bool Stack(StatusEffect other)
 	{
+		int times = Times + 1;
+		Times = times;
+		if (GameRun.IsAutoSeed && GameRun.JadeBox.Empty() && Times >= 9)
+		{
+			GameRun.AchievementHandler.UnlockAchievement(AchievementKey.Cold);
+		}
 		React(DamageAction.LoseLife(Owner, StackDamage, "Cold2"));
 		return base.Stack(other);
 	}

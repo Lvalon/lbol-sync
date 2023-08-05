@@ -49,6 +49,8 @@ public enum AchievementKey
 	Knife,
 	MyTurn,
 	TimeAura,
+	Cold,
+	Friend,
 	AyaSpecial,
 	YoumuSpecial,
 	DoremySpecial,

@@ -25,7 +25,7 @@ public sealed class TempElectric : StatusEffect
 		if (args.Source != Owner && args.Source.IsAlive && args.DamageInfo.DamageType == DamageType.Attack && args.DamageInfo.Amount > 0f)
 		{
 			NotifyActivating();
-			yield return new DamageAction(Owner, args.Source, DamageInfo.Reaction(Level));
+			yield return new DamageAction(Owner, args.Source, DamageInfo.Reaction(Level), "电击");
 		}
 	}
 

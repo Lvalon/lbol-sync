@@ -22,6 +22,7 @@ public sealed class HuijuQiankun : Card
 		{
 			yield return new ExileManyCardAction(cards);
 			yinyang.DeltaDamage += Value1 * count;
+			yinyang.DeltaShield += Value2 * count;
 		}
 	}
 }

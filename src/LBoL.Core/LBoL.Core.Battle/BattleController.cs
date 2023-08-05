@@ -99,6 +99,8 @@ public class BattleController
 
 	public IReadOnlyList<Card> PlayArea => _playArea.AsReadOnly();
 
+	public IReadOnlyList<Card> HandZoneAndPlayArea => _handZone.Concat(_playArea).ToList().AsReadOnly();
+
 	public IReadOnlyList<Card> DiscardZone => _discardZone.AsReadOnly();
 
 	public IReadOnlyList<Card> ExileZone => _exileZone.AsReadOnly();

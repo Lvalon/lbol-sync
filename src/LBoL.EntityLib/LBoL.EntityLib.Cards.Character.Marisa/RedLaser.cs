@@ -13,6 +13,9 @@ namespace LBoL.EntityLib.Cards.Character.Marisa;
 public sealed class RedLaser : Card
 {
 	[UsedImplicitly]
+	public int AttackTimes => 2;
+
+	[UsedImplicitly]
 	public DamageInfo UpgradeDamage
 	{
 		get
@@ -29,7 +32,11 @@ public sealed class RedLaser : Card
 	{
 		if (IsUpgraded)
 		{
-			yield return AttackAction(selector);
+			CardGuns = new Guns(GunName, AttackTimes);
+			foreach (GunPair gunPair2 in CardGuns.GunPairs)
+			{
+				yield return AttackAction(selector, gunPair2);
+			}
 			EnemyUnit selectedEnemy = selector.SelectedEnemy;
 			if (selectedEnemy.IsAlive)
 			{
@@ -39,7 +46,13 @@ public sealed class RedLaser : Card
 		else if (Overdrive(Value2))
 		{
 			yield return OverdriveAction(Value2);
-			yield return AttackAction(selector, UpgradeDamage);
+			CardGuns = new Guns(GunName, AttackTimes);
+			foreach (GunPair gunPair3 in CardGuns.GunPairs)
+			{
+				RedLaser redLaser = this;
+				GunPair gunPair = gunPair3;
+				yield return redLaser.AttackAction(selector, UpgradeDamage, gunPair);
+			}
 			EnemyUnit selectedEnemy2 = selector.SelectedEnemy;
 			if (selectedEnemy2.IsAlive)
 			{
@@ -48,6 +61,7 @@ public sealed class RedLaser : Card
 		}
 		else
 		{
+			CardGuns = new Guns(GunName);
 			yield return AttackAction(selector);
 		}
 	}

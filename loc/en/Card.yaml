@@ -222,7 +222,7 @@ ChuanyueJiejie:
   Name: Crossing the Border
 OutInGap:
   Description: "Choose 1 of {Value1} |p:completely random| cards to add to the hand.\
-    \ It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.\nThese |e:alternative\
+    \ It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.\nThese |e:alternate\
     \ cards| ignore total mana, mana color and character restrictions."
 
   Name: Breaking Boundaries
@@ -270,6 +270,9 @@ HuijuQiankun:
     Then, add a |Yin-Yang Orb| to the hand. Increase its damage by {Value1} for each card |Exiled| this way.
 
   Name: Yin-Yang Confluence
+  UpgradedDescription: "|Exile| each card from the hand.\nThen, add a |Yin-Yang Orb|\
+    \ to the hand. Increase its damage by {Value1} and its |Barrier| by {Value2} for\
+    \ each card |Exiled| this way."
 FreeFly:
   Description: 'At the start of {PlayerName}''s turn, gain {Mana}.'
   Name: Freefly
@@ -351,12 +354,19 @@ CraftPotion:
   Description: "Add {Value1} |Unstable Potion{Value1:plural one='' other='s'}| to\
     \ the draw pile.\nDraw {Value2} card{Value2:plural one='' other='s'}."
   Name: Craft Potion
+  ExtraDescription1: "Add {Value1} |Unstable Potion{Value1:plural one='' other='s'}|\
+    \ to the draw pile.\nDraw {Value2} card{Value2:plural one='' other='s'}.\n|d:Debut:\
+    \ Draw one more card.|"
+  UpgradedDescription: "Add {Value1} |Unstable Potion{Value1:plural one='' other='s'}|\
+    \ to the draw pile.\nDraw {Value2} card{Value2:plural one='' other='s'}.\n|Debut|:\
+    \ Draw one more card."
 RedLaser:
   Description: |-
     Deal {Damage} damage.
-    |Overdrive {Value2}|: Deal {UpgradeDamage} damage and apply {Value1} |Vulnerable| instead.
+    |Overdrive {Value2}|: Deal {UpgradeDamage} damage {AttackTimes} times and apply {Value1} |Vulnerable| instead.
   Name: Flammable Laser
-  UpgradedDescription: "Deal {Damage} damage.\nApply {Value1} |Vulnerable|."
+  UpgradedDescription: "Deal {Damage} damage {AttackTimes} times.\nApply {Value1}\
+    \ |Vulnerable|."
 MarisaDraw:
   Description: |-
     Draw {Value1:plural one='% card' other='% cards'}.
@@ -882,12 +892,12 @@ PotionJungle:
   Name: Fluorescent Forest
 UpgradePotion:
   Description: "Add {Value2:plural one='% |Unstable Potion|' other='% |Unstable Potions|'}\
-    \ to the discard pile.\nIncrease the damage of |Unstable Potions| by {Value1}."
+    \ to the draw pile.\nIncrease the damage of |Unstable Potions| by {Value1}."
   Name: Refine Potion
   UpgradedDescription: "Add {Value2:plural one='% |Unstable Potion|' other='% |Unstable\
-    \ Potions|'} to the discard pile.\nIncrease the damage of |Unstable Potions| by\
-    \ {Value1}.\nAt the end of {PlayerName}'s turn, increase the damage of all |Unstable\
-    \ Potions| in the draw and discard piles by {Value1}."
+    \ Potions|'} to the draw pile.\nIncrease the damage of |Unstable Potions| by {Value1}.\n\
+    At the end of {PlayerName}'s turn, increase the damage of all |Unstable Potions|\
+    \ in the draw and discard piles by {Value1}."
 HuojianSaoba:
   Description: "Gain {Value1} |Graze|.\nGain {Value2} |Charge|."
   Name: Rocket Broom
@@ -1578,7 +1588,7 @@ YachieDefend:
   Name: Tortoiseshell Hell
   Description: "Prevent the next {Value1:plural one='% time' other='% times'} {PlayerName}\
     \ would lose life.\nIf that life loss was from an enemy, redirect that life loss\
-    \ to that enemy,"
+    \ to that enemy."
 PaluxiCurse:
   Name: Grudge Returning
   Description: "Deal {Damage} damage.\nApply {Value1} |Weak| and |Vulnerable|.\nAdd\
@@ -2283,13 +2293,13 @@ InstantFreeze:
     \ take an extra turn.\n|d:Time Limit {Mana}. |"
   Name: Instant Freeze
 LarvaDefense:
-  Description: "Gain {Block} |Block|.\nApply {Value1} |Weak| and |Vunerable| to each\
+  Description: "Gain {Block} |Block|.\nApply {Value1} |Weak| and |Vulnerable| to each\
     \ enemy.\nIf there's a summoned |Larva, God of Evernight| in the hand, apply {Value2}\
     \ |Poison| to each enemy."
   Name: Wingbeats Flight
 ChooseFriend:
   Description: "Choose up to {Value2} of {Value1} random |Teammate| cards to add to\
-    \ the hand. Mana of any color can be spent to pay their mana costs.\nThese |e:altered\
+    \ the hand. Mana of any color can be spent to pay their mana costs.\nThese |e:alternate\
     \ cards| ignore total mana, mana color and character restrictions."
   Name: Misty Lake Rendezvous
 LunaFriend:
@@ -2404,11 +2414,12 @@ YukariFriend:
     \ neutral card to the hand. It |temporarily costs| {Mana} and has |Ethereal|."
 PoisonTeaParty:
   Name: Dubious Tea Party
-  Description: "Apply {Value1} |Poison|.\nGain |Block| equal to the target's |Poison|."
+  Description: "{PlayerName} gains {Value1} life and {Value1} |Poison|.\nApply {Value2}\
+    \ |Poison|."
 KisumeAttack:
   Name: Bucket Apparition
-  Description: Deal damage equal to the number of cards in the draw pile. ({Damage})
-  NonbattleDescription: Deal damage equal to the number of cards in the draw pile.
+  Description: "Gain {Block} |Block|.\nDeal {Damage} damage.\nIf {SelfName} was the\
+    \ first card played this turn, apply {Value1} |Lock On|."
 NightMana3:
   Description: "If there is a {SelfName} in the hand, all cards cost {Mana} more to\
     \ play.\nWhenever {FreezeTimes} card{FreezeTimes:plural one=' is' other='s are'}\

@@ -27,7 +27,7 @@ public sealed class Electric : StatusEffect
 			if (damageInfo.DamageType == DamageType.Attack && damageInfo.Amount > 0f)
 			{
 				NotifyActivating();
-				yield return new DamageAction(Owner, args.Source, DamageInfo.Reaction(Level));
+				yield return new DamageAction(Owner, args.Source, DamageInfo.Reaction(Level), "电击");
 			}
 		}
 	}
