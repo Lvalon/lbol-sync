@@ -1,9 +1,12 @@
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Adventures;
 using LBoL.Core.Cards;
+using LBoL.Core.JadeBoxes;
 using LBoL.Core.Randoms;
 using Yarn;
 
@@ -46,6 +49,8 @@ public sealed class Debut : Adventure
 		Exhibit exhibit = Stage.RollExhibitInAdventure(new ExhibitWeightTable(RarityWeightTable.OnlyRare, AppearanceWeightTable.NotInShop));
 		storage.SetValue("$rareExhibit", exhibit.Id);
 		storage.SetValue("$huiyeFlag", GameRun.KaguyaInDebut);
+		IReadOnlyList<JadeBox> jadeBox = GameRun.JadeBox;
+		storage.SetValue("$twoColorStart", jadeBox != null && jadeBox.Count > 0 && GameRun.JadeBox.Any((JadeBox jb) => jb is TwoColorStart));
 	}
 
 	[RuntimeCommand("rollBonus", "")]

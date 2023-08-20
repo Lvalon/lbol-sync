@@ -19,14 +19,14 @@ title: Main
 <<optionCard 1 {$sweetPoison}>>
 <<optionCard 2 {$lily}>>
 -> [Accept] Increase maximum life by {$maxhp}, restore all life, gain Misfortune: |{getCardName($sweetPoison)}|. #line:0bf4fe7
-    {getPlayerName()} takes the lily-of-valley from Medicine's hand. #line:0e9f8a6
+    {getPlayerName()} takes the lily-of-the-valley from Medicine's hand. #line:0e9f8a6
     <<gainMaxHp {$maxhp}>>
     <<healToMax>>
     <<gainCards {$sweetPoison}>>
     <<lPlayerName>>
     (It smells disgusting, but somehow I don't feel tired anymore.) #line:0d37c4e
     <<lEnemyName Medicine>>
-    "Suusan is also happy she helps you out~" #line:0e51858
+    "Suusan is also happy to help you out~" #line:0e51858
 -> [Refuse] Lose {$hpLose} life, gain a card |{getCardName($lily)}|. #line:05cf379
     {getPlayerName()} nonchalantly picks up a bunch of lilies-of-the-valley. #line:0a83369
     <<shake 3>>

@@ -19,7 +19,7 @@ title: Main
 (I have no idea what they're fighting over, but if they continue to fight the thief might use the chaos to get away.) #line:0bc6368
 <<optionExhibit 1 {$jingesiYushou}>>
 <<optionExhibit 2 {$dahuoji}>>
--> [Help Kaguya] Lose {$hpLose} life, gain exhibit |{getExhibitName($jingesiYushou)}|. #line:008a9a4
+-> [Help Kaguya] Lose {$hpLose} life, gain Exhibit |{getExhibitName($jingesiYushou)}|. #line:008a9a4
     <<if getPlayerId() == "Reimu">>
         <<lPlayerName>>
         "Don't fight anymore! Rinnosuke once said that Nentendo's 'VR' technology is outstanding!" #line:099c944
@@ -39,12 +39,12 @@ title: Main
     <<damage {$hpLose}>>
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Mokou>>
-    "Tch, stop being nosy, {getPlayerShortName()}" #line:0921fbf
+    "Tch, stop being nosy, {getPlayerShortName()}..." #line:0921fbf
     <<lEnemyName Kaguya>>
     "Miss {getPlayerShortName()}, please accept this as a token of my appreciation! I'm counting on you to resolve the incident." #line:0219773
     -> [Continue] #line:09d8d02
         <<gainExhibit {$jingesiYushou}>>
--> [Help Mokou] Lose {$hpLoseLow} life, gain exhibit |{getExhibitName($dahuoji)}| #line:0d3703c
+-> [Help Mokou] Lose {$hpLoseLow} life, gain Exhibit |{getExhibitName($dahuoji)}| #line:0d3703c
     <<if getPlayerId() == "Reimu">>
         <<lPlayerName>>
         "Don't fight anymore! I heard that Moneyverse technology can bring a lot of wealth!" #line:04c819d
@@ -71,7 +71,7 @@ title: Main
         <<gainExhibit {$dahuoji}>>
 -> [Pass by] Nothing happens. #line:0db14e0
     <<lEnemyName Kaguya>>
-    "You say that, but why did you ask me 'are the game consoles Rinnosuke bought exhibited?' then?" #line:0677c42
+    "You say that, but why did you ask me 'Are the game consoles Rinnosuke bought exhibited?' then?" #line:0677c42
     <<lEnemyName Mokou>>
     "I just came to see if your exposition is as good as you claim! Turns out it's just as bad as I imagined!" #line:0a72879
     <<lPlayerName>>

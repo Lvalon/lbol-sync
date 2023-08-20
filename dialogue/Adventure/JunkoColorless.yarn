@@ -12,7 +12,7 @@ title: Main
 <<lEnemyName Junko>>
 "Allow me and my powers of purification to assist you in controlling them." #line:0632b2f
 <<varLine desc>>
-Select one colored mana from the mana base and convert it into two colorless mana. #line:0833aaf
+Select one colored mana from the mana base and convert it into two Colorless Mana. #line:0833aaf
 -> [Accept] {$desc} #line:0a3fe27
     <<convert {escape($desc)}>>
     <<sfx MoonC>>
@@ -42,7 +42,7 @@ Select one colored mana from the mana base and convert it into two colorless man
         "No, I refuse to give up a single bit of my mana." #line:0855211
     <<elseif getPlayerId() == "Sakuya">>
         <<lPlayerName>>
-        "I already have enough colorless mana. Excuse me." #line:0069a4b
+        "I already have enough Colorless Mana. Excuse me." #line:0069a4b
     <<else>>
         <<lPlayerName>>
         "None of your business." #line:00b8f03

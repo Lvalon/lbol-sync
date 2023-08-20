@@ -14,12 +14,12 @@ title: Main
 "There you are, Master Eirin's assistant. Allow me to lend you a hand." #line:05fe9e1
 <<optionCard 1 {$mPurify}>>
 <<optionCard 2 {$yueBiao}>>
--> [Recite Prayer] Lose {$loseMax} life, gain two |{getCardName($mPurify)}|. #line:0220408
+-> [Recite Prayer] Lose {$loseMax} maximum life, gain two |{getCardName($mPurify)}|. #line:0220408
     <<crossfadeAdventureImage "Bell" 0.2>>
     <<lEnemyName Toyohime>>
-    "I borrowed the Kagura bell of |Idunome| from Yorihime, let it rid you of impurity." #line:08e2a8a
+    "I borrowed the Kagura bell of |Idunome| from Yorihime. Let it rid you of impurity." #line:08e2a8a
     <<sfx MoonC>>
-    With the kagura bell's blessing, {getPlayerShortName()} feels a small amount of her impurity dissipate… #line:050b98e
+    With the Kagura bell's blessing, {getPlayerShortName()} feels a small amount of her impurity dissipate… #line:050b98e
     <<loseMaxHp {$loseMax}>>
     <<lPlayerName>>
     "Thanks!" #line:022c54a

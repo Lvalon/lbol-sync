@@ -10,13 +10,13 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Kagerou>>
 <<lEnemyName Kagerou>>
-“Geez, the Moon's making my hair all fluffy again...” #line:035e5a2
+"Geez, the Moon's making my hair all fluffy again..." #line:035e5a2
 <<lEnemyName Kagerou>>
 "Miss {getPlayerShortName()}, will this treasure I found help you resolve the incident faster?" #line:0d31645
 <<optionRandomExhibit 1 {$exhibitReward}>>
 <<optionCard 1 {$wolfFur}>>
 <<optionActive 2 false>>
--> [No Fluff] Gain a random |Exhibit|. Add |{getCardName($wolfFur)}| to your library. <<if !$isSentinel>> #line:09559cc
+-> [No Fluff] Gain a random Exhibit. Add |{getCardName($wolfFur)}| to the library. <<if !$isSentinel>> #line:09559cc
     <<if getPlayerId() == "Reimu">>
         <<lPlayerName>>
         "Of course! An incident on this level will be resolved in no time." #line:0b52d4a
@@ -25,10 +25,10 @@ title: Main
         "Having more items can't hurt, I'll gladly accept it~" #line:081ac28
     <<elseif getPlayerId() == "Sakuya">>
         <<lPlayerName>>
-        “A simple matter, I’m more than happy to help.” #line:05edfc7
+        "A simple matter, I’m more than happy to help." #line:05edfc7
     <<elseif getPlayerId() == "Cirno">>
         <<lPlayerName>>
-        “Cool, I am the master of freezing slippery creatures.” #line:0af915c
+        "Cool, I am the master of freezing slippery creatures!" #line:0af915c
     <<endif>>
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Kagerou>>
@@ -45,7 +45,7 @@ title: Main
         (Getting glomped by Kagerou, her hairs are shed all over me...) #line:05164d7
     <<endif>>
     <<gainCards {$wolfFur}>>
--> [Invalid] All eligible exhibits have been acquired. <<if $isSentinel>> #line:0361c5f
+-> [Invalid] All eligible Exhibits have been acquired. <<if $isSentinel>> #line:0361c5f
 -> [Yes Fluff] Gain {$powerGain} <sprite="Point" name="Power"> #line:05b62f1
     <<gainPower {$powerGain}>>
     <<if getPlayerId() == "Reimu">>
@@ -57,7 +57,7 @@ title: Main
         <<lPlayerName>>
         "Isn't a fluffy doggo the hottest thing nowadays? You should stay this way~" #line:0668b2a
         <<lEnemyName Kagerou>>
-        "I'm a wolf not a dog!" #line:0d0e5fe
+        "I'm a wolf, not a dog!" #line:0d0e5fe
     <<elseif getPlayerId() == "Sakuya">>
         <<lPlayerName>>
         "A cute fluffy werewolf you say... perhaps milady will view werewolves in a different light as a result." #line:048e49c

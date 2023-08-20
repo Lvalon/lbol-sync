@@ -391,6 +391,20 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 
 	public string FlavorText => BaseFlavorText?.RuntimeFormat(this);
 
+	private string BaseDetailText => LocalizeProperty("DetailText", decorated: true, required: false);
+
+	public string DetailText
+	{
+		get
+		{
+			if (BaseDetailText == null)
+			{
+				return null;
+			}
+			return "<sprite=\"TextIcon\" name=\"Info\"> " + BaseDetailText.RuntimeFormat(this);
+		}
+	}
+
 	public CardType CardType => Config.Type;
 
 	[UsedImplicitly]
@@ -2021,9 +2035,13 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 
 	protected override string GetBaseDescription()
 	{
+		if (Config.EmptyDescription)
+		{
+			return string.Empty;
+		}
+		string text = string.Empty;
 		if (CardType == CardType.Friend)
 		{
-			string text = string.Empty;
 			switch (FriendToken)
 			{
 			case FriendToken.None:
@@ -2051,56 +2069,46 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 			default:
 				throw new ArgumentOutOfRangeException();
 			}
-			return text;
 		}
-		if (Config.EmptyDescription)
+		else
 		{
-			return string.Empty;
-		}
-		switch (ShowWhichDescription)
-		{
-		case 1:
-			if (!IsUpgraded)
+			switch (ShowWhichDescription)
 			{
-				return ExtraDescription1;
-			}
-			return UpgradedExtraDescription1 ?? ExtraDescription1;
-		case 2:
-			if (!IsUpgraded)
+			case 1:
+				text = (IsUpgraded ? (UpgradedExtraDescription1 ?? ExtraDescription1) : ExtraDescription1);
+				break;
+			case 2:
+				text = (IsUpgraded ? (UpgradedExtraDescription2 ?? ExtraDescription2) : ExtraDescription2);
+				break;
+			default:
 			{
-				return ExtraDescription2;
-			}
-			return UpgradedExtraDescription2 ?? ExtraDescription2;
-		default:
-		{
-			if (Battle != null)
-			{
+				if (Battle != null)
+				{
+					text = (IsUpgraded ? (UpgradedBaseDescription ?? BaseDescription) : BaseDescription);
+				}
+				string text2;
 				if (!IsUpgraded)
-				{
-					return BaseDescription;
-				}
-				return UpgradedBaseDescription ?? BaseDescription;
-			}
-			string text2;
-			if (!IsUpgraded)
-			{
-				text2 = NonbattleBaseDescription;
-				if (text2 == null)
-				{
-					return BaseDescription;
-				}
-			}
-			else
-			{
-				text2 = UpgradedNonbattleBaseDescription ?? UpgradedBaseDescription;
-				if (text2 == null)
 				{
 					text2 = NonbattleBaseDescription ?? BaseDescription;
 				}
+				else
+				{
+					text2 = UpgradedNonbattleBaseDescription ?? UpgradedBaseDescription;
+					if (text2 == null)
+					{
+						text2 = NonbattleBaseDescription ?? BaseDescription;
+					}
+				}
+				text = text2;
+				break;
 			}
-			return text2;
+			}
 		}
+		if (BaseDetailText != null)
+		{
+			text += "<sprite=\"TextIcon\" name=\"Info\">";
 		}
+		return text;
 	}
 
 	public virtual ManaGroup GetXCostFromPooled(ManaGroup pooledMana)

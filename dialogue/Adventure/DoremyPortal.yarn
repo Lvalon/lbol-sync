@@ -26,7 +26,7 @@ title: Main
     -> [Continue] #line:0e60178
     <<uiSound Portal>>
     <<teleportBoss>>
--> [Search For Treasure] Gain a random exhibit and {$moenyGain} <sprite="Point" name="Gold">. Misfortune: |Psychedelic| #line:0f1da28
+-> [Search For Treasure] Gain a random Exhibit and {$moenyGain} <sprite="Point" name="Gold">. Misfortune: |Psychedelic|. #line:0f1da28
     {getPlayerName()} enters the Dream World, but loses herself in finding treasures and battling the Dream World's residents. #line:0ecb56e
     -> [Continue] #line:029fd89
     <<gainMoney {$moenyGain}>>
@@ -42,7 +42,7 @@ title: Main
     <<if getPlayerId() == "Reimu">>
         {getPlayerName()} wants to earn money for a bit longer. #line:0969368
     <<elseif getPlayerId() == "Marisa">>
-        {getPlayerName()} feels she doesn't have enough exhibits on hand. #line:0a2a0a5
+        {getPlayerName()} feels she doesn't have enough Exhibits on hand. #line:0a2a0a5
     <<elseif getPlayerId() == "Sakuya">>
         {getPlayerName()} thinks it's not safe to rush in. #line:001df90
     <<else>>

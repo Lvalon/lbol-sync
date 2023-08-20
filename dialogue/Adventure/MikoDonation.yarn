@@ -15,7 +15,7 @@ title: Main
 <<optionExhibit 1 {$zhengming}>>
 <<if hasMoney($money)>>
     <<varLine option1>>
-    [Donate] Lose {$money} <sprite="Point" name="Gold">, gain exhibit |{getExhibitName($zhengming)}| #line:0e57c87
+    [Donate] Lose {$money} <sprite="Point" name="Gold">, gain Exhibit |{getExhibitName($zhengming)}|. #line:0e57c87
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>

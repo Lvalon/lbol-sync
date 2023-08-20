@@ -10,6 +10,7 @@
 // <<declare $exhibit = "">>
 // <<declare $transformCard = "">>
 // <<declare $rareExhibit = "">>
+// <<declare $exchangeOption = "">>
 // <<declare $bonusNo1 = 0>>
 // <<declare $bonusNo2 = 0>>
 // <<declare $bonusOption1 = "">>
@@ -25,19 +26,20 @@
 // <<declare $removeMessage = "">>
 // <<declare $transformMessage = "">>
 // <<declare $huiyeFlag = false>>
+// <<declare $twoColorStart = false>>
 // <<declare $bonusTarget1 = "">>
 // <<declare $bonusTarget2 = "">>
 
 title: Main
 ---
 <<lEnemyName Eirin>>
-"I'll help you as much as I can, {getPlayerShortName()}" #line:086791d
+"I'll help you as much as I can, {getPlayerShortName()}." #line:086791d
 <<varLine option1Source>>
 [Recall] From 3 random Uncommon cards, choose one to add to the deck. #line:05100b8
 <<varLine option2Source>>
 [Enlighten] Add a random Rare card to the deck. #line:097011d
 <<varLine option3Source>>
-[Trade] Lose all money, gain a random rare exhibit. #line:02cfa2c
+[Trade] Lose all money, gain a random Rare Exhibit. #line:02cfa2c
 <<varLine option4Source>>
 [Training] Choose 1 card to upgrade. #line:00b97f5
 <<varLine option5Source>>
@@ -49,8 +51,16 @@ title: Main
 <<lEnemyName Eirin>>
 <line-height=125%>"Feel free to take anything you need."\nChoose one |Advantage| (Passing the Bamboo Forest will bring additional options). #line:06f5f1b
 <<if hasClearBonus()>>
-    <<optionRandomExhibit 2 {$exhibit}>>
-    <<optionTooltip 2 "Explain.Title" "Explain.LoseShinning">>
+    <<if $twoColorStart>>
+        <<optionActive 2 false>>
+        <<varLine exchangeOption>>
+        [Invalid] Full Power is active in the Jade Box, cannot swap starting Exhibit. #line:08ab19a
+    <<else>>
+        <<varLine exchangeOption>>
+        [Swap] Lose starting Exhibit and gain a random Shining Exhibit. #line:0f87a81
+        <<optionRandomExhibit 2 {$exhibit}>>
+        <<optionTooltip 2 "Explain.Title" "Explain.LoseShinning">>
+    <<endif>>
     <<if $tipUncommonCard > 2>>
         <<optionRandomCard {$tipUncommonCard} {$uncommonCard1}>>
         <<optionRandomCard {$tipUncommonCard} {$uncommonCard2}>>
@@ -73,9 +83,9 @@ title: Main
             {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">. #line:0a3f30d
         <<endif>>
         <<jump TakePill>>
-    -> [Swap] Lose starting exhibit and gain a random Shining exhibit. #line:0d1b88b
+    -> {$exchangeOption} #line:0d1b88b
         <<exchangeExhibit>>
-        {getPlayerName()} thinks this is a nice exhibit. #line:0921650
+        {getPlayerName()} thinks this is a nice Exhibit. #line:0921650
         <<jump TakePill>>
     -> {$bonusOption1} #line:068b5ea
         <<jump {$bonusTarget1}>>
@@ -85,7 +95,7 @@ title: Main
     -> [Sponsor] Gain {$money} <sprite="Point" name="Gold">. #line:01e74a4
         <<gainMoney {$money}>>
         <<if getPlayerId() == "Reimu">>
-            {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">, and she carefully put the huge sum of money into her skirt's pocket. #line:02d60a8
+            {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">, and she carefully puts the huge sum of money into her skirt's pocket. #line:02d60a8
         <<else>>
             {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">. #line:0a756e0
         <<endif>>
@@ -112,7 +122,7 @@ title: Bonus2
 title: Bonus3
 ---
 <<lEnemyName Eirin>>
-“Oh? If you want more exhibits, you'll have to pay a fee.” #line:0ed5756
+"Oh? If you want more exhibits, you'll have to pay a fee." #line:0ed5756
 <<if getPlayerId() == "Reimu">>
     {getPlayerName()} hands over all her money with trembling hands. #line:0709f5e
 <<else>>
@@ -135,9 +145,9 @@ Choose 1 card to upgrade. #line:09bba19
 title: Bonus5
 ---
 <<varLine removeMessage>>
-Remove a card from deck. #line:08f2af3
+Remove a card from the library. #line:08f2af3
 <<removeDeckCard {escape($removeMessage)}>>
-{getPlayerName()} think there is no need to think too much, after all, the incident will always be solved, right? #line:0e0dfcd
+{getPlayerName()} thinks there is no need to think too much. After all, the incident will always be resolved, right? #line:0e0dfcd
 <<jump TakePill>>
 ===
 
@@ -146,7 +156,7 @@ title: Bonus6
 <<varLine transformMessage>>
 Choose a card from the deck to transform. #line:0690705
 <<transformDeckCard {escape($transformMessage)} {$transformCard}>>
-{getPlayerName()} Feel the need to use some extraordinary ways to solve the problem tonight. #line:083db87
+{getPlayerName()} feels the need to use some extraordinary ways to solve the problem tonight. #line:083db87
 <<jump TakePill>>
 ===
 

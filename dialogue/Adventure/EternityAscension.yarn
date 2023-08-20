@@ -22,7 +22,7 @@ title: Main
         <<lPlayerName>>
         "Hey! Give your power to this Fairy Lord of Ice!" #line:056e880
         <<lEnemyName Eternity>>
-        "Good! Take these dust and let the goblins be great again!" #line:0a8f8d2
+        "Good! Take this dust and let the fairies be great again!" #line:0a8f8d2
     <<else>>
         <<lPlayerName>>
         "Er... could you spare me some power?" #line:0f513e5
@@ -30,11 +30,11 @@ title: Main
         "Sure~ Behold my Holy Scale Powder!" #line:042c6e3
     <<endif>>
     <<varLine desc>>
-    Choose a card to upgrade #line:092d6b0
+    Choose a card to Upgrade #line:092d6b0
     <<upgradeDeckCards {escape($desc)}>>
     <<crossfadeAdventureImage "2" 0.2>>
     Eternity's wings release a foul-smelling powder... giving {getPlayerShortName()} some "power"… #line:0c5e0c4
--> [Grant Oblivion] Lose {$hpLoseLow} life, remove a card from the deck. #line:0663fce
+-> [Grant Oblivion] Lose {$hpLoseLow} life, remove a card from the library. #line:0663fce
     <<if getPlayerId() == "Cirno">>
         <<lPlayerName>>
         "No need, don't you remember the greatest legend of us beating that wheelchair weirdo?" #line:01c300b
@@ -47,7 +47,7 @@ title: Main
         "Okay~ Behold my Holy Scale Powder!" #line:04e7441
     <<endif>>
     <<varLine desc2>>
-    Remove a card from the deck #line:0cb3009
+    Remove a card from the library. #line:0cb3009
     <<removeDeckCard {escape($desc2)}>>
     <<crossfadeAdventureImage "2" 0.2>>
     A foul-smelling powder wafts from Eternity's wings... {getPlayerShortName()} feels dizzy… #line:04ad2ac
@@ -59,7 +59,7 @@ title: Main
         <<lPlayerName>>
         "Ascension? It's more fun to freeze frogs..." #line:0cb8d7a
         <<lEnemyName Eternity>>
-        "Is that so? I think it's more fun to sprinkle dust and watch people sneeze" #line:0a4aa7a
+        "Is that so? I think it's more fun to sprinkle dust and watch people sneeze." #line:0a4aa7a
     <<else>>
         <<lPlayerName>>
         "Well... anything is fine I guess?" #line:0122e22

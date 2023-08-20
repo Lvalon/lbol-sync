@@ -146,7 +146,7 @@ public class EntityTooltipWidget : MonoBehaviour
 
 	public void SetCard(Card card)
 	{
-		mainDescription.enabled = false;
+		mainDescription.enabled = card.DetailText != null;
 		string owner = card.Config.Owner;
 		string text;
 		if (string.IsNullOrEmpty(owner))
@@ -180,7 +180,7 @@ public class EntityTooltipWidget : MonoBehaviour
 			UnitName unitName = UnitNameTable.GetName(owner);
 			text = (L10nManager.Info.PreferShortName ? unitName.ToString("s") : unitName.ToString()) + "Tooltip.EntityTitle.Character".Localize();
 		}
-		SetContent(text, card.Config.Rarity, card.EnumerateCardKeywords(), card.EnumerateDisplayWords(GameMaster.ShowVerboseKeywords), card.FlavorText);
+		SetContent(text, card.Config.Rarity, card.EnumerateCardKeywords(), card.EnumerateDisplayWords(GameMaster.ShowVerboseKeywords), card.FlavorText, card.DetailText);
 		float num = 0f;
 		if (card.IsUpgraded)
 		{

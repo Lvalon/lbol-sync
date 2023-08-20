@@ -23,7 +23,7 @@ title: Main
     "If you want your luck to stay, it'll cost you a tiny bit."\n*Rubbing fingers* #line:0f3adf4
     <<optionCard 1 RabbitFoot>>
     <<optionCard 3 Misfortune>>
-    -> [Give All] Lose {$moneyLoseAll} <sprite="Point" name="Gold">, get |Lucky Rabbit's Foot| #line:05a79f6
+    -> [Give All] Lose {$moneyLoseAll} <sprite="Point" name="Gold">, get |Lucky Rabbit's Foot|. #line:05a79f6
         <<loseMoney {$moneyLoseAll}>>
         <<lPlayerName>>
         "Sounds reasonable enough." #line:0ef480f
@@ -36,10 +36,10 @@ title: Main
         <<lPlayerName>>
         "Fair enough, let's split it." #line:0e5f78f
         <<lPlayerName>>
-        "It didn't belong to me anyways" #line:0e34837
+        "It didn't belong to me anyways." #line:0e34837
     -> [Refuse] Misfortune: |{getCardName($misfortune)}|. #line:0522823
         <<lPlayerName>>
-        "You're seriously trying to blackmail me? If you want it come take it by force." #line:0d42531
+        "You're seriously trying to blackmail me? If you want it, come take it by force." #line:0d42531
         <<lEnemyName Tewi>>
         "That's out of my capacity, but the way I see it, you're going to have a string after string of bad luck tonight." #line:024017b
         -> [Continue] #line:088af67

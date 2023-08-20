@@ -29,14 +29,13 @@ public sealed class LeidiFriend : Card
 		{
 			if (Battle.BattleShouldEnd)
 			{
-				break;
+				yield break;
 			}
 			yield return DebuffAction<Cold>(Battle.RandomAliveEnemy, 0, 0, 0, 0, startAutoDecreasing: true, 0.1f);
-			if (Loyalty <= 0)
-			{
-				yield return new RemoveCardAction(this);
-				break;
-			}
+		}
+		if (Loyalty <= 0)
+		{
+			yield return new RemoveCardAction(this);
 		}
 	}
 

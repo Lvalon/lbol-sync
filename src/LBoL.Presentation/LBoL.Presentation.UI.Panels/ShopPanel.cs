@@ -12,6 +12,7 @@ using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace LBoL.Presentation.UI.Panels;
@@ -176,11 +177,11 @@ public class ShopPanel : UiPanel<ShopStation>
 	{
 		if (GameRun != null)
 		{
-			upgradePrice.text = string.Format("Shop.ShopUpgradePrice".Localize(), ShopStation.UpgradeDeckCardPrice);
-			removePrice.text = string.Format("Shop.ShopRemovePrice".Localize(), ShopStation.RemoveDeckCardPrice);
-			bool flag = GameRun.Money >= ShopStation.UpgradeDeckCardPrice;
+			upgradePrice.text = string.Format("Shop.ShopUpgradePrice".Localize(), GameRun.UpgradeDeckCardPrice);
+			removePrice.text = string.Format("Shop.ShopRemovePrice".Localize(), GameRun.RemoveDeckCardPrice);
+			bool flag = GameRun.Money >= GameRun.UpgradeDeckCardPrice;
 			upgradePrice.color = (flag ? EnoughColor : NotEnoughColor);
-			flag = GameRun.Money >= ShopStation.RemoveDeckCardPrice;
+			flag = GameRun.Money >= GameRun.RemoveDeckCardPrice;
 			removePrice.color = (flag ? EnoughColor : NotEnoughColor);
 		}
 	}
@@ -511,6 +512,12 @@ public class ShopPanel : UiPanel<ShopStation>
 	private void OnCardServiceClicked()
 	{
 		ShowDetailCardService = !ShowDetailCardService;
+		AudioManager.Button((!ShowDetailCardService) ? 1 : 0);
+		GameObject gameObject = GameObject.Find("EventSystem");
+		if (gameObject != null)
+		{
+			gameObject.GetComponent<EventSystem>().SetSelectedGameObject(null);
+		}
 	}
 
 	private void OnUpgradeClicked()

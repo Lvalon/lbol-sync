@@ -23,9 +23,9 @@ public sealed class ShopStation : Station
 
 	public bool CanUseCardService { get; internal set; } = true;
 
-	public int UpgradeDeckCardPrice => 50;
+	public int UpgradeDeckCardPrice => GameRun.UpgradeDeckCardPrice;
 
-	public int RemoveDeckCardPrice => GameRun.ShopRemoveCardPriceOverride ?? Math.Min(50 + GameRun.ShopRemoveCardCounter * 25, 100);
+	public int RemoveDeckCardPrice => GameRun.RemoveDeckCardPrice;
 
 	protected internal override void OnEnter()
 	{

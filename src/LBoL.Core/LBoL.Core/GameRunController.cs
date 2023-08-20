@@ -258,6 +258,10 @@ public sealed class GameRunController
 
 	public int? ShopRemoveCardPriceOverride { get; set; }
 
+	public int UpgradeDeckCardPrice => 50;
+
+	public int RemoveDeckCardPrice => ShopRemoveCardPriceOverride ?? Math.Min(50 + ShopRemoveCardCounter * 25, 100);
+
 	public int DrawCardCount { get; set; } = 5;
 
 	public int SynergyAdditionalCount { get; set; }
@@ -452,17 +456,27 @@ public sealed class GameRunController
 		GainExhibitInstantly(initExhibit);
 		HashSet<string> hashSet = new HashSet<string>();
 		_jadeBoxes = new List<JadeBox>();
-		foreach (JadeBox jadeBox in startupParameters.JadeBoxes)
+		foreach (JadeBox jadeBox2 in startupParameters.JadeBoxes)
 		{
-			foreach (string item8 in jadeBox.Config.Group)
+			foreach (string item8 in jadeBox2.Config.Group)
 			{
 				if (hashSet.Contains(item8))
 				{
-					throw new InvalidOperationException("Cannot gain jade-box " + jadeBox.DebugName + ": already has group " + item8);
+					throw new InvalidOperationException("Cannot gain jade-box " + jadeBox2.DebugName + ": already has group " + item8);
 				}
 				hashSet.Add(item8);
 			}
-			GainJadeBox(jadeBox);
+			GainJadeBox(jadeBox2);
+		}
+		IReadOnlyList<JadeBox> jadeBox = JadeBox;
+		if (jadeBox != null && jadeBox.Count > 0 && JadeBox.Any((JadeBox jb) => jb is TwoColorStart))
+		{
+			Exhibit exhibit = Library.CreateExhibit((PlayerType == PlayerType.TypeA) ? player.Config.ExhibitB : player.Config.ExhibitA);
+			GainExhibitInstantly(exhibit);
+			ShiningExhibitPool.Remove(exhibit.GetType());
+			GainBaseMana(ManaGroup.Single(ManaColor.Philosophy));
+			LoseBaseMana(initExhibit.BaseMana);
+			LoseBaseMana(exhibit.BaseMana);
 		}
 		if (Difficulty == GameDifficulty.Easy || _jadeBoxes.NotEmpty())
 		{

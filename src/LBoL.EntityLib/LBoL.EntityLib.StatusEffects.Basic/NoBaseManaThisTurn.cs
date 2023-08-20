@@ -29,7 +29,13 @@ public sealed class NoBaseManaThisTurn : StatusEffect
 				NotifyActivating();
 				presentation = false;
 			}
-			args.CancelBy(this);
+			if (Battle.ExtraTurnMana.IsEmpty)
+			{
+				args.CancelBy(this);
+				return;
+			}
+			args.Value = Battle.ExtraTurnMana;
+			args.AddModifier(this);
 		}
 	}
 

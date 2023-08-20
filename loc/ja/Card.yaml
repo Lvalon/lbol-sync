@@ -186,10 +186,10 @@ HuanxiangTouying:
     それは|廃棄|、|虚無|を持つ。"
   FlavorText: 「────トレース，オン。」
 OutInGap:
-  Description: "{Value1}枚のランダムなカードから1枚を選び、手札に加える。\nそれは|臨時コスト|{Mana}となり、|廃棄|、|虚無|を持つ。\n\
-    候補となるカードは色やキャラの制限を無視して選ばれる。"
+  Description: "{Value1}枚のランダムなカードから1枚を選び、手札に加える。\nそれは|臨時コスト|{Mana}となり、|廃棄|、|虚無|を持つ。"
   Name: 境界遊行
   FlavorText: 八雲紫は境界の出入りを境界の出入りで見張る事を無しとした。
+  DetailText: "候補となるカードは色やキャラの制限を無視して選ばれる。\n{SelfName}は候補にならない。"
 BoliDajiejie:
   Name: 博麗大結界
   Description: この戦闘中、{PlayerName}の|ブロック|を得る効果はすべて|バリア|を得る効果になる。
@@ -270,7 +270,7 @@ CraftPotion:
   ExtraDescription1: "|ポーション|を{Value1}枚山札に加える。\nカードを{Value2}枚引く。\n|d:初見：追加でカードを1枚引く。|"
 RedLaser:
   Name: バーニングレーザー
-  Description: "{Damage}ダメージを与える。\n|オーバードライブ{Value2}|：代わりに{UpgradeDamage}ダメージを{AttackTimes}回与え、|弱体|{Vulnerable}を与える。"
+  Description: "{Damage}ダメージを与える。\n|オーバードライブ{Value2}|：代わりに{UpgradeDamage}ダメージを{AttackTimes}回与え、|弱体|{Value1}を与える。"
   UpgradedDescription: '{Damage}ダメージを{AttackTimes}回与える。
 
     |弱体|{Value1}を与える。'
@@ -438,7 +438,8 @@ RedGiantStar:
   Description: "{Damage}ダメージを与える。\n|オーバードライブ{Value2}|：|火焔|を1枚手札に加える。"
 OpenUniverse:
   Name: オープンユニバース
-  Description: "山札から1枚のカードを選び、この戦闘から除外する。\nそのカードを2枚コピーし、|廃棄|を与え、|臨時コスト|を{Mana}にする。"
+  Description: "山札から1枚のカードを選び、この戦闘から除外する。\nそのカードの|臨時コスト|{Mana}かつ|廃棄|を持つコピーを2枚手札に加える。"
+  DetailText: '|複製|を持つカードを選ぶことはできない。'
 TimeWalk:
   Description: "{PlayerName}はこのターンを終了し、追加ターンを得る。\n|「時渡り」|の効果は各戦闘で1回しか発動しない。"
   ExtraDescription1: "|d:{PlayerName}はこのターンを終了し、追加ターンを得る。|\n|「時渡り」|の効果は各戦闘で1回しか発動しない。"
@@ -820,8 +821,7 @@ FrozenThrone:
   UpgradedDescription: "{PlayerName}のターン開始時、|氷晶+|を1枚手札に加える。\nこのカードがプレイされる時、このカードのターン開始効果を1回発動する。"
 FakeMoon:
   Name: 偽物の月
-  Description: "手札を1枚選び、そのカードの|臨時コスト|{Mana}かつ|廃棄|と|虚無|を持つコピーを{Value1}枚手札に加える。\n選んだカードが|能力|カードまたは|廃棄|を持つ場合、選んだカードにも|複製|を与える。\n\
-    |複製|を持つカードは選ぶことができない。"
+  Description: "手札を1枚選び、そのカードの|臨時コスト|{Mana}かつ|廃棄|と|虚無|を持つコピーを{Value1}枚手札に加える。\n選んだカードが|能力|カードまたは|廃棄|を持つ場合、選んだカードにも|複製|を与える。"
 ShenziWake:
   Name: 屍解からの目覚め
   Description: "{Value1}枚のランダムなコストが(X+1)のカードから1枚選び、手札に加える。\nそのカードに|廃棄|と|虚無|を付与し、|臨時コスト|を{Mana}にする。"
@@ -1183,7 +1183,8 @@ DiscardToCharging:
 DoremyDuplicate:
   Name: 夢我夢中
   FlavorText: ドレミーは喉が渇く際、寝る直前に大量の水を飲む人の見る夢へと好き好んで入る傾向がある。
-  Description: "手札を1枚選び、そのカードのコピーを{Value1}枚手札に加える。\n|複製|を持ているカードは目標にならない。"
+  Description: "手札を1枚選び、そのカードのコピーを{Value1}枚手札に加える。"
+  DetailText: '|複製|を持つカードを選ぶことはできない。'
 ReisenAttack:
   Name: 狂乱の夢
   Description: '|{Mana}につき|：敵全体に{Damage}ダメージを与える。'
@@ -1200,6 +1201,7 @@ SakuyaDio:
   Name: 次は貴様だ！
   Description: "直接使用された|投げナイフ|は {Value1}層の|ロックオン|を与えるようになる。\n{PlayerName}はターンを終了し，追加ターンを得る。\n\
     その追加ターンはドローフェイズが無くなる代わり、{Value2}枚の|投げナイフ|が手札に加えられる。"
+  FlavorText: 次は貴様だ！
 BrokenTimeline:
   Name: 壊れた時間軸
   Description: '{PlayerName}はターンを終了し、追加ターンを得る。
@@ -1367,8 +1369,8 @@ BlackPoison:
   Description: '{PlayerName}が攻撃で敵のライフを減らす度、|毒|{Value1}を与える。'
 ZoufangSnake:
   Name: 土着神崇拝
-  Description: "ライフを{Value1}失う。\n{Value2}枚のランダムな共通の|能力|レアカードから1枚選び、|臨時コスト|{Mana}にして手札に加える。\n\
-    候補になるカードは色の制限を無視して選ばれる。"
+  Description: "ライフを{Value1}失う。\n{Value2}枚のランダムな共通の|能力|レアカードから1枚選び、|臨時コスト|{Mana}にして手札に加える。"
+  DetailText: 候補になるカードは色の制限を無視して選ばれる。
 FlanPlayAlone:
   Description: "|臨時火力|{Value1}を得る。\n攻撃カード以外のカードをすべて捨てる。"
   Name: ひとり遊び
@@ -1516,10 +1518,12 @@ SummerParty:
 MoreFriends:
   Name: 社交的な妖精
   Description: "{PlayerName}のターン開始時、ランダムな|パートナー|カードを1枚手札に加える。\nそのカードは召喚されるまで|虚無|を持つ。"
+  DetailText: マナ総量が5以上のカードは候補にならない。
 CallFriends:
   Name: 友を呼ぶ
   UpgradedDescription: "{Value1}枚のランダムな|パートナー|カードから1枚を選び、それを召喚済みの状態で手札に加える。\nランダムな|e:三月精|が追加の選択肢に出現する。"
   Description: '{Value1}枚のランダムな|パートナー|カードから1枚選び、それを召喚済みの状態で手札に加える。'
+  DetailText: マナ総量が5以上のカードは候補にならない。
 CirnoFire:
   Name: 燃える氷
   Description: "|火力|{Value1}を得る。\n|冷気|が付与されている敵1体につき、追加で火力{Value2}を得る。"
@@ -1552,7 +1556,7 @@ HinaAttack:
   Description: "{Damage}ダメージを{Value1}回与える。\nデッキの|厄災|の枚数だけ追加で攻撃する。"
 MeihongFire:
   Name: 無差別発火の符
-  Description: "{PlayerName}のターン終了時、敵全体に{Value1}のダメージを与える。\n|厄災|か状態異常を引くたびたびにそうなる。"
+  Description: "{PlayerName}のターン終了時、敵全体に{Value1}ダメージを与える。\nこの効果は|厄災|または|状態異常|を引いた際にも発動する。"
 MeihongAttack:
   Name: 鳳翼天翔
   Description: "ライフを{Value1}失う。\n{Damage}ダメージを{Value2}回与える。"
@@ -1565,6 +1569,7 @@ RemiliaJizao:
 LanCard:
   Description: "{Value1}枚のランダムなアンコモンカードから１枚を選び、手札に加える。\nそのカードの|臨時コスト|を{Mana}にして、|廃棄|と|虚無|を与える。"
   Name: 式神の護り
+  DetailText: マナ総量が6以上のカードは候補にならない。
 TiangouOrder:
   Description: "{Damage}ダメージを与える。\nその敵が攻撃によるダメージを受ける度、{PlayerName}は{Value1}|ブロック|を得る。"
   Name: 大天狗の号令
@@ -1579,9 +1584,9 @@ YuyukoSing:
   Name: 蝶の羽風
 LilyChun:
   Name: 春ですよー！
-  Description: "ランダムなマナ総量が1のカードを{Value1}枚手札に加える。それらは|廃棄|と|虚無|を得る。\n加えられるカードはキャラクターの制限を無視して選ばれる。"
-  UpgradedDescription: "ランダムなマナ総量が1のカードを{Value1}枚手札に加える。それらは|臨時コスト|{Mana}と|廃棄|、|虚無|を得る。\n\
-    加えられるカードはキャラクターと色の制限を無視して選ばれる。"
+  Description: "ランダムなマナ総量が1のカードを{Value1}枚手札に加える。それらは|廃棄|と|虚無|を得る。\n"
+  UpgradedDescription: "ランダムなマナ総量が1のカードを{Value1}枚手札に加える。それらは|臨時コスト|{Mana}と|廃棄|、|虚無|を得る。"
+  DetailText: "候補になるカードはキャラの制限を無視して選ばれる。\n|アップグレード|後は更に色の制限を無視する。\n{SelfName}は候補にならない。"
 BestFriend:
   Name: 最高の親友
   Description: 手札から{Value1}枚まで|パートナー|カードを選び、選んだカードの|支援度|を最大値にする。
@@ -1641,8 +1646,8 @@ FairyTrick:
   UpgradedDescription: "ライフを{Value1}失う。\n召喚済みの|e:三月精|4体のうちランダムな1枚を手札に、残りを山札に加える。"
 ChooseFriend:
   Name: 待ち合わせ
-  Description: "ランダムな{Value1}枚の|パートナー|カードから最大{Value2}枚を選び、手札に加える。\nそれらのカードはマナの色に関係なく使用できる。\n\
-    候補となるカードは色やキャラの制限を無視して選ばれる。"
+  Description: "ランダムな{Value1}枚の|パートナー|カードから最大{Value2}枚を選び、手札に加える。\nそれらのカードはマナの色に関係なく使用できる。"
+  DetailText: "候補となるカードは色やキャラの制限を無視して選ばれる。\nマナ総量が5以上のカードは候補にならない。"
 WhiteWorld:
   Name: 銀世界
   Description: '{PlayerName}のターン開始時、敵全体に|冷気|を与える。'
@@ -1862,6 +1867,7 @@ YukariFriend:
   Description: '{FriendP}このターンに使用した防御カードの枚数分（{Fire}）の|火力|を得る。'
   ExtraDescription2: '{FriendU}{PlayerName}のターン開始時、このカード以外のランダムな三色の共通カードを１枚手札に加える。それは臨時コスト{Mana}と|虚無|を持つ。'
   ExtraDescription1: '{FriendA}|廃棄場|のカードを1枚選んで手札に戻す。'
+  DetailText: '{SelfName}は|u:奥義|の効果の候補に含まれない。'
 NightMana2:
   Name: 永き夜：丑の刻
   Description: "{SelfName}が手札にある間、全てのカードのマナコストが{Mana}増える。\n{FreezeTimes}枚のカードをプレイした後、{SelfName}を|廃棄|する。"

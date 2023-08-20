@@ -11,6 +11,7 @@ using LBoL.Core;
 using LBoL.Core.Cards;
 using LBoL.Core.Dialogs;
 using LBoL.Core.Helpers;
+using LBoL.Core.SaveData;
 using LBoL.Core.Units;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
@@ -859,10 +860,16 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 	{
 		if (_player != null)
 		{
-			GameDifficulty? highestDifficulty = Singleton<GameMaster>.Instance.CurrentProfile.GetHighestDifficulty(_player.Id);
-			GameDifficulty? highestPerfectDifficulty = Singleton<GameMaster>.Instance.CurrentProfile.GetHighestPerfectDifficulty(_player.Id);
+			ProfileSaveData currentProfile = Singleton<GameMaster>.Instance.CurrentProfile;
+			GameDifficulty? highestDifficulty = currentProfile.GetHighestDifficulty(_player.Id);
+			GameDifficulty? highestPerfectDifficulty = currentProfile.GetHighestPerfectDifficulty(_player.Id);
+			int num = 2;
+			if (currentProfile.HighestSuccessDifficulty == GameDifficulty.Lunatic)
+			{
+				num = 3;
+			}
 			DifficultyGroup difficultyGroup = difficultyGroups[index];
-			if (index >= 2)
+			if (index >= num)
 			{
 				bool flag = false;
 				if (highestPerfectDifficulty.HasValue && highestPerfectDifficulty >= Difficulties[index - 1])
@@ -908,8 +915,8 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		{
 			foreach (var item in difficultyGroups.WithIndices())
 			{
-				var (num, _) = item;
-				item.elem.SetDifficultyActive(num == index);
+				var (num2, _) = item;
+				item.elem.SetDifficultyActive(num2 == index);
 			}
 		}
 		else
@@ -917,8 +924,8 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 			AudioManager.PlayUi("Slide");
 			foreach (var item2 in difficultyGroups.WithIndices())
 			{
-				var (num2, _) = item2;
-				item2.elem.SetDifficultyActive(num2 == index || num2 == _difficultyIndex);
+				var (num3, _) = item2;
+				item2.elem.SetDifficultyActive(num3 == index || num3 == _difficultyIndex);
 			}
 			if (index > _difficultyIndex)
 			{

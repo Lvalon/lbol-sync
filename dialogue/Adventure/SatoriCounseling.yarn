@@ -15,7 +15,7 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Satori>>
 <<lEnemyName Satori>>
-"Welcome to my clinic, Miss {getPlayerShortName()}~You look absolutely drained. It must be somatization caused by stress!" #line:0eaf5f6
+"Welcome to my clinic, Miss {getPlayerShortName()}~ You look absolutely drained. It must be somatization caused by stress!" #line:0eaf5f6
 <<lEnemyName Satori>>
 "Please lie down and tell me about your condition." #line:0595176
 <<if hasMoney($payment)>>
@@ -58,7 +58,7 @@ title: Main
     <<enemyTitle Satori>>
     "I suspect you have serious violent tendencies, so we'll mainly be using hypnosis." #line:0608c27
     <<lPlayerName>>
-    "Good, then I'll just lie on this recliner.. for a bit..." #line:0c49270
+    "Good, then I'll just lie on this recliner... for a bit..." #line:0c49270
     <<crossfadeAdventureImage "5" 0.5>>
     The clinic's high-quality recliner is too comfortable. The moment {getPlayerShortName()} lies down, she falls soundly asleep… #line:0cc6ff9
     <<heal {$hpGain}>>
@@ -86,12 +86,12 @@ title: Treatment
 <<lEnemyName Satori>>
 "Let's see..." #line:0d9a7bc
 <<varLine desc>>
-The best fit for {getPlayerShortName()} is ...… #line:051eb81
+The best fit for {getPlayerShortName()} is… #line:051eb81
 <<analyse {$isPlayer} {$isColorful} {escape($desc)}>>
 <<if $noPill>>
     <<crossfadeAdventureImage "3" 0.2>>
     <<lEnemyName Satori>>
-    "Well... you are very, very sick, you will have to consume a lot of |{getCardName($pill)}|."\n\n(Dr.Satori hasn't found any valid card.) #line:06bbd23
+    "Well... you are very, very sick, you will have to consume a lot of |{getCardName($pill)}|."\n\n(Dr. Satori was unable to find any valid card.) #line:06bbd23
     <<treat>>
     <<lEnemyName Satori>>
     "Now, the treatment fee please~" #line:0abbe9a
@@ -102,7 +102,7 @@ The best fit for {getPlayerShortName()} is ...… #line:051eb81
 <<else>>
     <<crossfadeAdventureImage "3" 0.2>>
     <<lEnemyName Satori>>
-    "All you need is |{getCardName($pill)}|! Remember to take it on an empty stomach~"\n\n(I have {getPlayerShortName()} all figured out, now I need to find a chance to tell |Koishi|......) #line:022ab00
+    "All you need is |{getCardName($pill)}|! Remember to take it on an empty stomach~"\n\n(I have {getPlayerShortName()} all figured out, now I need to find a chance to tell |Koishi|...) #line:022ab00
     <<treat>>
     <<lEnemyName Satori>>
     "Now, the treatment fee please~" #line:0854cc9

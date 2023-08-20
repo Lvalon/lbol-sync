@@ -12,12 +12,12 @@ title: Main
 ---
 <<set $jealousy to "Jealousy">>
 <<setAdventureImage "">>
-{getPlayerName()} sees an exhibit floating in the water. Fish it out? #line:0340a4c
+{getPlayerName()} sees an Exhibit floating in the water. Fish it out? #line:0340a4c
 <<optionRandomExhibit 1 {$exhibitPassBy}>>
--> [Take it] Gain a random exhibit. #line:0557dad
+-> [Take it] Gain a random Exhibit. #line:0557dad
     <<gainExhibit {$exhibitPassBy}>>
     <<getExhibit>>
-    A suspicious sound comes from the bamboo forest… #line:0dc3dde
+    A suspicious sound comes from the Bamboo Forest… #line:0dc3dde
     <<jump Pick>>
 -> [Ignore] Nothing happens. #line:0c4a8da
     <<lPlayerName>>
@@ -29,26 +29,26 @@ title: Pick
 <<if $canExchangeExhibit>>
     <<optionExhibit 1 {$exhibit}>>
     <<varLine option1>>
-    [Give An Exhibit] Lose exhibit |{getExhibitName($exhibit)}|. #line:0bbc877
+    [Give An Exhibit] Lose Exhibit |{getExhibitName($exhibit)}|. #line:0bbc877
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
-    [Invalid] Insufficient exhibits. #line:0eb1ea2
+    [Invalid] Insufficient Exhibits. #line:0eb1ea2
 <<endif>>
 <<if $canExchangeExhibit2>>
     <<optionExhibit 2 {$exhibit2}>>
     <<varLine option2>>
-    [Give Another Exhibit] Lose exhibit |{getExhibitName($exhibit2)}|. #line:0724a11
+    [Give Another Exhibit] Lose Exhibit |{getExhibitName($exhibit2)}|. #line:0724a11
 <<else>>
     <<optionActive 2 false>>
     <<varLine option2>>
-    [Invalid] Insufficient exhibits. #line:0f2d695
+    [Invalid] Insufficient Exhibits. #line:0f2d695
 <<endif>>
 <<optionCard 3 {$jealousy}>>
 <<crossfadeAdventureImage "Show" 0.5>>
 <<enemyTitle Parsee>>
 <<lEnemyName Parsee>>
-“Why does everyone find exhibits so easily? It really makes me jealous.” #line:00e3d78
+"Why does everyone find exhibits so easily? It really makes me jealous." #line:00e3d78
 <<lEnemyName Parsee>>
 "I'll place a curse on you! You'll only find bad exhibits tonight!" #line:028b07c
 -> {$option1} #line:0f9fdb8
@@ -57,7 +57,7 @@ title: Pick
     <<loseExhibit {$exhibit}>>
     <<crossfadeAdventureImage "Hate" 0.2>>
     <<lEnemyName Parsee>>
-    “How can you be so charitable?! Your generosity is really making me jealous!” #line:094a004
+    "How can you be so charitable?! Your generosity is really making me jealous!" #line:094a004
 -> {$option2} #line:0d7d127
     <<lEnemyName Parsee>>
     "You'd give me that accursed |{getExhibitName($exhibit2)}|? Consider yourself forgiven then~" #line:0d0c814
@@ -66,9 +66,9 @@ title: Pick
     <<loseExhibit {$exhibit2}>>
 -> [Give nothing] Gain Misfortune: |{getCardName($jealousy)}| #line:03c49f5
     <<lPlayerName>>
-    “Finders keepers~” #line:0b15c0b
+    "Finders keepers~" #line:0b15c0b
     <<crossfadeAdventureImage "Hate" 0.2>>
     <<lEnemyName Parsee>>
-    “Such shamelessness is really making me jealous... just you wait until the dead of night!” #line:092a6ef
+    "Such shamelessness is really making me jealous... just you wait until the dead of night!" #line:092a6ef
     <<gainCards {$jealousy}>>
 ===
