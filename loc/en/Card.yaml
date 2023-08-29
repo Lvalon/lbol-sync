@@ -572,15 +572,15 @@ HuashanQingjing:
 
 BailianNingshen:
   Name: Meditation
-  Description: Choose 1 of {Value1} random common cards to add to the hand. It |temporarily
+  Description: Choose 1 of {Value1} random Common cards to add to the hand. It |temporarily
     costs| {Mana} and has |Exile| and |Ethereal|.
   FlavorText: Ms. Byakuren's short videos from "Voice of Myourenji" series are popular
     among middle-aged and elderly villagers and young monsters.
 
-  UpgradedDescription: "Choose 1 of {Value1} random common cards to add to the hand.\
+  UpgradedDescription: "Choose 1 of {Value1} random Common cards to add to the hand.\
     \ It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.\n|Debut|: Add\
     \ a |Radiance| to the hand."
-  ExtraDescription1: "Choose 1 of {Value1} random common cards to add to the hand.\
+  ExtraDescription1: "Choose 1 of {Value1} random Common cards to add to the hand.\
     \ It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.\n|d:Debut: Add\
     \ a Radiance to the hand.|"
 RingoJinghua:
@@ -813,7 +813,7 @@ SakuyaClock:
   Name: Sakuya's Special Watch
 SakuyaGraze:
   Description: "Gain {Shield} |Barrier|.\nGain {Value1} |Graze|.\nWhen the draw pile\
-    \ is shuffled, return {SelfName} to the hand."
+    \ is shuffled, return {SelfName} from the discard pile to the hand."
   Name: Accidental Dodge
 LoyalMaid:
   Description: "Gain {Shield} |Barrier|.\nAt the start of each extra turn, return\
@@ -854,7 +854,7 @@ EvilMaid:
   Name: Devil's Maid
 TunnelEffect:
   Description: "Deal {Damage} damage to a random enemy.\nGain {Mana}.\nWhen the draw\
-    \ pile is shuffled, return {SelfName} to the hand."
+    \ pile is shuffled, return {SelfName} from the discard pile to the hand."
   Name: Quantum Tunneling
 SakuyaKiller:
   Description: "At the end of {PlayerName}'s turn, add |{Value1} Throwing Kni{Value1:plural\
@@ -975,7 +975,7 @@ AccuracyLaser:
     \ costs {Mana} less this combat."
 ShinningPotion:
   Name: Luminous Mushroom
-  Description: "Gain {Block} Block.\nAdd an |Unstable Potion| to the draw pile.\n\
+  Description: "Gain {Block} |Block|.\nAdd an |Unstable Potion| to the draw pile.\n\
     |Overdrive {Value2}|: Add 2 instead."
 MarisaEat:
   Name: Mushroom Feast
@@ -1027,7 +1027,7 @@ RedGiantStar:
     \ to the hand."
 OpenUniverse:
   Name: Open Universe
-  Description: "Remove a card in the draw pile from combat.\nAdd 2 |copies| of it\
+  Description: "Remove a card in the draw pile from combat.\nAdd 2 |Copies| of it\
     \ to the hand that |temporarily cost| {Mana} and have |Exile|."
   DetailText: You can't choose |Copies| for this effect.
 IceSpark:
@@ -1096,7 +1096,7 @@ XiaoemoBook:
 ShannvAbility:
   Description: At the end of {PlayerName}'s turn, apply {Value1} |Poison| to each
     enemy.
-  Name: Unknown Fever
+  Name: Unexplained Fever
   FlavorText: The doctor reminds you to drink plenty of hot water.
 BailianBlack:
   Description: "All |Defense|, |Skill|, |Status| cards have |Exile|. Their costs are\
@@ -1180,7 +1180,7 @@ ShuimuBlock:
     \ by {Value1}."
   Name: Stone Stacking
 LanCard:
-  Description: Choose 1 of {Value1} random uncommon cards to add to the hand. It |temporarily
+  Description: Choose 1 of {Value1} random Uncommon cards to add to the hand. It |temporarily
     costs| {Mana} and has |Exile| and |Ethereal|.
   Name: Shikigami Protection
   DetailText: These |e:alternate cards| have a total cost of 5 or less.
@@ -1240,7 +1240,7 @@ ReisenMana:
   Name: Visionary Tuning
 FourFlan:
   Description: "Deal {Damage} damage {Value1:plural one='% time' other='% times'}.\n\
-    |At the start of combat|: Add {Value2} |copies| of {SelfName} to the draw pile.\
+    |At the start of combat|: Add {Value2} |Copies| of {SelfName} to the draw pile.\
     \ They |temporarily cost| {Mana} and have |Exile| and |Ethereal|."
   ExtraDescription1: Deal {Damage} damage {Value1:plural one='% time' other='% times'}.
   Name: Four of a Kind
@@ -1674,7 +1674,7 @@ MoguMaster:
 HatateNews:
   Name: Kakashi Spirit News
 ZoufangSnake:
-  Description: "Lose {Value1} life.\nChoose 1 of {Value2} random neutral rare |Ability|\
+  Description: "Lose {Value1} life.\nChoose 1 of {Value2} random neutral Rare |Ability|\
     \ cards to add to the hand. It |temporarily costs| {Mana}."
   Name: Faith of Native God
   DetailText: These |e:alternate cards| ignore total mana and mana color restrictions.
@@ -1762,7 +1762,7 @@ ReimuDrink:
     Add {Value2} |Tipsy{Value2:plural one='' other='s'}| to the hand."
   Name: Sake Offering
 IceBlock:
-  Description: "{PlayerName} can't lose life for one round.\nLose all |Block|, |Barrier|\
+  Description: "{PlayerName} can't lose life for one turn.\nLose all |Block|, |Barrier|\
     \ and |Graze|.\n|Retain| the hand this turn. End {PlayerName}'s turn."
   Name: Ice Block
 WhiteWorld:
@@ -1772,7 +1772,7 @@ WhiteWorld:
     \ enemy.\nApply |Cold| to each enemy."
 ReimuFreeAttack:
   Description: "Gain {Block} |Block|.\nThe next {Value1} attack card{Value1:plural\
-    \ one='' other='s'} played cost {Mana} to play."
+    \ one='' other='s'} played cost{Value1:plural one='s' other=''} {Mana} to play."
   Name: Fleeting Fantasy
 FairyTree:
   Description: "Whenever a |Teammate| is summoned by playing a |Teammate| card, gain\
@@ -1793,7 +1793,7 @@ YuetuYuyi:
   Description: Gain |Flawless| for {Value1:plural one='% turn' other='% turns'}.
 DizangLove:
   Name: Instant Bodhi
-  Description: "Whenever {PlayerName} plays a common card, gain {Value1} |Temporary\
+  Description: "Whenever {PlayerName} plays a Common card, gain {Value1} |Temporary\
     \ Firepower|.\n"
 LimaoSchool:
   Name: Shapeshift Academy
@@ -1857,7 +1857,7 @@ MeilingRain:
 KanakoWalk:
   Name: God's Crossing
 LongArm:
-  Description: "Deal {Damage} damage.\nIf there's more than {Value1} other card{Value1:plural\
+  Description: "Deal {Damage} damage.\nIf there's more than {Value1} card{Value1:plural\
     \ one='' other='s'} in the hand, gain {Mana}."
   Name: Exteeending Aaaarm
 SanaeMiracle:
@@ -1895,10 +1895,11 @@ SakuyaDetective:
     game.
 SakuyaUsage:
   FlavorText: Just stop time, then move everyone else downstairs.
-  Name: Sakuya Manuals
+  Name: Wrong Way to Use Sakuya
   Description: "Draw {Value1:plural one='% card' other='% cards'}.\n|When played for\
     \ the {Value2:ordinal one='%st' two='%nd' few='%rd' other='%th'} time|: Remove\
-    \ {SelfName} from combat. Add a |Circular Steps| on top of the draw pile."
+    \ {SelfName} from combat. Add a |Correct Way to Use Sakuya| on top of the draw\
+    \ pile."
   ExtraDescription1: "Draw {Value1:plural one='% card' other='% cards'}.\n|When played\
     \ for the {Value2:ordinal one='%st' two='%nd' few='%rd' other='%th'} time|: Remove\
     \ {SelfName} from combat. End the turn. Add a |Circular Steps| to the top of the\
@@ -1953,7 +1954,7 @@ AutoKnife:
   Description: "All |Throwing Knives| gain |Auto-Exile| until end of combat.\nAdd\
     \ {Value1} Throwing Kni{Value1:plural one='fe' other='ves'} to the hand."
 SakuyaUsage2:
-  Name: Circular Steps
+  Name: Correct Way to Use Sakuya
   Description: End the turn. Then, {PlayerName} takes an extra turn.
 Ice:
   Name: Glacier
@@ -2016,13 +2017,13 @@ ReimuHeavyAttack:
   FlavorText: '"Omae wa mou shindeiru!"'
 BulletStudy:
   Description: "Gain {Block} |Block|.\n|Overdrive| {Value2}: Gain {Shield} |Barrier|."
-  Name: Danmaku Study
+  Name: Danmaku Notes
 PatchouliLibrary:
   Name: Unmoving Great Library
-  Description: "Gain {Mana}.\nChoose 1 of {Value1} rare cards to add to the hand.\
+  Description: "Gain {Mana}.\nChoose 1 of {Value1} Rare cards to add to the hand.\
     \ It has |Exile| and |Ethereal|."
-  UpgradedDescription: "Gain {Mana}.\nChoose 1 of {Value1} rare cards or 1 of {Value2}\
-    \ uncommon cards to add to the hand. It has |Exile| and |Ethereal|."
+  UpgradedDescription: "Gain {Mana}.\nChoose 1 of {Value1} Rare cards or 1 of {Value2}\
+    \ Uncommon cards to add to the hand. It has |Exile| and |Ethereal|."
 XiangziEcho:
   Name: Mountain Echo
   Description: Choose {Value1} card{Value1:plural one='' other='s'} in your hand.
@@ -2050,8 +2051,8 @@ CirnoInForest:
   UpgradedDescription: Gain {Block} |Block|.
 ZeroK:
   Name: Absolute Zero
-  Description: "Increase the damage dealt when stacking |Cold| by {Value1} times.\n\
-    Apply |Cold| to each enemy."
+  Description: "Increase the damage dealt when stacking |Cold| by {Value1:plural one='%\
+    \ time' other='% times'}.\nApply |Cold| to each enemy."
 Blizzard:
   Name: Blizzard
   Description: "Deal {Damage} damage to each enemy.\nApply |Cold| to each enemy.\n\
@@ -2076,7 +2077,7 @@ CirnoFestival:
   Description: "Gain {Value1} |Graze|.\n{Value2} random card{Value2:plural one=''\
     \ other='s'} in the hand cost{Value2:plural one='s' other=''} 1 random mana less."
 DeepFreeze:
-  Name: Deep Freeze
+  Name: Icicle Dance
   Description: "Deal {Damage} damage to each enemy.\nApply |Cold| to each enemy. If\
     \ an enemy already has |Cold|, apply |Deep Freeze| to them instead."
 IceMatrix:
@@ -2141,10 +2142,7 @@ FairyTrick:
 YouxiangMoon:
   Name: Beauties of Nature
   Description: At the start of {PlayerName}'s turn, add a |Midsummer Flowers| to the
-    hand. It has |Ethereal|.
-  UpgradedDescription: "At the start of {PlayerName}'s turn, add a |Midsummer Flowers|\
-    \ to the hand. It has |Ethereal|.\nAdd a |Midsummer Flowers| to the hand. It has\
-    \ |Ethereal|."
+    hand.
 CirnoFire:
   Name: Flammable Ice
   Description: "Gain {Value1} |Firepower|.\nFor each enemy with |Cold|, increase {SelfName}'s\
@@ -2167,7 +2165,7 @@ FairyAllOut:
     \ of each summoned |Teammate| in the hand."
 PlayWithWaste:
   Name: Dumpster Diving
-  Description: "Choose 1 of {Value1} non-rare |Tool| cards to add to the hand.\nIt's\
+  Description: "Choose 1 of {Value1} non-Rare |Tool| cards to add to the hand.\nIt's\
     \ treated as a |Copy| and has |Limited【1】|."
 Xiguadao:
   Name: Watermelon Knife
@@ -2220,7 +2218,7 @@ SummerParty:
     \ |Unity|."
 FakeMoon:
   Name: False Moon
-  Description: "Choose a card in the hand. Add {Value1} |cop{Value1:plural one='y'\
+  Description: "Choose a card in the hand. Add {Value1} |Cop{Value1:plural one='y'\
     \ other='ies}| of it to the hand. {Value1:plural one='It' other='They'} |temporarily\
     \ cost{Value1:plural one='s' other=''}| {Mana} and {Value1:plural one='has' other='have'}\
     \ |Exile| and |Ethereal|.\nIf the target card is an |Ability| card or has |Exile|,\
@@ -2367,7 +2365,7 @@ RemiliaFate:
     Place random cards with total costs 1, 2, 3, 4 and 5 from the draw pile into the\
     \ hand."
 HuiyeAttack:
-  Name: Tree-Ocean of Hourai
+  Name: Hourai's Sea of Trees
   Description: "|For each mana of a different color spent|: Deal {Damage} damage to\
     \ each enemy.\nIf at least {Value2} mana was spent, return up to {Value1} card{Value1:plural\
     \ one='' other='s'} from the |Exile| pile to the hand."

@@ -35,17 +35,17 @@ title: Main
 <<lEnemyName Eirin>>
 "I'll help you as much as I can, {getPlayerShortName()}." #line:086791d
 <<varLine option1Source>>
-[Recall] From 3 random Uncommon cards, choose one to add to the deck. #line:05100b8
+[Recall] From 3 random Uncommon cards, choose one to add to the library. #line:05100b8
 <<varLine option2Source>>
-[Enlighten] Add a random Rare card to the deck. #line:097011d
+[Enlighten] Add a random Rare card to the library. #line:097011d
 <<varLine option3Source>>
 [Trade] Lose all money, gain a random Rare Exhibit. #line:02cfa2c
 <<varLine option4Source>>
 [Training] Choose 1 card to upgrade. #line:00b97f5
 <<varLine option5Source>>
-[Relieve] Choose a card from the deck to remove. #line:0b72af3
+[Relieve] Choose a card from the library to remove. #line:0b72af3
 <<varLine option6Source>>
-[Alter] Choose a card from the deck to transform. #line:067ea40
+[Alter] Choose a card from the library to transform. #line:067ea40
 <<rollBonus>>
 <<noWait>>
 <<lEnemyName Eirin>>
@@ -154,7 +154,7 @@ Remove a card from the library. #line:08f2af3
 title: Bonus6
 ---
 <<varLine transformMessage>>
-Choose a card from the deck to transform. #line:0690705
+Choose a card from the library to transform. #line:0690705
 <<transformDeckCard {escape($transformMessage)} {$transformCard}>>
 {getPlayerName()} feels the need to use some extraordinary ways to solve the problem tonight. #line:083db87
 <<jump TakePill>>

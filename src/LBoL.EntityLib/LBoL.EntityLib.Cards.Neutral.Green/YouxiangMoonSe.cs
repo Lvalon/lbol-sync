@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
@@ -20,18 +19,8 @@ public sealed class YouxiangMoonSe : StatusEffect
 	{
 		if (!Battle.BattleShouldEnd)
 		{
-			yield return TakeEffect();
+			NotifyActivating();
+			yield return new AddCardsToHandAction(Library.CreateCards<SummerFlower>(Level));
 		}
-	}
-
-	public BattleAction TakeEffect()
-	{
-		NotifyActivating();
-		List<SummerFlower> list = Library.CreateCards<SummerFlower>(Level).ToList();
-		foreach (SummerFlower item in list)
-		{
-			item.IsEthereal = true;
-		}
-		return new AddCardsToHandAction(list);
 	}
 }

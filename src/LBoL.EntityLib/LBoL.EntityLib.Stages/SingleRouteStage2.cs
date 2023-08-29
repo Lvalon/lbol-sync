@@ -13,17 +13,17 @@ public sealed class SingleRouteStage2 : Stage
 {
 	public SingleRouteStage2()
 	{
-		Level = 3;
-		EnemyPoolAct1 = new UniqueRandomPool<string>(fallback: true) { "11" };
-		EnemyPoolAct2 = new UniqueRandomPool<string>(fallback: true) { "14" };
-		EnemyPoolAct3 = new UniqueRandomPool<string>(fallback: true) { "17" };
-		EliteEnemyPool = new UniqueRandomPool<string>(fallback: true) { "Aya" };
-		BossPool = new RepeatableRandomPool<string> { "Junko" };
+		Level = 2;
+		EnemyPoolAct1 = new UniqueRandomPool<string>(fallback: true) { "21" };
+		EnemyPoolAct2 = new UniqueRandomPool<string>(fallback: true) { "24" };
+		EnemyPoolAct3 = new UniqueRandomPool<string>(fallback: true) { "27" };
+		EliteEnemyPool = new UniqueRandomPool<string>(fallback: true) { "Youmu" };
+		BossPool = new RepeatableRandomPool<string> { "Tianzi" };
 		FirstAdventurePool = new UniqueRandomPool<Type>
 		{
-			typeof(MiyoiBartender),
-			typeof(WatatsukiPurify),
-			typeof(DoremyPortal)
+			typeof(PatchouliPhilosophy),
+			typeof(JunkoColorless),
+			typeof(RemiliaMeet)
 		};
 	}
 

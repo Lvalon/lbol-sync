@@ -97,7 +97,7 @@ OverJingjie:
     |Cuesta temporalmente| {Mana}.
 SmallPanding:
   Name: Hitbox Pequeña
-  Description: "Obtén {Value1} de |Evasión|.\nObtén {Value2} de |Vulnerable|."
+  Description: "Gana {Value1} de |Evasión|.\nGana {Value2} de |Vulnerable|."
   FlavorText: '"¡Mientras no toques mi Hitbox, no eres la gran cosa!"'
   UpgradedDescription: Gana {Value1} de |Evasión|.
 Zhuizongfu:
@@ -242,8 +242,9 @@ YakongDianxue:
   FlavorText: ¡Es un ataque por la espalda!
   Name: Marca de Grieta Dimensional
 ReimuFreeAttack:
-  Description: "Obtén {Block} de |Bloqueo|.\n{Value1:plural one='La siguiente carta'\
-    \ other='Las siguientes % cartas'} de ataque jugada cuesta {Mana} para usarse."
+  Description: "Obtén {Block} de |Bloqueo|.\nLa{Value1:plural one=' siguiente carta'\
+    \ other='s siguientes % cartas'} de ataque jugada{Value1:plural one=' cuesta'\
+    \ other='s cuestan'} {Mana} para usarse."
   Name: Fantasía Fugaz
 MinengZhuru:
   Name: Inyección de Energía Mental
@@ -385,14 +386,15 @@ SakuyaBlockW:
   FlavorText: Sakuya se sintió un poco feliz cuando cortó los disparos que se aproximaban.
 SakuyaUsage:
   FlavorText: Solo detén el tiempo y luego tira lo demás por las escaleras.
-  Name: Manual de Sakuya
+  Name: Forma Incorrecta de Usar a Sakuya
   Description: "Roba {Value1:plural one='% carta' other='% cartas'}.\n|Cuando se juega\
     \ por {Value2:ordinal one='%ºra' other='%ºda'} vez|: Retira {SelfName} del combate.\
     \ Agrega |Escaleras Circulares| a la parte superior de la pila de robo."
   ExtraDescription1: "Roba {Value1:plural one='% carta' other='% cartas'}.\n|Cuando\
     \ se juega por {Value2:ordinal one='%ºra' other='%ºda'} vez|: Retira {SelfName}\
-    \ del combate. Finaliza el turno. Agrega |Escaleras Circulares| a la parte superior\
-    \ de la pila de robo.\n(Se ha jugado {PlayCount:plural one='% vez' other='% veces'})."
+    \ del combate. Finaliza el turno. Agrega |Forma Correcta de Usar a Sakuya| a la\
+    \ parte superior de la pila de robo.\n(Se ha jugado {PlayCount:plural one='% vez'\
+    \ other='% veces'})."
 CoolBreeze:
   Description: "Obtén {Block} de |Bloqueo|.\nSi algún enemigo tiene |Frío|, |Mejora|\
     \ {Value1} {Value1:plural one='carta aleatoria' other='cartas aleatorias'} en\
@@ -760,7 +762,7 @@ HuojianSaoba:
   Description: "Gana {Value1} de |Evasión|.\nGana {Value2} |Carga{Value2:plural one=''\
     \ other='s'}|."
 ShinningPotion:
-  Description: "Obtén {Block} de Bloqueo.\nAgrega una |Poción Inestable| a la pila\
+  Description: "Obtén {Block} de |Bloqueo|.\nAgrega una |Poción Inestable| a la pila\
     \ de robo.\n|Sobrecarga {Value2}|: Agrega 2 en su lugar."
   Name: Hongo Luminoso
 Yinhe:
@@ -821,7 +823,7 @@ ExilePotion:
   Description: Elige hasta {Value1} cartas de la mano. |Exílialo{Value1:plural one=''
     other='s'}| y agrega ese número de |Pociones Inestables| a la pila de descarte.
 OpenUniverse:
-  Description: "Retira una carta de la pila de robo del combate.\nAgrega 2 |copias|\
+  Description: "Retira una carta de la pila de robo del combate.\nAgrega 2 |Copias|\
     \ de ello a la mano que |costara temporalmente| {Mana} y tendrá |Exilio|."
   Name: Abriendo el Universo
   DetailText: No puede elegir |Copias| para este efecto.
@@ -1181,7 +1183,8 @@ SakuyaAttackX:
   Description: '|Por cada {Mana} gastado|: Inflige {Damage} de daño.'
 SakuyaGraze:
   Description: "Obtén {Shield} de |Barrera|.\nGana {Value1} de |Evasión|.\nCuando\
-    \ se baraja la pila de robo, se devuelve {SelfName} a la mano."
+    \ se baraja la pila de robo, se devuelve {SelfName} de la pila de descarte a la\
+    \ mano."
   Name: Evasión Accidental
 SakuyaFuneral:
   Name: Entierro Prematuro
@@ -1210,7 +1213,7 @@ SakuyaDio:
 TunnelEffect:
   Name: Túnel Cuántico
   Description: "Inflige {Damage} de daño a un enemigo aleatorio.\nGana {Mana}.\nCuando\
-    \ se baraja la pila de robo, devuelve {SelfName} a la mano."
+    \ se baraja la pila de robo, devuelve {SelfName} de la pila de descarte a la mano."
 SakuyaWeak:
   Name: Supresión del Tiempo
   Description: "Aplica {Value1} |Débil|.\nGana {Mana}."
@@ -1232,7 +1235,7 @@ BladePower:
     \ carta en la mano, sus efectos se duplican. (Esto se aplica hasta que sale de\
     \ la mano)"
 SakuyaUsage2:
-  Name: Escaleras Circulares
+  Name: Forma Correcta de Usar a Sakuya
   Description: Finaliza el turno. Luego, {PlayerName} toma un turno extra.
 NazrinBaota:
   FlavorText: "¡No uses grandes láseres en el túnel!\n-Kurodani Yamame"
@@ -1498,8 +1501,8 @@ RemiliaJizao:
   Name: Impaciencia
   Description: "Roba {Value1:plural one='% carta' other='% cartas'}.\nNo se pueden\
     \ robar más cartas en este turno."
-  FlavorText: "\"Si el próximo sorteo es la \"Joya Artificial\", ¡voy a armar un escandalo!\"\
-    \n- Diversión de un viernes por la noche."
+  FlavorText: "\"Si la próxima vez robo la \"Joya Artificial\", ¡Me volveré loca!\"\
+    \n- Magic de un viernes por la tarde"
 RemiliaBat:
   Name: Encarnación del Murciélago
   Description: "Gana {Value1} de |Poder Temporal|.\nGana {Value2} de |Evasión|."
@@ -1574,6 +1577,7 @@ MeihongAttack:
   Description: "Pierde {Value1} de vida.\nInflige {Damage} de daño {Value2} {Value2:plural\
     \ one='vez' other='veces'}."
   Name: Ascenso del Fénix
+  FlavorText: Convierte a Aya Shameimaru en Yakitori
 HuaBlock:
   Name: Posición de Batalla
   Description: "Obtén {Block} de |Bloqueo|.\nGana {Value1} de |Poder Temporal|."
@@ -1607,7 +1611,7 @@ TianziMana:
   Name: Vuelo Celestial
   Description: Gana {Mana}.
 MogongAttack:
-  Description: "Obten {Block} de |Bloqueo|.\nInflige {Damage} de daño.\n|Mientras\
+  Description: "Obtén {Block} de |Bloqueo|.\nInflige {Damage} de daño.\n|Mientras\
     \ esté en la mano|: Cada vez que se juega otra carta, aumenta el daño y |Bloqueo|\
     \ de {SelfName} para igualar el daño base y |Bloqueo| de esa carta."
   Name: Frente Haniwa
@@ -1719,7 +1723,7 @@ HekaHellRain:
   Name: Lluvia del Infierno
 FourFlan:
   Description: "Inflige {Damage} de daño {Value1:plural one='% vez' other='% veces'}.\n\
-    |Al comienzo del combate|: Agrega {Value2} |copias| de {SelfName} a la pila de\
+    |Al comienzo del combate|: Agrega {Value2} |Copias| de {SelfName} a la pila de\
     \ robo. |Cuestan temporalmente| {Mana} teniendo |Exilio| y |Etéreo|."
   ExtraDescription1: Inflige {Damage} de daño {Value1:plural one='% vez' other='%
     veces'}.
@@ -1934,10 +1938,7 @@ Tether:
 YouxiangMoon:
   Name: Belleza de la Naturaleza
   Description: Al comienzo de cada turno de {PlayerName}, agrega una |Flores de Verano|
-    a la mano. Tiene |Etéreo|.
-  UpgradedDescription: "Al comienzo de cada turno de {PlayerName}, agrega una |Flores\
-    \ de Verano| a la mano. Tiene |Etéreo|.\nAgrega una |Flores de Verano| a la mano.\
-    \ Tiene |Etéreo|."
+    a la mano.
 IceSaber:
   Name: Espada Forjada en Hielo
   Description: "Inflige {Damage} de daño {Value1} {Value1:plural one='vez' other='veces'}.\n\
@@ -1956,7 +1957,7 @@ ReimuHeavyAttack:
 BulletStudy:
   Description: "Obtén {Block} de |Bloqueo|.\n|Sobrecarga {Value2}| : Obtén {Shield}\
     \ de |Barrera|."
-  Name: Estudio del Danmaku
+  Name: Notas del Danmaku
 SplitPotion:
   Description: "Las |Pociones Inestables| infligen daño una vez más.\nAgrega {Value1}\
     \ {Value1:plural one='|Poción Inestable|' other='|Pociones Inestables|'} a la\
@@ -2076,7 +2077,7 @@ CirnoFestival:
   Description: "Gana {Value1} de |Evasión|.\n{Value2} carta{Value2:plural one=' aleatoria'\
     \ other='s aleatorias'} en la mano cuestan 1 maná aleatorio menos."
 DeepFreeze:
-  Name: Congelación Profunda
+  Name: Danza de Carámbanos
   Description: "Inflige {Damage} de daño a cada enemigo.\nAplica |Frío| a cada enemigo.\
     \ Si un enemigo ya tiene |Frío|, en su lugar aplica |Congelación Profunda| a ellos."
 FairyTeam:
@@ -2206,7 +2207,7 @@ FairyAllOut:
     \ convocadas en la mano activan su |f:Habilidad Pasiva|."
 FakeMoon:
   Name: Luna Falsa
-  Description: "Elige una carta en la mano. Agrega {Value1} |copia{Value1:plural one=''\
+  Description: "Elige una carta en la mano. Agrega {Value1} |Copia{Value1:plural one=''\
     \ other='s'}| de ella en la mano. |Cuesta{Value1:plural one='' other='n'} temporalmente|\
     \ {Mana} y {Value1:plural one='tiene' other='tienen'} |Exilio| y |Etéreo|.\nSi\
     \ el objetivo es una carta de |Habilidad| o tiene |Exilio|, se convierte en una\
@@ -2379,7 +2380,7 @@ TriggerAllPassive:
   Name: Activar todas las pasivas
   Description: (WIP) Desencadena todos los efectos pasivos de las Muñecas
 HuiyeAttack:
-  Name: Océano de Árboles Hourai
+  Name: Mar de Árboles de Hourai
   Description: "|Por cada maná gastado de un color diferente|: Inflige {Damage} de\
     \ daño a cada enemigo.\nSi se gastó al menos {Value2} de maná, devuelve hasta\
     \ {Value1} carta{Value1:plural one='' other='s'} de la pila del |Exilio| a la\

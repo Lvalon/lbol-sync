@@ -1874,6 +1874,13 @@ public class VnPanel : UiPanel
 		return false;
 	}
 
+	[RuntimeCommand("gainPower", "")]
+	[UsedImplicitly]
+	public void GainPower(int power)
+	{
+		GameRun.GainPower(power);
+	}
+
 	public void ResetComic()
 	{
 		SimpleSlot simpleSlot = _simpleSlots["bg"];

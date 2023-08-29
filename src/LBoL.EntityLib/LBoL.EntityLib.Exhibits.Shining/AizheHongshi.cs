@@ -18,8 +18,11 @@ public sealed class AizheHongshi : ShiningExhibit
 
 	private IEnumerable<BattleAction> OnPlayerTurnStarted(GameEventArgs args)
 	{
-		NotifyActivating();
-		yield return new ApplyStatusEffectAction<Firepower>(Owner, Value1);
-		yield return new AddCardsToDiscardAction(Library.CreateCards<Riguang>(Value2));
+		if (Battle.Player.TurnCounter == 1)
+		{
+			NotifyActivating();
+			yield return new ApplyStatusEffectAction<Firepower>(Owner, Value1);
+			yield return new AddCardsToDrawZoneAction(Library.CreateCards<Riguang>(Value2), DrawZoneTarget.Random);
+		}
 	}
 }

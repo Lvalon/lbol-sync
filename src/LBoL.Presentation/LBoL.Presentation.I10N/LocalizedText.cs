@@ -152,7 +152,7 @@ public class LocalizedText : MonoBehaviour
 		{
 			_textComponent.characterSpacing = _originSpacing;
 		}
-		if (currentLocale == Locale.Ja)
+		if (currentLocale == Locale.Ja || currentLocale == Locale.ZhHant)
 		{
 			UiManager.LocaleFontReplacePair[] localeFontReplaceTable = UiManager.Instance.localeFontReplaceTable;
 			foreach (UiManager.LocaleFontReplacePair localeFontReplacePair in localeFontReplaceTable)

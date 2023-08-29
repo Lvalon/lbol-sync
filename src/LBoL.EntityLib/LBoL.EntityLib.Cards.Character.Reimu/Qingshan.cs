@@ -13,14 +13,6 @@ namespace LBoL.EntityLib.Cards.Character.Reimu;
 [UsedImplicitly]
 public sealed class Qingshan : Card
 {
-	public override IEnumerable<BattleAction> OnExile(CardZone srcZone)
-	{
-		if (!Battle.BattleShouldEnd)
-		{
-			yield return new GainManaAction(Mana);
-		}
-	}
-
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return DefenseAction();

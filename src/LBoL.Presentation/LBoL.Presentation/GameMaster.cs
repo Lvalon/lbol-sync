@@ -3230,21 +3230,24 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 			storage.SetValue($"$opponent{num}", enemyUnit.Name);
 			storage.SetValue($"$name{num}", enemyUnit.GetName().ToString(colored: true));
 		}
+		int num2 = CurrentGameRun.RootRng.NextInt(1, opponents.Length);
+		storage.SetValue("$randomIndex", num2);
+		storage.SetValue("$randomName", opponents[num2 - 1].GetName().ToString(colored: true));
 		yield return UiManager.GetPanel<VnPanel>().RunDialog("SelectOpponent", storage, CurrentGameRun.DialogLibrary);
 		selectStation.Finish();
-		float? num2 = (storage.TryGetValue<float>("$selection", out var result) ? new float?(result) : ((float?)null));
-		if (!num2.HasValue)
+		float? num3 = (storage.TryGetValue<float>("$selection", out var result) ? new float?(result) : ((float?)null));
+		if (!num3.HasValue)
 		{
 			Debug.LogError("SelectOpponent ended without selection");
 			yield break;
 		}
-		int num3 = (int)num2.Value - 1;
-		if (num3 < 0 || num3 >= opponents.Length)
+		int num4 = (int)num3.Value - 1;
+		if (num4 < 0 || num4 >= opponents.Length)
 		{
-			Debug.LogError($"SelectOpponent ended with selection({num3}) out of range");
+			Debug.LogError($"SelectOpponent ended with selection({num4}) out of range");
 			yield break;
 		}
-		string id = opponents[num3].Config.Id;
+		string id = opponents[num4].Config.Id;
 		selectStation.Stage.SetBoss(id);
 		UiManager.GetPanel<MapPanel>().FinalWidget.SetBoss(id);
 	}

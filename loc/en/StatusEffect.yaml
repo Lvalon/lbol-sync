@@ -101,16 +101,16 @@ Vulnerable:
   Brief: '{OwnerName} takes {Value}% more damage from attacks.'
 LockedOn:
   Description: "{OwnerName} takes {Level} more damage from attacks.\nLose 1 |Lock\
-    \ On| at the start of each round."
+    \ On| at the start of each turn."
   Name: Lock On
   Brief: "{OwnerName} takes more damage from attacks.\nLose 1 |Lock On| at the start\
-    \ of each round."
+    \ of each turn."
 Graze:
   Description: "{OwnerName} takes 0 damage from the next {Level:plural one='attack'\
     \ other='% attacks'}.\nLose 1 |Graze| when attacked or when turn starts."
   Name: Graze
   Brief: "{OwnerName} takes 0 damage from attacks.\nLose 1 |Graze| when attacked or\
-    \ at the start of each round."
+    \ at the start of each turn."
 TurnStartDontLoseBlock:
   Description: "{OwnerName} does not lose |Block| at the start of the {Level:plural\
     \ one='next turn' other='next % turns'}."
@@ -146,7 +146,7 @@ ScarletDestiny:
     |d:({Count:plural one='% card left' other='% cards left'}.)|"
 QiannianShenqiSe:
   Name: Pyramid-Shaped Puzzle
-  Description: "{PlayerName} may only draw up to {Limit} cards each round.\n|d:({Count}\
+  Description: "{PlayerName} may only draw up to {Limit} cards each turn.\n|d:({Count}\
     \ card{Count:plural one='' other='s'} left.)|"
 HolyGrailSe:
   Name: Overdecorated Gold Cup
@@ -312,7 +312,7 @@ YonglinCardSe:
   Description: At the end of {PlayerName}'s turn, add {Level} |False Moon{Level:plural
     one='' other='s'}| to the draw pile.
 ShannvAbilitySe:
-  Name: Unknown Fever
+  Name: Unexplained Fever
   Description: At the end of {PlayerName}'s turn, apply {Level} |Poison| to each enemy.
   Brief: At the end of {PlayerName}'s turn, apply |Poison| to each enemy.
 BailianBlackSe:
@@ -473,7 +473,7 @@ Fengyin:
 TurnStartPurify:
   Name: Next Turn Purify
   Description: "At the start of {PlayerName}'s next turn, |Purify| {Level}.\nRemove\
-    \ this effect at the end of the round."
+    \ this effect at the end of the turn."
 LouguanJianSe:
   Description: 'After {OwnerName} deals attack damage, apply {Level} |Lock On| to
     the target.'
@@ -770,10 +770,10 @@ ReimuFreeAttackSe:
   Name: Fleeting Fantasy
   Brief: The next few attack cards played cost {Mana} to play.
 DizangLoveSe:
-  Description: Whenever a common card is played, {OwnerName} gains {Level} |Temporary
+  Description: Whenever a Common card is played, {OwnerName} gains {Level} |Temporary
     Firepower|.
   Name: Instant Bodhi
-  Brief: Whenever a common card is played, {OwnerName} gains |Temporary Firepower|.
+  Brief: Whenever a Common card is played, {OwnerName} gains |Temporary Firepower|.
 BlackPoisonSe:
   Description: Every time {PlayerName} deals unblocked damage to an enemy, apply {level}
     |Poison| to that enemy.
@@ -828,9 +828,8 @@ ColdUp:
 YouxiangMoonSe:
   Name: Beauties of Nature
   Description: At the start of {PlayerName}'s turn, add {Level} |Midsummer Flowers|
-    to the hand. {Level:plural one='It has' other='They have'} |Ethereal|.
+    to the hand.
   Brief: At the start of {PlayerName}'s turn, add |Midsummer Flowers| to the hand.
-    They have |Ethereal|.
 ForeverCoolSe:
   Name: The Ever Cool Season Fantasia
   Description: "Whenever a |Teammate|'s |a:Active Skill| or |u:Ultimate Skill| is\

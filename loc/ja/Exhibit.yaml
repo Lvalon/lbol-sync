@@ -118,17 +118,13 @@ Bingxiang:
   Description: '{PlayerName}は|脆弱化|に耐性を持つ。'
   FlavorText: 河童たちの好物を冷凍しておける箱。
 AizheHongshi:
-  Description: "{BaseMana}マナ基盤に加える。\nターン開始時、 |火力|{Value1}を得て、|日の照射|{Value2}枚を捨て札に加える。"
+  Description: "{BaseMana}マナ基盤に加える。\n戦闘開始時、|火力|{Value1}を得て、|日の照射|{Value2}枚を捨て札に加える。"
   Name: エイジャの赤石
   FlavorText: 氷の鱗を解かすのに使える。
 HouhuMen:
   Name: 後戸の扉
   Description: "マナ基盤に{BaseMana}を加える。\n取得時、最大{Value1}枚のカードをデッキから削除する。"
   FlavorText: ゴミ捨てを簡単にするために、ランダムな位置に通じるドア。
-BaochunRenou:
-  Name: 春告げ人形
-  Description: "マナ基盤に{BaseMana}を加える。\nスペルカードを使用した時、{PlayerName}のライフを{Value1}回復する。"
-  FlavorText: 春ですよー！
 Wanbaochui:
   Name: 打ち出の小槌
   Description: "マナ基盤に{BaseMana}を加える。\n|基本|カードをプレイする時に使用した{Mana}1点ごとにそのカードの効果が100%増加する。（<sprite=\"\
@@ -169,7 +165,7 @@ QipaiYouhua:
   Name: 人目を引く油絵
 TaiguGouyu:
   Name: 太古の勾玉
-  Description: "マナ基盤に{BaseMana}を加える。\n取得時、{PlayerName}の最大ライフを{Value1}増加させる。"
+  Description: "マナ基盤に{BaseMana}を加える。\n{Value1}つ以上のマナを払ってカードを使用したの場合、次のターンの開始時{Mana}を得る。"
   FlavorText: フックの数が多いほど、ライフの最大値は高くなる。
 KongbaiKapai:
   Name: 空白のカード
@@ -190,8 +186,7 @@ LouguanJian:
   FlavorText: 「一刀両断！」
 FengshouGuolan:
   Name: 果物盛り合わせ
-  Description: "マナ基盤に{BaseMana}を加える。\nデッキにカードを加える度、{PlayerName}は<sprite=\"Point\"\
-    \ name=\"Power\">{Value1}を得る。"
+  Description: "マナ基盤に{BaseMana}を加える。\n最大ライフを{Value1}増加させる。\nデッキにカードを加える度、最大ライフを{Value2}増加させる。"
   FlavorText: 秋ですよー！
 Yuerang:
   Name: 月の土
@@ -543,7 +538,7 @@ WaijieYanjing:
   Name: 外の世界のハイテクメガネ
 CirnoG:
   FlavorText: ピンチはチャンス。
-  Description: "マナ基盤に{BaseMana}を加え、|チルノ|専用のカードが出現するようになる。\n戦闘開始時、|真夏の花|を{Value1}枚手札に加える。"
+  Description: "マナ基盤に{BaseMana}を加え、|チルノ|専用のカードが出現するようになる。\n|パートナー|を召喚する度、|真夏の花|を{Value1}枚手札に加える。"
   Name: 緑豊かな枝
 Shanbibu:
   Description: '{PlayerName}の2ターン目の開始時、|グレイズ|{Value1}を得る。'
@@ -581,3 +576,7 @@ WeifengHuban:
 JuanzengZhengming:
   Name: 寄付の証明
   Description: "スペルカードの最大チャージ回数が{Value1}增加する。\nこの展示品は失われない。"
+HuashanBaiyaosheng:
+  Name: 華扇の百薬枡
+  Description: "マナ基盤に{BaseMana}を加える。\n1ターン目の開始時、{Mana}を得る。\n2ターン目の開始時、ライフを{Value1}回復する。\n\
+    3ターン目の開始時、|臨時火力|{Value2}を得る。"

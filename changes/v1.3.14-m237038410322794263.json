@@ -1,0 +1,2550 @@
+{
+  "version": "1.3.14",
+  "build": "",
+  "previous": "v1.3.13-m7471628315628040367",
+  "entities": {
+    "Achievement": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "TrueReimu": {
+          "loc.fr.Name": [
+            "Experte en Résolution d'Anomalies",
+            "Experte en Résolution d'Incident"
+          ]
+        },
+        "NormalSakuya": {
+          "loc.fr.Name": [
+            "Parfaite Femme de Chambre Élégante",
+            "Parfaite Servante Élégante"
+          ]
+        },
+        "LowCardsGameRun": {
+          "loc.en.Description": [
+            "Beat the game with no more than 8 cards in the deck.",
+            "Beat the game with no more than 8 cards in the library."
+          ],
+          "loc.es.Description": [
+            "Completa una partida con no más de 8 cartas en el mazo.",
+            "Completa una partida con no más de 8 cartas en la biblioteca."
+          ]
+        }
+      }
+    },
+    "BluePoint": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Librarian1": {
+          "loc.zh-Hans.Description": [
+            "牌组数量超过 30",
+            "牌库数量超过 30"
+          ],
+          "loc.zh-Hant.Description": [
+            "牌組數量超過 30",
+            "牌庫數量超過 30"
+          ]
+        },
+        "Librarian2": {
+          "loc.zh-Hans.Description": [
+            "牌组数量超过 40",
+            "牌库数量超过 40"
+          ],
+          "loc.zh-Hant.Description": [
+            "牌組數量超過 40",
+            "牌庫數量超過 40"
+          ]
+        },
+        "Misfortune": {
+          "loc.zh-Hans.Description": [
+            "牌组中包含 3 张以上的厄运牌",
+            "牌库中包含 3 张以上的厄运牌"
+          ],
+          "loc.zh-Hant.Description": [
+            "牌組中包含 3 張以上的厄運牌",
+            "牌庫中包含 3 張以上的厄運牌"
+          ]
+        },
+        "Universe": {
+          "loc.zh-Hans.Description": [
+            "卡组中没有两张相同的卡牌",
+            "牌库中没有两张相同的卡牌"
+          ]
+        }
+      }
+    },
+    "Card": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "DoubleJiejie": {
+          "loc.ru.FlavorText": [
+            "Мир бесконечных отражений можно создать всего двумя зеркалами.",
+            "Мир бесконечных отражений можно узреть с помощью всего двух зеркал."
+          ]
+        },
+        "SmallPanding": {
+          "loc.es.Description": [
+            "Obtén {Value1} de |Evasión|.\nObtén {Value2} de |Vulnerable|.",
+            "Gana {Value1} de |Evasión|.\nGana {Value2} de |Vulnerable|."
+          ]
+        },
+        "ReimuFreeAttack": {
+          "loc.en.Description": [
+            "Gain {Block} |Block|.\nThe next {Value1} attack card{Value1:plural one='' other='s'} played cost {Mana} to play.",
+            "Gain {Block} |Block|.\nThe next {Value1} attack card{Value1:plural one='' other='s'} played cost{Value1:plural one='s' other=''} {Mana} to play."
+          ],
+          "loc.es.Description": [
+            "Obtén {Block} de |Bloqueo|.\n{Value1:plural one='La siguiente carta' other='Las siguientes % cartas'} de ataque jugada cuesta {Mana} para usarse.",
+            "Obtén {Block} de |Bloqueo|.\nLa{Value1:plural one=' siguiente carta' other='s siguientes % cartas'} de ataque jugada{Value1:plural one=' cuesta' other='s cuestan'} {Mana} para usarse."
+          ]
+        },
+        "OutInGap": {
+          "loc.ko.Description": [
+            "|p:완전 무작위| 카드 {Value1}장 중 하나를 얻습니다. 해당 카드는 {Mana}의 |일시 코스트|를 가지며, |소멸|과 |휘발성|을 가집니다.\n|e:대상 카드군|은 마나, 색상 및 소유자 제한에서 자유롭습니다.",
+            "|p:완전 무작위| 카드 {Value1}장 중 하나를 얻습니다. 해당 카드는 {Mana}의 |일시 코스트|를 가지며, |소멸|과 |휘발성|을 가집니다."
+          ],
+          "loc.ko.DetailText": [
+            null,
+            "|e:대상 카드군|은 마나, 색상 및 소유자 제한에서 자유롭습니다.\n자기 자신을 대상으로 할 수 없습니다."
+          ]
+        },
+        "SatelliteIllusion": {
+          "loc.ru.Description": [
+            "Наносит {Damage} урона.\nДобавляет {Value1:plural one='% |Астрологию|' other='% |Астрологии|'} в руку.",
+            "Наносит {Damage} урона.\nДобавляет {Value1:plural one='% |«Астрологию»|' other='% |«Астрологии»|'} в руку."
+          ]
+        },
+        "DropBook": {
+          "loc.ru.Description": [
+            "Даёт {Block} |Защиты|.\nДобавляет {Value1:plural one='% |Астрологию|' other='% |Астрологии|'} в руку.",
+            "Даёт {Block} |Защиты|.\nДобавляет {Value1:plural one='% |«Астрологию»|' other='% |«Астрологии»|'} в руку."
+          ]
+        },
+        "BulletStudy": {
+          "loc.en.Name": [
+            "Danmaku Study",
+            "Danmaku Notes"
+          ],
+          "loc.es.Name": [
+            "Estudio del Danmaku",
+            "Notas del Danmaku"
+          ],
+          "loc.ru.FlavorText": [
+            "Изучая данмаку противника и записывая знания о них, Мариса в юном возрасте опубликовала ряд книг.",
+            "Изучая данмаку противника и записывая знания о них, Мариса ещё в юном возрасте опубликовала ряд книг."
+          ]
+        },
+        "JinjiBlock": {
+          "loc.ru.FlavorText": [
+            "\"Ого, чуть не попалась, а теперь мой черёд!\"",
+            "\"Ого, еле увернулась, а теперь мой черёд!\""
+          ]
+        },
+        "MarisaSteal": {
+          "loc.ko.FlavorText": [
+            null,
+            "\"이거 좀 좋아보이는데, 내가 쓴다?\""
+          ]
+        },
+        "ShinningPotion": {
+          "loc.en.Description": [
+            "Gain {Block} Block.\nAdd an |Unstable Potion| to the draw pile.\n|Overdrive {Value2}|: Add 2 instead.",
+            "Gain {Block} |Block|.\nAdd an |Unstable Potion| to the draw pile.\n|Overdrive {Value2}|: Add 2 instead."
+          ],
+          "loc.es.Description": [
+            "Obtén {Block} de Bloqueo.\nAgrega una |Poción Inestable| a la pila de robo.\n|Sobrecarga {Value2}|: Agrega 2 en su lugar.",
+            "Obtén {Block} de |Bloqueo|.\nAgrega una |Poción Inestable| a la pila de robo.\n|Sobrecarga {Value2}|: Agrega 2 en su lugar."
+          ]
+        },
+        "LearnAstrology": {
+          "loc.ru.Description": [
+            "В начале хода {PlayerName:g}, если в руке нет |Астрологии|, добавляет |Астрологию| в руку.",
+            "В начале хода {PlayerName:g}, если в руке нет |«Астрологии»|, добавляет |«Астрологию»| в руку."
+          ]
+        },
+        "OpenUniverse": {
+          "loc.en.Description": [
+            "Remove a card in the draw pile from combat.\nAdd 2 |copies| of it to the hand that |temporarily cost| {Mana} and have |Exile|.",
+            "Remove a card in the draw pile from combat.\nAdd 2 |Copies| of it to the hand that |temporarily cost| {Mana} and have |Exile|."
+          ],
+          "loc.es.Description": [
+            "Retira una carta de la pila de robo del combate.\nAgrega 2 |copias| de ello a la mano que |costara temporalmente| {Mana} y tendrá |Exilio|.",
+            "Retira una carta de la pila de robo del combate.\nAgrega 2 |Copias| de ello a la mano que |costara temporalmente| {Mana} y tendrá |Exilio|."
+          ],
+          "loc.ko.Description": [
+            "뽑을 카드 더미에서 카드를 한 장 골라 이번 전투에서 제외합니다.\n그 카드의 |일시적으로| 코스트가 {Mana}이고 |소멸|이 달린 |복사본| 2장을 만들어 손으로 가져옵니다.\n|복사본|은 목표로 지정할 수 없습니다.",
+            "뽑을 카드 더미에서 카드를 한 장 골라 이번 전투에서 제외합니다.\n그 카드의 |일시적으로| 코스트가 {Mana}이고 |소멸|이 달린 |복사본| 2장을 만들어 손으로 가져옵니다."
+          ],
+          "loc.ko.DetailText": [
+            null,
+            "|복사본|을 대상으로 할 수 없습니다."
+          ]
+        },
+        "StarlightTaifengSummoner": {
+          "loc.ru.Description": [
+            "Добавляет |Звёздный Тайфун| в стопку добора.\n|За каждую затраченную ёю| {Mana}: Добавленная карта наносит урон один дополнительный раз.\n|За каждую затраченную этой картой| <sprite=\"ManaSprite\" name=\"R\">: Увеличивает урон добавленной карты на {Value1}.",
+            "Добавляет |«Звёздный Тайфун»| в стопку добора.\n|За каждую затраченную ёю| {Mana}: Добавленная карта наносит урон один дополнительный раз.\n|За каждую затраченную этой картой| <sprite=\"ManaSprite\" name=\"R\">: Увеличивает урон добавленной карты на {Value1}."
+          ],
+          "loc.ru.UpgradedDescription": [
+            "Добавляет |Звёздный Тайфун+| в стопку добора.\n|За каждую затраченную ёю| {Mana}: Добавленная карта наносит урон один дополнительный раз.\n|За каждую затраченную этой картой| <sprite=\"ManaSprite\" name=\"R\">: Увеличивает урон добавленной карты на {Value1}.",
+            "Добавляет |«Звёздный Тайфун+»| в стопку добора.\n|За каждую затраченную ёю| {Mana}: Добавленная карта наносит урон один дополнительный раз.\n|За каждую затраченную этой картой| <sprite=\"ManaSprite\" name=\"R\">: Увеличивает урон добавленной карты на {Value1}."
+          ]
+        },
+        "BlazingStar": {
+          "loc.ru.ExtraDescription1": [
+            "Даёт {Block} |Защиты|. |Оставить Защиту|.\nЗакончите текущий ход и сделайте |Доп. ход|. \n|d:Ограничение Времени {Mana}.|",
+            "Даёт {Block} |Защиты|. |Оставить защиту|.\nЗакончите текущий ход и сделайте |Доп. ход|. \n|d:Ограничение Времени {Mana}.|"
+          ]
+        },
+        "KnifeBounce": {
+          "loc.ru.Description": [
+            "Наносит {Damage} урона.\nДобавляет {Value1:plural one='% |Метательный нож|' other='% |Метательных ножа|'} в руку.",
+            "Наносит {Damage} урона.\nДобавляет {Value1:plural one='% |«Метательный нож»|' other='% |«Метательных ножа»|'} в руку."
+          ]
+        },
+        "Knife": {
+          "loc.ru.Name": [
+            "Метательный нож",
+            "«Метательный нож»"
+          ]
+        },
+        "SakuyaSnow": {
+          "loc.ru.Description": [
+            "Даёт {Block} |Защиты|.\nДобавляет {Value1:plural one='% |Метательный нож|' other='% |Метательных ножа|'} в руку.",
+            "Даёт {Block} |Защиты|.\nДобавляет {Value1:plural one='% |«Метательный нож»|' other='% |«Метательных ножа»|'} в руку."
+          ]
+        },
+        "CoolMaid": {
+          "loc.ru.Description": [
+            "Добавляет {Value1:plural one='% |«Метательный нож»|' other='% |«Метательных ножа»|'} в руку.\nДобавляет {Mana}.",
+            "Добавляет {Value1:plural one='% |««Метательный нож»»|' other='% |««Метательных ножа»»|'} в руку.\nДобавляет {Mana}."
+          ]
+        },
+        "SakuyaTwiceAttack": {
+          "loc.ru.Description": [
+            "Наносит {Damage} урона всем врагам {Value1:plural one='% раз' other='% раза'}.\nДобавляет {Value2:plural one='% |Метательный нож|' other='% |Метательных ножа|'} в стопку сброса.",
+            "Наносит {Damage} урона всем врагам {Value1:plural one='% раз' other='% раза'}.\nДобавляет {Value2:plural one='% |«Метательный нож»|' other='% |«Метательных ножа»|'} в стопку сброса."
+          ]
+        },
+        "TimeAuraAttack": {
+          "loc.zh-Hant.Description": [
+            "造成 {Damage} 點傷害。\n獲得 {Value1} 層|時域沖擊|。",
+            "造成 {Damage} 點傷害。\n獲得 {Value1} 層|時域衝擊|。"
+          ]
+        },
+        "SakuyaTea": {
+          "loc.ru.ExtraDescription1": [
+            "Возьмите {Value1:plural one='% карту' other='% карты'}.\n|d: Дебют|: Восполняет {Value2} здоровья. Снижает стоимость этой карты на {Mana}.",
+            "Возьмите {Value1:plural one='% карту' other='% карты'}.\n|d: Дебют: Восполняет {Value2} здоровья. Снижает стоимость этой карты на {Mana}.|"
+          ]
+        },
+        "AttackMagic": {
+          "loc.ru.Description": [
+            "Наносит {Damage} урона.\nВозьмите {Value1:plural one='% карту' other='% карты'}.\nДобавляет {Value2:plural one='% |Метательный нож|' other='% |Метательных ножа|'} в руку.",
+            "Наносит {Damage} урона.\nВозьмите {Value1:plural one='% карту' other='% карты'}.\nДобавляет {Value2:plural one='% |«Метательный нож»|' other='% |«Метательных ножа»|'} в руку."
+          ]
+        },
+        "CleanRoom": {
+          "loc.ru.Description": [
+            "Сбросьте карту.\nВозьмите {Value1:plural one='% карту' other='% карты'}.\n|Улучшите| {Value1:plural one='% случайную карту' other='% случайные карты'} в руке до конца битвы. Если этой картой был сброшен |Метательный нож|, |Улучшите| все карты в руке.",
+            "Сбросьте карту.\nВозьмите {Value1:plural one='% карту' other='% карты'}.\n|Улучшите| {Value1:plural one='% случайную карту' other='% случайные карты'} в руке до конца битвы. Если этой картой был сброшен |«Метательный нож»|, |Улучшите| все карты в руке."
+          ]
+        },
+        "ExileMagic": {
+          "loc.ru.Description": [
+            "|Изгоните| до {Value1} карт из руки. Добавьте столько же |Метательных ножей| в руку.",
+            "|Изгоните| до {Value1} карт из руки. Добавьте столько же |«Метательных ножей»| в руку."
+          ]
+        },
+        "SilverJump": {
+          "loc.ru.Description": [
+            "Накладывает {Value1} |Уязвимости|.\nДобавляет {Value2:plural one='% |Метательный нож|' other='% |Метательных ножа|'} в стопки добора и сброса.",
+            "Накладывает {Value1} |Уязвимости|.\nДобавляет {Value2:plural one='% |«Метательный нож»|' other='% |«Метательных ножа»|'} в стопки добора и сброса."
+          ]
+        },
+        "GainKnife": {
+          "loc.ru.Description": [
+            "В начале хода {PlayerName:g} добавляет {Value1:plural one='% |Метательный нож|' other='% |Метательных ножа|'} в руку.",
+            "В начале хода {PlayerName:g} добавляет {Value1:plural one='% |«Метательный нож»|' other='% |«Метательных ножа»|'} в руку."
+          ],
+          "loc.ru.UpgradedDescription": [
+            "В начале хода {PlayerName:g} добавляет |Метательный нож| в руку.\nДобавляет {Value2} |Метательных ножа| в руку.",
+            "В начале хода {PlayerName:g} добавляет |«Метательный нож»| в руку.\nДобавляет {Value2} |«Метательных ножа»| в руку."
+          ]
+        },
+        "MihuanJack": {
+          "loc.zh-Hant.Description": [
+            "回合開始時，獲得 {Value1} 層|時域沖擊|。",
+            "回合開始時，獲得 {Value1} 層|時域衝擊|。"
+          ]
+        },
+        "SakuyaGraze": {
+          "loc.en.Description": [
+            "Gain {Shield} |Barrier|.\nGain {Value1} |Graze|.\nWhen the draw pile is shuffled, return {SelfName} to the hand.",
+            "Gain {Shield} |Barrier|.\nGain {Value1} |Graze|.\nWhen the draw pile is shuffled, return {SelfName} from the discard pile to the hand."
+          ],
+          "loc.es.Description": [
+            "Obtén {Shield} de |Barrera|.\nGana {Value1} de |Evasión|.\nCuando se baraja la pila de robo, se devuelve {SelfName} a la mano.",
+            "Obtén {Shield} de |Barrera|.\nGana {Value1} de |Evasión|.\nCuando se baraja la pila de robo, se devuelve {SelfName} de la pila de descarte a la mano."
+          ]
+        },
+        "DangerousMagician": {
+          "loc.ru.Description": [
+            "Даёт {Value1} |Всплеска времени|, когда использован |Метательный нож|.\nДобавляет {Value2:plural one='% |Метательный нож|' other='% |Метательных ножа|'} в стопку добора.",
+            "Даёт {Value1} |Всплеска времени|, когда использован |«Метательный нож»|.\nДобавляет {Value2:plural one='% |«Метательный нож»|' other='% |«Метательных ножа»|'} в стопку добора."
+          ],
+          "loc.zh-Hant.Description": [
+            "每當一張|飛刀|生效時，{PlayerName}獲得 {Value1} 層|時域沖擊|。\n將 {Value2} 張|飛刀|洗入抽牌堆。",
+            "每當一張|飛刀|生效時，{PlayerName}獲得 {Value1} 層|時域衝擊|。\n將 {Value2} 張|飛刀|洗入抽牌堆。"
+          ]
+        },
+        "LunaDial": {
+          "loc.ru.Description": [
+            "Закончите текущий ход и сделайте |Доп. ход|.\n|Когда берётся в руку:| Стоимость этой карты уменьшается на {Mana}.",
+            "Закончите текущий ход и сделайте |Доп. ход|.\n|Когда берётся в руку|: Стоимость этой карты уменьшается на {Mana}."
+          ]
+        },
+        "DropToKnife": {
+          "loc.ru.Description": [
+            "Сбросьте {Value1} карты с руки. \nДобавьте |Метательный нож| в руку за каждую сброшенную таким способом карту.",
+            "Сбросьте {Value1} карты с руки. \nДобавьте |«Метательный нож»| в руку за каждую сброшенную таким способом карту."
+          ]
+        },
+        "FakeTimeline": {
+          "loc.zh-Hant.Description": [
+            "獲得 {Block} 點|格擋|。\n對所有敵人造成 {Damage} 點傷害。\n獲得 {Value1} 層|時域沖擊|。",
+            "獲得 {Block} 點|格擋|。\n對所有敵人造成 {Damage} 點傷害。\n獲得 {Value1} 層|時域衝擊|。"
+          ]
+        },
+        "KnifeAim": {
+          "loc.ru.Name": [
+            "Сдувающийся мир",
+            "Сжимающийся мир"
+          ]
+        },
+        "KnifeHell": {
+          "loc.ru.Description": [
+            "Добавляет |{Value1:plural one='% Метательный нож' other='% Метательных ножа'}| в руку.\nУлучшает все |«Метательные ножи»| в руке, стопке добора и стопке сброса до конца битвы.",
+            "Добавляет |{Value1:plural one='% «Метательный нож»' other='% «Метательных ножа»'}| в руку.\nУлучшает все |«Метательные ножи»| в руке, стопке добора и стопке сброса до конца битвы."
+          ]
+        },
+        "BackOfKnife": {
+          "Illustrator": [
+            "酒醉的蝴蝶",
+            "二阶堂"
+          ],
+          "SubIllustrator": [
+            [],
+            [
+              "酒醉的蝴蝶"
+            ]
+          ],
+          "loc.ru.Description": [
+            "Добавляет |Острую поездку| в руку.\nУдалите все |изгнанные «метательные ножи»| из боя. Урон этой карты увеличивается на {Value1} за каждую карту удалённую таким способом.\n(Урон этой карты увеличен на {IncreasedDamage})",
+            "Добавляет |«Острую поездку»| в руку.\nУдалите все |Изгнанные «Метательные ножи»| из боя. Урон этой карты увеличивается на {Value1} за каждую карту удалённую таким способом.\n(Урон этой карты увеличен на {IncreasedDamage}.)"
+          ],
+          "loc.ru.NonbattleDescription": [
+            "Добавляет |Острую поездку| в руку.\nУдалите все |изгнанные «метательные ножи»| из боя. Урон этой карты увеличивается на {Value1} за каждую карту удалённую таким способом.",
+            "Добавляет |«Острую поездку»| в руку.\nУдалите все |Изгнанные «Метательные ножи»| из боя. Урон этой карты увеличивается на {Value1} за каждую карту удалённую таким способом."
+          ]
+        },
+        "GroupOfKnife": {
+          "Illustrator": [
+            "酒醉的蝴蝶",
+            "二阶堂"
+          ],
+          "SubIllustrator": [
+            [],
+            [
+              "酒醉的蝴蝶"
+            ]
+          ]
+        },
+        "TimeLord": {
+          "loc.zh-Hant.Description": [
+            "獲得 {Value1} 層|時域沖擊|。",
+            "獲得 {Value1} 層|時域衝擊|。"
+          ]
+        },
+        "TimeWalk": {
+          "loc.ru.Description": [
+            "Закончите текущий ход и сделайте |Доп. ход|.\n|Прогулка во времени| теряет все свои эффекты до конца битвы.",
+            "Закончите текущий ход и сделайте |Доп. ход|.\n|«Прогулки во времени»| теряют все свои эффекты до конца битвы."
+          ],
+          "loc.ru.ExtraDescription1": [
+            "Закончите текущий ход и сделайте |Доп. ход|.\n|Прогулка во времени| теряет все свои эффекты до конца битвы.",
+            "Закончите текущий ход и сделайте |Доп. ход|.\n|«Прогулки во времени»| теряют все свои эффекты до конца битвы."
+          ],
+          "loc.ru.FlavorText": [
+            null,
+            "Трюк одноразовый, но эффективный."
+          ]
+        },
+        "SpecialClock": {
+          "loc.ru.FlavorText": [
+            null,
+            "За долю секунды в комнате стало прибрано и чисто."
+          ]
+        },
+        "SakuyaDio": {
+          "loc.ru.Description": [
+            "|«Метательные ножи»| накладывают {Value1} |Захвата| при разыгрывании.\nЗакончите текущий ход и сделайте |Доп. ход|.\nПропустите фазу взятия карт в этом доп. ходу и вместо этого добавьте в руку {Value2} |Метательных ножа|.",
+            "|«Метательные ножи»| накладывают {Value1} |Захвата| при разыгрывании.\nЗакончите текущий ход и сделайте |Доп. ход|.\nПропустите фазу взятия карт в этом доп. ходу и вместо этого добавьте в руку {Value2} |«Метательных ножа»|."
+          ],
+          "loc.ru.FlavorText": [
+            null,
+            "«Ой? Ты приближаешься ко мне?»"
+          ]
+        },
+        "BackToFuture": {
+          "loc.ru.FlavorText": [
+            null,
+            "Дороги? Там, куда мы отправляемся, дороги нам не понадобятся."
+          ]
+        },
+        "TunnelEffect": {
+          "loc.en.Description": [
+            "Deal {Damage} damage to a random enemy.\nGain {Mana}.\nWhen the draw pile is shuffled, return {SelfName} to the hand.",
+            "Deal {Damage} damage to a random enemy.\nGain {Mana}.\nWhen the draw pile is shuffled, return {SelfName} from the discard pile to the hand."
+          ],
+          "loc.es.Description": [
+            "Inflige {Damage} de daño a un enemigo aleatorio.\nGana {Mana}.\nCuando se baraja la pila de robo, devuelve {SelfName} a la mano.",
+            "Inflige {Damage} de daño a un enemigo aleatorio.\nGana {Mana}.\nCuando se baraja la pila de robo, devuelve {SelfName} de la pila de descarte a la mano."
+          ]
+        },
+        "SakuyaKiller": {
+          "loc.ru.Description": [
+            "В конце хода {PlayerName:g} добавляет |{Value1:plural one='% Метательный нож' other='% Метательные ножи'}| в стопку добора.\nЭто также происходит при поражении врага.",
+            "В конце хода {PlayerName:g} добавляет |{Value1:plural one='% «Метательный нож»' other='% Метательные ножи'}| в стопку добора.\nЭто также происходит при поражении врага."
+          ]
+        },
+        "BrokenTimeline": {
+          "loc.ru.Description": [
+            null,
+            "Закончите текущий ход и сделайте |Доп. ход|. На этом |Доп. ходу| {PlayerName} не получит ману из своей базовой маны."
+          ],
+          "loc.ru.FlavorText": [
+            null,
+            "С этой временной линией мне не справится, ладно, следующая игра."
+          ],
+          "loc.ru.Name": [
+            null,
+            "Разбитая временная линия"
+          ]
+        },
+        "AutoKnife": {
+          "loc.ru.FlavorText": [
+            null,
+            "Пускай летят сами."
+          ]
+        },
+        "SakuyaDetective": {
+          "loc.ru.FlavorText": [
+            null,
+            "Может вы уже забыли, но тут вообще-то ведётся расследование."
+          ],
+          "loc.ru.Name": [
+            null,
+            "Бюллетень по всем пунктам"
+          ]
+        },
+        "SakuyaSpeedup": {
+          "loc.ru.Description": [
+            "Удваивает текущий |Всплеск Времени|.",
+            "Удваивает текущий |Всплеск времени|."
+          ],
+          "loc.ru.FlavorText": [
+            null,
+            "Я позади тебя."
+          ],
+          "loc.zh-Hant.Description": [
+            "將|時域沖擊|的層數翻倍。",
+            "將|時域衝擊|的層數翻倍。"
+          ]
+        },
+        "SakuyaUsage": {
+          "loc.en.Description": [
+            "Draw {Value1:plural one='% card' other='% cards'}.\n|When played for the {Value2:ordinal one='%st' two='%nd' few='%rd' other='%th'} time|: Remove {SelfName} from combat. Add a |Circular Steps| on top of the draw pile.",
+            "Draw {Value1:plural one='% card' other='% cards'}.\n|When played for the {Value2:ordinal one='%st' two='%nd' few='%rd' other='%th'} time|: Remove {SelfName} from combat. Add a |Correct Way to Use Sakuya| on top of the draw pile."
+          ],
+          "loc.en.Name": [
+            "Sakuya Manuals",
+            "Wrong Way to Use Sakuya"
+          ],
+          "loc.es.ExtraDescription1": [
+            "Roba {Value1:plural one='% carta' other='% cartas'}.\n|Cuando se juega por {Value2:ordinal one='%ºra' other='%ºda'} vez|: Retira {SelfName} del combate. Finaliza el turno. Agrega |Escaleras Circulares| a la parte superior de la pila de robo.\n(Se ha jugado {PlayCount:plural one='% vez' other='% veces'}).",
+            "Roba {Value1:plural one='% carta' other='% cartas'}.\n|Cuando se juega por {Value2:ordinal one='%ºra' other='%ºda'} vez|: Retira {SelfName} del combate. Finaliza el turno. Agrega |Forma Correcta de Usar a Sakuya| a la parte superior de la pila de robo.\n(Se ha jugado {PlayCount:plural one='% vez' other='% veces'})."
+          ],
+          "loc.es.Name": [
+            "Manual de Sakuya",
+            "Forma Incorrecta de Usar a Sakuya"
+          ],
+          "loc.fr.Description": [
+            "Piochez {Value1} carte{Value1:plural one='' other='s'}.\n|Quand elle est jouée pour la {Value2:plural one='%ère' other='%ème'} fois| : Retirez cette carte du combat. Terminez le tour. Ajoutez une carte |Marches circulaires| au sommet de la pioche.",
+            "Piochez {Value1} carte{Value1:plural one='' other='s'}.\n|Quand elle est jouée pour la {Value2:plural one='%ère' other='%ème'} fois| : Retirez cette carte du combat. Terminez le tour. Ajoutez une carte |Usage Correct de Sakuya| au sommet de la pioche."
+          ],
+          "loc.fr.ExtraDescription1": [
+            "Piochez {Value1} carte{Value1:plural one='' other='s'}.\n|Quand elle est jouée pour la {Value2:ordinal one='%ère' other='%ème'} fois| : Retirez cette carte du combat. Terminez le tour. Ajoutez une carte |Marches circulaires| au sommet de la pioche.\n(A été joué {PlayCount} fois.)",
+            "Piochez {Value1} carte{Value1:plural one='' other='s'}.\n|Quand elle est jouée pour la {Value2:ordinal one='%ère' other='%ème'} fois| : Retirez cette carte du combat. Terminez le tour. Ajoutez une carte |Usage Correct de Sakuya| au sommet de la pioche.\n(A été joué {PlayCount} fois.)"
+          ],
+          "loc.fr.Name": [
+            "Abus de Sakuya",
+            "Usage Abusif de Sakuya"
+          ],
+          "loc.ru.Name": [
+            null,
+            "Неверное обращение с Сакуей"
+          ]
+        },
+        "SakuyaUsage2": {
+          "loc.en.Name": [
+            "Circular Steps",
+            "Correct Way to Use Sakuya"
+          ],
+          "loc.es.Name": [
+            "Escaleras Circulares",
+            "Forma Correcta de Usar a Sakuya"
+          ],
+          "loc.fr.Name": [
+            "Marches Circulaires",
+            "Usage Correct de Sakuya"
+          ],
+          "loc.ru.Name": [
+            null,
+            "Верное обращение с Сакуей"
+          ]
+        },
+        "CoolBreeze": {
+          "loc.ru.Name": [
+            null,
+            "Освежающий бриз"
+          ]
+        },
+        "MaidFriend": {
+          "loc.ru.ExtraDescription1": [
+            "{FriendA}Моментально наносит урон. Добавляет {Value2} |{Value2:plural one='Метательный нож' other='Метательных ножей'}| в руку.",
+            "{FriendA}Моментально наносит урон. Добавляет {Value2} |{Value2:plural one='«Метательный нож»' other='«Метательных ножей»'}| в руку."
+          ]
+        },
+        "LilyFriend": {
+          "loc.fr.Description": [
+            "{FriendS}Infligez {Damage} dégât{Damag:plural one='' other='s'} d'attaque à un ennemi aléatoire {Value1} fois.\n{FriendP}Gagnez {TurnMana}.",
+            "{FriendS}Infligez {Damage} dégât{Damage:plural one='' other='s'} d'attaque à un ennemi aléatoire {Value1} fois.\n{FriendP}Gagnez {TurnMana}."
+          ]
+        },
+        "CallFriends": {
+          "loc.ko.DetailText": [
+            null,
+            "|e:대상 카드군|은 총 코스트가 5 미만이어야 합니다."
+          ]
+        },
+        "MoreFriends": {
+          "loc.ko.DetailText": [
+            null,
+            "|e:대상 카드군|은 총 코스트가 5 미만이어야 합니다."
+          ]
+        },
+        "DeepFreeze": {
+          "loc.en.Name": [
+            "Deep Freeze",
+            "Icicle Dance"
+          ],
+          "loc.es.Name": [
+            "Congelación Profunda",
+            "Danza de Carámbanos"
+          ]
+        },
+        "IceBlock": {
+          "loc.en.Description": [
+            "{PlayerName} can't lose life for one round.\nLose all |Block|, |Barrier| and |Graze|.\n|Retain| the hand this turn. End {PlayerName}'s turn.",
+            "{PlayerName} can't lose life for one turn.\nLose all |Block|, |Barrier| and |Graze|.\n|Retain| the hand this turn. End {PlayerName}'s turn."
+          ],
+          "loc.zh-Hans.Description": [
+            "免疫所有的伤害一回合。\n移除所有的|格挡|、|护盾|和|闪避|。\n|保留|手牌一回合，结束{PlayerName}的回合。",
+            "免疫所有的伤害一回合。\n移除所有的|格挡|、|护盾|和|闪避|。\n|保留|当前的手牌一回合，结束{PlayerName}的回合。"
+          ],
+          "loc.zh-Hant.Description": [
+            "免疫所有的傷害一回合。\n移除所有的|格擋|、|護盾|及|閃避|。\n|保留|手牌一回合，結束{PlayerName}的回合。",
+            "免疫所有的傷害一回合。\n移除所有的|格擋|、|護盾|及|閃避|。\n|保留|當前的手牌一回合，結束{PlayerName}的回合。"
+          ]
+        },
+        "ZeroK": {
+          "loc.en.Description": [
+            "Increase the damage dealt when stacking |Cold| by {Value1} times.\nApply |Cold| to each enemy.",
+            "Increase the damage dealt when stacking |Cold| by {Value1:plural one='% time' other='% times'}.\nApply |Cold| to each enemy."
+          ]
+        },
+        "ChooseFriend": {
+          "loc.ko.Description": [
+            "무작위 |동료| 카드 {Value1}장 중 최대 {Value2}장까지를 골라 얻습니다. 해당 카드의 코스트는 임의의 마나로 지불할 수 있습니다.\n|e:대상 카드군|은 마나, 색상 및 소유자 제한에서 자유롭습니다.",
+            "무작위 |동료| 카드 {Value1}장 중 최대 {Value2}장까지를 골라 얻습니다. 해당 카드의 코스트는 임의의 마나로 지불할 수 있습니다."
+          ],
+          "loc.ko.DetailText": [
+            null,
+            "|e:대상 카드군|은 마나, 색상 및 소유자 제한에서 자유로우며, 총 코스트가 5 미만이어야 합니다."
+          ]
+        },
+        "PlayWithWaste": {
+          "loc.en.Description": [
+            "Choose 1 of {Value1} non-rare |Tool| cards to add to the hand.\nIt's treated as a |Copy| and has |Limited【1】|.",
+            "Choose 1 of {Value1} non-Rare |Tool| cards to add to the hand.\nIt's treated as a |Copy| and has |Limited【1】|."
+          ]
+        },
+        "KoishiBlockG": {
+          "loc.zh-Hans.Name": [
+            "蔷薇花谢",
+            "花团锦簇"
+          ]
+        },
+        "XinzuoTest": {
+          "Index": [
+            508,
+            510
+          ]
+        },
+        "FlowerGone": {
+          "Index": [
+            514,
+            515
+          ]
+        },
+        "PickFlower": {
+          "Index": [
+            515,
+            516
+          ]
+        },
+        "CloseMemory": {
+          "Illustrator": [
+            null,
+            "二阶堂"
+          ],
+          "Index": [
+            517,
+            518
+          ],
+          "Unfinished": [
+            false,
+            true
+          ]
+        },
+        "QinchunPanni": {
+          "Index": [
+            520,
+            523
+          ]
+        },
+        "KoishiMove": {
+          "Index": [
+            522,
+            525
+          ]
+        },
+        "KoishiMoveAttack": {
+          "Index": [
+            523,
+            526
+          ]
+        },
+        "KoishiMoveDefense": {
+          "Index": [
+            524,
+            527
+          ]
+        },
+        "Danxiangsi": {
+          "Index": [
+            526,
+            529
+          ]
+        },
+        "Hademan": {
+          "Index": [
+            527,
+            530
+          ]
+        },
+        "MrBulb": {
+          "Index": [
+            529,
+            532
+          ]
+        },
+        "LoveFire": {
+          "Index": [
+            530,
+            533
+          ]
+        },
+        "BabyDream": {
+          "Index": [
+            531,
+            534
+          ]
+        },
+        "PerfectCrime": {
+          "Index": [
+            532,
+            535
+          ]
+        },
+        "DanmakuMBTI": {
+          "Index": [
+            536,
+            538
+          ]
+        },
+        "BailianNingshen": {
+          "loc.en.Description": [
+            "Choose 1 of {Value1} random common cards to add to the hand. It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.",
+            "Choose 1 of {Value1} random Common cards to add to the hand. It |temporarily costs| {Mana} and has |Exile| and |Ethereal|."
+          ],
+          "loc.en.ExtraDescription1": [
+            "Choose 1 of {Value1} random common cards to add to the hand. It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.\n|d:Debut: Add a Radiance to the hand.|",
+            "Choose 1 of {Value1} random Common cards to add to the hand. It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.\n|d:Debut: Add a Radiance to the hand.|"
+          ],
+          "loc.en.UpgradedDescription": [
+            "Choose 1 of {Value1} random common cards to add to the hand. It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.\n|Debut|: Add a |Radiance| to the hand.",
+            "Choose 1 of {Value1} random Common cards to add to the hand. It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.\n|Debut|: Add a |Radiance| to the hand."
+          ]
+        },
+        "DoremyDuplicate": {
+          "loc.ko.Description": [
+            "손에서 카드를 한 장 골라 그 카드의 복사본을 {Value1}장 얻습니다.\n|복사본|을 대상으로 할 수 없습니다.",
+            "손에서 카드를 한 장 골라 그 카드의 복사본을 {Value1}장 얻습니다."
+          ],
+          "loc.ko.DetailText": [
+            null,
+            "|복사본|을 대상으로 할 수 없습니다."
+          ]
+        },
+        "FakeMoon": {
+          "loc.en.Description": [
+            "Choose a card in the hand. Add {Value1} |cop{Value1:plural one='y' other='ies}| of it to the hand. {Value1:plural one='It' other='They'} |temporarily cost{Value1:plural one='s' other=''}| {Mana} and {Value1:plural one='has' other='have'} |Exile| and |Ethereal|.\nIf the target card is an |Ability| card or has |Exile|, it becomes a |Copy|.",
+            "Choose a card in the hand. Add {Value1} |Cop{Value1:plural one='y' other='ies}| of it to the hand. {Value1:plural one='It' other='They'} |temporarily cost{Value1:plural one='s' other=''}| {Mana} and {Value1:plural one='has' other='have'} |Exile| and |Ethereal|.\nIf the target card is an |Ability| card or has |Exile|, it becomes a |Copy|."
+          ],
+          "loc.es.Description": [
+            "Elige una carta en la mano. Agrega {Value1} |copia{Value1:plural one='' other='s'}| de ella en la mano. |Cuesta{Value1:plural one='' other='n'} temporalmente| {Mana} y {Value1:plural one='tiene' other='tienen'} |Exilio| y |Etéreo|.\nSi el objetivo es una carta de |Habilidad| o tiene |Exilio|, se convierte en una |Copia|.",
+            "Elige una carta en la mano. Agrega {Value1} |Copia{Value1:plural one='' other='s'}| de ella en la mano. |Cuesta{Value1:plural one='' other='n'} temporalmente| {Mana} y {Value1:plural one='tiene' other='tienen'} |Exilio| y |Etéreo|.\nSi el objetivo es una carta de |Habilidad| o tiene |Exilio|, se convierte en una |Copia|."
+          ],
+          "loc.ko.Description": [
+            "카드를 선택해 |일시적으로| 코스트가 {Mana}인 복제본을 {Value1}장 얻습니다. 해당 카드는 |소멸|과 |휘발성|이 붙습니다.\n대상 카드가 |능력| 카드이거나 |소멸|이 있는 경우 대상 카드가 |복사본|이 됩니다.\n|복사본|을 대상으로 할 수 없습니다.",
+            "카드를 선택해 |일시적으로| 코스트가 {Mana}인 복제본을 {Value1}장 얻습니다. 해당 카드는 |소멸|과 |휘발성|이 붙습니다.\n대상 카드가 |능력| 카드이거나 |소멸|이 있는 경우 대상 카드가 |복사본|이 됩니다."
+          ],
+          "loc.ko.DetailText": [
+            null,
+            "|복사본|을 대상으로 할 수 없습니다."
+          ]
+        },
+        "ShannvAbility": {
+          "loc.en.Name": [
+            "Unknown Fever",
+            "Unexplained Fever"
+          ]
+        },
+        "HinaAttack": {
+          "loc.zh-Hans.Description": [
+            "造成 {Damage} 点伤害 {Value1} 次。\n卡组里每有一张|厄运|，多造成一次伤害。",
+            "造成 {Damage} 点伤害 {Value1} 次。\n牌库里每有一张|厄运|，多造成一次伤害。"
+          ]
+        },
+        "RemiliaJizao": {
+          "loc.es.FlavorText": [
+            "\"Si el próximo sorteo es la \"Joya Artificial\", ¡voy a armar un escandalo!\"\n- Diversión de un viernes por la noche.",
+            "\"Si la próxima vez robo la \"Joya Artificial\", ¡Me volveré loca!\"\n- Magic de un viernes por la tarde"
+          ]
+        },
+        "MeihongAttack": {
+          "loc.es.FlavorText": [
+            null,
+            "Convierte a Aya Shameimaru en Yakitori"
+          ]
+        },
+        "SummerFlower": {
+          "Keywords": [
+            "Exile",
+            "Exile, Ethereal"
+          ],
+          "UpgradedKeywords": [
+            "Exile",
+            "Exile, Ethereal"
+          ],
+          "UpgradedValue1": [
+            6,
+            4
+          ],
+          "Value1": [
+            4,
+            3
+          ]
+        },
+        "DizangLove": {
+          "loc.en.Description": [
+            "Whenever {PlayerName} plays a common card, gain {Value1} |Temporary Firepower|.\n",
+            "Whenever {PlayerName} plays a Common card, gain {Value1} |Temporary Firepower|.\n"
+          ]
+        },
+        "YouxiangMoon": {
+          "RelativeKeyword": [
+            "Ethereal",
+            "None"
+          ],
+          "UpgradedCost": [
+            null,
+            "1G"
+          ],
+          "UpgradedRelativeKeyword": [
+            "Ethereal",
+            "None"
+          ],
+          "loc.en.Description": [
+            "At the start of {PlayerName}'s turn, add a |Midsummer Flowers| to the hand. It has |Ethereal|.",
+            "At the start of {PlayerName}'s turn, add a |Midsummer Flowers| to the hand."
+          ],
+          "loc.en.UpgradedDescription": [
+            "At the start of {PlayerName}'s turn, add a |Midsummer Flowers| to the hand. It has |Ethereal|.\nAdd a |Midsummer Flowers| to the hand. It has |Ethereal|.",
+            null
+          ],
+          "loc.es.Description": [
+            "Al comienzo de cada turno de {PlayerName}, agrega una |Flores de Verano| a la mano. Tiene |Etéreo|.",
+            "Al comienzo de cada turno de {PlayerName}, agrega una |Flores de Verano| a la mano."
+          ],
+          "loc.es.UpgradedDescription": [
+            "Al comienzo de cada turno de {PlayerName}, agrega una |Flores de Verano| a la mano. Tiene |Etéreo|.\nAgrega una |Flores de Verano| a la mano. Tiene |Etéreo|.",
+            null
+          ],
+          "loc.fr.Description": [
+            "Lorsque {PlayerName} débute son tour, ajoutez une |Fleur d'Été| avec |Éthéré| à la main.",
+            "Lorsque {PlayerName} débute son tour, ajoutez une |Fleur d'Été| à la main."
+          ],
+          "loc.fr.UpgradedDescription": [
+            "Lorsque {PlayerName} débute son tour, ajoutez une |Fleur d'Été| avec |Éthéré| à votre main.\nPrend effet immédiatement.",
+            null
+          ],
+          "loc.ja.UpgradedDescription": [
+            "{PlayerName}のターン開始時に、|虚無|を与えた|真夏の花|を手札に加える。\nこのカードがプレイされる時、このカードのターン開始効果を1回発動する。",
+            null
+          ],
+          "loc.ko.UpgradedDescription": [
+            "내 턴 시작 시 |휘발성|이 있는 |한여름의 꽃|을 한 장 얻습니다.\n카드를 사용하는 즉시 효과가 한 번 발동됩니다.",
+            null
+          ],
+          "loc.pl.UpgradedDescription": [
+            "Na początku tury {PlayerName:g} dodaj |Letnie Kwiaty| do ręki. Mają one |Eteryczność|.\nDodaj |Letnie Kwiaty| do ręki. Mają one |Eteryczność|.",
+            null
+          ],
+          "loc.zh-Hans.Description": [
+            "{PlayerName}的回合开始时，将一张具有|虚无|的|盛夏之花|加入手中。",
+            "{PlayerName}的回合开始时，将一张|盛夏之花|加入手中。"
+          ],
+          "loc.zh-Hans.UpgradedDescription": [
+            "{PlayerName}的回合开始时，将一张具有|虚无|的|盛夏之花|加入手中。\n立刻生效一次。",
+            null
+          ],
+          "loc.zh-Hant.Description": [
+            "{PlayerName}的回合開始時，將一張具有|虛無|的|盛夏之花|加入手中。",
+            "{PlayerName}的回合開始時，將一張具|盛夏之花|加入手中。"
+          ],
+          "loc.zh-Hant.UpgradedDescription": [
+            "{PlayerName}的回合開始時，將一張具有|虛無|的|盛夏之花|加入手中。\n立刻生效一次。",
+            null
+          ]
+        },
+        "HuiyeAttack": {
+          "loc.en.Name": [
+            "Tree-Ocean of Hourai",
+            "Hourai's Sea of Trees"
+          ],
+          "loc.es.Name": [
+            "Océano de Árboles Hourai",
+            "Mar de Árboles de Hourai"
+          ]
+        },
+        "Panzi": {
+          "loc.ru.Description": [
+            "Наносит {Damage} урона.\n|Когда берётся в руку:| Добавляет |копию| этой карты в руку.",
+            "Наносит {Damage} урона.\n|Когда берётся в руку|: Добавляет |копию| этой карты в руку."
+          ]
+        },
+        "LanCard": {
+          "loc.en.Description": [
+            "Choose 1 of {Value1} random uncommon cards to add to the hand. It |temporarily costs| {Mana} and has |Exile| and |Ethereal|.",
+            "Choose 1 of {Value1} random Uncommon cards to add to the hand. It |temporarily costs| {Mana} and has |Exile| and |Ethereal|."
+          ],
+          "loc.ko.DetailText": [
+            null,
+            "|e:대상 카드군|은 총 코스트가 6 미만이어야 합니다."
+          ]
+        },
+        "MogongAttack": {
+          "loc.es.Description": [
+            "Obten {Block} de |Bloqueo|.\nInflige {Damage} de daño.\n|Mientras esté en la mano|: Cada vez que se juega otra carta, aumenta el daño y |Bloqueo| de {SelfName} para igualar el daño base y |Bloqueo| de esa carta.",
+            "Obtén {Block} de |Bloqueo|.\nInflige {Damage} de daño.\n|Mientras esté en la mano|: Cada vez que se juega otra carta, aumenta el daño y |Bloqueo| de {SelfName} para igualar el daño base y |Bloqueo| de esa carta."
+          ]
+        },
+        "FourFlan": {
+          "loc.en.Description": [
+            "Deal {Damage} damage {Value1:plural one='% time' other='% times'}.\n|At the start of combat|: Add {Value2} |copies| of {SelfName} to the draw pile. They |temporarily cost| {Mana} and have |Exile| and |Ethereal|.",
+            "Deal {Damage} damage {Value1:plural one='% time' other='% times'}.\n|At the start of combat|: Add {Value2} |Copies| of {SelfName} to the draw pile. They |temporarily cost| {Mana} and have |Exile| and |Ethereal|."
+          ],
+          "loc.es.Description": [
+            "Inflige {Damage} de daño {Value1:plural one='% vez' other='% veces'}.\n|Al comienzo del combate|: Agrega {Value2} |copias| de {SelfName} a la pila de robo. |Cuestan temporalmente| {Mana} teniendo |Exilio| y |Etéreo|.",
+            "Inflige {Damage} de daño {Value1:plural one='% vez' other='% veces'}.\n|Al comienzo del combate|: Agrega {Value2} |Copias| de {SelfName} a la pila de robo. |Cuestan temporalmente| {Mana} teniendo |Exilio| y |Etéreo|."
+          ]
+        },
+        "LilyChun": {
+          "loc.ko.Description": [
+            "무작위 코스트 1 카드 {Value1}장을 얻습니다. 그 카드는 |소멸|과 |휘발성|을 지닙니다.\n|e:대상 카드군|은 소유자 제한에서 자유롭습니다.",
+            "무작위 코스트 1 카드 {Value1}장을 얻습니다. 그 카드는 |소멸|과 |휘발성|을 지닙니다.\n"
+          ],
+          "loc.ko.DetailText": [
+            null,
+            "|e:대상 카드군|은 소유자 제한에서 자유롭습니다.\n|강화|될 시 마나, 색상 제한을 받지 않습니다.\n자기 자신을 대상으로 할 수 없습니다."
+          ],
+          "loc.ko.UpgradedDescription": [
+            "무작위 코스트 1 카드 {Value1}장을 얻습니다. 그 카드는 |소멸|과 |휘발성|을 지닙니다.\n|e:대상 카드군|은 마나, 색상 및 소유자 제한에서 자유롭습니다.",
+            "무작위 코스트 1 카드 {Value1}장을 얻습니다. 그 카드는 |소멸|과 |휘발성|을 지닙니다."
+          ]
+        },
+        "LongArm": {
+          "loc.en.Description": [
+            "Deal {Damage} damage.\nIf there's more than {Value1} other card{Value1:plural one='' other='s'} in the hand, gain {Mana}.",
+            "Deal {Damage} damage.\nIf there's more than {Value1} card{Value1:plural one='' other='s'} in the hand, gain {Mana}."
+          ]
+        },
+        "SkyWater": {
+          "loc.zh-Hant.Name": [
+            "天水的奇迹",
+            "天水的奇蹟"
+          ]
+        },
+        "PoisonTeaParty": {
+          "loc.fr.Description": [
+            "{PlayerName} gagne {Value1} point{Value1:plural one='' other='s'} de vie et {Value1} |Poison{Value1:plural one='' other='s'}|.\nAppliquez {Valeur2} |Poison{Value2:plural one='' other='s'}|.",
+            "{PlayerName} gagne {Value1} point{Value1:plural one='' other='s'} de vie et {Value1} |Poison{Value1:plural one='' other='s'}|.\nAppliquez {Value2} |Poison{Value2:plural one='' other='s'}|."
+          ]
+        },
+        "PaluxiCurse": {
+          "loc.zh-Hans.Description": [
+            "造成 {Damage} 点伤害。\n施加 {Value1} 回合|虚弱|和|易伤|。\n将一张随机的|厄运|洗入弃牌堆（不会进入卡组）。",
+            "造成 {Damage} 点伤害。\n施加 {Value1} 回合|虚弱|和|易伤|。\n将一张随机的|厄运|洗入弃牌堆（不会进入牌库）。"
+          ]
+        },
+        "KisumeAttack": {
+          "loc.ru.Description": [
+            null,
+            "Даёт {Block} |Защиты|.\nНаносит {Damage} урона.\nНакладывает {Value1} |Захвата|, если {SelfName} была первой разыгранной картой в этот ход."
+          ],
+          "loc.ru.Name": [
+            null,
+            "Появление ведра"
+          ]
+        },
+        "BlackPoison": {
+          "loc.ru.Description": [
+            null,
+            "Когда {PlayerName} наносит незаблокированный урон от атаки, это также накладывает {Value1} |Яда|."
+          ]
+        },
+        "ShirenKunchong": {
+          "loc.ru.Description": [
+            null,
+            "Наносит {Damage} урона всем врагам.\nДаёт {Value1} |Защиты|, когда на врага накладывается |Дебаф|"
+          ]
+        },
+        "ZoufangSnake": {
+          "loc.en.Description": [
+            "Lose {Value1} life.\nChoose 1 of {Value2} random neutral rare |Ability| cards to add to the hand. It |temporarily costs| {Mana}.",
+            "Lose {Value1} life.\nChoose 1 of {Value2} random neutral Rare |Ability| cards to add to the hand. It |temporarily costs| {Mana}."
+          ],
+          "loc.ko.Description": [
+            "체력을 {Value1} 잃습니다.\n무작위 중립 희귀 |능력| 카드 {Value2}장 중 한 장을 골라 얻습니다. 그 카드는 |일시적으로| {Mana}의 코스트를 갖습니다.\n|e:대상 카드군|은 마나 및 색상 제한에서 자유롭습니다.",
+            "체력을 {Value1} 잃습니다.\n무작위 중립 희귀 |능력| 카드 {Value2}장 중 한 장을 골라 얻습니다. 그 카드는 |일시적으로| {Mana}의 코스트를 갖습니다."
+          ],
+          "loc.ko.DetailText": [
+            null,
+            "|e:대상 카드군|은 마나와 색상 제한에서 자유롭습니다."
+          ]
+        },
+        "PatchouliLibrary": {
+          "loc.en.Description": [
+            "Gain {Mana}.\nChoose 1 of {Value1} rare cards to add to the hand. It has |Exile| and |Ethereal|.",
+            "Gain {Mana}.\nChoose 1 of {Value1} Rare cards to add to the hand. It has |Exile| and |Ethereal|."
+          ],
+          "loc.en.UpgradedDescription": [
+            "Gain {Mana}.\nChoose 1 of {Value1} rare cards or 1 of {Value2} uncommon cards to add to the hand. It has |Exile| and |Ethereal|.",
+            "Gain {Mana}.\nChoose 1 of {Value1} Rare cards or 1 of {Value2} Uncommon cards to add to the hand. It has |Exile| and |Ethereal|."
+          ]
+        },
+        "SanaeRestart": {
+          "loc.ru.Description": [
+            null,
+            "Добавляет {Mana}.\nВерните все карты из руки и стопки сброса в стопку добора. Перемешайте стопку добора.\nВозьмите {Value1:plural one='% карту' other='% карты'}."
+          ],
+          "loc.ru.UpgradedDescription": [
+            null,
+            "Добавляет {Mana}.\nВерните все карты из руки и стопки сброса в стопку добора. Перемешайте стопку добора.\nВозьмите {Value1:plural one='% карту' other='% карты'}.\nВыберите до {Value2} карт из стопки добора и положите их в руку."
+          ]
+        },
+        "AnimalSpirit": {
+          "loc.ru.Description": [
+            null,
+            "Все оставшиеся карты в руке становятся одержимы духами животных, что даёт им один их следующих эффектов:\nВолк: Даёт |Эхо|.\nВыдра: Даёт |Добор|.\nОрёл: Временно понижает стоимость до {Mana}."
+          ],
+          "loc.ru.UpgradedDescription": [
+            null,
+            "Все оставшиеся карты в руке и {Value1:plural one=' карта' other=' карты'} в стопке добора становятся одержимы духами животных, что даёт им один их следующих эффектов:\nВолк: Даёт |Эхо|.\nВыдра: Даёт |Добор|.\nОрёл: Временно понижает стоимость до {Mana}."
+          ]
+        },
+        "YukariFriend": {
+          "Unfinished": [
+            true,
+            false
+          ],
+          "loc.ko.DetailText": [
+            null,
+            "자신의 |u:궁극기| 효과로 {SelfName}를 가져올 수 없습니다."
+          ],
+          "loc.ru.Description": [
+            null,
+            "{FriendP}Даёт |Огневую Мощь| равную количеству карт защиты, разыгранных в этом ходу. ({Fire})"
+          ],
+          "loc.ru.DetailText": [
+            null,
+            "{SelfName} не может быть создана эффектом |u:Ультимативного навыка|."
+          ],
+          "loc.ru.ExtraDescription1": [
+            null,
+            "{FriendA}Выберите |Изгнанную| карту и верните её в руку."
+          ],
+          "loc.ru.ExtraDescription2": [
+            null,
+            "{FriendU}В начале хода {PlayerName:g}, добавляет случайную трёхцветную нейтральную карту в руку. Она |временно стоит| {Mana} и имеет эффекты |Изгнания| и |Эфирности|."
+          ]
+        },
+        "Xiaozhuo": {
+          "loc.ru.Description": [
+            "Даёт {Value1} |Временной Огневой Мощи|.\n",
+            "Даёт {Value1} |Временной огневой мощи|."
+          ]
+        },
+        "MoonPurify": {
+          "loc.ru.Description": [
+            "Случайная карта в руке становиться |Чистой| до конца битвы, что убирает компонент цвета маны из стоимости. Приоритет отдаётся картам с цветной маной в цене.",
+            "Случайная карта в руке становиться |Чистой| до конца битвы, что убирает компонент цвета маны из стоимости. \nПриоритет отдаётся картам с цветной маной в цене."
+          ],
+          "loc.ru.UpgradedDescription": [
+            "Выбранная карта в руке становиться |Чистой| до конца битвы, что убирает компонент цвета маны из стоимости. Приоритет отдаётся картам с цветной маной в цене.",
+            "Выбранная карта в руке становиться |Чистой| до конца битвы, что убирает компонент цвета маны из стоимости."
+          ]
+        },
+        "ToolMicai": {
+          "loc.ru.Description": [
+            "Даёт {Value1} |Оптический камуфляж|.\n|Кол-во использовании [{DeckCounter}]|",
+            "Даёт {Value1} |Оптический камуфляж| на {Value1:plural one=' ход' other=' хода'}.\n|Кол-во использовании [{DeckCounter}]|"
+          ]
+        },
+        "ToolRandomTool": {
+          "loc.ru.Description": [
+            "Выберите одну из {Value1} случайных карт |Предметов| и добавьте её в руку. |Кол-во её использовании[{1}]|\n|Кол-во использовании [{DeckCounter}]|",
+            "Выберите одну из {Value1} случайных карт |Предметов| и добавьте её в руку. Это |копия| и её можно использовать лишь раз.\n|Кол-во использовании [{DeckCounter}]|"
+          ]
+        },
+        "MoonTipsAttack": {
+          "loc.ru.Description": [
+            null,
+            "Добавляет {Value1:plural one=' | «Выстрел»|' other=' «Выстрела»'} в стопку добора. {Value1:plural one='Он получает' other='Они получают'} эффект |Добора|."
+          ]
+        },
+        "MoonTipsDefense": {
+          "loc.ru.Name": [
+            null,
+            "Больше защиты"
+          ]
+        },
+        "MoonTipsHeal": {
+          "loc.ru.Description": [
+            null,
+            "Восполняет {Value1} здоровья."
+          ]
+        },
+        "AyaNewsReimuSp": {
+          "loc.ru.Description": [
+            "|Пока находиться в руке:| В конце хода {PlayerName:g} отнимает {Value1} |Духовности|.",
+            "|В конце хода|: отнимает {Value1} |Духовности|."
+          ]
+        },
+        "AyaNewsMarisaSp": {
+          "loc.ru.Description": [
+            "|Пока находиться в руке:| В конце хода {PlayerName:g} отнимает {Value1} |Духовности|.",
+            "|В конце хода|: отнимает {Value1} |Духовности|."
+          ]
+        },
+        "AyaNewsSakuyaSp": {
+          "loc.ru.Description": [
+            "|Пока находиться в руке:| В конце хода {PlayerName:g} отнимает {Value1} |Духовности|.",
+            "|В конце хода|: отнимает {Value1} |Духовности|."
+          ]
+        },
+        "AyaNewsKoishiSp": {
+          "loc.ru.Description": [
+            "|Пока находиться в руке:| В конце хода {PlayerName:g} отнимает {Value1} |Духовности|.",
+            "|В конце хода|: отнимает {Value1} |Духовности|."
+          ]
+        },
+        "Riguang": {
+          "loc.ru.Description": [
+            "|Пока находиться в руке:| В конце хода {PlayerName} получает {Value1} урона.",
+            "|В конце хода|: получите {Value1} урона."
+          ]
+        },
+        "Yueguang": {
+          "loc.ru.Description": [
+            "|Когда берётся в руку:| Отнимает {Value1} случайной маны.",
+            "|Когда берётся в руку|: Отнимает {Value1} случайной маны."
+          ]
+        },
+        "BlackResidue": {
+          "loc.ru.Description": [
+            "|Пока находиться в руке:| В конце хода {PlayerName:g} потеряйте {Value1} здоровья.",
+            "|В конце хода|: потеряйте {Value1} здоровья."
+          ]
+        },
+        "CirnoFreeze": {
+          "loc.ru.Description": [
+            null,
+            "Если в руке есть {SelfName}, все карты стоят на {Mana} больше.\nПри разыгрывании {FreezeTimes} карт изгоните {SelfName} из руки."
+          ],
+          "loc.ru.Name": [
+            null,
+            "Заморозка маны"
+          ]
+        },
+        "Lunatic": {
+          "loc.ru.Description": [
+            null,
+            "В конце хода {PlayerName:g}, если суммарно есть {Value1} {SelfName} в руке, стопке добора и стопке сброса, изгоните их и потеряйте {Value2} здоровья.\nНа данный момент есть {LunaticCount}."
+          ],
+          "loc.ru.NonbattleDescription": [
+            null,
+            "В конце хода {PlayerName:g}, если суммарно есть {Value1} {SelfName} в руке, стопке добора и стопке сброса, изгоните их и потеряйте {Value2} здоровья."
+          ]
+        },
+        "Chunguang": {
+          "loc.ru.Description": [
+            "|Когда берётся в руку:| |Очищает| {Value1}.",
+            "|Когда берётся в руку|: |Очищает| {Value1}."
+          ]
+        },
+        "Bribery": {
+          "loc.ru.Description": [
+            "Заплатите {MoneyCost} <sprite=\"Point\" name=\"Gold\">.\nМегуму Иидзунамару уйдёт при понижении её здоровья до 50.",
+            "Заплатите {MoneyCost} <sprite=\"Point\" name=\"Gold\">.\n<color=#4f6e97>Мегуму</color> в этом бою будет проще."
+          ]
+        },
+        "NightMana1": {
+          "loc.ru.Description": [
+            null,
+            "Если в руке есть {SelfName}, все карты стоят на {Mana} больше.\nПри разыгрывании {FreezeTimes} карт изгоните {SelfName}."
+          ]
+        },
+        "NightMana2": {
+          "loc.ru.Description": [
+            null,
+            "Если в руке есть {SelfName}, все карты стоят на {Mana} больше.\nПри разыгрывании {FreezeTimes} карт изгоните {SelfName}."
+          ]
+        },
+        "NightMana3": {
+          "loc.ru.Description": [
+            null,
+            "Если в руке есть {SelfName}, все карты стоят на {Mana} больше.\nПри разыгрывании {FreezeTimes} карт изгоните {SelfName}."
+          ]
+        },
+        "NightMana4": {
+          "loc.ru.Description": [
+            null,
+            "Если в руке есть {SelfName}, все карты стоят на {Mana} больше.\nПри разыгрывании {FreezeTimes} карт изгоните {SelfName}."
+          ]
+        },
+        "XiaosanJingxia": {
+          "loc.ru.Description": [
+            "|Пока находится в руке:| В конце хода накладывает на {PlayerName:a} {Value1} |Слабости|.",
+            "|В конце хода|: получите {Value1} |Слабости|."
+          ]
+        },
+        "MarisaForget": {
+          "loc.ru.Description": [
+            "|Пока находится в руке:| В конце хода накладывает на {PlayerName:a} {Value1} |Уязвимости|.",
+            "|В конце хода|: получите {Value1} |Уязвимости|."
+          ]
+        },
+        "Yuebiao": {
+          "loc.ru.Description": [
+            "|Когда берётся в руку:| |Очищает| {Value1}.",
+            "|Когда берётся в руку|: |Очищает| {Value1}."
+          ]
+        },
+        "BuyPeace": {
+          "loc.ru.Description": [
+            "В конце хода {PlayerName:g} отнимает {Value1} <sprite=\"Point\" name=\"Gold\"> и восполняет ей {Value2} здоровья.",
+            "|В конце хода|: отнимает {Value1} <sprite=\"Point\" name=\"Gold\"> и восполняет {Value2} здоровья."
+          ]
+        },
+        "SweetPoison": {
+          "loc.ru.Description": [
+            "|Пока находится в руке:| в конце хода накладывает на {PlayerName} {Value1} |Яда|.",
+            "|В конце хода|: получите {Value1} |Яда|."
+          ]
+        },
+        "Pressure": {
+          "loc.ru.Description": [
+            "В начале хода {PlayerName:g} отнимает {Value1} <sprite=\"Point\" name=\"Power\">.",
+            "|At the end of the turn|: отнимает {Value1} <sprite=\"Point\" name=\"Power\">."
+          ]
+        },
+        "Misfortune": {
+          "loc.ru.Description": [
+            "|Пока находиться в руке:| В конце хода {PlayerName} теряет {Value1} здоровья за каждые 100 <sprite=\"Point\" name=\"Gold\"> в кармане.",
+            "|В конце хода:| отнимает {Value1} здоровья за каждые 100 <sprite=\"Point\" name=\"Gold\"> в кармане."
+          ]
+        },
+        "Psychedelic": {
+          "loc.ru.Name": [
+            "Психодел",
+            "Психоделик"
+          ]
+        },
+        "FlanBlack": {
+          "loc.ru.Name": [
+            null,
+            "Демонетизация"
+          ]
+        }
+      }
+    },
+    "Common": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Game": {
+          "loc.ru.ActualOrder": [
+            "Реальный порядок",
+            "Фактический порядок"
+          ],
+          "loc.ru.ActualOrderExplain": [
+            null,
+            "Отображает карты в том порядке, в котором они были положены в стопку.\n\nКолода: порядок, в котором раздаются карты в этой игре.\nСтопка добора: \"верхняя часть стопки\" это первые карты .\nСтопка сброса: \"верхняя часть стопки\" это последние карты.\n\nПо умолчанию вы не можете видеть как отображается стопка добора в таком порядке."
+          ],
+          "loc.ru.IndexOrder": [
+            null,
+            "Индекс"
+          ],
+          "loc.ru.Passive": [
+            null,
+            " Пассивный"
+          ]
+        },
+        "Setting": {
+          "loc.en.ShowShortcut": [
+            "Show Hand Cards Shortcut",
+            "Show Hand Shortcut"
+          ],
+          "loc.en.ShowShortcutDescription": [
+            "Whether to show the shortcut above the cards in your hand.",
+            "Whether to show shortcuts above the cards in your hand."
+          ],
+          "loc.es.ShowShortcut": [
+            "<size=73%>Mostrar Atajos de las Cartas de la Mano",
+            "<size=76%>Mostrar Atajos de la Mano"
+          ]
+        },
+        "Shop": {
+          "loc.zh-Hans.UpgradeTooltip": [
+            "升级牌组中的一张牌。\n价格固定为 {0} 点金钱。",
+            "升级牌库中的一张牌。\n价格固定为 {0} 点金钱。"
+          ],
+          "loc.zh-Hant.UpgradeTooltip": [
+            "升級牌組中的一張牌。\n價格固定為 {0} 點金錢。",
+            "升級牌庫中的一張牌。\n價格固定為 {0} 點金錢。"
+          ]
+        },
+        "Reward": {
+          "loc.zh-Hans.Card": [
+            "将一张卡牌加入你的牌组中",
+            "将一张卡牌加入你的牌库中"
+          ],
+          "loc.zh-Hant.Card": [
+            "將一張卡牌加入你的牌組中",
+            "將一張卡牌加入你的牌庫中"
+          ]
+        },
+        "Tooltip": {
+          "loc.es.DrawZone": [
+            {
+              "Name": "Pila de Robo",
+              "Description": "Durante tu fase de robar, robas {0} cartas de tu pila de robo. |d:(Tu fase de robar ocurre al comienzo de cada turno, antes de los efectos del comienzo del turno.)|\nCada vez que su pila de robo esté vacía, las cartas de la pila de descarte se barajan de nuevo en su pila de robo.\n\nHaz clic para ver qué cartas quedan en tu pila de robo. |Esto no revela el orden de las cartas en tu mazo.|"
+            },
+            {
+              "Name": "Pila de Robo",
+              "Description": "Durante tu fase de robar, robas {0} cartas de tu pila de robo. |d:(Tu fase de robar ocurre al comienzo de cada turno, antes de los efectos del comienzo del turno.)|\nCada vez que su pila de robo esté vacía, las cartas de la pila de descarte se barajan de nuevo en su pila de robo.\n\nHaz clic para ver qué cartas quedan en tu pila de robo. |Esto no revela el orden de las cartas en la pila de robo.|"
+            }
+          ]
+        },
+        "Explain": {
+          "loc.ru.LoseShinning": [
+            "Вы всегда можете получить эксклюзивные карты для персонажа, за которого играете, даже если вы потеряете первоначальный экспонат.",
+            "Вы всегда можете получить эксклюзивные карты для персонажа, за которого играете, даже если вы потеряете первоначальный |сияющий экспонат|."
+          ],
+          "loc.ru.RemiliaMeet": [
+            null,
+            "1. Замените карту с той же стоимостью.\n2. Сохраните улучшение карты при замене."
+          ],
+          "loc.ru.RollCard": [
+            "|Карты, которые можно открыть с помощью получаемых карт |\n\nВы можете найти карты в разделе получаемых карт, только если они соответствуют следующим критериям:\n 1. Стоимость карты в мане может быть оплачена с помощью маны в |Базовой мане|.\n  2. Если это уникальная карта, ее можно найти, только если вы играете за этого персонажа или если у вас есть один из их |Сияющих экспонатов|.\n  3. Каждый из цветов этой карты присутствует в вашей |Базовой мане|. Многоцветная мана не учитывается в этом правиле.\n\nВ качестве примера, предположим, что вы играете за Рейму и у вас в руках |Руководство по тёмной магии|, |Философский камень | и |Волшебный молоток |.|d: (Был обменян стартовый Сияющий экспонат у Эйрин...)|\n|Базовая мана| содержит <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\"><sprite=\"ManaSprite\" name=\"C\">. Вы можете найти карты, уникальные для Рейму и Марисы, поскольку у вас в руках |Руководство по тёмной магии|.\n\nВ этом случае вы можете найти черную карту, которая стоит <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"B\">, так как вы можете заплатить <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\">, чтобы разыграть ее. Однако вы |r: не можете | найти синею и черную карту, которая стоит <sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"B\">, поскольку в |базе маны | нет <sprite=\"ManaSprite\" name=\"U\">, даже если вы могли бы заплатить <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\">, чтобы разыграть ее.\n\nP.S.\n|Пустая карточка| - это |Сияющий экспонат|, который позволяет вам находить карточки |p:любого цвета|.\nКарты, которые стоят 5 или больше маны и имеют общий компонент стоимости маны | d: (<sprite =\"ManaSprite\" name =\"1\">, <sprite =\"ManaSprite\" name =\"2\"> и т.д.)| все еще можно найти, даже если у вас недостаточно маны в |Базовой мане|, чтобы сыграть ее. Есть несколько способов снизить стоимость маны на этих картах.",
+            "|Доступные карты, которые можно открыть с помощью получаемых карт в награду |\n\nВы можете найти карты в пуле получаемых карт, только если они соответствуют следующим критериям:\n 1. Стоимость карты в мане может быть оплачена с помощью маны в |Базовой мане|.\n  2. Если это уникальная карта, ее можно найти, только если вы играете за этого персонажа или если у вас есть один из их |Сияющих экспонатов|.\n  3. Каждый из цветов этой карты присутствует в вашей |Базовой мане|. Многоцветная мана не учитывается в этом правиле.\n\nВ качестве примера, предположим, что вы играете за Рейму и у вас в руках |Руководство по тёмной магии|, |Философский камень | и |Волшебный молоток |.|d: (Был обменян стартовый Сияющий экспонат у Эйрин...)|\n|Базовая мана| содержит <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\"><sprite=\"ManaSprite\" name=\"C\">. Вы можете найти карты, уникальные для Рейму и Марисы, поскольку у вас в руках |Руководство по тёмной магии|.\n\nВ этом случае вы можете найти черную карту, которая стоит <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"B\">, так как вы можете заплатить <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\">, чтобы разыграть ее. Однако вы |r: не можете | найти синею и черную карту, которая стоит <sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"B\">, поскольку в |базе маны | нет <sprite=\"ManaSprite\" name=\"U\">, даже если вы могли бы заплатить <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\">, чтобы разыграть ее.\n\nP.S.\n|Пустая карточка| - это |Сияющий экспонат|, который позволяет вам находить карточки |p:любого цвета|.\nКарты, которые стоят 5 или больше маны и имеют общий компонент стоимости маны | d: (<sprite =\"ManaSprite\" name =\"1\">, <sprite =\"ManaSprite\" name =\"2\"> и т.д.)| все еще можно найти, даже если у вас недостаточно маны в |Базовой мане|, чтобы сыграть ее. Есть несколько способов снизить стоимость маны на этих картах."
+          ],
+          "loc.ru.SaveWhenSelect": [
+            null,
+            "Выбрав этот параметр, вы немедленно сохраните прогресс."
+          ],
+          "loc.ru.ShinmyoumaruForge": [
+            null,
+            "Карты атаки заменяются картами атаки, а карты защиты заменяются картами защиты."
+          ]
+        },
+        "Chat": {
+          "loc.zh-Hant.YoumuTuanzi": [
+            "還想食「冰鎮三色團」的話，請就此折返吧！",
+            "還想食「冰鎮三色糰」的話，請就此折返吧！"
+          ]
+        },
+        "GameResult": {
+          "loc.zh-Hant.TrueEnd": [
+            "完美解決了事件",
+            "完美解決了異變"
+          ]
+        },
+        "History": {
+          "loc.en.ReloadTimes": [
+            "Reload Times: {0}",
+            "Restart Times: {0}"
+          ]
+        },
+        "Lifetime": {
+          "loc.fr.Game": [
+            "Nombre de Parties",
+            "Parties"
+          ],
+          "loc.fr.Perfect": [
+            "Résoudre Parfaitement l'Incident",
+            "Parfaites"
+          ],
+          "loc.fr.TotalBp": [
+            "Total des Points Bleus<sprite=\"Point\" name=\"Point\">",
+            "Points Bleus<sprite=\"Point\" name=\"Point\">"
+          ],
+          "loc.fr.Win": [
+            "Nombre de Victoires",
+            "Victoires"
+          ]
+        }
+      }
+    },
+    "EnemyUnit": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "HetongYinchen": {
+          "loc.zh-Hant.Move": [
+            [
+              "破壞鐵錘",
+              "修理強化"
+            ],
+            [
+              "破壞鐵鎚",
+              "修理強化"
+            ]
+          ]
+        },
+        "Bat": {
+          "loc.zh-Hant.Move": [
+            [
+              "腥紅的牙",
+              "腥紅的雨",
+              "高速飛行",
+              "超聲波定位"
+            ],
+            [
+              "腥紅的牙",
+              "腥紅的雨",
+              "高速飛行",
+              "超音波定位"
+            ]
+          ]
+        },
+        "BatLord": {
+          "loc.zh-Hant.Move": [
+            [
+              "腥紅的牙",
+              "腥紅的雨",
+              "高速飛行",
+              "超聲波定位"
+            ],
+            [
+              "腥紅的牙",
+              "腥紅的雨",
+              "高速飛行",
+              "超音波定位"
+            ]
+          ]
+        },
+        "LoveGirl": {
+          "loc.es.Move": [
+            [
+              "Flores de Cerezo del Destino",
+              "Arrepentimientos del Amor",
+              "Encontrar el Amor Verdadero"
+            ],
+            [
+              "Flores de Cerezo del Destino",
+              "Arrepentimientos del Amor",
+              "Encuentra el Amor Verdadero"
+            ]
+          ]
+        },
+        "HardworkRabbit": {
+          "loc.zh-Hant.Move": [
+            [
+              "隕星錘",
+              "針對性調整"
+            ],
+            [
+              "隕星鎚",
+              "針對性調整"
+            ]
+          ]
+        },
+        "DreamJunko": {
+          "loc.zh-Hant.Move": [
+            [
+              "掌上的純光",
+              "戰栗的寒冷之星",
+              "殺意的百合",
+              "地上穢的純化"
+            ],
+            [
+              "掌上的純光",
+              "戰慄的寒冷之星",
+              "殺意的百合",
+              "地上穢的純化"
+            ]
+          ]
+        },
+        "Long": {
+          "loc.zh-Hant.Move": [
+            [
+              "彩星陣",
+              "天降虹星",
+              "虹光",
+              "光風霁月",
+              "被打敗了"
+            ],
+            [
+              "彩星陣",
+              "天降虹星",
+              "虹光",
+              "光風霽月",
+              "被打敗了"
+            ]
+          ]
+        },
+        "Sanae": {
+          "loc.zh-Hant.Move": [
+            [
+              "秘法",
+              "九字切",
+              "秘術",
+              "遺忘之祭儀",
+              "奇迹",
+              "白晝的客星",
+              "退治",
+              "靈力掠奪者"
+            ],
+            [
+              "秘法",
+              "九字切",
+              "秘術",
+              "遺忘之祭儀",
+              "奇蹟",
+              "白晝的客星",
+              "退治",
+              "靈力掠奪者"
+            ]
+          ],
+          "loc.zh-Hant.Title": [
+            "奇迹的現人神",
+            "奇蹟的現人神"
+          ]
+        },
+        "Junko": {
+          "loc.zh-Hant.Move": [
+            [
+              "掌上的純光",
+              "戰栗的寒冷之星",
+              "殺意的百合",
+              "地上穢的純化"
+            ],
+            [
+              "掌上的純光",
+              "戰慄的寒冷之星",
+              "殺意的百合",
+              "地上穢的純化"
+            ]
+          ]
+        },
+        "Ringo": {
+          "loc.zh-Hant.Title": [
+            "喜好團子的情報專員",
+            "喜好糰子的情報專員"
+          ]
+        },
+        "Mokou": {
+          "loc.zh-Hant.Title": [
+            "萬象展的找茬人",
+            "萬象展的找碴人"
+          ]
+        }
+      }
+    },
+    "Exhibit": {
+      "added": [
+        "HuashanBaiyaosheng"
+      ],
+      "removed": [],
+      "changed": {
+        "ReimuW": {
+          "Value2": [
+            null,
+            1
+          ],
+          "loc.en.Description": [
+            "Adds {BaseMana} to the mana base. Cards unique to |Reimu| are added to the card pool.\nIf there is any unspent mana at the end of {PlayerName}'s turn, gain {Value1} |Barrier|.",
+            "Adds {BaseMana} to the mana base. Cards unique to |Reimu| are added to the card pool.\nIf there is any unspent mana at the end of {PlayerName}'s turn, gain {Value1} |Barrier|.\nAt the start of combat, gain {Value2} |Barrier|."
+          ],
+          "loc.es.Description": [
+            "Agrega {BaseMana} al maná base. Cartas exclusivas de |Reimu| se agregan al grupo de cartas.\nSi queda maná sin gastar al final del turno de {PlayerName}, gana {Value1} de |Barrera|.",
+            "Agrega {BaseMana} al maná base. Cartas exclusivas de |Reimu| se agregan al grupo de cartas.\nSi queda maná sin gastar al final del turno de {PlayerName}, gana {Value1} de |Barrera|.\nAl comienzo del combate, obtén {Value2} de |Barrera|."
+          ],
+          "loc.fr.Description": [
+            "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Reimu| sont ajoutées aux cartes disponibles.\nLorsque {PlayerName} finit son tour, s'il reste du mana non dépensé, gagnez {Value1} |Barrière|.",
+            "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Reimu| sont ajoutées aux cartes disponibles.\nLorsque {PlayerName} finit son tour, s'il reste du mana non dépensé, gagnez {Value1} |Barrière{Value1:plural one='' other='s'}|.\nAu début du combat, gagnez {Value2} |Barrière{Value2:plural one='' other='s'}|."
+          ],
+          "loc.zh-Hans.Description": [
+            "提供基础法力{BaseMana}，|灵梦|的专属卡牌会加入牌池。\n回合结束有剩余法力时，获得 {Value1} 点|护盾|。",
+            "提供基础法力{BaseMana}，|灵梦|的专属卡牌会加入牌池。\n回合结束有剩余法力时，获得 {Value1} 点|护盾|。\n战斗开始时，获得 {Value2} 点|护盾|。"
+          ],
+          "loc.zh-Hant.Description": [
+            "提供基礎法力{BaseMana}，|靈夢|的專屬卡牌會加入牌池。\n回合結束有剩餘法力時，獲得 {Value1} 點|護盾|。",
+            "提供基礎法力{BaseMana}，|靈夢|的專屬卡牌會加入牌池。\n回合結束有剩餘法力時，獲得 {Value1} 點|護盾|。\n戰鬥開始時，獲得 {Value2} 點|護盾|。"
+          ]
+        },
+        "CirnoG": {
+          "Keywords": [
+            "None",
+            "FriendCard"
+          ],
+          "loc.en.Description": [
+            "Adds {BaseMana} to the mana base. Cards unique to |Cirno| are added to the card pool.\nAt the start of {PlayerName}'s first turn each combat, add {Value1} |Midsummer Flowers| to the hand.",
+            "Adds {BaseMana} to the mana base. Cards unique to |Cirno| are added to the card pool.\nWhenever a |Teammate| is summoned by being played, add {Value1} |Midsummer Flowers| to the hand."
+          ],
+          "loc.es.Description": [
+            "Agrega {BaseMana} al maná base. Cartas exclusivas de |Cirno| se agregan al grupo de cartas.\nAl comienzo del primer turno de {PlayerName}, agrega {Value1} |Flores de Verano| a la mano.",
+            "Agrega {BaseMana} al maná base. Cartas exclusivas de |Cirno| se agregan al grupo de cartas.\nSiempre que una |Compañera| es convocada al ser jugada, agrega una {Value1} |Flores de Verano| a la mano."
+          ],
+          "loc.fr.Description": [
+            "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Cirno| sont ajoutées aux cartes disponibles.\nLorsque {PlayerName} commence son premier tour, ajoutez {Value1} |Fleur{Value1:plural one='' other='s'} d'Été| à votre main.",
+            "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Cirno| sont ajoutées aux cartes disponibles.\nChaque fois qu'une |Alliée| est invoquée en étant jouée, ajoutez {Value1} |Fleur{Value1:plural one='' other='s'} d'Été| à votre main."
+          ],
+          "loc.ja.Description": [
+            "マナ基盤に{BaseMana}を加え、|チルノ|専用のカードが出現するようになる。\n戦闘開始時、|真夏の花|を{Value1}枚手札に加える。",
+            "マナ基盤に{BaseMana}を加え、|チルノ|専用のカードが出現するようになる。\n|パートナー|を召喚する度、|真夏の花|を{Value1}枚手札に加える。"
+          ],
+          "loc.zh-Hans.Description": [
+            "提供基础法力{BaseMana}，|琪露诺|的专属卡牌会加入牌池。\n{PlayerName}的第一回合开始时，将 {Value1} 张|盛夏之花|加入手中。",
+            "提供基础法力{BaseMana}，|琪露诺|的专属卡牌会加入牌池。\n主动打出而召唤一名|同伴|时，将 {Value1} 张|盛夏之花|加入手中。"
+          ],
+          "loc.zh-Hant.Description": [
+            "提供基礎法力{BaseMana}，|琪露諾|的專屬卡牌會加入牌池。\n{PlayerName}的第一回合開始時，將 {Value1} 張|盛夏之花|加入手中。",
+            "提供基礎法力{BaseMana}，|琪露諾|的專屬卡牌會加入牌池。\n主動打出而召喚一名|同伴|時，將 {Value1} 張|盛夏之花|加入手中。"
+          ]
+        },
+        "PiaoliangPanzi": {
+          "Keywords": [
+            "None",
+            "Upgrade"
+          ],
+          "loc.en.Description": [
+            "Adds {BaseMana} to the mana base.\nAt the start of {PlayerName}'s first turn each combat, upgrade {Value1} random cards in the hand until end of combat.",
+            "Adds {BaseMana} to the mana base.\nAt the start of {PlayerName}'s first turn each combat, |Upgrade| {Value1} random cards in the hand until end of combat."
+          ],
+          "loc.es.Description": [
+            "Agrega {BaseMana} al maná base.\nAl comienzo del primer turno de cada combate de {PlayerName}, mejora {Value1} cartas aleatorias en la mano hasta el final del combate.",
+            "Agrega {BaseMana} al maná base.\nAl comienzo del primer turno de cada combate de {PlayerName}, |Mejora| {Value1} cartas aleatorias en la mano hasta el final del combate."
+          ],
+          "loc.fr.Description": [
+            "Ajoute {BaseMana} à la base de mana.\nAu début du premier tour à chaque combat, {PlayerName} améliore {Value1} cartes aléatoires dans la main jusqu'à la fin du combat.",
+            "Ajoute {BaseMana} à la base de mana.\nAu début du premier tour à chaque combat, {PlayerName} |améliore| {Value1} cartes aléatoires dans la main jusqu'à la fin du combat."
+          ],
+          "loc.zh-Hans.Description": [
+            "提供基础法力{BaseMana}。\n{PlayerName}的第一回合开始时，随机升级 {Value1} 张手牌。",
+            "提供基础法力{BaseMana}。\n{PlayerName}的第一回合开始时，随机|升级| {Value1} 张手牌。"
+          ],
+          "loc.zh-Hant.Description": [
+            "提供基礎法力{BaseMana}。\n{PlayerName}的第一回合開始時，隨機升級 {Value1} 張手牌。",
+            "提供基礎法力{BaseMana}。\n{PlayerName}的第一回合開始時，隨機|升級| {Value1} 張手牌。"
+          ]
+        },
+        "ShijieSuipian": {
+          "loc.en.Description": [
+            "Adds {BaseMana} to the mana base.\nWhen acquired, choose up to {Value1} card{Value1:plural one='' other='s'} in the library. Replace them with that many random uncommon cards and random rare cards.",
+            "Adds {BaseMana} to the mana base.\nWhen acquired, choose up to {Value1} card{Value1:plural one='' other='s'} in the library. Replace them with that many random Uncommon cards and random Rare cards."
+          ]
+        },
+        "QinaKapian": {
+          "Value1": [
+            2,
+            1
+          ]
+        },
+        "AizheHongshi": {
+          "Value1": [
+            1,
+            2
+          ],
+          "Value2": [
+            1,
+            2
+          ],
+          "loc.en.Description": [
+            "Adds {BaseMana} to the mana base.\nAt the start of {PlayerName}'s turn, gain {Value1} |Firepower| and add {Value2} |Refracted Sunlight{Value2:plural one='' other='s'}| to the discard pile.",
+            "Adds {BaseMana} to the mana base.\nAt the start of {PlayerName}'s first turn each combat, gain {Value1} |Firepower| and add {Value2} |Refracted Sunlight{Value2:plural one='' other='s'}| to the discard pile."
+          ],
+          "loc.es.Description": [
+            "Agrega {BaseMana} al maná base.\nAl comienzo de cada turno de {PlayerName}, gana {Value1} de |Poder| y agrega {Value2} |Luz Solar Refractada{Value2:plural one='' other='s'}| a la pila de descarte.",
+            "Agrega {BaseMana} al maná base.\nAl comienzo del primer turno de {PlayerName} de cada combate, gana {Value1} de |Poder| y agrega {Value2} |Luz Solar Refractada{Value2:plural one='' other='s'}| a la pila de descarte."
+          ],
+          "loc.fr.Description": [
+            "Ajoute {BaseMana} à la base de mana.\nLorsque {PlayerName} débute son tour, gagnez {Value1} |Puissance{Value1:plural one='' other='s'}|, et ajoutez {Value2} |Lumière{Value2:plural one=' Solaire Réfractée' other='s Solaires Réfractées'}| à la pile de défausse.",
+            "Ajoute {BaseMana} à la base de mana.\nAu début du premier tour à chaque combat, {PlayerName} gagne {Value1} |Puissance{Value1:plural one='' other='s'}|, et ajoute {Value2} |Lumière{Value2:plural one=' Solaire Réfractée' other='s Solaires Réfractées'}| à la pile de défausse."
+          ],
+          "loc.ja.Description": [
+            "{BaseMana}マナ基盤に加える。\nターン開始時、 |火力|{Value1}を得て、|日の照射|{Value2}枚を捨て札に加える。",
+            "{BaseMana}マナ基盤に加える。\n戦闘開始時、|火力|{Value1}を得て、|日の照射|{Value2}枚を捨て札に加える。"
+          ],
+          "loc.zh-Hans.Description": [
+            "提供基础法力{BaseMana}。\n{PlayerName}回合开始时，提高 {Value1} 点|火力|，将 {Value2} 张|折射日光|加入弃牌堆。",
+            "提供基础法力{BaseMana}。\n{PlayerName}的第一回合开始时，获得 {Value1} 点|火力|，将 {Value2} 张|折射日光|洗入弃牌堆。"
+          ],
+          "loc.zh-Hant.Description": [
+            "提供基礎法力{BaseMana}。\n{PlayerName}回合開始時，提高 {Value1} 點|火力|，將 {Value2} 張|折射日光|加入棄牌堆。",
+            "提供基礎法力{BaseMana}。\n{PlayerName}的第一回合開始時，獲得 {Value1} 點|火力|，將 {Value2} 張|折射日光|洗入棄牌堆。"
+          ]
+        },
+        "FengshouGuolan": {
+          "Keywords": [
+            "Power",
+            "None"
+          ],
+          "Value1": [
+            20,
+            5
+          ],
+          "Value2": [
+            null,
+            1
+          ],
+          "loc.en.Description": [
+            "Adds {BaseMana} to the mana base.\nWhenever a card is added to the library, gain {Value1} <sprite=\"Point\" name=\"Power\">.",
+            "Adds {BaseMana} to the mana base.\nWhen acquired, {PlayerName} gains {Value1} maximum life.\nWhenever a card is added to the library, {PlayerName} gains {Value2} maximum life."
+          ],
+          "loc.es.Description": [
+            "Agrega {BaseMana} al maná base.\nCada vez que se agrega una carta a la biblioteca, gana {Value1} <sprite=\"Point\" name=\"Power\">.",
+            "Agrega {BaseMana} al maná base.\nCuando se adquiere, {PlayerName} gana {Value1} de vida máxima.\nCada vez que se agrega una carta a la biblioteca, {PlayerName} gana {Value2} de vida máxima."
+          ],
+          "loc.es.Name": [
+            "Cesta de frutas de la cosecha",
+            "Cesta de frutas de la Cosecha"
+          ],
+          "loc.fr.Description": [
+            "Ajoute {BaseMana} à la base de mana.\nChaque fois qu'une carte est ajoutée à la bibliothèque, gagnez {Value1} <sprite=\"Point\" name=\"Power\">.",
+            "Ajoute {BaseMana} à la base de mana.\nUne fois acquise, {PlayerName} gagne {Value1} point{Value1:plural one='' other='s'} de vie maximum.\nChaque fois qu'une carte est ajoutée à la bibliothèque, {PlayerName} gagne {Value2} point{Value2:plural one='' other='s'} de vie maximum."
+          ],
+          "loc.ja.Description": [
+            "マナ基盤に{BaseMana}を加える。\nデッキにカードを加える度、{PlayerName}は<sprite=\"Point\" name=\"Power\">{Value1}を得る。",
+            "マナ基盤に{BaseMana}を加える。\n最大ライフを{Value1}増加させる。\nデッキにカードを加える度、最大ライフを{Value2}増加させる。"
+          ],
+          "loc.zh-Hans.Description": [
+            "提供基础法力{BaseMana}。\n每当一张卡牌进入卡组，{PlayerName}获得 {Value1} 点<sprite=\"Point\" name=\"Power\">。",
+            "提供基础法力{BaseMana}。\n{PlayerName}的最大生命值提高 {Value1} 点。\n每当一张卡牌进入牌库，{PlayerName}最大生命值提高 {Value2} 点。"
+          ],
+          "loc.zh-Hant.Description": [
+            "提供基礎法力{BaseMana}。\n每當一張卡牌進入牌庫，{PlayerName}獲得 {Value1} 點<sprite=\"Point\" name=\"Power\">。",
+            "提供基礎法力{BaseMana}。\n{PlayerName}的最大生命值提高 {Value1} 點。\n每當一張卡牌進入牌庫，{PlayerName}最大生命值提高 {Value2} 點。"
+          ]
+        },
+        "TaiguGouyu": {
+          "Mana": [
+            null,
+            "P"
+          ],
+          "Value1": [
+            5,
+            4
+          ],
+          "loc.en.Description": [
+            "Adds {BaseMana} to the mana base.\nWhen acquired, {PlayerName} gains {Value1} maximum life.",
+            "Adds {BaseMana} to the mana base.\nWhenever {Value1} or more mana is spent to play a card, gain {Mana} at the start of {PlayerName}'s next turn."
+          ],
+          "loc.en.FlavorText": [
+            "The more hooks you have, the higher the maximum life value .",
+            "The more hooks you have, the higher the maximum life value.\nOops, wrong game."
+          ],
+          "loc.es.Description": [
+            "Agrega {BaseMana} al maná base.\nCuando se obtiene, {PlayerName} gana {Value1} de vida máxima.",
+            "Agrega {BaseMana} al maná base.\nSiempre que se gaste {Value1} o más maná para jugar una carta, gana {Mana} al comienzo del siguiente turno de {PlayerName}."
+          ],
+          "loc.es.FlavorText": [
+            "Cuantas más gemas tengas, mayor será tu salud máxima.",
+            "Cuantas más gemas tengas, mayor será tu salud máxima.\nUps, juego equivocado."
+          ],
+          "loc.fr.Description": [
+            "Ajoute {BaseMana} à la base de mana.\nUne fois acquis, {PlayerName} gagne {Value1} point{Value1:plural one='' other='s'} de vie maximum.",
+            "Ajoute {BaseMana} à la base de mana.\nChaque fois que {Value1} ou plus de mana est dépensé pour jouer une carte, gagnez {Mana} au début du prochain tour."
+          ],
+          "loc.fr.FlavorText": [
+            "Plus vous avez de gemmes, plus votre santé maximale est élevée.",
+            "Plus vous avez de gemmes, plus votre santé maximale est élevée.\nOups, trompé de jeu."
+          ],
+          "loc.ja.Description": [
+            "マナ基盤に{BaseMana}を加える。\n取得時、{PlayerName}の最大ライフを{Value1}増加させる。",
+            "マナ基盤に{BaseMana}を加える。\n{Value1}つ以上のマナを払ってカードを使用したの場合、次のターンの開始時{Mana}を得る。"
+          ],
+          "loc.zh-Hans.Description": [
+            "提供基础法力{BaseMana}。\n获取时，{PlayerName}的最大生命值提高 {Value1} 点。",
+            "提供基础法力{BaseMana}。\n打出一张卡牌后，如果实际支付的法力总数不少于 {Value1} ，下回合开始时获得{Mana}。"
+          ],
+          "loc.zh-Hans.FlavorText": [
+            "拥有的勾玉越多，最大生命值越高。",
+            "拥有的勾玉越多，最大生命值越高。\n抱歉，开错游戏了。"
+          ],
+          "loc.zh-Hant.Description": [
+            "提供基礎法力{BaseMana}。\n獲取時，{PlayerName}的最大生命值提高 {Value1} 點。",
+            "提供基礎法力{BaseMana}。\n打出一張卡牌後，如果實際支付的法力總數不少於 {Value1} ，下回合開始時獲得{Mana}。"
+          ],
+          "loc.zh-Hant.FlavorText": [
+            "擁有的勾玉越多，最大生命值越高。",
+            "擁有的勾玉越多，最大生命值越高。\n抱歉，開錯遊戲了。"
+          ]
+        },
+        "GanzhuYao": {
+          "loc.en.Description": [
+            "The next time {PlayerName} would be defeated,heal to maximum life instead. This effect only works once.\nAfter this |Exhibit| has taken effect, {PlayerName}'s maximum life is reduced by {Value1}% and at the start of combat, gain {Value2} |Firepower|.",
+            "The next time {PlayerName} would be defeated, heal to maximum life instead. This effect only works once.\nAfter this |Exhibit| has taken effect, {PlayerName}'s maximum life is reduced by {Value1}% and at the start of combat, gain {Value2} |Firepower|."
+          ]
+        },
+        "Modaoshu": {
+          "loc.en.Description": [
+            "When acquired, choose 1 of {Value1} random neutral rare cards to add to the library.",
+            "When acquired, choose 1 of {Value1} random neutral Rare cards to add to the library."
+          ],
+          "loc.zh-Hans.Description": [
+            "获取时，从 {Value1} 张中立稀有卡牌里，选择至多一张加入牌组。",
+            "获取时，从 {Value1} 张中立稀有卡牌里，选择至多一张加入牌库。"
+          ],
+          "loc.zh-Hant.Description": [
+            "獲取時，從 {Value1} 張中立稀有卡牌裏，選擇最多一張加入牌組。",
+            "獲取時，從 {Value1} 張中立稀有卡牌裏，選擇最多一張加入牌庫。"
+          ]
+        },
+        "TiangouShouji": {
+          "loc.en.Description": [
+            "At the start of {PlayerName}'s first turn each combat, draw {Value1} more cards in addition.",
+            "At the start of {PlayerName}'s first turn each combat, draw {Value1} additional cards."
+          ]
+        },
+        "HuangyouJiqiren": {
+          "loc.zh-Hans.Description": [
+            "在隙间小屋时，|饮茶|时可以选择一张卡牌加入牌组。",
+            "在隙间小屋时，|饮茶|时可以选择一张卡牌加入牌库。"
+          ],
+          "loc.zh-Hant.Description": [
+            "在隙間小屋時，|飲茶|時可以選擇一張卡牌加入牌組。",
+            "在隙間小屋時，|飲茶|時可以選擇一張卡牌加入牌庫。"
+          ]
+        },
+        "JingjieGanzhiyi": {
+          "loc.en.FlavorText": [
+            "\"Why is this a Mythic Rare rank when it's obviously useless?\"",
+            "\"Why is this a Mythic Rare rarity when it's obviously useless?\""
+          ]
+        },
+        "Bingxiang": {
+          "loc.en.FlavorText": [
+            "A box that can freeze ingredients, which the Kappas love.",
+            "A box that can freeze ingredients, which the kappas love."
+          ],
+          "loc.es.FlavorText": [
+            "Una caja que puede congelar ingredientes, que a los Kappas les encanta.",
+            "Una caja que puede congelar ingredientes, que a los kappas les encanta."
+          ]
+        },
+        "BaochunRenou": {
+          "Appearance": [
+            "Anywhere",
+            null
+          ],
+          "BaseManaAmount": [
+            1,
+            null
+          ],
+          "BaseManaColor": [
+            "Green",
+            null
+          ],
+          "HasCounter": [
+            false,
+            null
+          ],
+          "Index": [
+            226,
+            null
+          ],
+          "IsDebug": [
+            false,
+            null
+          ],
+          "IsPooled": [
+            false,
+            null
+          ],
+          "IsSentinel": [
+            false,
+            null
+          ],
+          "Keywords": [
+            "None",
+            null
+          ],
+          "LosableType": [
+            "CantLose",
+            null
+          ],
+          "Order": [
+            10,
+            null
+          ],
+          "Rarity": [
+            "Shining",
+            null
+          ],
+          "RelativeCards": [
+            [],
+            null
+          ],
+          "RelativeEffects": [
+            [],
+            null
+          ],
+          "Revealable": [
+            true,
+            null
+          ],
+          "Value1": [
+            15,
+            null
+          ],
+          "loc.en.Description": [
+            "Adds {BaseMana} to the mana base.\nWhenever {PlayerName} activates her Spell Card, gain {Value1} life.",
+            null
+          ],
+          "loc.en.FlavorText": [
+            "It's Spring!",
+            null
+          ],
+          "loc.en.Name": [
+            "Doll of Announcing Spring",
+            null
+          ],
+          "loc.es.Description": [
+            "Agrega {BaseMana} al maná base.\nCada vez que {PlayerName} activa su Carta Mágica, cura {Value1} de vida.",
+            null
+          ],
+          "loc.es.FlavorText": [
+            "¡Es Primavera!",
+            null
+          ],
+          "loc.es.Name": [
+            "Muñeca Anunciando la Primavera",
+            null
+          ],
+          "loc.fr.Description": [
+            "Ajoute {BaseMana} à la base de mana.\nÀ chaque fois que {PlayerName} active sa |Carte Sort|, gagnez {Value1} point{Value1:plural one='' other='s'} de vie.",
+            null
+          ],
+          "loc.fr.FlavorText": [
+            "Le printemps arrive !",
+            null
+          ],
+          "loc.fr.Name": [
+            "Poupée du Printemps",
+            null
+          ],
+          "loc.it.Description": [
+            "Aggiungi {BaseMana} al mana base.\nQuando {PlayerName} attiva la sua Carta Incantesimo, ottieni {Value1} vita.",
+            null
+          ],
+          "loc.it.FlavorText": [
+            "È arrivata la primavera!",
+            null
+          ],
+          "loc.ja.Description": [
+            "マナ基盤に{BaseMana}を加える。\nスペルカードを使用した時、{PlayerName}のライフを{Value1}回復する。",
+            null
+          ],
+          "loc.ja.FlavorText": [
+            "春ですよー！",
+            null
+          ],
+          "loc.ja.Name": [
+            "春告げ人形",
+            null
+          ],
+          "loc.ko.Description": [
+            "마나 풀에 {BaseMana}가 추가됩니다.\n|스펠| 사용 시, 체력을 {Value1} 회복합니다.",
+            null
+          ],
+          "loc.ko.FlavorText": [
+            "봄이에요!",
+            null
+          ],
+          "loc.pl.Description": [
+            "Dodaje {BaseMana} do bazy many.\nGdy {PlayerName} aktywuje swoją |Kartę Zaklęć|, ulecz {Value1:plural one='% punkt' few='% punkty' many='% punktów'} życia.",
+            null
+          ],
+          "loc.pl.FlavorText": [
+            "Jest Wiosna!",
+            null
+          ],
+          "loc.pt.FlavorText": [
+            "É primavera!",
+            null
+          ],
+          "loc.pt.Name": [
+            "Boneca da Primavera",
+            null
+          ],
+          "loc.ru.Description": [
+            "Добавляет {BaseMana} к вашей |базовой мане|.\nВосполняет {Value1} здоровья, когда {PlayerName} активирует её |Спеллкарту|.",
+            null
+          ],
+          "loc.zh-Hans.Description": [
+            "提供基础法力{BaseMana}。\n使用符卡后，{PlayerName}恢复 {Value1} 点生命。",
+            null
+          ],
+          "loc.zh-Hans.FlavorText": [
+            "春天到了！",
+            null
+          ],
+          "loc.zh-Hans.Name": [
+            "报春的人偶",
+            null
+          ],
+          "loc.zh-Hant.Description": [
+            "提供基礎法力{BaseMana}。\n使用符卡後，{PlayerName}恢復 {Value1} 點生命。",
+            null
+          ],
+          "loc.zh-Hant.FlavorText": [
+            "春天到了！",
+            null
+          ],
+          "loc.zh-Hant.Name": [
+            "報春的人偶",
+            null
+          ]
+        }
+      }
+    },
+    "GapOption": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "DrinkTea": {
+          "loc.zh-Hant.AdditionalHeal": [
+            "額外回複 ({AdditionalHeal}) 生命",
+            "額外回復 ({AdditionalHeal}) 生命"
+          ],
+          "loc.zh-Hant.AdditionalPower": [
+            "額外回複 ({AdditionalPower}) 能量",
+            "額外回復 ({AdditionalPower}) 能量"
+          ],
+          "loc.zh-Hant.Description": [
+            "回複最大生命值的 {Rate}% ({Value})",
+            "回復最大生命值的 {Rate}% ({Value})"
+          ]
+        },
+        "UpgradeCard": {
+          "loc.es.Description": [
+            "Mejora una Carta de la librería.",
+            "Mejora una Carta de la biblioteca."
+          ],
+          "loc.zh-Hans.Description": [
+            "升级牌组中的一张牌",
+            "升级牌库中的一张牌"
+          ],
+          "loc.zh-Hant.Description": [
+            "升級牌組中的一張牌",
+            "升級牌庫中的一張牌"
+          ]
+        },
+        "UpgradeBaota": {
+          "loc.zh-Hant.Name": [
+            "彙集",
+            "匯集"
+          ]
+        }
+      }
+    },
+    "JadeBox": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "StartWithMythic": {
+          "loc.es.Description": [
+            "Elige uno de los |Tesoros| de Kaguya. al comienzo del juego. Puede usarse en una dificultad Normal o superior para acceder al |b:Acto Final|.\nTen en cuenta que esto resultará en una partida muy fácil.",
+            "Elige uno de los |Tesoros| de Kaguya. al comienzo del juego. Puede usarse en una dificultad Normal o superior para acceder al |b:Acto Final|.\nTenga en cuenta que esto dará como resultado una partida muy fácil."
+          ],
+          "loc.ko.Description": [
+            "|비보| 중 하나를 고르고 시작합니다. 노말 이상 난이도에서 |b:최종장|에 진입할 수 있습니다.\n게임이 매우 쉬워집니다.",
+            "|비보| 중 하나를 고르고 시작합니다. 노말 이상 난이도에서 |b:최종장|에 진입할 수 있습니다.\n게임의 난이도를 매우 쉽게 만듭니다."
+          ]
+        },
+        "TwoColorStart": {
+          "loc.en.Description": [
+            "Start with both of the character's starting Exhibits, and the fifth mana in the mana base is changed to {Mana}.\nNote that this will result in a very easy run.",
+            "Start with both of the character's starting Exhibits, and the fifth mana in the mana base is changed to {Mana}.\nPlease note that this will result in a very easy run."
+          ],
+          "loc.ja.Description": [
+            "両キャラクターの初期展示品でゲームを開始し、5番目のるマナの色を{Mana}に変更します。",
+            "キャラクターの初期展示品を両方持っている状態で攻略を開始し、5番目のマナの色を{Mana}に変化します。\nゲームの難易度が大幅に下げることになります。"
+          ],
+          "loc.ko.Description": [
+            null,
+            "시작 전시품을 두 개 다 들고 시작합니다. 다섯번째 마나가 {Mana}로 변합니다.\n게임의 난이도를 매우 쉽게 만듭니다."
+          ],
+          "loc.ko.Name": [
+            null,
+            "최대 전력"
+          ],
+          "loc.zh-Hant.Description": [
+            "以兩個角色初始展品開始遊戲，第五點法力顏色改為{Mana}。\n這會大幅降低遊戲難度。",
+            "以兩個角色的初始展品開始遊戲，第五點法力顏色改為{Mana}。\n這會大幅降低遊戲難度。"
+          ]
+        },
+        "FourCards": {
+          "loc.fr.Description": [
+            "Lorsqu'une carte est ajoutée à la bibliothèque, s'il s'agit d'une carte commune/inhabituelle, rajoutez {Value1}/{Value2} copies.",
+            "Lorsqu'une carte de récompense ou boutique est ajoutée à la bibliothèque, s'il s'agit d'une carte commune/inhabituelle, rajoutez {Value1}/{Value2} copies."
+          ],
+          "loc.zh-Hans.Description": [
+            "奖励和商店卡牌进入卡组时，如果它是普通/罕见牌，将它的 {Value1}/{Value2} 张复制加入卡组。",
+            "奖励和商店卡牌进入牌库时，如果它是普通/罕见牌，将它的 {Value1}/{Value2} 张复制加入牌库。"
+          ],
+          "loc.zh-Hant.Description": [
+            "獎勵及商店卡牌進入牌庫時，如果它是普通/罕見牌，將它的 {Value1}/{Value2} 張複製加入卡組。",
+            "獎勵及商店卡牌進入牌庫時，如果它是普通/罕見牌，將它的 {Value1}/{Value2} 張複製加入牌庫。"
+          ]
+        },
+        "QuickAct1": {
+          "loc.zh-Hant.Name": [
+            "電光火石",
+            "電光石火"
+          ]
+        }
+      }
+    },
+    "Keyword": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Friend": {
+          "loc.ru.Description": [
+            "Призывает |Напарника|. \nЕго <sprite=\"Passive\" name=\"x\"> |f:Пассивный эффект| срабатывает только один раз за ход (обычно в конце вашего хода).\nЭту карту можно разыграть повторно, чтобы активировать её <sprite=\"Active\" name=\"x\"> |a:Активный эффект| или <sprite=\"Ultimate\" name=\"x\"> |u:Ультимативный эффект|.",
+            "Призывает |Напарника|. \nЕго <sprite=\"Passive\" name=\"x\"> |f:Пассивный навык| срабатывает только один раз за ход (обычно в конце вашего хода).\nЭту карту можно разыграть повторно, чтобы активировать её <sprite=\"Active\" name=\"x\"> |a:Активный навык| или <sprite=\"Ultimate\" name=\"x\"> |u:Ультимативный навык|."
+          ]
+        }
+      }
+    },
+    "Rule": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "DamageType": {
+          "loc.zh-Hant.Description": [
+            "總共有 3 種傷害類型：「攻擊傷害」、「直接傷害」及「失去生命」。\n遊戲中大部分的傷害都是「攻擊傷害」，它可以被火力、虛弱、爆發、閃避、精準等關鍵字所調整，亦可以被格擋、護盾所抵擋。畫面表現上往往是彈幕或激光。\n「直接傷害」及「失去生命」則往往表現為瞬間生效的周身特效，它們不會跟大部分關鍵字互動；其中「直接傷害」可以被格擋、護盾所抵擋，生命流失不能。\n一一將前兩種傷害類型列出會顯得非常繁瑣，所以文本上不做區分，基本上沒有彈幕演出的傷害都是指「直接傷害」。",
+            "總共有 3 種傷害類型：「攻擊傷害」、「直接傷害」及「失去生命」。\n遊戲中大部分的傷害都是「攻擊傷害」，它可以被火力、虛弱、爆發、閃避、精準等關鍵字所調整，亦可以被格擋、護盾所抵擋。畫面表現上往往是彈幕或激光。\n「直接傷害」及「失去生命」則表現為瞬間生效的周身特效，它們不會跟大部分關鍵字互動；其中「直接傷害」可以被格擋、護盾所抵擋，生命流失不能。\n一一將前兩種傷害類型列出會顯得非常繁瑣，所以文本上不做區分，基本上沒有彈幕演出的傷害都是指「直接傷害」。"
+          ]
+        },
+        "BossLoot": {
+          "loc.zh-Hant.Description": [
+            "擊敗Boss時，會先掉落右上角的光耀展品，它根據Boss是誰來決定。\n第一幕Boss會從她的兩個初始展品裏隨機一個，後續Boss會根據她的顔色來隨一個中立光耀展品（比如蕾米莉亞是紅色）。\n然後決定左上角的光耀展品，它是一個中立光耀展品。它的顔色必須與右上角那個不同，它的顔色必須屬於玩家既有的基礎法力顔色。\n最後決定下方的光耀展品，它是一個中立光耀展品。它與前兩者的顔色不同，它可以隨到類似於「氣派的油畫」這樣不提供基礎法力的光耀展品。\n\n當一個位置的隨機池裏，所有符合條件的展品都已經在這局遊戲裏出現過時，會隨機一個普通到稀有的展品作為替代。（通常發生在右上角那個，打完第三幕Boss時）",
+            "擊敗Boss時，會先掉落右上角的光耀展品，它根據Boss是誰來決定。\n第一幕Boss會從她的兩個初始展品裏隨機一個，後續Boss會根據她的顔色來隨機選定一個中立光耀展品（比如蕾米莉亞是紅色）。\n然後決定左上角的光耀展品，它是一個中立光耀展品。它的顔色必須與右上角那個不同，它的顔色必須屬於玩家既有的基礎法力顔色。\n最後決定下方的光耀展品，它是一個中立光耀展品。它與前兩者的顔色不同，它可以選到類似於「氣派的油畫」這樣不提供基礎法力的光耀展品。\n\n當一個位置的隨機池裏，所有符合條件的展品都已經在這局遊戲裏出現過時，會隨機選一個普通到稀有的展品作為替代。（通常發生在右上角那個，打完第三幕Boss時）"
+          ]
+        }
+      }
+    },
+    "Spell": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "死灰复燃": {
+          "loc.zh-Hant.Name": [
+            "死灰複燃",
+            "死灰復燃"
+          ]
+        },
+        "光风霁月": {
+          "loc.zh-Hant.Name": [
+            "光風霁月",
+            "光風霽月"
+          ]
+        }
+      }
+    },
+    "StatusEffect": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "LockedOn": {
+          "loc.en.Brief": [
+            "{OwnerName} takes more damage from attacks.\nLose 1 |Lock On| at the start of each round.",
+            "{OwnerName} takes more damage from attacks.\nLose 1 |Lock On| at the start of each turn."
+          ],
+          "loc.en.Description": [
+            "{OwnerName} takes {Level} more damage from attacks.\nLose 1 |Lock On| at the start of each round.",
+            "{OwnerName} takes {Level} more damage from attacks.\nLose 1 |Lock On| at the start of each turn."
+          ]
+        },
+        "Graze": {
+          "loc.en.Brief": [
+            "{OwnerName} takes 0 damage from attacks.\nLose 1 |Graze| when attacked or at the start of each round.",
+            "{OwnerName} takes 0 damage from attacks.\nLose 1 |Graze| when attacked or at the start of each turn."
+          ]
+        },
+        "LimitedDamage": {
+          "loc.zh-Hant.Brief": [
+            "{OwnerName}每回合只能受到一定數量的傷害。",
+            "{OwnerName}每回合只能受到一定的傷害。"
+          ]
+        },
+        "Interview": {
+          "loc.zh-Hant.Description": [
+            "{OwnerName}在事件發生的第一線採訪。",
+            "{OwnerName}在異變發生的第一線採訪。"
+          ]
+        },
+        "InterviewDone": {
+          "loc.zh-Hant.Description": [
+            "{OwnerName}拼湊出了事件的真相！\n她會發行《文文。新聞》特別刊。",
+            "{OwnerName}拼湊出了異變的真相！\n她會發行《文文。新聞》特別刊。"
+          ]
+        },
+        "RinSummon": {
+          "loc.zh-Hant.Description": [
+            "{OwnerName}下一次能複活 {Level} 個怨靈。\n每 {Limit} 回合自動恢復一層。",
+            "{OwnerName}下一次能復活 {Level} 個怨靈。\n每 {Limit} 回合自動恢復一層。"
+          ],
+          "loc.zh-Hant.Name": [
+            "怨靈複活",
+            "怨靈復活"
+          ]
+        },
+        "Emi": {
+          "loc.zh-Hant.Name": [
+            "電磁幹擾",
+            "電磁干擾"
+          ]
+        },
+        "TurnStartPurify": {
+          "loc.en.Description": [
+            "At the start of {PlayerName}'s next turn, |Purify| {Level}.\nRemove this effect at the end of the round.",
+            "At the start of {PlayerName}'s next turn, |Purify| {Level}.\nRemove this effect at the end of the turn."
+          ]
+        },
+        "EnemyTuanzi": {
+          "loc.zh-Hant.Name": [
+            "好食的團子",
+            "好食的糰子"
+          ]
+        },
+        "SihunYuSe": {
+          "loc.zh-Hant.Name": [
+            "散發邪氣的挂墜",
+            "散發邪氣的掛墜"
+          ]
+        },
+        "QiannianShenqiSe": {
+          "loc.en.Description": [
+            "{PlayerName} may only draw up to {Limit} cards each round.\n|d:({Count} card{Count:plural one='' other='s'} left.)|",
+            "{PlayerName} may only draw up to {Limit} cards each turn.\n|d:({Count} card{Count:plural one='' other='s'} left.)|"
+          ]
+        },
+        "SplitPotionSe": {
+          "loc.zh-Hant.Name": [
+            "增産劑",
+            "增產劑"
+          ]
+        },
+        "TimeAuraSe": {
+          "loc.zh-Hant.Name": [
+            "時域沖擊",
+            "時域衝擊"
+          ]
+        },
+        "MihuanJackSe": {
+          "loc.zh-Hant.Brief": [
+            "回合開始時，獲得若干層|時域沖擊|。",
+            "回合開始時，獲得若干層|時域衝擊|。"
+          ],
+          "loc.zh-Hant.Description": [
+            "回合開始時，獲得 {Level} 層|時域沖擊|。",
+            "回合開始時，獲得 {Level} 層|時域衝擊|。"
+          ]
+        },
+        "DangerousMagicianSe": {
+          "loc.zh-Hant.Brief": [
+            "每當一張|飛刀|生效時，{PlayerName}獲得若干層|時域沖擊|。",
+            "每當一張|飛刀|生效時，{PlayerName}獲得若干層|時域衝擊|。"
+          ],
+          "loc.zh-Hant.Description": [
+            "每當一張|飛刀|生效時，{PlayerName}獲得 {Level} 層|時域沖擊|。",
+            "每當一張|飛刀|生效時，{PlayerName}獲得 {Level} 層|時域衝擊|。"
+          ]
+        },
+        "ShannvAbilitySe": {
+          "loc.en.Name": [
+            "Unknown Fever",
+            "Unexplained Fever"
+          ]
+        },
+        "YouxiangMoonSe": {
+          "loc.en.Brief": [
+            "At the start of {PlayerName}'s turn, add |Midsummer Flowers| to the hand. They have |Ethereal|.",
+            "At the start of {PlayerName}'s turn, add |Midsummer Flowers| to the hand."
+          ],
+          "loc.en.Description": [
+            "At the start of {PlayerName}'s turn, add {Level} |Midsummer Flowers| to the hand. {Level:plural one='It has' other='They have'} |Ethereal|.",
+            "At the start of {PlayerName}'s turn, add {Level} |Midsummer Flowers| to the hand."
+          ],
+          "loc.es.Brief": [
+            "Al comienzo del turno de {PlayerName}, agrega |Flores de verano| a la mano. Tienen |Etéreo|.",
+            "Al comienzo del turno de {PlayerName}, agrega |Flores de verano| a la mano."
+          ],
+          "loc.es.Description": [
+            "Al comienzo del turno de {PlayerName}, agrega {Level} |Flores de Verano| a la mano {Level:plural one='Tiene' other='Tienen'} |Etéreo|.",
+            "Al comienzo del turno de {PlayerName}, agrega {Level} |Flores de Verano| a la mano."
+          ],
+          "loc.fr.Brief": [
+            "Lorsque {PlayerName} débute son tour, ajoutez des |Fleurs d'Été| avec |Éthéré| à votre main.",
+            "Lorsque {PlayerName} débute son tour, ajoutez des |Fleurs d'Été| à votre main."
+          ],
+          "loc.fr.Description": [
+            "Lorsque {PlayerName} débute son tour, ajoutez {Level} |Fleur{Level:plural one='' other='s'} d'Été| avec |Éthéré| à votre main.",
+            "Lorsque {PlayerName} débute son tour, ajoutez {Level} |Fleur{Level:plural one='' other='s'} d'Été| à votre main."
+          ],
+          "loc.ja.Brief": [
+            "{PlayerName}のターン開始時に、|虚無|を持つ|真夏の花|を手札に加える。",
+            "{PlayerName}のターン開始時に、|真夏の花|を手札に加える。"
+          ],
+          "loc.ja.Description": [
+            "{PlayerName}のターン開始時に、|虚無|を持つ|真夏の花|を{Level}枚手札に加える。",
+            "{PlayerName}のターン開始時に、|真夏の花|を{Level}枚手札に加える。"
+          ],
+          "loc.zh-Hans.Brief": [
+            "{PlayerName}的回合开始时，将若干张具有|虚无|的|盛夏之花|加入手中。",
+            "{PlayerName}的回合开始时，将若干张|盛夏之花|加入手中。"
+          ],
+          "loc.zh-Hans.Description": [
+            "{PlayerName}的回合开始时，将 {Level} 张具有|虚无|的|盛夏之花|加入手中。",
+            "{PlayerName}的回合开始时，将 {Level} 张|盛夏之花|加入手中。"
+          ],
+          "loc.zh-Hant.Brief": [
+            "{PlayerName}的回合開始時，將若干張具有|虛無|的|盛夏之花|加入手中。",
+            "{PlayerName}的回合開始時，將若干張|盛夏之花|加入手中。"
+          ],
+          "loc.zh-Hant.Description": [
+            "{PlayerName}的回合開始時，將 {Level} 張具有|虛無|的|盛夏之花|加入手中。",
+            "{PlayerName}的回合開始時，將 {Level} 張|盛夏之花|加入手中。"
+          ]
+        },
+        "DizangLoveSe": {
+          "loc.en.Brief": [
+            "Whenever a common card is played, {OwnerName} gains |Temporary Firepower|.",
+            "Whenever a Common card is played, {OwnerName} gains |Temporary Firepower|."
+          ],
+          "loc.en.Description": [
+            "Whenever a common card is played, {OwnerName} gains {Level} |Temporary Firepower|.",
+            "Whenever a Common card is played, {OwnerName} gains {Level} |Temporary Firepower|."
+          ]
+        },
+        "SkyWaterSe": {
+          "loc.zh-Hant.Name": [
+            "天水的奇迹",
+            "天水的奇蹟"
+          ]
+        }
+      }
+    },
+    "UltimateSkill": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "ReimuUltR": {
+          "loc.en.Description": [
+            "Deal {Damage} |Accurate| damage {Value1} times.",
+            "Deal {Damage} damage {Value1} times. |Accurate|"
+          ]
+        }
+      }
+    }
+  },
+  "files": {
+    "added": [
+      "assets/AA/CardImages/Character/3.Sakuya/BackOfKnife酒醉的蝴蝶.webp",
+      "assets/AA/CardImages/Character/3.Sakuya/GroupOfKnife酒醉的蝴蝶.webp",
+      "assets/AA/CardImages/Character/5.Koishi/CloseMemory.webp",
+      "assets/AA/CardImages/Character/6.Alice/DollFactory.webp",
+      "assets/AA/UI/Exhibits/HuashanBaiyaosheng.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/3.Sakuya/BackOfKnife酒醉的蝴蝶.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/3.Sakuya/GroupOfKnife酒醉的蝴蝶.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/5.Koishi/CloseMemory.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/6.Alice/DollFactory.webp",
+      "card/Correct Way to Use Sakuya+.webp",
+      "card/Correct Way to Use Sakuya.webp",
+      "card/Danmaku Notes+.webp",
+      "card/Danmaku Notes.webp",
+      "card/Hourai's Sea of Trees+.webp",
+      "card/Hourai's Sea of Trees.webp",
+      "card/Icicle Dance+.webp",
+      "card/Icicle Dance.webp",
+      "card/Unexplained Fever+.webp",
+      "card/Unexplained Fever.webp",
+      "card/Wrong Way to Use Sakuya+.webp",
+      "card/Wrong Way to Use Sakuya.webp",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Shining/HuashanBaiyaosheng.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Stages/SingleRouteStage3.cs"
+    ],
+    "changed": [
+      "assets/AA/CardImages/Character/3.Sakuya/BackOfKnife.webp",
+      "assets/AA/CardImages/Character/3.Sakuya/GroupOfKnife.webp",
+      "assets/AA/CardImages/Neutral/9.MultiColor/PatchouliLibrary.webp",
+      "assets/AA/CardImages/Neutral/9.MultiColor/YukariFriend.webp",
+      "assets/Resources/fonts/Alibaba-PuHuiTi-Bold SDF Atlas.webp",
+      "assets/Resources/fonts/Alibaba-PuHuiTi-Light SDF Atlas.webp",
+      "assets/Resources/fonts/AozoraMincho-bold Japan SDF Atlas.webp",
+      "assets/Resources/fonts/FZKTK SDF Atlas.webp",
+      "assets/Resources/fonts/SourceHanSansSC-Regular Atlas.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/3.Sakuya/BackOfKnife.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/3.Sakuya/GroupOfKnife.webp",
+      "assets/card-art-adjusted/AA/CardImages/Neutral/9.MultiColor/PatchouliLibrary.webp",
+      "assets/card-art-adjusted/AA/CardImages/Neutral/9.MultiColor/YukariFriend.webp",
+      "card/Absolute Zero+.webp",
+      "card/Absolute Zero.webp",
+      "card/Accidental Dodge+.webp",
+      "card/Accidental Dodge.webp",
+      "card/Beauties of Nature+.webp",
+      "card/Beauties of Nature.webp",
+      "card/Dumpster Diving+.webp",
+      "card/Dumpster Diving.webp",
+      "card/Exteeending Aaaarm+.webp",
+      "card/Exteeending Aaaarm.webp",
+      "card/Faith of Native God+.webp",
+      "card/Faith of Native God.webp",
+      "card/False Moon+.webp",
+      "card/False Moon.webp",
+      "card/Fleeting Fantasy.webp",
+      "card/Four of a Kind+.webp",
+      "card/Four of a Kind.webp",
+      "card/Ice Block+.webp",
+      "card/Ice Block.webp",
+      "card/Instant Bodhi+.webp",
+      "card/Instant Bodhi.webp",
+      "card/Luminous Mushroom+.webp",
+      "card/Luminous Mushroom.webp",
+      "card/Meditation+.webp",
+      "card/Meditation.webp",
+      "card/Midsummer Flowers+.webp",
+      "card/Midsummer Flowers.webp",
+      "card/My Knife's Recursions+.webp",
+      "card/My Knife's Recursions.webp",
+      "card/Open Universe+.webp",
+      "card/Open Universe.webp",
+      "card/Quantum Tunneling+.webp",
+      "card/Quantum Tunneling.webp",
+      "card/Sharp Knife Express+.webp",
+      "card/Sharp Knife Express.webp",
+      "card/Shikigami Protection+.webp",
+      "card/Shikigami Protection.webp",
+      "card/Unmoving Great Library+.webp",
+      "card/Unmoving Great Library.webp",
+      "card/Yukari, Boundary of Fantasy+.webp",
+      "card/Yukari, Boundary of Fantasy.webp",
+      "card/_CloseMemory.Name_+.webp",
+      "card/_CloseMemory.Name_.webp",
+      "card/index.json",
+      "config/CardConfig.json",
+      "config/ExhibitConfig.json",
+      "dialogue/Adventure/Debut.yarn",
+      "dialogue/Adventure/EternityAscension.yarn",
+      "dialogue/Adventure/HecatiaTshirt.yarn",
+      "dialogue/Adventure/KaguyaVersusMokou.yarn",
+      "dialogue/Adventure/NazrinDetect.yarn",
+      "dialogue/Adventure/RemiliaMeet.yarn",
+      "dialogue/Adventure/SatoriCounseling.yarn",
+      "dialogue/Adventure/ShinmyoumaruForge.yarn",
+      "dialogue/Adventure/SumirekoGathering.yarn",
+      "dialogue/SelectOpponent.yarn",
+      "dialogue/StartupSelectCard.yarn",
+      "loc/en/Achievement.yaml",
+      "loc/en/Card.yaml",
+      "loc/en/Common.yaml",
+      "loc/en/Dialogs/Adventure/Debut.yaml",
+      "loc/en/Dialogs/Adventure/EternityAscension.yaml",
+      "loc/en/Dialogs/Adventure/HecatiaTshirt.yaml",
+      "loc/en/Dialogs/Adventure/KaguyaVersusMokou.yaml",
+      "loc/en/Dialogs/Adventure/NazrinDetect.yaml",
+      "loc/en/Dialogs/Adventure/RemiliaMeet.yaml",
+      "loc/en/Dialogs/Adventure/SatoriCounseling.yaml",
+      "loc/en/Dialogs/Adventure/ShinmyoumaruForge.yaml",
+      "loc/en/Dialogs/Adventure/SumirekoGathering.yaml",
+      "loc/en/Dialogs/SelectOpponent.yaml",
+      "loc/en/Dialogs/StartupSelectCard.yaml",
+      "loc/en/Exhibit.yaml",
+      "loc/en/JadeBox.yaml",
+      "loc/en/StatusEffect.yaml",
+      "loc/en/UltimateSkill.yaml",
+      "loc/es/Achievement.yaml",
+      "loc/es/Card.yaml",
+      "loc/es/Common.yaml",
+      "loc/es/Dialogs/Adventure/Debut.yaml",
+      "loc/es/Dialogs/Adventure/EternityAscension.yaml",
+      "loc/es/Dialogs/Adventure/HecatiaTshirt.yaml",
+      "loc/es/Dialogs/Adventure/KaguyaVersusMokou.yaml",
+      "loc/es/Dialogs/Adventure/RemiliaMeet.yaml",
+      "loc/es/Dialogs/Adventure/SatoriCounseling.yaml",
+      "loc/es/Dialogs/Adventure/ShinmyoumaruForge.yaml",
+      "loc/es/Dialogs/SelectOpponent.yaml",
+      "loc/es/Dialogs/StartupSelectCard.yaml",
+      "loc/es/EnemyUnit.yaml",
+      "loc/es/Exhibit.yaml",
+      "loc/es/GapOption.yaml",
+      "loc/es/JadeBox.yaml",
+      "loc/es/StatusEffect.yaml",
+      "loc/fr/Achievement.yaml",
+      "loc/fr/Card.yaml",
+      "loc/fr/Common.yaml",
+      "loc/fr/Dialogs/SelectOpponent.yaml",
+      "loc/fr/Exhibit.yaml",
+      "loc/fr/JadeBox.yaml",
+      "loc/fr/StatusEffect.yaml",
+      "loc/it/Exhibit.yaml",
+      "loc/ja/Card.yaml",
+      "loc/ja/Dialogs/SelectOpponent.yaml",
+      "loc/ja/Exhibit.yaml",
+      "loc/ja/JadeBox.yaml",
+      "loc/ja/StatusEffect.yaml",
+      "loc/ko/Card.yaml",
+      "loc/ko/Dialogs/Adventure/Debut.yaml",
+      "loc/ko/Exhibit.yaml",
+      "loc/ko/JadeBox.yaml",
+      "loc/pl/Card.yaml",
+      "loc/pl/Exhibit.yaml",
+      "loc/pt/Exhibit.yaml",
+      "loc/ru/Card.yaml",
+      "loc/ru/Common.yaml",
+      "loc/ru/Dialogs/Adventure/AssistKagerou.yaml",
+      "loc/ru/Dialogs/Adventure/BackgroundDancers.yaml",
+      "loc/ru/Dialogs/Adventure/BuduSuanming.yaml",
+      "loc/ru/Dialogs/Adventure/Debut.yaml",
+      "loc/ru/Dialogs/Adventure/DoremyPortal.yaml",
+      "loc/ru/Exhibit.yaml",
+      "loc/ru/Keyword.yaml",
+      "loc/vi/Dialogs/Adventure/MikeInvest.yaml",
+      "loc/vi/Dialogs/Adventure/MikoDonation.yaml",
+      "loc/vi/Dialogs/Adventure/YoumuDelivery.yaml",
+      "loc/zh-Hans/BluePoint.yaml",
+      "loc/zh-Hans/Card.yaml",
+      "loc/zh-Hans/Common.yaml",
+      "loc/zh-Hans/Dialogs/SelectOpponent.yaml",
+      "loc/zh-Hans/Exhibit.yaml",
+      "loc/zh-Hans/GapOption.yaml",
+      "loc/zh-Hans/JadeBox.yaml",
+      "loc/zh-Hans/StatusEffect.yaml",
+      "loc/zh-Hant/BluePoint.yaml",
+      "loc/zh-Hant/Card.yaml",
+      "loc/zh-Hant/Common.yaml",
+      "loc/zh-Hant/Dialogs/Adventure/Debut.yaml",
+      "loc/zh-Hant/Dialogs/Adventure/HatateInterview.yaml",
+      "loc/zh-Hant/Dialogs/Adventure/KaguyaVersusMokou.yaml",
+      "loc/zh-Hant/Dialogs/Adventure/RumiaDriving.yaml",
+      "loc/zh-Hant/Dialogs/Adventure/TewiThreat.yaml",
+      "loc/zh-Hant/Dialogs/Adventure/YachieOppression.yaml",
+      "loc/zh-Hant/Dialogs/Adventure/YorigamiSisters.yaml",
+      "loc/zh-Hant/Dialogs/Adventure/YoumuDelivery.yaml",
+      "loc/zh-Hant/Dialogs/Battle/IntoFinal.yaml",
+      "loc/zh-Hant/Dialogs/Battle/Reimu1.yaml",
+      "loc/zh-Hant/Dialogs/Opening.yaml",
+      "loc/zh-Hant/Dialogs/SelectOpponent.yaml",
+      "loc/zh-Hant/Dialogs/YukariProvide.yaml",
+      "loc/zh-Hant/EnemyUnit.yaml",
+      "loc/zh-Hant/Exhibit.yaml",
+      "loc/zh-Hant/GapOption.yaml",
+      "loc/zh-Hant/JadeBox.yaml",
+      "loc/zh-Hant/Rule.yaml",
+      "loc/zh-Hant/Spell.yaml",
+      "loc/zh-Hant/StatusEffect.yaml",
+      "src/LBoL.Core/LBoL.Core/GameRunController.cs",
+      "src/LBoL.Core/LBoL.Core/Stage.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Character.Reimu/Qingshan.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Neutral.Green/YouxiangMoon.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Neutral.Green/YouxiangMoonSe.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Shining/AizheHongshi.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Shining/CirnoG.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Shining/FengshouGuolan.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Shining/ReimuW.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Shining/TaiguGouyu.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Stages/SingleRouteStage2.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.I10N/LocalizedText.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/CardDetailPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/VnPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation/GameMaster.cs"
+    ],
+    "removed": [
+      "assets/Resources/fonts/FZKTK SDF Atlas 1.webp",
+      "card/Circular Steps+.webp",
+      "card/Circular Steps.webp",
+      "card/Danmaku Study+.webp",
+      "card/Danmaku Study.webp",
+      "card/Deep Freeze+.webp",
+      "card/Deep Freeze.webp",
+      "card/Sakuya Manuals+.webp",
+      "card/Sakuya Manuals.webp",
+      "card/Tree-Ocean of Hourai+.webp",
+      "card/Tree-Ocean of Hourai.webp",
+      "card/Unknown Fever+.webp",
+      "card/Unknown Fever.webp",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Shining/BaochunRenou.cs"
+    ],
+    "renamed": []
+  }
+}

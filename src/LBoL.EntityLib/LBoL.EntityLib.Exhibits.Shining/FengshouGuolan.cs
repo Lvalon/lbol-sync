@@ -7,6 +7,12 @@ namespace LBoL.EntityLib.Exhibits.Shining;
 [UsedImplicitly]
 public sealed class FengshouGuolan : ShiningExhibit
 {
+	protected override void OnGain(PlayerUnit player)
+	{
+		base.OnGain(player);
+		GameRun.GainMaxHp(Value1);
+	}
+
 	protected override void OnAdded(PlayerUnit player)
 	{
 		HandleGameRunEvent(GameRun.DeckCardsAdded, OnDeckCardAdded);
@@ -15,6 +21,6 @@ public sealed class FengshouGuolan : ShiningExhibit
 	private void OnDeckCardAdded(CardsEventArgs args)
 	{
 		NotifyActivating();
-		GameRun.GainPower(args.Cards.Length * Value1, triggerVisual: true);
+		GameRun.GainMaxHp(Value2);
 	}
 }

@@ -92,6 +92,8 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 
 	private CardWidget _centerCardStyle;
 
+	private const float MaxTooltipHeight = 1800f;
+
 	public override PanelLayer Layer => PanelLayer.Topmost;
 
 	private CardWidget CenterCardStyle
@@ -232,22 +234,27 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 		_currentTooltip = UnityEngine.Object.Instantiate(tooltipPrefab, subWidgetGroup.transform);
 		_currentTooltip.gameObject.SetActive(value: true);
 		_currentTooltip.SetCard(card);
+		if (_currentTooltip.RectTransform.sizeDelta.y * _currentTooltip.RectTransform.localScale.y > 1800f)
+		{
+			float num = Mathf.Max(1f, 1800f / _currentTooltip.RectTransform.sizeDelta.y);
+			_currentTooltip.RectTransform.localScale = new Vector3(num, num);
+		}
 		foreach (CardWidget relativeCardWidget in relativeCardWidgets)
 		{
 			relativeCardWidget.gameObject.SetActive(value: false);
 		}
-		int num = 0;
+		int num2 = 0;
 		foreach (Card item3 in card.EnumerateRelativeCards())
 		{
-			if (num >= relativeCardWidgets.Count())
+			if (num2 >= relativeCardWidgets.Count())
 			{
 				Debug.LogWarning(card.DebugName + " has too many relative cards");
 				break;
 			}
-			relativeCardWidgets[num].gameObject.SetActive(value: true);
-			relativeCardWidgets[num].Card = item3;
-			relativeCardWidgets[num].name = "RelativeCard:" + item3.Name;
-			num++;
+			relativeCardWidgets[num2].gameObject.SetActive(value: true);
+			relativeCardWidgets[num2].Card = item3;
+			relativeCardWidgets[num2].name = "RelativeCard:" + item3.Name;
+			num2++;
 		}
 		upgradeSwitch.gameObject.SetActive(card.IsUpgraded || card.CanUpgrade);
 		upgradeSwitch.SetValueWithoutNotifier(card.IsUpgraded);

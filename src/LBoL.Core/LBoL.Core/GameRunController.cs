@@ -436,7 +436,7 @@ public sealed class GameRunController
 			{
 				ShiningExhibitPool.Add(item3);
 			}
-			else if (exhibitConfig.IsPooled && !exhibitConfig.IsDebug)
+			else if (exhibitConfig.IsPooled)
 			{
 				ExhibitPool.Add(item3);
 			}

@@ -54,7 +54,7 @@ title: Main
     <<uiSound Crash>>
     <<shake 1>>
     <<damage {$hpLoseLow}>>
--> [Grant Change] Lose {$hpLoseHigh} life, choose a card from the deck to transform into an uncommon card. #line:0786492
+-> [Grant Change] Lose {$hpLoseHigh} life, choose a card from the library to transform into an Uncommon card. #line:0786492
     <<if getPlayerId() == "Cirno">>
         <<lPlayerName>>
         "Ascension? It's more fun to freeze frogs..." #line:0cb8d7a
@@ -67,7 +67,7 @@ title: Main
         "Alright~ Behold my Holy Scale Powder!" #line:01a7f1c
     <<endif>>
     <<varLine desc3>>
-    Transform a card into an uncommon card #line:00eb35b
+    Transform a card into an Uncommon card #line:00eb35b
     <<transformDeckCard {escape($desc3)} {$transformCard}>>
     <<crossfadeAdventureImage "4" 0.2>>
     Eternity's wings gives off an extremely foul-smelling powder... {getPlayerShortName()} blacks out from the smell… #line:0c16a46

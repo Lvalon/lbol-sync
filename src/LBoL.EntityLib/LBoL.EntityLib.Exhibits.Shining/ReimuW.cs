@@ -13,6 +13,7 @@ public sealed class ReimuW : ShiningExhibit
 	protected override void OnEnterBattle()
 	{
 		ReactBattleEvent(Battle.Player.TurnEnding, OnPlayerTurnEnding);
+		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
 	}
 
 	private IEnumerable<BattleAction> OnPlayerTurnEnding(UnitEventArgs args)
@@ -22,5 +23,11 @@ public sealed class ReimuW : ShiningExhibit
 			NotifyActivating();
 			yield return new CastBlockShieldAction(Owner, 0, Value1);
 		}
+	}
+
+	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs args)
+	{
+		NotifyActivating();
+		yield return new CastBlockShieldAction(Owner, 0, Value2);
 	}
 }

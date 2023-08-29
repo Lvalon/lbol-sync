@@ -2,13 +2,16 @@
 // <<declare $name1 = "">>
 // <<declare $name2 = "">>
 // <<declare $name3 = "">>
+// <<declare $name = "">>
 // <<declare $opponent1 = "">>
 // <<declare $opponent2 = "">>
 // <<declare $opponent3 = "">>
-// <<declare $name = "">>
+// <<declare $randomIndex = 1>>
+// <<declare $randomName = "">>
+// <<declare $power = 30>>
 // <<declare $selection = 0>>
 
-title: main
+title: Main
 ---
 {getPlayerName()} noticed that a number of attendees are also looking for the culprit, just like her. #line:0b16cf5
 <<lPlayerName>>
@@ -22,7 +25,18 @@ Who do you think might have a clue to the culprit? \n \nChoose your |opponent|, 
 -> [{$opponent3}] #line:02a4885
     <<set $selection to 3>>
     <<set $name to $name3>>
+-> [Random Opponent] Gain an additional {$power} <sprite="Point" name="Power"> #line:0f2a3b5
+    <<set $selection to $randomIndex>>
+    <<set $name to $randomName>>
+    <<jump Random>>
 <<lPlayerName>>
 It feels like {$name} might know something. #line:0c1b5b8
 {getPlayerName()} decides to exit the Bamboo Forest. #line:0e23a56
+===
+
+title: Random
+---
+<<gainPower {$power}>>
+{getPlayerName()} is fired up! She's been itching to fight {$name} for a while now! #line:07b5472
+{getPlayerName()} decides to exit the Bamboo Forest. #line:04d06c0
 ===
