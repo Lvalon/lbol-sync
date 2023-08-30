@@ -22,7 +22,7 @@ public sealed class AizheHongshi : ShiningExhibit
 		{
 			NotifyActivating();
 			yield return new ApplyStatusEffectAction<Firepower>(Owner, Value1);
-			yield return new AddCardsToDrawZoneAction(Library.CreateCards<Riguang>(Value2), DrawZoneTarget.Random);
+			yield return new AddCardsToDiscardAction(Library.CreateCards<Riguang>(Value2));
 		}
 	}
 }
