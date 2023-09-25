@@ -323,10 +323,8 @@ BailianBlackSe:
     have |Exile|.
 HuiyeManaSe:
   Name: Tale of the Bamboo Cutter
-  Description: At the start of {PlayerName}'s turn, gain {Count} <sprite="ManaSprite"
-    name="P">; increase by {Level} every turn.
-  Brief: At the start of {PlayerName}'s turn, gain a certain amount of <sprite="ManaSprite"
-    name="P">; increase by a few every turn.
+  Description: At the start of {PlayerName}'s turn, gain {Count} random mana; increase by {Level} every turn.
+  Brief: At the start of {PlayerName}'s turn, gain a certain amount of random mana; increase by a few every turn.
 ModuoluoFireSe:
   Name: Fire of Ena
   Brief: Whenever <sprite="ManaSprite" name="P"> is spent, deal damage to each enemy.
@@ -538,7 +536,7 @@ YinyangXueyinSe:
   Name: Yin-Yang Rune
 Charging:
   Description: When {PlayerName} has {TriggerLevel} or more |Charge|, she enters |Burst|.
-  Brief: When {PlayerName} has {TriggerLevel} or more |Charge|, they enter |Burst|.
+  Brief: When {PlayerName} has {TriggerLevel} or more |Charge|, she enters |Burst|.
   Name: Charge
 Burst:
   Name: Burst
@@ -560,9 +558,9 @@ SolarSystemSe:
   Name: Orrery's Sun
   Brief: At the start of {PlayerName}'s turn, gain |Charge|.
 ScryBlockSe:
-  Description: Whenever {PlayerName} |scries|, they gain {Level} |Block|.
+  Description: Whenever {PlayerName} |scries|, she gains {Level} |Block|.
   Name: Premeditation
-  Brief: Whenever {PlayerName} |scries|, they gain |Block|.
+  Brief: Whenever {PlayerName} |scries|, she gains |Block|.
 PoisonPotionSe:
   Description: Whenever an |Unstable Potion| is used, it also applies {Level} |Poison|
     to its target.
@@ -668,8 +666,7 @@ AmuletForCard:
   Name: Ward
   Description: Negate the next {Level} Status card{Level:plural one='' other='s'}
     that would be added (|Exile| {Level:plural one='it' other='them'} instead).
-  Brief: Negate the next occurrence where Status cards would be added (|Exile| them
-    instead).
+  Brief: Negate the next Status cards that would be added (|Exile| them instead).
 EvilMaidDoubleAttack:
   Name: Devil's Maid
   Description: "Double the attack damage of {PlayerName} (remain: {Duration} turns)."
@@ -807,7 +804,7 @@ DeathPoison:
 PrismriverSe:
   Name: Prism Concerto
   Brief: Turn all gained mana into <sprite="ManaSprite" name="P"> during this combat.
-  Description: Whenever {PlayerName} would gain an amount of mana, they gain that
+  Description: Whenever {PlayerName} would gain an amount of mana, she gains that
     much <sprite="ManaSprite" name="P"> instead.
 AutoKnifeSe:
   Description: All |Throwing Knives| are |Auto Exile|.
@@ -886,6 +883,10 @@ Immune:
   Brief: '{OwnerName} can''t lose life.'
 Benwo:
   Name: Id
+  Brief: "|Id| is a |Mental State|, of which only one can be active at once.\nWhile\
+    \ in |Id|, deal and take double damage."
+  Description: "|Id| is a |Mental State|, of which only one can be active at once.\n\
+    While in |Id|, deal and take double damage."
 EnemyLarva:
   Name: Larva's Wings
   Description: Whenever {PlayerName} deals attack damage to {OwnerName}, she gains
@@ -915,10 +916,14 @@ ExtraBlizzard:
   Name: Blizzard's Advent
   Description: At the start of {OwnerName}'s next turn, she deals {Damage} |Accurate|
     damage and applies |Cold| to each enemy.
-  Brief: At the start of {OwnerName}'s next turn, they deal |Accurate| damage and
-    apply |Cold| to each enemy.
+  Brief: At the start of {OwnerName}'s next turn, she deals |Accurate| damage and
+    applies |Cold| to each enemy.
 Chaowo:
   Name: Super-ego
+  Description: "|Super-Ego| is a |Mental State|, of which only one can be active at\
+    \ once.\nUpon exiting |Super-Ego|, gain {Mana}."
+  Brief: "|Super-Ego| is a |Mental State|, of which only one can be active at once.\n\
+    Upon exiting |Super-Ego|, gain {Mana}."
 MinengZhuruSe:
   Name: Mental Energy Injection
   Description: "The passive effects of summoned |Teammate| cards in the hand trigger\
@@ -991,3 +996,43 @@ YinyangQueenSe:
     one='' other='s'}
   Brief: All |Yin-Yang Orbs| have their effects multiplied.
   Name: Misumaru, Skilled Crafter
+HademanSe:
+  Description: (WIP)
+  Brief: (WIP)
+  Name: Hartmann's Youkai Girl
+BestFlower:
+  Description: (WIP)
+  Brief: (WIP)
+  Name: (WIP)
+Dunwu:
+  Name: Epiphany
+  Description: "|Epiphany| is a |Mental State|, of which only one can be active at\
+    \ once.\nCards and mana aren't discarded at the end of {PlayerName}'s turn.\n\
+    When a card that has a non-0 cost is played, exit |Epiphany|."
+  Brief: "|Epiphany| is a |Mental State|, of which only one can be active at once.\n\
+    Cards and mana aren't discarded at the end of {PlayerName}'s turn.\nWhen a card\
+    \ that has a non-0 cost is played, exit |Epiphany|."
+Starfall:
+  Name: Starfall
+  Description: After |Scrying|, {OwnerName} takes {Level} damage.
+  Brief: After |Scrying|, {OwnerName} takes damage.
+TempControl:
+  Name: Temporary Control
+  Description: "Until end of turn, gain {Level} |Control|.\n|Control| increases certain\
+    \ |Doll| effects."
+  Brief: "|Control| increased until end of turn.\n|Control| increases certain |Doll|\
+    \ effects."
+Control:
+  Name: Control
+  Description: "Gain {Level} |Control|.\n|Control| increases certain |Doll| effects."
+  Brief: "|Control| increased.\n|Control| increases certain |Doll| effects."
+TempControlNegative:
+  Name: Temporary Control Down
+  Description: "Until end of turn, lose {Level} |Control|.\n|Control| increases certain\
+    \ |Doll| effects."
+  Brief: "|Control| decreased until end of turn.\n|Control| increases certain |Doll|\
+    \ effects."
+ControlNegative:
+  Name: Control Down
+  Description: "Lose {Level} |Control|.\n|Control| increases certain |Doll| effects."
+  Brief: "|Control| decreased.\n|Control| increases certain |Doll| effects."

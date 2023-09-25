@@ -18,7 +18,7 @@ public sealed class SingleRouteStage3 : Stage
 		EnemyPoolAct2 = new UniqueRandomPool<string>(fallback: true) { "34" };
 		EnemyPoolAct3 = new UniqueRandomPool<string>(fallback: true) { "37" };
 		EliteEnemyPool = new UniqueRandomPool<string>(fallback: true) { "Clownpiece" };
-		BossPool = new RepeatableRandomPool<string> { "Junko" };
+		BossPool = new RepeatableRandomPool<string> { "Seija" };
 		FirstAdventurePool = new UniqueRandomPool<Type>
 		{
 			typeof(MiyoiBartender),
@@ -34,6 +34,6 @@ public sealed class SingleRouteStage3 : Stage
 
 	public override GameMap CreateMap()
 	{
-		return GameMap.CreateSingleRoute(Boss.Id, StationType.Enemy, StationType.Boss);
+		return GameMap.CreateSingleRoute(Boss.Id, StationType.Enemy, StationType.Shop, StationType.Boss);
 	}
 }

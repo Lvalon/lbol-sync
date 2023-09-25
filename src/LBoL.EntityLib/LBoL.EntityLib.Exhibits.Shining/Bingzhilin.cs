@@ -22,7 +22,7 @@ public sealed class Bingzhilin : ShiningExhibit
 		{
 			return;
 		}
-		List<Card> list = Battle.HandZone.Where((Card card) => card.Cost.Any > 0).ToList();
+		List<Card> list = Battle.HandZone.Where((Card card) => !card.IsForbidden && card.Cost.Any > 0).ToList();
 		if (list.Count > 0)
 		{
 			NotifyActivating();

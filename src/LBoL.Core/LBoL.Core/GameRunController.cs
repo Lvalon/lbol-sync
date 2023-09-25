@@ -1751,6 +1751,11 @@ public sealed class GameRunController
 		yield return exhibit.TriggerGain(Player);
 		Player.AddExhibit(exhibit);
 		ExhibitRevealed?.Invoke(exhibit);
+		Rarity rarity = exhibit.Config.Rarity;
+		if (rarity != Rarity.Mythic && rarity != Rarity.Shining)
+		{
+			Stats.NoExhibitFlag = false;
+		}
 	}
 
 	public void GainExhibitInstantly(Exhibit exhibit, bool triggerVisual = false, [MaybeNull] VisualSourceData exhibitSource = null)

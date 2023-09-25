@@ -276,7 +276,7 @@ Setting:
   SingleEnemyAutoSelectDescription: Whether to use a card without selecting a target
     if the card needs a target enemy while there's only one enemy.
   AnimatingEnvironment: Animated Environment
-  AnimatingEnvironmentDescription: Show dynamic backgrounds during Yukari‘s Gap and
+  AnimatingEnvironmentDescription: Show dynamic backgrounds during Yukari's Gap and
     combat.
   ShowShortcutDescription: Whether to show shortcuts above the cards in your hand.
   ShowShortcut: Show Hand Shortcut
@@ -343,7 +343,7 @@ Shop:
   SoldOut: Sold Out
   Upgrade: Upgrade Card
   UpgradeService: 'Upgrade:'
-  ShopUpgradePrice: '{0}<sprite="Gold" name="gold">'
+  ShopUpgradePrice: '{0} <sprite="Gold" name="gold">'
   UpgradeTooltip: "Upgrade a card in the library.\nCosts {0} Money."
   RemoveService: 'Remove:'
   ShopRemovePrice: '{0} <sprite="Gold" name="gold">'
@@ -536,10 +536,10 @@ MessageDialog:
   CloseBattleHint: Close hints?
   GameRunSaveDiscardedSubText: Your player profile is not affected by this.
   CannotRestoreEndedGameRun: Cannot Restore Ended Game Run
-  ResetKeyBindingsWarning: Do you wish to set Keybindings to default?
+  ResetKeyBindingsWarning: Revert Keybinds to default settings?
   CannotStartGameRunWithoutProfile: 'Cannot Start Game: Run Without Player Profile'
   AlreadyInGameRun: Already In Game Run
-  ResetHintWarning: Do you wish to reset hints?
+  ResetHintWarning: Reset hints?
   XCostEmptyUsageTips: You can set mana at the bottom-left mana panel for X-cost cards.
   DontShowHintWarning: Disable all game hints?
   XCostEmptyUsageWarning: Use {0} without setting its mana?
@@ -598,7 +598,7 @@ Cards:
 ErrorChat:
   CardCostChanged: The cost of specified card has changed.
   UsUsedThisBattle: I've used my Spell Card this combat already.
-  HandFull: My hand is full already.
+  HandFull: My hand is full.
   EmptyDraw: The draw pile is empty.
   CardNotInHand: The specified card is not in the hand.
   UsUsedThisTurn: I've used my Spell Card this turn already.
@@ -618,7 +618,7 @@ Explain:
   Title: Note
   LoseShinning: You can always find cards exclusive to the character you're playing
     as, even if you lose their |Shining Exhibit|.
-  RollCard: "|Discoverable Cards through Card Rewards|\n\n You can only find cards\
+  RollCard: "|Discoverable Cards Through Card Rewards|\n\n You can only find cards\
     \ in Card Rewards if they meet the following criteria:\n 1: The card's mana cost\
     \ can be paid using the mana in the |mana base|.\n 2: If it's a Unique card, it\
     \ can only be found if you're playing as that character, or if you hold one of\
@@ -744,13 +744,13 @@ GameResult:
 History:
   StatsSegment: '{0}: {1}'
   Card: 'Cards: {0}'
-  Exhibit: 'Exhibit: {0}'
+  Exhibit: 'Exhibits: {0}'
   Mana: Mana
   Puzzles: '{0} Requests'
   PlayedTime: 'Play Time: {0}'
   AutoSeed: Random Seed
   NotAutoSeed: Specified Seed
-  ReloadTimes: 'Restart Times: {0}'
+  ReloadTimes: 'Restarts: {0}'
 ManaSelect:
   Title: Select a Mana Type
 Credits:
@@ -791,6 +791,7 @@ Credits:
   Portuguese: Portuguese Localization
   Turkish: Turkish Localization
   Vietnamese: Vietnamese Localization
+  TChinese: Traditional Chinese Localization
 Lifetime:
   Title: Lifetime Data
   HighestBp: Highest Score<sprite="Point" name="Point">
@@ -800,3 +801,8 @@ Lifetime:
   Win: Incidents Resolved
   Perfect: Perfect Incident Resolutions
   Puzzle: Requests
+  NoData: Unrecorded Data
+  OldData: Old Version Data <sprite="TextIcon" name="Info">
+  NoDataHint: Prior to the September 2023 update, this data was not tracked.
+  OldDataHint: Prior to the September 2023 update, only the data of all characters
+    combined was tracked, not separately.

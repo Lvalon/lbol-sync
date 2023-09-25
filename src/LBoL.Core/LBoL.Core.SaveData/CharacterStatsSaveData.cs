@@ -22,4 +22,6 @@ public sealed class CharacterStatsSaveData
 	public int SuccessCount;
 
 	public int FailCount;
+
+	public int PuzzleCount;
 }

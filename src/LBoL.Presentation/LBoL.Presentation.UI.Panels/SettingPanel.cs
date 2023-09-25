@@ -502,6 +502,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	public void UI_IsLargeTooltips(bool isOn)
 	{
 		GameMaster.IsLargeTooltips = isOn;
+		UiManager.GetPanel<TooltipsLayer>().Refresh();
 	}
 
 	public void UI_IsAnimatingEnvironmentEnabled(bool isOn)

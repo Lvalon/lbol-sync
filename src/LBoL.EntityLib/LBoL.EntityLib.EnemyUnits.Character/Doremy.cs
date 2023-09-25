@@ -172,6 +172,10 @@ public sealed class Doremy : EnemyUnit
 		{
 			yield return PerformAction.Chat(this, "Chat.DoremyAwake".Localize(), 3f, 0f, 0.5f);
 		}
+		else
+		{
+			IsWokeUp = true;
+		}
 		if (DoremyLevel >= 3)
 		{
 			yield return new ApplyStatusEffectAction<DreamMaster>(this);
@@ -185,7 +189,6 @@ public sealed class Doremy : EnemyUnit
 		{
 			UpdateTurnMoves();
 		}
-		IsWokeUp = true;
 	}
 
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()

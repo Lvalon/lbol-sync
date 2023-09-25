@@ -331,6 +331,35 @@ public class TooltipsLayer : UiPanel
 		return _currentId;
 	}
 
+	public static int ShowAchievement(AchievementTooltipSource source)
+	{
+		return UiManager.GetPanel<TooltipsLayer>().InternalShowAchievement(source);
+	}
+
+	private int InternalShowAchievement(AchievementTooltipSource source)
+	{
+		HideTooltip(_currentId);
+		EntityTooltipWidget entityTooltipWidget = UnityEngine.Object.Instantiate(entityTooltipTemplate, transform);
+		GameObject gameObject = entityTooltipWidget.gameObject;
+		gameObject.name = "AchievementTooltip: " + source.Id;
+		_currentTooltip.Add(gameObject);
+		_currentId++;
+		entityTooltipWidget.SetAchievement(source.Title, source.Description);
+		Vector2 sizeDelta = entityTooltipWidget.RectTransform.sizeDelta;
+		if (GameMaster.IsLargeTooltips)
+		{
+			Vector3 vector = new Vector3(1.5f, 1.5f, 1f);
+			entityTooltipWidget.RectTransform.localScale = vector;
+			sizeDelta *= (Vector2)vector;
+		}
+		TooltipPositioner tooltipPositioner = gameObject.AddComponent<TooltipPositioner>();
+		tooltipPositioner.TargetTransform = source.TargetRectTransform;
+		tooltipPositioner.TooltipPositions = source.TooltipPositions;
+		tooltipPositioner.TooltipSize = sizeDelta;
+		tooltipPositioner.Gap = source.Gap;
+		return _currentId;
+	}
+
 	public static void Hide(int id)
 	{
 		UiManager.GetPanel<TooltipsLayer>().HideTooltip(id);
@@ -347,5 +376,25 @@ public class TooltipsLayer : UiPanel
 			UnityEngine.Object.Destroy(item);
 		}
 		_currentTooltip.Clear();
+	}
+
+	public void Refresh()
+	{
+		List<TooltipWidget> list = new List<TooltipWidget>();
+		foreach (GameObject item in _currentTooltip)
+		{
+			TooltipWidget component = item.GetComponent<TooltipWidget>();
+			if (component != null)
+			{
+				list.Add(component);
+			}
+		}
+		foreach (TooltipWidget item2 in list)
+		{
+			if (item2.Source != null)
+			{
+				item2.Source.Refresh();
+			}
+		}
 	}
 }

@@ -1307,7 +1307,7 @@ public class GameDirector : Singleton<GameDirector>
 		{
 			yield break;
 		}
-		if (unit is Aya && !unit.HasStatusEffect<InterviewDone>())
+		if (unit is Aya && unit.TurnCounter == 0)
 		{
 			GameMaster.UnlockAchievement(AchievementKey.AyaSpecial);
 			yield break;

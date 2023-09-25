@@ -92,7 +92,7 @@ Amulet:
     % efectos negativos'}.
   Brief: Niega efectos negativos.
 AmuletForCard:
-  Brief: Niega las próximas cartas de estado que recibas (Serán |Exiliados|).
+  Brief: Niega las próximas cartas de Estado que se agregarían (Serán |Exiliados|).
   Name: Resguardo
   Description: Niega la {Level} siguiente{Level:plural one=' carta de Estado' other='s
     cartas de Estados'} que se {Level:plural one='agregaría' other='agregarían'} (En
@@ -750,7 +750,7 @@ MoonWorldSe:
 LoseSpiritSe:
   Description: Al comienzo del turno de {PlayerName}, pierde {Level} de |Espíritu|.
   Brief: Al comienzo del turno de {PlayerName}, pierde |Espíritu|.
-  Name: Capa de Plumas Perdida
+  Name: Capa de Plumas Perdidas
 UseCardToLoseGame:
   Name: Corta Esperanza de Vida
   Description: Pierde la partida después de jugar {Count:plural one='% carta mas'
@@ -866,17 +866,16 @@ IceMatrixSe:
     |Armadura de Escarcha|.'
 Benwo:
   Name: Id
-  Description: "El |Id| es un tipo de |estado mental| y solo puedes tener una |estado\
-    \ mental| a la vez.\nInflige y recibe el doble de daño mientras esta en el estado\
-    \ |Id|."
-  Brief: "El |Id| es un tipo de |estado mental| y solo puedes tener una |estado mental|\
-    \ a la vez.\nInflige y recibe el doble de daño mientras esta en el estado |Id|."
+  Description: "|Id| es un |Estado Mental|, del cual sólo uno puede estar activo a\
+    \ la vez.\nMientras estás en |Id|, infliges y recibes el doble de daño."
+  Brief: "|Id| es un |Estado Mental|, del cual sólo uno puede estar activo a la vez.\n\
+    Mientras estás en |Id|, infliges y recibes el doble de daño."
 Chaowo:
   Name: Super-ego
-  Brief: "El |Super-ego| es un tipo de |estado mental| y solo puedes tener una |estado\
-    \ mental| a la vez.\nGana {Mana} al salir del estado |Super-ego|."
-  Description: "El |Super-ego| es un tipo de |estado mental| y solo puedes tener una\
-    \ |estado mental| a la vez.\nGana {Mana} al salir del estado |Super-ego|."
+  Brief: "|Super-Ego| es un |Estado Mental|, del cual sólo uno puede estar activo\
+    \ a la vez.\nAl salir del |Super-Ego|, gana {Mana}."
+  Description: "|Super-Ego| es un |Estado Mental|, del cual sólo uno puede estar activo\
+    \ a la vez.\nAl salir del |Super-Ego|, gana {Mana}."
 IceVulnerable:
   Name: Congelación Profunda
   Brief: "{OwnerName} pierde el doble de vida.\nAl final del turno de {OwnerName},\
@@ -997,10 +996,21 @@ HuiyeTimeSe:
   Name: Momento Fugaz
 Dunwu:
   Name: Epifanía
+  Brief: "|Epifanía| es un |Estado Mental|, del cual sólo uno puede estar activo a\
+    \ la vez.\nLas cartas y el maná no se descartan al final del turno de {PlayerName}.\n\
+    Cuando se juega una carta cuyo coste no es 0, sale de la |Epifanía|."
+  Description: "|Epifanía| es un |Estado Mental|, del cual sólo uno puede estar activo\
+    \ a la vez.\nLas cartas y el maná no se descartan al final del turno de {PlayerName}.\n\
+    Cuando se juega una carta cuyo coste no es 0, sale de la |Epifanía|."
 Starfall:
-  Name: Estrellas Fugaces
+  Name: Lluvia de Estrellas
+  Description: Después de |Explorar|, {OwnerName} recibe {Level} de daño.
+  Brief: Después de |Explorar|, {OwnerName} recibe daño.
 DanmakuMBTIse:
-  Name: Danmaku de MBTI
+  Name: Danmaku de MBTI (WIP)
+  Brief: '|Idea| Solo se incluirán cartas aleatorias que contengan los colores especificados.'
+  Description: '|Idea| Solo se incluirán cartas aleatorias que contengan los colores
+    {Mana1} y {Mana2}.'
 DoubleJKSe:
   Name: Doble Esper del Siglo
   Description: "{PlayerName} solo puede jugar hasta {Limit} carta{Value1:plural one=''\
@@ -1025,3 +1035,31 @@ YukariFriendSe:
     one='' other='n'} |Etéreo|.
 HademanSe:
   Name: La Chica Youkai de Hartmann
+  Description: (WIP)
+  Brief: (WIP)
+BestFlower:
+  Description: (WIP)
+  Brief: (WIP)
+  Name: (WIP)
+TempControl:
+  Name: Control Temporal
+  Description: "Hasta el final del turno, gana {Level} de |Control|.\n|Controlar|\
+    \ aumenta ciertos efectos de las |Muñecas|."
+  Brief: "|Control| aumentado hasta el final del turno.\n|Controlar| aumenta ciertos\
+    \ efectos de las |Muñecas|."
+Control:
+  Description: "Gana {Level} de |Control|.\n|Controlar| aumenta ciertos efectos de\
+    \ las |Muñecas|."
+  Name: Control
+  Brief: "|Control| aumentado.\n|Controlar| aumenta ciertos efectos de las |Muñecas|."
+TempControlNegative:
+  Name: Reducción Temporal de Control
+  Description: "Hasta el final del turno, pierde {Level} de |Control|.\n|Controlar|\
+    \ aumenta ciertos efectos de las |Muñecas|."
+  Brief: "|Controlar| disminuido hasta el final del turno.\n|Controlar| aumenta ciertos\
+    \ efectos de las |Muñecas|."
+ControlNegative:
+  Name: Reducción de Control
+  Description: "Pierde {Level} de |Control|.\n|Controlar| aumenta ciertos efectos\
+    \ de las |Muñecas|."
+  Brief: "|Control| disminuido.\n|Controlar| aumenta ciertos efectos de las |Muñecas|."

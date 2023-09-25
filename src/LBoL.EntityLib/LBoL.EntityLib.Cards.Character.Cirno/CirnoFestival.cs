@@ -16,7 +16,7 @@ public sealed class CirnoFestival : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return BuffAction<Graze>(Value1);
-		List<Card> list = Battle.HandZone.Where((Card card) => card.Cost.Amount > 0).ToList();
+		List<Card> list = Battle.HandZone.Where((Card card) => !card.IsForbidden && card.Cost.Amount > 0).ToList();
 		if (list.Count > 0)
 		{
 			Card[] array = list.SampleManyOrAll(Value2, BattleRng);

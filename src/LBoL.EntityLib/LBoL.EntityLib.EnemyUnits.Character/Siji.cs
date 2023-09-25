@@ -49,13 +49,19 @@ public sealed class Siji : EnemyUnit
 			spellcard += " -古明地恋-";
 			type = typeof(Koishi);
 			break;
+		case "Alice":
+			spellcard += " -爱丽丝-";
+			type = typeof(Alice);
+			break;
 		default:
 			spellcard += " -博丽灵梦-";
 			break;
 		}
 		yield return PerformAction.Chat(this, "Chat.Siji1".Localize(), 3f, 0f, 3.2f);
-		string content = "Chat.Siji2".LocalizeFormat(Battle.Player.GetName());
-		yield return PerformAction.Chat(this, content, 3f, 0f, 3.2f);
+		string str = "Chat.Siji2".LocalizeFormat(Battle.Player.GetName());
+		yield return PerformAction.Animation(this, "shoot2");
+		yield return PerformAction.Chat(this, str, 3f, 0f, 3.2f);
+		yield return PerformAction.Animation(this, "spell");
 		yield return PerformAction.Spell(this, spellcard);
 		yield return new SpawnEnemyAction(this, type, 2, 0f, 0.3f, isServant: false);
 		int count = Battle.Player.Exhibits.Count;
@@ -82,16 +88,19 @@ public sealed class Siji : EnemyUnit
 			{
 				reason = 1;
 			}
-			string key = ((!GameRun.ExtraFlags.Contains("MystiaSin") || TurnCounter >= 7 || reason != 1) ? ("Chat.SijiTurn" + reason) : "Chat.SijiMystia");
-			Siji siji = this;
-			Type typeFromHandle = typeof(SijiZui);
-			int? level2 = ((reason != 3) ? 1 : 2);
-			PerformAction performAction = PerformAction.Chat(this, key.Localize(), 3f);
-			yield return siji.PositiveMove(null, typeFromHandle, level2, null, withSpell: false, performAction);
+			yield return new SimpleEnemyMove(Intention.PositiveEffect(), BuffActions());
 		}
 		if (gunIndex < 9)
 		{
 			gunIndex++;
 		}
+	}
+
+	private IEnumerable<BattleAction> BuffActions()
+	{
+		yield return new ApplyStatusEffectAction<SijiZui>(this, (reason != 3) ? 1 : 2);
+		yield return PerformAction.Animation(this, "shoot2");
+		string key = ((!GameRun.ExtraFlags.Contains("MystiaSin") || TurnCounter >= 7 || reason != 1) ? ("Chat.SijiTurn" + reason) : "Chat.SijiMystia");
+		yield return PerformAction.Chat(this, key.Localize(), 3f);
 	}
 }

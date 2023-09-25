@@ -2085,6 +2085,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 				if (Battle != null)
 				{
 					text = (IsUpgraded ? (UpgradedBaseDescription ?? BaseDescription) : BaseDescription);
+					break;
 				}
 				string text2;
 				if (!IsUpgraded)

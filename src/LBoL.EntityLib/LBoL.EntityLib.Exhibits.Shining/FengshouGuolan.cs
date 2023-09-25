@@ -21,6 +21,6 @@ public sealed class FengshouGuolan : ShiningExhibit
 	private void OnDeckCardAdded(CardsEventArgs args)
 	{
 		NotifyActivating();
-		GameRun.GainMaxHp(Value2);
+		GameRun.GainMaxHp(Value2 * args.Cards.Length);
 	}
 }

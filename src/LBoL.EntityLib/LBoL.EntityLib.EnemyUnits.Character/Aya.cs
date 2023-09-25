@@ -58,6 +58,9 @@ public sealed class Aya : EnemyUnit
 		case "Koishi":
 			SpecialReport = typeof(AyaNewsKoishiSp);
 			break;
+		case "Alice":
+			SpecialReport = typeof(AyaNewsAliceSp);
+			break;
 		default:
 			SpecialReport = typeof(AyaNewsReimuSp);
 			Debug.LogWarning("This character needs a new special report in Aya battle.");

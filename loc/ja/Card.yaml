@@ -126,7 +126,7 @@ TwoBalls:
   Name: 均衡の玉
   Description: '|陰陽玉|を{Value1}枚手札に加える。'
   FlavorText: 陰と陽は万物の根源である太極から生じた二極である。
-  UpgradedDescription: "|陰陽玉|を{Value1}枚手札に加える。\nそれらのコストを{Mana}減らす。"
+  UpgradedDescription: "|陰陽玉|を{Value1}枚手札に加える。\nそれらの|臨時コスト|を{Mana}減らす。"
 MingzhuAntou:
   Name: 明珠暗投
   Description: "敵全体に{Damage}のダメージを与える。\n{Value1}枚の|虹龍陰陽玉|から1枚を選び、手札に加える。\n|フィールド|に存在する|陰陽玉|1枚につき{SelfName}のコストを{Mana}減少。"
@@ -241,7 +241,7 @@ ChunseXiaojing:
   Description: "{Mana}を得る。\nカード{Value1}枚を引く。\n|オーバードラフト|{Value2}。"
 ReimuSakura:
   Name: 夢想桜花封印
-  Description: "敵全体に{Damage}ダメージを与える。\nライフを{Value1}回復する。\n|成長|：コストを{Mana}減らす。"
+  Description: "敵全体に{Damage}ダメージを与える。\nライフを{Value1}回復する。\n|成長|：この戦闘中、コストを{Mana}減らす。"
 SenluoJiejie:
   Name: 森羅結界
   Description: "{Shield}|バリア|を得る。\n次の自分のターンの開始時、{PlayerName}の|バリア|を0にし、減らした数値分のダメージを敵全体に与える。"
@@ -371,7 +371,7 @@ BurstDraw:
 PoisonPotion:
   Description: "|ポーション|は命中した敵に|毒|{Value1}を与える。\n|ポーション|を{Value2}枚山札に加える。"
   Name: 魔女の大釜
-  FlavorText: 毒キノコを入れて、それと古びたヒールのかかと部分も少々。
+  FlavorText: 毒キノコ一つまみに、古びた靴のかかとを少々。
 LearnAstrology:
   Description: '{PlayerName}のターン開始時、手札に|星占い|がない場合、|星占い|1枚を手札に加える。'
   Name: 天文研修
@@ -421,6 +421,7 @@ PotionDefense:
 MixAndShake:
   Name: 花火の調合
   Description: "敵全体に{Damage}ダメージを与える。\n山札と捨て札にある|ポーション|1枚につき、ダメージ{Value1}増加。"
+  FlavorText: ボトルを振らずにゆっくりと開けて下さい。
 WizardStudy:
   Name: マジックコンバーター
   Description: "|火力|{Value1}を得る。\n|霊力|{Value1}を得る。\nターンの最初にプレイするカードのコストを{Mana}増加。"
@@ -706,6 +707,7 @@ Yuebiao:
 MarisaForget:
   Name: ど忘れ
   Description: '|ターン終了時|：|脆弱化|{Value1}を受ける。'
+  FlavorText: 「ガスの元栓閉めたっけ…」
 SweetPoison:
   Name: スイートポイズン
   Description: '|ターン終了時|：|毒|{Value1}を受ける。'
@@ -1018,7 +1020,7 @@ Tether:
   Name: 絆
   Description: "{Block}|ブロック|を得る。\n手札の|パートナー|カードは|支援度|{Value1}を得る。"
 GatherFairy:
-  FlavorText: お前が、お前達が、俺の翼だ！
+  FlavorText: 「お前が、お前達が、俺の翼だ！」
   Name: 妖精大集結
   Description: "手札の上限が{MaxHand}枚になる。\nカードを{Value1}枚引く。"
   UpgradedDescription: "手札の上限が{MaxHand}枚になる。\nカードを{Value1}枚引く。\n手札の|パートナー|は|支援度|{Value2}を得る。"
@@ -1076,7 +1078,7 @@ HuiyeMana:
   Description: '{PlayerName}のターン開始時に{Mana}を{Value1}点得る。ターン毎に得るマナが{Value1}点増える。'
 MeihongPower:
   Name: 不死の炎
-  Description: "{PlayerName}のターンが開始時、|火力|{Value1}を得る。\n戦闘終了時、{PlayerName} のライフが半分以下の場合、ライフを{Value2}回復する。"
+  Description: "{PlayerName}のターン開始時、|火力|{Value1}を得る。\n戦闘終了時、{PlayerName} のライフが半分以下の場合、ライフを{Value2}回復する。"
 HekaHellRain:
   Name: 地獄の雨
   Description: カードを１枚プレイするたび、ターン終了時敵全体に{Value1}のダメージを与える。
@@ -1152,7 +1154,7 @@ MoguMaster:
   Name: キノコの専門家
   Description: '{Value1} 枚のランダムな|キノコ|から{Value2}枚を選び、手札に加える。'
 ReimuHeavyAttack:
-  Name: 博霊神拳
+  Name: 博麗神拳
   FlavorText: 「あんたはもう死んでいる」
   Description: "{Damage}ダメージを与える。\n|火力|から受ける効果{Value1}倍。"
 TimeLord:
@@ -1328,7 +1330,7 @@ AliceAttack:
   Name: デヴィリーライトレイ
   Description: "{Damage}ダメージを与える。\n{Mana}を得る。"
 BaitianCard:
-  Description: "{Block}|ブロック|を得る。\n捨て札からカードを1枚選び、山札の一番上に置く。\nそのカードのマナコストは{Value1}少なくなる。"
+  Description: "{Block}|ブロック|を得る。\n捨て札からカードを1枚選び、山札の一番上に置く。\nそのカードの|臨時コスト|をランダムに1マナ減らす。"
   Name: 稗田の転生
 HuashanDefense:
   Name: 務光の雷弾
@@ -1378,7 +1380,7 @@ YijiuAttack:
   Name: 龍神の稲光り
 PaluxiCurse:
   Name: 丑の刻参り
-  Description: "{Damage}ダメージを与える。\n|脱力|{Value1}を与える。\n|弱体|{Value1}を与える。\nランダムな|厄災|を捨て札に入れる（その戦闘中のみ）。"
+  Description: "{Damage}ダメージを与える。\n|脱力|{Value1}を与える。\n|弱体|{Value1}を与える。\nランダムな|厄災|を捨て札に加える。（その戦闘中のみ）"
 ModuoluoFire:
   Name: 穢那の火
   Description: <sprite="ManaSprite" name="P">を支払う度、敵全体に{Value1}ダメージを与える。
@@ -1495,7 +1497,7 @@ FreezeToIce:
   Description: 手札を最大{Value1}枚|廃棄|する。同数の|氷晶|を手札に加える。
 CirnoFestival:
   Name: 宴会潜入
-  Description: "|グレイズ|を{Value1}得る。\n手札のランダムな{Value2}枚のカードのランダムなマナコストを1減らす。"
+  Description: "|グレイズ|を{Value1}得る。\n手札のランダムな{Value2}枚のカードの|臨時コスト|をランダムに1マナ減らす。"
 DiamondBlizzard:
   Name: ダイヤプリズム
   Description: "敵全体に{Damage}ダメージを与える。\n|チョイス|： 敵全体に|冷気|を与える； {Block}|ブロック|を得る。"
@@ -1533,7 +1535,7 @@ FairyOnIce:
   Name: 氷上の妖精
   Description: "カードを{Value1}枚引く。\n|冷気|が付与されている敵1体につき、{PlayerName}は|グレイズ|{Value2}を得る。 "
 ColdSnap:
-  Name: 高速なる下熱
+  Name: 高速なる解熱
   Description: "{Block}|ブロック|を得る。\nカードを{Value1}枚引く。\n手札を一枚山札の最後尾に置く。"
 IceBarrier:
   Description: '|フロストアーマー|を{Value1}得る。'
@@ -1594,7 +1596,7 @@ DeepFreeze:
   Name: つららの舞
 IceBlock:
   Name: アイスブロック
-  Description: "一ターンの間こちらはあらゆるダメージを受け無くなる。\n全ての|ブロック|、|バリア|、|グレイズ|を無くす。\n全ての手札を一ターン|保留|し、{PlayerName}のターンを終了する。"
+  Description: "一ターンの間{PlayerName}はあらゆるダメージを受けない。\n全ての|ブロック|、|バリア|、|グレイズ|を失う。\n全ての手札を一ターン|保留|し、{PlayerName}のターンを終了する。"
 ColdChain:
   Description: 山札から{Value1}枚のカードを選んで手札に加え、それに|保留|を与える。
   Name: コールドチェーン
@@ -1618,7 +1620,7 @@ NewsTidbit:
   Description: "|ロックオン|{Value1}を受ける。\n|消耗品【{DeckCounter}】|"
   Name: ゴシップニュース
 NueExile:
-  Description: "手札を一枚|廃棄|する。\nランダムなカードを得る、|臨時コスト|を{Mana}にする。"
+  Description: "手札を一枚|廃棄|する。\nランダムなカードを手札に加える。それは|臨時コスト|{Mana}。"
   Name: 平安のダーククラウド
 BrainOverclock:
   Description: "{Mana}を得る。\nカードを{Value2}枚引く。\n|オーバードラフト|{Value1}。"
@@ -1688,7 +1690,7 @@ Xiguadao:
   Name: スイカソード
   FlavorText: 超⑨武神覇斬!
 KoishiBlockG:
-  Name: 萎びた薔薇
+  Name: 百花繚乱
   Description: '{Block}|ブロック|を得る'
 BenwoCard:
   Name: イド
@@ -1812,10 +1814,6 @@ RemiliaFate:
   Description: "手札を最大{Value1}枚まで捨てる。\n山札からランダムに選ばれたマナ総量が１から３のカードを1枚ずつ手札に加える。"
   UpgradedDescription: "手札を最大{Value1}枚まで捨てる。\n山札からランダムに選ばれたマナ総量が１から５のカードを1枚ずつ手札に加える。"
   Name: 運命操作
-Thought:
-  Description: "|手札に加わった時|：{SelfName}を|廃棄|する。\nランダムなマナ総量が{Value1}のカードを1枚手札に加える。そのカードは|臨時コスト|{Mana}で、|廃棄|と|虚無|を持つ。"
-  UpgradedDescription: "|手札に加わった時|：{SelfName}を|廃棄|する。\nランダムなマナ総量が{Value1}のカードを1枚手札に加える。そのカードは|アップグレード|済みかつ|臨時コスト|{Mana}で、|廃棄|と|虚無|を持つ。"
-  Name: 念想
 RangziSeed:
   UpgradedDescription: '|幻虹|を1枚山札の一番上に置く。それは|補充|を持つ。'
   Description: '|活力|を1枚山札の一番上に置く。それは|補充|を持つ。'

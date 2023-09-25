@@ -1,7 +1,6 @@
 using DG.Tweening;
 using LBoL.ConfigData;
 using LBoL.Core;
-using LBoL.Presentation.UI.ExtraWidgets;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -19,37 +18,54 @@ public class AchievementWidget : MonoBehaviour, IPointerEnterHandler, IEventSyst
 	[SerializeField]
 	private Image lockImage;
 
-	public void SetAchievement(AchievementConfig config, bool unlock, bool rowEnd = false)
+	public string Id { get; private set; }
+
+	public AchievementConfig Config { get; private set; }
+
+	public bool Unlock { get; private set; }
+
+	public bool Hidden
 	{
-		name = config.Id + "(Achievement)";
-		Sprite sprite = ResourcesHelper.TryGetAchievementSprite(config.Id);
+		get
+		{
+			if (Config.Hidden)
+			{
+				return !Unlock;
+			}
+			return false;
+		}
+	}
+
+	public IDisplayWord DisplayWord => Achievements.GetAchievementDisplayWord(Id);
+
+	public void SetAchievement(AchievementConfig config, bool unlock)
+	{
+		Id = config.Id;
+		Unlock = unlock;
+		Config = config;
+		name = Id + "(Achievement)";
+		Sprite sprite = ResourcesHelper.TryGetAchievementSprite(Id);
 		if (sprite != null)
 		{
 			image.sprite = sprite;
 		}
-		lockImage.gameObject.SetActive(!unlock);
-		if (config.Hidden && !unlock)
+		lockImage.gameObject.SetActive(!Unlock);
+		if (Hidden)
 		{
 			lockImage.color = Color.white;
-			SimpleTooltipSource.CreateWithGeneralKey(root.gameObject, "Museum.Hidden", "Museum.HiddenDescription").WithPosition((!rowEnd) ? TooltipDirection.Right : TooltipDirection.Left, TooltipAlignment.Max);
-		}
-		else
-		{
-			IDisplayWord achievementDisplayWord = Achievements.GetAchievementDisplayWord(config.Id);
-			SimpleTooltipSource.CreateDirect(root.gameObject, achievementDisplayWord.Name, achievementDisplayWord.Description).WithPosition((!rowEnd) ? TooltipDirection.Right : TooltipDirection.Left, TooltipAlignment.Max);
 		}
 	}
 
 	public void OnPointerEnter(PointerEventData eventData)
 	{
-		root.DOKill(complete: true);
-		root.DOScale(1.2f, 0.2f).SetUpdate(isIndependentUpdate: true);
+		transform.DOKill(complete: true);
+		transform.DOScale(1.2f, 0.2f).SetUpdate(isIndependentUpdate: true);
 		AudioManager.Button(2);
 	}
 
 	public void OnPointerExit(PointerEventData eventData)
 	{
-		root.DOKill(complete: true);
-		root.DOScale(1f, 0.2f).SetUpdate(isIndependentUpdate: true);
+		transform.DOKill(complete: true);
+		transform.DOScale(1f, 0.2f).SetUpdate(isIndependentUpdate: true);
 	}
 }

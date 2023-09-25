@@ -70,7 +70,7 @@ public sealed class ProfileSaveData
 	public int HighestBluePoint => CharacterStats.Max((CharacterStatsSaveData c) => c.HighestBluePoint);
 
 	[YamlIgnore]
-	public int TotalBluePoint => CharacterStats.Sum((CharacterStatsSaveData c) => c.TotalBluePoint);
+	public int TotalBluePoint => CharacterStats.Sum((CharacterStatsSaveData c) => c.TotalBluePoint) + BluePoint;
 
 	[YamlIgnore]
 	public int TotalPlaySeconds => CharacterStats.Sum((CharacterStatsSaveData c) => c.TotalPlaySeconds);
@@ -83,6 +83,9 @@ public sealed class ProfileSaveData
 
 	[YamlIgnore]
 	public int FailCount => CharacterStats.Sum((CharacterStatsSaveData c) => c.FailCount);
+
+	[YamlIgnore]
+	public int TotalPuzzleCount => CharacterStats.Sum((CharacterStatsSaveData c) => c.PuzzleCount);
 
 	public GameDifficulty? GetHighestDifficulty(string characterId)
 	{

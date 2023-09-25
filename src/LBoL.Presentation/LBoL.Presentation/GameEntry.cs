@@ -20,6 +20,7 @@ using LBoL.Presentation.UI.Panels;
 using LBoL.Presentation.UI.Widgets;
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.UI;
 
 namespace LBoL.Presentation;
 
@@ -28,13 +29,10 @@ public class GameEntry : MonoBehaviour
 	private static PlatformHandler _platformHandler;
 
 	[SerializeField]
-	private SpriteRenderer bg;
+	private RawImage alioth;
 
 	[SerializeField]
-	private SpriteRenderer logo;
-
-	[SerializeField]
-	private SpriteRenderer zun;
+	private RawImage shanghaiAlice;
 
 	[SerializeField]
 	private AudioMixer audioMixer;
@@ -79,12 +77,10 @@ public class GameEntry : MonoBehaviour
 		UnityEngine.Object.DontDestroyOnLoad(gameObject);
 		gameObject.AddComponent<PlatformHandlerRunner>().PlatformHandler = _platformHandler;
 		DOTween.Init().SetCapacity(300, 30);
-		bg.gameObject.SetActive(value: true);
-		logo.gameObject.SetActive(value: true);
-		zun.gameObject.SetActive(value: true);
-		bg.color = bg.color.WithA(0f);
-		logo.color = logo.color.WithA(0f);
-		zun.color = zun.color.WithA(0f);
+		alioth.gameObject.SetActive(value: true);
+		shanghaiAlice.gameObject.SetActive(value: true);
+		alioth.color = alioth.color.WithA(0f);
+		shanghaiAlice.color = shanghaiAlice.color.WithA(0f);
 		StartAsync();
 	}
 
@@ -105,16 +101,15 @@ public class GameEntry : MonoBehaviour
 
 	private Sequence FadeIn()
 	{
-		return DOTween.Sequence().Append(bg.DOFade(1f, 0.6f)).Join(logo.DOFade(1f, 0.6f))
-			.AppendInterval(1.2f)
-			.Append(logo.DOFade(0f, 0.6f))
-			.Append(zun.DOFade(1f, 0.6f))
+		return DOTween.Sequence().Append(alioth.DOFade(1f, 0.6f)).AppendInterval(1.2f)
+			.Append(alioth.DOFade(0f, 0.6f))
+			.Append(shanghaiAlice.DOFade(1f, 0.6f))
 			.AppendInterval(1.2f);
 	}
 
 	private Sequence FadeOut()
 	{
-		return DOTween.Sequence().Append(bg.DOFade(0f, 0.6f)).Join(zun.DOFade(0f, 0.6f));
+		return DOTween.Sequence().Append(shanghaiAlice.DOFade(0f, 0.6f));
 	}
 
 	private async Task InitializeRestAsync()

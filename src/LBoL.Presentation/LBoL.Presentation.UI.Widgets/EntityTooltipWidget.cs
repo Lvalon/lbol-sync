@@ -255,4 +255,12 @@ public class EntityTooltipWidget : MonoBehaviour
 		root.localPosition = Vector3.zero;
 		RectTransform.sizeDelta = root.sizeDelta;
 	}
+
+	public void SetAchievement(string title, string des)
+	{
+		SetContent(title, Rarity.Common, Enumerable.Empty<Keyword>(), ArraySegment<IDisplayWord>.Empty, null, des);
+		rarityText.gameObject.SetActive(value: false);
+		root.localPosition = Vector3.zero;
+		RectTransform.sizeDelta = root.sizeDelta;
+	}
 }

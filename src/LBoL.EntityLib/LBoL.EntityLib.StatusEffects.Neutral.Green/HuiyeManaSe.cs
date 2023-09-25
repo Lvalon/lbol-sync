@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using LBoL.Base;
+using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
@@ -20,6 +21,11 @@ public sealed class HuiyeManaSe : StatusEffect
 	{
 		NotifyActivating();
 		Count += Level;
-		yield return new GainManaAction(ManaGroup.Philosophies(Count));
+		ManaGroup empty = ManaGroup.Empty;
+		for (int i = 0; i < Count; i++)
+		{
+			empty += ManaGroup.Single(ManaColors.Colors.Sample(GameRun.BattleRng));
+		}
+		yield return new GainManaAction(empty);
 	}
 }

@@ -35,7 +35,7 @@ public abstract class TooltipSource : MonoBehaviour, IPointerEnterHandler, IEven
 		Hide();
 	}
 
-	protected void Refresh()
+	public void Refresh()
 	{
 		if (_visible)
 		{

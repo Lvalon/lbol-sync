@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
 using LBoL.Base.Extensions;
@@ -22,9 +23,24 @@ public sealed class TopMessagePanel : UiPanel
 	[SerializeField]
 	private RectTransform messageTemplate;
 
+	[SerializeField]
+	private RectTransform achievementHintWidget;
+
 	private float _messageHeight;
 
+	private readonly Queue<string> _achievementQueue = new Queue<string>();
+
 	private readonly List<RectTransform> _messages = new List<RectTransform>();
+
+	private float hintDelay = 0.3f;
+
+	private int maxHints = 5;
+
+	private bool _isShowingHints;
+
+	private Coroutine _showHintsCoroutine;
+
+	private int currentHint;
 
 	[Header("JadeBox")]
 	public RectTransform jadeBoxPanel;
@@ -71,6 +87,7 @@ public sealed class TopMessagePanel : UiPanel
 	{
 		_messageHeight = messageTemplate.rect.height;
 		messageTemplate.gameObject.SetActive(value: false);
+		achievementHintWidget.gameObject.SetActive(value: false);
 		JadeBoxDefaultPosition = jadeBoxPanel.anchoredPosition;
 		JadeBoxDefaultSize = jadeBoxPanel.sizeDelta;
 		jadeBoxTemplate.gameObject.SetActive(value: false);
@@ -85,13 +102,6 @@ public sealed class TopMessagePanel : UiPanel
 	private void OnDisable()
 	{
 		AudioManager.BgmChanged -= ShowBgmHint;
-	}
-
-	public void UnlockAchievement(string key)
-	{
-		AudioManager.PlayUi("UnlockAchievement");
-		IDisplayWord achievementDisplayWord = Achievements.GetAchievementDisplayWord(key);
-		UiManager.GetPanel<TopMessagePanel>().ShowMessage("Unlock " + achievementDisplayWord.Name);
 	}
 
 	public void ShowMessage(string content)
@@ -113,6 +123,66 @@ public sealed class TopMessagePanel : UiPanel
 			{
 				_messages.Remove(message);
 			});
+	}
+
+	public void UnlockAchievement(string key)
+	{
+		_achievementQueue.Enqueue(key);
+		if (!_isShowingHints)
+		{
+			_isShowingHints = true;
+			_showHintsCoroutine = StartCoroutine(ShowAchievementHints());
+		}
+	}
+
+	private IEnumerator ShowAchievementHints()
+	{
+		while (_achievementQueue.Count > 0)
+		{
+			int slot = 0;
+			while (_achievementQueue.Count != 0)
+			{
+				if (currentHint < maxHints)
+				{
+					string key = _achievementQueue.Dequeue();
+					ShowAchievementHint(key, slot);
+					currentHint++;
+					slot = ((slot < maxHints - 1) ? (slot + 1) : 0);
+				}
+				yield return new WaitForSeconds(hintDelay);
+			}
+			yield return new WaitForEndOfFrame();
+		}
+		_isShowingHints = false;
+	}
+
+	private void ShowAchievementHint(string key, int hintIndex)
+	{
+		AudioManager.PlayUi("UnlockAchievement");
+		RectTransform achievementHint = UnityEngine.Object.Instantiate(achievementHintWidget, root);
+		achievementHint.GetComponentInChildren<AchievementHintWidget>().SetAchievementHint(key);
+		achievementHint.gameObject.SetActive(value: true);
+		CanvasGroup orAddComponent = achievementHint.gameObject.GetOrAddComponent<CanvasGroup>();
+		orAddComponent.alpha = 0f;
+		float endValue = 1250 - hintIndex * 250;
+		DOTween.Sequence().Append(achievementHint.transform.DOLocalMoveY(endValue, 0.5f).SetEase(Ease.OutCubic)).Join(orAddComponent.DOFade(1f, 0.5f).From(0f))
+			.AppendInterval(3f)
+			.Append(orAddComponent.DOFade(0f, 0.5f))
+			.OnComplete(() =>
+			{
+				currentHint--;
+				UnityEngine.Object.Destroy(achievementHint.gameObject);
+			});
+	}
+
+	public void ClearAllHints()
+	{
+		if (_showHintsCoroutine != null)
+		{
+			StopCoroutine(_showHintsCoroutine);
+		}
+		_achievementQueue.Clear();
+		_isShowingHints = false;
 	}
 
 	public void SetJadeBoxes(List<JadeBox> jadeBoxes)

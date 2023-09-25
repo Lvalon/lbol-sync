@@ -20,6 +20,8 @@ public class TooltipWidget : MonoBehaviour
 	[SerializeField]
 	private float maxWidth = 500f;
 
+	public TooltipSource Source { get; private set; }
+
 	public Vector2 Size => root.sizeDelta * root.localScale;
 
 	private void SetContent(bool fixedWidth, string title, [CanBeNull] string description)
@@ -87,6 +89,7 @@ public class TooltipWidget : MonoBehaviour
 
 	public void Set(TooltipSource source)
 	{
+		Source = source;
 		if (source.Title == null)
 		{
 			Debug.LogError("Empty tooltip source on " + source.gameObject.name);

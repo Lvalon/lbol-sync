@@ -426,9 +426,11 @@ ScryAttack:
 ScryBlock:
   Name: 사전계획
   Description: '|예지|할 때마다 |방어|를 {Value1} 얻습니다.'
+  FlavorText: '"저녁을 먹고 나면 어디 털 만한——아니, 갈 만한 데 없나 나가곤 해."'
 ShibaiChanwu:
   Name: 실패의 산물
   Description: "|불안정한 물약|을 뽑을 카드 더미에 {Value1}장 섞어 넣습니다.\n|그림자|를 {Value2}장 얻습니다."
+  FlavorText: 0.4%의 확률도 방심할 수 없습니다!
 Yinhe:
   Name: 밀키 웨이
   Description: "|방어|를 {Block} 얻습니다.\n|보존될 시|: 이번 전투에서 이 카드의 |방어|가 {Value1} 증가합니다."
@@ -438,6 +440,7 @@ StarSky:
 LearnAstrology:
   Name: 천문 연구
   Description: '내 턴 시작 시 손에 |점성술|이 없다면 |점성술|을 한 장 얻습니다.'
+  FlavorText: '"왜 내가 아닌 별만 바라보는 걸까…"'
 AutoQumobang:
   Description: "|손에 있을 경우|: 턴마다 카드를 {Value1}장 더 뽑습니다.\n이 효과를 {Value2}회 발동한 후 |소멸|됩니다."
   Name: 난폭한 불제봉
@@ -448,9 +451,11 @@ Shadow:
 PotionJungle:
   Description: '내 턴 종료 시 |불안정한 물약|을 버린 카드 더미에 {Value1}장 섞어 넣습니다.'
   Name: 반딧불의 숲
+  FlavorText: 물약에 폭발 속성을 넣으면, 재료의 성장에도 도움을 주고 마나 내부 순환에도 도움을 줍니다.
 AccuracyLaser:
   Name: 디렉셔널 레이저
   Description: "피해를 {Damage}씩 {Value1}번 줍니다.\n|보존될 시|: 이번 전투에서 이 카드의 비용이 {Mana} 감소합니다."
+  FlavorText: '"논 디렉셔널 레이저인줄 알았어? 유감! 디렉셔널 레이저였습니다!"'
 ReimuSakura:
   Description: "모든 적에게 피해를 {Damage} 줍니다.\n체력을 {Value1} 회복합니다.\n|성장|: {Mana}를 덜 소모합니다."
   Name: 몽상앵화봉인
@@ -460,14 +465,18 @@ CollectionDefense:
   Description: 뽑을 카드 더미에 있는 카드의 수만큼 |방어|를 얻습니다. ({Block})
   NonbattleDescription: 뽑을 카드 더미에 있는 카드의 수만큼 |방어|를 얻습니다.
   UpgradedNonbattleDescription: 뽑을 카드 더미에 있는 카드의 수만큼 |보호막|을 얻습니다.
+  FlavorText: 일단 빚져라. 그러면 유명해질 것이다. -《돈없으니 청춘이다》
 MarisaEat:
   Description: "|집중|을 {Value1} 얻습니다.\n|선보임|: 체력을 {Value2} 회복합니다."
   Name: 진수성찬
   ExtraDescription1: "|집중|을 {Value1} 얻습니다.\n|d:선보임: 체력을 {Value2} 회복합니다.|"
+  FlavorText: '"하쿠레이 신사 샤브샤브 축제"에서 판매되는 모든 버섯은 마리사 전문가가 직접 재배한 것으로, 공정 상 아무런 "식품 안전
+    문제"는 전혀 없습니다.'
 PoisonPotion:
   Name: 마녀의 도가니
   Description: "|불안정한 물약|이 적에게 |중독|을 {Value1} 가합니다.\n|불안정한 물약|을 뽑을 카드 더미에 {Value2}장\
     \ 섞어 넣습니다."
+  FlavorText: 독버섯과 낡은 장화를 조금 넣고 잘 저어주세요.
 BurstDraw:
   Name: 속도 대결
   Description: '|버스트| 상태가 되면 카드를 {Value1}장 뽑습니다.'
@@ -1701,7 +1710,7 @@ MeilingBlock:
   Description: "|방어|를 {Block}, |보호막|을 {Shield} 얻습니다.\n{SelfName}은 |화력|에 영향을 받습니다."
 YouxiangMoon:
   Name: 화조풍월
-  Description: 내 턴 시작 시 |휘발성|이 있는 |한여름의 꽃|을 한 장 얻습니다.
+  Description: 내 턴 시작 시 |한여름의 꽃|을 한 장 얻습니다.
 MorphBird:
   Description: '|그레이즈|를 {Value1} 얻습니다.'
   Name: 연우화탄막변화
@@ -1804,12 +1813,6 @@ MeilingRain:
   Description: "모든 적에게 피해를 {Damage}씩 {AttackTimes}번 줍니다.\n|{Mana}를 지불할 시|: 추가로 한 번\
     \ 더 공격합니다."
   Name: 극채의 소나기
-Thought:
-  Name: 염상
-  Description: "|{SelfName}이 손에 들어올 시|: |소멸|시킵니다.\n총 코스트가 {Value1}인 무작위 카드를 얻습니다.\
-    \ 그 카드는 |일시적으로| {Mana}의 코스트를 갖고, |소멸|과 |휘발성|을 지닙니다."
-  UpgradedDescription: "|{SelfName}이 손에 들어올 시|: |소멸|시킵니다.\n총 코스트가 {Value1}인 무작위 |강화된|\
-    \ 카드를 얻습니다. 그 카드는 |일시적으로| {Mana}의 코스트를 갖고, |소멸|과 |휘발성|을 지닙니다."
 SakuraBlade:
   Name: 앵화섬섬
   Description: "피해를 {Damage}씩 {Value1}번 줍니다.\n|록온|을 {Value1} 줍니다.\n|그레이즈|를 {Value1}\
@@ -2112,7 +2115,6 @@ DanmakuMBTI:
   Name: 탄막 MBTI
   Description: "두 가지 마나 색상을 선택합니다. 이번 전투동안 |염상|에서 선택된 색상의 카드만 나옵니다.\n|염상|을 {Value1}장\
     \ 뽑을 카드 더미에 섞어넣습니다."
-  ExtraDescription1: 카드 색상 선택
 PoisonTeaParty:
   Name: 수상한 다과회
   Description: "체력을 {Value1} 회복하고, |중독|을 {Value1} 받습니다.\n적에게 |중독|을 {Value2} 가합니다."

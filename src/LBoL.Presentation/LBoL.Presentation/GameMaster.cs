@@ -485,6 +485,22 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 
 	public static void UnlockAchievement(string key)
 	{
+		PlatformHandler.SetAchievement(key);
+		ProfileSaveData currentProfile = Singleton<GameMaster>.Instance.CurrentProfile;
+		if (currentProfile != null)
+		{
+			if (!currentProfile.Achievements.Contains(key))
+			{
+				currentProfile.Achievements.Add(key);
+				currentProfile.Achievements.Sort();
+				Singleton<GameMaster>.Instance.SaveProfile();
+				UiManager.GetPanel<TopMessagePanel>().UnlockAchievement(key);
+			}
+		}
+		else
+		{
+			Debug.LogError("Cannot unlock achievement while profile is null");
+		}
 	}
 
 	public static void UnlockAchievement(AchievementKey achievementKey)
@@ -922,24 +938,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 			break;
 		case StationType.Boss:
 			AudioManager.EnterStage(stageLevel);
-			if (enemyId == "Seija")
-			{
-				HashSet<string> hashSet = new HashSet<string> { "Sanae", "Remilia", "Junko" };
-				Stage stage = CurrentGameRun.Stages.TryGetValue(2);
-				if (stage != null)
-				{
-					string id = stage.Boss.Id;
-					if (hashSet.Contains(id))
-					{
-						hashSet.Remove(id);
-					}
-				}
-				AudioManager.PlayBossBgm(hashSet.Sample(CurrentGameRun.GameRunEventRng));
-			}
-			else
-			{
-				AudioManager.PlayBossBgm(enemyId);
-			}
+			AudioManager.PlayBossBgm(enemyId);
 			break;
 		case StationType.BattleAdvTest:
 			AudioManager.EnterStage(stageLevel);
@@ -1516,19 +1515,22 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 				{
 					UnlockAchievement(AchievementKey.PerfectBoss);
 				}
-				if (battleStats.RemainCardCount <= 3)
-				{
-					UnlockAchievement(AchievementKey.LowCardsBattle);
-				}
 			}
 		}
 		else
 		{
 			AudioManager.WinBattle();
 		}
-		if (gameRun.Player.Hp == 1 && gameRun.IsAutoSeed && gameRun.JadeBox.Empty())
+		if (gameRun.IsAutoSeed && gameRun.JadeBox.Empty())
 		{
-			UnlockAchievement(AchievementKey.OneHp);
+			if (gameRun.Player.Hp == 1)
+			{
+				UnlockAchievement(AchievementKey.OneHp);
+			}
+			if (battleStats.RemainCardCount <= 3)
+			{
+				UnlockAchievement(AchievementKey.LowCardsBattle);
+			}
 		}
 	}
 
@@ -2328,6 +2330,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 				select s).ToArray();
 		}
 		characterStatsSaveData.TotalPlaySeconds += gameRunRecord.TotalSeconds;
+		characterStatsSaveData.TotalBluePoint += bluePoint;
 		if (gameRun.IsAutoSeed && gameRunRecord.JadeBoxes.Empty())
 		{
 			if (gameRunRecord.ResultType == GameResultType.Failure)
@@ -2340,13 +2343,14 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 				if (resultType == GameResultType.NormalEnd || resultType == GameResultType.TrueEndFail)
 				{
 					characterStatsSaveData.SuccessCount++;
+					characterStatsSaveData.PuzzleCount += PuzzleFlags.GetPuzzleLevel(gameRunRecord.Puzzles);
 					GameDifficulty? highestSuccessDifficulty = characterStatsSaveData.HighestSuccessDifficulty;
 					if (highestSuccessDifficulty.HasValue)
 					{
 						GameDifficulty valueOrDefault = highestSuccessDifficulty.GetValueOrDefault();
 						if (!gameRun.Difficulty.IsHigherThan(valueOrDefault))
 						{
-							goto IL_01c2;
+							goto IL_0200;
 						}
 					}
 					characterStatsSaveData.HighestSuccessDifficulty = gameRun.Difficulty;
@@ -2354,22 +2358,23 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 				else if (gameRunRecord.ResultType == GameResultType.TrueEnd)
 				{
 					characterStatsSaveData.PerfectSuccessCount++;
+					characterStatsSaveData.PuzzleCount += PuzzleFlags.GetPuzzleLevel(gameRunRecord.Puzzles);
 					GameDifficulty? highestSuccessDifficulty = characterStatsSaveData.HighestPerfectSuccessDifficulty;
 					if (highestSuccessDifficulty.HasValue)
 					{
 						GameDifficulty valueOrDefault2 = highestSuccessDifficulty.GetValueOrDefault();
 						if (!gameRun.Difficulty.IsHigherThan(valueOrDefault2))
 						{
-							goto IL_01c2;
+							goto IL_0200;
 						}
 					}
 					characterStatsSaveData.HighestPerfectSuccessDifficulty = gameRun.Difficulty;
 				}
 			}
-			goto IL_01c2;
+			goto IL_0200;
 		}
-		goto IL_035d;
-		IL_01c2:
+		goto IL_039b;
+		IL_0200:
 		string id = gameRun.Player.Id;
 		if (gameRunRecord.ResultType != GameResultType.Failure)
 		{
@@ -2440,14 +2445,13 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 				UnlockAchievement(AchievementKey.SpeedRun);
 			}
 		}
-		goto IL_035d;
-		IL_035d:
+		goto IL_039b;
+		IL_039b:
 		if (gameRun.JadeBox.NotEmpty())
 		{
 			UnlockAchievement(AchievementKey.JadeBox);
 		}
 		currentProfileSaveData.Exp = Math.Min(currentProfileSaveData.Exp + bluePoint, ExpHelper.MaxExp);
-		currentProfileSaveData.BluePoint += bluePoint;
 		SortedSet<string> sortedSet = new SortedSet<string>(currentProfileSaveData.CardsRevealed);
 		foreach (string item in gameRun.Stats.CardsRevealed)
 		{
