@@ -2374,6 +2374,35 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 			goto IL_0200;
 		}
 		goto IL_039b;
+		IL_039b:
+		if (gameRun.JadeBox.NotEmpty())
+		{
+			UnlockAchievement(AchievementKey.JadeBox);
+		}
+		currentProfileSaveData.Exp = Math.Min(currentProfileSaveData.Exp + bluePoint, ExpHelper.MaxExp);
+		SortedSet<string> sortedSet = new SortedSet<string>(currentProfileSaveData.CardsRevealed);
+		foreach (string item in gameRun.Stats.CardsRevealed)
+		{
+			if (CardConfig.FromId(item) != null)
+			{
+				sortedSet.Add(item);
+			}
+		}
+		currentProfileSaveData.CardsRevealed = sortedSet.ToList();
+		SortedSet<string> sortedSet2 = new SortedSet<string>(currentProfileSaveData.ExhibitsRevealed);
+		foreach (string item2 in gameRun.Stats.ExhibitsRevealed)
+		{
+			if (ExhibitConfig.FromId(item2) != null)
+			{
+				sortedSet2.Add(item2);
+			}
+		}
+		currentProfileSaveData.ExhibitsRevealed = sortedSet2.ToList();
+		WriteSaveData(GetProfileFileName(CurrentSaveIndex.Value), SaveDataHelper.SerializeProfile(currentProfileSaveData, compress: true));
+		TryDeleteSaveData(GetGameRunFileName(CurrentSaveIndex.Value), backup: false);
+		GameRunSaveData = null;
+		AppendGameRunHistory(gameRunRecord, bluePoint);
+		return;
 		IL_0200:
 		string id = gameRun.Player.Id;
 		if (gameRunRecord.ResultType != GameResultType.Failure)
@@ -2401,6 +2430,10 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 					{
 						UnlockAchievement(AchievementKey.PuzzleLunatic);
 					}
+				}
+				if (gameRunRecord.TotalSeconds <= 3600)
+				{
+					UnlockAchievement(AchievementKey.SpeedRun);
 				}
 			}
 			ManaGroup mana = gameRun.BaseMana;
@@ -2440,40 +2473,8 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 			{
 				UnlockAchievement(AchievementKey.NoExhibits);
 			}
-			if (gameRunRecord.TotalSeconds <= 3600)
-			{
-				UnlockAchievement(AchievementKey.SpeedRun);
-			}
 		}
 		goto IL_039b;
-		IL_039b:
-		if (gameRun.JadeBox.NotEmpty())
-		{
-			UnlockAchievement(AchievementKey.JadeBox);
-		}
-		currentProfileSaveData.Exp = Math.Min(currentProfileSaveData.Exp + bluePoint, ExpHelper.MaxExp);
-		SortedSet<string> sortedSet = new SortedSet<string>(currentProfileSaveData.CardsRevealed);
-		foreach (string item in gameRun.Stats.CardsRevealed)
-		{
-			if (CardConfig.FromId(item) != null)
-			{
-				sortedSet.Add(item);
-			}
-		}
-		currentProfileSaveData.CardsRevealed = sortedSet.ToList();
-		SortedSet<string> sortedSet2 = new SortedSet<string>(currentProfileSaveData.ExhibitsRevealed);
-		foreach (string item2 in gameRun.Stats.ExhibitsRevealed)
-		{
-			if (ExhibitConfig.FromId(item2) != null)
-			{
-				sortedSet2.Add(item2);
-			}
-		}
-		currentProfileSaveData.ExhibitsRevealed = sortedSet2.ToList();
-		WriteSaveData(GetProfileFileName(CurrentSaveIndex.Value), SaveDataHelper.SerializeProfile(currentProfileSaveData, compress: true));
-		TryDeleteSaveData(GetGameRunFileName(CurrentSaveIndex.Value), backup: false);
-		GameRunSaveData = null;
-		AppendGameRunHistory(gameRunRecord, bluePoint);
 	}
 
 	private void SaveProfileWithSettings(GameSettingsSaveData settings)
