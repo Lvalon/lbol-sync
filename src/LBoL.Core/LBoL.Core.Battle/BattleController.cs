@@ -1317,7 +1317,7 @@ public class BattleController
 	{
 		_turnCardUsageHistory.Add(card);
 		_battleCardUsageHistory.Add(card);
-		if (_turnCardUsageHistory.Count == 20)
+		if (GameRun.IsAutoSeed && GameRun.JadeBox.Empty() && _turnCardUsageHistory.Count == 20)
 		{
 			GameRun.AchievementHandler.UnlockAchievement(AchievementKey.CardsOneTurn);
 		}

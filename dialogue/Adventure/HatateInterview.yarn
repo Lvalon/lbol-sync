@@ -41,7 +41,7 @@ title: Main
         <<gainMoney {$moneyGain}>>
         Rumors that {getPlayerName()} intend to find and sell Kaguya's secret treasure start circulating. #line:02a8586
         <<gainCards {$newsNegative}>>
-    -> [No idea] Gain |{getCardName($newsEntertainment)}|, Misfortune:|{getCardName($befuddledLife)}|. #line:018ba4d
+    -> [No Idea] Gain |{getCardName($newsEntertainment)}|, Misfortune:|{getCardName($befuddledLife)}|. #line:018ba4d
         <<lEnemyName Hatate>>
         "Exterminating so many innocent people for no reason, classic {getPlayerShortName()}." #line:02ca266
         <<gainCards {$newsEntertainment}>>
@@ -53,7 +53,7 @@ title: Main
             "My reason... why did I head out today again?" #line:07db480
         <<elseif getPlayerId() == "Sakuya">>
             <<lPlayerName>>
-            (I doubt satisfying milady's desire for a |Spacesuit| suffices as a reason) #line:0baf5e6
+            (I doubt satisfying milady's desire for a |Spacesuit| suffices as a reason.) #line:0baf5e6
         <<else>>
             <<lPlayerName>>
             "My reason... why did I head out today again?" #line:062320e

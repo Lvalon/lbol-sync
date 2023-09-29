@@ -8,7 +8,7 @@ using LBoL.EntityLib.Cards.Neutral.NoColor;
 using LBoL.EntityLib.Exhibits.Common;
 using Yarn;
 
-namespace LBoL.EntityLib.Adventures.FirstPlace;
+namespace LBoL.EntityLib.Adventures.Stage2;
 
 public sealed class RemiliaMeet : Adventure
 {

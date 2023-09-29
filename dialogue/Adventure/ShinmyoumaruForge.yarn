@@ -1,8 +1,13 @@
 // Declared variables (initial values):
 // <<declare $loseMax = 0>>
+// <<declare $upgradeCount = 0>>
+// <<declare $replaceCount = 0>>
 // <<declare $hasUpgradableBasics = false>>
 // <<declare $hasNonBasics = false>>
-// <<declare $desc = "">>
+// <<declare $hasBasics = false>>
+// <<declare $upgradeDesc = "">>
+// <<declare $removeDesc = "">>
+// <<declare $replaceDesc = "">>
 
 title: Main
 ---
@@ -14,7 +19,7 @@ title: Main
 <<lEnemyName Shinmyoumaru>>
 "We must use the Miracle Mallet to rebel against the rare cards, {getPlayerShortName()}!" #line:04566b1
 <<optionTooltip 3 "Explain.Title" "Explain.ShinmyoumaruForge">>
--> [Grow] Upgrade all |Basic| cards. <<if $hasUpgradableBasics>> #line:04e318b
+-> [Grow] Choose {$upgradeCount} Basic cards to Upgrade. <<if $hasUpgradableBasics>> #line:04e318b
     <<if getPlayerId() == "Reimu">>
         <<lPlayerName>>
         "I get you, I always found it hard to part with these cards."\n(Mainly because getting rid of them is too expensive) #line:0832868
@@ -27,9 +32,11 @@ title: Main
     <<endif>>
     <<lEnemyName Shinmyoumaru>>
     "Awesome! Little mallet, grant these weak cards strength!" #line:07da6ed
-    <<upgradeBasic>>
+    <<varLine upgradeDesc>>
+    Choose {$upgradeCount} Basic cards to Upgrade #line:0d37399
+    <<upgradeBasic {escape($upgradeDesc)}>>
     <<lEnemyName Shinmyoumaru>>
-    （This should be what |r:Seija| wants…） #line:0a32439
+    (This should be what |r:Seija| wants…) #line:0a32439
     <<uiSound UltGainLittle>>
     <<zoomAdventureImage 1 0.2 4>>
     <<lPlayerName>>
@@ -47,12 +54,12 @@ title: Main
     <<endif>>
     <<lEnemyName Shinmyoumaru>>
     "Very well! Little mallet, get rid of the cards that are in our way!" #line:0a6031e
-    <<varLine desc>>
+    <<varLine removeDesc>>
     Remove a non-basic card from the library #line:0364fd7
-    <<removeNonBasic {escape($desc)}>>
+    <<removeNonBasic {escape($removeDesc)}>>
     <<lEnemyName Shinmyoumaru>>
-    （|r:Seija|, teach her a lesson with your |r:longbow| later...） #line:03acac4
--> [Transform] Transform |Basic| cards to |Common| cards, lose {$loseMax} maximum life. #line:0bb82a2
+    (|r:Seija|, teach her a lesson with your |r:longbow| later...) #line:03acac4
+-> [Transform] Choose {$replaceCount} Basic cards to transform into Common cards, lose {$loseMax} maximum life. <<if $hasBasics>> #line:0bb82a2
     <<if getPlayerId() == "Marisa">>
         <<lPlayerName>>
         "I don't believe it, unless you can make my cards move on their own." #line:077181c
@@ -65,7 +72,9 @@ title: Main
     <<endif>>
     <<lEnemyName Shinmyoumaru>>
     "Wonderful! Little mallet, impart the power of fantasy to {getPlayerShortName()}!" #line:06fc81c
-    <<replaceBasic>>
+    <<varLine replaceDesc>>
+    Choose {$replaceCount} Basic cards to transform into Common cards #line:05d94d1
+    <<replaceBasic {escape($replaceDesc)}>>
     <<lEnemyName Shinmyoumaru>>
     "Oh, I forgot to mention, the mallet's power might come at a small price..."\n(|r:Seija|, I've weakened {getPlayerShortName()} for you~) #line:0622791
     <<loseMaxHp {$loseMax}>>
@@ -73,4 +82,9 @@ title: Main
     <<zoomAdventureImage 1.7 0.2 4>>
     <<lPlayerName>>
     "Huh? Why does it feel like you've become a little bigger?" #line:0253e27
+-> [Leave] Nothing happens. #line:08c142c
+    <<lPlayerName>>
+    "Too bad I only care about rare cards! They're powerful, and they sell high to boot!" #line:0d64e10
+    <<lEnemyName Shinmyoumaru>>
+    "Wha- are you new to card games...?"\n(There's nothing to worry about, |r:Seija|...) #line:0690f4b
 ===

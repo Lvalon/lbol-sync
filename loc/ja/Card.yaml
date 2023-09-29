@@ -179,6 +179,7 @@ MomentPower:
 ChuanyueJiejie:
   Name: 結界渡り
   Description: "{Shield}|バリア|を得る。\n|廃棄|場からカードを1枚選んで手札に加える。"
+  FlavorText: '"私この「御札」使わなかった？まぁ、取っておこう。"'
 HuanxiangTouying:
   Name: 幻想投影
   Description: "{Mana}を得る。\nコスト1・2・3のカードを一枚づつランダムに抽選し、そのうち1枚を選んで手札に加える。\nそれは|廃棄|、|虚無|を持つ。"
@@ -202,37 +203,45 @@ HuijuQiankun:
   Name: 乾坤の権化
   Description: "|陰陽玉|1枚手札に加える。\nこのカード以外の手札をすべて|廃棄|し、廃棄されたカード1枚につきその|陰陽玉|のダメージを{Value1}増加。"
   UpgradedDescription: "|陰陽玉|1枚手札に加える。\nこのカード以外の手札をすべて|廃棄|し、廃棄されたカード1枚につきその|陰陽玉|のダメージを{Value1}、|バリア|を{Value2}増加。"
+  FlavorText: すべて選択、右クリックして削除、そしてゴミ箱を空に。
 ReimuInstant:
   Name: 「夢想封印　瞬」
   Description: "{Damage}ダメージを与える。\nこのターンを終了し、次の自分のターンを開始する。\n|時間制限|{Mana}。"
   FlavorText: 「境界上空で一番引きたいカード選手権」優勝
-  ExtraDescription1: "{Damage}ダメージを与える。。\n{PlayerName}はターンを終了し，追加ターンを得る。\n|d:時間制限{Mana}。|"
+  ExtraDescription1: "{Damage}ダメージを与える。\n{PlayerName}はターンを終了し，追加ターンを得る。\n|d:時間制限{Mana}。|"
 BoliPhantom:
   Name: 博麗幻影
   Description: '|封魔針|以外のカードを|廃棄|するたび、|封魔針|を1枚手札に加え、臨時コストを{Mana}にする。'
+  FlavorText: '"まだまだ沢山あるわ。ハリネズミも驚くくらいにね。"'
 KuosanJiejie:
   Name: 拡散結界
   Description: "|<sprite=\"ManaSprite\" name=\"W\">につき|：{Block}|ブロック|を得る。\n|<sprite=\"\
     ManaSprite\" name=\"R\">につき|：敵全体に{Damage}ダメージを与える。"
+  FlavorText: 彩色マナを持って来い!今すぐに!!
 QiqingYishi:
   Name: 祈晴の儀式
   Description: '|幻虹|を1枚手札に加える。'
   UpgradedDescription: '|幻虹|と|光明|をそれぞれ1枚手札に加える。'
+  FlavorText: 明日は晴れるわ。唐傘妖怪もビックリなほどにね。
 KuosanLingfu:
   Name: 拡散アミュレット
   Description: "敵全体に{Damage}ダメージを与える。\nこのダメージが敵のHPを減らした時、それと同じ値の|バリア|を得る。"
 DanceAroundLake:
   Name: 湖畔の舞
   Description: カードを|廃棄|するたび、カードを{Value1}枚引く。
+  FlavorText: "\"昔ね、早起きしちゃって暇だったから湖を見に行ったんだよね。そしたら巫女さんが踊っててさ。神秘的で...とっても綺麗だったなぁ。\n\
+    ずっと見てたら雨が降ってきたんだけど、気付いた時には巫女さんは居なくなってて...。\""
 Qingshan:
   Name: 人間到る処青山あり
   Description: "{Block}|ブロック|を得る。\n手札にある|厄災|または状態異常カードを{Value1}枚廃棄する。"
 DoubleLianhuadie:
   Name: 二色蓮花蝶
   Description: '{PlayerName}が|ブロック|か|バリア|を得るたび、ランダムな敵に{Value1}のダメージを与える。'
+  FlavorText: '...もうどれほど経っただろう。あの花の上に佇む二色の可憐な"蝶"に目を奪われてから。'
 AutoQumobang:
   Name: 暴れるお祓い棒
   Description: "|手札効果|：ターン開始時、カードを{Value1}枚引く。\nこの効果を{Value2}回発動された後、このカードを|廃棄|する。"
+  FlavorText: 「自律型お祓い棒、巫女の仕事を奪う!!」——《文々。新聞-経済版》
 GapLady:
   Name: 隙間女
   Description: "ライフを{Value1}失う。\n{Mana}を得る。\nカードを{Value2}枚引く。"
@@ -481,6 +490,7 @@ CirnoBlockG:
 FanzhuanChongdong:
   Name: 反転衝動
   Description: '|ターン終了時|：このターンにライフを得ていなかった場合、ライフを{Value1}失う。'
+  FlavorText: 吸血鬼の眷属たる代償。
 CirnoAttackG:
   Description: '{Damage}ダメージを与える。'
   Name: フロストリーフ
@@ -490,6 +500,7 @@ CirnoBlockU:
 Psychedelic:
   Name: 迷幻
   Description: '|ターン終了時|：ライフを{Value1}失い、<sprite="Point" name="Power">{Value2}を得る。'
+  FlavorText: 「今夜のお夢は苦い夢？」
 CirnoAttackU:
   Description: '{Damage}ダメージを与える。'
   Name: アイスショット
@@ -688,22 +699,28 @@ LoveLetter:
 Bribery:
   Name: 袖の下
   Description: "<sprite=\"Point\" name=\"Gold\">{MoneyCost}を払う。\n<color=#4f6e97>龍</color>が手を抜いてくれる。"
+  FlavorText: "「飯綱丸様、こちら山吹色のお菓子にござります。」\n「ふふ...お前もワルだなぁ...?」"
 Nightmare:
   NonbattleDescription: '{SelfName}が手札、山札、捨て札に合計で{Value1}枚存在する場合、{PlayerName}は敗北する。'
   Description: "{SelfName}が手札、山札、捨て札に合計で{Value1}枚存在する場合、{PlayerName}は敗北する。\n現在：{NightmareCount}枚"
   Name: 悪夢
+  FlavorText: '...嫌な夢を見た気がする。'
 Regret:
   Name: 怨恨
 Jealousy:
   Name: 嫉妬
+  FlavorText: 氷精チルノ、人は彼女のことを「比類なき天才」と呼ぶ。
 BefuddledLife:
   Name: 無知蒙昧
+  FlavorText: "人間の里に天狗のモバイルニュースアプリが流行し始めた。\n好評なようで沢山のレビューがついている。\n「スマホ見てるだけで一日過ぎちまうぜ。」"
 XiaosanJingxia:
   Description: '|ターン終了時|：|脱力|{Value1}を受ける。'
   Name: 仰天
+  FlavorText: 最近、多々良小傘は外の世界から流れ着いたホラー映画を見て人を驚かせる方法を研究している。『シャイニング』っていう映画がとても怖かったみたい。
 Yuebiao:
   Name: 静かの海
   Description: このカードを引いた時、|純化|{Value1}。
+  FlavorText: ここには何も棲んでいない。
 MarisaForget:
   Name: ど忘れ
   Description: '|ターン終了時|：|脆弱化|{Value1}を受ける。'
@@ -711,16 +728,20 @@ MarisaForget:
 SweetPoison:
   Name: スイートポイズン
   Description: '|ターン終了時|：|毒|{Value1}を受ける。'
+  FlavorText: "(　ﾟ∀ﾟ)彡゜(　ﾟ∀ﾟ)o彡\n　　　(　ﾟ∀ﾟ)彡゜(　ﾟ∀ﾟ)o彡"
 BuyPeace:
   Description: '|ターン終了時|：<sprite="Point" name="Gold">{Value1}を失い、ライフを{Value2}回復する。'
   Name: 財禍
+  FlavorText: 「お金が無ければお金を失うなんてことは起こらないよ...」
 Pressure:
   Name: 無言の圧力
   Description: '|ターン終了時|：<sprite="Point" name="Power">{Value1}を失う。'
+  FlavorText: 欺き、貶め、人を操る。そんな搦手こそが彼女の武器だ。
 Xuanguang:
   Name: 眩輝
 Zhukeling:
   Name: 立ち退き命令
+  FlavorText: 「迷惑よ！自分のしたことを反省なさい！」
 ExtraTurnEveryone:
   Name: 膨張する空間
   Description: "{PlayerName}はターンを終了し、追加ターンを得る。\n全ての敵は次の行動開始時、追加ターンを行う。"
@@ -763,10 +784,12 @@ BlackResidue:
 Misfortune:
   Name: 不幸
   Description: '|ターン終了時|：所持している<sprite="Point" name="Gold">100につきライフを{Value1}失う。'
+  FlavorText: 身から出た錆は降り注ぐ不幸へと昇華する。
 Drunk:
   NonbattleDescription: '|手札にある間|：1ターンに{Value1}枚しかカードを使用できない。'
   Name: 泥酔
   Description: "|手札にある間|：1ターンに{Value1}枚しかカードを使用できない。\n（既に{Count}枚使用済み）"
+  FlavorText: スペルカードルールに不満を持つ妖怪たちのため、幻想郷に飲酒文化を根付かせるため、鬼は特別に「酒呑み決闘」ルールを制定した。
 YuyukoMisfortune:
   Description: '|手札にある間|：{PlayerName}はカードをプレイする度、ライフを{Value1}失う。'
   FlavorText: 思うんだけど、「死亡する」という能力を失った人って、まだ人間という枠組みに入るのかしら？
@@ -1075,7 +1098,7 @@ HuaBlock:
   Name: 作戦姿勢
 HuiyeMana:
   Name: 竹取物語
-  Description: '{PlayerName}のターン開始時に{Mana}を{Value1}点得る。ターン毎に得るマナが{Value1}点増える。'
+  Description: '{PlayerName}のターン開始時にランダムなマナ{Value1}点を得る。ターン毎に得るマナが{Value1}点増える。'
 MeihongPower:
   Name: 不死の炎
   Description: "{PlayerName}のターン開始時、|火力|{Value1}を得る。\n戦闘終了時、{PlayerName} のライフが半分以下の場合、ライフを{Value2}回復する。"
@@ -1781,14 +1804,17 @@ GrimoireStudy:
     1\">につき|1ターンの間、ターン終了時に|幻虹|を1枚手札に加える。"
   Name: 魔導書読解
 FlanBlack:
-  Description: (WIP)
+  Description: "|d:このカードは未実装です。\nアップデートをお楽しみに。"
+  Name: 悪魔化
+  FlavorText: U.N.Owenの名を受けて、すべてを捨ててたたかう少女~♪
 HistoryCard:
   Description: (WIP)
+  Name: 削除されたカード
 DoubleActiveTrigger:
   Name: ダブル起動
   Description: (WIP)
 SatoriAttack:
-  Description: "敵全体に{Damage}ダメージを与える。\n|直感|：敵の行動予定は攻撃の場合、{Block}|ブロック|を得る。"
+  Description: "敵全体に{Damage}ダメージを与える。\n|直感|：攻撃を予定している敵がいる場合、{Block}|ブロック|を得る。"
   Name: 咲いた心
 ReadBook:
   Description: "{Block}|ブロック|を得る。\n|初見|：{Value1}枚のランダムな青か白、またはその2色であるカードから1枚を選び、手札に加える。"
@@ -1854,8 +1880,9 @@ KisumeAttack:
   Name: 釣瓶落としの怪
 DoubleJK:
   Description: "{PlayerName}は各ターンにカードを{Value1}枚しか使用できない。\n{PlayerName}が|追加ターン|でないターンを終了する度、ブロックを|保留|した状態で|追加ターン|を開始する。"
+  Name: 世紀のダブルエスパー
 AnimalSpirit:
-  Name: 畜生界の大反乱
+  Name: 畜生界の大暴動
   Description: "手札の他のカードが動物霊に憑依され、以下の効果を得る。\nオオカミ霊：|反復|を得る。\nカワウソ霊：|補充|を得る。\nオオワシ霊：臨時コスト{Mana}になる。"
   UpgradedDescription: "手札の他のカードと山札のランダムな{Value1}枚のカードが動物霊に憑依され、以下の効果を得る。\nオオカミ霊：|反復|を得る。\n\
     カワウソ霊：|補充|を得る。\nオオワシ霊：臨時コスト{Mana}になる。"

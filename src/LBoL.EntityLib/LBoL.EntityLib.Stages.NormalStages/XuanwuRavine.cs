@@ -52,7 +52,7 @@ public sealed class XuanwuRavine : NormalStageBase
 		{
 			typeof(PatchouliPhilosophy),
 			typeof(JunkoColorless),
-			typeof(RemiliaMeet)
+			typeof(ShinmyoumaruForge)
 		};
 		AdventurePool = new UniqueRandomPool<Type>(fallback: true)
 		{
@@ -66,13 +66,16 @@ public sealed class XuanwuRavine : NormalStageBase
 			typeof(KogasaSpook),
 			typeof(NarumiOfferCard),
 			typeof(NazrinDetect),
-			typeof(BuduSuanming),
+			{
+				typeof(BuduSuanming),
+				1.4f
+			},
 			{
 				typeof(YachieOppression),
 				1.4f
 			},
 			{
-				typeof(ShinmyoumaruForge),
+				typeof(RemiliaMeet),
 				1.4f
 			},
 			{

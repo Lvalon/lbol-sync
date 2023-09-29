@@ -2375,7 +2375,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		}
 		goto IL_039b;
 		IL_039b:
-		if (gameRun.JadeBox.NotEmpty())
+		if (gameRun.JadeBox.NotEmpty() && gameRunRecord.ResultType != GameResultType.Failure)
 		{
 			UnlockAchievement(AchievementKey.JadeBox);
 		}

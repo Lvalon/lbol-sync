@@ -23,7 +23,7 @@ public sealed class SingleRouteStage2 : Stage
 		{
 			typeof(PatchouliPhilosophy),
 			typeof(JunkoColorless),
-			typeof(RemiliaMeet)
+			typeof(ShinmyoumaruForge)
 		};
 	}
 

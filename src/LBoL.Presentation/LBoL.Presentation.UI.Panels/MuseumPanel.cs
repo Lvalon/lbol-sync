@@ -243,6 +243,10 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 
 	private static OrderStatus _orderStatus;
 
+	private List<RectTransform> LifetimeGird = new List<RectTransform>();
+
+	private string _currentProfileName;
+
 	private const int AchievementPerRow = 6;
 
 	private static AchievementStatus CurrentAchievementStatus { get; set; }
@@ -359,30 +363,49 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		{
 			AchievementFilter(on, AchievementStatus.NotUnlock);
 		});
+		InitializeLifetimeGrid();
+		_initialized = true;
+		return true;
+	}
+
+	private void InitializeLifetimeGrid()
+	{
+		if (LifetimeGird != null)
+		{
+			foreach (RectTransform item in LifetimeGird)
+			{
+				UnityEngine.Object.Destroy(item.gameObject);
+			}
+		}
+		LifetimeGird = new List<RectTransform>();
 		bool flag = Singleton<GameMaster>.Instance.CurrentProfile.BluePoint != 0;
 		_lifetimeTotalBp = UnityEngine.Object.Instantiate(lifetimeTemplate, lifetimeGrid);
 		_lifetimeTotalBp.GetComponent<LifetimeWidget>().Initialize("TotalBp", noDataHint: false, flag);
 		_lifetimeTotalBp.gameObject.SetActive(value: true);
+		LifetimeGird.Add(_lifetimeTotalBp);
 		_lifetimeTime = UnityEngine.Object.Instantiate(lifetimeTemplate, lifetimeGrid);
 		_lifetimeTime.GetComponent<LifetimeWidget>().Initialize("Time");
 		_lifetimeTime.gameObject.SetActive(value: true);
+		LifetimeGird.Add(_lifetimeTime);
 		_lifetimeGame = UnityEngine.Object.Instantiate(lifetimeTemplate, lifetimeGrid);
 		_lifetimeGame.GetComponent<LifetimeWidget>().Initialize("Game");
 		_lifetimeGame.gameObject.SetActive(value: true);
+		LifetimeGird.Add(_lifetimeGame);
 		_lifetimeWin = UnityEngine.Object.Instantiate(lifetimeTemplate, lifetimeGrid);
 		_lifetimeWin.GetComponent<LifetimeWidget>().Initialize("Win");
 		_lifetimeWin.gameObject.SetActive(value: true);
+		LifetimeGird.Add(_lifetimeWin);
 		_lifetimePerfect = UnityEngine.Object.Instantiate(lifetimeTemplate, lifetimeGrid);
 		_lifetimePerfect.GetComponent<LifetimeWidget>().Initialize("Perfect");
 		_lifetimePerfect.gameObject.SetActive(value: true);
+		LifetimeGird.Add(_lifetimePerfect);
 		_lifetimePuzzle = UnityEngine.Object.Instantiate(lifetimeTemplate, lifetimeGrid);
 		_lifetimePuzzle.GetComponent<LifetimeWidget>().Initialize("Puzzle", flag);
 		_lifetimePuzzle.gameObject.SetActive(value: true);
+		LifetimeGird.Add(_lifetimePuzzle);
 		lifetimeTemplate.gameObject.SetActive(value: false);
 		RefreshLifetimeData();
 		UpdateLifetimeGrid();
-		_initialized = true;
-		return true;
 	}
 
 	public void UpdateLifetimeGrid()
@@ -752,6 +775,11 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			HideTabRoot(exhibitsRoot.gameObject);
 			ResetAchievement();
 			RefreshLifetimeData();
+			if (_currentProfileName != Singleton<GameMaster>.Instance.CurrentProfile.Name)
+			{
+				_currentProfileName = Singleton<GameMaster>.Instance.CurrentProfile.Name;
+				InitializeLifetimeGrid();
+			}
 		}
 	}
 

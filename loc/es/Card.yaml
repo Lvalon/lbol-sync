@@ -220,6 +220,8 @@ JiejieAttack:
 HuanxiangBlock:
   Name: Frontera de la Fantasía
   Description: Cada vez que una carta es |Exiliada|, gana {Value1} de |Bloqueo|.
+  FlavorText: Reimu ha estado muy ocupada desde que las novelas de Isekai se hicieron
+    populares en el mundo exterior.
 QinggeManwu:
   Name: Vals de la Doncella
   Description: Roba {Value1} cartas y se |Mejoran| hasta el final del combate.
@@ -330,10 +332,10 @@ ToolInvincible:
 VampireShoot1:
   Name: Disparo del Demonio
   Description: "Inflige {Damage} de daño.\nCura {Value1} de vida."
-  FlavorText: '"¡Puedo chupar la sangre incluso si lo bloqueas!"'
+  FlavorText: '"¡Puedo chuparte la sangre incluso si lo bloqueas!"'
 VampireShoot2:
-  FlavorText: '"¡Puedo chupar la sangre incluso si te proteges!" — El precio de convertirse
-    en un vampiro es la gingivitis'
+  FlavorText: '"¡Puedo chuparte la sangre incluso si tienes barreras!" — El precio
+    de convertirse en un vampiro es la gingivitis'
   Name: Lluvia del Demonio
   Description: "Inflige {Damage} de daño.\nCura {Value1} de vida."
 WanderingSoul:
@@ -353,6 +355,8 @@ GainTreasure:
 LilyoftheValley:
   Name: Lirio del Valle
   Description: "Gana {Mana}.\n|Limitado【{DeckCounter}】|"
+  FlavorText: Los lirios del valle que cuida Medicine ocasionalmente almacenan poder
+    mágico, pero la mayoría de las veces contienen veneno.
 NewsPositive:
   Name: Noticias Positivas
   Description: "Gana {Value1} <sprite=\"Point\" name=\"Power\">.\n|Limitado【{DeckCounter}】|"
@@ -408,6 +412,8 @@ HuashanQingjing:
   Description: Obtén {Block} de |Bloqueo|.
   UpgradedDescription: "Obtén {Block} de |Bloqueo|.\nRemueve el |Vulnerable| de {PlayerName}."
   Name: Tranquilidad
+  FlavorText: Kasen vive en un lugar libre de impurezas, donde no tiene que compartir
+    la sala de descanso con compañeros de cuarto.
 EvilTuiZhi:
   Name: Exterminación Malvada
   Description: "{Value1:plural one='La siguiente carta jugada' other='Las siguientes\
@@ -458,7 +464,7 @@ NewsNegative:
   FlavorText: '...se ha propuesto encontrar a la verdadera culpable que robó la Rama
     Enjoyada. Esta vez, antes de que Reimu fuera invitada a la exposición, se reveló
     que el Templo Hakurei había atravesado una profunda crisis financiera y estaba
-    luchando para mantenerse al día con sus costes financieros. Mientras tanto, la
+    luchando para mantenerse al día con sus costes economicos. Mientras tanto, la
     organizadora de la exposición…'
 ToolMaxHp:
   Name: Pepino Crujiente
@@ -491,10 +497,10 @@ IceLaser:
 NewsTidbit:
   Description: "Ganas {Value1} de |Marcado|.\n|Limitado【{DeckCounter}】|"
   Name: Chismes
-  FlavorText: '...reveló que, además de por consideraciones financieras, Reimu hizo
-    este viaje por razones relacionadas con su relación íntima con Kaguya. Se informa
-    que Reimu entra y sale a menudo de Eientei, y constantemente se filtran fotos
-    de sus actos íntimos con Kaguya. (Noticias del Kakashi Spirit)'
+  FlavorText: '...que además de por consideraciones financieras, Reimu hizo este viaje
+    por razones relacionadas con su relación íntima con Kaguya. Se informa que Reimu
+    entra y sale a menudo de Eientei, y constantemente se filtran fotos de sus actos
+    íntimos con Kaguya. (Noticias del Kakashi Spirit)'
 WolfFur:
   Name: Pelaje de Lobo
   Description: '|Limitado【{DeckCounter}】|'
@@ -646,7 +652,7 @@ TaijiLiangyi:
     \ {PlayerName}, si no hay |Orbes Yin-Yang| en la mano, agrega un |Orbe Yin-Yang|\
     \ a la mano."
   FlavorText: El movimiento que Reimu creó después de leer "¿Qué puedes hacer si tienes
-    una botella de gaseosa infinita?"
+    una botella de coca infinita?"
 HuanxiangTouying:
   Name: Proyección de Fantasía
   Description: "Gana {Mana}.\nElige 1 de {Value1} cartas al azar para agregar a la\
@@ -673,7 +679,7 @@ ChuanyueJiejie:
   Description: "Obtén {Shield} de |Barrera|.\nDevuelve una carta del |Exilio| a la\
     \ mano."
   Name: Cruzando la Frontera
-  FlavorText: "\"¿Aún no he usado 'Golpe de Suerte'? Lo Guardaré esto para más tarde.\""
+  FlavorText: "\"¿Aún no he usado 'Golpe de Suerte'? Lo guardaré esto para más tarde.\""
 OutInGap:
   Description: "Elige 1 de {Value1} cartas |p:completamente aleatorias| para agregarla\
     \ a la mano. |Cuesta temporalmente| {Mana} teniendo |Exilio| y |Etéreo|."
@@ -962,7 +968,7 @@ ShootMoon:
   Name: Disparar a la Luna
 PotionDefense:
   Description: "Obtén {Shield} de |Barrera|.\nHasta el final del turno, siempre que\
-    \ una |Poción Inestable| se use, gana {Value1} de |Barrera|."
+    \ una |Poción Inestable| se activa, gana {Value1} de |Barrera|."
   Name: Vuelo Estelar
 FireUpBagualu:
   Name: Encendiendo el Horno
@@ -1012,7 +1018,7 @@ JungleMaster:
   Description: "|Al comienzo del combate|: se |Exilia| {SelfName}, obtén {Value1}\
     \ de |Barrera|."
 ChargingPotion:
-  Description: "Siempre que una |Poción Inestable| se usa, gana {Value1} |Carga{Value1:plural\
+  Description: "Siempre que una |Poción Inestable| se activa, gana {Value1} |Carga{Value1:plural\
     \ one='' other='s'}|.\nAgrega {Value2:plural one='% |Poción Inestable|' other='%\
     \ |Pociones Inestables|'} a la mano."
   Name: Elementos Radiactivos
@@ -1227,7 +1233,7 @@ LightSpeed:
     \ gana {Mana}."
 SilverBlade:
   Name: Dimensión Plateada
-  Description: Cada vez que se usa una carta de ataque, obtén {Value1} de |Barrera|.
+  Description: Cada vez que se activa una carta de ataque, obtén {Value1} de |Barrera|.
 ClockCorpse:
   Name: Reloj Muerto
   Description: Finaliza el turno. Luego, toma un turno extra. No se pueden robar cartas
@@ -1255,7 +1261,7 @@ CleanRoom:
     \ combate."
   Name: Limpieza de Habitación
 DangerousMagician:
-  Description: "Siempre que un |Cuchillo Arrojadizo| se utiliza, gana {Value1} |Pulso\
+  Description: "Siempre que un |Cuchillo Arrojadizo| se activa, gana {Value1} |Pulso\
     \ Temporal|.\nAgrega {Value2} |{Value2:plural one='Cuchillo Arrojadizo' other='Cuchillos\
     \ Arrojadizos'}| a la pila de robo."
   Name: Ilusionista Peligrosa
@@ -1327,6 +1333,7 @@ SakuyaDio:
     \ de |Marcado|.\nFinaliza el turno. Luego, {PlayerName} toma un turno extra. Durante\
     \ ese turno, agrega |{Value2:plural one='% Cuchillo Arrojadizo' other='% Cuchillos\
     \ Arrojadizos'}| a la mano en lugar de robar cartas durante la fase de robo."
+  FlavorText: ¡Tsugi wa kisamada!
 TunnelEffect:
   Name: Túnel Cuántico
   Description: "Inflige {Damage} de daño a un enemigo aleatorio.\nGana {Mana}.\nCuando\
@@ -1356,7 +1363,7 @@ SakuyaUsage2:
   Description: Finaliza el turno. Luego, {PlayerName} toma un turno extra.
   FlavorText: Hacer las tareas del hogar deteniendo el tiempo.
 NazrinBaota:
-  FlavorText: "¡No uses grandes láseres en el túnel!\n-Kurodani Yamame"
+  FlavorText: "\"¡No uses grandes láseres en el túnel!\"\n- Kurodani Yamame"
   Name: Resplandor de la Pagoda
   Description: "Inflige {Damage} de daño a cada enemigo.\n|Mejora| {Value1} {Value1:plural\
     \ one='carta aleatoria' other='cartas aleatorias'} de la mano. Prioriza las cartas\
@@ -1403,7 +1410,7 @@ RumiaBlock:
   Name: Oscuridad
   Description: "Obtén {Block} de |Bloqueo|.\nAgrega {Value1} |Sombra{Value1:plural\
     \ one='' other='s'}| a la mano."
-  FlavorText: Si no lo veo, entonces es 0 de daño.
+  FlavorText: Si no lo veo, entonces es cero de daño.
 GuijiZaoxingHu:
   Name: Escultura - Arco
   Description: "Inflige {Damage} de daño.\nRoba {Value1:plural one='% carta' other='%\
@@ -1466,7 +1473,7 @@ YonglinCard:
 BailianJingang:
   Name: Cuerpo Reforzado
   Description: "Obtén {Block} de |Bloqueo|.\nGana {Value1} de |Reflejo|."
-  FlavorText: También es consistente con la fuerza de movimiento de Byakuren.
+  FlavorText: También es consistente con la tercera ley del movimiento de Byakuren.
 PrismriverWhite:
   UpgradedDescription: "Gana {Mana}.\nRoba {Value1:plural one='% carta' other='% cartas'}.\n\
     Agrega {Light} |{Light:plural one='Luz Solar Refractada' other='Luces Solares\
@@ -1525,6 +1532,9 @@ DoremyDuplicate:
   Description: "Elige una carta en la mano. Agrega {Value1} {Value1:plural one='|Copia|'\
     \ other='|Copias|'} a la mano."
   DetailText: No puede elegir |Copias| para este efecto.
+  FlavorText: Cuando Doremy tenga sed, entrará en el Mundo de los Sueños para seleccionar
+    especialmente a aquellas personas a las que les gusta beber mucha agua antes de
+    dormir.
 MystiaSing:
   Name: Canción del Gorrión Nocturno
   Description: "Aplica {Value1} |Reducción de Poder Temporal| a cada enemigo.\nGana\
@@ -1599,7 +1609,8 @@ SijiCard:
   Description: Elige una carta en la mano. Si es una |Desgracia| o carta de Estado,
     |Exílialo|. De lo contrario, cuesta {Mana} menos en este combate y se puede |Retener|
     una vez.
-  FlavorText: Una base importante para juzgar es si ha comido y salido corriendo.
+  FlavorText: Una base importante para juzgar es si ha comido y salido corriendo sin
+    pagar.
 HappyNewYear:
   Name: Visita de Año Nuevo
   Description: "Elige 1 de 3 cartas de ataque o defensa aleatorias para agregarla\
@@ -1700,7 +1711,7 @@ ChengDefense:
 LeiguAttack:
   Description: "Inflige {Damage} de daño a cada enemigo.\nEnemigos con |Barrera| o\
     \ |Bloqueo| reciben el daño dos veces."
-  FlavorText: Espero que a tu vecina no le guste esto.
+  FlavorText: Espero que a tus vecinas no les guste esto.
   Name: Tambor de Taiko
 MeilingBlock:
   Name: Liberación de Energía Carmesí
@@ -1741,7 +1752,7 @@ DizangLove:
   Name: Bodhi Instantáneo
 HuiyeMana:
   FlavorText: Esta canción de cuna cuenta una historia de privilegiados pecadores.
-  Description: Al comienzo del turno de {PlayerName}, gana {Value1} de maná {Mana},
+  Description: Al comienzo del turno de {PlayerName}, gana {Value1} de maná aleatorio,
     aumenta en {Value1} cada turno.
   Name: Cuento del Cortador de Bambú
 TianziMana:
@@ -1773,7 +1784,7 @@ ReadBook:
     \ azules y/o blancas para agregarla a la mano.|"
   Name: Estudio de los Youkai
   FlavorText: En el anterior informe anual de Suzunaan, la cantidad de libros que
-    Tokiko tomó prestados es la más alta de entre el grupo de niños.
+    Tokiko tomó prestados fue la más alta de entre el grupo de niños.
 Panzi:
   Description: "Inflige {Damage} de daño.\n|Cuando {SelfName} entra en la mano|: Agrega\
     \ una |Copia| de ella a la mano."
@@ -2056,8 +2067,9 @@ BrainOverclock:
     |Sobregiro| {Value1}."
 ColdPotion:
   Name: Liquido Refrigerante
-  Description: "Las |Pociones Inestables| también aplican |Frío|.\nAgrega {Value1:plural\
-    \ one='% |Poción Inestable|' other='% |Pociones Inestables|'} a la pila de robo."
+  Description: "Las |Pociones Inestables| también aplican |Frío| cuando se activa.\n\
+    Agrega {Value1:plural one='% |Poción Inestable|' other='% |Pociones Inestables|'}\
+    \ a la pila de robo."
 Ice:
   Name: Glaciar
   Description: Aplica |Frío|.
@@ -2197,8 +2209,8 @@ HualiIce:
 ForeverCool:
   Name: Eterna Fría Época de Fantasía
   Description: "Siempre que una |Compañera| usa la |a:Habilidad Activa| o |u:Habilidad\
-    \ Definitiva| se, aplica |Frío| a un enemigo aleatorio.\nSiempre que un enemigo\
-    \ gana |Frío|, una |Compañera| aleatoria en la mano gana 1 de |Influencia|."
+    \ Definitiva| se activa, aplica |Frío| a un enemigo aleatorio.\nSiempre que un\
+    \ enemigo gana |Frío|, una |Compañera| aleatoria en la mano gana 1 de |Influencia|."
 IceBarrier:
   Name: Barrera de Hielo
   Description: Gana {Value1} |Armadura de Escarcha|.
@@ -2240,7 +2252,7 @@ CirnoFestival:
   Description: "Gana {Value1} de |Evasión|.\n{Value2} carta{Value2:plural one=' aleatoria'\
     \ other='s aleatorias'} en la mano |cuesta{Value2:plural one='' other='n'} temporalmente|\
     \ 1 maná aleatorio menos."
-  FlavorText: Un tipa extraña logró colarse en el banquete de celebración para la
+  FlavorText: Una tipa extraña logró colarse en el banquete de celebración para la
     operación especial contra los lunarianos.
 DeepFreeze:
   Name: Danza de Carámbanos
@@ -2268,8 +2280,8 @@ IceGun:
   Description: "Inflige {Damage} de daño a un enemigo aleatorio {Value1} {Value1:plural\
     \ one='vez' other='veces'}.\nEnemigos con |Frío| reciben {Value2} veces ese mismo\
     \ daño."
-  FlavorText: Algunas personas piensan que son mas listas que yo... quizás... quizás...
-    ,pero yo todavía no he conocido a nadie que pueda ser mas lista que mis carámbanos.
+  FlavorText: Algunas personas piensan que son mas listas que yo... tal vez... quizás...
+    , pero yo todavía no he conocido a nadie que sea mas lista que mis carámbanos.
 CirnoInForest:
   Name: A Plena Vista
   Description: "Obtén {Block} de |Bloqueo|.\n|Sobregiro| {Value1}."
@@ -2743,4 +2755,9 @@ WuyishiDNA:
   Description: "Entra en |Epifanía|. Termina el turno. Luego, toma un turno extra.\n\
     Al final del turno de {PlayerName}, si {PlayerName} no está en |Epifanía|, pierde\
     \ la partida."
-  Name: Genéticas del Subconsciente
+  Name: Genética del Subconsciente
+AyaNewsAliceSp:
+  Name: Bunbunmaru - Especial de Alice
+  Description: '|Al final del turno|: Pierde {Value1} de |Espíritu|.'
+  FlavorText: ¡Una edición especial sobre la Exposición de la Capital Lunar! Detalla
+    los chismes que rodean a {PlayerName}.

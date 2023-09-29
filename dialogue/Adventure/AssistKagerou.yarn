@@ -46,7 +46,7 @@ title: Main
     <<endif>>
     <<gainCards {$wolfFur}>>
 -> [Invalid] All eligible Exhibits have been acquired. <<if $isSentinel>> #line:0361c5f
--> [Yes Fluff] Gain {$powerGain} <sprite="Point" name="Power"> #line:05b62f1
+-> [Yes Fluff] Gain {$powerGain} <sprite="Point" name="Power">. #line:05b62f1
     <<gainPower {$powerGain}>>
     <<if getPlayerId() == "Reimu">>
         <<lPlayerName>>
@@ -67,6 +67,6 @@ title: Main
         <<lPlayerName>>
         "Isn't that the exhibit you're holding? You're the thief!" #line:0019876
         <<lEnemyName Kagerou>>
-        "It seems I can't count on a baka......" #line:02b58af
+        "It seems I can't count on a baka..." #line:02b58af
     <<endif>>
 ===

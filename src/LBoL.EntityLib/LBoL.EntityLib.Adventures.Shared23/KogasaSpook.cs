@@ -25,19 +25,18 @@ public sealed class KogasaSpook : Adventure
 	[UsedImplicitly]
 	public IEnumerator KogasaUpgrade(string description)
 	{
-		List<Card> deck = GameRun.BaseDeckWithOutUnremovable.Where((Card c) => c.CanUpgrade).ToList();
-		int count = Math.Min(deck.Count, 2);
-		if (count == 0)
+		List<Card> list = GameRun.BaseDeckWithOutUnremovable.Where((Card c) => c.CanUpgrade).ToList();
+		int num = Math.Min(list.Count, 2);
+		if (num != 0)
 		{
-			yield return null;
+			SelectCardInteraction interaction = new SelectCardInteraction(num, num, list)
+			{
+				CanCancel = false,
+				Description = description
+			};
+			yield return GameRun.InteractionViewer.View(interaction);
+			IReadOnlyList<Card> selectedCards = interaction.SelectedCards;
+			GameRun.UpgradeDeckCards(selectedCards, triggerVisual: true);
 		}
-		SelectCardInteraction interaction = new SelectCardInteraction(count, count, deck)
-		{
-			CanCancel = false,
-			Description = description
-		};
-		yield return GameRun.InteractionViewer.View(interaction);
-		IReadOnlyList<Card> selectedCards = interaction.SelectedCards;
-		GameRun.UpgradeDeckCards(selectedCards, triggerVisual: true);
 	}
 }
