@@ -30,6 +30,6 @@ public sealed class DoubleJK : Card
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return BuffAction<DoubleJKSe>(0, 0, LimitCard);
+		yield return BuffAction<DoubleJKSe>(Value1);
 	}
 }

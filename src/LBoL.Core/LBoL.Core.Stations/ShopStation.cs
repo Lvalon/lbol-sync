@@ -143,6 +143,7 @@ public sealed class ShopStation : Station
 			throw new InvalidOperationException("Insufficient fund");
 		}
 		gameRun.ConsumeMoney(UpgradeDeckCardPrice);
+		gameRun.Stats.ShopConsumed += UpgradeDeckCardPrice;
 		gameRun.UpgradeDeckCard(card, triggerVisual: true);
 		CanUseCardService = false;
 	}
@@ -155,6 +156,7 @@ public sealed class ShopStation : Station
 			throw new InvalidOperationException("Insufficient fund");
 		}
 		gameRun.ConsumeMoney(RemoveDeckCardPrice);
+		gameRun.Stats.ShopConsumed += RemoveDeckCardPrice;
 		gameRun.RemoveDeckCard(card, triggerVisual: true);
 		CanUseCardService = false;
 		int shopRemoveCardCounter = gameRun.ShopRemoveCardCounter + 1;

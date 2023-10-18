@@ -72,6 +72,10 @@ public sealed class WindGodLake : NormalStageBase
 				1.2f
 			},
 			{
+				typeof(MikoDonation),
+				1.2f
+			},
+			{
 				typeof(SatoriCounseling),
 				1.2f
 			}

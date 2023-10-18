@@ -101,14 +101,25 @@ public class LifetimeWidget : MonoBehaviour
 		isMotioning = true;
 		RectTransform component = GetComponent<RectTransform>();
 		arrowRect.DORotate(new Vector3(0f, 0f, TargetArrowRectZRotation), 0.1375f).SetEase(Ease.OutCubic).SetDelay(isOnClickExpand ? 0f : 0.165f);
-		foreach (KeyValuePair<string, RectTransform> item in _characterLine)
+		bool currentExpand = isOnClickExpand;
+		foreach (KeyValuePair<string, RectTransform> pair in _characterLine)
 		{
-			CanvasGroup component2 = item.Value.GetComponent<CanvasGroup>();
+			CanvasGroup component2 = pair.Value.GetComponent<CanvasGroup>();
 			float num = 0.04125f;
-			int order = item.Value.GetComponent<CharacterLifetimeWidget>().Order;
+			int order = pair.Value.GetComponent<CharacterLifetimeWidget>().Order;
 			float delay = (isOnClickExpand ? ((float)order * num) : (0.28599998f - (float)order * num));
-			component2.DOFade(isOnClickExpand ? 1f : 0f, 0.275f).SetDelay(delay).SetEase(Ease.OutCubic);
-			item.Value.DOLocalMoveX(isOnClickExpand ? 0f : (100f * (float)((order % 2 != 0) ? 1 : (-1))), 0.275f).SetDelay(delay).SetEase(Ease.OutCubic);
+			if (currentExpand)
+			{
+				pair.Value.gameObject.SetActive(value: true);
+			}
+			DOTween.Sequence().Join(component2.DOFade(isOnClickExpand ? 1f : 0f, 0.275f).SetDelay(delay).SetEase(Ease.OutCubic)).Join(pair.Value.DOLocalMoveX(isOnClickExpand ? 0f : (100f * (float)((order % 2 != 0) ? 1 : (-1))), 0.275f).SetDelay(delay).SetEase(Ease.OutCubic))
+				.OnComplete(() =>
+				{
+					if (!currentExpand)
+					{
+						pair.Value.gameObject.SetActive(value: false);
+					}
+				});
 		}
 		VerticalLayoutGroup grid = GetComponentInParent<VerticalLayoutGroup>();
 		MuseumPanel museum = GetComponentInParent<MuseumPanel>();
@@ -147,6 +158,7 @@ public class LifetimeWidget : MonoBehaviour
 			_order++;
 			rectTransform.gameObject.GetOrAddComponent<CanvasGroup>().alpha = 0f;
 			SimpleTooltipSource.CreateWithGeneralKey(rectTransform.gameObject, "Lifetime.OldData", "Lifetime.OldDataHint");
+			rectTransform.gameObject.SetActive(value: false);
 		}
 	}
 

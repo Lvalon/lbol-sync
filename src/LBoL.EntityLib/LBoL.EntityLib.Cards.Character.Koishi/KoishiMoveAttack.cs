@@ -6,14 +6,20 @@ namespace LBoL.EntityLib.Cards.Character.Koishi;
 [UsedImplicitly]
 public sealed class KoishiMoveAttack : Card
 {
-	public string InputString { get; set; }
+	public int MindType { get; set; }
+
+	private string ExtraDescription1 => LocalizeProperty("ExtraDescription1", decorated: true);
+
+	private string ExtraDescription2 => LocalizeProperty("ExtraDescription2", decorated: true);
 
 	protected override string GetBaseDescription()
 	{
-		if (Battle != null)
+		return MindType switch
 		{
-			return base.GetBaseDescription() + InputString;
-		}
-		return base.GetBaseDescription();
+			0 => BaseDescription, 
+			1 => ExtraDescription1, 
+			2 => ExtraDescription2, 
+			_ => "", 
+		};
 	}
 }

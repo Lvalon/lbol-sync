@@ -66,7 +66,6 @@ public sealed class MrBulb : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return AttackAction(selector);
-		yield return new DrawManyCardAction(Value1);
 		yield return new GainManaAction(Mana);
 	}
 }

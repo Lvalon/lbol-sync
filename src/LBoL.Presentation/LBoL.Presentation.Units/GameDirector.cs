@@ -917,7 +917,6 @@ public class GameDirector : Singleton<GameDirector>
 		IReadOnlyList<DamageEventArgs> value;
 		if (action.Source is YinyangCardBase)
 		{
-			int num = 0;
 			foreach (KeyValuePair<Unit, IReadOnlyList<DamageEventArgs>> item in action.Args.ArgsTable)
 			{
 				item.Deconstruct(out key, out value);
@@ -927,15 +926,16 @@ public class GameDirector : Singleton<GameDirector>
 				{
 					continue;
 				}
+				int num = 0;
 				foreach (DamageEventArgs item2 in readOnlyList)
 				{
-					DamageInfo damageInfo = item2.DamageInfo;
-					num += damageInfo.Damage.RoundToInt(MidpointRounding.AwayFromZero) + damageInfo.OverDamage;
+					num += item2.DamageInfo.Amount.RoundToInt(MidpointRounding.AwayFromZero);
 				}
-			}
-			if (num >= 100)
-			{
-				GameMaster.UnlockAchievement(AchievementKey.Yinyang);
+				if (num >= 100)
+				{
+					GameMaster.UnlockAchievement(AchievementKey.Yinyang);
+					break;
+				}
 			}
 		}
 		if (!(action.Source is Card))
@@ -948,10 +948,10 @@ public class GameDirector : Singleton<GameDirector>
 			item3.Deconstruct(out key, out value);
 			foreach (DamageEventArgs item4 in value)
 			{
-				DamageInfo damageInfo2 = item4.DamageInfo;
-				num2 += damageInfo2.Damage.RoundToInt(MidpointRounding.AwayFromZero) + damageInfo2.OverDamage;
+				num2 += item4.DamageInfo.Amount.RoundToInt(MidpointRounding.AwayFromZero);
 			}
 		}
+		Debug.Log(num2);
 		if (num2 >= 300)
 		{
 			GameMaster.UnlockAchievement(AchievementKey.Starlight);

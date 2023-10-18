@@ -12,6 +12,8 @@ public sealed class Dunwu : StatusEffect
 
 	private bool _manaPayed;
 
+	public override string UnitEffectName => "DunwuLoop";
+
 	protected override void OnAdded(Unit unit)
 	{
 		_cardUsed = false;

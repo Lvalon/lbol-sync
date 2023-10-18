@@ -17,7 +17,7 @@ public sealed class ShinningPotion : Card
 		if (Overdrive(Value2))
 		{
 			yield return OverdriveAction(Value2);
-			yield return new AddCardsToDrawZoneAction(Library.CreateCards<Potion>(2), DrawZoneTarget.Random);
+			yield return new AddCardsToDrawZoneAction(Library.CreateCards<Potion>(Value2), DrawZoneTarget.Random);
 		}
 		else
 		{

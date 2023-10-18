@@ -36,22 +36,25 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 	private Image gauge2;
 
 	[SerializeField]
+	private Image gauge3;
+
+	[SerializeField]
 	private Color gauge1FontColor;
 
 	[SerializeField]
 	private Color gauge2FontColor;
 
 	[SerializeField]
-	private Color gauge1LightColor;
-
-	[SerializeField]
-	private Color gauge2LightColor;
+	private Color gauge3FontColor;
 
 	[SerializeField]
 	private ParticleSystem fireParticle1;
 
 	[SerializeField]
 	private ParticleSystem fireParticle2;
+
+	[SerializeField]
+	private ParticleSystem fireParticle3;
 
 	[SerializeField]
 	private ParticleSystem lightParticle;
@@ -81,12 +84,22 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 			_currentPower = value;
 			int num2 = _currentPower / powerPerLevel;
 			int num3 = _currentPower % powerPerLevel;
-			Image image = gauge2;
+			Image image = gauge3;
+			image.fillAmount = num2 switch
+			{
+				0 => 0f, 
+				1 => 0f, 
+				2 => (float)num3 / (float)powerPerLevel, 
+				3 => 1f, 
+				_ => 1f, 
+			};
+			image = gauge2;
 			image.fillAmount = num2 switch
 			{
 				0 => 0f, 
 				1 => (float)num3 / (float)powerPerLevel, 
 				2 => 1f, 
+				3 => 1f, 
 				_ => 1f, 
 			};
 			Image image2 = gauge1;
@@ -96,11 +109,18 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 			{
 				if (num2 > num)
 				{
+					Color color = num2 switch
+					{
+						1 => gauge1FontColor, 
+						2 => gauge2FontColor, 
+						3 => gauge3FontColor, 
+						_ => gauge2FontColor, 
+					};
 					ParticleSystem[] componentsInChildren = lightParticle.GetComponentsInChildren<ParticleSystem>();
 					for (int i = 0; i < componentsInChildren.Length; i++)
 					{
 						ParticleSystem.MainModule main = componentsInChildren[i].main;
-						main.startColor = ((num2 == 1) ? gauge1LightColor : gauge2LightColor);
+						main.startColor = color;
 					}
 					lightParticle.Play(withChildren: true);
 					if (num2 == 1)
@@ -111,6 +131,11 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 					{
 						fireParticle1.Stop(withChildren: true);
 						fireParticle2.Play(withChildren: true);
+					}
+					if (num2 == 3)
+					{
+						fireParticle2.Stop(withChildren: true);
+						fireParticle3.Play(withChildren: true);
 					}
 					AudioManager.PlayUi("UltCanUse" + num2);
 				}
@@ -125,15 +150,21 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 						fireParticle1.Play(withChildren: true);
 						fireParticle2.Stop(withChildren: true);
 					}
+					if (num == 3)
+					{
+						fireParticle2.Play(withChildren: true);
+						fireParticle3.Stop(withChildren: true);
+					}
 				}
 			}
-			Color color = num2 switch
+			Color color2 = num2 switch
 			{
 				1 => gauge1FontColor, 
 				2 => gauge2FontColor, 
+				3 => gauge3FontColor, 
 				_ => Color.white, 
 			};
-			powerText.text = "<color=#" + ColorUtility.ToHtmlStringRGB(color) + ">" + _currentPower + " </color>/ " + powerPerLevel;
+			powerText.text = "<color=#" + ColorUtility.ToHtmlStringRGB(color2) + ">" + _currentPower + " </color>/ " + powerPerLevel;
 		}
 	}
 

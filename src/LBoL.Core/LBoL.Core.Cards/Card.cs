@@ -103,6 +103,8 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 
 	private int _deltaValue2;
 
+	private int _deltaInt;
+
 	private ManaGroup _cost;
 
 	private ManaGroup _auraCost;
@@ -360,6 +362,22 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 			if (_deltaValue2 != value)
 			{
 				_deltaValue2 = value;
+				NotifyChanged();
+			}
+		}
+	}
+
+	public int DeltaInt
+	{
+		get
+		{
+			return _deltaInt;
+		}
+		set
+		{
+			if (_deltaInt != value)
+			{
+				_deltaInt = value;
 				NotifyChanged();
 			}
 		}
@@ -1351,6 +1369,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		card.DeltaShield = DeltaShield;
 		card.DeltaValue1 = DeltaValue1;
 		card.DeltaValue2 = DeltaValue2;
+		card.DeltaInt = DeltaInt;
 		if (!IsXCost)
 		{
 			card.BaseCost = BaseCost;
@@ -1921,6 +1940,10 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 				{
 					num *= colorless + 1;
 				}
+			}
+			if (GameRun.BasicCardIncrease > 0)
+			{
+				num += GameRun.BasicCardIncrease;
 			}
 		}
 		return num;

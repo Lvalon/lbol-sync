@@ -423,10 +423,12 @@ Drowning:
   Description: '{OwnerName} takes {Level} damage at the end of their turn.'
   Brief: '{OwnerName} takes damage at the end of their turn.'
 LoveGirlDamageReduce:
-  Description: "{OwnerName}'s feelings remain unrequited. She takes {Rate}% less damage."
+  Description: "{OwnerName}'s feelings are yet to be requited. She takes {Rate}% less\
+    \ damage."
   Name: Lingering Regrets
 LoveGirlDamageIncrease:
-  Description: "{OwnerName}'s feelings are requited. She takes {Rate}% more damage."
+  Description: "{OwnerName}'s feelings have been requited. She takes {Rate}% more\
+    \ damage."
   Name: Fluttering Heart
 PhoneBillSe:
   Name: Phone Bill
@@ -932,9 +934,9 @@ Chaowo:
 MinengZhuruSe:
   Name: Mental Energy Injection
   Description: "The passive effects of summoned |Teammate| cards in the hand trigger\
-    \ {Level} time{Level:plural one='' other's'} in addition."
-  Brief: "The passive effects of summoned |Teammate| cards in the hand trigger a few\
-    \ more times."
+    \ {Level} additional time{Level:plural one='' other='s'}."
+  Brief: "The passive effects of summoned |Teammate| cards in the hand trigger additional\
+    \ times."
 IceVulnerable:
   Name: Deep Freeze
   Description: "{OwnerName} loses twice as much life.\nAt the end of {OwnerName}'s\
@@ -977,13 +979,12 @@ HuiyeTimeSe:
   Description: Only {Limit} cards may be played each turn. ( {Count} left )
 DoubleJKSe:
   Name: Double ESPer of the Century
-  Brief: "{PlayerName} can only play up a number of cards each turn.\nAt the end of\
-    \ {PlayerName}'s turn, if it wasn't an extra turn, retain all |Block| and gain\
-    \ an extra turn."
-  Description: "{PlayerName} can only play up to {Limit} card{Limit:plural one=''\
-    \ other='s'} each turn. ({Count} card{Count:plural one='' other='s'} left)\nAt\
-    \ the end of {PlayerName}'s turn, if it wasn't an extra turn, then take an extra\
-    \ turn, retaining all |Block| gained."
+  Brief: "At the end of {PlayerName}'s turn, if it wasn't an extra turn, retain all\
+    \ |Block| and gain an extra turn.\nA limited amount of cards can be played during\
+    \ that turn."
+  Description: "At the end of {PlayerName}'s turn, if it wasn't an extra turn, then\
+    \ take an extra turn, retaining all |Block| gained.\nOnly up to {Level} card{Level:plural\
+    \ one='' other='s'} can be played that turn."
 YukariFriendSe:
   Description: At the start of {PlayerName}'s turn, add {Level} random three-colored
     neutral card{Level:plural one='' other='s'} to the hand. {Level:plural one='It
@@ -1001,14 +1002,6 @@ YinyangQueenSe:
     one='' other='s'}
   Brief: All |Yin-Yang Orbs| have their effects multiplied.
   Name: Misumaru, Skilled Crafter
-HademanSe:
-  Description: (WIP)
-  Brief: (WIP)
-  Name: Hartmann's Youkai Girl
-BestFlower:
-  Description: (WIP)
-  Brief: (WIP)
-  Name: (WIP)
 Dunwu:
   Name: Epiphany
   Description: "|Epiphany| is a |Mental State|, of which only one can be active at\
@@ -1041,3 +1034,65 @@ ControlNegative:
   Name: Control Down
   Description: "Lose {Level} |Control|.\n|Control| increases certain |Doll| effects."
   Brief: "|Control| decreased.\n|Control| increases certain |Doll| effects."
+NextTurnBenwo:
+  Name: Next Turn Id
+  Description: At the start of {PlayerName}'s next turn, enter |Id|.
+  Brief: At the start of {PlayerName}'s next turn, enter |Id|.
+NextTurnChaowo:
+  Description: At the start of {PlayerName}'s next turn, enter |Super-Ego|.
+  Brief: At the start of {PlayerName}'s next turn, enter |Super-Ego|.
+  Name: Next Turn Super-Ego
+WuyishiDNASe:
+  Description: At the end of {PlayerName}'s turn, if she's not in |Epiphany|, she
+    loses the game.
+  Brief: At the end of {PlayerName}'s turn, if she's not in |Epiphany|, she loses
+    the game.
+  Name: Genetics of the Unconscious
+BenwoTouyingSe:
+  Brief: When entering |Id|, add {Level} completely random attack cards to the hand
+    that |temporarily costs| 0 and have |Exile|.
+  Name: Ego Projection
+  Description: When entering |Id|, add {Level} completely random attack card{Level:plural
+    one='' other='s'} to the hand that |temporarily cost{Level:plural one='s' other=''}|
+    {Mana} and ha{Level:plural one='s' other='ve'} |Exile|.
+ChaofanyinSe:
+  Name: Hyperreactivity
+  Brief: When a non-|Copy| card with |Instinct| is played and doesn't trigger its
+    |Instinct| effect, add |Copies| of it to the hand that |temporarily cost| {Mana}
+    and have |Exile|.
+  Description: When a non-|Copy| card with |Instinct| is played and doesn't trigger
+    its |Instinct| effect, add {Level} |Cop{Level:plural one='y' other='ies'}| of
+    it to the hand that |temporarily cost{Level:plural one='s' other=''}| {Mana} and
+    ha{Level:plural one='s' other='ve'} |Exile|.
+ChaoyueZiwoSe:
+  Name: Exceed Oneself
+  Description: At the end of {PlayerName}'s turn, if in |Super-Ego|, gain {Level}
+    |Firepower| and |Spirit|.
+  Brief: At the end of {PlayerName}'s turn, if in |Super-Ego|, gain |Firepower| and
+    |Spirit|.
+HuiguiLizhiSe:
+  Name: Return to Sanity
+  Description: At the end of {PlayerName}'s turn, enter |Super Ego|.
+  Brief: At the end of {PlayerName}'s turn, enter |Super Ego|.
+KongxiangshangSe:
+  Name: Ideal Self Retention
+  Description: When a |Basic Defense| card is played, enter |Super-Ego|.
+  Brief: When a |Basic Defense| card is played, enter |Super-Ego|.
+ShortLove:
+  Name: Spark of Love
+  Description: The next |Basic| card played has its numerical value increased by {Level}.
+  Brief: The next |Basic| card played has its numerical value increased.
+LongLove:
+  Name: Lovesick
+  Description: All |Basic| cards have their numerical value increased by {Level}.
+  Brief: All |Basic| cards have their numerical value increased.
+SelfControlSe:
+  Name: Self-Control
+  Brief: Whenever {PlayerName} deals attack damage while in |Id|, gain |Barrier|.
+  Description: Whenever {PlayerName} deals attack damage while in |Id|, gain {Level}
+    |Barrier|.
+ZhuozhuangChengzhangSe:
+  Name: Healthy Growth
+  Brief: At the end of {PlayerName}'s turn, add |Vitalities| to the hand.
+  Description: At the end of {PlayerName}'s turn, add {Level} |Vitalit{Level:plural
+    one='y' other='ies'}| to the hand.

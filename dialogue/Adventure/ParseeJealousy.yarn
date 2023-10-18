@@ -29,7 +29,7 @@ title: Pick
 <<if $canExchangeExhibit>>
     <<optionExhibit 1 {$exhibit}>>
     <<varLine option1>>
-    [Give An Exhibit] Lose Exhibit |{getExhibitName($exhibit)}|. #line:0bbc877
+    [Give an Exhibit] Lose Exhibit |{getExhibitName($exhibit)}|. #line:0bbc877
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
@@ -64,7 +64,7 @@ title: Pick
     <<lPlayerName>>
     "Phew, okay. But aren't your eyes green?" #line:0d2e77f
     <<loseExhibit {$exhibit2}>>
--> [Give nothing] Gain Misfortune: |{getCardName($jealousy)}| #line:03c49f5
+-> [Give Nothing] Gain Misfortune: |{getCardName($jealousy)}|. #line:03c49f5
     <<lPlayerName>>
     "Finders keepers~" #line:0b15c0b
     <<crossfadeAdventureImage "Hate" 0.2>>

@@ -190,11 +190,11 @@ Drowning:
   Brief: '{OwnerName} recibe daño al final de su turno.'
 LoveGirlDamageReduce:
   Name: Remordimientos Persistentes
-  Description: Los sentimientos de la {OwnerName} siguen sin ser no correspondidos.
+  Description: Los sentimientos de la {OwnerName} aún no han sido correspondidos.
     Ella recibe {Rate}% menos de daño.
 LoveGirlDamageIncrease:
   Name: Corazón Revoloteado
-  Description: Los sentimientos de la {OwnerName} son correspondidos. Ella recibe
+  Description: Los sentimientos de la {OwnerName} han sido correspondidos. Ella recibe
     {Rate}% más de daño.
 PhoneBillSe:
   Name: Cuenta Telefónica
@@ -913,7 +913,7 @@ YouxiangMoonSe:
   Brief: Al comienzo del turno de {PlayerName}, agrega |Flores de verano| a la mano.
 MinengZhuruSe:
   Name: Inyección de Energía Mental
-  Description: "Las habilidades pasivas de las cartas |Compañera| convocadas se activan\
+  Description: "Las habilidades pasivas de las cartas |Compañeras| convocadas se activan\
     \ {Level} ve{Level:plural one='z' other='ces'} mas."
   Brief: "Las habilidades pasivas de las cartas |Compañeras| convocadas se activan\
     \ varias veces mas."
@@ -1013,13 +1013,12 @@ Starfall:
   Brief: Después de |Explorar|, {OwnerName} recibe daño.
 DoubleJKSe:
   Name: Doble Esper del Siglo
-  Description: "{PlayerName} solo puede jugar hasta {Limit} carta{Value1:plural one=''\
-    \ other='s'} en cada turno. ({Count} Carta{Value1:plural one=' restante' other='s\
-    \ restantes'})\nAl final del turno de {PlayerName}, si no fue un turno extra,\
-    \ toma un turno extra, reteniendo todo el |Bloqueo| ganado."
-  Brief: "{PlayerName} solo puede jugar una cantidad de cartas en cada turno.\nAl\
-    \ final del turno de {PlayerName}, si no fue un turno extra, toma un turno extra,\
-    \ conserva todo el |Bloqueo| ganado."
+  Description: "Al final del turno de {PlayerName}, si no fue un turno extra, toma\
+    \ un turno extra, reteniendo todo el |Bloqueo| ganado.\nSolo se pueden jugar hasta\
+    \ {Value1} carta{Value1:plural one='' other='s'} en ese turno."
+  Brief: "Al final del turno de {PlayerName}, si no fue un turno extra, toma un turno\
+    \ extra, conserva todo el |Bloqueo| ganado.\nDurante ese turno se puede jugar\
+    \ una cantidad limitada de cartas."
 ShirenKunchongSe:
   Name: Insecto Caníbal
   Brief: Cada vez que {OwnerName} gana una |Efecto Negativo|, {PlayerName} gana |Bloqueo|.
@@ -1033,14 +1032,6 @@ YukariFriendSe:
     one=' neutral aleatoria' other='s neutrales aleatorias'} de tres colores a la
     mano. |Cuesta{Level:plural one=' ' other='n '}temporalmente| {Mana} y tiene{Level:plural
     one='' other='n'} |Etéreo|.
-HademanSe:
-  Name: La Chica Youkai de Hartmann
-  Description: (WIP)
-  Brief: (WIP)
-BestFlower:
-  Description: (WIP)
-  Brief: (WIP)
-  Name: (WIP)
 TempControl:
   Name: Control Temporal
   Description: "Hasta el final del turno, gana {Level} de |Control|.\n|Controlar|\
@@ -1063,3 +1054,69 @@ ControlNegative:
   Description: "Pierde {Level} de |Control|.\n|Controlar| aumenta ciertos efectos\
     \ de las |Muñecas|."
   Brief: "|Control| disminuido.\n|Controlar| aumenta ciertos efectos de las |Muñecas|."
+NextTurnBenwo:
+  Name: Introspección
+  Description: Al comienzo del siguiente turno de {PlayerName}, entra en el estado
+    |Id|.
+  Brief: Al comienzo del siguiente turno de {PlayerName}, entra en el estado |Id|.
+NextTurnChaowo:
+  Name: Psicoanálisis
+  Description: Al comienzo del siguiente turno de {PlayerName}, entra en el estado
+    |Super-Ego|.
+  Brief: Al comienzo del siguiente turno de {PlayerName}, entra en el estado |Super-Ego|.
+WuyishiDNASe:
+  Brief: Al final del turno de {PlayerName}, si no está en el estado |Epifanía|, pierde
+    la partida.
+  Description: Al final del turno de {PlayerName}, si no está en el estado |Epifanía|,
+    pierde la partida.
+  Name: Genética de la Inconsciente
+BenwoTouyingSe:
+  Name: Proyección del Ego
+  Brief: Al entrar |Id|, agrega {Level} cartas de ataque completamente aleatorias
+    a la mano que |cuestan temporalmente| 0 y tienen |Exilio|.
+  Description: Al entrar en |Id|, agrega {Level} carta de ataque{Level:plural one=''
+    other='s'} completamente aleatoria{Level:plural one='' other='s'} a la mano que
+    |cuesta{Level:plural one='' other='n'} temporalmente| {Mana} y tiene{Level:plural
+    one='' other='n'} |Exilio|.
+ChaofanyinSe:
+  Name: Hiperactiva
+  Brief: Cuando una carta con |Instinto| se juega y no activa su efecto de |Instinto|,
+    agrega |Copias| de ello en la parte superior de la pila de robo que |cuestan temporalmente|
+    1 y tienen |Exilio|.
+  Description: Cuando una carta con |Instinto| se juega y no activa su efecto de |Instinto|
+    , agrega {Level} |Copia{Level:plural one='' other='s'}| de él en la parte superior
+    de la pila de robo que |cuesta{Level:plural one='' other='n'} temporalmente| {Mana}
+    y tiene{Level:plural one='' other='n'} |Exilio|.
+ChaoyueZiwoSe:
+  Name: Trascendencia
+  Description: Al final del turno de {PlayerName}, si está en |Super-Ego|, gana {Level}
+    de |Poder| y |Espíritu|.
+  Brief: Al final del turno de {PlayerName}, si está en |Super-Ego|, gana |Poder|
+    y |Espíritu|.
+HuiguiLizhiSe:
+  Name: Regreso a la Cordura
+  Description: Al final del turno de {PlayerName}, entra en |Super-Ego|.
+  Brief: Al final del turno de {PlayerName}, entra en |Super-Ego|.
+KongxiangshangSe:
+  Name: Autorretención Ideal
+  Description: Cuando una carta de |Defensa Básica| se juega, entra en |Super-Ego|.
+  Brief: Cuando una carta de |Defensa Básica| se juega, entra en |Super-Ego|.
+ShortLove:
+  Name: Chispa de Amor
+  Description: El siguiente carta |Básica| jugada aumenta su valor numérico en {Level}.
+  Brief: El siguiente carta |Básica| jugada aumenta su valor numérico.
+LongLove:
+  Name: Enamorada
+  Description: Todas las cartas |Básicas| aumentan su valor numérico en {Level}.
+  Brief: Todas las cartas |Básicas| aumentan su valor numérico.
+SelfControlSe:
+  Name: Autocontrol
+  Brief: Siempre que {PlayerName} inflija daño por un ataque mientras está en |Id|,
+    obtén |Barrera|.
+  Description: Siempre que {PlayerName} inflija daño por un ataque mientras está en
+    |Id|, obtén {Level} de |Barrera|.
+ZhuozhuangChengzhangSe:
+  Name: Crecimiento Saludable
+  Description: Al final del turno de {PlayerName}, agrega {Level1} |Vitalidad{Level1:plural
+    one='' other='es'}| a la mano.
+  Brief: Al final del turno de {PlayerName}, agrega |Vitalidades| a la mano.

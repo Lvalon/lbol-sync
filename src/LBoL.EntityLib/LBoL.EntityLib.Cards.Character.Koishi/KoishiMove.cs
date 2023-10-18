@@ -1,11 +1,14 @@
 using System.Collections.Generic;
+using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
+using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Battle.Interactions;
 using LBoL.Core.Cards;
+using LBoL.EntityLib.StatusEffects.Koishi;
 
 namespace LBoL.EntityLib.Cards.Character.Koishi;
 
@@ -14,25 +17,64 @@ public sealed class KoishiMove : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
+		List<int> list = new int[3] { 0, 1, 2 }.ToList();
+		if (Battle.Player.HasStatusEffect<Benwo>())
+		{
+			list.Remove(0);
+		}
+		if (Battle.Player.HasStatusEffect<Chaowo>())
+		{
+			list.Remove(1);
+		}
+		if (Battle.Player.HasStatusEffect<Dunwu>())
+		{
+			list.Remove(2);
+		}
 		KoishiMoveAttack koishiMoveAttack = Library.CreateCard<KoishiMoveAttack>();
 		KoishiMoveDefense koishiMoveDefense = Library.CreateCard<KoishiMoveDefense>();
-		string inputString = "";
-		string inputString2 = "";
-		koishiMoveAttack.InputString = inputString;
-		koishiMoveDefense.InputString = inputString2;
+		int num = list.Sample(Battle.GameRun.BattleRng);
+		list.Remove(num);
+		int mindType = list.Sample(Battle.GameRun.BattleRng);
+		koishiMoveAttack.MindType = num;
+		koishiMoveDefense.MindType = mindType;
 		List<Card> cards = new List<Card> { koishiMoveAttack, koishiMoveDefense };
 		MiniSelectCardInteraction interaction = new MiniSelectCardInteraction(cards)
 		{
 			Source = this
 		};
 		yield return new InteractionAction(interaction);
-		if (interaction.SelectedCard is KoishiMoveDefense)
+		Card selectedCard = interaction.SelectedCard;
+		if (selectedCard is KoishiMoveDefense defenseCard)
 		{
 			yield return DefenseAction();
+			switch (defenseCard.MindType)
+			{
+			case 0:
+				yield return BuffAction<Benwo>();
+				break;
+			case 1:
+				yield return BuffAction<Chaowo>();
+				break;
+			case 2:
+				yield return BuffAction<Dunwu>();
+				break;
+			}
 		}
-		else
+		else if (selectedCard is KoishiMoveAttack attackCard)
 		{
-			yield return new DrawManyCardAction(Value1);
+			yield return AttackAction(Battle.RandomAliveEnemy);
+			switch (attackCard.MindType)
+			{
+			case 0:
+				yield return BuffAction<Benwo>();
+				break;
+			case 1:
+				yield return BuffAction<Chaowo>();
+				break;
+			case 2:
+				yield return BuffAction<Dunwu>();
+				break;
+			}
 		}
 	}
 }

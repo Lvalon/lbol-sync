@@ -102,7 +102,7 @@ public abstract class UltimateSkill : GameEntity
 		}
 	}
 
-	public UsRepeatableType UsRepeatableType => Config.RepeatableType;
+	public UsRepeatableType UsRepeatableType { get; set; }
 
 	public string GunName { get; protected set; }
 
@@ -171,6 +171,7 @@ public abstract class UltimateSkill : GameEntity
 	{
 		base.Initialize();
 		Config = UltimateSkillConfig.FromId(Id);
+		UsRepeatableType = Config.RepeatableType;
 		if (Config == null)
 		{
 			throw new InvalidDataException("Cannot find ultimate-skill config for <" + Id + ">");

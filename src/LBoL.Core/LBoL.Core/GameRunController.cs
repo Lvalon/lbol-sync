@@ -190,6 +190,8 @@ public sealed class GameRunController
 
 	public int WanbaochuiFlag { get; set; }
 
+	public int BasicCardIncrease { get; set; }
+
 	public int YichuiPiaoFlag { get; set; }
 
 	public int AllCharacterCardsFlag { get; set; }
@@ -1746,10 +1748,10 @@ public sealed class GameRunController
 			throw new ArgumentException("Cannot add duplicated Exhibit.", "exhibit");
 		}
 		exhibit.GameRun = this;
+		Player.AddExhibit(exhibit);
 		ExhibitRecord.Add(exhibit.Id);
 		yield return VisualTrigger?.OnGainExhibit(exhibit, triggerVisual, exhibitSource);
 		yield return exhibit.TriggerGain(Player);
-		Player.AddExhibit(exhibit);
 		ExhibitRevealed?.Invoke(exhibit);
 		Rarity rarity = exhibit.Config.Rarity;
 		if (rarity != Rarity.Mythic && rarity != Rarity.Shining)
@@ -1765,10 +1767,10 @@ public sealed class GameRunController
 			throw new ArgumentException("Cannot add duplicated Exhibit.", "exhibit");
 		}
 		exhibit.GameRun = this;
-		VisualTrigger?.OnGainExhibit(exhibit, triggerVisual, exhibitSource);
-		exhibit.TriggerGainInstantly(Player);
 		Player.AddExhibit(exhibit);
 		ExhibitRecord.Add(exhibit.Id);
+		VisualTrigger?.OnGainExhibit(exhibit, triggerVisual, exhibitSource);
+		exhibit.TriggerGainInstantly(Player);
 		ExhibitRevealed?.Invoke(exhibit);
 		Rarity rarity = exhibit.Config.Rarity;
 		if (rarity != Rarity.Mythic && rarity != Rarity.Shining)

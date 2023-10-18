@@ -8,6 +8,7 @@ using LBoL.ConfigData;
 using LBoL.Core;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
+using LBoL.EntityLib.Cards.Other.Adventure;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using UnityEngine;
@@ -71,10 +72,14 @@ public class GameRunVisualPanel : UiPanel
 		}
 		UiManager.GetPanel<SystemBoard>().CreateMoneyGainVisual(vector, action.Money, transform);
 		yield return new WaitForSeconds(1f);
-		GameRun.Stats.TotalGainTreasure += action.Money;
-		if (GameRun.Stats.TotalGainTreasure >= 800 && GameRun.IsAutoSeed && GameRun.JadeBox.Empty())
+		if (action.Source is GainTreasure)
 		{
-			GameMaster.UnlockAchievement(AchievementKey.MikeAdventure);
+			GameRun.Stats.TotalGainTreasure += action.Money;
+			Debug.Log(GameRun.Stats.TotalGainTreasure);
+			if (GameRun.Stats.TotalGainTreasure >= 800 && GameRun.IsAutoSeed && GameRun.JadeBox.Empty())
+			{
+				GameMaster.UnlockAchievement(AchievementKey.MikeAdventure);
+			}
 		}
 	}
 

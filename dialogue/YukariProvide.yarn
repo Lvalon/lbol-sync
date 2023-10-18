@@ -9,13 +9,13 @@ title: Main
 <<optionExhibit 1 WaijieYanshuang>>
 <<optionExhibit 1 JingjieGanzhiyi>>
 <<optionActive 2 false>>
--> [Gift] Give |Eye Cream from Outside World|, gain |Border Sensor|. <<if $hasYanshuang>> #line:049c1f2
+-> [Gift] Give |Eye Cream From the Outside World|, gain |Border Sensor|. <<if $hasYanshuang>> #line:049c1f2
     <<trade>>
     <<lEnemyName Yukari>>
     "Ahhhh, simply wonderful~" #line:0670c03
     <<lPlayerName>>
     (You'd better stop staying up late.) #line:07eb27e
--> [Invalid] You do not have |Eye Cream from Outside World| <<if !$hasYanshuang>> #line:092c06c
+-> [Invalid] You do not have |Eye Cream From the Outside World|. <<if !$hasYanshuang>> #line:092c06c
 -> [Refuse] Nothing happens. #line:06cd2f3
     <<lEnemyName Yukari>>
     "I'll just go to bed early today~" #line:0085025
