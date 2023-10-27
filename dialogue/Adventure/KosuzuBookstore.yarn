@@ -1,0 +1,77 @@
+// Declared variables (initial values):
+// <<declare $money = 0>>
+// <<declare $thirdBook = false>>
+// <<declare $book0 = "">>
+// <<declare $book1 = "">>
+// <<declare $book2 = "">>
+// <<declare $returnBookCount = 0>>
+// <<declare $returnBook0 = "">>
+// <<declare $returnBook1 = "">>
+// <<declare $returnBook2 = "">>
+// <<declare $returnBook3 = "">>
+// <<declare $option2 = "">>
+
+title: Main
+---
+<<setAdventureImage "">>
+<<enemyTitle Kosuzu>>
+<<lEnemyName Kosuzu>>
+"Welcome to the rental bookstore 'Suzunaan'. What would you like to read?" #line:0150d96
+<<optionExhibit 1 {$book0}>>
+<<optionExhibit 2 {$book1}>>
+<<optionExhibit 3 {$book2}>>
+-> [This One] Gain |{getExhibitName($book0)}|. #line:0b70964
+    <<gainExhibit {$book0}>>
+    <<jump Payment>>
+-> [That One] Gain |{getExhibitName($book1)}|. #line:04432b2
+    <<gainExhibit {$book1}>>
+    <<jump Payment>>
+-> [The One Under] Gain |{getExhibitName($book2)}|. <<if $thirdBook>> #line:09f57d5
+    <<gainExhibit {$book2}>>
+    <<jump Payment>>
+-> [Leave] Nothing happens. #line:0dccd45
+    <<if getPlayerId() == "Cirno">>
+        <<lPlayerName>>
+        "No thanks, I don't read books!" #line:0a10cd9
+    <<else>>
+        <<lPlayerName>>
+        "No thanks, I don't have time for books!" #line:05c251f
+    <<endif>>
+===
+
+title: Payment
+---
+<<if $returnBookCount == 0>>
+    <<optionActive 2 false>>
+    <<varLine option2>>
+    [Invalid] No other books owned. #line:07162cf
+<<else>>
+    <<optionExhibit 2 {$returnBook0}>>
+    <<varLine option2>>
+    [Return] Lose |{getExhibitName($returnBook0)}|. #line:0d2b81d
+<<endif>>
+<<if $returnBookCount > 1>>
+    <<optionExhibit 3 {$returnBook1}>>
+<<endif>>
+<<if $returnBookCount > 2>>
+    <<optionExhibit 4 {$returnBook2}>>
+<<endif>>
+<<if $returnBookCount > 3>>
+    <<optionExhibit 5 {$returnBook3}>>
+<<endif>>
+<<lEnemyName Kosuzu>>
+" Alright, that will be a deposit of {$money} 点<sprite="Point" name="Gold">. Or you could return your currently held book." #line:09d3e76
+-> [Make A Deposit] Lose {$money} <sprite="Point" name="Gold">. #line:096ea9d
+    <<loseMoney {$money}>>
+    <<uiSound Bought>>
+-> {$option2} #line:08c8fb8
+    <<loseExhibit {$returnBook0}>>
+-> [Return] Lose |{getExhibitName($returnBook1)}|. <<if $returnBookCount > 1>> #line:02e54df
+    <<loseExhibit {$returnBook1}>>
+-> [Return] Lose |{getExhibitName($returnBook2)}|. <<if $returnBookCount > 2>> #line:02c51dc
+    <<loseExhibit {$returnBook2}>>
+-> [Return] Lose |{getExhibitName($returnBook3)}|. <<if $returnBookCount > 3>> #line:07f1497
+    <<loseExhibit {$returnBook3}>>
+<<lEnemyName Kosuzu>>
+"Thank you. Please take good care of the books!" #line:0b2082b
+===

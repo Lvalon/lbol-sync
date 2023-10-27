@@ -1100,14 +1100,14 @@ ShirenKunchongSe:
   Description: "{PlayerName} gagne {Level} |Bouclier{Level:plural one='' other='s'}|\
     \ lorsque {OwnerName} reçoit un |Malus|."
 DoubleJKSe:
-  Description: "{PlayerName} ne peut jouer que {Limit} carte{Limit:plural one='' other='s'}\
-    \ par tour. ({Count} carte{Count:plural one=' restante' other='s restantes'})\n\
-    Lorsque {PlayerName} termine son tour, si ce tour n'est pas un tour supplémentaire,\
-    \ gardez le blocage et effectuez un tour supplémentaire."
+  Description: "Lorsque {PlayerName} termine son tour, si ce tour n'est pas un tour\
+    \ supplémentaire, gardez tout |bouclier| gagné et effectuez un tour supplémentaire.\n\
+    Seule{Level:plural one='' other='s'} {Level} carte{Level:plural one=' peut être\
+    \ jouée' other='s peuvent être jouées'} ce tour-là."
   Name: Double Esper du Siècle
-  Brief: "{PlayerName} ne peut jouer qu'un certain nombre de cartes.\nLorsque {PlayerName}\
-    \ termine son tour, si ce tour n'est pas un tour supplémentaire, gardez le blocage\
-    \ et effectuez un tour supplémentaire."
+  Brief: "Lorsque {PlayerName} termine son tour, si ce tour n'est pas un tour supplémentaire,\
+    \ gardez tout |bouclier| gagné et effectuez un tour supplémentaire.\nUn nombre\
+    \ limité de cartes peut être joué ce tour-là."
 YukariFriendSe:
   Name: Frontière de la Fantaisie
   Description: Lorsque {PlayerName} débute son tour, ajoutez {Level:plural one='%
@@ -1116,8 +1116,6 @@ YukariFriendSe:
     temporairement|'} {Mana} et {Level:plural one='a' other='ont'} |Éthéré|.
   Brief: Lorsque {PlayerName} débute son tour, ajoutez des cartes neutres tricolores
     aléatoires à la main. Elles coûtent |temporairement| {Mana} et ont |Éthéré|.
-BestFlower:
-  Description: (WIP)
 NextTurnChaowo:
   Description: Lorsque {PlayerName} débute son tour, entrez en état de |Super-ego|.
   Brief: Lorsque {PlayerName} débute son tour, entrez en état de |Super-ego|.
@@ -1132,3 +1130,58 @@ WuyishiDNASe:
   Name: Génétique de l'Inconscient
   Brief: Lorsque {PlayerName} finit son tour, s'il n'est pas en |Épiphanie|, vous
     perdez la partie.
+BenwoTouyingSe:
+  Name: Projection de l'Ego
+  Description: Lorsque vous entrez en état d'|Ego|, ajoutez {Level} carte{Level:plural
+    one='' other='s'} d'attaque complètement aléatoire{Level:plural one='' other='s'}
+    à votre main, qui |coûte{Level:plural one='' other='nt'} temporairement| {Mana}
+    et {Level:plural one='a' other='ont'} |Exil|.
+  Brief: Lorsque vous entrez en état d'|Ego|, ajoutez {Level} carte{Level:plural one=''
+    other='s'} d'attaque complètement aléatoire{Level:plural one='' other='s'} à votre
+    main, qui |coûte{Level:plural one='' other='nt'} temporairement| 0 et {Level:plural
+    one='a' other='ont'} |Exil|.
+ChaofanyinSe:
+  Name: Hyperréactivité
+  Brief: Lorsqu'une carte non-|copie| avec |Instinct| est jouée et ne déclenche pas
+    son effet |Instinct|, ajoutez des |copies| d'elle à la main qui |coûtent temporairement|
+    {Mana} et ont |Exil|.
+  Description: Lorsqu'une carte non-|copie| avec |Instinct| est jouée et ne déclenche
+    pas son effet |Instinct|, ajoutez-en {Level} |copie{Level:plural one='' other='s'}|
+    à la main qui |coûte{Level:plural one='' other='nt'} temporairement| {Mana} et
+    {Level:plural one='a' other='ont'} |Exil|.
+ChaoyueZiwoSe:
+  Name: Dépassement de Soi
+  Description: Lorsque {PlayerName} finit son tour, si vous êtes en état de |Super-Ego|,
+    gagnez {Level} |Puissance{Level:plural one='' other='s'}| et |Esprit{Level:plural
+    one='' other='s'}|.
+  Brief: Lorsque {PlayerName} finit son tour, si vous êtes en état de |Super-Ego|,
+    gagnez de la |Puissance| et de l'|Esprit|.
+HuiguiLizhiSe:
+  Name: Retour à la Raison
+  Description: Lorsque {PlayerName} finit son tour, entrez en état de |Super-ego|.
+  Brief: Lorsque {PlayerName} finit son tour, entrez en état de |Super-ego|.
+KongxiangshangSe:
+  Name: Gardien de la Personnalité Utopique
+  Description: Lorsqu'une |défense de base| est jouée, entrez en état de |Super-ego|.
+  Brief: Lorsqu'une |défense de base| est jouée, entrez en état de |Super-ego|.
+ShortLove:
+  Name: Étincelle d'Amour
+  Brief: La prochaine carte |de base| jouée voit sa valeur numérique augmentée.
+  Description: La prochaine carte |de base| jouée voit sa valeur numérique augmentée
+    de {Level}.
+LongLove:
+  Name: Malade d'Amour
+  Description: Toutes les cartes |de base| voient leur valeur numérique augmentée
+    de {Level}.
+  Brief: Toutes les cartes |de base| voient leur valeur numérique augmentée.
+SelfControlSe:
+  Name: Maîtrise de Soi
+  Description: Chaque fois que {PlayerName} inflige des dégâts d'attaque en état d'|Ego|,
+    gagnez {Level} |Barrière{Level:plural one='' other='s'}|.
+  Brief: Chaque fois que {PlayerName} inflige des dégâts d'attaque en état d'|Ego|,
+    gagnez de la |Barrière|.
+ZhuozhuangChengzhangSe:
+  Name: Croissance Saine
+  Description: Lorsque {PlayerName} finit son tour, ajoutez {Level} |Vitalité{Level:plural
+    one='' other='s'}| à la main.
+  Brief: Lorsque {PlayerName} finit son tour, ajoutez des |Vitalités| à la main.

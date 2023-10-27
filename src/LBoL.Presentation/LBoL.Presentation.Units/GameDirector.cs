@@ -1520,7 +1520,7 @@ public class GameDirector : Singleton<GameDirector>
 		TimeStep = 1f / 60f;
 		if ((double)TimeStep <= 0.001)
 		{
-			Debug.LogError("TimeStep out of range.");
+			Debug.LogError("TimeSteptoo fast!");
 		}
 	}
 

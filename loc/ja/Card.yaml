@@ -855,6 +855,7 @@ FrozenThrone:
 FakeMoon:
   Name: 偽物の月
   Description: "手札を1枚選び、そのカードの|臨時コスト|{Mana}かつ|廃棄|と|虚無|を持つコピーを{Value1}枚手札に加える。\n選んだカードが|能力|カードまたは|廃棄|を持つ場合、選んだカードにも|複製|を与える。"
+  DetailText: '|複製|を持つカードは選ぶことができない。'
 ShenziWake:
   Name: 屍解からの目覚め
   Description: "{Value1}枚のランダムなコストが(X+1)のカードから1枚選び、手札に加える。\nそのカードに|廃棄|と|虚無|を付与し、|臨時コスト|を{Mana}にする。"
@@ -1438,6 +1439,7 @@ CirnoInForest:
   Name: 完璧な偽装
   Description: "{Block}|ブロック|を得る。\n|オーバードラフト|{Value1}。"
   UpgradedDescription: '{Block}|ブロック|を得る。'
+  FlavorText: 森の妖精。
 DayaojingFriend:
   Name: 異変調査助手、大妖精
   ExtraDescription1: '{FriendA}{Block}|ブロック|を得る。'
@@ -1718,7 +1720,7 @@ KoishiBlockB:
   Description: '{Block}|ブロック|を得る'
   Name: 自閉
 KoishiAttackG:
-  Name: 薔薇の開花
+  Name: 二重らせん
   Description: '{Damage}ダメージを与える'
 Xiguadao:
   Description: "|{Mana}につき|： {Damage}ダメージを与える\n攻撃回数が残っている状態で目標が撃破された場合、その回数が切れるまで他のランダムな敵へ攻撃を行い続ける。"
@@ -1729,12 +1731,12 @@ KoishiBlockG:
   Description: '{Block}|ブロック|を得る'
 BenwoCard:
   Name: イド
-  Description: "{Damage}ダメージを与える。\n|イド|領域へ入る。"
+  Description: "{Damage}ダメージを与える。\n|イド|状態になる。"
 ChaowoCard:
   Name: 超自我
-  Description: "{Block}|ブロック|を得る\n|超自我|領域へ入る。"
+  Description: "{Block}|ブロック|を得る\n|超自我|状態になる。"
 ZiwoCard:
-  Description: "{Damage}ダメージを与える。\n自我を取り戻し、全ての|精神状態|を忘れる。\n|直感|：|イド|領域へ入る。"
+  Description: "{Damage}ダメージを与える。\n自我を取り戻し、他の|精神状態|から離れる\n|直感|：|イド|状態になる。"
   Name: 没我の愛
 LarvaCure:
   Name: 解毒薬
@@ -1873,6 +1875,7 @@ LoveFire:
   Name: 恋の埋火
 BabyDream:
   Name: 胎児の夢
+  Description: すべての|基本|カードに反復を与える、臨時コストを{Mana}にする。
 MoonTipsAttack:
   Name: 弾幕補充
   Description: '|ショット|を{Value1}枚山札に加え、|補充|を与える。'
@@ -1919,24 +1922,35 @@ NightMana1:
   Description: "{SelfName}が手札にある間、全てのカードのマナコストが{Mana}増える。\n{FreezeTimes}枚のカードをプレイした後、{SelfName}を|廃棄|する。"
 FlowerGone:
   Name: 色褪せた記憶
+  Description: "{Block}|ブロック|を得る。\n|超自我時|：|霊力|{Value1}を得る、{SelfName}を廃棄する。"
+  ExtraDescription1: "{Block}|ブロック|を得る。\n|d:超自我時：|霊力|{Value1}を得る、{SelfName}を廃棄する。|"
 CloseMemory:
   Name: 抑圧された記憶
+  Description: "カードを{Value1}枚引く。\n引いたカードに|反復|を与える。"
 PiankeNingjing:
   Name: 平穏なひととき
+  Description: "{Block}|ブロック|を得る。\n|超自我|状態から離れる、カードを{Value1}枚引く。"
+  UpgradedDescription: "{Block}|ブロック|を得る。\nすべての精神状態から離れる、カードを{Value1}枚引く。"
 RelianJingji:
   Name: 茨の愛
 Yehuchan:
   Name: 覚らぬ禅
 HuiguiLizhi:
   Name: 我に返る
+  Description: ターン終了時|超自我|領域に入る。
 YoubiKongjuzheng:
   Name: 閉所恐怖症
+  Description: "{Block}|ブロック|を得る。\n|直感|：{Shield}|バリア|を得る。"
 YaoguaiNaodianbo:
   Name: 妖怪ポリグラフ
+  Description: "{Damage}のダメージを与える。\n|直感|：{Mana}を得る。"
 BuruDiankuang:
   Name: 狂気
+  Description: '{Mana}を得る、|イド|領域に入る。'
+  UpgradedDescription: "{Mana}を得る、|イド|領域に入る。\n攻撃カードを{Value1}枚引く。"
 XinliZhenliao:
   Name: 心理カウンセリング
+  Description: "処方を1枚手札に加える。\n- 処方|イド|\n- 処方|超自我|\n- 処方|覚|"
 XinliBenwo:
   Name: 処方「イド」
 XinliChaowo:
@@ -1951,8 +1965,10 @@ LoveSeed:
   Name: 愛の種
 JianruiSixiang:
   Name: 弾幕のロールシャッハ
+  Description: "反射{Value1}を得る。\n|状態が変った時|：捨て札の{SelfName}を手札に加える。"
 TaoqiQiangwei:
   Name: 奔放なる薔薇
+  Description: "{Block}|ブロック|を得る、カードを{Value1}枚引く。\n|隣接するカードをプレイした時|：コストを{Mana}減らす、戦闘終了まで。"
 FangkongSixu:
   Name: 虚ろな心
 Chaofanyin:
@@ -1961,10 +1977,15 @@ JiyiShitihua:
   Name: 実体化する記憶
 SelfControl:
   Name: 自我の掌握
+  Description: '|イド|状態で攻撃ダメージを与えるたび、{Value1}|バリア|を得る。'
+  UpgradedDescription: "|イド|状態で攻撃ダメージを与えるたび、{Value1}|バリア|を得る。\n|イド|状態になる。"
 Kongxiangshang:
   Name: 空想上の人格保持者
+  Description: 基本の防御カードをプレイした後、|超自我|状態になる。
 ChaoyueZiwo:
   Name: スーパーエゴ
+  Description: ターン終了時、|超自我|状態の場合、|火力|{Value1}と|霊力|{Value1}を得る。
+  UpgradedDescription: "ターン終了時、|超自我|状態の場合、|火力|{Value1}と|霊力|{Value1}を得る。\n|超自我|状態になる。"
 ZuxianTuomeng:
   Name: 先祖の夢
 Beiyanwu:
@@ -1975,6 +1996,8 @@ XinliDunwu:
   Name: 処方「覚」
 ZhuozhuangChengzhang:
   Name: 健やかな成長
+  Description: '{PlayerName}のターン終了時、|活力|を{Value1}枚手札に加える。'
+  UpgradedDescription: "|グレイズ|{Value2}を得る。\n{PlayerName}のターン終了時、|活力|を{Value1}枚手札に加える。"
 BenwoTouying:
   Name: 自己投影
 KoishiMove:
@@ -1987,6 +2010,7 @@ Danxiangsi:
   Name: 片思い
 PerfectCrime:
   Name: 完全犯罪
+  Description: "目標の|霊力|、|グレイズ|、|加護|、|光学迷彩|、|天衣無縫|を盗む。\n{Damage}のダメージを与える。"
 WuyishiDNA:
   Name: 無意識の遺伝子
 MrBulb:

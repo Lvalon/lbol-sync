@@ -6,9 +6,9 @@ namespace LBoL.EntityLib.Cards.Neutral.TwoColor;
 [UsedImplicitly]
 public sealed class SanaeMiracle : Card
 {
-	public override bool Triggered => FreeCost;
+	public override bool Triggered => IsForceCost;
 
-	public override bool FreeCost
+	public override bool IsForceCost
 	{
 		get
 		{

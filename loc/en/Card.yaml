@@ -572,7 +572,7 @@ SummerFlower:
 KoishiAttackG:
   Description: 'Deal {Damage} damage.'
 
-  Name: Roses' Blossom
+  Name: Double Helix
 KoishiBlockB:
   Description: 'Gain {Block} |Block|.'
 
@@ -584,7 +584,7 @@ KoishiAttackB:
 KoishiBlockG:
   Description: 'Gain {Block} |Block|.'
 
-  Name: Vivd Flower Wreath
+  Name: Vivid Flower Wreath
 BailianJingang:
   Name: Entrench Body
   Description: |-
@@ -1044,7 +1044,7 @@ AccuracyLaser:
 ShinningPotion:
   Name: Luminous Mushroom
   Description: "Gain {Block} |Block|.\nAdd an |Unstable Potion| to the draw pile.\n\
-    |Overdrive {Value2}|: Add 2 instead."
+    |Overdrive {Value2}|: Add {Value1} instead."
 MarisaEat:
   Name: Mushroom Feast
   Description: "Gain {Value1} |Concentration|.\n|Debut|: Gain {Value2} life."
@@ -1996,7 +1996,7 @@ SanaeRice:
   Name: Bumper Crop Rice Shower
   Description: "Remove all debuffs from {PlayerName}.\nGain {Value1} life."
 SakuraBlade:
-  Name: Cherry Blossom Flashing
+  Name: Flashing Cherry Blossoms
   Description: "Deal {Damage} damage {Value1} time{Value1:plural one='' other='s'}.\n\
     Apply {Value1} |Lock On|.\nGain {Value1} |Graze|."
 LifeGame:
@@ -2539,7 +2539,7 @@ HuiyeAttack:
     \ each enemy.\nIf at least {Value2} mana was spent, return up to {Value1} card{Value1:plural\
     \ one='' other='s'} from |Exile| to the hand."
 HuiyeTime:
-  Name: Eternity and Instantaneous
+  Name: Eternal and Instantaneous
   Description: "Choose up to {Value1} card{Value1:plural one='' other='s'} in the\
     \ hand. |Retain| {Value1:plural one='it' other='them'} this turn.\nEnd {PlayerName}'s\
     \ turn. Then, take an extra turn. Only up to {Value1} card{Value1:plural one=''\
@@ -2790,7 +2790,7 @@ XinliDunwu:
   Name: Prescription -Epiphany-
   Description: Enter |Epiphany|.
 DNARain:
-  Name: DNA Rain
+  Name: DNA Shotgun
   Description: "Deal {Damage} damage to each enemy.\n|When entering Super-Ego or Epiphany|:\
     \ Increase {SelfName}'s damage by {Value1}."
 MeihaoHuiyi:
@@ -2805,12 +2805,15 @@ ZhuozhuangChengzhang:
     \ add {Value1} |Vitalit{Value1:plural one='y' other='ies'}| to the hand."
 LianaiChongdong:
   Name: Love Impulse
-  Description: "|Not in Id|: Increase the next |Basic| card's numerical value by {Value1}.\n\
-    |In Id|: Increase each |Basic| card's numerical value by {Value2}."
-  ExtraDescription2: "|Not in Id|: Increase the next |Basic| card's numerical value\
-    \ by {Value1}.\n|d:In Id: Increase each Basic card's numerical value by {Value2}.|"
-  ExtraDescription1: "|d:Not in Id: Increase the next Basic card's numerical value\
-    \ by {Value1}.|\n|In Id|: Increase each |Basic| card's numerical value by {Value2}."
+  Description: "|Not in Super-Ego|: Increase the next |Basic| card's numerical value\
+    \ by {Value1}.\n|In Super-Ego|: Increase each |Basic| card's numerical value by\
+    \ {Value2}."
+  ExtraDescription2: "|Not in Super-Ego|: Increase the next |Basic| card's numerical\
+    \ value by {Value1}.\n|d:In Super-Ego: Increase each Basic card's numerical value\
+    \ by {Value2}.|"
+  ExtraDescription1: "|d:Not in Super-Ego: Increase the next Basic card's numerical\
+    \ value by {Value1}.|\n|In Super-Ego|: Increase each |Basic| card's numerical\
+    \ value by {Value2}."
 TaoqiQiangwei:
   Name: Rose Rebellion
   Description: "Gain {Block} |Block| and draw {Value1} card{Value1:plural one='' other='s'}.\n\

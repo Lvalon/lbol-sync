@@ -106,15 +106,15 @@ title: Yes1
 <<else>>
     <<crossfadeAdventureImage "/Yes1Blue" 0.2 1>>
 <<endif>>
-<<if getPlayerId() == "Reimu">>
-    <<lPlayerName>>
-    "Thanks a lot. But why aren't you going after the culprit yourself?" #line:006b66b
-<<elseif getPlayerId() == "Marisa">>
+<<if getPlayerId() == "Marisa">>
     <<lPlayerName>>
     "Yeah, more exhibits! Though shouldn't you be even stronger since you have so many exhibits?" #line:036a534
 <<elseif getPlayerId() == "Sakuya">>
     <<lPlayerName>>
     "Thank you, Miss Reisen. Would you like to pursue the culprit with me?" #line:055861b
+<<else>>
+    <<lPlayerName>>
+    "Thanks a lot. But why aren't you going after the culprit yourself?" #line:006b66b
 <<endif>>
 <<wait 0.2>>
 <<crossfadeAdventureImage "/FaceYes1" 0.2 2>>

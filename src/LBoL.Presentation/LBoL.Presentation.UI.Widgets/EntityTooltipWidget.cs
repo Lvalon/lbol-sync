@@ -242,7 +242,15 @@ public class EntityTooltipWidget : MonoBehaviour
 
 	public void SetUltimateSkill(UltimateSkill skill)
 	{
-		SetContent("Tooltip.UsTitle".LocalizeFormat(skill.Title, skill.Content), Rarity.Shining, Enumerable.Empty<Keyword>(), skill.EnumerateDisplayWords(GameMaster.ShowVerboseKeywords), null, skill.Description);
+		string description = skill.Description;
+		description += "<color=#C0C0D0A0><br><br>";
+		description += string.Format("Ultimate.ConsumePower".Localize(), skill.PowerCost);
+		description += "<br>";
+		description += string.Format("Ultimate.MaxPower".Localize(), skill.MaxPowerLevel);
+		description += "<br>";
+		description += ("Ultimate." + skill.UsRepeatableType).Localize();
+		description += "</color>";
+		SetContent("Tooltip.UsTitle".LocalizeFormat(skill.Title, skill.Content), Rarity.Shining, Enumerable.Empty<Keyword>(), skill.EnumerateDisplayWords(GameMaster.ShowVerboseKeywords), null, description);
 		rarityText.gameObject.SetActive(value: false);
 		root.localPosition = Vector3.zero;
 		RectTransform.sizeDelta = root.sizeDelta;

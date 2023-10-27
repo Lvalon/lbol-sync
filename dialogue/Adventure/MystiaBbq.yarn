@@ -32,6 +32,7 @@ title: Main
     "Gotcha~ one grilled lamprey, that will be {$moneyLosePart} <sprite="Point" name="Gold">." #line:06bc591
     -> {$option1} #line:05eb4e6
         <<consumeMoney {$moneyLosePart}>>
+        <<uiSound Bought>>
         <<lEnemyName Mystia>>
         "Please come again~" #line:01150b0
         <<commitPay>>
@@ -60,8 +61,10 @@ title: Main
     "Gotcha~ one skewer of grilled mushrooms, that will be {$moneyLosePart} <sprite="Point" name="Gold">." #line:0f8955e
     -> {$option2} #line:0602331
         <<consumeMoney {$moneyLosePart}>>
+        <<uiSound Bought>>
         <<lEnemyName Mystia>>
         "Please come again~" #line:0a8caeb
+        <<commitPay>>
     -> [Dine and Dash] Refuse to pay. #line:0086f01
         <<crossfadeAdventureImage "3" 0.2>>
         <<lPlayerName>>

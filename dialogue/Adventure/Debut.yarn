@@ -41,7 +41,7 @@ title: Main
 <<varLine option3Source>>
 [Trade] Lose all money, gain a random Rare Exhibit. #line:02cfa2c
 <<varLine option4Source>>
-[Training] Choose 1 card to upgrade. #line:00b97f5
+[Training] Choose 1 card to Upgrade. #line:00b97f5
 <<varLine option5Source>>
 [Relieve] Choose a card from the library to remove. #line:0b72af3
 <<varLine option6Source>>
@@ -129,6 +129,7 @@ title: Bonus3
     {getPlayerName()} hands over all her money. #line:071daf8
 <<endif>>
 <<consumeMoney {$allMoney}>>
+<<uiSound Bought>>
 <<gainExhibit {$rareExhibit}>>
 <<jump TakePill>>
 ===
@@ -136,7 +137,7 @@ title: Bonus3
 title: Bonus4
 ---
 <<varLine upgradeMessage>>
-Choose 1 card to upgrade. #line:09bba19
+Choose 1 card to Upgrade. #line:09bba19
 <<upgradeDeckCards {escape($upgradeMessage)}>>
 {getPlayerName()} recalled her favorite danmaku moves. #line:0e467ab
 <<jump TakePill>>

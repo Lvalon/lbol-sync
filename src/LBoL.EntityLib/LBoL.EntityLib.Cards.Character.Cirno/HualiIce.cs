@@ -25,7 +25,9 @@ public sealed class HualiIce : Card
 		}
 	}
 
-	public override bool FreeCost
+	public override bool Triggered => IsForceCost;
+
+	public override bool IsForceCost
 	{
 		get
 		{
@@ -36,8 +38,6 @@ public sealed class HualiIce : Card
 			return false;
 		}
 	}
-
-	public override bool Triggered => FreeCost;
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{

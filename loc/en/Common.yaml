@@ -41,7 +41,7 @@ Game:
     \ them.\nCards with the same name are displayed in the actual order between them."
   Achievement: Achievement
   ManaAmountOrder: Cost
-  Passive:  Passive
+  Passive:  Passive 
 UI:
   Display: Show
   Hide: Hide
@@ -110,7 +110,7 @@ MainMenu:
 StartGame:
   StartMoney: Starting Money
   StartHp: Starting Life
-  SkillSpellCard: Spell Card
+  SkillSpellCard: Spell Card {0} <sprite="Point" name="Power">
   SkillExhibit: Starting Exhibit
   Seed: Seed
   SetSeed: Edit Seed
@@ -645,7 +645,7 @@ Explain:
     \ cost of these cards."
   ShinmyoumaruForge: Attack cards are replaced with attack cards and defense cards
     are replaced with defense cards.
-  RemiliaMeet: "1. Replace the cards with the same cost.\n2. Keep the upgrade of the\
+  RemiliaMeet: "1. Replace the cards with the same cost.\n2. Keep the Upgrade of the\
     \ card when replacing."
   SaveWhenSelect: Selecting this will save the progress immediately.
   Power: Power<sprite="Point" name="Power">
@@ -806,3 +806,9 @@ Lifetime:
   NoDataHint: Prior to the v1.3.15 update, this data was not tracked.
   OldDataHint: Prior to the v1.3.15 update, only the data of all characters combined
     was tracked, not separately.
+Ultimate:
+  FreeToUse: Can be used multiple times in a single turn
+  OncePerTurn: Can only be used once per turn
+  OncePerBattle: Can only be used once per combat
+  ConsumePower: 'Power Cost <sprite="Point" name="Power">: {0}'
+  MaxPower: 'Max Charges: {0}'

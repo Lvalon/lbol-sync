@@ -196,6 +196,10 @@ public sealed class GameRunController
 
 	public int AllCharacterCardsFlag { get; set; }
 
+	public int CanViewDrawZoneActualOrder { get; set; }
+
+	public int RemoveBadCardForbidden { get; set; }
+
 	public int LootCardCommonDupeCount { get; set; }
 
 	public int LootCardUncommonDupeCount { get; set; }
@@ -450,7 +454,7 @@ public sealed class GameRunController
 			item7.GameRun = this;
 		}
 		player.EnterGameRun(this);
-		if (Puzzles.HasFlag(PuzzleFlag.HalfDrug))
+		if (Puzzles.HasFlag(PuzzleFlag.LowMaxHp))
 		{
 			int num = Math.Max(1, player.MaxHp - 10);
 			player.SetMaxHp(num, num);

@@ -72,6 +72,7 @@ Nameless Presence #line:01bf833
         "If the prize is good enough... I do have some spare time." #line:0537088
     <<endif>>
     <<consumeMoney {$payment}>>
+    <<uiSound Bought>>
     <<if $stageNo == 1>>
         <<lEnemyName Keine>>
         "We're eager to see your performance! Please answer the following question:" #line:06dcb37

@@ -23,6 +23,9 @@ public class StartSetupWidget : MonoBehaviour
 	private GameObject cursor;
 
 	[SerializeField]
+	private List<TextMeshProUGUI> spellText;
+
+	[SerializeField]
 	private List<TextMeshProUGUI> textList;
 
 	[SerializeField]
@@ -67,6 +70,10 @@ public class StartSetupWidget : MonoBehaviour
 		{
 			_usTsSource.enabled = true;
 			_usTsSource.Skill = us;
+			foreach (TextMeshProUGUI item in spellText)
+			{
+				item.text = "StartGame.SkillSpellCard".LocalizeFormat(us.Config.PowerCost);
+			}
 		}
 		else
 		{

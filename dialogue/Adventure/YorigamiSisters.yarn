@@ -36,6 +36,7 @@ title: Main
 -> {$option1} #line:0f92fba
     <<crossfadeAdventureImage "3" 0.2>>
     <<consumeMoney {$payment}>>
+    <<uiSound Bought>>
     <<gainCards {$aJewellery}>>
     <<if getPlayerId() == "Cirno">>
         <<lPlayerName>>
@@ -75,6 +76,7 @@ title: Main
             "I have money! Stay calm!" #line:0f29356
         <<endif>>
         <<consumeMoney {$protectionFee}>>
+        <<uiSound Bought>>
         <<crossfadeAdventureImage "3" 0.2>>
         <<lEnemyName Shion>>
         "Now we're talking~" #line:0989e20

@@ -18,7 +18,9 @@ public sealed class MrBulb : Card
 
 	private bool _hasdunwu;
 
-	public override bool FreeCost
+	public override bool Triggered => IsForceCost;
+
+	public override bool IsForceCost
 	{
 		get
 		{

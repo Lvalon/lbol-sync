@@ -33,6 +33,7 @@ title: Main
 <<endif>>
 -> {$option1} #line:0279574
     <<consumeMoney {$payment}>>
+    <<uiSound Bought>>
     <<showWheel>>
     <<roll {$spinIndex}>>
     <<if $spinIndex == 0>>

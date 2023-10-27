@@ -34,10 +34,12 @@ title: Main
 <<endif>>
 -> {$option1} #line:0a24edc
     <<consumeMoney {$longMoney}>>
+    <<uiSound Bought>>
     <<gainCards {$gainTreasure}>>
     <<jump Inverst>>
 -> {$option2} #line:090882a
     <<consumeMoney {$shortMoney}>>
+    <<uiSound Bought>>
     <<gainCards {$cardReward}>>
     <<jump Inverst>>
 -> [Reject] Nothing happens. #line:0b1cdeb

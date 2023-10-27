@@ -62,6 +62,7 @@ title: Main
     <<lPlayerName>>
     "How about {$payment}?" #line:06b5869
     <<consumeMoney {$payment}>>
+    <<uiSound Bought>>
     <<lEnemyName Sumireko>>
     "Deal!"\n(That's a lot higher than the bids on trading platforms~) #line:05de04c
     <<selectCards {$rareTrade1} {$rareTrade2} {$rareTrade3}>>
@@ -101,7 +102,7 @@ title: Trade
 "Th-that's Nentendo's latest console!" #line:060422d
 <<lEnemyName Sumireko>>
 "Can I have it for this high-end cosmetic? I got it from a raffle, but young people like me have no use for it." #line:04c2389
--> [Agree] Give |{getExhibitName($ns)}|, Get |{getExhibitName($yanShuang)}| #line:0ed2833
+-> [Agree] Give |{getExhibitName($ns)}|, Get |{getExhibitName($yanShuang)}|. #line:0ed2833
     <<trade 1>>
     <<crossfadeAdventureImage "3" 0.2>>
     <<lEnemyName Sumireko>>

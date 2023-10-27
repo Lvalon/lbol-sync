@@ -22,8 +22,7 @@ public sealed class SakuyaUltU : UltimateSkill
 		yield return PerformAction.Spell(Owner, "The World");
 		yield return PerformAction.Effect(Battle.Player, "ExtraTime");
 		yield return PerformAction.Sfx("ExtraTurnLaunch");
-		yield return PerformAction.Animation(Battle.Player, "spell", 1.6f);
+		yield return PerformAction.Animation(Battle.Player, "skill", 1.6f);
 		yield return new ApplyStatusEffectAction<ExtraTurn>(Battle.Player, 1);
-		yield return new RequestEndPlayerTurnAction();
 	}
 }

@@ -8,8 +8,6 @@ namespace LBoL.EntityLib.StatusEffects.Koishi;
 
 public sealed class Chaowo : StatusEffect
 {
-	private bool _cardUsed;
-
 	[UsedImplicitly]
 	public ManaGroup Mana { get; set; } = ManaGroup.Philosophies(3);
 

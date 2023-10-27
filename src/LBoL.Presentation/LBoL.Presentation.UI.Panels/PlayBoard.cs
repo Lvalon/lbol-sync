@@ -1354,7 +1354,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 				Description = "Cards.Show".Localize(),
 				Cards = Battle.DrawZone,
 				ShowType = ShowCardsType.None,
-				HideActualOrder = true
+				HideActualOrder = (GameRun.CanViewDrawZoneActualOrder <= 0)
 			};
 			UiManager.GetPanel<ShowCardsPanel>().Show(payload);
 		}

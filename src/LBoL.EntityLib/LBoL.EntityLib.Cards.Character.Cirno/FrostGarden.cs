@@ -12,7 +12,9 @@ namespace LBoL.EntityLib.Cards.Character.Cirno;
 [UsedImplicitly]
 public sealed class FrostGarden : Card
 {
-	public override bool FreeCost
+	public override bool Triggered => IsForceCost;
+
+	public override bool IsForceCost
 	{
 		get
 		{

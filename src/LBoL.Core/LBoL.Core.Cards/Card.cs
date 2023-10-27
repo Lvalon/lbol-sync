@@ -444,7 +444,11 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
-	public virtual bool FreeCost { get; set; }
+	public bool FreeCost { get; set; }
+
+	public virtual bool IsForceCost => false;
+
+	public virtual ManaGroup ForceCost => ManaGroup.Empty;
 
 	public ManaGroup Cost
 	{
@@ -457,6 +461,10 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 			if (FreeCost || Summoned)
 			{
 				return ManaGroup.Empty;
+			}
+			if (IsForceCost)
+			{
+				return ForceCost;
 			}
 			ManaGroup corrected = (TurnCost + AdditionalCost + AuraCost).Corrected;
 			corrected = (IsPurified ? corrected.WithoutTrivial() : corrected);
@@ -1392,6 +1400,15 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		if (CardType == CardType.Friend && GameRun.ExtraLoyalty > 0)
 		{
 			Loyalty += GameRun.ExtraLoyalty;
+		}
+		if (IsForbidden && GameRun.RemoveBadCardForbidden > 0)
+		{
+			CardType cardType = CardType;
+			if (cardType == CardType.Misfortune || cardType == CardType.Status)
+			{
+				IsForbidden = false;
+				IsExile = true;
+			}
 		}
 		OnEnterBattle(battle);
 	}

@@ -1,0 +1,2538 @@
+{
+  "version": "1.3.17",
+  "build": "",
+  "previous": "v1.3.16-m7418291321992398666",
+  "entities": {
+    "Adventure": {
+      "added": [
+        "KosuzuBookstore"
+      ],
+      "removed": [],
+      "changed": {
+        "ShinmyoumaruForge": {
+          "loc.fr.HostName": [
+            "Sukuna Shinmyoumaru",
+            "Shinmyoumaru Sukuna"
+          ]
+        },
+        "FakeAdventure": {
+          "loc.es.Title": [
+            "Cosas Suceden",
+            "Cosas que Pasan"
+          ]
+        }
+      }
+    },
+    "Card": {
+      "added": [],
+      "removed": [
+        "PickFlower",
+        "BecomeChaowo",
+        "BenwoAbility"
+      ],
+      "changed": {
+        "Jiangshen": {
+          "loc.zh-Hans.Description": [
+            "本场战斗中，所有临时增加的牌将会|升级|。\n将 {Value1} 张|阴阳玉|加入手中。",
+            "本场战斗中，所有临时获取的卡牌都会|升级|。\n将 {Value1} 张|阴阳玉|加入手中。"
+          ],
+          "loc.zh-Hant.Description": [
+            "本場戰鬥中，所有臨時增加的牌將會|升級|。\n將 {Value1} 張|陰陽玉|加入手中。",
+            "本場戰鬥中，所有臨時獲取的卡牌都會|升級|。\n將 {Value1} 張|陰陽玉|加入手中。"
+          ]
+        },
+        "DropBook": {
+          "loc.es.FlavorText": [
+            "\"- No me interesa la magia tradicional,\n- ¡por favor no vuelvas!\"",
+            "\"¡No me interesa la magia tradicional, por favor no vuelvas!\""
+          ]
+        },
+        "ScryAttack": {
+          "Illustrator": [
+            "酒醉的蝴蝶",
+            "三折塔"
+          ],
+          "SubIllustrator": [
+            [],
+            [
+              "酒醉的蝴蝶"
+            ]
+          ]
+        },
+        "ShinningPotion": {
+          "loc.en.Description": [
+            "Gain {Block} |Block|.\nAdd an |Unstable Potion| to the draw pile.\n|Overdrive {Value2}|: Add 2 instead.",
+            "Gain {Block} |Block|.\nAdd an |Unstable Potion| to the draw pile.\n|Overdrive {Value2}|: Add {Value1} instead."
+          ],
+          "loc.es.Description": [
+            "Obtén {Block} de |Bloqueo|.\nAgrega una |Poción Inestable| a la pila de robo.\n|Sobrecarga {Value2}|: Agrega 2 en su lugar.",
+            "Obtén {Block} de |Bloqueo|.\nAgrega una |Poción Inestable| a la pila de robo.\n|Sobrecarga {Value2}|: Agrega {Value1} en su lugar."
+          ],
+          "loc.fr.Description": [
+            "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.\nAjoutez une |Potion Instable| à la pioche.\n|Surcharge {Value2}| : Ajoutez-en 2 à la place.",
+            "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.\nAjoutez une |Potion Instable| à la pioche.\n|Surcharge {Value2}| : Ajoutez-en {Value1} à la place."
+          ]
+        },
+        "ExilePotion": {
+          "loc.pt.Description": [
+            null,
+            "Escolha até {Value1} cartas da mão. |Exile-as| e adicione o mesmo tanto de |Poção Instável| para a pilha de descarte."
+          ],
+          "loc.pt.UpgradedDescription": [
+            null,
+            "Escolha até {Value1} cartas da mão, pilha de compra e pilha de descarte. |Exile-as| e adicione o mesmo tanto de |Poção Instável| para a pilha de descarte."
+          ]
+        },
+        "EventHorizon": {
+          "loc.pt.Description": [
+            null,
+            "Entre em |Fervor|.\nNo início do próximo turno de {PlayerName}, perca o jogo."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Horizonte de eventos"
+          ],
+          "loc.pt.UpgradedDescription": [
+            null,
+            "Entre em |Fervor|.\nGanhe {Value1} |Poder de Fogo Temporário|.\nNo início do próximo turno de {PlayerName}, perca o jogo."
+          ]
+        },
+        "PotionDefense": {
+          "loc.pt.Description": [
+            null,
+            "Ganhe {Shield} de |Barreira|.\nAté o final do turno, sempre que uma |Poção Instável| ser usada, ganhe {Value1} de |Barreira|."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Vôo estrelado"
+          ]
+        },
+        "UpgradePotion": {
+          "loc.pt.Description": [
+            null,
+            "Adicione {Value2} |Poção Instável| para a pilha de compra.\nAumente o dano das |Poções Instáveis| em {Value1}."
+          ],
+          "loc.pt.FlavorText": [
+            null,
+            "“Aquecer, destilar, reagir, catalisar, é melhor você fazer preparativos suficientes se quiser vencer batalhas danmaku!”"
+          ],
+          "loc.pt.Name": [
+            null,
+            "Refinar Poção"
+          ],
+          "loc.pt.UpgradedDescription": [
+            null,
+            "Adicione {Value2} |Poção Instável| para a pilha de compra.\nAumente o dano das |Poções Instáveis| em {Value1}.\nNo final do turno de {PlayerName}, aumente o dano de todas as |Poções Instáveis| nas pilhas de compra e descarte em {Value1}."
+          ]
+        },
+        "OpenUniverse": {
+          "loc.fr.DetailText": [
+            "Vous ne pouvez pas choisir de |Copies| pour cet effet.",
+            "Vous ne pouvez pas choisir de |copies| pour cet effet."
+          ],
+          "loc.pt.Description": [
+            null,
+            "Remova uma carta da pilha de compras do combate.\nAdicione 2 |Cópias| dessa carta para a mão que |custam temporariamente| {Mana} e tem |Exilar|."
+          ],
+          "loc.pt.DetailText": [
+            null,
+            "Você não pode escolher |Cópias| para este efeito."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Abrir Universo"
+          ]
+        },
+        "RedGiantStar": {
+          "loc.pt.Description": [
+            null,
+            "Causa {Damage} de dano.\n|Sobrecarga {Value2}|: Adicione uma |Chama| para a mão."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Impacto da Gigante Vermelha"
+          ],
+          "loc.pt.UpgradedDescription": [
+            null,
+            "Causa {Damage} de dano.\n|Sobrecarga {Value2}|: Adicione um |Arco-Íris| para a mão."
+          ]
+        },
+        "SolarSystem": {
+          "loc.pt.Description": [
+            null,
+            "No início do turno de {PlayerName}, ganhe {Value1} de |Carga|."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Planetário Solar"
+          ]
+        },
+        "FinalSpark": {
+          "loc.pt.Description": [
+            null,
+            "Cause {Damage} de dano a cada inimigo."
+          ],
+          "loc.pt.FlavorText": [
+            null,
+            "\"Danmaku tem tudo a ver com poder!\""
+          ],
+          "loc.pt.Name": [
+            null,
+            "Final Spark"
+          ],
+          "loc.pt.UpgradedDescription": [
+            null,
+            "Cause {Damage} de dano a cada inimigo.\nQuando {PlayerName} entrar em |Fervor|, Retorne {SelfName} da pilha de descarte para a mão."
+          ]
+        },
+        "HuoliQuankai": {
+          "loc.pt.Description": [
+            null,
+            "Enquanto estiver em |Fervor|, os ataques de {PlayerName} causam o triplo de dano.\nGanhe {Value1} de |Carga|."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Força Total"
+          ],
+          "loc.pt.UpgradedDescription": [
+            null,
+            "Enquanto estiver em |Fervor|, os ataques de {PlayerName} causam o triplo de dano.\nEntre em |Fervor|."
+          ]
+        },
+        "MasterOfCollection": {
+          "loc.pt.Description": [
+            null,
+            "Escolha até {Value2} carta{Value2:plural one='' other='s'} na mão. {Value2:plural one='ela ganha' other='Elas ganham'} |Reter|. Sempre que uma carta é |Retida|, ela custa {Value1} mana aleatória a menos neste combate."
+          ],
+          "loc.pt.FlavorText": [
+            null,
+            "\"Lixo? Como isso pode ser lixo?\""
+          ],
+          "loc.pt.Name": [
+            null,
+            "Mestre da Coleção"
+          ]
+        },
+        "ChargingPotion": {
+          "loc.pt.Description": [
+            null,
+            "Sempre que uma |Poção Instável| ativar, ganhe {Value1} de |carga|.\nAdicione {Value2} |Poção Instável| para a mão."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Elementos Radioativos"
+          ]
+        },
+        "StarlightTaifengSummoner": {
+          "loc.pt.Description": [
+            null,
+            "Adicione um |Ciclone Estelar| para a pilha de compra.\n|Para cada {Mana} gasto|: A carta adicionada causa dano uma vez adicional.\n|Para cada <sprite=\"ManaSprite\" name=\"R\"> gasto|: Aumente o dano da carta adicionada em {Value1}."
+          ],
+          "loc.pt.FlavorText": [
+            null,
+            "Acumule mana por mil dias e libere tudo em um instante."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Convergência da Luz Estelar"
+          ],
+          "loc.pt.UpgradedDescription": [
+            null,
+            "Adicione um |Ciclone Estelar+| no topo da pilha de compra.\n|Para cada {Mana} gasto|: A carta adicionada causa dano uma vez adicional.\n|Para cada <sprite=\"ManaSprite\" name=\"R\"> gasto|: Aumente o dano da carta adicionada em {Value1}."
+          ]
+        },
+        "StarlightTaifeng": {
+          "loc.pt.Description": [
+            null,
+            "Cause {Damage} de dano {Value1:plural one='% vez' other='% vezes'}."
+          ],
+          "loc.pt.FlavorText": [
+            null,
+            "\"O golpe final! Espere aí, deixe-me ver o que esse efeito 'Impecável' significa...\""
+          ],
+          "loc.pt.Name": [
+            null,
+            "Ciclone Estelar"
+          ]
+        },
+        "FindCollection": {
+          "loc.pt.Description": [
+            null,
+            "Escolha 1 de {Value1} cartas aleatórias que não sejam de {PlayerName} para adicionar à mão. Ela |custa temporariamente| {Mana} e tem |Exílio| e |Etéreo|."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Suporte Remoto"
+          ]
+        },
+        "WhiteLaser": {
+          "loc.pt.Description": [
+            null,
+            "Cause {Damage} de dano.\nGanhe {Barrier} de |Barreira|. Este efeito é afetado por |Fervor|."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Laser Relâmpago"
+          ]
+        },
+        "BlazingStar": {
+          "loc.pt.Description": [
+            null,
+            "Ganhe {Block} de |Bloqueio|. |Bloqueio| não é perdido no início do próximo turno de {PlayerName}.\nTermine o turno. Então, ganhe um turno extra.\n|Limite de tempo| {Mana}."
+          ],
+          "loc.pt.ExtraDescription1": [
+            null,
+            "Ganhe {Block} de |Bloqueio|. |Reter Bloqueio|.\nTermine o turno. Então, {PlayerName} joga um turno extra.\n|d:Limite de Tempo {Mana}.|"
+          ],
+          "loc.pt.Name": [
+            null,
+            "Estrela Ardente"
+          ]
+        },
+        "SplitPotion": {
+          "loc.pt.Description": [
+            null,
+            "|Poções instáveis| causam dano a um alvo adicional.\nAdicione {Value1} |Poção Instável| para a pilha de compra."
+          ],
+          "loc.pt.FlavorText": [
+            null,
+            "Uma maneira rápida e fácil de economizar na elaboração de poções."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Dobrar Reagentes"
+          ]
+        },
+        "IceSpark": {
+          "loc.pt.Description": [
+            null,
+            "Cause {Damage} de dano e aplique |Frio| em cada inimigo."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Laser Congelante"
+          ]
+        },
+        "ColdPotion": {
+          "loc.pt.Description": [
+            null,
+            "|Poções instáveis| também aplicam |Frio| quando usadas.\nAdicione {Value1} |Poção Instável| para a pilha de compra."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Agentes de Resfriamento"
+          ]
+        },
+        "ChargingToMana": {
+          "loc.pt.Description": [
+            null,
+            "Perca toda a |Carga|. Para cada |Carga| perdida desta forma, ganhe {Mana} e compre uma carta."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Conversão de Carga"
+          ]
+        },
+        "DiscardToCharging": {
+          "loc.pt.Description": [
+            null,
+            "Descarte qualquer número de cartas da mão.\nPara cada carta descartada desta forma, ganhe {Value1} de |Carga|."
+          ],
+          "loc.pt.FlavorText": [
+            null,
+            "Este mini-Hakkero realmente pode queimar qualquer coisa."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Repor Combustível"
+          ]
+        },
+        "MoguMaster": {
+          "loc.pt.Description": [
+            null,
+            "Escolha {Value2} de {Value1} |Cogumelos| aleatórios para adicionar à mão."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Especialista em Cogumelos"
+          ]
+        },
+        "RedMogu": {
+          "loc.pt.Description": [
+            null,
+            "Aplique {Value1} de |Veneno|."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Amanita Muscaria"
+          ]
+        },
+        "GreenMogu": {
+          "loc.pt.Description": [
+            null,
+            "Adicione {Value1} |Poção Instável| para a pilha de compra."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Panellus Stipticus"
+          ]
+        },
+        "BlueMogu": {
+          "loc.pt.Description": [
+            null,
+            "Compre {Value1:plural one ='% carta' other='% cartas'}."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Pleurotus Cobalto"
+          ]
+        },
+        "PurpleMogu": {
+          "loc.pt.Description": [
+            null,
+            "Ganhe {Value1} de Vida."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Laccaria Amethystina"
+          ]
+        },
+        "JungleMaster": {
+          "loc.pt.Description": [
+            null,
+            "|No começo do Combate|: |Exile| {SelfName}, Ganhe {Value1} de |Barreira|."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Habitantes da Floresta"
+          ]
+        },
+        "ManaJungle": {
+          "loc.pt.Description": [
+            null,
+            "|Quando Comprado|: Adicione {Value1} |Arco-Íris| para a mão e |Exile| {SelfName}."
+          ],
+          "loc.pt.FlavorText": [
+            null,
+            "\"Eureka! Eu Consegui!\""
+          ],
+          "loc.pt.Name": [
+            null,
+            "Aventura na Floresta"
+          ]
+        },
+        "SakuyaAttackW": {
+          "loc.pt.Description": [
+            null,
+            "Cause {Damage} de dano."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Desorientação"
+          ]
+        },
+        "SakuyaBlockU": {
+          "loc.pt.Description": [
+            null,
+            "Ganhe {Block} de |Bloqueio|."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Antecipar Perigo"
+          ]
+        },
+        "SakuyaAttackU": {
+          "loc.pt.Description": [
+            null,
+            "Cause {Damage} de dano."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Tiro de Pôquer"
+          ]
+        },
+        "SakuyaBlockW": {
+          "loc.pt.Description": [
+            null,
+            "Ganhe {Block} de |Bloqueio|."
+          ],
+          "loc.pt.FlavorText": [
+            null,
+            "Ao cortar o danmaku que se aproximava, Sakuya sentiu uma pontada de prazer."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Defesa da Chave Negra"
+          ]
+        },
+        "KnifeBounce": {
+          "loc.pt.Description": [
+            null,
+            "Cause {Damage} de dano.\nAdicione {Value1} |Faca de Arremesso| para a mão."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Facas Saltitantes"
+          ],
+          "loc.pt.UpgradedDescription": [
+            null,
+            "Cause {Damage} de dano.\nAdicione {Value1} |Faca de Arremesso| para a mão.\nAplique {Value2} |Marcas|."
+          ]
+        },
+        "Lijian": {
+          "loc.pt.Description": [
+            null,
+            "Cause {Damage} de dano.\nCompre {Value1} carta{Value1:plural one='' other='s'}.\n|Quando comprado|: {SelfName} custa {Mana} a menos neste combate."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Visão da Lâmina Distante"
+          ]
+        },
+        "PrivateVision": {
+          "loc.pt.Description": [
+            null,
+            "Descarte uma carta.\nGanhe {Value1} de |Desvio|."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Visão Privada"
+          ],
+          "loc.pt.UpgradedDescription": [
+            null,
+            "Descarte uma carta.\nGanhe {Value1} de |Desvio|.\nGanhe {Value2} de |Reflexão|."
+          ]
+        },
+        "Knife": {
+          "loc.pt.Description": [
+            null,
+            "Cause {Damage} de dano.\n|Quando {SelfName} sai da mão sem ser jogado|: Cause {DropDamage} de dano ao inimigo com menos vida."
+          ],
+          "loc.pt.FlavorText": [
+            null,
+            "Não é possível passar pela segurança com isso."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Faca de Arremesso"
+          ]
+        },
+        "Dejavu": {
+          "loc.pt.Description": [
+            null,
+            "Coloque até {Value1:plural one='% carta' other='% cartas'} da mão no topo da pilha de compra.\nCompre {Value1:plural one='% carta' other='% cartas'}.\nGanhe {Mana}."
+          ],
+          "loc.pt.FlavorText": [
+            null,
+            "É o mesmo gato preto, outra vez."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Déjà Vu"
+          ]
+        },
+        "SakuyaSnow": {
+          "loc.pt.Description": [
+            null,
+            "Ganhe {Block} de |Bloqueio|.\nAdicione {Value1} |Faca de Arremesso| para a mão."
+          ],
+          "loc.pt.FlavorText": [
+            null,
+            "Uma empregada atenciosa fará suas obrigações, mesmo que tenha que caminhar pela neve até a cintura."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Resolução de Inverno"
+          ]
+        },
+        "CoolMaid": {
+          "loc.pt.Description": [
+            null,
+            "Adicione {Value1} |Faca de Arremesso| para a mão.\nGanhe {Mana}."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Empregada Elegante"
+          ]
+        },
+        "SakuyaTwiceAttack": {
+          "loc.pt.Description": [
+            null,
+            "Cause {Damage} de dano em cada inimigo {Value1:plural one='% vez' other='% vezes'}.\nAdicione {Value2} |Faca de Arremesso| para a pilha de descarte."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Ricochete Luminoso"
+          ]
+        },
+        "SakuyaGoOut": {
+          "loc.pt.Description": [
+            null,
+            "Compre {Value1} carta{Value1:plural one='' other='s'}.\nDescarte {Value1} carta{Value1:plural one='' other='s'}.\nGanhe {Mana}."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Preparação de Viagem"
+          ]
+        },
+        "SakuyaWeak": {
+          "loc.pt.Description": [
+            null,
+            "Aplique {Value1} de |Fraqueza|.\nGanhe {Mana}."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Supressão Temporal"
+          ]
+        },
+        "TimeAuraAttack": {
+          "loc.pt.Description": [
+            null,
+            "Cause {Damage} de dano.\nGanhe {Value1} de |Pulso Temporal|."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Mágica Temporal"
+          ]
+        },
+        "SakuyaTea": {
+          "loc.pt.Description": [
+            null,
+            "Compre {Value1} carta{Value1:plural one='' other='s'}\n|Estreia|: Ganhe {Value2} de vida. {SelfName} custa {Mana} a menos nesse combate."
+          ],
+          "loc.pt.ExtraDescription1": [
+            null,
+            "Compre {Value1} carta{Value1:plural one='' other='s'}\n|d:Estreia|: Ganhe {Value2} de vida. {SelfName} custa {Mana} a menos nesse combate."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Preparar Chá"
+          ]
+        },
+        "DefenseDraw": {
+          "loc.pt.Description": [
+            null,
+            "Ganhe {Block} de |Bloqueio|.\nCompre {Value1} carta{Value1:plural one='' other='s'}.\n|Quando comprado|: {SelfName} custa {Mana} a menos nesse combate."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Ciclo Lunar"
+          ]
+        },
+        "AttackMagic": {
+          "loc.pt.Description": [
+            null,
+            "Cause {Damage} de dano.\nCompre {Value1} carta{Value1:plural one='' other='s'}.\nAdicione {Value2} |Faca de Arremesso| para a mão."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Projéteis Astutos"
+          ]
+        },
+        "SakuyaInvestigate": {
+          "loc.pt.Description": [
+            null,
+            "Aplique {Value1} |Marcas|.\nNo começo de cada turno extra, retorne {SelfName} do exílio para a mão."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Detetive do Tempo Parado"
+          ]
+        },
+        "CleanRoom": {
+          "loc.pt.Description": [
+            null,
+            "Descarte uma carta.\nCompre {Value1:plural one='% carta' other='% cartas'}.\n|Melhore| {Value2:plural one='% carta aleatória' other='% cartas aleatórias'} da mão até o final do combate. Se uma |Faca de Arremesso| foi descartada dessa maneira, |Melhore| todas as cartas da mão em vez disso."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Limpar Cômodo"
+          ]
+        },
+        "ExileMagic": {
+          "loc.pt.Description": [
+            null,
+            "|Exile| até {Value1:plural one='% carta' other='% cartas'} da mão. Adicione o mesmo tanto de |Faca de Arremesso| na mão."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Magia Permutante"
+          ]
+        },
+        "SakuyaSleep": {
+          "loc.pt.Description": [
+            null,
+            "Adicione um |Arco-Íris| na mão.\nTermine o turno de {PlayerName}."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Pequeno Intervalo"
+          ],
+          "loc.pt.UpgradedDescription": [
+            null,
+            "Adicione um |Arco-Íris| na mão."
+          ]
+        },
+        "SilverBullet": {
+          "loc.pt.Description": [
+            null,
+            "Cause {Damage} em cada inimigo."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Tear Prateado"
+          ]
+        },
+        "SilverJump": {
+          "loc.pt.Name": [
+            null,
+            "Faca de Dâmocles"
+          ]
+        },
+        "BladePower": {
+          "Illustrator": [
+            "酒醉的蝴蝶",
+            "三折塔"
+          ],
+          "SubIllustrator": [
+            [],
+            [
+              "酒醉的蝴蝶"
+            ]
+          ]
+        },
+        "AutoKnife": {
+          "Illustrator": [
+            "士气高昂之策",
+            "二阶堂"
+          ],
+          "Unfinished": [
+            false,
+            true
+          ]
+        },
+        "SakuyaUsage": {
+          "loc.es.Description": [
+            "Roba {Value1:plural one='% carta' other='% cartas'}.\n|Cuando se juega por {Value2:ordinal one='%ºra' other='%ºda'} vez|: Retira {SelfName} del combate. Agrega |Uso Correcto de Sakuya| a la parte superior de la pila de robo.",
+            "Roba {Value1:plural one='% carta' other='% cartas'}.\n|Cuando se juega por {Value2:ordinal one='%ª' other='%ª'} vez|: Retira {SelfName} del combate. Agrega |Uso Correcto de Sakuya| a la parte superior de la pila de robo."
+          ],
+          "loc.es.ExtraDescription1": [
+            "Roba {Value1:plural one='% carta' other='% cartas'}.\n|Cuando se juega por {Value2:ordinal one='%ºra' other='%ºda'} vez|: Retira {SelfName} del combate. Finaliza el turno. Agrega |Uso Correcto de Sakuya| a la parte superior de la pila de robo.\n(Se ha jugado {PlayCount:plural one='% vez' other='% veces'}).",
+            "Roba {Value1:plural one='% carta' other='% cartas'}.\n|Cuando se juega por {Value2:ordinal one='%ª' other='%ª'} vez|: Retira {SelfName} del combate. Finaliza el turno. Agrega |Uso Correcto de Sakuya| a la parte superior de la pila de robo.\n(Se ha jugado {PlayCount:plural one='% vez' other='% veces'})."
+          ]
+        },
+        "CirnoInForest": {
+          "loc.ja.FlavorText": [
+            null,
+            "森の妖精。"
+          ]
+        },
+        "FairyWrath": {
+          "Illustrator": [
+            "AliothStudio",
+            "咯"
+          ],
+          "Unfinished": [
+            true,
+            false
+          ]
+        },
+        "KoishiAttackG": {
+          "Illustrator": [
+            null,
+            "tojorin"
+          ],
+          "loc.en.Name": [
+            "Roses' Blossom",
+            "Double Helix"
+          ],
+          "loc.es.Name": [
+            "Florecimiento de Rosas",
+            "Espiral Doble"
+          ],
+          "loc.fr.Name": [
+            "Roses en Fleur",
+            "Double Hélice"
+          ],
+          "loc.ja.Name": [
+            "薔薇の開花",
+            "二重らせん"
+          ],
+          "loc.zh-Hans.Name": [
+            "蔷薇花开",
+            "双生的螺旋"
+          ],
+          "loc.zh-Hant.Name": [
+            "薔薇花開",
+            "雙生的螺旋"
+          ]
+        },
+        "KoishiBlockB": {
+          "loc.fr.Name": [
+            "S'Endormir",
+            "Auto-isolement"
+          ]
+        },
+        "KoishiAttackB": {
+          "loc.fr.Name": [
+            "Défaut d'ADN",
+            "Amour Débordant"
+          ]
+        },
+        "KoishiBlockG": {
+          "loc.en.Name": [
+            "Vivd Flower Wreath",
+            "Vivid Flower Wreath"
+          ]
+        },
+        "BenwoCard": {
+          "loc.ja.Description": [
+            "{Damage}ダメージを与える。\n|イド|領域へ入る。",
+            "{Damage}ダメージを与える。\n|イド|状態になる。"
+          ]
+        },
+        "ChaowoCard": {
+          "loc.ja.Description": [
+            "{Block}|ブロック|を得る\n|超自我|領域へ入る。",
+            "{Block}|ブロック|を得る\n|超自我|状態になる。"
+          ]
+        },
+        "ZiwoCard": {
+          "loc.ja.Description": [
+            "{Damage}ダメージを与える。\n自我を取り戻し、全ての|精神状態|を忘れる。\n|直感|：|イド|領域へ入る。",
+            "{Damage}ダメージを与える。\n自我を取り戻し、他の|精神状態|から離れる\n|直感|：|イド|状態になる。"
+          ]
+        },
+        "RelianJingji": {
+          "loc.fr.Description": [
+            null,
+            "Infligez {Damage} dégât{Damage:plural one='' other=''}.\n|Lorsqu'une carte adjacente est jouée| : Augmentez les dégâts de {SelfName} de {Value1} la prochaine fois qu'elle est jouée."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Épines Passionnées"
+          ],
+          "loc.zh-Hans.Description": [
+            "造成 {Damage} 点伤害。\n|打出相邻手牌时|：伤害提高 {Value1} 直至下一次打出。",
+            "造成 {Damage} 点伤害。\n|打出相邻手牌时|：伤害提高 {Value1} 直到下一次打出。"
+          ],
+          "loc.zh-Hant.Description": [
+            "造成 {Damage} 點傷害。\n|打出鄰近手牌時|：傷害提高 {Value1} 直到下次打出。",
+            "造成 {Damage} 點傷害。\n|打出鄰近手牌時|：傷害提高 {Value1} 直到下一次打出。"
+          ]
+        },
+        "PiankeNingjing": {
+          "loc.fr.Description": [
+            null,
+            "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.\nSi vous êtes en état de |Super-ego|, quittez-le et piochez {Value1} carte{Value1:plural one='' other='s'}."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Moment de Silence"
+          ],
+          "loc.fr.UpgradedDescription": [
+            null,
+            "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.\nSi vous êtes dans un |État mental|, quittez-le et piochez {Value1} carte{Value1:plural one='' other='s'}."
+          ],
+          "loc.ja.Description": [
+            null,
+            "{Block}|ブロック|を得る。\n|超自我|状態から離れる、カードを{Value1}枚引く。"
+          ],
+          "loc.ja.UpgradedDescription": [
+            null,
+            "{Block}|ブロック|を得る。\nすべての精神状態から離れる、カードを{Value1}枚引く。"
+          ]
+        },
+        "Yehuchan": {
+          "loc.fr.Description": [
+            null,
+            "Gagnez {Value1} |Esquive{Value1:plural one='' other='s'}| et {Value2} |Verrouillé{Value2:plural one='' other='s'}|.\n|Instinct| : Entrez en état d'|Épiphanie|."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Nous pouvons nous transformer en pierre sans trop de problèmes ni de fatigue."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Zen Dissident"
+          ]
+        },
+        "HuiguiLizhi": {
+          "loc.fr.Description": [
+            null,
+            "Lorsque {PlayerName} finit son tour, entrez en état de |Super-ego|."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Retour à la Raison"
+          ],
+          "loc.ja.Description": [
+            null,
+            "ターン終了時|超自我|領域に入る。"
+          ]
+        },
+        "YaoguaiNaodianbo": {
+          "loc.fr.Description": [
+            null,
+            "Infligez {Damage} dégât{Damage:plural one='' other='s'}.\n|Instinct| : gagnez {Mana}."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Polygraphe Yōkai"
+          ],
+          "loc.ja.Description": [
+            null,
+            "{Damage}のダメージを与える。\n|直感|：{Mana}を得る。"
+          ]
+        },
+        "YoubiKongjuzheng": {
+          "Illustrator": [
+            null,
+            "tojorin"
+          ],
+          "loc.fr.Description": [
+            null,
+            "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.\n|Instinct| : Gagnez {Shield} |Barrière{Shield:plural one='' other='s'}|."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Claustrophobie"
+          ],
+          "loc.ja.Description": [
+            null,
+            "{Block}|ブロック|を得る。\n|直感|：{Shield}|バリア|を得る。"
+          ]
+        },
+        "QinchunPanni": {
+          "loc.fr.Description": [
+            "(WIP)|Pas en Ego| : infligez {Damage} dégât{Damage:plural one='' other='s'} à l'ennemi dont les points de vie sont les moins élevés.\n|Ego| : Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|, piochez {Value1} carte{Value1:plural one='' other='s'}.",
+            "|Hors Ego| : infligez {Damage} dégât{Damage:plural one='' other='s'} à l'ennemi dont les points de vie sont les moins élevés.\n|Ego| : Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|, piochez {Value1} carte{Value1:plural one='' other='s'}."
+          ],
+          "loc.fr.ExtraDescription1": [
+            "|d:Pas en Ego : infligez {Damage} dégât{Damage:plural one='' other='s'} à l'ennemi dont les points de vie sont les moins élevés. |\n|Ego| : Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.",
+            "|d:Hors Ego : infligez {Damage} dégât{Damage:plural one='' other='s'} à l'ennemi dont les points de vie sont les moins élevés. |\n|Ego| : Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|."
+          ],
+          "loc.fr.ExtraDescription2": [
+            "|Pas en Ego| : infligez {Damage} dégât{Damage:plural one='' other='s'} à l'ennemi dont les points de vie sont les moins élevés.\n|d:Ego : Gagnez {Block} Bouclier{Block:plural one='' other='s'}. |",
+            "|Hors Ego| : infligez {Damage} dégât{Damage:plural one='' other='s'} à l'ennemi dont les points de vie sont les moins élevés.\n|d:Ego : Gagnez {Block} Bouclier{Block:plural one='' other='s'}. |"
+          ]
+        },
+        "BuruDiankuang": {
+          "loc.fr.Description": [
+            null,
+            "Gagnez {Mana} et entrez en état d'|Ego|."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Sombrer dans la Folie"
+          ],
+          "loc.fr.UpgradedDescription": [
+            null,
+            "Gagnez {Mana} et entrez en état d'|Ego|.\nPiochez {Value1} carte{Value1:plural one='' other='s'} d'attaque."
+          ],
+          "loc.ja.Description": [
+            null,
+            "{Mana}を得る、|イド|領域に入る。"
+          ],
+          "loc.ja.UpgradedDescription": [
+            null,
+            "{Mana}を得る、|イド|領域に入る。\n攻撃カードを{Value1}枚引く。"
+          ]
+        },
+        "XinliZhenliao": {
+          "loc.es.Description": [
+            "Elige una |Prescripción| para agregarla a la mano.\n- Entra en |Id|.\n- Entra en |Super-Ego|.\n- Entra en |Epifanía|.",
+            "Elige una |Prescripción| para agregarla a la mano.\n- Entra en el estado |Id|.\n- Entra en el estado |Super-Ego|.\n- Entra en el estado |Epifanía|."
+          ],
+          "loc.fr.Description": [
+            null,
+            "Choisissez une |Ordonnance| à ajouter à la main.\n- Entrez en état d'|Ego|.\n- Entrez en état de |Super-ego|.\n- Entrez en état d'|Épiphanie|."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Diagnostic Mental"
+          ],
+          "loc.ja.Description": [
+            null,
+            "処方を1枚手札に加える。\n- 処方|イド|\n- 処方|超自我|\n- 処方|覚|"
+          ]
+        },
+        "XinliBenwo": {
+          "loc.fr.Description": [
+            null,
+            "Entrez en état d'|Ego|."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Ordonnance -Ego-"
+          ]
+        },
+        "XinliChaowo": {
+          "loc.fr.Description": [
+            null,
+            "Entrez en état de |Super-ego|."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Ordonnance -Super-ego-"
+          ]
+        },
+        "XinliDunwu": {
+          "loc.fr.Description": [
+            null,
+            "Entrez en état d'|Épiphanie|."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Ordonnance -Épiphanie-"
+          ]
+        },
+        "DNARain": {
+          "DebugLevel": [
+            2,
+            1
+          ],
+          "loc.en.Name": [
+            "DNA Rain",
+            "DNA Shotgun"
+          ],
+          "loc.fr.Description": [
+            null,
+            "Infligez {Damage} dégât{Damage:plural one='' other='s'} à chaque ennemi.\n|Lorsque vous entrez en Super-ego ou Épiphanie| : Augmentez les dégâts de {SelfName} de {Value1}."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Pluie d'ADN"
+          ],
+          "loc.zh-Hans.Name": [
+            "DNA之雨",
+            "DNA霰弹枪"
+          ],
+          "loc.zh-Hant.Name": [
+            "DNA之雨",
+            "DNA霰彈槍"
+          ]
+        },
+        "MeihaoHuiyi": {
+          "Illustrator": [
+            null,
+            "tojorin"
+          ],
+          "loc.es.Name": [
+            "Buenos Recuerdos",
+            "Cálidos Recuerdos"
+          ],
+          "loc.fr.Description": [
+            null,
+            "|Lorsqu'une carte adjacente est jouée| : Gagnez {Block} |Bouclier{Block:plural one='' other='s'}| et |Améliorez| une carte aléatoire."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Souvenirs Heureux"
+          ],
+          "loc.zh-Hans.Description": [
+            "|打出相邻手牌时|：获得 {Block} 点格挡，升级一张随机卡牌直至本场战斗结束。",
+            "|打出相邻手牌时|：获得 {Block} 点格挡，升级一张随机卡牌直到本场战斗结束。"
+          ],
+          "loc.zh-Hant.Description": [
+            "|打出相鄰手牌時|：獲得 {Block} 點格擋，升級一張隨機卡牌直至本場戰鬥結束。",
+            "|打出相鄰手牌時|：獲得 {Block} 點格擋，升級一張隨機卡牌直到本場戰鬥結束。"
+          ]
+        },
+        "FlowerGone": {
+          "loc.fr.Name": [
+            "Jardin Secret",
+            "Souvenirs Flétris"
+          ],
+          "loc.ja.Description": [
+            null,
+            "{Block}|ブロック|を得る。\n|超自我時|：|霊力|{Value1}を得る、{SelfName}を廃棄する。"
+          ],
+          "loc.ja.ExtraDescription1": [
+            null,
+            "{Block}|ブロック|を得る。\n|d:超自我時：|霊力|{Value1}を得る、{SelfName}を廃棄する。|"
+          ]
+        },
+        "ZhuozhuangChengzhang": {
+          "loc.fr.Description": [
+            null,
+            "Lorsque {PlayerName} finit son tour, ajoutez {Value1} |Vitalité{Value1:plural one='' other='s'}| à la main."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Croissance Saine"
+          ],
+          "loc.fr.UpgradedDescription": [
+            null,
+            "Gagnez {Value2} |Esquive{Value2:plural one='' other='s'}|.\nLorsque {PlayerName} finit son tour, ajoutez {Value1} |Vitalité{Value1:plural one='' other='s'}| à la main."
+          ],
+          "loc.ja.Description": [
+            null,
+            "{PlayerName}のターン終了時、|活力|を{Value1}枚手札に加える。"
+          ],
+          "loc.ja.UpgradedDescription": [
+            null,
+            "|グレイズ|{Value2}を得る。\n{PlayerName}のターン終了時、|活力|を{Value1}枚手札に加える。"
+          ]
+        },
+        "LianaiChongdong": {
+          "loc.en.Description": [
+            "|Not in Id|: Increase the next |Basic| card's numerical value by {Value1}.\n|In Id|: Increase each |Basic| card's numerical value by {Value2}.",
+            "|Not in Super-Ego|: Increase the next |Basic| card's numerical value by {Value1}.\n|In Super-Ego|: Increase each |Basic| card's numerical value by {Value2}."
+          ],
+          "loc.en.ExtraDescription1": [
+            "|d:Not in Id: Increase the next Basic card's numerical value by {Value1}.|\n|In Id|: Increase each |Basic| card's numerical value by {Value2}.",
+            "|d:Not in Super-Ego: Increase the next Basic card's numerical value by {Value1}.|\n|In Super-Ego|: Increase each |Basic| card's numerical value by {Value2}."
+          ],
+          "loc.en.ExtraDescription2": [
+            "|Not in Id|: Increase the next |Basic| card's numerical value by {Value1}.\n|d:In Id: Increase each Basic card's numerical value by {Value2}.|",
+            "|Not in Super-Ego|: Increase the next |Basic| card's numerical value by {Value1}.\n|d:In Super-Ego: Increase each Basic card's numerical value by {Value2}.|"
+          ],
+          "loc.es.Description": [
+            "|No estando en Id|: Aumenta la siguiente carta |Básica| su valor numérico por {Value1}.\n|Estando en Id|: Aumenta cada carta |Básica| su valor numérico por {Value2}.",
+            "|No estando en Super-Ego|: Aumenta la siguiente carta |Básica| su valor numérico por {Value1}.\n|Estando en Super-Ego|: Aumenta cada carta |Básica| su valor numérico por {Value2}."
+          ],
+          "loc.es.ExtraDescription1": [
+            "|d:No estando en Id: Aumenta la siguiente carta Básica su valor numérico por {Value1}.|\n|Estando en Id|: Aumenta cada carta |Básica| su valor numérico por {Value2}.",
+            "|d:No estando en Super-Ego: Aumenta la siguiente carta Básica su valor numérico por {Value1}.|\n|Estando en Super-Ego|: Aumenta cada carta |Básica| su valor numérico por {Value2}."
+          ],
+          "loc.es.ExtraDescription2": [
+            "|No estando en Id|: Aumenta la siguiente carta |Básica| su valor numérico por {Value1}.\n|d:Estando en Id: Aumenta cada carta Básica su valor numérico por {Value2}.|",
+            "|No estando en Super-Ego|: Aumenta la siguiente carta |Básica| su valor numérico por {Value1}.\n|d:Estando en Super-Ego: Aumenta cada carta Básica su valor numérico por {Value2}.|"
+          ],
+          "loc.fr.Description": [
+            null,
+            "|Hors Super-Ego| : Augmentez la valeur numérique de la prochaine carte |basique| de {Value1}.\n|Super-ego| : Augmentez la valeur numérique de chaque carte |basique| de {Value2}."
+          ],
+          "loc.fr.ExtraDescription1": [
+            null,
+            "|d:Hors Super-Ego : Augmentez la valeur numérique de la prochaine carte |basique| de {Value1}.|\n|Super-ego| : Augmentez la valeur numérique de chaque carte |basique| de {Value2}."
+          ],
+          "loc.fr.ExtraDescription2": [
+            null,
+            "|Hors Super-Ego| : Augmentez la valeur numérique de la prochaine carte |basique| de {Value1}.\n|d:Super-ego : Augmentez la valeur numérique de chaque carte |basique| de {Value2}.|"
+          ],
+          "loc.fr.Name": [
+            null,
+            "Impulsion Amoureuse"
+          ]
+        },
+        "TaoqiQiangwei": {
+          "loc.fr.Description": [
+            null,
+            "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}| et piochez {Value1} carte{Value1:plural one='' other='s'}.\n|Lorsqu'une carte adjacente est jouée| : Réduisez le coût de {SelfName} de {Mana} jusqu'à la fin du combat."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Rébellion des Roses"
+          ],
+          "loc.ja.Description": [
+            null,
+            "{Block}|ブロック|を得る、カードを{Value1}枚引く。\n|隣接するカードをプレイした時|：コストを{Mana}減らす、戦闘終了まで。"
+          ]
+        },
+        "LoveSeed": {
+          "DebugLevel": [
+            2,
+            1
+          ],
+          "Illustrator": [
+            null,
+            "阿荣"
+          ],
+          "loc.es.Description": [
+            "Cura {Value1} de vida y {TotalMana}.\n|Cuando se juega una carta adyacente|: Aumenta el maná de {SelfName} en {Mana}.",
+            "Cura {Value1} de vida y gana {TotalMana}.\n|Cuando se juega una carta adyacente|: Aumenta el maná de {SelfName} en {Mana}."
+          ],
+          "loc.fr.Description": [
+            null,
+            "Gagnez {Value1} point{Value1:plural one='' other='s'} de vie et {TotalMana}.\n|Lorsqu'une carte adjacente est jouée| : Augmentez le mana de {SelfName} de {Mana}."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "J'ai pris une autre bouchée et j'ai pu voir les graines."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Graines d'Amour"
+          ],
+          "loc.zh-Hans.FlavorText": [
+            null,
+            "我再吃一口就能见到种子了。"
+          ],
+          "loc.zh-Hant.FlavorText": [
+            null,
+            "我再食一口就能見到種子了。"
+          ]
+        },
+        "JianruiSixiang": {
+          "DebugLevel": [
+            2,
+            1
+          ],
+          "Illustrator": [
+            null,
+            "阿荣"
+          ],
+          "loc.fr.Description": [
+            null,
+            "Gagnez {Value1} |Réflexion{Value1:plural one='' other='s'}|.\n|Lorsque vous entrez dans un état mental| : renvoyez {SelfName} de la pile de défausse à la main."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Rorschach en Danmaku"
+          ],
+          "loc.ja.Description": [
+            null,
+            "反射{Value1}を得る。\n|状態が変った時|：捨て札の{SelfName}を手札に加える。"
+          ]
+        },
+        "BenwoTouying": {
+          "loc.fr.Description": [
+            null,
+            "Chaque fois que {PlayerName} entre en état d'|Ego|, ajoutez une carte |p:complètement aléatoire| d'|Attaque| à la main. Elle |coûte temporairement| {Mana} et a |Exil|.\nEntrez en état d'|Ego|."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Nous avons tous rêvé un jour d'être quelqu'un d'autre."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Projection de l'Ego"
+          ]
+        },
+        "KoishiMove": {
+          "Illustrator": [
+            null,
+            "tojorin"
+          ],
+          "loc.fr.Description": [
+            "(WIP TODO) Choisissez une implémentation, chaque option vient avec une |Humeur| aléatoire :\n- Infligez 10 dégâts à des ennemis aléatoires.\n- Gagnez 10 points pour bloquer.",
+            "Choisissez un des effets, et entrez dans un |État mental| aléatoire :\n- Infligez {Damage} dégât{Damage:plural one='' other='s'} à chaque ennemi.\n- Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|."
+          ]
+        },
+        "KoishiMoveAttack": {
+          "Illustrator": [
+            null,
+            "tojorin"
+          ],
+          "loc.fr.Description": [
+            "(WIP) Infligez 10 dégâts à un ennemi aléatoire,",
+            "Infligez {Damage} dégât{Damage:plural one='' other='s'} à chaque ennemi et entrez en état d'|Ego|.\n(Les dégâts infligés et subis sont doublés.)"
+          ],
+          "loc.fr.ExtraDescription1": [
+            null,
+            "Infligez {Damage} dégât{Damage:plural one='' other='s'} à chaque ennemi et entrez en état de |Super-ego|.\n(Gagnez du mana en quittant l'état.)"
+          ],
+          "loc.fr.ExtraDescription2": [
+            null,
+            "Infligez {Damage} dégât{Damage:plural one='' other='s'} à chaque ennemi et entrez en état d'|Épiphanie|.\n(Cartes et mana sont conservés)."
+          ],
+          "loc.fr.Name": [
+            "Vérifiez-le",
+            "Regarde ça"
+          ]
+        },
+        "KoishiMoveDefense": {
+          "Illustrator": [
+            null,
+            "tojorin"
+          ],
+          "loc.fr.Description": [
+            "(WIP) Gagnez 10 boucliers,",
+            "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}| et entrez en état d'|Ego|.\n(Les dégâts infligés et subis sont doublés.)"
+          ],
+          "loc.fr.ExtraDescription1": [
+            null,
+            "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}| et entrez en état de |Super-ego|.\n(Gagnez du mana en quittant l'état.)"
+          ],
+          "loc.fr.ExtraDescription2": [
+            null,
+            "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}| et entrez en état d'|Épiphanie|.\n(Cartes et mana sont conservés)."
+          ]
+        },
+        "FangkongSixu": {
+          "loc.fr.Description": [
+            null,
+            "Défaussez n'importe quel nombre de cartes. Pour chaque carte défaussée de cette façon, gagnez {Value1} |Bouclier{Value1:plural one='' other='s'}|.\nQuittez l'|État mental| actuel."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Esprit Vide"
+          ]
+        },
+        "XinzuoTest": {
+          "loc.es.Description": [
+            "Agrega {Value1} |Astrología{Value1:plural one='' other='s'}| a la mano.\n|Instinto|: Aplica {Value2} |Lluvia de Estrellas| a cada enemigo.",
+            "Agrega {Value1} |Astrología{Value1:plural one='' other='s'}| a la mano.\n|Instinto|: Aplica {Value2} de |Lluvia de Estrellas| a cada enemigo."
+          ],
+          "loc.fr.Description": [
+            "(WIP) Ajoutez {Value1} |Astrologie{Value1:plural one='' other='s'}| à la main.\n|Instinct| : appliquez {Value1} |Chute{Value1:plural one='' other='s'} d'Étoile| à tous les ennemis.",
+            "Ajoutez {Value1} |Astrologie{Value1:plural one='' other='s'}| à la main.\n|Instinct| : Appliquez {Value2} |Chute{Value2:plural one='' other='s'} d'Étoile| à tous les ennemis."
+          ]
+        },
+        "CloseMemory": {
+          "loc.es.Description": [
+            "Roba {Value1} carta{Value1:plural one='' other='s'}\nPor cada carta en la mano, gana <sprite=\"ManaSprite\" name=\"B\">.\nCada carta en la mano cuesta temporalmente <sprite=\"ManaSprite\" name=\"1\"> más.",
+            "Roba {Value1} carta{Value1:plural one='' other='s'}\nLas cartas robadas de esta manera ganan |Eco|."
+          ],
+          "loc.fr.Description": [
+            "(WIP) Piochez {Value1} carte{Value1:plural one='' other='s'}, {SelfName} gagne |Exil|.\n|Pas en Épiphanie| : Gagnez <sprite=\"ManaSprite\" name=\"B\"> égal au nombre de cartes en main et augmentez le coût de toutes les cartes en main de <sprite=\"ManaSprite\" name=\"1\"> .\n|Épiphanie| : {SelfName} coûte <sprite=\"ManaSprite\" name=\"0\">.",
+            "Piochez {Value1} carte{Value1:plural one='' other='s'}.\nLes cartes piochées de cette façon gagnent |Écho|."
+          ],
+          "loc.fr.Name": [
+            "Mémoire Fermée",
+            "Souvenirs Négligés"
+          ],
+          "loc.ja.Description": [
+            null,
+            "カードを{Value1}枚引く。\n引いたカードに|反復|を与える。"
+          ],
+          "loc.zh-Hant.Description": [
+            "抽 {Value1} 張牌。\n抽取的卡牌獲得|迴響|。",
+            "抽 {Value1} 張牌。\n抽取到的卡牌獲得|迴響|。"
+          ]
+        },
+        "Danxiangsi": {
+          "loc.fr.Description": [
+            "Gagnez {Value1} |Puissance{Value1:plural one='' other='s'}|.\n|Retenue| : la |Puissance| gagnée augmente de {Value2} point{Value2:plural one='' other='s'}.",
+            "Gagnez {Value1} |Puissance{Value1:plural one='' other='s'}|.\n|Lorsque retenue| : la |Puissance| gagnée augmente de {Value2} point{Value2:plural one='' other='s'}."
+          ]
+        },
+        "Chaofanyin": {
+          "loc.es.Description": [
+            "Cuando una carta con |Instinto| se juega y no activa su efecto |Instinto|, agrega {Value1} |Copia{Value1:plural one='' other='s'}| de él en la parte superior de la pila de robo que |Cuesta{Value1:plural one='' other='n'} temporalmente| {Mana} y tiene{Value1:plural one='' other='n'} |Exilio|.",
+            "Cuando una carta que no es |Copia| con |Instinto| se juega y no activa su efecto de |Instinto|, agrega {Value1} |Copia{Value1:plural one='' other='s'}| de ello{Value1:plural one='' other='s'} en la mano que |Cuesta{Value1:plural one='' other='n'} temporalmente| {Mana} y tiene{Value1:plural one='' other='n'} |Exilio|."
+          ],
+          "loc.fr.Description": [
+            null,
+            "Lorsqu'une carte non-|copie| avec |Instinct| est jouée et ne déclenche pas son effet |Instinct|, ajoutez-en {Value1} |copie{Value1:plural one='' other='s'}| à la main qui |coûte{Value1:plural one='' other='nt'} temporairement| {Mana} et {Value1:plural one='a' other='ont'} |Exil|."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Hyperréactivité"
+          ]
+        },
+        "JiyiShitihua": {
+          "loc.fr.Description": [
+            null,
+            "Choisissez une carte d'attaque dans la main. Ajoutez-en une |copie| à la main qui |coûte temporairement| {Mana} et a |Exil|.\nInfligez {Damage} dégât{Damage:plural one='' other='s'}."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Matérialisation de la Mémoire"
+          ]
+        },
+        "SelfControl": {
+          "DebugLevel": [
+            2,
+            1
+          ],
+          "Illustrator": [
+            null,
+            "千羽"
+          ],
+          "loc.fr.Description": [
+            null,
+            "Chaque fois que {PlayerName} inflige des dégâts d'attaque en état d'|Ego|, gagnez {Value1} |Barrière{Value1:plural one='' other='s'}|."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Maîtrise de Soi"
+          ],
+          "loc.fr.UpgradedDescription": [
+            null,
+            "Chaque fois que {PlayerName} inflige des dégâts d'attaque en état d'|Ego|, gagnez {Value1} |Barrière{Value1:plural one='' other='s'}|.\nEntrez en état d'|Ego|."
+          ],
+          "loc.ja.Description": [
+            null,
+            "|イド|状態で攻撃ダメージを与えるたび、{Value1}|バリア|を得る。"
+          ],
+          "loc.ja.UpgradedDescription": [
+            null,
+            "|イド|状態で攻撃ダメージを与えるたび、{Value1}|バリア|を得る。\n|イド|状態になる。"
+          ]
+        },
+        "BabyDream": {
+          "loc.ja.Description": [
+            null,
+            "すべての|基本|カードに反復を与える、臨時コストを{Mana}にする。"
+          ]
+        },
+        "PerfectCrime": {
+          "loc.ja.Description": [
+            null,
+            "目標の|霊力|、|グレイズ|、|加護|、|光学迷彩|、|天衣無縫|を盗む。\n{Damage}のダメージを与える。"
+          ],
+          "loc.zh-Hans.Description": [
+            "窃取目标的|灵力|、|擦弹|、|护身符|、|光学迷彩|、|天衣无缝|。\n造成 {Damage} 点伤害。",
+            "窃取目标的|灵力|、|闪避|、|护身符|、|光学迷彩|、|天衣无缝|。\n造成 {Damage} 点伤害。"
+          ],
+          "loc.zh-Hant.Description": [
+            "竊取目標的|靈力|、|擦彈|、|護身符|、|光學迷彩|、|天衣無縫|。\n造成 {Damage} 點傷害。",
+            "竊取目標的|靈力|、|閃避|、|護身符|、|光學迷彩|、|天衣無縫|。\n造成 {Damage} 點傷害。"
+          ]
+        },
+        "Kongxiangshang": {
+          "loc.fr.Description": [
+            null,
+            "Lorsqu'une |défense de base| est jouée, entrez en état de |Super-ego|."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Gardien de la Personnalité Utopique"
+          ],
+          "loc.ja.Description": [
+            null,
+            "基本の防御カードをプレイした後、|超自我|状態になる。"
+          ]
+        },
+        "ZuxianTuomeng": {
+          "DebugLevel": [
+            2,
+            1
+          ],
+          "Illustrator": [
+            null,
+            "三折塔"
+          ],
+          "Mana": [
+            "0",
+            "1"
+          ],
+          "loc.es.Description": [
+            "|Cuando se roba|: |Exilia| la carta más a la izquierda en la mano. Agrega {Value1} |Copia{Value1:plural one='' other='s'}| de ello que |cuesta{Value1:plural one='n' other=''} temporalmente}| {Mana} y tiene{Value1:plural one='' other='n'} |Exilio|.",
+            "|Cuando se roba|: |Exilia| la carta más a la izquierda en la mano. Agrega {Value1} |Copia{Value1:plural one='' other='s'}| de ello que |cuesta{Value1:plural one='' other='n'} temporalmente| {Mana} y tiene{Value1:plural one='' other='n'} |Exilio|."
+          ],
+          "loc.fr.Description": [
+            null,
+            "|Lorsque piochée| : |Exilez| la carte la plus à gauche de la main. Ajoutez {Value1} |copie{Value1:plural one='' other='s'}| à la main qui |coûte{Value1:plural one='' other='nt'} temporairement| {Mana} et {Value1:plural one='a' other='ont'} |Exil|."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Rêves Ancestraux"
+          ]
+        },
+        "ChaoyueZiwo": {
+          "loc.fr.Description": [
+            null,
+            "Lorsque {PlayerName} finit son tour, si vous êtes en état de |Super-Ego|, gagnez {Value1} |Puissance{Value1:plural one='' other='s'}| et |Esprit{Value1:plural one='' other='s'}|."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Dépassement de Soi"
+          ],
+          "loc.fr.UpgradedDescription": [
+            null,
+            "Lorsque {PlayerName} finit son tour, si vous êtes en état de |Super-Ego|, gagnez {Value1} |Puissance{Value1:plural one='' other='s'}| et |Esprit{Value1:plural one='' other='s'}|.\nEntrez en état de |Super-ego|."
+          ],
+          "loc.ja.Description": [
+            null,
+            "ターン終了時、|超自我|状態の場合、|火力|{Value1}と|霊力|{Value1}を得る。"
+          ],
+          "loc.ja.UpgradedDescription": [
+            null,
+            "ターン終了時、|超自我|状態の場合、|火力|{Value1}と|霊力|{Value1}を得る。\n|超自我|状態になる。"
+          ]
+        },
+        "LoveFire": {
+          "loc.fr.Description": [
+            "Infligez {Damage} dégât{Damage:plural one='' other='s'}.\n|Pour chaque {Mana} supplémentaire dépensé| : dégâts augmentés de {Value1}.\nLe mana payé est enregistré et sera rendu la prochaine fois que la carte est jouée.",
+            "Infligez {Damage} dégât{Damage:plural one='' other='s'}.\n|Pour chaque {Mana} dépensé| : dégâts augmentés de {Value1}.\nLe mana payé est enregistré et sera rendu la prochaine fois que la carte est jouée."
+          ]
+        },
+        "Beiyanwu": {
+          "loc.es.Description": [
+            "|Exilia| las cartas adyacentes de {SelfName}. Para cada carta |Exiliada| de esta manera, gana {Mana} y roba {Value1} carta{Value1:plural one='' other='s'}.",
+            "|Exilia| las cartas adyacentes de {SelfName}. Por cada carta |Exiliada| de esta manera, gana {Mana} y roba {Value1} carta{Value1:plural one='' other='s'}."
+          ],
+          "loc.fr.Description": [
+            null,
+            "|Exilez| les cartes adjacentes à {SelfName}. Pour chaque carte |Exilée| de cette façon, gagnez {Mana} et piochez {Value1} carte{Value1:plural one='' other='s'}."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Philosophie du Méprisé"
+          ]
+        },
+        "MrBulb": {
+          "loc.fr.Description": [
+            "(WIP) Après être entré dans trois états d'esprit différents durant ce tour, le coût est de <sprite=\"ManaSprite\" name=\"0\">.\nInfligez {Damage} dégât{Damage:plural one='' other='s'} à un ennemi aléatoire, piochez {Value1} carte{Value1:plural one='' other='s'} et gagnez {Mana}.",
+            "Infligez {Damage} dégât{Damage:plural one='' other='s'} à chaque ennemi.\nGagnez {Mana}.\nSi vous êtes entré dans trois états d'esprit différents ce tour-ci, {SelfName} coûte <sprite=\"ManaSprite\" name=\"0\"> à jouer."
+          ]
+        },
+        "ShenziUpgradeAll": {
+          "loc.zh-Hans.Description": [
+            "|升级|所有牌，直至本场战斗结束。",
+            "|升级|所有牌，直到本场战斗结束。"
+          ],
+          "loc.zh-Hant.Description": [
+            "|升級|所有牌，直至本場戰鬥結束。",
+            "|升級|所有牌，直到本場戰鬥結束。"
+          ]
+        },
+        "DoremyDuplicate": {
+          "loc.es.FlavorText": [
+            "Cuando Doremy tenga sed, entrará en el Mundo de los Sueños para seleccionar especialmente a aquellas personas a las que les gusta beber mucha agua antes de dormir.",
+            "Cuando Doremy tiene sed, entrará en el Mundo de los Sueños para seleccionar especialmente a aquellas personas a las que les gusta beber mucha agua antes de dormir."
+          ],
+          "loc.fr.DetailText": [
+            "Vous ne pouvez pas choisir de |Copies| pour cet effet.",
+            "Vous ne pouvez pas choisir de |copies| pour cet effet."
+          ]
+        },
+        "FakeMoon": {
+          "loc.fr.DetailText": [
+            "Vous ne pouvez pas choisir de |Copies| pour cet effet.",
+            "Vous ne pouvez pas choisir de |copies| pour cet effet."
+          ],
+          "loc.ja.DetailText": [
+            null,
+            "|複製|を持つカードは選ぶことができない。"
+          ]
+        },
+        "LanCard": {
+          "UpgradedCost": [
+            null,
+            "WU"
+          ],
+          "Value1": [
+            3,
+            4
+          ]
+        },
+        "HuiyeTime": {
+          "loc.en.Name": [
+            "Eternity and Instantaneous",
+            "Eternal and Instantaneous"
+          ],
+          "loc.es.Name": [
+            "Eternidad e Instantáneo",
+            "Eterno e Instantáneo"
+          ]
+        },
+        "SakuraBlade": {
+          "loc.en.Name": [
+            "Cherry Blossom Flashing",
+            "Flashing Cherry Blossoms"
+          ],
+          "loc.es.Name": [
+            "Flor de Cerezo Centelleante",
+            "Flores de Cerezo Centelleante"
+          ]
+        },
+        "ZoufangSnake": {
+          "loc.fr.Description": [
+            "Perdez {Value1} point{Value1:plural one='' other='s'} de vie.\nChoisissez une parmi {Value2} cartes de |pouvoir| neutres rares aléatoires à ajouter à la main. Elle coûte |temporairement| {Mana}.",
+            "Perdez {Value1} point{Value1:plural one='' other='s'} de vie.\nChoisissez une parmi {Value2} cartes de |pouvoir| neutres rares aléatoires à ajouter à la main. Elle |coûte temporairement| {Mana}."
+          ]
+        },
+        "DoubleJK": {
+          "Cost": [
+            "1UBG",
+            "2UBG"
+          ],
+          "DebugLevel": [
+            2,
+            1
+          ],
+          "loc.fr.Description": [
+            "{PlayerName} ne peut jouer que {Value1} carte{Value1:plural one='' other='s'} par tour.\nLorsque {PlayerName} termine son tour, si ce tour n'est pas un tour supplémentaire, gardez les |Boucliers| gagnés et effectuez un tour supplémentaire.",
+            "Lorsque {PlayerName} termine son tour, si ce tour n'est pas un tour supplémentaire, gardez tout |bouclier| gagné et effectuez un tour supplémentaire.\nSeule{Value1:plural one='' other='s'} {Value1} carte{Value1:plural one=' peut être jouée' other='s peuvent être jouées'} ce tour-là."
+          ]
+        },
+        "AnimalSpirit": {
+          "loc.zh-Hans.Description": [
+            "使其他手牌被动物灵附身，获得一种随机效果：\n狼：获得|回响|。\n濑：获得|填充|。\n鹰：暂塑为{Mana}。",
+            "使其他手牌被动物灵附身，获得一种随机效果：\n狼：获得|回响|。\n獭：获得|填充|。\n鹰：暂塑为{Mana}。"
+          ],
+          "loc.zh-Hans.UpgradedDescription": [
+            "使其他手牌和 {Value1} 张抽牌堆内的随机卡牌被动物灵附身，获得一种随机效果：\n狼：获得|回响|。\n濑：获得|填充|。\n鹰：暂塑为{Mana}。",
+            "使其他手牌和 {Value1} 张抽牌堆内的随机卡牌被动物灵附身，获得一种随机效果：\n狼：获得|回响|。\n獭：获得|填充|。\n鹰：暂塑为{Mana}。"
+          ]
+        },
+        "YukariFriend": {
+          "loc.fr.Description": [
+            "{FriendP}Gagnez autant de |Puissance| que le nombre de cartes de défense jouées ce tour. ({Fire} carte{Fire:plural one='' other='s'})",
+            "{FriendP}Gagnez autant de |Puissance| que le nombre de cartes de défense jouées ce tour. ({Fire})"
+          ]
+        },
+        "Riguang": {
+          "Cost": [
+            "0",
+            "1"
+          ]
+        },
+        "Yueguang": {
+          "Cost": [
+            "0",
+            "1"
+          ]
+        },
+        "Xingguang": {
+          "Cost": [
+            "0",
+            "1"
+          ]
+        },
+        "Xuanguang": {
+          "Cost": [
+            "0",
+            "1"
+          ]
+        },
+        "CirnoFreeze": {
+          "Cost": [
+            "0",
+            "1"
+          ],
+          "Index": [
+            7107,
+            7105
+          ],
+          "Rarity": [
+            "Uncommon",
+            "Common"
+          ]
+        },
+        "BlackResidue": {
+          "Index": [
+            7105,
+            7106
+          ]
+        },
+        "SakuyaLock": {
+          "Index": [
+            7106,
+            7107
+          ]
+        },
+        "Wushuai": {
+          "Cost": [
+            "0",
+            "2"
+          ]
+        },
+        "Chunguang": {
+          "Cost": [
+            "0",
+            "3"
+          ]
+        },
+        "NightMana1": {
+          "Cost": [
+            "0",
+            "1"
+          ],
+          "loc.es.Description": [
+            "Si hay una {SelfName} en la mano, todas las cartas cuestan {Mana} maná más para jugar.\nCada vez que se juega {FreezeTimes} carta, se |Exilia| una {SelfName}.",
+            "Si hay una {SelfName} en la mano, todas las cartas cuestan {Mana} maná más para jugar.\nCada vez que se juega {FreezeTimes} carta{FreezeTimes:plural one='' other='s'}, se |Exilia| la {SelfName}."
+          ]
+        },
+        "NightMana2": {
+          "Cost": [
+            "0",
+            "2"
+          ],
+          "loc.es.Description": [
+            "Si hay una {SelfName} en la mano, todas las cartas cuestan {Mana} maná más para jugar.\nCada vez que se juega {FreezeTimes} carta, se |Exilia| una {SelfName}.",
+            "Si hay una {SelfName} en la mano, todas las cartas cuestan {Mana} maná más para jugar.\nCada vez que se juega {FreezeTimes} carta{FreezeTimes:plural one='' other='s'}, se |Exilia| la {SelfName}."
+          ]
+        },
+        "NightMana3": {
+          "Cost": [
+            "0",
+            "3"
+          ],
+          "loc.es.Description": [
+            "Si hay una {SelfName} en la mano, todas las cartas cuestan {Mana} maná más para jugar.\nCada vez que se juega {FreezeTimes} carta, se |Exilia| una {SelfName}.",
+            "Si hay una {SelfName} en la mano, todas las cartas cuestan {Mana} maná más para jugar.\nCada vez que se juega {FreezeTimes} carta{FreezeTimes:plural one='' other='s'}, se |Exilia| la {SelfName}."
+          ]
+        },
+        "NightMana4": {
+          "Cost": [
+            "0",
+            "4"
+          ],
+          "loc.es.Description": [
+            "Si hay una {SelfName} en la mano, todas las cartas cuestan {Mana} maná más para jugar.\nCada vez que se juega {FreezeTimes} carta, se |Exilia| una {SelfName}.",
+            "Si hay una {SelfName} en la mano, todas las cartas cuestan {Mana} maná más para jugar.\nCada vez que se juega {FreezeTimes} carta{FreezeTimes:plural one='' other='s'}, se |Exilia| la {SelfName}."
+          ]
+        },
+        "Regret": {
+          "Cost": [
+            "0",
+            "1"
+          ]
+        },
+        "Jealousy": {
+          "Cost": [
+            "0",
+            "1"
+          ]
+        },
+        "BefuddledLife": {
+          "Cost": [
+            "0",
+            "1"
+          ]
+        },
+        "XiaosanJingxia": {
+          "Cost": [
+            "0",
+            "1"
+          ]
+        },
+        "MarisaForget": {
+          "Cost": [
+            "0",
+            "1"
+          ]
+        },
+        "Yuebiao": {
+          "Cost": [
+            "0",
+            "1"
+          ]
+        },
+        "BuyPeace": {
+          "Cost": [
+            "0",
+            "1"
+          ]
+        },
+        "SweetPoison": {
+          "Cost": [
+            "0",
+            "1"
+          ]
+        },
+        "Pressure": {
+          "Cost": [
+            "0",
+            "1"
+          ]
+        },
+        "Misfortune": {
+          "Cost": [
+            "0",
+            "1"
+          ]
+        },
+        "YuyukoMisfortune": {
+          "Cost": [
+            "0",
+            "1"
+          ]
+        },
+        "Drunk": {
+          "Cost": [
+            "0",
+            "2"
+          ]
+        },
+        "Zhukeling": {
+          "Cost": [
+            "0",
+            "2"
+          ]
+        },
+        "Psychedelic": {
+          "Cost": [
+            "0",
+            "2"
+          ]
+        },
+        "FanzhuanChongdong": {
+          "Cost": [
+            "0",
+            "3"
+          ]
+        }
+      }
+    },
+    "Common": {
+      "added": [
+        "Ultimate"
+      ],
+      "removed": [],
+      "changed": {
+        "Game": {
+          "loc.en.Passive": [
+            " Passive",
+            " Passive "
+          ],
+          "loc.es.Passive": [
+            " Pasivo",
+            " Pasiva "
+          ],
+          "loc.zh-Hans.Passive": [
+            " 被动",
+            " 被动 "
+          ],
+          "loc.zh-Hant.Passive": [
+            " 被動",
+            " 被動 "
+          ]
+        },
+        "StartGame": {
+          "loc.en.SkillSpellCard": [
+            "Spell Card",
+            "Spell Card {0} <sprite=\"Point\" name=\"Power\">"
+          ],
+          "loc.es.SkillSpellCard": [
+            "Spell Card",
+            "Carta Mágica {0} <sprite=\"Point\" name=\"Power\">"
+          ],
+          "loc.ja.SkillSpellCard": [
+            "スペルカード",
+            "スペルカード  {0}<sprite=\"Point\" name=\"Power\">"
+          ],
+          "loc.zh-Hans.SkillSpellCard": [
+            "携带符卡",
+            "符卡  {0}<sprite=\"Point\" name=\"Power\">"
+          ],
+          "loc.zh-Hant.SkillSpellCard": [
+            "攜帶符卡",
+            "符卡  {0}<sprite=\"Point\" name=\"Power\">"
+          ]
+        },
+        "Setting": {
+          "loc.fr.Actions": [
+            {
+              "Action": "Action",
+              "Button": "Touche",
+              "Select1": "Sélectionner 1",
+              "Select2": "Sélectionner 2",
+              "Select3": "Sélectionner 3",
+              "Select4": "Sélectionner 4",
+              "Select5": "Sélectionner 5",
+              "Select6": "Sélectionner 6",
+              "Select9": "Sélectionner 9",
+              "Select10": "Sélectionner 10",
+              "UseUs": "Utiliser le Sort",
+              "EndTurn": "Fin du Tour",
+              "ToggleBaseDeck": "Afficher la Bibliothèque",
+              "ToggleDrawZone": "Afficher la Pioche",
+              "ToggleDiscardZone": "Afficher la Défausse",
+              "SkipDialog": "Avance Rapide du Dialogue (maintenir)",
+              "ShowEnemyMoveOrder": "Afficher l'Ordre du Tour Ennemi (maintenir)",
+              "ToggleMap": "Afficher le Plan",
+              "Select7": "Sélectionner 7",
+              "Select8": "Sélectionner 8",
+              "ToggleExileZone": "Afficher la zone d'Exil",
+              "RebindMessage": "Veuillez appuyer sur la touche pour \"{0}\", appuyez sur ESC pour annuler.",
+              "PoolW": "Déplacez <sprite=\"ManaSprite\" name=\"W\"> vers la zone de payement",
+              "PoolR": "Déplacez <sprite=\"ManaSprite\" name=\"R\"> vers la zone de payement",
+              "PoolU": "Déplacez <sprite=\"ManaSprite\" name=\"U\"> vers la zone de payement",
+              "PoolB": "Déplacez <sprite=\"ManaSprite\" name=\"B\"> vers la zone de payement",
+              "PoolG": "Déplacez <sprite=\"ManaSprite\" name=\"G\"> vers la zone de payement",
+              "PoolC": "Déplacez <sprite=\"ManaSprite\" name=\"C\"> vers la zone de payement",
+              "PoolP": "Déplacez <sprite=\"ManaSprite\" name=\"P\"> vers la zone de payement",
+              "ToggleMinimize": "Masquer temporairement l'interface",
+              "Select11": "Sélectionner 11",
+              "Select12": "Sélectionner 12"
+            },
+            {
+              "Action": "Action",
+              "Button": "Touche",
+              "Select1": "Sélectionner 1",
+              "Select2": "Sélectionner 2",
+              "Select3": "Sélectionner 3",
+              "Select4": "Sélectionner 4",
+              "Select5": "Sélectionner 5",
+              "Select6": "Sélectionner 6",
+              "Select9": "Sélectionner 9",
+              "Select10": "Sélectionner 10",
+              "UseUs": "Utiliser la Carte Sort",
+              "EndTurn": "Fin du Tour",
+              "ToggleBaseDeck": "Afficher la Bibliothèque",
+              "ToggleDrawZone": "Afficher la Pioche",
+              "ToggleDiscardZone": "Afficher la Défausse",
+              "SkipDialog": "Avance Rapide du Dialogue (maintenir)",
+              "ShowEnemyMoveOrder": "Afficher l'Ordre des Ennemis (maintenir)",
+              "ToggleMap": "Afficher le Plan",
+              "Select7": "Sélectionner 7",
+              "Select8": "Sélectionner 8",
+              "ToggleExileZone": "Afficher la zone d'Exil",
+              "RebindMessage": "Veuillez appuyer sur la touche pour \"{0}\", appuyez sur ESC pour annuler.",
+              "PoolW": "Déplacez <sprite=\"ManaSprite\" name=\"W\"> vers la zone de payement",
+              "PoolR": "Déplacez <sprite=\"ManaSprite\" name=\"R\"> vers la zone de payement",
+              "PoolU": "Déplacez <sprite=\"ManaSprite\" name=\"U\"> vers la zone de payement",
+              "PoolB": "Déplacez <sprite=\"ManaSprite\" name=\"B\"> vers la zone de payement",
+              "PoolG": "Déplacez <sprite=\"ManaSprite\" name=\"G\"> vers la zone de payement",
+              "PoolC": "Déplacez <sprite=\"ManaSprite\" name=\"C\"> vers la zone de payement",
+              "PoolP": "Déplacez <sprite=\"ManaSprite\" name=\"P\"> vers la zone de payement",
+              "ToggleMinimize": "Masquer temporairement l'interface",
+              "Select11": "Sélectionner 11",
+              "Select12": "Sélectionner 12"
+            }
+          ]
+        },
+        "BattleHint": {
+          "loc.es.Intro": [
+            "¡Bienvenidos a la Exposición de la Capital Lunar! ¡Haz tu mejor esfuerzo para encontrar la Legendaria Rama Perdida!\nSi ya has jugado a otros juegos de construcción de mazos, puedes elegir |Sugerencias cortas| para mostrar solo sugerencias sobre la mecánica única de este juego.\nLas sugerencias de partidas posteriores también seguirán esta preferencia. Puedes ajustar la configuración de las sugerencias de juego en el panel de configuración en cualquier momento.",
+            "¡Bienvenidos a la Exposición de la Capital Lunar! ¡Haz tu mejor esfuerzo para encontrar la Legendaria Rama Perdida!\nSi ya has jugado a otros juegos de construcción de mazos, puedes elegir |Sugerencias cortas| para mostrar solo las sugerencias sobre las mecánicas únicas de este juego.\nLas sugerencias de partidas posteriores también seguirán esta preferencia. Puedes ajustar la configuración de las sugerencias de juego en el panel de configuración en cualquier momento."
+          ],
+          "loc.es.Mana": [
+            "Haga clic derecho en una carta para ver sus detalles. (Esto también funciona para la mayoría de los otros lugares donde ves cartas en el juego).\nUsar cartas cuesta maná. El coste de maná de la carta se muestra en la esquina superior derecha.\nHay 7 tipos de maná base: maná de color <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"G\">, Maná Incoloro <sprite=\"ManaSprite\" name=\"C\"> y <sprite=\"ManaSprite\" name=\"P\"> que pueden rellenar cualquier requisito de coste de maná.\nLos costes genéricos como <sprite=\"ManaSprite\" name=\"2\"> se usan cualquier par de maná.",
+            "Haz clic derecho en una carta para ver sus detalles. (Esto también funciona para la mayoría de los otros lugares en el juego donde se verán las cartas).\nUsar cartas cuesta maná. El coste de maná de la carta se muestra en la esquina superior derecha.\nHay 7 tipos de maná base: maná de color <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"G\">, Maná Incoloro <sprite=\"ManaSprite\" name=\"C\"> y <sprite=\"ManaSprite\" name=\"P\"> que pueden rellenar cualquier requisito de coste de maná.\nLos costes genéricos como <sprite=\"ManaSprite\" name=\"2\"> se usan cualquier par de maná."
+          ],
+          "loc.es.ManaPanel": [
+            "El panel de maná muestra cuánto maná queda.\nHaz clic izquierdo en un símbolo de maná para \"flotarlo\". El maná flotante se gastará antes que el resto del maná.\nHaz clic con el botón derecho en un símbolo de maná para hacer flotar todo el maná de ese color.\nEl maná se restaura al comienzo del turno del jugador.",
+            "El panel de maná muestra cuánto maná queda.\nHaz clic izquierdo en un símbolo de maná para \"flotarlo\". El maná flotante se gastará antes que el resto del maná.\nHaz clic derecho en un símbolo de maná para hacer flotar todo el maná de ese color.\nEl maná se restaura al comienzo del turno del jugador."
+          ],
+          "loc.es.UltimateSkill": [
+            "¡Lanza la Carta Mágica para cambiar el rumbo de la batalla!\nEl uso de una Carta Mágica consume una barra completa de energía. Los enemigos derrotados sueltan <sprite=\"Point\" name=\"Power\">, que repone el poder necesario para la Carta Mágica.\nLas Cartas Mágicas solo se pueden usar una vez por turno.",
+            "¡Utiliza la Carta Mágica para cambiar el rumbo de la batalla!\nEl uso de una Carta Mágica consume una barra completa de energía. Los enemigos derrotados sueltan <sprite=\"Point\" name=\"Power\">, que repone la energía necesaria para la Carta Mágica.\nLas Cartas Mágicas solo se pueden usar una vez por turno."
+          ]
+        },
+        "Explain": {
+          "loc.en.RemiliaMeet": [
+            "1. Replace the cards with the same cost.\n2. Keep the upgrade of the card when replacing.",
+            "1. Replace the cards with the same cost.\n2. Keep the Upgrade of the card when replacing."
+          ],
+          "loc.es.RemiliaMeet": [
+            "1. Reemplace las cartas con el mismo coste.\n2. Mantenga las carta mejorada cuando la reemplaces.",
+            "1. Reemplaza las cartas con el mismo coste.\n2. Mantiene la Mejora de la carta cuando se reemplaza."
+          ]
+        }
+      }
+    },
+    "EnemyUnit": {
+      "added": [
+        "Kosuzu"
+      ],
+      "removed": [],
+      "changed": {
+        "Youmu": {
+          "loc.es.Move": [
+            [
+              "Flor de Cerezo Centelleante",
+              "Espada Celestial",
+              "Cinco Marcas del Deva Moribundo",
+              "Espectro Humano",
+              "Corte del Eterno Futuro"
+            ],
+            [
+              "Flores de Cerezo Centelleante",
+              "Espada Celestial",
+              "Cinco Marcas del Deva Moribundo",
+              "Espectro Humano",
+              "Corte del Eterno Futuro"
+            ]
+          ]
+        },
+        "DreamYoumu": {
+          "loc.es.Move": [
+            [
+              "Flor de Cerezo Centelleante",
+              "Espada Celestial",
+              "Cinco Marcas del Deva Moribundo",
+              "Espectro Humano",
+              "Corte del Eterno Futuro"
+            ],
+            [
+              "Flores de Cerezo Centelleante",
+              "Espada Celestial",
+              "Cinco Marcas del Deva Moribundo",
+              "Espectro Humano",
+              "Corte del Eterno Futuro"
+            ]
+          ]
+        }
+      }
+    },
+    "Exhibit": {
+      "added": [
+        "PulpFiction",
+        "FixBook",
+        "TimeBook",
+        "FirstAidBook"
+      ],
+      "removed": [],
+      "changed": {
+        "Bingzhilin": {
+          "loc.ja.Description": [
+            "マナ基盤に{BaseMana}を加える。\n|能力|カードをプレイするたび、手札のランダムな{Value1}枚のカードに|一時コスト減少|{Mana}を付与する。",
+            "マナ基盤に{BaseMana}を加える。\n|能力|カードをプレイするたび、手札のランダムな{Value1}枚のカードの|臨時コスト|を{Mana}減らす。"
+          ]
+        },
+        "Modaoshu": {
+          "loc.es.Description": [
+            "Cuando se adquiere, elige 1 de {Value1} cartas raras neutrales al azar para agregarla a la biblioteca.",
+            "Cuando se adquiere, elige 1 de {Value1} cartas raras neutrales aleatorias para agregarla a la biblioteca."
+          ],
+          "loc.zh-Hans.Description": [
+            "获取时，从 {Value1} 张中立稀有卡牌里，选择至多一张加入牌库。",
+            "获取时，从 {Value1} 张中立稀有卡牌中，选择至多一张加入牌库。"
+          ],
+          "loc.zh-Hant.Description": [
+            "獲取時，從 {Value1} 張中立稀有卡牌裏，選擇最多一張加入牌庫。",
+            "獲取時，從 {Value1} 張中立稀有卡牌中，選擇至多一張加入牌庫。"
+          ]
+        },
+        "JuanzengZhengming": {
+          "loc.es.Description": [
+            "La cantidad máxima de cargas de la carta mágica de {PlayerName} aumenta en {Value1}.\nGana {Value2} <sprite=\"Point\" name=\"Power\">.\nEsto dura hasta el final de la partida.",
+            "La cantidad máxima de cargas de la carta mágica de {PlayerName} aumenta en {Value1}. La Carta Mágica ahora se puede usar varias veces en un solo turno.\nGana {Value2} <sprite=\"Point\" name=\"Power\">.\nEsto dura hasta el final de la partida."
+          ],
+          "loc.fr.Description": [
+            "La Carte Sort que {PlayerName} utilise a un montant maximum de charges augmenté de {Value1}.\nGagnez {Value2} <sprite=\"Point\" name=\"Power\">.\nCela dure jusqu'à la fin de la partie.",
+            "La Carte Sort que {PlayerName} utilise a un montant maximum de charges augmenté de {Value1}, et peut être utilisé plusieurs fois par tour.\nGagnez {Value2} <sprite=\"Point\" name=\"Power\">.\nCela dure jusqu'à la fin de la partie."
+          ]
+        }
+      }
+    },
+    "Intention": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "SpellCardIntention": {
+          "loc.es.AccurateMultiDamageDescription": [
+            "{OwnerName} tiene la intención de desatar su |Spell Card| infligiendo {Damage} daño {Times} {Times:plural one='vez' other='veces'}.\nNo se puede |Evadir|.",
+            "{OwnerName} tiene la intención de desatar su |Carta Mágica| infligiendo {Damage} daño {Times} {Times:plural one='vez' other='veces'}.\nNo se puede |Evadir|."
+          ],
+          "loc.es.Description": [
+            "{OwnerName} tiene la intención de usar su |Spell Card|.",
+            "{OwnerName} tiene la intención de usar su |Carta Mágica|."
+          ]
+        }
+      }
+    },
+    "Keyword": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Forbidden": {
+          "loc.es.Name": [
+            "No Jugable",
+            "No-Jugable"
+          ]
+        }
+      }
+    },
+    "Puzzle": {
+      "added": [
+        "LowMaxHp"
+      ],
+      "removed": [
+        "LowPower"
+      ],
+      "changed": {
+        "HalfDrug": {
+          "UnlockLevel": [
+            5,
+            4
+          ],
+          "loc.en.Description": [
+            "Eirin's pills are half as effective and maximum life is reduced by 10.",
+            "Eirin's pills are half as effective."
+          ],
+          "loc.es.Description": [
+            "Las pastillas de Eirin son la |r:mitad| de efectivos y se reduce 10 de vida máxima.",
+            "Las pastillas de Eirin son la mitad de efectivas."
+          ],
+          "loc.fr.Description": [
+            "Les pilules d'Eirin sont à |r:moitié| aussi efficace, et la vie maximum est réduite de 10.",
+            "Les pilules d'Eirin sont à |r:moitié| aussi efficace."
+          ],
+          "loc.ja.Description": [
+            "永琳の薬の効果が半減する、最大ライフを10減少する",
+            "永琳の薬の効果が半減する"
+          ],
+          "loc.zh-Hans.Description": [
+            "八意永琳给的药丸效果减半，最大生命值降低 10 点",
+            "八意永琳给的药丸效果减半"
+          ],
+          "loc.zh-Hant.Description": [
+            "八意永琳給的藥丸效果減半，最大生命值降低 10 點",
+            "八意永琳給的藥丸效果減半"
+          ]
+        },
+        "StartMisfortune": {
+          "UnlockLevel": [
+            4,
+            6
+          ]
+        },
+        "LowStageRegen": {
+          "UnlockLevel": [
+            6,
+            7
+          ],
+          "loc.es.Description": [
+            "Oro<sprite=\"Point\" name=\"Gold\">, Energía <sprite=\"Point\" name=\"Power\"> y la vida ganada después de que los jefes se reducen a la mitad.",
+            "Oro<sprite=\"Point\" name=\"Gold\">, Energía <sprite=\"Point\" name=\"Power\"> y la vida ganada tras derrotar a los jefes se reduce a la mitad."
+          ]
+        },
+        "LowUpgradeRate": {
+          "UnlockLevel": [
+            7,
+            8
+          ]
+        }
+      }
+    },
+    "StatusEffect": {
+      "added": [],
+      "removed": [
+        "BestFlower"
+      ],
+      "changed": {
+        "Chaowo": {
+          "loc.en.Name": [
+            "Super-ego",
+            "Super-Ego"
+          ],
+          "loc.es.Name": [
+            "Super-ego",
+            "Super-Ego"
+          ]
+        },
+        "BenwoTouyingSe": {
+          "loc.fr.Brief": [
+            null,
+            "Lorsque vous entrez en état d'|Ego|, ajoutez {Level} carte{Level:plural one='' other='s'} d'attaque complètement aléatoire{Level:plural one='' other='s'} à votre main, qui |coûte{Level:plural one='' other='nt'} temporairement| 0 et {Level:plural one='a' other='ont'} |Exil|."
+          ],
+          "loc.fr.Description": [
+            null,
+            "Lorsque vous entrez en état d'|Ego|, ajoutez {Level} carte{Level:plural one='' other='s'} d'attaque complètement aléatoire{Level:plural one='' other='s'} à votre main, qui |coûte{Level:plural one='' other='nt'} temporairement| {Mana} et {Level:plural one='a' other='ont'} |Exil|."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Projection de l'Ego"
+          ]
+        },
+        "ChaofanyinSe": {
+          "loc.es.Brief": [
+            "Cuando una carta con |Instinto| se juega y no activa su efecto de |Instinto|, agrega |Copias| de ello en la parte superior de la pila de robo que |cuestan temporalmente| 1 y tienen |Exilio|.",
+            "Cuando una carta que no es |Copia| con |Instinto| se juega y no activa su efecto de |Instinto|, agrega |Copias| de ellos en la mano que |cuestan temporalmente| {Mana} y tienen |Exilio|."
+          ],
+          "loc.es.Description": [
+            "Cuando una carta con |Instinto| se juega y no activa su efecto de |Instinto| , agrega {Level} |Copia{Level:plural one='' other='s'}| de él en la parte superior de la pila de robo que |cuesta{Level:plural one='' other='n'} temporalmente| {Mana} y tiene{Level:plural one='' other='n'} |Exilio|.",
+            "Cuando una carta que no es |Copia| con |Instinto| se juega y no activa su efecto de |Instinto|, agrega {Level} |Copia{Level:plural one='' other='s'}| de ello{Level:plural one='' other='s'} en la mano que |cuesta{Level:plural one='' other='n'} temporalmente| {Mana} y tiene{Level:plural one='' other='n'} |Exilio|."
+          ],
+          "loc.fr.Brief": [
+            null,
+            "Lorsqu'une carte non-|copie| avec |Instinct| est jouée et ne déclenche pas son effet |Instinct|, ajoutez des |copies| d'elle à la main qui |coûtent temporairement| {Mana} et ont |Exil|."
+          ],
+          "loc.fr.Description": [
+            null,
+            "Lorsqu'une carte non-|copie| avec |Instinct| est jouée et ne déclenche pas son effet |Instinct|, ajoutez-en {Level} |copie{Level:plural one='' other='s'}| à la main qui |coûte{Level:plural one='' other='nt'} temporairement| {Mana} et {Level:plural one='a' other='ont'} |Exil|."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Hyperréactivité"
+          ]
+        },
+        "ChaoyueZiwoSe": {
+          "loc.fr.Brief": [
+            null,
+            "Lorsque {PlayerName} finit son tour, si vous êtes en état de |Super-Ego|, gagnez de la |Puissance| et de l'|Esprit|."
+          ],
+          "loc.fr.Description": [
+            null,
+            "Lorsque {PlayerName} finit son tour, si vous êtes en état de |Super-Ego|, gagnez {Level} |Puissance{Level:plural one='' other='s'}| et |Esprit{Level:plural one='' other='s'}|."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Dépassement de Soi"
+          ]
+        },
+        "HuiguiLizhiSe": {
+          "loc.fr.Brief": [
+            null,
+            "Lorsque {PlayerName} finit son tour, entrez en état de |Super-ego|."
+          ],
+          "loc.fr.Description": [
+            null,
+            "Lorsque {PlayerName} finit son tour, entrez en état de |Super-ego|."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Retour à la Raison"
+          ]
+        },
+        "KongxiangshangSe": {
+          "loc.fr.Brief": [
+            null,
+            "Lorsqu'une |défense de base| est jouée, entrez en état de |Super-ego|."
+          ],
+          "loc.fr.Description": [
+            null,
+            "Lorsqu'une |défense de base| est jouée, entrez en état de |Super-ego|."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Gardien de la Personnalité Utopique"
+          ]
+        },
+        "ShortLove": {
+          "loc.fr.Brief": [
+            null,
+            "La prochaine carte |de base| jouée voit sa valeur numérique augmentée."
+          ],
+          "loc.fr.Description": [
+            null,
+            "La prochaine carte |de base| jouée voit sa valeur numérique augmentée de {Level}."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Étincelle d'Amour"
+          ]
+        },
+        "LongLove": {
+          "loc.fr.Brief": [
+            null,
+            "Toutes les cartes |de base| voient leur valeur numérique augmentée."
+          ],
+          "loc.fr.Description": [
+            null,
+            "Toutes les cartes |de base| voient leur valeur numérique augmentée de {Level}."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Malade d'Amour"
+          ]
+        },
+        "SelfControlSe": {
+          "loc.fr.Brief": [
+            null,
+            "Chaque fois que {PlayerName} inflige des dégâts d'attaque en état d'|Ego|, gagnez de la |Barrière|."
+          ],
+          "loc.fr.Description": [
+            null,
+            "Chaque fois que {PlayerName} inflige des dégâts d'attaque en état d'|Ego|, gagnez {Level} |Barrière{Level:plural one='' other='s'}|."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Maîtrise de Soi"
+          ]
+        },
+        "ZhuozhuangChengzhangSe": {
+          "loc.fr.Brief": [
+            null,
+            "Lorsque {PlayerName} finit son tour, ajoutez des |Vitalités| à la main."
+          ],
+          "loc.fr.Description": [
+            null,
+            "Lorsque {PlayerName} finit son tour, ajoutez {Level} |Vitalité{Level:plural one='' other='s'}| à la main."
+          ],
+          "loc.fr.Name": [
+            null,
+            "Croissance Saine"
+          ]
+        },
+        "DizangLoveSe": {
+          "loc.ja.Name": [
+            "インスタントボーディ",
+            "即席菩薩"
+          ]
+        },
+        "YonglinUpgradeSe": {
+          "loc.en.Brief": [
+            "At the start of {PlayerName}'s turn, |upgrade| random cards in the hand.",
+            "At the start of {PlayerName}'s turn, |Upgrade| random cards in the hand."
+          ],
+          "loc.en.Description": [
+            "At the start of {PlayerName}'s turn, |upgrade| {Value1} random card{Value1:plural one='' other='s'} in the hand.",
+            "At the start of {PlayerName}'s turn, |Upgrade| {Value1} random card{Value1:plural one='' other='s'} in the hand."
+          ],
+          "loc.es.Brief": [
+            "Al comienzo del turno de {PlayerName}, |mejora| cartas aleatorias en la mano.",
+            "Al comienzo del turno de {PlayerName}, |Mejora| cartas aleatorias en la mano."
+          ],
+          "loc.es.Description": [
+            "Al comienzo del turno de {PlayerName}, |mejora| {Value1} carta{Value1:plural one=' aleatoria' other='s aleatorias'} en la mano.",
+            "Al comienzo del turno de {PlayerName}, |Mejora| {Value1} carta{Value1:plural one=' aleatoria' other='s aleatorias'} en la mano."
+          ]
+        },
+        "DoubleJKSe": {
+          "loc.fr.Brief": [
+            "{PlayerName} ne peut jouer qu'un certain nombre de cartes.\nLorsque {PlayerName} termine son tour, si ce tour n'est pas un tour supplémentaire, gardez le blocage et effectuez un tour supplémentaire.",
+            "Lorsque {PlayerName} termine son tour, si ce tour n'est pas un tour supplémentaire, gardez tout |bouclier| gagné et effectuez un tour supplémentaire.\nUn nombre limité de cartes peut être joué ce tour-là."
+          ],
+          "loc.fr.Description": [
+            "{PlayerName} ne peut jouer que {Limit} carte{Limit:plural one='' other='s'} par tour. ({Count} carte{Count:plural one=' restante' other='s restantes'})\nLorsque {PlayerName} termine son tour, si ce tour n'est pas un tour supplémentaire, gardez le blocage et effectuez un tour supplémentaire.",
+            "Lorsque {PlayerName} termine son tour, si ce tour n'est pas un tour supplémentaire, gardez tout |bouclier| gagné et effectuez un tour supplémentaire.\nSeule{Level:plural one='' other='s'} {Level} carte{Level:plural one=' peut être jouée' other='s peuvent être jouées'} ce tour-là."
+          ],
+          "loc.ja.Brief": [
+            "{PlayerName}は各ターンにカードを数枚しか使用できない。\n{PlayerName}が追加ターンでないターンを終了する度、ブロックを保留した状態で追加ターンを開始する。",
+            "{PlayerName}が追加ターンでないターンを終了する度、ブロックを保留した状態で追加ターンを開始する。\nそのターン中、{PlayerName}はカードをある枚数しか使用できない。"
+          ],
+          "loc.ja.Description": [
+            "{PlayerName}は各ターンにカードを{Value1}枚しか使用できない。（残り{Count}枚）\n{PlayerName}が追加ターンでないターンを終了する度、ブロックを保留した状態で追加ターンを開始する。",
+            "{PlayerName}が追加ターンでないターンを終了する度、ブロックを保留した状態で追加ターンを開始する。\nそのターン中、{PlayerName}はカードを{Value1}枚しか使用できない。"
+          ]
+        }
+      }
+    },
+    "UltimateSkill": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "SakuyaUltU": {
+          "PowerCost": [
+            100,
+            120
+          ],
+          "PowerPerLevel": [
+            100,
+            120
+          ],
+          "RepeatableType": [
+            "OncePerTurn",
+            "FreeToUse"
+          ],
+          "loc.en.Description": [
+            "End the turn. Then, take an |Extra Turn|.",
+            "When the turn ends, take an |Extra Turn|."
+          ],
+          "loc.es.Description": [
+            "Termina el turno. Luego, toma un |Turno Extra|.",
+            "Cuando termina el turno, toma un |Turno Extra|."
+          ],
+          "loc.zh-Hans.Description": [
+            "结束当前回合，进行一个额外的回合。",
+            "在当前回合结束后，进行一个额外的回合。"
+          ],
+          "loc.zh-Hant.Description": [
+            "結束當前回合，進行一個額外的回合。",
+            "在當前回合結束後，進行一個額外的回合。"
+          ]
+        }
+      }
+    },
+    "UnitName": {
+      "added": [
+        "Kosuzu"
+      ],
+      "removed": [],
+      "changed": {}
+    }
+  },
+  "files": {
+    "added": [
+      "assets/AA/AdventureImage/KosuzuBookstore.webp",
+      "assets/AA/CardImages/Character/2.Marisa/ScryAttack酒醉的蝴蝶.webp",
+      "assets/AA/CardImages/Character/3.Sakuya/BladePower酒醉的蝴蝶.webp",
+      "assets/AA/CardImages/Character/5.Koishi/JianruiSixiang.webp",
+      "assets/AA/CardImages/Character/5.Koishi/KoishiAttackG.webp",
+      "assets/AA/CardImages/Character/5.Koishi/LoveSeed.webp",
+      "assets/AA/CardImages/Character/5.Koishi/SelfControl.webp",
+      "assets/AA/CardImages/Neutral/9.MultiColor/DoubleJK.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/2.Marisa/ScryAttack酒醉的蝴蝶.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/3.Sakuya/BladePower酒醉的蝴蝶.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/5.Koishi/JianruiSixiang.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/5.Koishi/KoishiAttackG.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/5.Koishi/LoveSeed.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/5.Koishi/SelfControl.webp",
+      "assets/card-art-adjusted/AA/CardImages/Neutral/9.MultiColor/DoubleJK.webp",
+      "card/DNA Shotgun+.webp",
+      "card/DNA Shotgun.webp",
+      "card/Double Helix+.webp",
+      "card/Double Helix.webp",
+      "card/Eternal and Instantaneous+.webp",
+      "card/Eternal and Instantaneous.webp",
+      "card/Flashing Cherry Blossoms+.webp",
+      "card/Flashing Cherry Blossoms.webp",
+      "card/Vivid Flower Wreath+.webp",
+      "card/Vivid Flower Wreath.webp",
+      "dialogue/Adventure/KosuzuBookstore.yarn",
+      "loc/en/Dialogs/Adventure/KosuzuBookstore.yaml",
+      "loc/es/Dialogs/Adventure/KosuzuBookstore.yaml",
+      "loc/fr/Dialogs/Adventure/KosuzuBookstore.yaml",
+      "loc/it/Dialogs/Adventure/KosuzuBookstore.yaml",
+      "loc/ja/Dialogs/Adventure/KosuzuBookstore.yaml",
+      "loc/ko/Dialogs/Adventure/KosuzuBookstore.yaml",
+      "loc/pl/Dialogs/Adventure/KosuzuBookstore.yaml",
+      "loc/pt/Dialogs/Adventure/KosuzuBookstore.yaml",
+      "loc/ru/Dialogs/Adventure/KosuzuBookstore.yaml",
+      "loc/tr/Dialogs/Adventure/KosuzuBookstore.yaml",
+      "loc/vi/Dialogs/Adventure/KosuzuBookstore.yaml",
+      "loc/zh-Hans/Dialogs/Adventure/KosuzuBookstore.yaml",
+      "loc/zh-Hant/Dialogs/Adventure/KosuzuBookstore.yaml",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Adventures.Shared23/KosuzuBookstore.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.EnemyUnits.Lore/Kosuzu.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Adventure/FirstAidBook.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Adventure/FixBook.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Adventure/PulpFiction.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Adventure/TimeBook.cs"
+    ],
+    "changed": [
+      "assets/AA/CardImages/Character/2.Marisa/ScryAttack.webp",
+      "assets/AA/CardImages/Character/3.Sakuya/AutoKnife.webp",
+      "assets/AA/CardImages/Character/3.Sakuya/BladePower.webp",
+      "assets/AA/CardImages/Character/4.Cirno/FairyWrath.webp",
+      "assets/AA/CardImages/Character/5.Koishi/KoishiBlockG.webp",
+      "assets/AA/CardImages/Character/6.Alice/DollFactory.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/2.Marisa/ScryAttack.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/3.Sakuya/AutoKnife.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/3.Sakuya/BladePower.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/4.Cirno/FairyWrath.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/5.Koishi/KoishiBlockG.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/6.Alice/DollFactory.webp",
+      "card/Act of Unconscious+.webp",
+      "card/Act of Unconscious.webp",
+      "card/Ancestral Dreams+.webp",
+      "card/Ancestral Dreams.webp",
+      "card/Bewitched Silver Knife+.webp",
+      "card/Bewitched Silver Knife.webp",
+      "card/Claustrophobia+.webp",
+      "card/Claustrophobia.webp",
+      "card/Dazzling Dash+.webp",
+      "card/Dazzling Dash.webp",
+      "card/Double ESPer of the Century+.webp",
+      "card/Double ESPer of the Century.webp",
+      "card/Fond Memories+.webp",
+      "card/Fond Memories.webp",
+      "card/Look at That+.webp",
+      "card/Look at That.webp",
+      "card/Look at This+.webp",
+      "card/Look at This.webp",
+      "card/Love Impulse+.webp",
+      "card/Love Impulse.webp",
+      "card/Luminous Mushroom+.webp",
+      "card/Luminous Mushroom.webp",
+      "card/Mana Freeze.webp",
+      "card/Navigation Star+.webp",
+      "card/Navigation Star.webp",
+      "card/Rorschach in Danmaku+.webp",
+      "card/Rorschach in Danmaku.webp",
+      "card/Seedlings of Love+.webp",
+      "card/Seedlings of Love.webp",
+      "card/Self-Control+.webp",
+      "card/Self-Control.webp",
+      "card/Shikigami Protection+.webp",
+      "card/Shikigami Protection.webp",
+      "card/Wrath of Nature+.webp",
+      "card/Wrath of Nature.webp",
+      "card/index.json",
+      "config/AdventureConfig.json",
+      "config/CardConfig.json",
+      "config/EnemyUnitConfig.json",
+      "config/ExhibitConfig.json",
+      "config/PuzzleConfig.json",
+      "config/UltimateSkillConfig.json",
+      "dialogue/Adventure/Debut.yarn",
+      "dialogue/Adventure/HecatiaTshirt.yarn",
+      "dialogue/Adventure/KeineSales.yarn",
+      "dialogue/Adventure/KogasaSpook.yarn",
+      "dialogue/Adventure/MikeInvest.yarn",
+      "dialogue/Adventure/MikoDonation.yarn",
+      "dialogue/Adventure/MystiaBbq.yarn",
+      "dialogue/Adventure/NazrinDetect.yarn",
+      "dialogue/Adventure/SumirekoGathering.yarn",
+      "dialogue/Adventure/Supply.yarn",
+      "dialogue/Adventure/TewiThreat.yarn",
+      "dialogue/Adventure/WatatsukiPurify.yarn",
+      "dialogue/Adventure/YorigamiSisters.yarn",
+      "dialogue/Adventure/YoumuDelivery.yarn",
+      "loc/en/Adventure.yaml",
+      "loc/en/Card.yaml",
+      "loc/en/Common.yaml",
+      "loc/en/Dialogs/Adventure/Debut.yaml",
+      "loc/en/Dialogs/Adventure/HecatiaTshirt.yaml",
+      "loc/en/Dialogs/Adventure/KogasaSpook.yaml",
+      "loc/en/Dialogs/Adventure/SumirekoGathering.yaml",
+      "loc/en/Dialogs/Adventure/WatatsukiPurify.yaml",
+      "loc/en/Dialogs/Adventure/YoumuDelivery.yaml",
+      "loc/en/EnemyUnit.yaml",
+      "loc/en/Exhibit.yaml",
+      "loc/en/Puzzle.yaml",
+      "loc/en/StatusEffect.yaml",
+      "loc/en/UltimateSkill.yaml",
+      "loc/en/UnitName.yaml",
+      "loc/es/Adventure.yaml",
+      "loc/es/Card.yaml",
+      "loc/es/Common.yaml",
+      "loc/es/Dialogs/Adventure/Debut.yaml",
+      "loc/es/Dialogs/Adventure/HecatiaTshirt.yaml",
+      "loc/es/Dialogs/Adventure/KogasaSpook.yaml",
+      "loc/es/Dialogs/Adventure/SumirekoGathering.yaml",
+      "loc/es/Dialogs/Adventure/YoumuDelivery.yaml",
+      "loc/es/EnemyUnit.yaml",
+      "loc/es/Exhibit.yaml",
+      "loc/es/Intention.yaml",
+      "loc/es/Keyword.yaml",
+      "loc/es/Puzzle.yaml",
+      "loc/es/StatusEffect.yaml",
+      "loc/es/UltimateSkill.yaml",
+      "loc/es/UnitName.yaml",
+      "loc/fr/Adventure.yaml",
+      "loc/fr/Card.yaml",
+      "loc/fr/Common.yaml",
+      "loc/fr/Dialogs/Adventure/KaguyaVersusMokou.yaml",
+      "loc/fr/Dialogs/Adventure/MikoDonation.yaml",
+      "loc/fr/Dialogs/Adventure/ShinmyoumaruForge.yaml",
+      "loc/fr/Dialogs/Adventure/WatatsukiPurify.yaml",
+      "loc/fr/EnemyUnit.yaml",
+      "loc/fr/Exhibit.yaml",
+      "loc/fr/Puzzle.yaml",
+      "loc/fr/StatusEffect.yaml",
+      "loc/fr/UnitName.yaml",
+      "loc/it/Puzzle.yaml",
+      "loc/ja/Adventure.yaml",
+      "loc/ja/Card.yaml",
+      "loc/ja/Common.yaml",
+      "loc/ja/EnemyUnit.yaml",
+      "loc/ja/Exhibit.yaml",
+      "loc/ja/Puzzle.yaml",
+      "loc/ja/StatusEffect.yaml",
+      "loc/ja/UnitName.yaml",
+      "loc/ko/Card.yaml",
+      "loc/ko/Puzzle.yaml",
+      "loc/ko/StatusEffect.yaml",
+      "loc/pl/Puzzle.yaml",
+      "loc/pt/Card.yaml",
+      "loc/pt/Puzzle.yaml",
+      "loc/ru/Card.yaml",
+      "loc/zh-Hans/Adventure.yaml",
+      "loc/zh-Hans/Card.yaml",
+      "loc/zh-Hans/Common.yaml",
+      "loc/zh-Hans/Dialogs/Adventure/Supply.yaml",
+      "loc/zh-Hans/EnemyUnit.yaml",
+      "loc/zh-Hans/Exhibit.yaml",
+      "loc/zh-Hans/Puzzle.yaml",
+      "loc/zh-Hans/UltimateSkill.yaml",
+      "loc/zh-Hans/UnitName.yaml",
+      "loc/zh-Hant/Adventure.yaml",
+      "loc/zh-Hant/Card.yaml",
+      "loc/zh-Hant/Common.yaml",
+      "loc/zh-Hant/EnemyUnit.yaml",
+      "loc/zh-Hant/Exhibit.yaml",
+      "loc/zh-Hant/Puzzle.yaml",
+      "loc/zh-Hant/UltimateSkill.yaml",
+      "loc/zh-Hant/UnitName.yaml",
+      "src/LBoL.Core/LBoL.Core.Cards/Card.cs",
+      "src/LBoL.Core/LBoL.Core.Units/Unit.cs",
+      "src/LBoL.Core/LBoL.Core/GameRunController.cs",
+      "src/LBoL.Core/LBoL.Core/PuzzleFlag.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Character.Cirno/FrostGarden.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Character.Cirno/FruitShake.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Character.Cirno/HualiIce.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Character.Koishi/MrBulb.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Neutral.TwoColor/SanaeMiracle.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Koishi/Chaowo.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.UltimateSkills/SakuyaUltU.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/PlayBoard.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Widgets/EntityTooltipWidget.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Widgets/StartSetupWidget.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.Units/GameDirector.cs"
+    ],
+    "removed": [
+      "card/Cherry Blossom Flashing+.webp",
+      "card/Cherry Blossom Flashing.webp",
+      "card/DNA Rain+.webp",
+      "card/DNA Rain.webp",
+      "card/Eternity and Instantaneous+.webp",
+      "card/Eternity and Instantaneous.webp",
+      "card/Roses' Blossom+.webp",
+      "card/Roses' Blossom.webp",
+      "card/Vivd Flower Wreath+.webp",
+      "card/Vivd Flower Wreath.webp"
+    ],
+    "renamed": []
+  }
+}

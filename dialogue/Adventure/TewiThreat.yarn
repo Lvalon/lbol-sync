@@ -25,6 +25,7 @@ title: Main
     <<optionCard 3 Misfortune>>
     -> [Give All] Lose {$moneyLoseAll} <sprite="Point" name="Gold">, get |Lucky Rabbit's Foot|. #line:05a79f6
         <<loseMoney {$moneyLoseAll}>>
+        <<uiSound Bought>>
         <<lPlayerName>>
         "Sounds reasonable enough." #line:0ef480f
         <<lEnemyName Tewi>>
@@ -33,6 +34,7 @@ title: Main
             <<gainCards RabbitFoot>>
     -> [Give Some] Lose {$moneyLosePart} <sprite="Point" name="Gold">. #line:083edbe
         <<loseMoney {$moneyLosePart}>>
+        <<uiSound Bought>>
         <<lPlayerName>>
         "Fair enough, let's split it." #line:0e5f78f
         <<lPlayerName>>

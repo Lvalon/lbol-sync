@@ -281,7 +281,7 @@ MarisaAttackB:
   FlavorText: '"¡Si esquivas, el tipo de detrás será golpeado!" (Nah, no lo hace.)'
 KoishiAttackG:
   Description: Inflige {Damage} de daño.
-  Name: Florecimiento de Rosas
+  Name: Espiral Doble
 ToolBlock:
   Name: Escudo Balístico
   Description: "Obtén {Block} de |Bloqueo|.\n|Limitado【{DeckCounter}】|"
@@ -441,11 +441,11 @@ SakuyaUsage:
   FlavorText: Solo detén el tiempo y luego tira lo demás por las escaleras.
   Name: Uso Incorrecto de Sakuya
   Description: "Roba {Value1:plural one='% carta' other='% cartas'}.\n|Cuando se juega\
-    \ por {Value2:ordinal one='%ºra' other='%ºda'} vez|: Retira {SelfName} del combate.\
+    \ por {Value2:ordinal one='%ª' other='%ª'} vez|: Retira {SelfName} del combate.\
     \ Agrega |Uso Correcto de Sakuya| a la parte superior de la pila de robo."
   ExtraDescription1: "Roba {Value1:plural one='% carta' other='% cartas'}.\n|Cuando\
-    \ se juega por {Value2:ordinal one='%ºra' other='%ºda'} vez|: Retira {SelfName}\
-    \ del combate. Finaliza el turno. Agrega |Uso Correcto de Sakuya| a la parte superior\
+    \ se juega por {Value2:ordinal one='%ª' other='%ª'} vez|: Retira {SelfName} del\
+    \ combate. Finaliza el turno. Agrega |Uso Correcto de Sakuya| a la parte superior\
     \ de la pila de robo.\n(Se ha jugado {PlayCount:plural one='% vez' other='% veces'})."
 CoolBreeze:
   Description: "Obtén {Block} de |Bloqueo|.\nSi algún enemigo tiene |Frío|, |Mejora|\
@@ -810,7 +810,7 @@ DropBook:
   Name: Rebelión Ortodoxa
   Description: "Obtén {Block} de |Bloqueo|.\nAgrega |{Value1:plural one='% Astrología'\
     \ other='% Astrologías'}| a la mano."
-  FlavorText: "\"- No me interesa la magia tradicional,\n- ¡por favor no vuelvas!\""
+  FlavorText: "\"¡No me interesa la magia tradicional, por favor no vuelvas!\""
 SatelliteIllusion:
   Description: "Inflige {Damage} de daño.\nAgrega |{Value1:plural one='% Astrología'\
     \ other='% Astrologías'}| a la mano."
@@ -872,7 +872,7 @@ HuojianSaoba:
     \ other='s'}|."
 ShinningPotion:
   Description: "Obtén {Block} de |Bloqueo|.\nAgrega una |Poción Inestable| a la pila\
-    \ de robo.\n|Sobrecarga {Value2}|: Agrega 2 en su lugar."
+    \ de robo.\n|Sobrecarga {Value2}|: Agrega {Value1} en su lugar."
   Name: Hongo Luminoso
 Yinhe:
   Name: Vía Láctea
@@ -1536,7 +1536,7 @@ DoremyDuplicate:
   Description: "Elige una carta en la mano. Agrega {Value1} {Value1:plural one='|Copia|'\
     \ other='|Copias|'} a la mano."
   DetailText: No puede elegir |Copias| para este efecto.
-  FlavorText: Cuando Doremy tenga sed, entrará en el Mundo de los Sueños para seleccionar
+  FlavorText: Cuando Doremy tiene sed, entrará en el Mundo de los Sueños para seleccionar
     especialmente a aquellas personas a las que les gusta beber mucha agua antes de
     dormir.
 MystiaSing:
@@ -2034,7 +2034,7 @@ ModuoluoFire:
 SakuraBlade:
   Description: "Inflige {Damage} de daño {Value1} {Value1:plural one='vez' other='veces'}.\n\
     Aplica {Value1} de |Marcado|.\nGana {Value1} de |Evasión|."
-  Name: Flor de Cerezo Centelleante
+  Name: Flores de Cerezo Centelleante
 ShanyuCard:
   Name: Orbe de Montaña y Lluvia
   Description: "Obtén {Block} de |Bloqueo|.\nObtén {Shield} de |Barrera|."
@@ -2585,7 +2585,7 @@ HuiyeTime:
     \ {Value1:plural one='Tiene' other='Tienen'} |Retener| en este turno.\nTermina\
     \ el turno de {PlayerName}. Luego, toma un turno extra. Solo se pueden jugar hasta\
     \ {Value1} carta{Value1:plural one='' other='s'} durante ese turno."
-  Name: Eternidad e Instantáneo
+  Name: Eterno e Instantáneo
 HatateShot:
   Description: "Obtén {Block} de |Bloqueo|.\nPor cada maná no gastado, aumenta el\
     \ |Bloqueo| de {SelfName} por {Value1}. (|Bloqueo| Total {Special})"
@@ -2642,7 +2642,7 @@ Danxiangsi:
 XinzuoTest:
   Name: Prueba del Zodíaco
   Description: "Agrega {Value1} |Astrología{Value1:plural one='' other='s'}| a la\
-    \ mano.\n|Instinto|: Aplica {Value2} |Lluvia de Estrellas| a cada enemigo."
+    \ mano.\n|Instinto|: Aplica {Value2} de |Lluvia de Estrellas| a cada enemigo."
 FlowerGone:
   Name: Recuerdos Marchitos
   Description: "Obtén {Block} de |Bloqueo|.\n|En Super-Ego|: Gana {Value1} de |Espíritu|\
@@ -2651,9 +2651,8 @@ FlowerGone:
     \ de Espíritu y se Exilia {SelfName}.|"
 CloseMemory:
   Name: Recuerdos Olvidados
-  Description: "Roba {Value1} carta{Value1:plural one='' other='s'}\nPor cada carta\
-    \ en la mano, gana <sprite=\"ManaSprite\" name=\"B\">.\nCada carta en la mano\
-    \ cuesta temporalmente <sprite=\"ManaSprite\" name=\"1\"> más."
+  Description: "Roba {Value1} carta{Value1:plural one='' other='s'}\nLas cartas robadas\
+    \ de esta manera ganan |Eco|."
 QinchunPanni:
   Name: Rebeldía de Adolescencia
   Description: "|No estando en Id|: Inflige {Damage} de daño al enemigo con menos\
@@ -2728,24 +2727,24 @@ YukariFriend:
     Definitiva|.'
 NightMana1:
   Description: "Si hay una {SelfName} en la mano, todas las cartas cuestan {Mana}\
-    \ maná más para jugar.\nCada vez que se juega {FreezeTimes} carta, se |Exilia|\
-    \ una {SelfName}."
+    \ maná más para jugar.\nCada vez que se juega {FreezeTimes} carta{FreezeTimes:plural\
+    \ one='' other='s'}, se |Exilia| la {SelfName}."
   Name: 'Noche Larga: 11PM'
 NightMana2:
   Name: 'Noche Larga: 1AM'
   Description: "Si hay una {SelfName} en la mano, todas las cartas cuestan {Mana}\
-    \ maná más para jugar.\nCada vez que se juega {FreezeTimes} carta, se |Exilia|\
-    \ una {SelfName}."
+    \ maná más para jugar.\nCada vez que se juega {FreezeTimes} carta{FreezeTimes:plural\
+    \ one='' other='s'}, se |Exilia| la {SelfName}."
 NightMana3:
   Name: 'Noche Larga: 3AM'
   Description: "Si hay una {SelfName} en la mano, todas las cartas cuestan {Mana}\
-    \ maná más para jugar.\nCada vez que se juega {FreezeTimes} carta, se |Exilia|\
-    \ una {SelfName}."
+    \ maná más para jugar.\nCada vez que se juega {FreezeTimes} carta{FreezeTimes:plural\
+    \ one='' other='s'}, se |Exilia| la {SelfName}."
 NightMana4:
   Name: 'Noche Larga: 5AM'
   Description: "Si hay una {SelfName} en la mano, todas las cartas cuestan {Mana}\
-    \ maná más para jugar.\nCada vez que se juega {FreezeTimes} carta, se |Exilia|\
-    \ una {SelfName}."
+    \ maná más para jugar.\nCada vez que se juega {FreezeTimes} carta{FreezeTimes:plural\
+    \ one='' other='s'}, se |Exilia| la {SelfName}."
 WuyishiDNA:
   Description: "Entra en |Epifanía|. Termina el turno. Luego, toma un turno extra.\n\
     Al final del turno de {PlayerName}, si {PlayerName} no está en |Epifanía|, pierde\
@@ -2786,8 +2785,8 @@ BuruDiankuang:
     \ one='' other='s'} de ataque."
 XinliZhenliao:
   Name: Diagnosis Mental
-  Description: "Elige una |Prescripción| para agregarla a la mano.\n- Entra en |Id|.\n\
-    - Entra en |Super-Ego|.\n- Entra en |Epifanía|."
+  Description: "Elige una |Prescripción| para agregarla a la mano.\n- Entra en el\
+    \ estado |Id|.\n- Entra en el estado |Super-Ego|.\n- Entra en el estado |Epifanía|."
 XinliBenwo:
   Name: Prescripción -Id-
   Description: Entra en el estado |Id|.
@@ -2802,7 +2801,7 @@ DNARain:
     \ o Epifanía|: Aumenta el daño de {SelfName} en {Value1}."
   Name: Defecto del ADN
 MeihaoHuiyi:
-  Name: Buenos Recuerdos
+  Name: Cálidos Recuerdos
   Description: '|Cuando se juega una carta adyacente|: Obtén {Block} de |Bloqueo|
     y |Mejora| una carta aleatoria.'
 ZhuozhuangChengzhang:
@@ -2813,15 +2812,15 @@ ZhuozhuangChengzhang:
     \ agrega {Value1} |Vitalidad{Value1:plural one='' other='es'}| a la mano."
 LianaiChongdong:
   Name: Impulsos de Amor
-  ExtraDescription1: "|d:No estando en Id: Aumenta la siguiente carta Básica su valor\
-    \ numérico por {Value1}.|\n|Estando en Id|: Aumenta cada carta |Básica| su valor\
-    \ numérico por {Value2}."
-  Description: "|No estando en Id|: Aumenta la siguiente carta |Básica| su valor numérico\
-    \ por {Value1}.\n|Estando en Id|: Aumenta cada carta |Básica| su valor numérico\
-    \ por {Value2}."
-  ExtraDescription2: "|No estando en Id|: Aumenta la siguiente carta |Básica| su valor\
-    \ numérico por {Value1}.\n|d:Estando en Id: Aumenta cada carta Básica su valor\
-    \ numérico por {Value2}.|"
+  ExtraDescription1: "|d:No estando en Super-Ego: Aumenta la siguiente carta Básica\
+    \ su valor numérico por {Value1}.|\n|Estando en Super-Ego|: Aumenta cada carta\
+    \ |Básica| su valor numérico por {Value2}."
+  Description: "|No estando en Super-Ego|: Aumenta la siguiente carta |Básica| su\
+    \ valor numérico por {Value1}.\n|Estando en Super-Ego|: Aumenta cada carta |Básica|\
+    \ su valor numérico por {Value2}."
+  ExtraDescription2: "|No estando en Super-Ego|: Aumenta la siguiente carta |Básica|\
+    \ su valor numérico por {Value1}.\n|d:Estando en Super-Ego: Aumenta cada carta\
+    \ Básica su valor numérico por {Value2}.|"
 TaoqiQiangwei:
   Name: Rebelión de Rosas
   Description: "Obtén {Block} de |Bloqueo| y roba {Value1} carta{Value1:plural one=''\
@@ -2829,8 +2828,8 @@ TaoqiQiangwei:
     \ en {Mana} hasta el final del combate."
 LoveSeed:
   Name: Semilleros de Amor
-  Description: "Cura {Value1} de vida y {TotalMana}.\n|Cuando se juega una carta adyacente|:\
-    \ Aumenta el maná de {SelfName} en {Mana}."
+  Description: "Cura {Value1} de vida y gana {TotalMana}.\n|Cuando se juega una carta\
+    \ adyacente|: Aumenta el maná de {SelfName} en {Mana}."
 JianruiSixiang:
   Name: Rorschach en Danmaku
   Description: "Gana {Value1} de |Reflejo|.\n|Al entrar en un Estado Mental|: Devuelve\
@@ -2857,10 +2856,10 @@ SelfControl:
     \ está en |Id|, obtén {Value1} de |Barrera|.\nEntra en |Id|."
 Chaofanyin:
   Name: Hiperactiva
-  Description: Cuando una carta con |Instinto| se juega y no activa su efecto |Instinto|,
-    agrega {Value1} |Copia{Value1:plural one='' other='s'}| de él en la parte superior
-    de la pila de robo que |Cuesta{Value1:plural one='' other='n'} temporalmente|
-    {Mana} y tiene{Value1:plural one='' other='n'} |Exilio|.
+  Description: Cuando una carta que no es |Copia| con |Instinto| se juega y no activa
+    su efecto de |Instinto|, agrega {Value1} |Copia{Value1:plural one='' other='s'}|
+    de ello{Value1:plural one='' other='s'} en la mano que |Cuesta{Value1:plural one=''
+    other='n'} temporalmente| {Mana} y tiene{Value1:plural one='' other='n'} |Exilio|.
 Kongxiangshang:
   Name: Autorretención Ideal
   Description: Cuando una carta de |Defensa Básica| se juega, entra en |Super-Ego|.
@@ -2868,7 +2867,7 @@ ZuxianTuomeng:
   Name: Sueño Ancestral
   Description: "|Cuando se roba|: |Exilia| la carta más a la izquierda en la mano.\
     \ Agrega {Value1} |Copia{Value1:plural one='' other='s'}| de ello que |cuesta{Value1:plural\
-    \ one='n' other=''} temporalmente}| {Mana} y tiene{Value1:plural one='' other='n'}\
+    \ one='' other='n'} temporalmente| {Mana} y tiene{Value1:plural one='' other='n'}\
     \ |Exilio|."
 ChaoyueZiwo:
   Name: Trascendencia
@@ -2878,5 +2877,5 @@ ChaoyueZiwo:
     \ gana {Value1} de |Poder| y |Espíritu|.\nEntra en |Super-Ego|."
 Beiyanwu:
   Name: Filosofía del Despreciado
-  Description: "|Exilia| las cartas adyacentes de {SelfName}. Para cada carta |Exiliada|\
+  Description: "|Exilia| las cartas adyacentes de {SelfName}. Por cada carta |Exiliada|\
     \ de esta manera, gana {Mana} y roba {Value1} carta{Value1:plural one='' other='s'}."

@@ -8,9 +8,9 @@ namespace LBoL.EntityLib.Cards.Character.Cirno;
 [UsedImplicitly]
 public sealed class FruitShake : Card
 {
-	public override bool Triggered => FreeCost;
+	public override bool Triggered => IsForceCost;
 
-	public override bool FreeCost => Battle?.PlayerSummonAFriendThisTurn ?? false;
+	public override bool IsForceCost => Battle?.PlayerSummonAFriendThisTurn ?? false;
 
 	protected override void OnEnterBattle(BattleController battle)
 	{
