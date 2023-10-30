@@ -18,15 +18,15 @@ public sealed class KoishiMove : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		List<int> list = new int[3] { 0, 1, 2 }.ToList();
-		if (Battle.Player.HasStatusEffect<Benwo>())
+		if (Battle.Player.HasStatusEffect<MindPassion>())
 		{
 			list.Remove(0);
 		}
-		if (Battle.Player.HasStatusEffect<Chaowo>())
+		if (Battle.Player.HasStatusEffect<MindPeace>())
 		{
 			list.Remove(1);
 		}
-		if (Battle.Player.HasStatusEffect<Dunwu>())
+		if (Battle.Player.HasStatusEffect<MindEnlight>())
 		{
 			list.Remove(2);
 		}
@@ -50,13 +50,13 @@ public sealed class KoishiMove : Card
 			switch (defenseCard.MindType)
 			{
 			case 0:
-				yield return BuffAction<Benwo>();
+				yield return BuffAction<MindPassion>();
 				break;
 			case 1:
-				yield return BuffAction<Chaowo>();
+				yield return BuffAction<MindPeace>();
 				break;
 			case 2:
-				yield return BuffAction<Dunwu>();
+				yield return BuffAction<MindEnlight>();
 				break;
 			}
 		}
@@ -66,13 +66,13 @@ public sealed class KoishiMove : Card
 			switch (attackCard.MindType)
 			{
 			case 0:
-				yield return BuffAction<Benwo>();
+				yield return BuffAction<MindPassion>();
 				break;
 			case 1:
-				yield return BuffAction<Chaowo>();
+				yield return BuffAction<MindPeace>();
 				break;
 			case 2:
-				yield return BuffAction<Dunwu>();
+				yield return BuffAction<MindEnlight>();
 				break;
 			}
 		}

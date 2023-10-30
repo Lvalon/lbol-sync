@@ -19,7 +19,7 @@ public sealed class SelfControlSe : StatusEffect
 
 	private IEnumerable<BattleAction> OnOwnerDamageDealt(DamageEventArgs args)
 	{
-		if (Owner.HasStatusEffect<Benwo>() && args.DamageInfo.DamageType == DamageType.Attack)
+		if (Owner.HasStatusEffect<MindPassion>() && args.DamageInfo.DamageType == DamageType.Attack)
 		{
 			yield return new CastBlockShieldAction(Owner, Owner, 0, Level, BlockShieldType.Direct, cast: false);
 		}

@@ -19,7 +19,7 @@ public sealed class NextTurnBenwo : StatusEffect
 		if (!Battle.BattleShouldEnd)
 		{
 			NotifyActivating();
-			yield return new ApplyStatusEffectAction<Benwo>(Battle.Player);
+			yield return new ApplyStatusEffectAction<MindPassion>(Battle.Player);
 			yield return new RemoveStatusEffectAction(this);
 		}
 	}

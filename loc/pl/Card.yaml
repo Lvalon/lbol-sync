@@ -86,6 +86,7 @@ Jinfuzhen:
 JingshenYishi:
   Name: Oczyszczający Rytuał
   Description: "Zyskaj {Block} |Bloku|.\n|Wygnaj| kartę z ręki."
+  FlavorText: Kapłanka nieskalana wonią grosza nie potrzebuje tego rytuału.
 YinyangBaoyu:
   Name: Kula Dualizmu
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\n\
@@ -100,6 +101,7 @@ OverJingjie:
   Name: Ponad Rzeczywistość
   Description: Wybierz jedną z {Value1} losowych kart aby dodać do ręki. Ona |tymczasowo
     kosztuje| {Mana}.
+  FlavorText: Oby nie było tu żadnych Punktów Wyrwy Wymiaru ani Gwiazd Nawigacyjnych.
 SmallPanding:
   Name: Mały Hitbox
   Description: "Zyskaj {Value1:plural one='% |Unik|' few='% |Uniki|' many='% |Uników|'}.\n\
@@ -115,6 +117,7 @@ FengyinYaomo:
   Name: Krąg Zgładzający Smoki
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\n\
     Nałóż {Value1} |Osłabienia| i |Wrażliwości|."
+  FlavorText: 'Cel: Yachie Kicchou, Kraków, Walia…'
 ReimuWeiyan:
   Name: Prawdziwa Majestatyczność
   Description: Nałóż {Value1} |Osłabienia| na wszystkich wrogów.
@@ -761,8 +764,8 @@ SakuyaGraze:
 SakuyaClock:
   Name: Specjalny Zegarek Sakuyi
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\n\
-    Gdy wróg zostanie pokonany {SelfName:i}, |Wygnaj| ją i zakończ turę. Wtem, zacznij\
-    \ dodatkową turę."
+    Gdy wróg zostanie pokonany za pomocą |e:Specjalnego Zegarka Sakuyi|, |Wygnaj|\
+    \ tę kartę i zakończ turę. Wtem, zacznij dodatkową turę."
 DangerousMagician:
   Name: Niebezpieczna Iluzjonistka
   Description: "Gdy |Sztylet do Rzucania| zostanie użyty, zyskaj {Value1:plural one='%\
@@ -1293,8 +1296,9 @@ YukariBox:
   Name: Podarowane "Prezenty"
 YijiuAttack:
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\n\
-    Gdy wróg zostanie pokonany za pomocą {SelfName:g}, |Wygnaj| ją i zyskaj |Nieskazitelny\
-    \ Jedwab| na {Value1:plural one='% turę' few='% tury' many='% tur'}."
+    Gdy wróg zostanie pokonany za pomocą |e:Błyskawicy Smoczego Boga|, |Wygnaj| tę\
+    \ kartę i zyskaj |Nieskazitelny Jedwab| na {Value1:plural one='% turę' few='%\
+    \ tury' many='% tur'}."
   Name: Błyskawica Smoczego Boga
 FourFlan:
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}\
@@ -1750,6 +1754,7 @@ ReimuFestival:
   Name: Taniec Świętej Sakury
   Description: "Zyskaj {Value1} |Tymczasowej Mocy|.\nNa początku tury {PlayerName:g}\
     \ zyskaj {Value1} |Tymczasowej Mocy|."
+  FlavorText: Najnowsza atrakcja w Świątyni Hakurei jest zaskakująco popularna.
 ReimuDrink:
   UpgradedDescription: "Ulecz {Value1:plural one='% punkt' few='% punkty' many='%\
     \ punktów'} życia.\nZyskaj {Value1} |Tymczasowej Mocy|.\nDodaj {Value2:plural\
@@ -1980,6 +1985,7 @@ GatherFairy:
   UpgradedDescription: "Wielkość ręki wzrasta do {MaxHand}.\nDobierz {Value1:plural\
     \ one='% kartę' few='% karty' many='% kart'}.\nWszyscy |Wspólnicy| w dłoni zyskują\
     \ {Value2} |Wspólności|."
+  FlavorText: To wy jesteście moimi skrzydłami!
 WhiteWorld:
   Name: Czysto Biały Świat
   Description: "Na początku tury {PlayerName:g} nałóż |Chłód| na wszystkich wrogów."
@@ -2481,8 +2487,10 @@ MoonTipsDefense:
 ChooseFriend:
   Name: Spotkanie nad Mglistym Jeziorem
   Description: "Wybierz do {Value2} z {Value1} losowych kart |Wspólników| aby dodać\
-    \ do ręki. Mana dowolnego koloru może zostać użyta, aby za nie zapłacić.\nTe |e:alternatywne\
-    \ karty| ignorują ograniczenia całkowitego kosztu, koloru man oraz postaci."
+    \ do ręki. Mana dowolnego koloru może zostać użyta, aby za nie zapłacić."
+  FlavorText: Jeśli czujesz to co ja, złap mnie za rękę.
+  DetailText: Te |e:alternatywne karty| ignorują ograniczenia całkowitego kosztu,
+    koloru man oraz postaci, a także mają całkowity koszt równy 4 lub mniej.
 OtherBlock:
   Name: Prowokacja
   Description: "Zyskaj {Block} |Bloku|.\nDobierz {Value1:plural one='% kartę' few='%\

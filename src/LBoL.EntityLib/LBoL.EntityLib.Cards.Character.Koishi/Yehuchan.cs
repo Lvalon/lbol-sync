@@ -18,7 +18,7 @@ public sealed class Yehuchan : Card
 		yield return BuffAction<LockedOn>(Value2);
 		if (PlayInTriggered)
 		{
-			yield return BuffAction<Dunwu>();
+			yield return BuffAction<MindEnlight>();
 		}
 	}
 }

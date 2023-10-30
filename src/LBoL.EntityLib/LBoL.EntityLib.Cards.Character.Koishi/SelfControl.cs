@@ -16,7 +16,7 @@ public sealed class SelfControl : Card
 		yield return BuffAction<SelfControlSe>(Value1);
 		if (IsUpgraded)
 		{
-			yield return BuffAction<Benwo>();
+			yield return BuffAction<MindPassion>();
 		}
 	}
 }

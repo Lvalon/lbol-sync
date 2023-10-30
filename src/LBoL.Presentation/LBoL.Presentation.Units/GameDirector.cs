@@ -951,7 +951,6 @@ public class GameDirector : Singleton<GameDirector>
 				num2 += item4.DamageInfo.Amount.RoundToInt(MidpointRounding.AwayFromZero);
 			}
 		}
-		Debug.Log(num2);
 		if (num2 >= 300)
 		{
 			GameMaster.UnlockAchievement(AchievementKey.Starlight);

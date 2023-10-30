@@ -10,17 +10,38 @@ namespace LBoL.EntityLib.Exhibits.Shining;
 [UsedImplicitly]
 public sealed class KoishiB : ShiningExhibit
 {
+	public override string OverrideIconName
+	{
+		get
+		{
+			if (Counter != 0)
+			{
+				return Id + "Inactive";
+			}
+			return Id;
+		}
+	}
+
+	public override bool ShowCounter => false;
+
 	protected override void OnEnterBattle()
 	{
+		HandleBattleEvent(Battle.BattleStarted, OnBattleStarted);
 		ReactBattleEvent(Battle.Player.StatusEffectAdded, OnSeAdded);
 	}
 
 	private IEnumerable<BattleAction> OnSeAdded(StatusEffectApplyEventArgs args)
 	{
-		if (!Battle.BattleShouldEnd && args.Effect is Benwo)
+		if (Counter == 0 && !Battle.BattleShouldEnd && args.Effect is MindPassion)
 		{
 			NotifyActivating();
-			yield return new CastBlockShieldAction(Battle.Player, 0, Value1);
+			Counter = 1;
+			yield return new ApplyStatusEffectAction<Love>(Battle.Player, Value1);
 		}
+	}
+
+	private void OnBattleStarted(GameEventArgs args)
+	{
+		Counter = 0;
 	}
 }

@@ -11,7 +11,7 @@ public sealed class HuiguiLizhiSe : StatusEffect
 	{
 		HandleOwnerEvent(unit.TurnEnded, (UnitEventArgs _) =>
 		{
-			React(new ApplyStatusEffectAction<Chaowo>(Owner));
+			React(new ApplyStatusEffectAction<MindPeace>(Owner));
 		});
 	}
 }

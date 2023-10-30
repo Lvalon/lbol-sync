@@ -19,7 +19,7 @@ public sealed class NextTurnChaowo : StatusEffect
 		if (!Battle.BattleShouldEnd)
 		{
 			NotifyActivating();
-			yield return new ApplyStatusEffectAction<Chaowo>(Battle.Player);
+			yield return new ApplyStatusEffectAction<MindPeace>(Battle.Player);
 			yield return new RemoveStatusEffectAction(this);
 		}
 	}

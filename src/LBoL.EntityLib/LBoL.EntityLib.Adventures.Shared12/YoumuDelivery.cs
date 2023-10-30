@@ -1,5 +1,7 @@
 using System;
+using System.Linq;
 using JetBrains.Annotations;
+using LBoL.Base;
 using LBoL.ConfigData;
 using LBoL.Core;
 using LBoL.Core.Adventures;
@@ -16,7 +18,7 @@ public sealed class YoumuDelivery : Adventure
 	{
 		public float WeightFor(Type type, GameRunController gameRun)
 		{
-			if (gameRun.BaseDeck.Count > 0)
+			if (gameRun.BaseDeckWithOutUnremovable.Count((Card c) => c.CardType != CardType.Misfortune && c.CardType != CardType.Status) > 0)
 			{
 				return 1f;
 			}

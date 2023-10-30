@@ -14,6 +14,6 @@ public sealed class BenwoTouying : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return BuffAction<BenwoTouyingSe>(Value1);
-		yield return BuffAction<Benwo>();
+		yield return BuffAction<MindPassion>();
 	}
 }

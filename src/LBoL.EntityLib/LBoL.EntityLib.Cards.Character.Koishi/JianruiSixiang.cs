@@ -20,7 +20,7 @@ public sealed class JianruiSixiang : Card
 
 	private IEnumerable<BattleAction> OnStatusEffectAdded(StatusEffectApplyEventArgs args)
 	{
-		if ((args.Effect is Benwo || args.Effect is Chaowo || args.Effect is Dunwu) && Zone == CardZone.Discard)
+		if ((args.Effect is MindPassion || args.Effect is MindPeace || args.Effect is MindEnlight) && Zone == CardZone.Discard)
 		{
 			yield return new MoveCardAction(this, CardZone.Hand);
 		}

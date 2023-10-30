@@ -16,7 +16,7 @@ public sealed class BuruDiankuang : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return new GainManaAction(Mana);
-		yield return BuffAction<Benwo>();
+		yield return BuffAction<MindPassion>();
 		if (!IsUpgraded)
 		{
 			yield break;

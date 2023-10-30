@@ -51,15 +51,15 @@ public sealed class MrBulb : Card
 
 	private void OnStatusEffectAdded(StatusEffectApplyEventArgs args)
 	{
-		if (args.Effect is Benwo)
+		if (args.Effect is MindPassion)
 		{
 			_hasbenwo = true;
 		}
-		if (args.Effect is Chaowo)
+		if (args.Effect is MindPeace)
 		{
 			_haschaowo = true;
 		}
-		if (args.Effect is Dunwu)
+		if (args.Effect is MindEnlight)
 		{
 			_hasdunwu = true;
 		}

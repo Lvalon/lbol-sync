@@ -276,6 +276,18 @@ public abstract class Unit : GameEntity
 		return (T)_statusEffects.FirstOrDefault((StatusEffect effect) => effect.GetType() == typeof(T));
 	}
 
+	public bool TryGetStatusEffect(Type type, out StatusEffect statusEffect)
+	{
+		statusEffect = _statusEffects.FirstOrDefault((StatusEffect effect) => effect.GetType() == type);
+		return statusEffect != null;
+	}
+
+	public bool TryGetStatusEffect<T>(out T statusEffect) where T : StatusEffect
+	{
+		statusEffect = _statusEffects.FirstOrDefault((StatusEffect effect) => effect.GetType() == typeof(T)) as T;
+		return statusEffect != null;
+	}
+
 	public bool HasStatusEffect(Type type)
 	{
 		return _statusEffects.Any((StatusEffect effect) => effect.GetType() == type);

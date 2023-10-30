@@ -16,7 +16,7 @@ public sealed class ChaoyueZiwoSe : StatusEffect
 
 	private IEnumerable<BattleAction> OnOwnerTurnEnded(UnitEventArgs args)
 	{
-		if (Owner.HasStatusEffect<Chaowo>())
+		if (Owner.HasStatusEffect<MindPeace>())
 		{
 			yield return new ApplyStatusEffectAction<Firepower>(Owner, Level);
 			yield return new ApplyStatusEffectAction<Spirit>(Owner, Level);

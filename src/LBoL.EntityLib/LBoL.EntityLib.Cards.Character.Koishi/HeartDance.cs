@@ -9,14 +9,11 @@ using LBoL.EntityLib.StatusEffects.Koishi;
 namespace LBoL.EntityLib.Cards.Character.Koishi;
 
 [UsedImplicitly]
-public sealed class ChaowoCard : Card
+public sealed class HeartDance : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return DefenseAction();
-		if (!Battle.BattleShouldEnd)
-		{
-			yield return BuffAction<Chaowo>();
-		}
+		yield return AttackAction(selector);
+		yield return BuffAction<MindPeace>();
 	}
 }

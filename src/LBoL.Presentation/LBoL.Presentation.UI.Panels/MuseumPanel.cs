@@ -314,7 +314,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		foreach (Type item in enumerable)
 		{
 			Card card = Library.CreateCard(item);
-			if ((GameMaster.ShowAllCardsInMuseum || card.Config.DebugLevel <= 1) && !card.Config.HideMesuem)
+			if ((GameMaster.ShowAllCardsInMuseum || card.Config.DebugLevel <= 1) && !card.Config.HideMesuem && (card.Config.DebugLevel != 1 || (bool)ResourcesHelper.TryGetCardImage(card.Id)))
 			{
 				if (IsCardLocked(card.Id) || !IsCardRevealed(card))
 				{
@@ -553,7 +553,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		foreach (Type item in enumerable)
 		{
 			Card card = Library.CreateCard(item);
-			if ((GameMaster.ShowAllCardsInMuseum || card.Config.DebugLevel <= 1) && !card.Config.HideMesuem && (!cardStyleToggle.toggle.isOn || card.Config.SubIllustrator.Count != 0))
+			if ((GameMaster.ShowAllCardsInMuseum || card.Config.DebugLevel <= 1) && !card.Config.HideMesuem && (card.Config.DebugLevel != 1 || (bool)ResourcesHelper.TryGetCardImage(card.Id)) && (!cardStyleToggle.toggle.isOn || card.Config.SubIllustrator.Count != 0))
 			{
 				if (IsCardLocked(card.Id) || !IsCardRevealed(card))
 				{

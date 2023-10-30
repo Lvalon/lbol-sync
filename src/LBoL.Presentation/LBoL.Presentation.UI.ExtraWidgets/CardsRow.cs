@@ -43,6 +43,10 @@ public class CardsRow : RecyclableScrollRectWidget.RecyclableCell
 				bool flag = MuseumPanel.IsCardRevealed(enumerator.Current);
 				Card current = enumerator.Current;
 				bool flag2 = current != null && current.Config.DebugLevel == 1 && !GameMaster.ShowAllCardsInMuseum;
+				if (GameMaster.ShowAllCardsInMuseum)
+				{
+					flag2 = false;
+				}
 				obj.TooltipEnabled = flag;
 				obj.NotReveal = !flag;
 				obj.NotReadyInMuseum = flag2;

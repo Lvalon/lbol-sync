@@ -5,6 +5,7 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
+using LBoL.EntityLib.StatusEffects.Koishi;
 
 namespace LBoL.EntityLib.Cards.Character.Koishi;
 
@@ -14,6 +15,7 @@ public sealed class YaoguaiNaodianbo : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return AttackAction(selector);
+		yield return BuffAction<Love>(Value1);
 		if (PlayInTriggered)
 		{
 			yield return new GainManaAction(Mana);

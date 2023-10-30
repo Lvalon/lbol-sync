@@ -18,7 +18,7 @@ public sealed class DNARain : Card
 
 	private IEnumerable<BattleAction> OnStatusEffectAdded(StatusEffectApplyEventArgs args)
 	{
-		if (args.Effect is Chaowo || args.Effect is Dunwu)
+		if (args.Effect is MindPeace || args.Effect is MindEnlight || args.Effect is MindPassion)
 		{
 			DeltaDamage += Value1;
 			NotifyActivating();

@@ -13,6 +13,6 @@ public sealed class XinliChaowo : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return BuffAction<Chaowo>();
+		yield return BuffAction<MindPeace>();
 	}
 }

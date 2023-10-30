@@ -21,7 +21,7 @@ public sealed class LianaiChongdong : Card
 		{
 			return base.GetBaseDescription();
 		}
-		if (!Battle.Player.HasStatusEffect<Chaowo>())
+		if (!Battle.Player.HasStatusEffect<MindPeace>())
 		{
 			return ExtraDescription2;
 		}
@@ -36,7 +36,7 @@ public sealed class LianaiChongdong : Card
 
 	private void OnStatusEffectRemoved(StatusEffectEventArgs args)
 	{
-		if (args.Effect is Chaowo)
+		if (args.Effect is MindPeace)
 		{
 			NotifyActivating();
 			NotifyChanged();
@@ -45,7 +45,7 @@ public sealed class LianaiChongdong : Card
 
 	private void OnStatusEffectAdded(StatusEffectApplyEventArgs args)
 	{
-		if (args.Effect is Chaowo)
+		if (args.Effect is MindPeace)
 		{
 			NotifyActivating();
 			NotifyChanged();
@@ -54,7 +54,7 @@ public sealed class LianaiChongdong : Card
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		if (Battle.Player.HasStatusEffect<Chaowo>())
+		if (Battle.Player.HasStatusEffect<MindPeace>())
 		{
 			yield return BuffAction<LongLove>(Value2);
 		}

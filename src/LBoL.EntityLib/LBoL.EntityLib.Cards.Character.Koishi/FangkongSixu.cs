@@ -36,17 +36,17 @@ public sealed class FangkongSixu : Card
 				yield return new DiscardManyAction(selectedCards);
 				yield return new CastBlockShieldAction(Battle.Player, Battle.Player, cardCount * Value1, 0);
 			}
-			if (Battle.Player.HasStatusEffect<Chaowo>())
+			if (Battle.Player.HasStatusEffect<MindPeace>())
 			{
-				yield return new RemoveStatusEffectAction(Battle.Player.GetStatusEffect<Chaowo>());
+				yield return new RemoveStatusEffectAction(Battle.Player.GetStatusEffect<MindPeace>());
 			}
-			if (Battle.Player.HasStatusEffect<Benwo>())
+			if (Battle.Player.HasStatusEffect<MindPassion>())
 			{
-				yield return new RemoveStatusEffectAction(Battle.Player.GetStatusEffect<Benwo>());
+				yield return new RemoveStatusEffectAction(Battle.Player.GetStatusEffect<MindPassion>());
 			}
-			if (Battle.Player.HasStatusEffect<Dunwu>())
+			if (Battle.Player.HasStatusEffect<MindEnlight>())
 			{
-				yield return new RemoveStatusEffectAction(Battle.Player.GetStatusEffect<Dunwu>());
+				yield return new RemoveStatusEffectAction(Battle.Player.GetStatusEffect<MindEnlight>());
 			}
 		}
 	}

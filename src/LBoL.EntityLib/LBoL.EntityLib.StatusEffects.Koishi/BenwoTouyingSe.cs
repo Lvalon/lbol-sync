@@ -16,7 +16,7 @@ public sealed class BenwoTouyingSe : StatusEffect
 
 	private void OnOwnerStatusEffectAdded(StatusEffectApplyEventArgs args)
 	{
-		if (args.Effect is Benwo)
+		if (args.Effect is MindPassion)
 		{
 			Card[] array = Battle.RollCardsWithoutManaLimit(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.AllOnes, CardTypeWeightTable.CanBeLoot), Level);
 			Card[] array2 = array;

@@ -19,7 +19,7 @@ public sealed class WuyishiDNA : Card
 		yield return PerformAction.Sfx("ExtraTurnLaunch");
 		yield return PerformAction.Animation(Battle.Player, "spell", 1.6f);
 		yield return BuffAction<ExtraTurn>(1);
-		yield return BuffAction<Dunwu>(1);
+		yield return BuffAction<MindEnlight>(1);
 		yield return BuffAction<WuyishiDNASe>(1);
 		yield return new RequestEndPlayerTurnAction();
 	}

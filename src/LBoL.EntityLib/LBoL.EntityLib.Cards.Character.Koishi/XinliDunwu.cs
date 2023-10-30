@@ -13,6 +13,6 @@ public sealed class XinliDunwu : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return BuffAction<Dunwu>();
+		yield return BuffAction<MindEnlight>();
 	}
 }

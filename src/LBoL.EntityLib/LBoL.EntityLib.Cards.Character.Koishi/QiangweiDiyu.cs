@@ -9,14 +9,10 @@ using LBoL.EntityLib.StatusEffects.Koishi;
 namespace LBoL.EntityLib.Cards.Character.Koishi;
 
 [UsedImplicitly]
-public sealed class BenwoCard : Card
+public sealed class QiangweiDiyu : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return AttackAction(selector);
-		if (!Battle.BattleShouldEnd)
-		{
-			yield return BuffAction<Benwo>();
-		}
+		yield return BuffAction<Love>(Value1);
 	}
 }

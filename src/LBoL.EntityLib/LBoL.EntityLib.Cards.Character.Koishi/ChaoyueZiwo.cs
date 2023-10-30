@@ -16,7 +16,7 @@ public sealed class ChaoyueZiwo : Card
 		yield return BuffAction<ChaoyueZiwoSe>(Value1);
 		if (IsUpgraded)
 		{
-			yield return BuffAction<Chaowo>();
+			yield return BuffAction<MindPeace>();
 		}
 	}
 }

@@ -16,7 +16,7 @@ public sealed class WuyishiDNASe : StatusEffect
 
 	private IEnumerable<BattleAction> OnTurnEnded(UnitEventArgs args)
 	{
-		if (!Owner.HasStatusEffect<Dunwu>())
+		if (!Owner.HasStatusEffect<MindEnlight>())
 		{
 			NotifyActivating();
 			yield return new DamageAction(Owner, Owner, DamageInfo.Reaction(9999f));

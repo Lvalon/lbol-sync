@@ -10,14 +10,18 @@ namespace LBoL.EntityLib.Exhibits.Shining;
 [UsedImplicitly]
 public sealed class KoishiG : ShiningExhibit
 {
+	private bool _enterPeace;
+
 	protected override void OnEnterBattle()
 	{
-		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
+		ReactBattleEvent(Battle.Player.StatusEffectAdded, OnStatusEffectAdded);
 	}
 
-	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs args)
+	private IEnumerable<BattleAction> OnStatusEffectAdded(StatusEffectApplyEventArgs args)
 	{
-		NotifyActivating();
-		yield return new ApplyStatusEffectAction<Chaowo>(Battle.Player);
+		if (args.Effect is MindPeace)
+		{
+			yield return new CastBlockShieldAction(Battle.Player, Battle.Player, Value1, 0, BlockShieldType.Direct, cast: false);
+		}
 	}
 }

@@ -16,7 +16,7 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Kosuzu>>
 <<lEnemyName Kosuzu>>
-"Welcome to the rental bookstore 'Suzunaan'. What would you like to read?" #line:0150d96
+"Welcome to Suzunaan the book rental shop. Got any books you'd like to read?" #line:0150d96
 <<optionExhibit 1 {$book0}>>
 <<optionExhibit 2 {$book1}>>
 <<optionExhibit 3 {$book2}>>
@@ -26,7 +26,7 @@ title: Main
 -> [That One] Gain |{getExhibitName($book1)}|. #line:04432b2
     <<gainExhibit {$book1}>>
     <<jump Payment>>
--> [The One Under] Gain |{getExhibitName($book2)}|. <<if $thirdBook>> #line:09f57d5
+-> [The Bottom One] Gain |{getExhibitName($book2)}|. <<if $thirdBook>> #line:09f57d5
     <<gainExhibit {$book2}>>
     <<jump Payment>>
 -> [Leave] Nothing happens. #line:0dccd45
@@ -35,7 +35,7 @@ title: Main
         "No thanks, I don't read books!" #line:0a10cd9
     <<else>>
         <<lPlayerName>>
-        "No thanks, I don't have time for books!" #line:05c251f
+        "No thanks, don't think I got time for books today." #line:05c251f
     <<endif>>
 ===
 
@@ -60,7 +60,7 @@ title: Payment
     <<optionExhibit 5 {$returnBook3}>>
 <<endif>>
 <<lEnemyName Kosuzu>>
-" Alright, that will be a deposit of {$money} 点<sprite="Point" name="Gold">. Or you could return your currently held book." #line:09d3e76
+"Alright. \nYou will need to pay a deposit of {$money} <sprite="Point" name="Gold">. Or, you could return another book." #line:09d3e76
 -> [Make A Deposit] Lose {$money} <sprite="Point" name="Gold">. #line:096ea9d
     <<loseMoney {$money}>>
     <<uiSound Bought>>
