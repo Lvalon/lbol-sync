@@ -41,7 +41,21 @@ public class MuseumExhibitWidget : MonoBehaviour
 		if (lockMask != null)
 		{
 			lockMask.gameObject.SetActive(IsLock);
-			exhibitWidget.MainImage.color = ((IsLock || !IsReveal) ? Color.black : Color.white);
+			if (IsLock || !IsReveal)
+			{
+				exhibitWidget.MainImage.color = Color.black;
+				exhibitWidget.GetComponent<TooltipSource>().enabled = false;
+			}
+			else
+			{
+				exhibitWidget.MainImage.color = Color.white;
+				exhibitWidget.GetComponent<TooltipSource>().enabled = true;
+			}
 		}
+	}
+
+	private void Awake()
+	{
+		exhibitWidget.ShowCounter = false;
 	}
 }

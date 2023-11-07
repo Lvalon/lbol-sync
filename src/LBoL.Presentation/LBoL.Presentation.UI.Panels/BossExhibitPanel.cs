@@ -41,10 +41,10 @@ public class BossExhibitPanel : UiPanel<Exhibit[]>
 			exhibitWidget.ShowCounter = false;
 			_exhibitList.Add(exhibitWidget);
 			contentList[i].GetComponent<CanvasGroup>().alpha = 0f;
-			exhibitWidget.gameObject.AddComponent<Button>().onClick.AddListener(() =>
+			exhibitWidget.ExhibitClicked += () =>
 			{
 				OnClickExhibit(exhibit, i);
-			});
+			};
 		}
 		tips.alpha = 0f;
 	}
