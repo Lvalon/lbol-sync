@@ -212,8 +212,6 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 	private const float CardHalfHeight = 259f;
 
-	private string _cardNotUsable;
-
 	private string _cardNotInHand;
 
 	private string _cardCostChanged;
@@ -305,7 +303,6 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		_lowPower = "ErrorChat.LowPower".Localize();
 		_lowLoyalty = "ErrorChat.LowLoyalty".Localize();
 		_cardNotInHand = "ErrorChat.CardNotInHand".Localize();
-		_cardNotUsable = "ErrorChat.CardNotUsable".Localize();
 		_cardCostChanged = "ErrorChat.CardCostChanged".Localize();
 		_usUsedThisBattle = "ErrorChat.UsUsedThisBattle".Localize();
 		_usUsedThisTurn = "ErrorChat.UsUsedThisTurn".Localize();
@@ -917,7 +914,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		Battle.ActionViewer.Register<StartBattleAction>(ViewStartBattle);
 		Battle.ActionViewer.Register<StartPlayerTurnAction>(ViewStartPlayerTurn);
 		Battle.ActionViewer.Register<StartAllEnemyTurnAction>(ViewStartAllEnemyTurn);
-		Battle.ActionViewer.Register<StartEnemyTurnAction>(ViewStartEnemyTurn);
+		Battle.ActionViewer.Register<EndBattleAction>(ViewEndBattle);
 		Battle.ActionViewer.Register<EndPlayerTurnAction>(ViewEndPlayerTurn);
 		cardUi.EnterBattle(Battle);
 		Battle.Notification += OnNotification;
@@ -938,7 +935,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		Battle.ActionViewer.Unregister<StartBattleAction>(ViewStartBattle);
 		Battle.ActionViewer.Unregister<StartPlayerTurnAction>(ViewStartPlayerTurn);
 		Battle.ActionViewer.Unregister<StartAllEnemyTurnAction>(ViewStartAllEnemyTurn);
-		Battle.ActionViewer.Unregister<StartEnemyTurnAction>(ViewStartEnemyTurn);
+		Battle.ActionViewer.Unregister<EndBattleAction>(ViewEndBattle);
 		Battle.ActionViewer.Unregister<EndPlayerTurnAction>(ViewEndPlayerTurn);
 		cardUi.LeaveBattle(Battle);
 		Battle.Notification -= OnNotification;
@@ -954,6 +951,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 	private IEnumerator ViewStartBattle(StartBattleAction action)
 	{
+		UiManager.GetPanel<SystemBoard>().SetBattleStatus(BattleStatus.BattleStart);
 		yield return UiManager.GetPanel<BattleNotifier>().ShowBattleStart();
 		GameDirector.FadeInEnemyStatus();
 		_playerContinousTurnCounter = 0;
@@ -961,6 +959,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 	private IEnumerator ViewStartPlayerTurn(StartPlayerTurnAction action)
 	{
+		UiManager.GetPanel<SystemBoard>().SetBattleStatus(BattleStatus.PlayerTurn);
 		yield return UiManager.GetPanel<BattleNotifier>().ShowPlayerTurn(Battle.RoundCounter, action.IsExtra);
 		endTurnButton.GetComponent<Image>().DOFade(1f, 0.3f).From(0f)
 			.SetLink(gameObject);
@@ -994,7 +993,14 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 	private IEnumerator ViewStartAllEnemyTurn(StartAllEnemyTurnAction action)
 	{
+		UiManager.GetPanel<SystemBoard>().SetBattleStatus(BattleStatus.EnemyTurn);
 		yield return UiManager.GetPanel<BattleNotifier>().ShowEnemyTurn(Battle.RoundCounter);
+	}
+
+	private IEnumerator ViewEndBattle(EndBattleAction action)
+	{
+		UiManager.GetPanel<SystemBoard>().SetBattleStatus(BattleStatus.OutOfBattle);
+		yield break;
 	}
 
 	private IEnumerator ViewStartEnemyTurn(StartEnemyTurnAction action)
@@ -1141,7 +1147,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		{
 			if (showErrorChat)
 			{
-				ShowErrorChat(_cardNotUsable);
+				ShowErrorChat(card.CantUseMessage);
 			}
 			return false;
 		}
@@ -1211,7 +1217,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		}
 		if (card.IsForbidden || !card.CanUse)
 		{
-			ShowErrorChat(_cardNotUsable);
+			ShowErrorChat(card.CantUseMessage);
 			return false;
 		}
 		int? moneyCost = card.Config.MoneyCost;
@@ -1337,11 +1343,6 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 	public void ShowUsUsedThisBattle()
 	{
 		ShowErrorChat(_usUsedThisBattle);
-	}
-
-	public void ShowCantUse()
-	{
-		ShowErrorChat(_cardNotUsable);
 	}
 
 	public void ShowDrawZone()

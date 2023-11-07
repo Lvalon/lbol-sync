@@ -4,7 +4,7 @@ Game:
   PowerPoint: Energía
   Money: Dinero
   Card: Cartas
-  Exhibit: Exhibiciones
+  Exhibit: Exhibición
   Level: Nivel
   Difficulty: Dificultad
   Deck: Biblioteca
@@ -28,7 +28,7 @@ Game:
     Cartas con el mismo nombre son mostradas de acuerdo al orden real de cada una."
   DrawZoneOutOfOrder: Pila de Robo (No Ordenada)
   BattleStart: Empieza la Batalla
-  PlayerTurn: Jugador
+  PlayerTurn: Fase del Jugador
   EndTurn: Fin del Turno
   ActualOrderExplain: "Muestra las cartas en el orden en que entran en la pila.\n\n\
     Mazo: El orden en que las cartas fueron adquiridas en este juego.\nPila de robo:\
@@ -38,9 +38,16 @@ Game:
   DrawZoneInOrder: Pila de Robo (Ordenada)
   ManaAmountOrder: Coste
   ExileZone: Exilio
-  EnemyTurn: Enemigo
+  EnemyTurn: Fase del Enemigo
   Achievement: Logros
   Passive:  Pasiva 
+  NaturalTurn: Natural
+  InTurn: En el Turno
+  NotInThatTurn: 'Inactiva: No en el turno previsto.'
+  OutTurn: Fuera del Turno
+  RoundCounter: Turno {0}
+  PlayerNameTurn: Fase de {0}
+  PlayerNameTurnCounter: Turno de {0} ({1})
 Explain:
   Title: Nota
   RollCard: "|Descubre Cartas a Través de las Recompensas de Cartas|\n\n Solo puedes\
@@ -651,8 +658,8 @@ Cards:
   TransformTips: Elige una carta para Transformar
   RemoveDialog: ¿Remover esta carta?
   TransformDialog: ¿Transformar esta carta?
-  UpgradePrice: "Coste {0} <sprite=\"Gold\" name=\"gold\">\nOro {1} <sprite=\"Gold\"\
-    \ name=\"gold\">"
+  UpgradePrice: "Coste: {0} <sprite=\"Gold\" name=\"gold\">\nDinero: {1} <sprite=\"\
+    Gold\" name=\"gold\">"
 CardDetail:
   Sketch: Inacabado
   Illustrator: 'Artista:'
@@ -677,7 +684,9 @@ ErrorChat:
   EmptyDraw: La pila de robo esta vacía.
   NoCardByMama: No existe tal carta con el coste mostrado.
   LowLoyalty: No tengo suficiente Influencia con esta compañera.
-  CardHuiye: No se puede reiniciar
+  CardHuiye: No se puede reiniciar.
+  CardJinzi: El doppelganger ya ha hecho bastante.
+  NoAbilityCardInHand: No hay cartas de habilidad en la mano.
 TopInfo:
   Original: 'Original:'
   Artist: 'Arreglo:'
@@ -698,7 +707,7 @@ BattleHint:
     \ de construcción de mazos, puedes elegir |Sugerencias cortas| para mostrar solo\
     \ las sugerencias sobre las mecánicas únicas de este juego.\nLas sugerencias de\
     \ partidas posteriores también seguirán esta preferencia. Puedes ajustar la configuración\
-    \ de las sugerencias de juego en el panel de configuración en cualquier momento."
+    \ de las sugerencias del juego en el panel de configuración en cualquier momento."
   BasicBattle: "¡Juega cartas de tu mano para derrotar al enemigo!\nLas cartas jugadas\
     \ de tu mano se moverán a la pila de descarte. Al final del turno del jugador,\
     \ las cartas que quedan en tu mano también se moverán a la pila de descarte.\n\

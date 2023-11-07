@@ -7,11 +7,7 @@ namespace LBoL.Presentation.UI.Widgets;
 
 public class MuseumExhibitWidget : MonoBehaviour
 {
-	[SerializeField]
-	private ExhibitWidget exhibitWidget;
-
-	[SerializeField]
-	private Button button;
+	public ExhibitWidget exhibitWidget;
 
 	[SerializeField]
 	private Image background;
@@ -39,8 +35,6 @@ public class MuseumExhibitWidget : MonoBehaviour
 			Refresh();
 		}
 	}
-
-	public Button Button => button;
 
 	public void Refresh()
 	{

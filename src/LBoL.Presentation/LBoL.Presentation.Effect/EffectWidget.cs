@@ -202,7 +202,7 @@ public class EffectWidget : MonoBehaviour
 		return g;
 	}
 
-	public void DieForBullet()
+	public void DieOut()
 	{
 		ParticleSystemElement[] array = particleSystemElements;
 		foreach (ParticleSystemElement particleSystemElement in array)

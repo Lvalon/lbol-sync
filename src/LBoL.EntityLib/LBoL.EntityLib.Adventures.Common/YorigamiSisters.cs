@@ -1,6 +1,7 @@
 using System;
 using LBoL.Core;
 using LBoL.Core.Adventures;
+using UnityEngine;
 
 namespace LBoL.EntityLib.Adventures.Common;
 
@@ -11,7 +12,7 @@ public sealed class YorigamiSisters : Adventure
 	{
 		public float WeightFor(Type type, GameRunController gameRun)
 		{
-			return (gameRun.Money >= 200) ? 1 : 0;
+			return Mathf.Clamp01((float)gameRun.Money / 200f - 1f);
 		}
 	}
 }

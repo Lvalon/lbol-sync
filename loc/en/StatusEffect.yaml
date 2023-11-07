@@ -123,7 +123,7 @@ Electric:
 ExtraTurn:
   Name: Extra Turn
   Description: "{OwnerName} will take {Level:plural one='% extra turn' other='% extra\
-    \ turns'} after this one."
+    \ turns'} after this turn."
   Brief: 'When {OwnerName}''s turn ends, take another turn.'
 LimitedDamage:
   Name: Liberator of Items
@@ -373,14 +373,6 @@ CantDrawThisTurn:
   Name: Draw Negation
   Brief: Can't draw cards until end of turn.
   Description: Can't draw cards until end of turn.
-NoAttackDamageNextTurn:
-  Description: Can't deal attack damage next turn.
-  Brief: Can't deal attack damage next turn.
-  Name: Next Turn Time Break
-NoAttackDamageThisTurn:
-  Description: Can't deal attack damage this turn.
-  Brief: Can't deal attack damage this turn.
-  Name: Time Break
 TimeIsLimited:
   Name: Time Limit
   Description: Until the enemy's next turn, cards cost {Mana} more to play.
@@ -398,10 +390,6 @@ NextAttackUp:
   Name: Attack Boost
   Description: The next attack card played deals {Level} more damage.
   Brief: The next attack card played deals increased damage.
-CantDrawNextTurn:
-  Name: Next Turn Draw Negation
-  Description: Can't draw cards next turn, after the draw phase.
-  Brief: Can't draw cards next turn, after the draw phase.
 DroneBlock:
   Name: Defense Matrix
   Description: At the end of {OwnerName}'s turn, gain {Level} |Block|.
@@ -445,6 +433,8 @@ WindGirl:
   Name: Wind God Girl
   Description: "{OwnerName}'s |Graze| is replenished to {Level} at the end of her\
     \ turn."
+  Brief: "Whenever {OwnerName} gains |Wind God Girl|, she gains that much |Graze|.\n\
+    {OwnerName}'s |Graze| is replenished to a fixed level at the end of her turn."
 FirepowerIsJustice:
   Description: "{OwnerName}'s |Firepower| will never be lower than {PlayerName}'s."
   Name: Might Makes Right!
@@ -461,6 +451,7 @@ Emi:
 RockHard:
   Description: '{OwnerName} takes {Level} less damage from unblocked attacks.'
   Name: Rock Hard!
+  Brief: '{OwnerName} takes less damage from unblocked attacks.'
 AbsorbPower:
   Description: At the end of {OwnerName}'s turn, gain {Level} |Firepower|.
   Name: Red Orb
@@ -681,6 +672,8 @@ DrawPhaseAddKnife:
   Description: Skip the card drawing phase of turn starting, add {Limit} |Knives|
     to hand instead.
   Brief: Skip the card drawing phase of turn starting, add some |Knives| to hand instead.
+  ExtraDescription: "Skip the card drawing phase of turn starting, add {Limit} |Knives|\
+    \ to hand instead.\n{SelfName} is inactive and will only be removed after it resolves."
 HekaHellRainSe:
   Name: Rain of Hell
   Brief: At the end of {OwnerName}'s turn, deal damage to each enemy for each card
@@ -741,8 +734,8 @@ WhiteWorldSe:
     \ one='' other='% times'}."
 ExtraDraw:
   Name: Fairy Intellect
-  Description: At the start of {OwnerName}'s next turn, draw {Level}card{Level:plural
-    one='' other='s'} in addition.
+  Description: At the start of {OwnerName}'s turn, draw {Level} additional card{Level:plural
+    one='' other='s'}.
   Brief: At the start of {OwnerName}'s next turn, draw additional cards.
 FairyTreeSe:
   Name: Fairies' Abode
@@ -786,18 +779,6 @@ SihunYuSe:
   Name: Pendants That Emit Evil Spirits
   Description: At the end of {OwnerName}'s turn, she attracts more enemies into this
     combat.
-NoBaseManaNextTurn:
-  Name: Next Turn Broken Timeline
-  Description: At the start of the next turn, negate any mana that would be gained
-    from the mana base.
-  Brief: At the start of the next turn, negate any mana that would be gained from
-    the mana base.
-NoBaseManaThisTurn:
-  Description: At the start of the turn, negate any mana that would be gained from
-    the mana base.
-  Brief: At the start of the turn, negate any mana that would be gained from the mana
-    base.
-  Name: Broken Timeline
 FoxCharm:
   Name: Fox Charm
   Description: "Only up to {Limit} card{Limit:plural one='' other='s'} can be played\
@@ -835,7 +816,7 @@ YouxiangMoonSe:
 ForeverCoolSe:
   Name: The Ever Cool Season Fantasia
   Description: "Whenever a |Teammate|'s |a:Active Skill| or |u:Ultimate Skill| is\
-    \ activated, apply |Cold| to a random enemy {Level} time{Level:plural one='' other='s'}.\n\
+    \ activated, apply |Cold| to {Level} random enem{Level:plural one='y' other='ies}.\n\
     Whenever an enemy gains |Cold|, {Level} random |Teammate| in the hand gains {Level}\
     \ |Unity|."
   Brief: "Whenever a |Teammate|'s |a:Active Skill| or |u:Ultimate Skill| is activated,\
@@ -857,7 +838,8 @@ EnemyTuanzi:
   Description: 'At the end of {OwnerName}''s turn, they gain {Level} life.'
 SplitPotionSe:
   Name: Twofold Chemicals
-  Description: "|Unstable Potions| deal damage {Level} more time in addition."
+  Description: "|Unstable Potions| deal damage {Level} additional time{Level:Plural\
+    \ one='' other='s'}."
   Brief: '|Unstable Potions| deal damage to additional targets.'
 MoreFriendsSe:
   Name: Social Butterfly
@@ -886,14 +868,6 @@ Immune:
   Description: "{OwnerName} can't lose life for {Duration} turn{Duration:plural one=''\
     \ other='s'}."
   Brief: '{OwnerName} can''t lose life.'
-Benwo:
-  Name: Id
-  Brief: "|Id| is a |Mental State|, of which only one can be active at once.\nAfter\
-    \ a card is played, exit |Id|.\nAttack damage dealt is doubled. If a non-|Attack\
-    \ Card| is played, |Exile| it and gain 5 |Block|."
-  Description: "|Id| is a |Mental State|, of which only one can be active at once.\n\
-    After a card is played, exit |Id|.\nAttack damage dealt is doubled. If a non-|Attack\
-    \ Card| is played, |Exile| it and gain 5 |Block|."
 EnemyLarva:
   Name: Larva's Wings
   Description: Whenever {PlayerName} deals attack damage to {OwnerName}, she gains
@@ -925,12 +899,6 @@ ExtraBlizzard:
     damage and applies |Cold| to each enemy.
   Brief: At the start of {OwnerName}'s next turn, she deals |Accurate| damage and
     applies |Cold| to each enemy.
-Chaowo:
-  Name: Super-Ego
-  Description: "|Super-Ego| is a |Mental State|, of which only one can be active at\
-    \ once.\nUpon exiting |Super-Ego|, gain {Mana}."
-  Brief: "|Super-Ego| is a |Mental State|, of which only one can be active at once.\n\
-    Upon exiting |Super-Ego|, gain {Mana}."
 MinengZhuruSe:
   Name: Mental Energy Injection
   Description: "The passive effects of summoned |Teammate| cards in the hand trigger\
@@ -977,14 +945,8 @@ StarFriendSe:
 HuiyeTimeSe:
   Name: Between Instantaneous
   Description: Only {Limit} cards may be played each turn. ( {Count} left )
-DoubleJKSe:
-  Name: Double ESPer of the Century
-  Brief: "At the end of {PlayerName}'s turn, if it wasn't an extra turn, retain all\
-    \ |Block| and gain an extra turn.\nA limited amount of cards can be played during\
-    \ that extra turn."
-  Description: "At the end of {PlayerName}'s turn, if it wasn't an extra turn, then\
-    \ take an extra turn, retaining all |Block| gained.\nOnly up to {Level} card{Level:plural\
-    \ one='' other='s'} can be played that turn."
+  ExtraDescription: "Only {Limit} cards may be played each turn. ( {Count} left )\n\
+    {SelfName} is inactive and will only be removed after the turn it resolves."
 YukariFriendSe:
   Description: At the start of {PlayerName}'s turn, add {Level} random three-colored
     neutral card{Level:plural one='' other='s'} to the hand. {Level:plural one='It
@@ -1002,14 +964,6 @@ YinyangQueenSe:
     one='' other='s'}
   Brief: All |Yin-Yang Orbs| have their effects multiplied.
   Name: Misumaru, Skilled Crafter
-Dunwu:
-  Name: Epiphany
-  Description: "|Epiphany| is a |Mental State|, of which only one can be active at\
-    \ once.\nCards and mana aren't discarded at the end of {PlayerName}'s turn.\n\
-    When a card that has a non-0 cost is played, exit |Epiphany|."
-  Brief: "|Epiphany| is a |Mental State|, of which only one can be active at once.\n\
-    Cards and mana aren't discarded at the end of {PlayerName}'s turn.\nWhen a card\
-    \ that has a non-0 cost is played, exit |Epiphany|."
 Starfall:
   Name: Starfall
   Description: After |Scrying|, {OwnerName} takes {Level} damage.
@@ -1035,13 +989,13 @@ ControlNegative:
   Description: "Lose {Level} |Control|.\n|Control| increases certain |Doll| effects."
   Brief: "|Control| decreased.\n|Control| increases certain |Doll| effects."
 NextTurnBenwo:
-  Name: Next Turn Id
-  Description: At the start of {PlayerName}'s next turn, enter |Id|.
-  Brief: At the start of {PlayerName}'s next turn, enter |Id|.
+  Name: Next Turn Passion
+  Description: At the start of {PlayerName}'s next turn, enter |Passion|.
+  Brief: At the start of {PlayerName}'s next turn, enter |Passion|.
 NextTurnChaowo:
-  Description: At the start of {PlayerName}'s next turn, enter |Super-Ego|.
-  Brief: At the start of {PlayerName}'s next turn, enter |Super-Ego|.
-  Name: Next Turn Super-Ego
+  Description: At the start of {PlayerName}'s next turn, enter |Serenity|.
+  Brief: At the start of {PlayerName}'s next turn, enter |Serenity|.
+  Name: Next Turn Serenity
 WuyishiDNASe:
   Description: At the end of {PlayerName}'s turn, if she's not in |Epiphany|, she
     loses the game.
@@ -1049,10 +1003,10 @@ WuyishiDNASe:
     the game.
   Name: Genetics of the Unconscious
 BenwoTouyingSe:
-  Brief: When entering |Id|, add {Level} completely random attack cards to the hand
-    that |temporarily costs| 0 and have |Exile|.
+  Brief: When entering |Passion|, add {Level} completely random attack cards to the
+    hand that |temporarily costs| 0 and have |Exile|.
   Name: Ego Projection
-  Description: When entering |Id|, add {Level} completely random attack card{Level:plural
+  Description: When entering |Passion|, add {Level} completely random attack card{Level:plural
     one='' other='s'} to the hand that |temporarily cost{Level:plural one='s' other=''}|
     {Mana} and ha{Level:plural one='s' other='ve'} |Exile|.
 ChaofanyinSe:
@@ -1066,18 +1020,18 @@ ChaofanyinSe:
     ha{Level:plural one='s' other='ve'} |Exile|.
 ChaoyueZiwoSe:
   Name: Exceed Oneself
-  Description: At the end of {PlayerName}'s turn, if in |Super-Ego|, gain {Level}
-    |Firepower| and |Spirit|.
-  Brief: At the end of {PlayerName}'s turn, if in |Super-Ego|, gain |Firepower| and
+  Description: At the end of {PlayerName}'s turn, if in |Serenity|, gain {Level} |Firepower|
+    and |Spirit|.
+  Brief: At the end of {PlayerName}'s turn, if in |Serenity|, gain |Firepower| and
     |Spirit|.
 HuiguiLizhiSe:
   Name: Return to Sanity
-  Description: At the end of {PlayerName}'s turn, enter |Super Ego|.
-  Brief: At the end of {PlayerName}'s turn, enter |Super Ego|.
+  Description: At the end of {PlayerName}'s turn, enter |Serenity|.
+  Brief: At the end of {PlayerName}'s turn, enter |Serenity|.
 KongxiangshangSe:
   Name: Ideal Self Retention
-  Description: When a |Basic Defense| card is played, enter |Super-Ego|.
-  Brief: When a |Basic Defense| card is played, enter |Super-Ego|.
+  Description: When a |Basic Defense| card is played, enter |Serenity|.
+  Brief: When a |Basic Defense| card is played, enter |Serenity|.
 ShortLove:
   Name: Spark of Love
   Description: The next |Basic| card played has its numerical value increased by {Level}.
@@ -1088,11 +1042,91 @@ LongLove:
   Brief: All |Basic| cards have their numerical value increased.
 SelfControlSe:
   Name: Self-Control
-  Brief: Whenever {PlayerName} deals attack damage while in |Id|, gain |Barrier|.
-  Description: Whenever {PlayerName} deals attack damage while in |Id|, gain {Level}
-    |Barrier|.
+  Brief: Whenever {PlayerName} deals attack damage while in |Passion|, gain |Barrier|.
+  Description: Whenever {PlayerName} deals attack damage while in |Passion|, gain
+    {Level} |Barrier|.
 ZhuozhuangChengzhangSe:
   Name: Healthy Growth
   Brief: At the end of {PlayerName}'s turn, add |Vitalities| to the hand.
   Description: At the end of {PlayerName}'s turn, add {Level} |Vitalit{Level:plural
     one='y' other='ies'}| to the hand.
+Love:
+  Description: "At the start of {PlayerName}'s turn, lose 2 |Love|, draw {Draw} cards\
+    \ and enter |Passion|.\n"
+  Name: Love
+  Brief: At the start of {PlayerName}'s turn, lose 2 |Love|, draw 3 cards and enter
+    |Passion|.
+MindPassion:
+  Description: "|Passion| is a |Mental State|, of which only one can be active at\
+    \ once. At the start of {PlayerName}'s next turn, exit the current |Mental State|.\n\
+    All attacks become |Accurate|.\nWhen an attack card is played, lose 1 |Love| and\
+    \ double its damage."
+  Name: Passion
+  Brief: "|Passion| is a |Mental State|, of which only one can be active at once.\
+    \ At the start of {PlayerName}'s next turn, exit the current |Mental State|.\n\
+    All attacks become |Accurate|.\nWhen an attack card is played, lose 1 |Love| and\
+    \ double its damage."
+MindPeace:
+  Brief: "|Serenity| is a |Mental State|, of which only one can be active at once.\
+    \ At the start of {PlayerName}'s next turn, exit the current |Mental State|.\n\
+    When exiting |Serenity|, gain {Mana}."
+  Name: Serenity
+  Description: "|Serenity| is a |Mental State|, of which only one can be active at\
+    \ once. At the start of {PlayerName}'s next turn, exit the current |Mental State|.\n\
+    When exiting |Serenity|, gain {Mana}."
+MindEnlight:
+  Description: "|Epiphany| is a |Mental State|, of which only one can be active at\
+    \ once. At the start of {PlayerName}'s next turn, exit the current |Mental State|.\n\
+    Cards and Mana are not discarded at the end of turn."
+  Brief: "|Epiphany| is a |Mental State|, of which only one can be active at once.\
+    \ At the start of {PlayerName}'s next turn, exit the current |Mental State|.\n\
+    Cards and Mana are not discarded at the end of turn."
+  Name: Epiphany
+LunaClockSe:
+  ExtraDescription: "{PlayerName}'s attacks deal no damage this turn.\n{SelfName}\
+    \ is inactive and will only be removed after the turn it resolves."
+  Name: Luna Clock
+  Description: "{PlayerName}'s attacks deal no damage this turn."
+  Brief: "{PlayerName}'s attacks deal no damage this turn."
+NextTurnGainGraze:
+  Name: Next Turn Graze
+  Description: At the start of {OwnerName}'s next turn, gain {Level} |Graze|.
+  Brief: At the start of {OwnerName}'s next turn, gain |Graze|.
+ClockCorpseSe:
+  Name: Clock Corpse
+  Description: Cards cannot be drawn outside the draw step this turn.
+  Brief: Cards cannot be drawn outside the draw step this turn.
+  ExtraDescription: "Cards cannot be drawn outside the draw step this turn.\n{SelfName}\
+    \ is inactive and will only be removed after the turn it resolves."
+BrokenTimelineSe:
+  Name: Broken Timeline
+  Description: At the start of {PlayerName}'s next turn, gain no mana from the mana
+    base.
+  Brief: At the start of {PlayerName}'s next turn, gain no mana from the mana base.
+  ExtraDescription: "At the start of {PlayerName}'s next turn, gain no mana from the\
+    \ mana base.\n{SelfName} is inactive and will only be removed after the turn it\
+    \ resolves."
+MeilingWaterSe:
+  Name: Cornered
+  Description: At the start of {OwnerName}'s turn, lose {Level} life.
+  Brief: At the start of {OwnerName}'s turn, lose life.
+YouxiangWakeSe:
+  Name: Early Bird
+  Brief: After a certain number of turns, gain |Firepower| and put random attack cards
+    from the draw pile to the hand.
+  Description: At the start of {PlayerName}'s {Count:ordinal one='next' two='%nd'
+    few='%rd' other='%th'} turn {Count:plural one='' other='from now'}, gain {Level}
+    |Firepower| and put {Limit} random attack card{Limit:plural one='' other='s'}
+    from the draw pile to the hand.
+SuperExtraTurn:
+  Name: Century's Doppelgangers
+  Description: "At the end of {PlayerName}'s |Natural Turn|, take an extra turn.\n\
+    |Block| and |Graze| aren't lost at the start of that extra turn, and only {Level}\
+    \ card{Level:plural one='' other='s'} can be played.\nTurn status: {StatusString}."
+  Brief: "At the end of {PlayerName}'s |Natural Turn|, take an extra turn.\n|Block|\
+    \ and |Graze| aren't lost at the start of that extra turn, and only {Level} card{Level:plural\
+    \ one='' other='s'} can be played."
+  ExtraDescription: "At the end of {PlayerName}'s |Natural Turn|, take an extra turn.\n\
+    |Block| and |Graze| aren't lost at the start of that extra turn, and only {Level}\
+    \ card{Level:plural one='' other='s'} can be played.\nTurn Status: {Count} card{Count:plural\
+    \ one='' other='s'} left from {SelfName}'s turn.\n"

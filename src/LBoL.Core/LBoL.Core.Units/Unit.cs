@@ -276,6 +276,16 @@ public abstract class Unit : GameEntity
 		return (T)_statusEffects.FirstOrDefault((StatusEffect effect) => effect.GetType() == typeof(T));
 	}
 
+	public StatusEffect GetStatusEffectExtend(Type type)
+	{
+		return _statusEffects.FirstOrDefault((StatusEffect effect) => effect.GetType().IsSubclassOf(type));
+	}
+
+	public T GetStatusEffectExtend<T>() where T : StatusEffect
+	{
+		return (T)_statusEffects.FirstOrDefault((StatusEffect effect) => effect.GetType().IsSubclassOf(typeof(T)));
+	}
+
 	public bool TryGetStatusEffect(Type type, out StatusEffect statusEffect)
 	{
 		statusEffect = _statusEffects.FirstOrDefault((StatusEffect effect) => effect.GetType() == type);

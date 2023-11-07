@@ -1936,11 +1936,18 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		}
 	}
 
-	public void EndEffectLoop(string effectName)
+	public void EndEffectLoop(string effectName, bool instant)
 	{
 		if (_effectDictionary.ContainsKey(effectName))
 		{
-			UnityEngine.Object.Destroy(_effectDictionary[effectName].gameObject);
+			if (instant)
+			{
+				UnityEngine.Object.Destroy(_effectDictionary[effectName].gameObject);
+			}
+			else
+			{
+				_effectDictionary[effectName].DieOut();
+			}
 			_effectDictionary.Remove(effectName);
 		}
 		else

@@ -9,7 +9,7 @@ using UnityEngine.UI;
 
 namespace LBoL.Presentation.UI.ExtraWidgets;
 
-public class ShopExhibit : MonoBehaviour, IPointerEnterHandler, IEventSystemHandler, IPointerExitHandler, IPointerClickHandler
+public class ShopExhibit : MonoBehaviour, IPointerEnterHandler, IEventSystemHandler, IPointerExitHandler
 {
 	[SerializeField]
 	private Transform root;
@@ -34,6 +34,26 @@ public class ShopExhibit : MonoBehaviour, IPointerEnterHandler, IEventSystemHand
 	public int Index { get; set; }
 
 	public Exhibit Exhibit => exhibit.Exhibit;
+
+	private void Awake()
+	{
+		exhibit.ExhibitClicked += () =>
+		{
+			if (_active && !ShopPanel.LockedByInteractionMinimized)
+			{
+				if (_canAfford && _canBuy)
+				{
+					ShopPanel.BuyExhibit(Index);
+					AudioManager.PlayUi("Bought");
+				}
+				else
+				{
+					ShopPanel.QuoteCantAfford();
+					AudioManager.PlayUi("NoMoney");
+				}
+			}
+		};
+	}
 
 	public void SetExhibit(Exhibit exhibitContent, int exhibitPrice, bool canAfford)
 	{
@@ -67,7 +87,7 @@ public class ShopExhibit : MonoBehaviour, IPointerEnterHandler, IEventSystemHand
 	{
 		if (_active)
 		{
-			root.DOScale(1.25f, 0.1f);
+			root.DOScale(1.2f, 0.1f);
 		}
 	}
 
@@ -76,23 +96,6 @@ public class ShopExhibit : MonoBehaviour, IPointerEnterHandler, IEventSystemHand
 		if (_active)
 		{
 			root.DOScale(1f, 0.3f);
-		}
-	}
-
-	public void OnPointerClick(PointerEventData eventData)
-	{
-		if (_active && !ShopPanel.LockedByInteractionMinimized && eventData.button == PointerEventData.InputButton.Left)
-		{
-			if (_canAfford && _canBuy)
-			{
-				ShopPanel.BuyExhibit(Index);
-				AudioManager.PlayUi("Bought");
-			}
-			else
-			{
-				ShopPanel.QuoteCantAfford();
-				AudioManager.PlayUi("NoMoney");
-			}
 		}
 	}
 }

@@ -117,8 +117,8 @@ Game:
   NextSkip: 보상 넘기기
   ExtraTurn: 추가 턴
   UnlockLevel: 해금 단계
-  EnemyTurn: 적 턴
-  PlayerTurn: 내 턴
+  EnemyTurn: 적 차례
+  PlayerTurn: 내 차례
   IndexOrder: 색인순
   IndexOrderExplain: "카드가 컬렉션 화면의 순서대로 표시됩니다.\n같은 이름의 카드는 실제 순서대로 표시됩니다."
   TypeOrder: 종류별
@@ -136,6 +136,13 @@ Game:
   Next: 나아가기
   NextStage: 다음 장
   Passive:  패시브 
+  NaturalTurn: 일반 턴
+  InTurn: 턴 내
+  OutTurn: 턴 외
+  NotInThatTurn: '비활성화됨: 목표 턴에 도달하지 않았습니다.'
+  RoundCounter: '{0}번째 턴'
+  PlayerNameTurn: '{0}의 차례'
+  PlayerNameTurnCounter: '{0}의 차례 {1}번째 턴'
 Setting:
   Resolution: 해상도
   FullScreen: 전체 화면
@@ -482,7 +489,7 @@ Map:
   EliteEnemy: 정예 적
   Supply: 보급
   Shop: 상점
-  Boss: 보스
+  Boss: 보스 적
   Entry: 시작 지점
   Select: 보스 선택
   Trade: 교환
@@ -573,6 +580,8 @@ ErrorChat:
   CardCharm: 힘을 쓸 수 없어.
   LowLoyalty: 동료 협조성 부족
   CardHuiye: 시간이 부족해.
+  CardJinzi: 도플갱어 위력이 다했어.
+  NoAbilityCardInHand: 손에 능력 카드가 없어.
 Debut:
   EirinChats:
   - '{0:cs}, 농땡이피우지 마.'

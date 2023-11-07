@@ -13,7 +13,7 @@ public sealed class Poison : StatusEffect
 	{
 		if (unit is EnemyUnit)
 		{
-			ReactOwnerEvent(Battle.EnemyRoundStarted, OnEnemyRoundStarted);
+			ReactOwnerEvent(Battle.AllEnemyTurnStarted, OnAllEnemyTurnStarted);
 			ReactOwnerEvent(Owner.TurnStarted, OnEnemyTurnStarted);
 		}
 		else
@@ -22,7 +22,7 @@ public sealed class Poison : StatusEffect
 		}
 	}
 
-	private IEnumerable<BattleAction> OnEnemyRoundStarted(GameEventArgs args)
+	private IEnumerable<BattleAction> OnAllEnemyTurnStarted(GameEventArgs args)
 	{
 		return TakeEffect();
 	}

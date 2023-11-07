@@ -61,6 +61,7 @@ public sealed class WindGodLake : NormalStageBase
 			typeof(HatateInterview),
 			typeof(HinaCollect),
 			typeof(KogasaSpook),
+			typeof(KosuzuBookstore),
 			typeof(NarumiOfferCard),
 			typeof(NazrinDetect),
 			{

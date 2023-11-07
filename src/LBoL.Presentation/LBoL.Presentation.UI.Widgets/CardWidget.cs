@@ -23,8 +23,7 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		None,
 		Afford,
 		Triggered,
-		Using,
-		Activating
+		Using
 	}
 
 	private static Dictionary<(ManaColor, Rarity, bool), Texture2D> _bgTextureTable;

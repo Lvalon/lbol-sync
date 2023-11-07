@@ -286,10 +286,10 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 				Exhibit exhibit = Library.CreateExhibit(item);
 				exhibitWidget.Exhibit = exhibit;
 				list2.Add(exhibitWidget);
-				exhibitWidget.Button.onClick.AddListener(() =>
+				exhibitWidget.exhibitWidget.ExhibitClicked += () =>
 				{
 					OnMuseumExhibitClick(exhibitWidget);
-				});
+				};
 			}
 			_exhibitWidgetDic.Add(i, list2);
 		}

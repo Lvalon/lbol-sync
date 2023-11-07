@@ -11,8 +11,8 @@ Game:
   ExileZone: Exile
   EndTurn: End Turn
   BattleStart: Combat Start
-  PlayerTurn: Player
-  EnemyTurn: Enemy
+  PlayerTurn: Player Phase
+  EnemyTurn: Enemy Phase
   ExtraTurn: Extra
   TurnCounter: Turn {0}
   UnlockLevel: Unlock Level
@@ -42,6 +42,13 @@ Game:
   Achievement: Achievement
   ManaAmountOrder: Cost
   Passive:  Passive 
+  NaturalTurn: Natural
+  NotInThatTurn: 'Inactive: Not in the target turn.'
+  InTurn: In Turn
+  OutTurn: Out of Turn
+  RoundCounter: Round {0}
+  PlayerNameTurn: "{0}'s Phase"
+  PlayerNameTurnCounter: "{0}'s Turn ({1})"
 UI:
   Display: Show
   Hide: Hide
@@ -593,8 +600,8 @@ Cards:
   RemoveDialog: Remove this card?
   TransformTips: Choose a card to Transform
   TransformDialog: Transform this card?
-  UpgradePrice: "Cost {0} <sprite=\"Gold\" name=\"gold\">\nGold {1} <sprite=\"Gold\"\
-    \ name=\"gold\">"
+  UpgradePrice: "Cost: {0} <sprite=\"Gold\" name=\"gold\">\nMoney: {1} <sprite=\"\
+    Gold\" name=\"gold\">"
 ErrorChat:
   CardCostChanged: The cost of specified card has changed.
   UsUsedThisBattle: I've used my Spell Card this combat already.
@@ -614,6 +621,8 @@ ErrorChat:
   CardCharm: I feel confused.
   LowLoyalty: I don't have enough Unity with this teammate.
   CardHuiye: Time is up.
+  CardJinzi: The doppelganger has done enough.
+  NoAbilityCardInHand: There are no ability cards in the hand.
 Explain:
   Title: Note
   LoseShinning: You can always find cards exclusive to the character you're playing

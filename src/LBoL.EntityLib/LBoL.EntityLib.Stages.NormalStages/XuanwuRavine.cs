@@ -64,6 +64,7 @@ public sealed class XuanwuRavine : NormalStageBase
 			typeof(HatateInterview),
 			typeof(HinaCollect),
 			typeof(KogasaSpook),
+			typeof(KosuzuBookstore),
 			typeof(NarumiOfferCard),
 			typeof(NazrinDetect),
 			{

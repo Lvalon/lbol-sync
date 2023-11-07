@@ -138,14 +138,14 @@ CirnoG:
 KoishiG:
   Name: Rose Épineuse
   Description: "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Koishi|\
-    \ sont ajoutées aux cartes disponibles.\nLorsque le combat commence, {PlayerName}\
-    \ entre en état de |Super-ego|."
+    \ sont ajoutées aux cartes disponibles.\nGagnez {Value1} |Bouclier{Value1:plural\
+    \ one='' other='s'}| en entrant dans l'état |Calme|."
   FlavorText: (conception sujette à changement)
 KoishiB:
   Name: Ami Imaginaire
   Description: "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Koishi|\
-    \ sont ajoutées aux cartes disponibles.\n{PlayerName} gagne {Value1} point{Value1:plural\
-    \ one='' other='s'} de |Barrière| en entrant dans l'état d'|Ego|."
+    \ sont ajoutées aux cartes disponibles.\nEn entrant dans l'état |Passion|, gagnez\
+    \ {Value1} |Amour{Value1:plural one='' other='s'}| une seule fois par combat."
   FlavorText: (conception sujette à changement)
 ClassicWunvfu:
   Name: Costume de Miko à l'Ancienne
@@ -225,7 +225,7 @@ Wanbaochui:
   Name: Maillet du Miracle
   Description: "Ajoute {BaseMana} à la base de mana.\nPour chaque {Mana} dépensé pour\
     \ jouer une carte |Basique|, augmentez ses effets numériques de 100%. (Dépenser\
-    \ <sprite=\"ManaSprite\" name=\"P\"> ne s'applique pas.)"
+    \ <sprite=\"ManaSprite\" name=\"P\"> n'applique pas cet effet.)"
   FlavorText: Les choses ordinaires acquièrent un pouvoir extraordinaire.
 TaiguGouyu:
   Name: Magatama Antique
@@ -724,7 +724,7 @@ JingQiXi:
   Name: Souffle de Baleine
   Description: Au début de chaque tour impair, perdez 1 mana aléatoire. Au début de
     chaque tour pair, ajoutez 2 manas de ce type.
-  FlavorText: Sanshoku Geidontei est ouvert aux visiteurs uniquement.
+  FlavorText: Sanshoku Geidontei est ouvert uniquement aux visiteurs.
 SadinYuebing:
   Description: Au début de chaque tour, |Améliore| {Value1} carte{Value1:plural one=''
     other='s'} aléatoire{Value1:plural one='' other='s'} en main jusqu'à la fin du
@@ -844,7 +844,7 @@ LuoboMoxing:
 JingboliJing:
   Name: Miroir de Cristal Nettoyé
   Description: Lorsque une |Sonde| est faite, |Sondez| {Value1} cartes supplémentaires.
-  FlavorText: Vous pouvez voir quel temps il fera demain.
+  FlavorText: "\"De l'intérieur, vous pouvez voir quel temps il fera demain.\""
 Headphone:
   Name: Casque Audio
   Description: Chaque fois qu'une carte avec un effet |Par Payement Y| est jouée,
@@ -860,7 +860,9 @@ Dahuoji:
   Description: Lorsque {PlayerName} inflige des dégâts d'attaque pour la première
     fois à chaque combat, appliquez {Value1} |Vulnérable{Value1:plural one='' other='s'}|
     à la ou aux cibles.
-  FlavorText: "\"Je n'en ai aucune utilité.\""
+  FlavorText: "L'ouverture et la fermeture répétée du briquet crée un effet sonore\
+    \ unique pour faire savoir aux autres que vous êtes un gangster qu'il ne faut\
+    \ pas prendre à la légère !"
 Dianshiji:
   Name: Télévision
   Description: '{PlayerName} est immunisé contre |Faible|.'
@@ -943,15 +945,22 @@ FixBook:
   Description: "Chaque fois qu'une carte accessoire est jouée, {Mana} est obtenu.\n\
     Lors de l'obtention, sélectionnez jusqu'à 1 parmi {Value1} cartes d'accessoires\
     \ aléatoires et ajoutez-le à la bibliothèque."
+  FlavorText: Aide ses utilisateurs à réparer efficacement les outils du monde extérieur,
+    en particulier les appareils électroniques grand public.
 TimeBook:
   Name: '"Brève Histoire du Temps"'
   Description: La pioche peut désormais être consultée dans son ordre réel.
+  FlavorText: Un livre éducatif pour enfants très populaire.
 FirstAidBook:
   Name: '"Manuel de Premiers Secours"'
   Description: "Les cartes |Malheur| et Statut perdent |Injouable| et gagnent |Exil|.\n\
     Elles gagnent un coût en mana en fonction de leur rareté."
+  FlavorText: Se dissout rapidement lorsqu'il est placé sur la zone affectée, ce qui
+    soulage la fièvre.
 PulpFiction:
   Name: '"Pulp Fiction"'
   Description: Pendant l'étape de pioche {Value2:plural one='du premier tour' other='des
     % premiers tours'} à chaque combat, mettez {Value1} carte{Value1:plural one= ''
     other='s'} du dessous de la pioche dans la main.
+  FlavorText: "Un roman au contenu torride.\nNe laissez pas vos outils dehors pendant\
+    \ que vous le lisez !"

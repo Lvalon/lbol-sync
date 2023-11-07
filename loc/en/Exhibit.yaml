@@ -73,13 +73,14 @@ CirnoG:
   FlavorText: Thriving even in the face of adversity.
 KoishiG:
   Description: "Adds {BaseMana} to the mana base. Cards unique to |Koishi| are added\
-    \ to the card pool.\nAt the start of each combat, {PlayerName} enters |Super-Ego|."
+    \ to the card pool.\nWhenever {PlayerName} enters |Serenity|, gain {Value1} |Block|."
   FlavorText: '(Subject to change.)'
 
   Name: Thorny Rose
 KoishiB:
   Description: "Adds {BaseMana} to the mana base. Cards unique to |Koishi| are added\
-    \ to the card pool.\nWhenever {PlayerName} enters |Id|, gain {Value1} |Barrier|."
+    \ to the card pool.\nWhenever {PlayerName} enters |Passion| for the first time\
+    \ each combat, gain {Value1} |Love|."
   FlavorText: '(Subject to change.)'
 
   Name: Imaginary Friend
@@ -220,8 +221,8 @@ PenzaiYoutan:
   Name: Potted Udonge
   FlavorText: It's actually fine if you can't find the lost branch of legend.
 Yuhangfu:
-  Description: Whenever {PlayerName} would lose an amount of life, she loses that
-    much life minus {Value1} instead.
+  Description: While in combat, whenever {PlayerName} would lose an amount of life,
+    she loses that much life minus {Value1} instead.
   Name: Spacesuit
   FlavorText: A few decades ago, it was quite popular in the Outside World.
 GanzhuYao:
@@ -289,7 +290,7 @@ ShanliangDengpao:
   Name: Shiny Bulb
   FlavorText: Eureka!
 ZhanshuDaoliqi:
-  Description: 'Skill cards cost {Mana} less.'
+  Description: 'While in combat, skill cards cost {Mana} less.'
   Name: Tactical Conductor
   FlavorText: There is only one long chain on it, which is perfect for spell casting.
 Yashemao:
@@ -631,11 +632,11 @@ Cookie:
   Name: Delicious Cookie
   FlavorText: "\"It's a good day.\""
 ZhinengYinxiang:
-  Description: "When acquired, choose a card in the library.\nStart each combat with\
-    \ it on top of the draw pile."
+  Description: "When acquired, choose a card in the library.\nAt the start of combat,\
+    \ place it on top of the draw pile."
   ExtraDescription: |-
     When acquired, choose a card in the library.
-    Start each combat with it on top of the draw pile.
+    At the start of combat, place it on top of the draw pile.
     Chosen Card: | {HoldedCard} |
   Name: Smart Speaker
   FlavorText: '"Alexx, draw this card for me."'
@@ -679,7 +680,7 @@ JingboliJing:
   Description: 'Whenever {PlayerName} |Scries|, |Scry| {Value1} additional card{Level:plural
     one='''' other=''s''}.'
   Name: Cleansed Crystal Mirror
-  FlavorText: You can see what the weather will be like tomorrow from the inside.
+  FlavorText: '"You can see what the weather will be like tomorrow from the inside."'
 Headphone:
   Description: Perform all |Synergy| effects of cards an additional time.
   Name: High Fidelity Headphones
@@ -708,7 +709,8 @@ Dahuoji:
   Description: When {PlayerName} deals attack damage for the first time each combat,
     apply {Value1} |Vulnerable| to the target(s).
   Name: Lighter
-  FlavorText: '"I have no use for it."'
+  FlavorText: 'Flipping the lighter open and shutting it repeatedly makes a distinctive
+    sound, letting others know you ain''t no two-bit gangster to be messed with!'
 JingesiYushou:
   Description: Whenever {PlayerName} gains a debuff for the first time each combat,
     gain {Value1} |Barrier|.
@@ -870,20 +872,27 @@ AliceW:
   FlavorText: (Subject to change.)
   Name: Shanghai Doll
   Description: "Adds {BaseMana} to the mana base. Cards unique to |Alice| are added\
-    \ to the card pool.\nAt the sttart of combat, |Deploy| a |e:Shanghai Doll|."
+    \ to the card pool.\nAt the start of combat, |Deploy| a |e:Shanghai Doll|."
 TimeBook:
   Description: The draw pile can now be viewed in actual order.
   Name: '"A Brief History of Time"'
+  FlavorText: Quite the popular educational book for children.
 FixBook:
   Description: "Whenever a |Tool| card is played, gain {Mana}.\nWhen acquired, choose\
     \ 1 of {Value1} |Tool| cards to add to the library."
   Name: '"Universal Repair Manual"'
+  FlavorText: Helps its users to repair tools from the Outside World, especially consumer
+    electronics, effectively.
 FirstAidBook:
   Description: "|Misfortune| and Status cards lose |Unplayable| and gain |Exile|.\n\
     They gain a mana cost based on their rarity."
   Name: '"First Aid Manual"'
+  FlavorText: Dissolves quickly when placed on the affected area, which relieves one
+    from a fever.
 PulpFiction:
   Description: At the start of the first {Value2} turn{Value2:plural one='' other='s'}
     of each combat, put {Value1} card{Value1:plural one='' other='s'} from the bottom
     of the draw pile to the hand.
   Name: '"Pulp Fiction"'
+  FlavorText: "A novel with raunchy content.\nDon't leave your tools outside while\
+    \ reading it!"

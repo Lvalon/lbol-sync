@@ -135,7 +135,8 @@ public class PerformAction : SimpleAction
 	{
 		PlayOneShot,
 		Add,
-		Remove
+		Remove,
+		DieOut
 	}
 
 	public PerformArgs Args { get; }
@@ -230,7 +231,8 @@ public class PerformAction : SimpleAction
 			Delay = delay,
 			SfxId = sfxId,
 			SfxDelay = sfxDelay,
-			EffectType = effectType
+			EffectType = effectType,
+			OccupationTime = occupationTime
 		});
 	}
 

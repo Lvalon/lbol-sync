@@ -69,7 +69,7 @@ ExtraTurn:
   Name: Turno Extra
   Brief: Al terminar su turno, {OwnerName} obtiene otro turno.
   Description: "{OwnerName} obtendrá {Level:plural one='% turno extra' other='% turnos\
-    \ extras'} al terminar su turno actual."
+    \ extras'} después de este turno."
 LimitedDamage:
   Name: Liberador de artículos
   Description: '{OwnerName} solo puede recibir {Limit} de daño cada turno. Todavía
@@ -125,31 +125,19 @@ NextTurnGainBlock:
   Name: Bloqueo en el Próximo Turno
   Description: Al inicio del próximo turno de {OwnerName}, gana {Level} de |Bloqueo|.
 NextTurnGainShield:
-  Name: Barrera en el Próximo Turno
+  Name: Barrera en el Siguiente Turno
   Brief: Al inicio del próximo turno de {OwnerName}, gana |Barrera|.
   Description: Al inicio del próximo turno de {OwnerName}, gana {Level} de |Barrera|.
 CantDrawThisTurn:
   Name: Negación de Robo
   Description: No puedes robar cartas hasta el final del turno.
   Brief: No puedes robar cartas hasta el final del turno.
-CantDrawNextTurn:
-  Name: Negación de Robo en el Próximo Turno
-  Brief: No puede robar cartas el próximo turno, después de la fase de robo.
-  Description: No puede robar cartas el próximo turno, después de la fase de robo.
 TempFirepower:
   Name: Poder Temporal
   Description: "Hasta el final del turno, gana {Level} de |Poder|.\nEl |Poder| aumenta\
     \ el daño infligido con los ataques."
   Brief: "|Poder| aumentado hasta el final del turno.\nEl |Poder| aumenta el daño\
     \ hecho con ataques."
-NoAttackDamageNextTurn:
-  Brief: No puede infligir daño en el próximo turno.
-  Description: No puede infligir daño en el próximo turno.
-  Name: Ruptura de Tiempo en el Próximo Turno
-NoAttackDamageThisTurn:
-  Name: Ruptura del Tiempo
-  Description: No puede infligir daño en este turno.
-  Brief: No puede infligir daño en este turno.
 TimeIsLimited:
   Name: Limite de Tiempo
   Description: Hasta el próximo turno del enemigo, las cartas necesitan {Mana} más
@@ -221,6 +209,9 @@ WindGirl:
   Name: Chica de la Diosa del Viento
   Description: La |Evasión| de {OwnerName} es reabastecido hasta {Level} al final
     de su turno.
+  Brief: "Cada vez que {OwnerName} gana el efecto |Chica de la Diosa del Viento|,\
+    \ ella gana una misma cantidad de |Evasión|.\nLa |Evasión| de {OwnerName} es reabastecido\
+    \ hasta una cierta cantidad al final de su turno."
 Interview:
   Name: Entrevista en Curso
   Description: '{OwnerName} lleva a cabo entrevistas en el sitio con respecto al incidente.'
@@ -257,15 +248,6 @@ Emi:
   Name: Interferencia Electromagnética
   Description: "{OwnerName} no puede actuar {Duration:plural one='hasta el final del\
     \ turno' other='durante los próximos % turnos'}."
-NoBaseManaThisTurn:
-  Brief: No obtienes maná del maná base al comienzo de este turno.
-  Name: Línea Temporal Rota
-  Description: No obtienes maná del maná base al comienzo de este turno.
-NoBaseManaNextTurn:
-  Brief: Al comienzo del próximo turno, niega cualquier maná que se obtenga de la
-    base de maná.
-  Name: Línea Temporal Rota del Siguiente Turno
-  Description: No obtienes maná del maná base al comienzo del siguiente turno.
 Vampire:
   Brief: '{OwnerName} gana vida igual al daño infligido sin bloquear. ¡Que miedo!'
   Name: Vampiro
@@ -286,6 +268,7 @@ LouguanJianSe:
 RockHard:
   Name: ¡Roca Dura!
   Description: '{OwnerName} recibe {Level} menos de daño de los ataques no bloqueados.'
+  Brief: '{OwnerName} recibe menos de daño de los ataques no bloqueados.'
 RockHardAura:
   Description: '{OwnerName} está protegido por una piedra angular, por lo que recibe
     {Level} menos daño de los ataques no bloqueados.'
@@ -627,6 +610,9 @@ DrawPhaseAddKnife:
     |Cuchillos| a la mano en su lugar.
   Brief: Omite la fase de robo de cartas del inicio del turno, agrega algunos |Cuchillos
     Arrojadizos| a la mano en su lugar.
+  ExtraDescription: "Omite la fase de robo de cartas del inicio del turno, agrega\
+    \ {Limit} |Cuchillos| a la mano en su lugar.\n{SelfName} está inactivo y solo\
+    \ se removerá después del turno en que se resuelva."
 DangerousMagicianSe:
   Description: Siempre que un |Cuchillo Arrojadizo| se activa, {PlayerName} gana {Level}
     |Pulso Temporal|.
@@ -670,7 +656,7 @@ PrismriverSe:
 SeeFengshuiSe:
   Description: "Al comienzo del turno de {PlayerName}, |Explora| {Scry}.\nCada vez\
     \ que se envía una carta de defensa a la pila de descartes mientras estas |Explorando|,\
-    \ gana {Block} |Bloqueo|."
+    \ gana {Block} de |Bloqueo|."
   Brief: "Al comienzo del turno de {PlayerName}, |Explora|.\nCada vez que se descarta\
     \ una carta de defensa mientras |Explorando|, gana |Bloqueo|."
   Name: Manipulación del Feng Shui
@@ -821,8 +807,8 @@ ColdPotionSe:
   Brief: Las |Pociones Inestables| también aplican |Frío| cuando se activa.
 ExtraDraw:
   Name: Intelecto de Hada
-  Brief: Al comienzo del próximo turno de {OwnerName}, roba cartas adicionales.
-  Description: Al comienzo del próximo turno de {OwnerName}, roba {Level} carta{Level:plural
+  Brief: Al comienzo del siguiente turno de {OwnerName}, roba cartas adicionales.
+  Description: Al comienzo del turno de {OwnerName}, roba {Level} carta{Level:plural
     one=' adicional' other='s adicionales'}.
 WhiteWorldSe:
   Name: Mundo de Blanco Puro
@@ -857,30 +843,14 @@ InvincibleEternal:
   Brief: '{OwnerName} no perderá mas de 1 de vida por cualquier daño recibido.'
 SplitPotionSe:
   Name: Químico Doble
-  Description: Las |Pociones Inestables| inflige daño a {Level} objetivo{Level:plural
-    one=' adicional' other='s adicionales'}.
+  Description: Las |Pociones Inestables| infligen daño {Level} ve{Level:Plural one='z
+    adicional' other='ces adicionales'}.
   Brief: Las |Pociones Inestables| infligen daño a varios objetivos adicionales.
 IceMatrixSe:
   Name: Matriz Congelada
   Brief: 'Siempre que {PlayerName} aplica |Frío| a un enemigo, gana |Armadura de Escarcha|.'
   Description: 'Siempre que {PlayerName} aplica |Frío| a un enemigo, gana {Level}
     |Armadura de Escarcha|.'
-Benwo:
-  Name: Id
-  Description: "|Id| es un |Estado Mental|, del cual sólo uno puede estar activo a\
-    \ la vez.\nDespués de jugar una carta, se sale del estado |Id|.\nEl daño de los\
-    \ ataques infligidos se duplica. Si una carta que |no es de ataque| se juega,\
-    \ se |Exilia| y gana 5 |Bloqueo|."
-  Brief: "|Id| es un |Estado Mental|, del cual sólo uno puede estar activo a la vez.\n\
-    Después de jugar una carta, se sale del estado |Id|.\nEl daño de los ataques infligidos\
-    \ se duplica. Si una carta que |no es de ataque| se juega, se |Exilia| y gana\
-    \ 5 |Bloqueo|."
-Chaowo:
-  Name: Super-Ego
-  Brief: "|Super-Ego| es un |Estado Mental|, del cual sólo uno puede estar activo\
-    \ a la vez.\nAl salir del |Super-Ego|, gana {Mana}."
-  Description: "|Super-Ego| es un |Estado Mental|, del cual sólo uno puede estar activo\
-    \ a la vez.\nAl salir del |Super-Ego|, gana {Mana}."
 IceVulnerable:
   Name: Congelación Profunda
   Brief: "{OwnerName} pierde el doble de vida.\nAl final del turno de {OwnerName},\
@@ -893,10 +863,10 @@ ForeverCoolSe:
     \ se activa, aplica |Frío| a enemigos aleatorios.\nCada vez que un enemigo gana\
     \ |Frío|, las |Compañeras| aleatorias en la mano ganan |Influencia|."
   Description: "Siempre que la |a:Habilidad Activa| o |u:Habilidad Definitiva| de\
-    \ una |Compañera| se activa, aplica |Frío| a un enemigo aleatorio {Level} ve{Level:plural\
-    \ one='z' other='ces'}.\nCada vez que un enemigo gana |Frío|, {Level} |Compañera{Level:plural\
-    \ one='' other='s'}| aleatoria{Level:plural one='' other='s'} en la mano gana\
-    \ {Level} de |Influencia|."
+    \ una |Compañera| se activa, aplica |Frío| a {Level} enemigo{Level:plural one='\
+    \ aleatorio' other='s aleatorios'}.\nCada vez que un enemigo gana |Frío|, {Level}\
+    \ |Compañera{Level:plural one='' other='s'}| aleatoria{Level:plural one='' other='s'}\
+    \ en la mano gana {Level} de |Influencia|."
 MoreFriendsSe:
   Name: Mariposa Social
   Description: "Al comienzo del turno de {PlayerName}, agrega {Level} carta{Level:plural\
@@ -999,26 +969,13 @@ HuiyeTimeSe:
     cada turno. ( {Count} Carta{Count:plural one=' restante' other='s restantes'}.
     )
   Name: Momento Fugaz
-Dunwu:
-  Name: Epifanía
-  Brief: "|Epifanía| es un |Estado Mental|, del cual sólo uno puede estar activo a\
-    \ la vez.\nLas cartas y el maná no se descartan al final del turno de {PlayerName}.\n\
-    Cuando se juega una carta cuyo coste no es 0, sale de la |Epifanía|."
-  Description: "|Epifanía| es un |Estado Mental|, del cual sólo uno puede estar activo\
-    \ a la vez.\nLas cartas y el maná no se descartan al final del turno de {PlayerName}.\n\
-    Cuando se juega una carta cuyo coste no es 0, sale de la |Epifanía|."
+  ExtraDescription: "Solo {Limit} carta{Limit:plural one='' other='s'} se pueden jugar\
+    \ en cada turno. ( {Count} Carta{Count:plural one=' restante' other='s restantes'}.\
+    \ )\n{SelfName} está inactivo y solo se removerá después del turno en que se resuelva."
 Starfall:
   Name: Lluvia de Estrellas
   Description: Después de |Explorar|, {OwnerName} recibe {Level} de daño.
   Brief: Después de |Explorar|, {OwnerName} recibe daño.
-DoubleJKSe:
-  Name: Doble Esper del Siglo
-  Description: "Al final del turno de {PlayerName}, si no fue un turno extra, toma\
-    \ un turno extra, reteniendo todo el |Bloqueo| ganado.\nSolo se pueden jugar hasta\
-    \ {Value1} carta{Value1:plural one='' other='s'} en ese turno."
-  Brief: "Al final del turno de {PlayerName}, si no fue un turno extra, toma un turno\
-    \ extra, conserva todo el |Bloqueo| ganado.\nDurante ese turno se puede jugar\
-    \ una cantidad limitada de cartas."
 ShirenKunchongSe:
   Name: Insecto Caníbal
   Brief: Cada vez que {OwnerName} gana una |Efecto Negativo|, {PlayerName} gana |Bloqueo|.
@@ -1055,15 +1012,15 @@ ControlNegative:
     \ de las |Muñecas|."
   Brief: "|Control| disminuido.\n|Controlar| aumenta ciertos efectos de las |Muñecas|."
 NextTurnBenwo:
-  Name: Introspección
+  Name: Pasión en el Siguiente Turno
   Description: Al comienzo del siguiente turno de {PlayerName}, entra en el estado
-    |Id|.
-  Brief: Al comienzo del siguiente turno de {PlayerName}, entra en el estado |Id|.
+    |Pasión|.
+  Brief: Al comienzo del siguiente turno de {PlayerName}, entra en el estado |Pasión|.
 NextTurnChaowo:
-  Name: Psicoanálisis
+  Name: Serenidad en el Siguiente Turno
   Description: Al comienzo del siguiente turno de {PlayerName}, entra en el estado
-    |Super-Ego|.
-  Brief: Al comienzo del siguiente turno de {PlayerName}, entra en el estado |Super-Ego|.
+    |Serenidad|.
+  Brief: Al comienzo del siguiente turno de {PlayerName}, entra en el estado |Serenidad|.
 WuyishiDNASe:
   Brief: Al final del turno de {PlayerName}, si no está en el estado |Epifanía|, pierde
     la partida.
@@ -1072,11 +1029,11 @@ WuyishiDNASe:
   Name: Genética de la Inconsciente
 BenwoTouyingSe:
   Name: Proyección del Ego
-  Brief: Al entrar |Id|, agrega {Level} cartas de ataque completamente aleatorias
-    a la mano que |cuestan temporalmente| 0 y tienen |Exilio|.
-  Description: Al entrar en |Id|, agrega {Level} carta de ataque{Level:plural one=''
-    other='s'} completamente aleatoria{Level:plural one='' other='s'} a la mano que
-    |cuesta{Level:plural one='' other='n'} temporalmente| {Mana} y tiene{Level:plural
+  Brief: Al entrar en el estado |Pasión|, agrega {Level} cartas de ataque completamente
+    aleatorias a la mano que |cuestan temporalmente| 0 y tienen |Exilio|.
+  Description: Al entrar en el estado |Pasión|, agrega {Level} carta de ataque{Level:plural
+    one='' other='s'} completamente aleatoria{Level:plural one='' other='s'} a la
+    mano que |cuesta{Level:plural one='' other='n'} temporalmente| {Mana} y tiene{Level:plural
     one='' other='n'} |Exilio|.
 ChaofanyinSe:
   Name: Hiperactiva
@@ -1089,18 +1046,18 @@ ChaofanyinSe:
     other='n'} temporalmente| {Mana} y tiene{Level:plural one='' other='n'} |Exilio|.
 ChaoyueZiwoSe:
   Name: Trascendencia
-  Description: Al final del turno de {PlayerName}, si está en |Super-Ego|, gana {Level}
-    de |Poder| y |Espíritu|.
-  Brief: Al final del turno de {PlayerName}, si está en |Super-Ego|, gana |Poder|
-    y |Espíritu|.
+  Description: Al final del turno de {PlayerName}, si está en el estado |Serenidad|,
+    gana {Level} de |Poder| y |Espíritu|.
+  Brief: Al final del turno de {PlayerName}, si está en el estado |Serenidad|, gana
+    |Poder| y |Espíritu|.
 HuiguiLizhiSe:
   Name: Regreso a la Cordura
-  Description: Al final del turno de {PlayerName}, entra en |Super-Ego|.
-  Brief: Al final del turno de {PlayerName}, entra en |Super-Ego|.
+  Description: Al final del turno de {PlayerName}, entra en el estado |Serenidad|.
+  Brief: Al final del turno de {PlayerName}, entra en el estado |Serenidad|.
 KongxiangshangSe:
   Name: Autorretención Ideal
-  Description: Cuando una carta de |Defensa Básica| se juega, entra en |Super-Ego|.
-  Brief: Cuando una carta de |Defensa Básica| se juega, entra en |Super-Ego|.
+  Description: Cuando una carta de |Defensa Básica| se juega, entra en el estado |Serenidad|.
+  Brief: Cuando una carta de |Defensa Básica| se juega, entra en el estado |Serenidad|.
 ShortLove:
   Name: Chispa de Amor
   Description: El siguiente carta |Básica| jugada aumenta su valor numérico en {Level}.
@@ -1111,12 +1068,94 @@ LongLove:
   Brief: Todas las cartas |Básicas| aumentan su valor numérico.
 SelfControlSe:
   Name: Autocontrol
-  Brief: Siempre que {PlayerName} inflija daño por un ataque mientras está en |Id|,
-    obtén |Barrera|.
+  Brief: Siempre que {PlayerName} inflija daño por un ataque mientras está en el estado
+    |Pasión|, obtén |Barrera|.
   Description: Siempre que {PlayerName} inflija daño por un ataque mientras está en
-    |Id|, obtén {Level} de |Barrera|.
+    el estado |Pasión|, obtén {Level} de |Barrera|.
 ZhuozhuangChengzhangSe:
   Name: Crecimiento Saludable
   Description: Al final del turno de {PlayerName}, agrega {Level1} |Vitalidad{Level1:plural
     one='' other='es'}| a la mano.
   Brief: Al final del turno de {PlayerName}, agrega |Vitalidades| a la mano.
+MindPeace:
+  Brief: "|Serenidad| es un |Estado Mental|, del cual sólo uno puede estar activo\
+    \ a la vez. Al comienzo del siguiente turno de {PlayerName}, se sale del |Estado\
+    \ mental| actual.\nAl salir del estado |Serenidad|, gana {Mana}."
+  Name: Serenidad
+  Description: "|Serenidad| es un |Estado Mental|, del cual sólo uno puede estar activo\
+    \ a la vez. Al comienzo del siguiente turno de {PlayerName}, se sale del |Estado\
+    \ mental| actual.\nAl salir del estado |Serenidad|, gana {Mana}."
+MindEnlight:
+  Brief: "|Epifanía| es un |Estado Mental|, del cual sólo uno puede estar activo a\
+    \ la vez. Al comienzo del siguiente turno de {PlayerName}, se sale del |Estado\
+    \ mental| actual.\nLas cartas y el maná no se descartan al final del turno."
+  Name: Epifanía
+  Description: "|Epifanía| es un |Estado Mental|, del cual sólo uno puede estar activo\
+    \ a la vez. Al comienzo del siguiente turno de {PlayerName}, se sale del |Estado\
+    \ mental| actual.\nLas cartas y el maná no se descartan al final del turno."
+Love:
+  Name: Amor
+  Description: "Al comienzo del turno de {PlayerName}, pierde 2 de |Amor|, roba {Draw}\
+    \ cartas y entra en el estado |Pasión|.\n"
+  Brief: Al comienzo del turno de {PlayerName}, pierde 2 de |Amor|, roba 3 cartas
+    y entra en el estado |Pasión|.
+MindPassion:
+  Name: Pasión
+  Description: "|Pasión| es un |Estado Mental|, del cual sólo uno puede estar activo\
+    \ a la vez. Al comienzo del siguiente turno de {PlayerName}, se sale del |Estado\
+    \ mental| actual.\nTodos los ataques se vuelven |Certeros|.\nCuando se juega una\
+    \ carta de ataque, se pierde 1 de |Amor| y se duplica su daño."
+  Brief: "|Pasión| es un |Estado Mental|, del cual sólo uno puede estar activo a la\
+    \ vez. Al comienzo del siguiente turno de {PlayerName}, se sale del |Estado mental|\
+    \ actual.\nTodos los ataques se vuelven |Certeros|.\nCuando se juega una carta\
+    \ de ataque, se pierde 1 de |Amor| y se duplica su daño."
+SuperExtraTurn:
+  Name: Doppelgangers del Siglo
+  Description: "Al final del |Turno Natural| de {PlayerName}, toma un turno extra.\n\
+    El |Bloqueo| y |Evasión| no se pierden al comienzo de ese turno extra, y solo\
+    \ se puede jugar {Level} carta{Level:plural one='' other='s'}.\nEstado del turno:\
+    \ {StatusString}."
+  Brief: "Al final del |Turno Natural| de {PlayerName}, toma un turno extra.\nEl |Bloqueo|\
+    \ y |Evasión| no se pierden al comienzo de ese turno extra, y solo se puede jugar\
+    \ {Level} carta{Level:plural one='' other='s'}."
+  ExtraDescription: "Al final del |Turno Natural| de {PlayerName}, toma un turno extra.\n\
+    El |Bloqueo| y |Evasión| no se pierden al comienzo de ese turno extra, y solo\
+    \ se puede jugar {Level} carta{Level:plural one='' other='s'}.\nEstado del turno:\
+    \ {Count} carta{Count:plural one='' other='s'} restante del turno de {SelfName}.\n"
+NextTurnGainGraze:
+  Name: Evasión en el Próximo Turno
+  Description: Al inicio del próximo turno de {OwnerName}, gana {Level} de |Evasión|.
+  Brief: Al inicio del próximo turno de {OwnerName}, gana |Evasión|.
+ClockCorpseSe:
+  Name: Cadáver del Reloj
+  Description: No se pueden robar cartas fuera de la fase de robo de este turno.
+  Brief: No se pueden robar cartas fuera de la fase de robo de este turno.
+  ExtraDescription: "No se pueden robar cartas fuera de la fase de robo de este turno.\n\
+    {SelfName} está inactivo y solo se removerá después del turno en que se resuelva."
+LunaClockSe:
+  Name: Reloj Lunar
+  Description: Los ataques de {PlayerName} no inflingen daño en este turno.
+  Brief: Los ataques de {PlayerName} no inflingen daño en este turno.
+  ExtraDescription: "Los ataques de {PlayerName} no inflingen daño en ese turno.\n\
+    {SelfName} está inactivo y solo se removerá después del turno en que se resuelva."
+BrokenTimelineSe:
+  Name: Línea Temporal Rota
+  Description: Al comienzo del siguiente turno de {PlayerName}, no se obtiene maná
+    de la base de maná.
+  Brief: Al comienzo del siguiente turno de {PlayerName}, no se obtiene maná de la
+    base de maná.
+  ExtraDescription: "Al comienzo del siguiente turno de {PlayerName}, no se obtiene\
+    \ maná de la base de maná.\n{SelfName} está inactivo y solo se removerá después\
+    \ del turno en que se resuelva."
+MeilingWaterSe:
+  Name: Acorralada
+  Description: Al comienzo del turno de {OwnerName}, pierde {Level} de vida.
+  Brief: Al comienzo del turno de {OwnerName}, pierde vida.
+YouxiangWakeSe:
+  Name: Madrugadora
+  Brief: Después de una cierta cantidad de turnos, ganas |Poder| y coloca cartas de
+    ataque aleatorias de la pila de robo hacia la mano.
+  Description: Al comienzo del {Count:ordinal one='siguiente' two='%º' pocos='%º'
+    other='%º'} turno de {PlayerName}, {Count:plural one='' other='a partir de ahora'},
+    gana {Level} de |Poder| y coloca {Limit} carta{Limit:plural one='' other='s'}
+    de ataque aleatorio de la pila de robo hacia la mano.

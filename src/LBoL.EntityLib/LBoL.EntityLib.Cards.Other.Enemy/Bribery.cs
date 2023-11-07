@@ -6,6 +6,7 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
+using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 using LBoL.EntityLib.EnemyUnits.Character;
 using LBoL.EntityLib.StatusEffects.Enemy;
@@ -32,5 +33,6 @@ public sealed class Bribery : Card
 		EnemyUnit longUnit = list.First();
 		yield return PerformAction.Chat(longUnit, ("Chat.LongBribery" + (Battle.BattleCardUsageHistory.Count((Card card) => card is Bribery) % 2 + 1)).Localize(), 3f);
 		yield return DebuffAction<LongEscape>(longUnit, 80);
+		yield return DebuffAction<FirepowerNegative>(longUnit, 1);
 	}
 }

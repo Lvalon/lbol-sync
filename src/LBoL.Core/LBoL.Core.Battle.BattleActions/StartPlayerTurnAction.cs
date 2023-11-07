@@ -39,19 +39,23 @@ public sealed class StartPlayerTurnAction : SimpleAction
 		}, hasViewer: true);
 		yield return CreatePhase("LoseBlock", () =>
 		{
-			TurnStartDontLoseBlock statusEffect = Unit.GetStatusEffect<TurnStartDontLoseBlock>();
-			if (statusEffect != null)
+			SuperExtraTurn statusEffect = Unit.GetStatusEffect<SuperExtraTurn>();
+			if (statusEffect == null || !statusEffect.IsInExtraTurnByThis)
 			{
-				int level = statusEffect.Level - 1;
-				statusEffect.Level = level;
-				if (statusEffect.Level == 0)
+				TurnStartDontLoseBlock statusEffect2 = Unit.GetStatusEffect<TurnStartDontLoseBlock>();
+				if (statusEffect2 != null)
 				{
-					React(new RemoveStatusEffectAction(statusEffect));
+					int level = statusEffect2.Level - 1;
+					statusEffect2.Level = level;
+					if (statusEffect2.Level == 0)
+					{
+						React(new RemoveStatusEffectAction(statusEffect2));
+					}
 				}
-			}
-			else
-			{
-				React(new LoseBlockShieldAction(Unit, Unit.Block, 0), null, ActionCause.TurnStart);
+				else
+				{
+					React(new LoseBlockShieldAction(Unit, Unit.Block, 0), null, ActionCause.TurnStart);
+				}
 			}
 		});
 		yield return CreateEventPhase("TurnStarting", Args, Battle.Player.TurnStarting);

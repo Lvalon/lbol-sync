@@ -191,10 +191,6 @@ public class BattleController
 
 	public GameEvent<GameEventArgs> RoundStarted { get; } = new GameEvent<GameEventArgs>();
 
-	public GameEvent<GameEventArgs> EnemyRoundStarting { get; } = new GameEvent<GameEventArgs>();
-
-	public GameEvent<GameEventArgs> EnemyRoundStarted { get; } = new GameEvent<GameEventArgs>();
-
 	public GameEvent<GameEventArgs> RoundEnding { get; } = new GameEvent<GameEventArgs>();
 
 	public GameEvent<GameEventArgs> RoundEnded { get; } = new GameEvent<GameEventArgs>();
@@ -882,7 +878,7 @@ public class BattleController
 			{
 				continue;
 			}
-			if (target.HasStatusEffect<ExtraTurn>())
+			if (target.HasStatusEffect<ExtraTurn>() || (target.HasStatusEffect<SuperExtraTurn>() && target.IsExtraTurn))
 			{
 				if (!statusEffect.Config.DurationDecreaseTiming.HasFlag(DurationDecreaseTiming.EndTurnForExtra))
 				{
@@ -982,10 +978,6 @@ public class BattleController
 		{
 			alife.UpdateTurnMoves();
 		}
-	}
-
-	internal void EnemyRound()
-	{
 	}
 
 	internal void EndRound()
@@ -1317,7 +1309,7 @@ public class BattleController
 	{
 		_turnCardUsageHistory.Add(card);
 		_battleCardUsageHistory.Add(card);
-		if (GameRun.IsAutoSeed && GameRun.JadeBox.Empty() && _turnCardUsageHistory.Count == 20)
+		if (GameRun.IsAutoSeed && GameRun.JadeBox.Empty() && _turnCardUsageHistory.Count == 30)
 		{
 			GameRun.AchievementHandler.UnlockAchievement(AchievementKey.CardsOneTurn);
 		}
@@ -1336,18 +1328,46 @@ public class BattleController
 			turnCounter = continuousTurnCount + 1;
 			continuousTurnCount = turnCounter;
 			Player.IsExtraTurn = isExtra;
+			SuperExtraTurn statusEffect = Player.GetStatusEffect<SuperExtraTurn>();
 			if (isExtra)
 			{
-				ExtraTurn statusEffect = Player.GetStatusEffect<ExtraTurn>();
-				if (statusEffect.Level == 1)
+				if (statusEffect == null)
 				{
-					yield return ResolveAction(new RemoveStatusEffectAction(statusEffect));
+					ExtraTurn statusEffect2 = Player.GetStatusEffect<ExtraTurn>();
+					if (statusEffect2.Level == 1)
+					{
+						yield return ResolveAction(new RemoveStatusEffectAction(statusEffect2));
+					}
+					else
+					{
+						turnCounter = statusEffect2.Level - 1;
+						statusEffect2.Level = turnCounter;
+					}
+				}
+				else if (statusEffect.Limit == 1)
+				{
+					statusEffect.Status = TurnStatus.ExtraTurnByThis;
+					statusEffect.Limit = 0;
 				}
 				else
 				{
-					turnCounter = statusEffect.Level - 1;
-					statusEffect.Level = turnCounter;
+					statusEffect.Status = TurnStatus.ExtraTurn;
+					ExtraTurn statusEffect3 = Player.GetStatusEffect<ExtraTurn>();
+					if (statusEffect3.Level == 1)
+					{
+						yield return ResolveAction(new RemoveStatusEffectAction(statusEffect3));
+					}
+					else
+					{
+						turnCounter = statusEffect3.Level - 1;
+						statusEffect3.Level = turnCounter;
+					}
 				}
+			}
+			else if (statusEffect != null)
+			{
+				statusEffect.Status = TurnStatus.NaturalTurn;
+				statusEffect.Limit = 1;
 			}
 			foreach (ICustomCounter value in _customCounterTable.Values)
 			{
@@ -1411,8 +1431,17 @@ public class BattleController
 				}
 			}
 			yield return ResolveAction(new EndPlayerTurnAction(Player));
-			if (!Player.HasStatusEffect<ExtraTurn>())
+			statusEffect = Player.GetStatusEffect<SuperExtraTurn>();
+			if (statusEffect == null)
 			{
+				if (!Player.HasStatusEffect<ExtraTurn>())
+				{
+					break;
+				}
+			}
+			else if (!Player.HasStatusEffect<ExtraTurn>() && statusEffect.Limit == 0)
+			{
+				statusEffect.Status = TurnStatus.OutTurn;
 				break;
 			}
 			isExtra = true;
@@ -1480,10 +1509,6 @@ public class BattleController
 			if (!BattleShouldEnd)
 			{
 				yield return PlayerTurnFlow();
-			}
-			if (!BattleShouldEnd)
-			{
-				yield return ResolveAction(new EnemyRoundAction());
 			}
 			if (!BattleShouldEnd)
 			{

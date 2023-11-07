@@ -100,6 +100,8 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 
 	private int _level;
 
+	private bool _showCount = true;
+
 	private int _count;
 
 	private int _limit;
@@ -172,6 +174,19 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 				_level = num;
 				NotifyChanged();
 			}
+		}
+	}
+
+	public bool ShowCount
+	{
+		get
+		{
+			return _showCount;
+		}
+		set
+		{
+			_showCount = value;
+			NotifyChanged();
 		}
 	}
 

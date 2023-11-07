@@ -23,4 +23,10 @@ public sealed class WindGirl : StatusEffect
 			yield return new ApplyStatusEffectAction<Graze>(Owner, Level - num);
 		}
 	}
+
+	public override bool Stack(StatusEffect other)
+	{
+		React(new ApplyStatusEffectAction<Graze>(Owner, other.Level));
+		return base.Stack(other);
+	}
 }

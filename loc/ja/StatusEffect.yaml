@@ -27,6 +27,7 @@ Servant:
 WindGirl:
   Name: 風神少女
   Description: '{OwnerName}のターン終了時、|グレイズ|が{Level}まで補充される。'
+  Brief: "|風神少女|を得た時、|風神少女|の値に等しいの|グレイズ|を得る。\n{OwnerName}のターン終了時、|グレイズ|が補充される。"
 RinAura:
   Name: 灼熱地獄
   Description: '{OwnerName}が召喚した怨霊の、撃ち返し弾のダメージが{Level}点増加する。'
@@ -150,18 +151,6 @@ CantDrawThisTurn:
   Name: ドロー無効
   Description: ターン終了までドローできない。
   Brief: ターン終了までドローできない。
-NoAttackDamageThisTurn:
-  Description: このターン中、攻撃ダメージを与えられない。
-  Brief: このターン中、攻撃ダメージを与えられない。
-  Name: 時空破損
-CantDrawNextTurn:
-  Name: 次ターンドロー無効
-  Description: 次のターンのドローフェイズ終了後、ターン終了までドローできない。
-  Brief: 次のターンのドローフェイズ終了後、ターン終了までドローできない。
-NoAttackDamageNextTurn:
-  Name: 次ターン時空破損
-  Description: 次のターン中、攻撃ダメージを与えられない。
-  Brief: 次のターン中、攻撃ダメージを与えられない。
 MaoyuBlock:
   Name: ふかふか
   Description: '{OwnerName}が攻撃されたとき{Level}点の|ブロック|を得る。'
@@ -183,10 +172,6 @@ PhoneBillSe:
 Lunatic:
   Description: "不思議な光が辺りの全員に影響を与えている。{OwnerName}は狂い、行動が強化される。\n{PlayerName}はターン開始時に{Mana}を得る。"
   Name: 狂気
-NoBaseManaNextTurn:
-  Description: 次ターン開始時、マナ基盤からマナを得られない。
-  Name: 次ターン壊れた時間軸
-  Brief: 次ターン開始時、マナ基盤からマナを得られない。
 DroneBlock:
   Brief: '{OwnerName}のターン終了時、|ブロック|を得る。'
   Name: ディフェンスマトリックス
@@ -197,10 +182,6 @@ LoveGirlDamageReduce:
 LoveGirlDamageIncrease:
   Description: '{OwnerName}の願いは叶った。彼女が受けるダメージが {Rate}% 増加する。'
   Name: 揺らぐ心
-NoBaseManaThisTurn:
-  Name: 壊れた時間軸
-  Description: ターン開始時、マナ基盤からマナを得られない。
-  Brief: ターン開始時、マナ基盤からマナを得られない。
 DeathVulnerable:
   Name: 病気
   Description: '{OwnerName}が倒されたとき、{PlayerName}は{Level}ターン分の|弱体|を得る。'
@@ -630,14 +611,6 @@ SihunYuSe:
 MadokaBowSe:
   Description: '{OwnerName}のターン開始時、{Level}枚のランダムな状態異常カードを山札に加える。'
   Name: 光輝く長弓
-Chaowo:
-  Name: 超自我
-  Description: '|超自我|状態から抜けたとき、{Mana}を得る。'
-  Brief: '|超自我|状態から抜けたとき、{Mana}を得る。'
-Benwo:
-  Description: '|イド|状態時、与えるダメージと受けるダメージが 2 倍になる。'
-  Name: イド
-  Brief: '|イド|状態時、与えるダメージと受けるダメージが 2 倍になる。'
 SingleJiandaoSe:
   Name: 半分の巨大な鋏
   Description: '{PlayerName}はカードをプレイするたびに、{Level}ダメージを受ける。'
@@ -782,7 +755,23 @@ ShirenKunchongSe:
   Brief: '{OwnerName}がデバフを受ける度、{PlayerName}は|ブロック|を得る。'
   Name: 人喰い虫
   Description: '{OwnerName}がデバフを受ける度、{PlayerName}は{Level}|ブロック|を得る。'
-DoubleJKSe:
-  Name: 世紀のダブルエスパー
-  Brief: "{PlayerName}が追加ターンでないターンを終了する度、ブロックを保留した状態で追加ターンを開始する。\nそのターン中、{PlayerName}はカードをある枚数しか使用できない。"
-  Description: "{PlayerName}が追加ターンでないターンを終了する度、ブロックを保留した状態で追加ターンを開始する。\nそのターン中、{PlayerName}はカードを{Value1}枚しか使用できない。"
+Love:
+  Name: 恋心
+MindEnlight:
+  Name: 悟り
+MindPeace:
+  Name: 平静
+SuperExtraTurn:
+  Brief: "{PlayerName}が|通常ターン|を終了する度、追加ターンを得る。\nこの効果で得た追加ターンでは|ブロック|と|グレイズ|が失われず、カードを{Value1}枚しか使用できない。"
+  Description: "{PlayerName}が|通常ターン|を終了する度、追加ターンを得る。\nこの効果で得た追加ターンでは|ブロック|と|グレイズ|が失われず、カードを{Value1}枚しか使用できない。\n\
+    現在のターン：{StatusString}"
+  ExtraDescription: "{PlayerName}が|通常ターン|を終了する度、追加ターンを得る。\nこの効果で得た追加ターンでは|ブロック|と|グレイズ|が失われず、カードを{Value1}枚しか使用できない。\n\
+    現在のターン：{SelfName}の効果による追加ターン。（カードを残り{Count}枚使用できる。）\n"
+NextTurnGainGraze:
+  Name: 次ターングレイズ
+  Description: '{OwnerName}の次のターン開始時、|グレイズ|{Level}を得る。'
+  Brief: '{OwnerName}の次のターン開始時、|グレイズ|{Level}を得る。'
+ClockCorpseSe:
+  Name: クロックコープス
+  Description: ドローフェイズの終了後にカードを追加で引く事が出来ない。
+  Brief: ドローフェイズの終了後にカードを追加で引く事が出来ない。

@@ -6,6 +6,7 @@ using JetBrains.Annotations;
 using LBoL.Base.Extensions;
 using LBoL.ConfigData;
 using LBoL.Core.Attributes;
+using LBoL.Core.StatusEffects;
 using UnityEngine;
 
 namespace LBoL.Core.Units;
@@ -18,6 +19,22 @@ public abstract class PlayerUnit : Unit
 	private readonly List<Doll> _dolls = new List<Doll>();
 
 	private int _dollSlotCount;
+
+	public bool IsSuperExtraTurn
+	{
+		get
+		{
+			if (!IsExtraTurn)
+			{
+				return false;
+			}
+			if (HasStatusEffect<SuperExtraTurn>())
+			{
+				return GetStatusEffect<SuperExtraTurn>().IsInExtraTurnByThis;
+			}
+			return false;
+		}
+	}
 
 	public PlayerUnitConfig Config { get; private set; }
 

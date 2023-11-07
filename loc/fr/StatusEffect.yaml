@@ -147,18 +147,6 @@ CantDrawThisTurn:
   Name: Annulation de Pioche
   Description: Impossible de piocher des cartes jusqu'à la fin du tour.
   Brief: Impossible de piocher des cartes jusqu'à la fin du tour.
-CantDrawNextTurn:
-  Name: Annulation de Pioche du Tour Suivant
-  Description: Ne peut pas piocher de cartes au tour suivant, après la phase de pioche.
-  Brief: Ne peut pas piocher de cartes au tour suivant, après la phase de pioche.
-NoAttackDamageNextTurn:
-  Description: Ne peut pas infliger de dégâts d'attaque au tour suivant.
-  Brief: Ne peut pas infliger de dégâts d'attaque au tour suivant.
-  Name: Espace-temps Brisé au Prochain Tour
-NoAttackDamageThisTurn:
-  Name: Espace-temps Brisé
-  Description: Ne peut pas infliger de dégâts d'attaque ce tour-ci.
-  Brief: Ne peut pas infliger de dégâts d'attaque ce tour-ci.
 DeathVulnerable:
   Description: Lorsque {OwnerName} est vaincu, {PlayerName} gagne {Level} |Vulnérable{Level:plural
     one='' other='s'}|.
@@ -179,6 +167,9 @@ WindGirl:
   Description: l'|Esquive| de {OwnerName} est réapprovisionné à {Level} à la fin de
     son tour.
   Name: Fille du Dieu du Vent
+  Brief: "Chaque fois que {OwnerName} gagne |Fille du Dieu du Vent|, elle gagne autant\
+    \ d'|Esquive|.\nL'|Esquive| de {OwnerName} est reconstituée jusqu'à un montant\
+    \ fixe à la fin de son tour."
 RinSummon:
   Description: "{OwnerName} peut raviver {Level} esprit{Level:plural one=' vengeur'\
     \ other='s vengeurs'}.\nUn est ajouté tous les {Limit} tour{Limit:plural one=''\
@@ -459,6 +450,7 @@ TurnStartPurify:
 RockHard:
   Name: Tête Dure !
   Description: '{OwnerName} subit {Level} dégâts en moins des attaques non bloquées.'
+  Brief: '{OwnerName} subit moins de dégâts des attaques non bloquées.'
 LouguanJianSe:
   Name: Roukanken
   Description: Après que {OwnerName} ait infligé des dégâts d'attaque, {Level} |Verrouillé|
@@ -770,6 +762,9 @@ DrawPhaseAddKnife:
     de lancer| dans la main à la place.
   Brief: Ignorez la phase de pioche au début du tour, ajoutez des |Couteaux de lancer|
     dans la main à la place.
+  ExtraDescription: "Sautez la phase de pioche de carte du début du tour, ajoutez\
+    \ {Limit} |Couteau{Limit:plural one='' other='x'} de lancer| dans la main à la\
+    \ place.\n{SelfName} est inactif et ne sera supprimé qu'une fois résolu."
 DangerousMagicianSe:
   Name: Illusionniste Dangereuse
   Brief: Chaque fois qu'un |Couteau de lancer| est utilisé, {PlayerName} gagne des
@@ -846,30 +841,6 @@ SihunYuSe:
   Description: Lorsque {OwnerName} finit son tour, elle attire des ennemis aléatoires
     dans le combat.
   Name: Pendentif du Mal
-NoBaseManaNextTurn:
-  Brief: Ne gagne pas de mana de base au début du tour suivant.
-  Name: Chronologie Brisée au Prochain Tour
-  Description: Ne gagne pas de mana de base au début du tour suivant.
-NoBaseManaThisTurn:
-  Name: Chronologie Brisée
-  Description: Ne gagne pas de mana de base au début du tour.
-  Brief: Ne gagne pas de mana de base au début du tour.
-Benwo:
-  Name: Ego
-  Description: "|Ego| est un |état d'esprit|, et un seul |état d'esprit| peut exister\
-    \ à la fois.\nAprès avoir joué une carte, quittez l'état d'|Ego|.\nLes dégâts\
-    \ d'attaque infligés sont doublés. Si une carte non-|Attaque| est jouée, |Exilez|-la\
-    \ et gagnez 5 |Boucliers|."
-  Brief: "|Ego| est un |état d'esprit|, et un seul |état d'esprit| peut exister à\
-    \ la fois.\nAprès avoir joué une carte, quittez l'état d'|Ego|.\nLes dégâts d'attaque\
-    \ infligés sont doublés. Si une carte non-|Attaque| est jouée, |Exilez|-la et\
-    \ gagnez 5 |Boucliers|."
-Chaowo:
-  Name: Super-ego
-  Description: "Le |Super-ego| est un |état d'esprit|, et un seul |état d'esprit|\
-    \ peut exister à la fois.\nGagnez {Mana} en quittant l'état de |Super-ego|."
-  Brief: "Le |Super-ego| est un |état d'esprit|, et un seul |état d'esprit| peut exister\
-    \ à la fois.\nGagnez {Mana} en quittant l'état de |Super-ego|."
 FoxCharm:
   Name: Charme de Renarde
   Description: "Seules {Limit} cartes peuvent être jouées en un tour, il reste {Count}\
@@ -1056,6 +1027,10 @@ HuiyeTimeSe:
   Description: Seule{Limit:plural one='' other='s'} {Limit} carte{Limit:plural one='
     peut être jouée' other='s peuvent être jouées'} ce tour. Il reste {Count} carte{Count:plural
     one='' other='s'}.
+  ExtraDescription: "Seule{Limit:plural one='' other='s'} {Limit} carte{Limit:plural\
+    \ one=' peut être jouée' other='s peuvent être jouées'} à chaque tour. ( {Count}\
+    \ restant )\n{SelfName} est inactif et ne sera supprimé qu'après le tour où il\
+    \ sera résolu."
 TempControl:
   Name: Contrôle Temporaire
   Brief: "Pendant un tour, gagnez des points de contrôle.\nLa manipulation améliore\
@@ -1080,16 +1055,6 @@ ControlNegative:
     \ améliore l'effet de certaines marionnettes."
   Brief: "Perdez des points de contrôle.\nLa manipulation améliore l'effet de certaines\
     \ marionnettes."
-Dunwu:
-  Name: Épiphanie
-  Description: "|Épiphanie| est une sorte d'|état d'esprit|, et un seul type d'|état\
-    \ d'esprit| peut exister à la fois.\nNe perd pas le mana et les cartes de sa main\
-    \ à la fin du tour.\nQuittez |Épiphanie| après avoir joué une carte dont le coût\
-    \ total est supérieur à 0."
-  Brief: "|Épiphanie| est une sorte d'|état d'esprit|, et un seul type d'|état d'esprit|\
-    \ peut exister à la fois.\nNe perd pas le mana et les cartes de sa main à la fin\
-    \ du tour.\nQuittez |Épiphanie| après avoir joué une carte dont le coût total\
-    \ est supérieur à 0."
 Starfall:
   Description: Après une |Sonde|, subissez {Level} dégât{Level:plural one='' other='s'].
   Brief: Après une |Sonde|, subissez des dégâts.
@@ -1099,15 +1064,6 @@ ShirenKunchongSe:
   Brief: '{PlayerName} gagne des |Boucliers| lorsque {OwnerName} reçoit un |Malus|.'
   Description: "{PlayerName} gagne {Level} |Bouclier{Level:plural one='' other='s'}|\
     \ lorsque {OwnerName} reçoit un |Malus|."
-DoubleJKSe:
-  Description: "Lorsque {PlayerName} termine son tour, si ce tour n'est pas un tour\
-    \ supplémentaire, gardez tout |bouclier| gagné et effectuez un tour supplémentaire.\n\
-    Seule{Level:plural one='' other='s'} {Level} carte{Level:plural one=' peut être\
-    \ jouée' other='s peuvent être jouées'} ce tour-là."
-  Name: Double Esper du Siècle
-  Brief: "Lorsque {PlayerName} termine son tour, si ce tour n'est pas un tour supplémentaire,\
-    \ gardez tout |bouclier| gagné et effectuez un tour supplémentaire.\nUn nombre\
-    \ limité de cartes peut être joué ce tour-là."
 YukariFriendSe:
   Name: Frontière de la Fantaisie
   Description: Lorsque {PlayerName} débute son tour, ajoutez {Level:plural one='%
@@ -1117,13 +1073,13 @@ YukariFriendSe:
   Brief: Lorsque {PlayerName} débute son tour, ajoutez des cartes neutres tricolores
     aléatoires à la main. Elles coûtent |temporairement| {Mana} et ont |Éthéré|.
 NextTurnChaowo:
-  Description: Lorsque {PlayerName} débute son tour, entrez en état de |Super-ego|.
-  Brief: Lorsque {PlayerName} débute son tour, entrez en état de |Super-ego|.
-  Name: Psychanalyse
+  Description: Lorsque {PlayerName} débute son tour, entrez dans l'état |Calme|.
+  Brief: Lorsque {PlayerName} débute son tour, entrez dans l'état |Calme|.
+  Name: Calme Naissant
 NextTurnBenwo:
-  Description: Lorsque {PlayerName} finit son tour, entrez en état d'|Ego|.
-  Name: Introspection
-  Brief: Lorsque {PlayerName} finit son tour, entrez en état d'|Ego|.
+  Description: Lorsque {PlayerName} finit son tour, entrez dans l'état |Passion|.
+  Name: Passion Naissante
+  Brief: Lorsque {PlayerName} finit son tour, entrez dans l'état |Passion|.
 WuyishiDNASe:
   Description: Lorsque {PlayerName} finit son tour, s'il n'est pas en |Épiphanie|,
     vous perdez la partie.
@@ -1132,14 +1088,14 @@ WuyishiDNASe:
     perdez la partie.
 BenwoTouyingSe:
   Name: Projection de l'Ego
-  Description: Lorsque vous entrez en état d'|Ego|, ajoutez {Level} carte{Level:plural
+  Description: Lorsque vous entrez dans l'état |Passion|, ajoutez {Level} carte{Level:plural
     one='' other='s'} d'attaque complètement aléatoire{Level:plural one='' other='s'}
     à votre main, qui |coûte{Level:plural one='' other='nt'} temporairement| {Mana}
     et {Level:plural one='a' other='ont'} |Exil|.
-  Brief: Lorsque vous entrez en état d'|Ego|, ajoutez {Level} carte{Level:plural one=''
-    other='s'} d'attaque complètement aléatoire{Level:plural one='' other='s'} à votre
-    main, qui |coûte{Level:plural one='' other='nt'} temporairement| 0 et {Level:plural
-    one='a' other='ont'} |Exil|.
+  Brief: Lorsque vous entrez dans l'état |Passion|, ajoutez {Level} carte{Level:plural
+    one='' other='s'} d'attaque complètement aléatoire{Level:plural one='' other='s'}
+    à votre main, qui |coûte{Level:plural one='' other='nt'} temporairement| 0 et
+    {Level:plural one='a' other='ont'} |Exil|.
 ChaofanyinSe:
   Name: Hyperréactivité
   Brief: Lorsqu'une carte non-|copie| avec |Instinct| est jouée et ne déclenche pas
@@ -1151,19 +1107,19 @@ ChaofanyinSe:
     {Level:plural one='a' other='ont'} |Exil|.
 ChaoyueZiwoSe:
   Name: Dépassement de Soi
-  Description: Lorsque {PlayerName} finit son tour, si vous êtes en état de |Super-Ego|,
+  Description: Lorsque {PlayerName} finit son tour, si vous êtes en état |Calme|,
     gagnez {Level} |Puissance{Level:plural one='' other='s'}| et |Esprit{Level:plural
     one='' other='s'}|.
-  Brief: Lorsque {PlayerName} finit son tour, si vous êtes en état de |Super-Ego|,
-    gagnez de la |Puissance| et de l'|Esprit|.
+  Brief: Lorsque {PlayerName} finit son tour, si vous êtes en état |Calme|, gagnez
+    de la |Puissance| et de l'|Esprit|.
 HuiguiLizhiSe:
   Name: Retour à la Raison
-  Description: Lorsque {PlayerName} finit son tour, entrez en état de |Super-ego|.
-  Brief: Lorsque {PlayerName} finit son tour, entrez en état de |Super-ego|.
+  Description: Lorsque {PlayerName} finit son tour, entrez dans l'état |Calme|.
+  Brief: Lorsque {PlayerName} finit son tour, entrez dans l'état |Calme|.
 KongxiangshangSe:
   Name: Gardien de la Personnalité Utopique
-  Description: Lorsqu'une |défense de base| est jouée, entrez en état de |Super-ego|.
-  Brief: Lorsqu'une |défense de base| est jouée, entrez en état de |Super-ego|.
+  Description: Lorsqu'une |défense de base| est jouée, entrez dans l'état |Calme|.
+  Brief: Lorsqu'une |défense de base| est jouée, entrez dans l'état |Calme|.
 ShortLove:
   Name: Étincelle d'Amour
   Brief: La prochaine carte |de base| jouée voit sa valeur numérique augmentée.
@@ -1176,12 +1132,103 @@ LongLove:
   Brief: Toutes les cartes |de base| voient leur valeur numérique augmentée.
 SelfControlSe:
   Name: Maîtrise de Soi
-  Description: Chaque fois que {PlayerName} inflige des dégâts d'attaque en état d'|Ego|,
-    gagnez {Level} |Barrière{Level:plural one='' other='s'}|.
-  Brief: Chaque fois que {PlayerName} inflige des dégâts d'attaque en état d'|Ego|,
+  Description: Chaque fois que {PlayerName} inflige des dégâts d'attaque dans l'état
+    |Passion|, gagnez {Level} |Barrière{Level:plural one='' other='s'}|.
+  Brief: Chaque fois que {PlayerName} inflige des dégâts d'attaque dans l'état |Passion|,
     gagnez de la |Barrière|.
 ZhuozhuangChengzhangSe:
   Name: Croissance Saine
   Description: Lorsque {PlayerName} finit son tour, ajoutez {Level} |Vitalité{Level:plural
     one='' other='s'}| à la main.
   Brief: Lorsque {PlayerName} finit son tour, ajoutez des |Vitalités| à la main.
+MindPassion:
+  Description: "|Passion| est un |État mental|, un seul peut être actif à la fois.\
+    \ Lorsque {PlayerName} débute son prochain tour, quittez |l'état mental| actuel.\n\
+    Toutes les attaques deviennent |Précises|.\nLorsqu'une carte d'attaque est jouée,\
+    \ perdez 1 |Amour| et doublez ses dégâts."
+  Name: Passion
+  Brief: "|Passion| est un |État mental|, un seul peut être actif à la fois. Lorsque\
+    \ {PlayerName} débute son prochain tour, quittez |l'état mental| actuel.\nToutes\
+    \ les attaques deviennent |Précises|.\nLorsqu'une carte d'attaque est jouée, perdez\
+    \ 1 |Amour| et doublez ses dégâts."
+Love:
+  Name: Amour
+  Description: "Lorsque {PlayerName} débute son tour, perdez 2 |Amours|, piochez {Draw}\
+    \ carte{Draw:plural one='' other='s'} et entrez dans l'état |Passion|.\n"
+  Brief: Lorsque {PlayerName} débute son tour, perdez 2 |Amours|, piochez 3 cartes
+    et entrez dans l'état |Passion|.
+MindPeace:
+  Name: Calme
+  Description: "|Calme| est un |État mental|, un seul peut être actif à la fois. Lorsque\
+    \ {PlayerName} débute son prochain tour, quittez |l'état mental| actuel.\nEn quittant\
+    \ |Calme|, gagnez {Mana}."
+  Brief: "|Calme| est un |État mental|, un seul peut être actif à la fois. Lorsque\
+    \ {PlayerName} débute son prochain tour, quittez |l'état mental| actuel.\nEn quittant\
+    \ |Calme|, gagnez {Mana}."
+MindEnlight:
+  Name: Épiphanie
+  Description: "|Epiphanie| est un |État mental|, un seul peut être actif à la fois.\
+    \ Lorsque {PlayerName} débute son prochain tour, quittez |l'état mental| actuel.\n\
+    Les cartes et le mana ne sont pas défaussés à la fin du tour."
+  Brief: "|Epiphanie| est un |État mental|, un seul peut être actif à la fois. Lorsque\
+    \ {PlayerName} débute son prochain tour, quittez |l'état mental| actuel.\nLes\
+    \ cartes et le mana ne sont pas défaussés à la fin du tour."
+NextTurnGainGraze:
+  Name: Esquive au Prochain Tour
+  Brief: Lorsque {OwnerName} débute son prochain tour, gagnez de l'|Esquive|.
+  Description: Lorsque {OwnerName} débute son prochain tour, gagnez {Level} |Esquive{Level:plural
+    one='' other='s'}|.
+LunaClockSe:
+  Name: Espace-temps endommagé
+  Description: Les attaques de {PlayerName} n'infligent aucun dégât ce tour-ci.
+  Brief: Les attaques de {PlayerName} n'infligent aucun dégât ce tour-ci.
+  ExtraDescription: "Les attaques de {PlayerName} n'infligent aucun dégât ce tour-ci.\n\
+    {SelfName} est inactif et ne sera supprimé qu'après le tour où il sera résolu."
+BrokenTimelineSe:
+  Name: Chronologie Brisée
+  Description: Lorsque {PlayerName} débute son prochain tour, ne gagnez aucun mana
+    de la base de mana.
+  Brief: Lorsque {PlayerName} débute son prochain tour, ne gagnez aucun mana de la
+    base de mana.
+  ExtraDescription: "Lorsque {PlayerName} débute son prochain tour, ne gagnez aucun\
+    \ mana de la base de mana.\n{SelfName} est inactif et ne sera supprimé qu'après\
+    \ le tour où il sera résolu."
+MeilingWaterSe:
+  Name: Acculée
+  Description: Lorsque {OwnerName} débute son tour, perdez {Level} point{Level:plural
+    one='' other='s'} de vie.
+  Brief: Lorsque {OwnerName} débute son tour, perdez de la vie.
+YouxiangWakeSe:
+  Name: Lève-tôt
+  Brief: Après un certain nombre de tours, gagnez de la |Puissance| et placez des
+    cartes d'attaque aléatoires de la pioche dans la main.
+  Description: Lorsque {PlayerName} débute son {Count:ordinal one='prochain' two='%nd'
+    other='%ème'} tour {Count:plural one='' other='à partir de maintenant'}, gagnez
+    {Level} |Puissance{Level:plural one='' other='s'}| et mettez {Limit} {Limit:plural
+    one='carte d'attaque aléatoire' other='cartes d'attaque aléatoires'} de la pioche
+    dans la main.
+SuperExtraTurn:
+  Name: Double ESPer du Siècle
+  Description: "Lorsque {PlayerName} finit son |Tour Naturel|, jouez un tour supplémentaire.\n\
+    |Boucliers| et |Esquives| ne sont pas perdus au début de ce tour supplémentaire,\
+    \ et seule{Level:plural one=' %' other='s %'} carte{Level:plural one=' peut être\
+    \ jouée' other='s peuvent être jouées'} .\nStatut du tour : {StatusString}."
+  Brief: "Lorsque {PlayerName} finit son |Tour Naturel|, jouez un tour supplémentaire.\n\
+    |Boucliers| et |Esquives| ne sont pas perdus au début de ce tour supplémentaire,\
+    \ et seule{Level:plural one=' %' other='s %'} carte{Level:plural one=' peut être\
+    \ jouée' other='s peuvent être jouées'} ."
+  ExtraDescription: "Lorsque {PlayerName} finit son |Tour Naturel|, jouez un tour\
+    \ supplémentaire.\n|Boucliers| et |Esquives| ne sont pas perdus au début de ce\
+    \ tour supplémentaire, et seule{Level:plural one=' %' other='s %'} carte{Level:plural\
+    \ one=' peut être jouée' other='s peuvent être jouées'} .\nStatut du tour : {Count}\
+    \ carte{Count:plural one=' restante' other='s restantes'} dans le tour supplémentaire\
+    \ de {SelfName}.\n"
+ClockCorpseSe:
+  Name: Cadavre d'Horloge
+  Description: Les cartes ne peuvent pas être piochées en dehors de l’étape de pioche
+    ce tour-ci.
+  Brief: Les cartes ne peuvent pas être piochées en dehors de l’étape de pioche ce
+    tour-ci.
+  ExtraDescription: "Les cartes ne peuvent pas être piochées en dehors de l’étape\
+    \ de pioche ce tour-ci.\n{SelfName} est inactif et ne sera supprimé qu'après le\
+    \ tour où il sera résolu."

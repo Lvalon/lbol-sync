@@ -8,6 +8,7 @@ using DG.Tweening.Plugins.Options;
 using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.Core;
+using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Stations;
 using LBoL.Core.StatusEffects;
@@ -161,6 +162,9 @@ public class SystemBoard : UiPanel
 	[SerializeField]
 	private TextMeshProUGUI doremyLevel;
 
+	[SerializeField]
+	private TextMeshProUGUI battleStatusText;
+
 	[Header("Exhibit")]
 	public RectTransform exhibitPanel;
 
@@ -193,7 +197,7 @@ public class SystemBoard : UiPanel
 
 	private readonly List<ExhibitWidget> _exhibitWidgets = new List<ExhibitWidget>();
 
-	private List<ExhibitWidget> _exhibitWidgetsSorted = new List<ExhibitWidget>();
+	public List<ExhibitWidget> sortedExhibitWidgets = new List<ExhibitWidget>();
 
 	private Dictionary<ExhibitWidget, float> _losingExhibitWidgets = new Dictionary<ExhibitWidget, float>();
 
@@ -229,6 +233,8 @@ public class SystemBoard : UiPanel
 			}
 		}
 	}
+
+	public BattleStatus BattleStatus { get; set; }
 
 	public Button DeckButton => deckButton;
 
@@ -279,6 +285,7 @@ public class SystemBoard : UiPanel
 		SimpleTooltipSource.CreateWithTooltipKey(baseManaContent.gameObject, "BaseMana").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		InitialVersionAndSeed();
 		doremyLevel.gameObject.SetActive(value: false);
+		battleStatusText.gameObject.SetActive(value: false);
 		ExhibitPanelShortSize = exhibitPanel.sizeDelta;
 		pageLeft.onClick.AddListener(PageLeftClicked);
 		pageRight.onClick.AddListener(PageRightClicked);
@@ -347,6 +354,10 @@ public class SystemBoard : UiPanel
 			SetCharacter(GameRun.Player.Id, GameRun.Player.Name);
 			SetStageLevel(gameRun.CurrentStage?.Level ?? 0);
 			SetLevel(gameRun.CurrentStage?.Level ?? 0);
+		}
+		if (Battle != null)
+		{
+			RefreshBattleStatus();
 		}
 	}
 
@@ -743,6 +754,46 @@ public class SystemBoard : UiPanel
 		doremyLevel.gameObject.SetActive(show);
 	}
 
+	public void SetBattleStatus(BattleStatus status)
+	{
+		BattleStatus = status;
+		RefreshBattleStatus();
+	}
+
+	private void RefreshBattleStatus()
+	{
+		switch (BattleStatus)
+		{
+		case BattleStatus.OutOfBattle:
+			battleStatusText.gameObject.SetActive(value: false);
+			break;
+		case BattleStatus.BattleStart:
+			battleStatusText.text = "Game.BattleStart".Localize();
+			battleStatusText.gameObject.SetActive(value: true);
+			break;
+		case BattleStatus.PlayerTurn:
+		{
+			string text = string.Format("Game.RoundCounter".Localize(), Battle.RoundCounter);
+			text += "  ";
+			text = ((Battle.RoundCounter != Battle.Player.TurnCounter) ? (text + string.Format("Game.PlayerNameTurnCounter".Localize(), Battle.Player.ShortName, Battle.Player.TurnCounter)) : (text + string.Format("Game.PlayerNameTurn".Localize(), Battle.Player.ShortName)));
+			battleStatusText.text = text;
+			battleStatusText.gameObject.SetActive(value: true);
+			break;
+		}
+		case BattleStatus.EnemyTurn:
+		{
+			string text = string.Format("Game.RoundCounter".Localize(), Battle.RoundCounter);
+			text += "  ";
+			text += "Game.EnemyTurn".Localize();
+			battleStatusText.text = text;
+			battleStatusText.gameObject.SetActive(value: true);
+			break;
+		}
+		default:
+			throw new ArgumentOutOfRangeException();
+		}
+	}
+
 	public void OnExhibitAdded(Exhibit exhibit, float delay)
 	{
 		ExhibitWidget newWidget = CreateExhibitWidget(exhibit);
@@ -755,12 +806,12 @@ public class SystemBoard : UiPanel
 		}
 		newWidget.GetComponent<CanvasGroup>().alpha = 0f;
 		SortExhibits();
-		int num = _exhibitWidgetsSorted.IndexOf(newWidget);
-		if (num != _exhibitWidgetsSorted.Count - 1)
+		int num = sortedExhibitWidgets.IndexOf(newWidget);
+		if (num != sortedExhibitWidgets.Count - 1)
 		{
-			for (int i = num + 1; i < _exhibitWidgetsSorted.Count; i++)
+			for (int i = num + 1; i < sortedExhibitWidgets.Count; i++)
 			{
-				_exhibitWidgetsSorted[i].transform.DOLocalMoveX(cellSize.x + spacing.x, delay).SetRelative();
+				sortedExhibitWidgets[i].transform.DOLocalMoveX(cellSize.x + spacing.x, delay).SetRelative();
 			}
 		}
 		newWidget.GetComponent<CanvasGroup>().DOFade(1f, 0f).SetDelay(delay)
@@ -798,75 +849,70 @@ public class SystemBoard : UiPanel
 
 	private void SortExhibits()
 	{
-		_exhibitWidgetsSorted.Clear();
+		sortedExhibitWidgets.Clear();
 		_exhibitWidgets.ForEach((ExhibitWidget i) =>
 		{
-			_exhibitWidgetsSorted.Add(i);
+			sortedExhibitWidgets.Add(i);
 		});
 		List<ExhibitWidget> list = new List<ExhibitWidget>();
 		int num = 0;
 		int num2 = 0;
-		foreach (ExhibitWidget item in _exhibitWidgetsSorted)
+		foreach (ExhibitWidget sortedExhibitWidget in sortedExhibitWidgets)
 		{
-			if (item.Exhibit.Config.Rarity == Rarity.Mythic)
+			if (sortedExhibitWidget.Exhibit.Config.Rarity == Rarity.Mythic)
 			{
-				list.Insert(num2++, item);
+				list.Insert(num2++, sortedExhibitWidget);
 				num++;
 			}
-			else if (item.Exhibit.Config.Rarity == Rarity.Shining)
+			else if (sortedExhibitWidget.Exhibit.Config.Rarity == Rarity.Shining)
 			{
-				list.Insert(num++, item);
+				list.Insert(num++, sortedExhibitWidget);
 			}
 			else
 			{
-				list.Add(item);
+				list.Add(sortedExhibitWidget);
 			}
 		}
-		_exhibitWidgetsSorted = list;
+		sortedExhibitWidgets = list;
 	}
 
 	private void GridExhibits()
 	{
-		for (int i = 0; i < _exhibitWidgetsSorted.Count; i++)
+		for (int i = 0; i < sortedExhibitWidgets.Count; i++)
 		{
-			RectTransform component = _exhibitWidgetsSorted[i].GetComponent<RectTransform>();
+			RectTransform component = sortedExhibitWidgets[i].GetComponent<RectTransform>();
 			component.anchorMin = new Vector2(0f, 0.5f);
 			component.anchorMax = new Vector2(0f, 0.5f);
 			component.pivot = new Vector2(0f, 0.5f);
 			component.sizeDelta = cellSize;
 			component.anchoredPosition = new Vector2(padding.x + (float)i * (cellSize.x + spacing.x), 0f);
 		}
-		scrollRect.content.sizeDelta = new Vector2(padding.x + (float)_exhibitWidgetsSorted.Count * (cellSize.x + spacing.x), 0f);
+		scrollRect.content.sizeDelta = new Vector2(padding.x + (float)sortedExhibitWidgets.Count * (cellSize.x + spacing.x), 0f);
 	}
 
 	private ExhibitWidget CreateExhibitWidget(Exhibit exhibit)
 	{
-		ExhibitWidget exhibitWidget = UnityEngine.Object.Instantiate(exhibitTemplate, scrollRect.content);
-		RectTransform component = exhibitWidget.GetComponent<RectTransform>();
+		ExhibitWidget widget = UnityEngine.Object.Instantiate(exhibitTemplate, scrollRect.content);
+		RectTransform component = widget.GetComponent<RectTransform>();
 		component.anchorMin = new Vector2(0f, 0.5f);
 		component.anchorMax = new Vector2(0f, 0.5f);
 		component.pivot = new Vector2(0f, 0.5f);
 		component.sizeDelta = cellSize;
-		exhibitWidget.gameObject.name = "Exhibit: " + exhibit.Id;
-		exhibitWidget.gameObject.SetActive(value: true);
-		exhibitWidget.Exhibit = exhibit;
-		exhibitWidget.gameObject.AddComponent<Button>().onClick.AddListener(() =>
+		widget.gameObject.name = "Exhibit: " + exhibit.Id;
+		widget.gameObject.SetActive(value: true);
+		widget.Exhibit = exhibit;
+		widget.ExhibitClicked += () =>
 		{
-			OnExhibitClick(exhibit);
-		});
-		exhibitWidget.transform.position = NewExhibitWorldPosition(exhibit);
-		_exhibitWidgets.Add(exhibitWidget);
-		return exhibitWidget;
+			UiManager.GetPanel<ExhibitInfoPanel>().Show(widget.Exhibit);
+		};
+		widget.transform.position = NewExhibitWorldPosition(exhibit);
+		_exhibitWidgets.Add(widget);
+		return widget;
 	}
 
 	public ExhibitWidget FindExhibit(Exhibit exhibit)
 	{
 		return _exhibitWidgets.FirstOrDefault((ExhibitWidget widget) => widget.Exhibit == exhibit);
-	}
-
-	public void OnExhibitClick(Exhibit exhibit)
-	{
-		UiManager.GetPanel<ExhibitInfoPanel>().Show((_exhibitWidgetsSorted.Select((ExhibitWidget e) => e.Exhibit).ToList(), exhibit));
 	}
 
 	private void PageLeftClicked()
@@ -881,18 +927,18 @@ public class SystemBoard : UiPanel
 
 	public Vector3 NewExhibitWorldPosition(Exhibit newExhibit)
 	{
-		List<ExhibitWidget> exhibitWidgetsSorted = _exhibitWidgetsSorted;
-		if (_exhibitWidgets.Empty() || _exhibitWidgetsSorted.Empty())
+		List<ExhibitWidget> list = sortedExhibitWidgets;
+		if (_exhibitWidgets.Empty() || sortedExhibitWidgets.Empty())
 		{
 			return scrollRect.content.TransformPoint(new Vector2(padding.x, 0f));
 		}
 		Rarity rarity = newExhibit.Config.Rarity;
 		if (rarity == Rarity.Shining || rarity == Rarity.Mythic)
 		{
-			int num = exhibitWidgetsSorted.Count - 1;
+			int num = list.Count - 1;
 			while (num >= 0)
 			{
-				if (exhibitWidgetsSorted[num].Exhibit.Config.Rarity < newExhibit.Config.Rarity)
+				if (list[num].Exhibit.Config.Rarity < newExhibit.Config.Rarity)
 				{
 					if (num == 0)
 					{
@@ -901,11 +947,11 @@ public class SystemBoard : UiPanel
 					num--;
 					continue;
 				}
-				RectTransform component = exhibitWidgetsSorted[num].GetComponent<RectTransform>();
+				RectTransform component = list[num].GetComponent<RectTransform>();
 				return scrollRect.content.TransformPoint(component.localPosition + new Vector3(cellSize.x + spacing.x, 0f, 0f));
 			}
 		}
-		RectTransform component2 = exhibitWidgetsSorted.Last().GetComponent<RectTransform>();
+		RectTransform component2 = list.Last().GetComponent<RectTransform>();
 		return scrollRect.content.TransformPoint(component2.localPosition + new Vector3(cellSize.x + spacing.x, 0f, 0f));
 	}
 

@@ -29,17 +29,17 @@ public sealed class Cold : StatusEffect
 
 	protected override void OnAdded(Unit unit)
 	{
-		HandleOwnerEvent(Battle.EnemyRoundStarting, (GameEventArgs _) =>
+		HandleOwnerEvent(Battle.AllEnemyTurnStarting, (GameEventArgs _) =>
 		{
 			CanPlayEffect = true;
 		});
-		ReactOwnerEvent(Battle.EnemyRoundStarted, OnEnemyRoundStarted);
+		ReactOwnerEvent(Battle.AllEnemyTurnStarted, OnAllEnemyTurnStarted);
 		ReactOwnerEvent(Owner.TurnStarted, OnOwnerTurnStarted);
 		React(PerformAction.Animation(unit, "hit", 0.3f));
 		Times = 1;
 	}
 
-	private IEnumerable<BattleAction> OnEnemyRoundStarted(GameEventArgs args)
+	private IEnumerable<BattleAction> OnAllEnemyTurnStarted(GameEventArgs args)
 	{
 		if (Owner != null && !Battle.BattleShouldEnd)
 		{

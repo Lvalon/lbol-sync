@@ -968,6 +968,8 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 
 	public virtual bool CanUse => true;
 
+	public virtual string CantUseMessage => "ErrorChat.CardNotUsable".Localize();
+
 	public ManaGroup? PendingManaUsage
 	{
 		get
@@ -2091,12 +2093,12 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 				}
 				if (!ExtraDescription1.IsNullOrEmpty())
 				{
-					text += "<br>";
+					text += "\n";
 					text += (IsUpgraded ? (UpgradedExtraDescription1 ?? ExtraDescription1) : ExtraDescription1);
 				}
 				if (!ExtraDescription2.IsNullOrEmpty())
 				{
-					text += "<br>";
+					text += "\n";
 					text += (IsUpgraded ? (UpgradedExtraDescription2 ?? ExtraDescription2) : ExtraDescription2);
 				}
 				break;
@@ -2270,6 +2272,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 	public void SetBattle(BattleController battle)
 	{
 		Battle = battle;
+		GameRun = battle.GameRun;
 	}
 
 	public EntityName GetName()

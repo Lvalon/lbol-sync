@@ -5,7 +5,7 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.StatusEffects;
-using LBoL.EntityLib.StatusEffects.Neutral;
+using LBoL.EntityLib.StatusEffects.ExtraTurn;
 
 namespace LBoL.EntityLib.Cards.Character.Reimu;
 

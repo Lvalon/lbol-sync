@@ -39,7 +39,7 @@ Game:
     .\n\nDomyślnie nie można obejrzeć stosu doboru w tej kolejności."
   ManaAmountOrder: Koszt
   Achievement: Osiągnięcia
-  Passive:  Zdolność Bierna
+  Passive:  Zdolność Bierna 
 MainMenu:
   ExitGame: Wyjdź z Gry
   SelectProfile: Wybierz Profil
@@ -99,9 +99,9 @@ Explain:
   ShinmyoumaruForge: Karty ataku są zastąpione kartami ataku a karty obrony kartami
     obrony.
   SaveWhenSelect: Wybór tego natychmiast zapisze grę.
-  Power: Moc <sprite="Point" name="Power">
-  PowerDescription: "Użycie Karty Zaklęć zużywa cały pasek mocy.\n(Wyświetlany pod\
-    \ portretem postaci)"
+  Power: Energia <sprite="Point" name="Power">
+  PowerDescription: "Użycie Karty Zaklęć zużywa cały pasek energii.\n(Wyświetlany\
+    \ pod portretem postaci)"
 UI:
   Yes: Tak
   No: Nie
@@ -160,7 +160,7 @@ StartGame:
     \ aktualizacje"
   IsLockHint: "Ta postać będzie odblokowana\nna Poziomie Odblokowania {0}"
   CheckDeck: Początkowa Talia
-  SkillSpellCard: Karta Zaklęć
+  SkillSpellCard: Karta Zaklęć {0} <sprite="Point" name="Power">
   SkillExhibit: Początkowy Eksponat
   StartMoney: Początkowe Złoto
   DifficultyHint: Jeżeli nie zagrałeś jeszcze w "Slay the Spire", to rekomendujemy
@@ -386,7 +386,7 @@ Chat:
   Kokoro1: Wydaje mi się, jakby wiele z moich masek gdzieś zniknęło.
   Clownpiece1: Wróżki! Więcej danmaku! Więcej!
   Clownpiece3: It's lunatic time!
-  Siji1: Ukradanie eksponatów pod przykrywką śledztwa incydentu.
+  Siji1: Kradzież eksponatów pod przykrywką śledztwa incydentu.
   SijiMystia: Jedzenie w restauracji beż płacenia. Wyrok wydłużony o rok.
   SijiTurn2: Pogardą wobec sądu. Wyrok wydłużony o rok.
   DoremySleep: Zzzzz~
@@ -408,7 +408,7 @@ Chat:
   SijiTurn3: Nazwanie mnie niską. Wyrok wydłużony o dwa lata.
   DoremyKill: Już nie musisz się budzić~
   LongEscape2: Tędy dojdziesz do Świątyni Moriyi~
-  Siji2: Jak perfidnie, {0:cfv}.
+  Siji2: Jak perfidnie, {0:cfv}!
   HetongYinchen1: O nie, zniszczyłaś {0:a}.
   HetongYinchen2: '{0:v}!'
   Rin1: Och panienko! Widzę, że masz {0:a}! Podoba mi się! Wzięłabym!
@@ -716,6 +716,11 @@ Lifetime:
   Win: Rozwiązań incydentu
   Perfect: Perfekcyjnych Rozwiązań incydentu
   Puzzle: Prośby
+  OldData: Dane ze Starszej Wersji <sprite="TextIcon" name="Info">
+  OldDataHint: Przed aktualizacją v1.3.15, statystyki były śledzone tylko ze wszystkich
+    postaci łącznie, nie osobno.
+  NoData: Niezapisane Dane
+  NoDataHint: Przed aktualizacją 1.3.15, te dane nie były śledzone.
 Credits:
   Jiong: Usługa Wsparcia
   Liya: VFX
@@ -754,3 +759,10 @@ Credits:
   Illustrator: Ilustracje Kart
   Thanks: Specjalne Podziękowania
   DG: Dyskusja o Prototypie
+  TChinese: Tradycyjne Chińskie Tłumaczenie
+Ultimate:
+  ConsumePower: 'Koszt Energii <sprite="Point" name="Power">: {0}'
+  MaxPower: 'Maksimum Ładunków: {0}'
+  FreeToUse: Może zostać użyta wiele razy w jednej turze
+  OncePerTurn: Może zostać użyta tylko raz na turę
+  OncePerBattle: Może zostać użyta tylko raz w walce

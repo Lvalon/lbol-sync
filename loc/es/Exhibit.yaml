@@ -62,14 +62,14 @@ KoishiG:
   Name: Rosa Espinosa
   FlavorText: (Trabajo en progreso)
   Description: "Agrega {BaseMana} al maná base. Cartas exclusivas de |Koishi| se agregan\
-    \ al grupo de cartas.\nCuando comienza la batalla, {PlayerName} entra en el estado\
-    \ |Super-ego|."
+    \ al grupo de cartas.\nSiempre que {PlayerName} entre en el estado |Serenidad|,\
+    \ obtén {Value1} de |Bloqueo|."
 KoishiB:
   Name: Amigo Imaginario
   FlavorText: (Trabajo en progreso)
   Description: "Agrega {BaseMana} al maná base. Cartas exclusivas de |Koishi| se agregan\
-    \ al grupo de cartas.\nCada vez que {PlayerName} entra en el estado |Id|, obtiene\
-    \ {Value1} de |Barrera|."
+    \ al grupo de cartas.\nCada vez que {PlayerName} entra en el estado |Pasión| por\
+    \ primera vez en cada combate, gana {Value1} de |Amor|."
 Shendeng:
   FlavorText: Lámpara mágica de Aladdín (oculta)
   Name: Lampara Oriental Larga
@@ -340,7 +340,7 @@ ShanliangDengpao:
   FlavorText: ¡Eureka!
 ZhanshuDaoliqi:
   Name: Conductor Táctico
-  Description: En combate, las cartas Técnicas cuestan {Mana} menos.
+  Description: Mientras estás en combate, las cartas Técnicas cuestan {Mana} menos.
   FlavorText: Solo tiene una cadena larga, que es perfecta para lanzar hechizos.
 Yashemao:
   Name: Gorra Plana
@@ -377,8 +377,8 @@ YuekuangQiang:
   FlavorText: En mi última partida, era un rifle automático.
   Name: Pistola Lunar
 Yuhangfu:
-  Description: Siempre que {PlayerName} vaya a perder una cantidad de vida, recibirá
-    {Value1} menos de daño.
+  Description: Mientras está en combate, cada vez que {PlayerName} vaya a perder una
+    cantidad de vida, recibirá {Value1} menos de daño.
   FlavorText: Hace unas décadas fue bastante popular en el mundo exterior.
   Name: Traje Espacial
 GanzhuYao:
@@ -680,19 +680,19 @@ JingboliJing:
   Name: Espejo de Cristal Purificado
   Description: Siempre que {PlayerName} este |explorando|, |Explora| {Value1} carta{Level:plural
     one=' adicional' other='s adicionales'}.
-  FlavorText: Puedes ver adentro cómo estará el clima de mañana.
+  FlavorText: '"Puedes ver adentro cómo estará el clima de mañana."'
 Headphone:
   Name: Auriculares de Alta Fidelidad
   Description: Realiza todos los efectos de las cartas |Sinergia| una vez adicional.
   FlavorText: '"Graves profundos; agudos nítidos."'
 ZhinengYinxiang:
   Name: Altavoz Inteligente
-  ExtraDescription: "Cuando se adquiere, elige una carta de la biblioteca.\nComienza\
-    \ cada combate con la carta elegida en la parte superior de la pila de robo.\n\
-    Carta elegida: | {HoldedCard} |"
+  ExtraDescription: "Cuando se adquiere, elige una carta de la biblioteca.\nAl comienzo\
+    \ del combate, se colocara en la parte superior de la pila de robo.\nCarta elegida:\
+    \ | {HoldedCard} |"
   FlavorText: '"Alexa, roba esta carta para mí."'
-  Description: "Cuando se adquiere, elige una carta de la biblioteca.\nComienza cada\
-    \ combate con la carta elegida en la parte superior de la pila de robo."
+  Description: "Cuando se adquiere, elige una carta de la biblioteca.\nAl comienzo\
+    \ del combate, se colocara en la parte superior de la pila de robo."
 WaijieYanjing:
   Name: Gafas Hi-Tech del Mundo Exterior
   Description: Las recompensas de <sprite="Point" name="Gold"> de cada combate dan
@@ -829,7 +829,8 @@ Dahuoji:
   Name: Mechero
   Description: Cuando {PlayerName} inflige un ataque por primera vez en cada combate,
     aplica {Value1} de |Vulnerable| al objetivo.
-  FlavorText: '"No tengo ningún uso para ello."'
+  FlavorText: 'Al abrirlo y cerrarlo repetidamente, el mechero emite un sonido inconfundible,
+    ¡que hace saber a los demás que no eres un gánster cualquiera con quien meterse!'
 JingesiYushou:
   Name: Amuleto Kinkaku-Ji
   Description: Cada vez que {PlayerName} obtiene un efecto negativo por primera vez
@@ -848,8 +849,7 @@ AliceW:
   FlavorText: (Trabajo en progreso)
   Name: Muñeca Shanghai
   Description: "Agrega {BaseMana} al maná base. Cartas exclusivas de |Alice| se agregan\
-    \ al grupo de cartas.\nAl comienzo del primer turno de cada combate, coloca una\
-    \ |e:Muñeca Shanghai|."
+    \ al grupo de cartas.\nAl inicio del combate, |Desplega| una |e:Muñeca de Shanghai|."
 AliceB:
   FlavorText: (Trabajo en progreso)
   Name: Detonadora
@@ -857,7 +857,7 @@ AliceB:
     \ al grupo de cartas.\n|Salir| una |e:Muñeca Hourai| Inflige el doble de daño."
 JuanzengZhengming:
   Description: "La cantidad máxima de cargas de la carta mágica de {PlayerName} aumenta\
-    \ en {Value1}. La Carta Mágica ahora se puede usar varias veces en un solo turno.\n\
+    \ en {Value1}. Ahora su Carta Mágica se puede usar varias veces en un mismo turno.\n\
     Gana {Value2} <sprite=\"Point\" name=\"Power\">.\nEsto dura hasta el final de\
     \ la partida."
   FlavorText: '"¡Restablece las reglas de las Cartas Mágicas!"'
@@ -871,16 +871,23 @@ HuashanBaiyaosheng:
 TimeBook:
   Description: La pila de robo se puede ver en el orden actual.
   Name: '"Una Breve Historia del Tiempo"'
+  FlavorText: Un libro educativo muy popular entre los niños.
 FixBook:
   Description: "Siempre que una carta |Herramienta| se juega, gana {Mana}.\nCuando\
     \ se adquiere, elige 1 de {Value1} cartas |Herramientas| para agregarla a la biblioteca."
   Name: '"Manual de Reparación Universal"'
+  FlavorText: Ayuda a sus usuarios a reparar eficazmente herramientas del mundo exterior,
+    especialmente aparatos electrónicos de consumo.
 FirstAidBook:
   Description: "Las cartas de |Desgracia| y de Estado pierden el efecto |No-Jugable|\
     \ y ganan |Exilio|.\nGanan un coste de maná según su rareza."
   Name: '"Manual de Primeros Auxilios"'
+  FlavorText: Se disuelve rápidamente cuando se coloca sobre la zona afectada, lo
+    que alivia la fiebre.
 PulpFiction:
   Description: Al inicio de{Value2:plural one='l primer' other=' los primeros'} {Value2}
     turno{Value2:plural one='' other='s'} de cada combate, coloca {Value1} carta{Value1:plural
-    one= '' other='s'} desde la parte inferior de la pila de robo hasta la mano.
+    one= '' other='s'} desde la parte inferior de la pila de robo a hacia la mano.
   Name: '"Pulp Fiction"'
+  FlavorText: "Una novela con contenido de subido de tono.\n¡No dejes tus herramientas\
+    \ afuera mientras la lees!"

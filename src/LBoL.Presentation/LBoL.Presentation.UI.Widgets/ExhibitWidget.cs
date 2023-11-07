@@ -1,3 +1,4 @@
+using System;
 using DG.Tweening;
 using LBoL.Base;
 using LBoL.Core;
@@ -29,6 +30,9 @@ public class ExhibitWidget : MonoBehaviour
 
 	[SerializeField]
 	private ExhibitActivating activatingParticle;
+
+	[SerializeField]
+	private CommonButtonWidget commonButton;
 
 	private CanvasGroup _canvasGroup;
 
@@ -100,10 +104,13 @@ public class ExhibitWidget : MonoBehaviour
 		}
 	}
 
+	public event Action ExhibitClicked;
+
 	private void Awake()
 	{
 		_canvasGroup = GetComponent<CanvasGroup>();
 		RectTransform = (RectTransform)transform;
+		commonButton.button.onClick.AddListener(OnExhibitClicked);
 	}
 
 	private void LateUpdate()
@@ -169,9 +176,9 @@ public class ExhibitWidget : MonoBehaviour
 		_canvasGroup.DOFade(0f, 0.1f).SetLoops(6, LoopType.Yoyo);
 		if (_exhibit.Battle != null)
 		{
-			ExhibitActivating exhibitActivating = Object.Instantiate(activatingParticle, GameDirector.Player.EffectRoot);
+			ExhibitActivating exhibitActivating = UnityEngine.Object.Instantiate(activatingParticle, GameDirector.Player.EffectRoot);
 			exhibitActivating.OnPropertyChanged(_exhibit);
-			Object.Destroy(exhibitActivating.gameObject, 2f);
+			UnityEngine.Object.Destroy(exhibitActivating.gameObject, 2f);
 		}
 	}
 
@@ -184,9 +191,14 @@ public class ExhibitWidget : MonoBehaviour
 	{
 		if (effectTemplates.TryGetValue(_exhibit.Config.Rarity, out var value))
 		{
-			GameObject gameObject = Object.Instantiate(value, effectRoot);
+			GameObject gameObject = UnityEngine.Object.Instantiate(value, effectRoot);
 			gameObject.GetComponentInChildren<ParticleSystem>().Play();
-			Object.Destroy(gameObject, 2f);
+			UnityEngine.Object.Destroy(gameObject, 2f);
 		}
+	}
+
+	private void OnExhibitClicked()
+	{
+		ExhibitClicked?.Invoke();
 	}
 }

@@ -556,7 +556,7 @@ public abstract class Projectile : MonoBehaviour
 		if (EffectWidget != null)
 		{
 			EffectWidget.transform.SetParent(Singleton<EffectManager>.Instance.transform);
-			EffectWidget.DieForBullet();
+			EffectWidget.DieOut();
 		}
 		LifeTick = 0;
 		Speed = 0.01f;

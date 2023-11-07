@@ -243,11 +243,11 @@ public class EntityTooltipWidget : MonoBehaviour
 	public void SetUltimateSkill(UltimateSkill skill)
 	{
 		string description = skill.Description;
-		description += "<color=#C0C0D0A0><br><br>";
+		description += "<color=#C0C0D0A0>\n\n";
 		description += string.Format("Ultimate.ConsumePower".Localize(), skill.PowerCost);
-		description += "<br>";
+		description += "\n";
 		description += string.Format("Ultimate.MaxPower".Localize(), skill.MaxPowerLevel);
-		description += "<br>";
+		description += "\n";
 		description += ("Ultimate." + skill.UsRepeatableType).Localize();
 		description += "</color>";
 		SetContent("Tooltip.UsTitle".LocalizeFormat(skill.Title, skill.Content), Rarity.Shining, Enumerable.Empty<Keyword>(), skill.EnumerateDisplayWords(GameMaster.ShowVerboseKeywords), null, description);

@@ -69,30 +69,10 @@ SpiritNegative:
   Name: 영력 소실
   Description: "영력을 {Level} 잃습니다.\n영력은 |보호막|과 |방어|의 효과를 높여줍니다."
   Brief: "영력을 잃습니다.\n영력은 |보호막|과 |방어|의 효과를 높여줍니다."
-Benwo:
-  Brief: '|원초아|는 |마음가짐|의 일종으로, |마음가짐|은 한 번에 한 종류만을 지닐 수 있습니다.
-
-    카드를 사용할 시 |원초아| 상태에서 벗어납니다.
-
-    가하는 피해가 두 배가 되지만, |공격 카드|가 아닌 카드를 사용할 시 해당 카드를 |소멸|시키고 |방어|를 5 얻습니다.'
-  Name: 원초아
-  Description: '|원초아|는 |마음가짐|의 일종으로, |마음가짐|은 한 번에 한 종류만을 지닐 수 있습니다.
-
-    카드를 사용할 시 |원초아| 상태에서 벗어납니다.
-
-    가하는 피해가 두 배가 되지만, |공격 카드|가 아닌 카드를 사용할 시 해당 카드를 |소멸|시키고 |방어|를 5 얻습니다.'
 Poison:
   Name: 중독
   Description: 턴 시작 시 체력을 {Level} 잃고 |중독| 스택이 1 감소합니다.
   Brief: 턴 시작 시 체력을 잃고 |중독| 스택이 1 감소합니다.
-Chaowo:
-  Description: '|초자아|는 |마음가짐|의 일종으로, |마음가짐|은 한 번에 한 종류만을 지닐 수 있습니다.
-
-    |초자아| 상태에서 벗어날 시 {Mana}를 얻습니다.'
-  Brief: '|초자아|는 |마음가짐|의 일종으로, |마음가짐|은 한 번에 한 종류만을 지닐 수 있습니다.
-
-    |초자아| 상태에서 벗어날 시 {Mana}를 얻습니다.'
-  Name: 초자아
 Burst:
   Description: "|버스트| 상태일 시 {Mana}를 얻습니다.\n공격이 {DamageRate}배의 피해를 가합니다.\n턴 종료 시 |버스트|\
     \ 상태가 끝납니다."
@@ -113,8 +93,8 @@ Charging:
   Description: '|충전|이 {TriggerLevel} 이상일 시 |버스트| 상태가 됩니다.'
 TimeIsLimited:
   Name: 시간 제한
-  Description: 다음 적 턴이 될 때까지 카드의 코스트가 {Mana} 증가합니다.
-  Brief: 다음 적 턴이 될 때까지 카드의 코스트가 약간 증가합니다.
+  Description: 다음 적 턴이 시작할 때까지 카드의 코스트가 {Mana} 증가합니다.
+  Brief: 다음 적 턴이 시작할 때까지 카드의 코스트가 약간 증가합니다.
 Vampire:
   Brief: 막히지 않은 피해만큼 체력을 회복합니다. 무서워라!
   Name: 흡혈귀
@@ -143,17 +123,11 @@ CantDrawThisTurn:
   Brief: 턴이 끝날 때까지 카드를 뽑지 못합니다.
   Description: 턴이 끝날 때까지 카드를 뽑지 못합니다.
   Name: 카드 뽑기 금지
-CantDrawNextTurn:
-  Brief: 다음 턴 처음 카드를 뽑은 이후에 추가로 카드를 뽑지 못합니다.
-  Name: 다음 턴 카드 뽑기 금지
-  Description: 다음 턴 처음 카드를 뽑은 이후에 추가로 카드를 뽑지 못합니다.
-NoBaseManaThisTurn:
-  Brief: 이번 턴 시작 시 기본 마나를 얻지 못합니다.
-  Name: 브로큰 타임라인
-  Description: 이번 턴 시작 시 기본 마나를 얻지 못합니다.
 WindGirl:
   Description: '{OwnerName}의 턴 종료 시 |그레이즈|를 {Level}까지 보충합니다.'
   Name: 풍신소녀
+  Brief: "{OwnerName}가 |풍신소녀|를 얻을 시 그 만큼의 |그레이즈|를 얻습니다.\n{OwnerName}의 턴 종료 시 |그레이즈|를\
+    \ 보충합니다."
 PrivateSquare:
   Description: "{Limit}장의 카드를 사용할 때마다 피해를 {Level} 받습니다.\n{Count}장 남았습니다."
   Name: 실버 락다운
@@ -185,10 +159,6 @@ NextTurnGainShield:
   Name: 다음 턴 보호막
   Description: 다음 턴 시작 시 |보호막|을 {Level} 얻습니다.
   Brief: 다음 턴 시작 시 |보호막|을 약간 얻습니다.
-NoAttackDamageThisTurn:
-  Name: 시공간 파열
-  Brief: 이번 턴 피해를 주지 못합니다.
-  Description: 이번 턴 피해를 주지 못합니다.
 GuangxueMicai:
   Name: 광학미채
   Description: 받는 피해가 반감됩니다. {Duration}턴 지속됩니다.
@@ -251,14 +221,6 @@ Invincible:
   Name: 천의무봉
   Description: 받는 피해가 무조건 1이 됩니다. {Duration}턴 지속됩니다.
   Brief: 받는 피해가 무조건 1이 됩니다.
-NoAttackDamageNextTurn:
-  Name: 다음 턴 시공간 파열
-  Description: 다음 턴 피해를 주지 못합니다.
-  Brief: 다음 턴 피해를 주지 못합니다.
-NoBaseManaNextTurn:
-  Name: 다음 턴 브로큰 타임라인
-  Description: 다음 턴 시작 시 기본 마나를 얻지 못합니다.
-  Brief: 다음 턴 시작 시 기본 마나를 얻지 못합니다.
 EnemyDayaojing:
   Name: 대요정의 지원
   Description: '{OwnerName}의 턴 종료 시 체력이 {Level} 회복됩니다.'
@@ -288,7 +250,7 @@ Servant:
   Name: 사역마
   Description: "주인이 쓰러질 시 사역마는 자동으로 사라집니다.\n이 때 사망 효과는 발동되지 않습니다."
 RockHardAura:
-  Description: 요석에 의해 보호받습니다. 방어하지 않은 피해를 {Level} 덜 받습니다.
+  Description: 요석에 의해 보호받습니다. 방어되지 않은 피해를 {Level} 덜 받습니다.
   Name: 요석의 비호
 LongLight:
   Description: '{OwnerName}는 눈부시게 빛납니다. 가하는 피해가 증가하고, 덱에 집어넣는 상태 카드를 강화시킵니다.'
@@ -308,8 +270,9 @@ AbsorbSpirit:
   Name: 푸른 음양옥
   Description: 턴 종료 시 |영력|을 {Level} 얻습니다.
 RockHard:
-  Description: 방어하지 않은 피해를 {Level} 덜 받습니다.
+  Description: 방어되지 않은 피해를 {Level} 덜 받습니다.
   Name: 단단하게!
+  Brief: 방어되지 않은 피해를 덜 받습니다.
 LongEscape:
   Description: '{OwnerName}의 체력이 {Level} 이하일 시 전투에서 이탈합니다.'
   Name: 봐주기
@@ -628,10 +591,9 @@ YouxiangMoonSe:
   Description: 내 턴 시작 시 |한여름의 꽃|을 {Level}장 얻습니다.
   Brief: 내 턴 시작 시 |한여름의 꽃|을 얻습니다.
 HuiyeManaSe:
-  Brief: 내 턴 시작 시 <sprite="ManaSprite" name="P">를 얻습니다. 얻는 개수는 매 턴마다 증가합니다.
+  Brief: "내 턴 시작 시 무작위 마나를 얻습니다.\n얻는 개수는 매 턴마다 증가합니다."
   Name: 타케토리모노가타리
-  Description: "내 턴 시작 시 <sprite=\"ManaSprite\" name=\"P\">를 {Count}개 얻습니다.\n매 턴마다\
-    \ {Level}씩 증가합니다."
+  Description: "내 턴 시작 시 무작위 마나를 {Count}개 얻습니다.\n매 턴마다 {Level}씩 증가합니다."
 KokoroDanceSe:
   Brief: 적이 부정적 효과를 받을시 피해를 줍니다.
   Name: 암흑노가쿠
@@ -785,7 +747,7 @@ StarFriendSe:
   Brief: '{SourceCardName}가 피해를 줄 시 대상에게 |록온|을 줍니다.'
 YinyangQueenSe:
   Name: 장인 미스마루
-  Description: 모든 |음양옥|의 효과가 {Level}배가 됩니다.
+  Description: 모든 |음양옥|의 효과 배율이 {Level} 증가합니다.
   Brief: 모든 |음양옥|의 효과가 증가합니다.
 CatchGoblinSe:
   Name: 빛나는 행운의 별
@@ -810,12 +772,6 @@ ControlNegative:
   Name: 조종력 소실
   Description: "조종력을 {Level} 잃습니다.\n조종력은 인형의 효과를 일부 상승시킵니다."
   Brief: "조종력을 잃습니다.\n조종력은 인형의 효과를 일부 상승시킵니다."
-Dunwu:
-  Name: 각성
-  Description: "|각성|은 |마음가짐|의 일종으로, |마음가짐|은 한 번에 한 종류만을 지닐 수 있습니다.\n|각성| 상태일 땐 턴이\
-    \ 끝나도 마나와 손에 있는 카드를 잃지 않습니다.\n총 코스트가 0 이상인 카드를 사용하면 |각성| 상태에서 벗어납니다."
-  Brief: "|각성|은 |마음가짐|의 일종으로, |마음가짐|은 한 번에 한 종류만을 지닐 수 있습니다.\n|각성| 상태일 땐 턴이 끝나도 마나와\
-    \ 손에 있는 카드를 잃지 않습니다.\n총 코스트가 0 이상인 카드를 사용하면 |각성| 상태에서 벗어납니다."
 Starfall:
   Name: 유성
   Description: '|예지|한 뒤 피해를 {Level} 받습니다.'
@@ -824,12 +780,6 @@ ShirenKunchongSe:
   Name: 카니발리스틱 인섹트
   Description: 소유자가 |부정적 상태|를 받게 된다면 {PlayerName}가 |방어|를 {Level} 얻게 됩니다.
   Brief: 소유자가 |부정적 상태|를 받게 된다면 {PlayerName}가 |방어|를 얻게 됩니다.
-DoubleJKSe:
-  Name: 세기의 더블 에스퍼
-  Description: "매 턴 최대 {Limit}장까지만 사용할 수 있습니다. ({Count}장 남음)\n{PlayerName}의 턴 종료 시\
-    \ 해당 턴이 추가 턴이 아닌 경우 가진 방어를 보존하고 추가 턴을 진행합니다."
-  Brief: "매 턴 사용가능한 카드의 수가 제한됩니다.\n{PlayerName}의 턴 종료 시 해당 턴이 추가 턴이 아닌 경우 가진 방어를 보존하고\
-    \ 추가 턴을 진행합니다."
 YukariFriendSe:
   Name: 환상의 경계
   Description: 내 턴 시작 시 손에 무작위 중립 삼색 카드 {Level}장을 가져옵니다. 그 카드는 |일시적으로| {Mana}의 코스트를
@@ -837,14 +787,80 @@ YukariFriendSe:
   Brief: 내 턴 시작 시 손에 무작위 중립 삼색 카드를 몇 장 가져옵니다. 해당 카드는 |일시적으로| {Mana}의 코스트를 가지며, |휘발성|이
     붙습니다.
 NextTurnBenwo:
-  Description: 다음 턴 시작 시 |원초아| 상태가 됩니다.
-  Brief: 다음 턴 시작 시 |원초아| 상태가 됩니다.
-  Name: 다음 턴 원초아 진입
+  Description: 다음 턴 시작 시 |열애| 상태가 됩니다.
+  Brief: 다음 턴 시작 시 |열애| 상태가 됩니다.
+  Name: 다음 턴 열애 진입
 NextTurnChaowo:
-  Name: 다음 턴 초자아 진입
-  Description: 다음 턴 시작 시 |초자아| 상태가 됩니다.
-  Brief: 다음 턴 시작 시 |초자아| 상태가 됩니다.
+  Name: 다음 턴 평온 진입
+  Description: 다음 턴 시작 시 |평온| 상태가 됩니다.
+  Brief: 다음 턴 시작 시 |평온| 상태가 됩니다.
 WuyishiDNASe:
   Brief: 내 턴 종료 시 |각성| 상태가 아니라면 사망합니다.
   Name: 무의식의 유전자
   Description: 내 턴 종료 시 |각성| 상태가 아니라면 사망합니다.
+Love:
+  Name: 사랑
+  Description: "내 턴 시작 시 |사랑|을 2 잃습니다. 카드를 {Draw}장 뽑은 뒤 |열애| 상태에 들어섭니다.\n"
+  Brief: 내 턴 시작 시 |사랑|을 2 잃습니다. 카드를 3장 뽑은 뒤 |열애| 상태에 들어섭니다.
+MindPassion:
+  Description: "|열애|는 |마음가짐|의 일종으로, 각 |마음가짐|은 한 번에 한 종류만 가질 수 있습니다. 적 턴이 될 시 |마음가짐|을\
+    \ 잃습니다.\n모든 공격이 |명중|합니다. 공격 카드를 사용할 시 |사랑|을 1 잃고 공격 피해를 두 배로 늘립니다."
+  Name: 열애
+  Brief: "|열애|는 |마음가짐|의 일종으로, 각 |마음가짐|은 한 번에 한 종류만 가질 수 있습니다. 적 턴이 될 시 |마음가짐|을 잃습니다.\n\
+    모든 공격이 |명중|합니다. 공격 카드를 사용할 시 |사랑|을 1 잃고 공격 피해를 두 배로 늘립니다."
+MindPeace:
+  Description: "|평온|은 |마음가짐|의 일종으로, 각 |마음가짐|은 한 번에 한 종류만 가질 수 있습니다. 적 턴이 될 시 |마음가짐|을\
+    \ 잃습니다.\n|평온| 상태에서 벗어날 시 {Mana}를 얻습니다."
+  Name: 평온
+  Brief: "|평온|은 |마음가짐|의 일종으로, 각 |마음가짐|은 한 번에 한 종류만 가질 수 있습니다. 적 턴이 될 시 |마음가짐|을 잃습니다.\n\
+    |평온| 상태에서 벗어날 시 {Mana}를 얻습니다."
+MindEnlight:
+  Description: "|각성|은 |마음가짐|의 일종으로, 각 |마음가짐|은 한 번에 한 종류만 가질 수 있습니다. 적 턴이 될 시 |마음가짐|을\
+    \ 잃습니다.\n턴이 종료되도 손에 남은 카드와 마나를 보존합니다."
+  Brief: "|각성|은 |마음가짐|의 일종으로, 각 |마음가짐|은 한 번에 한 종류만 가질 수 있습니다. 적 턴이 될 시 |마음가짐|을 잃습니다.\n\
+    턴이 종료되도 손에 남은 카드와 마나를 보존합니다."
+  Name: 각성
+SelfControlSe:
+  Brief: '|열애| 상태에서 공격 피해를 가할 때마다 |보호막|을 얻습니다.'
+  Name: 자기절제
+  Description: '|열애| 상태에서 공격 피해를 가할 때마다 |보호막|을 {Level} 얻습니다.'
+BenwoTouyingSe:
+  Name: 자아 투영
+  Description: '|열애| 상태에 들어설 시 완전 무작위의 공격 카드 {Level}장을 얻습니다. 해당 카드들은 |일시적으로| {Mana}의
+    코스트를 지니며 |소멸|을 갖습니다.'
+  Brief: '|열애| 상태에 들어설 시 완전 무작위의 공격 카드 {Level}장을 얻습니다. 해당 카드들은 |일시적으로| 0의 코스트를 지니며
+    |소멸|을 갖습니다.'
+ChaofanyinSe:
+  Name: 과민반응
+  Brief: '|복사본|이 아닌 |직감| 카드가 사용될 시, |직감| 효과가 발동하지 않았다면 해당 카드의 코스트가 {Mana}이며 |소멸|이
+    붙은 |복사본|을 얻습니다.'
+  Description: '|복사본|이 아닌 |직감| 카드가 사용될 시, |직감| 효과가 발동하지 않았다면 해당 카드의 코스트가 {Mana}이며
+    |소멸|이 붙은 |복사본|을 {Level}장 얻습니다.'
+ChaoyueZiwoSe:
+  Name: 자아 초월
+  Description: 내 턴 종료 시 |평온| 상태라면 |화력|과 |영력|을 {Level} 얻습니다.
+  Brief: 내 턴 종료 시 |평온| 상태라면 |화력|과 |영력|을 얻습니다.
+HuiguiLizhiSe:
+  Name: 이성 회복
+  Description: 턴 종료 시 |평온| 상태에 들어섭니다.
+  Brief: 턴 종료 시 |평온| 상태에 들어섭니다.
+KongxiangshangSe:
+  Description: '|기본 방어 카드|를 사용하면 |평온| 상태에 들어섭니다.'
+  Brief: '|기본 방어 카드|를 사용하면 |평온| 상태에 들어섭니다.'
+  Name: 상상 속의 인격 보유자
+ShortLove:
+  Name: 사랑의 불꽃
+  Description: 다음에 사용되는 |기본| 카드의 수치가 {Level} 증가합니다.
+  Brief: 다음에 사용되는 |기본| 카드의 수치가 증가합니다.
+LongLove:
+  Name: 상사병
+  Description: 모든 |기본| 카드의 수치가 {Level}만큼 증가합니다.
+  Brief: 모든 |기본| 카드의 수치가 증가합니다.
+ZhuozhuangChengzhangSe:
+  Name: 건강한 성장
+  Description: 내 턴 종료 시 |활력|을 {Level}장 얻습니다.
+  Brief: 내 턴 종료 시 |활력|을 얻습니다.
+NextTurnGainGraze:
+  Name: 다음 턴 그레이즈
+  Description: 다음 턴 시작 시 |그레이즈|를 {Level} 얻습니다.
+  Brief: 다음 턴 시작 시 |그레이즈|를 약간 얻습니다.

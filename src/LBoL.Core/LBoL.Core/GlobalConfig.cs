@@ -169,9 +169,13 @@ public static class GlobalConfig
 		['f'] = UiGreen,
 		['a'] = UiBlue,
 		['u'] = UiRed,
+		['g'] = UpgradedGreen,
+		['k'] = DefaultKeywordColor,
+		['n'] = NormalColor,
+		['i'] = IncreaseColor,
+		['l'] = DecreaseColor,
 		['y'] = Color.yellow,
 		['c'] = Color.cyan,
-		['r'] = Color.red,
-		['g'] = Color.green
+		['r'] = Color.red
 	};
 }

@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using LBoL.Base;
 using LBoL.Core;
 using LBoL.Presentation.UI.Widgets;
@@ -8,7 +10,7 @@ using UnityEngine.UI;
 
 namespace LBoL.Presentation.UI.Panels;
 
-public class ExhibitInfoPanel : UiPanel<(List<Exhibit>, Exhibit)>, IInputActionHandler
+public class ExhibitInfoPanel : UiPanel<Exhibit>, IInputActionHandler
 {
 	[SerializeField]
 	private Button leftButton;
@@ -37,38 +39,17 @@ public class ExhibitInfoPanel : UiPanel<(List<Exhibit>, Exhibit)>, IInputActionH
 	[SerializeField]
 	private AssociationList<Rarity, Sprite> boothList;
 
-	private List<Exhibit> _currentExhibits;
-
-	private int _index;
+	private List<Exhibit> _currentPlayerExhibits;
 
 	private CanvasGroup _canvasGroup;
 
+	private int _index;
+
 	public override PanelLayer Layer => PanelLayer.Top;
 
-	protected override void OnShowing((List<Exhibit>, Exhibit) valueTuple)
+	void IInputActionHandler.OnCancel()
 	{
-		Exhibit item = valueTuple.Item2;
-		_currentExhibits = valueTuple.Item1;
-		_index = _currentExhibits.IndexOf(item);
-		SetInfo(_index);
-		_canvasGroup.interactable = true;
-		UiManager.PushActionHandler(this);
-	}
-
-	protected override void OnHiding()
-	{
-		_canvasGroup.interactable = false;
-		UiManager.PopActionHandler(this);
-	}
-
-	private void SetInfo(int index)
-	{
-		Exhibit exhibit = _currentExhibits[index];
-		infoExhibit.Exhibit = exhibit;
-		infoExhibitName.text = exhibit.Name;
-		infoExhibitRarity.text = ("Rarity." + exhibit.Config.Rarity).Localize();
-		infoExhibitBg.sprite = boothList[exhibit.Config.Rarity] ?? boothList[Rarity.Common];
-		exhibitTooltipWidget.SetExhibit(exhibit);
+		Hide();
 	}
 
 	public void Awake()
@@ -79,26 +60,67 @@ public class ExhibitInfoPanel : UiPanel<(List<Exhibit>, Exhibit)>, IInputActionH
 		_canvasGroup = GetComponent<CanvasGroup>();
 	}
 
-	private void Update()
+	protected override void OnShowing(Exhibit payload)
+	{
+		_currentPlayerExhibits = UiManager.GetPanel<SystemBoard>().sortedExhibitWidgets.Select((ExhibitWidget w) => w.Exhibit).ToList();
+		if (_currentPlayerExhibits.Contains(payload))
+		{
+			_index = _currentPlayerExhibits.IndexOf(payload);
+			ArrowsActive(on: true);
+			SetExhibitByIndex(_index);
+		}
+		else
+		{
+			ArrowsActive(on: false);
+			SetExhibit(payload);
+		}
+		_canvasGroup.interactable = true;
+		UiManager.PushActionHandler(this);
+	}
+
+	protected override void OnHiding()
+	{
+		_canvasGroup.interactable = false;
+		UiManager.PopActionHandler(this);
+	}
+
+	private void SetExhibitByIndex(int index)
+	{
+		Exhibit exhibit = _currentPlayerExhibits[index];
+		SetExhibit(exhibit);
+		SetArrows();
+	}
+
+	private void SetExhibit(Exhibit exhibit)
+	{
+		infoExhibit.Exhibit = exhibit;
+		infoExhibitName.text = exhibit.Name;
+		infoExhibitRarity.text = ("Rarity." + exhibit.Config.Rarity).Localize();
+		infoExhibitBg.sprite = boothList[exhibit.Config.Rarity] ?? boothList[Rarity.Common];
+		exhibitTooltipWidget.SetExhibit(exhibit);
+	}
+
+	private void SetArrows()
 	{
 		leftButton.interactable = _index > 0;
-		rightButton.interactable = _index < _currentExhibits.Count - 1;
+		rightButton.interactable = _index < _currentPlayerExhibits.Count - 1;
 	}
 
-	public void PageLeftClick()
+	private void ArrowsActive(bool on)
 	{
-		_index--;
-		SetInfo(_index);
+		leftButton.gameObject.SetActive(on);
+		rightButton.gameObject.SetActive(on);
 	}
 
-	public void PageRightClick()
+	private void PageLeftClick()
 	{
-		_index++;
-		SetInfo(_index);
+		_index = Math.Max(_index - 1, 0);
+		SetExhibitByIndex(_index);
 	}
 
-	void IInputActionHandler.OnCancel()
+	private void PageRightClick()
 	{
-		Hide();
+		_index = Math.Min(_index + 1, _currentPlayerExhibits.Count);
+		SetExhibitByIndex(_index);
 	}
 }

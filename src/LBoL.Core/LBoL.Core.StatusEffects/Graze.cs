@@ -16,7 +16,7 @@ public sealed class Graze : StatusEffect
 
 	private void OnOwnerTurnStarted(UnitEventArgs args)
 	{
-		if (Owner.HasStatusEffect<WindGirl>())
+		if ((Owner.HasStatusEffect<WindGirl>() && Level <= Owner.GetStatusEffect<WindGirl>().Level) || (Owner.HasStatusEffect<SuperExtraTurn>() && Owner.GetStatusEffect<SuperExtraTurn>().IsInExtraTurnByThis))
 		{
 			return;
 		}

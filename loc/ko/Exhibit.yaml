@@ -46,8 +46,8 @@ CirnoU:
   Name: 얼음 날개
   FlavorText: 어떻게 나는 거지.
 KoishiB:
-  Description: "마나 풀에 {BaseMana} 가 추가됩니다. |코이시|의 전용 카드가 카드 풀에 추가됩니다.\n|원초아|에 돌입할 시\
-    \ |보호막|을 {Value1} 얻습니다."
+  Description: "마나 풀에 {BaseMana} 가 추가됩니다. |코이시|의 전용 카드가 카드 풀에 추가됩니다.\n|열애| 상태에 들어설\
+    \ 시 |사랑|을 {Value1} 얻습니다. 각 전투 당 한 번만 발동됩니다."
   Name: 상상 속의 친구
   FlavorText: (변경될 수 있음)
 DatiangouMaifan:
@@ -95,8 +95,8 @@ CirnoG:
   FlavorText: 곤경 속에서도 잘 성장합니다.
 KoishiG:
   Name: 가시돋힌 장미
-  Description: "마나 풀에 {BaseMana} 가 추가됩니다. |코이시|의 전용 카드가 카드 풀에 추가됩니다.\n전투 시작 시 |초자아|에\
-    \ 돌입합니다."
+  Description: "마나 풀에 {BaseMana} 가 추가됩니다. |코이시|의 전용 카드가 카드 풀에 추가됩니다.\n전투 시작 시 |평온|\
+    \ 상태에 돌입하고, |방어|를 {Value1} 얻습니다."
   FlavorText: (변경될 수 있음)
 PiaoliangPanzi:
   Name: 예쁜 접시
@@ -179,7 +179,7 @@ HouhuMen:
 FengshouGuolan:
   Name: 과일 바구니
   Description: "마나 풀에 {BaseMana}가 추가됩니다.\n획득 시 최대 체력이 {Value1} 증가합니다.\n덱에 카드가 추가될\
-    \ 때마다 최대 체력이 {Value2} 증가합니다."
+    \ 때마다 {PlayerName}의 최대 체력이 {Value2} 증가합니다."
   FlavorText: 가을이에요!
 Yuerang:
   Name: 달의 흙
@@ -220,13 +220,13 @@ WaijieYanshuang:
 Dahuoji:
   Name: 라이터
   Description: 전투에서 처음으로 공격 피해를 가할 때 목표에게 |취약|을 {Value1} 줍니다.
-  FlavorText: '"난 필요 없어."'
+  FlavorText: '뚜껑을 열었다 닫았다 하다보면 그 특유의 소리로 당신이 만만찮은 상대임을 알릴 수 있답니다!'
 JingQiXi:
   Name: 고래의 숨결
   Description: 홀수번째 턴이 시작할 때마다 무작위 마나를 한 개 잃습니다. 짝수번째 턴이 시작할 때마다 잃은 종류의 마나를 2개 얻습니다.
   ExtraDescription: "홀수번째 턴이 시작할 때마다 무작위 마나를 한 개 잃습니다. 짝수번째 턴이 시작할 때마다 잃은 종류의 마나를\
     \ 2개 얻습니다.\n다음 턴에 {ManaGain}을 얻습니다."
-  FlavorText: '"예탄정" 방문객 전용.'
+  FlavorText: '"예탄정" 손님 전용.'
 JingjieGanzhiyi:
   Name: 경계 감지기
   Description: '|p:경계의 틈새를 명확하게 볼 수 있게 됩니다.|'
@@ -546,7 +546,7 @@ JiangyouPing:
   Name: 간장병
   FlavorText: "'간장 좀 주세요, 니파-\""
 Duandai:
-  Description: 엘리트나 보스를 상대할 때 내 턴 시작 시 {Mana}를 얻습니다.
+  Description: 정예 적이나 보스를 상대할 때, 내 턴 시작 시 {Mana}를 얻습니다.
   FlavorText: '"리본을 풀면 봉인이 풀려 악마의 힘이 솟아난다니 말도 안 돼. 나는 멀쩡하잖아?"'
   Name: 리본
 ShoubiaoMazuiqiang:
@@ -612,7 +612,7 @@ ZhuQingting:
   FlavorText: 하늘을 마음껏 날고 싶을 때 유용하지만, 환상향에선 쓸모가 없습니다.
   Name: 대나무 헬리콥터
 LuoboMoxing:
-  Description: 엘리트나 보스를 상대할 때 |화력|을 {Value1} 얻습니다.
+  Description: 정예 적이나 보스를 상대할 때, 전투 시작 시 |화력|을 {Value1} 얻습니다.
   Name: 로봇 모형
   FlavorText: 산에 있는 무녀가 좋아하게 생겼습니다.
 Headphone:
@@ -677,7 +677,7 @@ Guangjian:
 JingboliJing:
   Name: 정파리 거울
   Description: '|예지|할 시 카드를 추가로 {Value1}장 |예지|합니다.'
-  FlavorText: 안을 들여다보면 내일 날씨도 알 수 있습니다.
+  FlavorText: '"안을 들여다보면 내일의 날씨도 알 수 있답니다."'
 MaorongWanju:
   Name: 봉제인형
   Description: 모든 |동료|가 추가로 |지원력|을 {Value1} 얻습니다.
@@ -710,12 +710,16 @@ FirstAidBook:
   Description: "|액운|과 |상태| 카드가 |사용 불가|를 잃고, |소멸|을 얻게 됩니다.\n해당 카드들은 희귀도에 따라 사용 시 소모되는\
     \ 마나 코스트가 달라집니다."
   Name: 《응급 처치 가이드》
+  FlavorText: 환부에 닿으면 바로 녹아서 고열을 비롯한 증상을 완화시킵니다.
 TimeBook:
   Name: 《시간의 역사》
   Description: 뽑을 카드 더미가 앞으로 카드를 뽑을 순서대로 정렬됩니다.
+  FlavorText: 어린이를 위한 권장도서.
 FixBook:
   Name: 《만능 수리 가이드》
   Description: "|도구| 카드를 사용할 시 {Mana}를 얻습니다.\n획득 시 |도구| 카드 {Value1}장 중 1장을 골라 덱에 넣습니다."
+  FlavorText: 바깥 세계에서 사용자가 무언가를, 특히 다양한 백색가전을 수리하는 데 큰 도움이 되는 책입니다.
 PulpFiction:
   Name: 《펄프 픽션》
-  Description: 전투 시작 후 첫 {Value2}턴동안 뽑을 카드 더미의 바닥에서 카드를 추가로 {Value1}장 더 뽑아옵니다.
+  Description: 전투 시작 후 첫 {Value2}턴동안 뽑을 카드 더미의 바닥에서 카드를 {Value1}장 가져옵니다.
+  FlavorText: "굉장히 선정적인 내용의 소설.\n읽을 때 도구를 문 밖에 두고 가지 마세요!"

@@ -1111,7 +1111,10 @@ public class GameDirector : Singleton<GameDirector>
 										unit3.PlayEffectLoop(effectArgs.EffectName);
 										break;
 									case PerformAction.EffectBehavior.Remove:
-										unit3.EndEffectLoop(effectArgs.EffectName);
+										unit3.EndEffectLoop(effectArgs.EffectName, instant: true);
+										break;
+									case PerformAction.EffectBehavior.DieOut:
+										unit3.EndEffectLoop(effectArgs.EffectName, instant: false);
 										break;
 									default:
 										throw new ArgumentOutOfRangeException();
@@ -1508,7 +1511,7 @@ public class GameDirector : Singleton<GameDirector>
 			string unitEffectName = effect.UnitEffectName;
 			if (unitEffectName != null)
 			{
-				unit.EndEffectLoop(unitEffectName);
+				unit.EndEffectLoop(unitEffectName, instant: true);
 			}
 		}
 		yield break;

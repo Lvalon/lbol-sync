@@ -68,7 +68,7 @@ public class BattleNotifier : UiPanel
 		turnRoot.gameObject.SetActive(value: true);
 		_turnCanvasGroup.alpha = 0f;
 		playerTitle.gameObject.SetActive(value: true);
-		roundCounter.text = (isExtra ? "Game.ExtraTurn".Localize() : string.Format("Game.TurnCounter".Localize(), counter));
+		roundCounter.text = (isExtra ? "Game.ExtraTurn".Localize() : string.Format("Game.RoundCounter".Localize(), counter));
 		if (isExtra)
 		{
 			extraTurnParticle.GetComponent<ParticleSystem>().Play();
@@ -86,7 +86,7 @@ public class BattleNotifier : UiPanel
 		turnRoot.gameObject.SetActive(value: true);
 		_turnCanvasGroup.alpha = 0f;
 		enemyTitle.gameObject.SetActive(value: true);
-		roundCounter.text = string.Format("Game.TurnCounter".Localize(), counter);
+		roundCounter.text = string.Format("Game.RoundCounter".Localize(), counter);
 		return DoShowTurn();
 	}
 

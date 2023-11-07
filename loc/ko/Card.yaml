@@ -131,6 +131,7 @@ Regret:
   Name: 후회
 Jealousy:
   Name: 질투
+  FlavorText: 얼음 요정 치르노. 사람들은 그녀를 "유례없는 천재"라고들 부른다.
 BefuddledLife:
   Name: 무지몽매
   FlavorText: 인간 마을에 텐구의 모바일 뉴스 플랫폼이 유행하기 시작했습니다. 사용자들은 전부 "이것만 보고 있으면 시간이 잘 간다"라고들
@@ -165,7 +166,7 @@ FanzhuanChongdong:
   FlavorText: 흡혈귀의 권속이 되는 대가.
 Jiangshen:
   Name: 정신 수행
-  Description: "이번 전투에서 카드가 추가될 때마다 해당 카드를 |강화|합니다.\n |음양옥|을 {Value1}장 얻습니다."
+  Description: "이번 전투에서 카드를 획득하면 그 카드를 |강화|합니다.\n |음양옥|을 {Value1}장 얻습니다."
   FlavorText: 「신께 소원을 빌었더니, 바로 『경계 출입』을 뽑았지 뭐에요—」
 MingzhuAntou:
   Description: "모든 적에게 피해를 {Damage} 줍니다.\n무작위 |홍룡음양옥| {Value1}장 중 한 장을 선택해 얻습니다.\n\
@@ -225,7 +226,7 @@ TwoBalls:
   Name: 균형의 구슬
   Description: '|음양옥|을 {Value1}장 얻습니다.'
   FlavorText: 무극에서 태극이 나오고, 태극에서 음양이 나온다.
-  UpgradedDescription: 코스트가 {Mana} 감소한 |음양옥|을 {Value1}장 얻습니다.
+  UpgradedDescription: 코스트가 임시로 {Mana} 감소한 |음양옥|을 {Value1}장 얻습니다.
 HuanxiangBlock:
   Name: 환상의 테두리
   Description: 카드가 |소멸|될 때마다 |방어|를 {Value1} 얻습니다.
@@ -326,6 +327,7 @@ Changzhizhen:
   Name: 상치진
   Description: "|턴 종료 시|: 무작위 적에게 피해를 {Value1} 줍니다.\n|손에 있을 경우|: 버프를 잃을 때마다 이번 전투에서\
     \ 이 카드의 피해량이 {Value2} 증가합니다."
+  DetailText: '{SelfName}을 사용하면 |소멸|될 뿐입니다.'
 DanceAroundLake:
   Description: 카드가 소멸될 때마다, 카드를 {Value1}장 뽑습니다.
   Name: 연못 위의 춤
@@ -376,7 +378,7 @@ RainbowStar:
   Name: 레인보우 스타 임팩트
 ShinningPotion:
   Description: "|방어|를 {Block} 얻습니다.\n|불안정한 물약|을 뽑을 카드 더미에 한 장 섞어 넣습니다.\n|과충전 {Value2}|:\
-    \ 대신 두 장을 섞어 넣습니다."
+    \ 대신 {Value1}장을 섞어 넣습니다."
   Name: 야광 버섯
 RedLaser:
   Description: "피해를 {Damage} 줍니다.\n|과충전 {Value2}|: 대신 피해를 {UpgradeDamage}씩 {AttackTimes}번\
@@ -457,7 +459,8 @@ AccuracyLaser:
   Description: "피해를 {Damage}씩 {Value1}번 줍니다.\n|보존될 시|: 이번 전투에서 이 카드의 비용이 {Mana} 감소합니다."
   FlavorText: '"논 디렉셔널 레이저인줄 알았어? 유감! 디렉셔널 레이저였습니다!"'
 ReimuSakura:
-  Description: "모든 적에게 피해를 {Damage} 줍니다.\n체력을 {Value1} 회복합니다.\n|성장|: {Mana}를 덜 소모합니다."
+  Description: "모든 적에게 피해를 {Damage} 줍니다.\n체력을 {Value1} 회복합니다.\n|성장|: 이 카드의 코스트가 이번\
+    \ 전투동안 {Mana} 감소합니다."
   Name: 몽상앵화봉인
 CollectionDefense:
   UpgradedDescription: 뽑을 카드 더미에 있는 카드의 수만큼 |보호막|을 얻습니다. ({Shield})
@@ -480,6 +483,7 @@ PoisonPotion:
 BurstDraw:
   Name: 속도 대결
   Description: '|버스트| 상태가 되면 카드를 {Value1}장 뽑습니다.'
+  FlavorText: 대화? 협상? 이해? 탄막이라는 훌륭한 대화수단이 있는데 그것들이 왜 필요하지?
 StarFantasy:
   Name: 스타더스트 레버리
   Description: "피해를 {Damage} 줍니다.\n|보존될 시|: 이 전투에서 이 카드의 피해가 {Value1} 증가합니다."
@@ -487,10 +491,12 @@ StarShower:
   Description: "|방어|를 {Block} 얻습니다.\n|충전|을 {Value1} 얻습니다.\n|충전|이 하나도 없다면 |충전|을 {Value2}\
     \ 얻습니다."
   Name: 별가루에 잠기다
+  FlavorText: '"인생 다 그런거 아니겠어..."'
 ThrowBigStar:
   Name: 적색왜성 폭발
   Description: "모든 적에게 피해를 {Damage} 줍니다.\n|과충전 {Value2}|: 대신 모든 적에게 피해를 {Damage}씩\
     \ 두 번 줍니다."
+  FlavorText: '"생방송 환상향 가요 탑 텐! 이번 달 영예의 인기 차트 1위는 키리사메 마리사의 『ThrowingSta』가 차지했는데요......"'
 ShootMoon:
   Name: 슛 더 문
   Description: "피해를 {Damage}씩 {AttackTimes}번 줍니다.\n|과충전 {Value2}|: 추가로 |그레이즈|를 {Value1}\
@@ -700,7 +706,7 @@ CirnoFestival:
   Name: 연회 난입
   Description: '|그레이즈|를 {Value1} 얻습니다.
 
-    손에 있는 무작위 카드 {Value2}장의 무작위 코스트를 하나 감소시킵니다.'
+    손에 있는 무작위 카드 {Value2}장의 무작위 코스트를 |일시적으로| 하나 감소시킵니다.'
 DanmuJade:
   Name: 탄막의 쌍고치
   Description: "모든 적에게 피해를 {Damage} 줍니다.\n|채홍|을 한 장 얻습니다.\n|{Mana}를 지불할 시|: |화력|과\
@@ -780,26 +786,17 @@ Payment:
     \ 토끼</color>가 전투에서 이탈합니다."
   FlavorText: 월도만상전 주최 측에서는 단서를 제공한다는 명목으로 금전이나 개인정보를 요구하는 것을 주의하라는 성명을 발표했습니다.
 KoishiAttackB:
-  Name: DNA의 흠
+  Name: 흘러넘치는 사랑
   Description: 피해를 {Damage} 줍니다.
 KoishiBlockB:
   Description: '|방어|를 {Block} 얻습니다.'
-  Name: 셀프리스 러브
-ZiwoCard:
-  Name: 몰아지애
-  Description: "피해를 {Damage} 줍니다.\n|정신상태|에서 벗어납니다.\n|직감|: |원초아|에 들어섭니다."
+  Name: 자폐
 KoishiAttackG:
-  Name: 로즈 블로섬
+  Name: 이중나선
   Description: 피해를 {Damage} 줍니다.
 KoishiBlockG:
-  Name: 위더링 로즈
+  Name: 백화요란
   Description: '|방어|를 {Block} 얻습니다.'
-BenwoCard:
-  Name: 원초아
-  Description: "피해를 {Damage} 줍니다.\n|원초아| 상태가 됩니다."
-ChaowoCard:
-  Name: 초자아
-  Description: "|방어|를 {Block} 얻습니다.\n|초자아| 상태가 됩니다."
 Dejavu:
   Name: 데자뷔
   Description: "손에서 카드를 최대 {Value1}장까지 선택해 뽑을 카드 더미의 맨 위에 올려놓습니다.\n카드를 {Value1}장 뽑습니다.\n\
@@ -828,6 +825,8 @@ RunAway:
   UpgradedDescription: "손의 모든 카드를 버립니다. 버려진 카드들은 |일시적으로 코스트가| {Mana} 감소합니다.\n|그레이즈|를\
     \ {Value1} 얻습니다.\n카드를 {Value2}장 뽑습니다."
   Name: 현장 도주
+  FlavorText: '"마리사가 정정당당하게 도망쳤다면 나도 별 말 안했을테지만, 아니 벽을 부수고 가지 뭐야! 이 손해는 고작 책 몇 권보다
+    얼마나 큰지 몰라!"'
 PotionDefense:
   Description: "|보호막|을 {Shield} 얻습니다.\n이번 턴동안 |불안정한 물약|이 발동하면 |보호막|을 {Value1} 얻습니다."
   Name: 야간비행
@@ -836,6 +835,7 @@ UpgradePotion:
     \ 증가합니다.\n내 턴 종료 시 뽑을 카드 더미와 버린 카드 더미에 있는 |불안정한 물약|의 피해가 {Value1} 증가합니다."
   Description: "뽑을 카드 더미에 |불안정한 물약|을 {Value2}장 섞어넣습니다.\n|불안정한 물약|의 피해가 {Value1} 증가합니다."
   Name: 포션 정제
+  FlavorText: '"가열, 증류, 반응, 촉진... 탄막 싸움에서 이기려면 이러한 과정은 필수지!"'
 FindCollection:
   Description: '{PlayerName}의 전용 카드가 아닌 카드 {Value1}장 중 한 장을 선택해 손에 넣습니다. 해당 카드는 |일시적으로|
     코스트가 {Mana}이며, |소멸|과 |휘발성|을 갖습니다.'
@@ -847,7 +847,7 @@ BlazingStar:
   Description: "|방어|를 {Block} 얻습니다. |방어|가 다음 턴이 되도 사라지지 않습니다.\n지금 턴을 종료하고, 내 턴을 한\
     \ 차례 더 진행합니다.\n|시간 제한| {Mana}."
 ColdPotion:
-  Description: "|불안정한 포션|에 |빙결| 효과가 추가됩니다.\n뽑을 카드 더미에 |불안정한 포션|을 {Value1}장 섞어넣습니다."
+  Description: "|불안정한 물약|에 |빙결| 효과가 추가됩니다.\n뽑을 카드 더미에 |불안정한 물약|을 {Value1}장 섞어넣습니다."
   Name: 냉각제
 MoguMaster:
   Description: 무작위 |버섯| 카드 {Value1}개 중 {Value2}장을 골라 손에 넣습니다.
@@ -873,6 +873,7 @@ MixAndShake:
   Description: "모든 적에게 피해를 {Damage} 줍니다.\n뽑을 카드 더미와 버린 카드 더미에 있는 |불안정한 물약|의 갯수만큼 피해가\
     \ {Value1} 증가합니다."
   Name: 불꽃놀이 물약
+  FlavorText: 열기 전에 흔들지 마시오.
 WizardStudy:
   Name: 매직 컨버터
   Description: "|화력|과 |영력|을 {Value1} 얻습니다.\n|마나 동결| {Mana}."
@@ -881,6 +882,7 @@ ExilePotion:
   UpgradedDescription: 뽑을 카드 더미, 버린 카드 더미, 손에서 카드를 최대 {Value1}장을 골라 |소멸|시킨 뒤, 그만큼의
     |불안정한 물약|을 버린 카드 더미에 섞어넣습니다.
   Description: 손에서 카드를 최대 {Value1}장을 골라 |소멸|시킨 뒤, 그만큼의 |불안정한 물약|을 버린 카드 더미에 섞어넣습니다.
+  FlavorText: '"집을 버리고 떠난 사람은 모든 것을 포기해야 하는 법이지. 뭐, 어차피 내 것도 아니었지만 말야."'
 OpenUniverse:
   Name: 오픈 유니버스
   Description: "뽑을 카드 더미에서 카드를 한 장 골라 이번 전투에서 제외합니다.\n그 카드의 |일시적으로| 코스트가 {Mana}이고\
@@ -924,14 +926,17 @@ EventHorizon:
   Name: 이벤트 호라이즌
   Description: "|버스트| 상태가 됩니다.\n다음 턴 시작 시 사망합니다."
   UpgradedDescription: "|버스트| 상태가 됩니다.\n|일시 화력|을 {Value1} 얻습니다.\n다음 턴 시작 시 사망합니다."
+  FlavorText: 빙하는 죽은 듯이 깊은 밤에 녹아내리고, 큰 별들은 초질량 블랙홀에 빨려들어가네...
 HuoliQuankai:
   UpgradedDescription: "|버스트| 시 세 배의 피해를 가합니다.\n|버스트| 상태가 됩니다."
   Name: 화력 전개
   Description: "|버스트| 시 세 배의 피해를 가합니다.\n|충전|을 {Value1} 얻습니다."
+  FlavorText: 비축 에너지 백업 시작!
 MasterOfCollection:
   Name: 수집 전문가
   Description: "손에서 카드를 최대 {Value2}장까지 골라 |보존|합니다.\n카드가 |보존|될 시 해당 카드의 코스트를 이번 전투동안\
     \ 무작위 마나 {Value1}개 낮춥니다."
+  FlavorText: '"쓰레기라고? 이게? 왜?"'
 ChargingPotion:
   Name: 방사성 원소
   Description: "|불안정한 물약|이 발동될 때마다 |충전|을 {Value1} 얻습니다.\n|불안정한 물약|을 {Value2}장 얻습니다."
@@ -942,12 +947,15 @@ StarlightTaifengSummoner:
   Name: 모여드는 별빛
   Description: "뽑을 카드 더미에 |스타라이트 타이푼|을 한 장 섞어넣습니다.\n|{Mana}를 지불할 시|: 카드의 공격 횟수가 늘어납니다.\n\
     |<sprite=\"ManaSprite\" name=\"R\">를 지불할 시|: 카드의 피해가 {Value1} 늘어납니다."
+  FlavorText: 힘을 쌓아올리길 수 천 일. 지금 이 순간 전부 방출한다.
 StarlightTaifeng:
   Name: 스타라이트 타이푼
   Description: 피해를 {Damage}씩 {Value1}번 줍니다.
+  FlavorText: '"최후의 일격이다, 받아라! 흠, 저 『천의무봉』이라는 버프는 뭐지..."'
 DiscardToCharging:
   Name: 보충 연료
   Description: "손에서 무작위 카드를 골라 버립니다.\n버린 카드의 갯수만큼 |충전|을 {Value1} 얻습니다."
+  FlavorText: 미니 팔괘로로 뭐든지 태울 수 있습니다.
 PrivateVision:
   Description: "카드 한 장을 골라 버립니다.\n|그레이즈|를 {Value1} 얻습니다."
   Name: 프라이빗 비전
@@ -991,7 +999,7 @@ SakuyaBlockW:
   Description: '|방어|를 {Block} 얻습니다.'
   Name: 블랙 키 디펜스
 GreenMogu:
-  Description: 뽑을 카드 더미에 |불안정한 포션|을 {Value1}장 섞어넣습니다.
+  Description: 뽑을 카드 더미에 |불안정한 물약|을 {Value1}장 섞어넣습니다.
   Name: 부채버섯
 BlueMogu:
   Name: 청느타리버섯
@@ -1002,6 +1010,7 @@ PurpleMogu:
 ManaJungle:
   Description: '|카드를 뽑을 시|: |채홍|을 {Value1}장 얻고, {SelfName}은 |소멸|됩니다.'
   Name: 삼림 탐험
+  FlavorText: '"이거거든!"'
 KnifeBounce:
   Name: 나이프 도탄
   Description: "피해를 {Damage} 줍니다.\n|단검|을 {Value1}장 얻습니다."
@@ -1009,12 +1018,14 @@ KnifeBounce:
 ChargingToMana:
   Name: 차지 컨버터
   Description: 모든 |충전|을 잃습니다. 이렇게 잃은 |충전|만큼 {Mana}를 얻고 카드를 한 장 뽑습니다.
+  FlavorText: 처음부터 파란색인 상태에서 쓰면 안되나...
 JungleMaster:
   Name: 숲의 주민
   Description: "|전투 시작 시|: {SelfName}을 |소멸|시키고 |보호막|을 {Value1} 얻습니다."
 MarisaHoldCard:
   Name: 버리기 아까운 것
   Description: "손의 카드를 최대 {Value1}장 골라 한 턴 간 |보존|합니다.\n|방어|를 {Block} 얻습니다."
+  FlavorText: '"다 쓸 데 있으니까 버리지 말라구!"'
 RedGiantStar:
   Name: 적색거성 지다
   Description: "피해를 {Damage} 줍니다.\n|과충전 {Value2}|: 추가로 |화염|을 한 장 얻습니다."
@@ -1023,8 +1034,9 @@ WhiteLaser:
   Name: 라이트닝 레이저
   Description: "피해를 {Damage} 줍니다.\n|보호막|을 {Shield} 얻습니다. 이 효과는 |버스트|에 영향을 받습니다."
 SplitPotion:
-  Description: "|불안정한 포션|이 다른 목표를 한 번 더 공격합니다.\n뽑을 카드 더미에 |불안정한 포션|을 {Value1}장 섞어넣습니다."
+  Description: "|불안정한 물약|이 다른 목표를 한 번 더 공격합니다.\n뽑을 카드 더미에 |불안정한 물약|을 {Value1}장 섞어넣습니다."
   Name: 이중활성제
+  FlavorText: 쉽고 빠르게 포션을 만들 때 필요한 장비입니다.
 IceSpark:
   Name: 프로즌 레이저
   Description: 모든 적에게 피해를 {Damage} 주고, |빙결|을 가합니다.
@@ -1475,7 +1487,7 @@ Xiguadao:
   FlavorText: 초⑨무신패참!
 HuiyeMana:
   Name: 타케토리모노가타리
-  Description: 내 턴 시작 시 {Mana}를 {Value1}개 얻습니다. 매 턴마다 {Value1}씩 증가합니다.
+  Description: 내 턴 시작 시 무작위 마나를 {Value1}개 얻습니다. 매 턴마다 {Value1}씩 증가합니다.
   FlavorText: 반짝이는 죄인의 전설을 들려주는 자장가.
 RangziSeed:
   UpgradedDescription: 뽑을 카드 더미의 맨 위에 |보충|이 붙은 |채홍|을 한 장 추가합니다.
@@ -1840,7 +1852,7 @@ RuowujiCard:
   Description: "모든 적에게 피해를 {Damage} 주고 |침수|를 {Value1} 줍니다.\n|침수| 스택은 누적되지 않습니다."
 BaitianCard:
   Description: "|방어|를 {Block} 얻습니다.\n버린 카드 더미에서 카드를 한 장 골라 뽑을 카드 더미의 맨 위로 보내고, 해당\
-    \ 카드의 무작위 코스트를 {Value1} 감소시킵니다."
+    \ 카드의 무작위 코스트를 |일시적으로| {Value1} 감소시킵니다."
   Name: 히에다의 전생
 ShuihuoCard:
   Name: 화수옥
@@ -2023,23 +2035,29 @@ HatateShot:
   Description: "|방어|를 {Block} 얻습니다.\n남은 마나 하나마다 얻는 |방어|가 {Value1}씩 늘어납니다. (총 {Special}점)"
 KoishiMove:
   Name: 무의식 행동
-  Description: "(WIP)다음 중 하나를 선택합니다. 각 선택지엔 무작위 |마음가짐|이 붙어있습니다.\n- 무작위 적에게 피해를 10\
-    \ 줍니다.\n- 방어를 10 얻습니다."
+  Description: "다음 중 하나를 선택합니다. 각 선택지엔 무작위 |마음가짐|이 붙어있습니다.\n- 무작위 적에게 피해를 {Damage}\
+    \ 줍니다.\n- 방어를 {Block} 얻습니다."
 KoishiMoveAttack:
   Name: 이것 보기
-  Description: (WIP)무작위 적에게 피해를 10 줍니다,
+  Description: "무작위 적에게 피해를 {Damage} 주고, |열애| 상태에 들어섭니다.\n(공격에는 |명중|이 붙으며, |사랑|을 소모해\
+    \ 피해 배율을 늘릴 수 있습니다.)"
+  ExtraDescription1: "무작위 적에게 피해를 {Damage} 주고, |평온| 상태에 들어섭니다.\n(마음가짐에서 벗어나면 마나를 얻습니다.)"
+  ExtraDescription2: "무작위 적에게 피해를 {Damage} 주고, |각성| 상태에 들어섭니다.\n(손패와 마나를 보존합니다.)"
 KoishiMoveDefense:
   Name: 저것 보기
-  Description: (WIP)방어를 10 얻습니다,
+  Description: "방어를 {Block} 얻고, |열애| 상태에 들어섭니다.\n(공격에는 |명중|이 붙으며, |사랑|을 소모해 피해 배율을\
+    \ 늘릴 수 있습니다.)"
+  ExtraDescription1: "방어를 {Block} 얻고, |평온| 상태에 들어섭니다.\n(마음가짐에서 벗어나면 마나를 얻습니다.)"
+  ExtraDescription2: "방어를 {Block} 얻고, |각성| 상태에 들어섭니다.\n(손패와 마나를 보존합니다.)"
 LoveFire:
   Name: 사랑의 매화
-  Description: "피해를 {Damage} 줍니다.\n{Mana}|를 추가로 지불할 시|: 이 카드의 피해가 {Value1} 상승합니다.\n\
-    현재 소모한 마나를 기록했다가, 다음 번 카드를 사용할 때 되돌려줍니다."
+  Description: "피해를 {Damage} 줍니다.\n{Mana}|를 지불할 시|: 이 카드의 피해가 {Value1} 상승합니다.\n현재\
+    \ 소모한 마나를 기록했다가, 다음 번 카드를 사용할 때 되돌려줍니다."
   ExtraDescription1: "피해를 {Damage} 줍니다. {SavedMana}를 얻습니다.\n{Mana}|를 추가로 지불할 시|: 이\
     \ 카드의 피해가 {Value1} 상승합니다.\n현재 소모한 마나를 기록했다가, 다음 번 카드를 사용할 때 되돌려줍니다."
 BabyDream:
   Name: 태아의 꿈
-  Description: '{WIP}모든 |기본| 카드의 코스트가 일시적으로 {Mana}가 되고 |메아리|가 붙습니다.'
+  Description: '모든 |기본| 카드의 코스트가 일시적으로 {Mana}가 되고 |메아리|가 붙습니다.'
 AliceAttackW:
   Name: 미래 분라쿠
   Description: 피해를 {Damage} 줍니다.
@@ -2063,34 +2081,31 @@ MojingShanjie:
   Description: 무작위 방어 카드 {Value1}장 중에서 하나를 선택해 얻습니다. 해당 카드는 {Mana}의 |일시 코스트|를 가집니다.
 XinzuoTest:
   Name: 별자리 테스트
-  Description: "|점성술|을 {Value1}장 얻습니다.\n|직감|: 모든 적에게 |유성|을 {Value1} 줍니다."
+  Description: "|점성술|을 {Value1}장 얻습니다.\n|직감|: 모든 적에게 |유성|을 {Value2} 줍니다."
 FlowerGone:
-  Name: 사라진 꽃
-  Description: "|방어|를 {Block} 얻습니다.\n|초자아 상태일 때|: |영력|을 {Value1} 얻습니다. {SelfName}은\
+  Name: 시들어가는 추억
+  Description: "|방어|를 {Block} 얻습니다.\n|평온 상태일 때|: |영력|을 {Value1} 얻습니다. {SelfName}은\
     \ 소멸됩니다."
-  ExtraDescription1: "|방어|를 {Block} 얻습니다.\n|d:초자아 상태일 때: 영력을 {Value1} 얻습니다. {SelfName}은\
+  ExtraDescription1: "|방어|를 {Block} 얻습니다.\n|d:평온 상태일 때: 영력을 {Value1} 얻습니다. {SelfName}은\
     \ 소멸됩니다.|"
 CloseMemory:
-  Name: 닫힌 기억
-  Description: "카드를 {Value1}장 뽑습니다. {SelfName}은 소멸을 얻습니다.\n|각성이 아닐 때|: 손에 있는 카드의 갯수만큼\
-    \ <sprite=\"ManaSprite\" name=\"B\">를 얻습니다. 손에 있는 모든 카드의 코스트가 <sprite=\"ManaSprite\"\
-    \ name=\"1\"> 증가합니다.\n|각성 상태일 때|: {SelfName}의 코스트가 <sprite=\"ManaSprite\" name=\"\
-    0\">이 됩니다."
+  Name: 먼지투성이 기억
+  Description: "카드를 {Value1}장 뽑습니다.\n뽑은 카드에는 |메아리|가 붙습니다."
 QinchunPanni:
   Name: 청춘반란
-  Description: "|원초아가 아닐 때|: 체력이 가장 낮은 적에게 피해를 {Damage} 줍니다.\n|원초아 상태일 때|: |방어|를 {Block} 얻고\
+  Description: "|열애가 아닐 때|: 체력이 가장 낮은 적에게 명중하는 피해를 {Damage} 줍니다.\n|열애 상태일 때|: |방어|를 {Block} 얻고,\
     \ 카드를 {Value1}장 뽑습니다."
-  ExtraDescription1: "|d:원초아가 아닐 때: 체력이 가장 낮은 적에게 피해를 {Damage} 줍니다.|\n|원초아 상태일 때|:\
-    \ |방어|를 {Block} 얻고 카드를 {Value1}장 뽑습니다."
-  ExtraDescription2: "|원초아가 아닐 때: 체력이 가장 낮은 적에게 피해를 {Damage} 줍니다.\n|d:원초아 상태일 때: 방어를 {Block} 얻고\
-    \ 카드를 {Value1}장 뽑습니다.|"
+  ExtraDescription1: "|d:열애가 아닐 때: 체력이 가장 낮은 적에게 명중하는 피해를 {Damage} 줍니다.|\n|열애 상태일\
+    \ 때|: |방어|를 {Block} 얻습니다."
+  ExtraDescription2: "|열애가 아닐 때: 체력이 가장 낮은 적에게 |명중|하는 피해를 {Damage} 줍니다.\n|d:열애 상태일\
+    \ 때: 방어를 {Block} 얻습니다.|"
 Danxiangsi:
   Name: 짝사랑
   Description: "|화력|을 {Value1} 얻습니다.\n|보존될 시|: 얻는 |화력|이 {Value2} 증가합니다."
 MrBulb:
   Name: 전구 선생님
-  Description: "이번 턴동안 세 가지 마음가짐을 모두 겪을 시 코스트가 <sprite=\"ManaSprite\" name=\"0\">이\
-    \ 됩니다.\n무작위 적에게 피해를 {Damage} 주고, 카드를 {Value1}장 뽑고, {Mana}를 얻습니다."
+  Description: "이번 턴동안 세 가지 서로 다른 마음가짐을 모두 겪을 시 코스트가 <sprite=\"ManaSprite\" name=\"\
+    0\">이 됩니다.\n무작위 적에게 피해를 {Damage} 주고, {Mana}를 얻습니다."
 PerfectCrime:
   Name: 완전범죄
   Description: "대상의 |영력|, |그레이즈|, |부적|, |광학미채|, |천의무봉|을 빼앗습니다.\n피해를 {Damage} 줍니다."
@@ -2105,10 +2120,6 @@ ShirenKunchong:
   Name: 카니발리스틱 인섹트
   Description: "모든 적에게 피해를 {Damage} 줍니다.\n적이 |부정적 효과|를 받는다면 {PlayerName}가 |방어|를 {Value1}\
     \ 얻습니다."
-DoubleJK:
-  Name: 세기의 더블 에스퍼
-  Description: "앞으로 매 턴 최대 {Limit}장까지만 사용할 수 있게 됩니다.\n{PlayerName}의 턴 종료 시 해당 턴이 추가\
-    \ 턴이 아닌 경우 가진 방어를 보존하고 추가 턴을 진행합니다."
 AnimalSpirit:
   Name: 축생계 폭동
   Description: "손에 있는 다른 카드들에 동물령이 깃들어, 다음 무작위 효과들 중 하나를 얻습니다.\n늑대령: |메아리|를 얻습니다.\n\
@@ -2139,3 +2150,138 @@ NightMana4:
   Name: '기나긴 밤: 묘시'
   Description: "손에 {SelfName}가 있을 경우, 손에 있는 다른 모든 카드의 코스트가 {Mana}씩 증가합니다.\n다른 카드를\
     \ {FreezeTimes}번 낸 후 {SelfName}를 |소멸|시킵니다."
+PatchouliFriend:
+  Description: '{FriendP}무작위 마나 {PassiveColor}개를 |무지갯빛 마나|로 전환합니다.'
+  Name: 연금술사, 파츄리 널릿지
+  ExtraDescription1: '{FriendA}|화력|과 |영력|을 {Value1} 얻고, <sprite="Point" name="Power">를
+    {Power} 얻습니다.'
+  ExtraDescription2: '{FriendU}|불안정한 물약|을 {Value2}장 얻습니다.'
+BuruDiankuang:
+  Name: 광증
+  UpgradedDescription: "{Mana}를 얻습니다. |열애| 상태에 들어섭니다.\n공격 카드를 {Value1}장 뽑습니다."
+  Description: '{Mana}를 얻습니다. |열애| 상태에 들어섭니다.'
+RelianJingji:
+  Name: 가시돋힌 사랑
+  Description: "피해를 {Damage} 줍니다.\n|맞닿아있는 카드가 사용될 시|: 다음 번 {SelfName}의 피해가 {Value1}\
+    \ 증가합니다."
+YaoguaiNaodianbo:
+  Name: 요괴 폴리그래프
+  Description: "피해를 {Damage} 주고, |사랑|을 {Value1} 얻습니다.\n|직감|: {Mana}를 얻습니다."
+Yehuchan:
+  Description: "|그레이즈|를 {Value1}, |록온|을 {Value2} 얻습니다.\n|직감|: |각성| 상태에 들어섭니다."
+  Name: 우매함의 봉우리
+HuiguiLizhi:
+  Name: 이성 회복
+  Description: 턴 종료 시 |평온| 상태에 들어섭니다.
+YoubiKongjuzheng:
+  Name: 폐소공포증
+  Description: "|방어|를 {Block} 얻습니다.\n|직감|: |보호막|을 {Shield} 얻습니다."
+XinliZhenliao:
+  Name: 심리 진단
+  Description: "다음 처방 중 하나를 선택합니다:\n- |열애| 상태에 들어섭니다.\n- |평온| 상태에 들어섭니다.\n- |각성| 상태에\
+    \ 들어섭니다."
+XinliBenwo:
+  Name: 처방전 -열애-
+  Description: '|열애| 상태에 들어섭니다.'
+XinliChaowo:
+  Name: 처방전 -평온-
+  Description: '|평온| 상태에 들어섭니다.'
+XinliDunwu:
+  Name: 처방전 -각성-
+  Description: '|각성| 상태에 들어섭니다.'
+DNARain:
+  Name: DNA 산탄총
+  Description: "모든 적에게 피해를 {Damage} 줍니다.\n|마음가짐에 들어설 시|: 피해가 {Value1} 증가합니다."
+MeihaoHuiyi:
+  Name: 아름다운 기억
+  Description: '|맞닿아있는 카드가 사용될 시|: |방어|를 {Block} 얻고, 무작위 카드를 한 장 |강화|합니다.'
+ZhuozhuangChengzhang:
+  Name: 건강한 성장
+  Description: 내 턴 종료 시 |활력|을 {Value1}장 얻습니다.
+  UpgradedDescription: "|그레이즈|를 {Value2} 얻습니다.\n내 턴 종료 시 |활력|을 {Value1}장 얻습니다."
+LianaiChongdong:
+  ExtraDescription1: "|d:평온 상태가 아닐 때: 다음 기본 카드 한 장의 수치가 {Value1}만큼 증가합니다.|\n|평온 상태일\
+    \ 때|: 모든 |기본| 카드의 수치가 {Value2}만큼 증가합니다."
+  ExtraDescription2: "|평온 상태가 아닐 때|: 다음 |기본| 카드 한 장의 수치가 {Value1}만큼 증가합니다.\n|d:평온\
+    \ 상태일 때: 모든 기본 카드의 수치가 {Value2}만큼 증가합니다.|"
+  Name: 사랑의 충동
+  Description: "|평온 상태가 아닐 때|: 다음 |기본| 카드 한 장의 수치가 {Value1}만큼 증가합니다.\n|평온 상태일 때|:\
+    \ 모든 |기본| 카드의 수치가 {Value2}만큼 증가합니다."
+TaoqiQiangwei:
+  Name: 장밋빛 장난
+  Description: "|방어|를 {Block} 얻고, 카드를 {Value1}장 뽑습니다.\n|맞닿아있는 카드가 사용될 시|: 전투 종료 시까지\
+    \ 코스트가 {Mana}만큼 감소합니다."
+LoveSeed:
+  Name: 사랑의 씨앗
+  Description: "체력을 {Value1} 회복하고, {TotalMana}를 얻습니다.\n|맞닿아있는 카드가 사용될 시|: 얻는 마나가 {Mana}\
+    \ 늘어납니다."
+JianruiSixiang:
+  Name: 탄막 로르샤흐
+  Description: "|반사|를 {Value1} 얻습니다.\n|마음가짐에 들어설 시|: 버린 카드 더미에서 {SelfName}를 손으로 다시\
+    \ 가져옵니다."
+BenwoTouying:
+  Name: 눈 먼 사랑
+  Description: "|열애| 상태에 들어설 때마다 |p:완전 무작위|의 |공격| 카드를 한 장 얻습니다. 해당 카드는 일시적으로 {Mana}의\
+    \ 코스트를 가지며, |소멸|이 붙습니다.\n|열애| 상태에 들어섭니다."
+Chaofanyin:
+  Description: '|복사본|이 아닌 |직감| 카드가 사용될 시, |직감| 효과가 발동하지 않았다면 해당 카드의 코스트가 {Mana}이며
+    |소멸|이 붙은 |복사본|을 {Value1}장 얻습니다.'
+  Name: 과민반응
+JiyiShitihua:
+  Name: 기억의 실체화
+  Description: "손에 있는 공격 카드 한 장을 |복사|합니다. 해당 |복사본|은 |일시적으로| {Mana}의 코스트를 지니며, |소멸|을\
+    \ 갖습니다.\n피해를 {Damage} 줍니다."
+SelfControl:
+  Name: 자기절제
+  Description: '|열애| 상태에서 공격 피해를 가할 때마다 |보호막|을 {Value1} 얻습니다.'
+  UpgradedDescription: "|열애| 상태에서 공격 피해를 가할 때마다 |보호막|을 {Value1} 얻습니다.\n|열애| 상태에 들어섭니다."
+Kongxiangshang:
+  Description: '|기본 방어 카드|를 사용하면 |평온| 상태에 들어섭니다.'
+  Name: 상상 속의 인격 보유자
+ZuxianTuomeng:
+  Name: 선조의 꿈
+  Description: '|카드를 뽑을 시|: 손에서 가장 왼쪽에 있는 카드를 |소멸|시키고, 그 카드의 |복사본|을 {Value1}장 얻습니다.
+    해당 |복사본|은 |일시적으로| 코스트가 {Mana}이고 |소멸|을 갖습니다.'
+ChaoyueZiwo:
+  Name: 자아 초월
+  Description: 내 턴 종료 시 |평온| 상태라면 |화력|과 |영력|을 {Value1} 얻습니다.
+  UpgradedDescription: "내 턴 종료 시 |평온| 상태라면 |화력|과 |영력|을 {Value1} 얻습니다.\n|평온| 상태에 들어섭니다."
+Beiyanwu:
+  Name: 미움받는 자의 필로소피
+  Description: 이 카드에 인접한 카드를 |소멸|시킵니다. |소멸|된 카드의 갯수만큼 {Mana}를 얻고 카드를 {Value1}장씩 뽑습니다.
+Naodiantu:
+  Name: 뇌전도
+  Description: '|선택|: 체력이 가장 높은 적에게 피해를 {Damage} 줍니다; 혹은 |방어|를 {Block} 얻고 다음 번 {SelfName}의
+    공격력을 {Value1} 올립니다.'
+  ExtraDescription1: 체력이 가장 높은 적에게 피해를 {Damage} 줍니다.
+  ExtraDescription2: '|방어|를 {Block} 얻고 다음 번 {SelfName}의 공격력을 {Value1} 올립니다.'
+GududeXin:
+  Name: 고독한 마음
+  Description: '|사랑|을 {Value1} 얻습니다.'
+  UpgradedDescription: "|사랑|을 {Value1} 얻습니다.\n|선보임|: |사랑|을 {Value1} 얻습니다."
+HeartDance:
+  Name: 마음의 무도
+  Description: "피해를 {Damage} 줍니다.\n|평온| 상태가 됩니다."
+PiankeNingjing:
+  Name: 정신차리기
+  Description: "|방어|를 {Block} 얻습니다.\n가능할 시 |평온| 상태에서 벗어난 뒤 카드를 {Value1}장 뽑습니다."
+  UpgradedDescription: "|방어|를 {Block} 얻습니다.\n가능할 시 현재 |마음가짐|에서 벗어난 뒤 카드를 {Value1}장\
+    \ 뽑습니다."
+AyaNewsAliceSp:
+  Name: 붕붕마루 앨리스 특간호
+  Description: '|턴 종료 시|: |영력|을 {Value1} 잃습니다.'
+FangkongSixu:
+  Name: 공허한 마음
+  Description: 손에서 카드를 원하는만큼 버립니다. 버린 갯수만큼 방어를 {Value1} 얻습니다.
+  UpgradedDescription: 손에서 카드를 원하는만큼 버립니다. 버린 갯수만큼 방어를 {Value1} 얻습니다.
+MeilingFriend:
+  Name: 근무태만자, 홍 메이링
+  Description: '{FriendP}{PlayerName}가 공격을 받을 시 한 번 발동됩니다: |단검|을 한 장 얻습니다.'
+  ExtraDescription2: '{FriendU}체력을 {Value1} 회복합니다. |화력|을 {Value2} 얻습니다.'
+QiangweiDiyu:
+  Name: 로즈 지옥
+  Description: '|사랑|을 {Value1} 얻습니다.'
+WuyishiDNA:
+  Name: 무의식의 유전자
+  Description: "|각성| 상태에 들어섭니다. 지금 턴을 종료하고, 내 턴을 한 차례 더 진행합니다.\n내 턴 종료 시 |각성| 상태가\
+    \ 아니라면 사망합니다."

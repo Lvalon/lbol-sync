@@ -17,18 +17,25 @@ public class MuseumExhibitTooltip : MonoBehaviour
 	private RectTransform mainTemplate;
 
 	[SerializeField]
-	private RectTransform dwTemplate;
-
-	[SerializeField]
 	private RectTransform flavorTemplate;
 
-	public Vector2 Size => root.sizeDelta;
+	[SerializeField]
+	private RectTransform dwTemplate;
 
 	private void Awake()
 	{
-		mainTemplate.gameObject.SetActive(value: false);
-		dwTemplate.gameObject.SetActive(value: false);
-		flavorTemplate.gameObject.SetActive(value: false);
+		if (mainTemplate != null)
+		{
+			mainTemplate.gameObject.SetActive(value: false);
+		}
+		if (dwTemplate != null)
+		{
+			dwTemplate.gameObject.SetActive(value: false);
+		}
+		if (flavorTemplate != null)
+		{
+			flavorTemplate.gameObject.SetActive(value: false);
+		}
 	}
 
 	private void SetContent(string mainText, IEnumerable<IDisplayWord> displayWords, [CanBeNull] string flvText = null)

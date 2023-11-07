@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Base.Extensions;
@@ -8,7 +9,7 @@ using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Battle.Interactions;
 using LBoL.Core.Cards;
-using LBoL.Core.StatusEffects;
+using LBoL.EntityLib.Cards.Neutral.Green.Morphs;
 
 namespace LBoL.EntityLib.Cards.Neutral.Green;
 
@@ -26,10 +27,11 @@ public sealed class LimaoSchool : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		List<Card> list = new List<Card>();
-		_types.Shuffle(GameRun.BattleCardRng);
-		for (int i = 0; i < Value1; i++)
+		List<Type> list2 = _types.ToList();
+		list2.Shuffle(GameRun.BattleCardRng);
+		for (int i = 0; i < Value1 && list2.Count > i; i++)
 		{
-			list.Add(Library.CreateCard(_types[i]));
+			list.Add(Library.CreateCard(list2[i]));
 		}
 		SelectCardInteraction interaction = new SelectCardInteraction(Value2, Value2, list)
 		{
@@ -38,29 +40,15 @@ public sealed class LimaoSchool : Card
 		yield return new InteractionAction(interaction);
 		foreach (Card selectedCard in interaction.SelectedCards)
 		{
-			yield return TakeEffect(selectedCard);
-		}
-	}
-
-	private BattleAction TakeEffect(Card card)
-	{
-		if (!(card is MorphBird))
-		{
-			if (!(card is MorphDog))
+			if (!(selectedCard is OptionCard optionCard))
 			{
-				if (!(card is MorphFrog))
-				{
-					if (card is MorphMan)
-					{
-						return new GainPowerAction(card.Value1);
-					}
-					return null;
-				}
-				GameRun.GainMaxHp(card.Value1);
-				return null;
+				continue;
 			}
-			return BuffAction<Firepower>(card.Value1);
+			optionCard.SetBattle(Battle);
+			foreach (BattleAction item in optionCard.TakeEffectActions())
+			{
+				yield return item;
+			}
 		}
-		return BuffAction<Graze>(card.Value1);
 	}
 }
