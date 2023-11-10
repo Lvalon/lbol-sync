@@ -279,11 +279,11 @@ public class ProfilePanel : UiPanel, IInputActionHandler
 
 	public Sprite GetHeadSprite(string spriteName)
 	{
-		if (headPicList.ContainsKey(spriteName))
+		if (!headPicList.TryGetValue(spriteName, out var value))
 		{
-			return headPicList[spriteName];
+			return headPicList["null"];
 		}
-		return headPicList["null"];
+		return value;
 	}
 
 	void IInputActionHandler.OnConfirm()

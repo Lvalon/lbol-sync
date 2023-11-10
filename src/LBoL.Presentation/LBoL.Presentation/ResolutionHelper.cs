@@ -8,6 +8,7 @@ public static class ResolutionHelper
 	private static readonly List<Vector2Int> _resolutions = new List<Vector2Int>
 	{
 		new Vector2Int(640, 360),
+		new Vector2Int(960, 540),
 		new Vector2Int(1280, 720),
 		new Vector2Int(1366, 768),
 		new Vector2Int(1600, 900),

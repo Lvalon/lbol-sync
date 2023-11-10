@@ -28,7 +28,7 @@ title: Main
 HasSeenBag #line:0cd13d8
 <<if $FlagA>>
     <<varLine optionA>>
-    [This] Gain |{getExhibitName($exhibitA)}|. #line:0ddbdec
+    [This] Gain Exhibit: |{getExhibitName($exhibitA)}|. #line:0ddbdec
 <<else>>
     <<optionActive 1 false>>
     <<varLine optionA>>
@@ -36,7 +36,7 @@ HasSeenBag #line:0cd13d8
 <<endif>>
 <<if $FlagB>>
     <<varLine optionB>>
-    [That] Gain |{getExhibitName($exhibitB)}|. #line:0a82591
+    [That] Gain Exhibit: |{getExhibitName($exhibitB)}|. #line:0a82591
 <<else>>
     <<optionActive 2 false>>
     <<varLine optionB>>
@@ -91,7 +91,7 @@ HasSeenBag #line:0cd13d8
 -> {$optionB} #line:01ad76b
     <<gainExhibit {$exhibitB}>>
     <<jump Yes1>>
--> [Gimme Both] Gain |{getExhibitName($exhibitA)}| and |{getExhibitName($exhibitB)}|. <<if $bothFlag>> #line:0671234
+-> [Gimme Both] Gain Exhibits: |{getExhibitName($exhibitA)}| and |{getExhibitName($exhibitB)}|. <<if $bothFlag>> #line:0671234
     <<gainExhibit {$exhibitA}>>
     <<gainExhibit {$exhibitB}>>
     <<jump Yes1>>

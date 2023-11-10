@@ -486,7 +486,7 @@ KnifeTarget:
   Description: '|投げナイフ|は{OwnerName}を優先して狙う。'
   Brief: '|投げナイフ|は{OwnerName}を優先して狙う。'
 FrostArmor:
-  Brief: "|フロストアーマー|を獲得するたび、同量の|ブロック|を得る。\n{OwnerName}のターン終了時、|ブロック|を得て、数値を 1下げる。\n\
+  Brief: "|フロストアーマー|を獲得する度、同量の|ブロック|を得る。\n{OwnerName}のターン開始時、|フロストアーマー|の数値に等しい|ブロック|を得て、数値を1下げる。\n\
     敵に攻撃される度、数値を1下げる。"
   Name: フロストアーマー
   Description: "{OwnerName}のターン開始時、{Level}点の|ブロック|を得て、数値を1下げる。\n攻撃ダメージを受けた時、数値を1下げる。"
@@ -514,6 +514,7 @@ DrawPhaseAddKnife:
   Name: ドローフェイズで投げナイフを取得
   Description: ターン開始時にドローを行わず、 {Limit} 枚の|投げナイフ|を手札に加える。
   Brief: ターン開始時にドローを行わず、|投げナイフ|を手札に加える。
+  ExtraDescription: "ターン開始時にドローを行わず、|投げナイフ|を手札に加える。\nまだ発動していない。発動した時に{SelfName}が削除される。"
 ColdUp:
   Description: '|冷気|を繰り返し付与したときのダメージ倍率を{Level}増加させる。'
   Name: ひどいかぜ
@@ -743,6 +744,7 @@ YinyangQueenSe:
 HuiyeTimeSe:
   Description: このターン{Limit}枚のカードをプレイしかできない、残り{Count}枚。
   Name: 須臾の間
+  ExtraDescription: "このターン{Limit}枚のカードをプレイしかできない、残り{Count}枚。\nまだ発動していない。発動したターンが終了時に{SelfName}が削除される。"
 CatchGoblinSe:
   Description: 受けるダメージが33%減少する。撃破される時50<sprite="Point" name="Gold">を落とす。
   Name: ラッキースター
@@ -775,3 +777,14 @@ ClockCorpseSe:
   Name: クロックコープス
   Description: ドローフェイズの終了後にカードを追加で引く事が出来ない。
   Brief: ドローフェイズの終了後にカードを追加で引く事が出来ない。
+  ExtraDescription: "ドローフェイズの終了後にカードを追加で引く事が出来ない。\nまだ発動していない。発動したターンが終了時に{SelfName}が削除される。"
+LunaClockSe:
+  Name: ルナクロック
+  Description: 攻撃によるダメージを与えられない。
+  Brief: 攻撃によるダメージを与えられない。
+  ExtraDescription: "攻撃によるダメージを与えられない。\nまだ発動していない。発動したターンが終了時に{SelfName}が削除される。"
+BrokenTimelineSe:
+  Description: ターン開始時にマナ基盤のマナを得ることができない。
+  Brief: ターン開始時にマナ基盤のマナを得ることができない。
+  ExtraDescription: "ターン開始時にマナ基盤のマナを得ることができない。\nまだ発動していない。発動したターンが終了時に{SelfName}が削除される。"
+  Name: 壊れた時間軸

@@ -16,17 +16,17 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Kosuzu>>
 <<lEnemyName Kosuzu>>
-"Welcome to Suzunaan the book rental shop. Got any books you'd like to read?" #line:0150d96
+"Welcome to Suzunaan, the book rental shop. Got any books you'd like to read?" #line:0150d96
 <<optionExhibit 1 {$book0}>>
 <<optionExhibit 2 {$book1}>>
 <<optionExhibit 3 {$book2}>>
--> [This One] Gain |{getExhibitName($book0)}|. #line:0b70964
+-> [This One] Gain Exhibit: |{getExhibitName($book0)}|. #line:0b70964
     <<gainExhibit {$book0}>>
     <<jump Payment>>
--> [That One] Gain |{getExhibitName($book1)}|. #line:04432b2
+-> [That One] Gain Exhibit: |{getExhibitName($book1)}|. #line:04432b2
     <<gainExhibit {$book1}>>
     <<jump Payment>>
--> [The Bottom One] Gain |{getExhibitName($book2)}|. <<if $thirdBook>> #line:09f57d5
+-> [The Bottom One] Gain Exhibit: |{getExhibitName($book2)}|. <<if $thirdBook>> #line:09f57d5
     <<gainExhibit {$book2}>>
     <<jump Payment>>
 -> [Leave] Nothing happens. #line:0dccd45

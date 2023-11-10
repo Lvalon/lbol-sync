@@ -100,3 +100,33 @@ FriendCard:
     \ son ultime, et ainsi l'activer immédiatement une fois supplémentaire, nous n'oserions\
     \ pas concevoir des ultimes puissants pour les cartes alliées, ce qui n'est pas\
     \ souhaitable."
+BattleFlow:
+  Description: "Le déroulement du combat commence par l'apparition des ennemis et\
+    \ des cartes présentes dans le combat, puis le début de la phase de combat.\n\
+    A ce moment, la plupart des états initiaux de l'ennemi sont ajoutés, et certaines\
+    \ merveilles, telles que \"Sabots de Tengu\", ajoutent leurs effets.\nLe début\
+    \ de la phase de combat intervient avant le « début du premier tour du joueur\
+    \ ». Notamment, Eiki Shiki et le boss final effectuent tous deux des actions uniques\
+    \ à ce stade.\nEnsuite, le combat se déroule sur plusieurs rounds jusqu'à ce qu'un\
+    \ camp gagne.\nCes rounds sont divisés en tours, chacun correspondant à un camp\
+    \ particulier. (par exemple \"Le tour de Reimu\", \"Le tour de Rin Kaenbyou\"\
+    )\n\nÀ chaque round, le joueur a son tour en premier, puis les ennemis prennent\
+    \ leur tour.\nGénéralement, chaque camp ne dispose que d'un seul tour à moins\
+    \ qu'il n'ait un statut « Tour supplémentaire ».\nLorsque le camp avec le tour\
+    \ supplémentaire termine son tour, son tour ne passe pas à l'autre camp et il\
+    \ commence un nouveau tour.\nUne fois que les deux camps ont effectué tous leurs\
+    \ tours, le round se termine et un nouveau round commence.\n\nActuellement, tous\
+    \ les effets de tour supplémentaire s'appliquent exclusivement aux personnages\
+    \ joueurs, à l'exception de \"Expansion d'Espace\", qui accorde également un tour\
+    \ supplémentaire aux ennemis.\nDans ce cas, chaque ennemi effectuera deux actions\
+    \ consécutivement (leur intention ne montrera que leur première action).\nChaque\
+    \ camp a son propre nombre de tours, correspondant au nombre de tours qu'il a\
+    \ effectués.\nGénéralement, le nombre de tours des ennemis correspond au nombre\
+    \ de tours, tandis que les joueurs peuvent en avoir plus en raison de leur accès\
+    \ aux tours supplémentaires.\n\nCertaines cartes font référence à des tours là\
+    \ où le terme le plus précis serait round. Pour les nouveaux arrivants, la distinction\
+    \ entre un tour et un round est difficile à faire.\nPar exemple, les effets de\
+    \ statut Vulnérable, Faible et Fragile ne diminuent qu'à la fin d'un round, et\
+    \ ils diminuent également lorsqu'un tour supplémentaire commence (Seule cette\
+    \ méthode de mise en œuvre complexe garantira une expérience correcte au joueur).\n"
+  Name: Combat et Tour de Jeu

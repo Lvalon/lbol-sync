@@ -1074,8 +1074,8 @@ TrueMoon:
   Description: "{Shield}|バリア|を得る。\n|火力|{Value1}を得る。\n{Value2}枚のカードをプレイした後、{PlayerName}に即死ダメージを与える。"
 FreezeRiver:
   Name: 流氷
-  Description: 山札最後尾のカードを手札に加える、それは|臨時コスト|{Mana}となる。
-  UpgradedDescription: 山札最後尾のカードを手札に加える、それは|再設定|{Mana}となる。
+  Description: 山札最後尾のカードを手札に加え、それを|臨時コスト|{Mana}にする。
+  UpgradedDescription: 山札最後尾のカードを手札に加え、そのカードのコストを{Mana}にする。
 SakuyaFuneral:
   Name: 早すぎた埋葬
   Description: "ライフを{Value1}失う。\n|廃棄場|のカードを1枚選び、|臨時コスト|{Mana}にして手札に加える。"
@@ -1369,7 +1369,7 @@ FrostGarden:
 ZhenmiaowanAttack:
   Name: 一寸法師の末裔
   Description: "{Damage}ダメージを与える。\nこのターン、スキルカードのコストを{Mana}減らす。"
-  UpgradedDescription: "{Damage} ダメージを与える。\nこのターン、全てのカードのコストを{Mana}減らす。"
+  UpgradedDescription: "{Damage}ダメージを与える。\nこのターン、全てのカードのコストを{Mana}減らす。"
 SnowGirlCard:
   Name: 雪女の来訪
   Description: ランダムな敵に|冷気|を{Value1}回与える。
@@ -1631,7 +1631,7 @@ SeeFengshui:
   Description: "{PlayerName}のターン開始時、|占術|{Value1}。\nこの|占術|で捨てた防御カード1枚につき{Value2}|ブロック|を得る。"
   Name: 風水の洞察
 YuyukoSing:
-  Description: "{Damage}ダメージを与える。\nこのカードは複数回 |アップグレード| できる。"
+  Description: "{Damage}ダメージを与える。\nこのカードは複数回|アップグレード|できる。"
   Name: 蝶の羽風
 LilyChun:
   Name: 春ですよー！
@@ -1662,7 +1662,7 @@ InstantFreeze:
   ExtraDescription1: "敵全体に|冷気|を与える。\n{PlayerName}はターンを終了し、追加ターンを得る。\n|d:時間制限{Mana}。|"
 CirnoEcho:
   Name: 自然な贈り物
-  Description: 捨て札から{Value1}枚のカードを手札に加える、|反復|を与える。
+  Description: 捨て札から{Value1}枚のカードを手札に加え、|反復|を与える。
 YukariBox:
   Description: "|占術|{Scry}、カードを{Value1}枚引く。\n捨て札を山札に加え、山札をシャッフルする。"
   Name: 開いた玉匣
@@ -1670,7 +1670,7 @@ NewsTidbit:
   Description: "|ロックオン|{Value1}を受ける。\n|消耗品【{DeckCounter}】|"
   Name: ゴシップニュース
 NueExile:
-  Description: "手札を一枚|廃棄|する。\nランダムなカードを手札に加える。それは|臨時コスト|{Mana}。"
+  Description: "手札を一枚|廃棄|し、ランダムなカードを手札に加える。\nそれは|臨時コスト|{Mana}。"
   Name: 平安のダーククラウド
 BrainOverclock:
   Description: "{Mana}を得る。\nカードを{Value2}枚引く。\n|オーバードラフト|{Value1}。"
@@ -1791,7 +1791,7 @@ GuijiZaoxingHu:
 SuikaBigball:
   Name: 元鬼玉
   NonbattleDescription: "{Damage}ダメージを与える。他の敵にその半分のダメージを与える。\n|火力| {Value1}を失う。"
-  Description: "{Damage}ダメージを与える。他の敵にその半分（{HalfDamage}ダメージ）を与える。\n|火力| {Value1}を失う。"
+  Description: "{Damage}ダメージを与える。他の敵にその半分（{HalfDamage}ダメージ）を与える。\n|火力|{Value1}を失う。"
 ReisenMana:
   Name: 幻視調律
   Description: '|水沫|と|火焔|から1枚選び、選んだカードを2枚手札に加える。'

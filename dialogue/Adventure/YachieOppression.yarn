@@ -27,7 +27,7 @@ title: Main
     <<lEnemyName Yachie>>
     "As expected of {getPlayerShortName()}! Please accept my carefully prepared gift!" #line:0970713
     <<optionExhibit 1 {$enemyExhibit}>>
-    -> [Accept] Get Exhibit |{getExhibitName($enemyExhibit)}|. #line:0e2d8d9
+    -> [Accept] Gain Exhibit: |{getExhibitName($enemyExhibit)}|. #line:0e2d8d9
         <<gainExhibit {$enemyExhibit}>>
         <<lPlayerName>>
         "Yes, ma'am! Please call me if you need something done again~" #line:08457aa

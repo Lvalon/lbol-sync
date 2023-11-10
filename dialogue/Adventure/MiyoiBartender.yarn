@@ -24,7 +24,7 @@ title: Main
 <<optionCard 2 {$drunk}>>
 <<optionRandomExhibit 3 {$randomExhibit}>>
 <<optionActive 4 false>>
--> [A Swig] Get Exhibit |{getExhibitName($jingQiXi)}|, remove a card from the library. #line:061da42
+-> [A Swig] Gain Exhibit: |{getExhibitName($jingQiXi)}|, and remove a card from the library. #line:061da42
     <<lPlayerName>>
     "That special sake Aya drank last time, give me one too!" #line:096d262
     <<crossfadeAdventureImage "2" 0.2>>
@@ -38,7 +38,7 @@ title: Main
     <<varLine desc2>>
     Did I forget something...? Choose one card to remove. #line:0269654
     <<removeDeckCard {escape($desc2)}>>
--> [Drinking Competition] Get {$moenyGain} <sprite="Point" name="Gold"> and gain two Misfortunes: |{getCardName($drunk)}|. #line:018cd9a
+-> [Drinking Competition] Gain {$moenyGain} <sprite="Point" name="Gold"> and gain two Misfortunes: |{getCardName($drunk)}|. #line:018cd9a
     <<lPlayerName>>
     "What's wrong, Suika? You've been giving me that smug look ever since I entered." #line:0c77879
     <<enemyTitle Suika>>

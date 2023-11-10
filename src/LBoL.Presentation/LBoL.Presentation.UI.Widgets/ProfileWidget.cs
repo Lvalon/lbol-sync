@@ -99,12 +99,11 @@ public class ProfileWidget : MonoBehaviour
 		{
 			num += gameRunSaveData.PlayedSeconds;
 		}
-		playedTimeText.text = TimeSpan.FromSeconds(num).ToString("h\\:mm\\:ss");
+		playedTimeText.text = Utils.SecondsToHHMMSS(num);
 		if (gameRunSaveData != null)
 		{
 			try
 			{
-				Library.CreatePlayerUnit(gameRunSaveData.Player.Name);
 				headImage.sprite = UiManager.GetPanel<ProfilePanel>().GetHeadSprite(gameRunSaveData.Player.Name);
 				if (Utils.TryParseIso8601Timestamp(gameRunSaveData.SaveTimestamp, out var result2))
 				{
