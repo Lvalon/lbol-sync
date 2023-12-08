@@ -9,11 +9,14 @@ public class RemoveAllNegativeStatusEffectAction : SimpleAction
 {
 	private readonly Unit _target;
 
+	private float _occupationTime;
+
 	public override bool IsCanceled => false;
 
-	public RemoveAllNegativeStatusEffectAction(Unit target)
+	public RemoveAllNegativeStatusEffectAction(Unit target, float occupationTime = 0.2f)
 	{
 		_target = target;
+		_occupationTime = occupationTime;
 	}
 
 	protected override void ResolvePhase()
@@ -24,5 +27,6 @@ public class RemoveAllNegativeStatusEffectAction : SimpleAction
 		{
 			React(new RemoveStatusEffectAction(item));
 		}
+		React(PerformAction.Wait(_occupationTime));
 	}
 }

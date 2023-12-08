@@ -81,7 +81,8 @@ Invincible:
   Description: "{OwnerName} ne perdra pas plus de 1 point de vie à la fois {Duration:plural\
     \ one=\"jusqu'à la fin du tour\" other=\"pendant % tours\"}."
   Name: Perfection
-  Brief: '{OwnerName} ne perdra pas plus de 1 point de vie à la fois.'
+  Brief: '{OwnerName} ne perdra pas plus de 1 point de vie par dégâts subis pendant
+    un certain nombre de tours.'
 AmuletForCard:
   Description: Annulez {Level:plural one='la prochaine carte Statut qui est ajoutée'
     other='les % prochaines cartes Statut qui sont ajoutées'} (|Exilez|-{Level:plural
@@ -121,7 +122,8 @@ LimitedDamage:
     subir {Count} dégâts ce tour-ci.'
 TurnStartDontLoseBlock:
   Name: Conserver Bouclier
-  Brief: '{OwnerName} ne perd pas de |Bouclier| au début de chaque tour.'
+  Brief: '{OwnerName} ne perd pas de |Bouclier| au début du tour un certain nombre
+    de fois.'
   Description: "{OwnerName} ne perd pas de |Bouclier| au début {Level:plural one='du\
     \ prochain tour' other='des % prochains tours'}."
 Amulet:
@@ -192,8 +194,8 @@ RockHardAura:
     one='''' other=''s''} en moins des attaques non bloquées.'
   Name: Protection de la Clé de Voûte
 KokoroNu:
-  Description: À la fin du tour de {OwnerName}, tous les ennemis gagnent {Level} |Puissance{Level:plural
-    one='' other='s'}|.
+  Description: Lorsque {OwnerName} agit, tous les ennemis gagnent {Level} |Puissance{Level:plural
+    one='' other='s'}|. (Déjà arrivé)
   Name: Colère
 LongEscape:
   Description: '{OwnerName} quittera la bataille lorsque sa vie sera inférieure à
@@ -237,7 +239,7 @@ HolyGrailSe:
 DragonBallSe:
   Description: 'Au début du tour de {OwnerName}, son |souhait| est exaucé : {PlayerName}
     perd la partie.'
-  Name: Boule Cristalline Étoilée
+  Name: Boule de Cristal Étoilée
 BoliDajiejieSe:
   Description: Chaque fois que {OwnerName} a du |Bouclier|, il gagne autant de |Barrière|
     à la place.
@@ -281,7 +283,8 @@ GuangxueMicai:
   Description: "{OwnerName} subit la moitié des dégâts des attaques {Duration:plural\
     \ one=\"jusqu'à la fin du tour\" other=\"pendant % tours\"}."
   Name: Camouflage Optique
-  Brief: '{OwnerName} subit moitié moins de dégâts des attaques.'
+  Brief: '{OwnerName} subit moitié moins de dégâts des attaques pendant un certain
+    nombre de tours.'
 Fengyin:
   Description: "{PlayerName} ne peut pas jouer de cartes d'attaque {Duration:plural\
     \ one=\"jusqu'à la fin du tour\" other=\"pendant % tours\"}."
@@ -450,18 +453,17 @@ TurnStartPurify:
 RockHard:
   Name: Tête Dure !
   Description: '{OwnerName} subit {Level} dégâts en moins des attaques non bloquées.'
-  Brief: '{OwnerName} subit moins de dégâts des attaques non bloquées.'
 LouguanJianSe:
   Name: Roukanken
   Description: Après que {OwnerName} ait infligé des dégâts d'attaque, {Level} |Verrouillé|
     {Level:plural one='est appliqué' other='sont appliqués'} à la cible.
 KokoroXi:
   Name: Joie
-  Description: À la fin du tour de {OwnerName}, invoque un Menreiki.
+  Description: Lorsque {OwnerName} agit, invoque un |Menreiki|. (Déjà arrivé)
 KokoroYou:
   Name: Tristesse
-  Description: À la fin du tour de {OwnerName}, {PlayerName} gagne {Level} |Faible{Level:plural
-    one='' other='s'}|.
+  Description: Lorsque {OwnerName} agit, {PlayerName} gagne {Level} |Faible{Level:plural
+    one='' other='s'}|. (Déjà arrivé)
 LongLight:
   Name: Trépied Brillant
   Description: '{OwnerName} brille comme une étoile ! Elle fait plus de dégâts, et
@@ -486,9 +488,9 @@ PowerByDefense:
     |Puissance{Level:plural one='' other='s'}|.
 SijiZui:
   Name: Jugement du Bien et du Mal
-  Description: 'Péchés de {PlayerName} : mineurs.'
-  ExtraDescription: 'Péchés de {PlayerName} : moyens.'
-  ExtraDescription2: 'Péchés de {PlayerName} : majeurs.'
+  Description: 'Gravité des péchés de {PlayerName} : mineurs.'
+  ExtraDescription: 'Gravité des péchés de {PlayerName} : moyens.'
+  ExtraDescription2: 'Gravité des péchés de {PlayerName} : majeurs.'
 MirrorImage:
   Name: Image Miroir
   Description: Un reflet de {OwnerName}.
@@ -582,7 +584,8 @@ EvilMaidDoubleAttack:
   Name: Servante du Diable
   Description: "Double les dégâts d'attaque de {PlayerName} (reste : {Duration} tour{Duration:plural\
     \ one='' other='s'})."
-  Brief: Doublez les dégâts d'attaque de {PlayerName}.
+  Brief: Doublez les dégâts d'attaque de {PlayerName} pendant un certain nombre de
+    tours.
 MihuanJackSe:
   Name: Jack the Ludo Bile
   Description: Au début du tour de {PlayerName}, gagnez {Level} {Level:plural one='|Impulsion
@@ -671,7 +674,7 @@ RainbowMarketSe:
   Brief: Chaque fois qu'une carte est |exilée|, ajoutez des cartes aléatoires à votre
     main.
 KokoroDanceSe:
-  Name: Nô des Ténèbres
+  Name: Danse des Masques Vides
   Description: Chaque fois qu'un ennemi reçoit un |Malus|, {PlayerName} lui inflige
     {Level} dégât{Level:plural one='' other='s'}.
   Brief: Lorsque l'ennemi gagne des effets négatifs, {PlayerName} lui inflige des
@@ -778,7 +781,7 @@ NextTurnColdAll:
   Brief: Au début du prochain tour que {OwnerName} effectue, appliquez |Froid| à chaque
     ennemi plusieurs fois.
 MoonWorldSe:
-  Name: Monde Pur
+  Name: Monde sans Souillure
   Description: Au début du tour de {PlayerName}, {Level} carte{Level:plural one='
     aléatoire' other='s aléatoires'} dans la main gagne{Level:plural one='' other='ent'}
     |Pur| ce combat.
@@ -1232,3 +1235,38 @@ ClockCorpseSe:
   ExtraDescription: "Les cartes ne peuvent pas être piochées en dehors de l’étape\
     \ de pioche ce tour-ci.\n{SelfName} est inactif et ne sera supprimé qu'après le\
     \ tour où il sera résolu."
+BossAct:
+  Description: Après que {OwnerName} ait subi {Count} dégâts, agit immédiatement une
+    fois, sans mettre fin au tour de {PlayerName}.
+  Name: Étape de Transition
+  Brief: Après que {OwnerName} ait subi un certain nombre de dégâts, agit immédiatement
+    une fois, sans mettre fin au tour de {PlayerName}.
+JunkoLily:
+  Name: Lys d'Intention Meurtrière
+  Description: Chaque fois que |Lumière Purifiante| se déclenche, {PlayerName} perd
+    {Level} point{Level:plural one='' other='s'} de vie.
+JunkoColor:
+  Name: Imperfections Débordantes
+  Description: "Niveau d'impureté de {PlayerName} : Mineur."
+  ExtraDescription: "Niveau d'impureté de {PlayerName} : Sévère.\n{JunkoName} gagne\
+    \ en puissance et l'action \"Raffinement des Impuretés Terrestres\" devient plus\
+    \ puissante."
+  ExtraDescription2: "Niveau d'impureté de {PlayerName} : Intolérable.\n{JunkoName}\
+    \ gagne en puissance et l'action \"Raffinement des Impuretés Terrestres\" devient\
+    \ plus puissante."
+KokoroDarkPower:
+  Name: Rassemblement d'Émotions Sombres
+  Description: "{OwnerName} infligera des dégâts supplémentaires à {PlayerName} avec\
+    \ sa prochaine |Carte Sort|.\nAugmente lorsque {PlayerName} subit un malus."
+TianziRockSe:
+  Description: Chaque fois que {OwnerName} reçoit des dégâts d'attaque, réduisez-les
+    de {Level}.
+  Name: Imprenable !
+  Brief: Chaque fois que {OwnerName} reçoit des dégâts d'attaque, réduisez-les.
+  ExtraDescription: "Chaque fois que {OwnerName} reçoit des dégâts d'attaque, réduisez-les\
+    \ de {Level}.\n{OwnerName} ne peut pas être |Verrouillée|."
+KokoroRenzhen:
+  Name: Sérieux
+  Description: Lorsque {OwnerName} agit, elle perd toutes ses |Émotions Sombres| et
+    inflige {Level} dégât{Level:plural one=' supplémentaire' other='s supplémentaires'}
+    à {PlayerName} pour chaque |Émotion Sombre| perdue de cette façon. (Déjà arrivé)

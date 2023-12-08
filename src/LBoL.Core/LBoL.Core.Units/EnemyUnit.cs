@@ -246,7 +246,7 @@ public abstract class EnemyUnit : Unit
 	{
 	}
 
-	protected virtual IEnumerable<BattleAction> AttackActions(string move, string gunName, int damage, int times = 1, bool isAccuracy = false, bool multiGun = false)
+	protected virtual IEnumerable<BattleAction> AttackActions(string move, string gunName, int damage, int times = 1, bool isAccuracy = false, string followGunName = "Instant")
 	{
 		List<DamageAction> damageActions = new List<DamageAction>();
 		if (move != null)
@@ -276,7 +276,7 @@ public abstract class EnemyUnit : Unit
 					{
 						yield break;
 					}
-					DamageAction damageAction3 = new DamageAction(this, Battle.Player, DamageInfo.Attack(damage, isAccuracy), multiGun ? gunName : "Instant", GunType.Middle);
+					DamageAction damageAction3 = new DamageAction(this, Battle.Player, DamageInfo.Attack(damage, isAccuracy), followGunName.IsNullOrEmpty() ? gunName : followGunName, GunType.Middle);
 					damageActions.Add(damageAction3);
 					yield return damageAction3;
 				}
@@ -285,7 +285,7 @@ public abstract class EnemyUnit : Unit
 			{
 				yield break;
 			}
-			DamageAction damageAction4 = new DamageAction(this, Battle.Player, DamageInfo.Attack(damage, isAccuracy), multiGun ? gunName : "Instant", GunType.Last);
+			DamageAction damageAction4 = new DamageAction(this, Battle.Player, DamageInfo.Attack(damage, isAccuracy), followGunName.IsNullOrEmpty() ? gunName : followGunName, GunType.Last);
 			damageActions.Add(damageAction4);
 			yield return damageAction4;
 		}
@@ -295,7 +295,7 @@ public abstract class EnemyUnit : Unit
 		}
 	}
 
-	protected IEnemyMove AttackMove(string move, [CanBeNull] string gunName, int damage, int times = 1, bool isAccuracy = false, bool multiGun = false, bool withSpell = false)
+	protected IEnemyMove AttackMove(string move, [CanBeNull] string gunName, int damage, int times = 1, bool isAccuracy = false, string followGunName = "Instant", bool withSpell = false)
 	{
 		Intention intention;
 		if (withSpell)
@@ -306,7 +306,7 @@ public abstract class EnemyUnit : Unit
 		{
 			intention = ((times > 1) ? Intention.Attack(damage, times, isAccuracy) : Intention.Attack(damage, isAccuracy));
 		}
-		return new SimpleEnemyMove(intention, AttackActions(move, gunName, damage, times, isAccuracy, multiGun));
+		return new SimpleEnemyMove(intention, AttackActions(move, gunName, damage, times, isAccuracy, followGunName));
 	}
 
 	protected IEnumerable<BattleAction> DefendActions(Unit target, [CanBeNull] string move, int block = 0, int shield = 0, int graze = 0, bool cast = true, PerformAction performAction = null)
@@ -430,6 +430,11 @@ public abstract class EnemyUnit : Unit
 			yield return new EnemyMoveAction(this, move);
 		}
 		yield return performAction;
+	}
+
+	protected IEnemyMove ClearMove(float occupationTime = 0f)
+	{
+		return new SimpleEnemyMove(Intention.Clear(), new RemoveAllNegativeStatusEffectAction(this, occupationTime));
 	}
 
 	public void UpdateTurnMoves()

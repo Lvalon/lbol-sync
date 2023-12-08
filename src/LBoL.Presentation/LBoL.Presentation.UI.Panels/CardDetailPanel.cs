@@ -237,7 +237,7 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 		if (_currentTooltip.RectTransform.sizeDelta.y * _currentTooltip.RectTransform.localScale.y > 1800f)
 		{
 			float num = Mathf.Max(1f, 1800f / _currentTooltip.RectTransform.sizeDelta.y);
-			_currentTooltip.RectTransform.localScale = new Vector3(num, num);
+			_currentTooltip.RectTransform.localScale = new Vector3(num, num, 1f);
 		}
 		foreach (CardWidget relativeCardWidget in relativeCardWidgets)
 		{

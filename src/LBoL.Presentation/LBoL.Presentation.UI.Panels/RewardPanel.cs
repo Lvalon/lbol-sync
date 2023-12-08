@@ -48,9 +48,6 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 	private CardWidget cardWidget;
 
 	[SerializeField]
-	private float cardScale;
-
-	[SerializeField]
 	private Button returnButton;
 
 	[SerializeField]
@@ -94,8 +91,6 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 
 	private readonly float[] _xDistance = new float[5] { 800f, 800f, 800f, 750f, 700f };
 
-	private const float FlipBackTimeRatio = 0.6f;
-
 	private const float StartDelay = 0.1f;
 
 	private const float FlyInTime = 0.45f;
@@ -107,6 +102,8 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 	private const float CreateInterval = 0.05f;
 
 	private const float FlipInterval = 0.05f;
+
+	private const float Scale = 1.2f;
 
 	public override PanelLayer Layer => PanelLayer.Top;
 
@@ -343,11 +340,10 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 			CardWidget cardWidget = UnityEngine.Object.Instantiate(this.cardWidget, selectCardLayout);
 			cardWidget.Card = item;
 			cardWidget.name = "Card:" + item.Name;
-			cardWidget.SetCardBack(active: true);
 			Transform transform = cardWidget.transform;
 			transform.localPosition = new Vector3(-2300f, 0f, 0f);
 			transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
-			transform.localScale = new Vector3(cardScale, cardScale, 1f);
+			transform.localScale = new Vector3(1.2f, 1.2f, 1f);
 			widgets.Add(cardWidget);
 		}
 		bool slidePlayed = false;
@@ -355,8 +351,7 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 		foreach (var item2 in widgets.WithIndices())
 		{
 			int i = item2.index;
-			CardWidget widget = item2.elem;
-			Transform target = widget.transform;
+			Transform target = item2.elem.transform;
 			Sequence t = DOTween.Sequence().AppendInterval(0.1f + (float)i * 0.05f).AppendCallback(() =>
 			{
 				if (!slidePlayed)
@@ -371,12 +366,7 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 				{
 					AudioManager.PlayUi("CardFlip_" + (5 - total + i + 1));
 				})
-				.Append(target.DOLocalRotate(new Vector3(0f, 90f, 0f), 0.21000001f).SetEase(Ease.OutSine))
-				.AppendCallback(() =>
-				{
-					widget.SetCardBack(active: false);
-				})
-				.Append(target.DOLocalRotate(Vector3.zero, 0.13999999f).SetEase(Ease.OutQuad))
+				.Append(target.DOLocalRotate(Vector3.zero, 0.35f).SetEase(Ease.OutQuad))
 				.SetUpdate(isIndependentUpdate: true);
 			sequence.Join(t);
 		}
@@ -438,11 +428,11 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 							});
 						}
 					}
-					foreach (CardWidget widget2 in widgets)
+					foreach (CardWidget widget in widgets)
 					{
-						ShowingCard cardInShowPile = widget2.gameObject.AddComponent<ShowingCard>();
-						cardInShowPile.SetScale(cardScale, cardScale + 0.1f);
-						Button button = widget2.gameObject.AddComponent<Button>();
+						ShowingCard cardInShowPile = widget.gameObject.AddComponent<ShowingCard>();
+						cardInShowPile.SetScale(1.2f, 1.3000001f);
+						Button button = widget.gameObject.AddComponent<Button>();
 						button.onClick.AddListener(() =>
 						{
 							button.enabled = false;
@@ -450,9 +440,9 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 							_rewardWidgets.Remove(rewardWidget);
 							rewardWidget.ApproachingPosition = null;
 							ResetAllPositions();
-							_bufferedCardWidget = widget2;
+							_bufferedCardWidget = widget;
 							UnityEngine.Object.Destroy(cardInShowPile);
-							station.AcquireCardReward(rewardWidget.StationReward, widget2.Card);
+							station.AcquireCardReward(rewardWidget.StationReward, widget.Card);
 							abandonButton.interactable = false;
 							foreach (CardWidget item3 in widgets)
 							{

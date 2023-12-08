@@ -10,8 +10,8 @@ Basic:
   Description: Esta carta faz parte do baralho inicial.
 Ability:
   Name: Talento
-  Description: "Concede um efeito contínuo até o final do combate.\nCada cópia de\
-    \ uma carta de |Talento| só pode ser jogada uma vez por combate."
+  Description: "Concede um efeito contínuo até o final do combate.\nCada carta de\
+    \ |Talento| só pode ser jogada uma vez por combate."
 Misfortune:
   Name: Infortúnio
   Description: Uma carta com efeitos negativos. Permanece no baralho entre os combates.
@@ -46,7 +46,7 @@ Power:
     abaixo do retrato da personagem)|.
   Name: Poder <sprite="Point" name="Power">
 Forbidden:
-  Name: Não jogável
+  Name: Não-Jogável
   Description: Não pode ser jogado.
 Exile:
   Name: Exilar
@@ -128,18 +128,18 @@ CopyHint:
   Description: É a |Cópia| de uma carta que foi adicionada durante o combate e não
     pode ser copiada.
 FriendCard:
-  Name: Colega
-  Description: Após serem invocados, |Colegas| podem conceder uma variedade de efeitos
-    diferentes.
+  Name: Companheiro
+  Description: Após serem invocados, |Companheiros| podem conceder uma variedade de
+    efeitos diferentes.
 Friend:
-  Name: Colega
-  Description: "Quando jogada, invoca uma |Colega|.\nSua <sprite=\"Passive\" name=\"\
-    x\"> |f:Habilidade Passiva| é ativada apenas uma vez a cada turno (geralmente,\
+  Name: Companheiro
+  Description: "Quando jogado, invoca uma |Companheiro|.\nSua <sprite=\"Passive\"\
+    \ name=\"x\"> |f:Habilidade Passiva| é ativada apenas uma vez a cada turno (geralmente,\
     \ no final do seu turno).\nPode ser jogado novamente para usar <sprite=\"Active\"\
     \ name=\"x\">|a:Habilidade Ativa| ou <sprite=\"Ultimate\" name=\"x\">|u:Habilidade\
     \ Final|."
 FriendSummoned:
-  Name: Colega (Invocado)
+  Name: Companheiro (Invocado)
   Description: "Continua na mão entre os turnos.\nSua <sprite=\"Passive\" name=\"\
     x\"> |f:Habilidade Passiva| é ativada apenas uma vez a cada turno (geralmente,\
     \ no final do seu turno).\nPode ser jogado novamente para usar <sprite=\"Active\"\
@@ -148,5 +148,28 @@ FriendSummoned:
 Loyalty:
   Name: Influência
   Description: "Usado para ativar |a:Habilidades Ativas| e |u:Habilidades Finais|.\n\
-    Depois de ser reduzido a zero ou usar sua |u:Habilidade Final|, remova essa carga\
-    \ de |Colega| do combate."
+    Depois de ser reduzido a zero ou usar sua |u:Habilidade Final|, remova essa carta\
+    \ de |Companheiro| do combate."
+Battlefield:
+  Name: Campo de batalha
+  Description: '|Campo de Batalha| refere-se a todas as cartas presentes na mão, pilha
+    de compra, pilha de descarte e |Exílio|.
+
+    Não se refere a cartas que foram removidas do combate, como cartas de |Talento|.
+
+    Também não se refere a cartas na biblioteca.'
+NaturalTurn:
+  Name: Turno Natural
+  Description: "|Turno Natural| é o oposto de um turno extra.\nCada lado recebe apenas\
+    \ um |Turno Natural| para cada rodada de combate."
+Leave:
+  Description: Ative a |Habilidade de Controle| da boneca e remova-a do campo de batalha.
+  Name: Sair
+Magic:
+  Name: Magia
+  Description: Uma vez atingido um determinado valor, pode ser gasto para ativar a
+    |Habilidade de Controle| de uma boneca.
+Deploy:
+  Name: Implantar
+  Description: "Coloque uma boneca no campo de batalha.\nSe for ultrapassar o limite\
+    \ de bonecas, a boneca mais antiga sairá e ativará sua |Habilidade de Controle|."

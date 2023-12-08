@@ -213,7 +213,7 @@ public class ShopPanel : UiPanel<ShopStation>
 			.SetAutoKill(autoKillOnCompletion: true);
 		target.DOLocalMoveY(0f, 0.4f).From(200f).SetEase(Ease.InSine)
 			.SetAutoKill(autoKillOnCompletion: true);
-		yield return new WaitForSeconds(0.4f);
+		yield return new WaitForSecondsRealtime(0.4f);
 		AudioManager.PlayUi("WoodBoxDrop");
 		effect.gameObject.SetActive(value: true);
 		effect.transform.DOScale(new Vector3(10f, 10f), 0.2f).From(new Vector3(6f, 6f)).OnComplete(() =>
@@ -223,7 +223,7 @@ public class ShopPanel : UiPanel<ShopStation>
 			.SetAutoKill(autoKillOnCompletion: true);
 		effect.DOFade(0f, 0.2f).From(1f).SetAutoKill(autoKillOnCompletion: true);
 		root.DOShakePosition(0.2f, 200f, 20).SetAutoKill(autoKillOnCompletion: true);
-		yield return new WaitForSeconds(0.2f);
+		yield return new WaitForSecondsRealtime(0.2f);
 		shopBoard.SetActive(value: true);
 		yield return cover.transform.DOLocalMoveX(3840f, 0.4f).WaitForCompletion();
 		cover.gameObject.SetActive(value: false);
@@ -280,7 +280,7 @@ public class ShopPanel : UiPanel<ShopStation>
 			}
 		}
 		_interactable = true;
-		yield return new WaitForSeconds(2f);
+		yield return new WaitForSecondsRealtime(2f);
 		if (!_quotedSomething)
 		{
 			QuoteWelcome();
@@ -563,7 +563,7 @@ public class ShopPanel : UiPanel<ShopStation>
 			Description = "Cards.UpgradeTips".Localize(),
 			Cards = GameRun.BaseDeck.Where((Card c) => c.CanUpgrade).ToList(),
 			CanCancel = true,
-			ShowType = ShowCardsType.Upgrade
+			InteractionType = InteractionType.Upgrade
 		});
 		if (!panel.IsCanceled)
 		{
@@ -584,7 +584,7 @@ public class ShopPanel : UiPanel<ShopStation>
 			Description = "Cards.RemoveTips".Localize(),
 			Cards = GameRun.BaseDeckWithOutUnremovable.ToList(),
 			CanCancel = true,
-			ShowType = ShowCardsType.Remove
+			InteractionType = InteractionType.Remove
 		});
 		if (!panel.IsCanceled)
 		{

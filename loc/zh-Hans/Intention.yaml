@@ -65,6 +65,10 @@ RepairIntention:
   Name: 维修
   Description: '{OwnerName}正准备|维修|友军，恢复生命值。'
 
+ClearIntention:
+  Name: 清除
+  Description: '{OwnerName}正准备清除自己身上的所有负面状态。'
+
 SpellCardIntention:
   Name: 符卡
   Description: '{OwnerName}将要使用|符卡|。'
@@ -80,6 +84,12 @@ SpellCardIntention:
   AccurateMultiDamageDescription: |-
     {OwnerName}将要使用|符卡|。
     造成 {Damage} 点伤害 {Times} 次，无法被|闪避|。
+
+KokoroDarkIntention:
+  Name: 暗黑能乐
+  Description: |-
+    暗黑能乐会对{PlayerName}造成 {Damage} 点直接伤害。(来自于 {Count} 点|黑暗情绪|)
+    直接伤害无法被|闪避|。
 
 DoNothingIntention:
   Name: 不做什么

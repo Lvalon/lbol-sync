@@ -69,35 +69,33 @@ public class HealthBar : MonoBehaviour
 		healthTmp.text = $"{hp}/{maxHp}";
 		blockTmp.text = block.ToString();
 		shieldTmp.text = shield.ToString();
-		if (_shield < 1 && shield > 0)
+		if (_shield == 0 && shield > 0)
 		{
-			shieldCg.DOKill();
+			shieldCg.DOKill(complete: true);
 			shieldParent.gameObject.SetActive(value: true);
-			shieldCg.DOFade(1f, 0.4f).From(0f).SetLink(shieldCg.gameObject);
+			shieldCg.DOFade(1f, 0.4f).From(0f);
 		}
-		if (_shield > 0 && shield < 1)
+		else if (_shield > 0 && shield == 0)
 		{
-			shieldCg.DOKill();
-			shieldCg.DOFade(0f, 0.4f).From(1f).SetLink(shieldCg.gameObject)
-				.OnComplete(() =>
-				{
-					shieldParent.gameObject.SetActive(value: false);
-				});
+			shieldCg.DOKill(complete: true);
+			shieldCg.DOFade(0f, 0.4f).From(1f).OnComplete(() =>
+			{
+				shieldParent.gameObject.SetActive(value: false);
+			});
 		}
-		if (_block < 1 && block > 0)
+		if (_block == 0 && block > 0)
 		{
 			blockParent.gameObject.SetActive(value: true);
-			blockCg.DOKill();
-			blockCg.DOFade(1f, 0.4f).From(0f).SetLink(shieldCg.gameObject);
+			blockCg.DOKill(complete: true);
+			blockCg.DOFade(1f, 0.4f).From(0f);
 		}
-		if (_block > 0 && block < 1)
+		else if (_block > 0 && block == 0)
 		{
-			blockCg.DOKill();
-			blockCg.DOFade(0f, 0.4f).From(1f).SetLink(shieldCg.gameObject)
-				.OnComplete(() =>
-				{
-					blockParent.gameObject.SetActive(value: false);
-				});
+			blockCg.DOKill(complete: true);
+			blockCg.DOFade(0f, 0.4f).From(1f).OnComplete(() =>
+			{
+				blockParent.gameObject.SetActive(value: false);
+			});
 		}
 		_hp = hp;
 		_maxHp = maxHp;

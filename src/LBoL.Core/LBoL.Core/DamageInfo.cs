@@ -35,7 +35,9 @@ public struct DamageInfo : IEquatable<DamageInfo>
 		}
 	}
 
-	internal DamageInfo(float damage, DamageType type, bool isGrazed = false, bool isAccuracy = false)
+	public bool DontBreakPerfect { get; set; }
+
+	internal DamageInfo(float damage, DamageType type, bool isGrazed = false, bool isAccuracy = false, bool dontBreakPerfect = false)
 	{
 		Damage = damage;
 		DamageBlocked = 0f;
@@ -44,9 +46,10 @@ public struct DamageInfo : IEquatable<DamageInfo>
 		IsGrazed = isGrazed;
 		IsAccuracy = isAccuracy;
 		OverDamage = 0;
+		DontBreakPerfect = dontBreakPerfect;
 	}
 
-	internal DamageInfo(float damage, float damageBlocked, float damageShielded, DamageType type, bool isGrazed = false, bool isAccuracy = false)
+	internal DamageInfo(float damage, float damageBlocked, float damageShielded, DamageType type, bool isGrazed = false, bool isAccuracy = false, bool dontBreakPerfect = false)
 	{
 		Damage = damage;
 		DamageBlocked = damageBlocked;
@@ -55,6 +58,7 @@ public struct DamageInfo : IEquatable<DamageInfo>
 		IsGrazed = isGrazed;
 		IsAccuracy = isAccuracy;
 		OverDamage = 0;
+		DontBreakPerfect = dontBreakPerfect;
 	}
 
 	internal DamageInfo ShieldBy(int shield)
@@ -175,14 +179,14 @@ public struct DamageInfo : IEquatable<DamageInfo>
 		return HashCode.Combine(Damage, DamageBlocked, DamageShielded, DamageType, IsGrazed, IsAccuracy, OverDamage);
 	}
 
-	public static DamageInfo HpLose(float damage)
+	public static DamageInfo HpLose(float damage, bool dontBreakPerfect = false)
 	{
-		return new DamageInfo(damage, DamageType.HpLose);
+		return new DamageInfo(damage, DamageType.HpLose, isGrazed: false, isAccuracy: false, dontBreakPerfect);
 	}
 
-	public static DamageInfo Reaction(float damage)
+	public static DamageInfo Reaction(float damage, bool dontBreakPerfect = false)
 	{
-		return new DamageInfo(damage, DamageType.Reaction);
+		return new DamageInfo(damage, DamageType.Reaction, isGrazed: false, isAccuracy: false, dontBreakPerfect);
 	}
 
 	public static DamageInfo Attack(float damage, bool isAccuracy = false)

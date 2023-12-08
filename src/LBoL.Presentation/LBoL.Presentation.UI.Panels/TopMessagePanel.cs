@@ -137,23 +137,18 @@ public sealed class TopMessagePanel : UiPanel
 
 	private IEnumerator ShowAchievementHints()
 	{
-		while (_achievementQueue.Count > 0)
+		int slot = 0;
+		while (_isShowingHints)
 		{
-			int slot = 0;
-			while (_achievementQueue.Count != 0)
+			if (currentHint < maxHints && _achievementQueue.Count > 0)
 			{
-				if (currentHint < maxHints)
-				{
-					string key = _achievementQueue.Dequeue();
-					ShowAchievementHint(key, slot);
-					currentHint++;
-					slot = ((slot < maxHints - 1) ? (slot + 1) : 0);
-				}
-				yield return new WaitForSeconds(hintDelay);
+				string key = _achievementQueue.Dequeue();
+				ShowAchievementHint(key, slot);
+				currentHint++;
+				slot = ((slot < maxHints - 1) ? (slot + 1) : 0);
 			}
-			yield return new WaitForEndOfFrame();
+			yield return new WaitForSeconds(hintDelay);
 		}
-		_isShowingHints = false;
 	}
 
 	private void ShowAchievementHint(string key, int hintIndex)
@@ -172,6 +167,10 @@ public sealed class TopMessagePanel : UiPanel
 			{
 				currentHint--;
 				UnityEngine.Object.Destroy(achievementHint.gameObject);
+				if (_achievementQueue.Count == 0)
+				{
+					_isShowingHints = false;
+				}
 			});
 	}
 

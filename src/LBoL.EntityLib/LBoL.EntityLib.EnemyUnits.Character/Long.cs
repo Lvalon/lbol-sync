@@ -7,7 +7,7 @@ using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
 using LBoL.Core.Units;
-using LBoL.EntityLib.Cards.Other.Enemy;
+using LBoL.EntityLib.Cards.Enemy;
 using LBoL.EntityLib.StatusEffects.Enemy;
 using UnityEngine;
 
@@ -139,7 +139,7 @@ public sealed class Long : EnemyUnit
 		{
 		case MoveType.ShootAddCard:
 		{
-			yield return AttackMove(GetMove(0), Gun1, Damage1 + 2 * LightLevel, 3, isAccuracy: false, multiGun: false, withSpell: true);
+			yield return AttackMove(GetMove(0), Gun1, Damage1 + 2 * LightLevel, 3, isAccuracy: false, "Instant", withSpell: true);
 			int lightLevel = LightLevel;
 			Card[] array = ((lightLevel >= 4) ? new Card[4]
 			{
@@ -180,7 +180,7 @@ public sealed class Long : EnemyUnit
 			break;
 		}
 		case MoveType.ShootGraze:
-			yield return AttackMove(GetMove(1), Gun2, Damage2 + 2 * LightLevel, 2, isAccuracy: false, multiGun: false, withSpell: true);
+			yield return AttackMove(GetMove(1), Gun2, Damage2 + 2 * LightLevel, 2, isAccuracy: false, "Instant", withSpell: true);
 			yield return DefendMove(this, null, 0, 0, 3, cast: false);
 			break;
 		case MoveType.Spell:

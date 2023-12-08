@@ -13,7 +13,7 @@ public sealed class TimeAuraSe : StatusEffect
 {
 	private void CheckAchievement()
 	{
-		if (Level >= 200 && GameRun.IsAutoSeed && GameRun.JadeBox.Empty())
+		if (Level >= 200 && GameRun.IsAutoSeed && GameRun.JadeBoxes.Empty())
 		{
 			GameRun.AchievementHandler.UnlockAchievement(AchievementKey.TimeAura);
 		}

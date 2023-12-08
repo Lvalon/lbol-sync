@@ -1,3 +1,4 @@
+using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Cards;
 using LBoL.Core.SaveData;
@@ -77,10 +78,14 @@ public sealed class RecordCardCell : MonoBehaviour, ICardTooltipSource, IPointer
 	private void SetImage()
 	{
 		string preferredCardIllustrator = GameMaster.GetPreferredCardIllustrator(_card.Id);
-		string text = _card.Id;
-		if (_card.UpgradeReplaceImage && _card.IsUpgraded)
+		string text;
+		if (_card.Config.UpgradeImageId.IsNullOrEmpty() || !_card.IsUpgraded)
 		{
-			text += "Upgrade";
+			text = (_card.Config.ImageId.IsNullOrEmpty() ? _card.Id : _card.Config.ImageId);
+		}
+		else
+		{
+			text = _card.Config.UpgradeImageId;
 		}
 		Texture texture = ResourcesHelper.TryGetCardImage(text + preferredCardIllustrator);
 		image.texture = texture;

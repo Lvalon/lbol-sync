@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Core;
 using LBoL.Core.Battle;
@@ -7,7 +8,7 @@ using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Randoms;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
-using LBoL.EntityLib.EnemyUnits.Normal;
+using LBoL.EntityLib.EnemyUnits.Normal.Yinyangyus;
 using LBoL.EntityLib.StatusEffects.Basic;
 using LBoL.EntityLib.StatusEffects.Others;
 
@@ -39,11 +40,9 @@ public sealed class Reimu : EnemyUnit
 		MoveType.ShootDebuff
 	};
 
-	private bool _summonTwoBalls;
-
-	private int _summonTimes;
-
 	private int _defendCount;
+
+	private int _vacancy;
 
 	private string SpellCard => GetSpellCardName(5, 6);
 
@@ -54,11 +53,9 @@ public sealed class Reimu : EnemyUnit
 	protected override void OnEnterBattle(BattleController battle)
 	{
 		LastAttack = MoveType.ShootAccuracy;
-		Next = MoveType.ShootAccuracy;
+		Next = MoveType.Summon;
 		CountDown = 5;
 		_defendCount = 2;
-		_summonTimes = 0;
-		_summonTwoBalls = Difficulty == GameDifficulty.Lunatic;
 		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
 	}
 
@@ -89,23 +86,15 @@ public sealed class Reimu : EnemyUnit
 	{
 		yield return new EnemyMoveAction(this, GetMove(4));
 		yield return PerformAction.Animation(this, "shoot2", 0.5f);
-		if (_summonTwoBalls)
+		if (Battle.AllAliveEnemies.All((EnemyUnit enemy) => enemy.RootIndex != 0))
 		{
-			yield return new SpawnEnemyAction<YinyangyuRed>(this, 0);
-			yield return new SpawnEnemyAction<YinyangyuBlue>(this, 1);
-			_summonTimes += 2;
-			yield break;
+			yield return new SpawnEnemyAction<YinyangyuRedReimu>(this, 0);
 		}
-		switch (_summonTimes)
+		if (Battle.AllAliveEnemies.All((EnemyUnit enemy) => enemy.RootIndex != 1))
 		{
-		case 0:
-			yield return new SpawnEnemyAction<YinyangyuRed>(this, 0);
-			break;
-		case 1:
-			yield return new SpawnEnemyAction<YinyangyuBlue>(this, 1);
-			break;
+			yield return new SpawnEnemyAction<YinyangyuBlueReimu>(this, 1);
 		}
-		_summonTimes++;
+		_vacancy = 7;
 	}
 
 	private IEnumerable<BattleAction> SpellActions()
@@ -122,11 +111,11 @@ public sealed class Reimu : EnemyUnit
 		switch (Next)
 		{
 		case MoveType.MultiShoot:
-			yield return AttackMove(GetMove(0), Gun1, Damage1, 4, isAccuracy: false, multiGun: false, withSpell: true);
+			yield return AttackMove(GetMove(0), Gun1, Damage1, 4, isAccuracy: false, "Instant", withSpell: true);
 			break;
 		case MoveType.ShootAccuracy:
 		{
-			yield return AttackMove(GetMove(1), Gun2, Damage2, 1, isAccuracy: true, multiGun: false, withSpell: true);
+			yield return AttackMove(GetMove(1), Gun2, Damage2, 1, isAccuracy: true, "Instant", withSpell: true);
 			Reimu reimu2 = this;
 			Type typeFromHandle2 = typeof(Weak);
 			int? duration = 1;
@@ -135,7 +124,7 @@ public sealed class Reimu : EnemyUnit
 		}
 		case MoveType.ShootDebuff:
 		{
-			yield return AttackMove(GetMove(2), Gun3, Damage3, 1, isAccuracy: false, multiGun: false, withSpell: true);
+			yield return AttackMove(GetMove(2), Gun3, Damage3, 1, isAccuracy: false, "Instant", withSpell: true);
 			Reimu reimu = this;
 			Type typeFromHandle = typeof(Fengyin);
 			int? duration = 1;
@@ -165,13 +154,16 @@ public sealed class Reimu : EnemyUnit
 	{
 		int countDown = CountDown - 1;
 		CountDown = countDown;
+		int num = Battle.AllAliveEnemies.Count();
+		int num2 = 3 - num;
+		_vacancy -= num2;
 		if (CountDown <= 0)
 		{
 			Next = MoveType.SpellShoot;
 			CountDown = EnemyMoveRng.NextInt(5, 6);
 			return;
 		}
-		if (_summonTimes == 1 || (_summonTimes == 0 && (Hp <= MaxHp / 2 || TurnCounter >= 7)))
+		if (_vacancy <= 0)
 		{
 			Next = MoveType.Summon;
 			return;

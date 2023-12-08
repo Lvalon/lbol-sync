@@ -7,7 +7,7 @@ using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Randoms;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
-using LBoL.EntityLib.Cards.Other.Enemy;
+using LBoL.EntityLib.Cards.Enemy;
 using LBoL.EntityLib.StatusEffects.Enemy;
 
 namespace LBoL.EntityLib.EnemyUnits.Opponent;
@@ -84,11 +84,11 @@ public sealed class Sakuya : EnemyUnit
 		switch (Next)
 		{
 		case MoveType.MultiShoot:
-			yield return AttackMove(GetMove(0), Gun1, Damage1, 4, isAccuracy: false, multiGun: false, withSpell: true);
+			yield return AttackMove(GetMove(0), Gun1, Damage1, 4, isAccuracy: false, "Instant", withSpell: true);
 			break;
 		case MoveType.ShootDebuff:
 		{
-			yield return AttackMove(GetMove(1), Gun2, Damage2, 2, isAccuracy: false, multiGun: false, withSpell: true);
+			yield return AttackMove(GetMove(1), Gun2, Damage2, 2, isAccuracy: false, "Instant", withSpell: true);
 			Sakuya sakuya = this;
 			Type typeFromHandle = typeof(Fragil);
 			int? duration = 1;

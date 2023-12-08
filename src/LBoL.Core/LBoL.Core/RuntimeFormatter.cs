@@ -345,6 +345,7 @@ public sealed class RuntimeFormatter
 				return false;
 			}
 			ReadOnlySpan<char> readOnlySpan;
+			int num;
 			if (format.StartsWith(finding, StringComparison.OrdinalIgnoreCase))
 			{
 				int length = finding.Length;
@@ -376,7 +377,8 @@ public sealed class RuntimeFormatter
 					throw new ArgumentException("Invalid format " + new string(format));
 				}
 				readOnlySpan = format;
-				output = new string(readOnlySpan[length..i]);
+				num = length;
+				output = new string(readOnlySpan.Slice(num, i - num));
 				return true;
 			}
 			int j;
@@ -411,7 +413,8 @@ public sealed class RuntimeFormatter
 				j++;
 			}
 			readOnlySpan = format;
-			format = readOnlySpan[j..];
+			num = j;
+			format = readOnlySpan.Slice(num, readOnlySpan.Length - num);
 		}
 		output = null;
 		return false;
@@ -468,7 +471,7 @@ public sealed class RuntimeFormatter
 			}
 			int num = convertible.ToInt32(null);
 			ReadOnlySpan<char> readOnlySpan = format;
-			substitude = GetPluralSubstitude(num, readOnlySpan[7..]);
+			substitude = GetPluralSubstitude(num, readOnlySpan.Slice(7, readOnlySpan.Length - 7));
 			return true;
 		}
 		if (format.StartsWith("cardinal ", StringComparison.OrdinalIgnoreCase))
@@ -479,7 +482,7 @@ public sealed class RuntimeFormatter
 			}
 			int num2 = convertible2.ToInt32(null);
 			ReadOnlySpan<char> readOnlySpan = format;
-			substitude = GetPluralSubstitude(num2, readOnlySpan[9..]);
+			substitude = GetPluralSubstitude(num2, readOnlySpan.Slice(9, readOnlySpan.Length - 9));
 			return true;
 		}
 		if (format.StartsWith("ordinal ", StringComparison.OrdinalIgnoreCase))
@@ -490,7 +493,7 @@ public sealed class RuntimeFormatter
 			}
 			int num3 = convertible3.ToInt32(null);
 			ReadOnlySpan<char> readOnlySpan = format;
-			substitude = GetOrdinalSubstitude(num3, readOnlySpan[8..]);
+			substitude = GetOrdinalSubstitude(num3, readOnlySpan.Slice(8, readOnlySpan.Length - 8));
 			return true;
 		}
 		if (format.StartsWith("select ", StringComparison.OrdinalIgnoreCase))
@@ -501,7 +504,7 @@ public sealed class RuntimeFormatter
 				throw new InvalidOperationException("Cannot substitude select format '" + new string(format) + "' with empty content");
 			}
 			ReadOnlySpan<char> readOnlySpan = format;
-			substitude = GetSelectSubstitude(text, readOnlySpan[7..]);
+			substitude = GetSelectSubstitude(text, readOnlySpan.Slice(7, readOnlySpan.Length - 7));
 			return true;
 		}
 		substitude = null;
@@ -513,7 +516,9 @@ public sealed class RuntimeFormatter
 		int num = substitude.IndexOf('%');
 		if (num >= 0)
 		{
-			return substitude[..num] + arg + substitude[(num + 1)..];
+			string text = substitude.Substring(0, num);
+			int num2 = num + 1;
+			return text + arg + substitude.Substring(num2, substitude.Length - num2);
 		}
 		return substitude;
 	}

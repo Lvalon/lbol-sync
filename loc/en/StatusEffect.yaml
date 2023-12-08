@@ -74,7 +74,8 @@ Invincible:
   Name: Flawless
   Description: "{OwnerName} will not lose more than 1 life from any damage taken {Duration:plural\
     \ one='until end of turn' other='for the next % turns'}."
-  Brief: '{OwnerName} will not lose more than 1 life from any damage taken.'
+  Brief: '{OwnerName} will not lose more than 1 life from any damage taken for a certain
+    number of turns.'
 LearnAstrologySe:
   Name: Astrology Study
   Description: 'At the start of {PlayerName}''s turn, if there are {Level:plural one=''no''
@@ -115,7 +116,8 @@ TurnStartDontLoseBlock:
   Description: "{OwnerName} does not lose |Block| at the start of the {Level:plural\
     \ one='next turn' other='next % turns'}."
   Name: Retain Block
-  Brief: '{OwnerName} does not lose |Block| at the start of each turn.'
+  Brief: '{OwnerName} does not lose |Block| at the start of each turn for a certain
+    number of turns.'
 Electric:
   Brief: 'When damaged, deal damage to the attacker.'
   Name: Static Charge
@@ -124,7 +126,7 @@ ExtraTurn:
   Name: Extra Turn
   Description: "{OwnerName} will take {Level:plural one='% extra turn' other='% extra\
     \ turns'} after this turn."
-  Brief: 'When {OwnerName}''s turn ends, take another turn.'
+  Brief: 'After {OwnerName}''s turn ends, take another turn.'
 LimitedDamage:
   Name: Liberator of Items
   Description: "{OwnerName} may only be dealt up to {Limit} damage each turn. Can\
@@ -283,8 +285,8 @@ EvilTuiZhiSe:
   Name: Evil Exterminate
 SilverBladeSe:
   Name: Silver Dimension
-  Brief: Whenever an attack card is activated, gain some |Barrier|.
-  Description: Whenever an attack card is activated, gain {Level} |Barrier|.
+  Brief: After an attack card is activated, gain some |Barrier|.
+  Description: After an attack card is activated, gain {Level} |Barrier|.
 SpecialClockSe:
   Name: Special Stopwatch
   Description: At the start of {PlayerName}'s turn, select {Level:plural one='a card'
@@ -355,12 +357,13 @@ GrimoireStudySe:
   Brief: At the end of {OwnerName}'s turn, add a |Rainbow| to the hand.
 MaoyuBlock:
   Name: Fluffy
-  Description: '{OwnerName} gains {Level} |Block| when attacked.'
+  Description: '{OwnerName} gains {Level} |Block| after being attacked.'
 GuangxueMicai:
   Name: Optical Camouflage
   Description: "{OwnerName} takes half as much damage from attacks {Duration:plural\
     \ one='until end of turn' other='for the next % turns'}."
-  Brief: '{OwnerName} takes half as much damage from attacks.'
+  Brief: '{OwnerName} takes half as much damage from attacks for a certain number
+    of turns.'
 NextTurnLoseHp:
   Name: Next Turn Life Loss
   Description: At the start of {OwnerName}'s next turn, lose {Level} life.
@@ -379,7 +382,7 @@ TimeIsLimited:
   Brief: Until the enemy's next turn, cards cost more mana to play.
 Servant:
   Name: Summon
-  Description: "When the summoner is defeated, all summons are defeated too.\nDoes\
+  Description: "After the summoner is defeated, all summons are defeated too.\nDoes\
     \ not trigger death effects."
 Reflect:
   Name: Reflection
@@ -451,7 +454,6 @@ Emi:
 RockHard:
   Description: '{OwnerName} takes {Level} less damage from unblocked attacks.'
   Name: Rock Hard!
-  Brief: '{OwnerName} takes less damage from unblocked attacks.'
 AbsorbPower:
   Description: At the end of {OwnerName}'s turn, gain {Level} |Firepower|.
   Name: Red Orb
@@ -476,13 +478,15 @@ RockHardAura:
     from unblocked attacks.'
   Name: Keystone Protection
 KokoroXi:
-  Description: At the end of {OwnerName}'s turn, summon a |Menreiki|.
+  Description: After {OwnerName} acts, summon a |Menreiki|. (Already occured)
   Name: Joy
 KokoroNu:
-  Description: At the end of {OwnerName}'s turn, all enemies gain {Level} |Firepower|.
+  Description: After {OwnerName} acts, all enemies gain {Level} |Firepower|. (Already
+    occured)
   Name: Anger
 KokoroYou:
-  Description: At the end of {OwnerName}'s turn, {PlayerName} gains {Level} |Weak|.
+  Description: After {OwnerName} acts, {PlayerName} gains {Level} |Weak|. (Already
+    occured)
   Name: Sorrow
 LongEscape:
   Description: '{OwnerName} will leave combat when her life is less than {Level}.'
@@ -598,7 +602,7 @@ RainbowMarketSe:
 KokoroDanceSe:
   Description: Whenever an enemy gets a |Debuff|, {PlayerName} deals {Level} damage
     to them.
-  Name: Noh of Darkness
+  Name: Dance of Empty Masks
   Brief: Whenever an enemy gains negative effects, {PlayerName} deals damage to her.
 TiangouOrderSe:
   Description: When {OwnerName} takes attack damage, {PlayerName} gains {Level} |Block|.
@@ -635,9 +639,9 @@ DreamMaster:
   Description: '{OwnerName} is the ruler of dreams.'
 SijiZui:
   Name: Judgement of Right and Wrong
-  Description: '{PlayerName}''s sins: Minor.'
-  ExtraDescription: '{PlayerName}''s sins: Average.'
-  ExtraDescription2: '{PlayerName}''s sins: Major.'
+  Description: 'Severity of {PlayerName}''s sins: Minor.'
+  ExtraDescription: 'Severity of {PlayerName}''s sins: Average.'
+  ExtraDescription2: 'Severity of {PlayerName}''s sins: Major.'
 SenluoJiejieSe:
   Description: At the start of {OwnerName}'s next turn, she detonates all of her |Barrier|.
   Brief: At the start of {OwnerName}'s next turn, they detonate all of their |Barrier|.
@@ -666,7 +670,7 @@ AmuletForCard:
 EvilMaidDoubleAttack:
   Name: Devil's Maid
   Description: "Double the attack damage of {PlayerName} (remain: {Duration} turns)."
-  Brief: Attack damage of {PlayerName} is doubled.
+  Brief: Attack damage of {PlayerName} is doubled for a certain number of turns.
 DrawPhaseAddKnife:
   Name: Turn Start Gain |Knives| Instead of Draw Cards
   Description: Skip the card drawing phase of turn starting, add {Limit} |Knives|
@@ -679,7 +683,7 @@ HekaHellRainSe:
   Brief: At the end of {OwnerName}'s turn, deal damage to each enemy for each card
     played that turn.
   Description: "At the end of {OwnerName}'s turn, deal {Level} damage to each enemy\
-    \ for each card played that turn.\n({Count} cards were played this turn.)"
+    \ for each card played that turn.\n(Accumulated damage: {Count})"
 KnifeWithLockedOn:
   Description: '|Throwing Knives| apply {Level} |Lock On| when played.'
   Brief: '|Throwing Knives| apply some |Lock On| when played.'
@@ -765,10 +769,10 @@ ReimuFreeAttackSe:
   Name: Fleeting Fantasy
   Brief: The next few attack cards played cost {Mana} to play.
 DizangLoveSe:
-  Description: Whenever a Common card is played, {OwnerName} gains {Level} |Temporary
+  Description: After a Common card is played, {OwnerName} gains {Level} |Temporary
     Firepower|.
   Name: Instant Bodhi
-  Brief: Whenever a Common card is played, {OwnerName} gains |Temporary Firepower|.
+  Brief: After a Common card is played, {OwnerName} gains |Temporary Firepower|.
 BlackPoisonSe:
   Description: Every time {PlayerName} deals unblocked damage to an enemy, apply {level}
     |Poison| to that enemy.
@@ -815,11 +819,10 @@ YouxiangMoonSe:
   Brief: At the start of {PlayerName}'s turn, add |Midsummer Flowers| to the hand.
 ForeverCoolSe:
   Name: The Ever Cool Season Fantasia
-  Description: "Whenever a |Teammate|'s |a:Active Skill| or |u:Ultimate Skill| is\
-    \ activated, apply |Cold| to {Level} random enem{Level:plural one='y' other='ies}.\n\
-    Whenever an enemy gains |Cold|, {Level} random |Teammate| in the hand gains {Level}\
-    \ |Unity|."
-  Brief: "Whenever a |Teammate|'s |a:Active Skill| or |u:Ultimate Skill| is activated,\
+  Description: "After a |Teammate|'s |a:Active Skill| or |u:Ultimate Skill| is activated,\
+    \ apply |Cold| to {Level} random enem{Level:plural one='y' other='ies'}.\nWhenever\
+    \ an enemy gains |Cold|, {Level} random |Teammate| in the hand gains {Level} |Unity|."
+  Brief: "After a |Teammate|'s |a:Active Skill| or |u:Ultimate Skill| is activated,\
     \ apply |Cold| to random enemies.\nWhenever an enemy gains |Cold|, random |Teammates|\
     \ in the hand gains 1 |Unity|."
 PurifyModule:
@@ -844,11 +847,11 @@ SplitPotionSe:
 MoreFriendsSe:
   Name: Social Butterfly
   Brief: "At the end of {PlayerName}'s turn, add random |Teammate| cards to the hand.\n\
-    They have |Ethereal| and lose |Ethereal| when summoned."
+    They have |Ethereal| and lose |Ethereal| after being summoned."
   Description: "At the start of {PlayerName}'s turn, add {Level} random |Teammate|\
     \ card{Level:plural one='' other='s'} to the hand.\n{Level:plural one='It has'\
     \ other='They have'} |Ethereal| and lose{Level:plural one='s' other=''} |Ethereal|\
-    \ when summoned."
+    \ after being summoned."
 InvincibleEternal:
   Name: Flawless
   Description: '{OwnerName} will not lose more than 1 life from any damage taken.'
@@ -961,7 +964,7 @@ ShirenKunchongSe:
   Brief: Whenever {OwnerName} gains a |Debuff|, {PlayerName} gains |Block|.
 YinyangQueenSe:
   Description: The effects of all |Yin-Yang Orbs| are increased by {Level} time{Level:plural
-    one='' other='s'}
+    one='' other='s'}.
   Brief: All |Yin-Yang Orbs| have their effects multiplied.
   Name: Misumaru, Skilled Crafter
 Starfall:
@@ -1030,8 +1033,8 @@ HuiguiLizhiSe:
   Brief: At the end of {PlayerName}'s turn, enter |Serenity|.
 KongxiangshangSe:
   Name: Ideal Self Retention
-  Description: When a |Basic Defense| card is played, enter |Serenity|.
-  Brief: When a |Basic Defense| card is played, enter |Serenity|.
+  Description: After a |Basic Defense| card is played, enter |Serenity|.
+  Brief: After a |Basic Defense| card is played, enter |Serenity|.
 ShortLove:
   Name: Spark of Love
   Description: The next |Basic| card played has its numerical value increased by {Level}.
@@ -1130,3 +1133,35 @@ SuperExtraTurn:
     |Block| and |Graze| aren't lost at the start of that extra turn, and only {Level}\
     \ card{Level:plural one='' other='s'} can be played.\nTurn Status: {Count} card{Count:plural\
     \ one='' other='s'} left from {SelfName}'s turn.\n"
+BossAct:
+  Brief: After {OwnerName} takes an amount of damage, immediately acts once, without
+    ending {PlayerName}'s turn.
+  Description: After {OwnerName} takes {Count} damage, immediately acts once, without
+    ending {PlayerName}'s turn.
+  Name: Stage Transition
+JunkoLily:
+  Name: Lilies of Murderous Intent
+  Description: Whenever |Purifying Light| triggers, {PlayerName} loses {Level} life.
+JunkoColor:
+  Name: Overflowing Blemishes
+  Description: "{PlayerName}'s impurity level: Minor."
+  ExtraDescription: "{PlayerName}'s impurity level: Severe.\n{JunkoName} gains Firepower,\
+    \ and the action \"Refinement of Earthen Impurities\" becomes more powerful."
+  ExtraDescription2: "{PlayerName}'s impurity level: Intolerable.\n{JunkoName} gains\
+    \ Firepower, and the action \"Refinement of Earthen Impurities\" becomes more\
+    \ powerful."
+TianziRockSe:
+  Description: Whenever {OwnerName} receives attack damage, reduce it by {Level}.
+  Brief: Whenever {OwnerName} receives attack damage, reduce it.
+  ExtraDescription: "Whenever {OwnerName} receives attack damage, reduce it by {Level}.\n\
+    {OwnerName} can't be applied with |Lock On|."
+  Name: Impregnable!
+KokoroRenzhen:
+  Name: Serious
+  Description: After {OwnerName} acts, she loses all |Dark Emotions| and deals {Level}
+    more damage to {PlayerName} for each 1 |Dark Emotion| lost this way. (Already
+    occured).
+KokoroDarkPower:
+  Name: Gathering of Dark Emotions
+  Description: "{OwnerName} will deal additional damage to {PlayerName} with her next\
+    \ |Spell Card|.\nIncreases when {PlayerName} gets a debuff."

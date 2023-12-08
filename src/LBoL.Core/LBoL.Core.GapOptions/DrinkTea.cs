@@ -20,6 +20,9 @@ public sealed class DrinkTea : GapOption
 
 	public int AdditionalCardReward { get; internal set; }
 
+	[UsedImplicitly]
+	public int CardCount => 5;
+
 	private string AdditionalHealText => LocalizeProperty("AdditionalHeal");
 
 	private string AdditionalPowerText => LocalizeProperty("AdditionalPower");

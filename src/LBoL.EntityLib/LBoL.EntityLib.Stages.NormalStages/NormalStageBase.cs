@@ -10,6 +10,7 @@ public abstract class NormalStageBase : Stage
 {
 	protected NormalStageBase()
 	{
+		isNormalStage = true;
 		EnemyPoolAct1 = new UniqueRandomPool<string>(fallback: true) { "11" };
 		EnemyPoolAct2 = new UniqueRandomPool<string>(fallback: true) { "14" };
 		EnemyPoolAct3 = new UniqueRandomPool<string>(fallback: true) { "17" };

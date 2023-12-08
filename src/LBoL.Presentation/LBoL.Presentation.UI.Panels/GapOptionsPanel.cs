@@ -161,7 +161,7 @@ public class GapOptionsPanel : UiPanel<GapStation>
 				RemoveCard();
 				break;
 			case GapOptionType.GetRareCard:
-				GetRareCard();
+				InternalGerRareCard(option);
 				break;
 			case GapOptionType.UpgradeBaota:
 				UpgradeBaota();
@@ -194,7 +194,7 @@ public class GapOptionsPanel : UiPanel<GapStation>
 			Description = "Cards.UpgradeTips".Localize(),
 			Cards = GapStation.GameRun.BaseDeck.Where((Card card) => card.CanUpgrade).ToList(),
 			CanCancel = true,
-			ShowType = ShowCardsType.Upgrade,
+			InteractionType = InteractionType.Upgrade,
 			Price = upgradeCard.Price,
 			Money = GameRun.Money,
 			PayCards = GapStation.GameRun.BaseDeck.Where((Card card) => card.CanUpgrade && !card.IsBasic).ToList()
@@ -252,7 +252,7 @@ public class GapOptionsPanel : UiPanel<GapStation>
 			Description = "Cards.RemoveTips".Localize(),
 			Cards = GameRun.BaseDeckWithOutUnremovable.ToList(),
 			CanCancel = true,
-			ShowType = ShowCardsType.Remove
+			InteractionType = InteractionType.Remove
 		});
 		if (!panel.IsCanceled)
 		{
@@ -263,11 +263,41 @@ public class GapOptionsPanel : UiPanel<GapStation>
 		}
 	}
 
-	private void GetRareCard()
+	private void InternalGerRareCard(GapOption option)
 	{
-		Card card = GameRun.RollCard(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), applyFactors: true);
-		AudioManager.PlayUi("Faxiang");
-		GameRun.AddDeckCard(card);
+		StartCoroutine(GetRareCardRunner(option));
+	}
+
+	private IEnumerator GetRareCardRunner(GapOption option)
+	{
+		foreach (GapOptionWidget option2 in _options)
+		{
+			option2.Active = false;
+		}
+		int value = ((GetRareCard)option).Value;
+		Card[] cards = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), value, applyFactors: true);
+		SelectCardPanel panel = UiManager.GetPanel<SelectCardPanel>();
+		yield return panel.ShowMiniSelect(new SelectCardPayload
+		{
+			Name = option.Name,
+			Cards = cards,
+			Min = 1,
+			Max = 1,
+			CanSkip = true,
+			IsAddCardToDeck = true
+		});
+		if (!panel.IsCanceled)
+		{
+			Card card = panel.SelectedCards?.FirstOrDefault();
+			if (card != null)
+			{
+				GameRun.AddDeckCard(card, triggerVisual: true, new VisualSourceData
+				{
+					SourceType = VisualSourceType.CardSelect
+				});
+				AudioManager.PlayUi("Faxiang");
+			}
+		}
 		SelectedAndHide();
 	}
 

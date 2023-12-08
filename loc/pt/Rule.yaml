@@ -69,3 +69,53 @@ BossLoot:
     \ |Exposições| para escolher em um Ato for esgotado, ele será substituído por\
     \ uma |Exposição comum| ou |Rara|. (Você verá isso principalmente após o chefe\
     \ do Ato 3, para sua |Exposição| mais à direita)."
+BattleFlow:
+  Name: Sequência de Combates & Turnos
+  Description: "Ao entrar em cada combate, os inimigos e cartas necessários serão\
+    \ inicializados e a sequência de combate será então inserida.\nNa fase de “Início\
+    \ do Combate”, a maioria dos inimigos aplicará seu status inicial, muitos outros\
+    \ efeitos também são resolvidos nesta fase, como a Exibição Tamanco de Tengu.\n\
+    Esta fase é muito anterior ao \"Início do Primeiro Turno do Jogador\", isso é\
+    \ mostrado por Eiki Shiki e o chefe final realizando múltiplas ações nesta fase.\n\
+    Depois disso, o combate ocorre em várias rodadas até que um lado vença.\nCada\
+    \ Rodada consiste em vários Turnos, com cada Turno correspondendo a um Personagem\
+    \ específico. (por exemplo, \"Vez de Reimu\", \"Vez de Rin Kaenbyou\")\n\nEm cada\
+    \ Rodada, o Jogador tem a sua vez primeiro na Fase do Jogador, depois os Personagens\
+    \ inimigos têm a sua vez, um por um, na Fase do Inimigo.\nGeralmente, cada personagem\
+    \ tem apenas um turno, a menos que tenha o efeito de status \"Turno Extra\".\n\
+    Personagens com Turno Extra devem jogar outro turno em seguida ao invés de passa-lo\
+    \ para o inimigo.\nIsso se repete até que o nível de Turno Extra se esgote.\n\
+    Assim que todos os Personagens terminarem suas ações, a rodada termina e uma nova\
+    \ rodada começa.\n\nA partir de agora, apenas o Jogador pode ganhar Turnos Extras,\
+    \ sendo \"Inflação Crono-Espacial\" a única exceção.\nNeste caso, cada inimigo\
+    \ realizará duas ações consecutivamente (sua intenção mostrará apenas a primeira\
+    \ ação).\nCada lado tem sua própria contagem de turnos, correspondente a quantos\
+    \ turnos eles realizaram.\nGeralmente, a contagem de turnos dos inimigos corresponde\
+    \ à contagem de rodadas, enquanto os jogadores podem ter mais do que isso devido\
+    \ ao acesso a turnos extras.\n\nAlguns textos de efeitos referem-se a turnos quando\
+    \ o termo mais preciso seria rodadas, é difícil para os novatos saberem a diferença\
+    \ entre um turno e uma rodada.\nPor exemplo, os efeitos de status Vulnerável,\
+    \ Fraco e Frágil apenas diminuem no final de uma rodada, mas também diminuem quando\
+    \ um turno extra começa. (Só com apresentações complexas dessa forma a experiência\
+    \ do jogador poderá ser como se deve)\n"
+FriendCard:
+  Description: "Aqui estão algumas regras adicionais sobre as Cartas de Companheiros\
+    \ para ajudar a suavizar a experiência de jogo com elas.\n1. Exílio é substituído\
+    \ por Etéreo.\nSempre que um efeito de carta daria Exílio a um companheiro de\
+    \ equipe, ele lhe concederá Etéreo. O mesmo se aplica à remoção do Exílio.\nComo\
+    \ as Cartas de Companheiro devem ser jogadas várias vezes, ter Exílio seria inútil.\n\
+    2. Sempre que uma carta de companheiro com Etéreo é jogada, ela perde Etéreo.\n\
+    Se um companheiro de equipe permanecesse Etéreo após ser jogado, ele só ativaria\
+    \ sua Habilidade Passiva no turno em que foi convocado, o que não é desejável.\n\
+    \"Borboleta Social\" menciona isso especificamente, mas isso se aplica a todas\
+    \ as Cartas de Companheiro com Etéreo, independentemente da origem.\n3. Sempre\
+    \ que um efeito de copiar cartas é usado no combate em uma carta de companheiro,\
+    \ o status de invocação e a influencia não são transferidos para a cópia. Outros\
+    \ atributos serão transferidos.\nCópias de Cartas de Companheiro são sempre produzidas\
+    \ sem convocação e com seu valor base de Unidade.\nIsso ocorre porque os companheiros\
+    \ de equipe convocados são um tanto semelhantes a outras cartas depois de serem\
+    \ jogados, e ser capaz de copiá-las é uma vantagem por si só.\nSe fosse possível\
+    \ copiar um companheiro prestes a ativar sua Habilidade Final para ativar essa\
+    \ habilidade duas vezes, isso significaria ter que limitar o quão fortes as Habilidades\
+    \ Finais podem ser, o que vai contra o espírito de tais habilidades."
+  Name: Cartas de Companheiro

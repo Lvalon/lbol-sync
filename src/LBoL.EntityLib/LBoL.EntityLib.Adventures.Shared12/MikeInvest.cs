@@ -4,7 +4,7 @@ using LBoL.Core;
 using LBoL.Core.Adventures;
 using LBoL.Core.Cards;
 using LBoL.Core.Randoms;
-using LBoL.EntityLib.Cards.Other.Adventure;
+using LBoL.EntityLib.Cards.Adventure;
 using Yarn;
 
 namespace LBoL.EntityLib.Adventures.Shared12;

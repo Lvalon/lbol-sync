@@ -91,10 +91,10 @@ public sealed class Tianzi : EnemyUnit
 		switch (Next)
 		{
 		case MoveType.Shoot:
-			yield return AttackMove(GetMove(3), Gun1, Damage1, 3, isAccuracy: false, multiGun: false, withSpell: true);
+			yield return AttackMove(GetMove(3), Gun1, Damage1, 3, isAccuracy: false, "Instant", withSpell: true);
 			break;
 		case MoveType.AttackAndDebuff:
-			yield return AttackMove(GetMove(4), Gun2, Damage2, 2, isAccuracy: false, multiGun: false, withSpell: true);
+			yield return AttackMove(GetMove(4), Gun2, Damage2, 2, isAccuracy: false, "Instant", withSpell: true);
 			yield return new SimpleEnemyMove(Intention.NegativeEffect(), DebuffActions());
 			break;
 		case MoveType.DefendAndBuff:

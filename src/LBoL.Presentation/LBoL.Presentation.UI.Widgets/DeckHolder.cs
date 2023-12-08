@@ -29,18 +29,18 @@ public class DeckHolder : MonoBehaviour
 	[SerializeField]
 	private TextMeshProUGUI description;
 
-	private readonly AssociationList<Card, CardWidget> _cards = new AssociationList<Card, CardWidget>();
+	public readonly AssociationList<Card, CardWidget> cards = new AssociationList<Card, CardWidget>();
 
 	private const float DefaultScale = 0.8f;
 
 	private const float HoveredScale = 0.9f;
 
-	public int CardCount => _cards.Count;
+	public int CardCount => cards.Count;
 
 	public void Clear()
 	{
 		cardLayout.DestroyChildren();
-		_cards.Clear();
+		cards.Clear();
 		size.text = "Cards.Size".LocalizeFormat(CardCount);
 	}
 
@@ -53,7 +53,7 @@ public class DeckHolder : MonoBehaviour
 		{
 			cardWidget.gameObject.AddComponent<ShowingCard>().SetScale(0.8f, 0.9f);
 		}
-		_cards.Add(card, cardWidget);
+		cards.Add(card, cardWidget);
 		size.text = "Cards.Size".LocalizeFormat(CardCount);
 		return cardWidget;
 	}
@@ -62,14 +62,14 @@ public class DeckHolder : MonoBehaviour
 	{
 		Card key;
 		CardWidget value;
-		foreach (KeyValuePair<Card, CardWidget> card2 in _cards)
+		foreach (KeyValuePair<Card, CardWidget> card2 in cards)
 		{
 			card2.Deconstruct(out key, out value);
 			value.transform.SetParent(tempParent);
 		}
 		foreach (Card card3 in cardList)
 		{
-			foreach (KeyValuePair<Card, CardWidget> card4 in _cards)
+			foreach (KeyValuePair<Card, CardWidget> card4 in cards)
 			{
 				card4.Deconstruct(out key, out value);
 				Card card = key;
@@ -80,7 +80,7 @@ public class DeckHolder : MonoBehaviour
 				}
 			}
 		}
-		foreach (KeyValuePair<Card, CardWidget> card5 in _cards)
+		foreach (KeyValuePair<Card, CardWidget> card5 in cards)
 		{
 			card5.Deconstruct(out key, out value);
 			CardWidget cardWidget2 = value;
@@ -108,7 +108,7 @@ public class DeckHolder : MonoBehaviour
 		CardWidget cardWidget = null;
 		foreach (Card card4 in cards)
 		{
-			foreach (var (card3, cardWidget3) in _cards)
+			foreach (var (card3, cardWidget3) in this.cards)
 			{
 				if (card3 == card4)
 				{
@@ -120,7 +120,7 @@ public class DeckHolder : MonoBehaviour
 		}
 		if (card != null)
 		{
-			_cards.Remove(card);
+			this.cards.Remove(card);
 			Object.Destroy(cardWidget.gameObject);
 		}
 	}

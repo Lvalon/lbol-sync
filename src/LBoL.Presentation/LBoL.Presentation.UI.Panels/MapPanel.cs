@@ -623,9 +623,9 @@ public class MapPanel : UiPanel, IInputActionHandler
 		foreach (RandomPoolEntry<Type> item7 in stage.AdventurePool)
 		{
 			Adventure adventure = Library.CreateAdventure(item7.Elem.Name);
-			CreateWidget(adventure.HostName + ": " + adventure.Title, isTitle: false);
+			CreateWidget(adventure.HostName + ": " + adventure.Title);
 		}
-		void CreateWidget(string text, bool isTitle)
+		void CreateWidget(string text, bool isTitle = false)
 		{
 			Image image = UnityEngine.Object.Instantiate(enemyInStageTemplate, enemyInsStageLayout);
 			TextMeshProUGUI component = image.transform.Find("Text").GetComponent<TextMeshProUGUI>();
@@ -646,7 +646,7 @@ public class MapPanel : UiPanel, IInputActionHandler
 		void CreateWidgetForEnemy(string enemyGroupId)
 		{
 			EnemyGroupConfig enemyGroupConfig = EnemyGroupConfig.FromId(enemyGroupId);
-			CreateWidget((enemyGroupConfig != null) ? enemyGroupConfig.Name : enemyGroupId, isTitle: false);
+			CreateWidget((enemyGroupConfig != null) ? enemyGroupConfig.Name : enemyGroupId);
 		}
 	}
 }

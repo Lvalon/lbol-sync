@@ -143,6 +143,9 @@ Game:
   RoundCounter: '{0}번째 턴'
   PlayerNameTurn: '{0}의 차례'
   PlayerNameTurnCounter: '{0}의 차례 {1}번째 턴'
+  TopSuffix: (패산 맨 위)
+  BottomSuffix: (패산 맨 아래)
+  TopBottomSuffix: (패산 맨 위/아래)
 Setting:
   Resolution: 해상도
   FullScreen: 전체 화면
@@ -152,7 +155,8 @@ Setting:
   AudioBgm: 배경음악
   LostFocusMute: 최소화 시 음소거
   TurboMode: 터보 모드
-  TurboModeDescription: 대부분의 애니메이션과 효과가 빠르게 재생됩니다.
+  TurboModeDescription: "대부분의 애니메이션과 효과가 빠르게 재생됩니다.\n캐릭터, 탄막 애니메이션의 속도가 {0}배가 됩니다.\
+    \ 단, UI 관련은 빨라지지 않습니다."
   Large: 큼
   Warn: 표시함
   DontWarn: 표시하지 않음
@@ -230,6 +234,11 @@ Setting:
   ShakeDescription: 전투 중 피해를 입을 시 화면이 흔들리는지에 대한 여부입니다.
   ShowReload: 리셋 횟수 표시
   ShowReloadDescription: 이번 게임에서 시간을 되돌린 횟수와 운명을 정했는지에 대한 여부를 맵 화면에 표시합니다.
+  ShowCardOrder: 카드 순서대로 표시
+  ShowCardOrderDescription: "카드가 현재 카드 더미에서 몇 번째의 순서에 있는지를 표시합니다.\n\n카드 순서가 표시될 수\
+    \ 있는 카드 더미에서만 유효한 설정입니다(기본적으로 덱, 버린 카드 더미, 소멸된 카드 더미)\n뽑을 카드 더미와 버린 카드 더미는 맨 위인지\
+    \ 아래인지가 추가로 표시됩니다.\n\n꺼짐으로 설정할 시 「적 순서 표시」키로 표시할 수도 있습니다."
+  TurboPlaying: 애니메이션 속도 {0}x
 UI:
   SaveHint: 게임이 저장되었습니다.
   Numbers:
@@ -367,7 +376,7 @@ Explain:
     \ 합니다.\nㆍ코스트 총합이 5 이상이거나 코스트가 <sprite=\"ManaSprite\" name=\"X\">와 같이 숫자로 되어있는\
     \ 카드는 1번 조건을 무시합니다. 해당 카드들은 코스트를 감소시킬 방법이 여럿 존재합니다."
   RemiliaMeet: "1. 같은 코스트의 카드를 바꿉니다.\n2. 카드를 바꿀 시 업그레이드 여부는 유지됩니다."
-  ShinmyoumaruForge: 공격 카드는 공격 카드로, 방어 카드는 방어 카드로 바뀝니다.
+  ShinmyoumaruForge: "1. 공격 카드는 공격 카드로, 방어 카드는 방어 카드로 바뀝니다.\n2. 카드의 강화 상태는 유지됩니다."
   SaveWhenSelect: 선택 시 게임이 저장됩니다.
   PowerDescription: "스펠을 사용하는 데 필요합니다.\n(화면 좌측 상단에 위치)"
   Power: 파워 <sprite="Point" name="Power">
@@ -502,7 +511,7 @@ GameResult:
   Win: 이변 해결
   Lose: 만신창이
   TrueEndFail: 진범은 찾았으나, 봉래의 옥의 가지를 돌려받지 못했습니다.
-  TrueEnd: 완벽히 이변을 해결하였습니다.
+  TrueEnd: 완벽한 해결
   BadEnd: 다시 한 번 도전해봅시다…
   Score: 점수
   FailReason: '실패 원인:'
@@ -537,9 +546,9 @@ MessageDialog:
   CannotRestoreEndedGameRun: 이미 종료된 게임을 재개할 수 없습니다.
   CloseBattleHint: 전투 힌트를 종료할까요?
   SkipDialog: 대화를 넘길까요?
-  EarlyAccess: "《동방광요야》는 현재 얼리 액세스 중이며, 게임 디자인이 언제나 변경될 수 있습니다.\n현재는 플레이어블 치르노와 녹색\
-    \ 카드를 작업중에 있습니다.\n이후 코이시나 스토리 모드와 같은 것을 중점으로 작업할 예정입니다.\n\n게임과 관련해 문제가 발생할 시 Steam\
-    \ 커뮤니티나 Discord 등에 남겨주세요."
+  EarlyAccess: "《동방광요야》는 현재 얼리 액세스 중이며, 게임 디자인이 언제나 변경될 수 있습니다.\n현재는 캐릭터 코이시, 앨리스를\
+    \ 작업중에 있습니다.\n업데이트의 자세한 정보는 스팀 공지를 참조해 주십시오.\n이후 코이시나 스토리 모드와 같은 것을 중점으로 작업할 예정입니다.\n\
+    \n게임과 관련해 문제가 발생할 시 Steam 커뮤니티나 Discord 등에 남겨주세요."
   InvalidProfileName: 부적절한 프로필 이름
   AlreadyInGameRun: 이미 게임 진행 중입니다.
   CannotStartGameRunWithoutProfile: '시작 불가: 프로필이 존재하지 않습니다.'

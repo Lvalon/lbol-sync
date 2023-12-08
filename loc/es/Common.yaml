@@ -27,7 +27,7 @@ Game:
   RarityOrderExplain: "Cartas de la misma rareza son mostradas en su orden de colección.\n\
     Cartas con el mismo nombre son mostradas de acuerdo al orden real de cada una."
   DrawZoneOutOfOrder: Pila de Robo (No Ordenada)
-  BattleStart: Empieza la Batalla
+  BattleStart: Empieza el Combate
   PlayerTurn: Fase del Jugador
   EndTurn: Fin del Turno
   ActualOrderExplain: "Muestra las cartas en el orden en que entran en la pila.\n\n\
@@ -48,6 +48,9 @@ Game:
   RoundCounter: Ronda {0}
   PlayerNameTurn: Fase de {0}
   PlayerNameTurnCounter: Fase de {0} ({1})
+  BottomSuffix: (Inferior)
+  TopBottomSuffix: (Superior/Inferior)
+  TopSuffix: (Superior)
 Explain:
   Title: Nota
   RollCard: "|Descubre Cartas a Través de las Recompensas de Cartas|\n\n Solo puedes\
@@ -80,8 +83,9 @@ Explain:
     estás jugando, incluso si pierde su |Exhibición Inicial|.
   RemiliaMeet: "1. Reemplaza las cartas con el mismo coste.\n2. Mantiene la Mejora\
     \ de la carta cuando se reemplaza."
-  ShinmyoumaruForge: Las cartas de ataque se reemplazan con cartas de ataque y las
-    cartas de defensa se reemplazan con cartas de defensa.
+  ShinmyoumaruForge: "1. Las cartas de ataque se reemplazan con cartas de ataque y\
+    \ las cartas de defensa se reemplazan con cartas de defensa.\n2. Mantiene la Mejora\
+    \ de la carta cuando se reemplaza."
   SaveWhenSelect: Al seleccionar esto, se guardará el progreso inmediatamente.
   PowerDescription: "Usar una Carta Mágica consume una carga de energía completa.\n\
     (se muestra debajo del retrato del personaje)"
@@ -193,7 +197,7 @@ UI:
   ExitGame: Salir del Juego
   CopyHint: La semilla se ha copiado en el portapapeles.
   SaveHint: Juego Guardado
-  SkipHint: Pulsa {0} para omitir
+  SkipHint: '{0} para omitir'
 MainMenu:
   Setting: Configuración
   Collection: Colección
@@ -282,7 +286,7 @@ Setting:
     Select10: Seleccionar 10
     Select2: Seleccionar 2
     Button: Tecla
-    UseUs: Usar Spell
+    UseUs: Usar Carta Mágica
     EndTurn: Finalizar Turno
     ToggleBaseDeck: Mostrar la Biblioteca
     ToggleDrawZone: Mostrar Pila de Robo
@@ -315,10 +319,11 @@ Setting:
   FullScreen: Pantalla Completa
   AudioBgm: Volumen BGM
   TurboMode: Modo Turbo
-  TurboModeDescription: Permite que la mayoría de las animaciones y efectos se reproduzcan
-    |significativamente más rápido|.
-  Illustrator: Créditos en la ilustración
-  TooltipSize: Descripción emergente
+  TurboModeDescription: "Hace que las animaciones de combate se reproduzcan {0} veces\
+    \ más rápido.\nAfecta la velocidad de las animaciones de los personajes y del\
+    \ danmaku. No afecta la velocidad de los elementos de la interfaz de usuario."
+  Illustrator: Créditos en la Ilustración
+  TooltipSize: Descripción Emergente
   TooltipSizeDescription: Ajusta el tamaño general de la información sobre herramientas
     para cartas, Exhibiciones, etc.
   DontShow: Apagado
@@ -327,7 +332,7 @@ Setting:
     y los combates.
   SingleEnemyAutoSelect: <size=87%>Selección Automática Individual
   Hide: Ocultar
-  Enable: Activar
+  Enable: Activado
   SingleEnemyAutoSelectDescription: Juega una carta sin seleccionar a un objetivo,
     solo cuando queda un solo enemigo.
   Vsync: VSync
@@ -351,7 +356,7 @@ Setting:
   Brief: Corto
   Large: Grande
   Small: Pequeño
-  Disable: Desactivar
+  Disable: Apagado
   XCostWarning: Advertencia de coste X
   XCostWarningDescription: Muestra una advertencia cuando se usa una carta de coste
     X sin elegir el maná manualmente.
@@ -360,15 +365,23 @@ Setting:
   Show: Mostrar
   DontWarn: No Advertir
   HintLevel: Consejos del juego
-  ShowShortcutDescription: Muestra los atajos que están encima de las cartas de la
-    mano
+  ShowShortcutDescription: Muestra los atajos en la parte superior de las cartas que
+    están en la mano
   ShowShortcut: Mostrar Atajos de la Mano
   Shake: Vibración de Pantalla
   ShakeDescription: Establece si la pantalla vibre cuando se inflige daño.
   ShowReload: Mostrar Reinicios Usados
-  ShowReloadDescription: El número de veces que se ha retrocedido en el tiempo en
-    una partida y si se ha decidido o no su destino, esto se mostrará en la pantalla
+  ShowReloadDescription: Muestra el número de veces que se ha retrocedido en el tiempo
+    en una partida y si se ha decidido o no su destino, esto se mostrará en la pantalla
     del mapa.
+  ShowCardOrder: Mostrar Orden de las Cartas
+  ShowCardOrderDescription: "Muestra el orden numérico de las cartas en una pila determinada.\n\
+    \nSolo afecta a las pilas de cartas que se pueden ver en el orden real (por defecto:\
+    \ Biblioteca, pila de descarte y Exilio).\nEn el caso de la pila de robo y la\
+    \ pila de descarte, las cartas superiores e inferiores de esa pila también se\
+    \ resaltarán.\n\nSe puede activar pulsando la tecla \"Mostrar Orden de los Turnos\
+    \ de los Enemigos\"."
+  TurboPlaying: Velocidad de Animación x{0}
 History:
   StatsSegment: '{0}: {1}'
   Puzzles: "{0:plural one='% Solicitud' other='% Solicitudes'}"
@@ -591,9 +604,9 @@ MessageDialog:
   UnsavedWarning: Tu progreso desde el último punto de guardado no se guardará.
   EarlyAccess: "|Touhou: Lost Branch of Legend| se encuentra actualmente en |d:Acceso\
     \ anticipado|.\nTodo puede estar sujeto a cambios.\nActualmente estamos trabajando\
-    \ en |b:Cirno| y las cartas neutrales verdes.\nDespués de eso, comenzaremos a\
-    \ trabajar en |g:Koishi| y en el modo historia.\n\nSi encuentra algún error durante\
-    \ el juego, puede contactarnos en nuestra comunidad Steam o servidor de Discord."
+    \ en |g:Koishi| y en |y:Alice|.\nPara obtener más información sobre las actualizaciones,\
+    \ consulte los anuncios de Steam.\n\nSi encuentra algún error durante el juego,\
+    \ puede contactarnos en nuestra comunidad Steam o servidor de Discord."
 Debut:
   KaguyaChats:
   - Voy a comprobar la situación también.

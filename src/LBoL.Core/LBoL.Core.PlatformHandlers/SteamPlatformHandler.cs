@@ -117,7 +117,7 @@ public sealed class SteamPlatformHandler : PlatformHandler
 	public override void SetGameRunInfo(GameRunController gameRun)
 	{
 		SteamFriends.SetRichPresence("player", gameRun.Player.Id);
-		SteamFriends.SetRichPresence("stage", gameRun.CurrentStage.Id);
+		SteamFriends.SetRichPresence("stage", gameRun.CurrentStage.isNormalStage ? gameRun.CurrentStage.Id : "Unknown");
 		SteamFriends.SetRichPresence("level", gameRun.CurrentStation.Level.ToString());
 		string text = gameRun.Difficulty.ToString();
 		int puzzleLevel = PuzzleFlags.GetPuzzleLevel(gameRun.Puzzles);

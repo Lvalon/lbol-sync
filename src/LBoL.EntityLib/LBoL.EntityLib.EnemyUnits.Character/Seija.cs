@@ -106,7 +106,7 @@ public sealed class Seija : EnemyUnit
 	{
 		yield return PerformAction.Spell(this, "逆转攻势");
 		yield return PerformAction.Animation(this, "spell", 1f);
-		yield return new RemoveAllNegativeStatusEffectAction(this);
+		yield return new CastBlockShieldAction(this, 0, Defend);
 		switch (ItemCount)
 		{
 		case 2:
@@ -180,7 +180,7 @@ public sealed class Seija : EnemyUnit
 		{
 			for (int i = 0; i < attackTimes; i++)
 			{
-				yield return AttackMove(GetMove(2), GetGunName(2), MultiShootDamage + BigRoundCount, 8, isAccuracy: false, multiGun: false, withSpell: true);
+				yield return AttackMove(GetMove(2), GetGunName(2), MultiShootDamage + BigRoundCount, 8, isAccuracy: false, "Instant", withSpell: true);
 			}
 			break;
 		}
@@ -188,12 +188,13 @@ public sealed class Seija : EnemyUnit
 		{
 			for (int i = 0; i < attackTimes; i++)
 			{
-				yield return AttackMove(GetMove(3), GetGunName(1), ShootAccuracyDamage + BigRoundCount * 2, 2, isAccuracy: true, multiGun: false, withSpell: true);
+				yield return AttackMove(GetMove(3), GetGunName(1), ShootAccuracyDamage + BigRoundCount * 2, 2, isAccuracy: true, "Instant", withSpell: true);
 			}
 			break;
 		}
 		case MoveType.BuffAndClear:
 			yield return new SimpleEnemyMove(Intention.SpellCard(GetSpellCardName(null, 4)), BuffAndClear());
+			yield return ClearMove();
 			break;
 		default:
 			throw new ArgumentOutOfRangeException();

@@ -13,7 +13,7 @@ InfinityGems:
   FlavorText: Gant de l'Infini (caché)
   Name: Gants Incrustés de Gemmes
 DragonBall:
-  Name: Boule Cristalline Étoilée
+  Name: Boule de Cristal Étoilée
   FlavorText: Dragon Ball (caché)
 Shendeng:
   Name: Théière à Long Bec
@@ -232,7 +232,7 @@ TaiguGouyu:
   Description: "Ajoute {BaseMana} à la base de mana.\nChaque fois que {Value1} ou\
     \ plus de mana est dépensé pour jouer une carte, gagnez {Mana} au début du prochain\
     \ tour."
-  FlavorText: "Plus vous avez de gemmes, plus votre santé maximale est élevée.\nOups,\
+  FlavorText: "Plus vous avez de gemmes, plus votre santé maximum est élevée.\nOups,\
     \ trompé de jeu."
 KongbaiKapai:
   Name: Carte Vierge
@@ -288,8 +288,9 @@ YizangnuoWuzhi:
     créer diverses armes magiques sont produites dans la grotte du dragon.
 LouguanJian:
   Name: Roukanken
-  Description: Après que {PlayerName} ait infligé des dégâts d'attaque, appliquez
-    {Value1} |Verrouillé{Value1:plural one='' other='s'}| à la ou les cibles.
+  Description: "Lorsque {PlayerName} débute son premier tour à chaque combat, gagnez\
+    \ {Mana}.\nAprès que {PlayerName} ait infligé des dégâts d'attaque, appliquez\
+    \ {Value1} |Verrouillé{Value1:plural one='' other='s'}| à la ou les cibles."
   FlavorText: '"Hacher !"'
 He3:
   Name: Helium-3
@@ -368,8 +369,8 @@ ShoushiYubi:
   FlavorText: Beaucoup plus puissant que le bâton de purification Hakurei !
 ShanliangDengpao:
   Name: Ampoule Brillante
-  Description: "Débloque une nouvelle option dans les Failles.\nVous pouvez ajouter\
-    \ une carte Rare aléatoire à votre bibliothèque dans une Faille."
+  Description: "Débloque la capacité de |Penser| dans les Failles pour choisir 1 parmi\
+    \ {Value1} cartes rares aléatoires à ajouter à la bibliothèque."
   FlavorText: Eurêka !
 ZhanshuDaoliqi:
   Name: Guide Tactique
@@ -532,9 +533,10 @@ SongjingMuyu:
     des dégâts magiques.
 Saiqianxiang:
   Name: Boîte de Dons
-  Description: Déverrouille la capacité de |Lever des fonds| dans les Failles, accordant
-    {Value1} <sprite="Point" name="Gold">.
-  FlavorText: Elle est vide.
+  Description: "Une fois acquis, gagnez {Value2} <sprite=\"Point\" name=\"Gold\">.\n\
+    Déverrouille la capacité de |Lever des fonds| dans les Failles, accordant {Value1}\
+    \ <sprite=\"Point\" name=\"Gold\">."
+  FlavorText: À l’intérieur se trouve toute la fortune de Reimu.
 Shanbibu:
   Name: Tissu Agile
   Description: Lorsque {PlayerName} débute son deuxième tour à chaque combat, gagnez
@@ -763,8 +765,8 @@ HuangyouJiqiren:
   Name: Robot à Beurre
   FlavorText: "Un robot confus quant au sens de sa propre existence.\n\"Quel est mon\
     \ but ?\""
-  Description: '|Boire du thé| dans une Faille accorde également une récompense de
-    carte.'
+  Description: '|Boire du thé| dans une Faille accorde également de choisir 1 parmi
+    {Value1} cartes à ajouter à la bibliothèque.'
 Bumengwang:
   Name: Attrapeur de Rêves
   FlavorText: Appelé aussi "aspirateur", il sert principalement à attraper les fantômes.
@@ -889,14 +891,15 @@ PingfanDao:
   FlavorText: Juste un des nombreux couteaux de Gensokyo.
 IdolTshirt:
   Name: T-Shirt d'Idole
-  Description: Au début du combat, {PlayerName} gagne {Value1} point{Value1:plural
-    one='' other='s'} de vie maximum, et {Value2} |Verrouillé{Value2:plural one=''
+  Description: Au début du combat, {PlayerName} gagne {Counter} point{Value1:plural
+    one='' other='s'} de vie maximum, et {Counter} |Verrouillé{Value2:plural one=''
     other='s'}|.
   FlavorText: "En portant cela, vous attirez beaucoup les regards des gens autour\
     \ de vous et cela vous endurcit."
+  ExtraDescription: T-Shirt d'Idole (Large)
 Qingshu:
   Name: Lettre d'Amour
-  Description: Une fois acquise, la santé maximale de {PlayerName} est augmentée de
+  Description: Une fois acquise, la santé maximum de {PlayerName} est augmentée de
     {Value1} points.
   FlavorText: '"Je sais que notre temps est limité, mais je veux quand même passer
     chaque seconde avec toi."'
@@ -909,8 +912,9 @@ MaorongWanju:
   Name: Peluche
   FlavorText: '"Personne ne peut résister à la tentation de la toucher."'
 YichuiPiao:
-  Description: Pendant que {PlayerName} effectue son tour, si la main est vide, piochez
-    une carte.
+  Description: "Pendant que {PlayerName} effectue son tour, si la main est vide, piochez\
+    \ une carte.\nLorsque {PlayerName} débute son premier tour à chaque combat, ajoutez\
+    \ {Value1} |Pompette{Value1:plural one='' other='s'}| à la main."
   Name: Gourde Ibuki
   FlavorText: Peut verser du saké indéfiniment.
 AliceW:
@@ -922,7 +926,7 @@ AliceW:
 AliceB:
   Name: Détonateur
   Description: "Ajoute {BaseMana} à la base de mana. Les cartes exclusives de |Alice|\
-    \ sont ajoutées aux cartes disponibles.\n|Évacuer||e:Poupée Hourai| Inflige des\
+    \ sont ajoutées aux cartes disponibles.\n|Évacuer| |e:Poupée Hourai| Inflige des\
     \ dégâts doublés."
   FlavorText: (conception sujette à changement)
 JuanzengZhengming:
@@ -942,9 +946,9 @@ HuashanBaiyaosheng:
   FlavorText: Fait souvent des apparitions dans d'autres RPGs.
 FixBook:
   Name: '"Manuel de Réparation Universel"'
-  Description: "Chaque fois qu'une carte accessoire est jouée, {Mana} est obtenu.\n\
-    Lors de l'obtention, sélectionnez jusqu'à 1 parmi {Value1} cartes d'accessoires\
-    \ aléatoires et ajoutez-le à la bibliothèque."
+  Description: "Chaque fois qu'une carte outil est jouée, {Mana} est obtenu.\nLors\
+    \ de l'obtention, sélectionnez jusqu'à 1 parmi {Value1} cartes d'outils aléatoires\
+    \ et ajoutez-le à la bibliothèque."
   FlavorText: Aide ses utilisateurs à réparer efficacement les outils du monde extérieur,
     en particulier les appareils électroniques grand public.
 TimeBook:
@@ -962,5 +966,5 @@ PulpFiction:
   Description: Au début {Value2:plural one='du premier tour' other='des % premiers
     tours'} de chaque combat, mettez {Value1} carte{Value1:plural one= '' other='s'}
     du dessous de la pioche dans la main.
-  FlavorText: "Un roman au contenu torride.\nNe laissez pas vos outils dehors pendant\
-    \ que vous le lisez !"
+  FlavorText: "Un roman au contenu torride.\nNe laissez pas traîner vos outils dehors\
+    \ pendant que vous le lisez !"

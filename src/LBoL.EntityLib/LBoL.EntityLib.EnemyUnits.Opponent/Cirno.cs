@@ -177,11 +177,11 @@ public sealed class Cirno : EnemyUnit
 		switch (Next)
 		{
 		case MoveType.MultiShoot:
-			yield return AttackMove(GetMove(0), Gun1, Damage1, HasLily ? 4 : 3, isAccuracy: false, multiGun: false, withSpell: true);
+			yield return AttackMove(GetMove(0), Gun1, Damage1, HasLily ? 4 : 3, isAccuracy: false, "Instant", withSpell: true);
 			break;
 		case MoveType.ShootDebuff:
 		{
-			yield return AttackMove(GetMove(1), Gun2, Damage2, 1, isAccuracy: false, multiGun: false, withSpell: true);
+			yield return AttackMove(GetMove(1), Gun2, Damage2, 1, isAccuracy: false, "Instant", withSpell: true);
 			Cirno cirno = this;
 			Type typeFromHandle = typeof(Weak);
 			int? duration = ((!HasLily) ? 1 : 2);
@@ -189,7 +189,7 @@ public sealed class Cirno : EnemyUnit
 			break;
 		}
 		case MoveType.ShootAddCards:
-			yield return AttackMove(GetMove(2), Gun2, Damage3, 1, isAccuracy: false, multiGun: false, withSpell: true);
+			yield return AttackMove(GetMove(2), Gun2, Damage3, 1, isAccuracy: false, "Instant", withSpell: true);
 			yield return AddCardMove(null, typeof(CirnoFreeze), HasLily ? 3 : 2);
 			break;
 		case MoveType.Defend:

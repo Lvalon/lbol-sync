@@ -5,7 +5,7 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
-using LBoL.EntityLib.Cards.Other.Enemy;
+using LBoL.EntityLib.Cards.Enemy;
 
 namespace LBoL.EntityLib.Cards.Neutral.Red;
 

@@ -8,7 +8,7 @@ using LBoL.Core.Adventures;
 using LBoL.Core.Battle.Interactions;
 using LBoL.Core.Cards;
 using LBoL.Core.Dialogs;
-using LBoL.EntityLib.Cards.Other.Adventure;
+using LBoL.EntityLib.Cards.Adventure;
 using UnityEngine;
 using Yarn;
 
@@ -44,7 +44,7 @@ public sealed class NarumiOfferCard : Adventure
 		yield return GameRun.InteractionViewer.View(interaction);
 		Card selectedCard = interaction.SelectedCard;
 		GameRun.RemoveDeckCards(new Card[1] { selectedCard });
-		if (selectedCard is ArtificialJewellery && GameRun.IsAutoSeed && GameRun.JadeBox.Empty())
+		if (selectedCard is ArtificialJewellery && GameRun.IsAutoSeed && GameRun.JadeBoxes.Empty())
 		{
 			GameRun.AchievementHandler.UnlockAchievement(AchievementKey.NarumiAdventure);
 		}

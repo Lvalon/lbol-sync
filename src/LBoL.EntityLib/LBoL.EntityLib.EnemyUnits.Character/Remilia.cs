@@ -100,7 +100,6 @@ public sealed class Remilia : EnemyUnit
 	{
 		yield return PerformAction.Spell(this, "Queen of Midnight");
 		yield return PerformAction.Animation(this, "skill1", 0.5f);
-		yield return new RemoveAllNegativeStatusEffectAction(this);
 		yield return new ApplyStatusEffectAction<Graze>(this, Defend);
 		yield return new ApplyStatusEffectAction<Firepower>(this, Power);
 		CountDown = 4;
@@ -112,7 +111,6 @@ public sealed class Remilia : EnemyUnit
 		yield return PerformAction.Effect(this, "RenzhenAura", 0f, "RenzhenAura", 0f, PerformAction.EffectBehavior.Add);
 		yield return PerformAction.Animation(this, "skill1", 0.5f);
 		yield return new HealAction(this, this, 50);
-		yield return new RemoveAllNegativeStatusEffectAction(this);
 		yield return new ApplyStatusEffectAction<Vampire>(this);
 		Remilia target = this;
 		int? duration = 1;
@@ -128,7 +126,7 @@ public sealed class Remilia : EnemyUnit
 		{
 			_nextSe = _negativeSePool.Without(_lastSe).Sample(EnemyBattleRng);
 			_lastSe = _nextSe;
-			yield return AttackMove(GetSpellCardName(null, 2), Gun1, Damage1, 4, isAccuracy: false, multiGun: false, withSpell: true);
+			yield return AttackMove(GetSpellCardName(null, 2), Gun1, Damage1, 4, isAccuracy: false, "Instant", withSpell: true);
 			Remilia remilia = this;
 			Type nextSe = _nextSe;
 			int? duration = Count1;
@@ -136,7 +134,7 @@ public sealed class Remilia : EnemyUnit
 			break;
 		}
 		case MoveType.ShootGraze:
-			yield return AttackMove(GetSpellCardName(null, 3), Gun2, Damage2, 2, isAccuracy: false, multiGun: false, withSpell: true);
+			yield return AttackMove(GetSpellCardName(null, 3), Gun2, Damage2, 2, isAccuracy: false, "Instant", withSpell: true);
 			yield return DefendMove(this, null, 0, 0, Defend, cast: false);
 			break;
 		case MoveType.ShootAccuracy:
@@ -144,10 +142,12 @@ public sealed class Remilia : EnemyUnit
 			break;
 		case MoveType.GrazeBuff:
 			yield return new SimpleEnemyMove(Intention.SpellCard(SpellQueen), MidnightActions());
+			yield return ClearMove();
 			CountDown = 5;
 			break;
 		case MoveType.SpellVampire:
 			yield return new SimpleEnemyMove(Intention.SpellCard(SpellDevil), DevilActions());
+			yield return ClearMove();
 			CountDown = 3;
 			break;
 		default:

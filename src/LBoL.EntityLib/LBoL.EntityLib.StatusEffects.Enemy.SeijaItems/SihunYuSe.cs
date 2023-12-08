@@ -13,6 +13,7 @@ using LBoL.EntityLib.EnemyUnits.Normal.Bats;
 using LBoL.EntityLib.EnemyUnits.Normal.Drones;
 using LBoL.EntityLib.EnemyUnits.Normal.Maoyus;
 using LBoL.EntityLib.EnemyUnits.Normal.Ravens;
+using LBoL.EntityLib.EnemyUnits.Normal.Yinyangyus;
 
 namespace LBoL.EntityLib.StatusEffects.Enemy.SeijaItems;
 
@@ -86,7 +87,7 @@ public sealed class SihunYuSe : StatusEffect
 				Counter = 0;
 			}
 			List<(Type, Type)> list = (IsStrong ? _twoPoolStrong : _twoPool);
-			int index = (Counter / 3) & list.Count;
+			int index = Counter / 3 % list.Count;
 			var (enemyType, b) = list[index];
 			if (!Battle.IsAnyoneInRootIndex(0))
 			{
@@ -100,7 +101,7 @@ public sealed class SihunYuSe : StatusEffect
 		else
 		{
 			List<Type> list2 = (IsStrong ? _onePoolStrong : _onePool);
-			int index2 = Counter / 3 * 2 + Counter % 3 - 1;
+			int index2 = (Counter / 3 * 2 + Counter % 3 - 1) % list2.Count;
 			Type enemyType2 = list2[index2];
 			int rootIndex = Counter % 3 + 2;
 			if (!Battle.IsAnyoneInRootIndex(rootIndex))
@@ -108,6 +109,7 @@ public sealed class SihunYuSe : StatusEffect
 				yield return new SpawnEnemyAction(seija, enemyType2, rootIndex);
 			}
 		}
-		Counter++;
+		int counter = Counter + 1;
+		Counter = counter;
 	}
 }

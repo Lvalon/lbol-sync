@@ -25,19 +25,15 @@ public class HandCard : MonoBehaviour
 	[SerializeField]
 	private TextMeshProUGUI shortcutText;
 
-	private const float ApproachingRatePerTick = 0.12f;
-
-	private const float TickDuration = 0.005f;
-
 	private BattleManaPanel _battleManaPanel;
 
 	private float _tickTime;
 
 	private float _accumulatedTime;
 
-	private bool _isActiveHand;
-
 	private bool _isHovered;
+
+	private bool _isActiveHand;
 
 	public const float NormalScale = 0.7f;
 
@@ -53,7 +49,43 @@ public class HandCard : MonoBehaviour
 
 	private bool _pendingUse;
 
+	private const float ApproachingRatePerTick = 0.12f;
+
+	private const float TiltApproachingRatePerTick = 0.05f;
+
+	private const int TickPerSecond = 200;
+
+	private const float TickDuration = 0.005f;
+
+	private const float MaxAngle = 15f;
+
+	private const float RiseRate = 0.001f;
+
 	public CanvasGroup CanvasGroup => CardWidget.CanvasGroup;
+
+	public bool IsActiveHand
+	{
+		get
+		{
+			return _isActiveHand;
+		}
+		set
+		{
+			_isActiveHand = value;
+			if (value)
+			{
+				AudioManager.Card(1);
+				CanvasGroup.blocksRaycasts = false;
+				MoveToParent(ActiveHandParent);
+			}
+			else
+			{
+				AudioManager.Card(2);
+				CanvasGroup.blocksRaycasts = true;
+				MoveToParent(_isHovered ? HoveredParent : NormalParent);
+			}
+		}
+	}
 
 	public Transform NormalParent { get; set; }
 
@@ -121,30 +153,6 @@ public class HandCard : MonoBehaviour
 		}
 	}
 
-	public bool IsActiveHand
-	{
-		get
-		{
-			return _isActiveHand;
-		}
-		set
-		{
-			_isActiveHand = value;
-			if (value)
-			{
-				AudioManager.Card(1);
-				CanvasGroup.blocksRaycasts = false;
-				MoveToParent(ActiveHandParent);
-			}
-			else
-			{
-				AudioManager.Card(2);
-				CanvasGroup.blocksRaycasts = true;
-				MoveToParent(_isHovered ? HoveredParent : NormalParent);
-			}
-		}
-	}
-
 	public bool SpecialReacting
 	{
 		get
@@ -175,6 +183,10 @@ public class HandCard : MonoBehaviour
 	public Card Card => CardWidget.Card;
 
 	public CardWidget CardWidget { get; set; }
+
+	private Vector2 TiltVector2 { get; set; }
+
+	private Quaternion StandardRotation { get; set; }
 
 	public bool CanUse { get; private set; }
 
@@ -217,7 +229,7 @@ public class HandCard : MonoBehaviour
 			}
 			else if (_isActiveHand)
 			{
-				Approach(ActiveHandPosition, ActiveHandRotation, 1f);
+				Approach(ActiveHandPosition, ActiveHandRotation, 1f, tilting: true);
 			}
 			else if (_isHovered)
 			{
@@ -281,29 +293,48 @@ public class HandCard : MonoBehaviour
 		}
 	}
 
-	private void ApproachTick(Vector3 position, Quaternion rotation, float scale)
+	private void ApproachTick(Vector3 position, Quaternion rotation, float scale, bool tilting)
 	{
 		if (rectTransform.localPosition != position)
 		{
 			rectTransform.localPosition = 0.12f.Lerp(rectTransform.localPosition, position);
-		}
-		if (rectTransform.localRotation != rotation)
-		{
-			rectTransform.localRotation = 0.12f.Lerp(rectTransform.localRotation, rotation);
 		}
 		Vector3 vector = new Vector3(scale, scale, 1f);
 		if (rectTransform.localScale != vector)
 		{
 			rectTransform.localScale = 0.12f.Lerp(rectTransform.localScale, vector);
 		}
+		if (StandardRotation != rotation)
+		{
+			StandardRotation = 0.12f.Lerp(StandardRotation, rotation);
+		}
+		if (tilting)
+		{
+			Vector2 vector2 = (position - rectTransform.localPosition) * 0.001f;
+			TiltVector2 += vector2;
+		}
+		if (TiltVector2.magnitude > 0.001f)
+		{
+			if (TiltVector2.magnitude > 1f)
+			{
+				TiltVector2 = TiltVector2.normalized;
+			}
+			TiltVector2 = 0.05f.Lerp(TiltVector2, Vector2.zero);
+			Quaternion quaternion = Quaternion.AngleAxis(15f * TiltVector2.magnitude, new Vector3(TiltVector2.y, 0f - TiltVector2.x));
+			rectTransform.localRotation = quaternion * StandardRotation;
+		}
+		else
+		{
+			rectTransform.localRotation = StandardRotation;
+		}
 	}
 
-	private void Approach(Vector3 position, Quaternion rotation, float scale)
+	private void Approach(Vector3 position, Quaternion rotation, float scale, bool tilting = false)
 	{
 		while (_tickTime < _accumulatedTime)
 		{
 			_tickTime += 0.005f;
-			ApproachTick(position, rotation, scale);
+			ApproachTick(position, rotation, scale, tilting);
 		}
 	}
 

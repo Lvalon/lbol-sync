@@ -386,6 +386,20 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		}
 	}
 
+	public static bool ShowCardOrder
+	{
+		get
+		{
+			return Singleton<GameMaster>.Instance.TryGetGameSettings()?.ShowCardOrder ?? false;
+		}
+		set
+		{
+			GameSettingsSaveData gameSettingsSaveData = Singleton<GameMaster>.Instance.TryGetGameSettings();
+			gameSettingsSaveData.ShowCardOrder = value;
+			Singleton<GameMaster>.Instance.TriggerSettingsChanged(gameSettingsSaveData);
+		}
+	}
+
 	public static bool ShowReload
 	{
 		get
@@ -1504,7 +1518,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		if (enemyGroup.EnemyType == EnemyType.Boss)
 		{
 			AudioManager.WinBoss();
-			if (gameRun.IsAutoSeed && gameRun.JadeBox.Empty())
+			if (gameRun.IsAutoSeed && gameRun.JadeBoxes.Empty())
 			{
 				UnlockAchievement(enemyGroup.Id);
 				if (battleStats.TotalRounds <= 1)
@@ -1521,7 +1535,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		{
 			AudioManager.WinBattle();
 		}
-		if (gameRun.IsAutoSeed && gameRun.JadeBox.Empty())
+		if (gameRun.IsAutoSeed && gameRun.JadeBoxes.Empty())
 		{
 			if (gameRun.Player.Hp == 1)
 			{
@@ -1636,13 +1650,13 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 
 	private static async UniTask LoadSharedUiTo(IList<Type> ui)
 	{
-		await LoadShared<SettingPanel>(show: false);
+		await LoadShared<SettingPanel>();
 		await LoadShared<TooltipsLayer>(show: true);
 		await LoadShared<VnPanel>(show: true);
 		await LoadShared<SpellPanel>(show: true);
-		await LoadShared<CardDetailPanel>(show: false);
-		await LoadShared<GameResultPanel>(show: false);
-		UniTask LoadShared<T>(bool show) where T : UiPanelBase
+		await LoadShared<CardDetailPanel>();
+		await LoadShared<GameResultPanel>();
+		UniTask LoadShared<T>(bool show = false) where T : UiPanelBase
 		{
 			ui.Add(typeof(T));
 			return UiManager.LoadPanelAsync<T>(show);
@@ -1652,20 +1666,20 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 	private static async UniTask LoadMainMenuUiAsync()
 	{
 		UiManager.ClearActionHandler();
-		await Load<MainMenuPanel>(show: false);
-		await Load<EntryPanel>(show: false);
-		await Load<StartGamePanel>(show: false);
-		await Load<MuseumPanel>(show: false);
-		await Load<LicensesPanel>(show: false);
-		await Load<ProfilePanel>(show: false);
-		await Load<ChangeLogPanel>(show: false);
-		await Load<MusicRoomPanel>(show: false);
-		await Load<ComplexRulesPanel>(show: false);
-		await Load<HistoryPanel>(show: false);
-		await Load<CreditsPanel>(show: false);
+		await Load<MainMenuPanel>();
+		await Load<EntryPanel>();
+		await Load<StartGamePanel>();
+		await Load<MuseumPanel>();
+		await Load<LicensesPanel>();
+		await Load<ProfilePanel>();
+		await Load<ChangeLogPanel>();
+		await Load<MusicRoomPanel>();
+		await Load<ComplexRulesPanel>();
+		await Load<HistoryPanel>();
+		await Load<CreditsPanel>();
 		await LoadSharedUiTo(MainMenuUiList);
 		UiManager.PushActionHandler(new MainMenuInputActionHandler());
-		static UniTask Load<T>(bool show) where T : UiPanelBase
+		static UniTask Load<T>(bool show = false) where T : UiPanelBase
 		{
 			MainMenuUiList.Add(typeof(T));
 			return UiManager.LoadPanelAsync<T>("MainMenu", show);
@@ -1686,30 +1700,30 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		UiManager.ClearActionHandler();
 		await Load<UnitStatusHud>(show: true);
 		await Load<UltimateSkillPanel>(show: true);
-		await Load<RewardPanel>(show: false);
+		await Load<RewardPanel>();
 		await Load<SystemBoard>(show: true);
-		await Load<BattleManaPanel>(show: false);
-		await Load<PlayBoard>(show: false);
-		await Load<ExhibitInfoPanel>(show: false);
-		await Load<ShopPanel>(show: false);
-		await Load<GapOptionsPanel>(show: false);
-		await Load<BackgroundPanel>(show: false);
+		await Load<BattleManaPanel>();
+		await Load<PlayBoard>();
+		await Load<ExhibitInfoPanel>();
+		await Load<ShopPanel>();
+		await Load<GapOptionsPanel>();
+		await Load<BackgroundPanel>();
 		await Load<PopupHud>(show: true);
-		await Load<NazrinDetectPanel>(show: false);
-		await Load<BossExhibitPanel>(show: false);
+		await Load<NazrinDetectPanel>();
+		await Load<BossExhibitPanel>();
 		await Load<BattleNotifier>(show: true);
-		await Load<ShowCardsPanel>(show: false);
-		await Load<SelectCardPanel>(show: false);
-		await Load<SelectBaseManaPanel>(show: false);
+		await Load<ShowCardsPanel>();
+		await Load<SelectCardPanel>();
+		await Load<SelectBaseManaPanel>();
 		await Load<GameRunVisualPanel>(show: true);
-		await Load<MapPanel>(show: false);
-		await Load<SelectDebugPanel>(show: false);
-		await Load<BattleHintPanel>(show: false);
-		await Load<HintPanel>(show: false);
-		await Load<DebugBattleLogPanel>(show: false);
+		await Load<MapPanel>();
+		await Load<SelectDebugPanel>();
+		await Load<BattleHintPanel>();
+		await Load<HintPanel>();
+		await Load<DebugBattleLogPanel>();
 		await LoadSharedUiTo(GameRunUiList);
 		UiManager.PushActionHandler(new GameRunInputActionHandler());
-		static UniTask Load<T>(bool show) where T : UiPanelBase
+		static UniTask Load<T>(bool show = false) where T : UiPanelBase
 		{
 			GameRunUiList.Add(typeof(T));
 			return UiManager.LoadPanelAsync<T>("GameRun", show);
@@ -1780,7 +1794,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 
 	private static void SetTurboMode(bool turboMode)
 	{
-		Time.timeScale = (turboMode ? 1.6f : 1f);
+		Time.timeScale = (turboMode ? 2f : 1f);
 	}
 
 	public static void DebugGainExhibit(Exhibit exhibit)
@@ -2375,7 +2389,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		}
 		goto IL_039b;
 		IL_039b:
-		if (gameRun.JadeBox.NotEmpty() && gameRunRecord.ResultType != GameResultType.Failure)
+		if (gameRun.JadeBoxes.NotEmpty() && gameRunRecord.ResultType != GameResultType.Failure)
 		{
 			UnlockAchievement(AchievementKey.JadeBox);
 		}
@@ -2592,7 +2606,8 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 	{
 		if (id.EndsWith('+'))
 		{
-			id = id[..^1];
+			string text = id;
+			id = text.Substring(0, text.Length - 1);
 		}
 		CardConfig cardConfig = CardConfig.FromId(id);
 		if (cardConfig == null)

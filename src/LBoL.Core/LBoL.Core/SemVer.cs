@@ -36,32 +36,35 @@ public sealed class SemVer : IEquatable<SemVer>
 			return false;
 		}
 		ReadOnlySpan<char> readOnlySpan2 = readOnlySpan;
-		if (!int.TryParse(readOnlySpan2[..num], NumberStyles.None, null, out var result))
+		if (!int.TryParse(readOnlySpan2.Slice(0, num), NumberStyles.None, null, out var result))
 		{
 			return false;
 		}
 		readOnlySpan2 = readOnlySpan;
-		readOnlySpan = readOnlySpan2[(num + 1)..];
-		int num2 = readOnlySpan.IndexOf('.');
-		if (num2 < 0)
+		int num2 = num + 1;
+		readOnlySpan = readOnlySpan2.Slice(num2, readOnlySpan2.Length - num2);
+		int num3 = readOnlySpan.IndexOf('.');
+		if (num3 < 0)
 		{
 			return false;
 		}
 		readOnlySpan2 = readOnlySpan;
-		if (!int.TryParse(readOnlySpan2[..num2], NumberStyles.None, null, out var result2))
+		if (!int.TryParse(readOnlySpan2.Slice(0, num3), NumberStyles.None, null, out var result2))
 		{
 			return false;
 		}
 		readOnlySpan2 = readOnlySpan;
-		readOnlySpan = readOnlySpan2[(num2 + 1)..];
+		num2 = num3 + 1;
+		readOnlySpan = readOnlySpan2.Slice(num2, readOnlySpan2.Length - num2);
 		ReadOnlySpan<char> readOnlySpan3 = null;
-		int num3 = readOnlySpan.IndexOf('-');
-		if (num3 >= 0)
+		int num4 = readOnlySpan.IndexOf('-');
+		if (num4 >= 0)
 		{
 			readOnlySpan2 = readOnlySpan;
-			readOnlySpan3 = readOnlySpan2[(num3 + 1)..];
+			num2 = num4 + 1;
+			readOnlySpan3 = readOnlySpan2.Slice(num2, readOnlySpan2.Length - num2);
 			readOnlySpan2 = readOnlySpan;
-			readOnlySpan = readOnlySpan2[..num3];
+			readOnlySpan = readOnlySpan2.Slice(0, num4);
 		}
 		if (!int.TryParse(readOnlySpan, NumberStyles.None, null, out var result3))
 		{

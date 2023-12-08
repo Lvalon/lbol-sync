@@ -9,7 +9,7 @@ using LBoL.Core.Cards;
 using LBoL.Core.Randoms;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
-using LBoL.EntityLib.Cards.Other.Enemy;
+using LBoL.EntityLib.Cards.Enemy;
 using UnityEngine;
 
 namespace LBoL.EntityLib.StatusEffects.Enemy.SeijaItems;
@@ -37,11 +37,11 @@ public sealed class MadokaBowSe : StatusEffect
 		{
 			if (Level > 3)
 			{
-				Debug.LogError("Too high level for MadokaBow.");
+				Debug.LogWarning("Too high level for MadokaBow.");
 			}
 			List<Card> cards = (from type in _pool.SampleManyOrAll(Level, GameRun.EnemyBattleRng)
 				select Library.CreateCard(type.Elem)).ToList();
-			yield return new AddCardsToDrawZoneAction(cards, DrawZoneTarget.Random);
+			yield return new AddCardsToDrawZoneAction(cards, DrawZoneTarget.Random, AddCardsType.OneByOne);
 		}
 	}
 }

@@ -4,13 +4,14 @@ namespace LBoL.Core.Battle.BattleActions;
 
 public sealed class RemoveStatusEffectAction : SimpleEventBattleAction<StatusEffectEventArgs>
 {
-	public RemoveStatusEffectAction(StatusEffect effect, bool forced = true)
+	public RemoveStatusEffectAction(StatusEffect effect, bool forced = true, float occupationTime = 0.1f)
 	{
 		Args = new StatusEffectEventArgs
 		{
 			Effect = effect,
 			Unit = effect.Owner,
-			CanCancel = !forced
+			CanCancel = !forced,
+			OccupationTime = occupationTime
 		};
 		if (Args.Unit == null)
 		{

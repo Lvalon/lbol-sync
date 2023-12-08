@@ -67,7 +67,7 @@ public sealed class Cold : StatusEffect
 	{
 		int times = Times + 1;
 		Times = times;
-		if (GameRun.IsAutoSeed && GameRun.JadeBox.Empty() && Times >= 9)
+		if (GameRun.IsAutoSeed && GameRun.JadeBoxes.Empty() && Times >= 9)
 		{
 			GameRun.AchievementHandler.UnlockAchievement(AchievementKey.Cold);
 		}

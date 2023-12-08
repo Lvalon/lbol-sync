@@ -43,7 +43,7 @@ MarisaB:
 MarisaR:
   Description: |-
     Adds {BaseMana} to the mana base. Cards unique to |Marisa| are added to the card pool.
-    Whenever {Mana} is spent to play an attack, {PlayerName} gains {Value1} |Charge|.
+    After {Mana} is spent to play an attack, {PlayerName} gains {Value1} |Charge|.
   Name: Mini-Hakkero
   FlavorText: Printed on it are the Primordial Bagua.
 SakuyaW:
@@ -99,7 +99,7 @@ DatiangouMaifan:
 Bingzhilin:
   Description: |-
     Adds {BaseMana} to the mana base.
-    Whenever an ability card is played, {Value1:plural one='% random card' other='% random cards'} in the hand |temporarily cost{Value1:plural one='s' other=''}| {Mana} less.
+    After an ability card is played, {Value1:plural one='% random card' other='% random cards'} in the hand |temporarily cost{Value1:plural one='s' other=''}| {Mana} less.
   Name: Ice Scale
   FlavorText: It doesn't melt even when you hold it over a fire.
 ShijieSuipian:
@@ -119,7 +119,7 @@ Laiwating:
 QinaKapian:
   Description: |-
     Adds {BaseMana} to the mana base.
-    Whenever {PlayerName} activates her |Spell Card|, lose {Value1} life and draw {Value2} cards.
+    After {PlayerName} activates her |Spell Card|, lose {Value1} life and draw {Value2} cards.
   Name: Zener Cards
   FlavorText: "\"Guessing the patterns on these cards can help develop psychic powers.\"\
     \nSo it is rumored in the outside world."
@@ -183,7 +183,7 @@ HuiyeBaoxiang:
     When acquired, gain {Value1} random |Exhibits|.
     Then, add an |Eviction Order| to the library.
   Name: Kaguya's Treasure Box
-  FlavorText: When you open this treasure chest, there are three brocades inside.
+  FlavorText: After you open this treasure chest, three brocades await inside.
 YizangnuoWuzhi:
   Description: |-
     At the start of {PlayerName}'s turn, gain 1 random mana.
@@ -192,12 +192,13 @@ YizangnuoWuzhi:
   FlavorText: A mysterious raw material, originating from the Rainbow Dragon Cave,
     that can be used to create various divine weapons.
 LouguanJian:
-  Description: 'After {PlayerName} deals attack damage, apply {Value1} |Lock On| to
-    the target(s).'
+  Description: 'At the start of {PlayerName}''s first turn each combat, gain {Mana}.
+
+    After {PlayerName} deals attack damage, apply {Value1} |Lock On| to the target(s).'
   Name: Roukanken
   FlavorText: '"Chopped!"'
 He3:
-  Description: Whenever {Value1} or more mana is spent to play a card, gain {Mana}.
+  Description: After {Value1} or more mana is spent to play a card, gain {Mana}.
   Name: Helium-3
   FlavorText: The local specialties of The Moonscape.
 Baota:
@@ -266,7 +267,7 @@ JimuWanju:
   Name: Block Toys
   FlavorText: Toys that develop children's hobbies and interests. It looks so familiar.
 Zuoshan:
-  Description: When the first card is played each combat, add a |copy| of that card
+  Description: After the first card is played each combat, add a |copy| of that card
     to the hand. It |temporarily costs| {Mana} and has |Exile|.
   Name: Left-Fan
   FlavorText: Who did you steal it from; Yakumo or Yuyuko?
@@ -285,8 +286,8 @@ ShoushiYubi:
   Name: Moriya Purification Rod
   FlavorText: Much more powerful than the Hakurei Purification Rod!
 ShanliangDengpao:
-  Description: "Unlocks the ability to |Think| at Gaps to add a random Rare card to\
-    \ the library."
+  Description: "Unlocks the ability to |Think| at Gaps to choose 1 of {Value1} random\
+    \ rare cards to add to the library."
   Name: Shiny Bulb
   FlavorText: Eureka!
 ZhanshuDaoliqi:
@@ -426,10 +427,11 @@ SongjingMuyu:
   Name: Wooden Fish
   FlavorText: Use this to chant at the enemy, dealing magic damage.
 Saiqianxiang:
-  Description: "Unlocks the ability to |Fundraise| at Gaps, granting {Value1} <sprite=\"\
-    Point\" name=\"Gold\">."
+  Description: "When acquired, gain {Value2} <sprite=\"Point\" name=\"Gold\">.\nUnlocks\
+    \ the ability to |Fundraise| at Gaps, granting {Value1} <sprite=\"Point\" name=\"\
+    Gold\">."
   Name: Donation Box
-  FlavorText: It's empty inside.
+  FlavorText: It's the entirety of Reimu's belongings inside.
 Shanbibu:
   Description: 'At the start of {PlayerName}''s second turn each combat, gain {Value1}
     |Graze|.'
@@ -555,7 +557,8 @@ DiannaoPeijian:
     \ be added in tea to help Onee-sama relax."
 HuangyouJiqiren:
   Name: Butter Robot
-  Description: '|Drinking tea| at a Gap also grants a card reward.'
+  Description: 'After |drinking tea| at a Gap, choose 1 of {Value1} cards to add to
+    the library.'
   FlavorText: |-
     A robot questioning the reason behind its creation.
     "What is my purpose?"
@@ -608,7 +611,7 @@ Gongjuxiang:
   Name: Toolbox
   FlavorText: Very effective for maintaining Tengu equipment.
 FaliJingdian:
-  Description: Whenever the |Spell Card| is activated, gain {Mana}.
+  Description: After the |Spell Card| is activated, gain {Mana}.
   Name: Sutra of Dharmatic Power
   FlavorText: '"The sutra scrolls that have been enlightened by Byakuren Hijiri are
     very rare."'
@@ -688,7 +691,7 @@ Headphone:
 WaijieYanjing:
   Description: <sprite="Point" name="Gold"> rewards from combat give {Value1}% more
     <sprite="Point" name="Gold">.
-  Name: Hi-Tech Glasses from Outside World
+  Name: Hi-Tech Glasses From the Outside World
   FlavorText: Glasses that allow the user to see the objects of fantasy. They've entered
     Gensokyo due to their poor popularity.
 WaijieYouxiji:
@@ -818,8 +821,8 @@ PingzhuangLinghun:
   Name: Bottled Soul
   FlavorText: "\"I hope you won't meet a devastating end.\""
 TaiguGouyu:
-  Description: "Adds {BaseMana} to the mana base.\nWhenever {Value1} or more mana\
-    \ is spent to play a card, gain {Mana} at the start of {PlayerName}'s next turn."
+  Description: "Adds {BaseMana} to the mana base.\nAfter {Value1} or more mana is\
+    \ spent to play a card, gain {Mana} at the start of {PlayerName}'s next turn."
   Name: Ancient Magatama
   FlavorText: "The more hooks you have, the higher the maximum life value.\nOops,\
     \ wrong game."
@@ -830,11 +833,12 @@ PingfanDao:
   Name: Just-a-Knife
   FlavorText: Just another knife found in Gensokyo, nothing special.
 IdolTshirt:
-  Description: At the start of combat, {PlayerName} gains {Value1} maximum life, then
-    gains {Value2} |Lock-On|.
+  Description: At the start of combat, {PlayerName} gains {Counter} maximum life,
+    then gains {Counter} |Lock-On|.
   Name: Idol T-Shirt
   FlavorText: Wearing this, you receive sideways glances from people around you, making
     you more shameless.
+  ExtraDescription: Idol T-Shirt (Large)
 Qingshu:
   FlavorText: '"I know our time is limited, but I still want to spend every second
     of it with you."'
@@ -849,7 +853,9 @@ MaorongWanju:
   FlavorText: '"Nobody can resist the urge to touch it."'
 YichuiPiao:
   Name: Ibuki Gourd
-  Description: During {PlayerName}'s turn, if the hand is empty, draw a card.
+  Description: "During {PlayerName}'s turn, if the hand is empty, draw a card.\nAt\
+    \ the start of {PlayerName}'s first turn each combat, add {Value1} |Tipsy{Value1:plural\
+    \ one='' other='s'}| to the hand."
   FlavorText: Contains an infinite amount of sake.
 JuanzengZhengming:
   Description: "{PlayerName}'s maximum amount of Spell Card charges is increased by\

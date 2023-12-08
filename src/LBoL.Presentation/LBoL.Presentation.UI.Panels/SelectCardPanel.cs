@@ -83,8 +83,6 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 
 	private readonly float[] _xDistance = new float[5] { 800f, 800f, 800f, 750f, 700f };
 
-	private const float FlipBackTimeRatio = 0.6f;
-
 	private const float StartDelay = 0.1f;
 
 	private const float FlyInTime = 0.45f;
@@ -96,6 +94,8 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 	private const float CreateInterval = 0.05f;
 
 	private const float FlipInterval = 0.05f;
+
+	private const float Scale = 1.1f;
 
 	public override PanelLayer Layer => PanelLayer.Top;
 
@@ -251,6 +251,76 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 		yield return new WaitWhile(() => IsVisible);
 	}
 
+	public IEnumerator ShowMiniSelect(SelectCardPayload payload)
+	{
+		selectCardLayout.transform.DestroyChildren();
+		miniSelectCardRoot.gameObject.SetActive(value: true);
+		normalSelectCardRoot.gameObject.SetActive(value: false);
+		titleRoot.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -300f);
+		miniSkipButton.gameObject.SetActive(payload.CanSkip);
+		SetTitle(payload.Name);
+		List<Card> cards = payload.Cards.ToList();
+		int total = cards.Count;
+		if (total > 5)
+		{
+			total = 5;
+			cards = cards.Take(total).ToList();
+			Debug.LogError("Too many cards in reward.");
+		}
+		bool slidePlayed = false;
+		DOTween.Sequence().Insert(0f, miniCg.DOFade(1f, 0.2f).From(0f)).SetLink(miniSelectCardRoot.gameObject)
+			.OnComplete(() =>
+			{
+				foreach (var item2 in cards.WithIndices())
+				{
+					int i = item2.index;
+					Card item = item2.elem;
+					CardWidget widget = UnityEngine.Object.Instantiate(cardTemplate, selectCardLayout.transform);
+					widget.Card = item;
+					widget.name = "Card:" + item.Name;
+					Transform transform = widget.transform;
+					transform.localPosition = new Vector3(-2300f, 0f, 0f);
+					transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+					transform.localScale = new Vector3(1.1f, 1.1f, 1f);
+					DOTween.Sequence().AppendInterval(0.1f + (float)i * 0.05f).AppendCallback(() =>
+					{
+						if (!slidePlayed)
+						{
+							AudioManager.PlayUi("CardSlide");
+							slidePlayed = true;
+						}
+					})
+						.Append(transform.DOLocalMoveX(_xDistance[total - 1] * ((float)i - (float)(total - 1) / 2f), 0.45f).SetEase(Ease.OutCubic))
+						.AppendInterval(0.1f + (float)i * 0.05f)
+						.AppendCallback(() =>
+						{
+							AudioManager.PlayUi("CardFlip_" + (5 - total + i + 1));
+						})
+						.Append(transform.DOLocalRotate(Vector3.zero, 0.35f).SetEase(Ease.OutQuad))
+						.SetAutoKill(autoKillOnCompletion: true)
+						.SetUpdate(isIndependentUpdate: true)
+						.OnComplete(() =>
+						{
+							widget.gameObject.AddComponent<ShowingCard>().SetScale(1.1f, 1.2f);
+							widget.gameObject.AddComponent<Button>().onClick.AddListener(() =>
+							{
+								SelectedCards = new List<Card> { widget.Card };
+								if (payload.IsAddCardToDeck)
+								{
+									_bufferedCardWidget = widget;
+								}
+								Hide();
+							});
+						});
+				}
+			});
+		yield return ShowAsync(payload);
+		miniCg.DOFade(0f, 0.2f).From(1f).OnComplete(() =>
+		{
+			miniSelectCardRoot.gameObject.SetActive(value: false);
+		});
+	}
+
 	private IEnumerator ViewSelectHand(SelectHandInteraction interaction)
 	{
 		miniSelectCardRoot.gameObject.SetActive(value: false);
@@ -327,9 +397,11 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 						Card item3 = item4.elem;
 						CardWidget widget2 = UnityEngine.Object.Instantiate(cardTemplate, selectCardLayout.transform);
 						widget2.Card = item3;
-						widget2.SetCardBack(active: true);
+						widget2.name = "Card:" + item3.Name;
 						Transform transform2 = widget2.transform;
 						transform2.localPosition = new Vector3(-2300f, 0f, 0f);
+						transform2.localRotation = Quaternion.Euler(0f, 180f, 0f);
+						transform2.localScale = new Vector3(1.1f, 1.1f, 1f);
 						DOTween.Sequence().AppendInterval(0.1f + (float)i * 0.05f).AppendCallback(() =>
 						{
 							if (!slidePlayed)
@@ -344,17 +416,12 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 							{
 								AudioManager.PlayUi("CardFlip_" + (5 - total + i + 1));
 							})
-							.Append(transform2.DOLocalRotate(new Vector3(0f, 90f, 0f), 0.21000001f).SetEase(Ease.OutSine))
-							.AppendCallback(() =>
-							{
-								widget2.SetCardBack(active: false);
-							})
-							.Append(transform2.DOLocalRotate(Vector3.zero, 0.13999999f).SetEase(Ease.OutQuad))
+							.Append(transform2.DOLocalRotate(Vector3.zero, 0.35f).SetEase(Ease.OutQuad))
 							.SetAutoKill(autoKillOnCompletion: true)
 							.SetUpdate(isIndependentUpdate: true)
 							.OnComplete(() =>
 							{
-								widget2.gameObject.AddComponent<ShowingCard>().SetScale(1f, 1.2f);
+								widget2.gameObject.AddComponent<ShowingCard>().SetScale(1.1f, 1.2f);
 								widget2.gameObject.AddComponent<Button>().onClick.AddListener(() =>
 								{
 									interaction.SelectedCard = widget2.Card;
@@ -431,6 +498,12 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 		{
 			titleRoot.gameObject.SetActive(value: false);
 		}
+	}
+
+	private void SetTitle(string titleText)
+	{
+		titleTmp.text = titleText;
+		titleRoot.gameObject.SetActive(value: true);
 	}
 
 	public CardWidget ExtractBufferedCard()

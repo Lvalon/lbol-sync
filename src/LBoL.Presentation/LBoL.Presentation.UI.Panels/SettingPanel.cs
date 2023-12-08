@@ -126,6 +126,12 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	private SwitchWidget showShortcutSwitch;
 
 	[SerializeField]
+	private GameObject showCardOrderParent;
+
+	[SerializeField]
+	private SwitchWidget showCardOrderSwitch;
+
+	[SerializeField]
 	private GameObject showReloadParent;
 
 	[SerializeField]
@@ -242,6 +248,8 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		showXCostWarningSwitch.AddListener(UI_ShowXCostEmptyUseWarning);
 		showShortcutSwitch.SetValueWithoutNotifier(GameMaster.ShowShortcut);
 		showShortcutSwitch.AddListener(UI_ShowShortcut);
+		showCardOrderSwitch.SetValueWithoutNotifier(GameMaster.ShowCardOrder);
+		showCardOrderSwitch.AddListener(UI_ShowCardOrder);
 		showReloadSwitch.SetValueWithoutNotifier(GameMaster.ShowReload);
 		showReloadSwitch.AddListener(UI_ShowReload);
 		shakeSwitch.SetValueWithoutNotifier(GameMaster.Shake);
@@ -530,6 +538,11 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		}
 	}
 
+	public void UI_ShowCardOrder(bool isOn)
+	{
+		GameMaster.ShowCardOrder = isOn;
+	}
+
 	public void UI_ShowReload(bool isOn)
 	{
 		GameMaster.ShowReload = isOn;
@@ -653,7 +666,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 			canvasGroup.alpha = ((i == 0) ? 1 : 0);
 		}
 		actionMappingRowTemplate.gameObject.SetActive(value: false);
-		SimpleTooltipSource.CreateWithGeneralKey(turboModeParent, "Setting.TurboMode", "Setting.TurboModeDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
+		SimpleTooltipSource.CreateWithGeneralKeyAndArgs(turboModeParent, "Setting.TurboMode", "Setting.TurboModeDescription", GlobalConfig.TurboModeTimeScaleString).WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(keywordParent, "Setting.Keyword", "Setting.KeywordDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(showIllustratorParent, "Setting.Illustrator", "Setting.IllustratorDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(tooltipSizeParent, "Setting.TooltipSize", "Setting.TooltipSizeDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
@@ -661,6 +674,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		SimpleTooltipSource.CreateWithGeneralKey(singleEnemyAutoSelectParent, "Setting.SingleEnemyAutoSelect", "Setting.SingleEnemyAutoSelectDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(showXCostWarningParent, "Setting.XCostWarning", "Setting.XCostWarningDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(showShortcutParent, "Setting.ShowShortcut", "Setting.ShowShortcutDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
+		SimpleTooltipSource.CreateWithGeneralKey(showCardOrderParent, "Setting.ShowCardOrder", "Setting.ShowCardOrderDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(showReloadParent, "Setting.ShowReload", "Setting.ShowReloadDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(shakeParent, "Setting.Shake", "Setting.ShakeDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		_canvasGroup = GetComponent<CanvasGroup>();

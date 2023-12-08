@@ -79,12 +79,12 @@ title: Main
     <<lEnemyName Miyoi>>
     "Uwah! Please take this and keep it a secret." #line:0b0300d
     <<optionExhibit 1 {$randomExhibit}>>
-    -> [Accept] Get Exhibit |{getExhibitName($randomExhibit)}|. #line:0b3a02b
+    -> [Accept] Gain Exhibit: |{getExhibitName($randomExhibit)}|. #line:0b3a02b
         <<gainExhibit {$randomExhibit}>>
         <<lPlayerName>>
         "Now that's how you do business. See you next time~" #line:0bd13e0
     -> [Refuse] Nothing happens. #line:0d8166c
         <<lPlayerName>>
-        "No need, I'm not falling for your tricks anymore." #line:01b5a50
+        "No thanks, I'm not falling for your tricks anymore." #line:01b5a50
 -> [Invalid] All eligible Exhibits have been acquired. <<if $isSentinel>> #line:0ea1dc5
 ===

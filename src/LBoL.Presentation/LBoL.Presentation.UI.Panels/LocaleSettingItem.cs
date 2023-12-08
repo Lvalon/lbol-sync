@@ -51,6 +51,11 @@ public sealed class LocaleSettingItem
 		{
 			Name = "日本語",
 			Locale = Locale.Ja
+		},
+		new LocaleSettingItem
+		{
+			Name = "Português",
+			Locale = Locale.Pt
 		}
 	};
 

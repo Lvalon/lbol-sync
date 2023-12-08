@@ -62,6 +62,10 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 
 	private bool _showManaHand;
 
+	private bool _shouldChangeImageWhenUpgrade;
+
+	private bool _changedImageWhenUpgrade;
+
 	private GameObject _edgeAfford;
 
 	private GameObject _edgeTriggered;
@@ -161,6 +165,9 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 
 	[SerializeField]
 	private Image exhibit;
+
+	[SerializeField]
+	private TextMeshProUGUI deckIndex;
 
 	[Header("资源引用")]
 	[SerializeField]
@@ -535,6 +542,7 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		{
 			LazySetCard();
 		}
+		deckIndex.gameObject.SetActive(value: false);
 	}
 
 	private void LateUpdate()
@@ -637,6 +645,11 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 			cardTypeIcon.gameObject.SetActive(typeSprite != null);
 			baseLoyaltyObj.SetActive(_card.CardType == CardType.Friend);
 			MarginAsFriend = _card.CardType == CardType.Friend && !NotReveal;
+			_shouldChangeImageWhenUpgrade = !_card.Config.UpgradeImageId.IsNullOrEmpty();
+			if (_shouldChangeImageWhenUpgrade)
+			{
+				_changedImageWhenUpgrade = _card.IsUpgraded;
+			}
 		}
 	}
 
@@ -668,10 +681,14 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 			illustrator.text = ((!_card.Config.Illustrator.IsNullOrEmpty()) ? _card.Config.Illustrator : "");
 			unfinished.gameObject.SetActive(_card.Config.Unfinished);
 		}
-		string text2 = _card.Id;
-		if (_card.UpgradeReplaceImage && _card.IsUpgraded)
+		string text2;
+		if (_card.Config.UpgradeImageId.IsNullOrEmpty() || !_card.IsUpgraded)
 		{
-			text2 += "Upgrade";
+			text2 = (_card.Config.ImageId.IsNullOrEmpty() ? _card.Id : _card.Config.ImageId);
+		}
+		else
+		{
+			text2 = _card.Config.UpgradeImageId;
 		}
 		Texture texture = ResourcesHelper.TryGetCardImage(text2 + text);
 		cardImage.texture = (texture ? texture : defaultCardImage);
@@ -751,9 +768,10 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 			nameText.text = "Museum.UnRevealCard".Localize();
 		}
 		SetBgTexture(_card);
-		if (_card.UpgradeReplaceImage)
+		if (_shouldChangeImageWhenUpgrade && _card.IsUpgraded && !_changedImageWhenUpgrade)
 		{
 			RefreshCardImage();
+			_changedImageWhenUpgrade = true;
 		}
 		MarginAsFriend = _card.CardType == CardType.Friend && !NotReveal;
 		descriptionText.ForceMeshUpdate();
@@ -853,11 +871,6 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		_edgeEndNotify.GetComponentInChildren<ParticleSystem>().Play();
 	}
 
-	public void SetCardBack(bool active)
-	{
-		cardBack.gameObject.SetActive(active);
-	}
-
 	public void Exile()
 	{
 		AudioManager.PlayUi("CardExile");
@@ -891,5 +904,25 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 			TooltipsLayer.Hide(TooltipId);
 			TooltipId = 0;
 		}
+	}
+
+	public void ShowDeckIndex(int index, bool top, bool bottom)
+	{
+		string text = index.ToString();
+		if (top)
+		{
+			text = ((!bottom) ? (text + "Game.TopSuffix".Localize()) : (text + "Game.TopBottomSuffix".Localize()));
+		}
+		else if (bottom)
+		{
+			text += "Game.BottomSuffix".Localize();
+		}
+		deckIndex.text = text;
+		deckIndex.gameObject.SetActive(value: true);
+	}
+
+	public void HideDeckIndex()
+	{
+		deckIndex.gameObject.SetActive(value: false);
 	}
 }

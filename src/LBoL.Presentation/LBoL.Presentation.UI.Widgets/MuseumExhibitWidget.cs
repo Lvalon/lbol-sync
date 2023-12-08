@@ -54,6 +54,11 @@ public class MuseumExhibitWidget : MonoBehaviour
 		}
 	}
 
+	public void OpenTooltip()
+	{
+		exhibitWidget.GetComponent<TooltipSource>().enabled = true;
+	}
+
 	private void Awake()
 	{
 		exhibitWidget.ShowCounter = false;

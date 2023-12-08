@@ -980,7 +980,7 @@ ShuimuBlock:
 KokoroDance:
   Description: Chaque fois qu'un ennemi subit un malus, infligez-lui {Value1} dégât{Value1:plural
     one='' other='s'}.
-  Name: Nô des Ténèbres
+  Name: Danse des Masques Vides
 ChengDefense:
   Description: "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.\nLorsque\
     \ {PlayerName} débute son prochain tour, gagnez {Block} |Bouclier{Block:plural\
@@ -1197,8 +1197,7 @@ PerfectServant:
     \ name=\"W\"> dépensé| : Lorsque {PlayerName} débute son prochain tour, chaque\
     \ carte dans la main |coûte temporairement| 1 mana aléatoire de moins.\n|Pour\
     \ chaque <sprite=\"ManaSprite\" name=\"U\"> dépensé| : Lorsque {PlayerName} débute\
-    \ son prochain tour, piochez 1 carte de plus pendant l'étape de pioche et gagnez\
-    \ {Mana}."
+    \ son prochain tour, piochez 1 carte en plus et gagnez {Mana}."
 BackToFuture:
   Name: Retour vers le Futur
   Description: "Échangez les piles de pioche et de défausse.\nPiochez {Value1:plural\
@@ -1809,12 +1808,12 @@ Bribery:
     \ ? L'observation des humains est fascinante~\""
 Nightmare:
   Description: "Lorsqu'il y a un total de {Value1} {SelfName}{Value1:plural one=''\
-    \ other='|c:s|'} dans la main, la pioche et la pile de défausse réunies, {PlayerName}\
-    \ perd la partie.\nIl y a actuellement un total de {NightmareCount}."
+    \ other='|e:s|'} dans la main, la pioche et la pile de défausse réunies, |exilez|-les.\
+    \ Puis, {PlayerName} perd la partie.\nIl y a actuellement un total de {NightmareCount}."
   Name: Cauchemar
   NonbattleDescription: Lorsqu'il y a un total de {Value1} {SelfName}{Value1:plural
-    one='' other='|c:s|'} dans la main, la pioche et la pile de défausse réunies,
-    {PlayerName} perd la partie.
+    one='' other='|e:s|'} dans la main, la pioche et la pile de défausse réunies,
+    |exilez|-les. Puis, {PlayerName} perd la partie.
   FlavorText: Je me suis réveillé et je ne me souvenais plus des détails.
 BefuddledLife:
   Name: Embrouille
@@ -2616,9 +2615,9 @@ ColdChain:
     one='Elle gagne' other='Elles gagnent'} |Retenue|.
 FreezeRiver:
   Name: Glace Flottante
-  Description: Ajoutez la carte du bas de la pioche à votre main et elle |coûte temporairement|
-    {Mana}.
-  UpgradedDescription: Ajoutez la carte du bas de la pioche à votre main et |changez
+  Description: Placez la carte du bas de la pioche dans votre main et elle |coûte
+    temporairement| {Mana}.
+  UpgradedDescription: Placez la carte du bas de la pioche dans votre main et |changez
     son coût| en {Mana}.
 FairyAllOut:
   Description: "Infligez {Damage} dégât{Damage:plural one='' other='s'} à tous les\
@@ -2685,11 +2684,6 @@ CirnoFire:
 DoubleMana:
   Name: Réveil de la Fée
   Description: "Doublez votre mana actuel.\n|Découvert| {Value1}."
-OtherSkill:
-  Description: "Piochez {Value1} carte{Value1:plural one='' other='s'}.\nGagnez {GainMana}.\n\
-    Chaque fois que vous jouez une carte d'un autre personnage que {PlayerName}, {SelfName}\
-    \ fournit <sprite=\"ManaSprite\" name=\"C\"> en plus."
-  Name: Imposteur
 YonglinUpgrade:
   Description: "Gagnez {Value2} point{Value2:plural one='' other='s'} de vie.\nLorsque\
     \ {PlayerName} débute son tour, |améliorez| {Value1} carte{Value1:plural one='\
@@ -2710,11 +2704,6 @@ MoonTipsDefense:
 MoonTipsHeal:
   Name: Astuces Santé
   Description: Gagnez {Value1} point{Value1:plural one='' other='s'} de vie.
-OtherBlock:
-  Name: Semer la Zizanie
-  Description: "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.\nPiochez\
-    \ {Value1} carte{Value1:plural one='' other='s'} en donnant la priorité aux cartes\
-    \ d'autres personnages que {PlayerName}."
 DayaojingFriend:
   Description: "{FriendP}Infligez {Damage} dégât{Damage:plural one='' other='s'} d'attaque\
     \ à un ennemi aléatoire."
@@ -2806,11 +2795,11 @@ ClownpieceFriend:
 Lunatic:
   Name: Folie
   Description: "Lorsque {PlayerName} finit son tour, s'il y a au moins {Value1} {SelfName}{Value1:plural\
-    \ one='' other='|c:s|'} dans la main, pioche et défausse réunies, |exilez|-les,\
+    \ one='' other='|e:s|'} dans la main, pioche et défausse réunies, |exilez|-les,\
     \ et {PlayerName} perd {Value2} point{Value2:plural one='' other='s'} de vie.\n\
     {LunaticCount} actuellement."
   NonbattleDescription: Lorsque {PlayerName} finit son tour, s'il y a au moins {Value1}
-    {SelfName}{Value1:plural one='' other='|c:s|'} dans la main, pioche et défausse
+    {SelfName}{Value1:plural one='' other='|e:s|'} dans la main, pioche et défausse
     réunies, |exilez|-les, et {PlayerName} perd {Value2} point{Value2:plural one=''
     other='s'} de vie.
 LeidiFriend:
@@ -3226,9 +3215,12 @@ QiangweiDiyu:
   Name: Rose de l'Enfer
   Description: Gagnez {Value1} |Amour{Value1:plural one='' other='s'}|.
 TianziRock:
-  Description: "Chaque fois que {PlayerName} reçoit des dégâts d'attaque non bloqués,\
-    \ réduisez-les de {Value1}.\nCet effet ne se cumule pas."
+  Description: "Chaque fois que {PlayerName} reçoit des dégâts d'attaque, réduisez-les\
+    \ de {Value1}.\nCet effet ne se cumule pas.\nSupprimez les |Verrouillés| sur {PlayerName}."
   Name: Mur de Bhaavaagra
+  UpgradedDescription: "Chaque fois que {PlayerName} reçoit des dégâts d'attaque,\
+    \ réduisez-les de {Value1}.\nCet effet ne se cumule pas.\n{PlayerName} ne peut\
+    \ pas subir de |Verrouillé|."
 ReimuHuashan:
   Name: Recevoir des Conseils
   ExtraDescription1: "|d:Exilez une carte Pouvoir en main.\nGagnez {Value1} point{Value1:plural\
@@ -3315,3 +3307,22 @@ JinziSuperExtraTurn:
   DetailText: "Le tour supplémentaire de {SelfName} a lieu avant tout autre tour supplémentaire.\n\
     Après avoir joué {SelfName}, vous pouvez survoler les icônes d'état que {PlayerName}\
     \ possède pour vérifier les détails du tour en cours."
+DebugExileDrawDiscard:
+  Name: Efface la Pile de Cartes
+  Description: 'Carte de test : Détruit toutes les piles de cartes tirées/rejetées.'
+DebugAddRandomCardsSlow:
+  Name: Ajouter des cartes aléatoires (lentement)
+  Description: "Carte de test : ajoutez lentement {Value1} carte{Value1:plural one='\
+    \ aléatoire' other='s aléatoires'} à la pile de pioche/défausse."
+DebugAddDeckCards:
+  Name: Ajouter des cartes au deck
+  Description: "Carte de test : ajoutez {Value1} carte{Value1:plural one=' aléatoire'\
+    \ other='s aléatoires'} à votre deck."
+DebugAddHandCards:
+  Name: Défaussez toute votre main et ajoutez des cartes
+  Description: "Carte de test : détruisez toutes les cartes de votre main. Prenez\
+    \ ensuite une {Value1} carte{Value1:plural one='' other='s'} au hasard."
+DebugAddRandomCards:
+  Name: Ajouter des Cartes Aléatoires
+  Description: "Carte de test : ajoutez {Value1} carte{Value1:plural one=' aléatoire'\
+    \ other='s aléatoires'} à la pile de pioche/défausse."

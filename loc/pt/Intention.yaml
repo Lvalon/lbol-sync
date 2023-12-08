@@ -42,7 +42,7 @@ ExplodeAllyIntention:
   Description: '{OwnerName} pretende |detonar| o inimigo com menos vida.'
 CountDownIntention:
   Name: Contagem Regressiva
-  Description: "{OwnerName} pretende liberar seu |Spell Card| após {Counter} turno{Counter:plural\
+  Description: "{OwnerName} pretende liberar seu |SpellCard| após {Counter} turno{Counter:plural\
     \ one='' other='s'}."
 ChargeIntention:
   Name: Carga
@@ -54,17 +54,17 @@ RepairIntention:
   Name: Reparar
   Description: '{OwnerName} pretende |reparar| seus aliados, restaurando suas vidas.'
 SpellCardIntention:
-  Name: Spell Card
-  Description: '{OwnerName} pretende liberar seu |Spell Card|.'
-  MultiDamageDescription: '{OwnerName} pretende liberar seu |Spell Card|.
+  Name: SpellCard
+  Description: '{OwnerName} pretende liberar seu |SpellCard|.'
+  MultiDamageDescription: '{OwnerName} pretende liberar seu |SpellCard|.
 
-    causará {Damage} de dano {Times} vezes.'
-  AccurateMultiDamageDescription: "{OwnerName} pretende liberar seu |Spell Card|.\n\
-    causará {Damage} de dano {Times} vezes e não pode ser |Desviado|."
-  DamageDescription: '{OwnerName} pretende liberar seu |Spell Card|.
+    Causará {Damage} de dano {Times} vezes.'
+  AccurateMultiDamageDescription: "{OwnerName} pretende liberar seu |SpellCard|.\n\
+    Causará {Damage} de dano {Times} vezes e não pode ser |Desviado|."
+  DamageDescription: '{OwnerName} pretende liberar seu |SpellCard|.
 
-    causará {Damage} de dano.'
-  AccurateDamageDescription: "{OwnerName} pretende liberar seu |Spell Card|.\nCausará\
+    Causará {Damage} de dano.'
+  AccurateDamageDescription: "{OwnerName} pretende liberar seu |SpellCard|.\nCausará\
     \ {Damage} de dano e não pode ser |Desviado|."
 UnknownIntention:
   Name: Desconhecido
@@ -72,3 +72,10 @@ UnknownIntention:
 DoNothingIntention:
   Description: '{OwnerName} não fará nada neste turno.'
   Name: Preguiça
+ClearIntention:
+  Name: Limpar
+  Description: '{OwnerName} pretende remover todos os seus debuffs.'
+KokoroDarkIntention:
+  Name: Noh da Escuridão
+  Description: "Noh da Escuridão vai causar {Damage} de dano direto em {PlayerName}.\
+    \ (|Emoções Obscuras|: {Count})\nEste dano direto não pode ser |Desviado|."

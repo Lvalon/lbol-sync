@@ -7,7 +7,6 @@ using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Battle.Interactions;
 using LBoL.Core.Cards;
-using UnityEngine;
 
 namespace LBoL.EntityLib.Cards.Neutral.Green;
 
@@ -27,17 +26,7 @@ public sealed class HuiyeAttack : Card
 			}
 		}
 		empty.Philosophy = pooledMana.Philosophy;
-		int num = 7;
-		num -= XCostRequiredMana.SingleColorCount;
-		if (GameRun.SynergyAdditionalCount == 1)
-		{
-			num--;
-		}
-		else if (GameRun.SynergyAdditionalCount > 1)
-		{
-			num--;
-			Debug.LogWarning(Name + " 还没有处理「每支付」额外加超过1的情况。");
-		}
+		int num = 6;
 		if (empty.Amount > num)
 		{
 			empty -= ManaGroup.Philosophies(empty.Amount - num);

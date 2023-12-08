@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
 using LBoL.Base;
+using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle.Interactions;
 using LBoL.Core.Cards;
@@ -60,9 +61,11 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 
 	private bool _canCancel;
 
-	private ShowCardsType _showType;
+	private InteractionType _showType;
 
 	private CanvasGroup _canvasGroup;
+
+	private bool _showingCardOrder;
 
 	public override PanelLayer Layer => PanelLayer.Top;
 
@@ -73,6 +76,22 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 	public Card TransformCard { get; private set; }
 
 	private ShowCardsPayload Payload { get; set; }
+
+	private bool ShowingCardOrder
+	{
+		get
+		{
+			return _showingCardOrder;
+		}
+		set
+		{
+			if (_showingCardOrder != value)
+			{
+				_showingCardOrder = value;
+				RefreshCardOrder();
+			}
+		}
+	}
 
 	public void Awake()
 	{
@@ -121,27 +140,27 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 		deckHolder.SetTitle(payload.Name, payload.Description);
 		if (Payload.HideActualOrder)
 		{
-			SetCards(OrderStatus.Index);
+			SetCards(OrderStatus.Index, create: true);
 			indexOrderToggle.toggle.SetIsOnWithoutNotify(value: true);
 			actualOrderToggle.toggle.interactable = false;
 			actualOrderToggle.SetLock(interactable: false);
 		}
 		else
 		{
-			SetCards(OrderStatus.Actual);
+			SetCards(OrderStatus.Actual, create: true);
 			actualOrderToggle.toggle.SetIsOnWithoutNotify(value: true);
 			actualOrderToggle.toggle.interactable = true;
 			actualOrderToggle.SetLock(interactable: true);
 		}
 		_canCancel = payload.CanCancel;
 		minimizedButton.SetActive(!payload.CanCancel);
-		_showType = payload.ShowType;
+		_showType = payload.InteractionType;
 		returnButton.gameObject.SetActive(_canCancel);
 		_canvasGroup.interactable = true;
 		UiManager.PushActionHandler(this);
 	}
 
-	private void SetCards(OrderStatus order, bool create = true)
+	private void SetCards(OrderStatus order, bool create)
 	{
 		if (Payload == null)
 		{
@@ -162,39 +181,22 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 		if (create)
 		{
 			deckHolder.Clear();
+			foreach (Card card in list)
 			{
-				foreach (Card card in list)
+				CardWidget cardWidget = deckHolder.AddCardWidget(card);
+				if (GameRun.Player.HasExhibit<ZhinengYinxiang>())
 				{
-					CardWidget cardWidget = deckHolder.AddCardWidget(card);
-					if (GameRun.Player.HasExhibit<ZhinengYinxiang>())
+					int? cardInstanceId = GameRun.Player.GetExhibit<ZhinengYinxiang>().CardInstanceId;
+					if (cardInstanceId.HasValue && cardInstanceId.Value == card.InstanceId)
 					{
-						int? cardInstanceId = GameRun.Player.GetExhibit<ZhinengYinxiang>().CardInstanceId;
-						if (cardInstanceId.HasValue && cardInstanceId.Value == card.InstanceId)
-						{
-							cardWidget.ShowExhibit = true;
-						}
+						cardWidget.ShowExhibit = true;
 					}
-					switch (Payload.ShowType)
+				}
+				switch (Payload.InteractionType)
+				{
+				case InteractionType.Upgrade:
+					if (Payload.PayCards != null && Payload.PayCards.Contains(card))
 					{
-					case ShowCardsType.Upgrade:
-						if (Payload.PayCards != null && Payload.PayCards.Contains(card))
-						{
-							cardWidget.gameObject.AddComponent<Button>().onClick.AddListener(() =>
-							{
-								UiManager.GetDialog<UpgradeCardDialog>().Show(new UpgradeCardContent
-								{
-									Card = card,
-									OnConfirm = () =>
-									{
-										SelectedCard = card;
-										Hide();
-									},
-									Price = Payload.Price,
-									Money = Payload.Money
-								});
-							});
-							break;
-						}
 						cardWidget.gameObject.AddComponent<Button>().onClick.AddListener(() =>
 						{
 							UiManager.GetDialog<UpgradeCardDialog>().Show(new UpgradeCardContent
@@ -204,56 +206,74 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 								{
 									SelectedCard = card;
 									Hide();
-								}
+								},
+								Price = Payload.Price,
+								Money = Payload.Money
 							});
 						});
-						break;
-					case ShowCardsType.Remove:
-						cardWidget.gameObject.AddComponent<Button>().onClick.AddListener(() =>
-						{
-							UiManager.GetDialog<RemoveCardDialog>().Show(new RemoveCardContent
-							{
-								Card = card,
-								OnConfirm = () =>
-								{
-									SelectedCard = card;
-									Hide();
-								}
-							});
-						});
-						break;
-					case ShowCardsType.Transform:
-						cardWidget.gameObject.AddComponent<Button>().onClick.AddListener(() =>
-						{
-							UiManager.GetDialog<TransformCardDialog>().Show(new TransformCardContent
-							{
-								Card = card,
-								TransformCard = TransformCard,
-								OnConfirm = () =>
-								{
-									SelectedCard = card;
-									Hide();
-								}
-							});
-						});
-						break;
-					default:
-						throw new ArgumentOutOfRangeException();
-					case ShowCardsType.None:
 						break;
 					}
+					cardWidget.gameObject.AddComponent<Button>().onClick.AddListener(() =>
+					{
+						UiManager.GetDialog<UpgradeCardDialog>().Show(new UpgradeCardContent
+						{
+							Card = card,
+							OnConfirm = () =>
+							{
+								SelectedCard = card;
+								Hide();
+							}
+						});
+					});
+					break;
+				case InteractionType.Remove:
+					cardWidget.gameObject.AddComponent<Button>().onClick.AddListener(() =>
+					{
+						UiManager.GetDialog<RemoveCardDialog>().Show(new RemoveCardContent
+						{
+							Card = card,
+							OnConfirm = () =>
+							{
+								SelectedCard = card;
+								Hide();
+							}
+						});
+					});
+					break;
+				case InteractionType.Transform:
+					cardWidget.gameObject.AddComponent<Button>().onClick.AddListener(() =>
+					{
+						UiManager.GetDialog<TransformCardDialog>().Show(new TransformCardContent
+						{
+							Card = card,
+							TransformCard = TransformCard,
+							OnConfirm = () =>
+							{
+								SelectedCard = card;
+								Hide();
+							}
+						});
+					});
+					break;
+				default:
+					throw new ArgumentOutOfRangeException();
+				case InteractionType.None:
+					break;
 				}
-				return;
 			}
 		}
-		deckHolder.SetOrder(list);
+		else
+		{
+			deckHolder.SetOrder(list);
+		}
+		RefreshCardOrder();
 	}
 
 	private void CardOrder(bool on, OrderStatus orderStatus)
 	{
 		if (on)
 		{
-			SetCards(orderStatus);
+			SetCards(orderStatus, create: false);
 		}
 	}
 
@@ -293,7 +313,7 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 
 	void IInputActionHandler.OnToggleBaseDeck()
 	{
-		if (_showType == ShowCardsType.None)
+		if (_showType == InteractionType.None)
 		{
 			Hide();
 		}
@@ -301,7 +321,7 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 
 	void IInputActionHandler.OnToggleDrawZone()
 	{
-		if (_showType == ShowCardsType.None)
+		if (_showType == InteractionType.None)
 		{
 			Hide();
 		}
@@ -309,7 +329,7 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 
 	void IInputActionHandler.OnToggleDiscardZone()
 	{
-		if (_showType == ShowCardsType.None)
+		if (_showType == InteractionType.None)
 		{
 			Hide();
 		}
@@ -317,7 +337,7 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 
 	void IInputActionHandler.OnToggleExileZone()
 	{
-		if (_showType == ShowCardsType.None)
+		if (_showType == InteractionType.None)
 		{
 			Hide();
 		}
@@ -362,7 +382,7 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 			Description = (interaction.Description ?? "Cards.UpgradeTips".Localize()),
 			Cards = interaction.PendingCards.ToList(),
 			CanCancel = interaction.CanCancel,
-			ShowType = ShowCardsType.Upgrade
+			InteractionType = InteractionType.Upgrade
 		};
 		showCardsPayload.CanCancel = interaction.CanCancel;
 		yield return ShowAsync(showCardsPayload);
@@ -395,7 +415,7 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 			Description = (interaction.Description ?? "Cards.RemoveTips".Localize()),
 			Cards = interaction.PendingCards.ToList(),
 			CanCancel = interaction.CanCancel,
-			ShowType = ShowCardsType.Remove
+			InteractionType = InteractionType.Remove
 		};
 		showCardsPayload.CanCancel = interaction.CanCancel;
 		yield return ShowAsync(showCardsPayload);
@@ -429,7 +449,7 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 			Description = (interaction.Description ?? "Cards.TransformTips".Localize()),
 			Cards = interaction.PendingCards.ToList(),
 			CanCancel = interaction.CanCancel,
-			ShowType = ShowCardsType.Transform
+			InteractionType = InteractionType.Transform
 		};
 		showCardsPayload.CanCancel = interaction.CanCancel;
 		yield return ShowAsync(showCardsPayload);
@@ -446,5 +466,63 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 	{
 		Show(payload);
 		yield return new WaitWhile(() => IsVisible);
+	}
+
+	public void BeginShowEnemyMoveOrder()
+	{
+		ShowingCardOrder = true;
+	}
+
+	public void EndShowEnemyMoveOrder()
+	{
+		ShowingCardOrder = false;
+	}
+
+	private void RefreshCardOrder()
+	{
+		if (GameMaster.ShowCardOrder || ShowingCardOrder)
+		{
+			ShowCardsOrder();
+		}
+		else
+		{
+			HideCardsOrder();
+		}
+	}
+
+	private void ShowCardsOrder()
+	{
+		if (Payload.HideActualOrder)
+		{
+			return;
+		}
+		List<CardWidget> list = deckHolder.cards.Values.ToList();
+		foreach (var item3 in list.WithIndices())
+		{
+			int item = item3.index;
+			CardWidget item2 = item3.elem;
+			bool top = false;
+			bool bottom = false;
+			switch (Payload.CardZone)
+			{
+			case ShowCardZone.Draw:
+				top = item == 0;
+				bottom = item == list.Count - 1;
+				break;
+			case ShowCardZone.Discard:
+				top = item == list.Count - 1;
+				bottom = item == 0;
+				break;
+			}
+			item2.ShowDeckIndex(item + 1, top, bottom);
+		}
+	}
+
+	private void HideCardsOrder()
+	{
+		foreach (CardWidget value in deckHolder.cards.Values)
+		{
+			value.HideDeckIndex();
+		}
 	}
 }

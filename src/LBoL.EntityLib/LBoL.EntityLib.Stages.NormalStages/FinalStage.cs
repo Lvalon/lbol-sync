@@ -12,6 +12,7 @@ public sealed class FinalStage : Stage
 {
 	public FinalStage()
 	{
+		isNormalStage = true;
 		Level = 4;
 		BossPool = new RepeatableRandomPool<string> { "Seija" };
 		SentinelExhibitType = typeof(KongZhanpinhe);

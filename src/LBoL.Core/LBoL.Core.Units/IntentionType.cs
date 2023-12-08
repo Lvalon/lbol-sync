@@ -12,6 +12,7 @@ public enum IntentionType
 	Spawn,
 	Heal,
 	Repair,
+	Clear,
 	CountDown,
 	SpellCard,
 	Sleep,
@@ -20,5 +21,6 @@ public enum IntentionType
 	Explode,
 	ExplodeAlly,
 	Charge,
-	DoNothing
+	DoNothing,
+	KokoroDark
 }

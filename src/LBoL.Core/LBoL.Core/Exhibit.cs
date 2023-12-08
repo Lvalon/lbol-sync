@@ -318,7 +318,8 @@ public abstract class Exhibit : GameEntity, INotifyActivating
 			Card card;
 			if (item.Last() == '+')
 			{
-				card = Library.CreateCard(item[..^1]);
+				string text = item;
+				card = Library.CreateCard(text.Substring(0, text.Length - 1));
 				card.Upgrade();
 			}
 			else

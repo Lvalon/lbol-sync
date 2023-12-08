@@ -131,6 +131,11 @@ public class PerformAction : SimpleAction
 		public Card Card { get; set; }
 	}
 
+	public sealed class WaitArgs : PerformArgs
+	{
+		public float Time { get; set; }
+	}
+
 	public enum EffectBehavior
 	{
 		PlayOneShot,
@@ -270,6 +275,14 @@ public class PerformAction : SimpleAction
 		return new PerformAction(new SummonFriendArgs
 		{
 			Card = card
+		});
+	}
+
+	public static PerformAction Wait(float time)
+	{
+		return new PerformAction(new WaitArgs
+		{
+			Time = time
 		});
 	}
 }

@@ -7,7 +7,7 @@ public class EnemyTurnAction : SimpleAction
 {
 	public EnemyUnit Enemy { get; }
 
-	internal EnemyTurnAction(EnemyUnit enemy)
+	public EnemyTurnAction(EnemyUnit enemy)
 	{
 		Enemy = enemy;
 	}

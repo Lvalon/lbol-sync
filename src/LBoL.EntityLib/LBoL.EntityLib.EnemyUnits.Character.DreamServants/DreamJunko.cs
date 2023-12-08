@@ -17,6 +17,6 @@ public sealed class DreamJunko : EnemyUnit
 
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()
 	{
-		yield return AttackMove(GetSpellCardName(null, 1), Gun1, Damage1, 6, isAccuracy: false, multiGun: false, withSpell: true);
+		yield return AttackMove(GetSpellCardName(null, 1), Gun1, Damage1, 6, isAccuracy: false, "Instant", withSpell: true);
 	}
 }

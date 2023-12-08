@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.ConfigData;
@@ -208,9 +209,18 @@ public abstract class Adventure : IInitializable
 
 	[RuntimeCommand("gainExhibit", "")]
 	[UsedImplicitly]
-	public IEnumerator GainExhibitRunner(string name, int optionIndex = -1)
+	public IEnumerator GainExhibitRunner(string name, string message = null, int optionIndex = -1)
 	{
-		return GameRun.GainExhibitRunner(Library.CreateExhibit(name), triggerVisual: true, new VisualSourceData
+		Exhibit exhibit = Library.CreateExhibit(name);
+		if (message != null)
+		{
+			MethodInfo method = exhibit.GetType().GetMethod(message);
+			if (method != null)
+			{
+				method.Invoke(exhibit, null);
+			}
+		}
+		return GameRun.GainExhibitRunner(exhibit, triggerVisual: true, new VisualSourceData
 		{
 			SourceType = VisualSourceType.Vn,
 			Index = optionIndex

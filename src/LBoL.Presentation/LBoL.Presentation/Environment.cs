@@ -58,7 +58,7 @@ public class Environment : MonoBehaviour
 	{
 		if (TryToSetAnimation && State != null)
 		{
-			State.SetAnimation(0, "idle", loop: true).TimeScale = 1f;
+			State.SetAnimation(0, "idle", loop: true);
 			TryToSetAnimation = false;
 		}
 	}

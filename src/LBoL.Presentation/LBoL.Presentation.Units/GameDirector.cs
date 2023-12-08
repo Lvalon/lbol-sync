@@ -87,7 +87,7 @@ public class GameDirector : Singleton<GameDirector>
 
 	private static int ShakingDamage { get; set; }
 
-	private float TimeStep { get; set; }
+	public static float TimeStep { get; set; }
 
 	private float CurrentTime { get; set; }
 
@@ -468,18 +468,18 @@ public class GameDirector : Singleton<GameDirector>
 			erinTrans.DOKill(complete: true);
 			erinTrans.DOScaleX(-1f, 0.3f);
 			kaguya.Chat(kaguyaChats[0], 3f, ChatWidget.CloudType.RightTalk);
-			yield return new WaitForSeconds(3.5f);
+			yield return new WaitForSecondsRealtime(3.5f);
 			kaguya.Chat(kaguyaChats[1], 3f, ChatWidget.CloudType.RightTalk);
-			yield return new WaitForSeconds(3.1f);
+			yield return new WaitForSecondsRealtime(3.1f);
 			kaguyaTrans.DOKill(complete: true);
 			DOTween.Sequence().Append(kaguyaTrans.DOScaleX(-1f, 0.2f)).Append(kaguyaTrans.DOLocalMoveX(5f, 2f).SetRelative(isRelative: true).SetEase(Ease.InSine))
 				.SetUpdate(isIndependentUpdate: true)
 				.SetAutoKill(autoKillOnCompletion: true);
-			yield return new WaitForSeconds(0.4f);
+			yield return new WaitForSecondsRealtime(0.4f);
 			eirin.Chat(kaguyaChats[2], 3f, ChatWidget.CloudType.LeftTalk);
-			yield return new WaitForSeconds(4f);
+			yield return new WaitForSecondsRealtime(4f);
 			erinTrans.DOScaleX(1f, 0.3f);
-			yield return new WaitForSeconds(0.5f);
+			yield return new WaitForSecondsRealtime(0.5f);
 		}
 		List<string> eirinChats = "Debut.EirinChats".LocalizeStrings().ToList();
 		eirinChats[0] = string.Format(eirinChats[0], playerName);
@@ -488,7 +488,7 @@ public class GameDirector : Singleton<GameDirector>
 			foreach (string item in eirinChats)
 			{
 				eirin.Chat(item, 3f, ChatWidget.CloudType.RightTalk);
-				yield return new WaitForSeconds(7f);
+				yield return new WaitForSecondsRealtime(7f);
 			}
 		}
 	}
@@ -507,13 +507,13 @@ public class GameDirector : Singleton<GameDirector>
 		{
 			yield break;
 		}
-		yield return new WaitForSeconds(2f);
+		yield return new WaitForSecondsRealtime(2f);
 		while (true)
 		{
 			foreach (string item in list)
 			{
 				takane.Chat(item, 3f, ChatWidget.CloudType.RightTalk);
-				yield return new WaitForSeconds(7f);
+				yield return new WaitForSecondsRealtime(7f);
 			}
 		}
 	}
@@ -909,7 +909,7 @@ public class GameDirector : Singleton<GameDirector>
 	private static IEnumerator StatisticalTotalDamageViewer(StatisticalTotalDamageAction action)
 	{
 		GameRunController gameRun = action.Battle.GameRun;
-		if (!gameRun.IsAutoSeed || !gameRun.JadeBox.Empty())
+		if (!gameRun.IsAutoSeed || !gameRun.JadeBoxes.Empty())
 		{
 			yield break;
 		}
@@ -1051,10 +1051,17 @@ public class GameDirector : Singleton<GameDirector>
 												{
 													if (!(args is PerformAction.SummonFriendArgs summonFriendArgs))
 													{
-														throw new ArgumentOutOfRangeException();
+														if (!(args is PerformAction.WaitArgs waitArgs))
+														{
+															throw new ArgumentOutOfRangeException();
+														}
+														yield return new WaitForSeconds(waitArgs.Time);
 													}
-													UiManager.GetPanel<PlayBoard>().CardUi.PlaySummonEffect(summonFriendArgs.Card);
-													yield return new WaitForSeconds(0.5f);
+													else
+													{
+														UiManager.GetPanel<PlayBoard>().CardUi.PlaySummonEffect(summonFriendArgs.Card);
+														yield return new WaitForSeconds(0.5f);
+													}
 												}
 												else
 												{
@@ -1305,7 +1312,7 @@ public class GameDirector : Singleton<GameDirector>
 			yield return EnemyDeathPoints(unitView.transform, red, bluePoint2, money2);
 		}
 		GameRunController gameRun = unit.GameRun;
-		if (!gameRun.IsAutoSeed || !gameRun.JadeBox.Empty())
+		if (!gameRun.IsAutoSeed || !gameRun.JadeBoxes.Empty())
 		{
 			yield break;
 		}
@@ -1499,7 +1506,8 @@ public class GameDirector : Singleton<GameDirector>
 
 	private IEnumerator RemoveStatusEffectViewer(RemoveStatusEffectAction action)
 	{
-		StatusEffect effect = action.Args.Effect;
+		StatusEffectEventArgs args = action.Args;
+		StatusEffect effect = args.Effect;
 		UnitView unit = GetUnit(action.Args.Unit);
 		if (unit != null)
 		{
@@ -1514,10 +1522,10 @@ public class GameDirector : Singleton<GameDirector>
 				unit.EndEffectLoop(unitEffectName, instant: true);
 			}
 		}
-		yield break;
+		yield return new WaitForSeconds(args.OccupationTime);
 	}
 
-	private void SetTimeStep()
+	private static void SetTimeStep()
 	{
 		TimeStep = 1f / 60f;
 		if ((double)TimeStep <= 0.001)

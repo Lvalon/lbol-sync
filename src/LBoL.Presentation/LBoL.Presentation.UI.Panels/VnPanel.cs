@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using System.Reflection;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using JetBrains.Annotations;
@@ -572,7 +573,7 @@ public class VnPanel : UiPanel
 		if (arg.StartsWith('@'))
 		{
 			ReadOnlySpan<char> readOnlySpan = arg;
-			ReadOnlySpan<char> readOnlySpan2 = readOnlySpan[1..];
+			ReadOnlySpan<char> readOnlySpan2 = readOnlySpan.Slice(1, readOnlySpan.Length - 1);
 			if (MemoryExtensions.Equals(readOnlySpan2, "PlayerName", StringComparison.Ordinal))
 			{
 				UnitName obj = GameRun?.Player.GetName() ?? UnitNameTable.GetDefaultPlayerName();
@@ -592,12 +593,14 @@ public class VnPanel : UiPanel
 			if (readOnlySpan2.StartsWith("Exhibit-", StringComparison.Ordinal))
 			{
 				readOnlySpan = readOnlySpan2;
-				return LBoL.Core.Library.CreateExhibit(new string(readOnlySpan["Exhibit-".Length..])).GetName().ToString(format);
+				int length = "Exhibit-".Length;
+				return LBoL.Core.Library.CreateExhibit(new string(readOnlySpan.Slice(length, readOnlySpan.Length - length))).GetName().ToString(format);
 			}
 			if (readOnlySpan2.StartsWith("Card-", StringComparison.Ordinal))
 			{
 				readOnlySpan = readOnlySpan2;
-				return LBoL.Core.Library.CreateCard(new string(readOnlySpan["Card-".Length..])).GetName().ToString(format);
+				int length = "Card-".Length;
+				return LBoL.Core.Library.CreateCard(new string(readOnlySpan.Slice(length, readOnlySpan.Length - length))).GetName().ToString(format);
 			}
 			throw new ArgumentException("Invalid argument in dialog: " + arg);
 		}
@@ -1490,9 +1493,18 @@ public class VnPanel : UiPanel
 
 	[RuntimeCommand("optionExhibit", "")]
 	[UsedImplicitly]
-	public void OptionExhibit(int index, string exhibitId)
+	public void OptionExhibit(int index, string exhibitId, string message = null)
 	{
-		GetOptionDataCache(index - 1).AddExhibit(LBoL.Core.Library.CreateExhibit(exhibitId), isRandomResult: false);
+		Exhibit exhibit = LBoL.Core.Library.CreateExhibit(exhibitId);
+		if (message != null)
+		{
+			MethodInfo method = exhibit.GetType().GetMethod(message);
+			if (method != null)
+			{
+				method.Invoke(exhibit, null);
+			}
+		}
+		GetOptionDataCache(index - 1).AddExhibit(exhibit, isRandomResult: false);
 		GameMaster.RevealExhibit(exhibitId);
 	}
 
@@ -1707,7 +1719,19 @@ public class VnPanel : UiPanel
 		{
 			string text = slotsAndSprites[i];
 			int num = text.IndexOf(':');
-			(string slot, string sprite) pair = ((num >= 0) ? (slot: text[..num], sprite: text[(num + 1)..]) : (slot: text, sprite: null));
+			(string, string) valueTuple;
+			if (num < 0)
+			{
+				valueTuple = (text, null);
+			}
+			else
+			{
+				string item = text.Substring(0, num);
+				string text2 = text;
+				int num2 = num + 1;
+				valueTuple = (item, text2.Substring(num2, text2.Length - num2));
+			}
+			(string slot, string sprite) pair = valueTuple;
 			if (array.Any(((string slot, string sprite) p) => p.slot == pair.slot))
 			{
 				throw new ArgumentException("Duplicated slot name: " + pair.slot);
@@ -1868,7 +1892,8 @@ public class VnPanel : UiPanel
 		string text = command.TrimStart();
 		if (text.StartsWith("log ", StringComparison.Ordinal))
 		{
-			Debug.Log(text[4..]);
+			string text2 = text;
+			Debug.Log(text2.Substring(4, text2.Length - 4));
 			return true;
 		}
 		return false;

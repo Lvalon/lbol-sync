@@ -9,7 +9,10 @@ namespace LBoL.Presentation.UI.Widgets;
 public class MainMenuButtonWidget : CommonButtonWidget
 {
 	[SerializeField]
-	private GameObject select;
+	private GameObject ps;
+
+	[SerializeField]
+	private CanvasGroup cg;
 
 	[SerializeField]
 	private Image image;
@@ -19,13 +22,32 @@ public class MainMenuButtonWidget : CommonButtonWidget
 
 	private bool _highlight;
 
+	private Tween _fadeTween;
+
+	private float _localX;
+
+	private void FadeIn(float duration)
+	{
+		_fadeTween.Kill();
+		_fadeTween = DOTween.Sequence().Join(cg.DOFade(1f, duration)).Join(ps.transform.DOLocalMoveX(_localX, duration).From(_localX - 100f))
+			.SetLink(gameObject)
+			.SetUpdate(isIndependentUpdate: true);
+	}
+
+	private void FadeOut(float duration)
+	{
+		_fadeTween.Kill();
+		_fadeTween = DOTween.Sequence().Join(cg.DOFade(0f, duration)).Join(ps.transform.DOLocalMoveX(_localX - 100f, duration).SetEase(Ease.OutCubic))
+			.SetLink(gameObject)
+			.SetUpdate(isIndependentUpdate: true);
+	}
+
 	public override void OnPointerEnter(PointerEventData eventData)
 	{
 		base.OnPointerEnter(eventData);
 		if (!_highlight)
 		{
-			select.SetActive(value: true);
-			select.transform.localScale = Vector3.one;
+			FadeIn(0.3f);
 			_highlight = true;
 		}
 	}
@@ -34,7 +56,7 @@ public class MainMenuButtonWidget : CommonButtonWidget
 	{
 		if (_highlight)
 		{
-			select.SetActive(value: false);
+			FadeOut(0.6f);
 			_highlight = false;
 		}
 	}
@@ -46,14 +68,15 @@ public class MainMenuButtonWidget : CommonButtonWidget
 		{
 			_highlight = false;
 			Sequence sequence = DOTween.Sequence();
-			sequence.Insert(0f, select.transform.DOScaleX(1.4f, time / 2f).From(1f));
-			sequence.Insert(0f, select.transform.DOScaleY(0.6f, time / 2f).From(1f));
-			sequence.Insert(time / 2f, select.transform.DOScaleX(0f, time).From(0.8f));
-			sequence.Insert(time / 2f, select.transform.DOScaleY(1.5f, time).From(1.2f));
+			sequence.Insert(0f, ps.transform.DOScaleX(1.4f, time / 2f).From(1f));
+			sequence.Insert(0f, ps.transform.DOScaleY(0.6f, time / 2f).From(1f));
+			sequence.Insert(time / 2f, ps.transform.DOScaleX(0f, time).From(0.8f));
+			sequence.Insert(time / 2f, ps.transform.DOScaleY(1.5f, time).From(1.2f));
 			sequence.SetLink(gameObject);
 			sequence.onComplete = (TweenCallback)Delegate.Combine(sequence.onComplete, (TweenCallback)(() =>
 			{
-				select.SetActive(value: false);
+				ps.transform.localScale = Vector3.one;
+				FadeOut(0.6f);
 				_highlight = false;
 			}));
 		}

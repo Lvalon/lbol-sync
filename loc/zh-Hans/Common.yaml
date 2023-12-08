@@ -35,6 +35,9 @@ Game:
   DrawZoneOutOfOrder: 抽牌堆
   DiscardZone: 弃牌堆
   ExileZone: 放逐区
+  TopSuffix: '（牌堆顶）'
+  BottomSuffix: '（牌堆底）'
+  TopBottomSuffix: '（牌堆顶/底）'
   EndTurn: 结束回合
   BattleStart: 战斗开始
   PlayerTurn: 己方行动
@@ -54,6 +57,7 @@ Game:
   Achievement: 成就
   UnlockLevel: 调查等级
   Passive: ' 被动 '
+
 
 Ultimate:
   ConsumePower: 消耗能量<sprite="Point" name="Power">：{0}
@@ -85,7 +89,9 @@ Explain:
   RemiliaMeet: |-
     1.替换为相同费用的吸血牌。
     2.替换时保留卡牌的升级性。
-  ShinmyoumaruForge: '攻击牌替换为攻击牌，防御牌替换为防御牌。'
+  ShinmyoumaruForge: |-
+    1.攻击牌替换为攻击牌，防御牌替换为防御牌。
+    2.替换时保留卡牌的升级性。
   SaveWhenSelect: '选择此项后会立刻保存进度。'
   Power: 能量<sprite="Point" name="Power">
   PowerDescription: |-
@@ -280,7 +286,10 @@ Setting:
   LostFocusMute: 失焦静音
 
   TurboMode: 加速模式
-  TurboModeDescription: 加快战斗演出的速度。
+  TurboModeDescription: |-
+    加快战斗演出的速度。
+    角色动画、弹幕动画和游戏计时的速度提高至 {0} 倍；不会影响UI动画的速度。
+  TurboPlaying: 演出 {0} 倍加速中
   Keyword: 关键字详略
   KeywordDescription: |-
     简洁模式下不显示关联到的基础关键字，推荐熟悉游戏后使用。
@@ -302,6 +311,14 @@ Setting:
   SingleEnemyAutoSelectDescription: 是否在剩下单个敌人时自动打出需要选择目标的牌。
   ShowShortcut: 显示手牌快捷键
   ShowShortcutDescription: 在手牌上方显示快速选择按键文本
+  ShowCardOrder: 显示卡牌顺序
+  ShowCardOrderDescription: |-
+    在卡牌上方显示它在对应牌组中的顺序。
+
+    只对可以显示实际顺序的牌组有效（默认是牌库、弃牌堆和放逐区）。
+    对于抽牌堆和弃牌堆，还会额外指示牌堆顶和牌堆底。
+
+    设置为关闭时，也可以按下「显示敌人顺序键」显示。
   ShowReload: 显示回到过去次数
   ShowReloadDescription: 在地图界面显示本次游戏的回到过去次数、是否揭示命运状态
   Shake: 屏幕震动
@@ -832,8 +849,8 @@ MessageDialog:
   GameRunSaveDiscardedSubText: 玩家档案并不受此影响
   EarlyAccess: |-
     《东方光耀夜》处于抢先体验状态，一切设计都有可能改变。
-    目前我们正在制作可用角色琪露诺、绿色相关的卡牌。
-    在那之后我们会制作古明地恋、故事模式。
+    目前我们正在制作可用角色古明地恋和爱丽丝。
+    更详细的游戏更新内容，请查看Steam公告。
 
     如果游玩过程中遇到问题，欢迎到 steam 社区或 QQ 群寻求帮助。
     官方交流群：209636617

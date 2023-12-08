@@ -16,7 +16,7 @@ TianwenWangyuanjing:
   FlavorText: 月も北斗七星も間近に見える。
 QinaKapian:
   Name: ゼナー・カード
-  Description: "マナ基盤に{BaseMana}を加える。\nスペルカードをプレイする度ライフを{Value1}失い、カードを{Value2}枚引く。"
+  Description: "マナ基盤に{BaseMana}を加える。\nスペルカードをプレイする度にライフを{Value1}失い、カードを{Value2}枚引く。"
   FlavorText: "「カードの模様を推測することで超能力が養われる」\n…と外の世界では噂されているらしい。"
 LongjingYu:
   Name: 龍の頸の玉
@@ -24,7 +24,7 @@ LongjingYu:
   FlavorText: 「ブリリアントドラゴンバレッタ」
 FoyushiBo:
   Name: 仏の御石の鉢
-  Description: 防御カードをプレイするたび、ランダムな色の{Value1}マナを得る。
+  Description: 防御カードをプレイするたび、ランダムな色のマナを{Value1}つ得る。
   FlavorText: 「ブディストダイアモンド」
 HuoshuPiyi:
   Name: 火鼠の皮衣
@@ -167,7 +167,7 @@ QipaiYouhua:
 TaiguGouyu:
   Name: 太古の勾玉
   Description: "マナ基盤に{BaseMana}を加える。\n{Value1}つ以上のマナを払ってカードを使用した場合、次のターンの開始時{Mana}を得る。"
-  FlavorText: フックの数が多いほど、ライフの最大値は高くなる。
+  FlavorText: "フックの数が多いほど、ライフの最大値は高くなる。\n…おっと、これは違うゲームの話だった。"
 KongbaiKapai:
   Name: 空白のカード
   Description: "マナ基盤に{BaseMana}を加える。\n全ての色のカードがカードプールに追加される。カード報酬の選択肢が{Value1}つ増加する。"
@@ -183,7 +183,9 @@ YizangnuoWuzhi:
   FlavorText: 虹龍洞を源流とする様々な神々の遺産を生み出す神秘の物質。
 LouguanJian:
   Name: 楼観剣
-  Description: '{PlayerName}が攻撃ダメージを与えたあと、ターゲットに{Value1}|ロックオン|を与える。'
+  Description: '{PlayerName}の1ターン目開始時、{Mana}を得る。
+
+    {PlayerName}が攻撃ダメージを与えたあと、ターゲットに|ロックオン|{Value1}を与える。'
   FlavorText: 「一刀両断！」
 FengshouGuolan:
   Name: 果物盛り合わせ
@@ -191,7 +193,7 @@ FengshouGuolan:
   FlavorText: 秋ですよー！
 Yuerang:
   Name: 月の土
-  Description: "マナ基盤に{BaseMana}を加える。\n厄災：|静かの海|をデッキに追加する。"
+  Description: "マナ基盤に{BaseMana}を加える。\n|静かの海|をデッキに追加する。"
   FlavorText: 生命の息吹のない浄土。
 XianzheShi:
   Name: 賢者の石
@@ -200,7 +202,7 @@ XianzheShi:
   FlavorText: 賢者の石は究極の錬金術の探求だが、パチュリーはこれを弾幕にして展開する。
 XijianSan:
   Name: 隙間妖怪の傘
-  Description: '{PlayerName}の3ターン目の開始時、|ブロック|{Value1}と{Mana}を得る。'
+  Description: '{PlayerName}の3ターン目の開始時、{Value1}|ブロック|と{Mana}を得る。'
   FlavorText: このゲームでは画面の境界線は越えられません。
 Taozi:
   Name: 桃
@@ -213,7 +215,8 @@ Baota:
 IdolTshirt:
   Name: オタクTシャツ
   FlavorText: 奇異の目で見られることは増えるが、面の皮も厚くなる。
-  Description: 戦闘開始時、{PlayerName}は{Value1}の最大ライフを獲得し、{Value2}のロックオンを受ける。
+  Description: 戦闘開始時、{PlayerName}は最大ライフ{Counter}を得て、ロックオン{Counter}を受ける。
+  ExtraDescription: オタクTシャツ(L)
 KongZhanpinhe:
   Name: 空の展示箱
   FlavorText: 幻想郷の常識を超えた精巧なカットのガラス箱。
@@ -228,7 +231,7 @@ Yuhangfu:
   FlavorText: 数十年前の外の世界では非常に人気だった。
 GanzhuYao:
   Name: 紺珠の薬
-  Description: "{PlayerName}が死亡した時、ライフを最大まで回復して復活する。（1回しか発動しない）\nこの効果の発動後、最大ライフが{Value1}%減少する。また、戦闘開始時に|火力|{Value2}を得る。\n\
+  Description: "{PlayerName}が死亡した時、ライフを最大まで回復して復活する。（1回しか発動しない）\nこの効果の発動時、最大ライフが{Value1}%減少する。また、発動後の戦闘開始時に|火力|{Value2}を得る。\n\
     この展示品は失われない。"
 Xunlongchi:
   Description: スキマで、展示品を入手する|ダウジング|が選択できる。
@@ -312,7 +315,8 @@ SongjingMuyu:
   Description: ボス戦の開始時、{PlayerName}のライフをデッキの枚数と同じ値だけ回復する。
 Saiqianxiang:
   Name: 賽銭箱
-  Description: スキマで、<sprite="Point" name="Gold">{Value1}を得る|勧進|が選択できる。
+  Description: "取得時、<sprite=\"Point\" name=\"Gold\">{Value2}を得る。\nスキマで、<sprite=\"\
+    Point\" name=\"Gold\">{Value1}を得る|勧進|が選択できる。"
 Shiyou:
   Name: 石油
   Description: "{Mana}を{Value1}点プレイする度、<sprite=\"Point\" name=\"Gold\">{Value2}を得る。（1戦闘につき{Value3}回まで）\n\
@@ -381,7 +385,7 @@ DiyuChepiao:
   Description: '{PlayerName}がライフを失うたび、カードを{Value1}枚引く。'
 KoishiB:
   Name: イマジナリーフレンド
-  Description: "マナ基盤に{BaseMana}を加え、|こいし|専用のカードが出現するようになる。\n{PlayerName}が|イド|状態に入った際、{Value1}|バリア|を得る。"
+  Description: "マナ基盤に{BaseMana}を加え、|こいし|専用のカードが出現するようになる。\n||状態になった時、|恋心|{Value1}を得る。（各戦闘で1回のみ）"
   FlavorText: （デザインは変更になる可能性があります。）
 CirnoU:
   FlavorText: 飛行原理は不明である。
@@ -410,7 +414,7 @@ JingjieGanzhiyi:
   FlavorText: 「明らかに役に立たないのに、これのどこが秘宝なんでしょうか？」
 KoishiG:
   Name: 棘のあるバラ
-  Description: "マナ基盤に{BaseMana}を加え、|こいし|専用のカードが出現するようになる。\n戦闘開始時、{PlayerName}は超自我に入る。"
+  Description: "マナ基盤に{BaseMana}を加え、|こいし|専用のカードが出現するようになる。\n|平静|状態になるたびに{Value1}|ブロック|を得る。"
 ZhanshuDaoliqi:
   Name: 戦術オーブメント
   Description: 戦闘中、{PlayerName}のスキルカードのコストを{Mana}減らす。
@@ -425,7 +429,7 @@ DiannaoPeijian:
   Description: スキマで|一服|を選んだとき、追加で<sprite="Point" name="Power">{Value1}を得る。
 ShanliangDengpao:
   Name: 煌めく電球
-  Description: スキマで、ランダムなレアカードを入手する|閃き|が選択できる。
+  Description: スキマで、{Value1}枚のランダムなレアカードから1枚選んでデッキに加える。
   FlavorText: エウレカ！
 ZhangchibangQiu:
   Name: 翼の生えたボール
@@ -486,7 +490,7 @@ TiangouShanzi:
   Description: 戦闘開始時、|グレイズ|{Value1}を得る。
 TiangouXiangji:
   Name: 天狗のカメラ
-  Description: 戦闘開始時、敵全体に|ロックオン|を加える。
+  Description: 戦闘開始時、敵全体に|ロックオン|{Value1}を与える。
 TiangouShouji:
   Name: 天狗の携帯
   Description: 戦闘開始時、追加でカードを{Value1}枚引く。
@@ -510,7 +514,7 @@ HeijiaoChangpian:
   Description: '|状態異常|を引くたび、{Mana}を得る。'
 Cookie:
   Name: おいしいクッキー
-  Description: 取得時、{PlayerName}の最大ライフを{Value1}増加させ、ライフを全回復する。
+  Description: 取得時、{PlayerName}の最大ライフを{Value1}増やし、ライフを全回復する。
 LuoboMoxing:
   Name: プラモデル
   Description: エリート戦、またはボス戦の開始時に{PlayerName}は|火力|{Value1}を得る。
@@ -561,10 +565,12 @@ MaorongWanju:
   Name: ぬいぐるみ
 YichuiPiao:
   Name: 伊吹瓢
-  Description: '{PlayerName}のターン中、手札にカードが無い場合、カードを1枚引く。'
+  Description: '{PlayerName}のターン中、手札にカードが無い場合、カードを1枚引く。
+
+    1ターン目開始時、|ちょい飲み|{Value1}枚を手札に加える。'
 HuangyouJiqiren:
   Name: バターロボット
-  Description: スキマで|一服|を選んだとき、追加でカード報酬を1回獲得する。
+  Description: スキマで|一服|を選んだとき、追加で{Value1}枚のカードから1枚選び、デッキに加える。
 Moping:
   Description: "戦闘終了時、ライフを{Value1}回復し、<sprite=\"Point\" name=\"Power\">{Value1}を得る。（あと{Value2}回）\n\
     スキマに入るたび、使用回数が回復する。"
@@ -574,24 +580,24 @@ JingwanMudan:
   Name: 京丸牡丹
 WeifengHuban:
   Name: 厳つがましい笏
-  Description: 敵を倒した場合、追加で{Value1}から{Value2}点<sprite="Point" name="Power">を得る。
+  Description: 敵を倒した時、{Value1}から{Value2}の<sprite="Point" name="Power">を追加で得る。
 JuanzengZhengming:
   Name: 寄付の証明
   Description: "スペルカードの最大チャージ回数が{Value1}增加する，1ターンに複数回使用できる。\n<sprite=\"Point\" name=\"\
     Power\">{Value2}を得る。\nこの展示品は失われない。"
 HuashanBaiyaosheng:
-  Name: 華扇の百薬枡
+  Name: 茨木の百薬枡
   Description: "マナ基盤に{BaseMana}を加える。\n1ターン目の開始時、{Mana}を得る。\n2ターン目の開始時、ライフを{Value1}回復する。\n\
     3ターン目の開始時、|臨時火力|{Value2}を得る。"
 FixBook:
-  Name: 《万能修理マニュアル》
+  Name: 万能修理マニュアル
   Description: "|道具|カードを使用する度、{Mana}を得る。\n取得時、{Value1}枚のランダムな道具カードから1枚を選び、デッキに加える。"
 FirstAidBook:
   Description: "|厄災|と|状態異常|が持つ|禁止|を|廃棄|に置き換える。\nそれらのカードはレアリティに準拠したマナコストを持つ。"
-  Name: 《救急マニュアル》
+  Name: 救急マニュアル
 TimeBook:
-  Name: 《時間略史》
+  Name: 時間略史
   Description: 山札を見た時、実際のカードの並び順通りに表示される。
 PulpFiction:
-  Name: 《三文小説》
+  Name: 三文小説
   Description: 各戦闘の{Value2}ターン目まで、ターン開始時に山札の底から{Value1}枚のカードを手札に加える。

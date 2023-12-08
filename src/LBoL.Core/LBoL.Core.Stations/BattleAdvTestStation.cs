@@ -51,10 +51,11 @@ public sealed class BattleAdvTestStation : Station
 		Card card = null;
 		Card card2 = null;
 		Card card3 = null;
+		Card card4 = null;
 		List<Card> list = new List<Card>();
 		foreach (var (cardType, cardConfig) in Library.EnumerateCardTypes())
 		{
-			if (card != null && card2 != null && card3 != null)
+			if (card != null && card2 != null && card3 != null && card4 != null)
 			{
 				break;
 			}
@@ -69,6 +70,10 @@ public sealed class BattleAdvTestStation : Station
 			else if (card3 == null && cardConfig.Type == CardType.Ability)
 			{
 				list.Add(card3 = Library.CreateCard(cardType));
+			}
+			else if (card4 == null && cardConfig.Type == CardType.Friend)
+			{
+				list.Add(card4 = Library.CreateCard(cardType));
 			}
 		}
 		Rewards.Add(StationReward.CreateCards(list));

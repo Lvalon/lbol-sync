@@ -7,6 +7,7 @@ using LBoL.Core;
 using LBoL.Core.Adventures;
 using LBoL.EntityLib.Exhibits.Adventure;
 using LBoL.EntityLib.Exhibits.Common;
+using LBoL.EntityLib.JadeBoxes;
 using Yarn;
 
 namespace LBoL.EntityLib.Adventures;
@@ -22,7 +23,7 @@ public sealed class Supply : Adventure
 			3 => 3, 
 			_ => 1, 
 		};
-		Exhibit exhibit = ((num == 1) ? LBoL.Core.Library.CreateExhibit<WaijieYanjing>() : Stage.GetSupplyExhibit());
+		Exhibit exhibit = ((num == 1 && !GameRun.HasJadeBox<StartWithJingjie>()) ? LBoL.Core.Library.CreateExhibit<WaijieYanjing>() : Stage.GetSupplyExhibit());
 		Exhibit supplyExhibit = Stage.GetSupplyExhibit();
 		if (exhibit.Config.Keywords.HasFlag(Keyword.Power) || supplyExhibit.Config.Keywords.HasFlag(Keyword.Power))
 		{

@@ -187,7 +187,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 	private Button endTurnButton;
 
 	[SerializeField]
-	private ParticleSystem endTurnParticle;
+	private CanvasGroup endTurnEdgeCg;
 
 	[SerializeField]
 	private TargetSelector targetSelector;
@@ -291,8 +291,8 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 	{
 		endTurnButton.onClick.AddListener(UI_EndTurn);
 		SimpleTooltipSource.CreateWithTooltipKeyAndArgs(endTurnButton.gameObject, "EndTurn", 5).WithPosition(TooltipDirection.Top, TooltipAlignment.Max);
+		endTurnEdgeCg.alpha = 0f;
 		endTurnButton.gameObject.SetActive(value: false);
-		endTurnParticle.Stop();
 		InitEffects();
 	}
 
@@ -691,7 +691,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 			switch (dir)
 			{
 			case NavigateDirection.Left:
-				InstantSelectCard(list[^1]);
+				InstantSelectCard(list[list.Count - 1]);
 				break;
 			case NavigateDirection.Right:
 				InstantSelectCard(list[0]);
@@ -708,8 +708,19 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 				switch (dir)
 				{
 				case NavigateDirection.Left:
-					InstantSelectCard((num == 0) ? list[^1] : list[num - 1]);
+				{
+					HandCard hand;
+					if (num != 0)
+					{
+						hand = list[num - 1];
+					}
+					else
+					{
+						hand = list[list.Count - 1];
+					}
+					InstantSelectCard(hand);
 					break;
+				}
 				case NavigateDirection.Right:
 					InstantSelectCard((num + 1 >= list.Count) ? list[0] : list[num + 1]);
 					break;
@@ -720,7 +731,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 				switch (dir)
 				{
 				case NavigateDirection.Left:
-					InstantSelectCard(list[^1]);
+					InstantSelectCard(list[list.Count - 1]);
 					break;
 				case NavigateDirection.Right:
 					InstantSelectCard(list[0]);
@@ -972,7 +983,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		if (action.IsExtra)
 		{
 			_playerContinousTurnCounter++;
-			if (GameRun.IsAutoSeed && GameRun.JadeBox.Empty() && _playerContinousTurnCounter >= 5)
+			if (GameRun.IsAutoSeed && GameRun.JadeBoxes.Empty() && _playerContinousTurnCounter >= 5)
 			{
 				GameMaster.UnlockAchievement(AchievementKey.MyTurn);
 			}
@@ -1293,20 +1304,9 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 	public void SetEndTurnParticle(bool active)
 	{
-		if (!GameRun.Battle.IsWaitingPlayerInput)
+		if (GameRun.Battle.IsWaitingPlayerInput)
 		{
-			return;
-		}
-		if (active)
-		{
-			if (!endTurnParticle.isPlaying)
-			{
-				endTurnParticle.Play();
-			}
-		}
-		else
-		{
-			endTurnParticle.Stop();
+			endTurnEdgeCg.alpha = (active ? 1 : 0);
 		}
 	}
 
@@ -1354,7 +1354,8 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 				Name = "Game.DrawZoneOutOfOrder".Localize(),
 				Description = "Cards.Show".Localize(),
 				Cards = Battle.DrawZone,
-				ShowType = ShowCardsType.None,
+				InteractionType = InteractionType.None,
+				CardZone = ShowCardZone.Draw,
 				HideActualOrder = (GameRun.CanViewDrawZoneActualOrder <= 0)
 			};
 			UiManager.GetPanel<ShowCardsPanel>().Show(payload);
@@ -1370,7 +1371,8 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 				Name = "Game.DiscardZone".Localize(),
 				Description = "Cards.Show".Localize(),
 				Cards = Battle.DiscardZone,
-				ShowType = ShowCardsType.None
+				InteractionType = InteractionType.None,
+				CardZone = ShowCardZone.Discard
 			};
 			UiManager.GetPanel<ShowCardsPanel>().Show(payload);
 		}
@@ -1385,7 +1387,8 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 				Name = "Game.ExileZone".Localize(),
 				Description = "Cards.Show".Localize(),
 				Cards = Battle.ExileZone,
-				ShowType = ShowCardsType.None
+				InteractionType = InteractionType.None,
+				CardZone = ShowCardZone.Exile
 			};
 			UiManager.GetPanel<ShowCardsPanel>().Show(payload);
 		}
@@ -1608,6 +1611,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 	private void RequestEndTurn()
 	{
+		endTurnEdgeCg.alpha = 0f;
 		endTurnButton.gameObject.SetActive(value: false);
 		EndTurnRequestEntry request = new EndTurnRequestEntry();
 		EnqueueRequest(request);

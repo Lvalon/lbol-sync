@@ -133,7 +133,7 @@ public sealed class Laser : Projectile
 		default:
 			throw new ArgumentOutOfRangeException("type", type, null);
 		}
-		if (Piece.LastWave || Timer > Piece.LaserLastWave)
+		if (Piece.LastWave && Timer > Piece.LaserLastWave)
 		{
 			Gun.LastWaveHit();
 		}

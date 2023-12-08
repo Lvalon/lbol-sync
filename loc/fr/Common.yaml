@@ -87,6 +87,9 @@ Game:
   RoundCounter: Round {0}
   PlayerNameTurn: Tour de {0}
   PlayerNameTurnCounter: Tour de {0} ({1})
+  TopSuffix: (Dessus)
+  BottomSuffix: (Dessous)
+  TopBottomSuffix: (Dessus/Dessous)
 Explain:
   Title: Note
   LoseShinning: Vous pouvez toujours trouver des cartes exclusives au personnage avec
@@ -121,8 +124,9 @@ Explain:
     \ réduire le coût en mana de ces cartes."
   RemiliaMeet: "1. Les cartes sont remplacées par des cartes suceuses de sang du même\
     \ coût.\n2. Vous conservez l'évolution des cartes lors de leur remplacement."
-  ShinmyoumaruForge: Les cartes d'attaque sont remplacées par des cartes d'attaque
-    et les cartes de défense sont remplacées par des cartes de défense.
+  ShinmyoumaruForge: "1.Les cartes d'attaque sont remplacées par des cartes d'attaque\
+    \ et les cartes de défense sont remplacées par des cartes de défense.\n2. Vous\
+    \ conservez l'évolution des cartes lors de leur remplacement."
   SaveWhenSelect: Cette option enregistrera immédiatement votre progression.
   PowerDescription: "L'utilisation d'une Carte de Sort consomme une pleine jauge d'omnipotence.\n\
     (affichée sous le portrait du personnage)"
@@ -258,8 +262,9 @@ Setting:
   AudioSfx: Volume SFX
   RecommendVolume: Réinitialiser
   LostFocusMute: Muet en Arrière-plan
-  TurboModeDescription: Permet à la plupart des animations et des effets d'être joués
-    |significativement plus rapidement|.
+  TurboModeDescription: "Permet aux animations de combat d'être jouées {0} fois plus\
+    \ vite.\nAffecte la vitesse des animations de personnage et de danmaku. N'affecte\
+    \ pas la vitesse des éléments de l'interface utilisateur."
   Keyword: Mots clés
   Detailed: Détail
   Brief: Bref
@@ -338,6 +343,14 @@ Setting:
   ShowReload: Afficher les retours
   ShowReloadDescription: Sur l'interface de la carte, affiche le nombre de retour
     dans le passé effectué dans cette partie, et s'il faut révéler le destin
+  ShowCardOrder: Afficher l'Ordre des Cartes
+  ShowCardOrderDescription: "Permet d'afficher l'ordre numérique des cartes dans une\
+    \ pile donnée.\n\nN'affecte que les piles de cartes visibles dans l'ordre réel\
+    \ (par défaut : la bibliothèque, la défausse et l'Exil).\nDans le cas de la pioche\
+    \ et de la défausse, les cartes du haut et du bas de cette pile seront également\
+    \ mises en évidence.\n\nPeut être activé en appuyant sur la touche \"Afficher\
+    \ l'Ordre des Ennemis\"."
+  TurboPlaying: Vitesse d'Animation {0}x
 History:
   Puzzles: '{0:plural one=''% Exigence'' other=''% Exigences''}'
   Mana: Mana
@@ -748,11 +761,11 @@ MessageDialog:
   CorruptedSaveData: Les données de sauvegarde sont corrompues
   CorruptedGameRunSaveData: Le fichier de sauvegarde de la partie en cours est corrompu
   CannotReenterStation: Impossible d'entrer dans le niveau
-  EarlyAccess: "|Touhou : Lost Branch of Legend| est actuellement en |d:Early Access|.\n\
-    Tout peut être sujet à changement.\nNous travaillons actuellement sur |b:Cirno|\
-    \ et les cartes vertes neutres.\nAprès cela, nous commencerons à travailler sur\
-    \ |g:Koishi| et le mode histoire.\n\nSi vous rencontrez des bugs pendant le jeu,\
-    \ vous pouvez nous contacter sur notre communauté Steam ou notre serveur Discord."
+  EarlyAccess: "|Touhou : Lost Branch of Legend| est actuellement en |d:Accès Anticipé|.\n\
+    Tout peut être sujet à changement.\nNous travaillons actuellement sur |g:Koishi|\
+    \ et |y:Alice|.\nPour plus d'informations sur la mise à jour, veuillez consulter\
+    \ les annonces Steam.\n\nSi vous rencontrez des bugs pendant le jeu, vous pouvez\
+    \ nous contacter sur notre communauté Steam ou notre serveur Discord."
 Credits:
   Alice: Conception / Programmation
   Yutopia: Direction artistique / VFX

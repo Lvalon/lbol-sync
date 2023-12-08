@@ -662,6 +662,7 @@ public class GameResultPanel : UiPanel<GameResultData>
 			levelUpExhibitMask.gameObject.SetActive(value: false);
 			exhibitImage.color = Color.white;
 			sideTip.SetActive(value: true);
+			levelUpExhibit.OpenTooltip();
 		}
 		else
 		{
@@ -706,6 +707,7 @@ public class GameResultPanel : UiPanel<GameResultData>
 				}
 				levelUpExhibitMask.gameObject.SetActive(value: false);
 				levelUpBgButton.interactable = true;
+				levelUpExhibit.OpenTooltip();
 			});
 			sequence.SetDelay(1f).SetUpdate(isIndependentUpdate: true);
 		}

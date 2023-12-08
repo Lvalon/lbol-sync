@@ -27,17 +27,17 @@ public sealed class Yuyuko : EnemyUnit<IRinView>
 
 	private int _attackWithDebuffTurn;
 
+	private int _vacancy;
+
+	private int _summonTurn;
+
 	private int _shootIndicator;
+
+	private int _debuffCount;
 
 	private MoveType Next { get; set; }
 
 	private string SpellCard => GetSpellCardName(5, 6);
-
-	private int Vacancy { get; set; }
-
-	private int SummonTurn { get; set; }
-
-	private int DebuffCount { get; set; }
 
 	protected override void OnEnterBattle(BattleController battle)
 	{
@@ -53,7 +53,7 @@ public sealed class Yuyuko : EnemyUnit<IRinView>
 			CountDown = 2;
 			_attackWithDebuffTurn = 4;
 		}
-		DebuffCount = 2;
+		_debuffCount = 2;
 		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
 		View?.SetOrb("YuyukoTrail", 0);
 		View?.SetOrb("YuyukoTrail", 1);
@@ -118,13 +118,13 @@ public sealed class Yuyuko : EnemyUnit<IRinView>
 		int i;
 		for (i = 0; i < 2; i++)
 		{
-			if (Battle.EnemyGroup.Alives.All((EnemyUnit enemy) => enemy.RootIndex != i))
+			if (Battle.AllAliveEnemies.All((EnemyUnit enemy) => enemy.RootIndex != i))
 			{
 				yield return new SpawnEnemyAction<Wangling>(this, i);
 			}
 		}
-		SummonTurn = 0;
-		Vacancy = 4;
+		_summonTurn = 0;
+		_vacancy = 4;
 	}
 
 	private IEnumerable<BattleAction> SpellActions()
@@ -142,12 +142,12 @@ public sealed class Yuyuko : EnemyUnit<IRinView>
 		case MoveType.Shoot:
 			if (_shootIndicator == 0)
 			{
-				yield return AttackMove(GetMove(0), Gun1, Damage1, 3, isAccuracy: false, multiGun: false, withSpell: true);
+				yield return AttackMove(GetMove(0), Gun1, Damage1, 3, isAccuracy: false, "Instant", withSpell: true);
 				_shootIndicator = 1;
 			}
 			else
 			{
-				yield return AttackMove(GetMove(1), Gun2, Damage2, 2, isAccuracy: false, multiGun: false, withSpell: true);
+				yield return AttackMove(GetMove(1), Gun2, Damage2, 2, isAccuracy: false, "Instant", withSpell: true);
 				_shootIndicator = 0;
 			}
 			if (TurnCounter > _attackWithDebuffTurn)
@@ -161,7 +161,7 @@ public sealed class Yuyuko : EnemyUnit<IRinView>
 			break;
 		case MoveType.Debuff:
 			yield return new SimpleEnemyMove(Intention.NegativeEffect().WithMoveName(GetMove(3)), DebuffActions());
-			DebuffCount = 5;
+			_debuffCount = 5;
 			break;
 		case MoveType.Summon:
 			yield return new SimpleEnemyMove(Intention.Spawn().WithMoveName(GetMove(4)), SummonActions());
@@ -183,26 +183,24 @@ public sealed class Yuyuko : EnemyUnit<IRinView>
 	{
 		int countDown = CountDown - 1;
 		CountDown = countDown;
-		countDown = DebuffCount - 1;
-		DebuffCount = countDown;
-		int num = Battle.EnemyGroup.Alives.Count();
+		_debuffCount--;
+		int num = Battle.AllAliveEnemies.Count();
 		int num2 = 3 - num;
-		Vacancy -= num2;
+		_vacancy -= num2;
 		if (CountDown <= 0)
 		{
 			Next = MoveType.Spell;
 			return;
 		}
-		if (Vacancy <= 0)
+		if (_vacancy <= 0)
 		{
 			Next = MoveType.Summon;
 			return;
 		}
-		countDown = SummonTurn + 1;
-		SummonTurn = countDown;
-		Next = (SummonTurn % 3) switch
+		_summonTurn++;
+		Next = (_summonTurn % 3) switch
 		{
-			1 => (DebuffCount <= 0) ? MoveType.Debuff : MoveType.Shoot, 
+			1 => (_debuffCount <= 0) ? MoveType.Debuff : MoveType.Shoot, 
 			2 => (num >= 2) ? MoveType.DefendBuff : MoveType.Shoot, 
 			_ => MoveType.Shoot, 
 		};

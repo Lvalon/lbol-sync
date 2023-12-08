@@ -7,4 +7,7 @@ namespace LBoL.Core.GapOptions;
 public sealed class GetRareCard : GapOption
 {
 	public override GapOptionType Type => GapOptionType.GetRareCard;
+
+	[UsedImplicitly]
+	public int Value { get; set; }
 }

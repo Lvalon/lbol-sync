@@ -1,6 +1,6 @@
 using LBoL.Core;
 using LBoL.Core.Adventures;
-using LBoL.EntityLib.Cards.Other.Adventure;
+using LBoL.EntityLib.Cards.Adventure;
 using Yarn;
 
 namespace LBoL.EntityLib.Adventures.Stage1;

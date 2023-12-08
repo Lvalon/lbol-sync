@@ -55,7 +55,7 @@ public class TooltipsLayer : UiPanel
 		cardWidget.GetComponent<CanvasGroup>().blocksRaycasts = false;
 		cardWidget.Card = relativeCard;
 		RectTransform rectTransform = cardWidget.RectTransform;
-		rectTransform.localScale = new Vector3(0.85f, 0.85f);
+		rectTransform.localScale = new Vector3(0.85f, 0.85f, 1f);
 		return rectTransform;
 	}
 

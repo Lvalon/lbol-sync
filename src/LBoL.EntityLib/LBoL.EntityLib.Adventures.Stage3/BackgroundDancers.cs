@@ -265,7 +265,7 @@ public sealed class BackgroundDancers : Adventure
 				SourceType = VisualSourceType.Vn,
 				Index = 1
 			});
-			if (exhibitReward is Cookie && GameRun.IsAutoSeed && GameRun.JadeBox.Empty())
+			if (exhibitReward is Cookie && GameRun.IsAutoSeed && GameRun.JadeBoxes.Empty())
 			{
 				GameRun.AchievementHandler.UnlockAchievement(AchievementKey.CookieInBackdoor);
 			}

@@ -1403,7 +1403,8 @@ public class BattleManaPanel : UiPanel
 				int num3 = ((baseManaWidget != null) ? baseManaWidget.BattleManaAmount : 0);
 				if (range.Count() == 1)
 				{
-					BattleManaWidget widget = list[range.Start];
+					List<BattleManaWidget> list3 = list;
+					BattleManaWidget widget = list3[range.Start.GetOffset(list3.Count)];
 					foreach (BaseManaWidget item4 in list2)
 					{
 						num = Math.Max(panel.PlayManaGainEffect(color, item4.CenterWorldPosition, GetTargetCenterWorldPosition(widget)), num);
@@ -1620,7 +1621,8 @@ public class BattleManaPanel : UiPanel
 		UnityEngine.Debug.Log(string.Format("RefundBack({0}), queue = [{1}]", consumingMana, string.Join(", ", _consumingDeque)));
 		if (_consumingDeque.Count > 0)
 		{
-			ConsumingManaWidgets consumingManaWidgets = _consumingDeque[^1];
+			List<ConsumingManaWidgets> consumingDeque = _consumingDeque;
+			ConsumingManaWidgets consumingManaWidgets = consumingDeque[consumingDeque.Count - 1];
 			if (consumingMana.Unpooled != consumingManaWidgets.Value.Unpooled || consumingMana.Pooled != consumingManaWidgets.Value.Pooled)
 			{
 				UnityEngine.Debug.LogError($"Refunding back mana {consumingMana} not equal to queue back {consumingManaWidgets.Value}");

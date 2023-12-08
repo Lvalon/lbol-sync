@@ -25,7 +25,7 @@ using UnityEngine;
 
 namespace LBoL.Presentation.Units;
 
-public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitView
+public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitView, IKokoroView
 {
 	public enum ShootStatus
 	{
@@ -87,15 +87,21 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private const float BlinkMax = 5f;
 
+	private const int NormalTrack = 0;
+
+	private const int BlinkEyeTrack = 1;
+
+	private const int FlyTrack = 2;
+
 	private bool _hasPose;
 
 	private bool _posing;
 
 	private float _poseTimer;
 
-	private const float PoseMin = 30f;
+	private const float PoseMin = 32f;
 
-	private const float PoseMax = 35f;
+	private const float PoseMax = 40f;
 
 	private bool _isHidden;
 
@@ -271,7 +277,8 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			{
 				_bothShield = _comingDamage.DamageShielded > 0f;
 			}
-			if (HitType == HitType.Block || HitType == HitType.Shield)
+			HitType hitType = HitType;
+			if (hitType == HitType.Block || hitType == HitType.Shield)
 			{
 				WillCrash = _comingDamage.Damage > 0f;
 			}
@@ -463,7 +470,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 				{
 					foreach (UnitView target in _gunInShooting.Targets)
 					{
-						target.Hit(lastWave: true);
+						target.Hit(lastWave: true, _gunInShooting.ForceHitAnimationSpeed, ignoreCoolDown: true);
 					}
 				}
 				_gunInShooting.LastWaveHit();
@@ -485,7 +492,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			}
 			if (_posing && GameMaster.ShowPoseAnimation)
 			{
-				_poseTimer -= 1f / 60f;
+				_poseTimer -= 1f / 60f / Time.timeScale;
 				if (_poseTimer < 0f)
 				{
 					Pose();
@@ -514,7 +521,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		Vector2 vector = SequenceKeys[SequenceIndicator];
 		if (SequenceTimer >= vector.x)
 		{
-			CurrentTrack.TimeScale = vector.y * 1f;
+			CurrentTrack.TimeScale = vector.y;
 			int sequenceIndicator = SequenceIndicator + 1;
 			SequenceIndicator = sequenceIndicator;
 		}
@@ -1033,7 +1040,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		EffectManager.ModifyEffect(EffectManager.CreateEffect(effectName, effectRoot, local: true), isShield ? _shieldRadius : _blockRadius);
 	}
 
-	public void Hit(bool lastWave = false, float animationSpeed = 1f)
+	public void Hit(bool lastWave = false, float animationSpeed = 1f, bool ignoreCoolDown = false)
 	{
 		switch (HitType)
 		{
@@ -1055,7 +1062,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		case HitType.Body:
 			if (!ComingDamage.ZeroDamage)
 			{
-				HitAnimation(animationSpeed);
+				HitAnimation(animationSpeed, ignoreCoolDown);
 			}
 			break;
 		default:
@@ -1069,7 +1076,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		{
 			if (Crashing | lastWave)
 			{
-				Crash(_bothShield, block: true);
+				Crash(_bothShield, block: true, speed);
 			}
 			else
 			{
@@ -1088,7 +1095,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		{
 			if (Crashing | lastWave)
 			{
-				Crash(shield: true, block: false);
+				Crash(shield: true, block: false, speed);
 			}
 			else
 			{
@@ -1144,7 +1151,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		}
 	}
 
-	private void Crash(bool shield, bool block)
+	private void Crash(bool shield, bool block, float speed)
 	{
 		if (Guarding)
 		{
@@ -1153,14 +1160,14 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		}
 		if (!Crashing)
 		{
-			StartCoroutine(CrashRunner(shield, block));
+			StartCoroutine(CrashRunner(shield, block, speed));
 		}
 	}
 
-	private IEnumerator CrashRunner(bool shield, bool block)
+	private IEnumerator CrashRunner(bool shield, bool block, float speed)
 	{
 		Crashing = true;
-		CrashAnimation();
+		CrashAnimation(speed);
 		UpdateShieldColliders();
 		AudioManager.PlaySfx("ShieldCrash");
 		if (shield)
@@ -1272,7 +1279,6 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private void SetAnimation(string order, float speed = 1f, bool stop = false)
 	{
-		speed *= 1f;
 		if (UsingSpine)
 		{
 			CurrentTrack = null;
@@ -1287,7 +1293,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			order = order.ToLower();
 			if (AllAnimationNames.Contains(order))
 			{
-				State.SetAnimation(1, order, loop: false).TimeScale = speed;
+				State.SetAnimation(0, order, loop: false).TimeScale = speed;
 				if (!stop)
 				{
 					SpineIdle(add: true);
@@ -1297,7 +1303,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			string text = order.Where((char c) => !char.IsNumber(c)).Aggregate(null, (string current, char c) => current + c);
 			if (AllAnimationNames.Contains(text))
 			{
-				State.SetAnimation(1, text, loop: false).TimeScale = speed;
+				State.SetAnimation(0, text, loop: false).TimeScale = speed;
 				if (!stop)
 				{
 					SpineIdle(add: true);
@@ -1318,11 +1324,11 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	{
 		if (add)
 		{
-			State.AddAnimation(1, "idle", loop: true, 0f).TimeScale = 1f;
+			State.AddAnimation(0, "idle", loop: true, 0f);
 		}
 		else
 		{
-			State.SetAnimation(1, "idle", loop: true).TimeScale = 1f;
+			State.SetAnimation(0, "idle", loop: true);
 		}
 		if (_hasBlink)
 		{
@@ -1352,16 +1358,12 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	private void Blink()
 	{
 		_blinkTimer = UnityEngine.Random.Range(2f, 5f);
-		State.SetAnimation(0, "blink", loop: false);
+		State.SetAnimation(1, "blink", loop: false);
 	}
 
 	private void StartPosing()
 	{
-		_poseTimer = UnityEngine.Random.Range(30f, 35f);
-		if (Time.timeScale > 0f)
-		{
-			_poseTimer *= Time.timeScale;
-		}
+		_poseTimer = UnityEngine.Random.Range(32f, 40f);
 		_posing = true;
 	}
 
@@ -1396,12 +1398,12 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 				{
 					timeScale = speeds[0];
 				}
-				State.SetAnimation(1, order + "start", loop: false).TimeScale = timeScale;
-				State.AddAnimation(1, order + "loop", loop: true, 0f);
+				State.SetAnimation(0, order + "start", loop: false).TimeScale = timeScale;
+				State.AddAnimation(0, order + "loop", loop: true, 0f);
 			}
 			else if (AllAnimationNames.Contains(order))
 			{
-				TrackEntry trackEntry = State.SetAnimation(1, order, loop: false);
+				TrackEntry trackEntry = State.SetAnimation(0, order, loop: false);
 				trackEntry.TimeScale = 1f;
 				StartSequence(trackEntry, keyTimes, speeds);
 			}
@@ -1448,7 +1450,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			order = order.ToLower();
 			if (AllAnimationNames.Contains(order + "end"))
 			{
-				State.SetAnimation(1, order + "end", loop: false).TimeScale = speed;
+				State.SetAnimation(0, order + "end", loop: false).TimeScale = speed;
 			}
 			SpineIdle(add: true);
 		}
@@ -1463,7 +1465,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		SetAnimation("defend");
 	}
 
-	private void GrazeAnimation(float speed = 1f)
+	private void GrazeAnimation(float speed)
 	{
 		if (!_invincible)
 		{
@@ -1480,17 +1482,17 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		}
 	}
 
-	private void CrashAnimation()
+	private void CrashAnimation(float speed)
 	{
 		if (!_invincible)
 		{
-			SetAnimation("crash");
+			SetAnimation("crash", speed);
 		}
 	}
 
-	private void HitAnimation(float speed = 1f)
+	private void HitAnimation(float speed, bool ignoreCoolDown)
 	{
-		if (!_invincible && LifeTime - LastHitTime > _hitRep)
+		if (!_invincible && (ignoreCoolDown || LifeTime - LastHitTime > _hitRep))
 		{
 			SetAnimation("hit", speed);
 			LastHitTime = LifeTime;
@@ -2265,6 +2267,13 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	public IEnumerator RecycleOrb()
 	{
+		yield return new WaitForSeconds(0.1f);
+	}
+
+	public IEnumerator SwitchToFace(SkirtColor skirtColor)
+	{
+		State.SetAnimation(3, "switch", loop: false);
+		State.SetAnimation(4, "face" + skirtColor.ToString().ToLower(), loop: false);
 		yield return new WaitForSeconds(0.1f);
 	}
 }

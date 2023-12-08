@@ -8,6 +8,7 @@ title: Main
 <<lEnemyName Hecatia>>
 "Come on, let’s support Kaguya-chan!" #line:008fa52
 <<optionExhibit 1 IdolTshirt>>
+<<optionExhibit 2 IdolTshirt SetToLarge>>
 -> [Receive Clothes] Gain Exhibit: |Idol T-Shirt|. #line:0678716
     <<lPlayerName>>
     "Free? Then let's have one." #line:0ba9037
@@ -15,6 +16,13 @@ title: Main
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Hecatia>>
     "Remember to wear it for everyone to see!" #line:0670be2
+-> [Trade Clothes] Gain Exhibit: |Idol T-Shirt (Large)|. #line:01566ec
+    <<lPlayerName>>
+    "Free? Then let's have one. And make it large." #line:059fbd3
+    <<gainExhibit IdolTshirt SetToLarge>>
+    <<crossfadeAdventureImage "2" 0.2>>
+    <<lEnemyName Hecatia>>
+    "Remember to wear it for everyone to see!" #line:0ba87b6
 -> [Leave] Nothing happens. #line:00d22b0
     <<crossfadeAdventureImage "3" 0.2>>
     <<lPlayerName>>

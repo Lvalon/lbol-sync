@@ -23,7 +23,7 @@ public sealed class PerfectServant : Card
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return BuffAction<PerfectServantUSe>(SynergyAmount(consumingMana, ManaColor.Blue));
-		yield return BuffAction<PerfectServantWSe>(SynergyAmount(consumingMana, ManaColor.White, 2), 0, IsUpgraded ? 1 : 0);
+		yield return BuffAction<PerfectServantUSe>(SynergyAmount(consumingMana, ManaColor.Blue) * Value2);
+		yield return BuffAction<PerfectServantWSe>(SynergyAmount(consumingMana, ManaColor.White, 2) * Value1);
 	}
 }

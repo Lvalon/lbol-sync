@@ -75,13 +75,13 @@ public abstract class TerminatorOrigin : Drone
 		else if (num < Count1 / 2)
 		{
 			yield return PerformAction.Chat(this, "Chat.Terminator2".Localize(), 2.5f, 0.2f);
-			yield return new HealAction(this, this, Count1 / 2, HealType.Base, 1f);
+			yield return new HealAction(this, this, Count1 / 2, HealType.Normal, 1f);
 			yield return new ApplyStatusEffectAction<Firepower>(this, 1);
 		}
 		else
 		{
 			yield return PerformAction.Chat(this, "Chat.Terminator3".Localize(), 2.5f, 0.2f);
-			yield return new HealAction(this, this, Count1, HealType.Base, 1f);
+			yield return new HealAction(this, this, Count1, HealType.Normal, 1f);
 		}
 	}
 

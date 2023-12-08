@@ -17,6 +17,6 @@ public sealed class DreamYoumu : EnemyUnit
 
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()
 	{
-		yield return AttackMove(GetSpellCardName(null, 0), Gun1, Damage1, 3, isAccuracy: false, multiGun: true);
+		yield return AttackMove(GetSpellCardName(null, 0), Gun1, Damage1, 3, isAccuracy: false, Gun1);
 	}
 }

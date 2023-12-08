@@ -7,7 +7,7 @@ using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
-using LBoL.EntityLib.Cards.Other.Enemy;
+using LBoL.EntityLib.Cards.Enemy;
 using LBoL.EntityLib.StatusEffects.Enemy;
 using UnityEngine;
 
@@ -113,10 +113,10 @@ public sealed class Aya : EnemyUnit
 		switch (Next)
 		{
 		case MoveType.ShootAccuracy:
-			yield return AttackMove(GetMove(0), Gun2, Damage2 + EnemyBattleRng.NextInt(0, 2), 1, isAccuracy: true, multiGun: false, withSpell: true);
+			yield return AttackMove(GetMove(0), Gun2, Damage2 + EnemyBattleRng.NextInt(0, 2), 1, isAccuracy: true, "Instant", withSpell: true);
 			break;
 		case MoveType.DoubleShoot:
-			yield return AttackMove(GetMove(1), Gun1, Damage1 + EnemyBattleRng.NextInt(0, 1), 2, isAccuracy: false, multiGun: false, withSpell: true);
+			yield return AttackMove(GetMove(1), Gun1, Damage1 + EnemyBattleRng.NextInt(0, 1), 2, isAccuracy: false, "Instant", withSpell: true);
 			break;
 		case MoveType.AyaNews:
 			yield return new SimpleEnemyMove(Intention.AddCard().WithMoveName(GetMove(2)), AyaNewsActions());

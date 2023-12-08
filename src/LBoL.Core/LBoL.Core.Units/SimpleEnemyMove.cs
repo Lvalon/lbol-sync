@@ -15,6 +15,13 @@ public class SimpleEnemyMove : IEnemyMove
 		Actions = actions;
 	}
 
+	public SimpleEnemyMove(Intention intention, BattleAction action)
+	{
+		IEnumerable<BattleAction> enumerable = new BattleAction[1] { action };
+		Intention = intention;
+		Actions = enumerable;
+	}
+
 	public SimpleEnemyMove(Intention intention)
 	{
 		Intention = intention;

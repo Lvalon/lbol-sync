@@ -14,7 +14,10 @@ public sealed class ShanliangDengpao : Exhibit
 		HandleGameRunEvent(GameRun.GapOptionsGenerating, (StationEventArgs args) =>
 		{
 			NotifyActivating();
-			((GapStation)args.Station).GapOptions.Add(Library.CreateGapOption<GetRareCard>());
+			GapStation gapStation = (GapStation)args.Station;
+			GetRareCard getRareCard = Library.CreateGapOption<GetRareCard>();
+			getRareCard.Value = Value1;
+			gapStation.GapOptions.Add(getRareCard);
 		});
 	}
 }

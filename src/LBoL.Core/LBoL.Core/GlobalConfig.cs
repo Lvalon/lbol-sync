@@ -95,7 +95,7 @@ public static class GlobalConfig
 
 	public const int OpponentCandidateCount = 3;
 
-	public const float TurboModeTimeScale = 1.6f;
+	public const float TurboModeTimeScale = 2f;
 
 	public const float DefaultAnimationOccupationTime = 0.2f;
 
@@ -104,8 +104,6 @@ public static class GlobalConfig
 	public const float BaseTimeStep = 1f / 60f;
 
 	public const int BaseTickPerSecond = 60;
-
-	public const float TimeScale = 1f;
 
 	public const int PieceInGun = 100;
 
@@ -159,6 +157,12 @@ public static class GlobalConfig
 
 	public static readonly Color UpgradedGreen = new Color32(95, byte.MaxValue, 153, byte.MaxValue);
 
+	public static readonly Color GameResultFail = new Color(0.7f, 0f, 0f, 1f);
+
+	public static readonly Color GameResultNormal = new Color(0.7f, 0.7f, 0.9f, 1f);
+
+	public static readonly Color GameResultTrue = new Color(1f, 1f, 0.8f, 1f);
+
 	public static readonly IReadOnlyDictionary<char, Color> ColorCodeTable = new Dictionary<char, Color>
 	{
 		['b'] = DefaultGeneralColor,
@@ -178,4 +182,6 @@ public static class GlobalConfig
 		['c'] = Color.cyan,
 		['r'] = Color.red
 	};
+
+	public static string TurboModeTimeScaleString => 2f.ToString("G0");
 }

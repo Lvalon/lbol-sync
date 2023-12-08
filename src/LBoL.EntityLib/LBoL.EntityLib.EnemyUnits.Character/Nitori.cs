@@ -106,7 +106,7 @@ public sealed class Nitori : EnemyUnit
 			Next = MoveType.Shoot;
 			break;
 		case MoveType.Shoot:
-			yield return AttackMove(GetMove(1), Gun1, Damage1, 2, isAccuracy: false, multiGun: false, withSpell: true);
+			yield return AttackMove(GetMove(1), Gun1, Damage1, 2, isAccuracy: false, "Instant", withSpell: true);
 			break;
 		case MoveType.Defend:
 			yield return new SimpleEnemyMove(Intention.Defend().WithMoveName(GetMove(2)), GuangxueMicaiToAll());

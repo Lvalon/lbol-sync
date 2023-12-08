@@ -3,7 +3,7 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Units;
-using LBoL.EntityLib.Cards.Other.Adventure;
+using LBoL.EntityLib.Cards.Adventure;
 using LBoL.EntityLib.StatusEffects.Basic;
 using LBoL.EntityLib.StatusEffects.Enemy;
 

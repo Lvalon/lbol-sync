@@ -1,4 +1,8 @@
+using System.Collections.Generic;
 using JetBrains.Annotations;
+using LBoL.Core.Battle;
+using LBoL.Core.Battle.BattleActions;
+using LBoL.Core.Cards;
 using LBoL.Core.Units;
 
 namespace LBoL.Core.Exhibits;
@@ -18,5 +22,19 @@ public sealed class YichuiPiao : Exhibit
 		GameRunController gameRun = GameRun;
 		int yichuiPiaoFlag = gameRun.YichuiPiaoFlag - 1;
 		gameRun.YichuiPiaoFlag = yichuiPiaoFlag;
+	}
+
+	protected override void OnEnterBattle()
+	{
+		ReactBattleEvent(Battle.Player.TurnStarted, OnPlayerTurnStarted);
+	}
+
+	private IEnumerable<BattleAction> OnPlayerTurnStarted(GameEventArgs args)
+	{
+		if (Battle.Player.TurnCounter == 1)
+		{
+			NotifyActivating();
+			yield return new AddCardsToHandAction(Library.CreateCards<Xiaozhuo>(Value1));
+		}
 	}
 }

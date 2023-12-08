@@ -8,7 +8,7 @@ using LBoL.ConfigData;
 using LBoL.Core;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
-using LBoL.EntityLib.Cards.Other.Adventure;
+using LBoL.EntityLib.Cards.Adventure;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using UnityEngine;
@@ -36,7 +36,7 @@ public class GameRunVisualPanel : UiPanel
 
 	public override PanelLayer Layer => PanelLayer.Top;
 
-	private Button _deckButton => UiManager.GetPanel<SystemBoard>().DeckButton;
+	private static Button DeckButton => UiManager.GetPanel<SystemBoard>().deckButton;
 
 	protected override void OnEnterBattle()
 	{
@@ -76,7 +76,7 @@ public class GameRunVisualPanel : UiPanel
 		{
 			GameRun.Stats.TotalGainTreasure += action.Money;
 			Debug.Log(GameRun.Stats.TotalGainTreasure);
-			if (GameRun.Stats.TotalGainTreasure >= 800 && GameRun.IsAutoSeed && GameRun.JadeBox.Empty())
+			if (GameRun.Stats.TotalGainTreasure >= 800 && GameRun.IsAutoSeed && GameRun.JadeBoxes.Empty())
 			{
 				GameMaster.UnlockAchievement(AchievementKey.MikeAdventure);
 			}
@@ -89,17 +89,18 @@ public class GameRunVisualPanel : UiPanel
 		using IEnumerator<CardWidget> enumerator = (sourceWidgets ?? Enumerable.Empty<CardWidget>()).GetEnumerator();
 		int count = list.Count;
 		int num = 0;
-		foreach (var item2 in list.WithIndices())
+		foreach (var item3 in list.WithIndices())
 		{
-			Card item = item2.elem;
+			int item = item3.index;
+			Card item2 = item3.elem;
 			Transform parent = Utils.CreateGameObject(cardFlyLayer, "CardFlyParent").transform;
 			CardWidget widget = (enumerator.MoveNext() ? enumerator.Current : null);
 			if (widget != null)
 			{
-				if (widget.Card != item)
+				if (widget.Card != item2)
 				{
-					Debug.LogError("$[GameRunVisualPanel] Source widget card " + item.DebugName + " is not the card adding (" + item.DebugName + ")");
-					widget.Card = item;
+					Debug.LogError("$[GameRunVisualPanel] Source widget card " + item2.DebugName + " is not the card adding (" + item2.DebugName + ")");
+					widget.Card = item2;
 				}
 				parent.position = widget.transform.position;
 				widget.transform.SetParent(parent);
@@ -109,7 +110,7 @@ public class GameRunVisualPanel : UiPanel
 				parent.localPosition = new Vector3((count - 1) * -200 + num * 400, 0f, 0f);
 				num++;
 				widget = UnityEngine.Object.Instantiate(cardPrefab, parent);
-				widget.Card = item;
+				widget.Card = item2;
 			}
 			if (widget.TryGetComponent<ShowingCard>(out var component))
 			{
@@ -119,8 +120,8 @@ public class GameRunVisualPanel : UiPanel
 			GameObject gameObject = UnityEngine.Object.Instantiate(cardFlyTrail, parent);
 			AudioManager.PlayUi("CardFly");
 			int num2 = UnityEngine.Random.Range(100, 200);
-			DOTween.Sequence().Append(gameObject.GetOrAddComponent<CanvasGroup>().DOFade(1f, 0.2f).From(0f)).AppendInterval(waitingTime)
-				.Append(parent.DOMove(_deckButton.transform.position, 0.4f).SetEase(Ease.InSine).OnComplete(() =>
+			DOTween.Sequence().Append(gameObject.GetOrAddComponent<CanvasGroup>().DOFade(1f, 0.2f).From(0f)).AppendInterval(waitingTime + 0.05f * (float)item)
+				.Append(parent.DOMove(DeckButton.transform.position, 0.4f).SetEase(Ease.InSine).OnComplete(() =>
 				{
 					UnityEngine.Object.Destroy(widget.gameObject);
 				}))
@@ -132,7 +133,8 @@ public class GameRunVisualPanel : UiPanel
 					.SetLoops(2, LoopType.Yoyo))
 				.AppendCallback(() =>
 				{
-					ImageBlink(_deckButton.image);
+					ImageBlink(DeckButton.image);
+					UiManager.GetPanel<SystemBoard>().OnDeckChanged();
 				})
 				.AppendInterval(2f)
 				.AppendCallback(() =>
@@ -166,11 +168,11 @@ public class GameRunVisualPanel : UiPanel
 		PlayAddToDeckEffect(cards);
 	}
 
-	private void ImageBlink(Image image)
+	private static void ImageBlink(Component image)
 	{
 		Transform trans = image.transform;
 		trans.DOKill();
-		trans.DOScale(new Vector3(1.2f, 1.2f), 0.05f).From(Vector3.one).OnComplete(() =>
+		trans.DOScale(new Vector3(1.2f, 1.2f, 1f), 0.05f).From(Vector3.one).OnComplete(() =>
 		{
 			trans.DOScale(Vector3.one, 0.05f);
 		})

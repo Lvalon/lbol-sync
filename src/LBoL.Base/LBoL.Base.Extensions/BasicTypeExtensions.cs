@@ -148,7 +148,8 @@ public static class BasicTypeExtensions
 		{
 			throw new ArgumentException(src + " is not starts with " + start);
 		}
-		return src[start.Length..];
+		int length = start.Length;
+		return src.Substring(length, src.Length - length);
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -158,7 +159,8 @@ public static class BasicTypeExtensions
 		{
 			return src;
 		}
-		return src[start.Length..];
+		int length = start.Length;
+		return src.Substring(length, src.Length - length);
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -168,7 +170,8 @@ public static class BasicTypeExtensions
 		{
 			throw new ArgumentException(src + " is not ends with " + end);
 		}
-		return src[..^end.Length];
+		int length = end.Length;
+		return src.Substring(0, src.Length - length);
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -178,7 +181,8 @@ public static class BasicTypeExtensions
 		{
 			return src;
 		}
-		return src[..^end.Length];
+		int length = end.Length;
+		return src.Substring(0, src.Length - length);
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]

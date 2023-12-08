@@ -49,7 +49,7 @@ public sealed class GapStation : Station
 			{
 				Debug.LogError("DrinkTea invoked while already has rewards");
 			}
-			AddReward(Stage.GetDrinkTeaCardReward());
+			AddReward(Stage.GetDrinkTeaCardReward(drinkTea));
 		}
 	}
 

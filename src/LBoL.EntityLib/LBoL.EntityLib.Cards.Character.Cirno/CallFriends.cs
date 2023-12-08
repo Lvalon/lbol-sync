@@ -26,8 +26,6 @@ public sealed class CallFriends : Card
 		typeof(ClownpieceFriend)
 	};
 
-	public override bool UpgradeReplaceImage => true;
-
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		List<Card> cards = Battle.RollCards(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.OnlyFriend), Value1, (CardConfig config) => config.Cost.Amount < 5).ToList();

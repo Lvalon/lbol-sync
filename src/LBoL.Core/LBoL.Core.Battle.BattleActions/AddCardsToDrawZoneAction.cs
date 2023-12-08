@@ -6,13 +6,16 @@ namespace LBoL.Core.Battle.BattleActions;
 
 public class AddCardsToDrawZoneAction : SimpleEventBattleAction<CardsAddingToDrawZoneEventArgs>
 {
-	public AddCardsToDrawZoneAction(IEnumerable<Card> cards, DrawZoneTarget target)
+	public AddCardsType PresentationType { get; }
+
+	public AddCardsToDrawZoneAction(IEnumerable<Card> cards, DrawZoneTarget target, AddCardsType presentationType = AddCardsType.Normal)
 	{
 		Args = new CardsAddingToDrawZoneEventArgs
 		{
 			Cards = cards.ToArray(),
 			DrawZoneTarget = target
 		};
+		PresentationType = presentationType;
 	}
 
 	protected override void PreEventPhase()

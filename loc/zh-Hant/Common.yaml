@@ -55,6 +55,9 @@ Game:
   RoundCounter: 第 {0} 輪
   PlayerNameTurn: '{0}行動'
   PlayerNameTurnCounter: '{0}的第 {1} 回合'
+  TopSuffix: （牌堆頂）
+  BottomSuffix: （牌堆底）
+  TopBottomSuffix: （牌堆頂/底）
 Explain:
   Title: 說明
   RollCard: |-
@@ -78,7 +81,9 @@ Explain:
   RemiliaMeet: |-
     1.替換為相同費用的吸血牌。
     2.替換時保留卡牌的升級性。
-  ShinmyoumaruForge: '攻擊牌替換為攻擊牌，防禦牌替換為防禦牌。'
+  ShinmyoumaruForge: '1.攻擊牌替換爲攻擊牌，防禦牌替換爲防禦牌。
+
+    2.替換時保留卡牌的升級性。'
   SaveWhenSelect: '選擇此項後會立刻保存進度。'
   Power: 能量<sprite="Point" name="Power">
   PowerDescription: |-
@@ -273,7 +278,7 @@ Setting:
   LostFocusMute: 失焦靜音
 
   TurboMode: 加速模式
-  TurboModeDescription: 加快戰鬥演出的速度。
+  TurboModeDescription: "加快戰鬥演出的速度。\n角色動畫、彈幕動畫和遊戲計時的速度提高至 {0} 倍；不會影響UI動畫的速度。"
   Keyword: 關鍵字詳略
   KeywordDescription: |-
     簡潔模式下不顯示關聯到的基礎關鍵字，推薦熟悉遊戲後使用。
@@ -344,6 +349,10 @@ Setting:
     ShowEnemyMoveOrder: 顯示敵方行動順序（按住）
     RebindMessage: 請按下對應“{0}”的按鍵，按 Esc 取消
 
+  ShowCardOrder: 顯示卡牌順序
+  ShowCardOrderDescription: "在卡牌上方顯示它在對應牌組中的順序。\n\n只對可以顯示實際順序的牌組有效（默認是牌庫、棄牌堆和放逐區）。\n\
+    對於抽牌堆和棄牌堆，還會額外指示牌堆頂和牌堆底。\n\n設置爲關閉時，也可以按下「顯示敵人順序鍵」顯示。"
+  TurboPlaying: 演出 {0} 倍加速中
 History:
   Puzzles: '{0}個難題'
   Mana: 法力
@@ -822,11 +831,11 @@ MessageDialog:
   GameRunSaveDiscardedSubText: 玩家檔案並不受此影響
   EarlyAccess: |-
     《東方光耀夜》處於搶先體驗狀態，一切設計都有可能改變。
-    目前我們正在製作可用角色琪露諾、綠色相關的卡牌。
-    在那之後我們會製作古明地戀、故事模式。
+    目前我們正在製作可用角色古明地戀和愛麗絲。
+    更詳細的遊戲更新內容，請查看Steam公告。
 
-    如果遊玩過程中遇到問題，歡迎到 steam 社區或 QQ 群尋求幫助。
-    官方交流群：209636617
+    如果遊玩過程中遇到問題，歡迎到 steam 社區或 QQ 羣尋求幫助。
+    官方交流羣：209636617
 
   # Error
   InvalidProfileName: 無效的檔案名稱

@@ -21,7 +21,7 @@ public sealed class SingleJiandaoSe : StatusEffect
 		if (Battle.Player.IsInTurn)
 		{
 			NotifyActivating();
-			yield return new DamageAction(Owner, Battle.Player, DamageInfo.Reaction(Level));
+			yield return new DamageAction(Owner, Battle.Player, DamageInfo.Reaction(Level), "ZhengxieHit");
 		}
 	}
 }

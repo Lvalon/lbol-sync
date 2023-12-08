@@ -33,6 +33,9 @@ public sealed class GameSettingsSaveData
 	public bool ShowShortcut;
 
 	[DefaultValue(false)]
+	public bool ShowCardOrder;
+
+	[DefaultValue(false)]
 	public bool ShowReload;
 
 	[DefaultValue(true)]

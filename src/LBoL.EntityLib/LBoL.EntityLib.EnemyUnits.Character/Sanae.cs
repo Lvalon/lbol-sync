@@ -6,7 +6,7 @@ using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
-using LBoL.EntityLib.Cards.Other.Enemy;
+using LBoL.EntityLib.Cards.Enemy;
 using LBoL.EntityLib.StatusEffects.Basic;
 using LBoL.EntityLib.StatusEffects.Enemy;
 
@@ -66,7 +66,6 @@ public sealed class Sanae : EnemyUnit
 		yield return new EnemyMoveAction(this, HealMove);
 		yield return PerformAction.Animation(this, "shoot3", 0.5f);
 		yield return new HealAction(this, this, Count1);
-		yield return new RemoveAllNegativeStatusEffectAction(this);
 		yield return new ApplyStatusEffectAction<Amulet>(this, 2);
 		HealCountDown = EnemyMoveRng.NextInt(4, 5);
 	}
@@ -77,7 +76,7 @@ public sealed class Sanae : EnemyUnit
 		{
 		case MoveType.MultiShoot:
 		{
-			yield return AttackMove(MultiShootMove, Gun1, Damage1, 4, isAccuracy: false, multiGun: false, withSpell: true);
+			yield return AttackMove(MultiShootMove, Gun1, Damage1, 4, isAccuracy: false, "InstantSpeed.3", withSpell: true);
 			Sanae sanae = this;
 			Type typeFromHandle = typeof(Weak);
 			int? duration = ((Difficulty == GameDifficulty.Lunatic) ? 3 : 2);
@@ -85,11 +84,12 @@ public sealed class Sanae : EnemyUnit
 			break;
 		}
 		case MoveType.ShootAccuracy:
-			yield return AttackMove(ShootAccuracyMove, Gun2, Damage2, 1, isAccuracy: true, multiGun: false, withSpell: true);
+			yield return AttackMove(ShootAccuracyMove, Gun2, Damage2, 1, isAccuracy: true, "Instant", withSpell: true);
 			yield return AddCardMove(null, typeof(Yueguang), (Difficulty == GameDifficulty.Lunatic) ? 3 : 2);
 			break;
 		case MoveType.Heal:
 			yield return new SimpleEnemyMove(Intention.Heal().WithMoveName(HealMove), HealActions());
+			yield return ClearMove();
 			break;
 		case MoveType.Spell:
 			yield return new SimpleEnemyMove(Intention.SpellCard(Spell), SpellActions());

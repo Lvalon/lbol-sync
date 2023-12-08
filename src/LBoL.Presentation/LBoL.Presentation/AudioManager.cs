@@ -488,8 +488,10 @@ public class AudioManager : Singleton<AudioManager>
 					Debug.LogError("Invalid SFX path: " + path);
 					continue;
 				}
-				string text = path[(num + 1)..num3];
-				string text2 = path[(num3 + 1)..num2];
+				int num4 = num + 1;
+				string text = path.Substring(num4, num3 - num4);
+				num4 = num3 + 1;
+				string text2 = path.Substring(num4, num2 - num4);
 				int length = text.Length;
 				if (length != text2.Length)
 				{
@@ -501,12 +503,14 @@ public class AudioManager : Singleton<AudioManager>
 					Debug.LogError("Invalid SFX path: " + path);
 					continue;
 				}
-				string text3 = path[..num];
-				string text4 = path[(num2 + 1)..];
+				string text3 = path.Substring(0, num);
+				string text4 = path;
+				num4 = num2 + 1;
+				string text5 = text4.Substring(num4, text4.Length - num4);
 				SfxEntry sfxEntry = new SfxEntry(config.Rep, config.Volume);
 				for (int i = result; i <= result2; i++)
 				{
-					string path2 = text3 + i.ToString().PadLeft(length, '0') + text4;
+					string path2 = text3 + i.ToString().PadLeft(length, '0') + text5;
 					try
 					{
 						AudioClip item = ResourcesHelper.LoadSfx(path2);
@@ -530,10 +534,10 @@ public class AudioManager : Singleton<AudioManager>
 		_uiSourceInBgmMixer.outputAudioMixerGroup = _bgmGroup;
 		foreach (UiSoundConfig item3 in UiSoundConfig.AllConfig())
 		{
-			string text5 = item3.Folder + "/" + item3.Path;
-			int num4 = text5.IndexOf('{');
-			int num5 = text5.IndexOf('}');
-			if (num4 < 0 && num5 < 0)
+			string text6 = item3.Folder + "/" + item3.Path;
+			int num5 = text6.IndexOf('{');
+			int num6 = text6.IndexOf('}');
+			if (num5 < 0 && num6 < 0)
 			{
 				try
 				{
@@ -542,41 +546,45 @@ public class AudioManager : Singleton<AudioManager>
 				}
 				catch (Exception ex3)
 				{
-					Debug.LogError("Cannot load Ui at " + text5 + ": " + ex3.Message);
+					Debug.LogError("Cannot load Ui at " + text6 + ": " + ex3.Message);
 				}
 			}
-			else if (num4 >= 0 && num4 < num5)
+			else if (num5 >= 0 && num5 < num6)
 			{
-				if (text5.IndexOf('{', num4 + 1) >= 0 || text5.IndexOf('}', num5 + 1) > 0)
+				if (text6.IndexOf('{', num5 + 1) >= 0 || text6.IndexOf('}', num6 + 1) > 0)
 				{
-					Debug.LogError("Invalid Ui path: " + text5);
+					Debug.LogError("Invalid Ui path: " + text6);
 					continue;
 				}
-				int num6 = text5.IndexOf('-', num4 + 1, num5 - num4 - 1);
-				if (num6 < 0)
+				int num7 = text6.IndexOf('-', num5 + 1, num6 - num5 - 1);
+				if (num7 < 0)
 				{
-					Debug.LogError("Invalid Ui path: " + text5);
+					Debug.LogError("Invalid Ui path: " + text6);
 					continue;
 				}
-				string text6 = text5[(num4 + 1)..num6];
-				string text7 = text5[(num6 + 1)..num5];
-				int length2 = text6.Length;
-				if (length2 != text7.Length)
+				int num4 = num5 + 1;
+				string text7 = text6.Substring(num4, num7 - num4);
+				num4 = num7 + 1;
+				string text8 = text6.Substring(num4, num6 - num4);
+				int length2 = text7.Length;
+				if (length2 != text8.Length)
 				{
-					Debug.LogError("Invalid Ui path: " + text5);
+					Debug.LogError("Invalid Ui path: " + text6);
 					continue;
 				}
-				if (!int.TryParse(text6, out var result3) || !int.TryParse(text7, out var result4) || result3 >= result4)
+				if (!int.TryParse(text7, out var result3) || !int.TryParse(text8, out var result4) || result3 >= result4)
 				{
-					Debug.LogError("Invalid Ui path: " + text5);
+					Debug.LogError("Invalid Ui path: " + text6);
 					continue;
 				}
-				string text8 = text5[..num4];
-				string text9 = text5[(num5 + 1)..];
+				string text9 = text6.Substring(0, num5);
+				string text4 = text6;
+				num4 = num6 + 1;
+				string text10 = text4.Substring(num4, text4.Length - num4);
 				UiEntry uiEntry = new UiEntry(item3.Volume);
 				for (int j = result3; j <= result4; j++)
 				{
-					string path3 = text8 + j.ToString().PadLeft(length2, '0') + text9;
+					string path3 = text9 + j.ToString().PadLeft(length2, '0') + text10;
 					try
 					{
 						AudioClip item2 = ResourcesHelper.LoadUiSound(path3);
@@ -584,14 +592,14 @@ public class AudioManager : Singleton<AudioManager>
 					}
 					catch (Exception ex4)
 					{
-						Debug.LogError("Cannot load Ui at " + text5 + ": " + ex4.Message);
+						Debug.LogError("Cannot load Ui at " + text6 + ": " + ex4.Message);
 					}
 				}
 				_uiTable.Add(item3.Name, uiEntry);
 			}
 			else
 			{
-				Debug.LogError("Invalid Ui path: " + text5);
+				Debug.LogError("Invalid Ui path: " + text6);
 			}
 		}
 		_initialized = true;

@@ -1008,7 +1008,7 @@ public class BattleController
 		ManaGroup manaGroup2 = manaGroup - BattleMana;
 		BattleMana = manaGroup;
 		_turnManaGained += manaGroup2;
-		if (_turnManaGained.Amount >= 30 && GameRun.IsAutoSeed && GameRun.JadeBox.Empty())
+		if (_turnManaGained.Amount >= 30 && GameRun.IsAutoSeed && GameRun.JadeBoxes.Empty())
 		{
 			GameRun.AchievementHandler.UnlockAchievement(AchievementKey.LargeMana);
 		}
@@ -1157,7 +1157,7 @@ public class BattleController
 	internal DamageInfo Damage(Unit source, Unit target, DamageInfo info, GameEntity actionSource)
 	{
 		DamageInfo result = target.TakeDamage(info);
-		if (source != Player && target == Player && result.Damage > 0f)
+		if (!info.DontBreakPerfect && source != Player && target == Player && result.Damage > 0f)
 		{
 			Stats.PlayerDamaged = true;
 		}
@@ -1309,7 +1309,7 @@ public class BattleController
 	{
 		_turnCardUsageHistory.Add(card);
 		_battleCardUsageHistory.Add(card);
-		if (GameRun.IsAutoSeed && GameRun.JadeBox.Empty() && _turnCardUsageHistory.Count == 30)
+		if (GameRun.IsAutoSeed && GameRun.JadeBoxes.Empty() && _turnCardUsageHistory.Count == 30)
 		{
 			GameRun.AchievementHandler.UnlockAchievement(AchievementKey.CardsOneTurn);
 		}

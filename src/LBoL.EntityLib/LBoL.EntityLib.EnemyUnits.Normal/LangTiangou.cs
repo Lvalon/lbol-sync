@@ -43,12 +43,12 @@ public sealed class LangTiangou : EnemyUnit
 		switch (Next)
 		{
 		case MoveType.AttackDefend:
-			yield return AttackMove(GetMove(1), Gun2, Damage1, 1, isAccuracy: false, multiGun: false, withSpell: true);
+			yield return AttackMove(GetMove(1), Gun2, Damage1, 1, isAccuracy: false, "Instant", withSpell: true);
 			yield return DefendMove(this, null, Defend, 0, 0, cast: false);
 			break;
 		case MoveType.AttackDebuff:
 		{
-			yield return AttackMove(GetMove(2), Gun3, Damage2, 1, isAccuracy: false, multiGun: false, withSpell: true);
+			yield return AttackMove(GetMove(2), Gun3, Damage2, 1, isAccuracy: false, "Instant", withSpell: true);
 			LangTiangou langTiangou = this;
 			Type typeFromHandle = typeof(Vulnerable);
 			int? duration = Count1;
@@ -56,7 +56,7 @@ public sealed class LangTiangou : EnemyUnit
 			break;
 		}
 		case MoveType.DoubleAttack:
-			yield return AttackMove(GetMove(0), Gun1, Damage1, 2, isAccuracy: false, multiGun: true, withSpell: true);
+			yield return AttackMove(GetMove(0), Gun1, Damage1, 2, isAccuracy: false, Gun1, withSpell: true);
 			break;
 		default:
 			throw new ArgumentOutOfRangeException();

@@ -25,7 +25,7 @@ public sealed class Potion : Card
 		public void Increase(BattleController battle)
 		{
 			_counter++;
-			if (_counter >= 8 && battle.GameRun.IsAutoSeed && battle.GameRun.JadeBox.Empty())
+			if (_counter >= 8 && battle.GameRun.IsAutoSeed && battle.GameRun.JadeBoxes.Empty())
 			{
 				battle.GameRun.AchievementHandler.UnlockAchievement(AchievementKey.Potion);
 			}

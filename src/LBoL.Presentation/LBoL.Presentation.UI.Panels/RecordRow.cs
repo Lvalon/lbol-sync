@@ -3,6 +3,7 @@ using System.Linq;
 using DG.Tweening;
 using LBoL.Base.Extensions;
 using LBoL.Core;
+using LBoL.Core.Helpers;
 using LBoL.Core.SaveData;
 using LBoL.EntityLib.Exhibits;
 using LBoL.Presentation.I10N;
@@ -67,10 +68,10 @@ public sealed class RecordRow : MonoBehaviour, IPointerClickHandler, IEventSyste
 		TextMeshProUGUI textMeshProUGUI = gameResultText;
 		textMeshProUGUI.text = record.ResultType switch
 		{
-			GameResultType.Failure => "GameResult.Lose".Localize(), 
-			GameResultType.NormalEnd => "GameResult.Win".Localize(), 
-			GameResultType.TrueEndFail => "GameResult.Win".Localize(), 
-			GameResultType.TrueEnd => "GameResult.TrueEnd".Localize(), 
+			GameResultType.Failure => UiUtils.WrapByColor("GameResult.Lose".Localize(), GlobalConfig.GameResultFail), 
+			GameResultType.NormalEnd => UiUtils.WrapByColor("GameResult.Win".Localize(), GlobalConfig.GameResultNormal), 
+			GameResultType.TrueEndFail => UiUtils.WrapByColor("GameResult.Win".Localize(), GlobalConfig.GameResultNormal), 
+			GameResultType.TrueEnd => UiUtils.WrapByColor("GameResult.TrueEnd".Localize(), GlobalConfig.GameResultTrue), 
 			_ => throw new ArgumentOutOfRangeException(), 
 		};
 		if (record.Exhibits.Length != 0)

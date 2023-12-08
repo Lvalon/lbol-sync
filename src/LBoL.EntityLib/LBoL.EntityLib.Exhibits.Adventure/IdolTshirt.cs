@@ -10,6 +10,20 @@ namespace LBoL.EntityLib.Exhibits.Adventure;
 [UsedImplicitly]
 public sealed class IdolTshirt : Exhibit
 {
+	private string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
+
+	public override string Name
+	{
+		get
+		{
+			if (Counter != 3)
+			{
+				return base.Name;
+			}
+			return ExtraDescription;
+		}
+	}
+
 	protected override void OnEnterBattle()
 	{
 		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
@@ -18,7 +32,13 @@ public sealed class IdolTshirt : Exhibit
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs args)
 	{
 		NotifyActivating();
-		GameRun.GainMaxHp(Value1);
-		yield return new ApplyStatusEffectAction<LockedOn>(Battle.Player, Value2, null, null, null, 0f, startAutoDecreasing: false);
+		GameRun.GainMaxHp(Counter);
+		yield return new ApplyStatusEffectAction<LockedOn>(Battle.Player, Counter, null, null, null, 0f, startAutoDecreasing: false);
+	}
+
+	[UsedImplicitly]
+	public void SetToLarge()
+	{
+		Counter = 3;
 	}
 }

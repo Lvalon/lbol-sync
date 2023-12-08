@@ -160,7 +160,7 @@ public sealed class UseCardAction : BattleAction
 				exhibit.NotifyActivating();
 				Battle.React(new DrawCardAction(), exhibit, ActionCause.Exhibit);
 			}
-			if (Battle.GameRun.IsAutoSeed && Battle.GameRun.JadeBox.Empty() && Battle.HandZoneAndPlayArea.Count((Card card) => card.Summoned) >= 9)
+			if (Battle.GameRun.IsAutoSeed && Battle.GameRun.JadeBoxes.Empty() && Battle.HandZoneAndPlayArea.Count((Card card) => card.Summoned) >= 9)
 			{
 				Battle.GameRun.AchievementHandler.UnlockAchievement(AchievementKey.Friend);
 			}

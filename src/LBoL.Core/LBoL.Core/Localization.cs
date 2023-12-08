@@ -523,7 +523,7 @@ public static class Localization
 	{
 		if (input.Length > 0 && char.IsLower(input[0]))
 		{
-			return char.ToUpper(input[0]) + input[1..];
+			return char.ToUpper(input[0]) + input.Substring(1, input.Length - 1);
 		}
 		return input;
 	}

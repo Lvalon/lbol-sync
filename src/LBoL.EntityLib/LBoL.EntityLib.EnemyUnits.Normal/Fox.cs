@@ -68,7 +68,7 @@ public sealed class Fox : EnemyUnit
 		switch (Next)
 		{
 		case MoveType.Attack:
-			yield return AttackMove(GetMove(0), Gun1, Damage1, 2, isAccuracy: false, multiGun: false, withSpell: true);
+			yield return AttackMove(GetMove(0), Gun1, Damage1, 2, isAccuracy: false, "Instant", withSpell: true);
 			break;
 		case MoveType.AttackLarge:
 			yield return new SimpleEnemyMove(Intention.SpellCard(GetMove(1), Damage2, isAccuracy: true), SpellActions());

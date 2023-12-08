@@ -148,7 +148,7 @@ public static class Library
 	{
 		if (name.Length > 0 && name.Last() == '+')
 		{
-			Card card = TypeFactory<Card>.CreateInstance(name[..^1]);
+			Card card = TypeFactory<Card>.CreateInstance(name.Substring(0, name.Length - 1));
 			card.Upgrade();
 			return card;
 		}

@@ -318,7 +318,9 @@ YizangnuoWuzhi:
 
 LouguanJian:
   Name: 樓觀劍
-  Description: '{PlayerName}造成攻擊傷害後，施加 {Value1} 層|鎖定|。'
+  Description: '{PlayerName}的第一回合開始時，獲得{Mana}。
+
+    {PlayerName}造成攻擊傷害後，施加 {Value1} 層|鎖定|。'
   FlavorText: 「砍了！」
 
 He3:
@@ -416,7 +418,7 @@ DiyuChepiao:
 
 ShanliangDengpao:
   Name: 閃亮的燈泡
-  Description: 可以在隙間小屋|發想|，獲得一張隨機的稀有牌。
+  Description: 可以在隙間小屋|發想|，從 {Value1} 張隨機的稀有牌中選擇一張加入牌庫。
   FlavorText: 尤里卡！
 
 ZhanshuDaoliqi:
@@ -461,7 +463,7 @@ YuekuangQiang:
 
 YichuiPiao:
   Name: 伊吹瓢
-  Description: 在{PlayerName}的回合內，如果手牌為空，抽一張牌。
+  Description: "在{PlayerName}的回合內，如果手牌為空，抽一張牌。\n{PlayerName}的第一回合開始時，將 {Value1} 張|小酌怡情|加入手中。"
   FlavorText: 能夠無限地湧出酒來。
 
 Yaoshi:
@@ -579,8 +581,9 @@ ShoushiYubi:
 
 Saiqianxiang:
   Name: 賽錢箱
-  Description: 可以在隙間小屋|募捐|，獲得 {Value1} 點<sprite="Point" name="Gold">。
-  FlavorText: 裏面是空的。
+  Description: "取得時，取得 {Value2} 點<sprite=\"Point\" name=\"Gold\">。\n可以在隙間小屋|募捐|，獲得 {Value1} 點<sprite=\"\
+    Point\" name=\"Gold\">。"
+  FlavorText: 裏面是靈夢的全部財產。
 
 Shanbibu:
   Name: 閃避布
@@ -716,7 +719,7 @@ DiannaoPeijian:
 
 HuangyouJiqiren:
   Name: 黃油機器人
-  Description: 在隙間小屋時，|飲茶|時可以選擇一張卡牌加入牌庫。
+  Description: 在隙間小屋時，|飲茶|時可額外從 {Value1} 張卡片中選擇一張加入牌庫。
   FlavorText: |-
     一台對於自己存在意義感到困惑的機器人。
     "What is my purpose?"
@@ -904,9 +907,10 @@ SadinYuebing:
 
 IdolTshirt:
   Name: 偶像 T 恤
-  Description: 戰鬥開始時，{PlayerName}的最大生命值提高 {Value1} 點，受到 {Value2} 層|鎖定|。
+  Description: 戰鬥開始時，{PlayerName}的最大生命值提高 {Counter} 點，受到 {Counter} 層|鎖定|。
   FlavorText: 穿著這個，你受到了周圍人們的側目，臉皮也變厚了。
 
+  ExtraDescription: 偶像 T 恤（大碼）
 Qingshu:
   Name: 情書
   Description: 獲取時，{PlayerName}的最大生命值提高 {Value1} 點。

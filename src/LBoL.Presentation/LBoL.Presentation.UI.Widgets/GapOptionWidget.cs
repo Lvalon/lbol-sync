@@ -29,6 +29,8 @@ public class GapOptionWidget : MonoBehaviour, IPointerEnterHandler, IEventSystem
 
 	public GapOptionsPanel Parent { get; set; }
 
+	public bool Active { get; set; } = true;
+
 	private void Awake()
 	{
 		optionTip.gameObject.SetActive(value: false);
@@ -44,7 +46,10 @@ public class GapOptionWidget : MonoBehaviour, IPointerEnterHandler, IEventSystem
 
 	public void OnPointerClick(PointerEventData eventData)
 	{
-		Parent.OptionClicked(_option);
+		if (Active)
+		{
+			Parent.OptionClicked(_option);
+		}
 	}
 
 	public void OnPointerEnter(PointerEventData eventData)

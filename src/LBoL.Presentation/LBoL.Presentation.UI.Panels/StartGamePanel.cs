@@ -13,6 +13,7 @@ using LBoL.Core.Dialogs;
 using LBoL.Core.Helpers;
 using LBoL.Core.SaveData;
 using LBoL.Core.Units;
+using LBoL.Presentation.UI.Dialogs;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
@@ -124,15 +125,15 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 	[SerializeField]
 	private Button reviewCharacterButton;
 
+	[SerializeField]
+	private CommonButtonWidget replayOpeningButton;
+
 	[Header("上级角色面板")]
 	[SerializeField]
 	private CanvasGroup characterSelectPanel;
 
 	[SerializeField]
 	private CharacterButtonWidget characterSelectButtonTemplate;
-
-	[SerializeField]
-	private GameObject replayOpeningButton;
 
 	[Header("难度")]
 	[SerializeField]
@@ -677,7 +678,20 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 
 	void IInputActionHandler.OnCancel()
 	{
-		if (seedPanelRoot.gameObject.activeSelf)
+		VnPanel panel = UiManager.GetPanel<VnPanel>();
+		if (panel.IsRunning)
+		{
+			if (panel.CanSkipAll)
+			{
+				UiManager.GetDialog<MessageDialog>().Show(new MessageContent
+				{
+					TextKey = "SkipDialog",
+					Buttons = DialogButtons.ConfirmCancel,
+					OnConfirm = panel.SkipAll
+				});
+			}
+		}
+		else if (seedPanelRoot.gameObject.activeSelf)
 		{
 			seedCancelButton.onClick.Invoke();
 		}
@@ -715,6 +729,16 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 				difficultyRightButton.onClick.Invoke();
 			}
 		}
+	}
+
+	public void BeginSkipDialog()
+	{
+		UiManager.GetPanel<VnPanel>().UserSkipDialog(skip: true);
+	}
+
+	public void EndSkipDialog()
+	{
+		UiManager.GetPanel<VnPanel>().UserSkipDialog(skip: false);
 	}
 
 	private void SelectPlayer(int index, bool instant = false)

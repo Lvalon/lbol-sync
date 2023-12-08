@@ -99,7 +99,7 @@ LouguanJianSe:
   Description: '{OwnerName}の攻撃時、対象に|ロックオン|{Level}を付与する。'
 KokoroXi:
   Name: 喜
-  Description: '{OwnerName}のターン終了時、面霊気を一体召喚する。'
+  Description: '{OwnerName}の行動時、面霊気を1体召喚する。（発生済み）'
 InterviewDone:
   Name: 取材完遂
   Description: "{OwnerName}は事件の真相をまとめあげた！\n彼女は《文文。新聞》号外を発行する。"
@@ -222,10 +222,10 @@ RockHard:
   Description: '{OwnerName}の受けるブロックされなかったダメージは{Level}点減少する。'
 KokoroNu:
   Name: 怒
-  Description: '{OwnerName}のターン終了時、全ての敵が{Level}点の|火力|を得る。'
+  Description: '{OwnerName}の行動時、全ての敵が|火力|{Level}を得る。（発生済み）'
 KokoroYou:
   Name: 哀
-  Description: '{OwnerName}のターン終了時、{PlayerName}は|脱力|{Level}を得る。'
+  Description: '{OwnerName}の行動時、{PlayerName}は|脱力|{Level}を受ける。（発生済み）'
 LongLight:
   Name: 光る三脚
   Description: '{OwnerName}はより眩しく輝き、ダメージが増加し、追加する状態異常カードを強化する。'
@@ -327,7 +327,7 @@ ChargingPotionSe:
   Brief: '|ポーション|が使用されるたび、|チャージ|を得る。'
 GainKnifeSe:
   Name: 星剣の舞
-  Description: '{PlayerName}のターン開始時、{Level}枚の|投げナイフ|を手札に加える。'
+  Description: '{PlayerName}のターン開始時、|投げナイフ|を{Level}枚手札に加える。'
   Brief: '{PlayerName}のターン開始時、|投げナイフ|を手札に加える。'
 TimeAuraSe:
   Brief: "{PlayerName}のターン終了時、全ての敵にダメージを与える。\nダメージを受けた敵ごとに数値が 1 減る。"
@@ -447,8 +447,8 @@ PotionBaseDamageSe:
   Brief: '|ポーション|のダメージが増加する。'
 MasterOfCollectionSe:
   Name: 収集家
-  Brief: カードが|保留|されるたび、戦闘終了までランダムコストを減らす。
-  Description: カードが|保留|されるたび、戦闘終了までランダムコストを{Level}点減らす。
+  Brief: カードが|保留|されるたび、戦闘終了までランダムなコストを減らす。
+  Description: カードが|保留|されるたび、戦闘終了までランダムなコストを{Level}点減らす。
 PoisonPotionSe:
   Name: 魔女の大釜
   Brief: '|ポーション|が使用されるたび、|毒|を対象に与える。'
@@ -658,9 +658,9 @@ NextTurnLoseGame:
   Description: 次ターン開始時に死ぬ。
   Brief: 次ターン開始時に死ぬ。
 GrimoireStudySe:
-  Description: '{OwnerName}のターン終了時、|月虹|を手札に加える。'
+  Description: '{OwnerName}のターン終了時、|幻虹|を手札に加える。'
   Name: 黒魔術の本
-  Brief: '{OwnerName}のターン終了時、|月虹|を手札に加える。'
+  Brief: '{OwnerName}のターン終了時、|幻虹|を手札に加える。'
 ShannvAbilitySe:
   Name: 原因不明の熱病
   Description: '{PlayerName}のターン終了時、敵全体に|毒|{Level}を付与する。'
@@ -687,7 +687,7 @@ TiangouOrderSe:
   Brief: '{OwnerName}が攻撃ダメージを受けるたび、{PlayerName}は|ブロック|を得る。'
 RainbowMarketSe:
   Name: 月虹市場
-  Description: カードが|廃棄|されるたび、{Level}枚のランダムなカードを手札に加える。
+  Description: カードが|廃棄|されるたび、ランダムなカードを{Level}枚手札に加える。
   Brief: カードが|廃棄|されるたび、ランダムなカードを手札に加える。
 YachieDefendSe:
   Name: 亀甲地獄
@@ -759,16 +759,19 @@ ShirenKunchongSe:
   Description: '{OwnerName}がデバフを受ける度、{PlayerName}は{Level}|ブロック|を得る。'
 Love:
   Name: 恋心
+  Brief: '{PlayerName}のターン開始時、|恋心|を2失う。カードを3枚引き、||に入る。'
+  Description: "{PlayerName}のターン開始時、|恋心|を2失う。カードを{Draw}枚引き、||に入る。\n"
 MindEnlight:
   Name: 悟り
 MindPeace:
   Name: 平静
 SuperExtraTurn:
-  Brief: "{PlayerName}が|通常ターン|を終了する度、追加ターンを得る。\nこの効果で得た追加ターンでは|ブロック|と|グレイズ|が失われず、カードを{Value1}枚しか使用できない。"
-  Description: "{PlayerName}が|通常ターン|を終了する度、追加ターンを得る。\nこの効果で得た追加ターンでは|ブロック|と|グレイズ|が失われず、カードを{Value1}枚しか使用できない。\n\
+  Brief: "{PlayerName}が|通常ターン|を終了する度、追加ターンを得る。\nこの効果で得た追加ターンでは|ブロック|と|グレイズ|が失われず、カードを{Level}枚しか使用できない。"
+  Description: "{PlayerName}が|通常ターン|を終了する度、追加ターンを得る。\nこの効果で得た追加ターンでは|ブロック|と|グレイズ|が失われず、カードを{Level}枚しか使用できない。\n\
     現在のターン：{StatusString}"
-  ExtraDescription: "{PlayerName}が|通常ターン|を終了する度、追加ターンを得る。\nこの効果で得た追加ターンでは|ブロック|と|グレイズ|が失われず、カードを{Value1}枚しか使用できない。\n\
+  ExtraDescription: "{PlayerName}が|通常ターン|を終了する度、追加ターンを得る。\nこの効果で得た追加ターンでは|ブロック|と|グレイズ|が失われず、カードを{Level}枚しか使用できない。\n\
     現在のターン：{SelfName}の効果による追加ターン。（カードを残り{Count}枚使用できる。）\n"
+  Name: 世紀のダブルエスパー
 NextTurnGainGraze:
   Name: 次ターングレイズ
   Description: '{OwnerName}の次のターン開始時、|グレイズ|{Level}を得る。'
@@ -788,3 +791,28 @@ BrokenTimelineSe:
   Brief: ターン開始時にマナ基盤のマナを得ることができない。
   ExtraDescription: "ターン開始時にマナ基盤のマナを得ることができない。\nまだ発動していない。発動したターンが終了時に{SelfName}が削除される。"
   Name: 壊れた時間軸
+JunkoLily:
+  Name: 殺意の百合
+  Description: '{PlayerName}はカードをプレイするたび、ライフを{Level}失う。'
+TianziRockSe:
+  Name: 絶壁！
+  Brief: '{OwnerName}が受ける攻撃ダメージを減らす。'
+  Description: '{OwnerName}が受ける攻撃ダメージを{Level}減らす。'
+  ExtraDescription: "{OwnerName}が受ける攻撃ダメージを{Level}減らす。\n{OwnerName}は|ロックオン|を受けない。"
+JunkoColor:
+  Name: 溢れ出る瑕穢
+  ExtraDescription: "{PlayerName}の穢れ：深刻。\n{JunkoName}の火力が増加し、「地上穢の純化」が強化される。"
+  Description: '{PlayerName}の穢れ：軽度。'
+  ExtraDescription2: "{PlayerName}の穢れ：耐え難い。\n{JunkoName}の火力が増加し、「地上穢の純化」が強化される。"
+BossAct:
+  Name: ステージ転換
+  Description: "{OwnerName}が{Count}点のダメージを受けた直後に行動する。\n{PlayerName}のターンは終了しません。"
+  Brief: "{OwnerName}がダメージを受けた直後に行動する。\n{PlayerName}のターンは終了しません。"
+KokoroRenzhen:
+  Name: 真剣
+  Description: '{OwnerName}の行動時、全ての|暗黒感情|を解除して{PlayerName}にその数値の{Level}倍の直接ダメージを与える。（発生済み）'
+KokoroDarkPower:
+  Name: 暗黒感情集約
+  Description: "{OwnerName}が次のスペルカード使用する時に、追加で{PlayerName}に直接ダメージを与える。\n{PlayerName}がデバフを受ける度に増加する。"
+MindPassion:
+  Name: 情熱

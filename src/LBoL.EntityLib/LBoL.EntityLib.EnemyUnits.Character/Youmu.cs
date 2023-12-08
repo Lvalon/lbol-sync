@@ -5,7 +5,7 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Units;
-using LBoL.EntityLib.Cards.Other.Enemy;
+using LBoL.EntityLib.Cards.Enemy;
 using LBoL.EntityLib.Exhibits.Adventure;
 using LBoL.EntityLib.StatusEffects.Enemy;
 
@@ -16,7 +16,7 @@ public sealed class Youmu : EnemyUnit
 {
 	private enum MoveType
 	{
-		DoubleAttack,
+		MultiAttack,
 		AttackAndAddCard,
 		Spell
 	}
@@ -33,7 +33,7 @@ public sealed class Youmu : EnemyUnit
 
 	protected override void OnEnterBattle(BattleController battle)
 	{
-		Next = MoveType.DoubleAttack;
+		Next = MoveType.MultiAttack;
 		CountDown = 4;
 		AttackCount = 1;
 		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
@@ -62,12 +62,12 @@ public sealed class Youmu : EnemyUnit
 	{
 		switch (Next)
 		{
-		case MoveType.DoubleAttack:
-			yield return AttackMove(Move0, Gun1, Damage1, Count1, isAccuracy: false, multiGun: true, withSpell: true);
+		case MoveType.MultiAttack:
+			yield return AttackMove(Move0, Gun1, Damage1, Count1, isAccuracy: false, Gun1, withSpell: true);
 			yield return DefendMove(this, null, 0, 0, Defend, cast: false);
 			break;
 		case MoveType.AttackAndAddCard:
-			yield return AttackMove(Move1, Gun2, Damage2, 1, isAccuracy: false, multiGun: false, withSpell: true);
+			yield return AttackMove(Move1, Gun2, Damage2, 1, isAccuracy: false, "Instant", withSpell: true);
 			yield return AddCardMove(null, Library.CreateCards<Wushuai>(Count2), AddCardZone.Draw);
 			break;
 		case MoveType.Spell:
@@ -99,7 +99,7 @@ public sealed class Youmu : EnemyUnit
 		}
 		else
 		{
-			Next = MoveType.DoubleAttack;
+			Next = MoveType.MultiAttack;
 			countDown = AttackCount - 1;
 			AttackCount = countDown;
 		}

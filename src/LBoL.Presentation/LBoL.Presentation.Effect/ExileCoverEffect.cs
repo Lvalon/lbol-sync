@@ -11,8 +11,6 @@ public class ExileCoverEffect : MonoBehaviour
 
 	public Image edge;
 
-	private Material _coverMaterial;
-
 	public ParticleSystem flare;
 
 	public ParticleSystem particles;
@@ -53,9 +51,7 @@ public class ExileCoverEffect : MonoBehaviour
 	{
 		cover.rectTransform.sizeDelta = coverOriginRect;
 		edge.rectTransform.sizeDelta = edgeOriginRect;
-		_coverMaterial = Object.Instantiate(cover.material);
-		cover.material = _coverMaterial;
-		_coverMaterial.SetFloat(DissolveProgress, 1f);
+		cover.material.SetFloat(DissolveProgress, 1f);
 		edge.color = new Color(1f, 1f, 1f, 0f);
 		cover.material.SetFloat(Alpha, 1f);
 		DOTween.Sequence("Exile").Append(DOTween.To(ExileGrowth, 0f, 1f, growthTime).SetEase(growthEase)).AppendCallback(() =>
@@ -78,7 +74,7 @@ public class ExileCoverEffect : MonoBehaviour
 
 	private void ExileGrowth(float t)
 	{
-		_coverMaterial.SetFloat(DissolveProgress, 1f - t);
+		cover.material.SetFloat(DissolveProgress, 1f - t);
 		edge.color = new Color(1f, 1f, 1f, t);
 	}
 

@@ -3,8 +3,8 @@ using JetBrains.Annotations;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
+using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
-using LBoL.EntityLib.Cards.Other.Adventure;
 
 namespace LBoL.EntityLib.Exhibits.Common;
 

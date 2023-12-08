@@ -294,6 +294,8 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 
 	public Card SourceCard { get; set; }
 
+	protected virtual IEnumerable<string> RelativeEffects => Config.RelativeEffects;
+
 	public virtual string PreventCardUsageMessage
 	{
 		get
@@ -601,7 +603,7 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 
 	public IEnumerable<IDisplayWord> EnumerateDisplayWords(bool verbose)
 	{
-		return Library.InternalEnumerateDisplayWords(GameRun, Config.Keywords, Config.RelativeEffects, verbose);
+		return Library.InternalEnumerateDisplayWords(GameRun, Config.Keywords, RelativeEffects, verbose);
 	}
 
 	public virtual bool ShouldPreventCardUsage(Card card)

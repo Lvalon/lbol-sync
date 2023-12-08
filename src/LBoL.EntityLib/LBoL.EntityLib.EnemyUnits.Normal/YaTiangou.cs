@@ -6,7 +6,7 @@ using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
-using LBoL.EntityLib.Cards.Other.Enemy;
+using LBoL.EntityLib.Cards.Enemy;
 using LBoL.EntityLib.StatusEffects.Enemy;
 
 namespace LBoL.EntityLib.EnemyUnits.Normal;
@@ -58,7 +58,7 @@ public sealed class YaTiangou : EnemyUnit
 		switch (Next)
 		{
 		case MoveType.Attack:
-			yield return AttackMove(GetMove(0), Gun1, Damage1, 2, isAccuracy: false, multiGun: false, withSpell: true);
+			yield return AttackMove(GetMove(0), Gun1, Damage1, 2, isAccuracy: false, "Instant", withSpell: true);
 			break;
 		case MoveType.Graze:
 			yield return new SimpleEnemyMove(Intention.Graze().WithMoveName(GetMove(1)), GrazeToAll());

@@ -2,6 +2,6 @@ namespace LBoL.Core;
 
 public enum HealType
 {
-	Base,
+	Normal,
 	Vampire
 }

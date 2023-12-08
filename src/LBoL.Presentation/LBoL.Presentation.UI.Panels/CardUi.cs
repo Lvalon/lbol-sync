@@ -38,11 +38,15 @@ public class CardUi : MonoBehaviour
 
 	private const float AddCardInTime = 0.3f;
 
-	private const float AddCardInterval = 0.05f;
-
 	private const float AddCardStopTime = 0.3f;
 
 	private const float AddCardOutTime = 0.4f;
+
+	private const float RotateTime = 0.2f;
+
+	private const float AddCardInterval = 0.05f;
+
+	private const float AddCardIntervalSlow = 0.25f;
 
 	private const float PendingUseInterval = 50f;
 
@@ -360,7 +364,7 @@ public class CardUi : MonoBehaviour
 			HandCard endingHand = FindHandWidget(card);
 			if ((bool)endingHand)
 			{
-				yield return new WaitForSeconds(0.3f);
+				yield return new WaitForSecondsRealtime(0.3f);
 				endingHand.SpecialReacting = false;
 				AdjustCardsPosition();
 				RefreshAllCardsEdge();
@@ -418,7 +422,7 @@ public class CardUi : MonoBehaviour
 				clone.CloseCard();
 				UnityEngine.Object.Destroy(parent.gameObject, 0.5f);
 			});
-		yield return new WaitForSeconds(0.05f);
+		yield return new WaitForSecondsRealtime(0.05f);
 	}
 
 	private IEnumerator ViewDrawCard(DrawCardAction action)
@@ -463,7 +467,7 @@ public class CardUi : MonoBehaviour
 				{
 					_specialReactingWidgets.Add(handCard2);
 					handCard2.SpecialReacting = true;
-					yield return new WaitForSeconds(0.3f);
+					yield return new WaitForSecondsRealtime(0.3f);
 				}
 				else
 				{
@@ -499,7 +503,7 @@ public class CardUi : MonoBehaviour
 			StartCoroutine(PlayDiscardEffect());
 			AdjustCardsPosition();
 			RefreshAllCardsEdge();
-			yield return new WaitForSeconds(0.05f);
+			yield return new WaitForSecondsRealtime(0.05f);
 		}
 		RefreshAll();
 		DrawCount = Battle.DrawZone.Count;
@@ -514,7 +518,7 @@ public class CardUi : MonoBehaviour
 			Sequence sequence = DOTween.Sequence();
 			sequence.Join(parent.DOLocalMove(drawZoneButton.transform.localPosition, 0.4f).SetEase(Ease.InSine));
 			sequence.Join(transform.DOLocalRotate(new Vector3(0f, 0f, 460f), 0.2f, RotateMode.FastBeyond360));
-			sequence.Join(transform.DOScale(new Vector3(0.2f, 0.2f, 0f), 0.2f));
+			sequence.Join(transform.DOScale(new Vector3(0.2f, 0.2f, 1f), 0.2f));
 			int num = UnityEngine.Random.Range(100, 300);
 			sequence.Join(transform.DOLocalMoveY(num, 0.2f).SetEase(Ease.OutSine).SetRelative(isRelative: true)
 				.SetLoops(2, LoopType.Yoyo));
@@ -544,7 +548,7 @@ public class CardUi : MonoBehaviour
 			}
 			RefreshAllCardsEdge();
 		}
-		yield return new WaitForSeconds(0.05f);
+		yield return new WaitForSecondsRealtime(0.05f);
 		RefreshAll();
 		DiscardCount = Battle.DiscardZone.Count;
 		IEnumerator PlayDiscardEffect()
@@ -559,7 +563,7 @@ public class CardUi : MonoBehaviour
 			Sequence sequence = DOTween.Sequence();
 			sequence.Join(parent.DOLocalMove(discardZoneButton.transform.localPosition, 0.4f).SetEase(Ease.InSine));
 			sequence.Join(transform.DOLocalRotate(new Vector3(0f, 0f, hand.PendingUse ? (-500) : (-460)), 0.2f, RotateMode.FastBeyond360));
-			sequence.Join(transform.DOScale(new Vector3(0.2f, 0.2f, 0f), 0.2f));
+			sequence.Join(transform.DOScale(new Vector3(0.2f, 0.2f, 1f), 0.2f));
 			int num = (hand.PendingUse ? UnityEngine.Random.Range(100, 200) : UnityEngine.Random.Range(100, 300));
 			sequence.Join(transform.DOLocalMoveY(num, 0.2f).SetEase(Ease.OutSine).SetRelative(isRelative: true)
 				.SetLoops(2, LoopType.Yoyo));
@@ -590,7 +594,7 @@ public class CardUi : MonoBehaviour
 					AdjustPendingCardsLocation();
 					DelayedAdjustCardsPosition();
 					RefreshAllCardsEdge();
-					yield return new WaitForSeconds(0.05f);
+					yield return new WaitForSecondsRealtime(0.05f);
 				}
 				else
 				{
@@ -617,10 +621,10 @@ public class CardUi : MonoBehaviour
 					int num = CollectionsExtensions.IndexOf(action.ManyCardAction.Cards, card);
 					int num2 = action.ManyCardAction.Cards.Length;
 					int num3 = 600;
-					float seconds = 0.3f;
+					float time = 0.3f;
 					if (num2 > 11)
 					{
-						seconds = 0.075f;
+						time = 0.075f;
 						int num4 = 0;
 						for (num = 0; num < 5; num++)
 						{
@@ -632,14 +636,14 @@ public class CardUi : MonoBehaviour
 					else if (num2 > 4)
 					{
 						num3 = 600 - (num2 - 4) * 40;
-						seconds = 0.15f;
+						time = 0.15f;
 						s.Join(transform.DOLocalMove(new Vector3((float)num3 * ((float)num - (float)(num2 - 1) / 2f), 0f), 0.3f)).SetEase(Ease.OutSine);
 					}
 					else
 					{
 						s.Join(transform.DOLocalMove(new Vector3((float)num3 * ((float)num - (float)(num2 - 1) / 2f), 0f), 0.3f)).SetEase(Ease.OutSine);
 					}
-					yield return new WaitForSeconds(seconds);
+					yield return new WaitForSecondsRealtime(time);
 				}
 				else
 				{
@@ -661,7 +665,7 @@ public class CardUi : MonoBehaviour
 					_playBoard.CancelTargetSelectingIfCardIs(handCard2);
 					handCard2.SpecialReacting = true;
 					_specialReactingWidgets.Add(handCard2);
-					yield return new WaitForSeconds(0.3f);
+					yield return new WaitForSecondsRealtime(0.3f);
 				}
 			}
 			else
@@ -688,7 +692,7 @@ public class CardUi : MonoBehaviour
 					AdjustPendingCardsLocation();
 					AdjustCardsPosition();
 					RefreshAllCardsEdge();
-					yield return new WaitForSeconds(0.05f);
+					yield return new WaitForSecondsRealtime(0.05f);
 					_specialReactingWidgets.Remove(cardWidget);
 				}
 				else
@@ -714,7 +718,7 @@ public class CardUi : MonoBehaviour
 			AdjustPendingCardsLocation();
 			AdjustCardsPosition();
 			RefreshAllCardsEdge();
-			yield return new WaitForSeconds(0.1f);
+			yield return new WaitForSecondsRealtime(0.1f);
 		}
 		RefreshAll();
 		UpdateAllZoneCount();
@@ -736,14 +740,14 @@ public class CardUi : MonoBehaviour
 			}
 			handCard.SpecialReacting = true;
 			_specialReactingWidgets.Add(handCard);
-			yield return new WaitForSeconds(0.3f);
+			yield return new WaitForSecondsRealtime(0.3f);
 		}
 		else if (action.TransitionType == CardTransitionType.SpecialEnd)
 		{
 			HandCard widget = _specialReactingWidgets.FirstOrDefault((HandCard w) => w.Card == action.Args.Card);
 			if (widget != null)
 			{
-				yield return new WaitForSeconds(0.3f);
+				yield return new WaitForSecondsRealtime(0.3f);
 				widget.SpecialReacting = false;
 				_specialReactingWidgets.Remove(widget);
 			}
@@ -778,9 +782,9 @@ public class CardUi : MonoBehaviour
 				int num = UnityEngine.Random.Range(100, 300);
 				target.DOLocalMoveY(num, 0.25f).SetEase(Ease.OutSine).SetRelative(isRelative: true)
 					.SetLoops(2, LoopType.Yoyo);
-				yield return new WaitForSeconds(0.05f);
+				yield return new WaitForSecondsRealtime(0.05f);
 			}
-			yield return new WaitForSeconds(0.3f);
+			yield return new WaitForSecondsRealtime(0.3f);
 			DrawCount = Battle.DrawZone.Count;
 			DiscardCount = Battle.DiscardZone.Count;
 			ExileCount = Battle.ExileZone.Count;
@@ -791,87 +795,15 @@ public class CardUi : MonoBehaviour
 	private IEnumerator ViewAddCardsToHand(AddCardsToHandAction action)
 	{
 		Vector3? vector = _playBoard.FindActionSourceWorldPosition(action.Source);
-		List<CardWidget> cardWidgetList = action.Args.Cards.Select((Card card) =>
-		{
-			CardWidget cardWidget = CreateCardWidget(card, _rectTransform);
-			cardWidget.Card = card;
-			return cardWidget;
-		}).ToList();
-		Rect rect = _rectTransform.rect;
-		float x = Mathf.Lerp(rect.xMin, rect.xMax, 0.8f);
-		float y = Mathf.Lerp(rect.yMin, rect.yMax, 0.3f);
-		float num = Mathf.Lerp(rect.xMin, rect.xMax, 0.8f);
-		float num2 = rect.width / 10f;
-		float y2 = Mathf.Lerp(rect.yMin, rect.yMax, 0.2f);
-		Vector3 endPosition = new Vector3(rect.xMax, Mathf.Lerp(rect.yMin, rect.yMax, 0.5f));
-		Sequence s = DOTween.Sequence();
-		foreach (CardWidget item in Enumerable.Reverse(cardWidgetList))
-		{
-			Transform transform = item.transform;
-			if (vector.HasValue)
-			{
-				Vector3 valueOrDefault = vector.GetValueOrDefault();
-				transform.position = valueOrDefault;
-			}
-			else
-			{
-				transform.localPosition = new Vector3(x, y, 0f);
-			}
-			transform.localScale = Vector3.zero;
-			s.Join(transform.DOLocalMove(new Vector3(num, y2, 0f), 0.05f));
-			s.Join(transform.DOScale(Vector3.one * 1.5f, 0.05f));
-			num -= num2;
-		}
-		AudioManager.PlayUi("CardAppear");
-		yield return s.AppendInterval(0.25f).SetUpdate(isIndependentUpdate: true).WaitForCompletion();
-		List<CardWidget> list = new List<CardWidget>();
-		foreach (CardWidget item2 in cardWidgetList)
-		{
-			if (item2.Card.Zone == CardZone.Hand)
-			{
-				_handWidgets.Add(ConvertToHand(item2));
-			}
-			else
-			{
-				list.Add(item2);
-			}
-		}
-		AdjustCardsPosition();
-		RefreshAll();
-		RefreshAllCardsEdge();
-		if (list.Count > 0)
-		{
-			StartCoroutine(AfterViewAddCardToDiscard());
-		}
-		IEnumerator AfterViewAddCardToDiscard()
-		{
-			Sequence sequence = DOTween.Sequence();
-			foreach (CardWidget item3 in cardWidgetList)
-			{
-				Transform target = item3.transform;
-				sequence.Join(target.DOLocalMove(endPosition, 0.05f));
-				sequence.Join(target.DOScale(Vector3.zero, 0.05f));
-			}
-			yield return sequence.SetUpdate(isIndependentUpdate: true).WaitForCompletion();
-			DiscardCount = Battle.DiscardZone.Count;
-		}
-	}
-
-	private IEnumerator ViewAddCardsToDrawZone(AddCardsToDrawZoneAction action)
-	{
-		Vector3? vector = _playBoard.FindActionSourceWorldPosition(action.Source);
-		List<Card> list = Enumerable.Reverse(action.Args.Cards).ToList();
+		float interval = 0.05f;
+		List<Card> list = action.Args.Cards.ToList();
 		List<CardWidget> list2 = new List<CardWidget>();
-		Vector3 endPosition;
-		Vector3 localPosition = (endPosition = drawZoneButton.transform.localPosition);
+		Vector3 localPosition = drawZoneButton.transform.localPosition;
+		Vector3 endPosition = discardZoneButton.transform.localPosition;
 		Sequence s = DOTween.Sequence();
+		int count = list.Count;
 		AudioManager.PlayUi("CardAppear");
-		int num = list.Count();
-		if (num > 3)
-		{
-			Debug.LogWarning("Adding 3+ cards in one time, which may cause presentation weired.");
-		}
-		for (int i = 0; i < num; i++)
+		for (int i = 0; i < count; i++)
 		{
 			Card card = list[i];
 			CardWidget cardWidget = CreateCardWidget(card, _rectTransform);
@@ -886,53 +818,181 @@ public class CardUi : MonoBehaviour
 			{
 				transform.localPosition = localPosition;
 			}
+			cardWidget.gameObject.SetActive(value: false);
 			transform.localScale = new Vector3(0.2f, 0.2f);
-			s.Join(transform.DOLocalMove(new Vector3(600f * ((float)i - (float)(num - 1) / 2f), 0f), 0.3f)).SetEase(Ease.OutSine);
-			s.Join(transform.DOScale(Vector3.one, 0.3f));
+			float atPosition = interval * (float)i;
+			s.InsertCallback(atPosition, () =>
+			{
+				cardWidget.gameObject.SetActive(value: true);
+			});
+			s.Insert(atPosition, transform.DOLocalMove(new Vector3(600f * ((float)i - (float)(count - 1) / 2f), 0f), 0.3f)).SetEase(Ease.OutSine);
+			s.Insert(atPosition, transform.DOScale(Vector3.one, 0.3f));
 		}
 		yield return s.AppendInterval(0.3f).SetUpdate(isIndependentUpdate: true).WaitForCompletion();
+		List<CardWidget> failList = new List<CardWidget>();
+		foreach (CardWidget item3 in list2)
+		{
+			if (item3.Card.Zone == CardZone.Hand)
+			{
+				_handWidgets.Add(ConvertToHand(item3));
+			}
+			else
+			{
+				failList.Add(item3);
+			}
+		}
+		AdjustCardsPosition();
 		RefreshAll();
-		StartCoroutine(EndRunner());
+		RefreshAllCardsEdge();
+		if (failList.Count > 0)
+		{
+			StartCoroutine(EndRunner());
+		}
 		IEnumerator EndRunner()
 		{
 			AudioManager.PlayUi("CardFly");
 			Sequence sequence = DOTween.Sequence();
 			List<Transform> parents = new List<Transform>();
-			foreach (CardWidget item in list2)
+			foreach (var item4 in failList.WithIndices())
 			{
-				Transform transform2 = item.transform;
+				int item = item4.index;
+				CardWidget item2 = item4.elem;
+				float atPosition2 = interval * (float)item;
+				Transform transform2 = item2.transform;
 				Transform transform3 = UnityEngine.Object.Instantiate(cardFlyHelperPrefab, cardEffectLayer);
 				parents.Add(transform3);
 				transform3.localPosition = transform2.localPosition;
 				transform2.SetParent(transform3);
 				GameObject gameObject = UnityEngine.Object.Instantiate(cardFlyTrail, transform3);
-				sequence.Join(transform3.DOLocalMove(endPosition, 0.4f).SetEase(Ease.InSine));
-				sequence.Join(transform2.DOLocalRotate(new Vector3(0f, 0f, 500f), 0.2f, RotateMode.FastBeyond360));
-				sequence.Join(transform2.DOScale(new Vector3(0.2f, 0.2f, 0f), 0.2f));
-				int num2 = UnityEngine.Random.Range(200, 400);
-				sequence.Join(transform2.DOLocalMoveY(num2, 0.2f).SetEase(Ease.OutSine).SetRelative(isRelative: true)
+				sequence.Insert(atPosition2, transform3.DOLocalMove(endPosition, 0.4f).SetEase(Ease.InSine));
+				sequence.Insert(atPosition2, transform2.DOLocalRotate(new Vector3(0f, 0f, -500f), 0.2f, RotateMode.FastBeyond360));
+				sequence.Insert(atPosition2, transform2.DOScale(new Vector3(0.2f, 0.2f, 1f), 0.2f));
+				int num = UnityEngine.Random.Range(200, 400);
+				sequence.Insert(atPosition2, transform2.DOLocalMoveY(num, 0.2f).SetEase(Ease.OutSine).SetRelative(isRelative: true)
 					.SetLoops(2, LoopType.Yoyo));
-				sequence.Join(gameObject.transform.DOLocalMoveY(num2, 0.2f).SetEase(Ease.OutSine).SetRelative(isRelative: true)
+				sequence.Insert(atPosition2, gameObject.transform.DOLocalMoveY(num, 0.2f).SetEase(Ease.OutSine).SetRelative(isRelative: true)
 					.SetLoops(2, LoopType.Yoyo));
 			}
 			yield return sequence.SetUpdate(isIndependentUpdate: true).WaitForCompletion();
-			foreach (CardWidget item2 in list2)
+			foreach (CardWidget item5 in list2)
 			{
-				UnityEngine.Object.Destroy(item2.gameObject);
+				UnityEngine.Object.Destroy(item5.gameObject);
+			}
+			ImageBlink(discardZoneButton.image);
+			DiscardCount = Battle.DiscardZone.Count;
+			foreach (Transform item6 in parents)
+			{
+				UnityEngine.Object.Destroy(item6.gameObject, 0.2f);
+			}
+		}
+	}
+
+	private IEnumerator ViewAddCardsToDrawZone(AddCardsToDrawZoneAction action)
+	{
+		float interval = action.PresentationType switch
+		{
+			AddCardsType.Normal => 0.05f, 
+			AddCardsType.OneByOne => 0.25f, 
+			_ => throw new ArgumentOutOfRangeException(), 
+		};
+		Vector3? vector = _playBoard.FindActionSourceWorldPosition(action.Source);
+		List<Card> list = Enumerable.Reverse(action.Args.Cards).ToList();
+		List<CardWidget> cwList = new List<CardWidget>();
+		Vector3 startPosition = drawZoneButton.transform.localPosition;
+		Sequence s = DOTween.Sequence();
+		AudioManager.PlayUi("CardAppear");
+		int num = list.Count();
+		if (num > 5)
+		{
+			Debug.LogWarning("Adding 5+ cards in one time, which may cause presentation weired.");
+		}
+		for (int i = 0; i < num; i++)
+		{
+			Card card = list[i];
+			CardWidget cardWidget = CreateCardWidget(card, _rectTransform);
+			cwList.Add(cardWidget);
+			Transform transform = cardWidget.transform;
+			if (vector.HasValue)
+			{
+				Vector3 valueOrDefault = vector.GetValueOrDefault();
+				transform.position = valueOrDefault;
+			}
+			else
+			{
+				transform.localPosition = startPosition;
+			}
+			cardWidget.gameObject.SetActive(value: false);
+			transform.localScale = new Vector3(0.2f, 0.2f);
+			float atPosition = interval * (float)i;
+			s.InsertCallback(atPosition, () =>
+			{
+				cardWidget.gameObject.SetActive(value: true);
+			});
+			s.Insert(atPosition, transform.DOLocalMove(new Vector3(600f * ((float)i - (float)(num - 1) / 2f), 0f), 0.3f)).SetEase(Ease.OutSine);
+			s.Insert(atPosition, transform.DOScale(Vector3.one, 0.3f));
+		}
+		yield return s.AppendInterval(0.3f).SetUpdate(isIndependentUpdate: true).WaitForCompletion();
+		RefreshAll();
+		switch (action.PresentationType)
+		{
+		case AddCardsType.Normal:
+			StartCoroutine(EndRunner());
+			break;
+		case AddCardsType.OneByOne:
+			yield return EndRunner();
+			break;
+		default:
+			throw new ArgumentOutOfRangeException();
+		}
+		IEnumerator EndRunner()
+		{
+			AudioManager.PlayUi("CardFly");
+			Sequence sequence = DOTween.Sequence();
+			List<Transform> parents = new List<Transform>();
+			foreach (var item3 in cwList.WithIndices())
+			{
+				int item = item3.index;
+				CardWidget item2 = item3.elem;
+				float atPosition2 = interval * (float)item;
+				Transform transform2 = item2.transform;
+				Transform transform3 = UnityEngine.Object.Instantiate(cardFlyHelperPrefab, cardEffectLayer);
+				parents.Add(transform3);
+				transform3.localPosition = transform2.localPosition;
+				transform2.SetParent(transform3);
+				GameObject gameObject = UnityEngine.Object.Instantiate(cardFlyTrail, transform3);
+				sequence.Insert(atPosition2, transform3.DOLocalMove(startPosition, 0.4f).SetEase(Ease.InSine));
+				sequence.Insert(atPosition2, transform2.DOLocalRotate(new Vector3(0f, 0f, 500f), 0.2f, RotateMode.FastBeyond360));
+				sequence.Insert(atPosition2, transform2.DOScale(new Vector3(0.2f, 0.2f, 1f), 0.2f));
+				int num2 = UnityEngine.Random.Range(200, 400);
+				sequence.Insert(atPosition2, transform2.DOLocalMoveY(num2, 0.2f).SetEase(Ease.OutSine).SetRelative(isRelative: true)
+					.SetLoops(2, LoopType.Yoyo));
+				sequence.Insert(atPosition2, gameObject.transform.DOLocalMoveY(num2, 0.2f).SetEase(Ease.OutSine).SetRelative(isRelative: true)
+					.SetLoops(2, LoopType.Yoyo));
+			}
+			yield return sequence.SetUpdate(isIndependentUpdate: true).WaitForCompletion();
+			foreach (CardWidget item4 in cwList)
+			{
+				UnityEngine.Object.Destroy(item4.gameObject);
 			}
 			ImageBlink(drawZoneButton.image);
 			DrawCount = Battle.DrawZone.Count;
-			foreach (Transform item3 in parents)
+			foreach (Transform item5 in parents)
 			{
-				UnityEngine.Object.Destroy(item3.gameObject, 0.2f);
+				UnityEngine.Object.Destroy(item5.gameObject, 0.2f);
 			}
 		}
 	}
 
 	private IEnumerator ViewAddCardsToDiscard(AddCardsToDiscardAction action)
 	{
+		float interval = action.PresentationType switch
+		{
+			AddCardsType.Normal => 0.05f, 
+			AddCardsType.OneByOne => 0.25f, 
+			_ => throw new ArgumentOutOfRangeException(), 
+		};
 		Vector3? vector = _playBoard.FindActionSourceWorldPosition(action.Source);
-		List<Card> list = Enumerable.Reverse(action.Args.Cards).ToList();
+		List<Card> list = action.Args.Cards.ToList();
 		List<CardWidget> list2 = new List<CardWidget>();
 		Vector3 localPosition = drawZoneButton.transform.localPosition;
 		Vector3 endPosition = discardZoneButton.transform.localPosition;
@@ -958,45 +1018,64 @@ public class CardUi : MonoBehaviour
 			{
 				transform.localPosition = localPosition;
 			}
+			cardWidget.gameObject.SetActive(value: false);
 			transform.localScale = new Vector3(0.2f, 0.2f);
-			s.Join(transform.DOLocalMove(new Vector3(600f * ((float)i - (float)(count - 1) / 2f), 0f), 0.3f)).SetEase(Ease.OutSine);
-			s.Join(transform.DOScale(Vector3.one, 0.3f));
+			float atPosition = interval * (float)i;
+			s.InsertCallback(atPosition, () =>
+			{
+				cardWidget.gameObject.SetActive(value: true);
+			});
+			s.Insert(atPosition, transform.DOLocalMove(new Vector3(600f * ((float)i - (float)(count - 1) / 2f), 0f), 0.3f)).SetEase(Ease.OutSine);
+			s.Insert(atPosition, transform.DOScale(Vector3.one, 0.3f));
 		}
 		yield return s.AppendInterval(0.3f).SetUpdate(isIndependentUpdate: true).WaitForCompletion();
 		RefreshAll();
-		StartCoroutine(EndRunner());
+		switch (action.PresentationType)
+		{
+		case AddCardsType.Normal:
+			StartCoroutine(EndRunner());
+			break;
+		case AddCardsType.OneByOne:
+			yield return EndRunner();
+			break;
+		default:
+			throw new ArgumentOutOfRangeException();
+		}
 		IEnumerator EndRunner()
 		{
 			AudioManager.PlayUi("CardFly");
 			Sequence sequence = DOTween.Sequence();
 			List<Transform> parents = new List<Transform>();
-			foreach (CardWidget item in list2)
+			foreach (var item3 in list2.WithIndices())
 			{
-				Transform transform2 = item.transform;
+				int item = item3.index;
+				CardWidget item2 = item3.elem;
+				float atPosition2 = interval * (float)item;
+				Transform transform2 = item2.transform;
 				Transform transform3 = UnityEngine.Object.Instantiate(cardFlyHelperPrefab, cardEffectLayer);
 				parents.Add(transform3);
 				transform3.localPosition = transform2.localPosition;
 				transform2.SetParent(transform3);
 				GameObject gameObject = UnityEngine.Object.Instantiate(cardFlyTrail, transform3);
-				sequence.Join(transform3.DOLocalMove(endPosition, 0.4f).SetEase(Ease.InSine));
-				sequence.Join(transform2.DOLocalRotate(new Vector3(0f, 0f, -500f), 0.2f, RotateMode.FastBeyond360));
-				sequence.Join(transform2.DOScale(new Vector3(0.2f, 0.2f, 0f), 0.2f));
+				sequence.Insert(atPosition2, transform3.DOLocalMove(endPosition, 0.4f).SetEase(Ease.InSine));
+				sequence.Insert(atPosition2, transform2.DOLocalRotate(new Vector3(0f, 0f, -500f), 0.2f, RotateMode.FastBeyond360));
+				sequence.Insert(atPosition2, transform2.DOScale(new Vector3(0.2f, 0.2f, 1f), 0.2f));
 				int num = UnityEngine.Random.Range(200, 400);
-				sequence.Join(transform2.DOLocalMoveY(num, 0.2f).SetEase(Ease.OutSine).SetRelative(isRelative: true)
+				sequence.Insert(atPosition2, transform2.DOLocalMoveY(num, 0.2f).SetEase(Ease.OutSine).SetRelative(isRelative: true)
 					.SetLoops(2, LoopType.Yoyo));
-				sequence.Join(gameObject.transform.DOLocalMoveY(num, 0.2f).SetEase(Ease.OutSine).SetRelative(isRelative: true)
+				sequence.Insert(atPosition2, gameObject.transform.DOLocalMoveY(num, 0.2f).SetEase(Ease.OutSine).SetRelative(isRelative: true)
 					.SetLoops(2, LoopType.Yoyo));
 			}
 			yield return sequence.SetUpdate(isIndependentUpdate: true).WaitForCompletion();
-			foreach (CardWidget item2 in list2)
+			foreach (CardWidget item4 in list2)
 			{
-				UnityEngine.Object.Destroy(item2.gameObject);
+				UnityEngine.Object.Destroy(item4.gameObject);
 			}
 			ImageBlink(discardZoneButton.image);
 			DiscardCount = Battle.DiscardZone.Count;
-			foreach (Transform item3 in parents)
+			foreach (Transform item5 in parents)
 			{
-				UnityEngine.Object.Destroy(item3.gameObject, 0.2f);
+				UnityEngine.Object.Destroy(item5.gameObject, 0.2f);
 			}
 		}
 	}
@@ -1004,16 +1083,15 @@ public class CardUi : MonoBehaviour
 	private IEnumerator ViewAddCardsToDeck(AddCardsToDeckAction action)
 	{
 		Vector3? vector = _playBoard.FindActionSourceWorldPosition(action.Source);
-		Card[] cards = Enumerable.Reverse(action.Args.Cards).ToArray();
+		Card[] cards = action.Args.Cards.ToArray();
 		List<CardWidget> list = new List<CardWidget>();
-		Vector3 localPosition = drawZoneButton.transform.localPosition;
-		_ = discardZoneButton.transform.localPosition;
 		Sequence s = DOTween.Sequence();
 		int num = cards.Length;
 		if (num > 5)
 		{
 			Debug.LogWarning("Adding 5+ cards in one time, which may cause presentation weired.");
 		}
+		float num2 = 0.05f;
 		AudioManager.PlayUi("CardAppear");
 		for (int i = 0; i < num; i++)
 		{
@@ -1026,13 +1104,15 @@ public class CardUi : MonoBehaviour
 				Vector3 valueOrDefault = vector.GetValueOrDefault();
 				transform.position = valueOrDefault;
 			}
-			else
-			{
-				transform.localPosition = localPosition;
-			}
+			cardWidget.gameObject.SetActive(value: false);
 			transform.localScale = new Vector3(0.2f, 0.2f);
-			s.Join(transform.DOLocalMove(new Vector3(600f * ((float)i - (float)(num - 1) / 2f), 0f), 0.3f)).SetEase(Ease.OutSine);
-			s.Join(transform.DOScale(Vector3.one, 0.3f));
+			float atPosition = num2 * (float)i;
+			s.InsertCallback(atPosition, () =>
+			{
+				cardWidget.gameObject.SetActive(value: true);
+			});
+			s.Insert(atPosition, transform.DOLocalMove(new Vector3(600f * ((float)i - (float)(num - 1) / 2f), 0f), 0.3f)).SetEase(Ease.OutSine);
+			s.Insert(atPosition, transform.DOScale(Vector3.one, 0.3f));
 		}
 		yield return s.AppendInterval(0.3f).SetUpdate(isIndependentUpdate: true).WaitForCompletion();
 		RefreshAll();
@@ -1125,7 +1205,7 @@ public class CardUi : MonoBehaviour
 						Debug.LogError("[CardUi] Cannot find moving widget for " + args.Card.DebugName);
 						yield break;
 					}
-					yield return new WaitForSeconds(0.3f);
+					yield return new WaitForSecondsRealtime(0.3f);
 					_specialReactingWidgets.Remove(hand);
 					hand.SpecialReacting = false;
 					if (args.DestinationZone == CardZone.Discard)
@@ -1186,7 +1266,7 @@ public class CardUi : MonoBehaviour
 				UnityEngine.Object.Destroy(obj, 2f);
 			}
 		}
-		yield return new WaitForSeconds(0.5f);
+		yield return new WaitForSecondsRealtime(0.5f);
 		RefreshAll();
 	}
 
@@ -1206,7 +1286,7 @@ public class CardUi : MonoBehaviour
 				}
 			}
 		}
-		yield return new WaitForSeconds(0.5f);
+		yield return new WaitForSecondsRealtime(0.5f);
 		RefreshAll();
 	}
 
@@ -1259,18 +1339,31 @@ public class CardUi : MonoBehaviour
 		}
 		List<HandCard> list = GetUnpendingHands().ToList();
 		float num2 = (float)list.Count / 2f - 0.5f;
+		float num3 = deltaX;
+		int count = list.Count;
+		if (count < 12)
+		{
+			if (count == 11)
+			{
+				num3 *= 0.91f;
+			}
+		}
+		else
+		{
+			num3 *= 0.84f;
+		}
 		for (int i = 0; i < list.Count; i++)
 		{
-			float num3 = (float)i - num2;
+			float num4 = (float)i - num2;
 			HandCard handCard = list[i];
-			float num4 = num3 * (float)deltaX;
-			float y = (float.IsInfinity(num) ? 0f : ((num.Square() - num4.Square()).Sqrt() - num));
-			CardBaseV2List[i] = new Vector2(num4, y) + handOffset;
-			CardBaseRotateList[i] = (0f - deltaRotate) * num3;
+			float num5 = num4 * num3;
+			float y = (float.IsInfinity(num) ? 0f : ((num.Square() - num5.Square()).Sqrt() - num));
+			CardBaseV2List[i] = new Vector2(num5, y) + handOffset;
+			CardBaseRotateList[i] = (0f - deltaRotate) * num4;
 			handCard.NormalPosition = CardBaseV2List[i];
 			handCard.NormalRotation = Quaternion.Euler(0f, 0f, CardBaseRotateList[i]);
 			CardBaseV2List[i] += HalfScreenV2;
-			handCard.HoveredPosition = new Vector3(num4, hoveredY) + new Vector3(handOffset.x, handOffset.y);
+			handCard.HoveredPosition = new Vector3(num5, hoveredY) + new Vector3(handOffset.x, handOffset.y);
 			handCard.HoveredRotation = Quaternion.identity;
 		}
 	}
@@ -1340,11 +1433,11 @@ public class CardUi : MonoBehaviour
 		}
 	}
 
-	private void ImageBlink(Image image)
+	private static void ImageBlink(Component image)
 	{
 		Transform trans = image.transform;
 		trans.DOKill();
-		trans.DOScale(new Vector3(1.2f, 1.2f), 0.05f).From(Vector3.one).OnComplete(() =>
+		trans.DOScale(new Vector3(1.2f, 1.2f, 1f), 0.05f).From(Vector3.one).OnComplete(() =>
 		{
 			trans.DOScale(Vector3.one, 0.05f);
 		})
@@ -1377,7 +1470,7 @@ public class CardUi : MonoBehaviour
 			{
 				UnityEngine.Object.Destroy(widget.gameObject);
 			});
-		yield return new WaitForSeconds(0.5f);
+		yield return new WaitForSecondsRealtime(0.5f);
 	}
 
 	private void Awake()

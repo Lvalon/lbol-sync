@@ -156,7 +156,7 @@ public sealed class DollView : MonoBehaviour
 		{
 			foreach (UnitView target in _gunInShooting.Targets)
 			{
-				target.Hit(lastWave: true);
+				target.Hit(lastWave: true, _gunInShooting.ForceHitAnimationSpeed, ignoreCoolDown: true);
 			}
 		}
 		_gunInShooting.LastWaveHit();

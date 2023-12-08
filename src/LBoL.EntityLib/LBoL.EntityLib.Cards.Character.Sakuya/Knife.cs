@@ -24,7 +24,7 @@ public sealed class Knife : Card
 		public void Increase(BattleController battle)
 		{
 			_counter++;
-			if (_counter >= 10 && battle.GameRun.IsAutoSeed && battle.GameRun.JadeBox.Empty())
+			if (_counter >= 10 && battle.GameRun.IsAutoSeed && battle.GameRun.JadeBoxes.Empty())
 			{
 				battle.GameRun.AchievementHandler.UnlockAchievement(AchievementKey.Knife);
 			}

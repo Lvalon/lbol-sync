@@ -49,6 +49,9 @@ Game:
   RoundCounter: Round {0}
   PlayerNameTurn: "{0}'s Phase"
   PlayerNameTurnCounter: "{0}'s Turn ({1})"
+  TopSuffix: (Top)
+  BottomSuffix: (Bottom)
+  TopBottomSuffix: (Top/Bottom)
 UI:
   Display: Show
   Hide: Hide
@@ -86,7 +89,7 @@ UI:
   SpellTitled: '  {0} "{1}"'
   SpellUntitled: '"{0}"'
   Skip: Skip
-  SkipHint: Press {0} to skip
+  SkipHint: '{0} to skip'
 MainMenu:
   NewGame: New Run
   RestoreGame: Continue Run
@@ -226,8 +229,9 @@ Setting:
   HintLevel: Game Hints
   ResetHint: Reset Hints
   Language: Language
-  TurboModeDescription: Causes most animations and effects to play |significantly
-    faster|.
+  TurboModeDescription: "Causes combat animations to play {0} times as fast.\nAffects\
+    \ the speed of character and danmaku animations. Doesn't affect the speed of UI\
+    \ elements."
   KeywordDescription: "When set to |Short|, tooltip descriptions for common keywords\
     \ and mechanics are no longer displayed.\n|r:Recommended only for experienced\
     \ players.|\n|d:(Common keywords and mechanics include ||Firepower||d:,| |Spirit||d:,|\
@@ -293,6 +297,13 @@ Setting:
   ShowReloadDescription: Whether to display the number of times the current run was
     restarted, as well as whether random results are known in advance, while on the
     map screen.
+  ShowCardOrder: Show Card Order
+  ShowCardOrderDescription: "Whether to show the numerical order of cards in a given\
+    \ pile.\n\nOnly affects card piles that can be viewed in actual order (by default:\
+    \ the library, discard pile and Exile).\nIn the case of the draw pile and discard\
+    \ pile, the top and bottom cards of that pile will also be highlighted.\n\nCan\
+    \ be enabled by pressing the \"Show Enemy Order\" key."
+  TurboPlaying: Animation Speed {0}x
 System:
   ReenterStation: Restart Level
   ResumeGame: Resume Game
@@ -531,8 +542,8 @@ MessageDialog:
   EarlyAccess: |-
     |Touhou: Lost Branch of Legend| is currently in |d:Early Access|.
     Everything may be subject to change.
-    We're currently working on |b:Cirno| and green neutral cards.
-    After that we'll begin working on |g:Koishi| and story mode.
+    We're currently working on |g:Koishi| and |y:Alice|.
+    For more update information, please check out Steam announcements.
 
     If you encounter any bugs during gameplay, you can contact us on our Steam community or Discord server.
   CorruptedGameRunSaveData: Game run is corrupted
@@ -652,8 +663,9 @@ Explain:
     ManaSprite\" name=\"2\">, etc.)| can still be found even if there isn't enough\
     \ mana in the |mana base| to play it. There are several ways to reduce the mana\
     \ cost of these cards."
-  ShinmyoumaruForge: Attack cards are replaced with attack cards and defense cards
-    are replaced with defense cards.
+  ShinmyoumaruForge: "1.Attack cards are replaced with attack cards and defense cards\
+    \ are replaced with defense cards.\n2.Upgrade status carries over to the replacement\
+    \ cards."
   RemiliaMeet: "1. Replace the cards with the same cost.\n2. Keep the Upgrade of the\
     \ card when replacing."
   SaveWhenSelect: Selecting this will save the progress immediately.

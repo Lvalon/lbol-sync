@@ -3,7 +3,7 @@ using JetBrains.Annotations;
 using LBoL.Core;
 using LBoL.Core.Cards;
 using LBoL.Core.Units;
-using LBoL.EntityLib.Cards.Other.Misfortune;
+using LBoL.EntityLib.Cards.Misfortune;
 
 namespace LBoL.EntityLib.Exhibits.Shining;
 

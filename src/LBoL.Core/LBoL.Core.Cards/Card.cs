@@ -687,8 +687,6 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 
 	public virtual bool IsUpgraded { get; private set; }
 
-	public virtual bool UpgradeReplaceImage => false;
-
 	public virtual bool DiscardCard => false;
 
 	public bool IsPlayerCard
@@ -2325,7 +2323,8 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 			Card card;
 			if (item.Last() == '+')
 			{
-				card = Library.CreateCard(item[..^1]);
+				string text = item;
+				card = Library.CreateCard(text.Substring(0, text.Length - 1));
 				card.Upgrade();
 			}
 			else

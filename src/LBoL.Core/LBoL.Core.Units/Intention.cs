@@ -103,6 +103,14 @@ public abstract class Intention : GameEntity
 		return attackIntention;
 	}
 
+	public static Intention KokoroDark(int damage, int count)
+	{
+		KokoroDarkIntention kokoroDarkIntention = TypeFactory<Intention>.CreateInstance<KokoroDarkIntention>();
+		kokoroDarkIntention.Damage = DamageInfo.Reaction(damage);
+		kokoroDarkIntention.Count = count;
+		return kokoroDarkIntention;
+	}
+
 	public static Intention Defend()
 	{
 		return TypeFactory<Intention>.CreateInstance<DefendIntention>();
@@ -178,6 +186,11 @@ public abstract class Intention : GameEntity
 	public static Intention Repair()
 	{
 		return TypeFactory<Intention>.CreateInstance<RepairIntention>();
+	}
+
+	public static Intention Clear()
+	{
+		return TypeFactory<Intention>.CreateInstance<ClearIntention>();
 	}
 
 	public static Intention CountDown(int counter)

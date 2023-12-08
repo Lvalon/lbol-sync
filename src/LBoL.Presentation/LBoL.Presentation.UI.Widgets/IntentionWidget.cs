@@ -161,32 +161,50 @@ public class IntentionWidget : MonoBehaviour
 			{
 				if (!(intention is SpellCardIntention { DamageText: var damageText } spellCardIntention))
 				{
-					if (intention is CountDownIntention countDownIntention)
+					if (!(intention is CountDownIntention countDownIntention))
+					{
+						if (intention is KokoroDarkIntention { DamageText: var damageText2 })
+						{
+							if (damageText2 != null)
+							{
+								text.color = DamageColor;
+								text.gameObject.SetActive(value: true);
+								text.text = damageText2;
+							}
+							else
+							{
+								text.gameObject.SetActive(value: false);
+							}
+						}
+						else
+						{
+							text.gameObject.SetActive(value: false);
+						}
+					}
+					else
 					{
 						text.text = countDownIntention.Counter.ToString();
 						text.color = CountDownColor;
 						text.gameObject.SetActive(value: true);
 					}
+				}
+				else
+				{
+					if (damageText != null)
+					{
+						text.color = DamageColor;
+						text.gameObject.SetActive(value: true);
+						text.text = damageText;
+					}
 					else
 					{
 						text.gameObject.SetActive(value: false);
 					}
-					return;
-				}
-				if (damageText != null)
-				{
-					text.color = DamageColor;
-					text.gameObject.SetActive(value: true);
-					text.text = damageText;
-				}
-				else
-				{
-					text.gameObject.SetActive(value: false);
-				}
-				if (spellCardIntention.IsAccuracy)
-				{
-					text.ForceMeshUpdate();
-					accuracyParticle.gameObject.SetActive(value: true);
+					if (spellCardIntention.IsAccuracy)
+					{
+						text.ForceMeshUpdate();
+						accuracyParticle.gameObject.SetActive(value: true);
+					}
 				}
 			}
 			else

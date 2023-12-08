@@ -7,6 +7,7 @@ using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Randoms;
 using LBoL.Core.Units;
+using LBoL.EntityLib.Cards.Enemy;
 using LBoL.EntityLib.EnemyUnits.Normal;
 using LBoL.EntityLib.StatusEffects.Enemy;
 using UnityEngine;
@@ -45,6 +46,7 @@ public sealed class Clownpiece : EnemyUnit
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
 	{
 		yield return new ApplyStatusEffectAction<LunaticTorch>(this);
+		yield return new CastBlockShieldAction(this, this, 0, Count1, BlockShieldType.Normal, cast: false);
 	}
 
 	private IEnumerable<BattleAction> SpellActions()
@@ -98,9 +100,11 @@ public sealed class Clownpiece : EnemyUnit
 		{
 		case MoveType.DoubleShoot:
 			yield return AttackMove(GetMove(0), Gun1, Damage1, 3);
+			yield return AddCardMove(null, Library.CreateCards<LBoL.EntityLib.Cards.Enemy.Lunatic>(1), AddCardZone.Draw);
 			break;
 		case MoveType.ShootAccuracy:
 			yield return AttackMove(GetMove(1), Gun2, Damage2, 1, isAccuracy: true);
+			yield return AddCardMove(null, Library.CreateCards<LBoL.EntityLib.Cards.Enemy.Lunatic>(1), AddCardZone.Draw);
 			break;
 		case MoveType.Spawn:
 			yield return new SimpleEnemyMove(Intention.SpellCard(Spell), SpellActions());

@@ -32,7 +32,7 @@ public sealed class GameRunController
 
 	private int _stageIndex = -1;
 
-	private List<JadeBox> _jadeBoxes;
+	private readonly List<JadeBox> _jadeBoxes = new List<JadeBox>();
 
 	private GameRunMapMode _mapMode;
 
@@ -72,7 +72,7 @@ public sealed class GameRunController
 		{
 			if (Difficulty != GameDifficulty.Easy)
 			{
-				return JadeBox.Any((JadeBox jb) => jb is StartWithMythic);
+				return HasJadeBox<StartWithMythic>();
 			}
 			return true;
 		}
@@ -154,7 +154,7 @@ public sealed class GameRunController
 
 	public IReadOnlyList<Stage> Stages => _stages.AsReadOnly();
 
-	public IReadOnlyList<JadeBox> JadeBox => _jadeBoxes.AsReadOnly();
+	public IReadOnlyList<JadeBox> JadeBoxes => _jadeBoxes.AsReadOnly();
 
 	public int PlayedSeconds { get; private set; }
 
@@ -461,21 +461,19 @@ public sealed class GameRunController
 		}
 		GainExhibitInstantly(initExhibit);
 		HashSet<string> hashSet = new HashSet<string>();
-		_jadeBoxes = new List<JadeBox>();
-		foreach (JadeBox jadeBox2 in startupParameters.JadeBoxes)
+		foreach (JadeBox jadeBox in startupParameters.JadeBoxes)
 		{
-			foreach (string item8 in jadeBox2.Config.Group)
+			foreach (string item8 in jadeBox.Config.Group)
 			{
 				if (hashSet.Contains(item8))
 				{
-					throw new InvalidOperationException("Cannot gain jade-box " + jadeBox2.DebugName + ": already has group " + item8);
+					throw new InvalidOperationException("Cannot gain jade-box " + jadeBox.DebugName + ": already has group " + item8);
 				}
 				hashSet.Add(item8);
 			}
-			GainJadeBox(jadeBox2);
+			GainJadeBox(jadeBox);
 		}
-		IReadOnlyList<JadeBox> jadeBox = JadeBox;
-		if (jadeBox != null && jadeBox.Count > 0 && JadeBox.Any((JadeBox jb) => jb is TwoColorStart))
+		if (HasJadeBox<TwoColorStart>())
 		{
 			Exhibit exhibit = Library.CreateExhibit((PlayerType == PlayerType.TypeA) ? player.Config.ExhibitB : player.Config.ExhibitA);
 			GainExhibitInstantly(exhibit);
@@ -507,6 +505,32 @@ public sealed class GameRunController
 	internal void RevealEnemyGroup(EnemyGroup enemyGroup)
 	{
 		EnemyGroupRevealed?.Invoke(enemyGroup);
+	}
+
+	public bool HasJadeBox(string id)
+	{
+		Type type = TypeFactory<Exhibit>.GetType(id);
+		if (type != null)
+		{
+			return HasJadeBox(type);
+		}
+		Debug.LogError("Cannot find jadeBox type '" + id + "'");
+		return false;
+	}
+
+	public bool HasJadeBox(Type type)
+	{
+		return _jadeBoxes.Any((JadeBox jadeBox) => jadeBox.GetType() == type);
+	}
+
+	public bool HasJadeBox<T>() where T : JadeBox
+	{
+		return HasJadeBox(typeof(T));
+	}
+
+	public bool HasJadeBox(JadeBox jadeBox)
+	{
+		return _jadeBoxes.Contains(jadeBox);
 	}
 
 	private void CheckMapMode()
@@ -2123,7 +2147,7 @@ public sealed class GameRunController
 		gameRunSaveData.ExhibitRecord = ExhibitRecord.ToList();
 		gameRunSaveData.AdventureHistory = AdventureHistory.Select((Type t) => t.Name).ToList();
 		gameRunSaveData.PlayedSeconds = PlayedSeconds;
-		gameRunSaveData.Stats = Stats;
+		gameRunSaveData.Stats = Stats.Clone();
 		gameRunSaveData.ExtraFlags = ExtraFlags;
 		gameRunSaveData.StageRecords = StageRecords.Select((StageRecord r) => r.Clone()).ToList();
 		return gameRunSaveData;
@@ -2285,7 +2309,6 @@ public sealed class GameRunController
 			exhibit.GameRun = gameRunController;
 			gameRunController.Player.AddExhibit(exhibit);
 		}
-		gameRunController._jadeBoxes = new List<JadeBox>();
 		foreach (JadeBoxSaveData jadeBox2 in data.JadeBoxes)
 		{
 			JadeBox jadeBox = Library.CreateJadeBox(jadeBox2.Name);
@@ -2347,7 +2370,7 @@ public sealed class GameRunController
 			}
 		}
 		gameRunController.PlayedSeconds = data.PlayedSeconds;
-		gameRunController.Stats = data.Stats;
+		gameRunController.Stats = data.Stats.Clone();
 		gameRunController.ExtraFlags = data.ExtraFlags.ToHashSet();
 		gameRunController.StageRecords = data.StageRecords.Select((StageRecord r) => r.Clone()).ToList();
 		return gameRunController;

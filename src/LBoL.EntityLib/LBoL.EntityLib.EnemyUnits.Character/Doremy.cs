@@ -6,10 +6,9 @@ using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
-using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
-using LBoL.EntityLib.Cards.Other.Enemy;
+using LBoL.EntityLib.Cards.Enemy;
 using LBoL.EntityLib.EnemyUnits.Character.DreamServants;
 using LBoL.EntityLib.Exhibits.Common;
 using LBoL.EntityLib.JadeBoxes;
@@ -58,39 +57,13 @@ public sealed class Doremy : EnemyUnit
 		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
 		ReactBattleEvent(Battle.BattleEnding, OnBattleEnding);
 		ReactBattleEvent(DamageReceived, OnDamageReceived);
-		ReactBattleEvent(Battle.CardsAddedToHand, OnCardAdd);
-		ReactBattleEvent(Battle.CardsAddedToDiscard, OnCardAdd);
-		ReactBattleEvent(Battle.CardsAddedToDrawZone, OnCardAddToDraw);
 		ReactBattleEvent(Died, OnDied);
 		DoremyLevel = 0;
 	}
 
-	private IEnumerable<BattleAction> OnCardAdd(CardsEventArgs arg)
+	public IEnumerable<BattleAction> OnNightmareHappened()
 	{
-		if (Battle.EnumerateAllCardsButExile().Count((Card card) => card is Nightmare) < 4)
-		{
-			yield break;
-		}
-		foreach (Card item in Battle.HandZone.Where((Card card) => card is Nightmare))
-		{
-			item.NotifyActivating();
-		}
-		yield return PerformAction.Chat(this, "Chat.DoremyKill".Localize(), 3f, 0f, 3f);
-		yield return new ForceKillAction(this, Battle.Player);
-	}
-
-	private IEnumerable<BattleAction> OnCardAddToDraw(CardsAddingToDrawZoneEventArgs arg)
-	{
-		if (Battle.EnumerateAllCardsButExile().Count((Card card) => card is Nightmare) < 4)
-		{
-			yield break;
-		}
-		foreach (Card item in Battle.HandZone.Where((Card card) => card is Nightmare))
-		{
-			item.NotifyActivating();
-		}
-		yield return PerformAction.Chat(this, "Chat.DoremyKill".Localize(), 3f, 0f, 3f);
-		yield return new ForceKillAction(this, Battle.Player);
+		yield return PerformAction.Chat(this, "Chat.DoremyKill".Localize(), 3f, 0f, 2f);
 	}
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)

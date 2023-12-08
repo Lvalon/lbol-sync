@@ -26,13 +26,15 @@ public sealed class GunConfig
 
 	public bool ForceHitAnimation { get; private set; }
 
+	public float ForceHitAnimationSpeed { get; private set; }
+
 	public float? ForceShowEndStartTime { get; private set; }
 
 	public string Shooter { get; private set; }
 
 	public float ShakePower { get; private set; }
 
-	private GunConfig(int Id, string Name, string Spell, string Sequence, string Animation, float? ForceHitTime, bool ForceHitAnimation, float? ForceShowEndStartTime, string Shooter, float ShakePower)
+	private GunConfig(int Id, string Name, string Spell, string Sequence, string Animation, float? ForceHitTime, bool ForceHitAnimation, float ForceHitAnimationSpeed, float? ForceShowEndStartTime, string Shooter, float ShakePower)
 	{
 		this.Id = Id;
 		this.Name = Name;
@@ -41,6 +43,7 @@ public sealed class GunConfig
 		this.Animation = Animation;
 		this.ForceHitTime = ForceHitTime;
 		this.ForceHitAnimation = ForceHitAnimation;
+		this.ForceHitAnimationSpeed = ForceHitAnimationSpeed;
 		this.ForceShowEndStartTime = ForceShowEndStartTime;
 		this.Shooter = Shooter;
 		this.ShakePower = ShakePower;
@@ -61,7 +64,7 @@ public sealed class GunConfig
 
 	public override string ToString()
 	{
-		return "{GunConfig Id=" + ConfigDataManager.System_Int32.ToString(Id) + ", Name=" + ConfigDataManager.System_String.ToString(Name) + ", Spell=" + ConfigDataManager.System_String.ToString(Spell) + ", Sequence=" + ConfigDataManager.System_String.ToString(Sequence) + ", Animation=" + ConfigDataManager.System_String.ToString(Animation) + ", ForceHitTime=" + ((!ForceHitTime.HasValue) ? "null" : ConfigDataManager.System_Single.ToString(ForceHitTime.Value)) + ", ForceHitAnimation=" + ConfigDataManager.System_Boolean.ToString(ForceHitAnimation) + ", ForceShowEndStartTime=" + ((!ForceShowEndStartTime.HasValue) ? "null" : ConfigDataManager.System_Single.ToString(ForceShowEndStartTime.Value)) + ", Shooter=" + ConfigDataManager.System_String.ToString(Shooter) + ", ShakePower=" + ConfigDataManager.System_Single.ToString(ShakePower) + "}";
+		return "{GunConfig Id=" + ConfigDataManager.System_Int32.ToString(Id) + ", Name=" + ConfigDataManager.System_String.ToString(Name) + ", Spell=" + ConfigDataManager.System_String.ToString(Spell) + ", Sequence=" + ConfigDataManager.System_String.ToString(Sequence) + ", Animation=" + ConfigDataManager.System_String.ToString(Animation) + ", ForceHitTime=" + ((!ForceHitTime.HasValue) ? "null" : ConfigDataManager.System_Single.ToString(ForceHitTime.Value)) + ", ForceHitAnimation=" + ConfigDataManager.System_Boolean.ToString(ForceHitAnimation) + ", ForceHitAnimationSpeed=" + ConfigDataManager.System_Single.ToString(ForceHitAnimationSpeed) + ", ForceShowEndStartTime=" + ((!ForceShowEndStartTime.HasValue) ? "null" : ConfigDataManager.System_Single.ToString(ForceShowEndStartTime.Value)) + ", Shooter=" + ConfigDataManager.System_String.ToString(Shooter) + ", ShakePower=" + ConfigDataManager.System_Single.ToString(ShakePower) + "}";
 	}
 
 	private static void Load(byte[] bytes)
@@ -70,7 +73,7 @@ public sealed class GunConfig
 		GunConfig[] array = new GunConfig[binaryReader.ReadInt32()];
 		for (int i = 0; i < array.Length; i++)
 		{
-			array[i] = new GunConfig(ConfigDataManager.System_Int32.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), (!binaryReader.ReadBoolean()) ? ((float?)null) : new float?(ConfigDataManager.System_Single.ReadFrom(binaryReader)), ConfigDataManager.System_Boolean.ReadFrom(binaryReader), (!binaryReader.ReadBoolean()) ? ((float?)null) : new float?(ConfigDataManager.System_Single.ReadFrom(binaryReader)), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_Single.ReadFrom(binaryReader));
+			array[i] = new GunConfig(ConfigDataManager.System_Int32.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), (!binaryReader.ReadBoolean()) ? ((float?)null) : new float?(ConfigDataManager.System_Single.ReadFrom(binaryReader)), ConfigDataManager.System_Boolean.ReadFrom(binaryReader), ConfigDataManager.System_Single.ReadFrom(binaryReader), (!binaryReader.ReadBoolean()) ? ((float?)null) : new float?(ConfigDataManager.System_Single.ReadFrom(binaryReader)), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_Single.ReadFrom(binaryReader));
 		}
 		_data = array;
 		_NameTable = _data.ToDictionary((GunConfig elem) => elem.Name);

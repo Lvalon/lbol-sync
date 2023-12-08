@@ -18,6 +18,6 @@ public sealed class DreamRemilia : EnemyUnit
 
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()
 	{
-		yield return AttackMove(GetSpellCardName(null, 2), Gun1, Damage1, 2, isAccuracy: false, multiGun: false, withSpell: true);
+		yield return AttackMove(GetSpellCardName(null, 2), Gun1, Damage1, 2, isAccuracy: false, "Instant", withSpell: true);
 	}
 }

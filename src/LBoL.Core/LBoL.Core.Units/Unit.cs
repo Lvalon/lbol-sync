@@ -362,7 +362,7 @@ public abstract class Unit : GameEntity
 		effect.ClampMax();
 		_statusEffects.Add(effect);
 		effect.TriggerAdded(this);
-		if (effect.Type == StatusEffectType.Positive && this is PlayerUnit && GameRun.IsAutoSeed && GameRun.JadeBox.Empty() && _statusEffects.Count((StatusEffect e) => e.Type == StatusEffectType.Positive) >= 20)
+		if (effect.Type == StatusEffectType.Positive && this is PlayerUnit && GameRun.IsAutoSeed && GameRun.JadeBoxes.Empty() && _statusEffects.Count((StatusEffect e) => e.Type == StatusEffectType.Positive) >= 20)
 		{
 			GameRun.AchievementHandler.UnlockAchievement(AchievementKey.JiangshenYishi);
 		}
@@ -516,7 +516,7 @@ public abstract class Unit : GameEntity
 		int num2 = Math.Min(shield.RoundToInt(MidpointRounding.AwayFromZero), 9999 - Shield);
 		Block += num;
 		Shield += num2;
-		if (Shield >= 1000 && this is PlayerUnit && GameRun.IsAutoSeed && GameRun.JadeBox.Empty())
+		if (Shield >= 1000 && this is PlayerUnit && GameRun.IsAutoSeed && GameRun.JadeBoxes.Empty())
 		{
 			GameRun.AchievementHandler.UnlockAchievement(AchievementKey.BoliJiejie);
 		}

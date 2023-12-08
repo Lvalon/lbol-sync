@@ -6,7 +6,6 @@ using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
-using LBoL.EntityLib.Cards.Other.Adventure;
 
 namespace LBoL.EntityLib.Cards.Character.Reimu;
 

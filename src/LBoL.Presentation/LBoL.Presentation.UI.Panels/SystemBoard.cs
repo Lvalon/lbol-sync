@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using DG.Tweening;
 using DG.Tweening.Core;
 using DG.Tweening.Plugins.Options;
@@ -10,6 +11,7 @@ using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
+using LBoL.Core.SaveData;
 using LBoL.Core.Stations;
 using LBoL.Core.StatusEffects;
 using LBoL.Presentation.Effect;
@@ -104,8 +106,7 @@ public class SystemBoard : UiPanel
 	[SerializeField]
 	private Button mapButton;
 
-	[SerializeField]
-	private Button deckButton;
+	public Button deckButton;
 
 	[SerializeField]
 	private Button menuButton;
@@ -142,10 +143,13 @@ public class SystemBoard : UiPanel
 	private TextMeshProUGUI gameSeed;
 
 	[SerializeField]
-	private TextMeshProUGUI gameSeedCopyHint;
+	private GameObject hintParent;
 
 	[SerializeField]
-	private TextMeshProUGUI gameSaveHint;
+	private TextMeshProUGUI hintTmp;
+
+	[SerializeField]
+	private Image hintCircle;
 
 	[SerializeField]
 	private BaseManaWidget baseManaTemplate;
@@ -236,8 +240,6 @@ public class SystemBoard : UiPanel
 
 	public BattleStatus BattleStatus { get; set; }
 
-	public Button DeckButton => deckButton;
-
 	public Vector2 ExhibitPanelShortSize { get; private set; }
 
 	private RectTransform JadeBoxPanel => UiManager.GetPanel<TopMessagePanel>().jadeBoxPanel;
@@ -291,6 +293,16 @@ public class SystemBoard : UiPanel
 		pageRight.onClick.AddListener(PageRightClicked);
 		jadeBoxHint.gameObject.SetActive(value: true);
 		ShowJadeBoxPanel = false;
+	}
+
+	private void OnEnable()
+	{
+		GameMaster.SettingsChanged += SetGameMode;
+	}
+
+	private void OnDisable()
+	{
+		GameMaster.SettingsChanged -= SetGameMode;
 	}
 
 	public void Update()
@@ -354,6 +366,7 @@ public class SystemBoard : UiPanel
 			SetCharacter(GameRun.Player.Id, GameRun.Player.Name);
 			SetStageLevel(gameRun.CurrentStage?.Level ?? 0);
 			SetLevel(gameRun.CurrentStage?.Level ?? 0);
+			SetGameMode();
 		}
 		if (Battle != null)
 		{
@@ -384,7 +397,7 @@ public class SystemBoard : UiPanel
 		SetGameMode();
 		SetStageLevel(GameRun.CurrentStage?.Level ?? 0);
 		ResetExhibits(GameRun.Player.Exhibits);
-		UiManager.GetPanel<TopMessagePanel>().SetJadeBoxes(GameRun.JadeBox.ToList());
+		UiManager.GetPanel<TopMessagePanel>().SetJadeBoxes(GameRun.JadeBoxes.ToList());
 	}
 
 	protected override void OnEnterBattle()
@@ -652,7 +665,9 @@ public class SystemBoard : UiPanel
 		{
 			Name = "Game.Deck".Localize(),
 			Description = "Cards.Show".Localize(),
-			Cards = GameRun.BaseDeck
+			Cards = GameRun.BaseDeck,
+			InteractionType = InteractionType.None,
+			CardZone = ShowCardZone.Library
 		};
 		UiManager.GetPanel<ShowCardsPanel>().Show(payload);
 	}
@@ -697,8 +712,8 @@ public class SystemBoard : UiPanel
 	{
 		gameVersion.text = VersionInfo.Current.Version;
 		gameSeedButton.onClick.AddListener(CopySeed);
-		gameSeedCopyHint.gameObject.SetActive(value: false);
-		gameSaveHint.gameObject.SetActive(value: false);
+		SimpleTooltipSource.CreateWithTooltipKey(gameSeedButton.gameObject, "GameSeed").WithPosition(TooltipDirection.Top, TooltipAlignment.Max);
+		HideHint();
 	}
 
 	private void SetSeed()
@@ -709,33 +724,54 @@ public class SystemBoard : UiPanel
 	private void CopySeed()
 	{
 		GUIUtility.systemCopyBuffer = gameSeed.text;
-		StartCoroutine(CopySeedRunner());
+		ShowHint("UI.CopyHint", 0.8f);
 	}
 
-	private IEnumerator CopySeedRunner()
+	private void ShowHint(string hintKey, float time)
 	{
-		gameSeedCopyHint.gameObject.SetActive(value: true);
-		yield return new WaitForSeconds(0.5f);
-		gameSeedCopyHint.gameObject.SetActive(value: false);
+		DOTween.KillAll(hintParent);
+		hintParent.SetActive(value: true);
+		hintTmp.text = hintKey.Localize();
+		hintCircle.fillAmount = 0f;
+		DOTween.Sequence().Join(hintTmp.DOFade(1f, 0.2f).From(0f)).Join(hintCircle.DOFade(1f, 0.2f).From(0f))
+			.Append(hintCircle.DOFillAmount(1f, time).SetEase(Ease.Linear))
+			.Insert(time + 0.2f, hintTmp.DOFade(0f, 0.2f))
+			.Insert(time + 0.2f, hintCircle.DOFade(0f, 0.2f))
+			.SetUpdate(isIndependentUpdate: true)
+			.SetTarget(hintParent)
+			.OnComplete(HideHint);
+	}
+
+	private void HideHint()
+	{
+		hintParent.SetActive(value: false);
 	}
 
 	public void ShowGameSaveHint()
 	{
-		gameSaveHint.gameObject.SetActive(value: true);
-		gameSaveHint.DOKill(complete: true);
-		DOTween.Sequence().Append(gameSaveHint.DOFade(1f, 0.2f).From(0f)).AppendInterval(2f)
-			.Append(gameSaveHint.DOFade(0f, 0.2f))
-			.OnComplete(() =>
-			{
-				gameSaveHint.gameObject.SetActive(value: false);
-			})
-			.SetUpdate(isIndependentUpdate: true)
-			.SetAutoKill(autoKillOnCompletion: true);
+		ShowHint("UI.SaveHint", 3f);
 	}
 
-	private void SetGameMode()
+	public void SetGameMode(GameSettingsSaveData saveData = null)
 	{
-		gameMode.text = GameRun.Mode.ToString();
+		StringBuilder stringBuilder = new StringBuilder();
+		if ((saveData != null && saveData.IsTurboMode) || (saveData == null && GameMaster.IsTurboMode))
+		{
+			stringBuilder.Append("Setting.TurboPlaying".LocalizeFormat(GlobalConfig.TurboModeTimeScaleString));
+			stringBuilder.Append("  ");
+		}
+		switch (GameRun.Mode)
+		{
+		case GameMode.StoryMode:
+			stringBuilder.Append("StartGame.StoryMode".Localize());
+			break;
+		case GameMode.FreeMode:
+			stringBuilder.Append("StartGame.FreeMode".Localize());
+			break;
+		default:
+			throw new ArgumentOutOfRangeException();
+		}
+		gameMode.text = stringBuilder.ToString();
 	}
 
 	public void SetDoremyLevel(int level, bool show)

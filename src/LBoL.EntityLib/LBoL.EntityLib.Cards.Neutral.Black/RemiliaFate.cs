@@ -45,7 +45,7 @@ public sealed class RemiliaFate : Card
 			{
 				break;
 			}
-			List<Card> list = Battle.DrawZone.Where((Card card2) => card2.ConfigCost.Amount == i).ToList();
+			List<Card> list = Battle.DrawZone.Where((Card card2) => !card2.IsForbidden && card2.ConfigCost.Amount == i).ToList();
 			if (list.Count > 0)
 			{
 				Card card = list.Sample(BattleRng);

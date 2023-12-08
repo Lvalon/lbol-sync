@@ -9,6 +9,7 @@ using LBoL.ConfigData;
 using LBoL.Core.Adventures;
 using LBoL.Core.Attributes;
 using LBoL.Core.Cards;
+using LBoL.Core.GapOptions;
 using LBoL.Core.Randoms;
 using LBoL.Core.SaveData;
 using LBoL.Core.Stations;
@@ -20,6 +21,8 @@ namespace LBoL.Core;
 [Localizable]
 public abstract class Stage : GameEntity
 {
+	public bool isNormalStage;
+
 	internal override GameEventPriority DefaultEventPriority => (GameEventPriority)0;
 
 	public StageConfig Config { get; private set; }
@@ -357,9 +360,9 @@ public abstract class Stage : GameEntity
 		}
 	}
 
-	public virtual StationReward GetDrinkTeaCardReward()
+	public virtual StationReward GetDrinkTeaCardReward(DrinkTea drinkTea)
 	{
-		return StationReward.CreateCards(GameRun.GetRewardCards(EnemyCardOnlyPlayerWeight, EnemyCardWithFriendWeight, EnemyCardNeutralWeight, DrinkTeaAdditionalCardWeight, GameRun.RewardCardCount));
+		return StationReward.CreateCards(GameRun.GetRewardCards(EnemyCardOnlyPlayerWeight, EnemyCardWithFriendWeight, EnemyCardNeutralWeight, DrinkTeaAdditionalCardWeight, drinkTea.CardCount));
 	}
 
 	public virtual StationReward GetEnemyCardReward()

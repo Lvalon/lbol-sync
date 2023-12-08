@@ -80,7 +80,7 @@ public sealed class Siji : EnemyUnit
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()
 	{
 		int level = GetStatusEffect<SijiZui>().Level;
-		yield return AttackMove(GetMove(gunIndex), "十王审判" + gunIndex, Damage1 + Damage2 * (level - 1) + gunIndex, 1, gunIndex >= 3, multiGun: false, withSpell: true);
+		yield return AttackMove(GetMove(gunIndex), "十王审判" + gunIndex, Damage1 + Damage2 * (level - 1) + gunIndex, 1, gunIndex >= 3, "Instant", withSpell: true);
 		if (TurnCounter % 3 == 2)
 		{
 			reason++;

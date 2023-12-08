@@ -9,6 +9,15 @@ namespace LBoL.EntityLib.Exhibits.Common;
 [UsedImplicitly]
 public sealed class Saiqianxiang : Exhibit
 {
+	protected override void OnGain(PlayerUnit player)
+	{
+		GameRun.GainMoney(Value2, triggerVisual: true, new VisualSourceData
+		{
+			SourceType = VisualSourceType.Entity,
+			Source = this
+		});
+	}
+
 	protected override void OnAdded(PlayerUnit player)
 	{
 		HandleGameRunEvent(GameRun.GapOptionsGenerating, (StationEventArgs args) =>

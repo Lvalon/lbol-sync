@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 using YamlDotNet.Serialization;
 
 namespace LBoL.Core.Stats;
@@ -39,4 +40,24 @@ public sealed class GameRunStats
 	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitDefaults)]
 	[DefaultValue(true)]
 	public bool NoExhibitFlag = true;
+
+	public GameRunStats Clone()
+	{
+		return new GameRunStats
+		{
+			ExhibitsRevealed = ExhibitsRevealed.ToList(),
+			CardsRevealed = ExhibitsRevealed.ToList(),
+			Bosses = Bosses.ToList(),
+			Stages = Stages.ToList(),
+			PlayerSuicide = PlayerSuicide,
+			ContinuousTurnCount = ContinuousTurnCount,
+			PerfectElite = PerfectElite,
+			PerfectBoss = PerfectBoss,
+			MaxSingleAttackDamage = MaxSingleAttackDamage,
+			ShopConsumed = ShopConsumed,
+			MaxHpGained = MaxHpGained,
+			TotalGainTreasure = TotalGainTreasure,
+			NoExhibitFlag = NoExhibitFlag
+		};
+	}
 }

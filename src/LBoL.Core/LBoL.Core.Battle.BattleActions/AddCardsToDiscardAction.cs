@@ -6,17 +6,20 @@ namespace LBoL.Core.Battle.BattleActions;
 
 public class AddCardsToDiscardAction : SimpleEventBattleAction<CardsEventArgs>
 {
+	public AddCardsType PresentationType { get; }
+
 	public AddCardsToDiscardAction(params Card[] cards)
-		: this((IEnumerable<Card>)cards)
+		: this(cards, AddCardsType.Normal)
 	{
 	}
 
-	public AddCardsToDiscardAction(IEnumerable<Card> cards)
+	public AddCardsToDiscardAction(IEnumerable<Card> cards, AddCardsType presentationType = AddCardsType.Normal)
 	{
 		Args = new CardsEventArgs
 		{
 			Cards = cards.ToArray()
 		};
+		PresentationType = presentationType;
 	}
 
 	protected override void PreEventPhase()
