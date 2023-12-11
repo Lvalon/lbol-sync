@@ -46,6 +46,8 @@ public class HealthBar : MonoBehaviour
 
 	private int _block;
 
+	private const float TweenTime = 0.2f;
+
 	private const float MinPercentOfShieldAndBlock = 0.3f;
 
 	private const float MaxPercentOfShieldAndBlock = 0.6f;
@@ -73,29 +75,31 @@ public class HealthBar : MonoBehaviour
 		{
 			shieldCg.DOKill(complete: true);
 			shieldParent.gameObject.SetActive(value: true);
-			shieldCg.DOFade(1f, 0.4f).From(0f);
+			shieldCg.DOFade(1f, 0.2f).From(0f).SetUpdate(isIndependentUpdate: true);
 		}
 		else if (_shield > 0 && shield == 0)
 		{
 			shieldCg.DOKill(complete: true);
-			shieldCg.DOFade(0f, 0.4f).From(1f).OnComplete(() =>
-			{
-				shieldParent.gameObject.SetActive(value: false);
-			});
+			shieldCg.DOFade(0f, 0.2f).From(1f).SetUpdate(isIndependentUpdate: true)
+				.OnComplete(() =>
+				{
+					shieldParent.gameObject.SetActive(value: false);
+				});
 		}
 		if (_block == 0 && block > 0)
 		{
-			blockParent.gameObject.SetActive(value: true);
 			blockCg.DOKill(complete: true);
-			blockCg.DOFade(1f, 0.4f).From(0f);
+			blockParent.gameObject.SetActive(value: true);
+			blockCg.DOFade(1f, 0.2f).From(0f).SetUpdate(isIndependentUpdate: true);
 		}
 		else if (_block > 0 && block == 0)
 		{
 			blockCg.DOKill(complete: true);
-			blockCg.DOFade(0f, 0.4f).From(1f).OnComplete(() =>
-			{
-				blockParent.gameObject.SetActive(value: false);
-			});
+			blockCg.DOFade(0f, 0.2f).From(1f).SetUpdate(isIndependentUpdate: true)
+				.OnComplete(() =>
+				{
+					blockParent.gameObject.SetActive(value: false);
+				});
 		}
 		_hp = hp;
 		_maxHp = maxHp;
@@ -134,7 +138,7 @@ public class HealthBar : MonoBehaviour
 		if (!instant)
 		{
 			float lerp = 0f;
-			this.DOKill();
+			this.DOKill(complete: true);
 			DOTween.Sequence().Insert(0.1f, healthImage.DOFillAmount(num3, 0.2f)).Insert(0.05f, shieldImage.DOFillAmount(num4, 0.2f))
 				.Insert(0f, blockImage.DOFillAmount(num5, 0.2f))
 				.Insert(0f, DOTween.To(() => lerp, (float v) =>
@@ -143,6 +147,7 @@ public class HealthBar : MonoBehaviour
 					SetHp(v.Lerp(curHp, hp).RoundToInt(), maxHp, shield, block);
 				}, 1f, 0.5f))
 				.SetLink(gameObject)
+				.SetUpdate(isIndependentUpdate: true)
 				.SetTarget(this);
 		}
 		else
