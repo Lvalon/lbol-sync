@@ -13,6 +13,8 @@ public sealed class DreamServant : StatusEffect
 {
 	private int TurnCounter { get; set; }
 
+	public override string UnitEffectName => "DreamLoop";
+
 	protected override void OnAdded(Unit unit)
 	{
 		TurnCounter = 0;

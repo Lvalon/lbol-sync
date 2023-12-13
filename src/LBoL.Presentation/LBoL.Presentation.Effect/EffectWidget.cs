@@ -150,6 +150,9 @@ public class EffectWidget : MonoBehaviour
 			case ParticleSystemGradientMode.Gradient:
 				main.startColor = ReplaceHue(main.startColor.gradient, hue, isDecolor);
 				break;
+			case ParticleSystemGradientMode.RandomColor:
+				main.startColor = ReplaceHue(main.startColor.gradient, hue, isDecolor);
+				break;
 			default:
 				Debug.LogWarning($"Changing color of type {main.startColor.mode} not supported");
 				break;
@@ -163,6 +166,9 @@ public class EffectWidget : MonoBehaviour
 					colorOverLifetime.color = ReplaceHue(colorOverLifetime.color.color, hue, isDecolor);
 					break;
 				case ParticleSystemGradientMode.Gradient:
+					colorOverLifetime.color = ReplaceHue(colorOverLifetime.color.gradient, hue, isDecolor);
+					break;
+				case ParticleSystemGradientMode.RandomColor:
 					colorOverLifetime.color = ReplaceHue(colorOverLifetime.color.gradient, hue, isDecolor);
 					break;
 				default:

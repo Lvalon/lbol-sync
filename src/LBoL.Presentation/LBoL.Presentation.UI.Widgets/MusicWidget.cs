@@ -9,10 +9,10 @@ namespace LBoL.Presentation.UI.Widgets;
 public class MusicWidget : MonoBehaviour, IPointerClickHandler, IEventSystemHandler, IPointerEnterHandler, IPointerExitHandler
 {
 	[SerializeField]
-	private GameObject selectParticle;
+	private CanvasGroup selectParticle;
 
 	[SerializeField]
-	private GameObject enterParticle;
+	private CanvasGroup enterParticle;
 
 	[SerializeField]
 	private GameObject selectIcon;
@@ -40,7 +40,7 @@ public class MusicWidget : MonoBehaviour, IPointerClickHandler, IEventSystemHand
 		set
 		{
 			_isSelect = value;
-			selectParticle.SetActive(_isSelect);
+			selectParticle.alpha = (_isSelect ? 1 : 0);
 			selectIcon.SetActive(_isSelect);
 		}
 	}
@@ -71,30 +71,24 @@ public class MusicWidget : MonoBehaviour, IPointerClickHandler, IEventSystemHand
 				panel.StopMusic();
 			}
 			IsSelect = !_isSelect;
-			enterParticle.SetActive(value: false);
+			enterParticle.alpha = 0f;
 		}
 	}
 
 	public void OnPointerEnter(PointerEventData eventData)
 	{
-		if (!selectParticle.activeSelf)
-		{
-			enterParticle.SetActive(value: true);
-		}
+		enterParticle.alpha = 1f;
 	}
 
 	public void OnPointerExit(PointerEventData eventData)
 	{
-		if (enterParticle.activeSelf)
-		{
-			enterParticle.SetActive(value: false);
-		}
+		enterParticle.alpha = 0f;
 	}
 
 	public void PlayThis()
 	{
 		UiManager.GetPanel<MusicRoomPanel>().PlayMusic(_config);
 		IsSelect = true;
-		enterParticle.SetActive(value: false);
+		enterParticle.alpha = 0f;
 	}
 }
