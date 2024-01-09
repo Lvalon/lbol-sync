@@ -14,21 +14,26 @@ public sealed class QiannianShenqiSe : StatusEffect
 			Count = Limit;
 		});
 		HandleOwnerEvent(Battle.Predraw, OnPredraw);
+		HandleOwnerEvent(Battle.CardDrawn, OnCardDrawn);
 		React(PerformAction.Sfx("GuirenItem"));
 		React(PerformAction.EffectMessage(unit, "SeijaExhibitManager", "AddExhibit", this));
 	}
 
 	private void OnPredraw(CardEventArgs args)
 	{
+		if (Count <= 0)
+		{
+			NotifyActivating();
+			args.CancelBy(this);
+		}
+	}
+
+	private void OnCardDrawn(CardEventArgs args)
+	{
 		if (Count > 0)
 		{
 			int count = Count - 1;
 			Count = count;
-		}
-		else
-		{
-			NotifyActivating();
-			args.CancelBy(this);
 		}
 	}
 }

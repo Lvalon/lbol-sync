@@ -1115,12 +1115,16 @@ MeilingWaterSe:
   Brief: At the start of {OwnerName}'s turn, lose life.
 YouxiangWakeSe:
   Name: Early Bird
-  Brief: After a certain number of turns, gain |Firepower| and put random attack cards
-    from the draw pile to the hand.
+  Brief: After some turns, gain |Firepower| and put random attack cards from the draw
+    pile into the hand. They temporarily cost {Mana}.
   Description: At the start of {PlayerName}'s {Count:ordinal one='next' two='%nd'
     few='%rd' other='%th'} turn {Count:plural one='' other='from now'}, gain {Level}
     |Firepower| and put {Limit} random attack card{Limit:plural one='' other='s'}
-    from the draw pile to the hand.
+    from the draw pile into the hand. {Limit:plural one='It |temporarily costs|' other='They
+    |temporarily cost|'} {Mana}.
+  ExtraDescription: At the start of next turn, gain {Level} |Firepower| and put {Limit}
+    random attack cards from the draw pile into the hand. {Limit:plural one='This
+    card |temporarily costs|' other='These cards |temporarily cost|'} {Mana}.
 SuperExtraTurn:
   Name: Century's Doppelgangers
   Description: "At the end of {PlayerName}'s |Natural Turn|, take an extra turn.\n\

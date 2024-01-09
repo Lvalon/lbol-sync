@@ -101,6 +101,7 @@ public sealed class SuperExtraTurn : StatusEffect
 		if (IsInExtraTurnByThis && !_playingEffect)
 		{
 			_playingEffect = true;
+			yield return PerformAction.Sfx("二重身回合开始");
 			yield return PerformAction.Effect(Battle.Player, "JinziMirror", 0f, null, 0f, PerformAction.EffectBehavior.Add);
 		}
 	}

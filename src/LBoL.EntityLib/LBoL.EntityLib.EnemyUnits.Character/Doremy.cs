@@ -17,7 +17,7 @@ using LBoL.EntityLib.StatusEffects.Enemy;
 namespace LBoL.EntityLib.EnemyUnits.Character;
 
 [UsedImplicitly]
-public sealed class Doremy : EnemyUnit
+public sealed class Doremy : EnemyUnit<IDoremyView>
 {
 	private enum MoveType
 	{
@@ -29,7 +29,7 @@ public sealed class Doremy : EnemyUnit
 
 	private const int AddHp = 50;
 
-	private readonly List<Type> servants = new List<Type>
+	private readonly List<Type> _servants = new List<Type>
 	{
 		typeof(DreamRemilia),
 		typeof(DreamAya),
@@ -55,7 +55,7 @@ public sealed class Doremy : EnemyUnit
 		MoveCountDown = 2;
 		DreamTurn = 0;
 		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
-		ReactBattleEvent(Battle.BattleEnding, OnBattleEnding);
+		HandleBattleEvent(Battle.BattleEnding, OnBattleEnding);
 		ReactBattleEvent(DamageReceived, OnDamageReceived);
 		ReactBattleEvent(Died, OnDied);
 		DoremyLevel = 0;
@@ -68,7 +68,7 @@ public sealed class Doremy : EnemyUnit
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
 	{
-		yield return PerformAction.Doremy(0, doremyShow: true);
+		View?.SetEffect(show: true, 0);
 		Doremy target = this;
 		int? level = Count2;
 		int? count = 3;
@@ -77,9 +77,9 @@ public sealed class Doremy : EnemyUnit
 		Sleep = buff.Args.Effect;
 	}
 
-	private IEnumerable<BattleAction> OnBattleEnding(GameEventArgs arg)
+	private void OnBattleEnding(GameEventArgs arg)
 	{
-		yield return PerformAction.Doremy(0, doremyShow: false);
+		View?.SetEffect(show: false, 0);
 	}
 
 	private IEnumerable<BattleAction> OnDamageReceived(DamageEventArgs arg)
@@ -106,7 +106,7 @@ public sealed class Doremy : EnemyUnit
 	private IEnumerable<BattleAction> SleepActions()
 	{
 		yield return new EnemyMoveAction(this, GetMove(0));
-		yield return PerformAction.Doremy(++DoremyLevel, doremyShow: true);
+		View?.SetEffect(show: true, ++DoremyLevel);
 		GameRun.SetEnemyHpAndMaxHp(Hp + 50, MaxHp + 50, this);
 		yield return PerformAction.Effect(this, "DreamDeeper", 0f, "Sleep");
 		yield return new ApplyStatusEffectAction<DoremyLevel>(this, 1);
@@ -134,6 +134,7 @@ public sealed class Doremy : EnemyUnit
 
 	private IEnumerable<BattleAction> AwakeActions(bool stun = false, bool updateTurnMove = false)
 	{
+		View?.SetSleep(sleep: false);
 		Sleep statusEffect = GetStatusEffect<Sleep>();
 		yield return new RemoveStatusEffectAction(statusEffect);
 		if (Shield > 0)
@@ -225,12 +226,12 @@ public sealed class Doremy : EnemyUnit
 
 	private IEnumerable<BattleAction> DreamMasterActions()
 	{
-		if (DreamTurn % servants.Count == 0)
+		if (DreamTurn % _servants.Count == 0)
 		{
-			servants.Shuffle(EnemyBattleRng);
+			_servants.Shuffle(EnemyBattleRng);
 		}
 		yield return PerformAction.Animation(this, "shoot3", 0.3f);
-		yield return new SpawnEnemyAction(this, servants[DreamTurn % servants.Count], DreamTurn % 2, 0f, 0.3f, isServant: false);
+		yield return new SpawnEnemyAction(this, _servants[DreamTurn % _servants.Count], DreamTurn % 2, 0f, 0.3f, isServant: false);
 		int dreamTurn = DreamTurn + 1;
 		DreamTurn = dreamTurn;
 	}

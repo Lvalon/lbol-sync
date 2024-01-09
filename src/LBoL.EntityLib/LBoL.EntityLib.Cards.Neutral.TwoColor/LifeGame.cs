@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Base.Extensions;
@@ -26,22 +25,34 @@ public sealed class LifeGame : Card
 		{
 			list.Add(card2);
 		}
+		List<Card> list2 = new List<Card>();
+		List<Card> exile = new List<Card>();
 		if (list.Count <= 0)
 		{
 			yield break;
 		}
 		foreach (Card item in list)
 		{
+			CardType cardType = item.CardType;
+			if (cardType == CardType.Misfortune || cardType == CardType.Status)
+			{
+				exile.Add(item);
+				continue;
+			}
 			item.NotifyActivating();
 			item.SetTurnCost(Mana);
-		}
-		if (IsUpgraded)
-		{
-			List<Card> list2 = list.Where((Card card3) => card3.CanUpgrade).ToList();
-			if (list2.Count > 0)
+			if (IsUpgraded && item.CanUpgrade)
 			{
-				yield return new UpgradeCardsAction(list2);
+				list2.Add(item);
 			}
+		}
+		if (list2.Count > 0)
+		{
+			yield return new UpgradeCardsAction(list2);
+		}
+		if (exile.Count > 0)
+		{
+			yield return new ExileManyCardAction(exile);
 		}
 	}
 }

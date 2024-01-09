@@ -10,10 +10,18 @@ public sealed class Yashemao : Exhibit
 	protected override void OnAdded(PlayerUnit player)
 	{
 		GameRun.DrawCardCount += Value1;
+		if (Battle != null)
+		{
+			Battle.DrawCardCount += Value1;
+		}
 	}
 
 	protected override void OnRemoved(PlayerUnit player)
 	{
 		GameRun.DrawCardCount -= Value1;
+		if (Battle != null)
+		{
+			Battle.DrawCardCount -= Value1;
+		}
 	}
 }

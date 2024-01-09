@@ -59,13 +59,12 @@ public class EntityTooltipWidget : MonoBehaviour
 
 	private Vector2 _dwOffsetBase;
 
-	public bool _withExtraHeight = true;
+	public bool withExtraHeight = true;
 
-	public RectTransform RectTransform { get; private set; }
+	public RectTransform RectTransform => (RectTransform)transform;
 
 	private void Awake()
 	{
-		RectTransform = (RectTransform)transform;
 		Vector2 sizeDelta = root.sizeDelta;
 		_initWidth = sizeDelta.x;
 		_initHeight = sizeDelta.y - dwNameTemplate.rectTransform.sizeDelta.y - dwDescriptionTemplate.rectTransform.sizeDelta.y - flavorText.rectTransform.sizeDelta.y;
@@ -200,7 +199,7 @@ public class EntityTooltipWidget : MonoBehaviour
 		{
 			upgradeTextRoot.SetActive(value: false);
 		}
-		root.localPosition = new Vector3(0f, _withExtraHeight ? (num / 2f) : 0f);
+		root.localPosition = new Vector3(0f, withExtraHeight ? (num / 2f) : 0f);
 		RectTransform.sizeDelta = root.sizeDelta + new Vector2(0f, num);
 	}
 

@@ -23,9 +23,9 @@ public sealed class PatchouliFriend : Card
 		{
 			if (!IsUpgraded)
 			{
-				return 5;
+				return 3;
 			}
-			return 6;
+			return 5;
 		}
 	}
 

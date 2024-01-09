@@ -67,8 +67,6 @@ public sealed class HintPanel : UiPanel<HintPayload>, IInputActionHandler
 
 	private IDictionary<string, Entry> _l10nTable;
 
-	private RectTransform _rectTransform;
-
 	private RectTransform _copyedGameObject;
 
 	private CanvasGroup _canvasGroup;
@@ -81,6 +79,8 @@ public sealed class HintPanel : UiPanel<HintPayload>, IInputActionHandler
 
 	public override PanelLayer Layer => PanelLayer.Top;
 
+	private RectTransform RectTransform => (RectTransform)transform;
+
 	public Rect HintBgRect
 	{
 		get
@@ -90,7 +90,7 @@ public sealed class HintPanel : UiPanel<HintPayload>, IInputActionHandler
 		set
 		{
 			_hintBgRect = value;
-			_rectTransform.rect.Deconstruct(out var x, out var y, out var width, out var height);
+			RectTransform.rect.Deconstruct(out var x, out var y, out var width, out var height);
 			float num = x;
 			float num2 = y;
 			float num3 = width;
@@ -122,7 +122,6 @@ public sealed class HintPanel : UiPanel<HintPayload>, IInputActionHandler
 
 	private void Awake()
 	{
-		_rectTransform = (RectTransform)transform;
 		hintLeftBg.color = Color.black.WithA(0.95f);
 		hintRightBg.color = Color.black.WithA(0.95f);
 		hintTopBg.color = Color.black.WithA(0.95f);
@@ -172,7 +171,7 @@ public sealed class HintPanel : UiPanel<HintPayload>, IInputActionHandler
 			if (payload.CopyedGameObject != null)
 			{
 				_copyedGameObject = payload.CopyedGameObject;
-				_copyedGameObject.SetParent(_rectTransform);
+				_copyedGameObject.SetParent(RectTransform);
 			}
 			TooltipPositioner orAddComponent = hintRootTrans.gameObject.GetOrAddComponent<TooltipPositioner>();
 			orAddComponent.TooltipSize = hintRootTrans.sizeDelta;
@@ -184,14 +183,14 @@ public sealed class HintPanel : UiPanel<HintPayload>, IInputActionHandler
 			payload.Target.GetWorldCorners(array);
 			for (int i = 0; i < 4; i++)
 			{
-				array[i] = _rectTransform.InverseTransformPoint(array[i]);
+				array[i] = RectTransform.InverseTransformPoint(array[i]);
 			}
 			float xmin = array.Min((Vector3 v) => v.x);
 			float xmax = array.Max((Vector3 v) => v.x);
 			float ymin = array.Min((Vector3 v) => v.y);
 			float ymax = array.Max((Vector3 v) => v.y);
 			Rect endValue = Rect.MinMaxRect(xmin, ymin, xmax, ymax);
-			HintBgRect = _rectTransform.rect;
+			HintBgRect = RectTransform.rect;
 			DOTween.To(() => HintBgRect, (Rect x) =>
 			{
 				HintBgRect = x;

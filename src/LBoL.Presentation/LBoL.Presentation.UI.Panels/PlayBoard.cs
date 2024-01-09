@@ -616,6 +616,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 				{
 					int valueOrDefault2 = hoveringIndex.GetValueOrDefault();
 					HandCard handCard = cardUi.GetUnpendingHands().ElementAt(valueOrDefault2);
+					AudioManager.Card(3);
 					UiManager.GetPanel<CardDetailPanel>().Show(new CardDetailPayload(handCard.GetComponent<RectTransform>(), handCard.Card));
 				}
 			}

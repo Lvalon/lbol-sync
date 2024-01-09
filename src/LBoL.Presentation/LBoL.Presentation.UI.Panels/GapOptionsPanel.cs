@@ -276,6 +276,7 @@ public class GapOptionsPanel : UiPanel<GapStation>
 		}
 		int value = ((GetRareCard)option).Value;
 		Card[] cards = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), value, applyFactors: true);
+		GameRun.UpgradeNewDeckCardOnFlags(cards);
 		SelectCardPanel panel = UiManager.GetPanel<SelectCardPanel>();
 		yield return panel.ShowMiniSelect(new SelectCardPayload
 		{

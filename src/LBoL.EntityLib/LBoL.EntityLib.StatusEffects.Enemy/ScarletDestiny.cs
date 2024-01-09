@@ -11,6 +11,8 @@ namespace LBoL.EntityLib.StatusEffects.Enemy;
 [UsedImplicitly]
 public sealed class ScarletDestiny : StatusEffect
 {
+	public override string UnitEffectName => "ReimiChain";
+
 	protected override void OnAdded(Unit unit)
 	{
 		Count = Limit;
@@ -25,18 +27,20 @@ public sealed class ScarletDestiny : StatusEffect
 	{
 		if (Battle.Player.IsInTurn)
 		{
-			if (Count > 1)
+			int count = Count - 1;
+			Count = count;
+			yield return PerformAction.Sfx("雷米线");
+			if (Count <= 0)
 			{
-				int count = Count - 1;
-				Count = count;
-				yield break;
+				NotifyActivating();
+				EnemyUnit remi = (EnemyUnit)Owner;
+				yield return new EnemyMoveAction(remi, remi.GetMove(1), closeMoveName: false);
+				yield return PerformAction.Effect(remi, "ReimiCharge");
+				yield return PerformAction.Sfx("雷米结束回合");
+				yield return PerformAction.Animation(remi, "defend", 2f);
+				yield return new RequestEndPlayerTurnAction();
+				Count = Limit;
 			}
-			NotifyActivating();
-			EnemyUnit enemy = (EnemyUnit)Owner;
-			yield return new EnemyMoveAction(enemy, enemy.GetMove(1), closeMoveName: false);
-			yield return PerformAction.Animation(enemy, "SKill1", 0.5f);
-			yield return new RequestEndPlayerTurnAction();
-			Count = Limit;
 		}
 	}
 }

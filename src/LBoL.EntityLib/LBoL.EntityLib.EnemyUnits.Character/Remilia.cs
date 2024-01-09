@@ -108,8 +108,8 @@ public sealed class Remilia : EnemyUnit
 	private IEnumerable<BattleAction> DevilActions()
 	{
 		yield return PerformAction.Spell(this, "Scarlet Devil");
+		yield return PerformAction.Animation(this, "cast3", 0.5f);
 		yield return PerformAction.Effect(this, "RenzhenAura", 0f, "RenzhenAura", 0f, PerformAction.EffectBehavior.Add);
-		yield return PerformAction.Animation(this, "skill1", 0.5f);
 		yield return new HealAction(this, this, 50);
 		yield return new ApplyStatusEffectAction<Vampire>(this);
 		Remilia target = this;

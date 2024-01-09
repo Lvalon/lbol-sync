@@ -13,6 +13,7 @@ public sealed class YouxiangWake : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
+		yield return DefenseAction(cast: false);
 		yield return BuffAction<YouxiangWakeSe>(Value1, 0, Value2, IsUpgraded ? 1 : 2);
 	}
 }

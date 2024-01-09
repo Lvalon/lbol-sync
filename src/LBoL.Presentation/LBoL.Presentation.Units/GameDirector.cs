@@ -55,11 +55,7 @@ public class GameDirector : Singleton<GameDirector>
 	[SerializeField]
 	private Transform lore1;
 
-	private static bool _sourceIsPlayer;
-
-	private static IList<(UnitView target, DamageInfo damageInfo)> _pairs;
-
-	private static string _gunName;
+	private static GunHitArgs _gunHitArgs;
 
 	private static bool _someoneCrashing;
 
@@ -712,9 +708,7 @@ public class GameDirector : Singleton<GameDirector>
 			DamageInfo item2 = pair.damageInfo;
 			item.ComingDamage = item2;
 		}
-		_sourceIsPlayer = source == Player;
-		_pairs = pairs;
-		_gunName = gunName;
+		_gunHitArgs = new GunHitArgs(source == Player, pairs, gunName);
 		yield return source.Shoot(gunName, type);
 		yield return new WaitWhile(() => _someoneCrashing);
 	}
@@ -746,28 +740,26 @@ public class GameDirector : Singleton<GameDirector>
 			DamageInfo item2 = pair.damageInfo;
 			item.ComingDamage = item2;
 		}
-		_sourceIsPlayer = true;
-		_pairs = pairs;
-		_gunName = gunName;
+		_gunHitArgs = new GunHitArgs(sourceIsPlayer: true, pairs, gunName);
 		yield return doll.Shoot(gunName, type, mainTarget, list);
 		yield return new WaitWhile(() => _someoneCrashing);
 	}
 
 	public static void OnGunHit()
 	{
-		GunHitPresentation(_sourceIsPlayer, _pairs, _gunName);
+		GunHitPresentation(_gunHitArgs);
 	}
 
-	private static void GunHitPresentation(bool sourceIsPlayer, IList<(UnitView target, DamageInfo damageInfo)> pairs, string gunName)
+	private static void GunHitPresentation(GunHitArgs gunHitArgs)
 	{
 		float num = 0f;
 		float shakePower = 1f;
-		GunConfig gunConfig = GunConfig.FromName(gunName);
+		GunConfig gunConfig = GunConfig.FromName(gunHitArgs.GunName);
 		if (gunConfig != null)
 		{
 			shakePower = gunConfig.ShakePower;
 		}
-		foreach (var (unitView, damage) in pairs)
+		foreach (var (unitView, damage) in gunHitArgs.Pairs)
 		{
 			if (num < damage.Amount)
 			{
@@ -779,13 +771,13 @@ public class GameDirector : Singleton<GameDirector>
 				UiManager.GetPanel<SystemBoard>().OnHpChanged();
 			}
 			unitView.OnDamageReceived(damage);
-			PopupHud.Instance.DamagePopupFromScene(damage, unitView.transform.position, sourceIsPlayer);
+			PopupHud.Instance.DamagePopupFromScene(damage, unitView.transform.position, gunHitArgs.SourceIsPlayer);
 		}
 		if (GameMaster.Shake)
 		{
 			ShakeWithDamage(num, shakePower);
 		}
-		if (pairs.Any(((UnitView target, DamageInfo damageInfo) pair) => pair.target.WillCrash))
+		if (gunHitArgs.Pairs.Any(((UnitView target, DamageInfo damageInfo) pair) => pair.target.WillCrash))
 		{
 			Singleton<GameDirector>.Instance.StartCoroutine(CrashingTimer());
 		}
@@ -1047,33 +1039,18 @@ public class GameDirector : Singleton<GameDirector>
 										{
 											if (!(args is PerformAction.SePopArgs sePopArgs))
 											{
-												if (!(args is PerformAction.DoremyArgs doremyArgs))
+												if (!(args is PerformAction.SummonFriendArgs summonFriendArgs))
 												{
-													if (!(args is PerformAction.SummonFriendArgs summonFriendArgs))
+													if (!(args is PerformAction.WaitArgs waitArgs))
 													{
-														if (!(args is PerformAction.WaitArgs waitArgs))
-														{
-															throw new ArgumentOutOfRangeException();
-														}
-														yield return new WaitForSeconds(waitArgs.Time);
+														throw new ArgumentOutOfRangeException();
 													}
-													else
-													{
-														UiManager.GetPanel<PlayBoard>().CardUi.PlaySummonEffect(summonFriendArgs.Card);
-														yield return new WaitForSeconds(0.5f);
-													}
+													yield return new WaitForSeconds(waitArgs.Time);
 												}
 												else
 												{
-													UiManager.GetPanel<SystemBoard>().SetDoremyLevel(doremyArgs.DoremyLevel, doremyArgs.DoremyShow);
-													if (doremyArgs.DoremyShow)
-													{
-														DoremyEnvironmentEffects.Add(EffectManager.CreateEffect("DreamL" + doremyArgs.DoremyLevel, Environment.Instance.transform));
-													}
-													else
-													{
-														ClearDoremyEnvironment();
-													}
+													UiManager.GetPanel<PlayBoard>().CardUi.PlaySummonEffect(summonFriendArgs.Card);
+													yield return new WaitForSeconds(0.5f);
 												}
 											}
 											else
@@ -1235,6 +1212,11 @@ public class GameDirector : Singleton<GameDirector>
 		{
 			yield return UiManager.GetPanel<PlayBoard>().CardUi.ViewCardFromZone(viewCardArgs.Card, viewCardArgs.Zone);
 		}
+	}
+
+	public static void AddDeremyEnvironment(EffectWidget widget)
+	{
+		DoremyEnvironmentEffects.Add(widget);
 	}
 
 	public static void ClearDoremyEnvironment()

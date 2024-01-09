@@ -15,6 +15,20 @@ namespace LBoL.EntityLib.StatusEffects.Neutral.TwoColor;
 [UsedImplicitly]
 public sealed class YouxiangWakeSe : StatusEffect
 {
+	[UsedImplicitly]
+	public ManaGroup Mana => ManaGroup.Empty;
+
+	private string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
+
+	protected override string GetBaseDescription()
+	{
+		if (Count != 1)
+		{
+			return base.GetBaseDescription();
+		}
+		return ExtraDescription;
+	}
+
 	protected override void OnAdded(Unit unit)
 	{
 		ReactOwnerEvent(Battle.Player.TurnStarted, OnPlayerTurnStarted);
@@ -39,6 +53,10 @@ public sealed class YouxiangWakeSe : StatusEffect
 			int max = Limit;
 			for (int i = 1; i <= max; i++)
 			{
+				if (Battle.DrawZone.Count == 0)
+				{
+					break;
+				}
 				if (Battle.HandZone.Count == Battle.MaxHand)
 				{
 					break;
@@ -47,6 +65,7 @@ public sealed class YouxiangWakeSe : StatusEffect
 				if (list.Count > 0)
 				{
 					Card card = list.Sample(GameRun.BattleRng);
+					card.SetTurnCost(Mana);
 					yield return new MoveCardAction(card, CardZone.Hand);
 				}
 			}

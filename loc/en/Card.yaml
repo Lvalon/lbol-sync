@@ -1000,6 +1000,8 @@ TrueMoon:
   Description: "Gain {Shield} |Barrier|.\nGain {Value1} |Firepower|.\nAfter {Value2:plural\
     \ one='% card' other='% cards'} are played, {PlayerName} loses the game."
   FlavorText: Under the true full moon, everything is a conceited fantasy.
+  DetailText: "v1.4.1: Changed the status effect's type from \"Special\" to \"Debuff\"\
+    ."
 AsteroidBelt:
   Description: "Deal {Damage} damage {Value1:plural one='% time' other='% times'}.\n\
     If the last card played this combat was red, gain {Value2} |Charge|."
@@ -1674,6 +1676,8 @@ EventHorizon:
   Name: Event Horizon
   UpgradedDescription: "Enter |Burst|.\nGain {Value1} |Temporary Firepower|.\nAt the\
     \ start of {PlayerName}'s next turn, she loses the game."
+  DetailText: "v1.4.1: Changed the status effect's type from \"Special\" to \"Debuff\"\
+    ."
 HuoliQuankai:
   Description: "While in |Burst|, {PlayerName}'s attacks deal triple damage instead.\n\
     Gain {Value1} |Charge|."
@@ -2044,9 +2048,11 @@ SakuraBlade:
     Apply {Value1} |Lock On|.\nGain {Value1} |Graze|."
 LifeGame:
   Name: Life Game
-  Description: "The cards that were adjacent to {SelfName} |temporarily cost| {Mana}."
-  UpgradedDescription: The cards that were adjacent to {SelfName} |temporarily cost|
-    {Mana}. |Upgrade| them.
+  Description: "The cards that were adjacent to {SelfName} |temporarily cost| {Mana}.\n\
+    If a targeted card is a |Misfortune| or a Status card, it is |Exiled| instead."
+  UpgradedDescription: "The cards that were adjacent to {SelfName} |temporarily cost|\
+    \ {Mana}. |Upgrade| them.\nIf a targeted card is a |Misfortune| or a Status card,\
+    \ it is |Exiled| instead."
 LimaoAttack:
   Name: Full Moon Pompokolin
   Description: "Deal {Damage} damage to each enemy. \nGain {GainMana}.\n|Growth|:\
@@ -2056,9 +2062,6 @@ MeilingRain:
     \ one='' other='s'}.\n|For each {Mana} spent|: Deal that damage to each enemy\
     \ an additional time."
   Name: Vivid Color Downpour
-KanakoWalk:
-  Name: God's Crossing
-  Description: (WIP)
 LongArm:
   Description: "Deal {Damage} damage.\nIf there's more than {Value1} card{Value1:plural\
     \ one='' other='s'} in the hand, gain {Mana}."
@@ -2422,8 +2425,8 @@ FreezeRiver:
 ColdChain:
   Name: Cold Logistics Chain
   Description: Choose up to {Value1} card{Value1:plural one='' other='s'} from the
-    draw pile and put them into the hand. {Value1:plural one='It gains' other='They
-    gain'} |Retain|.
+    draw pile and put {Value1:plural one='it' other='them'} into the hand. {Value1:plural
+    one='It gains' other='They gain'} |Retain|.
 BestFriend:
   Name: Best Friend
   Description: "Choose up to {Value1} |Teammate| card{Value1:plural one='' other='s'}.\
@@ -2908,8 +2911,10 @@ GududeXin:
   Description: Gain {Value1} |Love|.
 MeilingFriend:
   Name: Meiling, Neglectful Gatekeeper
-  Description: '{FriendP}Whenever {PlayerName} takes attack damage for the first time
-    each turn, add a |Throwing Knife| to the hand.'
+  Description: '{FriendS}Gain {Graze} |Graze|.
+
+    {FriendP}Whenever {PlayerName} takes attack damage for the first time each turn,
+    add a |Throwing Knife| to the hand.'
   ExtraDescription2: '{FriendU}Gain {Value1} life and {Value2} |Firepower|.'
 PatchouliFriend:
   Name: Patchouli, Elemental Alchemist
@@ -2932,6 +2937,7 @@ ReimuHuashan:
     \ life and {Value2} <sprite=\"Point\" name=\"Power\">.|\n{SelfName}s lose all\
     \ effects for the rest of combat."
   Name: Receive Guidance
+  FlavorText: '"Yeah, sure, whatever."'
 JinziSuperExtraTurn:
   Name: Century's Doppelgangers
   Description: "At the end of {PlayerName}'s |Natural Turn|, take an extra turn.\n\
@@ -2943,14 +2949,14 @@ JinziSuperExtraTurn:
 MoonSea:
   Description: "Gain {Block} |Block|.\nAdd a |Pure| to the hand."
   UpgradedDescription: "Gain {Block} |Block|.\nAdd a |Pure| or a |Splash| to the hand."
-  Name: The Lunar Mare Within
+  Name: Sea of Tranquility
   FlavorText: The Ocean of Fertility.
 FengjiAttack:
   Description: "Deal {Damage} damage to each enemy.\n|For each <sprite=\"ManaSprite\"\
     \ name=\"C\"> spent|: Deal {Value1} more damage."
-  UpgradedDescription: "Deal {Damage} damage to each enemy.\n|For each <sprite=\"\
-    ManaSprite\" name=\"C\"> or <sprite=\"ManaSprite\" name=\"U\"> spent|: Deal {Value1}\
-    \ more damage."
+  UpgradedDescription: "Deal {Damage} damage to each enemy {Value2} time{Value2:plural\
+    \ one='' other='s'}.\n|For each <sprite=\"ManaSprite\" name=\"C\"> spent|: Deal\
+    \ {Value1} more damage."
   Name: Disintegrating Winds
   FlavorText: Its full name is "Instantaneously-purifies-a-forest-into-elementary-particles-wind
     blowing fan."
@@ -2982,9 +2988,12 @@ TianziRock:
     \ {Value1}.\nThis effect does not stack.\n{PlayerName} can't be applied with |Lock\
     \ On|."
 MeilingWater:
-  Description: "Gain {Shield} |Barrier|.\nGain {Value1} |Firepower|.\nAt the start\
-    \ of {PlayerName}'s turn, lose {Value2} life."
+  Description: "Gain {Value1} |Firepower|.\nPut {Value2} random attack card{Value2:plural\
+    \ one='' other='s'} from the draw pile to the hand. {Value2:plural one='It |temporarily\
+    \ costs|' other='They |temporarily cost|'} {Mana}.\nAt the start of {PlayerName}'s\
+    \ turn, lose {Value1} life."
   Name: Last Stand Formation
+  FlavorText: "\"Hurry up and open the door. I'm here to deliver water.\""
 AyaExtraTurn:
   Description: "End {PlayerName}'s turn. Then, take an extra turn.\nAt the start of\
     \ {PlayerName}'s next turn, gain {Value1} |Graze|.\n|Time Limit|{Mana}."
@@ -2993,15 +3002,23 @@ AyaExtraTurn:
   Name: Fantastical Storm
 YouxiangWake:
   Name: Early Bird
-  Description: At the start of {PlayerName}'s second turn after {SelfName} was played,
-    gain {Value1} |Firepower| and put {Value2} random attack card{Value2:plural one=''
-    other='s'} from the draw pile to the hand.
-  UpgradedDescription: At the start of {PlayerName}'s next turn, gain {Value1} |Firepower|
-    and put {Value2} random attack card{Value2:plural one='' other='s'} from the draw
-    pile to the hand.
+  Description: "Gain {Shield} |Barrier|.\nAt the start of {PlayerName}'s second turn\
+    \ after {SelfName} was played, gain {Value1} |Firepower| and put {Value2} random\
+    \ attack card{Value2:plural one='' other='s'} from the draw pile into the hand.\
+    \ {Value2:plural one='It |temporarily costs|' other='They |temporarily cost|'}\
+    \ {Mana}."
+  UpgradedDescription: "Gain {Shield} |Barrier|.\nAt the start of {PlayerName}'s next\
+    \ turn, gain {Value1} |Firepower| and put {Value2} random attack card{Value2:plural\
+    \ one='' other='s'} from the draw pile into the hand. {Value2:plural one='It |temporarily\
+    \ costs|' other='They |temporarily cost|'} {Mana}."
 AyaWindGirl:
   Name: Wind God Girl
   Description: Gain {Value1} |Wind God Girl|, replenishing |Graze| at the end of {PlayerName}'s
     turn.
   DetailText: Having |Wind God Girl| will not let |Graze| go below the level of |Wind
     God Girl| at the end of turn.
+ZhenmiaowanAbility:
+  Description: In this combat, all cards cost {Mana} less.
+  Name: Magic of the Mallet
+DollFactory:
+  Name: Doll Workshop

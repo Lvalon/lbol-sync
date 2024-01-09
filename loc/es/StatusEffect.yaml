@@ -41,7 +41,7 @@ Fragil:
   Description: "{PlayerName} gana {Value}% menos de |Bloqueo| y |Barrera| de las carta\
     \ {Duration:plural one='hasta el final del turno' other='hasta los siguientes\
     \ % turnos'}."
-  Brief: '{PlayerName} obtiene {Value}% menos de |Bloqueo| y |Barrera| por cartas.'
+  Brief: '{PlayerName} gana {Value}% menos de |Bloqueo| y |Barrera| por cartas.'
 Weak:
   Name: Débil
   Brief: Los ataques de {OwnerName} infligen {Value}% menos de daño.
@@ -68,18 +68,19 @@ Graze:
 ExtraTurn:
   Name: Turno Extra
   Brief: Después de que se termine el turno de {OwnerName}, toma otro turno.
-  Description: "{OwnerName} obtendrá {Level:plural one='% turno extra' other='% turnos\
+  Description: "{OwnerName} tomará {Level:plural one='% turno extra' other='% turnos\
     \ extras'} después de este turno."
 LimitedDamage:
   Name: Liberador de artículos
-  Description: '{OwnerName} solo puede recibir {Limit} de daño cada turno. Todavía
+  Description: '{OwnerName} solo puede recibir hasta {Limit} de daño cada turno. Todavía
     se le puede infligir {Count} de daño en este turno.'
   Brief: '{OwnerName} solo puede ser infligida una cierta cantidad de daño en cada
     turno.'
 Invincible:
   Name: Perfección
-  Description: "{OwnerName} no perderá mas de 1 de vida cada vez que reciba daño {Duration:plural\
-    \ one='hasta el final de su turno' other='durante los próximos % turnos'}."
+  Description: "{OwnerName} no perderá mas de 1 de vida por cualquier daño recibido\
+    \ {Duration:plural one='hasta el final de su turno' other='durante los próximos\
+    \ % turnos'}."
   Brief: '{OwnerName} no perderá mas de 1 de vida cada vez que reciba daño durante
     una cierta cantidad de turnos.'
 TurnStartDontLoseBlock:
@@ -110,9 +111,9 @@ TempElectric:
     \ del próximo turno de {OwnerName}."
 Reflect:
   Name: Reflejo
-  Description: Cuando recibe daño, inflige {Level} de daño al atacante, y este efecto
-    se remueve.
-  Brief: Al ser dañada, inflige daño al atacante, y este efecto se remueve.
+  Description: Cuando se recibe daño, inflige {Level} de daño al atacante, y este
+    efecto se remueve.
+  Brief: Cuando se recibe daño, inflige daño al atacante y este efecto se remueve.
 NextAttackUp:
   Name: Ataque Potenciado
   Description: La próxima carta de |Ataque| inflige {Level} mas de daño.
@@ -157,7 +158,7 @@ DroneBlock:
   Brief: Al final del turno de {OwnerName}, gana |Bloqueo|.
 MaoyuBlock:
   Name: Mullida
-  Description: '{OwnerName} obtiene {Level} de |Bloqueo| después de ser atacada.'
+  Description: '{OwnerName} gana {Level} de |Bloqueo| después de ser atacada.'
 Servant:
   Name: Invocación
   Description: "Después de que la invocadora es derrotada, todas sus invocaciones\
@@ -173,7 +174,7 @@ DeathExplodeCount:
     \ el doble de daño."
 DeathVulnerable:
   Name: Palidez Mortal
-  Description: Cuando {OwnerName} es vencida, {PlayerName} obtiene {Level} de |Vulnerable|.
+  Description: Cuando {OwnerName} es vencida, {PlayerName} gana {Level} de |Vulnerable|.
 Drowning:
   Name: Ahogar
   Description: '{OwnerName} recibe {Level} de daño al final de cada turno.'
@@ -193,10 +194,10 @@ PhoneBillSe:
     > al ser vencida."
 AbsorbPower:
   Name: Orbe Rojo
-  Description: Al final del turno del {OwnerName}, obtiene {Level} de |Poder|.
+  Description: Al final del turno del {OwnerName}, gana {Level} de |Poder|.
 AbsorbSpirit:
   Name: Orbe Azul
-  Description: Al final del turno de {OwnerName}, obtiene {Level} de |Espíritu|.
+  Description: Al final del turno de {OwnerName}, gana {Level} de |Espíritu|.
 Lunatic:
   Name: Locura
   Description: "Una luz mágica brilla sobre todos. Llevando a la locura y amplificando\
@@ -208,9 +209,9 @@ LunaticTorch:
     \ enemigos son llevados a la |Locura|.\n{PlayerName} gana maná {Mana} al inicio\
     \ del turno."
 WindGirl:
-  Name: Chica de la Diosa del Viento
-  Description: La |Evasión| de {OwnerName} es reabastecido hasta {Level} al final
-    de su turno.
+  Name: Chica Divina del Viento
+  Description: La |Evasión| de {OwnerName} se reabastece a {Level}, al final de su
+    turno.
   Brief: "Cada vez que {OwnerName} gana el efecto |Chica de la Diosa del Viento|,\
     \ ella gana una misma cantidad de |Evasión|.\nLa |Evasión| de {OwnerName} es reabastecido\
     \ hasta una cierta cantidad al final de su turno."
@@ -259,7 +260,7 @@ FoxCharm:
   Name: Encanto del Zorro
   Description: "Solo se puede jugar hasta {Limit} carta{Limit:plural one='' other='s'}\
     \ en cada turno.\n{Count} carta{Count:plural one=' restante' other='s restantes'}.\n\
-    Derrota al |Zorro Youkai| para eliminar este efecto."
+    Derrota al |Zorro Youkai| para remover este efecto."
 DeathPoison:
   Name: Veneno Mortal
   Description: "Cuando {OwnerName} es derrotado, {PlayerName} recibe {Level} de |Veneno|."
@@ -403,7 +404,7 @@ InfinityGemsSe:
     \ restantes."
 SakuraWandSe:
   Name: Llave Alada
-  Description: '{OwnerName} ataca el doble de veces seguidas.'
+  Description: '{OwnerName} ataca dos veces seguidas.'
 DragonBallSe:
   Description: 'Al comienzo del turno de {OwnerName}, su |deseo| se concede: {PlayerName}
     pierde la partida.'
@@ -454,9 +455,9 @@ YinyangXueyinSe:
   Brief: Después de jugar un |Orbe Yin-Yang|, gana |Poder Temporal| y |Espíritu Temporal|.
 BoliPhantomSe:
   Name: Espectro Hakurei
-  Description: Siempre que una carta que no sea |Aguja Persuasiva| está |Exiliado|,
-    agregue {Level} |{Level:plural one='Aguja Persuasiva' other='Agujas Persuasivas'}|
-    a la mano con |costó temporal| {Mana}.
+  Description: Siempre que una carta que no sea |Aguja Persuasiva| sea |Exiliada|,
+    agrega {Level} |Aguja{Level:plural one=' Persuasiva' other='s Persuasivas'}| a
+    la mano con |coste temporal| {Mana}.
   Brief: Siempre que una carta que no sea |Aguja Persuasiva| está |Exiliado|, agrega
     |Agujas Persuasivas| a la mano que |cuesta temporalmente| {Mana}.
 HuanxiangBlockSe:
@@ -608,7 +609,7 @@ SakuyaKillerSe:
     agrega |Cuchillos Arrojadizos| a la pila de robo.
   Name: Destripadora en la Niebla
 DrawPhaseAddKnife:
-  Name: Al inicio del turno obtienes |Cuchillos| En lugar de robar cartas
+  Name: Al inicio del turno obtienes |Cuchillos Arrojadizos| en lugar de robar cartas
   Description: Omite la fase de robo de cartas del inicio del turno, agrega {Limit}
     |Cuchillos| a la mano en su lugar.
   Brief: Omite la fase de robo de cartas del inicio del turno, agrega algunos |Cuchillos
@@ -699,14 +700,13 @@ Poison:
     pierde 1 carga de |Veneno|.
 TiangouOrderSe:
   Name: Decreto del Gran Tengu
-  Description: Cuando {OwnerName} recibe daño de ataque, {PlayerName} obtiene {Level}
+  Description: Cuando {OwnerName} recibe daño de ataque, {PlayerName} gana {Level}
     de |Bloqueo|.
   Brief: Cuando {OwnerName} recibe daño de ataque, {PlayerName} gana |Bloqueo|.
 KokoroDanceSe:
   Description: Cada vez que un enemigo recibe un |Efecto Negativo|, {PlayerName} le
     inflige {Level} de daño.
-  Brief: Cada vez que un enemigo obtiene efectos negativos, {PlayerName} le inflige
-    daño.
+  Brief: Cada vez que un enemigo gana efectos negativos, {PlayerName} le inflige daño.
   Name: Danza de las Máscaras Vacías
 SkyWaterSe:
   Description: Roba {Level} carta{Level:plural one='' other='s'} más durante la fase
@@ -1072,10 +1072,10 @@ LongLove:
   Brief: Todas las cartas |Básicas| aumentan su valor numérico.
 SelfControlSe:
   Name: Autocontrol
-  Brief: Siempre que {PlayerName} inflija daño por un ataque mientras está en el estado
-    |Pasión|, obtén |Barrera|.
-  Description: Siempre que {PlayerName} inflija daño por un ataque mientras está en
-    el estado |Pasión|, obtén {Level} de |Barrera|.
+  Brief: Siempre que {PlayerName} inflige daño por un ataque mientras está en el estado
+    |Pasión|, gana |Barrera|.
+  Description: Siempre que {PlayerName} inflige daño por un ataque mientras está en
+    el estado |Pasión|, gana {Level} de |Barrera|.
 ZhuozhuangChengzhangSe:
   Name: Crecimiento Saludable
   Description: Al final del turno de {PlayerName}, agrega {Level1} |Vitalidad{Level1:plural
@@ -1157,12 +1157,17 @@ MeilingWaterSe:
   Brief: Al comienzo del turno de {OwnerName}, pierde vida.
 YouxiangWakeSe:
   Name: Madrugadora
-  Brief: Después de una cierta cantidad de turnos, ganas |Poder| y coloca cartas de
-    ataque aleatorias de la pila de robo hacia la mano.
+  Brief: Después de algunos turnos, ganas |Poder| y coloca cartas de ataque aleatorias
+    desde la pila de robo hacia la mano. Cuestan temporalmente {Mana}.
   Description: Al comienzo del {Count:ordinal one='siguiente' two='%º' pocos='%º'
     other='%º'} turno de {PlayerName}, {Count:plural one='' other='a partir de ahora'},
-    gana {Level} de |Poder| y coloca {Limit} carta{Limit:plural one='' other='s'}
-    de ataque aleatorio de la pila de robo hacia la mano.
+    gana {Level} de |Poder| y coloca {Limit} carta{Limit:plural one=' de ataque aleatorio'
+    other='s de ataque aleatorios'} desde la pila de robo hacia la mano. |Cuesta{Limit:plural
+    one=' temporalmente' other='n temporalmente'}| {Mana} .
+  ExtraDescription: Al comienzo del siguiente turno, gana {Level} de |Poder| y coloca
+    {Limit} cartas de ataque aleatorias desde la pila de robo hacia la mano. Esa{Limit:plural
+    one=' carta |cuesta temporalmente|' other='s cartas |cuestan temporalmente|'}
+    {Mana}.
 BossAct:
   Description: Después de que {OwnerName} reciba {Count} de daño, realiza una acción
     inmediata, sin finalizar el turno de {PlayerName}.

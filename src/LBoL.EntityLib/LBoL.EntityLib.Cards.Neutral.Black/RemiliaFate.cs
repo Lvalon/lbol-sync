@@ -41,6 +41,10 @@ public sealed class RemiliaFate : Card
 		int i;
 		for (i = 1; i <= max; i++)
 		{
+			if (Battle.DrawZone.Count == 0)
+			{
+				break;
+			}
 			if (Battle.HandZone.Count == Battle.MaxHand)
 			{
 				break;

@@ -129,6 +129,7 @@ Drunk:
   NonbattleDescription: '|손에 있을 경우|: 이번 턴에 낼 수 있는 카드가 {Value1}장으로 제한됩니다.'
 Regret:
   Name: 후회
+  FlavorText: 후회~ 하고 있어요~ 우리~ 다투던 그 날~
 Jealousy:
   Name: 질투
   FlavorText: 얼음 요정 치르노. 사람들은 그녀를 "유례없는 천재"라고들 부른다.
@@ -545,6 +546,7 @@ ReimuFreeAttack:
 ToolMana:
   Name: 에너지 드링크
   Description: "{Mana}를 얻습니다.\n|사용 제한 [{DeckCounter}]|"
+  FlavorText: 날개를 펼쳐줄 필요가 없는 환상향에서도 독점 시장을 구축한 인기상품입니다.
 ToolInvincible:
   Description: "{Value1}턴 간 |천의무봉| 상태가 됩니다.\n|사용 제한 [{DeckCounter}]|"
   Name: 용궁의 깃옷
@@ -554,9 +556,11 @@ ToolMaxHp:
 ToolDraw:
   Description: "카드를 {Value1}장 뽑습니다.\n|사용 제한 [{DeckCounter}]|"
   Name: 보급가방
+  FlavorText: '"백팩 백팩, 난 없는게 없는 배낭. 말만 하세요, 필요한건 다 있어요——"'
 ToolHeal:
   Name: 통조림
   Description: "체력을 {Value1} 회복합니다.\n|사용 제한 [{DeckCounter}]|"
+  FlavorText: 이변 기간동안 외출이 불가능하다면 캇파들은 분명 시리코다마 통조림을 사재기하겠지요.
 ToolVulnerable:
   Description: "|취약|을 {Value1} 줍니다.\n|사용 제한 [{DeckCounter}]|"
   Name: 중저음 큰북
@@ -574,12 +578,15 @@ ToolRandomTool:
 ToolMicai:
   Name: 광학미채복
   Description: "|광학미채|를 {Value1} 얻습니다.\n|사용 제한 [{DeckCounter}]|"
+  FlavorText: '"본 제품 착용 시 고공 낙하 등 크나큰 위험을 초래하는 활동은 삼가주십시오."'
 ToolUpgrade:
   Name: 플로피 디스크
   Description: "전투가 끝날 때까지 손에 있는 모든 카드를 |강화|합니다.\n|사용 제한 [{DeckCounter}]|"
+  FlavorText: 뇌 속에 직접 삽입하기만 하면 매우 강력한 효능을 발휘합니다. 문제는 어떻게 집어넣느냐인데...
 ToolWeak:
   Name: 손전등
   Description: "|허약|을 {Value1} 줍니다.\n|사용 제한 [{DeckCounter}]|"
+  FlavorText: '"나의 능력을 조심해라, 손전등 빛!"'
 ToolAttack:
   Name: 물총
   Description: "피해를 {Damage} 줍니다.\n|사용 제한 [{DeckCounter}]|"
@@ -592,9 +599,11 @@ ToolFirstAid:
 ToolExile:
   Name: 로봇청소기
   Description: "손에서 임의의 카드를 골라 |소멸|시킵니다.\n|사용 제한 [{DeckCounter}]|"
+  FlavorText: '"말살하라! 말살하라!" 소리를 내면서 집안의 먼지를 싹 청소해주는 인공지능 청소 로봇입니다.'
 SummerFlower:
   Description: "피해를 {Damage} 줍니다.\n이번 전투에서 모든 {SelfName}의 피해량이 {Value1} 증가합니다."
   Name: 한여름의 꽃
+  FlavorText: 이 돌만 있으면 머리를 엄청 예쁜 모양으로 만들어 줄 수 있어요.
 ColdBreath:
   Name: 다이아몬드 브레스
   Description: '무작위 적에게 {Damage}의 피해를 가합니다.
@@ -779,16 +788,19 @@ FairyTrick:
 LoveLetter:
   Description: <color=#eab8bf>사랑에 빠진 소녀</color>에게 주면 기뻐할 겁니다.
   Name: 러브레터
+  FlavorText: 훔쳐보면 안 돼요!
 Nightmare:
   Name: 악몽
   Description: "손패, 뽑을 카드 더미, 버린 카드 더미에 도합 {Value1}장의 {SelfName}이 있을 시 |소멸|시킨 뒤 게임에서\
     \ 패배합니다.\n현재 {NightmareCount}장의 {SelfName}이 있습니다."
   NonbattleDescription: 손패, 뽑을 카드 더미, 버린 카드 더미에 도합 {Value1}장의 {SelfName}이 있을 시 |소멸|시킨
     뒤 게임에서 패배합니다.
+  FlavorText: …안 좋은 꿈을 꾼 것 같아.
 Bribery:
   Description: "{MoneyCost}<sprite=\"Point\" name=\"Gold\">를 지불합니다.\n<color=#4f6e97>이즈나마루\
     \ 메구무</color>가 약간 봐줍니다."
   Name: 뇌물
+  FlavorText: "\"나를 돈으로 사려고 하는 겐가! 날 모욕할 셈인가!\"\n──라고, 꾸짖기에는 너무나도 많은 돈이었다."
 Payment:
   Name: 송금
   Description: "{MoneyCost}<sprite=\"Point\" name=\"Gold\">를 지불합니다.\n<color=#b7646b>사기꾼\
@@ -938,6 +950,7 @@ EventHorizon:
   Description: "|버스트| 상태가 됩니다.\n다음 턴 시작 시 사망합니다."
   UpgradedDescription: "|버스트| 상태가 됩니다.\n|일시 화력|을 {Value1} 얻습니다.\n다음 턴 시작 시 사망합니다."
   FlavorText: 빙하는 죽은 듯이 깊은 밤에 녹아내리고, 큰 별들은 초질량 블랙홀에 빨려들어가네...
+  DetailText: 'v1.4.1: 상태 유형이 「특수」에서 「디버프」로 변경되었습니다.'
 HuoliQuankai:
   UpgradedDescription: "|버스트| 시 세 배의 피해를 가합니다.\n|버스트| 상태가 됩니다."
   Name: 화력 전개
@@ -1064,6 +1077,7 @@ AyaNewsReimuSp:
 Riguang:
   Name: 굴절된 햇빛
   Description: '|턴 종료 시|: 피해를 {Value1} 받습니다.'
+  FlavorText: 특히나 망원경을 끼고 있을 때, 태양을 직접 눈으로 보지 마시오.
 Chunguang:
   Description: '|카드를 뽑을 시|: |순화| {Value1}'
   FlavorText: 채도를 최대나 최소로 조절하지 말아주세요!
@@ -1087,6 +1101,8 @@ EmpCard:
 NewsEntertainment:
   Name: 연예계 뉴스
   Description: "손이 꽉 찰 때까지 카드를 뽑습니다.\n|사용 제한 [{DeckCounter}]|"
+  FlavorText: …호라이산 카구야는 이번 사건에 대한 핵심 단서를 제공하는 환상향의 주민 혹은 조직에게 한정판 달토끼 인형이라는 크나큰 보상을
+    제공할 것이라 전달하였다. 그러나, 익명을 요구한 모 마법사가 제보하기를…
 AyaNewsMarisaSp:
   Name: 붕붕마루 마리사 특간호
   Description: '|턴 종료 시|: |영력|을 {Value1} 잃습니다.'
@@ -1094,21 +1110,29 @@ AyaNewsMarisaSp:
 Yueguang:
   Name: 고요한 달빛
   Description: '|카드를 뽑을 시|: 무작위 마나를 {Value1}개 잃습니다.'
+  FlavorText: '"화려한 달빛이 나를 감싸네─"'
 NewsNegative:
   Description: "<sprite=\"Point\" name=\"Power\">를 {Value1} 잃습니다.\n|사용 제한 [{DeckCounter}]|"
   Name: 부정적 뉴스
+  FlavorText: …가 옥의 가지를 훔친 진범을 찾아 나선 것으로 알려져 있다. 레이무는 이번 전시회에 초청 받기 전, 하쿠레이 신사의 생활비조차
+    충당하기 힘들 정도의 심각한 재정난에 빠져 있었다고 한다. 동시에 이번 전시회의 주최자인…
 WolfFur:
   Name: 늑대 털
   Description: '|사용 제한 [{DeckCounter}]|'
+  FlavorText: 털보다 더 좋은 것은 더 많은 털.
 AyaNews:
   Description: 무작위 적에게 피해를 {Damage} 줍니다.
   Name: 붕붕마루 신문
+  FlavorText: 온갖 유언비어가 실려 있는 텐구 신문.
 HatateNews:
   Name: 화과자념보
+  FlavorText: 1면 사진이 꽤나 강렬한 텐구 신문.
 Xingguang:
   Name: 찬란한 별빛
+  FlavorText: 얼룩덜룩한 별빛이 {PlayerName}의 생각을 흐트러뜨렸습니다.
 Xuanguang:
   Name: 현광
+  FlavorText: 탄막의 눈부신 현광 때문에 {PlayerName}가 어지럼증을 느낍니다.
 AyaNewsKoishiSp:
   Description: '|턴 종료 시|: |영력|을 {Value1} 잃습니다.'
   FlavorText: 월도만상전 특집! {PlayerName}와 관련된 유언비어들을 한데 모았다!
@@ -1116,9 +1140,14 @@ AyaNewsKoishiSp:
 NewsPositive:
   Name: 긍정적 뉴스
   Description: "<sprite=\"Point\" name=\"Power\">를 {Value1} 얻습니다.\n|사용 제한 [{DeckCounter}]|"
+  FlavorText: '【속보! #레이무가 광요이변을 해결하다#】 본지의 영원정 전담 특파원이 보도하길 현지 시간 오후 9시 제 11회 월도만상전에
+    전시된 비보 "봉래의 옥의 가지"가 도난당했다. 이에 하쿠레이 신사의 무녀인 하쿠레이 레이무…'
 NewsTidbit:
   Name: 가십거리 뉴스
   Description: "|록온|을 {Value1} 얻습니다.\n|사용 제한 [{DeckCounter}]|"
+  FlavorText: …이변을 해결하러 나선 하쿠레이 레이무는 재정적 문제 뿐만 아니라 주최자인 호라이산 카구야와도 개인적인 관계가 있기에 이변을
+    해결하기로 했다고 한다. 그의 말에 따르면 레이무는 영원정에 자주 드나들었으며, 카구야와 긴밀한 접촉을 갖는 사진 또한 유출되었다고 제보하였다.
+    (화과자념보 클라이언트)
 AyaNewsCirnoSp:
   Name: 붕붕마루 치르노 특간호
   Description: '|턴 종료 시|: |영력|을 {Value1} 잃습니다.'
@@ -1387,6 +1416,7 @@ SakuyaLock:
   Name: 타임 락다운
   Description: "<color=#B7F0FF>사쿠야</color>의 |실버 락다운|을 발동시킵니다.\n(피해를 {Value1} 받습니다.)"
   NonbattleDescription: '|실버 락다운| 효과를 한 번 발동시킵니다.'
+  FlavorText: '"체력에 대한 걱정은 나중에 해도 안 늦어."'
 ShenziWake:
   Name: 성인의 부활
   Description: "무작위 카드 {Value1}장 중 한 장을 고릅니다. 카드들의 비용 총합은 X+1으로 이루어집니다.\n선택한 카드는 |일시적으로|\
@@ -1440,6 +1470,7 @@ RabbitFoot:
   Description: 전투 종료 시 {SelfName}이 |소멸|되지 않았다면 <sprite="Point" name="Gold">를 {Value1}
     얻습니다.
   Name: 행운의 토끼 발
+  FlavorText: 토끼 발만 있으면 행운이 깃든다니, 행운이 깃들어서 토끼 발을 얻은 거 아니에요?
 RemiliaBat:
   Description: "|일시 화력|을 {Value1} 얻습니다.\n|그레이즈|를 {Value2} 얻습니다."
   Name: 박쥐의 화신
@@ -1487,6 +1518,8 @@ TannvCard:
 GainTreasure:
   Name: 재물복 초래
   Description: <sprite="Point" name="Gold">를 {Value1} 얻습니다.
+  FlavorText: '"현금 결제가 스펠 카드 배틀의 아름다움을 해친다고 생각하십니까? 그런 당신께 추천드립니다. X-브릭체인 기술이 더욱 더
+    문명화된 방식으로 자금난을 해결해드립니다."'
 HuiyinAttack:
   Description: "피해를 {Damage} 줍니다.\n손에서 카드를 최대 {Value1}장 골라 버리고 그만큼 새로 뽑습니다."
   Name: 미토노 미츠쿠니
@@ -1496,10 +1529,12 @@ MoonWorld:
 LilyoftheValley:
   Description: "{Mana}를 얻습니다.\n|사용 제한 [{DeckCounter}]|"
   Name: 은방울꽃
+  FlavorText: 메디슨이 기르는 은방울꽃은 가끔 마력이 깃들어 있기도 하지만, 보통은 독을 품고 있습니다.
 ArtificialJewellery:
   Description: 무작위 유색 마나를 얻습니다.
   UpgradedDescription: '{Mana}를 얻습니다.'
   Name: 인공 보석
+  FlavorText: 실제 가치는 명시된 가격보다 훨씬 낮지만, 사람의 마음을 들뜨게 하는 능력 자체는 값을 매길 수 없습니다.
 CirnoFire:
   Name: 불타는 얼음
   Description: "|화력|을 {Value1} 얻습니다.\n|빙결|이 있는 적 한 명마다 효과가 {Value2} 상승합니다."
@@ -1526,9 +1561,10 @@ RangziSeed:
   Name: 가을의 수확
   Description: 뽑을 카드 더미의 맨 위에 |보충|이 붙은 |활력|을 한 장 추가합니다.
 LifeGame:
-  Description: "이 카드에 맞닿아있는 카드의 코스트가 |일시적으로| {Mana}가 됩니다."
+  Description: "이 카드에 맞닿아있는 카드의 코스트가 |일시적으로| {Mana}가 됩니다.\n대상이 |액운| 혹은 상태 카드일 시 |소멸|시킵니다."
   Name: 생명유희
-  UpgradedDescription: 이 카드에 맞닿아있는 카드의 코스트가 |일시적으로| {Mana}가 되고, 해당 카드는 |강화|됩니다.
+  UpgradedDescription: "이 카드에 맞닿아있는 카드의 코스트가 |일시적으로| {Mana}가 되고, 해당 카드는 |강화|됩니다.\n\
+    대상이 |액운| 혹은 상태 카드일 시 |소멸|시킵니다."
 RangziFanshu:
   Name: 달콤한 고구마
   Description: 전투 종료 시 체력을 {Value1} 회복합니다.
@@ -1538,6 +1574,7 @@ ReadBook:
     \ 골라 손으로 가져옵니다.|"
   Description: "|방어|를 {Block} 얻습니다.\n|선보임|: 무작위 파란색/흰색 카드 {Value1}장 중 한 장을 골라 손으로\
     \ 가져옵니다."
+  FlavorText: 영나암의 작년 연례 보고서에 따르면, 토키코가 책을 빌린 횟수로 유아부 1등을 차지했습니다.
 FlanBlack:
   Description: "|d:해당 카드는 아직 준비중입니다.\n차후의 업데이트를 기다려 주세요!|"
   Name: 악마화
@@ -1555,6 +1592,7 @@ CirnoFreeze:
 Wushuai:
   Name: 능렬검광
   Description: '|카드를 뽑을 시|: |록온|을 {Value1} 받습니다. 이후 {SelfName}은 |소멸|됩니다.'
+  FlavorText: '"사조성이 보이는가?!"'
 DoubleActiveTrigger:
   Name: 이중발동
   Description: 가장 앞에 배치된 인형의 액티브 효과를 두 번 발동시킵니다.
@@ -1610,9 +1648,12 @@ BailianFire:
 TodayYesterday:
   Name: 금석환상향
   Description: "피해를 |그레이즈|로 피할 시 |화력|을 {Value1} 얻습니다.\n|그레이즈|를 {Value2} 얻습니다."
+  FlavorText: 전설에 따르면 느긋한 성격의 매우 강한 검사가 있었다고 합니다. 순전히 재미만으로 들판에 불을 지르고 꽃밭을 꺾곤 했다는데,
+    다행히도 유카를 아직 만나진 않은 것 같네요.
 MeilingAbility:
   Name: 열홍진권
   Description: "앞으로 얻는 |화력|과 |일시 화력|이 두 배가 됩니다.\n|화력|을 {Value1} 얻습니다."
+  FlavorText: 침입자는 법으로 심판한다.
 HekaHellRain:
   Name: 지옥에 내리는 비
   Description: 턴 종료 시 모든 적에게 이번 턴 카드를 사용한 횟수만큼 피해를 {Value1} 줍니다.
@@ -1630,16 +1671,19 @@ MedicineGarden:
 VampireShoot2:
   Name: 악마의 강우
   Description: "피해를 {Damage} 줍니다.\n체력을 {Value1} 회복합니다."
+  FlavorText: '"보호막으로 막아도 소용 없다니까!" ——흡혈귀의 권속이 된 대가는 치주질환입니다.'
 WanderingSoul:
   Name: 방황하는 영혼
   Description: "{Value1}턴 간 |천의무봉| 상태가 됩니다.\n|d:해당 카드는 아직 준비중입니다.\n차후의 업데이트를 기다려주세요!|"
 VampireShoot1:
   Name: 악마의 사격
   Description: "피해를 {Damage} 줍니다.\n체력을 {Value1} 회복합니다."
+  FlavorText: '"막아내도 소용없어!"'
 ShannvAttack:
   Description: "피해를 {Damage} 줍니다.\n|중독|을 {Value1} 줍니다."
   Name: 필드 미아즈마
   UpgradedDescription: "피해를 {Damage} 줍니다.\n모든 적에게 |중독|을 {Value1} 줍니다."
+  FlavorText: 협소한 공간에서 퍼지는 기체는 꽤나 치명적이다.
 YuyukoDebuff:
   Name: 무수의 꿈
   Description: '|허약|과 |취약|을 {Value1} 줍니다.'
@@ -1649,6 +1693,7 @@ SuikaBigball:
     \ 잃습니다."
   Description: "대상에 피해를 {Damage} 주고, 나머지 적에게 피해를 {HalfDamage} 줍니다.\n|화력|을 {Value1}\
     \ 잃습니다."
+  FlavorText: 오니의 힘은 다른 종족들이 다루기에는 너무 버거웠습니다.
 FakeMoon:
   Name: 거짓된 달
   FlavorText: 진정한 달보다 아릅답구나.
@@ -1669,10 +1714,12 @@ MeihongPower:
   Description: "내 턴 시작 시 |화력|을 {Value1} 얻습니다.\n전투 종료 시 체력이 절반 이하일 경우 체력을 {Value2}\
     \ 회복합니다."
   Name: 불사의 불꽃
+  FlavorText: 불로불사의 저주라, 영원한 고통일지어니.
 XiaoemoBook:
   Description: "손에서 한장을 골라 |소멸|시킵니다.\n카드를 {Value1}장 뽑습니다.\n|선보임|: |괴이|를 한 장 얻습니다."
   Name: 악마의 서적
   ExtraDescription1: "손에서 한장을 골라 |소멸|시킵니다.\n카드를 {Value1}장 뽑습니다.\n|d:선보임: 괴이를 한 장 얻습니다.|"
+  FlavorText: 「리빙 포인트 - 음식이 싱거울 때에는 소금을 넣으면 좋다」와 같은 내용이 적혀 있습니다.
 MorphDog:
   Name: 육식화탄막변화
   Description: '|화력|을 {Value1} 얻습니다.'
@@ -1683,6 +1730,7 @@ ShannvAbility:
 BailianPower:
   Description: '|화력|을 {Value1} 얻습니다.'
   Name: 신체 강화
+  FlavorText: 경전에는 BMI랑 근육 붙이는 법에 대해 적혀 있습니다.
 PrismriverBlack:
   ExtraDescription1: "{Mana}를 얻습니다.\n카드를 {Value1}장 뽑습니다.\n버린 카드 더미에 |고요한 달빛|을 {Light}장\
     \ 섞어넣습니다.\n|d:선보임: <sprite=\"Point\" name=\"Power\">를 {Value2} 얻습니다.|"
@@ -1700,36 +1748,45 @@ GrimoireStudy:
   UpgradedDescription: "체력을 {Value1} 잃습니다.\n|채홍|을 한 장 얻습니다.\n|<sprite=\"ManaSprite\"\
     \ name=\"1\">를 지불할 시| 추가로 한 턴간 지속되는 효과: 턴 종료 시 |채홍|을 얻습니다."
   Name: 마도서 연구
+  FlavorText: 「약점이 뭔지 좀 확인해볼까…」
 HuaBlock:
   Description: "|방어|를 {Block} 얻습니다.\n|일시 화력|을 {Value1} 얻습니다."
   Name: 전투 태세
+  FlavorText: 이누바시리 모미지는 화를 참는 데 능숙하고, 그때문에 여러 요괴들이 그녀를 팀에 넣고 싶어합니다.
 SatoriAttack:
   Name: 하트 블로섬
   Description: "모든 적에게 피해를 {Damage} 줍니다.\n|직감|: 적이 공격하고자 한다면 |방어|를 {Block} 얻습니다."
+  FlavorText: 이게 그 손가락 하트인가 뭔가 하는 그거 맞지?
 LimaoSchool:
   Description: 무작위 |탄막변화| 카드 {Value1}장 중 {Value2}장을 선택해 효과를 받습니다.
   Name: 요괴너구리의 변신학교
 BailianBlack:
   Description: 방어, 스킬, 상태 카드에 |소멸|이 붙고, 해당 카드들은 코스트가 {Mana}로 감소합니다.
   Name: 어둠의 수용
+  FlavorText: 마법은 내 정신을 지나가지만, 부처는 내 마음에 남아있으리라. 세상 사람이 나를 본받는다면, 그것이야말로 마치 마도일지니.
 MystiaSing:
   Description: "모든 적에게 |일시 화력 저하|를 {Value1} 줍니다.\n<sprite=\"Point\" name=\"Power\"\
     >를 {Value1} 얻습니다.\n|그림자|를 {Value2}장 얻습니다."
   Name: 요스즈메의 노래
+  FlavorText: '[붕붕마루TV] 가스레인지만으로 노래를 연주하는 요괴가 있다!?'
 BlackHorseZui:
   Name: 쿠로코마의 죄악
   Description: "체력을 {Value1} 잃습니다.\n모든 적에게 피해를 {Damage}씩 {Value2}번 줍니다."
+  FlavorText: 「이 탄막은…속도 위반 딱지?!」
 TrueMoon:
   Description: "|보호막|을 {Shield} 얻습니다.\n|화력|을 {Value1} 얻습니다.\n앞으로 카드를 {Value2}장 더 사용하면\
     \ 사망합니다."
   FlavorText: 진정한 보름달 밑에서 모든 것은 별 볼 일 없는 환상일 뿐.
   Name: 진정한 보름달
+  DetailText: 'v1.4.1: 상태 유형이 「특수」에서 「디버프」로 변경되었습니다.'
 YinglangHowl:
   Description: 모든 적에게 |일시 화력 저하|를 {Value1}, |취약|을 {Value2} 줍니다.
   Name: 만월의 포효
+  FlavorText: 이번에는 털이 안 붙어서 왔습니다.
 RemiliaJizao:
   Description: "카드를 {Value1}장 뽑습니다.\n이번 턴에 추가로 카드를 뽑을 수 없습니다."
   Name: 성급함
+  FlavorText: "「또 \"인공 보석\"이기만 해봐라!」\n——불금날 밤"
 MeihongAttack:
   Name: 봉익천상
   FlavorText: 아야씨는 이런 맛이구나...
@@ -1749,9 +1806,11 @@ MorphMan:
 HinaAttack:
   Name: 액운의 수레바퀴
   Description: "피해를 {Damage}씩 {Value1}번 줍니다.\n덱에 있는 |액운| 카드 한 장마다 피해를 추가로 줍니다."
+  FlavorText: 걱정하지 마세요. 불운 뒤에는 더 큰 불운이 기다리고 있으니까요.
 MeilingBlock:
   Name: 홍촌경
   Description: "|방어|를 {Block}, |보호막|을 {Shield} 얻습니다.\n{SelfName}은 |화력|에 영향을 받습니다."
+  FlavorText: 남을 치기 전 먼저 나 또한 맞을 준비를 하라.
 YouxiangMoon:
   Name: 화조풍월
   Description: 내 턴 시작 시 |한여름의 꽃|을 한 장 얻습니다.
@@ -1768,6 +1827,7 @@ Panzi:
 TiangouOrder:
   Description: "피해를 {Damage} 줍니다.\n대상이 된 적이 피해를 받을 시 |방어|를 {Value1} 얻습니다."
   Name: 대텐구의 호령
+  FlavorText: 이즈나마루 메구무는 별자리에 깔려 있는 로직으로 현대 무용의 고통을 집어냈고, 텐구들 사이에서의 춤 유행을 선도시켰습니다.
 NiuqiDefense:
   Name: 스톤 베이비
   Description: "|방어|를 {Block} 얻습니다.\n버린 카드 더미에 있는 카드 한 장 당 |방어|를 {Value1} 더 얻습니다."
@@ -1781,6 +1841,7 @@ SijiCard:
   Description: 손에서 카드를 한 장 고릅니다. 대상이 |액운|이거나 |상태| 카드일 시 |소멸|시킵니다. 아니라면 대상의 코스트를 {Mana}
     감소시키고 한 턴 |보존|시킵니다.
   Name: 길티 오어 낫 길티
+  FlavorText: 무전취식을 했냐 안 했냐가 이번 공방의 주된 쟁점입니다.
 XiaodingKill:
   Description: 대상의 체력이 {Value1} 이하라면 즉사시킵니다.
   Name: 탈혼의 의
@@ -1788,6 +1849,7 @@ YukariAttack:
   Description: "피해를 {Damage} 줍니다.\n이번 턴동안 체력에 변동이 있었을 시 내 턴 종료 시 {SelfName}를 버린 카드\
     \ 더미에서 가져옵니다.\n이 때 이 카드의 코스트는 |일시적으로| {Mana}가 됩니다."
   Name: 삶과 죽음의 경계
+  FlavorText: 「삶과 죽음의 아주 가느다란 경계 속에서 기다릴게.」
 QingeUpgrade:
   Name: 사선의 비법
   Description: "피해를 {Damage} 줍니다.\n|퇴치|: 카드를 한 장 영구히 |강화|시킵니다."
@@ -1820,6 +1882,7 @@ XiangziEcho:
 YukariBox:
   Name: 열린 패물함
   Description: "|예지| {Scry}.\n카드를 {Value1}장 뽑습니다.\n버린 카드 더미의 카드를 뽑을 카드 더미에 넣고 섞습니다."
+  FlavorText: '"인생은 패물 상자와 같은 거란다, 레이무. 열기 전까지는 뭘 떨굴지 알 수 없거든."'
 ZhenmiaowanAttack:
   Name: 잇슨보시의 후예
   Description: "피해를 {Damage} 줍니다.\n이번 턴동안 능력 카드의 코스트가 {Mana} 감소합니다."
@@ -1887,6 +1950,7 @@ BaitianCard:
   Description: "|방어|를 {Block} 얻습니다.\n버린 카드 더미에서 카드를 한 장 골라 뽑을 카드 더미의 맨 위로 보내고, 해당\
     \ 카드의 무작위 코스트를 |일시적으로| {Value1} 감소시킵니다."
   Name: 히에다의 전생
+  FlavorText: 전자 정보 저장 매체를 시험해본 아큐는 이제 오후에 더 여유가 생겼습니다.
 ShuihuoCard:
   Name: 화수옥
   Description: "피해를 {Damage} 줍니다.\n|방어|를 {Block} 얻습니다.\n|보존될 시|: 이 카드의 피해와 |방어|가 이번\
@@ -1905,13 +1969,11 @@ HehuanAttack:
 ModuoluoFire:
   Description: <sprite="ManaSprite" name="P">가 사용될 때마다 모든 적에게 피해를 {Value1} 줍니다.
   Name: 예나의 불
-KanakoWalk:
-  Description: "(WIP)"
-  Name: 신이 걸어간 오미와타리
 PoorAttack:
   Name: 어서오세요 극빈의 세계로
   Description: "<sprite=\"Point\" name=\"Gold\">를 {Value1} 잃습니다.\n피해를 {Damage}씩 {Value2}번\
     \ 줍니다."
+  FlavorText: 가난하다 놀리지 말아요.
 NueExile:
   Name: 헤이안의 다크 클라우드
   Description: "손에서 카드를 한 장 |소멸|시킵니다.\n무작위 카드를 한 장 얻습니다. 해당 카드는 |일시적으로| {Mana}의 코스트를\
@@ -2304,13 +2366,16 @@ PiankeNingjing:
 AyaNewsAliceSp:
   Name: 붕붕마루 앨리스 특간호
   Description: '|턴 종료 시|: |영력|을 {Value1} 잃습니다.'
+  FlavorText: 월도만상전 특집! {PlayerName}와 관련된 유언비어들을 한데 모았다!
 FangkongSixu:
   Name: 공허한 마음
   Description: 손에서 카드를 원하는만큼 버립니다. 버린 갯수만큼 방어를 {Value1} 얻습니다.
   UpgradedDescription: 손에서 카드를 원하는만큼 버립니다. 버린 갯수만큼 방어를 {Value1} 얻습니다.
 MeilingFriend:
   Name: 근무태만자, 홍 메이링
-  Description: '{FriendP}{PlayerName}가 공격을 받을 시 한 번 발동됩니다: |단검|을 한 장 얻습니다.'
+  Description: '{FriendS}|그레이즈|를 {Graze} 얻습니다.
+
+    {FriendP}{PlayerName}가 공격을 받을 시 한 번 발동됩니다: |단검|을 한 장 얻습니다.'
   ExtraDescription2: '{FriendU}체력을 {Value1} 회복합니다. |화력|을 {Value2} 얻습니다.'
 QiangweiDiyu:
   Name: 로즈 지옥
@@ -2325,16 +2390,20 @@ ReimuHuashan:
     \ name=\"Power\">를 {Value2} 얻습니다.\n{SelfName}은 한 전투 당 한 번만 발동할 수 있습니다."
   ExtraDescription1: "|d:손에서 능력 카드를 한 장 소멸시킵니다.\n최대 체력을 {Value1} 얻고, <sprite=\"Point\"\
     \ name=\"Power\">를 {Value2} 얻습니다.|\n{SelfName}은 한 전투 당 한 번만 발동할 수 있습니다."
+  FlavorText: '"당근 빳따죠..."'
 MoonSea:
-  Name: 고요의 바다 뒷면
+  Name: 고요의 바다
   Description: "|방어|를 {Block} 얻습니다.\n|순수|를 한 장 얻습니다."
   UpgradedDescription: "|방어|를 {Block} 얻습니다.\n|순수|와 |물결| 중 한 장을 선택해 얻습니다."
+  FlavorText: "풍요의 바다.\n달의 뒷면에 있는 달의 도시 결계 내부에 있으므로, 일반적으론 지구를 바라볼 수 없다.\n\n우연히도,\
+    \ 이 카드의 그림이 완성되었을 때, 우리의 신작 게임에서도 달의 뒷면을 만들고 있었다."
 FengjiAttack:
   Name: 흩날리는 바람
   Description: "모든 적에게 피해를 {Damage} 줍니다.\n<sprite=\"ManaSprite\" name=\"C\">를 지불할\
     \ 시: 주는 피해가 {Value1} 증가합니다."
   UpgradedDescription: "모든 적에게 피해를 {Damage} 줍니다.\n<sprite=\"ManaSprite\" name=\"C\"\
-    >나 <sprite=\"ManaSprite\" name=\"U\">를 지불할 시: 주는 피해가 {Value1} 증가합니다."
+    >를 지불할 시: 주는 피해가 {Value1} 증가합니다."
+  FlavorText: 풀 네임 - 「숲을 순식간에 소립자 수준까지 정화시킬 수 있는 정도의 바람을 일으키는 부채」
 YijiEarthSpike:
   Name: 기온의 분쇄
   Description: 모든 적에게 피해를 {Damage} 주고 |허약|을 {Value1} 줍니다.
@@ -2361,14 +2430,16 @@ TianziRock:
     \ |록온|에 걸리지 않습니다."
 MeilingWater:
   Name: 배수진
-  Description: "|보호막|을 {Shield} 얻습니다.\n|화력|을 {Value1} 얻습니다.\n내 턴 시작 시 체력을 {Value2}\
-    \ 잃습니다."
+  Description: "|화력|을 {Value1} 얻습니다.\n뽑을 카드 더미에서 무작위 카드 {Value2}장을 손으로 가져옵니다. 해당 카드들은\
+    \ 일시적으로 {Mana}의 코스트를 갖습니다.\n내 턴 시작 시 체력을 {Value1} 잃습니다."
+  FlavorText: '"물 배달 왔습니다. 문 여세요."'
 YouxiangWake:
   Name: 이른 기상
-  Description: 이 카드를 사용하고 2 턴 뒤 턴 시작 시 |화력|을 {Value1} 얻고, 뽑을 카드 더미에서 무작위 공격 카드 {Value2}장을
-    손으로 가져옵니다.
-  UpgradedDescription: 이 카드를 사용한 다음 턴, 턴 시작 시 |화력|을 {Value1} 얻고, 뽑을 카드 더미에서 무작위 공격
-    카드 {Value2}장을 손으로 가져옵니다.
+  Description: "|보호막|을 {Shield} 얻습니다.\n이 카드를 사용하고 2 턴 뒤 턴 시작 시 |화력|을 {Value1} 얻고,\
+    \ 뽑을 카드 더미에서 무작위 공격 카드 {Value2}장을 손으로 가져옵니다. 해당 카드들은 일시적으로 {Mana}의 코스트를 갖습니다."
+  UpgradedDescription: "|보호막|을 {Shield} 얻습니다.\n이 카드를 사용한 다음 턴, 턴 시작 시 |화력|을 {Value1}\
+    \ 얻고, 뽑을 카드 더미에서 무작위 공격 카드 {Value2}장을 손으로 가져옵니다. 해당 카드들은 일시적으로 {Mana}의 코스트를 갖습니다."
+  FlavorText: '"대체 이 시간에 누군데<sprite="TextIcon" name="Anger">"'
 AyaExtraTurn:
   Name: 환상풍미
   Description: "지금 턴을 종료하고, 내 턴을 한 차례 더 진행합니다.\n다음 턴 시작 시 |그레이즈|를 {Value1} 얻습니다.\n\
@@ -2378,10 +2449,13 @@ AyaExtraTurn:
 AyaWindGirl:
   Name: 풍신소녀
   Description: '|풍신소녀| 효과를 {Value1} 얻습니다. 턴 종료 시 |그레이즈|를 보충합니다.'
+  DetailText: '|풍신소녀|를 갖고 있을 시, 턴 종료시에도 |그레이즈|가 현재 |풍신소녀|의 값 이하로 떨어지지 않습니다.'
 JinziSuperExtraTurn:
   Name: 세기의 더블 에스퍼
   Description: "내 |일반 턴| 종료 시 추가로 턴을 진행합니다.\n추가 턴 시작 시 |방어|와 |그레이즈|는 사라지지 않으며, 카드는\
     \ {Value1}장만 사용할 수 있게 됩니다."
+  DetailText: "{SelfName}의 추가 턴 효과는 다른 모든 추가 턴 효과보다 먼저 발생합니다.\n{SelfName}을 사용할 시 {PlayerName}의\
+    \ 상태 아이콘에 현재 턴 세부 사항이 표시됩니다."
 DebugAddRandomCards:
   Name: 무작위 카드 추가
   Description: '테스트 카드: 무작위 카드를 뽑을/버린 카드 더미에 {Value1}장씩 넣습니다.'
@@ -2397,3 +2471,8 @@ DebugAddDeckCards:
 DebugAddHandCards:
   Name: 손 전부 버리고 카드 추가
   Description: '테스트 카드: 손의 모든 카드를 소멸시킵니다. 그 후 무작위 {Value1}장을 가져옵니다.'
+DollFactory:
+  Name: 인형 공방
+ZhenmiaowanAbility:
+  Name: 요술 망치의 마력
+  Description: 이번 전투에서 모든 카드의 코스트가 {Mana} 감소합니다.

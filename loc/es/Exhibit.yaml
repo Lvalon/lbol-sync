@@ -63,7 +63,7 @@ KoishiG:
   FlavorText: (Trabajo en progreso)
   Description: "Agrega {BaseMana} al maná base. Cartas exclusivas de |Koishi| se agregan\
     \ al grupo de cartas.\nSiempre que {PlayerName} entre en el estado |Serenidad|,\
-    \ obtén {Value1} de |Bloqueo|."
+    \ gana {Value1} de |Bloqueo|."
 KoishiB:
   Name: Amigo Imaginario
   FlavorText: (Trabajo en progreso)
@@ -129,7 +129,7 @@ ClassicWunvfu:
   FlavorText: Estilo Clásico.
   Name: Ropa de Miko Antigua
   Description: "Agrega {BaseMana} al maná base.\nAl comienzo del turno de {PlayerName},\
-    \ gana {Value1} |Bloqueo| por cada carta |Mejorada| en la mano."
+    \ gana {Value1} de |Bloqueo| por cada carta |Mejorada| en la mano."
 Bingzhilin:
   Name: Escama de Hielo
   Description: "Agrega {BaseMana} al maná base.\nDespués de que se juega una carta\
@@ -269,7 +269,7 @@ XijianSan:
   FlavorText: En este juego, no es posible cruzar el borde de la pantalla.
 Taozi:
   Name: Durazno
-  Description: Cuando se adquiere, {PlayerName} gana de {Value1} vida máxima.
+  Description: Cuando se adquiere, {PlayerName} gana {Value1} de vida máxima.
   FlavorText: Mucha gente piensa que es del sombrero de Tenshi, pero en realidad proviene
     de la Capital Lunar.
 PenzaiYoutan:
@@ -299,7 +299,7 @@ WanglingTideng:
     temprana del mundo después de la muerte.
 Zijing:
   Name: Espejo Morado
-  Description: Cuando se adquiere, elija {Value1:plural one='% carta de la biblioteca
+  Description: Cuando se adquiere, elige {Value1:plural one='% carta de la biblioteca
     y agrega una copia de ella.' other='% cartas de la biblioteca y agregas copias
     de ella.'}
   FlavorText: Tu carta es genial, pero al siguiente segundo... se convierte en dos.
@@ -366,7 +366,8 @@ YueYuyi:
   Name: Velo Lunar
   Description: Al comienzo del primer turno de {PlayerName} en cada combate, gana
     |Perfección| por {Value1} turn{Value1:plural one='o' other='os'}.
-  FlavorText: No es muy útil cuando se lucha contra jefes.
+  FlavorText: El Pistola de Portales fue modificado para usarse como equipo de combate
+    desde que todos comenzaron a usarlo para viajar entre la Tierra y la Luna.
 FeixiangJian:
   Name: Espada de Hisou
   Description: Al comienzo de cada turno de {PlayerName}, inflige {Value1} de daño
@@ -445,7 +446,7 @@ Shoubiao:
   FlavorText: Es necesario apretar la perilla para garantizar una hora exacta.
   Description: Cada vez que se agrega una carta de técnica a la biblioteca, es |Mejorado|.
 BoreMianju:
-  Name: Máscara Hannya
+  Name: Máscara de Hannya
   FlavorText: A menudo se utiliza en el teatro Noh.
   Description: Siempre que {PlayerName} use {Value1} {Value1:plural one='carta' other='cartas'}
     de ataque en un turno, {PlayerName} gana {Value2} de |Poder|.
@@ -455,7 +456,7 @@ HuliMianju:
     de ataque en un turno, {PlayerName} gana {Value2} de |Espíritu|.
   FlavorText: El estilo de máscara más común.
 HuonanMianju:
-  Name: Mascara de Hyottoko
+  Name: Máscara de Hyottoko
   Description: Siempre que {PlayerName} use {Value1} {Value1:plural one='carta' other='cartas'}
     de ataque en un turno, {PlayerName} gana {Value2} |Bloqueo|.
   FlavorText: Si miras de cerca, incluso puedes ver los pelos de la nariz.
@@ -469,7 +470,7 @@ XiaorenWan:
   Description: Obtiene {Value1} de vida máxima al omitir una recompensa de carta.
   FlavorText: 'Alias: Barco de Shinmyoumaru Sukuna.'
 XiwangMianju:
-  Name: Mascara de Esperanza
+  Name: Máscara de la Esperanza
   FlavorText: La esperanza de ser redescubierto.
   Description: Siempre que {PlayerName} use {Value1} carta{Value1:plural one='' other='s'}
     de ataque en un turno, {PlayerName} gana {Value2} <sprite="Point" name="Power">.
@@ -750,7 +751,7 @@ KongZhanpinhe:
 Chaidao:
   Description: Cuando se adquiere, |Mejora| {Value1} cartas de ataque aleatorias de
     la biblioteca.
-  FlavorText: '「嘘だッ！」'
+  FlavorText: '"¡Usoda!"'
   Name: Machete
 Jiaobu:
   Name: Cinta Adhesiva
@@ -838,8 +839,8 @@ Dahuoji:
     ¡que hace saber a los demás que no eres un gánster cualquiera con quien meterse!'
 JingesiYushou:
   Name: Amuleto Kinkaku-Ji
-  Description: Cada vez que {PlayerName} obtiene un efecto negativo por primera vez
-    en cada combate, obtiene {Value1} de |Barrera|.
+  Description: Cada vez que {PlayerName} gana un efecto negativo por primera vez en
+    cada combate, gana {Value1} de |Barrera|.
   FlavorText: Este era el amuleto antes de que el Templo Kinkakuji se abriera a los
     turistas y luego fue reemplazado por otro tipo de amuleto.
 MaorongWanju:
@@ -894,7 +895,12 @@ FirstAidBook:
 PulpFiction:
   Description: Al inicio de{Value2:plural one='l primer' other=' los primeros'} {Value2}
     turno{Value2:plural one='' other='s'} de cada combate, coloca {Value1} carta{Value1:plural
-    one= '' other='s'} desde la parte inferior de la pila de robo a hacia la mano.
+    one= '' other='s'} desde la parte inferior de la pila de robo hacia la mano.
   Name: '"Pulp Fiction"'
   FlavorText: "Una novela con contenido de subido de tono.\n¡No dejes tus herramientas\
     \ afuera mientras la lees!"
+YueGujiu:
+  Name: Sake Lunar Antiguo
+  FlavorText: Una elaboración casera que conmovió profundamente a Eirin.
+  Description: "Agrega {BaseMana} al maná base.\nCuando una carta con |Exilio| se\
+    \ juega en la que sé ha pagado su maná, gana {Mana}."

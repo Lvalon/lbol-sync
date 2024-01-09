@@ -774,7 +774,7 @@ public class SystemBoard : UiPanel
 		gameMode.text = stringBuilder.ToString();
 	}
 
-	public void SetDoremyLevel(int level, bool show)
+	public void SetDoremyLevel(bool show, int level)
 	{
 		if (level < 0)
 		{

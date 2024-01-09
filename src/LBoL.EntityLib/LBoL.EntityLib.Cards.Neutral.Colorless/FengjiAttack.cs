@@ -23,15 +23,17 @@ public sealed class FengjiAttack : Card
 		if (manaGroup.HasValue)
 		{
 			ManaGroup valueOrDefault = manaGroup.GetValueOrDefault();
-			int rawDamage = RawDamage;
-			rawDamage = ((!IsUpgraded) ? (rawDamage + SynergyAmount(valueOrDefault, ManaColor.Colorless) * Value1) : (rawDamage + (valueOrDefault.Colorless + valueOrDefault.Blue + valueOrDefault.Philosophy + GameRun.SynergyAdditionalCount) * Value1));
-			return DamageInfo.Attack(rawDamage, IsAccuracy);
+			return DamageInfo.Attack(RawDamage + SynergyAmount(valueOrDefault, ManaColor.Colorless) * Value1, IsAccuracy);
 		}
 		return DamageInfo.Attack(RawDamage, IsAccuracy);
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return AttackAction(selector, CalculateDamage(consumingMana));
+		CardGuns = new Guns(GunName, Value2);
+		foreach (GunPair gunPair in CardGuns.GunPairs)
+		{
+			yield return AttackAction(selector, CalculateDamage(consumingMana), gunPair);
+		}
 	}
 }

@@ -44,7 +44,7 @@ public class ExhibitWidget : MonoBehaviour
 
 	public Image MainImage => image;
 
-	public RectTransform RectTransform { get; private set; }
+	public RectTransform RectTransform => (RectTransform)transform;
 
 	public Vector3 CenterWorldPosition
 	{
@@ -109,7 +109,6 @@ public class ExhibitWidget : MonoBehaviour
 	private void Awake()
 	{
 		_canvasGroup = GetComponent<CanvasGroup>();
-		RectTransform = (RectTransform)transform;
 		commonButton.button.onClick.AddListener(OnExhibitClicked);
 	}
 

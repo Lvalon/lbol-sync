@@ -25,7 +25,7 @@ using UnityEngine;
 
 namespace LBoL.Presentation.Units;
 
-public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitView, IKokoroView
+public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitView, IKokoroView, IDoremyView
 {
 	public enum ShootStatus
 	{
@@ -74,6 +74,8 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	private bool _invincible;
 
 	private DamageInfo _comingDamage;
+
+	private bool _doremySleeping;
 
 	private bool _hasFly;
 
@@ -332,6 +334,28 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	private List<string> AllAnimationNames { get; } = new List<string>();
 
 	private float LifeTime { get; set; }
+
+	public bool DoremySleeping
+	{
+		get
+		{
+			return _doremySleeping;
+		}
+		set
+		{
+			_doremySleeping = value;
+			if (_doremySleeping)
+			{
+				_hasBlink = false;
+				SpineIdle();
+			}
+			else
+			{
+				_hasBlink = true;
+				SpineIdle();
+			}
+		}
+	}
 
 	private float SequenceTimer { get; set; }
 
@@ -1244,7 +1268,14 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		{
 			_hasFly = true;
 		}
-		SpineIdle();
+		if (Unit is Doremy)
+		{
+			DoremySleeping = true;
+		}
+		else
+		{
+			SpineIdle();
+		}
 	}
 
 	private void OnEvent(TrackEntry trackEntry, Spine.Event e)
@@ -1322,7 +1353,18 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private void SpineIdle(bool add = false)
 	{
-		if (add)
+		if (DoremySleeping)
+		{
+			if (add)
+			{
+				State.AddAnimation(0, "sleep", loop: true, 0f);
+			}
+			else
+			{
+				State.SetAnimation(0, "sleep", loop: true);
+			}
+		}
+		else if (add)
 		{
 			State.AddAnimation(0, "idle", loop: true, 0f);
 		}
@@ -1467,7 +1509,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private void GrazeAnimation(float speed)
 	{
-		if (!_invincible)
+		if (!_invincible && !DoremySleeping)
 		{
 			SetAnimation("graze", speed);
 		}
@@ -1475,7 +1517,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private void GuardAnimation(float speed = 1f)
 	{
-		if (!_invincible && LifeTime - LastGuardTime > _guardRep)
+		if (!_invincible && !DoremySleeping && LifeTime - LastGuardTime > _guardRep)
 		{
 			SetAnimation("guard", speed);
 			LastGuardTime = LifeTime;
@@ -2275,5 +2317,23 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		State.SetAnimation(3, "switch", loop: false);
 		State.SetAnimation(4, "face" + skirtColor.ToString().ToLower(), loop: false);
 		yield return new WaitForSeconds(0.1f);
+	}
+
+	public void SetSleep(bool sleep)
+	{
+		DoremySleeping = sleep;
+	}
+
+	public void SetEffect(bool show, int level)
+	{
+		UiManager.GetPanel<SystemBoard>().SetDoremyLevel(show, level);
+		if (show)
+		{
+			GameDirector.AddDeremyEnvironment(EffectManager.CreateEffect("DreamL" + level, Environment.Instance.transform));
+		}
+		else
+		{
+			GameDirector.ClearDoremyEnvironment();
+		}
 	}
 }

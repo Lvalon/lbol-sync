@@ -119,13 +119,6 @@ public class PerformAction : SimpleAction
 		public string PopContent { get; set; }
 	}
 
-	public sealed class DoremyArgs : PerformArgs
-	{
-		public int DoremyLevel { get; set; }
-
-		public bool DoremyShow { get; set; }
-	}
-
 	public sealed class SummonFriendArgs : PerformArgs
 	{
 		public Card Card { get; set; }
@@ -258,15 +251,6 @@ public class PerformAction : SimpleAction
 		{
 			Source = source,
 			PopContent = popContent
-		});
-	}
-
-	public static PerformAction Doremy(int doremyLevel, bool doremyShow)
-	{
-		return new PerformAction(new DoremyArgs
-		{
-			DoremyLevel = doremyLevel,
-			DoremyShow = doremyShow
 		});
 	}
 

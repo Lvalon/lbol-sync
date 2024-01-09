@@ -60,6 +60,8 @@ public class VnPanel : UiPanel
 
 		public string Name { get; }
 
+		public Transform LocalTransform { get; }
+
 		public bool IsActive
 		{
 			get
@@ -72,10 +74,11 @@ public class VnPanel : UiPanel
 			}
 		}
 
-		public ProtraitSlot(Image i, string n)
+		public ProtraitSlot(Image i, string n, Transform transform)
 		{
 			Image = i;
 			Name = n;
+			LocalTransform = transform;
 		}
 
 		public void Load(string portraitName, string defaultSprite)
@@ -328,7 +331,7 @@ public class VnPanel : UiPanel
 	private AdvSlotEntry[] advSlots;
 
 	[SerializeField]
-	private Transform characterSlotRoot;
+	private Transform[] characterSlotList;
 
 	[SerializeField]
 	private GameObject leftCharacterNameRoot;
@@ -464,6 +467,8 @@ public class VnPanel : UiPanel
 
 	private Unit _rightCharacterNameUnit;
 
+	private Sequence _dialogTween;
+
 	private int _comicPhase;
 
 	public override PanelLayer Layer => PanelLayer.VisualNovel;
@@ -522,6 +527,21 @@ public class VnPanel : UiPanel
 	public bool IsRunning => _runningCoroutine != null;
 
 	public bool CanSkipAll => _canSkipAll;
+
+	private Sequence DialogTween
+	{
+		get
+		{
+			return _dialogTween;
+		}
+		set
+		{
+			_dialogTween.Complete();
+			_dialogTween.Kill();
+			_dialogTween = value;
+			_dialogTween.Play();
+		}
+	}
 
 	public override async UniTask CustomLocalizationAsync()
 	{
@@ -643,36 +663,37 @@ public class VnPanel : UiPanel
 			_canvasGroup = root.AddComponent<CanvasGroup>();
 		}
 		_commandHandler = RuntimeCommandHandler.Create(this);
-		foreach (Transform item in characterSlotRoot)
+		Transform[] array = characterSlotList;
+		foreach (Transform transform in array)
 		{
-			Image component = item.GetComponent<Image>();
+			Image component = transform.GetComponent<Image>();
 			if ((bool)component)
 			{
-				ProtraitSlot protraitSlot = new ProtraitSlot(component, item.name);
+				ProtraitSlot protraitSlot = new ProtraitSlot(component, transform.name, transform);
 				_characterSlots.Add(protraitSlot.Name, protraitSlot);
 				protraitSlot.IsActive = false;
 			}
 		}
-		foreach (Transform item2 in simpleSlotRoot)
+		foreach (Transform item in simpleSlotRoot)
 		{
-			Image component2 = item2.GetComponent<Image>();
+			Image component2 = item.GetComponent<Image>();
 			if ((bool)component2)
 			{
-				SimpleSlot simpleSlot = new SimpleSlot(component2, item2.name);
+				SimpleSlot simpleSlot = new SimpleSlot(component2, item.name);
 				_simpleSlots.Add(simpleSlot.Name, simpleSlot);
 				simpleSlot.IsActive = false;
 			}
 		}
-		AdvSlotEntry[] array = advSlots;
-		foreach (AdvSlotEntry advSlotEntry in array)
+		AdvSlotEntry[] array2 = advSlots;
+		foreach (AdvSlotEntry advSlotEntry in array2)
 		{
 			AdvSlot advSlot = new AdvSlot(advSlotEntry.front, advSlotEntry.back);
 			advSlot.Clear();
 			_advSlots.Add(advSlot);
 		}
-		foreach (var item3 in optionWidgets.WithIndices())
+		foreach (var item2 in optionWidgets.WithIndices())
 		{
-			var (i2, optionWidget) = item3;
+			var (i2, optionWidget) = item2;
 			optionWidget.AddListener(() =>
 			{
 				OnClickOption(i2);
@@ -839,15 +860,6 @@ public class VnPanel : UiPanel
 		return _optionDataCache[index];
 	}
 
-	private void ShowCharacter(string slotName, Unit unit, string defaultSprite)
-	{
-		if (!_characterSlots.TryGetValue(slotName, out var value))
-		{
-			Debug.LogError("[Dialog]: Cannot show character at slot '" + slotName + "': no such slot.");
-		}
-		value?.Load(unit.Id, defaultSprite);
-	}
-
 	private IEnumerator HideCharacter(string slotName)
 	{
 		if (!_characterSlots.TryGetValue(slotName, out var value))
@@ -889,31 +901,6 @@ public class VnPanel : UiPanel
 	private IEnumerator ShowEnemyTitle(string name, string title)
 	{
 		return InternalShowEnemyTitle(name, title);
-	}
-
-	private IEnumerator HighlightSlots(params (string slotName, string sprite)[] highlightSlots)
-	{
-		HashSet<string> hashSet = new HashSet<string>(_characterSlots.Keys);
-		hashSet.ExceptWith(highlightSlots.Select(((string slotName, string sprite) pair) => pair.slotName));
-		for (int num = 0; num < highlightSlots.Length; num++)
-		{
-			var (text, text2) = highlightSlots[num];
-			if (!_characterSlots.TryGetValue(text, out var value))
-			{
-				Debug.LogError("Cannot highlight slot '" + text + "': no such slot.");
-				continue;
-			}
-			if (text2 != null)
-			{
-				value.Image.sprite = value.Get(text2);
-			}
-			value.Image.color = Color.white;
-		}
-		foreach (string item in hashSet)
-		{
-			_characterSlots[item].Image.color = Color.gray;
-		}
-		yield break;
 	}
 
 	private void SetCharacterName()
@@ -1674,73 +1661,6 @@ public class VnPanel : UiPanel
 		}
 	}
 
-	[RuntimeCommand("showPlayer", "")]
-	[UsedImplicitly]
-	public void ShowPlayer(string slotName, string defaultSprite = "默认")
-	{
-		ShowCharacter(slotName, GameRun.Player, defaultSprite);
-	}
-
-	[RuntimeCommand("showEnemy", "")]
-	[UsedImplicitly]
-	public void ShowEnemy(string slotName, string enemyId, string defaultSprite = "默认")
-	{
-		EnemyUnit unit = LBoL.Core.Library.CreateEnemyUnit(enemyId);
-		ShowCharacter(slotName, unit, defaultSprite);
-	}
-
-	[RuntimeCommand("hide", "")]
-	[UsedImplicitly]
-	public IEnumerator Hide(string slotName)
-	{
-		return HideCharacter(slotName);
-	}
-
-	[RuntimeCommand("l", "")]
-	[UsedImplicitly]
-	public IEnumerator HighlightL(string spriteName = null)
-	{
-		return HighlightSlots(("l", spriteName));
-	}
-
-	[RuntimeCommand("r", "")]
-	[UsedImplicitly]
-	public IEnumerator HighlightR(string spriteName = null)
-	{
-		return HighlightSlots(("r", spriteName));
-	}
-
-	[RuntimeCommand("highlight", "")]
-	[UsedImplicitly]
-	public IEnumerator Highlight(params string[] slotsAndSprites)
-	{
-		(string, string)[] array = new (string, string)[slotsAndSprites.Length];
-		for (int i = 0; i < slotsAndSprites.Length; i++)
-		{
-			string text = slotsAndSprites[i];
-			int num = text.IndexOf(':');
-			(string, string) valueTuple;
-			if (num < 0)
-			{
-				valueTuple = (text, null);
-			}
-			else
-			{
-				string item = text.Substring(0, num);
-				string text2 = text;
-				int num2 = num + 1;
-				valueTuple = (item, text2.Substring(num2, text2.Length - num2));
-			}
-			(string slot, string sprite) pair = valueTuple;
-			if (array.Any(((string slot, string sprite) p) => p.slot == pair.slot))
-			{
-				throw new ArgumentException("Duplicated slot name: " + pair.slot);
-			}
-			array[i] = pair;
-		}
-		return HighlightSlots(array);
-	}
-
 	[RuntimeCommand("lPlayerName", "")]
 	[UsedImplicitly]
 	public void LeftPlayerName()
@@ -1904,6 +1824,185 @@ public class VnPanel : UiPanel
 	public void GainPower(int power)
 	{
 		GameRun.GainPower(power);
+	}
+
+	private int SlotDirection(string slot)
+	{
+		if (slot.StartsWith("l"))
+		{
+			return -1;
+		}
+		if (slot.StartsWith("r"))
+		{
+			return 1;
+		}
+		return 0;
+	}
+
+	private Vector2 DarkPosition(string slot)
+	{
+		return new Vector2(120 * SlotDirection(slot), -60f);
+	}
+
+	private Sequence SpriteSwitchTween(string slotName, string sprite, float duration, bool dark)
+	{
+		Sequence sequence = DOTween.Sequence().SetAutoKill(autoKillOnCompletion: false).Pause();
+		if (!_characterSlots.TryGetValue(slotName, out var slot))
+		{
+			Debug.LogError("Cannot highlight slot '" + slotName + "': no such slot.");
+			return sequence;
+		}
+		Image topSprite = slot.Image.transform.GetChild(0).GetComponent<Image>();
+		topSprite.color = Color.white;
+		Image image = topSprite;
+		Color color = topSprite.color;
+		float? a = 0f;
+		image.color = color.With(null, null, null, a);
+		topSprite.sprite = slot.Get(sprite);
+		sequence.Join(topSprite.DOFade(1f, duration)).Append(slot.Image.DOColor(Color.white, 0f)).OnComplete(() =>
+		{
+			slot.Image.sprite = slot.Get(sprite);
+			slot.Image.color = Color.white;
+			Image image2 = topSprite;
+			Color color2 = topSprite.color;
+			float? a2 = 0f;
+			image2.color = color2.With(null, null, null, a2);
+		});
+		return sequence;
+	}
+
+	private IEnumerator HighlightSlots(params (string slotName, string sprite)[] highlightSlots)
+	{
+		Sequence sequence = DOTween.Sequence().Pause();
+		float num = 0.35f;
+		HashSet<string> hashSet = new HashSet<string>(_characterSlots.Keys);
+		hashSet.ExceptWith(highlightSlots.Select(((string slotName, string sprite) pair) => pair.slotName));
+		for (int num2 = 0; num2 < highlightSlots.Length; num2++)
+		{
+			var (text, text2) = highlightSlots[num2];
+			if (!_characterSlots.TryGetValue(text, out var value))
+			{
+				Debug.LogError("Cannot highlight slot '" + text + "': no such slot.");
+				continue;
+			}
+			if (text2 != null)
+			{
+				sequence.Join(SpriteSwitchTween(text, text2, num * 0.25f, dark: false));
+			}
+			else
+			{
+				sequence.Join(value.Image.DOColor(Color.white, num));
+			}
+			sequence.Join(value.LocalTransform.DOLocalMove(new Vector2(0f, 0f), num).SetEase(Ease.OutCubic));
+		}
+		foreach (string item in hashSet)
+		{
+			ProtraitSlot protraitSlot = _characterSlots[item];
+			sequence.Join(protraitSlot.Image.DOColor(Color.gray, num));
+			sequence.Join(protraitSlot.LocalTransform.DOLocalMove(DarkPosition(protraitSlot.Name), num).SetEase(Ease.OutCubic));
+		}
+		DialogTween = sequence;
+		yield break;
+	}
+
+	[RuntimeCommand("l", "")]
+	[UsedImplicitly]
+	public IEnumerator HighlightL(string spriteName = null)
+	{
+		return HighlightSlots(("l", spriteName));
+	}
+
+	[RuntimeCommand("r", "")]
+	[UsedImplicitly]
+	public IEnumerator HighlightR(string spriteName = null)
+	{
+		return HighlightSlots(("r", spriteName));
+	}
+
+	[RuntimeCommand("hide", "")]
+	[UsedImplicitly]
+	public IEnumerator Hide(string slotName)
+	{
+		return HideCharacter(slotName);
+	}
+
+	[RuntimeCommand("highlight", "")]
+	[UsedImplicitly]
+	public IEnumerator Highlight(params string[] slotsAndSprites)
+	{
+		(string, string)[] array = new (string, string)[slotsAndSprites.Length];
+		for (int i = 0; i < slotsAndSprites.Length; i++)
+		{
+			string text = slotsAndSprites[i];
+			int num = text.IndexOf(':');
+			(string, string) valueTuple;
+			if (num < 0)
+			{
+				valueTuple = (text, null);
+			}
+			else
+			{
+				string item = text.Substring(0, num);
+				string text2 = text;
+				int num2 = num + 1;
+				valueTuple = (item, text2.Substring(num2, text2.Length - num2));
+			}
+			(string slot, string sprite) pair = valueTuple;
+			if (array.Any(((string slot, string sprite) p) => p.slot == pair.slot))
+			{
+				throw new ArgumentException("Duplicated slot name: " + pair.slot);
+			}
+			array[i] = pair;
+		}
+		return HighlightSlots(array);
+	}
+
+	[RuntimeCommand("showPlayer", "")]
+	[UsedImplicitly]
+	public void ShowPlayer(string slotName, string defaultSprite = "默认")
+	{
+		ShowCharacter(slotName, GameRun.Player, defaultSprite);
+	}
+
+	[RuntimeCommand("showEnemy", "")]
+	[UsedImplicitly]
+	public void ShowEnemy(string slotName, string enemyId, string defaultSprite = "默认")
+	{
+		EnemyUnit unit = LBoL.Core.Library.CreateEnemyUnit(enemyId);
+		ShowCharacter(slotName, unit, defaultSprite);
+	}
+
+	private void ShowCharacter(string slotName, Unit unit, string defaultSprite, float duration = 0.5f)
+	{
+		if (!_characterSlots.TryGetValue(slotName, out var value))
+		{
+			Debug.LogError("[Dialog]: Cannot show character at slot '" + slotName + "': no such slot.");
+		}
+		Sequence sequence = DOTween.Sequence().Pause();
+		if (value != null)
+		{
+			value.Load(unit.Id, defaultSprite);
+			sequence.Join(value.Image.DOColor(Color.white, duration).From(new Color(0f, 0f, 0f, 0f)));
+			sequence.Join(value.LocalTransform.DOLocalMove(new Vector3(0f, 0f, 0f), duration).From(DarkPosition(value.Name)).SetEase(Ease.OutCubic));
+		}
+		DialogTween = sequence;
+	}
+
+	[RuntimeCommand("dialogEnd", "")]
+	[UsedImplicitly]
+	public IEnumerator DialogEnd()
+	{
+		Sequence sequence = DOTween.Sequence().SetAutoKill(autoKillOnCompletion: false).Pause();
+		float duration = 0.35f;
+		foreach (string item in new HashSet<string>(_characterSlots.Keys))
+		{
+			ProtraitSlot protraitSlot = _characterSlots[item];
+			sequence.Join(protraitSlot.Image.DOColor(Color.black, duration));
+			sequence.Join(protraitSlot.Image.DOFade(0f, duration));
+			sequence.Join(protraitSlot.LocalTransform.DOLocalMove(DarkPosition(protraitSlot.Name), duration).SetEase(Ease.OutCubic));
+		}
+		DialogTween = sequence;
+		yield break;
 	}
 
 	public void ResetComic()
