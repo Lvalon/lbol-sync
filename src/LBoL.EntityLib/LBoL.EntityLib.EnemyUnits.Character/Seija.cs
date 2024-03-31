@@ -106,7 +106,7 @@ public sealed class Seija : EnemyUnit
 	{
 		yield return PerformAction.Spell(this, "逆转攻势");
 		yield return PerformAction.Animation(this, "spell", 1f);
-		yield return new CastBlockShieldAction(this, 0, Defend);
+		yield return new CastBlockShieldAction(this, 0, Defend, BlockShieldType.Normal, cast: false);
 		switch (ItemCount)
 		{
 		case 2:

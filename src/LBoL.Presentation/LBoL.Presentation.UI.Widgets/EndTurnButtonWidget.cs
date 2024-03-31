@@ -31,8 +31,4 @@ public class EndTurnButtonWidget : CommonButtonWidget
 			root.DOScale(1f, 0.1f).SetAutoKill();
 		}
 	}
-
-	public override void OnPointerClick(PointerEventData eventData)
-	{
-	}
 }

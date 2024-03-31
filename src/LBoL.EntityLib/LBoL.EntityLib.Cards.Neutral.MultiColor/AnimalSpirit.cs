@@ -25,7 +25,7 @@ public sealed class AnimalSpirit : Card
 		foreach (Card item in enumerable)
 		{
 			List<int> list = new List<int>();
-			if (!item.IsEcho && item.CardType != CardType.Tool)
+			if (item.CanBeDuplicated)
 			{
 				list.Add(0);
 			}

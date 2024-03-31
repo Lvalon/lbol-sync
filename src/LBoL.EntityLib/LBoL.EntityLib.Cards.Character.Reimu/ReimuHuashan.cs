@@ -15,7 +15,7 @@ public sealed class ReimuHuashan : Card
 {
 	private string ExtraDescription1 => LocalizeProperty("ExtraDescription1", decorated: true);
 
-	public override bool CanUse
+	public override bool Triggered
 	{
 		get
 		{
@@ -23,11 +23,9 @@ public sealed class ReimuHuashan : Card
 			{
 				return Battle.HandZone.Any((Card card) => card != this && card.CardType == CardType.Ability);
 			}
-			return true;
+			return false;
 		}
 	}
-
-	public override string CantUseMessage => "ErrorChat.NoAbilityCardInHand".Localize();
 
 	private bool Active
 	{
@@ -35,11 +33,13 @@ public sealed class ReimuHuashan : Card
 		{
 			if (Battle != null)
 			{
-				return !Battle.BattleCardUsageHistory.Any((Card card) => card is ReimuHuashan);
+				return !Battle.BattleCardUsageHistory.Any((Card card) => card is ReimuHuashan reimuHuashan && reimuHuashan.GetMaxHp);
 			}
 			return true;
 		}
 	}
+
+	public bool GetMaxHp { get; set; }
 
 	protected override string GetBaseDescription()
 	{
@@ -52,11 +52,7 @@ public sealed class ReimuHuashan : Card
 
 	public override Interaction Precondition()
 	{
-		if (!Active || !CanUse)
-		{
-			return null;
-		}
-		List<Card> list = Battle.HandZone.Where((Card card) => card != this && card.CardType == CardType.Ability).ToList();
+		List<Card> list = Battle.HandZone.Where((Card card) => card != this).ToList();
 		if (list.Count <= 0)
 		{
 			return null;
@@ -66,14 +62,15 @@ public sealed class ReimuHuashan : Card
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		if (Active)
+		Card card = ((SelectCardInteraction)precondition)?.SelectedCards.FirstOrDefault();
+		if (card != null)
 		{
-			Card card = ((SelectCardInteraction)precondition)?.SelectedCards.FirstOrDefault();
-			if (card != null)
+			yield return new ExileCardAction(card);
+			yield return new GainPowerAction(Value2);
+			if (Active && card.CardType == CardType.Ability)
 			{
-				yield return new ExileCardAction(card);
 				GameRun.GainMaxHp(Value1);
-				yield return new GainPowerAction(Value2);
+				GetMaxHp = true;
 			}
 		}
 	}

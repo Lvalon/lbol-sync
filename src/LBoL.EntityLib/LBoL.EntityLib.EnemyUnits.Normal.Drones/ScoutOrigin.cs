@@ -23,6 +23,8 @@ public abstract class ScoutOrigin : Drone
 		Stun
 	}
 
+	private bool _forceDefendWithTerminator = true;
+
 	private readonly RepeatableRandomPool<MoveType> _pool = new RepeatableRandomPool<MoveType>
 	{
 		{
@@ -89,6 +91,18 @@ public abstract class ScoutOrigin : Drone
 		int countDown = CountDown - 1;
 		CountDown = countDown;
 		Last = Next;
-		Next = ((CountDown <= 0) ? MoveType.LockOn : _pool.Without(Last).Sample(EnemyMoveRng));
+		if (CountDown <= 0)
+		{
+			Next = MoveType.LockOn;
+		}
+		else if (AllAliveEnemies.Any((EnemyUnit enemy) => enemy is Terminator) && _forceDefendWithTerminator)
+		{
+			Next = MoveType.Defend;
+			_forceDefendWithTerminator = false;
+		}
+		else
+		{
+			Next = _pool.Without(Last).Sample(EnemyMoveRng);
+		}
 	}
 }

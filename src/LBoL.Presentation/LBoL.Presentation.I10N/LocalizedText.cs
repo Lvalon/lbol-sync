@@ -64,6 +64,14 @@ public class LocalizedText : MonoBehaviour
 		{
 			Locale.It,
 			0.8f
+		},
+		{
+			Locale.De,
+			0.8f
+		},
+		{
+			Locale.Uk,
+			0.8f
 		}
 	};
 
@@ -71,6 +79,9 @@ public class LocalizedText : MonoBehaviour
 
 	[SerializeField]
 	private string key;
+
+	[SerializeField]
+	private bool isGameData;
 
 	[SerializeField]
 	private AssociationList<Locale, float> resizeTable;
@@ -92,6 +103,10 @@ public class LocalizedText : MonoBehaviour
 		{
 			return value;
 		}
+		if (isGameData)
+		{
+			return 1f;
+		}
 		Locale locale2 = locale switch
 		{
 			Locale.En => Locale.En, 
@@ -107,6 +122,8 @@ public class LocalizedText : MonoBehaviour
 			Locale.Ko => Locale.ZhHans, 
 			Locale.Vi => Locale.En, 
 			Locale.It => Locale.En, 
+			Locale.De => Locale.En, 
+			Locale.Uk => Locale.Ru, 
 			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
 		};
 		if (locale2 != locale && resizeTable.TryGetValue(locale2, out var value2))

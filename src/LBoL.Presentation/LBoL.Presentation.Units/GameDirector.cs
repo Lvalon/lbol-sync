@@ -1029,126 +1029,170 @@ public class GameDirector : Singleton<GameDirector>
 					{
 						if (!(args is PerformAction.SfxArgs sfxArgs))
 						{
-							if (!(args is PerformAction.ChatArgs chatArgs))
+							if (!(args is PerformAction.UiSoundArgs uiSoundArgs))
 							{
-								if (!(args is PerformAction.SpellArgs spellArgs))
+								if (!(args is PerformAction.ChatArgs chatArgs))
 								{
-									if (!(args is PerformAction.EffectArgs effectArgs))
+									if (!(args is PerformAction.SpellArgs spellArgs))
 									{
-										if (!(args is PerformAction.EffectMessageArgs effectMessageArgs))
+										if (!(args is PerformAction.EffectArgs effectArgs))
 										{
-											if (!(args is PerformAction.SePopArgs sePopArgs))
+											if (!(args is PerformAction.EffectMessageArgs effectMessageArgs))
 											{
-												if (!(args is PerformAction.SummonFriendArgs summonFriendArgs))
+												if (!(args is PerformAction.SePopArgs sePopArgs))
 												{
-													if (!(args is PerformAction.WaitArgs waitArgs))
+													if (!(args is PerformAction.SummonFriendArgs summonFriendArgs))
 													{
-														throw new ArgumentOutOfRangeException();
+														if (!(args is PerformAction.TransformModelArgs transformModelArgs))
+														{
+															if (!(args is PerformAction.DeathAnimationArgs deathAnimationArgs))
+															{
+																if (!(args is PerformAction.WaitArgs waitArgs))
+																{
+																	throw new ArgumentOutOfRangeException();
+																}
+																if (waitArgs.Unscale)
+																{
+																	yield return new WaitForSecondsRealtime(waitArgs.Time);
+																}
+																else
+																{
+																	yield return new WaitForSeconds(waitArgs.Time);
+																}
+															}
+															else
+															{
+																UnitView unit = GetUnit(deathAnimationArgs.Source);
+																if (unit == null)
+																{
+																	Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + deathAnimationArgs.Source.DebugName);
+																}
+																else
+																{
+																	unit.DeathAnimation();
+																}
+															}
+														}
+														else
+														{
+															UnitView unit2 = GetUnit(transformModelArgs.Source);
+															if (unit2 == null)
+															{
+																Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + transformModelArgs.Source.DebugName);
+															}
+															else
+															{
+																yield return unit2.LoadUnitModelAsync(transformModelArgs.ModelName);
+															}
+														}
 													}
-													yield return new WaitForSeconds(waitArgs.Time);
+													else
+													{
+														UiManager.GetPanel<PlayBoard>().CardUi.PlaySummonEffect(summonFriendArgs.Card);
+														yield return new WaitForSeconds(0.5f);
+													}
 												}
 												else
 												{
-													UiManager.GetPanel<PlayBoard>().CardUi.PlaySummonEffect(summonFriendArgs.Card);
-													yield return new WaitForSeconds(0.5f);
+													UnitView unit3 = GetUnit(sePopArgs.Source);
+													if (unit3 == null)
+													{
+														Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + sePopArgs.Source.DebugName);
+													}
+													else if (unit3.Unit.IsAlive)
+													{
+														unit3.ShowSePopup(sePopArgs.PopContent, StatusEffectType.Positive, 0, UnitInfoWidget.SePopType.Amulet);
+													}
 												}
 											}
 											else
 											{
-												UnitView unit = GetUnit(sePopArgs.Source);
-												if (unit == null)
+												UnitView unit4 = GetUnit(effectMessageArgs.Source);
+												if (unit4 == null)
 												{
-													Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + sePopArgs.Source.DebugName);
+													Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + effectMessageArgs.Source.DebugName);
 												}
-												else if (unit.Unit.IsAlive)
+												else
 												{
-													unit.ShowSePopup(sePopArgs.PopContent, StatusEffectType.Positive, 0, UnitInfoWidget.SePopType.Amulet);
+													unit4.SendEffectMessage(effectMessageArgs.EffectName, effectMessageArgs.Message, effectMessageArgs.Args);
 												}
 											}
+											yield break;
 										}
-										else
+										UnitView unit5 = GetUnit(effectArgs.Source);
+										if (unit5 == null)
 										{
-											UnitView unit2 = GetUnit(effectMessageArgs.Source);
-											if (unit2 == null)
-											{
-												Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + effectMessageArgs.Source.DebugName);
-											}
-											else
-											{
-												unit2.SendEffectMessage(effectMessageArgs.EffectName, effectMessageArgs.Message, effectMessageArgs.Args);
-											}
+											Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + effectArgs.Source.DebugName);
+											yield break;
 										}
-										yield break;
-									}
-									UnitView unit3 = GetUnit(effectArgs.Source);
-									if (unit3 == null)
-									{
-										Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + effectArgs.Source.DebugName);
-										yield break;
-									}
-									switch (effectArgs.EffectType)
-									{
-									case PerformAction.EffectBehavior.PlayOneShot:
-										unit3.PlayEffectOneShot(effectArgs.EffectName, effectArgs.Delay);
-										break;
-									case PerformAction.EffectBehavior.Add:
-										unit3.PlayEffectLoop(effectArgs.EffectName);
-										break;
-									case PerformAction.EffectBehavior.Remove:
-										unit3.EndEffectLoop(effectArgs.EffectName, instant: true);
-										break;
-									case PerformAction.EffectBehavior.DieOut:
-										unit3.EndEffectLoop(effectArgs.EffectName, instant: false);
-										break;
-									default:
-										throw new ArgumentOutOfRangeException();
-									}
-									if (!effectArgs.SfxId.IsNullOrEmpty())
-									{
-										AudioManager.PlaySfx(effectArgs.SfxId, effectArgs.SfxDelay);
-									}
-									yield return new WaitForSeconds(effectArgs.OccupationTime);
-								}
-								else
-								{
-									UnitView unit4 = GetUnit(spellArgs.Source);
-									if (unit4 == null)
-									{
-										Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + spellArgs.Source.DebugName);
+										switch (effectArgs.EffectType)
+										{
+										case PerformAction.EffectBehavior.PlayOneShot:
+											unit5.PlayEffectOneShot(effectArgs.EffectName, effectArgs.Delay);
+											break;
+										case PerformAction.EffectBehavior.Add:
+											unit5.PlayEffectLoop(effectArgs.EffectName);
+											break;
+										case PerformAction.EffectBehavior.Remove:
+											unit5.EndEffectLoop(effectArgs.EffectName, instant: true);
+											break;
+										case PerformAction.EffectBehavior.DieOut:
+											unit5.EndEffectLoop(effectArgs.EffectName, instant: false);
+											break;
+										default:
+											throw new ArgumentOutOfRangeException();
+										}
+										if (!effectArgs.SfxId.IsNullOrEmpty())
+										{
+											AudioManager.PlaySfx(effectArgs.SfxId, effectArgs.SfxDelay);
+										}
+										yield return new WaitForSeconds(effectArgs.OccupationTime);
 									}
 									else
 									{
-										yield return unit4.SpellDeclare(spellArgs.SpellName);
+										UnitView unit6 = GetUnit(spellArgs.Source);
+										if (unit6 == null)
+										{
+											Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + spellArgs.Source.DebugName);
+										}
+										else
+										{
+											yield return unit6.SpellDeclare(spellArgs.SpellName);
+										}
 									}
+								}
+								else
+								{
+									UnitView unit7 = GetUnit(chatArgs.Source);
+									if (unit7 == null)
+									{
+										Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + chatArgs.Source.DebugName);
+										yield break;
+									}
+									UnitView unitView = unit7;
+									string content = chatArgs.Content;
+									float chatTime = chatArgs.ChatTime;
+									ChatWidget.CloudType type;
+									if (chatArgs.Talk)
+									{
+										type = ((unit7 == Player) ? ChatWidget.CloudType.LeftTalk : ChatWidget.CloudType.RightTalk);
+									}
+									else
+									{
+										type = ((!(unit7 == Player)) ? ChatWidget.CloudType.RightThink : ChatWidget.CloudType.LeftThink);
+									}
+									unitView.Chat(content, chatTime, type, chatArgs.Delay);
+									yield return new WaitForSecondsRealtime(chatArgs.OccupationTime);
 								}
 							}
 							else
 							{
-								UnitView unit5 = GetUnit(chatArgs.Source);
-								if (unit5 == null)
-								{
-									Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + chatArgs.Source.DebugName);
-									yield break;
-								}
-								UnitView unitView = unit5;
-								string content = chatArgs.Content;
-								float chatTime = chatArgs.ChatTime;
-								ChatWidget.CloudType type;
-								if (chatArgs.Talk)
-								{
-									type = ((unit5 == Player) ? ChatWidget.CloudType.LeftTalk : ChatWidget.CloudType.RightTalk);
-								}
-								else
-								{
-									type = ((!(unit5 == Player)) ? ChatWidget.CloudType.RightThink : ChatWidget.CloudType.LeftThink);
-								}
-								unitView.Chat(content, chatTime, type, chatArgs.Delay);
-								yield return new WaitForSecondsRealtime(chatArgs.OccupationTime);
+								AudioManager.PlayUi(uiSoundArgs.Id);
 							}
 						}
 						else
 						{
-							AudioManager.PlaySfx(sfxArgs.SfxId, sfxArgs.SfxDelay);
+							AudioManager.PlaySfx(sfxArgs.Id, sfxArgs.Delay);
 						}
 						yield break;
 					}
@@ -1165,13 +1209,13 @@ public class GameDirector : Singleton<GameDirector>
 						Debug.LogWarning("Action need a animation name.");
 						yield break;
 					}
-					UnitView unit6 = GetUnit(animationArgs.Source);
-					if (unit6 == null)
+					UnitView unit8 = GetUnit(animationArgs.Source);
+					if (unit8 == null)
 					{
 						Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + animationArgs.Source.DebugName);
 						yield break;
 					}
-					unit6.PlayAnimation(animationArgs.AnimationName);
+					unit8.PlayAnimation(animationArgs.AnimationName);
 					yield return new WaitForSeconds(animationArgs.OccupationTime);
 				}
 				else
@@ -1193,18 +1237,18 @@ public class GameDirector : Singleton<GameDirector>
 			}
 			else
 			{
-				UnitView unit7 = GetUnit(gunArgs.Source);
-				UnitView unit8 = GetUnit(gunArgs.Target);
-				if (unit7 == null || unit8 == null)
+				UnitView unit9 = GetUnit(gunArgs.Source);
+				UnitView unit10 = GetUnit(gunArgs.Target);
+				if (unit9 == null || unit10 == null)
 				{
 					Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + gunArgs.Source.DebugName + " or target view for " + gunArgs.Target.DebugName);
 					yield break;
 				}
-				unit7.Target = unit8;
-				unit7.Targets.Clear();
-				unit7.Targets.Add(unit8);
-				unit8.ComingDamage = DamageInfo.Attack(0f);
-				unit7.PerformShoot(gunArgs.GunId);
+				unit9.Target = unit10;
+				unit9.Targets.Clear();
+				unit9.Targets.Add(unit10);
+				unit10.ComingDamage = DamageInfo.Attack(0f);
+				unit9.PerformShoot(gunArgs.GunId);
 				yield return new WaitForSeconds(gunArgs.OccupationTime);
 			}
 		}

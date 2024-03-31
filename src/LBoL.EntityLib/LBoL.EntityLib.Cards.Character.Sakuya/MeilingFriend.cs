@@ -29,17 +29,26 @@ public sealed class MeilingFriend : Card
 		ReactBattleEvent(Battle.Player.StatisticalTotalDamageReceived, OnStatisticalTotalDamageReceived);
 	}
 
+	public override IEnumerable<BattleAction> OnTurnStartedInHand()
+	{
+		return GetPassiveActions();
+	}
+
 	private IEnumerable<BattleAction> OnStatisticalTotalDamageReceived(StatisticalDamageEventArgs args)
 	{
-		if (Zone == CardZone.Hand && Summoned && !Battle.BattleShouldEnd)
+		if (Zone != CardZone.Hand)
 		{
-			return GetPassiveActions();
+			return null;
 		}
-		return null;
+		return GetPassiveActions();
 	}
 
 	public override IEnumerable<BattleAction> GetPassiveActions()
 	{
+		if (!Summoned || Battle.BattleShouldEnd)
+		{
+			yield break;
+		}
 		NotifyActivating();
 		Loyalty += PassiveCost;
 		for (int i = 0; i < Battle.FriendPassiveTimes; i++)

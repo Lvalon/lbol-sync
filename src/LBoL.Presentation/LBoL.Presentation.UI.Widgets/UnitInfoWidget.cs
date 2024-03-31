@@ -72,7 +72,7 @@ public sealed class UnitInfoWidget : MonoBehaviour
 
 	private ScenePositionTier _scenePositionTier;
 
-	private readonly List<IntentionWidget> _intentions = new List<IntentionWidget>();
+	private readonly List<IntentionWidget> _intentionWidgets = new List<IntentionWidget>();
 
 	private Vector3 _moveDefault;
 
@@ -243,39 +243,32 @@ public sealed class UnitInfoWidget : MonoBehaviour
 			IntentionWidget intentionWidget = UnityEngine.Object.Instantiate(intentionTemplate, intentionLayout);
 			intentionWidget.gameObject.SetActive(value: true);
 			intentionWidget.SetIntention(item, forceUpdate: true);
-			_intentions.Add(intentionWidget);
+			_intentionWidgets.Add(intentionWidget);
 			list.Add(item.MoveName);
 		}
 		string text = list.FirstOrDefault((string s) => !s.IsNullOrEmpty());
 		moveNameText.text = text;
 		moveNameText.gameObject.SetActive(!text.IsNullOrEmpty());
-		float num = 0f;
-		foreach (IntentionWidget intention in _intentions)
+		float num = (0f - _intentionWidgets.Sum((IntentionWidget intention) => intention.GetWidth())) / 2f;
+		foreach (IntentionWidget intentionWidget2 in _intentionWidgets)
 		{
-			num += intention.GetWidth();
-		}
-		float num2 = (0f - num) / 2f;
-		foreach (IntentionWidget intention2 in _intentions)
-		{
-			RectTransform component = intention2.GetComponent<RectTransform>();
-			_ = (0f - component.sizeDelta.x) / 2f;
-			_ = intention2.GetWidth() / 2f;
-			component.anchoredPosition = new Vector2(num2, 0f);
-			num2 += intention2.GetWidth();
+			RectTransform rectTransform = (RectTransform)intentionWidget2.transform;
+			rectTransform.anchoredPosition = new Vector2(num + rectTransform.sizeDelta.x / 2f, 0f);
+			num += intentionWidget2.GetWidth();
 		}
 	}
 
 	public void ClearIntentions()
 	{
 		intentionLayout.DestroyChildren();
-		_intentions.Clear();
+		_intentionWidgets.Clear();
 	}
 
 	public void UpdateIntentions()
 	{
-		foreach (IntentionWidget intention in _intentions)
+		foreach (IntentionWidget intentionWidget in _intentionWidgets)
 		{
-			intention.UpdateProperties();
+			intentionWidget.UpdateProperties();
 		}
 	}
 

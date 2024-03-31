@@ -13,6 +13,17 @@ public sealed class FastAttack : StatusEffect
 {
 	private bool _active;
 
+	private string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
+
+	protected override string GetBaseDescription()
+	{
+		if (!_active)
+		{
+			return ExtraDescription;
+		}
+		return base.GetBaseDescription();
+	}
+
 	protected override void OnAdded(Unit unit)
 	{
 		_active = true;

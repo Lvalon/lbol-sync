@@ -193,6 +193,11 @@ public abstract class Intention : GameEntity
 		return TypeFactory<Intention>.CreateInstance<ClearIntention>();
 	}
 
+	public static Intention Hex()
+	{
+		return TypeFactory<Intention>.CreateInstance<HexIntention>();
+	}
+
 	public static Intention CountDown(int counter)
 	{
 		CountDownIntention countDownIntention = TypeFactory<Intention>.CreateInstance<CountDownIntention>();

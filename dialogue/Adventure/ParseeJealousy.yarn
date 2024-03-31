@@ -29,7 +29,7 @@ title: Pick
 <<if $canExchangeExhibit>>
     <<optionExhibit 1 {$exhibit}>>
     <<varLine option1>>
-    [Give an Exhibit] Lose Exhibit |{getExhibitName($exhibit)}|. #line:0bbc877
+    [Give an Exhibit] Lose Exhibit: |{getExhibitName($exhibit)}|. #line:0bbc877
 <<else>>
     <<optionActive 1 false>>
     <<varLine option1>>
@@ -38,7 +38,7 @@ title: Pick
 <<if $canExchangeExhibit2>>
     <<optionExhibit 2 {$exhibit2}>>
     <<varLine option2>>
-    [Give Another Exhibit] Lose Exhibit |{getExhibitName($exhibit2)}|. #line:0724a11
+    [Give Another Exhibit] Lose Exhibit: |{getExhibitName($exhibit2)}|. #line:0724a11
 <<else>>
     <<optionActive 2 false>>
     <<varLine option2>>

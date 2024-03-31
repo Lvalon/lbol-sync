@@ -21,6 +21,8 @@ public static class LocaleExtensions
 			Locale.Ko => "ko", 
 			Locale.Vi => "vi", 
 			Locale.It => "it", 
+			Locale.De => "de", 
+			Locale.Uk => "uk", 
 			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
 		};
 	}
@@ -42,6 +44,8 @@ public static class LocaleExtensions
 			Locale.Ko => "ko", 
 			Locale.Vi => "vi", 
 			Locale.It => "it", 
+			Locale.De => "de", 
+			Locale.Uk => "uk", 
 			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
 		};
 	}
@@ -63,6 +67,8 @@ public static class LocaleExtensions
 			"ko" => Locale.Ko, 
 			"vi" => Locale.Vi, 
 			"it" => Locale.It, 
+			"de" => Locale.De, 
+			"uk" => Locale.Uk, 
 			_ => null, 
 		};
 	}

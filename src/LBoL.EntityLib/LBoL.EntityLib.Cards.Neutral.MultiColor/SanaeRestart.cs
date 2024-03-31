@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
+using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
@@ -13,38 +14,30 @@ namespace LBoL.EntityLib.Cards.Neutral.MultiColor;
 [UsedImplicitly]
 public sealed class SanaeRestart : Card
 {
+	public override Interaction Precondition()
+	{
+		List<Card> list = Battle.HandZone.Where((Card card) => card != this).ToList();
+		if (!list.Empty())
+		{
+			return new SelectHandInteraction(0, list.Count, list);
+		}
+		return null;
+	}
+
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return new GainManaAction(Mana);
-		List<Card> list = Battle.HandZone.Concat(Battle.DiscardZone).ToList();
-		foreach (Card item in list)
+		List<Card> list = new List<Card>();
+		if (precondition != null)
+		{
+			list.AddRange(((SelectHandInteraction)precondition).SelectedCards);
+		}
+		List<Card> list2 = list.Concat(Battle.DiscardZone).ToList();
+		foreach (Card item in list2)
 		{
 			yield return new MoveCardToDrawZoneAction(item, DrawZoneTarget.Top);
 		}
 		yield return new ReshuffleAction();
 		yield return new DrawManyCardAction(Value1);
-		if (Value2 <= 0)
-		{
-			yield break;
-		}
-		IReadOnlyList<Card> drawZoneIndexOrder = Battle.DrawZoneIndexOrder;
-		if (drawZoneIndexOrder.Count <= 0)
-		{
-			yield break;
-		}
-		SelectCardInteraction interaction = new SelectCardInteraction(Value2, Value2, drawZoneIndexOrder)
-		{
-			Source = this
-		};
-		yield return new InteractionAction(interaction);
-		IReadOnlyList<Card> selectedCards = interaction.SelectedCards;
-		if (selectedCards == null || selectedCards.Count <= 0)
-		{
-			yield break;
-		}
-		foreach (Card item2 in selectedCards)
-		{
-			yield return new MoveCardAction(item2, CardZone.Hand);
-		}
+		yield return new GainManaAction(Mana);
 	}
 }

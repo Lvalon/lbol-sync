@@ -104,7 +104,7 @@ public class RewardWidget : MonoBehaviour, IPointerEnterHandler, IEventSystemHan
 		{
 			Click?.Invoke();
 		});
-		toolCard.GetComponent<ShowingCard>().SetScale(1f, 1.1f);
+		toolCard.GetComponent<ShowingCard>().SetScale(1f);
 	}
 
 	private void Update()

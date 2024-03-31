@@ -223,6 +223,10 @@ public class BattleController
 
 	public GameEvent<CardEventArgs> CardExiled { get; } = new GameEvent<CardEventArgs>();
 
+	public GameEvent<CardTransformEventArgs> CardTransforming { get; } = new GameEvent<CardTransformEventArgs>();
+
+	public GameEvent<CardTransformEventArgs> CardTransformed { get; } = new GameEvent<CardTransformEventArgs>();
+
 	public GameEvent<CardEventArgs> CardRetaining { get; } = new GameEvent<CardEventArgs>();
 
 	public GameEvent<CardEventArgs> CardRetained { get; } = new GameEvent<CardEventArgs>();
@@ -566,6 +570,33 @@ public class BattleController
 		}
 		card.Zone = CardZone.Exile;
 		_turnExileHistory.Add(card);
+		return CancelCause.None;
+	}
+
+	internal CancelCause TransformCard(Card sourceCard, Card destinationCard)
+	{
+		if (destinationCard.Zone != CardZone.None)
+		{
+			throw new InvalidOperationException($"Cannot Transform to {destinationCard.DebugName} while it's already in:{destinationCard.Zone}");
+		}
+		destinationCard.Zone = sourceCard.Zone;
+		List<Card> list = sourceCard.Zone switch
+		{
+			CardZone.None => throw new InvalidOperationException("Cannot transform card " + sourceCard.DebugName + " while it's not in any zone of battle."), 
+			CardZone.Draw => _drawZone, 
+			CardZone.Hand => _handZone, 
+			CardZone.PlayArea => _playArea, 
+			CardZone.Discard => _discardZone, 
+			CardZone.Exile => _exileZone, 
+			_ => throw new ArgumentOutOfRangeException(), 
+		};
+		int index = list.IndexOf(sourceCard);
+		RemoveCard(sourceCard);
+		list.Insert(index, destinationCard);
+		destinationCard.GameRun = GameRun;
+		destinationCard.InstanceId = ++_cardInstanceId;
+		destinationCard.EnterBattle(this);
+		GameRun.RevealCard(destinationCard);
 		return CancelCause.None;
 	}
 
@@ -1551,7 +1582,7 @@ public class BattleController
 
 	public Card[] RollCards(CardWeightTable weightTable, int count, [MaybeNull] Predicate<CardConfig> filter = null)
 	{
-		return GameRun.RollCards(GameRun.BattleCardRng, weightTable, count, applyFactors: false, filter);
+		return GameRun.RollCards(GameRun.BattleCardRng, weightTable, count, applyFactors: false, battleRolling: true, filter);
 	}
 
 	public Card RollCard(CardWeightTable weightTable, [MaybeNull] Predicate<CardConfig> filter = null)
@@ -1561,7 +1592,7 @@ public class BattleController
 
 	public Card[] RollCardsWithoutManaLimit(CardWeightTable weightTable, int count, [MaybeNull] Predicate<CardConfig> filter = null)
 	{
-		return GameRun.RollCardsWithoutManaLimit(GameRun.BattleCardRng, weightTable, count, applyFactors: false, filter);
+		return GameRun.RollCardsWithoutManaLimit(GameRun.BattleCardRng, weightTable, count, applyFactors: false, battleRolling: true, filter);
 	}
 
 	public bool CanAffordUs()

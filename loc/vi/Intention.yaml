@@ -1,2 +1,83 @@
 AttackIntention:
   Name: Tấn Công
+  AccurateDescription: '{OwnerName} sắp |Tấn Công| gây {Damage} sát thương, không
+    thể bị |Né Tránh|.'
+  Description: '{OwnerName} sắp |Tấn Công| gây {Damage} sát thương.'
+  MultiDamageDescription: '{OwnerName} sắp |Tấn Công| gây {Damage} sát thương {Times}
+    lần.'
+  AccurateMultiDamageDescription: '{OwnerName} sắp |Tấn Công| gây {Damage} sát thương
+    {Times} lần, không thể bị |Né Tránh|.'
+NegativeEffectIntention:
+  Description: '{OwnerName} sắp yểm một |hiệu ứng bất lợi| lên {PlayerName}.'
+  Name: Nhược Hóa
+SleepIntention:
+  Description: '{OwnerName} đang ngủ, zzz~'
+  Name: Đang Ngủ
+StunIntention:
+  Description: '{OwnerName} không thể hành động trong lượt này.'
+  Name: Bị Choáng
+ExplodeAllyIntention:
+  Description: '{OwnerName} sắp |kích nổ| một kẻ địch khác có lượng HP ít nhất.'
+  Name: Kích Nổ
+CountDownIntention:
+  Description: "{OwnerName} sắp sửa kích hoạt |Bài Phép| của mình {Counter:plural\
+    \ one='vào lượt sau' other='sau % lượt nữa'}."
+  Name: Đếm Ngược
+RepairIntention:
+  Description: '{OwnerName} sắp |sửa chữa| đồng minh, hồi phục HP.'
+  Name: Sửa Chữa
+PositiveEffectIntention:
+  Name: Cường Hóa
+  Description: '{OwnerName} sắp thêm một |hiệu ứng có lợi| lên phe đồng minh.'
+AddCardIntention:
+  Name: Trạng Thái
+  Description: '{OwnerName} sắp thêm một số lá |Trạng Thái| gây bất lợi.'
+DefendIntention:
+  Name: Phòng Thủ
+  Description: '{OwnerName} sắp thêm một |hiệu ứng phòng thủ| lên phe đồng minh.'
+GrazeIntention:
+  Name: Né Tránh
+  Description: '{OwnerName} sắp thêm |Né Tránh| lên phe đồng minh.'
+SpawnIntention:
+  Name: Triệu Hồi
+  Description: '{OwnerName} sắp |triệu hồi thêm tiếp viện|.'
+EscapeIntention:
+  Name: Chạy Trốn
+  Description: '{OwnerName} sắp |chạy trốn|.'
+ExplodeIntention:
+  Name: Tự Bạo
+  Description: '{Damage} sắp |Tự Bạo|, gây {Damage} sát thương.'
+ChargeIntention:
+  Name: Đang Vận Chiêu
+  Description: '{OwnerName} đang tích lũy sức mạnh.'
+HealIntention:
+  Name: Trị Liệu
+  Description: '{OwnerName} sắp |trị liệu| cho phe đồng minh, hồi phục HP.'
+SpellCardIntention:
+  DamageDescription: "{OwnerName} sắp kích hoạt |Bài Phép| của mình.\nGây {Damage}\
+    \ sát thương."
+  MultiDamageDescription: "{OwnerName} sắp kích hoạt |Bài Phép| của mình.\nGây {Damage}\
+    \ sát thương {Times} lần."
+  AccurateMultiDamageDescription: "{OwnerName} sắp kích hoạt |Bài Phép| của mình.\n\
+    Gây {Damage} sát thương {Times} lần, không thể bị |Né Tránh|."
+  Name: Bài Phép
+  Description: '{OwnerName} sắp kích hoạt |Bài Phép| của mình.'
+  AccurateDamageDescription: "{OwnerName} sắp kích hoạt |Bài Phép| của mình.\nGây\
+    \ {Damage} sát thương, không thể bị |Né Tránh|."
+DoNothingIntention:
+  Name: Không Làm Gì
+  Description: '{OwnerName} sẽ không làm gì trong lượt này.'
+UnknownIntention:
+  Name: Không Rõ
+  Description: Không rõ {OwnerName} sắp làm gì.
+ClearIntention:
+  Name: Thanh Tẩy
+  Description: '{OwnerName} sắp tự xóa bỏ tất cả các hiệu ứng bất lợi trên bản thân.'
+KokoroDarkIntention:
+  Name: Điệu Noh Bóng Tối
+  Description: "Điệu Noh Bóng Tối sẽ gây {Damage} sát trương trực tiếp lên {PlayerName}.\
+    \ (từ {Count} |Ác Cảm|.)\nSát thương trực tiếp không thể bị |Né Tránh|."
+HexIntention:
+  Name: Quẫy Nhiễu
+  Description: '{OwnerName} sắp |quấy nhiễu| một số lá bài trên chiến trường, biến
+    chúng trở nên vô dụng.'

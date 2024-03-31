@@ -32,7 +32,7 @@ public sealed class SumirekoGathering : Adventure
 		}
 		storage.SetValue("$hasRare", _hasRare);
 		CardWeightTable weightTable = new CardWeightTable(RarityWeightTable.OnlyRare, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot);
-		Card[] array = GameRun.RollCards(GameRun.AdventureRng, weightTable, 3, applyFactors: false, (_rareCard != null) ? ((Predicate<CardConfig>)((CardConfig config) => config.Id != _rareCard.Id)) : null);
+		Card[] array = GameRun.RollCards(GameRun.AdventureRng, weightTable, 3, applyFactors: false, battleRolling: false, (_rareCard != null) ? ((Predicate<CardConfig>)((CardConfig config) => config.Id != _rareCard.Id)) : null);
 		storage.SetValue("$rareTrade1", array[0].Id);
 		storage.SetValue("$rareTrade2", array[1].Id);
 		storage.SetValue("$rareTrade3", array[2].Id);

@@ -28,7 +28,7 @@ public sealed class YoumuDelivery : Adventure
 
 	protected override void InitVariables(IVariableStorage storage)
 	{
-		Card card = GameRun.RollTransformCard(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.EliteCard, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), applyFactors: false, (CardConfig config) => config.Colors.Count > 1);
+		Card card = GameRun.RollTransformCard(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.EliteCard, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), applyFactors: false, battleRolling: false, (CardConfig config) => config.Colors.Count > 1);
 		storage.SetValue("$transformCard", card.Id);
 	}
 

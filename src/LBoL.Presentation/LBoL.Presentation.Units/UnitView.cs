@@ -169,7 +169,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	[SerializeField]
 	private DollView dollTemplate;
 
-	private string _unitName;
+	private string _modelName;
 
 	private ModelType _type;
 
@@ -1254,7 +1254,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		}
 		if (!AllAnimationNames.Contains("idle"))
 		{
-			throw new InvalidOperationException(_unitName + " has no idle animation!");
+			throw new InvalidOperationException(_modelName + " has no idle animation!");
 		}
 		if (AllAnimationNames.Contains("blink"))
 		{
@@ -1348,6 +1348,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		else
 		{
 			SetTrigger(order);
+			_animator.speed = speed;
 		}
 	}
 
@@ -1541,7 +1542,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		}
 	}
 
-	private void DeathAnimation()
+	public void DeathAnimation()
 	{
 		_invincible = true;
 		SetAnimation("hit", 0.1f, stop: true);
@@ -1764,7 +1765,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private Color[] GetDefaultSpellColors()
 	{
-		Debug.LogError(_unitName + " has no spell color in config");
+		Debug.LogError(_modelName + " has no spell color in config");
 		return new Color[4]
 		{
 			new Color32(104, 15, 5, byte.MaxValue),
@@ -1779,7 +1780,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		UnitModelConfig config = UnitModelConfig.FromName(modelName);
 		if (config != null)
 		{
-			_unitName = config.Name;
+			_modelName = config.Name;
 			_type = (ModelType)config.Type;
 			_offset = config.Offset;
 			_flipModel = config.Flip;
@@ -1815,12 +1816,12 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			_shooterPointV2List = config.ShooterPoint.ToList();
 			try
 			{
-				Sprite spellPortrait = ((!config.HasSpellPortrait) ? null : (await ResourcesHelper.LoadSpellPortraitAsync(_unitName)));
+				Sprite spellPortrait = ((!config.HasSpellPortrait) ? null : (await ResourcesHelper.LoadSpellPortraitAsync(_modelName)));
 				_spellPortrait = spellPortrait;
 			}
 			catch
 			{
-				Debug.LogError("[UnitView] Cannot load spell portrait for " + _unitName);
+				Debug.LogError("[UnitView] Cannot load spell portrait for " + _modelName);
 			}
 			switch (_type)
 			{
@@ -1871,12 +1872,12 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			}
 			if (player)
 			{
-				name = _unitName + "(Player)";
+				name = ((Unit.Id == _modelName) ? (Unit.Id + "(Player)") : (Unit.Id + "." + _modelName + "(Player)"));
 				IsPlayer = true;
 			}
 			else
 			{
-				name = _unitName + "(Enemy)";
+				name = ((Unit.Id == _modelName) ? (Unit.Id + "(Enemy)") : (Unit.Id + "." + _modelName + "(Enemy)"));
 				_statusWidget.BarLength = forceHpLength ?? _hpLength;
 				Flip = true;
 			}

@@ -42,6 +42,8 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 
 	private const string BgCloneTexturePath = "Sprite/Card/Bg/Clone/";
 
+	private string _currentIllustrator;
+
 	private bool _awaken;
 
 	private bool _lazySetCard;
@@ -189,11 +191,27 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 	private GameObject friendEffect;
 
 	[SerializeField]
+	private GameObject transformEffect;
+
+	[SerializeField]
 	private Texture defaultCardImage;
 
 	public ExileCoverEffect cardExile;
 
 	public RemoveCoverEffect cardRemove;
+
+	private string CurrentIllustrator
+	{
+		get
+		{
+			return _currentIllustrator;
+		}
+		set
+		{
+			_currentIllustrator = value;
+			illustrator.text = GetSimpleillustrator(value);
+		}
+	}
 
 	public bool NotReveal { get; set; }
 
@@ -291,6 +309,19 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 	private int TooltipId { get; set; }
 
 	public bool TooltipEnabled { get; set; } = true;
+
+	private string GetSimpleillustrator(string id)
+	{
+		if (id.EndsWith("(Sketch)"))
+		{
+			return id.Substring(0, id.Length - 8);
+		}
+		if (id.EndsWith("(Community)"))
+		{
+			return id.Substring(0, id.Length - 11);
+		}
+		return id;
+	}
 
 	public unsafe static void LoadSprites()
 	{
@@ -668,17 +699,17 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		}
 		if (text != null && text != "")
 		{
-			illustrator.text = text;
+			CurrentIllustrator = text;
 			unfinished.gameObject.SetActive(value: false);
 		}
 		else if (_card.Config.Illustrator.IsNullOrEmpty())
 		{
-			illustrator.text = "";
+			CurrentIllustrator = "";
 			unfinished.gameObject.SetActive(value: false);
 		}
 		else
 		{
-			illustrator.text = ((!_card.Config.Illustrator.IsNullOrEmpty()) ? _card.Config.Illustrator : "");
+			CurrentIllustrator = ((!_card.Config.Illustrator.IsNullOrEmpty()) ? _card.Config.Illustrator : "");
 			unfinished.gameObject.SetActive(_card.Config.Unfinished);
 		}
 		string text2;
@@ -861,6 +892,14 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		UnityEngine.Object.Destroy(gameObject, 2f);
 	}
 
+	public void PlayTransformEffect()
+	{
+		transform.DOLocalRotate(new Vector3(0f, 360f, 0f), 0.5f, RotateMode.FastBeyond360);
+		GameObject gameObject = UnityEngine.Object.Instantiate(transformEffect, effectFront);
+		gameObject.GetComponentInChildren<ParticleSystem>().Play(withChildren: true);
+		UnityEngine.Object.Destroy(gameObject, 3f);
+	}
+
 	public void SetEndingNotify()
 	{
 		if (!_edgeEndNotify)
@@ -869,15 +908,6 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		}
 		_edgeEndNotify.GetComponentInChildren<ParticleSystem>().Stop();
 		_edgeEndNotify.GetComponentInChildren<ParticleSystem>().Play();
-	}
-
-	public void Exile()
-	{
-		AudioManager.PlayUi("CardExile");
-		ExileCoverEffect exileCoverEffect = UnityEngine.Object.Instantiate(cardExile, exileLayer);
-		exileCoverEffect.CloseObjects.AddRange(new GameObject[6] { root.gameObject, effectBack.gameObject, effectFront.gameObject, costWidget.gameObject, cardBack.gameObject, descriptionText.gameObject });
-		exileCoverEffect.RootObject = gameObject;
-		exileCoverEffect.Exile();
 	}
 
 	public void Remove()

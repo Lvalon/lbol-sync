@@ -226,6 +226,10 @@ public abstract class Doll : GameEntity
 
 	internal IEnumerable<BattleAction> GetPassiveActions(List<DamageAction> damageActions)
 	{
+		if (PassiveActions() == null)
+		{
+			yield break;
+		}
 		foreach (BattleAction item2 in PassiveActions())
 		{
 			if (item2 is DamageAction item)

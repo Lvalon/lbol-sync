@@ -368,7 +368,7 @@ public class ShopPanel : UiPanel<ShopStation>
 			{
 				if (shopItem.IsSoldOut)
 				{
-					shopCardList[i].Close();
+					shopCardList[i].ViewBought();
 				}
 				else
 				{
@@ -377,7 +377,7 @@ public class ShopPanel : UiPanel<ShopStation>
 			}
 			else
 			{
-				shopCardList[i].Close();
+				shopCardList[i].ViewBought();
 			}
 		}
 		if (ShopStation.ShopExhibits.Count > MaxExhibitCount)
@@ -430,7 +430,7 @@ public class ShopPanel : UiPanel<ShopStation>
 	{
 		foreach (ShopCard shopCard in shopCardList)
 		{
-			shopCard.Close();
+			shopCard.ViewBought();
 		}
 		foreach (ShopExhibit shopExhibit in shopExhibitList)
 		{
@@ -465,7 +465,7 @@ public class ShopPanel : UiPanel<ShopStation>
 			}
 			else
 			{
-				shopCard.Close();
+				shopCard.ViewBought();
 			}
 			SetShopAfterBuying();
 		}

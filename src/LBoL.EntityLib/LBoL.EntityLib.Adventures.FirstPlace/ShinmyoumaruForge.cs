@@ -107,7 +107,7 @@ public sealed class ShinmyoumaruForge : Adventure
 		List<Card> list2 = new List<Card>();
 		foreach (Card card in selectedCards)
 		{
-			Card card2 = GameRun.RollCard(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyCommon, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), applyFactors: false, (CardConfig config) => config.Type == card.CardType);
+			Card card2 = GameRun.RollCard(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.OnlyCommon, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), applyFactors: false, battleRolling: false, (CardConfig config) => config.Type == card.CardType);
 			if (card.IsUpgraded && card2.CanUpgrade)
 			{
 				card2.Upgrade();

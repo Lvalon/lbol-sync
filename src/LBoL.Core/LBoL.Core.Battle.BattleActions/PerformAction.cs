@@ -57,9 +57,14 @@ public class PerformAction : SimpleAction
 
 	public sealed class SfxArgs : PerformArgs
 	{
-		public string SfxId { get; set; }
+		public string Id { get; set; }
 
-		public float SfxDelay { get; set; }
+		public float Delay { get; set; }
+	}
+
+	public sealed class UiSoundArgs : PerformArgs
+	{
+		public string Id { get; set; }
 	}
 
 	public sealed class ChatArgs : PerformArgs
@@ -124,9 +129,23 @@ public class PerformAction : SimpleAction
 		public Card Card { get; set; }
 	}
 
+	public sealed class TransformModelArgs : PerformArgs
+	{
+		public Unit Source { get; set; }
+
+		public string ModelName { get; set; }
+	}
+
+	public sealed class DeathAnimationArgs : PerformArgs
+	{
+		public Unit Source { get; set; }
+	}
+
 	public sealed class WaitArgs : PerformArgs
 	{
 		public float Time { get; set; }
+
+		public bool Unscale { get; set; }
 	}
 
 	public enum EffectBehavior
@@ -189,12 +208,20 @@ public class PerformAction : SimpleAction
 		});
 	}
 
-	public static PerformAction Sfx(string sfxId, float sfxDelay = 0f)
+	public static PerformAction Sfx(string id, float delay = 0f)
 	{
 		return new PerformAction(new SfxArgs
 		{
-			SfxId = sfxId,
-			SfxDelay = sfxDelay
+			Id = id,
+			Delay = delay
+		});
+	}
+
+	public static PerformAction UiSound(string id)
+	{
+		return new PerformAction(new UiSoundArgs
+		{
+			Id = id
 		});
 	}
 
@@ -262,11 +289,29 @@ public class PerformAction : SimpleAction
 		});
 	}
 
-	public static PerformAction Wait(float time)
+	public static PerformAction TransformModel(Unit source, string modelName)
+	{
+		return new PerformAction(new TransformModelArgs
+		{
+			Source = source,
+			ModelName = modelName
+		});
+	}
+
+	public static PerformAction DeathAnimation(Unit source)
+	{
+		return new PerformAction(new DeathAnimationArgs
+		{
+			Source = source
+		});
+	}
+
+	public static PerformAction Wait(float time, bool unscale = false)
 	{
 		return new PerformAction(new WaitArgs
 		{
-			Time = time
+			Time = time,
+			Unscale = unscale
 		});
 	}
 }

@@ -1000,6 +1000,26 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
+	public bool CanBeDuplicated
+	{
+		get
+		{
+			if (CardType == CardType.Tool)
+			{
+				return false;
+			}
+			if (IsCopy)
+			{
+				return false;
+			}
+			if (!Config.FindInBattle)
+			{
+				return false;
+			}
+			return true;
+		}
+	}
+
 	public int ConfigLoyalty => ((!IsUpgraded) ? Config.Loyalty : (Config.UpgradedLoyalty ?? Config.Loyalty)) ?? throw new InvalidDataException("<" + DebugName + "> has empty Loyalty config");
 
 	public int Loyalty
@@ -1180,7 +1200,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 			{
 				if (deckCardByInstanceId != null)
 				{
-					Battle.GameRun.RemoveDeckCards(new Card[1] { deckCardByInstanceId }, triggerVisual: false);
+					Battle.GameRun.RemoveDeckCard(deckCardByInstanceId, triggerVisual: false);
 				}
 				yield return new RemoveCardAction(this);
 				yield break;

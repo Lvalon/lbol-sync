@@ -7,17 +7,20 @@ namespace LBoL.Core.Battle.BattleActions;
 
 public class AddCardsToHandAction : EventBattleAction<CardsEventArgs>
 {
+	public AddCardsType PresentationType { get; }
+
 	public AddCardsToHandAction(params Card[] cards)
-		: this((IEnumerable<Card>)cards)
+		: this(cards, AddCardsType.Normal)
 	{
 	}
 
-	public AddCardsToHandAction(IEnumerable<Card> cards)
+	public AddCardsToHandAction(IEnumerable<Card> cards, AddCardsType presentationType = AddCardsType.Normal)
 	{
 		Args = new CardsEventArgs
 		{
 			Cards = cards.ToArray()
 		};
+		PresentationType = presentationType;
 	}
 
 	internal override IEnumerable<Phase> GetPhases()

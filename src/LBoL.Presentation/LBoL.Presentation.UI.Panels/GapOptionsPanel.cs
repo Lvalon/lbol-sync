@@ -257,7 +257,7 @@ public class GapOptionsPanel : UiPanel<GapStation>
 		if (!panel.IsCanceled)
 		{
 			Card selectedCard = panel.SelectedCard;
-			GapStation.GameRun.RemoveDeckCards(new Card[1] { selectedCard });
+			GapStation.GameRun.RemoveDeckCard(selectedCard);
 			SelectedAndHide();
 			AudioManager.PlayUi("Jingshen");
 		}

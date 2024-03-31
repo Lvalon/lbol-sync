@@ -4,7 +4,6 @@ using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Units;
 using LBoL.EntityLib.Cards.Adventure;
-using LBoL.EntityLib.StatusEffects.Basic;
 using LBoL.EntityLib.StatusEffects.Enemy;
 
 namespace LBoL.EntityLib.EnemyUnits.Normal.Drones;
@@ -24,12 +23,12 @@ public abstract class Drone : EnemyUnit
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
 	{
-		yield return new ApplyStatusEffectAction<Amulet>(this, 1);
+		yield return new ApplyStatusEffectAction<Appliance>(this);
 	}
 
 	public override void OnSpawn(EnemyUnit spawner)
 	{
-		React(new ApplyStatusEffectAction<Amulet>(this, 1));
+		React(new ApplyStatusEffectAction<Appliance>(this));
 	}
 
 	private IEnumerable<BattleAction> OnDamageReceived(DamageEventArgs arg)

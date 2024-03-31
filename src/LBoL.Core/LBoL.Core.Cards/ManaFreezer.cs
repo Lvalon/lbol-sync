@@ -65,6 +65,11 @@ public abstract class ManaFreezer : Card
 		}
 	}
 
+	protected override void OnLeaveBattle()
+	{
+		Battle.CheckManaFreeze();
+	}
+
 	public override IEnumerable<BattleAction> OnDiscard(CardZone srcZone)
 	{
 		if (srcZone == CardZone.Hand)

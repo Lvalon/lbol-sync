@@ -60,9 +60,8 @@ public class SwitchWidget : CommonButtonWidget
 
 	public override void OnPointerClick(PointerEventData eventData)
 	{
-		if (!Lock)
+		if (!Lock && eventData.button == PointerEventData.InputButton.Left)
 		{
-			base.OnPointerClick(eventData);
 			IsOn = !IsOn;
 			AudioManager.Button((!_isOn) ? 1 : 0);
 		}

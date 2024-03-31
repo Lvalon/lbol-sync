@@ -22,5 +22,6 @@ public enum IntentionType
 	ExplodeAlly,
 	Charge,
 	DoNothing,
-	KokoroDark
+	KokoroDark,
+	Hex
 }

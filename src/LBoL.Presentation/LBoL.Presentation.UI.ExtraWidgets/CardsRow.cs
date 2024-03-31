@@ -55,7 +55,7 @@ public class CardsRow : RecyclableScrollRectWidget.RecyclableCell
 				cardLockMaskList[i].SetActive(MuseumPanel.IsCardLocked(enumerator.Current?.Id));
 				obj.name = $"Card[{index},{i}] ({enumerator.Current.DebugName})";
 				obj.gameObject.SetActive(!MuseumPanel.IsCardLocked(enumerator.Current?.Id));
-				obj.GetComponent<ShowingCard>().SetScale(0.8f, 1f);
+				obj.GetComponent<ShowingCard>().SetScale(0.8f, 0.95f);
 				i++;
 			}
 		}

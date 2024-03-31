@@ -161,6 +161,7 @@ Drowning:
   Name: 溺水
   Description: '{OwnerName}のターン終了時、{Level}点のダメージを受ける。'
   Brief: '{OwnerName}のターン終了時、ダメージを受ける。'
+  ExtraDescription: "{OwnerName}のターン終了時、{Level}ダメージを受ける。\n溺れる少女を倒した時この効果は失われる。"
 DeathExplodeCount:
   Description: "{OwnerName}が倒されたとき、{PlayerName}に{Level}点のダメージを与える。\n{Count} ターン後に起爆され、\
     \ 2 倍のダメージを与える。"
@@ -260,6 +261,8 @@ DreamMaster:
 FastAttack:
   Description: 各ターンに初めてカードを使用したとき、{OwnerName}は{PlayerName}に{Level}点の攻撃ダメージを与える(ブロック可)。
   Name: 破られることのない速さ
+  ExtraDescription: "各ターンの最初にカードを使用した時、{OwnerName}は{PlayerName}に{Level}ダメージの攻撃を行う。\n\
+    発動済み。{OwnerName}の行動後に再度発動するようになる。"
 EnemyTuanzi:
   Description: '{OwnerName}のターン終了時、{Level}点のライフを回復する。'
   Name: おいしい団子
@@ -721,10 +724,6 @@ YonglinUpgradeSe:
   Description: '{PlayerName}のターン開始時、{Level}枚のランダムな手札をアップグレードする。'
   Brief: '{PlayerName}のターン開始時、ランダムな手札をアップグレードする。'
   Name: 仙香玉兎
-Starfall:
-  Name: 星落とし
-  Description: '|占術|した後、{Level}ダメージを受ける。'
-  Brief: '|占術|した後、ダメージを受ける。'
 StarFriendSe:
   Name: 星の数ほど
   Description: '{SourceCardName}がダメージを与えた時、|ロックオン|{Level}を与える。'
@@ -740,7 +739,7 @@ SummerFlowerSe:
 YinyangQueenSe:
   Brief: すべての|陰陽玉|の効果は倍になる
   Name: 勾玉職人魅須丸
-  Description: すべての|陰陽玉|の効果は{Level}倍になる
+  Description: すべての|陰陽玉|の効果は{Level}倍分増加する。
 HuiyeTimeSe:
   Description: このターン{Limit}枚のカードをプレイしかできない、残り{Count}枚。
   Name: 須臾の間
@@ -759,8 +758,8 @@ ShirenKunchongSe:
   Description: '{OwnerName}がデバフを受ける度、{PlayerName}は{Level}|ブロック|を得る。'
 Love:
   Name: 恋心
-  Brief: '{PlayerName}のターン開始時、|恋心|を2失う。カードを3枚引き、||に入る。'
-  Description: "{PlayerName}のターン開始時、|恋心|を2失う。カードを{Draw}枚引き、||に入る。\n"
+  Brief: '{PlayerName}のターン開始時、|恋心|を2失う。カードを3枚引き、|情熱|状態に入る。'
+  Description: "{PlayerName}のターン開始時、|恋心|を2失う。カードを{Draw}枚引き、|情熱|状態に入る。\n"
 MindEnlight:
   Name: 覚
   Description: "|覚|は|精神状態|の一種で、ターン終了時に解除される。同時に複数の|精神状態|になることはできない。\nターン終了時に未使用のマナが失われず、手札を全て|保留|する。"
@@ -797,7 +796,7 @@ BrokenTimelineSe:
   Name: 壊れた時間軸
 JunkoLily:
   Name: 殺意の百合
-  Description: '{PlayerName}はカードをプレイするたび、ライフを{Level}失う。'
+  Description: '|純化の光|の効果が発動する度、{PlayerName}はライフを{Level}失う。'
 TianziRockSe:
   Name: 絶壁！
   Brief: '{OwnerName}が受ける攻撃ダメージを減らす。'
@@ -823,3 +822,28 @@ MindPassion:
   Description: "|情熱|は|精神状態|の一種で、ターン終了時に解除される。同時に複数の|精神状態|になることはできない。\n全ての攻撃は|精密|を得る。\n\
     攻撃カードを使用した時、|恋心|を1消費してそのダメージを倍にする。"
   Brief: "|情熱|は|精神状態|の一種で、ターン終了時に解除される。同時に複数の|精神状態|になることはできない。\n全ての攻撃は|精密|を得る。\n攻撃カードを使用した時、|恋心|を1消費してそのダメージを倍にする。"
+YouxiangWakeSe:
+  Name: 定時起床
+  Brief: "あるターンの開始時、|火力|を得て、山札からランダムな攻撃カードを手札に加える。\nそれらの|臨時コスト|は{Mana}。"
+  Description: "{Count}ターン後のターン開始時、|火力|{Value1}を得て、山札からランダムな{Value2}枚の攻撃カードを手札に加える。\n\
+    それらの|臨時コスト|は{Mana}。"
+  ExtraDescription: "次のターン開始時、|火力|{Level}を得て、山札からランダムな攻撃カード{Limit}枚を手札に加える。\nそれらの|臨時コスト|は{Mana}。"
+MeilingWaterSe:
+  Description: '{OwnerName}のターン開始時、ライフを{Level}失う。'
+  Brief: '{OwnerName}のターン開始時、ライフを失う。'
+  Name: 不退転
+ShenlingGold:
+  Name: 富の恩寵
+  Description: '{OwnerName}は{Level}<sprite="Point" name="Gold">をドロップする。'
+ShenlingHp:
+  Name: 雅の恩寵
+  Description: '{OwnerName}が撃破されたとき、{PlayerName}の最大ライフを{Level}増やす。'
+Appliance:
+  Name: 家電用品
+  Description: '{OwnerName}は|脱力|と|弱体|を受けない。'
+LimaoDisguiser:
+  Description: 他のキャラクターに化けている。
+  Name: 化かしの技術
+SuwakoHex:
+  Name: 祟り
+  Description: '{PlayerName}のターン開始時、手札のランダムなカード1枚を祟って不要なカードに変化させる。'

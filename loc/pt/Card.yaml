@@ -1026,8 +1026,10 @@ SakuyaKiller:
     \ para a pilha de compra.\nIsso também ocorre quando um inimigo é derrotado."
 MeilingFriend:
   Name: Meiling, Porteira Negligente
-  Description: '{FriendP}Sempre que {PlayerName} tomar dano pela primeira vez em cada
-    turno, adicione 1 |Faca de Arremesso| para a mão.'
+  Description: '{FriendS}Ganhe {Graze} de |Desvio|.
+
+    {FriendP}Sempre que {PlayerName} receber um ataque inteiro do inimigo, adicione
+    1 |Faca de Arremesso| para a mão.'
   ExtraDescription2: '{FriendU}Ganhe {Value1} de vida e {Value2} de |Poder de Fogo|.'
 SakuyaUsage:
   Description: "Compre {Value1} carta{Value1:plural one='' other='s'}.\n|Quando jogado\
@@ -1111,7 +1113,7 @@ CirnoDraw:
     \ começo do próximo turno de {PlayerName}, compre {Value2:plural one='% carta'\
     \ other='% cartas'}."
 FreezeBullet:
-  Description: "Ganhe {Block} de |Bloqueio|.\nGanhe {Value1} de |Armadura Gélida|."
+  Description: "Ganhe {Block} de |Bloqueio|.\nGanhe {Value1} de |Armadura de Gelo|."
   Name: Congelar Disparo
 CoolBreeze:
   Name: Brisa Refrescante
@@ -1594,7 +1596,7 @@ NazrinBaota:
 GuijiZaoxingFang:
   Description: "Cause {Damage} de dano {Value1} vezes.\n{SelfName} se transforma em\
     \ outra |e:Escultura| até o fim do combate."
-  Name: Escultura - Quadrada
+  Name: Escultura - Quadrado
 WaterPrincess:
   Description: "Ganhe {Shield} de |Barreira|.\nPara cada carta na mão, aumente a |Barreira|\
     \ de {SelfName} em {Value1}. ({Special} de |Barreira| no total).\n|Estreia|: Adicione\
@@ -1640,10 +1642,6 @@ BlackHorseZui:
     \ one='% vez' other='% vezes'}."
 GrimoireStudy:
   Name: Estudo do Grimório
-  UpgradedDescription: "Perca {Value} de vida.\nAdicione 1 |Arco-Íris| à mão.\n|Para\
-    \ cada <sprite=\"ManaSprite\" name=\"1\"> gasto|: Ganhe o seguinte efeito por\
-    \ um turno adicional: No final do turno de {PlayerName}, Adicione 1 |Arco-Íris|\
-    \ à mão."
   Description: "Perca {Value} de vida.\n|Para cada <sprite=\"ManaSprite\" name=\"\
     1\"> gasto|: Ganhe o seguinte efeito por um turno adicional: No final do turno\
     \ de {PlayerName}, Adicione 1 |Arco-Íris| à mão."
@@ -1697,10 +1695,6 @@ YonglinCard:
   Name: O sábio Recluso
   Description: No final do turno de {PlayerName}, adicione {Value1} |Lua Falsa| na
     pilha de compra.
-XinzuoTest:
-  Name: Teste do Zodíaco
-  Description: "Adicione {Value1} |Astrologia| à mão.\n|Instinto|: Aplique {Value2}\
-    \ |Chuva Estelar| em cada inimigo."
 SatoriAttack:
   Description: "Cause {Damage} de dano em cada inimigo.\n|Instinto|: Se um inimigo\
     \ pretende atacar, ganhe {Block} de |Bloqueio|."
@@ -2246,8 +2240,11 @@ YukariBox:
   Name: '"Presentes" Dados'
 MeilingWater:
   Name: Ultima Formação de Defesa
-  Description: "Ganhe {Shield} de |Barreira|.\nGanhe {Value1} de |Poder de Fogo|.\n\
-    No começo do turno de {PlayerName}, perca {Value2} de vida."
+  Description: "Ganhe {Value1} de |Poder de fogo|.\nColoque {Value2:plural one='%\
+    \ carta de ataque aleatória' other='% cartas de ataque aleatórias'} da pilha de\
+    \ compra para a mão. {Value2:plural one='Ela |custa temporariamente|' other='Elas\
+    \ |custam temporariamente|'} {Mana}.\nNo começo do turno de {PlayerName}, perca\
+    \ {Value1} de vida."
 XiangziEcho:
   Name: Eco da Montanha
   Description: Escolha {Value1:plural one='% carta' other='% cartas'} da mão. {Value1:plural
@@ -2501,10 +2498,6 @@ SanaeRestart:
   Description: "Ganhe {Mana}.\nRetorne todas as cartas da mão e pilha de descarte\
     \ para a pilha de compra. embaralhe a pilha de compra.\nCompre {Value1:plural\
     \ one='% carta' other='% cartas'}."
-  UpgradedDescription: "Ganhe {Mana}.\nRetorne todas as cartas da mão e pilha de descarte\
-    \ para a pilha de compra. embaralhe a pilha de compra.\nCompre {Value1:plural\
-    \ one='% carta' other='% cartas'}.\nEscolha até {Value1:plural one='% carta' other='%\
-    \ cartas'} na pilha de compra. Coloque-a{Value1:plural one='' other='s'} na mão."
   Name: O Dia em que o Mar se Dividiu
 ToolAmulet:
   Name: Amuleto Descartável

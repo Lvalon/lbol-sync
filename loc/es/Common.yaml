@@ -51,11 +51,12 @@ Game:
   BottomSuffix: (Inferior)
   TopBottomSuffix: (Superior/Inferior)
   TopSuffix: (Superior)
+  UnknownCard: Carta Desconocida
 Explain:
   Title: Nota
   RollCard: "|Descubre Cartas a Través de las Recompensas de Cartas|\n\n Solo puedes\
     \ encontrar ciertas cartas en las Recompensas de Cartas, si cumplen las siguientes\
-    \ características:\n 1: El costo de maná de la carta puede ser pagado usando el\
+    \ características:\n 1: El coste de maná de la carta puede ser pagado usando el\
     \ maná del |maná base|.\n 2: Si es una carta Única, solo puede ser encontrada\
     \ si estas jugando como su personaje correspondiente, o si tienes una de sus |Exhibiciones\
     \ Brillantes|.\n 3: Cada uno de los colores de la carta esta presente en tu |maná\
@@ -65,7 +66,7 @@ Explain:
     \ con Eirin...)| \n El |maná base| tendría <sprite=\"ManaSprite\" name=\"W\"><sprite=\"\
     ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\"\
     \ name=\"R\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"\
-    P\"><sprite=\"ManaSprite\" name=\"C\">. Puedes encontrar cartas Únicas a Reimu\
+    P\"><sprite=\"ManaSprite\" name=\"C\">. Puedes encontrar cartas Únicas de Reimu\
     \ y Marisa, ya que tienes el |Grimorio Oscuro|.\n\n En este caso, puedes encontrar\
     \ una carta negra que cueste <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\"\
     \ name=\"B\"> dado que puedes pagar <sprite=\"ManaSprite\" name=\"B\"><sprite=\"\
@@ -80,7 +81,7 @@ Explain:
     \ puede encontrar incluso si no hay suficiente maná en el |base de maná| para\
     \ jugarlo Hay varias formas de reducir el coste de maná de estas cartas."
   LoseShinning: Siempre puedes encontrar cartas exclusivas del personaje con el que
-    estás jugando, incluso si pierde su |Exhibición Inicial|.
+    estás jugando, incluso si pierdes su |Exhibición Inicial|.
   RemiliaMeet: "1. Reemplaza las cartas con el mismo coste.\n2. Mantiene la Mejora\
     \ de la carta cuando se reemplaza."
   ShinmyoumaruForge: "1. Las cartas de ataque se reemplazan con cartas de ataque y\
@@ -88,7 +89,7 @@ Explain:
     \ de la carta cuando se reemplaza."
   SaveWhenSelect: Al seleccionar esto, se guardará el progreso inmediatamente.
   PowerDescription: "Usar una Carta Mágica consume una carga de energía completa.\n\
-    (se muestra debajo del retrato del personaje)"
+    (Se muestra debajo del retrato del personaje)"
   Power: Energía<sprite="Point" name="Power">
 Chat:
   DoremySleepLast: Ya no puedo comer~
@@ -160,6 +161,8 @@ Chat:
   HardworkRabbit1: ¡Objetivo terrícola avistado!
   HardworkRabbit2: ¡Tendré que esforzarme mas!
   LazyRabbit: Tama es bastante inútil... Ahora tendré que dejar de holgazanear.
+  Limao1: ¡Escuché que la comida del santuario en la cima es excelente!
+  Limao2: A ver si estoy usando bien esta técnica...
 UI:
   Cancel: Cancelar
   Numbers:
@@ -292,11 +295,11 @@ Setting:
     ToggleDrawZone: Mostrar Pila de Robo
     ToggleDiscardZone: Mostrar Pila de Descarte
     SkipDialog: Avance Rápido de Diálogo (Mantener)
-    PoolC: Mover <sprite="ManaSprite" name="C"> a la selección de paga
+    PoolC: Flota <sprite="ManaSprite" name="C">
     ToggleMap: Mostrar el Mapa
-    PoolW: Mover <sprite="ManaSprite" name="W"> a la selección de paga
-    PoolU: Mover <sprite="ManaSprite" name="U"> a la selección de paga
-    PoolP: Mover <sprite="ManaSprite" name="P"> a la selección de paga
+    PoolW: Flota <sprite="ManaSprite" name="W">
+    PoolU: Flota <sprite="ManaSprite" name="U">
+    PoolP: Flota <sprite="ManaSprite" name="P">
     ToggleMinimize: Ocultar temporalmente el interfaz
     ShowEnemyMoveOrder: Mostrar Orden del Turno Enemigo (Mantener)
     RebindMessage: Presione la tecla para "{0}", presione ESC para cancelar.
@@ -307,9 +310,9 @@ Setting:
     Select7: Seleccionar 7
     Select8: Seleccionar 8
     Select9: Seleccionar 9
-    PoolB: Mover <sprite="ManaSprite" name="B"> a la selección de paga
-    PoolR: Mover <sprite="ManaSprite" name="R"> a la selección de paga
-    PoolG: Mover <sprite="ManaSprite" name="G"> a la selección de paga
+    PoolB: Flota <sprite="ManaSprite" name="B">
+    PoolR: Flota <sprite="ManaSprite" name="R">
+    PoolG: Flota <sprite="ManaSprite" name="G">
     Select4: Seleccionar 4
     ToggleExileZone: Mostrar Exiliados
     Select11: Seleccionar 11
@@ -499,10 +502,10 @@ Tooltip:
     Name: Pila de Robo
     Description: "Durante tu fase de robar, robas {0} cartas de tu pila de robo. |d:(Tu\
       \ fase de robar ocurre al comienzo de cada turno, antes de los efectos del comienzo\
-      \ del turno.)|\nCada vez que su pila de robo esté vacía, las cartas de la pila\
-      \ de descarte se barajan de nuevo en su pila de robo.\n\nHaz clic para ver qué\
+      \ del turno.)|\nCada vez que la pila de robo esté vacía, las cartas de la pila\
+      \ de descarte se barajan de nuevo en la pila de robo.\n\nHaz clic para ver qué\
       \ cartas quedan en tu pila de robo. |Esto no revela el orden de las cartas en\
-      \ la pila de robo.|"
+      \ la pila de robo|."
   Hp:
     Name: 'Vida: {0}'
     Description: Cuando tu vida llega a 0, |r:pierdes el juego|.
@@ -527,8 +530,8 @@ Tooltip:
     Description: Dificultad estándar.
   ExileZone:
     Name: Exilio
-    Description: "|Exiliado| Las cartas se envían aquí.\n\nPulsa para ver las cartas\
-      \ |Exiliadas| en este combate."
+    Description: "Las cartas |Exiliadas| se envían aquí.\n\nHaz clic para ver las\
+      \ cartas |Exiliadas| en este combate."
   EndTurn:
     Name: Finalizar Turno
     Description: "Haz clic para finalizar tu turno.\n\nDescartas tu mano |d:(sin desencadenar\
@@ -536,10 +539,10 @@ Tooltip:
       \ robas {0} cartas y tomas tu próximo turno."
   BattleMana:
     Name: Reserva de maná
-    Description: "Aquí se muestra el maná no gastado.\nNecesitas maná para lanzar\
-      \ cartas y pagar |X| costos\n\nHaz clic en un icono de maná en tu reserva de\
-      \ maná para que \"flote\", lo que hará que se gaste primero o se gaste para\
-      \ pagar un |X| costo.\nHaz clic en un icono de maná flotante para devolverlo\
+    Description: "Aquí se muestra el maná no gastado.\nNecesitas maná para usar las\
+      \ cartas y pagar su coste |X|\n\nHaz clic en un icono de maná en tu reserva\
+      \ de maná para que \"flote\", lo que hará que se gaste primero o se gaste para\
+      \ pagar un |X| coste.\nHaz clic en un icono de maná flotante para devolverlo\
       \ a tu reserva de maná."
   GameSeed:
     Description: "Cada partida genera una semilla aleatoria. Dos partidas con la misma\
@@ -575,9 +578,8 @@ Tooltip:
   BaseMana:
     Name: Base de maná
     Description: "Al comienzo de cada turno, obtienes maná igual al maná en tu |base\
-      \ de maná|.\nTu |base de maná| se puede ampliar mediante la recopilación de\
-      \ |Exhibiciones brillantes|.\n\nTu |base de maná| también afecta qué cartas\
-      \ puedes encontrar."
+      \ de maná|.\nTu |base de maná| se puede ampliar recolectando |Exhibiciones Brillantes|.\n\
+      \nTu |base de maná| también afecta qué cartas puedes encontrar."
 MessageDialog:
   CannotReenterStation: No se puede ingresar al nivel
   CorruptedGameRunSaveData: El archivo de guardado de la partida actual están corruptos
@@ -606,7 +608,7 @@ MessageDialog:
     \ anticipado|.\nTodo puede estar sujeto a cambios.\nActualmente estamos trabajando\
     \ en |g:Koishi| y en |y:Alice|.\nPara obtener más información sobre las actualizaciones,\
     \ consulte los anuncios de Steam.\n\nSi encuentra algún error durante el juego,\
-    \ puede contactarnos en nuestra comunidad Steam o servidor de Discord."
+    \ puede contactarnos en nuestra comunidad de Steam o en el servidor de Discord."
 Debut:
   KaguyaChats:
   - Voy a comprobar la situación también.

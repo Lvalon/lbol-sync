@@ -413,6 +413,8 @@ Drowning:
   Name: Drowning
   Description: '{OwnerName} takes {Level} damage at the end of their turn.'
   Brief: '{OwnerName} takes damage at the end of their turn.'
+  ExtraDescription: "{OwnerName} takes {Level} damage at the end of their turn.\n\
+    Defeat Drowned Girl to remove this effect."
 LoveGirlDamageReduce:
   Description: "{OwnerName}'s feelings are yet to be requited. She takes {Rate}% less\
     \ damage."
@@ -523,6 +525,9 @@ FastAttack:
   Description: After playing the first card each turn, {OwnerName} deals {Level} |Attack|
     damage to {PlayerName}.
   Name: Apex Speedster
+  ExtraDescription: "After playing the first card each turn, {OwnerName} deals {Level}\
+    \ |Attack| damage to {PlayerName}.\nThis has already occured and will be refreshed\
+    \ the next time {OwnerName} acts."
 HuanxiangBlockSe:
   Description: Whenever a card is |Exiled|, {PlayerName} gains {Level} |Block|.
   Brief: Whenever a card is |Exiled|, {PlayerName} gains |Block|.
@@ -821,10 +826,11 @@ ForeverCoolSe:
   Name: The Ever Cool Season Fantasia
   Description: "After a |Teammate|'s |a:Active Skill| or |u:Ultimate Skill| is activated,\
     \ apply |Cold| to {Level} random enem{Level:plural one='y' other='ies'}.\nWhenever\
-    \ an enemy gains |Cold|, {Level} random |Teammate| in the hand gains {Level} |Unity|."
+    \ an enemy gains |Cold|, {Level} random |Teammate{Level:plural one='' other='s'}|\
+    \ in the hand gain{Level:plural one='s' other=''} 1 |Unity|."
   Brief: "After a |Teammate|'s |a:Active Skill| or |u:Ultimate Skill| is activated,\
     \ apply |Cold| to random enemies.\nWhenever an enemy gains |Cold|, random |Teammates|\
-    \ in the hand gains 1 |Unity|."
+    \ in the hand gain 1 |Unity|."
 PurifyModule:
   Name: Purification Module
   Description: Whenever {OwnerName} hits {PlayerName} with an attack, |Purify| {Level}
@@ -967,10 +973,6 @@ YinyangQueenSe:
     one='' other='s'}.
   Brief: All |Yin-Yang Orbs| have their effects multiplied.
   Name: Misumaru, Skilled Crafter
-Starfall:
-  Name: Starfall
-  Description: After |Scrying|, {OwnerName} takes {Level} damage.
-  Brief: After |Scrying|, {OwnerName} takes damage.
 TempControl:
   Name: Temporary Control
   Description: "Until end of turn, gain {Level} |Control|.\n|Control| increases certain\
@@ -1169,3 +1171,19 @@ KokoroDarkPower:
   Name: Gathering of Dark Emotions
   Description: "{OwnerName} will deal additional damage to {PlayerName} with her next\
     \ |Spell Card|.\nIncreases when {PlayerName} gets a debuff."
+ShenlingGold:
+  Description: '{OwnerName} drops {Level} <sprite="Point" name="Gold"> when defeated.'
+  Name: Gift of Wealth
+ShenlingHp:
+  Name: Gift of Elegance
+  Description: When {OwnerName} is defeated, {PlayerName} gains {Level} maximum life.
+Appliance:
+  Name: Household Appliance
+  Description: '{OwnerName} is immune to |Weak| and |Vulnerable|.'
+LimaoDisguiser:
+  Description: This character is disguised.
+  Name: Transforming Trick
+SuwakoHex:
+  Name: Jinx
+  Description: At the start of {PlayerName}'s turn, a random card in the hand is |Jinxed|
+    and made useless.

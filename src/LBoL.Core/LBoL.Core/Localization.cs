@@ -358,13 +358,15 @@ public static class Localization
 			Locale.Ja => FallbackRule, 
 			Locale.Ru => RussianCardinalRule, 
 			Locale.Es => OneOtherCardinalRule, 
-			Locale.Pl => PolishCardinalRule, 
+			Locale.Pl => PolishUkrainianCardinalRule, 
 			Locale.Pt => FrenchPortugueseCardinalRule, 
 			Locale.Fr => FrenchPortugueseCardinalRule, 
 			Locale.Tr => OneOtherCardinalRule, 
 			Locale.Ko => FallbackRule, 
 			Locale.Vi => FallbackRule, 
 			Locale.It => FallbackRule, 
+			Locale.De => OneOtherCardinalRule, 
+			Locale.Uk => PolishUkrainianCardinalRule, 
 			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
 		};
 	}
@@ -386,6 +388,8 @@ public static class Localization
 			Locale.Ko => FallbackRule, 
 			Locale.Vi => FallbackRule, 
 			Locale.It => FallbackRule, 
+			Locale.De => FallbackRule, 
+			Locale.Uk => FallbackRule, 
 			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
 		};
 	}
@@ -438,7 +442,7 @@ public static class Localization
 		return "many";
 	}
 
-	private static string PolishCardinalRule(int n)
+	private static string PolishUkrainianCardinalRule(int n)
 	{
 		if (n == 1)
 		{

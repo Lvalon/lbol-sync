@@ -9,10 +9,10 @@ using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 using LBoL.EntityLib.EnemyUnits.Character;
 using LBoL.EntityLib.EnemyUnits.Normal;
-using LBoL.EntityLib.EnemyUnits.Normal.Bats;
 using LBoL.EntityLib.EnemyUnits.Normal.Drones;
 using LBoL.EntityLib.EnemyUnits.Normal.Maoyus;
 using LBoL.EntityLib.EnemyUnits.Normal.Ravens;
+using LBoL.EntityLib.EnemyUnits.Normal.Shenlings;
 using LBoL.EntityLib.EnemyUnits.Normal.Yinyangyus;
 
 namespace LBoL.EntityLib.StatusEffects.Enemy.SeijaItems;
@@ -37,17 +37,17 @@ public sealed class SihunYuSe : StatusEffect
 	{
 		(typeof(YinyangyuRed), typeof(YinyangyuBlue)),
 		(typeof(Purifier), typeof(Purifier)),
-		(typeof(Yaoshi), typeof(Yaoshi))
+		(typeof(ShenlingWhite), typeof(ShenlingPurple))
 	};
 
 	private readonly List<Type> _onePoolStrong = new List<Type>
 	{
 		typeof(BlackFairy),
 		typeof(Terminator),
-		typeof(BatLord),
 		typeof(WaterGirl),
 		typeof(LangTiangou),
-		typeof(YaTiangou)
+		typeof(YaTiangou),
+		typeof(SuwakoLimao)
 	};
 
 	private int Counter { get; set; }

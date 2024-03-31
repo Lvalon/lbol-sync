@@ -157,7 +157,7 @@ public sealed class ShopStation : Station
 		}
 		gameRun.ConsumeMoney(RemoveDeckCardPrice);
 		gameRun.Stats.ShopConsumed += RemoveDeckCardPrice;
-		gameRun.RemoveDeckCard(card, triggerVisual: true);
+		gameRun.RemoveDeckCard(card);
 		CanUseCardService = false;
 		int shopRemoveCardCounter = gameRun.ShopRemoveCardCounter + 1;
 		gameRun.ShopRemoveCardCounter = shopRemoveCardCounter;

@@ -243,6 +243,7 @@ Drowning:
   Brief: 턴 종료 시 피해를 약간 받습니다.
   Name: 침수
   Description: 턴 종료 시 피해를 {Level} 받습니다.
+  ExtraDescription: "턴 종료 시 피해를 {Level} 받습니다.\n가라앉은 소녀가 격파될 시 효과가 사라집니다."
 MaoyuBlock:
   Name: 복슬복슬
   Description: 공격을 받을 시 |방어|를 {Level} 얻습니다.
@@ -303,6 +304,8 @@ LoveGirlDamageReduce:
 FastAttack:
   Name: 최속
   Description: 카드를 처음 사용할 시 {OwnerName}가 {PlayerName}에게 |공격| 피해를 {Level} 줍니다.
+  ExtraDescription: "카드를 처음 사용할 시 {OwnerName}가 {PlayerName}에게 |공격| 피해를 {Level} 줍니다.\n\
+    이미 발생한 효과로, {OwnerName}의 다음 행동 시 회복됩니다."
 AccuracyModule:
   Name: 유도 모듈
   Description: '{OwnerName}의 공격이 |명중|합니다.'
@@ -775,10 +778,6 @@ ControlNegative:
   Name: 조종력 소실
   Description: "조종력을 {Level} 잃습니다.\n조종력은 인형의 효과를 일부 상승시킵니다."
   Brief: "조종력을 잃습니다.\n조종력은 인형의 효과를 일부 상승시킵니다."
-Starfall:
-  Name: 유성
-  Description: '|예지|한 뒤 피해를 {Level} 받습니다.'
-  Brief: '|예지|한 뒤 피해를 받습니다.'
 ShirenKunchongSe:
   Name: 카니발리스틱 인섹트
   Description: 소유자가 |부정적 상태|를 받게 된다면 {PlayerName}가 |방어|를 {Level} 얻게 됩니다.
@@ -932,3 +931,18 @@ TianziRockSe:
   Brief: '{OwnerName}가 공격 피해를 받을 시 그를 감소시킵니다.'
   ExtraDescription: "{OwnerName}가 공격 피해를 받을 시 {Level}만큼 감소시킵니다.\n{OwnerName}는 |록온|에\
     \ 면역입니다."
+ShenlingGold:
+  Description: 격파될 시 <sprite="Point" name="Gold">를 {Level} 떨굽니다.
+  Name: 풍요의 선사
+ShenlingHp:
+  Name: 우아의 선사
+  Description: 격파될 시 {PlayerName}의 최대 체력이 {Level} 증가합니다.
+Appliance:
+  Name: 전자제품
+  Description: '|허약|과 |취약|에 면역입니다.'
+LimaoDisguiser:
+  Name: 변신
+  Description: 이 캐릭터는 변장중입니다.
+SuwakoHex:
+  Name: 방해
+  Description: 내 턴 시작 시 무작위 카드 여러 장을 무용지물로 만듭니다.

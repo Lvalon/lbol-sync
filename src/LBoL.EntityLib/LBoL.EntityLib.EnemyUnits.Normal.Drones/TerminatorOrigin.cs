@@ -65,7 +65,7 @@ public abstract class TerminatorOrigin : Drone
 	{
 		CountDown = 4;
 		yield return PerformAction.Chat(this, "Chat.Terminator0".Localize(), 1.3f, 0.2f);
-		yield return PerformAction.Animation(this, "shoot3", 1.5f);
+		yield return PerformAction.Animation(this, "defend", 1.5f);
 		int num = MaxHp - Hp;
 		if (num == 0)
 		{

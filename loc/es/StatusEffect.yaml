@@ -100,11 +100,11 @@ AmuletForCard:
     cartas de Estados'} que se {Level:plural one='agregaría' other='agregarían'} (En
     su lugar {Level:plural one='será |Exiliado|' other='serán |Exiliados|'}).
 Electric:
-  Name: Descarga Estática
+  Name: Carga Estática
   Brief: Cuando sea atacada, inflige daño al atacante.
   Description: Cuando sea atacada, inflige {Level} de daño al atacante.
 TempElectric:
-  Name: Descarga Estática
+  Name: Carga Estática
   Description: "Al ser dañada, inflige {level} de daño al atacante.\nEste efecto es\
     \ removido al inicio del próximo turno de {OwnerName}."
   Brief: "Al ser dañada, inflige daño al atacante.\nEste efecto es removido al inicio\
@@ -141,10 +141,10 @@ TempFirepower:
   Brief: "|Poder| aumentado hasta el final del turno.\nEl |Poder| aumenta el daño\
     \ hecho con ataques."
 TimeIsLimited:
-  Name: Limite de Tiempo
-  Description: Hasta el próximo turno del enemigo, las cartas necesitan {Mana} más
-    maná para ser jugadas.
-  Brief: Hasta el próximo turno del enemigo, las cartas necesitan más maná para ser
+  Name: Límite de Tiempo
+  Description: Hasta el siguiente turno del enemigo, las cartas cuesta {Mana} maná
+    más para ser jugadas.
+  Brief: Hasta el siguiente turno del enemigo, las cartas cuestan más maná para ser
     jugadas.
 GuangxueMicai:
   Brief: '{OwnerName} recibe la mitad de daño de los ataques durante una cierta cantidad
@@ -179,6 +179,8 @@ Drowning:
   Name: Ahogar
   Description: '{OwnerName} recibe {Level} de daño al final de cada turno.'
   Brief: '{OwnerName} recibe daño al final de su turno.'
+  ExtraDescription: "{OwnerName} recibe {Level} de daño al final de cada turno.\n\
+    Derrota a la Chica Ahogada para remover este efecto."
 LoveGirlDamageReduce:
   Name: Remordimientos Persistentes
   Description: Los sentimientos de la {OwnerName} aún no han sido correspondidos.
@@ -209,11 +211,11 @@ LunaticTorch:
     \ enemigos son llevados a la |Locura|.\n{PlayerName} gana maná {Mana} al inicio\
     \ del turno."
 WindGirl:
-  Name: Chica Divina del Viento
+  Name: Joven Diosa del Viento
   Description: La |Evasión| de {OwnerName} se reabastece a {Level}, al final de su
     turno.
-  Brief: "Cada vez que {OwnerName} gana el efecto |Chica de la Diosa del Viento|,\
-    \ ella gana una misma cantidad de |Evasión|.\nLa |Evasión| de {OwnerName} es reabastecido\
+  Brief: "Cada vez que {OwnerName} gana el efecto |Joven Diosa del Viento|, ganará\
+    \ una misma cantidad de |Evasión|.\nLa |Evasión| de {OwnerName} es reabastecido\
     \ hasta una cierta cantidad al final de su turno."
 Interview:
   Name: Entrevista en Curso
@@ -312,6 +314,9 @@ FastAttack:
   Description: Después de jugar la primera carta de un turno, {OwnerName} inflige
     un |Ataque| de {Level} de daño a {PlayerName}.
   Name: Velocista Extrema
+  ExtraDescription: "Después de jugar la primera carta de un turno, {OwnerName} inflige\
+    \ un |Ataque| de {Level} de daño a {PlayerName}.\nEsto ya ha ocurrido y se actualizará\
+    \ la próxima vez que el {Owner Name} actúe."
 PowerByDefense:
   Name: Escudo Inquebrantable
   Description: Cada vez que se juega una carta de defensa, {OwnerName} gana {Level}
@@ -443,7 +448,7 @@ ReimuFestivalSe:
 ReverseJiejieSe:
   Description: Cada vez que {PlayerName} pierde un |Buff|, gana {Level} de |Barrera|.
   Brief: Cada vez que {PlayerName} pierde un |Buff|, gana |Barrera|.
-  Name: Limite Inverso
+  Name: Límite Inverso
 SenluoJiejieSe:
   Name: Frontera Agregada
   Description: Al comienzo del próximo turno de {OwnerName}, detona toda su |Barrera|.
@@ -677,9 +682,9 @@ HuiyeManaSe:
   Brief: Al comienzo del turno de {PlayerName}, gana algo de maná aleatorio, aumenta
     en cada turno.
 ZhenmiaowanAttackSe:
-  Brief: El costo de las cartas técnicas disminuye en {Mana} en este turno.
+  Brief: El coste de las cartas técnicas disminuye en {Mana} en este turno.
   Name: Descendiente de Issun-Boushi
-  Description: El costo de las cartas técnicas disminuye en {Mana} en este turno.
+  Description: El coste de las cartas técnicas disminuye en {Mana} en este turno.
   ExtraDescription: Las cartas cuestan {Mana} menos para jugar en este turno.
 HekaHellRainSe:
   Name: Lluvia del Infierno
@@ -732,7 +737,7 @@ Cold:
     \ el |Frío|.\nSiempre que el |Frío| se aplica de nuevo a {OwnerName}, pierde aún\
     \ más vida."
 MoonWorldSe:
-  Name: Mundo Purgado
+  Name: Mundo Impuro
   Description: Al comienzo del turno de {PlayerName}, {Level} {Level:plural one='carta
     aleatoria' other='cartas aleatorias'} en la mano gana |Puro|.
   Brief: Al comienzo del turno de {PlayerName}, las cartas aleatorias en la mano ganan
@@ -836,10 +841,10 @@ FrostArmor:
   Description: "Al comienzo de cada turno de {OwnerName}, gana {Level} de |Bloqueo|\
     \ y pierde 1 |Armadura de Escarcha|.\nCada vez que {OwnerName} recibe daño por\
     \ un ataque, pierde 1 |Armadura de Escarcha|."
-  Brief: "Cada vez que {PlayerName} gana |Armadura de Escarcha|, gana esa misma cantidad\
-    \ de |Bloqueo|.\nAl comienzo de cada turno de {OwnerName}, gana la misma cantidad\
-    \ de |Bloqueo| y pierde 1 |Armadura de Escarcha|.\nCada vez que {OwnerName} recibe\
-    \ daño por un ataque, pierde 1 |Armadura de Escarcha|."
+  Brief: "Cada vez que {PlayerName} gana |Armadura de Escarcha|, ganará esa misma\
+    \ cantidad de |Bloqueo|.\nAl comienzo de cada turno de {OwnerName}, gana |Bloqueo|\
+    \ y pierde 1 |Armadura de Escarcha|.\nCada vez que {OwnerName} recibe daño por\
+    \ un ataque, pierde 1 |Armadura de Escarcha|."
 InvincibleEternal:
   Name: Perfección
   Description: '{OwnerName} no perderá mas de 1 de vida por cualquier daño recibido.'
@@ -864,12 +869,12 @@ ForeverCoolSe:
   Name: Eterna Fría Época de Fantasía
   Brief: "Después de que la |a:Habilidad Activa| o |u:Habilidad Definitiva| de una\
     \ |Compañera| se activa, aplica |Frío| a enemigos aleatorios.\nCada vez que un\
-    \ enemigo gana |Frío|, las |Compañeras| aleatorias en la mano ganan |Influencia|."
+    \ enemigo gana |Frío|, las |Compañeras| aleatorias en la mano ganan 1 de |Influencia|."
   Description: "Después de que la |a:Habilidad Activa| o |u:Habilidad Definitiva|\
     \ de una |Compañera| se activa, aplica |Frío| a {Level} enemigo{Level:plural one='\
     \ aleatorio' other='s aleatorios'}.\nCada vez que un enemigo gana |Frío|, {Level}\
     \ |Compañera{Level:plural one='' other='s'}| aleatoria{Level:plural one='' other='s'}\
-    \ en la mano gana {Level} de |Influencia|."
+    \ en la mano gana{Level:plural one=' %' other='n %'} de |Influencia|."
 MoreFriendsSe:
   Name: Mariposa Social
   Description: "Al comienzo del turno de {PlayerName}, agrega {Level} carta{Level:plural\
@@ -975,10 +980,6 @@ HuiyeTimeSe:
   ExtraDescription: "Solo {Limit} carta{Limit:plural one='' other='s'} se pueden jugar\
     \ en cada turno. ( {Count} Carta{Count:plural one=' restante' other='s restantes'}.\
     \ )\n{SelfName} está inactivo y solo se removerá después del turno en que se resuelva."
-Starfall:
-  Name: Lluvia de Estrellas
-  Description: Después de |Explorar|, {OwnerName} recibe {Level} de daño.
-  Brief: Después de |Explorar|, {OwnerName} recibe daño.
 ShirenKunchongSe:
   Name: Insecto Caníbal
   Brief: Cada vez que {OwnerName} gana una |Efecto Negativo|, {PlayerName} gana |Bloqueo|.
@@ -1203,3 +1204,21 @@ KokoroDarkPower:
   Name: Recolección de Emociones Oscuras
   Description: "{OwnerName} causará daño adicional a {PlayerName} con su próxima |Carta\
     \ Mágica|.\nAumenta cuando {PlayerName} obtiene un efecto negativo."
+ShenlingGold:
+  Name: Regalo de Riqueza
+  Description: '{OwnerName} suelta {Level} <sprite="Point" name="Gold"> cuando es
+    derrotado.'
+ShenlingHp:
+  Description: Cuando el {OwnerName} es derrotado, {PlayerName} gana {Level} de vida
+    máxima.
+  Name: Regalo de Elegancia
+Appliance:
+  Description: '{OwnerName} es inmune a |Débil| y al |Vulnerable|.'
+  Name: Aparato Electrónico
+LimaoDisguiser:
+  Description: Este personaje está disfrazada.
+  Name: Truco de Transformación
+SuwakoHex:
+  Name: Maldición
+  Description: Al comienzo del turno de {PlayerName}, una carta aleatoria en la mano
+    será |Maldecido| y se volverá inútil.

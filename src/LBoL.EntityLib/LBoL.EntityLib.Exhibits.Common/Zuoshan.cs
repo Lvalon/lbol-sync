@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using JetBrains.Annotations;
-using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
@@ -38,16 +37,19 @@ public sealed class Zuoshan : Exhibit
 
 	private IEnumerable<BattleAction> OnCardUsed(CardUsingEventArgs args)
 	{
-		Card card = args.Card;
-		if (Counter == 0 && card.CardType != CardType.Tool)
+		if (Counter == 0)
 		{
-			Counter = 1;
-			NotifyActivating();
-			Card card2 = card.CloneBattleCard();
-			card2.SetTurnCost(Mana);
-			card2.IsExile = true;
-			List<Card> cards = new List<Card> { card2 };
-			yield return new AddCardsToHandAction(cards);
+			Card card = args.Card;
+			if (card.CanBeDuplicated)
+			{
+				Counter = 1;
+				NotifyActivating();
+				Card card2 = card.CloneBattleCard();
+				card2.SetTurnCost(Mana);
+				card2.IsExile = true;
+				List<Card> cards = new List<Card> { card2 };
+				yield return new AddCardsToHandAction(cards);
+			}
 		}
 	}
 }

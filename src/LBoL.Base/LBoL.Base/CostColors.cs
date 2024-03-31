@@ -18,8 +18,6 @@ public static class CostColors
 		"W/R", "W/G", "U/B", "U/R", "U/G", "B/R", "B/G", "R/G"
 	};
 
-	private static readonly char?[] SingleShortNames = new char?[8] { '1', 'W', 'U', 'B', 'R', 'G', 'C', 'P' };
-
 	private static readonly CostColor?[] ColorTable = new CostColor?[18]
 	{
 		CostColor.Any,

@@ -301,7 +301,7 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 						.SetUpdate(isIndependentUpdate: true)
 						.OnComplete(() =>
 						{
-							widget.gameObject.AddComponent<ShowingCard>().SetScale(1.1f, 1.2f);
+							widget.gameObject.AddComponent<ShowingCard>().SetScale(1.1f);
 							widget.gameObject.AddComponent<Button>().onClick.AddListener(() =>
 							{
 								SelectedCards = new List<Card> { widget.Card };
@@ -421,7 +421,7 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 							.SetUpdate(isIndependentUpdate: true)
 							.OnComplete(() =>
 							{
-								widget2.gameObject.AddComponent<ShowingCard>().SetScale(1.1f, 1.2f);
+								widget2.gameObject.AddComponent<ShowingCard>().SetScale(1.1f, 1.265f);
 								widget2.gameObject.AddComponent<Button>().onClick.AddListener(() =>
 								{
 									interaction.SelectedCard = widget2.Card;

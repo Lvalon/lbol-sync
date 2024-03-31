@@ -431,7 +431,7 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 					foreach (CardWidget widget in widgets)
 					{
 						ShowingCard cardInShowPile = widget.gameObject.AddComponent<ShowingCard>();
-						cardInShowPile.SetScale(1.2f, 1.3000001f);
+						cardInShowPile.SetScale(1.2f);
 						Button button = widget.gameObject.AddComponent<Button>();
 						button.onClick.AddListener(() =>
 						{

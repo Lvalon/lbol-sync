@@ -46,10 +46,10 @@ public sealed class Alice : EnemyUnit
 		switch (Next)
 		{
 		case MoveType.DoubleShoot:
-			yield return AttackMove(GetMove(0), "EKoishiShoot2", Damage1, 2);
+			yield return AttackMove(GetMove(0), Gun1, Damage1, 2);
 			break;
 		case MoveType.Shoot:
-			yield return AttackMove(GetMove(1), "EKoishiShoot1", Damage2);
+			yield return AttackMove(GetMove(1), Gun2, Damage2);
 			break;
 		case MoveType.Defend:
 			yield return DefendMove(this, GetMove(2), Defend);

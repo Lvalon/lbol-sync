@@ -28,7 +28,7 @@ public sealed class CirnoEcho : Card
 		Card card = ((SelectCardInteraction)precondition)?.SelectedCards.FirstOrDefault();
 		if (card != null)
 		{
-			if (!card.IsCopy && card.CardType != CardType.Tool)
+			if (card.CanBeDuplicated)
 			{
 				card.IsEcho = true;
 			}

@@ -32,25 +32,25 @@ Graze:
 TempFirepower:
   Name: Puissance Temporaire
   Description: "Jusqu'à la fin du tour, gagnez {Level} |Puissance{Level:plural one=''\
-    \ other='s'}|.\n(|Puissance| augmente les dégâts infligés par les attaques.)"
-  Brief: "|Puissance| augmentée jusqu'à la fin du tour.\n(la |Puissance| augmente\
-    \ les dégâts infligés par les attaques.)"
+    \ other='s'}|.\n(|Puissance| modifie les dégâts infligés par les attaques.)"
+  Brief: "|Puissance| augmentée jusqu'à la fin du tour.\n(la |Puissance| modifie les\
+    \ dégâts infligés par les attaques.)"
 Firepower:
   Name: Puissance
   Description: "Gagnez {Level} |Puissance{Level:plural one='' other='s'}|.\n(|Puissance|\
-    \ augmente les dégâts infligés par les attaques.)"
-  Brief: "|Puissance| augmentée.\n(la |Puissance| augmente les dégâts infligés par\
+    \ modifie les dégâts infligés par les attaques.)"
+  Brief: "|Puissance| augmentée.\n(la |Puissance| modifie les dégâts infligés par\
     \ les attaques.)"
 TempFirepowerNegative:
   Description: "Jusqu'à la fin du tour, perdez {Level} |Puissance{Level:plural one=''\
-    \ other='s'}|.\n(|Puissance| augmente les dégâts infligés par les attaques.)"
-  Brief: "|Puissance| diminuée jusqu'à la fin du tour.\n(|Puissance| augmente les\
-    \ dégâts infligés par les attaques.)"
+    \ other='s'}|.\n(|Puissance| modifie les dégâts infligés par les attaques.)"
+  Brief: "|Puissance| diminuée jusqu'à la fin du tour.\n(|Puissance| modifie les dégâts\
+    \ infligés par les attaques.)"
   Name: Diminution Temporaire de la Puissance
 FirepowerNegative:
   Description: "Perdez {Level} |Puissance{Level:plural one='' other='s'}|.\n(|Puissance|\
-    \ augmente les dégâts infligés par les attaques.)"
-  Brief: "|Puissance| diminuée.\n(|Puissance| augmente les dégâts infligés par les\
+    \ modifie les dégâts infligés par les attaques.)"
+  Brief: "|Puissance| diminuée.\n(|Puissance| modifie les dégâts infligés par les\
     \ attaques.)"
   Name: Puissance Diminuée
 TempSpirit:
@@ -213,6 +213,9 @@ FastAttack:
   Description: Après avoir joué la première carte du tour, {OwnerName} effectue une
     |attaque| qui inflige {Level} dégât{Level:plural one='' other='s'} à {PlayerName}.
   Name: Vitesse Pure
+  ExtraDescription: "Après avoir joué la première carte à chaque tour, {OwnerName}\
+    \ inflige {Level} dégât{Level:plural one='' other='s'} d'|attaque| à {PlayerName}.\n\
+    Cela s'est déjà produit et sera actualisé la prochaine fois que {OwnerName} agira."
 DoremyLevel:
   Description: Plus on s'enfonce dans le rêve, plus les attaques de {OwnerName} sont
     fortes.
@@ -413,6 +416,8 @@ Drowning:
   Name: Noyade
   Description: '{OwnerName} subit {Level} dégâts à la fin de son tour.'
   Brief: Lorsque {OwnerName} finit son tour, il subit des dégâts.
+  ExtraDescription: "{OwnerName} subit {Level} dégât{Level:plural one='' other='s'}\
+    \ à la fin de son tour.\nBattez la Fille Noyée pour supprimer cet effet."
 LoveGirlDamageReduce:
   Name: Regrets Persistants
   Description: Les sentiments de {OwnerName} ne sont pas partagés. Elle subit {Rate}
@@ -674,7 +679,7 @@ RainbowMarketSe:
   Brief: Chaque fois qu'une carte est |exilée|, ajoutez des cartes aléatoires à votre
     main.
 KokoroDanceSe:
-  Name: Danse des Masques Vides
+  Name: Nô des Ténèbres
   Description: Chaque fois qu'un ennemi reçoit un |Malus|, {PlayerName} lui inflige
     {Level} dégât{Level:plural one='' other='s'}.
   Brief: Lorsque l'ennemi gagne des effets négatifs, {PlayerName} lui inflige des
@@ -1058,10 +1063,6 @@ ControlNegative:
     \ améliore l'effet de certaines marionnettes."
   Brief: "Perdez des points de contrôle.\nLa manipulation améliore l'effet de certaines\
     \ marionnettes."
-Starfall:
-  Description: Après une |Sonde|, subissez {Level} dégât{Level:plural one='' other='s'].
-  Brief: Après une |Sonde|, subissez des dégâts.
-  Name: Chute d'Étoile
 ShirenKunchongSe:
   Name: Insecte Cannibale
   Brief: '{PlayerName} gagne des |Boucliers| lorsque {OwnerName} reçoit un |Malus|.'
@@ -1217,7 +1218,7 @@ YouxiangWakeSe:
     cartes d'attaque aléatoires"} de la pioche dans la main. {Limit:plural one='Elle
     |coûte temporairement|' other='Elles |coûtent temporairement|'} {Mana}.
 SuperExtraTurn:
-  Name: Double ESPer du Siècle
+  Name: Doppelgänger du Siècle
   Description: "Lorsque {PlayerName} finit son |Tour Naturel|, jouez un tour supplémentaire.\n\
     |Boucliers| et |Esquives| ne sont pas perdus au début de ce tour supplémentaire,\
     \ et seule{Level:plural one=' %' other='s %'} carte{Level:plural one=' peut être\
@@ -1252,7 +1253,7 @@ JunkoLily:
   Description: Chaque fois que |Lumière Purifiante| se déclenche, {PlayerName} perd
     {Level} point{Level:plural one='' other='s'} de vie.
 JunkoColor:
-  Name: Imperfections Débordantes
+  Name: Impureté Débordante
   Description: "Niveau d'impureté de {PlayerName} : Mineur."
   ExtraDescription: "Niveau d'impureté de {PlayerName} : Sévère.\n{JunkoName} gagne\
     \ en puissance et l'action \"Raffinement des Impuretés Terrestres\" devient plus\
@@ -1276,3 +1277,20 @@ KokoroRenzhen:
   Description: Lorsque {OwnerName} agit, elle perd toutes ses |Émotions Sombres| et
     inflige {Level} dégât{Level:plural one=' supplémentaire' other='s supplémentaires'}
     à {PlayerName} pour chaque |Émotion Sombre| perdue de cette façon. (Déjà arrivé)
+ShenlingGold:
+  Name: Don de Richesse
+  Description: '{OwnerName} perd {Level} <sprite="Point" name="Gold"> une fois vaincu.'
+ShenlingHp:
+  Name: Don d'Élégance
+  Description: Lorsque {OwnerName} est vaincu, {PlayerName} gagne {Level} point{Level:plural
+    one='' other='s'} de vie maximum.
+Appliance:
+  Name: Appareil Électroménager
+  Description: '{OwnerName} est immunisé contre |Faible| et |Vulnérable|.'
+LimaoDisguiser:
+  Name: Astuce de Transformation
+  Description: Ce personnage est déguisé.
+SuwakoHex:
+  Description: Lorsque {PlayerName} commence son tour, une carte aléatoire dans la
+    main est |maudite|, ce qui la rend inutile.
+  Name: Malédiction

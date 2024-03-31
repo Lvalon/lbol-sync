@@ -17,7 +17,7 @@ public sealed class XiangziEcho : Card
 		List<Card> list = new List<Card>();
 		foreach (Card item in Battle.HandZone)
 		{
-			if (item != this && item.CardType != CardType.Tool && !item.IsEcho && !item.IsCopy)
+			if (item != this && !item.IsEcho && item.CanBeDuplicated)
 			{
 				list.Add(item);
 			}

@@ -118,6 +118,9 @@ public class CardUi : MonoBehaviour
 	private GameObject cardUpgrade;
 
 	[SerializeField]
+	private GameObject pileTransformEffect;
+
+	[SerializeField]
 	[Range(0f, 1f)]
 	private float curvatureRatio = 0.8f;
 
@@ -724,6 +727,44 @@ public class CardUi : MonoBehaviour
 		UpdateAllZoneCount();
 	}
 
+	private IEnumerator ViewTransformCard(TransformCardAction action)
+	{
+		switch (action.Args.DestinationCard.Zone)
+		{
+		case CardZone.Hand:
+		{
+			HandCard handCard = FindHandWidget(action.Args.SourceCard);
+			if (handCard != null)
+			{
+				_playBoard.CancelTargetSelectingIfCardIs(handCard);
+				handCard.CardWidget.Card = action.Args.DestinationCard;
+				handCard.TransformEffect();
+				AdjustPendingCardsLocation();
+				AdjustCardsPosition();
+				RefreshAllCardsEdge();
+				yield return new WaitForSecondsRealtime(0.1f);
+			}
+			RefreshAll();
+			UpdateAllZoneCount();
+			break;
+		}
+		case CardZone.Draw:
+		{
+			GameObject gameObject2 = UnityEngine.Object.Instantiate(pileTransformEffect, drawZoneButton.transform);
+			gameObject2.GetComponentInChildren<ParticleSystem>().Play(withChildren: true);
+			UnityEngine.Object.Destroy(gameObject2, 3f);
+			break;
+		}
+		case CardZone.Discard:
+		{
+			GameObject gameObject = UnityEngine.Object.Instantiate(pileTransformEffect, discardZoneButton.transform);
+			gameObject.GetComponentInChildren<ParticleSystem>().Play(withChildren: true);
+			UnityEngine.Object.Destroy(gameObject, 3f);
+			break;
+		}
+		}
+	}
+
 	private IEnumerator ViewRetain(RetainAction action)
 	{
 		Card card = action.Args.Card;
@@ -794,8 +835,13 @@ public class CardUi : MonoBehaviour
 
 	private IEnumerator ViewAddCardsToHand(AddCardsToHandAction action)
 	{
+		float interval = action.PresentationType switch
+		{
+			AddCardsType.Normal => 0.05f, 
+			AddCardsType.OneByOne => 0.25f, 
+			_ => throw new ArgumentOutOfRangeException(), 
+		};
 		Vector3? vector = _playBoard.FindActionSourceWorldPosition(action.Source);
-		float interval = 0.05f;
 		List<Card> list = action.Args.Cards.ToList();
 		List<CardWidget> list2 = new List<CardWidget>();
 		Vector3 localPosition = drawZoneButton.transform.localPosition;
@@ -1519,6 +1565,7 @@ public class CardUi : MonoBehaviour
 		battle.ActionViewer.Register<DiscardAction>(ViewDiscard);
 		battle.ActionViewer.Register<ExileCardAction>(ViewExileCard);
 		battle.ActionViewer.Register<RemoveCardAction>(ViewRemoveCard);
+		battle.ActionViewer.Register<TransformCardAction>(ViewTransformCard);
 		battle.ActionViewer.Register<RetainAction>(ViewRetain);
 		battle.ActionViewer.Register<ReshuffleAction>(ViewReshuffle);
 		battle.ActionViewer.Register<AddCardsToHandAction>(ViewAddCardsToHand);
@@ -1541,9 +1588,11 @@ public class CardUi : MonoBehaviour
 	public void LeaveBattle(BattleController battle)
 	{
 		battle.ActionViewer.Unregister<DrawCardAction>(ViewDrawCard);
+		battle.ActionViewer.Unregister<DrawSelectedCardAction>(ViewDrawSelectedCard);
 		battle.ActionViewer.Unregister<DiscardAction>(ViewDiscard);
 		battle.ActionViewer.Unregister<ExileCardAction>(ViewExileCard);
 		battle.ActionViewer.Unregister<RemoveCardAction>(ViewRemoveCard);
+		battle.ActionViewer.Unregister<TransformCardAction>(ViewTransformCard);
 		battle.ActionViewer.Unregister<RetainAction>(ViewRetain);
 		battle.ActionViewer.Unregister<ReshuffleAction>(ViewReshuffle);
 		battle.ActionViewer.Unregister<AddCardsToHandAction>(ViewAddCardsToHand);

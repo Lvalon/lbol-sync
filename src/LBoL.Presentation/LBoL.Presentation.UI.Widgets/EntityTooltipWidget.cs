@@ -137,13 +137,14 @@ public class EntityTooltipWidget : MonoBehaviour
 		}
 		flavorText.text = flvText ?? "";
 		float y6 = UiUtils.GetPreferredSize(flavorText, _initWidth, float.MaxValue).y;
+		y6 = Mathf.Max(10f, y6);
 		flavorText.rectTransform.sizeDelta = new Vector2(0f, y6);
 		num += y6;
 		dwOffsetBase.y -= y6 + 10f;
 		root.sizeDelta = new Vector2(_initWidth, (num > minHeight) ? num : minHeight);
 	}
 
-	public void SetCard(Card card)
+	public void SetCard(Card card, bool topLeftAlign = false)
 	{
 		mainDescription.enabled = card.DetailText != null;
 		string owner = card.Config.Owner;
@@ -199,7 +200,14 @@ public class EntityTooltipWidget : MonoBehaviour
 		{
 			upgradeTextRoot.SetActive(value: false);
 		}
-		root.localPosition = new Vector3(0f, withExtraHeight ? (num / 2f) : 0f);
+		if (!topLeftAlign && withExtraHeight)
+		{
+			root.localPosition = new Vector3(0f, num / 2f, 0f);
+		}
+		else
+		{
+			root.localPosition = Vector3.zero;
+		}
 		RectTransform.sizeDelta = root.sizeDelta + new Vector2(0f, num);
 	}
 

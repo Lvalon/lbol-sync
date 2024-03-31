@@ -245,6 +245,7 @@ Drowning:
   Description: '{OwnerName}的回合結束時，受到 {Level} 點傷害。'
   Brief: '{OwnerName}的回合結束時，受到若干點傷害。'
 
+  ExtraDescription: "{OwnerName}的回合結束時，受到 {Level} 點傷害。\n擊敗溺水少女移除本效果。"
 Vampire:
   Name: 吸血鬼
   Description: '{OwnerName}造成未被阻擋的傷害時，恢復等量的生命。真可怕！'
@@ -447,6 +448,7 @@ FastAttack:
   Name: 唯快不破
   Description: 每回合使用第一張牌後，{OwnerName}就會對{PlayerName}造成 {Level} 點|攻擊|傷害。
 
+  ExtraDescription: "每回合使用第一張牌後，{OwnerName}就會對{PlayerName}造成 {Level} 點|攻擊|傷害。\n已生效過，在{OwnerName}行動後恢復。"
 PowerByDefense:
   Name: 無堅不摧
   Description: 每打出一張防禦牌，{OwnerName}獲得 {Level} 點|火力|。
@@ -916,11 +918,6 @@ StarFriendSe:
   Description: '{SourceCardName}造成傷害時，施加 {Level} 層|鎖定|。'
   Brief: '{SourceCardName}造成傷害時，施加若干層|鎖定|。'
 
-Starfall:
-  Name: 星落
-  Description: '|占卜|後，受到 {Level} 點傷害。'
-  Brief: '|占卜|後，受到傷害。'
-
 LoseSpiritSe:
   Name: 丟失的羽衣
   Description: '{PlayerName}回合開始時，失去 {Level} 點|靈力|。'
@@ -1241,3 +1238,18 @@ TianziRockSe:
   Description: '{OwnerName}受到的攻擊傷害降低 {Level} 點。'
   Brief: '{OwnerName}受到的攻擊傷害降低若干點。'
   ExtraDescription: "{OwnerName}受到的攻擊傷害降低 {Level} 點。\n{OwnerName}免疫於|鎖定|。"
+ShenlingGold:
+  Name: 富貴之賜
+  Description: '{OwnerName}被擊敗時掉落 {Level} 點<sprite="Point" name="Gold">。'
+ShenlingHp:
+  Name: 優雅之賜
+  Description: '{OwnerName}被擊敗時，{PlayerName}的最大生命值提高 {Level} 點。'
+Appliance:
+  Name: 家用電器
+  Description: '{OwnerName}免疫於|虛弱|和|易傷|。'
+LimaoDisguiser:
+  Description: 這個單位是偽裝的。
+  Name: 變身戲法
+SuwakoHex:
+  Name: 作祟
+  Description: '{PlayerName}的回合開始時，一張隨機的手牌被作祟，變成無用之物。'

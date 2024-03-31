@@ -56,6 +56,11 @@ public sealed class LocaleSettingItem
 		{
 			Name = "Português",
 			Locale = Locale.Pt
+		},
+		new LocaleSettingItem
+		{
+			Name = "Tiếng Việt",
+			Locale = Locale.Vi
 		}
 	};
 

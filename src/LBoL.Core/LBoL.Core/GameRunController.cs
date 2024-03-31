@@ -1137,7 +1137,7 @@ public sealed class GameRunController
 		return num;
 	}
 
-	public UniqueRandomPool<Type> CreateValidCardsPool(CardWeightTable weightTable, ManaGroup? manaLimit, bool colorLimit, bool applyFactors, [MaybeNull] Predicate<CardConfig> filter = null)
+	public UniqueRandomPool<Type> CreateValidCardsPool(CardWeightTable weightTable, ManaGroup? manaLimit, bool colorLimit, bool applyFactors, bool battleRolling, [MaybeNull] Predicate<CardConfig> filter = null)
 	{
 		HashSet<string> hashSet = new HashSet<string> { Player.Id };
 		if (AllCharacterCardsFlag > 0)
@@ -1162,7 +1162,7 @@ public sealed class GameRunController
 		{
 			Type item = item4.Item1;
 			CardConfig item2 = item4.Item2;
-			if (!item2.IsPooled || item2.DebugLevel > CardValidDebugLevel || (filter != null && !filter(item2)))
+			if (!item2.IsPooled || item2.DebugLevel > CardValidDebugLevel || (battleRolling && !item2.FindInBattle) || (filter != null && !filter(item2)))
 			{
 				continue;
 			}
@@ -1218,7 +1218,7 @@ public sealed class GameRunController
 			{
 				friendWeightTable = ModifyRare(friendWeightTable, 0f);
 			}
-			Card[] collection2 = RollCards(CardRng, friendWeightTable, 1, BaseMana, RewardAndShopCardColorLimitFlag == 0, applyFactors: true, ensureCount: false, (CardConfig config) => config.Id != cards[0].Id);
+			Card[] collection2 = RollCards(CardRng, friendWeightTable, 1, BaseMana, RewardAndShopCardColorLimitFlag == 0, applyFactors: true, battleRolling: false, ensureCount: false, (CardConfig config) => config.Id != cards[0].Id);
 			cards.AddRange(collection2);
 		}
 		if (count > 2)
@@ -1236,7 +1236,7 @@ public sealed class GameRunController
 			{
 				randomWeightTable = ModifyRare(randomWeightTable, 0f);
 			}
-			Card[] collection4 = RollCards(CardRng, randomWeightTable, count - 3, BaseMana, RewardAndShopCardColorLimitFlag == 0, applyFactors: true, ensureCount: false, (CardConfig config) => cards.All((Card c) => c.Id != config.Id));
+			Card[] collection4 = RollCards(CardRng, randomWeightTable, count - 3, BaseMana, RewardAndShopCardColorLimitFlag == 0, applyFactors: true, battleRolling: false, ensureCount: false, (CardConfig config) => cards.All((Card c) => c.Id != config.Id));
 			cards.AddRange(collection4);
 		}
 		if (cards.Any((Card c) => c.Config.Rarity == Rarity.Rare))
@@ -1271,7 +1271,7 @@ public sealed class GameRunController
 
 	internal Card[] GetShopCards(int count, CardWeightTable weightTable, List<string> exclude = null)
 	{
-		Card[] array = RollCards(ShopRng, weightTable, count, BaseMana, RewardAndShopCardColorLimitFlag == 0, applyFactors: true, ensureCount: false, (CardConfig config) => exclude == null || !exclude.Contains(config.Id));
+		Card[] array = RollCards(ShopRng, weightTable, count, BaseMana, RewardAndShopCardColorLimitFlag == 0, applyFactors: true, battleRolling: false, ensureCount: false, (CardConfig config) => exclude == null || !exclude.Contains(config.Id));
 		Card[] array2 = array;
 		foreach (Card card in array2)
 		{
@@ -1280,9 +1280,9 @@ public sealed class GameRunController
 		return array;
 	}
 
-	public Card[] RollCards(RandomGen rng, CardWeightTable weightTable, int count, ManaGroup? manaLimit, bool colorLimit, bool applyFactors = false, bool ensureCount = false, [MaybeNull] Predicate<CardConfig> filter = null)
+	public Card[] RollCards(RandomGen rng, CardWeightTable weightTable, int count, ManaGroup? manaLimit, bool colorLimit, bool applyFactors = false, bool battleRolling = false, bool ensureCount = false, [MaybeNull] Predicate<CardConfig> filter = null)
 	{
-		Card[] array = CreateValidCardsPool(weightTable, manaLimit, colorLimit, applyFactors, filter).SampleMany(rng, count, ensureCount).Select(Library.CreateCard).ToArray();
+		Card[] array = CreateValidCardsPool(weightTable, manaLimit, colorLimit, applyFactors, battleRolling, filter).SampleMany(rng, count, ensureCount).Select(Library.CreateCard).ToArray();
 		Card[] array2 = array;
 		for (int i = 0; i < array2.Length; i++)
 		{
@@ -1291,17 +1291,17 @@ public sealed class GameRunController
 		return array;
 	}
 
-	public Card[] RollCards(RandomGen rng, CardWeightTable weightTable, int count, bool applyFactors = false, [MaybeNull] Predicate<CardConfig> filter = null)
+	public Card[] RollCards(RandomGen rng, CardWeightTable weightTable, int count, bool applyFactors = false, bool battleRolling = false, [MaybeNull] Predicate<CardConfig> filter = null)
 	{
-		return RollCards(rng, weightTable, count, BaseMana, RewardAndShopCardColorLimitFlag == 0, applyFactors, ensureCount: false, filter);
+		return RollCards(rng, weightTable, count, BaseMana, RewardAndShopCardColorLimitFlag == 0, applyFactors, battleRolling, ensureCount: false, filter);
 	}
 
-	public Card RollCard(RandomGen rng, CardWeightTable weightTable, bool applyFactors = false, [MaybeNull] Predicate<CardConfig> filter = null)
+	public Card RollCard(RandomGen rng, CardWeightTable weightTable, bool applyFactors = false, bool battleRolling = false, [MaybeNull] Predicate<CardConfig> filter = null)
 	{
-		return RollCards(rng, weightTable, 1, applyFactors, filter).FirstOrDefault();
+		return RollCards(rng, weightTable, 1, applyFactors, battleRolling, filter).FirstOrDefault();
 	}
 
-	public Card RollTransformCard(RandomGen rng, CardWeightTable weightTable, bool applyFactors = false, [MaybeNull] Predicate<CardConfig> filter = null)
+	public Card RollTransformCard(RandomGen rng, CardWeightTable weightTable, bool applyFactors = false, bool battleRolling = false, [MaybeNull] Predicate<CardConfig> filter = null)
 	{
 		List<string> deck = new List<string>();
 		foreach (Card item in BaseDeck)
@@ -1311,12 +1311,12 @@ public sealed class GameRunController
 				deck.Add(item.Id);
 			}
 		}
-		return RollCard(rng, weightTable, applyFactors, (CardConfig config) => (filter == null || filter(config)) && !deck.Contains(config.Id)) ?? RollCard(rng, weightTable, applyFactors, filter);
+		return RollCard(rng, weightTable, applyFactors, battleRolling, (CardConfig config) => (filter == null || filter(config)) && !deck.Contains(config.Id)) ?? RollCard(rng, weightTable, applyFactors, battleRolling, filter);
 	}
 
-	public Card[] RollCardsWithoutManaLimit(RandomGen rng, CardWeightTable weightTable, int count, bool applyFactors = false, [MaybeNull] Predicate<CardConfig> filter = null)
+	public Card[] RollCardsWithoutManaLimit(RandomGen rng, CardWeightTable weightTable, int count, bool applyFactors = false, bool battleRolling = false, [MaybeNull] Predicate<CardConfig> filter = null)
 	{
-		return RollCards(rng, weightTable, count, null, colorLimit: false, applyFactors, ensureCount: false, filter);
+		return RollCards(rng, weightTable, count, null, colorLimit: false, applyFactors, battleRolling, ensureCount: false, filter);
 	}
 
 	public Card GetRandomCurseCard(RandomGen rng, bool containUnremovable = false)
@@ -1665,7 +1665,7 @@ public sealed class GameRunController
 		RemoveDeckCards(new Card[1] { card });
 	}
 
-	public void RemoveDeckCard(Card card, bool triggerVisual = false)
+	public void RemoveDeckCard(Card card, bool triggerVisual = true)
 	{
 		RemoveDeckCards(new Card[1] { card }, triggerVisual);
 	}

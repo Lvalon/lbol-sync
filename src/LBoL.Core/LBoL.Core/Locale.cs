@@ -14,5 +14,7 @@ public enum Locale
 	Tr,
 	Ko,
 	Vi,
-	It
+	It,
+	De,
+	Uk
 }

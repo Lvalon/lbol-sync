@@ -52,6 +52,7 @@ Game:
   TopSuffix: (Top)
   BottomSuffix: (Bottom)
   TopBottomSuffix: (Top/Bottom)
+  UnknownCard: Unknown Card
 UI:
   Display: Show
   Hide: Hide
@@ -113,7 +114,7 @@ MainMenu:
   DeleteNo: Nevermind
   EarlyAccess: EA Notice
 
-  PlayedTime: Played Time
+  PlayedTime: Play Time
   StartDate: Start Date
   LastPlayed: Last Played
   EmptyProfile: Empty Slot
@@ -263,14 +264,14 @@ Setting:
     SkipDialog: Dialogue Fast Foward (Hold)
     ShowEnemyMoveOrder: Show Enemy Turn Order (Hold)
     RebindMessage: Please press the key for "{0}", press ESC to cancel.
-    PoolC: Move <sprite="ManaSprite" name="C"> to the selected selection
-    PoolG: Move <sprite="ManaSprite" name="G"> to the selected selection
+    PoolC: Float <sprite="ManaSprite" name="C">
+    PoolG: Float <sprite="ManaSprite" name="G">
     ToggleMinimize: Temporarily Hide Interface
-    PoolP: Move <sprite="ManaSprite" name="P"> to the selected selection
-    PoolR: Move <sprite="ManaSprite" name="R"> to the selected selection
-    PoolB: Move <sprite="ManaSprite" name="B"> to the selected selection
-    PoolU: Move <sprite="ManaSprite" name="U"> to the selected selection
-    PoolW: Move <sprite="ManaSprite" name="W"> to the selected selection
+    PoolP: Float <sprite="ManaSprite" name="P">
+    PoolR: Float <sprite="ManaSprite" name="R">
+    PoolB: Float <sprite="ManaSprite" name="B">
+    PoolU: Float <sprite="ManaSprite" name="U">
+    PoolW: Float <sprite="ManaSprite" name="W">
     Select11: Select 11
     Select12: Select 12
   IllustratorDescription: Whether to show the illustrator's name in the card.
@@ -458,7 +459,7 @@ Tooltip:
       During your draw step, you draw {0} cards from your draw pile. |d:(Your draw step happens at the start of each turn, before start of turn effects.)|
       Whenever your draw pile is empty, the cards in the discard pile are shuffled back into your draw pile.
 
-      Click to see what cards are left in your draw pile. |This does not reveal the order of the cards in your draw pile.|
+      Click to see what cards are left in your draw pile. |This does not reveal the order of the cards in your draw pile|.
 
   DiscardZone:
     Name: Discard
@@ -668,9 +669,9 @@ Explain:
     \ cards."
   RemiliaMeet: "1. Replace the cards with the same cost.\n2. Keep the Upgrade of the\
     \ card when replacing."
-  SaveWhenSelect: Selecting this will save the progress immediately.
+  SaveWhenSelect: Selecting this will save progress immediately.
   Power: Power<sprite="Point" name="Power">
-  PowerDescription: "Using a Spell Card consumes a full power charge.\n(displayed\
+  PowerDescription: "Using a Spell Card consumes a full power charge.\n(Displayed\
     \ beneath the character portrait)"
 Chat:
   FraudRabbitNoMoney: Not even a single penny left? How lame.
@@ -741,6 +742,8 @@ Chat:
   HardworkRabbit1: Earthling target spotted!
   HardworkRabbit2: I'll have to step it up!
   LazyRabbit: Tama's really useless... Now I have to stop lazing around.
+  Limao1: I heard the food at the shrine on the summit is great!
+  Limao2: Let's see if I'm using this skill right...
 TopInfo:
   Original: 'Original:'
   Artist: 'Arrangement:'

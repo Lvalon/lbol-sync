@@ -51,8 +51,8 @@ public sealed class Clownpiece : EnemyUnit
 
 	private IEnumerable<BattleAction> SpellActions()
 	{
+		yield return PerformAction.Animation(this, "spell");
 		yield return PerformAction.Spell(this, "妖精大暴走");
-		yield return PerformAction.Animation(this, "shoot3");
 		List<Type> list = _summonLevel switch
 		{
 			0 => new List<Type>

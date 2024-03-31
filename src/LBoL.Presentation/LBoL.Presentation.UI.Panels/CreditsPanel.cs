@@ -71,7 +71,7 @@ public class CreditsPanel : UiPanel, IInputActionHandler
 		bool flag = false;
 		foreach (string item3 in list2)
 		{
-			if (item3 != null && !item3.EndsWith("(草稿)") && item3 != "乌鸦" && item3 != "射命丸文" && item3 != "AliothStudio")
+			if (item3 != null && !item3.EndsWith("(Sketch)") && !item3.EndsWith("(Community)") && item3 != "乌鸦" && item3 != "射命丸文" && item3 != "AliothStudio")
 			{
 				if (flag)
 				{

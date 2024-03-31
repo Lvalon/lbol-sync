@@ -25,6 +25,6 @@ public sealed class Yiji : EnemyUnit
 
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()
 	{
-		yield return AttackMove(GetMove(0), "EKoishiShoot2", 10 + TurnCounter, 2);
+		yield return AttackMove(GetMove(0), Gun1, 10 + TurnCounter, 2);
 	}
 }

@@ -64,6 +64,15 @@ public sealed class EndPlayerTurnAction : BattleAction
 		}
 		yield return CreateEventPhase("TurnEnding", Args, Battle.Player.TurnEnding);
 		yield return CreatePhase("Main", Battle.EndPlayerTurn, hasViewer: true);
+		if (Battle.DrawAfterDiscard > 0)
+		{
+			int draw = Battle.DrawAfterDiscard;
+			Battle.DrawAfterDiscard = 0;
+			yield return CreatePhase("SpecialDrawInTurnEnded", () =>
+			{
+				Battle.React(new DrawManyCardAction(draw), null, ActionCause.TurnEnd);
+			});
+		}
 		yield return CreatePhase("DecreaseDuration", () =>
 		{
 			Battle.TurnEndDecreaseDuration(Unit);

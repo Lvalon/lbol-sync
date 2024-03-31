@@ -30,8 +30,10 @@ public class MinimizedButtonWidget : CommonButtonWidget
 
 	public override void OnPointerClick(PointerEventData eventData)
 	{
-		base.OnPointerClick(eventData);
-		SwitchMinimized();
+		if (eventData.button == PointerEventData.InputButton.Left)
+		{
+			SwitchMinimized();
+		}
 	}
 
 	public void SwitchMinimized()

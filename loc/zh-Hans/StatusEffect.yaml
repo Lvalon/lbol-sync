@@ -261,6 +261,9 @@ Drowning:
   Name: 溺水
   Description: '{OwnerName}的回合结束时，受到 {Level} 点伤害。'
   Brief: '{OwnerName}的回合结束时，受到若干点伤害。'
+  ExtraDescription: |-
+    {OwnerName}的回合结束时，受到 {Level} 点伤害。
+    击败溺水少女移除本效果。
 
 Vampire:
   Name: 吸血鬼
@@ -279,7 +282,7 @@ MaoyuBlock:
 Servant:
   Name: 使魔
   Description: |-
-    主人被击败后，使魔会被一同击败。
+    场上只剩使魔敌人时，它们会被立刻消灭。
     不会触发其死亡效果。
 
 DeathExplodeNotCount:
@@ -393,6 +396,18 @@ EnemyMaid:
   Name: 小霞的清扫
   Description: '{OwnerName}的回合结束时，对{PlayerName}造成 {Level} 点伤害。'
 
+ShenlingGold:
+  Name: 富贵之赐
+  Description: '{OwnerName}被击败时掉落 {Level} 点<sprite="Point" name="Gold">。'
+
+ShenlingHp:
+  Name: 优雅之赐
+  Description: '{OwnerName}被击败时，{PlayerName}的最大生命值提高 {Level} 点。'
+
+Appliance:
+  Name: 家用电器
+  Description: '{OwnerName}免疫于|虚弱|和|易伤|。'
+
 Emi:
   Name: 电磁干扰
   Description: '{OwnerName}无法行动，剩余 {Duration} 回合。'
@@ -468,6 +483,9 @@ YuyukoDeath:
 FastAttack:
   Name: 唯快不破
   Description: 每回合使用第一张牌后，{OwnerName}就会对{PlayerName}造成 {Level} 点|攻击|伤害。
+  ExtraDescription: |-
+    每回合使用第一张牌后，{OwnerName}就会对{PlayerName}造成 {Level} 点|攻击|伤害。
+    已生效过，在{OwnerName}行动后恢复。
 
 PowerByDefense:
   Name: 无坚不摧
@@ -488,6 +506,14 @@ AccuracyModule:
 EnemyTuanzi:
   Name: 好吃的团子
   Description: '{OwnerName}的回合结束时，恢复 {Level} 点生命。'
+
+LimaoDisguiser:
+  Name: 变身戏法
+  Description: 这个单位是伪装的。
+
+SuwakoHex:
+  Name: 作祟
+  Description: '{PlayerName}的回合开始时，一张随机的手牌被作祟，变为无用之物。'
 
 SijiZui:
   Name: 是非曲直
@@ -1012,11 +1038,6 @@ MindEnlight:
   Brief: |-
     |顿悟|是一种|心境|，同时只能存在一种|心境|，敌方回合开始时离开|心境|。
     回合结束时不会失去法力并保留手牌。
-
-Starfall:
-  Name: 星落
-  Description: '|占卜|后，受到 {Level} 点伤害。'
-  Brief: '|占卜|后，受到伤害。'
 
 NextTurnBenwo:
   Name: 下回合进入热恋

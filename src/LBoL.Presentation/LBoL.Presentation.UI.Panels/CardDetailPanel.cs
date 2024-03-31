@@ -190,7 +190,7 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 		_upgradedCard = null;
 	}
 
-	private void StartCardAnim(RectTransform from, CardWidget to)
+	private void StartCardAnim(Component from, Component to)
 	{
 		subWidgetGroup.DOKill();
 		foreach (CardWidget relativeCardWidget in relativeCardWidgets)
@@ -233,7 +233,7 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 		}
 		_currentTooltip = UnityEngine.Object.Instantiate(tooltipPrefab, subWidgetGroup.transform);
 		_currentTooltip.gameObject.SetActive(value: true);
-		_currentTooltip.SetCard(card);
+		_currentTooltip.SetCard(card, topLeftAlign: true);
 		if (_currentTooltip.RectTransform.sizeDelta.y * _currentTooltip.RectTransform.localScale.y > 1800f)
 		{
 			float num = Mathf.Max(1f, 1800f / _currentTooltip.RectTransform.sizeDelta.y);

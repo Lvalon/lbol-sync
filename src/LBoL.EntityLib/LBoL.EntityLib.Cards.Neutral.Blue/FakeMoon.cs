@@ -15,7 +15,7 @@ public sealed class FakeMoon : Card
 {
 	public override Interaction Precondition()
 	{
-		List<Card> list = Battle.HandZone.Where((Card hand) => hand != this && hand.CardType != CardType.Tool && !hand.IsCopy).ToList();
+		List<Card> list = Battle.HandZone.Where((Card hand) => hand != this && hand.CanBeDuplicated).ToList();
 		if (list.Count <= 0)
 		{
 			return null;

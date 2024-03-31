@@ -346,8 +346,8 @@ DreamServant:
   Description: '{OwnerName} não pode ser danificada.'
 Curiosity:
   Name: Estou Muito Curiosa!
-  Description: Sempre que {PlayerName} jogar uma carta de habilidade, {OwnerName}
-    ganha {Level} de |Poder de Fogo|.
+  Description: Sempre que {PlayerName} jogar uma carta de Talento, {OwnerName} ganha
+    {Level} de |Poder de Fogo|.
 JunkoPurify:
   Name: Luz Purificante
   Description: Sempre que {PlayerName} jogar uma carta, |Purifica| {Level}.
@@ -529,7 +529,7 @@ Cold:
     \ |Frio|.\nSempre que |Frio| é aplicado em {OwnerName}, ele perde o dobro disso\
     \ em dano. ({StackDamage} de vida.)"
   Description: "No início do turno de {OwnerName}, ele perde {BaseDamage} de vida\
-    \ e perde |Frio|.\nSempre que |Frio| é aplicado em {OwnerName}, ele perdem {StackMultiply}\
+    \ e perde |Frio|.\nSempre que |Frio| é aplicado em {OwnerName}, ele perde {StackMultiply}\
     \ vezes essa quantidade de pontos de vida. ({StackDamage} de vida.)"
 ColdUp:
   Name: Frio de Congelar os Ossos
@@ -573,7 +573,7 @@ NextTurnColdAll:
   Brief: No início do turno de {OwnerName}, aplique |Frio| a cada inimigo.
   Name: O inverno está chegando
 MihuanJackSe:
-  Name: '"Jack The Ludo Bile"'
+  Name: 'Jack O Ludo Bile'
   Description: No início do turno de {PlayerName}, ganhe {Level} |Pulso Temporal|.
   Brief: No início do turno de {PlayerName}, ganhe |Pulso Temporal|.
 SpecialClockSe:
@@ -950,10 +950,6 @@ HuiyeTimeSe:
   Description: 'Apenas {Limit} cartas podem ser jogadas a cada turno. (Restam: {Count})'
   ExtraDescription: "Apenas {Limit} cartas podem ser jogadas em cada turno. (Restam\
     \ {Count})\n{SelfName} está inativo e só vai ser removido na resolução deste turno."
-Starfall:
-  Name: Chuva Estelar
-  Description: Após |Prever|, {OwnerName} toma {Level} de dano.
-  Brief: Após |Prever|, {OwnerName} toma dano.
 NextTurnGainGraze:
   Name: Desvio no Próximo turno
   Description: No começo do próximo turno de {OwnerName}, ganhe {Level} de |Desvio|.
@@ -1121,9 +1117,14 @@ YouxiangWakeSe:
   Name: Madrugador
   Description: No começo do próximo{Count:plural one='' other=' %º'} turno de {PlayerName},
     ganhe {Level} de |Poder de Fogo| e coloque {Limit:plural one='% carta' other='%
-    cartas'} de ataque da pilha de compra para a mão.
+    cartas'} de ataque da pilha de compra para a mão. {Limit:plural one='Ela |custa
+    temporariamente|' other='Elas |custam temporariamente|'} {Mana}.
   Brief: Após um certo número de turnos, ganhe |Poder de Fogo| e coloque cartas de
-    ataque aleatórias da pilha de compra para a mão.
+    ataque aleatórias da pilha de compra para a mão. Elas custam temporariamente {Mana}
+  ExtraDescription: No início do próximo turno, ganhe {Level} de |Poder de Fogo| e
+    coloque {Limit} cartas de ataque aleatórias da pilha de compras à mão. {Limit:plural
+    one='Esta carta |custa temporariamente|' other='Estas cartas |custam temporariamente|'}
+    {Mana}.
 YukariFriendSe:
   Description: No começo do turno de {PlayerName}, adicione {Level:plural one='% carta
     de 3-cores neutra aleatória' other='% cartas de 3-cores neutras aleatórias'} à

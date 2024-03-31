@@ -126,13 +126,13 @@ public static class ResourcesHelper
 		return value;
 	}
 
-	public static Sprite TryGetIntention(string id)
+	public static Sprite TryGetIntention(string id, string suffix = null)
 	{
 		if (id.EndsWith("Intention"))
 		{
 			id = id.RemoveEnd("Intention");
 		}
-		if (!IntentionSprites.TryGetValue(id, out var value))
+		if (!IntentionSprites.TryGetValue(id + suffix, out var value))
 		{
 			return null;
 		}

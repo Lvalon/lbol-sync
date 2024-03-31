@@ -403,6 +403,11 @@ public class HandCard : MonoBehaviour
 		removeCoverEffect.Remove();
 	}
 
+	public void TransformEffect()
+	{
+		CardWidget.PlayTransformEffect();
+	}
+
 	public void Summon()
 	{
 		CardWidget.ShowManaHand = true;

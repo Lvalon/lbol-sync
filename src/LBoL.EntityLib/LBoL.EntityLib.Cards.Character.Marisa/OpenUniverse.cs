@@ -15,7 +15,7 @@ public sealed class OpenUniverse : Card
 {
 	public override Interaction Precondition()
 	{
-		List<Card> list = Battle.DrawZoneIndexOrder.Where((Card card) => card.CardType != CardType.Tool && !card.IsCopy).ToList();
+		List<Card> list = Battle.DrawZoneIndexOrder.Where((Card card) => card.CanBeDuplicated).ToList();
 		if (list.Count <= 0)
 		{
 			return null;

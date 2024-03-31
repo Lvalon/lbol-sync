@@ -3,88 +3,105 @@ Game:
   Hp: HP
   PowerPoint: P
   Money: Vàng
-  Card: Thẻ
+  Card: Lá bài
   Exhibit: Chứng vật
   Level: Cấp
   Difficulty: Độ Khó
   Deck: Thư Viện
   ActualOrder: Theo đúng thứ tự
   IndexOrder: Theo Mục Lục
-  IndexOrderExplain: "Thẻ được sắp xếp theo thứ tự trong bộ sưu tập.\nCác thẻ trùng\
+  IndexOrderExplain: "Các lá được sắp xếp theo thứ tự trong bộ sưu tập.\nCác thẻ trùng\
     \ tên sẽ được sắp xếp theo thứ tự thật của chúng."
-  ActualOrderExplain: "Hiện các thẻ theo thứ tự mà nó vào chồng bài.\n\nBộ: Thứ tự\
-    \ nhận được các thẻ trong lần chơi này.\nChồng bài bốc: Thẻ đầu tiên là thẻ \"\
-    đầu chồng\".\nChồng bài bỏ: Thẻ cuối cùng là thẻ \"đầu chồng\".\n\nMặc định bạn\
-    \ không thể xem chồng bài bốc theo thứ tự này."
+  ActualOrderExplain: "Hiển thị các lá bài theo thứ tự chúng được nhập vào chồng bài.\n\
+    \nBộ bài: Thứ tự nhận được chúng trong lượt chạy.\nChồng bài bốc: Thẻ đầu tiên\
+    \ là thẻ \"trên cùng chồng\".\nChồng bài bỏ: Thẻ cuối cùng là thẻ \"trên cùng\
+    \ chồng\".\n\nTheo mặc định bạn không thể xem chồng bài bốc theo thứ tự này."
   TypeOrder: Theo Loại
-  TypeOrderExplain: "Các thẻ cùng loại sẽ được sắp xếp theo thứ tự của các thẻ giữa\
-    \ chúng.\nCác thẻ trùng tên sẽ được sắp xếp theo thứ tự thật của chúng."
+  TypeOrderExplain: "Các lá cùng loại sẽ được sắp xếp theo thứ tự của bài.\nCác lá\
+    \ trùng tên sẽ được sắp xếp theo thứ tự thật của chúng."
   RarityOrder: Theo Độ Hiếm
-  RarityOrderExplain: "Các thẻ cùng một độ hiếm sẽ được sắp xếp theo thứ tự của các\
-    \ thẻ giữa chúng.\nCác thẻ trùng tên sẽ được sắp xếp theo thứ tự thật của chúng."
-  ManaAmountOrder: Chi Phí
+  RarityOrderExplain: "Các lá cùng một độ hiếm sẽ được sắp xếp theo thứ tự của bài.\n\
+    Các lá trùng tên sẽ được sắp xếp theo thứ tự thật của chúng."
+  ManaAmountOrder: Theo Chi Phí
   DrawZone: Chồng Bài Bốc
-  DrawZoneInOrder: Chồng Bài Bốc (đã sắp xếp)
-  DrawZoneOutOfOrder: Chồng Bài Bốc (chưa sắp xếp)
+  DrawZoneInOrder: Chồng Bài Bốc (theo thứ tự)
+  DrawZoneOutOfOrder: Chồng Bài Bốc (không theo thứ tự)
   DiscardZone: Chồng Bài Bỏ
   ExileZone: Khu Trục Xuất
   EndTurn: Kết Thúc Lượt
-  BattleStart: Bắt Đầu Giao Tranh
-  PlayerTurn: Người Chơi
-  EnemyTurn: Địch
-  ExtraTurn: Thêm
-  TurnCounter: Lượt {0}
+  BattleStart: Trận Đấu Bắt Đầu
+  PlayerTurn: Giai Đoạn Người Chơi
+  EnemyTurn: Giai Đoạn Phe Địch
+  ExtraTurn: Lượt Phụ
+  TurnCounter: Lượt thứ {0}
   Next: Tiếp
-  NextSkip: Bỏ Qua
+  NextSkip: Bỏ Qua Thưởng
   NextStage: Sang Chương
   Achievement: Thành tựu
   UnlockLevel: Cấp Độ
+  NotInThatTurn: 'Không kích hoạt: Không trong lượt mà hiệu ứng phát huy tác dụng.'
+  OutTurn: Hết Lượt
+  NaturalTurn: Lượt Thường
+  InTurn: Trong Lượt
+  TopSuffix: (Trên cùng)
+  BottomSuffix: (Dưới cùng)
+  TopBottomSuffix: (Trên/Dưới cùng)
+  PlayerNameTurnCounter: Lượt của {0} ({1})
+  PlayerNameTurn: Lượt của {0}
+  RoundCounter: Vòng {0}
+  Passive:  Nội Tại 
+  UnknownCard: Thẻ chưa xác định
 Explain:
-  RollCard: "|Tìm thẻ thông qua Thẻ Thưởng|\n\nBạn chỉ có thể tìm được 1 thẻ nào đó\
-    \ khi đáp ứng đủ các tiêu chí sau:\n1: |Kho mana| phải đáp ứng được toàn bộ chi\
-    \ phí của thẻ.\n2: Nếu đó là một thẻ Đặc Trưng, Nó chỉ có thể được tìm thấy khi\
-    \ bạn đang chơi bằng nhân vật đó, hoặc bạn đang câm |Chứng Vật Hoàn Mỹ| của nhân\
-    \ vật đó.\n3: Toàn bộ màu của thẻ đều nằm trong |kho Mana| của bạn. Mana Ngũ Sắc\
-    \ không được tính vào tiêu chí này.\n\nVí dụ, bạn chơi bằng Reimu và bạn có |Sách\
-    \ Quỷ|, |Đá Hiền Triết| và |Vồ Thần Kỳ|. |d:(Bạn đổi Chứng Vật Hoàn Mỹ của bạn\
-    \ cho Eirin...)| \n|Kho mana| có <sprite=\"ManaSprite\" name=\"W\"><sprite=\"\
-    ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\"\
-    \ name=\"R\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"\
-    P\"><sprite=\"ManaSprite\" name=\"C\">. Bạn có thể tìm thẻ Đặc Trưng của Reimu\
-    \ và Marisa, vì bạn đang có |Sách Quỷ|.\n\nTrong trường hợp này, bạn có thể tìm\
-    \ được 1 thẻ đen có chi phí <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\"\
-    \ name=\"B\"> vì bạn có thể chi <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\"\
-    \ name=\"P\"> để chơi nó. Tuy nhiên, bạn |r:không thể| tìm một thẻ xanh dương\
-    \ và đen tốn <sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"\
-    B\">, bởi vì bạn không có <sprite=\"ManaSprite\" name=\"U\"> trong |kho mana|,\
-    \ ngay cả khi bạn có thể chi <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\"\
-    \ name=\"P\"> để chơi nó.\n\nLưu ý:\n|Thẻ bài Trắng|, một |Chứng Vật Hoàn Mỹ|,\
-    \ cho phép bạn tìm thẻ có |p:bất cứ màu nào|.\nThẻ tốn 5 mana hoặc cao hơn và\
-    \ có phí mana chung |d:(<sprite=\"ManaSprite\" name=\"1\">, <sprite=\"ManaSprite\"\
-    \ name=\"2\">, etc.)| vẫn có thể được tìm thấy ngay cả khi không đủ mana trong\
-    \ |kho mana| để chơi vì có nhiều cách để giảm chi phí của các thẻ này."
+  RollCard: "|Tìm thẻ thông qua Thẻ Thưởng|\n\nBạn chỉ có thể tìm thấy một lá khi\
+    \ nó đáp ứng đủ các điều kiện sau:\n1. Kho mana của bạn đủ để chi trả cho nó.\n\
+    2. Nếu nó là lá độc quyền của một nhân vật, bạn phải đang chơi nhân vật đó hoặc\
+    \ đang giữ Chứng Vật Hoàn Mỹ của họ, hoặc sở hữu Chứng Vật có hiệu ứng thêm bài\
+    \ độc quyền của nhân vật đó vào nguồn thẻ.\n3. Mỗi màu của lá đó phải tương ứng\
+    \ với một mana trong kho mana của bạn, Mana Đa sắc không được tính.\n\nVí dụ,\
+    \ giả sử bạn chơi bằng Reimu và sở hữu |Quỷ Thư Hắc Ám|, |Hòn đá Triết Gia| cùng\
+    \ |Vồ Thần Kỳ|. |d:(Bạn đổi Chứng Vật Hoàn Mỹ của bạn cho Eirin...)| \n|Kho mana|\
+    \ có <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"W\"><sprite=\"\
+    ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\"\
+    \ name=\"B\"><sprite=\"ManaSprite\" name=\"P\"><sprite=\"ManaSprite\" name=\"\
+    C\">. Bạn có thể tìm thẻ Độc Quyền của Reimu và Marisa, vì bạn đang có |Quỷ Thư\
+    \ Hắc Ám|.\n\nTrong trường hợp này, bạn có thể tìm được 1 thẻ đen có chi phí <sprite=\"\
+    ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"B\"> vì bạn có thể chi <sprite=\"\
+    ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\"> để chơi nó. Tuy nhiên,\
+    \ bạn |r:không thể| tìm một thẻ xanh dương và đen tốn <sprite=\"ManaSprite\" name=\"\
+    U\"><sprite=\"ManaSprite\" name=\"B\">, bởi vì bạn không có <sprite=\"ManaSprite\"\
+    \ name=\"U\"> trong |kho mana|, ngay cả khi bạn có thể chi <sprite=\"ManaSprite\"\
+    \ name=\"B\"><sprite=\"ManaSprite\" name=\"P\"> để chơi nó.\n\nLưu ý:\n|Thẻ bài\
+    \ Trắng|, một |Chứng Vật Hoàn Mỹ|, cho phép bạn tìm thẻ có |p:bất cứ màu nào|.\n\
+    Thẻ tốn 5 mana hoặc cao hơn và có phí mana chung |d:(<sprite=\"ManaSprite\" name=\"\
+    1\">, <sprite=\"ManaSprite\" name=\"2\">, etc.)| vẫn có thể được tìm thấy ngay\
+    \ cả khi không đủ mana trong |kho mana| để chơi vì có nhiều cách để giảm chi phí\
+    \ của các thẻ này."
   Title: Chú Ý
   LoseShinning: Bạn luôn có thể tìm thẻ của nhân vật bạn đang chơi, ngay cả khi bạn
     làm mất |Chứng Vật Hoàn Mỹ| của nhân vật đó.
   RemiliaMeet: "1. Thay thế thẻ có cùng chi phí.\n2. Giữ nâng cấp của thẻ khi thay\
     \ thế."
-  ShinmyoumaruForge: Thẻ tấn công được thay bởi thẻ tấn công và thẻ phòng thủ được
-    thay bởi thẻ phòng thủ.
+  ShinmyoumaruForge: "1. Thẻ tấn công được thay bởi thẻ tấn công và thẻ phòng thủ\
+    \ được thay bởi thẻ phòng thủ.\n2. Trạng thái nâng cấp được chuyển sang thẻ thay\
+    \ thế."
   SaveWhenSelect: Việc chọn này sẽ lưu tiến trình của bạn ngay lập tức.
+  Power: Năng Lượng<sprite="Point" name="Power">
+  PowerDescription: "Sử dụng Bài Phép tiêu hao một lần sạc đầy.\n(hiển thị bên dưới\
+    \ chân dung của nhân vật)"
 StartGame:
-  NoClearHind: Thành tựu sẽ bị tắt khi đặt seed hoặc sử dụng Hộp Ngọc
+  NoClearHind: Thành tựu sẽ bị tắt khi đặt seed hoặc sử dụng Tráp Ngọc
   DifficultyTitle: Hãy Chọn Độ Khó
   CharacterUnset: Hãy Chọn Nhân Vật
   Rate: Độ Phức Tạp
   Seed: Seed
-  SetSeed: Đặt Seed
+  SetSeed: Đổi Seed
   InvalidSeed: Seed không hợp lệ
-  SetJadeBox: Đặt Hộp Ngọc
-  JadeBoxLock: Chế độ Hộp Ngọc chỉ có sẵn ở Cấp Độ 10.
+  SetJadeBox: Chỉnh Tráp Ngọc
+  JadeBoxLock: Chế độ Tráp Ngọc chỉ có sẵn ở Cấp Độ 10.
   OpeningComic: Xem phần mở đầu
   StoryMode: Chế độ Cốt truyện
-  StoryDescription: "Giải quyết dị biến bằng Hakurei Reimu\nVài chương sẽ có kẻ địch\
-    \ đã được định trước\nMột số \"Sự Kiện\" sẽ bị cấm"
+  StoryDescription: "Giải quyết dị biến cùng Reimu Hakurei\nMột số Chương sẽ có kẻ\
+    \ địch đã được định trước\nMột số \"Sự Kiện Bạn Bè\" sẽ bị vô hiệu hóa"
   FreeMode: Chế độ tự do
   FreeDescription: "Giải quyết dị biến với nhân vật yêu thích của bạn\nPhần lớn giai\
     \ thoại đã bị loại bỏ\nTất cả \"Sự Kiện\" đều có sẵn"
@@ -94,7 +111,7 @@ StartGame:
     \ theo."
   IsLockHint: "Nhân vật này sẽ được mở\nở Cấp Độ {0}"
   CheckDeck: Bộ Bài Khởi Đầu
-  SkillSpellCard: Spell Card
+  SkillSpellCard: Bài Phép {0} <sprite="Point" name="Power">
   SkillExhibit: Chứng Vật Khởi Đầu
   StartMoney: Vàng Khởi Đầu
   StartHp: HP Khởi Đầu
@@ -103,12 +120,25 @@ StartGame:
   ClearNormal: Hoàn Thành
   ClearTrue: Hoàn Hảo
   NeedClear: Thắng độ khó trước để mở.
-  Puzzle: Yêu Cầu
+  Puzzle: Nan Đề
   SelectAll: Chọn Hết
-  PuzzleHint: "Nhận thêm Yêu Cầu để nhận thêm điểm và kinh nghiệm.\nSẽ được mở sau\
-    \ khi lên Cấp Độ 4."
-  Puzzles: '{0} Yêu Cầu'
+  PuzzleHint: "Chọn thử thách từ Nan Đề để nhận thêm điểm xanh cùng kinh nghiệm.\n\
+    Mở khóa sau khi đạt Cấp Độ 4."
+  Puzzles: '{0} Nan Đề'
   LockPuzzle: Lên Cấp Độ {0} để mở.
+  JadeBoxSelectedCount: Chọn {0}/{1}
+  ShowRandomResult: Tiết Lộ Vận Mệnh
+  NotShowRandomResult: Che Giấu Vận Mệnh
+  ShowRandomResultTitle: Tiết Lộ Vận Mệnh
+  NotShowRandomResultTitle: Che Giấu Vận Mệnh
+  NotShowRandomResultDescription: "Hiện hoặc giấu các kết quả ngẫu nhiên tự các lựa\
+    \ chọn trong sự kiện, như là kết quả của các lá bài, Chứng Vật, vân vân.\nCác\
+    \ kết quả ngẫu nhiên được bảo toàn và sẽ không thay đổi sau khi bắt đầu lại.\n\
+    \n<color=#dd7473>Không cần ta giúp sao? Hừm!"
+  ShowRandomResultDescription: "Hiện hoặc giấu các kết quả ngẫu nhiên tự các lựa chọn\
+    \ trong sự kiện, như là kết quả của các lá bài, Chứng Vật, vân vân.\nCác kết quả\
+    \ ngẫu nhiên được bảo toàn và sẽ không thay đổi sau khi bắt đầu lại.\n\n<color=#dd7473>Ohohoho!\
+    \ Thấy sức mạnh của ta thế nào!"
 UI:
   Yes: Có
   No: Không
@@ -125,7 +155,7 @@ UI:
   Skip: Bỏ Qua
   Setting: Cài Đặt
   Exit: Thoát
-  ExitGame: Thoát Game
+  ExitGame: Thoát Trò Chơi
   CopyHint: Seed đã được sao chép vào bản nhớ tạm.
   SaveHint: Đã Lưu.
   Numbers:
@@ -146,37 +176,38 @@ UI:
   SeAmulet: Đã kháng {0}
   SpellTitled: '  {0} "{1}"'
   SpellUntitled: '"{0}"'
+  SkipHint: '{0} để bỏ qua'
 MainMenu:
-  NewGame: Game Mới
+  NewGame: Lượt Chạy Mới
   RestoreGame: Tiếp Tục
-  AbandonGame: Bỏ Trận
+  AbandonGame: Bỏ Lượt Chạy
   Setting: Cài Đặt
-  Collection: Bô Sưu Tập
+  Collection: Bộ Sưu Tập
   Database: Thêm
-  ComplexRules: Lượt Nâng Cao
+  ComplexRules: Các Quy Tắc Nâng Cao
   Characters: Nhân Vật
   LifeData: Thông Số
   History: Lịch Sử
   MusicRoom: Phòng Nghe Nhạc
   Changelog: Nhật Ký Sửa Đổi
-  Credits: Nhà Làm Game
-  Licenses: Giấy Phép
-  ExitGame: Thoát Game
+  Credits: Danh Đề
+  Licenses: Giấy Phép Nguồn Mở
+  ExitGame: Thoát Trò Chơi
   SelectProfile: Chọn File
   InputName: Nhập Tên
   DeleteProfile: Xoá File?
   EmptyProfile: File Trống
   DeleteYes: Xoá
   DeleteNo: Huỷ
-  EarlyAccess: Thông Báo Truy Cập Sớm (Early Access)
+  EarlyAccess: Thông Báo EA
   StartDate: Ngày Bắt Đầu
   PlayedTime: Thời Gian Chơi
   LastPlayed: Lần Chơi Cuối
 Museum:
-  UpgradedFilter: Đã Nâng Cấp
+  UpgradedFilter: Nâng Cấp
   CardStyleTooltip: "Chỉ những thẻ có nhiều thiết kế sẽ được hiển thị ở đây.\nChọn\
     \ thiết kế mà bạn muốn thấy ở màn hình chi tiết của thẻ."
-  CardStyleFilter: Thiết Kế
+  CardStyleFilter: Nhiều Kiểu Dáng
   UnlockAndReveal: Thẻ Đã Gặp
   Rarity: Theo Độ Hiếm
   ManaCost: Theo Phí Để Chơi
@@ -195,6 +226,14 @@ Museum:
     T6: Cửa Hàng
     T7: Sự Kiện và Khác
     T4: Ít Gặp
+  AchievementCount: Thành Tựu Đã Nhận
+  Unlock: Đã Nhận
+  All: Tất Cả
+  NotUnlock: Chưa Nhận
+  HiddenDescription: Chi tiết về thành tựu này sẽ không được tiết lộ cho đến khi mở
+    khóa.
+  Hidden: Bị Ẩn
+  TextFilterHint: Nhập Để Tìm Kiếm
 Setting:
   Main: Chung
   ResetDefault: Mặc Định
@@ -213,21 +252,23 @@ Setting:
   RecommendVolume: Đặt Lại
   LostFocusMute: Tắt tiếng khi Không Tập Trung
   TurboMode: Chế Độ Tăng Tốc
-  TurboModeDescription: Làm hầu hết tất cả hoạt ảnh và hiệu ứng diễn ra |nhanh hơn
-    nhiều|.
+  TurboModeDescription: "Làm hầu hết tất cả hoạt ảnh và hiệu ứng diễn ra nhanh hơn\
+    \ {0} lần.\nHiệu quả với tốc độ hoạt ảnh của nhân vật và màn đạn. Không ảnh hưởng\
+    \ tới tốc độ của giao diện."
   Keyword: Từ Khoá
   Detailed: Chi tiết
   Brief: Ngắn
   DontShow: Tắt
-  Illustrator: Tên Tác Giả
-  IllustratorDescription: Có hiển thị tên của tác giả của thẻ hay không.
+  Illustrator: Họa Sĩ Minh Họa
+  IllustratorDescription: Ẩn hoặc hiện tên của họa sĩ minh họa thẻ.
   TooltipSize: Kích Thước Chú Thích
-  TooltipSizeDescription: Điều chỉnh hộp chú thích của thẻ, chứng vật, v.v.
-  KeywordDescription: "Khi đặt thành |Short|,phần giải thích các từ khóa và cơ chế\
+  TooltipSizeDescription: Điều chỉnh kích cỡ tổng thể cửa sổ chú giải của thẻ, Chứng
+    Vật, v.v.
+  KeywordDescription: "Khi đặt thành |Ngắn|, phần giải thích các từ khóa và cơ chế\
     \ phổ biến sẽ không còn được hiển thị.\n|r:Chỉ nên dùng cho người chơi có kinh\
-    \ nghiệm.|\n|d:(Các từ khóa và cơ chế phổ biến bao gồm ||Hỏa lực||d:,| |Tinh Thần||d:,|\
-    \ |Giáp Chặn||d:,| |Giáp Bảo Vệ||d:,| |Né||d:,| |Chính xác||d:,| |Mana Cầu vồng||d:,|\
-    \ |Nâng cấp| |d:và| |Năng Lực||d:.)|"
+    \ nghiệm.|\n|d:(Các từ khóa và cơ chế phổ biến bao gồm ||Hỏa lực||d:,| |Linh Lực||d:,|\
+    \ |Khiên||d:,| |Hộ Giáp||d:,| |Né Tránh||d:,| |Chuẩn Xác||d:,| |Mana Đa Sắc||d:,|\
+    \ |Nâng Cấp| |d:và| |Năng Lực||d:.)|"
   Large: Lớn
   Small: Nhỏ
   Show: Hiện
@@ -272,36 +313,51 @@ Setting:
     PoolG: Di chuyển <sprite="ManaSprite" name="G"> vào hàng chờ
     PoolC: Di chuyển <sprite="ManaSprite" name="C"> vào hàng chờ
     PoolP: Di chuyển <sprite="ManaSprite" name="P"> vào hàng chờ
-    UseUs: Dùng Spell Card
+    UseUs: Dùng Bài Phép
     EndTurn: Kết Thúc Lượt
-    ToggleBaseDeck: Bật/Tắt Bộ Bài
-    ToggleDrawZone: Bật/Tắt Chồng Bài Bốc
-    ToggleDiscardZone: Bật/Tắt Chồng Bài Bỏ
-    ToggleExileZone: Bật/Tắt Khu Trục Xuất
-    ToggleMap: Bật/Tắt Bản Đồ
-    ToggleMinimize: Tạm Thời Ẩn Giao Diện
-    SkipDialog: Tua Nhanh Giai Thoại
+    ToggleBaseDeck: Mở/Đóng Thư Viện
+    ToggleDrawZone: Mở/Đóng Chồng Bài Bốc
+    ToggleDiscardZone: Mở/Đóng Chồng Bài Bỏ
+    ToggleExileZone: Mở/Đóng Khu Trục Xuất
+    ToggleMap: Mở/Đóng Bản Đồ
+    ToggleMinimize: Tạm Ẩn Giao Diện
+    SkipDialog: Tua Nhanh Hội Thoại (Nhấn Giữ)
     ShowEnemyMoveOrder: Hiện Thứ Tự Lượt Của Địch (Giữ)
-    RebindMessage: Vui lòng nhấn phím tắt cho "{0}", nhấn ESC để huỷ.
+    RebindMessage: Vui lòng nhấn phím tắt cho "{0}", nhấn ESC để hủy.
   Key: Điều Khiển
   Preference: Gameplay
+  ShowCardOrderDescription: "Hiện hoặc ẩn số thứ tự của các thẻ trong chồng.\n\nChỉ\
+    \ có chồng bị ảnh hưởng mới có thể được xem theo thứ tự thật sự (mặc định: thư\
+    \ viện, Chồng Bài Bỏ và Trục Xuất).\nTrong trường hợp của Chồng Bài Bốc và Chồng\
+    \ Bài Bỏ, lá trên và dưới cùng của chồng đó sẽ được làm nổi bật.\n\nCó thể bật\
+    \ lên bằng cách nhấn phím \"Hiện Thứ Tự Kẻ Địch\"."
+  ShowReloadDescription: Hiện hoặc ẩn việc hiển thị số lần bắt đầu lại, cũng như liệu
+    các kết quả ngẫu nhiên đã được xem trước hay chưa trong giao diện bản đồ.
+  ShakeDescription: Điều chỉnh hiệu ứng rung bởi sát thương trong chiến đấu
+  ShowReload: Đếm Số Lần Bắt Đầu Lại
+  Shake: Hiệu ứng rung
+  ShowCardOrder: Hiện Thứ Tự Thẻ
+  TurboPlaying: Tốc độ chuyển động {0}x
 History:
-  Puzzles: '{0} Yêu Cầu'
+  Puzzles: '{0} Nan Đề'
   Mana: Mana
   Exhibit: 'Chứng vật: {0}'
   Card: 'Thẻ: {0}'
   StatsSegment: '{0}: {1}'
   PlayedTime: 'Thời gian: {0}'
+  AutoSeed: Seed Ngẫu Nhiên
+  ReloadTimes: 'Số Lần Bắt Đầu Lại: {0}'
+  NotAutoSeed: Seed Chỉ Định
 System:
   ReenterStation: Bắt Đầu Lại Màn
   ResumeGame: Tiếp Tục
   ReturnMainMenu: Màn Hình Chính
   SystemMenu: Tạm Dừng và Cài Đặt
-  DoremyLevel: Tầng {0} Giấc Mơ
+  DoremyLevel: Giấc Mơ Tầng Thứ {0}
   NoJadeBox:
     Description: Không có gì đặc biệt cho lắm.
-    Title: Không có hiệu ứng Hộp Ngọc
-  EA: Truy Cập Sớm / Early Access - Chưa phải sảm phẩm cuối cùng
+    Title: Không có hiệu ứng Tráp Ngọc
+  EA: Truy Cập Sớm - Không đại diện cho sản phẩm cuối cùng
 Map:
   Map: Bản Đồ
   Hint: Nhấn ra ngoài bản đồ để đóng.
@@ -309,36 +365,37 @@ Map:
   Next: Tiếp theo
   Enemy: Địch
   EliteEnemy: Địch Tinh Nhuệ
-  Supply: Trợ cấp của Reisen
-  Gap: Khe nứt
+  Supply: Tiếp viện của Reisen
+  Gap: Phòng khe nứt
   Shop: Cửa hàng của Takane
   Adventure: Sự kiện
-  Boss: Trùm
+  Boss: Kẻ Địch Trùm
   Entry: Xuất phát
   Select: Chọn Trùm
   Trade: Trao Đổi
   BattleAdvTest: Thử nghiệm
 Chat:
-  FraudRabbitStart1: Tôi có thông tin về kẻ chủ mưu, và tôi sẽ bán nó cho bạn nếu
-    bạn muốn.
-  FraudRabbitStart2: Tôi có công nghệ mới nhất từ Mặt Trăng, và tôi sẽ bán nó cho
-    bạn nếu bạn muốn.
-  FraudRabbitOnlyOne: Tại sao còn mỗi tao sống sót vậy? Đúng là một lũ vô dụng.
-  FraudRabbitNoMoney: Không còn một xu dính túi, đúng là nghèo nát mồng tơi.
-  FraudRabbitLongTurn: Tốn thời gian quá! Tao chuồn đây.
-  FraudRabbitPlayer: Này! Nó chạy mất rồi!
+  FraudRabbitStart1: Tôi có thông tin về kẻ chủ mưu, tôi sẽ cho bạn biết nếu bạn trả
+    tôi tiền.
+  FraudRabbitStart2: Tôi có công nghệ mới nhất từ Mặt Trăng, chỉ cần trả tiền tôi
+    sẽ cung cấp nó cho bạn.
+  FraudRabbitOnlyOne: Tại sao còn mỗi mình mình vậy? Đúng là một lũ vô dụng.
+  FraudRabbitNoMoney: Không còn một xu dính túi, đúng là một kẻ nghèo rớt mồng tơi.
+  FraudRabbitLongTurn: Không cắn câu rồi, không lãng phí thời gian cho cô ta nữa,
+    mau chuồn thôi.
+  FraudRabbitPlayer: Này! Cô ta đang bỏ trốn!
   Fox0: Ôi! Một thiếu nữ đáng yêu~
   HetongYinchen1: Ôi không, cô làm hư {0} của tôi mất rồi.
-  Fox1: Ôi, cô sẽ thích lắm cho mà xem, cục cưng~
+  Fox1: Cục cưng à, tôi nhất định sẽ làm em không nỡ rời đi~
   Fox2: Chưa hết đâu cưng~
   SickGirl: '*Khụ*...*Khụ*...'
-  WaterGirl: Ta sẽ cho ngươi biết nỗi khổ của ta!
+  WaterGirl: Ta sẽ cho ngươi biết nỗi thống khổ của ta!
   LoveGirlPlayer: Tớ yêu cậu!
   LoveGirlRespond: Hạnh phúc quá!!!
   LoveGirlEscape: Tôi vẫn chưa tìm được tình yêu đích thực của đời mình.
-  LoveGirlFallInLove: Lời ước của tớ đã thành hiện thực.
+  LoveGirlFallInLove: Mong ước của tớ cuối cùng đã thành sự thật.
   HetongKailang1: Được rồi, tốt như mới!
-  HetongKailang2: Chà~, chắc vậy được rồi.
+  HetongKailang2: Chà~, vậy chắc là được rồi.
   HetongKailang3: Mọi người! Chúng ta làm được mà!!
   HetongYinchen2: '{0}!'
   Scout: Probe
@@ -348,58 +405,62 @@ Chat:
   Terminator1: "HỆ THỐNG CÒN TỐT...\nLOẠI BỎ GIỚI HẠN."
   Terminator2: "PHÁT HIỆN HƯ HẠI NHẸ...\nTIẾN HÀNH SỬA CHỮA..."
   Terminator3: "PHÁT HIỆN HƯ HẠI NẶNG...\nTIẾN HÀNH SỬA CHỮA..."
-  HardworkRabbit2: Tôi còn phải làm việc chăm chỉ hơn nữa!
-  Sunny1: Hôm nay chúng ta sẽ chứng minh với {0:cs} thực lực thực sự của chúng ta!
-  Sunny2: Đứa nào lượm được chứng vật thì là của đứa đó!
+  HardworkRabbit2: Mình còn phải làm việc chăm chỉ hơn nữa!
+  Sunny1: Hôm nay chúng ta sẽ khiến cho {0:cs} thấy sức mạnh của chúng ta!
+  Sunny2: Ai lấy được chứng vật trước thì là của người đó!
   Luna: Được!
   Star: Được!
-  SunnySpell: Hỡi các tia sáng, hãy tập trung về ta!
-  LunaSpell: Mong danmaku còn đứng yên.
-  StarSpell: Dù nhích nhẹ thì tôi vẫn thấy đấy~
-  Aya1: Sự thật về dị biến ở Vĩnh Viễn Đình tối nay, được phát thanh truyền hình và
-    xuất bản trực tiếp trên Báo Bunbunmaru.
-  Aya2: Chúng ta có một nghi phạm dám phá đám buổi phổng vấn!
-  Aya3: Nhìn vào món đồ {0:cs} đang cầm kìa! Đó là bằng chứng buộc tội cô ta là thủ
-    phạm!
-  Rin1: '{0} đẹp thế chị! Em muốn có nó!'
+  SunnySpell: Hỡi các tia sáng, hội tụ về phía ta!
+  LunaSpell: Hãy để cho trận chiến lặng im.
+  StarSpell: Tôi có thể bắt từng cử động nhỏ của bạn đấy~
+  Aya1: Sự thật về dị biến ở Vĩnh Viễn Đình tối nay, hãy để tôi mang nó đến cho mọi
+    người.
+  Aya2: Một nghi phạm đã nổi giận và đang cố phá đám buổi phỏng vấn!
+  Aya3: Nhìn xem {0:cs} đang cầm thứ gì kìa, là bằng chứng! Cô ấy là thủ phạm!
+  Rin1: 'Chị gái à, "{0}" trong tay chị trông thật đáng yêu! Em muốn có nó!'
   Rin2: Ui da! Chị tàn nhẫn quá~
-  Nitori1: Tớ đã bỏ rất nhiều thời gian và công sức chỉnh sửa con robot này.
-  Nitori2: Tớ nghĩ cần phải nâng cấp hệ thống phòng ngự của nó vậy.
-  Youmu1: Sẵn sàng!
-  YoumuTuanzi: Nếu cậu muốn thêm Dango đá 3 màu thì vui lòng quay lại ngay lập tức!
-  YoumuMooncake: Trả tao {0}!
-  Kokoro1: Tôi cảm giác có nhiều cái mặt nạ của tôi đã mất tích gần đây.
-  Clownpiece1: Tiên nữ! Thêm danmake! Thêm nữa!
-  Clownpiece2: Hấp thụ kết tinh của ánh sáng đi!
+  Nitori1: Tôi đã bỏ rất nhiều thời gian và công sức chỉnh sửa con robot này đấy.
+  Nitori2: Có vẻ như khả năng phòng ngự của nó vẫn chưa được tốt lắm.
+  Youmu1: Trảm!
+  YoumuTuanzi: Nếu cậu còn muốn ăn Dango Đá Ba Màu thì hãy quay lại ngay lập tức!
+  YoumuMooncake: Trả lại tớ món {0} đó mau!
+  Kokoro1: Mình có cảm giác dạo này nhiều mặt nạ của mình đã biến mất.
+  Clownpiece1: Các tiên nữ! Thêm nhiều đạn! Thêm nữa!
+  Clownpiece2: Hấp thụ những viên ngọc ánh sáng này đi!
   Clownpiece3: Đến giờ điên loạn rồi!
-  Siji1: Trộm chứng vật dưới vỏ bọc điều tra vụ việc.
-  Siji2: Thật đáng trách, {0:cf}.
-  SijiMystia: Ăn quỵt à. Thêm một năm vào bản án.
-  SijiTurn1: Biện cớ vô căn cứ. Thêm một năm vào bản án.
-  SijiTurn2: Khinh thường toà án. Thêm một năm vào bản án.
-  SijiTurn3: Dám nói ta lùn, thêm 2 năm.
+  Siji1: Mượn danh nghĩa điều tra dị biến, thực tế chỉ để đi ăn trộm chứng vật.
+  Siji2: Thật quá bỉ ổi, {0:cf}.
+  SijiMystia: Ăn quỵt. Thêm một năm vào bản án.
+  SijiTurn1: Biện minh vô căn cứ. Thêm một năm vào bản án.
+  SijiTurn2: Coi thường tòa án. Phạt thêm một năm.
+  SijiTurn3: Dám nói tôi lùn à, thêm 2 năm.
   DoremySleep: Zzzzz~
-  DoremySleepLast: Thôi, không ăn nổi nữa đâu~
-  DoremyKill: Khỏi phải dậy nữa~
-  DoremyAwake: Vừa đến khúc hay nhất mà!
-  DoremyMaster: Đến rìa giấc mơ rồi.
-  LongBribery1: Tốt lắm~
-  LongBribery2: Tuyệt. Tuyệt lắm!
-  LongEscape1: Ôi không, ta đã bị đánh bại.
+  DoremySleepLast: Tôi không ăn thêm được nữa đâu~
+  DoremyKill: Bạn không cần phải thức dậy nữa~
+  DoremyAwake: Tôi vừa mơ đến khúc hay nhất mà!
+  DoremyMaster: Bạn hiện đang ở biên giới của những giấc mơ.
+  LongBribery1: Bạn thật thông minh~
+  LongBribery2: Không tệ, không tệ.
+  LongEscape1: Ôi không, thua mất rồi.
   LongEscape2: Đường này lên Thủ Thỉ Thần Xã~
   YuyukoMooncake: Ta muốn ăn cái {0} đó~
+  LazyRabbit: Tama thật vô dụng... Giờ mình lại không thể lười biếng được tiếp nữa
+    rồi.
+  HardworkRabbit1: Nhìn thấy kẻ địch người Trái Đất!
+  Limao1: Tôi nghe nói thần xã trên núi có rất nhiều món ăn ngon.
+  Limao2: Để xem những kỹ năng này dùng kiểu gì nào.
 Reward:
   Skip: Bỏ Qua
   Headers:
   - Xuất Sắc!
   - Nhận phần thưởng
   - Nhận phần thưởng
-  CardHeader: Chọn 1 thẻ
-  Card: Thêm 1 thẻ vào thư viện.
+  CardHeader: Chọn một Thẻ
+  Card: Thêm 1 thẻ vào trong thư viện.
   Money: '{0} Vàng'
-  Abandon: Bỏ Qua
+  Abandon: Bỏ Qua Bài
   AbandonMoney: Nhận {0} <sprite="Gold" name="gold">
-  AbandonMaxHp: Nhận {0} HP tối đa
+  AbandonMaxHp: Tăng {0} HP tối đa
 GameResult:
   Win: Dị biến đã được Giải quyết
   Score: Điểm Số
@@ -411,31 +472,35 @@ GameResult:
   TrueEndFail: "Đã tìm ra thủ phạm thực sự, nhưng không lấy lại được Cành Ngọc của\
     \ Bồng Lai\n(được xem là chiến thắng bình thường)"
   TrueEnd: Dị biến đã được giải quyết triệt để.
-  BadEnd: Hãy quay lại và làm lại từ đầu...
+  BadEnd: Hãy quay về quá khứ và thử lại lần nữa...
   FailReason: 'Lý do thất bại:'
-  Deprecated: ??? (Lỗi)
-  Abandon: Bỏ Trận
+  Deprecated: ??? (Không dùng nữa)
+  Abandon: Bỏ Cuộc
   ReturnHint: Nhấn vào bất cứ đâu để về màn hình chính
   Unlock: Mở Khoá Vật Phẩm
-  UnlockHint: Các thẻ và chứng vật vừa được mở sẽ xuất hiện trong các lượt chạy tiếp
-    theo.
+  UnlockHint: Các Thẻ và Chứng Vật vừa được mở khóa sẽ xuất hiện trong các lượt chạy
+    tiếp theo.
 ErrorChat:
-  MoneyNotEnough: Tôi không đủ tiền.
-  LowMana: Tôi không đủ mana.
-  LowPower: Tôi không đủ sức mạnh.
-  CardNotInHand: Thẻ được chọn đã rời tay rồi.
-  CardNotUsable: Không thể chơi thẻ này.
+  MoneyNotEnough: Mình không có đủ tiền.
+  LowMana: Mình không có đủ mana.
+  LowPower: Mình không có đủ năng lượng.
+  CardNotInHand: Lá được chọn không còn trên tay nữa.
+  CardNotUsable: Lá này không chơi được.
   CardCostChanged: Thẻ này đổi phí sử dụng rồi.
-  CardFengyin: Tôi bị phong ấn rồi.
-  CardDrunk: Tôi chưa sayyyyyyy!
-  CardCharm: Tôi đang bị loạn rồi.
-  UsUsedThisBattle: Tôi đã xài Spell Card trận này rồi.
-  UsUsedThisTurn: Tôi đã xài Spell Card lượt này rồi.
-  TargetAlreadyDead: Mục tiêu đã chết rồi
+  CardFengyin: Mình bị phong ấn rồi.
+  CardDrunk: Tuôi chưa sayyy!
+  CardCharm: Không gượng nổi nữa
+  UsUsedThisBattle: Mình đã dùng Bài Phép trận này rồi.
+  UsUsedThisTurn: Mình đã dùng Bài Phép trận này rồi.
+  TargetAlreadyDead: Mục tiêu tới đã bị hạ trước đó rồi.
   NoTarget: Không có mục tiêu hợp lệ
-  HandFull: Đầy tay rồi.
-  EmptyDraw: Hết bài bốc rồi.
+  HandFull: Tay đầy mất rồi.
+  EmptyDraw: Chồng bài bốc trống rỗng rồi.
   NoCardByMama: Không có thẻ nào có chi phí như thế.
+  LowLoyalty: Mình không có đủ Trợ Sức từ đồng đội này.
+  CardHuiye: Không đủ thời gian.
+  CardJinzi: Cái song trùng này đã cố hết sức rồi.
+  NoAbilityCardInHand: Trên tay đang không có lá Năng Lực nào mất rồi.
 Debut:
   EirinChats:
   - Đừng có đứng chơi như thế, {0}
@@ -448,34 +513,48 @@ Shop:
   Skip: Bỏ qua
   Close: Đóng
   Remove: Xoá Thẻ
-  RemoveTooltip: Xoá 1 thẻ ra khỏi thư viện và tăng giá lên thêm| {0} vàng|
+  RemoveTooltip: Xóa 1 thẻ ra khỏi thư viện và tăng giá lên thêm| {0} vàng| sau mỗi
+    lần sửu dụng. Giá tối đa là {1} vàng.
   BoughtQuotes:
-  - Cám ơn.
+  - Cám ơn vì đã mua hàng.
   CantAffordQuotes:
-  - Tôi không phải là nhà từ thiện, bạn biết không.
-  - Bạn không đủ tiền trả.
+  - Tôi không phải là nhà từ thiện nhé.
+  - Bạn không mua nổi cái này.
   - Bạn không đủ tiền.
   WelcomeQuotes:
-  - Mại dzô!
-  - Xem qua đi.
+  - Hoan nghênh quý khách
+  - Cứ xem thoải mái.
   Chats:
-  - Bên này, quý khách~
+  - Ở phía bên này, quý khách ơi~
   - Giá cả phải chăng! Bạn có chắc là không cần mua gì ư?
+  Upgrade: Nâng Cấp Thẻ
+  RemoveService: 'Xóa thẻ:'
+  ShopRemovePrice: '{0} vàng<sprite="Gold" name="gold">'
+  CardService: Dịch Vụ Thẻ
+  UpgradeTooltip: "Nâng cấp một thẻ trong thư viện.\nTốn {0} vàng."
+  SoldOut: Hết Hàng
+  UpgradeService: 'Nâng Cấp:'
+  ShopUpgradePrice: '{0} vàng<sprite="Gold" name="gold">'
 Cards:
   UpgradeTips: Chọn một thẻ để Nâng Cấp
-  RemoveTips: Chọn một thẻ để Loại Bỏ
+  RemoveTips: Chọn một thẻ để Xóa Bỏ
   UpgradeDialog: Xác nhận Nâng Cấp?
-  Size:  {0} Thẻ
+  Size:  {0} lá
   Show: Di chuột/nhấp chuột phải vào thẻ để xem thêm chi tiết.
   Remove: Loại bỏ {0} thẻ ra khỏi thư viện.
-  IsUpgraded: Đã Nâng Cấp
-  UnUpgradable: Không Nâng Cấp Được
+  IsUpgraded: Lá Đã Nâng Cấp
+  UnUpgradable: Không Thể Nâng Cấp
+  RemoveDialog: Xác nhận xóa thẻ?
+  TransformTips: Chọn một thẻ để Biến Đổi
+  UpgradePrice: "Tốn: {0} <sprite=\"Gold\" name=\"gold\">\nVàng: {1} <sprite=\"Gold\"\
+    \ name=\"gold\">"
+  TransformDialog: Xác nhận biến đổi?
 ManaSelect:
   Title: Chọn 1 loại mana
 CardDetail:
   UpgradeYes: Đã Nâng Cấp
-  UpgradeNo: Gốc
-  Illustrator: 'Tác giả:'
+  UpgradeNo: Lá Gốc
+  Illustrator: 'Minh họa:'
   SwitchCardStyle: Đổi thiết kế
   Sketch: Chưa hoàn thiện
 TopInfo:
@@ -500,9 +579,10 @@ CardType:
   Tool: Công Cụ
   Status: Trạng Thái
   Misfortune: Vận Rủi
+  Friend: Đồng Đội
 StatusEffectType:
-  Positive: Lợi
-  Negative: Buff Gây Hại
+  Positive: Có Lợi
+  Negative: Bất lợi
   Special: Đặc Biệt
 Tooltip:
   Character:
@@ -521,34 +601,37 @@ Tooltip:
     Name: Chương cuối
     Description: Sắp kết thúc rồi. Cố lên!
   Level:
-    Name: Tầng {0}
+    Name: Bước {0}
     Description: Quá trình trong chương này của bạn
   DifficultyEasy:
     Name: 'Độ khó: Dễ'
-    Description: "Bắt đầu với một trong những |báu vật| của Kaguya.\nBạn sẽ |r:không|\
-      \ đến được chương cuối."
+    Description: "Bắt đầu với một trong những |Báu Vật| của Kaguya.\nBạn sẽ |r:không\
+      \ thể| đến được Chương Cuối."
   DifficultyNormal:
     Name: 'Độ khó: Bình Thường'
     Description: Độ khó tiêu chuẩn của trò chơi.
   DifficultyHard:
     Name: 'Độ khó: Khó'
-    Description: Địch có thêm HP và đánh đau hơn.
+    Description: Tăng sức tấn công và HP của kẻ địch.
   DifficultyLunatic:
     Name: 'Độ khó: Điên Loạn'
-    Description: Địch có thêm nhiều HP hơn, đánh đau hơn và nhiều đòn nguy hiểm hơn.
+    Description: "Tăng sức tấn công và HP của kẻ địch.\nMột số hành động của địch\
+      \ trở nên nguy hiểm hơn."
   DrawZone:
-    Description: "Ở đầu lượt, rút {0} thẻ từ đây.\nNếu cọc bài rút trống, cọc bài\
-      \ bỏ sẽ được trộn lại và trở thành cọc bài rút mới.\n\nNhấn vào đây để xem chúng,\
-      \ mặc dù bạn không thể biết thứ tự thật của chúng."
-    Name: Cọc Bài Rút
+    Description: "Ở đầu lượt, bốc {0} lá từ đây.\nNếu chồng bài bốc trống, các lá\
+      \ nằm trong chồng bài bỏ sẽ được trộn ngẫu nhiên thành một chồng bài bốc mới.\n\
+      \nNhấn vào đây để xem các lá hiện có trong chồng bài bốc, tuy nhiên đây không\
+      \ phải là thứ tự thực sự của chồng bài bốc."
+    Name: Chồng Bài Bốc
   DiscardZone:
-    Name: Cọc Bài Bỏ
-    Description: "Mỗi khi bạn bỏ 1 thẻ, nó sẽ ở đây.\nỞ cuối lượt, tất cả thẻ trong\
-      \ tay sẽ bị bỏ |d:(mà không kích hoạt hiệu ứng bài bỏ)|.\n\nNhấn vào đây để\
-      \ xem chúng."
+    Name: Chồng Bài Bỏ
+    Description: "Mỗi khi bạn bỏ 1 lá, nó sẽ được đưa vào đây.\nKhi mỗi lượt kết thúc,\
+      \ tất cả các lá trên tay sẽ bị bỏ |d:(mà không kích hoạt hiệu ứng bỏ bài của\
+      \ chúng)|.\n\nNhấn vào đây để xem các lá hiện có trong chồng bài bỏ."
   ExileZone:
     Name: Khu Trục Xuất
-    Description: "Thẻ bị Trục Xuất sẽ ở đây.\n\nNhấn vào đây để xem chúng."
+    Description: "Lá bị |Trục Xuất| sẽ được đưa vào đây.\n\nNhấn vào đây để xem các\
+      \ lá đã bị trục xuất trong trận đấu này."
   EndTurn:
     Name: Kết Thúc Lượt
     Description: "Nhấn để kết thúc lượt của bạn.\n\nBài còn lại trong tay sẽ bị bỏ\
@@ -558,28 +641,28 @@ Tooltip:
   BaseMana:
     Description: "Ở đầu lượt, bạn sẽ nhận số mana trùng với số mana trong |kho mana|\
       \ của bạn.\n|Kho mana| của bạn có thể được mở rộng bằng cách thu thập |Chứng\
-      \ Vật Hoàn Mỹ|.\n\n|Kho mana| còn có thể ảnh hưởng loại thẻ bạn có thể tìm được."
+      \ Vật Hoàn Mỹ|.\n\n|Kho mana| còn có thể ảnh hưởng các thẻ bạn có thể tìm được."
     Name: Kho Mana
   BattleMana:
-    Description: "Mana chưa được sử dụng sẽ được hiện ở đây.\nBạn cần mana để chơi\
-      \ các thẻ và để chi cho thẻ có phí sử dụng |X|.\n\nNhấn vào biểu tượng của 1\
-      \ mana nào đó để \"treo\" nó, để sử dụng nó trước các mana khác hoặc để chi\
-      \ cho thẻ có phí sử dụng |X|.\nNhấn vào mana đang được treo để trả nó về thanh\
-      \ mana."
+    Description: "Mana chưa được sử dụng sẽ được hiển thị ở đây.\nBạn cần mana để\
+      \ chơi các thẻ và để chi cho thẻ có phí sử dụng |X|.\n\nNhấn vào biểu tượng\
+      \ của 1 mana bất kỳ để chỉ định nó, các mana đã chỉ định sẽ được ưu tiên sử\
+      \ dụng hoặc thiết lập để tiêu hao cho lá có chi phí |X|.\nNhấn vào mana đang\
+      \ được chỉ định để trả nó về thanh mana."
     Name: Thanh Mana
   GameSeed:
     Name: Seed
     Description: "Mỗi lượt chạy sẽ có 1 Seed ngẫu nhiên. Hai lượt chạy có Seed giống\
-      \ nhau sẽ giống như nhau.\n\nNhấn để sao chép Seed vào bộ nhớ tạm."
+      \ nhau sẽ giống y hệt nhau.\n\nNhấn để sao chép Seed vào bộ nhớ tạm."
   EntityTitle:
-    Character: Đặc Trưng
+    Character: ' Độc Quyền Thẻ'
     Neutral: Trung Lập
     White: Trắng
-    Blue: Xanh Dương
+    Blue: Lam
     Black: Đen
     Red: Đỏ
-    Green: Xanh Lá
-    Colorless: Không Màu
+    Green: Lục
+    Colorless: Vô Sắc
     MultiColor: Đa Sắc
   DetailedHint:
     Name: Gợi Ý Chi Tiết
@@ -595,69 +678,130 @@ Tooltip:
   UsTitle: '{0}「{1}」'
 BattleHint:
   Intro: "Chào mừng đã đến với Buổi Triển lãm của Nguyệt Đô! Hãy cố hết sức để giành\
-    \ lại Cành ngọc của Bồng Lai!\nNếu bạn đã chơi qua các game thẻ bài khác rồi,\
+    \ lại Cành Ngọc của Bồng Lai!\nNếu bạn đã chơi qua các game thẻ bài khác rồi,\
     \ thì bạn có thể chọn |Gợi Ý Ngắn Gọn| để chỉ hiện các gợi ý về các cơ chế đặc\
-    \ trưng của game.\nCác gợi ý sau này cũng sẽ dựa trên lựa chọn này. Bạn có thể\
-    \ điều chỉnh cài đặt về gợi ý ở bảng cài đặt bất cứ lúc nào bạn muốn."
+    \ trưng của trò chơi.\nCác gợi ý sau này cũng sẽ dựa trên lựa chọn này. Bạn có\
+    \ thể điều chỉnh cài đặt về gợi ý ở bảng cài đặt bất cứ lúc nào bạn muốn."
   Mana: "Nhấn chuột phải vào 1 thẻ để xem chi tiết của nó. (Hoạt động ở hầu hết các\
-    \ nơi mà bạn xem được thẻ trong game.)\nMuốn chơi thẻ phải có mana. Chi phí của\
-    \ nó được hiển thị ở góc trên bên phải của thẻ.\nCó 7 loại mana: Mana màu <sprite=\"\
-    ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\"\
-    \ name=\"B\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"\
-    G\">, mana vô sắc <sprite=\"ManaSprite\" name=\"C\"> và <sprite=\"ManaSprite\"\
-    \ name=\"P\"> , nó có thể dùng để chi cho bất kì yêu cầu gì.\nChi phí chung như\
-    \ <sprite=\"ManaSprite\" name=\"2\"> có thể được trả bằng 2 mana bất kì."
+    \ nơi mà bạn xem được thẻ trong game.)\nViệc chơi một lá bài sẽ tiêu hao mana.\
+    \ Chi phí của một lá bài được hiển thị ở góc trên bên phải của lá đó.\nCó 7 loại\
+    \ mana: Mana Đơn Sắc <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\"\
+    \ name=\"U\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"\
+    R\"><sprite=\"ManaSprite\" name=\"G\">, Mana Vô Sắc <sprite=\"ManaSprite\" name=\"\
+    C\"> và cuối cùng là Mana Đa Sắc <sprite=\"ManaSprite\" name=\"P\"> có thể được\
+    \ dùng để chi trả cho bất kì màu mana nào.\nChi phí chung ví dụ như <sprite=\"\
+    ManaSprite\" name=\"2\"> có thể được chi trả bằng 2 mana bất kì."
   Detailed: Hiện Gợi Ý Chi Tiết
   Brief: Hiện Gợi Ý Ngắn Gọn
   DontShow: Không Hiện Gợi Ý
   Prev: Quay Lại
   Next: Tiếp Theo
-  BasicBattle: "Chơi thẻ để tiêu diệt kẻ địch!\nThẻ được chơi sẽ được đưa về cọc bài\
-    \ bỏ. Ở cuối lượt của người chơi, các thẻ còn lại trên tay cũng sẽ được đưa về\
-    \ đấy.\nCác thẻ mới sẽ được rút ra ở đầu lượt của người chơi"
-  ManaPanel: "Thanh mana hiện số mana bạn có.\nNhấn chuột trái vào 1 biểu tượng mana\
-    \ để \"treo\" nó. Mana được treo sẽ được dùng trước các mana còn lại.\nNhấn chuột\
-    \ phải vào 1 biểu tượng mana để treo hết tất cả mana có màu đó.\nMana sẽ được\
-    \ phục hồi ở đầu lượt của người chơi."
-  BlockShield: "Trước khi nhận sát thương, hãy chơi 1 thẻ Phòng Thủ để nhận |Giáp\
-    \ Chặn| và |s:Giáp Bảo Vệ|.\n|Giáp Chặn| và |s:Giáp Bảo Vệ| sẽ giảm hoặc chặn\
-    \ toàn bộ sát thương bạn nhận vào.\n|Giáp Chặn| sẽ tiêu biến ở đầu lượt của người\
-    \ chơi, còn |s:Giáp Bảo Vệ| thì không."
+  BasicBattle: "Chơi các lá bài trên tay để tiêu diệt kẻ địch!\nLá sau khi chơi sẽ\
+    \ được chuyển tới chồng bài bỏ. Khi người chơi kết thúc lượt của mình, tất cả\
+    \ các lá còn lại trên tay cũng sẽ được đưa vào trong đó.\nCác thẻ mới sẽ được\
+    \ bốc vào đầu lượt của người chơi."
+  ManaPanel: "Thanh mana hiển thị các mana bạn đang có.\nNhấn chuột trái vào 1 biểu\
+    \ tượng mana để chỉ định nó. Mana đã chỉ định sẽ được ưu tiên sử dụng.\nNhấn chuột\
+    \ phải vào 1 biểu tượng mana để chỉ định tất cả các mana có màu đó.\nMana sẽ được\
+    \ phục hồi vào đầu lượt của người chơi."
+  BlockShield: "Trước khi nhận sát thương, hãy chơi 1 lá Phòng Thủ để nhận |Khiên|\
+    \ và |s:Hộ Giáp|.\n|Khiên| và |s:Hộ Giáp| sẽ giảm lượng sát thương mà bạn phải\
+    \ chịu.\n|Khiên| sẽ biến mất vào đầu lượt tiếp theo của người chơi, còn |s:Hộ\
+    \ Giáp| thì không."
   Intention: "Ý định của kẻ địch sẽ được hiện ở trên đầu chúng.\nĐịch có thể có nhiều\
     \ ý định khác nhau như tấn công, phòng thủ, hỗ trợ đồng minh, gây buff hại, hoặc\
-    \ sử dụng Spell Card."
-  UltimateSkill: "Dùng Spell Card để thay đổi tình thế trận đấu!\nDùng Spell Card\
-    \ sẽ tiêu hết cả thanh năng lượng. Kẻ địch khi bị đánh bại sẽ rơi ra <sprite=\"\
-    Point\" name=\"Power\"> dùng để hồi lại sức mạnh cho Spell Card.\nMỗi lượt chỉ\
-    \ được xài Spell Card một lần."
+    \ sử dụng Bài Phép."
+  UltimateSkill: "Kích hoạt Bài Phép để lật ngược tình thế trận đấu!\nDùng Bài Phép\
+    \ sẽ tiêu hết một thanh năng lượng. Kẻ địch khi bị đánh bại sẽ rơi ra <sprite=\"\
+    Point\" name=\"Power\"> dùng để sạc lại Bài Phép.\nBài Phép chỉ có thể được kích\
+    \ hoạt một lần mỗi lượt."
 MessageDialog:
   EarlyAccess: "|Touhou: Lost Branch of Legend| hiện đang trong giai đoạn |d:Truy\
     \ Cập Sớm (Early Access)|.\nMọi thứ đều có thể sẽ thay đổi.\nHiện tại chúng tôi\
-    \ đang làm về |b:Cirno| và các thẻ xanh lá trung lập.\nSau đó chúng tôi sẽ bắt\
-    \ đầu với |g:Koishi| và chế độ cốt truyện.\n\nNếu bạn có gặp bất cứ lỗi gì trong\
-    \ khi đang chơi, bạn có thể liên lạc với chúng tôi trên cộng đồng Steam hoặc ở\
-    \ trên Discord (English)."
+    \ đang làm việc về nội dung cho |g:Koishi| và |y:Alice|.\nĐể biết thêm thông tin\
+    \ cập nhật, vui lòng xem phần thông báo trên Steam.\n\nNếu bạn có gặp bất cứ lỗi\
+    \ gì trong khi đang chơi, bạn có thể liên lạc với chúng tôi trên cộng đồng Steam\
+    \ hoặc ở trên Discord (English)."
   GameAbandonWarning: Bạn có chắc là bạn muốn từ bỏ tiến trình của lượt chạy này hay
     không?
   ReturnToMainMenu: Quay lại màn hình chính?
-  QuitGame: Thoát game?
+  QuitGame: Thoát khỏi trò chơi?
   UnsavedWarning: Mọi tiến trình chưa được lưu sẽ bị mất.
-  XCostEmptyUsageWarning: Dùng {0} mà không đặt trước mana?
-  XCostEmptyUsageTips: Bạn có thể treo mana ở bảng góc dưới bên trái màn hình có thẻ
-    có phí sử dụng X.
+  XCostEmptyUsageWarning: Chơi {0} mà không thiết lập mana cho nó?
+  XCostEmptyUsageTips: Bạn có thể thiết lập mana ở thanh góc dưới bên trái màn hình
+    cho thẻ có chi phí sử dụng X.
   DontShowHintWarning: Tắt hết gợi ý?
-  ResetHintWarning: Xác Nhận Phục Hồi Gợi Ý?
-  CloseBattleHint: Xác Nhận Đóng Gợi Ý?
+  ResetHintWarning: Thiết lại các Gợi Ý?
+  CloseBattleHint: Kết thúc các Gợi Ý?
   SkipDialog: Bỏ Qua?
-  ResetKeyBindingsWarning: Xác Nhận Đặt Lại Phím Tắt?
-  GameRunSaveDiscarded: "Do game đã được cập nhât\nnên tiến trình lượt chạy trước\
-    \ đã bị bỏ."
-  GameRunSaveDiscardedSubText: Hồ sơ của bạn sẽ không bị ảnh hưởng.
+  ResetKeyBindingsWarning: Đặt lại Phím Tắt về mặc định?
+  GameRunSaveDiscarded: "Do trò chơi đã được cập nhật.\nTiến trình của lượt chạy trước\
+    \ đã bị loại bỏ."
+  GameRunSaveDiscardedSubText: Hồ sơ của bạn sẽ không bị ảnh hưởng bởi điều này.
   InvalidProfileName: 'Tên Hồ Sơ Không Hợp Lệ'
-  AlreadyInGameRun: Đã Ở Trong Một Ván Chơi
+  AlreadyInGameRun: Đã Ở Trong Một Lượt Chạy
   CannotStartGameRunWithoutProfile: 'Không Thể Bắt Đầu Trò Chơi: Thiếu Hồ Sơ Người
     Chơi'
-  CannotRestoreEndedGameRun: Không Thể Khôi Phục Ván Chơi Đã Kết Thúc
+  CannotRestoreEndedGameRun: Không Thể Khôi Phục Lượt Chạy Đã Kết Thúc
   CorruptedSaveData: Dữ liệu lưu bị lỗi
-  CorruptedGameRunSaveData: Dữ liệu ván chơi bị lỗi
-  CannotReenterStation: Không thể truy cập màn chơi
+  CorruptedGameRunSaveData: Dữ liệu lượt chạy bị hư hỏng
+  CannotReenterStation: Không thể truy cập lại bước này
+Lifetime:
+  TotalBp: Tổng Số Điểm Xanh<sprite="Point" name="Point">
+  OldData: Dữ Liệu Phiên Bản Cũ <sprite="TextIcon" name="Info">
+  Game: Số Lượt Chạy
+  Win: Dị Biến Đã Giải Quyết
+  Perfect: Dị Biến Đã Hoàn Mỹ Giải Quyết
+  Puzzle: Nan Đề
+  OldDataHint: Trước phiên bản v1.3.15, chỉ có dữ liệu của tất cả nhân vật được ghi
+    lại, không có tách biệt.
+  Time: Thời Gian Chơi
+  NoData: Dữ Liệu Chưa Ghi Chép
+  NoDataHint: Trước phiên bản v1.3.15, loại dữ liệu này chưa được ghi chép.
+  Title: Dữ Liệu Toàn Thời Gian
+  HighestBp: Điểm Cao Nhất<sprite="Point" name="Point">
+Credits:
+  Yutopia: Chỉ đạo nghệ thuật / hiệu ứng
+  FK5: Lập trình / Chuyển động
+  Jiejiezi: Đồ họa nhân vật & Minh họa
+  NeetRudong: Đồ họa sự kiện
+  Sana: Minh họa nhân vật
+  Anima: Hoạt họa
+  DG: Thảo luận nguyên mẫu
+  Portuguese: Địa phương hóa tiếng Bồ Đào Nha
+  Turkish: Địa phương hóa tiếng Thổ Nhĩ Kỳ
+  Italian: Địa phương hóa tiếng Ý
+  NoiseClub: Âm thanh
+  English: Địa phương hóa tiếng Anh
+  Polish: Địa phương hóa tiếng Ba Lan
+  French: Địa phương hóa tiếng Pháp
+  Japanese: Địa phương hóa tiếng Nhật
+  TChinese: Địa phương hóa tiếng Trung Phồn thể
+  Vietnamese: Địa phương hóa tiếng Việt
+  Salyu: Lập trình
+  MainPartners: Đối tác
+  DD: Giao diện / Nghệ thuật
+  LuvChan: Thiết kế
+  MW: Hoạt họa
+  SignalE: Âm nhạc
+  Zackary: Âm thanh
+  Kyu: Minh họa nhân vật & cảnh vật
+  UnuseArt: Đồ họa chưa sử dụng
+  Russian: Địa phương hóa tiếng Nga
+  Spanish: Địa phương hóa tiếng Tây Ban Nha
+  Korean: Địa phương hóa tiếng Hàn
+  Alioth: Alioth Studio
+  Alice: Thiết kế / Lập Trình
+  Zaochuan: Minh họa cảnh vật
+  Liya: Hiệu ứng âm thanh
+  Wuqiqi: Đồ họa 2D
+  Aeolian: Hiệu ứng / Âm thanh
+  Illustrator: Minh họa thẻ
+  Thanks: Lời cảm ơn
+  Jiong: Hỗ trợ dịch vụ
+Ultimate:
+  ConsumePower: 'Tiêu Hao <sprite="Point" name="Power">: {0}'
+  MaxPower: 'Tích Trữ Tối Đa: {0}'
+  FreeToUse: Có thể sử dụng nhiều lần trong cùng một lượt
+  OncePerTurn: Chỉ sử có thể dụng một lần mỗi lượt
+  OncePerBattle: Chỉ có thể sử dụng một lần mỗi trận đấu

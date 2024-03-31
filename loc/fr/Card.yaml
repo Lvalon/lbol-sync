@@ -154,12 +154,14 @@ ReverseJiejie:
   Name: Limite Inversée
   Description: Chaque fois que {PlayerName} perd un bonus, gagnez {Value1} |Barrière{Value1:plural
     one='' other='s'}|.
+  FlavorText: À toute chose malheur est bon.
 Changzhizhen:
   Name: Frontière Permanente
   Description: "|Fin du tour| : Infligez {Value1} dégât{Value1:plural one='' other='s'}\
     \ à un ennemi aléatoire.\n|En main| : À chaque fois que {PlayerName} perd un bonus,\
     \ augmentez les dégâts de cette carte de {Value2} pendant ce combat."
   DetailText: Jouer {SelfName} n'a aucun effet autre que l'|exiler| de la main.
+  FlavorText: Sa force est égale à la dette de Reimu, avec les intérêts.
 ReimuLucky:
   Description: "Gagnez {Value1} |Amulette{Value1:plural one='' other='s'}|.\nGagnez\
     \ {Value2} <sprite=\"Point\" name=\"Gold\">."
@@ -240,6 +242,7 @@ EvilTuiZhi:
     Les % prochaines cartes d'attaque jouées\"} inflige{Value1:plural one='' other='nt'}\
     \ le double de dégâts."
   Name: Exterminer le Mal
+  FlavorText: L'un des passe-temps à Gensokyo.
 DoubleLianhuadie:
   Name: Papillon Lotus Dichromatique
   Description: Chaque fois que {PlayerName} gagne |Bouclier| ou |Barrière|, infligez
@@ -251,7 +254,7 @@ KuosanJiejie:
     \ {Block} |Bouclier{Block:plural one='' other='s'}|.\n|Pour chaque <sprite=\"\
     ManaSprite\" name=\"R\"> dépensé| : Infligez {Damage} dégât{Damage:plural one=''\
     \ other='s'} à chaque ennemi."
-  Name: Bordure en Expansion
+  Name: Expansion de Bordure
   FlavorText: J'ai besoin de beaucoup de mana coloré, et j'en ai besoin ce tour-ci
     !
 YakongDianxue:
@@ -401,6 +404,7 @@ FindCollection:
   Description: Choisissez une parmi {Value1} cartes aléatoires que {PlayerName} ne
     possède pas à ajouter à la main. Elle coûte |temporairement| {Mana} et a |Exil|
     et |Éthéré|.
+  FlavorText: Un incontournable pour les aventures souterraines.
 WhiteLaser:
   Name: Laser Éclair
   Description: "Infligez {Damage} dégât{Damage:plural one='' other='s'}.\nGagnez {Shield}\
@@ -460,6 +464,8 @@ SakuyaBlockU:
 SakuyaAttackU:
   Name: Coup de Poker
   Description: Infligez {Damage} dégât{Damage:plural one='' other='s'}.
+  FlavorText: C’est peut-être le montant d’argent misé sur ces cartes qui les rend
+    si dangereuses.
 QiqingYishi:
   UpgradedDescription: Ajoutez un |Arc-en-ciel| et un |Éclat| à la main.
   Name: Prière Solaire
@@ -641,6 +647,7 @@ ShinningPotion:
   Description: "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.\nAjoutez\
     \ une |Potion Instable| à la pioche.\n|Surcharge {Value2}| : Ajoutez-en {Value1}\
     \ à la place."
+  FlavorText: "\"Tu m'as dit d'aller sous la couette juste pour regarder ça ?\""
 Yinhe:
   Name: Voie Lactée
   Description: "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.\n|Lorsque\
@@ -716,8 +723,9 @@ ThrowBigStar:
     pop de Gensokyo..."'
 FireUpBagualu:
   Name: Allumage du Four
-  Description: "Gagnez {Value1} |Charge{Value1:plural one='' other='s'}|.\nGagne {Value2}\
-    \ |Puissance{Value2:plural one='' other='s'}|. Cet effet est affecté par la |Saturation|."
+  Description: "Gagnez {Value1} |Charge{Value1:plural one='' other='s'}|.\nGagnez\
+    \ {Value2} |Puissance{Value2:plural one='' other='s'}|. Cet effet est affecté\
+    \ par la |Saturation|."
 ShootMoon:
   Name: Tir sur la Lune
   Description: "Infligez {Damage} dégât{Damage:plural one='' other='s'} {AttackTimes}\
@@ -744,6 +752,8 @@ WizardStudy:
   Name: Convertisseur Magique
   Description: "Gagnez {Value1} |Puissance{Value1:plural one='' other='s'}| et |Esprit{Value1:plural\
     \ one='' other='s'}|.\n|Gel de mana| {Mana}."
+  FlavorText: Ne pensez pas que Patchouli est la seule à étudier la conversion des
+    gemmes.
 ExilePotion:
   Name: Utilisation des Déchets
   Description: Choisissez jusqu'à {Value1} carte{Value1:plural one='' other='s'} de
@@ -786,6 +796,7 @@ Lijian:
   Description: "Infligez {Damage} dégât{Damage:plural one='' other='s'}.\nPiochez\
     \ {Value1} carte{Value1:plural one='' other='s'}.\n|Lorsque piochée| : Cette carte\
     \ coûte {Mana} de moins pour ce combat."
+  FlavorText: La prochaine fois que vous verrez ces couteaux volants, vous mourrez.
 PrivateVision:
   Name: Image Rémanente
   Description: "Défaussez une carte.\nGagnez {Value1} |Esquive{Value1:plural one=''\
@@ -817,6 +828,8 @@ SakuyaTea:
   Description: "Piochez {Value1:plural one='% carte' other='% cartes'}.\n|Début| :\
     \ Gagnez {Value2} point{Value2:plural one='' other='s'} de vie. Cette carte coûte\
     \ {Mana} de moins à jouer ce combat."
+  FlavorText: Même si elle a un goût amer lors de la première infusion, elle est bonne
+    pour la santé.
 DefenseDraw:
   Name: Cycle Lunaire
   Description: "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.\nPiochez\
@@ -841,6 +854,8 @@ ExileMagic:
 SilverBullet:
   Name: Lames en Argent
   Description: Infligez {Damage} dégât{Damage:plural one='' other='s'} à chaque ennemi.
+  FlavorText: Peut dessiner de beaux motifs sur les vêtements de l'adversaire, et
+    pas que sur les vêtements.
 SilverJump:
   Name: Couteau de Damoclès
   Description: "Appliquez {Value1} |Vulnérable{Value1:plural one='' other='s'}|.\n\
@@ -850,6 +865,7 @@ SakuyaSleep:
   Name: Courte Pause
   Description: "Ajoutez un |Arc-en-ciel| à la main.\n{PlayerName} termine son tour."
   UpgradedDescription: Ajoutez un |Arc-en-ciel| à la main.
+  FlavorText: La meilleure façon d'utiliser l'arrêt du temps.
 Knife:
   Description: "Infligez {Damage} dégât{Damage:plural one='' other='s'}.\n|Quitte\
     \ la main sans être joué| : Infligez {DropDamage} dégâts à l'ennemi avec le moins\
@@ -974,7 +990,7 @@ SijiCard:
 QingeUpgrade:
   Name: Ruse de la Méchante Ermite
   Description: "Infligez {Damage} dégât{Damage:plural one='' other='s'}.\n|Extermination|\
-    \ : |Améliorez| de façon permanente une carte."
+    \ : |Améliorez| de façon permanente une carte aléatoire."
 ShuimuBlock:
   Description: "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.\nAugmente\
     \ de manière |permanente| le |Bouclier| de cette carte de {Value1}."
@@ -982,7 +998,7 @@ ShuimuBlock:
 KokoroDance:
   Description: Chaque fois qu'un ennemi subit un malus, infligez-lui {Value1} dégât{Value1:plural
     one='' other='s'}.
-  Name: Danse des Masques Vides
+  Name: Nô des Ténèbres
 ChengDefense:
   Description: "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.\nLorsque\
     \ {PlayerName} débute son prochain tour, gagnez {Block} |Bouclier{Block:plural\
@@ -1069,16 +1085,13 @@ XiaoemoBook:
   ExtraDescription1: "|Exilez| une carte de la main.\nPiochez {Value1:plural one='%\
     \ carte' other='% cartes'}.\n|d:Début : Ajoute un Occulte à la main.|"
 GrimoireStudy:
-  UpgradedDescription: "Perdez {Value1} point{Value1:plural one='' other='s'} de vie.\n\
-    Ajoutez un |Arc-en-ciel| à la main.\n|Pour chaque <sprite=\"ManaSprite\" name=\"\
-    1\"> dépensé| : Pendant un tour supplémentaire, lorsque {PlayerName} finit son\
-    \ tour, ajoutez un |Arc-en-ciel| à la main."
   FlavorText: '"Laissez-moi vérifier la faiblesse du monstre..."'
   Name: Étude de Grimoire
-  Description: "Perdez {Value1} point{Value1:plural one='' other='s'} de vie.\n|Pour\
-    \ chaque <sprite=\"ManaSprite\" name=\"1\"> dépensé| : Cet effet dure un tour\
-    \ supplémentaire.\nLorsque {PlayerName} finit son tour, ajoutez un |Arc-en-ciel|\
-    \ à la main."
+  Description: "Perdez {Value1} point{Value1:plural one='' other='s'} de vie.\nAjoutez\
+    \ {Value1} carte{Value1:plural one=' aléatoire' other='s aléatoires'} à la main.\
+    \ {Value1:plural one='Elle |coûte temporairement|' other='Elles |coûtent temporairement|'}\
+    \ {Mana} et {Value1:plural one='a' other='ont'} |Exil| et |Éthéré|."
+  DetailText: '{SelfName} ne peut pas être produite par cet effet.'
 TrueMoon:
   Name: Vraie Pleine Lune
   Description: "Gagnez {Shield} |Barrière{Shield:plural one='' other='s'}|.\nGagnez\
@@ -1115,6 +1128,7 @@ PrepareParty:
   Name: Préparation du Banquet
   Description: "Mettez jusqu'à une carte de votre main au-dessus de la pioche.\nGagnez\
     \ {Block} |Bouclier{Block:plural one='' other='s'}|."
+  FlavorText: Garanti sans plats industriels.
 MihuanJack:
   Name: Jack the Ludo Bile
   Description: Lorsque {PlayerName} débute son tour, gagnez {Value1} |Impulsions temporelles|.
@@ -1128,6 +1142,8 @@ SakuyaClock:
   Description: "Infligez {Damage} dégât{Damage:plural one='' other='s'}.\nLorsqu'un\
     \ ennemi est vaincu en utilisant {SelfName}, |Exilez|-la et {PlayerName} termine\
     \ son tour. Ensuite, jouez un tour supplémentaire."
+  FlavorText: Quelle application dois-je installer sur ma montre électronique pour
+    bénéficier de cette fonction ?
 DangerousMagician:
   Name: Illusionniste Dangereuse
   Description: "Chaque fois qu'un |Couteau de Lancer| est utilisé, {PlayerName} gagne\
@@ -1136,6 +1152,7 @@ DangerousMagician:
 ShengquanZaiwo:
   Name: Pari Sûr
   Description: Gagnez {Mana}.
+  FlavorText: "\"N'essayez pas de jouer au jeu du pouilleux avec elle !\""
 LightSpeed:
   Name: Liens d'Argent
   Description: "Infligez {Damage} dégât{Damage:plural one='' other='s'}.\nSi une carte\
@@ -1153,6 +1170,7 @@ SilverBlade:
   Name: Dimension d'Argent
   Description: Chaque fois qu'une carte d'attaque est utilisée, gagnez {Value1} |Barrière{Value1:plural
     one='' other='s'}|.
+  FlavorText: Miss Sakuya, s'il vous plaît, emmenez-moi dans la Dimension D'or.
 KnifeHell:
   Name: Élégance Argentée
   Description: "Ajoutez |{Value1} Couteau{Value1:plural one='' other='x'} de lancer|\
@@ -1258,6 +1276,8 @@ CoolBreeze:
   Description: "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.\nLorsqu'un\
     \ ennemi a |Froid|, |améliorez| {Value1} carte{Value1:plural one=' aléatoire'\
     \ other='s aléatoires'} en main."
+  FlavorText: Bien que Cirno la trouve cool et rafraîchissante, son adversaire n'est
+    probablement pas du même avis.
 KoishiBlockG:
   Name: Couronne de Fleurs Vives
   Description: Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.
@@ -1352,6 +1372,8 @@ YuyukoDebuff:
   Name: Rêve sans Vie
   Description: Appliquez {Value1} |Faible{Value1:plural one='' other='s'}| et |Vulnérable{Value1:plural
     one='' other='s'}|.
+  FlavorText: Les êtres humains à l’extérieur ont peut-être davantage peur du « rêve
+    de ne pas pouvoir maigrir ».
 ShannvAttack:
   Name: Miasme Suintant
   Description: "Infligez {Damage} dégât{Damage:plural one='' other='s'}.\nAppliquez\
@@ -1454,6 +1476,7 @@ MorphDog:
 XiaodingKill:
   Name: Rituel d'Exorcisme
   Description: Si la cible a {Value1} points de vie ou moins, elle est vaincue.
+  FlavorText: La carte que les Lapins Lunaires souhaitent le plus purifier.
 YukariAttack:
   Name: Frontière de la Vie et de la Mort
   Description: "Infligez {Damage} dégât{Damage:plural one='' other='s'} {Value1} fois.\n\
@@ -1463,8 +1486,8 @@ YukariAttack:
   FlavorText: "\"Il y a une mince frontière entre la vie et la mort. Vous m'y trouverez\""
 TannvCard:
   Name: Changement de Paradigme
-  Description: Mettez la carte du dessus de la pioche et celle du dessus de la défausse
-    dans la main. Ces cartes |coûtent temporairement| {Mana}.
+  Description: "Mettez la carte du dessus de la pioche et celle du dessus de la défausse\
+    \ dans la main. \nCes cartes |coûtent temporairement| {Mana}."
 MogongAttack:
   Name: Coalition Haniwa
   Description: "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.\nInfligez\
@@ -1483,6 +1506,7 @@ XingMoney:
   Name: Lance Glorieuse
   Description: "Infligez {Damage} dégât{Damage:plural one='' other='s'}.\n|Extermination|\
     \ : Gagnez {Value1} <sprite=\"Point\" name=\"Gold\">."
+  FlavorText: Une compétence que Reimu Hakurei ne peut pas esquiver.
 YukariBox:
   Description: "|Sonde| {Scry}.\nPiochez {Value1:plural one='% carte' other='% cartes'}.\n\
     Mélangez la pile de défausse dans la pioche."
@@ -1517,20 +1541,22 @@ HekaHellRain:
   Name: Pluie de l'Enfer
   Description: Lorsque {PlayerName} finit son tour, infligez {Value1} dégât{Value1:plural
     one='' other='s'} à chaque ennemi pour chaque carte jouée ce tour.
+  FlavorText: Vous pouvez utiliser "Geyser" combiné avec "Flamme" pour créer une réaction
+    de pluie qui cause 4 points de dégâts.
 ReisenAttack:
   Name: Rêve Lunatique
   Description: "|Pour chaque {Mana} dépensé| : Infligez {Damage} dégât{Damage:plural\
     \ one='' other='s'} à chaque ennemi."
+  FlavorText: Oh ! J'ai "Marché Arc-en-ciel Lunaire" et "Embrasser les Ténèbres" !
 FlanPlayAlone:
   Name: Jeu Solitaire
   Description: "Gagnez {Value1} |Puissance{Value1:plural one=' Temporaire' other='s\
     \ Temporaires'}|.\nDéfaussez toutes les cartes non-attaque de la main."
+  FlavorText: Vous n'avez pas internet les filles ?
 ShenziWake:
   Description: Choisissez une carte aléatoire parmi {Value1} avec un coût total de
     X+1 à ajouter à la main. Elle |coûte temporairement|{Mana} et a |Exil| et |Éthéré|.
   Name: Renaissance du Saint
-  FlavorText: A ressuscité plusieurs fois les mauvaises personnes avant de ressusciter
-    les bons saints.
 YuetuInvincible:
   Description: "Gagnez |Perfection| pendant {Value1} tour{Value1:plural one='' other='s'}.\n\
     Mélangez {Value2} |Plumage{Value2:plural one=' Perdu' other='s Perdus'}| à la\
@@ -1557,6 +1583,8 @@ DropToKnife:
   Name: Forteresse d'Argent
   Description: "Défaussez {Value1} carte{Value1:plural one='' other='s'}.\nAjoutez\
     \ autant de |Couteaux de lancer| à la main."
+  FlavorText: L'or est trop mou pour être utilisé dans la construction d'une forteresse,
+    même si l'argent est presque pareil.
 LunaClock:
   Name: Horloge Lunaire
   Description: Terminez le tour, et {PlayerName} joue un tour supplémentaire. Les
@@ -2166,6 +2194,7 @@ DizangLove:
   Name: Bodhi Instantané
   Description: "Chaque fois que vous jouez une carte commune, {PlayerName} obtient\
     \ {Value1} |Puissance{Value1:plural one=' Temporaire' other='s Temporaires'}|.\n"
+  FlavorText: Nous pouvons tous devenir des bouddhas sans aucune pratique ni difficulté.
 SakuraBlade:
   Name: Étincelle de Sakura
   Description: "Infligez {Damage} dégât{Damage:plural one='' other='s'} {Value1} fois.\n\
@@ -2227,7 +2256,8 @@ YinyangQueen:
   Description: "{FriendP}Gagnez {Value2:plural one='% |Bouclier|' other='% |Boucliers|'}\
     \ et {Value2:plural one='% |Barrière|' other='% |Barrières|'}."
   ExtraDescription2: '{FriendU}Dans cette bataille, les effets de base de toutes les
-    |Orbes Yin Yang| sont doublés. Obtenez immédiatement une |Orbe Yin-Yang Arc-en-ciel|.'
+    |Orbes Yin Yang| sont doublés. Obtenez {Value1} |Orbe{Value1:plural one='''' other=''s''}
+    Yin-Yang Arc-en-ciel|.'
   ExtraDescription1: "{FriendA}Ajoutez {Value1} |Orbe{Value1:plural one='' other='s'}\
     \ Yin-Yang Arc-en-ciel| aléatoire{Value1:plural one='' other='s'} à la main."
 ShuihuoCard:
@@ -2272,14 +2302,17 @@ SakuyaGoOut:
   Description: "Piochez {Value1} carte{Value1:plural one='' other='s'}.\nChoisissez\
     \ {Value1} carte{Value1:plural one='' other='s'} de votre main et défaussez-{Value1:plural\
     \ one='la' other='les'}.\nObtenez {Mana}."
+  FlavorText: Les vêtements font l’homme, et le costume fait la servante.
 SakuyaInvestigate:
   Name: Détective de l'Arrêt du Temps
   Description: "Appliquez {Value1} |Verrouillé{Value1:plural one='' other='s'}|.\n\
     Lorsqu'un tour supplémentaire débute, {SelfName} revient en main depuis l'|exil|."
 VampireHunter:
-  Name: Chasseur de Vampire
+  Name: Chasseuse de Vampire
   Description: "Infligez {Damage} dégât{Damage:plural one='' other='s'}.\nSi la cible\
     \ a l'effet |Vampire|, infligez {Value1} fois les dégâts."
+  FlavorText: Lorsque Sakuya a commencé à être employée au Manoir du Démon Écarlate,
+    cette carte a été renommée en « Chasseuse de Salaire ».
 SakuyaFuneral:
   Name: Enterrement Prématuré
   Description: "Perdez {Value1} point{Value1:plural one='' other='s'} de vie.\nChoisissez\
@@ -2378,10 +2411,10 @@ IceGun:
   FlavorText: La vraie technique de la "lance" de glace.
 CallFriends:
   Description: Choisissez une parmi {Value1} cartes |alliées| aléatoires. Ajoutez-la
-    à votre main et elle est invoquée.
+    à votre main dans l'état invoqué.
   Name: Appel des Amis
   UpgradedDescription: "Choisissez une parmi {Value1} cartes |alliées| aléatoires.\
-    \ Ajoutez-la à votre main et elle est invoquée.\nAjoutez une des trois |e:Fées\
+    \ Ajoutez-la à votre main dans l'état invoqué.\nAjoutez une des trois |e:Fées\
     \ de Lumière| en option supplémentaire."
   DetailText: Ces |e:cartes alternatives| ont un coût total de 4 ou moins.
 Blizzard:
@@ -2400,6 +2433,8 @@ IceLance:
   Name: Lance de Glace
   Description: "Infligez {Damage} dégât{Damage:plural one='' other='s'}.\nSi la cible\
     \ a |Froid|, infligez {Value1} fois les dégâts à la place."
+  FlavorText: La rumeur dit que Cirno commence toujours par sauter de haut en bas
+    lorsqu'elle utilise cette carte de sort.
 FreezeBullet:
   Name: Gel de Tir
   Description: "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.\nObtenez\
@@ -2424,6 +2459,7 @@ Tether:
   Description: "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.\nToutes\
     \ les cartes |alliées| dans la main gagnent {Value1} point{Value1:plural one=''\
     \ other='s'} |Soutien|."
+  FlavorText: Comptez sur vos amis lorsque vous êtes loin de chez vous.
 ZeroK:
   Name: Zéro Absolu
   Description: "Augmentez {Value1} fois les dégâts lors d'une superposition du |Froid|.\n\
@@ -2441,7 +2477,7 @@ ReimuHeavyAttack:
   FlavorText: '"Tu es déjà mort !"'
   Name: Poing de Hakurei
   Description: "Infligez {Damage} dégât{Damage:plural one='' other='s'}.\nLa |Puissance|\
-    \ augmente {Value1} fois les dégâts de {SelfName}."
+    \ modifie {Value1} fois les dégâts de {SelfName}."
 KnifeAim:
   Name: Monde qui Rétrécit
   Description: "Infligez {Damage} dégât{Damage:plural one='' other='s'}.\nDéfaussez\
@@ -2514,9 +2550,10 @@ FairyOnIce:
   Name: Fée sur Glace
 CirnoEcho:
   Description: Choisissez {Value1} carte{Value1:plural one='' other='s'} de la pile
-    de défausse et placez-{Value1:plural one='la' other='les'} dans votre main, en
-    {Value1:plural one='lui' other='leur'} conférant |Écho|.
+    de défausse et placez-{Value1:plural one='la' other='les'} dans votre main avec
+    |Écho| à {Value1:plural one='sa' other='leur'} prochaine utilisation.
   Name: Don de la Nature
+  FlavorText: 'Support technique : Minoriko Aki'
 HualiIce:
   Description: "Infligez {Damage} dégât{Damage:plural one='' other='s'} à tous les\
     \ ennemis, et appliquez leur le |Froid|.\nSi {Value1} carte{Value1:plural one='\
@@ -2546,6 +2583,7 @@ FreezeToIce:
   Description: Choisissez jusqu'à {Value1} carte{Value1:plural one='' other='s'} dans
     votre main et |exilez-{Value1:plural one='la' other='les'}|, en ajoutant une quantité
     égale de |Cristaux de glace| à votre main.
+  FlavorText: Son utilisation au sanctuaire Moriya est interdite.
 CirnoFestival:
   Name: Mêlée au Banquet
   Description: "Gagnez {Value1} |Esquive{Value1:plural one='' other='s'}|.\nJusqu'à\
@@ -2562,8 +2600,8 @@ FairyTeam:
   Name: Guerre des Fées
   Description: "Choisissez n'importe quelles cartes |alliées| dans votre main, |exilez|-les\
     \ en gagnant leur coût de base.\nInfligez {Damage} dégât{Damage:plural one=''\
-    \ other='s'} à un ennemi aléatoire.\nInflige un dégât supplémentaire pour chaque\
-    \ carte |alliée| sélectionnée."
+    \ other='s'} à un ennemi aléatoire.\nInflige autant de dégâts supplémentaires\
+    \ pour chaque carte |alliée| sélectionnée."
 ForeverCool:
   Name: Saison Toujours Cool
   Description: "Applique le |froid| à un ennemi aléatoire après avoir utilisé la |a:compétence\
@@ -2708,8 +2746,8 @@ MoonTipsHeal:
   Name: Astuces Santé
   Description: Gagnez {Value1} point{Value1:plural one='' other='s'} de vie.
 DayaojingFriend:
-  Description: "{FriendP}Infligez {Damage} dégât{Damage:plural one='' other='s'} d'attaque\
-    \ à un ennemi aléatoire."
+  Description: "{FriendP}Infligez {Damage} dégât{Damage:plural one='' other='s'} à\
+    \ un ennemi aléatoire."
   Name: "Daiyousei, Assistante d'Enquête"
   ExtraDescription1: "{FriendA}Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|."
   UpgradedExtraDescription1: "{FriendA}Gagnez {Block} |Bouclier{Block:plural one=''\
@@ -2718,22 +2756,23 @@ DayaojingFriend:
     \ d'Été| à la main."
   UpgradedExtraDescription2: "{FriendU}Ajoutez {Value1} |Fleur{Value1:plural one=''\
     \ other='s'} d'Été+| à la main."
+  FlavorText: Un détective a besoin d'un assistant ; même pour Cirno c'est une évidence.
 FruitShake:
   Name: Glace Pilée aux Fruits
   FlavorText: Saveur de fruits tropicaux, frais et délicieux !
   Description: "Infligez {Damage} dégât{Damage:plural one='' other='s'} à tous les\
     \ ennemis.\nSi une |alliée| a été invoquée ce tour-ci, {SelfName} coûte {Mana}."
 LilyFriend:
-  Description: "{FriendS}Infligez {Damage} dégât{Damage:plural one='' other='s'} d'attaque\
-    \ à un ennemi aléatoire {Value1} fois.\n{FriendP}Gagnez {TurnMana}."
+  Description: "{FriendS}Infligez {Damage} dégât{Damage:plural one='' other='s'} à\
+    \ un ennemi aléatoire {Value1} fois.\n{FriendP}Gagnez {TurnMana}."
   ExtraDescription2: "{FriendU}Gagnez {Heal} point{Heal:plural one='' other='s'} de\
     \ vie."
   Name: "Lily, Annonciatrice de Printemps"
   ExtraDescription1: "{FriendA}Gagnez {ActiveMana}."
 MaidFriend:
   Name: "Kasumi, la Bonne du Manoir"
-  Description: "{FriendP}Infligez {Damage} dégât{Damage:plural one='' other='s'} d'attaque\
-    \ à l'ennemi dont la vie est la moins élevée."
+  Description: "{FriendP}Infligez {Damage} dégât{Damage:plural one='' other='s'} à\
+    \ l'ennemi dont la vie est la moins élevée."
   ExtraDescription2: "{FriendU}Infligez ses dégâts. Toutes les {SelfName} infligent\
     \ {Value1} dégât{Value1:plural one=' supplémentaire' other='s supplémentaires'}."
   FlavorText: Kasumi est déjà la travailleuse la plus sérieuse parmi les servantes
@@ -2744,9 +2783,10 @@ LarvaFriend:
   Name: "Larva, Déesse de la Nuit d'Été"
   ExtraDescription1: '{FriendA}|Améliorez| toutes les cartes en main.'
   ExtraDescription2: "{FriendU}Appliquez {Value2} |Poison{Value2:plural one='' other='s'}|\
-    \ à tous les ennemis, et déclenchez les dégâts de |poison| une fois."
+    \ à chaque ennemi, et déclenchez les dégâts de |poison|."
   Description: "{FriendP}Appliquez {Value1} |Poison{Value1:plural one='' other='s'}|\
     \ à un ennemi aléatoire."
+  FlavorText: N'oubliez pas de vous laver les mains après lui avoir serré la main.
 InstantFreeze:
   Name: Refroidissement Rapide
   Description: "Appliquez |Froid| à tous les ennemis.\nTerminez le tour, et {PlayerName}\
@@ -2768,20 +2808,22 @@ LunaFriend:
     \ one='' other='s'}."
   ExtraDescription1: "{FriendA}Infligez {Damage} dégât{Damage:plural one='' other='s'}\
     \ d'attaque à un ennemi aléatoire {Value1} fois."
+  FlavorText: Enquêtez tranquillement et ne faites aucun bruit.
 StarFriend:
   Name: "Star, Pluie d'Étoiles Filantes"
-  Description: "{FriendP}Infligez {Damage} dégât{Damage:plural one='' other='s'} d'attaque\
-    \ à tous les ennemis."
+  Description: "{FriendP}Infligez {Damage} dégât{Damage:plural one='' other='s'} à\
+    \ tous les ennemis."
   ExtraDescription1: '{FriendA}Infligez ses dégâts {Value1} fois.'
-  ExtraDescription2: "{FriendU}Infligez ses dégâts {Value2} fois en appliquant à chaque\
-    \ fois {Light} |Verrouillé{Light:plural one='' other='s'}|."
+  ExtraDescription2: "{FriendU}Chaque fois que {SelfName} inflige des dégâts, appliquez\
+    \ {Light} |Verrouillé{Light:plural one='' other='s'}|. Infligez ses dégâts {Value2}\
+    \ fois."
 SunnyFriend:
   Name: "Sunny, Lumière Solaire Scintillante"
-  ExtraDescription2: "{FriendU}Infligez {Value1} dégât{Value1:plural one='' other='s'}.\n\
-    Gagnez {Value2} |Puissance{Value2:plural one='' other='s'}|."
-  Description: "{FriendP}Infligez {Damage} dégât{Damage:plural one='' other='s'} d'attaque\
-    \ à un ennemi aléatoire {Value1} fois."
-  ExtraDescription1: "{FriendA}Gagnez |camouflage optique| pendant {Light} tour{Light:plural\
+  ExtraDescription2: "{FriendU}Infligez ses dégâts. Gagnez {Value2} |Puissance{Value2:plural\
+    \ one='' other='s'}|."
+  Description: "{FriendP}Infligez {Damage} dégât{Damage:plural one='' other='s'} à\
+    \ un ennemi aléatoire \n{Value1} fois."
+  ExtraDescription1: "{FriendA}Gagnez |camouflage optique| pendant \n{Light} tour{Light:plural\
     \ one='' other='s'}."
 ClownpieceFriend:
   Name: "Clownpiece, Fée des Enfers"
@@ -2819,6 +2861,7 @@ LarvaDefense:
     \ one='' other='s'}| à tous les ennemis.\nSi vous avez |Larva, Déesse de la Nuit\
     \ d'Été| invoqué dans votre main, appliquez aussi {Value2} |Poison{Value2:plural\
     \ one='' other='s'}|."
+  FlavorText: Il faut du courage pour voler derrière Larva.
 FakeCard:
   Description: "|Komeiji Koishi| Dort encore chez elle. \nRestez à l'écoute des futures\
     \ mises à jour."
@@ -2853,14 +2896,13 @@ HuiyeTime:
     \ en main, |retenez|-{Value1:plural one='la' other='les'} pendant un tour.\n{PlayerName}\
     \ termine son tour et joue un tour supplémentaire. Seule{Value1:plural one=' %\
     \ carte peut être jouée' other='s % cartes peuvent être jouées'} lors de ce tour."
+  FlavorText: Se lever pour aller travailler est une éternité, fermer les yeux et
+    se coucher n'est qu'un instant.
 SanaeRestart:
   Name: Le Jour où la Mer s'est Séparée
-  Description: "Gagnez {Mana}.\nPlacez la main et la défausse dans la pioche, qui\
-    \ est mélangée.\nPiochez {Value1} carte{Value1:plural one='' other='s'}."
-  UpgradedDescription: "Gagnez {Mana}.\nPlacez la main et la défausse dans la pioche,\
-    \ qui est mélangée.\nPiochez {Value1} carte{Value1:plural one='' other='s'}.\n\
-    Choisissez jusqu'à {Value2} carte{Value2:plural one='' other='s'} dans la pioche\
-    \ et ajoutez-{Value2:plural one='la' other='les'} à votre main."
+  Description: "La défausse et les cartes choisies de votre main sont remélangées\
+    \ dans la pioche.\nPiochez {Value1} carte{Value1:plural one='' other='s'}.\nGagnez\
+    \ {Mana}."
 KoishiMove:
   Name: Action Inconsciente
   Description: "Choisissez un des effets, et entrez dans un |État mental| aléatoire\
@@ -2931,11 +2973,7 @@ MojingShanjie:
   Name: Frontière d'Exorcisme
   Description: Choisissez une parmi {Value1} cartes de défense aléatoires et ajoutez-la
     à votre main. Elle |coûte temporairement| {Mana}.
-XinzuoTest:
-  Name: Essai de Constellation
-  Description: "Ajoutez {Value1} |Astrologie{Value1:plural one='' other='s'}| à la\
-    \ main.\n|Instinct| : Appliquez {Value2} |Chute{Value2:plural one='' other='s'}\
-    \ d'Étoile| à tous les ennemis."
+  FlavorText: Il y a quelque chose de religieux dans le hasard.
 FlowerGone:
   Name: Souvenirs Flétris
   Description: "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.\n|Calme|\
@@ -2980,7 +3018,7 @@ PoisonTeaParty:
     \ de vie et {Value1} |Poison{Value1:plural one='' other='s'}|.\nAppliquez {Value2}\
     \ |Poison{Value2:plural one='' other='s'}|."
 KisumeAttack:
-  Name: Attrape-bouteille
+  Name: Tsurube-Otoshi
   Description: "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.\nInfligez\
     \ {Damage} dégât{Damage:plural one='' other='s'}.\nSi {SelfName} est la première\
     \ carte jouée ce tour, appliquez {Value1} |Verrouillé{Value1:plural one='' other='s'}|."
@@ -3181,22 +3219,24 @@ Kongxiangshang:
   Name: Gardien de la Personnalité Utopique
   Description: Lorsqu'une |défense de base| est jouée, entrez dans l'état |Calme|.
 PatchouliFriend:
-  Description: "{FriendP}Convertit {PassiveColor} point{PassiveColor:plural one=''\
-    \ other='s'} de mana aléatoire en |couleur|."
+  Description: "{FriendP}Convertit {PassiveColor} mana{PassiveColor:plural one=' aléatoire'\
+    \ other='s aléatoires'} en |Mana du Philosophe|."
   Name: Patchouli, Alchimiste
   ExtraDescription1: "{FriendA}Gagnez {Value1} |Puissance{Value1:plural one='' other='s'}|\
     \ et |Esprit{Value1:plural one='' other='s'}|, et gagnez {Power} <sprite=\"Point\"\
     \ name=\"Power\">."
   ExtraDescription2: "{FriendU}Ajoutez {Value2} |Potion{Value2:plural one=' instable'\
     \ other='s instables'}| à la main."
+  FlavorText: '"Agitez, agitez, mélangez, agitez."'
 MeilingFriend:
-  Name: Meiling, Négligente du Devoir
+  Name: Meiling, Gardienne Négligente
   Description: '{FriendS}Gagnez {Graze} |Esquive{Graze:plural one='''' other=''s''}|.
 
-    {FriendP}Une fois par tour lorsque {PlayerName} est attaqué : ajoute un |Couteau
-    de lancer| à la main.'
+    {FriendP}Ajoutez un |Couteau de lancer| à la main.
+
+    Se déclenche une fois supplémentaire par ennemi qui attaque {PlayerName}.'
   ExtraDescription2: "{FriendU}Gagnez {Value1} point{Value1:plural one='' other='s'}\
-    \ de vie et gagnez {Value2} |Puissance{Value2:plural one='' other='s'}|."
+    \ de vie et gagnez \n{Value2} |Puissance{Value2:plural one='' other='s'}|."
 Naodiantu:
   Name: Électroencéphalogramme
   Description: "|Choix| : Infligez {Damage} dégât{Damage:plural one='' other='s'}\
@@ -3226,15 +3266,18 @@ TianziRock:
   UpgradedDescription: "Chaque fois que {PlayerName} reçoit des dégâts d'attaque,\
     \ réduisez-les de {Value1}.\nCet effet ne se cumule pas.\n{PlayerName} ne peut\
     \ pas subir de |Verrouillé|."
+  FlavorText: Donnons à ces mammifères volants un petit choc céleste.
 ReimuHuashan:
   Name: Recevoir des Conseils
-  ExtraDescription1: "|d:Exilez une carte Pouvoir en main.\nGagnez {Value1} point{Value1:plural\
-    \ one='' other='s'} de vie maximum et {Value2} <sprite=\"Point\" name=\"Power\"\
-    >. |\n{SelfName} perd tous ses effets pour le reste du combat."
-  Description: "|Exilez| une carte |Pouvoir| en main.\nGagnez {Value1} point{Value1:plural\
-    \ one='' other='s'} de vie maximum et {Value2} <sprite=\"Point\" name=\"Power\"\
-    >.\n{SelfName} perd tous ses effets pour le reste du combat."
-  FlavorText: '"Ouais, bien sûr, peu importe."'
+  ExtraDescription1: "|Exilez| une carte en main. Gagnez {Value2} <sprite=\"Point\"\
+    \ name=\"Power\">.\n|d:Si la carte exilée de cette façon est une carte Pouvoir,\
+    \ gagnez {Value1} point{Value1:plural one='' other='s'} de vie maximum (une seule\
+    \ fois par combat).|"
+  Description: "|Exilez| une carte en main.\nGagnez {Value2} <sprite=\"Point\" name=\"\
+    Power\">.\nSi la carte |exilée| de cette façon est une carte |Pouvoir|, gagnez\
+    \ {Value1} point{Value1:plural one='' other='s'} de vie maximum (une seule fois\
+    \ par combat)."
+  FlavorText: '"Oui, bien sûr, peu importe."'
 MoonSea:
   Name: Mer de la Tranquillité
   Description: "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.\nAjoutez\
@@ -3243,17 +3286,15 @@ MoonSea:
     Ajoutez une |Pureté| ou un |Geyser| à la main."
   FlavorText: "Mer d'abondance.\nD’une manière générale, la Terre ne devrait pas être\
     \ visible dans le ciel à l’intérieur des limites de la capitale lunaire située\
-    \ sur la face cachée de la Lune.\n\nPar coïncidence, lorsque le graphisme de cette\
-    \ carte a été terminé, nous étions également en train de créer l'arrière de la\
-    \ lune dans notre nouveau jeu."
+    \ sur la face cachée de la Lune."
 FengjiAttack:
   Name: Vents Désintégrants
   Description: "Infligez {Damage} dégât{Damage:plural one='' other='s'} à chaque ennemi.\n\
     |Pour chaque <sprite=\"ManaSprite\" name=\"C\"> dépensé| : infligez {Value1} dégât{Value1:plural\
     \ one=' supplémentaire' other='s supplémentaires'}."
-  UpgradedDescription: "Infligez {Damage} dégât{Damage:plural one='' other='s'} à\
-    \ chaque ennemi.\n|Pour chaque <sprite=\"ManaSprite\" name=\"C\"> dépensé| : infligez\
-    \ {Value1} dégât{Value1:plural one=' supplémentaire' other='s supplémentaires'}."
+  UpgradedDescription: "Infligez {Damage} dégât{Damage:plural one='' other='s'} {Value2}\
+    \ fois à chaque ennemi.\n|Pour chaque <sprite=\"ManaSprite\" name=\"C\"> dépensé|\
+    \ : infligez {Value1} dégât{Value1:plural one=' supplémentaire' other='s supplémentaires'}."
   FlavorText: Son nom complet est "Ventilateur qui-purifie-instantanément-une-forêt-en-particules-élémentaires".
 YijiSkill:
   Name: Canaliser les Dieux
@@ -3315,7 +3356,7 @@ AyaWindGirl:
   DetailText: Avoir |Fille du Dieu du vent| ne laissera pas |Esquive| descendre en
     dessous du niveau de |Fille du Dieu du vent| à la fin du tour.
 JinziSuperExtraTurn:
-  Name: Double ESPer du Siècle
+  Name: Doppelgänger du Siècle
   Description: "Lorsque {PlayerName} finit son |Tour Naturel|, effectuez un tour supplémentaire.\n\
     |Boucliers| et |Esquives| ne sont pas perdus au début de ce tour supplémentaire,\
     \ et seule{Value1:plural one=' %' other='s %'} carte{Value1:plural one=' peut\
@@ -3347,3 +3388,45 @@ DollFactory:
 ZhenmiaowanAbility:
   Name: Magie du Maillet
   Description: Dans ce combat, toutes les cartes coûtent {Mana} de moins.
+DeployIce:
+  UpgradedDescription: '|Déployez| deux |Glaciers|.'
+  Description: '|Déployez| un |Glacier|.'
+  Name: Déploiement de Glacier
+DollRepair:
+  Name: Réparation de Poupée
+Qianqiang:
+  Name: Alice Margatroid
+DollFangzhen:
+  Name: Phalange de Poupées
+DollZuzhou:
+  Name: Poupée Suspendue
+HuiyeMarblePhantasm:
+  Name: Incarnation du Fantasme
+  DetailText: S'il n'y a pas suffisamment de cartes avec le coût choisi, des cartes
+    de coût inférieur seront proposées.
+  FlavorText: "\"Princesse... s'il vous plaît, n'utilisez pas vos capacités pour ce\
+    \ genre de choses...\""
+  Description: Choisissez une parmi {Value1} cartes aléatoires d'un coût total de
+    X+1 à ajouter à la main. Elle |coûte temporairement| {Mana} et a |Exil| et |Éthéré|.
+HuiyinRemove:
+  Name: Dévorer l'Histoire
+  Description: "Supprimez une carte de la bibliothèque.\nUne fois {SelfName} jouée,\
+    \ elle est retirée du combat et de la bibliothèque."
+  DetailText: "{SelfName} ne peut pas être générée aléatoirement pendant le combat\
+    \ et ne peut pas être copiée.\nLorsqu'une carte est retirée de la bibliothèque,\
+    \ elle n'est pas retirée du combat en cours."
+FlanFirepower:
+  NonbattleDescription: Chaque carte en main gagne |Éthéré|. Gagnez une |Puissance|
+    égale au nombre de cartes en main.
+  Name: Reste Plus Personne Après Ça ?
+  Description: "Chaque carte en main gagne |Éthéré|. Gagnez une |Puissance| égale\
+    \ au nombre de cartes en main.\nIl y a actuellement {Count} autre{Count:value\
+    \ one=' carte' other='s cartes'} en main."
+AutoHousework:
+  Name: Automatisation du Ménage
+DollSacrifice:
+  Name: Retourner au Néant
+Frog:
+  Name: Grenouille
+  Description: "Cette carte a été maudite.\nC'était à l'origine : {CardName}"
+  NonbattleDescription: Cette carte a été maudite.

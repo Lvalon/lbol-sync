@@ -1211,27 +1211,27 @@
     "SpellScale": 0.9,
     "SpellColor": [
       {
-        "r": 157,
-        "g": 99,
-        "b": 162,
+        "r": 220,
+        "g": 220,
+        "b": 220,
         "a": 255
       },
       {
-        "r": 195,
-        "g": 122,
-        "b": 200,
+        "r": 160,
+        "g": 160,
+        "b": 160,
         "a": 255
       },
       {
-        "r": 157,
-        "g": 99,
-        "b": 162,
-        "a": 150
+        "r": 30,
+        "g": 30,
+        "b": 30,
+        "a": 200
       },
       {
-        "r": 195,
-        "g": 122,
-        "b": 200,
+        "r": 255,
+        "g": 255,
+        "b": 255,
         "a": 255
       }
     ]
@@ -1517,13 +1517,13 @@
   },
   {
     "Name": "Clownpiece",
-    "Type": 0,
+    "Type": 1,
     "EffectName": null,
     "Offset": {
       "x": 0,
-      "y": 0
+      "y": -1.1
     },
-    "Flip": false,
+    "Flip": true,
     "Dielevel": 2,
     "Box": {
       "x": 0.8,
@@ -1958,9 +1958,9 @@
     "HasSpellPortrait": true,
     "SpellPosition": {
       "x": 400,
-      "y": 100
+      "y": -350
     },
-    "SpellScale": 0.95,
+    "SpellScale": 0.9,
     "SpellColor": [
       {
         "r": 101,
@@ -1989,7 +1989,7 @@
     ]
   },
   {
-    "Name": "Kanako",
+    "Name": "KanakoLimao",
     "Type": 0,
     "EffectName": null,
     "Offset": {
@@ -2057,7 +2057,7 @@
     "SpellColor": []
   },
   {
-    "Name": "Suwako",
+    "Name": "SuwakoLimao",
     "Type": 0,
     "EffectName": null,
     "Offset": {
@@ -2189,30 +2189,30 @@
       "x": 400,
       "y": 0
     },
-    "SpellScale": 0.9,
+    "SpellScale": 1.1,
     "SpellColor": [
       {
-        "r": 255,
-        "g": 66,
-        "b": 97,
+        "r": 120,
+        "g": 120,
+        "b": 120,
         "a": 255
       },
       {
         "r": 94,
         "g": 94,
         "b": 94,
-        "a": 255
+        "a": 225
       },
       {
-        "r": 255,
-        "g": 66,
-        "b": 97,
+        "r": 120,
+        "g": 120,
+        "b": 120,
         "a": 150
       },
       {
-        "r": 255,
-        "g": 66,
-        "b": 97,
+        "r": 120,
+        "g": 120,
+        "b": 120,
         "a": 255
       }
     ]
@@ -2813,13 +2813,13 @@
   },
   {
     "Name": "Bat",
-    "Type": 0,
+    "Type": 1,
     "EffectName": null,
     "Offset": {
       "x": 0,
-      "y": 0
+      "y": -0.6
     },
-    "Flip": false,
+    "Flip": true,
     "Dielevel": 0,
     "Box": {
       "x": 1.2,
@@ -3447,6 +3447,142 @@
     "Info": {
       "x": 0,
       "y": 0.8
+    },
+    "Select": {
+      "x": 1.6,
+      "y": 2
+    },
+    "ShootStartTime": [0.1],
+    "ShootPoint": [
+      {
+        "x": 0,
+        "y": 0.2
+      }
+    ],
+    "ShooterPoint": [
+      {
+        "x": 0,
+        "y": 0.2
+      }
+    ],
+    "Hit": {
+      "x": 0.3,
+      "y": 0
+    },
+    "HitRep": 0.1,
+    "GuardRep": 0.1,
+    "Chat": {
+      "x": 0.4,
+      "y": 0.8
+    },
+    "ChatPortraitXY": {
+      "x": -0.8,
+      "y": -0.58
+    },
+    "ChatPortraitWH": {
+      "x": 0.6,
+      "y": 0.5
+    },
+    "HasSpellPortrait": false,
+    "SpellPosition": {
+      "x": 0,
+      "y": 0
+    },
+    "SpellScale": 1,
+    "SpellColor": []
+  },
+  {
+    "Name": "ShenlingPurple",
+    "Type": 2,
+    "EffectName": "ShenlingPurple",
+    "Offset": {
+      "x": 0,
+      "y": -0.2
+    },
+    "Flip": true,
+    "Dielevel": 0,
+    "Box": {
+      "x": 0.8,
+      "y": 0.8
+    },
+    "Shield": 0.9,
+    "Block": 0.95,
+    "Hp": {
+      "x": 0,
+      "y": -0.9
+    },
+    "HpLength": 280,
+    "Info": {
+      "x": 0,
+      "y": 0.9
+    },
+    "Select": {
+      "x": 1.6,
+      "y": 2
+    },
+    "ShootStartTime": [0.1],
+    "ShootPoint": [
+      {
+        "x": 0,
+        "y": 0.2
+      }
+    ],
+    "ShooterPoint": [
+      {
+        "x": 0,
+        "y": 0.2
+      }
+    ],
+    "Hit": {
+      "x": 0.3,
+      "y": 0
+    },
+    "HitRep": 0.1,
+    "GuardRep": 0.1,
+    "Chat": {
+      "x": 0.4,
+      "y": 0.8
+    },
+    "ChatPortraitXY": {
+      "x": -0.8,
+      "y": -0.58
+    },
+    "ChatPortraitWH": {
+      "x": 0.6,
+      "y": 0.5
+    },
+    "HasSpellPortrait": false,
+    "SpellPosition": {
+      "x": 0,
+      "y": 0
+    },
+    "SpellScale": 1,
+    "SpellColor": []
+  },
+  {
+    "Name": "ShenlingWhite",
+    "Type": 2,
+    "EffectName": "ShenlingWhite",
+    "Offset": {
+      "x": 0,
+      "y": -0.2
+    },
+    "Flip": true,
+    "Dielevel": 0,
+    "Box": {
+      "x": 0.8,
+      "y": 0.8
+    },
+    "Shield": 0.9,
+    "Block": 0.95,
+    "Hp": {
+      "x": 0,
+      "y": -0.9
+    },
+    "HpLength": 280,
+    "Info": {
+      "x": 0,
+      "y": 0.9
     },
     "Select": {
       "x": 1.6,
@@ -4513,13 +4649,13 @@
   },
   {
     "Name": "Yaoshi",
-    "Type": 0,
+    "Type": 1,
     "EffectName": null,
     "Offset": {
       "x": 0,
-      "y": 0
+      "y": -0.6
     },
-    "Flip": false,
+    "Flip": true,
     "Dielevel": 1,
     "Box": {
       "x": 1.6,

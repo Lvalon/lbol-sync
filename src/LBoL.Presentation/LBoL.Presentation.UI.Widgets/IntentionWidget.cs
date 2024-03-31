@@ -34,6 +34,8 @@ public class IntentionWidget : MonoBehaviour
 	[SerializeField]
 	private TextMeshProUGUI text;
 
+	private RectTransform RectTransform => (RectTransform)transform;
+
 	public Intention Intention => _intention;
 
 	public void SetIntention(Intention intention, bool forceUpdate)
@@ -57,18 +59,11 @@ public class IntentionWidget : MonoBehaviour
 
 	public float GetWidth()
 	{
-		float num = 0f;
-		RectTransform rectTransform;
 		if (text.gameObject.activeSelf)
 		{
-			rectTransform = text.rectTransform;
-			num = rectTransform.sizeDelta.x - text.GetPreferredValues(rectTransform.sizeDelta.x, rectTransform.sizeDelta.y).x;
+			return RectTransform.sizeDelta.x + text.GetPreferredValues().x + text.rectTransform.anchoredPosition.x;
 		}
-		else
-		{
-			rectTransform = intentionImage.rectTransform;
-		}
-		return rectTransform.anchoredPosition.x + rectTransform.sizeDelta.x - num;
+		return RectTransform.sizeDelta.x;
 	}
 
 	private void Awake()
@@ -139,20 +134,7 @@ public class IntentionWidget : MonoBehaviour
 
 	public void UpdateProperties()
 	{
-		string specialIconName = _intention.GetType().Name;
-		if (!_intention.SpecialIconName.IsNullOrEmpty())
-		{
-			specialIconName = _intention.SpecialIconName;
-		}
-		Sprite sprite = ResourcesHelper.TryGetIntention(specialIconName);
-		if ((object)sprite != null)
-		{
-			intentionImage.sprite = sprite;
-		}
-		else
-		{
-			Debug.LogWarning("Lack of Intention Sprite: " + _intention.GetType().Name);
-		}
+		string suffix = null;
 		accuracyParticle.gameObject.SetActive(value: false);
 		Intention intention = _intention;
 		if (!(intention is AttackIntention attackIntention))
@@ -167,63 +149,88 @@ public class IntentionWidget : MonoBehaviour
 						{
 							if (damageText2 != null)
 							{
-								text.color = DamageColor;
-								text.gameObject.SetActive(value: true);
-								text.text = damageText2;
+								this.text.color = DamageColor;
+								this.text.gameObject.SetActive(value: true);
+								this.text.text = damageText2;
 							}
 							else
 							{
-								text.gameObject.SetActive(value: false);
+								this.text.gameObject.SetActive(value: false);
 							}
 						}
 						else
 						{
-							text.gameObject.SetActive(value: false);
+							this.text.gameObject.SetActive(value: false);
 						}
 					}
 					else
 					{
-						text.text = countDownIntention.Counter.ToString();
-						text.color = CountDownColor;
-						text.gameObject.SetActive(value: true);
+						this.text.text = countDownIntention.Counter.ToString();
+						this.text.color = CountDownColor;
+						this.text.gameObject.SetActive(value: true);
 					}
 				}
 				else
 				{
 					if (damageText != null)
 					{
-						text.color = DamageColor;
-						text.gameObject.SetActive(value: true);
-						text.text = damageText;
+						this.text.color = DamageColor;
+						this.text.gameObject.SetActive(value: true);
+						this.text.text = damageText;
 					}
 					else
 					{
-						text.gameObject.SetActive(value: false);
+						this.text.gameObject.SetActive(value: false);
 					}
 					if (spellCardIntention.IsAccuracy)
 					{
-						text.ForceMeshUpdate();
+						this.text.ForceMeshUpdate();
 						accuracyParticle.gameObject.SetActive(value: true);
 					}
 				}
 			}
 			else
 			{
-				text.text = explodeIntention.DamageText;
-				text.color = DamageColor;
-				text.gameObject.SetActive(value: true);
+				this.text.text = explodeIntention.DamageText;
+				this.text.color = DamageColor;
+				this.text.gameObject.SetActive(value: true);
 			}
 		}
 		else
 		{
-			text.text = attackIntention.DamageText;
-			text.color = DamageColor;
-			text.gameObject.SetActive(value: true);
+			this.text.text = attackIntention.DamageText;
+			this.text.color = DamageColor;
+			this.text.gameObject.SetActive(value: true);
 			if (attackIntention.IsAccuracy)
 			{
-				text.ForceMeshUpdate();
+				this.text.ForceMeshUpdate();
 				accuracyParticle.gameObject.SetActive(value: true);
 			}
+			int totalDamage = attackIntention.TotalDamage;
+			string text;
+			if (totalDamage < 10)
+			{
+				text = "1";
+			}
+			else
+			{
+				text = ((totalDamage >= 30) ? "3" : "2");
+			}
+			suffix = text;
+		}
+		string specialIconName = _intention.GetType().Name;
+		if (!_intention.SpecialIconName.IsNullOrEmpty())
+		{
+			specialIconName = _intention.SpecialIconName;
+		}
+		Sprite sprite = ResourcesHelper.TryGetIntention(specialIconName, suffix);
+		if ((object)sprite != null)
+		{
+			intentionImage.sprite = sprite;
+		}
+		else
+		{
+			Debug.LogWarning("Lack of Intention Sprite: " + _intention.GetType().Name);
 		}
 	}
 }

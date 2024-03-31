@@ -32,6 +32,18 @@ public sealed class AttackIntention : Intention
 		}
 	}
 
+	public int TotalDamage
+	{
+		get
+		{
+			if (!(Times > 1))
+			{
+				return CalculateDamage(Damage);
+			}
+			return CalculateDamage(Damage) * Times.Value;
+		}
+	}
+
 	protected override string GetBaseDescription()
 	{
 		if (!IsAccuracy)
