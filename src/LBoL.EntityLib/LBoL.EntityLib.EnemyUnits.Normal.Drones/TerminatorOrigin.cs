@@ -7,7 +7,6 @@ using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Randoms;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
-using LBoL.EntityLib.StatusEffects.Basic;
 using LBoL.EntityLib.StatusEffects.Enemy;
 
 namespace LBoL.EntityLib.EnemyUnits.Normal.Drones;
@@ -51,7 +50,7 @@ public abstract class TerminatorOrigin : Drone
 
 	public override void OnSpawn(EnemyUnit spawner)
 	{
-		React(new ApplyStatusEffectAction<Amulet>(this, 1));
+		React(new ApplyStatusEffectAction<Appliance>(this));
 		React(new ApplyStatusEffectAction<DroneBlock>(this, Defend));
 	}
 
