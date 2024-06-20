@@ -159,7 +159,7 @@ public class StatusEffectWidget : MonoBehaviour
 	private void TextRefresh()
 	{
 		upText.text = ((_statusEffect.HasCount && _statusEffect.ShowCount) ? _statusEffect.Count.ToString() : string.Empty);
-		if (_statusEffect.ForceNotShowNumber)
+		if (_statusEffect.ForceNotShowDownText)
 		{
 			downText.text = string.Empty;
 		}

@@ -209,7 +209,7 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		set
 		{
 			_currentIllustrator = value;
-			illustrator.text = GetSimpleillustrator(value);
+			illustrator.text = GetSimpleIllustrator(value);
 		}
 	}
 
@@ -310,7 +310,7 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 
 	public bool TooltipEnabled { get; set; } = true;
 
-	private string GetSimpleillustrator(string id)
+	private static string GetSimpleIllustrator(string id)
 	{
 		if (id.EndsWith("(Sketch)"))
 		{

@@ -925,11 +925,60 @@ public class BattleManaPanel : UiPanel
 		}
 	}
 
+	private static void FillHybridCost(ref int hybrid, List<ManaColor> hybridColors, ref ManaGroup available, in ManaGroup handRemainCost, out ManaGroup payment)
+	{
+		payment = ManaGroup.Empty;
+		List<ManaColor> list = new List<ManaColor>();
+		foreach (ManaColor hybridColor in hybridColors)
+		{
+			if (handRemainCost[hybridColor] == 0)
+			{
+				list.Add(hybridColor);
+			}
+		}
+		while (hybrid > 0)
+		{
+			ManaColor manaColor = list.MaxByOrDefault(available.GetValue);
+			int num = ((manaColor != ManaColor.Any) ? available[manaColor] : 0);
+			if (num == 0)
+			{
+				manaColor = hybridColors.MaxBy(available.GetValue);
+				num = available[manaColor];
+			}
+			if (num == 0)
+			{
+				break;
+			}
+			available[manaColor] = num - 1;
+			ManaColor color = manaColor;
+			int value = payment[color] + 1;
+			payment[color] = value;
+			hybrid--;
+		}
+		if (hybrid != 0)
+		{
+			int philosophy = available.Philosophy;
+			if (philosophy >= hybrid)
+			{
+				available.Philosophy -= hybrid;
+				payment.Philosophy += hybrid;
+				hybrid = 0;
+			}
+			else
+			{
+				available.Philosophy = 0;
+				payment.Philosophy += philosophy;
+				hybrid -= philosophy;
+			}
+		}
+	}
+
 	internal static bool CalculateAutoPayment(ManaGroup unpooledMana, ManaGroup pooledMana, ManaGroup handRemainCost, ManaGroup cost, [MaybeNull] IXCostFilter xCostFilter, out ManaGroup unpooledPayment, out ManaGroup pooledPayment)
 	{
 		unpooledPayment = ManaGroup.Empty;
 		pooledPayment = ManaGroup.Empty;
 		int any = cost.Any;
+		int hybrid = cost.Hybrid;
 		foreach (ManaColor item in ManaColors.WUBRGC)
 		{
 			int num = cost[item];
@@ -988,10 +1037,16 @@ public class BattleManaPanel : UiPanel
 			philosophy = reference2[color] - 1;
 			reference2[color] = philosophy;
 		}
+		if (hybrid > 0)
+		{
+			List<ManaColor> hybridColors = ManaGroup.HybridColors[cost.HybridColor];
+			FillHybridCost(ref hybrid, hybridColors, ref pooledMana, in handRemainCost, out var payment);
+			pooledPayment += payment;
+		}
 		if (any > 0)
 		{
-			FillAnyCost(ref any, ref pooledMana, in handRemainCost, out var payment);
-			pooledPayment += payment;
+			FillAnyCost(ref any, ref pooledMana, in handRemainCost, out var payment2);
+			pooledPayment += payment2;
 		}
 		foreach (ManaColor item3 in ManaColors.WUBRGC)
 		{
@@ -1005,10 +1060,16 @@ public class BattleManaPanel : UiPanel
 				unpooledPayment[item3] += num11;
 			}
 		}
+		if (hybrid > 0)
+		{
+			List<ManaColor> hybridColors2 = ManaGroup.HybridColors[cost.HybridColor];
+			FillHybridCost(ref hybrid, hybridColors2, ref unpooledMana, in handRemainCost, out var payment3);
+			unpooledPayment += payment3;
+		}
 		if (any > 0)
 		{
-			FillAnyCost(ref any, ref unpooledMana, in handRemainCost, out var payment2);
-			unpooledPayment += payment2;
+			FillAnyCost(ref any, ref unpooledMana, in handRemainCost, out var payment4);
+			unpooledPayment += payment4;
 		}
 		if (xCostFilter != null)
 		{

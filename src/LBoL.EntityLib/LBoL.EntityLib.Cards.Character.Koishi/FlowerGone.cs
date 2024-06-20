@@ -21,7 +21,7 @@ public sealed class FlowerGone : Card
 		{
 			return base.GetBaseDescription();
 		}
-		if (!Battle.Player.HasStatusEffect<MindPeace>())
+		if (!Battle.Player.HasStatusEffect<MoodPeace>())
 		{
 			return ExtraDescription1;
 		}
@@ -31,7 +31,7 @@ public sealed class FlowerGone : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return DefenseAction();
-		if (Battle.Player.HasStatusEffect<MindPeace>())
+		if (Battle.Player.HasStatusEffect<MoodPeace>())
 		{
 			yield return BuffAction<Spirit>(Value1);
 			yield return new ExileCardAction(this);

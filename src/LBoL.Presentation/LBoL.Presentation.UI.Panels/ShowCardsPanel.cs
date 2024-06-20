@@ -8,7 +8,7 @@ using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle.Interactions;
 using LBoL.Core.Cards;
-using LBoL.EntityLib.Exhibits.Common;
+using LBoL.Core.Exhibits;
 using LBoL.Presentation.UI.Dialogs;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;

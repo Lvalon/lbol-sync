@@ -33,17 +33,13 @@ public sealed class LarvaDefense : Card
 		{
 			yield return item;
 		}
-		foreach (BattleAction item2 in DebuffAction<Vulnerable>(Battle.AllAliveEnemies, 0, Value1, 0, 0, startAutoDecreasing: true, 0.1f))
-		{
-			yield return item2;
-		}
 		if (!PlayInTriggered)
 		{
 			yield break;
 		}
-		foreach (BattleAction item3 in DebuffAction<Poison>(Battle.AllAliveEnemies, Value2, 0, 0, 0, startAutoDecreasing: true, 0.1f))
+		foreach (BattleAction item2 in DebuffAction<Poison>(Battle.AllAliveEnemies, Value2, 0, 0, 0, startAutoDecreasing: true, 0.1f))
 		{
-			yield return item3;
+			yield return item2;
 		}
 	}
 }

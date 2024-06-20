@@ -6,7 +6,6 @@ using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
-using LBoL.EntityLib.Cards.Character.Reimu;
 
 namespace LBoL.EntityLib.UltimateSkills;
 
@@ -40,6 +39,5 @@ public sealed class ReimuUltW : UltimateSkill
 				yield return new ApplyStatusEffectAction<Weak>(unit, null, Value1);
 			}
 		}
-		yield return new AddCardsToHandAction(Library.CreateCard<YinyangCard>());
 	}
 }

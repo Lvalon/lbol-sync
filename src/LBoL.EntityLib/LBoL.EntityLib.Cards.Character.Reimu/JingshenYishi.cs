@@ -13,14 +13,14 @@ namespace LBoL.EntityLib.Cards.Character.Reimu;
 [UsedImplicitly]
 public sealed class JingshenYishi : Card
 {
-	private Card oneTargetHand;
+	private Card _oneTargetHand;
 
 	public override Interaction Precondition()
 	{
 		List<Card> list = Battle.HandZone.Where((Card hand) => hand != this).ToList();
 		if (list.Count == 1)
 		{
-			oneTargetHand = list[0];
+			_oneTargetHand = list[0];
 		}
 		if (list.Count <= 1)
 		{
@@ -40,10 +40,10 @@ public sealed class JingshenYishi : Card
 				yield return new ExileCardAction(card);
 			}
 		}
-		else if (oneTargetHand != null)
+		else if (_oneTargetHand != null)
 		{
-			yield return new ExileCardAction(oneTargetHand);
-			oneTargetHand = null;
+			yield return new ExileCardAction(_oneTargetHand);
+			_oneTargetHand = null;
 		}
 	}
 }

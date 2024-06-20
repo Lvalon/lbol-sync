@@ -72,7 +72,7 @@ Explain:
     \ name=\"U\"> trong |kho mana|, ngay cả khi bạn có thể chi <sprite=\"ManaSprite\"\
     \ name=\"B\"><sprite=\"ManaSprite\" name=\"P\"> để chơi nó.\n\nLưu ý:\n|Thẻ bài\
     \ Trắng|, một |Chứng Vật Hoàn Mỹ|, cho phép bạn tìm thẻ có |p:bất cứ màu nào|.\n\
-    Thẻ tốn 5 mana hoặc cao hơn và có phí mana chung |d:(<sprite=\"ManaSprite\" name=\"\
+    Thẻ tốn nhiều hơn 5 mana và có phí mana chung |d:(<sprite=\"ManaSprite\" name=\"\
     1\">, <sprite=\"ManaSprite\" name=\"2\">, etc.)| vẫn có thể được tìm thấy ngay\
     \ cả khi không đủ mana trong |kho mana| để chơi vì có nhiều cách để giảm chi phí\
     \ của các thẻ này."
@@ -234,6 +234,8 @@ Museum:
     khóa.
   Hidden: Bị Ẩn
   TextFilterHint: Nhập Để Tìm Kiếm
+  ManaFilterHint: Nếu chỉ muốn xem các lá thuộc một cặp màu, chọn cặp màu đó và <sprite="ManaSprite"
+    name="P">.
 Setting:
   Main: Chung
   ResetDefault: Mặc Định
@@ -261,14 +263,15 @@ Setting:
   DontShow: Tắt
   Illustrator: Họa Sĩ Minh Họa
   IllustratorDescription: Ẩn hoặc hiện tên của họa sĩ minh họa thẻ.
-  TooltipSize: Kích Thước Chú Thích
-  TooltipSizeDescription: Điều chỉnh kích cỡ tổng thể cửa sổ chú giải của thẻ, Chứng
-    Vật, v.v.
+  TooltipSize: Kích Cỡ Cửa Sổ Chú Thích
+  TooltipSizeDescription: "Điều chỉnh kích cỡ tổng thể cửa sổ chú giải của thẻ, Chứng\
+    \ Vật, ý định tấn công của kẻ địch v.v.\nMặc định là \"Nhỏ\", đề xuất nên đổi\
+    \ thành \"Lớn\" khi chơi ở độ phân giải thấp."
   KeywordDescription: "Khi đặt thành |Ngắn|, phần giải thích các từ khóa và cơ chế\
     \ phổ biến sẽ không còn được hiển thị.\n|r:Chỉ nên dùng cho người chơi có kinh\
     \ nghiệm.|\n|d:(Các từ khóa và cơ chế phổ biến bao gồm ||Hỏa lực||d:,| |Linh Lực||d:,|\
     \ |Khiên||d:,| |Hộ Giáp||d:,| |Né Tránh||d:,| |Chuẩn Xác||d:,| |Mana Đa Sắc||d:,|\
-    \ |Nâng Cấp| |d:và| |Năng Lực||d:.)|"
+    \ |Nâng Cấp| |d:,| |Năng Lực| |d:và| |Song Sắc Phí||d:.)|"
   Large: Lớn
   Small: Nhỏ
   Show: Hiện
@@ -504,10 +507,10 @@ ErrorChat:
 Debut:
   EirinChats:
   - Đừng có đứng chơi như thế, {0}
-  - Thuốc sẽ hết tác dụng nếu còn như thế~
+  - Nếu không nhanh lên là thuốc sẽ hết hiệu lực đấy~
   KaguyaChats:
   - Tớ sẽ ra ngoài xem tình hình ra sao
-  - Tôi giao căn nhà lại cho cô đấy, Eirin
+  - Việc trông nhà giao cho cậu đấy, Eirin
   - Nhớ về trước bình minh đấy~
 Shop:
   Skip: Bỏ qua
@@ -529,12 +532,12 @@ Shop:
   - Giá cả phải chăng! Bạn có chắc là không cần mua gì ư?
   Upgrade: Nâng Cấp Thẻ
   RemoveService: 'Xóa thẻ:'
-  ShopRemovePrice: '{0} vàng<sprite="Gold" name="gold">'
+  ShopRemovePrice: '{0} <sprite="Gold" name="gold">'
   CardService: Dịch Vụ Thẻ
   UpgradeTooltip: "Nâng cấp một thẻ trong thư viện.\nTốn {0} vàng."
   SoldOut: Hết Hàng
-  UpgradeService: 'Nâng Cấp:'
-  ShopUpgradePrice: '{0} vàng<sprite="Gold" name="gold">'
+  UpgradeService: 'Nâng cấp:'
+  ShopUpgradePrice: '{0} <sprite="Gold" name="gold">'
 Cards:
   UpgradeTips: Chọn một thẻ để Nâng Cấp
   RemoveTips: Chọn một thẻ để Xóa Bỏ
@@ -549,6 +552,7 @@ Cards:
   UpgradePrice: "Tốn: {0} <sprite=\"Gold\" name=\"gold\">\nVàng: {1} <sprite=\"Gold\"\
     \ name=\"gold\">"
   TransformDialog: Xác nhận biến đổi?
+  NotInPool: Không thuộc Nguồn Thẻ Thưởng
 ManaSelect:
   Title: Chọn 1 loại mana
 CardDetail:

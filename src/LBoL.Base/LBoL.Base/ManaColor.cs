@@ -12,5 +12,6 @@ public enum ManaColor
 	Red,
 	Green,
 	Colorless,
-	Philosophy
+	Philosophy,
+	Hybrid
 }

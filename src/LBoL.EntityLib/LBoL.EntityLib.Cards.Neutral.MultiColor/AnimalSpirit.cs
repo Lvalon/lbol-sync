@@ -1,58 +1,71 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
+using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
 
 namespace LBoL.EntityLib.Cards.Neutral.MultiColor;
 
+[UsedImplicitly]
 public sealed class AnimalSpirit : Card
 {
+	private enum AnimalType
+	{
+		Wolf,
+		Otter,
+		Eagle
+	}
+
+	private readonly List<AnimalType> _types = new List<AnimalType>
+	{
+		AnimalType.Wolf,
+		AnimalType.Otter,
+		AnimalType.Eagle
+	};
+
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		IEnumerable<Card> enumerable;
-		if (!IsUpgraded)
+		if (Value1 > 0)
 		{
-			IEnumerable<Card> handZone = Battle.HandZone;
-			enumerable = handZone;
+			yield return new DrawManyCardAction(Value1);
 		}
-		else
+		foreach (Card item in Battle.HandZone)
 		{
-			enumerable = Battle.DrawZone.SampleMany(3, Battle.GameRun.BattleRng).Concat(Battle.HandZone);
-		}
-		foreach (Card item in enumerable)
-		{
-			List<int> list = new List<int>();
-			if (item.CanBeDuplicated)
+			List<AnimalType> list = _types.ToList();
+			if (item.IsEcho || !item.CanBeDuplicated)
 			{
-				list.Add(0);
+				list.Remove(AnimalType.Wolf);
 			}
-			if (!item.IsReplenish)
+			if (item.IsReplenish)
 			{
-				list.Add(1);
+				list.Remove(AnimalType.Otter);
 			}
-			if (item.TurnCost.Amount > 0)
+			if (item.Cost == Mana)
 			{
-				list.Add(2);
+				list.Remove(AnimalType.Eagle);
 			}
 			if (list.Count > 0)
 			{
-				switch (list.Sample(Battle.GameRun.BattleRng))
+				switch (list.Sample(BattleRng))
 				{
-				case 0:
+				case AnimalType.Wolf:
 					item.IsEcho = true;
 					break;
-				case 1:
+				case AnimalType.Otter:
 					item.IsReplenish = true;
 					break;
-				case 2:
+				case AnimalType.Eagle:
 					item.SetTurnCost(Mana);
 					break;
+				default:
+					throw new ArgumentOutOfRangeException();
 				}
 			}
 		}
-		yield return null;
 	}
 }

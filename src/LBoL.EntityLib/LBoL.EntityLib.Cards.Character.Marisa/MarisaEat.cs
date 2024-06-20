@@ -11,23 +11,9 @@ namespace LBoL.EntityLib.Cards.Character.Marisa;
 [UsedImplicitly]
 public sealed class MarisaEat : Card
 {
-	private string ExtraDescription1 => LocalizeProperty("ExtraDescription1", decorated: true);
-
-	protected override string GetBaseDescription()
-	{
-		if (!DebutActive)
-		{
-			return ExtraDescription1;
-		}
-		return base.GetBaseDescription();
-	}
-
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return BuffAction<Concentration>(Value1);
-		if (PlayInTriggered)
-		{
-			yield return HealAction(Value2);
-		}
+		yield return HealAction(Value2);
 	}
 }

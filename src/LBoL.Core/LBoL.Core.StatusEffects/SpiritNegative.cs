@@ -32,11 +32,11 @@ public sealed class SpiritNegative : StatusEffect, IOpposing<Spirit>
 				ActionCause cause = args.Cause;
 				if (cause == ActionCause.Card || cause == ActionCause.OnlyCalculate || cause == ActionCause.Us)
 				{
-					if (args.Block != 0f)
+					if (args.HasBlock)
 					{
 						args.Block = Math.Max(args.Block - (float)Level, 0f);
 					}
-					if (args.Shield != 0f)
+					if (args.HasShield)
 					{
 						args.Shield = Math.Max(args.Shield - (float)Level, 0f);
 					}
@@ -48,11 +48,11 @@ public sealed class SpiritNegative : StatusEffect, IOpposing<Spirit>
 		{
 			if (args.Type != BlockShieldType.Direct && args.Cause == ActionCause.EnemyAction)
 			{
-				if (args.Block != 0f)
+				if (args.HasBlock)
 				{
 					args.Block = Math.Max(args.Block - (float)Level, 0f);
 				}
-				if (args.Shield != 0f)
+				if (args.HasShield)
 				{
 					args.Shield = Math.Max(args.Shield - (float)Level, 0f);
 				}

@@ -15,7 +15,7 @@ public sealed class YaoguaiNaodianbo : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return AttackAction(selector);
-		yield return BuffAction<Love>(Value1);
+		yield return BuffAction<MoodPassion>();
 		if (PlayInTriggered)
 		{
 			yield return new GainManaAction(Mana);

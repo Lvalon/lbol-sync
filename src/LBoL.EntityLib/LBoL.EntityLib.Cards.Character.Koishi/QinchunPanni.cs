@@ -24,7 +24,7 @@ public sealed class QinchunPanni : Card
 		{
 			return base.GetBaseDescription();
 		}
-		if (!Battle.Player.HasStatusEffect<MindPassion>())
+		if (!Battle.Player.HasStatusEffect<MoodPassion>())
 		{
 			return ExtraDescription2;
 		}
@@ -39,7 +39,7 @@ public sealed class QinchunPanni : Card
 
 	private void OnStatusEffectRemoved(StatusEffectEventArgs args)
 	{
-		if (args.Effect is MindPassion)
+		if (args.Effect is MoodPassion)
 		{
 			NotifyActivating();
 			NotifyChanged();
@@ -48,7 +48,7 @@ public sealed class QinchunPanni : Card
 
 	private void OnStatusEffectAdded(StatusEffectApplyEventArgs args)
 	{
-		if (args.Effect is MindPassion)
+		if (args.Effect is MoodPassion)
 		{
 			NotifyActivating();
 			NotifyChanged();
@@ -57,7 +57,7 @@ public sealed class QinchunPanni : Card
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		if (!Battle.Player.HasStatusEffect<MindPassion>())
+		if (!Battle.Player.HasStatusEffect<MoodPassion>())
 		{
 			EnemyUnit target = Battle.EnemyGroup.Alives.MinBy((EnemyUnit unit) => unit.Hp);
 			yield return AttackAction(target, Damage, GunName);

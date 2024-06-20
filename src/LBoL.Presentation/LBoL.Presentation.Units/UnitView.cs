@@ -19,6 +19,7 @@ using LBoL.Presentation.Effect;
 using LBoL.Presentation.UI;
 using LBoL.Presentation.UI.Panels;
 using LBoL.Presentation.UI.Widgets;
+using LBoL.Presentation.Units.SpecialUnits;
 using Spine;
 using Spine.Unity;
 using UnityEngine;
@@ -123,6 +124,9 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	[SerializeField]
 	private SkeletonAnimation spineSkeleton;
+
+	[SerializeField]
+	private List<SkeletonAnimation> prefabList;
 
 	[Header("Binding")]
 	[SerializeField]
@@ -239,6 +243,8 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private const float MoveTime = 0.1f;
 
+	private KokoroUnitController _kokoroUnitController;
+
 	public UnitView Target { get; set; }
 
 	public List<UnitView> Targets { get; set; } = new List<UnitView>();
@@ -328,6 +334,8 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	private bool Crashing { get; set; }
 
 	private Spine.AnimationState State { get; set; }
+
+	private List<Spine.AnimationState> AllStates { get; } = new List<Spine.AnimationState>();
 
 	private bool UsingSpine { get; set; }
 
@@ -626,20 +634,25 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	public IEnumerator EscapeViewer(int performType = 0)
 	{
 		_statusWidget.FadeOut();
-		if (performType == 1)
+		switch (performType)
 		{
+		case 1:
 			yield return DOTween.Sequence().Join(transform.DOScale(new Vector3(0.7f, 1.3f, 1f), 0.2f).SetEase(Ease.OutQuad)).Join(transform.DOLocalMoveY(0.5f, 0.2f).SetEase(Ease.OutQuad))
 				.SetUpdate(isIndependentUpdate: true)
 				.SetAutoKill(autoKillOnCompletion: true)
 				.WaitForCompletion();
-		}
-		else
-		{
+			break;
+		case 2:
+			SetAnimation("shoot2", 1f, stop: true);
+			yield return new WaitForSeconds(1f);
+			break;
+		default:
 			yield return DOTween.Sequence().Append(transform.DOScaleX(-1f, 0.2f)).Append(transform.DOLocalMoveX(0.5f, 0.3f))
 				.SetEase(Ease.InSine)
 				.SetUpdate(isIndependentUpdate: true)
 				.SetAutoKill(autoKillOnCompletion: true)
 				.WaitForCompletion();
+			break;
 		}
 		Escape();
 	}
@@ -1246,7 +1259,15 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		spineSkeleton.gameObject.SetActive(value: true);
 		spriteRenderer.gameObject.SetActive(value: false);
 		State = spineSkeleton.state;
-		State.Event += OnEvent;
+		AllStates.Add(State);
+		if (_kokoroUnitController != null)
+		{
+			AllStates.Add(_kokoroUnitController.TopMuskState);
+		}
+		foreach (Spine.AnimationState allState in AllStates)
+		{
+			allState.Event += OnEvent;
+		}
 		AllAnimationNames.Clear();
 		foreach (Spine.Animation animation in State.Data.SkeletonData.Animations)
 		{
@@ -1324,7 +1345,10 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			order = order.ToLower();
 			if (AllAnimationNames.Contains(order))
 			{
-				State.SetAnimation(0, order, loop: false).TimeScale = speed;
+				foreach (Spine.AnimationState allState in AllStates)
+				{
+					allState.SetAnimation(0, order, loop: false).TimeScale = speed;
+				}
 				if (!stop)
 				{
 					SpineIdle(add: true);
@@ -1334,7 +1358,10 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			string text = order.Where((char c) => !char.IsNumber(c)).Aggregate(null, (string current, char c) => current + c);
 			if (AllAnimationNames.Contains(text))
 			{
-				State.SetAnimation(0, text, loop: false).TimeScale = speed;
+				foreach (Spine.AnimationState allState2 in AllStates)
+				{
+					allState2.SetAnimation(0, text, loop: false).TimeScale = speed;
+				}
 				if (!stop)
 				{
 					SpineIdle(add: true);
@@ -1358,20 +1385,32 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		{
 			if (add)
 			{
-				State.AddAnimation(0, "sleep", loop: true, 0f);
+				foreach (Spine.AnimationState allState in AllStates)
+				{
+					allState.AddAnimation(0, "sleep", loop: true, 0f);
+				}
 			}
 			else
 			{
-				State.SetAnimation(0, "sleep", loop: true);
+				foreach (Spine.AnimationState allState2 in AllStates)
+				{
+					allState2.SetAnimation(0, "sleep", loop: true);
+				}
 			}
 		}
 		else if (add)
 		{
-			State.AddAnimation(0, "idle", loop: true, 0f);
+			foreach (Spine.AnimationState allState3 in AllStates)
+			{
+				allState3.AddAnimation(0, "idle", loop: true, 0f);
+			}
 		}
 		else
 		{
-			State.SetAnimation(0, "idle", loop: true);
+			foreach (Spine.AnimationState allState4 in AllStates)
+			{
+				allState4.SetAnimation(0, "idle", loop: true);
+			}
 		}
 		if (_hasBlink)
 		{
@@ -1381,9 +1420,13 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		{
 			StartPosing();
 		}
-		if (_hasFly)
+		if (!_hasFly)
 		{
-			State.SetAnimation(2, "fly", loop: true);
+			return;
+		}
+		foreach (Spine.AnimationState allState5 in AllStates)
+		{
+			allState5.SetAnimation(2, "fly", loop: true);
 		}
 	}
 
@@ -1401,7 +1444,10 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	private void Blink()
 	{
 		_blinkTimer = UnityEngine.Random.Range(2f, 5f);
-		State.SetAnimation(1, "blink", loop: false);
+		foreach (Spine.AnimationState allState in AllStates)
+		{
+			allState.SetAnimation(1, "blink", loop: false);
+		}
 	}
 
 	private void StartPosing()
@@ -1441,19 +1487,26 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 				{
 					timeScale = speeds[0];
 				}
-				State.SetAnimation(0, order + "start", loop: false).TimeScale = timeScale;
-				State.AddAnimation(0, order + "loop", loop: true, 0f);
+				{
+					foreach (Spine.AnimationState allState in AllStates)
+					{
+						allState.SetAnimation(0, order + "start", loop: false).TimeScale = timeScale;
+						allState.AddAnimation(0, order + "loop", loop: true, 0f);
+					}
+					return;
+				}
 			}
-			else if (AllAnimationNames.Contains(order))
+			if (AllAnimationNames.Contains(order))
 			{
-				TrackEntry trackEntry = State.SetAnimation(0, order, loop: false);
-				trackEntry.TimeScale = 1f;
-				StartSequence(trackEntry, keyTimes, speeds);
+				foreach (Spine.AnimationState allState2 in AllStates)
+				{
+					TrackEntry trackEntry = allState2.SetAnimation(0, order, loop: false);
+					trackEntry.TimeScale = 1f;
+					StartSequence(trackEntry, keyTimes, speeds);
+				}
+				return;
 			}
-			else
-			{
-				Debug.LogError(name + " has no animation: " + order);
-			}
+			Debug.LogError(name + " has no animation: " + order);
 		}
 		else
 		{
@@ -1493,7 +1546,10 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			order = order.ToLower();
 			if (AllAnimationNames.Contains(order + "end"))
 			{
-				State.SetAnimation(0, order + "end", loop: false).TimeScale = speed;
+				foreach (Spine.AnimationState allState in AllStates)
+				{
+					allState.SetAnimation(0, order + "end", loop: false).TimeScale = speed;
+				}
 			}
 			SpineIdle(add: true);
 		}
@@ -1894,10 +1950,33 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		_statusWidget.SetPlayerHpBarLength(maxHp);
 	}
 
-	private async UniTask LoadSpineAsync(string characterName)
+	private async UniTask LoadSpineAsync(string modelName)
 	{
-		SkeletonDataAsset skeletonDataAsset = await ResourcesHelper.LoadSpineUnitAsync(characterName);
-		spineSkeleton.skeletonDataAsset = skeletonDataAsset;
+		bool flag = false;
+		foreach (SkeletonAnimation prefab in prefabList)
+		{
+			if (!(prefab.name == modelName))
+			{
+				continue;
+			}
+			UnityEngine.Object.Destroy(spineSkeleton.gameObject);
+			spineSkeleton = UnityEngine.Object.Instantiate(prefab, rendererParent);
+			if (modelName == "Kokoro")
+			{
+				_kokoroUnitController = spineSkeleton.GetComponent<KokoroUnitController>();
+				if (_kokoroUnitController == null)
+				{
+					throw new InvalidOperationException("Kokoro UnitView has no effect controller.");
+				}
+			}
+			flag = true;
+			break;
+		}
+		if (!flag)
+		{
+			SkeletonDataAsset skeletonDataAsset = await ResourcesHelper.LoadSpineUnitAsync(modelName);
+			spineSkeleton.skeletonDataAsset = skeletonDataAsset;
+		}
 		UseSpine();
 		rendererParent.localPosition += new Vector3(_offset.x, _offset.y);
 		if (_flipModel)
@@ -2313,10 +2392,19 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		yield return new WaitForSeconds(0.1f);
 	}
 
+	public void SetEffect(SkirtColor skirtColor)
+	{
+		_kokoroUnitController.SwitchToColor(skirtColor);
+	}
+
 	public IEnumerator SwitchToFace(SkirtColor skirtColor)
 	{
-		State.SetAnimation(3, "switch", loop: false);
-		State.SetAnimation(4, "face" + skirtColor.ToString().ToLower(), loop: false);
+		SetEffect(skirtColor);
+		foreach (Spine.AnimationState item in AllStates.Concat(_kokoroUnitController.AllMuskStates))
+		{
+			item.SetAnimation(3, "switch", loop: false);
+			item.SetAnimation(4, "face" + skirtColor.ToString().ToLower(), loop: false);
+		}
 		yield return new WaitForSeconds(0.1f);
 	}
 

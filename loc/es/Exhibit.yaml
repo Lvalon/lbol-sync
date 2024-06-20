@@ -55,21 +55,22 @@ SakuyaW:
 CirnoU:
   Description: "Agrega {BaseMana} al maná base. Cartas exclusivas de |Cirno| se agregan\
     \ al grupo de cartas.\nAl comienzo del primer turno de {PlayerName} de cada combate,\
-    \ agrega {Value1} |Glaciar{Value1:plural one='' other='es'}| a la mano."
+    \ agrega {Value1} |Ala{Value1:plural one='' other='s'} de Hielo| a la mano."
   Name: Alas de Cristal de Hielo
   FlavorText: La manera en como vuela es desconocido.
 KoishiG:
   Name: Rosa Espinosa
   FlavorText: (Trabajo en progreso)
   Description: "Agrega {BaseMana} al maná base. Cartas exclusivas de |Koishi| se agregan\
-    \ al grupo de cartas.\nSiempre que {PlayerName} entre en el estado |Serenidad|,\
-    \ gana {Value1} de |Bloqueo|."
+    \ al grupo de cartas.\nAl comienzo del primer turno de {PlayerName}, gana {Value1}\
+    \ |Destello{Value1:plural one='' other='s'} de Inspiración| y agrega {Value2}\
+    \ |Inspiración{Value2:plural one='' other='s'}| a la pila de robo."
 KoishiB:
   Name: Amigo Imaginario
   FlavorText: (Trabajo en progreso)
   Description: "Agrega {BaseMana} al maná base. Cartas exclusivas de |Koishi| se agregan\
-    \ al grupo de cartas.\nCada vez que {PlayerName} entra en el estado |Pasión| por\
-    \ primera vez en cada combate, gana {Value1} de |Amor|."
+    \ al grupo de cartas.\nAl entrar en el estado |Pasión|, {PlayerName} gana {Value1}\
+    \ de |Bloqueo|."
 Shendeng:
   FlavorText: Lámpara mágica de Aladdín (oculta)
   Name: Lampara Oriental Larga
@@ -109,7 +110,7 @@ CirnoG:
   FlavorText: Prosperará incluso ante la adversidad.
   Description: "Agrega {BaseMana} al maná base. Cartas exclusivas de |Cirno| se agregan\
     \ al grupo de cartas.\nSiempre que una |Compañera| es convocada al ser jugada,\
-    \ agrega una {Value1} |Flores de Verano| a la mano."
+    \ agrega una {Value1} |Flor{Value1:plural one='' other='es'} de Verano| a la mano."
 He3:
   Description: Después de gastar {Value1} o más maná por jugar una carta, gana {Mana}.
   Name: Helio-3
@@ -134,14 +135,15 @@ Bingzhilin:
   Name: Escama de Hielo
   Description: "Agrega {BaseMana} al maná base.\nDespués de que se juega una carta\
     \ de habilidad, {Value1:plural one='% carta aleatoria' other='% cartas aleatorias'}\
-    \ en la mano |cuesta{Value1:plural one='' other='n'} temporalmente| {Mana} menos\
-    \ de mana."
+    \ en la mano |cuesta{Value1:plural one='' other='n'} temporalmente| {Mana} maná\
+    \ menos."
   FlavorText: No se derrite ni siquiera cuando lo dejas sobre el fuego.
 ShijieSuipian:
   Name: Fragmentos del Mundo
   Description: "Agrega {BaseMana} al maná base.\nCuando lo adquieres, elige hasta\
-    \ {Value1} cart{Value1:plural one='a' other='as'} de la biblioteca en una carta\
-    \ rara y en una carta poco común."
+    \ {Value1} cart{Value1:plural one='a' other='as'} de la biblioteca. Reemplázalas\
+    \ con esa misma cantidad de manera aleatoria por una carta rara y en una carta\
+    \ poco común."
   FlavorText: A través de estos fragmentos, es posible observar la partida de otros
     jugadores.
 TianwenWangyuanjing:
@@ -222,7 +224,8 @@ TaiguGouyu:
   Name: Magatama Antiguo
   FlavorText: "Cuantas más gemas tengas, mayor será tu salud máxima.\nUps, juego equivocado."
   Description: "Agrega {BaseMana} al maná base.\nDespués de gastar {Value1} o más\
-    \ maná para jugar una carta, gana {Mana} al comienzo del siguiente turno de {PlayerName}."
+    \ de maná por jugar una carta, gana {Mana} al comienzo del siguiente turno de\
+    \ {PlayerName}."
 KongbaiKapai:
   Name: Carta Blanca
   FlavorText: Una exhibición peligrosa que te hace preguntarte "qué tipo de existencia
@@ -314,7 +317,7 @@ SunhuaiHufu:
 JimuWanju:
   Name: Bloques de Juguete
   Description: Los combates normales otorgan una recompensa adicional de cartas.
-  FlavorText: Los juguetes que usan en sus tiempos libre los niños parecen tan familiares.
+  FlavorText: Los juguetes que usan en sus tiempos libres los niños parecen tan familiares.
 Zuoshan:
   Name: Abanico Izquierdo
   Description: Después de jugar la primera carta de cada combate, agrega una |copia|
@@ -341,12 +344,13 @@ ShanliangDengpao:
   FlavorText: ¡Eureka!
 ZhanshuDaoliqi:
   Name: Conductor Táctico
-  Description: Mientras estás en combate, las cartas Técnicas cuestan {Mana} menos.
+  Description: Mientras estás en combate, las cartas Técnicas cuestan {Mana} maná
+    menos.
   FlavorText: Solo tiene una cadena larga, que es perfecta para lanzar hechizos.
 Yashemao:
   Name: Gorra Plana
-  Description: Roba {Value1} {Value1:plural one='carta' other='cartas'} más durante
-    la fase de robar.
+  Description: Roba {Value1} carta{Value1:plural one='' other='s'} más durante la
+    fase de robo.
   FlavorText: Usa este sombrero y estarás escribiendo historias hilarantes.
 ShanshuoBishou:
   Name: Daga de Traslación
@@ -489,10 +493,10 @@ LoushuiShaozi:
   Name: Cucharón Agujereado
   FlavorText: No logró evitar que el barco se hundiera.
 WeifengHuban:
-  Name: El Poderoso Shaku
+  Name: El Grandioso Shaku
   Description: Los enemigos derrotados dejan entre {Value1} y {Value2} más <sprite="Point"
     name="Power">.
-  FlavorText: ¡Brillante! Incluso puedes escuchar los efectos de sonido.
+  FlavorText: ¡Brillante y reluciente! Incluso puedes escuchar los efectos de sonido.
 Fengrenji:
   Name: Máquina de Coser
   Description: Cada vez que se agrega una carta de defensa a la biblioteca, es |Mejorado|.
@@ -666,7 +670,7 @@ Guangjian:
   FlavorText: '"Un arma fabricada en la Capital Lunar que emite un zumbido cuando
     se balancea."'
   Description: Cuando {PlayerName} inflige daño por primera vez en cada combate, aplica
-    {Value1} |Marcado| al objetivo o objetivos.
+    {Value1} |Marcado| al objetivo u objetivos.
 LuoboMoxing:
   Name: Modelo de Robot
   Description: Al comienzo de cada combate contra un Elite o Jefe, gana {Value1} de

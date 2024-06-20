@@ -511,6 +511,16 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	{
 		GameMaster.IsLargeTooltips = isOn;
 		UiManager.GetPanel<TooltipsLayer>().Refresh();
+		IntentionWidget[] array = UnityEngine.Object.FindObjectsOfType<IntentionWidget>();
+		for (int i = 0; i < array.Length; i++)
+		{
+			array[i].IsLargeTextSize = isOn;
+		}
+		UnitInfoWidget[] array2 = UnityEngine.Object.FindObjectsOfType<UnitInfoWidget>();
+		for (int i = 0; i < array2.Length; i++)
+		{
+			array2[i].UpdateIntentions();
+		}
 	}
 
 	public void UI_IsAnimatingEnvironmentEnabled(bool isOn)

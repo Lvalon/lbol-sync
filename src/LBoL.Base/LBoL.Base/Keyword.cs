@@ -16,7 +16,9 @@ public enum Keyword : ulong
 	Misfortune = 8uL,
 	Unremovable = 0x10uL,
 	Tool = 0x20uL,
-	Copy = 0x40uL,
+	[Keyword(AutoAppend = false)]
+	Gadgets = 0x40uL,
+	Copy = 0x80uL,
 	[Keyword(IsVerbose = true)]
 	Accuracy = 0x100uL,
 	[Keyword(AutoAppend = false, IsVerbose = true)]
@@ -26,9 +28,11 @@ public enum Keyword : ulong
 	[Keyword(AutoAppend = false, IsVerbose = true)]
 	Philosophy = 0x800uL,
 	[Keyword(AutoAppend = false, IsVerbose = true)]
-	Upgrade = 0x1000uL,
+	HybridCost = 0x1000uL,
 	[Keyword(AutoAppend = false, IsVerbose = true)]
-	Power = 0x2000uL,
+	Upgrade = 0x2000uL,
+	[Keyword(AutoAppend = false, IsVerbose = true)]
+	Power = 0x4000uL,
 	Forbidden = 0x10000uL,
 	Exile = 0x20000uL,
 	Echo = 0x40000uL,
@@ -80,9 +84,11 @@ public enum Keyword : ulong
 	[Keyword(AutoAppend = false)]
 	Loyalty = 0x8000000000000uL,
 	[Keyword(AutoAppend = false)]
-	Deploy = 0x10000000000000uL,
+	Mood = 0x10000000000000uL,
 	[Keyword(AutoAppend = false)]
-	Magic = 0x20000000000000uL,
+	Deploy = 0x20000000000000uL,
 	[Keyword(AutoAppend = false)]
-	Leave = 0x40000000000000uL
+	Magic = 0x40000000000000uL,
+	[Keyword(AutoAppend = false)]
+	Leave = 0x80000000000000uL
 }

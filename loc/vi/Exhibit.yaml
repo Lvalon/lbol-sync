@@ -96,11 +96,11 @@ CirnoU:
   Name: Đôi Cánh Tinh Thể Băng.
   Description: "Thêm {BaseMana} vào kho mana. Các lá bài độc quyền của |Cirno| được\
     \ thêm vào nguồn thẻ.\nVào lượt đầu tiên của {PlayerName} trong mỗi trận đấu,\
-    \ thêm {Value1} lá |Tinh Thể Băng| lên tay."
+    \ thêm {Value1} lá |Cánh Băng| lên tay."
   FlavorText: Cách để nó bay vẫn hiện chưa được biết.
 CirnoG:
   Name: Cành Xanh đầy Sức Sống
-  FlavorText: Ngay cả khi đối mặt với khó khăn, nó sẽ vẫn phát triển mạnh mẽ.
+  FlavorText: Ngay cả trong nghịch cảnh, nó vẫn sẽ sinh trưởng mạnh mẽ.
   Description: "Thêm {BaseMana} vào kho mana. Các lá bài độc quyền của |Cirno| được\
     \ thêm vào nguồn thẻ.\nMỗi khi một lá |Đồng Đội| được triệu hồi bằng cách được\
     \ chơi, thêm {Value1} lá |Hoa Giữa Hạ| lên tay."
@@ -108,18 +108,19 @@ KoishiG:
   Name: Bông hoa Hồng Gai Góc
   FlavorText: (Có thể thay đổi)
   Description: "Thêm {BaseMana} vào kho mana. Các lá bài độc quyền của |Koishi| được\
-    \ thêm vào nguồn thẻ.\nMỗi khi tiến vào tâm trạng |Bình Thản|, nhận {Value1} |Khiên|."
+    \ thêm vào nguồn thẻ.\nKhi bắt đầu trận đấu, nhận {Value1} |Linh Cảm Chợt Lóe|\
+    \ và thêm {Value2} lá |Linh Cảm| vào trong Chồng Bài Bốc."
 KoishiB:
   Name: Người Bạn trong Tưởng Tượng
-  FlavorText: (Có thể thay đổi)
+  FlavorText: Không thể có quá nhiều bạn tốt.
   Description: "Thêm {BaseMana} vào kho mana. Các lá bài độc quyền của |Koishi| được\
-    \ thêm vào nguồn thẻ.\nKhi tiến vào tâm trạng |Say Mê| lần đầu tiên mỗi trận đấu,\
-    \ nhận {Value1} |Ái Tâm|."
+    \ thêm vào nguồn thẻ.\nKhi tiến vào |Nhiệt Tình|, {PlayerName} nhận {Value1} |Khiên|."
 PiaoliangPanzi:
   FlavorText: Sử dụng bằng cách ném nó đi và làm vỡ nó.
   Name: Đĩa Tuyệt Đẹp
   Description: "Thêm {BaseMana} vào kho mana.\nVào lượt đầu tiên của {PlayerName}\
-    \ trong mỗi trận đấu, |Nâng Cấp| 1 lá ngẫu nhiên trên tay cho đến hết trận đấu."
+    \ trong mỗi trận đấu, |Nâng Cấp| {Value1} lá ngẫu nhiên trên tay cho đến hết trận\
+    \ đấu."
 DatiangouMaifan:
   FlavorText: Cũng tàm tạm.
   Name: Cơm đại mạch của Đại Thiên Cẩu
@@ -171,15 +172,15 @@ PingzhuangLinghun:
   FlavorText: '"Tôi hy vọng bạn sẽ không gặp một cái kết thảm khốc."'
 Wanbaochui:
   Name: Vồ Thần Kỳ
-  Description: "Thêm {BaseMana} vào kho mana..\nCho mỗi {Mana} tiêu hao để chơi một\
+  Description: "Thêm {BaseMana} vào kho mana.\nCho mỗi {Mana} tiêu hao để chơi một\
     \ lá |Cơ Bản|, tăng các trị số của lá đó thêm 100%. (Tiêu hao <sprite=\"ManaSprite\"\
     \ name=\"P\"> không có hiệu lực với hiệu ứng)"
   FlavorText: Những thứ bình thường nhận được sức mạnh phi thường.
 Gongjuxiang:
   FlavorText: Rất hiệu quả trong việc sửa chữa trang thiết bị của thiên cẩu.
   Name: Hộp Dụng Cụ
-  Description: "Thêm {BaseMana} vào kho mana..\nSau mỗi {Value1} trận đấu, nhận 1\
-    \ lá |Công Cụ| làm phần thưởng thêm."
+  Description: "Thêm {BaseMana} vào kho mana.\nSau mỗi {Value1} trận đấu, nhận 1 lá\
+    \ |Công Cụ| làm phần thưởng thêm."
 Yuerang:
   Name: Đất từ Mặt Trăng
   Description: "Thêm {BaseMana} vào kho mana.\nKhi lấy được, thêm 1 lá |Cảnh Mặt Trăng|\
@@ -187,11 +188,11 @@ Yuerang:
   FlavorText: Một vùng đất yên tĩnh không có hơi thở của sự sống.
 YueGujiu:
   Name: Rượu Cổ của Mặt Trăng
-  Description: "Thêm {BaseMana} vào kho mana..\nMỗi khi 1 lá sở hữu thuộc tính |Trục\
+  Description: "Thêm {BaseMana} vào kho mana.\nMỗi khi 1 lá sở hữu thuộc tính |Trục\
     \ Xuất| được chơi, nếu nó có tiêu hao mana, nhận {Mana}."
   FlavorText: Rượu lâu đời từ quê nhà làm Eirin thổn thức.
 TaiguGouyu:
-  Description: "Thêm {BaseMana} vào kho mana..\nSau khi tiêu hao {Value1} mana hoặc\
+  Description: "Thêm {BaseMana} vào kho mana.\nSau khi tiêu hao {Value1} mana hoặc\
     \ hơn để chơi một lá, nhận {Mana} vào đầu lượt sau."
   FlavorText: "Càng nhặt nhiều Khúc Ngọc thì máu tối đa của bạn càng nhiều.\nXin lỗi,\
     \ nhầm trò chơi."
@@ -224,11 +225,11 @@ HouhuMen:
   FlavorText: Một cái cửa sau dẫn đến một vị trí ngẫu nhiên, rất tiện dụng để vứt
     bỏ rác rưởi.
   Name: Cửa Sau
-  Description: "Thêm {BaseMana} vào kho mana..\nKhi nhận được, xóa {Value1} lá bài\
+  Description: "Thêm {BaseMana} vào kho mana.\nKhi nhận được, xóa {Value1} lá bài\
     \ ra khỏi thư viện."
 FengshouGuolan:
   Name: Giỏ thu hoạch đầy ắp Trái cây.
-  Description: "Thêm {BaseMana} vào kho mana..\nKhi lấy được, {PlayerName} tăng {Value1}\
+  Description: "Thêm {BaseMana} vào kho mana.\nKhi lấy được, {PlayerName} tăng {Value1}\
     \ HP tối đa.\nMỗi khi thêm một lá bài vào thư viện, {PlayerName} tăng {Value2}\
     \ HP tối đa."
   FlavorText: Mùa thu đây rồi!
@@ -236,12 +237,12 @@ XianzheShi:
   Name: Hòn đá Triết Gia
   FlavorText: Mặc dù Hòn đá Triết Gia là sản phẩm tối thượng của thuật giả kim nhưng
     Patchouli vẫn cứ bắn chúng như đạn.
-  Description: "Thêm {BaseMana} vào kho mana..\nNhận thêm {Value1} <sprite=\"Point\"\
+  Description: "Thêm {BaseMana} vào kho mana.\nNhận thêm {Value1} <sprite=\"Point\"\
     \ name=\"Gold\"> mỗi khi bỏ qua bài thưởng sau trận."
 HuashanBaiyaosheng:
   Description: "Thêm {BaseMana} vào kho mana.\nVào lượt đầu tiên của {PlayerName}\
     \ trong mỗi trận đấu, nhận {Mana}.\nVào lượt thứ hai trong mỗi trận đấu, hồi {Value1}\
-    \ HP.\nVào lượt thứ ba trong mỗi trận đấu, nhận {Value2} |Hỏa Lực|."
+    \ HP.\nVào lượt thứ ba trong mỗi trận đấu, nhận {Value2} |Hỏa Lực Tạm Thời|."
   FlavorText: Thường xuất hiện với tư cách khách mời trong các trò RPG khác.
   Name: Hộp Gỗ Tì chứa Trăm loài Thuốc
 KongbaiKapai:
@@ -324,7 +325,7 @@ XiwangMianju:
     nhận {Value2} <sprite="Point" name="Power">.
 LoushuiShaozi:
   Name: Cái Muôi bị rò rỉ
-  FlavorText: Nó đã thất bại trong việc ngăn tàu khỏi bị chìm.
+  FlavorText: Nó đã thất bại trong việc ngăn con tàu khỏi bị chìm.
   Description: Mỗi khi {Value1} lá Kỹ Năng được chơi trong cùng một lượt, bốc {Value2}
     lá.
 Shoubiao:
@@ -336,7 +337,7 @@ Saiqianxiang:
   Description: "Khi nhận được, nhận {Value2} <sprite=\"Point\" name=\"Gold\">.\nMở\
     \ chức năng |Gây Quỹ| ở Phòng Khe Nứt để kiếm {Value1} <sprite=\"Point\" name=\"\
     Gold\">."
-  FlavorText: Bên trong là tất cả mọi đồ đạc của Reimu.
+  FlavorText: Bên trong là tất cả mọi thứ của Reimu.
 TangSan:
   Name: Đường tán
   Description: Vào lượt đầu tiên của {PlayerName} trong mỗi trận đấu, nhận {Value1}
@@ -355,7 +356,7 @@ TiangouShanzi:
   FlavorText: Nó làm cho người cầm cảm thấy nhẹ nhàng hơn và giảm tốc độ rơi từ trên
     không.
 HuangyouJiqiren:
-  FlavorText: "Con rô bốt rối bời về sự tồn tại của chính nó.\n\"What is my purpose?\""
+  FlavorText: "Con rô bốt bối rối về sự tồn tại của chính nó.\n\"What is my purpose?\""
   Description: Sau khi |Uống Trà| tại Phòng Khe Nứt, chọn 1 từ {Value1} lá bài để
     theo vào trong thư viện.
   Name: Rô bốt bơ
@@ -381,7 +382,7 @@ Duandai:
     phong ấn. Chuyện này thật vớ vẩn, tôi vẫn sống nhăn đây?"'
 ShoubiaoMazuiqiang:
   Name: Đồng hồ gây mê
-  Description: Khi trận đấu bắt đầu, yểm lên mỗi kẻ địch {Value1} |Suy Nhược| hoặc
+  Description: Khi trận đấu bắt đầu, yểm lên từng kẻ địch {Value1} |Suy Nhược| hoặc
     {Value1} |Dễ Tổn Hại|.
   FlavorText: '"Được giấu đi rất kỹ, kẻ thù thậm chí không thể phát hiện ra nó khi
     nó được sử dụng."'
@@ -420,7 +421,7 @@ MaorongWanju:
   Description: Mỗi lá |Đồng Đội| khởi đầu với thêm {Value1} |Trợ Sức|.
   FlavorText: '"Không ai có thể cưỡng lại việc chạm vào nó."'
 YizangnuoWuzhi:
-  Name: Vật thể Izanagi
+  Name: Khối Izanagi
   Description: "Vào đầu lượt của {PlayerName}, nhận 1 mana ngẫu nhiên.\nNhận thêm\
     \ một |Chứng Vật| làm phần thưởng sau mỗi trận đấu với kẻ địch Tinh Anh."
   FlavorText: Thứ nguyên liệu thô bí ẩn có thể được sử dụng để tạo ra nhiều loại thần
@@ -437,7 +438,7 @@ He3:
   FlavorText: Đặc sản địa phương của Mặt Trăng.
 Baota:
   Name: Bì Sa Môn Thiên Bảo Tháp
-  FlavorText: Nó lại bị mất thêm một lần nữa.
+  FlavorText: Nó lại bị thất lạc thêm một lần nữa.
   Description: "Vào đầu trận đấu, nhận {Counter} {Mana} và {Counter} |Hỏa Lực|.\n\
     |Chứng Vật| này có thể được cường hóa tại Phòng Khe Nứt, lên tới {Value1} lần."
 XijianSan:
@@ -472,7 +473,7 @@ Xunlongchi:
   FlavorText: Người chủ cũ của chúng quyết định thực hiện một chuyến thám hiểm thực
     sự và bỏ lại cặp báu vật đó.
 BaochuanMoxing:
-  Name: Mô hình Thuyền Kho Báu.
+  Name: Mô hình Thuyền Kho Báu
   FlavorText: Mô hình tỷ lệ 1:100 của Thuyền Tinh Liên, do Kaguya ủy thác và Keiki
     Haniyasushin chế tạo.
   Description: Mỗi khi {PlayerName} tiến một bước, nhận {Value1} <sprite="Point" name="Gold">.
@@ -480,12 +481,12 @@ GaodangShoubao:
   Name: Túi xách cao cấp.
   Description: Có thể nhận cả hai |Chứng Vật| từ Reisen.
   FlavorText: Một chiếc túi từ một nhãn hiệu nổi tiếng ở Thế Giới Bên Ngoài, nhiều
-    cô gái đã bỏ ra cả đống tiền để sở hữu nó.
+    cô gái đã bỏ ra cả đống tiền chỉ để sở hữu nó.
 WanglingTideng:
   Name: Đèn lồng đưa tiễn Linh Hồn
   Description: Trong mỗi trận đấu, lần đầu tiên {PlayerName} mất HP sẽ bị vô hiệu.
-  FlavorText: Giúp người nắm giữ biến thành một hồn ma và trải nghiệm trước thế giới
-    sau khi chết.
+  FlavorText: Giúp người nắm giữ biến thành một hồn ma và thử trải nghiệm trước thế
+    giới sau khi chết.
 SunhuaiHufu:
   Name: Lá Bùa đã hỏng
   Description: Vào đầu trận đấu, nhận {Value1} |Hỏa Lực| và {Value1} |Linh Lực| với
@@ -496,11 +497,11 @@ SunhuaiHufu:
 JimuWanju:
   Name: Khối đồ chơi
   Description: Nhận thêm một lá bài thưởng sau mỗi trận chiến với kẻ địch Thường.
-  FlavorText: Đồ chơi giúp nuôi dưỡng sở thích và mơ ước của trẻ, nhưng mà nó trông
+  FlavorText: Đồ chơi giúp nuôi dưỡng sở thích và ước mơ của trẻ, nhưng mà nó trông
     quen quen.
 Zijing:
   Name: Gương tím
-  FlavorText: Lá bài của bạn rất tuyệt, nhưng giây tiếp theo... nó sẽ trở thành hai.
+  FlavorText: Lá bài của bạn tuyệt đấy, nhưng giây tiếp theo... nó sẽ trở thành hai.
   Description: "Khi nhận được, chọn {Value1} lá trong thư viện và thêm {Value1:plural\
     \ one='một' other='mỗi lá một'} bản sao giống y hệt vào trong thư viện."
 DiyuChepiao:
@@ -556,7 +557,7 @@ HuonanMianju:
   Name: Mặt nạ Hỏa Nam.
   Description: Mỗi khi {PlayerName} chơi {Value1} lá Tấn Công trong cùng một lượt,
     nhận {Value2} |Khiên|.
-  FlavorText: Nếu bạn để ý kỹ, bạn có thể thấy cả lông mũi của nó.
+  FlavorText: Nếu để ý kỹ, bạn có thể thấy được cả lông mũi của nó.
 WeifengHuban:
   Name: Cây Hốt nghiêm khắc
   Description: Kẻ địch rơi ra thêm từ {Value1} đến {Value2} <sprite="Point" name="Power">
@@ -578,7 +579,7 @@ SongjingMuyu:
   Description: Vào đầu mỗi trận đấu với Trùm, {PlayerName} hồi một lượng HP bằng với
     số lá bài có trong thư viện.
   FlavorText: Dùng cái này tụng kinh vào kẻ địch để gây sát thương phép.
-  Name: Cá gỗ tụng kinh
+  Name: Mõ tụng kinh
 XiaorenWan:
   FlavorText: 'Bí danh: Tàu của Shinmyoumaru Sukuna.'
   Description: Mỗi khi bỏ qua nhận bài thưởng sau trận đấu, hồi {Value1} HP.
@@ -665,7 +666,7 @@ Cookie:
   FlavorText: '"Hôm nay là một ngày tốt lành."'
 LuoboMoxing:
   Name: Mô hình rô bốt
-  FlavorText: “Tôi nghĩ nàng vu nữ của thần xã nằm trên núi sẽ rất thích thứ này.”
+  FlavorText: '"Tôi nghĩ nàng vu nữ của thần xã nằm trên núi sẽ rất thích thứ này."'
   Description: Khi bắt đầu trận đấu với kẻ địch Tinh Anh hoặc Trùm, nhận {Value1}
     |Hỏa Lực|.
 Moping:
@@ -729,7 +730,7 @@ TiangouDunpai:
   Name: Khiên của Thiên Cẩu Sói Trắng
   Description: Trong mỗi lượt, khi {PlayerName} chơi lá Phòng Thủ đầu tiên, nhận {Value1}
     |Hỏa Lực Tạm Thời|.
-  FlavorText: Dường như đang kể câu Câu Chuyện Lá Phong.
+  FlavorText: Dường như đang kể về Câu Chuyện Lá Phong.
 ChuRenou:
   Name: Búp bê Hina
   Description: Vô hiệu hóa {InitialCounter} lần lá |Vận Rủi| bị thêm vào trong thư
@@ -754,8 +755,8 @@ Tuanzi:
 JingzhiChaju:
   Description: '|Uống Trà| tại Phòng Khe Nứt hồi thêm {Value1} HP.'
   Name: Bộ trà tinh tế
-  FlavorText: Được cung cấp bởi Hồng Ma Quán, nó mang đến không khí "cuộc sống tinh
-    tế".
+  FlavorText: Được cung cấp bởi Hồng Ma Quán, nó mang đến bầu không khí của "cuộc
+    sống tinh tế".
 BoliHufu:
   Name: Bùa chú Bác Lệ
   Description: Khi bắt đầu trận đấu, nhận {Value1} |Bùa Hộ Mệnh|.
@@ -867,8 +868,8 @@ TimeBook:
   Name: '"Lược sử thời gian"'
 FirstAidBook:
   Name: '"Hướng dẫn sơ cứu"'
-  FlavorText: Tan nhanh chóng khi được đặt lên vùng bị ảnh hưởng, các triệu chứng
-    sốt cao cũng sẽ thuyên giảm.
+  FlavorText: Tan nhanh chóng khi được đặt lên vùng bị nhiễm, giúp làm thuyên giảm
+    triệu chứng sốt.
   Description: "Xóa thuộc tính |Bất Tuân| của cá lá |Vận Rủi| và lá Trạng Thái, chúng\
     \ nhận được thuộc tính |Trục Xuất|.\nChi phí của chúng phụ thuộc vào độ hiếm từng\
     \ lá."

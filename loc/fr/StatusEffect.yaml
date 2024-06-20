@@ -215,7 +215,7 @@ FastAttack:
   Name: Vitesse Pure
   ExtraDescription: "Après avoir joué la première carte à chaque tour, {OwnerName}\
     \ inflige {Level} dégât{Level:plural one='' other='s'} d'|attaque| à {PlayerName}.\n\
-    Cela s'est déjà produit et sera actualisé la prochaine fois que {OwnerName} agira."
+    (Cela s'est déjà produit et sera actualisé la prochaine fois que {OwnerName} agira.)"
 DoremyLevel:
   Description: Plus on s'enfonce dans le rêve, plus les attaques de {OwnerName} sont
     fortes.
@@ -293,11 +293,11 @@ Fengyin:
     \ one=\"jusqu'à la fin du tour\" other=\"pendant % tours\"}."
   Name: Scellé
 MomentPowerSe:
-  Description: Chaque fois que {OwnerName} gagne de la |Puissance Temporaire| ou de
-    l'|Esprit Temporaire|, convertissez-en {Level} en |Puissance| ou |Esprit|, respectivement.
+  Description: Chaque fois que {OwnerName} gagne de la |Puissance temporaire| ou de
+    l'|Esprit temporaire|, convertissez-en {Level} en |Puissance| ou |Esprit|, respectivement.
   Name: Faille Dimensionnelle Instantanée
-  Brief: Chaque fois que {OwnerName} gagne de la |Puissance Temporaire| ou de l'|Esprit
-    Temporaire|, convertissez-en une partie en |Puissance| ou |Esprit|, respectivement.
+  Brief: Chaque fois que {OwnerName} gagne de la |Puissance temporaire| ou de l'|Esprit
+    temporaire|, convertissez-en une partie en |Puissance| ou |Esprit|, respectivement.
 Charging:
   Description: Lorsque {PlayerName} a {TriggerLevel} ou plus de |Charge|, {PlayerName}
     entre en |Saturation|.
@@ -401,7 +401,7 @@ MaoyuBlock:
     \ lorsqu'il est attaqué."
 Servant:
   Name: Invocation
-  Description: "Lorsque l'invocateur est vaincu, toutes les invocations sont également\
+  Description: "Lorsqu'il n'y a que des invocations restantes, celles-ci sont immédiatement\
     \ vaincues.\nNe déclenche pas d'effets de mort."
 DeathExplodeNotCount:
   Name: Balle de Vengeance
@@ -425,7 +425,7 @@ LoveGirlDamageReduce:
 PhoneBillSe:
   Name: Facture Téléphonique
   Description: "{OwnerName} collecte {Level} <sprite=\"Point\" name=\"Gold\"> pour\
-    \ chaque appel téléphonique.\nPerd {Count} <sprite=\"Point\" name=\"Gold\"> une\
+    \ chaque appel téléphonique.\nDonne {Count} <sprite=\"Point\" name=\"Gold\"> une\
     \ fois vaincu."
 AbsorbSpirit:
   Name: Orbe Bleue
@@ -523,6 +523,9 @@ QiannianShenqiSe:
   Name: Puzzle Pyramidal
   Description: "{PlayerName} ne peut piocher que {Limit} cartes à chaque tour.\n|d:({Count}\
     \ carte{Count:plural one=' restante' other='s restantes'}.)|"
+  ExtraDescription: "Après que {PlayerName} ait pioché {Limit} cartes à chaque tour,\
+    \ il perd {Level} point{Level:plural one='' other='s'} de vie pour chaque carte\
+    \ suivante piochée.\n|d:({Count} carte{Count:plural one=' restante' other='s restantes'}.)|"
 InfinityGemsSe:
   Name: Gant avec Pierres Précieuses Incrustées
   Description: Au début du tour de {OwnerName}, |Exile| aléatoirement la moitié des
@@ -541,10 +544,10 @@ FreeFlySe:
 YinyangXueyinSe:
   Name: Rune Yin-Yang
   Description: Après avoir joué une |Orbe Yin-Yang|, gagnez {Level} |Puissance{Level:plural
-    one=' Temporaire' other='s Temporaires'}| et |Esprit{Level:plural one=' Temporaire'
-    other='s Temporaires'}|.
-  Brief: Après avoir joué une |Orbe Yin-Yang|, gagnez de la |Puissance Temporaire|
-    et de l'|Esprit Temporaire|.
+    one=' temporaire' other='s temporaires'}| et |Esprit{Level:plural one=' temporaire'
+    other='s temporaires'}|.
+  Brief: Après avoir joué une |Orbe Yin-Yang|, gagnez de la |Puissance temporaire|
+    et de l'|Esprit temporaire|.
 HuanxiangBlockSe:
   Name: Bord de la Fantaisie
   Description: À chaque fois qu'une carte est |Exilée|, {PlayerName} gagne {Level}
@@ -597,7 +600,7 @@ MihuanJackSe:
     Temporelle|' other='|Impulsions Temporelles|'} .
   Brief: Au début du tour de {PlayerName}, gagnez de l'|Impulsion Temporelle|.
 LoseSpiritSe:
-  Name: Plumage Perdu
+  Name: Hagoromo Perdu
   Description: Au début du tour de {PlayerName}, perdez {Level} |Esprit{Level:plural
     one='' other='s'}|.
   Brief: Au début du tour de {PlayerName}, perdez de l'|Esprit|.
@@ -696,11 +699,6 @@ TodayYesterdaySe:
   Brief: Chaque fois que {OwnerName} esquive une attaque, il gagne de la |Puissance|.
   Description: Chaque fois que {OwnerName} esquive une attaque, il gagne {Level} |Puissance{Level:plural
     one='' other='s'}|.
-SkyWaterSe:
-  Name: Miracle de l'Eau Céleste
-  Description: Pendant la phase de pioche, piochez {Level} carte{Level:plural one='
-    supplémentaire' other='s supplémentaires'}.
-  Brief: Pendant la phase de pioche, piochez des cartes supplémentaires.
 Poison:
   Brief: Au début du tour de {OwnerName}, il perd de la vie, puis l'effet du |Poison|
     est diminué.
@@ -796,8 +794,8 @@ MoonWorldSe:
 ReimuFestivalSe:
   Name: Danse du Sakura Divin
   Description: "{PlayerName} gagne {Level} point{Level:plural one='' other='s'} de\
-    \ |Puissance Temporaire| au début de son tour."
-  Brief: '{PlayerName} gagne des points de |Puissance Temporaire| au début de son
+    \ |Puissance temporaire| au début de son tour."
+  Brief: '{PlayerName} gagne des points de |Puissance temporaire| au début de son
     tour.'
 WhiteWorldSe:
   Description: "Lorsque {PlayerName} débute son tour, appliquez |Froid| {Level} fois\
@@ -807,8 +805,8 @@ WhiteWorldSe:
     \ tous les ennemis."
 MeilingAbilitySe:
   Name: Véritable Poing Ardent Arc-en-ciel
-  Description: '{PlayerName} gagne le double de |Puissance| et |Puissance Temporaire|.'
-  Brief: '{PlayerName} gagne le double de |Puissance| et |Puissance Temporaire|.'
+  Description: '{PlayerName} gagne le double de |Puissance| et |Puissance temporaire|.'
+  Brief: '{PlayerName} gagne le double de |Puissance| et |Puissance temporaire|.'
 ExtraDraw:
   Name: Sagesse Féerique
   Description: Au début du prochain tour que {OwnerName} effectue, piochez {Level}
@@ -825,9 +823,9 @@ PotionBaseDamageSe:
   Description: Les dégâts de base de |Potion instable| sont augmentés de {Level}.
 ReimuShrineSe:
   Name: Grande Foire du Temple
-  Description: "{PlayerName} gagne {Level} |Esprit{Level:plural one=' Temporaire'\
-    \ other='s Temporaires'}| au début du tour."
-  Brief: "{PlayerName} gagne de l'|Esprit Temporaire| au début du tour."
+  Description: "{PlayerName} gagne {Level} |Esprit{Level:plural one=' temporaire'\
+    \ other='s temporaires'}| au début du tour."
+  Brief: "{PlayerName} gagne de l'|Esprit temporaire| au début du tour."
 ReimuFreeAttackSe:
   Description: Le coût {Level:plural one='de la prochaine carte' other='des % prochaines
     cartes'} d'attaque est de {Mana}.
@@ -835,10 +833,10 @@ ReimuFreeAttackSe:
   Brief: Le coût des prochaines cartes d'attaque de ce tour est de {Mana}.
 DizangLoveSe:
   Description: Après avoir joué une carte commune, {OwnerName} obtient {Level} |Puissance{Level:plural
-    one=' Temporaire' other='s Temporaires'}|.
+    one=' temporaire' other='s temporaires'}|.
   Name: Bodhi Instantané
   Brief: Après avoir joué une carte commune, {OwnerName} obtient de la |Puissance
-    Temporaire|.
+    temporaire|.
 BlackPoisonSe:
   Name: Danse Sombre
   Description: "{PlayerName} applique {Level} |Poison{Level:plural one='' other='s'}|\
@@ -914,10 +912,8 @@ Immune:
   Brief: '{OwnerName} est immunisé contre tous les dégâts.'
 YouxiangMoonSe:
   Name: Fleurs et Oiseaux
-  Description: 'Lorsque {PlayerName} débute son tour, ajoutez {Level} |Fleur{Level:plural
-    one='''' other=''s''} d''Été| à votre main.'
-  Brief: 'Lorsque {PlayerName} débute son tour, ajoutez des |Fleurs d''Été| à votre
-    main.'
+  Description: 'Lorsque {PlayerName} débute son tour, ajoutez {Level} {Mana}.'
+  Brief: 'Lorsque {PlayerName} débute son tour, ajoutez {Level} {Mana}.'
 InvincibleEternal:
   Brief: '{OwnerName} ne peut pas subir plus de 1 dégât.'
   Name: Perfection
@@ -955,12 +951,6 @@ BailianFireSe:
     |Exil|, |Éthéré|.
   Brief: Lorsque {PlayerName} débute son tour, ajoutez des cartes de compétence aléatoires
     à la main, qui |coûtent temporairement| {Mana}, avec |Exil|, |Éthéré|.
-IceVulnerable:
-  Name: Surgelé
-  Description: "Tous les dégâts de |froid| subis par {OwnerName} sont doublés.\n|Surgelé|\
-    \ est supprimé à la fin du tour de {OwnerName}."
-  Brief: "Tous les dégâts de |froid| subis par {OwnerName} sont doublés.\n|Surgelé|\
-    \ est supprimé à la fin du tour de {OwnerName}."
 ForeverCoolSe:
   Name: Saison Toujours Cool
   Brief: "Après avoir utilisé une |a:compétence active| ou un |u:ultime| d'|alliée|,\
@@ -982,7 +972,7 @@ MoreFriendsSe:
   Name: Experte en Relations
 EnemyDayaojing:
   Name: Soutien de Daiyousei
-  Description: Lorsque {OwnerName} finit son tour, récupérez {Level} point{Level:plural
+  Description: Lorsque {OwnerName} finit son tour, elle récupère {Level} point{Level:plural
     one='' other='s'} de vie.
 EnemyLarva:
   Name: Ailes de Larva
@@ -992,14 +982,16 @@ EnemyLily:
   Name: Primevère de Lily White
   Description: Toutes les actions de {OwnerName} sont améliorées.
 EnemyMaid:
-  Description: À la fin du tour de {OwnerName}, infligez {Level} dégâts à {PlayerName}.
+  Description: Lorsque {OwnerName} finit son tour, elle inflige {Level} dégâts à {PlayerName}.
   Name: Petit Nettoyage de Kasumi
 FrozenThroneSe:
   Name: Trône de Glace
-  Description: Lorsque {PlayerName} débute son tour, ajoutez {Level} |Crista{Level:plural
-    one='l' other='ux'} de Glace+| à votre main.
-  Brief: Lorsque {PlayerName} débute son tour, ajoutez des |Cristaux de Glace+| à
-    la main.
+  Description: Lorsque {PlayerName} débute son tour, s'il {Level:plural one='n'y a
+    pas de' other='y a moins de %'} |Balle{Level:plural one='' other='s'} de Glace|
+    dans la main, ajoutez-en {Level:plural one="une" other="jusqu'à ce qu'il y en
+    ait %"} en main.
+  Brief: Lorsque {PlayerName} débute son tour, s'il y a moins d'un certain nombre
+    de |Balles de Glace| dans la main, ajoutez-en à la main jusqu'à atteindre ce nombre.
 YonglinUpgradeSe:
   Name: Encens de Lapin Lunaire
   Description: Lorsque {PlayerName} débute son tour, améliorez {Level} carte{Level:plural
@@ -1076,14 +1068,6 @@ YukariFriendSe:
     temporairement|'} {Mana} et {Level:plural one='a' other='ont'} |Éthéré|.
   Brief: Lorsque {PlayerName} débute son tour, ajoutez des cartes neutres tricolores
     aléatoires à la main. Elles coûtent |temporairement| {Mana} et ont |Éthéré|.
-NextTurnChaowo:
-  Description: Lorsque {PlayerName} débute son tour, entrez dans l'état |Calme|.
-  Brief: Lorsque {PlayerName} débute son tour, entrez dans l'état |Calme|.
-  Name: Calme Naissant
-NextTurnBenwo:
-  Description: Lorsque {PlayerName} finit son tour, entrez dans l'état |Passion|.
-  Name: Passion Naissante
-  Brief: Lorsque {PlayerName} finit son tour, entrez dans l'état |Passion|.
 WuyishiDNASe:
   Description: Lorsque {PlayerName} finit son tour, s'il n'est pas en |Épiphanie|,
     vous perdez la partie.
@@ -1116,10 +1100,6 @@ ChaoyueZiwoSe:
     one='' other='s'}|.
   Brief: Lorsque {PlayerName} finit son tour, si vous êtes en état |Calme|, gagnez
     de la |Puissance| et de l'|Esprit|.
-HuiguiLizhiSe:
-  Name: Retour à la Raison
-  Description: Lorsque {PlayerName} finit son tour, entrez dans l'état |Calme|.
-  Brief: Lorsque {PlayerName} finit son tour, entrez dans l'état |Calme|.
 KongxiangshangSe:
   Name: Gardien de la Personnalité Utopique
   Description: Lorsqu'une |défense de base| est jouée, entrez dans l'état |Calme|.
@@ -1134,49 +1114,11 @@ LongLove:
   Description: Toutes les cartes |de base| voient leur valeur numérique augmentée
     de {Level}.
   Brief: Toutes les cartes |de base| voient leur valeur numérique augmentée.
-SelfControlSe:
-  Name: Maîtrise de Soi
-  Description: Chaque fois que {PlayerName} inflige des dégâts d'attaque dans l'état
-    |Passion|, gagnez {Level} |Barrière{Level:plural one='' other='s'}|.
-  Brief: Chaque fois que {PlayerName} inflige des dégâts d'attaque dans l'état |Passion|,
-    gagnez de la |Barrière|.
 ZhuozhuangChengzhangSe:
   Name: Croissance Saine
   Description: Lorsque {PlayerName} finit son tour, ajoutez {Level} |Vitalité{Level:plural
     one='' other='s'}| à la main.
   Brief: Lorsque {PlayerName} finit son tour, ajoutez des |Vitalités| à la main.
-MindPassion:
-  Description: "|Passion| est un |État mental|, un seul peut être actif à la fois.\
-    \ Lorsque {PlayerName} débute son prochain tour, quittez |l'état mental| actuel.\n\
-    Toutes les attaques deviennent |Précises|.\nLorsqu'une carte d'attaque est jouée,\
-    \ perdez 1 |Amour| et doublez ses dégâts."
-  Name: Passion
-  Brief: "|Passion| est un |État mental|, un seul peut être actif à la fois. Lorsque\
-    \ {PlayerName} débute son prochain tour, quittez |l'état mental| actuel.\nToutes\
-    \ les attaques deviennent |Précises|.\nLorsqu'une carte d'attaque est jouée, perdez\
-    \ 1 |Amour| et doublez ses dégâts."
-Love:
-  Name: Amour
-  Description: "Lorsque {PlayerName} débute son tour, perdez 2 |Amours|, piochez {Draw}\
-    \ carte{Draw:plural one='' other='s'} et entrez dans l'état |Passion|.\n"
-  Brief: Lorsque {PlayerName} débute son tour, perdez 2 |Amours|, piochez 3 cartes
-    et entrez dans l'état |Passion|.
-MindPeace:
-  Name: Calme
-  Description: "|Calme| est un |État mental|, un seul peut être actif à la fois. Lorsque\
-    \ {PlayerName} débute son prochain tour, quittez |l'état mental| actuel.\nEn quittant\
-    \ |Calme|, gagnez {Mana}."
-  Brief: "|Calme| est un |État mental|, un seul peut être actif à la fois. Lorsque\
-    \ {PlayerName} débute son prochain tour, quittez |l'état mental| actuel.\nEn quittant\
-    \ |Calme|, gagnez {Mana}."
-MindEnlight:
-  Name: Épiphanie
-  Description: "|Epiphanie| est un |État mental|, un seul peut être actif à la fois.\
-    \ Lorsque {PlayerName} débute son prochain tour, quittez |l'état mental| actuel.\n\
-    Les cartes et le mana ne sont pas défaussés à la fin du tour."
-  Brief: "|Epiphanie| est un |État mental|, un seul peut être actif à la fois. Lorsque\
-    \ {PlayerName} débute son prochain tour, quittez |l'état mental| actuel.\nLes\
-    \ cartes et le mana ne sont pas défaussés à la fin du tour."
 NextTurnGainGraze:
   Name: Esquive au Prochain Tour
   Brief: Lorsque {OwnerName} débute son prochain tour, gagnez de l'|Esquive|.
@@ -1279,7 +1221,7 @@ KokoroRenzhen:
     à {PlayerName} pour chaque |Émotion Sombre| perdue de cette façon. (Déjà arrivé)
 ShenlingGold:
   Name: Don de Richesse
-  Description: '{OwnerName} perd {Level} <sprite="Point" name="Gold"> une fois vaincu.'
+  Description: '{OwnerName} donne {Level} <sprite="Point" name="Gold"> une fois vaincu.'
 ShenlingHp:
   Name: Don d'Élégance
   Description: Lorsque {OwnerName} est vaincu, {PlayerName} gagne {Level} point{Level:plural
@@ -1294,3 +1236,132 @@ SuwakoHex:
   Description: Lorsque {PlayerName} commence son tour, une carte aléatoire dans la
     main est |maudite|, ce qui la rend inutile.
   Name: Malédiction
+  ExtraDescription: "Lorsque {PlayerName} débute son tour, une carte aléatoire dans\
+    \ la main est |maudite|, ce qui la rend inutile.\n(Cela s'est déjà produit et\
+    \ sera actualisé la prochaine fois que {OwnerName} agira.)"
+MoodPeace:
+  Description: "En quittant l'état |Calme|, gagnez {Mana}.\n|Calme| est un |État Mental|,\
+    \ {PlayerName} ne peut en avoir qu'un à la fois."
+  Brief: "En quittant l'état |Calme|, gagnez {Mana}.\n|Calme| est un |État Mental|,\
+    \ {PlayerName} ne peut en avoir qu'un à la fois."
+  Name: Calme
+MoodPassion:
+  Name: Passion
+  Description: "En état |Passion|, {PlayerName} inflige et subit {Percentage}% de\
+    \ dégâts supplémentaires.\n|Passion| est un |État Mental|, {PlayerName} ne peut\
+    \ en avoir qu'un à la fois."
+  Brief: "En état |Passion|, {PlayerName} inflige et subit {Percentage}% de dégâts\
+    \ supplémentaires.\n|Passion| est un |État Mental|, {PlayerName} ne peut en avoir\
+    \ qu'un à la fois."
+MoodEnlight:
+  Name: Fugue
+  Brief: "En entrant dans l'état |Fugue|, gagnez {Mana}.\nEn état |Fugue|, chaque\
+    \ fois qu'une carte est jouée, piochez une carte.\n|Fugue| est un |État Mental|,\
+    \ {PlayerName} ne peut en avoir qu'un à la fois."
+  Description: "En entrant dans l'état |Fugue|, gagnez {Mana}.\nEn état |Fugue|, chaque\
+    \ fois qu'une carte est jouée, piochez une carte.\n|Fugue| est un |État Mental|,\
+    \ {PlayerName} ne peut en avoir qu'un à la fois."
+InspirationSe:
+  Name: Éclair de Génie
+  Description: Lorsque {PlayerName} a {TriggerLevel} |Éclair{TriggerLevel:plural one=''
+    other='s'} de Génie|, ajoutez autant d'|Inspirations| à la pioche et entrez en
+    état |Fugue|.
+  Brief: Lorsque {PlayerName} a {TriggerLevel} |Éclair{TriggerLevel:plural one=''
+    other='s'} de Génie|, ajoutez autant d'|Inspirations| à la pioche et entrez en
+    état |Fugue|.
+MoreDraw:
+  Description: Piochez {Level} carte{Level:plural one='' other='s'} de plus pendant
+    la phase de pioche.
+  Brief: Piochez plus de cartes pendant l’étape de tirage.
+  Name: Dévouement du Professeur
+ZhenmiaowanAbilitySe:
+  Name: Magie du Maillet
+  Description: Les cartes coûtent {Mana} de moins.
+  Brief: Les cartes coûtent {Mana} de moins.
+YukariFlyObjectSe:
+  Name: Objet Volant Ultra-Rapide
+  Description: Lorsque {PlayerName} débute son prochain tour, infligez {Level} dégât{Level:plural
+    one='' other='s'} à l'ennemi avec le plus de points de vie.
+  Brief: Lorsque {PlayerName} débute son prochain tour, infligez des dégâts à l'ennemi
+    avec le plus de points de vie.
+SanaeSummonGodSe:
+  Name: Invocation de Take-Minakata
+  Description: "{Count:ordinal one='Au début du prochain tour' other='Dans % tours'},\
+    \ gagnez {Level} |Puissance{Level:plural one='' other='s'}| et |Esprit{Level:plural\
+    \ one='' other='s'}|."
+  Brief: Après quelques tours, gagnez de la |Puissance| et de l'|Esprit|.
+  ExtraDescription: Au début du prochain tour, gagnez {Level} |Puissance{Level:plural
+    one='' other='s'}| et |Esprit{Level:plural one='' other='s'}|.
+FreezeBulletSe:
+  Name: Barrage de Gel
+  Description: "Appliquez |Froid| {Level:plural one='au prochain ennemi qui attaque'\
+    \ other='aux % prochains ennemis qui attaquent'} {OwnerName}.\nSupprimez cet effet\
+    \ au début du prochain tour de {OwnerName}."
+DeepFreezeSe:
+  Name: Danse des Glaçons
+  Description: Chaque fois qu'une carte bleue est jouée, {PlayerName} gagne {Level}
+    |Puissance{Level:plural one=' temporaire' other='s temporaires'}|.
+  Brief: Chaque fois qu'une carte bleue est jouée, {PlayerName} gagne de la |Puissance
+    temporaire|.
+ColdHeartedSe:
+  Name: Sang-Froid
+  Description: "|Lance de Glace| inflige des dégâts triples aux ennemis qui ont |Froid|.\n\
+    Retirez |Sang-Froid| à la fin du tour de {OwnerName}."
+  Brief: "|Lance de Glace| inflige des dégâts triples aux ennemis qui ont |Froid|.\n\
+    Retirez |Sang-Froid| à la fin du tour de {OwnerName}."
+Constrain:
+  Name: Inhibition
+  Description: Annule les |Boucliers| et |Barrières|.
+  Brief: Annule les |Boucliers| et |Barrières|.
+QingxingMengSe:
+  Name: Rêve Lucide
+  Brief: "Lorsque {PlayerName} débute son tour, ajoutez des cartes |rares| complètement\
+    \ aléatoire à votre main. Elles ont un |coût temporaire| de <sprite=\"ManaSprite\"\
+    \ name=\"1\">, avec |Exil|, | Éthéré| .\n{PlayerName} ne peut jouer que {Limit}|carte{Limit:plural\
+    \ one=' |rare|' other='s |rares|'} à chaque tour"
+  Description: "Lorsque {PlayerName} débute son tour, ajoutez {Level:plural one='%\
+    \ carte |rare| complètement aléatoire' other='% cartes |rares| complètement aléatoires'}\
+    \ à votre main. Elle{Level:plural one=' a' other='s ont'} un |coût temporaire|\
+    \ de <sprite=\"ManaSprite\" name=\"1\">, avec |Exil| et | Éthéré|.\n{PlayerName}\
+    \ ne peut jouer que {Limit} carte{Limit:plural one=' |rare|' other='s |rares|'}\
+    \ à chaque tour ; {Count} carte{Count:plural one=' restante' other='s restantes'}."
+QiangweiDiyuSe:
+  Name: Rose de l'Enfer
+  Description: " Chaque fois qu'une carte de base entre dans la main, infligez {Count}\
+    \ dégât{Count:plural one='' other='s'} à un ennemi aléatoire, puis augmentez les\
+    \ dégâts de {Level} point{Level:plural one='' other='s'}."
+  Brief: Chaque fois qu'une carte de base entre dans votre main, infligez des dégâts
+    à un ennemi aléatoire, puis augmentez les dégâts.
+FriendDrawSe:
+  Description: Chaque fois que la |a:compétence active| ou |u:ultime| d'une |alliée|
+    est utilisé, piochez {Level} carte{Level:plural one='' other='s'}.
+  Name: Brève Séparation
+  Brief: Chaque fois que la |a:compétence active| ou |u:ultime| d'une |alliée| est
+    utilisé, piochez des cartes.
+NextTurnPassionSe:
+  Name: Philosophie du Détesté
+  Description: Lorsque {PlayerName} débute son prochain tour, entrez dans l'état |Passion|
+    et piochez {Level} carte{Level:plural one='' other='s'}.
+  Brief: Lorsque {PlayerName} débute son prochain tour, entrez dans l'état |Passion|
+    et piochez des cartes.
+PassionDrawSe:
+  Name: Tirage de Cartes d'Amour
+  Description: Chaque fois que {PlayerName} entre dans l'état |Passion|, piochez {Level}
+    carte{Level:plural one='' other='s'}.
+  Brief: Chaque fois que {PlayerName} entre dans l'état |Passion|, piochez des cartes.
+PeaceBlockSe:
+  Name: Blocage Tranquille
+  Brief: Si {PlayerName} est dans l'état |Calme| à la fin de son tour, gagnez des
+    |Boucliers|.
+  Description: Si {PlayerName} est dans l'état |Calme| à la fin de son tour, gagnez
+    {Level} |Bouclier{Level:plural one='' other='s'}|.
+MoodChangeBlockSe:
+  Name: Barrière Spirituelle
+  Description: Chaque fois que {PlayerName} change d'|État mental|, gagnez {Level}
+    |Bouclier{Level:plural one='' other='s'}|.
+  Brief: Chaque fois que {PlayerName} change d'|État mental|, gagnez des |Boucliers|.
+LunaticPassionSe:
+  Name: Amour Fou
+  Description: L'augmentation des dégâts de |Passion| est modifiée à {Pourcentage}
+    %.
+  Brief: L'augmentation des dégâts de |Passion| est modifiée à {Pourcentage} %.

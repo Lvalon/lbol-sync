@@ -3,6 +3,7 @@ using JetBrains.Annotations;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
+using LBoL.EntityLib.Cards.Character.Koishi.Inspirations;
 using LBoL.EntityLib.StatusEffects.Koishi;
 
 namespace LBoL.EntityLib.Exhibits.Shining;
@@ -10,18 +11,18 @@ namespace LBoL.EntityLib.Exhibits.Shining;
 [UsedImplicitly]
 public sealed class KoishiG : ShiningExhibit
 {
-	private bool _enterPeace;
-
 	protected override void OnEnterBattle()
 	{
-		ReactBattleEvent(Battle.Player.StatusEffectAdded, OnStatusEffectAdded);
+		ReactBattleEvent(Battle.Player.TurnStarted, OnPlayerTurnStarted);
 	}
 
-	private IEnumerable<BattleAction> OnStatusEffectAdded(StatusEffectApplyEventArgs args)
+	private IEnumerable<BattleAction> OnPlayerTurnStarted(GameEventArgs args)
 	{
-		if (args.Effect is MindPeace)
+		if (Battle.Player.TurnCounter == 1)
 		{
-			yield return new CastBlockShieldAction(Battle.Player, Battle.Player, Value1, 0, BlockShieldType.Direct, cast: false);
+			NotifyActivating();
+			yield return new ApplyStatusEffectAction<InspirationSe>(Battle.Player, Value1);
+			yield return new AddCardsToDrawZoneAction(Library.CreateCards<InspirationCard>(Value2), DrawZoneTarget.Random);
 		}
 	}
 }

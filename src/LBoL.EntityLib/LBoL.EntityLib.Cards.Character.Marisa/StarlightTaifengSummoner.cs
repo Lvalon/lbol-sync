@@ -23,7 +23,7 @@ public sealed class StarlightTaifengSummoner : Card
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		StarlightTaifeng starlightTaifeng = Library.CreateCard<StarlightTaifeng>(IsUpgraded);
+		StarlightTaifeng starlightTaifeng = Library.CreateCard<StarlightTaifeng>();
 		starlightTaifeng.DeltaDamage = SynergyAmount(consumingMana, ManaColor.Red) * Value1;
 		starlightTaifeng.DeltaValue1 = SynergyAmount(consumingMana, ManaColor.Black, 2);
 		yield return new AddCardsToDrawZoneAction(new StarlightTaifeng[1] { starlightTaifeng }, (!IsUpgraded) ? DrawZoneTarget.Random : DrawZoneTarget.Top);

@@ -1,9 +1,12 @@
 using System.Collections.Generic;
 using JetBrains.Annotations;
 using LBoL.Base;
+using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
+using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
+using LBoL.Core.Units;
 using UnityEngine;
 
 namespace LBoL.EntityLib.Cards.Character.Sakuya;
@@ -23,6 +26,7 @@ public sealed class SakuyaAttackX : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		int num = SynergyAmount(consumingMana, ManaColor.Any);
+		EnemyUnit target = selector.SelectedEnemy;
 		if (num <= 0)
 		{
 			yield break;
@@ -45,7 +49,16 @@ public sealed class SakuyaAttackX : Card
 		}
 		foreach (GunPair gunPair in guns.GunPairs)
 		{
-			yield return AttackAction(selector, gunPair);
+			if (!target.IsAlive)
+			{
+				if (Battle.BattleShouldEnd)
+				{
+					yield return new EndShootAction(Battle.Player);
+					yield break;
+				}
+				target = Battle.AllAliveEnemies.Sample(GameRun.BattleRng);
+			}
+			yield return new DamageAction(Battle.Player, target, Damage, gunPair.GunName, gunPair.GunType);
 		}
 	}
 }

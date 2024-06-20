@@ -44,7 +44,7 @@ public sealed class LeidiFriend : Card
 		Loyalty += UltimateCost;
 		UltimateUsed = true;
 		yield return AttackAction(Battle.AllAliveEnemies);
-		foreach (BattleAction item in DebuffAction<Cold>(Battle.AllAliveEnemies, 0, 0, 0, 0, startAutoDecreasing: true, 0.1f))
+		foreach (BattleAction item in DebuffAction<Cold>(Battle.AllAliveEnemies, 0, 0, 0, 0, startAutoDecreasing: true, 0.03f))
 		{
 			yield return item;
 		}

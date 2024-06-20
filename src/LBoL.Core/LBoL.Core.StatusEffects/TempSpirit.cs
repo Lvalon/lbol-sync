@@ -36,11 +36,11 @@ public sealed class TempSpirit : StatusEffect, IOpposing<TempSpiritNegative>
 				ActionCause cause = args.Cause;
 				if (cause == ActionCause.Card || cause == ActionCause.OnlyCalculate || cause == ActionCause.Us)
 				{
-					if (args.Block != 0f)
+					if (args.HasBlock)
 					{
 						args.Block += Level;
 					}
-					if (args.Shield != 0f)
+					if (args.HasShield)
 					{
 						args.Shield += Level;
 					}
@@ -52,11 +52,11 @@ public sealed class TempSpirit : StatusEffect, IOpposing<TempSpiritNegative>
 		{
 			if (args.Type != BlockShieldType.Direct && args.Cause == ActionCause.EnemyAction)
 			{
-				if (args.Block != 0f)
+				if (args.HasBlock)
 				{
 					args.Block += Level;
 				}
-				if (args.Shield != 0f)
+				if (args.HasShield)
 				{
 					args.Shield += Level;
 				}

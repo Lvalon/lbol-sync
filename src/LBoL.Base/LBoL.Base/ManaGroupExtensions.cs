@@ -75,30 +75,49 @@ public static class ManaGroupExtensions
 		return result;
 	}
 
-	public static ManaGroup WithoutTrivial(this ManaGroup mana)
+	public static ManaGroup Purified(this ManaGroup mana)
 	{
 		mana.White = 0;
 		mana.Blue = 0;
 		mana.Black = 0;
 		mana.Red = 0;
 		mana.Green = 0;
+		mana.Hybrid = 0;
 		return mana;
 	}
 
-	public static ManaGroup AnyToColorless(this ManaGroup mana)
+	public static ManaGroup CostToMana(this ManaGroup mana)
 	{
 		mana.Colorless += mana.Any;
 		mana.Any = 0;
+		mana.Philosophy += mana.Hybrid;
+		mana.Hybrid = 0;
 		return mana;
 	}
 
 	public static bool IsSubset(this ManaGroup mana, ManaGroup other)
 	{
+		if (mana.Hybrid > 0)
+		{
+			if (mana.HybridColor != other.HybridColor)
+			{
+				return false;
+			}
+			return ManaColors.AllColorsWithHybrid.All((ManaColor manaColor) => mana.GetValue(manaColor) <= other.GetValue(manaColor));
+		}
 		return ManaColors.ColorsWithAny.All((ManaColor manaColor) => mana.GetValue(manaColor) <= other.GetValue(manaColor));
 	}
 
 	public static bool IsSuperset(this ManaGroup mana, ManaGroup other)
 	{
+		if (other.Hybrid > 0)
+		{
+			if (mana.HybridColor != other.HybridColor)
+			{
+				return false;
+			}
+			return ManaColors.AllColorsWithHybrid.All((ManaColor manaColor) => mana.GetValue(manaColor) >= other.GetValue(manaColor));
+		}
 		return ManaColors.ColorsWithAny.All((ManaColor manaColor) => mana.GetValue(manaColor) >= other.GetValue(manaColor));
 	}
 }

@@ -12,7 +12,7 @@ ReimuAttackW:
   Description: Inflige {Damage} de daño.
 ReimuBlockR:
   Description: Gana {Block} de |Bloqueo|.
-  FlavorText: Una salvadora puede parar danmaku con una mano.
+  FlavorText: Una salvadora puede parar el danmaku con un movimiento de la mano.
   Name: Exterminio de Balas
 DoubleJiejie:
   Name: Barrera Dúplex
@@ -20,7 +20,7 @@ DoubleJiejie:
     \ {Value1} veces ese daño en su lugar."
   FlavorText: Se puede ver un mundo que se refleja infinitamente con solo dos espejos.
 YaoguaiBuster:
-  Name: Cazadora de Youkais
+  Name: Exterminadora de Youkais
   Description: "Inflige {Damage} de daño {Value1} {Damage:plural one='vez' other='veces'}.\n\
     Aplica {Value2} de |Débil|."
   FlavorText: ¡Los Youkais no solo gritan "AUCH", sino también "AARGH" después de
@@ -91,7 +91,7 @@ ZhujiThreeGod:
   Name: Tres Dioses del Sumiyoshi
   Description: "Roba {Value1:plural one='% carta' other='% cartas'}.\nGana {Value2}\
     \ de |Poder Temporal| por cada carta de ataque y {Value2} de |Espíritu Temporal|\
-    \ por cada carta de defensa, robadas por esta carta."
+    \ por cada carta de defensa, robadas de esta manera."
   FlavorText: Parece que no puedes convocar las Técnicas y las Habilidades de los
     Dioses.
 OverJingjie:
@@ -103,7 +103,7 @@ OverJingjie:
 SmallPanding:
   Name: Hitbox Pequeña
   Description: "Gana {Value1} de |Evasión|.\nGana {Value2} de |Vulnerable|."
-  FlavorText: '"¡Mientras no toques mi Hitbox, no eres la gran cosa!"'
+  FlavorText: '"¡Estaré bien siempre y cuando mi hitbox no sea golpeado!"'
   UpgradedDescription: Gana {Value1} de |Evasión|.
 Zhuizongfu:
   Name: Amuleto Teledirigido
@@ -116,17 +116,18 @@ DanmuDuijue:
   Description: "Gana {Block} de |Bloqueo|.\nGana {Value1} de |Reflejo|.\n{SelfName}\
     \ es también afectado por la bonificación del |Poder|."
   UpgradedDescription: "Gana {Shield} de |Barrera|.\nGana {Value1} de |Reflejo|.\n\
-    {SelfName} es también afectado por el |Poder|."
+    {SelfName} es también afectado por la bonificación del |Poder|."
   FlavorText: Las Reglas de las Cartas de Mágicas nunca han tenido derechos de autor.
     ¿Es esta la prueba del "Espíritu del Internet"?
 ReverseJiejie:
-  Description: Cuando {PlayerName} pierde un buff, gana {Value1} de |Barrera|.
+  Description: Cuando {PlayerName} pierde un beneficio, gana {Value1} de |Barrera|.
   Name: Límite Inverso
+  FlavorText: La suerte y la desgracia son dos caras de una misma moneda.
 Changzhizhen:
   Name: Frontera Permanente
   Description: "|Al final del turno|: Inflige {Value1} de daño a un enemigo aleatorio.\n\
-    |Al estar en la mano|: Cuando {PlayerName} pierde un beneficio, el daño de {SelfName}\
-    \ aumenta en {Value2} en este combate."
+    |Al estar en la mano|: Cuando {PlayerName} pierde un beneficio, aumenta el daño\
+    \ {SelfName} en {Value2} en este combate."
   DetailText: Jugar {SelfName} no tiene otro efecto que solo ser |Exiliado| de la
     mano.
   FlavorText: Su fuerza es igual a la deuda de Reimu, con intereses.
@@ -142,7 +143,8 @@ FengyinYaomo:
 ShensheRichang:
   Name: Vida Cotidiana
   FlavorText: Hoy, es un día de descanso.
-  Description: "Cura {Value1} de vida.\nConvierte todo el |Bloqueo| en |Barrera|."
+  Description: "Cura {Value1} de vida.\nConvierte todo el |Bloqueo| de {PlayerName}\
+    \ en |Barrera|."
 TwoBalls:
   Name: Orbes Balanceados
   Description: "Agrega {Value1:plural one='% |Orbe Yin-Yang|' other='% |Orbes Yin-Yang|'}\
@@ -198,9 +200,9 @@ PManaCard:
   Description: Gana {Mana}.
 MoonPurify:
   Name: Remover Impureza
-  UpgradedDescription: Elige una carta de la mano. Gana |Puro| en este combate, eliminando
+  UpgradedDescription: Elige una carta de la mano. Gana |Puro| en este combate, removiendo
     su componente de coste de maná coloreado.
-  Description: "Una carta aleatoria de la mano gana |Puro| en este combate, eliminando\
+  Description: "Una carta aleatoria de la mano gana |Puro| en este combate, removiendo\
     \ su componente de coste de maná coloreado.\nPrioriza las cartas con costes de\
     \ maná de colores."
 CManaCard:
@@ -215,7 +217,7 @@ ReimuFestival:
   Name: Danza de la Sagrada Sakura
   FlavorText: La última atracción de paga del Santuario Hakurei es muy popular.
 SuikaOut:
-  Name: Exorcismo de Limpieza
+  Name: Exorcismo Purificador
   Description: "|Exilia| una carta de la mano.\nGana {Value1} de |Resguardo|."
   FlavorText: Parece ser ineficaz contra los enemigos con 999 de Poder.
 JiejieAttack:
@@ -224,7 +226,7 @@ JiejieAttack:
     \ la |Barrera| de {PlayerName}."
   Description: "Inflige {Damage} de daño.\nInflige daño adicional igual a la |Barrera|\
     \ de {PlayerName}. ({ShieldDamage})"
-  FlavorText: La barrera más poderosa que se puede utilizar para bloquear el danmaku,
+  FlavorText: La barrera más poderosa se puede utilizar para bloquear el danmaku,
     y también para golpearles en la cara.
 HuanxiangBlock:
   Name: Frontera de la Fantasía
@@ -233,9 +235,8 @@ HuanxiangBlock:
     populares en el mundo exterior.
 QinggeManwu:
   Name: Vals de la Doncella
-  Description: Roba {Value1} cartas y se |Mejoran| hasta el final del combate.
-  UpgradedDescription: "Roba {Value1} cartas y se |Mejoran| hasta el final del combate.\n\
-    Para cada carta robada ya |Mejorada|, gana {Value2} de |Barrera|."
+  Description: "Roba {Value1} cartas y se |Mejoran| hasta el final del combate.\n\
+    Gana {Value2} de |Barrera| para cada carta robada ya |Mejorada| de esta manera."
 FreeFly:
   Description: Al comienzo de cada turno de {PlayerName}, gana {Mana}.
   FlavorText: La capacidad de volar, que es extremadamente rara en el exterior, es
@@ -268,7 +269,7 @@ ReimuDrink:
     espadas en llamas para cortar a los soldados con armaduras de liana atados con
     cadenas.
 YakongDianxue:
-  Description: "Inflige {Damage} de daño.\nSiempre que {PlayerName} pierda un buff,\
+  Description: "Inflige {Damage} de daño.\nSiempre que {PlayerName} pierda un beneficio,\
     \ devuelve {SelfName} de la pila de descarte a la mano."
   FlavorText: ¡Es un ataque por la espalda!
   Name: Marca de Grieta Dimensional
@@ -280,12 +281,12 @@ ReimuFreeAttack:
 MinengZhuru:
   Name: Inyección de Energía Mental
   Description: "Cuando la |f:Habilidad Pasiva| de una |Compañera| se activa, se activa\
-    \ una vez más.\n(Esto no afecta a la Influencia ganada o perdida)."
+    \ una vez más.\nEsto no afecta a la Influencia ganada o perdida."
 SummerFlower:
   Description: "Inflige {Damage} de daño.\nDurante el resto del combate, cada {SelfName}\
     \ inflige {Value1} más de daño."
-  Name: Flores de Verano
-  FlavorText: Esta roca puede darle a tu cerebro una forma realmente hermosa.
+  Name: Flor de Verano
+  FlavorText: En un abrir y cerrar de ojos, un mar de flores te envolvió.
 MarisaAttackB:
   Description: Inflige {Damage} de daño.
   Name: Láser Ilusorio
@@ -327,7 +328,7 @@ ToolWeak:
 ToolHeal:
   Name: Comida Enlatada
   Description: "Cura {Value1} de vida.\n|Limitado【{DeckCounter}】|"
-  FlavorText: Durante el incidente no es conveniente salir al aire libre. Los kappas
+  FlavorText: Durante el incidente, no es conveniente salir al aire libre. Los kappas
     aprovecharán esta oportunidad para inundar el supermercado y comprar descaradamente
     todas las provisiones de latas de shirikodama.
 ToolAmulet:
@@ -444,6 +445,7 @@ EvilTuiZhi:
   Name: Exterminación Malvada
   Description: "{Value1:plural one='La siguiente carta jugada infligirá' other='Las\
     \ siguientes % cartas jugadas infligirán'} el doble de daño."
+  FlavorText: Una de las cosas divertidas que puedes hacer en Gensokyo.
 MarisaAttackR:
   Description: Inflige {Damage} de daño.
   Name: Impacto de Estrella Caliente
@@ -512,19 +514,19 @@ ArtificialJewellery:
   Name: Joya Artificial
   Description: Gana 1 maná aleatorio.
   UpgradedDescription: Gana {Mana}.
-  FlavorText: Aunque su valor real es mucho menor que la de su precio, la joyería
-    todavía tiene un efecto espiritual que no se puede medir con el dinero.
+  FlavorText: Aunque su valor real es muy inferior a su precio, la capacidad de una
+    joya para levantar el ánimo no puede medirse con el dinero.
 JinjiBlock:
   Description: Gana {Block} de |Bloqueo|.
   Name: Defensa de Emergencia
   FlavorText: '"Uf~, eso estuvo cerca. ¡Muy bien, ahora es mi turno!"'
 IceLaser:
-  Description: "Inflige {Damage} de daño.\nAplica |Frío|."
+  Description: "Inflige {Damage} de daño.\nAplica |Frío| al golpear.\nMira la carta\
+    \ en la parte inferior de la pila de robo. Si es azul, repite este efecto en otro\
+    \ enemigo aleatorio."
   Name: Rayo Congelador
   FlavorText: Por esto, Cirno ganó el Premio Nobel de Física en 1997, como una colaboradora
     especial.
-  UpgradedDescription: "Inflige {Damage} de daño.\nAplica |Frío|.\nSe repite el efecto\
-    \ en otro enemigo aleatorio."
 NewsTidbit:
   Description: "Ganas {Value1} de |Marcado|.\n|Limitado【{DeckCounter}】|"
   Name: Chismes
@@ -613,6 +615,7 @@ SakuyaLock:
   Description: "Activa <color=#B7F0FF>Encierro Plateado</color> una vez.\n({PlayerName}\
     \ recibe {Value1} de daño)."
   NonbattleDescription: Activa |Encierro Plateado|.
+  FlavorText: '"¿Bajo de HP? Eso es un problema para mí futuro yo."'
 Chunguang:
   Description: '|Cuando se roba|: |Purifica| {Value1}.'
   Name: Resplandor Puro
@@ -621,6 +624,9 @@ Payment:
   Name: Transferencia de Fondos
   Description: "Paga {MoneyCost} <sprite=\"Point\" name=\"Gold\">.\nLa <color=#b7646b>Coneja\
     \ Estafadora</color> se va inmediatamente."
+  FlavorText: 'Un amable recordatorio de parte de los organizadores de la Exposición
+    de la Capital Lunar: no se dejen engañar por las solicitudes de pagos o transferencias
+    de nadie a cambio de pistas sobre el incidente.'
 Bribery:
   Name: Soborno
   Description: "Paga {MoneyCost} <sprite=\"Point\" name=\"Gold\">.\n<color=#4f6e97>Megumu</color>\
@@ -650,9 +656,9 @@ Drunk:
     \ cada turno.\n({Count:plural one='% carta jugada' other='% carta jugadas'} en\
     \ este turno.)"
   Name: Borracha
-  FlavorText: Para los youkais que no están satisfechos con las reglas de las Cartas
-    Mágicas, los onis establecieron la regla de los "duelo de bebidas" para promover
-    la cultura tradicional de beber en Gensokyo.
+  FlavorText: En respuesta a los youkais que no estaban satisfechos con las Reglas
+    de las Cartas Mágicas, los onis diseñaron especialmente las reglas del "Duelo
+    de Bebidas", que luego promovió la cultura social de las bebidas en todo Gensokyo.
 Psychedelic:
   Description: '|Al final del turno|: Pierde {Value1} de vida, gana {Value2} <sprite="Point"
     name="Power">.'
@@ -757,8 +763,8 @@ KuosanJiejie:
     \ {Damage} de daño a cada enemigo."
   FlavorText: ¡Necesito toneladas de maná filosofal, y los necesito ahora!
 DanceAroundLake:
-  Description: Cada vez que una carta esté |Exiliada|, roba {Value1:plural one='%
-    carta' other='% cartas'}.
+  Description: Cada vez que una carta sea |Exiliada|, roba {Value1:plural one='% carta'
+    other='% cartas'}.
   Name: Danza en el Lago
   FlavorText: Como una madrugadora, se mantuvo inmersa en la agua fría, en una despiadada
     pero apasionada danza. La lluvia llegó poco después y antes de que se pudieran
@@ -793,7 +799,7 @@ MomentPower:
   Description: Siempre que {PlayerName} gana |Poder Temporal| o |Espíritu Temporal|,
     convierte {Value1} de él en |Poder| o |Espíritu|, respectivamente.
   FlavorText: A medida que la velocidad del "Poder Temporal" se acerca a la velocidad
-    de la luz, su masa aumentará, convirtiéndose en "Poder".
+    de la luz, su masa aumentará, convirtiéndose en "Poder" permanente.
 BoliDajiejie:
   Name: Gran Barrera Hakurei
   Description: Para el resto de este combate, el |Bloqueo| de {PlayerName} se convierte
@@ -845,17 +851,17 @@ ChunseXiaojing:
     |Sobregiro| {Value2}."
 ReimuInstant:
   Name: '"Sello de Fantasía -Traslación-"'
-  Description: "Inflige {Damage} de daño.\nFinaliza el turno. Luego {PlayerName} toma\
-    \ un turno extra.\n|Límite de Tiempo| {Mana}."
-  ExtraDescription1: "Inflige {Damage} de daño.\nFinaliza el turno. Después {PlayerName}\
-    \ toma un turno extra.\n|d:Límite de tiempo {Mana}.|"
+  Description: "Inflige {Damage} de daño.\nFinaliza el turno de {PlayerName}. Luego\
+    \ toma un turno extra.\n|Límite de Tiempo| {Mana}."
+  ExtraDescription1: "Inflige {Damage} de daño.\nFinaliza el turno. Luego, toma un\
+    \ turno extra.\n|d:Límite de tiempo {Mana}.|"
   FlavorText: 'Opinión del cliente: "La carta más buscada para que aparezca en la
     habilidad ''Sobre el Reino''."'
 WinterWarm:
   Name: Calentadora de Manos
-  Description: "Gana {Value1} |Concentraci{Value1:plural one='ón' other='ones'}|."
-  UpgradedDescription: "Gana {Value1} |Concentraci{Value1:plural one='ón' other='ones'}|.\n\
-    Roba {Value2:plural one='% carta' other='% cartas'}."
+  Description: "|Exilia| hasta {Value1} carta{Value1:plural one='' other='s'} en la\
+    \ mano.\nGana |Concentración| igual al número de cartas |Exiliadas| de esta manera.\n\
+    Roba {Value2} carta{Value2:plural one='' other='s'}."
   FlavorText: Mantente alejado de los materiales inflamables.
 DropBook:
   Name: Rebelión Ortodoxa
@@ -889,6 +895,8 @@ ScryBlock:
 MarisaSteal:
   Description: "Agrega {Value1} |Arcoíris| a la mano.\n|Sobregiro| {Value2}."
   Name: Materiales "Prestados"
+  UpgradedDescription: Agrega {Value1} |Arcoíris| a la mano.
+  FlavorText: '"¿Tienes en tu casa algún material mágico útil?"'
 RainbowStar:
   Description: "Inflige {Damage} de daño.\n|Por cada <sprite=\"ManaSprite\" name=\"\
     1\"> gastado|: {SelfName} inflige {Value1} más de daño.\n|Por cada <sprite=\"\
@@ -907,10 +915,8 @@ PotionJungle:
   FlavorText: El uso de pociones explosivas nutre las materias primas necesarias para
     elaborarlas, completando así el ciclo de la energía mágica.
 MarisaEat:
-  ExtraDescription1: "Ganas {Value1} de |Concentración|.\n|d:Debut|: Cura {Value2}\
-    \ de vida."
   Name: Festín de Hongos
-  Description: "Gana {Value1} de |Concentración|.\n|Debut|: Cura {Value2} de vida."
+  Description: "Gana {Value1} de |Concentración|.\nCura {Value2} de vida."
   FlavorText: El "Plato de hongos" comprado en la "Fiesta de la Olla Caliente del
     Santuario Hakurei" fue cultivado y seleccionado personalmente por Marisa. Para
     garantizar que no haya absolutamente ningún problema con la seguridad alimentaria,
@@ -944,9 +950,9 @@ StarSky:
   Name: Cielo Estrellado Luminoso
   Description: Gana {Value1} |Cargas|.
 PoisonPotion:
-  Name: Caldero de la Bruja
+  Name: Crisol de la Bruja
   Description: "Las |Pociones Inestables| también aplican {Value1} de |Veneno| cuando\
-    \ se usa.\nAgrega {Value2:plural one='% |Poción Inestable|' other='% |Pociones\
+    \ se activan.\nAgrega {Value2:plural one='% |Poción Inestable|' other='% |Pociones\
     \ Inestables|'} a la pila de robo."
   FlavorText: Agrega unas setas venenosas y unas botas viejas.
 LearnAstrology:
@@ -1017,6 +1023,8 @@ StarShower:
 WizardStudy:
   Name: Convertidor Mágico
   Description: "Gana {Value1} de |Poder| y |Espíritu|.\n|Maná Congelado| {Mana}."
+  FlavorText: No te equivoques; Patchouli no es la única que investiga la transmutación
+    de gemas.
 UpgradePotion:
   Name: Poción Refinada
   Description: "Agrega {Value2:plural one='% |Poción Inestable|' other='% |Pociones\
@@ -1120,11 +1128,11 @@ FindCollection:
 BlazingStar:
   Name: Estrella Llameante
   Description: "Gana {Block} de |Bloqueo|. El |Bloqueo| no se pierde al comienzo del\
-    \ próximo turno de {PlayerName}.\nFinaliza el turno, luego toma un turno extra.\n\
-    |Límite de Tiempo| {Mana}."
+    \ próximo turno de {PlayerName}.\nFinaliza el turno de {PlayerName}, luego toma\
+    \ un turno extra.\n|Límite de Tiempo| {Mana}."
   ExtraDescription1: "Gana {Block} de |Bloqueo|. El |Bloqueo| no se pierde al comienzo\
-    \ del próximo turno de {PlayerName}.\nFinaliza el turno. Luego, toma un turno\
-    \ extra.\n|d:Límite de Tiempo {Mana}.|"
+    \ del próximo turno de {PlayerName}.\nFinaliza el turno de {PlayerName}. Luego,\
+    \ toma un turno extra.\n|d:Límite de Tiempo {Mana}.|"
 ChargingToMana:
   Name: Conversión de Cargas
   Description: Pierde todas las |Cargas|. Por cada |Carga| perdida de esta manera,
@@ -1135,29 +1143,29 @@ RedMogu:
   Description: Aplica {Value1} de |Veneno|.
 BlueMogu:
   Name: Cobalt Pleurotus
-  Description: Roba {Value1:plural one='% carta' other='% cartas'}.
+  Description: Roba {Value1} carta{Value1:plural one='' other='s'}.
 MasterOfCollection:
   Name: Maestra Coleccionista
   Description: "Elige hasta {Value2} carta{Value2:plural one='' other='s'} en la mano.\
     \ {Value2:plural one='Ganará' other='Ganarán'} |Retener|.\nCada vez que una carta\
-    \ es |Retenida|, cuesta {Value1} de maná aleatorio menos en este combate."
+    \ es |Retenida|, cuesta {Value1} maná aleatorio menos en este combate."
   FlavorText: '"¿Basura? ¿Cómo puede ser eso basura?"'
 PurpleMogu:
   Description: Cura {Value1} de vida.
   Name: Amethystus Laccaria
 ManaJungle:
   Name: Aventura en el Bosque
-  Description: "|Cuando se roba|: Agrega |{Value1:plural one='% Arcoíris' other='%\
-    \ Arcoíris'}| a la mano y se |Exilia| {SelfName}."
+  Description: "|Cuando {SelfName} entra en la mano|: Agrega |{Value1:plural one='%\
+    \ Arcoíris' other='% Arcoíris'}| a la mano y se |Exilia| {SelfName}."
   FlavorText: '"¡Eureka! ¡Ya lo tengo!"'
 StarlightTaifengSummoner:
   Description: "Agrega un |Tifón de Luz Estelar| a la pila de robo.\n|Por cada {Mana}\
     \ gastado|: La carta agregada inflige daño una vez más.\n|Por cada <sprite=\"\
     ManaSprite\" name=\"R\"> gastado|: Aumenta el daño de la carta agregada en {Value1}."
-  UpgradedDescription: "Agrega un |Tifón de Luz Estelar+| en la parte superior de\
-    \ la pila de robo.\n|Por cada {Mana} gastado|: La carta agregada inflige daño\
-    \ una vez más.\n|Por cada <sprite=\"ManaSprite\" name=\"R\"> gastado|: Aumenta\
-    \ el daño de la carta agregada en {Value1}."
+  UpgradedDescription: "Agrega un |Tifón de Luz Estelar| en la parte superior de la\
+    \ pila de robo.\n|Por cada {Mana} gastado|: La carta agregada inflige daño una\
+    \ vez más.\n|Por cada <sprite=\"ManaSprite\" name=\"R\"> gastado|: Aumenta el\
+    \ daño de la carta agregada en {Value1}."
   Name: Convergencia de Luz Estelar
   FlavorText: Acumula maná durante mil días y libéralo todo en un instante.
 MoguMaster:
@@ -1194,8 +1202,11 @@ KnifeBounce:
     \ |Marcado|."
 Lijian:
   Description: "Inflige {Damage} de daño.\nRoba {Value1} carta{Value1:plural one=''\
-    \ other='s'}.\n|Cuando se roba|: {SelfName} cuesta {Mana} menos en este combate."
+    \ other='s'}.\n|Cuando {SelfName} entra en la mano|: {SelfName} cuesta {Mana}\
+    \ menos en este combate."
   Name: Vista de Hoja Distante
+  FlavorText: La próxima vez que veas este cuchillo arrojadizo, será cuando te encuentres
+    con tu final.
 CoolMaid:
   Description: "Agrega |{Value1:plural one='% Cuchillo Arrojadizo' other='% Cuchillos\
     \ Arrojadizos'}| a la mano.\nGana {Mana}."
@@ -1222,9 +1233,9 @@ SakuyaGoOut:
   Name: Preparativos del Viaje
   FlavorText: La ropa hace al hombre y el vestido hace a la doncella.
 SakuyaSleep:
-  Description: "Agrega un |Arcoíris| a la mano.\nTermina el turno de {PlayerName}."
+  Description: "Agrega un |Resplandor| a la mano.\nTermina el turno de {PlayerName}."
   Name: Breve Descanso
-  UpgradedDescription: Agrega un |Arcoíris| a la mano.
+  UpgradedDescription: Agrega un |Resplandor| a la mano.
   FlavorText: El mejor uso para detener el tiempo.
 SakuyaDefenseRetain:
   Name: Vigilancia
@@ -1237,12 +1248,14 @@ VampireHunter:
   FlavorText: Después de que Sakuya fuera una empleada de la Mansión Scarlet Devil
     esta carta pasó a llamarse "Cazadora de Sueldos".
 MihuanJack:
-  Description: Al comienzo de cada turno de {PlayerName}, gana {Value1} |Pulso Temporal|.
+  Description: Al comienzo de cada turno de {PlayerName}, gana {Value1} de |Pulso
+    Temporal|.
   Name: Jack the Ludo Bile
 PrepareParty:
   Description: "Coloca hasta una carta de la mano en la parte superior de la pila\
     \ de robo.\nGana {Block} de |Bloqueo|."
   Name: Preparando el Banquete
+  FlavorText: Se garantiza que no se servirán platos precocinados.
 SakuyaClock:
   Description: "Inflige {Damage} de daño.\nCuando un enemigo es derrotado usando {SelfName},\
     \ se |Exilia| y finaliza el turno de {PlayerName}. Luego, toma un turno extra."
@@ -1251,8 +1264,8 @@ SakuyaClock:
     esta función.
 LunaDial:
   Name: Crono-Espacio Privado
-  Description: "Finaliza el turno. Luego, toma un turno extra.\n|Cuando se roba|:\
-    \ {SelfName} cuesta {Mana} menos en este combate."
+  Description: "Finaliza el turno de {PlayerName}. Luego, toma un turno extra.\n|Cuando\
+    \ {SelfName} entra en la mano|: {SelfName} cuesta {Mana} menos en este combate."
 SakuyaShop:
   Name: Compra de Materiales
   Description: "Gana {Mana}.\nRoba {Value1:plural one='% carta' other='% cartas'}."
@@ -1261,10 +1274,10 @@ SakuyaShop:
 KnifeHell:
   Name: Elegancia Plateada
   Description: "Agrega |{Value1:plural one='% Cuchillo Arrojadizo' other='% Cuchillos\
-    \ Arrojadizos'}| a la mano.\nMejora todos los |Cuchillos Arrojadizos| en la mano,\
-    \ la pila de robo y la pila de descarte."
+    \ Arrojadizos'}| a la mano.\n|Mejora| todos los |Cuchillos Arrojadizos| en la\
+    \ mano, la pila de robo y la pila de descarte."
 BackOfKnife:
-  Name: Mis Cuchillos Regresarán
+  Name: Mis Cuchillas Recursivas
   Description: "Agrega un |Cuchillo Afilado Expreso| a la mano\nLuego, retira todos\
     \ los |Cuchillos Arrojadizos Exiliados| del combate. Aumenta su daño en {Value1}\
     \ por cada carta eliminada de esta manera.\n(Su daño aumentará en {IncreasedDamage}.)"
@@ -1276,18 +1289,18 @@ StopTime:
   Description: Cuando termine el turno de {PlayerName}, conserva {Value1} de maná
     aleatorio sin gastar en lugar de perderlo.
 TimeLord:
-  Description: Gana {Value1} |Pulso Temporal|.
+  Description: Gana {Value1} de |Pulso Temporal|.
   Name: Dominación del Tiempo
 TimeWalk:
-  ExtraDescription1: "|d: Finaliza el turno. Luego, {PlayerName} toma un turno extra.|\n\
+  ExtraDescription1: "|d:Finaliza el turno de {PlayerName}. Luego, toma un turno extra.|\n\
     Sólo el primer {SelfName} tendrá el efecto en cada combate."
-  Description: "Finaliza el turno. Luego, {PlayerName} toma un turno extra.\nSólo\
+  Description: "Finaliza el turno de {PlayerName}. Luego, toma un turno extra.\nSólo\
     \ el primer {SelfName} tendrá el efecto en cada combate."
   Name: Paseo en el Tiempo
   FlavorText: Incluso cuando su coste se nerfeo, sigue siendo demasiado fuerte.
 LunaClock:
-  Description: Finaliza el turno. Luego, toma un turno extra. Los ataques de {PlayerName}
-    no infligen daño durante ese turno extra.
+  Description: Finaliza el turno de {PlayerName}. Luego, toma un turno extra. Los
+    ataques de {PlayerName} no infligen daño durante ese turno extra.
   Name: Reloj Lunar
 PerfectServant:
   Name: Sirvienta Perfecta
@@ -1314,7 +1327,7 @@ SakuyaDetective:
     juego de investigación criminal.
 TimeAuraAttack:
   Name: Magia del Tiempo
-  Description: "Inflige {Damage} de daño.\nGana {Value1} |Pulso Temporal|."
+  Description: "Inflige {Damage} de daño.\nGana {Value1} de |Pulso Temporal|."
 LightSpeed:
   Name: C. Rebote
   Description: "Inflige {Damage} de daño.\nSi se descartó una carta en este turno,\
@@ -1325,12 +1338,12 @@ SilverBlade:
   FlavorText: Señorita Sakuya, por favor lléveme a la Dimensión Dorada.
 ClockCorpse:
   Name: Cadáver del Reloj
-  Description: Finaliza el turno. Luego, toma un turno extra. No se pueden robar cartas
-    fuera de la fase de robo durante ese turno extra.
+  Description: Finaliza el turno de {PlayerName}. Luego, toma un turno extra. No se
+    pueden robar cartas fuera de la fase de robo durante ese turno extra.
 ExtraTurnEveryone:
   Name: Expansión del Crono-Espacio
-  Description: "Finaliza el turno. Luego, toma un turno extra.\nLos enemigos también\
-    \ toman un turno extra la próxima vez que sean su turno."
+  Description: "Finaliza el turno de {PlayerName}. Luego, toma un turno extra.\nLos\
+    \ enemigos también toman un turno extra la próxima vez que sean su turno."
 SakuyaTea:
   ExtraDescription1: "Roba {Value1:plural one='% carta' other='% cartas'}.\n|d:Debut:\
     \ Cura {Value2} de vida. {SelfName} cuesta {Mana} menos en este combate.|"
@@ -1352,7 +1365,7 @@ CleanRoom:
     \ combate."
   Name: Limpieza de Habitación
 DangerousMagician:
-  Description: "Siempre que un |Cuchillo Arrojadizo| se activa, gana {Value1} |Pulso\
+  Description: "Siempre que un |Cuchillo Arrojadizo| se activa, gana {Value1} de |Pulso\
     \ Temporal|.\nAgrega {Value2} |{Value2:plural one='Cuchillo Arrojadizo' other='Cuchillos\
     \ Arrojadizos'}| a la pila de robo."
   Name: Ilusionista Peligrosa
@@ -1377,8 +1390,8 @@ DropToKnife:
 BrokenTimeline:
   Name: Línea Temporal Rota
   FlavorText: No puedo aguantar en esta línea temporal, siguiente partida.
-  Description: Finaliza el turno. Luego, toma un turno extra. No se ganara maná de
-    la base de maná al comienzo de este turno extra.
+  Description: Finaliza el turno de {PlayerName}. Luego, toma un turno extra. No se
+    ganara maná de la base de maná al comienzo de este turno extra.
 SakuyaSpeedup:
   Name: Acelerar el Tiempo
   Description: Duplica el |Pulso Temporal| actual.
@@ -1386,7 +1399,8 @@ SakuyaSpeedup:
 DefenseDraw:
   Name: Ciclo Lunar
   Description: "Gana {Block} de |Bloqueo|.\nRoba {Value1:plural one='% carta' other='%\
-    \ cartas'}.\n|Cuando se roba|: {SelfName} cuesta {Mana} menos en este combate."
+    \ cartas'}.\n|Cuando {SelfName} entra en la mano|: {SelfName} cuesta {Mana} menos\
+    \ en este combate."
 ExileMagic:
   Name: Magia Cambiante
   Description: "|Exilia| hasta {Value1:plural one='% carta' other='% cartas'} de la\
@@ -1397,7 +1411,10 @@ SakuyaInvestigate:
     \ {SelfName} del |Exilio| a la mano."
 SakuyaAttackX:
   Name: Propulsión Plateada
-  Description: '|Por cada {Mana} gastado|: Inflige {Damage} de daño.'
+  Description: '|Por cada {Mana} gastado|: Inflige {Damage} de daño.
+
+    Los ataques sobrantes se dirigirán a otro enemigo aleatorio y continuarán infligiendo
+    daño si el objetivo seleccionado es derrotado.'
 SakuyaGraze:
   Description: "Gana {Shield} de |Barrera|.\nGana {Value1} de |Evasión|.\nCuando se\
     \ baraja la pila de robo, se devuelve {SelfName} de la pila de descarte a la mano."
@@ -1409,7 +1426,7 @@ SakuyaFuneral:
     \ a la mano. |Cuesta temporalmente| {Mana}."
 FakeTimeline:
   Description: "Gana {Block} de |Bloqueo|.\nInflige {Damage} de daño a cada enemigo.\n\
-    Gana {Value1} |Pulso Temporal|."
+    Gana {Value1} de |Pulso Temporal|."
   Name: Línea de Tiempo Imaginaria
 LoyalMaid:
   Name: Sirvienta Leal
@@ -1423,10 +1440,10 @@ SpecialClock:
 SakuyaDio:
   Name: ¡Tu eres el Siguiente!
   Description: "Cuando un |Cuchillo Arrojadizo| es usado, ahora también aplicara {Value1}\
-    \ de |Marcado|.\nFinaliza el turno. Luego, {PlayerName} toma un turno extra. Durante\
-    \ ese turno extra, agrega |{Value2:plural one='% Cuchillo Arrojadizo' other='%\
-    \ Cuchillos Arrojadizos'}| a la mano en lugar de robar cartas durante la fase\
-    \ de robo."
+    \ de |Marcado|.\nFinaliza el turno de {PlayerName}. Luego, toma un turno extra.\
+    \ Durante ese turno extra, agrega |{Value2:plural one='% Cuchillo Arrojadizo'\
+    \ other='% Cuchillos Arrojadizos'}| a la mano en lugar de robar cartas durante\
+    \ la fase de robo."
   FlavorText: ¡Tsugi wa kisamada!
 TunnelEffect:
   Name: Túnel Cuántico
@@ -1456,7 +1473,7 @@ BladePower:
     \ la mano)"
 SakuyaUsage2:
   Name: Uso Correcto de Sakuya
-  Description: Finaliza el turno. Luego, {PlayerName} toma un turno extra.
+  Description: Finaliza el turno de {PlayerName}. Luego, toma un turno extra.
   FlavorText: Hacer las tareas del hogar deteniendo el tiempo.
 NazrinBaota:
   FlavorText: "\"¡No uses grandes láseres en el túnel!\"\n- Kurodani Yamame"
@@ -1500,7 +1517,8 @@ PlayWithWater:
   UpgradedDescription: "Roba {Value1:plural one='% carta' other='% cartas'}.\nDescarta\
     \ hasta una carta."
 NitoriUnderWater:
-  Description: Gana |Camuflaje Óptico| por {Value1} turno{Value1:plural one='' other='s'}.
+  Description: "Gana {Block} de |Bloqueo|.\nRoba {Value1} carta{Value1:plural one=''\
+    \ other='s'}."
   Name: Manta Acuática
   FlavorText: Cuando estas bajo el agua, la letalidad del danmaku se reduce considerablemente.
 RumiaBlock:
@@ -1617,7 +1635,8 @@ YuetuInvincible:
   FlavorText: Escapar del mundo purificado, al paraíso de la inmundicia.
 KokoroAttack:
   Name: Erupción Melancólica
-  Description: "Inflige {Damage} de daño a cada enemigo.\nDescarta una carta aleatoria."
+  Description: "Inflige {Damage} de daño a cada enemigo.\nRoba {Value1} carta{Value1:plural\
+    \ one='' other='s'}."
   FlavorText: Está seriamente preocupada por la cuestión de qué comer en su próxima
     comida.
 ShuimiUnderWater:
@@ -1633,8 +1652,8 @@ DoremyDuplicate:
     irse a dormir.
 MystiaSing:
   Name: Canción del Gorrión Nocturno
-  Description: "Aplica {Value1} |Reducción de Poder Temporal| a cada enemigo.\nGana\
-    \ {Value1} <sprite=\"Point\" name=\"Power\">.\nAgrega {Value2} |Sombra{Value2:plural\
+  Description: "Aplica {Value1} de |Reducción de Poder Temporal| a cada enemigo.\n\
+    Gana {Value1} <sprite=\"Point\" name=\"Power\">.\nAgrega {Value2} |Sombra{Value2:plural\
     \ one='' other='s'}| a la mano."
   FlavorText: ¿Puede el canto del gorrión nocturno tener el mismo timbre que una trompeta
     y una estufa de gas?
@@ -1673,6 +1692,8 @@ ShannvAttack:
 YuyukoDebuff:
   Name: Sueño Eterno
   Description: Aplica {Value1} de |Débil| y |Vulnerable|.
+  FlavorText: La gente del mundo exterior probablemente tendría más miedo de un "sueño
+    sin perder peso".
 HinaAttack:
   Name: Rueda de la Desgracia
   Description: "Inflige {Damage} de daño {Value1:plural one='% vez' other='% veces'}.\n\
@@ -1722,7 +1743,7 @@ HappyNewYear:
     \ a la mano.\nGana {Value1} de |Poder| si se elige una carta de ataque, o {Value1}\
     \ de |Espíritu| si se elige una carta de defensa."
 HuashanDefense:
-  Name: Sirviente de Golpe Relámpago
+  Name: Golpe Relámpago de Mukou
   Description: "Gana {Block} de |Bloqueo|.\nGana {Value1} de |Carga Estática| hasta\
     \ el próximo turno de {PlayerName}."
 AliceAttack:
@@ -1732,7 +1753,7 @@ XiaosanReflect:
   Name: Contraataque de Danmaku
   Description: "Gana {Shield} de |Barrera|.\nGana {Value1} de |Reflejo|."
 BailianBlack:
-  Description: "Todo las cartas de defensa, técnica y estado tienen |Exilio|. Sus\
+  Description: "Todas las cartas de defensa, técnica y estado tienen |Exilio|. Sus\
     \ costes se reducen a {Mana}."
   Name: Abraza la Oscuridad
 GrimoireStudy:
@@ -1790,22 +1811,24 @@ NiuqiDefense:
 XiaodingKill:
   Name: Ritual de Exorcismo
   Description: Si el objetivo tiene {Value1} o menos vida, es derrotado.
+  FlavorText: Esta es la carta que los conejos lunares desean purificar especialmente.
 QingeUpgrade:
   Description: "Inflige {Damage} de daño.\n|Exterminar|: |Mejora| Permanentemente\
     \ una carta."
   Name: Truco de la Ermitaña Malvada
 KokoroDance:
   Name: Danza de las Máscaras Vacías
-  Description: Cada vez que un enemigo gana un efecto negativo, le inflige {Value1}
-    de daño.
+  Description: "Cada vez que un enemigo gana un efecto negativo, le inflige {Value1}\
+    \ de daño.\nAplica {Value2} de |Reducción de Poder Temporal| a cada enemigo."
 YukariAttack:
   Name: Límite de la Vida y la Muerte
   Description: "Inflige {Damage} de daño {Value1} ve{Value1:plural one='z' other='ces'}.\n\
-    Al final del turno de {PlayerName}, si su total de vida cambió en ese turno, devuelve\
-    \ {SelfName} de la pila de descarte a la mano. |Cuesta temporalmente| {Mana}."
+    |Crecimiento|: Aumenta el daño en {Value2}.\nAl final del turno de {PlayerName},\
+    \ si su total de vida cambió en ese turno, devuelve {SelfName} de la pila de descarte\
+    \ a la mano. |Cuesta temporalmente| {Mana}."
   FlavorText: '"Existe una delgada línea entre la vida y la muerte. Ahí me encontrarás."'
 TannvCard:
-  Name: Cambiando las Tornas
+  Name: Invertir la Situación
   Description: Coloca la carta superior de la pila de robo y la de descarte a la mano.
     |Cuestan temporalmente| {Mana}.
 ChengDefense:
@@ -1826,7 +1849,7 @@ MeihongAttack:
   Description: "Pierde {Value1} de vida.\nInflige {Damage} de daño {Value2} {Value2:plural\
     \ one='vez' other='veces'}."
   Name: Ascenso del Fénix
-  FlavorText: Convierte a Aya Shameimaru en un Yakitori
+  FlavorText: Convierte a Aya Shameimaru en una Yakitori
 HuaBlock:
   Name: Posición de Batalla
   Description: "Gana {Block} de |Bloqueo|.\nGana {Value1} de |Poder Temporal|."
@@ -1894,10 +1917,6 @@ Panzi:
   Description: "Inflige {Damage} de daño.\n|Cuando {SelfName} entra en la mano|: Agrega\
     \ una |Copia| de ella a la mano."
   Name: Plato de Agua
-SnowGirlCard:
-  Name: Visita de la Yuki-Onna
-  Description: Aplica {Value1} de |Frío| a un enemigo aleatorio {Value1:plural one='%
-    vez' other='% veces'}.
 TrueMoon:
   Name: Verdadera Luna Llena
   FlavorText: Bajo la verdadera luna llena, todo es una fantasía vanidosa.
@@ -1940,18 +1959,19 @@ TiangouOrder:
 HuiyinRetain:
   Name: Puente de Regreso de Ichijou
   Description: "Devuelve hasta {Value1:plural one='% carta' other='% cartas'} de la\
-    \ pila de descarte a la mano. |Retiene| ellos en este turno.\nFinaliza el turno\
-    \ de {PlayerName}. Luego, toma un turno extra.\n|Límite de Tiempo| {Mana}."
+    \ pila de descarte a la mano. |Retenlas| en este turno.\nFinaliza el turno de\
+    \ {PlayerName}. Luego, toma un turno extra.\n|Límite de Tiempo| {Mana}."
   ExtraDescription1: "Devuelve hasta {Value1:plural one='% carta' other='% cartas'}\
-    \ de la pila de descarte a la mano. |Retiene| ellos en este turno.\nFinaliza el\
-    \ turno. Luego, {PlayerName} toma un turno extra.\n|d:Límite de Tiempo {Mana}|"
+    \ de la pila de descarte a la mano. |Retenlas| en este turno.\nFinaliza el turno\
+    \ de {PlayerName}. Luego, toma un turno extra.\n|d:Límite de Tiempo {Mana}|"
 BaitianCard:
   Name: Transmigración de Hieda
-  Description: "Gana {Block} de |Bloqueo|.\nDevuelve una carta de la pila de descarte\
-    \ a la parte superior de la pila de robo. |Cuesta temporalmente| {Value1} maná\
-    \ aleatorio menos."
+  Description: "Descarta todas las cartas de la mano y roba esa misma cantidad de\
+    \ cartas."
   FlavorText: Después de probar los medios de almacenamiento electrónico, la señorita
     Hieda no Akyuu ahora tiene aún más tiempo libre para tomar el té por la tarde.
+  UpgradedDescription: Descarta todas las cartas de la mano y roba esa misma cantidad
+    de cartas.
 PoorAttack:
   Name: Caer en la Pobreza
   Description: "Pierde {Value1} <sprite=\"Point\" name=\"Gold\">.\nInflige {Damage}\
@@ -1981,7 +2001,7 @@ FangxiangHeal:
 HehuanAttack:
   Name: Machete Maníaca
   Description: "Inflige {Damage} de daño {Value1:plural one='% vez' other='% veces'}.\n\
-    Roba {Value1:plural one='% carta' other='% cartas'}."
+    Roba {Value2:plural one='% carta' other='% cartas'}."
 QingeHeal:
   Name: Nigromancia
   Description: "Gana {Value1} de |Poder Temporal|.\nCura {Value2} de vida. Al comienzo\
@@ -2152,8 +2172,7 @@ ShanyuCard:
   Description: "Gana {Block} de |Bloqueo|.\nGana {Shield} de |Barrera|."
 SkyWater:
   Name: Milagro del Agua Celestial
-  Description: "Gana {Shield} de |Barrera|.\nRoba {Value1} carta{Value1:plural one=''\
-    \ other='s'} más durante la fase de robo."
+  Description: "Gana {Shield} de |Barrera|.\nRoba cartas hasta que la mano esté llena."
 LifeGame:
   Name: Juego de la Vida
   Description: "Las cartas que estaban adyacentes a {SelfName} |cuestan temporalmente|\
@@ -2177,7 +2196,7 @@ IceBlock:
     \ el turno de {PlayerName}."
 FairyTree:
   Name: Hogar de las Hadas
-  Description: "Siempre que una |Compañera| es convocada jugando cartas de |Compañeras|,\
+  Description: "Siempre que una |Compañera| es convocada al jugarse cartas de |Compañeras|,\
     \ gana {Value1} de |Bloqueo|."
 BrainOverclock:
   Name: Overclocking Cerebral
@@ -2185,35 +2204,33 @@ BrainOverclock:
     |Sobregiro| {Value1}."
 ColdPotion:
   Name: Liquido Refrigerante
-  Description: "Las |Pociones Inestables| también aplican |Frío| cuando se activa.\n\
+  Description: "Las |Pociones Inestables| también aplican |Frío| cuando se activan.\n\
     Agrega {Value1:plural one='% |Poción Inestable|' other='% |Pociones Inestables|'}\
     \ a la pila de robo."
-Ice:
-  Name: Glaciar
-  Description: Aplica |Frío|.
 FrostGarden:
-  Name: Jardín Escarchado
+  Name: Entrada Cool
   Description: "Aplica |Frío| a cada enemigo.\nSi tienes una |Compañera| convocada\
-    \ en la mano, {SelfName} cuesta {Mana} para jugar."
-  UpgradedDescription: "Aplica |Frío| a cada enemigo.\nRepite este efecto al comienzo\
-    \ del próximo turno de {PlayerName}.\nSi tienes una |Compañera| convocada en la\
-    \ mano, {SelfName} cuesta {Mana} para jugar."
+    \ en la mano, {SelfName} cuesta {Mana}."
   FlavorText: Aire acondicionado gratuito.
+  UpgradedDescription: "Aplicar |Frío| a cada enemigo.\nSe repite el efecto al comienzo\
+    \ del siguiente turno de {PlayerName}.\nSi hay una |Compañera| convocada en la\
+    \ mano, {SelfName} cuesta {Mana}."
 IceLance:
   Name: Lanza de Hielo
   Description: "Inflige {Damage} de daño.\nSi el objetivo tiene |Frío|, inflige {Value1}\
-    \ veces ese daño en su lugar."
+    \ veces ese daño."
   FlavorText: Se rumorea que Cirno siempre comienza a dar saltitos mientras usa esta
     carta de hechizo.
 FreezeBullet:
-  Name: Congelar Disparos
-  Description: "Gana {Block} de |Bloqueo|.\nGana {Value1} |Armadura de Escarcha|."
+  Name: Disparo Congelado
+  Description: "Gana {Block} de |Bloqueo|.\nHasta el próximo turno de {PlayerName},\
+    \ aplica |Frío| al primer enemigo que ataque a {PlayerName}."
+  FlavorText: ¡Cirno es nuestra Señora y Salvadora!
+  UpgradedDescription: "Gana {Block} de |Bloqueo|.\nHasta el próximo turno de {PlayerName},\
+    \ aplica |Frío| a los 2 primeros enemigos que ataquen a {PlayerName}."
 BlueRose:
-  Name: Rosa de Hielo
-  Description: "Inflige {Damage} de daño.\nSi el objetivo tiene |Frío|, gana {Block}\
-    \ de |Bloqueo|."
-  UpgradedDescription: "Inflige {Damage} de daño.\nSi el objetivo tiene |Frío|, gana\
-    \ {Shield} de |Barrera|."
+  Name: Rosa Fresca
+  Description: "Gana {Block} de |Bloqueo|.\nInflige {Damage} de daño."
 CirnoDraw:
   Name: Intelecto de Hada
   Description: Roba {Value1} carta{Value1:plural one='' other='s'}.
@@ -2223,15 +2240,16 @@ Tether:
   Name: Lazos
   Description: "Gana {Block} de |Bloqueo|.\nCada |Compañera| en la mano gana {Value1}\
     \ de |Influencia|."
+  FlavorText: Confía en tus amigas cuando salgas afuera.
 YouxiangMoon:
   Name: Belleza de la Naturaleza
-  Description: Al comienzo de cada turno de {PlayerName}, agrega una |Flores de Verano|
-    a la mano.
+  Description: "Al comienzo de cada turno de {PlayerName}, gana {Mana}.\nAgrega {Value1}\
+    \ |Flor{Value1:plural one='' other='es'} de Verano| a la mano."
 IceSaber:
-  Name: Espada Forjada en Hielo
-  Description: "Inflige {Damage} de daño {Value1} {Value1:plural one='vez' other='veces'}.\n\
-    Aplica |Frío|.\nDescarta cualquier cantidad de cartas azules. Inflige ese daño\
-    \ una vez más por cada carta descartada de esta manera."
+  Name: Hoja Forjada en Hielo
+  Description: "Inflige {Damage} de daño {Value1} ve{Value1:plural one='z' other='ces'}.\n\
+    Aplica |Frío|.\nDescarta cualquier numero de carta azules. Inflige ese daño una\
+    \ vez adicional por cada carta descartada de esta forma."
   FlavorText: Había una vez una espada famosa llamada "Frostmourne".
 XiangziEcho:
   Name: Eco de la Montaña
@@ -2278,10 +2296,9 @@ BailianFire:
     \ técnica aleatoria a la mano. |Cuesta temporalmente| {Mana} teniendo |Exilio|\
     \ y |Etéreo|.\n{SelfName} se activa inmediatamente."
 WhiteWorld:
-  Description: "Al comienzo de cada turno de {PlayerName}, aplica |Frío| a cada enemigo."
+  Description: "Al comienzo de cada turno de {PlayerName}, aplica |Frío| a cada enemigo.\n\
+    Aplica |Frío| a cada enemigo."
   Name: Mundo de Blanco Puro
-  UpgradedDescription: "Al comienzo de cada turno de {PlayerName}, aplica |Frío| a\
-    \ cada enemigo.\nAplica |Frío| a cada enemigo."
 SanaeMiracle:
   Description: "Inflige {Damage} de daño a cada enemigo {Value1} {Value1:plural one='vez'\
     \ other='veces'}.\nSi la pila de robo está vacía, {SelfName} cuesta {Mana} para\
@@ -2294,7 +2311,7 @@ FlanBlack:
   FlavorText: Dejando a todos atrás, la chica se dirige a la batalla, cargando con
     el peso del nombre de U.N. Owen.
 LongArm:
-  Description: "Inflige {Damage} de daño.\nSi hay {Value1} o más carta{Value1:plural\
+  Description: "Inflige {Damage} de daño.\nSi hay al menos {Value1} carta{Value1:plural\
     \ one='' other='s'} en la mano antes de jugar {SelfName}, gana {Mana}."
   Name: Braaazo Exteeensible
 CallFriends:
@@ -2307,73 +2324,62 @@ CallFriends:
   DetailText: Estas |e:cartas alternativas| tienen un coste total de 4 o menos.
 HualiIce:
   Name: Impresionante Hielo de Verano
-  UpgradedDescription: "Inflige {Damage} de daño a cada enemigo.\nAplica |Frío| a\
-    \ cada enemigo {Value2} ve{Value2:plural one='z' other='ces'}.\nSi se jugaron\
-    \ {Value1} carta{Value1:plural one='' other='s'} en este turno, {SelfName} cuesta\
-    \ {Mana}.\n({Countdown:plural one='% carta restante' other='% cartas restantes'}.)"
   Description: "Inflige {Damage} de daño a cada enemigo.\nAplica |Frío| a cada enemigo.\n\
     Si se jugaron {Value1} carta{Value1:plural one='' other='s'} en este turno, {SelfName}\
-    \ cuesta {Mana}.\n({Countdown:plural one='% carta restante' other='% cartas restantes'}.)\n"
-  UpgradedNonbattleDescription: "Inflige {Damage} de daño a cada enemigo.\nAplica\
-    \ |Frío| a cada enemigo {Value2} ve{Value2:plural one='z' other='ces'}.\nSi se\
-    \ jugaron {Value1} carta{Value1:plural one='' other='s'} en este turno, {SelfName}\
-    \ cuesta {Mana}."
+    \ cuesta {Mana}.\n({Countdown:plural one='% carta restante' other='% cartas restantes'}.)"
   NonbattleDescription: "Inflige {Damage} de daño a cada enemigo.\nAplica |Frío| a\
     \ cada enemigo.\nSi se jugaron {Value1} carta{Value1:plural one='' other='s'}\
-    \ en este turno, {SelfName} cuesta {Mana}.\n"
+    \ en este turno, {SelfName} cuesta {Mana}."
 ForeverCool:
   Name: Eterna Fría Época de Fantasía
-  Description: "Después de que una |Compañera| use la |a:Habilidad Activa| o |u:Habilidad\
-    \ Definitiva|, aplica |Frío| a un enemigo aleatorio.\nSiempre que un enemigo gana\
-    \ |Frío|, una |Compañera| aleatoria en la mano gana {Value1} de |Influencia|."
+  Description: "Cuando la |Compañera| use la |a:Habilidad Activa| o |u:Habilidad Definitiva|,\
+    \ aplica |Frío| a un enemigo aleatorio.\nSiempre que un enemigo gana |Frío|, una\
+    \ |Compañera| aleatoria en la mano gana {Value1} de |Influencia|."
 IceBarrier:
   Name: Barrera de Hielo
-  Description: Gana {Value1} |Armadura de Escarcha|.
+  Description: Gana {Value1} de |Armadura de Escarcha|.
 MarisaHoldCard:
   Description: "Elige hasta {Value1} {Value1:plural one='carta' other='cartas'} en\
-    \ la mano. |Retenlo| durante un turno.\nGana {Block} de |Bloqueo|."
+    \ la mano. |Retenlo{Value1:plural one='' other='s'}| durante un turno.\nGana {Block}\
+    \ de |Bloqueo|."
   Name: Problemas de Despedida
   FlavorText: '"¡Oye, no tires eso! Quizás te resulte útil más adelante."'
 UnlimitedTime:
   Description: "Elige 1 de {Value1} cartas con |Límite de Tiempo| para agregarla a\
     \ la mano. |Cuesta temporalmente| {Mana}, teniendo |Exilio| y |Etéreo|, \nEl |Límite\
-    \ de Tiempo| se elimina."
+    \ de Tiempo| se remueve."
   Name: Parada de Tiempo Perfecta
   FlavorText: Disculpe, tengo tiempo ilimitado.
 ZeroK:
   Name: Cero Absoluto
-  Description: "Aumenta el daño infligido al acumular |Frío| {Value1} vez mas.\nAplica\
-    \ |Frío| a cada enemigo."
+  Description: "Aumenta el daño infligido al acumular |Frío| {Value1:plural one='%\
+    \ vez' other='% veces'}.\nAplica |Frío| a cada enemigo."
 Blizzard:
   Name: Ventisca
   Description: "Inflige {Damage} de daño a cada enemigo.\nAplica |Frío| a cada enemigo.\n\
-    Si hay una |Letty, Encarnación del Invierno| convocada en la mano, repite estos\
-    \ efectos al comienzo del próximo turno de {PlayerName}."
+    Mira la carta en la parte inferior de la pila de robo. Si es azul, repite este\
+    \ efecto al comienzo del próximo turno de {PlayerName}."
 IceMatrix:
   Name: Matriz Congelada
   Description: "Siempre que {PlayerName} aplica |Frío| a un enemigo, gana {Value1}\
-    \ |Armadura de Escarcha|.\nAplica |Frío| a cada enemigo."
+    \ |Armadura de Escarcha|.\nGana {Value2} de |Armadura de Escarcha|."
 FreezeToIce:
   Name: Espécimen Congelado
   Description: "|Exilia| hasta {Value1} carta{Value1:plural one='' other='s'} en la\
-    \ mano. Agrega esa misma cantidad de {Value1:plural one='Glaciar' other='Glaciares'}\
-    \ a la mano."
-  FlavorText: Su uso en el Santuario Moriya está prohibido.
+    \ mano. Agrega esa misma cantidad de |Ala{Value1:plural one='' other='s'} de Hielo|\
+    \ en la pila de robo."
+  FlavorText: ¡Ustedes dos son mis alas (Literalmente)!
+  UpgradedDescription: "|Exilia| hasta {Value1} carta{Value1:plural one='' other='s'}\
+    \ en la mano, pila de robo y/o pila de descarte. Agrega esa misma cantidad de\
+    \ |Ala{Value1:plural one='' other='s'} de Hielo| en la pila de robo."
 FairyOnIce:
   Name: Hada sobre Hielo
-  Description: "Roba {Value1} carta{Value1:plural one='' other='s'}.\nPor cada enemigo\
-    \ que tiene |Frío|, {PlayerName} gana {Value2} de |Evasión|. "
-CirnoFestival:
-  Name: Infiltración en el Banquete
-  Description: "Gana {Value1} de |Evasión|.\n{Value2} carta{Value2:plural one=' aleatoria'\
-    \ other='s aleatorias'} en la mano |cuesta{Value2:plural one='' other='n'} temporalmente|\
-    \ 1 maná aleatorio menos."
-  FlavorText: Una tipa extraña logró colarse en el banquete de celebración para la
-    operación especial contra los lunarianos.
+  Description: "Agrega {Value1} |Ala{Value1:plural one='' other='s'} de Hielo| a la\
+    \ pila de robo.\nGana {Value2} de |Evasión|. "
 DeepFreeze:
   Name: Danza de Carámbanos
-  Description: "Inflige {Damage} de daño a cada enemigo.\nAplica |Frío| a cada enemigo.\
-    \ Si un enemigo ya tiene |Frío|, en su lugar aplica |Congelación Profunda| a ellos."
+  Description: "Cada vez que se juega una carta azul, {PlayerName} gana {Value1} de\
+    \ |Poder Temporal|."
 FairyTeam:
   Name: Gran Guerra de Hadas
   Description: "Elige cualquier número de |Compañeras| en la mano y |Exílialos|. Gana\
@@ -2387,21 +2393,12 @@ CirnoEcho:
   FlavorText: 'Soporte Técnico: Minoriko Aki'
 ColdBreath:
   Name: Aliento de Diamante
-  Description: "Inflige {Damage} de daño a un enemigo aleatorio.\nDa prioridad a los\
-    \ enemigos con |Frío|, en cuyo caso, ganas {Mana}.\nRoba {Value1} carta{Value1:plural\
-    \ one='' other='s'}."
+  Description: "Inflige {Damage} de daño.\nSi el objetivo tiene |Frío|, gana {Mana}."
   FlavorText: Puedes usar este movimiento para ganar el "The Queen of Fighters" de
     este año.
-IceGun:
-  Name: Ametralladora de Carámbanos
-  Description: "Inflige {Damage} de daño a un enemigo aleatorio {Value1} {Value1:plural\
-    \ one='vez' other='veces'}.\nEnemigos con |Frío| reciben {Value2} veces ese mismo\
-    \ daño."
-  FlavorText: Cuando la Lanza de Hielo ya no es una arma blanca.
 CirnoInForest:
   Name: A Plena Vista
-  Description: "Gana {Block} de |Bloqueo|.\n|Sobregiro| {Value1}."
-  UpgradedDescription: Gana {Block} de |Bloqueo|.
+  Description: "Gana {Block} de |Bloqueo|.\nGana {Value1} de |Evasión|."
   FlavorText: Hada del Bosque.
 MoreFriends:
   Name: Mariposa Social
@@ -2420,9 +2417,8 @@ FairyTrick:
 Xiguadao:
   FlavorText: ⑨mnislash!
   Name: Espada de Sandia
-  Description: "|Por cada {Mana} gastado|: Inflige {Damage} de daño.\nCuando el objetivo\
-    \ de {SelfName} es derrotado, si aún quedan golpes, continuara atacando eligiendo\
-    \ a un enemigo aleatorio como nuevo objetivo."
+  Description: "Inflige {Damage} de daño a un enemigo aleatorio {Value1} ve{Value1:plural\
+    \ one='z' other='ces'}.\nGana {Value2} de |Poder|."
 CirnoFire:
   Name: Hielo Inflamable
   Description: "Gana {Value1} de |Poder|.\nPor cada enemigo con |Frío|, aumentar el\
@@ -2430,50 +2426,35 @@ CirnoFire:
 FrozenThrone:
   Name: Trono de Hielo
   FlavorText: Now, we are one!
-  Description: Al comienzo de cada turno de {PlayerName}, agrega un |Glaciar+| a la
-    mano.
-  UpgradedDescription: "Al comienzo de cada turno de {PlayerName}, agrega un |Glaciar+|\
-    \ a la mano.\nAgrega inmediatamente un |Glaciar+| a la mano."
+  Description: "Agrega una |Bala de Hielo| a la mano.\nAl comienzo de cada turno de\
+    \ {PlayerName}, si no hay |Balas de Hielo| en la mano, agrega una |Bala de Hielo|\
+    \ a la mano."
 FairyWrath:
   Name: Cólera de la Naturaleza
   Description: "Inflige {Damage} de daño a cada enemigo.\nSi hay una |Daiyousei, la\
-    \ Alegre Asistente| convocada en la mano, agrega {Value1} |Flores de verano| a\
-    \ la mano."
-  UpgradedDescription: "Inflige {Damage} de daño a cada enemigo.\nSi hay una |Daiyousei,\
-    \ Asistente Animada| convocada en la mano, agrega {Value1} |Flores de verano+|\
-    \ a la mano."
-DiamondBlizzard:
-  Name: Pilar de Diamante
-  Description: "Inflige {Damage} de daño a cada enemigo.\n|Elegir|: Aplica |Frío|\
-    \ a cada enemigo; o gana {Block} de |Bloqueo|."
-  ExtraDescription1: "Inflige {Damage} de daño a cada enemigo.\nAplica |Frío| a cada\
-    \ enemigo."
-  ExtraDescription2: "Inflige {Damage} de daño a cada enemigo.\nGana {Block} de |Bloqueo|."
+    \ Alegre Asistente| convocada en la mano, agrega {Value1} |Flor{Value1:plural\
+    \ one='' other='es'} de Verano| a la mano."
 FreezeRiver:
   Name: Hielo Flotante
   Description: Coloca a la mano la carta que esta en la parte inferior de la pila
     de robo. |Cuesta temporalmente| {Mana}.
-  UpgradedDescription: Coloca a la mano la carta que esta en la parte inferior de
-    la pila de robo. |Cuesta| {Mana}.
 ColdChain:
   Name: Cadena de Logística Fría
   Description: Elige hasta {Value1} carta{Value1:plural one='' other='s'} de la pila
-    de robo y colócalo{Value1:plural one='' other='s'} a la mano. Ganará{Value1:plural
-    one='' other='n'} |Retener|.
+    de robo y colócalo{Value1:plural one='' other='s'} en la mano.
 BestFriend:
   Name: Mejores Amigas
   Description: "Elige hasta {Value1} carta{Value1:plural one='' other='s'} |Compañera{Value1:plural\
     \ one='' other='s'}|. Establece{Value1:plural one='' other='n'} su |Influencia|\
     \ al máximo."
 PlayWithWaste:
-  Name: Buceo en la Basura
+  Name: Rebuscar en la Basura
   Description: "Elige 1 de {Value1} cartas |Herramientas| no raras para agregarla\
     \ a la mano.\nSe considera una |Copia| y tiene |Limitado【1】|."
 SummerIce:
   Name: Granizado de Verano
-  Description: "Inflige {Damage} de daño a un enemigo aleatorio {Value1} ve{Value1:plural\
-    \ one='z' other='ces'}.\nGana {Mana} al comienzo del siguiente turno."
-  FlavorText: ¡Intenta que tu cerebro se congele por comer demasiado hielo raspado!
+  Description: "Gana {Mana} al comienzo del siguiente turno."
+  FlavorText: Tu paquete llegará un turno más tarde.
 Opt:
   Name: En Hielo Frágil
   Description: "Revela la carta superior de la pila de robo, elige si será enviado\
@@ -2486,12 +2467,17 @@ CirnoConsider:
   ExtraDescription2: Roba {Value1} carta{Value1:plural one='' other='s'}.
 ColdSnap:
   Name: Frescor Rápido
-  Description: "Gana {Block} de |Bloqueo|.\nRoba {Value1} carta{Value1:plural one=''\
-    \ other='s'}.\nColoca una carta de la mano y envíalo a la parte inferior de la\
-    \ pila de robo."
+  Description: "Coloca las {Value1} cartas azules que están el parte superior de la\
+    \ pila de robo hacia la mano.\nGana {Value2} de |Barrera| por cada carta colocada\
+    \ en la mano de esta manera."
+  ExtraDescription1: "Coloca las {Value1} cartas azules que están el parte superior\
+    \ de la pila de robo hacia la mano.\nGana {Value2} de |Barrera| por cada carta\
+    \ colocada en la mano de esta manera.\n(Queda{BlueCount:plural one='' other='n'}\
+    \ {BlueCount} carta{BlueCount:plural one=' azul' other='s azules'} en la pila\
+    \ de robo)"
 SummerParty:
   Name: Fiesta de Escarcha
-  Description: "Gana {Value1} |Armadura de Escarcha|.\nCada |Compañera| en la mano\
+  Description: "Gana {Value1} de |Armadura de Escarcha|.\nCada |Compañera| en la mano\
     \ ganan {Value2} de |Influencia|."
 FairyAllOut:
   Name: Chicas, Manos a la Obra
@@ -2549,8 +2535,9 @@ Lunatic:
     {Value2} de vida.
 FruitShake:
   Name: Deliciosos Helados de Frutas
-  Description: "Inflige {Damage} de daño a cada enemigo.\nSi una |Compañera| fue convocada\
-    \ en este turno, {SelfName} cuesta {Mana} para jugar."
+  Description: "Inflige {Damage} de daño a cada enemigo. Aplica |Frío| a cada enemigo\
+    \ al golpear.\nSi una |Compañera| fue convocada en este turno, {SelfName} cuesta\
+    \ {Mana} para jugar."
   FlavorText: ¡Sabor a frutas tropicales, fresco y delicioso!
 DayaojingFriend:
   Description: '{FriendP}Inflige {Damage} de daño a un enemigo aleatorio.'
@@ -2604,6 +2591,7 @@ LunaFriend:
   ExtraDescription2: "{FriendU}Gana |Perfección| por {Value2} turno{Value2:plural\
     \ one='' other='s'}."
   Name: Luna, Silenciosa Luz Lunar
+  FlavorText: Investiga sigilosamente, sin hacer un solo sonido.
 LeidiFriend:
   Name: Letty, Encarnación del Invierno
   ExtraDescription2: '{FriendU}Inflige {Damage} de daño y aplica |Frío| a cada enemigo.'
@@ -2636,9 +2624,9 @@ ClownpieceFriend:
   ExtraDescription2: '{FriendU}Gana {Mana} y agrega una |Locura| a la pila de descarte.'
   Name: Clownpiece, Hada Lunática
 LarvaDefense:
-  Description: "Gana {Block} de |Bloqueo|.\nAplica {Value1} de |Débil| y |Vulnerable|\
-    \ a cada enemigo.\nSi hay una |Larva, Diosa de la Noche Eterna| convocada en la\
-    \ mano, aplica {Value2} de |Veneno| a cada enemigo."
+  Description: "Gana {Block} de |Bloqueo|.\nAplica {Value1} de |Débil| a cada enemigo.\n\
+    Si hay una |Larva, Diosa de la Noche Eterna| convocada en la mano, aplica {Value2}\
+    \ de |Veneno| a cada enemigo."
   Name: Aleteos del Vuelo
   FlavorText: Necesitas valor para volar mientras sigues a Larva.
 FakeCard:
@@ -2652,7 +2640,7 @@ HistoryCard:
 YouxiangAttack:
   Description: "Inflige {Damage} de daño.\n|Por cada {Mana} gastado|: Inflige {Value1}\
     \ más de daño.\nSi se gastó al menos {Value2} de maná, este daño de se vuelve\
-    \ |Preciso|."
+    \ |Certero|."
   Name: Florecimiento de Gensokyo
 GainDollSlot:
   Name: Gana una Ranura de Muñeca
@@ -2666,8 +2654,8 @@ TriggerAllPassive:
 HuiyeAttack:
   Name: Mar de Árboles de Hourai
   Description: "|Por cada maná gastado de un color diferente|: Inflige {Damage} de\
-    \ daño a cada enemigo.\nSi se gastó al menos {Value2} de maná, devuelve hasta\
-    \ {Value1} carta{Value1:plural one='' other='s'} del |Exilio| a la mano."
+    \ daño a cada enemigo.\nSi se gastó al menos {Value2} manás, devuelve hasta {Value1}\
+    \ carta{Value1:plural one='' other='s'} del |Exilio| a la mano."
 SanaeRestart:
   Name: El Día en que el Mar se Dividió
   Description: "Devuelve cualquier cantidad de cartas en la mano y de la pila de descarte\
@@ -2705,10 +2693,6 @@ AliceAttackW:
 AliceAttackB:
   Description: Inflige {Damage} de daño.
   Name: Regreso a la Inanimación
-KoishiMove:
-  Name: Acto Inconsciente
-  Description: "Elige uno, mientras entras en un |Estado Mental| aleatorio:\n- Inflige\
-    \ {Damage} de daño a un enemigo aleatorio.\n- Gana {Block} de |Bloqueo|."
 LoveFire:
   Name: Ascuas del Amor
   ExtraDescription1: "Inflige {Damage} de daño.\nGana {SavedMana}.\n|Por cada {Mana}\
@@ -2720,7 +2704,7 @@ LoveFire:
     \ el maná guardado para la próxima vez que se juegue {SelfName}."
 BabyDream:
   Name: Sueño del Embrión
-  Description: Todas las cartas |básicas| cuestan temporalmente {Mana} y ganan |Eco|.
+  Description: "Inflige {Damage} de daño a cada enemigo.\nEntra en el estado |Serenidad|."
 UpgradeDoll:
   Name: Bunraku de la Doncella
   Description: Mejora una |e:Muñeca Shanghai|.
@@ -2738,6 +2722,7 @@ MojingShanjie:
   Name: Frontera de Exorcismo
   Description: Elige 1 de {Value1} cartas de defensa aleatorias para agregarla a la
     mano. |Cuesta temporalmente| {Mana}.
+  FlavorText: La aleatoriedad es un elemento de las prácticas religiosas.
 Danxiangsi:
   Name: Amor no Correspondido
   Description: "Gana {Value1} de |Poder|.\n|Cuando se retiene|: Aumenta el |Poder|\
@@ -2763,11 +2748,6 @@ QinchunPanni:
   ExtraDescription2: "|Sin Pasión|: Inflige {Damage} de daño al enemigo con menos\
     \ vida.\n|d:Con Pasión: Gana {Block} de Bloqueo y roba {Value1:plural one='% carta'\
     \ other='% cartas'}.|"
-MrBulb:
-  Name: Señor Bombilla
-  Description: "Inflige {Damage} de daño a cada enemigo.\nGana {Mana}.\nSi los tres\
-    \ |Estados Mentales| diferentes fueron activados en este turno, {SelfName} cuesta\
-    \ <sprite=\"ManaSprite\" name=\"0\"> para jugar."
 PerfectCrime:
   Name: Crimen Perfecto
   Description: "Roba el |Espíritu|, |Evasión|, |Amuleto|, |Camuflaje Óptico| y |Perfección|\
@@ -2777,39 +2757,22 @@ PoisonTeaParty:
   Description: "{PlayerName} gana {Value1} de vida y {Value1} de |Veneno|.\nAplica\
     \ {Value2} de |Veneno|."
 KisumeAttack:
-  Name: Aparición en un Balde
+  Name: Aparición del Tsurube-Otoshi
   Description: "Gana {Block} de |Bloqueo|.\nInflige {Damage} de daño.\nSi {SelfName}\
     \ fue la primera carta jugada en este turno, aplica {Value1} de |Marcado|."
 ShirenKunchong:
   Name: Insecto Caníbal
   Description: "Inflige {Damage} de daño a cada enemigo.\nCada vez que un enemigo\
     \ gana un |Efecto Negativo|, {PlayerName} gana {Value1} de |Bloqueo|."
-KoishiMoveAttack:
-  Name: Mirar Esto
-  Description: "Inflige {Damage} de daño a un enemigo aleatorio y entra en el estado\
-    \ |Pasión|.\n(Los ataques se vuelven |Certeros| y se puede gastar el |Amor| para\
-    \ duplicar el daño)."
-  ExtraDescription1: "Inflige {Damage} de daño a un enemigo aleatorio y entra en el\
-    \ estado |Serenidad|.\n(Gana maná al salir del estado)."
-  ExtraDescription2: "Inflige {Damage} de daño a un enemigo aleatorio y entra en el\
-    \ estado |Epifanía|.\n(No se descarta cartas ni maná)."
-KoishiMoveDefense:
-  Name: Mirar Eso
-  Description: "Gana {Block} de |Bloqueo| y entra en el estado |Pasión|.\n(Los ataques\
-    \ se vuelven |Certeros| y se puede gastar el |Amor| para duplicar el daño)."
-  ExtraDescription1: "Gana {Block} de |Bloqueo| y entra en el estado |Serenidad|.\n\
-    (Gana maná al salir del estado)."
-  ExtraDescription2: "Gana {Block} de |Bloqueo| y entra en el estado |Epifanía|.\n\
-    (No se descarta cartas ni maná)."
 AnimalSpirit:
   Description: "Todas las demás cartas en la mano estarán poseídas por los espíritus\
-    \ de los animales, otorgándoles uno de los siguientes efectos:\nLobo: Ganan |Eco|.\n\
-    Nutria: Ganan |Reponer|.\nÁguila: Cuestan temporalmente {Mana}."
-  Name: Alzamiento del Reino de las Bestias
-  UpgradedDescription: "Todas las demás cartas en la mano y {Value1} carta{Value1:plural\
-    \ one='' other='s'} en la pila de robo estarán poseídas por los espíritus de los\
-    \ animales, otorgándoles uno de los siguientes efectos:\nLobo: Ganan |Eco|.\n\
-    Nutria: Ganan |Reponer|.\nÁguila: Cuestan temporalmente {Mana}."
+    \ de los animales, otorgándoles uno de los siguientes efectos:\n|r:Lobo|: Ganan\
+    \ |Eco|.\n|g:Nutria|: Ganan |Reponer|.\n|p:Águila|: |Cuestan temporalmente| {Mana}."
+  Name: Ruta del Reino Animal del Infierno
+  UpgradedDescription: "Roba {Value1} carta{Value1:plural one='' other='s'}.\nTodas\
+    \ las demás cartas en la mano estarán poseídas por los espíritus de los animales,\
+    \ otorgándoles uno de los siguientes efectos:\n|r:Lobo|: Ganan |Eco|.\n|g:Nutria|:\
+    \ Ganan |Reponer|.\n|p:Águila|: |Cuestan temporalmente| {Mana}."
 YukariFriend:
   Name: Yukari, Frontera de la Fantasía
   ExtraDescription2: '{FriendU}Al comienzo de cada turno de {PlayerName}, agrega una
@@ -2841,65 +2804,26 @@ NightMana4:
     \ maná más para jugar.\nDespués de que se juega {FreezeTimes} carta{FreezeTimes:plural\
     \ one='' other='s'}, se |Exilia| una {SelfName} en la mano."
 WuyishiDNA:
-  Description: "Entra en el estado |Epifanía|. Termina el turno. Luego, toma un turno\
+  Description: "Entra en el estado |Fuga|. Termina el turno. Luego, toma un turno\
     \ extra.\nAl final del turno de {PlayerName}, si {PlayerName} no está en el estado\
-    \ |Epifanía|, pierde la partida."
-  Name: Genética del Subconsciente
+    \ |Fuga|, pierde la partida."
+  Name: Proyección Astral
 AyaNewsAliceSp:
   Name: Bunbunmaru - Especial de Alice
   Description: '|Al final del turno|: Pierde {Value1} de |Espíritu|.'
   FlavorText: ¡Una edición especial sobre la Exposición de la Capital Lunar! Detalla
     los chismes que rodean a {PlayerName}.
-RelianJingji:
-  Name: Espinas Apasionadas
-  Description: "Inflige {Damage} de daño.\n|Cuando se juega una carta adyacente|:\
-    \ Aumenta el daño de {SelfName} en {Value1} la próxima vez que se juega."
-PiankeNingjing:
-  Name: Recuperar la Conciencia
-  UpgradedDescription: "Gana de {Block} de |Bloqueo|.\nSi es posible, se sale del\
-    \ |Estado mental| actual y roba {Value1} carta{Value1:plural one='' other='s'}."
-  Description: "Gana de {Block} de |Bloqueo|.\nSi es posible, se sale del estado |Serenidad|\
-    \ y roba {Value1} carta{Value1:plural one='' other='s'}."
-Yehuchan:
-  Name: Delirios de Iluminación
-  Description: "Ganar {Value1} de |Evasión| y {Value2} de |Bloqueo|.\n|Instinto|:\
-    \ Entra en el estado |Epifanía|."
-HuiguiLizhi:
-  Description: Al final del turno de {PlayerName}, entra en el estado |Serenidad|.
-  Name: Regreso a la Cordura
 YaoguaiNaodianbo:
   Name: EGG Youkai
-  Description: "Inflige {Damage} de daño y gana {Value1} de |Amor|.\n|Instinto|: Gana\
-    \ {Mana}."
+  Description: "Inflige {Damage} de daño y entra en el estado |Pasión|.\n|Instinto|:\
+    \ Gana {Mana}."
 YoubiKongjuzheng:
   Name: Claustrofobia
   Description: "Gana {Block} de |Bloqueo|.\n|Instinto|: Gana {Shield} de |Barrera|."
-BuruDiankuang:
-  Name: Descender en la Locura
-  Description: Gana {Mana} y entra en el estado |Pasión|.
-  UpgradedDescription: "Gana {Mana} y entra en el estado |Pasión|.\nRoba {Value1}\
-    \ carta{Value1:plural one='' other='s'} de ataque."
-XinliZhenliao:
-  Name: Diagnosis Mental
-  Description: "Elige una |Prescripción| para agregarla a la mano.\n- Entra en el\
-    \ estado |Pasión|.\n- Entra en el estado |Serenidad|.\n- Entra en el estado |Epifanía|."
-XinliBenwo:
-  Name: Prescripción -Pasión-
-  Description: Entra en el estado |Pasión|.
-XinliChaowo:
-  Name: Prescripción -Serenidad-
-  Description: Entra en el estado |Serenidad|.
-XinliDunwu:
-  Name: Prescripción -Epifanía-
-  Description: Entra en el estado |Epifanía|.
 DNARain:
   Description: "Inflige {Damage} de daño a cada enemigo.\n|Al entrar en un Estado\
     \ Mental|: Aumenta el daño de {SelfName} en {Value1}."
   Name: Escopeta de ADN
-MeihaoHuiyi:
-  Name: Cálidos Recuerdos
-  Description: '|Cuando se juega una carta adyacente|: Gana {Block} de |Bloqueo| y
-    |Mejora| una carta aleatoria.'
 ZhuozhuangChengzhang:
   Name: Crecimiento Saludable
   Description: Al final del turno de {PlayerName}, agrega {Value1} |Vitalidad{Value1:plural
@@ -2927,40 +2851,17 @@ LoveSeed:
   Description: "Cura {Value1} de vida y gana {TotalMana}.\n|Cuando se juega una carta\
     \ adyacente|: Aumenta el maná ganado de {SelfName} en {Mana}."
   FlavorText: Sólo déjame tomar otro mordisco y luego podrás ver las semillas.
-JianruiSixiang:
-  Name: Rorschach en Danmaku
-  Description: "Gana {Value1} de |Reflejo|.\n|Al entrar en un Estado Mental|: Devuelve\
-    \ {SelfName} de la pila de descarte a la mano."
 BenwoTouying:
   Name: Amor Ciego
   Description: "Siempre que {PlayerName} entra en el estado |Pasión|, agrega una carta\
     \ de |Ataque| |p:completamente aleatoria| a la mano. |Cuesta temporalmente| {Mana}\
     \ y tiene |Exilio|.\nEntra en el estado |Pasión|."
   FlavorText: Todos hemos soñado con ser otra versión de nosotros mismos.
-FangkongSixu:
-  Name: Mente Vacía
-  Description: "Descarta cualquier cantidad de cartas. Por cada carta descartada de\
-    \ esta manera, gana {Value1} de |Bloqueo|."
-  UpgradedDescription: Descarta cualquier cantidad de cartas. Por cada carta descartada
-    de esta manera, gana {Value1} de |Bloqueo|.
 JiyiShitihua:
   Name: Manifestación de la Memoria
   Description: "Elige una carta de ataque en la mano. Agrega una |Copia| de esa carta\
     \ a la mano que |costara temporalmente| {Mana} y tiene |Exilio|.\nInflige {Damage}\
     \ de daño."
-SelfControl:
-  Name: Autocontrol
-  Description: Siempre que {PlayerName} inflige daño por un ataque mientras está en
-    el estado |Pasión|, gana {Value1} de |Barrera|.
-  UpgradedDescription: "Siempre que {PlayerName} inflige daño por un ataque mientras\
-    \ está en el estado |Pasión|, gana {Value1} de |Barrera|.\nEntra en el estado\
-    \ |Pasión|."
-Chaofanyin:
-  Name: Hiperactiva
-  Description: Cuando una carta que no es |Copia| con |Instinto| se juega y no activa
-    su efecto de |Instinto|, agrega {Value1} |Copia{Value1:plural one='' other='s'}|
-    de ello{Value1:plural one='' other='s'} en la mano que |Cuesta{Value1:plural one=''
-    other='n'} temporalmente| {Mana} y tiene{Value1:plural one='' other='n'} |Exilio|.
 Kongxiangshang:
   Name: Autorretención Ideal
   Description: Después de jugar una carta de |Defensa Básica|, entra en el estado
@@ -2973,24 +2874,18 @@ ZuxianTuomeng:
     \ |Exilio|."
 ChaoyueZiwo:
   Name: Trascendencia
-  Description: Al final del turno de {PlayerName}, si está en el estado |Serenidad|,
+  Description: Al comienzo del turno de {PlayerName}, si está en un |Estado Mental|,
     gana {Value1} de |Poder| y |Espíritu|.
-  UpgradedDescription: "Al final del turno de {PlayerName}, si está en el estado |Serenidad|,\
-    \ gana {Value1} de |Poder| y |Espíritu|.\nEntra en el estado |Serenidad|."
 Beiyanwu:
   Name: Filosofía del Despreciado
   Description: "|Exilia| las cartas adyacentes de {SelfName}. Por cada carta |Exiliada|\
     \ de esta manera, gana {Mana} y roba {Value1} carta{Value1:plural one='' other='s'}."
 QiangweiDiyu:
   Name: Rosa del Infierno
-  Description: Gana {Value1} de |Amor|.
-Naodiantu:
-  ExtraDescription1: Inflige {Damage} de daño al enemigo con más vida.
-  Name: Electroencefalógrafo
-  Description: '|Elegir|: Inflige {Damage} de daño al enemigo con más vida, u gana
-    {Block} de |Bloqueo| y aumenta el daño del próximo ataque de {SelfName} en {Value1}.'
-  ExtraDescription2: Gana {Block} de |Bloqueo| y aumenta el daño del próximo ataque
-    de {SelfName} en {Value1}.
+  Description: "Gana {Value1} |Rosa del Infierno|.\nSiempre que una carta |Básica|\
+    \ entra en la mano, gana {Value2} |Rosa del Infierno| y roba una carta.\n(|Rosa\
+    \ del Infierno|: Siempre que una carta |Básica| entre en la mano, inflige esa\
+    \ misma cantidad de daño a un enemigo aleatorio.)"
 MeilingFriend:
   Name: Meiling, Guardiana Negligente
   Description: '{FriendS}Gana {Graze} de |Evasión|.
@@ -3009,23 +2904,15 @@ PatchouliFriend:
   ExtraDescription1: '{FriendA}Gana {Value1} de |Poder| y |Espíritu|. Gana {Power}
     <sprite="Point" name="Power">.'
   FlavorText: '"Agitar, Agitar, Sacudir, Agitar."'
-GududeXin:
-  Name: Corazón Solitario
-  Description: Gana {Value1} de |Amor|.
-  UpgradedDescription: "Gana {Value1} de |Amor|.\n|Debut|: Gana {Value1} de |Amor|\
-    \ adicional."
-HeartDance:
-  Name: Danza del Corazón
-  Description: "Inflige {Damage} de daño.\nEntra en el estado |Serenidad|."
 ReimuHuashan:
   Description: "|Exilia| una carta en la mano. Gana {Value2} <sprite=\"Point\" name=\"\
     Power\">.\nSi la carta |Exiliada| de esta manera es una carta de |Habilidad|,\
     \ gana {Value1} de vida máxima.\nEste efecto sólo puede ocurrir una vez por combate."
   ExtraDescription1: "|Exilia| una carta en la mano. Gana {Value2} <sprite=\"Punto\"\
-    \ name=\"Poder\">.\n|d: Si la carta Exiliada de esta manera es una carta de |Habilidad|,\
+    \ name=\"Poder\">.\n|d:Si la carta Exiliada de esta manera es una carta de |Habilidad|,\
     \ gana {Value1} de vida máxima.|\nEste efecto sólo puede ocurrir una vez por combate."
   Name: Recibir Orientación
-  FlavorText: '"Sí, claro, lo que sea".'
+  FlavorText: '"Ok, está bien, tú ganas".'
 JinziSuperExtraTurn:
   Name: Doppelgangers del Siglo
   Description: "Al final del |Turno Natural| de {PlayerName}, toma un turno extra.\n\
@@ -3060,7 +2947,7 @@ YijiEarthSpike:
   Description: Inflige {Damage} de daño y aplica {Value1} de |Débil| a cada enemigo.
   Name: Fuerza de Gion
 YijiPurify:
-  Description: Cada carta en la mano gana el efecto |Puro|, eliminando su componente
+  Description: Cada carta en la mano gana el efecto |Puro|, removiendo su componente
     de coste de maná coloreado.
   Name: Izunome
 YijiGraze:
@@ -3079,6 +2966,8 @@ TianziRock:
   UpgradedDescription: "Siempre que {PlayerName} recibe daño por un ataque, se reduce\
     \ {Value1} menos de daño.\nEste efecto no se acumula.\nA {PlayerName} no se le\
     \ puede aplicar con |Marcado|."
+  FlavorText: Les da un pequeño shock a estos mamíferos voladores, cortesía de los
+    Celestiales.
 MeilingWater:
   Description: "Gana {Value1} de |Poder|.\nColoca {Value2} carta{Value2:plural one='\
     \ de ataque aleatorio' other='s de ataques aleatorios'} desde la pila de robo\
@@ -3110,35 +2999,31 @@ AyaExtraTurn:
     |Límite de Tiempo| {Mana}."
 AyaWindGirl:
   Name: Joven Diosa del Viento
-  Description: Gana {Value1} |Joven Diosa del Viento|, se repone la |Evasión| al final
-    del turno de {PlayerName}.
+  Description: Gana {Value1} |Joven Diosa del Viento|.
   DetailText: Tener el efecto de |Joven Diosa del Viento| no dejará que la |Evasión|
     este por debajo de la cantidad de cargas de la |Chica de la Diosa del Viento|
-    al final del turno.
+    al comienzo del turno.
 DollFactory:
   Name: Taller de Muñecas
 ZhenmiaowanAbility:
-  Description: En este combate, todas las cartas cuestan {Mana} de maná menos.
+  Description: Todas las cartas cuestan {Mana} maná menos hasta el final del combate.
   Name: Magia del Mazo
 DebugAddRandomCards:
   Name: Agrega Cartas Aleatorias
-  Description: WIP
+  Description: 'Carta de prueba: Agrega {Value1} cartas a la pila de robo/descarte.'
 DebugExileDrawDiscard:
   Name: Exilia la Pila de Robo y de Descarte
-  Description: WIP
+  Description: 'Carta de prueba: |Exilia| la pila de robo/descarte.'
 DebugAddRandomCardsSlow:
   Name: Agrega Cartas Aleatorias (Lento)
-  Description: WIP
+  Description: 'Carta de prueba: Agrega lentamente {Value1} cartas a la pila de robo/descarte.'
 DebugAddDeckCards:
   Name: Agrega Cartas a la Biblioteca
-  Description: WIP
+  Description: 'Carta de prueba: Agrega {Value1} cartas aleatorias a la biblioteca.'
 DebugAddHandCards:
   Name: Exilia la Mano y luego Agrega Cartas a la Mano
-  Description: WIP
-DeployIce:
-  Name: Desplegar Glaciar
-  Description: '|Despliega| un |Glaciar|.'
-  UpgradedDescription: '|Despliega| 2 |Glaciares|.'
+  Description: 'Carta de prueba: |Exilia| la mano, luego agrega {Value1} cartas a
+    la mano.'
 Qianqiang:
   Name: Linda Falange
 DollZuzhou:
@@ -3148,6 +3033,8 @@ HuiyeMarblePhantasm:
   FlavorText: '"Princesa... por favor no uses tu habilidad en este tipo de asuntos..."'
   Description: Elige 1 de {Value1} cartas aleatorias con un coste total de X+1 para
     agregarla a la mano. |Cuesta temporalmente| {Mana} teniendo |Exilio| y |Etéreo|.
+  DetailText: Si no hay suficientes cartas únicas para el coste especificado, se producirán
+    cartas de menor coste.
 HuiyinRemove:
   DetailText: "{SelfName} no se puede generar aleatoriamente en combate y no se puede\
     \ copiar.\nCuando la carta seleccionada sea removida de la biblioteca, no será\
@@ -3168,3 +3055,287 @@ Frog:
   Name: Rana
   Description: "Esta carta ha sido maldecida.\nOriginalmente era: {CardName}"
   NonbattleDescription: Esta carta ha sido maldecida.
+AutoHousework:
+  Name: Limpieza Automatizada
+DollRepair:
+  Name: Reparación de Muñecas
+DollFangzhen:
+  Name: Falange de Muñecas
+IceBolt:
+  Description: "Inflige {Damage} de daño.\nAplica |Frío| al golpear."
+  Name: Bala de Hielo
+ShiverArmor:
+  Description: "Gana {Block} de |Bloqueo|.\nGana {Value1} de |Armadura de Escarcha|."
+  Name: Refracción de Escarcha
+GlacialSpike:
+  Name: Pequeño Glaciar
+  Description: "Inflige {Damage} de daño.\nAplica |Frío| al golpear.\nAgrega una |Bala\
+    \ de Hielo| a la mano."
+FrozenOrb:
+  Name: Orbe Congelado
+  Description: "Inflige {Damage} de daño y aplica |Frío| a cada enemigo.\nAgrega {Value1}\
+    \ |Bala{Value1:plural one='' other='s'} de Hielo| a la mano."
+ColdHearted:
+  Description: "En este turno, la |Lanza de Hielo| Inflige el triple de daño a los\
+    \ enemigos con |Frío|.\nAgrega {Value1} |{Value1:plural one='Lanza' other='Lanzas'}\
+    \ de Hielo| a la mano. |Cuesta{Value1:plural one='' other='n'} temporalmente|\
+    \ {Mana} y tiene{Value1:plural one='s' other='n'} |Exilio| y |Etéreo|."
+  Name: Venas Heladas
+ShopAttack:
+  Description: "Inflige {Damage} de daño.\nRoba {Value1} carta{Value1:plural one=''\
+    \ other='s'}."
+  Name: Misil Pepino
+ShopSearch:
+  Description: Elige una carta de ataque o de defensa de la pila de robo y colócalo
+    en la mano.
+  Name: Radar Privado
+YijiuDraw:
+  Description: "|Explora| {Scry}.\nRoba {Value1} carta{Value1:plural one='' other='s'}."
+  Name: Mensaje del Palacio del Dragón
+FutoLight:
+  Description: Todas las cartas en la mano con un coste total de 1 o más |cuestan
+    temporalmente| {Mana}.
+  Name: Banquete de Oomonoimi
+SuikaDraw:
+  Name: Reunión de la Oni Borracha
+  Description: Roba cartas hasta que queden {Value1} cartas en la mano.
+ShopDefense:
+  Name: Energía Limpia
+  Description: "Gana {Block} de |Bloqueo|.\nRoba {Value1} carta{Value1:plural one=''\
+    \ other='s'}."
+YoumuHybrid:
+  Name: Mitad Humana, Mitad Fantasma
+  Description: "|Por cada <sprite=\"ManaSprite\" name=\"W\"> gastado|: |Exilia| hasta\
+    \ {Value1} carta{Value1:plural one='' other='s'} de la mano.\n|Por cada <sprite=\"\
+    ManaSprite\" name=\"G\"> gastado|: Gana {Value2} de |Evasión|."
+  UpgradedDescription: "|Por cada <sprite=\"ManaSprite\" name=\"W\"> gastado|: |Exilia|\
+    \ hasta {Value1} carta{Value1:plural one='' other='s'} de la mano, pila de robo\
+    \ y/o pila de descarte.\n|Por cada <sprite=\"ManaSprite\" name=\"G\"> gastado|:\
+    \ Gana {Value2} de |Evasión|."
+SuperNova:
+  Name: Supernova
+  Description: "Gana {Mana}.\nColoca {Value1} carta{Value1:plural one=' de ataque\
+    \ aleatorio' other='s de ataques aleatorios'} desde la pila de robo hacia la mano."
+BeihaiWangxiang:
+  Description: "Gana {Shield} de |Barrera|.\nGana |Supresión| igual a la mitad de\
+    \ la |Barrera| actual."
+  Name: Delirios de Persecución
+SakuyaZeroDefense:
+  Description: Gana {Block} de |Bloqueo|.
+  Name: Desviar Danmaku
+YoumuAttack:
+  Description: "Inflige {Damage} de daño.\n|Exilia| una carta de la mano."
+  Name: Corte del Epítome del Corazón
+YukariFlyObject:
+  Name: Objeto Volador Superveloz
+  Description: Al comienzo del siguiente turno de {PlayerName}, inflige {Value1} daño
+    al enemigo con más vida.
+SanaeSpirit:
+  Name: Reunir Fe
+  Description: Gana {Value1} de |Espíritu|.
+YukariSwarm:
+  Description: "Inflige {Damage} de daño a cada enemigo.\nSi hay {Value1} o más carta{Value1:plural\
+    \ one='' other='s'} en el |Exilio|, inflige esa misma cantidad de daño dos veces."
+  UpgradedDescription: "|Exilia| hasta {Value2} carta{Value2:plural one='' other='s'}\
+    \ en la mano.\nInflige {Damage} de daño a cada enemigo.\nSi hay {Value1} o más\
+    \ carta{Value1:plural one='' other='s'} en el |Exilio|, inflige esa misma cantidad\
+    \ de daño dos veces."
+  Name: Nido del Noctilucae
+SanaeSummonGod:
+  Description: Al comienzo del segundo turno de {PlayerName} después de jugar {SelfName},
+    gana {Value1} de |Poder| y de |Espíritu|.
+  UpgradedDescription: Al comienzo del siguiente turno de {PlayerName}, gana {Value1}
+    de |Poder| y de |Espíritu|.
+  Name: Invocar a Take-Minakata
+SiwangLaiDian:
+  Name: Llamada Terroríficamente Linda
+  Description: "|Exilia| una carta de |Ataque| en la mano. Agrega {Value1} |Copia{Value1:plural\
+    \ one='' other='s'}| de él a la parte superior de la pila de robo.\nSi la carta\
+    \ elegida es |Básica|, la{Value1:plural one='|Copia| tiene' other='s |Copias|\
+    \ tienen'} |Reponer|."
+  UpgradedDescription: "|Exilia| una carta en la mano. Agrega {Value1} |Copia{Value1:plural\
+    \ one='' other='s'}| de él a la parte superior de la pila de robo.\nSi la carta\
+    \ elegida es |Básica|, la {Value1:plural one='|Copia| tiene' other='|Copias| tienen'}\
+    \ |Reponer|."
+MirrorTest:
+  Name: Prueba del Espejo
+  Description: "Gana {Shield} de |Barrera|.\n|Mientras está en la mano|: Si se juega\
+    \ una carta de ataque adyacente, transforma {SelfName} en una |Copia| de esa carta\
+    \ y gana {Shield} de |Barrera|."
+QingxingMeng:
+  Name: Hundirse en la Conciencia
+  Description: "Al comienzo del turno de {PlayerName}, agrega {Value1} carta{Value1:plural\
+    \ one=' Rara' other='s Raras'} |p:completamente aleatoria{Value1:plural one=''\
+    \ other='s'}| a la mano. |Cuesta{Value1:plural one='' other='n'} temporalmente|\
+    \ {Mana} y tiene{Value1:plural one='' other='n'} |Exilio| y |Etéreo|.\n{PlayerName}\
+    \ solo puede jugar {Limit} carta{Limit:plural one=' Rara' other='s Raras'} en\
+    \ cada turno."
+SunflowerDefense:
+  Name: Jardín del Sol
+  Description: "Gana {Block} de |Bloqueo|.\nAgrega {Value1} |Flor{Value1:plural one=''\
+    \ other='es'} de verano| a la mano."
+BlueZeroAttack:
+  UpgradedDescription: "Inflige {Damage} de daño.\nAplica {Value1} de |Débil|."
+  Description: Inflige {Damage} de daño.
+  Name: Marea Viva
+InspirationRed:
+  Description: Inflige {Damage} de daño a cada enemigo {Value1} {Value1:plural one='vez'
+    other='veces'}.
+  Name: Inspiración Roja
+QingeDraw:
+  Description: "Gana {Block} de |Bloqueo|.\nRoba {Value1} carta{Value1:plural one=''\
+    \ other='s'}.\nDescarta cualquier carta robada de esta manera con un coste total\
+    \ superior a 1."
+  Name: Movimiento Fetal Tao
+TakaneDefense:
+  Description: "Gana {Block} de |Bloqueo|.\n|Por cada {Mana} gastado|: Gana {Value1}\
+    \ más de |Bloqueo|."
+  Name: Profundidades del Bosque
+YonglinDraw:
+  Description: Roba {Value1} carta{Value1:plural one='' other='s'}. Las cartas robadas
+    de esta forma |cuestan temporalmente| {Mana} maná menos.
+  Name: Memorias de la Era Divina
+PatchouliGreenAttack:
+  Description: "Inflige {Damage} de daño\nSolo se puede jugarse si quedan al menos\
+    \ {Value1} manas."
+  Name: Destello de Primavera
+GreenLotus:
+  Description: Gana {Mana}.
+  Name: Loto Iluminado por la Luna
+ModuoluoSeasons:
+  Description: Agrega aleatoriamente |Salpicaduras|, |Llamas| y |Flores de verano|
+    a la mano hasta que este llena.
+  Name: Temporada Fuera de Control
+  UpgradedDescription: "Gana {Value1} de |Poder|.\nAgrega aleatoriamente |Salpicaduras|,\
+    \ |Llamas| y |Flores de Verano| a la mano hasta que este llena."
+DefaultPassion:
+  Description: "Inflige {Damage} de daño.\nEntra en el estado |Pasión|."
+  Name: Corazón Solitario
+HuiyinMoreDraw:
+  Name: Dedicación de la Profesora
+  Description: Roba {Value1} carta{Value1:plural one='' other='s'} más durante la
+    fase de robo.
+WuyunJiekong:
+  Description: "|Exilia| todas las cartas de Estado y |Desgracia| en la mano, pila\
+    \ de robo y pila de descarte.\nElimina todo los efectos negativos de {PlayerName}."
+  Name: Los Cinco Skandhas
+DefaultPeace:
+  Description: "Gana {Block} de |Bloqueo|.\nEntra en el estado |Serenidad|."
+  Name: Espinas Apasionadas
+InspirationBlack:
+  Description: "Gana {Block} de |Bloqueo|.\nInflige {Damage} de daño a un enemigo\
+    \ aleatorio."
+  Name: Inspiración Negra
+InspirationGreen:
+  Description: Gana {Mana}.
+  Name: Inspiración Verde
+FindInspiration:
+  Description: "Inflige {Damage} de daño.\nGana {Value1} de |Destello{Value1:plural\
+    \ one='' other='s'} de Inspiración|."
+  Name: Buscar Inspiración
+InspirationCard:
+  Name: Inspiración
+  Description: '|Cuando {SelfName} entre en la mano|: Se transforma en una |e:Carta
+    de Inspiración| de color aleatoria, activa su efecto y se |Exilia|.
+
+    Durante la fase de robo, {SelfName} tiene |Reponer|.'
+InspirationWhite:
+  Name: Inspiración Blanca
+  Description: "|Mejora| {Value1} carta{Value1:plural one=' aleatoria' other='s aleatorias'}\
+    \ en la mano.\nSi no quedan cartas válidas, gana {Value2} de |Bloqueo| para cada\
+    \ carta que se |Mejoraría| en su lugar."
+QiannianShenqiCard:
+  Description: "Las cartas se pueden robar más allá del límite del efecto del |e:Rompecabezas\
+    \ Piramidal| a un coste de {Value1} de vida por robo adicional.\nEsto dura hasta\
+    \ el final del combate."
+  Name: Mi Turno
+LeaveMoodAttack:
+  Name: Acto Inconsciente
+  Description: "Inflige {Damage} de daño.\nSale del |Estado mental| actual."
+IceWing:
+  Name: Ala de Hielo
+  ExtraDescription1: "Gana {Mana}.\nMira 2 cartas azules aleatorias de la pila de\
+    \ robo. Elige uno para colocarlo en la mano y el otro se deja en el fondo de la\
+    \ pila de robo.\n(Queda{BlueCount:plural one='' other='n'} {BlueCount} carta{BlueCount:plural\
+    \ one=' azul' other='s azules'} en la pila de robo)"
+  Description: "Gana {Mana}.\nMira 2 cartas azules aleatorias de la pila de robo.\
+    \ Elige uno para colocarlo en la mano y el otro se deja en el fondo de la pila\
+    \ de robo."
+EnterPassion:
+  Name: Recuerdos Apasionados
+  Description: Entra en el estado |Pasión|.
+KoishiZeroAttack:
+  Name: Amor Ciego
+  Description: "Inflige {Damage} de daño a cada enemigo.\n|En fuga|: Inflige daño\
+    \ dos veces."
+EnterPeace:
+  Name: Recuerdos Serenos
+  Description: Entra en el estado |Serenidad|.
+LeaveMoodGraze:
+  Name: Evasión Inconsciente
+  Description: "Gana {Value1} de |Evasión|.\nSale del |Estado mental| actual."
+LeaveMoodDraw:
+  Name: Errante Inconsciente
+  Description: "Roba {Value1} carta{Value1:plural one='' other='s'}.\nSale del |Estado\
+    \ mental| actual."
+PassionAttackToDraw:
+  Name: Amor Desinteresado
+  Description: "Inflige {Damage} de daño {Value1} veces.\nEntra en el estado |Pasión|.\n\
+    Baraja {SelfName} en la pila de robo."
+FriendDraw:
+  Description: "Siempre que se active la |a:Habilidad Activa| o |u:Habilidad Definitiva|\
+    \ de una |Compañera|, roba {Value1} carta{Value1:plural one='' other='s'}.\nSiempre\
+    \ que se active una |u:Habilidad Definitiva|, gana {Value1} maná aleatorio."
+  Name: Reunión en el Jardín
+PassionDefense:
+  Name: Amor Instintivo
+  Description: "Gana {Block} de |Bloqueo|.\n|En Pasión|: Gana {Value1} más de |Bloqueo|."
+PassionVulnerable:
+  Name: Liberación del Id
+  Description: "|En Pasión|: Aplica {Value1} de |Vulnerable| a cada enemigo.\n|No\
+    \ en Pasión|: Entra en el estado |Pasión|."
+NextTurnPassion:
+  Name: Filosofía del Despreciado
+  Description: Al comienzo del siguiente turno de {PlayerName}, entra en el estado
+    |Pasión| y roba {Value1} carta{Value1:plural one='' other='s'}.
+PeaceEndTurn:
+  FlavorText: '"¿Dónde estoy?"'
+  Name: Recobrar la Conciencia
+  Description: "Entra en el estado |Serenidad|.\nFinaliza el turno de {PlayerName}."
+  UpgradedDescription: "Elige hasta {Value1} carta{Value1:plural one='' other='s'}\
+    \ de la pila de descarte y devuélvelas a la mano. Tiene{Value1:plural one='' other='n'}\
+    \ |Retener| en este turno.\nEntra en el estado |Serenidad|.\nFinaliza el turno\
+    \ de {PlayerName}."
+PeaceDraw:
+  Name: Autocontrol
+  Description: "|En Serenidad|: Roba {Value1} carta{Value1:plural one='' other='s'}.\n\
+    |No en Serenidad|: Entra en el estado |Serenidad|."
+PassionDraw:
+  Name: Prisa
+  Description: Siempre que {PlayerName} entre en el estado |Pasión|, roba {Value1}
+    carta{Value1:plural one='' other='s'}.
+PeaceBlock:
+  Name: Como una Dormilona
+  Description: Al final del turno de {PlayerName}, si está en el estado |Serenidad|,
+    gana {Value1} de |Bloqueo|.
+MoodChangeBlock:
+  Name: Fortaleza Mental
+  Description: Siempre que {PlayerName} cambie de |Estados mentales|, gana {Value1}
+    de |Bloqueo|.
+PsycheLock:
+  Name: Psicocandado
+  NonbattleDescription: "Inflige {Damage} de daño a cada enemigo.\nGana {Mana}.\n\
+    Solo se puede jugar si {PlayerName} ha entrado en 3 |Estados mentales| diferentes\
+    \ mientras {SelfName} está en la mano."
+  Description: "Inflige {Damage} de daño a cada enemigo.\nGana {Mana}.\nSolo se puede\
+    \ jugar si {PlayerName} ha entrado en 3 |Estados mentales| diferentes mientras\
+    \ {SelfName} está en la mano. (Queda {Count})"
+LunaticPassion:
+  Name: Amor Lunático
+  Description: "El modificador del daño del estado |Pasión| pasa a ser del {Percentage}%.\n\
+    Entra en el estado |Pasión|."
+MoodAttack:
+  Description: "Inflige {Damage} de daño.\nSiempre que {PlayerName} cambie de |Estados\
+    \ mentales|. devuelve {SelfName} de la pila de descarte a la mano."
+EnterEnlight:
+  Description: Entra en el estado |Fuga|.

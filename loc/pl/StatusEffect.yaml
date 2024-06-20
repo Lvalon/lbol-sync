@@ -203,6 +203,9 @@ Drowning:
   Description: "{OwnerName} otrzymuje {Level:plural one='% obrażenie' few='% obrażenia'\
     \ many='% obrażeń'} na końcu każdej swojej tury."
   Brief: '{OwnerName} otrzymuje obrażenia na końcu tury.'
+  ExtraDescription: "{OwnerName} otrzymuje {Level:plural one='% obrażenie' few='%\
+    \ obrażenia' many='% obrażeń'} na końcu jej tury.\nPokonaj Utopioną Dziewczynę,\
+    \ aby pozbyć się tego efektu."
 LoveGirlDamageIncrease:
   Name: Trzepotające się Serce
   Description: Uczucia {OwnerName:g} zostały odwzajemnione. Otrzymuje o {Rate}% więcej
@@ -374,6 +377,9 @@ FastAttack:
   Name: Szczytowy Pędziwiatr
   Description: Po zagraniu pierwszej karty w turze, {OwnerName} zadaje {PlayerName:d}
     {Level:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.
+  ExtraDescription: "Po zagraniu pierwszej karty w turze, {OwnerName} zadaje {PlayerName:d}\
+    \ {Level:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\nTo się\
+    \ już stało i zostanie odświeżone następnym razem, gdy {OwnerName} wykona ruch."
 SijiZui:
   Name: Osąd Dobra i Zła
   Description: 'Grzechy {PlayerName:g}: Drobne.'
@@ -725,11 +731,6 @@ TodayYesterdaySe:
   Name: Gensoukyou, Przeszłość i Przyszłość
   Description: Gdy {OwnerName} |Unika| ataki, zwiększa |Moc| o {Level}.
   Brief: Gdy {OwnerName} |Unika| ataki, zwiększa trochę |Moc|.
-SkyWaterSe:
-  Name: Niebiański Cud Wodny
-  Brief: Dobieraj więcej kart podczas fazy doboru.
-  Description: Dobierz o {Value1:plural one='% kartę' few='% karty' many='% kart'}
-    więcej podczas fazy doboru.
 RangziFanshuSe:
   Name: Słodki Batat
   Description: Na końcu walki ulecz {Level:plural one='% punkt' few='% punkty' many='%
@@ -837,9 +838,8 @@ ForeverCoolSe:
     \ dłoni zyskuje 1 |Wspólności|."
 YouxiangMoonSe:
   Name: Piękności Natury
-  Brief: Na początku tury {PlayerName:g} dodaj |Letnie Kwiaty| do ręki.
-  Description: Na początku tury {PlayerName:g} dodaj {Level} |Letnich Kwiatów| do
-    ręki.
+  Brief: Na początku tury {PlayerName:g} zyskaj {Level} {Mana}.
+  Description: Na początku tury {PlayerName:g} zyskaj {Level} {Mana}.
 FoxCharm:
   Name: Lisi Urok
   Description: "Można zagrać co najwyżej {Limit:plural one='% kartę' few='% karty'\
@@ -907,12 +907,6 @@ MinengZhuruSe:
   Description: Bierne efekty przywołanych |Wspólników| są aktywowane o {Level:plural
     one='% dodatkowy raz' few='% dodatkowe razy' many='% dodatkowych razy'}.
   Name: Zastrzyk Energii Umysłu
-IceVulnerable:
-  Name: Zamrożenie do Kości
-  Description: "{OwnerName} traci dwa razy więcej życia.\nNa końcu tury {OwnerName:g}\
-    \ strać |Zamarznięcie do Kości|."
-  Brief: "{OwnerName} traci dwa razy więcej życia.\nNa końcu tury {OwnerName:g} strać\
-    \ |Zamarznięcie do Kości|."
 ExtraBlizzard:
   Description: Na początku następnej tury {OwnerName:g} zadaje ona {Damage:plural
     one='% |Celne| obrażenie' few='% |Celne| obrażenia' many='% |Celne| obrażeń'}
@@ -992,16 +986,6 @@ HuiyeTimeSe:
     \ karty mogą zostać zagrane' many='% kart może zostać zagranych'} w każdej turze.\
     \ (Zostało {Count})\n{SelfName} jest nieaktywne i zostanie usunięte po turze w\
     \ której zostanie zaktywowane."
-MindPassion:
-  Name: Pasja
-  Brief: "|Pasja| jest |Stanem Umysłowym|, z których tylko jeden może być aktywny\
-    \ naraz. Na początku następnej tury {PlayerName:g} wyjdź z aktywnego |Stanu Umysłowego|.\n\
-    Wszystkie ataki stają się |Celne|.\nGdy zagrana jest karta ataku, strać 1 |Miłości|\
-    \ i zadaj podwójne obrażenia."
-  Description: "|Pasja| jest |Stanem Umysłowym|, z których tylko jeden może być aktywny\
-    \ naraz. Na początku następnej tury {PlayerName:g} wyjdź z aktywnego |Stanu Umysłowego|.\n\
-    Wszystkie ataki stają się |Celne|.\nGdy zagrana jest karta ataku, strać 1 |Miłości|\
-    \ i zadaj podwójne obrażenia."
 TempControlNegative:
   Brief: "|Kontrola| jest zmniejszona do końca tury.\n|Kontrola| zwiększa efekty konkretnych\
     \ |Kukiełek|."
@@ -1013,28 +997,6 @@ ControlNegative:
   Description: "Strać {Level} |Kontroli|.\n|Kontrola| zwiększa efekty konkretnych\
     \ |Kukiełek|."
   Brief: "|Kontrola| jest zmniejszona.\n|Kontrola| zwiększa efekty konkretnych |Kukiełek|."
-MindPeace:
-  Brief: "|Spokój| jest |Stanem Umysłowym|, z których tylko jeden może być aktywny\
-    \ naraz. Na początku następnej tury {PlayerName:g} wyjdź z aktywnego |Stanu Umysłowego|.\n\
-    Wychodząc ze stanu |Spokoju|, zyskaj {Mana}."
-  Name: Spokój
-  Description: "|Spokój| jest |Stanem Umysłowym|, z których tylko jeden może być aktywny\
-    \ naraz. Na początku następnej tury {PlayerName:g} wyjdź z aktywnego |Stanu Umysłowego|.\n\
-    Wychodząc ze stanu |Spokoju|, zyskaj {Mana}."
-MindEnlight:
-  Name: Objawienie
-  Description: "|Objawienie| jest |Stanem Umysłowym|, z których tylko jeden może być\
-    \ aktywny naraz. Na początku następnej tury {PlayerName:g} wyjdź z aktywnego |Stanu\
-    \ Umysłowego|.\nKarty i Mana nie są zrzucane na końcu tury."
-  Brief: "|Objawienie| jest |Stanem Umysłowym|, z których tylko jeden może być aktywny\
-    \ naraz. Na początku następnej tury {PlayerName:g} wyjdź z aktywnego |Stanu Umysłowego|.\n\
-    Karty i Mana nie są zrzucane na końcu tury."
-Love:
-  Brief: Na początku tury {PlayerName:g}, strać 2 |Miłości|, dobierz 3 karty i wejdź
-    w stan |Pasji|.
-  Name: Miłość
-  Description: "Na początku tury {PlayerName:g}, strać 2 |Miłości|, dobierz {Draw:plural\
-    \ one='% kartę' few='% karty' many='% kart'} i wejdź w stan |Pasji|.\n"
 ChaofanyinSe:
   Description: Jeżeli |Nieskopiowana| karta z efektem |Instynktu| zostanie zagrana
     bez aktywowania jej efektu |Instynktu|, dodaj {Level} |Kopi{Level:plural one='ę'
@@ -1076,10 +1038,6 @@ ChaoyueZiwoSe:
     oraz |Uduchowienia|.
   Description: Na końcu tury {PlayerName:g}, jeżeli jest w stanie |Spokoju|, zyskaj
     {Level} |Mocy| oraz |Uduchowienia|.
-HuiguiLizhiSe:
-  Name: Powrót do Rozumu
-  Description: Na końcu tury {PlayerName:g} wejdź w stan |Spokoju|.
-  Brief: Na końcu tury {PlayerName:g} wejdź w stan |Spokoju|.
 KongxiangshangSe:
   Description: Gdy Podstawowa karta Obrony zostanie zagrana, wejdź w stan |Spokoju|.
   Brief: Gdy Podstawowa karta Obrony zostanie zagrana, wejdź w stan |Spokoju|.
@@ -1094,19 +1052,8 @@ LongLove:
   Description: Wszystkie |Podstawowe| karty mają swoje numeryczne wartości zwiększone
     o {Level}.
   Brief: Wszystkie |Podstawowe| karty mają swoje numeryczne wartości zwiększone.
-SelfControlSe:
-  Description: Gdy {PlayerName} zada obrażenia od ataku w stanie |Pasji|, zyskuje
-    {Level} |Bariery|.
-  Name: Samokontrola
-  Brief: Gdy {PlayerName} zada obrażenia od ataku w stanie |Pasji|, zyskuje |Barierę|.
-NextTurnBenwo:
-  Name: Pasja w Następnej Turze
-  Description: Na początku następnej tury {PlayerName:g} wejdź w stan |Pasji|.
-  Brief: Na początku następnej tury {PlayerName:g} wejdź w stan |Pasji|.
 NextTurnChaowo:
-  Name: Spokój w Następnej Turze
   Description: Na początku następnej tury {PlayerName:g} wejdź w stan |Spokoju|.
-  Brief: Na początku następnej tury {PlayerName:g} wejdź w stan |Spokoju|.
 ZhuozhuangChengzhangSe:
   Name: Zdrowy Rozwój
   Description: Na końcu tury {PlayerName} dodaj {Level} |Witalnoś{Level:plural one='ć'
@@ -1202,3 +1149,20 @@ JunkoLily:
   Name: Lilie Morderczej Intencji
   Description: Gdy |Oczyszczające Światło| zostanie zaktywowane, {PlayerName} straci
     {Level:plural one='% punkt' few='% punkty' many='% punktów'} życia.
+LimaoDisguiser:
+  Name: Sztuczka Transformacji
+  Description: Ta postać jest przebrana.
+SuwakoHex:
+  Name: Zapeszenie
+  Description: Na początku tury {PlayerName:g} losowa karta w dłoni zostaje |Zapeszona|
+    i sprawiona jest bezużyteczna.
+ShenlingGold:
+  Description: '{OwnerName} udropi {Level} <sprite="Point" name="Gold"> po pokonaniu.'
+  Name: Prezent Bogactwa
+ShenlingHp:
+  Name: Prezent Elegancji
+  Description: Gdy {OwnerName} zostanie pokonana, {PlayerName} zyskuje {Level} maksymalnego
+    życia.
+Appliance:
+  Name: Sprzęt AGD
+  Description: '{OwnerName} jest odporny na |Osłabienie| i |Wrażliwość|.'

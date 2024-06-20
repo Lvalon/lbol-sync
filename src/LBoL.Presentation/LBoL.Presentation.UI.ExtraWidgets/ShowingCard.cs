@@ -46,7 +46,7 @@ public sealed class ShowingCard : MonoBehaviour, IPointerEnterHandler, IEventSys
 
 	private void Update()
 	{
-		if (tiltWhenHover && Hovering && Mouse.current != null)
+		if (gameObject.activeSelf && tiltWhenHover && Hovering && Mouse.current != null)
 		{
 			var (num3, num4) = Mouse.current.position.ReadValue();
 			int width = Screen.width;

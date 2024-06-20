@@ -963,8 +963,13 @@ public class AudioManager : Singleton<AudioManager>
 		}
 	}
 
-	public static void PlayEliteBgm()
+	public static void PlayEliteBgm(string enemyId)
 	{
+		if (!enemyId.IsNullOrEmpty() && BgmConfig.FromID(enemyId) != null)
+		{
+			PlayInLayer1(enemyId);
+			return;
+		}
 		int act = Singleton<GameMaster>.Instance.CurrentGameRun.CurrentStation.Act;
 		if (act == 1 || act == 2)
 		{

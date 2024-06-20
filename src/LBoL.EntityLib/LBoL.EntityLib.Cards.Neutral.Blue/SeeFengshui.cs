@@ -5,7 +5,7 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
-using LBoL.EntityLib.StatusEffects.Neutral.Blue;
+using LBoL.EntityLib.StatusEffects.Neutral.TwoColor;
 
 namespace LBoL.EntityLib.Cards.Neutral.Blue;
 

@@ -1,4 +1,3 @@
-using System;
 using System.Text;
 using LBoL.Base;
 using LBoL.Base.Extensions;
@@ -24,15 +23,42 @@ public static class UiUtils
 			{
 				if (mana.Any > 9)
 				{
-					throw new ArgumentException("ManaGroup.Any is greater than 9");
+					stringBuilder.Append($"{mana.Any}x<sprite=\"ManaSprite\" name=\"1\">");
 				}
-				stringBuilder.Append("<sprite=\"ManaSprite\" name=\"").Append(mana.Any).Append("\">");
+				else
+				{
+					stringBuilder.Append("<sprite=\"ManaSprite\" name=\"").Append(mana.Any).Append("\">");
+				}
 			}
 			foreach (ManaColor color in ManaColors.Colors)
 			{
-				for (int i = 0; i < mana.GetValue(color); i++)
+				int value = mana.GetValue(color);
+				if (value > 9)
+				{
+					stringBuilder.Append($"{value}x");
+					stringBuilder.Append("<sprite=\"ManaSprite\" name=\"").Append(color.ToShortName()).Append("\">");
+					continue;
+				}
+				for (int i = 0; i < value; i++)
 				{
 					stringBuilder.Append("<sprite=\"ManaSprite\" name=\"").Append(color.ToShortName()).Append("\">");
+				}
+			}
+			if (mana.Hybrid > 0)
+			{
+				int hybrid = mana.Hybrid;
+				string value2 = ManaGroup.HybridColorShortNames[mana.HybridColor];
+				if (hybrid > 9)
+				{
+					stringBuilder.Append($"{hybrid}x");
+					stringBuilder.Append("<sprite=\"ManaSprite\" name=\"").Append(value2).Append("\">");
+				}
+				else
+				{
+					for (int j = 0; j < hybrid; j++)
+					{
+						stringBuilder.Append("<sprite=\"ManaSprite\" name=\"").Append(value2).Append("\">");
+					}
 				}
 			}
 		}

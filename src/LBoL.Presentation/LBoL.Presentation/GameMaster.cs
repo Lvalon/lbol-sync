@@ -925,7 +925,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 			break;
 		case StationType.EliteEnemy:
 			AudioManager.EnterStage(stageLevel, intoLayer0: false);
-			AudioManager.PlayEliteBgm();
+			AudioManager.PlayEliteBgm(enemyId);
 			break;
 		case StationType.Supply:
 			AudioManager.EnterStage(stageLevel, intoLayer0: false);
@@ -1197,7 +1197,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		}
 		if (stats.Bosses.Count > 0)
 		{
-			int num5 = Math.Max(gameRun.Stages.Count((Stage s) => !s.IsTrueEndFinalStage), stats.Bosses.Count);
+			int num5 = gameRun.Stages.Count((Stage s) => !s.IsTrueEndFinalStage);
 			if (stats.PerfectBoss == num5)
 			{
 				AddStatData("PerfectBossAll");

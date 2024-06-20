@@ -14,10 +14,6 @@ TempFirepowerNegative:
   Name: 일시 화력 저하
   Description: "턴이 끝날 때까지 화력을 {Level} 잃습니다.\n화력은 공격력을 높여줍니다."
   Brief: "턴이 끝날 때까지 화력을 잃습니다.\n화력은 공격력을 높여줍니다."
-IceVulnerable:
-  Name: 딥 프리즈
-  Description: "받는 모든 피해가 두 배가 됩니다.\n턴이 끝날 시 |딥 프리즈|는 제거됩니다."
-  Brief: "받는 모든 피해가 두 배가 됩니다.\n턴이 끝날 시 |딥 프리즈|는 제거됩니다."
 Cold:
   Name: 빙결
   Brief: "턴 시작 시 체력을 {BaseDamage}만큼 잃고, 그 후 |빙결|을 잃습니다.\n|빙결|이 있는 상태에서 다시 적용될 경우 더\
@@ -249,7 +245,7 @@ MaoyuBlock:
   Description: 공격을 받을 시 |방어|를 {Level} 얻습니다.
 Servant:
   Name: 사역마
-  Description: "주인이 쓰러질 시 사역마는 자동으로 사라집니다.\n이 때 사망 효과는 발동되지 않습니다."
+  Description: "필드에 사역마만 남아있을 경우 자동으로 사라집니다.\n이 때 사망 효과는 발동되지 않습니다."
 RockHardAura:
   Description: 요석에 의해 보호받습니다. 방어되지 않은 피해를 {Level} 덜 받습니다.
   Name: 요석의 비호
@@ -305,7 +301,7 @@ FastAttack:
   Name: 최속
   Description: 카드를 처음 사용할 시 {OwnerName}가 {PlayerName}에게 |공격| 피해를 {Level} 줍니다.
   ExtraDescription: "카드를 처음 사용할 시 {OwnerName}가 {PlayerName}에게 |공격| 피해를 {Level} 줍니다.\n\
-    이미 발생한 효과로, {OwnerName}의 다음 행동 시 회복됩니다."
+    (이미 발생한 효과로, {OwnerName}의 다음 행동 시 회복됩니다.)"
 AccuracyModule:
   Name: 유도 모듈
   Description: '{OwnerName}의 공격이 |명중|합니다.'
@@ -486,6 +482,8 @@ SplitPotionSe:
 QiannianShenqiSe:
   Name: 피라미드 모양의 퍼즐
   Description: 한 턴에 뽑을 수 있는 카드가 최대 {Limit}장으로 제한됩니다. {Count}장 남았습니다.
+  ExtraDescription: "매 턴 카드를 {Limit}장까지 뽑은 이후로 카드를 추가로 뽑을 때마다 체력을 {Level} 잃습니다.\n\
+    |d:{Count}장 남음.|"
 ShendengSe:
   Name: 주둥이가 긴 램프
   Description: '{OwnerName}의 턴 종료 시 {PlayerName}에게 |허약|, |취약|, |연약| 중 무작위 하나를 {Level}만큼
@@ -557,7 +555,7 @@ IceMatrixSe:
 SpecialClockSe:
   Brief: 내 턴 시작 시 손에서 몇 장을 골라 버린 뒤 그만큼 새로 뽑습니다.
   Description: 내 턴 시작 시 손에서 최대 {Level}장을 골라 버린 뒤 그만큼 새로 뽑습니다.
-  Name: 사쿠야 특제 스톱워치
+  Name: 특제 스톱워치
 KnifeWithLockedOn:
   Name: 네 차례다!
   Brief: '|단검|을 사용할 때 대상에게 |록온|을 줍니다.'
@@ -575,7 +573,7 @@ ColdUp:
   Description: '|빙결|을 두 번 가할 때 주는 피해 배율이 {Level} 증가합니다.'
   Brief: '|빙결|을 두 번 가할 때 주는 피해 배율이 증가합니다.'
 Immune:
-  Name: 얼음 장벽
+  Name: 얼음 방패
   Description: 모든 피해를 무시합니다. {Duration}턴 지속됩니다.
   Brief: 모든 피해를 무시합니다.
 BailianBlackSe:
@@ -592,8 +590,8 @@ FairyTreeSe:
   Description: "|동료| 카드로 |동료|를 소환시킬때마다 |방어|를 {Level} 얻습니다."
 YouxiangMoonSe:
   Name: 화조풍월
-  Description: 내 턴 시작 시 |한여름의 꽃|을 {Level}장 얻습니다.
-  Brief: 내 턴 시작 시 |한여름의 꽃|을 얻습니다.
+  Description: 내 턴 시작 시 {Mana}를 {Level} 얻습니다.
+  Brief: 내 턴 시작 시 {Mana}를 {Level} 얻습니다.
 HuiyeManaSe:
   Brief: "내 턴 시작 시 무작위 마나를 얻습니다.\n얻는 개수는 매 턴마다 증가합니다."
   Name: 타케토리모노가타리
@@ -604,8 +602,8 @@ KokoroDanceSe:
   Description: 적이 부정적 효과를 받을시 피해를 {Level} 줍니다.
 FrozenThroneSe:
   Name: 얼어붙은 왕좌
-  Description: 내 턴 시작 시 |얼음 조각+|을 {Level}장 얻습니다.
-  Brief: 내 턴 시작 시 |얼음 조각+|을 얻습니다.
+  Description: 내 턴 시작 시 손에 |빙결탄|이 {Level}장 이하라면 |빙결탄|을 {Level}장 얻습니다.
+  Brief: 내 턴 시작 시 손에 |빙결탄|이 없다면 |빙결탄|을 얻습니다.
 YonglinCardSe:
   Name: 은퇴한 현자
   Description: 내 턴 종료 시 뽑을 카드 더미에 |거짓된 달|을 {Level}장 섞어넣습니다.
@@ -673,11 +671,11 @@ MoonWorldSe:
   Brief: 내 턴 시작 시 손의 무작위 카드를 |정화|해 유색 코스트를 전부 제거합니다.
   Name: 더러움 없는 세계
 ForeverCoolSe:
-  Brief: "|동료| 카드의 |a:액티브 능력|을 발동하거나 |u:궁극기|를 사용할 때 무작위 적에게 |빙결|을 가합니다.\n적이 |빙결|을\
-    \ 받을 시 손에 있는 무작위 |동료| 카드가 |지원력|을 1 얻습니다."
+  Brief: "|동료|의 |a:액티브 능력| 혹은 |u:궁극기| 사용 시 무작위 적에게 |빙결|을 가합니다.\n적이 |빙결|을 받을 시 손에 있는\
+    \ 무작위 |동료| 카드가 |지원력|을 1 얻습니다."
   Name: 영원히 상쾌한 환상의 사계
-  Description: "|동료| 카드의 |a:액티브 능력|을 발동하거나 |u:궁극기|를 사용할 때 무작위 적 {Level}명에게 |빙결|을 가합니다.\n\
-    적이 |빙결|을 받을 시 손에 있는 무작위 |동료| 카드 {Level}장이 |지원력|을 1 얻습니다."
+  Description: "|동료|의 |a:액티브 능력| 혹은 |u:궁극기| 사용 시 무작위 적 {Level}명에게 |빙결|을 가합니다.\n적이\
+    \ |빙결|을 받을 시 손에 있는 무작위 |동료| 카드 {Level}장이 |지원력|을 1 얻습니다."
 DizangLoveSe:
   Description: 일반 카드를 사용할 시 |일시 화력|을 {Level} 얻습니다.
   Name: 인스턴트 보디
@@ -729,10 +727,6 @@ TodayYesterdaySe:
   Name: 금석환상향
   Description: 피해를 |그레이즈|로 피할 시 |화력|을 {Level} 얻습니다.
   Brief: 피해를 |그레이즈|로 피할 시 |화력|을 얻습니다.
-SkyWaterSe:
-  Name: 천수의 기적
-  Description: 매 턴 시작 시 카드를 {Level}장 더 뽑습니다.
-  Brief: 매 턴 시작 시 카드를 좀 더 뽑습니다.
 YonglinUpgradeSe:
   Name: 선향옥토
   Description: 내 턴 시작 시 손의 무작위 카드 {Level}장을 강화합니다.
@@ -788,44 +782,10 @@ YukariFriendSe:
     갖고, |소멸|과 |휘발성|을 지닙니다.
   Brief: 내 턴 시작 시 손에 무작위 중립 삼색 카드를 몇 장 가져옵니다. 해당 카드는 |일시적으로| {Mana}의 코스트를 가지며, |휘발성|이
     붙습니다.
-NextTurnBenwo:
-  Description: 다음 턴 시작 시 |열애| 상태가 됩니다.
-  Brief: 다음 턴 시작 시 |열애| 상태가 됩니다.
-  Name: 다음 턴 열애 진입
-NextTurnChaowo:
-  Name: 다음 턴 평온 진입
-  Description: 다음 턴 시작 시 |평온| 상태가 됩니다.
-  Brief: 다음 턴 시작 시 |평온| 상태가 됩니다.
 WuyishiDNASe:
   Brief: 내 턴 종료 시 |각성| 상태가 아니라면 사망합니다.
   Name: 무의식의 유전자
   Description: 내 턴 종료 시 |각성| 상태가 아니라면 사망합니다.
-Love:
-  Name: 사랑
-  Description: "내 턴 시작 시 |사랑|을 2 잃습니다. 카드를 {Draw}장 뽑은 뒤 |열애| 상태에 들어섭니다.\n"
-  Brief: 내 턴 시작 시 |사랑|을 2 잃습니다. 카드를 3장 뽑은 뒤 |열애| 상태에 들어섭니다.
-MindPassion:
-  Description: "|열애|는 |마음가짐|의 일종으로, 각 |마음가짐|은 한 번에 한 종류만 가질 수 있습니다. 적 턴이 될 시 |마음가짐|을\
-    \ 잃습니다.\n모든 공격이 |명중|합니다. 공격 카드를 사용할 시 |사랑|을 1 잃고 공격 피해를 두 배로 늘립니다."
-  Name: 열애
-  Brief: "|열애|는 |마음가짐|의 일종으로, 각 |마음가짐|은 한 번에 한 종류만 가질 수 있습니다. 적 턴이 될 시 |마음가짐|을 잃습니다.\n\
-    모든 공격이 |명중|합니다. 공격 카드를 사용할 시 |사랑|을 1 잃고 공격 피해를 두 배로 늘립니다."
-MindPeace:
-  Description: "|평온|은 |마음가짐|의 일종으로, 각 |마음가짐|은 한 번에 한 종류만 가질 수 있습니다. 적 턴이 될 시 |마음가짐|을\
-    \ 잃습니다.\n|평온| 상태에서 벗어날 시 {Mana}를 얻습니다."
-  Name: 평온
-  Brief: "|평온|은 |마음가짐|의 일종으로, 각 |마음가짐|은 한 번에 한 종류만 가질 수 있습니다. 적 턴이 될 시 |마음가짐|을 잃습니다.\n\
-    |평온| 상태에서 벗어날 시 {Mana}를 얻습니다."
-MindEnlight:
-  Description: "|각성|은 |마음가짐|의 일종으로, 각 |마음가짐|은 한 번에 한 종류만 가질 수 있습니다. 적 턴이 될 시 |마음가짐|을\
-    \ 잃습니다.\n턴이 종료되도 손에 남은 카드와 마나를 보존합니다."
-  Brief: "|각성|은 |마음가짐|의 일종으로, 각 |마음가짐|은 한 번에 한 종류만 가질 수 있습니다. 적 턴이 될 시 |마음가짐|을 잃습니다.\n\
-    턴이 종료되도 손에 남은 카드와 마나를 보존합니다."
-  Name: 각성
-SelfControlSe:
-  Brief: '|열애| 상태에서 공격 피해를 가할 때마다 |보호막|을 얻습니다.'
-  Name: 자기절제
-  Description: '|열애| 상태에서 공격 피해를 가할 때마다 |보호막|을 {Level} 얻습니다.'
 BenwoTouyingSe:
   Name: 자아 투영
   Description: '|열애| 상태에 들어설 시 완전 무작위의 공격 카드 {Level}장을 얻습니다. 해당 카드들은 |일시적으로| {Mana}의
@@ -842,10 +802,6 @@ ChaoyueZiwoSe:
   Name: 자아 초월
   Description: 내 턴 종료 시 |평온| 상태라면 |화력|과 |영력|을 {Level} 얻습니다.
   Brief: 내 턴 종료 시 |평온| 상태라면 |화력|과 |영력|을 얻습니다.
-HuiguiLizhiSe:
-  Name: 이성 회복
-  Description: 턴 종료 시 |평온| 상태에 들어섭니다.
-  Brief: 턴 종료 시 |평온| 상태에 들어섭니다.
 KongxiangshangSe:
   Description: '|기본 방어 카드|를 사용하면 |평온| 상태에 들어섭니다.'
   Brief: '|기본 방어 카드|를 사용하면 |평온| 상태에 들어섭니다.'
@@ -946,3 +902,98 @@ LimaoDisguiser:
 SuwakoHex:
   Name: 방해
   Description: 내 턴 시작 시 무작위 카드 여러 장을 무용지물로 만듭니다.
+  ExtraDescription: "내 턴 시작 시 무작위 카드 여러 장을 무용지물로 만듭니다.\n(이미 발생한 효과로, {OwnerName}의\
+    \ 다음 행동 시 회복됩니다.)"
+FreezeBulletSe:
+  Name: 동결탄막
+  Description: "{OwnerName}를 공격하는 적에게 |빙결|을 가합니다. {Level}회 남았습니다.\n{OwnerName}의 다음\
+    \ 턴 시작 시 효과가 제거됩니다."
+DeepFreezeSe:
+  Name: 얼음날의 춤
+  Description: 청색 카드를 사용할 시 |일시 화력|을 {Level} 얻습니다.
+  Brief: 청색 카드를 사용할 시 |일시 화력|을 얻습니다.
+ColdHeartedSe:
+  Name: 얼음 핏줄
+  Description: "|얼음 창|이 |빙결|이 걸린 대상에게 가하는 피해 배수가 세 배가 됩니다.\n턴 종료 시 |얼음 핏줄|은 사라집니다."
+  Brief: "|얼음 창|이 |빙결|이 걸린 대상에게 가하는 피해 배수가 세 배가 됩니다.\n턴 종료 시 |얼음 핏줄|은 사라집니다."
+QiangweiDiyuSe:
+  Brief: 기본 카드가 손으로 들어올 때마다 무작위 적에게 피해를 줍니다. 그 후 피해가 약간 증가합니다.
+  Name: 로즈 지옥
+  Description: ' 기본 카드가 손으로 들어올 때마다 무작위 적에게 피해를 {Count} 줍니다. 그 후 피해가 {Level} 증가합니다.'
+Constrain:
+  Name: 억압
+  Description: '|방어|나 |보호막|을 상쇄합니다.'
+  Brief: '|방어|나 |보호막|을 상쇄합니다.'
+QingxingMengSe:
+  Name: 대낮의 자각몽
+  Description: "내 턴 시작 시 |완전 무작위 희귀| 카드 {Level}장을 얻습니다. 그 카드는 |일시적으로| <sprite=\"ManaSprite\"\
+    \ name=\"1\">의 코스트와 |소멸|, |휘발성|을 가집니다.\n매 턴마다 |희귀| 카드를 최대 {Limit}장까지밖에 쓸 수 없게\
+    \ 됩니다. {Count}장 남았습니다."
+  Brief: "내 턴 시작 시 |완전 무작위 희귀| 카드를 얻습니다. 그 카드는 |일시적으로| <sprite=\"ManaSprite\" name=\"\
+    1\">의 코스트와 |소멸|, |휘발성|을 가집니다.\n매 턴마다 |희귀| 카드를 최대 {Limit}장까지밖에 쓸 수 없게 됩니다."
+MoodPassion:
+  Description: "|열정| 상태에서는 주고 받는 피해가 {Percentage}% 증가합니다.\n|열정|은 |마음가짐|의 일종으로, 한 번에\
+    \ 하나의 |마음가짐|만을 가질 수 있습니다."
+  Name: 열정
+  Brief: "|열정| 상태에서는 주고 받는 피해가 {Percentage}% 증가합니다.\n|열정|은 |마음가짐|의 일종으로, 한 번에 하나의\
+    \ |마음가짐|만을 가질 수 있습니다."
+MoodPeace:
+  Name: 평온
+  Description: "|평온|에서 벗어나면 {Mana}를 얻습니다.\n|평온|은 |마음가짐|의 일종으로, 한 번에 하나의 |마음가짐|만을 가질\
+    \ 수 있습니다."
+  Brief: "|평온|에서 벗어나면 {Mana}를 얻습니다.\n|평온|은 |마음가짐|의 일종으로, 한 번에 하나의 |마음가짐|만을 가질 수 있습니다."
+MoodEnlight:
+  Brief: "|둔주|에 들어설 시 {Mana}를 얻습니다.\n|둔주| 상태에서는 카드를 사용하면 한 장을 새로 뽑습니다.\n|둔주|는 |마음가짐|의\
+    \ 일종으로, 한 번에 하나의 |마음가짐|만을 가질 수 있습니다."
+  Description: "|둔주|에 들어설 시 {Mana}를 얻습니다.\n|둔주| 상태에서는 카드를 사용하면 한 장을 새로 뽑습니다.\n|둔주|는\
+    \ |마음가짐|의 일종으로, 한 번에 하나의 |마음가짐|만을 가질 수 있습니다."
+  Name: 둔주
+InspirationSe:
+  Brief: '|번뜩이는 영감|이 {TriggerLevel} 이상일 시, 그만큼의 |영감|을 뽑을 카드 더미에 섞어넣고 |둔주|에 들어섭니다.'
+  Description: '|번뜩이는 영감|이 {TriggerLevel} 이상일 시, 그만큼의 |영감|을 뽑을 카드 더미에 섞어넣고 |둔주|에 들어섭니다.'
+  Name: 번뜩이는 영감
+MoreDraw:
+  Name: 전문 수업
+  Description: 내 턴 시작 시 처음 카드를 뽑을 때 카드를 {Level}장 더 뽑습니다.
+  Brief: 내 턴 시작 시 처음 카드를 뽑을 때 카드를 더 뽑습니다.
+ZhenmiaowanAbilitySe:
+  Description: 모든 카드의 코스트가 {Mana} 감소합니다.
+  Name: 요술 망치의 마력
+  Brief: 모든 카드의 코스트가 {Mana} 감소합니다.
+SanaeSummonGodSe:
+  Name: 서먼 타케미나카타
+  Description: '{Count}턴 뒤 내 턴 시작 시 |화력|과 |영력|을 {Level} 얻습니다.'
+  ExtraDescription: 다음 턴 시작 시 |화력|과 |영력|을 {Level} 얻습니다.
+  Brief: 몇 턴 뒤 내 턴 시작 시 |화력|과 |영력|을 얻습니다.
+YukariFlyObjectSe:
+  Name: 초고속비행체
+  Description: 내 다음 턴 시작 시 가장 체력이 많은 적에게 피해를 {Level} 줍니다.
+  Brief: 내 다음 턴 시작 시 가장 체력이 많은 적에게 피해를 줍니다.
+FriendDrawSe:
+  Description: '|동료|의 |a:액티브 능력| 혹은 |u:궁극기| 사용 시 카드를 {Level}장 뽑습니다.
+
+    |u:궁극기| 사용 시 추가로 무작위 마나를 {Level}개 얻습니다.'
+  Name: 꽃밭 집회
+  Brief: '|동료|의 |a:액티브 능력| 혹은 |u:궁극기| 사용 시 카드를 뽑습니다.
+
+    |u:궁극기| 사용 시 추가로 무작위 마나를 얻습니다.'
+NextTurnPassionSe:
+  Name: 미움받는 자의 필로소피
+  Description: 내 다음 턴 시작 시 |열정|에 들어서며 카드를 {Level}장 뽑습니다.
+  Brief: 내 다음 턴 시작 시 |열정|에 들어서며 카드를 뽑습니다.
+PassionDrawSe:
+  Name: 열정적인 뽑기
+  Description: '|열정|에 들어설 시 카드를 {Level}장 뽑습니다.'
+  Brief: '|열정|에 들어설 시 카드를 뽑습니다.'
+PeaceBlockSe:
+  Name: 평온한 방어
+  Description: 내 턴 종료 시 |평온|이라면 |방어|를 {Level} 얻습니다.
+  Brief: 내 턴 종료 시 |평온|이라면 |방어|를 얻습니다.
+MoodChangeBlockSe:
+  Name: 정신적 요새
+  Brief: '|마음가짐|이 바뀔 때마다 |방어|를 얻습니다.'
+  Description: '|마음가짐|이 바뀔 때마다 |방어|를 {Level} 얻습니다.'
+LunaticPassionSe:
+  Name: 광적인 사랑
+  Description: '|열정| 상태일 때 주고받는 피해 배율이 {Percentage}%가 됩니다.'
+  Brief: '|열정| 상태일 때 주고받는 피해 배율이 {Percentage}%가 됩니다.'

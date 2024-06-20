@@ -48,9 +48,9 @@ public class DebugBattleLogPanel : UiPanel
 
 	public override UniTask InitializeAsync()
 	{
-		InputAction debugBattleLogAction = UiManager.Instance.DebugBattleLogAction;
-		debugBattleLogAction.performed += OnDebugBattleLogClicked;
-		infoText.text = "Battle Log (press " + debugBattleLogAction.GetBindingDisplayString() + " to close)";
+		InputAction battleLog = UiManager.Instance.BattleLog;
+		battleLog.performed += OnDebugBattleLogClicked;
+		infoText.text = "Battle Log (press " + battleLog.GetBindingDisplayString() + " to close)";
 		SetActionButtons(ActionRecord.ActionRecords);
 		ActionRecord.ActionResolvedHandler = (Action<ActionRecord>)Delegate.Combine(ActionRecord.ActionResolvedHandler, new Action<ActionRecord>(OnActionResolved));
 		return UniTask.CompletedTask;
@@ -58,7 +58,7 @@ public class DebugBattleLogPanel : UiPanel
 
 	private void OnDestroy()
 	{
-		UiManager.Instance.DebugBattleLogAction.performed -= OnDebugBattleLogClicked;
+		UiManager.Instance.BattleLog.performed -= OnDebugBattleLogClicked;
 		ActionRecord.ActionResolvedHandler = (Action<ActionRecord>)Delegate.Remove(ActionRecord.ActionResolvedHandler, new Action<ActionRecord>(OnActionResolved));
 	}
 

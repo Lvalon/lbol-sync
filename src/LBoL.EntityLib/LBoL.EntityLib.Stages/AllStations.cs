@@ -2,6 +2,7 @@ using System;
 using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
+using LBoL.Core.Exhibits;
 using LBoL.Core.Randoms;
 using LBoL.Core.Stations;
 using LBoL.EntityLib.Adventures;
@@ -58,6 +59,6 @@ public sealed class AllStations : Stage
 
 	public override GameMap CreateMap()
 	{
-		return GameMap.CreateMultiRoute(Boss.Id, StationType.Shop, StationType.EliteEnemy, StationType.Gap, StationType.Adventure, StationType.Shop, StationType.Supply, StationType.Gap, StationType.Enemy, StationType.Shop, StationType.EliteEnemy, StationType.Adventure, StationType.Supply, StationType.Shop, StationType.Enemy, StationType.Enemy, StationType.Enemy);
+		return GameMap.CreateFourRoute(Boss.Id, StationType.Shop, StationType.EliteEnemy, StationType.Gap, StationType.Adventure, StationType.Shop, StationType.Supply, StationType.Gap, StationType.Enemy, StationType.Shop, StationType.EliteEnemy, StationType.Adventure, StationType.Supply, StationType.Shop, StationType.Enemy, StationType.Enemy, StationType.Enemy);
 	}
 }

@@ -200,6 +200,10 @@ Museum:
   HiddenDescription: The details of this achievement won't be revealed until it's
     unlocked.
   TextFilterHint: Search Text
+  ManaFilterHint: "To limit cards to a specific two color combination, click on the\
+    \ colors you want and <sprite=\"ManaSprite\" name=\"P\">.\ne.g.: For white/blue\
+    \ cards, click on <sprite=\"ManaSprite\" name=\"W\">, <sprite=\"ManaSprite\" name=\"\
+    U\">, <sprite=\"ManaSprite\" name=\"P\">."
 Setting:
   Main: General
   Preference: Gameplay
@@ -237,7 +241,7 @@ Setting:
     \ and mechanics are no longer displayed.\n|r:Recommended only for experienced\
     \ players.|\n|d:(Common keywords and mechanics include ||Firepower||d:,| |Spirit||d:,|\
     \ |Block||d:,| |Barrier||d:,| |Graze||d:,| |Accurate||d:,| |Philosopher's Mana||d:,|\
-    \ |Upgrade| |d:and| |Abilities||d:.)|"
+    \ |Upgrade||d:,| |Abilities| |d:and| |Hybrid Cost||d:.)|"
   DontWarn: Don't Warn
   Warn: Warn
   EnableKeyboard: Enable Keyboard
@@ -275,8 +279,9 @@ Setting:
     Select11: Select 11
     Select12: Select 12
   IllustratorDescription: Whether to show the illustrator's name in the card.
-  TooltipSizeDescription: Adjust the overall size of the tooltips for cards, Exhibits,
-    etc.
+  TooltipSizeDescription: "Adjust the overall size of the tooltips for cards, Exhibits,\
+    \ attack intent damage, etc.\nThe default size is \"Small\", but it's recommended\
+    \ to change it to \"Large\" if playing on a low resolution."
   XCostWarningDescription: Whether to display a warning when you use an X cost card
     without manually chosing mana.
   Hide: Hide
@@ -614,6 +619,7 @@ Cards:
   TransformDialog: Transform this card?
   UpgradePrice: "Cost: {0} <sprite=\"Gold\" name=\"gold\">\nMoney: {1} <sprite=\"\
     Gold\" name=\"gold\">"
+  NotInPool: Not in Card Reward Pool
 ErrorChat:
   CardCostChanged: The cost of specified card has changed.
   UsUsedThisBattle: I've used my Spell Card this combat already.
@@ -659,7 +665,7 @@ Explain:
     \ there is no <sprite=\"ManaSprite\" name=\"U\"> in the |mana base|, even if you\
     \ could pay <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\"\
     > to play it.\n\n    P.S.\n    |Blank Card|, a |Shining Exhibit|, allows you to\
-    \ find cards of |p:any color|.\n    Cards with total cost 5 or greater and have\
+    \ find cards of |p:any color|.\n    Cards with total cost greater than 5 and have\
     \ a generic mana cost component |d:(<sprite=\"ManaSprite\" name=\"1\">, <sprite=\"\
     ManaSprite\" name=\"2\">, etc.)| can still be found even if there isn't enough\
     \ mana in the |mana base| to play it. There are several ways to reduce the mana\

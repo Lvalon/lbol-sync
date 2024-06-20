@@ -42,10 +42,13 @@ public class EntityTooltipWidget : MonoBehaviour
 	private TextMeshProUGUI flavorText;
 
 	[SerializeField]
-	private GameObject upgradeTextRoot;
+	private RectTransform extraTextRoot;
 
 	[SerializeField]
 	private TextMeshProUGUI upgradeText;
+
+	[SerializeField]
+	private TextMeshProUGUI poolText;
 
 	[SerializeField]
 	private float minHeight;
@@ -71,7 +74,7 @@ public class EntityTooltipWidget : MonoBehaviour
 		_dwOffsetBase = dwNameTemplate.transform.localPosition;
 		dwNameTemplate.gameObject.SetActive(value: false);
 		dwDescriptionTemplate.gameObject.SetActive(value: false);
-		upgradeTextRoot.SetActive(value: false);
+		extraTextRoot.gameObject.SetActive(value: false);
 	}
 
 	private void SetContent(string title, Rarity rarity, IEnumerable<Keyword> keyWords, IEnumerable<IDisplayWord> displayWords, [CanBeNull] string flvText = null, [CanBeNull] string mainText = null)
@@ -184,21 +187,29 @@ public class EntityTooltipWidget : MonoBehaviour
 		float num = 0f;
 		if (card.IsUpgraded)
 		{
-			upgradeTextRoot.SetActive(value: true);
+			upgradeText.gameObject.SetActive(value: true);
 			upgradeText.color = new Color32(95, byte.MaxValue, 153, byte.MaxValue);
 			upgradeText.text = "Cards.IsUpgraded".Localize();
-			num = ((RectTransform)upgradeTextRoot.transform).sizeDelta.y;
 		}
 		else if (!card.CanUpgrade)
 		{
-			upgradeTextRoot.SetActive(value: true);
+			upgradeText.gameObject.SetActive(value: true);
 			upgradeText.color = new Color32(240, 84, 85, byte.MaxValue);
 			upgradeText.text = "Cards.UnUpgradable".Localize();
-			num = ((RectTransform)upgradeTextRoot.transform).sizeDelta.y;
 		}
 		else
 		{
-			upgradeTextRoot.SetActive(value: false);
+			upgradeText.gameObject.SetActive(value: false);
+		}
+		poolText.gameObject.SetActive(!card.Config.IsPooled);
+		if (upgradeText.gameObject.activeSelf || poolText.gameObject.activeSelf)
+		{
+			extraTextRoot.gameObject.SetActive(value: true);
+			num = extraTextRoot.sizeDelta.y;
+		}
+		else
+		{
+			extraTextRoot.gameObject.SetActive(value: false);
 		}
 		if (!topLeftAlign && withExtraHeight)
 		{

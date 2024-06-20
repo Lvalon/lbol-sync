@@ -19,7 +19,7 @@ public sealed class DizangLoveSe : StatusEffect
 
 	private IEnumerable<BattleAction> OnCardUsed(CardUsingEventArgs args)
 	{
-		if (args.Card.Config.Rarity == Rarity.Common)
+		if (!Battle.BattleShouldEnd && args.Card.Config.Rarity == Rarity.Common)
 		{
 			NotifyActivating();
 			yield return new ApplyStatusEffectAction<TempFirepower>(Owner, Level);

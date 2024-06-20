@@ -27,7 +27,7 @@ Servant:
 WindGirl:
   Name: 風神少女
   Description: '{OwnerName}のターン終了時、|グレイズ|が{Level}まで補充される。'
-  Brief: "|風神少女|を得た時、|風神少女|の値に等しいの|グレイズ|を得る。\n{OwnerName}のターン終了時、|グレイズ|が補充される。"
+  Brief: "|風神少女|を得た時、|風神少女|の値に等しい|グレイズ|を得る。\n{OwnerName}のターン終了時、|グレイズ|が補充される。"
 RinAura:
   Name: 灼熱地獄
   Description: '{OwnerName}が召喚した怨霊の、撃ち返し弾のダメージが{Level}点増加する。'
@@ -149,8 +149,8 @@ NextTurnGainShield:
   Brief: '{OwnerName}の次のターン開始時、|バリア|を得る。'
 CantDrawThisTurn:
   Name: ドロー無効
-  Description: ターン終了までドローできない。
-  Brief: ターン終了までドローできない。
+  Description: ターン終了までカードを引くことができない。
+  Brief: ターン終了までカードを引くことができない。
 MaoyuBlock:
   Name: ふかふか
   Description: '{OwnerName}が攻撃されたとき{Level}点の|ブロック|を得る。'
@@ -342,8 +342,8 @@ EvilMaidDoubleAttack:
   Description: '{PlayerName}の攻撃ダメージが 2 倍になる。残り {Duration} ターン持続。'
 SpecialClockSe:
   Name: 咲夜特製ストップウォッチ
-  Description: '{PlayerName}のターン開始時、手札から{Level}枚まで選んで捨て、同数のカードを引く。'
-  Brief: '{PlayerName}のターン開始時、手札からカードを選んで捨て、同数のカードを引く。'
+  Description: '{PlayerName}のターン開始時、手札から{Level}枚まで選んで捨て、同じ数のカードを引く。'
+  Brief: '{PlayerName}のターン開始時、手札からカードを選んで捨て、同じ数のカードを引く。'
 LoseSpiritSe:
   Name: 失われた羽衣
   Description: '{PlayerName}のターン開始時、{Level}点の|霊力|を失う。'
@@ -515,9 +515,9 @@ PerfectServantWSe:
   Name: 準備万端
 DrawPhaseAddKnife:
   Name: ドローフェイズで投げナイフを取得
-  Description: ターン開始時にドローを行わず、 {Limit} 枚の|投げナイフ|を手札に加える。
-  Brief: ターン開始時にドローを行わず、|投げナイフ|を手札に加える。
-  ExtraDescription: "ターン開始時にドローを行わず、|投げナイフ|を手札に加える。\nまだ発動していない。発動した時に{SelfName}が削除される。"
+  Description: ターン開始時、カードを引く代わりに|投げナイフ|を{Limit}枚手札に加える。
+  Brief: ターン開始時、カードを引く代わりに|投げナイフ|を手札に加える。
+  ExtraDescription: "ターン開始時、カードを引く代わりに|投げナイフ|を{Limit}枚手札に加える。\nまだ発動していない。発動した時に{SelfName}が削除される。"
 ColdUp:
   Description: '|冷気|を繰り返し付与したときのダメージ倍率を{Level}増加させる。'
   Name: ひどいかぜ
@@ -572,17 +572,13 @@ ZhenmiaowanAttackSe:
   Description: このターン中、スキルカードのコストが{Mana}減る。
   ExtraDescription: このターン中、カードのコストが{Mana}減る。
 YouxiangMoonSe:
-  Brief: '{PlayerName}のターン開始時に、|真夏の花|を手札に加える。'
+  Brief: '{PlayerName}のターン開始時、{Level}点の{Mana}を得る。'
   Name: 花鳥風月
-  Description: '{PlayerName}のターン開始時に、|真夏の花|を{Level}枚手札に加える。'
+  Description: '{PlayerName}のターン開始時、{Level}点の{Mana}を得る。'
 KokoroDanceSe:
   Description: 敵がデバフを得るたび、{PlayerName}は対象に{Level} 点のダメージを与える。
   Name: 仮面喪心舞
   Brief: 敵がデバフを得るたび、{PlayerName}は対象にダメージを与える。
-SkyWaterSe:
-  Description: 'ドローフェイズ時、追加で{Level}枚のカードを引く。'
-  Brief: 'ドローフェイズ時、追加でカードを引く。'
-  Name: お天水の奇跡
 TodayYesterdaySe:
   Brief: '{OwnerName}が攻撃を|グレイズ|するたび、|火力|を得る。'
   Name: 今昔幻想郷
@@ -608,7 +604,8 @@ NextTurnColdAll:
   Brief: '{OwnerName}の次ターン開始時、敵全体に数回|冷気|を付与する。'
 QiannianShenqiSe:
   Name: ピラミッド型のパズル
-  Description: '{PlayerName}は各ターン{Limit}枚しかドローできない。残り{Count}枚。'
+  Description: '{PlayerName}は各ターン{Limit}枚しかカードを引くことができない。残り{Count}枚。'
+  ExtraDescription: '{PlayerName}が各ターン{Limit}枚カードを引いた後、カードを引くたびにライフを{Level}失う。残り{Count}枚。'
 SihunYuSe:
   Name: 邪気を放つペンダント
   Description: '{OwnerName}のターン終了時、ランダムな敵を戦闘に呼ぶ。'
@@ -632,10 +629,6 @@ RangziFanshuSe:
   Description: 戦闘終了時、{Level}点のライフを回復する。
   Name: スイートポテトルーム
   Brief: 戦闘終了時、ライフを回復する。
-IceVulnerable:
-  Name: 凍結深度
-  Description: "{OwnerName}が受けるあらゆるダメージが 2 倍になる。\n{OwnerName}のターン終了時|凍結深度|は取り除かれる。"
-  Brief: "{OwnerName}が受けるあらゆるダメージが 2 倍になる。\n{OwnerName}のターン終了時|凍結深度|は取り除かれる。"
 ForeverCoolSe:
   Name: エバークールシーズンファンタジア
   Description: "|パートナー|の|a:起動能力|か|u:奥義|をプレイする度、ランダムな敵に|冷気|を{Level}回与える。\n|冷気|を与える度、手札のランダムな|パートナー|は|支援度|{Level}を得る。"
@@ -682,7 +675,7 @@ RinDrawSe:
   Brief: 状態異常カードを引くたび、 カードを引く。
 HekaHellRainSe:
   Name: 地獄に降る雨
-  Description: "カードをプレイするたび、ターン終了時にすべての敵に{Level}のダメージを与える。\nこのターン中 {Count} 枚のカードを使用した。"
+  Description: "カードをプレイするたび、ターン終了時にすべての敵に{Level}のダメージを与える。\nこのターン{Count}のダメージを溜めた。"
   Brief: カードをプレイするたび、ターン終了時にすべての敵にダメージを与える。
 TiangouOrderSe:
   Name: 大天狗の号令
@@ -706,8 +699,8 @@ PrismriverSe:
   Brief: この戦闘中、{PlayerName}が得るマナはすべて|彩色|に変換される。
 FrozenThroneSe:
   Name: 凍てつく玉座
-  Description: '{PlayerName}のターン開始時、|氷晶+|を{Level}枚手札に加える。'
-  Brief: '{PlayerName}のターン開始時、|氷晶+|を手札に加える。'
+  Description: '{PlayerName}のターン開始時、手札の|アイスボルト|が{Level}枚より少ない場合不足分を手札に加える。'
+  Brief: '{PlayerName}のターン開始時、手札の|アイスボルト|が指定の枚数より少ない場合不足分を手札に加える。'
 EnemyDayaojing:
   Name: 大妖精のサポート
   Description: '{OwnerName}のターン終了時、{Level}点のライフを回復する。'
@@ -756,18 +749,6 @@ ShirenKunchongSe:
   Brief: '{OwnerName}がデバフを受ける度、{PlayerName}は|ブロック|を得る。'
   Name: 人喰い虫
   Description: '{OwnerName}がデバフを受ける度、{PlayerName}は{Level}|ブロック|を得る。'
-Love:
-  Name: 恋心
-  Brief: '{PlayerName}のターン開始時、|恋心|を2失う。カードを3枚引き、|情熱|状態に入る。'
-  Description: "{PlayerName}のターン開始時、|恋心|を2失う。カードを{Draw}枚引き、|情熱|状態に入る。\n"
-MindEnlight:
-  Name: 覚
-  Description: "|覚|は|精神状態|の一種で、ターン終了時に解除される。同時に複数の|精神状態|になることはできない。\nターン終了時に未使用のマナが失われず、手札を全て|保留|する。"
-  Brief: "|覚|は|精神状態|の一種で、ターン終了時に解除される。同時に複数の|精神状態|になることはできない。\nターン終了時に未使用のマナが失われず、手札を全て|保留|する。"
-MindPeace:
-  Name: 平静
-  Description: "|平静|は|精神状態|の一種で、ターン終了時に解除される。同時に複数の|精神状態|になることはできない。\n|平静|が解除された時、{Mana}を得る。"
-  Brief: "|平静|は|精神状態|の一種で、ターン終了時に解除される。同時に複数の|精神状態|になることはできない。\n|平静|が解除された時、{Mana}を得る。"
 SuperExtraTurn:
   Brief: "{PlayerName}が|通常ターン|を終了する度、追加ターンを得る。\nこの効果で得た追加ターンでは|ブロック|と|グレイズ|が失われず、カードを{Level}枚しか使用できない。"
   Description: "{PlayerName}が|通常ターン|を終了する度、追加ターンを得る。\nこの効果で得た追加ターンでは|ブロック|と|グレイズ|が失われず、カードを{Level}枚しか使用できない。\n\
@@ -817,15 +798,10 @@ KokoroRenzhen:
 KokoroDarkPower:
   Name: 暗黒感情集約
   Description: "{OwnerName}が次のスペルカード使用する時に、追加で{PlayerName}に直接ダメージを与える。\n{PlayerName}がデバフを受ける度に増加する。"
-MindPassion:
-  Name: 情熱
-  Description: "|情熱|は|精神状態|の一種で、ターン終了時に解除される。同時に複数の|精神状態|になることはできない。\n全ての攻撃は|精密|を得る。\n\
-    攻撃カードを使用した時、|恋心|を1消費してそのダメージを倍にする。"
-  Brief: "|情熱|は|精神状態|の一種で、ターン終了時に解除される。同時に複数の|精神状態|になることはできない。\n全ての攻撃は|精密|を得る。\n攻撃カードを使用した時、|恋心|を1消費してそのダメージを倍にする。"
 YouxiangWakeSe:
   Name: 定時起床
   Brief: "あるターンの開始時、|火力|を得て、山札からランダムな攻撃カードを手札に加える。\nそれらの|臨時コスト|は{Mana}。"
-  Description: "{Count}ターン後のターン開始時、|火力|{Value1}を得て、山札からランダムな{Value2}枚の攻撃カードを手札に加える。\n\
+  Description: "{Count}ターン後のターン開始時、|火力|{Level}を得て、山札からランダムな{Limit}枚の攻撃カードを手札に加える。\n\
     それらの|臨時コスト|は{Mana}。"
   ExtraDescription: "次のターン開始時、|火力|{Level}を得て、山札からランダムな攻撃カード{Limit}枚を手札に加える。\nそれらの|臨時コスト|は{Mana}。"
 MeilingWaterSe:
@@ -847,3 +823,50 @@ LimaoDisguiser:
 SuwakoHex:
   Name: 祟り
   Description: '{PlayerName}のターン開始時、手札のランダムなカード1枚を祟って不要なカードに変化させる。'
+  ExtraDescription: "{PlayerName}のターン開始時、手札のランダムなカード1枚を祟って不要なカードに変化させる。\n発動済み。{OwnerName}の行動後に再度発動するようになる。"
+BenwoTouyingSe:
+  Description: '|情熱|状態に入る度、完全にランダムな攻撃カード{Level}枚を手札に加える。それらは臨時コスト{Mana}で|廃棄|を持つ。'
+  Name: 自我投影
+  Brief: '|情熱|状態に入る度、完全にランダムな攻撃カードを手札に加える。それらは臨時コスト0で|廃棄|を持つ。'
+WuyishiDNASe:
+  Brief: '{PlayerName}のターン終了時、|覚|状態でない場合死亡する。'
+  Description: '{PlayerName}のターン終了時、|覚|状態でない場合死亡する。'
+  Name: 無意識の遺伝子
+ChaoyueZiwoSe:
+  Name: スーパーエゴ
+ChaofanyinSe:
+  Name: 超反応センス
+  Brief: '|直感|を持ち、|複製|でないカードの|直感|の効果が発動しなかった時、コスト{Mana}かつ|廃棄|を持つコピーを手札に加える。'
+  Description: '|直感|を持ち、|複製|でないカードの|直感|の効果が発動しなかった時、コスト{Mana}かつ|廃棄|を持つコピーを{Value1}枚手札に加える。'
+ColdHeartedSe:
+  Brief: "|氷槍術|は|冷気|が付与されている敵に対し3倍のダメージを与える。\n{OwnerName}のターン終了時、この効果は失われる。"
+  Name: 銀氷の血筋
+  Description: "|氷槍術|は|冷気|が付与されている敵に対し3倍のダメージを与える。\n{OwnerName}のターン終了時、この効果は失われる。"
+FreezeBulletSe:
+  Name: 凍結弾幕
+  Description: "次に{PlayerName}を攻撃した敵に|冷気|を与える。残り{Level}回。\n{OwnerName}の次のターン開始時にこの効果は失われる。"
+DeepFreezeSe:
+  Description: 青のカードを使う度、{PlayerName}は|臨時火力|{Value1}を得る。
+  Brief: 青のカードを使う度、{PlayerName}は|臨時火力|を得る。
+  Name: つららの舞
+SanaeSummonGodSe:
+  Name: サモンタケミナカタ
+  Description: '{Count}ターン後の{PlayerName}のターン開始時：|火力|と|霊力|を{Value1}得る。'
+  Brief: '{PlayerName}のターン開始時：|火力|と|霊力|を{Value1}得る。'
+  ExtraDescription: 次の{PlayerName}のターン開始時：|火力|と|霊力|を{Value1}得る。
+YukariFlyObjectSe:
+  Name: 超高速飛行体
+  Description: '{PlayerName}の次のターン開始時、ライフが最も多い敵に{Level}ダメージを与える。'
+  Brief: '{PlayerName}の次のターン開始時、ライフが最も多い敵にダメージを与える。'
+MoreDraw:
+  Brief: 各ターンの開始時にカードを追加で引く。
+  Description: 各ターンの開始時にカードを{Level}枚追加で引く。
+  Name: 伝道教示
+ZhenmiaowanAbilitySe:
+  Description: カードのマナコストが{Mana}少なくなる。
+  Brief: カードのマナコストが{Mana}少なくなる。
+  Name: 小槌の魔力
+FriendDrawSe:
+  Name: 花園での集い
+  Brief: "|パートナー|の|a:起動能力|か|u:奥義|を使用する度、カードを引く。\n|u:奥義|を使用する度、更にランダムなマナを得る。"
+  Description: "|パートナー|の|a:起動能力|か|u:奥義|を使用する度、カードを{Level}枚引く。\n|u:奥義|を使用する度、更にランダムなマナを{Level}点得る。"

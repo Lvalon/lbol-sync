@@ -1746,7 +1746,7 @@ public class VnPanel : UiPanel
 	[UsedImplicitly]
 	public void PlayEliteBgm()
 	{
-		AudioManager.PlayEliteBgm();
+		AudioManager.PlayEliteBgm(null);
 	}
 
 	[RuntimeCommand("bgmBoss", "")]

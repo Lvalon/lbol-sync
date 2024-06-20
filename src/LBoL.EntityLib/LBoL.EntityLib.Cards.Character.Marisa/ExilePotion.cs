@@ -16,7 +16,7 @@ public sealed class ExilePotion : Card
 {
 	public override Interaction Precondition()
 	{
-		List<Card> list = (IsUpgraded ? (from card in Battle.HandZone.Concat(Battle.DrawZoneIndexOrder).Concat(Battle.DiscardZone)
+		List<Card> list = (IsUpgraded ? (from card in Battle.HandZone.Concat(Battle.DrawZoneToShow).Concat(Battle.DiscardZone)
 			where card != this
 			select card).ToList() : Battle.HandZone.Where((Card card) => card != this).ToList());
 		if (!list.Empty())

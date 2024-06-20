@@ -201,7 +201,9 @@ Museum:
   Unlock: 獲得済み
   NotUnlock: 未獲得
   HiddenDescription: この実績の詳細は獲得するまで表示されない。
-  TextFilterHint: 検索テキスト
+  TextFilterHint: テキスト検索
+  ManaFilterHint: 青と白の色を含むカードだけを見たい場合は、<sprite="ManaSprite" name="W">と<sprite="ManaSprite"
+    name="U">、<sprite="ManaSprite" name="P">を選択する。
 Setting:
   Resolution: 解像度
   Key: 操作
@@ -226,10 +228,10 @@ Setting:
   IllustratorDescription: カードのイラストレーターの名前の表示。
   DontShow: 非表示
   KeywordDescription: "簡潔モードにすると、以下の基本的なキーワードの説明が表示されません。\nゲームに慣れてからの利用をお勧めします。\n\
-    火力、霊力、ブロック、バリア、グレイズ、精確、彩色、アップグレード、能力。"
+    火力、霊力、ブロック、バリア、グレイズ、精確、彩色、アップグレード、能力、混色コスト。"
   RefreshRate: リフレッシュレート
   VideoQuality: 品質
-  TooltipSizeDescription: カードや展示物などのツールチップのサイズ調整。
+  TooltipSizeDescription: "カードや展示物、攻撃予定のダメージの数字などのツールチップのサイズ調整。\n通常は「小」ですが、低解像度でプレイする場合は「大」を推奨します。"
   Large: 大
   Small: 小
   Show: 表示
@@ -558,6 +560,7 @@ Cards:
   Size:  {0} 枚のカード
   UpgradePrice: "必要な<sprite=\"Gold\" name=\"gold\">：{0}\n現在の<sprite=\"Gold\" name=\"\
     gold\">：{1}"
+  NotInPool: このカードは報酬カードプールに含まれない
 TopInfo:
   Original: 原曲：
   Artist: アーティスト：
@@ -648,7 +651,7 @@ System:
     Description: 特別なことは何もない
     Title: 玉匣の効果なし
   EA: ゲームはアーリーアクセスであり、最終的な品質を示しません。
-  ReenterStation: フロアやり直し
+  ReenterStation: フロアリトライ
   ReturnMainMenu: タイトルに戻る
   SystemMenu: ポーズ＆設定
   DoremyLevel: 夢の深度 {0}

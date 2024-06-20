@@ -50,7 +50,8 @@ public sealed class Dahuoji : Exhibit
 					NotifyActivating();
 					activated = true;
 				}
-				yield return new ApplyStatusEffectAction<Vulnerable>(unit2, 1, Value1);
+				int? duration = Value1;
+				yield return new ApplyStatusEffectAction<Vulnerable>(unit2, null, duration);
 				Counter = 1;
 			}
 		}

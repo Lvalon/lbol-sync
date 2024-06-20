@@ -17,11 +17,32 @@ public class OptionWidget : MonoBehaviour
 	[SerializeField]
 	private Button tooltipButton;
 
+	[SerializeField]
+	private Image tradeImage;
+
+	private bool _isSeijaTrade;
+
 	private DialogOption _option;
 
 	private readonly List<Card> _sourceCard = new List<Card>();
 
 	private readonly List<Exhibit> _sourceExhibit = new List<Exhibit>();
+
+	public bool isSeijaTrade
+	{
+		get
+		{
+			return _isSeijaTrade;
+		}
+		set
+		{
+			if (_isSeijaTrade != value)
+			{
+				tradeImage.gameObject.SetActive(value);
+				_isSeijaTrade = value;
+			}
+		}
+	}
 
 	public DialogOption Option => _option;
 

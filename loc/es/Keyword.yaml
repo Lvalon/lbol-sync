@@ -87,12 +87,12 @@ Scry:
   Description: Mira las X cartas de la parte superior de la pila de robo en orden.
     Podrán ser enviados una cantidad seleccionada a la pila de descarte.
 Purify:
-  Description: Convierte X del color de maná más abundante en <sprite="ManaSprite"
+  Description: Convierte X de los colores de maná más abundantes en <sprite="ManaSprite"
     name="C"> Maná Incoloro.
   Name: Purificar X
 Expel:
   Description: Se activa cuando esta carta se usa para derrotar a un enemigo que no
-    sea |Invocado|.
+    sea |Convocado|.
   Name: Exterminar
 Morph:
   Name: Cambio de Coste
@@ -118,13 +118,14 @@ AutoExile:
     \ izquierda)\nNo activa ciertos efectos que pueden generar bucles infinitos."
 Purified:
   Name: Puro
-  Description: El coste de mana de todos los colores es removido de la carta.
+  Description: Todos los símbolos de maná coloreados son removidos del coste de esa
+    carta.
 Agent:
   Description: Solo puedes tener un |Estado Mental| activo a la vez.
   Name: Estado Mental
 Overdraft:
-  Description: "Al comienzo del próximo turno, pierde X maná aleatoriamente.\n(Indicado\
-    \ en la parte superior izquierda de la pantalla.)"
+  Description: "Al comienzo del próximo turno, pierde X de maná aleatoriamente.\n\
+    (Indicado en la parte superior izquierda de la pantalla.)"
   Name: Sobregiro X
 CopyHint:
   Name: Copia
@@ -139,13 +140,13 @@ Friend:
   Description: "Cuando se juega, se convoca a una |Compañera|.\nSu <sprite=\"Passive\"\
     \ name=\"x\">|f:Habilidad Pasiva| se activa solo una vez por turno (generalmente\
     \ al final del turno).\nEsta carta se puede volver a jugar para activar su <sprite=\"\
-    Active\" name=\"x\">|a:Habilidad Activa| o <sprite=\"Ultimate\" name=\"x\">|u:Habilidad\
-    \ Definitiva|."
+    Active\" name=\"x\">|a:Habilidad Activa| o su <sprite=\"Ultimate\" name=\"x\"\
+    >|u:Habilidad Definitiva|."
 FriendSummoned:
   Description: "Permanece en la mano entre cada turno.\nLa <sprite=\"Passive\" name=\"\
     x\">|f:Habilidad Pasiva| se activa en cada turno (generalmente al final del turno).\n\
     Esta carta se puede jugar para activar su <sprite=\"Active\" name=\"x\">|a:Habilidad\
-    \ Activa| o <sprite=\"Ultimate\" name=\"x\">|u:Habilidad Definitiva|."
+    \ Activa| o su <sprite=\"Ultimate\" name=\"x\">|u:Habilidad Definitiva|."
   Name: Compañera (Convocada)
 Loyalty:
   Name: Influencia
@@ -175,3 +176,13 @@ NaturalTurn:
   Name: Turno Natural
   Description: "|Turno Natural| en lugar de un Turno Extra.\nCada bando sólo tiene\
     \ un \"Turno Natural\" por cada ronda del combate."
+HybridCost:
+  Name: Coste Híbrido
+  Description: Se puede usar maná de ambos colores para pagar este |Coste Híbrido|.
+Mood:
+  Name: Estado Mental
+  Description: 'Los |Estados Mentales| son un tipo de estado único del que sólo uno
+    puede estar activo a la vez.'
+Gadgets:
+  Name: Artilugio
+  Description: Las cartas de |Artilugio| sólo se pueden comprar en la tienda.

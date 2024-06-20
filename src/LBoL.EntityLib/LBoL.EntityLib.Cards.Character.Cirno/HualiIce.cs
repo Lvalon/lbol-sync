@@ -46,12 +46,9 @@ public sealed class HualiIce : Card
 		{
 			yield break;
 		}
-		for (int i = 0; i < Value2; i++)
+		foreach (BattleAction item in DebuffAction<Cold>(Battle.AllAliveEnemies, 0, 0, 0, 0, startAutoDecreasing: true, 0.03f))
 		{
-			foreach (BattleAction item in DebuffAction<Cold>(Battle.AllAliveEnemies, 0, 0, 0, 0, startAutoDecreasing: true, 0.1f))
-			{
-				yield return item;
-			}
+			yield return item;
 		}
 	}
 

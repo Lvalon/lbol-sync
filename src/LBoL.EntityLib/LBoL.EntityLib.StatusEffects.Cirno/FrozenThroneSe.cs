@@ -1,6 +1,6 @@
 using System.Collections.Generic;
+using System.Linq;
 using JetBrains.Annotations;
-using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
@@ -13,9 +13,6 @@ namespace LBoL.EntityLib.StatusEffects.Cirno;
 [UsedImplicitly]
 public sealed class FrozenThroneSe : StatusEffect
 {
-	[UsedImplicitly]
-	public ManaGroup Mana => ManaGroup.Empty;
-
 	protected override void OnAdded(Unit unit)
 	{
 		ReactOwnerEvent(Owner.TurnStarted, OnOwnerTurnStarted);
@@ -25,13 +22,12 @@ public sealed class FrozenThroneSe : StatusEffect
 	{
 		if (!Battle.BattleShouldEnd)
 		{
-			yield return TakeEffect();
+			List<IceBolt> list = Battle.HandZone.OfType<IceBolt>().ToList();
+			if (list.Count < Level)
+			{
+				NotifyActivating();
+				yield return new AddCardsToHandAction(Library.CreateCards<IceBolt>(Level - list.Count));
+			}
 		}
-	}
-
-	public BattleAction TakeEffect()
-	{
-		NotifyActivating();
-		return new AddCardsToHandAction(Library.CreateCards<Ice>(Level, upgraded: true));
 	}
 }

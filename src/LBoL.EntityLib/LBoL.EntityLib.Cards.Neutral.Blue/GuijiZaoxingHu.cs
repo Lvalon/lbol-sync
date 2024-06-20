@@ -27,6 +27,7 @@ public sealed class GuijiZaoxingHu : Card
 
 	public override IEnumerable<BattleAction> AfterUseAction()
 	{
+		yield return EchoCloneAction();
 		yield return new RemoveCardAction(this);
 	}
 }

@@ -18,7 +18,7 @@ public sealed class YakongDianxue : Card
 
 	private IEnumerable<BattleAction> StatusEffectRemoved(StatusEffectEventArgs args)
 	{
-		if (args.Effect.Type == StatusEffectType.Positive && Zone == CardZone.Discard)
+		if (args.Effect.Type == StatusEffectType.Positive && Zone == CardZone.Discard && Battle.HandZone.Count < Battle.MaxHand)
 		{
 			yield return new MoveCardAction(this, CardZone.Hand);
 		}

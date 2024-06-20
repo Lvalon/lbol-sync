@@ -17,7 +17,9 @@ public sealed class CastBlockShieldAction : EventBattleAction<BlockShieldEventAr
 			Target = target,
 			Block = block,
 			Shield = shield,
-			Type = type
+			Type = type,
+			HasBlock = (block > 0),
+			HasShield = (shield > 0)
 		};
 		Cast = cast;
 	}

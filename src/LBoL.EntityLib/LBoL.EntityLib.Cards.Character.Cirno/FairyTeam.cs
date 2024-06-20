@@ -31,7 +31,7 @@ public sealed class FairyTeam : Card
 		{
 			gunTimes += cards.Count;
 			yield return new ExileManyCardAction(cards);
-			ManaGroup value = cards.Aggregate(ManaGroup.Empty, (ManaGroup manaGroup, Card card) => manaGroup + card.ConfigCostAnyToColorless(baseCost: true));
+			ManaGroup value = cards.Aggregate(ManaGroup.Empty, (ManaGroup manaGroup, Card card) => manaGroup + card.CostToMana(baseCost: true));
 			yield return new GainManaAction(value);
 		}
 		CardGuns = new Guns(GunName, gunTimes);

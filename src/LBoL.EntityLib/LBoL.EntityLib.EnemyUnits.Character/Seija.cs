@@ -150,8 +150,9 @@ public sealed class Seija : EnemyUnit
 		}
 		if (type == typeof(QiannianShenqiSe))
 		{
+			int? level = 2;
 			int? limit = 10;
-			return new ApplyStatusEffectAction<QiannianShenqiSe>(this, null, null, null, limit, 1f);
+			return new ApplyStatusEffectAction<QiannianShenqiSe>(this, level, null, null, limit, 1f);
 		}
 		return new ApplyStatusEffectAction(type, this, null, null, null, null, 1f);
 	}

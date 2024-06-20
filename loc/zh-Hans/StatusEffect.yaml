@@ -485,7 +485,7 @@ FastAttack:
   Description: 每回合使用第一张牌后，{OwnerName}就会对{PlayerName}造成 {Level} 点|攻击|伤害。
   ExtraDescription: |-
     每回合使用第一张牌后，{OwnerName}就会对{PlayerName}造成 {Level} 点|攻击|伤害。
-    已生效过，在{OwnerName}行动后恢复。
+    （已生效过，在{OwnerName}行动后恢复）
 
 PowerByDefense:
   Name: 无坚不摧
@@ -514,6 +514,9 @@ LimaoDisguiser:
 SuwakoHex:
   Name: 作祟
   Description: '{PlayerName}的回合开始时，一张随机的手牌被作祟，变为无用之物。'
+  ExtraDescription: |-
+    {PlayerName}的回合开始时，一张随机的手牌被作祟，变为无用之物。
+    （已生效过，在{OwnerName}行动后恢复）
 
 SijiZui:
   Name: 是非曲直
@@ -594,6 +597,9 @@ MadokaBowSe:
 QiannianShenqiSe:
   Name: 金字塔形状的积木
   Description: '{PlayerName}每回合只能抽 {Limit} 张牌，剩余 {Count} 张。'
+  ExtraDescription: |-
+    {PlayerName}每回合抽牌超过 {Limit} 张后，每抽一张牌失去 {Level} 点生命。
+    剩余 {Count} 张。
 
 InfinityGemsSe:
   Name: 镶有宝石的手套
@@ -912,6 +918,12 @@ NextTurnColdAll:
   Description: '{OwnerName}的下回合开始时，对所有敌人施加|寒冷|，生效 {Level} 次。'
   Brief: '{OwnerName}的下回合开始时，对所有敌人施加|寒冷|，生效若干次。'
 
+FreezeBulletSe:
+  Name: 冻结弹幕
+  Description: |-
+    对接下来攻击{OwnerName}的敌人施加|寒冷|，可以生效 {Level} 次。
+    {OwnerName}的下回合开始时移除本效果。
+
 FrostArmor:
   Name: 寒冰甲
   Description: |-
@@ -926,6 +938,11 @@ IceMatrixSe:
   Name: 冰冻矩阵
   Description: '{PlayerName}对敌人施加|寒冷|时，获得 {Level} 层|寒冰甲|。'
   Brief: '{PlayerName}对敌人施加|寒冷|时，获得若干层|寒冰甲|。'
+
+DeepFreezeSe:
+  Name: 冰尖之舞
+  Description: 打出蓝色卡牌后，{PlayerName}获得 {Level} 点|暂得火力|。
+  Brief: 打出蓝色卡牌后，{PlayerName}获得若干点|暂得火力|。
 
 Immune:
   Name: 寒冰屏障
@@ -952,22 +969,31 @@ MinengZhuruSe:
   Description: 已召唤的|同伴|牌，被动效果额外触发 {Level} 次。
   Brief: 已召唤的|同伴|牌，被动效果额外触发若干次。
 
-IceVulnerable:
-  Name: 深度冻结
+ColdHeartedSe:
+  Name: 冰冷血脉
   Description: |-
-    {OwnerName}受到的所有伤害翻倍。
-    {OwnerName}的回合结束时移除|深度冻结|。
+    |冰枪术|对|寒冷|的目标造成三倍伤害。
+    {OwnerName}的回合结束时移除|冰冷血脉|。
   Brief: |-
-    {OwnerName}受到的所有伤害翻倍。
-    {OwnerName}的回合结束时移除|深度冻结|。
+    |冰枪术|对|寒冷|的目标造成三倍伤害。
+    {OwnerName}的回合结束时移除|冰冷血脉|。
+
+FriendDrawSe:
+  Name: 花园集会
+  Description: |-
+    使用|同伴|的|a:主动技能|或|u:终结技|时，抽 {Level} 张牌。
+    使用|u:终结技|时额外获得 {Level} 点随机的法力。
+  Brief: |-
+    使用|同伴|的|a:主动技能|或|u:终结技|时，抽若干张牌。
+    使用|u:终结技|时额外获得若干点随机的法力。
 
 ForeverCoolSe:
   Name: 永远凉爽的幻想四季
   Description: |-
-    使用|同伴|的|a:主动技能|或|u:终结技|后，对随机 {Level} 名敌人施加|寒冷|。
+    使用|同伴|的|a:主动技能|或|u:终结技|时，对随机 {Level} 名敌人施加|寒冷|。
     任意敌人受到|寒冷|时，手中随机 {Level} 张|同伴|牌获得一点|支援度|。
   Brief: |-
-    使用|同伴|的|a:主动技能|或|u:终结技|后，对随机若干名敌人施加|寒冷|。
+    使用|同伴|的|a:主动技能|或|u:终结技|时，对随机若干名敌人施加|寒冷|。
     任意敌人受到|寒冷|时，手中随机若干张|同伴|牌获得一点|支援度|。
 
 MoreFriendsSe:
@@ -981,8 +1007,8 @@ MoreFriendsSe:
 
 FrozenThroneSe:
   Name: 冰封王座
-  Description: '{PlayerName}的回合开始时，将 {Level} 张|冰晶+|加入手中。'
-  Brief: '{PlayerName}的回合开始时，将若干张|冰晶+|加入手中。'
+  Description: '{PlayerName}的回合开始时，如果手中|冰弹|不足 {Level} 张，将|冰弹|加入手中直到 {Level} 张。'
+  Brief: '{PlayerName}的回合开始时，如果手中|冰弹|不足若干张，将|冰弹|加入手中直到若干张。'
 
 WhiteWorldSe:
   Name: 纯白的世界
@@ -1004,50 +1030,69 @@ StarFriendSe:
   Description: '{SourceCardName}造成伤害时，施加 {Level} 层|锁定|。'
   Brief: '{SourceCardName}造成伤害时，施加若干层|锁定|。'
 
-Love:
-  Name: 恋心
-  Description: |
-    {PlayerName}的回合开始时，移除两个|恋心|，抽 {Draw} 张牌并进入|热恋|。
-  Brief: '{PlayerName}的回合开始时，移除两个|恋心|，抽 3 张牌并进入|热恋|。'
-
-MindPassion:
-  Name: 热恋
+MoodPassion:
+  Name: 热情
   Description: |-
-    |热恋|是一种|心境|，同时只能存在一种|心境|，敌方回合开始时离开|心境|。
-    所有攻击附带|精准|。
-    打出攻击牌时消耗一个|恋心|，翻倍造成的伤害。
+    处于|热情|时，{PlayerName}造成和受到的攻击伤害提高 {Percentage}%。
+    |热情|是一种|心境|，{PlayerName}只能处于一种|心境|中。
   Brief: |-
-    |热恋|是一种|心境|，同时只能存在一种|心境|，敌方回合开始时离开|心境|。
-    所有攻击附带|精准|。
-    打出攻击牌时消耗一个|恋心|，翻倍造成的伤害。
+    处于|热情|时，{PlayerName}造成和受到的攻击伤害提高 {Percentage}%。
+    |热情|是一种|心境|，{PlayerName}只能处于一种|心境|中。
 
-MindPeace:
+MoodPeace:
   Name: 平静
   Description: |-
-    |平静|是一种|心境|，同时只能存在一种|心境|，敌方回合开始时离开|心境|。
-    离开|平静|状态时，获得{Mana}。
+    离开|平静|时获得{Mana}。
+    |平静|是一种|心境|，{PlayerName}只能处于一种|心境|中。
   Brief: |-
-    |平静|是一种|心境|，同时只能存在一种|心境|，敌方回合开始时离开|心境|。
-    离开|平静|状态时，获得{Mana}。
+    离开|平静|时获得{Mana}。
+    |平静|是一种|心境|，{PlayerName}只能处于一种|心境|中。
 
-MindEnlight:
-  Name: 顿悟
+MoodEnlight:
+  Name: 神游
   Description: |-
-    |顿悟|是一种|心境|，同时只能存在一种|心境|，敌方回合开始时离开|心境|。
-    回合结束时不会失去法力并保留手牌。
+    进入|神游|时获得{Mana}。
+    处于|神游|时，每打出一张牌抽一张牌。
+    |神游|是一种|心境|，{PlayerName}只能处于一种|心境|中。
   Brief: |-
-    |顿悟|是一种|心境|，同时只能存在一种|心境|，敌方回合开始时离开|心境|。
-    回合结束时不会失去法力并保留手牌。
+    进入|神游|时获得{Mana}。
+    处于|神游|时，每打出一张牌抽一张牌。
+    |神游|是一种|心境|，{PlayerName}只能处于一种|心境|中。
 
-NextTurnBenwo:
-  Name: 下回合进入热恋
-  Description: '{PlayerName}的回合结束开始时，进入|热恋|。'
-  Brief: '{PlayerName}的回合结束开始时，进入|热恋|。'
+InspirationSe:
+  Name: 灵感迸发
+  Description: '{PlayerName}累计 {TriggerLevel} 层|灵感迸发|时，将等量的|灵感|洗入抽牌堆，进入|神游|。'
+  Brief: '{PlayerName}累计 {TriggerLevel} 层|灵感迸发|时，将等量的|灵感|洗入抽牌堆，进入|神游|。'
 
-NextTurnChaowo:
-  Name: 下回合进入平静
-  Description: '{PlayerName}的回合结束开始时，进入|平静|。'
-  Brief: '{PlayerName}的回合结束开始时，进入|平静|。'
+NextTurnPassionSe:
+  Name: 被厌恶者的哲学
+  Description: '{PlayerName}的下回合开始时，进入|热情|，抽 {Level} 张牌。'
+  Brief: '{PlayerName}的下回合开始时，进入|热情|，抽若干张牌。'
+
+PassionDrawSe:
+  Name: 热恋抽牌
+  Description: 每当{PlayerName}进入|热情|时，抽 {Level} 张牌。
+  Brief: 每当{PlayerName}进入|热情|时，抽若干张牌。
+
+PeaceBlockSe:
+  Name: 平静格挡
+  Description: '{PlayerName}的回合结束时如果处于|平静|，获得 {Level} 点|格挡|。'
+  Brief: '{PlayerName}的回合结束时如果处于|平静|，获得若干点|格挡|。'
+
+MoodChangeBlockSe:
+  Name: 心灵壁垒
+  Description: 每当{PlayerName}转化|心境|时，获得 {Level} 点|格挡|。
+  Brief: 每当{PlayerName}转化|心境|时，获得若干点|格挡|。
+
+LunaticPassionSe:
+  Name: 疯狂之爱
+  Description: '|热情|的伤害提高改为 {Percentage}%。'
+  Brief: '|热情|的伤害提高改为 {Percentage}%。'
+
+Constrain:
+  Name: 抑制
+  Description: 抵消获得的|格挡|和|护盾|。
+  Brief: 抵消获得的|格挡|和|护盾|。
 
 WuyishiDNASe:
   Name: 无意识的基因
@@ -1069,11 +1114,6 @@ ChaoyueZiwoSe:
   Description: '{PlayerName}的回合结束时，如果处于|平静|，获得 {Level} 点|火力|和|灵力|。'
   Brief: '{PlayerName}的回合结束时，如果处于|平静|，获得|火力|和|灵力|。'
 
-HuiguiLizhiSe:
-  Name: 回归理智
-  Description: 回合结束时进入|平静|。
-  Brief: 回合结束时进入|平静|。
-
 KongxiangshangSe:
   Name: 空想上的人格保持者
   Description: 打出|基本防御|牌后进入|平静|。
@@ -1089,29 +1129,39 @@ LongLove:
   Description: 所有|基本|卡的数值提高 {Level}。
   Brief: 所有|基本|卡的数值提高。
 
-SelfControlSe:
-  Name: 掌控自我
-  Description: 每次在|热恋|状态中造成攻击伤害，获得 {Level} 点|护盾|。
-  Brief: 每次在|热恋|状态中造成攻击伤害，获得|护盾|。
-
 ZhuozhuangChengzhangSe:
   Name: 茁壮成长
   Description: '{PlayerName}的回合结束时，将 {Level} 张|生机|加入手牌。'
   Brief: '{PlayerName}的回合结束时，将|生机|加入手牌。'
+
+QingxingMengSe:
+  Name: 白日清醒梦
+  Description: |-
+    {PlayerName}的回合开始时，将 {Level} 张|完全随机|的|稀有|牌加入手中，它暂塑为<sprite="ManaSprite" name="1">，具有|放逐|、|虚无|。
+    {PlayerName}的每个回合只能打出 {Limit} 层张|稀有|牌，剩余 {Count} 张。
+  Brief: |-
+    {PlayerName}的回合开始时，将若干张|完全随机|的|稀有|牌加入手中，它暂塑为<sprite="ManaSprite" name="1">，具有|放逐|、|虚无|。
+    {PlayerName}的每个回合只能打出 {Limit} 层张|稀有|牌。
+
+QiangweiDiyuSe:
+  Name: 蔷薇地狱
+  Description: ' 每当一张基本牌进入手牌时，对随机敌人造成 {Count} 点伤害，然后将伤害提高 {Level} 点。'
+  Brief: 每当一张基本牌进入手牌时，对随机敌人造成伤害，然后将伤害提高。
+
+YukariFlyObjectSe:
+  Name: 超高速飞行物体
+  Description: '{PlayerName}的下回合开始时，对生命值最高的敌人造成 {Level} 点伤害。'
+  Brief: '{PlayerName}的下回合开始时，对生命值最高的敌人造成若干点伤害。'
 
 LoseSpiritSe:
   Name: 丢失的羽衣
   Description: '{PlayerName}回合开始时，失去 {Level} 点|灵力|。'
   Brief: '{PlayerName}回合开始时，失去若干点|灵力|。'
 
-SeeFengshuiSe:
-  Name: 考察风水
-  Description: |-
-    {PlayerName}的回合开始时，|占卜| {Scry} 。
-    这次|占卜|中每丢弃一张防御牌，获得 {Block} 点|格挡|。
-  Brief: |-
-    {PlayerName}的回开始束时，|占卜|。
-    这次|占卜|中每丢弃一张防御牌，获得若干|格挡|。
+MoreDraw:
+  Name: 传道授业
+  Description: 抽牌阶段多抽 {Level} 张牌。
+  Brief: 抽牌阶段多抽若干张牌。
 
 YonglinCardSe:
   Name: 贤者的归隐
@@ -1172,8 +1222,8 @@ HuiyeManaSe:
 
 YouxiangMoonSe:
   Name: 花鸟风月
-  Description: '{PlayerName}的回合开始时，将 {Level} 张|盛夏之花|加入手中。'
-  Brief: '{PlayerName}的回合开始时，将若干张|盛夏之花|加入手中。'
+  Description: '{PlayerName}的回合开始时，获得 {Level} 点{Mana}。'
+  Brief: '{PlayerName}的回合开始时，获得若干点{Mana}。'
 
 RangziFanshuSe:
   Name: 香甜的番薯
@@ -1213,6 +1263,15 @@ TiangouOrderSe:
   Description: 当{OwnerName}受到攻击时，{PlayerName}获得 {Level} 点|格挡|。
   Brief: 当{OwnerName}受到攻击时，{PlayerName}获得若干点|格挡|。
 
+SeeFengshuiSe:
+  Name: 考察风水
+  Description: |-
+    {PlayerName}的回合开始时，|占卜| {Scry} 。
+    这次|占卜|中每丢弃一张防御牌，获得 {Block} 点|格挡|。
+  Brief: |-
+    {PlayerName}的回开始束时，|占卜|。
+    这次|占卜|中每丢弃一张防御牌，获得若干|格挡|。
+
 RainbowMarketSe:
   Name: 月虹市场
   Description: 每当一张牌被|放逐|时，增加 {Level} 张随机的卡牌进入手中。
@@ -1236,11 +1295,6 @@ TodayYesterdaySe:
   Name: 今昔幻想乡
   Description: '{OwnerName}|闪避|伤害时，获得 {Level} 点|火力|。'
   Brief: '{OwnerName}|闪避|伤害时，获得若干点|火力|。'
-
-SkyWaterSe:
-  Name: 天水的奇迹
-  Description: 抽牌阶段多抽 {Level} 张牌。
-  Brief: 抽牌阶段多抽若干张牌。
 
 BlackPoisonSe:
   Name: 黑暗演舞
@@ -1285,6 +1339,12 @@ YouxiangWakeSe:
   Brief: 若干回合后的回合开始时：获得若干点|火力|，将抽牌堆中随机的若干张攻击牌移入手中，|暂塑|为{Mana}。
   ExtraDescription: 下回合的回合开始时：获得 {Level} 点|火力|，将抽牌堆中随机的 {Limit} 张攻击牌移入手中，|暂塑|为{Mana}。
 
+SanaeSummonGodSe:
+  Name: 召请建御名方神
+  Description: '{Count} 回合后的回合开始时：获得 {Level} 点|火力|和|灵力|。'
+  Brief: 若干回合后的回合开始时：获得 {Level} 点|火力|和|灵力|。
+  ExtraDescription: 下回合的回合开始时：获得 {Level} 点|火力|和|灵力|。
+
 TianziRockSe:
   Name: 绝壁！
   Description: '{OwnerName}受到的攻击伤害降低 {Level} 点。'
@@ -1316,6 +1376,11 @@ SuperExtraTurn:
     {PlayerName}的|自然回合|结束时，进行一个额外的回合。
     这一回合开始时不会失去|格挡|和|闪避|，只能打出 {Level} 张牌。
     当前回合状态：{SelfName}所带来的额外回合，还可以打出 {Count} 张牌。
+
+ZhenmiaowanAbilitySe:
+  Name: 小锤的魔力
+  Description: 卡牌的费用降低{Mana}。
+  Brief: 卡牌的费用降低{Mana}。
 
 YukariFriendSe:
   Name: 幻想的境界

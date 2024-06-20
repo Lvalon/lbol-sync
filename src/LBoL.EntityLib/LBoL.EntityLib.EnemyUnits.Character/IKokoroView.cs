@@ -5,5 +5,7 @@ namespace LBoL.EntityLib.EnemyUnits.Character;
 
 public interface IKokoroView : IEnemyUnitView, IUnitView
 {
+	void SetEffect(SkirtColor skirtColor);
+
 	IEnumerator SwitchToFace(SkirtColor skirtColor);
 }

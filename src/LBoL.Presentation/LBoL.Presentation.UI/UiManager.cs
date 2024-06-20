@@ -130,7 +130,7 @@ public sealed class UiManager : MonoBehaviour
 
 	public InputAction DebugConsoleAction { get; private set; }
 
-	public InputAction DebugBattleLogAction { get; private set; }
+	public InputAction BattleLog { get; private set; }
 
 	public static bool IsShowingLoading { get; private set; }
 
@@ -167,7 +167,6 @@ public sealed class UiManager : MonoBehaviour
 		InputActionMap inputActionMap = inputActions.FindActionMap("Debug");
 		DebugMenuAction = inputActionMap["DebugMenu"];
 		DebugConsoleAction = inputActionMap["DebugConsole"];
-		DebugBattleLogAction = inputActionMap["DebugBattleLog"];
 		_ = inputActionMap["DebugSwitchHideUI"];
 		InputActionMap inputActionMap2 = inputActions.FindActionMap("UI");
 		inputActionMap2.Enable();
@@ -211,6 +210,7 @@ public sealed class UiManager : MonoBehaviour
 		_toogleMinimize = _shortcutsMap["ToggleMinimize"];
 		_skipDialogAction = _shortcutsMap["SkipDialog"];
 		_showEnemyMoveOrder = _shortcutsMap["ShowEnemyMoveOrder"];
+		BattleLog = _shortcutsMap["BattleLog"];
 		_skipDialogAction.performed += (InputAction.CallbackContext ctx) =>
 		{
 			TryGetInputHandler(ctx, disableIfKeyboardDisabled: true)?.BeginSkipDialog();

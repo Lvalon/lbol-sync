@@ -263,7 +263,7 @@ MaoyuBlock:
 Servant:
   Name: 使魔
   Description: |-
-    主人被擊敗後，使魔會被一同擊敗。
+    場上只剩使魔敵人時，它們會被立刻消滅。
     不會觸發其死亡效果。
 
 DeathExplodeNotCount:
@@ -448,7 +448,7 @@ FastAttack:
   Name: 唯快不破
   Description: 每回合使用第一張牌後，{OwnerName}就會對{PlayerName}造成 {Level} 點|攻擊|傷害。
 
-  ExtraDescription: "每回合使用第一張牌後，{OwnerName}就會對{PlayerName}造成 {Level} 點|攻擊|傷害。\n已生效過，在{OwnerName}行動後恢復。"
+  ExtraDescription: "每回合使用第一張牌後，{OwnerName}就會對{PlayerName}造成 {Level} 點|攻擊|傷害。\n（已生效過，在{OwnerName}行動後恢復）"
 PowerByDefense:
   Name: 無堅不摧
   Description: 每打出一張防禦牌，{OwnerName}獲得 {Level} 點|火力|。
@@ -535,6 +535,7 @@ QiannianShenqiSe:
   Name: 金字塔形狀的積木
   Description: '{PlayerName}每回合只能抽 {Limit} 張牌，剩餘{Count} 張。'
 
+  ExtraDescription: "{PlayerName}每回合抽牌超過 {Limit} 張後，每抽一張牌失去 {Level} 點生命。\n剩餘 {Count} 張。"
 InfinityGemsSe:
   Name: 鑲有寶石的手套
   Description: '{OwnerName}的回合開始時，隨機|放逐|{PlayerName}一半的卡牌，無論它們在哪裏。剩餘{Count} 次。'
@@ -560,7 +561,7 @@ BoliDajiejieSe:
 FreeFlySe:
   Name: 自由飛行
   Description: '{PlayerName}的回合開始時，獲得 {Level} 點{Mana}。'
-  Brief: '{PlayerName}的回合開始時，獲得 {Level} 點{Mana}。'
+  Brief: '{PlayerName}的回合開始時，獲得若干點{Mana}。'
 
 DoubleLianhuadieSe:
   Name: 二色蓮花蝶
@@ -866,22 +867,13 @@ MinengZhuruSe:
   Description: 已召喚的|同伴|牌，被動效果額外觸發 {Level} 次。
   Brief: 已召喚的|同伴|牌，被動效果額外觸發若干次。
 
-IceVulnerable:
-  Name: 深度凍結
-  Description: |-
-    {OwnerName}受到的所有傷害翻倍。
-    {OwnerName}的回合結束時移除|深度凍結|。
-  Brief: |-
-    {OwnerName}受到的所有傷害翻倍。
-    {OwnerName}的回合結束時移除|深度凍結|。
-
 ForeverCoolSe:
   Name: 永遠涼爽的幻想四季
   Description: |-
-    使用|同伴|的|a:主動技能|或|u:終結技|後，對隨機 {Level} 名敵人施加|寒冷|。
+    使用|同伴|的|a:主動技能|或|u:終結技|時，對隨機 {Level} 名敵人施加|寒冷|。
     任意敵人受到|寒冷|時，手中隨機 {Level} 張|同伴|牌獲得一點|支援度|。
   Brief: |-
-    使用|同伴|的|a:主動技能|或|u:終結技|後，對隨機若干名敵人施加|寒冷|。
+    使用|同伴|的|a:主動技能|或|u:終結技|時，對隨機若干名敵人施加|寒冷|。
     任意敵人受到|寒冷|時，手中隨機若干張|同伴|牌獲得一點|支援度|。
 
 MoreFriendsSe:
@@ -895,8 +887,8 @@ MoreFriendsSe:
 
 FrozenThroneSe:
   Name: 冰封王座
-  Description: '{PlayerName}的回合開始時，將 {Level} 張|冰晶+|加入手中。'
-  Brief: '{PlayerName}的回合開始時，將若干張|冰晶+|加入手中。'
+  Description: '{PlayerName}的回合開始時，如果手中|冰彈|不足 {Level} 張，將|冰彈|加入手中直到 {Level} 張。'
+  Brief: '{PlayerName}的回合開始時，如果手中|冰彈|不足若干張，將|冰彈|加入手中直到若干張。'
 
 WhiteWorldSe:
   Name: 純白的世界
@@ -991,8 +983,8 @@ HuiyeManaSe:
 
 YouxiangMoonSe:
   Name: 花鳥風月
-  Description: '{PlayerName}的回合開始時，將 {Level} 張|盛夏之花|加入手中。'
-  Brief: '{PlayerName}的回合開始時，將若干張|盛夏之花|加入手中。'
+  Description: '{PlayerName}的回合開始時，獲得 {Level} 點{Mana}。'
+  Brief: '{PlayerName}的回合開始時，獲得若干點{Mana}。'
 
 RangziFanshuSe:
   Name: 香甜的番薯
@@ -1056,11 +1048,6 @@ TodayYesterdaySe:
   Description: '{OwnerName}|閃避|傷害時，獲得 {Level} 點|火力|。'
   Brief: '{OwnerName}|閃避|傷害時，獲得若干點|火力|。'
 
-SkyWaterSe:
-  Name: 天水的奇蹟
-  Description: 抽牌階段多抽 {Level} 張牌。
-  Brief: 抽牌階段多抽若干張牌。
-
 BlackPoisonSe:
   Name: 黑暗演舞
   Description: '{PlayerName}每次攻擊造成未被阻擋的傷害時，施加 {Level} 層|中毒|。'
@@ -1116,18 +1103,10 @@ CatchGoblinSe:
   Description: 受到的傷害減少 33%，擊敗後掉落 50<sprite="Point" name="Gold">。
   Brief: 受到的傷害減少33%，擊敗後掉落 50<sprite="Point" name="Gold">。
 
-NextTurnBenwo:
-  Description: '{PlayerName}的回合結束開始時，進入|熱戀|。'
-  Name: 下回合進入熱戀
-  Brief: '{PlayerName}的回合結束開始時，進入|熱戀|。'
 WuyishiDNASe:
   Description: '{PlayerName}的回合結束時，如果不處於|頓悟|，死亡。'
   Name: 無意識的基因
   Brief: '{PlayerName}的回合結束時，如果不處於|頓悟|，死亡。'
-NextTurnChaowo:
-  Name: 下回合進入平靜
-  Description: '{PlayerName}的回合結束開始時，進入|平靜|。'
-  Brief: '{PlayerName}的回合結束開始時，進入|平靜|。'
 BenwoTouyingSe:
   Name: 自我投影
   Description: 每次進入|熱戀|時，將 {Level} 張完全隨機的攻擊牌加入手牌，|暫塑|為{Mana}且附帶|放逐|。
@@ -1140,10 +1119,6 @@ ChaoyueZiwoSe:
   Name: 超越自我
   Description: '{PlayerName}的回合結束時，如果處於|平靜|，獲得 {Level} 點|火力|和|靈力|。'
   Brief: '{PlayerName}的回合結束時，如果處於|平靜|，獲得|火力|和|靈力|。'
-HuiguiLizhiSe:
-  Description: 回合結束時進入|平靜|。
-  Brief: 回合結束時進入|平靜|。
-  Name: 回歸理智
 KongxiangshangSe:
   Name: 空想上的人格保持者
   Brief: 打出|基本防禦|牌後進入|平靜|。
@@ -1156,30 +1131,10 @@ LongLove:
   Name: 長相思
   Description: 所有|基本|卡的數值提高 {Level}。
   Brief: 所有|基本|卡的數值提高。
-SelfControlSe:
-  Name: 掌控自我
-  Brief: 每次在|熱戀|狀態中造成攻擊傷害，獲得|護盾|。
-  Description: 每次在|熱戀|狀態中造成攻擊傷害，獲得 {Level} 點|護盾|。
 ZhuozhuangChengzhangSe:
   Name: 茁壯成長
   Description: '{PlayerName}的回合結束時，將 {Level} 張|生機|加入手牌。'
   Brief: '{PlayerName}的回合結束時，將|生機|加入手牌。'
-Love:
-  Description: "{PlayerName}的回合開始時，移除兩個|戀心|，抽 {Draw} 張牌並進入|熱戀|。\n"
-  Name: 戀心
-  Brief: '{PlayerName}的回合開始時，移除兩個|戀心|，抽 3 張牌並進入|熱戀|。'
-MindPassion:
-  Description: "|熱戀|是一種|心境|，同時只能存在一種|心境|，敵方回合開始時離開|心境|。\n所有攻擊附帶|精準|。\n打出攻擊牌時消耗一個|戀心|，翻倍造成的傷害。"
-  Name: 熱戀
-  Brief: "|熱戀|是一種|心境|，同時只能存在一種|心境|，敵方回合開始時離開|心境|。\n所有攻擊附帶|精準|。\n打出攻擊牌時消耗一個|戀心|，翻倍造成的傷害。"
-MindEnlight:
-  Brief: "|頓悟|是一種|心境|，同時只能存在一種|心境|，敵方回合開始時離開|心境|。\n回合結束時不會失去法力並保留手牌。"
-  Name: 頓悟
-  Description: "|頓悟|是一種|心境|，同時只能存在一種|心境|，敵方回合開始時離開|心境|。\n回合結束時不會失去法力並保留手牌。"
-MindPeace:
-  Name: 平靜
-  Description: "|平靜|是一種|心境|，同時只能存在一種|心境|，敵方回合開始時離開|心境|。\n離開|平靜|狀態時，獲得{Mana}。"
-  Brief: "|平靜|是一種|心境|，同時只能存在一種|心境|，敵方回合開始時離開|心境|。\n離開|平靜|狀態時，獲得{Mana}。"
 ClockCorpseSe:
   Description: 抽牌階段結束後無法再抽牌。
   Brief: 抽牌階段結束後無法再抽牌。
@@ -1253,3 +1208,86 @@ LimaoDisguiser:
 SuwakoHex:
   Name: 作祟
   Description: '{PlayerName}的回合開始時，一張隨機的手牌被作祟，變成無用之物。'
+  ExtraDescription: "{PlayerName}的回合開始時，一張隨機的手牌被作祟，變為無用之物。\n（已生效過，在{OwnerName}行動後恢復）"
+DeepFreezeSe:
+  Name: 冰尖之舞
+  Description: 打出藍色卡牌後，{PlayerName}獲得 {Level} 點|暫得火力|。
+  Brief: 打出藍色卡牌後，{PlayerName}獲得若干點|暫得火力|。
+ColdHeartedSe:
+  Name: 冰冷血脈
+  Brief: "|冰槍術|對|寒冷|的目標造成三倍傷害。\n{OwnerName}的回合結束時移除|冰冷血脈|。"
+  Description: "|冰槍術|對|寒冷|的目標造成三倍傷害。\n{OwnerName}的回合結束時移除|冰冷血脈|。"
+Constrain:
+  Name: 抑制
+  Description: 抵消獲得的|格擋|和|護盾|。
+  Brief: 抵消獲得的|格擋|和|護盾|。
+QingxingMengSe:
+  Name: 白日清醒夢
+  Brief: "{PlayerName}的回合開始時，將若干張|完全隨機|的|稀有|牌加入手中，它暫塑為<sprite=\"ManaSprite\" name=\"\
+    1\">，具有|放逐|、|虛無|。\n{PlayerName}的每回合只能打出 {Limit} 層張|稀有|牌。"
+  Description: "{PlayerName}的回合開始時，將 {Level} 張|完全隨機|的|稀有|牌加入手中，它暫塑為<sprite=\"ManaSprite\"\
+    \ name=\"1\">，具有|放逐|、|虛無| 。\n{PlayerName}的每個回合只能打出 {Limit} 層張|稀有|牌，剩餘 {Count} 張。"
+QiangweiDiyuSe:
+  Name: 薔薇地獄
+  Brief: 每當一張基本牌進入手牌時，對隨機敵人造成傷害，然後將傷害提高。
+  Description: ' 每當一張基本牌進入手牌時，對隨機敵人造成 {Count} 點傷害，然後將傷害提高 {Level} 點。'
+FreezeBulletSe:
+  Name: 凍結彈幕
+  Description: "對接下來攻擊{OwnerName}的敵人施加|寒冷|，可以生效 {Level} 次。\n{OwnerName}的下回合開始時移除此效果。"
+YukariFlyObjectSe:
+  Name: 超高速飛行物體
+  Description: '{PlayerName}的下回合開始時，對生命值最高的敵人造成 {Level} 點傷害。'
+  Brief: '{PlayerName}的下回合開始時，對生命值最高的敵人造成若干點傷害。'
+SanaeSummonGodSe:
+  Name: 召請建御名方神
+  Description: '{Count} 回合後的回合開始時：獲得 {Level} 點|火力|和|靈力|。'
+  Brief: 若干回合後的回合開始時：獲得 {Level} 點|火力|和|靈力|。
+  ExtraDescription: 下回合的回合開始時：獲得 {Level} 點|火力|和|靈力|。
+MoodPassion:
+  Name: 熱情
+  Brief: "處於|熱情|時，{PlayerName}造成和受到的攻擊傷害提高 {Percentage}%。\n|熱情|是一種|心境|，{PlayerName}只能處於一種|心境|中。"
+  Description: "處於|熱情|時，{PlayerName}造成和受到的攻擊傷害提高 {Percentage}%。\n|熱情|是一種|心境|，{PlayerName}只能處於一種|心境|中。"
+MoodPeace:
+  Name: 平靜
+  Brief: "離開|平靜|時獲得{Mana}。\n|平靜|是一種|心境|，{PlayerName}只能處於一種|心境|中。"
+  Description: "離開|平靜|時獲得{Mana}。\n|平靜|是一種|心境|，{PlayerName}只能處於一種|心境|中。"
+MoodEnlight:
+  Name: 神遊
+  Description: "進入|神遊|時獲得{Mana}。\n處於|神遊|時，每打出一張牌抽一張牌。\n|神遊|是一種|心境|，{PlayerName}只能處於一種|心境|中。"
+  Brief: "進入|神遊|時獲得{Mana}。\n處於|神遊|時，每打出一張牌抽一張牌。\n|神遊|是一種|心境|，{PlayerName}只能處於一種|心境|中。"
+InspirationSe:
+  Name: 靈感迸發
+  Description: '{PlayerName}累計 {TriggerLevel} 層|靈感迸發|時，將等量的|靈感|洗入抽牌堆，進入|神遊|。'
+  Brief: '{PlayerName}累計 {TriggerLevel} 層|靈感迸發|時，將等量的|靈感|洗入抽牌堆，進入|神遊|。'
+MoreDraw:
+  Description: 抽牌階段多抽 {Level} 張牌。
+  Name: 傳道授業
+  Brief: 抽牌階段多抽若干張牌。
+ZhenmiaowanAbilitySe:
+  Name: 小槌的魔力
+  Description: 卡牌的費用降低{Mana}。
+  Brief: 卡牌的費用降低{Mana}。
+FriendDrawSe:
+  Name: 短暫的離別
+  Description: 使用|同伴|的|a:主動技能|或|u:終結技|時，抽 {Level} 張牌。
+  Brief: 使用|同伴|的|a:主動技能|或|u:終結技|時，抽若干張牌。
+NextTurnPassionSe:
+  Name: 被厭惡者的哲學
+  Description: '{PlayerName}的下回合開始時，進入|熱情|，抽 {Level} 張牌。'
+  Brief: '{PlayerName}的下回合開始時，進入|熱情|，抽若干張牌。'
+PassionDrawSe:
+  Name: 熱戀抽牌
+  Description: 每當{PlayerName}進入|熱情|時，抽 {Level} 張牌。
+  Brief: 每當{PlayerName}進入|熱情|時，抽若干張牌。
+PeaceBlockSe:
+  Name: 平靜格擋
+  Description: '{PlayerName}的回合結束時如果處於|平靜|，獲得 {Level} 點|格擋|。'
+  Brief: '{PlayerName}的回合結束時如果處於|平靜|，獲得若干點|格擋|。'
+MoodChangeBlockSe:
+  Name: 心靈壁壘
+  Description: 每當{PlayerName}轉化|心境|時，獲得 {Level} 點|格擋|。
+  Brief: 每當{PlayerName}轉化|心境|時，獲得若干點|格擋|。
+LunaticPassionSe:
+  Name: 瘋狂之愛
+  Description: '|熱情|的傷害提高改為 {Percentage}%。'
+  Brief: '|熱情|的傷害提高改為 {Percentage}%。'

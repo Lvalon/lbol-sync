@@ -62,10 +62,9 @@ Vulnerable:
   Brief: '{OwnerName} sẽ nhận thêm {Value}% sát thương từ các đòn tấn công của địch.'
 LockedOn:
   Name: Bị Nhắm Tới
-  Description: "{OwnerName} sẽ nhận thêm {Level} sát thương từ các đòn tấn công của\
-    \ địch.\nGiảm 1 |Khóa Chặt| mỗi lượt."
+  Description: "Giảm 1 |Bị Nhắm Tới| khi bắt đầu lượt."
   Brief: "{OwnerName} sẽ nhận thêm sát thương từ các đòn tấn công của địch.\nGiảm\
-    \ 1 |Khóa Chặt| mỗi lượt."
+    \ 1 |Bị Nhắm Tới| khi bắt đầu lượt."
 Graze:
   Name: Né Tránh
   Description: "{OwnerName} sẽ không nhận sát thương từ {Level} đòn tấn công tiếp\
@@ -103,8 +102,8 @@ Poison:
   Name: Nhiễm Độc
 Servant:
   Name: Triệu Hồi
-  Description: "Sau khi kẻ triệu hồi bị hạ gục, các quái được triệu hồi cũng bị tiêu\
-    \ diệt.\nChúng sẽ không kích hoạt các hiệu ứng bị hạ gục."
+  Description: "Khi chỉ còn lại những kẻ địch được triệu hồi, tất cả bị hạ gục ngay\
+    \ lập tức.\nChúng sẽ không kích hoạt các hiệu ứng bị hạ gục."
 DeathExplodeCount:
   Description: "Gây {Level} sát thương cho {PlayerName} khi {OwnerName} bị hạ gục.\n\
     Sẽ kích nổ sau {Count} lượt, gây gấp đôi lượng sát thương."
@@ -184,8 +183,8 @@ TimeIsLimited:
   Description: Cho tới lượt tiếp theo của kẻ địch, mỗi lá bài tốn thêm {Mana} mana
     nữa để chơi.
 LouguanJianSe:
-  Description: Sau khi {OwnerName} gây sát thương tấn công, gán thêm {Level} |Bị Nhắm
-    Tới| lên kẻ địch.
+  Description: Mỗi khi {OwnerName} gây sát thương tấn công, yểm {Level} |Bị Nhắm Tới|
+    lên kẻ địch.
   Name: Lâu Quan Kiếm
 KokoroXi:
   Description: Sau khi {OwnerName} hành động, triệu hồi một |Diện Linh Khí|. (Đã xảy
@@ -204,8 +203,8 @@ FastAttack:
   Description: Sau khi {PlayerName} chơi lá bài đầu tiên của mình, {OwnerName} sẽ
     tấn công gây {Level} sát thương.
   ExtraDescription: "Sau khi {PlayerName} chơi lá bài đầu tiên của mình, {OwnerName}\
-    \ sẽ tấn công gây {Level} sát thương.\nHiệu ứng này đã kích hoạt, được làm mới\
-    \ vào lần hành động tới của {OwnerName} ."
+    \ sẽ tấn công gây {Level} sát thương.\n(Hiệu ứng này đã kích hoạt, được làm mới\
+    \ vào lần hành động tới của {OwnerName}.)"
 LightingModule:
   Description: Mỗi khi {OwnerName} đánh trúng {PlayerName}, thêm {Level} lá |Ánh Sao
     Chói Lóa| vào Chồng Bài Bốc.
@@ -417,6 +416,8 @@ QiannianShenqiSe:
   Name: Khối Đồ Chơi Kim Tự Tháp
   Description: "{PlayerName} chỉ có thể bốc nhiều nhất {Limit} lá mỗi lượt.\nCòn {Count}\
     \ lá nữa."
+  ExtraDescription: "Sau khi {PlayerName} bốc đủ {Limit} lá mỗi lượt, cô ấy mất {Level}\
+    \ HP khi bốc mỗi lá tiếp theo.\n(Còn {Count} lá.)"
 SakuraWandSe:
   Name: Chiếc Chìa Khóa Có Cánh
   Description: '{OwnerName} tấn công nhiều gấp đôi số lần.'
@@ -440,9 +441,9 @@ ReimuShrineSe:
 TaijiLiangyiSe:
   Name: Thái Cực Sinh Lưỡng Nghi
   Description: Vào đầu lượt của {PlayerName}, nếu trên tay {Level:plural one='không
-    có lá |Âm Dương Ngọc| nào' other='ít hơn % lá |Âm Dương Ngọc|'}, thêm {Level:plural
-    one='1 lá |Âm Dương Ngọc| lên tay.' other='|Âm Dương Ngọc| lên tay cho đến khi
-    đủ % lá.'}
+    có lá |Âm Dương Ngọc| nào' other='có ít hơn % lá |Âm Dương Ngọc|'}, thêm {Level:plural
+    one='1 lá |Âm Dương Ngọc| lên tay.' other='các lá |Âm Dương Ngọc| lên tay cho
+    đến khi đủ % lá.'}
   Brief: Vào đầu lượt của {PlayerName}, nếu trên tay có ít lá |Âm Dương Ngọc| hơn
     một số lượng nhất định thì thêm lá |Âm Dương Ngọc| lên tay cho đến khi đạt số
     lượng đó.
@@ -506,7 +507,7 @@ InfinityGemsSe:
     \ bài trong trận đấu, bất kể chúng đang ở đâu.\nCòn {Count} lần."
 JunkoLily:
   Name: Sát Ý Bách Hợp
-  Description: Mỗi khi {|Thần Quang Thanh Lọc| kích hoạt, {PlayerName} mất {Level}
+  Description: Mỗi khi kích hoạt |Thần Quang Thanh Lọc|, {PlayerName} mất {Level}
     HP.
 DanceAroundLakeSe:
   Name: Khiêu Vũ Bên Hồ
@@ -626,9 +627,9 @@ LearnAstrologySe:
     số lượng nhất định thì thêm lá |Chiêm Tinh| lên tay cho đến khi đạt số lượng đó.
   Name: Nghiên Cứu Thiên Văn
   Description: Vào đầu lượt của {PlayerName}, nếu trên tay {Level:plural one='không
-    có lá |Chiêm Tinh| nào' other='ít hơn % lá |Chiêm Tinh|'}, thêm {Level:plural
-    one='1 lá |Chiêm Tinh| lên tay.' other='|Chiêm Tinh| lên tay cho đến khi đủ %
-    lá.'}
+    có lá |Chiêm Tinh| nào' other='có ít hơn % lá |Chiêm Tinh|'}, thêm {Level:plural
+    one='1 lá |Chiêm Tinh| lên tay.' other='các lá |Chiêm Tinh| lên tay cho đến khi
+    đủ % lá.'}
 Charging:
   Name: Trữ Năng
   Description: Khi {PlayerName} sở hữu ít nhất {TriggerLevel} |Trữ Năng|, tiêu thụ
@@ -643,7 +644,7 @@ ChargingPotionSe:
 PotionBaseDamageSe:
   Brief: '|Lọ Thuốc Bất Ổn| gây thêm sát thương.'
   Name: Thành Phần Dễ Nổ
-  Description: '|Lọ Thuốc Bất Ổn| gây thêm |Level| sát thương.'
+  Description: '|Lọ Thuốc Bất Ổn| gây thêm {Level} sát thương.'
 ReimuFreeAttackSe:
   Brief: Một vài lá Tấn Công tiếp theo |tạm thời tốn| {Mana} để chơi.
   Name: Ảo Tưởng Nhất Trùng
@@ -742,14 +743,16 @@ DrawPhaseAddKnife:
     lên tay.
 ExtraBlizzard:
   Brief: Vào đầu lượt tiếp theo của {OwnerName}, cô |Chuẩn Xác| gây sát thương đồng
-    thời yểm |Lạnh Giá| lên mỗi kẻ địch.
+    thời yểm |Lạnh Giá| lên từng kẻ địch.
   Name: Bão Tuyết Đang Tới
   Description: Vào đầu lượt tiếp theo của {OwnerName}, cô |Chuẩn Xác| gây {Damage}
-    sát thương đồng thời yểm |Lạnh Giá| lên mỗi kẻ địch.
+    sát thương đồng thời yểm |Lạnh Giá| lên từng kẻ địch.
 FrozenThroneSe:
-  Brief: Vào đầu lượt của {PlayerName}, thêm một vài lá |Tinh Thể Băng+| lên tay.
-  Description: Vào đầu lượt của {PlayerName}, thêm {Level} lá |Tinh Thể Băng+| lên
-    tay.
+  Brief: Vào đầu lượt của {PlayerName}, nếu trên tay có ít hơn một số lượng lá |Đạn
+    Băng|, thêm các lá |Đạn Băng| lên tay cho đến khi đạt số lượng đó.
+  Description: Vào đầu lượt của {PlayerName}, nếu trên tay {Level:plural one='không
+    có lá |Đạn Băng| nào' other='có ít hơn % lá |Đạn Băng|'}, thêm {Level:plural one='1
+    lá |Đạn Băng| lên tay.' other='các lá |Đạn Băng| lên tay cho đến khi đủ % lá.'}
   Name: Vương Tọa Băng Giá
 KnifeTarget:
   Brief: '|Phóng Dao| sẽ nhắm vào {OwnerName}.'
@@ -791,18 +794,14 @@ MinengZhuruSe:
   Brief: Khi |kỹ năng bị động| của một lá |Đồng Đội| được kích hoạt, nó kích hoạt
     thêm một vài lần nữa.
 WhiteWorldSe:
-  Description: Vào đầu lượt của {OwnerName}, yểm |Lạnh Giá| lên mỗi kẻ địch {Level}
+  Description: Vào đầu lượt của {OwnerName}, yểm |Lạnh Giá| lên từng kẻ địch {Level}
     lần.
   Name: Thế Gian Một Màu Trắng Xóa
-  Brief: Vào cuối lượt của {OwnerName}, yểm |Lạnh Giá| lên mỗi kẻ địch một số lần.
+  Brief: Vào cuối lượt của {OwnerName}, yểm |Lạnh Giá| lên từng kẻ địch một số lần.
 StarFriendSe:
   Brief: Khi {SourceCardName} gây sát thương, yểm |Bị Nhắm Tới|.
   Name: Sao Trời Giăng Lưới
   Description: Khi {SourceCardName} gây sát thương, yểm {Level} |Bị Nhắm Tới|.
-NextTurnChaowo:
-  Name: Bình Thản Lượt Kế
-  Description: Vào đầu lượt tiếp theo của {PlayerName}, tiến vào |Bình Thản|.
-  Brief: Vào đầu lượt tiếp theo của {PlayerName}, tiến vào |Bình Thản|.
 Immune:
   Name: Rào Cản Băng Giá
   Brief: '{OwnerName} miễn nhiễm sát thương.'
@@ -812,12 +811,6 @@ IceMatrixSe:
   Description: Mỗi khi {PlayerName} yểm |Lạnh Giá| lên một kẻ địch, tạo {Level} |Giáp
     Băng|.
   Name: Ma Trận Đóng Băng
-IceVulnerable:
-  Brief: "{OwnerName} mất HP nhiều gấp đôi.\nVào cuối lượt của {OwnerName}, xóa bỏ\
-    \ |Kết Đông Sâu|."
-  Description: "{OwnerName} mất HP nhiều gấp đôi.\nVào cuối lượt của {OwnerName},\
-    \ xóa bỏ |Kết Đông Sâu|."
-  Name: Kết Đông Sâu
 ChaofanyinSe:
   Brief: Mỗi khi chơi một lá có |Trực Giác| không phải |Bản Sao| mà không kích hoạt
     hiệu ứng |Trực Giác| của nó, thêm một vài |Bản Sao| của nó lên tay, những lá mới
@@ -827,21 +820,16 @@ ChaofanyinSe:
     one='lá' other='những lá'} mới này |tạm thời tốn| {Mana} và sở hữu thuộc tính
     |Trục Xuất|.
   Name: Tri Giác Siêu Nhạy
-SelfControlSe:
-  Brief: Mỗi khi tấn công gây sát thương trong trạng thái |Say Mê|, nhận |Hộ Giáp|.
-  Name: Kiểm Soát Bản Thân
-  Description: Mỗi khi tấn công gây sát thương trong trạng thái |Say Mê|, nhận {Level}
-    |Hộ Giáp|.
 ZhuozhuangChengzhangSe:
   Description: Khi {PlayerName} kết thúc lượt, thêm {Level} lá |Sức Sống| lên tay.
   Name: Sinh Trưởng Khỏe Mạnh
   Brief: Khi {PlayerName} kết thúc lượt, thêm {Level} lá |Sức Sống| lên tay.
 NextTurnColdAll:
-  Brief: Vào đầu lượt tiếp theo của {OwnerName}, yểm |Lạnh Giá| lên mỗi kẻ địch một
+  Brief: Vào đầu lượt tiếp theo của {OwnerName}, yểm |Lạnh Giá| lên từng kẻ địch một
     số lần.
   Name: Lưu Giữ Giá Lạnh
-  Description: Vào đầu lượt tiếp theo của {OwnerName}, yểm |Lạnh Giá| lên mỗi kẻ địch
-    {Level} lần.
+  Description: Vào đầu lượt tiếp theo của {OwnerName}, yểm |Lạnh Giá| lên từng kẻ
+    địch {Level} lần.
 FairyTreeSe:
   Description: Mỗi khi triệu hồi bằng cách chơi một lá |Đồng Đội|, nhận {Level} |Khiên|.
   Name: Nhà Của Tiên Nữ
@@ -854,48 +842,6 @@ ForeverCoolSe:
     \ hoạt, yểm |Lạnh Giá| lên một vài kẻ địch ngẫu nhiên.\nMỗi khi một kẻ địch bị\
     \ yểm |Lạnh Giá|, một vài lá |Đồng Đội| ngẫu nhiên trên tay nhận 1 |Trợ Sức|."
   Name: Bốn Mùa Huyễn Ảo Mãi Mát Mẻ
-Love:
-  Name: Ái Tâm
-  Description: "Vào đầu lượt của {PlayerName}, giảm 2 |Ái Tâm| để bốc {Draw} lá và\
-    \ tiến vào |Say Mê|.\n"
-  Brief: Vào đầu lượt của {PlayerName}, giảm 2 |Ái Tâm| để bốc 3 lá và tiến vào |Say
-    Mê|.
-MindPassion:
-  Description: "|Say Mê| là một |Tâm Trạng|, cùng một lúc chỉ tồn tại một |Tâm Trạng|,\
-    \ rời khỏi |Tâm Trạng| hiện tại khi kẻ địch đầu tiên bắt đầu lượt của chúng.\n\
-    Mọi đòn tấn công trở nên |Chuẩn Xác|.\nKhi 1 lá Tấn Công được chơi, giảm 1 |Ái\
-    \ Tâm| và nhân đôi sát thương của nó."
-  Name: Say Mê
-  Brief: "|Say Mê| là một |Tâm Trạng|, cùng một lúc chỉ tồn tại một |Tâm Trạng|, rời\
-    \ khỏi |Tâm Trạng| hiện tại khi kẻ địch đầu tiên bắt đầu lượt của chúng.\nMọi\
-    \ đòn tấn công trở nên |Chuẩn Xác|.\nKhi 1 lá Tấn Công được chơi, giảm 1 |Ái Tâm|\
-    \ và nhân đôi sát thương của nó."
-MindPeace:
-  Description: "|Bình Thản| là một |Tâm Trạng|, cùng một lúc chỉ tồn tại một |Tâm\
-    \ Trạng|, rời khỏi |Tâm Trạng| hiện tại khi kẻ địch đầu tiên bắt đầu lượt của\
-    \ chúng.\nKhi rời khỏi |Bình Thản|, nhận {Mana}."
-  Name: Bình Thản
-  Brief: "|Bình Thản| là một |Tâm Trạng|, cùng một lúc chỉ tồn tại một |Tâm Trạng|,\
-    \ rời khỏi |Tâm Trạng| hiện tại khi kẻ địch đầu tiên bắt đầu lượt của chúng.\n\
-    Khi rời khỏi |Bình Thản|, nhận {Mana}."
-MindEnlight:
-  Description: "|Đốn Ngộ| là một |Tâm Trạng|, cùng một lúc chỉ tồn tại một |Tâm Trạng|,\
-    \ rời khỏi |Tâm Trạng| hiện tại khi kẻ địch đầu tiên bắt đầu lượt của chúng.\n\
-    Khi rời khỏi |Bình Thản|, nhận {Mana}.\nBài trên tay và mana sẽ được giữ lại khi\
-    \ kết thúc lượt."
-  Brief: "|Đốn Ngộ| là một |Tâm Trạng|, cùng một lúc chỉ tồn tại một |Tâm Trạng|,\
-    \ rời khỏi |Tâm Trạng| hiện tại khi kẻ địch đầu tiên bắt đầu lượt của chúng.\n\
-    Khi rời khỏi |Bình Thản|, nhận {Mana}.\nBài trên tay và mana sẽ được giữ lại khi\
-    \ kết thúc lượt."
-  Name: Đốn Ngộ
-NextTurnBenwo:
-  Name: Say Mê Lượt Kế
-  Brief: Vào đầu lượt tiếp theo của {PlayerName}, tiến vào |Say Mê|.
-  Description: Vào đầu lượt tiếp theo của {PlayerName}, tiến vào |Say Mê|.
-HuiguiLizhiSe:
-  Description: Sau khi kết thúc lượt, tiến vào |Bình Thản|.
-  Brief: Sau khi kết thúc lượt, tiến vào |Bình Thản|.
-  Name: Lấy Lại Lý Trí
 KongxiangshangSe:
   Description: Sau khi chơi một lá |Phòng Thủ Cơ Bản|, tiến vào |Bình Thản|.
   Brief: Sau khi chơi một lá |Phòng Thủ Cơ Bản|, tiến vào |Bình Thản|.
@@ -943,15 +889,15 @@ NextTurnLoseGame:
   Brief: Khi bắt đầu lượt sau thua trận đấu.
   Name: Sắp Vào Quan Tài
 ShannvAbilitySe:
-  Description: Khi {PlayerName} kết thúc lượt, yểm {Level} |Nhiễm Độc| lên mỗi kẻ
+  Description: Khi {PlayerName} kết thúc lượt, yểm {Level} |Nhiễm Độc| lên từng kẻ
     địch.
   Name: Bệnh Sốt Không Rõ Từ Đâu
-  Brief: Khi {PlayerName} kết thúc lượt, yểm |Nhiễm Độc| lên mỗi kẻ địch.
+  Brief: Khi {PlayerName} kết thúc lượt, yểm |Nhiễm Độc| lên từng kẻ địch.
 MeihongFireSe:
   Name: Bùa Lửa Không Phân Biệt
-  Brief: "Khi {PlayerName} kết thúc lượt, gây sát thương lên mỗi kẻ địch.\nCũng gây\
+  Brief: "Khi {PlayerName} kết thúc lượt, gây sát thương lên từng kẻ địch.\nCũng gây\
     \ sát thương khi một lá |Vận Rủi| hoặc Trạng Thái được bốc."
-  Description: "Khi {PlayerName} kết thúc lượt, gây {Level} sát thương lên mỗi kẻ\
+  Description: "Khi {PlayerName} kết thúc lượt, gây {Level} sát thương lên từng kẻ\
     \ địch.\nCũng gây sát thương khi một lá |Vận Rủi| hoặc Trạng Thái được bốc."
 BailianBlackSe:
   Description: Mọi lá Phòng Thủ, Kỹ Năng, Trạng Thái nhận thuộc tính |Trục Xuất|,
@@ -1007,10 +953,6 @@ KokoroDanceSe:
   Name: Điệu Nhảy Của Mặt Nạ Vô Cảm
   Description: Mỗi khi một kẻ địch phải nhận một hiệu ứng bất lợi, {PlayerName} gây
     {Level} sát thương lên kẻ địch đó.
-SkyWaterSe:
-  Name: Phép Màu Của Thiên Thủy
-  Description: Bốc thêm {Level} lá mỗi khi bốc bài đầu lượt.
-  Brief: Bốc thêm một vài lá mỗi khi bốc bài đầu lượt.
 BlackPoisonSe:
   Name: Vũ Điệu Tăm Tối
   Description: Mỗi khi {PlayerName} tấn công gây sát thương trực diện, yểm thêm {Level}
@@ -1068,7 +1010,7 @@ PrismriverSe:
   Brief: Mọi mana {PlayerName} nhận được trong trận đấu này đều trở thành |Mana Đa
     Sắc| <sprite="ManaSprite" name="P">.
 SuperExtraTurn:
-  Name: Cặp Đôi Ngoại Cảm Thế Kỷ
+  Name: Cặp Siêu Song Trùng Thế Kỷ
   Brief: "Khi {PlayerName} kết thúc một |Lượt Thường|, nhận một lượt phụ.\n|Khiên|\
     \ và |Né Tránh| được bảo lưu vào đầu lượt phụ đó và chỉ có thể chơi {Level} lá."
   ExtraDescription: "Khi {PlayerName} kết thúc một |Lượt Thường|, nhận một lượt phụ.\n\
@@ -1089,18 +1031,19 @@ HuiyeManaSe:
     {Level} sau mỗi lượt.
 YouxiangMoonSe:
   Name: Phong Hoa Điểu Nguyệt
-  Brief: Vào đầu lượt của {PlayerName}, thêm một vài lá |Hoa Giữa Hạ| lên tay.
-  Description: Vào đầu lượt của {PlayerName}, thêm {Level} lá |Hoa Giữa Hạ| lên tay.
+  Brief: Vào đầu lượt của {PlayerName}, nhận {Level} {Mana}.
+  Description: Vào đầu lượt của {PlayerName}, nhận {Level} {Mana}.
 ZhenmiaowanAttackSe:
   Brief: Các lá Kỹ Năng tốn ít đi {Mana} lượt này.
   Name: Hậu Duệ Của Issun Boushi
   Description: Các lá Kỹ Năng tốn ít đi {Mana} lượt này.
   ExtraDescription: Các lá bài tốn ít đi {Mana} lượt này.
 HekaHellRainSe:
-  Description: "Khi kết thúc lượt, gây sát thương lên mỗi kẻ địch dựa trên số lá đã\
-    \ chơi trong lượt, mỗi lá tăng {Level} sát thương.\n(Tổng cộng {Count} sát thương)"
+  Description: "Khi kết thúc lượt, gây sát thương lên từng kẻ địch dựa trên số lá\
+    \ đã chơi trong lượt, mỗi lá tăng {Level} sát thương.\n(Tổng cộng {Count} sát\
+    \ thương)"
   Name: Cơn Mưa Địa Ngục
-  Brief: Khi kết thúc lượt, gây sát thương lên mỗi kẻ địch dựa trên số lá đã chơi
+  Brief: Khi kết thúc lượt, gây sát thương lên từng kẻ địch dựa trên số lá đã chơi
     trong lượt.
 HuiyeTimeSe:
   Description: Chỉ có thể chơi {Limit} lá trong lượt, còn lại {Count} lá.
@@ -1156,5 +1099,122 @@ LimaoDisguiser:
   Description: Nhân vật này đã cải trang.
 SuwakoHex:
   Name: Quấy Nhiễu
-  Description: Vào đầu lượt của {PlayerName}, 1 lá ngẫu nhiên trên tay sẽ bị |quấy
-    nhiễu| và trở nên vô dụng.
+  Description: Vào đầu lượt của {PlayerName}, 1 lá ngẫu nhiên trên tay sẽ bị |Quấy
+    Nhiễu| và trở nên vô dụng.
+  ExtraDescription: "Vào đầu lượt của {PlayerName}, 1 lá ngẫu nhiên trên tay sẽ bị\
+    \ |Quấy Nhiễu| và trở nên vô dụng.\n(Hiệu ứng này đã kích hoạt, được làm mới vào\
+    \ lần hành động tới của {OwnerName}.)"
+FreezeBulletSe:
+  Description: "Yểm |Lạnh Giá| lên {Level} kẻ địch tiếp theo tấn công {OwnerName}.\n\
+    Hiệu ứng bị xóa bỏ ở đầu lượt tiếp theo của {OwnerName}."
+  Name: Đóng Băng Màn Đạn
+DeepFreezeSe:
+  Name: Băng Nhọn Nhảy Múa
+  Brief: Mỗi khi một lá bài màu Lam được chơi, {PlayerName} nhận |Hỏa Lực Tạm Thời|.
+  Description: Mỗi khi một lá bài màu Lam được chơi, {PlayerName} nhận {Level} |Hỏa
+    Lực Tạm Thời|.
+ColdHeartedSe:
+  Name: Dòng Máu Băng Lãnh
+  Brief: "|Băng Thương Thuật| gây gấp ba lần sát thương lên kẻ địch đã |Lạnh Giá|.\n\
+    |Dòng Máu Băng Lãnh| bị xóa bỏ khi {OwnerName} kết thúc lượt."
+  Description: "|Băng Thương Thuật| gây gấp ba lần sát thương lên kẻ địch đã |Lạnh\
+    \ Giá|.\n|Dòng Máu Băng Lãnh| bị xóa bỏ khi {OwnerName} kết thúc lượt."
+Constrain:
+  Name: Ức Chế
+  Description: Triệt tiêu |Khiên| hoặc |Hộ Giáp|.
+  Brief: Triệt tiêu |Khiên| hoặc |Hộ Giáp|.
+QingxingMengSe:
+  Name: Giấc Mơ Sáng Suốt
+  Description: "Vào đầu lượt của {PlayerName}, thêm {Level} lá bài |hoàn toàn ngẫu\
+    \ nhiên| lên tay, {Level:plural one='nó' other='chúng'} |tạm thời tốn| <sprite=\"\
+    ManaSprite\" name=\"1\"> và sở hữu thuộc tính |Trục Xuất| cùng |Hư Vô|.\n{PlayerName}\
+    \ chỉ có thể chơi tối đa {Limit} lá Hiếm mỗi lượt, còn {Count} lá."
+  Brief: "Vào đầu lượt của {PlayerName}, thêm một vài lá bài |hoàn toàn ngẫu nhiên|\
+    \ lên tay, {Level:plural one='nó' other='chúng'} |tạm thời tốn| <sprite=\"ManaSprite\"\
+    \ name=\"1\"> và sở hữu thuộc tính |Trục Xuất| cùng |Hư Vô|.\n{PlayerName} chỉ\
+    \ có thể chơi tối đa {Limit} lá Hiếm mỗi lượt."
+YukariFlyObjectSe:
+  Brief: Vào đầu lượt tiếp theo của {PlayerName}, gây một lượng sát thương lên kẻ
+    địch có nhiều HP nhất.
+  Name: Vật Thể Bay Siêu Tốc
+  Description: Vào đầu lượt tiếp theo của {PlayerName}, gây {Level} sát thương lên
+    kẻ địch có nhiều HP nhất.
+SanaeSummonGodSe:
+  Name: Triệu Tập Take-Minakata
+  Description: "{Count:plural one='Lượt sau' other='Sau % lượt'}, nhận {Level} |Hỏa\
+    \ Lực| và |Linh Lực| vào đầu lượt."
+  Brief: Sau một vài lượt, nhận |Hỏa Lực| và |Linh Lực| vào đầu lượt.
+  ExtraDescription: Vào đầu lượt sau của {PlayerName}, nhận {Level} |Hỏa Lực| và |Linh
+    Lực|.
+MoreDraw:
+  Description: Vào bước bốc bài đầu lượt, bốc thêm {Level} lá.
+  Brief: Vào bước bốc bài đầu lượt, bốc thêm một vài lá.
+  Name: Truyền Đạo Thụ Nghiệp
+InspirationSe:
+  Name: Linh Cảm Chợt Lóe
+  Brief: Khi {PlayerName} nhận đủ {TriggerLevel} cộng dồn |Linh Cảm Chợt Lóe|, thêm
+    một số lượng tương đương các lá |Linh Cảm| lên tay và tiến vào |Mê Tẩu|.
+  Description: Khi {PlayerName} nhận đủ {TriggerLevel} cộng dồn |Linh Cảm Chợt Lóe|,
+    thêm một số lượng tương đương các lá |Linh Cảm| lên tay và tiến vào |Mê Tẩu|.
+ZhenmiaowanAbilitySe:
+  Name: Ma Thuật Của Vồ Nhỏ
+  Description: Các lá bài tốn ít đi {Mana}.
+  Brief: Các lá bài tốn ít đi {Mana}.
+FriendDrawSe:
+  Name: Lời Chào Tạm Biệt
+  Description: Mỗi khi kích hoạt |a:Kỹ Năng Chủ Động| hoặc |u:Tuyệt Kỹ| của một lá
+    |Đồng Đội|, bốc {Level} lá.
+  Brief: Mỗi khi kích hoạt |a:Kỹ Năng Chủ Động| hoặc |u:Tuyệt Kỹ| của một lá |Đồng
+    Đội|, bốc một vài lá.
+MoodPassion:
+  Name: Nhiệt Tình
+  Brief: "Trong |Nhiệt Tình|, {PlayerName} gây và nhận thêm {Percentage}% sát thương.\n\
+    |Nhiệt Tình| là một |Tâm Trạng|, {PlayerName} chỉ có thể ở trong duy nhất một\
+    \ |Tâm Trạng| cùng một lúc."
+  Description: "Trong |Nhiệt Tình|, {PlayerName} gây và nhận thêm {Percentage}% sát\
+    \ thương.\n|Nhiệt Tình| là một |Tâm Trạng|, {PlayerName} chỉ có thể ở trong duy\
+    \ nhất một |Tâm Trạng| cùng một lúc."
+MoodPeace:
+  Description: "Khi rời khỏi |Bình Thản|, nhận {Mana}.\n|Bình Thản| là một |Tâm Trạng|,\
+    \ {PlayerName} chỉ có thể ở trong duy nhất một |Tâm Trạng| cùng một lúc."
+  Brief: "Khi rời khỏi |Bình Thản|, nhận {Mana}.\n|Bình Thản| là một |Tâm Trạng|,\
+    \ {PlayerName} chỉ có thể ở trong duy nhất một |Tâm Trạng| cùng một lúc."
+  Name: Bình Thản
+MoodEnlight:
+  Name: Mê Tẩu
+  Description: "Khi tiến vào |Mê Tẩu|, nhận {Mana}.\nTrong |Mê Tẩu|, mỗi khi chơi\
+    \ 1 lá, bốc 1 lá.\n|Mê Tẩu| là một |Tâm Trạng|, {PlayerName} chỉ có thể ở trong\
+    \ duy nhất một |Tâm Trạng| cùng một lúc."
+  Brief: "Khi tiến vào |Mê Tẩu|, nhận {Mana}.\nTrong |Mê Tẩu|, mỗi khi chơi 1 lá,\
+    \ bốc 1 lá.\n|Mê Tẩu| là một |Tâm Trạng|, {PlayerName} chỉ có thể ở trong duy\
+    \ nhất một |Tâm Trạng| cùng một lúc."
+QiangweiDiyuSe:
+  Name: Địa Ngục Hoa Hồng
+  Description: ' Mỗi khi một lá Cơ Bản vào tay, gây {Count} sát thương lên một kẻ
+    địch ngẫu nhiên, tăng lượng sát thương gây ra lên thêm {Level}.'
+  Brief: Mỗi khi một lá Cơ Bản vào tay, gây một lượng sát thương lên một kẻ địch ngẫu
+    nhiên, tăng thêm lượng sát thương gây ra.
+NextTurnPassionSe:
+  Name: Triết Lý Của Kẻ Bị Ghét Bỏ
+  Description: Vào đầu lượt tiếp theo của {PlayerName}, tiến vào |Nhiệt Tình|, bốc
+    {Level} lá.
+  Brief: Vào đầu lượt tiếp theo của {PlayerName}, tiến vào |Nhiệt Tình|, bốc {Level}
+    lá.
+PassionDrawSe:
+  Name: Bốc Bài Say Mê
+  Description: Mỗi khi {PlayerName} tiến vào |Nhiệt Tình|, bốc {Level} lá.
+  Brief: Mỗi khi {PlayerName} tiến vào |Nhiệt Tình|, bốc một số lá.
+PeaceBlockSe:
+  Name: Khiên Bình Thản
+  Description: Khi kết thúc lượt của {PlayerName}, nếu đang trong |Bình Thản|, nhận
+    {Level} |Khiên|.
+  Brief: Khi kết thúc lượt của {PlayerName}, nếu đang trong |Bình Thản|, nhận một
+    lượng |Khiên|.
+MoodChangeBlockSe:
+  Name: Rào Cản Tâm Linh
+  Description: Mỗi khi |Tâm Trạng| của {PlayerName} thay đổi, nhận {Level} |Khiên|.
+  Brief: Mỗi khi |Tâm Trạng| của {PlayerName} thay đổi, nhận một lượng |Khiên|.
+LunaticPassionSe:
+  Name: Tình Yêu Mê Cuồng
+  Brief: Mức tăng sát thương của |Nhiệt Tình| trở thành {Percentage}%.
+  Description: Mức tăng sát thương của |Nhiệt Tình| trở thành {Percentage}%.

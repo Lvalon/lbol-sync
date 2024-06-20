@@ -4,7 +4,6 @@ using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Cards;
-using LBoL.EntityLib.StatusEffects.Koishi;
 
 namespace LBoL.EntityLib.Cards.Character.Koishi;
 
@@ -13,6 +12,6 @@ public sealed class QiangweiDiyu : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return BuffAction<Love>(Value1);
+		yield break;
 	}
 }

@@ -274,6 +274,10 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 	public Transform ActiveHandParent => targetSelector.transform;
 
+	private bool PlayerInTurn { get; set; }
+
+	private Coroutine PlayerInTurnSetter { get; set; }
+
 	public bool IsTempLockedFromMinimize
 	{
 		get
@@ -458,6 +462,10 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 	private int? GetHoveringIndex()
 	{
+		if (!PlayerInTurn)
+		{
+			return null;
+		}
 		if (_pointerInHandZone)
 		{
 			Vector2 pointerPosition = new Vector2(_pointerX, _pointerY);
@@ -973,9 +981,10 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 	{
 		UiManager.GetPanel<SystemBoard>().SetBattleStatus(BattleStatus.PlayerTurn);
 		yield return UiManager.GetPanel<BattleNotifier>().ShowPlayerTurn(Battle.RoundCounter, action.IsExtra);
+		endTurnButton.gameObject.SetActive(value: true);
 		endTurnButton.GetComponent<Image>().DOFade(1f, 0.3f).From(0f)
 			.SetLink(gameObject);
-		endTurnButton.gameObject.SetActive(value: true);
+		PlayerInTurnSetter = StartCoroutine("PlayerInTurnRunner");
 		if (!_requests.Empty())
 		{
 			Debug.Log("Start player turn with requests not cleared: [" + string.Join(", ", _requests.Select((RequestEntry r) => r.GetType().Name)) + "]");
@@ -1000,7 +1009,19 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		CancelTargetSelecting();
 		RewindRequests();
 		endTurnButton.gameObject.SetActive(value: false);
+		if (PlayerInTurnSetter != null)
+		{
+			StopCoroutine(PlayerInTurnSetter);
+			PlayerInTurnSetter = null;
+		}
+		PlayerInTurn = false;
 		yield break;
+	}
+
+	private IEnumerator PlayerInTurnRunner()
+	{
+		yield return new WaitForSecondsRealtime(0.3f);
+		PlayerInTurn = true;
 	}
 
 	private IEnumerator ViewStartAllEnemyTurn(StartAllEnemyTurnAction action)
@@ -1430,7 +1451,6 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		{
 			if (owner == null)
 			{
-				Debug.LogError("$[PlayBoard] Cannot get SE " + statusEffect.DebugName + "'s owner");
 				return null;
 			}
 			UnitView unit = GameDirector.GetUnit(owner);

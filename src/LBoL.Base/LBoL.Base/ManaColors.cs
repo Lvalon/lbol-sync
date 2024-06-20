@@ -6,11 +6,11 @@ namespace LBoL.Base;
 
 public static class ManaColors
 {
-	private static readonly string[] Names = new string[8] { "Any", "White", "Blue", "Black", "Red", "Green", "Colorless", "Philosophy" };
+	private static readonly string[] Names = new string[9] { "Any", "White", "Blue", "Black", "Red", "Green", "Colorless", "Philosophy", "Hybrid" };
 
-	private static readonly char?[] ShortNames = new char?[8] { '1', 'W', 'U', 'B', 'R', 'G', 'C', 'P' };
+	private static readonly char?[] ShortNames = new char?[9] { '1', 'W', 'U', 'B', 'R', 'G', 'C', 'P', 'H' };
 
-	private static readonly ManaColor?[] ColorTable = new ManaColor?[8]
+	private static readonly ManaColor?[] ColorTable = new ManaColor?[9]
 	{
 		ManaColor.Any,
 		ManaColor.White,
@@ -19,7 +19,8 @@ public static class ManaColors
 		ManaColor.Red,
 		ManaColor.Green,
 		ManaColor.Colorless,
-		ManaColor.Philosophy
+		ManaColor.Philosophy,
+		ManaColor.Hybrid
 	};
 
 	public static readonly IReadOnlyList<ManaColor> WUBRG = new ManaColor[5]
@@ -74,15 +75,43 @@ public static class ManaColors
 		ManaColor.Philosophy
 	}.AsReadOnly();
 
+	public static readonly IReadOnlyList<ManaColor> WUBRGCH = new ManaColor[7]
+	{
+		ManaColor.White,
+		ManaColor.Blue,
+		ManaColor.Black,
+		ManaColor.Red,
+		ManaColor.Green,
+		ManaColor.Colorless,
+		ManaColor.Hybrid
+	}.AsReadOnly();
+
+	public static readonly IReadOnlyList<ManaColor> AWUBRGCPH = new ManaColor[9]
+	{
+		ManaColor.Any,
+		ManaColor.White,
+		ManaColor.Blue,
+		ManaColor.Black,
+		ManaColor.Red,
+		ManaColor.Green,
+		ManaColor.Colorless,
+		ManaColor.Philosophy,
+		ManaColor.Hybrid
+	}.AsReadOnly();
+
 	public static readonly IReadOnlyList<ManaColor> Colors = WUBRGCP;
 
 	public static readonly IReadOnlyList<ManaColor> TrivialColors = WUBRG;
 
 	public static readonly IReadOnlyList<ManaColor> SingleColors = WUBRGC;
 
+	public static readonly IReadOnlyList<ManaColor> SingleColorsWithHybrid = WUBRGCH;
+
 	public static readonly IReadOnlyList<ManaColor> TrivialColorsWithPhilosophy = WUBRGP;
 
 	public static readonly IReadOnlyList<ManaColor> ColorsWithAny = AWUBRGCP;
+
+	public static readonly IReadOnlyList<ManaColor> AllColorsWithHybrid = AWUBRGCPH;
 
 	private static ManaColor? TryGetByIndex(int index)
 	{

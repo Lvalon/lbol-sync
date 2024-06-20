@@ -421,29 +421,21 @@ public class GameDirector : Singleton<GameDirector>
 
 	public static IEnumerable<UnitView> EnumeratePotentialTargets(TargetType targetType)
 	{
-		if (targetType != TargetType.All)
+		if (targetType == TargetType.All || targetType == TargetType.Self)
 		{
-			switch (targetType)
+			yield return Player;
+		}
+		if (targetType != TargetType.All && targetType != TargetType.SingleEnemy && targetType != TargetType.RandomEnemy && targetType != TargetType.AllEnemies)
+		{
+			yield break;
+		}
+		foreach (UnitView enemy in Enemies)
+		{
+			if (enemy.Unit.IsAlive)
 			{
-			case TargetType.Self:
-				break;
-			case TargetType.SingleEnemy:
-			case TargetType.AllEnemies:
-			case TargetType.RandomEnemy:
-			case TargetType.All:
-				foreach (UnitView enemy in Enemies)
-				{
-					if (enemy.Unit.IsAlive)
-					{
-						yield return enemy;
-					}
-				}
-				yield break;
-			default:
-				yield break;
+				yield return enemy;
 			}
 		}
-		yield return Player;
 	}
 
 	public static void DebutChat(bool hasKaguya, string playerName)
@@ -1306,6 +1298,10 @@ public class GameDirector : Singleton<GameDirector>
 			if (unit is LoveGirl || unit.HasStatusEffect<DreamServant>())
 			{
 				yield return unit2.EscapeViewer(1);
+			}
+			else if (unit is FraudRabbit)
+			{
+				yield return unit2.EscapeViewer(2);
 			}
 			else
 			{

@@ -75,14 +75,14 @@ public sealed class Marisa : EnemyUnit
 		switch (Next)
 		{
 		case MoveType.MultiShoot:
-			yield return AttackMove(GetMove(0), Gun1, Damage1, 3, isAccuracy: false, "Instant", withSpell: true);
+			yield return AttackMove(GetMove(0), Gun1, Damage1 + _spellTimes, 3, isAccuracy: false, "Instant", withSpell: true);
 			break;
 		case MoveType.ShootAddCard:
-			yield return AttackMove(GetMove(1), Gun2, Damage2, 1, isAccuracy: false, "Instant", withSpell: true);
+			yield return AttackMove(GetMove(1), Gun2, Damage2 + _spellTimes, 1, isAccuracy: false, "Instant", withSpell: true);
 			yield return AddCardMove(null, typeof(Riguang));
 			break;
 		case MoveType.ShootGraze:
-			yield return AttackMove(GetMove(2), Gun3, Damage3, 1, isAccuracy: false, "Instant", withSpell: true);
+			yield return AttackMove(GetMove(2), Gun3, Damage3 + _spellTimes, 1, isAccuracy: false, "Instant", withSpell: true);
 			yield return DefendMove(this, null, 0, 0, Defend);
 			break;
 		case MoveType.AddCards:

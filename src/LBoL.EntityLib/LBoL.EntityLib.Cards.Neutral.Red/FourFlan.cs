@@ -47,7 +47,7 @@ public sealed class FourFlan : Card
 			}
 			if (Zone == CardZone.Draw)
 			{
-				yield return PerformAction.ViewCard(this, CardZone.Draw);
+				yield return PerformAction.ViewCard(this);
 			}
 			else
 			{

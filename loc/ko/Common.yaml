@@ -178,7 +178,8 @@ Setting:
   VideoQuality: 품질
   RenderScale: 해상도 스케일
   KeywordDescription: "|간략히|로 설정할 시 흔히 나오는 일부 키워드가 강조되지 않습니다.\n|d:생략되는 키워드는 다음과 같습니다:\
-    \ ||화력||d:, ||영력||d:, ||방어||d:, ||보호막||d:, ||그레이즈||d:, ||무지개||d:, ||강화||d:, ||능력|"
+    \ ||화력||d:, ||영력||d:, ||방어||d:, ||보호막||d:, ||그레이즈||d:, ||무지개||d:, ||강화||d:, ||능력||d:,\
+    \ ||하이브리드||d:.|"
   DontShow: 없음
   Main: 일반
   Preference: 게임플레이
@@ -188,7 +189,8 @@ Setting:
   AnimatingEnvironmentDescription: 필드와 스키마에서의 배경이 움직이는지에 대한 여부입니다.
   SingleEnemyAutoSelect: 홑 유닛 자동 선택
   TooltipSize: 툴팁 크기
-  TooltipSizeDescription: 카드, 전시품 등의 툴팁 크기를 결정합니다.
+  TooltipSizeDescription: "카드, 전시품 등의 툴팁 크기를 결정합니다.\n기본은 \"작음\"이지만 낮은 해상도에서 플레이할 때는\
+    \ 키우는 것을 권장합니다."
   XCostWarning: 비용이 X 인 카드 경고
   Actions:
     Action: 행동
@@ -410,6 +412,9 @@ Museum:
   Hidden: 숨겨진 도전과제
   HiddenDescription: 해당 도전과제는 달성한 후 표시됩니다.
   TextFilterHint: 검색
+  ManaFilterHint: "두 색 조합 카드만 확인하기 위해서는 원하는 색상과 <sprite=\"ManaSprite\" name=\"P\"\
+    >를 고르세요.\n예를 들어, 백/청 조합을 확인하기 위해서는 <sprite=\"ManaSprite\" name=\"W\">, <sprite=\"\
+    ManaSprite\" name=\"U\">, <sprite=\"ManaSprite\" name=\"P\">를 고르세요."
 Chat:
   SickGirl: 콜록... 콜록...
   FraudRabbitStart2: 달의 최신 과학기술을 갖고 있다구. 싸게 넘길게.
@@ -573,6 +578,7 @@ Cards:
   TransformDialog: 이 카드를 변화시킵니까?
   UpgradePrice: "필요 <sprite=\"Gold\" name=\"gold\">: {0}\n현재 <sprite=\"Gold\" name=\"\
     gold\">: {1}"
+  NotInPool: 이 카드는 보상 카드 풀에 포함되지 않습니다
 ErrorChat:
   LowMana: 마나가 부족해.
   CardNotUsable: 이 카드는 쓸 수 없어.

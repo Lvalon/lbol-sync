@@ -17,14 +17,7 @@ public sealed class FreezeRiver : Card
 		Card card = Battle.DrawZone.LastOrDefault();
 		if (card != null)
 		{
-			if (IsUpgraded)
-			{
-				card.SetBaseCost(Mana);
-			}
-			else
-			{
-				card.SetTurnCost(Mana);
-			}
+			card.SetTurnCost(Mana);
 			yield return new MoveCardAction(card, CardZone.Hand);
 		}
 	}

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using LBoL.Base;
 using LBoL.ConfigData;
 
 namespace LBoL.Core.Randoms;
@@ -12,15 +13,17 @@ public sealed class CardWeightTable
 
 	public static readonly CardWeightTable OnlyTool = new CardWeightTable(RarityWeightTable.ShopCard, OwnerWeightTable.Valid, CardTypeWeightTable.OnlyTool);
 
-	public static readonly CardWeightTable ShopAtk = new CardWeightTable(RarityWeightTable.ShopCard, OwnerWeightTable.Hierarchy, CardTypeWeightTable.OnlyAttack);
+	public static readonly CardWeightTable ShopAtk = new CardWeightTable(RarityWeightTable.ShopCard, OwnerWeightTable.Hierarchy, CardTypeWeightTable.OnlyAttack, includeOutsideKeyword: true);
 
-	public static readonly CardWeightTable ShopDef = new CardWeightTable(RarityWeightTable.ShopCard, OwnerWeightTable.Hierarchy, CardTypeWeightTable.OnlyDefense);
+	public static readonly CardWeightTable ShopDef = new CardWeightTable(RarityWeightTable.ShopCard, OwnerWeightTable.Hierarchy, CardTypeWeightTable.OnlyDefense, includeOutsideKeyword: true);
 
-	public static readonly CardWeightTable ShopSkl = new CardWeightTable(RarityWeightTable.ShopCard, OwnerWeightTable.Hierarchy, CardTypeWeightTable.OnlySkill);
+	public static readonly CardWeightTable ShopSkl = new CardWeightTable(RarityWeightTable.ShopCard, OwnerWeightTable.Hierarchy, CardTypeWeightTable.OnlySkill, includeOutsideKeyword: true);
 
-	public static readonly CardWeightTable ShopAbl = new CardWeightTable(RarityWeightTable.ShopCard, OwnerWeightTable.Hierarchy, CardTypeWeightTable.OnlyAbility);
+	public static readonly CardWeightTable ShopAbl = new CardWeightTable(RarityWeightTable.ShopCard, OwnerWeightTable.Hierarchy, CardTypeWeightTable.OnlyAbility, includeOutsideKeyword: true);
 
-	public static readonly CardWeightTable ShopSkillAndFriend = new CardWeightTable(RarityWeightTable.ShopCard, OwnerWeightTable.Hierarchy, CardTypeWeightTable.ShopSkillAndFriend);
+	public static readonly CardWeightTable ShopSkillAndFriend = new CardWeightTable(RarityWeightTable.ShopCard, OwnerWeightTable.Hierarchy, CardTypeWeightTable.ShopSkillAndFriend, includeOutsideKeyword: true);
+
+	private const float GadgetsRatio = 2f;
 
 	public RarityWeightTable RarityTable { get; }
 
@@ -28,11 +31,14 @@ public sealed class CardWeightTable
 
 	public CardTypeWeightTable CardTypeTable { get; }
 
-	public CardWeightTable(RarityWeightTable rarityTable, OwnerWeightTable ownerTable, CardTypeWeightTable cardTypeTable)
+	public bool IncludeOutsideKeyword { get; }
+
+	public CardWeightTable(RarityWeightTable rarityTable, OwnerWeightTable ownerTable, CardTypeWeightTable cardTypeTable, bool includeOutsideKeyword = false)
 	{
 		RarityTable = rarityTable;
 		OwnerTable = ownerTable;
 		CardTypeTable = cardTypeTable;
+		IncludeOutsideKeyword = includeOutsideKeyword;
 	}
 
 	public CardWeightTable(RarityWeightTable rarityTable)
@@ -81,7 +87,12 @@ public sealed class CardWeightTable
 		{
 			num = ((!exhibitOwnerIds.Contains(owner)) ? (num * OwnerTable.Other) : (num * OwnerTable.ExhibitOwner));
 		}
-		return num * CardTypeTable.WeightFor(cardConfig.Type);
+		num *= CardTypeTable.WeightFor(cardConfig.Type);
+		if (cardConfig.Keywords.HasFlag(Keyword.Gadgets))
+		{
+			num *= (IncludeOutsideKeyword ? 2f : 0f);
+		}
+		return num;
 	}
 
 	public override string ToString()

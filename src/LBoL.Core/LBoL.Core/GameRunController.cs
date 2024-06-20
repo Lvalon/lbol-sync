@@ -878,7 +878,7 @@ public sealed class GameRunController
 			case EnemyType.Boss:
 				stageStats.BossDefeated++;
 				stageStats.BossBluePoint += stats.BluePoint;
-				if (!stats.PlayerDamaged)
+				if (!CurrentStage.IsTrueEndFinalStage && !stats.PlayerDamaged)
 				{
 					Stats.PerfectBoss++;
 				}
@@ -1170,7 +1170,7 @@ public sealed class GameRunController
 			{
 				ManaGroup mana = manaLimit.GetValueOrDefault();
 				ManaGroup cost = item2.Cost;
-				if (cost.Amount >= 5)
+				if (cost.Amount > 5)
 				{
 					if (!mana.CanAfford(cost.WithAny(0)))
 					{

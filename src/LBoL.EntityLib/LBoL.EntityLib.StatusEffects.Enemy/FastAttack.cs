@@ -41,7 +41,9 @@ public sealed class FastAttack : StatusEffect
 			_active = false;
 			NotifyActivating();
 			string gunName = ((Level >= 15) ? "鸦天狗触发B" : "鸦天狗触发");
-			yield return new DamageAction(Owner, Battle.Player, DamageInfo.Attack(Level), gunName);
+			DamageAction damageaction = new DamageAction(Owner, Battle.Player, DamageInfo.Attack(Level), gunName);
+			yield return damageaction;
+			yield return new StatisticalTotalDamageAction(new DamageAction[1] { damageaction });
 		}
 	}
 }

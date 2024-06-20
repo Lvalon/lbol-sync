@@ -1,5 +1,6 @@
 using System;
 using JetBrains.Annotations;
+using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Presentation.UI.Widgets;
 using UnityEngine;
@@ -99,6 +100,24 @@ public sealed class SimpleTooltipSource : TooltipSource
 	private IContentGetter _contentGetter;
 
 	private float _gap = 10f;
+
+	[SerializeField]
+	private string titleKey;
+
+	[SerializeField]
+	private string descriptionKey;
+
+	[SerializeField]
+	private bool isTooltip;
+
+	[SerializeField]
+	private bool manualPosition;
+
+	[SerializeField]
+	private TooltipDirection direction;
+
+	[SerializeField]
+	private TooltipAlignment alignment;
 
 	public override RectTransform TargetRectTransform => (RectTransform)transform;
 
@@ -211,5 +230,28 @@ public sealed class SimpleTooltipSource : TooltipSource
 	{
 		_gap = gap;
 		return this;
+	}
+
+	private void Awake()
+	{
+		if (!titleKey.IsNullOrEmpty())
+		{
+			if (isTooltip)
+			{
+				SetWithTooltipKey(titleKey);
+			}
+			else if (descriptionKey.IsNullOrEmpty())
+			{
+				SetWithGeneralKey(titleKey);
+			}
+			else
+			{
+				SetWithGeneralKey(titleKey, descriptionKey);
+			}
+			if (manualPosition)
+			{
+				WithPosition(direction, alignment);
+			}
+		}
 	}
 }

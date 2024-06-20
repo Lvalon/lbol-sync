@@ -14,9 +14,6 @@ public sealed class IceMatrix : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return BuffAction<IceMatrixSe>(Value1);
-		foreach (BattleAction item in DebuffAction<Cold>(Battle.AllAliveEnemies, 0, 0, 0, 0, startAutoDecreasing: true, 0.1f))
-		{
-			yield return item;
-		}
+		yield return BuffAction<FrostArmor>(Value2);
 	}
 }

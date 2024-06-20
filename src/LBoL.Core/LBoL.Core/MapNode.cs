@@ -30,18 +30,13 @@ public class MapNode
 
 	public int Act { get; }
 
-	public List<int> AdjacencyList { get; } = new List<int>();
+	public List<int> FollowerList { get; } = new List<int>();
 
 	internal MapNode(GameMap map, int x, int y, int act = 1)
 	{
 		_map = new WeakReference<GameMap>(map);
 		X = x;
 		Y = y;
-		Act = act;
-	}
-
-	public MapNode(int act = 1)
-	{
 		Act = act;
 	}
 }

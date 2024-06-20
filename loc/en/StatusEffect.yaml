@@ -150,6 +150,9 @@ QiannianShenqiSe:
   Name: Pyramid-Shaped Puzzle
   Description: "{PlayerName} may only draw up to {Limit} cards each turn.\n|d:({Count}\
     \ card{Count:plural one='' other='s'} left.)|"
+  ExtraDescription: "After {PlayerName} draws {Limit} cards each turn, she loses {Level}\
+    \ life for each subsequent card drawn.\n|d:({Count} card{Count:plural one='' other='s'}\
+    \ left.)|"
 HolyGrailSe:
   Name: Overdecorated Gold Cup
   Description: At the start of {OwnerName}'s turn, {PlayerName} loses all non-|Shining|
@@ -174,16 +177,16 @@ SakuraWandSe:
 ReverseJiejieSe:
   Name: Reverse Boundary
   Description: Whenever {PlayerName} loses a |Buff|, she gains {Level} |Barrier|.
-  Brief: Whenever {PlayerName} loses a |Buff|, they gain |Barrier|.
+  Brief: Whenever {PlayerName} loses a |Buff|, she gains |Barrier|.
 DragonBallSe:
   Name: Starred Crystalline Ball
   Description: 'At the start of {OwnerName}''s turn, her |wish| is granted: {PlayerName}
     loses the game.'
 DoubleLianhuadieSe:
   Name: Dichromatic Lotus Butterfly
-  Description: Whenever {PlayerName} gains |Block| or |Barrier|, they deal {Level}
+  Description: Whenever {PlayerName} gains |Block| or |Barrier|, she deals {Level}
     damage to a random enemy.
-  Brief: Whenever {PlayerName} gains |Block| or |Barrier|, they deal damage to a random
+  Brief: Whenever {PlayerName} gains |Block| or |Barrier|, she deals damage to a random
     enemy.
 MomentPowerSe:
   Name: Instant Dimensional Rift
@@ -382,8 +385,8 @@ TimeIsLimited:
   Brief: Until the enemy's next turn, cards cost more mana to play.
 Servant:
   Name: Summon
-  Description: "After the summoner is defeated, all summons are defeated too.\nDoes\
-    \ not trigger death effects."
+  Description: "If only enemies with |Summon| remain, they are immediately defeated.\n\
+    Does not trigger death effects."
 Reflect:
   Name: Reflection
   Description: When damaged, deal {Level} damage back to the attacker and remove this
@@ -480,15 +483,15 @@ RockHardAura:
     from unblocked attacks.'
   Name: Keystone Protection
 KokoroXi:
-  Description: After {OwnerName} acts, summon a |Menreiki|. (Already occured)
+  Description: After {OwnerName} acts, summon a |Menreiki|. (Already occurred)
   Name: Joy
 KokoroNu:
   Description: After {OwnerName} acts, all enemies gain {Level} |Firepower|. (Already
-    occured)
+    occurred)
   Name: Anger
 KokoroYou:
   Description: After {OwnerName} acts, {PlayerName} gains {Level} |Weak|. (Already
-    occured)
+    occurred)
   Name: Sorrow
 LongEscape:
   Description: '{OwnerName} will leave combat when her life is less than {Level}.'
@@ -526,8 +529,8 @@ FastAttack:
     damage to {PlayerName}.
   Name: Apex Speedster
   ExtraDescription: "After playing the first card each turn, {OwnerName} deals {Level}\
-    \ |Attack| damage to {PlayerName}.\nThis has already occured and will be refreshed\
-    \ the next time {OwnerName} acts."
+    \ |Attack| damage to {PlayerName}.\n(This has already occurred and will be refreshed\
+    \ the next time {OwnerName} acts.)"
 HuanxiangBlockSe:
   Description: Whenever a card is |Exiled|, {PlayerName} gains {Level} |Block|.
   Brief: Whenever a card is |Exiled|, {PlayerName} gains |Block|.
@@ -649,7 +652,7 @@ SijiZui:
   ExtraDescription2: 'Severity of {PlayerName}''s sins: Major.'
 SenluoJiejieSe:
   Description: At the start of {OwnerName}'s next turn, she detonates all of her |Barrier|.
-  Brief: At the start of {OwnerName}'s next turn, they detonate all of their |Barrier|.
+  Brief: At the start of {OwnerName}'s next turn, she detonates all of her |Barrier|.
   Name: Aggregate Border
 YachieDefendSe:
   Name: Tortoiseshell Hell
@@ -660,8 +663,8 @@ YachieDefendSe:
     \ enemy, that enemy loses that much life instead."
 TodayYesterdaySe:
   Name: Gensokyo, Past and Present
-  Brief: Whenever {OwnerName} |Grazes| an attack, they gain |Firepower|.
-  Description: Whenever {OwnerName} |Grazes| an attack, they gain {Level} |Firepower|.
+  Brief: Whenever {OwnerName} |Grazes| an attack, she gains |Firepower|.
+  Description: Whenever {OwnerName} |Grazes| an attack, she gains {Level} |Firepower|.
 UseCardToLoseGame:
   Brief: Lose the game after playing a number of cards.
   Name: Short Life Expectancy
@@ -723,11 +726,6 @@ RangziFanshuSe:
   Name: Sweet Sweet Potato
   Description: After this combat, gain {Level} life.
   Brief: Gain a certain amount of life at the end of combat.
-SkyWaterSe:
-  Name: Heavenly Water Miracle
-  Brief: Draw more cards during each draw step.
-  Description: Draw {Level} more {Level:plural one='card' other='cards'} during each
-    draw step.
 ReimuFestivalSe:
   Description: At the start of {PlayerName}'s turn, gain {Level} |Temporary Firepower|.
   Brief: At the start of {PlayerName}'s turn, gain |Temporary Firepower|.
@@ -740,7 +738,7 @@ WhiteWorldSe:
   Brief: "At the end of {PlayerName}'s turn, apply |Cold| to each enemy."
   Name: Pure White World
   Description: "At the start of {PlayerName}'s turn, apply |Cold| to each enemy {Level:plural\
-    \ one='' other='% times'}."
+    \ one='% time' other='% times'}."
 ExtraDraw:
   Name: Fairy Intellect
   Description: At the start of {OwnerName}'s turn, draw {Level} additional card{Level:plural
@@ -819,12 +817,11 @@ ColdUp:
   Brief: The damage multiplier when re-applying |Cold| is increased.
 YouxiangMoonSe:
   Name: Beauties of Nature
-  Description: At the start of {PlayerName}'s turn, add {Level} |Midsummer Flowers|
-    to the hand.
-  Brief: At the start of {PlayerName}'s turn, add |Midsummer Flowers| to the hand.
+  Description: At the start of {PlayerName}'s turn, gain {Level} {Mana}.
+  Brief: At the start of {PlayerName}'s turn, gain {Mana}.
 ForeverCoolSe:
   Name: The Ever Cool Season Fantasia
-  Description: "After a |Teammate|'s |a:Active Skill| or |u:Ultimate Skill| is activated,\
+  Description: "When a |Teammate|'s |a:Active Skill| or |u:Ultimate Skill| is activated,\
     \ apply |Cold| to {Level} random enem{Level:plural one='y' other='ies'}.\nWhenever\
     \ an enemy gains |Cold|, {Level} random |Teammate{Level:plural one='' other='s'}|\
     \ in the hand gain{Level:plural one='s' other=''} 1 |Unity|."
@@ -864,9 +861,11 @@ InvincibleEternal:
   Brief: '{OwnerName} will not lose more than 1 life from any damage taken.'
 FrozenThroneSe:
   Name: Frozen Throne
-  Brief: At the start of {PlayerName}'s turn, add |Glacier+s| to the hand.
-  Description: At the start of {PlayerName}'s turn, add {Level} |Glacier+{Level:plural
-    one='' other='s'}| to the hand.
+  Brief: At the start of {PlayerName}'s turn, if there's less than a number of |Ice
+    Bullets| in the hand, add |Ice Bullets| to the hand until there are that many.
+  Description: At the start of {PlayerName}'s turn, if there are {Level:plural one='no'
+    other='less than %'} |Ice Bullets| in the hand, add {Level} |Ice Bullet{Level:plural
+    one='' other='s'}| to the hand{Level:plural one='.' other=' until there are %.'}
 IceMatrixSe:
   Name: Frozen Matrix
   Description: Whenever {PlayerName} applies |Cold| to an enemy, gain {Level} |Frost
@@ -886,7 +885,7 @@ EnemyLily:
   Description: "{OwnerName}'s actions are more powerful."
 EnemyDayaojing:
   Name: Daiyousei's Support
-  Description: 'At the end of {OwnerName}''s turn, they gain {Level} life.'
+  Description: 'At the end of {OwnerName}''s turn, she gains {Level} life.'
 EnemyMaid:
   Name: Kasumi's Cleanup
   Description: At the end of {OwnerName}'s turn, she deals {Level} damage to {PlayerName}.
@@ -914,12 +913,6 @@ MinengZhuruSe:
     \ {Level} additional time{Level:plural one='' other='s'}."
   Brief: "The passive effects of summoned |Teammate| cards in the hand trigger additional\
     \ times."
-IceVulnerable:
-  Name: Deep Freeze
-  Description: "{OwnerName} loses twice as much life.\nAt the end of {OwnerName}'s\
-    \ turn, they lose |Deep Freeze|."
-  Brief: "{OwnerName} loses twice as much life.\nAt the end of {OwnerName}'s turn,\
-    \ they lose |Deep Freeze|."
 BailianFireSe:
   Name: Fires of Hokkai
   Description: "At the start of {PlayerName}'s turn, add {Level} random skill card{Level:plural\
@@ -993,14 +986,6 @@ ControlNegative:
   Name: Control Down
   Description: "Lose {Level} |Control|.\n|Control| increases certain |Doll| effects."
   Brief: "|Control| decreased.\n|Control| increases certain |Doll| effects."
-NextTurnBenwo:
-  Name: Next Turn Passion
-  Description: At the start of {PlayerName}'s next turn, enter |Passion|.
-  Brief: At the start of {PlayerName}'s next turn, enter |Passion|.
-NextTurnChaowo:
-  Description: At the start of {PlayerName}'s next turn, enter |Serenity|.
-  Brief: At the start of {PlayerName}'s next turn, enter |Serenity|.
-  Name: Next Turn Serenity
 WuyishiDNASe:
   Description: At the end of {PlayerName}'s turn, if she's not in |Epiphany|, she
     loses the game.
@@ -1029,10 +1014,6 @@ ChaoyueZiwoSe:
     and |Spirit|.
   Brief: At the end of {PlayerName}'s turn, if in |Serenity|, gain |Firepower| and
     |Spirit|.
-HuiguiLizhiSe:
-  Name: Return to Sanity
-  Description: At the end of {PlayerName}'s turn, enter |Serenity|.
-  Brief: At the end of {PlayerName}'s turn, enter |Serenity|.
 KongxiangshangSe:
   Name: Ideal Self Retention
   Description: After a |Basic Defense| card is played, enter |Serenity|.
@@ -1045,48 +1026,11 @@ LongLove:
   Name: Lovesick
   Description: All |Basic| cards have their numerical value increased by {Level}.
   Brief: All |Basic| cards have their numerical value increased.
-SelfControlSe:
-  Name: Self-Control
-  Brief: Whenever {PlayerName} deals attack damage while in |Passion|, gain |Barrier|.
-  Description: Whenever {PlayerName} deals attack damage while in |Passion|, gain
-    {Level} |Barrier|.
 ZhuozhuangChengzhangSe:
   Name: Healthy Growth
   Brief: At the end of {PlayerName}'s turn, add |Vitalities| to the hand.
   Description: At the end of {PlayerName}'s turn, add {Level} |Vitalit{Level:plural
     one='y' other='ies'}| to the hand.
-Love:
-  Description: "At the start of {PlayerName}'s turn, lose 2 |Love|, draw {Draw} cards\
-    \ and enter |Passion|.\n"
-  Name: Love
-  Brief: At the start of {PlayerName}'s turn, lose 2 |Love|, draw 3 cards and enter
-    |Passion|.
-MindPassion:
-  Description: "|Passion| is a |Mental State|, of which only one can be active at\
-    \ once. At the start of {PlayerName}'s next turn, exit the current |Mental State|.\n\
-    All attacks become |Accurate|.\nWhen an attack card is played, lose 1 |Love| and\
-    \ double its damage."
-  Name: Passion
-  Brief: "|Passion| is a |Mental State|, of which only one can be active at once.\
-    \ At the start of {PlayerName}'s next turn, exit the current |Mental State|.\n\
-    All attacks become |Accurate|.\nWhen an attack card is played, lose 1 |Love| and\
-    \ double its damage."
-MindPeace:
-  Brief: "|Serenity| is a |Mental State|, of which only one can be active at once.\
-    \ At the start of {PlayerName}'s next turn, exit the current |Mental State|.\n\
-    When exiting |Serenity|, gain {Mana}."
-  Name: Serenity
-  Description: "|Serenity| is a |Mental State|, of which only one can be active at\
-    \ once. At the start of {PlayerName}'s next turn, exit the current |Mental State|.\n\
-    When exiting |Serenity|, gain {Mana}."
-MindEnlight:
-  Description: "|Epiphany| is a |Mental State|, of which only one can be active at\
-    \ once. At the start of {PlayerName}'s next turn, exit the current |Mental State|.\n\
-    Cards and Mana are not discarded at the end of turn."
-  Brief: "|Epiphany| is a |Mental State|, of which only one can be active at once.\
-    \ At the start of {PlayerName}'s next turn, exit the current |Mental State|.\n\
-    Cards and Mana are not discarded at the end of turn."
-  Name: Epiphany
 LunaClockSe:
   ExtraDescription: "{PlayerName}'s attacks deal no damage this turn.\n{SelfName}\
     \ is inactive and will only be removed after the turn it resolves."
@@ -1124,9 +1068,9 @@ YouxiangWakeSe:
     |Firepower| and put {Limit} random attack card{Limit:plural one='' other='s'}
     from the draw pile into the hand. {Limit:plural one='It |temporarily costs|' other='They
     |temporarily cost|'} {Mana}.
-  ExtraDescription: At the start of next turn, gain {Level} |Firepower| and put {Limit}
-    random attack cards from the draw pile into the hand. {Limit:plural one='This
-    card |temporarily costs|' other='These cards |temporarily cost|'} {Mana}.
+  ExtraDescription: At the start of {PlayerName}'s next turn, gain {Level} |Firepower|
+    and put {Limit} random attack cards from the draw pile into the hand. {Limit:plural
+    one='This card |temporarily costs|' other='These cards |temporarily cost|'} {Mana}.
 SuperExtraTurn:
   Name: Century's Doppelgangers
   Description: "At the end of {PlayerName}'s |Natural Turn|, take an extra turn.\n\
@@ -1166,7 +1110,7 @@ KokoroRenzhen:
   Name: Serious
   Description: After {OwnerName} acts, she loses all |Dark Emotions| and deals {Level}
     more damage to {PlayerName} for each 1 |Dark Emotion| lost this way. (Already
-    occured).
+    occurred)
 KokoroDarkPower:
   Name: Gathering of Dark Emotions
   Description: "{OwnerName} will deal additional damage to {PlayerName} with her next\
@@ -1187,3 +1131,122 @@ SuwakoHex:
   Name: Jinx
   Description: At the start of {PlayerName}'s turn, a random card in the hand is |Jinxed|
     and made useless.
+  ExtraDescription: "At the start of {PlayerName}'s turn, a random card in the hand\
+    \ is |Jinxed| and made useless.\n(This has already occurred and will be refreshed\
+    \ the next time {OwnerName} acts.)"
+FreezeBulletSe:
+  Name: Freeze Shot
+  Description: "Apply |Cold| to the next {Level:plural one='enemy' other='% enemies'}\
+    \ to attack {OwnerName}.\nRemove this effect at the start of {OwnerName}'s next\
+    \ turn."
+DeepFreezeSe:
+  Name: Icicle Dance
+  Description: Whenever a blue card is played, {PlayerName} gains {Level} |Temporary
+    Firepower|.
+  Brief: Whenever a blue card is played, {PlayerName} gains |Temporary Firepower|.
+ColdHeartedSe:
+  Name: Ice-Blooded
+  Description: "|Ice Lance| deals triple damage to enemies with |Cold|.\nRemove |Ice-Blooded|\
+    \ at the end of {OwnerName}'s turn."
+  Brief: "|Ice Lance| deals triple damage to enemies with |Cold|.\nRemove |Ice-Blooded|\
+    \ at the end of {OwnerName}'s turn."
+YukariFlyObjectSe:
+  Name: Superspeed Flier
+  Description: At the start of {PlayerName}'s next turn, deal {Level} damage to the
+    enemy with the most life.
+  Brief: At the start of {PlayerName}'s next turn, deal damage to the enemy with the
+    most life.
+SanaeSummonGodSe:
+  Name: Summon Take-Minakata
+  Brief: After some turns, gain |Firepower| and |Spirit|.
+  ExtraDescription: At the start of {PlayerName}'s next turn, gain {Level} |Firepower|
+    and |Spirit|.
+  Description: At the start of {PlayerName}'s {Count:ordinal one='next' two='%nd'
+    few='%rd' other='%th'} turn {Count:plural one='' other='from now'}, gain {Level}
+    |Firepower| and |Spirit|.
+MoodPeace:
+  Name: Serenity
+  Description: "Upon exiting |Serenity|, gain {Mana}.\n|Serenity| is a |Mental State|,\
+    \ of which {PlayerName} can only have one at a time."
+  Brief: "Upon exiting |Serenity|, gain {Mana}.\n|Serenity| is a |Mental State|, of\
+    \ which {PlayerName} can only have one at a time."
+MoreDraw:
+  Description: Draw {Level} more card{Level:plural one='' other='s'} during the draw
+    step.
+  Brief: Draw more cards during the draw step.
+  Name: Teacher's Dedication
+ZhenmiaowanAbilitySe:
+  Brief: Cards cost {Mana} less.
+  Description: Cards cost {Mana} less.
+  Name: Magic of the Mallet
+MoodEnlight:
+  Description: "Upon entering |Fugue|, gain {Mana}.\nWhile in |Fugue|, whenever a\
+    \ card is played, draw a card.\n|Fugue| is a |Mental State|, of which {PlayerName}\
+    \ can only have one at a time."
+  Name: Fugue
+  Brief: "Upon entering |Fugue|, gain {Mana}.\nWhile in |Fugue|, whenever a card is\
+    \ played, draw a card.\n|Fugue| is a |Mental State|, of which {PlayerName} can\
+    \ only have one at a time."
+MoodPassion:
+  Name: Passion
+  Description: "While in |Passion|, {PlayerName} deals and takes {Percentage}% more\
+    \ damage.\n|Passion| is a |Mental State|, of which {PlayerName} can only have\
+    \ one at a time."
+  Brief: "While in |Passion|, {PlayerName} deals and takes {Percentage}% more damage.\n\
+    |Passion| is a |Mental State|, of which {PlayerName} can only have one at a time."
+InspirationSe:
+  Name: Flash of Inspiration
+  Description: When {PlayerName} has {TriggerLevel} |Flash of Inspiration|, add that
+    many |Inspirations| to the draw pile and enter |Fugue|.
+  Brief: When {PlayerName} has {TriggerLevel} |Flash of Inspiration|, add that many
+    |Inspirations| to the draw pile and enter |Fugue|.
+QingxingMengSe:
+  Name: Lucid Daydream
+  Brief: "At the start of {PlayerName}'s turn, add |p:completely random| Rare cards}\
+    \ to hand. They |temporarily cost| <sprite=\"ManaSprite\" name=\"1\"> and have\
+    \ |Exile| and |Ethereal|.\n{PlayerName} can only play {Limit} Rare card{Limit:plural\
+    \ one='' other='s'} every turn."
+  Description: "At the start of {PlayerName}'s turn, add {Level} |p:completely random|\
+    \ Rare card{Value1:plural one='' other='s'} to hand. {Level:plural one='It' other='They'}\
+    \ |temporarily cost{Value1:plural one='s' other=''}| <sprite=\"ManaSprite\" name=\"\
+    1\"> and {Level:plural one='has' other='have'} |Exile| and |Ethereal|.\n{PlayerName}\
+    \ can only play {Limit} Rare card{Limit:plural one='' other='s'} every turn. ({Count}\
+    \ left)"
+FriendDrawSe:
+  Description: "Whenever a |Teammate|'s |a:Active Skill| or |u:Ultimate Skill| is\
+    \ activated, draw {Level} card{Level:plural one='' other='s'}.\nWhenever an |u:Ultimate\
+    \ Skill| is activated, gain {Level} random mana."
+  Brief: "Whenever a |Teammate|'s |a:Active Skill| or |u:Ultimate Skill| is activated,\
+    \ draw cards.\nWhenever an |u:Ultimate Skill| is activated, gain random mana."
+  Name: Garden Gathering
+Constrain:
+  Brief: Subtracts |Block| and |Barrier| gained.
+  Name: Suppression
+  Description: Subtracts |Block| and |Barrier| gained.
+NextTurnPassionSe:
+  Name: Philosophy of the Despised
+  Description: At the start of [PlayerName}'s next turn, enter |Passion| and draw
+    {Level} card{Level:plural one='' other='s'}.
+  Brief: At the start of [PlayerName}'s next turn, enter |Passion| and draw cards.
+PassionDrawSe:
+  Description: Whenever {PlayerName} enters |Passion|, draw {Level} card{Level:plural
+    one='' other='s'}.
+  Brief: Whenever {PlayerName} enters |Passion|, draw cards.
+PeaceBlockSe:
+  Description: At the end of {PlayerName}'s turn, if she's in |Serenity|, gain {Level}
+    |Block|.
+  Brief: At the end of {PlayerName}'s turn, if she's in |Serenity|, gain |Block|.
+MoodChangeBlockSe:
+  Name: Mental Fortress
+  Description: Whenever {PlayerName} changes |Mental States|, gain {Level} |Block|.
+  Brief: Whenever {PlayerName} changes |Mental States|, gain |Block|.
+LunaticPassionSe:
+  Name: Lunatic Love
+  Description: "|Passion|'s damage modifier is changed to {Percentage}%."
+  Brief: "|Passion|'s damage modifier is changed to {Percentage}%."
+QiangweiDiyuSe:
+  Name: Rose Hell
+  Description: ' Whenever a Basic card enters the hand, deal {Count} damage to each
+    enemy and increase that value by {Level}.'
+  Brief: Whenever a Basic card enters the hand, deal damage to each enemy and increase
+    that value.

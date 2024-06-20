@@ -206,6 +206,8 @@ Drowning:
   Name: Afogamento
   Description: '{OwnerName} sofre {Level} de dano no fim do seu turno.'
   Brief: '{OwnerName} recebe dano no final do turno.'
+  ExtraDescription: "{OwnerName} toma {Level} de dano no final de seu turno.\nDerrote\
+    \ a Garota Afogada para remover este efeito."
 LoveGirlDamageIncrease:
   Name: Coração Palpitante
   Description: Os sentimentos de {OwnerName} foram correspondidos. Ela sofre {Rate}%
@@ -331,6 +333,9 @@ FastAttack:
   Name: A Mais Veloz
   Description: Após jogar a primeira carta de cada turno, {OwnerName} causa {Level}
     de dano à {PlayerName}.
+  ExtraDescription: "Após jogar a primeira carta em cada turno, {OwnerName} causa\
+    \ {Level} de dano de |Ataque| em {PlayerName}.\nIsso já aconteceu e vai ser renovado\
+    \ na próxima vez que {OwnerName} agir."
 PowerByDefense:
   Name: Escudo Inabalável
   Description: Sempre que uma carta de defesa for jogada, {OwnerName} ganha {Level}
@@ -374,7 +379,7 @@ EvilTuiZhiSe:
   Brief: As próximas cartas de ataque jogadas causam o dobro de dano.
   Name: Exterminar o Mal
   Description: "{Level:plural one='A próxima carta de ataque jogada causa' other='As\
-    \ próximas % cartas de ataque jogadas causam'} dano duplo."
+    \ próximas % cartas de ataque jogadas causam'} o dobro de dano."
 ReverseJiejieSe:
   Name: Fenda Reversa
   Description: Sempre que {PlayerName} perde um |Buff|, ela ganha {Level} de |Barreira|.
@@ -720,19 +725,14 @@ YachieDefendSe:
     \ que {OwnerName} perderia vida.\nSe a fonte do dano for um inimigo, esse inimigo\
     \ perde essa quantidade de vida."
   Name: Carapaça Infernal
-SkyWaterSe:
-  Name: Milagre da Água Celestial
-  Brief: Compre mais cartas durante cada etapa de compra.
-  Description: Compre mais {Level} {Level:plural one='carta' other='cartas'} durante
-    cada etapa de compra.
 MeilingAbilitySe:
   Name: Linda Flor Doce
   Description: '{PlayerName} ganha o dobro de |Poder de Fogo| e |Poder de Fogo Temporário|.'
   Brief: '{PlayerName} ganha o dobro de |Poder de Fogo| e |Poder de Fogo Temporário|.'
 YonglinUpgradeSe:
-  Name: Incenso de Coelho Lunar
-  Description: No início do turno de {PlayerName}, |Melhore| {Value1} {Value1:plural
-    one='carta aleatória' other='cartas aleatórias'} na mão.
+  Name: Incenso do Coelho Lunar
+  Description: No início do turno de {PlayerName}, |Melhore| {Value1:plural one='%
+    carta aleatória' other='% cartas aleatórias'} na mão.
   Brief: No início do turno de {PlayerName}, |Melhore| cartas aleatórias na mão.
 YinyangQueenSe:
   Name: Misumaru, a artesã
@@ -789,12 +789,6 @@ TiangouOrderSe:
   Description: Quando {OwnerName} sofre dano de ataque, {PlayerName} ganha {Level}
     de |Bloqueio|.
   Brief: Quando {OwnerName} sofre dano de ataque, {PlayerName} ganha |Bloqueio|.
-IceVulnerable:
-  Brief: "{OwnerName} perde o dobro de pontos de vida.\nNo final do turno de {OwnerName},\
-    \ ele perde |Frio intenso|."
-  Name: Frio intenso
-  Description: "{OwnerName} perde o dobro de pontos de vida.\nNo final do turno de\
-    \ {OwnerName}, ele perde |Frio intenso|."
 ForeverCoolSe:
   Description: "Sempre que uma carta de |Fada de Apoio| é |Exilada|, aplique |Frio|\
     \ para um inimigo aleatório {Level} vez{Level:plural one='' other='es'}.\nSempre\
@@ -822,9 +816,8 @@ HuiyeManaSe:
   Brief: "No início do turno de {PlayerName}, ganhe mana aleatória. \nAumente o valor\
     \ a cada turno."
 YouxiangMoonSe:
-  Description: No início do turno de {PlayerName}, adicione {Level} |Flor do Solstício|
-    à mão.
-  Brief: No início do turno de {PlayerName}, adicione |Flores do Solstício| à mão.
+  Description: No início do turno de {PlayerName}, adicione {Level} {Mana}.
+  Brief: No início do turno de {PlayerName}, adicione {Level} {Mana}.
   Name: Belezas da Natureza
 PrismriverSe:
   Brief: Quando {PlayerName} ganhar uma quantidade de mana, converta essa mana em<sprite="ManaSprite"
@@ -975,14 +968,6 @@ BrokenTimelineSe:
   ExtraDescription: "No começo do próximo turno de {PlayerName}, nenhuma mana será\
     \ ganha da base de mana.\n{SelfName} está inativo e só vai ser removido na resolução\
     \ deste turno."
-MindEnlight:
-  Name: Epifania
-  Description: "|Epifania| é um |Estado Mental|, na qual só um pode estar ativo ao\
-    \ mesmo tempo. No começo do próximo turno de {PlayerName}, saia do |Estado Mental|\
-    \ atual.\nCartas e mana não são descartadas no fim do turno."
-  Brief: "|Epifania| é um |Estado Mental|, na qual só um pode estar ativo ao mesmo\
-    \ tempo. No começo do próximo turno de {PlayerName}, saia do |Estado Mental| atual.\n\
-    Cartas e mana não são descartadas no fim do turno."
 ChaofanyinSe:
   Name: Hiperreatividade
   Description: Quando uma carta não-|Cópia| com |Instinto| é jogada e não ativa seu
@@ -1029,48 +1014,10 @@ WuyishiDNASe:
     o jogo.
   Brief: No fim do turno de {PlayerName}, se ela não esta em |Epifania|, perca o jogo.
   Name: Genética do Inconsciente
-NextTurnBenwo:
-  Name: Paixão no Próximo Turno
-  Description: No começo do próximo turno de {PlayerName}, entre no estado de |Paixão|.
-  Brief: No começo do próximo turno de {PlayerName}, entre no estado de |Paixão|.
-NextTurnChaowo:
-  Name: Serenidade no Próximo Turno
-  Description: No começo do próximo turno de {PlayerName}, entre no estado de |Serenidade|.
-  Brief: No começo do próximo turno de {PlayerName}, entre no estado de |Serenidade|.
-Love:
-  Name: Amor
-  Description: "No começo do turno de {PlayerName}, perca 2 de |Amor|, compre {Draw}\
-    \ cartas e entre no estado de |Paixão|.\n"
-  Brief: No começo do turno de {PlayerName}, perca 2 de |Amor|, compre 3 cartas e
-    entre no estado de |Paixão|.
-MindPassion:
-  Name: Paixão
-  Description: "|Paixão| é um |Estado Mental|, na qual só um pode estar ativo ao mesmo\
-    \ tempo. No começo do próximo turno de {PlayerName}, saia do |Estado Mental| atual.\n\
-    Todos os ataques se tornam |Precisos|.\nQuando uma carta de ataque é jogada, perca\
-    \ 1 de |Amor| e dobre seu dano."
-  Brief: "|Paixão| é um |Estado Mental|, na qual só um pode estar ativo ao mesmo tempo.\
-    \ No começo do próximo turno de {PlayerName}, saia do |Estado Mental| atual.\n\
-    Todos os ataques se tornam |Precisos|.\nQuando uma carta de ataque é jogada, perca\
-    \ 1 de |Amor| e dobre seu dano."
-MindPeace:
-  Name: Serenidade
-  Description: "|Serenidade| é um |Estado Mental|, na qual só um pode estar ativo\
-    \ ao mesmo tempo. No começo do próximo turno de {PlayerName}, saia do |Estado\
-    \ Mental| atual.\nQuando sair do estado de |Serenidade|, ganhe {Mana}."
-  Brief: "|Serenidade| é um |Estado Mental|, na qual só um pode estar ativo ao mesmo\
-    \ tempo. No começo do próximo turno de {PlayerName}, saia do |Estado Mental| atual.\n\
-    Quando sair do estado de |Serenidade|, ganhe {Mana}."
 ZhuozhuangChengzhangSe:
   Name: Crescimento Saudável
   Description: No fim do turno de {PlayerName}, adicione {Level} |Vitalidade| à mão.
   Brief: No fim do turno de {PlayerName}, adicione |Vitalidade| à mão.
-SelfControlSe:
-  Brief: Sempre que {PlayerName} causar dano de ataque enquanto estiver no estado
-    de |Paixão|, ganhe |Barreira|.
-  Name: Auto Controle
-  Description: Sempre que {PlayerName} causar dano de ataque enquanto estiver no estado
-    de |Paixão|, ganhe {Level} de |Barreira|.
 SuperExtraTurn:
   Description: "No fim do |Turno Natural| de {PlayerName}, jogue um turno extra.\n\
     |Bloqueio| e |Desvio| não são perdidos no começo do turno extra, e apenas {Level:plural\
@@ -1091,10 +1038,6 @@ ChaoyueZiwoSe:
   Brief: No fim do turno de {PlayerName}, se estiver |Sereno|, ganhe |Poder de Fogo|
     e |Espírito|.
   Name: Transcender
-HuiguiLizhiSe:
-  Description: No fim do turno de {PlayerName}, entre no estado de |Serenidade|.
-  Brief: No fim do turno de {PlayerName}, entre no estado de |Serenidade|.
-  Name: Retornar à Sanidade
 KongxiangshangSe:
   Name: Auto Retenção Ideal
   Description: Quando uma carta |Básica de Defesa| é jogada, entre no estado de |Serenidade|.
@@ -1170,3 +1113,20 @@ TianziRockSe:
   Brief: Sempre que {OwnerName} receber um dano de ataque, reduza-o.
   ExtraDescription: "Sempre que {OwnerName} receber um dano de ataque, reduza-o em\
     \ {Level}.\n{OwnerName} não pode ser aplicado com |Marca|."
+ShenlingGold:
+  Description: '{OwnerName} derruba {Level} <sprite="Point" name="Gold"> quando derrotado.'
+  Name: Espírito da Riqueza
+LimaoDisguiser:
+  Name: Truque de Transformação
+  Description: Este personagem está disfarçado.
+SuwakoHex:
+  Name: Maldição
+  Description: No começo do turno de {PlayerName}, uma carta aleatória da mão é |amaldiçoada|
+    e perde seus efeitos.
+ShenlingHp:
+  Name: Presente da Elegância
+  Description: Quando {OwnerName} é derrotado, {PlayerName} ganha {Level} de vida
+    máxima.
+Appliance:
+  Name: Eletrodoméstico
+  Description: '{OwnerName} é imune a |Fraqueza| e |Vulnerável|.'

@@ -85,7 +85,7 @@ Explain:
     这是为了防止彩色基础法术力过于干扰你的牌池，以至于你不愿意选择「贤者之石」。
 
     * 光耀展品：空白卡牌 会直接让规则 3 失效。
-    * 一张总费用不少于 5 的卡牌，其数字费用部分<sprite="ManaSprite" name="X">不受规则 1 约束。它们往往具备减少数字费用的办法。
+    * 一张总费用大于 5 的卡牌，其数字费用部分<sprite="ManaSprite" name="X">不受规则 1 约束。它们往往具备减少数字费用的办法。
   LoseShinning: '你总是能获取正在操控角色的专属卡牌，即使你失去了初始展品。'
   RemiliaMeet: |-
     1.替换为相同费用的吸血牌。
@@ -249,6 +249,7 @@ Museum:
   Hidden: 隐藏成就
   HiddenDescription: 这个成就的细节在解锁后才会显示。
   TextFilterHint: 检索文本
+  ManaFilterHint: 如果你只想查看包含蓝白双色的卡牌，请勾选蓝色、白色和彩色法力图标。
 
 Lifetime:
   Title: 生涯数据
@@ -294,14 +295,16 @@ Setting:
   Keyword: 关键字详略
   KeywordDescription: |-
     简洁模式下不显示关联到的基础关键字，推荐熟悉游戏后使用。
-    火力，灵力，格挡，护盾，闪避，精准，彩色，升级，能力。
+    火力、灵力、格挡、护盾、闪避、精准、彩色、升级、能力、混血费用。
   Detailed: 详尽
   Brief: 简洁
   DontShow: 不显示
   Illustrator: 插画师名字
   IllustratorDescription: 是否在卡牌中显示插画师的名字。
-  TooltipSize: Tooltip 大小
-  TooltipSizeDescription: 调整卡牌、展品等提示框的整体大小。
+  TooltipSize: 提示框文本大小
+  TooltipSizeDescription: |-
+    调整卡牌、展品等提示框的整体大小，也会影响敌人意图的伤害文字大小。
+    默认设置为「小」，建议在游戏分辨率较低时调整为「大」。
   Large: 大
   Small: 小
   Show: 显示
@@ -594,6 +597,7 @@ Cards:
   Remove: 从牌库中移除 {0} 张牌
   IsUpgraded: 此卡牌已升级
   UnUpgradable: 此卡牌不可升级
+  NotInPool: 此卡牌不属于「总奖励卡池」
 
 Reward:
   Headers:

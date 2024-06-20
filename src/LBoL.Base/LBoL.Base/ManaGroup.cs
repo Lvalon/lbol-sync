@@ -6,6 +6,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using LBoL.Base.Extensions;
+using UnityEngine;
 using Untitled.ConfigDataBuilder.Base;
 
 namespace LBoL.Base;
@@ -15,9 +16,65 @@ namespace LBoL.Base;
 public struct ManaGroup : IEquatable<ManaGroup>
 {
 	[FieldOffset(0)]
-	private unsafe fixed int _buffer[8];
+	private unsafe fixed int _buffer[10];
 
 	public static readonly ManaGroup Empty;
+
+	public static readonly List<string> HybridColorShortNames = new List<string> { "HWU", "HWB", "HWR", "HWG", "HUB", "HUR", "HUG", "HBR", "HBG", "HRG" };
+
+	public static readonly List<List<ManaColor>> HybridColors = new List<List<ManaColor>>
+	{
+		new List<ManaColor>
+		{
+			ManaColor.White,
+			ManaColor.Blue
+		},
+		new List<ManaColor>
+		{
+			ManaColor.White,
+			ManaColor.Black
+		},
+		new List<ManaColor>
+		{
+			ManaColor.White,
+			ManaColor.Red
+		},
+		new List<ManaColor>
+		{
+			ManaColor.White,
+			ManaColor.Green
+		},
+		new List<ManaColor>
+		{
+			ManaColor.Blue,
+			ManaColor.Black
+		},
+		new List<ManaColor>
+		{
+			ManaColor.Blue,
+			ManaColor.Red
+		},
+		new List<ManaColor>
+		{
+			ManaColor.Blue,
+			ManaColor.Green
+		},
+		new List<ManaColor>
+		{
+			ManaColor.Black,
+			ManaColor.Red
+		},
+		new List<ManaColor>
+		{
+			ManaColor.Black,
+			ManaColor.Green
+		},
+		new List<ManaColor>
+		{
+			ManaColor.Red,
+			ManaColor.Green
+		}
+	};
 
 	[field: FieldOffset(0)]
 	public int Any { get; set; }
@@ -43,13 +100,19 @@ public struct ManaGroup : IEquatable<ManaGroup>
 	[field: FieldOffset(28)]
 	public int Philosophy { get; set; }
 
+	[field: FieldOffset(32)]
+	public int Hybrid { get; set; }
+
+	[field: FieldOffset(36)]
+	public int HybridColor { get; set; }
+
 	public bool IsEmpty
 	{
 		get
 		{
-			if (Any == 0 && White == 0 && Blue == 0 && Black == 0 && Red == 0 && Green == 0 && Colorless == 0)
+			if (Any == 0 && White == 0 && Blue == 0 && Black == 0 && Red == 0 && Green == 0 && Colorless == 0 && Philosophy == 0)
 			{
-				return Philosophy == 0;
+				return Hybrid == 0;
 			}
 			return false;
 		}
@@ -67,7 +130,7 @@ public struct ManaGroup : IEquatable<ManaGroup>
 		}
 	}
 
-	public int Amount => Any + White + Blue + Black + Red + Green + Colorless + Philosophy;
+	public int Amount => Any + White + Blue + Black + Red + Green + Colorless + Philosophy + Hybrid;
 
 	public int Total => Amount;
 
@@ -196,9 +259,9 @@ public struct ManaGroup : IEquatable<ManaGroup>
 	{
 		get
 		{
-			if (Any >= 0 && White >= 0 && Blue >= 0 && Black >= 0 && Red >= 0 && Green >= 0 && Colorless >= 0)
+			if (Any >= 0 && White >= 0 && Blue >= 0 && Black >= 0 && Red >= 0 && Green >= 0 && Colorless >= 0 && Philosophy >= 0)
 			{
-				return Philosophy >= 0;
+				return Hybrid >= 0;
 			}
 			return false;
 		}
@@ -243,13 +306,19 @@ public struct ManaGroup : IEquatable<ManaGroup>
 			{
 				result.Philosophy = 0;
 			}
+			if (Hybrid < 0)
+			{
+				result.Hybrid = 0;
+			}
 			return result;
 		}
 	}
 
+	public List<ManaColor> GetHybridColors => HybridColors[HybridColor];
+
 	public unsafe int GetValue(ManaColor color)
 	{
-		if (color < ManaColor.Any || color >= (ManaColor)8)
+		if (color < ManaColor.Any || color >= (ManaColor)9)
 		{
 			throw new ArgumentException(string.Format("Invalid {0} for {1} (value = {2})", "ManaColor", GetType().Name, color));
 		}
@@ -258,7 +327,7 @@ public struct ManaGroup : IEquatable<ManaGroup>
 
 	public unsafe void SetValue(ManaColor color, int value)
 	{
-		if (color < ManaColor.Any || color >= (ManaColor)8)
+		if (color < ManaColor.Any || color >= (ManaColor)9)
 		{
 			throw new ArgumentException(string.Format("Invalid {0} for {1} (value = {2})", "ManaColor", GetType().Name, color));
 		}
@@ -280,6 +349,8 @@ public struct ManaGroup : IEquatable<ManaGroup>
 		writer.Write(Green);
 		writer.Write(Colorless);
 		writer.Write(Philosophy);
+		writer.Write(Hybrid);
+		writer.Write(HybridColor);
 	}
 
 	public static ManaGroup FromBinary(BinaryReader reader)
@@ -293,7 +364,9 @@ public struct ManaGroup : IEquatable<ManaGroup>
 			Red = reader.ReadInt32(),
 			Green = reader.ReadInt32(),
 			Colorless = reader.ReadInt32(),
-			Philosophy = reader.ReadInt32()
+			Philosophy = reader.ReadInt32(),
+			Hybrid = reader.ReadInt32(),
+			HybridColor = reader.ReadInt32()
 		};
 	}
 
@@ -383,6 +456,26 @@ public struct ManaGroup : IEquatable<ManaGroup>
 		};
 	}
 
+	public static ManaGroup Hybrids(int value, int color)
+	{
+		ManaGroup result = new ManaGroup
+		{
+			Hybrid = value
+		};
+		result.SetHybridColor(color);
+		return result;
+	}
+
+	public static ManaGroup Hybrids(int value, ManaColor color1, ManaColor color2)
+	{
+		ManaGroup result = new ManaGroup
+		{
+			Hybrid = value
+		};
+		result.SetHybridColor(color1, color2);
+		return result;
+	}
+
 	public static ManaGroup Parse(string shortString)
 	{
 		if (!TryParse(shortString, out var result))
@@ -404,7 +497,24 @@ public struct ManaGroup : IEquatable<ManaGroup>
 		result.Any += num;
 		for (; i < shortString.Length; i++)
 		{
-			if (shortString[i] == '{')
+			switch (shortString[i])
+			{
+			case ':':
+			{
+				if (i != shortString.Length - 3)
+				{
+					return false;
+				}
+				ManaColor? manaColor3 = ManaColors.FromShortName(shortString[i + 1]);
+				ManaColor? manaColor4 = ManaColors.FromShortName(shortString[i + 2]);
+				if (!manaColor3.HasValue || !manaColor4.HasValue)
+				{
+					return false;
+				}
+				result.SetHybridColor(manaColor3.Value, manaColor4.Value);
+				return true;
+			}
+			case '{':
 			{
 				i++;
 				num = 0;
@@ -421,8 +531,8 @@ public struct ManaGroup : IEquatable<ManaGroup>
 				{
 					return false;
 				}
-				ManaColor? manaColor = ManaColors.FromShortName(shortString[i]);
-				if (!manaColor.HasValue)
+				ManaColor? manaColor2 = ManaColors.FromShortName(shortString[i]);
+				if (!manaColor2.HasValue)
 				{
 					return false;
 				}
@@ -431,18 +541,21 @@ public struct ManaGroup : IEquatable<ManaGroup>
 				{
 					return false;
 				}
-				result[manaColor.Value] += num;
+				result[manaColor2.Value] += num;
+				break;
 			}
-			else
+			default:
 			{
-				ManaColor? manaColor2 = ManaColors.FromShortName(shortString[i]);
-				if (!manaColor2.HasValue)
+				ManaColor? manaColor = ManaColors.FromShortName(shortString[i]);
+				if (!manaColor.HasValue)
 				{
 					return false;
 				}
-				ManaColor value = manaColor2.Value;
+				ManaColor value = manaColor.Value;
 				int value2 = result[value] + 1;
 				result[value] = value2;
+				break;
+			}
 			}
 		}
 		return true;
@@ -459,7 +572,9 @@ public struct ManaGroup : IEquatable<ManaGroup>
 			Red = lhs.Red + rhs.Red,
 			Green = lhs.Green + rhs.Green,
 			Colorless = lhs.Colorless + rhs.Colorless,
-			Philosophy = lhs.Philosophy + rhs.Philosophy
+			Philosophy = lhs.Philosophy + rhs.Philosophy,
+			Hybrid = lhs.Hybrid + rhs.Hybrid,
+			HybridColor = ((lhs.Hybrid != 0) ? lhs.HybridColor : ((rhs.Hybrid != 0) ? rhs.HybridColor : lhs.HybridColor))
 		};
 	}
 
@@ -474,7 +589,9 @@ public struct ManaGroup : IEquatable<ManaGroup>
 			Red = lhs.Red - rhs.Red,
 			Green = lhs.Green - rhs.Green,
 			Colorless = lhs.Colorless - rhs.Colorless,
-			Philosophy = lhs.Philosophy - rhs.Philosophy
+			Philosophy = lhs.Philosophy - rhs.Philosophy,
+			Hybrid = lhs.Hybrid - rhs.Hybrid,
+			HybridColor = ((lhs.Hybrid != 0) ? lhs.HybridColor : ((rhs.Hybrid != 0) ? rhs.HybridColor : lhs.HybridColor))
 		};
 	}
 
@@ -489,7 +606,8 @@ public struct ManaGroup : IEquatable<ManaGroup>
 			Red = mana.Red * multiplier,
 			Green = mana.Green * multiplier,
 			Colorless = mana.Colorless * multiplier,
-			Philosophy = mana.Philosophy * multiplier
+			Philosophy = mana.Philosophy * multiplier,
+			Hybrid = mana.Hybrid * multiplier
 		};
 	}
 
@@ -508,6 +626,10 @@ public struct ManaGroup : IEquatable<ManaGroup>
 		{
 			throw new InvalidOperationException(string.Format("{0}.{1} invoked with any = {2}, which mustn't be available mana.", "ManaGroup", "CanAfford", Any));
 		}
+		if (Hybrid != 0)
+		{
+			throw new InvalidOperationException(string.Format("{0}.{1} invoked with hybrid = {2}, which mustn't be available mana.", "ManaGroup", "CanAfford", Hybrid));
+		}
 		ManaGroup manaGroup = this - cost;
 		manaGroup.Any = 0;
 		if (manaGroup.Amount < cost.Any)
@@ -521,6 +643,19 @@ public struct ManaGroup : IEquatable<ManaGroup>
 			if (num2 < 0)
 			{
 				num += num2;
+			}
+		}
+		if (cost.Hybrid > 0)
+		{
+			List<ManaColor> list = HybridColors[cost.HybridColor];
+			ManaColor color = list[0];
+			ManaColor color2 = list[1];
+			int num3 = Math.Max(0, manaGroup[color]);
+			int num4 = Math.Max(0, manaGroup[color2]);
+			int num5 = num3 + num4 - cost.Hybrid;
+			if (num5 < 0)
+			{
+				num += num5;
 			}
 		}
 		return num >= 0;
@@ -537,7 +672,9 @@ public struct ManaGroup : IEquatable<ManaGroup>
 			Red = Math.Min(a.Red, b.Red),
 			Green = Math.Min(a.Green, b.Green),
 			Colorless = Math.Min(a.Colorless, b.Colorless),
-			Philosophy = Math.Min(a.Philosophy, b.Philosophy)
+			Philosophy = Math.Min(a.Philosophy, b.Philosophy),
+			Hybrid = Math.Min(a.Hybrid, b.Hybrid),
+			HybridColor = ((a.Hybrid != 0) ? a.HybridColor : ((b.Hybrid != 0) ? b.HybridColor : a.HybridColor))
 		};
 	}
 
@@ -557,7 +694,9 @@ public struct ManaGroup : IEquatable<ManaGroup>
 			Red = Math.Max(a.Red, b.Red),
 			Green = Math.Max(a.Green, b.Green),
 			Colorless = Math.Max(a.Colorless, b.Colorless),
-			Philosophy = Math.Max(a.Philosophy, b.Philosophy)
+			Philosophy = Math.Max(a.Philosophy, b.Philosophy),
+			Hybrid = Math.Max(a.Hybrid, b.Hybrid),
+			HybridColor = ((a.Hybrid != 0) ? a.HybridColor : ((b.Hybrid != 0) ? b.HybridColor : a.HybridColor))
 		};
 	}
 
@@ -577,17 +716,10 @@ public struct ManaGroup : IEquatable<ManaGroup>
 			Red = Math.Min(Red, componentMax),
 			Green = Math.Min(Green, componentMax),
 			Colorless = Math.Min(Colorless, componentMax),
-			Philosophy = Math.Min(Philosophy, componentMax)
+			Philosophy = Math.Min(Philosophy, componentMax),
+			Hybrid = Math.Min(Hybrid, componentMax),
+			HybridColor = HybridColor
 		};
-	}
-
-	public bool HasPaymentForAny(ManaGroup cost, ManaColor expectedColor)
-	{
-		if (Philosophy > 0)
-		{
-			return true;
-		}
-		return cost[expectedColor] < this[expectedColor];
 	}
 
 	public IEnumerable<ManaColor> EnumerateColors()
@@ -653,6 +785,13 @@ public struct ManaGroup : IEquatable<ManaGroup>
 			int num = i + 1;
 			i = num;
 		}
+		i = 0;
+		while (i < Hybrid)
+		{
+			yield return ManaColor.Hybrid;
+			int num = i + 1;
+			i = num;
+		}
 	}
 
 	public override string ToString()
@@ -673,6 +812,11 @@ public struct ManaGroup : IEquatable<ManaGroup>
 		AppendValue(stringBuilder, ManaColor.Green, Green);
 		AppendValue(stringBuilder, ManaColor.Colorless, Colorless);
 		AppendValue(stringBuilder, ManaColor.Philosophy, Philosophy);
+		AppendValue(stringBuilder, ManaColor.Hybrid, Hybrid);
+		if (Hybrid > 0)
+		{
+			stringBuilder.Append(":").Append(HybridColorShortNames[HybridColor]);
+		}
 		if (stringBuilder.Length != 0)
 		{
 			return stringBuilder.ToString();
@@ -697,7 +841,11 @@ public struct ManaGroup : IEquatable<ManaGroup>
 
 	private static bool Equals(ManaGroup lhs, ManaGroup rhs)
 	{
-		return ManaColors.ColorsWithAny.All((ManaColor color) => lhs[color] == rhs[color]);
+		if ((lhs.Hybrid != 0 || rhs.Hybrid != 0) && lhs.HybridColor != rhs.HybridColor)
+		{
+			return false;
+		}
+		return ManaColors.AllColorsWithHybrid.All((ManaColor color) => lhs[color] == rhs[color]);
 	}
 
 	public bool Equals(ManaGroup other)
@@ -716,7 +864,18 @@ public struct ManaGroup : IEquatable<ManaGroup>
 
 	public override int GetHashCode()
 	{
-		return HashCode.Combine(Any, White, Blue, Black, Red, Green, Colorless, Philosophy);
+		HashCode hashCode = default;
+		hashCode.Add(Any);
+		hashCode.Add(White);
+		hashCode.Add(Blue);
+		hashCode.Add(Black);
+		hashCode.Add(Red);
+		hashCode.Add(Green);
+		hashCode.Add(Colorless);
+		hashCode.Add(Philosophy);
+		hashCode.Add(Hybrid);
+		hashCode.Add(HybridColor);
+		return hashCode.ToHashCode();
 	}
 
 	public static bool operator ==(ManaGroup lhs, ManaGroup rhs)
@@ -727,6 +886,37 @@ public struct ManaGroup : IEquatable<ManaGroup>
 	public static bool operator !=(ManaGroup lhs, ManaGroup rhs)
 	{
 		return !Equals(lhs, rhs);
+	}
+
+	public void SetHybridColor(int hybridColorCode)
+	{
+		if (hybridColorCode >= 0 && hybridColorCode <= 9)
+		{
+			HybridColor = hybridColorCode;
+		}
+		else
+		{
+			Debug.LogError("Setting Hybrid color: hybridColorCode is out of range.");
+		}
+	}
+
+	public void SetHybridColor(ManaColor color1, ManaColor color2)
+	{
+		if (color1 != color2 && ManaColors.TrivialColors.Contains(color1) && ManaColors.TrivialColors.Contains(color2))
+		{
+			for (int i = 0; i < 10; i++)
+			{
+				if (HybridColors[i].Contains(color1) && HybridColors[i].Contains(color2))
+				{
+					HybridColor = i;
+					break;
+				}
+			}
+		}
+		else
+		{
+			Debug.LogError($"Setting Hybrid color with wrong colors: {color1} and {color2}");
+		}
 	}
 
 	public void Visit(Action<int> visitor)

@@ -144,7 +144,7 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 
 	public StatusEffectType Type => Config.Type;
 
-	public virtual bool ForceNotShowNumber => false;
+	public virtual bool ForceNotShowDownText { get; set; }
 
 	public bool HasLevel => Config.HasLevel;
 

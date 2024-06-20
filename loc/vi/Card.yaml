@@ -75,12 +75,12 @@ ZhujiThreeGod:
   Name: Ba Vị Thần Sumiyoshi
   FlavorText: Có vẻ như không thể triệu hồi thần kỹ năng và thần năng lực.
 SmallPanding:
-  Name: Hitbox Nhỏ Bé.
+  Name: Hitbox Nhỏ Bé
   Description: "Nhận {Value1} |Né Tránh|.\nPhải nhận {Value2} |Dễ Tổn Hại|."
   FlavorText: '"Miễn là không trúng hitbox thì không có vấn đề!"'
   UpgradedDescription: Nhận {Value1} |Né Tránh|.
 Fengmozhen4:
-  UpgradedDescription: Gây {Damage} sát thương lên mỗi kẻ địch {Value1} lần.
+  UpgradedDescription: Gây {Damage} sát thương lên từng kẻ địch {Value1} lần.
   Name: Phong Ma Trận
   Description: Gây {Damage} sát thương cho mỗi kẻ địch.
   FlavorText: Kỹ thuật này không phải để tấn công kẻ xấu mà để tấn công những kẻ ở
@@ -107,7 +107,7 @@ ReimuFestival:
   Name: Điệu Múa Anh Đào Thần
   FlavorText: Điểm tham quan trả phí mới ở Bác Lệ Thần Xã, đang rất nổi tiếng.
 FengyinYaomo:
-  Description: "Gây {Damage} sát thương\nYểm {Value1} |Suy Nhược| và |Dễ Tổn Hại|."
+  Description: "Gây {Damage} sát thương.\nYểm {Value1} |Suy Nhược| và |Dễ Tổn Hại|."
   Name: Sát Long Trận
   FlavorText: 'Mục tiêu: Yachie Kicchou, Megumu Iizunamaru, Komei…'
 DanmuDuijue:
@@ -116,7 +116,7 @@ DanmuDuijue:
   Name: Màn Đạn Quyết Đấu
   Description: "Nhận {Block} |Khiên|.\nNhận {Value1} |Phản Kích|.\n{SelfName} nhận\
     \ ảnh hưởng từ |Hỏa Lực|."
-  UpgradedDescription: "Nhận {Block} |Hộ Giáp|.\nNhận {Value1} |Phản Kích|.\n{SelfName}\
+  UpgradedDescription: "Nhận {Shield} |Hộ Giáp|.\nNhận {Value1} |Phản Kích|.\n{SelfName}\
     \ nhận ảnh hưởng từ |Hỏa Lực|."
 ReimuHeavyAttack:
   Name: Bác Lệ Thần Quyền
@@ -163,10 +163,8 @@ YakongDianxue:
   Name: Á Không Điểm Huyệt
   FlavorText: Đòn tấn công từ phía sau.
 QinggeManwu:
-  Description: Bốc {Value1} lá và |Nâng Cấp| {Value1:plural one='nó' other='chúng'}
-    cho đến hết trận đấu.
-  UpgradedDescription: "Bốc {Value1} lá và |Nâng Cấp| {Value1:plural one='nó' other='chúng'}\
-    \ cho đến hết trận đấu.\nNhận {Value2} |Hộ Giáp| cho mỗi lá bài |Vốn Đã Nâng Cấp|\
+  Description: "Bốc {Value1} lá và |Nâng Cấp| {Value1:plural one='nó' other='chúng'}\
+    \ cho đến hết trận đấu.\nNhận {Value2} |Hộ Giáp| cho mỗi lá bài đã |Nâng Cấp|\
     \ được bốc bằng cách này."
   Name: Thanh Dịu Ca Múa
   FlavorText: Reimu vi bộ, La miệt sinh trần. (- Lạc thần phú|洛神賦 -)
@@ -205,7 +203,7 @@ TaijiLiangyi:
     cola vô tận".
 OutInGap:
   Description: Chọn 1 từ {Value1} lá bài |p:Hoàn Toàn Ngẫu Nhiên| để thêm lên tay.
-    Chúng |tạm thời tốn| {Mana} và sở hữu |Trục Xuất| cùng |Hư Vô|.
+    Nó |tạm thời tốn| {Mana} và sở hữu |Trục Xuất| cùng |Hư Vô|.
   Name: Xuất Nhập Ranh Giới
   DetailText: "|e:Các lá thay thế| được sinh ra bỏ qua mọi giới hạn về mana và nhân\
     \ vật sở hữu.\nMột lá {SelfName} khác không thể được sinh ra bởi hiệu ứng của\
@@ -419,9 +417,8 @@ MarisaEat:
   FlavorText: Món "Nấm Thập Cẩm" mua bởi "Tiệc lẩu Bác Lệ Thần Xã" được chính Marisa
     nuôi trồng và tuyển chọn thủ công, thông qua nhiều quy trình bí mật, đảm bảo không
     có vấn đề về vệ sinh an toàn thực phẩm.
-  ExtraDescription1: "Nhận {Value1} |Chú Tâm|.\n|d:Ra Mắt: Hồi {Value2} HP.|"
   Name: Bữa Nấm Thịnh Soạn
-  Description: "Nhận {Value1} |Chú Tâm|.\n|Ra Mắt|: Hồi {Value2} HP."
+  Description: "Nhận {Value1} |Chú Tâm|.\nHồi {Value2} HP."
 MarisaHoldCard:
   Name: Bỏ Đi Thì Tiếc
   Description: "Chọn tối đa {Value1} lá trên tay, |Bảo Lưu| {Value1:plural one='nó'\
@@ -466,7 +463,7 @@ SplitPotion:
     \ {Value1} |Lọ Thuốc Bất Ổn| vào Chồng Bài Bốc."
   FlavorText: Quan trọng là điều chế nhanh và hiệu quả.
 ChargingToMana:
-  Description: Tiêu thụ hết |Trữ Năng|, với mỗi |Trữ Năng| tiêu hao theo cách này,
+  Description: Tiêu thụ hết |Trữ Năng|, với mỗi |Trữ Năng| tiêu hao bằng cách này,
     nhận {Mana} và bốc 1 lá.
   FlavorText: Chắng phải sẽ tốt hơn nếu chiến đấu ở dạng lam từ đầu luôn sao.
   Name: Chuyển Hóa Trữ Năng
@@ -511,9 +508,9 @@ SakuyaTea:
   FlavorText: Tuần trà đầu tiên tuy có vị đắng hơn chút nhưng lại rất tốt cho sức
     khỏe.
 SakuyaSleep:
-  UpgradedDescription: Thêm 1 lá |Cầu Vồng| lên tay.
+  UpgradedDescription: Thêm 1 lá |Quang Mang| lên tay.
   Name: Tạm Nghỉ Lấy Sức
-  Description: "Thêm 1 lá |Cầu Vồng| lên tay.\nKết thúc lượt của {PlayerName}."
+  Description: "Thêm 1 lá |Quang Mang| lên tay.\nKết thúc lượt của {PlayerName}."
   FlavorText: Cách tận dụng tốt nhất việc dừng thời gian.
 SakuyaClock:
   Name: Đồng Hồ Đặc Biệt Của Sakuya
@@ -594,7 +591,7 @@ LearnAstrology:
   Name: Nghiên Cứu Thiên Văn
   Description: Vào đầu lượt của {PlayerName}, nếu trên tay không có lá |Chiêm Tinh|
     nào, thêm 1 lá |Chiêm Tinh| lên tay.
-  FlavorText: '"Tại sao cô ấy chỉ muốn ngắm sao chứ không phải ngắm tôi?"'
+  FlavorText: '"Tại sao cô ấy chỉ muốn ngắm nhìn sao mà không nhìn tôi?"'
 DoubleLianhuadie:
   FlavorText: Hoa gian cánh hữu song hồ điệp, Đình thoa nhất hướng, Bế song ảnh lý.
     Độc tự khán đa thì. (- Cửu trương cơ kỳ|九張機其 -)
@@ -637,12 +634,12 @@ StarShower:
 ReimuHuashan:
   FlavorText: '"Ờ ờ ờ, cậu nói đúng."'
   Name: Tiếp Thu Chỉ Bảo
-  Description: "|Trục Xuất| một lá Năng Lực trên tay, nhận {Value2} <sprite=\"Point\"\
-    \ name=\"Power\">.\nNếu một lá Năng Lực được chọn, tăng {Value1} HP tối đa. (Chỉ\
-    \ có hiệu quả một lần mỗi trận đấu)"
+  Description: "|Trục Xuất| một lá trên tay, nhận {Value2} <sprite=\"Point\" name=\"\
+    Power\">.\nNếu lá được chọn là một lá |Năng Lực|, tăng {Value1} HP tối đa. (Hiệu\
+    \ ứng này chỉ có hiệu quả một lần mỗi trận đấu)"
   ExtraDescription1: "|Trục Xuất| một lá Năng Lực trên tay, nhận {Value2} <sprite=\"\
-    Point\" name=\"Power\">.\n|d:Nếu một lá Năng Lực được chọn, tăng {Value1} HP tối\
-    \ đa. (Chỉ có hiệu quả một lần mỗi trận đấu)|"
+    Point\" name=\"Power\">.\n|d:Nếu lá được chọn là một lá Năng Lực, tăng {Value1}\
+    \ HP tối đa. (Hiệu ứng này chỉ có hiệu quả một lần mỗi trận đấu)|"
 ThrowBigStar:
   Name: Xích Tinh Bạo Tạc
   FlavorText: "\"Cảm ơn đã lắng nghe Đài Phát Thanh Trạm Xe Lửa Bỏ Hoang. Tháng này,\
@@ -668,8 +665,8 @@ CoolMaid:
   Name: Hầu Gái Thanh Lịch
 SenluoJiejie:
   Description: "Nhận {Shield} |Hộ Giáp|.\nVào đầu lượt tiếp theo của {PlayerName},\
-    \ chuyển hóa tất cả |Hộ Giáp| thành một lượng sát thương tương đương lên mỗi kẻ\
-    \ địch."
+    \ chuyển hóa tất cả |Hộ Giáp| thành một lượng sát thương tương đương lên từng\
+    \ kẻ địch."
   Name: Kết Giới Siêu Nhiên
 SakuyaTwiceAttack:
   Description: "Gây {Damage} sát thương cho mỗi kẻ địch {Value1} lần.\nThêm {Value2}\
@@ -707,7 +704,7 @@ GreenMogu:
   Name: Nấm Hàu Phát Quang
 ManaJungle:
   FlavorText: '"Ôi trời, có thu hoạch ngoài ý muốn!"'
-  Description: '|Khi được bốc|: Thêm {Value1} lá |Cầu Vồng| lên tay và |Trục Xuất|
+  Description: '|Khi vào tay|: Thêm {Value1} lá |Cầu Vồng| lên tay và |Trục Xuất|
     {SelfName}.'
   Name: Thám Hiểm Rừng Rậm
 SakuyaAttackW:
@@ -745,7 +742,7 @@ DropBook:
   FlavorText: '"Tớ không hứng thú với ma thuật cổ điển, làm ơn đừng đến nữa!"'
   Name: Thoát Ly Sách Vở
 DefenseDraw:
-  Description: "Nhận {Block} |Khiên|.\nBốc {Value1} lá.\n|Khi được bốc|: Lá bài này\
+  Description: "Nhận {Block} |Khiên|.\nBốc {Value1} lá.\n|Khi vào tay|: Lá bài này\
     \ tốn ít đi {Mana} cho đến hết trận đấu."
   Name: Đổi Pha Mặt Trăng
 AttackMagic:
@@ -788,7 +785,7 @@ StarlightTaifengSummoner:
     \ tiêu thụ|: Tăng số lần gây sát thương của lá bài được thêm lên 1.\n|Với mỗi\
     \ <sprite=\"ManaSprite\" name=\"R\"> tiêu thụ|: Tăng sát thương của lá bài được\
     \ thêm lên {Value1}."
-  UpgradedDescription: "Thêm một lá |Cơn Lốc Ánh Sao+| vào Trên Cùng Chồng Bài Bốc.\n\
+  UpgradedDescription: "Thêm một lá |Cơn Lốc Ánh Sao| vào Trên Cùng Chồng Bài Bốc.\n\
     |Với mỗi {Mana} tiêu thụ|: Tăng số lần gây sát thương của lá bài được thêm lên\
     \ 1.\n|Với mỗi <sprite=\"ManaSprite\" name=\"R\"> tiêu thụ|: Tăng sát thương của\
     \ lá bài được thêm lên {Value1}."
@@ -796,8 +793,8 @@ StarlightTaifengSummoner:
   FlavorText: Kiếm mana ngàn ngày dùng một lúc.
 LunaDial:
   Name: Ma Phương Riêng Tư
-  Description: "{PlayerName} kết thúc lượt và nhận một lượt phụ.\n|Khi được bốc|:\
-    \ Lá bài này tốn ít đi {Mana} cho đến hết trận đấu."
+  Description: "{PlayerName} kết thúc lượt và nhận một lượt phụ.\n|Khi vào tay|: Lá\
+    \ bài này tốn ít đi {Mana} cho đến hết trận đấu."
 LightSpeed:
   Name: Dao Nảy Quang Tốc
   Description: "Gây {Damage} sát thương.\nNếu từng bỏ một lá trong lượt này, nhận\
@@ -829,10 +826,14 @@ KnifeBounce:
 MarisaSteal:
   FlavorText: '"Trong nhà cậu có nguyện liệu ma thuật nào hữu ích không?"'
   Name: '"Mượn" Tạm Để Dùng'
-  Description: "Thêm {Value1} |Cầu Vồng| lên tay.\n|Thâm Hụt| {Value2}."
+  Description: "Thêm {Value1} lá |Cầu Vồng| lên tay.\n|Thâm Hụt| {Value2}."
+  UpgradedDescription: Thêm {Value1} lá |Cầu Vồng| lên tay.
 SakuyaAttackX:
   Name: Đẩy Màn Bạc
-  Description: '|Với mỗi {Mana} tiêu hao|: Gây {Damage} sát thương 1 lần.'
+  Description: '|Với mỗi {Mana} tiêu hao|: Gây {Damage} sát thương 1 lần.
+
+    Khi mục tiêu chỉ định bị hạ gục, chọn ngẫu nhiên một mục tiêu mới để tiếp tục
+    tấn công.'
 PotionJungle:
   FlavorText: Việc sử dụng thuốc phép phát nổ cung cấp chất dinh dưỡng cho những nguyên
     liệu cần thiết để tạo ra chính nó, đó là vòng tuần hoàn của năng lượng ma thuật.
@@ -844,12 +845,12 @@ StarFantasy:
   Description: "Gây {Damage} sát thương.\n|Mỗi khi Bảo Lưu|: Tăng sát thương của lá\
     \ bài này thêm {Value1} trong trận đấu hiện tại."
 RunAway:
-  UpgradedDescription: "Bỏ đi từng lá trên tay, các lá bỏ đi theo cách này |tạm thời\
+  UpgradedDescription: "Bỏ đi từng lá trên tay, các lá bỏ đi bằng cách này |tạm thời\
     \ tốn| ít đi {Mana}.\nNhận {Value1} |Né Tránh|.\nBốc {Value2} lá."
   FlavorText: '"Nếu Marisa chỉ đơn giản là chạy trốn, tôi sẽ không để ý nhiều như
     vậy. Việc cô ấy cứ phá tường mà ra gây thiệt hại nhiều hơn là vài cuốn sách."'
   Name: Trốn Khỏi Hiện Trường
-  Description: "Bỏ đi từng lá trên tay, các lá bỏ đi theo cách này |tạm thời tốn|\
+  Description: "Bỏ đi từng lá trên tay, các lá bỏ đi bằng cách này |tạm thời tốn|\
     \ ít đi {Mana}.\nNhận {Value1} |Né Tránh|."
 UpgradePotion:
   Description: "Thêm {Value2} lá |Lọ Thuốc Bất Ổn| vào Chồng Bài Bốc.\nGia tăng sát\
@@ -942,7 +943,7 @@ JungleMaster:
   Description: '|Vào Đầu Trận Đấu|: |Trục Xuất| {SelfName}, nhận {Value1} |Hộ Giáp|.'
   Name: Cư Dân Rừng Rậm
 Lijian:
-  Description: "Gây {Damage} sát thương.\nBốc {Value1} lá.\n|Khi được bốc|: Lá bài\
+  Description: "Gây {Damage} sát thương.\nBốc {Value1} lá.\n|Khi vào tay|: Lá bài\
     \ này tốn ít đi {Mana} cho đến hết trận đấu."
   Name: Mắt Thấy Dao Từ Xa
   FlavorText: Một khi bạn thấy những con dao này, bạn chết chắc.
@@ -952,8 +953,8 @@ KuosanLingfu:
     \ với lượng sát thương trực diện gây ra bằng lá này."
 WinterWarm:
   Name: Sưởi Tay Ngày Lạnh
-  Description: Nhận {Value1} |Chú Tâm|.
-  UpgradedDescription: "Nhận {Value1} |Chú Tâm|.\nBốc {Value2} lá."
+  Description: "|Trục Xuất| tối đa {Value1} lá bài, nhận một lượng |Chú Tâm| tương\
+    \ đương với số lá bị |Trục Xuất| bằng cách này.\nBốc {Value2} lá."
   FlavorText: Tránh xa những thứ dễ cháy nổ.
 ReadyForBurst:
   Name: Chuẩn Bị Bùng Nổ
@@ -972,7 +973,7 @@ SakuyaDefenseRetain:
   Description: "Nhận {Block} |Khiên|.\n|Bảo Lưu Khiên|."
 KnifeAim:
   Name: Thế Gian Dẹp Lại
-  Description: "Gây {Damage} sát thương.\nBỏ tất cả các lá |Phóng Dao| ra khỏi tay,\
+  Description: "Gây {Damage} sát thương.\nBỏ tất cả các lá |Phóng Dao| có trên tay,\
     \ chúng nhắm vào kẻ địch vừa bị lá bài này tấn công."
 EvilMaid:
   Name: Hầu Gái Của Ác Ma
@@ -1082,7 +1083,7 @@ UnlimitedTime:
     \ |tạm thời tốn| {Mana}, sở hữu thuộc tính |Trục Xuất|, |Hư Vô|.\nVô hiệu hóa\
     \ |Giới Hạn Thời Gian| của lá đó."
 CirnoAttackU:
-  Name: Bắn Đạn Băng
+  Name: Bắn Cột Băng
   Description: Gây {Damage} sát thương.
   FlavorText: Mãi đến khi kết thúc, Cirno mới nhớ ra rằng cô ấy đang chơi ném bóng
     tuyết với bạn bè.
@@ -1136,21 +1137,16 @@ MaidFriend:
     lên tay.'
 IceSaber:
   Name: Kết Băng Thành Kiếm
-  Description: "Gây {Damage} sát thương {Value1} lần.\nYểm |Lạnh Giá|.\nBỏ một số\
-    \ lượng tùy ý bài lam, với mỗi lá bỏ đi bằng cách này, gây sát thương thêm 1 lần."
+  Description: "Gây {Damage} sát thương {Value1} lần, yểm |Lạnh Giá|.\nBỏ một số lượng\
+    \ tùy ý bài lam, với mỗi lá bỏ đi bằng cách này, gây sát thương thêm 1 lần."
   FlavorText: Xưa từng có một kiếm sĩ nổi tiếng mang tên Frostmourne.
 LeidiFriend:
   ExtraDescription2: '{FriendU}Gây {Damage} sát thương đồng thời yểm |Lạnh Giá| lên
-    mỗi kẻ địch.'
+    từng kẻ địch.'
   Name: Letty, Hiện Thân Mùa Đông
   Description: '{FriendP}Yểm |Lạnh Giá| lên một kẻ địch ngẫu nhiên.'
   FlavorText: Ngày đông đang tới. Ngày đông đã tới. Tái chiến ngày đông. Trở lại ngày
     đông.
-IceGun:
-  Description: "Gây {Damage} sát thương ngẫu nhiên {Value1} lần lên kẻ địch.\nKẻ địch\
-    \ đã |Lạnh Giá| phải nhận sát thương gấp {Value2} lần."
-  FlavorText: Đây mới là "thương" kỹ thực sự.
-  Name: Súng Máy Đạn Băng
 Tether:
   Name: Kết Nối
   Description: "Nhận {Block} |Khiên|.\nMỗi lá |Đồng Đội| trên tay nhận {Value1} |Trợ\
@@ -1172,19 +1168,18 @@ CoolBreeze:
     nghĩ như vậy.
 CirnoInForest:
   Name: Tuyệt Đỉnh Ngụy Trang
-  Description: "Nhận {Block} |Khiên|.\n|Thâm Hụt| {Value1}."
-  UpgradedDescription: Nhận {Block} |Khiên|.
+  Description: "Nhận {Block} |Khiên|.\nNhận {Value1} |Né Tránh|."
   FlavorText: Tiên nữ của rừng.
 SummerIce:
-  Description: "Gây {Damage} sát thương ngẫu nhiên {Value1} lần lên kẻ địch.\nNhận\
-    \ {Mana} vào đầu lượt sau."
-  FlavorText: Hãy thử ăn thật nhiều đá bào để bị buốt óc!
+  Description: "Nhận {Mana} vào đầu lượt sau."
+  FlavorText: Đơn hàng của bạn sẽ tới sau 1 lượt.
   Name: Đá Bào Ngày Hè
 FruitShake:
   Name: Đá Xay Hoa Quả
   FlavorText: Hương vị trái cây nhiệt đới thật mát lạnh và thơm ngon!
-  Description: "Gây {Damage} sát thương cho mỗi kẻ địch.\nNếu có một |Đồng Đội| được\
-    \ triệu hồi trong lượt này, {SelfName} chỉ tốn {Mana} để chơi."
+  Description: "Gây {Damage} sát thương lên từng kẻ địch và yểm |Lạnh Giá| nếu đánh\
+    \ trúng.\nNếu có một |Đồng Đội| được triệu hồi trong lượt này, {SelfName} chỉ\
+    \ tốn {Mana} để chơi."
 CirnoConsider:
   Description: '|Chọn|: Nhận {Block} |Khiên| hoặc bốc {Value1} lá.'
   Name: Suy Tính Cẩn Thận
@@ -1193,8 +1188,7 @@ CirnoConsider:
 ColdBreath:
   Name: Khí Tức Kim Cương
   FlavorText: Một đòn mạnh mẽ từ một trò chơi đối kháng nào đó.
-  Description: "Gây {Damage} sát thương lên một kẻ địch ngẫu nhiên.\nƯu tiên những\
-    \ kẻ địch đã |Lạnh Giá| và nếu có, nhận {Mana}.\nBốc {Value1} lá."
+  Description: "Gây {Damage} sát thương.\nNếu mục tiêu đã |Lạnh Giá|, nhận {Mana}."
 CirnoFire:
   Name: Băng Dễ Cháy
   Description: "Nhận {Value1} |Hỏa Lực|.\nVới mỗi kẻ địch bị |Lạnh Giá|, tăng lượng\
@@ -1205,45 +1199,45 @@ IceBarrier:
 FrozenThrone:
   Name: Vương Tọa Băng Giá
   FlavorText: Now, we are one!
-  Description: Vào đầu lượt của {PlayerName}, thêm 1 lá |Tinh Thể Băng+| lên tay.
-  UpgradedDescription: "Vào đầu lượt của {PlayerName}, thêm 1 lá |Tinh Thể Băng+|\
-    \ lên tay.\nLập tức thêm 1 lá |Tinh Thể Băng+| lên tay."
+  Description: "Thêm một lá |Đạn Băng| lên tay.\nVào đầu lượt của {PlayerName}, nếu\
+    \ trên tay không có lá |Đạn Băng| nào, thêm một lá |Đạn Băng| lên tay."
 FairyWrath:
   Name: Thiên Nhiên Nổi Giận
   Description: "Gây {Damage} sát thương cho mỗi kẻ địch.\nNếu có một lá |Daiyousei,\
     \ Trợ Lý Điều Tra| đã triệu hồi trên tay, thêm {Value1} lá |Hoa Giữa Hạ| lên tay."
-  UpgradedDescription: "Gây {Damage} sát thương cho mỗi kẻ địch.\nNếu có một lá |Daiyousei,\
-    \ Trợ Lý Điều Tra| đã triệu hồi trên tay, thêm {Value1} lá |Hoa Giữa Hạ+| lên\
-    \ tay."
 CirnoBlockU:
   Name: Khiên Tinh Thể Băng
   Description: Nhận {Block} |Khiên|.
   FlavorText: Thịt bò Anh đã đông lạnh nhiều năm cũng là vũ khí tự vệ.
 IceLaser:
   Name: Tia Đóng Băng
-  Description: "Gây {Damage} sát thương.\nYểm |Lạnh Giá|."
-  UpgradedDescription: "Gây {Damage} sát thương, yểm |Lạnh Giá|.\nKích hoạt 1 lần\
-    \ nữa lên một kẻ địch ngẫu nhiên."
+  Description: "Gây {Damage} sát thương, yểm |Lạnh Giá| nếu đánh trúng.\nTiết lộ lá\
+    \ bài ở Dưới Cùng Chồng Bài Bốc, nếu nó là một lá bài Lam, kích hoạt hiệu ứng\
+    \ trên thêm lần nữa lên một kẻ địch ngẫu nhiên khác."
   FlavorText: Cirno đã được trao giải Nobel năm 1997 vì những đóng góp đặc biệt của
     mình cho vật lý học.
-Ice:
-  Description: Yểm |Lạnh Giá|.
-  Name: Tinh Thể Băng
 FreezeBullet:
   Name: Đóng Băng Màn Đạn
-  Description: "Nhận {Block} |Khiên|.\nNhận {Value1} |Giáp Băng|."
+  Description: "Nhận {Block} |Khiên|.\nCho đến hết lượt tiếp theo của kẻ địch, yểm\
+    \ |Lạnh Giá| lên kẻ địch đầu tiên tấn công {PlayerName}."
+  UpgradedDescription: "Nhận {Block} |Khiên|.\nCho đến hết lượt tiếp theo của kẻ địch,\
+    \ yểm |Lạnh Giá| lên 2 kẻ địch đầu tiên tấn công {PlayerName}."
+  FlavorText: Cirno là đấng cứu tinh!
 Blizzard:
   Name: Bão Tuyết
-  Description: "Gây {Damage} sát thương đồng thời yểm |Lạnh Giá| lên mỗi kẻ địch.\n\
-    Nếu có một lá |Letty, Hiện Thân Mùa Đông| đã triệu hồi trên tay, tái kích hoạt\
-    \ hiệu ứng trên vào đầu lượt sau."
+  Description: "Gây {Damage} sát thương đồng thời yểm |Lạnh Giá| lên từng kẻ địch.\n\
+    Tiết lộ lá bài ở Dưới Cùng Chồng Bài Bốc, nếu nó là một lá bài Lam, kích hoạt\
+    \ hiệu ứng trên thêm lần nữa lên một kẻ địch ngẫu nhiên khác vào đầu lượt sau\
+    \ của {PlayerName}."
 Opt:
   Name: Dẫm Trên Băng Mỏng
   Description: "Tiết lộ lá bài ở Trên Cùng Chồng Bài Bốc, có thể chuyển nó xuống Dưới\
     \ Cùng Chồng Bài Bốc.\nBốc 1 lá.\nNhận {Mana}."
+  FlavorText: Nếu như Cirno có được Cành Ngọc của Bồng Lai…
 OptBottom:
   Name: Chìm Xuống
   Description: Chuyển lá {TargetName} xuống Dưới Cùng Chồng Bài Bốc.
+  FlavorText: Không có gì phải ngạc nhiên.
 IceLance:
   Name: Băng Thương Thuật
   Description: "Gây {Damage} sát thương.\nNếu mục tiêu đã |Lạnh Giá|, thay vào đó\
@@ -1251,28 +1245,22 @@ IceLance:
   FlavorText: Người ta kể rằng Cirno luôn nhảy lên khi thi triển bài phép này.
 ColdSnap:
   Name: Làm Mát Nhanh Chóng
-  Description: "Nhận {Block} |Khiên|.\nBốc {Value1} lá.\nChuyển một lá bài trên tay\
-    \ xuống Dưới Cùng Chồng Bài Bốc."
-CirnoFestival:
-  Name: Trà Trộn Vào Bữa Tiệc
-  Description: "Nhận {Value1} |Né Tránh|.\n{Value2} lá ngẫu nhiên trên tay |tạm thời\
-    \ tốn| ít đi 1 mana ngẫu nhiên."
-  FlavorText: Một người kỳ lạ bằng cách nào đó đã lẻn vào bữa tiệc ăn mừng chiến thắng
-    của chiến dịch đặc biệt chống lại người Mặt Trăng.
+  Description: "Thêm {Value1} lá bài Lam gần phía Trên Cùng Chồng Bài Bốc nhất.\n\
+    Nhận {Value2} |Hộ Giáp| cho mỗi lá được thêm lên tay bằng cách này."
+  ExtraDescription1: "Thêm {Value1} lá bài Lam gần phía Trên Cùng Chồng Bài Bốc nhất.\n\
+    Nhận {Value2} |Hộ Giáp| cho mỗi lá được thêm lên tay bằng cách này.\n(Hiện còn\
+    \ {BlueCount} lá bài Lam ở trong Chồng Bài Bốc)"
 BlueRose:
-  UpgradedDescription: "Gây {Damage} sát thương.\nNếu mục tiêu đã |Lạnh Giá|, nhận\
-    \ {Shield} |Hộ Giáp|."
-  Name: Bông Hồng Băng Giá
-  Description: "Gây {Damage} sát thương.\nNếu mục tiêu đã |Lạnh Giá|, nhận {Block}\
-    \ |Khiên|."
+  Name: Bông Hồng Mát Lạnh
+  Description: "Nhận {Block} |Khiên|.\nGây {Damage} sát thương."
 FrostGarden:
-  Name: Vườn Hoa Sương Giá
+  Name: Ra Mắt Hoành Tráng
   FlavorText: Điều hòa miễn phí.
   Description: "Yểm |Lạnh Giá| lên từng kẻ địch.\nNếu trên tay có một |Đồng Đội| đã\
-    \ được triệu hồi, {SelfName} tốn {Mana} để chơi."
-  UpgradedDescription: "Yểm |Lạnh Giá| lên từng kẻ địch.\nVào đầu lượt tiếp theo,\
-    \ tái kích hoạt hiệu ứng trên.\nNếu trên tay có một |Đồng Đội| đã được triệu hồi,\
-    \ {SelfName} tốn {Mana} để chơi."
+    \ được triệu hồi, {SelfName} chỉ tốn {Mana} để chơi."
+  UpgradedDescription: "Yểm |Lạnh Giá| lên từng kẻ địch.\nKích hoạt hiệu ứng trên\
+    \ thêm một lần nữa vào đầu lượt sau của {PlayerName}.\nNếu trên tay có một |Đồng\
+    \ Đội| đã được triệu hồi, {SelfName} chỉ tốn {Mana} để chơi."
 DoubleMana:
   Name: Tiên Nữ Rời Giường
   Description: "Nhân đôi số mana đang sở hữu.\n|Thâm Hụt| {Value1}."
@@ -1282,18 +1270,13 @@ IceBlock:
     \ |Hộ Giáp| và |Né Tránh|.\n|Bảo Lưu| tất cả các lá trên tay một lượt và kết thúc\
     \ lượt của {PlayerName}."
 HualiIce:
-  UpgradedDescription: "Gây {Damage} sát thương cho mỗi kẻ địch.\nYểm |Lạnh Giá| lên\
-    \ mỗi kẻ địch {Value2} lần.\nNếu đã chơi {Value1} lá trong lượt này, chỉ tốn {Mana}\
-    \ để chơi.\n(Còn lại {Countdown} lá)"
-  NonbattleDescription: "Gây {Damage} sát thương đồng thời yểm |Lạnh Giá| lên mỗi\
-    \ kẻ địch.\nNếu đã chơi {Value1} lá trong lượt này, chỉ tốn {Mana} để chơi.\n"
-  Description: "Gây {Damage} sát thương đồng thời yểm |Lạnh Giá| lên mỗi kẻ địch.\n\
+  NonbattleDescription: "Gây {Damage} sát thương đồng thời yểm |Lạnh Giá| lên từng\
+    \ kẻ địch.\nNếu đã chơi {Value1} lá trong lượt này, {SelfName} chỉ tốn {Mana}\
+    \ để chơi."
+  Description: "Gây {Damage} sát thương đồng thời yểm |Lạnh Giá| lên từng kẻ địch.\n\
     Nếu đã chơi {Value1} lá trong lượt này, chỉ tốn {Mana} để chơi.\n(Còn lại {Countdown}\
-    \ lá)\n"
+    \ lá)"
   Name: Băng Ngày Hè Hoa Lệ
-  UpgradedNonbattleDescription: "Gây {Damage} sát thương cho mỗi kẻ địch.\nYểm |Lạnh\
-    \ Giá| lên mỗi kẻ địch {Value2} lần.\nNếu đã chơi {Value1} lá trong lượt này,\
-    \ chỉ tốn {Mana} để chơi."
 SummerParty:
   Name: Bữa Tiệc Mát Mẻ
   Description: "Nhận {Value1} |Giáp Băng|.\nMỗi lá |Đồng Đội| trên tay nhận {Value2}\
@@ -1301,12 +1284,11 @@ SummerParty:
 ColdChain:
   Name: Chuỗi Cung Ứng Lạnh
   Description: "Chọn tối đa {Value1} lá từ Chồng Bài Bốc và chuyển {Value1:plural\
-    \ one='nó' other='chúng'} lên tay.\n{Value1:plural one='Nó' other='Chúng'} nhận\
-    \ được thuộc tính |Bảo Lưu|."
+    \ one='nó' other='chúng'} lên tay."
 DeepFreeze:
   Name: Băng Nhọn Nhảy Múa
-  Description: "Gây {Damage} sát thương cho mỗi kẻ địch.\nYểm |Lạnh Giá| lên mỗi kẻ\
-    \ địch. Nếu một kẻ địch đã |Lạnh Giá|, thay vào đó yểm |Kết Đông Sâu| lên chúng."
+  Description: "Mỗi khi một lá bài Lam được chơi, {PlayerName} nhận {Value1} |Hỏa\
+    \ Lực Tạm Thời|."
 LilyFriend:
   ExtraDescription1: '{FriendA}Nhận {ActiveMana}.'
   ExtraDescription2: '{FriendU}Hồi {Heal} HP.'
@@ -1323,15 +1305,11 @@ CallFriends:
 FreezeToIce:
   Name: Đóng Băng Tiêu Bản
   Description: '|Trục Xuất| tối đa {Value1} lá trên tay, thêm vào một số lượng tương
-    đương lá |Tinh Thể Băng+| lên tay.'
-  FlavorText: Bị cấm sử dụng tại Thủ Thỉ Thần Xã.
-DiamondBlizzard:
-  ExtraDescription1: "Gây {Damage} sát thương cho mỗi kẻ địch.\nYểm |Lạnh Giá| lên\
-    \ mỗi kẻ địch."
-  ExtraDescription2: "Gây {Damage} sát thương cho mỗi kẻ địch.\nNhận {Block} |Khiên|."
-  Name: Cột Trụ Kim Cương
-  Description: "Gây {Damage} sát thương cho mỗi kẻ địch.\n|Chọn|:Yểm |Lạnh Giá| lên\
-    \ mỗi kẻ địch hoặc nhận {Block} |Khiên|."
+    đương lá |Cánh Băng| vào trong Chồng Bài Bốc.'
+  FlavorText: Mọi người đều là đôi cánh của tôi (vật chất)!
+  UpgradedDescription: '|Trục Xuất| tối đa {Value1} lá bao gồm từ trên tay, trong
+    Chồng Bài Bốc và Chồng Bài Bỏ, thêm vào một số lượng tương đương lá |Cánh Băng|
+    vào trong Chồng Bài Bốc.'
 LunaFriend:
   ExtraDescription2: '{FriendU}Nhận {Value2} |Không Tì Vết|.'
   Description: '{FriendP}Nhận {Block} |Khiên|.'
@@ -1361,33 +1339,10 @@ ClownpieceFriend:
     Bỏ.'
   Name: Clownpiece, Tiên Nữ Điên Loạn
   UpgradedExtraDescription1: '{FriendA}Bốc {Value1} lá.'
-Naodiantu:
-  Name: Điện Não Đồ
-  ExtraDescription1: Gây {Damage} sát thương lên kẻ địch có nhiều HP nhất.
-  ExtraDescription2: Nhận {Block} |Khiên|, tăng sát thương đòn tấn công tiếp theo
-    của {SelfName} thêm {Value1}.
-  Description: '|Chọn|: Gây {Damage} sát thương lên kẻ địch có nhiều HP nhất hoặc
-    nhận {Block} |Khiên|, tăng sát thương đòn tấn công tiếp theo của {SelfName} thêm
-    {Value1}.'
-GududeXin:
-  Description: Nhận {Value1} |Ái Tâm|.
-  Name: Trái Tim Cô Độc
-  UpgradedDescription: "Nhận {Value1} |Ái Tâm|.\n|Ra Mắt|: Nhận thêm {Value1} |Ái\
-    \ Tâm|."
-HeartDance:
-  Description: "Gây {Damage} sát thương.\nTiến vào |Bình Thản|."
-  Name: Vũ Điệu Trái Tim
-HuiguiLizhi:
-  Name: Lấy Lại Lý Trí
-  Description: Sau khi kết thúc lượt, tiến vào |Bình Thản|.
 YaoguaiNaodianbo:
   Name: Sóng Điện Não Yêu Quái
-  Description: "Gây {Damage} sát thương và nhận {Value1} |Ái Tâm|.\n|Trực Giác|: Nhận\
+  Description: "Gây {Damage} sát thương và tiến vào |Nhiệt Tình|.\n|Trực Giác|: Nhận\
     \ {Mana}."
-BuruDiankuang:
-  Name: Rơi Vào Mê Cuồng
-  Description: Nhận {Mana}, tiến vào |Say Mê|.
-  UpgradedDescription: "Nhận {Mana}, tiến vào |Say Mê|.\nBốc {Value1} lá Tấn Công."
 ZhuozhuangChengzhang:
   Description: Khi {PlayerName} kết thúc lượt, thêm {Value1} lá |Sức Sống| lên tay.
   UpgradedDescription: "Nhận {Value2} |Né Tránh|.\nKhi {PlayerName} kết thúc lượt,\
@@ -1404,17 +1359,9 @@ LianaiChongdong:
 BenwoTouying:
   FlavorText: Chúng ta đều mơ về việc trở thành một con người khác.
   Name: Yêu Đương Mù Quáng
-  Description: "Mỗi khi tiến vào |Say Mê|, thêm 1 lá |Tấn Công| |p:hoàn toàn ngẫu\
+  Description: "Mỗi khi tiến vào |Nhiệt Tình|, thêm 1 lá |Tấn Công| |p:hoàn toàn ngẫu\
     \ nhiên| lên tay, nó |tạm thời tốn| {Mana} và sở hữu thuộc tính |Trục Xuất|.\n\
-    Tiến vào |Say Mê|."
-KoishiMoveDefense:
-  Name: Ngó Bên Kia
-  ExtraDescription1: "Nhận {Block} |Khiên|, tiến vào |Bình Thản|.\n(Nhận mana khi\
-    \ rời khỏi tâm trạng.)"
-  ExtraDescription2: "Nhận {Block} |Khiên|, tiến vào |Đốn Ngộ|.\n(Giữ lại bài và mana\
-    \ khi lượt kết thúc.)"
-  Description: "Nhận {Block} |Khiên|, tiến vào |Say Mê|.\n(Tấn công trở nên |Chuẩn\
-    \ Xác| và có thể tiêu hao |Ái Tâm| để nhân đôi sát thương.)"
+    Tiến vào |Nhiệt Tình|."
 Danxiangsi:
   Name: Tương Tư Một Mình
   Description: "Nhận {Value1} |Hỏa Lực|.\n|Mỗi khi Bảo Lưu|: Tăng |Hỏa Lực| nhận được\
@@ -1425,16 +1372,15 @@ FairyTree:
 ZeroK:
   Name: Độ Không Tuyệt Đối
   Description: "Gia tăng sát thương gây ra khi yểm đè |Lạnh Giá| lên {Value1} lần.\n\
-    Yểm |Lạnh Giá| lên mỗi kẻ địch."
+    Yểm |Lạnh Giá| lên từng kẻ địch."
 IceMatrix:
   Name: Ma Trận Đóng Băng
   Description: "Mỗi khi {PlayerName} yểm |Lạnh Giá| lên một kẻ địch, tạo {Value1}\
-    \ |Giáp Băng|.\nYểm lạnh giá lên mỗi kẻ địch."
+    \ |Giáp Băng|.\nNhận {Value2} |Giáp Băng|."
 WhiteWorld:
   Name: Thế Gian Một Màu Trắng Xóa
-  Description: Vào đầu lượt của {PlayerName}, yểm |Lạnh Giá| lên mỗi kẻ địch.
-  UpgradedDescription: "Vào đầu lượt của {PlayerName}, yểm |Lạnh Giá| lên mỗi kẻ địch.\n\
-    Yểm |Lạnh Giá| lên mỗi kẻ địch."
+  Description: "Vào đầu lượt của {PlayerName}, yểm |Lạnh Giá| lên từng kẻ địch.\n\
+    Yểm |Lạnh Giá| lên từng kẻ địch."
 KoishiBlockB:
   Description: Nhận {Block} |Khiên|.
   Name: Tự Cô Lập
@@ -1442,9 +1388,9 @@ KoishiAttackG:
   Description: Gây {Damage} sát thương.
   Name: Chuỗi Xoắn Kép
 InstantFreeze:
-  ExtraDescription1: "Yểm |Lạnh Giá| lên mỗi kẻ địch.\n{PlayerName} kết thúc lượt\
+  ExtraDescription1: "Yểm |Lạnh Giá| lên từng kẻ địch.\n{PlayerName} kết thúc lượt\
     \ và nhận một lượt phụ.\n|d:Giới Hạn Thời Gian {Mana}.|"
-  Description: "Yểm |Lạnh Giá| lên mỗi kẻ địch.\n{PlayerName} kết thúc lượt và nhận\
+  Description: "Yểm |Lạnh Giá| lên từng kẻ địch.\n{PlayerName} kết thúc lượt và nhận\
     \ một lượt phụ.\n|Giới Hạn Thời Gian| {Mana}."
   Name: Hạ Nhiệt Cấp Tốc
 GatherFairy:
@@ -1457,13 +1403,6 @@ GatherFairy:
 BrainOverclock:
   Name: Ép Xung Đại Não
   Description: "Nhận {Mana}.\nBốc {Value2} lá.\n|Thâm Hụt| 2."
-XinliZhenliao:
-  Name: Chẩn Đoán Tâm Lý
-  Description: "Chọn một |Đơn Thuốc| để thêm lên tay:\n- Đơn thuốc tiến vào |Say Mê|.\n\
-    - Đơn thuốc tiến vào |Bình Thản|.\n- Đơn thuốc tiến vào |Đốn Ngộ|."
-XinliBenwo:
-  Name: Đơn Thuốc -Say Mê-
-  Description: Tiến vào |Say Mê|.
 TaoqiQiangwei:
   Name: Hoa Hồng Tinh Nghịch
   Description: "Nhận {Block} |Khiên|, bốc {Value1} lá.\n|Khi một lá bên cạnh được\
@@ -1473,15 +1412,9 @@ LoveSeed:
   Description: "Hồi {Value1} HP và nhận {TotalMana}.\n|Khi lá bên cạnh được chơi|:\
     \ Tăng mana nhận được từ lá này thêm {Mana}."
   FlavorText: Cho tôi cắn một miếng nữa và bạn sẽ thấy hạt giống.
-FangkongSixu:
-  UpgradedDescription: Bỏ một lượng tùy ý lá, với mỗi lá bỏ đi bằng cách này nhận
-    {Value1} |Khiên|.
-  Name: Giải Tỏa Tâm Trí
-  Description: Bỏ một lượng tùy ý lá, với mỗi lá bỏ đi bằng cách này nhận {Value1}
-    |Khiên|.
 QinchunPanni:
-  Description: "|Không trong Say Mê|: Gây {Damage} sát thương lên kẻ địch có ít HP\
-    \ nhất.\n|Trong Say Mê|: Nhận {Block} |Khiên| và bốc {Value1} lá."
+  Description: "|Không trong Nhiệt Tình|: Gây {Damage} sát thương lên kẻ địch có ít\
+    \ HP nhất.\n|Trong Nhiệt Tình|: Nhận {Block} |Khiên| và bốc {Value1} lá."
   ExtraDescription1: "|d:Không trong Say Mê: Gây {Damage} sát thương lên kẻ địch có\
     \ ít HP nhất.|\n|Trong Say Mê|: Nhận {Block} |Khiên| và bốc {Value1} lá."
   ExtraDescription2: "|Không trong Say Mê|: Gây {Damage} sát thương lên kẻ địch có\
@@ -1495,80 +1428,29 @@ MoreFriends:
   DetailText: Tổng chi phí mana của |e:các lá thay thế| ít hơn 5.
 FairyOnIce:
   Name: Tiên Nữ Trên Băng
-  Description: "Bốc {Value1} lá.\nVới mỗi kẻ địch đã |Lạnh Giá|, {PlayerName} nhận\
-    \ {Value2} |Né Tránh|. "
+  Description: "Thêm {Value1} lá |Cánh Băng| vào trong Chồng Bài Bốc.\nNhận {Value2}\
+    \ |Né Tránh|. "
 FairyTeam:
   Name: Tiên Nữ Đại Chiến Tranh
   Description: "Chọn một số lượng lá |Đồng Đội| trên tay tùy ý và |Trục Xuất| chúng,\
     \ nhận mana tương đương với chi phí mana của chúng.\nGây {Damage} sát thương lên\
     \ một kẻ địch ngẫu nhiên.\nVới mỗi lá bị |Trục Xuất| bằng cách này, gây sát thương\
     \ thêm 1 lần."
-RelianJingji:
-  Name: Dây Gai Mê Say
-  Description: "Gây {Damage} sát thương.\n|Khi lá bên cạnh được chơi|: Tăng sát thương\
-    \ lá này thêm {Value1} lần tiếp theo nó được chơi."
-PiankeNingjing:
-  Name: Hoàn Hồn Lại
-  Description: "Nhận {Block} |Khiên|.\nNếu được, rời khỏi |Bình Thản| để bốc {Value1}\
-    \ lá."
-  UpgradedDescription: "Nhận {Block} |Khiên|.\nNếu được, rời khỏi |Tâm Trạng| hiện\
-    \ tại để bốc {Value1} lá."
-Yehuchan:
-  Name: Giả Đốn Ngộ
-  Description: "Nhận {Value1} |Né Tránh| và chịu {Value2} |Bị Nhắm Tới|.\n|Trực Giác|:\
-    \ Tiến vào |Đốn Ngộ|."
-  FlavorText: Chúng ta đều có thể thành đá mà không cần gặp nhiều khó khăn hay mệt
-    mỏi.
 YoubiKongjuzheng:
   Name: Chứng Sợ Không Gian Hẹp
   Description: "Nhận {Block} |Khiên|.\n|Trực Giác|: Nhận {Shield} |Hộ Giáp|."
-XinliChaowo:
-  Name: Đơn Thuốc -Bình Thản-
-  Description: Tiến vào Bình Thản.
-XinliDunwu:
-  Name: Đơn Thuốc -Đốn Ngộ-
-  Description: Tiến vào Đốn Ngộ.
 DNARain:
   Name: Súng Đạn Ghém DNA
   Description: "Gây {Damage} sát thương cho mỗi kẻ địch.\n|Khi tiến vào một Tâm Trạng|:\
     \ Tăng sát thương lá bài này thêm {Value1}."
-MeihaoHuiyi:
-  Description: '|Khi lá bên cạnh được chơi|: Nhận {Block} |Khiên| và |Nâng Cấp| 1
-    lá ngẫu nhiên.'
-  Name: Hồi Ức Đẹp Đẽ
-JianruiSixiang:
-  Description: "Nhận {Value1} |Phản Kích|.\n|Khi tiến vào một Tâm Trạng|: Hoàn trả\
-    \ lá này lên tay từ Chồng Bài Bỏ."
-  Name: Đạn Loang Rorschach
-KoishiMoveAttack:
-  ExtraDescription1: "Gây {Damage} sát thương lên kẻ địch ngẫu nhiên, tiến vào |Bình\
-    \ Thản|.\n(Nhận mana khi rời khỏi tâm trạng.)"
-  ExtraDescription2: "Gây {Damage} sát thương lên kẻ địch ngẫu nhiên, tiến vào |Đốn\
-    \ Ngộ|.\n(Giữ lại bài và mana khi lượt kết thúc.)"
-  Description: "Gây {Damage} sát thương lên kẻ địch ngẫu nhiên, tiến vào |Say Mê|.\n\
-    (Tấn công trở nên |Chuẩn Xác| và có thể tiêu hao |Ái Tâm| để nhân đôi sát thương.)"
-  Name: Ngó Bên Này
-Chaofanyin:
-  Name: Tri Giác Siêu Nhạy
-  Description: Mỗi khi chơi một lá có |Trực Giác| không phải |Bản Sao| mà không kích
-    hoạt hiệu ứng |Trực Giác| của nó, thêm {Value1} |Bản Sao| của nó lên tay, {Value1:plural
-    one='lá' other='những lá'} mới này |tạm thời tốn| {Mana} và sở hữu thuộc tính
-    |Trục Xuất|.
 JiyiShitihua:
   Name: Thực Thể Hóa Ký Ức
   Description: "Chọn một lá Tấn Công trên tay, thêm 1 |Bản Sao| của nó lên tay, lá\
     \ mới này |tạm thời tốn| {Mana} và sở hữu thuộc tính |Trục Xuất|.\nGây {Damage}\
     \ sát thương."
-SelfControl:
-  UpgradedDescription: "Mỗi khi tấn công gây sát thương trong trạng thái |Say Mê|,\
-    \ nhận {Value1} |Hộ Giáp|.\nTiến vào |Say Mê|."
-  Name: Kiểm Soát Bản Thân
-  Description: Mỗi khi tấn công gây sát thương trong trạng thái |Say Mê|, nhận {Value1}
-    |Hộ Giáp|.
 BabyDream:
   Name: Mộng Bào Thai
-  Description: Tất cả các lá |Cơ Bản| |tạm thời tốn| {Mana} và nhận được thuộc tính
-    |Vang Vọng|.
+  Description: "Gây {Damage} sát thương cho từng kẻ địch.\nTiến vào |Bình Thản|."
 CirnoEcho:
   Name: Thiên Nhiên Ban Tặng
   Description: Chọn {Value1} lá từ Chồng Bài Bỏ và hoàn trả chúng lên tay, {Value1:plural
@@ -1584,8 +1466,8 @@ PlayWithWaste:
   Name: Thám Hiểm Bãi Rác
 Xiguadao:
   Name: Dao Bổ Dưa
-  Description: "|Với mỗi {Mana} tiêu hao|: Gây {Damage} sát thương.\nKhi mục tiêu\
-    \ chỉ định bị hạ gục, chọn ngẫu nhiên một mục tiêu mới để tiếp tục tấn công."
+  Description: "Gây {Damage} sát thương ngẫu nhiên {Value1} lần lên kẻ địch.\nNhận\
+    \ {Value2} |Hỏa Lực|."
   FlavorText: ⑨mnislash!
 KoishiBlockG:
   Description: Nhận {Block} |Khiên|.
@@ -1595,15 +1477,15 @@ BestFriend:
   Description: Chọn tối đa {Value1} lá |Đồng Đội|, nâng số |Trợ Sức| của {Value1:plural
     one='nó' other='chúng'} lên mức cao nhất.
 LarvaDefense:
-  Description: "Nhận {Block} |Khiên|.\nYểm {Value1} |Suy Nhược| và |Dễ Tổn Hại| lên\
-    \ mỗi kẻ địch.\nNếu có một lá |Larve, Thần Nữ Đêm Hè| đã triệu hồi trên tay, yểm\
-    \ {Value2} |Nhiễm Độc| lên mỗi kẻ địch."
+  Description: "Nhận {Block} |Khiên|.\nYểm {Value1} |Suy Nhược| lên từng kẻ địch.\n\
+    Nếu có một lá |Larva, Thần Nữ Đêm Hè| đã triệu hồi trên tay, yểm {Value2} |Nhiễm\
+    \ Độc| lên từng kẻ địch."
   Name: Vỗ Cánh Bay Lên
   FlavorText: Cần có can đảm để có thể bay đằng sau Larva.
 MinengZhuru:
   Name: Truyền Vào Bí Năng
   Description: "Khi |Kỹ Năng Bị Động| của một lá |Đồng Đội| được kích hoạt, nó kích\
-    \ hoạt thêm 1 lần nữa.\n(Không áp dụng với những kỹ năng thay đổi lượng Trợ Sức)"
+    \ hoạt thêm 1 lần nữa.\nKhông áp dụng với những kỹ năng thay đổi lượng Trợ Sức"
 ChooseFriend:
   Name: Hẹn Tại Hồ Sương Mù
   FlavorText: Nếu yêu hãy nắm tay.
@@ -1619,8 +1501,6 @@ StarFriend:
   Description: '{FriendP}Tấn công gây {Damage} sát thương cho mỗi kẻ địch.'
   Name: Star, Ánh Sao Trút Xuống
 FreezeRiver:
-  UpgradedDescription: Chuyển lá bài nằm ở Dưới Cùng Chồng Bài Bốc lên tay. Nó |thay
-    đổi phí mana| thành {Mana}.
   Name: Băng Nổi
   Description: Chuyển lá bài nằm ở Dưới Cùng Chồng Bài Bốc lên tay. Nó |tạm thời tốn|
     {Mana}.
@@ -1643,11 +1523,6 @@ LarvaFriend:
   ExtraDescription2: '{FriendU}Yểm {Value2} |Nhiễm Độc| lên từng kẻ địch, kích hoạt
     hiệu ứng mất HP của |Nhiễm Độc|.'
   FlavorText: Nhớ rửa tay sau khi bắt tay với cô ấy.
-KoishiMove:
-  Name: Hành Vi Vô Thức
-  Description: "Lựa chọn:\n- Gây {Damage} sát thương lên kẻ địch ngẫu nhiên, tiến\
-    \ vào |Tâm Trạng| chỉ định ngẫu nhiên.\n- Nhận {Block} |Khiên|, tiến vào |Tâm\
-    \ Trạng| chỉ định ngẫu nhiên khác."
 FlowerGone:
   Name: Mộng Xưa Úa Tàn
   Description: "Nhận {Block} |Khiên|.\n|Trong Bình Thản|: Nhận {Value1} |Linh Lực|\
@@ -1694,7 +1569,7 @@ YuetuYuyi:
 NitoriUnderWater:
   FlavorText: Ở trong nước sát thương của màn đạn giảm xuống đáng kể.
   Name: Thảm Nhung Sắc Nước
-  Description: Nhận {Value1} |Ngụy Trang Quang Học|.
+  Description: "Nhận {Block} |Khiên|.\nBốc {Value1} lá."
 HatateDiscard:
   Description: "Bỏ {Value1} lá.\nNhận {Mana}."
   Name: Bịa Đặt Tin Tức
@@ -1706,7 +1581,7 @@ Shadow:
 YuyukoDebuff:
   Name: Giấc Mộng Không Già
   Description: Yểm {Value1} |Suy Nhược| và |Dễ Tổn Hại|.
-  FlavorText: Mọi người ở Thế Giới Bên Ngoài có lẽ sợ “Giấc Mộng Không Gầy” hơn.
+  FlavorText: Mọi người ở Thế Giới Bên Ngoài có lẽ sợ "Giấc Mộng Không Gầy" hơn.
 SatoriAttack:
   Name: Tâm Hoa Nở Rộ
   FlavorText: Tương tự như cử chỉ "bắn tim" phổ biến ở Thế Giới Bên Ngoài.
@@ -1714,26 +1589,27 @@ SatoriAttack:
     \ có ý định tấn công, nhận {Block} |Khiên|."
 MystiaSing:
   Name: Bài Ca Dạ Tước
-  Description: "Yểm {Value1} |Tạm Giảm Hỏa Lực| lên mỗi kẻ địch.\nNhận {Value1} <sprite=\"\
+  Description: "Yểm {Value1} |Tạm Giảm Hỏa Lực| lên từng kẻ địch.\nNhận {Value1} <sprite=\"\
     Point\" name=\"Power\">.\nThêm {Value2} lá |Ám Ảnh| lên tay."
   FlavorText: Tiếng hót của sẻ đêm liệu có nghe giống tiếng kèn hay bếp ga không?
 MeihongFire:
-  Description: "Khi {PlayerName} kết thúc lượt, gây {Value1} sát thương lên mỗi kẻ\
+  Description: "Khi {PlayerName} kết thúc lượt, gây {Value1} sát thương lên từng kẻ\
     \ địch.\nCũng gây sát thương khi một lá |Vận Rủi| hoặc Trạng Thái được bốc."
   Name: Bùa Lửa Không Phân Biệt
 ChaoyueZiwo:
   Name: Vượt Qua Bản Ngã
-  Description: Khi {PlayerName} kết thúc lượt, nếu đang trong trạng thái |Bình Thản|,
-    nhận {Value1} |Hỏa Lực| và |Linh Lực|.
-  UpgradedDescription: "Khi {PlayerName} kết thúc lượt, nếu đang trong trạng thái\
-    \ |Bình Thản|, nhận {Value1} |Hỏa Lực| và |Linh Lực|.\nTiến vào |Bình Thản|."
+  Description: Vào đầu lượt của {PlayerName}, nếu đang trong một |Tâm Trạng|, nhận
+    {Value1} |Hỏa Lực| và |Linh Lực|.
 Beiyanwu:
   Name: Triết Lý Của Kẻ Bị Ghét Bỏ
-  Description: '|Trục Xuất| các lá nằm bên cạnh, với mỗi lá |Trục Xuất| theo cách
+  Description: '|Trục Xuất| các lá nằm bên cạnh, với mỗi lá |Trục Xuất| bằng cách
     này, nhận {Mana} và bốc {Value1} lá.'
 QiangweiDiyu:
   Name: Địa Ngục Hoa Hồng
-  Description: Nhận {Value1} |Ái Tâm|.
+  Description: "Nhận {Value1} |Địa Ngục Hoa Hồng|.\nMỗi khi chơi một lá |Cơ Bản|,\
+    \ nhận {Value2} |Địa Ngục Hoa Hồng|, bốc 1 lá.\n(Địa Ngục Hoa Hồng: gây sát thương\
+    \ bằng số cộng dồn hiện có lên một kẻ địch ngẫu nhiên mỗi khi một lá Cơ Bản vào\
+    \ tay.)"
 BailianJingang:
   Description: "Nhận {Block} |Khiên|.\nNhận {Value1} |Phản Kích|."
   Name: Kim Cang Thể
@@ -1761,7 +1637,7 @@ RumiaBlock:
   Name: Bóng Tối
   FlavorText: Nếu bạn không thấy nó, thì nó gây 0 sát thương.
 ShannvAttack:
-  UpgradedDescription: "Gây {Damage} sát thương.\nYểm {Value1} |Nhiễm Độc| lên mỗi\
+  UpgradedDescription: "Gây {Damage} sát thương.\nYểm {Value1} |Nhiễm Độc| lên từng\
     \ kẻ địch."
   Description: "Gây {Damage} sát thương.\nYểm {Value1} |Nhiễm Độc|."
   FlavorText: Trong không gian nhỏ, bất kỳ loại khí nào xuất ra từ vùng phía sau đều
@@ -1773,7 +1649,7 @@ SatoriMemory:
   Description: "Chọn 1 từ {Value1} lá ngẫu nhiên nằm trong Chồng Bài Bỏ để hoàn trả\
     \ lên tay.\n|Trực Giác|: Lá được hoàn trả |tạm thời tốn| {Mana}."
 ShannvAbility:
-  Description: Khi {PlayerName} kết thúc lượt, yểm {Value1} |Nhiễm Độc| lên mỗi kẻ
+  Description: Khi {PlayerName} kết thúc lượt, yểm {Value1} |Nhiễm Độc| lên từng kẻ
     địch.
   FlavorText: Bác sĩ căn dặn, uống nhiều nước ấm.
   Name: Bệnh Sốt Không Rõ Từ Đâu
@@ -1822,10 +1698,10 @@ YunyouShengdi:
   Name: Vân Du Thánh Địa
 XiaoemoBook:
   Name: Biên Ký Của Ác Quỷ
-  Description: "|Trục Xuất| 1 lá trên tay.\nBốc {Value1} lá.\n|Ra Mắt|: Thêm 1 lá\
-    \ |Siêu Nhiên| lên tay."
-  ExtraDescription1: "|Trục Xuất| 1 lá trên tay.\nBốc {Value1} lá.\n|d:Ra Mắt: Thêm\
-    \ 1 lá Siêu Nhiên lên tay.|"
+  Description: "|Trục Xuất| 1 lá bài trên tay.\nBốc {Value1} lá.\n|Ra Mắt|: Thêm 1\
+    \ lá |Siêu Nhiên| lên tay."
+  ExtraDescription1: "|Trục Xuất| 1 lá bài trên tay.\nBốc {Value1} lá.\n|d:Ra Mắt:\
+    \ Thêm 1 lá Siêu Nhiên lên tay.|"
   FlavorText: Trong sách có các bài giảng như là "Thả kẹo Mentos vào trong soda".
 GuijiZaoxingHu:
   Name: Thuật Tạo Hình Cung
@@ -1839,7 +1715,7 @@ AliceAttackW:
   Description: Gây {Damage} sát thương.
   Name: Văn Nhạc Tương Lai
 LoveFire:
-  ExtraDescription1: "Gây {Damage} sát thương.\nNhận {SavedMana}.\n|Với mỗi {mana}\
+  ExtraDescription1: "Gây {Damage} sát thương.\nNhận {SavedMana}.\n|Với mỗi {Mana}\
     \ tiêu hao|: Tăng sát thương lá này thêm {Value1}.\nGhi lại lượng mana đã tiêu\
     \ hao khi được chơi, số mana đó sẽ được hoàn trả khi lá này được chơi lần tiếp\
     \ theo."
@@ -1858,7 +1734,7 @@ PrismriverWhite:
   Description: "Nhận {Mana}.\nBốc {Value1} lá.\nThêm {Light} lá |Ánh Nắng Khúc Xạ|\
     \ vào Chồng Bài Bỏ."
 KokoroAttack:
-  Description: "Gây {Damage} sát thương cho mỗi kẻ địch.\nBỏ 1 lá ngẫu nhiên."
+  Description: "Gây {Damage} sát thương cho mỗi kẻ địch.\nBốc {Value1} lá."
   FlavorText: Cô ấy thực sự bối rối với câu hỏi bữa tiếp theo nên ăn gì.
   Name: Người Kỷ Lo Đất Sụp
 YonglinCard:
@@ -1875,7 +1751,7 @@ PlayWithWater:
   Name: Nghịch Nước
   Description: "Bốc {Value1} lá.\nBỏ 1 lá."
 YinglangHowl:
-  Description: Yểm {Value1} |Tạm Giảm Hỏa Lực| và {Value2} |Dễ Tổn Hại| lên mỗi kẻ
+  Description: Yểm {Value1} |Tạm Giảm Hỏa Lực| và {Value2} |Dễ Tổn Hại| lên từng kẻ
     địch.
   FlavorText: Lần này thì không có lông sói nữa.
   Name: Gầm Vang Dưới Trăng Tròn
@@ -1926,16 +1802,16 @@ LeiguAttack:
   Name: Trầm Âm Taiko
   FlavorText: Hi vọng hàng xóm của bạn không thích trò này.
   Description: "Gây {Damage} sát thương cho mỗi kẻ địch.\nKẻ địch có |Khiên| hoặc\
-    \ |Hộ Giáp| chịu thêm 1 lần tấn công."
+    \ |Hộ Giáp| nhận thêm 1 lần tấn công."
 MeilingBlock:
   Name: Hồng Thốn Kình
   Description: "Nhận {Block} |Khiên| và {Shield} |Hộ Giáp|.\n{SelfName} nhận ảnh hưởng\
     \ từ |Hỏa Lực|."
   FlavorText: Khi muốn đánh ai đó, phải chuẩn bị tinh thần để chịu đánh.
 WuyishiDNA:
-  Name: Di Truyền Của Vô Thức
-  Description: "Tiến vào |Đốn Ngộ|, {PlayerName} kết thúc lượt và nhận một lượt phụ.\n\
-    Khi lượt của {PlayerName} kết thúc, nếu đang không trong trạng tái |Đốn Ngộ|,\
+  Name: Linh Hồn Xuất Khiếu
+  Description: "Tiến vào |Mê Tẩu|, {PlayerName} kết thúc lượt và nhận một lượt phụ.\n\
+    Khi lượt của {PlayerName} kết thúc, nếu đang không trong trạng thái |Mê Tẩu|,\
     \ thua trận đấu."
 ShenziUpgradeAll:
   Description: '|Nâng Cấp| tất cả các lá bài hiện có cho đến hết trận đấu.'
@@ -1956,10 +1832,6 @@ SuikaBigball:
   NonbattleDescription: "Gây {Damage} sát thương, sau đó gây nửa lượng sát thương\
     \ trên lên các kẻ địch còn lại.\nGiảm {Value1} |Hỏa Lực|."
   FlavorText: Sức mạnh của quỷ vẫn là quá khó để các chủng tộc khác có thể đối phó.
-MrBulb:
-  Name: Ngài Bóng Đèn Phát Sáng
-  Description: "Gây {Damage} sát thương lên kẻ địch ngẫu nhiên, nhận {Mana}.\nTrong\
-    \ lượt này nếu tiến vào ba |Tâm Trạng| khác nhau, lá này chỉ tốn {Mana} để chơi."
 GuijiZaoxingFang:
   Name: Thuật Tạo Hình Vuông
   Description: "Gây {Damage} sát thương {Value1} lần.\nSau khi chơi, lá này chuyển\
@@ -2001,7 +1873,7 @@ SummerFlower:
   Name: Hoa Giữa Hạ
   Description: "Gây {Damage} sát thương.\nCho đến hết trận đấu, các lá {SelfName}\
     \ gây thêm {Value1} sát thương."
-  FlavorText: Viên đá này cũng có thể khiến đầu bạn nở hoa.
+  FlavorText: Ngập giữa muôn hoa trong nháy mắt.
 DizangLove:
   Description: "Sau khi một lá Thường được chơi, {PlayerName} nhận {Value1} |Hỏa Lực\
     \ Tạm Thời|.\n"
@@ -2037,7 +1909,7 @@ YijiuAttack:
     \ Xuất| nó và nhận {Value1} |Không Tì Vết|."
 HekaHellRain:
   Name: Cơn Mưa Địa Ngục
-  Description: Khi kết thúc lượt, gây sát thương lên mỗi kẻ địch dựa trên số lá đã
+  Description: Khi kết thúc lượt, gây sát thương lên từng kẻ địch dựa trên số lá đã
     chơi trong lượt, mỗi lá tăng {Value1} sát thương.
   FlavorText: Bạn có kể kết hợp "Sóng Trào" và "Hỏa Diễm" tạo ra phản ứng gây mưa
     gây 4 sát thương.
@@ -2053,8 +1925,8 @@ ModuoluoFire:
     lúc sẽ gộp sát thương.
 LilyChun:
   DetailText: "|e:Các lá thay thế| được sinh ra bỏ qua mọi giới hạn về nhân vật sở\
-    \ hữu.\nSau khi |Nâng Cấp|, chúng cũng được bỏ qua mọi giới hạn về mana.\nMột\
-    \ lá {SelfName} khác không thể được sinh ra bởi hiệu ứng của lá bài này."
+    \ hữu.\nSau khi |Nâng Cấp|, chúng cũng được bỏ qua giới hạn về màu sắc mana.\n\
+    Một lá {SelfName} khác không thể được sinh ra bởi hiệu ứng của lá bài này."
   Description: "Thêm {Value1} lá ngẫu nhiên có tổng chi phí bằng 1 lên tay, chúng\
     \ sở hữu thuộc tính |Trục Xuất| và |Hư Vô|.\n"
   UpgradedDescription: Thêm {Value1} lá ngẫu nhiên có tổng chi phí bằng 1 lên tay,
@@ -2078,7 +1950,7 @@ ShirenKunchong:
   Description: "Gây {Damage} sát thương cho mỗi kẻ địch.\nMỗi khi một kẻ địch phải\
     \ chịu |hiệu ứng bất lợi|, {PlayerName} nhận {Value1} |Khiên|."
 MedicineGarden:
-  Description: "Mỗi kẻ địch hồi {Value1} HP.\nYểm {Value1} |Nhiễm Độc| lên mỗi kẻ\
+  Description: "Mỗi kẻ địch hồi {Value1} HP.\nYểm {Value1} |Nhiễm Độc| lên từng kẻ\
     \ địch."
   Name: Đồi Hoa Linh Lan
 YachieDefend:
@@ -2108,10 +1980,9 @@ TodayYesterday:
     là vẫn chưa gặp phải Yuuka.
 AyaWindGirl:
   Name: Phong Thần Thiếu Nữ
-  Description: Nhận {Value1} |Phong Thần Thiếu Nữ|, bổ sung lại |Né Tránh| khi kết
-    thúc lượt.
-  DetailText: Sở hữu |Phong Thần Thiếu Nữ| giúp bổ sung lại |Né Tránh| bằng với số
-    cộng dồn của |Phong Thần Thiếu Nữ| khi kết thúc lượt.
+  Description: Nhận {Value1} |Phong Thần Thiếu Nữ|.
+  DetailText: Sở hữu |Phong Thần Thiếu Nữ| sẽ khiến |Né Tránh| không xuống thấp hơn
+    với số cộng dồn của |Phong Thần Thiếu Nữ| khi bắt đầu lượt.
 JinziSuperExtraTurn:
   Description: "Khi {PlayerName} kết thúc một |Lượt Thường|, nhận một lượt phụ.\n\
     |Khiên| và |Né Tránh| được bảo lưu vào đầu lượt phụ đó và chỉ có thể chơi {Value1}\
@@ -2119,7 +1990,7 @@ JinziSuperExtraTurn:
   DetailText: "Lượt phụ nhận được từ {SelfName} diễn ra trước tất cả các lượt phụ\
     \ khác.\nSau khi chơi {SelfName}, bạn có thể di chuột lên biểu tượng trạng thái\
     \ của {PlayerName} để kiểm tra chi tiết về lượt hiện tại."
-  Name: Cặp Đôi Ngoại Cảm Thế Kỷ
+  Name: Cặp Siêu Song Trùng Thế Kỷ
 SanaeRestart:
   Description: "Chọn một số lượng tùy ý lá trên tay, chuyển chúng cùng với Chồng Bài\
     \ Bỏ vào trong Chồng Bài Bốc, xáo trộn ngẫu nhiên Chồng Bài Bốc.\nBốc {Value1}\
@@ -2136,14 +2007,14 @@ PrismriverAll:
     \ name=\"P\">.\nThêm 1 lá |Ánh Nắng Khúc Xạ|, |Ánh Trăng Im Lặng| và |Ánh Sao\
     \ Chói Lóa| vào Chồng Bài Bỏ."
 AnimalSpirit:
-  Name: Cõi Súc Sinh Bạo Loạn To
-  UpgradedDescription: "Mọi lá khác trên tay cùng với {Value1} lá ngẫu nhiên trong\
-    \ Chồng Bài Bốc bị linh hồn động vật chiếm hữu, từng lá nhận ngẫu nhiên một trong\
-    \ các hiệu ứng:\nSói: Nhận thuộc tính |Vang Vọng|.\nRái cá: Nhận thuộc tính |Lấp\
-    \ Đầy|.\nChim ưng: Tạm thời tốn {Mana}."
+  Name: Cõi Súc Sinh Của Địa Ngục
+  UpgradedDescription: "Bốc {Value1} lá.\nMọi lá khác trên tay bị linh hồn động vật\
+    \ chiếm hữu, từng lá nhận ngẫu nhiên một trong các hiệu ứng:\n|r:Sói|: Nhận thuộc\
+    \ tính |Vang Vọng|.\n|g:Rái cá|: Nhận thuộc tính |Lấp Đầy|.\n|p:Chim ưng|: |Tạm\
+    \ thời tốn| {Mana}."
   Description: "Mọi lá khác trên tay bị linh hồn động vật chiếm hữu, từng lá nhận\
-    \ ngẫu nhiên một trong các hiệu ứng:\nSói: Nhận thuộc tính |Vang Vọng|.\nRái cá:\
-    \ Nhận thuộc tính |Lấp Đầy|.\nChim ưng: Tạm thời tốn {Mana}."
+    \ ngẫu nhiên một trong các hiệu ứng:\n|r:Sói|: Nhận thuộc tính |Vang Vọng|.\n\
+    |g:Rái cá|: Nhận thuộc tính |Lấp Đầy|.\n|p:Chim ưng|: |Tạm thời tốn| {Mana}."
 YukariFriend:
   ExtraDescription1: '{FriendA}Chọn 1 lá từ khu |Trục Xuất| và hoàn trả nó lên tay.'
   Description: '{FriendP}Nhận một lượng |Hỏa Lực| bằng với số lá Phòng thủ đã chơi
@@ -2243,7 +2114,8 @@ YouxiangAttack:
     \ nên |Chuẩn Xác|."
 YouxiangMoon:
   Name: Phong Hoa Điểu Nguyệt
-  Description: Vào đầu lượt của {PlayerName}, thêm 1 lá |Hoa Giữa Hạ| lên tay.
+  Description: "Vào đầu lượt của {PlayerName}, nhận {Mana}.\nThêm 1 lá |Hoa Giữa Hạ|\
+    \ lên tay."
 MorphFrog:
   Name: Biến Thành Lưỡng Cư
   Description: Tăng {Value1} HP tối đa.
@@ -2271,7 +2143,7 @@ FengjiAttack:
   Name: Cơn Gió Phân Tách
   Description: "Gây {Damage} sát thương cho mỗi kẻ địch.\n|Với mỗi <sprite=\"ManaSprite\"\
     \ name=\"C\"> tiêu hao|: Gia tăng sát thương gây ra thêm {Value1}."
-  UpgradedDescription: "Gây {Damage} sát thương {Value2} lần lên mỗi kẻ địch.\n|Với\
+  UpgradedDescription: "Gây {Damage} sát thương {Value2} lần lên từng kẻ địch.\n|Với\
     \ mỗi <sprite=\"ManaSprite\" name=\"C\"> tiêu hao|: Gia tăng sát thương gây ra\
     \ thêm {Value1}."
   FlavorText: Tên đầy đủ là "Chiếc quạt ngay lập tức thanh tẩy một khu rừng thành
@@ -2283,7 +2155,7 @@ YijiSkill:
     Kỹ Năng Hiếm cũng có thể xuất hiện."
 YijiEarthSpike:
   Name: Sức Mạnh Của Gion
-  Description: Gây {Damage} sát thương đồng thời yểm {Value1} |Suy Nhược| lên mỗi
+  Description: Gây {Damage} sát thương đồng thời yểm {Value1} |Suy Nhược| lên từng
     kẻ địch
 YijiFirepower:
   Name: Lửa Của Atago
@@ -2316,8 +2188,9 @@ NiuqiDefense:
   Description: "Nhận {Block} |Khiên|.\nVới mỗi lá nằm trong Chồng Bài Bỏ, tăng lượng\
     \ khiên nhận được từ lá này thêm {Value1}."
 KokoroDance:
-  Description: Mỗi khi một kẻ địch phải nhận một hiệu ứng bất lợi, {PlayerName} gây
-    {Value1} sát thương lên kẻ địch đó.
+  Description: "Mỗi khi một kẻ địch phải nhận một hiệu ứng bất lợi, {PlayerName} gây\
+    \ {Value1} sát thương lên kẻ địch đó.\nYểm {Value2} |Tạm Giảm Hỏa Lực| lên từng\
+    \ kẻ địch."
   Name: Điệu Nhảy Của Mặt Nạ Vô Cảm
 MeilingWater:
   FlavorText: '"Mau mở cửa, tôi tới giao nước."'
@@ -2350,7 +2223,7 @@ KisumeAttack:
   Description: "Nhận {Block} |Khiên|.\nGây {Damage} sát thương.\nNếu {SelfName} là\
     \ lá đầu tiên được chơi trong lượt này, yểm {Value1} |Bị Nhắm Tới|."
 ZhenmiaowanAbility:
-  Name: Ma Thuật Của Chiếc Vồ
+  Name: Ma Thuật Của Vồ Nhỏ
   Description: Mọi lá bài tốn ít đi {Mana} cho tới khi trận đấu kết thúc.
 VampireShoot1:
   Name: Sứ Ma Đạn
@@ -2394,13 +2267,10 @@ PoorAttack:
   Name: Sa Vào Nghèo Khó
   Description: "Mất {Value1} <sprite=\"Point\" name=\"Gold\">.\nGây {Damage} sát thương\
     \ {Value2} lần."
-SnowGirlCard:
-  Name: Tuyết Nữ Đến Thăm
-  Description: Yểm |Lạnh Giá| {Value1} lần ngẫu nhiên lên kẻ địch.
 KongMana:
   Name: Tâm Lò Nóng Chảy
-  Description: "|Trục Xuất| 1 lá trên tay, nhận mana bằng với chi phí của nó.\nThêm\
-    \ 1 lá |Cầu Vồng| lên tay."
+  Description: "|Trục Xuất| 1 lá bài trên tay, nhận mana bằng với chi phí của nó.\n\
+    Thêm 1 lá |Cầu Vồng| lên tay."
 SakuraBlade:
   Name: Nhát Chém Anh Đào
   Description: "Gây {Damage} sát thương {Value1} lần.\nYểm {Value1} |Bị Nhắm Tới|.\n\
@@ -2424,7 +2294,8 @@ BailianFire:
   Name: Lửa Pháp Giới
   UpgradedDescription: "Vào đầu lượt của {PlayerName}, thêm {Level} lá Kỹ Năng ngẫu\
     \ nhiên lên tay, {Level:plural one='nó' other='chúng'} |tạm thời tốn| {Mana} và\
-    \ sở hữu thuộc tính |Trục Xuất| cùng |Hư Vô|.\nLập tức thêm 1 lá như vậy lên tay."
+    \ sở hữu thuộc tính |Trục Xuất| cùng |Hư Vô|.\nNgay lập tức kích hoạt hiệu ứng\
+    \ này một lần."
 MoonWorld:
   Name: Thế Giới Vô Uế
   Description: Vào đầu lượt của {PlayerName}, {Value1} lá ngẫu nhiên trên tay trở
@@ -2451,7 +2322,7 @@ ToolExile:
   FlavorText: Rô bốt quét dọn thông minh có thể dọn dẹp sạch bụi bặm trong nhà bạn
     trong khi kêu gào "HỦY DIỆT! HỦY DIỆT!"
 TianziMana:
-  Name: Tiên Nhân Phi Hành
+  Name: Thiên Nhân Phi Hành
   Description: Nhận {Mana}.
 HuashanDefense:
   Description: "Nhận {Block} |Khiên|.\nNhận {Value1} |Tích Điện| đến hết vòng này."
@@ -2463,7 +2334,7 @@ ZhenmiaowanAttack:
     \ này."
 HehuanAttack:
   Name: Sơn Mụ Vượt Ngoài Cõi Trần
-  Description: "Gây {Damage} sát thương {Value1} lần.\nBốc {Value1} lá."
+  Description: "Gây {Damage} sát thương {Value1} lần.\nBốc {Value2} lá."
 VampireShoot2:
   Description: "Gây {Damage} sát thương.\nHồi {Value1} HP."
   FlavorText: '"Dù ngươi có hộ giáp, ta vẫn có thể cắn ngươi và nếm vị máu!" - Cái
@@ -2471,12 +2342,11 @@ VampireShoot2:
   Name: Sứ Ma Mưa Đỏ
 RuowujiCard:
   Name: Sóng Của Vảy Ngược
-  Description: "Gây {Damage} sát thương và yểm {Value1} |Đuối Nước| mỗi kẻ địch.\n\
+  Description: "Gây {Damage} sát thương và yểm {Value1} |Đuối Nước| lên từng kẻ địch.\n\
     Hiệu ứng |Đuối Nước| không thể cộng dồn."
 SkyWater:
   Name: Phép Màu Của Thiên Thủy
-  Description: "Nhận {Shield} |Hộ Giáp|.\nBốc thêm {Value1} lá mỗi khi bốc bài đầu\
-    \ lượt."
+  Description: "Nhận {Shield} |Hộ Giáp|.\nBốc bài cho đến khi đầy tay."
 LifeGame:
   Name: Trò Chơi Cuộc Sống
   Description: "Khiến các lá bên cạnh lá này |tạm thời tốn| {Mana}.\nNếu lá bên cạnh\
@@ -2512,9 +2382,9 @@ SeeFengshui:
   Description: "Vào đầu lượt của {PlayerName}, |Tiên Đoán| {Value1}.\nVới mỗi lá Phòng\
     \ Thủ bị chuyển vào Chồng Bài Bỏ bằng cách |Tiên Đoán|, nhận {Value2} |Khiên|."
 YukariAttack:
-  Description: "Gây {Damage} sát thương {Value1} lần.\nKhi {PlayerName} kết thúc lượt,\
-    \ nếu cô có hồi hoặc mất HP trong lượt, hoàn trả lá này lên tay từ Chồng Bài Bỏ,\
-    \ nó |tạm thời tốn| {Mana}."
+  Description: "Gây {Damage} sát thương {Value1} lần.\n|Sinh Trưởng|: Tăng sát thương\
+    \ thêm {Value2}.\nKhi {PlayerName} kết thúc lượt, nếu cô có hồi hoặc mất HP trong\
+    \ lượt, hoàn trả lá này lên tay từ Chồng Bài Bỏ, nó |tạm thời tốn| {Mana}."
   Name: Ranh Giới Giữa Sinh Và Tử
   FlavorText: '"Có một ranh giới mong manh giữa sự sống và cái chết. Bạn sẽ tìm thấy
     tôi ở đó."'
@@ -2522,8 +2392,8 @@ BaitianCard:
   FlavorText: Sau khi thử sử dụng phương tiện lưu trữ thông tin điện tử, tiểu thư
     Hidden no Aku đã có thêm thời gian rảnh để uống trà chiều.
   Name: Sự Chuyển Sinh Của Hieda
-  Description: "Nhận {Block} |Khiên|.\nChọn 1 lá nằm trong Chồng Bài Bỏ để chuyển\
-    \ lên Trên Cùng Chồng Bài Bốc, nó |tạm thời tốn| ít đi {Value1} mana ngẫu nhiên."
+  Description: "Bỏ mọi lá trên tay và bốc một số lượng lá tương đương."
+  UpgradedDescription: Bỏ mọi lá trên tay và bốc một số lượng lá tương đương.
 DanmuJade:
   Name: Kén Ngọc Đạn Mạc
   Description: "Gây {Damage} sát thương cho mỗi kẻ địch.\nThêm {Value1} lá |Cầu Vồng|\
@@ -2588,7 +2458,7 @@ LanCard:
     và sở hữu |Trục Xuất| cùng |Hư Vô|.
   Name: Thức Thần Hộ Pháp
 FangxiangHeal:
-  FlavorText: “Tay cô ấy không đau sao?”
+  FlavorText: '"Tay cô ấy không đau sao?"'
   Name: Ham Muốn Thôn Phệ
   Description: '|Trục Xuất| {Value1} lá ngẫu nhiên trong Chồng Bài Bỏ, Hồi {Value2}
     HP với mỗi lá bị |Trục Xuất| bằng cách này.'
@@ -2704,7 +2574,7 @@ NewsNegative:
     chi phí vận hành thường ngày. Đồng thời, đại diện đơn vị tổ chức triển lãm…'
 NueExile:
   Name: Ác Mộng Kinh Thành Heian
-  Description: "|Trục Xuất| 1 lá trên tay.\nThêm 1 lá ngẫu nhiên lên tay, nó |tạm\
+  Description: "|Trục Xuất| 1 lá bài trên tay.\nThêm 1 lá ngẫu nhiên lên tay, nó |tạm\
     \ thời tốn| {Mana}."
 ReisenAttack:
   Name: Giấc Mơ Điên Cuồng
@@ -2802,7 +2672,7 @@ FanzhuanChongdong:
     lượt đó.'
   FlavorText: Cái giá của việc trở thành hấp huyết quỷ.
 Regret:
-  FlavorText: Lẽ nào khát vọng về một tình yêu hoàn hảo được định hình bởi những câu
+  FlavorText: Lẽ nào khát vọng về một tình yêu hoàn hảo được hun đúc bởi những câu
     chuyện tình?
   Name: Luyến Tiếc
 LoveLetter:
@@ -2841,7 +2711,7 @@ BefuddledLife:
 YuyukoMisfortune:
   Description: '|Khi trên tay|: Mỗi khi {PlayerName} chơi 1 lá, mất {Value1} HP.'
   Name: Ma Đói Đoạt Thân
-  FlavorText: Tôi thường tự hỏi, nếu một người mất đi “khả năng để chết”, liệu họ
+  FlavorText: Tôi thường tự hỏi, nếu một người mất đi "khả năng để chết", liệu họ
     có còn được tính là một con người không?
 XiaosanJingxia:
   FlavorText: Gần đây, Kosaga Tatara đã thử xem phim kinh dị từ Thế Giới Bên Ngoài
@@ -2853,14 +2723,14 @@ BuyPeace:
   Name: Của Đi Thay Người
   Description: '|Khi kết thúc lượt|: Mất {Value1} <sprite="Point" name="Gold"> và
     hồi {Value2} HP.'
-  FlavorText: “Nếu không có tiền, chẳng phải bạn sẽ không gặp tai họa tài chính sao?”
+  FlavorText: '"Nếu không có tiền, chẳng phải bạn sẽ không gặp tai họa tài chính sao?"'
 Drunk:
   NonbattleDescription: '|Khi trong tay|: Chỉ có thể chơi tối đa {Value1} lá mỗi lượt.'
   Name: Say Xỉn
   Description: "|Khi trong tay|: Chỉ có thể chơi tối đa {Value1} lá mỗi lượt.\n(Đã\
     \ chơi {Count} lá lượt này.)"
   FlavorText: Đối với những yêu quái không hài lòng với luật bài phép, lũ quỷ đã thiết
-    lập một quy tắc đặc biệt khác đó là “uống rượu quyết đấu” nhằm thiết lập văn hóa
+    lập một quy tắc đặc biệt khác đó là "uống rượu quyết đấu" nhằm thiết lập văn hóa
     uống rượu ở Ảo Tưởng Hương.
 CirnoFreeze:
   Name: Đông Cứng Mana
@@ -2919,10 +2789,6 @@ AliceBlockU:
 UpgradeDoll:
   Name: Văn Nhạc Thiếu Nữ
   Description: Nâng Cấp 1 |e:Búp Bê Thượng Hải|.
-DeployIce:
-  Name: Triển Khai Tinh Thể Băng
-  Description: '|Triển Khai| 1 |Tinh Thể Băng|.'
-  UpgradedDescription: '|Triển Khai| 2 |Tinh Thể Băng|.'
 FlanBlack:
   Description: "Thẻ này chưa có sẵn.\nVui lòng đợi cập nhật."
   FlavorText: Cô gái mang theo cái tên U.N.Owen, vứt bỏ mọi thứ phía sau và chiến
@@ -2975,11 +2841,12 @@ HuiyinRemove:
     \ không thể được chọn để sao chép.\nLá bài được chọn sẽ bị xóa bỏ khỏi thư viện,\
     \ nó không bị xóa bỏ khỏi trận đấu hiện tại."
 FlanFirepower:
-  NonbattleDescription: Mọi lá bài trên tay nhận thuộc tính |Hư Vô|, nhận một lượng
-    tương đương |Hỏa Lực|.
+  NonbattleDescription: Mọi lá bài hiện trên tay nhận thuộc tính |Hư Vô|, nhận một
+    lượng |Hỏa Lực| tương đương với số lá có trên tay.
   Name: Và Rồi Chẳng Còn Ai?
-  Description: "Mọi lá bài trên tay nhận thuộc tính |Hư Vô|, nhận một lượng tương\
-    \ đương |Hỏa Lực|.\nHiện trên tay đang có {Count} lá bài khác."
+  Description: "Mọi lá bài hiện trên tay nhận thuộc tính |Hư Vô|, nhận một lượng |Hỏa\
+    \ Lực| tương đương với số lá có trên tay.\nHiện trên tay đang có {Count} lá bài\
+    \ khác."
 DebugAddHandCards:
   Name: Trục Xuất Tay Và Thêm Lá Khác
   Description: 'Thẻ gỡ lỗi: trục xuất tất cả các lá bài trên tay, sau đó thêm {Value1}
@@ -2990,3 +2857,266 @@ Frog:
   Name: Con Ếch
   Description: "Lá bài này đã bị nguyền rủa.\nLúc trước nó là: {CardName}"
   NonbattleDescription: Lá bài này đã bị nguyền rủa.
+IceBolt:
+  FlavorText: Dùng được qua đường miệng.
+  Name: Đạn Băng
+  Description: "Gây {Damage} sát thương.\nYểm |Lạnh Giá| nếu đánh trúng."
+ShiverArmor:
+  Name: Băng Gương Khúc Xạ
+  Description: "Nhận {Block} |Khiên|.\nNhận {Value1} |Giáp Băng|."
+GlacialSpike:
+  FlavorText: Tỉ lệ thực 1/10000.
+  Name: Sông Băng Nho Nhỏ
+  Description: "Gây {Damage} sát thương và yểm |Lạnh Giá| nếu đánh trúng.\nThêm 1\
+    \ lá |Đạn Băng| lên tay."
+FrozenOrb:
+  Name: Cầu Đá
+  Description: "Gây {Damage} sát thương và yểm |Lạnh Giá| lên từng kẻ địch.\nThêm\
+    \ {Value1} lá |Đạn Băng| lên tay."
+ColdHearted:
+  Name: Dòng Máu Băng Lãnh
+  Description: "|Băng Thương Thuật| gây gấp ba lần sát thương lên kẻ địch đã |Lạnh\
+    \ Giá| trong lượt này.\nThêm {Value1} lá |Băng Thương Thuật| lên tay. {Value1:plural\
+    \ one='Nó' other='Chúng'} |tạm thời tốn| {Mana} và sở hữu thuộc tính |Trục Xuất|\
+    \ cùng |Hư Vô|."
+SuperNova:
+  Name: Siêu Tân Tinh
+  Description: "Nhận {Mana}.\nChuyển {Value1} lá Tấn Công ngẫu nhiên từ Chồng Bài\
+    \ Bốc lên tay."
+BeihaiWangxiang:
+  Name: Hoang Tưởng Bị Hại
+  Description: "Nhận {Shield} |Hộ Giáp|.\nPhải chịu |Ức Chế| bằng một nửa lượng |Hộ\
+    \ Giáp| nhận được."
+SiwangLaiDian:
+  Name: Cuộc Gọi Đáng Yêu Kinh Dị
+  UpgradedDescription: "|Trục Xuất| 1 lá bài trên tay, thêm {Value1} |Bản Sao| của\
+    \ nó vào Trên Cùng Chồng Bài Bốc.\nNếu lá được chọn là một lá |Cơ Bản|, {Value1:plural\
+    \ one='' other='các'} |Bản Sao| của nó sẽ sở hữu thuộc tính |Lấp Đầy|."
+  Description: "|Trục Xuất| 1 lá Tấn Công trên tay, thêm {Value1} |Bản Sao| của nó\
+    \ vào Trên Cùng Chồng Bài Bốc.\nNếu lá được chọn là một lá |Cơ Bản|, {Value1:plural\
+    \ one='' other='các'} |Bản Sao| của nó sẽ sở hữu thuộc tính |Lấp Đầy|."
+WuyunJiekong:
+  Name: Năm Uẩn Đều Không
+  Description: "|Trục Xuất| mọi lá Trạng Thái và |Vận Rủi| bao gồm từ trên tay, trong\
+    \ Chồng Bài Bốc cùng Chồng Bài Bỏ.\nXóa bỏ tất cả các hiệu ứng bất lợi ở trên\
+    \ {PlayerName}."
+ShopAttack:
+  Name: Hỏa Tiễn Dưa Chuột
+  Description: "Gây {Damage} sát thương.\nBốc {Value1} lá."
+  FlavorText: Đừng có mà ăn vụng!
+ShopDefense:
+  Name: Năng Lượng Sạch
+  Description: "Nhận {Block} |Khiên|.\nBốc {Value1} lá."
+ShopSearch:
+  Name: Ra-đa Cá Nhân
+  Description: Chọn một lá Tấn Công hoặc Phòng thủ từ trong Chồng Bài Bốc và chuyển
+    nó lên tay.
+FutoLight:
+  Name: Bữa Tiệc Lớn Của Ohmonoimi
+  Description: Mọi lá có tổng chi phí lớn hơn 1 trên tay |tạm thời tốn| {Mana}.
+SakuyaZeroDefense:
+  Name: Làm Chệch Màn Đạn
+  Description: Nhận {Block} |Khiên|.
+YoumuAttack:
+  Name: Tâm Sao Trảm
+  Description: "Gây {Damage} sát thương.\n|Trục Xuất| một lá bài trên tay."
+YukariFlyObject:
+  Name: Vật Thể Bay Siêu Tốc
+  Description: Vào đầu lượt tiếp theo của {PlayerName}, gây {Value1} sát thương lên
+    kẻ địch có nhiều HP nhất.
+YijiuDraw:
+  Description: "Tiên Đoán {Scry}.\nBốc {Value1} lá."
+  Name: Tin Từ Long Cung
+MirrorTest:
+  Name: Bài Kiểm Tra Gương
+  Description: "Nhận {Shield} |Hộ Giáp|.\n|Khi trên tay|: Nếu một lá Tấn Công nằm\
+    \ bên cạnh được chơi, biến đổi {SelfName} thành một |Bản Sao| của lá đó và nhận\
+    \ {Shield} |Hộ Giáp|."
+DollFactory:
+  Name: Xưởng Làm Búp Bê
+SanaeSpirit:
+  Name: Thu Thập Đức Tin
+  Description: Nhận {Value1} |Linh Lực|.
+YukariSwarm:
+  Name: Lưới Trùng Phát Quang
+  Description: "Gây {Damage} sát thương cho từng kẻ địch.\nNếu trong khu |Trục Xuất|\
+    \ có từ {Value1} lá trở lên, thay vào đó, gây một lượng tương tự sát thương hai\
+    \ lần."
+  UpgradedDescription: "|Trục Xuất| tối đa {Value2} lá bài trên tay.\nGây {Damage}\
+    \ sát thương cho từng kẻ địch.\nNếu trong khu |Trục Xuất| có từ {Value1} lá trở\
+    \ lên, thay vào đó, gây một lượng tương tự sát thương hai lần."
+SanaeSummonGod:
+  Name: Triệu Tập Take-Minakata
+  FlavorText: Triệu hồi vị thần cai quản việc ăn uống chùa.
+  Description: Sau 2 lượt nữa, nhận {Value1} |Hỏa Lực| và |Linh Lực| vào đầu lượt.
+  UpgradedDescription: Lượt sau, nhận {Value1} |Hỏa Lực| và |Linh Lực| vào đầu lượt.
+QingxingMeng:
+  Name: Sâu Trong Tiềm Thức
+  Description: "Vào đầu lượt của {PlayerName}, thêm {Value1} lá Hiếm |hoàn toàn ngẫu\
+    \ nhiên| lên tay. {Value1:plural one='Nó' other='Chúng'} |tạm thời tốn| {Mana}\
+    \ và sở hữu thuộc tính |Trục Xuất| cùng |Hư Vô|.\n{PlayerName} chỉ có thể chơi\
+    \ tối đa {Limit} lá |Hiếm| mỗi lượt."
+SuikaDraw:
+  Description: Bốc bài cho đến khi trên tay có {Value1} lá.
+  Name: Quỷ Rượu Tề Tựu
+YoumuHybrid:
+  Name: Nửa Người Nửa U Linh
+  UpgradedDescription: "|Với mỗi <sprite=\"ManaSprite\" name=\"W\"> tiêu hao|: |Trục\
+    \ Xuất| tối đa {Value1} lá bài từ bao gồm trên tay, trong Chồng Bài Bốc cùng Chồng\
+    \ Bài Bỏ.\n|Với mỗi <sprite=\"ManaSprite\" name=\"G\"> tiêu hao|: Nhận {Value2}\
+    \ |Né Tránh|."
+  Description: "|Với mỗi <sprite=\"ManaSprite\" name=\"W\"> tiêu hao|: |Trục Xuất|\
+    \ tối đa {Value1} lá bài trên tay.\n|Với mỗi <sprite=\"ManaSprite\" name=\"G\"\
+    > tiêu hao|: Nhận {Value2} |Né Tránh|."
+BlueZeroAttack:
+  Description: Gây {Damage} sát thương.
+  UpgradedDescription: "Gây {Damage} sát thương.\nYểm {Value1} |Suy Nhược|."
+  Name: Thác Dội
+InspirationBlack:
+  Name: Linh Cảm Sắc Đen
+  Description: "Nhận {Block} |Khiên|.\nGây {Value1} sát thương lên một kẻ địch ngẫu\
+    \ nhiên."
+TakaneDefense:
+  Name: Rừng Sâu Thăm Thẳm
+  Description: "Nhận {Block} |Khiên|.\n|Với mỗi {Mana} tiêu hao|: Tăng lượng khiên\
+    \ nhận được từ lá này thêm {Value1}."
+DefaultPassion:
+  Name: Trái Tim Cô Quạnh
+  Description: "Gây {Damage} sát thương.\nTiến vào |Nhiệt Tình|."
+DefaultPeace:
+  Name: Dây Gai Mê Say
+  Description: "Nhận {Block} |Khiên|.\nTiến vào |Bình Thản|."
+FindInspiration:
+  Name: Kiếm Tìm Linh Cảm
+  Description: "Gây {Damage} sát thương.\nNhận {Value1} |Linh Cảm Chợt Lóe|."
+InspirationCard:
+  Name: Linh Cảm
+  Description: "|Khi vào tay|: Biến đổi lá này thành một lá |e:Linh Cảm| sắc màu ngẫu\
+    \ nhiên, kích hoạt hiệu ứng và |Trục Xuất| nó.\nTrong bước bốc bài đầu lượt, {SelfName}\
+    \ sở hữu thuộc tính |Lấp Đầy|."
+InspirationGreen:
+  Name: Linh Cảm Sắc Lục
+  Description: Nhận {Mana}.
+GreenLotus:
+  Name: Ánh Trăng Trên Đầm Sen
+  Description: Nhận {Mana}.
+InspirationWhite:
+  Name: Linh Cảm Sắc Trắng
+  Description: "|Nâng Cấp| {Value1} lá ngẫu nhiên trên tay.\nNếu không còn lá có thể\
+    \ |Nâng Cấp|, nhận {Value2} |Khiên| với mỗi lượt |Nâng Cấp| còn thừa."
+HuiyinMoreDraw:
+  Name: Truyền Đạo Thụ Nghiệp
+  Description: Bốc thêm {Value1} lá vào bước bốc bài đầu lượt.
+InspirationRed:
+  Name: Linh Cảm Sắc Đỏ
+  Description: Gây {Damage} sát thương cho từng kẻ địch {Value1} lần.
+QingeDraw:
+  Name: Đạo Thai Động
+  Description: "Nhận {Block} |Khiên|.\nBốc {Value1} lá, nếu lá được bốc bằng cách\
+    \ này có tổng chi phí lớn hơn 1, bỏ nó."
+YonglinDraw:
+  Description: Bốc {Value1} lá, những lá được bốc bằng cách này |tạm thời tốn| ít
+    đi {Mana}.
+  Name: Ký Ức Của Thời Đại Của Thần
+PatchouliGreenAttack:
+  Description: "Gây {Damage} sát thương.\nLá bài này chỉ có thể được chơi khi đang\
+    \ có ít nhất {Value1} mana."
+  Name: Sắc Xuân Bừng Sáng
+SunflowerDefense:
+  Name: Vườn Hoa Mặt Trời
+  Description: "Nhận {Block} |Khiên|.\nThêm {Value1} lá |Hoa Giữa Hạ| lên tay."
+ModuoluoSeasons:
+  Name: Tiết Mùa Náo Loạn
+  Description: Thêm ngẫu nhiên các lá |Sóng Trào|, |Hỏa Diễm| và |Hoa Giữa Hạ| lên
+    tay cho đến khi đầy tay.
+  UpgradedDescription: "Nhận {Value1} |Hỏa Lực|.\nThêm ngẫu nhiên các lá |Sóng Trào|,\
+    \ |Hỏa Diễm| và |Hoa Giữa Hạ| lên tay cho đến khi đầy tay."
+LeaveMoodAttack:
+  Name: Hành Vi Vô Thức
+  Description: "Gây {Damage} sát thương.\nRời khỏi |Tâm Trạng| hiện tại."
+LeaveMoodDraw:
+  Name: Lang Thang Trong Vô Thức
+  Description: "Bốc {Value1} lá.\nRời khỏi |Tâm Trạng| hiện tại."
+LeaveMoodGraze:
+  Name: Tránh Né Trong Vô Thức
+  Description: "Nhận {Value1} |Né Tránh|.\nRời khỏi |Tâm Trạng| hiện tại."
+QiannianShenqiCard:
+  Name: Lượt Của Ta
+  Description: "Có thể tiếp tục bốc bài vượt quá giới hạn của |e:Khối Đồ Chơi Kim\
+    \ Tự Tháp|, nhưng mất {Value1} HP cho mỗi lá được bốc vượt giới hạn.\nHiệu ứng\
+    \ có hiệu lực cho đến hết trận đấu."
+IceWing:
+  Name: Cánh Băng
+  Description: "Nhận {Mana}.\nTừ 2 lá bài Lam ngẫu nhiên ở trong Chồng Bài Bốc, chọn\
+    \ 1 lá để chuyển lên tay và đặt lá còn lại xuống Dưới Cùng Chồng Bài Bốc."
+  ExtraDescription1: "Nhận {Mana}.\nTừ 2 lá bài Lam ngẫu nhiên ở trong Chồng Bài Bốc,\
+    \ chọn 1 lá để chuyển lên tay và đặt lá còn lại xuống Dưới Cùng Chồng Bài Bốc.\n\
+    (Hiện còn {BlueCount} lá bài Lam ở trong Chồng Bài Bốc)"
+  FlavorText: Sẵn sàng cất cánh!
+FriendDraw:
+  Name: Vườn Hoa Tụ Họp
+  Description: Mỗi khi kích hoạt |a:Kỹ Năng Chủ Động| hoặc |u:Tuyệt Kỹ| của một lá
+    |Đồng Đội|, bốc {Value1} lá.
+EnterPassion:
+  Description: Tiến vào |Nhiệt Tình|.
+  Name: Ký Ức Nhiệt Tình
+EnterPeace:
+  Name: Ký Ức Bình Thản
+  Description: Tiến Vào |Bình Thản|.
+NextTurnPassion:
+  Name: Triết Lý Của Kẻ Bị Ghét Bỏ
+  Description: Vào đầu lượt tiếp theo của {PlayerName}, tiến vào |Nhiệt Tình| và bốc
+    {Value1} lá.
+PassionDefense:
+  Name: Tình Yêu Bản Năng
+  Description: "Nhận {Block} |Khiên|.\n|Trong Nhiệt Tình|: Nhận thêm {Block} |Khiên|."
+MoodAttack:
+  Name: Tâm Trạng Liên Kích
+  Description: "Gây {Damage} sát thương.\nKhi |Tâm Trạng| của {PlayerName} thay đổi,\
+    \ hoàn trả lá này lên tay từ Chồng Bài Bỏ."
+PassionVulnerable:
+  Name: Giải Phóng Cái Ấy
+  Description: "|Trong Nhiệt Tình|: Yểm {Value1} |Dễ Tổn Hại| lên từng kẻ địch.\n\
+    Ngược lại, tiến vào |Nhiệt Tình|."
+PassionDraw:
+  Name: Bốc Bài Nhiệt Tình
+  Description: Mỗi khi {PlayerName} tiến vào |Nhiệt Tình|, bốc {Value1} lá.
+PeaceEndTurn:
+  Name: Tỉnh Lại
+  Description: "Tiến vào |Bình Thản|.\nKết thúc lượt của {PlayerName}."
+  UpgradedDescription: "Chọn tối đa {Value1} lá từ trong Chồng Bài Bỏ để chuyển lên\
+    \ tay, |Bảo Lưu| chúng một lượt.\nTiến vào |Bình Thản|.\nKết thúc lượt của {PlayerName}."
+  FlavorText: '"Mình đang ở đâu vậy?"'
+PeaceDraw:
+  Name: Kiểm Soát Cái Tôi
+  Description: "|Trong Bình Thản|: Bốc {Value1} lá.\nNgược lại, tiến vào |Bình Thản|."
+PeaceBlock:
+  Name: Khiên Bình Thản
+  Description: Khi {PlayerName} kết thúc lượt, nếu đang trong |Bình Thản|, nhận {Value1}
+    |Khiên|.
+MoodChangeBlock:
+  Name: Rào Cản Tâm Linh
+  Description: Mỗi khi |Tâm Trạng| của {PlayerName} thay đổi, nhận {Value1} |Khiên|.
+PsycheLock:
+  Name: Xiềng Xích Tinh Thần
+  NonbattleDescription: "Gây {Damage} sát thương cho từng kẻ địch {Value1} lần.\n\
+    Nhận {Mana}.\n{SelfName} chỉ có thể được chơi nếu {PlayerName} tiến vào 3 |Tâm\
+    \ Trạng| khác nhau khi có nó trên tay."
+  Description: "Gây {Damage} sát thương cho từng kẻ địch {Value1} lần.\nNhận {Mana}.\n\
+    {SelfName} chỉ có thể được chơi nếu {PlayerName} tiến vào 3 |Tâm Trạng| khác nhau\
+    \ khi có nó trên tay. (Còn thiếu {Count} nữa)"
+EnterEnlight:
+  Name: Tiến Vào Mê Tẩu
+  Description: Tiến vào |Mê Tẩu|.
+LunaticPassion:
+  Name: Tình Yêu Mê Cuồng
+  Description: "Mức tăng sát thương của |Nhiệt Tình| trở thành {Percentage}%.\nTiến\
+    \ vào |Nhiệt Tình|."
+KoishiZeroAttack:
+  Name: Yêu Đương Mù Quáng
+  Description: "Gây {Damage} sát thương cho từng kẻ địch.\n|Trong Mê Tẩu|: Thay vào\
+    \ đó, gây một lượng tương tự sát thương hai lần."
+PassionAttackToDraw:
+  Name: Tình Yêu Vị Tha
+  Description: "Gây {Damage} sát thương {Value1} lần.\nTiến vào |Nhiệt Tình|.\nChuyển\
+    \ lá bài này vào trong Chồng Bài Bốc."

@@ -163,12 +163,12 @@ public class PerformAction : SimpleAction
 		Args = args;
 	}
 
-	public static PerformAction ViewCard(Card card, CardZone zone)
+	public static PerformAction ViewCard(Card card)
 	{
 		return new PerformAction(new ViewCardArgs
 		{
 			Card = card,
-			Zone = zone
+			Zone = card.Zone
 		});
 	}
 

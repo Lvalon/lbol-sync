@@ -13,11 +13,6 @@ public sealed class SummerIce : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		CardGuns = new Guns(GunName, Value1);
-		foreach (GunPair gunPair in CardGuns.GunPairs)
-		{
-			yield return AttackAction(selector, gunPair);
-		}
 		yield return new GainTurnManaAction(Mana);
 	}
 }

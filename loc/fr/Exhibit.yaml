@@ -50,8 +50,8 @@ SakuyaU:
 CirnoU:
   Description: "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Cirno|\
     \ sont ajoutées aux cartes disponibles.\nAu début du premier tour que {PlayerName}\
-    \ effectue, ajoutez {Value1} |Crista{Value1:plural one='l' other='ux'} de glace|\
-    \ à votre main."
+    \ effectue, ajoutez {Value1} |Aile{Value1:plural one='' other='s'} de glace| à\
+    \ votre main."
   Name: Ailes de Cristal de Glace
   FlavorText: La manière dont ça permet de voler est inconnue.
 PiaoliangPanzi:
@@ -138,15 +138,16 @@ CirnoG:
 KoishiG:
   Name: Rose Épineuse
   Description: "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Koishi|\
-    \ sont ajoutées aux cartes disponibles.\nGagnez {Value1} |Bouclier{Value1:plural\
-    \ one='' other='s'}| en entrant dans l'état |Calme|."
+    \ sont ajoutées aux cartes disponibles.\nLorsque {PlayerName} débute son premier\
+    \ tour, gagnez {Value1} |Éclair de Génie| et ajoutez {Value2} |Inspiration{Value2:plural\
+    \ one='' other='s'}| à la pioche."
   FlavorText: (conception sujette à changement)
 KoishiB:
   Name: Ami Imaginaire
   Description: "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Koishi|\
-    \ sont ajoutées aux cartes disponibles.\nEn entrant dans l'état |Passion|, gagnez\
-    \ {Value1} |Amour{Value1:plural one='' other='s'}| une seule fois par combat."
-  FlavorText: (conception sujette à changement)
+    \ sont ajoutées aux cartes disponibles.\nEn entrant dans l'état |Passion|, {PlayerName}\
+    \ gagne {Value1} |Bouclier{Value1:plural one='' other='s'}|."
+  FlavorText: On ne peut jamais avoir trop de bons amis.
 ClassicWunvfu:
   Name: Costume de Miko à l'Ancienne
   Description: "Ajoute {BaseMana} à la base de mana.\nLorsque {PlayerName} débute\
@@ -198,7 +199,7 @@ Ganggenier:
 GuizuJiubei:
   Name: Plat à Saké Oni
   Description: "Ajoute {BaseMana} à la base de mana.\nLorsque {PlayerName} débute\
-    \ son tour, gagnez une |Puissance Temporaire| égale au nombre d'attaques jouées\
+    \ son tour, gagnez une |Puissance temporaire| égale au nombre d'attaques jouées\
     \ au dernier tour de ce combat."
   FlavorText: Il ressemble plus à un grand bol.
 AizheHongshi:
@@ -448,7 +449,7 @@ ZheyangSan:
   FlavorText: Ce soir, son propriétaire n'en a pas besoin.
   Description: Lorsque {PlayerName} débute son deuxième tour à chaque combat, gagnez
     {Value1} |Bouclier{Value1:plural one='' other='s'}| et {Value2} |Puissance{Value2:plural
-    one=' Temporaire' other='s Temporaires'}|.
+    one=' temporaire' other='s temporaires'}|.
 Pingguo:
   Name: Pomme
   Description: Une fois acquise, gagnez {Value1} point{Value1:plural one='' other='s'}
@@ -830,7 +831,7 @@ ShoubiaoMazuiqiang:
 Pijiu:
   Name: Bière
   Description: "Au début du combat, {PlayerName} gagnez {Value1} |Puissance{Value1:plural\
-    \ one=' Temporaire' other='s Temporaires'}| et ajoutez {Value2} |Pompette{Value2:plural\
+    \ one=' temporaire' other='s temporaires'}| et ajoutez {Value2} |Pompette{Value2:plural\
     \ one='' other='s'}| à la bibliothèque."
   FlavorText: Tout le monde l'aime.
 HeiseBijiben:

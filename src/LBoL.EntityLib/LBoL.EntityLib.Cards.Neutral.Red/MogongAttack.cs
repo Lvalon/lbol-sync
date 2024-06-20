@@ -20,11 +20,11 @@ public sealed class MogongAttack : Card
 	{
 		get
 		{
-			if (Battle == null)
+			if (Battle == null || CopiedDamage <= 1)
 			{
 				return 0;
 			}
-			return CopiedDamage;
+			return CopiedDamage - 1;
 		}
 	}
 
@@ -32,11 +32,11 @@ public sealed class MogongAttack : Card
 	{
 		get
 		{
-			if (Battle == null)
+			if (Battle == null || CopiedBlock <= 1)
 			{
 				return 0;
 			}
-			return CopiedBlock;
+			return CopiedBlock - 1;
 		}
 	}
 

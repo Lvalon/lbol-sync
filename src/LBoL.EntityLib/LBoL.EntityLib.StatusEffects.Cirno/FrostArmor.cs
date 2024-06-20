@@ -12,6 +12,8 @@ namespace LBoL.EntityLib.StatusEffects.Cirno;
 [UsedImplicitly]
 public sealed class FrostArmor : StatusEffect
 {
+	public override string UnitEffectName => "Hanbinjia";
+
 	protected override void OnAdded(Unit unit)
 	{
 		React(new CastBlockShieldAction(Owner, Level, 0, BlockShieldType.Direct, cast: false));

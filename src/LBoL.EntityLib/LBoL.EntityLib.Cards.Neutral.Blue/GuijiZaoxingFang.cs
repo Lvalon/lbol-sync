@@ -30,6 +30,7 @@ public sealed class GuijiZaoxingFang : Card
 
 	public override IEnumerable<BattleAction> AfterUseAction()
 	{
+		yield return EchoCloneAction();
 		yield return new RemoveCardAction(this);
 	}
 }

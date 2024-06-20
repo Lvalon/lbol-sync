@@ -118,7 +118,7 @@ Explain:
     \ mana|, même si vous pouviez payer <sprite=\"ManaSprite\" name=\"B\"><sprite=\"\
     ManaSprite\" name=\"P\"> pour la jouer.\n\nPS\n|Carte Vierge|, une |Merveille\
     \ Brillante|, vous permet de trouver des cartes de |p:n'importe quelle couleur|.\n\
-    Les cartes avec une valeur de mana de 5 ou plus et ayant un composant de coût\
+    Les cartes avec une valeur de mana supérieure à 5 et ayant un composant de coût\
     \ de mana générique |d:(<sprite=\"ManaSprite\" name=\"1\">, <sprite=\"ManaSprite\"\
     \ name=\"2\">, etc.)| peuvent toujours être trouvées même s'il n'y a pas assez\
     \ de mana dans la |base de mana| pour les jouer. Il existe plusieurs façons de\
@@ -246,6 +246,10 @@ Museum:
   Hidden: Succès Caché
   HiddenDescription: Les détails de ce succès ne seront révélés qu'une fois obtenu.
   TextFilterHint: Recherche
+  ManaFilterHint: "Pour limiter les cartes à une combinaison spécifique de deux couleurs,\
+    \ cliquez sur les couleurs souhaitées et <sprite=\"ManaSprite\" name=\"P\">.\n\
+    Ex. : Pour les cartes blanches/bleues, cliquez sur <sprite=\"ManaSprite\" name=\"\
+    W\">, <sprite=\"ManaSprite\" name=\"U\">, <sprite=\"ManaSprite\" name=\"P\">."
 Setting:
   Main: Géneral
   Preference: Jouabilité
@@ -277,11 +281,14 @@ Setting:
     \ pour les mots-clés et mécanismes courants ne sont plus affichées.\n|r:Recommandé\
     \ uniquement aux joueurs expérimentés.|\n|d:(Les mots-clés et mécanismes courants\
     \ incluent ||Puissance||d:,| |Esprit||d:,| |Bouclier||d:,| |Barrière||d:,| |Esquive||d:,|\
-    \ |Précis||d:,| |Mana Chromatique||d:,| |Amélioration| |d:et| |Pouvoirs||d:.)|"
+    \ |Précis||d:,| |Mana du Philosophe||d:,| |Amélioration| |d:et| |Pouvoirs| |d:et|\
+    \ |Coût Hybride||d:.)|"
   Illustrator: Crédit d'Illustration
   TooltipSize: Taille de l'info-bulle
-  TooltipSizeDescription: Ajuste la taille globale des info-bulles pour les cartes,
-    les merveilles, etc.
+  TooltipSizeDescription: "Ajuste la taille globale des info-bulles pour les cartes,\
+    \ les merveilles, les intentions de dégâts, etc.\nLa taille par défaut est \"\
+    Petite\", mais il est recommandé de la changer en \"Grande\" si vous jouez en\
+    \ basse résolution."
   IllustratorDescription: Affiche ou non le nom de l'illustrateur sur la carte.
   Large: Grand
   Small: Petit
@@ -539,6 +546,7 @@ Cards:
   TransformDialog: Voulez-vous vraiment changer de carte ?
   UpgradePrice: "Coût {0} <sprite=\"Gold\" name=\"gold\">\nArgent {1} <sprite=\"Gold\"\
     \ name=\"gold\">"
+  NotInPool: Introuvable dans les récompenses de carte
 Reward:
   Headers:
   - Excellent !

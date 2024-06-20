@@ -41,7 +41,7 @@ public class ShowingCardRelative : MonoBehaviour, IPointerEnterHandler, IEventSy
 
 	private void Update()
 	{
-		if (tiltWhenHover && Hovering && Mouse.current != null)
+		if (gameObject.activeSelf && tiltWhenHover && Hovering && Mouse.current != null)
 		{
 			var (num3, num4) = Mouse.current.position.ReadValue();
 			int width = Screen.width;
@@ -74,6 +74,11 @@ public class ShowingCardRelative : MonoBehaviour, IPointerEnterHandler, IEventSy
 
 	public void OnPointerExit(PointerEventData eventData)
 	{
+		EndHover();
+	}
+
+	private void EndHover()
+	{
 		Hovering = false;
 		if (Math.Abs(NormalScale - HoverScale) > 0.01f)
 		{
@@ -87,6 +92,7 @@ public class ShowingCardRelative : MonoBehaviour, IPointerEnterHandler, IEventSy
 
 	public void OnPointerClick(PointerEventData eventData)
 	{
+		EndHover();
 		_clickEvent();
 	}
 

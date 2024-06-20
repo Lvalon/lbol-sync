@@ -18,6 +18,12 @@ public class IntentionWidget : MonoBehaviour
 
 	private bool _changed;
 
+	private bool _isLargeTextSize;
+
+	private const float SmallTextSize = 48f;
+
+	private const float LargeTextSize = 60f;
+
 	public static readonly Color DamageColor = new Color32(221, 116, 115, byte.MaxValue);
 
 	public static readonly Color CountDownColor = new Color32(138, 181, 200, byte.MaxValue);
@@ -37,6 +43,19 @@ public class IntentionWidget : MonoBehaviour
 	private RectTransform RectTransform => (RectTransform)transform;
 
 	public Intention Intention => _intention;
+
+	public bool IsLargeTextSize
+	{
+		get
+		{
+			return _isLargeTextSize;
+		}
+		set
+		{
+			_isLargeTextSize = value;
+			text.fontSize = (_isLargeTextSize ? 60f : 48f);
+		}
+	}
 
 	public void SetIntention(Intention intention, bool forceUpdate)
 	{
@@ -61,7 +80,7 @@ public class IntentionWidget : MonoBehaviour
 	{
 		if (text.gameObject.activeSelf)
 		{
-			return RectTransform.sizeDelta.x + text.GetPreferredValues().x + text.rectTransform.anchoredPosition.x;
+			return RectTransform.sizeDelta.x + text.GetPreferredValues(0f, 0f).x + text.rectTransform.anchoredPosition.x;
 		}
 		return RectTransform.sizeDelta.x;
 	}
@@ -70,6 +89,7 @@ public class IntentionWidget : MonoBehaviour
 	{
 		_tooltip = gameObject.AddComponent<IntentionTooltipSource>();
 		_tooltip.widget = this;
+		IsLargeTextSize = GameMaster.IsLargeTooltips;
 	}
 
 	private void Start()

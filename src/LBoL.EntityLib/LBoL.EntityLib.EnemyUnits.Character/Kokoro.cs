@@ -55,7 +55,7 @@ public sealed class Kokoro : EnemyUnit<IKokoroView>
 
 	private string SpellCard => GetSpellCardName(3, 4);
 
-	private int _darkPowerDamage => _darkPowerCount * Count1;
+	private int DarkPowerDamage => _darkPowerCount * Count1;
 
 	protected override void OnEnterBattle(BattleController battle)
 	{
@@ -67,11 +67,12 @@ public sealed class Kokoro : EnemyUnit<IKokoroView>
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
 	{
+		View?.SetEffect(SkirtColor.Original);
 		yield return new ApplyStatusEffectAction<KokoroDarkPower>(this);
 		yield return PerformAction.Chat(this, "Chat.Kokoro1".Localize(), 3f);
 	}
 
-	protected override IEnumerable<BattleAction> AttackActions(string move, string gunName, int damage, int times = 1, bool isAccuracy = false, string followGunName = null)
+	protected override IEnumerable<BattleAction> AttackActions(string move, string gunName, int damage, int times = 1, bool isAccuracy = false, string followGunName = "Instant")
 	{
 		SkirtColor skirtColor = Next switch
 		{
@@ -115,8 +116,8 @@ public sealed class Kokoro : EnemyUnit<IKokoroView>
 				statusEffect.NotifyActivating();
 				statusEffect.Count = 0;
 			}
-			yield return new SimpleEnemyMove(Intention.SpellCard(SpellCard, Damage4, isAccuracy: true), AttackActions(SpellCard, Gun4, Damage4, 1, isAccuracy: true, null));
-			yield return new SimpleEnemyMove(Intention.KokoroDark(_darkPowerDamage, _darkPowerCount), RenzhenActions());
+			yield return new SimpleEnemyMove(Intention.SpellCard(SpellCard, Damage4, isAccuracy: true), AttackActions(SpellCard, Gun4, Damage4, 1, isAccuracy: true));
+			yield return new SimpleEnemyMove(Intention.KokoroDark(DarkPowerDamage, _darkPowerCount), RenzhenActions());
 			break;
 		}
 		default:
@@ -195,7 +196,7 @@ public sealed class Kokoro : EnemyUnit<IKokoroView>
 			yield return new ApplyStatusEffectAction<KokoroRenzhen>(this, Count1);
 			if (_darkPowerCount != 0)
 			{
-				DamageAction damageAction = new DamageAction(this, Battle.Player, DamageInfo.Reaction(_darkPowerDamage));
+				DamageAction damageAction = new DamageAction(this, Battle.Player, DamageInfo.Reaction(DarkPowerDamage));
 				yield return damageAction;
 				yield return new StatisticalTotalDamageAction(new DamageAction[1] { damageAction });
 				_darkPowerCount = 0;

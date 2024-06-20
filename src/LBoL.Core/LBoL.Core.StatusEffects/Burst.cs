@@ -15,9 +15,19 @@ public sealed class Burst : StatusEffect
 	public ManaGroup Mana { get; set; } = ManaGroup.Philosophies(3);
 
 	[UsedImplicitly]
-	public int DamageRate { get; set; } = 2;
+	public int DamageRate
+	{
+		get
+		{
+			if (Owner == null || !Owner.HasStatusEffect<BurstUpgrade>())
+			{
+				return 2;
+			}
+			return 3;
+		}
+	}
 
-	public override bool ForceNotShowNumber => true;
+	public override bool ForceNotShowDownText => true;
 
 	protected override void OnAdded(Unit unit)
 	{

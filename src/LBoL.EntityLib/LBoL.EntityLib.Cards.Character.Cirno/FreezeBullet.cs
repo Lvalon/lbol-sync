@@ -14,6 +14,6 @@ public sealed class FreezeBullet : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return DefenseAction();
-		yield return BuffAction<FrostArmor>(Value1);
+		yield return BuffAction<FreezeBulletSe>(Value1);
 	}
 }

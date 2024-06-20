@@ -14,12 +14,17 @@ public class GameMap
 	public enum UiType
 	{
 		SingleRoute,
+		ThreeRoute,
 		NormalGame
 	}
 
 	private readonly List<MapNode> _path = new List<MapNode>();
 
 	public MapNode[,] Nodes { get; }
+
+	public IEnumerable<MapNode> AllNodes => from MapNode node in Nodes
+		where node != null
+		select node;
 
 	public MapNode StartNode { get; private set; }
 
@@ -58,7 +63,7 @@ public class GameMap
 			{
 				throw new InvalidOperationException($"Leaving MapNode({node.X}, {node.Y}) is visiting");
 			}
-			if (!forced && !freeMove && !VisitingNode.AdjacencyList.Contains(node.Y))
+			if (!forced && !freeMove && !VisitingNode.FollowerList.Contains(node.Y))
 			{
 				throw new InvalidOperationException($"Entering MapNode({node.X}, {node.Y}) is not neighbor of MapNode({VisitingNode.X}, {VisitingNode.Y})");
 			}
@@ -118,9 +123,9 @@ public class GameMap
 		{
 			int num = VisitingNode.X + 1;
 			{
-				foreach (int adjacency in VisitingNode.AdjacencyList)
+				foreach (int follower in VisitingNode.FollowerList)
 				{
-					Nodes[num, adjacency].Status = MapNodeStatus.Active;
+					Nodes[num, follower].Status = MapNodeStatus.Active;
 				}
 				break;
 			}
@@ -128,9 +133,9 @@ public class GameMap
 		case GameRunMapMode.Crossing:
 		{
 			int num2 = VisitingNode.X + 1;
-			foreach (int adjacency2 in VisitingNode.AdjacencyList)
+			foreach (int follower2 in VisitingNode.FollowerList)
 			{
-				Nodes[num2, adjacency2].Status = MapNodeStatus.Active;
+				Nodes[num2, follower2].Status = MapNodeStatus.Active;
 			}
 			for (int k = 0; k < Width; k++)
 			{
@@ -178,7 +183,7 @@ public class GameMap
 		gameMap.Nodes[0, 0] = new MapNode(gameMap, 0, 0)
 		{
 			StationType = StationType.Entry,
-			AdjacencyList = { 0 }
+			FollowerList = { 0 }
 		};
 		for (int i = 0; i < types.Length - 1; i++)
 		{
@@ -190,7 +195,7 @@ public class GameMap
 			gameMap.Nodes[i + 1, 0] = new MapNode(gameMap, i + 1, 0)
 			{
 				StationType = stationType,
-				AdjacencyList = { 0 }
+				FollowerList = { 0 }
 			};
 		}
 		gameMap.Nodes[types.Length, 0] = new MapNode(gameMap, types.Length, 0)
@@ -207,14 +212,56 @@ public class GameMap
 		return gameMap;
 	}
 
-	public static GameMap CreateMultiRoute([CanBeNull] string bossId, params StationType[] types)
+	public static GameMap CreateThreeRoute([CanBeNull] string bossId, params StationType[] types)
+	{
+		int num = Mathf.CeilToInt((float)types.Length / 3f);
+		GameMap gameMap = new GameMap(num + 2, 3, UiType.ThreeRoute, bossId);
+		gameMap.Nodes[0, 0] = new MapNode(gameMap, 0, 0)
+		{
+			StationType = StationType.Entry
+		};
+		for (int i = 1; i < num + 1; i++)
+		{
+			for (int j = 0; j < 3; j++)
+			{
+				StationType stationType = types.TryGetValue(i * 3 + j - 3);
+				gameMap.Nodes[i, j] = new MapNode(gameMap, i, j)
+				{
+					StationType = stationType
+				};
+			}
+		}
+		gameMap.Nodes[num + 1, 0] = new MapNode(gameMap, num + 1, 0)
+		{
+			StationType = StationType.Boss
+		};
+		foreach (MapNode allNode in gameMap.AllNodes)
+		{
+			foreach (MapNode allNode2 in gameMap.AllNodes)
+			{
+				if (allNode2.X == allNode.X + 1)
+				{
+					allNode.FollowerList.Add(allNode2.Y);
+				}
+			}
+		}
+		gameMap.StartNode = gameMap.Nodes[0, 0];
+		gameMap.StartNode.Status = MapNodeStatus.Active;
+		gameMap.EndNode = gameMap.Nodes[num + 1, 0];
+		if (gameMap.EndNode.StationType == StationType.Boss)
+		{
+			gameMap.BossNode = gameMap.EndNode;
+		}
+		return gameMap;
+	}
+
+	public static GameMap CreateFourRoute([CanBeNull] string bossId, params StationType[] types)
 	{
 		int num = Mathf.CeilToInt((float)types.Length / 4f);
 		GameMap gameMap = new GameMap(num + 2, 5, UiType.NormalGame, bossId);
 		gameMap.Nodes[0, 0] = new MapNode(gameMap, 0, 0)
 		{
-			StationType = StationType.Entry,
-			AdjacencyList = { 1, 2, 3, 4 }
+			StationType = StationType.Entry
 		};
 		for (int i = 1; i < num + 1; i++)
 		{
@@ -227,8 +274,7 @@ public class GameMap
 				}
 				gameMap.Nodes[i, j] = new MapNode(gameMap, i, j)
 				{
-					StationType = stationType,
-					AdjacencyList = { (i != num) ? j : 0 }
+					StationType = stationType
 				};
 			}
 		}
@@ -236,6 +282,16 @@ public class GameMap
 		{
 			StationType = StationType.Boss
 		};
+		foreach (MapNode allNode in gameMap.AllNodes)
+		{
+			foreach (MapNode allNode2 in gameMap.AllNodes)
+			{
+				if (allNode2.X == allNode.X + 1)
+				{
+					allNode.FollowerList.Add(allNode2.Y);
+				}
+			}
+		}
 		gameMap.StartNode = gameMap.Nodes[0, 0];
 		gameMap.StartNode.Status = MapNodeStatus.Active;
 		gameMap.EndNode = gameMap.Nodes[num + 1, 0];
@@ -271,11 +327,11 @@ public class GameMap
 		};
 		for (int i = 1; i < 5; i++)
 		{
-			gameMap.Nodes[0, 0].AdjacencyList.Add(i);
-			gameMap.Nodes[5, 0].AdjacencyList.Add(i);
-			gameMap.Nodes[10, 0].AdjacencyList.Add(i);
+			gameMap.Nodes[0, 0].FollowerList.Add(i);
+			gameMap.Nodes[5, 0].FollowerList.Add(i);
+			gameMap.Nodes[10, 0].FollowerList.Add(i);
 		}
-		gameMap.Nodes[15, 0].AdjacencyList.Add(0);
+		gameMap.Nodes[15, 0].FollowerList.Add(0);
 		StationType[,] act = GetAct1(rng);
 		for (int j = 1; j < 5; j++)
 		{
@@ -285,7 +341,7 @@ public class GameMap
 				{
 					StationType = act[j - 1, k - 1]
 				};
-				gameMap.Nodes[j, k].AdjacencyList.Add((j != 4) ? k : 0);
+				gameMap.Nodes[j, k].FollowerList.Add((j != 4) ? k : 0);
 			}
 		}
 		act = GetAct2(rng);
@@ -297,7 +353,7 @@ public class GameMap
 				{
 					StationType = act[l - 6, m - 1]
 				};
-				gameMap.Nodes[l, m].AdjacencyList.Add((l != 9) ? m : 0);
+				gameMap.Nodes[l, m].FollowerList.Add((l != 9) ? m : 0);
 			}
 		}
 		act = GetAct3(rng);
@@ -309,7 +365,7 @@ public class GameMap
 				{
 					StationType = act[n - 11, num - 1]
 				};
-				gameMap.Nodes[n, num].AdjacencyList.Add((n != 14) ? num : 0);
+				gameMap.Nodes[n, num].FollowerList.Add((n != 14) ? num : 0);
 			}
 		}
 		CreateSideWays(gameMap, rng, 1, 5);
@@ -503,11 +559,11 @@ public class GameMap
 			int num = rng.NextInt(xFloor, xCeil - 2);
 			if (rng.NextFloat(0f, 1f) < 0.5f)
 			{
-				map.Nodes[num, item].AdjacencyList.Add(item + 1);
+				map.Nodes[num, item].FollowerList.Add(item + 1);
 			}
 			else
 			{
-				map.Nodes[num, item + 1].AdjacencyList.Add(item);
+				map.Nodes[num, item + 1].FollowerList.Add(item);
 			}
 		}
 	}

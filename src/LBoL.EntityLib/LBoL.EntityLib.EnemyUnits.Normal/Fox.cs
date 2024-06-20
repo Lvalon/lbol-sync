@@ -21,7 +21,7 @@ public sealed class Fox : EnemyUnit
 		Debuff
 	}
 
-	private int chatIndicator;
+	private int _chatIndicator;
 
 	private MoveType Next { get; set; }
 
@@ -30,7 +30,7 @@ public sealed class Fox : EnemyUnit
 		Next = MoveType.Debuff;
 		CountDown = 2;
 		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
-		chatIndicator = UnityEngine.Random.Range(1, 3);
+		_chatIndicator = UnityEngine.Random.Range(1, 3);
 	}
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
@@ -45,8 +45,8 @@ public sealed class Fox : EnemyUnit
 		PlayerUnit player = Battle.Player;
 		int? limit = 3;
 		yield return new ApplyStatusEffectAction<FoxCharm>(player, null, null, null, limit);
-		yield return PerformAction.Chat(this, ("Chat.Fox" + chatIndicator).Localize(), 3f, 0f, 2f);
-		chatIndicator = 3 - chatIndicator;
+		yield return PerformAction.Chat(this, ("Chat.Fox" + _chatIndicator).Localize(), 3f, 0f, 2f);
+		_chatIndicator = 3 - _chatIndicator;
 	}
 
 	private IEnumerable<BattleAction> SpellActions()
@@ -59,8 +59,8 @@ public sealed class Fox : EnemyUnit
 		int? duration = Power;
 		yield return new ApplyStatusEffectAction<Weak>(player, null, duration, null, null, 0f, startAutoDecreasing: false);
 		yield return new ApplyStatusEffectAction<Firepower>(this, Power);
-		yield return PerformAction.Chat(this, ("Chat.Fox" + chatIndicator).Localize(), 3f, 0f, 1f);
-		chatIndicator = 3 - chatIndicator;
+		yield return PerformAction.Chat(this, ("Chat.Fox" + _chatIndicator).Localize(), 3f, 0f, 1f);
+		_chatIndicator = 3 - _chatIndicator;
 	}
 
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()

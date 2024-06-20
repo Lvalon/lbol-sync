@@ -77,7 +77,7 @@ Explain:
     這是為了防止彩色基礎法術力過於干擾你的牌池，以至於你不願意選擇「賢者之石」。
 
     * 光耀展品：空白卡牌 會直接讓規則 3 失效。
-    * 一張總費用不少於 5 的卡牌，其數字費用部分<sprite="ManaSprite" name="X">不受規則 1 約束。它們往往具備減少數字費用的辦法。
+    * 一張總費用大於 5 的卡牌，其數字費用部分<sprite="ManaSprite" name="X">不受規則 1 約束。它們往往具備減少數字費用的辦法。
   LoseShinning: '即便是失去了初始展品，你也能獲取正在操控角色的專屬卡牌。'
   RemiliaMeet: |-
     1.替換為相同費用的吸血牌。
@@ -242,6 +242,7 @@ Museum:
   HiddenDescription: 這個成就的細節在解鎖後才會顯示。
   TextFilterHint: 檢索文本
 
+  ManaFilterHint: 如果你只想查看包含藍白雙色的卡牌，請勾選藍色、白色和彩色法力圖標。
 Lifetime:
   Title: 生涯數據
   HighestBp: 最高得點<sprite="Point" name="Point">
@@ -283,14 +284,14 @@ Setting:
   Keyword: 關鍵字詳略
   KeywordDescription: |-
     簡潔模式下不顯示關聯到的基礎關鍵字，推薦熟悉遊戲後使用。
-    火力，靈力，格擋，護盾，閃避，精準，彩色，升級，能力。
+    火力、靈力、格擋、護盾、閃避、精準、彩色、升級、能力、混血費用。
   Detailed: 詳盡
   Brief: 簡潔
   DontShow: 不顯示
   Illustrator: 插畫師名字
   IllustratorDescription: 是否在卡牌中顯示插畫師的名字。
-  TooltipSize: Tooltip 大小
-  TooltipSizeDescription: 調整卡牌、展品等提示框的整體大小。
+  TooltipSize: 提示框文本大小
+  TooltipSizeDescription: "調整卡牌、展品等提示框的整體大小，也會影響敵人意圖的傷害文字大小。\n默認設置爲「小」，建議在遊戲分辨率較低時調整爲「大」。"
   Large: 大
   Small: 小
   Show: 顯示
@@ -576,6 +577,7 @@ Cards:
   IsUpgraded: 此卡牌已升級
   UnUpgradable: 此卡牌不可升級
 
+  NotInPool: 此卡牌不屬於「總獎勵卡池」
 Reward:
   Headers:
   - 太好了

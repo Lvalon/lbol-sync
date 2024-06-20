@@ -227,7 +227,7 @@ public abstract class Stage : GameEntity
 		station.Stage = this;
 		station.Level = node.X;
 		station.Act = node.Act;
-		if (node.AdjacencyList.Empty())
+		if (node.FollowerList.Empty())
 		{
 			station.IsStageEnd = true;
 			if (IsTrueEndFinalStage)

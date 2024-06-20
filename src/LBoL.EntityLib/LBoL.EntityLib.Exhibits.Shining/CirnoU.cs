@@ -20,7 +20,7 @@ public sealed class CirnoU : ShiningExhibit
 		if (Battle.Player.TurnCounter == 1)
 		{
 			NotifyActivating();
-			yield return new AddCardsToHandAction(Library.CreateCards<Ice>(Value1));
+			yield return new AddCardsToHandAction(Library.CreateCards<IceWing>(Value1));
 		}
 	}
 }

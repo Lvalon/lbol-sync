@@ -110,6 +110,44 @@ public class EffectWidget : MonoBehaviour
 		trailRendererElements = list2.ToArray();
 	}
 
+	public void CheckColor(string path)
+	{
+		ParticleSystemElement[] array = particleSystemElements;
+		foreach (ParticleSystemElement particleSystemElement in array)
+		{
+			if (!particleSystemElement.changeColor)
+			{
+				continue;
+			}
+			ParticleSystem particleSystem = particleSystemElement.particleSystem;
+			ParticleSystem.MainModule main = particleSystem.main;
+			switch (main.startColor.mode)
+			{
+			default:
+				Debug.LogWarning(path + " particleSystemElements" + $" Changing color of type {main.startColor.mode} in MainColor not supported");
+				break;
+			case ParticleSystemGradientMode.Color:
+			case ParticleSystemGradientMode.Gradient:
+			case ParticleSystemGradientMode.TwoColors:
+			case ParticleSystemGradientMode.RandomColor:
+				break;
+			}
+			if (particleSystem.colorOverLifetime.enabled)
+			{
+				ParticleSystem.ColorOverLifetimeModule colorOverLifetime = particleSystem.colorOverLifetime;
+				switch (colorOverLifetime.color.mode)
+				{
+				case ParticleSystemGradientMode.Color:
+				case ParticleSystemGradientMode.Gradient:
+				case ParticleSystemGradientMode.TwoColors:
+				case ParticleSystemGradientMode.RandomColor:
+					continue;
+				}
+				Debug.LogWarning(path + " particleSystemElements" + $"Changing color of type {colorOverLifetime.color.mode} not in ColorOverLifeTime supported");
+			}
+		}
+	}
+
 	public void ResetColors()
 	{
 		for (int i = 0; i < particleSystemElements.Length; i++)
@@ -153,8 +191,16 @@ public class EffectWidget : MonoBehaviour
 			case ParticleSystemGradientMode.RandomColor:
 				main.startColor = ReplaceHue(main.startColor.gradient, hue, isDecolor);
 				break;
+			case ParticleSystemGradientMode.TwoColors:
+			{
+				ParticleSystem.MinMaxGradient startColor = main.startColor;
+				startColor.colorMin = ReplaceHue(startColor.colorMin, hue, isDecolor);
+				startColor.colorMax = ReplaceHue(startColor.colorMax, hue, isDecolor);
+				main.startColor = startColor;
+				break;
+			}
 			default:
-				Debug.LogWarning($"Changing color of type {main.startColor.mode} not supported");
+				Debug.LogWarning($"Changing color of type {main.startColor.mode} in MainColor not supported");
 				break;
 			}
 			if (particleSystem.colorOverLifetime.enabled)
@@ -171,8 +217,16 @@ public class EffectWidget : MonoBehaviour
 				case ParticleSystemGradientMode.RandomColor:
 					colorOverLifetime.color = ReplaceHue(colorOverLifetime.color.gradient, hue, isDecolor);
 					break;
+				case ParticleSystemGradientMode.TwoColors:
+				{
+					ParticleSystem.MinMaxGradient startColor2 = main.startColor;
+					startColor2.colorMin = ReplaceHue(startColor2.colorMin, hue, isDecolor);
+					startColor2.colorMax = ReplaceHue(startColor2.colorMax, hue, isDecolor);
+					main.startColor = startColor2;
+					break;
+				}
 				default:
-					Debug.LogWarning("particleSystemElements" + $"Changing color of type {colorOverLifetime.color.mode} not supported");
+					Debug.LogWarning("particleSystemElements" + $"Changing color of type {colorOverLifetime.color.mode} not in ColorOverLifeTime supported");
 					break;
 				}
 			}
@@ -236,5 +290,14 @@ public class EffectWidget : MonoBehaviour
 			}
 		}
 		UnityEngine.Object.Destroy(gameObject, 3f);
+	}
+
+	public void SetSortingOrder(int order)
+	{
+		ParticleSystemElement[] array = particleSystemElements;
+		for (int i = 0; i < array.Length; i++)
+		{
+			array[i].particleSystem.GetComponent<Renderer>().sortingOrder = order;
+		}
 	}
 }

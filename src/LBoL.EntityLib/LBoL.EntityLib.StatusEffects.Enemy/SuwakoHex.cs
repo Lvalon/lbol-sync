@@ -15,20 +15,39 @@ namespace LBoL.EntityLib.StatusEffects.Enemy;
 [UsedImplicitly]
 public sealed class SuwakoHex : StatusEffect
 {
+	private bool _active;
+
+	private string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
+
+	protected override string GetBaseDescription()
+	{
+		if (!_active)
+		{
+			return ExtraDescription;
+		}
+		return base.GetBaseDescription();
+	}
+
 	protected override void OnAdded(Unit unit)
 	{
+		_active = true;
+		HandleOwnerEvent(Owner.TurnEnded, (UnitEventArgs _) =>
+		{
+			_active = true;
+		});
 		ReactOwnerEvent(Battle.Player.TurnStarted, OnPlayerTurnStarted);
 	}
 
 	private IEnumerable<BattleAction> OnPlayerTurnStarted(UnitEventArgs args)
 	{
-		if (Battle.BattleShouldEnd)
+		if (Battle.BattleShouldEnd || !_active)
 		{
 			yield break;
 		}
 		List<Card> cards = Battle.HandZone.Where((Card card2) => !(card2 is Frog)).ToList();
 		if (cards.Count > 0)
 		{
+			_active = false;
 			yield return PerformAction.Wait(0.2f, unscale: true);
 			NotifyActivating();
 			yield return PerformAction.UiSound("Frog");

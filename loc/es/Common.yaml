@@ -76,10 +76,11 @@ Explain:
     \ base|, incluso si pudieras pagar <sprite=\"ManaSprite\" name=\"B\"><sprite=\"\
     ManaSprite\" name=\"P\"> para usarla.\n\n P.S.\n |Carta Blanca|, una |Exhibición\
     \ Brillante|, permite encontrar cartas de |p:cualquier color|.\nCartas con un\
-    \ coste total de 5 o más y tienen un componente de coste de maná genérico |d:(<sprite=\"\
-    ManaSprite\" name=\"1\">, <sprite=\"ManaSprite\" name=\"2\">, etc.)| todavía se\
-    \ puede encontrar incluso si no hay suficiente maná en el |base de maná| para\
-    \ jugarlo Hay varias formas de reducir el coste de maná de estas cartas."
+    \ coste total superior a 5 y que tienen un componente de coste de maná genérico\
+    \ |d:(<sprite=\"ManaSprite\" name=\"1\">, <sprite=\"ManaSprite\" name=\"2\">,\
+    \ etc.)| todavía se puede encontrar incluso si no hay suficiente maná en el |base\
+    \ de maná| para jugarlo Hay varias formas de reducir el coste de maná de estas\
+    \ cartas."
   LoseShinning: Siempre puedes encontrar cartas exclusivas del personaje con el que
     estás jugando, incluso si pierdes su |Exhibición Inicial|.
   RemiliaMeet: "1. Reemplaza las cartas con el mismo coste.\n2. Mantiene la Mejora\
@@ -207,7 +208,7 @@ MainMenu:
   Changelog: Registro de Cambios
   Credits: Créditos
   StartDate: <size=80%>Fecha de inicio
-  PlayedTime: <size=80%>Tiempo Jugado
+  PlayedTime: <size=80%>Tiempo de Juego
   NewGame: Nueva Partida
   RestoreGame: Continuar Partida
   SelectProfile: Seleccionar Perfil
@@ -326,9 +327,11 @@ Setting:
     \ más rápido.\nAfecta la velocidad de las animaciones de los personajes y del\
     \ danmaku. No afecta la velocidad de los elementos de la interfaz de usuario."
   Illustrator: Créditos en la Ilustración
-  TooltipSize: Descripción Emergente
-  TooltipSizeDescription: Ajusta el tamaño general de la información sobre herramientas
-    para cartas, Exhibiciones, etc.
+  TooltipSize: <size=75%>Tamaño de la Descripción Emergente
+  TooltipSizeDescription: "Ajusta el tamaño general de la información sobre los consejos\
+    \ para las cartas, Exhibiciones, daño por la intención de ataque, etc.\nEl tamaño\
+    \ por defecto es \"Pequeño\", pero se recomienda cambiarlo a \"Grande\" si se\
+    \ juega con una resolución baja."
   DontShow: Apagado
   AnimatingEnvironment: Entorno Animado
   AnimatingEnvironmentDescription: Muestra fondos dinámicos en la brecha de Yukari
@@ -354,7 +357,8 @@ Setting:
     \ de información para las palabras clave y mecánicas comunes.\n|r:Recomendado\
     \ solo para jugadores experimentados.|\n|d:(Las palabras clave y mecánicas comunes\
     \ incluyen ||Poder||d:,| |Espíritu||d:,| |Bloqueo||d:,| |Barrera||d:,| |Evasión||d:,|\
-    \ |Certero||d:,| |Maná Filosofal||d:,| |Mejora| |d:y| |Habilidades||d:.)|"
+    \ |Certero||d:,| |Maná Filosofal||d:,| |Mejora| |d:,| |Habilidades| |d:y| |Coste\
+    \ Híbrido||d:.)|"
   Detailed: <size=90%>Detallado
   Brief: Corto
   Large: Grande
@@ -452,6 +456,10 @@ Museum:
   Hidden: Oculto
   HiddenDescription: Los detalles de este logro no se revelarán hasta que se desbloquee.
   TextFilterHint: Buscar
+  ManaFilterHint: "Para limitar las cartas a una combinación específica de dos colores,\
+    \ haz clic en los colores que desee y <sprite=\"ManaSprite\" name=\"P\">.\nEjemplo:\
+    \ Para cartas Blancas/Azules, haz clic <sprite=\"ManaSprite\" name=\"W\">, <sprite=\"\
+    ManaSprite\" name=\"U\">, <sprite=\"ManaSprite\" name=\"P\">."
 System:
   EA: 'Acceso Anticipado: No representa la calidad final.'
   NoJadeBox:
@@ -675,6 +683,7 @@ Cards:
   TransformDialog: ¿Transformar esta carta?
   UpgradePrice: "Coste: {0} <sprite=\"Gold\" name=\"gold\">\nDinero: {1} <sprite=\"\
     Gold\" name=\"gold\">"
+  NotInPool: No esta en el grupo de Recompensas de Cartas
 CardDetail:
   Sketch: Inacabado
   Illustrator: 'Artista:'
@@ -699,7 +708,7 @@ ErrorChat:
   EmptyDraw: La pila de robo esta vacía.
   NoCardByMama: No existe tal carta con el coste mostrado.
   LowLoyalty: No tengo suficiente Influencia con esta compañera.
-  CardHuiye: No se puede reiniciar.
+  CardHuiye: El tiempo se ha terminado.
   CardJinzi: El doppelganger ya ha hecho bastante.
   NoAbilityCardInHand: No hay cartas de habilidad en la mano.
 TopInfo:

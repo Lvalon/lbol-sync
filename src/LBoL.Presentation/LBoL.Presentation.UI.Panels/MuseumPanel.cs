@@ -655,7 +655,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			{
 				list.Add(item);
 			}
-			if (Enumerable.Contains(array, ManaColor.Any))
+			if (Enumerable.Contains(array, ManaColor.Philosophy))
 			{
 				if (cardConfig.Colors.Count > 1 && cardConfig.Colors.Intersect(array).ToArray().Length >= array.Length - 1)
 				{

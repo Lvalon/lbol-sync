@@ -485,6 +485,13 @@ public class MapPanel : UiPanel, IInputActionHandler
 			mapNodeWidget.Grid = _map.Type switch
 			{
 				GameMap.UiType.SingleRoute => new Vector2((float)mapNode.X * 600f + 800f, (float)mapNode.Y * 350f), 
+				GameMap.UiType.ThreeRoute => (Vector2)(mapNode.Y switch
+				{
+					0 => new Vector3((float)mapNode.X * 600f + 800f, 0f), 
+					1 => new Vector3((float)mapNode.X * 600f + 800f, 350f), 
+					2 => new Vector3((float)mapNode.X * 600f + 800f, -350f), 
+					_ => throw new ArgumentOutOfRangeException(), 
+				}), 
 				GameMap.UiType.NormalGame => (Vector2)((mapNode.Y == 0) ? new Vector3((float)mapNode.X * 600f + 800f, 0f) : new Vector3((float)mapNode.X * 600f + 800f, ((float)mapNode.Y - 2.5f) * 350f)), 
 				_ => throw new ArgumentOutOfRangeException(), 
 			};
@@ -512,14 +519,14 @@ public class MapPanel : UiPanel, IInputActionHandler
 				continue;
 			}
 			mapNodeWidget2.transform.localPosition = mapNodeWidget2.Grid;
-			if (mapNodeWidget2.MapNode.AdjacencyList.Count <= 0)
+			if (mapNodeWidget2.MapNode.FollowerList.Count <= 0)
 			{
 				continue;
 			}
-			foreach (int adjacency in mapNodeWidget2.MapNode.AdjacencyList)
+			foreach (int follower in mapNodeWidget2.MapNode.FollowerList)
 			{
 				MapLineWidget mapLineWidget = UnityEngine.Object.Instantiate(lineTemplate, lineHolder);
-				MapNodeWidget mapNodeWidget3 = _mapNodeWidgets[mapNodeWidget2.MapNode.X + 1, adjacency];
+				MapNodeWidget mapNodeWidget3 = _mapNodeWidgets[mapNodeWidget2.MapNode.X + 1, follower];
 				mapLineWidget.Initialize(mapNodeWidget2, mapNodeWidget3, randomGen);
 				_mapLineWidgets.Add(new EdgeKey(mapNodeWidget2.X, mapNodeWidget2.Y, mapNodeWidget3.X, mapNodeWidget3.Y), mapLineWidget);
 			}

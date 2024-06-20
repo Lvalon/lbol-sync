@@ -12,6 +12,8 @@ public sealed class YukariAttack : Card
 {
 	private bool TurnEndReturn { get; set; }
 
+	protected override int AdditionalDamage => GrowCount * Value2;
+
 	protected override void SetGuns()
 	{
 		CardGuns = new Guns(GunName, Value1);

@@ -19,7 +19,7 @@ public sealed class KongxiangshangSe : StatusEffect
 	{
 		if (args.Card.IsBasic && args.Card.CardType == CardType.Defense)
 		{
-			yield return new ApplyStatusEffectAction<MindPeace>(Owner);
+			yield return new ApplyStatusEffectAction<MoodPeace>(Owner);
 		}
 	}
 }

@@ -249,12 +249,17 @@ public sealed class UnitInfoWidget : MonoBehaviour
 		string text = list.FirstOrDefault((string s) => !s.IsNullOrEmpty());
 		moveNameText.text = text;
 		moveNameText.gameObject.SetActive(!text.IsNullOrEmpty());
+		UpdatePosition();
+	}
+
+	private void UpdatePosition()
+	{
 		float num = (0f - _intentionWidgets.Sum((IntentionWidget intention) => intention.GetWidth())) / 2f;
-		foreach (IntentionWidget intentionWidget2 in _intentionWidgets)
+		foreach (IntentionWidget intentionWidget in _intentionWidgets)
 		{
-			RectTransform rectTransform = (RectTransform)intentionWidget2.transform;
+			RectTransform rectTransform = (RectTransform)intentionWidget.transform;
 			rectTransform.anchoredPosition = new Vector2(num + rectTransform.sizeDelta.x / 2f, 0f);
-			num += intentionWidget2.GetWidth();
+			num += intentionWidget.GetWidth();
 		}
 	}
 
@@ -270,6 +275,7 @@ public sealed class UnitInfoWidget : MonoBehaviour
 		{
 			intentionWidget.UpdateProperties();
 		}
+		UpdatePosition();
 	}
 
 	public void SetMoveOrder(int order)

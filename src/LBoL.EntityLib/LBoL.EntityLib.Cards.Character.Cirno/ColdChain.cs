@@ -14,12 +14,12 @@ public sealed class ColdChain : Card
 {
 	public override Interaction Precondition()
 	{
-		IReadOnlyList<Card> drawZoneIndexOrder = Battle.DrawZoneIndexOrder;
-		if (drawZoneIndexOrder.Count <= 0)
+		IReadOnlyList<Card> drawZoneToShow = Battle.DrawZoneToShow;
+		if (drawZoneToShow.Count <= 0)
 		{
 			return null;
 		}
-		return new SelectCardInteraction(0, Value1, drawZoneIndexOrder);
+		return new SelectCardInteraction(0, Value1, drawZoneToShow);
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
@@ -31,7 +31,6 @@ public sealed class ColdChain : Card
 		}
 		foreach (Card item in readOnlyList)
 		{
-			item.IsRetain = true;
 			yield return new MoveCardAction(item, CardZone.Hand);
 		}
 	}

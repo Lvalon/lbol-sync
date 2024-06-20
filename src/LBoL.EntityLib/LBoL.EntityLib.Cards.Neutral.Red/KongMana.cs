@@ -14,14 +14,14 @@ namespace LBoL.EntityLib.Cards.Neutral.Red;
 [UsedImplicitly]
 public sealed class KongMana : Card
 {
-	private Card oneTargetHand;
+	private Card _oneTargetHand;
 
 	public override Interaction Precondition()
 	{
 		List<Card> list = Battle.HandZone.Where((Card hand) => hand != this).ToList();
 		if (list.Count == 1)
 		{
-			oneTargetHand = list[0];
+			_oneTargetHand = list[0];
 		}
 		if (list.Count <= 1)
 		{
@@ -38,14 +38,14 @@ public sealed class KongMana : Card
 			if (card != null)
 			{
 				yield return new ExileCardAction(card);
-				yield return new GainManaAction(card.ConfigCostAnyToColorless(baseCost: false));
+				yield return new GainManaAction(card.CostToMana(baseCost: false));
 			}
 		}
-		else if (oneTargetHand != null)
+		else if (_oneTargetHand != null)
 		{
-			yield return new ExileCardAction(oneTargetHand);
-			yield return new GainManaAction(oneTargetHand.ConfigCostAnyToColorless(baseCost: false));
-			oneTargetHand = null;
+			yield return new ExileCardAction(_oneTargetHand);
+			yield return new GainManaAction(_oneTargetHand.CostToMana(baseCost: false));
+			_oneTargetHand = null;
 		}
 		yield return new AddCardsToHandAction(Library.CreateCard<PManaCard>());
 	}

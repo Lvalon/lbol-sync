@@ -14,7 +14,7 @@ public sealed class SakuyaSleep : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return new AddCardsToHandAction(Library.CreateCard<PManaCard>());
+		yield return new AddCardsToHandAction(Library.CreateCard<WManaCard>());
 		if (!IsUpgraded)
 		{
 			yield return new RequestEndPlayerTurnAction();

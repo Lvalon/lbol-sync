@@ -44,8 +44,6 @@ public static class ConfigDataManager
 
 	internal static readonly BaseManaGroupConverter LBoL_Base_BaseManaGroup = new BaseManaGroupConverter();
 
-	internal static readonly CostColorConverter LBoL_Base_CostColor = new CostColorConverter();
-
 	internal static readonly ManaColorConverter LBoL_Base_ManaColor = new ManaColorConverter();
 
 	internal static readonly ManaGroupConverter LBoL_Base_ManaGroup = new ManaGroupConverter();

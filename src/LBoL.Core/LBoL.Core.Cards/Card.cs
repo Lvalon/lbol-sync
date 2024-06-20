@@ -241,7 +241,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 	}
 
 	[UsedImplicitly]
-	public BlockInfo Block => new BlockInfo(RawBlock);
+	public virtual BlockInfo Block => new BlockInfo(RawBlock);
 
 	[UsedImplicitly]
 	public virtual int RawBlock => BasicCardModify(ConfigBlock + AdditionalBlock + DeltaBlock);
@@ -467,7 +467,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 				return ForceCost;
 			}
 			ManaGroup corrected = (TurnCost + AdditionalCost + AuraCost).Corrected;
-			corrected = (IsPurified ? corrected.WithoutTrivial() : corrected);
+			corrected = (IsPurified ? corrected.Purified() : corrected);
 			BattleController battle = Battle;
 			if (battle != null && battle.ManaFreezeLevel > 0 && Zone == CardZone.Hand)
 			{
@@ -1212,18 +1212,8 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 			break;
 		}
 		case CardType.Ability:
-			if (IsEcho && !IsCopy)
-			{
-				IsEcho = false;
-				Card clone = CloneBattleCard();
-				clone.IsExile = true;
-				yield return new RemoveCardAction(this);
-				yield return new AddCardsToHandAction(clone);
-			}
-			else
-			{
-				yield return new RemoveCardAction(this);
-			}
+			yield return EchoCloneAction();
+			yield return new RemoveCardAction(this);
 			yield break;
 		case CardType.Friend:
 			if (Summoning)
@@ -1241,38 +1231,16 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 						yield return new MoveCardAction(this, CardZone.Discard);
 					}
 				}
-				if (IsEcho && !IsCopy)
-				{
-					IsEcho = false;
-					Card card = CloneBattleCard();
-					card.IsExile = true;
-					yield return new AddCardsToHandAction(card);
-				}
 			}
 			else if (UltimateUsed || Loyalty == 0)
 			{
-				if (IsEcho && !IsCopy)
-				{
-					IsEcho = false;
-					Card card2 = CloneBattleCard();
-					card2.IsExile = true;
-					yield return new AddCardsToHandAction(card2);
-				}
+				yield return EchoCloneAction();
 				yield return new RemoveCardAction(this);
-			}
-			else
-			{
-				yield return new MoveCardAction(this, CardZone.Discard);
-				if (IsEcho && !IsCopy)
-				{
-					IsEcho = false;
-					Card card3 = CloneBattleCard();
-					card3.IsExile = true;
-					yield return new AddCardsToHandAction(card3);
-				}
+				yield break;
 			}
 			break;
 		}
+		yield return EchoCloneAction();
 		if (IsExile)
 		{
 			yield return new ExileCardAction(this);
@@ -1281,19 +1249,24 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		{
 			yield return new MoveCardAction(this, CardZone.Discard);
 		}
-		if (IsEcho && !IsCopy)
-		{
-			IsEcho = false;
-			Card card4 = CloneBattleCard();
-			card4.IsExile = true;
-			yield return new AddCardsToHandAction(card4);
-		}
 		int playCount = PlayCount + 1;
 		PlayCount = playCount;
 		if (IsDebut)
 		{
 			DebutCardPlayedOnce = true;
 		}
+	}
+
+	protected BattleAction EchoCloneAction()
+	{
+		if (IsEcho && !IsCopy)
+		{
+			IsEcho = false;
+			Card card = CloneBattleCard();
+			card.IsExile = true;
+			return new AddCardsToHandAction(card);
+		}
+		return null;
 	}
 
 	public virtual void Upgrade()
@@ -1330,30 +1303,62 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 		ManaGroup cost = Config.Cost;
 		ManaGroup value = Config.UpgradedCost.Value;
-		DecreaseBaseCost(cost - value);
-		int num = 0;
-		foreach (ManaColor singleColor in ManaColors.SingleColors)
+		ManaGroup cost2 = cost - value;
+		DecreaseBaseCost(cost2);
+		if (cost2.Hybrid < 0)
 		{
-			if (BaseCost.GetValue(singleColor) < 0)
+			int num = 0;
+			foreach (ManaColor trivialColor in ManaColors.TrivialColors)
 			{
-				num -= BaseCost.GetValue(singleColor);
+				if (BaseCost.GetValue(trivialColor) < 0)
+				{
+					num -= BaseCost.GetValue(trivialColor);
+				}
+			}
+			if (num > 0)
+			{
+				DecreaseBaseCost(ManaGroup.Hybrids(num, value.Hybrid));
+			}
+			num = 0;
+			foreach (ManaColor trivialColor2 in ManaColors.TrivialColors)
+			{
+				if (TurnCostDelta.GetValue(trivialColor2) < 0)
+				{
+					num -= TurnCostDelta.GetValue(trivialColor2);
+				}
+			}
+			if (num > 0)
+			{
+				DecreaseTurnCost(ManaGroup.Hybrids(num, value.Hybrid));
 			}
 		}
-		if (num > 0)
+		if (cost2.Any >= 0)
 		{
-			DecreaseBaseCost(ManaGroup.Anys(num));
+			return;
 		}
-		num = 0;
-		foreach (ManaColor singleColor2 in ManaColors.SingleColors)
+		int num2 = 0;
+		foreach (ManaColor item in ManaColors.SingleColorsWithHybrid)
 		{
-			if (TurnCostDelta.GetValue(singleColor2) < 0)
+			if (BaseCost.GetValue(item) < 0)
 			{
-				num -= TurnCostDelta.GetValue(singleColor2);
+				num2 -= BaseCost.GetValue(item);
 			}
 		}
-		if (num > 0)
+		if (num2 > 0)
 		{
-			DecreaseTurnCost(ManaGroup.Anys(num));
+			DecreaseBaseCost(ManaGroup.Anys(num2));
+		}
+		num2 = 0;
+		foreach (ManaColor item2 in ManaColors.SingleColorsWithHybrid)
+		{
+			if (TurnCostDelta.GetValue(item2) < 0)
+			{
+				num2 -= TurnCostDelta.GetValue(item2);
+			}
+		}
+		if (num2 > 0)
+		{
+			DecreaseTurnCost(ManaGroup.Anys(num2));
 		}
 	}
 
@@ -2181,13 +2186,13 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		return pooledMana;
 	}
 
-	public ManaGroup ConfigCostAnyToColorless(bool baseCost)
+	public ManaGroup CostToMana(bool baseCost)
 	{
 		if (!baseCost && !IsXCost)
 		{
-			return Cost.AnyToColorless();
+			return Cost.CostToMana();
 		}
-		return ConfigCost.AnyToColorless();
+		return ConfigCost.CostToMana();
 	}
 
 	public void SetTurnCost(ManaGroup cost)
@@ -2328,6 +2333,24 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		{
 			keyword |= Keyword.XCost;
 		}
+		if (IsUpgraded)
+		{
+			if (config.UpgradedCost.HasValue || config.Cost.Hybrid <= 0)
+			{
+				ManaGroup? upgradedCost = config.UpgradedCost;
+				if (!upgradedCost.HasValue || upgradedCost.GetValueOrDefault().Hybrid <= 0)
+				{
+					goto IL_015b;
+				}
+			}
+			keyword |= Keyword.HybridCost;
+		}
+		else if (config.Cost.Hybrid > 0)
+		{
+			keyword |= Keyword.HybridCost;
+		}
+		goto IL_015b;
+		IL_015b:
 		foreach (IDisplayWord item in Library.InternalEnumerateDisplayWords(GameRun, keyword, initEffects, verbose, Keywords))
 		{
 			yield return item;

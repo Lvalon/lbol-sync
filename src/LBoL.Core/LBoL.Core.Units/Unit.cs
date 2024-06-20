@@ -135,6 +135,10 @@ public abstract class Unit : GameEntity
 
 	public GameEvent<StatusEffectEventArgs> StatusEffectChanged { get; } = new GameEvent<StatusEffectEventArgs>();
 
+	public GameEvent<MoodChangeEventArgs> MoodChanging { get; } = new GameEvent<MoodChangeEventArgs>();
+
+	public GameEvent<MoodChangeEventArgs> MoodChanged { get; } = new GameEvent<MoodChangeEventArgs>();
+
 	public GameEvent<DieEventArgs> Dying { get; } = new GameEvent<DieEventArgs>();
 
 	public GameEvent<DieEventArgs> Died { get; } = new GameEvent<DieEventArgs>();

@@ -30,7 +30,7 @@ public sealed class FairyWrath : Card
 		yield return AttackAction(selector);
 		if (!Battle.BattleShouldEnd && PlayInTriggered)
 		{
-			yield return new AddCardsToHandAction(Library.CreateCards<SummerFlower>(Value1, IsUpgraded));
+			yield return new AddCardsToHandAction(Library.CreateCards<SummerFlower>(Value1));
 		}
 	}
 }

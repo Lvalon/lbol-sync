@@ -7,6 +7,7 @@ using LBoL.Base.Extensions;
 using LBoL.ConfigData;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
+using LBoL.Core.Exhibits;
 using LBoL.Core.Randoms;
 using LBoL.Core.Stats;
 using LBoL.Core.StatusEffects;
@@ -94,6 +95,18 @@ public class BattleController
 	public IReadOnlyList<Card> DrawZone => _drawZone.AsReadOnly();
 
 	public IReadOnlyList<Card> DrawZoneIndexOrder => _drawZone.OrderBy((Card card) => card.Config.Index).ToList().AsReadOnly();
+
+	public IReadOnlyList<Card> DrawZoneToShow
+	{
+		get
+		{
+			if (GameRun.CanViewDrawZoneActualOrder <= 0)
+			{
+				return DrawZoneIndexOrder;
+			}
+			return DrawZone;
+		}
+	}
 
 	public IReadOnlyList<Card> HandZone => _handZone.AsReadOnly();
 
@@ -818,7 +831,25 @@ public class BattleController
 		{
 			React(new TriggerAllDollsPassiveAction(), null, ActionCause.TurnEnd);
 		}
-		int num = DrawCardCount.Clamp(0, MaxHand);
+		int num = DrawCardCount;
+		if (Player.TurnCounter == 1)
+		{
+			int num2 = DrawZone.Count((Card card2) => card2.IsInitial);
+			if (Player.HasExhibit<ZhinengYinxiang>())
+			{
+				int? id = GameRun.Player.GetExhibit<ZhinengYinxiang>().CardInstanceId;
+				if (id.HasValue)
+				{
+					Card card = DrawZone.FirstOrDefault((Card card2) => card2.InstanceId == id);
+					if (card != null && !card.IsInitial)
+					{
+						num2++;
+					}
+				}
+			}
+			num = Math.Max(num, num2);
+		}
+		num = num.Clamp(0, MaxHand);
 		if (num > 0)
 		{
 			React(new DrawManyCardAction(num), null, ActionCause.TurnStart);
@@ -1154,6 +1185,8 @@ public class BattleController
 			Shield = baseShield,
 			ActionSource = actionSource,
 			Type = type,
+			HasBlock = (baseBlock > 0f),
+			HasShield = (baseShield > 0f),
 			Cause = ActionCause.OnlyCalculate
 		};
 		Player.BlockShieldCasting.Execute(e);

@@ -24,6 +24,6 @@ public sealed class BattleAdvTest : Stage
 
 	public override GameMap CreateMap()
 	{
-		return GameMap.CreateSingleRoute(Boss.Id, StationType.BattleAdvTest, StationType.BattleAdvTest, StationType.BattleAdvTest, StationType.BattleAdvTest, StationType.BattleAdvTest, StationType.Boss);
+		return GameMap.CreateThreeRoute(Boss.Id, StationType.BattleAdvTest, StationType.Shop, StationType.Gap, StationType.BattleAdvTest, StationType.Shop, StationType.Gap, StationType.BattleAdvTest, StationType.Shop, StationType.Gap, StationType.BattleAdvTest, StationType.Shop, StationType.Gap);
 	}
 }
