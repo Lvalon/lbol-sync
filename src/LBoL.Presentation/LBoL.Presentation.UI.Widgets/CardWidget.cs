@@ -853,7 +853,7 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		{
 			_edgeAfford = UnityEngine.Object.Instantiate(edgeAfford, effectFront);
 			float r = UnityEngine.Random.Range(0f, 1f);
-			_edgeAfford.GetComponent<Image>().color = new Color(r, 0.25f, 1f, 0.5f);
+			_edgeAfford.GetComponent<Image>().color = new Color(r, 0.25f, 1f, 0.33f);
 		}
 		_edgeAfford.SetActive(b);
 	}
