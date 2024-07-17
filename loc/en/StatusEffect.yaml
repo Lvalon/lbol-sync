@@ -752,7 +752,7 @@ FairyTreeSe:
 NextTurnColdAll:
   Name: Winter is Coming
   Description: At the start of {OwnerName}'s next turn, apply |Cold| to each enemy
-    {Level} time.
+    {Level} time{Level:plural one='' other='s'}.
   Brief: At the start of {OwnerName}'s next turn, apply |Cold| to each enemy.
 MeilingAbilitySe:
   Description: '{PlayerName} gains twice as much |Firepower| and |Temporary Firepower|.'
@@ -864,8 +864,9 @@ FrozenThroneSe:
   Brief: At the start of {PlayerName}'s turn, if there's less than a number of |Ice
     Bullets| in the hand, add |Ice Bullets| to the hand until there are that many.
   Description: At the start of {PlayerName}'s turn, if there are {Level:plural one='no'
-    other='less than %'} |Ice Bullets| in the hand, add {Level} |Ice Bullet{Level:plural
-    one='' other='s'}| to the hand{Level:plural one='.' other=' until there are %.'}
+    other='less than %'} |Ice Bullets| in the hand, add {Level:plural one='an |Ice
+    Bullet|' other='|Ice Bullets|'} to the hand{Level:plural one='.' other=' until
+    there are %.'}
 IceMatrixSe:
   Name: Frozen Matrix
   Description: Whenever {PlayerName} applies |Cold| to an enemy, gain {Level} |Frost
