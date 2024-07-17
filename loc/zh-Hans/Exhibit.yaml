@@ -96,7 +96,7 @@ SakuyaW:
   Name: 备用的飞刀
   Description: |-
     提供基础法力{BaseMana}，|咲夜|的专属卡牌会加入牌池。
-    {PlayerName}的第一回合开始时，将 {Value1} 张|飞刀+|加入手中。
+    战斗开始和洗牌时，将 {Value1} 张|飞刀|洗入抽牌堆。
   FlavorText: 只要备品足够多，就不用把扔出去的飞刀再捡回来了。
 
 SakuyaU:
@@ -291,7 +291,7 @@ XianzheShi:
   Name: 贤者之石
   Description: |-
     提供基础法力{BaseMana}。
-    放弃卡牌奖励提高 {Value1} 点<sprite="Point" name="Gold">。
+    回合结束时不会失去|彩色法力|{Mana}。
   FlavorText: 虽说贤者之石是炼金术的终极追求，帕秋莉却把它们当弹幕发射。
 
 TaiguGouyu:
@@ -299,9 +299,7 @@ TaiguGouyu:
   Description: |-
     提供基础法力{BaseMana}。
     打出一张卡牌后，如果实际支付的法力总数不少于 {Value1} ，下回合开始时获得{Mana}。
-  FlavorText: |-
-    拥有的勾玉越多，最大生命值越高。
-    抱歉，开错游戏了。
+  FlavorText: 拥有的勾玉越多，最大生命值越高。
 
 KongbaiKapai:
   Name: 空白卡牌
@@ -334,12 +332,16 @@ YizangnuoWuzhi:
     击败精英敌人时，额外掉落一件|展品|。
   FlavorText: 可以用来打造各种神兵利器的神秘原料，产地是虹龙洞。
 
-LouguanJian:
-  Name: 楼观剑
+QicaiLianhua:
+  Name: 七色莲华
   Description: |-
-    {PlayerName}的第一回合开始时，获得{Mana}。
-    {PlayerName}造成攻击伤害后，施加 {Value1} 层|锁定|。
-  FlavorText: 「砍了！」
+    {PlayerName}的回合开始时，获得一点随机法力。
+    每场战斗中，拥有过所有七种颜色的法力时，将一张|e:彩光乱舞|加入手中。
+  ExtraDescription: |-
+    {PlayerName}的回合开始时，获得一点随机法力。
+    每场战斗中，拥有过所有七种颜色的法力时，将一张|e:彩光乱舞|加入手中。
+    已拥有：{ColorRecord}。
+  FlavorText: 中国功夫真的能做到这种事吗。
 
 He3:
   Name: 氦-3
@@ -602,8 +604,8 @@ ShoushiYubi:
 Saiqianxiang:
   Name: 赛钱箱
   Description: |-
-    获取时，获得 {Value2} 点<sprite="Point" name="Gold">。
     可以在隙间小屋|募捐|，获得 {Value1} 点<sprite="Point" name="Gold">。
+    放弃卡牌奖励提高 {Value2} 点<sprite="Point" name="Gold">。
   FlavorText: 里面是灵梦的全部财产。
 
 Shanbibu:
@@ -881,6 +883,11 @@ MaorongWanju:
   Name: 毛绒玩具
   Description: 所有|同伴|牌额外获得 {Value1} 点|支援度|。
   FlavorText: 「没有人能够抗拒摸摸它的诱惑。」
+
+LouguanJian:
+  Name: 楼观剑
+  Description: '{PlayerName}造成攻击伤害后，施加 {Value1} 层|锁定|。'
+  FlavorText: 「砍了！」
 
 WaijieYanjing:
   Name: 外界的高科技眼镜

@@ -129,8 +129,10 @@ public sealed class Yuyuko : EnemyUnit<IRinView>
 
 	private IEnumerable<BattleAction> SpellActions()
 	{
-		yield return new EnemyMoveAction(this, SpellCard);
-		yield return new DamageAction(this, Battle.Player, DamageInfo.Attack(Damage3), Gun3);
+		foreach (BattleAction item in AttackActions(null, Gun3, Damage3))
+		{
+			yield return item;
+		}
 		yield return new ApplyStatusEffectAction(typeof(YuyukoDeath), Battle.Player, 3, null, null, null, 0.2f);
 		CountDown = 4;
 	}

@@ -35,7 +35,10 @@ public sealed class QingeUpgrade : Card
 		{
 			if (item.InstanceId == card.InstanceId)
 			{
-				yield return new UpgradeCardAction(item);
+				if (item.CanUpgrade)
+				{
+					yield return new UpgradeCardAction(item);
+				}
 				break;
 			}
 		}

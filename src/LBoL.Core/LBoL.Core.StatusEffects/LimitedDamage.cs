@@ -34,5 +34,9 @@ public sealed class LimitedDamage : StatusEffect
 	private void OnDamageReceived(DamageEventArgs args)
 	{
 		Count -= args.DamageInfo.Damage.RoundToInt();
+		if (Count < 0)
+		{
+			Count = 0;
+		}
 	}
 }

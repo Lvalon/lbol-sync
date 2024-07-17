@@ -1,9 +1,11 @@
 using System.Collections.Generic;
 using JetBrains.Annotations;
+using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
+using LBoL.Core.StatusEffects;
 using UnityEngine;
 
 namespace LBoL.EntityLib.Cards.Neutral.Red;
@@ -20,11 +22,6 @@ public sealed class FourFlan : Card
 			return base.GetBaseDescription();
 		}
 		return ExtraDescription1;
-	}
-
-	protected override void SetGuns()
-	{
-		CardGuns = new Guns(GunName, Value1);
 	}
 
 	protected override void OnEnterBattle(BattleController battle)
@@ -54,6 +51,15 @@ public sealed class FourFlan : Card
 				Debug.LogError("Triggering BattleStarted while not in draw zone");
 			}
 			yield return new AddCardsToDrawZoneAction(cards, DrawZoneTarget.Random);
+		}
+	}
+
+	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
+	{
+		yield return AttackAction(selector);
+		if (!Battle.BattleShouldEnd)
+		{
+			yield return BuffAction<Firepower>(Value1);
 		}
 	}
 }

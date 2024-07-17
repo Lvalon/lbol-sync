@@ -24,7 +24,7 @@ public sealed class KosuzuBookstore : Adventure
 		}
 	}
 
-	private List<Type> Books = new List<Type>
+	private readonly List<Type> _books = new List<Type>
 	{
 		typeof(PulpFiction),
 		typeof(FixBook),
@@ -32,7 +32,7 @@ public sealed class KosuzuBookstore : Adventure
 		typeof(FirstAidBook)
 	};
 
-	private List<Type> ReturnBooks = new List<Type>
+	private readonly List<Type> _returnBooks = new List<Type>
 	{
 		typeof(HuanxiangxiangYuanqi),
 		typeof(Mengriji),
@@ -45,18 +45,18 @@ public sealed class KosuzuBookstore : Adventure
 	protected override void InitVariables(IVariableStorage storage)
 	{
 		storage.SetValue("$money", 120f);
-		Books.Shuffle(GameRun.AdventureRng);
+		_books.Shuffle(GameRun.AdventureRng);
 		if (GameRun.CurrentStage.Level >= 3)
 		{
 			storage.SetValue("$thirdBook", boolValue: true);
 		}
 		for (int i = 0; i < 3; i++)
 		{
-			Exhibit exhibit = LBoL.Core.Library.CreateExhibit(Books[i]);
+			Exhibit exhibit = LBoL.Core.Library.CreateExhibit(_books[i]);
 			storage.SetValue("$book" + i, exhibit.Id);
 		}
 		int num = 0;
-		foreach (Type returnBook in ReturnBooks)
+		foreach (Type returnBook in _returnBooks)
 		{
 			if (GameRun.Player.HasExhibit(returnBook))
 			{

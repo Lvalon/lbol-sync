@@ -633,7 +633,7 @@ public class AudioManager : Singleton<AudioManager>
 		if (!(newBgm == null))
 		{
 			yield return CoFadeOutBgm(fadeOutInterval);
-			_bgmSource.SetClip(newBgm, config.LoopStart.GetValueOrDefault(), config.LoopEnd ?? newBgm.length);
+			_bgmSource.SetClip(newBgm, config.LoopStart.GetValueOrDefault(), config.LoopEnd ?? newBgm.length, config.Volume);
 			_bgmSource.Layer0 = layer0;
 			_bgmSource.Play(start);
 			BgmChanged?.Invoke(config);

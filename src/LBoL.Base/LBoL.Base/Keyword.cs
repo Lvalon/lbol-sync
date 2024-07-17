@@ -66,7 +66,7 @@ public enum Keyword : ulong
 	[Keyword(AutoAppend = false)]
 	Grow = 0x40000000000uL,
 	[Keyword(AutoAppend = false)]
-	Agent = 0x80000000000uL,
+	Plentiful = 0x80000000000uL,
 	[Keyword(AutoAppend = false)]
 	Overdraft = 0x100000000000uL,
 	[Keyword(AutoAppend = false)]

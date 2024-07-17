@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using JetBrains.Annotations;
 using LBoL.Base;
@@ -310,6 +311,48 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 	public string SourceCardName => UiUtils.WrapByColor(SourceCard.Name, GlobalConfig.EntityColor);
 
 	public event Action Activating;
+
+	protected BattleAction BuffAction(Type type, int level = 0, int duration = 0, int limit = 0, int count = 0, float occupationTime = 0.2f)
+	{
+		return new ApplyStatusEffectAction(type, Battle.Player, level, duration, limit: limit, count: count, occupationTime: occupationTime);
+	}
+
+	protected BattleAction BuffAction<TEffect>(int level = 0, int duration = 0, int limit = 0, int count = 0, float occupationTime = 0.2f)
+	{
+		return BuffAction(typeof(TEffect), level, duration, limit, count, occupationTime);
+	}
+
+	protected BattleAction DebuffAction(Type type, Unit target, int level = 0, int duration = 0, int limit = 0, int count = 0, bool startAutoDecreasing = true, float occupationTime = 0.2f)
+	{
+		int? level2 = level;
+		int? duration2 = duration;
+		int? limit2 = limit;
+		int? count2 = count;
+		bool startAutoDecreasing2 = startAutoDecreasing;
+		return new ApplyStatusEffectAction(type, target, level2, duration2, count2, limit2, occupationTime, startAutoDecreasing2);
+	}
+
+	protected BattleAction DebuffAction<TEffect>(Unit target, int level = 0, int duration = 0, int limit = 0, int count = 0, bool startAutoDecreasing = true, float occupationTime = 0.2f)
+	{
+		return DebuffAction(typeof(TEffect), target, level, duration, limit, count, startAutoDecreasing, occupationTime);
+	}
+
+	protected IEnumerable<BattleAction> DebuffAction(Type type, IEnumerable<Unit> targets, int level = 0, int duration = 0, int limit = 0, int count = 0, bool startAutoDecreasing = true, float occupationTime = 0.2f)
+	{
+		List<Unit> list = targets.ToList();
+		foreach (Unit item in list)
+		{
+			int? level2 = level;
+			int? duration2 = duration;
+			int? num = limit;
+			yield return new ApplyStatusEffectAction(count: count, limit: num, startAutoDecreasing: startAutoDecreasing, type: type, target: item, level: level2, duration: duration2, occupationTime: (item == list.LastOrDefault()) ? occupationTime : 0f);
+		}
+	}
+
+	protected IEnumerable<BattleAction> DebuffAction<TEffect>(IEnumerable<Unit> targets, int level = 0, int duration = 0, int limit = 0, int count = 0, bool startAutoDecreasing = true, float occupationTime = 0.2f)
+	{
+		return DebuffAction(typeof(TEffect), targets, level, duration, limit, count, startAutoDecreasing, occupationTime);
+	}
 
 	protected StatusEffect()
 	{

@@ -124,8 +124,9 @@ MarisaB:
 SakuyaW:
   Name: Couteaux à Lancer de Rechange
   Description: "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Sakuya|\
-    \ sont ajoutées aux cartes disponibles.\nAu début du combat, ajoutez {Value1:plural\
-    \ one='% |Couteau de Lancer+|' other='% |Couteaux de lancer+|'} à la main."
+    \ sont ajoutées aux cartes disponibles.\nAu début du combat et lorsque la pioche\
+    \ est mélangée, ajoutez {Value1:plural one='% |Couteau de Lancer|' other='% |Couteaux\
+    \ de lancer|'} à la pioche."
   FlavorText: Tant qu'il y a suffisamment de couteaux en réserve, il n'est pas nécessaire
     de reprendre le couteau de lancer.
 CirnoG:
@@ -179,8 +180,9 @@ Yuerang:
   Description: "Ajoute {BaseMana} à la base de mana.\nUne fois acquis, ajoutez |Paysage\
     \ Lunaire| à la bibliothèque."
 XianzheShi:
-  Description: "Ajoute {BaseMana} à la base de mana.\nGagnez {Value1} <sprite=\"Point\"\
-    \ name=\"Gold\"> de plus lorsque vous ignorez une récompense de carte."
+  Description: "Ajoute {BaseMana} à la base de mana.\n{Mana} |mana{Mana:plural one=''\
+    \ other='s'} du philosophe| {Mana:plural one=\"n'est\" other=\"ne sont\"} pas\
+    \ perdu à la fin de chaque tour."
   Name: Pierre Philosophale
   FlavorText: Alors que les pierres philosophales sont la quête d'alchimie ultime,
     Patchouli les tire en grappes de balles.
@@ -233,8 +235,7 @@ TaiguGouyu:
   Description: "Ajoute {BaseMana} à la base de mana.\nChaque fois que {Value1} ou\
     \ plus de mana est dépensé pour jouer une carte, gagnez {Mana} au début du prochain\
     \ tour."
-  FlavorText: "Plus vous avez de gemmes, plus votre santé maximum est élevée.\nOups,\
-    \ trompé de jeu."
+  FlavorText: "Plus vous avez de magatama, plus la valeur de vie maximale est élevée."
 KongbaiKapai:
   Name: Carte Vierge
   Description: "Ajoute {BaseMana} à la base de mana.\nLes récompenses de carte ont\
@@ -289,8 +290,7 @@ YizangnuoWuzhi:
     créer diverses armes magiques sont produites dans la grotte du dragon.
 LouguanJian:
   Name: Roukanken
-  Description: "Lorsque {PlayerName} débute son premier tour à chaque combat, gagnez\
-    \ {Mana}.\nAprès que {PlayerName} ait infligé des dégâts d'attaque, appliquez\
+  Description: "Après que {PlayerName} ait infligé des dégâts d'attaque, appliquez\
     \ {Value1} |Verrouillé{Value1:plural one='' other='s'}| à la ou les cibles."
   FlavorText: '"Hacher !"'
 He3:
@@ -302,7 +302,7 @@ XijianSan:
   Name: Parasol des Failles
   Description: Lorsque {PlayerName} débute son troisième tour à chaque combat, gagnez
     {Value1} |Boucliers| et gagnez {Mana}.
-  FlavorText: Dans cette œuvre, vous ne pouvez pas franchir les limites de l’écran.
+  FlavorText: Dans cette œuvre, vous ne pouvez pas franchir les limites de l'écran.
 Taozi:
   Name: Pêche
   Description: Une fois acquise, {PlayerName} gagne {Value1} point{Value1:plural one=''
@@ -535,10 +535,11 @@ SongjingMuyu:
     des dégâts magiques.
 Saiqianxiang:
   Name: Boîte de Dons
-  Description: "Une fois acquis, gagnez {Value2} <sprite=\"Point\" name=\"Gold\">.\n\
-    Déverrouille la capacité de |Lever des fonds| dans les Failles, accordant {Value1}\
-    \ <sprite=\"Point\" name=\"Gold\">."
-  FlavorText: À l’intérieur se trouve toute la fortune de Reimu.
+  Description: "Déverrouille la capacité de |Lever des fonds| dans les Failles, accordant\
+    \ {Value1} <sprite=\"Point\" name=\"Gold\">.\nGagnez {Value2} <sprite=\"Point\"\
+    \ name=\"Gold\"> supplémentaire{Value2:plural one='' other='s'} en ignorant une\
+    \ récompense de carte."
+  FlavorText: À l'intérieur se trouve toute la fortune de Reimu.
 Shanbibu:
   Name: Tissu Agile
   Description: Lorsque {PlayerName} débute son deuxième tour à chaque combat, gagnez
@@ -974,3 +975,14 @@ YueGujiu:
     \ est jouée en payant du mana, gagnez {Mana}."
   Name: Vieux Saké Lunaire
   FlavorText: Un alcool maison qui a profondément ému Eirin.
+QicaiLianhua:
+  Name: Lotus Arc-en-ciel
+  FlavorText: Avec le Kung-Fu chinois, tout est possible.
+  Description: "Lorsque {PlayerName} débute son tour, gagnez 1 manas aléatoire.\n\
+    Lorsqu'il y a au moins 1 mana de chaque couleur (y compris <sprite=\"ManaSprite\"\
+    \ name=\"C\"> & <sprite=\"ManaSprite\" name=\"P\">), ajoutez une |e:Danse Chaotique\
+    \ Vive| à la main."
+  ExtraDescription: "Lorsque {PlayerName} débute son tour, gagnez 1 manas aléatoire.\n\
+    Lorsqu'il y a au moins 1 mana de chaque couleur (y compris <sprite=\"ManaSprite\"\
+    \ name=\"C\"> & <sprite=\"ManaSprite\" name=\"P\">), ajoutez une |e:Danse Chaotique\
+    \ Vive| à la main.\nCouleurs de mana détenues : {ColorRecord}"

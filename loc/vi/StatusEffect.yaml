@@ -105,8 +105,8 @@ Servant:
   Description: "Khi chỉ còn lại những kẻ địch được triệu hồi, tất cả bị hạ gục ngay\
     \ lập tức.\nChúng sẽ không kích hoạt các hiệu ứng bị hạ gục."
 DeathExplodeCount:
-  Description: "Gây {Level} sát thương cho {PlayerName} khi {OwnerName} bị hạ gục.\n\
-    Sẽ kích nổ sau {Count} lượt, gây gấp đôi lượng sát thương."
+  Description: "Tấn công gây {Level} sát thương cho {PlayerName} khi {OwnerName} bị\
+    \ hạ gục.\nSẽ kích nổ sau {Count} lượt, gây gấp đôi lượng sát thương."
   Name: Đạn Báo Oán
 FoxCharm:
   Description: "Chỉ có thể chơi nhiều nhất {Limit} lá bài mỗi lượt.\nCòn {Count} lá\
@@ -129,10 +129,10 @@ Fengyin:
     \ khi lượt kết thúc' other='trong % lượt tiếp'}."
 PrivateSquare:
   Name: Phong Tỏa Ánh Bạc
-  Description: "{OwnerName} gây {Level} sát thương lên {PlayerName} sau mỗi {Level}\
-    \ lá bài được chơi.\nCòn {Count} lá nữa."
+  Description: "{OwnerName} tấn công gây {Level} sát thương lên {PlayerName} sau mỗi\
+    \ {Level} lá bài được chơi.\nCòn {Count} lá nữa."
   Brief: Mỗi khi chơi đủ một số lượng lá bài, <color=#B7F0FF>Sakuya Izayoi</color>
-    sẽ gây sát thương lên {PlayerName}.
+    sẽ tấn công gây sát thương lên {PlayerName}.
 EnemyMaid:
   Description: '{OwnerName} khi kết thúc lượt của bản thân sẽ gây {Level} sát thương
     lên {PlayerName}.'
@@ -335,8 +335,8 @@ LoveGirlDamageIncrease:
   Name: Con Tim Xốn Xang
 DeathExplodeNotCount:
   Name: Đạn Báo Oán
-  Description: "Gây {Level} sát thương cho {PlayerName} khi {OwnerName} bị hạ gục.\n\
-    Gây gấp đôi lượng sát thương khi bị kích nổ."
+  Description: "Tấn công gây {Level} sát thương cho {PlayerName} khi {OwnerName} bị\
+    \ hạ gục.\nGây gấp đôi lượng sát thương khi bị kích nổ."
 LunaticTorch:
   Name: Ngọn Đuốc Điên Cuồng
   Description: "Đuốc của {OwnerName} tỏa ra một thứ ánh sáng ma quái. Mọi kẻ địch\
@@ -587,7 +587,7 @@ SplitPotionSe:
   Name: Tăng Sản Thuốc Phép
   Description: '|Lọ Thuốc Bất Ổn| gây sát thương lên thêm {Level} mục tiêu nữa.'
 GainKnifeSe:
-  Name: Kiếm Sao Phi Vũ
+  Name: Tinh Vũ Phi Kiếm
   Brief: Vào đầu lượt của {PlayerName}, thêm một vài lá |Phóng Dao| lên tay.
   Description: Vào đầu lượt của {PlayerName}, thêm {Level} lá |Phóng Dao| lên tay.
 MihuanJackSe:
@@ -861,10 +861,10 @@ YonglinCardSe:
   Brief: Khi {PlayerName} kết thúc lượt, thêm một số lá |Mặt Trăng Giả| vào Chồng
     Bài Bốc.
 WuyishiDNASe:
-  Description: Khi lượt của {PlayerName} kết thúc, nếu đang không trong trạng tái
+  Description: Khi lượt của {PlayerName} kết thúc, nếu đang không trong trạng thái
     |Đốn Ngộ|, thua trận đấu.
-  Brief: Khi lượt của {PlayerName} kết thúc, nếu đang không trong trạng tái |Đốn Ngộ|,
-    thua trận đấu.
+  Brief: Khi lượt của {PlayerName} kết thúc, nếu đang không trong trạng thái |Đốn
+    Ngộ|, thua trận đấu.
   Name: Di Truyền Của Vô Thức
 UseCardToLoseGame:
   Brief: Thua trận đấu sau khi chơi một ít lá nữa.
@@ -1025,8 +1025,8 @@ LoseSpiritSe:
   Brief: Vào đầu lượt của {PlayerName}, bị giảm |Linh Lực|.
 HuiyeManaSe:
   Name: Cổ Tích Về Ông Lão Đốn Tre
-  Brief: Vào đầu lượt của {PlayerName}, nhận một lượng mana ngẫu nhiên, gia tăng thêm
-    sau mỗi lượt.
+  Brief: Vào đầu lượt của {PlayerName}, nhận một lượng mana với màu ngẫu nhiên ngẫu
+    nhiên, gia tăng thêm sau mỗi lượt.
   Description: Vào đầu lượt của {PlayerName}, nhận {Level} mana ngẫu nhiên, tăng thêm
     {Level} sau mỗi lượt.
 YouxiangMoonSe:
@@ -1161,9 +1161,10 @@ ZhenmiaowanAbilitySe:
   Description: Các lá bài tốn ít đi {Mana}.
   Brief: Các lá bài tốn ít đi {Mana}.
 FriendDrawSe:
-  Name: Lời Chào Tạm Biệt
-  Description: Mỗi khi kích hoạt |a:Kỹ Năng Chủ Động| hoặc |u:Tuyệt Kỹ| của một lá
-    |Đồng Đội|, bốc {Level} lá.
+  Name: Vườn Hoa Tụ Họp
+  Description: "Mỗi khi kích hoạt |a:Kỹ Năng Chủ Động| hoặc |u:Tuyệt Kỹ| của một lá\
+    \ |Đồng Đội|, bốc {Level} lá.\nMỗi khi kích hoạt |u:Tuyệt Kỹ| nhận {Level} mana\
+    \ ngẫu nhiên."
   Brief: Mỗi khi kích hoạt |a:Kỹ Năng Chủ Động| hoặc |u:Tuyệt Kỹ| của một lá |Đồng
     Đội|, bốc một vài lá.
 MoodPassion:
@@ -1218,3 +1219,21 @@ LunaticPassionSe:
   Name: Tình Yêu Mê Cuồng
   Brief: Mức tăng sát thương của |Nhiệt Tình| trở thành {Percentage}%.
   Description: Mức tăng sát thương của |Nhiệt Tình| trở thành {Percentage}%.
+ReimuSilenceSe:
+  Name: '"Mộng Tưởng Phong Ấn -Tĩnh-"'
+  Description: "Với mỗi {Limit} lá được bốc ngoại trừ ở lúc bốc bài đầu lượt, tấn\
+    \ công gây {Damage} sát thương lên mỗi kẻ địch.\nCòn {Count} lá nữa."
+  Brief: Với mỗi một số lá được bốc ngoại trừ ở lúc bốc bài đầu lượt, tấn công gây
+    sát thương lên mỗi kẻ địch.
+SakuyaInvestigateSe:
+  Brief: Khi bắt đầu một Lượt Phụ, yểm một vài cộng dồn |Bị Nhắm Tới| lên mỗi kẻ địch.
+  Name: Dừng Thì Trinh Thám
+  Description: Khi bắt đầu một Lượt Phụ, yểm {Level} |Bị Nhắm Tới| lên mỗi kẻ địch.
+BladePowerSe:
+  Name: Ánh Bạc Chớp Lóe
+  Description: Mỗi khi một lá |Phóng Dao| được chơi, thêm {Level} lá Tấn Công ngẫu
+    nhiên lên tay, {Level:plural one='nó' other='chúng'} |tạm thời tốn| {Mana} và
+    sở hữu thuộc tính |Trục Xuất| cùng |Hư Vô|.
+  Brief: Mỗi khi một lá |Phóng Dao| được chơi, thêm một số lá Tấn Công ngẫu nhiên
+    lên tay, chúng |tạm thời tốn| {Mana} và sở hữu thuộc tính |Trục Xuất| cùng |Hư
+    Vô|.

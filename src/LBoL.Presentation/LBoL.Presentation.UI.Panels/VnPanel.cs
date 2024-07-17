@@ -788,9 +788,10 @@ public class VnPanel : UiPanel
 		}
 		if (optionsRoot.activeSelf)
 		{
-			if (i >= 0 && i < _options.Length)
+			List<DialogOption> list = _options.Where((DialogOption option) => option.Available).ToList();
+			if (i >= 0 && i < list.Count)
 			{
-				_selectedOptionId = i;
+				_selectedOptionId = list[i].Id;
 			}
 			return true;
 		}

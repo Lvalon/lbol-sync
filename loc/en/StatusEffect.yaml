@@ -165,7 +165,7 @@ BoliPhantomSe:
   Name: Hakurei Phantom
   Description: Whenever a card that isn't |Persuasion Needle| is |Exiled|, add {Level}
     |Persuasion Needle{Level:plural one='' other='s'}| to the hand that |temporarily
-    cost| {Mana}.
+    cost{Level:plural one='s' other=''}| {Mana}.
   Brief: Whenever a card that isn't |Persuasion Needle| is |Exiled|, add a |Persuasion
     Needle| to the hand that |temporarily costs| {Mana}.
 SingleJiandaoSe:
@@ -239,8 +239,8 @@ GainKnifeSe:
   Brief: At the start of {PlayerName}'s turn, add |Throwing Knives| to the hand.
 EvilMaidSe:
   Name: Devil's Maid
-  Description: "{OwnerName}'s attacks deal double damage {Level:plural one='until\
-    \ end of turn' other='for the next % turns'}."
+  Description: "{OwnerName}'s attacks deal double damage for the next {Level:plural\
+    \ one='turn' other='% turns'}."
   Brief: Attacks deal double damage in the next few turns.
 MihuanJackSe:
   Name: Jack the Ludo Bile
@@ -676,7 +676,7 @@ AmuletForCard:
     that would be added (|Exile| {Level:plural one='it' other='them'} instead).
   Brief: Negate the next Status cards that would be added (|Exile| them instead).
 EvilMaidDoubleAttack:
-  Name: Devil's Maid
+  Name: Power of the Devil
   Description: "Double the attack damage of {PlayerName} (remain: {Duration} turns)."
   Brief: Attack damage of {PlayerName} is doubled for a certain number of turns.
 DrawPhaseAddKnife:
@@ -777,7 +777,7 @@ DizangLoveSe:
   Name: Instant Bodhi
   Brief: After a Common card is played, {OwnerName} gains |Temporary Firepower|.
 BlackPoisonSe:
-  Description: Every time {PlayerName} deals unblocked damage to an enemy, apply {level}
+  Description: Every time {PlayerName} deals unblocked damage to an enemy, apply {Level}
     |Poison| to that enemy.
   Name: Dance in the Dark
   Brief: Every time {PlayerName} deals unblocked damage to an enemy, apply |Poison|
@@ -1250,3 +1250,23 @@ QiangweiDiyuSe:
     enemy and increase that value by {Level}.'
   Brief: Whenever a Basic card enters the hand, deal damage to each enemy and increase
     that value.
+ReimuSilenceSe:
+  Name: '"Fantasy Seal -Worn-"'
+  Description: "For every {Limit} card{Limit:plural one='' other='s'} drawn outside\
+    \ of the draw step, deal {Damage} attack damage to each enemy.\n{Count} cards\
+    \ left."
+  Brief: Every time enough cards are drawn outside the draw step, deal attack damage
+    to each enemy.
+SakuyaInvestigateSe:
+  Name: Time Stop Detective
+  Description: At the start of {PlayerName}'s extra turn, apply {Level} |Lock On|
+    to each enemy.
+  Brief: At the start of {PlayerName}'s extra turn, apply |Lock On| to each enemy.
+BladePowerSe:
+  Name: Dazzling Dash
+  Brief: Whenever a |Throwing Knife| is played, add random attack cards to the hand.
+    They |temporarily cost| {Mana} and have |Exile| and |Ethereal|.
+  Description: Whenever a |Throwing Knife| is played, add {Level} random attack card{Level:plural
+    one='' other='s'} to the hand. {Level:plural one='It |temporarily costs|' other='They
+    |temporarily cost|} {Mana} and ha{Level:plural one='s' other='ve'} |Exile| and
+    |Ethereal|.

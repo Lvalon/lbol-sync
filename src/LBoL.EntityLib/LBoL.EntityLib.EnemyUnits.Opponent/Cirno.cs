@@ -143,31 +143,46 @@ public sealed class Cirno : EnemyUnit
 		if (NextBuff == typeof(EnemyDayaojing))
 		{
 			yield return PerformAction.Spell(this, "冰藤滋生");
-			yield return new DamageAction(this, Battle.Player, DamageInfo.Attack(Damage4, isAccuracy: true), "CirnoDayao");
+			foreach (BattleAction item in AttackActions(null, "CirnoDayao", Damage4, 1, isAccuracy: true))
+			{
+				yield return item;
+			}
 		}
 		else if (NextBuff == typeof(EnemyLarva))
 		{
 			yield return PerformAction.Spell(this, "冰鳞滑行");
-			yield return new DamageAction(this, Battle.Player, DamageInfo.Attack(Damage4, isAccuracy: true), "CirnoLarva");
+			foreach (BattleAction item2 in AttackActions(null, "CirnoLarva", Damage4, 1, isAccuracy: true))
+			{
+				yield return item2;
+			}
 		}
 		else if (NextBuff == typeof(EnemyLily))
 		{
 			yield return PerformAction.Spell(this, "冰冷的春天");
-			yield return new DamageAction(this, Battle.Player, DamageInfo.Attack(Damage4, isAccuracy: true), "CirnoLily");
+			foreach (BattleAction item3 in AttackActions(null, "CirnoLily", Damage4, 1, isAccuracy: true))
+			{
+				yield return item3;
+			}
 		}
 		else if (NextBuff == typeof(EnemyMaid))
 		{
 			yield return PerformAction.Spell(this, "冰冻飞刀");
-			yield return new DamageAction(this, Battle.Player, DamageInfo.Attack(Damage4, isAccuracy: true), "CirnoKasumi");
+			foreach (BattleAction item4 in AttackActions(null, "CirnoKasumi", Damage4, 1, isAccuracy: true))
+			{
+				yield return item4;
+			}
 		}
 		else
 		{
 			yield return PerformAction.Spell(this, "完美冻结");
-			yield return new DamageAction(this, Battle.Player, DamageInfo.Attack(Damage4, isAccuracy: true), "CirnoDayao");
+			foreach (BattleAction item5 in AttackActions(null, "CirnoDayao", Damage4, 1, isAccuracy: true))
+			{
+				yield return item5;
+			}
 		}
-		foreach (BattleAction item in RandomBuff())
+		foreach (BattleAction item6 in RandomBuff())
 		{
-			yield return item;
+			yield return item6;
 		}
 		SetNextBuff();
 	}

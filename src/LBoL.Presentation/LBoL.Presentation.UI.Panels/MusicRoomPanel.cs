@@ -248,6 +248,8 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 			audioSourceList[0].clip = audioClip;
 			audioSourceList[0].Play();
 			audioSourceList[1].clip = audioClip;
+			audioSourceList[0].volume = config.Volume;
+			audioSourceList[1].volume = config.Volume;
 			playToggle.isOn = false;
 			playToggle.interactable = true;
 			loopToggle.interactable = true;

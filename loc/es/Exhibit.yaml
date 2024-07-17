@@ -46,9 +46,9 @@ MarisaR:
     \ gana {Value1} |Carga|."
 SakuyaW:
   Description: "Agrega {BaseMana} al maná base. Cartas exclusivas de |Sakuya| se agregan\
-    \ al grupo de cartas.\nAl comienzo del primer turno de {PlayerName} en cada combate,\
-    \ agrega un {Value1:plural one='% |Cuchillo Arrojadizo+|' other='% |Cuchillos\
-    \ Arrojadizos+|'} a la mano."
+    \ al grupo de cartas.\nAl comienzo del combate y cuando se baraja la pila de robo,\
+    \ agrega {Value1:plural one='% |Cuchillo Arrojadizo|' other='% |Cuchillos Arrojadizos|'}\
+    \ a la pila de robo."
   Name: Cuchillo Arrojadizo de Repuesto
   FlavorText: Mientras tengas suficientes cuchillos de repuesto, no tendrás que recoger
     los que arrojaste.
@@ -216,13 +216,13 @@ Yuerang:
   FlavorText: Una tierra pura sin signos de vida.
 XianzheShi:
   Name: Piedra Filosofal
-  Description: "Agrega {BaseMana} al maná base.\nGanas {Value1} <sprite=\"Point\"\
-    \ name=\"Gold\"> al omitir una carta por recompensa."
+  Description: "Agrega {BaseMana} al maná base.\nEl |maná Filósofal| {Mana} no gastado\
+    \ no se pierde al final de cada turno."
   FlavorText: Si bien las Piedras Filosofales son el principio y el fin de la alquimia,
     Patchouli las dispara como danmaku.
 TaiguGouyu:
   Name: Magatama Antiguo
-  FlavorText: "Cuantas más gemas tengas, mayor será tu salud máxima.\nUps, juego equivocado."
+  FlavorText: "Cuantas más gemas tengas, mayor será tu salud máxima."
   Description: "Agrega {BaseMana} al maná base.\nDespués de gastar {Value1} o más\
     \ de maná por jugar una carta, gana {Mana} al comienzo del siguiente turno de\
     \ {PlayerName}."
@@ -256,8 +256,7 @@ YizangnuoWuzhi:
     Los combates élite recompensan con una |Exhibición| adicional."
 LouguanJian:
   Name: Roukanken
-  Description: "Al comienzo del primer turno de {PlayerName} de cada combate, gana\
-    \ {Mana}.\nDespués de que {PlayerName} inflige daño por un ataque, aplica {Value1}\
+  Description: "Después de que {PlayerName} inflige daño por un ataque, aplica {Value1}\
     \ de |Marcado| al objetivo u objetivos."
   FlavorText: '"¡Cortado!"'
 Baota:
@@ -493,7 +492,7 @@ LoushuiShaozi:
   Name: Cucharón Agujereado
   FlavorText: No logró evitar que el barco se hundiera.
 WeifengHuban:
-  Name: El Grandioso Shaku
+  Name: El Poderoso Shaku
   Description: Los enemigos derrotados dejan entre {Value1} y {Value2} más <sprite="Point"
     name="Power">.
   FlavorText: ¡Brillante y reluciente! Incluso puedes escuchar los efectos de sonido.
@@ -508,9 +507,9 @@ SongjingMuyu:
   FlavorText: Usa esto para recitar encantamientos al enemigo, infligiendo daño mágico.
 Saiqianxiang:
   Name: Caja de Donación
-  Description: "Cuando se adquiere, gana {Value2} <sprite=\"Point\" name=\"Gold\"\
-    >.\nDesbloquea la capacidad de |Recaudar Fondos| en las Brechas, otorgando {Value1}\
-    \ <sprite=\"Point\" name=\"Gold\">."
+  Description: "Desbloquea la capacidad de |Recaudar Fondos| en las Brechas, otorgando\
+    \ {Value1} <sprite=\"Point\" name=\"Gold\">.\nGana {Value2} más de <sprite=\"\
+    Point\" name=\"Gold\"> al omitir una recompensa de carta."
   FlavorText: Están todas las pertenencias de Reimu adentro.
 Modaoshu:
   Description: Cuando se adquiere, elige 1 de {Value1} cartas raras neutrales aleatorias
@@ -909,3 +908,14 @@ YueGujiu:
   FlavorText: Una elaboración casera que conmovió profundamente a Eirin.
   Description: "Agrega {BaseMana} al maná base.\nCuando una carta con |Exilio| se\
     \ juega en la que sé ha pagado su maná, gana {Mana}."
+QicaiLianhua:
+  Name: Loto Arcoíris
+  Description: "Al comienzo del turno de {PlayerName}, gana 1 maná aleatorio.\nCuando\
+    \ haya al menos 1 maná de cada color (incluidos <sprite=\"ManaSprite\" name=\"\
+    C\"> & <sprite=\"ManaSprite\" name=\"P\">), agrega una |e:Danza Caótica Colorida|\
+    \ a la mano."
+  FlavorText: Con el Kung-Fu chino, todo es posible.
+  ExtraDescription: "Al comienzo del turno de {PlayerName}, gana 1 maná aleatorio.\n\
+    Cuando haya al menos 1 maná de cada color (incluidos <sprite=\"ManaSprite\" name=\"\
+    C\"> & <sprite=\"ManaSprite\" name=\"P\">), agrega una |e:Danza Caótica Colorida|\
+    \ a la mano.\nColores de maná conservados: {ColorRecord}"

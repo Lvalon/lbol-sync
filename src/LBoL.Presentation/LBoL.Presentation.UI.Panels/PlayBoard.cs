@@ -1328,7 +1328,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 	{
 		if (GameRun.Battle.IsWaitingPlayerInput)
 		{
-			endTurnEdgeCg.alpha = (active ? 1 : 0);
+			endTurnEdgeCg.DOFade(active ? 1 : 0, 0.33f).SetLink(endTurnEdgeCg.gameObject);
 		}
 	}
 

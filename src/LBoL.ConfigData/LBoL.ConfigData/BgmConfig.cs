@@ -24,6 +24,8 @@ public sealed class BgmConfig
 
 	public string Path { get; private set; }
 
+	public float Volume { get; private set; }
+
 	public float? LoopStart { get; private set; }
 
 	public float? LoopEnd { get; private set; }
@@ -36,7 +38,7 @@ public sealed class BgmConfig
 
 	public string Comment { get; private set; }
 
-	private BgmConfig(string ID, int No, bool Show, string Name, string Folder, string Path, float? LoopStart, float? LoopEnd, string TrackName, string Artist, string Original, string Comment)
+	private BgmConfig(string ID, int No, bool Show, string Name, string Folder, string Path, float Volume, float? LoopStart, float? LoopEnd, string TrackName, string Artist, string Original, string Comment)
 	{
 		this.ID = ID;
 		this.No = No;
@@ -44,6 +46,7 @@ public sealed class BgmConfig
 		this.Name = Name;
 		this.Folder = Folder;
 		this.Path = Path;
+		this.Volume = Volume;
 		this.LoopStart = LoopStart;
 		this.LoopEnd = LoopEnd;
 		this.TrackName = TrackName;
@@ -67,7 +70,7 @@ public sealed class BgmConfig
 
 	public override string ToString()
 	{
-		return "{BgmConfig ID=" + ConfigDataManager.System_String.ToString(ID) + ", No=" + ConfigDataManager.System_Int32.ToString(No) + ", Show=" + ConfigDataManager.System_Boolean.ToString(Show) + ", Name=" + ConfigDataManager.System_String.ToString(Name) + ", Folder=" + ConfigDataManager.System_String.ToString(Folder) + ", Path=" + ConfigDataManager.System_String.ToString(Path) + ", LoopStart=" + ((!LoopStart.HasValue) ? "null" : ConfigDataManager.System_Single.ToString(LoopStart.Value)) + ", LoopEnd=" + ((!LoopEnd.HasValue) ? "null" : ConfigDataManager.System_Single.ToString(LoopEnd.Value)) + ", TrackName=" + ConfigDataManager.System_String.ToString(TrackName) + ", Artist=" + ConfigDataManager.System_String.ToString(Artist) + ", Original=" + ConfigDataManager.System_String.ToString(Original) + ", Comment=" + ConfigDataManager.System_String.ToString(Comment) + "}";
+		return "{BgmConfig ID=" + ConfigDataManager.System_String.ToString(ID) + ", No=" + ConfigDataManager.System_Int32.ToString(No) + ", Show=" + ConfigDataManager.System_Boolean.ToString(Show) + ", Name=" + ConfigDataManager.System_String.ToString(Name) + ", Folder=" + ConfigDataManager.System_String.ToString(Folder) + ", Path=" + ConfigDataManager.System_String.ToString(Path) + ", Volume=" + ConfigDataManager.System_Single.ToString(Volume) + ", LoopStart=" + ((!LoopStart.HasValue) ? "null" : ConfigDataManager.System_Single.ToString(LoopStart.Value)) + ", LoopEnd=" + ((!LoopEnd.HasValue) ? "null" : ConfigDataManager.System_Single.ToString(LoopEnd.Value)) + ", TrackName=" + ConfigDataManager.System_String.ToString(TrackName) + ", Artist=" + ConfigDataManager.System_String.ToString(Artist) + ", Original=" + ConfigDataManager.System_String.ToString(Original) + ", Comment=" + ConfigDataManager.System_String.ToString(Comment) + "}";
 	}
 
 	private static void Load(byte[] bytes)
@@ -76,7 +79,7 @@ public sealed class BgmConfig
 		BgmConfig[] array = new BgmConfig[binaryReader.ReadInt32()];
 		for (int i = 0; i < array.Length; i++)
 		{
-			array[i] = new BgmConfig(ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_Int32.ReadFrom(binaryReader), ConfigDataManager.System_Boolean.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), (!binaryReader.ReadBoolean()) ? ((float?)null) : new float?(ConfigDataManager.System_Single.ReadFrom(binaryReader)), (!binaryReader.ReadBoolean()) ? ((float?)null) : new float?(ConfigDataManager.System_Single.ReadFrom(binaryReader)), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader));
+			array[i] = new BgmConfig(ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_Int32.ReadFrom(binaryReader), ConfigDataManager.System_Boolean.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_Single.ReadFrom(binaryReader), (!binaryReader.ReadBoolean()) ? ((float?)null) : new float?(ConfigDataManager.System_Single.ReadFrom(binaryReader)), (!binaryReader.ReadBoolean()) ? ((float?)null) : new float?(ConfigDataManager.System_Single.ReadFrom(binaryReader)), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader));
 		}
 		_data = array;
 		_IDTable = _data.ToDictionary((BgmConfig elem) => elem.ID);

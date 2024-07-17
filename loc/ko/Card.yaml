@@ -870,8 +870,8 @@ SakuyaGoOut:
   Description: "카드를 {Value1}장 뽑습니다.\n손에서 카드 {Value1}장을 골라 버립니다.\n{Mana}를 얻습니다."
   FlavorText: 사람은 옷이 날개고, 메이드는 메이드복이 날개다.
 BladePower:
-  Description: "|화력|을 {Value1} 얻습니다.\n|카드를 뽑을 시|: 손에 {SelfName}만이 있다면 효과가 두 배가 됩니다.\
-    \ 단 손에서 떠날 시 효과를 잃습니다."
+  Description: "|단검|을 사용하면 무작위 공격 카드를 한 장 얻습니다. 그 카드는 |일시적으로| {Mana}의 코스트를 갖고, |소멸|과\
+    \ |휘발성|을 지닙니다.\n|단검|을 {Value1}장 얻습니다."
   Name: 은빛 질주
 ReimuHeavyAttack:
   Name: 하쿠레이 일격
@@ -909,10 +909,13 @@ SolarSystem:
   Name: 오러리스 선
 FinalSpark:
   UpgradedDescription: "모든 적에게 피해를 {Damage} 줍니다.\n|버스트| 상태일 시 이 카드를 버린 카드 더미에서 다시\
-    \ 손으로 가져옵니다."
+    \ 손으로 가져옵니다.\n|충원|: {Mana}를 얻습니다."
   FlavorText: '"탄막에서 가장 중요한 건 화력이라구!"'
   Name: 파이널 스파크
-  Description: 모든 적에게 피해를 {Damage} 줍니다.
+  Description: "모든 적에게 피해를 {Damage} 줍니다.\n|충원|: {Mana}를 얻습니다."
+  ExtraDescription1: "모든 적에게 피해를 {Damage} 줍니다.\n|d:충원: {Mana}를 얻습니다.|"
+  UpgradedExtraDescription1: "모든 적에게 피해를 {Damage} 줍니다.\n|버스트| 상태일 시 이 카드를 버린 카드 더미에서\
+    \ 다시 손으로 가져옵니다.\n|d:충원: {Mana}를 얻습니다.|"
 RedMogu:
   Description: '|중독|을 {Value1} 줍니다.'
   Name: 광대버섯
@@ -944,7 +947,6 @@ EventHorizon:
   Description: "|버스트| 상태가 됩니다.\n다음 턴 시작 시 사망합니다."
   UpgradedDescription: "|버스트| 상태가 됩니다.\n|일시 화력|을 {Value1} 얻습니다.\n다음 턴 시작 시 사망합니다."
   FlavorText: 빙하는 죽은 듯이 깊은 밤에 녹아내리고, 큰 별들은 초질량 블랙홀에 빨려들어가네...
-  DetailText: 'v1.4.1: 상태 유형이 「특수」에서 「디버프」로 변경되었습니다.'
 HuoliQuankai:
   UpgradedDescription: "|버스트| 시 세 배의 피해를 가합니다.\n|버스트| 상태가 됩니다."
   Name: 화력 전개
@@ -997,8 +999,11 @@ ExileMagic:
   Name: 전환 마법
 SilverBullet:
   Name: 은탄
-  Description: 모든 적에게 피해를 {Damage} 줍니다.
+  Description: "모든 적에게 피해를 {Damage} 줍니다.\n|방어|를 {Block} 얻습니다. 손, 뽑을 카드 더미, 버린 카드 더미에\
+    \ 있는 |단검|의 개수만큼 방어가 {Value1} 증가합니다. ({KnifeCount}장)"
   FlavorText: 옷에 아름다운 무늬를 새겨주마.
+  NonbattleDescription: "모든 적에게 피해를 {Damage} 줍니다.\n|방어|를 {Block} 얻습니다. 손, 뽑을 카드 더미,\
+    \ 버린 카드 더미에 있는 |단검|의 개수만큼 방어가 {Value1} 증가합니다."
 SilverJump:
   Name: 다모클레스의 칼날
   Description: "|취약|을 {Value1} 줍니다.\n뽑을 카드 더미와 버린 카드 더미에 |단검|을 {Value2}장 섞어넣습니다."
@@ -1036,8 +1041,8 @@ ManaJungle:
 KnifeBounce:
   Name: 나이프 도탄
   Description: "피해를 {Damage} 줍니다.\n|단검|을 {Value1}장 얻습니다."
-  UpgradedDescription: "피해를 {Damage} 줍니다.\n|단검|을 {Value1}장 얻습니다.\n|록온|을 {Value2} 줍니다."
   FlavorText: 사쿠야가 던지는 칼은 언뜻 보기에는 엄청 많아 보이지만, 사실은 시간을 멈춘 뒤 전부 다시 주워 쓰는 것입니다.
+  UpgradedDescription: "피해를 {Damage} 줍니다.\n|록온|을 {Value2} 줍니다.\n|단검|을 {Value1}장 얻습니다."
 ChargingToMana:
   Name: 차지 컨버터
   Description: 모든 |충전|을 잃습니다. 이렇게 잃은 |충전|만큼 {Mana}를 얻고 카드를 한 장 뽑습니다.
@@ -1065,7 +1070,7 @@ IceSpark:
   Description: 모든 적에게 피해를 {Damage} 주고, |빙결|을 가합니다.
 SakuyaInvestigate:
   Name: 일시정지 탐정
-  Description: "|록온|을 {Value1} 줍니다.\n추가 턴을 진행할 시 |소멸|된 카드 더미에서 이 카드를 가져옵니다."
+  Description: "모든 적에게 |록온|을 {Value1} 줍니다.\n추가 턴에서 효과가 한 번 더 발동합니다."
 AyaNewsReimuSp:
   Description: '|턴 종료 시|: |영력|을 {Value1} 잃습니다.'
   Name: 붕붕마루 레이무 특간호
@@ -1220,7 +1225,8 @@ BackToFuture:
 SakuyaSpeedup:
   FlavorText: 당신의 뒤에 있어요.
   Name: 시간 가속
-  Description: 갖고 있는 |시간 펄스|를 두 배로 늘립니다.
+  Description: "갖고 있는 |시간 펄스|를 두 배로 늘립니다.\n|충원|: {Mana}를 얻습니다."
+  ExtraDescription1: "갖고 있는 |시간 펄스|를 두 배로 늘립니다.\n|d:충원: {Mana}를 얻습니다.|"
 SakuyaDetective:
   Name: 지명수배
   FlavorText: 잊고 계셨겠지만, 범인을 쫓는게 주 스토리라구요.
@@ -1304,7 +1310,8 @@ LightSpeed:
   Name: C. 리코셰
 KnifeAim:
   Name: 디플레이션 월드
-  Description: "피해를 {Damage} 줍니다.\n손에 있는 모든 |단검|을 버리고, 목표에게 피해를 가합니다."
+  Description: "피해를 {Damage} 줍니다.\n|록온|을 {Value1} 줍니다.\n손에 있는 모든 |단검|을 버리고, 목표에게 피해를\
+    \ 가합니다."
 StopTime:
   Name: 프로즌 타임
   Description: 내 턴 종료 시 사용되지 않은 무작위 마나 {Value1}개를 잃지 않고 남깁니다.
@@ -1463,8 +1470,11 @@ FreezeRiver:
   Name: 유빙
   Description: 뽑을 카드 더미의 바닥에서 카드를 가져옵니다. 해당 카드는 |일시적으로| {Mana}의 코스트를 갖습니다.
 BestFriend:
-  Description: 손에서 |동료| 카드를 최대 {Value1}장 골라 해당 카드들의 |지원력|을 최대로 채웁니다.
+  Description: "손에서 |동료| 카드를 최대 {Value1}장 골라 해당 카드들의 |지원력|을 최대로 채웁니다.\n|충원|: {Mana}를\
+    \ 얻습니다."
   Name: 최고의 친구
+  ExtraDescription1: "손에서 |동료| 카드를 최대 {Value1}장 골라 해당 카드들의 |지원력|을 최대로 채웁니다.\n|d:충원:\
+    \ {Mana}를 얻습니다.|"
 SummerParty:
   Name: 아이스 파티
   Description: "|얼음 갑옷|을 {Value1} 얻습니다.\n손에 있는 모든 |동료| 카드가 |지원력|을 {Value2} 얻습니다."
@@ -1481,10 +1491,10 @@ KongMana:
   Name: 노심융해
   Description: "손에서 카드 한 장을 골라 |소멸|시키고, 해당 카드의 코스트만큼 마나를 얻습니다.\n|채홍|을 한 장 얻습니다."
 FourFlan:
-  Description: "피해를 {Damage}씩 {Value1}번 줍니다.\n|전투 시작 시|: 이 카드의 |복사본|을 뽑을 카드 더미에 {Value2}장\
-    \ 섞어넣습니다.\n그 카드는 |일시적으로| {Mana}의 코스트를 갖고, |소멸|과 |휘발성|을 지닙니다."
+  Description: "피해를 {Damage} 줍니다.\n|화력|을 {Vaule1} 얻습니다.\n|전투 시작 시|: 이 카드의 |복사본|을 뽑을\
+    \ 카드 더미에 {Value2}장 섞어넣습니다.\n그 카드는 |일시적으로| {Mana}의 코스트를 갖고, |소멸|과 |휘발성|을 지닙니다."
   Name: 포 오브 어 카인드
-  ExtraDescription1: 피해를 {Damage}씩 {Value1}번 줍니다.
+  ExtraDescription1: "피해를 {Damage} 줍니다.\n|화력|을 {Value1} 얻습니다."
 RainbowMarket:
   Description: 카드가 |소멸|될 때마다 무작위 카드를 한 장 얻습니다.
   Name: 달무지개 시장
@@ -1774,10 +1784,11 @@ BlackHorseZui:
   FlavorText: 「이 탄막은…속도 위반 딱지?!」
 TrueMoon:
   Description: "|보호막|을 {Shield} 얻습니다.\n|화력|을 {Value1} 얻습니다.\n앞으로 카드를 {Value2}장 더 사용하면\
-    \ 사망합니다."
+    \ 사망합니다.\n|충원|: {Mana}를 얻습니다."
   FlavorText: 진정한 보름달 밑에서 모든 것은 별 볼 일 없는 환상일 뿐.
   Name: 진정한 보름달
-  DetailText: 'v1.4.1: 상태 유형이 「특수」에서 「디버프」로 변경되었습니다.'
+  ExtraDescription1: "|보호막|을 {Shield} 얻습니다.\n|화력|을 {Value1} 얻습니다.\n앞으로 카드를 {Value2}장\
+    \ 더 사용하면 사망합니다.\n|d:충원: {Mana}를 얻습니다.|"
 YinglangHowl:
   Description: 모든 적에게 |일시 화력 저하|를 {Value1}, |취약|을 {Value2} 줍니다.
   Name: 만월의 포효
@@ -1794,6 +1805,7 @@ DizangLove:
   Name: 인스턴트 보디
   Description: "일반 카드를 사용할 시 |일시 화력|을 {Value1} 얻습니다.\n"
   FlavorText: 오래 고생할 것 없이 즉시 성불하는 방법.
+  UpgradedDescription: "일반 카드를 사용할 시 |일시 화력|을 {Value1} 얻습니다.\n|활력|을 한 장 얻습니다."
 YuyukoSing:
   Name: 나비 날개바람
   Description: "피해를 {Damage} 줍니다.\n{SelfName}은 여러번 |강화|될 수 있습니다."
@@ -2553,8 +2565,10 @@ QingeDraw:
   Description: "|방어|를 {Block} 얻습니다.\n카드를 {Value1}장 뽑고, 그 중 코스트가 1보다 큰 모든 카드를 버립니다."
   FlavorText: 이른바 양샤오구이 모으기랄까나.
 PatchouliGreenAttack:
-  Description: "피해를 {Damage} 줍니다.\n마나가 {Value1}개 이상인 경우에만 사용할 수 있습니다."
+  Description: "피해를 {Damage} 줍니다.\n현재 마나 총량({BattleAmount})이 기본 마나 총량({BaseAmount})보다\
+    \ 많을 경우에만 사용할 수 있습니다."
   Name: 봄빛 섬광
+  NonbattleDescription: "피해를 {Damage} 줍니다.\n현재 마나 총량이 기본 마나 총량보다 많을 경우에만 사용할 수 있습니다."
 SunflowerDefense:
   Name: 태양의 밭
   Description: "|방어|를 {Block} 얻습니다.\n|한여름의 꽃|을 {Value1}장 얻습니다."
@@ -2662,3 +2676,15 @@ EnterEnlight:
 LunaticPassion:
   Name: 광적인 사랑
   Description: "|열정| 상태일 때 주고받는 피해 배율이 {Percentage}%가 됩니다.\n|열정|에 들어섭니다."
+AhongMana:
+  Name: 벚꽃색 바다
+  Description: '|손에 들어올 시|: |활기|를 {Value1}장 얻습니다. 그 후 {SelfName}는 |소멸|합니다.'
+  UpgradedDescription: '|손에 들어올 시|: |활기|를 {Value1}장 얻고, 손의 무작위 카드 {Value2}장을 |강화|합니다.
+    그 후 {SelfName}는 |소멸|합니다.'
+MeilingLianhua:
+  Name: 극채 「채광난무」
+  Description: "모든 적에게 피해를 {Damage} 줍니다.\n|화력|을 {Value1} 얻습니다."
+ReimuSilence:
+  Name: 「몽상봉인 적」
+  Description: "드로우 페이즈가 아닐 때 카드를 {Value1}장 뽑을 때마다 모든 적에게 피해를 {Damage}씩 줍니다.\n카드를 {Value1}장\
+    \ 뽑습니다."

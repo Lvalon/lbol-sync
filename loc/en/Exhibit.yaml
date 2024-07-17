@@ -49,7 +49,7 @@ MarisaR:
 SakuyaW:
   Description: |-
     Adds {BaseMana} to the mana base. Cards unique to |Sakuya| are added to the card pool.
-    At the start of {PlayerName}'s first turn each combat, add {Value1:plural one='% |Throwing Knife+|' other='% |Throwing Knives+|'} to the hand.
+    At the start of combat and when the draw pile is shuffled, add {Value1:plural one='% |Throwing Knife|' other='% |Throwing Knives|'} to the draw pile.
   Name: Spare Throwing Knives
   FlavorText: As long as you have enough spare knives, you don't have to pick up the
     ones you threw.
@@ -159,7 +159,7 @@ Yuerang:
 XianzheShi:
   Description: |-
     Adds {BaseMana} to the mana base.
-    Gain {Value1} more <sprite="Point" name="Gold"> when skipping a card reward.
+    Unspent |Philosopher's Mana| {Mana} isn't lost at the end of each turn.
   Name: Philosopher's Stone
   FlavorText: While the Philosopher's Stones are the be-all and end-all of alchemy,
     Patchouli instead shoots them as danmaku.
@@ -193,9 +193,8 @@ YizangnuoWuzhi:
   FlavorText: A mysterious raw material, originating from the Rainbow Dragon Cave,
     that can be used to create various divine weapons.
 LouguanJian:
-  Description: 'At the start of {PlayerName}''s first turn each combat, gain {Mana}.
-
-    After {PlayerName} deals attack damage, apply {Value1} |Lock On| to the target(s).'
+  Description: 'After {PlayerName} deals attack damage, apply {Value1} |Lock On| to
+    the target(s).'
   Name: Roukanken
   FlavorText: '"Chopped!"'
 He3:
@@ -428,9 +427,9 @@ SongjingMuyu:
   Name: Wooden Fish
   FlavorText: Use this to chant at the enemy, dealing magic damage.
 Saiqianxiang:
-  Description: "When acquired, gain {Value2} <sprite=\"Point\" name=\"Gold\">.\nUnlocks\
-    \ the ability to |Fundraise| at Gaps, granting {Value1} <sprite=\"Point\" name=\"\
-    Gold\">."
+  Description: "Unlocks the ability to |Fundraise| at Gaps, granting {Value1} <sprite=\"\
+    Point\" name=\"Gold\">.\nGain {Value2} more <sprite=\"Point\" name=\"Gold\"> when\
+    \ skipping a card reward."
   Name: Donation Box
   FlavorText: It's the entirety of Reimu's belongings inside.
 Shanbibu:
@@ -826,8 +825,7 @@ TaiguGouyu:
   Description: "Adds {BaseMana} to the mana base.\nAfter {Value1} or more mana is\
     \ spent to play a card, gain {Mana} at the start of {PlayerName}'s next turn."
   Name: Ancient Magatama
-  FlavorText: "The more hooks you have, the higher the maximum life value.\nOops,\
-    \ wrong game."
+  FlavorText: "The more hooks you have, the higher the maximum life value."
 PingfanDao:
   Description: "Increases the damage of basic attack cards.\nIf a basic attack card\
     \ has a base cost of {Mana}, it deals {Value1} more damage. Otherwise, it deals\
@@ -910,3 +908,14 @@ YueGujiu:
     \ in which mana was paid, gain {Mana}."
   FlavorText: A homebrew that deeply moved Eirin.
   Name: Old Lunar Sake
+QicaiLianhua:
+  FlavorText: With Chinese Kung-Fu, anything is possible.
+  Name: Rainbow Lotus
+  Description: "At the start of {PlayerName}'s turn, gain 1 random mana.\nWhen there's\
+    \ at least 1 mana of each color (including <sprite=\"ManaSprite\" name=\"C\">\
+    \ & <sprite=\"ManaSprite\" name=\"P\">), add a |e:Vivid Chaotic Dance| to the\
+    \ hand."
+  ExtraDescription: "At the start of {PlayerName}'s turn, gain 1 random mana.\nWhen\
+    \ there's at least 1 mana of each color (including <sprite=\"ManaSprite\" name=\"\
+    C\"> & <sprite=\"ManaSprite\" name=\"P\">), add a |e:Vivid Chaotic Dance| to the\
+    \ hand.\nHeld mana colors: {ColorRecord}"

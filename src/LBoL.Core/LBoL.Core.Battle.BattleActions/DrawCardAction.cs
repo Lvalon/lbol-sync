@@ -122,6 +122,14 @@ public sealed class DrawCardAction : EventBattleAction<CardEventArgs>
 				}, hasViewer: true);
 			}
 		}
+		if (!Args.IsCanceled && Args.Card.IsPlentiful && Args.Card.PlentifulMana.HasValue && !Args.Card.PlentifulHappenThisTurn)
+		{
+			yield return CreatePhase("Plentiful", () =>
+			{
+				Battle.React(new GainManaAction(Args.Card.PlentifulMana.Value), Args.Card, ActionCause.Card);
+				Args.Card.PlentifulHappenThisTurn = true;
+			});
+		}
 		if (!Args.IsCanceled && Args.Card.IsReplenish)
 		{
 			yield return CreatePhase("Replenish", () =>

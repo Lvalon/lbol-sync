@@ -7,6 +7,7 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
+using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 using LBoL.EntityLib.StatusEffects.Sakuya;
 
@@ -25,6 +26,7 @@ public sealed class KnifeAim : Card
 			yield break;
 		}
 		EnemyUnit enemy = selector.SelectedEnemy;
+		yield return DebuffAction<LockedOn>(enemy, Value1);
 		List<Card> knifes = Battle.HandZone.Where((Card card) => card is Knife).ToList();
 		if (!knifes.NotEmpty())
 		{

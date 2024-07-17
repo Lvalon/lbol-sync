@@ -3,7 +3,7 @@ PenglaiYuzhi:
   Name: 蓬莱の玉の枝
   FlavorText: 「夢色の郷」
 SakuyaW:
-  Description: "マナ基盤に{BaseMana}を加え、|咲夜|専用のカードが出現するようになる。\n戦闘開始時、|投げナイフ+|を手札に加える。"
+  Description: "マナ基盤に{BaseMana}を加え、|咲夜|専用のカードが出現するようになる。\n戦闘開始時または山札をシャッフルする度、|投げナイフ|を{Level}枚山札に加える。"
   Name: 予備のナイフ
   FlavorText: 予備が十分あるのだから、投げたナイフを拾う必要なんてないわ。
 MarisaB:
@@ -168,7 +168,7 @@ QipaiYouhua:
 TaiguGouyu:
   Name: 太古の勾玉
   Description: "マナ基盤に{BaseMana}を加える。\n{Value1}つ以上のマナを払ってカードを使用した場合、次のターンの開始時{Mana}を得る。"
-  FlavorText: "フックの数が多いほど、ライフの最大値は高くなる。\n…おっと、これは違うゲームの話だった。"
+  FlavorText: "フックの数が多いほど、ライフの最大値は高くなる。"
 KongbaiKapai:
   Name: 空白のカード
   Description: "マナ基盤に{BaseMana}を加える。\n全ての色のカードがカードプールに追加される。カード報酬の選択肢が{Value1}つ増加する。"
@@ -184,9 +184,7 @@ YizangnuoWuzhi:
   FlavorText: 虹龍洞を源流とする様々な神々の遺産を生み出す神秘の物質。
 LouguanJian:
   Name: 楼観剣
-  Description: '{PlayerName}の1ターン目開始時、{Mana}を得る。
-
-    {PlayerName}が攻撃ダメージを与えたあと、ターゲットに|ロックオン|{Value1}を与える。'
+  Description: '{PlayerName}が攻撃ダメージを与える度、|ロックオン|{Value1}を与える。'
   FlavorText: 「一刀両断！」
 FengshouGuolan:
   Name: 果物盛り合わせ
@@ -198,8 +196,7 @@ Yuerang:
   FlavorText: 生命の息吹のない浄土。
 XianzheShi:
   Name: 賢者の石
-  Description: "マナ基盤に{BaseMana}を加える。\nカード報酬をスキップする度<sprite=\"Point\" name=\"Gold\"\
-    >{Value1}を得る。"
+  Description: "マナ基盤に{BaseMana}を加える。\nターン終了時に|彩色マナ|{Mana}を失わない。"
   FlavorText: 賢者の石は究極の錬金術の探求だが、パチュリーはこれを弾幕にして展開する。
 XijianSan:
   Name: 隙間妖怪の傘
@@ -334,8 +331,8 @@ SongjingMuyu:
   FlavorText: これを敵に向けてお経を読む。するとなんと攻撃魔法が――
 Saiqianxiang:
   Name: 賽銭箱
-  Description: "取得時、<sprite=\"Point\" name=\"Gold\">{Value2}を得る。\nスキマで、<sprite=\"\
-    Point\" name=\"Gold\">{Value1}を得る|勧進|が選択できる。"
+  Description: "スキマで、<sprite=\"Point\" name=\"Gold\">{Value1}を得る|勧進|が選択できる。\nカード報酬をスキップした際に追加で<sprite=\"\
+    Point\" name=\"Gold\">{Value2}を得る。"
   FlavorText: これの中身が霊夢の全財産だ。
 Shiyou:
   Name: 石油
@@ -411,7 +408,7 @@ DiyuChepiao:
   FlavorText: 能力を発動する度、地獄への道が縮まる。
 KoishiB:
   Name: イマジナリーフレンド
-  Description: "マナ基盤に{BaseMana}を加え、|こいし|専用のカードが出現するようになる。\n各戦闘で初めて|情熱|状態になった時、|恋心|{Value1}を得る。"
+  Description: "マナ基盤に{BaseMana}を加え、|こいし|専用のカードが出現するようになる。\n{PlayerName}が|情熱|状態になる度、{Value1}ブロックを得る。"
   FlavorText: （デザインは変更になる可能性があります。）
 CirnoU:
   FlavorText: 飛行原理は不明である。
@@ -654,3 +651,9 @@ PulpFiction:
 YueGujiu:
   Description: "マナ基盤に{BaseMana}を加える。\n|廃棄|を持つカードをマナを支払って使用した場合、{Mana}を得る。"
   Name: 月の古代酒
+QicaiLianhua:
+  Description: "{PlayerName}のターン開始時にランダムな種類のマナ1点を得る。\n各戦闘中に全ての種類のマナを得た時、|e:彩光乱舞|を1枚手札に加える。"
+  Name: 虹の水蓮
+  ExtraDescription: "{PlayerName}のターン開始時にランダムな種類のマナ1点を得る。\n各戦闘中に全ての種類のマナを得た時、|e:彩光乱舞|を1枚手札に加える。\n\
+    既に得たマナ：{ColorRecord}"
+  FlavorText: カンフーってこんな事出来るの！？

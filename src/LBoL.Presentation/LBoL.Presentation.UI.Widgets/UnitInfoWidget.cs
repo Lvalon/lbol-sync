@@ -42,16 +42,22 @@ public sealed class UnitInfoWidget : MonoBehaviour
 	}
 
 	[SerializeField]
-	private IntentionWidget intentionTemplate;
+	private CanvasGroup canvasGroup;
 
 	[SerializeField]
-	private Transform intentionLayout;
+	private TextMeshProUGUI unitNameText;
 
 	[SerializeField]
 	private TextMeshProUGUI moveOrderText;
 
 	[SerializeField]
-	private TextMeshProUGUI unitNameText;
+	private RectTransform intentionRoot;
+
+	[SerializeField]
+	private IntentionWidget intentionTemplate;
+
+	[SerializeField]
+	private Transform intentionLayout;
 
 	[SerializeField]
 	private TextMeshProUGUI moveNameText;
@@ -64,9 +70,6 @@ public sealed class UnitInfoWidget : MonoBehaviour
 
 	[SerializeField]
 	private TextMeshProUGUI sePopupTemplate;
-
-	[SerializeField]
-	private CanvasGroup canvasGroup;
 
 	private Unit _unit;
 
@@ -88,7 +91,7 @@ public sealed class UnitInfoWidget : MonoBehaviour
 
 	private readonly Queue<PopData> _queue = new Queue<PopData>();
 
-	private Coroutine runner;
+	private Coroutine _runner;
 
 	private int _hoveringLevel;
 
@@ -175,6 +178,7 @@ public sealed class UnitInfoWidget : MonoBehaviour
 		moveNameText.gameObject.SetActive(value: false);
 		movePopupText.gameObject.SetActive(value: false);
 		sePopupTemplate.gameObject.SetActive(value: false);
+		intentionRoot.localPosition = Vector3.zero;
 	}
 
 	private void OnEnable()
@@ -313,9 +317,9 @@ public sealed class UnitInfoWidget : MonoBehaviour
 	public void ShowSePopup(string content, StatusEffectType seType, int number = 0, SePopType popType = SePopType.Add)
 	{
 		_queue.Enqueue(new PopData(content, seType, number, popType));
-		if (runner == null)
+		if (_runner == null)
 		{
-			runner = StartCoroutine(ShowSePopupRunner());
+			_runner = StartCoroutine(ShowSePopupRunner());
 		}
 	}
 
@@ -333,7 +337,7 @@ public sealed class UnitInfoWidget : MonoBehaviour
 			}
 			yield return null;
 		}
-		runner = null;
+		_runner = null;
 	}
 
 	private void InternalShowPopup(string content, StatusEffectType seType, int number, SePopType popType)
@@ -386,7 +390,11 @@ public sealed class UnitInfoWidget : MonoBehaviour
 		_hoveringLevel++;
 		if (_hoveringLevel > 0)
 		{
-			unitNameText.gameObject.SetActive(value: true);
+			intentionRoot.DOKill();
+			intentionRoot.DOLocalMoveY(unitNameText.rectTransform.sizeDelta.y, 0.1f).SetUpdate(isIndependentUpdate: true).OnComplete(() =>
+			{
+				unitNameText.gameObject.SetActive(value: true);
+			});
 		}
 	}
 
@@ -396,6 +404,8 @@ public sealed class UnitInfoWidget : MonoBehaviour
 		if (_hoveringLevel <= 0)
 		{
 			unitNameText.gameObject.SetActive(value: false);
+			intentionRoot.DOKill();
+			intentionRoot.DOLocalMoveY(0f, 0.1f).SetUpdate(isIndependentUpdate: true);
 		}
 	}
 }

@@ -4,8 +4,6 @@ using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Cards;
-using LBoL.Core.StatusEffects;
-using LBoL.EntityLib.Cards.Neutral.Green;
 
 namespace LBoL.EntityLib.Cards.Character.Reimu;
 
@@ -14,7 +12,6 @@ public sealed class ReimuSakura : Card
 {
 	protected override void OnEnterBattle(BattleController battle)
 	{
-		HandleBattleEvent(Battle.Player.StatusEffectAdded, OnStatusEffectAdded);
 		HandleBattleEvent(Battle.BattleStarted, OnBattleStarted);
 	}
 
@@ -23,15 +20,6 @@ public sealed class ReimuSakura : Card
 		if (Battle.CardExtraGrowAmount > 0)
 		{
 			DecreaseBaseCost(Mana * Battle.CardExtraGrowAmount);
-		}
-	}
-
-	private void OnStatusEffectAdded(StatusEffectApplyEventArgs args)
-	{
-		StatusEffect effect = args.Effect;
-		if (effect is YouxiangMoonSe)
-		{
-			DecreaseBaseCost(Mana * effect.Level);
 		}
 	}
 

@@ -17,7 +17,7 @@ public sealed class Riguang : Card
 		if (!Battle.BattleShouldEnd && Zone == CardZone.Hand)
 		{
 			NotifyActivating();
-			yield return DamageSelfAction(Value1);
+			yield return DamageSelfAction(Value1, "ESunnyCard");
 		}
 	}
 }

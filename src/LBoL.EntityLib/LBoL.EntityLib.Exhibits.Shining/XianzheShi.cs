@@ -1,18 +1,25 @@
 using JetBrains.Annotations;
-using LBoL.Core.Units;
+using LBoL.Base;
+using LBoL.Core;
+using LBoL.Core.Battle;
 
 namespace LBoL.EntityLib.Exhibits.Shining;
 
 [UsedImplicitly]
 public sealed class XianzheShi : ShiningExhibit
 {
-	protected override void OnAdded(PlayerUnit player)
+	protected override void OnEnterBattle()
 	{
-		GameRun.RewardCardAbandonMoney += Value1;
+		HandleBattleEvent(Battle.ManaLosing, OnManaLosing);
 	}
 
-	protected override void OnRemoved(PlayerUnit player)
+	private void OnManaLosing(ManaEventArgs args)
 	{
-		GameRun.RewardCardAbandonMoney -= Value1;
+		if (args.Cause == ActionCause.TurnEnd && args.Value.Philosophy > 0)
+		{
+			NotifyActivating();
+			args.Value -= ManaGroup.Philosophies(args.Value.Philosophy);
+			args.AddModifier(this);
+		}
 	}
 }

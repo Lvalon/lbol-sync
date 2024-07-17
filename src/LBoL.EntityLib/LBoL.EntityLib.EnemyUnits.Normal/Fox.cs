@@ -41,7 +41,7 @@ public sealed class Fox : EnemyUnit
 	private IEnumerable<BattleAction> CharmActions()
 	{
 		yield return new EnemyMoveAction(this, GetMove(2));
-		yield return PerformAction.Animation(this, "shoot3", 0.3f);
+		yield return PerformAction.Animation(this, "defend", 0.3f);
 		PlayerUnit player = Battle.Player;
 		int? limit = 3;
 		yield return new ApplyStatusEffectAction<FoxCharm>(player, null, null, null, limit);

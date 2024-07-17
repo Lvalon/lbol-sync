@@ -72,7 +72,10 @@ public sealed class Sakuya : EnemyUnit
 
 	private IEnumerable<BattleAction> SpellActions()
 	{
-		yield return new DamageAction(this, Battle.Player, DamageInfo.Attack(Damage4, isAccuracy: true), Gun4);
+		foreach (BattleAction item in AttackActions(null, Gun4, Damage4, 1, isAccuracy: true))
+		{
+			yield return item;
+		}
 		Sakuya target = this;
 		int? level = 5;
 		int? limit = 8;

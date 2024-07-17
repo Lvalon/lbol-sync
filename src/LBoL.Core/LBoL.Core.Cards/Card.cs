@@ -609,6 +609,10 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
+	public virtual ManaGroup? PlentifulMana => null;
+
+	public bool PlentifulHappenThisTurn { get; set; }
+
 	private bool InstinctActive
 	{
 		get
@@ -877,6 +881,18 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		set
 		{
 			SetKeyword(Keyword.Replenish, value);
+		}
+	}
+
+	public bool IsPlentiful
+	{
+		get
+		{
+			return HasKeyword(Keyword.Plentiful);
+		}
+		set
+		{
+			SetKeyword(Keyword.Plentiful, value);
 		}
 	}
 
@@ -1832,9 +1848,9 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		return new DamageAction(Battle.Player, Battle.Player, DamageInfo.HpLose(life));
 	}
 
-	protected BattleAction DamageSelfAction(int damage)
+	protected BattleAction DamageSelfAction(int damage, string gun = "")
 	{
-		return new DamageAction(Battle.Player, Battle.Player, DamageInfo.Reaction(damage));
+		return new DamageAction(Battle.Player, Battle.Player, DamageInfo.Reaction(damage), gun);
 	}
 
 	protected BattleAction HealAction(int heal)
@@ -2420,6 +2436,10 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		if (CardType == CardType.Friend)
 		{
 			Loyalty = ConfigLoyalty;
+		}
+		if (PlentifulMana.HasValue)
+		{
+			IsPlentiful = true;
 		}
 	}
 

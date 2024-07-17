@@ -14,15 +14,14 @@ public sealed class FirepowerIsJustice : StatusEffect
 	protected override void OnAdded(Unit unit)
 	{
 		ReactOwnerEvent(Battle.Player.StatusEffectAdded, OnPlayerStatusEffectAdded);
-		ReactOwnerEvent(Battle.Player.StatusEffectRemoved, OnPlayerStatusEffectRemoved);
+		ReactOwnerEvent(Owner.StatusEffectAdding, OnOwnerStatusEffectAdding);
 	}
 
 	private IEnumerable<BattleAction> OnPlayerStatusEffectAdded(StatusEffectApplyEventArgs args)
 	{
-		StatusEffect effect = args.Effect;
-		if (effect is TempFirepower || effect is TempFirepowerNegative)
+		if (args.Effect is TempFirepower)
 		{
-			int num = (Battle.Player.GetStatusEffect<TempFirepower>()?.Level ?? 0) - (Battle.Player.GetStatusEffect<TempFirepowerNegative>()?.Level ?? 0);
+			int num = Battle.Player.GetStatusEffect<TempFirepower>()?.Level ?? 0;
 			int num2 = Owner.GetStatusEffect<TempFirepower>()?.Level ?? 0;
 			if (num2 < num)
 			{
@@ -30,10 +29,9 @@ public sealed class FirepowerIsJustice : StatusEffect
 				yield return new ApplyStatusEffectAction<TempFirepower>(Owner, num - num2);
 			}
 		}
-		effect = args.Effect;
-		if (effect is Firepower || effect is FirepowerNegative)
+		if (args.Effect is Firepower)
 		{
-			int num3 = (Battle.Player.GetStatusEffect<Firepower>()?.Level ?? 0) - (Battle.Player.GetStatusEffect<FirepowerNegative>()?.Level ?? 0);
+			int num3 = Battle.Player.GetStatusEffect<Firepower>()?.Level ?? 0;
 			int num4 = Owner.GetStatusEffect<Firepower>()?.Level ?? 0;
 			if (num4 < num3)
 			{
@@ -43,29 +41,15 @@ public sealed class FirepowerIsJustice : StatusEffect
 		}
 	}
 
-	private IEnumerable<BattleAction> OnPlayerStatusEffectRemoved(StatusEffectEventArgs args)
+	private IEnumerable<BattleAction> OnOwnerStatusEffectAdding(StatusEffectApplyEventArgs args)
 	{
 		StatusEffect effect = args.Effect;
-		if (effect is TempFirepower || effect is TempFirepowerNegative)
+		if (effect is FirepowerNegative || effect is TempFirepowerNegative)
 		{
-			int num = (Battle.Player.GetStatusEffect<TempFirepower>()?.Level ?? 0) - (Battle.Player.GetStatusEffect<TempFirepowerNegative>()?.Level ?? 0);
-			int num2 = Owner.GetStatusEffect<TempFirepower>()?.Level ?? 0;
-			if (num2 < num)
-			{
-				NotifyActivating();
-				yield return new ApplyStatusEffectAction<TempFirepower>(Owner, num - num2);
-			}
-		}
-		effect = args.Effect;
-		if (effect is Firepower || effect is FirepowerNegative)
-		{
-			int num3 = (Battle.Player.GetStatusEffect<Firepower>()?.Level ?? 0) - (Battle.Player.GetStatusEffect<FirepowerNegative>()?.Level ?? 0);
-			int num4 = Owner.GetStatusEffect<Firepower>()?.Level ?? 0;
-			if (num4 < num3)
-			{
-				NotifyActivating();
-				yield return new ApplyStatusEffectAction<Firepower>(Owner, num3 - num4);
-			}
+			args.CancelBy(this);
+			NotifyActivating();
+			yield return PerformAction.Sfx("Amulet");
+			yield return PerformAction.SePop(Owner, args.Effect.Name);
 		}
 	}
 }

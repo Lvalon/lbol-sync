@@ -1177,11 +1177,11 @@ SuperExtraTurn:
     \ de {SelfName}.\n"
 ClockCorpseSe:
   Name: Cadavre d'Horloge
-  Description: Les cartes ne peuvent pas être piochées en dehors de l’étape de pioche
+  Description: Les cartes ne peuvent pas être piochées en dehors de l'étape de pioche
     ce tour-ci.
-  Brief: Les cartes ne peuvent pas être piochées en dehors de l’étape de pioche ce
+  Brief: Les cartes ne peuvent pas être piochées en dehors de l'étape de pioche ce
     tour-ci.
-  ExtraDescription: "Les cartes ne peuvent pas être piochées en dehors de l’étape\
+  ExtraDescription: "Les cartes ne peuvent pas être piochées en dehors de l'étape\
     \ de pioche ce tour-ci.\n{SelfName} est inactif et ne sera supprimé qu'après le\
     \ tour où il sera résolu."
 BossAct:
@@ -1272,7 +1272,7 @@ InspirationSe:
 MoreDraw:
   Description: Piochez {Level} carte{Level:plural one='' other='s'} de plus pendant
     la phase de pioche.
-  Brief: Piochez plus de cartes pendant l’étape de tirage.
+  Brief: Piochez plus de cartes pendant l'étape de tirage.
   Name: Dévouement du Professeur
 ZhenmiaowanAbilitySe:
   Name: Magie du Maillet
@@ -1333,11 +1333,14 @@ QiangweiDiyuSe:
   Brief: Chaque fois qu'une carte de base entre dans votre main, infligez des dégâts
     à un ennemi aléatoire, puis augmentez les dégâts.
 FriendDrawSe:
-  Description: Chaque fois que la |a:compétence active| ou |u:ultime| d'une |alliée|
-    est utilisé, piochez {Level} carte{Level:plural one='' other='s'}.
-  Name: Brève Séparation
-  Brief: Chaque fois que la |a:compétence active| ou |u:ultime| d'une |alliée| est
-    utilisé, piochez des cartes.
+  Description: "Chaque fois que la |a:compétence active| ou |u:ultime| d'une |alliée|\
+    \ est utilisé, piochez {Level} carte{Level:plural one='' other='s'}.\nChaque fois\
+    \ qu'un |u:ultime| est activé, gagnez {Level:plural one='% mana aléatoire' other='%\
+    \ manas aléatoires'}."
+  Name: Réunion au Jardin
+  Brief: "Chaque fois que la |a:compétence active| ou |u:ultime| d'une |alliée| est\
+    \ utilisé, piochez des cartes.\nChaque fois qu'un |u:ultime| est activé, gagnez\
+    \ du mana aléatoire."
 NextTurnPassionSe:
   Name: Philosophie du Détesté
   Description: Lorsque {PlayerName} débute son prochain tour, entrez dans l'état |Passion|
@@ -1365,3 +1368,25 @@ LunaticPassionSe:
   Description: L'augmentation des dégâts de |Passion| est modifiée à {Pourcentage}
     %.
   Brief: L'augmentation des dégâts de |Passion| est modifiée à {Pourcentage} %.
+ReimuSilenceSe:
+  Name: '"Sceau Fantastique -Usé-"'
+  Brief: Chaque fois que suffisamment de cartes sont piochées en dehors de l’étape
+    de pioche, infligez des dégâts d’attaque à chaque ennemi.
+  Description: "{Limit:plural one='Pour chaque carte tirée' other='Toutes les % cartes\
+    \ tirées'} en dehors de l'étape de pioche, infligez {Damage} dégât{Damage:plural\
+    \ one='' other='s'} d'attaque à chaque ennemi.\nIl reste {Count} carte{Count:plural\
+    \ one='' other='s'}."
+SakuyaInvestigateSe:
+  Brief: Lorsque {PlayerName} débute un tour supplémentaire, appliquez |Verrouillé|
+    à chaque ennemi.
+  Name: Détective d'Arrêt du Temps
+  Description: Lorsque {PlayerName} débute un tour supplémentaire, appliquez {Level}
+    |Verrouillé{Level:plural one='' other='s'}| à chaque ennemi.
+BladePowerSe:
+  Brief: Lorsque vous jouez un |Couteau de lancer|, ajoutez des cartes d'attaque aléatoires
+    à votre main. Elles |coûtent temporairement| {Mana}, avec |Exil| et |Éthéré|.
+  Name: Éclair Argenté
+  Description: Lorsque vous jouez un |Couteau de lancer|, ajoutez {Level:plural one="%
+    carte d'attaque aléatoire" other="% cartes d'attaque aléatoires"} à votre main.
+    {Level:plural one='Elle |coûte temporairement|' other='Elles |coûtent temporairement|'}
+    {Mana}, avec |Exil| et |Éthéré|.

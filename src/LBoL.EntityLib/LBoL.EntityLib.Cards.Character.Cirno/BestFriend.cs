@@ -12,6 +12,19 @@ namespace LBoL.EntityLib.Cards.Character.Cirno;
 [UsedImplicitly]
 public sealed class BestFriend : Card
 {
+	public override ManaGroup? PlentifulMana => Mana;
+
+	private string ExtraDescription1 => LocalizeProperty("ExtraDescription1", decorated: true);
+
+	protected override string GetBaseDescription()
+	{
+		if (!PlentifulHappenThisTurn)
+		{
+			return base.GetBaseDescription();
+		}
+		return ExtraDescription1;
+	}
+
 	public override Interaction Precondition()
 	{
 		List<Card> list = Battle.HandZone.Where((Card card) => card != this && card.CardType == CardType.Friend).ToList();

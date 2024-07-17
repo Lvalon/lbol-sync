@@ -12,15 +12,19 @@ public sealed class SakuyaW : ShiningExhibit
 {
 	protected override void OnEnterBattle()
 	{
-		ReactBattleEvent(Battle.Player.TurnStarted, OnPlayerTurnStarted);
+		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
+		ReactBattleEvent(Battle.Reshuffled, OnReshuffled);
 	}
 
-	private IEnumerable<BattleAction> OnPlayerTurnStarted(GameEventArgs args)
+	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs args)
 	{
-		if (Battle.Player.TurnCounter == 1)
-		{
-			NotifyActivating();
-			yield return new AddCardsToHandAction(Library.CreateCards<Knife>(Value1, upgraded: true));
-		}
+		NotifyActivating();
+		yield return new AddCardsToDrawZoneAction(Library.CreateCards<Knife>(Value1), DrawZoneTarget.Random);
+	}
+
+	private IEnumerable<BattleAction> OnReshuffled(GameEventArgs args)
+	{
+		NotifyActivating();
+		yield return new AddCardsToDrawZoneAction(Library.CreateCards<Knife>(Value1), DrawZoneTarget.Random);
 	}
 }

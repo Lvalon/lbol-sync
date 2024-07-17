@@ -4,6 +4,7 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
+using LBoL.EntityLib.Exhibits.Shining;
 
 namespace LBoL.EntityLib.StatusEffects.Sakuya;
 
@@ -18,7 +19,12 @@ public sealed class StopTimeSe : StatusEffect
 	{
 		if (args.Cause == ActionCause.TurnEnd)
 		{
-			ManaColor[] array = args.Value.EnumerateComponents().SampleManyOrAll(Level, GameRun.BattleRng);
+			ManaGroup value = args.Value;
+			if (value.Philosophy > 0 && Battle.Player.HasExhibit<XianzheShi>())
+			{
+				value.Philosophy = 0;
+			}
+			ManaColor[] array = value.EnumerateComponents().SampleManyOrAll(Level, GameRun.BattleRng);
 			if (!array.Empty())
 			{
 				NotifyActivating();

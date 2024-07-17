@@ -16,11 +16,14 @@ public sealed class KnifeBounce : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return AttackAction(selector);
-		yield return new AddCardsToHandAction(Library.CreateCards<Knife>(Value1));
-		EnemyUnit selectedEnemy = selector.SelectedEnemy;
-		if (selectedEnemy.IsAlive && Value2 > 0)
+		if (!Battle.BattleShouldEnd)
 		{
-			yield return DebuffAction<LockedOn>(selectedEnemy, Value2);
+			EnemyUnit selectedEnemy = selector.SelectedEnemy;
+			if (selectedEnemy.IsAlive && Value2 > 0)
+			{
+				yield return DebuffAction<LockedOn>(selectedEnemy, Value2);
+			}
+			yield return new AddCardsToHandAction(Library.CreateCards<Knife>(Value1));
 		}
 	}
 }

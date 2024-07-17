@@ -84,8 +84,9 @@ SakuyaW:
     đã ném.
   Name: Dao Hầu Gái dự phòng
   Description: "Thêm {BaseMana} vào kho mana. Các lá bài độc quyền của |Sakuya| được\
-    \ thêm vào nguồn thẻ.\nVào lượt đầu tiên của {PlayerName} trong mỗi trận đấu,\
-    \ thêm {Value1} lá |Phóng Dao+| lên tay."
+    \ thêm vào nguồn thẻ.\nVào lượt đầu tiên của {PlayerName} trong mỗi trận đấu hoặc\
+    \ khi xáo trộn Chồng Bài Bốc, thêm {Value1} lá |Phóng Dao| vào trong Chồng Bài\
+    \ Bốc."
 SakuyaU:
   Name: Bài Poker ảo thuật.
   Description: "Thêm {BaseMana} vào kho mana. Các lá bài độc quyền của |Sakuya| được\
@@ -194,8 +195,7 @@ YueGujiu:
 TaiguGouyu:
   Description: "Thêm {BaseMana} vào kho mana.\nSau khi tiêu hao {Value1} mana hoặc\
     \ hơn để chơi một lá, nhận {Mana} vào đầu lượt sau."
-  FlavorText: "Càng nhặt nhiều Khúc Ngọc thì máu tối đa của bạn càng nhiều.\nXin lỗi,\
-    \ nhầm trò chơi."
+  FlavorText: "Càng nhặt nhiều Khúc Ngọc thì máu tối đa của bạn càng nhiều."
   Name: Khúc ngọc thái cổ
 Laiwating:
   Name: Lævateinn
@@ -237,8 +237,8 @@ XianzheShi:
   Name: Hòn đá Triết Gia
   FlavorText: Mặc dù Hòn đá Triết Gia là sản phẩm tối thượng của thuật giả kim nhưng
     Patchouli vẫn cứ bắn chúng như đạn.
-  Description: "Thêm {BaseMana} vào kho mana.\nNhận thêm {Value1} <sprite=\"Point\"\
-    \ name=\"Gold\"> mỗi khi bỏ qua bài thưởng sau trận."
+  Description: "Thêm {BaseMana} vào kho mana.\n|Mana Đa Sắc| chưa sử dụng không bị\
+    \ mất đi sau khi kết thúc lượt."
 HuashanBaiyaosheng:
   Description: "Thêm {BaseMana} vào kho mana.\nVào lượt đầu tiên của {PlayerName}\
     \ trong mỗi trận đấu, nhận {Mana}.\nVào lượt thứ hai trong mỗi trận đấu, hồi {Value1}\
@@ -334,9 +334,9 @@ Shoubiao:
   Description: Mỗi khi một lá Kỹ Năng được thêm vào thư viện, |Nâng Cấp| nó.
 Saiqianxiang:
   Name: Hòm công đức
-  Description: "Khi nhận được, nhận {Value2} <sprite=\"Point\" name=\"Gold\">.\nMở\
-    \ chức năng |Gây Quỹ| ở Phòng Khe Nứt để kiếm {Value1} <sprite=\"Point\" name=\"\
-    Gold\">."
+  Description: "Mở chức năng |Gây Quỹ| ở Phòng Khe Nứt để kiếm {Value1} <sprite=\"\
+    Point\" name=\"Gold\">.\nNhận {Value2} <sprite=\"Point\" name=\"Gold\"> mỗi khi\
+    \ bỏ nhận bài thưởng sau mỗi trận đấu."
   FlavorText: Bên trong là tất cả mọi thứ của Reimu.
 TangSan:
   Name: Đường tán
@@ -429,9 +429,8 @@ YizangnuoWuzhi:
 LouguanJian:
   Name: Lâu Quan Kiếm
   FlavorText: '"Đoạn!"'
-  Description: "Vào lượt đầu tiên của {PlayerName} trong mỗi trận đấu, nhận {Mana}.\n\
-    Sau khi {PlayerName} tấn công gây sát thương, yểm {Value1} |Bị Nhắm Tới| lên kẻ\
-    \ địch."
+  Description: "Sau khi {PlayerName} tấn công gây sát thương, yểm {Value1} |Bị Nhắm\
+    \ Tới| lên kẻ địch."
 He3:
   Name: Helium-3
   Description: Khi tiêu hao {Value1} mana hoặc hơn để chơi một lá, nhận {Mana}.
@@ -885,3 +884,14 @@ FixBook:
   Name: '"Hướng dẫn sửa chữa phổ quát"'
   Description: "Mỗi khi chơi một lá Công Cụ, nhận {Mana}.\nKhi nhận được, chọn 1 lá\
     \ để thêm vào trong thư viện từ {Value1} lá Công Cụ ngẫu nhiên."
+QicaiLianhua:
+  Name: Bông Sen Bảy Màu
+  Description: "Vào đầu lượt của {PlayerName}, nhận 1 mana với màu ngẫu nhiên.\nKhi\
+    \ sở hữu mana của tất cả các màu (bao gồm cả <sprite=\"ManaSprite\" name=\"C\"\
+    > & <sprite=\"ManaSprite\" name=\"P\">), thêm 1 lá |e:Thái Quang Loạn Vũ| lên\
+    \ tay."
+  FlavorText: Kung Fu Trung Hoa có thể làm được cả thứ như vậy luôn.
+  ExtraDescription: "Vào đầu lượt của {PlayerName}, nhận 1 mana với màu ngẫu nhiên.\n\
+    Khi sở hữu mana của tất cả các màu (bao gồm cả <sprite=\"ManaSprite\" name=\"\
+    C\"> & <sprite=\"ManaSprite\" name=\"P\">), thêm 1 lá |e:Thái Quang Loạn Vũ| lên\
+    \ tay.\nMàu mana hiện có: {ColorRecord}."

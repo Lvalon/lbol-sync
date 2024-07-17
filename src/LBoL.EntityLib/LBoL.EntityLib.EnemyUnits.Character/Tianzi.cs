@@ -81,7 +81,10 @@ public sealed class Tianzi : EnemyUnit
 	private IEnumerable<BattleAction> SpellAttackActions()
 	{
 		yield return new ApplyStatusEffectAction<EnemyEnergyNegative>(this, 100);
-		yield return new DamageAction(this, Battle.Player, DamageInfo.Attack(Damage3 + Count2 * SpellAttackTimes, isAccuracy: true), Gun3);
+		foreach (BattleAction item in AttackActions(null, Gun3, Damage3 + Count2 * SpellAttackTimes, 1, isAccuracy: true))
+		{
+			yield return item;
+		}
 		int spellAttackTimes = SpellAttackTimes + 1;
 		SpellAttackTimes = spellAttackTimes;
 	}

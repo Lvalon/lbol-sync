@@ -19,12 +19,17 @@ public sealed class AllStations : Stage
 
 	public AllStations()
 	{
-		Level = 3;
+		Level = 2;
 		CardUpgradedChance = 0.5f;
 		EnemyPoolAct1 = new UniqueRandomPool<string>(fallback: true) { "11" };
 		EnemyPoolAct2 = new UniqueRandomPool<string>(fallback: true) { "14" };
 		EnemyPoolAct3 = new UniqueRandomPool<string>(fallback: true) { "17" };
-		EliteEnemyPool = new UniqueRandomPool<string>(fallback: true) { "Aya" };
+		EliteEnemyPool = new UniqueRandomPool<string>(fallback: true)
+		{
+			"Nitori",
+			"Youmu",
+			"Kokoro"
+		};
 		BossPool = new RepeatableRandomPool<string> { "Sakuya" };
 		AdventurePool = new UniqueRandomPool<Type>(fallback: true) { typeof(DoremyPortal) };
 		SupplyAdventureType = typeof(Supply);

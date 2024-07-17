@@ -12,6 +12,19 @@ namespace LBoL.EntityLib.Cards.Neutral.Black;
 [UsedImplicitly]
 public sealed class TrueMoon : Card
 {
+	public override ManaGroup? PlentifulMana => Mana;
+
+	private string ExtraDescription1 => LocalizeProperty("ExtraDescription1", decorated: true);
+
+	protected override string GetBaseDescription()
+	{
+		if (!PlentifulHappenThisTurn)
+		{
+			return base.GetBaseDescription();
+		}
+		return ExtraDescription1;
+	}
+
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return DefenseAction(cast: false);

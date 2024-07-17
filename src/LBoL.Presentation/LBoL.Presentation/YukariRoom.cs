@@ -4,7 +4,6 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.Serialization;
 
 namespace LBoL.Presentation;
@@ -78,11 +77,7 @@ public class YukariRoom : MonoBehaviour
 	[FormerlySerializedAs("OutdoorBuildings")]
 	public OutdoorBuilding[] outdoorBuildings;
 
-	public VolumeProfile yukariBloom;
-
 	private Camera _overlayCam;
-
-	private Volume _volume;
 
 	private Coroutine _winkCoroutine;
 
@@ -99,10 +94,6 @@ public class YukariRoom : MonoBehaviour
 	public void Enter()
 	{
 		_hasEntered = true;
-		_volume = new GameObject("YukariBloom").AddComponent<Volume>();
-		_volume.profile = yukariBloom;
-		_volume.weight = 1f;
-		CameraController.MainVolume.weight = 0f;
 		int cullingMask = CameraController.MainCamera.cullingMask;
 		cullingMask &= ~LayerMask.GetMask("Background");
 		_overlayCam = CameraController.SplitSceneCameraByLayer("Yukari Camera", cullingMask);
@@ -168,9 +159,6 @@ public class YukariRoom : MonoBehaviour
 		_floatingTransition = 0f;
 		CameraController.DestroySceneSubCamera(_overlayCam);
 		_overlayCam = null;
-		CameraController.MainVolume.weight = 1f;
-		_volume.weight = 0f;
-		UnityEngine.Object.Destroy(_volume.gameObject);
 		if (_winkCts != null)
 		{
 			_winkCts.Cancel();

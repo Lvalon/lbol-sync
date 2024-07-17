@@ -78,6 +78,13 @@ public sealed class EndPlayerTurnAction : BattleAction
 			Battle.TurnEndDecreaseDuration(Unit);
 		});
 		yield return CreateEventPhase("TurnEnded", Args, Battle.Player.TurnEnded);
+		foreach (Card item in Battle.EnumerateAllCards())
+		{
+			if (item.IsPlentiful)
+			{
+				item.PlentifulHappenThisTurn = false;
+			}
+		}
 	}
 
 	public override void ClearModifiers()
