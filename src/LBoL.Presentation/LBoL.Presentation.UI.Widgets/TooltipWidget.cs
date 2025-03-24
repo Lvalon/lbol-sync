@@ -1,3 +1,4 @@
+using DG.Tweening;
 using JetBrains.Annotations;
 using LBoL.Base.Extensions;
 using LBoL.Core.Helpers;
@@ -12,6 +13,9 @@ public class TooltipWidget : MonoBehaviour
 	private RectTransform root;
 
 	[SerializeField]
+	private CanvasGroup canvasGroup;
+
+	[SerializeField]
 	private TextMeshProUGUI titleText;
 
 	[SerializeField]
@@ -20,9 +24,24 @@ public class TooltipWidget : MonoBehaviour
 	[SerializeField]
 	private float maxWidth = 500f;
 
+	private const float FadeInDuration = 0.1f;
+
+	private const float FadeInDelay = 0.1f;
+
 	public TooltipSource Source { get; private set; }
 
 	public Vector2 Size => root.sizeDelta * root.localScale;
+
+	private void OnEnable()
+	{
+		canvasGroup.DOFade(1f, 0.1f).From(0f).SetDelay(0.1f)
+			.SetUpdate(isIndependentUpdate: true);
+	}
+
+	private void OnDestroy()
+	{
+		canvasGroup.DOKill();
+	}
 
 	private void SetContent(bool fixedWidth, string title, [CanBeNull] string description)
 	{

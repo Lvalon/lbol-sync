@@ -22,8 +22,9 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 	{
 		None,
 		Afford,
-		Triggered,
-		Using
+		AffordKicker,
+		High,
+		HighKicker
 	}
 
 	private static Dictionary<(ManaColor, Rarity, bool), Texture2D> _bgTextureTable;
@@ -70,9 +71,11 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 
 	private GameObject _edgeAfford;
 
-	private GameObject _edgeTriggered;
+	private GameObject _edgeAffordKicker;
 
-	private GameObject _edgeUsing;
+	private GameObject _edgeHigh;
+
+	private GameObject _edgeHighKicker;
 
 	private GameObject _edgeEndNotify;
 
@@ -105,9 +108,6 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 	private CostWidget costWidget;
 
 	[SerializeField]
-	private RectTransform root;
-
-	[SerializeField]
 	private RectTransform costRegularRect;
 
 	[SerializeField]
@@ -136,6 +136,9 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 
 	[SerializeField]
 	private Image cardBack;
+
+	[SerializeField]
+	private Transform root;
 
 	[SerializeField]
 	private Transform exileLayer;
@@ -176,10 +179,13 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 	private GameObject edgeAfford;
 
 	[SerializeField]
-	private GameObject edgeTriggered;
+	private GameObject edgeAffordKicker;
 
 	[SerializeField]
-	private GameObject edgeUsing;
+	private GameObject edgeHigh;
+
+	[SerializeField]
+	private GameObject edgeHighKicker;
 
 	[SerializeField]
 	private GameObject edgeEndNotify;
@@ -604,6 +610,7 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 			RemoveHandlers(_card);
 		}
 		HideTooltip();
+		DOTween.Kill(this);
 	}
 
 	private void OnDestroy()
@@ -692,7 +699,7 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 
 	private void RefreshCardImage()
 	{
-		string text = GameMaster.GetPreferredCardIllustrator(_card.Id);
+		string text = GameMaster.GetPreferredCardIllustrator(_card);
 		if (_tempIllustratorId != null)
 		{
 			text = _tempIllustratorId;
@@ -741,7 +748,7 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		}
 		else
 		{
-			SetActivatingEdge();
+			PlayActivatingEdge();
 			DOTween.Sequence().Append(transform.DOScale(1.2f, 0.2f)).AppendInterval(0.3f)
 				.Append(transform.DOScale(1f, 0.2f))
 				.SetUpdate(isIndependentUpdate: true)
@@ -823,60 +830,93 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		switch (status)
 		{
 		case EdgeStatus.None:
-			SetAffordEdge(b: false);
-			SetTriggeredEdge(b: false);
-			SetUsingEdge(b: false);
+			SetEdgeAfford(b: false);
+			SetEdgeAffordKicker(b: false);
+			SetEdgeHigh(b: false);
+			SetEdgeHighKicker(b: false);
 			break;
 		case EdgeStatus.Afford:
-			SetAffordEdge(b: true);
-			SetTriggeredEdge(b: false);
-			SetUsingEdge(b: false);
+			SetEdgeAfford(b: true);
+			SetEdgeAffordKicker(b: false);
+			SetEdgeHigh(b: false);
+			SetEdgeHighKicker(b: false);
 			break;
-		case EdgeStatus.Triggered:
-			SetAffordEdge(b: false);
-			SetTriggeredEdge(b: true);
-			SetUsingEdge(b: false);
+		case EdgeStatus.AffordKicker:
+			SetEdgeAfford(b: false);
+			SetEdgeAffordKicker(b: true);
+			SetEdgeHigh(b: false);
+			SetEdgeHighKicker(b: false);
 			break;
-		case EdgeStatus.Using:
-			SetAffordEdge(b: false);
-			SetTriggeredEdge(b: false);
-			SetUsingEdge(b: true);
+		case EdgeStatus.High:
+			SetEdgeAfford(b: false);
+			SetEdgeAffordKicker(b: false);
+			SetEdgeHigh(b: true);
+			SetEdgeHighKicker(b: false);
+			break;
+		case EdgeStatus.HighKicker:
+			SetEdgeAfford(b: false);
+			SetEdgeAffordKicker(b: false);
+			SetEdgeHigh(b: false);
+			SetEdgeHighKicker(b: true);
 			break;
 		default:
 			throw new ArgumentOutOfRangeException("status", status, null);
 		}
 	}
 
-	private void SetAffordEdge(bool b)
+	private void SetEdgeAfford(bool b)
 	{
-		if (!_edgeAfford)
+		if (b && !_edgeAfford)
 		{
 			_edgeAfford = UnityEngine.Object.Instantiate(edgeAfford, effectFront);
 			float r = UnityEngine.Random.Range(0f, 1f);
 			_edgeAfford.GetComponent<Image>().color = new Color(r, 0.25f, 1f, 0.33f);
 		}
-		_edgeAfford.SetActive(b);
-	}
-
-	private void SetTriggeredEdge(bool b)
-	{
-		if (!_edgeTriggered)
+		if ((bool)_edgeAfford)
 		{
-			_edgeTriggered = UnityEngine.Object.Instantiate(edgeTriggered, effectFront);
+			_edgeAfford.SetActive(b);
 		}
-		_edgeTriggered.SetActive(b);
 	}
 
-	private void SetUsingEdge(bool b)
+	private void SetEdgeAffordKicker(bool b)
 	{
-		if (!_edgeUsing)
+		if (b && !_edgeAffordKicker)
 		{
-			_edgeUsing = UnityEngine.Object.Instantiate(edgeUsing, effectFront);
+			_edgeAffordKicker = UnityEngine.Object.Instantiate(edgeAffordKicker, effectFront);
+			float r = UnityEngine.Random.Range(0f, 1f);
+			_edgeAffordKicker.GetComponent<Image>().color = new Color(r, 0.6f, 1f, 0.5f);
 		}
-		_edgeUsing.SetActive(b);
+		if ((bool)_edgeAffordKicker)
+		{
+			_edgeAffordKicker.SetActive(b);
+		}
 	}
 
-	private void SetActivatingEdge()
+	private void SetEdgeHigh(bool b)
+	{
+		if (b && !_edgeHigh)
+		{
+			_edgeHigh = UnityEngine.Object.Instantiate(edgeHigh, effectFront);
+		}
+		if ((bool)_edgeHigh)
+		{
+			_edgeHigh.SetActive(b);
+		}
+	}
+
+	private void SetEdgeHighKicker(bool b)
+	{
+		if (b && !_edgeHighKicker)
+		{
+			_edgeHighKicker = UnityEngine.Object.Instantiate(edgeHighKicker, effectFront);
+		}
+		if ((bool)_edgeHighKicker)
+		{
+			_edgeHighKicker.SetActive(b);
+		}
+	}
+
+	private void PlayActivatingEdge()
 	{
 		if (!_edgeActivatingOnce)
 		{
@@ -910,13 +950,31 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		_edgeEndNotify.GetComponentInChildren<ParticleSystem>().Play();
 	}
 
-	public void Remove()
+	public ExileCoverEffect Exile()
+	{
+		AudioManager.PlayUi("CardExile");
+		ExileCoverEffect exileCoverEffect = UnityEngine.Object.Instantiate(cardExile, exileLayer);
+		exileCoverEffect.CloseObjects.Add(root.gameObject);
+		exileCoverEffect.RootObject = gameObject;
+		exileCoverEffect.Exile();
+		return exileCoverEffect;
+	}
+
+	public RemoveCoverEffect Remove()
 	{
 		AudioManager.PlayUi("CardExile");
 		RemoveCoverEffect removeCoverEffect = UnityEngine.Object.Instantiate(cardRemove, exileLayer);
-		removeCoverEffect.CloseObjects.AddRange(new GameObject[6] { root.gameObject, effectBack.gameObject, effectFront.gameObject, costWidget.gameObject, cardBack.gameObject, descriptionText.gameObject });
+		removeCoverEffect.CloseObjects.Add(root.gameObject);
 		removeCoverEffect.RootObject = gameObject;
 		removeCoverEffect.Remove();
+		return removeCoverEffect;
+	}
+
+	public void Summon()
+	{
+		ShowManaHand = true;
+		PlayFriendEffect();
+		AudioManager.PlayUi("SummonFriend");
 	}
 
 	public void ShowTooltip()

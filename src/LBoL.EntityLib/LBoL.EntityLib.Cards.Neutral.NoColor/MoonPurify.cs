@@ -29,7 +29,6 @@ public sealed class MoonPurify : Card
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return DefenseAction();
 		if (IsUpgraded)
 		{
 			Card card = ((SelectHandInteraction)precondition)?.SelectedCards[0];
@@ -40,7 +39,7 @@ public sealed class MoonPurify : Card
 			}
 			yield break;
 		}
-		List<Card> list = Battle.HandZone.Where((Card card4) => !card4.IsPurified && card4.Cost.HasTrivial).ToList();
+		List<Card> list = Battle.HandZone.Where((Card card4) => !card4.IsPurified && card4.Cost.HasTrivialOrHybrid).ToList();
 		if (list.Count > 0)
 		{
 			Card card2 = list.Sample(GameRun.BattleRng);

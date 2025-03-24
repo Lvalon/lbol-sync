@@ -1,9 +1,11 @@
 // Declared variables (initial values):
 // <<declare $desc = "">>
 // <<declare $pill = "">>
+// <<declare $opponentName = "">>
 // <<declare $option1 = "">>
 // <<declare $payment = 0>>
 // <<declare $hpGain = 0>>
+// <<declare $isKoishi = false>>
 // <<declare $isPlayer = false>>
 // <<declare $isColorful = false>>
 // <<declare $noPill = false>>
@@ -12,12 +14,27 @@ title: Main
 ---
 <<set $payment to adventureRandom(50, 60)>>
 <<set $hpGain to adventureRandom(10, 15)>>
+<<set $isKoishi to getPlayerId() == "Koishi">>
 <<setAdventureImage "">>
 <<enemyTitle Satori>>
-<<lEnemyName Satori>>
-"Welcome to my clinic, Miss {getPlayerShortName()}~ You look absolutely drained. It must be somatization caused by stress!" #line:0eaf5f6
-<<lEnemyName Satori>>
-"Please lie down and tell me about your condition." #line:0595176
+<<if $isKoishi>>
+    <<if $opponentName == "">>
+        <<varLine opponentName>>
+        Others #line:0b18fab
+    <<endif>>
+    <<lEnemyName Satori>>
+    "Welcome to my clinic~\nAh, it's {getPlayerShortName()}. Are ya winning, sis?" #line:0b0a178
+    <<lPlayerName>>
+    "Yes sis, I beat up {$opponentName} until she was allll black and blue!" #line:0666837
+    <<crossfadeAdventureImage "3" 0.2>>
+    <<lEnemyName Satori>>
+    "Great, now how about you lie down and let sis ease your mind?" #line:0ff4b4a
+<<else>>
+    <<lEnemyName Satori>>
+    "Welcome to my clinic, Miss {getPlayerShortName()}~ You look absolutely drained. It must be somatization caused by stress!" #line:0eaf5f6
+    <<lEnemyName Satori>>
+    "Please lie down and tell me about your condition." #line:0595176
+<<endif>>
 <<if hasMoney($payment)>>
     <<varLine option1>>
     [Talk Therapy] Pay {$payment} <sprite="Point" name="Gold">, select one of the three upgraded Uncommon cards to get. #line:0f753ad
@@ -26,7 +43,7 @@ title: Main
     <<varLine option1>>
     [Invalid] Insufficient <sprite="Point" name="Gold">. #line:02f3a36
 <<endif>>
--> {$option1} #line:0ac75f4
+-> {$option1} <<if !$isKoishi>> #line:0ac75f4
     <<lPlayerName>>
     "I feel good when I'm exterminating youkai. Dr. Komeiji, do I have violent tendencies?" #line:05b6529
     <<crossfadeAdventureImage "2" 0.2>>
@@ -38,7 +55,7 @@ title: Main
     -> No (Wish to gain neutral cards or exclusive cards of other characters). #line:0d5424a
         <<set $isPlayer to false>>
         <<jump WhichColor>>
--> [Suggestion Therapy] Choose one of twenty Uncommon or Common cards to add to the library. #line:04fdd25
+-> [Suggestion Therapy] Choose one of twenty Uncommon or Common cards to add to the library. <<if !$isKoishi>> #line:04fdd25
     <<lPlayerName>>
     "Don't talk nonsense, I have no mental issues." #line:0a56309
     <<crossfadeAdventureImage "2" 0.2>>
@@ -52,21 +69,48 @@ title: Main
     "Why do you keep thinking about this card: |{getCardName($pill)}|?" #line:0a2a0fb
     <<lPlayerName>>
     "I'm enlightened, Dr. Satori! After you pointed it out, it does feel like I'm not myself lately." #line:07f20c8
-    <<gainCards {$pill}>>
+    <<treat>>
+-> [Allowance] Choose one of twenty Upgraded Uncommon or Common cards to add to the library. <<if $isKoishi>> #line:07db6e4
+    <<varLine desc>>
+    Select a card to obtain #line:08c1f17
+    <<library {escape($desc)}>>
+    <<lPlayerName>>
+    "I want this card, sis!" #line:01b6136
+    <<treat>>
+    <<crossfadeAdventureImage "4" 0.5>>
+    <<lEnemyName Satori>>
+    "Good. Remember to come home early—no staying the night out!" #line:02de613
 -> [Hypnotherapy] Restore {$hpGain} life. #line:0dd3ef4
     <<crossfadeAdventureImage "2" 0.2>>
-    <<enemyTitle Satori>>
-    "I suspect you have serious violent tendencies, so we'll mainly be using hypnosis." #line:0608c27
-    <<lPlayerName>>
-    "Good, then I'll just lie on this recliner... for a bit..." #line:0c49270
+    <<if $isKoishi>>
+        <<lPlayerName>>
+        "I'll just lie on this recliner... for a bit..." #line:07693a7
+    <<else>>
+        <<lEnemyName Satori>>
+        "I suspect you have serious violent tendencies, so we'll mainly be using hypnosis." #line:0608c27
+        <<lPlayerName>>
+        "Good, then I'll just lie on this recliner... for a bit..." #line:0c49270
+    <<endif>>
     <<crossfadeAdventureImage "5" 0.5>>
     The clinic's high-quality recliner is too comfortable. The moment {getPlayerShortName()} lies down, she falls soundly asleep… #line:0cc6ff9
     <<heal {$hpGain}>>
-    <<crossfadeAdventureImage "4" 0.5>>
-    <<enemyTitle Satori>>
-    "Are you awake? Want to know what was in your subconscious whilst you were dreaming?" #line:08bbc12
-    <<lPlayerName>>
-    "Please stop! That's enough for today's treatment." #line:0f61adc
+    <<if $isKoishi>>
+        <<lPlayerName>>
+        "I sure slept well. Where am I?" #line:01c7262
+        <<crossfadeAdventureImage "4" 0.5>>
+        <<lEnemyName Satori>>
+        "You had attended the Expo and are resolving the incident." #line:04226a9
+        <<lPlayerName>>
+        "Oh yeah, that's right. See ya!" #line:01f775f
+        <<lEnemyName Satori>>
+        "Remember to come home early—no staying the night out!" #line:0e5d3c4
+    <<else>>
+        <<crossfadeAdventureImage "4" 0.5>>
+        <<lEnemyName Satori>>
+        "Are you awake? Want to know what was in your subconscious whilst you were dreaming?" #line:08bbc12
+        <<lPlayerName>>
+        "Please stop! That's enough for today's treatment." #line:0f61adc
+    <<endif>>
 ===
 
 title: WhichColor

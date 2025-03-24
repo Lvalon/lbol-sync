@@ -31,6 +31,8 @@ public abstract class Intention : GameEntity
 
 	public string SpecialIconName;
 
+	private Intention _hiddenUnknownIntention;
+
 	public abstract IntentionType Type { get; }
 
 	internal override GameEventPriority DefaultEventPriority
@@ -51,6 +53,57 @@ public abstract class Intention : GameEntity
 
 	public string MoveName { get; private set; }
 
+	public bool HiddenInBattle
+	{
+		get
+		{
+			if (!Hidden)
+			{
+				return Source.Battle.HideEnemyIntention;
+			}
+			return true;
+		}
+	}
+
+	public bool Hidden { get; set; }
+
+	public override string Name
+	{
+		get
+		{
+			if (!HiddenInBattle || this is UnknownIntention)
+			{
+				return base.Name;
+			}
+			return HiddenUnknownIntention.Name;
+		}
+	}
+
+	public override string Description
+	{
+		get
+		{
+			if (!HiddenInBattle || this is UnknownIntention)
+			{
+				return base.Description;
+			}
+			return HiddenUnknownIntention.Description;
+		}
+	}
+
+	private Intention HiddenUnknownIntention
+	{
+		get
+		{
+			if (_hiddenUnknownIntention == null)
+			{
+				_hiddenUnknownIntention = Library.CreateIntention<UnknownIntention>();
+				_hiddenUnknownIntention.SetSource(Source);
+			}
+			return _hiddenUnknownIntention;
+		}
+	}
+
 	public event Action Activating;
 
 	protected override string LocalizeProperty(string key, bool decorated = false, bool required = true)
@@ -67,6 +120,12 @@ public abstract class Intention : GameEntity
 	internal override GameEntityFormatWrapper CreateFormatWrapper()
 	{
 		return new IntentionFormatWrapper(this);
+	}
+
+	public Intention AsHidden(bool hidden = true)
+	{
+		Hidden = hidden;
+		return this;
 	}
 
 	public Intention WithMoveName(string moveName)
@@ -139,6 +198,11 @@ public abstract class Intention : GameEntity
 	public static Intention Spawn()
 	{
 		return TypeFactory<Intention>.CreateInstance<SpawnIntention>();
+	}
+
+	public static Intention SpawnDrone()
+	{
+		return TypeFactory<Intention>.CreateInstance<SpawnDroneIntention>();
 	}
 
 	public static Intention Sleep()

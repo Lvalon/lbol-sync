@@ -22,6 +22,14 @@ public sealed class ZheyangSan : Exhibit
 			NotifyActivating();
 			yield return new CastBlockShieldAction(Owner, Owner, Value1, 0);
 			yield return new ApplyStatusEffectAction<TempFirepower>(Owner, Value2);
+			Blackout = true;
 		}
+		Active = Battle.Player.TurnCounter == 1;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Active = false;
+		Blackout = false;
 	}
 }

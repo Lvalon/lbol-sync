@@ -18,8 +18,6 @@ public sealed class DollView : MonoBehaviour
 	[SerializeField]
 	private SpriteRenderer spriteRenderer;
 
-	private DollInfoWidget _infoWidget;
-
 	private bool _changed;
 
 	private Doll _doll;
@@ -29,6 +27,8 @@ public sealed class DollView : MonoBehaviour
 	private bool _shootCounting;
 
 	private float _shootTime;
+
+	public DollInfoWidget InfoWidget { get; private set; }
 
 	public Doll Doll
 	{
@@ -51,8 +51,9 @@ public sealed class DollView : MonoBehaviour
 				if (value != null)
 				{
 					RegisterEventHandlers(value);
-					_infoWidget = UiManager.GetPanel<UnitStatusHud>().CreateDollWidget(value);
-					_infoWidget.TargetTransform = transform;
+					InfoWidget = UiManager.GetPanel<UnitStatusHud>().CreateDollWidget(value);
+					InfoWidget.TargetTransform = transform;
+					InfoWidget.name = "DollInfo: " + name;
 				}
 			}
 			_doll = value;
@@ -69,6 +70,10 @@ public sealed class DollView : MonoBehaviour
 		SpriteRenderer spriteRenderer = this.spriteRenderer;
 		spriteRenderer.sprite = await ResourcesHelper.LoadSimpleDollSpriteAsync(dollName);
 		this.spriteRenderer.color = Color.white;
+		if (Doll.Config.Flip)
+		{
+			this.spriteRenderer.flipX = true;
+		}
 	}
 
 	private void OnEnable()
@@ -76,12 +81,13 @@ public sealed class DollView : MonoBehaviour
 		if (_doll != null)
 		{
 			RegisterEventHandlers(_doll);
-			_infoWidget = UiManager.GetPanel<UnitStatusHud>().CreateDollWidget(_doll);
-			_infoWidget.TargetTransform = transform;
+			InfoWidget = UiManager.GetPanel<UnitStatusHud>().CreateDollWidget(_doll);
+			InfoWidget.TargetTransform = transform;
+			InfoWidget.name = "DollInfo: " + name;
 		}
-		else if ((bool)_infoWidget)
+		else if ((bool)InfoWidget)
 		{
-			UnityEngine.Object.Destroy(_infoWidget.gameObject);
+			UnityEngine.Object.Destroy(InfoWidget.gameObject);
 		}
 		_changed = true;
 	}
@@ -92,9 +98,9 @@ public sealed class DollView : MonoBehaviour
 		{
 			UnregisterEventHandlers(_doll);
 		}
-		if ((bool)_infoWidget)
+		if ((bool)InfoWidget)
 		{
-			UnityEngine.Object.Destroy(_infoWidget.gameObject);
+			UnityEngine.Object.Destroy(InfoWidget.gameObject);
 		}
 	}
 
@@ -117,7 +123,7 @@ public sealed class DollView : MonoBehaviour
 		if (_changed)
 		{
 			_changed = false;
-			_infoWidget.Refresh();
+			InfoWidget.Refresh();
 		}
 	}
 

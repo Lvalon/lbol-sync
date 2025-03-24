@@ -32,6 +32,11 @@ public sealed class Moping : Exhibit
 		});
 	}
 
+	protected override void OnEnterBattle()
+	{
+		Blackout = true;
+	}
+
 	protected override void OnLeaveBattle()
 	{
 		PlayerUnit owner = Owner;
@@ -43,5 +48,6 @@ public sealed class Moping : Exhibit
 			GameRun.Heal(Value1);
 			GameRun.GainPower(Value1);
 		}
+		Blackout = false;
 	}
 }

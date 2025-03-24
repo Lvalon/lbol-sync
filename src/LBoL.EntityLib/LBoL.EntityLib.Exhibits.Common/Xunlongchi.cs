@@ -17,4 +17,14 @@ public sealed class Xunlongchi : Exhibit
 			((GapStation)args.Station).GapOptions.Add(Library.CreateGapOption<FindExhibit>());
 		});
 	}
+
+	protected override void OnEnterBattle()
+	{
+		Blackout = true;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
+	}
 }

@@ -83,7 +83,7 @@ public static class GlobalConfig
 
 	public const int ShopRemoveCardPriceIncrement = 25;
 
-	public const int ShopRemoveCardPriceMax = 100;
+	public const int ShopRemoveCardPriceMax = 125;
 
 	public static readonly int[] CardPrices = new int[3] { 50, 75, 150 };
 
@@ -97,9 +97,9 @@ public static class GlobalConfig
 
 	public const float TurboModeTimeScale = 2f;
 
-	public const float DefaultAnimationOccupationTime = 0.2f;
+	public const float DefaultAnimationWaitTime = 0.2f;
 
-	public const float DefaultSeOccupationTime = 0.2f;
+	public const float DefaultSeWaitTime = 0.2f;
 
 	public const float BaseTimeStep = 1f / 60f;
 
@@ -133,7 +133,9 @@ public static class GlobalConfig
 
 	public static readonly int[] EnemyStationMoney = new int[2] { 10, 20 };
 
-	public static readonly int[] EliteStationMoney = new int[2] { 25, 35 };
+	public static readonly int[] EnemyStationMoneyHigh = new int[2] { 25, 35 };
+
+	public static readonly int[] EliteStationMoney = new int[2] { 30, 40 };
 
 	public static readonly int[] BossStationMoney = new int[2] { 95, 105 };
 

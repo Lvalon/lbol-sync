@@ -14,8 +14,8 @@ public sealed class ShenziUpgradeAll : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		List<Card> list = (from c in Battle.EnumerateAllCardsButPlayArea()
-			where c.CanUpgradeAndPositive
+		List<Card> list = (from c in Battle.EnumerateAllCards()
+			where c.CanUpgradeAndPositive && c != this
 			select c).ToList();
 		if (list.Count > 0)
 		{

@@ -71,13 +71,6 @@ Fengmozhen4:
   UpgradedDescription: 對所有敵人造成 {Damage} 點傷害 {Value1} 次。
   FlavorText: 這個招式命中的不是邪惡的人，而是站在螢幕右邊的人。
 
-WunvKongwu:
-  Name: 巫女空舞
-  Description: |-
-    獲得 {Value1} 層|閃避|。
-    抽 {Value2} 張牌。
-  FlavorText: 在家請勿模仿（幽靈除外）。
-
 TuimofuLuanwu:
   Name: 退魔符亂舞
   Description: 隨機對敵人造成 {Damage} 點傷害 {Value1} 次。
@@ -112,8 +105,6 @@ JingshenYishi:
   Description: |-
     獲得 {Block} 點|格擋|。
     選擇一張手牌|放逐|。
-  FlavorText: 與銅臭絕緣的巫女好像沒有這麼做的必要。
-
 YinyangBaoyu:
   Name: 陰陽寶玉
   Description: |-
@@ -150,9 +141,7 @@ Zhuizongfu:
   Name: 追蹤符
   Description: |-
     隨機對敵人造成 {Damage} 點傷害 {Value1} 次。
-    如果{PlayerName}擁有|暫得火力|，獲得{Mana}。
-  FlavorText: '"原來暫得火力與火力不是同一個東西。"初次遊玩的玩家可能會產生這樣的感想。'
-
+    下回合開始時獲得{Mana}。
 ReimuFestival:
   Name: 神櫻之舞
   Description: |-
@@ -170,17 +159,14 @@ FengyinYaomo:
 DanmuDuijue:
   Name: 彈幕對決
   Description: |-
-    獲得 {Block} 點|格擋|。
-    獲得 {Value1} 點|反射|。
-    {SelfName}亦受|火力|加成。
-  UpgradedDescription: |-
-    獲得 {Shield} 點|護盾|。
+    獲得 {Block} 點|格檔|。
     獲得 {Value1} 點|反射|。
     {SelfName}亦受|火力|加成。
   FlavorText: 符卡規則從未收取過版權費，可能這就是「互聯網精神」吧。
 
+  UpgradedDescription: "獲得 {Shield} 點|護盾|。\n獲得 {Value1} 點|反射|。\n{SelfName}亦受|火力|加成。"
 ReimuHeavyAttack:
-  Name: 博麗一拳
+  Name: 博麗神拳
   Description: |-
     造成 {Damage} 點傷害。
     |火力|對{SelfName}效果提升為 {Value1} 倍。
@@ -255,7 +241,7 @@ MingzhuAntou:
   Description: |-
     對所有敵人造成 {Damage} 點傷害。
     從 {Value1} 張|虹龍陰陽玉|中選擇一張加入手中。
-    |戰場|中每存在一張|陰陽玉|，{SelfName}費用降低{Mana}。
+    |戰場|中每存在一張|陰陽玉牌|，{SelfName}費用降低{Mana}。
   FlavorText: 每次投出珠子都有概率觸發「重開當前關卡」。
 
 YakongDianxue:
@@ -280,7 +266,7 @@ YinyangXueyin:
   Description: |-
     失去 {Value2} 點生命。
     將一張|陰陽玉|加入手中。
-    打出|陰陽玉|後獲得 {Value1} 點|暫得火力|及|暫得靈力|。
+    打出|陰陽玉牌|後獲得 {Value1} 點|暫得火力|及|暫得靈力|。
   FlavorText: 買不起別的施法材料，只能用血了。
 
 ReimuFreeAttack:
@@ -292,17 +278,10 @@ ReimuFreeAttack:
 ReimuDrink:
   Name: 御神酒
   Description: |-
-    恢復 {Value1} 點生命。
-    將 {Value2} 張|小酌怡情|加入手中。
-  UpgradedDescription: |-
-    恢復 {Value1} 點生命。
-    獲得 {Value1} 點|暫得火力|。
-    將 {Value2} 張|小酌怡情|加入手中。
-  FlavorText: 三國時期的武將喝了酒後會用點燃的刀砍被鐵鏈綁起來的藤甲人。
-
+    獲得 {Value1} 點|神恩|。
 EvilTuiZhi:
   Name: 妖邪退治
-  Description: 下 {Value1} 張攻擊牌造成雙倍傷害。
+  Description: 本回合內，下 {Value1} 張攻擊牌會打出兩次。
 
   FlavorText: 幻想鄉的娛樂項目之一。
 MomentPower:
@@ -421,15 +400,8 @@ DanceAroundLake:
 AutoQumobang:
   Name: 暴走驅魔棒
   Description: |-
-    |手牌中|：回合開始時多抽 {Value1} 張牌。
-    生效 {Value2} 次後|放逐|自身。
+    |進入手中時|：|放逐|{SelfName}，後續 {Value2} 回合的抽牌階段多抽 {Value1} 張牌。
   FlavorText: 「自主的驅魔棒正在搶奪巫女們的工作崗位。」——《文文新聞·經濟版》
-
-Qingshan:
-  Name: 人至之處的青山
-  Description: |-
-    獲得 {Block} 點|格擋|。
-    隨機|放逐| {Value1} 張手中的|厄運|或狀態牌。
 
 GapLady:
   Name: 隙間女子
@@ -462,8 +434,7 @@ YinyangQueen:
   Name: 能工巧匠魅須丸
   Description: '{FriendP}獲得 {Value2} 點|格擋|及|護盾|。'
   ExtraDescription1: '{FriendA}將 {Value1} 張隨機的|虹龍陰陽玉|加入手中。'
-  ExtraDescription2: '{FriendU}本場戰鬥中，所有|陰陽玉|的基礎效果提高一倍。立刻獲得一次|虹龍陰陽玉|。'
-
+  ExtraDescription3: '{FriendU}本場戰鬥中，所有|陰陽玉|的基礎效果提高一倍。立刻獲得一次|虹龍陰陽玉|。'
 ShuihuoCard:
   Name: 水火玉
   Description: |-
@@ -522,7 +493,7 @@ RedLaser:
     造成 {Damage} 點傷害。
     |超載 {Value2} |：改為造成 {UpgradeDamage} 點傷害 {AttackTimes} 次，施加 {Value1} 回合|易傷|。
   UpgradedDescription: |-
-    造成 {Damage} 點傷害。
+    造成 {Damage} 點傷害 {AttackTimes} 次。
     施加 {Value1} 回合|易傷|。
   FlavorText: 對策冬日異變的招式之一。
 
@@ -981,7 +952,6 @@ KnifeBounce:
     將 {Value1} 張|飛刀|加入手中。
   FlavorText: 咲夜所投擲的飛刀看似很多，其實都是她停止時間後從地上回收的。
 
-  UpgradedDescription: "造成 {Damage} 點傷害。\n施加 {Value2} 層|鎖定|。\n將 {Value1} 張|飛刀|加入手中。"
 Lijian:
   Name: 離劍之見
   Description: |-
@@ -1007,6 +977,7 @@ Knife:
     |未打出而離開手牌|：對生命值最低的敵人造成 {DropDamage} 點傷害。
   FlavorText: 這過不了安檢。
 
+  ExtraDescription1: "造成 {Damage} 點傷害，施加 {Value2} 層 |鎖定|。\n|未打出而離開手牌|：對生命值最低的敵人造成 {DropDamage} 點傷害。"
 Dejavu:
   Name: 既視感
   Description: |-
@@ -1049,12 +1020,6 @@ SakuyaWeak:
     獲得{Mana}。
   FlavorText: 時間減緩，用於防禦彈幕及食材保鮮。
 
-TimeAuraAttack:
-  Name: 時間魔術
-  Description: |-
-    造成 {Damage} 點傷害。
-    獲得 {Value1} 層|時域衝擊|。
-
 SakuyaTea:
   Name: 泡製紅茶
   Description: |-
@@ -1076,8 +1041,7 @@ AttackMagic:
   Name: 彈幕戲法
   Description: |-
     造成 {Damage} 點傷害。
-    抽 {Value1} 張牌。
-    將 {Value2} 張|飛刀|加入手中。
+    選擇至多 {Value1} 張手牌丟棄，抽等量的牌。
 
 SakuyaInvestigate:
   Name: 時停偵探
@@ -1134,12 +1098,6 @@ SakuyaDefenseRetain:
   Description: |-
     獲得 {Block} 點|格擋|。
     |保留格擋|。
-
-SakuyaAttackX:
-  Name: 推進之銀
-  Description: '|每支付|{Mana}：造成 {Damage} 點傷害。
-
-    目標被擊敗而攻擊次數仍有剩餘時，以另一個隨機敵人為目標繼續攻擊。'
 
 SakuyaDraw:
   Name: 毫無破綻
@@ -1300,7 +1258,7 @@ SpecialClock:
 SakuyaDio:
   Name: 下一個就輪到你了！
   Description: |-
-    主動使用的|飛刀|施加 {Value1} 層|鎖定|。
+    主動使用的|飛刀|額外施加 {Value1} 層|鎖定|。
     結束{PlayerName}的回合，進行一個額外的回合。
     跳過這一回合的抽牌階段，改為將 {Value2} 張|飛刀|加入手中。
   FlavorText: 次は貴様だ！
@@ -1421,10 +1379,9 @@ DayaojingFriend:
   Description: '{FriendP}對隨機敵人造成 {Damage} 點攻擊傷害。'
   ExtraDescription1: '{FriendA}獲得 {Block} 點|格擋|。'
   UpgradedExtraDescription1: '{FriendA}獲得 {Block} 點|格擋|及 {Shield} 點|護盾|。'
-  ExtraDescription2: '{FriendU}將 {Value1} 張|盛夏之花|加入手中。'
-  UpgradedExtraDescription2: '{FriendU}將 {Value1} 張|盛夏之花+|加入手中。'
-
   FlavorText: 偵探需要助手是常識，就連琪露諾也知道。
+  ExtraDescription3: '{FriendU}將 {Value1} 張|盛夏之花|加入手中。'
+  UpgradedExtraDescription3: '{FriendU}將 {Value1} 張|盛夏之花+|加入手中。'
 IceLance:
   Name: 冰槍術
   Description: |-
@@ -1517,9 +1474,9 @@ MaidFriend:
   Name: 洋館的女僕小霞
   Description: '{FriendP}對生命值最低的敵人造成 {Damage} 點攻擊傷害。'
   ExtraDescription1: '{FriendA}立刻造成傷害。將 {Value2} 張|飛刀|加入手中。'
-  ExtraDescription2: '{FriendU}立刻造成傷害。所有的{SelfName}額外造成 {Value1} 點傷害。'
   FlavorText: 小霞已經是紅魔館的女僕妖精裏，最認真幹活的了。
 
+  ExtraDescription3: '{FriendU}立刻造成傷害。所有的{SelfName}額外造成 {Value1} 點傷害。'
 CirnoFire:
   Name: 可燃冰
   Description: |-
@@ -1542,9 +1499,9 @@ ColdSnap:
 LeidiFriend:
   Name: 凜冬的化身蕾蒂
   Description: '{FriendP}對隨機一名敵人施加|寒冷|。'
-  ExtraDescription2: '{FriendU}對所有敵人造成 {Damage} 點傷害，施加|寒冷|。'
   FlavorText: 冬日將至。冬日已來。再戰冬日。重返冬日。
 
+  ExtraDescription3: '{FriendU}對所有敵人造成 {Damage} 點傷害，施加|寒冷|。'
 IceBarrier:
   Name: 寒冰護體
   Description: 獲得 {Value1} 層|寒冰甲|。
@@ -1591,17 +1548,15 @@ LarvaFriend:
   Name: 夏夜之神拉爾瓦
   Description: '{FriendP}對隨機敵人施加 {Value1} 層|中毒|。'
   ExtraDescription1: '{FriendA}|升級|所有的手牌。'
-  ExtraDescription2: '{FriendU}對所有敵人施加 {Value2} 層|中毒|，觸發一次|中毒|傷害。'
-
   FlavorText: 跟她握手後記得洗手。
+  ExtraDescription3: '{FriendU}對所有敵人施加 {Value2} 層|中毒|，觸發一次|中毒|傷害。'
 LilyFriend:
   Name: 春日降臨莉莉白
   Description: |-
     {FriendS}隨機對敵人造成 {Damage} 點攻擊傷害 {Value1} 次。
     {FriendP}獲得{TurnMana}。
   ExtraDescription1: '{FriendA}獲得{ActiveMana}。'
-  ExtraDescription2: '{FriendU}恢復 {Heal} 點生命。'
-
+  ExtraDescription3: '{FriendU}恢復 {Heal} 點生命。'
 CallFriends:
   Name: 呼朋喚友
   Description: 從 {Value1} 張隨機的|同伴|牌中選擇一張加入手中，它們處於已召喚的狀態。
@@ -1643,6 +1598,7 @@ ColdChain:
   Name: 冷鏈物流
   Description: 從抽牌堆中選擇至多 {Value1} 張牌移入手中。
 
+  FlavorText: 新鮮食品，送貨上門。
 DeepFreeze:
   Name: 冰尖之舞
   Description: |-
@@ -1658,6 +1614,7 @@ IceBlock:
     移除所有的|格擋|、|護盾|及|閃避|。
     |保留|當前的手牌一回合，結束{PlayerName}的回合。
 
+  FlavorText: 之後釋放「強效隱形術」脫離戰鬥。
 ZeroK:
   Name: 絕對零度
   Description: |-
@@ -1690,7 +1647,7 @@ CirnoEcho:
   Name: 自然的饋贈
   Description: 從棄牌堆中選擇 {Value1} 張牌移回手中，賦予|回響|。
 
-  FlavorText: 技術指導：秋穰子
+  FlavorText: 技術指導：秋穰子。
 LarvaDefense:
   Name: 振翅飛行
   Description: |-
@@ -1720,7 +1677,7 @@ GatherFairy:
     手牌上限提高至 {MaxHand} 張。
     抽 {Value1} 張牌。
     手中所有|同伴|牌提高 {Value2} 點|支援度|。
-  FlavorText: 你們都是我的翅膀。
+  FlavorText: 「你們都是我的翅膀！」
 
 ForeverCool:
   Name: 永遠涼爽的幻想四季
@@ -1748,16 +1705,15 @@ LunaFriend:
   Name: 靜謐的月光露娜
   Description: '{FriendP}獲得 {Block} 點|格擋|。'
   ExtraDescription1: '{FriendA}隨機對敵人造成 {Damage} 點攻擊傷害 {Value1} 次。'
-  ExtraDescription2: '{FriendU}獲得 {Value2} 回合|天衣無縫|。'
-
   FlavorText: 悄悄地調查，出聲的不要。
+  ExtraDescription3: '{FriendU}獲得 {Value2} 回合|天衣無縫|。'
 WhiteWorld:
   Name: 純白的世界
   Description: '{PlayerName}的回合開始時，對所有敵人施加|寒冷|。
 
     對所有敵人施加|寒冷|。'
 PlayWithWaste:
-  Name: 垃圾堆探險
+  Name: 整人專家
   Description: |-
     從 {Value1} 張隨機的非稀有|道具牌|中選擇一張加入手中。
     它被標記為|複製品|，使用次數為一。
@@ -1766,10 +1722,7 @@ StarFriend:
   Name: 傾瀉的星光斯塔
   Description: '{FriendP}對所有敵人造成 {Damage} 點攻擊傷害。'
   ExtraDescription1: '{FriendA}立刻造成 {Value1} 次傷害。'
-  ExtraDescription2: |-
-    {FriendU}所有的{SelfName}造成傷害時，施加 {Light} 層|鎖定|。
-    立刻造成 {Value2} 次傷害。
-
+  ExtraDescription3: "{FriendU}所有的{SelfName}造成傷害時，施加 {Light} 層|鎖定|。\n立刻造成 {Value2} 次傷害。"
 FairyTrick:
   Name: 妖精惡作劇
   Description: |-
@@ -1787,14 +1740,12 @@ BrainOverclock:
     抽 {Value2} 張牌。
     |透支| {Value1} 。
 
+  FlavorText: Her brain is so big!
 SunnyFriend:
   Name: 閃耀的日光桑尼
   Description: '{FriendP}隨機對敵人造成 {Damage} 點攻擊傷害 {Value1} 次。'
   ExtraDescription1: '{FriendA}獲得 {Light} 回合|光學迷彩|。'
-  ExtraDescription2: |-
-    {FriendU}立刻造成 {Value1} 次傷害。
-    獲得 {Value2} 點|火力|。
-
+  ExtraDescription3: "{FriendU}立刻造成 {Value1} 次傷害。\n獲得 {Value2} 點|火力|。"
 Xiguadao:
   Name: 西瓜刀
   Description: |-
@@ -1809,7 +1760,7 @@ ClownpieceFriend:
     {FriendP}獲得 {Value2} 點|暫得火力|。
   ExtraDescription1: '{FriendA}抽 {Value1} 張牌，將一張|瘋狂|洗入棄牌堆。'
   UpgradedExtraDescription1: '{FriendA}抽 {Value1} 張牌。'
-  ExtraDescription2: '{FriendU}獲得{Mana}，將一張|瘋狂|洗入棄牌堆。'
+  ExtraDescription2: '{FriendA2}獲得{Mana}，將一張|瘋狂|洗入棄牌堆。'
 
 KoishiAttackG:
   Name: 雙生的螺旋
@@ -1831,83 +1782,42 @@ FlowerGone:
   Name: 舊夢凋零
   Description: |-
     獲得 {Block} 點|格擋|。
-    |平靜中|：獲得 {Value1} 點|靈力|，放逐{SelfName}。
-  ExtraDescription1: |-
-    獲得 {Block} 點|格擋|。
-    |d:平靜中：獲得 {Value1} 點靈力，放逐{SelfName}。|
-
-CloseMemory:
-  Name: 塵封的回憶
-  Description: |-
-    抽 {Value1} 張牌。
-    抽取到的卡牌獲得|迴響|。
-QinchunPanni:
-  Name: 青春期叛逆
-  Description: |-
-    |不在熱情中|：對生命值最低的敵人造成 {Damage} 點傷害。
-    |熱情中|：獲得 {Block} 點|格擋|，抽 {Value1} 張牌。
-  ExtraDescription1: |-
-    |d:不在熱戀中：對生命值最低的敵人造成 {Damage} 點精準的傷害。|
-    |熱戀中|：獲得 {Block} 點|格擋|。
-  ExtraDescription2: |-
-    |不在熱戀中|：對生命值最低的敵人造成 {Damage} 點|精準|的傷害。
-    |d:熱戀中：獲得 {Block} 點格擋。|
-
-Danxiangsi:
-  Name: 單相思
-  Description: |-
-    獲得 {Value1} 點|火力|。
-    |被保留時|：獲得的|火力|提高 {Value2} 點。
-
-LoveFire:
-  Name: 戀之埋火
-  Description: |-
-    造成 {Damage} 點傷害。
-    |每支付|{Mana}：傷害提高 {Value1} 點。
-    記錄打出時支付的法力，下一次打出時返還記錄的法力。
-  ExtraDescription1: |-
-    造成 {Damage} 點傷害，獲得{SavedMana}。
-    |每額外支付|{Mana}：傷害提高 {Value1} 點。
-    記錄打出時支付的法力，下一次打出時返還記錄的法力。
-
+    |平靜|：改為獲得 {Shield} 點|護盾|。
 BabyDream:
   Name: 胎兒之夢
-  Description: "對所有敵人造成 {Damage} 點傷害。\n進入|平靜|。"
+  Description: "獲得 {Block} 點|格擋|。\n|入夢| {Value1} ，將其中第一張|追擊|牌打出。 "
 
 PerfectCrime:
   Name: 完美作案
   Description: |-
-    竊取目標的|靈力|、|閃避|、|護身符|、|光學迷彩|、|天衣無縫|。
-    造成 {Damage} 點傷害。
+    竊取目標的|護盾|、|閃避|、|光學迷彩|、|天衣無縫|；竊取目標的|火力|、|靈力|，至多 {Value1} 點。
 
-AliceAttackW:
-  Name: 未來文樂
-  Description: 造成 {Damage} 點傷害。
-
+  FlavorText: 你的「月之羽衣」很不錯，但是下一秒它就是我的了。
 AliceAttackB:
-  Name: 回歸虛無
+  Name: 側翼閃光
   Description: 造成 {Damage} 點傷害。
 
 AliceBlockU:
-  Name: 彈幕結界
+  Name: 防禦魔法
   Description: 獲得 {Block} 點|格擋|。
 
 DeployShanghai:
-  Name: 部署上海人偶
-  Description: '|部署|一個|e:上海人偶|，發動其|操縱效果|。'
+  Name: 修繕人偶
+  Description: '|部署|一個|e:上海人偶|；
 
-UpgradeDoll:
-  Name: 少女文樂
-  Description: 升級一個|e:上海人偶|。
+    (WIP) 或|晉升|一個人偶。'
 
 DeployPenglai:
-  Name: 部署蓬萊人偶
-  Description: '|部署|一個|e:蓬萊人偶|，發動其|操縱效果|。'
+  Name: 少女文樂
+  Description: '|部署|一個|e:蓬萊人偶|。
+
+    |增幅{KickerCost}：|改為兩個。'
 
 SacrificeDoll:
-  Name: 自殺協議
-  Description: 選擇一個人偶|撤離|，對所有敵人造成 {Damage} 點傷害。
+  Name: 回歸虛無
+  Description: "(WIP) 選擇一個人偶撤離戰場，對所有敵人造成 {Damage} 點傷害。\n|增幅{KickerCost}：|可以執行兩次。"
 
+  DetailText: 選擇兩個人偶才能造成兩次傷害。
 DoubleActiveTrigger:
   Name: 雙重觸發
   Description: (WIP) 觸發最前面的 Doll 主動效果兩次
@@ -2012,7 +1922,7 @@ YuetuInvincible:
 YuetuYuyi:
   Name: 遺失的羽衣
   Description: 獲得 {Value1} 回合|天衣無縫|。
-  FlavorText: 殘留的月的回憶。
+  FlavorText: 殘留的月之回憶。
 
 PlayWithWater:
   Name: 戲水
@@ -2220,6 +2130,7 @@ RemiliaFate:
     選擇至多 {Value1} 張手牌丟棄。
     將抽牌堆中隨機的數張牌移入手中，它們的基礎費用總數分別為一二三四五。
 
+  FlavorText: 蕾米莉亞原來還有這個技能的嗎？
 BailianBlack:
   Name: 擁抱黑暗
   Description: 所有防禦、技能及狀態牌，打出後被|放逐|，它們的費用降至{Mana}。
@@ -2356,17 +2267,12 @@ RangziSeed:
   Description: 將一張|生機|置於抽牌堆頂，它具有|填充|。
   UpgradedDescription: 將一張|幻虹|置於抽牌堆頂，它具有|填充|。
 
+  FlavorText: （　農）＜俺たちの秋はこれからだ！
 RangziFanshu:
   Name: 香甜的番薯
   Description: 戰鬥結束時，恢復 {Value1} 點生命。
 
-DizangLove:
-  Name: 即席菩提
-  Description: |
-    打出普通卡牌後，{PlayerName}獲得 {Value1} 點|暫得火力|。
-
-  FlavorText: 我們不用很久很刻苦就可以成佛。
-  UpgradedDescription: "打出普通卡牌後，{PlayerName}獲得 {Value1} 點|暫得火力|。\n將一張|生機|加入手中。"
+  FlavorText: Mugen 杯賽的淘汰環節中，獎勵一次失敗機會的道具。
 YuyukoSing:
   Name: 蝶之羽風
   Description: |-
@@ -2392,10 +2298,13 @@ YouxiangMoon:
   Description: '{PlayerName}的回合開始時，獲得{Mana}。
 
     將 {Value1} 張|盛夏之花|加入手中。'
+  FlavorText: 下聯：嘯風弄月。
 LimaoSchool:
   Name: 狸貓的變身學校
   Description: 從 {Value1} 張隨機的|狸貓變化|中選擇 {Value2} 張生效。
 
+  DetailText: '|e:兩棲變化|每場戰鬥中只能生效一次，之後打出的{SelfName}不會以它作為選項。'
+  FlavorText: 下貓們學習後需要面臨「中貓考試」。
 MorphBird:
   Name: 羽鳥變化
   Description: 獲得 {Value1} 層|閃避|。
@@ -2422,12 +2331,6 @@ HuiyeMana:
   Name: 竹取的物語
   Description: '{PlayerName}的回合開始時，獲得 {Value1} 點隨機的法力；每回合提高 {Value1} 點。'
   FlavorText: 孩童的歌謠傳唱著光輝的罪人的傳說。
-
-HuiyinAttack:
-  Name: 水戶光國
-  Description: |-
-    造成 {Damage} 點傷害。
-    選擇至多 {Value1} 張手牌丟棄，抽等量的牌。
 
 ReadBook:
   Name: 讀書看報
@@ -2463,16 +2366,19 @@ LanCard:
   Description: 從 {Value1} 張隨機的罕見牌中選擇一張加入手中，它|暫塑|為{Mana}，具有|放逐|、|虛無|。
 
   DetailText: '|e:備選牌|的總費用數量小於六。'
+  FlavorText: 如果橙不偷懶的話，應該還有一張普通牌可以選。
 SeeFengshui:
   Name: 考察風水
   Description: |-
     {PlayerName}的回合開始時，|占卜| {Value1} 。
     這次|占卜|中每選擇一張防禦牌，獲得 {Value2} 點|格擋|。
 
+  FlavorText: 除了看風水，還經營看相、算命等業務。
 RainbowMarket:
   Name: 月虹市場
   Description: 每當一張牌被|放逐|時，將一張隨機的卡牌加入手中。
 
+  FlavorText: 興旺的集市。
 NiuqiDefense:
   Name: 石之嬰兒
   Description: |-
@@ -2519,12 +2425,14 @@ TannvCard:
   Name: 形勢逆轉
   Description: 將抽牌堆頂及棄牌堆頂的各一張牌移回手中，它們|暫塑|為{Mana}。
 
+  FlavorText: 異議あり！
 SanaeMiracle:
   Name: 白晝的客星
   Description: |-
     對所有敵人造成 {Damage} 點傷害 {Value1} 次。
     抽牌堆為空時費用為{Mana}。
 
+  FlavorText: 一千年後成為了蟹狀星雲。
 ChengDefense:
   Name: 天仙鳴動
   Description: |-
@@ -2542,12 +2450,14 @@ TianziMana:
   Name: 天人飛翔
   Description: 獲得{Mana}。
 
+  FlavorText: 掌握了獨特的飛行技巧。
 HappyNewYear:
   Name: 新年參拜
   Description: |-
     從三張隨機的攻擊或防禦牌裏選擇一張加入手中。
     如果選擇了攻擊牌，獲得 {Value1} 點|火力|；否則獲得 {Value1} 點|靈力|。
 
+  FlavorText: （我一直對於這張圖表達了什麼感到很困惑，有誰能告訴我嗎？）
 HuashanDefense:
   Name: 務光雷擊
   Description: |-
@@ -2583,6 +2493,7 @@ AliceAttack:
     造成 {Damage} 點傷害。
     獲得{Mana}。
 
+  FlavorText: 限期使用！即將變成角色專屬牌。
 YukariBox:
   Name: 打開的玉匣
   Description: |-
@@ -2628,6 +2539,7 @@ ReisenMana:
   Name: 幻視調律
   Description: 從|水花|與|火焰|中選擇一張，將它的兩張複製加入手中。
 
+  FlavorText: 撥號上網中。
 FourFlan:
   Name: 四重存在
   Description: |-
@@ -2710,6 +2622,7 @@ LilyChun:
     將 {Value1} 張隨機一費卡牌加入手中，它們|暫塑|為{Mana}，具有|放逐|、|虛無|。
 
   DetailText: "|e:備選牌|無視所有者限制。\n|升級|後還會無視法力和顏色限制。\n不能找到{SelfName}。"
+  FlavorText: 「春天到了！」
 XiangziEcho:
   Name: 山谷回聲
   Description: 選擇至多 {Value1} 張手牌賦予|回響|。
@@ -2734,6 +2647,7 @@ SakuraBlade:
     施加 {Value1} 層|鎖定|。
     獲得 {Value1} 層|閃避|。
 
+  FlavorText: 升級後成為「櫻花閃閃閃」
 LongArm:
   Name: 延展手臂
   Description: |-
@@ -2775,6 +2689,7 @@ LifeGame:
   Description: "相鄰的卡牌|暫塑|為{Mana}。\n如果目標是|厄運|或狀態牌，改為將其|放逐|。"
   UpgradedDescription: "相鄰的卡牌|暫塑|為{Mana}，|升級|它們。\n如果目標是|厄運|或狀態牌，改為將其|放逐|。"
 
+  DetailText: 被追加打出時，對最左側的手牌生效。
 PoisonTeaParty:
   Name: 可疑的茶會
   Description: |-
@@ -2795,13 +2710,6 @@ PaluxiCurse:
     將一張隨機的|厄運|洗入棄牌堆（不會進入牌庫）。
   FlavorText: 今日凌晨兩點半，橋姬水某某在一神社違規參拜時被執勤巫女當場抓獲。
 
-KisumeAttack:
-  Name: 釣瓶落之怪
-  Description: |-
-    獲得 {Block} 點|格擋|。
-    造成 {Damage} 點傷害。
-    如果{SelfName}是本回合打出的第一張牌，施加 {Value1} 層|鎖定|。
-
 MedicineGarden:
   Name: 鈴蘭花園
   Description: |-
@@ -2811,12 +2719,6 @@ MedicineGarden:
 BlackPoison:
   Name: 黑暗演舞
   Description: '{PlayerName}每次攻擊造成未被阻擋的傷害時，施加 {Value1} 層|中毒|。'
-
-ShirenKunchong:
-  Name: 食人昆蟲
-  Description: |-
-    對所有敵人造成 {Damage} 點傷害。
-    當敵人受到|負面狀態|時，{PlayerName}獲得 {Value1} 點|格擋|。
 
 ZoufangSnake:
   Name: 土著神崇拜
@@ -2910,13 +2812,13 @@ JunkoNightmare:
     對所有敵人造成 {Damage} 點傷害 {Value1} 次。
     |放逐|所有的手牌，將等量的|純粹|加入手中。
 
+  FlavorText: 曾經的第一張三色牌。
 YukariFriend:
   Name: 幻想的境界八雲紫
   Description: '{FriendP}獲得等同於本回合打出過防禦牌數量的|火力|。 （{Fire}張）'
   ExtraDescription1: '{FriendA}從|放逐|區選擇一張牌移回手中。'
-  ExtraDescription2: '{FriendU}{PlayerName}的回合開始時，將一張隨機的中立三色牌加入手中，|暫塑|為{Mana}，具有|虛無|。'
-
   DetailText: '|u:終結技|效果不能找到{SelfName}。'
+  ExtraDescription3: '{FriendU}{PlayerName}的回合開始時，將一張隨機的中立三色牌加入手中，|暫塑|為{Mana}，具有|虛無|。'
 BailianFire:
   Name: 法界之火
   Description: '{PlayerName}的回合開始時，將一張隨機的技能牌加入手中，它|暫塑|為{Mana}，具有|放逐|、|虛無|。'
@@ -2940,6 +2842,7 @@ Astrology:
     |占卜| {Scry} 。
     抽 {Value1} 張牌。
 
+  FlavorText: 幻想鄉觀測到的星空，與外界相同嗎？
 Xiaozhuo:
   Name: 小酌怡情
   Description: 獲得 {Value1} 點|暫得火力|。
@@ -2984,6 +2887,7 @@ MoonWorld:
   Name: 無穢的世界
   Description: '{PlayerName}的回合開始時，|淨化| {Value1} 張隨機的手牌，在本場戰鬥中移除其費用的有色部分。'
 
+  FlavorText: 淨土龍宮城。
 ToolDraw:
   Name: 補給包
   Description: |-
@@ -3112,7 +3016,7 @@ WanderingSoul:
     請期待遊戲更新。
 
 RabbitFoot:
-  Name: 幸運兔腿
+  Name: 幸運兔腳
   Description: 戰鬥結束時，如果{SelfName}沒有被|放逐|，獲得 {Value1} 點<sprite="Point" name="Gold">。
   FlavorText: 拿到兔腳會變得幸運，其實是幸運的人才能獲得兔腳。
 
@@ -3121,12 +3025,15 @@ GainTreasure:
   Description: 獲得 {Value1} 點<sprite="Point" name="Gold">。
   FlavorText: 「你是否認為，以金錢作為報酬損害了符卡決鬥的美好初衷？不用擔心，X塊鏈技術將用更文明的方式助您解決資金問題。」
 
+  ExtraDescription1: "獲得 {Value1} 點<sprite=\"Point\" name=\"Gold\">。\n本次遊戲已獲得 {TotalMoney} 點<sprite=\"\
+    Point\" name=\"Gold\">。"
 ArtificialJewellery:
   Name: 人造珠寶
   Description: 獲得一點隨機有色法力。
   UpgradedDescription: 獲得{Mana}。
   FlavorText: 雖然實際價值遠低於它的價格，但珠寶還是有無法用金錢衡量的、提神的功效。
 
+  DetailText: 不能在首領戰後的|整備|中移除。
 LilyoftheValley:
   Name: 鈴鈴
   Description: |-
@@ -3148,6 +3055,7 @@ NewsNegative:
     |消耗品【{DeckCounter}】|
   FlavorText: ……已動身尋找偷竊玉枝的真凶。本次靈夢受邀作為參展嘉賓前，博麗神社已被曝出深陷財務危機，日常開銷難以為繼。同時，展會主辦人……
 
+  DetailText: 不能在首領戰後的|整備|中移除。
 NewsEntertainment:
   Name: 娛樂新聞
   Description: |-
@@ -3162,11 +3070,13 @@ NewsTidbit:
     |消耗品【{DeckCounter}】|
   FlavorText: ……透露，靈夢此行除有經濟方面的考量外，也與她和輝夜私交甚密有關。據悉，靈夢經常出入永遠亭內，與輝夜舉止親暱的影像也頻繁流出。（花果子念報客戶端）
 
+  DetailText: 不能在首領戰後的|整備|中移除。
 WolfFur:
   Name: 狼毛
   Description: '|消耗品【{DeckCounter}】|'
   FlavorText: 「毛毛」成為時下潮流，各類妖怪紛紛表示自己也可以是「毛毛」。
 
+  DetailText: 不能在首領戰後的|整備|中移除。
 EmpCard:
   Name: 電磁脈衝裝置
   Description: |-
@@ -3412,10 +3322,9 @@ FanzhuanChongdong:
   FlavorText: 成為吸血鬼眷屬的代價。
 
 FakeCard:
-  Name: 祖先托夢（僞）
+  Name: 竹取物語（偽）
   Description: |-
-    |古明地戀|還在家裏睡覺。
-    敬請期待遊戲更新。
+    這張卡牌是在EA版本中，代表將來會完成的卡牌。
 
 HistoryCard:
   Name: 曆史卡牌
@@ -3428,67 +3337,16 @@ FlanBlack:
   Description: |-
     這張牌還沒有準備好。
     請期待遊戲更新。
-  FlavorText: 背負U·N·歐文之名，捨棄所有人去戰鬥的少女~
-
-
-WuyishiDNA:
-  Name: 靈魂出竅
-  Description: "進入|神遊|，結束{PlayerName}的回合，進行額外的回合。\n{PlayerName}的回合結束時，如果不處於|神遊|則死亡。"
 AyaNewsAliceSp:
   Name: 《文文新聞》愛麗絲特刊
   Description: '|回合結束時|：失去 {Value1} 點|靈力|。'
   FlavorText: 月都萬象展特集！ 詳細刊載了有關{PlayerName}的流言蜚語。
-YaoguaiNaodianbo:
-  Name: 妖怪腦波
-  Description: "造成 {Damage} 點傷害，進入|熱情|。"
-YoubiKongjuzheng:
-  Name: 幽閉恐懼症
-  Description: "獲得 {Block} 點|格擋|。\n|直覺|：獲得 {Shield} 點|護盾|。"
-DNARain:
-  Name: DNA霰彈槍
-  Description: "對所有敵人造成 {Damage} 點傷害。\n|進入心境時|：傷害提高 {Value1} 點。"
-ZhuozhuangChengzhang:
-  Name: 茁壯成長
-  Description: '{PlayerName}的回合結束時，將 {Value1} 張|生機|加入手牌。'
-  UpgradedDescription: "得到 {Value2} 層|閃避|。\n{PlayerName}的回合結束時，將 {Value1} 張|生機|加入手牌。"
-LianaiChongdong:
-  Name: 戀愛衝動
-  ExtraDescription2: "|不在平靜中|：下一張|基本|牌的數值提高 {Value1}。\n|d:平靜中：所有基本牌的數值提高 {Value2}。\
-    \ |"
-  Description: "|不在平靜中|：下一張|基本|牌的數值提高 {Value1}。\n|平靜中|：所有|基本|牌的數值提高 {Value2}。"
-  ExtraDescription1: "|d:不在平靜中：下一張基本牌的數值提高 {Value1}。 |\n|平靜中|：所有|基本|牌的數值提高 {Value2}。"
-TaoqiQiangwei:
-  Name: 淘氣薔薇
-  Description: "得 {Block} 點|格擋|，抽 {Value1} 張牌。\n|打出相鄰手牌時|：費用減少{Mana}，直到戰鬥結束。"
-LoveSeed:
-  Name: 戀愛的種子
-  Description: "恢復 {Value1} 點生命，得到{TotalMana}。\n|打出相鄰手牌時|：獲得的法力提升{Mana}。"
-  FlavorText: 我再食一口就能見到種子了。
-BenwoTouying:
-  Name: 盲目的愛
-  Description: "每次進入|熱情|時，將一張|p:完全隨機|的|攻擊|牌加入手中，暫塑為{Mana}且附帶|放逐|。\n進入|熱情|。"
-  FlavorText: 我們都曾幻想成為另一個自己。
-JiyiShitihua:
-  Name: 記憶實體化
-  Description: "複製手中的一張的攻擊牌，複製費用為{Mana}且附帶|放逐|。\n造成{Damage}點傷害。"
-Kongxiangshang:
-  Name: 空想上的人格保持者
-  Description: 打出|基本防禦|牌後進入|平靜|。
-ZuxianTuomeng:
-  Name: 祖先托夢
-  Description: '|抽取時|：|放逐|最左邊的手牌，將 {Value1} 張被放逐卡牌的複製加入手牌，這些牌|暫塑|為{Mana}，附帶|放逐|。'
-ChaoyueZiwo:
-  Name: 超越自我
-  Description: '{PlayerName}的回合開始時，如果處於|心境|，得到 {Value1} 點|火力|和|靈力|。'
-Beiyanwu:
-  Name: 被厭惡者的哲學
-  Description: '|放逐|相鄰的手牌，每以此法放逐一張卡牌，獲得{Mana}並抽 {Value1} 張牌。'
 PatchouliFriend:
   Description: '{FriendP}將 {PassiveColor} 點隨機的法力轉化為|彩色|。'
   Name: 鍊金術士帕秋莉
   ExtraDescription1: '{FriendA}獲得 {Value1} 點|火力|和|靈力|，獲得 {Power} 點<sprite="Point"
     name="Power">。'
-  ExtraDescription2: '{FriendU}將 {Value2} 張|不穩定魔藥|加入手中。'
+  ExtraDescription2: '{FriendA2}將 {Value2} 張|不穩定魔藥|加入手中。'
   FlavorText: 「搖，搖，晃，搖。」
 MeilingFriend:
   Description: '{FriendS}獲得 {Graze} 層|閃避|。
@@ -3497,10 +3355,7 @@ MeilingFriend:
 
     當{PlayerName}受到一整輪攻擊時額外觸發一次。'
   Name: 玩忽職守紅美鈴
-  ExtraDescription2: '{FriendU}恢復 {Value1} 點生命，獲得 {Value2} 點|火力|。'
-QiangweiDiyu:
-  Name: 薔薇地獄
-  Description: "得到{Value1}層|薔薇地獄|。\n每當打出一張|基本|牌時，可獲得{Value2}層|薔薇地獄|，抽1張牌。\n（薔薇地獄：每當一張基本牌進入手中時，對隨機敵人造成當前層數的傷害。）"
+  ExtraDescription3: '{FriendU}恢復 {Value1} 點生命，獲得 {Value2} 點|火力|。'
 MoonSea:
   Name: 靜寂之海
   Description: "獲得 {Block} 點|格擋|。\n將一張|純粹|加入手中。"
@@ -3509,8 +3364,8 @@ MoonSea:
 FengjiAttack:
   Description: "對所有敵人造成 {Damage} 點傷害。\n|每支付|<sprite=\"ManaSprite\" name=\"C\">：傷害提高 {Value1} 點。"
   Name: 分解之風
-  UpgradedDescription: "對所有敵人造成 {Damage} 點傷害。\n|每支付|<sprite=\"ManaSprite\" name=\"\
-    C\">：傷害提高 {Value1} 點。"
+  UpgradedDescription: "對所有敵人造成 {Damage} 點傷害 {Value2} 次。\n|每支付|<sprite=\"ManaSprite\"\
+    \ name=\"C\">：傷害提高 {Value1} 點。"
   FlavorText: 全名是「瞬間將森林淨化爲基本粒子之風的扇子」。
 YijiSkill:
   UpgradedDescription: "從 {Value1} 個隨機的|e:神明技能|中選擇一個生效。\n稀有技能可能會出現。"
@@ -3518,10 +3373,10 @@ YijiSkill:
   Description: 從 {Value1} 個隨機的|e:神明技能|中選擇一個生效。
 ReimuHuashan:
   Name: 接受指教
-  Description: "選擇手中的一張牌|放逐|，獲得 {Value2} 點<sprite=\"Point\" name=\"Power\">。\n選擇|能力|牌時額外獲得 {Value1} 點最大生命值。（每場戰鬥中只能生效一次）"
-  ExtraDescription1: "選擇手中的一張牌|放逐|，獲得 {Value2} 點<sprite=\"Point\" name=\"Power\">。\n\
-    |d:選擇|能力|牌時額外獲得 {Value1} 點最大生命值。（每場戰鬥中只能生效一次）|"
+  Description: "下一場戰鬥開始時，放逐{SelfName}，獲得 {Value1} 點|火力|。\n每場戰鬥中，只有第一張{SelfName}生效。"
+  ExtraDescription1: "下一場戰鬥開始時，放逐{SelfName}，獲得 {Value1} 點|火力|。\n每場戰鬥中，只有第一張{SelfName}生效。（已打出過）"
   FlavorText: 「對對對，你說得對。」
+  DetailText: 只有在牌庫中的{SelfName}才會被帶入下一場戰鬥中。
 YijiEarthSpike:
   Name: 裂地尖刺/祇園之力
   Description: 對所有敵人造成 {Damage} 點傷害，施加 {Value1} 回合|虛弱|。
@@ -3551,16 +3406,12 @@ YouxiangWake:
   FlavorText: 「誰啊，在這種時間<sprite="TextIcon" name="Anger"> 」
 AyaExtraTurn:
   Name: 「幻想風靡」
-  Description: "結束{PlayerName}的回合，進行一個額外的回合。\n下一回合開始時，獲得 {Value1} 層|閃避|。\n|時間有限|{Mana}。"
-  ExtraDescription1: "結束{PlayerName}的回合，進行一個額外的回合。\n下一回合開始時，獲得 {Value1} 層|閃避|。\n|d:時間有限{Mana}。|"
+  Description: "獲得 {Value1} 層|閃避|。\n結束{PlayerName}的回合，進行一個額外的回合。\n|時間有限|{Mana}。"
+  ExtraDescription1: "獲得 {Value1} 層|閃避|。\n結束{PlayerName}的回合，進行一個額外的回合。\n|d:時間有限{Mana}。|"
 AyaWindGirl:
   Name: 風神少女
   Description: 獲得 {Value1} 層|風神少女|。
   DetailText: 擁有|風神少女|的角色，不會在回合開始時失去|閃避|到|風神少女|層數以下。
-JinziSuperExtraTurn:
-  Description: "{PlayerName}的|自然回合|結束時，進行一個額外的回合。\n這一回合開始時不會失去|格擋|和|閃避|，只能打出 {Value1} 張牌。"
-  DetailText: "{SelfName}所帶來的額外回合，總是先於其它額外回合發生。\n打出{SelfName}後，可以懸停{PlayerName}身上的狀態來查看當前回合的詳細信息。"
-  Name: 世紀的二重身超人
 DebugAddRandomCards:
   Description: 測試卡牌：添加隨機卡牌到抽牌棄牌堆，各 {Value1} 張。
   Name: 添加隨機卡牌
@@ -3578,21 +3429,19 @@ DebugAddHandCards:
   Description: 測試卡牌：放逐所有手牌，然後添加 {Value1} 張隨機的卡牌到手中。
 DollFactory:
   Name: 人形工房
+  Description: (WIP) 
 ZhenmiaowanAbility:
   Name: 小槌的魔力
   Description: 所有卡牌的費用降低{Mana}，直到戰鬥結束。
 AutoHousework:
   Name: 家政自動化
-DollRepair:
-  Name: 人形修繕
-DollSacrifice:
-  Name: 回歸虛無
+  Description: (WIP) 
 Qianqiang:
   Name: 萌萌大千槍
+  Description: (WIP) 
 DollFangzhen:
   Name: 人形方陣
-DollZuzhou:
-  Name: 上吊的蓬萊人形
+  Description: (WIP) 
 HuiyeMarblePhantasm:
   DetailText: 目標費用的可選卡牌不足時，會補充更低費用的備選卡牌。
   Name: 空想具現化
@@ -3602,24 +3451,17 @@ HuiyinRemove:
   Name: 吞噬歷史
   DetailText: "{SelfName}不會在戰鬥中被隨機獲得，不能成為複製效果的對象。\n牌庫中被移除的牌，在本次戰鬥中的副本不會被同步移除。"
   Description: "從牌庫中移除一張牌。\n{SelfName}打出後移出戰鬥和牌庫。"
+  FlavorText: "「我不會將人類，交給你們這些妖怪的。\n就讓今夜當作沒發生過吧！」"
 FlanFirepower:
   Name: 之後就一個人都沒有了嗎？
   NonbattleDescription: 賦予所有手牌|虛無|，並獲得等同手牌數量的|火力|。
   Description: "賦予所有手牌|虛無|，並獲得等同手牌數量的|火力|。\n現有 {Count} 張其它手牌。"
+  FlavorText: 死者可以通過「穿越結界」找回。
 Frog:
   Name: 青蛙
-  Description: "這張牌被詛咒了。\n它曾經是：{CardName}"
-  NonbattleDescription: 這張牌被詛咒了。
-BeihaiWangxiang:
-  Description: "獲得 {Shield} 點|護盾|。\n得到半數護盾的|抑制|。"
-  Name: 被害妄想症
-SiwangLaiDian:
-  Description: "選擇並|放逐|手牌中的一張|攻擊牌|，將 {Value1} 張複製置入抽牌堆頂部。\n如果選擇了|基本牌|，則使複製附帶|填充|。"
-  Name: 恐怖的可愛來電
-  UpgradedDescription: "選擇並|放逐|一張手牌，將 {Value1} 張複製置入抽牌堆頂部。\n如果選擇了|基本牌|，則使複製附帶|填充|。"
-MirrorTest:
-  Description: "獲得 {Shield} 點|護盾|。\n|在手中|：打出相鄰的手牌後，如果打出的是一張|攻擊牌|，將{SelfName}轉變為打出牌的複製，並獲得 {Shield} 點|護盾|。"
-  Name: 鏡像測試
+  Description: "這張牌被詛咒了。\n打出{SelfName}可以取回原卡牌。\n它曾經是：{CardName}"
+  NonbattleDescription: "這張牌被詛咒了。\n打出{SelfName}可以取回原卡牌。"
+  FlavorText: 呱！
 YoumuHybrid:
   Name: 半人半靈
   Description: "|每支付|<sprite=\"ManaSprite\" name=\"W\">：選擇至多 {Value1} 張手牌|放逐|。\n|每支付|<sprite=\"\
@@ -3643,13 +3485,6 @@ FrozenOrb:
 ColdHearted:
   Name: 冰冷血脈
   Description: "本回合內|冰槍術|對|寒冷|的目標造成三倍傷害。\n將 {Value1} 張|冰槍術|加入手中，它們|暫塑|為{Mana}，具有|放逐|、|虛無|。"
-WuyunJiekong:
-  Name: 五蘊皆空
-  Description: "放逐抽牌堆，手牌，棄牌堆內的所有|狀態|或|詛咒|牌。\n移除所有負面效果。"
-QingxingMeng:
-  Name: 意識下潛
-  Description: "{PlayerName}的回合開始時，將 {Value1} 張|完全隨機|的|稀有|牌加入手中，它暫塑為{Mana}，具有|放逐|、|虛無|。\n\
-    {PlayerName}的每個回合只能打出 {Limit} 張|稀有|牌。"
 SuperNova:
   Description: "獲得{Mana}。\n將抽牌堆中的隨機 {Value1} 張攻擊牌移入手中。"
   Name: 超新星
@@ -3660,6 +3495,7 @@ ShopAttack:
 YijiuDraw:
   Description: "|占卜| {Scry} 。\n抽 {Value1} 張牌。"
   Name: 龍宮來訊
+  FlavorText: 天子大小姐，該回家吃飯了。
 FutoLight:
   Name: 大物忌正餐
   Description: 將所有費用總數大於一的手牌|暫塑|爲{Mana}。
@@ -3669,6 +3505,7 @@ ShopDefense:
 ShopSearch:
   Name: 私家雷達
   Description: 從抽牌堆中選擇一張攻擊牌或防禦牌移入手中。
+  FlavorText: 建造完畢可以解鎖地圖功能。
 SuikaDraw:
   Name: 酒鬼雲集
   Description: 抽牌直到手牌達到 {Value1} 張。
@@ -3681,33 +3518,33 @@ YoumuAttack:
 YukariFlyObject:
   Name: 超高速飛行物體
   Description: 下回合開始時，對生命值最高的敵人造成 {Value1} 點傷害。
+  FlavorText: 根本看不清。
 SanaeSpirit:
   Name: 收集信仰
   Description: 獲得 {Value1} 點|靈力|。
+  FlavorText: 其實是從妖怪身上掠奪信仰。
 YukariSwarm:
   Name: 飛光蟲之巢
   Description: "對所有敵人造成 {Damage} 點傷害。\n若|放逐|區有不少於 {Value1} 張牌，造成兩次傷害。"
   UpgradedDescription: "選擇至多 {Value2} 張手牌|放逐|。\n對所有敵人造成 {Damage} 點傷害。\n如果|放逐|區有不少於 {Value1} 張牌，造成兩次傷害。"
+  FlavorText: 隙間之寶庫！
 SanaeSummonGod:
   Name: 召請建御名方神
-  Description: 兩回合後的回合開始時：獲得 {Value1} 點|火力|和|靈力|。
-  UpgradedDescription: 下回合開始時：獲得 {Value1} 點|火力|和|靈力|。
+  Description: "獲得 {Value2} 點|神恩|。\n兩回合後的回合開始時：獲得 {Value1} 點|火力|和|靈力|。"
+  UpgradedDescription: "獲得 {Value2} 點|神恩|。\n下回合開始時：獲得 {Value1} 點|火力|和|靈力|。"
   FlavorText: 召請負責白吃白喝的神靈。
 DefaultPassion:
   Description: "造成 {Damage} 點傷害。\n進入|熱情|。"
-  Name: 孤獨之心
+  Name: 浪漫薔薇
 InspirationCard:
-  Description: '|進入手中時|：轉變為一張隨機顏色的|e:靈感牌|，生效然後|放逐|自身。
-
-    在抽牌階段具有|填充|。'
-  Name: 靈感
-InspirationWhite:
-  Description: "|升級| {Value1} 張隨機的手牌。\n沒有合適目標時，每張|升級|的機會轉化為 {Value2} 點|格擋|。"
-  Name: 白色靈感
+  Description: '|進入手中時|：獲得{Mana}，獲得 {Value1} 層|靈感|，|放逐|{SelfName}。'
+  Name: 找到靈感了！
+  FlavorText: 尤里卡！
 BlueZeroAttack:
   Name: 激流
   Description: 造成 {Damage} 點傷害。
   UpgradedDescription: "造成 {Damage} 點傷害。\n施加 {Value1} 回合|虛弱|。"
+  FlavorText: Fire with water.
 QingeDraw:
   Description: "獲得 {Block} 點|格擋|。\n抽 {Value1} 張牌，丟棄它們中費用總數大於一的牌。"
   Name: 道胎動
@@ -3716,24 +3553,18 @@ PatchouliGreenAttack:
   Name: 春色閃光
   Description: "造成 {Damage} 點傷害。\n當前法力總點數（{BattleAmount}）高於基礎法力總點數（{BaseAmount}）時才能打出。"
   NonbattleDescription: "造成 {Damage} 點傷害。\n當前法力總點數高於基礎法力總點數時才能打出。"
+  FlavorText: 帕秋莉的拿手招式。
 DefaultPeace:
-  Name: 熱戀荊棘
+  Name: 無我
   Description: "獲得 {Block} 點|格擋|。\n進入|平靜|。"
 FindInspiration:
-  Name: 尋找靈感
-  Description: "造成 {Damage} 點傷害。\n獲得 {Value1} 層|靈感迸發|。"
-InspirationBlack:
-  Name: 黑色靈感
-  Description: "獲得 {Block} 點|格擋|。\n對一個隨機敵人造成 {Damage} 點傷害。"
-InspirationGreen:
-  Name: 綠色靈感
-  Description: 獲得{Mana}。
-InspirationRed:
-  Name: 紅色靈感
-  Description: 對所有敵人造成 {Damage} 點傷害 {Value1} 次。
+  Name: 靈光一閃
+  Description: "將 {Value1} 張|找到靈感了！|洗入抽牌堆。"
+  FlavorText: 「難道說，犯人，就是我！？」
 SunflowerDefense:
   Name: 太陽花田
   Description: "獲得 {Block} 點|格擋|。\n將 {Value1} 張|盛夏之花|加入手中。"
+  FlavorText: 幻想鄉知名美景。
 TakaneDefense:
   Name: 最深的森域
   Description: "獲得 {Block} 點|格擋|。\n|每額外支付|{Mana}：|格擋|提高 {Value1} 點。"
@@ -3744,27 +3575,24 @@ ModuoluoSeasons:
   Name: 暴走的季節
   Description: 將隨機的|水花|、|火焰|和|盛夏之花|加入手中，直到手牌上限。
   UpgradedDescription: "獲得 {Value1} 點|火力|。\n將隨機的|水花|、|火焰|和|盛夏之花|加入手中，直到手牌上限。"
-EnterPassion:
-  Name: 熱情的回憶
-  Description: 進入|熱情|。
 LeaveMoodAttack:
-  Name: 無意識的行動
+  Name: 情緒釋放
   Description: "造成 {Damage} 點傷害。\n離開當前的|心境|。"
-EnterPeace:
-  Name: 平靜的回憶
-  Description: 進入|平靜|。
 LeaveMoodGraze:
-  Name: 無意識的迴避
+  Name: 氣息遮蔽
   Description: "獲得 {Value1} 層|閃避|。\n離開當前的|心境|。"
 LeaveMoodDraw:
-  Name: 無意識的雲遊
-  Description: "抽 {Value1} 張牌。\n離開當前的|心境|。"
+  Name: 好奇心
+  Description: "離開當前的|心境|。\n抽 {Value1} 張牌。"
+  FlavorText: 我可不是小貓哦。
 QiannianShenqiCard:
   Name: 我的回合
   Description: "在抽牌達到|e:金字塔形狀的積木|的上限後，還能以失去 {Value1} 點生命爲代價繼續抽牌。\n打出後效果持續到本場戰鬥結束。"
+  FlavorText: 抽牌！
 HuiyinMoreDraw:
   Name: 傳道授業
   Description: 抽牌階段多抽 {Value1} 張牌。
+  FlavorText: 提高了幻想鄉一二面居民的識字率。
 YonglinDraw:
   Description: 抽 {Value1} 張牌，這些牌的費用|暫時降低|{Mana}。
   Name: 神代的記憶
@@ -3773,62 +3601,315 @@ IceWing:
   Name: 冰之翼
   Description: "獲得{Mana}。\n展示抽牌堆中的隨機兩張藍色牌，選擇一張移入手中，將另一張置於牌堆底。"
   ExtraDescription1: "獲得{Mana}。\n展示抽牌堆中的隨機兩張藍色牌，選擇一張移入手中，將另一張置於牌堆底。\n（當前抽牌堆內只有 {BlueCount} 張藍色牌）"
-KoishiZeroAttack:
-  Name: 盲目之愛
-  Description: "對所有敵人造成 {Damage} 點傷害。\n|神遊|：造成兩次傷害。"
 PassionAttackToDraw:
-  Name: 忘我之愛
+  Name: 薔薇囚籠
   Description: "造成 {Damage} 點傷害 {Value1} 次。\n進入|熱情|。\n將這張牌洗入抽牌堆。"
 FriendDraw:
   Name: 花園集會
   Description: "使用|同伴|的|a:主動技能|或|u:終結技|時，抽 {Value1} 張牌。\n使用|u:終結技|時額外獲得 {Value1} 點隨機的法力。"
 MoodAttack:
-  Name: 心境連擊
+  Name: 移情刃
   Description: "造成 {Damage} 點傷害。\n當{PlayerName}轉化|心境|時，從棄牌堆回到手中。"
 PassionDefense:
-  Name: 本能之愛
+  Name: 低調
   Description: "獲得 {Block} 點|格擋|。\n|熱情|：額外獲得 {Value1} 點|格擋|。"
+  FlavorText: 當你成為人氣投票第一，但是又不想被人認出來。
 PassionVulnerable:
-  Name: 本我的解放
+  Name: 無眠之夜
   Description: "|熱情|：對所有敵人施加 {Value1} 回合|易傷|。\n否則，進入|熱情|。"
-NextTurnPassion:
-  Name: 被厭惡者的哲學
-  Description: '{PlayerName}的下回合開始時，進入|熱情|，抽 {Value1} 張牌。'
+  UpgradedDescription: "|熱情|：對所有敵人施加 {Value1} 回合|易傷|和 {Value2} 層|鎖定|。\n否則，進入|熱情|。"
 PassionDraw:
-  Name: 熱情抽牌
+  Name: 相思之情
   Description: 每當{PlayerName}進入|熱情|時，抽 {Value1} 張牌。
 PeaceEndTurn:
-  Name: 回神
-  Description: "進入|平靜|。\n結束{PlayerName}的回合。"
-  UpgradedDescription: "從棄牌堆中選擇至多 {Value1} 張牌移回手中，|保留|它一回合。\n進入|平靜|。\n結束{PlayerName}的回合。"
-  FlavorText: 「我這是在哪裡？」
-PeaceDraw:
-  Name: 掌控自我
-  Description: "|平靜|：抽 {Value1} 張牌。\n否則，進入|平靜|。"
-PeaceBlock:
-  Name: 平靜格擋
-  Description: '{PlayerName}的回合結束時如果處於|平靜|，獲得 {Value1} 點|格擋|。'
+  Name: 片刻安寧
+  Description: "選擇至多 {Value1} 張手牌，|保留|{Value1:plural one='它' other='它們'}一回合。\n進入|平靜|。\n\
+    結束{PlayerName}的回合。"
+  UpgradedDescription: "從手牌或棄牌堆中選擇至多 {Value1} 張牌移回手中，|保留|{Value1:plural one='它' other='它們'}一回合。\n\
+    進入|平靜|。\n結束{PlayerName}的回合。"
 MoodChangeBlock:
-  Name: 心靈壁壘
+  Name: A.T. 力場
   Description: 每當{PlayerName}轉化|心境|時，獲得 {Value1} 點|格擋|。
+  FlavorText: 不能逃避！不能逃避！
 PsycheLock:
   Name: 心靈枷鎖
-  Description: "對所有敵人造成 {Damage} 點傷害 {Value1} 次。\n獲得{Mana}。\n{SelfName}在手中時，{PlayerName}進入過三種不同的|心境|後才可以打出。\
-    \ （剩餘 {Count} 種未進入）"
-  NonbattleDescription: "對所有敵人造成 {Damage} 點傷害 {Value1} 次。\n獲得{Mana}。\n{SelfName}在手中時，{PlayerName}進入過三種不同的|心境|後才可以打出。"
-EnterEnlight:
-  Name: 進入神遊
-  Description: 進入|神遊|。
+  Description: "結束{PlayerName}的回合，進行一個額外的回合。\n{SelfName}在手中時，{PlayerName}進入過三種不同的|心境|後才可以打出。（剩餘 {Count} 種未進入）"
+  NonbattleDescription: "結束{PlayerName}的回合，進行一個額外的回合。\n{SelfName}在手中時，{PlayerName}進入過三種不同的|心境|後才可以打出。"
+  UpgradedDescription: "結束{PlayerName}的回合，進行一個額外的回合。這一回合開始時，|升級|所有的手牌。\n{SelfName}在手中時，{PlayerName}進入過三種不同的|心境|後才可以打出。（剩餘 {Count} 種未進入）"
+  UpgradedNonbattleDescription: "結束{PlayerName}的回合，進行一個額外的回合。這一回合開始時，|升級|所有的手牌。\n\
+    {SelfName}在手中時，{PlayerName}進入過三種不同的|心境|後才可以打出。"
+  FlavorText: 裡面可能是她閉上第三隻眼的原因。
 LunaticPassion:
   Name: 瘋狂之愛
-  Description: "|熱情|狀態下的額外傷害比例改為 {Percentage}%。\n進入|熱情|。"
+  Description: "{PlayerName}處於|熱情|時造成的額外傷害比例改為 {Percentage}%，攻擊牌造成的傷害都具有|精準|。\n進入|熱情|。"
+  FlavorText: 「其實我從上一個周目就開始關注你了！」
 AhongMana:
   Name: 櫻色之海
   Description: '|進入手中時|：將 {Value1} 張|生機|加入手中，然後|放逐|{SelfName}。'
   UpgradedDescription: '|進入手中時|：將 {Value1} 張|生機|加入手中，|升級| {Value2} 張隨機的手牌，然後|放逐|{SelfName}。'
+  FlavorText: 可惜沒趕上春雪異變。
 MeilingLianhua:
   Name: 極彩「彩光亂舞」
   Description: "對所有敵人造成 {Damage} 點傷害。\n獲得 {Value1} 點|火力|。"
 ReimuSilence:
   Name: 「夢想封印 寂」
   Description: "抽牌階段外每抽 {Value1} 張牌，對所有敵人造成 {Damage} 點攻擊傷害。\n抽 {Value1} 張牌。"
+KnifeDamageUp:
+  Name: 推進之銀
+  Description: "|飛刀|造成的傷害提高 {Value1} 點。\n將 {Value2} 張|飛刀|加入手中。"
+KoishiKiss:
+  Name: 飛吻
+  Description: "造成 {Damage} 點傷害。\n施加 {Value1} 回合|虛弱|。\n進行一次|追加攻擊|。"
+BaseFollower:
+  Name: 本能之愛
+  Description: "造成 {Damage} 點傷害。\n戰鬥開始和洗牌時置於抽牌堆底部。"
+PassionMemory:
+  Name: 熱情的回憶
+  Description: 進入|熱情|。
+Claustrophobia:
+  Name: 幽閉恐懼症
+  Description: "獲得 {Block} 點|格擋|。\n|直覺|：額外獲得 {Shield} 點|護盾|。"
+MultiFollower:
+  Name: 心的舞步
+  Description: "造成 {Damage} 點傷害 {Value1} 次。\n戰鬥開始和洗牌時置於抽牌堆底部。"
+ToAllFollower:
+  Name: 心潮澎湃
+  Description: "對所有敵人造成 {Damage} 點傷害。\n|神遊|：造成兩次傷害。"
+DefenseFollowAttack:
+  Name: 被害妄想症
+  Description: "獲得 {Block} 點|格擋|。\n進行一次|追加攻擊|。"
+KoishiDrawTop:
+  Name: 順口開河
+  Description: "抽 {Value1} 張牌。\n選擇 {Value2} 張手牌，|升級|它並置於抽牌堆頂。"
+  FlavorText: 「我已經知道犯人是誰了！」
+GrazeFollowAttack:
+  Name: 本能行動
+  Description: "獲得 {Value1} 層|閃避|。\n進行一次|追加攻擊|。"
+PlayDrawTop:
+  Name: 無意識的行動
+  Description: "獲得 {Block} 點|格擋|。\n打出抽牌堆頂的牌。"
+  FlavorText: 「天啊我打出了轉賬！」
+TheChariot:
+  Name: 塔羅牌：戰車
+  Description: "|占卜| {Scry} 。\n{PlayerName}的下回合開始時，進入|熱情|，抽 {Value1} 張牌。"
+CloseEye:
+  Name: 封閉心靈
+  Description: "獲得 {Shield} 點|護盾|。\n下一回合內無法看到敵人的意圖。"
+  FlavorText: 戀閉上了能夠讀心的第三隻眼。
+DuplicateFollower:
+  Name: 孤獨的心
+  Description: "造成 {Damage} 點傷害，獲得{Mana}。\n|戰鬥開始時|：將 {Value1} 張複製洗入抽牌堆中。"
+  ExtraDescription1: 造成 {Damage} 點傷害，獲得{Mana}。
+AncestorDream:
+  Name: 祖先託夢
+  Description: "對所有敵人造成 {Damage} 點傷害。\n|入夢| {Value1} ，將其中第一張|追擊|牌打出。 "
+YaoguaiLaser:
+  Name: 妖怪腦電波
+  Description: "獲得 {Block} 點|格擋|。\n造成 {Damage} 點傷害。\n進行一次|追加攻擊|。\n|直覺|：額外進行一次|追加攻擊|。"
+KoishiWake:
+  Name: 回神
+  Description: "|熱情|：進行一次|追加攻擊|。\n|平靜|：獲得 {Shield} 點|護盾|。\n|神遊|：獲得 {Value1} 次|神遊|出牌機會，|放逐|{SelfName}。"
+  FlavorText: 「我這是在哪裏？」
+KoishiGainColorless:
+  Name: 放空思緒
+  Description: 獲得{Mana}。
+  UpgradedDescription: 獲得{Mana}。
+  FlavorText: 忘記了那些法力曾經是什麼顏色。
+PeaceMemory:
+  Name: 平靜的回憶
+  Description: 進入|平靜|。
+KoishiSpringOut:
+  Name: 踏春
+  Description: "|平靜|：抽 {Value1} 張牌。\n否則，進入|平靜|。"
+InspirationDefense:
+  Name: 靈感時刻
+  Description: "獲得 {Block} 點|格擋|。\n獲得 {Value1} 層|靈感|。"
+  FlavorText: "神秘村民分享了一個神秘的科技秘密。\n戀對核聚變的認識得到了極大的提升。"
+KoishiFire:
+  Name: 善變
+  Description: "獲得 {Value1} 點|火力|。\n|熱情|：額外獲得 {Value2} 點|火力|。\n|平靜|：改為獲得 {Value1} 點|靈力|。"
+KoishiFlower:
+  Name: 淘氣薔薇
+  Description: "獲得 {Block} 點|格擋|。\n造成 {Damage} 點傷害。\n將 {Value1} 張|盛夏之花|加入手中。\n|神遊|：改為 {Value2} 張。"
+TheHermit:
+  Name: 塔羅牌：隱士
+  Description: "|占卜| {Scry} 。\n獲得{Mana}。\n|神遊|：{SelfName}費用為<sprite=\"ManaSprite\"\
+    \ name=\"0\">。"
+  UpgradedDescription: "|占卜| {Scry} ，|升級|牌堆頂的牌。\n獲得{Mana}。\n|神遊|：{SelfName}費用為<sprite=\"\
+    ManaSprite\" name=\"0\">。"
+BlackEpiphany:
+  Description: "進入|神遊|。\n下回合只能打出 {Value1} 張牌。"
+  Name: 意識剝離
+FakeBullet:
+  Name: 假想的彈幕
+  Description: "進行 {Value1} 次|追加攻擊|。\n當抽牌堆沒有|追擊|牌時，將以隨機產生的|追擊|牌進行追擊。"
+KoishiSpark:
+  Name: 浪漫夜的最後來電
+  Description: 對所有敵人造成 {Damage} 點傷害。
+GainInspiration:
+  Name: 讓我好好想想
+  Description: "{PlayerName}的回合結束時，將一張|找到靈感了！|洗入抽牌堆。\n"
+TheFool:
+  Name: 塔羅牌：愚者
+  Description: "|占卜| {Scry} 。\n打出抽牌堆頂的牌。"
+KoishiDna:
+  Name: DNA 的瑕疵
+  Description: '{PlayerName}的回合開始時，將 {Value1} 張| DNA 轉錄|加入手中。'
+  UpgradedDescription: "{PlayerName}的回合開始時，將 {Value1} 張| DNA 轉錄|加入手中。\n立刻生效一次。"
+KoishiAttackX:
+  Name: 薔薇地獄
+  Description: '|每支付|<sprite="ManaSprite" name="2">：對所有敵人造成 {Damage} 點傷害，獲得{Mana}。'
+Anatta:
+  Name: 無我之境
+  Description: "離開|平靜|的法力獲取提高至{Mana}。\n進入|平靜|。"
+ButterflyDream:
+  Name: 莊周夢蝶
+  Description: '將 {Value1} 張|p:完全隨機|的稀有牌置於牌堆頂，{Value1:plural one=''它'' other=''它們''}具有|填充|、|放逐|、|虛無|，費用可以用任意顏色支付。
+
+    {PlayerName}的每個回合開始後再次生效。'
+  DetailText: "|e:備選牌|無視法力、顏色和所有者限制。\n不能找到{SelfName}。\n不會找到|費用 X |卡牌。"
+  FlavorText: "其實我是蝴蝶？\n或者說，其實我是虛擬出來的嗎？"
+KokoroFriend:
+  Name: 人格面具覺醒秦心
+  Description: '{FriendP}|入夢| {Value1} 。'
+  ExtraDescription1: '{FriendA}進入|熱情|。'
+  ExtraDescription2: '{FriendA2}進入|平靜|。'
+  ExtraDescription3: '{FriendU}進入|神遊|。'
+  FlavorText: 偏鋁酸鈉！
+EnterEpiphany:
+  Name: 頓悟
+  Description: 進入|神遊|。
+  FlavorText: 我佛了。
+KoishiDive:
+  Name: 意識下潛
+  Description: "|入夢| {Value1}。\n從棄牌堆的|夢境牌|中選擇至多 {Value2} 張移回手中。"
+KoishiPhone:
+  Name: 恐怖的可愛來電
+  Description: "每打出一張攻擊牌，進行一次|追加攻擊|。\n當抽牌堆沒有|追擊|牌時，將以|電話響了|進行追擊。"
+  FlavorText: 不能不接哦。
+FollowAttackFiller:
+  Name: 電話響了
+  Description: 造成 {Damage} 點傷害。
+  FlavorText: 叮鈴鈴——叮鈴鈴——
+DollBlock:
+  Name: 人形當身
+  Description: (WIP) 
+Zhendijianzao:
+  Name: 陣地建造
+  Description: (WIP) 
+DreamExpress:
+  Name: 夢幻快車
+  Description: '{PlayerName}的回合結束時，|入夢| {Value1} ，對所有敵人造成兩倍於它們基礎費用之和的傷害。'
+  FlavorText: 落日，椰子樹，疾馳在賽博大道。
+BailianMagic:
+  Name: 魔神復誦
+  Description: 本回合內，下 {Value1} 張|能力|牌會打出兩次。
+JinziDoppelganger:
+  Name: 世紀的二重身超人
+  Description: '{PlayerName}每回合打出的第一張牌會打出兩次。'
+HuiyeSuperExtraTurn:
+  Name: 「永夜返」
+  Description: "{PlayerName}的|自然回合|結束時，進行一個額外的回合。\n這一回合開始時不會失去|格擋|，只能打出 {Value1} 張牌。"
+  DetailText: "{SelfName}所帶來的額外回合，總是先於其它額外回合發生。\n打出{SelfName}後，可以懸停{PlayerName}身上的狀態來查看當前回合的詳細信息。"
+KoishiDiscard:
+  Name: 無意識的遺忘
+  Description: '|抽取時|：棄掉一張隨機手牌。'
+  ExtraDescription1: "|抽取時|：棄掉一張隨機手牌。\n棄掉的牌是：{CardName}"
+  DetailText: 丟棄另一張{SelfName}後將它|放逐|。
+AttackX:
+  Name: 目標死亡後繼續攻擊
+  Description: "|每支付|{Mana}：造成 {Damage} 點傷害。\n目標被擊敗而攻擊次數仍有剩餘時，以另一個隨機敵人為目標繼續攻擊。"
+DebugRemoveHand:
+  Name: 移除手牌
+  Description: 測試卡牌：選擇任意張手牌，將它們移出戰鬥。
+DebugRemoveAllHandWhenDraw:
+  Name: 抽取時移除所有手牌
+  Description: 測試卡牌：抽取時，將所有手牌移出戰鬥（包括自身）。
+DebugAddRandomCardsToExile:
+  Description: 測試卡牌：添加隨機 {Value1} 張卡牌放逐區。
+  Name: 添加隨機卡牌到放逐
+DebugAddRandomCardsToExileSlow:
+  Name: 添加隨機卡牌到放逐（慢）
+  Description: 測試卡牌：慢慢地添加隨機 {Value1} 張卡牌到放逐區。
+DebugUpgradeAllZone:
+  Name: 升級各堆卡牌
+  Description: 測試卡牌：升級各堆卡牌中的前 {Value1} 張可升級卡牌。
+ReimuGrace:
+  Name: 博麗的眷顧
+  Description: "獲得 {Value1} 點|神恩|。\n{PlayerName}的回合開始時獲得 {Value1} 點|神恩|。"
+ReimuEvilTerminator:
+  Name: 除魔專家
+  Description: "每當一名敵人被擊敗，獲得{Mana}。\n獲得 {Value1} 層|庇護|。"
+KoishiTouying:
+  Name: 戀之埋火
+  Description: "獲得{Mana}。\n從 {Value1} 張隨機的卡牌中選擇一張置於牌堆頂，它具有|填充|、|放逐|、|虛無|。\n這些卡牌的費用總數不少於 {Value2}。"
+  FlavorText: 我有一個好主意。
+KoishiPotential:
+  Name: 潛能釋放
+  Description: 展示抽牌堆頂的 {Value1} 張牌，選擇一張，將它打出兩次，然後|放逐|它。
+  FlavorText: 當你的大腦開發到25%時。
+  DetailText: 選擇|禁止|的卡牌不會將它打出或|放逐|。
+CommonFire:
+  Name: 平凡之力
+  Description: "打出普通卡牌後，{PlayerName}獲得 {Value1} 點|暫得火力|。\n"
+  UpgradedDescription: "打出普通卡牌後，{PlayerName}獲得 {Value1} 點|暫得火力|。\n將一張|純粹|加入手中。"
+KoishiUltimateToken:
+  Name: 生命綻放
+  Description: "造成 {Damage} 點傷害，獲得{TotalMana}。\n|被保留時|：傷害提高 {Value1} 點，法力獲取提高{Mana}。"
+KoishiDrawTopCards:
+  Name: 墨跡測驗
+  Description: 展示抽牌堆頂的 {Value1} 張牌，選擇一張置於原處，抽取剩餘的牌。
+KoishiMana:
+  Name: 地底薔薇
+  Description: "對所有敵人造成 {Damage} 點傷害。\n獲得{Mana}。"
+SelfControl:
+  Name: 掌控自我
+  ExtraDescription1: 進入|熱情|。
+  ExtraDescription2: 進入|平靜|。
+  Description: "|抉擇|：進入|熱情|或|平靜|。\n{PlayerName}的回合結束時：處於|熱情|則獲得 {Value1} 點|火力|；處於|平靜|則獲得 {Value2} 點|格擋|。"
+KoishiPlayDiscard:
+  Name: 被厭惡者的哲學
+  Description: "從棄牌堆中選擇至多 {Value1} 張牌追加打出。\n目標卡牌不是|追擊牌|時將它|放逐|。"
+  DetailText: 選擇|禁止|的卡牌不會將它打出或|放逐|。
+DebugPlaySelectCard:
+  Name: 選擇戰場中的牌打出
+  Description: "測試卡牌：選擇戰場中的至多 {Value1} 張牌追加打出。\n順序是：手牌、抽牌堆、棄牌堆、放逐區。"
+AliceAttackU:
+  Name: 人形槍擊
+  Description: 造成 {Damage} 點傷害。
+AliceBlockB:
+  Name: 愛麗絲黑色防禦
+  Description: 獲得 {Block} 點|格擋|。
+AliceKickerAttack:
+  Name: 增幅攻擊
+  Description: "造成 {Damage} 點傷害。\n|增幅{KickerCost}：|造成兩次傷害。"
+MansionNight:
+  Name: 洋館驚魂夜
+  Description: (WIP) 
+DollFormation:
+  Description: (WIP) 
+  Name: 小小戰團
+DollFire:
+  Description: (WIP) 
+  Name: 人形火葬
+TimeMagic:
+  Name: 時間魔術
+  Description: "從 {Value2} 張|p:完全隨機|的非普通卡牌中選擇 {Value1} 張加入手中，{Value1:plural one='它'\
+    \ other='它們'}具有|放逐|、|虛無|，費用可以用任意顏色支付並減少{Mana}。\n{PlayerName}的每個額外回合開始時再次生效。"
+  DetailText: "|e:備選牌|無視法力、顏色和所有者限制。\n不能找到{SelfName}。\n多次打出{SelfName}只能提高選取張數，不能進行多次選取或提高備選牌數量。"
+KoishiDnaAttack:
+  Name: DNA 轉錄
+  Description: 造成 {Damage} 點傷害。
+KoishiUltimate:
+  DetailText: 'v1.6.1: 回合開始時，自動打出卡牌在抽牌前發生。'
+  Name: 真我降臨
+  Description: "打出抽牌堆頂的牌。\n{PlayerName}的回合開始時，打出抽牌堆頂的牌。"
+KoishiDance:
+  Name: 熱舞荊棘
+  Description: "獲得 {Block} 點|格擋|。\n對所有敵人造成 {Damage} 點傷害。\n進行一次|追加攻擊|。"
+TimeAuraAttack:
+  Name: 空間幻術
+  Description: "造成 {Damage} 點傷害。\n獲得 {Value1} 層|時域衝擊|。"
+SanaeStar:
+  Name: 星落
+  Description: "抽 {Value1} 張牌。\n獲得 {Value2} 點|神恩|。"

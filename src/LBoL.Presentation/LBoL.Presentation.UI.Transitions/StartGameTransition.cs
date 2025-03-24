@@ -42,9 +42,6 @@ public class StartGameTransition : UiTransition
 	private RectTransform returnButton;
 
 	[SerializeField]
-	private RectTransform reviewButton;
-
-	[SerializeField]
 	private RectTransform replayOpeningButton;
 
 	private readonly float[] _standPicX = new float[5] { -400f, -200f, 0f, 200f, 400f };
@@ -83,7 +80,6 @@ public class StartGameTransition : UiTransition
 			}
 			sequence.Join(confirmButton.DOAnchorPosX(500f, duration).From().SetRelative());
 			sequence.Join(returnButton.DOAnchorPosX(-500f, duration).From().SetRelative());
-			sequence.Join(reviewButton.DOAnchorPosX(-500f, duration).From().SetRelative());
 			sequence.Join(replayOpeningButton.DOAnchorPosX(-500f, duration).From().SetRelative());
 			sequence.Join(setupGroupRoot.DOAnchorPosY(-500f, duration).From().SetRelative()
 				.SetDelay(0.4f));

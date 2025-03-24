@@ -1,7 +1,6 @@
 Game:
   Title: 'Touhou: Lost Branch of Legend'
   Hp: HP
-  PowerPoint: P
   Money: Vàng
   Card: Lá bài
   Exhibit: Chứng vật
@@ -51,6 +50,10 @@ Game:
   RoundCounter: Vòng {0}
   Passive:  Nội Tại 
   UnknownCard: Thẻ chưa xác định
+  FollowCardOnly: Chỉ Hiện Lá Liên Tiếp
+  DreamCardOnly: Chỉ Hiện Lá Trong Mộng
+  OtherCards: Thẻ khác 
+  IllustratorOrder: Theo Họa Sĩ
 Explain:
   RollCard: "|Tìm thẻ thông qua Thẻ Thưởng|\n\nBạn chỉ có thể tìm thấy một lá khi\
     \ nó đáp ứng đủ các điều kiện sau:\n1. Kho mana của bạn đủ để chi trả cho nó.\n\
@@ -208,7 +211,6 @@ Museum:
   CardStyleTooltip: "Chỉ những thẻ có nhiều thiết kế sẽ được hiển thị ở đây.\nChọn\
     \ thiết kế mà bạn muốn thấy ở màn hình chi tiết của thẻ."
   CardStyleFilter: Nhiều Kiểu Dáng
-  UnlockAndReveal: Thẻ Đã Gặp
   Rarity: Theo Độ Hiếm
   ManaCost: Theo Phí Để Chơi
   Character: Nhân Vật
@@ -226,6 +228,7 @@ Museum:
     T6: Cửa Hàng
     T7: Sự Kiện và Khác
     T4: Ít Gặp
+    T8: Chương Cuối
   AchievementCount: Thành Tựu Đã Nhận
   Unlock: Đã Nhận
   All: Tất Cả
@@ -236,6 +239,13 @@ Museum:
   TextFilterHint: Nhập Để Tìm Kiếm
   ManaFilterHint: Nếu chỉ muốn xem các lá thuộc một cặp màu, chọn cặp màu đó và <sprite="ManaSprite"
     name="P">.
+  Increase: Tăng Dần
+  Decrease: Giảm Dần
+  AllCards: Tất Cả Các Lá
+  Revealed: Đã Gặp
+  UnRevealed: Chưa Gặp
+  RevealDescription: Nhìn thấy một lá trong một lượt chạy sẽ được tính là đã gặp,
+    không cần thiết phải chọn hoặc mua nó.
 Setting:
   Main: Chung
   ResetDefault: Mặc Định
@@ -341,6 +351,9 @@ Setting:
   Shake: Hiệu ứng rung
   ShowCardOrder: Hiện Thứ Tự Thẻ
   TurboPlaying: Tốc độ chuyển động {0}x
+  Cursor: Kiểu con trỏ
+  SystemCursor: Hệ thống
+  LbolCursor: Đặc biệt
 History:
   Puzzles: '{0} Nan Đề'
   Mana: Mana
@@ -452,6 +465,13 @@ Chat:
   HardworkRabbit1: Nhìn thấy kẻ địch người Trái Đất!
   Limao1: Tôi nghe nói thần xã trên núi có rất nhiều món ăn ngon.
   Limao2: Để xem những kỹ năng này dùng kiểu gì nào.
+  YaTiangou1: Chậm quá!
+  YaTiangou2: Có sơ hở!
+  RinKoishi1: Cô {0} hôm nay ăn mặc dễ thương quá đi! Thật muốn bắt về nhà quá!
+  RinKoishi2: Ui! Cô {0} thật là tàn nhẫn mà~
+  LongPaper: Đây là báo mà cô {0} đã đặt, xin hãy nhận lấy
+  LongPlace: Nhà của bạn
+  LongPaperPlayer: "???\nAi thèm mua thứ rác rưởi này?"
 Reward:
   Skip: Bỏ Qua
   Headers:
@@ -464,6 +484,9 @@ Reward:
   Abandon: Bỏ Qua Bài
   AbandonMoney: Nhận {0} <sprite="Gold" name="gold">
   AbandonMaxHp: Tăng {0} HP tối đa
+  RemoveCard: Chuẩn Bị
+  RemoveCardDescription: Xóa một lá khỏi thư viện ngoại trừ các lá Cơ Bản hoặc Vận
+    Rủi.
 GameResult:
   Win: Dị biến đã được Giải quyết
   Score: Điểm Số
@@ -502,8 +525,9 @@ ErrorChat:
   NoCardByMama: Không có thẻ nào có chi phí như thế.
   LowLoyalty: Mình không có đủ Trợ Sức từ đồng đội này.
   CardHuiye: Không đủ thời gian.
-  CardJinzi: Cái song trùng này đã cố hết sức rồi.
   NoAbilityCardInHand: Trên tay đang không có lá Năng Lực nào mất rồi.
+  Tired: Mình kiệt sức mất rồi.
+  LowMagic: Ma Lực của Con Rối này không đủ
 Debut:
   EirinChats:
   - Đừng có đứng chơi như thế, {0}
@@ -809,3 +833,5 @@ Ultimate:
   FreeToUse: Có thể sử dụng nhiều lần trong cùng một lượt
   OncePerTurn: Chỉ sử có thể dụng một lần mỗi lượt
   OncePerBattle: Chỉ có thể sử dụng một lần mỗi trận đấu
+SelectCard:
+  DreamCardsToHand: 'Mộng Hiện: Chọn tối đa một lá để chuyển lên tay'

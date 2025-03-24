@@ -18,7 +18,7 @@ public sealed class Bumengwang : Exhibit
 		int num = Math.Min(GameRun.BaseDeck.Count((Card c) => !c.Unremovable), Value1);
 		if (num > 0)
 		{
-			SelectCardInteraction interaction = new SelectCardInteraction(num, num, GameRun.BaseDeckWithOutUnremovable)
+			SelectCardInteraction interaction = new SelectCardInteraction(num, num, GameRun.BaseDeckWithoutUnremovable)
 			{
 				Source = this,
 				CanCancel = false
@@ -28,5 +28,7 @@ public sealed class Bumengwang : Exhibit
 		}
 		GameRun.Heal(Value2);
 		GameRun.GainPower(Value3);
+		IsPermanentBlackout = true;
+		Blackout = true;
 	}
 }

@@ -250,7 +250,7 @@ public class GapOptionsPanel : UiPanel<GapStation>
 		{
 			Name = "Game.Deck".Localize(),
 			Description = "Cards.RemoveTips".Localize(),
-			Cards = GameRun.BaseDeckWithOutUnremovable.ToList(),
+			Cards = GameRun.BaseDeckWithoutUnremovable.ToList(),
 			CanCancel = true,
 			InteractionType = InteractionType.Remove
 		});

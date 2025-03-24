@@ -16,7 +16,7 @@ public sealed class SatoriAttack : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		int attackCount = 0;
-		if (PlayInTriggered)
+		if (TriggeredAnyhow)
 		{
 			EnemyUnit[] enemies = selector.GetEnemies(Battle);
 			attackCount = enemies.Count((EnemyUnit enemy) => enemy.Intentions.Any((Intention i) => (i is AttackIntention || i is SpellCardIntention { Damage: not null }) ? true : false));

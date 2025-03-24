@@ -27,6 +27,13 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 		Rarity
 	}
 
+	private enum CardFilter
+	{
+		AllCards,
+		DreamCardsOnly,
+		FollowCardsOnly
+	}
+
 	[SerializeField]
 	private Button returnButton;
 
@@ -52,6 +59,12 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 	private CommonToggleWidget rarityOrderToggle;
 
 	[SerializeField]
+	private CommonToggleWidget followCardOnlyToggle;
+
+	[SerializeField]
+	private CommonToggleWidget dreamCardOnlyToggle;
+
+	[SerializeField]
 	private AssociationList<string, Sprite> characterPortraits;
 
 	[SerializeField]
@@ -66,6 +79,8 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 	private CanvasGroup _canvasGroup;
 
 	private bool _showingCardOrder;
+
+	private CardFilter _cardFilterStatus;
 
 	public override PanelLayer Layer => PanelLayer.Top;
 
@@ -101,19 +116,27 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 		_canvasGroup = GetComponent<CanvasGroup>();
 		actualOrderToggle.toggle.onValueChanged.AddListener((bool on) =>
 		{
-			CardOrder(on, OrderStatus.Actual);
+			CardOrderToggle(on, OrderStatus.Actual);
 		});
 		indexOrderToggle.toggle.onValueChanged.AddListener((bool on) =>
 		{
-			CardOrder(on, OrderStatus.Index);
+			CardOrderToggle(on, OrderStatus.Index);
 		});
 		typeOrderToggle.toggle.onValueChanged.AddListener((bool on) =>
 		{
-			CardOrder(on, OrderStatus.Type);
+			CardOrderToggle(on, OrderStatus.Type);
 		});
 		rarityOrderToggle.toggle.onValueChanged.AddListener((bool on) =>
 		{
-			CardOrder(on, OrderStatus.Rarity);
+			CardOrderToggle(on, OrderStatus.Rarity);
+		});
+		dreamCardOnlyToggle.toggle.onValueChanged.AddListener((bool on) =>
+		{
+			CardFilterToggle(on, CardFilter.DreamCardsOnly);
+		});
+		followCardOnlyToggle.toggle.onValueChanged.AddListener((bool on) =>
+		{
+			CardFilterToggle(on, CardFilter.FollowCardsOnly);
 		});
 		SimpleTooltipSource.CreateWithGeneralKey(actualOrderToggle.gameObject, "Game.ActualOrder", "Game.ActualOrderExplain");
 		SimpleTooltipSource.CreateWithGeneralKey(indexOrderToggle.gameObject, "Game.IndexOrder", "Game.IndexOrderExplain");
@@ -157,6 +180,7 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 		_showType = payload.InteractionType;
 		returnButton.gameObject.SetActive(_canCancel);
 		_canvasGroup.interactable = true;
+		ResetCardFilters();
 		UiManager.PushActionHandler(this);
 	}
 
@@ -269,12 +293,69 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 		RefreshCardOrder();
 	}
 
-	private void CardOrder(bool on, OrderStatus orderStatus)
+	private void CardOrderToggle(bool on, OrderStatus orderStatus)
 	{
 		if (on)
 		{
 			SetCards(orderStatus, create: false);
 		}
+	}
+
+	private void ResetCardFilters()
+	{
+		_cardFilterStatus = CardFilter.AllCards;
+		dreamCardOnlyToggle.toggle.SetIsOnWithoutNotify(value: false);
+		followCardOnlyToggle.toggle.SetIsOnWithoutNotify(value: false);
+		int num = deckHolder.cards.Keys.Count((Card c) => c.IsDreamCard);
+		dreamCardOnlyToggle.gameObject.SetActive(num > 0);
+		num = deckHolder.cards.Keys.Count((Card c) => c.IsFollowCard);
+		followCardOnlyToggle.gameObject.SetActive(num > 0);
+	}
+
+	private void SetCardFilterStatus(CardFilter status)
+	{
+		_cardFilterStatus = status;
+		Card key;
+		CardWidget value;
+		switch (status)
+		{
+		case CardFilter.AllCards:
+		{
+			foreach (KeyValuePair<Card, CardWidget> card3 in deckHolder.cards)
+			{
+				card3.Deconstruct(out key, out value);
+				value.gameObject.SetActive(value: true);
+			}
+			break;
+		}
+		case CardFilter.DreamCardsOnly:
+		{
+			foreach (KeyValuePair<Card, CardWidget> card4 in deckHolder.cards)
+			{
+				card4.Deconstruct(out key, out value);
+				Card card2 = key;
+				value.gameObject.SetActive(card2.IsDreamCard);
+			}
+			break;
+		}
+		case CardFilter.FollowCardsOnly:
+		{
+			foreach (KeyValuePair<Card, CardWidget> card5 in deckHolder.cards)
+			{
+				card5.Deconstruct(out key, out value);
+				Card card = key;
+				value.gameObject.SetActive(card.IsFollowCard);
+			}
+			break;
+		}
+		default:
+			throw new ArgumentOutOfRangeException("status", status, null);
+		}
+	}
+
+	private void CardFilterToggle(bool on, CardFilter filter)
+	{
+		SetCardFilterStatus(on ? filter : CardFilter.AllCards);
 	}
 
 	protected override void OnShown()

@@ -22,7 +22,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 {
 	[Header("主设置引用")]
 	[SerializeField]
-	private TMP_Dropdown resolutionDropdown;
+	private DropdownWidget resolutionDropdown;
 
 	[SerializeField]
 	private SwitchWidget fullScreenDropdown;
@@ -31,7 +31,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	private GameObject localeGroup;
 
 	[SerializeField]
-	private TMP_Dropdown localeDropdown;
+	private DropdownWidget localeDropdown;
 
 	[SerializeField]
 	private Slider masterVolumeSlider;
@@ -144,6 +144,12 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	private SwitchWidget shakeSwitch;
 
 	[SerializeField]
+	private GameObject cursorParent;
+
+	[SerializeField]
+	private SwitchWidget cursorSwitch;
+
+	[SerializeField]
 	private GameObject hintLevelParent;
 
 	[SerializeField]
@@ -205,16 +211,18 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	private void ResetWindowSettings()
 	{
 		_resolutions = ResolutionHelper.GetAvailableResolutions();
-		resolutionDropdown.ClearOptions();
-		resolutionDropdown.AddOptions(_resolutions.Select((Vector2Int res) => $"{res.x} x {res.y}").ToList());
+		resolutionDropdown.dropdown.ClearOptions();
+		resolutionDropdown.dropdown.AddOptions(_resolutions.Select((Vector2Int res) => $"{res.x} x {res.y}").ToList());
 		int num = _resolutions.IndexOf(new Vector2Int(Screen.width, Screen.height));
 		if (num < 0)
 		{
 			Debug.LogError($"Current resolution ({Screen.width}x{Screen.height}) not in resolutions");
 			num = 0;
 		}
-		resolutionDropdown.SetValueWithoutNotify(num);
+		resolutionDropdown.dropdown.SetValueWithoutNotify(num);
 		fullScreenDropdown.SetValueWithoutNotifier(Screen.fullScreen);
+		cursorSwitch.SetValueWithoutNotifier(GameMaster.UseLbolCursor);
+		cursorSwitch.AddListener(UI_Cursor);
 	}
 
 	private void ResetAudioSettings()
@@ -319,9 +327,9 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		ResetAudioSettings();
 		ResetPreferenceSettings();
 		ResetKeyBindings();
-		localeDropdown.ClearOptions();
-		localeDropdown.AddOptions(LocaleSettingItem.All.Select((LocaleSettingItem l) => l.Name).ToList());
-		localeDropdown.SetValueWithoutNotify(LocaleSettingItem.All.FindIndexOf((LocaleSettingItem l) => l.Locale == Localization.CurrentLocale));
+		localeDropdown.dropdown.ClearOptions();
+		localeDropdown.dropdown.AddOptions(LocaleSettingItem.All.Select((LocaleSettingItem l) => l.Name).ToList());
+		localeDropdown.dropdown.SetValueWithoutNotify(LocaleSettingItem.All.FindIndexOf((LocaleSettingItem l) => l.Locale == Localization.CurrentLocale));
 		switch (payload)
 		{
 		case SettingsPanelType.MainMenu:
@@ -561,6 +569,11 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	public void UI_Shake(bool isOn)
 	{
 		GameMaster.Shake = isOn;
+	}
+
+	public void UI_Cursor(bool isOn)
+	{
+		GameMaster.SetCursor(isOn);
 	}
 
 	public void UI_ChangeHintLevel(int index)

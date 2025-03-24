@@ -15,8 +15,12 @@ public sealed class MinengZhuruSe : StatusEffect
 
 	public override bool Stack(StatusEffect other)
 	{
-		Battle.FriendPassiveTimes += other.Level;
-		return base.Stack(other);
+		bool flag = base.Stack(other);
+		if (flag)
+		{
+			Battle.FriendPassiveTimes += other.Level;
+		}
+		return flag;
 	}
 
 	protected override void OnRemoved(Unit unit)

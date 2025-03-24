@@ -21,16 +21,23 @@ public sealed class HuanxiangTouying : Card
 		for (int i = 1; i <= Value1; i++)
 		{
 			int amount = i;
-			list.Add(Battle.RollCard(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), (CardConfig config) => config.Cost.Amount == amount));
+			Card card = Battle.RollCard(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.Valid, CardTypeWeightTable.CanBeLoot), (CardConfig config) => config.Cost.Amount == amount);
+			if (card != null)
+			{
+				list.Add(card);
+			}
 		}
-		MiniSelectCardInteraction interaction = new MiniSelectCardInteraction(list)
+		if (list.Count > 0)
 		{
-			Source = this
-		};
-		yield return new InteractionAction(interaction);
-		Card selectedCard = interaction.SelectedCard;
-		selectedCard.IsEthereal = true;
-		selectedCard.IsExile = true;
-		yield return new AddCardsToHandAction(selectedCard);
+			MiniSelectCardInteraction interaction = new MiniSelectCardInteraction(list)
+			{
+				Source = this
+			};
+			yield return new InteractionAction(interaction);
+			Card selectedCard = interaction.SelectedCard;
+			selectedCard.IsEthereal = true;
+			selectedCard.IsExile = true;
+			yield return new AddCardsToHandAction(selectedCard);
+		}
 	}
 }

@@ -2,6 +2,8 @@ using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
+using LBoL.Core.Battle.BattleActions;
+using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 
@@ -9,35 +11,72 @@ namespace LBoL.EntityLib.StatusEffects.Koishi;
 
 public sealed class MoodPassion : Mood
 {
-	[UsedImplicitly]
-	public int Percentage
+	private bool HasLunatic
 	{
 		get
 		{
-			if (Owner == null || !Owner.HasStatusEffect<LunaticPassionSe>())
+			if (Owner != null)
 			{
-				return 50;
+				return Owner.HasStatusEffect<LunaticPassionSe>();
 			}
-			return 100;
+			return false;
 		}
 	}
+
+	[UsedImplicitly]
+	public int AttackPercentage
+	{
+		get
+		{
+			if (!HasLunatic)
+			{
+				return 100;
+			}
+			return 150;
+		}
+	}
+
+	[UsedImplicitly]
+	public int Percentage => 100;
+
+	private float AttackRatio => ((float)AttackPercentage + 100f) / 100f;
 
 	private float Ratio => ((float)Percentage + 100f) / 100f;
 
 	public override string UnitEffectName => "BenwoLoop";
+
+	protected override string GetBaseDescription()
+	{
+		if (!HasLunatic)
+		{
+			return base.GetBaseDescription();
+		}
+		return ExtraDescription;
+	}
 
 	protected override void OnAdded(Unit unit)
 	{
 		base.OnAdded(unit);
 		HandleOwnerEvent(Owner.DamageDealing, OnDamageDealing);
 		HandleOwnerEvent(Owner.DamageReceiving, OnDamageReceiving);
+		if (Owner.HasStatusEffect<PassionDrawSe>())
+		{
+			int level = Owner.GetStatusEffect<PassionDrawSe>().Level;
+			React(new DrawManyCardAction(level));
+		}
 	}
 
 	private void OnDamageDealing(DamageDealingEventArgs args)
 	{
 		if (args.DamageInfo.DamageType == DamageType.Attack)
 		{
-			args.DamageInfo = args.DamageInfo.MultiplyBy(Ratio);
+			args.DamageInfo = args.DamageInfo.MultiplyBy(AttackRatio);
+			if (HasLunatic && args.ActionSource is Card card && card.Config.Type == CardType.Attack)
+			{
+				DamageInfo damageInfo = args.DamageInfo;
+				damageInfo.IsAccuracy = true;
+				args.DamageInfo = damageInfo;
+			}
 			args.AddModifier(this);
 			if (args.Cause != ActionCause.OnlyCalculate)
 			{

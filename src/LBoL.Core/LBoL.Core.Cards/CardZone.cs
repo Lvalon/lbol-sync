@@ -5,7 +5,8 @@ public enum CardZone
 	None,
 	Draw,
 	Hand,
-	PlayArea,
 	Discard,
-	Exile
+	Exile,
+	PlayArea,
+	FollowArea
 }

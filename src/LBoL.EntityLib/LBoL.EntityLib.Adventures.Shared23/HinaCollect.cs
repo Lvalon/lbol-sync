@@ -16,7 +16,7 @@ public sealed class HinaCollect : Adventure
 	{
 		public float WeightFor(Type type, GameRunController gameRun)
 		{
-			return gameRun.BaseDeckWithOutUnremovable.Any((Card c) => c.CardType == CardType.Misfortune) ? 1 : 0;
+			return gameRun.BaseDeckWithoutUnremovable.Any((Card c) => c.CardType == CardType.Misfortune) ? 1 : 0;
 		}
 	}
 
@@ -30,6 +30,6 @@ public sealed class HinaCollect : Adventure
 	[UsedImplicitly]
 	public void Yes()
 	{
-		GameRun.RemoveDeckCards(GameRun.BaseDeckWithOutUnremovable.Where((Card c) => c.CardType == CardType.Misfortune));
+		GameRun.RemoveDeckCards(GameRun.BaseDeckWithoutUnremovable.Where((Card c) => c.CardType == CardType.Misfortune));
 	}
 }

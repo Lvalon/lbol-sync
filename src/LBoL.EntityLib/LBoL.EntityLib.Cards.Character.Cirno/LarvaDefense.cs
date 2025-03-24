@@ -33,7 +33,7 @@ public sealed class LarvaDefense : Card
 		{
 			yield return item;
 		}
-		if (!PlayInTriggered)
+		if (!TriggeredAnyhow)
 		{
 			yield break;
 		}

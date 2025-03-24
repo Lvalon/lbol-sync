@@ -191,21 +191,23 @@ public class UnitStatusWidget : MonoBehaviour
 		TweenHpBar();
 	}
 
-	public void FadeIn()
+	public void SetVisible(bool visible, bool instant = false)
 	{
 		_canvasGroup.DOKill();
-		_canvasGroup.DOFade(1f, 0.2f);
-	}
-
-	public void FadeOut()
-	{
-		_canvasGroup.DOKill();
-		_canvasGroup.DOFade(0f, 0.2f);
+		if (instant)
+		{
+			_canvasGroup.alpha = (visible ? 1 : 0);
+		}
+		else
+		{
+			_canvasGroup.DOFade(visible ? 1 : 0, 0.2f);
+		}
 	}
 
 	private void SetHpBar()
 	{
-		hpBar.SetHp(_unit.Hp, _unit.MaxHp, _unit.Shield, _unit.Block);
+		hpBar.SetHp(_unit.Hp, _unit.MaxHp);
+		hpBar.SetShield(_unit.Shield, _unit.Block);
 		hpBar.TweenHp(_unit.Hp, _unit.MaxHp, _unit.Shield, _unit.Block, instant: true);
 	}
 

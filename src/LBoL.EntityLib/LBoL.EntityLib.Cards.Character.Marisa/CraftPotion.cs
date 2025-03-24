@@ -11,13 +11,11 @@ namespace LBoL.EntityLib.Cards.Character.Marisa;
 [UsedImplicitly]
 public sealed class CraftPotion : Card
 {
-	private string ExtraDescription1 => LocalizeProperty("ExtraDescription1", decorated: true);
-
 	protected override string GetBaseDescription()
 	{
 		if (!DebutActive)
 		{
-			return ExtraDescription1;
+			return GetExtraDescription1;
 		}
 		return base.GetBaseDescription();
 	}
@@ -25,7 +23,7 @@ public sealed class CraftPotion : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return new AddCardsToDrawZoneAction(Library.CreateCards<Potion>(Value1), DrawZoneTarget.Random);
-		if (IsUpgraded && PlayInTriggered)
+		if (IsUpgraded && TriggeredAnyhow)
 		{
 			yield return new DrawManyCardAction(Value2 + 1);
 		}

@@ -11,13 +11,11 @@ namespace LBoL.EntityLib.Cards.Character.Sakuya;
 [UsedImplicitly]
 public sealed class SakuyaTea : Card
 {
-	private string ExtraDescription1 => LocalizeProperty("ExtraDescription1", decorated: true);
-
 	protected override string GetBaseDescription()
 	{
 		if (!DebutActive)
 		{
-			return ExtraDescription1;
+			return GetExtraDescription1;
 		}
 		return base.GetBaseDescription();
 	}
@@ -25,7 +23,7 @@ public sealed class SakuyaTea : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return new DrawManyCardAction(Value1);
-		if (PlayInTriggered)
+		if (TriggeredAnyhow)
 		{
 			if (Value2 > 0)
 			{

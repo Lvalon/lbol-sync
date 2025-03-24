@@ -40,6 +40,7 @@ public sealed class Shiyou : Exhibit
 			if (_remainTimes <= 0)
 			{
 				Counter = 0;
+				Blackout = true;
 			}
 		}
 	}
@@ -47,5 +48,6 @@ public sealed class Shiyou : Exhibit
 	protected override void OnLeaveBattle()
 	{
 		Counter = 0;
+		Blackout = false;
 	}
 }

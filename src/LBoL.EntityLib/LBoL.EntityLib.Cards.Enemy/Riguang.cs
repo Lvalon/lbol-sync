@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Cards;
+using LBoL.EntityLib.Exhibits.Shining;
 
 namespace LBoL.EntityLib.Cards.Enemy;
 
@@ -16,8 +17,16 @@ public sealed class Riguang : Card
 	{
 		if (!Battle.BattleShouldEnd && Zone == CardZone.Hand)
 		{
-			NotifyActivating();
-			yield return DamageSelfAction(Value1, "ESunnyCard");
+			if (Battle.Player.HasExhibit<KoishiB>())
+			{
+				NotifyActivating();
+				Battle.Player.GetExhibit<KoishiB>().NotifyActivating();
+			}
+			else
+			{
+				NotifyActivating();
+				yield return DamageSelfAction(Value1, "ESunnyCard");
+			}
 		}
 	}
 }

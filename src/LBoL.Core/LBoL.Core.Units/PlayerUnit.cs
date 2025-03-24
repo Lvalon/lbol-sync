@@ -52,6 +52,10 @@ public abstract class PlayerUnit : Unit
 
 	public string Title => LocalizeProperty("Title");
 
+	public bool HasHomeName => Config.HasHomeName;
+
+	public string HomeName => LocalizeProperty("HomeName");
+
 	internal override GameEventPriority DefaultEventPriority => (GameEventPriority)Config.Order;
 
 	public bool HasUs => Us != null;
@@ -95,6 +99,11 @@ public abstract class PlayerUnit : Unit
 	public override UnitName GetName()
 	{
 		return UnitNameTable.GetName(Id, Config.NarrativeColor);
+	}
+
+	public string GetHomeName()
+	{
+		return "<color=" + Config.NarrativeColor + ">" + HomeName + "</color>";
 	}
 
 	public override void Initialize()

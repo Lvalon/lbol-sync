@@ -9,6 +9,8 @@ public sealed class RarityWeightTable
 
 	public static readonly RarityWeightTable BattleCard = new RarityWeightTable(1f, 1f, 0.5f, 0f);
 
+	public static readonly RarityWeightTable NonCommon = new RarityWeightTable(0f, 1f, 0.5f, 0f);
+
 	public static readonly RarityWeightTable NoneRare = new RarityWeightTable(1f, 1f, 0f, 0f);
 
 	public static readonly RarityWeightTable EnemyCard = new RarityWeightTable(1f, 0.5f, 0.05f, 0f);

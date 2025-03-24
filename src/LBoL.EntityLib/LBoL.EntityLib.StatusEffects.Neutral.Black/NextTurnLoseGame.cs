@@ -12,6 +12,7 @@ public sealed class NextTurnLoseGame : StatusEffect
 	protected override void OnAdded(Unit unit)
 	{
 		ReactOwnerEvent(Battle.Player.TurnStarting, OnPlayerTurnStarting);
+		Highlight = true;
 	}
 
 	private IEnumerable<BattleAction> OnPlayerTurnStarting(UnitEventArgs args)

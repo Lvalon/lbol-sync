@@ -11,8 +11,6 @@ namespace LBoL.EntityLib.Cards.Character.Sakuya;
 [UsedImplicitly]
 public sealed class SakuyaUsage : Card
 {
-	private string ExtraDescription1 => LocalizeProperty("ExtraDescription1", decorated: true);
-
 	public override bool Triggered => PlayCount + 1 >= Value2;
 
 	protected override string GetBaseDescription()
@@ -21,15 +19,15 @@ public sealed class SakuyaUsage : Card
 		{
 			return base.GetBaseDescription();
 		}
-		return ExtraDescription1;
+		return GetExtraDescription1;
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return new DrawManyCardAction(Value1);
-		if (PlayInTriggered)
+		if (TriggeredAnyhow)
 		{
-			yield return new RemoveCardAction(this);
+			RemoveFromBattleAfterPlay = true;
 			yield return new AddCardsToDrawZoneAction(Library.CreateCards<SakuyaUsage2>(1), DrawZoneTarget.Top);
 		}
 	}

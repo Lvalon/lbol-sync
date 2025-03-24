@@ -15,7 +15,7 @@ public sealed class SuikaDraw : Card
 	{
 		if (Value1 > Battle.HandZone.Count)
 		{
-			yield return new DrawManyCardAction(Value1 - Battle.HandZone.Count);
+			yield return new DrawCardsToSpecificAction(Value1);
 		}
 	}
 }

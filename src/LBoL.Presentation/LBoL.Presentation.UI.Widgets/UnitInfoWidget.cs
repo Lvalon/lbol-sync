@@ -79,6 +79,8 @@ public sealed class UnitInfoWidget : MonoBehaviour
 
 	private Vector3 _moveDefault;
 
+	private Sequence _popupTween;
+
 	private static readonly Color Green = new Color32(124, 241, 88, byte.MaxValue);
 
 	private static readonly Color Red = new Color32(231, 58, 75, byte.MaxValue);
@@ -152,16 +154,17 @@ public sealed class UnitInfoWidget : MonoBehaviour
 		}
 	}
 
-	public void FadeIn()
+	public void SetVisible(bool visible, bool instant = false)
 	{
 		canvasGroup.DOKill();
-		canvasGroup.DOFade(1f, 0.2f).SetLink(gameObject);
-	}
-
-	public void FadeOut()
-	{
-		canvasGroup.DOKill();
-		canvasGroup.DOFade(0f, 0.2f).SetLink(gameObject);
+		if (instant)
+		{
+			canvasGroup.alpha = (visible ? 1 : 0);
+		}
+		else
+		{
+			canvasGroup.DOFade(visible ? 1 : 0, 0.2f);
+		}
 	}
 
 	private void Awake()
@@ -250,9 +253,16 @@ public sealed class UnitInfoWidget : MonoBehaviour
 			_intentionWidgets.Add(intentionWidget);
 			list.Add(item.MoveName);
 		}
-		string text = list.FirstOrDefault((string s) => !s.IsNullOrEmpty());
-		moveNameText.text = text;
-		moveNameText.gameObject.SetActive(!text.IsNullOrEmpty());
+		if (_unit.Battle.HideEnemyIntention)
+		{
+			moveNameText.gameObject.SetActive(value: false);
+		}
+		else
+		{
+			string text = list.FirstOrDefault((string s) => !s.IsNullOrEmpty());
+			moveNameText.text = text;
+			moveNameText.gameObject.SetActive(!text.IsNullOrEmpty());
+		}
 		UpdatePosition();
 	}
 
@@ -290,19 +300,18 @@ public sealed class UnitInfoWidget : MonoBehaviour
 	public void ShowMovePopup(string moveName, bool closeMoveName)
 	{
 		Transform target = movePopupText.transform;
-		this.DOKill(complete: true);
-		DOTween.Sequence().AppendCallback(() =>
+		if (_popupTween.IsActive())
 		{
-			movePopupText.gameObject.SetActive(value: true);
-			moveNameText.gameObject.SetActive(value: false);
-			movePopupText.text = moveName;
-			movePopupText.transform.localPosition = _moveDefault;
-			movePopupText.transform.localScale = Vector3.one;
-			movePopupText.color = movePopupText.color.WithA(1f);
-		}).Join(target.DOLocalMoveY(40f, 1f).SetRelative(isRelative: true).SetEase(Ease.OutSine))
-			.Insert(0.7f, target.DOScale(1.2f, 0.3f).SetEase(Ease.InSine))
+			_popupTween.Kill(complete: true);
+		}
+		movePopupText.gameObject.SetActive(value: true);
+		moveNameText.gameObject.SetActive(value: false);
+		movePopupText.text = moveName;
+		movePopupText.transform.localPosition = _moveDefault;
+		movePopupText.transform.localScale = Vector3.one;
+		movePopupText.color = movePopupText.color.WithA(1f);
+		_popupTween = DOTween.Sequence().Join(target.DOLocalMoveY(40f, 1f).SetRelative(isRelative: true).SetEase(Ease.OutSine)).Insert(0.7f, target.DOScale(1.2f, 0.3f).SetEase(Ease.InSine))
 			.Insert(0.8f, movePopupText.DOFade(0f, 0.2f))
-			.SetLink(gameObject)
 			.SetUpdate(isIndependentUpdate: true)
 			.OnComplete(() =>
 			{

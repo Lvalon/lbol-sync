@@ -81,9 +81,16 @@ public abstract class Station
 		case StationRewardType.Exhibit:
 			GameRun.RevealExhibit(reward.Exhibit);
 			break;
+		case StationRewardType.Tool:
+			foreach (Card card2 in reward.Cards)
+			{
+				GameRun.RevealCard(card2);
+			}
+			break;
 		default:
 			throw new ArgumentOutOfRangeException();
 		case StationRewardType.Money:
+		case StationRewardType.RemoveCard:
 			break;
 		}
 		Rewards.Add(reward);
@@ -109,7 +116,7 @@ public abstract class Station
 		{
 			Debug.LogError("GenerateEnemyRewards invoked while already has rewards");
 		}
-		int money = ((Act == 3) ? GameRun.GameRunEventRng.NextInt(GlobalConfig.EliteStationMoney[0], GlobalConfig.EliteStationMoney[1]) : GameRun.GameRunEventRng.NextInt(GlobalConfig.EnemyStationMoney[0], GlobalConfig.EnemyStationMoney[1]));
+		int money = ((Act == 3) ? GameRun.GameRunEventRng.NextInt(GlobalConfig.EnemyStationMoneyHigh[0], GlobalConfig.EnemyStationMoneyHigh[1]) : GameRun.GameRunEventRng.NextInt(GlobalConfig.EnemyStationMoney[0], GlobalConfig.EnemyStationMoney[1]));
 		int money2 = GameRun.ModifyMoneyReward(money);
 		if (GameRun.ExtraExhibitReward != null)
 		{

@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using LBoL.Base;
+using LBoL.Base.Extensions;
 using LBoL.ConfigData;
 using UnityEngine;
 
@@ -43,7 +44,11 @@ public class EnemyGroupEntry : IEnumerable<EnemyGroupEntry.EntrySource>, IEnumer
 
 	public string PostBattleDialogName => Config.PostBattleDialogName;
 
+	public bool Hidden => Config.Hidden;
+
 	public float DebutTime => Config.DebutTime;
+
+	public string Environment => Config.Environment;
 
 	public EnemyGroupEntry(EnemyGroupConfig config)
 	{
@@ -60,9 +65,17 @@ public class EnemyGroupEntry : IEnumerable<EnemyGroupEntry.EntrySource>, IEnumer
 		_entries.Add(new EntrySource(type, rootIndex));
 	}
 
-	internal EnemyGroup Generate(GameRunController gameRun)
+	public EnemyGroup Generate(GameRunController gameRun)
 	{
-		EnemyGroup enemyGroup = new EnemyGroup(Id, _entries, EnemyType, FormationName, PlayerRootV2, PreBattleDialogName, PostBattleDialogName, DebutTime);
+		if (!Config.IsSub && Config.Subs.Any())
+		{
+			EnemyGroupConfig enemyGroupConfig = EnemyGroupConfig.FromId(Config.Subs.Sample(gameRun.StationRng));
+			if (enemyGroupConfig != null)
+			{
+				return Library.CreateEnemyGroupEntryFromConfig(enemyGroupConfig).Generate(gameRun);
+			}
+		}
+		EnemyGroup enemyGroup = new EnemyGroup(Id, _entries, EnemyType, FormationName, PlayerRootV2, PreBattleDialogName, PostBattleDialogName, Hidden, DebutTime, Environment);
 		foreach (EnemyUnit item in enemyGroup)
 		{
 			item.EnterGameRun(gameRun);

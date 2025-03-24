@@ -19,6 +19,21 @@ namespace LBoL.Presentation.UI.Panels;
 
 public class MuseumPanel : UiPanel, IInputActionHandler
 {
+	private enum OrderStatus
+	{
+		Index,
+		Rarity,
+		Mana,
+		Illustrator
+	}
+
+	private enum RevealStatus
+	{
+		All,
+		Revealed,
+		Unrevealed
+	}
+
 	private class CardsRows : RecyclableScrollRectWidget.IRecyclableScrollRectDataSource
 	{
 		private readonly int _rowSize;
@@ -47,13 +62,6 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			int num2 = Math.Min(num, index * _rowSize);
 			cardsRow.SetCards(index, (num2 == num) ? Enumerable.Empty<Card>() : _cards.Skip(num2).Take(num));
 		}
-	}
-
-	private enum OrderStatus
-	{
-		Index,
-		Rarity,
-		ManaAmountOrder
 	}
 
 	private enum AchievementStatus
@@ -89,13 +97,13 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	private ScrollRect cardsFilterScrollRect;
 
 	[SerializeField]
-	private CommonToggleWidget cardIndexToggle;
+	private DropdownWidget orderDropdown;
 
 	[SerializeField]
-	private CommonToggleWidget cardRarityToggle;
+	private DropdownWidget revealDropdown;
 
 	[SerializeField]
-	private CommonToggleWidget cardManaToggle;
+	private SwitchWidget orderSwitch;
 
 	[SerializeField]
 	private CommonToggleWidget cardUpgradedToggle;
@@ -110,7 +118,10 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	private Toggle characterToggleTemplate;
 
 	[SerializeField]
-	private TextMeshProUGUI cardCountText;
+	private GameObject revealCountRoot;
+
+	[SerializeField]
+	private TextMeshProUGUI revealCountTmp;
 
 	[SerializeField]
 	private AssociationList<ManaColor, Toggle> manaFilterList;
@@ -233,7 +244,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 
 	private List<Card> _lastCardData = new List<Card>();
 
-	private int _lastCardLockCount;
+	private int _lastUnrevealedCardCount;
 
 	private const string NeutralCharacter = "Neutral";
 
@@ -241,9 +252,13 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 
 	private CanvasGroup _canvasGroup;
 
+	private static bool _increaseOrder = true;
+
 	private static OrderStatus _orderStatus;
 
-	private List<RectTransform> LifetimeGird = new List<RectTransform>();
+	private static RevealStatus _revealStatus;
+
+	private List<RectTransform> _lifetimeGird = new List<RectTransform>();
 
 	private string _currentProfileName;
 
@@ -294,6 +309,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			_exhibitWidgetDic.Add(i, list2);
 		}
 		SimpleTooltipSource.CreateWithGeneralKey(cardStyleToggle.gameObject, "Museum.CardStyleFilter", "Museum.CardStyleTooltip");
+		SimpleTooltipSource.CreateWithGeneralKey(revealCountRoot, "Museum.Revealed", "Museum.RevealDescription");
 		_canvasGroup = GetComponent<CanvasGroup>();
 		clearTextFilter.button.onClick.AddListener(() =>
 		{
@@ -325,12 +341,23 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		}
 		list = SortCards(list);
 		cardsScrollRect.ReloadData(new CardsRows(5, list));
-		cardCountText.text = "Museum.UnlockAndReveal".Localize() + $" {list.Count - num}/{list.Count}";
+		revealCountTmp.text = "Museum.Revealed".Localize() + $" {list.Count - num}/{list.Count}";
 		_lastCardData = list;
-		_lastCardLockCount = num;
+		_lastUnrevealedCardCount = num;
 		cardsTab.toggle.onValueChanged.AddListener(CardTabToggle);
 		exhibitsTab.toggle.onValueChanged.AddListener(ExhibitTabToggle);
 		achievementTab.toggle.onValueChanged.AddListener(AchievementTabToggle);
+		SetDropdowns();
+		orderDropdown.dropdown.onValueChanged.AddListener((int i) =>
+		{
+			CardOrder((OrderStatus)i);
+		});
+		revealDropdown.dropdown.onValueChanged.AddListener((int i) =>
+		{
+			CardOrder((RevealStatus)i);
+		});
+		orderSwitch.SetValueWithoutNotifier(_increaseOrder);
+		orderSwitch.AddListener(CardOrder);
 		cardUpgradedToggle.toggle.onValueChanged.AddListener((bool on) =>
 		{
 			RefreshCards();
@@ -338,18 +365,6 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		cardStyleToggle.toggle.onValueChanged.AddListener((bool on) =>
 		{
 			RefreshCards();
-		});
-		cardIndexToggle.toggle.onValueChanged.AddListener((bool on) =>
-		{
-			CardOrder(on, OrderStatus.Index);
-		});
-		cardRarityToggle.toggle.onValueChanged.AddListener((bool on) =>
-		{
-			CardOrder(on, OrderStatus.Rarity);
-		});
-		cardManaToggle.toggle.onValueChanged.AddListener((bool on) =>
-		{
-			CardOrder(on, OrderStatus.ManaAmountOrder);
 		});
 		allAchievementToggle.toggle.onValueChanged.AddListener((bool on) =>
 		{
@@ -370,39 +385,39 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 
 	private void InitializeLifetimeGrid()
 	{
-		if (LifetimeGird != null)
+		if (_lifetimeGird != null)
 		{
-			foreach (RectTransform item in LifetimeGird)
+			foreach (RectTransform item in _lifetimeGird)
 			{
 				UnityEngine.Object.Destroy(item.gameObject);
 			}
 		}
-		LifetimeGird = new List<RectTransform>();
+		_lifetimeGird = new List<RectTransform>();
 		bool flag = Singleton<GameMaster>.Instance.CurrentProfile.BluePoint != 0;
 		_lifetimeTotalBp = UnityEngine.Object.Instantiate(lifetimeTemplate, lifetimeGrid);
 		_lifetimeTotalBp.GetComponent<LifetimeWidget>().Initialize("TotalBp", noDataHint: false, flag);
 		_lifetimeTotalBp.gameObject.SetActive(value: true);
-		LifetimeGird.Add(_lifetimeTotalBp);
+		_lifetimeGird.Add(_lifetimeTotalBp);
 		_lifetimeTime = UnityEngine.Object.Instantiate(lifetimeTemplate, lifetimeGrid);
 		_lifetimeTime.GetComponent<LifetimeWidget>().Initialize("Time");
 		_lifetimeTime.gameObject.SetActive(value: true);
-		LifetimeGird.Add(_lifetimeTime);
+		_lifetimeGird.Add(_lifetimeTime);
 		_lifetimeGame = UnityEngine.Object.Instantiate(lifetimeTemplate, lifetimeGrid);
 		_lifetimeGame.GetComponent<LifetimeWidget>().Initialize("Game");
 		_lifetimeGame.gameObject.SetActive(value: true);
-		LifetimeGird.Add(_lifetimeGame);
+		_lifetimeGird.Add(_lifetimeGame);
 		_lifetimeWin = UnityEngine.Object.Instantiate(lifetimeTemplate, lifetimeGrid);
 		_lifetimeWin.GetComponent<LifetimeWidget>().Initialize("Win");
 		_lifetimeWin.gameObject.SetActive(value: true);
-		LifetimeGird.Add(_lifetimeWin);
+		_lifetimeGird.Add(_lifetimeWin);
 		_lifetimePerfect = UnityEngine.Object.Instantiate(lifetimeTemplate, lifetimeGrid);
 		_lifetimePerfect.GetComponent<LifetimeWidget>().Initialize("Perfect");
 		_lifetimePerfect.gameObject.SetActive(value: true);
-		LifetimeGird.Add(_lifetimePerfect);
+		_lifetimeGird.Add(_lifetimePerfect);
 		_lifetimePuzzle = UnityEngine.Object.Instantiate(lifetimeTemplate, lifetimeGrid);
 		_lifetimePuzzle.GetComponent<LifetimeWidget>().Initialize("Puzzle", flag);
 		_lifetimePuzzle.gameObject.SetActive(value: true);
-		LifetimeGird.Add(_lifetimePuzzle);
+		_lifetimeGird.Add(_lifetimePuzzle);
 		lifetimeTemplate.gameObject.SetActive(value: false);
 		RefreshLifetimeData();
 		UpdateLifetimeGrid();
@@ -441,8 +456,30 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			PlayerUnit playerUnit = Library.CreatePlayerUnit(characterFilter.Key);
 			characterFilter.Value.GetComponent<CharacterToggleWidget>().SetCharacter(playerUnit.Name, portraitList[characterFilter.Key], playerUnit.Config.IsSelectable);
 		}
+		SetDropdowns();
 		_initialized = false;
 		Initialization();
+	}
+
+	private void SetDropdowns()
+	{
+		orderDropdown.dropdown.ClearOptions();
+		orderDropdown.dropdown.AddOptions(new List<string>
+		{
+			"Game.IndexOrder".Localize(),
+			"Game.RarityOrder".Localize(),
+			"Game.ManaAmountOrder".Localize(),
+			"Game.IllustratorOrder".Localize()
+		});
+		orderDropdown.dropdown.SetValueWithoutNotify((int)_orderStatus);
+		revealDropdown.dropdown.ClearOptions();
+		revealDropdown.dropdown.AddOptions(new List<string>
+		{
+			"Museum.AllCards".Localize(),
+			"Museum.Revealed".Localize(),
+			"Museum.UnRevealed".Localize()
+		});
+		revealDropdown.dropdown.SetValueWithoutNotify((int)_revealStatus);
 	}
 
 	private void SetExhibitWidgetPositionAnim()
@@ -528,9 +565,14 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		{
 			typeFilter.Value.SetIsOnWithoutNotify(value: true);
 		}
+		_increaseOrder = true;
+		orderSwitch.SetValueWithoutNotifier(value: true);
+		_orderStatus = OrderStatus.Index;
+		_revealStatus = RevealStatus.All;
+		orderDropdown.dropdown.SetValueWithoutNotify(0);
+		revealDropdown.dropdown.SetValueWithoutNotify(0);
 		cardUpgradedToggle.toggle.SetIsOnWithoutNotify(value: false);
 		cardStyleToggle.toggle.SetIsOnWithoutNotify(value: false);
-		cardIndexToggle.toggle.SetIsOnWithoutNotify(value: true);
 		cardsScrollRect.scrollRect.normalizedPosition = Vector2.one;
 		cardsScrollRect.OnValueChangedListener(Vector2.one);
 		cardsFilterScrollRect.normalizedPosition = Vector2.one;
@@ -553,22 +595,46 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		foreach (Type item in enumerable)
 		{
 			Card card = Library.CreateCard(item);
-			if ((GameMaster.ShowAllCardsInMuseum || card.Config.DebugLevel <= 1) && !card.Config.HideMesuem && (card.Config.DebugLevel != 1 || (bool)ResourcesHelper.TryGetCardImage(card.Id)) && (!cardStyleToggle.toggle.isOn || card.Config.SubIllustrator.Count != 0))
+			if ((!GameMaster.ShowAllCardsInMuseum && card.Config.DebugLevel > 1) || card.Config.HideMesuem || (card.Config.DebugLevel == 1 && !ResourcesHelper.TryGetCardImage(card.Id)) || (cardStyleToggle.toggle.isOn && card.Config.SubIllustrator.Count == 0))
+			{
+				continue;
+			}
+			switch (_revealStatus)
+			{
+			case RevealStatus.Revealed:
+				if (!IsCardRevealed(card))
+				{
+					continue;
+				}
+				break;
+			case RevealStatus.Unrevealed:
+				if (IsCardRevealed(card))
+				{
+					continue;
+				}
+				break;
+			default:
+				throw new ArgumentOutOfRangeException();
+			case RevealStatus.All:
+				break;
+			}
+			if (card.CanUpgrade && cardUpgradedToggle.toggle.isOn)
+			{
+				card.Upgrade();
+			}
+			string text = textFilter.text.ToLower();
+			if (text.IsNullOrEmpty() || Filter(card, text))
 			{
 				if (IsCardLocked(card.Id) || !IsCardRevealed(card))
 				{
 					num++;
 				}
-				string text = textFilter.text.ToLower();
-				if (text.IsNullOrEmpty() || Filter(card, text))
-				{
-					list.Add(card.CanUpgrade ? Library.CreateCard(item, cardUpgradedToggle.toggle.isOn) : card);
-				}
+				list.Add(card);
 			}
 		}
 		list = SortCards(list);
 		bool flag = false;
-		if (num != _lastCardLockCount && _lastCardLockCount != -1)
+		if (num != _lastUnrevealedCardCount && _lastUnrevealedCardCount != -1)
 		{
 			flag = true;
 		}
@@ -590,7 +656,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		{
 			cardsScrollRect.ReloadData(new CardsRows(5, list));
 		}
-		cardCountText.text = "Museum.UnlockAndReveal".Localize() + $" {list.Count - num}/{list.Count}";
+		revealCountTmp.text = "Museum.Revealed".Localize() + $" {list.Count - num}/{list.Count}";
 		_lastCardData = list;
 		cardsScrollRect.scrollRect.normalizedPosition = Vector2.one;
 	}
@@ -599,24 +665,42 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	{
 		return _orderStatus switch
 		{
-			OrderStatus.Index => cards.OrderBy((Card card) => card.Config.Index).ToList(), 
-			OrderStatus.Rarity => (from card in cards
+			OrderStatus.Index => _increaseOrder ? cards.OrderBy((Card card) => card.Config.Index).ToList() : cards.OrderByDescending((Card card) => card.Config.Index).ToList(), 
+			OrderStatus.Rarity => _increaseOrder ? (from card in cards
 				orderby card.Config.Rarity, card.Config.Index
+				select card).ToList() : (from card in cards
+				orderby card.Config.Rarity descending, card.Config.Index descending
 				select card).ToList(), 
-			OrderStatus.ManaAmountOrder => (from card in cards
+			OrderStatus.Mana => _increaseOrder ? (from card in cards
 				orderby card.IsForbidden, card.Config.IsXCost, card.Cost.Amount, card.Config.Index
+				select card).ToList() : (from card in cards
+				orderby card.IsForbidden descending, card.Config.IsXCost descending, card.Cost.Amount descending, card.Config.Index descending
+				select card).ToList(), 
+			OrderStatus.Illustrator => _increaseOrder ? (from card in cards
+				orderby GameMaster.GetPreferredCardIllustrator(card) ?? card.Config.Illustrator, card.Config.Index
+				select card).ToList() : (from card in cards
+				orderby GameMaster.GetPreferredCardIllustrator(card) ?? card.Config.Illustrator descending, card.Config.Index descending
 				select card).ToList(), 
 			_ => throw new ArgumentOutOfRangeException(), 
 		};
 	}
 
-	private void CardOrder(bool on, OrderStatus status)
+	private void CardOrder(bool increase)
 	{
-		if (on)
-		{
-			_orderStatus = status;
-			RefreshCards();
-		}
+		_increaseOrder = increase;
+		RefreshCards();
+	}
+
+	private void CardOrder(OrderStatus status)
+	{
+		_orderStatus = status;
+		RefreshCards();
+	}
+
+	private void CardOrder(RevealStatus status)
+	{
+		_revealStatus = status;
+		RefreshCards();
 	}
 
 	private IEnumerable<Type> FilterCardByCharacter()

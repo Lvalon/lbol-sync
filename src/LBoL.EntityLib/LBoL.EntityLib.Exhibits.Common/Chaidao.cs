@@ -11,5 +11,7 @@ public sealed class Chaidao : Exhibit
 	protected override void OnGain(PlayerUnit player)
 	{
 		GameRun.UpgradeRandomCards(Value1, CardType.Attack);
+		IsPermanentBlackout = true;
+		Blackout = true;
 	}
 }

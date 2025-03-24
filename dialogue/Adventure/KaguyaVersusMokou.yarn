@@ -20,10 +20,7 @@ title: Main
 <<optionExhibit 1 {$jingesiYushou}>>
 <<optionExhibit 2 {$dahuoji}>>
 -> [Help Kaguya] Lose {$hpLose} life, gain Exhibit: |{getExhibitName($jingesiYushou)}|. #line:008a9a4
-    <<if getPlayerId() == "Reimu">>
-        <<lPlayerName>>
-        "Don't fight anymore! Rinnosuke once said that Nentendo's 'VR' technology is outstanding!" #line:099c944
-    <<elseif getPlayerId() == "Marisa">>
+    <<if getPlayerId() == "Marisa">>
         <<lPlayerName>>
         "Don't fight anymore! Nentendo's 'Ultimate Mariso: Galaxy' is really fun to play!" #line:0848d98
     <<elseif getPlayerId() == "Sakuya">>
@@ -45,10 +42,7 @@ title: Main
     -> [Continue] #line:09d8d02
         <<gainExhibit {$jingesiYushou}>>
 -> [Help Mokou] Lose {$hpLoseLow} life, gain Exhibit: |{getExhibitName($dahuoji)}|. #line:0d3703c
-    <<if getPlayerId() == "Reimu">>
-        <<lPlayerName>>
-        "Don't fight anymore! I heard that Moneyverse technology can bring a lot of wealth!" #line:04c819d
-    <<elseif getPlayerId() == "Marisa">>
+    <<if getPlayerId() == "Marisa">>
         <<lPlayerName>>
         "Don't fight anymore! I heard that everything in the Moneyverse is non-fungible!" #line:0e1beb9
     <<elseif getPlayerId() == "Sakuya">>

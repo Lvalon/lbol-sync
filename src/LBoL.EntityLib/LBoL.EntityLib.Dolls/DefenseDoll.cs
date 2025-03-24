@@ -29,4 +29,10 @@ public sealed class DefenseDoll : Doll
 		NotifyActiveActivating();
 		yield return new CastBlockShieldAction(Owner, Owner, Block2);
 	}
+
+	protected override IEnumerable<BattleAction> Actions(UnitSelector selector)
+	{
+		NotifyActiveActivating();
+		yield return new CastBlockShieldAction(Owner, Owner, Block2);
+	}
 }

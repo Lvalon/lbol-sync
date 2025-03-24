@@ -147,7 +147,7 @@ public sealed class TopMessagePanel : UiPanel
 				currentHint++;
 				slot = ((slot < maxHints - 1) ? (slot + 1) : 0);
 			}
-			yield return new WaitForSeconds(hintDelay);
+			yield return new WaitForSecondsRealtime(hintDelay);
 		}
 	}
 
@@ -171,7 +171,8 @@ public sealed class TopMessagePanel : UiPanel
 				{
 					_isShowingHints = false;
 				}
-			});
+			})
+			.SetUpdate(isIndependentUpdate: true);
 	}
 
 	public void ClearAllHints()

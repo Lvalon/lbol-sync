@@ -32,5 +32,11 @@ public sealed class ShoubiaoMazuiqiang : Exhibit
 				}
 			}
 		}
+		Blackout = true;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
 	}
 }

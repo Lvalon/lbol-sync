@@ -31,6 +31,11 @@ public sealed class GanzhuYao : Exhibit
 		HandleGameRunEvent(Owner.Dying, OnDying);
 	}
 
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
+	}
+
 	private void OnDying(DieEventArgs args)
 	{
 		if (Counter == 0)
@@ -43,6 +48,7 @@ public sealed class GanzhuYao : Exhibit
 			if (GameRun.Battle != null)
 			{
 				React(new ApplyStatusEffectAction<Firepower>(Owner, Value2));
+				Blackout = true;
 			}
 		}
 	}
@@ -58,6 +64,7 @@ public sealed class GanzhuYao : Exhibit
 		{
 			NotifyActivating();
 			yield return new ApplyStatusEffectAction<Firepower>(Owner, Value2);
+			Blackout = true;
 		}
 	}
 }

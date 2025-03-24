@@ -22,7 +22,7 @@ public sealed class YukariFriendSe : StatusEffect
 	{
 		if (!(unit is PlayerUnit))
 		{
-			Debug.LogError(Name + " should not apply to non-player unit.");
+			Debug.LogError(DebugName + " should not apply to non-player unit.");
 		}
 		ReactOwnerEvent(Owner.TurnStarted, OnOwnerTurnStarted);
 	}

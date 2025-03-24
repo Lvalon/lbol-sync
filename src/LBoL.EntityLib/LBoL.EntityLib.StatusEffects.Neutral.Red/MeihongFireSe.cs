@@ -45,7 +45,7 @@ public sealed class MeihongFireSe : StatusEffect
 			if (cardType == CardType.Misfortune || cardType == CardType.Status)
 			{
 				NotifyActivating();
-				yield return new DamageAction(Owner, Battle.EnemyGroup.Alives, DamageInfo.Reaction(Level), GunName);
+				yield return new DamageAction(Battle.Player, Battle.AllAliveEnemies, DamageInfo.Reaction(Level), GunName);
 			}
 		}
 	}

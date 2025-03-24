@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using LBoL.Core.Units;
 
@@ -21,12 +22,7 @@ public sealed class DollGainMagicAction : EventBattleAction<DollMagicEventArgs>
 			Doll doll = Args.Doll;
 			if (doll.HasMagic)
 			{
-				doll.Magic += Args.Magic;
-			}
-			while (!Battle.BattleShouldEnd && doll.Magic >= doll.ActiveMagic)
-			{
-				doll.Magic -= doll.ActiveMagic;
-				Battle.React(new TriggerDollActiveAction(doll, remove: false), doll, ActionCause.Doll);
+				doll.Magic = Math.Clamp(doll.Magic + Args.Magic, 0, doll.MaxMagic);
 			}
 		});
 	}

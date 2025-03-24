@@ -11,6 +11,8 @@ public sealed class UseCardAction : BattleAction
 {
 	private Interaction _precondition;
 
+	private Card _twiceTokenCard;
+
 	public CardUsingEventArgs Args { get; }
 
 	public override bool IsModified => Args.IsModified;
@@ -21,13 +23,14 @@ public sealed class UseCardAction : BattleAction
 
 	public override bool IsCanceled => Args.IsCanceled;
 
-	internal UseCardAction(Card card, UnitSelector selector, ManaGroup consumingMana)
+	internal UseCardAction(Card card, UnitSelector selector, ManaGroup consumingMana, bool kicker)
 	{
 		Args = new CardUsingEventArgs
 		{
 			Card = card,
 			Selector = selector,
-			ConsumingMana = consumingMana
+			ConsumingMana = consumingMana,
+			Kicker = kicker
 		};
 	}
 
@@ -54,6 +57,12 @@ public sealed class UseCardAction : BattleAction
 	{
 		Battle.PlayedCardInManaFreezeLevel = Battle.ManaFreezeLevel;
 		yield return CreateEventPhase("CardUsing", Args, Battle.CardUsing);
+		if (Args.PlayTwice)
+		{
+			_twiceTokenCard = Args.Card.CloneTwiceToken();
+			_twiceTokenCard.IsPlayTwiceToken = true;
+			_twiceTokenCard.PlayTwiceSourceCard = Args.Card;
+		}
 		yield return CreatePhase("Precondition", () =>
 		{
 			_precondition = Args.Card.Precondition();
@@ -97,7 +106,7 @@ public sealed class UseCardAction : BattleAction
 				{
 					card.Summoning = !card.Summoned;
 				}
-				Battle.React(new Reactor(card.GetActions(Args.Selector, Args.ConsumingMana, _precondition, damageActions, card.Summoning)), card, ActionCause.Card);
+				Battle.React(new Reactor(card.GetActions(Args.Selector, Args.ConsumingMana, _precondition, Args.Kicker, card.Summoning, damageActions)), card, ActionCause.Card);
 			}
 		});
 		if (damageActions.Count > 0)
@@ -112,7 +121,7 @@ public sealed class UseCardAction : BattleAction
 			IEnumerable<BattleAction> enumerable = Args.Card.AfterUseAction();
 			if (enumerable != null)
 			{
-				Battle.React(new Reactor(enumerable), null, ActionCause.CardUse);
+				Battle.React(new Reactor(enumerable), Args.Card, ActionCause.CardUse);
 			}
 			if (Battle.PlayedCardInManaFreezeLevel > 0)
 			{
@@ -154,11 +163,11 @@ public sealed class UseCardAction : BattleAction
 				Battle.DrawAfterDiscard = 0;
 				Battle.React(new DrawManyCardAction(drawAfterDiscard), null, ActionCause.CardUse);
 			}
-			if (Battle.GameRun.YichuiPiaoFlag > 0 && Battle.HandZone.Count == 0)
+			if (Battle.Player.IsInTurn && Battle.GameRun.YichuiPiaoFlag > 0 && Battle.HandZone.Count == 0)
 			{
 				YichuiPiao exhibit = Battle.Player.GetExhibit<YichuiPiao>();
 				exhibit.NotifyActivating();
-				Battle.React(new DrawCardAction(), exhibit, ActionCause.Exhibit);
+				Battle.React(new DrawCardsToSpecificAction(), exhibit, ActionCause.Exhibit);
 			}
 			if (Battle.GameRun.IsAutoSeed && Battle.GameRun.JadeBoxes.Empty() && Battle.HandZoneAndPlayArea.Count((Card card) => card.Summoned) >= 9)
 			{
@@ -169,6 +178,13 @@ public sealed class UseCardAction : BattleAction
 		{
 			Battle.RecordCardUsage(Args.Card);
 		});
+		if (Args.PlayTwice && _twiceTokenCard != null && !Battle.BattleShouldEnd)
+		{
+			yield return CreatePhase("PlayTwice", () =>
+			{
+				React(new PlayTwiceAction(_twiceTokenCard, Args));
+			});
+		}
 		yield return CreateEventPhase("CardUsed", Args, Battle.CardUsed);
 	}
 

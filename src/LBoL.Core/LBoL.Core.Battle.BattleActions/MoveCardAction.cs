@@ -9,6 +9,8 @@ public class MoveCardAction : EventBattleAction<CardMovingEventArgs>
 {
 	public CardTransitionType TransitionType { get; private set; }
 
+	public DreamCardsAction DreamCardsAction { get; internal set; }
+
 	public MoveCardAction(Card card, CardZone dstZone)
 	{
 		BattleController.MoveCardCheck(card, dstZone);

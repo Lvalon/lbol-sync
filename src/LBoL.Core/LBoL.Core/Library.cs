@@ -439,7 +439,7 @@ public static class Library
 		return 1f;
 	}
 
-	private static EnemyGroupEntry CreateEnemyGroupEntryFromConfig(EnemyGroupConfig config)
+	public static EnemyGroupEntry CreateEnemyGroupEntryFromConfig(EnemyGroupConfig config)
 	{
 		EnemyGroupEntry enemyGroupEntry = new EnemyGroupEntry(config);
 		foreach (var (rootIndex, text) in config.Enemies.WithIndices())
@@ -613,6 +613,11 @@ public static class Library
 		int counter = 0;
 		HashSet<string> traveledTypes = new HashSet<string>();
 		Keyword traveledKeywords = Keyword.None;
+		List<string> initEffectList = null;
+		if (initEffects != null)
+		{
+			initEffectList = initEffects.ToList();
+		}
 		Queue<IDisplayWord> queue = new Queue<IDisplayWord>();
 		foreach (Keyword item in Keywords.EnumerateComponents(keyword))
 		{
@@ -622,9 +627,9 @@ public static class Library
 				queue.Enqueue(displayWord);
 			}
 		}
-		if (initEffects != null)
+		if (initEffectList != null && initEffectList.Any())
 		{
-			foreach (string item2 in initEffects.Distinct())
+			foreach (string item2 in initEffectList.Distinct())
 			{
 				StatusEffect statusEffect = TypeFactory<StatusEffect>.CreateInstance(item2);
 				if (verbose || !statusEffect.Config.IsVerbose)
@@ -653,12 +658,12 @@ public static class Library
 						traveledKeywords |= keywordDisplayWord.Keyword;
 						yield return front;
 					}
-					goto IL_01f5;
+					goto IL_0225;
 				}
 			}
 			yield return front;
-			goto IL_01f5;
-			IL_01f5:
+			goto IL_0225;
+			IL_0225:
 			if (!(front is StatusEffect statusEffect2))
 			{
 				continue;
@@ -678,7 +683,7 @@ public static class Library
 			}
 			foreach (string relativeEffect in statusEffect2.Config.RelativeEffects)
 			{
-				if (!traveledTypes.Contains(relativeEffect))
+				if (!traveledTypes.Contains(relativeEffect) && (initEffectList == null || !initEffectList.Contains(relativeEffect)))
 				{
 					StatusEffect statusEffect3 = TypeFactory<StatusEffect>.CreateInstance(relativeEffect);
 					if (verbose || !statusEffect3.Config.IsVerbose)

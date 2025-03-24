@@ -1,9 +1,11 @@
+using System;
 using JetBrains.Annotations;
-using LBoL.Core;
+using LBoL.EntityLib.StatusEffects.Enemy.Seija;
 
 namespace LBoL.EntityLib.Exhibits.Seija;
 
 [UsedImplicitly]
-public sealed class SihunYu : Exhibit
+public sealed class SihunYu : SeijaExhibit
 {
+	protected override Type SeType => typeof(SihunYuSe);
 }

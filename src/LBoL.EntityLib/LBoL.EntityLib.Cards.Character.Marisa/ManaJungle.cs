@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using JetBrains.Annotations;
+using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
@@ -34,11 +35,16 @@ public sealed class ManaJungle : Card
 		}
 	}
 
-	private IEnumerable<BattleAction> EnterHandReactor()
+	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
+	{
+		return EnterHandReactor(ensureInHand: false);
+	}
+
+	private IEnumerable<BattleAction> EnterHandReactor(bool ensureInHand = true)
 	{
 		if (!Battle.BattleShouldEnd)
 		{
-			if (Zone != CardZone.Hand)
+			if (ensureInHand && Zone != CardZone.Hand)
 			{
 				Debug.LogWarning(Name + " is not in hand.");
 				yield break;

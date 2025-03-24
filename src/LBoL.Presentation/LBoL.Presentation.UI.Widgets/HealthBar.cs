@@ -66,43 +66,45 @@ public class HealthBar : MonoBehaviour
 		DOTween.Kill(this);
 	}
 
-	public void SetHp(int hp, int maxHp, int shield, int block)
+	public void SetHp(int hp, int maxHp)
 	{
 		healthTmp.text = $"{hp}/{maxHp}";
+		_hp = hp;
+		_maxHp = maxHp;
+	}
+
+	public void SetShield(int shield, int block)
+	{
 		blockTmp.text = block.ToString();
 		shieldTmp.text = shield.ToString();
 		if (_shield == 0 && shield > 0)
 		{
 			shieldCg.DOKill(complete: true);
 			shieldParent.gameObject.SetActive(value: true);
-			shieldCg.DOFade(1f, 0.2f).From(0f).SetUpdate(isIndependentUpdate: true);
+			shieldCg.DOFade(1f, 0.2f).SetUpdate(isIndependentUpdate: true);
 		}
 		else if (_shield > 0 && shield == 0)
 		{
 			shieldCg.DOKill(complete: true);
-			shieldCg.DOFade(0f, 0.2f).From(1f).SetUpdate(isIndependentUpdate: true)
-				.OnComplete(() =>
-				{
-					shieldParent.gameObject.SetActive(value: false);
-				});
+			shieldCg.DOFade(0f, 0.2f).SetUpdate(isIndependentUpdate: true).OnComplete(() =>
+			{
+				shieldParent.gameObject.SetActive(value: false);
+			});
 		}
 		if (_block == 0 && block > 0)
 		{
 			blockCg.DOKill(complete: true);
 			blockParent.gameObject.SetActive(value: true);
-			blockCg.DOFade(1f, 0.2f).From(0f).SetUpdate(isIndependentUpdate: true);
+			blockCg.DOFade(1f, 0.2f).SetUpdate(isIndependentUpdate: true);
 		}
 		else if (_block > 0 && block == 0)
 		{
 			blockCg.DOKill(complete: true);
-			blockCg.DOFade(0f, 0.2f).From(1f).SetUpdate(isIndependentUpdate: true)
-				.OnComplete(() =>
-				{
-					blockParent.gameObject.SetActive(value: false);
-				});
+			blockCg.DOFade(0f, 0.2f).SetUpdate(isIndependentUpdate: true).OnComplete(() =>
+			{
+				blockParent.gameObject.SetActive(value: false);
+			});
 		}
-		_hp = hp;
-		_maxHp = maxHp;
 		_shield = shield;
 		_block = block;
 	}
@@ -135,26 +137,26 @@ public class HealthBar : MonoBehaviour
 			num4 = num3 + num7;
 			num5 = num4 + num8;
 		}
-		if (!instant)
-		{
-			float lerp = 0f;
-			this.DOKill(complete: true);
-			DOTween.Sequence().Insert(0.1f, healthImage.DOFillAmount(num3, 0.2f)).Insert(0.05f, shieldImage.DOFillAmount(num4, 0.2f))
-				.Insert(0f, blockImage.DOFillAmount(num5, 0.2f))
-				.Insert(0f, DOTween.To(() => lerp, (float v) =>
-				{
-					lerp = v;
-					SetHp(v.Lerp(curHp, hp).RoundToInt(), maxHp, shield, block);
-				}, 1f, 0.5f))
-				.SetLink(gameObject)
-				.SetUpdate(isIndependentUpdate: true)
-				.SetTarget(this);
-		}
-		else
+		this.DOKill(complete: true);
+		if (instant)
 		{
 			healthImage.fillAmount = num3;
 			shieldImage.fillAmount = num4;
 			blockImage.fillAmount = num5;
+			SetHp(hp, maxHp);
+			SetShield(shield, block);
+			return;
 		}
+		SetShield(shield, block);
+		float lerp = 0f;
+		DOTween.Sequence().Insert(0.1f, healthImage.DOFillAmount(num3, 0.2f)).Insert(0.05f, shieldImage.DOFillAmount(num4, 0.2f))
+			.Insert(0f, blockImage.DOFillAmount(num5, 0.2f))
+			.Insert(0f, DOTween.To(() => lerp, (float v) =>
+			{
+				lerp = v;
+				SetHp(v.Lerp(curHp, hp).RoundToInt(), maxHp);
+			}, 1f, 0.5f))
+			.SetUpdate(isIndependentUpdate: true)
+			.SetTarget(this);
 	}
 }

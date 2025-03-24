@@ -25,7 +25,7 @@ public sealed class SatoriMemory : Card
 			yield return new InteractionAction(interaction);
 			Card card = interaction.SelectedCard;
 			yield return new MoveCardAction(card, CardZone.Hand);
-			if (PlayInTriggered)
+			if (TriggeredAnyhow)
 			{
 				card.SetTurnCost(Mana);
 			}

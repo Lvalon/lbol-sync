@@ -17,10 +17,6 @@ public sealed class JunkoColor : StatusEffect
 	[UsedImplicitly]
 	public UnitName JunkoName => _junko.GetName();
 
-	private string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
-
-	private string ExtraDescription2 => LocalizeProperty("ExtraDescription2", decorated: true);
-
 	protected override string GetBaseDescription()
 	{
 		int level = Level;

@@ -16,6 +16,11 @@ public sealed class YueYuyi : Exhibit
 		ReactBattleEvent(Battle.Player.TurnStarted, OnPlayerTurnStarted);
 	}
 
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
+	}
+
 	private IEnumerable<BattleAction> OnPlayerTurnStarted(GameEventArgs args)
 	{
 		if (Battle.Player.TurnCounter == 1)
@@ -24,6 +29,7 @@ public sealed class YueYuyi : Exhibit
 			PlayerUnit player = Battle.Player;
 			int? duration = Value1;
 			yield return new ApplyStatusEffectAction<Invincible>(player, null, duration);
+			Blackout = true;
 		}
 	}
 }

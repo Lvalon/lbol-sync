@@ -2,11 +2,12 @@ using System;
 using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
-using LBoL.Core.Exhibits;
+using LBoL.Core.Cards;
 using LBoL.Core.Randoms;
 using LBoL.Core.Stations;
 using LBoL.EntityLib.Adventures;
 using LBoL.EntityLib.Adventures.FirstPlace;
+using LBoL.EntityLib.Cards.Neutral.Black;
 using LBoL.EntityLib.Exhibits;
 using LBoL.EntityLib.Exhibits.Common;
 
@@ -37,22 +38,29 @@ public sealed class AllStations : Stage
 		SentinelExhibitType = typeof(KongZhanpinhe);
 	}
 
+	public override Card[] GetShopNormalCards()
+	{
+		Card[] shopNormalCards = base.GetShopNormalCards();
+		shopNormalCards[0] = Library.CreateCard<HinaAttack>();
+		return shopNormalCards;
+	}
+
 	public override Exhibit GetShopExhibit(bool shopOnly)
 	{
-		if (!GameRun.Player.HasExhibit<ZhinengYinxiang>() && EnsureExhibit)
+		if (!GameRun.Player.HasExhibit<SunhuaiHufu>() && EnsureExhibit)
 		{
 			EnsureExhibit = false;
-			return Library.CreateExhibit<ZhinengYinxiang>();
+			return Library.CreateExhibit<SunhuaiHufu>();
 		}
 		return base.GetShopExhibit(shopOnly);
 	}
 
 	public override Exhibit GetEliteEnemyExhibit()
 	{
-		if (!GameRun.Player.HasExhibit<Modaoshu>() && EnsureExhibit)
+		if (!GameRun.Player.HasExhibit<SunhuaiHufu>() && EnsureExhibit)
 		{
 			EnsureExhibit = false;
-			return Library.CreateExhibit<Modaoshu>();
+			return Library.CreateExhibit<SunhuaiHufu>();
 		}
 		return base.GetEliteEnemyExhibit();
 	}

@@ -6,6 +6,7 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
+using LBoL.EntityLib.StatusEffects.Cirno;
 
 namespace LBoL.EntityLib.Cards.Character.Cirno;
 
@@ -17,7 +18,7 @@ public sealed class GatherFairy : Card
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		Battle.MaxHand = MaxHand;
+		yield return BuffAction<MaxHandSe>();
 		yield return new DrawManyCardAction(Value1);
 		if (Value2 <= 0)
 		{

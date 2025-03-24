@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using LBoL.Base.Extensions;
 using LBoL.Core.Cards;
+using LBoL.Core.Exhibits;
 
 namespace LBoL.Core.Battle.BattleActions;
 
@@ -31,8 +32,12 @@ public sealed class ExileCardAction : EventBattleAction<CardEventArgs>
 
 	internal override IEnumerable<Phase> GetPhases()
 	{
-		yield return CreateEventPhase("Exiling", Args, Battle.CardExiling);
 		SourceZone = Args.Card.Zone;
+		if (SourceZone == CardZone.Exile)
+		{
+			Args.ForceCancelBecause(CancelCause.AlreadyExiled);
+		}
+		yield return CreateEventPhase("Exiling", Args, Battle.CardExiling);
 		IEnumerable<BattleAction> reactor = null;
 		yield return CreatePhase("Main", () =>
 		{
@@ -76,5 +81,14 @@ public sealed class ExileCardAction : EventBattleAction<CardEventArgs>
 			}
 		}
 		yield return CreateEventPhase("Exiled", Args, Battle.CardExiled);
+		if (Battle.Player.IsInTurn && Battle.GameRun.YichuiPiaoFlag > 0 && Battle.HandZone.Count == 0)
+		{
+			yield return CreatePhase("AfterExile", () =>
+			{
+				YichuiPiao exhibit = Battle.Player.GetExhibit<YichuiPiao>();
+				exhibit.NotifyActivating();
+				Battle.React(new DrawCardsToSpecificAction(), exhibit, ActionCause.Exhibit);
+			});
+		}
 	}
 }

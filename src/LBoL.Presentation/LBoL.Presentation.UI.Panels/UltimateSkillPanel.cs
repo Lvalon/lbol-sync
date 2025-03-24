@@ -306,12 +306,6 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 			return;
 		}
 		UltimateSkill us = Battle.Player.Us;
-		if (Battle.Player.Power < us.PowerCost)
-		{
-			UiManager.GetPanel<PlayBoard>().ShowLowPower();
-			AudioManager.PlayUi("UltCantUse");
-			return;
-		}
 		if (!us.Available)
 		{
 			if (us.BattleAvailable)
@@ -325,10 +319,13 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 			AudioManager.PlayUi("UltCD");
 			return;
 		}
-		if (us.Available && Battle.Player.Power >= us.PowerCost)
+		if (Battle.Player.Power < us.PowerCost)
 		{
-			AudioManager.PlayUi("UltClick");
+			UiManager.GetPanel<PlayBoard>().ShowLowPower();
+			AudioManager.PlayUi("UltCantUse");
+			return;
 		}
+		AudioManager.PlayUi("UltClick");
 		_pendingUse = true;
 		if (us.TargetType == TargetType.SingleEnemy)
 		{

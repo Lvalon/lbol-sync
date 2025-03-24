@@ -67,50 +67,53 @@ public sealed class Junko : EnemyUnit
 	private IEnumerable<BattleAction> NegativeSecond()
 	{
 		yield return PerformAction.Gun(this, Battle.Player, "Junko3B", 0.5f);
-		switch (_junkoColorLevel)
+		int junkoColorLevel = _junkoColorLevel;
+		if (junkoColorLevel < 3)
 		{
-		case 1:
+			switch (junkoColorLevel)
+			{
+			case 1:
+			{
+				Type typeFromHandle3 = typeof(Weak);
+				PlayerUnit player3 = Battle.Player;
+				int? duration = 2;
+				yield return new ApplyStatusEffectAction(typeFromHandle3, player3, null, duration, null, null, 0f, startAutoDecreasing: false);
+				yield return PerformAction.Animation(Battle.Player, "Hit", 0.3f);
+				break;
+			}
+			case 2:
+			{
+				Type typeFromHandle = typeof(Weak);
+				PlayerUnit player = Battle.Player;
+				int? duration = 2;
+				yield return new ApplyStatusEffectAction(typeFromHandle, player, null, duration, null, null, 0f, startAutoDecreasing: false);
+				yield return PerformAction.Animation(Battle.Player, "Hit", 0.3f);
+				Type typeFromHandle2 = typeof(Fragil);
+				PlayerUnit player2 = Battle.Player;
+				duration = 2;
+				yield return new ApplyStatusEffectAction(typeFromHandle2, player2, null, duration, null, null, 0.3f, startAutoDecreasing: false);
+				yield return PerformAction.Animation(Battle.Player, "Hit", 0.3f);
+				break;
+			}
+			}
+		}
+		else
 		{
 			Type typeFromHandle4 = typeof(Weak);
 			PlayerUnit player4 = Battle.Player;
 			int? duration = 2;
 			yield return new ApplyStatusEffectAction(typeFromHandle4, player4, null, duration, null, null, 0f, startAutoDecreasing: false);
 			yield return PerformAction.Animation(Battle.Player, "Hit", 0.3f);
-			break;
-		}
-		case 2:
-		{
-			Type typeFromHandle5 = typeof(Weak);
+			Type typeFromHandle5 = typeof(Fragil);
 			PlayerUnit player5 = Battle.Player;
-			int? duration = 2;
-			yield return new ApplyStatusEffectAction(typeFromHandle5, player5, null, duration, null, null, 0f, startAutoDecreasing: false);
+			duration = 2;
+			yield return new ApplyStatusEffectAction(typeFromHandle5, player5, null, duration, null, null, 0.3f, startAutoDecreasing: false);
 			yield return PerformAction.Animation(Battle.Player, "Hit", 0.3f);
-			Type typeFromHandle6 = typeof(Fragil);
+			Type typeFromHandle6 = typeof(Vulnerable);
 			PlayerUnit player6 = Battle.Player;
 			duration = 2;
 			yield return new ApplyStatusEffectAction(typeFromHandle6, player6, null, duration, null, null, 0.3f, startAutoDecreasing: false);
 			yield return PerformAction.Animation(Battle.Player, "Hit", 0.3f);
-			break;
-		}
-		case 3:
-		{
-			Type typeFromHandle = typeof(Weak);
-			PlayerUnit player = Battle.Player;
-			int? duration = 2;
-			yield return new ApplyStatusEffectAction(typeFromHandle, player, null, duration, null, null, 0f, startAutoDecreasing: false);
-			yield return PerformAction.Animation(Battle.Player, "Hit", 0.3f);
-			Type typeFromHandle2 = typeof(Fragil);
-			PlayerUnit player2 = Battle.Player;
-			duration = 2;
-			yield return new ApplyStatusEffectAction(typeFromHandle2, player2, null, duration, null, null, 0.3f, startAutoDecreasing: false);
-			yield return PerformAction.Animation(Battle.Player, "Hit", 0.3f);
-			Type typeFromHandle3 = typeof(Vulnerable);
-			PlayerUnit player3 = Battle.Player;
-			duration = 2;
-			yield return new ApplyStatusEffectAction(typeFromHandle3, player3, null, duration, null, null, 0.3f, startAutoDecreasing: false);
-			yield return PerformAction.Animation(Battle.Player, "Hit", 0.3f);
-			break;
-		}
 		}
 	}
 

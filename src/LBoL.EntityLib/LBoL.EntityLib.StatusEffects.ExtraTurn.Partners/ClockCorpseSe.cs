@@ -3,6 +3,7 @@ using JetBrains.Annotations;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
+using LBoL.Core.Cards;
 using LBoL.Core.Units;
 
 namespace LBoL.EntityLib.StatusEffects.ExtraTurn.Partners;
@@ -26,7 +27,7 @@ public sealed class ClockCorpseSe : ExtraTurnPartner
 
 	private void OnPredraw(CardEventArgs args)
 	{
-		if (ThisTurnActivating && args.Cause != ActionCause.TurnStart)
+		if (ThisTurnActivating && args.Cause != ActionCause.TurnStart && (args.Cause != ActionCause.Card || !(args.ActionSource is Card { IsReplenish: not false }) || Battle.Player.IsInTurn))
 		{
 			args.CancelBy(this);
 			NotifyActivating();

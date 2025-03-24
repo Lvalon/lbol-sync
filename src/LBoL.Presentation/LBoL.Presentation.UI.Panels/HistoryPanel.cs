@@ -11,7 +11,7 @@ using LBoL.Core.Adventures;
 using LBoL.Core.Cards;
 using LBoL.Core.Helpers;
 using LBoL.Core.SaveData;
-using LBoL.EntityLib.Cards;
+using LBoL.EntityLib.Cards.Others;
 using LBoL.EntityLib.Exhibits;
 using LBoL.Presentation.I10N;
 using LBoL.Presentation.UI.ExtraWidgets;

@@ -16,7 +16,7 @@ public sealed class EternityAscension : Adventure
 	{
 		public float WeightFor(Type type, GameRunController gameRun)
 		{
-			if (gameRun.BaseDeck.Count((Card c) => c.CanUpgrade) > 0 && gameRun.BaseDeckWithOutUnremovable.Count((Card c) => c.CardType != CardType.Misfortune && c.CardType != CardType.Status) > 0)
+			if (gameRun.BaseDeck.Count((Card c) => c.CanUpgrade) > 0 && gameRun.BaseDeckWithoutUnremovable.Count((Card c) => c.CardType != CardType.Misfortune && c.CardType != CardType.Status) > 0)
 			{
 				return 1f;
 			}

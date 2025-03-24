@@ -80,19 +80,26 @@ public sealed class HardworkRabbit : EnemyUnit
 		DamageAction damageAction = new DamageAction(this, Battle.Player, DamageInfo.Attack(BaseDamage, Accuracy), Gun1, GunType.First);
 		damageActions.Add(damageAction);
 		yield return damageAction;
-		DamageAction damageAction2 = new DamageAction(this, Battle.Player, DamageInfo.Attack(BaseDamage, Accuracy), "Instant", GunType.Middle);
-		damageActions.Add(damageAction2);
-		yield return damageAction2;
-		DamageAction damageAction3 = new DamageAction(this, Battle.Player, DamageInfo.Attack(BaseDamage * 2, isAccuracy: true), "Instant", GunType.Last);
-		damageActions.Add(damageAction3);
-		yield return damageAction3;
-		yield return new StatisticalTotalDamageAction(damageActions);
-		BaseDamage++;
+		if (!Battle.BattleShouldEnd)
+		{
+			DamageAction damageAction2 = new DamageAction(this, Battle.Player, DamageInfo.Attack(BaseDamage, Accuracy), "Instant", GunType.Middle);
+			damageActions.Add(damageAction2);
+			yield return damageAction2;
+			if (!Battle.BattleShouldEnd)
+			{
+				DamageAction damageAction3 = new DamageAction(this, Battle.Player, DamageInfo.Attack(BaseDamage * 2, isAccuracy: true), "Instant", GunType.Last);
+				damageActions.Add(damageAction3);
+				yield return damageAction3;
+				yield return new StatisticalTotalDamageAction(damageActions);
+				BaseDamage++;
+			}
+		}
 	}
 
 	private IEnumerable<BattleAction> BuffActions()
 	{
 		yield return new EnemyMoveAction(this, GetMove(1));
+		yield return PerformAction.Animation(this, "shoot3");
 		if (!HasStatusEffect<AccuracyModule>() && Battle.Player.HasStatusEffect<Graze>())
 		{
 			yield return new ApplyStatusEffectAction<AccuracyModule>(this);

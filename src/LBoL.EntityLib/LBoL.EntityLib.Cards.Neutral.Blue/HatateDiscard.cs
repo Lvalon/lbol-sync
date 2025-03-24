@@ -13,7 +13,7 @@ namespace LBoL.EntityLib.Cards.Neutral.Blue;
 [UsedImplicitly]
 public sealed class HatateDiscard : Card
 {
-	private List<Card> allHand;
+	private List<Card> _allHand;
 
 	public override bool DiscardCard => true;
 
@@ -22,7 +22,7 @@ public sealed class HatateDiscard : Card
 		List<Card> list = Battle.HandZone.Where((Card hand) => hand != this).ToList();
 		if (list.Count <= Value1)
 		{
-			allHand = list;
+			_allHand = list;
 		}
 		if (list.Count <= Value1)
 		{
@@ -41,10 +41,10 @@ public sealed class HatateDiscard : Card
 				yield return new DiscardManyAction(selectedCards);
 			}
 		}
-		else if (allHand.Count > 0)
+		else if (_allHand.Count > 0)
 		{
-			yield return new DiscardManyAction(allHand);
-			allHand = null;
+			yield return new DiscardManyAction(_allHand);
+			_allHand = null;
 		}
 		yield return new GainManaAction(Mana);
 	}

@@ -28,6 +28,10 @@ public sealed class LimaoSchool : Card
 	{
 		List<Card> list = new List<Card>();
 		List<Type> list2 = _types.ToList();
+		if (Battle.LimaoSchoolFrogTimes > 0)
+		{
+			list2.Remove(typeof(MorphFrog));
+		}
 		list2.Shuffle(GameRun.BattleCardRng);
 		for (int i = 0; i < Value1 && list2.Count > i; i++)
 		{

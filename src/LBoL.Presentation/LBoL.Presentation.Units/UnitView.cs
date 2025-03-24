@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using LBoL.Base;
@@ -16,6 +17,7 @@ using LBoL.Core.Units;
 using LBoL.EntityLib.EnemyUnits.Character;
 using LBoL.Presentation.Bullet;
 using LBoL.Presentation.Effect;
+using LBoL.Presentation.Environments;
 using LBoL.Presentation.UI;
 using LBoL.Presentation.UI.Panels;
 using LBoL.Presentation.UI.Widgets;
@@ -106,7 +108,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private const float PoseMax = 40f;
 
-	private bool _isHidden;
+	private CancellationTokenSource _fadeInCts;
 
 	private ChatWidget _chatWidget;
 
@@ -115,6 +117,8 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	private UnitInfoWidget _infoWidget;
 
 	private bool _flip;
+
+	private bool _isHidden;
 
 	private bool _selectingVisible;
 
@@ -229,9 +233,11 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	public readonly List<DollView> Dolls = new List<DollView>();
 
-	private const float DollTweenDuration = 0.2f;
+	private const float DollMoveTime = 0.2f;
 
-	private readonly List<Vector2> slotPositions = new List<Vector2>
+	private const float DollAddAndRemoveTime = 0.05f;
+
+	private readonly List<Vector2> _slotPositions = new List<Vector2>
 	{
 		new Vector2(1.5f, 1.2f),
 		new Vector2(2f, 0.5f),
@@ -339,7 +345,9 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private bool UsingSpine { get; set; }
 
-	private List<string> AllAnimationNames { get; } = new List<string>();
+	private List<Spine.Animation> AllSpineAnimations { get; } = new List<Spine.Animation>();
+
+	private List<string> AllAnimationsNames { get; } = new List<string>();
 
 	private float LifeTime { get; set; }
 
@@ -411,17 +419,14 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		}
 		set
 		{
-			if (_isHidden != value)
+			_isHidden = value;
+			if (value)
 			{
-				_isHidden = value;
-				if (value)
-				{
-					Hide();
-				}
-				else
-				{
-					Show();
-				}
+				Hide();
+			}
+			else
+			{
+				Show(withStatus: false);
 			}
 		}
 	}
@@ -587,7 +592,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	public IEnumerator DieViewer()
 	{
-		_statusWidget.FadeOut();
+		_statusWidget.SetVisible(visible: false);
 		yield return DieRunner();
 	}
 
@@ -633,7 +638,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	public IEnumerator EscapeViewer(int performType = 0)
 	{
-		_statusWidget.FadeOut();
+		_statusWidget.SetVisible(visible: false);
 		switch (performType)
 		{
 		case 1:
@@ -1268,24 +1273,26 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		{
 			allState.Event += OnEvent;
 		}
-		AllAnimationNames.Clear();
+		AllSpineAnimations.Clear();
+		AllAnimationsNames.Clear();
 		foreach (Spine.Animation animation in State.Data.SkeletonData.Animations)
 		{
-			AllAnimationNames.Add(animation.Name);
+			AllSpineAnimations.Add(animation);
+			AllAnimationsNames.Add(animation.Name);
 		}
-		if (!AllAnimationNames.Contains("idle"))
+		if (!AllAnimationsNames.Contains("idle"))
 		{
 			throw new InvalidOperationException(_modelName + " has no idle animation!");
 		}
-		if (AllAnimationNames.Contains("blink"))
+		if (AllAnimationsNames.Contains("blink"))
 		{
 			_hasBlink = true;
 		}
-		if (AllAnimationNames.Contains("pose1"))
+		if (AllAnimationsNames.Contains("pose1"))
 		{
 			_hasPose = true;
 		}
-		if (AllAnimationNames.Contains("fly"))
+		if (AllAnimationsNames.Contains("fly"))
 		{
 			_hasFly = true;
 		}
@@ -1343,7 +1350,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 				StopPosing();
 			}
 			order = order.ToLower();
-			if (AllAnimationNames.Contains(order))
+			if (AllAnimationsNames.Contains(order))
 			{
 				foreach (Spine.AnimationState allState in AllStates)
 				{
@@ -1356,7 +1363,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 				return;
 			}
 			string text = order.Where((char c) => !char.IsNumber(c)).Aggregate(null, (string current, char c) => current + c);
-			if (AllAnimationNames.Contains(text))
+			if (AllAnimationsNames.Contains(text))
 			{
 				foreach (Spine.AnimationState allState2 in AllStates)
 				{
@@ -1480,7 +1487,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		{
 			CurrentTrack = null;
 			order = order.ToLower();
-			if (AllAnimationNames.Contains(order + "start"))
+			if (AllAnimationsNames.Contains(order + "start"))
 			{
 				float timeScale = 1f;
 				if (speeds.Count > 0)
@@ -1496,7 +1503,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 					return;
 				}
 			}
-			if (AllAnimationNames.Contains(order))
+			if (AllAnimationsNames.Contains(order))
 			{
 				foreach (Spine.AnimationState allState2 in AllStates)
 				{
@@ -1544,7 +1551,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		{
 			CurrentTrack = null;
 			order = order.ToLower();
-			if (AllAnimationNames.Contains(order + "end"))
+			if (AllAnimationsNames.Contains(order + "end"))
 			{
 				foreach (Spine.AnimationState allState in AllStates)
 				{
@@ -1611,27 +1618,35 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	public void DebutAnimation()
 	{
-		if (AllAnimationNames.Contains("debut"))
+		if (AllAnimationsNames.Contains("debut"))
 		{
 			PlayAnimation("debut");
+			Spine.Animation animation = AllSpineAnimations.FirstOrDefault((Spine.Animation anime) => anime.Name == "debut");
+			if (animation != null)
+			{
+				SetStatusVisible(visible: false, instant: true);
+				_fadeInCts = new CancellationTokenSource();
+				FadeInStatusTask(animation.Duration).Forget();
+				return;
+			}
 		}
+		SetStatusVisible(visible: true);
+	}
+
+	private void CancelFadeIn()
+	{
+		_fadeInCts?.Cancel();
+	}
+
+	private async UniTask FadeInStatusTask(float delay)
+	{
+		await UniTask.WaitForSeconds(delay, ignoreTimeScale: false, PlayerLoopTiming.Update, _fadeInCts.Token);
+		SetStatusVisible(visible: true);
 	}
 
 	private void SetTrigger(string triggerName)
 	{
 		_animator.SetTrigger(triggerName);
-	}
-
-	public void FadeInStatus()
-	{
-		_statusWidget.FadeIn();
-		_infoWidget.FadeIn();
-	}
-
-	public void FadeOutStatus()
-	{
-		_statusWidget.FadeOut();
-		_infoWidget.FadeOut();
 	}
 
 	public void SetStatusWidget(UnitStatusWidget widget, float initAlpha)
@@ -1660,6 +1675,19 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			widget.TargetTransform = infoPoint;
 		}
 		widget.Alpha = initAlpha;
+	}
+
+	public void SetStatusVisible(bool visible, bool instant = false)
+	{
+		CancelFadeIn();
+		if ((bool)_statusWidget)
+		{
+			_statusWidget.SetVisible(visible, instant);
+		}
+		if ((bool)_infoWidget)
+		{
+			_statusWidget.SetVisible(visible, instant);
+		}
 	}
 
 	public void Awake()
@@ -1693,27 +1721,17 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	{
 		rendererParent.gameObject.SetActive(value: false);
 		effectRoot.gameObject.SetActive(value: false);
-		if ((bool)_statusWidget)
-		{
-			_statusWidget.gameObject.SetActive(value: false);
-		}
-		if ((bool)_infoWidget)
-		{
-			_infoWidget.gameObject.SetActive(value: false);
-		}
+		SetStatusVisible(visible: false, instant: true);
 	}
 
-	private void Show()
+	public void Show(bool withStatus)
 	{
+		_isHidden = false;
 		rendererParent.gameObject.SetActive(value: true);
 		effectRoot.gameObject.SetActive(value: true);
-		if ((bool)_statusWidget)
+		if (withStatus)
 		{
-			_statusWidget.gameObject.SetActive(value: true);
-		}
-		if ((bool)_infoWidget)
-		{
-			_infoWidget.gameObject.SetActive(value: true);
+			SetStatusVisible(visible: true);
 		}
 	}
 
@@ -1723,8 +1741,8 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		effectRoot.gameObject.SetActive(value: false);
 		effectRootIgnoreHiding.gameObject.SetActive(value: false);
 		selectorCollider.gameObject.SetActive(value: false);
-		_statusWidget.FadeOut();
-		_infoWidget.FadeOut();
+		_statusWidget.SetVisible(visible: false);
+		_infoWidget.SetVisible(visible: false);
 	}
 
 	private void Escape()
@@ -1733,19 +1751,19 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		effectRoot.gameObject.SetActive(value: false);
 		effectRootIgnoreHiding.gameObject.SetActive(value: false);
 		selectorCollider.gameObject.SetActive(value: false);
-		_statusWidget.FadeOut();
-		_infoWidget.FadeOut();
+		_statusWidget.SetVisible(visible: false);
+		_infoWidget.SetVisible(visible: false);
 	}
 
 	public void EnterBattle(BattleController battle)
 	{
 		if (Unit is PlayerUnit)
 		{
-			battle.ActionViewer.Register<CreateDollSlotAction>(ViewCreateDollSlot);
+			battle.ActionViewer.Register<AddDollSlotAction>(ViewAddDollSlot);
 			battle.ActionViewer.Register<RemoveDollSlotAction>(ViewRemoveDollSlot);
-			battle.ActionViewer.Register<CreateDollAction>(ViewCreateDoll);
-			battle.ActionViewer.Register<TriggerDollActiveAction>(ViewTriggerDollActive);
-			battle.ActionViewer.Register<TriggerDollPassiveAction>(ViewTriggerDollPassive);
+			battle.ActionViewer.Register<AddDollAction>(ViewAddDoll);
+			battle.ActionViewer.Register<RemoveDollAction>(ViewRemoveDoll);
+			battle.ActionViewer.Register<ConsumeMagicAction>(ViewConsumeMagic);
 			InitDollSlots();
 		}
 	}
@@ -1754,11 +1772,11 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	{
 		if (Unit is PlayerUnit)
 		{
-			battle.ActionViewer.Register<CreateDollSlotAction>(ViewCreateDollSlot);
-			battle.ActionViewer.Register<RemoveDollSlotAction>(ViewRemoveDollSlot);
-			battle.ActionViewer.Register<CreateDollAction>(ViewCreateDoll);
-			battle.ActionViewer.Register<TriggerDollActiveAction>(ViewTriggerDollActive);
-			battle.ActionViewer.Register<TriggerDollPassiveAction>(ViewTriggerDollPassive);
+			battle.ActionViewer.Unregister<AddDollSlotAction>(ViewAddDollSlot);
+			battle.ActionViewer.Unregister<RemoveDollSlotAction>(ViewRemoveDollSlot);
+			battle.ActionViewer.Unregister<AddDollAction>(ViewAddDoll);
+			battle.ActionViewer.Unregister<RemoveDollAction>(ViewRemoveDoll);
+			battle.ActionViewer.Unregister<ConsumeMagicAction>(ViewConsumeMagic);
 			ClearDolls();
 		}
 		UpdateShieldColliders();
@@ -1815,6 +1833,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		if (_chatWidget == null)
 		{
 			_chatWidget = UiManager.GetPanel<UnitStatusHud>().CreateChatWidget(this);
+			_chatWidget.name = "Chat: " + name;
 		}
 		_chatWidget.Chat(content, time, delay, type);
 	}
@@ -1937,6 +1956,8 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 				_statusWidget.BarLength = forceHpLength ?? _hpLength;
 				Flip = true;
 			}
+			_statusWidget.name = "Status: " + name;
+			_infoWidget.name = "Info: " + name;
 		}
 		else
 		{
@@ -2217,7 +2238,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	{
 		ShowDoll = true;
 		DollView dollView = UnityEngine.Object.Instantiate(dollTemplate, parent);
-		dollView.name = "Doll:" + doll.Id;
+		dollView.name = doll.Id + "(Doll)";
 		dollView.Doll = doll;
 		return dollView;
 	}
@@ -2231,11 +2252,11 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			transform.DOKill();
 			if (tween)
 			{
-				transform.DOLocalMove(new Vector3(slotPositions[item].x, slotPositions[item].y, 0.1f), 0.2f);
+				transform.DOLocalMove(new Vector3(_slotPositions[item].x, _slotPositions[item].y, 0.1f), 0.2f);
 			}
 			else
 			{
-				transform.localPosition = new Vector3(slotPositions[item].x, slotPositions[item].y, 0.1f);
+				transform.localPosition = new Vector3(_slotPositions[item].x, _slotPositions[item].y, 0.1f);
 			}
 		}
 	}
@@ -2249,21 +2270,21 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			transform.DOKill();
 			if (tween)
 			{
-				transform.DOLocalMove(slotPositions[item], 0.2f);
+				transform.DOLocalMove(_slotPositions[item], 0.2f);
 			}
 			else
 			{
-				transform.localPosition = slotPositions[item];
+				transform.localPosition = _slotPositions[item];
 			}
 		}
 	}
 
-	public DollView FindDoll(Doll doll)
+	public DollView GetDoll(Doll doll)
 	{
 		return Dolls.FirstOrDefault((DollView d) => d.Doll == doll);
 	}
 
-	private IEnumerator ViewCreateDoll(CreateDollAction action)
+	private IEnumerator ViewAddDoll(AddDollAction action)
 	{
 		Doll doll = action.Args.Doll;
 		DollView dollView = CreateDollView(doll, dollRoot);
@@ -2271,10 +2292,27 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		Vector3 localPosition = _slots[Dolls.Count].transform.localPosition;
 		transform.localPosition = transform.localPosition.With(localPosition.x, localPosition.y);
 		Dolls.Add(dollView);
-		yield return new WaitForSeconds(0.2f);
+		yield return new WaitForSeconds(0.05f);
 	}
 
-	private IEnumerator ViewCreateDollSlot(CreateDollSlotAction action)
+	private IEnumerator ViewRemoveDoll(RemoveDollAction action)
+	{
+		Doll doll = action.Args.Doll;
+		DollView doll2 = GetDoll(doll);
+		if (doll2 != null)
+		{
+			UnityEngine.Object.Destroy(doll2.gameObject);
+			Dolls.Remove(doll2);
+			AdjustDollsPosition(tween: true);
+		}
+		else
+		{
+			Debug.LogError("[UnitView] Cannot find doll view for " + doll.DebugName);
+		}
+		yield return new WaitForSeconds(0.05f);
+	}
+
+	private IEnumerator ViewAddDollSlot(AddDollSlotAction action)
 	{
 		int dollSlotCount = ((PlayerUnit)Unit).DollSlotCount;
 		if (dollSlotCount < _slots.Count)
@@ -2313,31 +2351,12 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		AdjustDollSlotsPosition(tween: true);
 	}
 
-	private IEnumerator ViewTriggerDollActive(TriggerDollActiveAction action)
+	private IEnumerator ViewConsumeMagic(ConsumeMagicAction action)
 	{
-		return ViewTrigger(action.Args);
-	}
-
-	private IEnumerator ViewTriggerDollPassive(TriggerDollPassiveAction action)
-	{
-		return ViewTrigger(action.Args);
-	}
-
-	private IEnumerator ViewTrigger(DollTriggeredEventArgs args)
-	{
-		DollView dollView = FindDoll(args.Doll);
-		if (dollView != null)
+		DollView doll = GetDoll(action.Args.Doll);
+		if (doll != null)
 		{
-			if (args.Remove)
-			{
-				UnityEngine.Object.Destroy(dollView.gameObject);
-				Dolls.Remove(dollView);
-				AdjustDollsPosition(tween: true);
-			}
-		}
-		else
-		{
-			Debug.LogError("[UnitView] Cannot find doll view for " + args.Doll.DebugName);
+			doll.InfoWidget.ConsumeMagic();
 		}
 		yield break;
 	}
@@ -2418,7 +2437,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		UiManager.GetPanel<SystemBoard>().SetDoremyLevel(show, level);
 		if (show)
 		{
-			GameDirector.AddDeremyEnvironment(EffectManager.CreateEffect("DreamL" + level, Environment.Instance.transform));
+			GameDirector.AddDeremyEnvironment(EffectManager.CreateEffect("DreamL" + level, LBoL.Presentation.Environments.Environment.Instance.transform));
 		}
 		else
 		{

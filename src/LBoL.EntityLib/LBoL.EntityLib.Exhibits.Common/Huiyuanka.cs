@@ -14,6 +14,16 @@ public sealed class Huiyuanka : Exhibit
 		GameRun.ShopPriceMultiplier *= Multiplier;
 	}
 
+	protected override void OnEnterBattle()
+	{
+		Blackout = true;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
+	}
+
 	protected override void OnRemoved(PlayerUnit player)
 	{
 		GameRun.ShopPriceMultiplier /= Multiplier;

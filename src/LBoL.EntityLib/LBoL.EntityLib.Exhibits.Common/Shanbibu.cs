@@ -17,10 +17,22 @@ public sealed class Shanbibu : Exhibit
 
 	private IEnumerable<BattleAction> OnPlayerTurnStarted(GameEventArgs args)
 	{
+		if (Battle.Player.TurnCounter == 1)
+		{
+			Active = true;
+		}
 		if (Battle.Player.TurnCounter == 2)
 		{
 			NotifyActivating();
 			yield return new ApplyStatusEffectAction<Graze>(Owner, Value1);
+			Active = false;
+			Blackout = true;
 		}
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Active = false;
+		Blackout = false;
 	}
 }

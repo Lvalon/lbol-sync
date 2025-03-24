@@ -46,12 +46,12 @@ public class TransformCardDialog : UiDialog<TransformCardContent>, IInputActionH
 			Debug.LogError("Should not transform an unremovable card: " + payload.Card.DebugName + ".");
 		}
 		_content = payload;
-		card.Card = payload.Card.Clone();
+		card.Card = payload.Card.Clone(setGameRun: true);
 		if (GameMaster.ShowRandomResult)
 		{
 			randomCard.SetActive(value: false);
 			transformCard.gameObject.SetActive(value: true);
-			transformCard.Card = payload.TransformCard.Clone();
+			transformCard.Card = payload.TransformCard.Clone(setGameRun: true);
 		}
 		else
 		{

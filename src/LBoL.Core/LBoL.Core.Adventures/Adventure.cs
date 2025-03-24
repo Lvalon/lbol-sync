@@ -266,7 +266,7 @@ public abstract class Adventure : IInitializable
 	[UsedImplicitly]
 	public IEnumerator RemoveDeckCards(string description, int min, int max, bool canCancel = false)
 	{
-		List<Card> list = GameRun.BaseDeckWithOutUnremovable.ToList();
+		List<Card> list = GameRun.BaseDeckWithoutUnremovable.ToList();
 		if (list.Count > 0)
 		{
 			SelectCardInteraction interaction = new SelectCardInteraction(min, max, list)
@@ -286,7 +286,7 @@ public abstract class Adventure : IInitializable
 	[UsedImplicitly]
 	public IEnumerator RemoveDeckCards(string description, bool canCancel = false)
 	{
-		List<Card> list = GameRun.BaseDeckWithOutUnremovable.ToList();
+		List<Card> list = GameRun.BaseDeckWithoutUnremovable.ToList();
 		if (list.Count > 0)
 		{
 			RemoveCardInteraction interaction = new RemoveCardInteraction(list)
@@ -306,7 +306,7 @@ public abstract class Adventure : IInitializable
 	[UsedImplicitly]
 	public IEnumerator TransformDeckCard(string description, string transformCard, bool upgrade = false, bool canCancel = false)
 	{
-		List<Card> list = GameRun.BaseDeckWithOutUnremovable.Where((Card c) => c.CardType != CardType.Misfortune).ToList();
+		List<Card> list = GameRun.BaseDeckWithoutUnremovable.Where((Card c) => c.CardType != CardType.Misfortune).ToList();
 		if (list.Count > 0)
 		{
 			Card tCard = Library.CreateCard(transformCard, upgrade);

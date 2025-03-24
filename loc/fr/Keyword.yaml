@@ -1,6 +1,3 @@
-GamerunInitial:
-  Name: Lancement de Partie Initial
-  Description: Marque pour Lancement de Partie Initial (Debug).
 Ability:
   Description: "Confère un effet continu jusqu'à la fin du combat.\nChaque copie d'une\
     \ carte |Pouvoir| ne peut être jouée qu'une seule fois par combat."
@@ -147,17 +144,8 @@ Loyalty:
     \ |alliée| est retirée du combat."
 Deploy:
   Name: Déployer
-  Description: "Mettez une marionnette sur le champ de bataille.\nLorsque leur nombre\
-    \ dépasse la limite, la marionnette la plus ancienne active son |effet de manipulation|\
-    \ et quitte le combat."
-Magic:
-  Name: Magie
-  Description: Lorsque la valeur critique est atteinte, du mana est consommé pour
-    activer l'|effet de manipulation| de la poupée.
-Leave:
-  Name: Évacuer
-  Description: Invoque l'|effet de manipulation| d'une marionnette et la fait quitter
-    le combat.
+  Description: "Placez une poupée sur le champ de bataille.\nSi tous les emplacements\
+    \ sont occupés, cela n'a aucun effet."
 Battlefield:
   Name: Champ de Bataille
   Description: "|Champ de Bataille| fait référence à la somme de la main, de la pioche,\
@@ -167,7 +155,7 @@ Battlefield:
 NaturalTurn:
   Name: Tour naturel
   Description: "|Tour naturel| par opposition à un Tour Supplémentaire.\nChaque camp\
-    \ n'a qu'un seul |Tour Naturel| pour chaque round de combat."
+    \ n'a qu'un seul |Tour Naturel| pour chaque round."
 HybridCost:
   Name: Coût Hybride
   Description: L'une des deux couleurs de mana peut être utilisée pour payer ce |Coût
@@ -183,3 +171,38 @@ Plentiful:
   Name: Débordement
   Description: "Une fois pioché, gagnez une certaine quantité de mana.\nNe peut être\
     \ déclenché qu'une fois par tour."
+EternalEcho:
+  Name: Écho Permanent
+  Description: Une fois cette carte jouée, si ce n'est pas une |Copie|, ajoutez une
+    copie à la main qui a |Exil|.
+FollowCard:
+  Name: Consécutive
+  Description: Les |Cartes Consécutives| peuvent être activées depuis la pioche comme
+    effets supplémentaires.
+DreamCard:
+  Name: Rêve
+  Description: Après avoir mélangé, choisissez l'une des |Cartes Rêvées| et mettez-la
+    dans la main.
+FollowAttack:
+  Name: Attaque Consécutive
+  Description: Sélectionnez la première |Carte Consécutive| depuis la pioche, activez-la
+    en plus des effets de cette carte.
+Dream:
+  Name: Rêve X
+  Description: "Mettez les X premières cartes de la pioche dans la pile de défausse,\
+    \ elles deviennent des |Cartes Rêvées|.\nAprès avoir mélangé, choisissez l'une\
+    \ des |Cartes Rêvées| et mettez-la dans la main."
+Yinyang:
+  Name: Orbe Yin-Yang
+  Description: Ceci est une Orbe Yin-Yang.
+Promote:
+  Name: Promotion
+  Description: "Améliorez une poupée.\nChoisissez une parmi 3 améliorations aléatoires\
+    \ à activer."
+Kicker:
+  Description: "Vous pouvez utiliser du mana supplémentaire pour jouer cette carte.\n\
+    (Définissez le coût dans le panneau de mana en bas à gauche.)"
+  Name: Stimulus X
+GamerunInitial:
+  Name: Cartes Initiales
+  Description: 'Le mot-clé de Carte Initiale ne sera pas affiché au joueur.'

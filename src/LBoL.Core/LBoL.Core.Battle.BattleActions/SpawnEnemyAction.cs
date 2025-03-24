@@ -13,17 +13,17 @@ public class SpawnEnemyAction : SimpleEventBattleAction<UnitEventArgs>
 
 	private readonly bool _isServant;
 
-	public float OccupationTime { get; }
+	public float WaitTime { get; }
 
 	public float FadeInDelay { get; }
 
-	public SpawnEnemyAction(EnemyUnit spawner, Type enemyType, int rootIndex, float occupationTime = 0f, float fadeInDelay = 0.3f, bool isServant = true)
+	public SpawnEnemyAction(EnemyUnit spawner, Type enemyType, int rootIndex, float waitTime = 0f, float fadeInDelay = 0.3f, bool isServant = true)
 	{
 		Args = new UnitEventArgs();
 		_spawner = spawner;
 		_enemyType = enemyType;
 		_rootIndex = rootIndex;
-		OccupationTime = occupationTime;
+		WaitTime = waitTime;
 		FadeInDelay = fadeInDelay;
 		_isServant = isServant;
 	}
@@ -47,8 +47,8 @@ public class SpawnEnemyAction : SimpleEventBattleAction<UnitEventArgs>
 [ActionViewerType(typeof(SpawnEnemyAction))]
 public sealed class SpawnEnemyAction<TEnemyUnit> : SpawnEnemyAction where TEnemyUnit : EnemyUnit
 {
-	public SpawnEnemyAction(EnemyUnit spawner, int rootIndex, float occupationTime = 0f, float fadeInDelay = 0.3f, bool isServant = true)
-		: base(spawner, typeof(TEnemyUnit), rootIndex, occupationTime, fadeInDelay, isServant)
+	public SpawnEnemyAction(EnemyUnit spawner, int rootIndex, float waitTime = 0f, float fadeInDelay = 0.3f, bool isServant = true)
+		: base(spawner, typeof(TEnemyUnit), rootIndex, waitTime, fadeInDelay, isServant)
 	{
 	}
 }

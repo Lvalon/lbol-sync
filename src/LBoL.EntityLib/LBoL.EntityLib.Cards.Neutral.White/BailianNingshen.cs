@@ -14,15 +14,13 @@ namespace LBoL.EntityLib.Cards.Neutral.White;
 [UsedImplicitly]
 public sealed class BailianNingshen : Card
 {
-	private string ExtraDescription1 => LocalizeProperty("ExtraDescription1", decorated: true);
-
 	protected override string GetBaseDescription()
 	{
 		if (DebutActive || !IsUpgraded)
 		{
 			return base.GetBaseDescription();
 		}
-		return ExtraDescription1;
+		return GetExtraDescription1;
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
@@ -40,7 +38,7 @@ public sealed class BailianNingshen : Card
 			selectedCard.IsEthereal = true;
 			selectedCard.IsExile = true;
 			yield return new AddCardsToHandAction(selectedCard);
-			if (PlayInTriggered)
+			if (TriggeredAnyhow)
 			{
 				yield return new AddCardsToHandAction(Library.CreateCard<WManaCard>());
 			}

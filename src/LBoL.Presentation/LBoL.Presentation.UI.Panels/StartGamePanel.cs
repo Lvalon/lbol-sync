@@ -18,7 +18,6 @@ using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Serialization;
 using UnityEngine.UI;
 using Yarn;
 
@@ -52,6 +51,9 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 	private Transform backgroundRotationRoot;
 
 	[SerializeField]
+	private CanvasGroup basicGroup;
+
+	[SerializeField]
 	private Transform backgroundOuterRing;
 
 	[SerializeField]
@@ -62,6 +64,18 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 
 	[SerializeField]
 	private AssociationList<ManaColor, Transform> backgroundManaList;
+
+	[SerializeField]
+	private CanvasGroup nonBasicGroup;
+
+	[SerializeField]
+	private AssociationList<ManaColor, Sprite> nonBasicManaSprites;
+
+	[SerializeField]
+	private Image nonBasicLeftColor;
+
+	[SerializeField]
+	private Image nonBasicRightColor;
 
 	[SerializeField]
 	private Button returnButton;
@@ -100,7 +114,6 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 	[SerializeField]
 	private GameObject characterHintRoot;
 
-	[FormerlySerializedAs("deckWidget")]
 	[SerializeField]
 	private DeckHolder deckHolder;
 
@@ -123,17 +136,7 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 	private Button characterConfirmButton;
 
 	[SerializeField]
-	private Button reviewCharacterButton;
-
-	[SerializeField]
 	private CommonButtonWidget replayOpeningButton;
-
-	[Header("上级角色面板")]
-	[SerializeField]
-	private CanvasGroup characterSelectPanel;
-
-	[SerializeField]
-	private CharacterButtonWidget characterSelectButtonTemplate;
 
 	[Header("难度")]
 	[SerializeField]
@@ -189,7 +192,7 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 
 	private PlayerUnit _player;
 
-	private PlayerUnit[] _players;
+	private List<PlayerUnit> _players;
 
 	private int _selectedType;
 
@@ -225,9 +228,13 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 
 	private int _currentPanelPhase = 1;
 
-	private float tweenTime = 0.3f;
+	private bool _showingBasicRing = true;
 
-	private float tweenMoveX = 1000f;
+	private Sequence _nonBasicTween;
+
+	private const float TweenTime = 0.3f;
+
+	private const float TweenMoveX = 1000f;
 
 	[Header("难题")]
 	[SerializeField]
@@ -325,9 +332,9 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		_confirmTooltip = SimpleTooltipSource.CreateWithGeneralKey(difficultyConfirmButton.gameObject, "Explain.Title", "StartGame.NoStoryMode").WithPosition(TooltipDirection.Top, TooltipAlignment.Center);
 		_puzzleTooltip = SimpleTooltipSource.CreateWithGeneralKey(puzzleHint, "StartGame.Puzzle", "StartGame.PuzzleHint").WithPosition(TooltipDirection.Top, TooltipAlignment.Max);
 		_jadeBoxTooltip = SimpleTooltipSource.CreateWithGeneralKey(jadeBoxButton.gameObject, "Explain.Title", "StartGame.JadeBoxLock").WithPosition(TooltipDirection.Top, TooltipAlignment.Center);
-		_players = (from playerUnit in LBoL.Core.Library.GetSelectablePlayers()
-			orderby playerUnit.Config.ShowOrder
-			select playerUnit).ToArray();
+		_players = (from player in LBoL.Core.Library.GetSelectablePlayers()
+			orderby player.Config.ShowOrder
+			select player).ToList();
 		jadeBoxTemplate.gameObject.SetActive(value: false);
 		for (int num = 0; num < 2; num++)
 		{
@@ -372,45 +379,6 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 				deckReturnButton.interactable = true;
 			});
 		}
-		PlayerUnit[] players = _players;
-		foreach (PlayerUnit player in players)
-		{
-			CharacterButtonWidget characterButtonWidget = UnityEngine.Object.Instantiate(characterSelectButtonTemplate, characterSelectPanel.transform);
-			_playerButtons.Add(player.Config, characterButtonWidget);
-			characterButtonWidget.GetComponent<Button>().onClick.AddListener(() =>
-			{
-				int num3 = _players.FindIndexOf((PlayerUnit p) => p.Id == player.Id);
-				SelectPlayer(num3, instant: true);
-				_currentPanelPhase = 2;
-				characterSelectPanel.blocksRaycasts = false;
-				backgroundManaGroup.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
-				Sequence s = DOTween.Sequence();
-				s.Append(characterSelectPanel.DOFade(0f, 0.2f).OnComplete(() =>
-				{
-					characterSelectPanel.gameObject.SetActive(value: false);
-					characterSelectPanel.blocksRaycasts = true;
-				})).Join(backgroundRotationRoot.DOLocalRotate(Vector3.zero, 0.4f).From(new Vector3(-66f, 0f, 0f))).Join(backgroundManaPanel.transform.DOScale(2.5f, 0.6f))
-					.Join(backgroundRotationRoot.DOScale(Vector3.one, 0.6f));
-				foreach (Transform value2 in backgroundManaList.Values)
-				{
-					value2.transform.localEulerAngles = Vector3.zero;
-					Image component = value2.GetChild(0).GetComponent<Image>();
-					s.Join(component.DOFade(0f, 0.6f).From(1f));
-				}
-				s.AppendCallback(() =>
-				{
-					characterPanelTopRoot.gameObject.SetActive(value: true);
-				}).Append(characterPanelTopRoot.DOFade(1f, 0.2f).From(0f)).Join(characterPanelBottomRoot.DOFade(1f, 0.2f).From(0f))
-					.Join(backgroundOuterRing.GetComponent<Image>().DOFade(0.2f, 0.2f).From(0f))
-					.Join(backgroundRotationRoot.DOLocalRotate(new Vector3(0f, 0f, (num3 - 1) * 72), 0.2f))
-					.SetUpdate(isIndependentUpdate: true);
-				foreach (Transform value3 in backgroundManaList.Values)
-				{
-					s.Join(value3.DOLocalRotate(new Vector3(0f, 0f, (num3 - 1) * -72), 0.2f));
-				}
-			});
-			characterButtonWidget.GetComponent<Image>().sprite = (headPicList.TryGetValue(player.Id, out var value) ? value : lockedHeadPic);
-		}
 		InitialForSeed();
 		InitialForPuzzle();
 		InitialForJadeBox();
@@ -441,65 +409,7 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 				deckHolder.gameObject.SetActive(value: false);
 			}));
 		});
-		reviewCharacterButton.onClick.AddListener(() =>
-		{
-			_currentPanelPhase = 1;
-			characterPanelTopRoot.blocksRaycasts = false;
-			Sequence s = DOTween.Sequence();
-			s.Append(characterPanelTopRoot.DOFade(0f, 0.2f).OnComplete(() =>
-			{
-				characterPanelTopRoot.gameObject.SetActive(value: false);
-				characterPanelTopRoot.blocksRaycasts = true;
-			})).Join(characterPanelBottomRoot.DOFade(0f, 0.2f).From(1f)).Join(backgroundRotationRoot.DOLocalRotate(new Vector3(-66f, 0f, 0f), 0.6f).From(Vector3.zero))
-				.Join(backgroundOuterRing.GetComponent<Image>().DOFade(0f, 0.2f).From(0.2f))
-				.Join(backgroundManaPanel.transform.DOScale(1f, 0.6f).From(2.5f))
-				.Join(backgroundRotationRoot.DOScale(new Vector3(1.3f, 1.8f, 1f), 0.6f).From(Vector3.one))
-				.Join(backgroundManaGroup.GetComponent<RectTransform>().DOAnchorPos(new Vector2(0f, 160f), 0.6f).From(Vector2.zero));
-			foreach (Transform value4 in backgroundManaList.Values)
-			{
-				s.Join(value4.DOLocalRotate(new Vector3(66f, 0f, 0f), 0.6f).From(Vector3.zero));
-				Image component = value4.GetChild(0).GetComponent<Image>();
-				s.Join(component.DOFade(1f, 0.6f).From(0f));
-			}
-			s.AppendCallback(() =>
-			{
-				foreach (var (playerUnitConfig2, characterButtonWidget3) in _playerButtons)
-				{
-					characterButtonWidget3.gameObject.SetActive(value: true);
-					characterButtonWidget3.gameObject.GetComponent<Image>().DOFade(1f, 0.2f).From(0f);
-					List<ManaColor> list = new List<ManaColor>();
-					foreach (ManaColor key in backgroundManaList.Keys)
-					{
-						if (playerUnitConfig2.InitialMana.HasColor(key))
-						{
-							list.Add(key);
-						}
-					}
-					Vector3 normalized = (backgroundManaList[list[1]].position - backgroundManaList[list[0]].position).normalized;
-					float num3 = Vector3.Distance(backgroundManaList[list[1]].position, backgroundManaList[list[0]].position);
-					characterButtonWidget3.transform.position = normalized * (num3 * 0.5f) + backgroundManaList[list[0]].position;
-				}
-				characterSelectPanel.gameObject.SetActive(value: true);
-			}).SetUpdate(isIndependentUpdate: true);
-			s.Append(characterSelectPanel.DOFade(1f, 0.2f).From(0f));
-		});
-		characterConfirmButton.onClick.AddListener(() =>
-		{
-			SelectDifficulty(1, immediate: true);
-			_currentPanelPhase = 3;
-			characterPanelRoot.DOKill();
-			difficultyPanelRoot.DOKill();
-			difficultyPanelBg.DOKill();
-			difficultyPanelRoot.gameObject.SetActive(value: true);
-			Sequence sequence = DOTween.Sequence();
-			sequence.Join(characterPanelRoot.DOFade(0f, 0.2f).From(1f));
-			sequence.Join(difficultyPanelRoot.DOFade(1f, 0.2f).From(0f));
-			sequence.Join(difficultyPanelBg.DOScaleY(1f, 0.4f).From(0f));
-			sequence.OnComplete(() =>
-			{
-				characterPanelRoot.gameObject.SetActive(value: false);
-			}).SetUpdate(isIndependentUpdate: true).SetTarget(characterPanelRoot);
-		});
+		characterConfirmButton.onClick.AddListener(ConfirmSelectCharacter);
 		returnButton.onClick.AddListener(() =>
 		{
 			switch (_currentPanelPhase)
@@ -622,18 +532,12 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		characterPanelRoot.alpha = 1f;
 		characterPanelTopRoot.alpha = 1f;
 		characterPanelBottomRoot.alpha = 1f;
-		characterSelectPanel.gameObject.SetActive(value: false);
 		backgroundManaPanel.gameObject.SetActive(value: true);
 		backgroundOuterRing.GetComponent<Image>().color = new Color(1f, 1f, 1f, 0.2f);
 		backgroundManaPanel.alpha = 1f;
 		backgroundManaGroup.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
 		backgroundRotationRoot.localEulerAngles = Vector3.zero;
 		backgroundManaPanel.transform.localScale = new Vector3(2.5f, 2.5f, 2.5f);
-		foreach (Transform value in backgroundManaList.Values)
-		{
-			value.localEulerAngles = Vector3.zero;
-			value.GetChild(0).GetComponent<Image>().DOFade(0f, 0f);
-		}
 		SelectPlayer(0, instant: true);
 		randomResultSwitch.IsOn = GameMaster.DefaultShowRandomResult;
 		GameDifficulty? gameDifficulty = null;
@@ -750,10 +654,10 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		int num = ((index > _playerIndex) ? 1 : (-1));
 		if (index == -1)
 		{
-			index = _players.Count() - 1;
+			index = _players.Count - 1;
 			num = -1;
 		}
-		if (index == _players.Count())
+		if (index == _players.Count)
 		{
 			index = 0;
 			num = 1;
@@ -768,19 +672,18 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		}
 		else
 		{
-			int num2 = 2;
 			for (int i = 0; i < 5; i++)
 			{
-				int num3 = i - num2 + index;
-				if (num3 < 0)
+				int num2 = i - 2 + index;
+				if (num2 < 0)
 				{
-					num3 += _players.Count();
+					num2 += _players.Count;
 				}
-				if (num3 >= _players.Count())
+				if (num2 >= _players.Count)
 				{
-					num3 -= _players.Count();
+					num2 -= _players.Count;
 				}
-				characterStandPicList[i].GetComponentInChildren<Image>().sprite = standPicList[_players[num3].Id];
+				characterStandPicList[i].GetComponentInChildren<Image>().sprite = standPicList[_players[num2].Id];
 				if (!instant)
 				{
 					if ((i == 0 && num == -1) || (i == 4 && num == 1))
@@ -796,33 +699,102 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 					characterStandPicList[i].DOFade(_standPicAlpha[i], 0.2f).From(_standPicAlpha[i + num]).SetUpdate(isIndependentUpdate: true);
 				}
 			}
+			_playerIndex = index;
+			_player = _players[index];
+			PlayerUnitConfig config = _player.Config;
 			if (instant)
 			{
-				foreach (Transform value in backgroundManaList.Values)
+				if (config.BasicRingOrder.HasValue)
 				{
-					value.transform.localEulerAngles = new Vector3(0f, 0f, (index - 1) * -72);
+					int value = config.BasicRingOrder.Value;
+					foreach (Transform value6 in backgroundManaList.Values)
+					{
+						value6.transform.localEulerAngles = new Vector3(0f, 0f, (value - 1) * -72);
+					}
+					backgroundRotationRoot.localEulerAngles = new Vector3(0f, 0f, (value - 1) * 72);
+					basicGroup.alpha = 1f;
+					nonBasicGroup.alpha = 0f;
+					_showingBasicRing = true;
 				}
-				backgroundRotationRoot.localEulerAngles = new Vector3(0f, 0f, (index - 1) * 72);
+				else
+				{
+					if (nonBasicManaSprites.TryGetValue(config.LeftColor, out var value2))
+					{
+						nonBasicLeftColor.sprite = value2;
+					}
+					if (nonBasicManaSprites.TryGetValue(config.RightColor, out value2))
+					{
+						nonBasicRightColor.sprite = value2;
+					}
+					basicGroup.alpha = 0f;
+					nonBasicGroup.alpha = 1f;
+					_showingBasicRing = false;
+				}
 			}
 			else
 			{
-				characterSetupRoot.alpha = 0f;
-				characterSetupRoot.DOKill();
-				characterSetupRoot.DOFade(1f, 0.2f).SetDelay(0.4f).SetUpdate(isIndependentUpdate: true);
-				foreach (Transform value2 in backgroundManaList.Values)
+				_nonBasicTween?.Complete(withCallbacks: true);
+				if (config.BasicRingOrder.HasValue)
 				{
-					value2.transform.DOComplete();
-					value2.transform.DOLocalRotate(new Vector3(0f, 0f, num * -72), 0.2f).SetRelative().SetUpdate(isIndependentUpdate: true);
+					if (!_showingBasicRing)
+					{
+						basicGroup.alpha = 1f;
+						nonBasicGroup.alpha = 0f;
+						_showingBasicRing = true;
+					}
+					int value3 = config.BasicRingOrder.Value;
+					foreach (Transform value7 in backgroundManaList.Values)
+					{
+						value7.transform.localEulerAngles = new Vector3(0f, 0f, (value3 - 1 - num) * -72);
+					}
+					backgroundRotationRoot.localEulerAngles = new Vector3(0f, 0f, (value3 - 1 - num) * 72);
+					foreach (Transform value8 in backgroundManaList.Values)
+					{
+						value8.transform.DOComplete();
+						value8.transform.DOLocalRotate(new Vector3(0f, 0f, num * -72), 0.2f).SetUpdate(isIndependentUpdate: true).SetRelative();
+					}
+					backgroundRotationRoot.DOComplete();
+					backgroundRotationRoot.DOLocalRotate(new Vector3(0f, 0f, num * 72), 0.2f).SetUpdate(isIndependentUpdate: true).SetRelative();
 				}
-				backgroundRotationRoot.DOComplete();
-				backgroundRotationRoot.DOLocalRotate(new Vector3(0f, 0f, num * 72), 0.2f).SetRelative().SetUpdate(isIndependentUpdate: true);
+				else if (_showingBasicRing)
+				{
+					_nonBasicTween = DOTween.Sequence().Append(basicGroup.DOFade(0f, 0.2f)).Append(nonBasicGroup.DOFade(1f, 0.2f))
+						.SetUpdate(isIndependentUpdate: true);
+					if (nonBasicManaSprites.TryGetValue(config.LeftColor, out var value4))
+					{
+						nonBasicLeftColor.sprite = value4;
+					}
+					if (nonBasicManaSprites.TryGetValue(config.RightColor, out value4))
+					{
+						nonBasicRightColor.sprite = value4;
+					}
+					_showingBasicRing = false;
+				}
+				else
+				{
+					_nonBasicTween = DOTween.Sequence().Join(nonBasicLeftColor.DOFade(0f, 0.2f)).Join(nonBasicRightColor.DOFade(0f, 0.2f))
+						.AppendCallback(() =>
+						{
+							if (nonBasicManaSprites.TryGetValue(config.LeftColor, out var value5))
+							{
+								nonBasicLeftColor.sprite = value5;
+							}
+							if (nonBasicManaSprites.TryGetValue(config.RightColor, out value5))
+							{
+								nonBasicRightColor.sprite = value5;
+							}
+						})
+						.Append(nonBasicLeftColor.DOFade(1f, 0.2f))
+						.Join(nonBasicRightColor.DOFade(1f, 0.2f))
+						.SetUpdate(isIndependentUpdate: true);
+				}
+				characterSetupRoot.DOKill();
+				characterSetupRoot.alpha = 0f;
+				characterSetupRoot.DOFade(1f, 0.2f).SetDelay(0.4f).SetUpdate(isIndependentUpdate: true);
 			}
-			_playerIndex = index;
-			_player = _players[index];
 			mainStandPic.sprite = standPicList[_player.Id];
 			mainStandPicShadow.sprite = standPicList[_player.Id];
 			_typeCandidate = null;
-			PlayerUnitConfig config = _player.Config;
 			_typeCandidates = new TypeCandidate[2]
 			{
 				new TypeCandidate
@@ -953,13 +925,13 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 			}
 			if (index > _difficultyIndex)
 			{
-				difficultyGroups[index].FadeIn(tweenMoveX, tweenTime);
-				difficultyGroups[_difficultyIndex].FadeOut(0f - tweenMoveX, tweenTime);
+				difficultyGroups[index].FadeIn(1000f, 0.3f);
+				difficultyGroups[_difficultyIndex].FadeOut(-1000f, 0.3f);
 			}
 			else
 			{
-				difficultyGroups[index].FadeIn(0f - tweenMoveX, tweenTime);
-				difficultyGroups[_difficultyIndex].FadeOut(tweenMoveX, tweenTime);
+				difficultyGroups[index].FadeIn(-1000f, 0.3f);
+				difficultyGroups[_difficultyIndex].FadeOut(1000f, 0.3f);
 			}
 		}
 		_difficultyIndex = index;
@@ -1013,6 +985,46 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		VnPanel panel = UiManager.GetPanel<VnPanel>();
 		panel.ResetComic();
 		panel.RunDialog("Opening", new DialogStorage(), new Yarn.Library());
+	}
+
+	private void ConfirmSelectCharacter()
+	{
+		GameRunRecordSaveData gameRunRecordSaveData = GameMaster.GetGameRunHistory().LastOrDefault();
+		PuzzleFlag key;
+		PuzzleToggleWidget value;
+		if (gameRunRecordSaveData != null)
+		{
+			SelectDifficulty((int)gameRunRecordSaveData.Difficulty, immediate: true);
+			foreach (KeyValuePair<PuzzleFlag, PuzzleToggleWidget> puzzleToggle in _puzzleToggles)
+			{
+				puzzleToggle.Deconstruct(out key, out value);
+				PuzzleFlag puzzleFlag = key;
+				PuzzleToggleWidget puzzleToggleWidget = value;
+				puzzleToggleWidget.toggle.isOn = !puzzleToggleWidget.IsLock && gameRunRecordSaveData.Puzzles.HasFlag(puzzleFlag);
+			}
+		}
+		else
+		{
+			SelectDifficulty(1, immediate: true);
+			foreach (KeyValuePair<PuzzleFlag, PuzzleToggleWidget> puzzleToggle2 in _puzzleToggles)
+			{
+				puzzleToggle2.Deconstruct(out key, out value);
+				value.toggle.isOn = false;
+			}
+		}
+		_currentPanelPhase = 3;
+		characterPanelRoot.DOKill();
+		difficultyPanelRoot.DOKill();
+		difficultyPanelBg.DOKill();
+		difficultyPanelRoot.gameObject.SetActive(value: true);
+		Sequence sequence = DOTween.Sequence();
+		sequence.Join(characterPanelRoot.DOFade(0f, 0.2f).From(1f));
+		sequence.Join(difficultyPanelRoot.DOFade(1f, 0.2f).From(0f));
+		sequence.Join(difficultyPanelBg.DOScaleY(1f, 0.4f).From(0f));
+		sequence.OnComplete(() =>
+		{
+			characterPanelRoot.gameObject.SetActive(value: false);
+		}).SetUpdate(isIndependentUpdate: true).SetTarget(characterPanelRoot);
 	}
 
 	private void InitialForPuzzle()

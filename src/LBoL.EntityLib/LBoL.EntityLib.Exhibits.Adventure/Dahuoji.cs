@@ -53,7 +53,13 @@ public sealed class Dahuoji : Exhibit
 				int? duration = Value1;
 				yield return new ApplyStatusEffectAction<Vulnerable>(unit2, null, duration);
 				Counter = 1;
+				Blackout = true;
 			}
 		}
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
 	}
 }

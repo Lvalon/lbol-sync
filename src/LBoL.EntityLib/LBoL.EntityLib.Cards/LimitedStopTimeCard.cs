@@ -22,13 +22,11 @@ public abstract class LimitedStopTimeCard : Card
 
 	public bool Limited { get; set; } = true;
 
-	private string ExtraDescription1 => LocalizeProperty("ExtraDescription1", decorated: true);
-
 	protected override string GetBaseDescription()
 	{
 		if (!Limited)
 		{
-			return ExtraDescription1;
+			return GetExtraDescription1;
 		}
 		return base.GetBaseDescription();
 	}

@@ -44,7 +44,7 @@ public sealed class LangTiangou : EnemyUnit
 		{
 		case MoveType.AttackDefend:
 			yield return AttackMove(GetMove(1), Gun2, Damage1, 1, isAccuracy: false, "Instant", withSpell: true);
-			yield return DefendMove(this, null, Defend, 0, 0, cast: false);
+			yield return DefendMove(this, null, Defend);
 			break;
 		case MoveType.AttackDebuff:
 		{

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DG.Tweening;
 using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Cards;
@@ -52,7 +53,11 @@ public class TooltipsLayer : UiPanel
 	private RectTransform CreateReferenceCardWidget(RectTransform tooltipTrans, Card relativeCard)
 	{
 		CardWidget cardWidget = UnityEngine.Object.Instantiate(cardTemplate, tooltipTrans);
-		cardWidget.GetComponent<CanvasGroup>().blocksRaycasts = false;
+		CanvasGroup component = cardWidget.GetComponent<CanvasGroup>();
+		component.blocksRaycasts = false;
+		component.DOFade(1f, 0.1f).From(0f).SetDelay(0.2f)
+			.SetUpdate(isIndependentUpdate: true)
+			.SetTarget(cardWidget);
 		cardWidget.Card = relativeCard;
 		RectTransform rectTransform = cardWidget.RectTransform;
 		rectTransform.localScale = new Vector3(0.85f, 0.85f, 1f);

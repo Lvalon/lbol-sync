@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using JetBrains.Annotations;
+using LBoL.Base;
+using LBoL.Base.Extensions;
 using LBoL.ConfigData;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
@@ -52,9 +55,27 @@ public abstract class Doll : GameEntity
 
 	private readonly WeakReference<PlayerUnit> _owner = new WeakReference<PlayerUnit>(null);
 
+	private Unit _pendingTarget;
+
 	internal override GameEventPriority DefaultEventPriority => GameEventPriority.ConfigDefault;
 
 	public DollConfig Config { get; protected set; }
+
+	[UsedImplicitly]
+	public virtual DamageInfo Damage => DamageInfo.Attack(ConfigDamage);
+
+	public int ConfigDamage
+	{
+		get
+		{
+			int? damage = Config.Damage;
+			if (damage.HasValue)
+			{
+				return damage.GetValueOrDefault();
+			}
+			throw new InvalidDataException("<" + DebugName + "> has empty damage config");
+		}
+	}
 
 	public int Value1
 	{
@@ -87,9 +108,17 @@ public abstract class Doll : GameEntity
 		}
 	}
 
-	public int ActiveMagic => Config.ActiveMagic;
+	public bool Usable => Config.Usable;
 
 	public bool HasMagic => Config.HasMagic;
+
+	public int InitialMagic => Config.InitialMagic;
+
+	public int MagicCost => Config.MagicCost;
+
+	public int MaxMagic => Config.MaxMagic;
+
+	public ManaGroup Mana => Config.Mana ?? throw new InvalidDataException("<" + Id + "> has empty Mana config");
 
 	public virtual int? UpCounter => null;
 
@@ -117,7 +146,25 @@ public abstract class Doll : GameEntity
 
 	public BattleController Battle => Owner?.Battle;
 
-	public bool Usable { get; set; }
+	public TargetType TargetType { get; protected set; }
+
+	public string GunName { get; protected set; }
+
+	public Unit PendingTarget
+	{
+		get
+		{
+			return _pendingTarget;
+		}
+		set
+		{
+			if (value != _pendingTarget)
+			{
+				_pendingTarget = value;
+				NotifyChanged();
+			}
+		}
+	}
 
 	public event Action PassiveActivating;
 
@@ -136,6 +183,7 @@ public abstract class Doll : GameEntity
 		{
 			throw new InvalidDataException("Cannot find doll config for <" + Id + ">");
 		}
+		Magic = InitialMagic;
 	}
 
 	public IEnumerable<IDisplayWord> EnumerateDisplayWords(bool verbose)
@@ -150,12 +198,19 @@ public abstract class Doll : GameEntity
 
 	protected int CalculateDamage(DamageInfo damage)
 	{
-		PlayerUnit owner = Owner;
-		return owner.Battle.CalculateDamage(this, owner, null, damage);
+		if (Owner == null)
+		{
+			return damage.Damage.RoundToInt(MidpointRounding.AwayFromZero);
+		}
+		return Owner.Battle.CalculateDamage(this, Owner, null, damage);
 	}
 
 	protected int CalculateBlock(BlockInfo block)
 	{
+		if (Owner == null)
+		{
+			return block.Block;
+		}
 		return Owner.Battle.CalculateBlockShield(this, block.Block, 0f, block.Type).block;
 	}
 
@@ -242,7 +297,10 @@ public abstract class Doll : GameEntity
 
 	protected virtual IEnumerable<BattleAction> PassiveActions()
 	{
-		return null;
+		if (HasMagic)
+		{
+			yield return new DollGainMagicAction(this, 1);
+		}
 	}
 
 	internal IEnumerable<BattleAction> GetActiveActions(List<DamageAction> damageActions)
@@ -257,21 +315,7 @@ public abstract class Doll : GameEntity
 		}
 	}
 
-	protected abstract IEnumerable<BattleAction> ActiveActions();
-
-	internal IEnumerable<BattleAction> GetUseActions(List<DamageAction> damageActions)
-	{
-		foreach (BattleAction item2 in UseActions())
-		{
-			if (item2 is DamageAction item)
-			{
-				damageActions.Add(item);
-			}
-			yield return item2;
-		}
-	}
-
-	protected virtual IEnumerable<BattleAction> UseActions()
+	protected virtual IEnumerable<BattleAction> ActiveActions()
 	{
 		return null;
 	}
@@ -284,5 +328,40 @@ public abstract class Doll : GameEntity
 	protected void NotifyActiveActivating()
 	{
 		ActiveActivating?.Invoke();
+	}
+
+	public bool ConsumeMagic(int magic)
+	{
+		Magic -= magic;
+		if (Magic >= 0)
+		{
+			return true;
+		}
+		Magic = 0;
+		return false;
+	}
+
+	internal IEnumerable<BattleAction> GetActions(UnitSelector selector, IList<DamageAction> damageActions)
+	{
+		if (selector.Type == TargetType.SingleEnemy)
+		{
+			PendingTarget = selector.SelectedEnemy;
+		}
+		foreach (BattleAction item2 in Actions(selector))
+		{
+			if (item2 is DamageAction item)
+			{
+				damageActions.Add(item);
+			}
+			yield return item2;
+		}
+		PendingTarget = null;
+	}
+
+	protected abstract IEnumerable<BattleAction> Actions(UnitSelector selector);
+
+	public virtual IEnumerable<BattleAction> OnRemove()
+	{
+		return null;
 	}
 }

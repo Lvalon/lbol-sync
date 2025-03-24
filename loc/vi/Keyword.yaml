@@ -37,7 +37,8 @@ Exile:
 Echo:
   Name: Vang Vọng
   Description: Sau khi được chơi, nếu lá này không phải một |Bản Sao|, sao chép một
-    lá y hệt như nó lên tay. Lá mới sở hữu |Trục Xuất| và mất |Vang Vọng|.
+    lá y hệt như nó lên tay. Lá mới sở hữu |Trục Xuất| và xóa bỏ |Vang Vọng| trên
+    cả hai lá.
 Ethereal:
   Name: Hư Vô
   Description: Sau khi kết thúc lượt, |Trục Xuất| lá này nếu nó vẫn còn trên tay.
@@ -77,12 +78,12 @@ XCost:
     \ dưới bên trái màn hình)"
 Synergy:
   Name: Tổng Hợp Y
-  Description: Cho mỗi Y mana được sử dụng để kích hoạt lá bài, lặp lại hiệu ứng ghi
-    trên lá 1 lần.
+  Description: Với mỗi Y mana tiêu hao để chơi lá bài này, lặp lại hiệu ứng ghi trên
+    lá bài đó 1 lần.
 Scry:
   Name: Tiên Đoán X
-  Description: Nhìn trước X lá bài ở mặt trên của bài bốc. Bất cứ lá nào trong số
-    những lá đó đều có thể được cho vào Chồng Bài Bỏ.
+  Description: Nhìn trước X lá bài ở nằm ở phía trên cùng của Chồng Bài Bốc. Chọn
+    một lượng tùy ý lá trong số chúng để đưa vào trong Chồng Bài Bỏ.
 Purify:
   Name: Thanh Tẩy X
   Description: Thanh tẩy X Mana thuộc Mana màu hiện có nhiều nhất thành <sprite="ManaSprite"
@@ -120,10 +121,6 @@ Overdrive:
   Name: Quá Tải X
   Description: Khi Người Chơi có ít nhất X |Trữ Năng|, tiêu hao lượng |Trữ Năng| ấy
     để kích hoạt hiệu ứng.
-GamerunInitial:
-  Name: Bài Khởi Đầu
-  Description: Đánh dấu những lá Bài Khởi Đầu (Không hiện hiệu ứng này lên cho những
-    người chơi).
 CopyHint:
   Name: Bản Sao
   Description: Một |Bản Sao| của một lá bài được thêm vào trận đấu. Các |Bản Sao|
@@ -150,8 +147,8 @@ Battlefield:
   Name: Chiến Trường
 NaturalTurn:
   Name: Lượt Thường
-  Description: "|Lượt Thường| trái ngược với |Lượt Phụ|.\nMỗi phe chỉ có duy nhất\
-    \ một |Lượt Thường| cho mỗi vòng trong trận đấu."
+  Description: "|Lượt Thường| trái ngược với |Lượt Phụ|.\nMỗi đơn vị chỉ có duy nhất\
+    \ một |Lượt Thường| cho mỗi vòng."
 Loyalty:
   Name: Trợ Sức
   Description: "Được sử dụng để kích hoạt |a:Kỹ Năng Chủ Động| và |u:Tuyệt Kỹ|.\n\
@@ -159,20 +156,12 @@ Loyalty:
     \ khỏi trận đấu."
 Deploy:
   Name: Triển Khai
-  Description: "Đặt một con rối lên chiến trường.\nNếu mọi vị trí đã đầy, con rối\
-    \ cũ nhất sẽ kích hoạt |Kỹ Năng Kiểm Soát| của nó và |Rút Lui| khỏi chiến trường."
+  Description: "Đặt một con rối lên chiến trường.\nNếu mọi vị trí đặt rối đã đầy,\
+    \ hành động này sẽ không có hiệu lực."
 FriendCard:
   Name: Đồng Đội
   Description: Sau khi được triệu hồi, |Đồng Đội| có thể hỗ trợ một số hiệu ứng khác
     nhau.
-Magic:
-  Name: Ma Lực
-  Description: Khi tích đủ số lượng, tiêu thụ |Ma Lực| để kích hoạt |Kỹ Năng Kiểm
-    Soát| của con rối.
-Leave:
-  Description: Kích hoạt |Kỹ Năng Kiểm Soát| của con rối và loại bỏ chúng khỏi chiến
-    trường.
-  Name: Rút Lui
 HybridCost:
   Name: Song Sắc Phí
   Description: Mana của một trong hai màu có thể được dùng để chi trả cho |Song Sắc
@@ -188,3 +177,38 @@ Plentiful:
   Name: Dồi Dào
   Description: "Khi được bốc, nhận một lượng mana nhất định.\nHiệu lực duy nhất một\
     \ lần mỗi lượt."
+EternalEcho:
+  Name: Vang Vọng Bất Tận
+  Description: Sau khi được chơi, nếu lá này không phải một |Bản Sao|, sao chép một
+    lá y hệt như nó lên tay. Lá mới sở hữu thuộc tính |Trục Xuất|.
+FollowCard:
+  Name: Liên Tiếp
+  Description: 'Các lá |Liên Tiếp| có thể được kích hoạt khi trong nằm Chồng Bài Bốc
+    thông qua hiệu ứng Đánh Liên Tiếp.'
+DreamCard:
+  Name: Trong Mộng
+  Description: Mỗi khi tráo một Chồng Bài Bốc mới, chọn tối đa một lá từ tất cả những
+    lá |Trong Mộng| và chuyển nó lên tay.
+FollowAttack:
+  Name: Đánh Liên Tiếp
+  Description: Chọn lá |Liên Tiếp| nằm ở vị trí gần trên cùng nhất trong Chồng Bài
+    Bốc, kích hoạt lá đó cùng với hiệu ứng của lá bài này.
+Dream:
+  Name: Nhập Mộng X
+  Description: "Chuyển X lá bài nằm ở phía trên cùng của Chồng Bài Bốc vào trong Chồng\
+    \ Bài Bỏ, chúng trở thành những lá |Trong Mộng|.\nKhi trộn một Chồng Bài Bốc mới,\
+    \ chọn tối đa 1 lá từ tất cả những lá |Trong Mộng| và chuyển nó lên tay."
+Promote:
+  Description: "Tăng sức mạnh cho một Con Rối.\nChọn 1 từ 3 hiệu ứng cường hóa ngẫu\
+    \ nhiên để phong cấp."
+  Name: Phong Cấp
+Yinyang:
+  Name: Lá Âm Dương Ngọc
+  Description: Đây là một lá bài nhóm Âm Dương Ngọc.
+Kicker:
+  Name: Phụ Trội X
+  Description: "Có thể chi trả thêm mana khi chơi lá bài này.\n(Thiết lập lượng mana\
+    \ tiêu thụ bằng thanh mana ở góc dưới bên trái màn hình)"
+GamerunInitial:
+  Name: Lá Khởi Điểm
+  Description: Người chơi sẽ không nhìn thấy ký hiệu của lá Khởi Điểm.

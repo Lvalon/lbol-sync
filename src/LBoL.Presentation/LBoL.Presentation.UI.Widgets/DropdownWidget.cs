@@ -10,8 +10,7 @@ public class DropdownWidget : CommonButtonWidget
 	[SerializeField]
 	private Image cursor;
 
-	[SerializeField]
-	private TMP_Dropdown dropdown;
+	public TMP_Dropdown dropdown;
 
 	private bool _isOn;
 

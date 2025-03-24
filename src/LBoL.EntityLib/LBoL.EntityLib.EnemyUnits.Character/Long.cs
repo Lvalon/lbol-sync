@@ -6,6 +6,7 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
+using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 using LBoL.EntityLib.Cards.Enemy;
 using LBoL.EntityLib.StatusEffects.Enemy;
@@ -18,11 +19,18 @@ public sealed class Long : EnemyUnit
 {
 	private enum MoveType
 	{
-		ShootAddCard,
 		ShootGraze,
+		ShootAddCard,
+		BuffAddCard,
 		Spell,
 		Escape
 	}
+
+	private bool _paperChatOnce;
+
+	private int _paperCountDown;
+
+	private MoveType LastAttack { get; set; }
 
 	private MoveType Next { get; set; }
 
@@ -32,9 +40,11 @@ public sealed class Long : EnemyUnit
 
 	protected override void OnEnterBattle(BattleController battle)
 	{
-		Next = MoveType.ShootAddCard;
+		MoveType lastAttack = (Next = MoveType.ShootAddCard);
+		LastAttack = lastAttack;
+		_paperCountDown = 2;
 		CountDown = 3;
-		switch (GameRun.Player.Id)
+		switch (battle.Player.Id)
 		{
 		case "Reimu":
 			SpecialReport = typeof(AyaNewsReimuSp);
@@ -51,6 +61,9 @@ public sealed class Long : EnemyUnit
 		case "Koishi":
 			SpecialReport = typeof(AyaNewsKoishiSp);
 			break;
+		case "Alice":
+			SpecialReport = typeof(AyaNewsAliceSp);
+			break;
 		default:
 			SpecialReport = typeof(AyaNewsReimuSp);
 			Debug.LogWarning("This character needs a new special report in Aya battle.");
@@ -63,14 +76,9 @@ public sealed class Long : EnemyUnit
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
 	{
-		switch (Difficulty)
+		if (GameRun.Difficulty == GameDifficulty.Lunatic)
 		{
-		case GameDifficulty.Hard:
 			yield return new ApplyStatusEffectAction<LongLight>(this, 1);
-			break;
-		case GameDifficulty.Lunatic:
-			yield return new ApplyStatusEffectAction<LongLight>(this, 2);
-			break;
 		}
 		yield return new AddCardsToHandAction(Library.CreateCards<Bribery>(1));
 	}
@@ -87,7 +95,7 @@ public sealed class Long : EnemyUnit
 			Next = MoveType.Escape;
 			if (IsInTurn)
 			{
-				Debug.LogError("放水不应该在龙的回合内施加给她。");
+				Debug.LogError("LongEscape should not add to Long during her turn.");
 			}
 			else
 			{
@@ -122,7 +130,53 @@ public sealed class Long : EnemyUnit
 		yield return new ApplyStatusEffectAction<LongLight>(this, 1);
 		if (!Battle.EnumerateAllCardsButExile().Any((Card card) => card is Bribery))
 		{
-			yield return new AddCardsToHandAction(Library.CreateCards<Bribery>(1));
+			yield return new AddCardsToDiscardAction(Library.CreateCard<Bribery>());
+		}
+	}
+
+	private IEnumerable<BattleAction> AddPapersAction()
+	{
+		if (!_paperChatOnce)
+		{
+			PlayerUnit player = Battle.Player;
+			string text = (player.HasHomeName ? player.GetHomeName() : "Chat.LongPlace".Localize());
+			yield return PerformAction.Chat(this, "Chat.LongPaper".LocalizeFormat(text), 3f, 0f, 1.5f);
+		}
+		yield return PerformAction.Animation(this, "defend", 0.5f);
+		int lightLevel = LightLevel;
+		List<Card> list = ((lightLevel >= 3) ? new List<Card>
+		{
+			Library.CreateCard<AyaNews>(),
+			Library.CreateCard(SpecialReport),
+			Library.CreateCard<AyaNews>()
+		} : (lightLevel switch
+		{
+			0 => new List<Card>
+			{
+				Library.CreateCard<HatateNews>(),
+				Library.CreateCard<AyaNews>(),
+				Library.CreateCard<HatateNews>()
+			}, 
+			1 => new List<Card>
+			{
+				Library.CreateCard<AyaNews>(),
+				Library.CreateCard<HatateNews>(),
+				Library.CreateCard<AyaNews>()
+			}, 
+			2 => new List<Card>
+			{
+				Library.CreateCard<HatateNews>(),
+				Library.CreateCard(SpecialReport),
+				Library.CreateCard<AyaNews>()
+			}, 
+			_ => null, 
+		}));
+		List<Card> cards = list;
+		yield return new AddCardsToDiscardAction(cards);
+		if (!_paperChatOnce)
+		{
+			_paperChatOnce = true;
+			yield return PerformAction.Chat(Battle.Player, "Chat.LongPaperPlayer".Localize(), 3f, 0f, 1.5f);
 		}
 	}
 
@@ -139,38 +193,28 @@ public sealed class Long : EnemyUnit
 		{
 		case MoveType.ShootAddCard:
 		{
-			yield return AttackMove(GetMove(0), Gun1, Damage1 + 2 * LightLevel, 3, isAccuracy: false, "Instant", withSpell: true);
+			yield return AttackMove(GetMove(0), Gun1, Damage1, 3, isAccuracy: false, "Instant", withSpell: true);
 			int lightLevel = LightLevel;
-			Card[] array = ((lightLevel >= 4) ? new Card[4]
+			Card[] array = ((lightLevel >= 3) ? new Card[3]
 			{
+				Library.CreateCard<Yueguang>(),
 				Library.CreateCard<Xuanguang>(),
-				Library.CreateCard<AyaNews>(),
-				Library.CreateCard(SpecialReport),
-				Library.CreateCard<Xuanguang>()
+				Library.CreateCard<Riguang>()
 			} : (lightLevel switch
 			{
-				0 => new Card[3]
+				0 => new Card[2]
 				{
 					Library.CreateCard<Xingguang>(),
-					Library.CreateCard<AyaNews>(),
 					Library.CreateCard<Xingguang>()
 				}, 
-				1 => new Card[3]
+				1 => new Card[2]
 				{
 					Library.CreateCard<Xingguang>(),
-					Library.CreateCard<AyaNews>(),
 					Library.CreateCard<Xuanguang>()
 				}, 
-				2 => new Card[3]
+				2 => new Card[2]
 				{
-					Library.CreateCard<Xingguang>(),
-					Library.CreateCard(SpecialReport),
-					Library.CreateCard<Xuanguang>()
-				}, 
-				3 => new Card[3]
-				{
-					Library.CreateCard<Xuanguang>(),
-					Library.CreateCard(SpecialReport),
+					Library.CreateCard<Riguang>(),
 					Library.CreateCard<Xuanguang>()
 				}, 
 				_ => null, 
@@ -180,11 +224,15 @@ public sealed class Long : EnemyUnit
 			break;
 		}
 		case MoveType.ShootGraze:
-			yield return AttackMove(GetMove(1), Gun2, Damage2 + 2 * LightLevel, 2, isAccuracy: false, "Instant", withSpell: true);
+			yield return AttackMove(GetMove(1), Gun2, Damage2, 2, isAccuracy: false, "Instant", withSpell: true);
 			yield return DefendMove(this, null, 0, 0, 3, cast: false);
 			break;
+		case MoveType.BuffAddCard:
+			yield return new SimpleEnemyMove(Intention.AddCard().WithMoveName(GetMove(5)), AddPapersAction());
+			yield return PositiveMove(null, typeof(Firepower), Power);
+			break;
 		case MoveType.Spell:
-			yield return new SimpleEnemyMove(Intention.SpellCard(GetSpellCardName(2, 3), Damage3 + 4 * LightLevel, isAccuracy: true), SpellActions());
+			yield return new SimpleEnemyMove(Intention.SpellCard(GetSpellCardName(2, 3), Damage3, isAccuracy: true), SpellActions());
 			break;
 		case MoveType.Escape:
 			yield return new SimpleEnemyMove(Intention.SpellCard(GetSpellCardName(null, 4)), EscapeActions());
@@ -218,11 +266,24 @@ public sealed class Long : EnemyUnit
 		if (CountDown <= 0)
 		{
 			Next = MoveType.Spell;
-			CountDown = 4;
+			CountDown = EnemyMoveRng.NextInt(4, 5);
+			return;
+		}
+		_paperCountDown--;
+		if (_paperCountDown <= 0)
+		{
+			Next = MoveType.BuffAddCard;
+			_paperCountDown = EnemyMoveRng.NextInt(3, 4);
+		}
+		else if (LastAttack == MoveType.ShootAddCard)
+		{
+			MoveType lastAttack = (Next = MoveType.ShootGraze);
+			LastAttack = lastAttack;
 		}
 		else
 		{
-			Next = ((CountDown == 2) ? MoveType.ShootGraze : MoveType.ShootAddCard);
+			MoveType lastAttack = (Next = MoveType.ShootAddCard);
+			LastAttack = lastAttack;
 		}
 	}
 }

@@ -68,6 +68,10 @@ public class StartupSelectLocalePanel : UiPanel<Locale>
 		{
 			Locale.Uk,
 			"Please select game language:"
+		},
+		{
+			Locale.Hu,
+			"Please select game language:"
 		}
 	};
 
@@ -127,6 +131,10 @@ public class StartupSelectLocalePanel : UiPanel<Locale>
 		},
 		{
 			Locale.Uk,
+			"Confirm"
+		},
+		{
+			Locale.Hu,
 			"Confirm"
 		}
 	};

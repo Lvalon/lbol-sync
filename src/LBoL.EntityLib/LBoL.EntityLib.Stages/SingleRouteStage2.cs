@@ -34,6 +34,6 @@ public sealed class SingleRouteStage2 : Stage
 
 	public override GameMap CreateMap()
 	{
-		return GameMap.CreateSingleRoute(Boss.Id, StationType.Enemy, StationType.Boss);
+		return GameMap.CreateSingleRoute(Boss.Id, StationType.Boss);
 	}
 }

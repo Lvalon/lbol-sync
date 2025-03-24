@@ -3,9 +3,7 @@ using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
-using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
-using LBoL.Core.StatusEffects;
 using LBoL.EntityLib.StatusEffects.Koishi;
 
 namespace LBoL.EntityLib.Cards.Character.Koishi;
@@ -13,28 +11,27 @@ namespace LBoL.EntityLib.Cards.Character.Koishi;
 [UsedImplicitly]
 public sealed class FlowerGone : Card
 {
-	private string ExtraDescription1 => LocalizeProperty("ExtraDescription1", decorated: true);
-
-	protected override string GetBaseDescription()
+	public override bool Triggered
 	{
-		if (Battle == null)
+		get
 		{
-			return base.GetBaseDescription();
+			if (Battle != null)
+			{
+				return Battle.Player.HasStatusEffect<MoodPeace>();
+			}
+			return false;
 		}
-		if (!Battle.Player.HasStatusEffect<MoodPeace>())
-		{
-			return ExtraDescription1;
-		}
-		return base.GetBaseDescription();
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return DefenseAction();
-		if (Battle.Player.HasStatusEffect<MoodPeace>())
+		if (TriggeredAnyhow)
 		{
-			yield return BuffAction<Spirit>(Value1);
-			yield return new ExileCardAction(this);
+			yield return DefenseAction(0, Shield.Shield);
+		}
+		else
+		{
+			yield return DefenseAction(Block.Block, 0);
 		}
 	}
 }

@@ -37,7 +37,7 @@ public sealed class StartPlayerTurnAction : SimpleAction
 		yield return CreatePhase("Viewer", () =>
 		{
 		}, hasViewer: true);
-		yield return CreatePhase("LoseBlock", () =>
+		yield return CreatePhase("LoseBlockGraze", () =>
 		{
 			SuperExtraTurn statusEffect = Unit.GetStatusEffect<SuperExtraTurn>();
 			if (statusEffect == null || !statusEffect.IsInExtraTurnByThis)
@@ -55,6 +55,10 @@ public sealed class StartPlayerTurnAction : SimpleAction
 				else
 				{
 					React(new LoseBlockShieldAction(Unit, Unit.Block, 0), null, ActionCause.TurnStart);
+				}
+				if (!Unit.IsExtraTurn && !Unit.HasStatusEffect<WindGirl>())
+				{
+					Unit.GetStatusEffect<Graze>()?.LoseGraze();
 				}
 			}
 		});

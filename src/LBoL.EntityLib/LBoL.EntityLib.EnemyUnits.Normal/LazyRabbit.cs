@@ -87,24 +87,32 @@ public sealed class LazyRabbit : EnemyUnit
 		DamageAction damageAction = new DamageAction(this, Battle.Player, DamageInfo.Attack(BaseDamage), Gun1, GunType.First);
 		damageActions.Add(damageAction);
 		yield return damageAction;
-		DamageAction damageAction2 = new DamageAction(this, Battle.Player, DamageInfo.Attack(BaseDamage), "Instant", GunType.Middle);
-		damageActions.Add(damageAction2);
-		yield return damageAction2;
-		DamageAction damageAction3 = new DamageAction(this, Battle.Player, DamageInfo.Attack(BaseDamage * 2, isAccuracy: true), "Instant", GunType.Last);
-		damageActions.Add(damageAction3);
-		yield return damageAction3;
-		yield return new StatisticalTotalDamageAction(damageActions);
-		BaseDamage++;
+		if (!Battle.BattleShouldEnd && !IsNotAlive)
+		{
+			DamageAction damageAction2 = new DamageAction(this, Battle.Player, DamageInfo.Attack(BaseDamage), "Instant", GunType.Middle);
+			damageActions.Add(damageAction2);
+			yield return damageAction2;
+			if (!Battle.BattleShouldEnd && !IsNotAlive)
+			{
+				DamageAction damageAction3 = new DamageAction(this, Battle.Player, DamageInfo.Attack(BaseDamage * 2, isAccuracy: true), "Instant", GunType.Last);
+				damageActions.Add(damageAction3);
+				yield return damageAction3;
+				yield return new StatisticalTotalDamageAction(damageActions);
+				BaseDamage++;
+			}
+		}
 	}
 
 	private IEnumerable<BattleAction> DoNothingActions()
 	{
 		yield return new EnemyMoveAction(this, GetMove(0));
+		yield return PerformAction.Animation(this, "shoot2", 1f);
 	}
 
 	private IEnumerable<BattleAction> BuffActions()
 	{
 		yield return new EnemyMoveAction(this, GetMove(2));
+		yield return PerformAction.Animation(this, "shoot3");
 		foreach (EnemyUnit allAliveEnemy in AllAliveEnemies)
 		{
 			EnemyTuanzi statusEffect = allAliveEnemy.GetStatusEffect<EnemyTuanzi>();

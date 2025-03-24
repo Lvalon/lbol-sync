@@ -1,6 +1,5 @@
 Game:
   Hp: ライフ
-  PowerPoint: パワー
   Money: 資金力
   Card: カード
   Level: フロア
@@ -39,32 +38,36 @@ Game:
   InTurn: ターン内
   OutTurn: ターン外
   NotInThatTurn: 無効：目標ターンに達していない
-  RoundCounter: ターン {0}
+  RoundCounter: 第{0}ラウンド
   PlayerNameTurn: '{0}のターン'
   PlayerNameTurnCounter: '{0}の第{1}ターン'
   TopSuffix: 一番上
   BottomSuffix: 一番下
   TopBottomSuffix: 一番上/下
   UnknownCard: 未発見のカード
+  FollowCardOnly: 追撃カードのみ表示
+  OtherCards: その他 
+  DreamCardOnly: 夢境カードのみ表示
+  IllustratorOrder: イラストレーター順
 Explain:
   Title: 説明
   RemiliaMeet: "1．同じコストのカードに置き換えられる。\n2．交換の際、カードのアップグレード状態は維持される。"
   SaveWhenSelect: 選んだ時点でセーブされる。
-  LoseShinning: 操作キャラクターの専用カードは対応する展示物を持っていなくても出現する。
+  LoseShinning: 操作キャラクターの専用カードは対応する展示品を持っていなくても出現する。
   ShinmyoumaruForge: "1.攻撃カードは攻撃カードに、防御カードは防御カードに変化する。\n2.交換の際、カードのアップグレード状態は維持される。"
   RollCard: "カード報酬のルール：\n\n報酬で出現するカードは、以下のすべての条件を満たしている必要があります。\n1. マナ基盤の範囲(数)でそのカードを使用できる。\n\
-    2. キャラクター専用のカードの場合、そのキャラクターでプレイしているか、そのキャラクターのカードが報酬に追加される光耀展示物(ボス報酬)を持っている。\n\
-    3. マナベースの色に、そのカードのすべての色が少なくとも一つ含まれている。現時点ではカード出現条件に関して、彩色マナは別の色とみなされない。\n\n例えば霊夢でプレイ中、以下の光耀展示物(ボス報酬)を所有していると：黒魔術の本、賢者の石、打ち出の小槌\n\
-    マナ基盤は<sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"W\"><sprite=\"\
-    ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\"\
-    \ name=\"B\"><sprite=\"ManaSprite\" name=\"P\"><sprite=\"ManaSprite\" name=\"\
-    C\">計7点で、霊夢専用、魔理沙専用、共通のカードを獲得できます。\n\nこのときコストが<sprite=\"ManaSprite\" name=\"B\"\
-    ><sprite=\"ManaSprite\" name=\"B\">の黒のカードは取得できます。マナ基盤にコストを支払うのに十分な量<sprite=\"\
+    2. キャラクター専用のカードの場合、そのキャラクターでプレイしているか、そのキャラクターのカードが報酬に追加される光耀展示品(ボス報酬)を持っている。\n\
+    3. マナベースの色に、そのカードのすべての色が少なくとも一つ含まれている。現時点ではカード出現条件に関して、彩色マナは別の色とみなされない。\n\n例えば霊夢でプレイ中、以下の光耀展示品(ボス報酬)を所有している場合、\n\
+    （黒魔術の本、賢者の石、打ち出の小槌）\nマナ基盤は<sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\"\
+    \ name=\"W\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"\
+    R\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\"><sprite=\"\
+    ManaSprite\" name=\"C\">計7点で、霊夢専用、魔理沙専用、共通のカードを獲得できます。\n\nこのときコストが<sprite=\"ManaSprite\"\
+    \ name=\"B\"><sprite=\"ManaSprite\" name=\"B\">の黒のカードは取得できます。マナ基盤にコストを支払うのに十分な量<sprite=\"\
     ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\">があるからです。\n<sprite=\"\
     ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"B\">のコストを持つ青と黒のカードは、<sprite=\"\
     ManaSprite\" name=\"U\">を持っていないため、<sprite=\"ManaSprite\" name=\"B\"><sprite=\"\
     ManaSprite\" name=\"P\">でコストを支払えても取得できません。\nこれは彩色マナがカードプールを混乱させて、「賢者の石」をピックしたくないという事態を防ぐためです。\n\
-    \nボス報酬「空白のカード」はルール3を直接無効にします。\nコストの合計が5以上のカードで、数字部分<sprite=\"ManaSprite\" name=\"\
+    \n光耀展示品「空白のカード」はルール3を直接無効にします。\nコストの合計が5以上のカードで、数字部分<sprite=\"ManaSprite\" name=\"\
     X\">を含めると現在のマナ基盤で支払うことのできないカードはルール１の対象外です。数字部分を軽減する方法は多くあります。"
   PowerDescription: "スペルカードをプレイするために用いる。\n（画面左上）"
   Power: パワー<sprite="Point" name="Power">
@@ -147,7 +150,7 @@ StartGame:
   Rate: 複雑さ
   InvalidSeed: 無効なシード値
   SetJadeBox: 玉匣を設定
-  SkillExhibit: 初期展示物
+  SkillExhibit: 初期展示品
   OpeningComic: プロローグを見る
   ClearTrue: 完全クリア
   SelectAll: 全選択
@@ -157,7 +160,7 @@ StartGame:
   PuzzleHint: "難題に挑戦することで、スコアと経験値を多く獲得することができます。\n調査レベル4でアンロックされます。"
   JadeBoxLock: 玉匣は調査レベル10でアンロックされます。
   NoClearHind: シード値や玉匣を設定した場合、クリアと実績の達成は記録されない。
-  IsLockHint: "このキャラクターは、\n調査レベル{0}で解放できます"
+  IsLockHint: "このキャラクターは\n調査レベル{0}で解放されます"
   StoryMode: ストーリーモード
   NoStoryMode: "ストーリーモードはまだ実装されてません\nアップデートを楽しみに待ってね"
   NotReadyHint: "このキャラクターはまだ実装されてません\nアップデートを楽しみに待ってね"
@@ -175,7 +178,6 @@ StartGame:
   JadeBoxSelectedCount: '{0}/{1}を選択'
 Museum:
   UpgradedFilter: アップ　グレード
-  UnlockAndReveal: 発見したカード
   CardStyleTooltip: "イラストが複数種類あるカードが表示されます。\n各カードの詳細画面から表示するイラストを選択できます。"
   Rarity: レア度
   Character: キャラクター
@@ -189,6 +191,7 @@ Museum:
     T3: レア
     T7: イベント＆その他
     T6: ショップ
+    T8: 最終章
   UnRevealCard: 不明カード
   CardType: カードタイプ
   LockExhibit: 未解禁の展示品
@@ -204,6 +207,12 @@ Museum:
   TextFilterHint: テキスト検索
   ManaFilterHint: 青と白の色を含むカードだけを見たい場合は、<sprite="ManaSprite" name="W">と<sprite="ManaSprite"
     name="U">、<sprite="ManaSprite" name="P">を選択する。
+  Increase: 正順
+  Decrease: 逆順
+  AllCards: 全てのカード
+  Revealed: 収集済み
+  UnRevealed: 未収集
+  RevealDescription: "ゲーム中にカードを見かけた時点でそのカードは収集された扱いとなります。\n実際に選択、購入する必要はありません。"
 Setting:
   Resolution: 解像度
   Key: 操作
@@ -228,10 +237,10 @@ Setting:
   IllustratorDescription: カードのイラストレーターの名前の表示。
   DontShow: 非表示
   KeywordDescription: "簡潔モードにすると、以下の基本的なキーワードの説明が表示されません。\nゲームに慣れてからの利用をお勧めします。\n\
-    火力、霊力、ブロック、バリア、グレイズ、精確、彩色、アップグレード、能力、混色コスト。"
+    火力、霊力、ブロック、バリア、グレイズ、精密、彩色、アップグレード、能力、混色コスト。"
   RefreshRate: リフレッシュレート
   VideoQuality: 品質
-  TooltipSizeDescription: "カードや展示物、攻撃予定のダメージの数字などのツールチップのサイズ調整。\n通常は「小」ですが、低解像度でプレイする場合は「大」を推奨します。"
+  TooltipSizeDescription: "カードや展示品、攻撃予定のダメージの数字などのツールチップのサイズ調整。\n通常は「小」ですが、低解像度でプレイする場合は「大」を推奨します。"
   Large: 大
   Small: 小
   Show: 表示
@@ -295,6 +304,9 @@ Setting:
   ShowCardOrderDescription: "その場所のカードの順番を番号順に表示します。\n\n実際のカード順で表示できるものに対してのみ有効。(通常時はデッキ、捨て札、廃棄場).\n\
     山札と捨て札については、一番上と一番下のカードが強調して表示されます。\n\nオフにしている場合でも、「エネミーの行動順を表示」のキーを押すことでオンにできます。"
   TurboPlaying: 演出速度:{0}倍
+  Cursor: カーソルの種類
+  SystemCursor: 通常
+  LbolCursor: 専用
 Tooltip:
   EntityTitle:
     Character: 専用
@@ -429,7 +441,7 @@ Shop:
   Chats:
   - お姉さん、どうぞ見てって～
   - 安心価格だよ！本当に何も要らないの？
-  RemoveTooltip: "デッキからカード1枚を取り除く。\n利用するたびに費用が<sprite=\"Gold\" name=\"gold\">{0}ずつ上がる。（最大で<sprite=\"\
+  RemoveTooltip: "デッキからカード1枚を削除する。\n利用するたびに費用が<sprite=\"Gold\" name=\"gold\">{0}ずつ上がる。（最大で<sprite=\"\
     Gold\" name=\"gold\">{1}）"
   CardService: カードサービス
   SoldOut: 売り切れ
@@ -450,8 +462,8 @@ Map:
   Enemy: 敵
   Supply: 補給
   Gap: スキマ
-  Hint: 地図を閉じる場合は端をクリックしてください
-  Map: 地図
+  Hint: マップを閉じるには画面の端をクリックしてください
+  Map: マップ
   Previous: 前のページ
   Next: 次のページ
   Trade: 取引
@@ -525,38 +537,46 @@ Chat:
   FraudRabbitLongTurn: これでも引っかからないとか、もういい、帰る。
   Limao1: 山の神社には美味しいお供え物がたくさんあるって聞いたよ！
   Limao2: この能力の使い方を試してみないと…
+  YaTiangou1: 遅い！
+  YaTiangou2: 隙あり！
+  RinKoishi1: 今日のこいし様はおしゃれで超絶かわいいです！お持ち帰りしたいくらいです！
+  RinKoishi2: あらら、こいし様容赦ないですね～
+  LongPlace: あなたの家
+  LongPaper: '{0}に特別号をお届け！是非御一読を！'
+  LongPaperPlayer: "？？？\nこんな紙クズ誰が読むの？"
 ErrorChat:
-  MoneyNotEnough: 資金力が足りません
-  LowMana: マナが足りません
-  CardCostChanged: このカードのコストは変更されました
-  LowPower: パワーが足りません
-  CardNotInHand: そのカードを手札にありません
-  CardNotUsable: このカードは使用できません
+  MoneyNotEnough: 資金力が足りないわ
+  LowMana: マナが足りないわ
+  CardCostChanged: カードのコストが変わったわ
+  LowPower: パワーが足りないわ
+  CardNotInHand: そのカードは手札に無いわ
+  CardNotUsable: このカードは使えない
   CardDrunk: 酔ってないもん！
   CardFengyin: 封印されているわ
-  UsUsedThisTurn: このターンはスペルカードを使用済みです
+  UsUsedThisTurn: このターンはスペルカードを使用済みよ
   CardCharm: これ以上動けない
-  TargetAlreadyDead: ターゲットは撃破済みです
-  NoTarget: 選択できるターゲットが居ません
-  HandFull: 手札が満杯です
-  EmptyDraw: 山札が空っぽです
-  NoCardByMama: 支払うコストを指定していません
-  UsUsedThisBattle: この戦闘ではスペルカードを使用済みです
-  LowLoyalty: パートナーの支援度が足りません
-  CardHuiye: 時間切れです
-  CardJinzi: このドッペルゲンガーにはもう力が残っていない
-  NoAbilityCardInHand: 手札に能力カードがありません
+  TargetAlreadyDead: ターゲットは撃破済みよ
+  NoTarget: 適切な対象が居ないわ
+  HandFull: 手札が一杯！
+  EmptyDraw: 山札が空だわ
+  NoCardByMama: そのコストのカードは無いわ
+  UsUsedThisBattle: この戦闘ではスペルカードを使用済みよ
+  LowLoyalty: パートナーの支援度が足りないわ
+  CardHuiye: 時間切れよ
+  NoAbilityCardInHand: 手札に能力カードが無いわ
+  Tired: もう疲れちゃった
+  LowMagic: 人形の魔力が足りないわ
 Cards:
   Show: 右クリックか、カーソルを合わせると詳細が表示されます。
   Remove: 'デッキからカード{0}枚を捨てる'
   IsUpgraded: アップグレード済み
   UnUpgradable: アップグレードできません
   UpgradeTips: アップグレードするカードを選んでください
-  RemoveTips: 捨てるカードを選んでください
+  RemoveTips: 削除するカードを選んでください
   UpgradeDialog: アップグレードしますか？
   TransformTips: 変化させるカードを一枚選んでください
-  TransformDialog: 本当にこれらのカードを変化させますか？
-  RemoveDialog: 本当にこれらのカードを捨てますか？
+  TransformDialog: 本当にこのカードを変化させますか？
+  RemoveDialog: 本当にこのカードを削除しますか？
   Size:  {0} 枚のカード
   UpgradePrice: "必要な<sprite=\"Gold\" name=\"gold\">：{0}\n現在の<sprite=\"Gold\" name=\"\
     gold\">：{1}"
@@ -606,6 +626,8 @@ Reward:
   Abandon: スキップ
   AbandonMoney: '<sprite="Gold" name="gold">{0}入手'
   AbandonMaxHp: '最大ライフが{0}増える'
+  RemoveCard: 整頓
+  RemoveCardDescription: カードを1枚削除する。基本カードと厄災は選択できない。
 MessageDialog:
   GameAbandonWarning: 現在のランの進行状況を放棄してよいですか？
   EarlyAccess: "《東方光耀夜》はアーリーアクセスで、デザインは変更される場合があります。\n現在プレイヤーキャラの古明地こいしとアリスを制作しています。\n\
@@ -713,3 +735,5 @@ Ultimate:
   OncePerBattle: 1回の戦闘につき1回のみ使用可能
   FreeToUse: 同一ターン中に複数回使用可能
   OncePerTurn: 1ターンに1回のみ使用可能
+SelectCard:
+  DreamCardsToHand: 夢現：カードを1枚まで選んで手札に加える

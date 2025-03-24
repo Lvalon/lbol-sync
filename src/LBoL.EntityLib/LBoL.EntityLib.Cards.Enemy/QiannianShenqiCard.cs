@@ -8,7 +8,7 @@ using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 using LBoL.EntityLib.EnemyUnits.Character;
-using LBoL.EntityLib.StatusEffects.Enemy.SeijaItems;
+using LBoL.EntityLib.StatusEffects.Enemy.Seija;
 
 namespace LBoL.EntityLib.Cards.Enemy;
 

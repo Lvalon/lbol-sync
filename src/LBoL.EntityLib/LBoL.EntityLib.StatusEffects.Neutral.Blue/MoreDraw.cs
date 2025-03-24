@@ -14,8 +14,12 @@ public sealed class MoreDraw : StatusEffect
 
 	public override bool Stack(StatusEffect other)
 	{
-		Battle.DrawCardCount += other.Level;
-		return base.Stack(other);
+		bool flag = base.Stack(other);
+		if (flag)
+		{
+			Battle.DrawCardCount += other.Level;
+		}
+		return flag;
 	}
 
 	protected override void OnRemoved(Unit unit)

@@ -16,6 +16,8 @@ title: Main
 <<enemyTitle Budu>>
 <<lEnemyName Budu>>
 "I can help divine your ultimate foe, or what destiny may befall you next." #line:0b3de88
+<<lEnemyName Budu>>
+"Since you're helping out Gensokyo, Miss {getPlayerShortName()}, I'll give you a little discount." #line:07e5e51
 <<optionTooltip 1 "Explain.Title" "Explain.SaveWhenSelect">>
 <<optionTooltip 2 "Explain.Title" "Explain.SaveWhenSelect">>
 <<optionTooltip 3 "Explain.Title" "Explain.SaveWhenSelect">>
@@ -49,8 +51,7 @@ title: Boss
     <<lEnemyName Budu>>
     "She'll purify your mana. Bring cards that only have a generic mana cost, or find a way to gain Philosopher's Mana, since it can't be purified." #line:055e092
 <<endif>>
-<<lPlayerName>>
-"Not bad for a hermit!" #line:0150d74
+<<jump End>>
 ===
 
 title: FirstAdventure
@@ -72,8 +73,7 @@ title: FirstAdventure
     <<lEnemyName Budu>>
     "Eating peaches is a solid choice. If there are some cards you use frequently, you might want to consider letting her purify them. Of course, only if it's beneficial to you." #line:088d295
 <<endif>>
-<<lPlayerName>>
-"Not bad for a hermit!" #line:078d2f8
+<<jump End>>
 ===
 
 title: Seija
@@ -95,6 +95,15 @@ title: Seija
     <<lEnemyName Budu>>
     "It will attract more and more enemies. Be prepared with some danmaku that deals damage to all enemies!" #line:0d65829
 <<endif>>
+<<if $seijaItem == "MadokaBow">>
+    <<lEnemyName Budu>>
+    "It will add Pure Radiances to your deck. Be prepared to remove those cards!" #line:054b5d4
+<<endif>>
+<<jump End>>
+===
+
+title: End
+---
 <<lPlayerName>>
-"Not bad for a hermit!" #line:0a49e01
+"Not bad for a hermit!" #line:0150d74
 ===

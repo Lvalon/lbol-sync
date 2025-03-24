@@ -40,7 +40,7 @@ public sealed class Wangling : EnemyUnit
 			yield return new SimpleEnemyMove(Intention.Graze(), Graze());
 			yield break;
 		}
-		yield return AttackMove(GetMove(0), Gun1, Damage1);
+		yield return AttackMove(GetMove(0), Gun1, Damage1 + EnemyBattleRng.NextInt(0, Damage2));
 		if (TurnCounter > 1)
 		{
 			yield return NegativeMove(null, typeof(YuyukoDeath), 1);

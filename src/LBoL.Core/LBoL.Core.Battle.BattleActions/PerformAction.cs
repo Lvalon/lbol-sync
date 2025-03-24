@@ -24,7 +24,7 @@ public class PerformAction : SimpleAction
 
 		public string GunId { get; set; }
 
-		public float OccupationTime { get; set; }
+		public float WaitTime { get; set; }
 	}
 
 	public sealed class DollArgs : PerformArgs
@@ -35,7 +35,7 @@ public class PerformAction : SimpleAction
 
 		public string GunId { get; set; }
 
-		public float OccupationTime { get; set; }
+		public float WaitTime { get; set; }
 
 		public string DebugString { get; set; }
 	}
@@ -46,7 +46,7 @@ public class PerformAction : SimpleAction
 
 		public string AnimationName { get; set; }
 
-		public float OccupationTime { get; set; }
+		public float WaitTime { get; set; }
 
 		public string SfxId { get; set; }
 
@@ -77,7 +77,7 @@ public class PerformAction : SimpleAction
 
 		public float Delay { get; set; }
 
-		public float OccupationTime { get; set; }
+		public float WaitTime { get; set; }
 
 		public bool Talk { get; set; }
 	}
@@ -97,7 +97,7 @@ public class PerformAction : SimpleAction
 
 		public float Delay { get; set; }
 
-		public float OccupationTime { get; set; }
+		public float WaitTime { get; set; }
 
 		public string SfxId { get; set; }
 
@@ -172,36 +172,36 @@ public class PerformAction : SimpleAction
 		});
 	}
 
-	public static PerformAction Gun(Unit source, Unit target, string gunId, float occupationTime = 0f)
+	public static PerformAction Gun(Unit source, Unit target, string gunId, float waitTime = 0f)
 	{
 		return new PerformAction(new GunArgs
 		{
 			Source = source,
 			Target = target,
 			GunId = gunId,
-			OccupationTime = occupationTime
+			WaitTime = waitTime
 		});
 	}
 
-	public static PerformAction Doll(Doll doll, Unit target, string gunId, float occupationTime, string debugString = "")
+	public static PerformAction Doll(Doll doll, Unit target, string gunId, float waitTime, string debugString = "")
 	{
 		return new PerformAction(new DollArgs
 		{
 			Doll = doll,
 			Target = target,
 			GunId = gunId,
-			OccupationTime = occupationTime,
+			WaitTime = waitTime,
 			DebugString = debugString
 		});
 	}
 
-	public static PerformAction Animation(Unit source, string animationName, float occupationTime = 0f, string sfxId = null, float sfxDelay = 0f, int shakeLevel = -1)
+	public static PerformAction Animation(Unit source, string animationName, float waitTime = 0f, string sfxId = null, float sfxDelay = 0f, int shakeLevel = -1)
 	{
 		return new PerformAction(new AnimationArgs
 		{
 			Source = source,
 			AnimationName = animationName,
-			OccupationTime = occupationTime,
+			WaitTime = waitTime,
 			SfxId = sfxId,
 			SfxDelay = sfxDelay,
 			ShakeLevel = shakeLevel
@@ -225,7 +225,7 @@ public class PerformAction : SimpleAction
 		});
 	}
 
-	public static PerformAction Chat(Unit source, string content, float chatTime, float delay = 0f, float occupationTime = 0f, bool talk = true)
+	public static PerformAction Chat(Unit source, string content, float chatTime, float delay = 0f, float waitTime = 0f, bool talk = true)
 	{
 		return new PerformAction(new ChatArgs
 		{
@@ -233,7 +233,7 @@ public class PerformAction : SimpleAction
 			Content = content,
 			ChatTime = chatTime,
 			Delay = delay,
-			OccupationTime = occupationTime,
+			WaitTime = waitTime,
 			Talk = talk
 		});
 	}
@@ -247,7 +247,7 @@ public class PerformAction : SimpleAction
 		});
 	}
 
-	public static PerformAction Effect(Unit source, string effectName, float delay = 0f, string sfxId = null, float sfxDelay = 0f, EffectBehavior effectType = EffectBehavior.PlayOneShot, float occupationTime = 0f)
+	public static PerformAction Effect(Unit source, string effectName, float delay = 0f, string sfxId = null, float sfxDelay = 0f, EffectBehavior effectType = EffectBehavior.PlayOneShot, float waitTime = 0f)
 	{
 		return new PerformAction(new EffectArgs
 		{
@@ -257,7 +257,7 @@ public class PerformAction : SimpleAction
 			SfxId = sfxId,
 			SfxDelay = sfxDelay,
 			EffectType = effectType,
-			OccupationTime = occupationTime
+			WaitTime = waitTime
 		});
 	}
 

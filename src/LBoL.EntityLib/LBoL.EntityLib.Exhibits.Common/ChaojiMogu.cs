@@ -20,5 +20,7 @@ public sealed class ChaojiMogu : Exhibit
 	protected override void OnGain(PlayerUnit player)
 	{
 		GameRun.GainPower(Value1);
+		IsPermanentBlackout = true;
+		Blackout = true;
 	}
 }

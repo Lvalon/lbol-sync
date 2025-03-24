@@ -34,7 +34,8 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		CardSelected,
 		CardTargetSelecting,
 		CardUsingConfirming,
-		UsTargetSelecting
+		UsTargetSelecting,
+		DollTargetSelecting
 	}
 
 	private abstract class RequestEntry
@@ -74,14 +75,18 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 		private readonly ConsumingMana _consumingMana;
 
+		private readonly bool _kicker;
+
 		private readonly ManaGroup _originalCost;
 
-		public UseCardRequestEntry(Card card, UnitSelector selector, ConsumingMana consumingMana)
+		public UseCardRequestEntry(Card card, UnitSelector selector, ConsumingMana consumingMana, bool kicker)
 		{
+			bool kicker2 = kicker;
 			ManaGroup cost = card.Cost;
 			_card = card;
 			_selector = selector;
 			_consumingMana = consumingMana;
+			_kicker = kicker2;
 			_originalCost = cost;
 		}
 
@@ -102,7 +107,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 		public override void Commit()
 		{
-			PlayBoard.Battle.RequestUseCard(_card, _selector, _consumingMana.TotalMana);
+			PlayBoard.Battle.RequestUseCard(_card, _selector, _consumingMana.TotalMana, _kicker);
 		}
 
 		public override void Rewind()
@@ -149,6 +154,44 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		public override string ToString()
 		{
 			return $"UseUS: {_selector}";
+		}
+	}
+
+	private sealed class UseDollRequestEntry : RequestEntry
+	{
+		private readonly Doll _doll;
+
+		private readonly UnitSelector _selector;
+
+		public UseDollRequestEntry(Doll doll, UnitSelector selector)
+		{
+			_doll = doll;
+			_selector = selector;
+		}
+
+		public override bool Verify(bool isCommitting)
+		{
+			return PlayBoard.UseDollVerify(_doll, _selector);
+		}
+
+		public override void Prepay()
+		{
+		}
+
+		public override void Commit()
+		{
+			PlayBoard.Battle.RequestUseDoll(_doll, _selector);
+		}
+
+		public override void Rewind()
+		{
+			Debug.LogWarning($"Rewind doll: '{_doll.DebugName}' -> {_selector}");
+			PlayBoard.RewindDoll(_doll);
+		}
+
+		public override string ToString()
+		{
+			return $"UseDoll: {_doll.DebugName} -> {_selector}";
 		}
 	}
 
@@ -228,6 +271,8 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 	private string _lowPower;
 
+	private string _lowMagic;
+
 	private string _lowLoyalty;
 
 	private string _handFull;
@@ -249,6 +294,8 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 	private int? _hoveringIndex;
 
 	private HandCard _activeHand;
+
+	private DollInfoWidget _activeDoll;
 
 	private bool _pointerInHandZone;
 
@@ -305,6 +352,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		_moneyNotEnough = "ErrorChat.MoneyNotEnough".Localize();
 		_lowMana = "ErrorChat.LowMana".Localize();
 		_lowPower = "ErrorChat.LowPower".Localize();
+		_lowMagic = "ErrorChat.LowMagic".Localize();
 		_lowLoyalty = "ErrorChat.LowLoyalty".Localize();
 		_cardNotInHand = "ErrorChat.CardNotInHand".Localize();
 		_cardCostChanged = "ErrorChat.CardCostChanged".Localize();
@@ -357,12 +405,14 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 			num5 = 0;
 		}
 		bool flag = (byte)num5 != 0;
-		if (_status == InteractionStatus.Normal)
+		switch (_status)
+		{
+		case InteractionStatus.Normal:
 		{
 			int? hoveringIndex = GetHoveringIndex();
 			if (hoveringIndex == _hoveringIndex)
 			{
-				return;
+				break;
 			}
 			List<HandCard> list = cardUi.GetUnpendingHands().ToList();
 			int? hoveringIndex2 = _hoveringIndex;
@@ -387,9 +437,10 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 				}
 			}
 			_hoveringIndex = hoveringIndex;
+			break;
 		}
-		else if (_status == InteractionStatus.CardSelected)
-		{
+		case InteractionStatus.CardSelected:
+		case InteractionStatus.CardTargetSelecting:
 			if (_pointerInUseZone != flag)
 			{
 				_pointerInUseZone = flag;
@@ -402,31 +453,19 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 					LeaveUseZone(_activeHand);
 				}
 			}
-		}
-		else if (_status == InteractionStatus.CardTargetSelecting)
-		{
-			if (_pointerInUseZone != flag)
-			{
-				_pointerInUseZone = flag;
-				if (_pointerInUseZone)
-				{
-					EnterUseZone(_activeHand);
-				}
-				else
-				{
-					LeaveUseZone(_activeHand);
-				}
-			}
-		}
-		else if (_status != InteractionStatus.UsTargetSelecting)
-		{
+			break;
+		default:
 			_pointerInUseZone = false;
+			break;
+		case InteractionStatus.UsTargetSelecting:
+		case InteractionStatus.DollTargetSelecting:
+			break;
 		}
 	}
 
 	public void ReverifyCard()
 	{
-		if (_status == InteractionStatus.CardTargetSelecting && !UseCardVerify(_activeHand.Card, showErrorChat: true))
+		if (_status == InteractionStatus.CardTargetSelecting && !UseCardVerify(_activeHand.Card, showErrorChat: true, out var _))
 		{
 			CancelTargetSelecting();
 		}
@@ -434,11 +473,12 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 	private void EnterUseZone(HandCard handCard)
 	{
-		if (UseCardVerify(handCard.Card, showErrorChat: true))
+		if (UseCardVerify(handCard.Card, showErrorChat: true, out var kickerUsable))
 		{
-			handCard.CardWidget.SetCardEdge(CardWidget.EdgeStatus.Triggered);
+			BattleManaPanel panel = UiManager.GetPanel<BattleManaPanel>();
+			handCard.CardWidget.SetCardEdge((kickerUsable && panel.CurrentKickerHighlighting) ? CardWidget.EdgeStatus.HighKicker : CardWidget.EdgeStatus.High);
 			handCard.EndHover();
-			handCard.Card.PendingManaUsage = UiManager.GetPanel<BattleManaPanel>().HighlightingMana;
+			handCard.Card.PendingManaUsage = panel.HighlightingMana;
 			targetSelector.EnterUseZone(handCard);
 			_status = InteractionStatus.CardTargetSelecting;
 		}
@@ -454,7 +494,8 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		handCard.Card.PendingManaUsage = null;
 		if (handCard.Card.Config.TargetType != TargetType.SingleEnemy)
 		{
-			handCard.UpdateEdge(UseCardVerify(handCard.Card));
+			bool canUse = UseCardVerify(handCard.Card, showErrorChat: false, out var kickerUsable);
+			handCard.SetUsableStatus(canUse, kickerUsable);
 			targetSelector.LeaveUseZone();
 			_status = InteractionStatus.CardSelected;
 		}
@@ -514,19 +555,21 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 	{
 		_pointered = false;
 		targetSelector.PlayBoardHasPointer = false;
-		if (_status == InteractionStatus.Normal)
+		switch (_status)
 		{
+		case InteractionStatus.Normal:
 			EndHoveringCard();
 			return;
+		case InteractionStatus.CardTargetSelecting:
+		case InteractionStatus.CardUsingConfirming:
+		case InteractionStatus.UsTargetSelecting:
+		case InteractionStatus.DollTargetSelecting:
+			return;
 		}
-		InteractionStatus status = _status;
-		if (status != InteractionStatus.CardTargetSelecting && status != InteractionStatus.UsTargetSelecting && status != InteractionStatus.CardUsingConfirming)
-		{
-			CancelTargetSelecting();
-			_pointerInHandZone = false;
-			_pointerInUseZone = false;
-			_status = InteractionStatus.Normal;
-		}
+		CancelTargetSelecting();
+		_pointerInHandZone = false;
+		_pointerInUseZone = false;
+		_status = InteractionStatus.Normal;
 	}
 
 	private void EndHoveringCard()
@@ -580,10 +623,10 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 			case InteractionStatus.CardTargetSelecting:
 				if (_pointerInUseZone)
 				{
-					UnitSelector confirmUseSelector2 = targetSelector.GetConfirmUseSelector(eventData.position);
-					if (confirmUseSelector2 != null)
+					UnitSelector confirmUseSelector3 = targetSelector.GetConfirmUseSelector(eventData.position);
+					if (confirmUseSelector3 != null)
 					{
-						ConfirmUseCardWithSelection(confirmUseSelector2);
+						ConfirmUseCardWithSelection(confirmUseSelector3);
 					}
 				}
 				else if (_activeHand.Card.Config.TargetType != TargetType.SingleEnemy)
@@ -593,10 +636,21 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 				break;
 			case InteractionStatus.UsTargetSelecting:
 			{
+				UnitSelector confirmUseSelector2 = targetSelector.GetConfirmUseSelector(eventData.position);
+				if (confirmUseSelector2 != null)
+				{
+					ConfirmUseUsWithSelection(confirmUseSelector2);
+					_status = InteractionStatus.Normal;
+					targetSelector.DisableSelector();
+				}
+				break;
+			}
+			case InteractionStatus.DollTargetSelecting:
+			{
 				UnitSelector confirmUseSelector = targetSelector.GetConfirmUseSelector(eventData.position);
 				if (confirmUseSelector != null)
 				{
-					ConfirmUseUsWithSelection(confirmUseSelector);
+					ConfirmUseDollWithSelection(confirmUseSelector);
 					_status = InteractionStatus.Normal;
 					targetSelector.DisableSelector();
 				}
@@ -613,7 +667,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 				return;
 			}
 			InteractionStatus status = _status;
-			if (status == InteractionStatus.CardSelected || status == InteractionStatus.CardTargetSelecting || status == InteractionStatus.UsTargetSelecting)
+			if (status == InteractionStatus.CardSelected || status == InteractionStatus.CardTargetSelecting || status == InteractionStatus.UsTargetSelecting || status == InteractionStatus.DollTargetSelecting)
 			{
 				CancelTargetSelecting();
 			}
@@ -642,20 +696,30 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		case InteractionStatus.CardTargetSelecting:
 			if (_pointerUpUse && _pointerInUseZone)
 			{
-				UnitSelector confirmUseSelector2 = targetSelector.GetConfirmUseSelector(eventData.position);
-				if (confirmUseSelector2 != null)
+				UnitSelector confirmUseSelector3 = targetSelector.GetConfirmUseSelector(eventData.position);
+				if (confirmUseSelector3 != null)
 				{
-					ConfirmUseCardWithSelection(confirmUseSelector2);
+					ConfirmUseCardWithSelection(confirmUseSelector3);
 				}
 			}
 			break;
 		case InteractionStatus.UsTargetSelecting:
 			if (_pointerUpUse)
 			{
+				UnitSelector confirmUseSelector2 = targetSelector.GetConfirmUseSelector(eventData.position);
+				if (confirmUseSelector2 != null)
+				{
+					ConfirmUseUsWithSelection(confirmUseSelector2);
+				}
+			}
+			break;
+		case InteractionStatus.DollTargetSelecting:
+			if (_pointerUpUse)
+			{
 				UnitSelector confirmUseSelector = targetSelector.GetConfirmUseSelector(eventData.position);
 				if (confirmUseSelector != null)
 				{
-					ConfirmUseUsWithSelection(confirmUseSelector);
+					ConfirmUseDollWithSelection(confirmUseSelector);
 				}
 			}
 			break;
@@ -819,6 +883,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 			}
 			break;
 		case InteractionStatus.UsTargetSelecting:
+		case InteractionStatus.DollTargetSelecting:
 			if (index >= 0 && index < list.Count)
 			{
 				CancelTargetSelecting();
@@ -860,6 +925,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 			case InteractionStatus.Inactive:
 			case InteractionStatus.CardUsingConfirming:
 			case InteractionStatus.UsTargetSelecting:
+			case InteractionStatus.DollTargetSelecting:
 				break;
 			}
 		}
@@ -887,16 +953,33 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		targetSelector.EnableSelector(us, fromWorldPosition);
 	}
 
+	public void EnableSelector(Doll doll, Vector3 fromWorldPosition, bool fromClick)
+	{
+		if (_status != InteractionStatus.Normal)
+		{
+			Debug.LogError($"Cannot enable selector for Doll while status is {_status}");
+		}
+		_activeDoll = GameDirector.Player.GetDoll(doll).InfoWidget;
+		_status = InteractionStatus.DollTargetSelecting;
+		if (fromClick)
+		{
+			_pointerUpUse = true;
+		}
+		targetSelector.EnableSelector(doll, fromWorldPosition);
+	}
+
 	public void CancelTargetSelecting(bool refreshCards = true)
 	{
 		InteractionStatus status = _status;
-		if (status != InteractionStatus.CardSelected && status != InteractionStatus.CardTargetSelecting && status != InteractionStatus.UsTargetSelecting && status != InteractionStatus.CardUsingConfirming)
+		if (status != InteractionStatus.CardSelected && status != InteractionStatus.CardTargetSelecting && status != InteractionStatus.CardUsingConfirming && status != InteractionStatus.UsTargetSelecting && status != InteractionStatus.DollTargetSelecting)
 		{
 			return;
 		}
-		status = _status;
-		if (status == InteractionStatus.CardSelected || status == InteractionStatus.CardTargetSelecting || status == InteractionStatus.CardUsingConfirming)
+		switch (_status)
 		{
+		case InteractionStatus.CardSelected:
+		case InteractionStatus.CardTargetSelecting:
+		case InteractionStatus.CardUsingConfirming:
 			if (refreshCards)
 			{
 				cardUi.RefreshAllCardsEdge();
@@ -908,10 +991,17 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 				_activeHand = null;
 			}
 			UiManager.GetPanel<BattleManaPanel>().ClearHighlightMana();
-		}
-		else if (_status == InteractionStatus.UsTargetSelecting)
-		{
+			break;
+		case InteractionStatus.UsTargetSelecting:
 			UiManager.GetPanel<UltimateSkillPanel>().CancelUse();
+			break;
+		case InteractionStatus.DollTargetSelecting:
+			if (_activeDoll != null)
+			{
+				_activeDoll.CancelUse();
+				_activeDoll = null;
+			}
+			break;
 		}
 		targetSelector.DisableSelector();
 		_status = InteractionStatus.Normal;
@@ -1070,12 +1160,12 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 	{
 		Card card = _activeHand.Card;
 		BattleManaPanel panel = UiManager.GetPanel<BattleManaPanel>();
-		if (!panel.TryGetConfirmUseMana(card, out var consuming))
+		if (!panel.TryGetConfirmUseMana(card, out var kicker, out var consuming))
 		{
 			ShowErrorChat(_cardCostChanged);
 			panel.ClearHighlightMana();
 			panel.SetCostHighlightForCard(card);
-			if (UseCardVerify(card))
+			if (UseCardVerify(card, showErrorChat: false, out var _))
 			{
 				card.PendingManaUsage = panel.HighlightingMana;
 			}
@@ -1108,7 +1198,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		}
 		void InternalConfirmUseCard()
 		{
-			if (RequestUseCard(card, selector, consuming))
+			if (RequestUseCard(card, selector, consuming, kicker))
 			{
 				cardUi.ConfirmUseCard(_activeHand);
 				_activeHand.CardWidget.HideTooltip();
@@ -1136,6 +1226,19 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		targetSelector.DisableSelector();
 	}
 
+	private void ConfirmUseDollWithSelection(UnitSelector selector)
+	{
+		Doll doll = _activeDoll.Doll;
+		if (doll.TargetType != TargetType.SingleEnemy)
+		{
+			Debug.LogError($"Doll {doll.DebugName} should not invoke with selector: {selector}");
+			return;
+		}
+		RequestUseDoll(doll, selector);
+		_status = InteractionStatus.Normal;
+		targetSelector.DisableSelector();
+	}
+
 	private void UI_EndTurn()
 	{
 		if (!IsTempLockedFromMinimize)
@@ -1144,8 +1247,9 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		}
 	}
 
-	public bool UseCardVerify(Card card, bool showErrorChat = false)
+	public bool UseCardVerify(Card card, bool showErrorChat, out bool kickerUsable)
 	{
+		kickerUsable = false;
 		if (!Battle.Player.IsInTurn)
 		{
 			return false;
@@ -1197,7 +1301,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 				return false;
 			}
 		}
-		if (card.Summoned && card.Loyalty < -card.MinFriendCost)
+		if (card.Summoned && card.Loyalty < card.MinLoyaltyToUseSkill)
 		{
 			if (showErrorChat)
 			{
@@ -1205,13 +1309,18 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 			}
 			return false;
 		}
-		if (!UiManager.GetPanel<BattleManaPanel>().AvailableMana.CanAfford(card.IsXCost ? card.XCostRequiredMana : card.Cost))
+		ManaGroup availableMana = UiManager.GetPanel<BattleManaPanel>().AvailableMana;
+		if (!availableMana.CanAfford(card.IsXCost ? card.XCostRequiredMana : card.Cost))
 		{
 			if (showErrorChat)
 			{
 				ShowLowMana();
 			}
 			return false;
+		}
+		if (card.HasKicker && availableMana.CanAfford(card.KickerTotalCost))
+		{
+			kickerUsable = true;
 		}
 		return true;
 	}
@@ -1263,7 +1372,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 				return false;
 			}
 		}
-		if (card.Summoned && card.Loyalty < -card.MinFriendCost)
+		if (card.Summoned && card.Loyalty < card.MinLoyaltyToUseSkill)
 		{
 			ShowLowLoyalty();
 			return false;
@@ -1313,6 +1422,34 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		return true;
 	}
 
+	private bool UseDollVerify(Doll doll, UnitSelector selector)
+	{
+		if (!Battle.Player.IsInTurn || !doll.Usable)
+		{
+			return false;
+		}
+		if (!Battle.Player.Dolls.Contains(doll))
+		{
+			ShowErrorChat("Player doesn't has Doll:" + doll.DebugName);
+			return false;
+		}
+		if (doll.HasMagic && doll.Magic < doll.MagicCost)
+		{
+			ShowLowMagic();
+			return false;
+		}
+		if (selector.Type == TargetType.SingleEnemy)
+		{
+			EnemyUnit selectedEnemy = selector.SelectedEnemy;
+			if (selectedEnemy != null && selectedEnemy.IsDead)
+			{
+				ShowErrorChat(_targetAlreadyDead);
+				return false;
+			}
+		}
+		return true;
+	}
+
 	private void RewindCard(Card card, ConsumingMana consumingMana)
 	{
 		cardUi.CancelUse(card);
@@ -1322,6 +1459,11 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 	private void RewindUs()
 	{
 		UiManager.GetPanel<UltimateSkillPanel>().CancelUse();
+	}
+
+	private void RewindDoll(Doll doll)
+	{
+		GameDirector.Player.GetDoll(doll)?.InfoWidget?.CancelUse();
 	}
 
 	public void SetEndTurnParticle(bool active)
@@ -1350,6 +1492,11 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 	public void ShowLowPower()
 	{
 		ShowErrorChat(_lowPower);
+	}
+
+	public void ShowLowMagic()
+	{
+		ShowErrorChat(_lowMagic);
 	}
 
 	public void ShowLowLoyalty()
@@ -1446,6 +1593,16 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 			{
 				return handCard.TargetWorldPosition;
 			}
+			CardWidget cardWidget = cardUi.FindFollowPlayWidget(card);
+			if (cardWidget != null)
+			{
+				return cardWidget.transform.position;
+			}
+			cardWidget = cardUi.FindViewWidget(card);
+			if (cardWidget != null)
+			{
+				return cardWidget.transform.position;
+			}
 		}
 		else if (source is StatusEffect { Owner: var owner } statusEffect)
 		{
@@ -1489,14 +1646,19 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 			UnitView player2 = GameDirector.Player;
 			if ((bool)player2)
 			{
-				DollView dollView = player2.FindDoll(doll);
-				if ((bool)dollView)
+				DollView doll2 = player2.GetDoll(doll);
+				if ((bool)doll2)
 				{
-					return CameraController.ScenePositionToWorldPositionInUI(dollView.transform.position);
+					return CameraController.ScenePositionToWorldPositionInUI(doll2.transform.position);
 				}
 			}
 		}
 		return null;
+	}
+
+	public void SetCursorVisible()
+	{
+		targetSelector.SetCursorVisible();
 	}
 
 	private void InitEffects()
@@ -1618,15 +1780,21 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		return 0.2f;
 	}
 
-	private bool RequestUseCard(Card card, UnitSelector selector, ConsumingMana consumingMana)
+	private bool RequestUseCard(Card card, UnitSelector selector, ConsumingMana consumingMana, bool kicker)
 	{
-		UseCardRequestEntry request = new UseCardRequestEntry(card, selector, consumingMana);
+		UseCardRequestEntry request = new UseCardRequestEntry(card, selector, consumingMana, kicker);
 		return EnqueueRequest(request);
 	}
 
 	public void RequestUseUs(UnitSelector selector)
 	{
 		UseUsRequestEntry request = new UseUsRequestEntry(selector);
+		EnqueueRequest(request);
+	}
+
+	public void RequestUseDoll(Doll doll, UnitSelector selector)
+	{
+		UseDollRequestEntry request = new UseDollRequestEntry(doll, selector);
 		EnqueueRequest(request);
 	}
 

@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
@@ -15,11 +14,12 @@ public sealed class DeployPenglai : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		Penglai doll = Library.CreateDoll<Penglai>();
-		yield return new CreateDollAction(doll);
-		if (Battle.Player.Dolls.Contains(doll))
-		{
-			yield return new TriggerDollActiveAction(doll, remove: false);
-		}
+		yield return new AddDollAction(Library.CreateDoll<Penglai>());
+	}
+
+	protected override IEnumerable<BattleAction> KickerActions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
+	{
+		yield return new AddDollAction(Library.CreateDoll<Penglai>());
+		yield return new AddDollAction(Library.CreateDoll<Penglai>());
 	}
 }

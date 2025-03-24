@@ -1,5 +1,9 @@
+using System.Collections.Generic;
 using JetBrains.Annotations;
+using LBoL.Base;
 using LBoL.Core;
+using LBoL.Core.Battle;
+using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
 
 namespace LBoL.EntityLib.Cards.Enemy;
@@ -20,4 +24,23 @@ public sealed class Frog : Card
 	}
 
 	public Card OriginalCard { get; set; }
+
+	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
+	{
+		Card originalCard = OriginalCard;
+		if (originalCard != null && originalCard.Battle == null)
+		{
+			yield return new AddCardsToHandAction(OriginalCard);
+		}
+	}
+
+	public override IEnumerable<BattleAction> AfterUseAction()
+	{
+		yield return new RemoveCardAction(this);
+	}
+
+	public override IEnumerable<BattleAction> AfterFollowPlayAction()
+	{
+		yield return new RemoveCardAction(this);
+	}
 }

@@ -5,7 +5,6 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
-using LBoL.Core.StatusEffects;
 
 namespace LBoL.EntityLib.Cards.Character.Reimu;
 
@@ -19,9 +18,9 @@ public sealed class Zhuizongfu : Card
 		{
 			yield return AttackAction(selector, gunPair);
 		}
-		if (Battle.Player.HasStatusEffect<TempFirepower>())
+		if (!Battle.BattleShouldEnd)
 		{
-			yield return new GainManaAction(Mana);
+			yield return new GainTurnManaAction(Mana);
 		}
 	}
 }

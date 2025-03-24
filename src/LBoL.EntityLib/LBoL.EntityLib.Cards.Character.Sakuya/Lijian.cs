@@ -13,6 +13,10 @@ namespace LBoL.EntityLib.Cards.Character.Sakuya;
 [UsedImplicitly]
 public sealed class Lijian : Card
 {
+	public override bool OnDrawVisual => false;
+
+	public override bool OnMoveVisual => false;
+
 	public override IEnumerable<BattleAction> OnDraw()
 	{
 		return EnterHandReactor();

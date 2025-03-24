@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using JetBrains.Annotations;
@@ -5,72 +6,63 @@ using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
-using LBoL.Core.Battle.Interactions;
 using LBoL.Core.Cards;
+using LBoL.Core.StatusEffects;
 
 namespace LBoL.EntityLib.Cards.Character.Reimu;
 
 [UsedImplicitly]
 public sealed class ReimuHuashan : Card
 {
-	private string ExtraDescription1 => LocalizeProperty("ExtraDescription1", decorated: true);
-
-	public override bool Triggered
+	public override void Initialize()
 	{
-		get
+		base.Initialize();
+		if (Config.Type == CardType.Tool)
 		{
-			if (Active)
-			{
-				return Battle.HandZone.Any((Card card) => card != this && card.CardType == CardType.Ability);
-			}
-			return false;
+			throw new InvalidOperationException("Deck counter enabled card 'ReimuHuashan' must not be Tool.");
 		}
+		DeckCounter = 0;
 	}
-
-	private bool Active
-	{
-		get
-		{
-			if (Battle != null)
-			{
-				return !Battle.BattleCardUsageHistory.Any((Card card) => card is ReimuHuashan reimuHuashan && reimuHuashan.GetMaxHp);
-			}
-			return true;
-		}
-	}
-
-	public bool GetMaxHp { get; set; }
 
 	protected override string GetBaseDescription()
 	{
-		if (!Active)
+		if (DeckCounter != 0)
 		{
-			return ExtraDescription1;
+			return GetExtraDescription1;
 		}
 		return base.GetBaseDescription();
 	}
 
-	public override Interaction Precondition()
+	public override IEnumerable<BattleAction> AfterUseAction()
 	{
-		List<Card> list = Battle.HandZone.Where((Card card) => card != this).ToList();
-		if (list.Count <= 0)
+		DeckCounter = 1;
+		Card deckCardByInstanceId = Battle.GameRun.GetDeckCardByInstanceId(InstanceId);
+		if (deckCardByInstanceId != null)
 		{
-			return null;
+			deckCardByInstanceId.DeckCounter = DeckCounter;
 		}
-		return new SelectCardInteraction(1, 1, list);
+		return base.AfterUseAction();
 	}
 
-	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
+	protected override void OnEnterBattle(BattleController battle)
 	{
-		Card card = ((SelectCardInteraction)precondition)?.SelectedCards.FirstOrDefault();
-		if (card != null)
+		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
+	}
+
+	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs args)
+	{
+		if (Battle.ReimuHuashanTimes <= 0 && this == Battle.EnumerateAllCards().FirstOrDefault((Card card) => card is ReimuHuashan && card.DeckCounter == 1))
 		{
-			yield return new ExileCardAction(card);
-			yield return new GainPowerAction(Value2);
-			if (Active && card.CardType == CardType.Ability)
+			yield return new ExileCardAction(this);
+			yield return BuffAction<Firepower>(Value1);
+			BattleController battle = Battle;
+			int reimuHuashanTimes = battle.ReimuHuashanTimes + 1;
+			battle.ReimuHuashanTimes = reimuHuashanTimes;
+			DeckCounter = 0;
+			Card deckCardByInstanceId = Battle.GameRun.GetDeckCardByInstanceId(InstanceId);
+			if (deckCardByInstanceId != null)
 			{
-				GameRun.GainMaxHp(Value1);
-				GetMaxHp = true;
+				deckCardByInstanceId.DeckCounter = DeckCounter;
 			}
 		}
 	}

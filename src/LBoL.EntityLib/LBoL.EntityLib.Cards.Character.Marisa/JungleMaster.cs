@@ -18,12 +18,12 @@ public sealed class JungleMaster : Card
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs args)
 	{
-		if (this == Battle.EnumerateAllCards().First((Card card) => card is JungleMaster))
+		if (this == Battle.EnumerateAllCards().FirstOrDefault((Card card) => card is JungleMaster))
 		{
 			List<Card> list = Battle.DrawZone.Where((Card card) => card is JungleMaster).ToList();
-			int block = list.Sum((Card card) => card.Value1);
+			int shield = list.Sum((Card card) => card.Value1);
 			yield return new ExileManyCardAction(list);
-			yield return DefenseAction(0, block, BlockShieldType.Direct, cast: false);
+			yield return DefenseAction(0, shield, BlockShieldType.Direct, cast: false);
 		}
 	}
 }

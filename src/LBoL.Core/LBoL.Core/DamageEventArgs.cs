@@ -8,6 +8,8 @@ public class DamageEventArgs : GameEventArgs
 
 	public Unit Target { get; internal set; }
 
+	public string GunName { get; internal set; }
+
 	public DamageInfo DamageInfo { get; set; }
 
 	public bool Kill { get; set; }

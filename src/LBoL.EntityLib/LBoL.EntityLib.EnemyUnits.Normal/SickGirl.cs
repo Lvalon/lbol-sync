@@ -34,6 +34,13 @@ public sealed class SickGirl : EnemyUnit
 		yield return new ApplyStatusEffectAction<DeathVulnerable>(this, Count1);
 	}
 
+	private IEnumerable<BattleAction> BuffActions()
+	{
+		yield return new EnemyMoveAction(this, GetMove(1));
+		yield return PerformAction.Animation(this, "shoot3", 0.3f);
+		yield return new ApplyStatusEffectAction<Firepower>(this, Power);
+	}
+
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()
 	{
 		switch (Next)
@@ -42,7 +49,7 @@ public sealed class SickGirl : EnemyUnit
 			yield return AttackMove(GetMove(0), Gun1, Damage1);
 			break;
 		case MoveType.Buff:
-			yield return PositiveMove(GetMove(1), typeof(Firepower), Power);
+			yield return new SimpleEnemyMove(Intention.PositiveEffect(), BuffActions());
 			break;
 		default:
 			throw new ArgumentOutOfRangeException();

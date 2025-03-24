@@ -1,6 +1,5 @@
 Game:
   Hp: Здоров'я
-  PowerPoint: Очки Сили
   Money: Гроші
   Card: Карти
   Exhibit: Експонати
@@ -51,6 +50,10 @@ Game:
   NextSkip: Пропустити Нагороди
   Achievement: Досягнення
   UnknownCard: Невідома Карта
+  FollowCardOnly: Показувати Карти Додаткової Атаки
+  DreamCardOnly: Показувати Карти Сну
+  OtherCards: Інші Карти 
+  IllustratorOrder: Художник
 Ultimate:
   MaxPower: 'Максимум Зарядів: {0}'
   FreeToUse: Можна використати декілька разів за хід
@@ -313,6 +316,9 @@ Setting:
     \ натиснувши клавішу «Показати Порядок Ворога»."
   XCostWarningDescription: Виберіть чи відображати попередження, коли ви використовуєте
     карту з ціною X без вибору мани вручну.
+  Cursor: Стиль Курсора
+  SystemCursor: Системний
+  LbolCursor: Стилізований
 History:
   Puzzles: "{0:plural one='% Квестія' few='% Квестії' many='% Квестій'}"
   Mana: Мана
@@ -420,6 +426,10 @@ Chat:
   LongEscape2: Стежина до Храму Морії он туди~
   Limao1: Чула що їжа у храмі на вершині просто чудова!
   Limao2: Нумо поглянемо чи я се вірно використовую...
+  RinKoishi1: Пані {0} така миленька! Хочу забрати її собі додому!
+  RinKoishi2: Ауч! Ти надто жорстока, {0:v}~
+  YaTiangou1: Надто повільно!
+  YaTiangou2: Відкрилась!
 ErrorChat:
   MoneyNotEnough: Мені не вистачає грошей.
   LowMana: Мені не вистачає мани.
@@ -440,7 +450,7 @@ ErrorChat:
   NoCardByMama: Немає карти з вказаною вартістю.
   NoAbilityCardInHand: Немає карт Таланту в руці.
   CardCostChanged: Вартість вибраної карти змінилася.
-  CardJinzi: Двійник наробив достатньо.
+  Tired: Так виснажена...
 Debut:
   EirinChats:
   - Досить байдикувати, {0:cv}
@@ -503,6 +513,8 @@ Reward:
   AbandonMaxHp: Отримаєш {0} до Максимального Здоров'я
   CardHeader: Виберіть Карту
   AbandonMoney: Отримаєш {0} <sprite="Gold" name="gold">
+  RemoveCard: Підготовка
+  RemoveCardDescription: Усуньте карту. Базові та карти Лиха обрати неможливо.
 ManaSelect:
   Title: Виберіть Тип Мани
 CardDetail:
@@ -584,7 +596,7 @@ Tooltip:
       \ назад до Стосу Добору.\n\nНатисніть аби дізнатись які карти присутні у Стосі\
       \ Добору. |Не відображає фактичного порядку карт.|"
   FinalStage:
-    Name: Фінальний Акт
+    Name: Акт Фіналу
     Description: Ви майже дійшли до кінця, так тримати!
   Level:
     Name: Рівень {0}
@@ -651,7 +663,6 @@ Tooltip:
 Museum:
   UpgradedFilter: Покращено
   CardStyleFilter: Стилі
-  UnlockAndReveal: Карт Зустріто
   Rarity: Рідкість
   ManaCost: Вартість Мани
   Character: Персонажі
@@ -669,6 +680,7 @@ Museum:
     T5: Звичайні
     T6: Магазинні
     T7: Події та Інше
+    T8: Фінальний Акт
   AchievementCount: Досягнень Отримано
   All: Усі
   Unlock: Отримані
@@ -683,6 +695,13 @@ Museum:
     \ з <sprite=\"ManaSprite\" name=\"P\">.\nНаприклад: Для того аби переглянути білі\
     \ з синім карти, натисни на <sprite=\"ManaSprite\" name=\"W\">, <sprite=\"ManaSprite\"\
     \ name=\"U\"> та <sprite=\"ManaSprite\" name=\"P\">."
+  RevealDescription: Побачити карту у грі достатньо для того, аби вона рахувалась
+    Віднайденою, незалежно від вибору чи придбання.
+  Increase: У Порядку Зростання
+  Decrease: У Порядку Спадання
+  AllCards: Усі Карти
+  Revealed: Віднайдені
+  UnRevealed: Небачені
 Lifetime:
   Title: Статистика
   HighestBp: Найвищий Рахунок<sprite="Point" name="Point">
@@ -803,3 +822,5 @@ Credits:
   Zaochuan: Ілюстрації Сцен
   Anima: Анімації
   Illustrator: Ілюстратор Карт
+SelectCard:
+  DreamCardsToHand: 'Сон: Поклади до 1 карти в руку'

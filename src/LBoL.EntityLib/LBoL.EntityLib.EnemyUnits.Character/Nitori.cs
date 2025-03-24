@@ -102,7 +102,7 @@ public sealed class Nitori : EnemyUnit
 		switch (Next)
 		{
 		case MoveType.Summon:
-			yield return new SimpleEnemyMove(Intention.Spawn().WithMoveName(GetMove(0)), SummonActions());
+			yield return new SimpleEnemyMove(Intention.SpawnDrone().WithMoveName(GetMove(0)), SummonActions());
 			Next = MoveType.Shoot;
 			break;
 		case MoveType.Shoot:

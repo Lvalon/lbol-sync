@@ -123,6 +123,14 @@ public class L10nManager : Singleton<L10nManager>
 			PreferShortName = true,
 			HideExhibitRarity = true,
 			Culture = new CultureInfo("uk")
+		},
+		[Locale.Hu] = new L10nInfo
+		{
+			VnTextRevealSpeed = 50f,
+			VnTextRevealAhead = 8f,
+			PreferShortName = true,
+			HideExhibitRarity = true,
+			Culture = new CultureInfo("hu")
 		}
 	};
 

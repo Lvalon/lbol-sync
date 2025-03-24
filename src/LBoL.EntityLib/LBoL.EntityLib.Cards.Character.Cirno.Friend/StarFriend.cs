@@ -13,6 +13,8 @@ namespace LBoL.EntityLib.Cards.Character.Cirno.Friend;
 [UsedImplicitly]
 public sealed class StarFriend : Card
 {
+	public static string PassiveGunName = "StarPasNoAni";
+
 	[UsedImplicitly]
 	public int Light => 1;
 
@@ -37,7 +39,7 @@ public sealed class StarFriend : Card
 			}
 			yield return PerformAction.Sfx("FairySupport");
 			yield return PerformAction.Effect(Battle.Player, "StarFairy");
-			yield return AttackAction(Battle.AllAliveEnemies, "StarPasNoAni");
+			yield return AttackAction(Battle.AllAliveEnemies, PassiveGunName);
 		}
 	}
 

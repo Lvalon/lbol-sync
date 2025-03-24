@@ -13,6 +13,6 @@ public sealed class GainDollSlot : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		yield return new CreateDollSlotAction(Value1);
+		yield return new AddDollSlotAction(Value1);
 	}
 }

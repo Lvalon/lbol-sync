@@ -55,5 +55,11 @@ public sealed class LinghunBaoshi : Exhibit
 			yield return new GainManaAction(Mana);
 			Counter = 1;
 		}
+		Blackout = true;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
 	}
 }

@@ -22,6 +22,10 @@ public abstract class Exhibit : GameEntity, INotifyActivating
 
 	private bool _active;
 
+	private bool _blackout;
+
+	public bool IsPermanentBlackout;
+
 	private int _counter;
 
 	private readonly GameEventHandlerHolder _gameRunHandlerHolder = new GameEventHandlerHolder();
@@ -48,6 +52,8 @@ public abstract class Exhibit : GameEntity, INotifyActivating
 	}
 
 	public string FlavorText => LocalizeProperty("FlavorText", decorated: false, required: false);
+
+	protected string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
 
 	public string OwnerId { get; private set; }
 
@@ -117,6 +123,38 @@ public abstract class Exhibit : GameEntity, INotifyActivating
 				_active = value;
 				NotifyChanged();
 			}
+		}
+	}
+
+	public bool Blackout
+	{
+		get
+		{
+			return _blackout;
+		}
+		set
+		{
+			if (_blackout != value)
+			{
+				_blackout = value;
+				NotifyChanged();
+			}
+		}
+	}
+
+	public int BlackoutLevel
+	{
+		get
+		{
+			if (!IsPermanentBlackout)
+			{
+				if (Config.Rarity != Rarity.Shining)
+				{
+					return 1;
+				}
+				return 2;
+			}
+			return 0;
 		}
 	}
 

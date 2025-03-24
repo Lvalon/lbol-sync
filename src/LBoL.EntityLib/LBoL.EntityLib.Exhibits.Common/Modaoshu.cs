@@ -32,5 +32,7 @@ public sealed class Modaoshu : Exhibit
 				});
 			}
 		}
+		IsPermanentBlackout = true;
+		Blackout = true;
 	}
 }

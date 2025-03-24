@@ -10,12 +10,21 @@ public sealed class SakuyaU : ShiningExhibit
 	{
 		Counter = Value2;
 		Battle.DrawCardCount += Value1;
+		HandleBattleEvent(Owner.TurnStarting, OnPlayerTurnStarting);
 		HandleBattleEvent(Owner.TurnStarted, OnPlayerTurnStarted);
+	}
+
+	private void OnPlayerTurnStarting(UnitEventArgs args)
+	{
+		if (Counter == 0 && Battle.Player.IsExtraTurn)
+		{
+			Battle.DrawCardCount += Value1;
+		}
 	}
 
 	private void OnPlayerTurnStarted(UnitEventArgs args)
 	{
-		if (Counter > 0)
+		if (Counter > 0 && !Battle.Player.IsExtraTurn)
 		{
 			int counter = Counter - 1;
 			Counter = counter;
@@ -23,6 +32,10 @@ public sealed class SakuyaU : ShiningExhibit
 			{
 				Battle.DrawCardCount -= Value1;
 			}
+		}
+		else if (Counter == 0 && Battle.Player.IsExtraTurn)
+		{
+			Battle.DrawCardCount -= Value1;
 		}
 	}
 

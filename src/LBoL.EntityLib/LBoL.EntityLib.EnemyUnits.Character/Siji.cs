@@ -13,15 +13,15 @@ namespace LBoL.EntityLib.EnemyUnits.Character;
 [UsedImplicitly]
 public sealed class Siji : EnemyUnit
 {
-	private int reason;
+	private int _reason;
 
-	private int gunIndex;
+	private int _gunIndex;
 
 	protected override void OnEnterBattle(BattleController battle)
 	{
 		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
-		reason = 0;
-		gunIndex = 0;
+		_reason = 0;
+		_gunIndex = 0;
 	}
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
@@ -80,27 +80,27 @@ public sealed class Siji : EnemyUnit
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()
 	{
 		int level = GetStatusEffect<SijiZui>().Level;
-		yield return AttackMove(GetMove(gunIndex), "十王审判" + gunIndex, Damage1 + Damage2 * (level - 1) + gunIndex, 1, gunIndex >= 3, "Instant", withSpell: true);
+		yield return AttackMove(GetMove(_gunIndex), "十王审判" + _gunIndex, Damage1 + Damage2 * (level - 1) + _gunIndex, 1, _gunIndex >= 3, "Instant", withSpell: true);
 		if (TurnCounter % 3 == 2)
 		{
-			reason++;
-			if (reason >= 4)
+			_reason++;
+			if (_reason >= 4)
 			{
-				reason = 1;
+				_reason = 1;
 			}
 			yield return new SimpleEnemyMove(Intention.PositiveEffect(), BuffActions());
 		}
-		if (gunIndex < 9)
+		if (_gunIndex < 9)
 		{
-			gunIndex++;
+			_gunIndex++;
 		}
 	}
 
 	private IEnumerable<BattleAction> BuffActions()
 	{
-		yield return new ApplyStatusEffectAction<SijiZui>(this, (reason != 3) ? 1 : 2);
+		yield return new ApplyStatusEffectAction<SijiZui>(this, (_reason != 3) ? 1 : 2);
 		yield return PerformAction.Animation(this, "shoot2");
-		string key = ((!GameRun.ExtraFlags.Contains("MystiaSin") || TurnCounter >= 7 || reason != 1) ? ("Chat.SijiTurn" + reason) : "Chat.SijiMystia");
+		string key = ((!GameRun.ExtraFlags.Contains("MystiaSin") || TurnCounter >= 7 || _reason != 1) ? ("Chat.SijiTurn" + _reason) : "Chat.SijiMystia");
 		yield return PerformAction.Chat(this, key.Localize(), 3f);
 	}
 }

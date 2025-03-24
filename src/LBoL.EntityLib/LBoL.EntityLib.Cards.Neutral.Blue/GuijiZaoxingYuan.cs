@@ -11,6 +11,8 @@ namespace LBoL.EntityLib.Cards.Neutral.Blue;
 [UsedImplicitly]
 public sealed class GuijiZaoxingYuan : Card
 {
+	public override bool RemoveFromBattleAfterPlay => true;
+
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return DefenseAction();
@@ -23,11 +25,5 @@ public sealed class GuijiZaoxingYuan : Card
 		{
 			yield return new AddCardsToDiscardAction(Library.CreateCard<GuijiZaoxingHu>(IsUpgraded));
 		}
-	}
-
-	public override IEnumerable<BattleAction> AfterUseAction()
-	{
-		yield return EchoCloneAction();
-		yield return new RemoveCardAction(this);
 	}
 }

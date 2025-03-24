@@ -77,7 +77,7 @@ public sealed class RecordCardCell : MonoBehaviour, ICardTooltipSource, IPointer
 
 	private void SetImage()
 	{
-		string preferredCardIllustrator = GameMaster.GetPreferredCardIllustrator(_card.Id);
+		string preferredCardIllustrator = GameMaster.GetPreferredCardIllustrator(_card);
 		string text;
 		if (_card.Config.UpgradeImageId.IsNullOrEmpty() || !_card.IsUpgraded)
 		{

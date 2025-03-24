@@ -36,7 +36,7 @@ public sealed class MeilingFriend : Card
 
 	private IEnumerable<BattleAction> OnStatisticalTotalDamageReceived(StatisticalDamageEventArgs args)
 	{
-		if (Zone != CardZone.Hand)
+		if (Zone != CardZone.Hand || args.DamageSource == Battle.Player)
 		{
 			return null;
 		}

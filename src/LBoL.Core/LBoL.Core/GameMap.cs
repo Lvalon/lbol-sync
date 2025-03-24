@@ -466,9 +466,6 @@ public class GameMap
 			switch (list2[j])
 			{
 			case 1:
-				array[2, j] = StationType.Gap;
-				array[3, j] = StationType.EliteEnemy;
-				break;
 			case 2:
 				array[2, j] = StationType.Gap;
 				array[3, j] = StationType.EliteEnemy;
@@ -522,17 +519,11 @@ public class GameMap
 			switch (list2[j])
 			{
 			case 1:
-				array[2, j] = StationType.Gap;
-				array[3, j] = StationType.EliteEnemy;
-				break;
 			case 2:
 				array[2, j] = StationType.Gap;
 				array[3, j] = StationType.EliteEnemy;
 				break;
 			case 3:
-				array[2, j] = StationType.Shop;
-				array[3, j] = StationType.EliteEnemy;
-				break;
 			case 4:
 				array[2, j] = StationType.Shop;
 				array[3, j] = StationType.EliteEnemy;

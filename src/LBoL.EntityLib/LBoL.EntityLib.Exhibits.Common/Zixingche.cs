@@ -14,10 +14,20 @@ public sealed class Zixingche : Exhibit
 		gameRun.UpgradeNewDeckAttackCardFlag = upgradeNewDeckAttackCardFlag;
 	}
 
+	protected override void OnEnterBattle()
+	{
+		Blackout = true;
+	}
+
 	protected override void OnRemoved(PlayerUnit player)
 	{
 		GameRunController gameRun = GameRun;
 		int upgradeNewDeckAttackCardFlag = gameRun.UpgradeNewDeckAttackCardFlag - 1;
 		gameRun.UpgradeNewDeckAttackCardFlag = upgradeNewDeckAttackCardFlag;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = true;
 	}
 }

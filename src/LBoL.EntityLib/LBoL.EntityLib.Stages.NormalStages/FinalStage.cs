@@ -14,6 +14,9 @@ public sealed class FinalStage : Stage
 	{
 		isNormalStage = true;
 		Level = 4;
+		EternalStageMusic = true;
+		DontAutoOpenMapInEntry = true;
+		EnterWithSpecialPresentation = true;
 		BossPool = new RepeatableRandomPool<string> { "Seija" };
 		SentinelExhibitType = typeof(KongZhanpinhe);
 	}

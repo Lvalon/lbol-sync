@@ -20,4 +20,14 @@ public sealed class Shoubiao : Exhibit
 		int upgradeNewDeckSkillCardFlag = gameRun.UpgradeNewDeckSkillCardFlag - 1;
 		gameRun.UpgradeNewDeckSkillCardFlag = upgradeNewDeckSkillCardFlag;
 	}
+
+	protected override void OnEnterBattle()
+	{
+		Blackout = true;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
+	}
 }

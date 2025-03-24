@@ -19,6 +19,7 @@ using LBoL.Core.Stats;
 using LBoL.Core.Units;
 using LBoL.EntityLib.EnemyUnits.Lore;
 using LBoL.Presentation.Effect;
+using LBoL.Presentation.Environments;
 using LBoL.Presentation.UI;
 using LBoL.Presentation.UI.Dialogs;
 using LBoL.Presentation.UI.Panels;
@@ -26,6 +27,7 @@ using LBoL.Presentation.UI.Widgets;
 using LBoL.Presentation.Units;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 using Yarn;
 
 namespace LBoL.Presentation;
@@ -41,6 +43,13 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		public float DifficultyMultipler;
 
 		public int DebugExp;
+	}
+
+	public enum GameMasterStatus
+	{
+		GameEntry,
+		MainMenu,
+		InGame
 	}
 
 	private sealed class MainMenuInputActionHandler : IInputActionHandler
@@ -206,6 +215,10 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 
 	private static bool _quitConfirmed;
 
+	private static readonly Vector2 CursorHotpot = new Vector2(4f, 2f);
+
+	private const string UseLbolCursorName = "UseLbolCursor";
+
 	private const bool SaveCompressed = true;
 
 	private const int MaxHistory = 50;
@@ -250,6 +263,12 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 	public static int? TempDebugExp { get; set; }
 
 	public static bool ShowAllCardsInMuseum { get; set; }
+
+	private static Texture2D CursorTexture { get; set; }
+
+	public static bool UseLbolCursor { get; set; }
+
+	public static GameMasterStatus Status { get; set; }
 
 	private static UnitView PlayerView => Singleton<GameDirector>.Instance.PlayerUnitView;
 
@@ -555,6 +574,29 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		}
 	}
 
+	public static void UnlockAllAchievements()
+	{
+		ProfileSaveData currentProfile = Singleton<GameMaster>.Instance.CurrentProfile;
+		if (currentProfile != null)
+		{
+			foreach (AchievementConfig item in AchievementConfig.AllConfig())
+			{
+				string id = item.Id;
+				if (!currentProfile.Achievements.Contains(id))
+				{
+					currentProfile.Achievements.Add(id);
+					UiManager.GetPanel<TopMessagePanel>().UnlockAchievement(id);
+				}
+			}
+			currentProfile.Achievements.Sort();
+			Singleton<GameMaster>.Instance.SaveProfile();
+		}
+		else
+		{
+			Debug.LogError("Cannot unlock achievement while profile is null");
+		}
+	}
+
 	void IGameRunAchievementHandler.IncreaseStats(ProfileStatsKey statsKey)
 	{
 		IncreaseStats(statsKey);
@@ -625,6 +667,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		}
 		ShowMainMenu();
 		AudioManager.EnterMainMenu();
+		Status = GameMasterStatus.MainMenu;
 		yield return UiManager.HideLoading().ToCoroutine();
 		ShowCardId = false;
 	}
@@ -742,6 +785,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 	{
 		yield return CoSetupGameRun(gameRun);
 		yield return CoEnterNextStage();
+		Status = GameMasterStatus.InGame;
 		ShowPoseAnimation = true;
 	}
 
@@ -800,6 +844,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		default:
 			throw new ArgumentOutOfRangeException();
 		}
+		Status = GameMasterStatus.InGame;
 		ShowPoseAnimation = true;
 		PlatformHandler.SetGameRunInfo(gameRun);
 	}
@@ -835,7 +880,9 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		{
 			throw new InvalidOperationException("Not in game-run");
 		}
-		UiManager.GetPanel<VnPanel>().nextButton.interactable = false;
+		Button nextButton = UiManager.GetPanel<VnPanel>().nextButton;
+		nextButton.interactable = false;
+		nextButton.gameObject.SetActive(value: false);
 		Singleton<GameMaster>.Instance.StartCoroutine(Singleton<GameMaster>.Instance.CoEnterNextStage());
 	}
 
@@ -852,6 +899,11 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 			Debug.LogError("GameRun.EnterNextStage failed");
 			Debug.LogException(exception);
 			yield break;
+		}
+		if (gameRun.CurrentStage.EnterWithSpecialPresentation)
+		{
+			GameDirector.FadeOutPlayerStatus();
+			yield return LBoL.Presentation.Environments.Environment.Instance.IntoFinalTask().ToCoroutine();
 		}
 		MapNode startNode = gameRun.CurrentMap.StartNode;
 		yield return CoEnterMapNode(startNode, forced: false, save: true);
@@ -909,11 +961,11 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		{
 			enemyId = battleStation.EnemyGroup.Id;
 		}
-		PlayMusic(mapNode.StationType, gameRun.CurrentStage.Level, enemyId);
+		PlayMusic(mapNode.StationType, gameRun.CurrentStage.Level, enemyId, gameRun.CurrentStage.EternalStageMusic);
 		yield return RunInnerStation(enteringStation);
 	}
 
-	private void PlayMusic(StationType stationType, int stageLevel, string enemyId)
+	private void PlayMusic(StationType stationType, int stageLevel, string enemyId, bool eternalStageMusic)
 	{
 		switch (stationType)
 		{
@@ -924,6 +976,11 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 			AudioManager.EnterStage(stageLevel);
 			break;
 		case StationType.EliteEnemy:
+			if (eternalStageMusic)
+			{
+				AudioManager.EnterStage(stageLevel);
+				break;
+			}
 			AudioManager.EnterStage(stageLevel, intoLayer0: false);
 			AudioManager.PlayEliteBgm(enemyId);
 			break;
@@ -931,10 +988,20 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 			AudioManager.EnterStage(stageLevel, intoLayer0: false);
 			break;
 		case StationType.Gap:
+			if (eternalStageMusic)
+			{
+				AudioManager.EnterStage(stageLevel);
+				break;
+			}
 			AudioManager.EnterStage(stageLevel, intoLayer0: false);
 			AudioManager.PlayGapBgm();
 			break;
 		case StationType.Shop:
+			if (eternalStageMusic)
+			{
+				AudioManager.EnterStage(stageLevel);
+				break;
+			}
 			AudioManager.EnterStage(stageLevel, intoLayer0: false);
 			AudioManager.PlayShopBgm();
 			break;
@@ -951,7 +1018,6 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 			AudioManager.EnterStage(stageLevel, intoLayer0: false);
 			break;
 		case StationType.Boss:
-			AudioManager.EnterStage(stageLevel);
 			AudioManager.PlayBossBgm(enemyId);
 			break;
 		case StationType.BattleAdvTest:
@@ -1362,7 +1428,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		}
 		UiManager.LeaveGameRun();
 		CurrentGameRun = null;
-		Environment.Instance.ClearEnvironment();
+		LBoL.Presentation.Environments.Environment.Instance.ClearEnvironment();
 		GameDirector.ClearAll();
 		UnloadGameRunUi();
 		GC.Collect();
@@ -1370,6 +1436,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		yield return LoadMainMenuUiAsync().ToCoroutine();
 		ShowMainMenu();
 		AudioManager.EnterMainMenu();
+		Status = GameMasterStatus.MainMenu;
 		yield return UiManager.HideLoading().ToCoroutine();
 	}
 
@@ -1431,7 +1498,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		UnloadGameRunUi();
 		GC.Collect();
 		Resources.UnloadUnusedAssets();
-		Environment.Instance.ClearEnvironment();
+		LBoL.Presentation.Environments.Environment.Instance.ClearEnvironment();
 		GameRunController gameRun = GameRunController.Restore(saveData);
 		SaveGameRun(saveData, normalSave: false);
 		yield return CoSetupGameRun(gameRun);
@@ -1810,6 +1877,32 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 				SourceType = VisualSourceType.Debug
 			}));
 		}
+	}
+
+	public static void InitialCursor(Texture2D texture)
+	{
+		CursorTexture = texture;
+		if (PlayerPrefs.HasKey("UseLbolCursor"))
+		{
+			SetCursor(PlayerPrefs.GetInt("UseLbolCursor") != 0);
+			return;
+		}
+		Debug.Log("Cannot find UseLbolCursor in PlayerPrefs");
+		SetCursor(isOn: true);
+	}
+
+	public static void SetCursor(bool isOn)
+	{
+		if (isOn)
+		{
+			Cursor.SetCursor(CursorTexture, CursorHotpot, CursorMode.Auto);
+		}
+		else
+		{
+			Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
+		}
+		UseLbolCursor = isOn;
+		PlayerPrefs.SetInt("UseLbolCursor", isOn ? 1 : 0);
 	}
 
 	public void OnGainMaxHp(int deltaMaxHp, bool triggerVisual)
@@ -2571,7 +2664,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 			Debug.Log("[Profile] Cannot get player version, game-run save data discarded");
 			return false;
 		}
-		if (!semVer.Equals(semVer2))
+		if (!semVer.EqualsWithoutCount(semVer2))
 		{
 			Debug.Log($"[Profile] Game-run save data major version mismatch ({semVer} vs {semVer2}), save data discarded");
 			return false;
@@ -2807,7 +2900,12 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		Singleton<GameMaster>.Instance.TriggerSettingsChanged(gameSettingsSaveData);
 	}
 
-	public static string GetPreferredCardIllustrator(string cardId)
+	public static string GetPreferredCardIllustrator(Card card)
+	{
+		return GetPreferredCardIllustrator(card.Id);
+	}
+
+	private static string GetPreferredCardIllustrator(string cardId)
 	{
 		GameSettingsSaveData gameSettingsSaveData = Singleton<GameMaster>.Instance.TryGetGameSettings();
 		if (gameSettingsSaveData == null)
@@ -2847,7 +2945,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 
 	private IEnumerator SwitchToStation(Station station)
 	{
-		yield return Environment.Instance.LoadEnvironment(station.Stage.Id, station.Level);
+		yield return LBoL.Presentation.Environments.Environment.Instance.LoadEnvironment(station.Stage.Id, station.Level);
 		UiManager.GetPanel<VnPanel>().SetNextButton(active: false);
 		switch (station.Type)
 		{
@@ -2862,7 +2960,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 			break;
 		case StationType.Gap:
 			UiManager.GetPanel<GapOptionsPanel>().Show((GapStation)station);
-			Environment.EnterGapRoom();
+			LBoL.Presentation.Environments.Environment.EnterGapRoom();
 			break;
 		case StationType.Shop:
 			yield return GameDirector.LoadLoreCharacterAsync(typeof(Takane), () =>
@@ -2881,7 +2979,9 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		case StationType.None:
 			throw new InvalidOperationException("Enter station whose StationType == None");
 		case StationType.Entry:
-			if (((EntryStation)station).DebutAdventure != null)
+		{
+			EntryStation entryStation = (EntryStation)station;
+			if (entryStation.DebutAdventure != null)
 			{
 				if (CurrentGameRun.KaguyaInDebut)
 				{
@@ -2893,7 +2993,12 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 					yield return GameDirector.LoadLoreCharacterAsync(typeof(Eirin), ClickOnEirin).ToCoroutine();
 				}
 			}
+			if (entryStation.Stage.DontAutoOpenMapInEntry)
+			{
+				GameDirector.HidePlayer();
+			}
 			break;
+		}
 		case StationType.Trade:
 			UiManager.GetPanel<BackgroundPanel>().Show("Adventure");
 			break;
@@ -2907,7 +3012,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 
 	private IEnumerator SwitchToStationFromSave(Station station)
 	{
-		yield return Environment.Instance.LoadEnvironment(station.Stage.Id, station.Level);
+		yield return LBoL.Presentation.Environments.Environment.Instance.LoadEnvironment(station.Stage.Id, station.Level);
 		UiManager.GetPanel<VnPanel>().SetNextButton(active: false);
 		if (station is IAdventureStation)
 		{
@@ -2969,10 +3074,19 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 			{
 				entryStation.Finish();
 			}
-			UiManager.GetPanel<MapPanel>().Show();
 			if (flag)
 			{
 				GameDirector.DebutChat(CurrentGameRun.KaguyaInDebut, CurrentGameRun.Player.GetName().ToString(UnitNameStyle.Short));
+			}
+			if (entryStation.Stage.DontAutoOpenMapInEntry)
+			{
+				yield return new WaitForSecondsRealtime(1f);
+				GameDirector.RevealPlayer(withStatus: false);
+				GameDirector.PlayerDebutAnimation();
+			}
+			else
+			{
+				UiManager.GetPanel<MapPanel>().Show();
 			}
 			break;
 		}
@@ -3095,7 +3209,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 			break;
 		case StationType.Gap:
 			UiManager.Hide<GapOptionsPanel>(transition: false);
-			Environment.LeaveGapRoom();
+			LBoL.Presentation.Environments.Environment.LeaveGapRoom();
 			break;
 		case StationType.Shop:
 			UiManager.Hide<ShopPanel>(transition: false);
@@ -3144,10 +3258,15 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 
 	private IEnumerator BattleStationFlow(BattleStation battleStation)
 	{
-		GameDirector.RevealAll();
-		GameDirector.DebutAnimation();
+		GameDirector.RevealPlayer(withStatus: false);
+		GameDirector.PlayerDebutAnimation();
 		GameRunController gameRun = battleStation.GameRun;
 		EnemyGroup enemyGroup = battleStation.EnemyGroup;
+		if (!enemyGroup.Hidden)
+		{
+			GameDirector.RevealAllEnemies(withStatus: false);
+			GameDirector.AllEnemiesDebutAnimation();
+		}
 		yield return new WaitForSeconds(enemyGroup.DebutTime);
 		string preBattleDialogName = enemyGroup.PreBattleDialogName;
 		string postBattleDialogName = enemyGroup.PostBattleDialogName;
@@ -3184,12 +3303,17 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		Adventure adventure = station.Adventure;
 		if (group != null)
 		{
+			if (!group.Environment.IsNullOrEmpty())
+			{
+				yield return LBoL.Presentation.Environments.Environment.Instance.LoadEnvironment(group.Environment);
+			}
 			GameDirector.MovePlayer(group.PlayerRootV2);
 			foreach (EnemyUnit item in group)
 			{
 				yield return GameDirector.LoadEnemyAsync(item, group.FormationName).ToCoroutine();
 			}
-			GameDirector.DebutAnimation();
+			GameDirector.PlayerDebutAnimation();
+			GameDirector.AllEnemiesDebutAnimation();
 			EnemyGroup enemyGroup = station.EnemyGroup;
 			yield return new WaitForSeconds(enemyGroup.DebutTime);
 			string preBattleDialogName = enemyGroup.PreBattleDialogName;

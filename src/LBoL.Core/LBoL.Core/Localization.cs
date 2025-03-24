@@ -329,7 +329,7 @@ public static class Localization
 		}
 		if (!decorate)
 		{
-			return new FaultTolerantArray<string>(array.Select((string s) => StringDecorator.Decorate(s)), "<null>", "[Localization] <" + key + ">[{0}] not found");
+			return new FaultTolerantArray<string>(Enumerable.Select(array, StringDecorator.Decorate), "<null>", "[Localization] <" + key + ">[{0}] not found");
 		}
 		return new FaultTolerantArray<string>(array, "<null>", "[Localization] <" + key + ">[{0}] not found");
 	}
@@ -353,8 +353,8 @@ public static class Localization
 		return locale switch
 		{
 			Locale.En => (PluralRuleGetter)OneOtherCardinalRule, 
-			Locale.ZhHans => FallbackRule, 
-			Locale.ZhHant => FallbackRule, 
+			Locale.ZhHans => OneOtherCardinalRule, 
+			Locale.ZhHant => OneOtherCardinalRule, 
 			Locale.Ja => FallbackRule, 
 			Locale.Ru => RussianCardinalRule, 
 			Locale.Es => OneOtherCardinalRule, 
@@ -367,6 +367,7 @@ public static class Localization
 			Locale.It => FallbackRule, 
 			Locale.De => OneOtherCardinalRule, 
 			Locale.Uk => PolishUkrainianCardinalRule, 
+			Locale.Hu => FallbackRule, 
 			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
 		};
 	}
@@ -390,6 +391,7 @@ public static class Localization
 			Locale.It => FallbackRule, 
 			Locale.De => FallbackRule, 
 			Locale.Uk => FallbackRule, 
+			Locale.Hu => FallbackRule, 
 			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
 		};
 	}

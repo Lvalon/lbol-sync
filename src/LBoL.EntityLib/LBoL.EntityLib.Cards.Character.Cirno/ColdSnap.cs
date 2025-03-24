@@ -25,15 +25,13 @@ public sealed class ColdSnap : Card
 		}
 	}
 
-	private string ExtraDescription1 => LocalizeProperty("ExtraDescription1", decorated: true);
-
 	protected override string GetBaseDescription()
 	{
 		if (Battle == null || BlueCount >= Value1)
 		{
 			return base.GetBaseDescription();
 		}
-		return ExtraDescription1;
+		return GetExtraDescription1;
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)

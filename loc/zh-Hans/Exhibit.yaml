@@ -2,66 +2,39 @@
 
 LongjingYu:
   Name: 龙颈之玉
-  Description: 战斗开始时，获得{Mana}。
+  Description: |-
+    提供基础法力{BaseMana}。
+    战斗开始时，获得{Mana}。
   FlavorText: 「耀眼的龙玉」
 
 FoyushiBo:
   Name: 佛御石之钵
-  Description: 每打出一张防御牌，获得 {Value1} 点随机法力。
+  Description: |-
+    提供基础法力{BaseMana}。
+    防御牌会打出两次。
   FlavorText: 「佛体的金刚石」
 
 HuoshuPiyi:
   Name: 火鼠的皮衣
-  Description: 战斗开始时，获得 {Value1} 点|护盾|和 {Value2} 点|火力|。
+  Description: |-
+    提供基础法力{BaseMana}。
+    战斗开始时，获得 {Value1} 点|护盾|和 {Value2} 点|火力|。
   FlavorText: 「火蜥蜴之盾」
 
 YanZianbei:
   Name: 燕的子安贝
-  Description: '{PlayerName}的回合开始时，恢复 {Value1} 点生命。'
+  Description: |-
+    提供基础法力{BaseMana}。
+    {PlayerName}的回合开始时，恢复 {Value1} 点生命。
   FlavorText: 「无限的生命之泉」
 
 PenglaiYuzhi:
   Name: 蓬莱玉枝
   Description: |-
+    提供基础法力{BaseMana}。
     {PlayerName}获得的所有法力都转化为|彩色|。
     多余的法力会保留到下一回合。
   FlavorText: 「梦色之乡」
-
-SingleJiandao:
-  Name: 巨大的单片剪刀
-  FlavorText: 缠流子剪刀
-
-Shendeng:
-  Name: 前端很长的茶壶
-  FlavorText: 阿拉丁神灯
-
-HolyGrail:
-  Name: 装饰浮夸的金杯
-  FlavorText: 圣杯
-
-SihunYu:
-  Name: 散发邪气的挂坠
-  FlavorText: 四魂之玉
-
-MadokaBow:
-  Name: 迸发光芒的长弓
-  FlavorText: 小圆的弓
-
-QiannianShenqi:
-  Name: 金字塔形状的积木
-  FlavorText: 千年积木
-
-InfinityGems:
-  Name: 镶有宝石的手套
-  FlavorText: 无限手套
-
-SakuraWand:
-  Name: 长翅膀的钥匙
-  FlavorText: 小樱法杖
-
-DragonBall:
-  Name: 印着星星的玻璃球
-  FlavorText: 龙珠
 
 ReimuR:
   Name: 渴望鲜血的阴阳玉
@@ -103,7 +76,7 @@ SakuyaU:
   Name: 魔术扑克
   Description: |-
     提供基础法力{BaseMana}，|咲夜|的专属卡牌会加入牌池。
-    每场战斗的前 {Value2} 回合，抽牌阶段多抽 {Value1} 张牌。
+    {PlayerName}的前 {Value2} 个回合和额外回合，抽牌阶段多抽 {Value1} 张牌。
   FlavorText: 勤劳女仆，在线发牌。
 
 CirnoU:
@@ -121,31 +94,32 @@ CirnoG:
   FlavorText: 即使面对困境也会茁壮的生长。
 
 KoishiG:
-  Name: 带刺的蔷薇
+  Name: 旧地狱蔷薇
   Description: |-
     提供基础法力{BaseMana}，|恋|的专属卡牌会加入牌池。
-    {PlayerName}的第一回合开始时，获得 {Value1} 层|灵感迸发|，将 {Value2} 张|灵感|洗入抽牌堆。
-  FlavorText: （设计有可能改动）
+    每场战斗的前 {Value1} 回合，获得{Mana}。
+  FlavorText: 地底世界少有的植物。
 
 KoishiB:
-  Name: 假想的朋友
+  Name: 定制太阳镜
   Description: |-
     提供基础法力{BaseMana}，|恋|的专属卡牌会加入牌池。
-    {PlayerName}进入|热情|时获得 {Value1} 点|格挡|。
-  FlavorText: 好朋友不嫌多。
+    对战精英和首领敌人时，{PlayerName}在战斗开始时获得 {Value1} 点|护盾|。
+    不会受到|折射日光|的伤害。
+  FlavorText: 再也不怕被远光灯闪瞎了！
 
-AliceW:
+AliceU:
   Name: 上海人偶
   Description: |-
     提供基础法力{BaseMana}，|爱丽丝|的专属卡牌会加入牌池。
-    战斗开始时，部署一个|e:上海人偶|。
+    战斗开始时，|部署|一个|e:上海人偶|。
   FlavorText: （设计有可能改动）
 
 AliceB:
-  Name: 引爆装置
+  Name: 蓬莱人偶
   Description: |-
     提供基础法力{BaseMana}，|爱丽丝|的专属卡牌会加入牌池。
-    |撤离||e:蓬莱人偶|时造成双倍伤害。
+    战斗开始时，|部署|一个|e:蓬莱人偶|。
   FlavorText: （设计有可能改动）
 
 PiaoliangPanzi:
@@ -418,8 +392,8 @@ JimuWanju:
 
 Zuoshan:
   Name: 左扇
-  Description: 每场战斗中使用第一张牌后，将一张该牌|暂塑|为{Mana}的复制加入手中，这张复制具有|放逐|。
-  FlavorText: 到底是从谁那儿偷来的，八云紫还是幽幽子？
+  Description: 每场战斗中使用第一张牌后，将一张该牌|暂塑|为{Mana}的复制加入手中，它具有|放逐|。
+  FlavorText: 蕴含了它主人的魔力，从另一个世界召唤复制。
 
 Zijing:
   Name: 紫镜
@@ -438,12 +412,12 @@ DiyuChepiao:
 
 ShanliangDengpao:
   Name: 闪亮的灯泡
-  Description: 可以在隙间小屋|发想|，从 {Value1} 张随机的稀有牌中选择一张加入牌库。
+  Description: 可以在隙间小屋|发想|，从 {Value1} 张随机的稀有牌中选择至多一张加入牌库。
   FlavorText: 尤里卡！
 
 ZhanshuDaoliqi:
   Name: 战术导力器
-  Description: 在战斗中，{PlayerName}的技能牌费用降低{Mana}。
+  Description: 在战斗中，所有的技能牌费用降低{Mana}。
   FlavorText: 上面只有一条长链，很适合用于施法。
 
 Yashemao:
@@ -690,7 +664,9 @@ TiangouShouji:
 
 TiangouYuyi:
   Name: 鸦天狗的羽翼
-  Description: '{PlayerName}选择下一关时可以无视路线，剩余 {Counter} 次。'
+  Description: |-
+    {PlayerName}选择下一关时可以无视路线，剩余 {Counter} 次。
+    {PlayerName}的第一回合开始时，获得 {Value1} 层|闪避|。
   FlavorText: 幻想乡里，鸦天狗们之所以跑得比谁都快，仰赖的就是它。
 
 TiangouDunpai:
@@ -838,7 +814,7 @@ Pijiu:
 
 HeiseBijiben:
   Name: 黑色笔记本
-  Description: 战斗开始时，已知姓名的敌人失去 {Value1} 点生命。
+  Description: 战斗开始时，已知姓名的敌人失去 {Value1} 点生命，受到 {Value2} 回合|易伤|。
   FlavorText: 「据说写上姓名就能杀死对方。」
 
 Guangjian:
@@ -886,8 +862,17 @@ MaorongWanju:
 
 LouguanJian:
   Name: 楼观剑
-  Description: '{PlayerName}造成攻击伤害后，施加 {Value1} 层|锁定|。'
+  Description: |-
+    {PlayerName}造成攻击伤害后，施加 {Value1} 层|锁定|。
+    不会丢失。
   FlavorText: 「砍了！」
+
+AliceBook:
+  Name: 《究极的魔法》
+  Description: |-
+    在战斗中，所有卡牌的|增幅|费用降低{Mana}。
+    不会丢失。
+  FlavorText: 遗失在魔界的究极魔导书，封面上写的是"Grimoire of Alice"。
 
 WaijieYanjing:
   Name: 外界的高科技眼镜
@@ -996,5 +981,43 @@ KongZhanpinhe:
   Name: 空的展品盒
   Description: 已经找不到更多的展览品了。
   FlavorText: 切割工艺精致的玻璃盒子，超出了幻想乡的常识水平。
+
+SingleJiandao:
+  Name: 巨大的单片剪刀
+  FlavorText: 揭示最终敌人真实身份的道具。
+
+Shendeng:
+  Name: 前端很长的茶壶
+  FlavorText: |-
+    可以许三个愿望，比其他宝物更强。
+    不过使用者总是会浪费这些机会。
+
+HolyGrail:
+  Name: 装饰浮夸的金杯
+  FlavorText: 在太多作品中出现过的宝物，难以特定。
+
+SihunYu:
+  Name: 散发邪气的挂坠
+  FlavorText: 难得以完整的形态示人，却又被偷了。
+
+MadokaBow:
+  Name: 迸发光芒的长弓
+  FlavorText: 12. 我最好的朋友。
+
+QiannianShenqi:
+  Name: 金字塔形状的积木
+  FlavorText: 可以用于找回失去的记忆。
+
+InfinityGems:
+  Name: 镶有宝石的手套
+  FlavorText: 使用方式是打响指。
+
+SakuraWand:
+  Name: 长翅膀的钥匙
+  FlavorText: 其实是一把法杖。
+
+DragonBall:
+  Name: 印着星星的玻璃球
+  FlavorText: 还差 6 颗。
 
 

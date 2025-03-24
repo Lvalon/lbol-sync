@@ -169,7 +169,7 @@ public class ComplexRulesPanel : UiPanel, IInputActionHandler
 				num6 = 100f;
 				num7++;
 			}
-			component2.anchoredPosition = new Vector2(num6 + component2.rect.width / 2f, (float)(num7 - 1) * num8 - component2.rect.height / 2f);
+			component2.anchoredPosition = new Vector2(num6 + component2.rect.width / 2f, (float)(-(num7 - 1)) * num8 - component2.rect.height / 2f);
 			num6 += component2.rect.width + entitySpacing.x;
 		}
 		float num9 = num8 * (float)num7;

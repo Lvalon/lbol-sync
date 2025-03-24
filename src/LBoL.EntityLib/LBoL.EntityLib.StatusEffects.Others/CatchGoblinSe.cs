@@ -15,6 +15,7 @@ public sealed class CatchGoblinSe : StatusEffect
 	{
 		ReactOwnerEvent(Owner.Died, OnOwnerDied);
 		HandleOwnerEvent(unit.DamageReceiving, OnDamageReceiving);
+		Highlight = true;
 	}
 
 	private IEnumerable<BattleAction> OnOwnerDied(DieEventArgs args)

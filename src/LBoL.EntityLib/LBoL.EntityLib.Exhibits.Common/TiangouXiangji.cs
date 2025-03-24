@@ -25,5 +25,11 @@ public sealed class TiangouXiangji : Exhibit
 				yield return new ApplyStatusEffectAction<LockedOn>(item, Value1);
 			}
 		}
+		Blackout = true;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
 	}
 }

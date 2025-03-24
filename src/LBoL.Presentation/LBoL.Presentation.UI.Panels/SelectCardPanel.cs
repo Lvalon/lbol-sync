@@ -188,11 +188,13 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 			_selectCardWidgets.Add(selectCardWidget);
 		}
 		cardParent.anchoredPosition = Vector2.zero;
+		Cursor.visible = true;
 		UiManager.PushActionHandler(this);
 	}
 
 	protected override void OnHiding()
 	{
+		UiManager.GetPanel<PlayBoard>().SetCursorVisible();
 		UiManager.PopActionHandler(this);
 	}
 

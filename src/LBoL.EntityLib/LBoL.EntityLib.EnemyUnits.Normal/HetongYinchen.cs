@@ -76,7 +76,7 @@ public sealed class HetongYinchen : EnemyUnit
 			{
 				target = item;
 			}
-			yield return PerformAction.Animation(this, "shoot3", 0.5f, "MetalHit3", 0.2f);
+			yield return PerformAction.Animation(this, "shoot3", 1f, "MetalHit3", 0.8f);
 			yield return new ApplyStatusEffectAction<Firepower>(target, Power);
 			yield return new HealAction(this, target, Count1);
 		}

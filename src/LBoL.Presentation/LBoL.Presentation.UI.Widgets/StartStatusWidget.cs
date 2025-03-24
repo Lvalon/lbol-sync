@@ -34,9 +34,6 @@ public class StartStatusWidget : MonoBehaviour
 	private List<GameObject> characterRateList;
 
 	[SerializeField]
-	private AssociationList<ManaColor, GameObject> reviewButtonManaList;
-
-	[SerializeField]
 	private GameObject manaLayout;
 
 	[SerializeField]
@@ -55,13 +52,6 @@ public class StartStatusWidget : MonoBehaviour
 		characterSubName.text = player.Title;
 		healthValue.text = player.Config.MaxHp.ToString();
 		goldValue.text = player.Config.InitialMoney.ToString();
-		foreach (ManaColor color in ManaColors.Colors)
-		{
-			if (reviewButtonManaList.ContainsKey(color))
-			{
-				reviewButtonManaList[color].SetActive(player.Config.InitialMana.HasColor(color));
-			}
-		}
 	}
 
 	public void SetSetup(ManaGroup totalMana, int rate)

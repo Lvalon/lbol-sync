@@ -33,7 +33,9 @@ public sealed class ReimuSilenceSe : StatusEffect
 			Count = count;
 			if (Count <= 0)
 			{
-				React(new DamageAction(Owner, Battle.AllAliveEnemies, DamageInfo.Attack(Level), "梦想封印寂"));
+				DamageAction damageAction = new DamageAction(Owner, Battle.AllAliveEnemies, DamageInfo.Attack(Level), "梦想封印寂");
+				React(damageAction);
+				React(new StatisticalTotalDamageAction(new DamageAction[1] { damageAction }));
 				Count = Limit;
 			}
 		}

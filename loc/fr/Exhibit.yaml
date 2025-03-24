@@ -1,32 +1,34 @@
 FoyushiBo:
-  Description: Chaque fois qu'une carte de défense est jouée, gagnez {Value1} mana
-    aléatoire.
+  Description: "Ajoute {BaseMana} à la base de mana.\nLes cartes de défense sont jouées\
+    \ deux fois."
   Name: Bol en Pierre de Bouddha
   FlavorText: 「Diamant bouddhiste」
 PenglaiYuzhi:
-  Description: "Chaque fois que {PlayerName} gagne une quantité de mana, il gagne\
-    \ autant de <sprite=\"ManaSprite\" name=\"P\"> à la place.\nLe mana non dépensé\
-    \ n'est pas perdu à la fin de chaque tour."
+  Description: "Ajoute {BaseMana} à la base de mana.\nChaque fois que {PlayerName}\
+    \ gagne une quantité de mana, il gagne autant de <sprite=\"ManaSprite\" name=\"\
+    P\"> à la place.\nLe mana non dépensé n'est pas perdu à la fin de chaque tour."
   Name: Branche Ornée de Joyaux d'Hourai
   FlavorText: 「Le Pays des Couleurs de Rêve」
 InfinityGems:
-  FlavorText: Gant de l'Infini (caché)
+  FlavorText: Pour l'utiliser, claquez des doigts.
   Name: Gants Incrustés de Gemmes
 DragonBall:
   Name: Boule de Cristal Étoilée
-  FlavorText: Dragon Ball (caché)
+  FlavorText: Il en manque encore 6.
 Shendeng:
   Name: Théière à Long Bec
-  FlavorText: Lampe Magique d'Aladdin (caché)
+  FlavorText: "On peut faire trois vœux avec, ce qui le rend plus puissant que la\
+    \ plupart des autres trésors.\nCependant, l’utilisateur finit toujours par gaspiller\
+    \ ses opportunités."
 ReimuR:
-  Description: "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Reimu|\
+  Description: "Ajoute {BaseMana} à la base de mana. Les cartes exclusives à |Reimu|\
     \ sont ajoutées aux cartes disponibles.\nChaque fois qu'un ennemi est vaincu,\
     \ {PlayerName} gagne {Value1} |Puissance{Value1:plural one='' other='s'}| et {Value2}\
     \ point{Value2:plural one='' other='s'} de vie."
   Name: Orbe Yin-Yang Sanguinaire
   FlavorText: Ça doit faire mal d'être touché par ça.
 ReimuW:
-  Description: "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Reimu|\
+  Description: "Ajoute {BaseMana} à la base de mana. Les cartes exclusives à |Reimu|\
     \ sont ajoutées aux cartes disponibles.\nLorsque {PlayerName} finit son tour,\
     \ s'il reste du mana non dépensé, gagnez {Value1} |Barrière{Value1:plural one=''\
     \ other='s'}|.\nAu début du combat, gagnez {Value2} |Barrière{Value2:plural one=''\
@@ -35,20 +37,21 @@ ReimuW:
   FlavorText: Accessoire très polyvalent, utilisé pour lancer des barrages, créer
     des enchantements, purifier des malédictions, etc.
 MarisaR:
-  Description: "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Marisa|\
+  Description: "Ajoute {BaseMana} à la base de mana. Les cartes exclusives à |Marisa|\
     \ sont ajoutées aux cartes disponibles.\nChaque fois que {Mana} est dépensé pour\
     \ jouer une attaque, {PlayerName} gagne {Value1} |Charge|."
   Name: Mini-Hakkero
   FlavorText: Les trigrammes des éléments primordiaux sont imprimés dessus.
 SakuyaU:
-  Description: "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Sakuya|\
-    \ sont ajoutées aux cartes disponibles.\nÀ chaque combat, Piochez {Value1} {Value1:plural\
-    \ one='carte' other='cartes'} de plus à l'étape de pioche pendant {Value2:plural\
-    \ one='% tour' other='% tours'}."
+  Description: "Ajoute {BaseMana} à la base de mana. Les cartes exclusives à |Sakuya|\
+    \ sont ajoutées aux cartes disponibles.\nLorsque {PlayerName} joue {Value2:plural\
+    \ one='son premier tour' other='ses % premiers tours'} et à chaque tour supplémentaire,\
+    \ Piochez {Value1} {Value1:plural one='carte' other='cartes'} de plus à l'étape\
+    \ de pioche."
   Name: Poker Magique
   FlavorText: Femme de chambre appliquée, distribuant des cartes en rafale.
 CirnoU:
-  Description: "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Cirno|\
+  Description: "Ajoute {BaseMana} à la base de mana. Les cartes exclusives à |Cirno|\
     \ sont ajoutées aux cartes disponibles.\nAu début du premier tour que {PlayerName}\
     \ effectue, ajoutez {Value1} |Aile{Value1:plural one='' other='s'} de glace| à\
     \ votre main."
@@ -88,42 +91,44 @@ QinaKapian:
   Name: Cartes Zener
 LongjingYu:
   Name: Joyau du Cou du Dragon
-  Description: Au début du combat, gagnez {Mana}.
+  Description: "Ajoute {BaseMana} à la base de mana.\nAu début du combat, gagnez {Mana}."
   FlavorText: 「 Balle de dragon brillante 」
 HuoshuPiyi:
   Name: Robe du Rat de Feu
-  Description: Au début du combat, gagnez {Value1} |Barrière{Value1:plural one=''
-    other='s'}| et {Value2} |Puissance{Value2:plural one='' other='s'}|.
+  Description: "Ajoute {BaseMana} à la base de mana.\nAu début du combat, gagnez {Value1}\
+    \ |Barrière{Value1:plural one='' other='s'}| et {Value2} |Puissance{Value2:plural\
+    \ one='' other='s'}|."
   FlavorText: 「Bouclier Salamandre」
 YanZianbei:
   Name: Cauri d'Hirondelle
-  Description: Lorsque {PlayerName} débute son tour, gagnez {Value1} point{Value1:plural
-    one='' other='s'} de vie.
+  Description: "Ajoute {BaseMana} à la base de mana.\nLorsque {PlayerName} débute\
+    \ son tour, gagnez {Value1} point{Value1:plural one='' other='s'} de vie."
   FlavorText: 「Source de Vie Infini」
 SingleJiandao:
   Name: Lame de Ciseaux Géante
-  FlavorText: Lame de Ciseaux Kill la Kill (caché)
+  FlavorText: Un outil qui révèle la véritable identité du boss final.
 MadokaBow:
   Name: Arc Long Brillant
-  FlavorText: Arc de Madoka (caché)
+  FlavorText: 12. Mon meilleur ami.
 QiannianShenqi:
   Name: Puzzle Pyramidal
-  FlavorText: Puzzle du Millennium (caché)
+  FlavorText: Peut être utilisé pour récupérer des souvenirs perdus.
 SakuraWand:
   Name: Clé Ailée
-  FlavorText: Baguette de Scellement de Cardcaptor Sakura (caché)
+  FlavorText: En fait, c'est une baguette.
 HolyGrail:
   Name: Coupe en Or Surdécorée
-  FlavorText: Saint Graal de la Série Fate (caché)
+  FlavorText: Un trésor qui est apparu dans trop d'œuvres, ce qui rend difficile sa
+    localisation.
 MarisaB:
   Name: Grimoire Sombre
-  Description: "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Marisa|\
+  Description: "Ajoute {BaseMana} à la base de mana. Les cartes exclusives à |Marisa|\
     \ sont ajoutées aux cartes disponibles.\nAu début du combat, ajoutez un |Occulte|\
     \ à la main."
   FlavorText: Il contient une connaissance  Dark♂  vraiment terrifiante.
 SakuyaW:
   Name: Couteaux à Lancer de Rechange
-  Description: "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Sakuya|\
+  Description: "Ajoute {BaseMana} à la base de mana. Les cartes exclusives à |Sakuya|\
     \ sont ajoutées aux cartes disponibles.\nAu début du combat et lorsque la pioche\
     \ est mélangée, ajoutez {Value1:plural one='% |Couteau de Lancer|' other='% |Couteaux\
     \ de lancer|'} à la pioche."
@@ -131,24 +136,24 @@ SakuyaW:
     de reprendre le couteau de lancer.
 CirnoG:
   Name: Branche Verte Luxuriante
-  Description: "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Cirno|\
+  Description: "Ajoute {BaseMana} à la base de mana. Les cartes exclusives à |Cirno|\
     \ sont ajoutées aux cartes disponibles.\nChaque fois qu'une |Alliée| est invoquée\
     \ en étant jouée, ajoutez {Value1} |Fleur{Value1:plural one='' other='s'} d'Été|\
     \ à votre main."
   FlavorText: Prospérera même face à l'adversité.
 KoishiG:
-  Name: Rose Épineuse
-  Description: "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Koishi|\
-    \ sont ajoutées aux cartes disponibles.\nLorsque {PlayerName} débute son premier\
-    \ tour, gagnez {Value1} |Éclair de Génie| et ajoutez {Value2} |Inspiration{Value2:plural\
-    \ one='' other='s'}| à la pioche."
-  FlavorText: (conception sujette à changement)
+  Name: Ancienne Rose des Enfers
+  Description: "Ajoute {BaseMana} à la base de mana. Les cartes exclusives à |Koishi|\
+    \ sont ajoutées aux cartes disponibles.\nLorsque {PlayerName} débute {Value1:plural\
+    \ one='son premier tour' other='ses % premiers tours'}, gagnez {Mana}."
+  FlavorText: Une plante rare du monde souterrain.
 KoishiB:
-  Name: Ami Imaginaire
-  Description: "Ajoute {BaseMana} à la base de mana. Les cartes uniques à |Koishi|\
-    \ sont ajoutées aux cartes disponibles.\nEn entrant dans l'état |Passion|, {PlayerName}\
-    \ gagne {Value1} |Bouclier{Value1:plural one='' other='s'}|."
-  FlavorText: On ne peut jamais avoir trop de bons amis.
+  Name: Lunettes de Soleil Personnalisées
+  Description: "Ajoute {BaseMana} à la base de mana. Les cartes exclusives à |Koishi|\
+    \ sont ajoutées aux cartes disponibles.\nAu début de chaque combat d'élite et\
+    \ de boss, {PlayerName} gagne {Value1} |Barrière{Value1:plural one='' other='s'}|.\n\
+    Les |Lumières Solaires Réfractées| n'infligent aucun dégât."
+  FlavorText: Plus besoin de craindre d’être aveuglé par le soleil !
 ClassicWunvfu:
   Name: Costume de Miko à l'Ancienne
   Description: "Ajoute {BaseMana} à la base de mana.\nLorsque {PlayerName} débute\
@@ -180,9 +185,8 @@ Yuerang:
   Description: "Ajoute {BaseMana} à la base de mana.\nUne fois acquis, ajoutez |Paysage\
     \ Lunaire| à la bibliothèque."
 XianzheShi:
-  Description: "Ajoute {BaseMana} à la base de mana.\n{Mana} |mana{Mana:plural one=''\
-    \ other='s'} du philosophe| {Mana:plural one=\"n'est\" other=\"ne sont\"} pas\
-    \ perdu à la fin de chaque tour."
+  Description: "Ajoute {BaseMana} à la base de mana.\nLes |manas du philosophe| {Mana}\
+    \ non dépensés ne sont pas perdu à la fin de chaque tour."
   Name: Pierre Philosophale
   FlavorText: Alors que les pierres philosophales sont la quête d'alchimie ultime,
     Patchouli les tire en grappes de balles.
@@ -291,7 +295,8 @@ YizangnuoWuzhi:
 LouguanJian:
   Name: Roukanken
   Description: "Après que {PlayerName} ait infligé des dégâts d'attaque, appliquez\
-    \ {Value1} |Verrouillé{Value1:plural one='' other='s'}| à la ou les cibles."
+    \ {Value1} |Verrouillé{Value1:plural one='' other='s'}| à la ou les cibles.\n\
+    Cela dure jusqu'à la fin de la partie."
   FlavorText: '"Hacher !"'
 He3:
   Name: Helium-3
@@ -350,7 +355,8 @@ JimuWanju:
   FlavorText: Les jouets qui occupent les loisirs des enfants semblent familiers.
 Zuoshan:
   Name: Éventail pour Gaucher
-  FlavorText: À qui a-t-il été volé, Yukari ou Yuyuko ?
+  FlavorText: Enchanté par la magie de son propriétaire, il invoque des copies d'un
+    autre monde.
   Description: Lorsque la première carte est jouée à chaque combat, ajoutez une |copie|
     de cette carte à la main. Elle |coûte temporairement| {Mana} et a |Exil|.
 HuanxiangxiangYuanqi:
@@ -466,7 +472,8 @@ TiangouYuyi:
     que n'importe qui d'autre en dépend.
   Name: Plume de Tengu
   Description: "{PlayerName} peut ignorer les chemins lors du choix du niveau suivant,\
-    \ jusqu'à {Counter} fois."
+    \ jusqu'à {Counter} fois.\nLorsque {PlayerName} débute son premier tour à chaque\
+    \ combat, gagnez {Value1} |Esquive{Value1:plural one='' other='s'}|."
 BoreMianju:
   Name: Masque Hannya
   Description: Chaque fois que {Value1} cartes d'attaque sont jouées dans un tour,
@@ -838,7 +845,7 @@ Pijiu:
 HeiseBijiben:
   Name: Cahier Noir
   Description: Au début du combat, tous les ennemis avec des noms connus perdent {Value1}
-    points de vie.
+    points de vie et gagnent {Value2} |Vulnérable{Value2:plural one='' other='s'}|.
   FlavorText: "\"On dit que si vous y écrivez son nom, vous pouvez tuer l'adversaire.\""
 LuoboMoxing:
   Name: Modèle de Robot
@@ -907,7 +914,8 @@ Qingshu:
     chaque seconde avec toi."'
 SihunYu:
   Name: Pendentif du Mal
-  FlavorText: Orbe des Quatre Âmes
+  FlavorText: Alors qu'il pouvait enfin être exposé sous sa forme complète, il a de
+    nouveau été volé.
 MaorongWanju:
   Description: Toutes les cartes |alliées| obtiennent {Value1} point{Value1:plural
     one='' other='s'} de |soutien| supplémentaire{Value1:plural one='' other='s'}.
@@ -919,17 +927,10 @@ YichuiPiao:
     \ {Value1} |Pompette{Value1:plural one='' other='s'}| à la main."
   Name: Gourde Ibuki
   FlavorText: Peut verser du saké indéfiniment.
-AliceW:
-  Name: Poupée Shanghai
-  Description: "Ajoute {BaseMana} à la base de mana. Les cartes exclusives de |Alice|\
-    \ sont ajoutées aux cartes disponibles.\nAu début du combat, déployez une |e:Poupée\
-    \ Shanghai|."
-  FlavorText: (conception sujette à changement)
 AliceB:
-  Name: Détonateur
-  Description: "Ajoute {BaseMana} à la base de mana. Les cartes exclusives de |Alice|\
-    \ sont ajoutées aux cartes disponibles.\n|Évacuer| |e:Poupée Hourai| Inflige des\
-    \ dégâts doublés."
+  Name: Poupée Hourai
+  Description: "Ajoute {BaseMana} à la base de mana. Les cartes propres à |Alice|\
+    \ sont ajoutées à la réserve.\nAu début du combat, |déployez| une |e:Poupée Hourai|."
   FlavorText: (conception sujette à changement)
 JuanzengZhengming:
   Description: "La Carte Sort que {PlayerName} utilise a un montant maximum de charges\
@@ -978,11 +979,21 @@ YueGujiu:
 QicaiLianhua:
   Name: Lotus Arc-en-ciel
   FlavorText: Avec le Kung-Fu chinois, tout est possible.
-  Description: "Lorsque {PlayerName} débute son tour, gagnez 1 manas aléatoire.\n\
-    Lorsqu'il y a au moins 1 mana de chaque couleur (y compris <sprite=\"ManaSprite\"\
-    \ name=\"C\"> & <sprite=\"ManaSprite\" name=\"P\">), ajoutez une |e:Danse Chaotique\
-    \ Vive| à la main."
-  ExtraDescription: "Lorsque {PlayerName} débute son tour, gagnez 1 manas aléatoire.\n\
-    Lorsqu'il y a au moins 1 mana de chaque couleur (y compris <sprite=\"ManaSprite\"\
-    \ name=\"C\"> & <sprite=\"ManaSprite\" name=\"P\">), ajoutez une |e:Danse Chaotique\
-    \ Vive| à la main.\nCouleurs de mana détenues : {ColorRecord}"
+  Description: "Lorsque {PlayerName} débute son tour, gagnez 1 mana aléatoire.\nUne\
+    \ fois par combat, lorsque 7 manas de couleurs différentes ont été gagnés, ajoutez\
+    \ une |e:Danse Chaotique Vive| à la main."
+  ExtraDescription: "Lorsque {PlayerName} débute son tour, gagnez 1 mana aléatoire.\n\
+    Une fois par combat, lorsque 7 manas de couleurs différentes ont été gagnés, ajoutez\
+    \ une |e:Danse Chaotique Vive| à la main.\nCouleurs de mana gagnées : {ColorRecord}"
+AliceU:
+  Name: Poupée Shanghai
+  FlavorText: (conception sujette à changement)
+  Description: "Ajoute {BaseMana} à la base de mana. Les cartes exclusives à |Alice|\
+    \ sont ajoutées aux cartes disponibles.\nAu début du combat, |déployez| une |e:Poupée\
+    \ Shanghai|."
+AliceBook:
+  Name: '"Magie Ultime"'
+  Description: "En combat, les coûts de |Stimulus| des cartes coûtent {Mana} de moins.\n\
+    Cela dure jusqu'à la fin de la partie."
+  FlavorText: Le grimoire ultime perdu dans le Makai. Sur la couverture, on peut lire
+    « Grimoire d'Alice ».

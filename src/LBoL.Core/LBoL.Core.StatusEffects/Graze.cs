@@ -1,4 +1,5 @@
 using JetBrains.Annotations;
+using LBoL.Base;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Units;
 
@@ -7,19 +8,31 @@ namespace LBoL.Core.StatusEffects;
 [UsedImplicitly]
 public sealed class Graze : StatusEffect
 {
-	public override string UnitEffectName => "GrazeLoop";
-
-	protected override void OnAdded(Unit unit)
+	protected override Keyword Keywords
 	{
-		HandleOwnerEvent(Owner.TurnStarted, OnOwnerTurnStarted);
+		get
+		{
+			if (!(Owner is EnemyUnit))
+			{
+				return Config.Keywords;
+			}
+			return Keyword.None;
+		}
 	}
 
-	private void OnOwnerTurnStarted(UnitEventArgs args)
+	public override string UnitEffectName => "GrazeLoop";
+
+	protected override string GetBaseDescription()
 	{
-		if ((Owner.HasStatusEffect<WindGirl>() && Level <= Owner.GetStatusEffect<WindGirl>().Level) || (Owner.HasStatusEffect<SuperExtraTurn>() && Owner.GetStatusEffect<SuperExtraTurn>().IsInExtraTurnByThis))
+		if (!(Owner is EnemyUnit))
 		{
-			return;
+			return base.GetBaseDescription();
 		}
+		return ExtraDescription;
+	}
+
+	public void LoseGraze()
+	{
 		if (IsAutoDecreasing)
 		{
 			int level = Level - 1;

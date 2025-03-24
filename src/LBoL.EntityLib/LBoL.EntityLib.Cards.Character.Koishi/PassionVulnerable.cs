@@ -26,11 +26,19 @@ public sealed class PassionVulnerable : Card
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		if (Battle.Player.HasStatusEffect<MoodPassion>())
+		if (TriggeredAnyhow)
 		{
 			foreach (BattleAction item in DebuffAction<Vulnerable>(selector.GetUnits(Battle), 0, Value1))
 			{
 				yield return item;
+			}
+			if (Value2 <= 0)
+			{
+				yield break;
+			}
+			foreach (BattleAction item2 in DebuffAction<LockedOn>(selector.GetUnits(Battle), Value2))
+			{
+				yield return item2;
 			}
 		}
 		else

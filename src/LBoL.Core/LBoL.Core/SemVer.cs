@@ -1,6 +1,5 @@
 using System;
 using System.Globalization;
-using System.Linq;
 
 namespace LBoL.Core;
 
@@ -12,14 +11,14 @@ public sealed class SemVer : IEquatable<SemVer>
 
 	public int Patch { get; }
 
-	public string Label { get; }
+	public int? CommitCount { get; }
 
-	public SemVer(int major, int minor, int patch, string label)
+	public SemVer(int major, int minor, int patch, int? commitCount)
 	{
 		Major = major;
 		Minor = minor;
 		Patch = patch;
-		Label = label;
+		CommitCount = commitCount;
 	}
 
 	public static bool TryParse(string str, out SemVer semVer)
@@ -57,7 +56,7 @@ public sealed class SemVer : IEquatable<SemVer>
 		num2 = num3 + 1;
 		readOnlySpan = readOnlySpan2.Slice(num2, readOnlySpan2.Length - num2);
 		ReadOnlySpan<char> readOnlySpan3 = null;
-		int num4 = readOnlySpan.IndexOf('-');
+		int num4 = readOnlySpan.IndexOf('.');
 		if (num4 >= 0)
 		{
 			readOnlySpan2 = readOnlySpan;
@@ -70,22 +69,43 @@ public sealed class SemVer : IEquatable<SemVer>
 		{
 			return false;
 		}
-		string text = ((readOnlySpan3 == null) ? null : new string(readOnlySpan3));
-		if (text != null && text.Any((char c) => !char.IsLetter(c) && !char.IsDigit(c)))
+		int? commitCount = null;
+		if (readOnlySpan3 != null)
 		{
-			return false;
+			if (!int.TryParse(readOnlySpan3, NumberStyles.None, null, out var result4))
+			{
+				return false;
+			}
+			commitCount = result4;
 		}
-		semVer = new SemVer(result, result2, result3, text);
+		semVer = new SemVer(result, result2, result3, commitCount);
 		return true;
 	}
 
 	public override string ToString()
 	{
-		if (Label == null)
+		if (CommitCount.HasValue)
 		{
-			return $"{Major}.{Minor}.{Patch}-{Label}";
+			return $"{Major}.{Minor}.{Patch}.{CommitCount}";
 		}
 		return $"{Major}.{Minor}.{Patch}";
+	}
+
+	public bool EqualsWithoutCount(SemVer other)
+	{
+		if (other == null)
+		{
+			return false;
+		}
+		if (this == other)
+		{
+			return true;
+		}
+		if (Major == other.Major && Minor == other.Minor)
+		{
+			return Patch == other.Patch;
+		}
+		return false;
 	}
 
 	public bool Equals(SemVer other)
@@ -100,7 +120,7 @@ public sealed class SemVer : IEquatable<SemVer>
 		}
 		if (Major == other.Major && Minor == other.Minor && Patch == other.Patch)
 		{
-			return Label == other.Label;
+			return CommitCount == other.CommitCount;
 		}
 		return false;
 	}
@@ -120,6 +140,6 @@ public sealed class SemVer : IEquatable<SemVer>
 
 	public override int GetHashCode()
 	{
-		return HashCode.Combine(Major, Minor, Patch, Label);
+		return HashCode.Combine(Major, Minor, Patch, CommitCount);
 	}
 }

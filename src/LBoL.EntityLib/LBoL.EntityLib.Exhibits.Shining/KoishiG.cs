@@ -3,8 +3,6 @@ using JetBrains.Annotations;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
-using LBoL.EntityLib.Cards.Character.Koishi.Inspirations;
-using LBoL.EntityLib.StatusEffects.Koishi;
 
 namespace LBoL.EntityLib.Exhibits.Shining;
 
@@ -16,13 +14,21 @@ public sealed class KoishiG : ShiningExhibit
 		ReactBattleEvent(Battle.Player.TurnStarted, OnPlayerTurnStarted);
 	}
 
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
+	}
+
 	private IEnumerable<BattleAction> OnPlayerTurnStarted(GameEventArgs args)
 	{
-		if (Battle.Player.TurnCounter == 1)
+		if (Battle.Player.TurnCounter <= Value1)
 		{
 			NotifyActivating();
-			yield return new ApplyStatusEffectAction<InspirationSe>(Battle.Player, Value1);
-			yield return new AddCardsToDrawZoneAction(Library.CreateCards<InspirationCard>(Value2), DrawZoneTarget.Random);
+			yield return new GainManaAction(Mana);
+		}
+		if (Battle.Player.TurnCounter == Value1)
+		{
+			Blackout = true;
 		}
 	}
 }

@@ -31,9 +31,13 @@ public class TargetSelector : MonoBehaviour
 
 	private UltimateSkill _activeUs;
 
+	private Doll _activeDoll;
+
 	private TargetSelectorStatus _status;
 
 	private bool _targetSelecting;
+
+	private bool _hidingCursor;
 
 	private Vector2 _arrowTailPosition;
 
@@ -220,9 +224,29 @@ public class TargetSelector : MonoBehaviour
 		_arrowTailPosition = transform.InverseTransformPoint(fromWorldPosition);
 		SetPotentialTargets();
 		curveLine.gameObject.SetActive(value: true);
+		_hidingCursor = true;
 		Cursor.visible = false;
 		root.gameObject.SetActive(value: true);
 		_status = TargetSelectorStatus.Us;
+		_targetSelecting = true;
+		UpdateMousePosition(forced: true);
+	}
+
+	public void EnableSelector(Doll doll, Vector3 fromWorldPosition)
+	{
+		if (doll.TargetType != TargetType.SingleEnemy)
+		{
+			throw new InvalidOperationException($"Cannot enable selector for doll type {doll.TargetType}");
+		}
+		_activeDoll = doll;
+		_targetType = doll.TargetType;
+		_arrowTailPosition = transform.InverseTransformPoint(fromWorldPosition);
+		SetPotentialTargets();
+		curveLine.gameObject.SetActive(value: true);
+		_hidingCursor = true;
+		Cursor.visible = false;
+		root.gameObject.SetActive(value: true);
+		_status = TargetSelectorStatus.Doll;
 		_targetSelecting = true;
 		UpdateMousePosition(forced: true);
 	}
@@ -233,12 +257,14 @@ public class TargetSelector : MonoBehaviour
 		if (hand.Card.Config.TargetType == TargetType.SingleEnemy)
 		{
 			curveLine.gameObject.SetActive(value: true);
+			_hidingCursor = true;
 			Cursor.visible = false;
 			hand.ActiveHandPosition = cardUsingPosition.localPosition;
 		}
 		else
 		{
 			curveLine.gameObject.SetActive(value: false);
+			_hidingCursor = false;
 			Cursor.visible = true;
 		}
 		TargetType targetType = _targetType;
@@ -269,6 +295,7 @@ public class TargetSelector : MonoBehaviour
 	{
 		root.gameObject.SetActive(value: false);
 		curveLine.gameObject.SetActive(value: false);
+		_hidingCursor = false;
 		Cursor.visible = true;
 		_targetSelecting = false;
 		if (_status == TargetSelectorStatus.Card)
@@ -320,5 +347,10 @@ public class TargetSelector : MonoBehaviour
 			throw new ArgumentOutOfRangeException();
 		}
 		return result;
+	}
+
+	public void SetCursorVisible()
+	{
+		Cursor.visible = !_hidingCursor;
 	}
 }

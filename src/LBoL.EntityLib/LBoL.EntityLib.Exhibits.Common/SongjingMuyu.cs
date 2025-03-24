@@ -22,5 +22,11 @@ public sealed class SongjingMuyu : Exhibit
 			NotifyActivating();
 			yield return new HealAction(Owner, Owner, GameRun.BaseDeck.Count);
 		}
+		Blackout = true;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
 	}
 }

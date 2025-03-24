@@ -22,6 +22,9 @@ public sealed class MarisaUltB : UltimateSkill
 	{
 		EnemyUnit enemy = selector.GetEnemy(Battle);
 		yield return new DamageAction(Owner, enemy, Damage, GunName);
-		yield return new AddCardsToDrawZoneAction(Library.CreateCards<Potion>(Value1), DrawZoneTarget.Random);
+		if (!Battle.BattleShouldEnd)
+		{
+			yield return new AddCardsToDrawZoneAction(Library.CreateCards<Potion>(Value1), DrawZoneTarget.Random);
+		}
 	}
 }

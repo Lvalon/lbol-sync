@@ -1,12 +1,14 @@
 Shanghai:
   Name: Shanghai Doll
-  Description: "|Control Skill|: Deal {Damage1} damage to the enemy acting first.\n\
-    |Magic|: {Magic}/{ActiveMagic}\nGains 1 |Magic| at the start of {PlayerName}'s\
-    \ turn."
+  Description: "|Control {MagicCost}|: Deal {Damage} damage.\n\n|Magic|: {Magic}/{MagicCost}"
 Penglai:
   Name: Hourai Doll
-  Description: '|Control Skill|: Deal {Damage1} damage to the enemy with the least
-    life.'
+  Description: '|Control|: Mark an enemy as a target, then exit the battlefield.
+
+    |On Exit|: Deal {Damage} and gain {Mana} equal to this doll''s Magic.
+
+
+    |Magic|: {Magic}/{MaxMagic}'
 DefenseDoll:
   Name: Defense Doll (Experimental)
   Description: "|Passive|: Gain {Value1} |Block|.\n|Active|: Gain {Value2} |Block|."
@@ -16,6 +18,3 @@ ChargeDoll:
 ManaDoll:
   Name: Mana Doll (Experimental)
   Description: "|Passive|: Gain {Mana1}.\n|Active|: Gain {Mana2}."
-IceCrystal:
-  Name: Glacier
-  Description: Sacrifice {SelfName}, then choose an enemy to apply |Cold| on.

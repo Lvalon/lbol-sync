@@ -8,8 +8,9 @@ public enum CancelCause
 	HandFull = 3,
 	ZoneFull = 4,
 	EmptyDraw = 5,
-	DollSlotFull = 6,
-	DollSlotEmpty = 7,
+	AlreadyExiled = 6,
+	DollSlotFull = 7,
+	DollSlotEmpty = 8,
 	UserCanceled = 10,
 	Reaction = 4096
 }

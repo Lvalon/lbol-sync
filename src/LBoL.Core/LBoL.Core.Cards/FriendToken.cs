@@ -4,5 +4,6 @@ public enum FriendToken
 {
 	None,
 	Active,
+	Active2,
 	Ultimate
 }

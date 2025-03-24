@@ -15,8 +15,6 @@ public sealed class QicaiLianhua : ShiningExhibit
 	[UsedImplicitly]
 	public ManaGroup ColorRecord;
 
-	private string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
-
 	protected override string GetBaseDescription()
 	{
 		if (!(ColorRecord != ManaGroup.Empty))

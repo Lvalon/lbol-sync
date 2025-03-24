@@ -11,6 +11,8 @@ namespace LBoL.EntityLib.Cards.Adventure;
 [UsedImplicitly]
 public sealed class NewsTidbit : Card
 {
+	public override bool NegativeCard => true;
+
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return DebuffAction<LockedOn>(Battle.Player, Value1);

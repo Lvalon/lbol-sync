@@ -34,5 +34,11 @@ public sealed class TangSan : Exhibit
 				yield return new UpgradeCardAction(card);
 			}
 		}
+		Blackout = true;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
 	}
 }

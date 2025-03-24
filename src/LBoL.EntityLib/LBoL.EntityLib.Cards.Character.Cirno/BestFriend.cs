@@ -14,15 +14,13 @@ public sealed class BestFriend : Card
 {
 	public override ManaGroup? PlentifulMana => Mana;
 
-	private string ExtraDescription1 => LocalizeProperty("ExtraDescription1", decorated: true);
-
 	protected override string GetBaseDescription()
 	{
 		if (!PlentifulHappenThisTurn)
 		{
 			return base.GetBaseDescription();
 		}
-		return ExtraDescription1;
+		return GetExtraDescription1;
 	}
 
 	public override Interaction Precondition()

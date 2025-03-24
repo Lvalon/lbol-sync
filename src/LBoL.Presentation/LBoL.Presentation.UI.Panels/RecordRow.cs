@@ -62,7 +62,10 @@ public sealed class RecordRow : MonoBehaviour, IPointerClickHandler, IEventSyste
 	public void Set(Sprite avatar, GameRunRecordSaveData record)
 	{
 		Record = record;
-		avatarImage.sprite = avatar;
+		if (avatar != null)
+		{
+			avatarImage.sprite = avatar;
+		}
 		difficultyText.text = ((record.Puzzles != PuzzleFlag.None) ? $"{record.Difficulty} ({PuzzleFlags.EnumerateComponents(record.Puzzles).Count()})" : record.Difficulty.ToString());
 		timestampText.text = (Utils.TryParseIso8601Timestamp(record.SaveTimestamp, out var result) ? result.ToLocalTime().ToString(L10nManager.Info.Culture) : "<Error>");
 		TextMeshProUGUI textMeshProUGUI = gameResultText;

@@ -1,7 +1,6 @@
 Game:
   Title: "東方光耀夜 ~ Lost Branch of Legend"
   Hp: 生命值
-  PowerPoint: 'P 點'
   Money: 金錢
   Card: 卡牌
   Exhibit: 展品
@@ -59,6 +58,10 @@ Game:
   BottomSuffix: （牌堆底）
   TopBottomSuffix: （牌堆頂/底）
   UnknownCard: 未知卡牌
+  FollowCardOnly: 只看追擊牌
+  DreamCardOnly: 只看夢境牌
+  OtherCards: 其它卡牌 
+  IllustratorOrder: 插畫師順序
 Explain:
   Title: 說明
   RollCard: |-
@@ -214,7 +217,6 @@ Museum:
   CardStyleTooltip: |-
     只顯示擁有多張異畫的卡牌。
     在卡牌詳細界面，可以選擇喜歡的卡圖顯示。
-  UnlockAndReveal: 已解鎖&發現
   Rarity: 稀有度
   ManaCost: 法力消耗
   Character: 角色
@@ -234,6 +236,7 @@ Museum:
     T5: 普通
     T6: 商店
     T7: 事件&其它
+    T8: 最終幕
   AchievementCount: 已獲得成就
   All: 全部
   Unlock: 已獲得
@@ -243,6 +246,12 @@ Museum:
   TextFilterHint: 檢索文本
 
   ManaFilterHint: 如果你只想查看包含藍白雙色的卡牌，請勾選藍色、白色和彩色法力圖標。
+  Increase: 正序
+  Decrease: 逆序
+  AllCards: 全部卡牌
+  Revealed: 已收錄
+  UnRevealed: 未收錄
+  RevealDescription: "只要遊戲流程中見到某張卡牌時，就會將它收錄。\n不需要選擇它或購買它。"
 Lifetime:
   Title: 生涯數據
   HighestBp: 最高得點<sprite="Point" name="Point">
@@ -355,6 +364,9 @@ Setting:
   ShowCardOrderDescription: "在卡牌上方顯示它在對應牌組中的順序。\n\n只對可以顯示實際順序的牌組有效（默認是牌庫、棄牌堆和放逐區）。\n\
     對於抽牌堆和棄牌堆，還會額外指示牌堆頂和牌堆底。\n\n設置爲關閉時，也可以按下「顯示敵人順序鍵」顯示。"
   TurboPlaying: 演出 {0} 倍加速中
+  Cursor: 指針樣式
+  SystemCursor: 系統
+  LbolCursor: 特製
 History:
   Puzzles: '{0}個難題'
   Mana: 法力
@@ -497,6 +509,13 @@ Chat:
 
   Limao1: 聽說山上神社供奉了很多好吃的。
   Limao2: 讓我看看這個技能怎麼用來著的。
+  YaTiangou1: 太慢了！
+  YaTiangou2: 有破綻！
+  RinKoishi1: '{0}小姐，今天打扮得太可愛了！好想帶回家！'
+  RinKoishi2: 哎呀!{0}小姐下手好狠哦~
+  LongPaper: 這是{0}今年訂的報紙，請拿走
+  LongPlace: 你家
+  LongPaperPlayer: "？？？\n谁会订这种东西啊？"
 ErrorChat:
   MoneyNotEnough: 沒有足夠金錢
   LowMana: 沒有足夠的法力
@@ -518,8 +537,9 @@ ErrorChat:
 
   NoCardByMama: 沒有指定費用的卡牌
 
-  CardJinzi: 這個二重身已經盡力了
   NoAbilityCardInHand: 手中沒有能力牌
+  Tired: 我十分疲累
+  LowMagic: 人偶的魔力值不足
 Debut:
   EirinChats:
   - 別摸魚了，{0}
@@ -591,6 +611,8 @@ Reward:
   AbandonMoney: 獲得 {0} <sprite="Gold" name="gold">
   AbandonMaxHp: 提高 {0} 點最大生命值
 
+  RemoveCard: 整備
+  RemoveCardDescription: 移除一張牌，不能選擇基礎牌或厄運
 ManaSelect:
   Title: 選擇一種法力類型
 
@@ -900,3 +922,5 @@ Ultimate:
   FreeToUse: 同一回合內可以使用多次
   OncePerTurn: 每回合僅可使用一次
   OncePerBattle: 每場戰鬥僅可使用一次
+SelectCard:
+  DreamCardsToHand: 夢現：選擇至多一張牌移入手中

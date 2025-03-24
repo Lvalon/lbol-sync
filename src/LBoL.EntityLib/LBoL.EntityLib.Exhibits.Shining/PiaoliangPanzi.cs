@@ -17,6 +17,11 @@ public sealed class PiaoliangPanzi : ShiningExhibit
 		ReactBattleEvent(Battle.Player.TurnStarted, OnPlayerTurnStarted);
 	}
 
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
+	}
+
 	private IEnumerable<BattleAction> OnPlayerTurnStarted(UnitEventArgs args)
 	{
 		if (Battle.Player.TurnCounter == 1)
@@ -24,6 +29,7 @@ public sealed class PiaoliangPanzi : ShiningExhibit
 			NotifyActivating();
 			Card[] cards = Battle.HandZone.Where((Card c) => c.CanUpgrade).ToList().SampleManyOrAll(Value1, GameRun.BattleRng);
 			yield return new UpgradeCardsAction(cards);
+			Blackout = true;
 		}
 	}
 }

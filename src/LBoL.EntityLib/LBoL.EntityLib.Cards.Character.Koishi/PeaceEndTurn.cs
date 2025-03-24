@@ -16,7 +16,21 @@ public sealed class PeaceEndTurn : Card
 {
 	public override Interaction Precondition()
 	{
-		List<Card> list = Battle.DiscardZone.ToList();
+		if (Value1 <= 0)
+		{
+			return null;
+		}
+		IEnumerable<Card> source;
+		if (!IsUpgraded)
+		{
+			IEnumerable<Card> handZone = Battle.HandZone;
+			source = handZone;
+		}
+		else
+		{
+			source = Battle.HandZone.Concat(Battle.DiscardZone);
+		}
+		List<Card> list = source.Where((Card card) => card != this).ToList();
 		if (list.Count <= 0)
 		{
 			return null;
@@ -31,7 +45,10 @@ public sealed class PeaceEndTurn : Card
 			IReadOnlyList<Card> cards = ((SelectCardInteraction)precondition).SelectedCards;
 			foreach (Card item in cards)
 			{
-				yield return new MoveCardAction(item, CardZone.Hand);
+				if (item.Zone == CardZone.Discard)
+				{
+					yield return new MoveCardAction(item, CardZone.Hand);
+				}
 			}
 			foreach (Card item2 in cards)
 			{

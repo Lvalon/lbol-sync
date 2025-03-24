@@ -27,7 +27,7 @@ public sealed class LightSpeed : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return AttackAction(selector);
-		if (PlayInTriggered)
+		if (TriggeredAnyhow)
 		{
 			yield return new GainManaAction(Mana);
 		}

@@ -62,13 +62,20 @@ public sealed class BailianBlackSe : StatusEffect
 			{
 				item.SetBaseCost(Mana);
 			}
+			if (!item.TurnCost.IsSubset(Mana))
+			{
+				item.SetTurnCost(Mana);
+			}
 		}
 	}
 
 	public override bool Stack(StatusEffect other)
 	{
-		bool result = base.Stack(other);
-		SetManaAndExile(Battle.EnumerateAllCards());
-		return result;
+		bool flag = base.Stack(other);
+		if (flag)
+		{
+			SetManaAndExile(Battle.EnumerateAllCards());
+		}
+		return flag;
 	}
 }

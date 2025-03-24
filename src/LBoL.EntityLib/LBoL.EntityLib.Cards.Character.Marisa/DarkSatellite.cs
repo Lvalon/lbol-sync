@@ -31,7 +31,7 @@ public sealed class DarkSatellite : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return DefenseAction();
-		if (PlayInTriggered)
+		if (TriggeredAnyhow)
 		{
 			yield return new DrawManyCardAction(Value1);
 		}

@@ -22,6 +22,9 @@ public sealed class SakuyaUltW : UltimateSkill
 	{
 		EnemyUnit enemy = selector.GetEnemy(Battle);
 		yield return new DamageAction(Owner, enemy, Damage, GunName);
-		yield return new AddCardsToHandAction(Library.CreateCards<Knife>(Value1));
+		if (!Battle.BattleShouldEnd)
+		{
+			yield return new AddCardsToHandAction(Library.CreateCards<Knife>(Value1));
+		}
 	}
 }

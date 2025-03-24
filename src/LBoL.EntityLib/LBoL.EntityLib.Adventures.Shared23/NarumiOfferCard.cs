@@ -36,7 +36,7 @@ public sealed class NarumiOfferCard : Adventure
 	[UsedImplicitly]
 	public IEnumerator OfferDeckCard(string description)
 	{
-		RemoveCardInteraction interaction = new RemoveCardInteraction(GameRun.BaseDeckWithOutUnremovable)
+		RemoveCardInteraction interaction = new RemoveCardInteraction(GameRun.BaseDeckWithoutUnremovable)
 		{
 			CanCancel = false,
 			Description = description

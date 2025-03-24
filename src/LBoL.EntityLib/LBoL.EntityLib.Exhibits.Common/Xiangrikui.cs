@@ -22,5 +22,12 @@ public sealed class Xiangrikui : Exhibit
 			NotifyActivating();
 			yield return new GainManaAction(Mana);
 		}
+		int num = Counter + 1;
+		Active = num >= Value2 && num <= Value3;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Active = false;
 	}
 }

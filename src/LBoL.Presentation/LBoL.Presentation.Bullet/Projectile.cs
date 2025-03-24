@@ -163,7 +163,7 @@ public abstract class Projectile : MonoBehaviour
 			return;
 		}
 		Move();
-		if (LifeTick > Piece.Life)
+		if (LifeTick > Launcher.LifeTime)
 		{
 			Vanish();
 			return;
@@ -581,7 +581,7 @@ public abstract class Projectile : MonoBehaviour
 
 	protected void ModifyEffect(EffectWidget effect)
 	{
-		EffectManager.ModifyEffect(effect, Piece.Scale, Launcher.Color);
+		EffectManager.ModifyEffect(effect, Launcher.Scale, Launcher.Color);
 	}
 
 	private static float EventDataInitiProcess(float currentValue, float[][] eventNumber, int[] eventType, int groupIndex, int wayIndex, int duration)

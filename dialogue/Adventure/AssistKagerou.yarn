@@ -29,6 +29,9 @@ title: Main
     <<elseif getPlayerId() == "Cirno">>
         <<lPlayerName>>
         "Cool, I am the master of freezing slippery creatures!" #line:0af915c
+    <<else>>
+        <<lPlayerName>>
+        "Of course!" #line:02e376a
     <<endif>>
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Kagerou>>
@@ -53,11 +56,6 @@ title: Main
         "Sorry, gotta run!"\n(Does the same thing happen to Aunn on a full Moon?) #line:0de07bc
         <<lEnemyName Kagerou>>
         "Is your time worth that much!" #line:0ec7798
-    <<elseif getPlayerId() == "Marisa">>
-        <<lPlayerName>>
-        "Isn't a fluffy doggo the hottest thing nowadays? You should stay this way~" #line:0668b2a
-        <<lEnemyName Kagerou>>
-        "I'm a wolf, not a dog!" #line:0d0e5fe
     <<elseif getPlayerId() == "Sakuya">>
         <<lPlayerName>>
         "A cute fluffy werewolf you say... perhaps milady will view werewolves in a different light as a result." #line:048e49c
@@ -68,5 +66,10 @@ title: Main
         "Isn't that the exhibit you're holding? You're the thief!" #line:0019876
         <<lEnemyName Kagerou>>
         "It seems I can't count on a baka..." #line:02b58af
+    <<else>>
+        <<lPlayerName>>
+        "Isn't a fluffy doggo the hottest thing nowadays? You should stay this way~" #line:0668b2a
+        <<lEnemyName Kagerou>>
+        "I'm a wolf, not a dog!" #line:0d0e5fe
     <<endif>>
 ===

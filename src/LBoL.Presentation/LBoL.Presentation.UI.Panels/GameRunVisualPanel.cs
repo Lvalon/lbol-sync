@@ -61,10 +61,10 @@ public class GameRunVisualPanel : UiPanel
 			break;
 		}
 		case SpecialSourceType.DrawZone:
-			vector = UiManager.GetPanel<PlayBoard>().CardUi.DrawZonePos;
+			vector = UiManager.GetPanel<PlayBoard>().CardUi.DrawPosition;
 			break;
 		case SpecialSourceType.DisCardZone:
-			vector = UiManager.GetPanel<PlayBoard>().CardUi.DiscardZonePos;
+			vector = UiManager.GetPanel<PlayBoard>().CardUi.DiscardPosition;
 			break;
 		default:
 			vector = Vector3.zero;
@@ -75,8 +75,7 @@ public class GameRunVisualPanel : UiPanel
 		if (action.Source is GainTreasure)
 		{
 			GameRun.Stats.TotalGainTreasure += action.Money;
-			Debug.Log(GameRun.Stats.TotalGainTreasure);
-			if (GameRun.Stats.TotalGainTreasure >= 800 && GameRun.IsAutoSeed && GameRun.JadeBoxes.Empty())
+			if (GameRun.Stats.TotalGainTreasure >= 500 && GameRun.IsAutoSeed && GameRun.JadeBoxes.Empty())
 			{
 				GameMaster.UnlockAchievement(AchievementKey.MikeAdventure);
 			}

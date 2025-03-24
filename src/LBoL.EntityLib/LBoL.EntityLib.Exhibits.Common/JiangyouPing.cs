@@ -6,6 +6,7 @@ using LBoL.Core.Units;
 namespace LBoL.EntityLib.Exhibits.Common;
 
 [UsedImplicitly]
+[ExhibitInfo(ExpireStageLevel = 3, ExpireStationLevel = 9)]
 public sealed class JiangyouPing : Exhibit
 {
 	protected override void OnAdded(PlayerUnit player)
@@ -19,5 +20,15 @@ public sealed class JiangyouPing : Exhibit
 				GameRun.GainPower(Value2);
 			}
 		});
+	}
+
+	protected override void OnEnterBattle()
+	{
+		Blackout = true;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
 	}
 }

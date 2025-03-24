@@ -38,7 +38,6 @@ UI:
   SkipHint: Appuyez sur {0} pour passer
 Game:
   Hp: Vie
-  PowerPoint: Omnipotence
   Money: Argent
   Card: Cartes
   Exhibit: Merveilles
@@ -77,7 +76,7 @@ Game:
     \ ne pouvez pas afficher les pioches dans cet ordre."
   TypeOrderExplain: "Les cartes du même type sont affichées dans l'ordre de collection\
     \ générale.\nLes cartes portant le même nom sont affichées dans leur ordre d'arrivée."
-  ManaAmountOrder: Coût Total
+  ManaAmountOrder: Ordre par Coût
   Achievement: Succès
   Passive:  Passif 
   NaturalTurn: Tour Naturel
@@ -91,6 +90,10 @@ Game:
   BottomSuffix: (Dessous)
   TopBottomSuffix: (Dessus/Dessous)
   UnknownCard: Carte Inconnue
+  FollowCardOnly: Afficher les Cartes Consécutives
+  DreamCardOnly: Montrer les Cartes Rêvées
+  OtherCards: Autre Carte 
+  IllustratorOrder: par Illustrateur
 Explain:
   Title: Note
   LoseShinning: Vous pouvez toujours trouver des cartes exclusives au personnage avec
@@ -184,7 +187,7 @@ StartGame:
   NeedClear: Terminer la difficulté précédente pour déverrouiller.
   DifficultyTitle: Veuillez sélectionner la difficulté
   JadeBoxLock: La Boîte de Jade sera disponible en déverrouillant le Niveau 10.
-  StoryDescription: "Résoudre l'incident avec Reimu Hakurei\nCertains actes ont des\
+  StoryDescription: "Résoudre l'incident avec Hakurei Reimu\nCertains actes ont des\
     \ ennemis prédéfinis\nCertaines \"Rencontres amicales\" sont impossibles"
   FreeDescription: "Résolvez l'incident avec vos personnages préférés\nLa plupart\
     \ des dialogues d'histoire sont supprimés\nToutes les \"Rencontres amicales\"\
@@ -216,11 +219,10 @@ StartGame:
     \ !"
 Museum:
   UpgradedFilter: Amélioré
-  CardStyleFilter: Style de Carte
+  CardStyleFilter: Style
   CardStyleTooltip: "Seules les cartes qui ont des illustrations alternatives sont\
     \ affichées.\nChoisissez l'illustration que vous souhaitez utiliser dans le panneau\
     \ détaillé de la carte."
-  UnlockAndReveal: Cartes Vues
   Rarity: Rareté
   ManaCost: Valeur de Mana
   Character: Personnages
@@ -237,6 +239,7 @@ Museum:
     T5: Commun
     T6: Boutique
     T7: Événements et autres
+    T8: Acte Final
   CardNotReady: "Cette carte n'est pas encore prête.\nVeuillez attendre les mises\
     \ à jour du jeu avec impatience."
   AchievementCount: Succès obtenus
@@ -250,6 +253,13 @@ Museum:
     \ cliquez sur les couleurs souhaitées et <sprite=\"ManaSprite\" name=\"P\">.\n\
     Ex. : Pour les cartes blanches/bleues, cliquez sur <sprite=\"ManaSprite\" name=\"\
     W\">, <sprite=\"ManaSprite\" name=\"U\">, <sprite=\"ManaSprite\" name=\"P\">."
+  Increase: Croissant
+  Decrease: Décroissant
+  AllCards: Toutes les Cartes
+  Revealed: Cartes Révélées
+  UnRevealed: Cartes Inconnues
+  RevealDescription: Voir une carte dans le jeu suffit pour qu'elle soit considérée
+    comme révélée, peu importe qu'elle soit sélectionnée ou achetée.
 Setting:
   Main: Géneral
   Preference: Jouabilité
@@ -359,6 +369,9 @@ Setting:
     \ mises en évidence.\n\nPeut être activé en appuyant sur la touche \"Afficher\
     \ l'Ordre des Ennemis\"."
   TurboPlaying: Vitesse d'Animation {0}x
+  Cursor: Style du Curseur
+  SystemCursor: Système
+  LbolCursor: Intégré
 History:
   Puzzles: '{0:plural one=''% Exigence'' other=''% Exigences''}'
   Mana: Mana
@@ -413,7 +426,7 @@ Chat:
   WaterGirl: Je vais te faire goûter à ma douleur !
   LoveGirlPlayer: Je t'aime !
   HetongKailang1: Terminé, il est comme neuf !
-  HetongKailang2: Eh bien, je suppose que ceux-ci feront l'affaire pour l'instant.
+  HetongKailang2: Eh bien, je suppose que ça fera l'affaire pour l'instant.
   HetongKailang3: Allez tout le monde, vous pouvez le faire !
   HetongYinchen1: Oh non, vous avez cassé {0}.
   HetongYinchen2: '{0} !'
@@ -451,7 +464,7 @@ Chat:
   DoremyAwake: Je venais d'arriver à la meilleure partie !
   LongBribery1: Exactement ce qu'il me fallait~
   LongBribery2: Bien. bien.
-  LongEscape1: Oh non, je suis vaincu.
+  LongEscape1: Oh non, je suis vaincue.
   LongEscape2: Par ici vers le sanctuaire Moriya ~
   YuyukoMooncake: J'ai vraiment envie de {0}...
   LoveGirlRespond: Je suis tellement heureuse !
@@ -475,6 +488,14 @@ Chat:
   HardworkRabbit1: Cible humanoïde terrestre repérée !
   Limao1: J'ai entendu dire que la nourriture du sanctuaire au sommet était excellente.
   Limao2: Voyons si j'utilise correctement cette compétence...
+  YaTiangou1: Trop lent !
+  YaTiangou2: Une ouverture !
+  RinKoishi1: Mademoiselle {0} est si mignonne ! Je veux te ramener à la maison avec
+    moi !
+  RinKoishi2: Aie ! Tu es trop cruel, {0}~
+  LongPlace: Votre Maison
+  LongPaper: Livraison spéciale pour {0} ! Lisez tous les détails !
+  LongPaperPlayer: "? ? ?\nQui lit ces bêtises ?"
 ErrorChat:
   LowMana: Je n'ai pas assez de mana.
   LowPower: Je n'ai pas assez de pouvoir.
@@ -482,7 +503,7 @@ ErrorChat:
   CardCostChanged: Le coût de la carte spécifiée a changé.
   CardDrunk: Je ne suis pas ivre !
   UsUsedThisBattle: J'ai déjà utilisé le sort à ce combat.
-  CardFengyin: Je suis scellé.
+  CardFengyin: Je suis scellée.
   TargetAlreadyDead: Cible déjà morte.
   NoTarget: Aucune cible valide.
   HandFull: Ma main est déjà pleine.
@@ -491,11 +512,12 @@ ErrorChat:
   MoneyNotEnough: Je n'ai pas assez d'argent.
   CardNotUsable: Impossible d'utiliser cette carte.
   UsUsedThisTurn: J'ai déjà utilisé le sort ce tour-ci.
-  CardCharm: Je suis confus.
+  CardCharm: Je suis charmée.
   LowLoyalty: Soutien insuffisant de l'alliée
   CardHuiye: Pas assez de temps.
-  CardJinzi: Le doppelgänger en a fait assez.
   NoAbilityCardInHand: Il n'y a aucune carte de pouvoir dans la main.
+  Tired: Je suis tellement épuisée...
+  LowMagic: Cette poupée n'a pas assez de magie.
 Debut:
   EirinChats:
   - Arrête de tourner en rond, {0}
@@ -559,6 +581,9 @@ Reward:
   AbandonMoney: Gagnez {0} <sprite="Gold" name="gold">
   AbandonMaxHp: Gagnez {0} Points de Vie Max
   Skip: Tout Refuser
+  RemoveCard: Préparer
+  RemoveCardDescription: Supprimez une carte. Impossible de sélectionner des cartes
+    de base ou de malheur.
 ManaSelect:
   Title: Sélectionnez un type de mana
 TopInfo:
@@ -836,3 +861,5 @@ Ultimate:
   MaxPower: 'Charges Maximum : {0}'
   FreeToUse: Peut être utilisé plusieurs fois en un seul tour
   OncePerBattle: Ne peut être utilisé qu'une seule fois par combat
+SelectCard:
+  DreamCardsToHand: "Rêve : Mettez jusqu'à 1 carte dans la main"

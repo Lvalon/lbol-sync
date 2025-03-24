@@ -11,6 +11,22 @@ public class CardUsingEventArgs : GameEventArgs
 
 	public ManaGroup ConsumingMana { get; internal set; }
 
+	public bool PlayTwice { get; set; }
+
+	public bool Kicker { get; set; }
+
+	public CardUsingEventArgs Clone()
+	{
+		return new CardUsingEventArgs
+		{
+			Card = Card,
+			Selector = Selector,
+			ConsumingMana = ConsumingMana,
+			PlayTwice = PlayTwice,
+			Kicker = Kicker
+		};
+	}
+
 	protected override string GetBaseDebugString()
 	{
 		return GameEventArgs.DebugString(Card) + " -> {" + GameEventArgs.DebugString(Selector) + "}";

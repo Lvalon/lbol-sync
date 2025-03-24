@@ -19,7 +19,6 @@ public sealed class LeaveMoodAttack : Card
 		Mood mood = (Mood)Battle.Player.StatusEffects.FirstOrDefault((StatusEffect se) => se is Mood);
 		if (mood != null)
 		{
-			yield return new RemoveStatusEffectAction(mood);
 			yield return new MoodChangeAction(Battle.Player, mood, null);
 		}
 	}

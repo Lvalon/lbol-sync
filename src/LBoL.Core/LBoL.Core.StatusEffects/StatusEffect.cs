@@ -111,6 +111,8 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 
 	private readonly WeakReference<Unit> _owner = new WeakReference<Unit>(null);
 
+	private bool _highlight;
+
 	private readonly GameEventHandlerHolder _ownerHandlerHolder = new GameEventHandlerHolder();
 
 	public override string Name
@@ -137,7 +139,7 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 
 	public virtual string IconName => Id;
 
-	public virtual string OverrideIconName => null;
+	public virtual string OverrideIconName => Config.ImageId;
 
 	public StatusEffectConfig Config { get; private set; }
 
@@ -295,6 +297,24 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 
 	public Card SourceCard { get; set; }
 
+	public bool Highlight
+	{
+		get
+		{
+			return _highlight;
+		}
+		set
+		{
+			if (_highlight != value)
+			{
+				_highlight = value;
+				NotifyChanged();
+			}
+		}
+	}
+
+	protected virtual Keyword Keywords => Config.Keywords;
+
 	protected virtual IEnumerable<string> RelativeEffects => Config.RelativeEffects;
 
 	public virtual string PreventCardUsageMessage
@@ -309,6 +329,10 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 
 	[UsedImplicitly]
 	public string SourceCardName => UiUtils.WrapByColor(SourceCard.Name, GlobalConfig.EntityColor);
+
+	protected string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
+
+	protected string ExtraDescription2 => LocalizeProperty("ExtraDescription2", decorated: true);
 
 	public event Action Activating;
 
@@ -352,6 +376,16 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 	protected IEnumerable<BattleAction> DebuffAction<TEffect>(IEnumerable<Unit> targets, int level = 0, int duration = 0, int limit = 0, int count = 0, bool startAutoDecreasing = true, float occupationTime = 0.2f)
 	{
 		return DebuffAction(typeof(TEffect), targets, level, duration, limit, count, startAutoDecreasing, occupationTime);
+	}
+
+	protected BattleAction UpgradeAllHandsAction()
+	{
+		List<Card> list = Battle.HandZone.Where((Card card) => card.CanUpgradeAndPositive).ToList();
+		if (list.Count <= 0)
+		{
+			return null;
+		}
+		return new UpgradeCardsAction(list);
 	}
 
 	protected StatusEffect()
@@ -646,7 +680,7 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 
 	public IEnumerable<IDisplayWord> EnumerateDisplayWords(bool verbose)
 	{
-		return Library.InternalEnumerateDisplayWords(GameRun, Config.Keywords, RelativeEffects, verbose);
+		return Library.InternalEnumerateDisplayWords(GameRun, Keywords, RelativeEffects, verbose);
 	}
 
 	public virtual bool ShouldPreventCardUsage(Card card)

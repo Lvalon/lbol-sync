@@ -34,6 +34,9 @@ public class StartSetupWidget : MonoBehaviour
 	[SerializeField]
 	private Button deckButton;
 
+	[SerializeField]
+	private Sprite fallbackSprite;
+
 	private UltimateSkill _us;
 
 	private UltimateSkillTooltipSource _usTsSource;
@@ -66,6 +69,10 @@ public class StartSetupWidget : MonoBehaviour
 		Initialize();
 		_us = us;
 		usIcon.sprite = ((us != null) ? ResourcesHelper.TryGetSprite<UltimateSkill>(us.Id) : null);
+		if (usIcon.sprite == null)
+		{
+			usIcon.sprite = fallbackSprite;
+		}
 		if (us != null)
 		{
 			_usTsSource.enabled = true;

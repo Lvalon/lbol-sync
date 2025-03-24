@@ -54,7 +54,7 @@ public class SelectDebugPanel : UiPanel<BattleAdvTestStation>
 		foreach (EnemyGroupEntry entry in Library.EnumerateEnemyGroupEntries())
 		{
 			EnemyGroupConfig enemyGroupConfig = EnemyGroupConfig.FromId(entry.Id);
-			if (enemyGroupConfig == null)
+			if (enemyGroupConfig == null || enemyGroupConfig.IsSub)
 			{
 				continue;
 			}

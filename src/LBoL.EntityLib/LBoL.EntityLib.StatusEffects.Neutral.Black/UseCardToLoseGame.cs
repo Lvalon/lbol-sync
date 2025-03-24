@@ -19,6 +19,10 @@ public sealed class UseCardToLoseGame : StatusEffect
 		if (!Battle.BattleShouldEnd && args.Card != SourceCard)
 		{
 			Count--;
+			if (Count == 1)
+			{
+				Highlight = true;
+			}
 			NotifyChanged();
 			if (Count <= 0)
 			{

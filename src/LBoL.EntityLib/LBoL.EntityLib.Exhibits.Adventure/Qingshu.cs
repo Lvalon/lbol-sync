@@ -11,4 +11,14 @@ public sealed class Qingshu : Exhibit
 	{
 		GameRun.GainMaxHp(Value1);
 	}
+
+	protected override void OnEnterBattle()
+	{
+		Blackout = true;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
+	}
 }

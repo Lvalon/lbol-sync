@@ -6,4 +6,5 @@ namespace LBoL.EntityLib.Cards.Adventure;
 [UsedImplicitly]
 public sealed class WolfFur : Card
 {
+	public override bool NegativeCard => true;
 }

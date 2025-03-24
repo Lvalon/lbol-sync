@@ -17,7 +17,7 @@ public sealed class SakuyaInvestigateSe : StatusEffect
 
 	private IEnumerable<BattleAction> OnOwnerTurnStarting(UnitEventArgs args)
 	{
-		if (!Owner.IsExtraTurn)
+		if (Battle.BattleShouldEnd || !Owner.IsExtraTurn)
 		{
 			yield break;
 		}

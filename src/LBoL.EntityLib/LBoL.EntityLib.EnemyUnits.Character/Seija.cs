@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Base.Extensions;
@@ -11,7 +12,7 @@ using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 using LBoL.EntityLib.Cards.Character.Sakuya;
-using LBoL.EntityLib.StatusEffects.Enemy.SeijaItems;
+using LBoL.EntityLib.StatusEffects.Enemy.Seija;
 
 namespace LBoL.EntityLib.EnemyUnits.Character;
 
@@ -29,8 +30,8 @@ public sealed class Seija : EnemyUnit
 	private readonly List<Type> _pool = new List<Type>
 	{
 		typeof(ShendengSe),
-		typeof(HolyGrailSe),
-		typeof(SihunYuSe)
+		typeof(SihunYuSe),
+		typeof(MadokaBowSe)
 	};
 
 	private const float BuffTime = 1f;
@@ -77,6 +78,11 @@ public sealed class Seija : EnemyUnit
 		}
 		if (GameRun.FinalBossInitialDamage > 0)
 		{
+			Card card = Battle.DrawZone.FirstOrDefault((Card card2) => card2 is SakuyaDetective);
+			if (card != null)
+			{
+				yield return PerformAction.ViewCard(card);
+			}
 			string gunName = "追查真凶" + (int)MathF.Min(GameRun.FinalBossInitialDamage / 12, 5f);
 			yield return new DamageAction(Battle.Player, this, DamageInfo.Reaction(GameRun.FinalBossInitialDamage), gunName);
 		}
@@ -110,7 +116,7 @@ public sealed class Seija : EnemyUnit
 		switch (ItemCount)
 		{
 		case 2:
-			_pool.Add(typeof(MadokaBowSe));
+			_pool.Add(typeof(HolyGrailSe));
 			_pool.Add(typeof(QiannianShenqiSe));
 			yield return RandomBuff();
 			break;

@@ -17,6 +17,16 @@ public sealed class PortalGun : Exhibit
 		gameRun.ShopResupplyFlag = shopResupplyFlag;
 	}
 
+	protected override void OnEnterBattle()
+	{
+		Blackout = true;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
+	}
+
 	protected override void OnRemoved(PlayerUnit player)
 	{
 		GameRun.ShopPriceMultiplier /= Multiplier;

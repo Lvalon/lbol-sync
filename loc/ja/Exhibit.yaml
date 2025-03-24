@@ -1,5 +1,5 @@
 PenglaiYuzhi:
-  Description: "{PlayerName}が得るマナは全て|彩色|になる。\nターン終了時に残ったマナが失われない。"
+  Description: "マナ基盤に{BaseMana}を加える。\n{PlayerName}が得るマナは全て|彩色|になる。\nターン終了時に残ったマナが失われない。"
   Name: 蓬莱の玉の枝
   FlavorText: 「夢色の郷」
 SakuyaW:
@@ -20,19 +20,21 @@ QinaKapian:
   FlavorText: "「カードの模様を推測することで超能力が養われる」\n…と外の世界では噂されているらしい。"
 LongjingYu:
   Name: 龍の頸の玉
-  Description: 戦闘開始時、{Mana}を得る。
+  Description: "マナ基盤に{BaseMana}を加える。\n戦闘開始時、{Mana}を得る。"
   FlavorText: 「ブリリアントドラゴンバレッタ」
 FoyushiBo:
   Name: 仏の御石の鉢
-  Description: 防御カードをプレイするたび、ランダムな色のマナを{Value1}つ得る。
+  Description: "マナ基盤に{BaseMana}を加える。\n防御カードは二回使用される。"
   FlavorText: 「ブディストダイアモンド」
 HuoshuPiyi:
   Name: 火鼠の皮衣
-  Description: 戦闘開始時、{Value1}|バリア|と|火力|{Value2}を得る。
+  Description: "マナ基盤に{BaseMana}を加える。\n戦闘開始時、{Value1}|バリア|と|火力|{Value2}を得る。"
   FlavorText: 「サラマンダーシールド」
 YanZianbei:
   Name: 燕の子安貝
-  Description: '{PlayerName}のターンの開始時、ライフを{Value1}回復する。'
+  Description: 'マナ基盤に{BaseMana}を加える。
+
+    {PlayerName}のターンの開始時、ライフを{Value1}回復する。'
   FlavorText: 「ライフスプリングインフィニティ」
 ReimuR:
   Name: 血に飢えた陰陽玉
@@ -45,10 +47,10 @@ ReimuW:
   FlavorText: ミサイルの発射、境界の生成、お祓いなどに利用される非常に多用途な小道具。
 MarisaR:
   Name: ミニ八卦炉
-  Description: "マナ基盤に{BaseMana}を加え、|魔理沙|専用のカードが出現するようになる。\n{Mana}を支払って攻撃カードをプレイするたび、|チャージ|{Value1}を得る。"
+  Description: "マナ基盤に{BaseMana}を加え、|魔理沙|専用のカードが出現するようになる。\n{Mana}を支払って攻撃カードを使用するたび、|チャージ|{Value1}を得る。"
   FlavorText: 先天八卦が描かれている。
 SakuyaU:
-  Description: "マナ基盤に{BaseMana}を加え、|咲夜|専用のカードが出現するようになる。\n各戦闘の{Value2}ターン目まで、ターン開始時にカードを{Value1}枚多く引く。"
+  Description: "マナ基盤に{BaseMana}を加え、|咲夜|専用のカードが出現するようになる。\n{PlayerName}の{Value2}ターン目までの間と追加ターンのターン開始時にカードを{Value1}枚多く引く。"
   Name: マジックポーカー
   FlavorText: ディーラーメイド、ここに参上。
 PiaoliangPanzi:
@@ -68,12 +70,12 @@ Bingzhilin:
   Description: "マナ基盤に{BaseMana}を加える。\n|能力|カードをプレイするたび、手札のランダムな{Value1}枚のカードの|臨時コスト|を{Mana}減らす。"
   FlavorText: 火で焼いても溶けない。
 ShijieSuipian:
-  Description: "マナ基盤に{BaseMana}を加える。\n取得時、デッキから{Value1}枚のカードを選びランダムなレアとアンコモンのカードに変化させる。"
+  Description: "マナ基盤に{BaseMana}を加える。\n取得時、デッキから最大{Value1}枚のカードを選びランダムなレアとアンコモンのカードに変化させる。"
   FlavorText: この破片を通じて、他のプレイヤーのゲーム状況を観測することができます。
   Name: 世界の破片
 Ganggenier:
   Name: グングニル
-  Description: "マナ基盤に{BaseMana}を加える。\n全ての攻撃カードは|精密|を持つ。"
+  Description: "マナ基盤に{BaseMana}を加える。\n攻撃カードによって与えるダメージは|精密|を持つ。"
   FlavorText: 絶対当たる一撃のはずだが、人々はかなりの物語の中でこれを避けている。
 PingzhuangLinghun:
   Name: 霊力の標本瓶
@@ -111,10 +113,12 @@ ZhuQingting:
   Description: '{Value1}ターンごとに、ターン開始時に|グレイズ|{Value2}を得る。'
 ChuRenou:
   Name: 雛人形
-  Description: 次に受ける|厄災|を{InitialCounter}まで無効にする、残り{Counter}回。
+  Description: 次に受ける|厄災|を{InitialCounter}回まで無効にする。残り{Counter}回。
+  FlavorText: あなたの厄災や不幸を全て引き受けてくれる。
 HeiseBijiben:
   Name: 黒のノート
-  Description: 戦闘開始時、名前を持っている敵はライフを{Value1}失う。
+  Description: 戦闘開始時、名前を持っている敵はライフを{Value1}失い、|弱体|{Value2}を受ける。
+  FlavorText: このノートに名前を書かれた人間は死ぬ。
 Bingxiang:
   Name: 冷蔵庫
   Description: '{PlayerName}は|脆弱化|を受けない。'
@@ -172,9 +176,9 @@ TaiguGouyu:
 KongbaiKapai:
   Name: 空白のカード
   Description: "マナ基盤に{BaseMana}を加える。\n全ての色のカードがカードプールに追加される。カード報酬の選択肢が{Value1}つ増加する。"
-  FlavorText: 「カードとはいかなる存在なのか」を考えさせる危険な展示物。
+  FlavorText: 「カードとはいかなる存在なのか」を考えさせる危険な展示品。
 HuiyeBaoxiang:
-  Description: "{PlayerName}のターン開始時にランダムな種類のマナ1点を得る。\n取得時、ランダムな{Value1}個の展示物を得る。\n\
+  Description: "{PlayerName}のターン開始時にランダムな種類のマナ1点を得る。\n取得時、ランダムな{Value1}個の展示品を得る。\n\
     厄災：|立ち退き命令|をデッキに追加する。"
   Name: 輝夜の財宝箱
   FlavorText: この玉手箱を開けると、中には三枚の金襴が。
@@ -184,7 +188,9 @@ YizangnuoWuzhi:
   FlavorText: 虹龍洞を源流とする様々な神々の遺産を生み出す神秘の物質。
 LouguanJian:
   Name: 楼観剣
-  Description: '{PlayerName}が攻撃ダメージを与える度、|ロックオン|{Value1}を与える。'
+  Description: '{PlayerName}が攻撃ダメージを与える度、|ロックオン|{Value1}を与える。
+
+    この展示品は失われない。'
   FlavorText: 「一刀両断！」
 FengshouGuolan:
   Name: 果物盛り合わせ
@@ -218,7 +224,7 @@ IdolTshirt:
 KongZhanpinhe:
   Name: 空の展示箱
   FlavorText: 幻想郷の常識を超えた精巧なカットのガラス箱。
-  Description: これ以上展示物を入手できない。
+  Description: これ以上展示品を入手できない。
 PenzaiYoutan:
   Name: 憂曇華の盆栽
   Description: ターン終了時にマナを失わない。
@@ -268,6 +274,7 @@ XiaorenWan:
 TangSan:
   Name: 唐傘
   Description: 戦闘開始時、{Value1}|ブロック|を得る、手札のカード{Value2}枚を戦闘終了時までアップグレードする。
+  FlavorText: 多々良小傘の幼馴染。
 YueYuyi:
   Name: 月の羽衣
   Description: 戦闘開始時、|天衣無縫|{Value1}を得る。
@@ -342,12 +349,14 @@ Shiyou:
 Putao:
   Name: ぶどう
   Description: 取得時、{PlayerName}の最大ライフを{Value1}増加させる。
+  FlavorText: 提供:秋穣子
 TiangouDunpai:
   Name: 白狼天狗の盾
   Description: '{PlayerName}が各ターンに初めて防御カードを使用した時、|臨時火力|{Value1}を得る。'
 TiangouMuji:
   Name: 天狗の下駄
   Description: 戦闘開始時、|火力|{Value1}を得る。
+  FlavorText: これを履けば人間でも空中でジャンプできるようになることから、「ジャンピングシューズ」とも呼ばれる。
 Tnt:
   Name: TNT爆弾
   Description: '{PlayerName}の{Value1}ターン目の開始時、敵全体に{Value2}のダメージを与える。'
@@ -373,33 +382,33 @@ BaochuanMoxing:
   FlavorText: 輝夜様の依頼によって生み出された埴安神袿姫氏謹製の星蓮船模型1/100モデル。
 Shendeng:
   Name: 注ぎ口の長いティーポット
-  FlavorText: アラジンの魔法のランプ
+  FlavorText: "3つの願いを叶えられる、大抵のものより強力な宝物。\nしかし、あらゆる持ち主はこの好機を無駄にしてしまう。"
 SihunYu:
   Name: 邪気を放つペンダント
-  FlavorText: 四魂の玉(犬夜叉？)
+  FlavorText: 完全な状態であることは滅多に無い。
 SingleJiandao:
   Name: 半分の巨大な鋏
-  FlavorText: キルラキルの片太刀バサミ(隠し)
+  FlavorText: ラスボスの正体を現す道具。
 HolyGrail:
   Name: 装飾が施された金の杯
-  FlavorText: Fateの聖杯(隠し)
+  FlavorText: 色々な作品に登場する宝物。特定は難しい。
 MadokaBow:
   Name: 光輝く長弓
-  FlavorText: まどかの弓(隠し)
+  FlavorText: 12.　わたしの、最高のともだち
 QiannianShenqi:
   Name: ピラミッド型のパズル
-  FlavorText: 千年パズル(隠し)
+  FlavorText: 失った記憶を取り戻すのに使える。
 SakuraWand:
   Name: 翼のついた鍵
-  FlavorText: カードキャプターさくらの杖(隠し)
+  FlavorText: 実は杖である。
 InfinityGems:
   Name: 宝石が埋め込まれたガントレット
-  FlavorText: インフィニティガントレット(隠し)
+  FlavorText: 使い方…指を鳴らす。　以上。
 DragonBall:
   Name: 星が描かれたボール
-  FlavorText: ドラゴンボール(隠し)
+  FlavorText: あと6つ集めよう。
 ShoushiYubi:
-  Name: 守矢のお守り
+  Name: 守矢の御幣
   FlavorText: 博麗神社のお守りよりずっと効きますよ！
   Description: スキマで、カードを1枚削除する|お祓い|が選択できる。
 DiyuChepiao:
@@ -407,12 +416,13 @@ DiyuChepiao:
   Description: '{PlayerName}がライフを失うたび、カードを{Value1}枚引く。'
   FlavorText: 能力を発動する度、地獄への道が縮まる。
 KoishiB:
-  Name: イマジナリーフレンド
-  Description: "マナ基盤に{BaseMana}を加え、|こいし|専用のカードが出現するようになる。\n{PlayerName}が|情熱|状態になる度、{Value1}ブロックを得る。"
-  FlavorText: （デザインは変更になる可能性があります。）
+  Name: 特注のサングラス
+  Description: "マナ基盤に{BaseMana}を加え、|こいし|専用のカードが出現するようになる。\nエリートやボスとの戦闘開始時に{PlayerName}は{Value1}|バリア|を得る。\n\
+    {PlayerName}は|日の照射|によるダメージを受けない。"
+  FlavorText: これでハイビームも大丈夫！
 CirnoU:
   FlavorText: 飛行原理は不明である。
-  Description: "マナ基盤に{BaseMana}を加え、|チルノ|専用のカードが出現するようになる。\n戦闘開始時、| 氷の翼 |を手札に加える。"
+  Description: "マナ基盤に{BaseMana}を加え、|チルノ|専用のカードが出現するようになる。\n戦闘開始時、|氷の翼|を手札に加える。"
   Name: 氷晶の翼
 Yueshan:
   Name: 月扇
@@ -433,29 +443,34 @@ Yashemao:
 Pijiu:
   Name: ビール
   Description: 1ターン目の開始時、{PlayerName}は|臨時火力|{Value1}を得て、|ちょい飲み|{Value2}枚を手札に加える。
+  FlavorText: みんな大好き。
 JingjieGanzhiyi:
   Name: 境界感知器
   Description: '|p:世界のありのままの姿を認識できるようにする。|'
   FlavorText: 「明らかに役に立たないのに、これのどこが秘宝なんでしょうか？」
 KoishiG:
-  Name: 棘のあるバラ
-  Description: "マナ基盤に{BaseMana}を加え、|こいし|専用のカードが出現するようになる。\n|平静|状態になるたびに{Value1}|ブロック|を得る。"
+  Name: 旧地獄の薔薇
+  Description: "マナ基盤に{BaseMana}を加え、|こいし|専用のカードが出現するようになる。\n各戦闘の{Value1}ターン目まで、ターン開始時に{Mana}を得る。"
+  FlavorText: 地底では珍しい植物。
 ZhanshuDaoliqi:
   Name: 戦術オーブメント
-  Description: 戦闘中、{PlayerName}のスキルカードのコストを{Mana}減らす。
+  Description: 戦闘中、スキルカードのコストを{Mana}減らす。
   FlavorText: 鎖が一連だけである為、術を施すには丁度良い。
 ChaojiMogu:
   Name: スーパーキノコ
   Description: 取得時、<sprite="Point" name="Power">{Value1}を得る。
+  FlavorText: 途端に世界が小さくなったように感じられる。
 JingzhiChaju:
   Name: 精巧なティーセット
   Description: スキマで|一服|を選んだとき、追加でライフを{Value1}回復する。
+  FlavorText: 紅魔館が「洗練された生活」の雰囲気を提供します。
 DiannaoPeijian:
   Name: コンピューターパーツ
   Description: スキマで|一服|を選んだとき、追加で<sprite="Point" name="Power">{Value1}を得る。
+  FlavorText: "コンピューターの計算能力を向上させる部品。\n飲み物に溶かしてお姉様をリラックスさせることもできる。"
 ShanliangDengpao:
   Name: 煌めく電球
-  Description: スキマで、{Value1}枚のランダムなレアカードから1枚のカード選んでデッキに加える|閃き|が選択できる。
+  Description: スキマで、{Value1}枚のランダムなレアカードから最大1枚のカードを選んでデッキに加える|閃き|が選択できる。
   FlavorText: エウレカ！
 ZhangchibangQiu:
   Name: 翼の生えたボール
@@ -471,26 +486,32 @@ Shouyinji:
   FlavorText: 天狗達にとって、広告やメディアの時代はとうに昔の話だ。
 TiangouYuyi:
   Name: 鴉天狗の羽根
-  Description: 次のフロアに移動する時、{PlayerName}は{Counter}回まで道を無視することができる。
+  Description: "次のフロアに移動する時、{PlayerName}は{Counter}回まで道を無視することができる。\n{PlayerName}の最初のターンの開始時、|グレイズ|{Value1}を得る。"
+  FlavorText: この翼により、鴉天狗は幻想郷の他の誰よりも速く飛ぶことができる。
 Zhuzi:
   Name: 竹
   Description: 攻撃を|グレイズ|する度、{Mana}を得る。
+  FlavorText: 竹林にいくらでもある物をわざわざ展示する必要があるのだろうか？
 Headphone:
   Name: ヘッドフォン
   Description: '|シナジー|が追加で1回効果を発動する。'
 Shuye:
   Name: 葉っぱ
   Description: "{Mana}を{Value1}点プレイする度、|グレイズ|{Value2}を得る。\n各戦闘ごとにカウントがリセットされる。"
+  FlavorText: 妖怪狸が人間を騙すのに使う、どこにでもある広葉樹の葉っぱ。
 TiangouRongqiu:
   Name: 結袈裟（ゆいげさ）
   Description: 戦闘開始時、|霊力|{Value1}を得る。
+  FlavorText: 天狗の実力と地位の象徴であり、地位が高い者ほど多くのポンポンを身に着けている。
 Jiaobu:
   Name: ガムテープ
   Description: 取得時、ランダムな{Value1}枚の防御カードを|アップグレード|する。
+  FlavorText: 「この『結界+』が2枚あればどんな弾幕もへっちゃらよ。そう思わない？」
 Bumengwang:
   Name: ドリームキャッチャー
   Description: 取得時、{Value1}枚のカードをデッキから削除する、ライフを{Value2}回復する、{Value3}<sprite="Point"
     name="Power">を得る。
+  FlavorText: 「掃除機」とも呼ばれ、主にお化けを捕まえるのに使われる。
 Guangjian:
   Name: ライトセイバー
   Description: 各戦闘で{PlayerName}が最初に攻撃でダメージを与えた敵に|ロックオン|{Value1}を与える。
@@ -519,16 +540,20 @@ Bingkuai:
   FlavorText: バイオレンスであると注意を受けてから、チルノはカエルを凍らせる遊びを止めた。
 TiangouShanzi:
   Name: 天狗の羽団扇
-  Description: 戦闘開始時、|グレイズ|{Value1}を得る。
+  Description: '{PlayerName}の最初のターンの開始時、|グレイズ|{Value1}を得る。'
+  FlavorText: 持ち主の体を軽くし、空中での落下速度を減少させる。
 TiangouXiangji:
   Name: 天狗のカメラ
   Description: 戦闘開始時、敵全体に|ロックオン|{Value1}を与える。
+  FlavorText: とても精巧なようだ。
 TiangouShouji:
   Name: 天狗の携帯
   Description: 戦闘開始時、追加でカードを{Value1}枚引く。
+  FlavorText: 撮影機能も十分に優れている。
 ShenmiPifeng:
   Name: ひみつのマント
   Description: '{PlayerName}のターン終了時、手札にあるカードの枚数と同じ値の|ブロック|を得る。'
+  FlavorText: 内側にはルーン文字が描かれている。
 Shoubiao:
   Name: 腕時計
   Description: スキルカードをデッキに加えるたび、それをアップグレードする。
@@ -536,6 +561,7 @@ Shoubiao:
 Tuanzi:
   Name: お団子
   Description: 戦闘終了時、ライフを{Value1}回復する。<sprite="Point" name="Power">{Value2}を得る。
+  FlavorText: 高カロリーで里のハンター達に愛される鈴瑚屋特製のデザート。
 JudaShaozi:
   Name: 巨大なスプーン
   Description: '|厄災|を取得するたび、最大ライフを{Value1}増加させる。'
@@ -548,9 +574,11 @@ HeijiaoChangpian:
 Cookie:
   Name: おいしいクッキー
   Description: 取得時、{PlayerName}の最大ライフを{Value1}増やし、ライフを全回復する。
+  FlavorText: 「今日もいい天気。」
 LuoboMoxing:
   Name: プラモデル
   Description: エリート戦、またはボス戦の開始時に{PlayerName}は|火力|{Value1}を得る。
+  FlavorText: 山の上の神社の巫女はとても気に入るだろう。
 WaijieYouxiji:
   Name: 外の世界のゲーム機
   FlavorText: Nentendoの最新ゲーム機、そこで最も売れているゲームは常に「メタバース」の例として使われている。
@@ -558,6 +586,7 @@ WaijieYouxiji:
 JingesiYushou:
   Name: 金閣寺のお守り
   Description: 各戦闘において、{PlayerName}が初めてデバフを得るたびに、{Value1}|バリア|を得る。
+  FlavorText: 金閣寺が観光客に開放され、後に入場券のお札に代替される前の御守り。
 WaijieYanshuang:
   FlavorText: キャッチフレーズ曰く、「老化に抗い、若々しく。」
   Description: 戦闘終了時、{PlayerName}の体力を{Value1}回復する。
@@ -587,7 +616,7 @@ Shanbibu:
 Zuoshan:
   Name: 左団扇
   Description: 各戦闘で最初にカードを使用した時、|臨時コスト|{Mana}と|廃棄|を持つコピーを手札に加える。
-  FlavorText: 白状しろ。紫と幽々子、どちらから盗んだ？
+  FlavorText: 持ち主の魔力により、別世界からコピーを呼び出す。
 DiyinLeigu:
   Description: 1ターンの間、プレイするカードがその直前にプレイしたカードと共通の色を持つ場合、{PlayerName}は|臨時火力|{Value1}を得る。
   Name: 重低音バスドラム
@@ -601,6 +630,7 @@ LoushuiShaozi:
 MaorongWanju:
   Description: '|パートナー|の初期|支援度|を{Value1}増やす。'
   Name: ぬいぐるみ
+  FlavorText: 独特な擬音で表されるその触感から、誰も触りたいという欲望に抗うことはできない。
 YichuiPiao:
   Name: 伊吹瓢
   Description: '{PlayerName}のターン中、手札にカードが無い場合、カードを1枚引く。
@@ -610,6 +640,7 @@ YichuiPiao:
 HuangyouJiqiren:
   Name: バターロボット
   Description: スキマで|一服|を選んだとき、追加で{Value1}枚のカードから1枚選び、デッキに加える。
+  FlavorText: "自らの存在価値に思い悩む一台のロボット。\n「ワタシの目的は？」"
 Moping:
   Description: "戦闘終了時、ライフを{Value1}回復し、<sprite=\"Point\" name=\"Power\">{Value1}を得る。（あと{Value2}回）\n\
     スキマに入るたび、使用回数が回復する。"
@@ -626,7 +657,7 @@ JuanzengZhengming:
   Name: 寄付の証明
   Description: "スペルカードの最大チャージ回数が{Value1}増加し、1ターンに複数回使用できる。\n<sprite=\"Point\" name=\"\
     Power\">{Value2}を得る。\nこの展示品は失われない。"
-  FlavorText: 「スペカルールを再び立て直す！」
+  FlavorText: 「スペルカードルールを再び立て直す！」
 HuashanBaiyaosheng:
   Name: 茨木の百薬枡
   Description: "マナ基盤に{BaseMana}を加える。\n1ターン目の開始時、{Mana}を得る。\n2ターン目の開始時、ライフを{Value1}回復する。\n\
@@ -634,7 +665,7 @@ HuashanBaiyaosheng:
   FlavorText: オマージュネタとして、色んなrpgでよく見かける程の逸品だ。
 FixBook:
   Name: 万能修理マニュアル
-  Description: "|道具|カードを使用する度、{Mana}を得る。\n取得時、{Value1}枚のランダムな道具カードから1枚を選び、デッキに加える。"
+  Description: "|道具|カードを使用する度、{Mana}を得る。\n取得時、{Value1}枚のランダムな道具カードから1枚まで選び、デッキに加える。"
   FlavorText: ユーザーがスムーズに外の世界の道具を修理できるようサポートします。特に家庭用品の電子機器等。
 FirstAidBook:
   Description: "|厄災|と|状態異常|が持つ|禁止|を|廃棄|に置き換える。\nそれらのカードはレアリティに準拠したマナコストを持つ。"
@@ -651,9 +682,22 @@ PulpFiction:
 YueGujiu:
   Description: "マナ基盤に{BaseMana}を加える。\n|廃棄|を持つカードをマナを支払って使用した場合、{Mana}を得る。"
   Name: 月の古代酒
+  FlavorText: 永琳が感動した故郷の熟成酒。
 QicaiLianhua:
-  Description: "{PlayerName}のターン開始時にランダムな種類のマナ1点を得る。\n各戦闘中に全ての種類のマナを得た時、|e:彩光乱舞|を1枚手札に加える。"
+  Description: "{PlayerName}のターン開始時にランダムな種類のマナ1点を得る。\n各戦闘中に7種類全てのマナを1回以上得た時、|e:彩光乱舞|を1枚手札に加える。（1戦闘につき1回）"
   Name: 虹の水蓮
-  ExtraDescription: "{PlayerName}のターン開始時にランダムな種類のマナ1点を得る。\n各戦闘中に全ての種類のマナを得た時、|e:彩光乱舞|を1枚手札に加える。\n\
+  ExtraDescription: "{PlayerName}のターン開始時にランダムな種類のマナ1点を得る。\n各戦闘中に7種類全てのマナを1回以上得た時、|e:彩光乱舞|を1枚手札に加える。（1戦闘につき1回）\n\
     既に得たマナ：{ColorRecord}"
   FlavorText: カンフーってこんな事出来るの！？
+AliceB:
+  Name: 蓬莱人形
+  Description: "マナ基盤に{BaseMana}を加え、|アリス|専用のカードが出現するようになる。\n戦闘開始時、|蓬莱人形 |を1体|配置|する。"
+  FlavorText: （デザインは変更される可能性があります）
+AliceBook:
+  Description: "|キッカー|コストが{Mana}減少する。\nこの展示品は失われない。"
+  FlavorText: 魔界で失われた究極の魔導書。表紙には「Grimoire of Alice」と書かれている。
+  Name: グリモワール
+AliceU:
+  Name: 上海人形
+  FlavorText: （デザインは変更される可能性があります）
+  Description: "マナ基盤に{BaseMana}を加え、|アリス|専用のカードが出現するようになる。\n戦闘開始時、|上海人形 |を1体|配置|する。"

@@ -12,8 +12,6 @@ namespace LBoL.EntityLib.Exhibits.Common;
 [UsedImplicitly]
 public sealed class DiyinLeigu : Exhibit
 {
-	private string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
-
 	[UsedImplicitly]
 	public ManaGroup LastColor { get; set; }
 

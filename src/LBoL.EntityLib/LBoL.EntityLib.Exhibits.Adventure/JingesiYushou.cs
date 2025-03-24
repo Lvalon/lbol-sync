@@ -23,11 +23,13 @@ public sealed class JingesiYushou : Exhibit
 			NotifyActivating();
 			yield return new CastBlockShieldAction(Battle.Player, 0, Value1, BlockShieldType.Normal, cast: false);
 			Active = false;
+			Blackout = true;
 		}
 	}
 
 	protected override void OnLeaveBattle()
 	{
 		Active = false;
+		Blackout = false;
 	}
 }

@@ -9,7 +9,7 @@ public class StatusEffectEventArgs : GameEventArgs
 
 	public StatusEffect Effect { get; internal set; }
 
-	public float OccupationTime { get; set; }
+	public float WaitTime { get; set; }
 
 	protected override string GetBaseDebugString()
 	{

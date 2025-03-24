@@ -53,10 +53,13 @@ Weak:
 Graze:
   Description: "{OwnerName} niweluje {Level:plural one='następny otrzymany atak' few='następne\
     \ % otrzymane ataki' many='następne % otrzymanych ataków'}.\nStrać 1 |Unik| po\
-    \ otrzymanym ataku lub na początku każdej tury."
+    \ otrzymanym ataku lub na początku |Naturalnej Tury|."
   Name: Unik
   Brief: "{OwnerName} niweluje otrzymywane ataki.\nStrać 1 |Unik| po otrzymanym ataku\
-    \ lub na początku każdej tury."
+    \ lub na początku |Naturalnej Tury|."
+  ExtraDescription: "{OwnerName} niweluje {Level:plural one='następny otrzymany atak'\
+    \ few='następne % otrzymane ataki' many='następne % otrzymanych ataków'}.\nStrać\
+    \ 1 |Unik| po otrzymanym ataku lub na początku |Naturalnej Tury|.\n"
 ExtraTurn:
   Description: "{OwnerName} zacznie {Level:plural one='dodatkową turę' few='% dodatkowe\
     \ tury' many='% dodatkowych tur'} po tej turze."
@@ -75,10 +78,11 @@ TurnStartDontLoseBlock:
   Brief: '{OwnerName} nie utraci |Bloku| na początku kolejnych tur przez jakąś ilość
     tur.'
 AmuletForCard:
-  Description: Oprzyj się {Level:plural one='kolejnej karcie statusu, którą' other='kolejnym
-    % kartom statusu, które'} otrzymasz (zostają |Wygnane|).
+  Description: Odeprzyj {Level:plural one='następną kartę statusu, którą' few='następne
+    % karty statusu, które' many='następne % kart statusu, które'} otrzymasz (zostaną
+    one |Wygnane|).
   Name: Odparcie
-  Brief: Oprzyj się następnym kartom statusu, które otrzymasz (zostają |Wygnane|).
+  Brief: Odeprzyj następne karty statusu, które otrzymasz (zostaną one |Wygnane|).
 Vulnerable:
   Name: Wrażliwy
   Description: "{OwnerName} otrzymuje o {Value}% więcej obrażeń od ataków {Duration:plural\
@@ -109,8 +113,10 @@ NextAttackUp:
 TempElectric:
   Name: Ładunek Statyczny
   Description: "Gdy trafiony, oddaj {Level:plural one='% obrażenie' few='% obrażenia'\
-    \ many='% obrażeń'} napastnikowi.\nUsunięty na początku następnej tury {OwnerName:g}."
-  Brief: "Gdy trafiony, oddaj napastnikowi.\nUsunięty na początku następnej tury {OwnerName:g}."
+    \ many='% obrażeń'} napastnikowi.\nUsunięty na początku następnej |Naturalnej\
+    \ Tury| {OwnerName:g}."
+  Brief: "Gdy trafiony, oddaj napastnikowi.\nUsunięty na początku następnej |Naturalnej\
+    \ Tury| {OwnerName:g}."
 Electric:
   Name: Ładunek Statyczny
   Description: Gdy trafiony, oddaj {Level:plural one='% obrażenie' few='% obrażenia'
@@ -145,8 +151,8 @@ DroneBlock:
   Name: Macierz Obronna
   Description: Na końcu tury {OwnerName:g} zyskaj {Level} |Bloku|.
 Servant:
-  Description: "Gdy przywołujący zostanie pokonany, wszystkie przywołańce też zostaną\
-    \ pokonane.\nNie aktywuje efektów wywołanych śmiercią."
+  Description: "Jeżeli pozostaną jedynie |Przyzwani| wrogowie, zostaną oni natychmiastowo\
+    \ pokonani.\nNie aktywuje efektów wywołanych śmiercią."
   Name: Przyzwany
 DeathExplodeCount:
   Description: "Zadaj {Level:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}\
@@ -245,7 +251,9 @@ KokoroNu:
     (Już wykonane)
   Name: Gniew
 LongEscape:
-  Description: '{OwnerName} opuści walkę, gdy jej życie spadnie poniżej {Level}.'
+  Description: '{OwnerName} opuści walkę, gdy jej życie spadnie poniżej {Level}.
+
+    Upuści {Level} <sprite="Point" name="Gold">, gdy zostanie pokonana.'
   Name: Zelrzyj
 EnemyEnergy:
   Description: '{OwnerName} zyskuje <sprite="Point" name="Power"> równą otrzymanym
@@ -276,12 +284,13 @@ SingleJiandaoSe:
     few='% obrażenia' many='% obrażeń'}.
   Name: Gigantyczne Ostrze Nożycy
 ShendengSe:
-  Description: Na końcu tury {OwnerName:g} nałóż na {PlayerName:a} {Level} |Osłabienia|,
-    |Kruchości| lub |Wrażliwości|.
+  Description: Po tym jak wszyscy wrogowie wykonają swoją turę, losowo nałóż na {PlayerName:a}
+    {Level} |Osłabienia|, |Kruchości| lub |Wrażliwości|.
   Name: Czajnik z Długim Dziobkiem
 MadokaBowSe:
-  Description: "Na końcu tury {OwnerName:g} dodaj {Level:plural few='% losowe karty'\
-    \ many='% losowych kart'} Statusu do stosu doboru."
+  Description: "Na końcu tury {OwnerName:g} dodaj {Level:plural one='% losową kartę'\
+    \ few='% losowe karty' many='% losowych kart'} statusu, połowę z nich wmieszaj\
+    \ do stosu doboru, a drugą połowę do stosu zrzutek."
   Name: Łuk Strzelający Światłem
 InfinityGemsSe:
   Description: "Na początku każdej tury {OwnerName:g} |Wygnaj| połowę kart w grze,\
@@ -299,13 +308,14 @@ FreeFlySe:
 DoubleLianhuadieSe:
   Description: Gdy {PlayerName} zyskuje |Blok| lub |Barierę|, zadaj {Level:plural
     one='% obrażenie' few='% obrażenia' many='% obrażeń'} losowemu wrogowie.
-  Name: Dwubarwny Motyl Lotusu
+  Name: Dwubarwny Motyl Lotosu
   Brief: Gdy {PlayerName} zyskuje |Blok| lub |Barierę|, zadaj trochę losowemu wrogowi.
 EvilTuiZhiSe:
-  Description: "{Level:plural one='Następna karta' few='Następne % karty' many='Następne\
-    \ % kart'} ataku {Level:plural one='zada' other='zadadzą'} dwukrotne obrażenia."
+  Description: "{Value1:plural one='Następna % karta' few='Następne % karty' many='Następne\
+    \ % kart'} ataku {Value1:plural one='zostanie zagrana' few='zostaną zagrane' many='zostanie\
+    \ zagranych'} dwukrotnie w tej turze."
   Name: Ztępić Zło
-  Brief: Kilka następnych kart ataku zada dwukrotne obrażenia.
+  Brief: W tej turze, następna karta ataku zostanie zagrana dwukrotnie.
 BoliPhantomSe:
   Description: Gdy karta inna od |Igły Perswazji| zostanie |Wygnana|, dodaj {Level:plural
     one='% |Igłę|' few='% |Igły|' many='% |Igieł|'} |Perswazji| do ręki |tymczasowo
@@ -314,11 +324,11 @@ BoliPhantomSe:
   Brief: Gdy karta inna od |Igły Perswazji| zostanie |Wygnana|, dodaj jedną lub więcej
     |Igieł Perswazji| do ręki |tymczasowo kosztujących| {Mana}.
 TaijiLiangyiSe:
-  Description: Na początku tury {PlayerName:g}, jeżeli w dłoni nie ma {Level:plural
+  Description: Na początku tury {PlayerName:g}, jeżeli w ręce nie ma {Level:plural
     one='|Kul Yin-Yang|' other='co najmniej % |Kul Yin-Yang|'}, {Level:plural one='dodaj
     |Kulę Yin-Yang| do ręki' other='uzupełnij zapas |Kul Yin-Yang| do %'}.
   Name: Narodziny Yin-Yang
-  Brief: Na początku tury {PlayerName:g}, jeżeli w dłoni brakuje |Kul Yin-Yang|, uzupełnij
+  Brief: Na początku tury {PlayerName:g}, jeżeli w ręce brakuje |Kul Yin-Yang|, uzupełnij
     ich zapas.
 HuanxiangBlockSe:
   Description: Gdy karta zostanie |Wygnana|, {PlayerName} zyskuje {Level} |Bloku|.
@@ -359,7 +369,7 @@ KokoroYou:
     (Już wykonane)
 LongLight:
   Name: Lśniący Statyw
-  Description: "{OwnerName} lśni jak gwiazda!\nJej karty statusu są potężniejsze."
+  Description: "{OwnerName} lśni jak gwiazda! Jej karty statusu są potężniejsze."
 FlatPeach:
   Name: Rajska Brzoskwinia
   Description: Za każdym razem, gdy {OwnerName} otrzymuje obrażenia, regeneruje {Level:plural
@@ -378,8 +388,8 @@ FastAttack:
   Description: Po zagraniu pierwszej karty w turze, {OwnerName} zadaje {PlayerName:d}
     {Level:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.
   ExtraDescription: "Po zagraniu pierwszej karty w turze, {OwnerName} zadaje {PlayerName:d}\
-    \ {Level:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\nTo się\
-    \ już stało i zostanie odświeżone następnym razem, gdy {OwnerName} wykona ruch."
+    \ {Level:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\n(To się\
+    \ już stało i zostanie odświeżone następnym razem, gdy {OwnerName} zacznie turę.)"
 SijiZui:
   Name: Osąd Dobra i Zła
   Description: 'Grzechy {PlayerName:g}: Drobne.'
@@ -400,13 +410,17 @@ DreamServant:
 ScarletDestiny:
   Name: Szkarłatne Przeznaczenie
   Description: "Jak {Limit:plural few='% karty zostaną zagrane' many='% kart zostanie\
-    \ zagranych'}, {OwnerName} zakończy turę {PlayerName:g}.\n\n|d:({Count:plural\
-    \ one='Została % karta' few='Zostały % karty' many='Zostało % kart})|"
+    \ zagranych'}, {OwnerName} zakończy turę {PlayerName:g}.\n|d:({Count:plural one='Została\
+    \ % karta' few='Zostały % karty' many='Zostało % kart'})|"
 QiannianShenqiSe:
   Name: Piramidowa Układanka
   Description: "{PlayerName} może dobrać conajwyżej {Limit} kart w każdej turze.\n\
     |d:({Count:plural one='Została % karta' few='Zostały % karty' many='Zostało %\
-    \ kart})|"
+    \ kart'})|"
+  ExtraDescription: "W każdej turze, jak {PlayerName} dobierze {Limit:plural one='%\
+    \ kartę' few='% karty' many='% kart'}, to straci {Level:plural one='% punkt' few='%\
+    \ punkty' many='% punktów'} życia za każdą kolejną dobraną kartę.\n|d:({Count:plural\
+    \ one='Została % karta' few='Zostały % karty' many='Zostało % kart'})|"
 SakuraWandSe:
   Name: Uszkrzydlony Klucz
   Description: '{OwnerName} atakuje dwukrotnie.'
@@ -494,7 +508,7 @@ ChargingPotionSe:
   Brief: Gdy zostanie użyta |Niestabilna Mikstura|, zyskaj |Ładunek|.
 PoisonPotionSe:
   Brief: '|Niestabilne Mikstury| nakładają na cel trochę |Trucizny|.'
-  Name: Tygielek Czarownicy
+  Name: Kociołek Czarownicy
   Description: "|Niestabilne Mikstury| nakładają na cel {Level:plural one='% punkt'\
     \ few='% punkty' many='% punktów'} |Trucizny|."
 TimeAuraSe:
@@ -515,13 +529,13 @@ PerfectServantUSe:
     karty.
   Description: Na początku następnej tury {OwnerName:g} zyskaj {Level} {Mana} i dobierz
     {Level:plural one='% kartę' few='% karty' many='% kart'}.
-  Name: Sługa Idealny
+  Name: Dodatkowe Opcje
 LearnAstrologySe:
   Name: Badanie Astroligii
-  Description: Na początku tury {PlayerName:g}, jeżeli w dłoni nie ma {Level:plural
+  Description: Na początku tury {PlayerName:g}, jeżeli w ręce nie ma {Level:plural
     one='|Astrologii|' other='co najmniej % |Astrologii|'}, {Level:plural one='dodaj
     |Astrologię| do ręki' other='uzupełnij zapas |Astrologii| do %'}.
-  Brief: Na początku tury {PlayerName:g}, jeżeli w dłoni brakuje |Astrologii|, uzupełnij
+  Brief: Na początku tury {PlayerName:g}, jeżeli w ręce brakuje |Astrologii|, uzupełnij
     ich zapas.
 PotionJungleSe:
   Name: Fluorescencyjny Las
@@ -537,15 +551,15 @@ UpgradePotionSe:
   Brief: Na końcu tury {PlayerName:g} obrażenia |Niestabilnych Eliksirów| w stosach
     doboru i zrzutek rośną.
 PotionDefenseSe:
-  Name: Spadające Echo
+  Name: Gwiaździsty Lot
   Description: Do końca tury gdy zostanie użyta |Niestabilna Mikstura|, zyskaj {Level:plural
     one='% punkt' few='% punkty' many='% punktów'} |Bariery|.
   Brief: Do końca tury gdy zostanie użyta |Niestabilna Mikstura|, zyskaj |Barierę|.
 PerfectServantWSe:
-  Name: Sługa Idealny
-  Description: Po następnej fazie doboru {OwnerName:g}, wszystkie karty w dłoni |tymczasowo
+  Name: Gotowa do Działania
+  Description: Po następnej fazie doboru {OwnerName:g}, wszystkie karty w ręce |tymczasowo
     kosztują| o {Level} mniej.
-  Brief: Po doborze kart na początku następnej tury wszystkie karty w dłoni |tymczasowo
+  Brief: Po doborze kart na początku następnej tury wszystkie karty w ręce |tymczasowo
     kosztują mniej|.
 ZhenmiaowanAttackSe:
   Name: Potomkini Kobito
@@ -563,7 +577,7 @@ SakuyaKillerSe:
   Description: Na końcu tury {PlayerName:g} i gdy zostanie pokonany przeciwnik dodaj
     {Level:plural one='% |Sztylet do Rzucania|' few='% |Sztylety do Rzucania|' many='%
     |Sztyletów do Rzucania|} do stosu doboru.
-  Name: Rozpruwacz w Mgle
+  Name: Rozpruwacz we Mgle
   Brief: Na końcu tury {PlayerName:g} i gdy zostanie pokonany przeciwnik dodaj |Sztylety
     do Rzucania| do stosu doboru.
 SpecialClockSe:
@@ -584,8 +598,8 @@ DrawPhaseAddKnife:
   Brief: Pomiń fazę doboru w następnej turze, dodawając do ręki |Noże| zamiast tego.
   ExtraDescription: "Pomiń fazę doboru na początku tury, zamiast tego dodaj {Limit:plural\
     \ one='% |Sztylet do Rzucania|' few='% |Sztylety do Rzucania|' many='% |Sztyletów\
-    \ do Rzucania|} do ręki.\n{SelfName} jest nieaktywne i zostanie usunięte po turze\
-    \ w której zostanie zaktywowane."
+    \ do Rzucania|} do ręki.\n{SelfName} jest nieaktywny i zostanie usunięty po tym\
+    \ jak zostanie rozpatrzony."
 DangerousMagicianSe:
   Brief: Gdy |Sztylet do Rzucania| zostanie użyty, {PlayerName} zyskuje trochę |Pulsu
     Czasu|.
@@ -629,7 +643,7 @@ MeihongPowerSe:
     \ few='% punkty' many='% punktów'} życia."
   Name: Nieśmiertelny Płomień
   Brief: "Na początku tury {PlayerName:g} zyskaj |Moc|.\nNa końcu walki, jeżeli {PlayerName}\
-    \ ma mniej niż pół zdrowia, ulecz się."
+    \ ma mniej niż połowę maksymalnego życia, ulecz się."
 HuiyeManaSe:
   Brief: "Na początku tury {PlayerName:g} zyskaj losową manę.\nZwiększ efekt co turę."
   Name: Opowieść o Zbieraczu Bambusu
@@ -665,10 +679,10 @@ YachieDefendSe:
     Jeżeli źródłem był wróg, zamiast tego oni tracą życie."
 MoonWorldSe:
   Description: Na początku tury {PlayerName:g} {Level:plural one='% losowa karta'
-    few='% losowe karty' many='% losowych kart'} w dłoni {Level:plural few='zyskują'
+    few='% losowe karty' many='% losowych kart'} w ręce {Level:plural few='zyskują'
     other='zyskuje'} |Czystość| na czas walki.
   Name: Czysty Świat
-  Brief: Na początku tury {PlayerName:g} losowe karty w dłoni zyskują |Czystość|.
+  Brief: Na początku tury {PlayerName:g} losowe karty w ręce zyskują |Czystość|.
 Poison:
   Description: Na początku tury {OwnerName:g} traci {Level:plural one='% punkt' few='%
     punkty' many='% punktów'} życia, po czym traci 1 |Trucizny|.
@@ -821,21 +835,15 @@ BlackPoisonSe:
 SihunYuSe:
   Name: Wisiorek Wydzielający Złowrogie Dusze
   Description: Na końcu tury {OwnerName:g} przyciąga ona więcej wrogów.
-DizangLoveSe:
-  Description: Gdy pospolita karta zostanie zagrana {OwnerName} zyskuje {Level} |Tymczasowej
-    Mocy|.
-  Name: Natychmiastowa Bodhi
-  Brief: Gdy zagrana zostanie pospolita karta, {OwnerName} zyskuje ileś |Tymczasowej
-    Mocy|.
 ForeverCoolSe:
   Name: Fantazja Wiecznie Mroźnej Pory Roku
   Description: "Gdy |a:Zdolność Czynna| lub |u:Ultimate| |Wspólnika| zostanie użyta,\
-    \ nałóż |Chłód| losowemu wrogowi {Level:plural one='% raz' other='% razy'}.\n\
+    \ nałóż |Chłód| na {Level:plural one='losowego wroga' other='% losowych wrogów'}.\n\
     Gdy wróg zyskuje |Chłód|, {Level:plural one='% losowy |Wspólnik|' few='% losowi\
-    \ |Wspólnicy|' many='% losowych |Wspólników|'} w dłoni zyskuje 1 |Wspólności|."
+    \ |Wspólnicy|' many='% losowych |Wspólników|'} w ręce zyskuje 1 |Wspólności|."
   Brief: "Gdy |a:Zdolność Czynna| lub |u:Ultimate| |Wspólnika| zostanie użyta, nałóż\
-    \ |Chłód| niektórym wrogom.\nGdy wróg zyskuje |Chłód|, niektórzy |Wspólnicy| w\
-    \ dłoni zyskuje 1 |Wspólności|."
+    \ |Chłód| losowym wrogom.\nGdy wróg zyskuje |Chłód|, losowi |Wspólnicy| w ręce\
+    \ zyskuje 1 |Wspólności|."
 YouxiangMoonSe:
   Name: Piękności Natury
   Brief: Na początku tury {PlayerName:g} zyskaj {Level} {Mana}.
@@ -844,7 +852,7 @@ FoxCharm:
   Name: Lisi Urok
   Description: "Można zagrać co najwyżej {Limit:plural one='% kartę' few='% karty'\
     \ many='% kart'} w jednej turze.\n{Count:plural one='Została % karta' few='Zostały\
-    \ % karty' many='Zostało % kart}.\nPokonaj |Lisią Youkai|, aby usunąć ten efekt."
+    \ % karty' many='Zostało % kart'}.\nPokonaj |Lisią Youkai|, aby usunąć ten efekt."
 DeathPoison:
   Name: Trucizna Śmierci
   Description: Po pokonaniu {OwnerName:g} {PlayerName} zyskuje {Level} |Trucizny|.
@@ -915,10 +923,13 @@ ExtraBlizzard:
     wrogom i nakłada im |Chłód|.
   Name: Nadciąganie Śnieżycy
 FrozenThroneSe:
-  Description: Na początku tury {PlayerName:g} dodaj {Level:plural one='% |Lodowiec+|'
-    few='% |Lodowce+|' many='% |Lodowców+|'} do ręki.
+  Description: Na początku tury {PlayerName:g}, jeżeli w ręce nie ma {Level:plural
+    one='|Lodowych Pocisków|' other='co najmniej % |Lodowych Pocisków|'}, dodaj {Level:plural
+    one='|Lodowy Pocisk|' other='|Lodowe Pociski|'} do ręki{Level:plural one='.' other='
+    puki ich nie będzie %.'}
   Name: Mroźny Tron
-  Brief: Na początku tury {PlayerName:g} dodaj ileś |Lodowców+| do ręki.
+  Brief: Na początku tury {PlayerName:g}, jeżeli w ręce jest mniej niż dana liczba
+    |Lodowych Pocisków|, dodawaj |Lodowe Pociski| do ręki dopóki jest ich tyle.
 MoreFriendsSe:
   Brief: "Na początku tury {PlayerName:g} dodaj losowe karty |Wspólnika| do ręki.\n\
     Mają one |Eteryczność|, którą tracą po przywołaniu."
@@ -931,10 +942,6 @@ MaidFriendSe:
   Name: Trenerka Sztyletów do Rzucania
   Brief: '{SourceCardName} zadaje więcej obrażeń.'
   Description: '{SourceCardName} zadaje o {Level} więcej obrażeń.'
-ShirenKunchongSe:
-  Name: Kanibalistyczny Owad
-  Description: Gdy {OwnerName} zyskuje |Debuffa|, {PlayerName} zyskuje {Level} |Bloku|.
-  Brief: Gdy {OwnerName} zyskuje |Debuffa|, {PlayerName} zyskuje ileś |Bloku|.
 CatchGoblinSe:
   Name: Próba Fortuny
   Brief: '{OwnerName} otrzymuje 33% mniej obrażeń i upuszcza 50<sprite="Point" name="Gold">
@@ -973,19 +980,19 @@ BailianFireSe:
     {Level:plural one='Ona' other='One'} |Tymczasowo Kosztuj{Level:plural one='e'\
     \ other='ą'}| {Mana} i ma{Level:plural one='' other='ją'} |Wygnanie| oraz |Eteryczność|."
 YonglinUpgradeSe:
-  Brief: Na początku tury {PlayerName:g} |Ulepsz| ileś losowych kart w dłoni.
+  Brief: Na początku tury {PlayerName:g} |Ulepsz| ileś losowych kart w ręce.
   Name: Kadzidło Księżycowego Królika
   Description: Na początku tury {PlayerName:g} |Ulepsz| {Value1:plural one='% losową
-    kartę' few='% losowe karty' many='% losowych kart'} w dłoni.
+    kartę' few='% losowe karty' many='% losowych kart'} w ręce.
 HuiyeTimeSe:
   Name: Między Natychmiastowym
   Description: Jedynie {Limit:plural one='% karta może zostać zagrana' few='% karty
-    mogą zostać zagrane' many='% kart może zostać zagranych'} w każdej turze. (Zostało
-    {Count})
+    mogą zostać zagrane' many='% kart może zostać zagranych'} w każdej turze. ({Count:plural
+    one='Została % karta' few='Zostały % karty' many='Zostało % kart'})
   ExtraDescription: "Jedynie {Limit:plural one='% karta może zostać zagrana' few='%\
     \ karty mogą zostać zagrane' many='% kart może zostać zagranych'} w każdej turze.\
-    \ (Zostało {Count})\n{SelfName} jest nieaktywne i zostanie usunięte po turze w\
-    \ której zostanie zaktywowane."
+    \ ({Count:plural one='Została % karta' few='Zostały % karty' many='Zostało % kart'})\n\
+    {SelfName} jest nieaktywny i zostanie usunięty po turze w której został rozpatrzony."
 TempControlNegative:
   Brief: "|Kontrola| jest zmniejszona do końca tury.\n|Kontrola| zwiększa efekty konkretnych\
     \ |Kukiełek|."
@@ -997,16 +1004,6 @@ ControlNegative:
   Description: "Strać {Level} |Kontroli|.\n|Kontrola| zwiększa efekty konkretnych\
     \ |Kukiełek|."
   Brief: "|Kontrola| jest zmniejszona.\n|Kontrola| zwiększa efekty konkretnych |Kukiełek|."
-ChaofanyinSe:
-  Description: Jeżeli |Nieskopiowana| karta z efektem |Instynktu| zostanie zagrana
-    bez aktywowania jej efektu |Instynktu|, dodaj {Level} |Kopi{Level:plural one='ę'
-    few='e' many='i'}| tej karty do ręki któr{Level:plural one='a' other='e'} |Tymczasowo
-    Kosztuj{Level:plural one='e' other='ą'}| {Mana} oraz ma{Level:plural one='' other='ją'}
-    |Wygnanie|.
-  Name: Hiperreaktywność
-  Brief: Jeżeli |Nieskopiowana| karta z efektem |Instynktu| zostanie zagrana bez aktywowania
-    jej efektu |Instynktu|, dodaj |Kopie| tej karty do ręki które |Tymczasowo Kosztują|
-    {Mana} oraz mają |Wygnanie|.
 TempControl:
   Name: Tymczasowa Kontrola
   Description: "Do końca tury, zyskaj {Level} |Kontroli|.\n|Kontrola| zwiększa efekty\
@@ -1018,45 +1015,6 @@ Control:
   Description: "Zyskaj {Level} |Kontroli|.\n|Kontrola| zwiększa efekty konkretnych\
     \ |Kukiełek|."
   Brief: "|Kontrola| jest zwiększona.\n|Kontrola| zwiększa efekty konkretnych |Kukiełek|."
-WuyishiDNASe:
-  Description: No końcu tury {PlayerName:g}, jeżeli nie jest ona w stanie |Objawienia|,
-    przegrywa grę.
-  Brief: No końcu tury {PlayerName:g}, jeżeli nie jest ona w stanie |Objawienia|,
-    przegrywa grę.
-  Name: Genetyka Podświadomości
-BenwoTouyingSe:
-  Name: Projekcja Ego
-  Brief: Wchodząc w stan |Pasji|, dodaj kompletnie losowe karty ataku do ręki które
-    |Tymczasowo Kosztują| {Mana} oraz mają |Wygnanie|.
-  Description: Wchodząc w stan |Pasji|, dodaj {Level:plural one='% kompletnie losową
-    kartę' few='% kompletnie losowe karty' many='% kompletnie losowych kart'} do ręki
-    któr{Level:plural one='a' other='e'} |Tymczasowo Kosztuj{Level:plural one='e'
-    other='ą'}| {Mana} oraz ma{Level:plural one='' other='ją'} |Wygnanie|.
-ChaoyueZiwoSe:
-  Name: Przebić Siebie
-  Brief: Na końcu tury {PlayerName:g}, jeżeli jest w stanie |Spokoju|, zyskaj |Mocy|
-    oraz |Uduchowienia|.
-  Description: Na końcu tury {PlayerName:g}, jeżeli jest w stanie |Spokoju|, zyskaj
-    {Level} |Mocy| oraz |Uduchowienia|.
-KongxiangshangSe:
-  Description: Gdy Podstawowa karta Obrony zostanie zagrana, wejdź w stan |Spokoju|.
-  Brief: Gdy Podstawowa karta Obrony zostanie zagrana, wejdź w stan |Spokoju|.
-  Name: Idealne Zachowanie Siebie
-ShortLove:
-  Name: Iskra Miłości
-  Description: Następna zagrana Podstawowa Karta ma swoją numeryczną wartość zwiększoną
-    o {Level}.
-  Brief: Następna zagrana Podstawowa Karta ma swoją numeryczną wartość zwiększoną.
-LongLove:
-  Name: Choroba Miłości
-  Description: Wszystkie |Podstawowe| karty mają swoje numeryczne wartości zwiększone
-    o {Level}.
-  Brief: Wszystkie |Podstawowe| karty mają swoje numeryczne wartości zwiększone.
-ZhuozhuangChengzhangSe:
-  Name: Zdrowy Rozwój
-  Description: Na końcu tury {PlayerName} dodaj {Level} |Witalnoś{Level:plural one='ć'
-    other='ci'}| do ręki.
-  Brief: Na końcu tury {PlayerName} dodaj |Witalności| do ręki.
 KokoroRenzhen:
   Name: Poważna
   Description: Na końcu tury (OwnerName:g) straci ona wszystkie |Mroczne Emocje| i
@@ -1085,8 +1043,8 @@ BrokenTimelineSe:
   Brief: Na początku następnej tury {PlayerName:g} nie zyskana będzie mana z bazy
     many.
   ExtraDescription: "Na początku następnej tury {PlayerName:g} nie zyskana będzie\
-    \ mana z bazy many.\n{SelfName} jest nieaktywne i zostanie usunięte po turze w\
-    \ której zostanie zaktywowane."
+    \ mana z bazy many.\n{SelfName} jest nieaktywny i zostanie usunięty po turze w\
+    \ której został rozpatrzony."
   Name: Zniszczona Linia Czasowa
 MeilingWaterSe:
   Description: Na początku tury {OwnerName:g} strać {Level:plural one='% punkt' few='%
@@ -1100,19 +1058,20 @@ TianziRockSe:
   ExtraDescription: "Gdy {OwnerName} otrzyma obrażenia od ataku, zredukuj je o {Level}.\n\
     Na {OwnerName:a} nie można nałożyć |Namiarów|."
 SuperExtraTurn:
-  Brief: "Na końcu |Naturalnych Tur| {PlayerName:g}, zacznij dodatkową turę.\n|Blok|\
-    \ i |Uniki| nie są utracone na początku tej dodatkowej tury, ale można zagrać\
-    \ jedynie {Level:plural one='% kartę' few='% karty' many='% kart'}."
-  Name: Sobowtóry Wieku
-  Description: "Na końcu |Naturalnych Tur| {PlayerName:g}, zacznij dodatkową turę.\n\
-    |Blok| i |Uniki| nie są utracone na początku tej dodatkowej tury, ale można zagrać\
-    \ jedynie {Level:plural one='% kartę' few='% karty' many='% kart'}.\nStatus tury:\
-    \ {StatusString}."
+  Brief: "Na końcu |Naturalnej Tury| {PlayerName:g}, zacznij dodatkową turę.\n|Blok|\
+    \ nie jest tracony na początku tej dodatkowej tury oraz tylko {Value1:plural one='%\
+    \ karta' few='% karty' many='% kart'} może zostać {Value1:plural one='zagrana'\
+    \ few='zagrane' many='zagranych'}."
+  Name: '"Koniec Nieprzemijającej Nocy"'
+  Description: "Na końcu |Naturalnej Tury| {PlayerName:g}, zacznij dodatkową turę.\n\
+    |Blok| nie jest tracony na początku tej dodatkowej tury oraz tylko {Value1:plural\
+    \ one='% karta' few='% karty' many='% kart'} może zostać {Value1:plural one='zagrana'\
+    \ few='zagrane' many='zagranych'}.\nStatus tury: {StatusString}."
   ExtraDescription: "Na końcu |Naturalnych Tur| {PlayerName:g}, zacznij dodatkową\
-    \ turę.\n|Blok| i |Uniki| nie są utracone na początku tej dodatkowej tury, ale\
-    \ można zagrać jedynie {Level:plural one='% kartę' few='% karty' many='% kart'}.\n\
-    Status tury: {Count:plural one='Została % karta' few='Zostały % karty' many='Zostało\
-    \ % kart} w turze {SelfName:g}.\n"
+    \ turę.\n|Blok| nie jest tracony na początku tej dodatkowej tury oraz tylko {Value1:plural\
+    \ one='% karta' few='% karty' many='% kart'} może zostać {Value1:plural one='zagrana'\
+    \ few='zagrane' many='zagranych'}.\nStatus tury: {Count:plural one='Została %\
+    \ karta' few='Zostały % karty' many='Zostało % kart'} w turze {SelfName:g}.\n"
 NextTurnGainGraze:
   Name: Unik w Następnej Turze
   Description: Na początku następnej tury {OwnerName:g} zyskaj {Level:plural one='%
@@ -1120,7 +1079,7 @@ NextTurnGainGraze:
   Brief: Na początku następnej tury {OwnerName:g} zyskaj |Uniki|.
 LunaClockSe:
   ExtraDescription: "Ataki {PlayerName:g} nie zadają obrażeń w tej turze.\n{SelfName}\
-    \ jest nieaktywne i zostanie usunięte po turze w której zostanie zaktywowane."
+    \ jest nieaktywny i zostanie usunięty po turze w której został rozpatrzony."
   Brief: Ataki {PlayerName:g} nie zadają obrażeń w tej turze.
   Description: Ataki {PlayerName:g} nie zadają obrażeń w tej turze.
   Name: Rozerwanie Czasoprzestrzeni
@@ -1152,8 +1111,11 @@ LimaoDisguiser:
   Description: Ta postać jest przebrana.
 SuwakoHex:
   Name: Zapeszenie
-  Description: Na początku tury {PlayerName:g} losowa karta w dłoni zostaje |Zapeszona|
-    i sprawiona jest bezużyteczna.
+  Description: Na początku tury {PlayerName:g} losowa karta w ręce zostaje |Zapeszona|,
+    stając się bezużyteczną.
+  ExtraDescription: "Na początku tury {PlayerName:g} losowa karta w ręce zostanie\
+    \ |Zapeszona|, stając się bezużyteczną.\n(To się już stało i zostanie odświeżone\
+    \ następnym razem, gdy {OwnerName} zacznie turę.)"
 ShenlingGold:
   Description: '{OwnerName} udropi {Level} <sprite="Point" name="Gold"> po pokonaniu.'
   Name: Prezent Bogactwa
@@ -1164,3 +1126,267 @@ ShenlingHp:
 Appliance:
   Name: Sprzęt AGD
   Description: '{OwnerName} jest odporny na |Osłabienie| i |Wrażliwość|.'
+MoodPassion:
+  Name: Pasja
+  Brief: "W stanie |Pasji|, {PlayerName} zadaje i otrzymuje o {Percentage}% więcej\
+    \ obrażeń.\n|Pasja| jest |Stanem Umysłu|, którego {PlayerName} może mieć jedynie\
+    \ jeden na raz."
+  Description: "W stanie |Pasji|, {PlayerName} zadaje i otrzymuje o {Percentage}%\
+    \ więcej obrażeń.\n|Pasja| jest |Stanem Umysłu|, którego {PlayerName} może mieć\
+    \ jedynie jeden na raz."
+  ExtraDescription: "W stanie |Pasji|, {PlayerName} zadaje {Percentage}% więcej obrażeń\
+    \ oraz otrzymuje {Percentage}% więcej obrażeń od ataków.\n|Pasja| jest |Stanem\
+    \ Umysłu|, którego {PlayerName} może mieć jedynie jeden na raz."
+MoodPeace:
+  Brief: "Wychodząc ze stanu |Uspokojenia|, zyskaj {Mana}.\n|Uspokojenie| jest |Stanem\
+    \ Umysłu|, którego {PlayerName} może mieć jedynie jeden na raz."
+  Name: Uspokojenie
+  Description: "Wychodząc ze stanu |Uspokojenia|, zyskaj {Mana}.\n|Uspokojenie| jest\
+    \ |Stanem Umysłu|, którego {PlayerName} może mieć jedynie jeden na raz."
+MoreDraw:
+  Name: Oddanie Nauczyciela
+  Description: Dobierz o {Level:plural one='kartę' few='% karty' many='% kart'} więcej
+    podczas kroku doboru.
+  Brief: Dobierz więcej kart podczas kroku doboru.
+ZhenmiaowanAbilitySe:
+  Description: Karty kosztują o {Mana} mniej.
+  Brief: Karty kosztują o {Mana} mniej.
+  Name: Magia Pobijaka
+DeepFreezeSe:
+  Name: Taniec Sopli
+  Description: Za każdym razem gdy zostanie zagrana niebieska karta {PlayerName} zyskuje
+    {Level} |Tymczasowej Mocy|.
+  Brief: Za każdym razem gdy zostanie zagrana niebieska karta {PlayerName} zyskuje
+    |Tymczasową Moc|.
+FreezeBulletSe:
+  Name: Mrożący Strzał
+  Description: "Nałóż |Chłód| na {Level:plural one='następnego wroga, który zaatakuje'\
+    \ other='następnych % wrogów, którzy zaatakują'} {WonerName:d}.\nUsuń efekt na\
+    \ początku następnej tury {OwnerName:g}."
+ColdHeartedSe:
+  Name: Lodokrwistość
+  Brief: "|Lodowa Lanca| zadaje potrójne obrażenia wrogom z |Chłodem|.\nUsuń |Lodokrwistoć|\
+    \ na końcu tury {OwnerName:g}."
+  Description: "|Lodowa Lanca| zadaje potrójne obrażenia wrogom z |Chłodem|.\nUsuń\
+    \ |Lodokrwistoć| na końcu tury {OwnerName:g}."
+PassionDrawSe:
+  Brief: Za każdym razem, gdy {PlayerName} wejdzie w stan |Pasji|, dobierz karty.
+  Description: Za każdym razem, gdy {PlayerName} wejdzie w stan |Pasji|, dobierz {Level:plural
+    one='% kartę' few='% karty' many='% kart'}.
+  Name: Miłosna Rozłąka
+MoodChangeBlockSe:
+  Name: Pole A.T.
+  Description: Za każdym razem, gdy {PlayerName} zmienia |Stan Umysłu|, zyskaj {Level}
+    |Bloku|.
+  Brief: Za każdym razem, gdy {PlayerName} zmienia |Stan Umysłu|, zyskaj |Blok|.
+LunaticPassionSe:
+  Brief: "Mnożnik obrażeń stanu |Pasji| jest zmieniony na {Percentage}%.\nGry {PlayerName}\
+    \ jest w stanie |Pasji|, obrażenia z kart ataków stają się |Celne|."
+  Name: Szalona Miłość
+  Description: "Mnożnik obrażeń stanu |Pasji| jest zmieniony na {Percentage}%.\nGry\
+    \ {PlayerName} jest w stanie |Pasji|, obrażenia z kart ataków stają się |Celne|."
+ReimuSilenceSe:
+  Name: '"Pieczęć Fantazji -Cisza-"'
+  Description: Za {Limit:plural one='każdą dobraną kartę' few='każde dobrane % karty'
+    many='każde dobrane % kart'} poza krokiem doboru zadaj {Damage:plural one='% obrażenie'
+    few='% obrażenia' many='% obrażeń'} ataku wszystkim wrogom.
+  Brief: Za każdym razem gdy wystarczająca ilość kart zostanie dobrana poza krokiem
+    doboru zadaj obrażenia wszystkim wrogom.
+SakuyaInvestigateSe:
+  Name: Detektyw Zamrożonego Czasu
+  Brief: Na początku tury {PLayerName:g} nałóż |Namiar| na wszystkich wrogów.
+  Description: Na początku tury {PlayerName:g} nałóż {Level:plural one='% |Namiar|'
+    few='% |Namiary|' many='% |Namiarów|'} na wszystkich wrogów.
+YukariFlyObjectSe:
+  Brief: Na początku następnej tury {PlayerName:g} zadaj obrażenia wrogowi z najwyższą
+    ilością życia.
+  Name: Superszybki Latający Obiekt
+  Description: Na początku następnej tury {PlayerName:g} zadaj {Level:plural one='%
+    obrażenie' few='% obrażenia' many='% obrażeń'} wrogowi z najwyższą ilością życia.
+SanaeSummonGodSe:
+  Brief: Po iluś turach, zyskaj |Moc| i |Uduchowienie|.
+  Name: Przywołanie Take-Minakati
+  Description: Na początku {Count:ordinal one='następnej' two='%-giej' three='%-ciej'
+    other='%-tej'} tury {PlayerName:g} zyskaj {Level} |Mocy| i |Uduchowienia|.
+  ExtraDescription: Na początku następnej tury {PlayerName:g} zyskaj {Level} |Mocy|
+    i |Uduchowienia|.
+BladePowerSe:
+  Name: Olśniewający Bieg
+  Brief: Za każdym razem gdy zostanie zagrany |Sztylet do Rzucana| dodaj losowe karty
+    ataku do ręki. One |Tymczasowo Kosztują| {Mana} oraz mają |Wygnanie| i |Eteryczność|.
+  Description: Za każdym razem gdy zagrany zostanie |Sztylet do Rzucania| dodaj {Level:plural
+    one='losową kartę' few='% losowe karty' many='% losowych kart'} ataku do ręki.
+    {Level:plural one='Ona |Tymczasowo Kosztuje|' other='One |Tymczasowo kosztują|'
+    {Mana} oraz {Level:plural one='ma' other='mają'} |Wygnanie| i |Eteryczność|.
+FriendDrawSe:
+  Name: Zebranie w Ogródku
+  Description: "Gdy zostanie aktywowana |a:Zdolność Czynna| lub |u:Ultimate| |Wspólnika|,\
+    \ dobierz {Level:plural one='% kartę' few='% karty' many='% kart'}.\nGdy zostanie\
+    \ aktywowany |u:Ultimate|, zyskaj {Level:plural one='% losową manę' few='% losowe\
+    \ many' many='% losowych man'}."
+  Brief: "Gdy zostanie aktywowana |a:Zdolność Czynna| lub |u:Ultimate| |Wspólnika|,\
+    \ dobierz karty.\nGdy zostanie aktywowany |u:Ultimate|, zyskaj losową manę."
+MoodEpiphany:
+  Name: Olśnienie
+  Description: "W stanie |Olśnienia|, zyskaj {Mana} oraz dobierz kartę za każdą zagraną\
+    \ kartę.\nNa końcu tury {PlayerName:g} albo gdy zostanie {Count:plural one='zagrana\
+    \ % karta' few='zagrane % karty' many='zagranych % kart'}, wyjdź z |Olśnienia|.\n\
+    |Olśnienie| jest |Stanem Umysłu|, którego {PlayerName} może mieć jedynie jeden\
+    \ na raz."
+  Brief: "W stanie |Olśnienia|, zyskaj {Mana} oraz dobierz kartę za każdą zagraną\
+    \ kartę.\nNa końcu tury {PlayerName:g} albo gdy zostanie {Count:plural one='zagrana\
+    \ % karta' few='zagrane % karty' many='zagranych % kart'}, wyjdź z |Olśnienia|.\n\
+    |Olśnienie| jest |Stanem Umysłu|, którego {PlayerName} może mieć jedynie jeden\
+    \ na raz."
+Grace:
+  Description: '|Boska Przychylność| liczona jest jako |Moc| oraz |Uduchowienie| i
+    zużywana jest w momencie zagrania karty lub aktywacji |Karty Zaklęć|.'
+  Brief: '|Boska Przychylność| liczona jest jako |Moc| oraz |Uduchowienie| i zużywana
+    jest w momencie zagrania karty lub aktywacji |Karty Zaklęć|.'
+  Name: Boska Przychylność
+ReimuGraceSe:
+  Name: Opatrzność Hakurei
+  Description: Na początku tury {PlayerName:g}, zyskaj {Level:plural one='% |Boską
+    Przychylność|' few='% |Boskie Przychylności|' many='% |Boskich Przychylności|'}.
+  Brief: Na początku tury {PlayerName:g}, zyskaj |Boską Przychylność|.
+Inspiration:
+  Name: Inspiracja
+  Description: Gdy {PlayerName} ma {TriggerLevel:plural one='% |Inspirację|' few='%
+    |Inspiracje|' many='% |Inspiracji|'}, wejdź w stan |Olśnienia|.
+  Brief: Gdy {PlayerName} ma {TriggerLevel:plural one='% |Inspirację|' few='% |Inspiracje|'
+    many='% |Inspiracji|'}, wejdź w stan |Olśnienia|.
+GainInspirationSe:
+  Name: Nieustanna Inspiracja
+  Brief: "Na końcu tury {PlayerName:g}, dodaj {Level} |Eureka!| do stosu doboru.\n"
+  Description: "Na końcu tury {PlayerName:g}, dodaj {Level} |Eureka!| do stosu doboru.\n"
+EnemyVulnerable:
+  Name: Nakładanie Wrażliwości
+  Description: Po tym jak wszyscy wrogowie wykonają swoją turę, nałóż na {PlayerName:a}
+    {Level} |Wrażliwości|.
+KnifeDamageUpSe:
+  Name: Srebrna Akceleracja
+  Description: '|Sztylety do Rzucania| zadają o {Level} więcej obrażeń.'
+  Brief: '|Sztylety do Rzucania| zadają więcej obrażeń.'
+NextTurnPassion:
+  Name: Pasja w Następnej Turze
+  Description: Na początku następnej tury {PlayerName:g}, wejdź w stan |Pasji| i dobierz
+    {Level:plural one='% kartę' few='% karty' many='% kart'}.
+  Brief: Na początku następnej tury {PlayerName:g}, wejdź w stan |Pasji| i dobierz
+    karty.
+UpgradePeace:
+  Brief: Zwiększa ilość many zyskiwanej przez wyjście ze stanu |Uspokojenia|.
+  Name: Anatman
+  Description: Zwiększa ilość many zyskiwanej przez wyjście ze stanu |Uspokojenia|.
+Tired:
+  Name: Zmęczenie
+  Description: Tylko {Limit:plural one='% karta' few='% karty' many='% kart'} {Limit:plural
+    one='może zostać zagrana' few='mogą zostać zagrane' many='może zostać zagranych'}
+    w tej turze. ({Count:plural one='Została % karta' few='Zostały % karty' many='Zostało
+    % kart'})
+  ExtraDescription: "Tylko {Limit:plural one='% karta' few='% karty' many='% kart'}\
+    \ {Limit:plural one='może zostać zagrana' few='mogą zostać zagrane' many='może\
+    \ zostać zagranych'} w tej turze. ({Count:plural one='Została % karta' few='Zostały\
+    \ % karty' many='Zostało % kart'})\n{SelfName} jest nieaktywne i zostanie usunięte\
+    \ po turze w której było aktywowane."
+CloseEyeSe:
+  Description: "Intencje wrogów nie są znane.\nPozostało tur: {Level}"
+  Name: Zamknięte Serce
+  Brief: Intencje wrogów nie będą znane przez jakiś czas.
+KoishiDnaSe:
+  Name: Wada DNA
+  Brief: Na początku tury {PlayerName:g}, dodaj |Transkrypcje DNA| do ręki. Mają one
+    |Wygnanie| i |Eteryczność|.
+  Description: Na początku tury {PlayerName:g}, dodaj {Level:plural one='% |Transkrypcję
+    DNA|' few='% |Transkrypcje DNA|' many='% |Transkrypcji DNA|'} do ręki. Mają one
+    |Wygnanie| i |Eteryczność|.
+ButterflyDreamSe:
+  Name: Sen Motyla
+  Brief: Na początku tury {PlayerName:g}, dodaj |p:całkowicie losowe| rzadkie karty
+    na wierzch stosu doboru. Mają one |Dopełnienie|, |Wygnanie|, |Eteryczność| oraz
+    mana dowolnego koloru może zostać wykorzystana do opłacenia ich kosztu.
+  Description: Na początku tury {PlayerName:g}, dodaj {Level:plural one='% |p:całkowicie
+    losową| rzadką kartę' few='% |p:całkowicie losowa| rzadkie karty' many='% |p:całkowicie
+    losowych| rzadkich kart'} na wierzch stosu doboru. {Value1:plural one='Ma ona'
+    other='Mają one'} |Dopełnienie|, |Wygnanie|, |Eteryczność| oraz mana dowolnego
+    koloru może zostać wykorzystana do opłacenia {Value1:plural one='jej' other='ich'}
+    kosztu.
+KoishiPhoneSe:
+  Brief: "Za każdym razem, gdy karta ataku zostaje zagrana, wykonaj |Ataki Kartami\
+    \ Reakcji|.\nJeżeli w stosie doboru nie ma wystarczającej liczny |Kart Reakcji|,\
+    \ |Dryń-Dryń| zostanie użyte jako |Karta Reakcji|."
+  Description: "Za każdym razem, gdy karta ataku zostaje zagrana, wykonaj {Level:plural\
+    \ one='% |Atak Kartą Reakcji|' few='% |Ataki Kartami Reakcji|' many='% |Ataków\
+    \ Kartami Reakcji|'}.\nJeżeli w stosie doboru nie ma wystarczającej liczny |Kart\
+    \ Reakcji|, |Dryń-Dryń| zostanie użyte jako |Karta Reakcji|."
+  Name: Przerażająco Uroczy Telefon
+BailianMagicSe:
+  Name: Recytacja Diabła
+  Brief: W trakcie tej tury, następne karty |Zdolności| zostaną zagrane dwukrotnie.
+  Description: W trakcie tej tury, {Level:plural one='następna % karta' few='następne
+    % karty' many='następne % kart'} |Zdolności| {Level:plural one='zostanie zagrana'
+    few='zostaną zagrane' many='zostanie zagranych'} dwukrotnie.
+JinziDoppelgangerSe:
+  Name: Okultystyczny Sobowtór
+  Brief: Pierwsze karty w turze {PlayerName:g} zostaną zagrane dwukrotnie.
+  Description: "{Level:plural one='Pierwsza karta' few='Pierwsze % karty' many='Pierwsze\
+    \ % kart'} w turze {PlayerName:g} {Level:plural one='zostanie zagrana' few='zostaną\
+    \ zagrane' many='zostanie zagranych'} dwukrotnie. ({Count:plural one='Została\
+    \ % karta' few='Zostały % karty' many='Zostało % kart'})"
+AutoQumobangSe:
+  Description: "Dobierz o {Value1:plural one='% kartę' few='% karty' many='% kart'}\
+    \ więcej podczas fazy doboru.\nPozostałe tury: {Count}."
+  Brief: Dobierz więcej kart podczas fazy doboru w następnych kilku turach.
+  Name: Rozwścieczony Gohei
+CommonFireSe:
+  Description: Po zagraniu pospolitej karty, {OwnerName} zyskuje {Level} |Tymczasowej
+    Mocy|.
+  Brief: Po zagraniu pospolitej karty, {OwnerName} zyskuje |Tymczasową Moc|.
+  Name: Potęga Pospolitości
+UpgradeAllHandSe:
+  Name: Blokada Psychiki
+  Description: Na początku następnej tury {PlayerName:g}, |Ulepsz| wszystkie karty
+    w ręce.
+  Brief: Na początku następnej tury {PlayerName:g}, |Ulepsz| wszystkie karty w ręce.
+  ExtraDescription: "Na początku następnej tury {PlayerName:g}, |Ulepsz| wszystkie\
+    \ karty w ręce.\n{SelfName} jest nieaktywny i zostanie usunięty po turze w której\
+    \ został rozpatrzony."
+EnemyLockedOn:
+  Name: Nakładanie Namiaru
+  Description: Po tym jak wszyscy wrogowie wykonają swoją turę, nałóż na {PlayerName:a}
+    {Level} |Namiaru|.
+KoishiUnknown:
+  Name: Nieprzewidywalna
+  Description: "Intencje {OwnerName} są częściowo ukryte.\nDodatkowe poziomy spowodują\
+    \ dalsze ukrycie jej intencji."
+MaxHandSe:
+  Name: Zebranie Wróżek
+  Description: Wielkość ręki zwiększona do {MaxHand} kart.
+  Brief: Wielkość ręki zwiększona do {MaxHand} kart.
+SelfControlSe:
+  Brief: Na końcu tury {PlayerName:g}, zyskaj |Moc| jeśli jest ona w stanie |Pasji|,
+    lub |Blok| jeśli jest ona w stanie |Uspokojenia|.
+  Name: Samokontrola
+  Description: Na końcu tury {PlayerName:g}, zyskaj {Level} |Mocy| jeśli jest ona
+    w stanie |Pasji|, lub {Count} |Bloku| jeśli jest ona w stanie |Uspokojenia|.
+ReimuEvilTerminatorSe:
+  Name: Mistrzyni Eksterminacji
+  Description: Gdy wróg zostanie pokonany, zyskaj {Mana}.
+  Brief: Gdy wróg zostanie pokonany, zyskaj manę.
+DreamExpressSe:
+  Name: Ekspres Snów
+  Description: Na końcu tury {PlayerName:g}, |Wyśnij| {Level}, następnie zadaj wszystkim
+    wrogom obrażenia równe dwukrotności kosztu |Wyśnionych| kart.
+TimeMagicSe:
+  Name: Magia Czasu
+  Description: "Na początku dodatkowej tury {PlayerName:g}, dodaj {Level} z {Limit}\
+    \ |p:całkowicie losowych| Pospolitych kart na wierzch stosu doboru. {Level:plural\
+    \ one='Ma ona' other='Mają one'} |Wygnanie| i |Eteryczność| oraz mana dowolnego\
+    \ koloru może zostać wykorzystana do opłacenia {Value1:plural one='jej' other='ich'}\
+    \ kosztu, który to jest zredukowany o {Mana}.\n"
+KoishiUltimateSe:
+  Name: Przebudzenie Autentycznego Ja
+  Description: Na początku tury {PlayerName:g}, natychmiast zagraj {Level:plural one='%
+    wierzchnią kartę' few='% wierzchnie karty' many='% wierzchnich kart'} ze stosu
+    doboru.
+  Brief: Na początku tury {PlayerName:g}, natychmiast zagraj wierzchnie karty ze stosu
+    doboru.

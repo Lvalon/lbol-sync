@@ -57,17 +57,21 @@ public sealed class ZhenmiaowanAbilitySe : StatusEffect
 
 	public override bool Stack(StatusEffect other)
 	{
-		IEnumerable<Card> enumerable = Battle.EnumerateAllCards();
-		bool flag = true;
-		foreach (Card item in enumerable)
+		bool flag = base.Stack(other);
+		if (flag)
 		{
-			if (flag)
+			IEnumerable<Card> enumerable = Battle.EnumerateAllCards();
+			bool flag2 = true;
+			foreach (Card item in enumerable)
 			{
-				NotifyActivating();
-				flag = false;
+				if (flag2)
+				{
+					NotifyActivating();
+					flag2 = false;
+				}
+				item.AuraCost -= ManaGroup.Anys(other.Level);
 			}
-			item.AuraCost -= ManaGroup.Anys(other.Level);
 		}
-		return base.Stack(other);
+		return flag;
 	}
 }

@@ -23,5 +23,6 @@ public enum IntentionType
 	Charge,
 	DoNothing,
 	KokoroDark,
-	Hex
+	Hex,
+	SpawnDrone
 }

@@ -1,6 +1,3 @@
-GamerunInitial:
-  Name: Początkowy Przebieg Gry
-  Description: Znacznik na Początkowy Przebieg Gry (Debug).
 Basic:
   Name: Podstawowa
   Description: Ta karta jest częścią początkowej biblioteki.
@@ -10,7 +7,7 @@ Ability:
     \ może być zagrana tylko raz w walce."
 Misfortune:
   Name: Nieszczęście
-  Description: Udręczająca karta. Zostaje w twojej bibliotece między walkami.
+  Description: Uprzykrzająca karta. Zostaje w twojej bibliotece między walkami.
 Unremovable:
   Name: Nieusuwalna
   Description: Nie może zostać usunięta z biblioteki.
@@ -113,7 +110,7 @@ Echo:
     Ma ona |Wygnanie| oraz traci |Echo|.
 AutoExile:
   Name: Samowygnanie
-  Description: "|Wygnaj| tę kartę zanim osiągniesz limit kart w dłoni.\nKarta po lewej\
+  Description: "|Wygnaj| tę kartę zanim osiągniesz limit kart w ręce.\nKarta po lewej\
     \ stronie jest wygnana jako pierwsza.\nNie aktywuje niektórych efektów aby uniknąć\
     \ nieskończonych pętli."
 Overdraft:
@@ -130,9 +127,9 @@ Loyalty:
   Name: Wspólność
 Battlefield:
   Name: Pole Bitwy
-  Description: "|Pole Bitwy| tyczy się wszystkich kart obecnych w dłoni, stosie doboru,\
+  Description: "|Pole Bitwy| tyczy się wszystkich kart obecnych w ręce, stosie doboru,\
     \ stosie zrzutek oraz w |Wygnaniu|.\nNie tyczy się kart które zostały usunięte\
-    \ z walki, jak zgrane kardy |Zdolności|.\nNie tyczy się też kart w bibliotece."
+    \ z walki, jak zgrane karty |Zdolności|.\nNie tyczy się też kart w bibliotece."
 Friend:
   Name: Wspólnik
   Description: "Gdy zagrana, przywołuje |Wspólnika|.\nIch <sprite=\"Passive\" name=\"\
@@ -141,7 +138,7 @@ Friend:
     x\"> |a:Zdolność Czynną| lub <sprite=\"Ultimate\" name=\"x\"> |u:Ultimate'a|."
 FriendSummoned:
   Name: Wspólnik (Przywołany)
-  Description: "Zachowuje się w dłoni między turami.\nIch <sprite=\"Passive\" name=\"\
+  Description: "Zachowuje się w ręce między turami.\nIch <sprite=\"Passive\" name=\"\
     x\"> |f:Zdolność Bierna| aktywuje się tylko raz w turze (Zwykle w pod koniec).\n\
     Ta karta może zostać zagrana aby zaktywować jej <sprite=\"Active\" name=\"x\"\
     > |a:Zdolność Czynną| lub <sprite=\"Ultimate\" name=\"x\"> |u:Ultimate'a|."
@@ -149,17 +146,59 @@ FriendCard:
   Name: Wspólnik
   Description: Po przywołaniu, |Wspólnicy| mogą udzielić różne efekty.
 Deploy:
-  Description: "Umieść kukiełkę na polu walki.\nJeżeli wszystkie pola są zajęte, najstarsza\
-    \ kukiełka Odejdzie i użyje jej |Zdolności Aktywnej|."
+  Description: "Umieść kukiełkę na polu walki.\nJeżeli wszystkie pola są zajęte, nie\
+    \ ma efektu."
   Name: Umieść
-Leave:
-  Description: Zaktywuj |Zdolność Aktywną| kukiełki i usuń ją z pola walki.
-  Name: Odejście
-Magic:
-  Name: Magia
-  Description: Gdy określona wartość zostanie osiągnięta, może zostać wydana, aby
-    zaktywować |Zdolność Aktywną| kukiełki.
 NaturalTurn:
   Name: Naturalna Tura
-  Description: "|Naturalna Tura| zamiast Dodatkowej Tury.\nKażda strona dostaje jedynie\
-    \ jedną |Naturalną Turę| w każdej turze walki."
+  Description: "|Naturalna Tura| w przeciwieństwie do Dodatkowej Tury.\nKażda strona\
+    \ dostaje jedną |Naturalną Turę| w każdej rundzie walki."
+Mood:
+  Description: '|Stany Umysłu| są unikalnymi statusami, z których tylko jeden może
+    być aktywny w danym momencie.'
+  Name: Stan Umysłu
+HybridCost:
+  Description: Mana któregokolwiek koloru może zostać użyta do zapłacenia za ten |Hybrydowy
+    Koszt|.
+  Name: Hybrydowy Koszt
+Gadgets:
+  Name: Gadżet
+  Description: Karty |Gadżetów| można jedynie kupić w sklepie.
+Plentiful:
+  Name: Nadmiar
+  Description: "Gdy dobrana, zyskaj konkretną ilość many.\nMoże zostać aktywowana\
+    \ jedynie raz na turę."
+EternalEcho:
+  Description: Gdy zagrana, jeżeli ta karta nie jest |Kopią|, dodaj jej kopię do ręki.
+    Ma ona |Wygnanie|.
+  Name: Permanentne Echo
+FollowCard:
+  Name: Karta Reakcji
+  Description: '|Karty Reakcji| mogą zostać aktywowane ze stosu doboru jako dodatkowe
+    efekty zagranych kart.'
+DreamCard:
+  Name: Wyśniona Karta
+  Description: Gdy stos doboru zostaje przetasowany, wybierz jedną z |Wyśnionych Kart|
+    i dodaj ją do ręki.
+FollowAttack:
+  Name: Atak Kartą Reakcji
+  Description: Wybierz pierwszą |Kartę Reakcji| ze stosu doboru, aktywuj ją dodatkowo
+    do efektów tej karty.
+Dream:
+  Name: Wyśnij X
+  Description: "Dodaj X wierzchnich kart ze stosu doboru do stosu zrzutek, stają się\
+    \ one |Wyśnionymi Kartami|.\nGdy stos doboru zostaje przetasowany, wybierz jedną\
+    \ z |Wyśnionych Kart| i dodaj ją do ręki."
+Yinyang:
+  Name: Karta Kuli Yin-Yang
+  Description: To jest karta Kuli Yin-Yang.
+Promote:
+  Name: Awansuj
+  Description: "Wzmocnij lalkę.\nWybierz jedno z 3 losowych ulepszeń do aktywowania."
+Kicker:
+  Name: Przyśpiesz X
+  Description: "Dodatkowa mana może zostać wykorzystania do zagrania tej karty.\n\
+    (Ustaw koszt w lewym dolnym rogu panelu many)"
+GamerunInitial:
+  Name: 'Karty Początkowe'
+  Description: 'Słowo Kluczowe Karta Początkowa nie będzie pokazana graczowi.'

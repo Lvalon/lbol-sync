@@ -28,7 +28,7 @@ public sealed class CoolBreeze : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return DefenseAction();
-		if (PlayInTriggered)
+		if (TriggeredAnyhow)
 		{
 			yield return UpgradeRandomHandAction(Value1);
 		}

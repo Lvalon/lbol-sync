@@ -63,12 +63,14 @@ public sealed class ExplodeAction : BattleAction
 		{
 			Source = unit,
 			Targets = array,
+			GunName = gunName,
 			DamageInfo = damageInfo
 		};
 		DamageArgs = array.Select((Unit t) => new DamageEventArgs
 		{
 			Source = unit,
-			Target = t
+			Target = t,
+			GunName = gunName
 		}).ToArray();
 		DieArgs = new DieEventArgs
 		{

@@ -11,7 +11,7 @@ public sealed class RemoveStatusEffectAction : SimpleEventBattleAction<StatusEff
 			Effect = effect,
 			Unit = effect.Owner,
 			CanCancel = !forced,
-			OccupationTime = occupationTime
+			WaitTime = occupationTime
 		};
 		if (Args.Unit == null)
 		{

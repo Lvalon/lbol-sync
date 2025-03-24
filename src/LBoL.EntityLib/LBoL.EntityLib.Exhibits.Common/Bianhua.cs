@@ -16,7 +16,10 @@ public sealed class Bianhua : Exhibit
 
 	private IEnumerable<BattleAction> OnEnemyDied(DieEventArgs args)
 	{
-		NotifyActivating();
-		yield return new GainManaAction(Mana);
+		if (!Battle.BattleShouldEnd)
+		{
+			NotifyActivating();
+			yield return new GainManaAction(Mana);
+		}
 	}
 }

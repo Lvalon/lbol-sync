@@ -48,5 +48,7 @@ public sealed class Zijing : Exhibit
 		yield return GameRun.InteractionViewer.View(interaction);
 		Card[] cards = interaction.SelectedCards.Select((Card card) => card.Clone()).ToArray();
 		GameRun.AddDeckCards(cards);
+		IsPermanentBlackout = true;
+		Blackout = true;
 	}
 }

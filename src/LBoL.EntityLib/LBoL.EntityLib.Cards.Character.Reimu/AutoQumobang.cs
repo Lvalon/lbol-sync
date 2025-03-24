@@ -1,34 +1,65 @@
 using System.Collections.Generic;
 using JetBrains.Annotations;
+using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
+using LBoL.EntityLib.StatusEffects.Reimu;
+using UnityEngine;
 
 namespace LBoL.EntityLib.Cards.Character.Reimu;
 
 [UsedImplicitly]
 public sealed class AutoQumobang : Card
 {
-	protected override void OnEnterBattle(BattleController battle)
+	public override IEnumerable<BattleAction> OnDraw()
 	{
-		DeltaValue2 = 0;
-		ReactBattleEvent(Battle.Player.TurnStarted, OnPlayerTurnStarted);
+		return EnterHandReactor();
 	}
 
-	private IEnumerable<BattleAction> OnPlayerTurnStarted(UnitEventArgs args)
+	public override IEnumerable<BattleAction> OnMove(CardZone srcZone, CardZone dstZone)
+	{
+		if (dstZone != CardZone.Hand)
+		{
+			return null;
+		}
+		return EnterHandReactor();
+	}
+
+	protected override void OnEnterBattle(BattleController battle)
 	{
 		if (Zone == CardZone.Hand)
 		{
-			NotifyActivating();
-			yield return new DrawManyCardAction(Value1);
-			int deltaValue = DeltaValue2 - 1;
-			DeltaValue2 = deltaValue;
-			if (Value2 <= 0)
+			React((LazySequencedReactor)AddToHandReactor);
+		}
+	}
+
+	private IEnumerable<BattleAction> AddToHandReactor()
+	{
+		NotifyActivating();
+		foreach (BattleAction item in EnterHandReactor())
+		{
+			yield return item;
+		}
+	}
+
+	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
+	{
+		return EnterHandReactor(ensureInHand: false);
+	}
+
+	private IEnumerable<BattleAction> EnterHandReactor(bool ensureInHand = true)
+	{
+		if (!Battle.BattleShouldEnd)
+		{
+			if (ensureInHand && Zone != CardZone.Hand)
 			{
-				DeltaValue2 = 0;
-				yield return new ExileCardAction(this);
+				Debug.LogWarning(Name + " is not in hand.");
+				yield break;
 			}
+			yield return BuffAction<AutoQumobangSe>(Value1, 0, 0, Value2);
+			yield return new ExileCardAction(this);
 		}
 	}
 }

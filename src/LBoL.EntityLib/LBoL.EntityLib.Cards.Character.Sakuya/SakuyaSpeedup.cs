@@ -13,15 +13,13 @@ public sealed class SakuyaSpeedup : Card
 {
 	public override ManaGroup? PlentifulMana => Mana;
 
-	private string ExtraDescription1 => LocalizeProperty("ExtraDescription1", decorated: true);
-
 	protected override string GetBaseDescription()
 	{
 		if (!PlentifulHappenThisTurn)
 		{
 			return base.GetBaseDescription();
 		}
-		return ExtraDescription1;
+		return GetExtraDescription1;
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)

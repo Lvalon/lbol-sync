@@ -15,8 +15,6 @@ public sealed class ZhenmiaowanAttackSe : StatusEffect
 	[UsedImplicitly]
 	public ManaGroup Mana => ManaGroup.Anys(Level);
 
-	private string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
-
 	protected override string GetBaseDescription()
 	{
 		if (Limit != 1)
@@ -76,30 +74,34 @@ public sealed class ZhenmiaowanAttackSe : StatusEffect
 
 	public override bool Stack(StatusEffect other)
 	{
-		IEnumerable<Card> enumerable = Battle.EnumerateAllCards();
-		bool flag = true;
-		foreach (Card item in enumerable)
+		bool flag = base.Stack(other);
+		if (flag)
 		{
-			if (Limit == 1 || item.CardType == CardType.Skill)
+			IEnumerable<Card> enumerable = Battle.EnumerateAllCards();
+			bool flag2 = true;
+			foreach (Card item in enumerable)
 			{
-				if (flag)
+				if (Limit == 1 || item.CardType == CardType.Skill)
 				{
-					NotifyActivating();
-					flag = false;
+					if (flag2)
+					{
+						NotifyActivating();
+						flag2 = false;
+					}
+					item.AuraCost -= ManaGroup.Anys(other.Level);
 				}
-				item.AuraCost -= ManaGroup.Anys(other.Level);
-			}
-			else if (other.Limit == 1)
-			{
-				if (flag)
+				else if (other.Limit == 1)
 				{
-					NotifyActivating();
-					flag = false;
+					if (flag2)
+					{
+						NotifyActivating();
+						flag2 = false;
+					}
+					item.AuraCost -= ManaGroup.Anys(Level + other.Level);
 				}
-				item.AuraCost -= ManaGroup.Anys(Level + other.Level);
 			}
 		}
-		return base.Stack(other);
+		return flag;
 	}
 
 	private IEnumerable<BattleAction> OnOwnerTurnEnding(UnitEventArgs args)

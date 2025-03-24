@@ -1,7 +1,6 @@
 Game:
   Title: "东方光耀夜 ~ Lost Branch of Legend"
   Hp: 生命值
-  PowerPoint: 'P 点'
   Money: 金钱
   Card: 卡牌
   Exhibit: 展品
@@ -29,6 +28,7 @@ Game:
   RarityOrderExplain: |-
     同稀有度的卡牌之间按照牌张顺序显示。
     同名卡牌之间按照实际顺序显示。
+  IllustratorOrder: 插画师顺序
   ManaAmountOrder: 总费用数
   DrawZone: 抽牌堆
   DrawZoneInOrder: 顺序抽牌堆
@@ -38,6 +38,8 @@ Game:
   TopSuffix: '（牌堆顶）'
   BottomSuffix: '（牌堆底）'
   TopBottomSuffix: '（牌堆顶/底）'
+  FollowCardOnly: 只看追击牌
+  DreamCardOnly: 只看梦境牌
   EndTurn: 结束回合
   BattleStart: 战斗开始
   PlayerTurn: 己方行动
@@ -58,7 +60,7 @@ Game:
   UnlockLevel: 调查等级
   Passive: ' 被动 '
   UnknownCard: '未知卡牌'
-
+  OtherCards: '其它卡牌 '
 
 Ultimate:
   ConsumePower: 消耗能量<sprite="Point" name="Power">：{0}
@@ -217,12 +219,19 @@ StartGame:
     <color=#dd7473>不需要我的帮助吗，哼！
 
 Museum:
+  Increase: 正序
+  Decrease: 逆序
   UpgradedFilter: 升级
   CardStyleFilter: 异画
   CardStyleTooltip: |-
     只显示拥有多张异画的卡牌。
     在卡牌详细界面，可以选择喜欢的卡图显示。
-  UnlockAndReveal: 已解锁&发现
+  AllCards: 全部卡牌
+  Revealed: 已收录
+  UnRevealed: 未收录
+  RevealDescription: |-
+    只要游戏流程中见到某张卡牌时，就会将它收录。
+    不需要选择它或购买它。
   Rarity: 稀有度
   ManaCost: 法力消耗
   Character: 角色
@@ -242,6 +251,7 @@ Museum:
     T5: 普通
     T6: 商店
     T7: 事件&其它
+    T8: 最终幕
   AchievementCount: 已获得成就
   All: 全部
   Unlock: 已获得
@@ -270,7 +280,6 @@ Setting:
   Preference: 游戏偏好
   Key: 按键
   ResetDefault: 默认设置
-
   Resolution: 分辨率
   RefreshRate: 帧率
   VideoQuality: 质量
@@ -279,14 +288,12 @@ Setting:
   Vsync: 垂直同步
   ScreenVibration: 屏幕震动
   Language: 语言
-
   AudioMaster: 主音量
   AudioBgm: 音乐
   AudioUi: 界面与交互
   AudioSfx: 战斗与弹幕
   RecommendVolume: 推荐音量
   LostFocusMute: 失焦静音
-
   TurboMode: 加速模式
   TurboModeDescription: |-
     加快战斗演出的速度。
@@ -335,8 +342,10 @@ Setting:
   DontWarn: 不提示
   HintLevel: 教学性提示
   ResetHint: 重置提示
-
   EnableKeyboard: 启用键盘
+  Cursor: 指针样式
+  SystemCursor: 系统
+  LbolCursor: 特制
   
   Actions:
     Action: 操作
@@ -450,6 +459,9 @@ Chat:
   Terminator3: |-
     严重损伤...
     修复中...
+  #天狗
+  YaTiangou1: 太慢了！
+  YaTiangou2: 有破绽！
   #月兔
   HardworkRabbit1: 发现地球人型目标！
   HardworkRabbit2: 我还要再加把劲！
@@ -473,6 +485,8 @@ Chat:
   #火焰猫燐
   Rin1: '大姐你的「{0}」好可爱！好想带回家！'
   Rin2: 哎呀!大姐你下手好狠哦~
+  RinKoishi1: '{0}小姐，今天打扮得太可爱了！好想带回家！'
+  RinKoishi2: '哎呀!{0}小姐下手好狠哦~'
 
   #河城荷取
   Nitori1: 这可是我精心改装过的。
@@ -507,6 +521,11 @@ Chat:
   DoremyMaster: 你已经到达梦的边境了哦。
 
   #龙
+  LongPaper: 这是{0}今年订的报纸，请拿走
+  LongPlace: 你家
+  LongPaperPlayer: |-
+    ？？？
+    谁会订这种东西啊？
   LongBribery1: 你很上道嘛~
   LongBribery2: 不错，不错。
   LongEscape1: 哎呀，输给你了。
@@ -523,6 +542,7 @@ ErrorChat:
   MoneyNotEnough: 没有足够金钱
   LowMana: 没有足够的法力
   LowPower: 没有足够的能量
+  LowMagic: 人偶的魔力值不足
   LowLoyalty: 同伴的支援度不足
   CardNotInHand: 指定的牌已不在手牌中
   CardNotUsable: 无法使用这张牌
@@ -531,7 +551,7 @@ ErrorChat:
   CardDrunk: 我没醉！
   CardCharm: 我使不上劲了
   CardHuiye: 时间不够了
-  CardJinzi: 这个二重身已经尽力了
+  Tired: 我十分疲惫
   UsUsedThisBattle: 这场战斗中已经使用过符卡了
   UsUsedThisTurn: 这回合已经使用过符卡了
   TargetAlreadyDead: 目标已经死亡
@@ -599,6 +619,9 @@ Cards:
   UnUpgradable: 此卡牌不可升级
   NotInPool: 此卡牌不属于「总奖励卡池」
 
+SelectCard:
+  DreamCardsToHand: 梦现：选择至多一张牌移入手中
+
 Reward:
   Headers:
     - 太好了
@@ -606,6 +629,8 @@ Reward:
     - 选择奖励
   CardHeader: 选择一张牌
   Card: 将一张卡牌加入你的牌库中
+  RemoveCard: 整备
+  RemoveCardDescription: 移除一张牌，不能选择基础牌或厄运
   Money: "{0}金钱"
   Skip: 跳过奖励
   Abandon: 放弃卡牌

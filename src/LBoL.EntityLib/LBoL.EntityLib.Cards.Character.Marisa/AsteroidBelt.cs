@@ -35,7 +35,7 @@ public sealed class AsteroidBelt : Card
 		{
 			yield return AttackAction(selector, gunPair);
 		}
-		if (PlayInTriggered)
+		if (TriggeredAnyhow)
 		{
 			yield return BuffAction<Charging>(Value2);
 		}

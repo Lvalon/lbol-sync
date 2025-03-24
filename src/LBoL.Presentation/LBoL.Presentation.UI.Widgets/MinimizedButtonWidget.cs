@@ -26,7 +26,7 @@ public class MinimizedButtonWidget : CommonButtonWidget
 	[SerializeField]
 	private Sprite offSprite;
 
-	private bool _isMinimized;
+	public bool IsMinimized { get; private set; }
 
 	public override void OnPointerClick(PointerEventData eventData)
 	{
@@ -38,7 +38,7 @@ public class MinimizedButtonWidget : CommonButtonWidget
 
 	public void SwitchMinimized()
 	{
-		if (_isMinimized)
+		if (IsMinimized)
 		{
 			minimizedRoot.alpha = 1f;
 			minimizedRoot.blocksRaycasts = true;
@@ -69,13 +69,14 @@ public class MinimizedButtonWidget : CommonButtonWidget
 			icon.DOKill();
 			backIcon.gameObject.SetActive(value: false);
 		}
-		_isMinimized = !_isMinimized;
+		Cursor.visible = true;
+		IsMinimized = !IsMinimized;
 	}
 
 	public void Init()
 	{
 		icon.DOKill();
-		_isMinimized = false;
+		IsMinimized = false;
 		minimizedRoot.alpha = 1f;
 		minimizedRoot.blocksRaycasts = true;
 		tipText.SetActive(value: false);

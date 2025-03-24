@@ -56,6 +56,12 @@ public abstract class Stage : GameEntity
 
 	public bool IsTrueEndFinalStage { get; internal set; }
 
+	public bool EternalStageMusic { get; protected set; }
+
+	public bool DontAutoOpenMapInEntry { get; protected set; }
+
+	public bool EnterWithSpecialPresentation { get; protected set; }
+
 	public EnemyGroupEntry Boss { get; protected set; }
 
 	public RepeatableRandomPool<string> BossPool { get; set; } = new RepeatableRandomPool<string>();

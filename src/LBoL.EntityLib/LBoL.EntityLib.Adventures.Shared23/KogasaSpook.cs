@@ -25,7 +25,7 @@ public sealed class KogasaSpook : Adventure
 	[UsedImplicitly]
 	public IEnumerator KogasaUpgrade(string description)
 	{
-		List<Card> list = GameRun.BaseDeckWithOutUnremovable.Where((Card c) => c.CanUpgrade).ToList();
+		List<Card> list = GameRun.BaseDeckWithoutUnremovable.Where((Card c) => c.CanUpgrade).ToList();
 		int num = Math.Min(list.Count, 2);
 		if (num != 0)
 		{

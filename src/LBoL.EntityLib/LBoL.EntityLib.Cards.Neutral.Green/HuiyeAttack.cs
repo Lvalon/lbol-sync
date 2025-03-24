@@ -53,6 +53,10 @@ public sealed class HuiyeAttack : Card
 			}
 			list.Add(ManaColor.Philosophy);
 		}
+		if (!list.Any())
+		{
+			yield break;
+		}
 		CardGuns = new Guns();
 		foreach (ManaColor item in list)
 		{

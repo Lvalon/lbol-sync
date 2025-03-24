@@ -61,6 +61,13 @@ public class DialogFunctions
 		return "@PlayerShortName";
 	}
 
+	[DialogFunction("getEnemyName")]
+	[UsedImplicitly]
+	public string GetEnemyName(string enemyId)
+	{
+		return Library.CreateEnemyUnit(enemyId).GetName().ToString(colored: true);
+	}
+
 	[DialogFunction("getExhibitName")]
 	[UsedImplicitly]
 	public string GetExhibitName(string id)

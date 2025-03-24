@@ -10,7 +10,7 @@ public sealed class Firepower : StatusEffect, IOpposing<FirepowerNegative>
 {
 	private void CheckAchievement()
 	{
-		if (Level >= 50 && GameRun.IsAutoSeed && GameRun.JadeBoxes.Empty())
+		if (Level >= 50 && Owner is PlayerUnit && GameRun.IsAutoSeed && GameRun.JadeBoxes.Empty())
 		{
 			GameRun.AchievementHandler.UnlockAchievement(AchievementKey.Firepower);
 		}

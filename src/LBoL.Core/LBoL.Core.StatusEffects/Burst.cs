@@ -44,8 +44,12 @@ public sealed class Burst : StatusEffect
 
 	public override bool Stack(StatusEffect other)
 	{
-		React(StackGain(other.Level));
-		return base.Stack(other);
+		bool flag = base.Stack(other);
+		if (flag)
+		{
+			React(StackGain(other.Level));
+		}
+		return flag;
 	}
 
 	private void OnDamageDealing(DamageDealingEventArgs args)

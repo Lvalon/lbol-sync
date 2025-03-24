@@ -16,6 +16,11 @@ public sealed class AizheHongshi : ShiningExhibit
 		ReactBattleEvent(Battle.Player.TurnStarted, OnPlayerTurnStarted);
 	}
 
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
+	}
+
 	private IEnumerable<BattleAction> OnPlayerTurnStarted(GameEventArgs args)
 	{
 		if (Battle.Player.TurnCounter == 1)
@@ -23,6 +28,7 @@ public sealed class AizheHongshi : ShiningExhibit
 			NotifyActivating();
 			yield return new ApplyStatusEffectAction<Firepower>(Owner, Value1);
 			yield return new AddCardsToDiscardAction(Library.CreateCards<Riguang>(Value2));
+			Blackout = true;
 		}
 	}
 }

@@ -38,6 +38,8 @@ public abstract class Unit : GameEntity
 
 	public bool IsAlive => Status == UnitStatus.Alive;
 
+	public bool IsNotAlive => Status != UnitStatus.Alive;
+
 	public bool IsDying => Status == UnitStatus.Dying;
 
 	public bool IsDead => Status == UnitStatus.Dead;
@@ -55,9 +57,15 @@ public abstract class Unit : GameEntity
 
 	public override string Name => GetName().ToString();
 
+	public string NameWithColor => GetName().ToString(colored: true);
+
 	public string ShortName => GetName().ToString(UnitNameStyle.Short);
 
+	public string ShortNameWithColor => GetName().ToString(colored: true, NounCase.Nominative, UnitNameStyle.Short);
+
 	public string FullName => GetName().ToString(UnitNameStyle.Full);
+
+	public string FullNameWithColor => GetName().ToString(colored: true, NounCase.Nominative, UnitNameStyle.Full);
 
 	public BattleController Battle
 	{
@@ -77,9 +85,9 @@ public abstract class Unit : GameEntity
 
 	public IReadOnlyList<StatusEffect> StatusEffects => _statusEffects.AsReadOnly();
 
-	public int TotalFirepower => (GetStatusEffect<TempFirepower>()?.Level ?? 0) + (GetStatusEffect<Firepower>()?.Level ?? 0) - (GetStatusEffect<TempFirepowerNegative>()?.Level ?? 0) - (GetStatusEffect<FirepowerNegative>()?.Level ?? 0);
+	public int TotalFirepower => (GetStatusEffect<TempFirepower>()?.Level ?? 0) + (GetStatusEffect<Firepower>()?.Level ?? 0) - (GetStatusEffect<TempFirepowerNegative>()?.Level ?? 0) - (GetStatusEffect<FirepowerNegative>()?.Level ?? 0) + (GetStatusEffect<Grace>()?.Level ?? 0);
 
-	public int TotalSpirit => (GetStatusEffect<TempSpirit>()?.Level ?? 0) + (GetStatusEffect<Spirit>()?.Level ?? 0) - (GetStatusEffect<TempSpiritNegative>()?.Level ?? 0) - (GetStatusEffect<SpiritNegative>()?.Level ?? 0);
+	public int TotalSpirit => (GetStatusEffect<TempSpirit>()?.Level ?? 0) + (GetStatusEffect<Spirit>()?.Level ?? 0) - (GetStatusEffect<TempSpiritNegative>()?.Level ?? 0) - (GetStatusEffect<SpiritNegative>()?.Level ?? 0) + (GetStatusEffect<Grace>()?.Level ?? 0);
 
 	public IUnitView View { get; private set; }
 

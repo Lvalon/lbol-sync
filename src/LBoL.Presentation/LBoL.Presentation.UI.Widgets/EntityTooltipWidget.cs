@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using DG.Tweening;
 using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
@@ -19,6 +20,9 @@ public class EntityTooltipWidget : MonoBehaviour
 {
 	[SerializeField]
 	private RectTransform root;
+
+	[SerializeField]
+	private CanvasGroup canvasGroup;
 
 	[SerializeField]
 	private Image rarityBar;
@@ -64,6 +68,10 @@ public class EntityTooltipWidget : MonoBehaviour
 
 	public bool withExtraHeight = true;
 
+	private const float FadeInDuration = 0.1f;
+
+	private const float FadeInDelay = 0.2f;
+
 	public RectTransform RectTransform => (RectTransform)transform;
 
 	private void Awake()
@@ -75,6 +83,17 @@ public class EntityTooltipWidget : MonoBehaviour
 		dwNameTemplate.gameObject.SetActive(value: false);
 		dwDescriptionTemplate.gameObject.SetActive(value: false);
 		extraTextRoot.gameObject.SetActive(value: false);
+	}
+
+	private void OnEnable()
+	{
+		canvasGroup.DOFade(1f, 0.1f).From(0f).SetDelay(0.2f)
+			.SetUpdate(isIndependentUpdate: true);
+	}
+
+	private void OnDestroy()
+	{
+		canvasGroup.DOKill();
 	}
 
 	private void SetContent(string title, Rarity rarity, IEnumerable<Keyword> keyWords, IEnumerable<IDisplayWord> displayWords, [CanBeNull] string flvText = null, [CanBeNull] string mainText = null)

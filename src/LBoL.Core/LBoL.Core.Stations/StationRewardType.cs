@@ -5,5 +5,6 @@ public enum StationRewardType
 	Money,
 	Card,
 	Exhibit,
-	Tool
+	Tool,
+	RemoveCard
 }

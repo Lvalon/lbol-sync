@@ -15,15 +15,13 @@ public sealed class PrismriverWhite : Card
 	[UsedImplicitly]
 	public int Light => 1;
 
-	private string ExtraDescription1 => LocalizeProperty("ExtraDescription1", decorated: true);
-
 	protected override string GetBaseDescription()
 	{
 		if (DebutActive || !IsUpgraded)
 		{
 			return base.GetBaseDescription();
 		}
-		return ExtraDescription1;
+		return GetExtraDescription1;
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
@@ -31,7 +29,7 @@ public sealed class PrismriverWhite : Card
 		yield return new GainManaAction(Mana);
 		yield return new DrawManyCardAction(Value1);
 		yield return new AddCardsToDiscardAction(Library.CreateCards<Riguang>(Light));
-		if (PlayInTriggered)
+		if (TriggeredAnyhow)
 		{
 			yield return new GainPowerAction(Value2);
 		}

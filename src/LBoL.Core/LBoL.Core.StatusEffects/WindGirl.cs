@@ -26,7 +26,11 @@ public sealed class WindGirl : StatusEffect
 
 	public override bool Stack(StatusEffect other)
 	{
-		React(new ApplyStatusEffectAction<Graze>(Owner, other.Level));
-		return base.Stack(other);
+		bool flag = base.Stack(other);
+		if (flag)
+		{
+			React(new ApplyStatusEffectAction<Graze>(Owner, other.Level));
+		}
+		return flag;
 	}
 }

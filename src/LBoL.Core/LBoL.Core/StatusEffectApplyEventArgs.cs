@@ -17,7 +17,7 @@ public class StatusEffectApplyEventArgs : GameEventArgs
 
 	public StatusEffectAddResult? AddResult { get; internal set; }
 
-	public float OccupationTime { get; set; }
+	public float WaitTime { get; set; }
 
 	protected override string GetBaseDebugString()
 	{

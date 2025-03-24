@@ -19,6 +19,11 @@ public sealed class Baota : Exhibit
 		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
 	}
 
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
+	}
+
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs args)
 	{
 		if (Counter > 0)
@@ -27,6 +32,7 @@ public sealed class Baota : Exhibit
 			ManaGroup value = Mana * Counter;
 			yield return new GainManaAction(value);
 			yield return new ApplyStatusEffectAction<Firepower>(Owner, Counter);
+			Blackout = true;
 		}
 	}
 

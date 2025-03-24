@@ -5,8 +5,6 @@ using LBoL.Core;
 using LBoL.Core.Randoms;
 using LBoL.Core.Stations;
 using LBoL.EntityLib.Adventures.Stage2;
-using LBoL.EntityLib.Exhibits;
-using LBoL.EntityLib.Exhibits.Shining;
 
 namespace LBoL.EntityLib.Stages;
 
@@ -16,11 +14,11 @@ public sealed class SingleRoute : Stage
 	public SingleRoute()
 	{
 		Level = 1;
-		EnemyPoolAct1 = new UniqueRandomPool<string>(fallback: true) { "33" };
+		EnemyPoolAct1 = new UniqueRandomPool<string>(fallback: true) { "11" };
 		EnemyPoolAct2 = new UniqueRandomPool<string>(fallback: true) { "14" };
 		EnemyPoolAct3 = new UniqueRandomPool<string>(fallback: true) { "17" };
-		EliteEnemyPool = new UniqueRandomPool<string>(fallback: true) { "Aya" };
-		BossPool = new RepeatableRandomPool<string> { "Cirno" };
+		EliteEnemyPool = new UniqueRandomPool<string>(fallback: true) { "Doremy" };
+		BossPool = new RepeatableRandomPool<string> { "Alice" };
 		AdventurePool = new UniqueRandomPool<Type>(fallback: true) { typeof(BuduSuanming) };
 	}
 
@@ -31,16 +29,6 @@ public sealed class SingleRoute : Stage
 
 	public override GameMap CreateMap()
 	{
-		return GameMap.CreateSingleRoute(Boss.Id, StationType.Enemy, StationType.Adventure, StationType.Boss);
-	}
-
-	public override Exhibit[] GetBossExhibits()
-	{
-		return new Exhibit[3]
-		{
-			Library.CreateExhibit<HuiyeBaoxiang>(),
-			Library.CreateExhibit<KongZhanpinhe>(),
-			Library.CreateExhibit<KongZhanpinhe>()
-		};
+		return GameMap.CreateSingleRoute(Boss.Id, StationType.Boss);
 	}
 }

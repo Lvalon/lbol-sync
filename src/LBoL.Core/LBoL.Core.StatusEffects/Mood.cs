@@ -13,7 +13,6 @@ public abstract class Mood : StatusEffect
 		Mood mood = (Mood)Battle.Player.StatusEffects.FirstOrDefault((StatusEffect se) => se is Mood);
 		if (mood != null)
 		{
-			React(new RemoveStatusEffectAction(mood));
 			React(new MoodChangeAction(Battle.Player, mood, this));
 			_moodChangeHappen = true;
 		}

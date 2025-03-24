@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DG.Tweening;
 using LBoL.Presentation.UI;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -18,6 +19,7 @@ public sealed class HighlightManager : MonoBehaviour
 
 		public Vector3 outlineParameter = new Vector3(2f, 2f, 0f);
 
+		[ColorUsage(true, true)]
 		public Color color = new Color(1f, 1f, 1f, 1f);
 	}
 
@@ -92,6 +94,18 @@ public sealed class HighlightManager : MonoBehaviour
 			EnsureNotDisposed();
 			_camera.gameObject.SetActive(active);
 			_rawImage.gameObject.SetActive(active);
+			if (active)
+			{
+				PlayFadeInMotion();
+			}
+		}
+
+		private void PlayFadeInMotion()
+		{
+			EnsureNotDisposed();
+			DOTween.Sequence("FadeIn").Append(_rawImage.material.DOFloat(1f, MotionValue, 0.66f).From(0f).SetEase(Ease.OutCubic)).SetUpdate(isIndependentUpdate: true)
+				.SetAutoKill(autoKillOnCompletion: true)
+				.SetLink(_rawImage.gameObject);
 		}
 
 		public void Dispose()
@@ -134,6 +148,8 @@ public sealed class HighlightManager : MonoBehaviour
 	private static readonly int OutlineColor = Shader.PropertyToID("_OutlineColor");
 
 	private static readonly int MainTex = Shader.PropertyToID("_MainTex");
+
+	private static readonly int MotionValue = Shader.PropertyToID("_Motion");
 
 	public void Awake()
 	{

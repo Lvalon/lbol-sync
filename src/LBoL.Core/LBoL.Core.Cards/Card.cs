@@ -105,7 +105,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 
 	private int _deltaInt;
 
-	private ManaGroup _cost;
+	private ManaGroup _kickerDelta;
 
 	private ManaGroup _auraCost;
 
@@ -138,6 +138,12 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 	public virtual bool OnMoveVisual => true;
 
 	public virtual bool OnRetainVisual => true;
+
+	public virtual bool RemoveFromBattleAfterPlay { get; set; }
+
+	public bool IsPlayTwiceToken { get; set; }
+
+	public Card PlayTwiceSourceCard { get; set; }
 
 	protected PerformAction SkillAnime => PerformAction.Animation(Battle.Player, "skill", 0.2f);
 
@@ -403,7 +409,59 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 
 	private string UpgradedExtraDescription2 => LocalizeProperty("UpgradedExtraDescription2", decorated: true, required: false);
 
-	public int ShowWhichDescription { get; set; }
+	private string ExtraDescription3 => LocalizeProperty("ExtraDescription3", decorated: true, required: false);
+
+	private string UpgradedExtraDescription3 => LocalizeProperty("UpgradedExtraDescription3", decorated: true, required: false);
+
+	protected bool HasExtraDescription1 => !ExtraDescription1.IsNullOrEmpty();
+
+	protected string GetExtraDescription1 => FollowByDetailIcon(RawExtraDescription1);
+
+	protected string RawExtraDescription1
+	{
+		get
+		{
+			if (!IsUpgraded)
+			{
+				return ExtraDescription1;
+			}
+			return UpgradedExtraDescription1 ?? ExtraDescription1;
+		}
+	}
+
+	protected bool HasExtraDescription2 => !ExtraDescription2.IsNullOrEmpty();
+
+	protected string GetExtraDescription2 => FollowByDetailIcon(RawExtraDescription2);
+
+	protected string RawExtraDescription2
+	{
+		get
+		{
+			if (!IsUpgraded)
+			{
+				return ExtraDescription2;
+			}
+			return UpgradedExtraDescription2 ?? ExtraDescription2;
+		}
+	}
+
+	protected bool HasExtraDescription3 => !ExtraDescription3.IsNullOrEmpty();
+
+	protected string GetExtraDescription3 => FollowByDetailIcon(RawExtraDescription3);
+
+	protected string RawExtraDescription3
+	{
+		get
+		{
+			if (!IsUpgraded)
+			{
+				return ExtraDescription3;
+			}
+			return UpgradedExtraDescription3 ?? ExtraDescription3;
+		}
+	}
+
+	public int ChoiceCardIndicator { get; set; }
 
 	private string BaseFlavorText => LocalizeProperty("FlavorText", decorated: false, required: false);
 
@@ -431,6 +489,47 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 	public bool IsXCost => Config.IsXCost;
 
 	public ManaGroup XCostRequiredMana => ConfigCost;
+
+	public bool HasKicker
+	{
+		get
+		{
+			if (!IsUpgraded)
+			{
+				return Config.Kicker.HasValue;
+			}
+			return Config.UpgradedKicker.HasValue;
+		}
+	}
+
+	public ManaGroup ConfigKicker => (IsUpgraded ? Config.UpgradedKicker : Config.Kicker) ?? throw new InvalidDataException("<" + DebugName + "> has empty Kicker config");
+
+	public ManaGroup KickerDelta
+	{
+		get
+		{
+			return _kickerDelta;
+		}
+		set
+		{
+			_kickerDelta = value;
+			NotifyChanged();
+		}
+	}
+
+	public ManaGroup KickerCost => (ConfigKicker + KickerDelta).Corrected;
+
+	public ManaGroup KickerTotalCost
+	{
+		get
+		{
+			if (!IsXCost)
+			{
+				return Cost + KickerCost;
+			}
+			return XCostRequiredMana + KickerCost;
+		}
+	}
 
 	public ManaGroup ConfigCost
 	{
@@ -557,11 +656,27 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 			{
 				return true;
 			}
+			if (CardType == CardType.Friend && Config.UltimateCost.HasValue && Loyalty >= -UltimateCost)
+			{
+				return true;
+			}
 			return false;
 		}
 	}
 
 	public bool PlayInTriggered { get; set; }
+
+	public bool TriggeredAnyhow
+	{
+		get
+		{
+			if (!Triggered)
+			{
+				return PlayInTriggered;
+			}
+			return true;
+		}
+	}
 
 	public bool DebutCardPlayedOnce
 	{
@@ -578,6 +693,8 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 			}
 		}
 	}
+
+	public bool KickerPlaying { get; set; }
 
 	public bool DebutActive => !DebutCardPlayedOnce;
 
@@ -692,6 +809,10 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 	public virtual bool IsUpgraded { get; private set; }
 
 	public virtual bool DiscardCard => false;
+
+	public virtual bool ShuffleToBottom => false;
+
+	public virtual bool NegativeCard => false;
 
 	public bool IsPlayerCard
 	{
@@ -824,6 +945,18 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
+	public bool IsEternalEcho
+	{
+		get
+		{
+			return HasKeyword(Keyword.EternalEcho);
+		}
+		set
+		{
+			SetKeyword(Keyword.EternalEcho, value);
+		}
+	}
+
 	public bool IsEthereal
 	{
 		get
@@ -917,6 +1050,30 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		set
 		{
 			SetKeyword(Keyword.AutoExile, value);
+		}
+	}
+
+	public bool IsFollowCard
+	{
+		get
+		{
+			return HasKeyword(Keyword.FollowCard);
+		}
+		set
+		{
+			SetKeyword(Keyword.FollowCard, value);
+		}
+	}
+
+	public bool IsDreamCard
+	{
+		get
+		{
+			return HasKeyword(Keyword.DreamCard);
+		}
+		set
+		{
+			SetKeyword(Keyword.DreamCard, value);
 		}
 	}
 
@@ -1059,19 +1216,77 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 
 	public int ActiveCost => ((!IsUpgraded) ? Config.ActiveCost : (Config.UpgradedActiveCost ?? Config.ActiveCost)) ?? throw new InvalidDataException("<" + DebugName + "> has empty ActiveCost1 config");
 
-	public int UltimateCost => ((!IsUpgraded) ? Config.UltimateCost : (Config.UpgradedUltimateCost ?? Config.UltimateCost)) ?? throw new InvalidDataException("<" + DebugName + "> has empty ActiveCost2 config");
+	public int ActiveCost2 => ((!IsUpgraded) ? Config.ActiveCost2 : (Config.UpgradedActiveCost2 ?? Config.ActiveCost2)) ?? throw new InvalidDataException("<" + DebugName + "> has empty ActiveCost2 config");
 
-	public int MinFriendCost
+	public int UltimateCost => ((!IsUpgraded) ? Config.UltimateCost : (Config.UpgradedUltimateCost ?? Config.UltimateCost)) ?? throw new InvalidDataException("<" + DebugName + "> has empty UltimateCost config");
+
+	private int MinActiveCost
 	{
 		get
 		{
-			if (!Config.ActiveCost.HasValue)
+			if (!Config.ActiveCost.HasValue && !Config.ActiveCost2.HasValue && !Config.UltimateCost.HasValue)
 			{
-				return UltimateCost;
+				Debug.LogError(DebugName + " has no loyalty cost.");
+				return -10;
 			}
-			return ActiveCost;
+			int num = -9;
+			if (Config.ActiveCost.HasValue)
+			{
+				num = ActiveCost;
+			}
+			if (Config.ActiveCost2.HasValue)
+			{
+				num = Math.Max(num, ActiveCost2);
+			}
+			if (Config.UltimateCost.HasValue)
+			{
+				num = Math.Max(num, UltimateCost);
+			}
+			return num;
 		}
 	}
+
+	public int MinLoyaltyToUseSkill => -MinActiveCost;
+
+	private int MinSecondActiveCost
+	{
+		get
+		{
+			int num2;
+			int num = (num2 = -10);
+			if (Config.ActiveCost.HasValue)
+			{
+				num2 = ActiveCost;
+			}
+			if (Config.ActiveCost2.HasValue)
+			{
+				if (ActiveCost2 > num2)
+				{
+					num = num2;
+					num2 = ActiveCost2;
+				}
+				else
+				{
+					num = ActiveCost2;
+				}
+			}
+			if (Config.UltimateCost.HasValue)
+			{
+				if (UltimateCost > num2)
+				{
+					num = num2;
+					num2 = UltimateCost;
+				}
+				else if (UltimateCost > num)
+				{
+					num = UltimateCost;
+				}
+			}
+			return num;
+		}
+	}
+
+	private int MinLoyaltyToChooseSkill => -MinSecondActiveCost;
 
 	[UsedImplicitly]
 	public string FriendS => "<indent=80>";
@@ -1081,6 +1296,9 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 
 	[UsedImplicitly]
 	public virtual FriendCostInfo FriendA => new FriendCostInfo(ActiveCost, FriendCostType.Active);
+
+	[UsedImplicitly]
+	public virtual FriendCostInfo FriendA2 => new FriendCostInfo(ActiveCost2, FriendCostType.Active);
 
 	[UsedImplicitly]
 	public virtual FriendCostInfo FriendU => new FriendCostInfo(UltimateCost, FriendCostType.Ultimate);
@@ -1202,6 +1420,12 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 
 	public virtual IEnumerable<BattleAction> AfterUseAction()
 	{
+		if (RemoveFromBattleAfterPlay)
+		{
+			yield return EchoCloneAction();
+			yield return new RemoveCardAction(this);
+			yield break;
+		}
 		switch (CardType)
 		{
 		case CardType.Tool:
@@ -1273,14 +1497,110 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
+	public virtual IEnumerable<BattleAction> AfterFollowPlayAction()
+	{
+		if (IsPlayTwiceToken)
+		{
+			yield return new RemoveCardAction(this);
+			yield break;
+		}
+		if (RemoveFromBattleAfterPlay)
+		{
+			yield return EchoCloneAction();
+			yield return new RemoveCardAction(this);
+			yield break;
+		}
+		switch (CardType)
+		{
+		case CardType.Tool:
+		{
+			if (!DeckCounter.HasValue)
+			{
+				Debug.LogError(DebugName + " is tool card but has no DeckCounter");
+				break;
+			}
+			Card deckCardByInstanceId = Battle.GameRun.GetDeckCardByInstanceId(InstanceId);
+			if (--DeckCounter == 0)
+			{
+				if (deckCardByInstanceId != null)
+				{
+					Battle.GameRun.RemoveDeckCard(deckCardByInstanceId, triggerVisual: false);
+				}
+				yield return new RemoveCardAction(this);
+				yield break;
+			}
+			if (deckCardByInstanceId != null)
+			{
+				deckCardByInstanceId.DeckCounter = DeckCounter;
+			}
+			break;
+		}
+		case CardType.Ability:
+			yield return EchoCloneAction();
+			yield return new RemoveCardAction(this);
+			yield break;
+		case CardType.Friend:
+			if (Summoning)
+			{
+				IsEthereal = false;
+				Battle.PlayerSummonAFriendThisTurn = true;
+				CardZone zone = Zone;
+				if (zone == CardZone.PlayArea || zone == CardZone.FollowArea)
+				{
+					if (Battle.HandZone.Count < Battle.MaxHand)
+					{
+						yield return new MoveCardAction(this, CardZone.Hand);
+					}
+					else
+					{
+						yield return new MoveCardAction(this, CardZone.Discard);
+					}
+				}
+			}
+			else if (UltimateUsed || Loyalty == 0)
+			{
+				yield return EchoCloneAction();
+				yield return new RemoveCardAction(this);
+				yield break;
+			}
+			break;
+		}
+		yield return EchoCloneAction();
+		if (IsExile)
+		{
+			yield return new ExileCardAction(this);
+		}
+		if (Zone == CardZone.FollowArea)
+		{
+			yield return new MoveCardAction(this, CardZone.Discard);
+		}
+		int playCount = PlayCount + 1;
+		PlayCount = playCount;
+		if (IsDebut)
+		{
+			DebutCardPlayedOnce = true;
+		}
+	}
+
 	protected BattleAction EchoCloneAction()
 	{
-		if (IsEcho && !IsCopy)
+		if (IsCopy)
 		{
-			IsEcho = false;
+			return null;
+		}
+		if (IsEternalEcho)
+		{
 			Card card = CloneBattleCard();
+			card.IsEternalEcho = false;
 			card.IsExile = true;
 			return new AddCardsToHandAction(card);
+		}
+		if (IsEcho)
+		{
+			IsEcho = false;
+			Card card2 = CloneBattleCard();
+			card2.IsExile = true;
+			return new AddCardsToHandAction(card2);
 		}
 		return null;
 	}
@@ -1323,62 +1643,51 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		DecreaseBaseCost(cost2);
 		if (cost2.Hybrid < 0)
 		{
-			int num = 0;
-			foreach (ManaColor trivialColor in ManaColors.TrivialColors)
+			List<ManaColor> getHybridColors = cost2.GetHybridColors;
+			foreach (ManaColor item in getHybridColors)
 			{
-				if (BaseCost.GetValue(trivialColor) < 0)
+				if (BaseCost.GetValue(item) < 0 && BaseCost.Hybrid > 0)
 				{
-					num -= BaseCost.GetValue(trivialColor);
+					int num = Math.Min(-BaseCost.GetValue(item), BaseCost.Hybrid);
+					IncreaseBaseCost(ManaGroup.FromColor(item, num));
+					DecreaseBaseCost(ManaGroup.Hybrids(num, cost2.HybridColor));
 				}
 			}
-			if (num > 0)
+			foreach (ManaColor item2 in getHybridColors)
 			{
-				DecreaseBaseCost(ManaGroup.Hybrids(num, value.Hybrid));
-			}
-			num = 0;
-			foreach (ManaColor trivialColor2 in ManaColors.TrivialColors)
-			{
-				if (TurnCostDelta.GetValue(trivialColor2) < 0)
+				if (TurnCostDelta.GetValue(item2) < 0 && (TurnCostDelta.Hybrid > 0 || TurnCost.Hybrid > 0))
 				{
-					num -= TurnCostDelta.GetValue(trivialColor2);
+					int num2 = Math.Min(-TurnCostDelta.GetValue(item2), BaseCost.Hybrid);
+					IncreaseTurnCost(ManaGroup.FromColor(item2, num2));
+					DecreaseTurnCost(ManaGroup.Hybrids(num2, cost2.HybridColor));
 				}
-			}
-			if (num > 0)
-			{
-				DecreaseTurnCost(ManaGroup.Hybrids(num, value.Hybrid));
 			}
 		}
-		if (cost2.Any >= 0)
+		if (cost2.Any >= 0 && !BaseCost.IsInvalid && !TurnCost.IsInvalid)
 		{
 			return;
 		}
-		int num2 = 0;
-		foreach (ManaColor item in ManaColors.SingleColorsWithHybrid)
+		foreach (ManaColor item3 in ManaColors.SingleColorsWithHybrid)
 		{
-			if (BaseCost.GetValue(item) < 0)
+			if (BaseCost.GetValue(item3) < 0 && BaseCost.Any > 0)
 			{
-				num2 -= BaseCost.GetValue(item);
+				int num3 = Math.Min(-BaseCost.GetValue(item3), BaseCost.Any);
+				IncreaseBaseCost(ManaGroup.FromColor(item3, num3));
+				DecreaseBaseCost(ManaGroup.Anys(num3));
 			}
 		}
-		if (num2 > 0)
+		foreach (ManaColor item4 in ManaColors.SingleColorsWithHybrid)
 		{
-			DecreaseBaseCost(ManaGroup.Anys(num2));
-		}
-		num2 = 0;
-		foreach (ManaColor item2 in ManaColors.SingleColorsWithHybrid)
-		{
-			if (TurnCostDelta.GetValue(item2) < 0)
+			if (TurnCostDelta.GetValue(item4) < 0 && (TurnCostDelta.Any > 0 || TurnCost.Any > 0))
 			{
-				num2 -= TurnCostDelta.GetValue(item2);
+				int num4 = Math.Min(-TurnCostDelta.GetValue(item4), BaseCost.Any);
+				IncreaseTurnCost(ManaGroup.FromColor(item4, num4));
+				DecreaseTurnCost(ManaGroup.Anys(num4));
 			}
-		}
-		if (num2 > 0)
-		{
-			DecreaseTurnCost(ManaGroup.Anys(num2));
 		}
 	}
 
-	public Card Clone()
+	public Card Clone(bool setGameRun = false)
 	{
 		Card card = TypeFactory<Card>.CreateInstance(GetType());
 		if (IsUpgraded)
@@ -1389,15 +1698,19 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		card.DeckCounter = DeckCounter;
 		card.Loyalty = Loyalty;
 		card.UpgradeCounter = UpgradeCounter;
+		if (setGameRun)
+		{
+			card.GameRun = GameRun;
+		}
 		return card;
 	}
 
-	public IEnumerable<Card> Clone(int count)
+	public IEnumerable<Card> Clone(int count, bool setGameRun = false)
 	{
 		List<Card> list = new List<Card>();
 		for (int i = 0; i < count; i++)
 		{
-			list.Add(Clone());
+			list.Add(Clone(setGameRun));
 		}
 		return list;
 	}
@@ -1428,6 +1741,37 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		card.PlayCount = PlayCount;
 		card.IsCopy = true;
 		card.FreeCost = FreeCost;
+		return card;
+	}
+
+	public Card CloneTwiceToken()
+	{
+		Card card = TypeFactory<Card>.CreateInstance(GetType());
+		if (IsUpgraded)
+		{
+			card.Upgrade();
+		}
+		card.IsGamerunInitial = false;
+		card.DeckCounter = DeckCounter;
+		card.UpgradeCounter = UpgradeCounter;
+		card.Keywords = Keywords;
+		card.DeltaDamage = DeltaDamage;
+		card.DeltaBlock = DeltaBlock;
+		card.DeltaShield = DeltaShield;
+		card.DeltaValue1 = DeltaValue1;
+		card.DeltaValue2 = DeltaValue2;
+		card.DeltaInt = DeltaInt;
+		if (!IsXCost)
+		{
+			card.BaseCost = BaseCost;
+			card.TurnCostDelta = TurnCostDelta;
+		}
+		card.DebutCardPlayedOnce = DebutCardPlayedOnce;
+		card.PlayCount = PlayCount;
+		card.IsCopy = IsCopy;
+		card.FreeCost = FreeCost;
+		card.Summoned = Summoned;
+		card.Loyalty = Loyalty;
 		return card;
 	}
 
@@ -1508,17 +1852,32 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 
 	public virtual Interaction Precondition()
 	{
-		if (CardType == CardType.Friend && Config.ActiveCost.HasValue && Config.UltimateCost.HasValue && Summoned && Loyalty >= -UltimateCost)
+		if (CardType == CardType.Friend && Summoned && Loyalty >= MinLoyaltyToChooseSkill)
 		{
-			List<Card> list = Clone(2).ToList();
-			list[0].FriendToken = FriendToken.Active;
-			list[1].FriendToken = FriendToken.Ultimate;
-			return new MiniSelectCardInteraction(list);
+			List<FriendToken> list = new List<FriendToken>();
+			if (Config.ActiveCost.HasValue && Loyalty >= -ActiveCost)
+			{
+				list.Add(FriendToken.Active);
+			}
+			if (Config.ActiveCost2.HasValue && Loyalty >= -ActiveCost2)
+			{
+				list.Add(FriendToken.Active2);
+			}
+			if (Config.UltimateCost.HasValue && Loyalty >= -UltimateCost)
+			{
+				list.Add(FriendToken.Ultimate);
+			}
+			List<Card> list2 = Clone(list.Count).ToList();
+			foreach (var (index, friendToken) in list.WithIndices())
+			{
+				list2[index].FriendToken = friendToken;
+			}
+			return new MiniSelectCardInteraction(list2);
 		}
 		return null;
 	}
 
-	internal IEnumerable<BattleAction> GetActions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition, IList<DamageAction> damageActions, bool summoning)
+	internal IEnumerable<BattleAction> GetActions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition, bool kicker, bool summoning, IList<DamageAction> damageActions)
 	{
 		bool overrideAnima = false;
 		if (Config.Perform.Length != 0)
@@ -1555,27 +1914,43 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		{
 			PendingTarget = selector.SelectedEnemy;
 		}
-		if (summoning)
+		if (kicker)
 		{
-			yield return SkillAnime;
-			foreach (BattleAction item3 in SummonActions(selector, consumingMana, precondition))
+			KickerPlaying = true;
+			foreach (BattleAction item4 in KickerActions(selector, consumingMana, precondition))
 			{
-				if (item3 is DamageAction item)
+				if (item4 is DamageAction item)
 				{
 					damageActions.Add(item);
 				}
-				yield return item3;
+				yield return item4;
 			}
 		}
 		else
 		{
-			foreach (BattleAction item4 in Actions(selector, consumingMana, precondition))
+			KickerPlaying = false;
+			if (summoning)
 			{
-				if (item4 is DamageAction item2)
+				yield return SkillAnime;
+				foreach (BattleAction item5 in SummonActions(selector, consumingMana, precondition))
 				{
-					damageActions.Add(item2);
+					if (item5 is DamageAction item2)
+					{
+						damageActions.Add(item2);
+					}
+					yield return item5;
 				}
-				yield return item4;
+			}
+			else
+			{
+				foreach (BattleAction item6 in Actions(selector, consumingMana, precondition))
+				{
+					if (item6 is DamageAction item3)
+					{
+						damageActions.Add(item3);
+					}
+					yield return item6;
+				}
 			}
 		}
 		PendingManaUsage = null;
@@ -1602,6 +1977,11 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 			yield return DefenseAction();
 			break;
 		}
+	}
+
+	protected virtual IEnumerable<BattleAction> KickerActions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
+	{
+		return Actions(selector, consumingMana, precondition);
 	}
 
 	protected virtual IEnumerable<BattleAction> SummonActions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
@@ -2130,22 +2510,30 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 				{
 					text += (IsUpgraded ? (UpgradedBaseDescription ?? BaseDescription) : BaseDescription);
 				}
-				if (!ExtraDescription1.IsNullOrEmpty())
+				if (HasExtraDescription1)
 				{
 					text += "\n";
-					text += (IsUpgraded ? (UpgradedExtraDescription1 ?? ExtraDescription1) : ExtraDescription1);
+					text += RawExtraDescription1;
 				}
-				if (!ExtraDescription2.IsNullOrEmpty())
+				if (HasExtraDescription2)
 				{
 					text += "\n";
-					text += (IsUpgraded ? (UpgradedExtraDescription2 ?? ExtraDescription2) : ExtraDescription2);
+					text += RawExtraDescription2;
+				}
+				if (HasExtraDescription3)
+				{
+					text += "\n";
+					text += RawExtraDescription3;
 				}
 				break;
 			case FriendToken.Active:
-				text += (IsUpgraded ? (UpgradedExtraDescription1 ?? ExtraDescription1) : ExtraDescription1);
+				text += RawExtraDescription1;
+				break;
+			case FriendToken.Active2:
+				text += RawExtraDescription2;
 				break;
 			case FriendToken.Ultimate:
-				text += (IsUpgraded ? (UpgradedExtraDescription2 ?? ExtraDescription2) : ExtraDescription2);
+				text += RawExtraDescription3;
 				break;
 			default:
 				throw new ArgumentOutOfRangeException();
@@ -2153,13 +2541,13 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 		else
 		{
-			switch (ShowWhichDescription)
+			switch (ChoiceCardIndicator)
 			{
 			case 1:
-				text = (IsUpgraded ? (UpgradedExtraDescription1 ?? ExtraDescription1) : ExtraDescription1);
+				text = RawExtraDescription1;
 				break;
 			case 2:
-				text = (IsUpgraded ? (UpgradedExtraDescription2 ?? ExtraDescription2) : ExtraDescription2);
+				text = RawExtraDescription2;
 				break;
 			default:
 			{
@@ -2186,11 +2574,16 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 			}
 			}
 		}
+		return FollowByDetailIcon(text);
+	}
+
+	private string FollowByDetailIcon(string des)
+	{
 		if (BaseDetailText != null)
 		{
-			text += "<sprite=\"TextIcon\" name=\"Info\">";
+			des += "<sprite=\"TextIcon\" name=\"Info\">";
 		}
-		return text;
+		return des;
 	}
 
 	public virtual ManaGroup GetXCostFromPooled(ManaGroup pooledMana)
@@ -2349,6 +2742,10 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		{
 			keyword |= Keyword.XCost;
 		}
+		if (HasKicker)
+		{
+			keyword |= Keyword.Kicker;
+		}
 		if (IsUpgraded)
 		{
 			if (config.UpgradedCost.HasValue || config.Cost.Hybrid <= 0)
@@ -2356,7 +2753,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 				ManaGroup? upgradedCost = config.UpgradedCost;
 				if (!upgradedCost.HasValue || upgradedCost.GetValueOrDefault().Hybrid <= 0)
 				{
-					goto IL_015b;
+					goto IL_0171;
 				}
 			}
 			keyword |= Keyword.HybridCost;
@@ -2365,8 +2762,8 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		{
 			keyword |= Keyword.HybridCost;
 		}
-		goto IL_015b;
-		IL_015b:
+		goto IL_0171;
+		IL_0171:
 		foreach (IDisplayWord item in Library.InternalEnumerateDisplayWords(GameRun, keyword, initEffects, verbose, Keywords))
 		{
 			yield return item;
@@ -2575,13 +2972,13 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		ManaGroup value = Config.UpgradedCost.Value;
 		if (cost.Amount < value.Amount)
 		{
-			throw new InvalidOperationException(Name + "的升级费用不合法，Amount提高了");
+			throw new InvalidOperationException(DebugName + ": upgraded cost is illegal, Amount increase.");
 		}
 		foreach (ManaColor item in ManaColors.WUBRGC)
 		{
 			if (cost.GetValue(item) < value.GetValue(item))
 			{
-				throw new InvalidOperationException(Name + "的升级费用不合法，有额外的单色产生");
+				throw new InvalidOperationException(DebugName + ": upgraded cost is illegal, There is some single color's value increase.");
 			}
 		}
 	}

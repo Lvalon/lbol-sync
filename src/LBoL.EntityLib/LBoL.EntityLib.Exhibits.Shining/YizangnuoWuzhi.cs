@@ -11,7 +11,8 @@ using LBoL.Core.Units;
 namespace LBoL.EntityLib.Exhibits.Shining;
 
 [UsedImplicitly]
-public sealed class YizangnuoWuzhi : Exhibit
+[ExhibitInfo(ExpireStageLevel = 2)]
+public sealed class YizangnuoWuzhi : ShiningExhibit
 {
 	protected override void OnAdded(PlayerUnit player)
 	{

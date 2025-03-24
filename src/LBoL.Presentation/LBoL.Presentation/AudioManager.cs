@@ -85,6 +85,8 @@ public class AudioManager : Singleton<AudioManager>
 
 		private float _loopEnd;
 
+		private float _extraDelay;
+
 		private float _nextLoop;
 
 		private bool _looping;
@@ -149,7 +151,7 @@ public class AudioManager : Singleton<AudioManager>
 			_sources[num].time = _loopStart;
 			_sources[num].PlayScheduled(_nextLoop);
 			_sources[num].SetScheduledEndTime(_nextLoop + (_loopEnd - _loopStart));
-			_nextLoop += _loopEnd - _loopStart;
+			_nextLoop += _loopEnd - _loopStart + _extraDelay;
 			_sourceIndex = num;
 		}
 
@@ -161,7 +163,7 @@ public class AudioManager : Singleton<AudioManager>
 			_sources[1].outputAudioMixerGroup = group;
 		}
 
-		public void SetClip(AudioClip clip, float loopStart, float loopEnd, float volume = 1f)
+		public void SetClip(AudioClip clip, float loopStart, float loopEnd, float extraDelay, float volume = 1f)
 		{
 			AudioSource obj = _sources[0];
 			AudioClip clip2 = (_sources[1].clip = clip);
@@ -171,6 +173,7 @@ public class AudioManager : Singleton<AudioManager>
 			obj2.time = time;
 			_loopStart = loopStart;
 			_loopEnd = loopEnd;
+			_extraDelay = extraDelay;
 			DefaultVolume = volume;
 			_sourceIndex = 0;
 			_currentIndex = 0;
@@ -248,11 +251,11 @@ public class AudioManager : Singleton<AudioManager>
 
 	private GameObject _sourceHolder;
 
-	private const bool ALL_RANDOM = false;
+	private const bool AllRandom = false;
 
-	private const bool NO_REPLAY_LIMIT = false;
+	private const bool NoReplayLimit = false;
 
-	private const double RE_PLAY_RATIO = 0.6;
+	private const double RePlayRatio = 0.6;
 
 	public string layer0Id;
 
@@ -633,7 +636,7 @@ public class AudioManager : Singleton<AudioManager>
 		if (!(newBgm == null))
 		{
 			yield return CoFadeOutBgm(fadeOutInterval);
-			_bgmSource.SetClip(newBgm, config.LoopStart.GetValueOrDefault(), config.LoopEnd ?? newBgm.length, config.Volume);
+			_bgmSource.SetClip(newBgm, config.LoopStart.GetValueOrDefault(), config.LoopEnd ?? newBgm.length, config.ExtraDelay.GetValueOrDefault(), config.Volume);
 			_bgmSource.Layer0 = layer0;
 			_bgmSource.Play(start);
 			BgmChanged?.Invoke(config);
@@ -737,23 +740,23 @@ public class AudioManager : Singleton<AudioManager>
 		_bgmCoroutine = StartCoroutine(CoFadeOutAndPlayBgm(bgmConfig, fadeOutInterval, fadeInInterval, startTime, layer0));
 	}
 
-	public static void PlaySfx(string sfxName)
+	public static void PlaySfx(string sfxName, float volume = -1f)
 	{
-		GuardedGetInstance().PlaySfxHandler(sfxName);
+		GuardedGetInstance().PlaySfxHandler(sfxName, volume);
 	}
 
-	public static void PlaySfx(string sfxName, float delay)
+	public static void PlaySfxDelay(string sfxName, float delay)
 	{
-		GuardedGetInstance().StartCoroutine(PlaySfxRunner(sfxName, delay));
+		GuardedGetInstance().StartCoroutine(PlaySfxDelayRunner(sfxName, delay));
 	}
 
-	private static IEnumerator PlaySfxRunner(string sfxName, float delay)
+	private static IEnumerator PlaySfxDelayRunner(string sfxName, float delay)
 	{
 		yield return new WaitForSeconds(delay);
 		PlaySfx(sfxName);
 	}
 
-	private void PlaySfxHandler(string sfxName)
+	private void PlaySfxHandler(string sfxName, float volume)
 	{
 		if (!sfxName.IsNullOrEmpty() && !(sfxName == "Empty"))
 		{
@@ -763,33 +766,33 @@ public class AudioManager : Singleton<AudioManager>
 			}
 			else if (AudioSettings.dspTime > value.PreviousPlayTime + value.ReplayLimit)
 			{
-				InternalPlaySfx(value);
+				InternalPlaySfx(value, volume);
 			}
 			else if (AudioSettings.dspTime > value.PreviousPlayTime + value.ReplayLimit * 0.6)
 			{
-				InternalPlaySfxOneMore(value);
+				InternalPlaySfxOneMore(value, volume);
 			}
 		}
 	}
 
-	private void InternalPlaySfx(SfxEntry entry)
+	private void InternalPlaySfx(SfxEntry entry, float volume)
 	{
 		AudioClip sfxClip = GetSfxClip(entry);
-		InternalPlaySfxImmediately(sfxClip, entry.Volume);
+		InternalPlaySfxImmediately(sfxClip, (volume > 0f) ? (volume * entry.Volume) : entry.Volume);
 		entry.PreviousPlayTime = AudioSettings.dspTime;
 	}
 
-	private void InternalPlaySfx(SfxEntry entry, double scheduledTime)
+	private void InternalPlaySfx(SfxEntry entry, float volume, double scheduledTime)
 	{
 		AudioClip sfxClip = GetSfxClip(entry);
-		InternalPlaySfxScheduled(sfxClip, entry.Volume, scheduledTime);
+		InternalPlaySfxScheduled(sfxClip, (volume > 0f) ? volume : entry.Volume, scheduledTime);
 		entry.PreviousPlayTime = scheduledTime;
 	}
 
-	private void InternalPlaySfxOneMore(SfxEntry entry)
+	private void InternalPlaySfxOneMore(SfxEntry entry, float volume)
 	{
 		double scheduledTime = entry.PreviousPlayTime + entry.ReplayLimit;
-		InternalPlaySfx(entry, scheduledTime);
+		InternalPlaySfx(entry, volume, scheduledTime);
 	}
 
 	private AudioClip GetSfxClip(SfxEntry entry)
@@ -1102,6 +1105,24 @@ public class AudioManager : Singleton<AudioManager>
 		yield return new WaitForSecondsRealtime(22f);
 		PlayBgm("Adventure2");
 		_uiBgmCoroutine = null;
+	}
+
+	public static void Fail(bool layer1)
+	{
+		if (layer1)
+		{
+			PlayInLayer1("Fail");
+		}
+		else
+		{
+			PlayBgm("Fail");
+		}
+	}
+
+	public static void Victory(bool longVersion)
+	{
+		GuardedGetInstance().StopUiBgm();
+		PlayBgm(longVersion ? "VictoryLong" : "Victory");
 	}
 
 	public static void EnterMusicRoomFadeOutBgm()

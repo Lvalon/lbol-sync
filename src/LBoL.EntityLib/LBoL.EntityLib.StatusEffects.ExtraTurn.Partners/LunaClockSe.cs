@@ -23,6 +23,7 @@ public sealed class LunaClockSe : ExtraTurnPartner
 		});
 		HandleOwnerEvent(Owner.DamageDealing, OnDamageDealing);
 		ReactOwnerEvent(Owner.TurnEnded, OnOwnerTurnEnded);
+		Highlight = true;
 	}
 
 	private void OnDamageDealing(DamageDealingEventArgs args)

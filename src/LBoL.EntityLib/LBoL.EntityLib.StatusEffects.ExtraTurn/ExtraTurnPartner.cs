@@ -4,9 +4,7 @@ namespace LBoL.EntityLib.StatusEffects.ExtraTurn;
 
 public abstract class ExtraTurnPartner : StatusEffect
 {
-	public bool ThisTurnActivating { get; set; }
-
-	private string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
+	protected bool ThisTurnActivating { get; set; }
 
 	protected override string GetBaseDescription()
 	{

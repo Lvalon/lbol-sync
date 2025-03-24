@@ -4,7 +4,6 @@ using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
-using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 
@@ -13,28 +12,19 @@ namespace LBoL.EntityLib.StatusEffects.Reimu;
 [UsedImplicitly]
 public sealed class EvilTuiZhiSe : StatusEffect
 {
-	[UsedImplicitly]
-	public int DamageRate { get; set; } = 2;
-
 	protected override void OnAdded(Unit unit)
 	{
-		HandleOwnerEvent(unit.DamageDealing, OnDamageDealing);
-		ReactOwnerEvent(Battle.CardUsed, OnCardUsed);
+		ReactOwnerEvent(Battle.CardUsing, OnCardUsing);
+		ReactOwnerEvent(Owner.TurnStarted, OnOwnerTurnEnded);
 	}
 
-	private void OnDamageDealing(DamageDealingEventArgs args)
-	{
-		if (args.DamageInfo.DamageType == DamageType.Attack && args.ActionSource is Card { CardType: CardType.Attack })
-		{
-			args.DamageInfo = args.DamageInfo.MultiplyBy(DamageRate);
-			args.AddModifier(this);
-		}
-	}
-
-	private IEnumerable<BattleAction> OnCardUsed(CardUsingEventArgs args)
+	private IEnumerable<BattleAction> OnCardUsing(CardUsingEventArgs args)
 	{
 		if (args.Card.CardType == CardType.Attack)
 		{
+			NotifyActivating();
+			args.PlayTwice = true;
+			args.AddModifier(this);
 			int level = Level - 1;
 			Level = level;
 			if (Level <= 0)
@@ -44,14 +34,8 @@ public sealed class EvilTuiZhiSe : StatusEffect
 		}
 	}
 
-	public BattleAction TakeEffect()
+	private IEnumerable<BattleAction> OnOwnerTurnEnded(UnitEventArgs args)
 	{
-		int level = Level - 1;
-		Level = level;
-		if (Level <= 0)
-		{
-			return new RemoveStatusEffectAction(this);
-		}
-		return null;
+		yield return new RemoveStatusEffectAction(this);
 	}
 }

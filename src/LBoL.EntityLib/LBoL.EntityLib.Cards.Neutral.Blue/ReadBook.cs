@@ -15,13 +15,11 @@ namespace LBoL.EntityLib.Cards.Neutral.Blue;
 [UsedImplicitly]
 public sealed class ReadBook : Card
 {
-	private string ExtraDescription1 => LocalizeProperty("ExtraDescription1", decorated: true);
-
 	protected override string GetBaseDescription()
 	{
 		if (!DebutActive)
 		{
-			return ExtraDescription1;
+			return GetExtraDescription1;
 		}
 		return base.GetBaseDescription();
 	}
@@ -29,7 +27,7 @@ public sealed class ReadBook : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return DefenseAction();
-		if (Battle.BattleShouldEnd || !PlayInTriggered)
+		if (Battle.BattleShouldEnd || !TriggeredAnyhow)
 		{
 			yield break;
 		}

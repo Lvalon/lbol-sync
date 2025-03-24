@@ -124,12 +124,9 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 		foreach (var item2 in BgmConfig.AllConfig().WithIndices())
 		{
 			BgmConfig item = item2.elem;
-			if (item.Show)
-			{
-				MusicWidget musicWidget = UnityEngine.Object.Instantiate(musicTemplate, musicRoot);
-				musicWidget.SetMusic(item, item.No);
-				_musicWidgets.Add(musicWidget);
-			}
+			MusicWidget musicWidget = UnityEngine.Object.Instantiate(musicTemplate, musicRoot);
+			musicWidget.SetMusic(item, item.No);
+			_musicWidgets.Add(musicWidget);
 		}
 		returnButton.onClick.AddListener(Hide);
 		playToggle.onValueChanged.AddListener((bool isOn) =>

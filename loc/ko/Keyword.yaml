@@ -28,9 +28,6 @@ Morph:
 Overdrive:
   Description: 가능하다면, |충전|을 X 소모해서 효과를 발동시킵니다.
   Name: 과충전 X
-GamerunInitial:
-  Name: 초기 카드
-  Description: 초기 카드 표시입니다. 플레이어에게 표시되지 않습니다.
 Basic:
   Name: 기본
   Description: 이 카드는 초기 덱에 포함되어 있습니다.
@@ -84,7 +81,7 @@ TempMorph:
   Description: 이 카드의 마나 비용이 손패를 떠나기 전까지 조정됩니다.
 Grow:
   Name: 성장
-  Description: 전투 종료 시까지, 매 번 손패에 들어올 때마다 효과가 |성장|합니다.
+  Description: 이번 전투동안 이 카드를 사용할 때마다 효과가 |성장|합니다.
 XCost:
   Name: 코스트 X
   Description: "마나가 X만큼 추가로 소모됩니다.\n(화면 좌측 하단에서 소모할 마나 배치 가능)"
@@ -126,20 +123,14 @@ Loyalty:
     \ 전투 중 제외됩니다."
 Deploy:
   Name: 배치
-  Description: "인형을 전장에 배치합니다.\n인형의 개수가 상한을 넘어서면 가장 처음에 배치된 인형 순으로 |조종 효과|를 발동하고 사라집니다."
-Magic:
-  Name: 마력
-  Description: 임계점에 도달하면 마력을 소모해 |조종 효과|를 발동합니다.
-Leave:
-  Name: 회수
-  Description: 인형의 |조종 효과|를 발동시키고 전장에서 이탈시킵니다.
+  Description: "인형을 전장에 배치합니다.\n인형의 개수가 최대에 도달할 시 아무런 효과도 일어나지 않습니다."
 Battlefield:
   Name: 전장
   Description: "|전장|은 손패, 뽑을 카드 더미, 버린 카드 더미, |소멸|된 카드 더미의 총칭입니다.\n|능력| 카드와 같이 사용\
     \ 후 전투에서 이탈되는 카드는 제외됩니다.\n덱에만 있는 카드 또한 |전장|에 있다고 부르진 않습니다."
 NaturalTurn:
   Name: 일반 턴
-  Description: "|일반 턴|은 추가 턴의 반대 개념입니다.\n한 전투에서, 각 편은 각 라운드 당 하나의 |일반 턴|만을 진행합니다."
+  Description: "|일반 턴|은 추가 턴의 반대 개념입니다.\n매 라운드 당 각자 하나의 |일반 턴|만을 진행합니다."
 HybridCost:
   Name: 하이브리드
   Description: '|하이브리드| 마나는 둘 중 어떠한 종류라도 사용될 수 있습니다.'
@@ -152,3 +143,31 @@ Gadgets:
 Plentiful:
   Name: 충원
   Description: "카드를 뽑을 시 마나를 약간 얻습니다.\n한 턴에 한 번만 발동할 수 있습니다."
+Dream:
+  Description: "뽑을 카드 더미의 위에서 X장을 골라 버린 카드 더미로 보냅니다. 이 카드들은 |꿈결 카드|가 됩니다.\n카드 더미를\
+    \ 뒤섞은 뒤 |꿈결 카드| 중 한 장을 골라 손으로 가져옵니다."
+  Name: 꿈결 X
+EternalEcho:
+  Name: 영구 메아리
+  Description: 이 카드가 |복사본|이 아닌 경우 |소멸|이 붙은 |복사본|을 손패로 가져옵니다.
+FollowCard:
+  Name: 연계 카드
+  Description: '|연계 카드|는 다른 효과로 인해 뽑을 카드 더미에서 발동될 수 있습니다.'
+DreamCard:
+  Name: 꿈결 카드
+  Description: 카드 더미를 뒤섞은 뒤 |꿈결 카드| 중 하나를 골라 손으로 가져옵니다.
+FollowAttack:
+  Name: 추가 공격
+  Description: 뽑을 카드 더미에서 |연계 카드|를 선택한 뒤 발동시킵니다.
+Yinyang:
+  Name: 음양옥 카드
+  Description: 이 카드는 음양옥 계열입니다.
+Promote:
+  Name: 승급
+  Description: "인형을 강화합니다.\n무작위 3가지 특성 중 하나를 골라 발현시킵니다."
+Kicker:
+  Name: 증폭 X
+  Description: "카드 사용 시 마나를 추가로 지불할 수 있습니다.\n(화면 좌하단의 마나 패널에서 사용)"
+GamerunInitial:
+  Name: '초기 카드'
+  Description: '초기 카드 키워드는 플레이어에게 표시되지 않습니다.'

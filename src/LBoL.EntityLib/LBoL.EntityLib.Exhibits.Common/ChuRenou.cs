@@ -29,6 +29,11 @@ public sealed class ChuRenou : Exhibit
 						{
 							int counter = Counter - 1;
 							Counter = counter;
+							if (Counter == 0)
+							{
+								IsPermanentBlackout = true;
+								Blackout = true;
+							}
 						}
 						else
 						{

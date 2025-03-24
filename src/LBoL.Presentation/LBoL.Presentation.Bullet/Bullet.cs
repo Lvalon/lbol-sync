@@ -60,7 +60,7 @@ public sealed class Bullet : Projectile
 	{
 		base.FirstTick();
 		Launch();
-		bulletCollider.radius = 0.2f * Piece.Scale;
+		bulletCollider.radius = 0.2f * Launcher.Scale;
 	}
 
 	protected override void Vanish()
@@ -99,7 +99,10 @@ public sealed class Bullet : Projectile
 	{
 		AudioManager.PlaySfx(Piece.LaunchSfx.IsNullOrEmpty() ? Config.LaunchSfx : Piece.LaunchSfx);
 		EffectWidget effectWidget = EffectManager.CreateEffect(LaunchEffect, transform);
-		effectWidget.transform.rotation = Quaternion.Euler(0f, 0f, Launcher.Angle);
+		if ((object)effectWidget != null)
+		{
+			effectWidget.transform.rotation = Quaternion.Euler(0f, 0f, Launcher.Angle);
+		}
 		ModifyEffect(effectWidget);
 	}
 

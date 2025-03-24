@@ -46,7 +46,7 @@ public sealed class KanakoLimao : EnemyUnit
 		yield return PerformAction.Sfx("Graze");
 		yield return PerformAction.TransformModel(this, Id);
 		yield return new ApplyStatusEffectAction<LimaoDisguiser>(this, null, null, null, null, 0.5f);
-		if (Difficulty != GameDifficulty.Lunatic)
+		if (Difficulty != GameDifficulty.Lunatic || !AllAliveEnemies.Any((EnemyUnit enemy) => enemy is SuwakoLimao))
 		{
 			yield break;
 		}

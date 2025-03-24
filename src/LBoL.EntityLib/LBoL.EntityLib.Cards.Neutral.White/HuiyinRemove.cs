@@ -15,7 +15,7 @@ public sealed class HuiyinRemove : Card
 {
 	public override Interaction Precondition()
 	{
-		List<Card> list = GameRun.BaseDeckWithOutUnremovable.ToList();
+		List<Card> list = GameRun.BaseDeckWithoutUnremovable.ToList();
 		Card deckCardByInstanceId = GameRun.GetDeckCardByInstanceId(InstanceId);
 		if (deckCardByInstanceId != null)
 		{
@@ -39,6 +39,16 @@ public sealed class HuiyinRemove : Card
 	}
 
 	public override IEnumerable<BattleAction> AfterUseAction()
+	{
+		Card deckCardByInstanceId = GameRun.GetDeckCardByInstanceId(InstanceId);
+		if (deckCardByInstanceId != null)
+		{
+			GameRun.RemoveDeckCard(deckCardByInstanceId, triggerVisual: false);
+		}
+		yield return new RemoveCardAction(this);
+	}
+
+	public override IEnumerable<BattleAction> AfterFollowPlayAction()
 	{
 		Card deckCardByInstanceId = GameRun.GetDeckCardByInstanceId(InstanceId);
 		if (deckCardByInstanceId != null)

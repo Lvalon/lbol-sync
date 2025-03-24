@@ -1,7 +1,6 @@
 Game:
   Hp: Życie
   Title: 'Touhou: Lost Branch of Legends'
-  PowerPoint: Energia
   Money: Złoto
   Card: Karty
   Exhibit: Eksponaty
@@ -51,6 +50,10 @@ Game:
   OutTurn: Poza Turą
   NotInThatTurn: 'Nieaktywne: Nie w odpowiedniej turze.'
   UnknownCard: Nieznana Karta
+  IllustratorOrder: Ilustrator
+  FollowCardOnly: Pokaż Karty Reakcje
+  DreamCardOnly: Pokaż Wyśnione Karty
+  OtherCards: Inna Karta 
 MainMenu:
   ExitGame: Wyjdź z Gry
   SelectProfile: Wybierz Profil
@@ -101,7 +104,7 @@ Explain:
     \ twojej |bazie many| nie ma <sprite=\"ManaSprite\" name=\"U\">, nawet jeśli mógłbyś\
     \ załacić za nią za pomocą <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\"\
     \ name=\"P\">.\n\nP.S.\n|Pusta Karta|, jeden ze |Lśniących Eksponatów|, pozwoli\
-    \ ci znaleźć karty z |p:każdego koloru|.\nKarty o koszcie 5 lub więcej posiadające\
+    \ ci znaleźć karty z |p:każdego koloru|.\nKarty o koszcie wyższym niż 5 posiadające\
     \ ogólny komponent kosztu |d:(<sprite=\"ManaSprite\" name=\"1\">, <sprite=\"ManaSprite\"\
     \ name=\"2\"> itd.)| nadal mogą być znalezione, nawet jeśli nie ma wystarczająco\
     \ many w |bazie many| aby ją zagrać, gdyż istnieją sposoby, aby obniżyć ich cenę."
@@ -129,7 +132,7 @@ UI:
   Setting: Ustawienia
   Exit: Wyjdź
   ExitGame: Wyjdź z Gry
-  CopyHint: Nasienie zostało skopiowane do schowka.
+  CopyHint: Ziarno zostało skopiowane do schowka.
   SaveHint: Gra Zapisana.
   Numbers:
   - '0'
@@ -154,9 +157,9 @@ UI:
 StartGame:
   DifficultyTitle: Proszę wybrać poziom trudności
   Rate: Złożoność
-  Seed: Nasienie
-  InvalidSeed: Nieprawidłowe nasienie
-  SetSeed: Edytuj nasienie
+  Seed: Ziarno
+  InvalidSeed: Nieprawidłowe ziarno
+  SetSeed: Edytuj ziarno
   CharacterUnset: Proszę wybrać postać
   OpeningComic: Obejrzyj prolog
   StoryMode: Tryb fabularny
@@ -189,8 +192,8 @@ StartGame:
   SetJadeBox: Ustaw Cudowną Szkatułkę
   JadeBoxLock: System Cudownej Szkatułki zostanie odblokowany na Poziomie Odblokowania
     10.
-  NoClearHind: Gry z ustawionym Nasieniem lub Cudowną Szkatułką nie są zaliczane jako
-    przejścia i nie odblokowywują osiągnięć.
+  NoClearHind: Gry z ustawionym ziarnem lub Cudowną Szkatułką nie są zaliczane jako
+    przejścia i nie odblokowują osiągnięć.
   JadeBoxSelectedCount: Wybrano {0}/{1}
   ShowRandomResultDescription: "Czy wyjawiać losowe wyniki w wydarzeniach, jak wyniki\
     \ kart, eksponatów itd.\nLosowe wyniki są decydowane na początku tego przejścia\
@@ -209,7 +212,6 @@ Museum:
   CardStyleFilter: Styl Karty
   CardStyleTooltip: "Tylko karty o różnych typach są wyświetlane.\nWybierz ilustrację\
     \ karty, którą chcesz wyświetlić, w sekcji informacji o karcie."
-  UnlockAndReveal: Widziane Karty
   Rarity: Rzadkość
   ManaCost: Wartość Many
   Character: Postacie
@@ -225,6 +227,7 @@ Museum:
     T6: Sklep
     T7: Z Wydarzeń
     T5: Pospolity
+    T8: Akt Finałowy
   LockExhibit: Zablokowany eksponat
   CardNotReady: "Ta karta jeszcze nie jest gotowa.\nProszę poczekać do następnej aktualizacji."
   TextFilterHint: Szukaj tekstu
@@ -235,6 +238,17 @@ Museum:
   All: Wszystkie
   HiddenDescription: Szczegóły tego osiągniecia nie zostaną wyjawione aż zostanie
     odblokowane.
+  ManaFilterHint: "Aby ograniczyć karty o specyficznej kombinacji kolorów, kliknij\
+    \ na te kolory, które chcesz, oraz na <sprite=\"ManaSprite\" name=\"P\">.\nNP:\
+    \ Dla kart biało-niebieskich kliknij na <sprite=\"ManaSprite\" name=\"W\">, <sprite=\"\
+    ManaSprite\" name=\"U\">, <sprite=\"ManaSprite\" name=\"P\">."
+  Increase: Rosnąco
+  Decrease: Malejąco
+  AllCards: Wszystkie
+  Revealed: Odkryte
+  UnRevealed: Nieodkryte
+  RevealDescription: Zobaczenie karty w grze jest wystarczające by była ona uznana
+    za odkrytą, niezależnie o tego czy została ona wybrana czy kupiona.
 Setting:
   Main: Ogólne
   Preference: Rozgrywka
@@ -262,14 +276,17 @@ Setting:
   KeywordDescription: "W ustawieniu |Krótkie|, chmurki nie będą już wyjaśniały pospolitych\
     \ mechanik.\n|r:Zalecane tylko doświadczonym graczkom.|\n|d:(Pospolite mechaniki\
     \ zawierają ||Moc||d:,| |Uduchowienie||d:,| |Blok||d:,| |Barierę||d:,| |Unik||d:,|\
-    \ |Celną||d:,| |Manę Chromatyczną||d:,| |Ulepszenie| |d:oraz| |Zdolności||d:)|"
+    \ |Celną||d:,| |Manę Chromatyczną||d:,| |Ulepszenie| |d:o,| |Zdolności| |d:oraz|\
+    \ |Hybrydowy Koszt||d:)|"
   Detailed: Dokładne
   Brief: Krótkie
   DontShow: Wyłączone
   Illustrator: Przypisy Ilustracji
-  IllustratorDescription: Czy pokazać nazwę autora ilustracja na karcie.
+  IllustratorDescription: Czy pokazać imię ilustratora na karcie.
   TooltipSize: Wielkość Chmurek
-  TooltipSizeDescription: Dostosuj ogólną wielkość chmurek dla kart, eksponatów itd.
+  TooltipSizeDescription: "Dostosuj ogólną wielkość chmurek dla kart, eksponatów,\
+    \ obrażeń zamiarowanych ataków, itd.\nDomyślna wielkość to \"Małe\", ale grając\
+    \ przy niskiej rozdzielczości zalecane jest zmianę na \"Wielkie\"."
   Large: Wielkie
   Small: Małe
   Show: Pokaż
@@ -323,8 +340,8 @@ Setting:
     PoolP: Przenieś <sprite="ManaSprite" name="P"> do wybranej sekcji
     Select11: Wybierz 11
   EnableKeyboard: Włącz Klawiaturę
-  ShowShortcut: Skrót do Pokazania Kart w Dłoni
-  ShowShortcutDescription: Pokaż skróty nad kartami w dłoni
+  ShowShortcut: Skrót do Pokazania Kart w Ręce
+  ShowShortcutDescription: Pokaż skróty nad kartami w ręce
   Shake: Trzęsienie Ekranu
   ShowReloadDescription: Czy pokazać na mapie ile razy aktualne przejście zostało
     zrestartowane oraz czy losowe wyniki były ujawnione.
@@ -337,6 +354,9 @@ Setting:
     \ biblioteka, stos zrzutek i stos Wygnań).\nW przypadku stosów doboru i zrzutek,\
     \ szczytowe oraz spodnie karty w stosie są zaznaczone.\n\nMoże być włączone poprzez\
     \ wciśnięcie klawisza \"Pokaż Kolejność Wrogów\"."
+  Cursor: Styl Kursora
+  SystemCursor: Systemowy
+  LbolCursor: Gry
 History:
   Puzzles: "{0:plural one:'% Prośba' two:'% Prośby' many:'% Próśb'}"
   Mana: Mana
@@ -344,8 +364,8 @@ History:
   Card: 'Karty: {0}'
   StatsSegment: '{0}: {1}'
   PlayedTime: 'Czas Gry: {0}'
-  AutoSeed: Losowe Nasienie
-  NotAutoSeed: Podane Nasienie
+  AutoSeed: Losowe Ziarno
+  NotAutoSeed: Podane Ziarno
   ReloadTimes: 'Ilość Powtórzeń: {0}'
 System:
   ReenterStation: Ponów Poziom
@@ -442,11 +462,19 @@ Chat:
   HardworkRabbit1: Znaleziono Ziemiański cel!
   LazyRabbit: Tama jest naprawdę bezużyteczna... Teraz muszę się wziąć w garść.
   Limao1: Słyszałam, że żarcie w świątyni na szczycie jest świetne!
+  Limao2: Zobaczmy, czy dobrze z tego używam...
+  RinKoishi1: Pani {0} jest przeurocza! Chcę ją wziąć ze mną do domu!
+  RinKoishi2: Ohh! Jesteś okrutna, {0}~
+  YaTiangou1: Za wolno!
+  YaTiangou2: Odsłoniła się!
+  LongPaper: Specjalne doręczenie dla {0}! Same najciekawsze artykuły!
+  LongPlace: Twój Dom
+  LongPaperPlayer: "???\nKto czyta ten szmatławiec?"
 ErrorChat:
   MoneyNotEnough: Nie starczy mi pieniędzy.
   LowMana: Nie starczy mi many.
   LowPower: Nie starczy mi energii.
-  CardNotInHand: Tej karty nie ma w dłoni.
+  CardNotInHand: Tej karty nie ma w ręce.
   CardNotUsable: Nie mogę użyć tej karty.
   CardCostChanged: Koszt tej karty się zmienił.
   CardDrunk: Nie jestem pijana!
@@ -457,12 +485,13 @@ ErrorChat:
   EmptyDraw: Stos doboru jest pusty.
   NoCardByMama: Nie ma karty o takim koszcie.
   CardFengyin: Zostałam zapieczętowana.
-  HandFull: Moja dłoń jest już pełna.
+  HandFull: Moja ręka jest już pełna.
   CardCharm: Czuję się zdezorientowana.
   LowLoyalty: Nie starczy mi Wspólności z tym wspólnikiem.
   CardHuiye: Koniec czasu.
-  CardJinzi: Sobowtór zrobił wystarczająco dużo.
-  NoAbilityCardInHand: W dłoni nie ma kart Zdolności.
+  NoAbilityCardInHand: W ręce nie ma kart Zdolności.
+  Tired: Jestem wyczerpana...
+  LowMagic: Ta lalka nie ma dostatecznego poziomu Magii.
 Debut:
   EirinChats:
   - Nie marnuj czasu, {0:cv}
@@ -511,6 +540,7 @@ Cards:
   TransformDialog: Zatwierdzić Transformację?
   UpgradePrice: "Koszt {0} <sprite=\"Gold\" name=\"gold\">\nGold {1} <sprite=\"Gold\"\
     \ name=\"gold\">"
+  NotInPool: To nie jest karta w puli nagród
 Reward:
   Headers:
   - Wyśmienicie!
@@ -523,6 +553,8 @@ Reward:
   AbandonMoney: Zdobądź  {0} <sprite="Gold" name="gold">
   AbandonMaxHp: Zdobądź {0} Maksymalnego Życia
   Card: Dodaj kartę do biblioteki.
+  RemoveCard: Przyszykuj
+  RemoveCardDescription: Usuń kartę. Nie możesz wybrać karty Podstawowej lub Nieszczęścia.
 ManaSelect:
   Title: Wybierz rodzaj many
 CardDetail:
@@ -618,7 +650,7 @@ Tooltip:
   DiscardZone:
     Name: Stos Zrzutek
     Description: "Gdy zrzucasz kartę, wędruje ona tutaj.\nNa końcu twojej tury zrzucasz\
-      \ wszystkie karty w dłoni. |d:(Bez aktywowania efektów zrzucania)|\n\nKliknij,\
+      \ wszystkie karty w ręce. |d:(Bez aktywowania efektów zrzucania)|\n\nKliknij,\
       \ aby zobaczyć jakie karty są w tym stosie."
   ExileZone:
     Name: Wygnane Karty
@@ -626,7 +658,7 @@ Tooltip:
       \ Karty w tej walce."
   EndTurn:
     Name: Zakończ Turę
-    Description: "Kliknij, aby zakończyć swoją turę.\n\nZrzucasz swoją dłoń |d:(bez\
+    Description: "Kliknij, aby zakończyć swoją turę.\n\nZrzucasz swoją rękę |d:(bez\
       \ aktywowania efektów zrzucania)|, po czym wszyscy wrogowie działają zgodnie\
       \ ze swoimi |Zamiarami|.\nGdy wszyscy wrogowie już wykonali ruch, zaczynasz\
       \ nową turę."
@@ -642,9 +674,9 @@ Tooltip:
       Twoją |bazę many| można zwiększyć poprzez zdobywanie |Lśniących Eksponatów|.\n\
       \nTwoja |baza many| również wpływa na rodzaje kart, na które napotykasz."
   GameSeed:
-    Name: Nasienie
-    Description: "Każda gra generuje losowe Nasienie. Dwie rozgrywki z tym samym Nasieniem\
-      \ będą identyczne.\n\nKliknij, aby skopiować Nasienie do schowka."
+    Name: Ziarno
+    Description: "Każda gra generuje losowe Ziarno. Dwie rozgrywki z tym samym Ziarnem\
+      \ będą identyczne.\n\nKliknij, aby skopiować Ziarno do schowka."
   EntityTitle:
     Character: ' Unikalna'
     Neutral: Neutralna
@@ -678,9 +710,9 @@ BattleHint:
     \ |Drobne Wskazówki| aby obczaić specjalną część gry.\nKolejne wskazówki będą\
     \ się trzymały tej preferencji. Możesz dostosować ustawienia wskazówek w każdej\
     \ chwili w zakładce ustawień."
-  BasicBattle: "Użyj kart w swojej dłoni aby pozbyć się przeciwników.\nZagrane karty\
+  BasicBattle: "Użyj kart w swojej ręce aby pozbyć się przeciwników.\nZagrane karty\
     \ są przenoszone do stosu zrzutek. Na końcu twojej tury, karty, które zostały\
-    \ w twojej dłoni, są przenoszone do stosu zrzutek.\nNowe karty zostaną dobrane\
+    \ w twojej ręce, są przenoszone do stosu zrzutek.\nNowe karty zostaną dobrane\
     \ na początku twojej tury."
   ManaPanel: "Tabliczka many pokazuje jaka mana ci pozostała na aktualną turę.\nKliknij\
     \ na którąkolwiek manę, aby przenieść ją do strefy oczekującej. Mana w strefie\
@@ -789,3 +821,5 @@ Ultimate:
   FreeToUse: Może zostać użyta wiele razy w jednej turze
   OncePerTurn: Może zostać użyta tylko raz na turę
   OncePerBattle: Może zostać użyta tylko raz w walce
+SelectCard:
+  DreamCardsToHand: 'Wyśnione: Weź jedną kartę do ręki.'

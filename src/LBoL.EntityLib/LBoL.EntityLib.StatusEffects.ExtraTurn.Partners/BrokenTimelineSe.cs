@@ -10,11 +10,11 @@ namespace LBoL.EntityLib.StatusEffects.ExtraTurn.Partners;
 [UsedImplicitly]
 public sealed class BrokenTimelineSe : ExtraTurnPartner
 {
-	private bool presentationOnce;
+	private bool _presentationOnce;
 
 	protected override void OnAdded(Unit unit)
 	{
-		presentationOnce = true;
+		_presentationOnce = true;
 		ThisTurnActivating = false;
 		HandleOwnerEvent(Battle.Player.TurnStarting, (UnitEventArgs _) =>
 		{
@@ -31,10 +31,10 @@ public sealed class BrokenTimelineSe : ExtraTurnPartner
 	{
 		if (ThisTurnActivating && args.Cause == ActionCause.TurnStart)
 		{
-			if (presentationOnce)
+			if (_presentationOnce)
 			{
 				NotifyActivating();
-				presentationOnce = false;
+				_presentationOnce = false;
 			}
 			if (Battle.ExtraTurnMana.IsEmpty)
 			{

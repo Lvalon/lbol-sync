@@ -44,9 +44,7 @@ public sealed class SuperExtraTurn : StatusEffect
 		_ => throw new ArgumentOutOfRangeException(), 
 	};
 
-	private string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
-
-	public override string PreventCardUsageMessage => "ErrorChat.CardJinzi".Localize();
+	public override string PreventCardUsageMessage => "ErrorChat.CardHuiye".Localize();
 
 	protected override string GetBaseDescription()
 	{
@@ -84,8 +82,12 @@ public sealed class SuperExtraTurn : StatusEffect
 
 	public override bool Stack(StatusEffect other)
 	{
-		Count += other.Level;
-		return base.Stack(other);
+		bool flag = base.Stack(other);
+		if (flag)
+		{
+			Count += other.Level;
+		}
+		return flag;
 	}
 
 	private void OnCardUsed(CardUsingEventArgs args)
@@ -101,8 +103,8 @@ public sealed class SuperExtraTurn : StatusEffect
 		if (IsInExtraTurnByThis && !_playingEffect)
 		{
 			_playingEffect = true;
-			yield return PerformAction.Sfx("二重身回合开始");
-			yield return PerformAction.Effect(Battle.Player, "JinziMirror", 0f, null, 0f, PerformAction.EffectBehavior.Add);
+			yield return PerformAction.Sfx("永夜返小");
+			yield return PerformAction.Effect(Battle.Player, "MoonNight", 0f, null, 0f, PerformAction.EffectBehavior.Add);
 		}
 	}
 
@@ -111,7 +113,7 @@ public sealed class SuperExtraTurn : StatusEffect
 		if (_playingEffect)
 		{
 			_playingEffect = false;
-			yield return PerformAction.Effect(Battle.Player, "JinziMirror", 0f, null, 0f, PerformAction.EffectBehavior.DieOut);
+			yield return PerformAction.Effect(Battle.Player, "MoonNight", 0f, null, 0f, PerformAction.EffectBehavior.DieOut);
 		}
 	}
 
@@ -121,7 +123,7 @@ public sealed class SuperExtraTurn : StatusEffect
 		if (_playingEffect)
 		{
 			_playingEffect = false;
-			React(PerformAction.Effect(Battle.Player, "JinziMirror", 0f, null, 0f, PerformAction.EffectBehavior.DieOut));
+			React(PerformAction.Effect(Battle.Player, "MoonNight", 0f, null, 0f, PerformAction.EffectBehavior.DieOut));
 		}
 	}
 

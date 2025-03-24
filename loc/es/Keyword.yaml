@@ -1,6 +1,3 @@
-GamerunInitial:
-  Description: Marca para Partida de Juego Inicial (Debug).
-  Name: Partida de Juego Inicial
 Basic:
   Name: Básico
   Description: Esta carta es parte de la biblioteca inicial.
@@ -68,8 +65,8 @@ Echo:
     a la mano. Tiene |Exilio| y luego pierde el |Eco|.
 Debut:
   Name: Debut
-  Description: Se activa el efecto cuando se juega esta carta solo por primera vez
-    en cada combate.
+  Description: Se activa el efecto cuando esta carta se juega por primera vez en cada
+    combate.
 Instinct:
   Name: Instinto
   Description: Se activa el efecto de la carta si esta a la extrema izquierda o extrema
@@ -85,7 +82,7 @@ Synergy:
 Scry:
   Name: Explora X
   Description: Mira las X cartas de la parte superior de la pila de robo en orden.
-    Podrán ser enviados una cantidad seleccionada a la pila de descarte.
+    Podrán ser enviadas una cantidad seleccionada a la pila de descarte.
 Purify:
   Description: Convierte X de los colores de maná más abundantes en <sprite="ManaSprite"
     name="C"> Maná Incoloro.
@@ -102,8 +99,8 @@ TempMorph:
   Description: El coste de la carta se modifica hasta que sale de la mano.
 Overdrive:
   Name: Sobrecarga X
-  Description: Se activa si el Jugador tiene al menos X |Cargas|, consumiéndose la
-    |Carga|.
+  Description: Se activa si el Jugador tiene al menos X |Cargas|, consumiéndose las
+    |Cargas|.
 Grow:
   Name: Crecimiento
   Description: Cuando se juega, mejora esta carta por su efecto de |Crecimiento| hasta
@@ -157,22 +154,14 @@ Battlefield:
     \ cartas que abandonan la batalla después de ser utilizadas, como las cartas de\
     \ |Habilidad|.\nA las cartas que solo están en la biblioteca tampoco se las llama\
     \ estar en el |Campo de Batalla|."
-Leave:
-  Description: Activa la |Habilidad de control| de la muñeca y es removida del campo
-    de batalla.
-  Name: Salir
 Deploy:
   Name: Desplegar
-  Description: "Coloca una muñeca en el campo de batalla.\nSi todos los espacios están\
-    \ llenos, la muñeca más antigua saldrá y activará su |Habilidad de Control|."
-Magic:
-  Name: Magia
-  Description: Una vez que se alcanza una cierta cantidad, se pueden gastarse para
-    activar la |Habilidad de control| de una muñeca.
+  Description: "Coloca una muñeca en el campo de batalla.\nSi todas las ranuras están\
+    \ llenas, no tendrá ningún efecto."
 NaturalTurn:
   Name: Turno Natural
   Description: "|Turno Natural| en lugar de un Turno Extra.\nCada bando sólo tiene\
-    \ un \"Turno Natural\" por cada ronda del combate."
+    \ un \"Turno Natural\" por cada ronda."
 HybridCost:
   Name: Coste Híbrido
   Description: Se puede usar maná de ambos colores para pagar este |Coste Híbrido|.
@@ -187,3 +176,37 @@ Plentiful:
   Name: Desbordamiento
   Description: "Cuando se roba, gana una cierta cantidad de maná.\nSolo se puede activarse\
     \ una vez por turno."
+EternalEcho:
+  Description: Después de jugar esta carta, si no es una |Copia|, agrega una copia
+    a la mano que tendrá |Exilio|.
+  Name: Eco Permanente
+FollowCard:
+  Name: Carta Continua
+  Description: 'Las |Cartas Continuas| se pueden activar desde la pila de robo como
+    efectos adicionales.'
+FollowAttack:
+  Name: Ataque Continuo
+  Description: Selecciona la primera |Carta Continua| desde la pila de robo, actívala
+    además de los efectos de esta carta.
+DreamCard:
+  Name: Carta Soñada
+  Description: Después de barajar, elige una de las |Cartas Soñadas| y colócala en
+    la mano.
+Dream:
+  Name: X Sueño
+  Description: "Coloca las primeras X cartas de la pila de robo en la pila de descarte,\
+    \ se convertirán en |Cartas Soñadas|.\nDespués de barajar, elige una de las |Cartas\
+    \ Soñadas| y colócala en la mano."
+Kicker:
+  Description: "Se puede usar maná adicional para jugar esta carta.\n(Establezca el\
+    \ coste en el panel de maná de la esquina inferior izquierda)"
+  Name: Estímulo X
+Yinyang:
+  Description: Esta es una Carta de Orbe Yin-Yang.
+  Name: Carta de Orbe Yin-Yang
+Promote:
+  Name: Promocionar
+  Description: "Encanta una muñeca. \nElige una de las 3 mejoras aleatorias para activarla."
+GamerunInitial:
+  Name: 'Cartas Iniciales'
+  Description: 'La palabra clave de las Cartas Iniciales no se mostraran al Jugador.'

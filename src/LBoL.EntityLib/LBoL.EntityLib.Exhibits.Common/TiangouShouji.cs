@@ -20,6 +20,12 @@ public sealed class TiangouShouji : Exhibit
 		{
 			NotifyActivating();
 			yield return new DrawManyCardAction(Value1);
+			Blackout = true;
 		}
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
 	}
 }

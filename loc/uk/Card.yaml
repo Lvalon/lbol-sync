@@ -106,7 +106,7 @@ ReimuFreeAttack:
 EvilTuiZhi:
   Name: Винищення Зла
   Description: "{Value1:plural one='Наступна карта' few='Наступні % карти' many='Наступні\
-    \ % карт'} атаки {Value1:plural one='завдасть' other='завдадуть'} подвійної шкоди."
+    \ % карт'} атаки цього ходу {Value1:plural one='спрацює' other='спрацюють'} двічі."
   FlavorText: Один з розважальних атракціонів у Ґенсокьо.
 MomentPower:
   Name: Миттєвий Просторовий Розлом
@@ -265,6 +265,7 @@ IceBlock:
   Description: "{PlayerName} не втрачатиме здоров'я протягом одного ходу.\nВтрачає\
     \ весь |Блок|, |Бар'єр| та |Маневр|.\n|Залишається| у руці на хід. Закінчує хід\
     \ {PlayerName:g}."
+  FlavorText: Після чого чаклує "Велику Невидимість" аби утекти з битви.
 MinengZhuru:
   Name: Секретний Прилив Енергії
   Description: "|f:Пасивні Вміння| |Напарників| активуються додатковий раз.\nЦе не\
@@ -277,8 +278,8 @@ ForeverCool:
 LeidiFriend:
   Name: Летті, Втілення Зими
   Description: '{FriendP}Завдає випадковому ворогу |Холод|.'
-  ExtraDescription2: '{FriendU}Завдає |Холод| й {Damage} шкоди усім ворогам.'
   FlavorText: Зима наближається. Зима прийшла. Зима кусається. Зима повертається.
+  ExtraDescription3: '{FriendU}Завдає {Damage} шкоди та |Холод| усім ворогам.'
 IceMatrix:
   Name: Морозна Матриця
   Description: "Щоразу коли {PlayerName} завдає ворогу |Холод|, вона отримує {Value1}\
@@ -393,13 +394,6 @@ HuiyeMana:
   FlavorText: Дитячі пісні несуть легенди про славних грішників.
   Description: На початку ходу {PlayerName:g}, отримуєш {Value1} випадкової мани;
     кожного ходу ця кількість збільшується на {Value1}.
-DizangLove:
-  Name: Миттєва Бодгі
-  Description: "Щоразу як {PlayerName} гратиме Звичайну карту, отримує {Value1} |Тимчасової\
-    \ Сили|.\n"
-  FlavorText: Просто не будь не Буддою.
-  UpgradedDescription: "Щоразу як {PlayerName} гратиме Звичайну карту, отримує {Value1}\
-    \ |Тимчасової Сили|.\nДодає |Життя| в руку."
 ZhenmiaowanAttack:
   UpgradedDescription: "Завдає {Damage} шкоди.\nКарти коштують на {Mana} менше цього\
     \ ходу."
@@ -455,10 +449,9 @@ YinyangQueen:
   ExtraDescription1: "{FriendA}Додає {Value1:plural one='% випадкову |Різнобарвну\
     \ Сферу Їнь-Ян|' few='% випадкові |Різнобарвні Сфери Їнь-Ян|' many='% випадкових\
     \ |Різнобарвних Сфер Їнь-Ян|'} в руку."
-  ExtraDescription2: "{FriendU}До кінця цієї битви, ефекти |Сфер Їнь-Ян| подвоюються.\
-    \ Отримуєш {Value1:plural one='% випадкову |Різнобарвну Сферу Їнь-Ян|' few='%\
-    \ випадкові |Різнобарвні Сфери Їнь-Ян|' many='% випадкових |Різнобарвних Сфер\
-    \ Їнь-Ян|'}."
+  ExtraDescription3: "{FriendU}До кінця битви ефекти усіх |Сфер Їнь-Янь| подвоюються.\
+    \ Одразу дає {Value1:plural one='% |Сферу Їнь-Ян|' few='% |Сфери Їнь-Ян|' many='%\
+    \ |Сфер Їнь-Ян|'}."
 RainbowMarket:
   Name: Ярмарок Місячної Веселки
   Description: Щоразу як карта |Знищується|, додає випадкову карту в руку.
@@ -476,10 +469,6 @@ YachieDefend:
     \ здоров'я {PlayerName:g}.\nЯкщо ж джерелом втрати здоров'я був ворог, перенаправляє\
     \ шкоду на нього."
   Name: Черепахове Пекло
-ShirenKunchong:
-  Name: Комаха-Людожер
-  Description: "Завдає {Damage} шкоди усім ворогам.\nЩоразу як ворог отримуватиме\
-    \ |Негативний Ефект|, {PlayerName} отримує {Value1} |Блоку|."
 TodayYesterday:
   Name: Ґенсокьо, Минуле й Сьогодення
   Description: "Щоразу як {PlayerName} |Маневрує| атаку, отримує {Value1} |Сили|.\n\
@@ -523,14 +512,6 @@ MoonWorld:
   Description: На початку ходу {PlayerName:g}, {Value1:plural one='% випадкова карта'
     few='% випадкові карти' many='% випадкових карт'} в руці {Level:plural one='отримує'
     other='отримують'} |Очищення| до кінця битви.
-JinziSuperExtraTurn:
-  Name: Двійники Століття
-  Description: "Наприкінці |Натурального Ходу| {PlayerName:g}, дає додатковий хід.\n\
-    |Блок| та |Маневр| не втрачаються на початку цього додаткового ходу, проте можна\
-    \ буде зіграти лише {Value1:plural one='% карту' few='% карти' many='% карт'}."
-  DetailText: "Додатковий хід з {SelfName} активується раніше будь-якого іншого додаткового\
-    \ ходу.\nПісля розіграшу цієї карти, ви можете навестись на статус ефекти {PlayerName:g},\
-    \ аби переглянути подробиці теперішнього ходу."
 Riguang:
   Description: '|Наприкінці ходу|: Отримуєш {Value1} шкоди.'
   FlavorText: Шкідливо дивитись прямо на сонце, особливо в телескоп.
@@ -541,8 +522,8 @@ YukariFriend:
     цього ходу. ({Fire})'
   ExtraDescription1: '{FriendA}Вибери карту зі |Знищених| й поверни її в руку.'
   DetailText: '{SelfName} не може згенеруватись з ефекту цього |u:Ультимативного Вміння|.'
-  ExtraDescription2: '{FriendU}На початку ходу {PlayerName:g}, додає випадкову триколірну
-    нейтральну карту в руку. Вона |тимчасово коштуватиме| {Mana} й матиме |Ефемерність|.'
+  ExtraDescription3: '{FriendU}На початку ходу {PlayerName:g}, додає випадкову трикольорову
+    нейтральну карту в руку. Вона |тимчасово коштуватиме| {Mana} та матиме {Ефемерність}.'
 BailianFire:
   Name: Вогні Дхарми
   Description: На початку ходу {PlayerName:g}, додає випадкову карту умінь в руку.
@@ -562,7 +543,7 @@ ZhujiThreeGod:
   Description: "Добираєш {Value1:plural one='% карту' few='% карти' many='% карт'}.\n\
     Отримуєш {Value2} |Тимчасової Сили| за кожну добрану карту атаки та {Value2} |Тимчасового\
     \ Духу| за кожну добрану карту захисту."
-  Name: Трійця Сумійоші.
+  Name: Трійця Сумійоші
   FlavorText: Здається вам не під силу викликати Богів Умінь та Талантів.
 OverJingjie:
   Description: Вибери 1 з {Value1} випадкових карт атаки аби додати в руку. Вона |тимчасово
@@ -601,12 +582,8 @@ QinggeManwu:
     \ карту добрану."
   FlavorText: Крок за кроком, чобітки пороком.
 ReimuDrink:
-  UpgradedDescription: "Відновлює {Value1} здоров'я.\nОтримуєш {Value1} |Тимчасової\
-    \ Сили|.\nДодає {Value2} |Будьмо| в руку."
-  FlavorText: Воїни з епохи Трьох Королівств, випивши, підпалювали свої леза, аби
-    страчувати зв'язаних кайданами ворожих солдатів.
   Name: Файно Наливай-но
-  Description: "Відновлює {Value1} здоров'я.\nДодає {Value2} |Будьмо| в руку."
+  Description: "Отримуєш {Value1} |Благодаті|."
 Changzhizhen:
   FlavorText: Його сила відповідна до боргів Рейму, з відсотками.
   Name: Одвічний Бар'єр
@@ -626,9 +603,9 @@ LingfuHuti:
     \ Аури| в руку."
   FlavorText: Armor up! End turn.
 JingshenYishi:
-  Description: "Отримуєш {Block} |Блоку|.\n|Знищує| вибрану карту в руці."
+  Description: "Добираєш {Value1:plural one='% карту' few='% карти' many='% карт'}.\n\
+    Отримуєш {Value2} |Благодаті|."
   Name: Ритуал Очищення
-  FlavorText: Жриця, не заплямована брудом грошей, не має потреби у такому ритуалі.
 Xiaozhuo:
   Name: Будьмо
   Description: Отримуєш {Value1} |Тимчасової Сили|.
@@ -680,11 +657,6 @@ Fengmozhen4:
   Description: Завдає {Damage} шкоди усім ворогам.
   FlavorText: Ця техніка створена не для розправи над поганцями, а для осіб розташованих
     з правої сторони екрана.
-WunvKongwu:
-  Name: Небесний Танець Жриці
-  FlavorText: Не повторюйте цього вдома (якщо ви не дух).
-  Description: "Отримуєш {Value1} |Маневру|.\nДобираєш {Value2:plural one='% карту'\
-    \ few='% карти' many='% карт'}."
 TuimofuLuanwu:
   FlavorText: '"Що ж, здається ти залишився один."'
   Name: Чарівний Танець Екзорцизму
@@ -707,10 +679,7 @@ ReimuWeiyan:
 Zhuizongfu:
   Name: Амулет Самонаведення
   Description: "Завдає {Damage} шкоди випадковому ворогу {Value1:plural one='% раз'\
-    \ few='% рази' many='% разів'}.\nЯкщо {PlayerName} має |Тимчасову Силу|, отримуєш\
-    \ {Mana}."
-  FlavorText: '"Здається наче Тимчасова Сила та Сила це зовсім трохи не ті ж самі
-    речі." Цікавий хід думок нового гравця.'
+    \ few='% рази' many='% разів'}.\nДає {Mana} на початку наступного ходу {PlayerName:g}."
 FengyinYaomo:
   Name: Коло Винищення Драконів
   Description: "Завдає {Damage} шкоди.\nЗавдає {Value1} |Слабкості| та |Вразливості|."
@@ -796,31 +765,26 @@ KuosanLingfu:
     \ завданій незаблокованій шкоді."
   Name: Дифузійний Талісман
 AutoQumobang:
-  Description: "|Доки в руці|: Добираєш на {Value1} більше карт протягом стадії добору.\n\
-    Після того, як {SelfName} |Залишався| {Value2:plural one='% раз' other='% рази'},\
-    \ він |Знищується|."
+  Description: "|Коли {SelfName} потрапляє у руку|: {SelfName} |Знищується|, після\
+    \ чого добиратимеш на {Value1:plural one='% карту' few='% карти' many='% карт'}\
+    \ більше протягом {Value2:plural one='наступного % ходу' other='наступних % ходів'}."
   Name: Лютий Ґохей
   FlavorText: '"Автономні Жезли Очищення забирають роботу у чесних Жриць Храму." —
     Газета Бунбунмару, Колонка Економіки'
-Qingshan:
-  Description: "Отримуєш {Block} |Блоку|.\n|Знищує| {Value1:plural one='% випадкову\
-    \ карту' few='% випадкові карти' many='% випадкових карт'} |Лиха| та/або |Статусу|\
-    \ в руці."
-  Name: Останній Прихисток
 QiqingYishi:
   FlavorText: Це все що треба для розправи над цукумоґамі Каракаса-обаке.
   Name: Молитва Сонцю
   Description: Додає |Веселку| в руку.
   UpgradedDescription: Додає |Веселку| та |Сяйво| в руку.
 ReimuHuashan:
-  ExtraDescription1: "|Знищує| карту в руці. Отримуєш {Value2} <sprite=\"Point\" name=\"\
-    Power\">.\n|d:Якщо вибрана Знищена карта це Талант, отримуєш {Value1} до максимального\
-    \ здоров'я.|\nЦей ефект активується лише один раз за битву."
+  ExtraDescription1: "На початку наступної битви {SelfName} |Знищує| себе та дає {Value1}\
+    \ |Сили|.\nЛише одна карта {SelfName} активуватиметься на початку битви. (Активовано)"
   Name: Цінні Вказівки
-  Description: "|Знищує| карту в руці. Отримуєш {Value2} <sprite=\"Point\" name=\"\
-    Power\">.\nЯкщо вибрана |Знищена| карта це |Талант|, отримуєш {Value1} до максимального\
-    \ здоров'я.\nЦей ефект активується лише один раз за битву."
+  Description: "На початку наступної битви {SelfName} |Знищує| себе та дає {Value1}\
+    \ |Сили|.\nЛише одна карта {SelfName} активуватиметься на початку битви."
   FlavorText: '"Добре, гаразд, твоя взяла."'
+  DetailText: Лише {SelfName} із бібліотеки має можливість перенестися у наступну
+    битву.
 ChunseXiaojing:
   Description: "Отримуєш {Mana}.\nДобираєш {Value1:plural one='% карту' few='% карти'\
     \ many='% карт'}.\n|Овердрафт| {Value2}."
@@ -1033,7 +997,7 @@ PatchouliFriend:
   Name: Пачіюлі, Елементальний Алхімік
   Description: "{FriendP}Перетворює {PassiveColor:plural one='% випадкову ману' other='%\
     \ випадкової мани'} в |Філософську Ману|."
-  ExtraDescription2: "{FriendU}Додає {Value2:plural one='|% Нестабільну Мікстуру|'\
+  ExtraDescription2: "{FriendA2}Додає {Value2:plural one='|% Нестабільну Мікстуру|'\
     \ few='|% Нестабільні Мікстури|' many='|% Нестабільних Мікстур|'} в руку."
   ExtraDescription1: '{FriendA}Отримуєш {Value1} |Сили| та |Духу|. Дає {Power} <sprite="Point"
     name="Power">.'
@@ -1152,9 +1116,6 @@ WhiteLaser:
 IceSpark:
   Name: Морозний Лазер
   Description: Завдає {Damage} шкоди та накладає |Холод| на усіх ворогів.
-TimeAuraAttack:
-  Description: "Завдає {Damage} шкоди.\nОтримуєш {Value1} |Імпульсу Часу|."
-  Name: Магія Часу
 SakuyaTea:
   Description: "Добираєш {Value1:plural one='% карту' few='% карти' many='% карт'}.\n\
     |Дебют|: Відновлює {Value2} здоров'я. {SelfName} коштуватиме на {Mana} менше цієї\
@@ -1166,9 +1127,8 @@ SakuyaTea:
     \ менше цієї битви.|"
   Name: Заварювання Чаю
 AttackMagic:
-  Description: "Завдає {Damage} шкоди.\nДобираєш {Value1:plural one='% карту' few='%\
-    \ карти' many='% карт'}.\nДодає {Value2:plural one='% |Метальний Ніж|' few='%\
-    \ |Метальні Ножі|' many='% |Метальних Ножів|'} в руку."
+  Description: "Завдає {Damage} шкоди.\nСкидаєш до {Value1:plural one='% карти' other='%\
+    \ карт'}, після чого добираєш відповідну кількість карт."
   Name: Оманливі Постріли
 Dejavu:
   Name: Дежавю
@@ -1242,9 +1202,6 @@ KnifeBounce:
     \ few='% |Метальні Ножі|' many='% |Метальних Ножів|'} в руку."
   FlavorText: Може здатись, що Метальні Ножі Сакуї нескінченні, але насправді вона
     підбирає кожен як спиняє час.
-  UpgradedDescription: "Завдає {Damage} шкоди.\nЗавдає {Value2} |Цілі|.\nДодає {Value1:plural\
-    \ one='% |Метальний Ніж|' few='% |Метальні Ножі|' many='% |Метальних Ножів|'}\
-    \ в руку."
 SakuyaSnow:
   Name: Зимова Резолюція
   Description: "Отримуєш {Block} |Блоку|.\nДодає {Value1:plural one='% |Метальний\
@@ -1285,11 +1242,6 @@ PrivateVision:
   Description: "Скидаєш карту.\nОтримуєш {Value1} |Маневру|."
   UpgradedDescription: "Скидаєш карту.\nОтримуєш {Value1} |Маневру|.\nОтримуєш {Value2}\
     \ |Відбиття|."
-SakuyaAttackX:
-  Description: '|За кожну витрачену {Mana}|: Завдає {Damage} шкоди.
-
-    При убивстві вибраної цілі, атаки що зостались цілитимуть у випадкових ворогів.'
-  Name: Срібний Рушій
 SakuyaDraw:
   Description: "|При Скиді або Знищенні|: Добираєш {Value1:plural one='% карту' few='%\
     \ карти' many='% карт'}."
@@ -1411,11 +1363,11 @@ SakuyaUsage2:
   Name: Вірне Використання Сакуї
   FlavorText: Аби завершити хатні справи поки час стоїть.
 MeilingFriend:
-  ExtraDescription2: "{FriendU}Відновлює {Value1} здоров'я та дає {Value2} |Сили|."
   Name: Мейлінґ, Недбала Охоронниця
   Description: "{FriendS}Отримуєш {Graze} |Маневру|.\n{FriendP}Додає |Метальний Ніж|\
     \ в руку.\nАктивується додатково щоразу, як {PlayerName} отримуватиме шкоду від\
     \ цілої ворожої атаки."
+  ExtraDescription3: "{FriendU}Відновлює {Value1} здоров'я та дає {Value2} |Сили|."
 UnlimitedTime:
   Description: Вибери 1 з {Value1} карт з |Часовим Лімітом| аби додати в руку. Вона
     |тимчасово коштуватиме| {Mana}, |Знищуватиметься|, матиме |Ефемерність| й втратить
@@ -1479,12 +1431,12 @@ CirnoAttackU:
   Description: Завдає {Damage} шкоди.
 DayaojingFriend:
   UpgradedExtraDescription1: "{FriendA}Отримуєш {Block} |Блоку| та {Shield} |Бар'єру|."
-  ExtraDescription2: '{FriendU}Додає {Value1} |Літні Квіти| в руку.'
-  UpgradedExtraDescription2: '{FriendU}Додає {Value1} |Літні Квіти+| в руку.'
   Name: Даійоусей, Жвава Помічниця
   Description: '{FriendP}Завдає {Damage} шкоди випадковому ворогу.'
   ExtraDescription1: '{FriendA}Отримуєш {Block} |Блоку|.'
   FlavorText: Кожен детектив потребує помічниці, навіть Чірно знає цей канон.
+  ExtraDescription3: '{FriendU}Додає {Value1} |Літні Квіти| в руку.'
+  UpgradedExtraDescription3: '{FriendU}Додає {Value1} |Літні Квіти+| в руку.'
 OptBottom:
   Name: Втопити
   Description: Покласти {TargetName} на низ стосу добору.
@@ -1535,8 +1487,8 @@ MaidFriend:
     Багряного Демона.
   Name: Касумі, Покоївка Палацу
   Description: "{FriendP}Завдає {Damage} шкоди ворогу з найменшою кількістю здоров'я."
-  ExtraDescription2: '{FriendU}Миттєво завдає шкоди. {SelfName} завдаватиме на {Value1}
-    більше шкоди.'
+  ExtraDescription3: '{FriendU}Одразу ж завдає шкоди. Усі {SelfName} завдаватимуть
+    {Value1} додаткової шкоди.'
 IceSaber:
   Description: "Завдає {Damage} шкоди {Value1:plural one='% раз' few='% рази' many='%\
     \ разів'}.\nЗавдає |Холод|.\nСкинь бажану кількість синіх карт. Завдає шкоди додатковий\
@@ -1560,10 +1512,10 @@ FairyWrath:
 LarvaFriend:
   Name: Ларва, Богиня Літніх Ночей
   Description: '{FriendP}Завдає {Value1} |Отрути| випадковому ворогу.'
-  ExtraDescription2: '{FriendU}Завдає {Value2} |Отрути| усім ворогам. Активує ефект
-    |Отрути| один раз.'
   FlavorText: Не забувай мити руки після рукостискання з нею.
   ExtraDescription1: '{FriendA}|Покращує| кожну карту в руці.'
+  ExtraDescription3: '{FriendU}Завдає {Value2} |Отрути| усім ворогам. Одноразово активує
+    шкоду від |Отрути|.'
 FreezeToIce:
   Description: '|Знищ| до {Value1} карт в руці. До стосу добору додається відповідна
     кількість |Крижаних Крил|.'
@@ -1586,7 +1538,7 @@ CallFriends:
 FruitShake:
   Name: Фруктовий Лід
   Description: "Завдає {Damage} шкоди усім ворогам.\nПри потраплянні, завдає |Холод|.\n\
-    Якщо цього було призвано |Напарника|, {SelfName} коштуватиме {Mana}."
+    Якщо цього ходу було призвано |Напарника|, {SelfName} коштуватиме {Mana}."
   FlavorText: Зимні та смачні тропічні фрукти!
 ColdBreath:
   Name: Діамантовий Подих
@@ -1612,7 +1564,7 @@ LilyFriend:
   Description: "{FriendS}Завдає {Damage} шкоди випадковому ворогу {Value1:plural one='%\
     \ раз' few='% рази' many='% разів'}.\n{FriendP}Дає {TurnMana}."
   ExtraDescription1: '{FriendA}Отримуєш {ActiveMana}.'
-  ExtraDescription2: "{FriendU}Відновлює {Heal} здоров'я."
+  ExtraDescription3: "{FriendU}Відновлює {Heal} здоров'я."
 SummerParty:
   Name: Кльова Вечірка
   Description: "Отримуєш {Value1} |Крижаної Броні|.\nКожен |Напарник| у руці отримує\
@@ -1625,6 +1577,7 @@ ColdChain:
   Name: Зимний Логістичний Ланцюг
   Description: "Вибери до {Value1:plural one='% карти' few='% карт' many='% карт'}\
     \ зі стосу добору, аби додати в руку."
+  FlavorText: Доставляння свіженького прямо до вашого порогу.
 DeepFreeze:
   Name: Танець Бурульок
   Description: "При розіграші синьої карти, {PlayerName} отримуватиме {Value1} |Тимчасової\
@@ -1651,7 +1604,7 @@ FairyAllOut:
     \ призваних |Напарників| у руці."
 GatherFairy:
   Name: Збіговисько Фей
-  FlavorText: Ви усі то мої крила.
+  FlavorText: '"Ви усі то мої крила!"'
   Description: "Збільшує максимальний вміст руки до {MaxHand}.\nДобираєш {Value1:plural\
     \ one='% карту' few='% карти' many='% карт'}."
   UpgradedDescription: "Збільшує максимальний вміст руки до {MaxHand}.\nДобираєш {Value1:plural\
@@ -1660,16 +1613,16 @@ GatherFairy:
 HualiIce:
   Name: Чарівний Літній Лід
   Description: "Завдає {Damage} шкоди усім ворогам.\nЗавдає |Холод| усім ворогам.\n\
-    Якщо цього ходу було зіграно {Value1:plural one='% карту' few='% карти' many='%\
-    \ карт'}, {SelfName} коштуватиме {Mana}.\n({Countdown:plural one='Залишилась %\
-    \ карта' few='Залишилось % карти' many='Залишилось % карт}.)"
+    Якщо цього ходу було зіграно {Value1:plural one='карта' few='карти' many='карт'},\
+    \ {SelfName} коштуватиме {Mana}.\n({Countdown:plural one='Залишилась % карта'\
+    \ few='Залишилось % карти' many='Залишилось % карт}.)"
   NonbattleDescription: "Завдає {Damage} шкоди усім ворогам.\nЗавдає |Холод| усім\
     \ ворогам.\nЯкщо цього ходу було зіграно {Value1:plural one='% карту' few='% карти'\
     \ many='% карт'}, {SelfName} коштуватиме {Mana}."
 ChooseFriend:
   Name: Зустріч Над Туманним Озером
   Description: Вибери до {Value2} з {Value1} випадкових карт |Напарників| аби додати
-    в руку. Їхню ціну розіграшу можна буде сплатити будь-якою маною.
+    в руку. Можна буде витратити ману будь-якого кольору для їх розіграшу.
   DetailText: Ці |e:випадкові карти| ігноруватимуть загальну ману, колір мани та обмеження
     персонажем, й коштуватимуть 4 або менше.
   FlavorText: Тримаймось за руки, якщо наші почуття взаємні.
@@ -1678,17 +1631,17 @@ LunaFriend:
   Description: '{FriendP}Отримуєш {Block} |Блоку|.'
   ExtraDescription1: "{FriendA}Завдає {Damage} шкоди випадковому ворогу {Value1:plural\
     \ one='% раз' few='% рази' many='% разів'}."
-  ExtraDescription2: "{FriendU}Отримуєш |Бездоганність| на {Value2:plural one='% хід'\
-    \ few='% ходи' many='% ходів'}."
   FlavorText: Розслідуйте собі тихо та й не шуміть.
+  ExtraDescription3: "{FriendU}Дає |Бездоганність| на {Value2:plural one='% хід' few='%\
+    \ ходи' many='% ходів'}."
 StarFriend:
   Name: Стар, Проміння Зоряного Світла
   ExtraDescription1: "{FriendA}Миттєво завдає шкоди {Value1:plural one='% раз' few='%\
     \ рази' many='% разів'}."
-  ExtraDescription2: "{FriendU}Щоразу як {SelfName} завдає шкоди, вона накладає {Light}\
-    \ |Цілі|.\nМиттєво завдає шкоди {Value2:plural one='% раз' few='% рази' many='%\
-    \ разів'}."
   Description: '{FriendP}Завдає {Damage} шкоди усім ворогам.'
+  ExtraDescription3: "{FriendU}Щоразу як будь-яка {SelfName} завдаватиме шкоди, накладає\
+    \ {Light} |Цілі|.\nОдразу ж завдає шкоди {Value2:plural one='% раз' few='% рази'\
+    \ many='% разів'}."
 FairyTrick:
   FlavorText: Це ж очевидно що їх четверо у гурті Трьох Фей Світла!
   Description: "Втрачаєш {Value1} здоров'я.\nВикликає 3 |e:Феї Світла|. Додає одну\
@@ -1702,15 +1655,15 @@ SunnyFriend:
     \ раз' few='% рази' many='% разів'}."
   ExtraDescription1: "{FriendA}Отримуєш |Оптичний Камуфляж| на {Light:plural one='%\
     \ хід' few='% ходи' many='% ходів'}."
-  ExtraDescription2: "{FriendU}Миттєво завдає шкоди {Value1:plural one='% раз' few='%\
-    \ рази' many='% разів'}.\nОтримуєш {Value2} |Сили|."
+  ExtraDescription3: "{FriendU}Одразу ж завдає шкоди {Value1:plural one='% раз' few='%\
+    \ рази' many='% разів'}.\nДає {Value2} |Сили|."
 ClownpieceFriend:
   Name: Клаунпіс, Скажена Фея
   UpgradedExtraDescription1: "{FriendA}Добираєш {Value1:plural one='% карту' few='%\
     \ карти' many='% карт'}."
   ExtraDescription1: "{FriendA}Добираєш {Value1:plural one='% карту' few='% карти'\
     \ many='% карт'} й додаєш |Божевілля| до стосу скиду."
-  ExtraDescription2: '{FriendU}Отримуєш {Mana} й додаєш |Божевілля| до стосу скиду.'
+  ExtraDescription2: '{FriendA2}Отримуєш {Mana} й додаєш |Божевілля| до стосу скиду.'
   Description: "{FriendS}Отримуєш {StartMana}.\n{FriendP}Отримуєш {Value2} |Тимчасової\
     \ Сили|."
 InstantFreeze:
@@ -1726,13 +1679,14 @@ LarvaDefense:
   Name: Трепетний Політ
   FlavorText: Потрібно багато відваги аби летіти вслід Ларві.
 PlayWithWaste:
-  Name: Стрибок у Смітник
+  Name: Як Дістати Сусіда
   Description: "Вибери 1 з {Value1} не рідкісних карт |Знаряддя| аби додати в руку.\n\
     Вона вважається |Копією| та має |Ліміт【1】|."
 BrainOverclock:
   Description: "Отримуєш {Mana}.\nДобираєш {Value2:plural one='% карту' few='% карти'\
     \ many='% карт'}.\n|Овердрафт| {Value1}."
   Name: Перевантаження Мозку
+  FlavorText: Her brain is so big!
 Xiguadao:
   Description: "Завдає {Damage} шкоди випадковому ворогу {Value1:plural one='% раз'\
     \ few='% рази' many='% разів'}.\nОтримуєш {Value2} |Сили|."
@@ -1743,7 +1697,7 @@ CirnoEcho:
   Description: Вибери до {Value1:plural one='% карти' other='% карт'} зі стосу скиду
     аби повернути {Value1:plural one='її' other='їх'} в руку. {Value1:plural one='Вона
     отримує' other='Вони отримують'} |Відлуння|.
-  FlavorText: 'Технічна Підтримка: Міноріко Акі'
+  FlavorText: 'Технічна Підтримка: Міноріко Акі.'
 KoishiAttackG:
   Name: Подвійна Спіраль
   Description: Завдає {Damage} шкоди.
@@ -1756,134 +1710,27 @@ KoishiAttackB:
 KoishiBlockG:
   Name: Пишний Букет Квітів
   Description: Отримуєш {Block} |Блоку|.
-YaoguaiNaodianbo:
-  Name: Демонічний ЕЕГ
-  Description: "Завдає {Damage} шкоди й дає {Value1} |Любові|.\n|Інтуїція|: Отримуєш\
-    \ {Mana}."
-YoubiKongjuzheng:
-  Description: "Отримуєш {Block} |Блоку|.\n|Інтуїція|: Отримуєш {Shield} |Бар'єру|."
-  Name: Клаустрофобія
-QinchunPanni:
-  Description: "|Не в Пристрасті|: Завдає {Damage} шкоди ворогу з найменшою кількістю\
-    \ здоров'я.\n|В Пристрасті|: Отримуєш {Block} |Блоку| та добираєш {Value1:plural\
-    \ one='% карту' few='% карти' many='% карт'}."
-  Name: Підліткове Бунтарство
-  ExtraDescription1: "|d:Не в Пристрасті: Завдає {Damage} шкоди ворогу з найменшою\
-    \ кількістю здоров'я.|\n|В Пристрасті|: Отримуєш {Block} |Блоку| та добираєш {Value1:plural\
-    \ one='% карту' few='% карти' many='% карт'}."
-  ExtraDescription2: "|Не в Пристрасті|: Завдає {Damage} шкоди ворогу з найменшою\
-    \ кількістю здоров'я.\n|d:В Пристрасті: Отримуєш {Block} |Блоку| та добираєш {Value1:plural\
-    \ one='% карту' few='% карти' many='% карт'}.|"
-DNARain:
-  Name: ДНК Рушниця
-  Description: "Завдає {Damage} шкоди усім ворогам.\n|При вході у Душевний Стан|:\
-    \ {SelfName} збільшує свою шкоду на {Value1}."
 FlowerGone:
   Name: Зів'ялі Спогади
-  ExtraDescription1: "Отримуєш {Block} |Блоку|.\n|d:У Спокої: Отримуєш {Value1} |Духу|,\
-    \ після чого {SelfName} |Знищуються|.|"
-  Description: "Отримуєш {Block} |Блоку|.\n|У Спокої|: Отримуєш {Value1} |Духу|, після\
-    \ чого {SelfName} |Знищуються|."
-ZhuozhuangChengzhang:
-  Name: Здоровий Ріст
-  UpgradedDescription: "Отримуєш {Value2} |Маневру|.\nНаприкінці ходу {PlayerName:g}\
-    \ додає {Value1} |Життя| в руку."
-  Description: Наприкінці ходу {PlayerName:g} додає {Value1} |Життя| в руку.
-LianaiChongdong:
-  Name: Імпульс Любові
-  Description: "|Не в Спокої|: Збільшує чисельну ефективність наступної |Базової|\
-    \ карти на {Value1}.\n|В Спокої|: Збільшує чисельну ефективність усіх |Базових|\
-    \ карт на {Value2}."
-  ExtraDescription1: "|d:Не в Спокої: Збільшує чисельну ефективність наступної |Базової|\
-    \ карти на {Value1}.|\n|В Спокої|: Збільшує чисельну ефективність усіх |Базових|\
-    \ карт на {Value2}."
-  ExtraDescription2: "|Не в Спокої|: Збільшує чисельну ефективність наступної |Базової|\
-    \ карти на {Value1}.\n|d:В Спокої: Збільшує чисельну ефективність усіх |Базових|\
-    \ карт на {Value2}.|"
-LoveSeed:
-  Name: Саджанці Кохання
-  Description: "Відновлює {Value1} здоров'я та {TotalMana}.\n|При розіграші сусідньої\
-    \ карти|: {SelfName} збільшує дану ману на {Mana}."
-  FlavorText: Дай-но мені ще раз куснути й після цього ти побачиш лиш насіння.
-BenwoTouying:
-  Name: Сліпа Любов
-  FlavorText: Усі ми мріяли бути кимось іншим.
-  Description: "Щоразу як {PlayerName} входить у |Пристрасть|, додає |p:абсолютно\
-    \ випадкову| карту атаки в руку. Вона |тимчасово коштуватиме| {Mana} й |Знищуватиметься|.\n\
-    Входиш у |Пристрасть|."
-TaoqiQiangwei:
-  Description: "Отримуєш {Block} |Блоку| та добираєш {Value1:plural one='% карту'\
-    \ few='% карти' many='% карт'}.\n|При розіграші сусідньої карти|: {SelfName} зменшує\
-    \ свою ціну на {Mana} до кінця битви."
-  Name: Свавільна Троянда
-CloseMemory:
-  Name: Занедбані Спогади
-  Description: "Добираєш {Value1:plural one='% карту' few='% карти' many='% карт'}.\n\
-    Добрані карти матимуть |Відлуння|."
-Danxiangsi:
-  Name: Невзаємна Любов
-  Description: "Отримуєш {Value1} |Сили|.\n|Коли Залишається|: Збільшує свою |Силу|\
-    \ на {Value2}."
-JiyiShitihua:
-  Name: Прояв Спогадів
-  Description: "Вибери карту атаки в руці. Додає |Копію| тієї карти в руку, й вона\
-    \ |тимчасово коштуватиме| {Mana} та |Знищуватиметься|.\nЗавдає {Damage} шкоди."
+  Description: "Отримуєш {Block} |Блоку|.\n|У Спокої|: Отримуєш {Shield} |Бар'єру|\
+    \ натомість."
 BabyDream:
   Name: Утробний Сон
-  Description: Усі |базові| карти |тимчасово коштуватимуть| {Mana} й матимуть |Відлуння|.
+  Description: "Отримуєш {Block} |Блоку|.\n|Сон| {Value1}, після чого активує першу\
+    \ |Карту Додаткової Атаки| зі |Сну|. "
 PerfectCrime:
   Name: Ідеальний Злочин
-  Description: "Краде у своєї цілі |Дух|, |Маневр|, |Амулет|, |Оптичний Камуфляж|,\
-    \ |Бездоганність|.\nЗавдає {Damage} шкоди."
-Kongxiangshang:
-  Name: Довершене Самоутримання
-  Description: Після розіграшу |Базової| карти |Захисту| входиш у |Спокій|.
-ZuxianTuomeng:
-  Name: Родові Сни
-  Description: "|При Доборі|: |Знищує| найлівішу карту у руці. Додає {Value1:plural\
-    \ one='% |Копію|' few='% |Копії|' many='% |Копій|'} тієї карти в руку, {Value1:plural\
-    \ one='яка |тимчасово коштуватиме|' other='які |тимчасово коштуватимуть|'} {Mana}\
-    \ та {Value1:plural one='|Знищуватиметься|' other='|Знищуватимуться|'}."
-ChaoyueZiwo:
-  Name: Перевершити Себе
-  Description: На початку свого ходу, якщо {PlayerName} у стані |Спокою|, отримуєш
-    {Value1} |Сили| та |Духу|.
-LoveFire:
-  Name: Ватра Кохання
-  Description: "Завдає {Damage} шкоди.\n|За кожну витрачену {Mana}|: {SelfName} збільшує\
-    \ свою шкоду на {Value1}.\n{SelfName} запам'ятовує витрачену на себе ману та повертає\
-    \ її наступного разу при своєму розіграші."
-  ExtraDescription1: "Завдає {Damage} шкоди.\nПовертає {SavedMana}.\n|За кожну витрачену\
-    \ {Mana}|: {SelfName} збільшує свою шкоду на {Value1}.\n{SelfName} запам'ятовує\
-    \ витрачену на себе ману та повертає її наступного разу при своєму розіграші."
-Beiyanwu:
-  Description: "{SelfName} |Знищує| карти пообіч до себе. За кожну |Знищену| карту\
-    \ отримуєш {Mana} та добираєш {Value1:plural one='% карту' few='% карти' many='%\
-    \ карт'}."
-  Name: Філософія Осоружних
-QiangweiDiyu:
-  Name: Трояндове Пекло
-  Description: Отримуєш {Value1} |Любові|.
+  Description: "Краде у своєї цілі |Бар'єр|, |Маневр|, |Оптичний Камуфляж|, |Бездоганність|\
+    \ та до {Value1} |Сили| й |Духу|."
 AliceAttackB:
-  Name: Повернення Неоживлених
+  Name: Спалах Позаду
   Description: Завдає {Damage} шкоди.
-AliceAttackW:
-  Description: Завдає {Damage} шкоди.
-  Name: Бунраку Майбутнього
 AliceBlockU:
-  Name: Бар'єр Данмаку
+  Name: Захисна Магія
   Description: Отримуєш {Block} |Блоку|.
 DeployShanghai:
   Name: Виставити Шанхайську Ляльку
   Description: "|Виставляє| |e:Шанхайську Ляльку|.\nАктивує її |Вміння Контролю|."
-WuyishiDNA:
-  Name: Несвідомий Ген
-  Description: "Входиш у |Одкровення|. Закінчує хід. Після чого дає додатковий хід.\n\
-    Якщо наприкінці свого ходу, {PlayerName} не знаходиться у стані |Одкровення|,\
-    \ вона програє гру."
-UpgradeDoll:
-  Name: Діва Бунраку
-  Description: Покращує |e:Шанхайську Ляльку|.
 DeployPenglai:
   Name: Виставити Ляльку Хоурай
   Description: "|Виставляє| |e:Ляльку Хоурай|.\nАктивує її |Вміння Контролю|."
@@ -1976,8 +1823,7 @@ HatateDiscard:
   Description: "Скидаєш {Value1:plural one='% карту' few='% карти' many='% карт'}.\n\
     Отримуєш {Mana}."
   FlavorText: '"Маріса абсолютно точно не винна."'
-  UpgradedDescription: "Скидаєш кількість між {Value1} та {Value2} картами.\nОтримуєш\
-    \ {Mana}."
+  UpgradedDescription: "Скидаєш {Value1} або {Value2} карти.\nОтримуєш {Mana}."
 DoremyDuplicate:
   Name: Втрачені в Раю
   FlavorText: Щоразу як Доремі відчуває спрагу, вона входить у Світ Снів та знущається
@@ -2002,16 +1848,10 @@ QinglanAttack:
     \ one='% карту' few='% карти' many='% карт'}."
 AutoHousework:
   Name: Автоматичне Домогосподарство
-DollRepair:
-  Name: Ремонт Ляльки
-DollSacrifice:
-  Name: Повернення в Небуття
 Qianqiang:
   Name: Стрій Милоти
 DollFangzhen:
   Name: Лялькова Шеренга
-DollZuzhou:
-  Name: Підвішені Ляльки Хоурай
 HuashanQingjing:
   Name: Покій
   Description: Отримуєш {Block} |Блоку|.
@@ -2175,6 +2015,7 @@ ArtificialJewellery:
   UpgradedDescription: Отримуєш {Mana}.
   FlavorText: Дарма що справжня цінність цієї прикраси набагато нижче ціни, головне,
     що її здібність підіймати дух та настрій дорожче усіляких грошей.
+  DetailText: Неможливо усунути за допомогою |Підготовки| після битви з босом.
 PrismriverRed:
   ExtraDescription1: "Отримуєш {Mana}.\nДобираєш {Value1:plural one='% карту' few='%\
     \ карти' many='% карт'}.\nДодає {Light} |Сліпуче Зоряне Сяйво| до стосу скиду.\n\
@@ -2215,6 +2056,8 @@ LimaoSchool:
   Name: Школа Трансформації
   Description: Вибери {Value2} з {Value1} випадкових |Тваринних Трансформацій|. Отримуєш
     їхній ефект.
+  DetailText: '|e:Форма Амфібії| матиме свій ефект лише одного разу за битву й подальші
+    використання {SelfName} не матимуть її у виборі.'
 MorphDog:
   Name: Форма Хижака
   Description: Отримуєш {Value1} |Сили|.
@@ -2312,10 +2155,6 @@ TianziRock:
   FlavorText: Подаруймо ж летючим ссавцям маленький небесний шок.
   Description: "Щоразу як {PlayerName} отримує шкоду, зменшує її на {Value1}.\nЦей\
     \ ефект не накопичується.\nПрибирає |Ціль| з {PlayerName:g}."
-HuiyinAttack:
-  Description: "Завдає {Damage} шкоди.\nСкинь до {Value1:plural one='% карти' other='%\
-    \ карт'}, після чого добираєш ту ж кількість карт."
-  Name: Міто но Міцукуні
 FlanFirepower:
   Name: Й Не Лишилось Жодного?
   Description: "Усі карти в руці отримують |Ефемерність|. Дає |Силу| відповідну картам\
@@ -2594,10 +2433,10 @@ KongMana:
     Додає |Веселку| в руку."
 SanaeSummonGod:
   Name: Виклик Таке-Мінаката
-  Description: На початку другого ходу {PlayerName:g} після розіграшу {SelfName},
-    отримуєш {Value1} |Сили| та |Духу|.
-  UpgradedDescription: На початку другого ходу {PlayerName:g}, отримуєш {Value1} |Сили|
-    та |Духу|.
+  Description: "Отримуєш {Value2} |Благодаті|.\nНа початку другого ходу {PlayerName:g}\
+    \ після розіграшу {SelfName}, отримуєш {Value1} |Сили| та |Духу|."
+  UpgradedDescription: "Отримуєш {Value2} |Благодаті|.\nНа початку наступного ходу\
+    \ {PlayerName:g}, отримуєш {Value1} |Сили| та |Духу|."
   FlavorText: Як зголоднієте, лише гукніть й вона з'явиться.
 AliceAttack:
   Description: "Завдає {Damage} шкоди.\nОтримуєш {Mana}."
@@ -2715,10 +2554,6 @@ PaluxiCurse:
   Description: "Завдає {Damage} шкоди.\nЗавдає {Value1} |Слабкості| та |Вразливості|.\n\
     Додає випадкове |Лихо| до стосу скиду. |d:(Воно зникне після кінця битви.)|"
   Name: Повернення Озлоби
-KisumeAttack:
-  Name: Дух Цеберця
-  Description: "Отримуєш {Block} |Блоку|.\nЗавдає {Damage} шкоди.\nЯкщо {SelfName}\
-    \ було зіграно першою картою цього ходу, вона завдає {Value1} |Цілі|."
 FangxiangAttack:
   Name: Руйнівна Токсичність
   Description: "Якщо ціль під дією |Отрути|, завдає {Damage} шкоди {Value2:plural\
@@ -2872,6 +2707,7 @@ NewsNegative:
     Коштовностями. Цього разу, перш ніж Рейму запросили відвідати виставку, виявилося,
     що Храм Хакурей перебуває у жахливій фінансовій скруті та навіть не може покрити
     своїх виробничих витрат. Тим часом організаторка виставки…
+  DetailText: Неможливо усунути за допомогою |Підготовки| після битви з босом.
 EmpCard:
   Description: "Завдає {Damage} шкоди.\nЯкщо ціль це |дрон|, він буде не в змозі діяти\
     \ протягом {Value1:plural one='% ходу' other='% ходів'}.\n|Обмеження【{DeckCounter}】|"
@@ -2932,6 +2768,7 @@ WolfFur:
     що також повинні стати "Пухнастими".'
   Description: '|Обмеження【{DeckCounter}】|'
   Name: Вовча Шерсть
+  DetailText: Неможливо усунути за допомогою |Підготовки| після битви з босом.
 AyaNews:
   FlavorText: Газета тенґу, яка містить усі види пліток та шкандалів.
   Name: Газета Бунбунмару
@@ -3120,15 +2957,17 @@ NightMana2:
     Після розіграшу {FreezeTimes:plural one='% карти' other='% карт'}, {SelfName}\
     \ |Знищується|."
 FakeCard:
-  Name: Родові Сни (Підробка)
-  Description: "|d:|Койші Комейджі| все ще спить.\nПросимо очікувати майбутніх оновлень!|"
+  Name: Такеторі Моноґатарі (Підробка)
+  Description: "Ця карта все ще у Ранньому Доступі.\nПросимо очікувати майбутніх оновлень!|"
 InspirationCard:
-  Description: '|При потраплянні {SelfName} в руку|: Перетворює цю карту у випадкову
-    кольорову |e:Карту Натхнення|, активує ефекти та |Знищує| її.'
-  Name: Натхнення
+  Description: '|При потраплянні {SelfName} в руку|: Дає {Mana}, {Value1} |Натхнення|
+    й |Знищується|.'
+  Name: Еврика!
+  FlavorText: Еврика!
 FindInspiration:
-  Name: Пошук Натхнення
-  Description: "Завдає {Damage} шкоди.\nОтримуєш {Value1} |Спалах Натхнення|."
+  Name: Спалах Натхнення
+  Description: "Додає {Value1} |Еврика!| до стосу добору."
+  FlavorText: '"Чи може таке бути, що... Злодій це... Я?"'
 MeilingLianhua:
   Name: Яскравий Танець Хаосу
   Description: "Завдає {Damage} шкоди усім ворогам.\nОтримуєш {Value1} |Сили|."
@@ -3142,10 +2981,6 @@ ShenziWake:
   Description: "Вибери 1 з {Value1} випадкових карт загальної вартості X+1 аби додати\
     \ її в руку.\nВона |тимчасово коштуватиме| {Mana} та матиме |Знищується| та |Ефемерність|."
   Name: Воскресіння Святого
-MirrorTest:
-  Name: Перевірка Дзеркалом
-  Description: "Отримуєш {Shield} |Бар'єру|.\n|Поки в руці|: При розіграші сусідньої\
-    \ карти, {SelfName} перетворюється в |Копію| зіграної карти та дає {Shield} |Бар'єру|."
 AhongMana:
   Name: Море Цвіту Сакури
   Description: '|Коли {SelfName} потрапляє у руку|: Додає {Value1} |Життя| в руку,
@@ -3153,13 +2988,7 @@ AhongMana:
   UpgradedDescription: "|Коли {SelfName} потрапляє у руку|: Додає {Value1} |Життя|\
     \ в руку та |Покращує| {Value2:plural one='% випадкову карту' few='% випадкові\
     \ карти' many='% випадкових карт'} у руці, після чого {SelfName} |Знищується|."
-WuyunJiekong:
-  Name: П'ять Скандг
-  Description: "|Знищує| усі карти Статусу та |Лиха| у руці й стосах добору та скиду.\n\
-    Усуває усі негативні ефекти з {PlayerName:g}."
 FlanBlack:
-  FlavorText: Залишивши усіх позаду, дівча рветься у битву, несучи тягар імені U.N.
-    Owen.
   Description: "|d:Ця карта перебуває у розробці.\nПросимо очікувати майбутніх оновлень.|"
   Name: Демонізація
 DebugExileDrawDiscard:
@@ -3182,17 +3011,345 @@ DebugAddRandomCards:
   Description: "Тестова Карта: Додає {Value1:plural one='% карту' few='% карти' many='%\
     \ карт'} до стосу добору/скиду."
 ReimuSilence:
-  Name: '"Печать Фантазії -Виснаження-"'
-  Description: "За кожну {Value1:plural one='% карту' few='% карти' many='% карт'}\
-    \ добраних поза стадії добору, завдає {Damage} шкоди усім ворогам.\nДобираєш {Value1:plural\
-    \ one='% карту' few='% карти' many='% карт'}."
-SiwangLaiDian:
-  Description: "|Знищує| карту |Атаки| в руці. Додає {Value1:plural one='% |Копію|'\
-    \ few='% |Копії|' many='% |Копій|'} знищеної карти наверх стосу добору.\nЯкщо\
-    \ вибрана карта є |Базовою|, то {Value1:plural one='додана |Копія| матиме' other='додані\
-    \ |Копії| матимуть'} |Поповнюється|."
-  UpgradedDescription: "|Знищує| карту в руці. Додає {Value1:plural one='% |Копію|'\
-    \ few='% |Копії|' many='% |Копій|'} знищеної карти наверх стосу добору.\nЯкщо\
-    \ вибрана карта є |Базовою|, то {Value1:plural one='додана |Копія| матиме' other='додані\
-    \ |Копії| матимуть'} |Поповнюється|."
-  Name: Страшенно Милий Дзвоник
+  Name: '"Печать Фантазії -Тиша-"'
+  Description: "За {Value1:plural one='кожну % карту' few='кожні % карти' many='кожних\
+    \ % карт'} добраних поза стадії добору, завдає {Damage} шкоди усім ворогам.\n\
+    Добираєш {Value1:plural one='% карту' few='% карти' many='% карт'}."
+LeaveMoodAttack:
+  Description: "Завдає {Damage} шкоди.\nПолишаєш свій |Душевний Стан|."
+  Name: Емоційна Розрядка
+LeaveMoodGraze:
+  Description: "Отримуєш {Value1} |Маневру|.\nПолишаєш свій |Душевний Стан|."
+  Name: Приховування Присутності
+DefaultPeace:
+  Name: Самовіддача
+  Description: "Отримуєш {Block} |Блоку|.\nАктивує |Спокій|."
+DefaultPassion:
+  Name: Романтична Троянда
+  Description: "Завдає {Damage} шкоди.\nАктивує |Пристрасть|."
+PassionVulnerable:
+  Description: "|У Пристрасті|: Завдає {Value1} |Вразливості| усім ворогам.\nУ іншому\
+    \ ж випадку, активує |Пристрасть|."
+  Name: Безсонна Ніч
+KoishiDrawTop:
+  Name: Галасливе Базікання
+  Description: "Добираєш {Value1:plural one='% карту' few='% карти' many='% карт'}.\n\
+    Кладеш {Value2:plural one='% карту' few='% карти' many='% карт'} з руки наверх\
+    \ стосу добору."
+  FlavorText: '"А я вже знаю хто справжній злодій!"'
+PassionDefense:
+  Name: Прикриття
+  Description: "Отримуєш {Block} |Блоку|.\n|У Спокої|: Отримуєш ще {Value1} |Блоку|."
+  FlavorText: Той самий момент, коли ти перша у рейтингу популярності, але не хочеш
+    аби тебе впізнавали.
+MoodAttack:
+  Name: Лезо Емпатії
+  Description: "Завдає {Damage} шкоди.\nЩоразу як {PlayerName} змінюватиме |Душевний\
+    \ Стан|, {SelfName} повертатиметься зі стосу скиду в руку."
+KnifeDamageUp:
+  Name: Жваве Срібло
+  Description: "Збільшує шкоду від |Метальних Ножів| на {Value1}.\nДодає {Value1:plural\
+    \ one='% |Метальний Ніж|' few='% |Метальні Ножі|' many='% |Метальних Ножів|'}\
+    \ в руку."
+KoishiKiss:
+  Name: Повітряний Цьом
+  Description: "Завдає {Damage} шкоди.\nЗавдає {Value1} |Слабкості|.\nВиконує |Додаткову\
+    \ Атаку|."
+BaseFollower:
+  Name: Інстинктивне Кохання
+  Description: "Завдає {Damage} шкоди.\nНа початку битви та при тасуванні {SelfName}\
+    \ кладеться на низ стосу добору."
+PlayDrawTop:
+  Description: Зіграє верхню карту зі стосу добору.
+  Name: Несвідома Дія
+  FlavorText: '"От дідько, випадково Переказала Кошти!"'
+TheChariot:
+  Name: 'Таро: Колісниця'
+  Description: "|Прогноз| {Scry}.\nНа початку наступного свого ходу, {PlayerName}\
+    \ активує |Пристрасть| та добере {Value1:plural one='% карту' few='% карти' many='%\
+    \ карт'}."
+PassionMemory:
+  Name: Теплі Спогади
+  Description: Активує |Пристрасть|.
+Claustrophobia:
+  Name: Клаустрофобія
+  Description: "Отримуєш {Block} |Блоку|.\n|Інтуїція|: Отримуєш {Shield} |Бар'єру|."
+MultiFollower:
+  Name: Танець Серця
+  Description: "Завдає {Damage} шкоди {Value1:plural one='% раз' few='% рази' many='%\
+    \ разів'}.\nНа початку битви та при тасуванні {SelfName} кладеться на низ стосу\
+    \ добору."
+ToAllFollower:
+  Name: Сплеск Емоцій
+  Description: "Завдає {Damage} шкоди усім ворогам.\n|У Фузі|: Завдає шкоди додатковий\
+    \ раз."
+DefenseFollowAttack:
+  Name: Параноїдальні Марення
+  Description: "Отримуєш {Block} |Блоку|.\nВиконує |Додаткову Атаку|."
+GrazeFollowAttack:
+  Name: Інстинктивна Дія
+  Description: "Отримуєш {Value1} |Маневру|.\nВиконує |Додаткову Атаку|."
+FollowAttackFiller:
+  Name: Дзень-Дзелень
+  Description: Завдає {Damage} шкоди.
+PassionDraw:
+  Name: Любовна Туга
+  Description: Щоразу як {PlayerName} входитиме у |Пристрасть|, добираєш {Value1:plural
+    one='% карту' few='% карти' many='% карт'}.
+CloseEye:
+  FlavorText: Койші сама закрила своє третє око, яке вдивлялось у свідомість.
+  Name: Закрите Серце
+  Description: "Отримуєш {Shield} |Бар'єру|.\nВорожі наміри будуть прихованими протягом\
+    \ наступного ходу {PlayerName:g}."
+PassionAttackToDraw:
+  Name: Трояндові Ґрати
+  Description: "Завдає {Damage} шкоди {Value1:plural one='% раз' few='% рази' many='%\
+    \ разів'}.\nАктивує |Пристрасть|.\nЗамішує {SelfName} до стосу добору."
+PeaceEndTurn:
+  Name: Мить Перепочинку
+  Description: "Активує |Спокій|.\nЗакінчує хід {PlayerName:g}."
+  UpgradedDescription: "Вибери до {Value1:plural one='% карти' other='% карт'} зі\
+    \ стосу скиду аби повернути її в руку. {Value1:plural one='Вона |Залишається|'\
+    \ other='Вони |Залишаються|'} цього ходу.\nАктивує |Спокій|.\nЗакінчує хід {PlayerName:g}."
+LeaveMoodDraw:
+  Name: Допитливість
+  Description: "Полишаєш свій |Душевний Стан|.\nДобираєш {Value1:plural one='% карту'\
+    \ few='% карти' many='% карт'}."
+  FlavorText: Я не кицик.
+MoodChangeBlock:
+  Name: Бар'єр А.Т.
+  Description: Щоразу як {PlayerName} змінюватиме |Душевний Стан|, отримуєш {Value1}
+    |Блоку|.
+  FlavorText: Не можна тікати! Не можна тікати!
+KoishiFire:
+  Name: Мінливість
+  Description: "Отримуєш {Value1} |Сили|.\n|У Пристрасті|: Отримуєш ще {Value2} |Сили|.\n\
+    |У Спокої|: Отримуєш {Value1} |Духу| натомість."
+TheHermit:
+  UpgradedDescription: "|Прогноз| {Scry}.\n|Покращує| верхню карту стосу добору.\n\
+    Отримуєш {Mana}.\n|У Фузі|: {SelfName} коштуватиме <sprite=\"ManaSprite\" name=\"\
+    0\">."
+  Name: 'Таро: Відлюдник'
+  Description: "|Прогноз| {Scry}.\nОтримуєш {Mana}.\n|У Фузі|: {SelfName} коштуватиме\
+    \ <sprite=\"ManaSprite\" name=\"0\">."
+DuplicateFollower:
+  Name: Самотнє Серце
+  Description: "Завдає {Damage} шкоди.\nОтримуєш {Mana}.\n|На початку битви|: Додає\
+    \ {Value1:plural one='% |Копію|' few='% |Копії|' many='|Копій|'} {SelfName} до\
+    \ стосу добору."
+  ExtraDescription1: "Завдає {Damage} шкоди.\nОтримуєш {Mana}."
+AncestorDream:
+  Name: Родові Сни
+  Description: "Завдає {Damage} шкоди усім ворогам.\n|Сон| {Value1}, після чого активує\
+    \ першу |Карту Додаткової Атаки| зі |Сну|. "
+YaoguaiLaser:
+  Name: ЕЕГ Йокая
+  Description: "Завдає {Damage} шкоди.\nВиконує |Додаткову Атаку|.\n|Інтуїція|: Виконує\
+    \ ще одну |Додаткову Атаку|."
+KoishiWake:
+  Name: Прийти до Тями
+  Description: "Полишаєш свій |Душевний Стан|. Зцілює {Value1} здоров'я.\n|У Фузі|:\
+    \ Отримуєш {Shield} |Бар'єру|."
+  FlavorText: '"Де я?"'
+PeaceMemory:
+  Description: Активує |Спокій|.
+  Name: Безтурботні Спогади
+KoishiGainColorless:
+  Name: Чистий Розум
+  Description: Отримуєш {Mana}.
+  UpgradedDescription: Отримуєш {Mana}.
+  FlavorText: Забула, якого кольору була ця мана.
+KoishiSpringOut:
+  Name: Прогулянка Навесні
+  Description: "|У Спокої|: Добираєш {Value1:plural one='% карту' few='% карти' many='%\
+    \ карт'}.\nУ іншому ж випадку, активує |Спокій|."
+InspirationDefense:
+  Name: Момент Натхнення
+  Description: "Отримуєш {Block} |Блоку|.\nОтримуєш {Value1} |Натхнення|."
+  FlavorText: "Таємничі селюки діляться секретними технологіями.\nЗнання Койші про\
+    \ Ядерний Синтез суттєво підвищились."
+KoishiFlower:
+  Name: Норовлива Троянда
+  Description: "Отримуєш {Block} |Блоку|.\nЗавдає {Damage} шкоди.\nДодає {Value1}\
+    \ |Літні Квіти| в руку.\n|У Фузі|: Додає {Value2} натомість."
+PsycheLock:
+  Name: Психічна Замкнутість
+  Description: "Закінчує хід. Після чого {PlayerName} отримує додатковий хід.\nМожна\
+    \ зіграти тільки якщо {PlayerName} активує 3 різні |Душевні Стани| із {SelfName}\
+    \ у руці. ({Count} залишилось)"
+  UpgradedDescription: "Закінчує хід. Після чого {PlayerName} отримує додатковий хід.\n\
+    На початку наступного ходу {PlayerName:g} |Покращує| усі карти у руці.\nМожна\
+    \ зіграти тільки якщо {PlayerName} активує 3 різні |Душевні Стани| із {SelfName}\
+    \ у руці. ({Count} залишилось)"
+  NonbattleDescription: "Закінчує хід. Після чого {PlayerName} отримує додатковий\
+    \ хід.\nМожна зіграти тільки якщо {PlayerName} активує 3 різні |Душевні Стани|\
+    \ із {SelfName} у руці."
+  UpgradedNonbattleDescription: "Закінчує хід. Після чого {PlayerName} отримує додатковий\
+    \ хід.\nНа початку наступного ходу {PlayerName:g} |Покращує| усі карти у руці.\n\
+    Можна зіграти тільки якщо {PlayerName} активує 3 різні |Душевні Стани| із {SelfName}\
+    \ у руці."
+BlackEpiphany:
+  Name: Швидкоплинна Свідомість
+  Description: "Активує |Фугу|.\nЛише {Value1:plural one='% карту' few='% карти' many='%\
+    \ карт'} можна буде зіграти протягом наступного ходу {PlayerName:g}."
+FakeBullet:
+  Name: Уявний Данмаку
+  Description: "Виконує {Value1:plural one='% |Додаткову Атаку|' few='% |Додаткові\
+    \ Атаки|' many='% |Додаткових Атак|'}.\nЯкщо у стосі добору недостатньо карт |Додаткової\
+    \ Атаки|, випадкові карти |Додаткової Атаки| з'являться для виконання |Додаткових\
+    \ Атак|."
+KoishiDiscard:
+  ExtraDescription1: "|При доборі|: Скидає випадкову карту.\nСкинуто: {CardName}"
+  Description: '|При доборі|: Скидає випадкову карту.'
+  Name: Несвідома Амнезія
+  DetailText: При скиді іншої карти {SelfName}, вона |Знищується|.
+KoishiDive:
+  Name: Занурення у Підсвідомість
+  Description: "Активує |Спокій|.\n|Сон| {Value1}.\nПовертає до {Value2:plural one='%\
+    \ карти' other='% карт'} |Сну| зі стосу скиду в руку."
+KokoroFriend:
+  Description: '{FriendP}|Сон| {Value1}.'
+  ExtraDescription1: '{FriendA}Активує |Пристрасть|.'
+  ExtraDescription3: '{FriendU}Активує |Фугу|.'
+  ExtraDescription2: '{FriendA2}Активує |Спокій|.'
+  Name: Кокоро, Пробуджена Персона
+EnterEpiphany:
+  Description: Активує |Фугу|.
+  Name: Богоявлення
+HuiyeSuperExtraTurn:
+  Name: '"Кінець Нетлінної Ночі"'
+  Description: "Наприкінці |Натурального Ходу| {PlayerName:g}, дає додатковий хід.\n\
+    |Блок| та |Маневр| не втрачаються на початку цього додаткового ходу, проте можна\
+    \ зіграти лише {Value1:plural one='% карту' few='% карти' many='% карт'}."
+  DetailText: "Кінець ходу від {SelfName} активуватиметься перед будь-яким іншим додатковим\
+    \ ходом.\nПісля розіграшу {SelfName}, ви можете навестись на рядок зі статусами\
+    \ {PlayerName:g} аби уточнити деталі активного ходу."
+DebugAddRandomCardsToExile:
+  Description: 'Тестова Карта: Додає {Value1} карт до Знищених.'
+  Name: Додати Випадкові Карти до Знищенних
+DebugAddRandomCardsToExileSlow:
+  Description: 'Тестова Карта: Повільно додає {Value1} карт до Знищених.'
+  Name: Додати Випадкові Карти до Знищенних (Повільно)
+LunaticPassion:
+  Description: "Множник шкоди від |Пристрасті| збільшується до {Percentage}% й шкода\
+    \ від атак стає |Точною|.\nАктивує |Пристрасть|."
+  Name: Божевільне Кохання
+KoishiDna:
+  Description: "Активує верхню карту зі стосу добору.\nНа початку ходу {PlayerName:g},\
+    \ розігруватиметься верхня карта зі стосу добору."
+  Name: Дівчина-Йокай Гартмана
+KoishiAttackX:
+  Name: Трояндове Пекло
+  Description: '|За кожні витрачені <sprite="ManaSprite" name="2">|: Завдає {Damage}
+    шкоди усім ворогам та дає {Mana}.'
+Anatta:
+  Name: Анатман
+  Description: "Збільшує отримувану ману під час виходу із |Спокою| до {Mana}.\nАктивує\
+    \ |Спокій|."
+ButterflyDream:
+  Name: Сон Метелика
+  DetailText: "Ці |e:випадкові карти| ігноруватимуть загальну ману, її колір та обмеження\
+    \ персонажем.\n{SelfName} не вдасться віднайти з цього ефекту.\nКарти з X Вартістю\
+    \ не вдасться віднайти з цього ефекту."
+  Description: "Додає {Value1:plural one='% |p:абсолютно випадкову| Рідкісну карту'\
+    \ few='% |p:абсолютно випадкові| Рідкісні карти' many='% |p:абсолютно випадкових|\
+    \ Рідкісних карт'} наверх стосу добору. {Value1:plural one='Вона матиме' other='Вони\
+    \ матимуть'} |Знищується|, |Ефемерність| й можна буде витратити ману будь-якого\
+    \ кольору для розіграшу.\nПовторюватиме цей ефект на початку ходу {PlayerName:g}."
+KoishiPhone:
+  Name: Страшенно Милий Дзвінок
+  Description: "За кожну розіграну карту атаки, виконуватиметься |Додаткова Атака|.\n\
+    Якщо у стосі добору не буде |Карт Додаткової Атаки|, натомість гратиметься |Дзень-Дзелень|\
+    \ як |Додаткова Атака|."
+DollBlock:
+  Name: Ляльковий Щит
+DreamExpress:
+  Name: Експрес Снів
+  Description: Наприкінці ходу {PlayerName:g}, |Сон| {Value1}, після чого завдає усім
+    ворогам шкоди подвоєної від загальної суми вартості карт із |Сну|.
+BailianMagic:
+  Description: Цього ходу, {Value1:plural one='наступна карта' few='наступні % карти'
+    many='наступних % карт'} |Таланту| {Value1:plural one='спрацює' other='спрацюють'}
+    двічі.
+  Name: Диявольське Декламування
+DebugUpgradeAllZone:
+  Name: Покращити Карти у Всіх Стосах
+  Description: 'Тестова Карта: Покращує верхніх {Value1} карт у стосах добору та скиду.'
+DebugRemoveHand:
+  Description: 'Тестова Карта: Вибери будь-яку кількість карт у руці аби усунути їх
+    із битви.'
+  Name: Усунути Руку
+DebugRemoveAllHandWhenDraw:
+  Description: 'Тестова Карта: При доборі, усуває усі карти у руці із битви (включно
+    із цією).'
+  Name: Усуває Руку При Доборі
+KoishiSpark:
+  Description: Завдає {Damage} шкоди усім ворогам.
+  Name: Кінцевий Дзвінок Ночі Кохання
+GainInspiration:
+  Name: Дай-но Подумати
+  Description: "Наприкінці ходу {PlayerName:g}, додає |Еврика!| до стосу добору.\n"
+TheFool:
+  Name: 'Таро: Блазень'
+  Description: "|Прогноз| {Scry}.\nРозігрує верхню карту стосу добору."
+Zhendijianzao:
+  Name: Утворення Кордонів
+JinziDoppelganger:
+  Name: Двійники Століття
+  Description: Перша зіграна карта під час ходу {PlayerName:g}, спрацьовуватиме двічі.
+AttackX:
+  Name: Продовжує атакувати після смерті цілі
+  Description: "|За кожну витрачену {Mana}|: Завдає {Damage} шкоди.\nПри смерті цілі\
+    \ {SelfName}, якщо присутні надлишкові атаки, вона продовжуватиме атакувати випадкового\
+    \ ворога як нову ціль."
+ReimuGrace:
+  Name: Милість Хакурей
+  Description: "Отримуєш {Value1} |Благодаті|.\nНа початку свого ходу, {PlayerName}\
+    \ отримуватиме {Value1} |Благодаті|."
+ReimuEvilTerminator:
+  Name: Взірцевий Винищувач
+  Description: "Щоразу при убивстві ворога отримуєш {Mana}.\nОтримуєш {Value1} |Обряду|."
+KoishiUltimateToken:
+  Name: Розквіт Життя
+  Description: "Завдає {Damage} шкоди й дає {TotalMana}.\n|Коли Залишається|: {SelfName}\
+    \ збільшує свою шкоду на {Value1} й отримувану ману на {Mana}."
+KoishiTouying:
+  Name: Вуглинки Кохання
+  Description: "Отримуєш {Mana}.\nВибери 1 з {Value1} випадкових карт аби додати наверх\
+    \ стосу добору. Вона матиме |Поповнюється|, |Знищується| та |Ефемерність|.\nЦі\
+    \ карти матимуть загальну вартість у щонайменш {Value2}."
+KoishiPotential:
+  Name: Вивільнений Потенціал
+  Description: Поглянь на верхні {Value1} карт стосу добору. Вибери одну аби зіграти
+    її двічі, після чого вона |Знищиться|.
+  FlavorText: Те саме коли використовуєш лише 25% свого мозку.
+CommonFire:
+  Name: Сила Звичайного
+  Description: "Щоразу як {PlayerName} гратиме Звичайну карту, отримуєш {Value1} |Тимчасової\
+    \ Сили|.\n"
+  UpgradedDescription: "Щоразу як {PlayerName} гратиме Звичайну карту, отримуєш {Value1}\
+    \ |Тимчасової Сили|.\nДодає |Чистоту| в руку."
+KoishiDrawTopCards:
+  Name: Тест Роршаха
+  Description: Поглянь на верхніх {Value1} карти зі стосу добору. Вибери одну аби
+    залишити на місці й добрати інші.
+SelfControl:
+  ExtraDescription1: Активує |Пристрасть|.
+  ExtraDescription2: Активує |Спокій|.
+  Name: Самоконтроль
+  Description: "|Вибери|: Активує |Пристрасть| або |Спокій|.\nНаприкінці свого ходу,\
+    \ {PlayerName} отримає {Value1} |Сили| у стані |Пристрасті|, або {Value2} |Блоку|\
+    \ у стані |Спокою|."
+KoishiPlayDiscard:
+  Description: "Вибери до {Value1:plural one='% карти' other='% карт'} зі стосу скиду\
+    \ аби розіграти {Value1:plural one='її як Карту Додаткової Атаки' other='їх як\
+    \ Карти Додаткової Атаки'}.\nУсі карти, що не є |Картами Додаткової Атаки| натомість\
+    \ |Знищуються|."
+  Name: Світогляд Зневажених
+DebugPlaySelectCard:
+  Description: "Перевірити карту: виберіть до {Value1} карт у грі й розіграйте їх\
+    \ додатково.\nУ такому порядку: із руки, стосу добору, стосу скиду, знищенних."
+  Name: Виберіть карту у грі аби її розіграти
+KoishiMana:
+  Name: Підземна Троянда
+  Description: "Завдає {Damage} шкоди усім ворогам.\nОтримуєш {Mana}."

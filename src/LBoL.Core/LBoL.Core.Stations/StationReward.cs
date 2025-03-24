@@ -55,12 +55,19 @@ public class StationReward
 
 	public static StationReward CreateToolCard(Card card)
 	{
-		List<Card> list = new List<Card>();
-		list.Add(card);
+		List<Card> cards = new List<Card> { card };
 		return new StationReward
 		{
 			Type = StationRewardType.Tool,
-			Cards = list
+			Cards = cards
+		};
+	}
+
+	public static StationReward CreateRemoveCard()
+	{
+		return new StationReward
+		{
+			Type = StationRewardType.RemoveCard
 		};
 	}
 
@@ -79,8 +86,13 @@ public class StationReward
 		case StationRewardType.Exhibit:
 			stringBuilder.Append(Exhibit.Name);
 			break;
+		case StationRewardType.Tool:
+			stringBuilder.Append(", ".Join(Cards.Select((Card card) => card.Name)));
+			break;
 		default:
 			throw new ArgumentOutOfRangeException();
+		case StationRewardType.RemoveCard:
+			break;
 		}
 		return stringBuilder.ToString();
 	}

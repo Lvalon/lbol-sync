@@ -49,8 +49,8 @@ public class UpgradeCardDialog : UiDialog<UpgradeCardContent>, IInputActionHandl
 			throw new InvalidOperationException("Cannot upgrade " + payload.Card.DebugName);
 		}
 		_content = payload;
-		this.card.Card = payload.Card.Clone();
-		Card card = payload.Card.Clone();
+		this.card.Card = payload.Card.Clone(setGameRun: true);
+		Card card = payload.Card.Clone(setGameRun: true);
 		card.Upgrade();
 		upgradedCard.Card = card;
 		if (payload.Price > 0)

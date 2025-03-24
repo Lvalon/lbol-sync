@@ -28,7 +28,7 @@ public sealed class FairyWrath : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return AttackAction(selector);
-		if (!Battle.BattleShouldEnd && PlayInTriggered)
+		if (!Battle.BattleShouldEnd && TriggeredAnyhow)
 		{
 			yield return new AddCardsToHandAction(Library.CreateCards<SummerFlower>(Value1));
 		}

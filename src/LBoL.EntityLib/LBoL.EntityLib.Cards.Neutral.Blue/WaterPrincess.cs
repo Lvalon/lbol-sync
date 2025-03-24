@@ -28,13 +28,11 @@ public sealed class WaterPrincess : Card
 
 	protected override int AdditionalShield => Special;
 
-	private string ExtraDescription1 => LocalizeProperty("ExtraDescription1", decorated: true);
-
 	protected override string GetBaseDescription()
 	{
 		if (!DebutActive)
 		{
-			return ExtraDescription1;
+			return GetExtraDescription1;
 		}
 		return base.GetBaseDescription();
 	}
@@ -42,7 +40,7 @@ public sealed class WaterPrincess : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return DefenseAction();
-		if (PlayInTriggered)
+		if (TriggeredAnyhow)
 		{
 			yield return new AddCardsToHandAction(Library.CreateCard<UManaCard>());
 		}

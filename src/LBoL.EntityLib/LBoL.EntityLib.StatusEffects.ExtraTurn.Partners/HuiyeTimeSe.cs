@@ -31,6 +31,7 @@ public sealed class HuiyeTimeSe : ExtraTurnPartner
 			{
 				ThisTurnActivating = true;
 				ShowCount = true;
+				Highlight = true;
 			}
 		});
 		HandleOwnerEvent(Battle.CardUsed, OnCardUsed);

@@ -21,6 +21,7 @@ public sealed class FoxCharm : StatusEffect
 		HandleOwnerEvent(Battle.Player.TurnStarting, (UnitEventArgs _) =>
 		{
 			Count = Limit;
+			Highlight = false;
 		});
 		ReactOwnerEvent(Battle.EnemyDied, OnEnemyDied);
 		HandleOwnerEvent(Battle.CardUsed, OnCardUsed);
@@ -29,6 +30,10 @@ public sealed class FoxCharm : StatusEffect
 	private void OnCardUsed(CardUsingEventArgs args)
 	{
 		Count = Limit - Battle.TurnCardUsageHistory.Count;
+		if (Count <= 1)
+		{
+			Highlight = true;
+		}
 	}
 
 	private IEnumerable<BattleAction> OnEnemyDied(DieEventArgs args)

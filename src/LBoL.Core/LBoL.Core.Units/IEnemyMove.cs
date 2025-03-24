@@ -8,4 +8,10 @@ public interface IEnemyMove
 	Intention Intention { get; }
 
 	IEnumerable<BattleAction> Actions { get; }
+
+	IEnemyMove AsHiddenIntention(bool hidden = true)
+	{
+		Intention.AsHidden(hidden);
+		return this;
+	}
 }

@@ -23,12 +23,15 @@ LockedOn:
     \ début de chaque tour."
   Name: Verrouillé
 Graze:
-  Brief: "{OwnerName} subit 0 dégâts des attaques.\nPerdez 1 |Esquive| lorsqu'il est\
-    \ attaqué ou au début du tour."
+  Brief: "{OwnerName} subit 0 dégâts des attaques.\nPerdez 1 |Esquive| lorsque attaqué\
+    \ ou lorsqu'un |Tour Naturel| débute."
   Name: Esquive
   Description: "{OwnerName} subit 0 dégâts lors {Level:plural one='de la prochaine\
-    \ attaque' other='des % prochaines attaques'}.\nPerdez 1 |Esquive| lorsqu'il est\
-    \ attaqué ou au début du tour."
+    \ attaque' other='des % prochaines attaques'}.\nPerdez 1 |Esquive| lorsque attaqué\
+    \ ou lorsqu'un |Tour Naturel| débute."
+  ExtraDescription: "{OwnerName} subit 0 dégâts lors {Level:plural one='de la prochaine\
+    \ attaque' other='des % prochaines attaques'}.\nPerdez 1 |Esquive| lorsque attaqué\
+    \ ou lorsqu'un |Tour Naturel| débute.\n"
 TempFirepower:
   Name: Puissance Temporaire
   Description: "Jusqu'à la fin du tour, gagnez {Level} |Puissance{Level:plural one=''\
@@ -96,10 +99,10 @@ Electric:
   Brief: En cas de dégâts reçus, inflige des dégâts en retour à l'attaquant.
 TempElectric:
   Brief: "En cas de dégâts reçus, inflige des dégâts en retour à l'attaquant.\nRetiré\
-    \ au début du prochain tour de {OwnerName}."
+    \ au début du prochain |Tour Naturel| de {OwnerName}."
   Name: Charge Statique
   Description: "En cas de dégâts reçus, inflige {Level} dégâts en retour à l'attaquant.\n\
-    Retiré au début du prochain tour de {OwnerName}."
+    Retiré au début du prochain |Tour Naturel| de {OwnerName}."
 NextTurnGainBlock:
   Description: Au début du prochain tour de {OwnerName}, gagnez {Level} |Bouclier{Level:plural
     one='' other='s'}|.
@@ -168,10 +171,10 @@ Lunatic:
 WindGirl:
   Description: l'|Esquive| de {OwnerName} est réapprovisionné à {Level} à la fin de
     son tour.
-  Name: Fille du Dieu du Vent
-  Brief: "Chaque fois que {OwnerName} gagne |Fille du Dieu du Vent|, elle gagne autant\
-    \ d'|Esquive|.\nL'|Esquive| de {OwnerName} est reconstituée jusqu'à un montant\
-    \ fixe à la fin de son tour."
+  Name: Bénédiction du Dieu du Vent
+  Brief: "Chaque fois que {OwnerName} gagne |Bénédiction du Dieu du Vent|, il gagne\
+    \ autant d'|Esquive|.\nL'|Esquive| de {OwnerName} est reconstituée jusqu'à un\
+    \ montant fixe à la fin de son tour."
 RinSummon:
   Description: "{OwnerName} peut raviver {Level} esprit{Level:plural one=' vengeur'\
     \ other='s vengeurs'}.\nUn est ajouté tous les {Limit} tour{Limit:plural one=''\
@@ -187,8 +190,8 @@ PrivateSquare:
     \ one='' other='s'} à {PlayerName}.\n{Count} carte{Count:plural one=' restante'\
     \ other='s restantes'}."
   Name: Blocus d'Argent
-  Brief: Chaque fois qu'un certain nombre de cartes sont jouées, <color=#B7F0FF>Sakuya
-    Izayoi</color> causera des dégâts d'attaque à {PlayerName}.
+  Brief: Chaque fois qu'un certain nombre de cartes sont jouées, <color=#B7F0FF>Izayoi
+    Sakuya</color> causera des dégâts d'attaque à {PlayerName}.
 RockHardAura:
   Description: '{OwnerName} est protégé par une clé de voûte, subissant {Level} dégât{Level:plural
     one='''' other=''s''} en moins des attaques non bloquées.'
@@ -199,7 +202,9 @@ KokoroNu:
   Name: Colère
 LongEscape:
   Description: '{OwnerName} quittera la bataille lorsque sa vie sera inférieure à
-    {Level}.'
+    {Level}.
+
+    Donne {Level} <Sprite="Point" then="Gold"> une fois vaincu.'
   Name: Du Calme
 EnemyEnergy:
   Description: '{OwnerName} gagne <sprite="Point" name="Power"> égal aux dégâts subis.
@@ -232,8 +237,9 @@ SingleJiandaoSe:
     one='' other='s'}.
   Name: Lame de Ciseaux Géante
 MadokaBowSe:
-  Description: "À la fin du tour de {OwnerName}, ajoutez {Level} cartes Statut aléatoires\
-    \ à la pioche."
+  Description: "Lorsque {OwnerName} finit son tour, ajoutez {Level} carte{Level:plural\
+    \ one='' other='s'} Statut aléatoire{Level:plural one='' other='s'}, mélangez-en\
+    \ la moitié dans la pioche et l'autre moitié dans la pile de défausse."
   Name: Arc qui Tire de la Lumière
 HolyGrailSe:
   Description: Au début du tour de {OwnerName}, {PlayerName} perd toutes ses |merveilles|
@@ -260,14 +266,14 @@ DanceAroundLakeSe:
   Description: À chaque fois qu'une carte est |Exilée|, piochez {Level:plural one='%
     carte.' other='% cartes.'}
 EvilTuiZhiSe:
-  Description: "{Level:plural one='La prochaine carte attaque jouée' other='Les %\
-    \ prochaines cartes attaque jouées'} inflige{Level:plural one='' other='nt'} le\
-    \ double de dégâts."
+  Description: "Lors de ce tour, {Level:plural one=\"La prochaine carte\" other=\"\
+    Les % prochaines cartes\"} d'attaque ser{Level:plural one='a jouée' other='ont\
+    \ jouées'} deux fois."
   Name: Extermination du Mal
-  Brief: La ou les prochaines cartes d'attaque jouées infligent le double de dégâts.
+  Brief: Lors de ce tour, la ou les prochaines cartes d'attaque sont jouées deux fois.
 BoliPhantomSe:
   Description: Chaque fois qu'une carte qui n'est pas une |Aiguille de Persuasion|
-    est |Exilé|, ajoutez {Level} |Aiguille{Level:plural one='' other='s'} de Persuasion|
+    est |Exilée|, ajoutez {Level} |Aiguille{Level:plural one='' other='s'} de Persuasion|
     à la main qui |coûte{Level:plural one='' other='nt'} temporairement| {Mana}.
   Name: Fantôme Hakurei
   Brief: Chaque fois qu'une carte qui n'est pas une |Aiguille de Persuasion| est |Exilé|,
@@ -425,8 +431,8 @@ LoveGirlDamageReduce:
 PhoneBillSe:
   Name: Facture Téléphonique
   Description: "{OwnerName} collecte {Level} <sprite=\"Point\" name=\"Gold\"> pour\
-    \ chaque appel téléphonique.\nDonne {Count} <sprite=\"Point\" name=\"Gold\"> une\
-    \ fois vaincu."
+    \ chaque appel téléphonique.\nDonne {Count} <sprite=\"Point\" name=\"Gold\"> supplémentaires\
+    \ une fois vaincu."
 AbsorbSpirit:
   Name: Orbe Bleue
   Description: À la fin du tour de {OwnerName}, gagnez {Level} |Esprit{Level:plural
@@ -471,8 +477,8 @@ KokoroYou:
     one='' other='s'}|. (Déjà arrivé)
 LongLight:
   Name: Trépied Brillant
-  Description: '{OwnerName} brille comme une étoile ! Elle fait plus de dégâts, et
-    ses cartes de statut sont plus puissantes.'
+  Description: '{OwnerName} brille comme une étoile ! Ses cartes de statut sont plus
+    puissantes.'
 FlatPeach:
   Name: Pêche Céleste
   Description: Chaque fois que {OwnerName} subit des blessures, elle gagne {Level}
@@ -515,9 +521,9 @@ JunkoPurify:
   Name: Lumière Purifiante
   Description: Chaque fois que {PlayerName} joue une carte, |Purifie| {Level}.
 ShendengSe:
-  Description: À la fin du tour de {OwnerName}, {PlayerName} gagne aléatoirement {Level}
-    |Faible{Level:plural one='' other='s'}|, |Fragile{Level:plural one='' other='s'}|
-    ou |Vulnérable{Level:plural one='' other='s'}|.
+  Description: Après que tous les ennemis aient joué leur tour, {PlayerName} gagne
+    aléatoirement {Level} |Faible{Level:plural one='' other='s'}|, |Fragile{Level:plural
+    one='' other='s'}| ou |Vulnérable{Level:plural one='' other='s'}|.
   Name: Lampe à Huile Orientale
 QiannianShenqiSe:
   Name: Puzzle Pyramidal
@@ -534,7 +540,7 @@ SakuraWandSe:
   Name: Clé Ailée
   Description: '{OwnerName} attaque deux fois plus souvent.'
 JiangshenSe:
-  Name: Méditation Pieuse
+  Name: Méditation Entraînée
   Description: Chaque fois qu'une carte est ajoutée pendant le combat, |Améliorez|-la.
   Brief: Chaque fois qu'une carte est ajoutée pendant le combat, |Améliorez|-la.
 FreeFlySe:
@@ -759,18 +765,18 @@ SpecialClockSe:
     et piochez autant que défaussée.
 KnifeWithLockedOn:
   Name: Tu es le suivant !
-  Description: les |Couteaux de lancer| appliquent {Level} |Verrouillé| lorsqu'ils
-    sont joués.
-  Brief: les |Couteaux de lancer| appliquent |Verrouillé| lorsqu'ils sont joués.
+  Description: les |Couteaux de lancer| ajoutent {Level} |Verrouillé{Level:plural
+    one='' other='s'}| lorsqu'ils sont joués.
+  Brief: les |Couteaux de lancer| ajoutent |Verrouillé| lorsqu'ils sont joués.
 DrawPhaseAddKnife:
-  Name: Au début du tour gagnez des |Couteaux de lancer| au lieu de piocher des cartes
-  Description: Ignorez la phase de pioche au début du tour, ajoutez {Limite} |Couteaux
-    de lancer| dans la main à la place.
+  Name: Main remplacée
+  Description: Ignorez la phase de pioche au début du tour, ajoutez {Limit} |Couteau{Limit:plural
+    one='' other='x'} de lancer| dans la main à la place.
   Brief: Ignorez la phase de pioche au début du tour, ajoutez des |Couteaux de lancer|
     dans la main à la place.
-  ExtraDescription: "Sautez la phase de pioche de carte du début du tour, ajoutez\
-    \ {Limit} |Couteau{Limit:plural one='' other='x'} de lancer| dans la main à la\
-    \ place.\n{SelfName} est inactif et ne sera supprimé qu'une fois résolu."
+  ExtraDescription: "Ignorez la phase de pioche au début du tour, ajoutez {Limit}\
+    \ |Couteau{Limit:plural one='' other='x'} de lancer| dans la main à la place.\n\
+    {SelfName} est inactif et ne sera supprimé qu'une fois résolu."
 DangerousMagicianSe:
   Name: Illusionniste Dangereuse
   Brief: Chaque fois qu'un |Couteau de lancer| est utilisé, {PlayerName} gagne des
@@ -831,12 +837,6 @@ ReimuFreeAttackSe:
     cartes'} d'attaque est de {Mana}.
   Name: Fantasme Récurrent
   Brief: Le coût des prochaines cartes d'attaque de ce tour est de {Mana}.
-DizangLoveSe:
-  Description: Après avoir joué une carte commune, {OwnerName} obtient {Level} |Puissance{Level:plural
-    one=' temporaire' other='s temporaires'}|.
-  Name: Bodhi Instantané
-  Brief: Après avoir joué une carte commune, {OwnerName} obtient de la |Puissance
-    temporaire|.
 BlackPoisonSe:
   Name: Danse Sombre
   Description: "{PlayerName} applique {Level} |Poison{Level:plural one='' other='s'}|\
@@ -986,8 +986,8 @@ EnemyMaid:
   Name: Petit Nettoyage de Kasumi
 FrozenThroneSe:
   Name: Trône de Glace
-  Description: Lorsque {PlayerName} débute son tour, s'il {Level:plural one='n'y a
-    pas de' other='y a moins de %'} |Balle{Level:plural one='' other='s'} de Glace|
+  Description: Lorsque {PlayerName} débute son tour, s'il {Level:plural one="n'y a
+    pas de" other="y a moins de %"} |Balle{Level:plural one='' other='s'} de Glace|
     dans la main, ajoutez-en {Level:plural one="une" other="jusqu'à ce qu'il y en
     ait %"} en main.
   Brief: Lorsque {PlayerName} débute son tour, s'il y a moins d'un certain nombre
@@ -1055,11 +1055,6 @@ ControlNegative:
     \ améliore l'effet de certaines marionnettes."
   Brief: "Perdez des points de contrôle.\nLa manipulation améliore l'effet de certaines\
     \ marionnettes."
-ShirenKunchongSe:
-  Name: Insecte Cannibale
-  Brief: '{PlayerName} gagne des |Boucliers| lorsque {OwnerName} reçoit un |Malus|.'
-  Description: "{PlayerName} gagne {Level} |Bouclier{Level:plural one='' other='s'}|\
-    \ lorsque {OwnerName} reçoit un |Malus|."
 YukariFriendSe:
   Name: Frontière de la Fantaisie
   Description: Lorsque {PlayerName} débute son tour, ajoutez {Level:plural one='%
@@ -1068,57 +1063,6 @@ YukariFriendSe:
     temporairement|'} {Mana} et {Level:plural one='a' other='ont'} |Éthéré|.
   Brief: Lorsque {PlayerName} débute son tour, ajoutez des cartes neutres tricolores
     aléatoires à la main. Elles coûtent |temporairement| {Mana} et ont |Éthéré|.
-WuyishiDNASe:
-  Description: Lorsque {PlayerName} finit son tour, s'il n'est pas en |Épiphanie|,
-    vous perdez la partie.
-  Name: Génétique de l'Inconscient
-  Brief: Lorsque {PlayerName} finit son tour, s'il n'est pas en |Épiphanie|, vous
-    perdez la partie.
-BenwoTouyingSe:
-  Name: Projection de l'Ego
-  Description: Lorsque vous entrez dans l'état |Passion|, ajoutez {Level} carte{Level:plural
-    one='' other='s'} d'attaque complètement aléatoire{Level:plural one='' other='s'}
-    à votre main, qui |coûte{Level:plural one='' other='nt'} temporairement| {Mana}
-    et {Level:plural one='a' other='ont'} |Exil|.
-  Brief: Lorsque vous entrez dans l'état |Passion|, ajoutez {Level} carte{Level:plural
-    one='' other='s'} d'attaque complètement aléatoire{Level:plural one='' other='s'}
-    à votre main, qui |coûte{Level:plural one='' other='nt'} temporairement| 0 et
-    {Level:plural one='a' other='ont'} |Exil|.
-ChaofanyinSe:
-  Name: Hyperréactivité
-  Brief: Lorsqu'une carte non-|copie| avec |Instinct| est jouée et ne déclenche pas
-    son effet |Instinct|, ajoutez des |copies| d'elle à la main qui |coûtent temporairement|
-    {Mana} et ont |Exil|.
-  Description: Lorsqu'une carte non-|copie| avec |Instinct| est jouée et ne déclenche
-    pas son effet |Instinct|, ajoutez-en {Level} |copie{Level:plural one='' other='s'}|
-    à la main qui |coûte{Level:plural one='' other='nt'} temporairement| {Mana} et
-    {Level:plural one='a' other='ont'} |Exil|.
-ChaoyueZiwoSe:
-  Name: Dépassement de Soi
-  Description: Lorsque {PlayerName} finit son tour, si vous êtes en état |Calme|,
-    gagnez {Level} |Puissance{Level:plural one='' other='s'}| et |Esprit{Level:plural
-    one='' other='s'}|.
-  Brief: Lorsque {PlayerName} finit son tour, si vous êtes en état |Calme|, gagnez
-    de la |Puissance| et de l'|Esprit|.
-KongxiangshangSe:
-  Name: Gardien de la Personnalité Utopique
-  Description: Lorsqu'une |défense de base| est jouée, entrez dans l'état |Calme|.
-  Brief: Lorsqu'une |défense de base| est jouée, entrez dans l'état |Calme|.
-ShortLove:
-  Name: Étincelle d'Amour
-  Brief: La prochaine carte |de base| jouée voit sa valeur numérique augmentée.
-  Description: La prochaine carte |de base| jouée voit sa valeur numérique augmentée
-    de {Level}.
-LongLove:
-  Name: Malade d'Amour
-  Description: Toutes les cartes |de base| voient leur valeur numérique augmentée
-    de {Level}.
-  Brief: Toutes les cartes |de base| voient leur valeur numérique augmentée.
-ZhuozhuangChengzhangSe:
-  Name: Croissance Saine
-  Description: Lorsque {PlayerName} finit son tour, ajoutez {Level} |Vitalité{Level:plural
-    one='' other='s'}| à la main.
-  Brief: Lorsque {PlayerName} finit son tour, ajoutez des |Vitalités| à la main.
 NextTurnGainGraze:
   Name: Esquive au Prochain Tour
   Brief: Lorsque {OwnerName} débute son prochain tour, gagnez de l'|Esquive|.
@@ -1160,21 +1104,19 @@ YouxiangWakeSe:
     cartes d'attaque aléatoires"} de la pioche dans la main. {Limit:plural one='Elle
     |coûte temporairement|' other='Elles |coûtent temporairement|'} {Mana}.
 SuperExtraTurn:
-  Name: Doppelgänger du Siècle
+  Name: 'Fin de la Nuit Éternelle'
   Description: "Lorsque {PlayerName} finit son |Tour Naturel|, jouez un tour supplémentaire.\n\
-    |Boucliers| et |Esquives| ne sont pas perdus au début de ce tour supplémentaire,\
-    \ et seule{Level:plural one=' %' other='s %'} carte{Level:plural one=' peut être\
-    \ jouée' other='s peuvent être jouées'} .\nStatut du tour : {StatusString}."
+    Les |Boucliers| ne sont pas perdus au début de ce tour supplémentaire, et seule{Level:plural\
+    \ one=' %' other='s %'} carte{Level:plural one=' peut être jouée' other='s peuvent\
+    \ être jouées'} .\nStatut du tour : {StatusString}."
   Brief: "Lorsque {PlayerName} finit son |Tour Naturel|, jouez un tour supplémentaire.\n\
-    |Boucliers| et |Esquives| ne sont pas perdus au début de ce tour supplémentaire,\
-    \ et seule{Level:plural one=' %' other='s %'} carte{Level:plural one=' peut être\
-    \ jouée' other='s peuvent être jouées'} ."
+    Les |Boucliers| ne sont pas perdus au début de ce tour supplémentaire, et seules\
+    \ quelques cartes peuvent être jouées."
   ExtraDescription: "Lorsque {PlayerName} finit son |Tour Naturel|, jouez un tour\
-    \ supplémentaire.\n|Boucliers| et |Esquives| ne sont pas perdus au début de ce\
-    \ tour supplémentaire, et seule{Level:plural one=' %' other='s %'} carte{Level:plural\
-    \ one=' peut être jouée' other='s peuvent être jouées'} .\nStatut du tour : {Count}\
-    \ carte{Count:plural one=' restante' other='s restantes'} dans le tour supplémentaire\
-    \ de {SelfName}.\n"
+    \ supplémentaire.\nLes |Boucliers| ne sont pas perdus au début de ce tour supplémentaire,\
+    \ et seule{Level:plural one=' %' other='s %'} carte{Level:plural one=' peut être\
+    \ jouée' other='s peuvent être jouées'} .\nStatut du tour : {Count} carte{Count:plural\
+    \ one=' restante' other='s restantes'} dans le tour supplémentaire de {SelfName}.\n"
 ClockCorpseSe:
   Name: Cadavre d'Horloge
   Description: Les cartes ne peuvent pas être piochées en dehors de l'étape de pioche
@@ -1235,7 +1177,7 @@ LimaoDisguiser:
 SuwakoHex:
   Description: Lorsque {PlayerName} commence son tour, une carte aléatoire dans la
     main est |maudite|, ce qui la rend inutile.
-  Name: Malédiction
+  Name: Maléfice
   ExtraDescription: "Lorsque {PlayerName} débute son tour, une carte aléatoire dans\
     \ la main est |maudite|, ce qui la rend inutile.\n(Cela s'est déjà produit et\
     \ sera actualisé la prochaine fois que {OwnerName} agira.)"
@@ -1253,22 +1195,10 @@ MoodPassion:
   Brief: "En état |Passion|, {PlayerName} inflige et subit {Percentage}% de dégâts\
     \ supplémentaires.\n|Passion| est un |État Mental|, {PlayerName} ne peut en avoir\
     \ qu'un à la fois."
-MoodEnlight:
-  Name: Fugue
-  Brief: "En entrant dans l'état |Fugue|, gagnez {Mana}.\nEn état |Fugue|, chaque\
-    \ fois qu'une carte est jouée, piochez une carte.\n|Fugue| est un |État Mental|,\
-    \ {PlayerName} ne peut en avoir qu'un à la fois."
-  Description: "En entrant dans l'état |Fugue|, gagnez {Mana}.\nEn état |Fugue|, chaque\
-    \ fois qu'une carte est jouée, piochez une carte.\n|Fugue| est un |État Mental|,\
-    \ {PlayerName} ne peut en avoir qu'un à la fois."
-InspirationSe:
-  Name: Éclair de Génie
-  Description: Lorsque {PlayerName} a {TriggerLevel} |Éclair{TriggerLevel:plural one=''
-    other='s'} de Génie|, ajoutez autant d'|Inspirations| à la pioche et entrez en
-    état |Fugue|.
-  Brief: Lorsque {PlayerName} a {TriggerLevel} |Éclair{TriggerLevel:plural one=''
-    other='s'} de Génie|, ajoutez autant d'|Inspirations| à la pioche et entrez en
-    état |Fugue|.
+  ExtraDescription: "En état |Passion|, {PlayerName} inflige {AttackPercentage}% de\
+    \ dégâts d'attaque supplémentaires et subit {Percentage}% de dégâts d'attaque\
+    \ supplémentaires.\n|Passion| est un |État Mental|, {PlayerName} ne peut en avoir\
+    \ qu'un à la fois."
 MoreDraw:
   Description: Piochez {Level} carte{Level:plural one='' other='s'} de plus pendant
     la phase de pioche.
@@ -1309,29 +1239,6 @@ ColdHeartedSe:
     Retirez |Sang-Froid| à la fin du tour de {OwnerName}."
   Brief: "|Lance de Glace| inflige des dégâts triples aux ennemis qui ont |Froid|.\n\
     Retirez |Sang-Froid| à la fin du tour de {OwnerName}."
-Constrain:
-  Name: Inhibition
-  Description: Annule les |Boucliers| et |Barrières|.
-  Brief: Annule les |Boucliers| et |Barrières|.
-QingxingMengSe:
-  Name: Rêve Lucide
-  Brief: "Lorsque {PlayerName} débute son tour, ajoutez des cartes |rares| complètement\
-    \ aléatoire à votre main. Elles ont un |coût temporaire| de <sprite=\"ManaSprite\"\
-    \ name=\"1\">, avec |Exil|, | Éthéré| .\n{PlayerName} ne peut jouer que {Limit}|carte{Limit:plural\
-    \ one=' |rare|' other='s |rares|'} à chaque tour"
-  Description: "Lorsque {PlayerName} débute son tour, ajoutez {Level:plural one='%\
-    \ carte |rare| complètement aléatoire' other='% cartes |rares| complètement aléatoires'}\
-    \ à votre main. Elle{Level:plural one=' a' other='s ont'} un |coût temporaire|\
-    \ de <sprite=\"ManaSprite\" name=\"1\">, avec |Exil| et | Éthéré|.\n{PlayerName}\
-    \ ne peut jouer que {Limit} carte{Limit:plural one=' |rare|' other='s |rares|'}\
-    \ à chaque tour ; {Count} carte{Count:plural one=' restante' other='s restantes'}."
-QiangweiDiyuSe:
-  Name: Rose de l'Enfer
-  Description: " Chaque fois qu'une carte de base entre dans la main, infligez {Count}\
-    \ dégât{Count:plural one='' other='s'} à un ennemi aléatoire, puis augmentez les\
-    \ dégâts de {Level} point{Level:plural one='' other='s'}."
-  Brief: Chaque fois qu'une carte de base entre dans votre main, infligez des dégâts
-    à un ennemi aléatoire, puis augmentez les dégâts.
 FriendDrawSe:
   Description: "Chaque fois que la |a:compétence active| ou |u:ultime| d'une |alliée|\
     \ est utilisé, piochez {Level} carte{Level:plural one='' other='s'}.\nChaque fois\
@@ -1341,35 +1248,26 @@ FriendDrawSe:
   Brief: "Chaque fois que la |a:compétence active| ou |u:ultime| d'une |alliée| est\
     \ utilisé, piochez des cartes.\nChaque fois qu'un |u:ultime| est activé, gagnez\
     \ du mana aléatoire."
-NextTurnPassionSe:
-  Name: Philosophie du Détesté
-  Description: Lorsque {PlayerName} débute son prochain tour, entrez dans l'état |Passion|
-    et piochez {Level} carte{Level:plural one='' other='s'}.
-  Brief: Lorsque {PlayerName} débute son prochain tour, entrez dans l'état |Passion|
-    et piochez des cartes.
 PassionDrawSe:
-  Name: Tirage de Cartes d'Amour
+  Name: Mal d'Amour
   Description: Chaque fois que {PlayerName} entre dans l'état |Passion|, piochez {Level}
     carte{Level:plural one='' other='s'}.
   Brief: Chaque fois que {PlayerName} entre dans l'état |Passion|, piochez des cartes.
-PeaceBlockSe:
-  Name: Blocage Tranquille
-  Brief: Si {PlayerName} est dans l'état |Calme| à la fin de son tour, gagnez des
-    |Boucliers|.
-  Description: Si {PlayerName} est dans l'état |Calme| à la fin de son tour, gagnez
-    {Level} |Bouclier{Level:plural one='' other='s'}|.
 MoodChangeBlockSe:
-  Name: Barrière Spirituelle
+  Name: A.T. Field
   Description: Chaque fois que {PlayerName} change d'|État mental|, gagnez {Level}
     |Bouclier{Level:plural one='' other='s'}|.
   Brief: Chaque fois que {PlayerName} change d'|État mental|, gagnez des |Boucliers|.
 LunaticPassionSe:
   Name: Amour Fou
-  Description: L'augmentation des dégâts de |Passion| est modifiée à {Pourcentage}
-    %.
-  Brief: L'augmentation des dégâts de |Passion| est modifiée à {Pourcentage} %.
+  Description: "L'augmentation des dégâts de |Passion| est modifiée à {Percentage}\
+    \ %.\nTant que {PlayerName} est dans l'état |Passion|, les dégâts des cartes d'attaque\
+    \ sont |Précis|."
+  Brief: "L'augmentation des dégâts de |Passion| est modifiée à {Percentage} %.\n\
+    Tant que {PlayerName} est dans l'état |Passion|, les dégâts des cartes d'attaque\
+    \ sont |Précis|."
 ReimuSilenceSe:
-  Name: '"Sceau Fantastique -Usé-"'
+  Name: 'Sceau Fantastique -Silence-'
   Brief: Chaque fois que suffisamment de cartes sont piochées en dehors de l’étape
     de pioche, infligez des dégâts d’attaque à chaque ennemi.
   Description: "{Limit:plural one='Pour chaque carte tirée' other='Toutes les % cartes\
@@ -1379,7 +1277,7 @@ ReimuSilenceSe:
 SakuyaInvestigateSe:
   Brief: Lorsque {PlayerName} débute un tour supplémentaire, appliquez |Verrouillé|
     à chaque ennemi.
-  Name: Détective d'Arrêt du Temps
+  Name: Détective de l'Arrêt du Temps
   Description: Lorsque {PlayerName} débute un tour supplémentaire, appliquez {Level}
     |Verrouillé{Level:plural one='' other='s'}| à chaque ennemi.
 BladePowerSe:
@@ -1390,3 +1288,163 @@ BladePowerSe:
     carte d'attaque aléatoire" other="% cartes d'attaque aléatoires"} à votre main.
     {Level:plural one='Elle |coûte temporairement|' other='Elles |coûtent temporairement|'}
     {Mana}, avec |Exil| et |Éthéré|.
+KoishiUnknown:
+  Name: Imprévisible
+  Description: "L'intention de {OwnerName} est partiellement inconnue.\nDes niveaux\
+    \ supplémentaires masqueront davantage son intention."
+KnifeDamageUpSe:
+  Name: Argent Propulseur
+  Description: Les |Couteaux de lancer| infligent {Level} dégât{Level:plural one=''
+    other='s'} supplémentaire{Level:plural one='' other='s'}.
+  Brief: Les |Couteaux de lancer| infligent des dégâts supplémentaires.
+MoodEpiphany:
+  Brief: "En état |Fugue|, gagnez {Mana} et piochez une carte pour chaque carte jouée.\n\
+    Lorsque {PlayerName} finit son tour, ou lorsque {PlayCount:plural one='% carte\
+    \ est jouée' other='% cartes sont jouées'}, quittez l'état |Fugue|.\n|Fugue| est\
+    \ un |État Mental|, {PlayerName} ne peut en avoir qu'un à la fois."
+  Name: Fugue
+  Description: "En état |Fugue|, gagnez {Mana} et piochez une carte pour chaque carte\
+    \ jouée.\nLorsque {PlayerName} finit son tour, ou lorsque {Count:plural one='%\
+    \ carte est jouée' other='% cartes sont jouées'}, quittez l'état |Fugue|.\n|Fugue|\
+    \ est un |État Mental|, {PlayerName} ne peut en avoir qu'un à la fois."
+NextTurnPassion:
+  Name: Passion au Prochain Tour
+  Description: Lorsque {PlayerName} débute son prochain tour, entrez en état |Passion|
+    et piochez {Level:plural one='% carte' other='% cartes'}.
+  Brief: Lorsque {PlayerName} débute son prochain tour, entrez en état |Passion| et
+    piochez des cartes.
+UpgradePeace:
+  Name: Anattā
+  Description: Augmente le mana gagné en quittant l'état |Calme|.
+  Brief: Augmente le mana gagné en quittant l'état |Calme|.
+Inspiration:
+  Name: Inspiration
+  Description: Lorsque {PlayerName} a {TriggerLevel} |Inspiration{TriggerLevel:plural
+    one='' other='s'}|, entrez en état |Fugue|.
+  Brief: Lorsque {PlayerName} a {TriggerLevel} |Inspiration{TriggerLevel:plural one=''
+    other='s'}|, entrez en état |Fugue|.
+Tired:
+  Name: Fatigue
+  Description: "Seule{Limit:plural one='' other='s'} {Limit} carte{Limit:plural one='\
+    \ peut être jouée' other='s peuvent être jouées'} ce tour-ci.\n({Count:plural\
+    \ one='% carte restante' other='% cartes restantes'}.)"
+  ExtraDescription: "Seule{Limit:plural one='' other='s'} {Limit} carte{Limit:plural\
+    \ one=' peut être jouée' other='s peuvent être jouées'} ce tour-ci. ({Count:plural\
+    \ one='% carte restante' other='% cartes restantes'}.)\n{SelfName} est inactive\
+    \ et ne sera supprimée qu'après le tour où elle a été activée."
+GainInspirationSe:
+  Description: "Lorsque {PlayerName} finit son tour, ajoutez {Level} |Eureka!| à la\
+    \ pioche.\n"
+  Name: Inspiration Inépuisable
+  Brief: "Lorsque {PlayerName} finit son tour, ajoutez des |Eureka!| à la pioche.\n"
+CloseEyeSe:
+  Name: Œil Fermé
+  Description: "Les intentions de l'ennemi sont inconnues.\nTours restants : {Level}"
+  Brief: Les intentions de l'ennemi sont inconnues pendant un moment.
+KoishiDnaSe:
+  Name: Défaut d'ADN
+  Description: Lorsque {PlayerName} débute son tour, ajoutez {Level} |Transcription{Level:plural
+    one='' other='s'} d'ADN| à la main avec |Exil| et |Éthéré|.
+  Brief: Lorsque {PlayerName} débute son tour, ajoutez des |Transcriptions d'ADN|
+    à la main avec |Exil| et |Éthéré|.
+ButterflyDreamSe:
+  Name: Rêve du Papillon
+  Brief: Lorsque {PlayerName} débute son tour, ajoutez des cartes rares |p:complètement
+    aléatoires| à la main. Ces cartes ont |Exil|, |Éthéré| et le mana de n'importe
+    quelle couleur peut être dépensé pour payer leur coût en mana.
+  Description: Lorsque {PlayerName} débute son tour, ajoutez {Level} carte{Level:plural
+    one=' rare' other='s rares'} |p:complètement aléatoire{Level:plural one='' other='s'}|
+    à la main. {Level:plural one='Cette carte a' other='Ces cartes ont'} |Exil|, |Éthéré|
+    et le mana de n'importe quelle couleur peut être dépensé pour payer {Level:plural
+    one='son' other='leur'} coût en mana.
+KoishiPhoneSe:
+  Name: Appel Terriblement Mignon
+  Description: "Pour chaque carte d'attaque jouée, effectuez {Level} |Attaque{Level:plural\
+    \ one=' Consécutive' other='s Consécutives'}|.\nS'il n'y a pas de cartes |Consécutives|\
+    \ dans la pioche, jouez à la place |Dring-Dring|."
+  Brief: "Pour chaque carte d'attaque jouée, effectuez des |Attaques Consécutives|.\n\
+    S'il n'y a pas de cartes |Consécutives| dans la pioche, jouez à la place |Dring-Dring|."
+DreamExpressSe:
+  Name: Rêve Express
+  Description: Lorsque {PlayerName} finit son tour, |Rêve| {Level}, puis infligez
+    des dégâts à chaque ennemi égaux à deux fois {Level:plural one='le coût total
+    de la carte |Rêvée|' other='la somme des coûts totaux des cartes |Rêvées|'}.
+BailianMagicSe:
+  Brief: Ce tour-ci, les prochaines cartes |Pouvoir| seront jouées deux fois.
+  Name: Mantra Démoniaque
+  Description: Ce tour-ci, {Level:plural one='la prochaine carte |Pouvoir| sera jouée'
+    other='les % prochaines cartes |Pouvoir| seront jouées'} deux fois.
+JinziDoppelgangerSe:
+  Name: Doppelgänger du Siècle
+  Brief: À chaque tour, Les premières cartes jouées par {PlayerName} sont jouées deux
+    fois.
+  Description: À chaque tour, {Level:plural one='La première carte jouée' other='Les
+    % premières cartes jouées'} par {PlayerName} {Level:plural one='est jouée' other='sont
+    jouées'} deux fois. ({Count} restante{Count:plural one='' other='s'})
+UpgradeAllHandSe:
+  Name: Verrou Psychique
+  Description: Lorsque {PlayerName} débute son prochain tour, |Améliorez| chaque carte
+    en main.
+  Brief: Lorsque {PlayerName} débute son prochain tour, |Améliorez| chaque carte en
+    main.
+  ExtraDescription: "Lorsque {PlayerName} débute son prochain tour, |Améliorez| chaque\
+    \ carte en main.\n{SelfName} est inactif et ne sera supprimé qu'après le tour\
+    \ où il sera résolu."
+Grace:
+  Name: Faveur Divine
+  Description: "|Faveur Divine| compte comme |Puissance| et |Esprit|, et disparaît\
+    \ à chaque fois qu'une carte est jouée ou qu'une |Carte Sort| est activée."
+  Brief: "|Faveur Divine| compte comme |Puissance| et |Esprit|, et disparaît à chaque\
+    \ fois qu'une carte est jouée ou qu'une |Carte Sort| est activée."
+ReimuGraceSe:
+  Name: Providence de Hakurei
+  Description: Lorsque {PlayerName} débute son tour, gagnez {Level} |Faveur{Level:plural
+    one='' other='s'} Divine{Level:plural one='' other='s'}|.
+  Brief: Lorsque {PlayerName} débute son tour, gagnez de la |Faveur Divine|.
+ReimuEvilTerminatorSe:
+  Name: Exterminatrice Experte
+  Description: À chaque fois qu'un ennemi est vaincu, gagnez {Mana}.
+  Brief: À chaque fois qu'un ennemi est vaincu, gagnez du mana.
+AutoQumobangSe:
+  Name: Bâton de Purification de Rage
+  Description: "Piochez {Level} carte{Level:plural one=' supplémentaire' other='s\
+    \ supplémentaires'} pendant l'étape de pioche.\nTours restants : {Count}"
+  Brief: Piochez plus de cartes pendant l'étape de pioche des prochains tours.
+CommonFireSe:
+  Name: Pouvoir de l'Ordinaire
+  Description: Lorsqu'une carte commune est jouée, {OwnerName} gagne {Level} |Puissance{Level:plural
+    one=' Temporaire' other='s Temporaires'}|.
+  Brief: Lorsqu'une carte commune est jouée, {OwnerName} gagne de la |Puissance Temporaire|.
+SelfControlSe:
+  Name: Maîtrise de Soi
+  Description: Lorsque {PlayerName} finit son tour, gagnez {Level} |Puissance{Level:plural
+    one='' other='s'}| si dans l'état |Passion|, ou {Count} |Bouclier{Count:plural
+    one='' other='s'}| si dans l'état |Calme|.
+  Brief: Lorsque {PlayerName} finit son tour, gagnez de la |Puissance| si dans l'état
+    |Passion|, ou du |Bouclier| si dans l'état |Calme|.
+EnemyVulnerable:
+  Description: Une fois que tous les ennemis ont joué leur tour, {PlayerName} gagne
+    {Level} |Vulnérable{Level:plural one='' other='s'}|.
+  Name: Vulnérable Bientôt
+MaxHandSe:
+  Description: La taille maximale de la main augmente à {MaxHand}.
+  Name: Assemblée des Fées
+  Brief: La taille maximale de la main augmente à {MaxHand}.
+EnemyLockedOn:
+  Name: Verrouillé Bientôt
+  Description: Une fois que tous les ennemis ont joué leur tour, {PlayerName} gagne
+    {Level} |Verrouillé{Level:plural one='' other='s'}|.
+TimeMagicSe:
+  Name: Magie du Temps
+  Description: "Lorsque {PlayerName} débute un tour supplémentaire, choisissez {Level}\
+    \ parmis {Limit} cartes communes |p:complètement aléatoires| et ajoutez-l{Level:plural\
+    \ one='a' other='es'} à votre main. {Level:plural one='Elle a' other='Elles ont'}\
+    \ |Exil| et |Éthéré|, et le mana de n'importe quelle couleur peut être dépensé\
+    \ pour payer {Level:plural one='son coût' other='leur coût'}, qui est réduit de\
+    \ {Mana}.\n"
+KoishiUltimateSe:
+  Name: Éveil du Vrai Soi
+  Description: Lorsque {PlayerName} débute son tour, jouez immédiatement {Level:plural
+    one='la première carte' other='les % premières cartes'} de la pile.
+  Brief: Lorsque {PlayerName} débute son tour, jouez immédiatement les premières cartes
+    de la pile.

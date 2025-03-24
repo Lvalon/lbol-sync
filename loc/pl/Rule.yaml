@@ -28,7 +28,7 @@ DamageType:
     \ w interakcje z większością czynników. \"Bezpośrednie Obrażenia\" można zredukować\
     \ Bokiem i Barierą, ale utrata życia już nie.\nTo byłoby zbyt uciążliwe, aby wymienić\
     \ wszystkie przypadki pierwszych dwóch typów obrażeń, więc tekst nie będzie ich\
-    \ rozróżniał. Na chłopski rozum, obrażenia niepochodzące od ataków są \"Bezpośrednimi\
+    \ rozróżniał. Generalnie, obrażenia niepochodzące od ataków są \"Bezpośrednimi\
     \ Obrażeniami\"."
 CardPool:
   Name: Pula Kart
@@ -52,7 +52,7 @@ CardPool:
     \ ma <sprite=\"ManaSprite\" name=\"U\">, nawet jeśli mógłbyś załacić za nią za\
     \ pomocą <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\">.\n\
     \nP.S.\n|Pusta Karta|, jeden ze |Lśniących Eksponatów|, pozwoli ci znaleźć karty\
-    \ z |p:każdego koloru|.\nKarty o koszcie 5 lub więcej posiadające ogólny komponent\
+    \ z |p:każdego koloru|.\nKarty o koszcie wyższym niż 5 posiadające ogólny komponent\
     \ kosztu |d:(<sprite=\"ManaSprite\" name=\"1\">, <sprite=\"ManaSprite\" name=\"\
     2\"> itd.)| nadal mogą być znalezione, nawet jeśli nie ma wystarczająco many w\
     \ |bazie many| aby ją zagrać, gdyż istnieją sposoby, aby obniżyć ich cenę."
@@ -117,3 +117,52 @@ BattleFlow:
     \ (To jedynie poprzez tak skomplikowaną demonstrację doświadczenie gracza będzie\
     \ takie, jako powinno.)\n"
   Name: Sekwencja Walki i Tury
+PlayCard:
+  Description: "Aktualizacja Koishi wprowadziła mechanikę gry Kartami Reakcji. Działają\
+    \ one zgodnie z poniższymi zasadami, ale szczegóły mogą się zmienić wraz z dalszymi\
+    \ aktualizacjami.\n\n1. Normalne zagrywanie karty oraz aktywacja Karty Reakcji\
+    \ to dwie różne akcje, podobnie do naturalnych tur i dodatkowych tur. Generalnie,\
+    \ Karta Reakcji będzie się zachowywała podobnie do normalnej zagranej karty. \n\
+    2. Karty Reakcji nie aktywują efektów, które zwyczajowo są wrażliwe na normalne\
+    \ zagranie karty, takich jak limit kart wrogiej Remilii, liczniki kart \"Koniec\
+    \ Nieprzemijającej Nocy\", \"Pijaństwo\", \"Zachwycający Letni Lód\" oraz liczników\
+    \ eksponatów takich jak \"Srebny Kieszonkowy Zegarek\". \n3. Aktywowane Karty\
+    \ Reakcji będą brały za cel tego samego wroga, co wcześniej zagrana normalna karta.\
+    \ Jeśli cel jest nieprawidłowy, losowy wróg zostanie wybrany. Dotyczy to głównie\
+    \ kart ataku. \n4. Karty Reakcji nie zużywają many. Jednakże, jeśli istnieją dodatkowe\
+    \ efekty, które normalnie zapobiegły by zagranie karty, aktywacja nie powiedzie\
+    \ się i karta zostanie umieszczona w stosie zrzutek. (Efekty takie jak Niegrywalna,\
+    \ niewystarczająca ilość złota itp.) \n5. Jeśli Karta Reakcji ma efekt, który\
+    \ ma wstępne wymagania jak na karcie \"Fabrykacja Wiadomości\", ten efekt mógłby\
+    \ być anulowany jeśli karta została by zagrana normalnie, ale w przypadku gry\
+    \ jest ona zagrana jako Karta Reakcji, anulowanie jest niemożliwe. \n6. Karty\
+    \ Reakcji zawsze zostaną przerwane przez koniec walki, nawet jeśli karta, która\
+    \ byłaby zagrana, miała by efekty uleczenia zdrowia lub podobne. \n7. Interakcja\
+    \ z kartami o koszcie X: Zagrane Karty Reakcji uznawane są za zagrane z kosztem\
+    \ 0."
+  Name: Używanie Kart Reakcji
+PlayTwice:
+  Name: Granie Kat Dwukrotnie
+  Description: "Specjalnym przypadkiem Karty Reakcji jest \"zagranie dwukrotne\" zawarte\
+    \ w efektach karty. Działania ono na poniższych zasadach.\n\n1. Ten efekt jest\
+    \ aplikowany tylko do normalnych zagrań, co znaczy, że jeśli ta karta jest zagrana\
+    \ jako Karta Reakcji, nie zostanie ona zagrana dwukrotnie.\n2. W szczególności:\
+    \ Kiedy wykonywane jest normalne zagranie karty, która zostanie zagrana drugi\
+    \ raz, jej zdjęcie jest wykonywane przed zagraniem. Po rozpatrzeniu wszystkich\
+    \ efektów pierwszego zagrania, zdjęcie zostanie zagrane i następnie usunięte z\
+    \ walki.\n3. Zdjęcie jest czymś innym od normalnych Kopii kart. Zasady, który\
+    \ odnosiłyby się do Kopii nie są brane pod uwagę przy zdjęciach.\nPozytywy dla\
+    \ gracza: Gracz może użyć Ultimate'a wspólnika dwukrotnie, użyć narzędzia dwukrotnie\
+    \ przy wykorzystaniu tylko jednego użycia, oraz może użyć \"Pożerania Historii\"\
+    \ dwukrotnie.\nNegatywy dla gracza: Kopia wspólnika nie może zostać otrzymana\
+    \ w trakcie przywoływania wspólnika, oraz Przyrost na kartach nie może zostać\
+    \ aktywowany dwukrotnie.\nPowodem dla którego jest to rozwiązane inaczej niż w\
+    \ Slay the Spire są wspólnicy. Nie chciałbyś przywołać \"Daiyousei, Żwawej Asystentki\"\
+    , tylko po to by natychmiast użyć jej Czynną Zdolność.\n4. Gracz nie może otrzymać\
+    \ zdjęcia. Dla przykładu, gry karta z Echo zostanie zagrana dwukrotnie, zdjęcie\
+    \ nie wygeneruje kopii.\n5. Interakcja z dodatkowymi turami: Zdjęcia \"Spaceru\
+    \ w Czasie\" nie będą miały efektu, a większość innych kart z dodatkowymi turami,\
+    \ będzie generować dwie dodatkowe tury i zakończą jedynie aktualną turę. (Jeszcze\
+    \ nie zdecydowano, czy jest to zbyt potężne)\n6. Interakcja z kartami o koszcie\
+    \ X: Zdjęcia dziedziczą zapłacony koszt oryginalnie zagranej karty, i nastąpią\
+    \ dwie pełne aktywacje."

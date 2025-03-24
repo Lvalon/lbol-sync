@@ -136,9 +136,6 @@ Grow:
   Description: 'When played, improve this card by its |Growth| effect until end of
     combat.'
 
-GamerunInitial:
-  Name: Game Run Initial
-  Description: Mark for Game Run Initial (Debug).
 Echo:
   Name: Echo
   Description: After this card is played, if it isn't a |Copy|, add a copy to the
@@ -183,21 +180,14 @@ Battlefield:
     \ discard pile and |Exile|.\nIt doesn't refer to cards that have been removed\
     \ from combat, such as played |Ability| cards.\nIt also doesn't refer to cards\
     \ in the library."
-Magic:
-  Name: Magic
-  Description: Once a certain value is reached, it can be spent to activate a doll's
-    |Control Skill|.
 Deploy:
-  Description: "Set a doll on the battlefield.\nIf all slots are full, the oldest\
-    \ doll will Exit and activate its |Control Skill|."
+  Description: "Set a doll on the battlefield.\nIf all slots are full, this has no\
+    \ effect."
   Name: Deploy
-Leave:
-  Name: Exit
-  Description: Activate the doll's |Control Skill| and remove it from the battlefield.
 NaturalTurn:
   Name: Natural Turn
   Description: "|Natural Turn| as opposed to an Extra Turn.\nEach side only gets one\
-    \ |Natural Turn| for each round in combat."
+    \ |Natural Turn| for each round."
 HybridCost:
   Name: Hybrid Cost
   Description: Either mana color can be used to pay this |Hybrid Cost|.
@@ -212,3 +202,37 @@ Plentiful:
   Description: "When drawn, gain a certain amount of mana.\nCan only be triggered\
     \ once per turn."
   Name: Overflow
+EternalEcho:
+  Description: After this card is played, if it isn't a |Copy|, add a copy to the
+    hand that has |Exile|.
+  Name: Permanent Echo
+FollowAttack:
+  Name: Follow-Up Attack
+  Description: Select the first |Follow-Up Card| from the draw pile, activate it in
+    addition to this card's effects.
+FollowCard:
+  Name: Follow-Up Card
+  Description: '|Follow-Up Cards| can be activated from the draw pile as additional
+    effects.'
+DreamCard:
+  Name: Dream Card
+  Description: After shuffling, choose one of the |Dream Cards| and put it into the
+    hand.
+Dream:
+  Description: "Put the top X cards from the draw pile into the discard pile, they\
+    \ become |Dream Cards|.\nAfter shuffling, choose one of the |Dream Cards| and\
+    \ put it into the hand."
+  Name: Dream X
+Kicker:
+  Description: "Extra mana may be used to play this card.\n(Set cost in the lower\
+    \ left corner mana panel)"
+  Name: Kicker X
+Promote:
+  Description: "Enhance a doll.\nChoose one of 3 random enhancements to activate."
+  Name: Promote
+Yinyang:
+  Name: Yin-Yang Orb Card
+  Description: This is a Yin-Yang Orb card.
+GamerunInitial:
+  Name: Initial Cards
+  Description: The Initial Card keyword won't be shown to the Player.

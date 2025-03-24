@@ -1,5 +1,9 @@
+using System.Collections.Generic;
 using JetBrains.Annotations;
 using LBoL.Core;
+using LBoL.Core.Battle;
+using LBoL.Core.Battle.BattleActions;
+using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 
 namespace LBoL.EntityLib.Exhibits.Common;
@@ -28,6 +32,26 @@ public sealed class TiangouYuyi : Exhibit, IMapModeOverrider
 	protected override void OnRemoved(PlayerUnit player)
 	{
 		GameRun.RemoveMapModeOverrider(this);
+	}
+
+	protected override void OnEnterBattle()
+	{
+		ReactBattleEvent(Battle.Player.TurnStarted, OnPlayerTurnStarted);
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
+	}
+
+	private IEnumerable<BattleAction> OnPlayerTurnStarted(GameEventArgs args)
+	{
+		if (Battle.Player.TurnCounter == 1)
+		{
+			NotifyActivating();
+			yield return new ApplyStatusEffectAction<Graze>(Owner, Value1);
+			Blackout = true;
+		}
 	}
 
 	public void OnEnteredWithMode()

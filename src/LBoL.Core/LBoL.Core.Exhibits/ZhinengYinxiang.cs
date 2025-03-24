@@ -14,8 +14,6 @@ namespace LBoL.Core.Exhibits;
 [UsedImplicitly]
 public sealed class ZhinengYinxiang : Exhibit
 {
-	private string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
-
 	[UsedImplicitly]
 	public string HoldedCard => TryGetGameRunCard()?.Name;
 
@@ -104,7 +102,13 @@ public sealed class ZhinengYinxiang : Exhibit
 			{
 				yield return new MoveCardToDrawZoneAction(card, DrawZoneTarget.Top);
 			}
+			Blackout = true;
 		}
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
 	}
 
 	public override IEnumerable<Card> EnumerateRelativeCards()

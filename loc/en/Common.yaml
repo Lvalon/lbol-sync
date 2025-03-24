@@ -19,7 +19,6 @@ Game:
 
   DrawZoneInOrder: Draw Pile (Ordered)
   DrawZoneOutOfOrder: Draw Pile (Unordered)
-  PowerPoint: Power
   Title: 'Touhou: Lost Branch of Legend'
   NextSkip: Skip Rewards
   Next: Forward
@@ -53,6 +52,10 @@ Game:
   BottomSuffix: (Bottom)
   TopBottomSuffix: (Top/Bottom)
   UnknownCard: Unknown Card
+  OtherCards: Other Card 
+  FollowCardOnly: Show Follow-Up Cards
+  DreamCardOnly: Show Dream Cards
+  IllustratorOrder: Illustrator
 UI:
   Display: Show
   Hide: Hide
@@ -169,7 +172,6 @@ StartGame:
     \ don't need my help? Hmph!"
 Museum:
   UpgradedFilter: Upgraded
-  UnlockAndReveal: Cards Seen
   Rarity: Rarity
   ManaCost: Total Cost
   Character: Characters
@@ -185,6 +187,7 @@ Museum:
     T7: Event & Other
 
 
+    T8: Final Act
   UnRevealCard: Unknown Card
   UnRevealExhibit: Unknown Exhibit
   LockExhibit: Locked Exhibit
@@ -204,6 +207,13 @@ Museum:
     \ colors you want and <sprite=\"ManaSprite\" name=\"P\">.\ne.g.: For white/blue\
     \ cards, click on <sprite=\"ManaSprite\" name=\"W\">, <sprite=\"ManaSprite\" name=\"\
     U\">, <sprite=\"ManaSprite\" name=\"P\">."
+  AllCards: All Cards
+  RevealDescription: Seeing a card in game is enough for it to count as seen, regardless
+    if it's selected or purchased.
+  Revealed: Seen
+  UnRevealed: Unseen
+  Increase: Ascending
+  Decrease: Descending
 Setting:
   Main: General
   Preference: Gameplay
@@ -310,6 +320,9 @@ Setting:
     \ pile, the top and bottom cards of that pile will also be highlighted.\n\nCan\
     \ be enabled by pressing the \"Show Enemy Order\" key."
   TurboPlaying: Animation Speed {0}x
+  SystemCursor: System
+  LbolCursor: Built-In
+  Cursor: Cursor Style
 System:
   ReenterStation: Restart Level
   ResumeGame: Resume Game
@@ -384,6 +397,8 @@ Reward:
   AbandonMaxHp: Gain {0} Maximum Life
 
   Money: '{0} Money'
+  RemoveCard: Prepare
+  RemoveCardDescription: Remove a card. Cannot select Basic or Misfortune cards.
 CardDetail:
   UpgradeYes: Upgraded
   UpgradeNo: Base
@@ -462,7 +477,7 @@ Tooltip:
     Name: Draw Pile
     Description: |-
       During your draw step, you draw {0} cards from your draw pile. |d:(Your draw step happens at the start of each turn, before start of turn effects.)|
-      Whenever your draw pile is empty, the cards in the discard pile are shuffled back into your draw pile.
+      If your draw pile is empty, the cards in the discard pile are shuffled back into your draw pile.
 
       Click to see what cards are left in your draw pile. |This does not reveal the order of the cards in your draw pile|.
 
@@ -572,9 +587,9 @@ BattleHint:
   Next: Next
   DontShow: Show No Hints
   Detailed: Show Detailed Hints
-  Intro: "Welcome to Lunar Capital Exposition! Try your best to find the Lost Branch\
-    \ of Legend!\nIf you've played other deckbuilding games before, you can choose\
-    \ |Brief Hints| to only display hints about this game's unique mechanics.\nSubsequent\
+  Intro: "Welcome to Lunar Capital Expo! Try your best to find the Lost Branch of\
+    \ Legend!\nIf you've played other deckbuilding games before, you can choose |Brief\
+    \ Hints| to only display hints about this game's unique mechanics.\nSubsequent\
     \ gameplay hints will also follow this preference. You can adjust the gameplay\
     \ hints settings in the settings panel at any time."
   Mana: "Right click on a card to view its details. (This also works for most other\
@@ -639,8 +654,9 @@ ErrorChat:
   CardCharm: I feel confused.
   LowLoyalty: I don't have enough Unity with this teammate.
   CardHuiye: Time is up.
-  CardJinzi: The doppelganger has done enough.
   NoAbilityCardInHand: There are no ability cards in the hand.
+  Tired: I'm so exhausted...
+  LowMagic: This doll doesn't have enough Magic.
 Explain:
   Title: Note
   LoseShinning: You can always find cards exclusive to the character you're playing
@@ -750,6 +766,13 @@ Chat:
   LazyRabbit: Tama's really useless... Now I have to stop lazing around.
   Limao1: I heard the food at the shrine on the summit is great!
   Limao2: Let's see if I'm using this skill right...
+  YaTiangou1: Too slow!
+  YaTiangou2: An opening!
+  RinKoishi2: Ouch! You're too cruel, {0}~
+  RinKoishi1: Miss {0} is so cute! I want to take her home with me!
+  LongPaper: Special delivery for {0}! Read all about it!
+  LongPlace: Your Home
+  LongPaperPlayer: "???\nWho reads this trash?"
 TopInfo:
   Original: 'Original:'
   Artist: 'Arrangement:'
@@ -842,3 +865,5 @@ Ultimate:
   OncePerBattle: Can only be used once per combat
   ConsumePower: 'Power Cost <sprite="Point" name="Power">: {0}'
   MaxPower: 'Max Charges: {0}'
+SelectCard:
+  DreamCardsToHand: 'Dream: Put up to 1 card into the hand'

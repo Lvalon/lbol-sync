@@ -25,6 +25,7 @@ public sealed class PulpFiction : Exhibit
 		}
 		int counter = Counter - 1;
 		Counter = counter;
+		Blackout = true;
 		if (Battle.DrawZone.Count <= 0)
 		{
 			yield break;
@@ -46,5 +47,6 @@ public sealed class PulpFiction : Exhibit
 		{
 			Counter = 0;
 		}
+		Blackout = false;
 	}
 }

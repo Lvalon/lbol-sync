@@ -29,13 +29,16 @@ public class GameEntry : MonoBehaviour
 	private static PlatformHandler _platformHandler;
 
 	[SerializeField]
-	private RawImage alioth;
+	private RawImage aliothStudio;
 
 	[SerializeField]
 	private RawImage shanghaiAlice;
 
 	[SerializeField]
 	private AudioMixer audioMixer;
+
+	[SerializeField]
+	private Texture2D cursorTexture;
 
 	[SerializeField]
 	private bool showIntro;
@@ -77,9 +80,9 @@ public class GameEntry : MonoBehaviour
 		UnityEngine.Object.DontDestroyOnLoad(gameObject);
 		gameObject.AddComponent<PlatformHandlerRunner>().PlatformHandler = _platformHandler;
 		DOTween.Init().SetCapacity(300, 30);
-		alioth.gameObject.SetActive(value: true);
+		aliothStudio.gameObject.SetActive(value: true);
 		shanghaiAlice.gameObject.SetActive(value: true);
-		alioth.color = alioth.color.WithA(0f);
+		aliothStudio.color = aliothStudio.color.WithA(0f);
 		shanghaiAlice.color = shanghaiAlice.color.WithA(0f);
 		StartAsync();
 	}
@@ -101,8 +104,8 @@ public class GameEntry : MonoBehaviour
 
 	private Sequence FadeIn()
 	{
-		return DOTween.Sequence().Append(alioth.DOFade(1f, 0.6f)).AppendInterval(1.2f)
-			.Append(alioth.DOFade(0f, 0.6f))
+		return DOTween.Sequence().Append(aliothStudio.DOFade(1f, 0.6f)).AppendInterval(1.2f)
+			.Append(aliothStudio.DOFade(0f, 0.6f))
 			.Append(shanghaiAlice.DOFade(1f, 0.6f))
 			.AppendInterval(1.2f);
 	}
@@ -165,6 +168,7 @@ public class GameEntry : MonoBehaviour
 			return;
 		}
 		Application.wantsToQuit += GameMaster.OnWantsToQuit;
+		GameMaster.InitialCursor(cursorTexture);
 		GameMaster.StartupEnterMainMenu(saveIndex);
 	}
 }

@@ -106,6 +106,7 @@ public sealed class ShopStation : Station
 			Card card = Stage.SupplyShopCard(cardItem.Content, ShopCardIds);
 			ShopCards[num] = new ShopItem<Card>(GameRun, card, GetPrice(card, isDiscounted: false));
 		}
+		RefreshAfterBought();
 	}
 
 	public IEnumerator BuyExhibitRunner(ShopItem<Exhibit> exhibitItem)
@@ -133,6 +134,7 @@ public sealed class ShopStation : Station
 			Exhibit shopExhibit = Stage.GetShopExhibit(shopOnly: false);
 			ShopExhibits[index] = new ShopItem<Exhibit>(GameRun, shopExhibit, GetPrice(shopExhibit));
 		}
+		RefreshAfterBought();
 	}
 
 	public void UpgradeDeckCard(Card card)
@@ -146,6 +148,7 @@ public sealed class ShopStation : Station
 		gameRun.Stats.ShopConsumed += UpgradeDeckCardPrice;
 		gameRun.UpgradeDeckCard(card, triggerVisual: true);
 		CanUseCardService = false;
+		RefreshAfterBought();
 	}
 
 	public void RemoveDeckCard(Card card)
@@ -161,6 +164,19 @@ public sealed class ShopStation : Station
 		CanUseCardService = false;
 		int shopRemoveCardCounter = gameRun.ShopRemoveCardCounter + 1;
 		gameRun.ShopRemoveCardCounter = shopRemoveCardCounter;
+		RefreshAfterBought();
+	}
+
+	public void RefreshAfterBought()
+	{
+		foreach (ShopItem<Card> shopCard in ShopCards)
+		{
+			shopCard.Content.NotifyChanged();
+		}
+		foreach (ShopItem<Exhibit> shopExhibit in ShopExhibits)
+		{
+			shopExhibit.Content.NotifyChanged();
+		}
 	}
 
 	internal override StationRecord GenerateRecord()

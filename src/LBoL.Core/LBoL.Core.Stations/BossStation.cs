@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using LBoL.Core.SaveData;
 using LBoL.Core.Units;
 using UnityEngine;
@@ -32,6 +33,11 @@ public class BossStation : BattleStation
 		}
 		int money = GameRun.ModifyMoneyReward(num);
 		AddRewards(StationReward.CreateMoney(money), Stage.GetBossCardReward());
+		int level = Stage.Level;
+		if ((level == 1 || level == 2) && GameRun.BaseDeckInBossRemoveReward.Any())
+		{
+			AddReward(StationReward.CreateRemoveCard());
+		}
 		GameRun.StationRewardGenerating.Execute(new StationEventArgs
 		{
 			Station = this,

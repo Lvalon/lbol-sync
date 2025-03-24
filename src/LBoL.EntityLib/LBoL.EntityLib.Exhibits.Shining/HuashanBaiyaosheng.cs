@@ -15,6 +15,11 @@ public sealed class HuashanBaiyaosheng : ShiningExhibit
 		ReactBattleEvent(Battle.Player.TurnStarted, OnPlayerTurnStarted);
 	}
 
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
+	}
+
 	private IEnumerable<BattleAction> OnPlayerTurnStarted(GameEventArgs args)
 	{
 		switch (Battle.Player.TurnCounter)
@@ -30,6 +35,7 @@ public sealed class HuashanBaiyaosheng : ShiningExhibit
 		case 3:
 			NotifyActivating();
 			yield return new ApplyStatusEffectAction<TempFirepower>(Battle.Player, Value2);
+			Blackout = true;
 			break;
 		}
 	}

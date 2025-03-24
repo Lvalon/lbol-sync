@@ -12,7 +12,7 @@ namespace LBoL.EntityLib.Cards.Character.Koishi;
 public sealed class LunaticPassion : Card
 {
 	[UsedImplicitly]
-	public int Percentage => 100;
+	public int Percentage => 150;
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{

@@ -27,6 +27,11 @@ public sealed class WanglingTideng : Exhibit
 		HandleBattleEvent(Battle.Player.DamageTaking, OnPlayerDamageTaking);
 	}
 
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
+	}
+
 	private void OnBattleStarted(GameEventArgs args)
 	{
 		Counter = 0;
@@ -44,6 +49,7 @@ public sealed class WanglingTideng : Exhibit
 				Counter = 1;
 				args.DamageInfo = damageInfo.ReduceActualDamageBy(num);
 				args.AddModifier(this);
+				Blackout = true;
 			}
 		}
 	}

@@ -21,7 +21,7 @@ public sealed class MoonWorldSe : StatusEffect
 		bool flag = false;
 		for (; i < Level; i++)
 		{
-			List<Card> list = Battle.HandZone.Where((Card card3) => !card3.IsPurified && card3.Cost.HasTrivial).ToList();
+			List<Card> list = Battle.HandZone.Where((Card card3) => !card3.IsPurified && card3.Cost.HasTrivialOrHybrid).ToList();
 			if (list.Count > 0)
 			{
 				Card card = list.Sample(GameRun.BattleRng);

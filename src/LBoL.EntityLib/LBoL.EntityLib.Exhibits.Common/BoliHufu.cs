@@ -19,5 +19,11 @@ public sealed class BoliHufu : Exhibit
 	{
 		NotifyActivating();
 		yield return new ApplyStatusEffectAction<Amulet>(Owner, Value1);
+		Blackout = true;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
 	}
 }

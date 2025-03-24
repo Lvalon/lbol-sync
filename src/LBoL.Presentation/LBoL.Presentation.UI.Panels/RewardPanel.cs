@@ -304,6 +304,36 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 			_rewardWidgets.Remove(rewardWidget);
 			UnityEngine.Object.Destroy(rewardWidget.gameObject);
 			break;
+		case StationRewardType.RemoveCard:
+		{
+			List<Card> list = GameRun.BaseDeckInBossRemoveReward.ToList();
+			if (list.Count > 0)
+			{
+				ShowCardsPanel panel = UiManager.GetPanel<ShowCardsPanel>();
+				yield return panel.ShowAsync(new ShowCardsPayload
+				{
+					Name = "Game.Deck".Localize(),
+					Description = "Cards.RemoveTips".Localize(),
+					Cards = list,
+					CanCancel = true,
+					InteractionType = InteractionType.Remove
+				});
+				if (!panel.IsCanceled)
+				{
+					Card selectedCard = panel.SelectedCard;
+					GameRun.RemoveDeckCard(selectedCard);
+					_rewardWidgets.Remove(rewardWidget);
+					UnityEngine.Object.Destroy(rewardWidget.gameObject);
+				}
+			}
+			else
+			{
+				Debug.LogWarning("No card is non-basic and non-misfortune, should not generate remove card reward.");
+				_rewardWidgets.Remove(rewardWidget);
+				UnityEngine.Object.Destroy(rewardWidget.gameObject);
+			}
+			break;
+		}
 		default:
 			throw new ArgumentOutOfRangeException();
 		}

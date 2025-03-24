@@ -16,5 +16,6 @@ public enum Locale
 	Vi,
 	It,
 	De,
-	Uk
+	Uk,
+	Hu
 }

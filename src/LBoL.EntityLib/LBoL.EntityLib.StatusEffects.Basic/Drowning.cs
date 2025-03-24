@@ -12,8 +12,6 @@ public sealed class Drowning : StatusEffect
 {
 	private bool _isPlayer;
 
-	private string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
-
 	public override string UnitEffectName => "DrowningLoop";
 
 	protected override string GetBaseDescription()

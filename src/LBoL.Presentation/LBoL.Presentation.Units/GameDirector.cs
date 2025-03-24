@@ -63,6 +63,8 @@ public class GameDirector : Singleton<GameDirector>
 
 	private const float DefaultShakeScale = 0.08f;
 
+	private static Vector3 _cameraOffset;
+
 	private static readonly List<EffectWidget> DoremyEnvironmentEffects = new List<EffectWidget>();
 
 	private const float MaxFrameTime = 0.25f;
@@ -101,6 +103,7 @@ public class GameDirector : Singleton<GameDirector>
 			}
 		}
 		SetTimeStep();
+		_cameraOffset = CameraController.MainCamera.transform.localPosition;
 	}
 
 	public void EnterBattle(BattleController battle)
@@ -280,33 +283,6 @@ public class GameDirector : Singleton<GameDirector>
 		ClearDoremyEnvironment();
 	}
 
-	public static void RevealAll()
-	{
-		foreach (UnitView enemyUnitView in Singleton<GameDirector>.Instance.EnemyUnitViews)
-		{
-			enemyUnitView.IsHidden = false;
-		}
-		RevealPlayer();
-	}
-
-	public static void HideAll()
-	{
-		foreach (UnitView enemyUnitView in Singleton<GameDirector>.Instance.EnemyUnitViews)
-		{
-			enemyUnitView.IsHidden = true;
-		}
-		HidePlayer();
-	}
-
-	public static void RevealPlayer()
-	{
-		UnitView playerUnitView = Singleton<GameDirector>.Instance.PlayerUnitView;
-		if ((bool)playerUnitView)
-		{
-			playerUnitView.IsHidden = false;
-		}
-	}
-
 	public static void HidePlayer()
 	{
 		UnitView playerUnitView = Singleton<GameDirector>.Instance.PlayerUnitView;
@@ -316,21 +292,53 @@ public class GameDirector : Singleton<GameDirector>
 		}
 	}
 
-	public static void RevealEnemy(int index)
+	public static void HideAll()
+	{
+		HidePlayer();
+		foreach (UnitView enemyUnitView in Singleton<GameDirector>.Instance.EnemyUnitViews)
+		{
+			enemyUnitView.IsHidden = true;
+		}
+	}
+
+	public static void RevealPlayer(bool withStatus)
+	{
+		UnitView playerUnitView = Singleton<GameDirector>.Instance.PlayerUnitView;
+		if ((bool)playerUnitView)
+		{
+			playerUnitView.Show(withStatus);
+		}
+	}
+
+	public static void RevealAll(bool withStatus)
+	{
+		RevealPlayer(withStatus);
+		RevealAllEnemies(withStatus);
+	}
+
+	public static void RevealAllEnemies(bool withStatus)
+	{
+		foreach (UnitView enemyUnitView in Singleton<GameDirector>.Instance.EnemyUnitViews)
+		{
+			enemyUnitView.Show(withStatus);
+		}
+	}
+
+	public static void RevealEnemy(int index, bool withStatus)
 	{
 		UnitView enemy = GetEnemy(index);
 		if (enemy != null)
 		{
-			enemy.IsHidden = false;
+			enemy.Show(withStatus);
 		}
 	}
 
-	public static void RevealEnemy(EnemyUnit enemy)
+	public static void RevealEnemy(EnemyUnit enemy, bool withStatus)
 	{
 		UnitView enemy2 = GetEnemy(enemy);
 		if (enemy2 != null)
 		{
-			enemy2.IsHidden = false;
+			enemy2.Show(withStatus);
 		}
 	}
 
@@ -338,7 +346,25 @@ public class GameDirector : Singleton<GameDirector>
 	{
 		foreach (UnitView enemyUnitView in Singleton<GameDirector>.Instance.EnemyUnitViews)
 		{
-			enemyUnitView.FadeInStatus();
+			enemyUnitView.SetStatusVisible(visible: true);
+		}
+	}
+
+	public static void FadeInPlayerStatus()
+	{
+		UnitView playerUnitView = Singleton<GameDirector>.Instance.PlayerUnitView;
+		if ((bool)playerUnitView)
+		{
+			playerUnitView.SetStatusVisible(visible: true);
+		}
+	}
+
+	public static void FadeOutPlayerStatus()
+	{
+		UnitView playerUnitView = Singleton<GameDirector>.Instance.PlayerUnitView;
+		if ((bool)playerUnitView)
+		{
+			playerUnitView.SetStatusVisible(visible: false);
 		}
 	}
 
@@ -410,9 +436,23 @@ public class GameDirector : Singleton<GameDirector>
 		return Singleton<GameDirector>.Instance.EnemyUnitViews.FirstOrDefault((UnitView e) => e.Unit == enemy);
 	}
 
-	public static void DebutAnimation()
+	public static void PlayerDebutAnimation()
 	{
 		Player.DebutAnimation();
+	}
+
+	public static void EnemyDebutAnimation(int index)
+	{
+		GetEnemy(index)?.DebutAnimation();
+	}
+
+	public static void EnemyDebutAnimation(EnemyUnit enemy)
+	{
+		GetEnemy(enemy)?.DebutAnimation();
+	}
+
+	public static void AllEnemiesDebutAnimation()
+	{
 		foreach (UnitView enemy in Enemies)
 		{
 			enemy.DebutAnimation();
@@ -570,8 +610,8 @@ public class GameDirector : Singleton<GameDirector>
 		}
 		if (action.Source is Doll doll)
 		{
-			DollView dollView = unit.FindDoll(doll);
-			if ((bool)dollView)
+			DollView doll2 = unit.GetDoll(doll);
+			if ((bool)doll2)
 			{
 				string text2 = action.GunName;
 				if (action.GunName == null)
@@ -583,7 +623,7 @@ public class GameDirector : Singleton<GameDirector>
 				{
 					Debug.LogWarning("Action [" + (action.Source?.DebugName ?? "<null>") + "]: GunName is empty");
 				}
-				return GunShootAction(dollView, list, text2, action.GunType);
+				return GunShootAction(doll2, list, text2, action.GunType);
 			}
 			return null;
 		}
@@ -840,12 +880,12 @@ public class GameDirector : Singleton<GameDirector>
 
 	private static void ShakeHandler(float duration, float strength, bool withDamage)
 	{
-		Transform trans = Singleton<GameDirector>.Instance.transform;
+		Transform trans = CameraController.MainCamera.transform;
 		trans.DOKill();
-		trans.localPosition = Vector3.zero;
+		trans.localPosition = _cameraOffset;
 		trans.DOShakePosition(duration, new Vector3(strength, strength) * 0.08f).SetUpdate(isIndependentUpdate: true).OnComplete(() =>
 		{
-			trans.localPosition = Vector3.zero;
+			trans.localPosition = _cameraOffset;
 			if (withDamage)
 			{
 				ShakingDamage = 0;
@@ -987,7 +1027,7 @@ public class GameDirector : Singleton<GameDirector>
 			UiManager.GetPanel<SystemBoard>().OnHpChanged();
 		}
 		target.OnHealingReceived(args.Amount.ToInt());
-		yield return new WaitForSeconds(action.OccupationTime);
+		yield return new WaitForSeconds(action.WaitTime);
 	}
 
 	private static IEnumerator EnemyMoveViewer(EnemyMoveAction action)
@@ -1136,9 +1176,9 @@ public class GameDirector : Singleton<GameDirector>
 										}
 										if (!effectArgs.SfxId.IsNullOrEmpty())
 										{
-											AudioManager.PlaySfx(effectArgs.SfxId, effectArgs.SfxDelay);
+											AudioManager.PlaySfxDelay(effectArgs.SfxId, effectArgs.SfxDelay);
 										}
-										yield return new WaitForSeconds(effectArgs.OccupationTime);
+										yield return new WaitForSeconds(effectArgs.WaitTime);
 									}
 									else
 									{
@@ -1174,7 +1214,7 @@ public class GameDirector : Singleton<GameDirector>
 										type = ((!(unit7 == Player)) ? ChatWidget.CloudType.RightThink : ChatWidget.CloudType.LeftThink);
 									}
 									unitView.Chat(content, chatTime, type, chatArgs.Delay);
-									yield return new WaitForSecondsRealtime(chatArgs.OccupationTime);
+									yield return new WaitForSecondsRealtime(chatArgs.WaitTime);
 								}
 							}
 							else
@@ -1184,13 +1224,13 @@ public class GameDirector : Singleton<GameDirector>
 						}
 						else
 						{
-							AudioManager.PlaySfx(sfxArgs.Id, sfxArgs.Delay);
+							AudioManager.PlaySfxDelay(sfxArgs.Id, sfxArgs.Delay);
 						}
 						yield break;
 					}
 					if (!animationArgs.SfxId.IsNullOrEmpty())
 					{
-						AudioManager.PlaySfx(animationArgs.SfxId, animationArgs.SfxDelay);
+						AudioManager.PlaySfxDelay(animationArgs.SfxId, animationArgs.SfxDelay);
 					}
 					if (animationArgs.ShakeLevel >= 0)
 					{
@@ -1208,7 +1248,7 @@ public class GameDirector : Singleton<GameDirector>
 						yield break;
 					}
 					unit8.PlayAnimation(animationArgs.AnimationName);
-					yield return new WaitForSeconds(animationArgs.OccupationTime);
+					yield return new WaitForSeconds(animationArgs.WaitTime);
 				}
 				else
 				{
@@ -1216,7 +1256,7 @@ public class GameDirector : Singleton<GameDirector>
 					{
 						Debug.Log("[PerformViewer] Doll perform: " + dollArgs.DebugString);
 					}
-					yield return new WaitForSeconds(dollArgs.OccupationTime);
+					yield return new WaitForSeconds(dollArgs.WaitTime);
 				}
 			}
 			else if (gunArgs.GunId.IsNullOrEmpty() || gunArgs.GunId == "Empty")
@@ -1241,7 +1281,7 @@ public class GameDirector : Singleton<GameDirector>
 				unit9.Targets.Add(unit10);
 				unit10.ComingDamage = DamageInfo.Attack(0f);
 				unit9.PerformShoot(gunArgs.GunId);
-				yield return new WaitForSeconds(gunArgs.OccupationTime);
+				yield return new WaitForSeconds(gunArgs.WaitTime);
 			}
 		}
 		else
@@ -1268,10 +1308,10 @@ public class GameDirector : Singleton<GameDirector>
 	{
 		EnemyUnit enemyUnit = (EnemyUnit)action.Args.Unit;
 		yield return LoadEnemyAsync(enemyUnit, ActiveFormation).ToCoroutine();
-		RevealEnemy(enemyUnit);
+		RevealEnemy(enemyUnit, withStatus: true);
 		UnitView view = GetEnemy(enemyUnit);
-		view.FadeInStatus();
-		yield return new WaitForSeconds(action.OccupationTime);
+		view.SetStatusVisible(visible: true);
+		yield return new WaitForSeconds(action.WaitTime);
 		if (_enemyMoveOrderVisible)
 		{
 			UpdateEnemyMoveOrder();
@@ -1523,7 +1563,7 @@ public class GameDirector : Singleton<GameDirector>
 				yield return new WaitForSeconds(0.2f);
 			}
 		}
-		yield return new WaitForSeconds(args.OccupationTime);
+		yield return new WaitForSeconds(args.WaitTime);
 	}
 
 	private IEnumerator RemoveStatusEffectViewer(RemoveStatusEffectAction action)
@@ -1544,7 +1584,7 @@ public class GameDirector : Singleton<GameDirector>
 				unit.EndEffectLoop(unitEffectName, instant: true);
 			}
 		}
-		yield return new WaitForSeconds(args.OccupationTime);
+		yield return new WaitForSeconds(args.WaitTime);
 	}
 
 	private static void SetTimeStep()

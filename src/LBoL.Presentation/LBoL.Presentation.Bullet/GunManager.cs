@@ -273,19 +273,29 @@ public class GunManager : Singleton<GunManager>
 					}
 					break;
 				}
-				float num3 = ArrayCalculate(piece.Range, i, j);
-				float num4 = ArrayCalculate(piece.GAngle, i, j) - num3 / 2f + num3 / num2 / 2f;
-				float num5 = ArrayCalculate(piece.Radius, i, j);
-				float num6 = ArrayCalculate(piece.RadiusA, i, j);
+				float num3 = ArrayCalculate(piece.Scale, i, j);
+				if (num3 == 0f)
+				{
+					num3 = 1f;
+				}
+				int num4 = ArrayCalculate(piece.Life, i, j);
+				if (num4 == 0)
+				{
+					num4 = 300;
+				}
+				float num5 = ArrayCalculate(piece.Range, i, j);
+				float num6 = ArrayCalculate(piece.GAngle, i, j) - num5 / 2f + num5 / num2 / 2f;
+				float num7 = ArrayCalculate(piece.Radius, i, j);
+				float num8 = ArrayCalculate(piece.RadiusA, i, j);
 				float speed = ArrayCalculate(piece.StartSpeed, i, j);
 				float startAcc = ArrayCalculate(piece.StartAcc, i, j) / 60f;
 				float startAccAngle = ArrayCalculate(piece.StartAccAngle, i, j);
 				int delay = gunStartTick + piece.StartTime + i * piece.GInterval;
-				float num7 = num + num4 + num3 / num2 * (float)j;
-				float x5 = (float)Math.Cos((double)num7 * Math.PI / 180.0) * num5;
-				float y5 = (float)Math.Sin((double)num7 * Math.PI / 180.0) * num5;
+				float num9 = num + num6 + num5 / num2 * (float)j;
+				float x5 = (float)Math.Cos((double)num9 * Math.PI / 180.0) * num7;
+				float y5 = (float)Math.Sin((double)num9 * Math.PI / 180.0) * num7;
 				Vector2 v = vector6 + new Vector2(x5, y5);
-				float angle = Mathf.Repeat(num7 + num6, 360f);
+				float angle = Mathf.Repeat(num9 + num8, 360f);
 				int color = CalculateColor(piece.Color, i, j);
 				if (piece.FollowPiece != 0)
 				{
@@ -311,7 +321,7 @@ public class GunManager : Singleton<GunManager>
 						}
 					}
 				}
-				Launcher item = new Launcher(gun, piece, parentLauncher, v, delay, speed, angle, startAcc, startAccAngle, i, j, color, piece.Aim);
+				Launcher item = new Launcher(gun, piece, parentLauncher, v, delay, speed, angle, startAcc, startAccAngle, i, j, color, piece.Aim, num3, num4);
 				if (parentLauncher == null)
 				{
 					gun.Launchers.Add(item);
@@ -447,13 +457,26 @@ public class GunManager : Singleton<GunManager>
 		};
 	}
 
+	private static int ArrayCalculate(int[][] ps, int groupID, int wayID)
+	{
+		return ps.Length switch
+		{
+			0 => 0, 
+			1 => RandomDataCalcu(ps[0]), 
+			2 => RandomDataCalcu(ps[0]) + RandomDataCalcu(ps[1]) * groupID, 
+			3 => RandomDataCalcu(ps[0]) + RandomDataCalcu(ps[1]) * groupID + RandomDataCalcu(ps[2]) * groupID * groupID, 
+			4 => RandomDataCalcu(ps[0]) + RandomDataCalcu(ps[1]) * groupID + RandomDataCalcu(ps[2]) * groupID * groupID + RandomDataCalcu(ps[3]) * wayID, 
+			_ => throw new ArgumentOutOfRangeException(), 
+		};
+	}
+
 	private static float ArrayWayCalculate(int[][] ps, int groupID)
 	{
 		return ps.Length switch
 		{
-			0 => 1f, 
+			0 => 1, 
 			1 => RandomDataCalcu(ps[0]), 
-			2 => RandomDataCalcu(ps[0]) + RandomDataCalcu(ps[1]) * (float)groupID, 
+			2 => RandomDataCalcu(ps[0]) + RandomDataCalcu(ps[1]) * groupID, 
 			_ => throw new ArgumentOutOfRangeException(), 
 		};
 	}
@@ -469,7 +492,7 @@ public class GunManager : Singleton<GunManager>
 		};
 	}
 
-	private static float RandomDataCalcu(int[] ps)
+	private static int RandomDataCalcu(int[] ps)
 	{
 		return ps.Length switch
 		{

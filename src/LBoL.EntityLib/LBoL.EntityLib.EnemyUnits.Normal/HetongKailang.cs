@@ -45,7 +45,7 @@ public sealed class HetongKailang : EnemyUnit
 		if (list.Count >= 1)
 		{
 			EnemyUnit target = list.Sample(EnemyMoveRng);
-			yield return PerformAction.Animation(this, "shoot3", 0.5f, "MetalHit3", 0.2f);
+			yield return PerformAction.Animation(this, "shoot3", 0.8f, "MetalHit3", 0.6f);
 			yield return new HealAction(this, target, Count1);
 			if (target.Hp >= target.MaxHp - Count1 / 2)
 			{
@@ -66,7 +66,7 @@ public sealed class HetongKailang : EnemyUnit
 	{
 		yield return new EnemyMoveAction(this, GetMove(2));
 		yield return PerformAction.Chat(this, "Chat.HetongKailang3".Localize(), 3f);
-		yield return PerformAction.Animation(this, "shoot3", 0.2f);
+		yield return PerformAction.Animation(this, "defend", 0.3f);
 		foreach (EnemyUnit allAliveEnemy in AllAliveEnemies)
 		{
 			yield return new ApplyStatusEffectAction<Firepower>(allAliveEnemy, Power, null, null, null, 0.2f);

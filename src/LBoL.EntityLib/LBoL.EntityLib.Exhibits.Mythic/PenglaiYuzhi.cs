@@ -2,26 +2,12 @@ using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
-using LBoL.Core.Units;
 
 namespace LBoL.EntityLib.Exhibits.Mythic;
 
 [UsedImplicitly]
-public sealed class PenglaiYuzhi : Exhibit
+public sealed class PenglaiYuzhi : MythicExhibit
 {
-	protected override void OnAdded(PlayerUnit player)
-	{
-		if (GameRun.Difficulty == GameDifficulty.Easy)
-		{
-			GameRun.TrueEndingBlockers.Add(this);
-		}
-	}
-
-	protected override void OnRemoved(PlayerUnit player)
-	{
-		GameRun.TrueEndingBlockers.Remove(this);
-	}
-
 	protected override void OnEnterBattle()
 	{
 		HandleBattleEvent(Battle.ManaGaining, OnManaGaining);

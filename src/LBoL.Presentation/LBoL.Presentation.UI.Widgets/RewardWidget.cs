@@ -22,7 +22,7 @@ public class RewardWidget : MonoBehaviour, IPointerEnterHandler, IEventSystemHan
 	}
 
 	[SerializeField]
-	private List<Pair> BgTable;
+	private List<Pair> bgTable;
 
 	[SerializeField]
 	private Button button;
@@ -34,13 +34,10 @@ public class RewardWidget : MonoBehaviour, IPointerEnterHandler, IEventSystemHan
 	private Image bg;
 
 	[SerializeField]
-	private TextMeshProUGUI text;
-
-	[SerializeField]
 	private TextMeshProUGUI title;
 
 	[SerializeField]
-	private GameObject toolCardIcon;
+	private TextMeshProUGUI description;
 
 	[SerializeField]
 	private CardWidget toolCard;
@@ -64,29 +61,33 @@ public class RewardWidget : MonoBehaviour, IPointerEnterHandler, IEventSystemHan
 			_stationReward = value;
 			if (value != null)
 			{
-				bg.sprite = BgTable.FirstOrDefault((Pair pair) => pair.type == value.Type)?.sprite;
-				toolCardIcon.SetActive(value: false);
+				bg.sprite = bgTable.FirstOrDefault((Pair pair) => pair.type == value.Type)?.sprite;
+				toolCard.gameObject.SetActive(value: false);
 				switch (value.Type)
 				{
 				case StationRewardType.Money:
-					text.text = "Reward.Money".LocalizeFormat(value.Money);
 					title.text = "Game.Money".Localize();
+					description.text = "Reward.Money".LocalizeFormat(value.Money);
 					break;
 				case StationRewardType.Card:
-					text.text = "Reward.Card".Localize();
 					title.text = "Game.Card".Localize();
+					description.text = "Reward.Card".Localize();
 					break;
 				case StationRewardType.Exhibit:
 					exhibit.gameObject.SetActive(value: true);
 					exhibit.Exhibit = value.Exhibit;
-					text.text = value.Exhibit.Name;
 					title.text = "Game.Exhibit".Localize();
+					description.text = value.Exhibit.Name;
 					break;
 				case StationRewardType.Tool:
-					text.text = "";
 					title.text = "";
+					description.text = "";
 					toolCard.Card = value.Cards.FirstOrDefault();
-					toolCardIcon.SetActive(value: true);
+					toolCard.gameObject.SetActive(value: true);
+					break;
+				case StationRewardType.RemoveCard:
+					title.text = "Reward.RemoveCard".Localize();
+					description.text = "Reward.RemoveCardDescription".Localize();
 					break;
 				default:
 					throw new ArgumentOutOfRangeException();
@@ -122,11 +123,11 @@ public class RewardWidget : MonoBehaviour, IPointerEnterHandler, IEventSystemHan
 
 	public void OnPointerEnter(PointerEventData eventData)
 	{
-		text.color = new Color(0.94f, 0.78f, 0.32f);
+		description.color = new Color(0.94f, 0.78f, 0.32f);
 	}
 
 	public void OnPointerExit(PointerEventData eventData)
 	{
-		text.color = Color.white;
+		description.color = Color.white;
 	}
 }

@@ -23,6 +23,12 @@ public sealed class Pijiu : Exhibit
 			NotifyActivating();
 			yield return new ApplyStatusEffectAction<TempFirepower>(Owner, Value1);
 			yield return new AddCardsToHandAction(Library.CreateCards<Xiaozhuo>(Value2));
+			Blackout = true;
 		}
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
 	}
 }

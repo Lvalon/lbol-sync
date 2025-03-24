@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using JetBrains.Annotations;
 using LBoL.Base;
+using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Units;
@@ -23,6 +24,12 @@ public sealed class ManaDoll : Doll
 	}
 
 	protected override IEnumerable<BattleAction> ActiveActions()
+	{
+		NotifyActiveActivating();
+		yield return new GainManaAction(Mana2);
+	}
+
+	protected override IEnumerable<BattleAction> Actions(UnitSelector selector)
 	{
 		NotifyActiveActivating();
 		yield return new GainManaAction(Mana2);

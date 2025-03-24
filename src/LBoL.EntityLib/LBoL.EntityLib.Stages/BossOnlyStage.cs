@@ -25,7 +25,7 @@ public sealed class BossOnlyStage : Stage
 	{
 		Boss = Library.GetEnemyGroupEntry(Level switch
 		{
-			1 => "Cirno", 
+			1 => "Koishi", 
 			2 => "Tianzi", 
 			3 => "Junko", 
 			4 => "Sanae", 

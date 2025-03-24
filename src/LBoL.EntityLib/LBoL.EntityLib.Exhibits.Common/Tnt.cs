@@ -21,11 +21,23 @@ public sealed class Tnt : Exhibit
 		{
 			int counter = Counter - 1;
 			Counter = counter;
+			if (Counter == 1)
+			{
+				Active = true;
+			}
 			if (Counter == 0)
 			{
 				NotifyActivating();
 				yield return new DamageAction(Owner, Battle.EnemyGroup.Alives, DamageInfo.Reaction(Value2), "ExhTNT");
+				Active = false;
+				Blackout = true;
 			}
 		}
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Active = false;
+		Blackout = false;
 	}
 }

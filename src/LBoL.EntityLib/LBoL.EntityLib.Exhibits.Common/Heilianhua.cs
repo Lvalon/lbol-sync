@@ -18,5 +18,11 @@ public sealed class Heilianhua : Exhibit
 	{
 		NotifyActivating();
 		yield return new GainManaAction(Mana);
+		Blackout = true;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
 	}
 }

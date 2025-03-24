@@ -11,8 +11,6 @@ namespace LBoL.EntityLib.Exhibits.Adventure;
 [UsedImplicitly]
 public sealed class JingQiXi : Exhibit
 {
-	private string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
-
 	private ManaGroup ManaLost { get; set; }
 
 	[UsedImplicitly]

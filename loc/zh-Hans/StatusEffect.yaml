@@ -123,6 +123,10 @@ Vulnerable:
   Description: '{OwnerName}受到攻击的伤害增加 {Value}%，剩余 {Duration} 回合。'
   Brief: '{OwnerName}受到攻击的伤害增加 {Value}% ，持续一定的回合数。'
 
+EnemyVulnerable:
+  Name: 即将施加易伤
+  Description: 所有敌人行动完毕后，对{PlayerName}施加 {Level} 回合|易伤|。
+
 LockedOn:
   Name: 锁定
   Description: |-
@@ -132,19 +136,40 @@ LockedOn:
     {OwnerName}受到的攻击伤害增加若干点。
     回合开始时降低 1 层。
 
+EnemyLockedOn:
+  Name: 即将施加锁定
+  Description: 所有敌人行动完毕后，对{PlayerName}施加 {Level} 层|锁定|。
+
 Graze:
   Name: 闪避
   Description: |-
     {OwnerName}受到的攻击伤害降至 0 ，剩余 {Level} 次。
-    受到攻击或回合开始时降低 1 层。
+    受到攻击或|自然回合|开始时失去 1 层。
   Brief: |-
     {OwnerName}受到的攻击伤害降至 0 。
-    受到攻击或回合开始时降低 1 层。
+    受到攻击或|自然回合|开始时失去 1 层。
+  ExtraDescription: |
+    {OwnerName}受到的攻击伤害降至 0 ，剩余 {Level} 次。
+    受到攻击或回合开始时失去 1 层。
 
 ExtraTurn:
   Name: 额外回合
   Description: '{OwnerName}的回合结束后，进行额外的回合，剩余 {Level} 次。'
   Brief: '{OwnerName}的回合结束后，进行额外的回合。'
+
+SuperExtraTurn:
+  Name: 「永夜返」
+  Description: |-
+    {PlayerName}的|自然回合|结束时，进行一个额外的回合。
+    这一回合开始时不会失去|格挡|，只能打出 {Level} 张牌。
+    当前回合状态：{StatusString}。
+  Brief: |-
+    {PlayerName}的|自然回合|结束时，进行一个额外的回合。
+    这一回合开始时不会失去|格挡|，只能打出若干张牌。
+  ExtraDescription: |
+    {PlayerName}的|自然回合|结束时，进行一个额外的回合。
+    这一回合开始时不会失去|格挡|，只能打出 {Level} 张牌。
+    当前回合状态：{SelfName}所带来的额外回合，还可以打出 {Count} 张牌。
 
 LimitedDamage:
   Name: 道具的解放者
@@ -185,7 +210,7 @@ Amulet:
 
 AmuletForCard:
   Name: 庇护
-  Description: 抵挡接下来受到的 {Level} 张状态牌（将它们|放逐|）。
+  Description: 抵挡接下来受到的 {Level} 张状态牌（将{Level:plural one='它' other='它们'}|放逐|）。
   Brief: 抵挡接下来受到的若干张状态牌（将它们|放逐|）。
 
 Electric:
@@ -197,10 +222,10 @@ TempElectric:
   Name: 带电
   Description: |-
     受到攻击伤害时，对攻击者造成 {Level} 点伤害。
-    {OwnerName}的下回合开始时移除本效果。
+    {OwnerName}的下个|自然回合|开始时移除本效果。
   Brief: |-
     受到攻击伤害时，对攻击者造成若干点伤害。
-    {OwnerName}的下回合开始时移除本效果。
+    {OwnerName}的下个|自然回合|开始时移除本效果。
 
 Reflect:
   Name: 反射
@@ -313,7 +338,7 @@ PhoneBillSe:
   Name: 电话费
   Description: |-
     {OwnerName}打电话时收取{PlayerName} {Level} 点<sprite="Point" name="Gold">。
-    被击败时掉落 {Count} 点<sprite="Point" name="Gold">。
+    被击败时额外掉落 {Count} 点<sprite="Point" name="Gold">。
 
 FoxCharm:
   Name: 妖狐魅惑
@@ -396,6 +421,12 @@ EnemyMaid:
   Name: 小霞的清扫
   Description: '{OwnerName}的回合结束时，对{PlayerName}造成 {Level} 点伤害。'
 
+KoishiUnknown:
+  Name: 难以捉摸
+  Description: |-
+    {OwnerName}的部分行动意图隐藏。
+    额外的层数将提高隐藏行动的强度。
+
 ShenlingGold:
   Name: 富贵之赐
   Description: '{OwnerName}被击败时掉落 {Level} 点<sprite="Point" name="Gold">。'
@@ -454,11 +485,13 @@ KokoroDarkPower:
 
 LongLight:
   Name: 闪光三脚架
-  Description: '{OwnerName}变得愈发炫光夺目，伤害提高，强化她添加的状态牌。'
+  Description: '{OwnerName}变得愈发炫光夺目，强化她添加的状态牌。'
 
 LongEscape:
   Name: 放水
-  Description: '{OwnerName}会在生命值低于 {Level} 时离开战斗。'
+  Description: |-
+    {OwnerName}会在生命值低于 {Level} 时离开战斗；
+    被击败时额外掉落 {Level} 点<sprite="Point" name="Gold">。
 
 FlatPeach:
   Name: 仙桃
@@ -580,7 +613,7 @@ SingleJiandaoSe:
 
 ShendengSe:
   Name: 前端很长的茶壶
-  Description: '{OwnerName}的回合结束时，对{PlayerName}施加 {Level} 回合负面状态。从|虚弱|、|脆弱|和|易伤|中随机。'
+  Description: 所有敌人行动完毕后，对{PlayerName}施加 {Level} 回合负面状态。从|虚弱|、|脆弱|和|易伤|中随机。
 
 HolyGrailSe:
   Name: 装饰浮夸的金杯
@@ -592,7 +625,7 @@ SihunYuSe:
 
 MadokaBowSe:
   Name: 迸发光芒的长弓
-  Description: '{OwnerName}回合结束时，将 {Level} 张随机的状态牌洗入抽牌堆。'
+  Description: '{OwnerName}回合结束时，将 {Level} 张随机的状态牌，一半洗入抽牌堆，一半洗入弃牌堆。'
 
 QiannianShenqiSe:
   Name: 金字塔形状的积木
@@ -640,8 +673,8 @@ DanceAroundLakeSe:
 
 EvilTuiZhiSe:
   Name: 妖邪退治
-  Description: 下 {Level} 张攻击牌造成双倍伤害。
-  Brief: 下若干张攻击牌造成双倍伤害。
+  Description: 本回合内，下 {Level} 张攻击牌会打出两次。
+  Brief: 本回合内，下若干张攻击牌会打出两次。
 
 YinyangXueyinSe:
   Name: 阴阳血印
@@ -650,7 +683,7 @@ YinyangXueyinSe:
 
 BoliPhantomSe:
   Name: 博丽幻影
-  Description: 每|放逐|一张不是|封魔针|的牌，将 {Level} 张|封魔针|加入手中，它们|暂塑|为{Mana}。
+  Description: 每|放逐|一张不是|封魔针|的牌，将 {Level} 张|封魔针|加入手中，{Level:plural one='它' other='它们'}|暂塑|为{Mana}。
   Brief: 每|放逐|一张不是|封魔针|的牌，将若干张|封魔针|加入手中，它们|暂塑|为{Mana}。
 
 TaijiLiangyiSe:
@@ -699,6 +732,26 @@ SenluoJiejieSe:
   Name: 森罗结界
   Description: 下回合开始时引爆|护盾|。
   Brief: 下回合开始时引爆|护盾|。
+
+Grace:
+  Name: 神恩
+  Description: '|神恩|视为|火力|和|灵力|，在对一张卡牌或符卡生效后消失。'
+  Brief: '|神恩|视为|火力|和|灵力|，在对一张卡牌或符卡生效后消失。'
+
+ReimuGraceSe:
+  Name: 博丽的眷顾
+  Description: '{PlayerName}的回合开始时获得 {Level} 点|神恩|。'
+  Brief: '{PlayerName}的回合开始时获得若干点|神恩|。'
+
+ReimuEvilTerminatorSe:
+  Name: 除魔专家
+  Description: 每当一名敌人被击败，获得{Mana}。
+  Brief: 每当一名敌人被击败，获得一定的法力。
+
+AutoQumobangSe:
+  Name: 暴走驱魔棒
+  Description: 抽牌阶段多抽 {Level} 张牌，剩余 {Count} 回合。
+  Brief: 抽牌阶段多抽若干张牌，持续若干回合。
 
 Charging:
   Name: 充能
@@ -812,7 +865,7 @@ SakuyaInvestigateSe:
 
 BladePowerSe:
   Name: 快闪之银
-  Description: 主动使用|飞刀|后将 {Level} 张随机的攻击牌加入手中，它们|暂塑|为{Mana}，具有|放逐|、|虚无|。
+  Description: 主动使用|飞刀|后将 {Level} 张随机的攻击牌加入手中，{Level:plural one='它' other='它们'}|暂塑|为{Mana}，具有|放逐|、|虚无|。
   Brief: 主动使用|飞刀|后将若干张随机的攻击牌加入手中，它们|暂塑|为{Mana}，具有|放逐|、|虚无|。
 
 PerfectServantUSe:
@@ -866,8 +919,8 @@ SpecialClockSe:
 
 KnifeWithLockedOn:
   Name: 下一个就轮到你了！
-  Description: 主动使用的|飞刀|施加 {Level} 层|锁定|。
-  Brief: 主动使用的|飞刀|施加若干层|锁定|。
+  Description: 主动使用的|飞刀|额外施加 {Level} 层|锁定|。
+  Brief: 主动使用的|飞刀|额外施加若干层|锁定|。
 
 ClockCorpseSe:
   Name: 钟表的残骸
@@ -915,6 +968,16 @@ KnifeTarget:
   Name: 锁定的目标
   Description: '|飞刀|会优先攻击{OwnerName}。'
   Brief: '|飞刀|会优先攻击{OwnerName}。'
+
+KnifeDamageUpSe:
+  Name: 推进之银
+  Description: '|飞刀|造成的伤害提高 {Level} 点。'
+  Brief: '|飞刀|造成的伤害提高若干点。'
+
+TimeMagicSe:
+  Name: 时间魔术
+  Description: |
+    {PlayerName}的每个额外回合开始时：从 {Limit} 张|p:完全随机|的非普通卡牌卡牌中选择 {Level} 张加入手中，{Level:plural one='它' other='它们'}具有|放逐|、|虚无|，费用可以用任意颜色支付并减少{Mana}。
 
 Cold:
   Name: 寒冷
@@ -1047,6 +1110,11 @@ StarFriendSe:
   Description: '{SourceCardName}造成伤害时，施加 {Level} 层|锁定|。'
   Brief: '{SourceCardName}造成伤害时，施加若干层|锁定|。'
 
+MaxHandSe:
+  Name: 妖精集结
+  Description: 手牌上限提高至 {MaxHand} 张。
+  Brief: 手牌上限提高至 {MaxHand} 张。
+
 MoodPassion:
   Name: 热情
   Description: |-
@@ -1054,6 +1122,9 @@ MoodPassion:
     |热情|是一种|心境|，{PlayerName}只能处于一种|心境|中。
   Brief: |-
     处于|热情|时，{PlayerName}造成和受到的攻击伤害提高 {Percentage}%。
+    |热情|是一种|心境|，{PlayerName}只能处于一种|心境|中。
+  ExtraDescription: |-
+    处于|热情|时，{PlayerName}造成的攻击伤害提高 {AttackPercentage}%，受到的攻击伤害提高 {Percentage}%。
     |热情|是一种|心境|，{PlayerName}只能处于一种|心境|中。
 
 MoodPeace:
@@ -1065,105 +1136,106 @@ MoodPeace:
     离开|平静|时获得{Mana}。
     |平静|是一种|心境|，{PlayerName}只能处于一种|心境|中。
 
-MoodEnlight:
+MoodEpiphany:
   Name: 神游
   Description: |-
-    进入|神游|时获得{Mana}。
-    处于|神游|时，每打出一张牌抽一张牌。
+    处于|神游|时，每打出一张牌就获得{Mana}并抽一张牌。
+    回合结束或打出 {Count} 张牌后离开|神游|。
     |神游|是一种|心境|，{PlayerName}只能处于一种|心境|中。
   Brief: |-
-    进入|神游|时获得{Mana}。
-    处于|神游|时，每打出一张牌抽一张牌。
+    处于|神游|时，每打出一张牌就获得{Mana}并抽一张牌。
+    回合结束或打出 {PlayCount} 张牌后离开|神游|。
     |神游|是一种|心境|，{PlayerName}只能处于一种|心境|中。
 
-InspirationSe:
-  Name: 灵感迸发
-  Description: '{PlayerName}累计 {TriggerLevel} 层|灵感迸发|时，将等量的|灵感|洗入抽牌堆，进入|神游|。'
-  Brief: '{PlayerName}累计 {TriggerLevel} 层|灵感迸发|时，将等量的|灵感|洗入抽牌堆，进入|神游|。'
-
-NextTurnPassionSe:
-  Name: 被厌恶者的哲学
+NextTurnPassion:
+  Name: 下回合进入热情
   Description: '{PlayerName}的下回合开始时，进入|热情|，抽 {Level} 张牌。'
   Brief: '{PlayerName}的下回合开始时，进入|热情|，抽若干张牌。'
 
 PassionDrawSe:
-  Name: 热恋抽牌
+  Name: 相思之情
   Description: 每当{PlayerName}进入|热情|时，抽 {Level} 张牌。
   Brief: 每当{PlayerName}进入|热情|时，抽若干张牌。
 
-PeaceBlockSe:
-  Name: 平静格挡
-  Description: '{PlayerName}的回合结束时如果处于|平静|，获得 {Level} 点|格挡|。'
-  Brief: '{PlayerName}的回合结束时如果处于|平静|，获得若干点|格挡|。'
+LunaticPassionSe:
+  Name: 疯狂之爱
+  Description: |-
+    |热情|的伤害提高改为 {Percentage}%。
+    {PlayerName}处于|热情|时，攻击牌造成的伤害都具有|精准|。
+  Brief: |-
+    |热情|的伤害提高改为 {Percentage}%。
+    {PlayerName}处于|热情|时，攻击牌造成的伤害都具有|精准|。
+
+UpgradePeace:
+  Name: 无我之境
+  Description: 提高离开|平静|时获得的法力。
+  Brief: 提高离开|平静|时获得的法力。
+
+Inspiration:
+  Name: 灵感
+  Description: '{PlayerName}累计 {TriggerLevel} 层|灵感|时，进入|神游|。'
+  Brief: '{PlayerName}累计 {TriggerLevel} 层|灵感|时，进入|神游|。'
+
+Tired:
+  Name: 疲惫
+  Description: 本回合只能打出 {Limit} 张牌，剩余 {Count} 张。
+  ExtraDescription: |-
+    本回合只能打出 {Limit} 张牌，剩余 {Count} 张。
+    还未生效；只有在生效的回合结束时才会移除{SelfName}。
+
+GainInspirationSe:
+  Name: 持续获得灵感
+  Description: |
+    {PlayerName}的回合结束时，将 {Level} 张|找到灵感了！|洗入抽牌堆。
+  Brief: |
+    {PlayerName}的回合结束时，将若干张|找到灵感了！|洗入抽牌堆。
 
 MoodChangeBlockSe:
-  Name: 心灵壁垒
+  Name: A.T. 力场
   Description: 每当{PlayerName}转化|心境|时，获得 {Level} 点|格挡|。
   Brief: 每当{PlayerName}转化|心境|时，获得若干点|格挡|。
 
-LunaticPassionSe:
-  Name: 疯狂之爱
-  Description: '|热情|的伤害提高改为 {Percentage}%。'
-  Brief: '|热情|的伤害提高改为 {Percentage}%。'
+SelfControlSe:
+  Name: 掌控自我
+  Description: '{PlayerName}的回合结束时：处于|热情|则获得 {Level} 点|火力|；处于|平静|则获得 {Count} 点|格挡|。'
+  Brief: '{PlayerName}的回合结束时：处于|热情|则获得若干点|火力|；处于|平静|则获得若干点|格挡|。'
 
-Constrain:
-  Name: 抑制
-  Description: 抵消获得的|格挡|和|护盾|。
-  Brief: 抵消获得的|格挡|和|护盾|。
+CloseEyeSe:
+  Name: 紧闭的眼
+  Description: 无法看到敌人的意图，剩余 {Level} 次。
+  Brief: 无法看到敌人的意图，剩余若干次。
 
-WuyishiDNASe:
-  Name: 无意识的基因
-  Description: '{PlayerName}的回合结束时，如果不处于|顿悟|，死亡。'
-  Brief: '{PlayerName}的回合结束时，如果不处于|顿悟|，死亡。'
+KoishiDnaSe:
+  Name: DNA 的瑕疵
+  Description: "{PlayerName}的回合开始时，将 {Level} 张| DNA 转录|加入手中，{Level:plural one='它' other='它们'}具有|放逐|、|虚无|。"
+  Brief: '{PlayerName}的回合开始时，将若干张| DNA 转录|加入手中，它们具有|放逐|、|虚无|。'
 
-BenwoTouyingSe:
-  Name: 自我投影
-  Description: 每次进入|热恋|时，将 {Level} 张完全随机的攻击牌加入手牌，|暂塑|为{Mana}且附带|放逐|。
-  Brief: 每次进入|热恋|时，将一张完全随机的攻击牌加入手牌，暂塑为0且附带|放逐|。
+KoishiUltimateSe:
+  Name: 真我降临
+  Description: '{PlayerName}的回合开始时，打出抽牌堆顶的 {Level} 张牌。'
+  Brief: '{PlayerName}的回合开始时，打出抽牌堆顶的若干张牌。'
 
-ChaofanyinSe:
-  Name: 超反应知觉
-  Description: 每当你打出一张不是|复制|的直觉牌时，如果没有触发|直觉|，将 {Level} 张费用为{Mana}且附带|放逐|的复制加入手中。
-  Brief: 每当你打出一张不是|复制|的直觉牌时，如果没有触发|直觉|，将数张费用为{Mana}且附带|放逐|的复制加入手中。
+UpgradeAllHandSe:
+  Name: 心灵解放
+  Description: 回合开始时|升级|所有的手牌。
+  Brief: 回合开始时|升级|所有的手牌。
+  ExtraDescription: |-
+    回合开始时|升级|所有的手牌。
+    还未生效；只有在生效的回合结束时才会移除{SelfName}。
 
-ChaoyueZiwoSe:
-  Name: 超越自我
-  Description: '{PlayerName}的回合结束时，如果处于|平静|，获得 {Level} 点|火力|和|灵力|。'
-  Brief: '{PlayerName}的回合结束时，如果处于|平静|，获得|火力|和|灵力|。'
+ButterflyDreamSe:
+  Name: 庄周梦蝶
+  Description: '{PlayerName}的回合开始时，将 {Level} 张|p:完全随机|的稀有牌加入手中，它具有|放逐|、|虚无|，费用可以用任意颜色支付。'
+  Brief: '{PlayerName}的回合开始时，将若干张|p:完全随机|的稀有牌加入手中，它具有|放逐|、|虚无|，费用可以用任意颜色支付。'
 
-KongxiangshangSe:
-  Name: 空想上的人格保持者
-  Description: 打出|基本防御|牌后进入|平静|。
-  Brief: 打出|基本防御|牌后进入|平静|。
-
-ShortLove:
-  Name: 闪电恋
-  Description: 下一张|基本|卡的数值提高 {Level}。
-  Brief: 下一张|基本|卡的数值提高。
-
-LongLove:
-  Name: 长相思
-  Description: 所有|基本|卡的数值提高 {Level}。
-  Brief: 所有|基本|卡的数值提高。
-
-ZhuozhuangChengzhangSe:
-  Name: 茁壮成长
-  Description: '{PlayerName}的回合结束时，将 {Level} 张|生机|加入手牌。'
-  Brief: '{PlayerName}的回合结束时，将|生机|加入手牌。'
-
-QingxingMengSe:
-  Name: 白日清醒梦
+KoishiPhoneSe:
+  Name: 恐怖的可爱来电
   Description: |-
-    {PlayerName}的回合开始时，将 {Level} 张|完全随机|的|稀有|牌加入手中，它暂塑为<sprite="ManaSprite" name="1">，具有|放逐|、|虚无|。
-    {PlayerName}的每个回合只能打出 {Limit} 层张|稀有|牌，剩余 {Count} 张。
+    每打出一张攻击牌，进行 {Level} 次|追加攻击|。
+    当抽牌堆没有|追击|牌时，将以|电话响了|进行追击。
   Brief: |-
-    {PlayerName}的回合开始时，将若干张|完全随机|的|稀有|牌加入手中，它暂塑为<sprite="ManaSprite" name="1">，具有|放逐|、|虚无|。
-    {PlayerName}的每个回合只能打出 {Limit} 层张|稀有|牌。
-
-QiangweiDiyuSe:
-  Name: 蔷薇地狱
-  Description: ' 每当一张基本牌进入手牌时，对随机敌人造成 {Count} 点伤害，然后将伤害提高 {Level} 点。'
-  Brief: 每当一张基本牌进入手牌时，对随机敌人造成伤害，然后将伤害提高。
+    每打出一张攻击牌，进行若干次|追加攻击|。
+    当抽牌堆没有|追击|牌时，将以|电话响了|进行追击。
 
 YukariFlyObjectSe:
   Name: 超高速飞行物体
@@ -1210,6 +1282,10 @@ BailianBlackSe:
   Description: 所有防御、技能和状态牌，打出后被|放逐|，它们的费用降至{Mana}。
   Brief: 所有防御、技能和状态牌，打出后被|放逐|，它们的费用降至{Mana}。
 
+DreamExpressSe:
+  Name: 梦幻快车
+  Description: "{PlayerName}的回合结束时，|入梦| {Level} ，对所有敌人造成两倍于{Level:plural one='它' other='它们'}基础费用之和的伤害。"
+
 MeihongFireSe:
   Name: 无差别起火符
   Description: |-
@@ -1246,11 +1322,6 @@ RangziFanshuSe:
   Name: 香甜的番薯
   Description: 战斗结束后恢复 {Level} 点生命。
   Brief: 战斗结束后恢复若干点生命。
-
-DizangLoveSe:
-  Name: 即席菩提
-  Description: 打出普通卡牌后，{OwnerName}获得 {Level} 点|暂得火力|。
-  Brief: 打出普通卡牌后，{OwnerName}获得若干点|暂得火力|。
 
 ZhenmiaowanAttackSe:
   Name: 一寸法师的末裔
@@ -1340,11 +1411,6 @@ HuiyeTimeSe:
     本回合只能打出 {Limit} 张牌，剩余 {Count} 张。
     还未生效；只有在生效的回合结束时才会移除{SelfName}。
 
-ShirenKunchongSe:
-  Name: 食人昆虫
-  Description: 当{OwnerName}受到|负面状态|时，{PlayerName}获得 {Level} 点|格挡|。
-  Brief: 当{OwnerName}受到|负面状态|时，{PlayerName}获得若干点|格挡|。
-
 MeilingWaterSe:
   Name: 无处可退
   Description: '{OwnerName}的回合开始时，失去 {Level} 点生命。'
@@ -1370,6 +1436,11 @@ TianziRockSe:
     {OwnerName}受到的攻击伤害降低 {Level} 点。
     {OwnerName}免疫于|锁定|。
 
+BailianMagicSe:
+  Name: 魔神复诵
+  Description: 本回合内，下 {Level} 张|能力|牌会打出两次。
+  Brief: 本回合内，下若干张|能力|牌会打出两次。
+
 PrismriverSe:
   Name: 棱镜协奏曲
   Description: 本场战斗中，{PlayerName}获得的所有法力都转化为|彩色|。
@@ -1380,19 +1451,10 @@ BailianFireSe:
   Description: '{PlayerName}的回合开始时，将 {Level} 张随机的技能牌加入手中，它|暂塑|为{Mana}，具有|放逐|、|虚无|。'
   Brief: '{PlayerName}的回合开始时，将若干张随机的技能牌加入手中，它|暂塑|为{Mana}，具有|放逐|、|虚无|。'
 
-SuperExtraTurn:
+JinziDoppelgangerSe:
   Name: 世纪的二重身超人
-  Description: |-
-    {PlayerName}的|自然回合|结束时，进行一个额外的回合。
-    这一回合开始时不会失去|格挡|和|闪避|，只能打出 {Level} 张牌。
-    当前回合状态：{StatusString}。
-  Brief: |-
-    {PlayerName}的|自然回合|结束时，进行一个额外的回合。
-    这一回合开始时不会失去|格挡|和|闪避|，只能打出 {Level} 张牌。
-  ExtraDescription: |
-    {PlayerName}的|自然回合|结束时，进行一个额外的回合。
-    这一回合开始时不会失去|格挡|和|闪避|，只能打出 {Level} 张牌。
-    当前回合状态：{SelfName}所带来的额外回合，还可以打出 {Count} 张牌。
+  Description: '{PlayerName}每回合打出的前 {Level} 张牌会打出两次，剩余 {Count} 张。'
+  Brief: '{PlayerName}每回合打出的前数张牌会打出两次。'
 
 ZhenmiaowanAbilitySe:
   Name: 小锤的魔力
@@ -1403,6 +1465,11 @@ YukariFriendSe:
   Name: 幻想的境界
   Description: '{PlayerName}的回合开始时，将 {Level} 张随机的其它中立三色牌加入手中，|暂塑|为{Mana}，具有|虚无|。'
   Brief: '{PlayerName}的回合开始时，将若干张随机的其它中立三色牌加入手中，|暂塑|为{Mana}，具有|虚无|。'
+
+CommonFireSe:
+  Name: 平凡之力
+  Description: 打出普通卡牌后，{OwnerName}获得 {Level} 点|暂得火力|。
+  Brief: 打出普通卡牌后，{OwnerName}获得若干点|暂得火力|。
 
 MoonWorldSe:
   Name: 无秽的世界

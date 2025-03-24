@@ -15,9 +15,6 @@ namespace LBoL.EntityLib.Cards.Character.Cirno.Friend;
 public sealed class ClownpieceFriend : Card
 {
 	[UsedImplicitly]
-	public override FriendCostInfo FriendU => new FriendCostInfo(UltimateCost, FriendCostType.Active);
-
-	[UsedImplicitly]
 	public ManaGroup StartMana => ManaGroup.Philosophies(3);
 
 	public override IEnumerable<BattleAction> OnTurnStartedInHand()
@@ -67,7 +64,7 @@ public sealed class ClownpieceFriend : Card
 		}
 		else
 		{
-			Loyalty += UltimateCost;
+			Loyalty += ActiveCost2;
 			yield return SkillAnime;
 			yield return new GainManaAction(Mana);
 			yield return new AddCardsToDiscardAction(Library.CreateCard<Lunatic>());

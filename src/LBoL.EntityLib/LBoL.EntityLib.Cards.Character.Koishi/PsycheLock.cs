@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
@@ -7,13 +8,14 @@ using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
+using LBoL.EntityLib.StatusEffects.ExtraTurn.Partners;
 
 namespace LBoL.EntityLib.Cards.Character.Koishi;
 
 [UsedImplicitly]
 public sealed class PsycheLock : Card
 {
-	private List<Type> _moods = new List<Type>();
+	private readonly List<Type> _moods = new List<Type>();
 
 	[UsedImplicitly]
 	public int Count => 3 - _moods.Count;
@@ -24,20 +26,24 @@ public sealed class PsycheLock : Card
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		CardGuns = new Guns(GunName, Value1);
-		foreach (GunPair gunPair in CardGuns.GunPairs)
+		yield return PerformAction.Effect(Battle.Player, "ExtraTime");
+		yield return PerformAction.Sfx("ExtraTurnLaunch");
+		yield return PerformAction.Animation(Battle.Player, "spell", 1.6f);
+		yield return BuffAction<ExtraTurn>(1);
+		if (IsUpgraded)
 		{
-			yield return AttackAction(selector, gunPair);
+			yield return BuffAction<UpgradeAllHandSe>();
 		}
-		if (!Battle.BattleShouldEnd)
-		{
-			yield return new GainManaAction(Mana);
-		}
+		yield return new RequestEndPlayerTurnAction();
 	}
 
 	protected override void OnEnterBattle(BattleController battle)
 	{
 		HandleBattleEvent(Battle.Player.StatusEffectAdded, OnPlayerSeAdded);
+		if (Zone == CardZone.Hand)
+		{
+			EnterHand();
+		}
 	}
 
 	private void OnPlayerSeAdded(StatusEffectApplyEventArgs args)
@@ -46,6 +52,30 @@ public sealed class PsycheLock : Card
 		{
 			_moods.Add(mood.GetType());
 			NotifyChanged();
+		}
+	}
+
+	public override IEnumerable<BattleAction> OnDraw()
+	{
+		EnterHand();
+		return null;
+	}
+
+	public override IEnumerable<BattleAction> OnMove(CardZone srcZone, CardZone dstZone)
+	{
+		if (dstZone == CardZone.Hand)
+		{
+			EnterHand();
+		}
+		return null;
+	}
+
+	private void EnterHand()
+	{
+		StatusEffect statusEffect = Battle.Player.StatusEffects.FirstOrDefault((StatusEffect se) => se is Mood && !_moods.Contains(se.GetType()));
+		if (statusEffect != null)
+		{
+			_moods.Add(statusEffect.GetType());
 		}
 	}
 

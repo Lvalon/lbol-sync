@@ -17,4 +17,14 @@ public sealed class ShoushiYubi : Exhibit
 			((GapStation)args.Station).GapOptions.Add(Library.CreateGapOption<RemoveCard>());
 		});
 	}
+
+	protected override void OnEnterBattle()
+	{
+		Blackout = true;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
+	}
 }

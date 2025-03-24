@@ -44,7 +44,11 @@ public class Launcher
 
 	public int Aim { get; set; }
 
-	public Launcher(Gun gun, Piece piece, Launcher parentLauncher, Vector2 v2, int delay, float speed, float angle, float startAcc, float startAccAngle, int groupIndex, int wayIndex, int color, int aim)
+	public float Scale { get; set; }
+
+	public int LifeTime { get; set; }
+
+	public Launcher(Gun gun, Piece piece, Launcher parentLauncher, Vector2 v2, int delay, float speed, float angle, float startAcc, float startAccAngle, int groupIndex, int wayIndex, int color, int aim, float scale, int lifeTime)
 	{
 		Gun = gun;
 		Piece = piece;
@@ -67,6 +71,8 @@ public class Launcher
 		}
 		Tick = Delay;
 		Aim = aim;
+		Scale = scale;
+		LifeTime = lifeTime;
 	}
 
 	private static int EvTimeArrayCalcu(int[][] ps, int groupID, int wayID)

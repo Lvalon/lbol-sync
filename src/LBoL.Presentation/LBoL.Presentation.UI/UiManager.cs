@@ -35,13 +35,13 @@ public sealed class UiManager : MonoBehaviour
 	private static UiManager _instance;
 
 	[SerializeField]
+	private RectTransform bottomLayer;
+
+	[SerializeField]
 	private RectTransform baseLayer;
 
 	[SerializeField]
 	private RectTransform normalLayer;
-
-	[SerializeField]
-	private RectTransform bottomLayer;
 
 	[SerializeField]
 	private RectTransform visualNovelLayer;

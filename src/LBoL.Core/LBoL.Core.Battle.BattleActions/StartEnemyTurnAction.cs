@@ -25,7 +25,7 @@ public sealed class StartEnemyTurnAction : SimpleAction
 		yield return CreatePhase("Viewer", () =>
 		{
 		}, hasViewer: true);
-		yield return CreatePhase("LoseBlock", () =>
+		yield return CreatePhase("LoseBlockGraze", () =>
 		{
 			TurnStartDontLoseBlock statusEffect = Unit.GetStatusEffect<TurnStartDontLoseBlock>();
 			if (statusEffect != null)
@@ -40,6 +40,10 @@ public sealed class StartEnemyTurnAction : SimpleAction
 			else
 			{
 				React(new LoseBlockShieldAction(Unit, Unit.Block, 0), null, ActionCause.TurnStart);
+			}
+			if (!Unit.HasStatusEffect<WindGirl>())
+			{
+				Unit.GetStatusEffect<Graze>()?.LoseGraze();
 			}
 		});
 		yield return CreateEventPhase("TurnStarting", _args, Unit.TurnStarting);

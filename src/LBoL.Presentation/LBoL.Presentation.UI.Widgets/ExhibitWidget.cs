@@ -34,17 +34,34 @@ public class ExhibitWidget : MonoBehaviour
 	[SerializeField]
 	private CommonButtonWidget commonButton;
 
+	[SerializeField]
+	private ParticleSystem activeParticle;
+
 	private CanvasGroup _canvasGroup;
 
 	private bool _changed;
 
-	private Tween _activeTween;
+	private bool _isActive;
+
+	private bool _isBlackout;
+
+	private Tween _blackoutTween;
 
 	private Exhibit _exhibit;
 
 	public Image MainImage => image;
 
 	public RectTransform RectTransform => (RectTransform)transform;
+
+	public bool ShowBattleStatus { get; set; }
+
+	private Color BlackoutColor => _exhibit.BlackoutLevel switch
+	{
+		0 => new Color(0.38f, 0.38f, 0.38f), 
+		1 => new Color(0.42f, 0.42f, 0.42f), 
+		2 => new Color(0.5f, 0.5f, 0.5f), 
+		_ => new Color(0.5f, 0.5f, 0.5f), 
+	};
 
 	public Vector3 CenterWorldPosition
 	{
@@ -114,31 +131,67 @@ public class ExhibitWidget : MonoBehaviour
 
 	private void LateUpdate()
 	{
-		if (!_changed)
+		if (_changed)
 		{
-			return;
-		}
-		_changed = false;
-		counter.text = ((_exhibit.HasCounter && _exhibit.ShowCounter) ? _exhibit.Counter.ToString() : string.Empty);
-		string overrideIconName = _exhibit.OverrideIconName;
-		if (overrideIconName != null)
-		{
-			Sprite sprite = ResourcesHelper.TryGetSprite<Exhibit>(overrideIconName);
-			if ((object)sprite != null)
+			_changed = false;
+			counter.text = ((_exhibit.HasCounter && _exhibit.ShowCounter) ? _exhibit.Counter.ToString() : string.Empty);
+			string overrideIconName = _exhibit.OverrideIconName;
+			if (overrideIconName != null)
 			{
-				image.sprite = sprite;
+				Sprite sprite = ResourcesHelper.TryGetSprite<Exhibit>(overrideIconName);
+				if ((object)sprite != null)
+				{
+					image.sprite = sprite;
+				}
 			}
 		}
-		if (_activeTween == null && _exhibit.Active)
+		if (ShowBattleStatus)
 		{
-			_activeTween = image.DOColor(new Color(0.6f, 0.6f, 0.6f, 1f), 0.6f).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.InCubic);
+			if (!_isActive && _exhibit.Active)
+			{
+				PlayActive();
+			}
+			if (_isActive && !_exhibit.Active)
+			{
+				CleanActive();
+			}
+			if (!_isBlackout && _exhibit.Blackout)
+			{
+				PlayBlackout();
+			}
+			if (_isBlackout && !_exhibit.Blackout)
+			{
+				CleanBlackout();
+			}
 		}
-		if (_activeTween != null && !_exhibit.Active)
-		{
-			_activeTween.Kill();
-			image.color = Color.white;
-			_activeTween = null;
-		}
+	}
+
+	private void PlayActive()
+	{
+		activeParticle.gameObject.SetActive(value: true);
+		activeParticle.Play();
+		_isActive = true;
+	}
+
+	private void CleanActive()
+	{
+		activeParticle.Stop();
+		activeParticle.gameObject.SetActive(value: true);
+		_isActive = false;
+	}
+
+	private void PlayBlackout()
+	{
+		_blackoutTween = image.DOColor(BlackoutColor, 0.8f).SetEase(Ease.InCubic);
+		_isBlackout = true;
+	}
+
+	private void CleanBlackout()
+	{
+		_blackoutTween.Kill();
+		image.color = Color.white;
+		_blackoutTween = null;
+		_isBlackout = false;
 	}
 
 	private void OnEnable()

@@ -21,7 +21,14 @@ public sealed class LuoboMoxing : Exhibit
 		EnemyType enemyType = Battle.EnemyGroup.EnemyType;
 		if (enemyType == EnemyType.Elite || enemyType == EnemyType.Boss)
 		{
+			NotifyActivating();
 			yield return new ApplyStatusEffectAction<Firepower>(Owner, Value1);
 		}
+		Blackout = true;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
 	}
 }

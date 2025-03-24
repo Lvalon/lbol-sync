@@ -1,7 +1,6 @@
 Game:
   Title: 'Touhou: Lost Branch of Legend'
   Hp: Vida
-  PowerPoint: Energía
   Money: Dinero
   Card: Cartas
   Exhibit: Exhibición
@@ -52,6 +51,10 @@ Game:
   TopBottomSuffix: (Superior/Inferior)
   TopSuffix: (Superior)
   UnknownCard: Carta Desconocida
+  OtherCards: Otra Carta 
+  FollowCardOnly: Mostrar las Cartas Continuas
+  DreamCardOnly: Mostrar Cartas Soñadas
+  IllustratorOrder: Ilustrador
 Explain:
   Title: Nota
   RollCard: "|Descubre Cartas a Través de las Recompensas de Cartas|\n\n Solo puedes\
@@ -144,7 +147,7 @@ Chat:
   DoremyAwake: ¡Acababa de llegar a la mejor parte!
   SijiTurn2: Desacato al tribunal. Sentencia extendida por un año.
   LongBribery1: Ese es el boleto~
-  LongBribery2: Muy bien.
+  LongBribery2: Excelente.
   LongEscape1: Oh no, estoy derrotada.
   LongEscape2: Dirígete al Santuario de Moriya en esta dirección~
   Clownpiece2: ¡Absorbe estas joyas de luz!
@@ -164,6 +167,13 @@ Chat:
   LazyRabbit: Tama es bastante inútil... Ahora tendré que dejar de holgazanear.
   Limao1: ¡Escuché que la comida del santuario en la cima es excelente!
   Limao2: A ver si estoy usando bien esta técnica...
+  YaTiangou1: ¡Demasiado lenta!
+  YaTiangou2: ¡Una apertura!
+  RinKoishi2: ¡Auch! Eres demasiado cruel, {0}~
+  RinKoishi1: ¡La señorita {0} esta tan linda hoy! ¡Quiero llevármela a la casa conmigo!
+  LongPaperPlayer: "???\n¿Quién lee esta basura?"
+  LongPlace: Tu Hogar
+  LongPaper: ¡Entrega especial para {0}! ¡Lea todo los detalles!
 UI:
   Cancel: Cancelar
   Numbers:
@@ -208,7 +218,7 @@ MainMenu:
   Changelog: Registro de Cambios
   Credits: Créditos
   StartDate: <size=80%>Fecha de inicio
-  PlayedTime: <size=80%>Tiempo de Juego
+  PlayedTime: Tiempo Jugado
   NewGame: Nueva Partida
   RestoreGame: Continuar Partida
   SelectProfile: Seleccionar Perfil
@@ -389,6 +399,9 @@ Setting:
     \ resaltarán.\n\nSe puede activar pulsando la tecla \"Mostrar Orden de los Turnos\
     \ de los Enemigos\"."
   TurboPlaying: Velocidad de Animación x{0}
+  SystemCursor: Sistema
+  Cursor: Estilo del Cursor
+  LbolCursor: Incorporado
 History:
   StatsSegment: '{0}: {1}'
   Puzzles: "{0:plural one='% Solicitud' other='% Solicitudes'}"
@@ -430,7 +443,6 @@ Museum:
   Character: Personajes
   UpgradedFilter: Mejorado
   CardStyleFilter: Estilo
-  UnlockAndReveal: Cartas Vistas
   ManaCost: Coste Total
   CardNotReady: "Esta carta aún no está lista.\nEspera la próxima actualización del\
     \ juego."
@@ -449,6 +461,7 @@ Museum:
     T6: Tienda
     T7: Eventos y Otros
     T4: Poco Común
+    T8: Acto Final
   AchievementCount: Logros Obtenidos
   All: Todo
   Unlock: Obtenido
@@ -460,13 +473,20 @@ Museum:
     \ haz clic en los colores que desee y <sprite=\"ManaSprite\" name=\"P\">.\nEjemplo:\
     \ Para cartas Blancas/Azules, haz clic <sprite=\"ManaSprite\" name=\"W\">, <sprite=\"\
     ManaSprite\" name=\"U\">, <sprite=\"ManaSprite\" name=\"P\">."
+  Increase: Ascendente
+  Decrease: Descendente
+  AllCards: Todas las Cartas
+  Revealed: Visto
+  UnRevealed: No visto
+  RevealDescription: Ver una carta en el juego es suficiente para que cuente como
+    vista, independientemente de si fue seleccionada o comprada.
 System:
   EA: 'Acceso Anticipado: No representa la calidad final.'
   NoJadeBox:
     Title: Sin Efecto de Caja de Jade
     Description: Nada Especial
   SystemMenu: Pausa y Configuración
-  DoremyLevel: Capa de Ensueño {0}
+  DoremyLevel: Capa Soñada {0}
   ReenterStation: Reiniciar Nivel
   ReturnMainMenu: Menú Principal
   ResumeGame: Reanudar Juego
@@ -510,10 +530,10 @@ Tooltip:
     Name: Pila de Robo
     Description: "Durante tu fase de robar, robas {0} cartas de tu pila de robo. |d:(Tu\
       \ fase de robar ocurre al comienzo de cada turno, antes de los efectos del comienzo\
-      \ del turno.)|\nCada vez que la pila de robo esté vacía, las cartas de la pila\
-      \ de descarte se barajan de nuevo en la pila de robo.\n\nHaz clic para ver qué\
-      \ cartas quedan en tu pila de robo. |Esto no revela el orden de las cartas en\
-      \ la pila de robo|."
+      \ del turno.)|\nSi la pila de robo está vacía, las cartas de la pila de descarte\
+      \ se barajan nuevamente en la pila de robo.\n\nHaz clic para ver qué cartas\
+      \ quedan en tu pila de robo. |Esto no revela el orden de las cartas en la pila\
+      \ de robo|."
   Hp:
     Name: 'Vida: {0}'
     Description: Cuando tu vida llega a 0, |r:pierdes el juego|.
@@ -637,6 +657,9 @@ Reward:
   Abandon: Omitir
   AbandonMoney: Gana {0} <sprite="Gold" name="gold">
   AbandonMaxHp: Gana {0} de Vida Máxima
+  RemoveCard: Preparar
+  RemoveCardDescription: Remueve una carta. No se pueden seleccionar cartas Básicas
+    ni de Desgracia.
 Shop:
   Close: Cerrar
   Skip: Pasar
@@ -703,14 +726,15 @@ ErrorChat:
   UsUsedThisBattle: Ya he usado la Carta Mágica en este combate.
   NoTarget: Objetivo no Valido
   CardCharm: Me siento confundida.
-  TargetAlreadyDead: Objetivo ya ha muerto
+  TargetAlreadyDead: El objetivo ya ha muerto
   HandFull: Mi mano ya está llena.
   EmptyDraw: La pila de robo esta vacía.
   NoCardByMama: No existe tal carta con el coste mostrado.
   LowLoyalty: No tengo suficiente Influencia con esta compañera.
   CardHuiye: El tiempo se ha terminado.
-  CardJinzi: El doppelganger ya ha hecho bastante.
   NoAbilityCardInHand: No hay cartas de habilidad en la mano.
+  Tired: Estoy tan agotada...
+  LowMagic: Esta muñeca no tiene suficiente magia.
 TopInfo:
   Original: 'Original:'
   Artist: 'Arreglo:'
@@ -724,14 +748,14 @@ BattleHint:
   DontShow: No mostrar sugerencia
   Prev: Atrás
   Next: Siguiente
-  Detailed: Mostrar sugerencia detallada
+  Detailed: <size=90%>Mostrar sugerencias detalladas
   Brief: Mostrar sugerencia corta
-  Intro: "¡Bienvenidos a la Exposición de la Capital Lunar! ¡Haz tu mejor esfuerzo\
-    \ para encontrar la Legendaria Rama Perdida!\nSi ya has jugado a otros juegos\
-    \ de construcción de mazos, puedes elegir |Sugerencias cortas| para mostrar solo\
-    \ las sugerencias sobre las mecánicas únicas de este juego.\nLas sugerencias de\
-    \ partidas posteriores también seguirán esta preferencia. Puedes ajustar la configuración\
-    \ de las sugerencias del juego en el panel de configuración en cualquier momento."
+  Intro: "¡Bienvenidos a la Expo de la Capital Lunar! ¡Haz tu mejor esfuerzo para\
+    \ encontrar la Legendaria Rama Perdida!\nSi ya has jugado a otros juegos de construcción\
+    \ de mazos, puedes elegir |Sugerencias cortas| para mostrar solo las sugerencias\
+    \ sobre las mecánicas únicas de este juego.\nLas sugerencias de partidas posteriores\
+    \ también seguirán esta preferencia. Puedes ajustar la configuración de las sugerencias\
+    \ del juego en el panel de configuración en cualquier momento."
   BasicBattle: "¡Juega cartas de tu mano para derrotar al enemigo!\nLas cartas jugadas\
     \ de tu mano se moverán a la pila de descarte. Al final del turno del jugador,\
     \ las cartas que quedan en tu mano también se moverán a la pila de descarte.\n\
@@ -820,3 +844,5 @@ Ultimate:
   OncePerTurn: Sólo se puede usar una vez por turno.
   OncePerBattle: Sólo se puede usar una vez por combate.
   MaxPower: 'Cargas Máximas: {0}'
+SelectCard:
+  DreamCardsToHand: 'Sueño: Coloca hasta 1 carta en la mano'

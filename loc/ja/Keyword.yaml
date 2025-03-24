@@ -1,5 +1,5 @@
 Power:
-  Description: "スペルカードをプレイする際に消費する。\n（画面左上）"
+  Description: "スペルカードを使用する際に消費する。\n（画面左上）"
   Name: パワー<sprite="Point" name="Power">
 Ethereal:
   Description: ターン終了時にこのカードが手札にあるなら、これを|廃棄|する。
@@ -9,7 +9,7 @@ Basic:
   Description: 初期デッキに含まれるカード。
 Ability:
   Name: 能力
-  Description: "戦闘が終わるまで持続する効果を得る。\nプレイした後この戦闘から除外される。"
+  Description: "戦闘が終わるまで持続する効果を得る。\n使用した後この戦闘から除外される。"
 Misfortune:
   Name: 厄災
   Description: デメリットを持ち、デッキに残り続ける。
@@ -21,7 +21,7 @@ Tool:
   Description: "X回使用した後、デッキから削除される。\nこのカードは複製することができない。"
 Copy:
   Name: 複製
-  Description: このカードは複製されている。
+  Description: "このカードは他のカードのコピーである。\nこのカードを更にコピーすることはできない。"
 Accuracy:
   Name: 精密
   Description: この攻撃は|グレイズ|することができない。
@@ -39,10 +39,10 @@ Upgrade:
   Description: カードの効果を強化したり、コストを削減したりする。
 Forbidden:
   Name: 禁止
-  Description: プレイできない。
+  Description: 使用できない。
 Exile:
   Name: 廃棄
-  Description: プレイされた後戦闘終了までデッキから除去され、廃棄場に入る。
+  Description: 使用された後戦闘終了までデッキから除去され、廃棄場に入る。
 Retain:
   Description: ターン終了時に捨て札に送られない。
   Name: 保留
@@ -98,9 +98,6 @@ Debut:
 XCost:
   Name: Xコスト
   Description: 画面左下で選択したマナを全てプレイする。
-GamerunInitial:
-  Description: 初期カードのマーカー。プレイヤーには表示されません。デバッグ用。
-  Name: 初期カード
 Overdraft:
   Name: オーバードラフト
   Description: "マナ基盤から X 点分のランダムなマナをロックする。ロックされたマナは次ターン開始時に獲得できない。\n（画面左上）"
@@ -112,12 +109,12 @@ FriendCard:
   Name: パートナー
 FriendSummoned:
   Description: "ターン終了時、手札に残る。\n<sprite=\"Passive\" name=\"x\">|f:自動能力|を毎ターン発動（基本はターン終了時）。\n\
-    カード再使用時、<sprite=\"Active\" name=\"x\">|a:起動能力|もしくは<sprite=\"Ultimate\" name=\"\
+    カード再使用時に<sprite=\"Active\" name=\"x\">|a:起動能力|、もしくは<sprite=\"Ultimate\" name=\"\
     x\">|u:奥義|を発動する。"
   Name: パートナー（召喚済み）
 Friend:
   Description: "|パートナー|を召喚し手札に加える。\n<sprite=\"Passive\" name=\"x\">|f:自動能力|を毎ターン発動。（基本的にはターン終了時）\n\
-    カード再使用時、<sprite=\"Active\" name=\"x\">|a:起動能力|もしくは<sprite=\"Ultimate\" name=\"\
+    カード再使用時に<sprite=\"Active\" name=\"x\">|a:起動能力|、もしくは<sprite=\"Ultimate\" name=\"\
     x\">|u:奥義|を発動する。"
   Name: パートナー
 Loyalty:
@@ -125,15 +122,13 @@ Loyalty:
   Description: "|パートナー|の|a:起動能力|と|u:奥義|を使う際に支払われる。\nこれが0になるか|u:奥義|を使った場合、その|パートナー|を戦闘から消滅させる。"
 Battlefield:
   Name: フィールド
-  Description: "|フィールド|は手札、山札、捨て札、廃棄場の総称です。\n戦闘から除外されるカード、例えばプレイされた能力カードはカウントされません。"
+  Description: "|フィールド|は手札、山札、捨て札、廃棄場の総称を示す。\n戦闘から除外されるカード、例えばプレイされた能力カードはカウントされない。"
 NaturalTurn:
   Name: 通常ターン
-  Description: "|通常ターン|は追加ターンではないターンを指す。\n自分のターンを開始し、相手のターンが終わるまでの一巡の間に|通常ターン|は1回ずつしか存在しない。"
+  Description: "|通常ターン|は追加ターンではないターンを指す。\n1ラウンドの間に各キャラクターの|通常ターン|は1回ずつしか存在しない。"
 Deploy:
-  Description: "人形を1体戦場に出す。\nその数が上限に達したとき、最も古い人形は|操作効果|を発動し、戦場を離れる。"
+  Description: "人形を1体戦場に出す。\n人形の数が上限に達している場合効果を発揮しない。"
   Name: 配置
-Magic:
-  Name: 魔力
 HybridCost:
   Name: 混色コスト
   Description: このマナはどちらの色のマナで支払うこともできる。
@@ -143,3 +138,33 @@ Gadgets:
 Plentiful:
   Name: 充填
   Description: "このカードを引いた時、所定のマナを得る。\nこの効果は1ターンに1度しか発動しない。"
+Mood:
+  Name: 心境
+  Description: '|心境|は特殊な状態であり、同時に複数の|心境|を得ることはできない。'
+EternalEcho:
+  Description: コピーでないこのカードを使用した時、|廃棄|を持つコピーを手札に加える。
+  Name: 持続反復
+DreamCard:
+  Description: 山札をシャッフルする時、|夢境|を持つカードを1枚選んで手札に加える。その後、全てのカードは|夢境|を失う。
+  Name: 夢境
+FollowCard:
+  Name: 追撃
+  Description: '|追撃|は|追加攻撃|によって山札から追加で使用することができる。'
+FollowAttack:
+  Name: 追加攻撃
+  Description: 山札の|追撃|カードのうち最も上にあるカードを追加で使用する。
+Dream:
+  Name: 夢見 X
+  Description: "山札の上からX枚のカードを捨て札に送り、|夢境|を与える。\n山札をシャッフルする度、|夢境|を持つカードを1枚選んで手札に加える。"
+Yinyang:
+  Name: 陰陽玉カード
+  Description: 陰陽玉の一種であるカードを指す。
+Promote:
+  Name: 昇格
+  Description: "人形1体を強化する。\nランダムな3つの強化のうち1つを選び、その効果を得る。"
+Kicker:
+  Name: キッカー X
+  Description: "追加のマナを支払うことでこの効果を得る。\n(画面左下のマナパネルから設定できる）"
+GamerunInitial:
+  Name: 初期カード
+  Description: 初期カードマーカーはプレイヤーには表示されない。

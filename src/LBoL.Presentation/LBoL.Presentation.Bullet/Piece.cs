@@ -38,9 +38,9 @@ public class Piece
 
 	public bool ZeroHitNotDie { get; }
 
-	public int Life { get; }
+	public int[][] Life { get; }
 
-	public float Scale { get; }
+	public float[][] Scale { get; }
 
 	public Vector3 VanishV3 { get; }
 

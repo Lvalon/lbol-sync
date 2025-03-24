@@ -13,6 +13,7 @@ public sealed class CantDrawThisTurn : StatusEffect
 	{
 		HandleOwnerEvent(Battle.Predraw, OnPredraw);
 		ReactOwnerEvent(Owner.TurnEnded, OnTurnEnded);
+		Highlight = true;
 	}
 
 	private void OnPredraw(CardEventArgs args)

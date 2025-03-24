@@ -41,8 +41,9 @@ public sealed class LoveGirl : EnemyUnit
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
 	{
 		yield return PerformAction.Effect(this, "LoveGirlEffectManager", 0f, null, 0f, PerformAction.EffectBehavior.Add);
-		yield return new AddCardsToDrawZoneAction(Library.CreateCards<LoveLetter>(Count1), DrawZoneTarget.Random);
 		yield return new ApplyStatusEffectAction<LoveGirlDamageReduce>(this, Count1);
+		yield return PerformAction.Animation(this, "shoot3", 1.5f);
+		yield return new AddCardsToDrawZoneAction(Library.CreateCards<LoveLetter>(Count1), DrawZoneTarget.Random, AddCardsType.OneByOne);
 	}
 
 	private void OnStatusEffectAdded(StatusEffectApplyEventArgs args)

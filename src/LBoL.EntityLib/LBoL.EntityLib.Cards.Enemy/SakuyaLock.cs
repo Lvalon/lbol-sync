@@ -1,5 +1,5 @@
-using System;
 using System.Linq;
+using LBoL.Core;
 using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
@@ -20,8 +20,8 @@ public sealed class SakuyaLock : Card
 			{
 				return 0;
 			}
-			int val = statusEffect.Level + enemyUnit.TotalFirepower;
-			return Math.Max(0, val);
+			DamageInfo damageInfo = DamageInfo.Attack(statusEffect.Level);
+			return Battle.CalculateDamage(Battle.Player, enemyUnit, Battle.Player, damageInfo);
 		}
 	}
 }

@@ -31,11 +31,15 @@ public sealed class TimeIsLimited : StatusEffect
 
 	public override bool Stack(StatusEffect other)
 	{
-		foreach (Card item in Battle.EnumerateAllCards())
+		bool flag = base.Stack(other);
+		if (flag)
 		{
-			item.AuraCost += ManaGroup.Anys(other.Level);
+			foreach (Card item in Battle.EnumerateAllCards())
+			{
+				item.AuraCost += ManaGroup.Anys(other.Level);
+			}
 		}
-		return base.Stack(other);
+		return flag;
 	}
 
 	protected override void OnRemoved(Unit unit)

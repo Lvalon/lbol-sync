@@ -15,4 +15,14 @@ public sealed class GaodangShoubao : Exhibit
 			return (gameRun.CurrentStation.Level != 10) ? 1 : 0;
 		}
 	}
+
+	protected override void OnEnterBattle()
+	{
+		Blackout = true;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
+	}
 }

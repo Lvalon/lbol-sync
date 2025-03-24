@@ -68,6 +68,10 @@ public class BattleManaPanel : UiPanel
 
 		public ManaGroup Cost { get; }
 
+		public ManaGroup? KickerTotalCost { get; }
+
+		public bool KickerPaying { get; set; }
+
 		public bool IsPseudoEmpty
 		{
 			get
@@ -91,6 +95,14 @@ public class BattleManaPanel : UiPanel
 			else
 			{
 				Cost = card.Cost;
+			}
+			if (card.HasKicker)
+			{
+				KickerTotalCost = card.KickerTotalCost;
+			}
+			else
+			{
+				KickerTotalCost = null;
 			}
 		}
 
@@ -801,6 +813,12 @@ public class BattleManaPanel : UiPanel
 	[SerializeField]
 	private GameObject tooltipZone;
 
+	[SerializeField]
+	private GameObject kickerPreferRoot;
+
+	[SerializeField]
+	private SwitchWidget kickerPreferSwitch;
+
 	[Header("UI adjustment")]
 	[SerializeField]
 	private float unpooledX;
@@ -848,6 +866,8 @@ public class BattleManaPanel : UiPanel
 
 	private CardCostSnapshot _currentHighlightingCost;
 
+	private bool _showKickerPrefer;
+
 	private bool _poolBgActive;
 
 	private ManaCollection _unpooledCollection;
@@ -864,7 +884,27 @@ public class BattleManaPanel : UiPanel
 
 	public ManaGroup PooledMana => _pooledCollection.TotalMana;
 
+	public bool ShowKickerPrefer
+	{
+		get
+		{
+			return _showKickerPrefer;
+		}
+		set
+		{
+			if (_showKickerPrefer != value)
+			{
+				_showKickerPrefer = value;
+				kickerPreferRoot.SetActive(value);
+			}
+		}
+	}
+
 	public ManaGroup HighlightingMana => _unpooledCollection.HighlightMana + _pooledCollection.HighlightMana;
+
+	public bool PreferKicker { get; set; }
+
+	public bool CurrentKickerHighlighting => _currentHighlightingCost?.KickerPaying ?? false;
 
 	private static void FillAnyCost(ref int any, ref ManaGroup available, in ManaGroup handRemainCost, out ManaGroup payment)
 	{
@@ -973,8 +1013,25 @@ public class BattleManaPanel : UiPanel
 		}
 	}
 
-	internal static bool CalculateAutoPayment(ManaGroup unpooledMana, ManaGroup pooledMana, ManaGroup handRemainCost, ManaGroup cost, [MaybeNull] IXCostFilter xCostFilter, out ManaGroup unpooledPayment, out ManaGroup pooledPayment)
+	internal static bool CalculateAutoPayment(ManaGroup unpooledMana, ManaGroup pooledMana, ManaGroup handRemainCost, ManaGroup cost, ManaGroup? kickerCost, bool preferKicker, [MaybeNull] IXCostFilter xCostFilter, out bool kickerPaying, out ManaGroup unpooledPayment, out ManaGroup pooledPayment)
 	{
+		kickerPaying = false;
+		if (kickerCost.HasValue)
+		{
+			if (preferKicker)
+			{
+				if ((unpooledMana + pooledMana).CanAfford(kickerCost.Value))
+				{
+					cost = kickerCost.Value;
+					kickerPaying = true;
+				}
+			}
+			else if (pooledMana.CanAfford(kickerCost.Value))
+			{
+				cost = kickerCost.Value;
+				kickerPaying = true;
+			}
+		}
 		unpooledPayment = ManaGroup.Empty;
 		pooledPayment = ManaGroup.Empty;
 		int any = cost.Any;
@@ -1121,6 +1178,12 @@ public class BattleManaPanel : UiPanel
 		clearPooledButton.onClick.AddListener(UnpoolAllMana);
 		pooledGroup.gameObject.SetActive(value: false);
 		pooledGroup.alpha = 0f;
+		kickerPreferRoot.SetActive(value: false);
+		kickerPreferSwitch.SetValueWithoutNotifier(PreferKicker);
+		kickerPreferSwitch.AddListener((bool isOn) =>
+		{
+			PreferKicker = isOn;
+		});
 		SimpleTooltipSource.CreateWithTooltipKey(tooltipZone, "BattleMana").WithPosition(TooltipDirection.Right, TooltipAlignment.Min);
 	}
 
@@ -1217,26 +1280,30 @@ public class BattleManaPanel : UiPanel
 			ManaGroup handRemainCostExcept = UiManager.GetPanel<PlayBoard>().GetHandRemainCostExcept(currentHighlightingCost.Card);
 			if (currentHighlightingCost.IsXCost)
 			{
-				if (!CalculateAutoPayment(_unpooledCollection.TotalMana, _pooledCollection.TotalMana, handRemainCostExcept, currentHighlightingCost.Cost, currentHighlightingCost.Card, out var unpooledPayment, out var pooledPayment))
+				if (!CalculateAutoPayment(_unpooledCollection.TotalMana, _pooledCollection.TotalMana, handRemainCostExcept, currentHighlightingCost.Cost, currentHighlightingCost.KickerTotalCost, PreferKicker, currentHighlightingCost.Card, out var kickerPaying, out var unpooledPayment, out var pooledPayment))
 				{
+					currentHighlightingCost.KickerPaying = kickerPaying;
 					_unpooledCollection.ClearHighlight();
 					_pooledCollection.ClearHighlight();
 					currentHighlightingCost.Card.PendingManaUsage = ManaGroup.Empty;
 					return;
 				}
+				currentHighlightingCost.KickerPaying = kickerPaying;
 				_unpooledCollection.SetHighlightMana(unpooledPayment);
 				_pooledCollection.SetHighlightMana(pooledPayment);
 				currentHighlightingCost.Card.PendingManaUsage = unpooledPayment + pooledPayment;
 			}
 			else
 			{
-				if (!CalculateAutoPayment(_unpooledCollection.TotalMana, _pooledCollection.TotalMana, handRemainCostExcept, currentHighlightingCost.Cost, null, out var unpooledPayment2, out var pooledPayment2))
+				if (!CalculateAutoPayment(_unpooledCollection.TotalMana, _pooledCollection.TotalMana, handRemainCostExcept, currentHighlightingCost.Cost, currentHighlightingCost.KickerTotalCost, PreferKicker, null, out var kickerPaying2, out var unpooledPayment2, out var pooledPayment2))
 				{
+					currentHighlightingCost.KickerPaying = kickerPaying2;
 					_unpooledCollection.ClearHighlight();
 					_pooledCollection.ClearHighlight();
 					currentHighlightingCost.Card.PendingManaUsage = ManaGroup.Empty;
 					return;
 				}
+				currentHighlightingCost.KickerPaying = kickerPaying2;
 				_unpooledCollection.SetHighlightMana(unpooledPayment2);
 				_pooledCollection.SetHighlightMana(pooledPayment2);
 				currentHighlightingCost.Card.PendingManaUsage = unpooledPayment2 + pooledPayment2;
@@ -1269,6 +1336,10 @@ public class BattleManaPanel : UiPanel
 		Battle.ActionViewer.Register<GainManaAction>(ViewGainMana);
 		Battle.ActionViewer.Register<LoseManaAction>(ViewLoseMana);
 		Battle.ActionViewer.Register<ConvertManaAction>(ViewConvertMana);
+		if (GameRun.BaseDeck.Any((Card card) => card.HasKicker))
+		{
+			ShowKickerPrefer = true;
+		}
 		Show();
 	}
 
@@ -1280,7 +1351,16 @@ public class BattleManaPanel : UiPanel
 		Battle.ActionViewer.Unregister<GainManaAction>(ViewGainMana);
 		Battle.ActionViewer.Unregister<LoseManaAction>(ViewLoseMana);
 		Battle.ActionViewer.Unregister<ConvertManaAction>(ViewConvertMana);
+		ShowKickerPrefer = false;
 		Hide();
+	}
+
+	public void CheckKickerPrefer(IEnumerable<Card> cards)
+	{
+		if (!ShowKickerPrefer && Battle != null && cards.Any((Card card) => card.HasKicker))
+		{
+			ShowKickerPrefer = true;
+		}
 	}
 
 	protected override void OnHided()
@@ -1596,30 +1676,52 @@ public class BattleManaPanel : UiPanel
 		UiManager.GetPanel<PlayBoard>().CardUi.RefreshAllCardsEdge();
 	}
 
-	public bool TryGetConfirmUseMana(Card card, out ConsumingMana result)
+	public bool TryGetConfirmUseMana(Card card, out bool kicker, out ConsumingMana result)
 	{
 		if (_currentHighlightingCost == null)
 		{
 			UnityEngine.Debug.LogWarning("[BattleManaPanel] TryGetConfirmUseMana invoked while current highlighting cost is null");
+			kicker = false;
 			result = null;
 			return false;
 		}
 		if (card != _currentHighlightingCost.Card)
 		{
 			UnityEngine.Debug.LogWarning("[BattleManaPanel] Trying to get confirm mana for " + card.DebugName + " while highlighting " + _currentHighlightingCost.Card.DebugName);
+			kicker = false;
 			result = null;
 			return false;
 		}
-		if (card.IsXCost && _currentHighlightingCost.Cost.CanAfford(card.Cost))
+		if (card.IsXCost && card.HasKicker && _currentHighlightingCost.Cost.CanAfford(card.KickerTotalCost))
 		{
+			kicker = true;
 			result = new ConsumingMana(_unpooledCollection.HighlightMana, _pooledCollection.HighlightMana);
 			return true;
+		}
+		if (card.IsXCost && _currentHighlightingCost.Cost.CanAfford(card.Cost))
+		{
+			kicker = false;
+			result = new ConsumingMana(_unpooledCollection.HighlightMana, _pooledCollection.HighlightMana);
+			return true;
+		}
+		if (card.HasKicker && _currentHighlightingCost.KickerPaying)
+		{
+			ManaGroup kickerTotalCost = card.KickerTotalCost;
+			ManaGroup? kickerTotalCost2 = _currentHighlightingCost.KickerTotalCost;
+			if (kickerTotalCost == kickerTotalCost2)
+			{
+				kicker = true;
+				result = new ConsumingMana(_unpooledCollection.HighlightMana, _pooledCollection.HighlightMana);
+				return true;
+			}
 		}
 		if (card.Cost == _currentHighlightingCost.Cost)
 		{
+			kicker = false;
 			result = new ConsumingMana(_unpooledCollection.HighlightMana, _pooledCollection.HighlightMana);
 			return true;
 		}
+		kicker = false;
 		result = null;
 		return false;
 	}

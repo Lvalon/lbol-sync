@@ -30,6 +30,8 @@ public class BattleController
 
 	private readonly List<Card> _exileZone = new List<Card>();
 
+	private readonly List<Card> _followArea = new List<Card>();
+
 	private readonly ActionResolver _resolver;
 
 	private readonly Queue<(BattleAction action, string name)> _debugActionQueue = new Queue<(BattleAction, string)>();
@@ -43,6 +45,14 @@ public class BattleController
 	private readonly List<Card> _turnCardUsageHistory = new List<Card>();
 
 	private readonly List<Card> _battleCardUsageHistory = new List<Card>();
+
+	private readonly List<Card> _turnCardPlayHistory = new List<Card>();
+
+	private readonly List<Card> _battleCardPlayHistory = new List<Card>();
+
+	private readonly List<Card> _turnCardFollowAttackHistory = new List<Card>();
+
+	private readonly List<Card> _battleCardFollowAttackHistory = new List<Card>();
 
 	private int _cardInstanceId = 1000;
 
@@ -112,6 +122,8 @@ public class BattleController
 
 	public IReadOnlyList<Card> PlayArea => _playArea.AsReadOnly();
 
+	public IReadOnlyList<Card> FollowArea => _followArea.AsReadOnly();
+
 	public IReadOnlyList<Card> HandZoneAndPlayArea => _handZone.Concat(_playArea).ToList().AsReadOnly();
 
 	public IReadOnlyList<Card> DiscardZone => _discardZone.AsReadOnly();
@@ -127,6 +139,14 @@ public class BattleController
 	public IReadOnlyList<Card> TurnCardUsageHistory => _turnCardUsageHistory.AsReadOnly();
 
 	public IReadOnlyList<Card> BattleCardUsageHistory => _battleCardUsageHistory.AsReadOnly();
+
+	public IReadOnlyList<Card> TurnCardPlayHistory => _turnCardPlayHistory.AsReadOnly();
+
+	public IReadOnlyList<Card> BattleCardPlayHistory => _battleCardPlayHistory.AsReadOnly();
+
+	public IReadOnlyList<Card> TurnCardFollowAttackHistory => _turnCardFollowAttackHistory.AsReadOnly();
+
+	public IReadOnlyList<Card> BattleCardFollowAttackHistory => _battleCardFollowAttackHistory.AsReadOnly();
 
 	public int RoundCounter { get; private set; }
 
@@ -232,6 +252,14 @@ public class BattleController
 
 	public GameEvent<CardUsingEventArgs> CardUsingCanceled { get; } = new GameEvent<CardUsingEventArgs>();
 
+	public GameEvent<CardUsingEventArgs> CardPlaying { get; } = new GameEvent<CardUsingEventArgs>();
+
+	public GameEvent<CardUsingEventArgs> CardPlayed { get; } = new GameEvent<CardUsingEventArgs>();
+
+	public GameEvent<FollowAttackEventArgs> FollowAttacking { get; } = new GameEvent<FollowAttackEventArgs>();
+
+	public GameEvent<FollowAttackEventArgs> FollowAttacked { get; } = new GameEvent<FollowAttackEventArgs>();
+
 	public GameEvent<CardEventArgs> CardExiling { get; } = new GameEvent<CardEventArgs>();
 
 	public GameEvent<CardEventArgs> CardExiled { get; } = new GameEvent<CardEventArgs>();
@@ -282,6 +310,10 @@ public class BattleController
 
 	public GameEvent<GameEventArgs> UsUsingCanceled { get; } = new GameEvent<GameEventArgs>();
 
+	public GameEvent<DollUsingEventArgs> DollUsing { get; } = new GameEvent<DollUsingEventArgs>();
+
+	public GameEvent<DollUsingEventArgs> DollUsed { get; } = new GameEvent<DollUsingEventArgs>();
+
 	public GameEvent<ManaEventArgs> TurnManaLocking { get; } = new GameEvent<ManaEventArgs>();
 
 	public GameEvent<ManaEventArgs> TurnManaLocked { get; } = new GameEvent<ManaEventArgs>();
@@ -318,6 +350,10 @@ public class BattleController
 
 	public GameEvent<DollEventArgs> DollAdded { get; } = new GameEvent<DollEventArgs>();
 
+	public GameEvent<DollEventArgs> DollRemoving { get; } = new GameEvent<DollEventArgs>();
+
+	public GameEvent<DollEventArgs> DollRemoved { get; } = new GameEvent<DollEventArgs>();
+
 	public GameEvent<DollTriggeredEventArgs> DollTriggeredActive { get; } = new GameEvent<DollTriggeredEventArgs>();
 
 	public GameEvent<DollTriggeredEventArgs> DollTriggeredPassive { get; } = new GameEvent<DollTriggeredEventArgs>();
@@ -350,6 +386,16 @@ public class BattleController
 
 	public bool PlayerSummonAFriendThisTurn { get; set; }
 
+	public int HideEnemyIntentionLevel { get; set; }
+
+	public bool HideEnemyIntention => HideEnemyIntentionLevel > 0;
+
+	public int FollowAttackFillerLevel { get; set; }
+
+	public int LimaoSchoolFrogTimes { get; set; }
+
+	public int ReimuHuashanTimes { get; set; }
+
 	public event Action GlobalStatusChanged;
 
 	public event Action WaitingPlayerInput;
@@ -374,16 +420,18 @@ public class BattleController
 
 	public IEnumerable<Card> EnumerateAllCards()
 	{
-		return _handZone.Concat(_playArea).Concat(_drawZone).Concat(_discardZone)
+		return _handZone.Concat(_playArea).Concat(_followArea).Concat(_drawZone)
+			.Concat(_discardZone)
 			.Concat(_exileZone);
 	}
 
 	public IEnumerable<Card> EnumerateAllCardsButExile()
 	{
-		return _handZone.Concat(_playArea).Concat(_drawZone).Concat(_discardZone);
+		return _handZone.Concat(_playArea).Concat(_followArea).Concat(_drawZone)
+			.Concat(_discardZone);
 	}
 
-	public IEnumerable<Card> EnumerateAllCardsButPlayArea()
+	public IEnumerable<Card> EnumerateAllCardsButPlayingAreas()
 	{
 		return _handZone.Concat(_drawZone).Concat(_discardZone).Concat(_exileZone);
 	}
@@ -398,16 +446,30 @@ public class BattleController
 		DrawCardCount = GameRun.DrawCardCount;
 		List<Card> list = new List<Card>();
 		List<Card> list2 = new List<Card>();
+		List<Card> list3 = new List<Card>();
 		foreach (Card item in deck)
 		{
 			Card card = item.Clone();
 			card.InstanceId = item.InstanceId;
-			(item.IsInitial ? list : list2).Add(card);
+			if (item.IsInitial)
+			{
+				list.Add(card);
+			}
+			else if (item.ShuffleToBottom)
+			{
+				list3.Add(card);
+			}
+			else
+			{
+				list2.Add(card);
+			}
 		}
 		list.Shuffle(GameRun.ShuffleRng);
 		list2.Shuffle(GameRun.ShuffleRng);
+		list3.Shuffle(gameRun.ShuffleRng);
 		_drawZone.AddRange(list);
 		_drawZone.AddRange(list2);
+		_drawZone.AddRange(list3);
 		foreach (Card item2 in _drawZone)
 		{
 			item2.GameRun = GameRun;
@@ -444,7 +506,20 @@ public class BattleController
 
 	private void ShuffleDrawPile()
 	{
-		_drawZone.Shuffle(GameRun.ShuffleRng);
+		if (_drawZone.Any((Card card) => card.ShuffleToBottom))
+		{
+			List<Card> list = _drawZone.Where((Card card) => !card.ShuffleToBottom).ToList();
+			List<Card> list2 = _drawZone.Where((Card card) => card.ShuffleToBottom).ToList();
+			list.Shuffle(GameRun.ShuffleRng);
+			list2.Shuffle(GameRun.ShuffleRng);
+			_drawZone.Clear();
+			_drawZone.AddRange(list);
+			_drawZone.AddRange(list2);
+		}
+		else
+		{
+			_drawZone.Shuffle(GameRun.ShuffleRng);
+		}
 	}
 
 	internal void StartBattle()
@@ -530,6 +605,33 @@ public class BattleController
 		card.Zone = CardZone.PlayArea;
 	}
 
+	internal void MoveCardToFollowArea(Card card)
+	{
+		if (_drawZone.Contains(card))
+		{
+			_drawZone.Remove(card);
+		}
+		else if (_discardZone.Contains(card))
+		{
+			_discardZone.Remove(card);
+		}
+		else if (_exileZone.Contains(card))
+		{
+			_exileZone.Remove(card);
+		}
+		else
+		{
+			if (!_handZone.Contains(card))
+			{
+				throw new InvalidOperationException("Follow-playing card " + card.Name + " not in correct zones.");
+			}
+			_handZone.Remove(card);
+		}
+		card.HandIndexWhenPlaying = 0;
+		_followArea.Add(card);
+		card.Zone = CardZone.FollowArea;
+	}
+
 	internal CancelCause Discard(Card card)
 	{
 		if (_discardZone.Count >= 9999)
@@ -544,6 +646,7 @@ public class BattleController
 			CardZone.Draw => _drawZone, 
 			CardZone.Hand => _handZone, 
 			CardZone.PlayArea => _playArea, 
+			CardZone.FollowArea => _followArea, 
 			CardZone.Discard => throw new InvalidOperationException("Dicarding card '" + card.DebugName + "' already in discard zone"), 
 			CardZone.Exile => throw new InvalidOperationException("Cannot discard '" + card.DebugName + "' from exile zone"), 
 			_ => throw new ArgumentOutOfRangeException(), 
@@ -572,6 +675,7 @@ public class BattleController
 			CardZone.Draw => _drawZone, 
 			CardZone.Hand => _handZone, 
 			CardZone.PlayArea => _playArea, 
+			CardZone.FollowArea => _followArea, 
 			CardZone.Discard => _discardZone, 
 			CardZone.Exile => throw new InvalidOperationException("Exiling card '" + card.DebugName + "' already in exile zone"), 
 			_ => throw new ArgumentOutOfRangeException(), 
@@ -599,6 +703,7 @@ public class BattleController
 			CardZone.Draw => _drawZone, 
 			CardZone.Hand => _handZone, 
 			CardZone.PlayArea => _playArea, 
+			CardZone.FollowArea => _followArea, 
 			CardZone.Discard => _discardZone, 
 			CardZone.Exile => _exileZone, 
 			_ => throw new ArgumentOutOfRangeException(), 
@@ -638,6 +743,7 @@ public class BattleController
 			CardZone.Draw => _drawZone, 
 			CardZone.Hand => _handZone, 
 			CardZone.PlayArea => _playArea, 
+			CardZone.FollowArea => _followArea, 
 			CardZone.Discard => _discardZone, 
 			CardZone.Exile => _exileZone, 
 			_ => throw new ArgumentOutOfRangeException(), 
@@ -687,6 +793,7 @@ public class BattleController
 			CardZone.Draw => _drawZone, 
 			CardZone.Hand => _handZone, 
 			CardZone.PlayArea => _playArea, 
+			CardZone.FollowArea => _followArea, 
 			CardZone.Discard => _discardZone, 
 			CardZone.Exile => _exileZone, 
 			_ => throw new ArgumentOutOfRangeException(), 
@@ -794,6 +901,26 @@ public class BattleController
 		return CancelCause.None;
 	}
 
+	internal CancelCause AddCardToFollowArea(Card card)
+	{
+		if (card.Zone != CardZone.None)
+		{
+			throw new InvalidOperationException(string.Format("Cannot add {0} from {1} to follow area, use {2} or other actions instead", card.DebugName, card.Zone, "MoveCardAction"));
+		}
+		if (_handZone.Count >= 9999)
+		{
+			NotifyMessage(BattleMessage.ZoneFull);
+			return CancelCause.ZoneFull;
+		}
+		_followArea.Add(card);
+		card.GameRun = GameRun;
+		card.InstanceId = ++_cardInstanceId;
+		card.Zone = CardZone.FollowArea;
+		card.EnterBattle(this);
+		GameRun.RevealCard(card);
+		return CancelCause.None;
+	}
+
 	internal void RemoveCard(Card card)
 	{
 		(card.Zone switch
@@ -802,6 +929,7 @@ public class BattleController
 			CardZone.Draw => _drawZone, 
 			CardZone.Hand => _handZone, 
 			CardZone.PlayArea => _playArea, 
+			CardZone.FollowArea => _followArea, 
 			CardZone.Discard => _discardZone, 
 			CardZone.Exile => _exileZone, 
 			_ => throw new ArgumentOutOfRangeException($"Cannot move {card.DebugName} from {card.Zone}"), 
@@ -862,6 +990,8 @@ public class BattleController
 		_turnDiscardHistory.Clear();
 		_turnExileHistory.Clear();
 		_turnCardUsageHistory.Clear();
+		_turnCardPlayHistory.Clear();
+		_turnCardFollowAttackHistory.Clear();
 		_turnManaGained = ManaGroup.Empty;
 		if (!BattleShouldEnd)
 		{
@@ -1049,6 +1179,23 @@ public class BattleController
 
 	internal void StartAllEnemyTurn()
 	{
+		RevealHiddenIntentions();
+	}
+
+	public void RevealHiddenIntentions()
+	{
+		foreach (EnemyUnit allAliveEnemy in AllAliveEnemies)
+		{
+			if (!allAliveEnemy.Intentions.Any((Intention i) => i.Hidden))
+			{
+				continue;
+			}
+			foreach (Intention intention in allAliveEnemy.Intentions)
+			{
+				intention.Hidden = false;
+			}
+			allAliveEnemy.NotifyIntentionsChanged();
+		}
 	}
 
 	internal void EndAllEnemyTurn()
@@ -1191,7 +1338,7 @@ public class BattleController
 		};
 		Player.BlockShieldCasting.Execute(e);
 		Player.BlockShieldGaining.Execute(e);
-		return (block: Math.Max(0, e.Block.RoundToInt()), shield: Math.Max(0, e.Shield.RoundToInt()));
+		return (block: Math.Max(0, e.Block.RoundToInt(MidpointRounding.AwayFromZero)), shield: Math.Max(0, e.Shield.RoundToInt(MidpointRounding.AwayFromZero)));
 	}
 
 	public int CalculateScry(GameEntity actionSource, int scry)
@@ -1377,6 +1524,23 @@ public class BattleController
 		{
 			GameRun.AchievementHandler.UnlockAchievement(AchievementKey.CardsOneTurn);
 		}
+	}
+
+	internal void RecordCardPlay(Card card)
+	{
+		_turnCardPlayHistory.Add(card);
+		_battleCardPlayHistory.Add(card);
+		if (GameRun.IsAutoSeed && GameRun.JadeBoxes.Empty() && _turnCardPlayHistory.Count == 10)
+		{
+			GameRun.AchievementHandler.UnlockAchievement(AchievementKey.FollowPlay);
+		}
+	}
+
+	internal void RecordCardFollowAttack(IEnumerable<Card> cards)
+	{
+		Card[] collection = (cards as Card[]) ?? cards.ToArray();
+		_turnCardFollowAttackHistory.AddRange(collection);
+		_battleCardFollowAttackHistory.AddRange(collection);
 	}
 
 	private IEnumerator<object> PlayerTurnFlow()
@@ -1620,7 +1784,7 @@ public class BattleController
 
 	public Card RollCard(CardWeightTable weightTable, [MaybeNull] Predicate<CardConfig> filter = null)
 	{
-		return RollCards(weightTable, 1, filter)[0];
+		return RollCards(weightTable, 1, filter).FirstOrDefault();
 	}
 
 	public Card[] RollCardsWithoutManaLimit(CardWeightTable weightTable, int count, [MaybeNull] Predicate<CardConfig> filter = null)
@@ -1670,7 +1834,7 @@ public class BattleController
 		return false;
 	}
 
-	public void RequestUseCard(Card card, UnitSelector selector, ManaGroup mana)
+	public void RequestUseCard(Card card, UnitSelector selector, ManaGroup mana, bool kicker)
 	{
 		if (!IsWaitingPlayerInput)
 		{
@@ -1713,7 +1877,7 @@ public class BattleController
 		{
 			throw new InvalidOperationException($"Cannot afford X cost required mana {card.XCostRequiredMana} with payment {mana}");
 		}
-		_playerInputAction = new UseCardAction(card, selector, mana).SetCause(ActionCause.Player);
+		_playerInputAction = new UseCardAction(card, selector, mana, kicker).SetCause(ActionCause.Player);
 		_playerInputActionRecordName = "UseCard: " + card.Name;
 		_isWaitingPlayerInput = false;
 	}
@@ -1735,10 +1899,33 @@ public class BattleController
 		}
 		if (Player.Power < us.PowerCost)
 		{
-			throw new InvalidOperationException($"Cannot afford US power {us.PowerCost}, available: {Player.Power}");
+			throw new InvalidOperationException($"Cannot afford US power {us.PowerCost}, current: {Player.Power}");
 		}
 		_playerInputAction = new UseUsAction(us, selector, us.PowerCost).SetCause(ActionCause.Player);
 		_playerInputActionRecordName = "UseUs: " + us.DebugName;
+		_isWaitingPlayerInput = false;
+	}
+
+	public void RequestUseDoll(Doll doll, UnitSelector selector)
+	{
+		if (!IsWaitingPlayerInput)
+		{
+			throw new InvalidOperationException("Cannot use US: not waiting for player input");
+		}
+		if (!Player.HasDoll(doll))
+		{
+			throw new InvalidOperationException("Player doesn't has Doll:" + doll.DebugName);
+		}
+		if (!doll.Usable)
+		{
+			throw new InvalidOperationException("Doll is not usable:" + doll.DebugName);
+		}
+		if (doll.HasMagic && doll.Magic < doll.MagicCost)
+		{
+			throw new InvalidOperationException($"Cannot afford Doll magic cost {doll.MagicCost}, current: {doll.Magic}");
+		}
+		_playerInputAction = new UseDollAction(doll, selector).SetCause(ActionCause.Player);
+		_playerInputActionRecordName = "UseDoll: " + doll.DebugName;
 		_isWaitingPlayerInput = false;
 	}
 

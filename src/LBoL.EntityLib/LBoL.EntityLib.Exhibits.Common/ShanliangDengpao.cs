@@ -20,4 +20,14 @@ public sealed class ShanliangDengpao : Exhibit
 			gapStation.GapOptions.Add(getRareCard);
 		});
 	}
+
+	protected override void OnEnterBattle()
+	{
+		Blackout = true;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
+	}
 }

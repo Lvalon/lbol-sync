@@ -21,4 +21,14 @@ public sealed class JimuWanju : Exhibit
 			}
 		});
 	}
+
+	protected override void OnEnterBattle()
+	{
+		Blackout = true;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
+	}
 }

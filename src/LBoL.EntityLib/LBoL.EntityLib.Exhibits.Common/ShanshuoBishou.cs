@@ -16,6 +16,11 @@ public sealed class ShanshuoBishou : Exhibit
 		ReactBattleEvent(Battle.Player.TurnStarted, OnPlayerTurnStarted);
 	}
 
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
+	}
+
 	private IEnumerable<BattleAction> OnPlayerTurnStarted(UnitEventArgs args)
 	{
 		if (Battle.Player.TurnCounter != 1)
@@ -43,5 +48,6 @@ public sealed class ShanshuoBishou : Exhibit
 			}
 			yield return new DrawManyCardAction(cards.Count);
 		}
+		Blackout = true;
 	}
 }

@@ -23,9 +23,14 @@ public class StatusEffectWidget : MonoBehaviour
 	[SerializeField]
 	private TextMeshProUGUI downText;
 
+	[SerializeField]
+	private ParticleSystem hintParticle;
+
 	private StatusEffect _statusEffect;
 
 	private bool _changed;
+
+	private bool _isHighlight;
 
 	public Vector3 CenterWorldPosition
 	{
@@ -64,21 +69,42 @@ public class StatusEffectWidget : MonoBehaviour
 
 	private void LateUpdate()
 	{
-		if (!_changed)
+		if (_changed)
 		{
-			return;
-		}
-		_changed = false;
-		TextRefresh();
-		string overrideIconName = _statusEffect.OverrideIconName;
-		if (overrideIconName != null)
-		{
-			Sprite sprite = ResourcesHelper.TryGetSprite<StatusEffect>(overrideIconName);
-			if ((object)sprite != null)
+			_changed = false;
+			TextRefresh();
+			string overrideIconName = _statusEffect.OverrideIconName;
+			if (overrideIconName != null)
 			{
-				image.sprite = sprite;
+				Sprite sprite = ResourcesHelper.TryGetSprite<StatusEffect>(overrideIconName);
+				if ((object)sprite != null)
+				{
+					image.sprite = sprite;
+				}
 			}
 		}
+		if (!_isHighlight && _statusEffect.Highlight)
+		{
+			PlayHighlight();
+		}
+		if (_isHighlight && !_statusEffect.Highlight)
+		{
+			CleanHighlight();
+		}
+	}
+
+	private void PlayHighlight()
+	{
+		_isHighlight = true;
+		hintParticle.gameObject.SetActive(value: true);
+		hintParticle.Play();
+	}
+
+	private void CleanHighlight()
+	{
+		_isHighlight = false;
+		hintParticle.Stop();
+		hintParticle.gameObject.SetActive(value: true);
 	}
 
 	private void OnEnable()

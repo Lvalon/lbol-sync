@@ -55,7 +55,10 @@ public abstract class ScoutOrigin : Drone
 		yield return new EnemyMoveAction(this, GetMove(2));
 		yield return PerformAction.Animation(this, "shoot3", 0.3f);
 		yield return PerformAction.Effect(this, "CameraFlash");
-		yield return new ApplyStatusEffectAction<LockedOn>(Battle.Player, Power, null, null, null, 0f, startAutoDecreasing: false);
+		foreach (BattleAction item in NegativeActions(null, typeof(LockedOn), Power, null, startAutoDecreasing: false))
+		{
+			yield return item;
+		}
 	}
 
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()

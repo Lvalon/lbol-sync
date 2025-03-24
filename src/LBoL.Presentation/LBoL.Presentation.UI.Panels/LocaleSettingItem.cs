@@ -24,6 +24,16 @@ public sealed class LocaleSettingItem
 		},
 		new LocaleSettingItem
 		{
+			Name = "日本語",
+			Locale = Locale.Ja
+		},
+		new LocaleSettingItem
+		{
+			Name = "한국어",
+			Locale = Locale.Ko
+		},
+		new LocaleSettingItem
+		{
 			Name = "Русский",
 			Locale = Locale.Ru
 		},
@@ -39,18 +49,8 @@ public sealed class LocaleSettingItem
 		},
 		new LocaleSettingItem
 		{
-			Name = "한국어",
-			Locale = Locale.Ko
-		},
-		new LocaleSettingItem
-		{
 			Name = "Español",
 			Locale = Locale.Es
-		},
-		new LocaleSettingItem
-		{
-			Name = "日本語",
-			Locale = Locale.Ja
 		},
 		new LocaleSettingItem
 		{
@@ -61,6 +61,11 @@ public sealed class LocaleSettingItem
 		{
 			Name = "Tiếng Việt",
 			Locale = Locale.Vi
+		},
+		new LocaleSettingItem
+		{
+			Name = "Українська",
+			Locale = Locale.Uk
 		}
 	};
 

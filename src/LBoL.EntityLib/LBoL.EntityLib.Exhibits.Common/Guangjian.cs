@@ -16,6 +16,7 @@ public sealed class Guangjian : Exhibit
 	{
 		Counter = 0;
 		ReactBattleEvent(Battle.Player.StatisticalTotalDamageDealt, OnStatisticalDamageDealt);
+		Active = true;
 	}
 
 	private IEnumerable<BattleAction> OnStatisticalDamageDealt(StatisticalDamageEventArgs args)
@@ -40,7 +41,14 @@ public sealed class Guangjian : Exhibit
 				}
 				yield return new ApplyStatusEffectAction<LockedOn>(unit2, Value1);
 				Counter = 1;
+				Active = false;
+				Blackout = true;
 			}
 		}
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
 	}
 }

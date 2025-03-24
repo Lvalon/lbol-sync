@@ -36,7 +36,7 @@ public sealed class ShinmyoumaruForge : Adventure
 		bool boolValue = GameRun.BaseDeck.Count((Card c) => c.CanUpgrade && c.IsBasic) > 0;
 		storage.SetValue("$hasUpgradableBasics", boolValue);
 		storage.SetValue("$upgradeCount", 5f);
-		bool boolValue2 = GameRun.BaseDeckWithOutUnremovable.Count((Card c) => !c.IsBasic) > 0;
+		bool boolValue2 = GameRun.BaseDeckWithoutUnremovable.Count((Card c) => !c.IsBasic) > 0;
 		storage.SetValue("$hasNonBasics", boolValue2);
 		storage.SetValue("$replaceCount", 3f);
 		bool boolValue3 = GameRun.BaseDeck.Count((Card c) => c.IsBasic) > 0;
@@ -69,7 +69,7 @@ public sealed class ShinmyoumaruForge : Adventure
 	[UsedImplicitly]
 	public IEnumerator RemoveNonBasic(string description, bool canCancel = false)
 	{
-		List<Card> cards = GameRun.BaseDeckWithOutUnremovable.Where((Card c) => !c.IsBasic).ToList();
+		List<Card> cards = GameRun.BaseDeckWithoutUnremovable.Where((Card c) => !c.IsBasic).ToList();
 		RemoveCardInteraction interaction = new RemoveCardInteraction(cards)
 		{
 			CanCancel = canCancel,

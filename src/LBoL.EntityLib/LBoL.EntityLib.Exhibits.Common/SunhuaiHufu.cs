@@ -14,11 +14,9 @@ namespace LBoL.EntityLib.Exhibits.Common;
 [UsedImplicitly]
 public sealed class SunhuaiHufu : Exhibit
 {
-	private string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
-
 	protected override string GetBaseDescription()
 	{
-		if (GameRun == null)
+		if (GameRun == null || !GameRun.Player.Exhibits.Contains(this))
 		{
 			return base.GetBaseDescription();
 		}
@@ -40,7 +38,10 @@ public sealed class SunhuaiHufu : Exhibit
 
 	private void RefreshCounter()
 	{
-		Counter = GameRun.BaseDeck.Count((Card card) => card.CardType == CardType.Misfortune);
+		if (GameRun != null)
+		{
+			Counter = GameRun.BaseDeck.Count((Card card) => card.CardType == CardType.Misfortune);
+		}
 	}
 
 	protected override void OnEnterBattle()
@@ -56,6 +57,12 @@ public sealed class SunhuaiHufu : Exhibit
 			NotifyActivating();
 			yield return new ApplyStatusEffectAction<Firepower>(Owner, level);
 			yield return new ApplyStatusEffectAction<Spirit>(Owner, level);
+			Blackout = true;
 		}
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
 	}
 }

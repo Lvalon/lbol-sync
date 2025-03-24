@@ -14,6 +14,16 @@ public sealed class HuangyouJiqiren : Exhibit
 		gameRun.DrinkTeaCardRewardFlag = drinkTeaCardRewardFlag;
 	}
 
+	protected override void OnEnterBattle()
+	{
+		Blackout = true;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
+	}
+
 	protected override void OnRemoved(PlayerUnit player)
 	{
 		GameRunController gameRun = GameRun;

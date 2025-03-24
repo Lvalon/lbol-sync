@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
@@ -9,7 +10,6 @@ using LBoL.Core.Units;
 using LBoL.EntityLib.StatusEffects.Cirno;
 using LBoL.EntityLib.StatusEffects.Marisa;
 using LBoL.EntityLib.StatusEffects.Others;
-using LBoL.EntityLib.StatusEffects.Reimu;
 using UnityEngine;
 
 namespace LBoL.EntityLib.Cards.Character.Marisa;
@@ -90,13 +90,18 @@ public sealed class Potion : Card
 		Battle.IncreaseCounter<PotionAchievementCounter>();
 	}
 
-	private IEnumerable<BattleAction> EnterHandReactor()
+	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
+	{
+		return EnterHandReactor(ensureInHand: false);
+	}
+
+	private IEnumerable<BattleAction> EnterHandReactor(bool ensureInHand = true)
 	{
 		if (Battle.BattleShouldEnd)
 		{
 			yield break;
 		}
-		if (Zone != CardZone.Hand)
+		if (ensureInHand && Zone != CardZone.Hand)
 		{
 			Debug.LogWarning(Name + " is not in hand.");
 			yield break;
@@ -141,11 +146,6 @@ public sealed class Potion : Card
 		{
 			statusEffect5.NotifyActivating();
 			yield return DefenseAction(0, statusEffect5.Level, BlockShieldType.Direct, cast: false);
-		}
-		if (Battle.Player.HasStatusEffect<EvilTuiZhiSe>())
-		{
-			EvilTuiZhiSe statusEffect6 = Battle.Player.GetStatusEffect<EvilTuiZhiSe>();
-			yield return statusEffect6.TakeEffect();
 		}
 		Battle.IncreaseCounter<PotionAchievementCounter>();
 	}

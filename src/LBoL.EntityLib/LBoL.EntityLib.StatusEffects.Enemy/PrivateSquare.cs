@@ -16,30 +16,37 @@ public sealed class PrivateSquare : StatusEffect
 	{
 		Count = Limit;
 		ReactOwnerEvent(Battle.CardUsed, OnCardUsed);
+		ReactOwnerEvent(Battle.CardPlayed, OnCardUsed);
 	}
 
 	private IEnumerable<BattleAction> OnCardUsed(CardUsingEventArgs args)
 	{
-		if (!Battle.BattleShouldEnd && Battle.Player.IsInTurn)
+		if (Battle.BattleShouldEnd || !Battle.Player.IsInTurn)
 		{
-			if (args.Card is SakuyaLock)
+			yield break;
+		}
+		if (args.Card is SakuyaLock)
+		{
+			NotifyActivating();
+			string gunName = ((Level >= 15) ? "ESakuyaSE1" : "ESakuyaSE");
+			yield return new DamageAction(Owner, Battle.Player, DamageInfo.Attack(Level), gunName);
+		}
+		else if (Count > 1)
+		{
+			int count = Count - 1;
+			Count = count;
+			if (Count == 1)
 			{
-				NotifyActivating();
-				string gunName = ((Level >= 15) ? "ESakuyaSE1" : "ESakuyaSE");
-				yield return new DamageAction(Owner, Battle.Player, DamageInfo.Attack(Level), gunName);
+				Highlight = true;
 			}
-			else if (Count > 1)
-			{
-				int count = Count - 1;
-				Count = count;
-			}
-			else
-			{
-				Count = Limit;
-				NotifyActivating();
-				string gunName2 = ((Level >= 15) ? "ESakuyaSE1" : "ESakuyaSE");
-				yield return new DamageAction(Owner, Battle.Player, DamageInfo.Attack(Level), gunName2);
-			}
+		}
+		else
+		{
+			Highlight = false;
+			Count = Limit;
+			NotifyActivating();
+			string gunName2 = ((Level >= 15) ? "ESakuyaSE1" : "ESakuyaSE");
+			yield return new DamageAction(Owner, Battle.Player, DamageInfo.Attack(Level), gunName2);
 		}
 	}
 }

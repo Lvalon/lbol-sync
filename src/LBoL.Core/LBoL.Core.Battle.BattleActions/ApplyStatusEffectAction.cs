@@ -19,7 +19,7 @@ public class ApplyStatusEffectAction : SimpleEventBattleAction<StatusEffectApply
 		{
 			Unit = target,
 			Effect = statusEffect,
-			OccupationTime = occupationTime
+			WaitTime = occupationTime
 		};
 		if (statusEffect.HasLevel)
 		{

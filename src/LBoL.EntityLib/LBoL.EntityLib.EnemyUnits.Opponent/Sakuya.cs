@@ -48,7 +48,6 @@ public sealed class Sakuya : EnemyUnit
 	protected override void OnEnterBattle(BattleController battle)
 	{
 		Next = MoveType.MultiShoot;
-		Last = Next;
 		CountDown = 5;
 		AddCardsCountDown = 1;
 		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
@@ -136,8 +135,8 @@ public sealed class Sakuya : EnemyUnit
 		}
 		else
 		{
-			Next = _pool.Without(Last).Sample(EnemyMoveRng);
 			Last = Next;
+			Next = _pool.Without(Last).Sample(EnemyMoveRng);
 		}
 	}
 }

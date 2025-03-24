@@ -19,5 +19,11 @@ public sealed class TiangouMuji : Exhibit
 	{
 		NotifyActivating();
 		yield return new ApplyStatusEffectAction<Firepower>(Owner, Value1);
+		Blackout = true;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
 	}
 }

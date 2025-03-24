@@ -18,8 +18,6 @@ public sealed class YouxiangWakeSe : StatusEffect
 	[UsedImplicitly]
 	public ManaGroup Mana => ManaGroup.Empty;
 
-	private string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
-
 	protected override string GetBaseDescription()
 	{
 		if (Count != 1)
@@ -42,6 +40,10 @@ public sealed class YouxiangWakeSe : StatusEffect
 		}
 		int count = Count - 1;
 		Count = count;
+		if (Count == 1)
+		{
+			Highlight = true;
+		}
 		if (Count > 0)
 		{
 			yield break;

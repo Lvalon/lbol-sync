@@ -265,7 +265,8 @@ public sealed class BackgroundDancers : Adventure
 				SourceType = VisualSourceType.Vn,
 				Index = 1
 			});
-			if (exhibitReward is Cookie && GameRun.IsAutoSeed && GameRun.JadeBoxes.Empty())
+			Exhibit exhibit = exhibitReward;
+			if ((exhibit is Cookie || exhibit is Taozi || exhibit is Pingguo || exhibit is Putao) && GameRun.IsAutoSeed && GameRun.JadeBoxes.Empty())
 			{
 				GameRun.AchievementHandler.UnlockAchievement(AchievementKey.CookieInBackdoor);
 			}

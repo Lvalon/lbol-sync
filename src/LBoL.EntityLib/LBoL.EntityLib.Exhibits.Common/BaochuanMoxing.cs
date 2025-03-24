@@ -20,4 +20,14 @@ public sealed class BaochuanMoxing : Exhibit
 			NotifyActivating();
 		});
 	}
+
+	protected override void OnEnterBattle()
+	{
+		Blackout = true;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
+	}
 }

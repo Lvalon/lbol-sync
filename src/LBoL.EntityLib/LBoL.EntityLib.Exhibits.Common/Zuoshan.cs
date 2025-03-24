@@ -49,7 +49,13 @@ public sealed class Zuoshan : Exhibit
 				card2.IsExile = true;
 				List<Card> cards = new List<Card> { card2 };
 				yield return new AddCardsToHandAction(cards);
+				Blackout = true;
 			}
 		}
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
 	}
 }

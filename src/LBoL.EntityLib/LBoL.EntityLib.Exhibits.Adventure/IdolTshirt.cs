@@ -10,8 +10,6 @@ namespace LBoL.EntityLib.Exhibits.Adventure;
 [UsedImplicitly]
 public sealed class IdolTshirt : Exhibit
 {
-	private string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
-
 	public override string Name
 	{
 		get
@@ -34,6 +32,12 @@ public sealed class IdolTshirt : Exhibit
 		NotifyActivating();
 		GameRun.GainMaxHp(Counter);
 		yield return new ApplyStatusEffectAction<LockedOn>(Battle.Player, Counter, null, null, null, 0f, startAutoDecreasing: false);
+		Blackout = true;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
 	}
 
 	[UsedImplicitly]

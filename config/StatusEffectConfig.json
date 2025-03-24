@@ -18,6 +18,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffFirepower",
     "VFXloop": "Default",
     "SFX": "Firepower"
@@ -41,6 +42,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffFirepower",
     "VFXloop": "Default",
     "SFX": "Firepower"
@@ -64,6 +66,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "DebuffRed",
     "VFXloop": "Default",
     "SFX": "FirepowerNegative"
@@ -87,6 +90,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "DebuffRed",
     "VFXloop": "Default",
     "SFX": "FirepowerNegative"
@@ -110,6 +114,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Block, Shield",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffSpirit",
     "VFXloop": "Default",
     "SFX": "Spirit"
@@ -133,6 +138,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Block, Shield",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffSpirit",
     "VFXloop": "Default",
     "SFX": "Spirit"
@@ -156,6 +162,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Block, Shield",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "DebuffBlue",
     "VFXloop": "Default",
     "SFX": "SpiritNegative"
@@ -179,6 +186,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Block, Shield",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "DebuffBlue",
     "VFXloop": "Default",
     "SFX": "SpiritNegative"
@@ -202,6 +210,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffBlue",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -225,6 +234,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffBlue",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -248,6 +258,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "DebuffBlue",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -271,6 +282,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "DebuffBlue",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -294,6 +306,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Block, Shield",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "DebuffGreen",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -317,6 +330,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "DebuffBlue",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -340,12 +354,37 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "DebuffRed",
     "VFXloop": "Default",
     "SFX": "Default"
   },
   {
     "Index": 16,
+    "Id": "EnemyVulnerable",
+    "Order": 10,
+    "Type": "Special",
+    "IsVerbose": false,
+    "IsStackable": true,
+    "StackActionTriggerLevel": null,
+    "HasLevel": true,
+    "LevelStackType": "Add",
+    "HasDuration": false,
+    "DurationStackType": "Add",
+    "DurationDecreaseTiming": "Custom",
+    "HasCount": false,
+    "CountStackType": "Keep",
+    "LimitStackType": "Keep",
+    "ShowPlusByLimit": false,
+    "Keywords": "None",
+    "RelativeEffects": ["Vulnerable"],
+    "ImageId": "Vulnerable",
+    "VFX": "Default",
+    "VFXloop": "Default",
+    "SFX": "Default"
+  },
+  {
+    "Index": 17,
     "Id": "LockedOn",
     "Order": 7,
     "Type": "Negative",
@@ -363,12 +402,37 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Lockon",
     "VFXloop": "Default",
     "SFX": "Default"
   },
   {
-    "Index": 17,
+    "Index": 8,
+    "Id": "EnemyLockedOn",
+    "Order": 10,
+    "Type": "Special",
+    "IsVerbose": false,
+    "IsStackable": true,
+    "StackActionTriggerLevel": null,
+    "HasLevel": true,
+    "LevelStackType": "Add",
+    "HasDuration": false,
+    "DurationStackType": "Add",
+    "DurationDecreaseTiming": "Custom",
+    "HasCount": false,
+    "CountStackType": "Keep",
+    "LimitStackType": "Keep",
+    "ShowPlusByLimit": false,
+    "Keywords": "None",
+    "RelativeEffects": ["LockedOn"],
+    "ImageId": "LockedOn",
+    "VFX": "Default",
+    "VFXloop": "Default",
+    "SFX": "Default"
+  },
+  {
+    "Index": 19,
     "Id": "Graze",
     "Order": 2,
     "Type": "Positive",
@@ -384,14 +448,15 @@
     "CountStackType": "Keep",
     "LimitStackType": "Keep",
     "ShowPlusByLimit": false,
-    "Keywords": "None",
+    "Keywords": "NaturalTurn",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Graze",
     "VFXloop": "Default",
     "SFX": "Graze"
   },
   {
-    "Index": 18,
+    "Index": 20,
     "Id": "ExtraTurn",
     "Order": 1,
     "Type": "Positive",
@@ -409,12 +474,37 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
   },
   {
-    "Index": 19,
+    "Index": 21,
+    "Id": "SuperExtraTurn",
+    "Order": 0,
+    "Type": "Special",
+    "IsVerbose": false,
+    "IsStackable": true,
+    "StackActionTriggerLevel": null,
+    "HasLevel": true,
+    "LevelStackType": "Add",
+    "HasDuration": false,
+    "DurationStackType": "Add",
+    "DurationDecreaseTiming": "Custom",
+    "HasCount": true,
+    "CountStackType": "Keep",
+    "LimitStackType": "Keep",
+    "ShowPlusByLimit": false,
+    "Keywords": "Block, NaturalTurn",
+    "RelativeEffects": [],
+    "ImageId": null,
+    "VFX": "Default",
+    "VFXloop": "Default",
+    "SFX": "Default"
+  },
+  {
+    "Index": 22,
     "Id": "LimitedDamage",
     "Order": 90,
     "Type": "Positive",
@@ -432,12 +522,13 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Empty"
   },
   {
-    "Index": 20,
+    "Index": 23,
     "Id": "BossAct",
     "Order": 90,
     "Type": "Positive",
@@ -455,12 +546,13 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Empty"
   },
   {
-    "Index": 21,
+    "Index": 24,
     "Id": "Invincible",
     "Order": 50,
     "Type": "Positive",
@@ -478,12 +570,13 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Invincible",
     "VFXloop": "Default",
     "SFX": "Invincible"
   },
   {
-    "Index": 22,
+    "Index": 25,
     "Id": "InvincibleEternal",
     "Order": 50,
     "Type": "Positive",
@@ -501,12 +594,13 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Invincible",
     "VFXloop": "Default",
     "SFX": "Invincible"
   },
   {
-    "Index": 23,
+    "Index": 26,
     "Id": "TurnStartDontLoseBlock",
     "Order": 10,
     "Type": "Positive",
@@ -524,12 +618,13 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
   },
   {
-    "Index": 24,
+    "Index": 27,
     "Id": "WindGirl",
     "Order": 9,
     "Type": "Positive",
@@ -547,6 +642,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Graze"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -570,6 +666,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "AmuletSe"
@@ -593,6 +690,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Exile",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -616,6 +714,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Electric"
@@ -637,8 +736,9 @@
     "CountStackType": "Keep",
     "LimitStackType": "Keep",
     "ShowPlusByLimit": false,
-    "Keywords": "None",
+    "Keywords": "NaturalTurn",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Electric"
@@ -662,6 +762,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -685,6 +786,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -708,6 +810,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -731,6 +834,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -754,6 +858,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Block",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -777,6 +882,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Shield",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -800,6 +906,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Graze"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -823,6 +930,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -846,6 +954,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -869,6 +978,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "GuangxueMicai",
     "VFXloop": "Default",
     "SFX": "GuangxueMicai"
@@ -892,6 +1002,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Block",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -915,6 +1026,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -938,6 +1050,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffBlack",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -961,6 +1074,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Poison"
@@ -984,6 +1098,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1007,6 +1122,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1030,6 +1146,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1053,6 +1170,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1076,6 +1194,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Vulnerable"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1099,6 +1218,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1122,6 +1242,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1145,6 +1266,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1168,6 +1290,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1191,6 +1314,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Poison"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1214,6 +1338,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Firepower"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1237,6 +1362,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Spirit"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1260,6 +1386,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffBlack",
     "VFXloop": "Default",
     "SFX": "Lunatic"
@@ -1283,6 +1410,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffBlack",
     "VFXloop": "Default",
     "SFX": "LunaticTorch"
@@ -1306,6 +1434,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1329,6 +1458,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1352,6 +1482,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1375,6 +1506,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1398,6 +1530,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1421,6 +1554,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Firepower"
@@ -1444,6 +1578,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1467,6 +1602,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1490,6 +1626,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1513,6 +1650,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1536,6 +1674,31 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
+    "VFX": "Default",
+    "VFXloop": "Default",
+    "SFX": "Default"
+  },
+  {
+    "Index": 226,
+    "Id": "KoishiUnknown",
+    "Order": 10,
+    "Type": "Positive",
+    "IsVerbose": false,
+    "IsStackable": true,
+    "StackActionTriggerLevel": null,
+    "HasLevel": true,
+    "LevelStackType": "Add",
+    "HasDuration": false,
+    "DurationStackType": "Add",
+    "DurationDecreaseTiming": "Custom",
+    "HasCount": false,
+    "CountStackType": "Keep",
+    "LimitStackType": "Keep",
+    "ShowPlusByLimit": false,
+    "Keywords": "None",
+    "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1559,6 +1722,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1582,6 +1746,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1605,6 +1770,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Weak", "Vulnerable"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1628,6 +1794,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1651,6 +1818,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Purify",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1674,6 +1842,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "RockHard"
@@ -1697,6 +1866,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1720,6 +1890,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["LockedOn"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1743,6 +1914,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1766,6 +1938,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Firepower"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1789,6 +1962,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Weak"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1812,6 +1986,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1835,6 +2010,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1858,6 +2034,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1881,6 +2058,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1904,6 +2082,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1927,6 +2106,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1950,6 +2130,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -1973,6 +2154,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "YuyukoDeathHit",
     "VFXloop": "Default",
     "SFX": "YuyukoDeath"
@@ -1996,6 +2178,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2019,6 +2202,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Firepower"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2042,6 +2226,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Purify",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2065,6 +2250,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2088,6 +2274,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Accuracy",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2111,6 +2298,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2134,6 +2322,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2157,6 +2346,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2180,6 +2370,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2203,6 +2394,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Mirror"
@@ -2226,6 +2418,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2249,6 +2442,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Shield",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2272,6 +2466,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2295,6 +2490,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2318,6 +2514,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Ability",
     "RelativeEffects": ["Firepower"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2341,6 +2538,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2364,6 +2562,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Purify",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2387,6 +2586,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2410,6 +2610,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2433,6 +2634,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Empty"
@@ -2456,6 +2658,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Empty"
@@ -2479,6 +2682,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Empty"
@@ -2502,6 +2706,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Empty"
@@ -2525,6 +2730,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Empty"
@@ -2548,6 +2754,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Empty"
@@ -2571,6 +2778,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Empty"
@@ -2594,6 +2802,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Empty"
@@ -2617,6 +2826,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Empty"
@@ -2640,6 +2850,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Upgrade",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffWhite",
     "VFXloop": "Default",
     "SFX": "JiangshenSe"
@@ -2663,6 +2874,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Block, Shield",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffWhite",
     "VFXloop": "Default",
     "SFX": "BoliDajiejieSe"
@@ -2686,6 +2898,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Philosophy",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "FreeFlySe"
@@ -2709,6 +2922,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Block, Shield",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffRed",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2732,6 +2946,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffBlue",
     "VFXloop": "Default",
     "SFX": "DanceAroundLakeSe"
@@ -2755,6 +2970,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2778,6 +2994,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["TempFirepower", "TempSpirit"],
+    "ImageId": null,
     "VFX": "BuffWhite",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2801,6 +3018,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Exile, TempMorph",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffRed",
     "VFXloop": "Default",
     "SFX": "BoliPhantomSe"
@@ -2824,6 +3042,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffRed",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2847,6 +3066,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Block, Exile",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffWhite",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2870,6 +3090,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["TempFirepower"],
+    "ImageId": null,
     "VFX": "BuffRed",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2893,6 +3114,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["TempSpirit"],
+    "ImageId": null,
     "VFX": "BuffWhite",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2916,6 +3138,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Shield",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffWhite",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2939,6 +3162,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2962,6 +3186,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["TempFirepower", "TempSpirit"],
+    "ImageId": null,
     "VFX": "BuffRed",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -2985,6 +3210,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffRed",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3008,6 +3234,103 @@
     "ShowPlusByLimit": false,
     "Keywords": "Shield",
     "RelativeEffects": [],
+    "ImageId": null,
+    "VFX": "Default",
+    "VFXloop": "Default",
+    "SFX": "Default"
+  },
+  {
+    "Index": 1118,
+    "Id": "Grace",
+    "Order": 7,
+    "Type": "Positive",
+    "IsVerbose": false,
+    "IsStackable": true,
+    "StackActionTriggerLevel": null,
+    "HasLevel": true,
+    "LevelStackType": "Add",
+    "HasDuration": false,
+    "DurationStackType": "Add",
+    "DurationDecreaseTiming": "Custom",
+    "HasCount": false,
+    "CountStackType": "Keep",
+    "LimitStackType": "Keep",
+    "ShowPlusByLimit": false,
+    "Keywords": "None",
+    "RelativeEffects": ["Firepower", "Spirit"],
+    "ImageId": null,
+    "VFX": "Default",
+    "VFXloop": "CallShenling",
+    "SFX": "Invincible"
+  },
+  {
+    "Index": 1119,
+    "Id": "ReimuGraceSe",
+    "Order": 10,
+    "Type": "Positive",
+    "IsVerbose": false,
+    "IsStackable": true,
+    "StackActionTriggerLevel": null,
+    "HasLevel": true,
+    "LevelStackType": "Add",
+    "HasDuration": false,
+    "DurationStackType": "Add",
+    "DurationDecreaseTiming": "Custom",
+    "HasCount": false,
+    "CountStackType": "Keep",
+    "LimitStackType": "Keep",
+    "ShowPlusByLimit": false,
+    "Keywords": "None",
+    "RelativeEffects": ["Grace"],
+    "ImageId": null,
+    "VFX": "Default",
+    "VFXloop": "Default",
+    "SFX": "Default"
+  },
+  {
+    "Index": 1120,
+    "Id": "ReimuEvilTerminatorSe",
+    "Order": 10,
+    "Type": "Positive",
+    "IsVerbose": false,
+    "IsStackable": true,
+    "StackActionTriggerLevel": null,
+    "HasLevel": true,
+    "LevelStackType": "Add",
+    "HasDuration": false,
+    "DurationStackType": "Add",
+    "DurationDecreaseTiming": "Custom",
+    "HasCount": false,
+    "CountStackType": "Keep",
+    "LimitStackType": "Keep",
+    "ShowPlusByLimit": false,
+    "Keywords": "Philosophy",
+    "RelativeEffects": [],
+    "ImageId": null,
+    "VFX": "Default",
+    "VFXloop": "Default",
+    "SFX": "Default"
+  },
+  {
+    "Index": 1121,
+    "Id": "AutoQumobangSe",
+    "Order": 10,
+    "Type": "Positive",
+    "IsVerbose": false,
+    "IsStackable": false,
+    "StackActionTriggerLevel": null,
+    "HasLevel": true,
+    "LevelStackType": "Add",
+    "HasDuration": false,
+    "DurationStackType": "Add",
+    "DurationDecreaseTiming": "Custom",
+    "HasCount": true,
+    "CountStackType": "Keep",
+    "LimitStackType": "Keep",
+    "ShowPlusByLimit": false,
+    "Keywords": "None",
+    "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3031,6 +3354,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Burst"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Charging"
@@ -3054,6 +3378,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Philosophy",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3077,6 +3402,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Overdrive",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3100,6 +3426,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Burst"],
+    "ImageId": null,
     "VFX": "BuffRed",
     "VFXloop": "Default",
     "SFX": "BurstUpgrade"
@@ -3123,6 +3450,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Burst"],
+    "ImageId": null,
     "VFX": "BuffRed",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3146,6 +3474,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Charging"],
+    "ImageId": null,
     "VFX": "BuffRed",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3169,6 +3498,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffBlack",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3192,6 +3522,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffBlack",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3215,6 +3546,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffBlack",
     "VFXloop": "Default",
     "SFX": "PotionJungleSe"
@@ -3238,6 +3570,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffBlack",
     "VFXloop": "Default",
     "SFX": "UpgradePotionSe"
@@ -3261,6 +3594,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffBlack",
     "VFXloop": "Default",
     "SFX": "UpgradePotionSe"
@@ -3284,6 +3618,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Retain",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3307,6 +3642,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Shield",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3330,6 +3666,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Charging"],
+    "ImageId": null,
     "VFX": "BuffRed",
     "VFXloop": "Default",
     "SFX": "ChargingPotionSe"
@@ -3353,6 +3690,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Poison"],
+    "ImageId": null,
     "VFX": "BuffBlack",
     "VFXloop": "Default",
     "SFX": "UpgradePotionSe"
@@ -3376,6 +3714,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Cold"],
+    "ImageId": null,
     "VFX": "BuffBlue",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3399,6 +3738,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffBlue",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3422,6 +3762,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "TimeAuraSe"
@@ -3445,6 +3786,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffWhite",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3468,6 +3810,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["LockedOn"],
+    "ImageId": null,
     "VFX": "BuffWhite",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3491,6 +3834,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Exile, Ethereal, TempMorph",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffWhite",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3514,6 +3858,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Philosophy",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffWhite",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3537,6 +3882,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "TempMorph",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffBlue",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3560,6 +3906,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffBlack",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3583,6 +3930,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffBlack",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3606,6 +3954,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["TimeAuraSe"],
+    "ImageId": null,
     "VFX": "BuffBlue",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3629,6 +3978,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffBlue",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3652,6 +4002,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffRed",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3675,6 +4026,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Shield",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffWhite",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3698,6 +4050,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffWhite",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3721,6 +4074,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["LockedOn"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3744,6 +4098,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3767,6 +4122,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3790,6 +4146,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3813,6 +4170,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3836,6 +4194,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["TimeAuraSe"],
+    "ImageId": null,
     "VFX": "BuffBlue",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3859,6 +4218,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "AutoExile",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffWhite",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3882,6 +4242,55 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
+    "VFX": "Default",
+    "VFXloop": "Default",
+    "SFX": "Default"
+  },
+  {
+    "Index": 1322,
+    "Id": "KnifeDamageUpSe",
+    "Order": 4,
+    "Type": "Positive",
+    "IsVerbose": false,
+    "IsStackable": true,
+    "StackActionTriggerLevel": null,
+    "HasLevel": true,
+    "LevelStackType": "Add",
+    "HasDuration": false,
+    "DurationStackType": "Add",
+    "DurationDecreaseTiming": "Custom",
+    "HasCount": false,
+    "CountStackType": "Keep",
+    "LimitStackType": "Keep",
+    "ShowPlusByLimit": false,
+    "Keywords": "None",
+    "RelativeEffects": [],
+    "ImageId": null,
+    "VFX": "BuffWhite",
+    "VFXloop": "Default",
+    "SFX": "Firepower"
+  },
+  {
+    "Index": 1323,
+    "Id": "TimeMagicSe",
+    "Order": 10,
+    "Type": "Positive",
+    "IsVerbose": false,
+    "IsStackable": true,
+    "StackActionTriggerLevel": null,
+    "HasLevel": true,
+    "LevelStackType": "Add",
+    "HasDuration": false,
+    "DurationStackType": "Add",
+    "DurationDecreaseTiming": "Custom",
+    "HasCount": false,
+    "CountStackType": "Keep",
+    "LimitStackType": "Keep",
+    "ShowPlusByLimit": false,
+    "Keywords": "None",
+    "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3905,6 +4314,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "ColdLoop",
     "SFX": "Cold"
@@ -3928,6 +4338,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Cold"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3951,6 +4362,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Cold"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3974,6 +4386,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Cold"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -3997,6 +4410,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Block",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -4020,6 +4434,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Cold", "FrostArmor"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "ColdLoop",
     "SFX": "Default"
@@ -4043,6 +4458,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["TempFirepower"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "ColdLoop",
     "SFX": "Default"
@@ -4066,6 +4482,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Invincible",
     "VFXloop": "Default",
     "SFX": "Invincible"
@@ -4089,6 +4506,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Cold"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -4112,6 +4530,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -4135,6 +4554,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -4158,6 +4578,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "FriendCard",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -4181,6 +4602,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -4204,6 +4626,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "FriendCard",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -4227,6 +4650,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "FriendCard, Loyalty",
     "RelativeEffects": ["Cold"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -4250,6 +4674,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Ethereal, FriendCard",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -4273,6 +4698,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -4296,6 +4722,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Cold"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -4319,6 +4746,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -4342,6 +4770,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -4365,6 +4794,31 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["LockedOn"],
+    "ImageId": null,
+    "VFX": "Default",
+    "VFXloop": "Default",
+    "SFX": "Default"
+  },
+  {
+    "Index": 1422,
+    "Id": "MaxHandSe",
+    "Order": 10,
+    "Type": "Special",
+    "IsVerbose": false,
+    "IsStackable": true,
+    "StackActionTriggerLevel": null,
+    "HasLevel": false,
+    "LevelStackType": "Add",
+    "HasDuration": false,
+    "DurationStackType": "Add",
+    "DurationDecreaseTiming": "Custom",
+    "HasCount": false,
+    "CountStackType": "Keep",
+    "LimitStackType": "Keep",
+    "ShowPlusByLimit": false,
+    "Keywords": "None",
+    "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -4388,9 +4842,10 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
-    "SFX": "Default"
+    "SFX": "恋热情"
   },
   {
     "Index": 1502,
@@ -4411,13 +4866,14 @@
     "ShowPlusByLimit": false,
     "Keywords": "Philosophy",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
-    "SFX": "Default"
+    "SFX": "恋平静"
   },
   {
     "Index": 1503,
-    "Id": "MoodEnlight",
+    "Id": "MoodEpiphany",
     "Order": 20,
     "Type": "Special",
     "IsVerbose": false,
@@ -4428,42 +4884,20 @@
     "HasDuration": false,
     "DurationStackType": "Add",
     "DurationDecreaseTiming": "Custom",
-    "HasCount": false,
+    "HasCount": true,
     "CountStackType": "Keep",
     "LimitStackType": "Keep",
     "ShowPlusByLimit": false,
-    "Keywords": "None",
+    "Keywords": "Philosophy",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
-    "SFX": "Default"
+    "SFX": "恋神游"
   },
   {
     "Index": 1504,
-    "Id": "InspirationSe",
-    "Order": 10,
-    "Type": "Positive",
-    "IsVerbose": false,
-    "IsStackable": true,
-    "StackActionTriggerLevel": 3,
-    "HasLevel": true,
-    "LevelStackType": "Add",
-    "HasDuration": false,
-    "DurationStackType": "Add",
-    "DurationDecreaseTiming": "Custom",
-    "HasCount": false,
-    "CountStackType": "Keep",
-    "LimitStackType": "Keep",
-    "ShowPlusByLimit": false,
-    "Keywords": "None",
-    "RelativeEffects": ["MoodEnlight"],
-    "VFX": "Default",
-    "VFXloop": "Default",
-    "SFX": "Default"
-  },
-  {
-    "Index": 1505,
-    "Id": "NextTurnPassionSe",
+    "Id": "NextTurnPassion",
     "Order": 10,
     "Type": "Positive",
     "IsVerbose": false,
@@ -4480,12 +4914,13 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["MoodPassion"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
   },
   {
-    "Index": 1506,
+    "Index": 1505,
     "Id": "PassionDrawSe",
     "Order": 10,
     "Type": "Positive",
@@ -4503,13 +4938,110 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["MoodPassion"],
+    "ImageId": null,
+    "VFX": "Default",
+    "VFXloop": "Default",
+    "SFX": "Default"
+  },
+  {
+    "Index": 1506,
+    "Id": "LunaticPassionSe",
+    "Order": 10,
+    "Type": "Positive",
+    "IsVerbose": false,
+    "IsStackable": true,
+    "StackActionTriggerLevel": null,
+    "HasLevel": false,
+    "LevelStackType": "Add",
+    "HasDuration": false,
+    "DurationStackType": "Add",
+    "DurationDecreaseTiming": "Custom",
+    "HasCount": false,
+    "CountStackType": "Keep",
+    "LimitStackType": "Keep",
+    "ShowPlusByLimit": false,
+    "Keywords": "Accuracy",
+    "RelativeEffects": ["MoodPassion"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
   },
   {
     "Index": 1507,
-    "Id": "PeaceBlockSe",
+    "Id": "UpgradePeace",
+    "Order": 10,
+    "Type": "Positive",
+    "IsVerbose": false,
+    "IsStackable": true,
+    "StackActionTriggerLevel": null,
+    "HasLevel": false,
+    "LevelStackType": "Add",
+    "HasDuration": false,
+    "DurationStackType": "Add",
+    "DurationDecreaseTiming": "Custom",
+    "HasCount": false,
+    "CountStackType": "Keep",
+    "LimitStackType": "Keep",
+    "ShowPlusByLimit": false,
+    "Keywords": "None",
+    "RelativeEffects": ["MoodPeace"],
+    "ImageId": null,
+    "VFX": "Default",
+    "VFXloop": "Default",
+    "SFX": "Default"
+  },
+  {
+    "Index": 1508,
+    "Id": "Inspiration",
+    "Order": 10,
+    "Type": "Positive",
+    "IsVerbose": false,
+    "IsStackable": true,
+    "StackActionTriggerLevel": 4,
+    "HasLevel": true,
+    "LevelStackType": "Add",
+    "HasDuration": false,
+    "DurationStackType": "Add",
+    "DurationDecreaseTiming": "Custom",
+    "HasCount": false,
+    "CountStackType": "Keep",
+    "LimitStackType": "Keep",
+    "ShowPlusByLimit": false,
+    "Keywords": "None",
+    "RelativeEffects": ["MoodEpiphany"],
+    "ImageId": null,
+    "VFX": "Default",
+    "VFXloop": "Default",
+    "SFX": "Default"
+  },
+  {
+    "Index": 1509,
+    "Id": "Tired",
+    "Order": 10,
+    "Type": "Negative",
+    "IsVerbose": false,
+    "IsStackable": false,
+    "StackActionTriggerLevel": null,
+    "HasLevel": false,
+    "LevelStackType": "Add",
+    "HasDuration": false,
+    "DurationStackType": "Add",
+    "DurationDecreaseTiming": "Custom",
+    "HasCount": true,
+    "CountStackType": "Keep",
+    "LimitStackType": "Keep",
+    "ShowPlusByLimit": false,
+    "Keywords": "None",
+    "RelativeEffects": [],
+    "ImageId": null,
+    "VFX": "Default",
+    "VFXloop": "Default",
+    "SFX": "Default"
+  },
+  {
+    "Index": 1510,
+    "Id": "GainInspirationSe",
     "Order": 10,
     "Type": "Positive",
     "IsVerbose": false,
@@ -4524,14 +5056,15 @@
     "CountStackType": "Keep",
     "LimitStackType": "Keep",
     "ShowPlusByLimit": false,
-    "Keywords": "Block",
-    "RelativeEffects": ["MoodPeace"],
+    "Keywords": "None",
+    "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
   },
   {
-    "Index": 1508,
+    "Index": 1511,
     "Id": "MoodChangeBlockSe",
     "Order": 10,
     "Type": "Positive",
@@ -4549,36 +5082,38 @@
     "ShowPlusByLimit": false,
     "Keywords": "Block, Mood",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
   },
   {
-    "Index": 1509,
-    "Id": "LunaticPassionSe",
+    "Index": 1512,
+    "Id": "SelfControlSe",
     "Order": 10,
     "Type": "Positive",
     "IsVerbose": false,
     "IsStackable": true,
     "StackActionTriggerLevel": null,
-    "HasLevel": false,
+    "HasLevel": true,
     "LevelStackType": "Add",
     "HasDuration": false,
     "DurationStackType": "Add",
     "DurationDecreaseTiming": "Custom",
-    "HasCount": false,
-    "CountStackType": "Keep",
+    "HasCount": true,
+    "CountStackType": "Add",
     "LimitStackType": "Keep",
     "ShowPlusByLimit": false,
-    "Keywords": "None",
-    "RelativeEffects": ["MoodPassion"],
+    "Keywords": "Block",
+    "RelativeEffects": ["MoodPassion", "MoodPeace", "Firepower"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
   },
   {
-    "Index": 1510,
-    "Id": "Constrain",
+    "Index": 1513,
+    "Id": "CloseEyeSe",
     "Order": 10,
     "Type": "Negative",
     "IsVerbose": false,
@@ -4595,82 +5130,38 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
-    "VFX": "Default",
-    "VFXloop": "Default",
-    "SFX": "Default"
-  },
-  {
-    "Index": 1511,
-    "Id": "WuyishiDNASe",
-    "Order": 10,
-    "Type": "Special",
-    "IsVerbose": false,
-    "IsStackable": true,
-    "StackActionTriggerLevel": null,
-    "HasLevel": false,
-    "LevelStackType": "Add",
-    "HasDuration": false,
-    "DurationStackType": "Add",
-    "DurationDecreaseTiming": "Custom",
-    "HasCount": false,
-    "CountStackType": "Keep",
-    "LimitStackType": "Keep",
-    "ShowPlusByLimit": false,
-    "Keywords": "None",
-    "RelativeEffects": [],
-    "VFX": "Default",
-    "VFXloop": "Default",
-    "SFX": "Default"
-  },
-  {
-    "Index": 1512,
-    "Id": "BenwoTouyingSe",
-    "Order": 10,
-    "Type": "Positive",
-    "IsVerbose": false,
-    "IsStackable": true,
-    "StackActionTriggerLevel": null,
-    "HasLevel": true,
-    "LevelStackType": "Add",
-    "HasDuration": false,
-    "DurationStackType": "Add",
-    "DurationDecreaseTiming": "Custom",
-    "HasCount": false,
-    "CountStackType": "Keep",
-    "LimitStackType": "Keep",
-    "ShowPlusByLimit": false,
-    "Keywords": "None",
-    "RelativeEffects": [],
-    "VFX": "Default",
-    "VFXloop": "Default",
-    "SFX": "Default"
-  },
-  {
-    "Index": 1513,
-    "Id": "ChaofanyinSe",
-    "Order": 10,
-    "Type": "Positive",
-    "IsVerbose": false,
-    "IsStackable": true,
-    "StackActionTriggerLevel": null,
-    "HasLevel": true,
-    "LevelStackType": "Add",
-    "HasDuration": false,
-    "DurationStackType": "Add",
-    "DurationDecreaseTiming": "Custom",
-    "HasCount": false,
-    "CountStackType": "Keep",
-    "LimitStackType": "Keep",
-    "ShowPlusByLimit": false,
-    "Keywords": "None",
-    "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
   },
   {
     "Index": 1514,
-    "Id": "ChaoyueZiwoSe",
+    "Id": "KoishiDnaSe",
+    "Order": 10,
+    "Type": "Positive",
+    "IsVerbose": false,
+    "IsStackable": true,
+    "StackActionTriggerLevel": null,
+    "HasLevel": true,
+    "LevelStackType": "Add",
+    "HasDuration": false,
+    "DurationStackType": "Add",
+    "DurationDecreaseTiming": "Custom",
+    "HasCount": false,
+    "CountStackType": "Keep",
+    "LimitStackType": "Keep",
+    "ShowPlusByLimit": false,
+    "Keywords": "Exile, Ethereal",
+    "RelativeEffects": [],
+    "ImageId": null,
+    "VFX": "Default",
+    "VFXloop": "Default",
+    "SFX": "Default"
+  },
+  {
+    "Index": 1515,
+    "Id": "KoishiUltimateSe",
     "Order": 10,
     "Type": "Positive",
     "IsVerbose": false,
@@ -4686,18 +5177,19 @@
     "LimitStackType": "Keep",
     "ShowPlusByLimit": false,
     "Keywords": "None",
-    "RelativeEffects": ["Firepower", "Spirit"],
+    "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
   },
   {
-    "Index": 1515,
-    "Id": "KongxiangshangSe",
+    "Index": 1516,
+    "Id": "UpgradeAllHandSe",
     "Order": 10,
     "Type": "Positive",
     "IsVerbose": false,
-    "IsStackable": true,
+    "IsStackable": false,
     "StackActionTriggerLevel": null,
     "HasLevel": false,
     "LevelStackType": "Add",
@@ -4708,38 +5200,16 @@
     "CountStackType": "Keep",
     "LimitStackType": "Keep",
     "ShowPlusByLimit": false,
-    "Keywords": "None",
+    "Keywords": "Upgrade",
     "RelativeEffects": [],
-    "VFX": "Default",
-    "VFXloop": "Default",
-    "SFX": "Default"
-  },
-  {
-    "Index": 1516,
-    "Id": "ShortLove",
-    "Order": 10,
-    "Type": "Positive",
-    "IsVerbose": false,
-    "IsStackable": true,
-    "StackActionTriggerLevel": null,
-    "HasLevel": true,
-    "LevelStackType": "Add",
-    "HasDuration": false,
-    "DurationStackType": "Add",
-    "DurationDecreaseTiming": "Custom",
-    "HasCount": false,
-    "CountStackType": "Keep",
-    "LimitStackType": "Keep",
-    "ShowPlusByLimit": false,
-    "Keywords": "None",
-    "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
   },
   {
     "Index": 1517,
-    "Id": "LongLove",
+    "Id": "ButterflyDreamSe",
     "Order": 10,
     "Type": "Positive",
     "IsVerbose": false,
@@ -4754,15 +5224,16 @@
     "CountStackType": "Keep",
     "LimitStackType": "Keep",
     "ShowPlusByLimit": false,
-    "Keywords": "None",
+    "Keywords": "Exile, Ethereal",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
   },
   {
     "Index": 1518,
-    "Id": "ZhuozhuangChengzhangSe",
+    "Id": "KoishiPhoneSe",
     "Order": 10,
     "Type": "Positive",
     "IsVerbose": false,
@@ -4777,54 +5248,9 @@
     "CountStackType": "Keep",
     "LimitStackType": "Keep",
     "ShowPlusByLimit": false,
-    "Keywords": "None",
+    "Keywords": "FollowCard, FollowAttack",
     "RelativeEffects": [],
-    "VFX": "Default",
-    "VFXloop": "Default",
-    "SFX": "Default"
-  },
-  {
-    "Index": 1519,
-    "Id": "QingxingMengSe",
-    "Order": 10,
-    "Type": "Special",
-    "IsVerbose": false,
-    "IsStackable": true,
-    "StackActionTriggerLevel": null,
-    "HasLevel": true,
-    "LevelStackType": "Add",
-    "HasDuration": false,
-    "DurationStackType": "Add",
-    "DurationDecreaseTiming": "Custom",
-    "HasCount": true,
-    "CountStackType": "Keep",
-    "LimitStackType": "Keep",
-    "ShowPlusByLimit": false,
-    "Keywords": "None",
-    "RelativeEffects": [],
-    "VFX": "Default",
-    "VFXloop": "Default",
-    "SFX": "Default"
-  },
-  {
-    "Index": 1520,
-    "Id": "QiangweiDiyuSe",
-    "Order": 10,
-    "Type": "Positive",
-    "IsVerbose": false,
-    "IsStackable": true,
-    "StackActionTriggerLevel": null,
-    "HasLevel": true,
-    "LevelStackType": "Add",
-    "HasDuration": false,
-    "DurationStackType": "Add",
-    "DurationDecreaseTiming": "Custom",
-    "HasCount": true,
-    "CountStackType": "Keep",
-    "LimitStackType": "Keep",
-    "ShowPlusByLimit": false,
-    "Keywords": "None",
-    "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -4848,6 +5274,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -4871,6 +5298,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["SpiritNegative"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -4894,6 +5322,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffBlue",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -4917,6 +5346,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -4940,6 +5370,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -4963,6 +5394,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -4986,6 +5418,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffBlack",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -5009,6 +5442,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Poison"],
+    "ImageId": null,
     "VFX": "BuffBlack",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -5032,6 +5466,31 @@
     "ShowPlusByLimit": true,
     "Keywords": "Exile",
     "RelativeEffects": [],
+    "ImageId": null,
+    "VFX": "BuffBlack",
+    "VFXloop": "Default",
+    "SFX": "Default"
+  },
+  {
+    "Index": 2306,
+    "Id": "DreamExpressSe",
+    "Order": 10,
+    "Type": "Positive",
+    "IsVerbose": false,
+    "IsStackable": true,
+    "StackActionTriggerLevel": null,
+    "HasLevel": true,
+    "LevelStackType": "Add",
+    "HasDuration": false,
+    "DurationStackType": "Add",
+    "DurationDecreaseTiming": "Custom",
+    "HasCount": false,
+    "CountStackType": "Keep",
+    "LimitStackType": "Keep",
+    "ShowPlusByLimit": false,
+    "Keywords": "Dream",
+    "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffBlack",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -5055,6 +5514,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Misfortune",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffRed",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -5078,6 +5538,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Firepower"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -5101,6 +5562,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -5124,6 +5586,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Ethereal",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffGreen",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -5147,30 +5610,8 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
-    "VFXloop": "Default",
-    "SFX": "Default"
-  },
-  {
-    "Index": 2504,
-    "Id": "DizangLoveSe",
-    "Order": 10,
-    "Type": "Positive",
-    "IsVerbose": false,
-    "IsStackable": true,
-    "StackActionTriggerLevel": null,
-    "HasLevel": true,
-    "LevelStackType": "Add",
-    "HasDuration": false,
-    "DurationStackType": "Add",
-    "DurationDecreaseTiming": "Custom",
-    "HasCount": false,
-    "CountStackType": "Keep",
-    "LimitStackType": "Keep",
-    "ShowPlusByLimit": false,
-    "Keywords": "None",
-    "RelativeEffects": ["TempFirepower"],
-    "VFX": "BuffGreen",
     "VFXloop": "Default",
     "SFX": "Default"
   },
@@ -5193,6 +5634,7 @@
     "ShowPlusByLimit": true,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -5216,6 +5658,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Philosophy",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffRed",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -5239,6 +5682,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffBlue",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -5262,6 +5706,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffBlue",
     "VFXloop": "Default",
     "SFX": "HekaHellRain"
@@ -5285,6 +5730,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -5308,6 +5754,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Block, Scry",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffBlue",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -5331,6 +5778,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffWhite",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -5354,6 +5802,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffBlack",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -5377,6 +5826,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -5400,6 +5850,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Firepower"],
+    "ImageId": null,
     "VFX": "BuffGreen",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -5423,6 +5874,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Poison"],
+    "ImageId": null,
     "VFX": "BuffBlack",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -5446,6 +5898,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Firepower", "TempFirepower"],
+    "ImageId": null,
     "VFX": "BuffRed",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -5469,6 +5922,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Upgrade",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffWhite",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -5492,6 +5946,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "BuffWhite",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -5515,35 +5970,13 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
   },
   {
     "Index": 3016,
-    "Id": "ShirenKunchongSe",
-    "Order": 10,
-    "Type": "Negative",
-    "IsVerbose": false,
-    "IsStackable": true,
-    "StackActionTriggerLevel": null,
-    "HasLevel": true,
-    "LevelStackType": "Add",
-    "HasDuration": false,
-    "DurationStackType": "Add",
-    "DurationDecreaseTiming": "Custom",
-    "HasCount": false,
-    "CountStackType": "Keep",
-    "LimitStackType": "Keep",
-    "ShowPlusByLimit": false,
-    "Keywords": "None",
-    "RelativeEffects": [],
-    "VFX": "Default",
-    "VFXloop": "Default",
-    "SFX": "Default"
-  },
-  {
-    "Index": 3017,
     "Id": "MeilingWaterSe",
     "Order": 10,
     "Type": "Negative",
@@ -5561,12 +5994,13 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
   },
   {
-    "Index": 3018,
+    "Index": 3017,
     "Id": "YouxiangWakeSe",
     "Order": 10,
     "Type": "Positive",
@@ -5584,12 +6018,13 @@
     "ShowPlusByLimit": false,
     "Keywords": "TempMorph",
     "RelativeEffects": ["Firepower"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
   },
   {
-    "Index": 3019,
+    "Index": 3018,
     "Id": "SanaeSummonGodSe",
     "Order": 10,
     "Type": "Positive",
@@ -5607,12 +6042,13 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": ["Firepower", "Spirit"],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
   },
   {
-    "Index": 3020,
+    "Index": 3019,
     "Id": "TianziRockSe",
     "Order": 7,
     "Type": "Positive",
@@ -5630,9 +6066,34 @@
     "ShowPlusByLimit": true,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "RockHard"
+  },
+  {
+    "Index": 3020,
+    "Id": "BailianMagicSe",
+    "Order": 20,
+    "Type": "Positive",
+    "IsVerbose": false,
+    "IsStackable": true,
+    "StackActionTriggerLevel": null,
+    "HasLevel": true,
+    "LevelStackType": "Add",
+    "HasDuration": false,
+    "DurationStackType": "Add",
+    "DurationDecreaseTiming": "Custom",
+    "HasCount": false,
+    "CountStackType": "Keep",
+    "LimitStackType": "Keep",
+    "ShowPlusByLimit": false,
+    "Keywords": "Ability",
+    "RelativeEffects": [],
+    "ImageId": null,
+    "VFX": "Default",
+    "VFXloop": "Default",
+    "SFX": "Default"
   },
   {
     "Index": 4001,
@@ -5653,6 +6114,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -5676,15 +6138,16 @@
     "ShowPlusByLimit": false,
     "Keywords": "Exile, Ethereal, TempMorph",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
   },
   {
     "Index": 4003,
-    "Id": "SuperExtraTurn",
+    "Id": "JinziDoppelgangerSe",
     "Order": 10,
-    "Type": "Special",
+    "Type": "Positive",
     "IsVerbose": false,
     "IsStackable": true,
     "StackActionTriggerLevel": null,
@@ -5697,8 +6160,9 @@
     "CountStackType": "Keep",
     "LimitStackType": "Keep",
     "ShowPlusByLimit": false,
-    "Keywords": "Block, NaturalTurn",
-    "RelativeEffects": ["Graze"],
+    "Keywords": "None",
+    "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -5722,6 +6186,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -5745,12 +6210,37 @@
     "ShowPlusByLimit": false,
     "Keywords": "Ethereal, TempMorph",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
   },
   {
     "Index": 5001,
+    "Id": "CommonFireSe",
+    "Order": 10,
+    "Type": "Positive",
+    "IsVerbose": false,
+    "IsStackable": true,
+    "StackActionTriggerLevel": null,
+    "HasLevel": true,
+    "LevelStackType": "Add",
+    "HasDuration": false,
+    "DurationStackType": "Add",
+    "DurationDecreaseTiming": "Custom",
+    "HasCount": false,
+    "CountStackType": "Keep",
+    "LimitStackType": "Keep",
+    "ShowPlusByLimit": false,
+    "Keywords": "None",
+    "RelativeEffects": ["TempFirepower"],
+    "ImageId": null,
+    "VFX": "Default",
+    "VFXloop": "Default",
+    "SFX": "Default"
+  },
+  {
+    "Index": 5002,
     "Id": "MoonWorldSe",
     "Order": 10,
     "Type": "Positive",
@@ -5768,6 +6258,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "Purified",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"
@@ -5791,6 +6282,7 @@
     "ShowPlusByLimit": false,
     "Keywords": "None",
     "RelativeEffects": [],
+    "ImageId": null,
     "VFX": "Default",
     "VFXloop": "Default",
     "SFX": "Default"

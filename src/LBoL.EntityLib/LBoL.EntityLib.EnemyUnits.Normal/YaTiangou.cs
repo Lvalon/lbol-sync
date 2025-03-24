@@ -53,6 +53,13 @@ public sealed class YaTiangou : EnemyUnit
 		}
 	}
 
+	private IEnumerable<BattleAction> BuffActions()
+	{
+		yield return new EnemyMoveAction(this, GetMove(2));
+		yield return PerformAction.Animation(this, "shoot2", 0.3f);
+		yield return new ApplyStatusEffectAction<FastAttack>(this, Power / 2);
+	}
+
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()
 	{
 		switch (Next)
@@ -64,7 +71,7 @@ public sealed class YaTiangou : EnemyUnit
 			yield return new SimpleEnemyMove(Intention.Graze().WithMoveName(GetMove(1)), GrazeToAll());
 			break;
 		case MoveType.Buff:
-			yield return PositiveMove(GetMove(2), typeof(FastAttack), Power / 2, null, withSpell: true);
+			yield return new SimpleEnemyMove(Intention.PositiveEffect().WithMoveName(GetMove(2)), BuffActions());
 			yield return AddCardMove(null, typeof(AyaNews), Count1, AddCardZone.Draw);
 			break;
 		default:

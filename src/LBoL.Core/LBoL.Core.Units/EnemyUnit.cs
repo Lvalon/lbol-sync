@@ -255,7 +255,7 @@ public abstract class EnemyUnit : Unit
 		}
 		if (times < 2)
 		{
-			if (Battle.BattleShouldEnd)
+			if (Battle.BattleShouldEnd || IsNotAlive)
 			{
 				yield break;
 			}
@@ -265,6 +265,10 @@ public abstract class EnemyUnit : Unit
 		}
 		else
 		{
+			if (Battle.BattleShouldEnd || IsNotAlive)
+			{
+				yield break;
+			}
 			DamageAction damageAction2 = new DamageAction(this, Battle.Player, DamageInfo.Attack(damage, isAccuracy), gunName, GunType.First);
 			damageActions.Add(damageAction2);
 			yield return damageAction2;
@@ -272,7 +276,7 @@ public abstract class EnemyUnit : Unit
 			{
 				for (int i = 0; i < times - 2; i++)
 				{
-					if (Battle.BattleShouldEnd)
+					if (Battle.BattleShouldEnd || IsNotAlive)
 					{
 						yield break;
 					}
@@ -281,7 +285,7 @@ public abstract class EnemyUnit : Unit
 					yield return damageAction3;
 				}
 			}
-			if (Battle.BattleShouldEnd)
+			if (Battle.BattleShouldEnd || IsNotAlive)
 			{
 				yield break;
 			}
@@ -415,6 +419,28 @@ public abstract class EnemyUnit : Unit
 		{
 			yield return performAction;
 		}
+		if (type == typeof(Vulnerable) || type == typeof(LockedOn))
+		{
+			EnemyUnit lastAliveEnemy = Battle.LastAliveEnemy;
+			if (lastAliveEnemy != null && lastAliveEnemy != this)
+			{
+				int? limit;
+				if (type == typeof(Vulnerable))
+				{
+					EnemyUnit target = this;
+					limit = (startAutoDecreasing ? 1 : 0);
+					yield return new ApplyStatusEffectAction<EnemyVulnerable>(target, duration, null, null, limit);
+					yield break;
+				}
+				if (type == typeof(LockedOn))
+				{
+					EnemyUnit target2 = this;
+					limit = (startAutoDecreasing ? 1 : 0);
+					yield return new ApplyStatusEffectAction<EnemyLockedOn>(target2, level, null, null, limit);
+					yield break;
+				}
+			}
+		}
 		yield return new ApplyStatusEffectAction(type, Battle.Player, level, duration, null, null, 0f, startAutoDecreasing);
 	}
 
@@ -467,7 +493,7 @@ public abstract class EnemyUnit : Unit
 		}
 	}
 
-	protected void NotifyIntentionsChanged()
+	public void NotifyIntentionsChanged()
 	{
 		IntentionsChanged?.Invoke(this);
 	}

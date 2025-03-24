@@ -14,7 +14,7 @@ public sealed class ChargeDoll : Doll
 	private int _counter;
 
 	[UsedImplicitly]
-	public DamageInfo Damage => DamageInfo.Reaction(_counter);
+	public new DamageInfo Damage => DamageInfo.Reaction(_counter);
 
 	public override int? UpCounter => _counter;
 
@@ -37,6 +37,12 @@ public sealed class ChargeDoll : Doll
 	}
 
 	protected override IEnumerable<BattleAction> ActiveActions()
+	{
+		NotifyActiveActivating();
+		yield return new DamageAction(Owner, Battle.RandomAliveEnemy, Damage);
+	}
+
+	protected override IEnumerable<BattleAction> Actions(UnitSelector selector)
 	{
 		NotifyActiveActivating();
 		yield return new DamageAction(Owner, Battle.RandomAliveEnemy, Damage);

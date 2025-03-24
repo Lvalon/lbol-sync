@@ -66,7 +66,7 @@ public sealed class RinnosukeTrade : Adventure
 		{
 			GameRun.LoseExhibit(exhibit, triggerVisual: true, removeFromRecord: true);
 		}
-		if (exhibit is ZhangchibangQiu && GameRun.IsAutoSeed && GameRun.JadeBoxes.Empty())
+		if ((exhibit is ZhangchibangQiu || exhibit is Zijing || exhibit is Taozi) && GameRun.IsAutoSeed && GameRun.JadeBoxes.Empty())
 		{
 			GameRun.AchievementHandler.UnlockAchievement(AchievementKey.RinnosukeAdventure);
 		}

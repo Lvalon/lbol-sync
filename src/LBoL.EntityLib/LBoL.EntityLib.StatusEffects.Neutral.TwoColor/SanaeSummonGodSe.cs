@@ -11,8 +11,6 @@ namespace LBoL.EntityLib.StatusEffects.Neutral.TwoColor;
 [UsedImplicitly]
 public sealed class SanaeSummonGodSe : StatusEffect
 {
-	private string ExtraDescription => LocalizeProperty("ExtraDescription", decorated: true);
-
 	protected override string GetBaseDescription()
 	{
 		if (Count != 1)

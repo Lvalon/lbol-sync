@@ -6,8 +6,8 @@ DamageType:
     Sát thương \"Trực Tiếp\" và \"Mất Máu\" không tương tác với tuyệt đại đa số các\
     \ hiệu ứng khác; Sát thương trực tiếp có thể bị chặn bởi Khiên và Hộ Giáp, còn\
     \ mất HP thì không.\nCó quá nhiều loại sát thương trực tiếp khác nhau để liệt\
-    \ kê nhưng về cơ bản, mọi sát thương gây ra không có nguồn gốc từ việc tấn công,\
-    \ các hiệu ứng bất lợi gây mất máu đều là \"Sát thương Trực Tiếp\"."
+    \ kê đầy đủ nhưng về cơ bản, mọi sát thương gây ra không có nguồn gốc từ việc\
+    \ tấn công, các hiệu ứng bất lợi gây mất máu đều là \"Sát thương Trực Tiếp\"."
   Name: Loại Sát Thương
 General:
   Name: Lời Nói Đầu
@@ -118,3 +118,53 @@ FriendCard:
     \ phải giảm sức mạnh của các Tuyệt Kỹ xuống vì vấn đề cân bằng, đi ngược lại tinh\
     \ thần của một \"Tuyệt Kỹ\"."
   Name: Chi Tiết Về Lá Đồng Đội
+PlayCard:
+  Name: Hướng Dẫn Về Lá Liên Tiếp
+  Description: "Bản cập nhật nhân vật Koishi ra mắt với cơ chế Liên Tiếp mới, một\
+    \ số chi tiết sẽ được hướng dẫn sau đây, tuy nhiên có thể sẽ có những điều chỉnh\
+    \ trong các bản cập nhật tiếp theo.\n\n1. Chơi 1 lá bài là một hành động khác\
+    \ so với tiến hành Đánh Liên Tiếp bằng 1 lá bài, tương tự như Lượt Thường và Lượt\
+    \ Phụ. Về cơ bản, Tấn Công Liên Tiếp sẽ theo ngay sau việc chơi một lá bài theo\
+    \ cách thông thường.\n2. Đánh Liên Tiếp sẽ không được tính để kích hoạt các hiệu\
+    \ ứng liên quan đến chơi bài một cách thông thường, chẳng hạn như hiếu ứng giới\
+    \ hạn số lá được chơi mỗi lượt của Remilia, hiệu ứng của các lá như \"Đêm Bất\
+    \ Diệt Phai Tàn\", \"Say Xỉn\", \"Băng Ngày Hè Hoa Lệ\" hay hiệu ứng của các chứng\
+    \ vật như của \"Đồng hồ bạc\".\n3. Lá Liên Tiếp sẽ chỉ định cùng một mục tiêu\
+    \ với lá trước. Nếu không có mục tiêu hợp lệ, một mục tiêu ngẫu nhiên sẽ được\
+    \ chỉ định, việc này thường chỉ ảnh hưởng đến các lá Tấn Công.\n4. Lá Liên Tiếp\
+    \ khi Đánh Liên Tiếp sẽ không tiêu hao mana, tuy nhiên nếu có một hiệu ứng hay\
+    \ điều kiện khác nào đó có thể ngăn chặn việc nó chơi được một cách bình thường,\
+    \ nó sẽ không được kích hoạt và sẽ được đưa vào trong Chồng Bài Bỏ. (ví dụ như\
+    \ thuộc tính Bất Tuân, thiếu vàng đối với 1 lá tiêu hao vàng)\n5. Nếu Lá Liên\
+    \ Tiếp có hiệu ứng hay điều kiện chơi liên quan đến chọn bài, ví dụ như \"Bịa\
+    \ Đặt Tin Tức\" - vốn có thể hủy chơi nếu được chơi theo cách thông thường thì\
+    \ khi Đánh Liên Tiếp, việc hủy chơi là không khả thi.\n6. Đánh Liên Tiếp có bị\
+    \ gián đoạn bởi việc kết thúc trận đấu, ngay cả khi nó sợ hữu hiệu ứng hồi máu\
+    \ hay tương tự.\n7. Nếu lá được Đánh Liên Tiếp là lá Tiêu Hao X, nó sẽ kích hoạt\
+    \ tương tự như khi sử dụng 0 mana lên nó."
+PlayTwice:
+  Name: Luật Chơi Bài Hai Lần
+  Description: "Chơi Hai Lần là một trường hợp đặc biệt của Đánh Liên Tiếp, được áp\
+    \ dụng với các quy tắc sau:\n\n1. Hiệu ứng đánh hai lần chỉ kích hoạt khi lá bài\
+    \ được chơi theo cách thông thường, đánh hai lần sẽ không kích hoạt nếu lá bài\
+    \ được chơi bằng Đánh Liên Tiếp.\n2. Cụ thể, khi một lá bài kích hoạt đánh hai\
+    \ lần, trước khi nó được chơi, một nhân bản của nó sẽ được tạo ra, sau khi lá\
+    \ gốc được chơi xong, nhân bản này sẽ được chơi và lập tức bị xóa bỏ khỏi trận\
+    \ đấu ngay sau đó.\n3. Nhân bản khác với một Bản Sao thông thường, các quy tắc\
+    \ của Bản Sao không được áp dụng với nhân bản của một lá bài.\nLợi ích cho người\
+    \ chơi: Người chơi có thể sử dụng Tuyệt Kỹ của một lá Đồng Đội hai lần, sử dụng\
+    \ một lá Công Cụ hai lần chỉ tiêu tốn 1 Giới Hạn hoặc chơi |Thôn Phệ Lịch Sử|\
+    \ hai lần.\nBất lợi cho người chơi: Bạn sẽ không nhận được một bản sao thứ hai\
+    \ của một lá Đồng Đội khi chơi hai lần để triệu hồi một lá Đồng Đội chưa trệu\
+    \ hồi, hiệu ứng Tăng Trưởng của một lá cũng sẽ chỉ được kích hoạt một lần that\
+    \ vì hai.\nLý do chính khiến cơ chế hoạt động của hiệu ứng này khác với của \"\
+    Slay the Spire\" là bởi sự xuất hiện của thẻ Đồng Đội, không ai muốn chơi hai\
+    \ lần cùng một lá |Daiyousei, Trợ Lý Điều Tra| để kích hoạt luôn Kỹ Năng Chủ Động\
+    \ của cô ấy cả.\n4. Người chơi không thể giữ lại lá mô phỏng hay sao chép nó.\
+    \ Ví dụ, nếu một lá sở hữu Vang Vọng được chơi hai lần thì chỉ có lá gốc mới tạo\
+    \ ra một lá Bản Sao, mô phỏng của nó sẽ không.\n5. Tương tac với Lượt Phụ: Mô\
+    \ phỏng của \"Du Hành Thời Gian\" sẽ không được kích hoạt, các lá tạo Lượt Phụ\
+    \ khác sẽ cho 2 Lượt Phụ và chỉ kết thúc lượt hiện tại của người chơi. (Vẫn đang\
+    \ trong giai đoạn đánh giá về mức độ cân bằng)\n6. Tương tác với lá Tiêu Hao X:\
+    \ Mô phỏng được thừa hưởng hoàn toàn giá trị mana tiêu hao để chơi lá gốc, về\
+    \ cơ bản là tương đương với việc kích hoạt lá gốc hai lần."

@@ -15,6 +15,10 @@ public sealed class EnemyGroupConfig
 
 	public string Id { get; private set; }
 
+	public bool IsSub { get; private set; }
+
+	public IReadOnlyList<string> Subs { get; private set; }
+
 	public string Name { get; private set; }
 
 	public string FormationName { get; private set; }
@@ -22,6 +26,8 @@ public sealed class EnemyGroupConfig
 	public IReadOnlyList<string> Enemies { get; private set; }
 
 	public EnemyType EnemyType { get; private set; }
+
+	public bool Hidden { get; private set; }
 
 	public float DebutTime { get; private set; }
 
@@ -33,18 +39,24 @@ public sealed class EnemyGroupConfig
 
 	public string PostBattleDialogName { get; private set; }
 
-	private EnemyGroupConfig(string Id, string Name, string FormationName, IReadOnlyList<string> Enemies, EnemyType EnemyType, float DebutTime, bool RollBossExhibit, Vector2 PlayerRoot, string PreBattleDialogName, string PostBattleDialogName)
+	public string Environment { get; private set; }
+
+	private EnemyGroupConfig(string Id, bool IsSub, IReadOnlyList<string> Subs, string Name, string FormationName, IReadOnlyList<string> Enemies, EnemyType EnemyType, bool Hidden, float DebutTime, bool RollBossExhibit, Vector2 PlayerRoot, string PreBattleDialogName, string PostBattleDialogName, string Environment)
 	{
 		this.Id = Id;
+		this.IsSub = IsSub;
+		this.Subs = Subs;
 		this.Name = Name;
 		this.FormationName = FormationName;
 		this.Enemies = Enemies;
 		this.EnemyType = EnemyType;
+		this.Hidden = Hidden;
 		this.DebutTime = DebutTime;
 		this.RollBossExhibit = RollBossExhibit;
 		this.PlayerRoot = PlayerRoot;
 		this.PreBattleDialogName = PreBattleDialogName;
 		this.PostBattleDialogName = PostBattleDialogName;
+		this.Environment = Environment;
 	}
 
 	public static IReadOnlyList<EnemyGroupConfig> AllConfig()
@@ -62,7 +74,7 @@ public sealed class EnemyGroupConfig
 
 	public override string ToString()
 	{
-		return "{EnemyGroupConfig Id=" + ConfigDataManager.System_String.ToString(Id) + ", Name=" + ConfigDataManager.System_String.ToString(Name) + ", FormationName=" + ConfigDataManager.System_String.ToString(FormationName) + ", Enemies=[" + string.Join(", ", Enemies.Select((string v1) => ConfigDataManager.System_String.ToString(v1))) + "], EnemyType=" + EnemyType.ToString() + ", DebutTime=" + ConfigDataManager.System_Single.ToString(DebutTime) + ", RollBossExhibit=" + ConfigDataManager.System_Boolean.ToString(RollBossExhibit) + ", PlayerRoot=" + ConfigDataManager.UnityEngine_Vector2.ToString(PlayerRoot) + ", PreBattleDialogName=" + ConfigDataManager.System_String.ToString(PreBattleDialogName) + ", PostBattleDialogName=" + ConfigDataManager.System_String.ToString(PostBattleDialogName) + "}";
+		return "{EnemyGroupConfig Id=" + ConfigDataManager.System_String.ToString(Id) + ", IsSub=" + ConfigDataManager.System_Boolean.ToString(IsSub) + ", Subs=[" + string.Join(", ", Subs.Select((string v1) => ConfigDataManager.System_String.ToString(v1))) + "], Name=" + ConfigDataManager.System_String.ToString(Name) + ", FormationName=" + ConfigDataManager.System_String.ToString(FormationName) + ", Enemies=[" + string.Join(", ", Enemies.Select((string v1) => ConfigDataManager.System_String.ToString(v1))) + "], EnemyType=" + EnemyType.ToString() + ", Hidden=" + ConfigDataManager.System_Boolean.ToString(Hidden) + ", DebutTime=" + ConfigDataManager.System_Single.ToString(DebutTime) + ", RollBossExhibit=" + ConfigDataManager.System_Boolean.ToString(RollBossExhibit) + ", PlayerRoot=" + ConfigDataManager.UnityEngine_Vector2.ToString(PlayerRoot) + ", PreBattleDialogName=" + ConfigDataManager.System_String.ToString(PreBattleDialogName) + ", PostBattleDialogName=" + ConfigDataManager.System_String.ToString(PostBattleDialogName) + ", Environment=" + ConfigDataManager.System_String.ToString(Environment) + "}";
 	}
 
 	private static void Load(byte[] bytes)
@@ -71,7 +83,7 @@ public sealed class EnemyGroupConfig
 		EnemyGroupConfig[] array = new EnemyGroupConfig[binaryReader.ReadInt32()];
 		for (int i = 0; i < array.Length; i++)
 		{
-			array[i] = new EnemyGroupConfig(ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.ReadList(binaryReader, (BinaryReader r1) => ConfigDataManager.System_String.ReadFrom(r1)), (EnemyType)binaryReader.ReadInt32(), ConfigDataManager.System_Single.ReadFrom(binaryReader), ConfigDataManager.System_Boolean.ReadFrom(binaryReader), ConfigDataManager.UnityEngine_Vector2.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader));
+			array[i] = new EnemyGroupConfig(ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_Boolean.ReadFrom(binaryReader), ConfigDataManager.ReadList(binaryReader, (BinaryReader r1) => ConfigDataManager.System_String.ReadFrom(r1)), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.ReadList(binaryReader, (BinaryReader r1) => ConfigDataManager.System_String.ReadFrom(r1)), (EnemyType)binaryReader.ReadInt32(), ConfigDataManager.System_Boolean.ReadFrom(binaryReader), ConfigDataManager.System_Single.ReadFrom(binaryReader), ConfigDataManager.System_Boolean.ReadFrom(binaryReader), ConfigDataManager.UnityEngine_Vector2.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader));
 		}
 		_data = array;
 		_IdTable = _data.ToDictionary((EnemyGroupConfig elem) => elem.Id);

@@ -17,12 +17,14 @@ public sealed class HuliMianju : Exhibit
 		HandleBattleEvent(Battle.Player.TurnEnding, (UnitEventArgs _) =>
 		{
 			Counter = 0;
+			Active = false;
 		});
 	}
 
 	protected override void OnLeaveBattle()
 	{
 		Counter = 0;
+		Active = false;
 	}
 
 	private IEnumerable<BattleAction> OnCardUsed(CardUsingEventArgs args)
@@ -30,6 +32,10 @@ public sealed class HuliMianju : Exhibit
 		if (Owner.IsInTurn && args.Card.CardType == CardType.Attack)
 		{
 			Counter = (Counter + 1) % Value1;
+			if (Counter == 1)
+			{
+				Active = true;
+			}
 			if (Counter == 0)
 			{
 				NotifyActivating();

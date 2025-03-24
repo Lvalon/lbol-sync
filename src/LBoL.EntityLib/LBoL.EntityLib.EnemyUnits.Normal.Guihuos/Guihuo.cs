@@ -29,8 +29,6 @@ public abstract class Guihuo : EnemyUnit
 
 	public MoveType Next { get; set; }
 
-	protected bool NoDebuffMove { get; set; }
-
 	protected override void OnEnterBattle(BattleController battle)
 	{
 		SetFirstTurn();
@@ -51,10 +49,6 @@ public abstract class Guihuo : EnemyUnit
 		if (spawner is Rin rin && rin.HasStatusEffect<RinAura>())
 		{
 			num = rin.GetStatusEffect<RinAura>().Level;
-		}
-		if (this is GuihuoRed)
-		{
-			NoDebuffMove = true;
 		}
 		SetFirstTurn();
 		React(PerformAction.Sfx("GhostSpawn"));
@@ -101,10 +95,6 @@ public abstract class Guihuo : EnemyUnit
 
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()
 	{
-		if (NoDebuffMove && Next == MoveType.Debuff)
-		{
-			Next = MoveType.Shoot;
-		}
 		switch (Next)
 		{
 		case MoveType.Shoot:

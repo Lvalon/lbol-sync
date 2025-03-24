@@ -1,11 +1,11 @@
-GamerunInitial:
-  Name: 初始卡牌
-  Description: '初始卡牌标记，不会显示给玩家看到。'
-
 #卡牌类型相关
 Basic:
   Name: 基础
   Description: '这是一张基础卡牌。'
+
+Yinyang:
+  Name: 阴阳玉牌
+  Description: '这是一张阴阳玉牌。'
 
 Ability:
   Name: 能力
@@ -79,6 +79,10 @@ Echo:
   Name: 回响
   Description: '如果这张卡牌不是复制品，打出后将一张具有|放逐|的复制加入手中，移除|回响|。'
 
+EternalEcho:
+  Name: 持续回响
+  Description: '如果这张卡牌不是复制品，打出后将一张具有|放逐|的复制加入手中。'
+
 Ethereal:
   Name: 虚无
   Description: '回合结束时仍在手中的话，将其|放逐|。'
@@ -112,6 +116,14 @@ AutoExile:
     最左侧的|自动放逐|牌优先。
     不会触发一些可能导致无限循环的效应。
 
+FollowCard:
+  Name: 追击牌
+  Description: '|追击牌|可以被其它效应从抽牌堆中追加打出而生效。'
+
+DreamCard:
+  Name: 梦境牌
+  Description: '洗牌后，从所有的|梦境牌|中选择一张移入手中。'
+    
 #卡牌固有关键字_不会自动添加
 Debut:
   Name: 初见
@@ -187,8 +199,9 @@ NaturalTurn:
   Name: 自然回合
   Description: |-
     |自然回合|与额外回合相对。
-    战斗中的每一个轮次内，每一名角色都只能进行一个|自然回合|。
+    每个轮次内，每名角色都只能进行一个|自然回合|。
 
+#Cirno
 FriendCard:
   Name: 同伴
   Description: |-
@@ -214,22 +227,41 @@ Loyalty:
     用于支付|同伴|的|a:主动技能|和|u:终结技|。
     归零或使用|u:终结技|后，从战斗中移除|同伴|牌。
 
+#Koishi
 Mood:
   Name: 心境
   Description: '|心境|是一类特殊的状态，同一时刻只能处于一种|心境|中。'
 
+FollowAttack:
+  Name: 追加攻击
+  Description: '从抽牌堆中选择第一张|追击牌|，将它追加打出。'
+
+Dream:
+  Name: 入梦 X
+  Description:  |-
+    将抽牌堆顶的 X 张牌移入弃牌堆，使之成为|梦境牌|。
+    洗牌后，从所有的|梦境牌|中选择一张移入手中。
+
+#Alice
 Deploy:
   Name: 部署
   Description: |-
     将一个人偶置于战场中。
-    数量达到上限时，最旧的人偶会发动|操纵效果|并离开战场。
+    数量达到上限后无法生效。
 
-Magic:
-  Name: 魔力
+Promote:
+  Name: 晋升
   Description: |-
-    达到临界值时，消耗魔力发动人偶的|操纵效果|。
+    强化一个人偶。
+    从随机产生的 3 个晋升方向中，选择一项生效。
 
-Leave:
-  Name: 撤离
+Kicker:
+  Name: 增幅 X
   Description: |-
-    发动一个人偶的|操纵效果|并使其离开战场。
+    打出此卡牌时可以额外支付法力。
+    （通过左下角法力面板设置）
+
+#不会显示
+GamerunInitial:
+  Name: 初始卡牌
+  Description: '初始卡牌标记，不会显示给玩家看到。'

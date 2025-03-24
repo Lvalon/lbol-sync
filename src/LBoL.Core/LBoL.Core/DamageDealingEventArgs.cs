@@ -9,6 +9,8 @@ public class DamageDealingEventArgs : GameEventArgs
 
 	public Unit[] Targets { get; internal set; }
 
+	public string GunName { get; internal set; }
+
 	public DamageInfo DamageInfo { get; set; }
 
 	protected override string GetBaseDebugString()

@@ -40,7 +40,7 @@ public class RemoveCardDialog : UiDialog<RemoveCardContent>, IInputActionHandler
 			Debug.LogError("Should not remove an unremovable card: " + payload.Card.DebugName + ".");
 		}
 		_content = payload;
-		card.Card = payload.Card.Clone();
+		card.Card = payload.Card.Clone(setGameRun: true);
 		_canvasGroup.interactable = true;
 		UiManager.PushActionHandler(this);
 	}

@@ -14,6 +14,7 @@ using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.SaveData;
 using LBoL.Core.Stations;
 using LBoL.Core.StatusEffects;
+using LBoL.Core.Units;
 using LBoL.Presentation.Effect;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
@@ -363,9 +364,9 @@ public class SystemBoard : UiPanel
 		GameRunController gameRun = GameRun;
 		if (gameRun != null)
 		{
-			SetCharacter(GameRun.Player.Id, GameRun.Player.Name);
+			SetCharacter(GameRun.Player);
 			SetStageLevel(gameRun.CurrentStage?.Level ?? 0);
-			SetLevel(gameRun.CurrentStage?.Level ?? 0);
+			SetLevel(gameRun.CurrentStation?.Level ?? 0);
 			SetGameMode();
 		}
 		if (Battle != null)
@@ -391,7 +392,7 @@ public class SystemBoard : UiPanel
 		SetMoney(GameRun.Money);
 		SetBaseMana(GameRun.BaseMana);
 		OnDeckChanged();
-		SetCharacter(GameRun.Player.Id, GameRun.Player.Name);
+		SetCharacter(GameRun.Player);
 		SetDifficulty();
 		SetSeed();
 		SetGameMode();
@@ -688,16 +689,16 @@ public class SystemBoard : UiPanel
 		{
 			panel.Hide();
 		}
-		else
+		else if (GameRun.CurrentStation != null)
 		{
 			panel.Show();
 		}
 	}
 
-	private void SetCharacter(string characterName, string fullName)
+	private void SetCharacter(PlayerUnit playerUnit)
 	{
-		characterImage.sprite = ResourcesHelper.LoadCharacterAvatarSprite(characterName);
-		_characterTs.SetWithTooltipKeyAndArgs("Character", fullName);
+		characterImage.sprite = ResourcesHelper.LoadCharacterAvatarSprite(playerUnit.ModelName);
+		_characterTs.SetWithTooltipKeyAndArgs("Character", playerUnit.Name);
 	}
 
 	private void SetDifficulty()
@@ -942,6 +943,7 @@ public class SystemBoard : UiPanel
 			UiManager.GetPanel<ExhibitInfoPanel>().Show(widget.Exhibit);
 		};
 		widget.transform.position = NewExhibitWorldPosition(exhibit);
+		widget.ShowBattleStatus = true;
 		_exhibitWidgets.Add(widget);
 		return widget;
 	}

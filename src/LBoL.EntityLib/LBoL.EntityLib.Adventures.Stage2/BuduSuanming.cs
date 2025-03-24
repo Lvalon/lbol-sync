@@ -20,17 +20,17 @@ public sealed class BuduSuanming : Adventure
 	{
 		public float WeightFor(Type type, GameRunController gameRun)
 		{
-			return (gameRun.Money >= 30) ? 1 : 0;
+			return (gameRun.Money >= 10) ? 1 : 0;
 		}
 	}
 
-	private const int CostMoney = 30;
+	private const int CostMoney = 10;
 
 	private readonly List<Type> _pool = new List<Type>
 	{
 		typeof(Shendeng),
-		typeof(HolyGrail),
-		typeof(SihunYu)
+		typeof(SihunYu),
+		typeof(MadokaBow)
 	};
 
 	protected override void InitVariables(IVariableStorage storage)
@@ -42,10 +42,10 @@ public sealed class BuduSuanming : Adventure
 			stage = GameRun.CurrentStage;
 		}
 		string id = stage.Boss.Id;
-		string stringValue = LBoL.Core.Library.CreateEnemyUnit(id).GetName().ToString(colored: true);
-		storage.SetValue("$money", 30f);
+		string nameWithColor = LBoL.Core.Library.CreateEnemyUnit(id).NameWithColor;
+		storage.SetValue("$money", 10f);
 		storage.SetValue("$bossId", id);
-		storage.SetValue("$bossName", stringValue);
+		storage.SetValue("$bossName", nameWithColor);
 		if (stage.FirstAdventure != null)
 		{
 			Adventure adventure = LBoL.Core.Library.CreateAdventure(stage.FirstAdventure);

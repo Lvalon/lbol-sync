@@ -24,7 +24,7 @@ public sealed class Reimu : EnemyUnit
 		ShootDebuff,
 		Defend,
 		Summon,
-		SpellShoot
+		Spell
 	}
 
 	private readonly RepeatableRandomPool<MoveType> _pool = new RepeatableRandomPool<MoveType>
@@ -137,7 +137,7 @@ public sealed class Reimu : EnemyUnit
 		case MoveType.Summon:
 			yield return new SimpleEnemyMove(Intention.Spawn().WithMoveName(GetMove(4)), SummonActions());
 			break;
-		case MoveType.SpellShoot:
+		case MoveType.Spell:
 			yield return new SimpleEnemyMove(Intention.SpellCard(SpellCard, Damage4, 3, isAccuracy: true), SpellActions());
 			break;
 		default:
@@ -159,7 +159,7 @@ public sealed class Reimu : EnemyUnit
 		_vacancy -= num2;
 		if (CountDown <= 0)
 		{
-			Next = MoveType.SpellShoot;
+			Next = MoveType.Spell;
 			CountDown = EnemyMoveRng.NextInt(5, 6);
 			return;
 		}

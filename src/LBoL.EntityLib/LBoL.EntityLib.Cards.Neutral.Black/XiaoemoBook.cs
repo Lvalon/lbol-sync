@@ -14,15 +14,13 @@ namespace LBoL.EntityLib.Cards.Neutral.Black;
 [UsedImplicitly]
 public sealed class XiaoemoBook : Card
 {
-	private Card oneTargetHand;
-
-	private string ExtraDescription1 => LocalizeProperty("ExtraDescription1", decorated: true);
+	private Card _oneTargetHand;
 
 	protected override string GetBaseDescription()
 	{
 		if (!DebutActive)
 		{
-			return ExtraDescription1;
+			return GetExtraDescription1;
 		}
 		return base.GetBaseDescription();
 	}
@@ -32,7 +30,7 @@ public sealed class XiaoemoBook : Card
 		List<Card> list = Battle.HandZone.Where((Card hand) => hand != this).ToList();
 		if (list.Count == 1)
 		{
-			oneTargetHand = list[0];
+			_oneTargetHand = list[0];
 		}
 		if (list.Count <= 1)
 		{
@@ -51,13 +49,13 @@ public sealed class XiaoemoBook : Card
 				yield return new ExileCardAction(card);
 			}
 		}
-		else if (oneTargetHand != null)
+		else if (_oneTargetHand != null)
 		{
-			yield return new ExileCardAction(oneTargetHand);
-			oneTargetHand = null;
+			yield return new ExileCardAction(_oneTargetHand);
+			_oneTargetHand = null;
 		}
 		yield return new DrawManyCardAction(Value1);
-		if (PlayInTriggered)
+		if (TriggeredAnyhow)
 		{
 			yield return new AddCardsToHandAction(Library.CreateCard<BManaCard>());
 		}

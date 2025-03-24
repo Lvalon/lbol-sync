@@ -31,6 +31,9 @@ public sealed class TempElectric : StatusEffect
 
 	private IEnumerable<BattleAction> OnOwnerTurnStarted(UnitEventArgs args)
 	{
-		yield return new RemoveStatusEffectAction(this);
+		if (!Owner.IsExtraTurn)
+		{
+			yield return new RemoveStatusEffectAction(this);
+		}
 	}
 }

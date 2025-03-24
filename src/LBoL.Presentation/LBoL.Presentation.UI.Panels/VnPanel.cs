@@ -16,6 +16,7 @@ using LBoL.Core.SaveData;
 using LBoL.Core.Stations;
 using LBoL.Core.Units;
 using LBoL.EntityLib.Adventures;
+using LBoL.Presentation.Environments;
 using LBoL.Presentation.I10N;
 using LBoL.Presentation.UI.Dialogs;
 using LBoL.Presentation.UI.ExtraWidgets;
@@ -417,8 +418,6 @@ public class VnPanel : UiPanel
 	private Action _nextButtonHandler;
 
 	private readonly Vector2 _debutSize = new Vector2(3840f, 800f);
-
-	private const float AppearDelay = 0.5f;
 
 	private const float RevealMaxTime = 30f;
 
@@ -1716,10 +1715,11 @@ public class VnPanel : UiPanel
 
 	[RuntimeCommand("enemyAppear", "")]
 	[UsedImplicitly]
-	public IEnumerator CharacterEnter(int index)
+	public IEnumerator CharacterEnter(int index, float time = 1f)
 	{
-		GameDirector.RevealEnemy(index);
-		yield return new WaitForSeconds(0.5f);
+		GameDirector.RevealEnemy(index, withStatus: false);
+		GameDirector.EnemyDebutAnimation(index);
+		yield return new WaitForSeconds(time);
 	}
 
 	[RuntimeCommand("stopBgm", "")]
@@ -1825,6 +1825,13 @@ public class VnPanel : UiPanel
 	public void GainPower(int power)
 	{
 		GameRun.GainPower(power);
+	}
+
+	[RuntimeCommand("playFinalStageEffect", "")]
+	[UsedImplicitly]
+	public void PlayFinalStageEffect()
+	{
+		LBoL.Presentation.Environments.Environment.PlayFinalStageEffect();
 	}
 
 	private int SlotDirection(string slot)

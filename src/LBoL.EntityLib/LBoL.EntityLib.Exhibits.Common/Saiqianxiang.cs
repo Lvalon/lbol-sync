@@ -26,4 +26,14 @@ public sealed class Saiqianxiang : Exhibit
 	{
 		GameRun.RewardCardAbandonMoney -= Value2;
 	}
+
+	protected override void OnEnterBattle()
+	{
+		Blackout = true;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
+	}
 }

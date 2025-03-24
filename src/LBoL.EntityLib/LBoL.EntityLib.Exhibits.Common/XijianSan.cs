@@ -14,13 +14,25 @@ public sealed class XijianSan : Exhibit
 		ReactBattleEvent(Battle.Player.TurnStarted, OnPlayerTurnStarted);
 	}
 
+	protected override void OnLeaveBattle()
+	{
+		Active = false;
+		Blackout = false;
+	}
+
 	private IEnumerable<BattleAction> OnPlayerTurnStarted(UnitEventArgs args)
 	{
+		if (Battle.Player.TurnCounter == 2)
+		{
+			Active = true;
+		}
 		if (Battle.Player.TurnCounter == 3)
 		{
 			NotifyActivating();
 			yield return new CastBlockShieldAction(Owner, Owner, Value1, 0);
 			yield return new GainManaAction(Mana);
+			Active = false;
+			Blackout = true;
 		}
 	}
 }

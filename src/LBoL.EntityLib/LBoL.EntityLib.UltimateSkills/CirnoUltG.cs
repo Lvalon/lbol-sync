@@ -26,6 +26,9 @@ public sealed class CirnoUltG : UltimateSkill
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector)
 	{
 		yield return new DamageAction(Owner, selector.GetEnemies(Battle), Damage, GunName);
-		yield return new GainManaAction(GainMana);
+		if (!Battle.BattleShouldEnd)
+		{
+			yield return new GainManaAction(GainMana);
+		}
 	}
 }

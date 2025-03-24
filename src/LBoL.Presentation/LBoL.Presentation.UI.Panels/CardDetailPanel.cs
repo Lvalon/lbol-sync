@@ -305,7 +305,7 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 	private void RefreshIllustrator()
 	{
 		showCardStyleButton.gameObject.SetActive(_card.Config.SubIllustrator.Count > 0);
-		string preferredCardIllustrator = GameMaster.GetPreferredCardIllustrator(_card.Id);
+		string preferredCardIllustrator = GameMaster.GetPreferredCardIllustrator(_card);
 		if (preferredCardIllustrator != null)
 		{
 			illustratorText.text = preferredCardIllustrator;

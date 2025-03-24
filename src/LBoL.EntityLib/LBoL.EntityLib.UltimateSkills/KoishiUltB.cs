@@ -13,13 +13,16 @@ public sealed class KoishiUltB : UltimateSkill
 {
 	public KoishiUltB()
 	{
-		TargetType = TargetType.SingleEnemy;
-		GunName = "ReimuSpell1";
+		TargetType = TargetType.AllEnemies;
+		GunName = "心的协奏曲";
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector)
 	{
-		EnemyUnit enemy = selector.GetEnemy(Battle);
-		yield return new DamageAction(Owner, enemy, Damage, GunName);
+		yield return new DamageAction(Owner, selector.GetUnits(Battle), Damage, GunName);
+		if (!Battle.BattleShouldEnd)
+		{
+			yield return new FollowAttackAction(selector);
+		}
 	}
 }

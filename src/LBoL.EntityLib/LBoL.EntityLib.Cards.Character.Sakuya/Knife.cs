@@ -6,8 +6,9 @@ using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Cards;
+using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
-using LBoL.EntityLib.StatusEffects.Reimu;
+using LBoL.EntityLib.Exhibits.Shining;
 using LBoL.EntityLib.StatusEffects.Sakuya;
 
 namespace LBoL.EntityLib.Cards.Character.Sakuya;
@@ -36,6 +37,18 @@ public sealed class Knife : Card
 		}
 	}
 
+	public override bool IsForceCost
+	{
+		get
+		{
+			if (Battle != null && Battle.Player.HasExhibit<SakuyaW>())
+			{
+				return Battle.Player.GetExhibit<SakuyaW>().Active;
+			}
+			return false;
+		}
+	}
+
 	[UsedImplicitly]
 	public DamageInfo DropDamage => DamageInfo.Attack(Value1);
 
@@ -44,6 +57,27 @@ public sealed class Knife : Card
 	public override bool OnExileVisual => false;
 
 	public override bool OnMoveVisual => false;
+
+	protected override int AdditionalValue2
+	{
+		get
+		{
+			if (Battle == null || !Battle.Player.HasStatusEffect<KnifeWithLockedOn>())
+			{
+				return 0;
+			}
+			return Battle.Player.GetStatusEffect<KnifeWithLockedOn>().Level;
+		}
+	}
+
+	protected override string GetBaseDescription()
+	{
+		if (Value2 <= 0)
+		{
+			return base.GetBaseDescription();
+		}
+		return GetExtraDescription1;
+	}
 
 	public override IEnumerable<BattleAction> OnDiscard(CardZone srcZone)
 	{
@@ -81,22 +115,32 @@ public sealed class Knife : Card
 			int level = Battle.Player.GetStatusEffect<DangerousMagicianSe>().Level;
 			yield return BuffAction<TimeAuraSe>(level, 0, 0, 0, 0f);
 		}
-		if (Battle.Player.HasStatusEffect<EvilTuiZhiSe>())
-		{
-			EvilTuiZhiSe statusEffect = Battle.Player.GetStatusEffect<EvilTuiZhiSe>();
-			yield return statusEffect.TakeEffect();
-		}
 		Battle.IncreaseCounter<KnifeAchievementCounter>();
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return AttackAction(selector);
-		if (Battle.Player.HasStatusEffect<DangerousMagicianSe>())
+		if (Battle.BattleShouldEnd)
 		{
-			int level = Battle.Player.GetStatusEffect<DangerousMagicianSe>().Level;
-			yield return BuffAction<TimeAuraSe>(level, 0, 0, 0, 0f);
+			yield break;
 		}
-		Battle.IncreaseCounter<KnifeAchievementCounter>();
+		if (Value2 > 0)
+		{
+			EnemyUnit selectedEnemy = selector.SelectedEnemy;
+			if (selectedEnemy.IsAlive)
+			{
+				yield return DebuffAction<LockedOn>(selectedEnemy, Value2);
+			}
+		}
+		if (!Battle.BattleShouldEnd)
+		{
+			if (Battle.Player.HasStatusEffect<DangerousMagicianSe>())
+			{
+				int level = Battle.Player.GetStatusEffect<DangerousMagicianSe>().Level;
+				yield return BuffAction<TimeAuraSe>(level, 0, 0, 0, 0f);
+			}
+			Battle.IncreaseCounter<KnifeAchievementCounter>();
+		}
 	}
 }

@@ -7,5 +7,5 @@ namespace LBoL.EntityLib.StatusEffects.Koishi;
 public sealed class LunaticPassionSe : StatusEffect
 {
 	[UsedImplicitly]
-	public int Percentage => 100;
+	public int Percentage => 150;
 }

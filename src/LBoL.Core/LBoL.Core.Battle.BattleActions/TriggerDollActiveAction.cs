@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using LBoL.Core.Units;
-using UnityEngine;
 
 namespace LBoL.Core.Battle.BattleActions;
 
@@ -27,16 +26,7 @@ public sealed class TriggerDollActiveAction : EventBattleAction<DollTriggeredEve
 		{
 			if (Args.Remove)
 			{
-				Doll doll = Args.Doll;
-				PlayerUnit player = Battle.Player;
-				if (player.HasDoll(doll))
-				{
-					player.RemoveDoll(doll);
-				}
-				else
-				{
-					Debug.LogError("[Battle] Removing doll " + Args.Doll.DebugName + " failed");
-				}
+				Battle.React(new RemoveDollAction(Args.Doll), Args.Doll, ActionCause.Doll);
 			}
 		}, hasViewer: true);
 		if (damageActions.Count > 0)

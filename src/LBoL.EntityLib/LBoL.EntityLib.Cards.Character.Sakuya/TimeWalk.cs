@@ -13,8 +13,6 @@ namespace LBoL.EntityLib.Cards.Character.Sakuya;
 [UsedImplicitly]
 public sealed class TimeWalk : Card
 {
-	private string ExtraDescription1 => LocalizeProperty("ExtraDescription1", decorated: true);
-
 	private bool Active
 	{
 		get
@@ -31,7 +29,7 @@ public sealed class TimeWalk : Card
 	{
 		if (!Active)
 		{
-			return ExtraDescription1;
+			return GetExtraDescription1;
 		}
 		return base.GetBaseDescription();
 	}

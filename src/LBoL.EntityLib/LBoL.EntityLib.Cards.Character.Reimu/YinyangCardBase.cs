@@ -1,3 +1,4 @@
+using LBoL.Base;
 using LBoL.Core.Cards;
 using LBoL.EntityLib.StatusEffects.Neutral.TwoColor;
 
@@ -10,4 +11,10 @@ public abstract class YinyangCardBase : Card
 	protected override int AdditionalBlock => GetSeLevel<YinyangQueenSe>() * ConfigBlock;
 
 	protected override int AdditionalShield => GetSeLevel<YinyangQueenSe>() * ConfigShield;
+
+	public override void Initialize()
+	{
+		base.Initialize();
+		SetKeyword(Keyword.Yinyang, value: true);
+	}
 }

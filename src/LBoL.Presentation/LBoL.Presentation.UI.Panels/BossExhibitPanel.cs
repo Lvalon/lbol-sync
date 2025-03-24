@@ -76,7 +76,6 @@ public class BossExhibitPanel : UiPanel<Exhibit[]>
 
 	private void OnClickExhibit(Exhibit exhibit, int index)
 	{
-		Debug.Log("Clicked: " + exhibit.DebugName);
 		if (exhibit.Config.IsSentinel)
 		{
 			return;

@@ -15,12 +15,18 @@ public sealed class CirnoU : ShiningExhibit
 		ReactBattleEvent(Battle.Player.TurnStarted, OnPlayerTurnStarted);
 	}
 
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
+	}
+
 	private IEnumerable<BattleAction> OnPlayerTurnStarted(GameEventArgs args)
 	{
 		if (Battle.Player.TurnCounter == 1)
 		{
 			NotifyActivating();
 			yield return new AddCardsToHandAction(Library.CreateCards<IceWing>(Value1));
+			Blackout = true;
 		}
 	}
 }

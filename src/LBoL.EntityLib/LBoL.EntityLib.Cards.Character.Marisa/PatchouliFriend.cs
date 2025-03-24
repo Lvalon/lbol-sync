@@ -14,9 +14,6 @@ namespace LBoL.EntityLib.Cards.Character.Marisa;
 public sealed class PatchouliFriend : Card
 {
 	[UsedImplicitly]
-	public override FriendCostInfo FriendU => new FriendCostInfo(UltimateCost, FriendCostType.Active);
-
-	[UsedImplicitly]
 	public int Power
 	{
 		get
@@ -68,7 +65,7 @@ public sealed class PatchouliFriend : Card
 		}
 		else
 		{
-			Loyalty += UltimateCost;
+			Loyalty += ActiveCost2;
 			yield return SkillAnime;
 			yield return new AddCardsToHandAction(Library.CreateCards<Potion>(Value2));
 		}

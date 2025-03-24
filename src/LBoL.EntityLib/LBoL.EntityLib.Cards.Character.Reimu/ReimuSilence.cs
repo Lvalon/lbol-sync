@@ -14,9 +14,13 @@ public sealed class ReimuSilence : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		if (Config.Damage.HasValue)
+		if (Config.Damage.HasValue && Config.UpgradedDamage.HasValue)
 		{
-			yield return BuffAction<ReimuSilenceSe>(Config.Damage.Value, 0, Value1);
+			yield return BuffAction<ReimuSilenceSe>(IsUpgraded ? Config.UpgradedDamage.Value : Config.Damage.Value, 0, Value1);
+		}
+		else
+		{
+			yield return BuffAction<ReimuSilenceSe>(IsUpgraded ? 25 : 20, 0, Value1);
 		}
 		yield return new DrawManyCardAction(Value1);
 	}

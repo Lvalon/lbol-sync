@@ -21,6 +21,12 @@ public sealed class TiangouShanzi : Exhibit
 		{
 			NotifyActivating();
 			yield return new ApplyStatusEffectAction<Graze>(Owner, Value1);
+			Blackout = true;
 		}
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = false;
 	}
 }

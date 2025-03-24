@@ -444,8 +444,17 @@ public class GameResultPanel : UiPanel<GameResultData>
 		StartCoroutine(Runner());
 	}
 
+	protected override void OnHiding()
+	{
+		if (GameMaster.Status == GameMaster.GameMasterStatus.MainMenu)
+		{
+			AudioManager.EnterLayer0();
+		}
+	}
+
 	private void Win(GameResultType resultType)
 	{
+		AudioManager.Victory(resultType == GameResultType.TrueEnd);
 		resultTitle.text = _winString;
 		TextMeshProUGUI textMeshProUGUI = resultDescription;
 		textMeshProUGUI.text = resultType switch
@@ -459,6 +468,7 @@ public class GameResultPanel : UiPanel<GameResultData>
 
 	private void Lose()
 	{
+		AudioManager.Fail(GameMaster.Status == GameMaster.GameMasterStatus.MainMenu);
 		resultTitle.text = _loseString;
 		resultDescription.text = _badString;
 		Image[] componentsInChildren = grayGroup.GetComponentsInChildren<Image>();
@@ -494,6 +504,7 @@ public class GameResultPanel : UiPanel<GameResultData>
 		{
 			skipButton.gameObject.SetActive(value: false);
 		});
+		sequence.SetUpdate(isIndependentUpdate: true);
 		_curRunner = sequence;
 		yield return sequence.WaitForCompletion();
 		Sequence sequence2 = DOTween.Sequence();
@@ -551,6 +562,7 @@ public class GameResultPanel : UiPanel<GameResultData>
 		{
 			skipButton.gameObject.SetActive(value: false);
 		});
+		sequence2.SetUpdate(isIndependentUpdate: true);
 		_curRunner = sequence2;
 		yield return sequence2.WaitForCompletion();
 		while (_deltaExp != 0)
@@ -605,6 +617,7 @@ public class GameResultPanel : UiPanel<GameResultData>
 			{
 				skipButton.gameObject.SetActive(value: false);
 			});
+			sequence3.SetUpdate(isIndependentUpdate: true);
 			_curRunner = sequence3;
 			yield return sequence3.WaitForCompletion();
 			if (isLevelUp)

@@ -18,7 +18,7 @@ public sealed class ShijieSuipian : ShiningExhibit
 	protected override IEnumerator SpecialGain(PlayerUnit player)
 	{
 		OnGain(player);
-		List<Card> list = GameRun.BaseDeckWithOutUnremovable.Where((Card c) => c.CardType != CardType.Misfortune).ToList();
+		List<Card> list = GameRun.BaseDeckWithoutUnremovable.Where((Card c) => c.CardType != CardType.Misfortune).ToList();
 		int num = Math.Min(list.Count, Value1);
 		if (num == 0)
 		{
@@ -44,6 +44,8 @@ public sealed class ShijieSuipian : ShiningExhibit
 			}
 			GameRun.RemoveDeckCards(selectedCards, triggerVisual: false);
 			GameRun.AddDeckCards(list2, triggerVisual: true);
+			IsPermanentBlackout = true;
+			Blackout = true;
 		}
 	}
 }

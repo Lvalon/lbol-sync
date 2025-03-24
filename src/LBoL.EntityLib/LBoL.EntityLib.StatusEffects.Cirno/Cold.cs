@@ -65,13 +65,17 @@ public sealed class Cold : StatusEffect
 
 	public override bool Stack(StatusEffect other)
 	{
-		int times = Times + 1;
-		Times = times;
-		if (GameRun.IsAutoSeed && GameRun.JadeBoxes.Empty() && Times >= 9)
+		bool flag = base.Stack(other);
+		if (flag)
 		{
-			GameRun.AchievementHandler.UnlockAchievement(AchievementKey.Cold);
+			int times = Times + 1;
+			Times = times;
+			if (GameRun.IsAutoSeed && GameRun.JadeBoxes.Empty() && Times == 9)
+			{
+				GameRun.AchievementHandler.UnlockAchievement(AchievementKey.Cold);
+			}
+			React(DamageAction.LoseLife(Owner, StackDamage, "Cold2"));
 		}
-		React(DamageAction.LoseLife(Owner, StackDamage, "Cold2"));
-		return base.Stack(other);
+		return flag;
 	}
 }

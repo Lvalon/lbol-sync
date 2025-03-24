@@ -41,7 +41,7 @@ public sealed class Aya : EnemyUnit
 		AyaNewsHappenCount = 0;
 		AyaNewsCountDown = 3;
 		ShootCountDown = 2;
-		switch (GameRun.Player.Id)
+		switch (battle.Player.Id)
 		{
 		case "Reimu":
 			SpecialReport = typeof(AyaNewsReimuSp);

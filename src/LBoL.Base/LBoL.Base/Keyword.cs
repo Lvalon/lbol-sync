@@ -6,10 +6,10 @@ namespace LBoL.Base;
 public enum Keyword : ulong
 {
 	None = 0uL,
-	[Keyword(AutoAppend = false, Hidden = true)]
-	GamerunInitial = 1uL,
 	[Keyword(AutoAppend = false)]
-	Basic = 2uL,
+	Basic = 1uL,
+	[Keyword(AutoAppend = false)]
+	Yinyang = 2uL,
 	[Keyword(AutoAppend = false, IsVerbose = true)]
 	Ability = 4uL,
 	[Keyword(AutoAppend = false, IsVerbose = true)]
@@ -33,9 +33,10 @@ public enum Keyword : ulong
 	Upgrade = 0x2000uL,
 	[Keyword(AutoAppend = false, IsVerbose = true)]
 	Power = 0x4000uL,
-	Forbidden = 0x10000uL,
-	Exile = 0x20000uL,
-	Echo = 0x40000uL,
+	Forbidden = 0x8000uL,
+	Exile = 0x10000uL,
+	Echo = 0x20000uL,
+	EternalEcho = 0x40000uL,
 	Ethereal = 0x80000uL,
 	Initial = 0x100000uL,
 	Retain = 0x200000uL,
@@ -43,6 +44,8 @@ public enum Keyword : ulong
 	Replenish = 0x800000uL,
 	Purified = 0x1000000uL,
 	AutoExile = 0x2000000uL,
+	FollowCard = 0x4000000uL,
+	DreamCard = 0x8000000uL,
 	[Keyword(AutoAppend = false, IsVerbose = true)]
 	Debut = 0x10000000uL,
 	[Keyword(AutoAppend = false)]
@@ -86,9 +89,15 @@ public enum Keyword : ulong
 	[Keyword(AutoAppend = false)]
 	Mood = 0x10000000000000uL,
 	[Keyword(AutoAppend = false)]
-	Deploy = 0x20000000000000uL,
+	FollowAttack = 0x20000000000000uL,
 	[Keyword(AutoAppend = false)]
-	Magic = 0x40000000000000uL,
+	Dream = 0x40000000000000uL,
 	[Keyword(AutoAppend = false)]
-	Leave = 0x80000000000000uL
+	Deploy = 0x100000000000000uL,
+	[Keyword(AutoAppend = false)]
+	Promote = 0x200000000000000uL,
+	[Keyword(AutoAppend = false)]
+	Kicker = 0x400000000000000uL,
+	[Keyword(AutoAppend = false, Hidden = true)]
+	GamerunInitial = 9223372036854775808uL
 }

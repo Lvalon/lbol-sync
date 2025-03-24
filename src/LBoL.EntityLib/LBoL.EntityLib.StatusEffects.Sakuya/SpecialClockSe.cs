@@ -20,7 +20,7 @@ public sealed class SpecialClockSe : StatusEffect
 
 	private IEnumerable<BattleAction> OnOwnerTurnStarted(UnitEventArgs args)
 	{
-		if (Battle.BattleShouldEnd)
+		if (Battle.BattleShouldEnd || Battle.HandZone.Count == 0)
 		{
 			yield break;
 		}

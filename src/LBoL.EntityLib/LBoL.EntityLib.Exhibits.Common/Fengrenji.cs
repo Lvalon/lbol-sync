@@ -20,4 +20,14 @@ public sealed class Fengrenji : Exhibit
 		int upgradeNewDeckDefenseCardFlag = gameRun.UpgradeNewDeckDefenseCardFlag - 1;
 		gameRun.UpgradeNewDeckDefenseCardFlag = upgradeNewDeckDefenseCardFlag;
 	}
+
+	protected override void OnEnterBattle()
+	{
+		Blackout = true;
+	}
+
+	protected override void OnLeaveBattle()
+	{
+		Blackout = true;
+	}
 }

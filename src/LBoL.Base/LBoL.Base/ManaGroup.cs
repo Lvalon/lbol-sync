@@ -152,6 +152,18 @@ public struct ManaGroup : IEquatable<ManaGroup>
 		}
 	}
 
+	public bool HasTrivialOrHybrid
+	{
+		get
+		{
+			if (!HasTrivial)
+			{
+				return Hybrid > 0;
+			}
+			return true;
+		}
+	}
+
 	public int ColorCount
 	{
 		get

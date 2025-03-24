@@ -80,12 +80,14 @@ public sealed class DamageAction : BattleAction
 		{
 			Source = source,
 			Targets = array,
+			GunName = gunName,
 			DamageInfo = damageInfo
 		};
 		DamageArgs = array.Select((Unit t) => new DamageEventArgs
 		{
 			Source = source,
-			Target = t
+			Target = t,
+			GunName = gunName
 		}).ToArray();
 		GunName = gunName;
 		GunType = gunType;

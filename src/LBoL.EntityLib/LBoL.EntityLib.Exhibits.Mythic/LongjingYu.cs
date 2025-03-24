@@ -3,26 +3,12 @@ using JetBrains.Annotations;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
-using LBoL.Core.Units;
 
 namespace LBoL.EntityLib.Exhibits.Mythic;
 
 [UsedImplicitly]
-public sealed class LongjingYu : Exhibit
+public sealed class LongjingYu : MythicExhibit
 {
-	protected override void OnAdded(PlayerUnit player)
-	{
-		if (GameRun.Difficulty == GameDifficulty.Easy)
-		{
-			GameRun.TrueEndingBlockers.Add(this);
-		}
-	}
-
-	protected override void OnRemoved(PlayerUnit player)
-	{
-		GameRun.TrueEndingBlockers.Remove(this);
-	}
-
 	protected override void OnEnterBattle()
 	{
 		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);

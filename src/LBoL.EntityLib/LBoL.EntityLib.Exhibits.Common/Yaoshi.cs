@@ -22,11 +22,13 @@ public sealed class Yaoshi : Exhibit
 			NotifyActivating();
 			Active = false;
 			yield return new GainManaAction(Mana);
+			Blackout = true;
 		}
 	}
 
 	protected override void OnLeaveBattle()
 	{
 		Active = false;
+		Blackout = false;
 	}
 }

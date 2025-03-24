@@ -4,5 +4,6 @@ public enum TargetSelectorStatus
 {
 	None,
 	Card,
-	Us
+	Us,
+	Doll
 }

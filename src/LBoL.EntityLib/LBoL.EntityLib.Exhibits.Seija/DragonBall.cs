@@ -1,9 +1,11 @@
+using System;
 using JetBrains.Annotations;
-using LBoL.Core;
+using LBoL.EntityLib.StatusEffects.Enemy.Seija;
 
 namespace LBoL.EntityLib.Exhibits.Seija;
 
 [UsedImplicitly]
-public sealed class DragonBall : Exhibit
+public sealed class DragonBall : SeijaExhibit
 {
+	protected override Type SeType => typeof(DragonBallSe);
 }

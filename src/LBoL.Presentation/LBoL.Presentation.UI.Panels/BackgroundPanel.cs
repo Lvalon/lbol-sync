@@ -25,6 +25,6 @@ public class BackgroundPanel : UiPanel<string>
 		{
 			ResourcesHelper.Release(sprite);
 		}
-		GameDirector.RevealAll();
+		GameDirector.RevealAll(withStatus: true);
 	}
 }

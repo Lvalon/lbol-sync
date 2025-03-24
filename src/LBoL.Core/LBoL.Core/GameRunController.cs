@@ -138,7 +138,9 @@ public sealed class GameRunController
 
 	public IReadOnlyList<Card> BaseDeck => _baseDeck.AsReadOnly();
 
-	public IEnumerable<Card> BaseDeckWithOutUnremovable => _baseDeck.Where((Card card) => !card.Unremovable);
+	public IEnumerable<Card> BaseDeckWithoutUnremovable => _baseDeck.Where((Card card) => !card.Unremovable);
+
+	public IEnumerable<Card> BaseDeckInBossRemoveReward => _baseDeck.Where((Card card) => !card.IsBasic && card.CardType != CardType.Misfortune && !card.NegativeCard);
 
 	public int Money { get; private set; }
 
@@ -266,7 +268,7 @@ public sealed class GameRunController
 
 	public int UpgradeDeckCardPrice => 50;
 
-	public int RemoveDeckCardPrice => ShopRemoveCardPriceOverride ?? Math.Min(50 + ShopRemoveCardCounter * 25, 100);
+	public int RemoveDeckCardPrice => ShopRemoveCardPriceOverride ?? Math.Min(50 + ShopRemoveCardCounter * 25, 125);
 
 	public int DrawCardCount { get; set; } = 5;
 
@@ -497,7 +499,7 @@ public sealed class GameRunController
 		CardRevealed?.Invoke(card);
 	}
 
-	internal void RevealExhibit(Exhibit exhibit)
+	public void RevealExhibit(Exhibit exhibit)
 	{
 		ExhibitRevealed?.Invoke(exhibit);
 	}

@@ -11,6 +11,8 @@ namespace LBoL.EntityLib.Cards.Adventure;
 [UsedImplicitly]
 public sealed class NewsNegative : Card
 {
+	public override bool NegativeCard => true;
+
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return new LosePowerAction(Value1);

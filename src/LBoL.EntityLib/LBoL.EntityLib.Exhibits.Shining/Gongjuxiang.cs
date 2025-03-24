@@ -25,6 +25,14 @@ public sealed class Gongjuxiang : ShiningExhibit
 
 	protected override void OnLeaveBattle()
 	{
+		if (Counter == 0)
+		{
+			Active = false;
+		}
 		Counter = (Counter + 1) % Value1;
+		if (Counter == 1)
+		{
+			Active = true;
+		}
 	}
 }
