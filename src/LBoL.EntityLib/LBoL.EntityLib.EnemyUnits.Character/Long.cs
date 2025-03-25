@@ -130,7 +130,7 @@ public sealed class Long : EnemyUnit
 		yield return new ApplyStatusEffectAction<LongLight>(this, 1);
 		if (!Battle.EnumerateAllCardsButExile().Any((Card card) => card is Bribery))
 		{
-			yield return new AddCardsToDiscardAction(Library.CreateCard<Bribery>());
+			yield return new AddCardsToHandAction(Library.CreateCard<Bribery>());
 		}
 	}
 

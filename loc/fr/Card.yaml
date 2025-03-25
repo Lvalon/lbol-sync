@@ -669,8 +669,8 @@ AccuracyLaser:
     \ N'importe quoi !\""
 CollectionDefense:
   Name: Trop Gros pour Échouer
-  Description: Gagnez un |Bouclier| égal au nombre de cartes dans la pioche. ({Block})
-  UpgradedDescription: Gagnez une |Barrière| égale au nombre de cartes dans la pioche.
+  Description: Gagnez un |Bouclier| égal au nombre de cartes de la pioche. ({Block})
+  UpgradedDescription: Gagnez une |Barrière| égale au nombre de cartes de la pioche.
     ({Shield})
   NonbattleDescription: Gagnez un |Bouclier| égal au nombre de cartes de la pioche.
   UpgradedNonbattleDescription: Gagnez une |Barrière| égale au nombre de cartes dans
@@ -960,6 +960,8 @@ LanCard:
     à la main. Elle |coûte temporairement| {Mana} et a |Exil| et |Éthéré|.
   Name: Protection Shikigami
   DetailText: Ces |e:cartes alternatives| ont un coût total de 5 ou moins.
+  FlavorText: Si Chen n'est pas paresseuse, il devrait y avoir une carte commune supplémentaire
+    à choisir.
 NiuqiDefense:
   Description: "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.\nGagnez\
     \ {Value1} |Bouclier{Value1:plural one='' other='s'}| pour chaque carte de la\
@@ -997,6 +999,8 @@ HappyNewYear:
     \ ajouter à la main.\nGagnez {Value1} |Puissance{Value1:plural one='' other='s'}|\
     \ si une carte d'attaque est choisie, ou {Value1} |Esprit{Value1:plural one=''\
     \ other='s'}| si une carte de défense est choisie."
+  FlavorText: (Je ne suis pas sûr de ce que cette image est censée transmettre, quelqu'un
+    peut-il me le dire ?)
 QinglanAttack:
   FlavorText: Il semble avoir été téléporté sur place…
   Description: "Infligez {Damage} dégât{Damage:plural one='' other='s'}.\n|Sonde|\
@@ -1029,6 +1033,8 @@ PoorAttack:
 AliceAttack:
   Description: "Infligez {Damage} dégât{Damage:plural one='' other='s'}.\nGagnez {Mana}."
   Name: Rayon Sinistre
+  FlavorText: Neutre pour une durée limitée seulement ! Bientôt une carte Alice Unique
+    !
 BaitianCard:
   Description: "Défaussez toutes les cartes de la main et piochez autant de cartes."
   FlavorText: Après avoir essayé les supports de stockage d'informations électroniques,
@@ -1151,7 +1157,7 @@ LoyalMaid:
     \ la main. Elle |coûte temporairement| {Mana}."
 SilverBlade:
   Name: Dimension d'Argent
-  Description: Chaque fois qu'une carte d'attaque est jouée, gagnez {Value1} |Barrière{Value1:plural
+  Description: Chaque fois qu'une carte d'attaque est utilisée, gagnez {Value1} |Barrière{Value1:plural
     one='' other='s'}|.
   FlavorText: Miss Sakuya, s'il vous plaît, emmenez-moi dans la Dimension D'or.
 KnifeHell:
@@ -1459,6 +1465,7 @@ RangziSeed:
   Name: Récolte d'Automne
   Description: Ajoutez une |Vitalité| en haut de la pioche. Elle a |Renfloue|.
   UpgradedDescription: Ajoutez un |Arc-en-ciel| au sommet de la pioche. Il a |Renfloue|.
+  FlavorText: Notre automne est enfin là !
 MorphMan:
   Description: Gagnez {Value1} <sprite="Point" name="Power">.
   Name: Forme de Primate
@@ -1480,6 +1487,7 @@ TannvCard:
   Name: Changement de Paradigme
   Description: "Mettez la carte du dessus de la pioche et celle du dessus de la défausse\
     \ dans la main. \nCes cartes |coûtent temporairement| {Mana}."
+  FlavorText: Objection !
 MogongAttack:
   Name: Coalition Haniwa
   Description: "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.\nInfligez\
@@ -1489,6 +1497,7 @@ MogongAttack:
 TianziMana:
   Name: Vol Céleste
   Description: Gagnez {Mana}.
+  FlavorText: Elle maîtrise une méthode de vol unique.
 HuashanDefense:
   Name: Coup de Foudre du Mukou
   Description: "Gagnez {Block} |Bouclier{Block:plural one='' other='s'}|.\nGagnez\
@@ -1521,6 +1530,7 @@ YijiuAttack:
 ReisenMana:
   Name: Réglage de Vision
   Description: Ajoutez 2 |Flammes| ou 2 |Geysers| à la main.
+  FlavorText: Connexion par ligne commutée.
 FourFlan:
   ExtraDescription1: "Infligez {Damage} dégât{Damage:plural one='' other='s'}.\nGagnez\
     \ {Value1} |Puissance{Value1:plural one='' other='s'}|."
@@ -1667,6 +1677,7 @@ LilyChun:
   DetailText: "Ces |e:cartes alternatives| ignorent les restrictions de personnage.\n\
     Lorsque |Améliorées|, elles ignorent également les restrictions de mana total\
     \ et de couleur de mana.\n{SelfName} ne peut pas être produit par cet effet."
+  FlavorText: '"Le printemps est là !"'
 ZoufangWater:
   Description: "Infligez {Damage} dégât{Damage:plural one='' other='s'} {Value1} fois.\n\
     Ces dégâts sont augmentés de {Value2} pour chaque carte de |pouvoir| jouée pendant\
@@ -1715,6 +1726,7 @@ MoonWorld:
     dans la main gagne' other='% cartes aléatoires dans la main gagnent'} |Pur| ce
     combat.
   Name: Monde sans Souillure
+  FlavorText: 'Terre Pure : Le Palais du Dragon'
 ToolHeal:
   Description: "Gagnez {Value1} point{Value1:plural one='' other='s'} de vie.\n|Limité【{DeckCounter}】|"
   Name: Nourriture en Boîte
@@ -1914,6 +1926,7 @@ JunkoNightmare:
     \ fois à tous les ennemis.\n|Exilez| toutes les cartes de votre main sauf celle{Value2:plural\
     \ one=' choisie' other='s choisies'}, puis ajoutez une quantité égale de cartes\
     \ |Pureté| à votre main."
+  FlavorText: C'était autrefois la première carte à trois couleurs.
 Shoot:
   Name: Tir
   Description: Infligez {Damage} dégât{Damage:plural one='' other='s'}.
@@ -2195,6 +2208,7 @@ SakuraBlade:
   Description: "Infligez {Damage} dégât{Damage:plural one='' other='s'} {Value1} fois.\n\
     Appliquez {Value1} |Verrouillé{Value1:plural one='' other='s'}|.\nGagnez {Value1}\
     \ |Esquive{Value1:plural one='' other='s'}|."
+  FlavorText: Brille très fort lors de la mise à niveau.
 DoubleActiveTrigger:
   Name: Double Détente
   Description: (WIP) Déclenchez deux fois l'effet actif de la Poupée la plus en avant
@@ -2268,6 +2282,7 @@ SanaeMiracle:
   Name: Guest Star du Jour
   Description: "Infligez {Damage} dégât{Damage:plural one='' other='s'} {Value1} fois\
     \ à tous les ennemis.\nLe coût est de {Mana} lorsque la pioche est vide."
+  FlavorText: Mille ans plus tard, elle devint la Nébuleuse du Crabe.
 BlackPoison:
   Name: Danse Sombre
   Description: Appliquez {Value1} |Poison{Value1:plural one='' other='s'}| chaque
@@ -2457,6 +2472,7 @@ YouxiangMoon:
   Description: 'Lorsque {PlayerName} débute son tour, gagnez {Mana}.
 
     Ajoutez {Value1} |Fleur{Value1:plural one='''' other=''s''} d''été| à la main.'
+  FlavorText: "Les beautés de la nature\nnaissent de la culture"
 ReimuHeavyAttack:
   FlavorText: '"Tu es déjà mort !"'
   Name: Poing Hakurei
@@ -3136,6 +3152,7 @@ Frog:
   Description: "Cette carte a été maudite.\nJouez {SelfName} pour la restaurer.\n\
     C'était à l'origine : {CardName}"
   NonbattleDescription: "Cette carte a été maudite.\nJouez {SelfName} pour la restaurer."
+  FlavorText: Coââ !
 YukariFlyObject:
   Name: Objet Volant Ultra-Rapide
   Description: Lorsque {PlayerName} débute son prochain tour, infligez {Value1} dégât{Value1:plural
@@ -3201,6 +3218,7 @@ ShopAttack:
 YijiuDraw:
   Name: Message du Palais du Dragon
   Description: "|Sonde| {Scry}.\nPiochez {Value1} carte{Value1:plural one='' other='s'}."
+  FlavorText: Dame Tenshi, il est l'heure du dîner.
 FutoLight:
   Description: Toutes les cartes de la main avec un coût total de 1 ou plus |coûtent
     temporairement| {Mana}.
@@ -3304,6 +3322,7 @@ QiannianShenqiCard:
   Description: "Les cartes peuvent être tirées au-delà de la limite du |e:Puzzle Pyramidal|\
     \ au prix de {Value1} point{Value1:plural one='' other='s'} de vie par tirage\
     \ supplémentaire.\nCela dure jusqu'à la fin du combat."
+  FlavorText: Je pioche une carte !
 BlueZeroAttack:
   Name: Contre-courant
   Description: Infligez {Damage} dégât{Damage:plural one='' other='s'}.
