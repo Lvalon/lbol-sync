@@ -25,7 +25,5 @@ public sealed class HouhuMen : ShiningExhibit
 			yield return GameRun.InteractionViewer.View(interaction);
 			GameRun.RemoveDeckCards(interaction.SelectedCards);
 		}
-		IsPermanentBlackout = true;
-		Blackout = true;
 	}
 }

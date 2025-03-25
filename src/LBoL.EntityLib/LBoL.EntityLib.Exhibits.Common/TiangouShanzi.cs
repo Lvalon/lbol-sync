@@ -13,6 +13,10 @@ public sealed class TiangouShanzi : Exhibit
 	protected override void OnEnterBattle()
 	{
 		ReactBattleEvent(Battle.Player.TurnStarted, OnPlayerTurnStarted);
+		HandleBattleEvent(Battle.Player.TurnEnded, (UnitEventArgs _) =>
+		{
+			Blackout = true;
+		});
 	}
 
 	private IEnumerable<BattleAction> OnPlayerTurnStarted(GameEventArgs args)
@@ -21,7 +25,6 @@ public sealed class TiangouShanzi : Exhibit
 		{
 			NotifyActivating();
 			yield return new ApplyStatusEffectAction<Graze>(Owner, Value1);
-			Blackout = true;
 		}
 	}
 

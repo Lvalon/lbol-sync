@@ -15,7 +15,5 @@ public sealed class Yuerang : ShiningExhibit
 		base.OnGain(player);
 		List<Card> cards = new List<Card> { Library.CreateCard<Yuebiao>() };
 		GameRun.AddDeckCards(cards);
-		IsPermanentBlackout = true;
-		Blackout = true;
 	}
 }

@@ -12,13 +12,16 @@ public sealed class Heilianhua : Exhibit
 	protected override void OnEnterBattle()
 	{
 		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
+		HandleBattleEvent(Battle.Player.TurnEnded, (UnitEventArgs _) =>
+		{
+			Blackout = true;
+		});
 	}
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs args)
 	{
 		NotifyActivating();
 		yield return new GainManaAction(Mana);
-		Blackout = true;
 	}
 
 	protected override void OnLeaveBattle()

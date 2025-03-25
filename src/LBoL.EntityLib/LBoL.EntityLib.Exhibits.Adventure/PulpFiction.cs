@@ -25,19 +25,21 @@ public sealed class PulpFiction : Exhibit
 		}
 		int counter = Counter - 1;
 		Counter = counter;
-		Blackout = true;
-		if (Battle.DrawZone.Count <= 0)
+		if (Battle.DrawZone.Count > 0)
 		{
-			yield break;
-		}
-		NotifyActivating();
-		for (int i = 0; i < Value1; i++)
-		{
-			Card card = Battle.DrawZone.LastOrDefault();
-			if (card != null)
+			NotifyActivating();
+			for (int i = 0; i < Value1; i++)
 			{
-				yield return new MoveCardAction(card, CardZone.Hand);
+				Card card = Battle.DrawZone.LastOrDefault();
+				if (card != null)
+				{
+					yield return new MoveCardAction(card, CardZone.Hand);
+				}
 			}
+		}
+		if (Counter == 1)
+		{
+			Blackout = true;
 		}
 	}
 

@@ -11,7 +11,6 @@ public sealed class Jiaobu : Exhibit
 	protected override void OnGain(PlayerUnit player)
 	{
 		GameRun.UpgradeRandomCards(Value1, CardType.Defense);
-		IsPermanentBlackout = true;
 		Blackout = true;
 	}
 }

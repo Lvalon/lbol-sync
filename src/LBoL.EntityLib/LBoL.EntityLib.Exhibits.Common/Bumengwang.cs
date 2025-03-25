@@ -28,7 +28,10 @@ public sealed class Bumengwang : Exhibit
 		}
 		GameRun.Heal(Value2);
 		GameRun.GainPower(Value3);
-		IsPermanentBlackout = true;
+	}
+
+	protected override void OnEnterBattle()
+	{
 		Blackout = true;
 	}
 }

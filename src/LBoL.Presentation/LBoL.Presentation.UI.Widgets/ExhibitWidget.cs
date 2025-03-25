@@ -55,13 +55,7 @@ public class ExhibitWidget : MonoBehaviour
 
 	public bool ShowBattleStatus { get; set; }
 
-	private Color BlackoutColor => _exhibit.BlackoutLevel switch
-	{
-		0 => new Color(0.38f, 0.38f, 0.38f), 
-		1 => new Color(0.42f, 0.42f, 0.42f), 
-		2 => new Color(0.5f, 0.5f, 0.5f), 
-		_ => new Color(0.5f, 0.5f, 0.5f), 
-	};
+	private static Color BlackoutColor => new Color(0.5f, 0.5f, 0.5f);
 
 	public Vector3 CenterWorldPosition
 	{

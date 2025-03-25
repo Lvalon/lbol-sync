@@ -17,6 +17,10 @@ public sealed class Baota : Exhibit
 	protected override void OnEnterBattle()
 	{
 		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
+		HandleBattleEvent(Battle.Player.TurnStarted, (UnitEventArgs _) =>
+		{
+			Blackout = true;
+		});
 	}
 
 	protected override void OnLeaveBattle()
@@ -32,7 +36,6 @@ public sealed class Baota : Exhibit
 			ManaGroup value = Mana * Counter;
 			yield return new GainManaAction(value);
 			yield return new ApplyStatusEffectAction<Firepower>(Owner, Counter);
-			Blackout = true;
 		}
 	}
 

@@ -13,6 +13,13 @@ public sealed class Shanbibu : Exhibit
 	protected override void OnEnterBattle()
 	{
 		ReactBattleEvent(Battle.Player.TurnStarted, OnPlayerTurnStarted);
+		HandleBattleEvent(Battle.Player.TurnEnded, (UnitEventArgs _) =>
+		{
+			if (Battle.Player.TurnCounter == 2)
+			{
+				Blackout = true;
+			}
+		});
 	}
 
 	private IEnumerable<BattleAction> OnPlayerTurnStarted(GameEventArgs args)
@@ -26,7 +33,6 @@ public sealed class Shanbibu : Exhibit
 			NotifyActivating();
 			yield return new ApplyStatusEffectAction<Graze>(Owner, Value1);
 			Active = false;
-			Blackout = true;
 		}
 	}
 

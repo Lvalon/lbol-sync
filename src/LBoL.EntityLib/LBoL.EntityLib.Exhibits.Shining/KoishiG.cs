@@ -14,21 +14,12 @@ public sealed class KoishiG : ShiningExhibit
 		ReactBattleEvent(Battle.Player.TurnStarted, OnPlayerTurnStarted);
 	}
 
-	protected override void OnLeaveBattle()
-	{
-		Blackout = false;
-	}
-
 	private IEnumerable<BattleAction> OnPlayerTurnStarted(GameEventArgs args)
 	{
 		if (Battle.Player.TurnCounter <= Value1)
 		{
 			NotifyActivating();
 			yield return new GainManaAction(Mana);
-		}
-		if (Battle.Player.TurnCounter == Value1)
-		{
-			Blackout = true;
 		}
 	}
 }

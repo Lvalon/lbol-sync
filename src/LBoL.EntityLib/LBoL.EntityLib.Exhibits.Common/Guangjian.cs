@@ -49,6 +49,7 @@ public sealed class Guangjian : Exhibit
 
 	protected override void OnLeaveBattle()
 	{
+		Active = false;
 		Blackout = false;
 	}
 }

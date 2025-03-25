@@ -13,6 +13,13 @@ public sealed class Tnt : Exhibit
 	{
 		Counter = Value1;
 		ReactBattleEvent(Battle.Player.TurnStarted, OnPlayerTurnStarted);
+		HandleBattleEvent(Battle.Player.TurnEnded, (UnitEventArgs _) =>
+		{
+			if (Counter == 0)
+			{
+				Blackout = true;
+			}
+		});
 	}
 
 	private IEnumerable<BattleAction> OnPlayerTurnStarted(GameEventArgs args)
@@ -30,7 +37,6 @@ public sealed class Tnt : Exhibit
 				NotifyActivating();
 				yield return new DamageAction(Owner, Battle.EnemyGroup.Alives, DamageInfo.Reaction(Value2), "ExhTNT");
 				Active = false;
-				Blackout = true;
 			}
 		}
 	}

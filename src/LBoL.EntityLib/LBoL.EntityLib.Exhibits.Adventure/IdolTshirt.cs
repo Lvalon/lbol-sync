@@ -25,6 +25,7 @@ public sealed class IdolTshirt : Exhibit
 	protected override void OnEnterBattle()
 	{
 		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
+		HandleBattleEvent(Battle.Player.TurnEnded, OnPlayerTurnEnded);
 	}
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs args)
@@ -32,6 +33,10 @@ public sealed class IdolTshirt : Exhibit
 		NotifyActivating();
 		GameRun.GainMaxHp(Counter);
 		yield return new ApplyStatusEffectAction<LockedOn>(Battle.Player, Counter, null, null, null, 0f, startAutoDecreasing: false);
+	}
+
+	private void OnPlayerTurnEnded(GameEventArgs args)
+	{
 		Blackout = true;
 	}
 

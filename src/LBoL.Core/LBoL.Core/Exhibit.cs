@@ -24,8 +24,6 @@ public abstract class Exhibit : GameEntity, INotifyActivating
 
 	private bool _blackout;
 
-	public bool IsPermanentBlackout;
-
 	private int _counter;
 
 	private readonly GameEventHandlerHolder _gameRunHandlerHolder = new GameEventHandlerHolder();
@@ -139,22 +137,6 @@ public abstract class Exhibit : GameEntity, INotifyActivating
 				_blackout = value;
 				NotifyChanged();
 			}
-		}
-	}
-
-	public int BlackoutLevel
-	{
-		get
-		{
-			if (!IsPermanentBlackout)
-			{
-				if (Config.Rarity != Rarity.Shining)
-				{
-					return 1;
-				}
-				return 2;
-			}
-			return 0;
 		}
 	}
 

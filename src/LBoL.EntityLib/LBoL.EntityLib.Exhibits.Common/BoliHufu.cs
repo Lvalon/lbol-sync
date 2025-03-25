@@ -13,13 +13,16 @@ public sealed class BoliHufu : Exhibit
 	protected override void OnEnterBattle()
 	{
 		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
+		HandleBattleEvent(Battle.Player.TurnEnded, (UnitEventArgs _) =>
+		{
+			Blackout = true;
+		});
 	}
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs args)
 	{
 		NotifyActivating();
 		yield return new ApplyStatusEffectAction<Amulet>(Owner, Value1);
-		Blackout = true;
 	}
 
 	protected override void OnLeaveBattle()

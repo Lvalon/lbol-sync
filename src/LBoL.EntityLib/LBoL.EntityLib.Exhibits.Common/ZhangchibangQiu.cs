@@ -14,7 +14,6 @@ public sealed class ZhangchibangQiu : Exhibit
 			SourceType = VisualSourceType.Entity,
 			Source = this
 		});
-		IsPermanentBlackout = true;
 		Blackout = true;
 	}
 }

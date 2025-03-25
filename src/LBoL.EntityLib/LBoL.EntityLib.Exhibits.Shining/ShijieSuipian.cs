@@ -44,8 +44,6 @@ public sealed class ShijieSuipian : ShiningExhibit
 			}
 			GameRun.RemoveDeckCards(selectedCards, triggerVisual: false);
 			GameRun.AddDeckCards(list2, triggerVisual: true);
-			IsPermanentBlackout = true;
-			Blackout = true;
 		}
 	}
 }

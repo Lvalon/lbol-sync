@@ -1,0 +1,991 @@
+{
+  "version": "1.7.0.10323",
+  "build": "",
+  "previous": "v1.7.0.10314-m3202261237561960285",
+  "entities": {
+    "Card": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "YaoguaiBuster": {
+          "loc.fr.FlavorText": [
+            "Le yōkai ne crie pas seulement \"Aargl\", mais aussi \"Gargl\" après la mise à niveau !",
+            "Le youkai ne crie pas seulement \"Aargl\", mais aussi \"Gargl\" après la mise à niveau !"
+          ]
+        },
+        "YinyangBaoyu": {
+          "loc.fr.Description": [
+            "Infligez {Damage} dégât{Damage:plural one='' other='s'}.\nAjoutez une |Orbe Yin-Yang| à la main.",
+            "Infligez {Damage} dégât{Damage:plural one='' other='s'}.\nAjoutez un |Orbe Yin-Yang| à la main."
+          ]
+        },
+        "TwoBalls": {
+          "loc.fr.UpgradedDescription": [
+            "Ajoutez {Value1:plural one='% |Orbe Yin-Yang|' other='% |Orbes Yin-Yang|'} à la main. Elle{Value1:plural one=' |coûte temporairement|' other='s |coûtent temporairement|'} {Mana} de moins à jouer.",
+            "Ajoutez {Value1:plural one='% |Orbe Yin-Yang|' other='% |Orbes Yin-Yang|'} à la main. Il{Value1:plural one=' |coûte temporairement|' other='s |coûtent temporairement|'} {Mana} de moins à jouer."
+          ]
+        },
+        "MingzhuAntou": {
+          "loc.fr.Description": [
+            "Infligez {Damage} dégât{Damage:plural one='' other='s'} à chaque ennemi.\nChoisissez une parmi {Value1} |Orbes Yin-Yang Arc-en-ciel| et ajoutez-la à votre main.\nPour chaque |Orbe Yin-Yang| sur le |Champ de Bataille|, le coût de {SelfName} sera réduit de {Mana}.",
+            "Infligez {Damage} dégât{Damage:plural one='' other='s'} à chaque ennemi.\nChoisissez un parmi {Value1} |Orbes Yin-Yang Arc-en-ciel| et ajoutez-le à votre main.\nPour chaque |Orbe Yin-Yang| sur le |Champ de Bataille|, le coût de {SelfName} sera réduit de {Mana}."
+          ],
+          "loc.fr.FlavorText": [
+            "Chaque fois que vous lancez une orbe, il y a une probabilité de déclencher un \"redémarrage du niveau actuel\".",
+            "Chaque fois que vous lancez un orbe, il y a une probabilité de déclencher un \"redémarrage du niveau actuel\"."
+          ]
+        },
+        "QinggeManwu": {
+          "loc.fr.Description": [
+            "Piochez {Value1} carte{Value1:plural one='' other='s'} et |Améliorez|-{Value1:plural one='la' other='les'} jusqu'à la fin du combat.\nGagnez {Value2} |Barrière{Value2:plural one='' other='s'}| pour chaque carte déjà |améliorée| pioché de cette façon.",
+            "Piochez {Value1} carte{Value1:plural one='' other='s'} et |Améliorez|-{Value1:plural one='la' other='les'} jusqu'à la fin du combat.\nGagnez {Value2} |Barrière{Value2:plural one='' other='s'}| pour chaque carte déjà |améliorée| piochée de cette façon."
+          ]
+        },
+        "YinyangXueyin": {
+          "loc.fr.Description": [
+            "Perdez {Value2} point{Value2:plural one='' other='s'} de vie.\nAjoutez une |Orbe Yin-Yang| à votre main.\nChaque fois que {PlayerName} joue une |Orbe Yin-Yang|, gagnez {Value1} |Puissance{Value1:plural one=' temporaire' other='s temporaires'}| et {Value1} |Esprit{Value1:plural one=' temporaire' other='s temporaires'}|.",
+            "Perdez {Value2} point{Value2:plural one='' other='s'} de vie.\nAjoutez un |Orbe Yin-Yang| à votre main.\nChaque fois que {PlayerName} joue un |Orbe Yin-Yang|, gagnez {Value1} |Puissance{Value1:plural one=' temporaire' other='s temporaires'}| et {Value1} |Esprit{Value1:plural one=' temporaire' other='s temporaires'}|."
+          ]
+        },
+        "Wunvyu": {
+          "loc.fr.FlavorText": [
+            "Un ancien philosophe a dit, tant que vous me donnez un point d'appui, je peux supporter une orbe magique qui pioche 999999 cartes.",
+            "Un ancien philosophe a dit, tant que vous me donnez un point d'appui, je peux supporter un orbe magique qui pioche 999999 cartes."
+          ]
+        },
+        "TaijiLiangyi": {
+          "loc.fr.Description": [
+            "Ajoutez une |Orbe Yin-Yang| à votre main.\nLorsque {PlayerName} débute son tour, s'il n'y a aucune |Orbe Yin-Yang| dans la main, ajoutez une |Orbe Yin-Yang| à la main.",
+            "Ajoutez un |Orbe Yin-Yang| à votre main.\nLorsque {PlayerName} débute son tour, s'il n'y a aucun |Orbe Yin-Yang| dans la main, ajoutez un |Orbe Yin-Yang| à la main."
+          ]
+        },
+        "HuijuQiankun": {
+          "loc.fr.Description": [
+            "|Exilez| chaque carte de la main.\nEnsuite, ajoutez une |Orbe Yin-Yang| à la main. Elle inflige {Value1} dégâts supplémentaires pour chaque carte |Exilée| ainsi.",
+            "|Exilez| chaque carte de la main.\nEnsuite, ajoutez un |Orbe Yin-Yang| à la main. Il inflige {Value1} dégâts supplémentaires pour chaque carte |Exilée| ainsi."
+          ],
+          "loc.fr.UpgradedDescription": [
+            "|Exilez| chaque carte de la main.\nAjoutez ensuite une |Orbe Yin-Yang| à la main. Augmentez ses dégâts de {Value1} et sa |Barrière| de {Value2} pour chaque carte |exilée| de cette façon.",
+            "|Exilez| chaque carte de la main.\nAjoutez ensuite un |Orbe Yin-Yang| à la main. Augmentez ses dégâts de {Value1} et sa |Barrière| de {Value2} pour chaque carte |exilée| de cette façon."
+          ]
+        },
+        "YinyangQueen": {
+          "loc.fr.ExtraDescription3": [
+            "{FriendU}Pour le reste du combat, les effets de toutes les |Orbes Yin-Yang| sont doublés. Ajoutez immédiatement {Value1} |Orbe{Value1:plural one='' other='s'} Yin-Yang Arc-en-ciel|.",
+            "{FriendU}Pour le reste du combat, les effets de tous les |Orbes Yin-Yang| sont doublés. Ajoutez immédiatement {Value1} |Orbe{Value1:plural one='' other='s'} Yin-Yang Arc-en-ciel|."
+          ]
+        },
+        "SilverBlade": {
+          "loc.fr.Description": [
+            "Chaque fois qu'une carte d'attaque est utilisée, gagnez {Value1} |Barrière{Value1:plural one='' other='s'}|.",
+            "Chaque fois qu'une carte d'attaque est jouée, gagnez {Value1} |Barrière{Value1:plural one='' other='s'}|."
+          ]
+        },
+        "FrozenOrb": {
+          "loc.fr.Name": [
+            "Orbe Gelée",
+            "Orbe Gelé"
+          ]
+        },
+        "KoishiUltimateToken": {
+          "loc.pl.Description": [
+            "Zadaj {Value1:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'} oraz zyskaj {TotalMana}.\n|Gdy Przetrzymana:| Zwiększ obrażenia {SelfName} o {Value1} oraz zwiększ ilość zyskanej many o {Mana}.",
+            "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'} oraz zyskaj {TotalMana}.\n|Gdy Przetrzymana:| Zwiększ obrażenia {SelfName} o {Value1} oraz zwiększ ilość zyskanej many o {Mana}."
+          ]
+        },
+        "FlowerGone": {
+          "loc.pl.Description": [
+            "Zyskaj {Block} |Bloku|.\n|W stanie Spokoju|: Zyskaj {Shield} |Bariery|.",
+            "Zyskaj {Block} |Bloku|.\n|W stanie Spokoju|: Zamiast tego, zyskaj {Shield} |Bariery|."
+          ]
+        },
+        "KoishiWake": {
+          "loc.fr.Description": [
+            "|Passion| : Effectuez une |Attaque Consécutive|.\n|Calme| : Gagnez {Shield} |Barrière{Shield:plural one='' other='s'}|.\n|Fugue| : Prolongez la Fugue de {Value1} utilisation{Value1:plural one='' other='s'} de carte.",
+            "|Passion| : Effectuez une |Attaque Consécutive|.\n|Calme| : Gagnez {Shield} |Barrière{Shield:plural one='' other='s'}|.\n|Fugue| : Prolongez la Fugue de {Value1} utilisation{Value1:plural one='' other='s'} de carte et |Exilez| {SelfName}."
+          ],
+          "loc.ja.Description": [
+            "|熱情|状態なら|追加攻撃|を行う。\n|平静|状態なら{Shield}|バリア|を得る。\n|無心|状態なら|無心|の発動回数を{Value1}回増やす，このカードを|廃棄|する。",
+            "|熱情|状態なら|追加攻撃|を行う。\n|平静|状態なら{Shield}|バリア|を得る。\n|無心|状態なら|無心|の発動回数を{Value1}回増やし、{SelfName}を|廃棄|する。"
+          ],
+          "loc.pl.Description": [
+            "|W stanie Pasji|: Wykonaj |Atak Kartą Reakcji|.\n|W stanie Uspokojenia|: Zyskaj {Shield} |Bariery|.\n|W stanie Olśnienia|: Zyskaj {Value1:plural one='% użycie karty' few='% użycia kart' many='% użyć kart'} w |Olśnieniu|.",
+            "|W stanie Pasji|: Wykonaj |Atak Kartą Reakcji|.\n|W stanie Uspokojenia|: Zyskaj {Shield} |Bariery|.\n|W stanie Olśnienia|: Zyskaj {Value1:plural one='% użycie karty' few='% użycia kart' many='% użyć kart'} w |Olśnieniu| oraz |Wygnaj| {SelfName}."
+          ]
+        },
+        "YukariFlyObject": {
+          "loc.en.FlavorText": [
+            null,
+            "Too fast for the naked eye."
+          ],
+          "loc.es.FlavorText": [
+            null,
+            "Demasiado rápido para el ojo humano."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Trop rapide à l’œil nu."
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "Zbyt szybki dla gołego oka."
+          ]
+        },
+        "SanaeSpirit": {
+          "loc.en.FlavorText": [
+            null,
+            "Actually, she's coercing faith from youkai."
+          ],
+          "loc.es.FlavorText": [
+            null,
+            "En realidad, ella está coaccionando la fe de los youkais."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "En fait, elle force la foi des youkai."
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "Tak właściwie, to ona wymusza wiarę od Youkai."
+          ]
+        },
+        "HuiyinRemove": {
+          "loc.en.FlavorText": [
+            null,
+            "\"I won't trust the words of a youkai.\nI'll make this night never have happened!\""
+          ],
+          "loc.es.FlavorText": [
+            null,
+            "\"No confiaré en las palabras de una youkai. \n¡Haré que esta noche nunca haya sucedido!\""
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "\"Je ne croirai pas les paroles d'un youkai.\nJe ferai en sorte que cette nuit n'ait jamais eu lieu !\""
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "\"Nie będę ufała słowom youkai.\nSpowoduję, że ta noc nigdy nie miała miejsca!\""
+          ],
+          "loc.vi.FlavorText": [
+            "\"Ta sẽ không giao con người cho bọn yêu quái các ngươi.\nHãy làm như chuyện đêm nay chưa bao giờ xảy ra!\"",
+            "\"Ta sẽ không giao con người cho bọn yêu quái các ngươi.\nHãy để chuyện đêm nay chưa bao giờ xảy ra!\""
+          ]
+        },
+        "YukariSwarm": {
+          "loc.en.FlavorText": [
+            null,
+            "Gate of Gapylon!"
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Porte de Gapylon !"
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "Wrota Gapylon!"
+          ]
+        },
+        "BlueZeroAttack": {
+          "loc.fr.FlavorText": [
+            null,
+            "Du feu avec de l'eau."
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "Ogień z wody."
+          ]
+        },
+        "HuiyinMoreDraw": {
+          "loc.en.FlavorText": [
+            null,
+            "Increased literacy rates among Gensokyo's upper and middle class citizens."
+          ],
+          "loc.es.FlavorText": [
+            null,
+            "Aumenta las tasas de alfabetización entre los ciudadanos de clase alta y media de Gensokyo."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Augmentation du taux d'alphabétisation parmi les citoyens des classes supérieures et moyennes de Gensokyo."
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "Odpowiada za wzrost umiejętności czytania i pisania wśród klasy wyższej i średniej mieszkańców Gensokyo."
+          ]
+        },
+        "RemiliaFate": {
+          "loc.en.FlavorText": [
+            null,
+            "Does Remilia actually have this ability?"
+          ],
+          "loc.es.FlavorText": [
+            null,
+            "¿Realmente Remilia tiene esta habilidad?"
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Est-ce que Remilia a réellement cette capacité ?"
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "Czy Remilia naprawdę ma tą umiejętność?"
+          ]
+        },
+        "DreamExpress": {
+          "loc.en.FlavorText": [
+            null,
+            "Sunsets, palm trees, and speeding through cyberspace."
+          ],
+          "loc.es.FlavorText": [
+            null,
+            "Atardecer, palmeras y velocidad por el ciberespacio."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Couchers de soleil, palmiers et vitesse dans le cyberespace."
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "Zachody słońca, palmy oraz pełny gaz wzdłuż cyberprzestrzeni."
+          ]
+        },
+        "FlanFirepower": {
+          "loc.en.FlavorText": [
+            null,
+            "The dead can be recovered by \"Crossing the Border\"."
+          ],
+          "loc.es.FlavorText": [
+            null,
+            "Los muertos pueden ser recuperados al usar \"Cruzando la Frontera\"."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Les morts peuvent être récupérés en « traversant la frontière »."
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "Zmarłych można odzyskać przy pomocy \"Przekroczenia Granicy\"."
+          ]
+        },
+        "PatchouliGreenAttack": {
+          "loc.en.FlavorText": [
+            null,
+            "Patchouli's best trick."
+          ],
+          "loc.es.FlavorText": [
+            null,
+            "El mejor truco del Patchouli."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Le meilleur tour de Patchouli."
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "Najlepszy trick Patchouli."
+          ]
+        },
+        "RangziSeed": {
+          "loc.en.FlavorText": [
+            null,
+            "Our autumn is here at last!"
+          ],
+          "loc.es.FlavorText": [
+            null,
+            "¡Por fin ha llegado nuestro otoño!"
+          ],
+          "loc.vi.FlavorText": [
+            null,
+            "(Nông) < Mùa thu của chúng ta chỉ vừa mới bắt đầu thôi!"
+          ]
+        },
+        "AhongMana": {
+          "loc.en.FlavorText": [
+            null,
+            "Too bad you missed on the Spring Snow Incident."
+          ],
+          "loc.es.FlavorText": [
+            null,
+            "Lástima que te perdiste el incidente de la Nieve de Primavera."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Dommage que vous ayez manqué l'incident de la neige printanière."
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "Szkoda, że nie było cię w trakcie Incydentu Śnieżnej Wiosny."
+          ],
+          "loc.vi.FlavorText": [
+            null,
+            "Thật đang tiếc em lại không tới kịp vụ dị biến tuyết rơi mùa xuân."
+          ]
+        },
+        "RangziFanshu": {
+          "loc.en.FlavorText": [
+            null,
+            "Given as a consolation prize for the losers of the elimination stage of the Mugen Tournament."
+          ],
+          "loc.es.FlavorText": [
+            null,
+            "Entregado como un premio de consolación para los perdedores de la etapa eliminatoria del Torneo Mugen."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Donné comme prix de consolation aux perdants de la phase éliminatoire du tournoi Mugen."
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "Wręczany jako nagroda pocieszenia dla przegranych fazy eliminacyjnej turnieju Mugen."
+          ],
+          "loc.vi.FlavorText": [
+            null,
+            "Vật phẩm thưởng thuộc về vòng loại của Cúp Mugen, cho một cơ hội thứ hai khi thua cuộc."
+          ]
+        },
+        "SunflowerDefense": {
+          "loc.en.FlavorText": [
+            null,
+            "Gensokyo is renowned for its beautiful scenery."
+          ],
+          "loc.es.FlavorText": [
+            null,
+            "Gensokyo es famoso por sus bellos paisajes."
+          ],
+          "loc.fr.FlavorText": [
+            null,
+            "Gensokyo est réputé pour ses magnifiques paysages."
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "Gensokyo znane jest z przepięknych krajobrazów."
+          ],
+          "loc.vi.FlavorText": [
+            null,
+            "Một địa điểm tham quan nổi tiếng ở Ảo Tưởng Hương."
+          ]
+        },
+        "YouxiangMoon": {
+          "loc.en.FlavorText": [
+            null,
+            "In other words: Kachou Fuugetsu, Shoufuu Rougetsu."
+          ],
+          "loc.es.FlavorText": [
+            null,
+            "En otras palabras: Kachou Fuugetsu, Shoufuu Rougetsu."
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "Również znane jako: Kachou Fuugetsu, Shoufuu Rougetsu."
+          ],
+          "loc.vi.FlavorText": [
+            null,
+            "Câu thứ hai: Khiếu Phong Lộng Nguyệt."
+          ],
+          "loc.vi.Name": [
+            "Phong Hoa Điểu Nguyệt",
+            "Hoa Điểu Phong Nguyệt"
+          ]
+        },
+        "MoonWorld": {
+          "loc.en.FlavorText": [
+            null,
+            "Pure Land: The Dragon Palace"
+          ],
+          "loc.es.FlavorText": [
+            null,
+            "La Tierra Pura: El Palacio del Dragón."
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "Nieskalana Kraina: Pałac Smoka"
+          ],
+          "loc.vi.FlavorText": [
+            null,
+            "Long Cung Tịnh Thổ"
+          ]
+        },
+        "YijiuDraw": {
+          "loc.en.FlavorText": [
+            null,
+            "Lady Tenshi, it's time for dinner."
+          ],
+          "loc.es.FlavorText": [
+            null,
+            "Lady Tenshi, es hora de cenar."
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "Pani Tenshi, obiad czeka."
+          ],
+          "loc.vi.FlavorText": [
+            null,
+            "Thưa đại tiểu thư Tenshi, đã đến giờ cô phải về ăn tối rồi ạ."
+          ]
+        },
+        "LanCard": {
+          "loc.en.FlavorText": [
+            null,
+            "If Chen isn't being lazy, there should be an extra common card to choose from."
+          ],
+          "loc.es.FlavorText": [
+            null,
+            "Si Chen no está siendo perezosa, debería haber una carta común extra para elegir."
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "Gdyby Chen nie była tak leniwa, dodatkowa pospolita karta pojawiłaby się jako opcja."
+          ],
+          "loc.vi.FlavorText": [
+            null,
+            "Nếu Ran không lười biếng thì đã có thêm một lá Thường nữa để chọn rồi."
+          ]
+        },
+        "TannvCard": {
+          "loc.es.FlavorText": [
+            null,
+            "Objection!"
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "Sprzeciw!"
+          ],
+          "loc.vi.FlavorText": [
+            null,
+            "Objection!"
+          ]
+        },
+        "SanaeMiracle": {
+          "loc.en.FlavorText": [
+            null,
+            "They became the Crab Nebula 1000 years later."
+          ],
+          "loc.es.FlavorText": [
+            null,
+            "Esas estrellas se convirtieron en la Nebulosa del Cangrejo 1000 años después."
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "Ich pozostałości stworzyły Mgławicę Kraba 1000 lat później."
+          ],
+          "loc.vi.FlavorText": [
+            null,
+            "Nó trở thành tinh vân Con Cua một nghìn năm sau."
+          ]
+        },
+        "TianziMana": {
+          "loc.en.FlavorText": [
+            null,
+            "She's mastered a unique method of flight."
+          ],
+          "loc.es.FlavorText": [
+            null,
+            "Ella ha dominado un método único de vuelo."
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "Opanowała nietypową technikę lotu."
+          ],
+          "loc.vi.FlavorText": [
+            null,
+            "Thành thạo một kỹ năng bay độc đáo."
+          ]
+        },
+        "HappyNewYear": {
+          "loc.en.FlavorText": [
+            null,
+            "(I'm not sure what this image is suppossed to convey, can anyone help?)"
+          ],
+          "loc.es.FlavorText": [
+            null,
+            "(No estoy seguro de qué se supone que transmite esta imagen, ¿alguien puede ayudarme?)"
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "(Nie mam zielonego pojęcia, co ta ilustracja ma pokazywać, jakieś pomysły?)"
+          ],
+          "loc.vi.FlavorText": [
+            null,
+            "(Tôi luôn bối rối về ý nghĩa của bức ảnh này, ai đó thể giải thích cho tôi được không?)"
+          ]
+        },
+        "ZhenmiaowanAttack": {
+          "loc.es.Name": [
+            "Descendiente de los Kobitos",
+            "Descendiente del Kobito"
+          ]
+        },
+        "AliceAttack": {
+          "loc.en.FlavorText": [
+            null,
+            "Neutral for a limited time only! Soon will be an Alice Unique card!"
+          ],
+          "loc.es.FlavorText": [
+            null,
+            "¡Neutral por tiempo limitado! ¡Pronto será una carta exclusiva de Alice!"
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "W puli neutralnej tylko do pewnego momentu! Niedługo będzie to karta unikalna dla Alice!"
+          ],
+          "loc.vi.FlavorText": [
+            null,
+            "Dùng thử có hạn! Nó sẽ sớm trở thành một lá độc quyền của Alice."
+          ]
+        },
+        "JunkoNightmare": {
+          "loc.en.FlavorText": [
+            null,
+            "Once was the first three colored card."
+          ],
+          "loc.es.FlavorText": [
+            null,
+            "Una vez fue la primera carta de tricolor del juego."
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "W przeszłości to była pierwsza trójkolorowa karta."
+          ],
+          "loc.vi.FlavorText": [
+            null,
+            "Từng là lá đa sắc ba màu đầu tiên."
+          ]
+        },
+        "ReisenMana": {
+          "loc.en.FlavorText": [
+            null,
+            "Dial-up connection."
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "Połączenie przez modem."
+          ],
+          "loc.vi.FlavorText": [
+            null,
+            "Kết nối quay số."
+          ]
+        },
+        "LilyChun": {
+          "loc.en.FlavorText": [
+            null,
+            "\"Spring is Here!\""
+          ],
+          "loc.es.FlavorText": [
+            null,
+            "\"¡La Primavera ha llegado!\""
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "\"Wiosna nadeszła!\""
+          ],
+          "loc.vi.FlavorText": [
+            null,
+            "\"Mùa Xuân Đến Rồi!\""
+          ]
+        },
+        "SakuraBlade": {
+          "loc.en.FlavorText": [
+            null,
+            "Flashing extra bright on upgrade."
+          ],
+          "loc.es.FlavorText": [
+            null,
+            "Deslumbramiento extra brillante al mejorarla."
+          ],
+          "loc.es.Name": [
+            "Flores de Cerezo Centelleante",
+            "Flores de Cerezo Deslumbrantes"
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "Błyszczy ekstra mocno po ulepszeniu."
+          ],
+          "loc.vi.FlavorText": [
+            null,
+            "Khi nâng cấp nó sẽ trở thành \"Nhát Chém Trảm Anh Đào\"."
+          ]
+        },
+        "QiannianShenqiCard": {
+          "loc.en.FlavorText": [
+            null,
+            "Draw!"
+          ],
+          "loc.es.FlavorText": [
+            null,
+            "¡Robo una carta!"
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "Dobierz!"
+          ],
+          "loc.vi.FlavorText": [
+            null,
+            "Bốc bài!"
+          ]
+        },
+        "Frog": {
+          "loc.en.FlavorText": [
+            null,
+            "Ribbit!"
+          ],
+          "loc.es.FlavorText": [
+            null,
+            "¡Croac!"
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "Kum Kum!"
+          ],
+          "loc.vi.FlavorText": [
+            null,
+            "Ộp!"
+          ]
+        }
+      }
+    },
+    "Common": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "ErrorChat": {
+          "loc.fr.TargetAlreadyDead": [
+            "Cible déjà morte.",
+            "La cible a été détruite."
+          ]
+        },
+        "Chat": {
+          "loc.es.LongPaper": [
+            "¡Entrega especial para {0}! ¡Lea todo los detalles!",
+            "¡Entrega especial para el {0}! ¡Lea todo los detalles!"
+          ]
+        }
+      }
+    },
+    "EnemyUnit": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Fox": {
+          "loc.fr.Move": [
+            [
+              "Orbe Trompeuse",
+              "Arracheur d'Âme",
+              "Charme"
+            ],
+            [
+              "Orbe Trompeur",
+              "Arracheur d'Âme",
+              "Charme"
+            ]
+          ]
+        },
+        "Youmu": {
+          "loc.es.Move": [
+            [
+              "Flores de Cerezo Centelleante",
+              "Espada Celestial",
+              "Cinco Marcas del Deva Moribundo",
+              "Espectro Humano",
+              "Corte del Eterno Futuro"
+            ],
+            [
+              "Flores de Cerezo Deslumbrantes",
+              "Espada Celestial",
+              "Cinco Marcas del Deva Moribundo",
+              "Espectro Humano",
+              "Corte del Eterno Futuro"
+            ]
+          ]
+        },
+        "DreamYoumu": {
+          "loc.es.Move": [
+            [
+              "Flores de Cerezo Centelleante",
+              "Espada Celestial",
+              "Cinco Marcas del Deva Moribundo",
+              "Espectro Humano",
+              "Corte del Eterno Futuro"
+            ],
+            [
+              "Flores de Cerezo Deslumbrantes",
+              "Espada Celestial",
+              "Cinco Marcas del Deva Moribundo",
+              "Espectro Humano",
+              "Corte del Eterno Futuro"
+            ]
+          ]
+        }
+      }
+    },
+    "Exhibit": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "KoishiB": {
+          "loc.pl.Description": [
+            "Dodaje {BaseMana} do bazy many. Karty unikalne dla |Koishi| są dodane do puli kart.\nNa początku walki przeciwko Elitarnymi Wrogom albo Bossom, zyskaj {Value} |Bariery|.\n|Załamane Światło| nie zadaje obrażeń.",
+            "Dodaje {BaseMana} do bazy many. Karty unikalne dla |Koishi| są dodane do puli kart.\nNa początku walki przeciwko Elitarnymi Wrogom albo Bossom, zyskaj {Value1} |Bariery|.\n|Załamane Światło| nie zadaje obrażeń."
+          ],
+          "loc.pl.FlavorText": [
+            "Można zapomnieć o strachu przed poparzeniem słonecznym oczu!",
+            "Nie musisz się bać oślepienia przez Słońce!"
+          ]
+        }
+      }
+    },
+    "Keyword": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Yinyang": {
+          "loc.fr.Description": [
+            "Ceci est une Orbe Yin-Yang.",
+            "Ceci est un Orbe Yin-Yang."
+          ]
+        }
+      }
+    },
+    "Piece": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "1226000": {
+          "HitAnimationSpeed": [
+            1,
+            0.25
+          ]
+        },
+        "1226001": {
+          "HitAnimationSpeed": [
+            1,
+            0.25
+          ]
+        },
+        "1226002": {
+          "HitAnimationSpeed": [
+            1,
+            0.25
+          ]
+        },
+        "1226003": {
+          "HitAnimationSpeed": [
+            1,
+            0.25
+          ]
+        },
+        "1226004": {
+          "HitAnimationSpeed": [
+            1,
+            0.25
+          ]
+        },
+        "1226005": {
+          "HitAnimationSpeed": [
+            1,
+            0.25
+          ]
+        },
+        "1226006": {
+          "HitAnimationSpeed": [
+            1,
+            0.25
+          ]
+        },
+        "1226007": {
+          "HitAnimationSpeed": [
+            1,
+            0.25
+          ]
+        },
+        "1226008": {
+          "HitAnimationSpeed": [
+            1,
+            0.25
+          ]
+        },
+        "1226009": {
+          "HitAnimationSpeed": [
+            1,
+            0.25
+          ]
+        }
+      }
+    },
+    "Stage": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "QuickFinalPreStage": {
+          "loc.es.Name": [
+            null,
+            "Etapa Final Vista Previa"
+          ],
+          "loc.fr.Name": [
+            null,
+            "Pré-étape Finale Rapide"
+          ],
+          "loc.pl.Name": [
+            null,
+            "Szybka Ścieżka Przed Finałem"
+          ],
+          "loc.ru.Name": [
+            null,
+            "Сцена перед финалом"
+          ]
+        }
+      }
+    },
+    "StatusEffect": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "EnemyVulnerable": {
+          "ImageId": [
+            "Vulnerable",
+            null
+          ]
+        },
+        "EnemyLockedOn": {
+          "ImageId": [
+            "LockedOn",
+            null
+          ]
+        },
+        "AbsorbSpirit": {
+          "loc.fr.Name": [
+            "Orbe Bleue",
+            "Orbe Bleu"
+          ]
+        },
+        "YinyangXueyinSe": {
+          "loc.fr.Brief": [
+            "Après avoir joué une |Orbe Yin-Yang|, gagnez de la |Puissance temporaire| et de l'|Esprit temporaire|.",
+            "Après avoir joué un |Orbe Yin-Yang|, gagnez de la |Puissance temporaire| et de l'|Esprit temporaire|."
+          ],
+          "loc.fr.Description": [
+            "Après avoir joué une |Orbe Yin-Yang|, gagnez {Level} |Puissance{Level:plural one=' temporaire' other='s temporaires'}| et |Esprit{Level:plural one=' temporaire' other='s temporaires'}|.",
+            "Après avoir joué un |Orbe Yin-Yang|, gagnez {Level} |Puissance{Level:plural one=' temporaire' other='s temporaires'}| et |Esprit{Level:plural one=' temporaire' other='s temporaires'}|."
+          ]
+        },
+        "TaijiLiangyiSe": {
+          "loc.fr.Description": [
+            "Au début du tour de {PlayerName}, s'il {Level:plural one=\"n'y a aucune |Orbe Yin-Yang|\" other=\"y a moins de % |Orbes Yin-Yang|\"} dans la main, ajoutez {Level:plural one='une |Orbe Yin-Yang|' other='des |Orbes Yin-Yang|'} à la main{Level:plural one=\".\" other=\" jusqu'à ce qu'il y en ait %.\"}",
+            "Au début du tour de {PlayerName}, s'il {Level:plural one=\"n'y a aucun |Orbe Yin-Yang|\" other=\"y a moins de % |Orbes Yin-Yang|\"} dans la main, ajoutez {Level:plural one='un |Orbe Yin-Yang|' other='des |Orbes Yin-Yang|'} à la main{Level:plural one=\".\" other=\" jusqu'à ce qu'il y en ait %.\"}"
+          ]
+        },
+        "MoodEpiphany": {
+          "loc.pl.Brief": [
+            "W stanie |Olśnienia|, zyskaj {Mana} oraz dobierz kartę za każdą zagraną kartę.\nNa końcu tury {PlayerName:g} albo gdy zostanie {Count:plural one='zagrana % karta' few='zagrane % karty' many='zagranych % kart'}, wyjdź z |Olśnienia|.\n|Olśnienie| jest |Stanem Umysłu|, którego {PlayerName} może mieć jedynie jeden na raz.",
+            "W stanie |Olśnienia|, zyskaj {Mana} oraz dobierz kartę za każdą zagraną kartę.\nNa końcu tury {PlayerName:g} albo gdy zostanie {PlayCount:plural one='zagrana % karta' few='zagrane % karty' many='zagranych % kart'}, wyjdź z |Olśnienia|.\n|Olśnienie| jest |Stanem Umysłu|, którego {PlayerName} może mieć jedynie jeden na raz."
+          ]
+        },
+        "YouxiangMoonSe": {
+          "loc.vi.Name": [
+            "Phong Hoa Điểu Nguyệt",
+            "Hoa Điểu Phong Nguyệt"
+          ]
+        },
+        "YinyangQueenSe": {
+          "loc.fr.Brief": [
+            "L'effet de toutes les |Orbes Yin Yang| est augmenté de plusieurs fois.",
+            "L'effet de tous les |Orbes Yin Yang| est augmenté de plusieurs fois."
+          ],
+          "loc.fr.Description": [
+            "L'effet de toutes les |Orbes Yin Yang| est augmenté de {Level} fois.",
+            "L'effet de tous les |Orbes Yin Yang| est augmenté de {Level} fois."
+          ]
+        }
+      }
+    },
+    "UnitName": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "YinyangyuBlue": {
+          "loc.fr.Default": [
+            "Orbe Yin-Yang Bleue",
+            "Orbe Yin-Yang Bleu"
+          ]
+        }
+      }
+    }
+  },
+  "files": {
+    "added": [
+      "assets/AA/UI/StatusEffects/1.Core/EnemyVulnerable.webp"
+    ],
+    "changed": [
+      "config/PieceConfig.json",
+      "config/StatusEffectConfig.json",
+      "loc/en/Card.yaml",
+      "loc/es/Card.yaml",
+      "loc/es/Common.yaml",
+      "loc/es/EnemyUnit.yaml",
+      "loc/es/Stage.yaml",
+      "loc/fr/Card.yaml",
+      "loc/fr/Common.yaml",
+      "loc/fr/EnemyUnit.yaml",
+      "loc/fr/Keyword.yaml",
+      "loc/fr/Stage.yaml",
+      "loc/fr/StatusEffect.yaml",
+      "loc/fr/UnitName.yaml",
+      "loc/ja/Card.yaml",
+      "loc/pl/Card.yaml",
+      "loc/pl/Dialogs/Adventure/Debut.yaml",
+      "loc/pl/Dialogs/Adventure/EternityAscension.yaml",
+      "loc/pl/Dialogs/Adventure/JunkoColorless.yaml",
+      "loc/pl/Dialogs/Adventure/KaguyaVersusMokou.yaml",
+      "loc/pl/Exhibit.yaml",
+      "loc/pl/Stage.yaml",
+      "loc/pl/StatusEffect.yaml",
+      "loc/ru/Stage.yaml",
+      "loc/vi/Card.yaml",
+      "loc/vi/StatusEffect.yaml",
+      "src/LBoL.Core/LBoL.Core/Exhibit.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.EnemyUnits.Character/Long.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Adventure/Dahuoji.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Adventure/IdolTshirt.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Adventure/PulpFiction.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/Baota.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/BoliHufu.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/Bumengwang.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/Chaidao.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/ChaojiMogu.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/ChuRenou.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/Cookie.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/Fengrenji.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/GanzhuYao.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/Guangjian.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/Heilianhua.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/Jiaobu.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/Modaoshu.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/Pingguo.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/Putao.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/Shanbibu.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/SunhuaiHufu.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/Taozi.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/TiangouShanzi.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/Tnt.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/WanglingTideng.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/YueYuyi.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/ZhangchibangQiu.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/Zijing.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/Zixingche.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Shining/AizheHongshi.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Shining/AliceU.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Shining/CirnoU.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Shining/HouhuMen.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Shining/HuashanBaiyaosheng.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Shining/KoishiG.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Shining/MarisaB.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Shining/PiaoliangPanzi.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Shining/ShijieSuipian.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Shining/TianwenWangyuanjing.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Shining/Yuerang.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits/KongZhanpinhe.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Widgets/ExhibitWidget.cs"
+    ],
+    "removed": [],
+    "renamed": []
+  }
+}

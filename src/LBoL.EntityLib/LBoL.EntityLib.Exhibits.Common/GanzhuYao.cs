@@ -56,6 +56,13 @@ public sealed class GanzhuYao : Exhibit
 	protected override void OnEnterBattle()
 	{
 		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
+		HandleBattleEvent(Battle.Player.TurnEnded, (UnitEventArgs _) =>
+		{
+			if (Counter == 1)
+			{
+				Blackout = true;
+			}
+		});
 	}
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs args)

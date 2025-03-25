@@ -11,7 +11,10 @@ public sealed class Cookie : Exhibit
 	{
 		GameRun.GainMaxHp(Value1);
 		GameRun.HealToMaxHp(triggerVisual: true, "Cookie");
-		IsPermanentBlackout = true;
+	}
+
+	protected override void OnEnterBattle()
+	{
 		Blackout = true;
 	}
 }

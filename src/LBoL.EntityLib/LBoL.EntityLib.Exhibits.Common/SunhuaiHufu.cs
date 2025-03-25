@@ -47,6 +47,10 @@ public sealed class SunhuaiHufu : Exhibit
 	protected override void OnEnterBattle()
 	{
 		ReactBattleEvent(Battle.BattleStarted, OnBattleStarted);
+		HandleBattleEvent(Battle.Player.TurnEnded, (UnitEventArgs _) =>
+		{
+			Blackout = true;
+		});
 	}
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs args)
@@ -57,7 +61,6 @@ public sealed class SunhuaiHufu : Exhibit
 			NotifyActivating();
 			yield return new ApplyStatusEffectAction<Firepower>(Owner, level);
 			yield return new ApplyStatusEffectAction<Spirit>(Owner, level);
-			Blackout = true;
 		}
 	}
 

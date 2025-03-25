@@ -22,6 +22,5 @@ public sealed class AliceU : ShiningExhibit
 			yield return new AddDollSlotAction(1);
 		}
 		yield return new AddDollAction(Library.CreateDoll<Shanghai>());
-		Blackout = true;
 	}
 }

@@ -7,7 +7,6 @@ public sealed class KongZhanpinhe : Exhibit
 {
 	protected override void OnGain(PlayerUnit player)
 	{
-		IsPermanentBlackout = true;
 		Blackout = true;
 	}
 }

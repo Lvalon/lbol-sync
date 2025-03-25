@@ -28,6 +28,7 @@ public sealed class Dahuoji : Exhibit
 	{
 		Counter = 0;
 		ReactBattleEvent(Battle.Player.StatisticalTotalDamageDealt, OnStatisticalDamageDealt);
+		Active = true;
 	}
 
 	private IEnumerable<BattleAction> OnStatisticalDamageDealt(StatisticalDamageEventArgs args)
@@ -54,12 +55,14 @@ public sealed class Dahuoji : Exhibit
 				yield return new ApplyStatusEffectAction<Vulnerable>(unit2, null, duration);
 				Counter = 1;
 				Blackout = true;
+				Active = false;
 			}
 		}
 	}
 
 	protected override void OnLeaveBattle()
 	{
+		Active = false;
 		Blackout = false;
 	}
 }

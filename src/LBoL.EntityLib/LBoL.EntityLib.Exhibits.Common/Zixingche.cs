@@ -28,6 +28,6 @@ public sealed class Zixingche : Exhibit
 
 	protected override void OnLeaveBattle()
 	{
-		Blackout = true;
+		Blackout = false;
 	}
 }

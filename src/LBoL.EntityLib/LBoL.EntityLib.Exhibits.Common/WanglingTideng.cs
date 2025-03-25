@@ -23,12 +23,14 @@ public sealed class WanglingTideng : Exhibit
 
 	protected override void OnEnterBattle()
 	{
+		Active = true;
 		HandleBattleEvent(Battle.BattleStarted, OnBattleStarted);
 		HandleBattleEvent(Battle.Player.DamageTaking, OnPlayerDamageTaking);
 	}
 
 	protected override void OnLeaveBattle()
 	{
+		Active = false;
 		Blackout = false;
 	}
 

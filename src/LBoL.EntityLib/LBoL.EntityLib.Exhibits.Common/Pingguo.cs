@@ -10,7 +10,6 @@ public sealed class Pingguo : Exhibit
 	protected override void OnGain(PlayerUnit player)
 	{
 		GameRun.GainMaxHp(Value1);
-		IsPermanentBlackout = true;
 		Blackout = true;
 	}
 }

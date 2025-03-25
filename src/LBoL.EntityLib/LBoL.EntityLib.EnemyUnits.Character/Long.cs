@@ -123,7 +123,7 @@ public sealed class Long : EnemyUnit
 
 	private IEnumerable<BattleAction> SpellActions()
 	{
-		foreach (BattleAction item in AttackActions(null, Gun3, Damage3 + 4 * LightLevel, 1, isAccuracy: true))
+		foreach (BattleAction item in AttackActions(null, Gun3, Damage3, 1, isAccuracy: true))
 		{
 			yield return item;
 		}
