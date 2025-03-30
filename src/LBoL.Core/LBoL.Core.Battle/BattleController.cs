@@ -1984,9 +1984,9 @@ public class BattleController
 		{
 			return;
 		}
-		foreach (ManaFreezer item3 in list.Where((ManaFreezer card) => card.FreezeLevel > ManaFreezeLevel))
+		foreach (ManaFreezer item3 in list)
 		{
-			ManaFreezeLevel = item3.FreezeLevel;
+			ManaFreezeLevel = Math.Max(item3.FreezeLevel, ManaFreezeLevel);
 		}
 	}
 }

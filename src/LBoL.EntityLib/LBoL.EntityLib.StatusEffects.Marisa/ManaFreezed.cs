@@ -23,8 +23,21 @@ public sealed class ManaFreezed : StatusEffect
 		HandleOwnerEvent(Battle.CardsAddedToHand, OnAddCard);
 		HandleOwnerEvent(Battle.CardsAddedToExile, OnAddCard);
 		HandleOwnerEvent(Battle.CardsAddedToDrawZone, OnAddCardToDraw);
+		HandleOwnerEvent(Battle.CardTransformed, OnCardTransformed);
 		HandleOwnerEvent(Battle.Player.TurnStarting, OnTurnStarting);
 		HandleOwnerEvent(Battle.CardUsed, OnCardUsed);
+	}
+
+	private void OnAddCard(CardsEventArgs args)
+	{
+		if (Active)
+		{
+			Card[] cards = args.Cards;
+			for (int i = 0; i < cards.Length; i++)
+			{
+				cards[i].AuraCost += Mana;
+			}
+		}
 	}
 
 	private void OnAddCardToDraw(CardsAddingToDrawZoneEventArgs args)
@@ -39,15 +52,11 @@ public sealed class ManaFreezed : StatusEffect
 		}
 	}
 
-	private void OnAddCard(CardsEventArgs args)
+	private void OnCardTransformed(CardTransformEventArgs args)
 	{
 		if (Active)
 		{
-			Card[] cards = args.Cards;
-			for (int i = 0; i < cards.Length; i++)
-			{
-				cards[i].AuraCost += Mana;
-			}
+			args.DestinationCard.AuraCost += Mana;
 		}
 	}
 

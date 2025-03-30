@@ -26,6 +26,7 @@ public sealed class TimeIsLimited : StatusEffect
 		HandleOwnerEvent(Battle.CardsAddedToHand, OnAddCard);
 		HandleOwnerEvent(Battle.CardsAddedToExile, OnAddCard);
 		HandleOwnerEvent(Battle.CardsAddedToDrawZone, OnAddCardToDraw);
+		HandleOwnerEvent(Battle.CardTransformed, OnCardTransformed);
 		ReactOwnerEvent(Battle.AllEnemyTurnStarting, OnAllEnemyTurnStarting);
 	}
 
@@ -66,6 +67,11 @@ public sealed class TimeIsLimited : StatusEffect
 		{
 			cards[i].AuraCost += Mana;
 		}
+	}
+
+	private void OnCardTransformed(CardTransformEventArgs args)
+	{
+		args.DestinationCard.AuraCost += Mana;
 	}
 
 	private IEnumerable<BattleAction> OnAllEnemyTurnStarting(GameEventArgs args)

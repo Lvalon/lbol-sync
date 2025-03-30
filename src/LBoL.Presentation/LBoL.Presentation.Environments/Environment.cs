@@ -112,21 +112,13 @@ public class Environment : MonoBehaviour
 
 	private static async UniTask SetSpineAnimationTask()
 	{
-		bool setting = true;
-		while (setting)
+		await UniTask.WaitUntil(() => State != null);
+		ExposedList<Spine.Animation> animations = State.Data.SkeletonData.Animations;
+		int num = 0;
+		foreach (Spine.Animation item in animations.Where((Spine.Animation anime) => anime.Name.Contains("idle")))
 		{
-			if (State != null)
-			{
-				ExposedList<Spine.Animation> animations = State.Data.SkeletonData.Animations;
-				int num = 0;
-				foreach (Spine.Animation item in animations.Where((Spine.Animation anime) => anime.Name.Contains("idle")))
-				{
-					State.SetAnimation(num, item, loop: true);
-					num++;
-				}
-				setting = false;
-			}
-			await UniTask.NextFrame();
+			State.SetAnimation(num, item, loop: true);
+			num++;
 		}
 	}
 

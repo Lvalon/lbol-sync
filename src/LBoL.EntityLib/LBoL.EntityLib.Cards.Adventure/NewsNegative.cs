@@ -11,7 +11,7 @@ namespace LBoL.EntityLib.Cards.Adventure;
 [UsedImplicitly]
 public sealed class NewsNegative : Card
 {
-	public override bool NegativeCard => true;
+	public override bool Negative => true;
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{

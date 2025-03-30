@@ -44,7 +44,8 @@ public sealed class Drowning : StatusEffect
 
 	private IEnumerable<BattleAction> OnEnemyDied(DieEventArgs args)
 	{
-		if (!Battle.BattleShouldEnd && args.Unit is WaterGirl)
+		BattleController battle = Battle;
+		if ((battle == null || !battle.BattleShouldEnd) && args.Unit is WaterGirl)
 		{
 			yield return new RemoveStatusEffectAction(this);
 		}

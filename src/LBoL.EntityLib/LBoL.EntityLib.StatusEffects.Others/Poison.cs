@@ -20,21 +20,6 @@ public sealed class Poison : StatusEffect
 		{
 			ReactOwnerEvent(Owner.TurnStarted, OnPlayerTurnStarted);
 		}
-		Highlight = Level >= Owner.Hp;
-		HandleOwnerEvent(Owner.HealingReceived, (HealEventArgs _) =>
-		{
-			Highlight = Level >= Owner.Hp;
-		});
-		HandleOwnerEvent(Owner.DamageReceived, (DamageEventArgs _) =>
-		{
-			Highlight = Level >= Owner.Hp;
-		});
-	}
-
-	public override bool Stack(StatusEffect other)
-	{
-		Highlight = Level >= Owner.Hp;
-		return base.Stack(other);
 	}
 
 	private IEnumerable<BattleAction> OnAllEnemyTurnStarted(GameEventArgs args)

@@ -184,7 +184,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 
 	private IReadOnlyList<Vector2Int> _resolutions;
 
-	private const float RecommendMaster = 80f;
+	private const float RecommendMaster = 50f;
 
 	private const float RecommendMusic = 50f;
 
@@ -485,8 +485,8 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 
 	public void UI_RecommendVolume()
 	{
-		masterVolumeSlider.value = 0.8f;
-		InternalSetMasterVolume(0.8f);
+		masterVolumeSlider.value = 0.5f;
+		InternalSetMasterVolume(0.5f);
 		bgmVolumeSlider.value = 0.5f;
 		InternalSetBgmVolume(0.5f);
 		uiVolumeSlider.value = 1f;

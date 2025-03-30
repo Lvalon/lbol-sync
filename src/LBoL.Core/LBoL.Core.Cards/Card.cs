@@ -798,9 +798,9 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 	{
 		get
 		{
-			if (CanUpgrade && CardType != CardType.Misfortune)
+			if (CanUpgrade)
 			{
-				return CardType != CardType.Status;
+				return Positive;
 			}
 			return false;
 		}
@@ -812,7 +812,16 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 
 	public virtual bool ShuffleToBottom => false;
 
-	public virtual bool NegativeCard => false;
+	public bool Positive => !Negative;
+
+	public virtual bool Negative
+	{
+		get
+		{
+			CardType cardType = CardType;
+			return cardType == CardType.Status || cardType == CardType.Misfortune;
+		}
+	}
 
 	public bool IsPlayerCard
 	{
@@ -1804,6 +1813,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		{
 			throw new InvalidOperationException("Cannot leave battle while not in battle");
 		}
+		AuraCost = ManaGroup.Empty;
 		OnLeaveBattle();
 		_handlerHolder.ClearEventHandlers();
 		Battle = null;

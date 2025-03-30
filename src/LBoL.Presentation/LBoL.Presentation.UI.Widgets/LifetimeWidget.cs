@@ -38,11 +38,15 @@ public class LifetimeWidget : MonoBehaviour
 
 	private const float FADE_TIME = 0.55f;
 
-	private Dictionary<string, RectTransform> _characterLine = new Dictionary<string, RectTransform>();
+	private Dictionary<string, (RectTransform rect, CharacterLifetimeWidget widget)> _characterLine = new Dictionary<string, (RectTransform, CharacterLifetimeWidget)>();
 
 	private int _order;
 
 	private RectTransform _parentRect;
+
+	private string _nameKey;
+
+	private bool _noDataHint;
 
 	public float TargetHeight => isOnClickExpand ? (95 + 60 * _order) : 90;
 
@@ -62,12 +66,17 @@ public class LifetimeWidget : MonoBehaviour
 
 	public void UpdateCharacterStatus(Dictionary<string, string> status)
 	{
+		nameTmp.text = ("Lifetime." + _nameKey).Localize() + " " + (_noDataHint ? "<sprite=\"TextIcon\" name=\"Info\">" : "");
 		foreach (KeyValuePair<string, string> item in status)
 		{
-			if (_characterLine.ContainsKey(item.Key))
+			if (_characterLine.TryGetValue(item.Key, out (RectTransform, CharacterLifetimeWidget) value))
 			{
-				_characterLine[item.Key].GetComponent<CharacterLifetimeWidget>().SetValue(item.Value);
+				value.Item2.SetValue(item.Value);
 			}
+		}
+		foreach (KeyValuePair<string, (RectTransform, CharacterLifetimeWidget)> item2 in _characterLine)
+		{
+			item2.Value.Item2.Refresh();
 		}
 	}
 
@@ -82,8 +91,8 @@ public class LifetimeWidget : MonoBehaviour
 			RectTransform rectTransform = Object.Instantiate(characterLifetimeTemplate, characterList);
 			rectTransform.gameObject.SetActive(value: true);
 			CharacterLifetimeWidget component = rectTransform.GetComponent<CharacterLifetimeWidget>();
-			component.SetName(item.Name);
-			_characterLine.Add(item.Id, rectTransform);
+			component.SetTitle(item, isOld: false);
+			_characterLine.Add(item.Id, (rectTransform, component));
 			component.Order = _order;
 			_order++;
 			rectTransform.gameObject.GetOrAddComponent<CanvasGroup>().alpha = 0f;
@@ -102,22 +111,22 @@ public class LifetimeWidget : MonoBehaviour
 		RectTransform component = GetComponent<RectTransform>();
 		arrowRect.DORotate(new Vector3(0f, 0f, TargetArrowRectZRotation), 0.1375f).SetEase(Ease.OutCubic).SetDelay(isOnClickExpand ? 0f : 0.165f);
 		bool currentExpand = isOnClickExpand;
-		foreach (KeyValuePair<string, RectTransform> pair in _characterLine)
+		foreach (KeyValuePair<string, (RectTransform, CharacterLifetimeWidget)> pair in _characterLine)
 		{
-			CanvasGroup component2 = pair.Value.GetComponent<CanvasGroup>();
+			CanvasGroup component2 = pair.Value.Item1.GetComponent<CanvasGroup>();
 			float num = 0.04125f;
-			int order = pair.Value.GetComponent<CharacterLifetimeWidget>().Order;
+			int order = pair.Value.Item2.Order;
 			float delay = (isOnClickExpand ? ((float)order * num) : (0.28599998f - (float)order * num));
 			if (currentExpand)
 			{
-				pair.Value.gameObject.SetActive(value: true);
+				pair.Value.Item1.gameObject.SetActive(value: true);
 			}
-			DOTween.Sequence().Join(component2.DOFade(isOnClickExpand ? 1f : 0f, 0.275f).SetDelay(delay).SetEase(Ease.OutCubic)).Join(pair.Value.DOLocalMoveX(isOnClickExpand ? 0f : (100f * (float)((order % 2 != 0) ? 1 : (-1))), 0.275f).SetDelay(delay).SetEase(Ease.OutCubic))
+			DOTween.Sequence().Join(component2.DOFade(isOnClickExpand ? 1f : 0f, 0.275f).SetDelay(delay).SetEase(Ease.OutCubic)).Join(pair.Value.Item1.DOLocalMoveX(isOnClickExpand ? 0f : (100f * (float)((order % 2 != 0) ? 1 : (-1))), 0.275f).SetDelay(delay).SetEase(Ease.OutCubic))
 				.OnComplete(() =>
 				{
 					if (!currentExpand)
 					{
-						pair.Value.gameObject.SetActive(value: false);
+						pair.Value.Item1.gameObject.SetActive(value: false);
 					}
 				});
 		}
@@ -141,6 +150,8 @@ public class LifetimeWidget : MonoBehaviour
 
 	public void Initialize(string nameKey, bool noDataHint = false, bool oldDataHint = false)
 	{
+		_nameKey = nameKey;
+		_noDataHint = noDataHint;
 		nameTmp.text = ("Lifetime." + nameKey).Localize() + " " + (noDataHint ? "<sprite=\"TextIcon\" name=\"Info\">" : "");
 		if (noDataHint)
 		{
@@ -151,9 +162,9 @@ public class LifetimeWidget : MonoBehaviour
 			RectTransform rectTransform = Object.Instantiate(characterLifetimeTemplate, characterList);
 			rectTransform.gameObject.SetActive(value: true);
 			CharacterLifetimeWidget component = rectTransform.GetComponent<CharacterLifetimeWidget>();
-			component.SetName("Lifetime.OldData".Localize());
+			component.SetTitle(null, isOld: true);
 			component.SetValue(Singleton<GameMaster>.Instance.CurrentProfile.BluePoint.ToString());
-			_characterLine.Add("OldData", rectTransform);
+			_characterLine.Add("OldData", (rectTransform, component));
 			component.Order = _order;
 			_order++;
 			rectTransform.gameObject.GetOrAddComponent<CanvasGroup>().alpha = 0f;

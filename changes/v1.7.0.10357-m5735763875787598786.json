@@ -1,0 +1,930 @@
+{
+  "version": "1.7.0.10357",
+  "build": "",
+  "previous": "v1.7.0.10331-m6109287523724175447",
+  "entities": {
+    "Card": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "DoubleJiejie": {
+          "loc.ja.Description": [
+            "{Damage}ダメージを与える。\n{PlayerName}に|バリア|をある場合、ダメージを{Value1}回与える。",
+            "{Damage}ダメージを与える。\n{PlayerName}が|バリア|を持っている場合、ダメージを{Value1}回与える。"
+          ]
+        },
+        "Jinfuzhen": {
+          "loc.ja.Description": [
+            "{Damage}ダメージを与える。\n{PlayerName}に|バリア|をある場合、|弱体|{Value1}を与える。",
+            "{Damage}ダメージを与える。\n{PlayerName}が|バリア|を持っている場合、|弱体|{Value1}を与える。"
+          ]
+        },
+        "GapLady": {
+          "loc.ru.Description": [
+            "Отнимает {Value1} здоровья.\nДобавляет {Mana}.\nВозьмите {Value2} карты.",
+            "Отнимает {Value1} здоровья.\nДаёт {Mana}.\nВозьмите {Value2} карты."
+          ]
+        },
+        "TimeMagic": {
+          "loc.ja.DetailText": [
+            "候補となるカードは合計コストや色、キャラクターの制限を受けない。\n{SelfName}は候補にならない。\n{SelfName}を複数回使用した場合、候補の数や選択回数は増加せず、選んだカードの入手枚数が増加する。",
+            "候補となるカードは合計コストや色、キャラクターの制限を受けない。\n{SelfName}は候補にならない。\n{SelfName}を複数回使用した場合、選択可能な枚数のみが増加し、候補の数や選択したカードの入手枚数は増加しない。"
+          ],
+          "loc.ru.Description": [
+            "Выберите {Value1} из {Value2} |p:абсолютно случайных| Редких карт{Value1:plural one='ы' other=''} с верха стопки добора. {Value1:plural one='Она получает' other='Они получают'} |Изгнание| и |Эфирность|, и мана любого цвета может быть использована для оплаты {Level:plural one='её цены' other='их цены'}, к тому же уменьшенной на {Mana}.\nПовторите этот эффект в начале каждого Доп. хода.",
+            "Выберите {Value1} из {Value2} |p:абсолютно случайных| Редких карт{Value1:plural one='у' other='ы'} с верха стопки добора. {Value1:plural one='Она получает' other='Они получают'} |Изгнание| и |Эфирность|, и мана любого цвета может быть использована для оплаты {Level:plural one='её цены' other='их цены'}, к тому же уменьшенной на {Mana}.\nПовторите этот эффект в начале каждого Доп. хода."
+          ]
+        },
+        "PlayWithWaste": {
+          "loc.en.Name": [
+            "Neighbours from Hell",
+            "Neighbors from Hell"
+          ]
+        },
+        "KoishiAttackG": {
+          "loc.pl.Name": [
+            "Podwójna Heliksa",
+            "Podwójna Helisa"
+          ]
+        },
+        "KoishiDrawTop": {
+          "loc.pl.Description": [
+            "Dobierz {Value1:plural one='% kartę' few='% karty' many='% kart'}.\n|Ulepsz| {Value2:plural one='% kartę' few='% karty' many='% kart'} w ręce i umieść {Value1} na wierzch stosu doboru.",
+            "Dobierz {Value1:plural one='% kartę' few='% karty' many='% kart'}.\n|Ulepsz| {Value2:plural one='% kartę' few='% karty' many='% kart'} w ręce i umieść {Value2} na wierzch stosu doboru."
+          ],
+          "loc.ru.Description": [
+            "Возьмите {Value1} карт{Value1:plural one='у' other='ы'}.\nПоложите {Value2} карт{Value2:plural one='у' other='ы'} из руки на верх стопки добора и |Улучшите| их.",
+            "Возьмите {Value1} карт{Value1:plural one='у' other='ы'}.\nПоложите {Value2} карт{Value2:plural one='у' other='ы'} из руки на верх стопки добора и |Улучшите| {Value2:plural one='её' other='их'}."
+          ]
+        },
+        "KoishiDance": {
+          "loc.pl.Description": [
+            "Zyskaj {Block} |Bloku|.\nZadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\nWykonaj |Atak Kartą Reakcji|.",
+            "Zyskaj {Block} |Bloku|.\nZadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'} wszystkim wrogom.\nWykonaj |Atak Kartą Reakcji|."
+          ]
+        },
+        "PassionVulnerable": {
+          "loc.pl.UpgradedDescription": [
+            "|W stanie Pasji|: Nałóż {Value1} |Wraźliwości| oraz {Level:plural one='% |Namiar|' few='% |Namiary|' many='% |Namiarów|'}.\nW przeciwnym razie, wejdź w stan |Pasji|.",
+            "|W stanie Pasji|: Nałóż {Value1} |Wraźliwości| oraz {Value2:plural one='% |Namiar|' few='% |Namiary|' many='% |Namiarów|'} na wszystkich wrogów.\nW przeciwnym razie, wejdź w stan |Pasji|."
+          ]
+        },
+        "KoishiDrawTopCards": {
+          "loc.en.Description": [
+            "Look at the top {Value1} cards of the draw pile. Choose one to leave in the draw pile and draw the others.",
+            "Look at the top {Value1} cards of the draw pile. Choose one to leave in the draw pile and put the others into the hand."
+          ],
+          "loc.es.Description": [
+            "Mira las {Value1} primeras cartas de la pila de robo. Elige una para dejarla en la pila de robo y roba las demás.",
+            "Mira las {Value1} primeras cartas de la pila de robo. Elige una para dejarla en la pila de robo y coloca las demás a la mano."
+          ],
+          "loc.fr.Description": [
+            "Regardez {Value1:plural one='la carte' other='les % cartes'} du dessus de la pioche. Choisissez-en une à laisser dans la pioche et piochez les autres.",
+            "Regardez {Value1:plural one='la carte' other='les % cartes'} du dessus de la pile. Choisissez-en une à laisser sur la pile et placez les autres dans la main."
+          ],
+          "loc.ja.Description": [
+            "山札の上から{Value1}枚のカードを見る。山札に残すカードを1枚選び、残りを全て引く。",
+            "山札の上から{Value1}枚のカードを見る。山札に残すカードを1枚選び、残りを全て手札に加える。"
+          ],
+          "loc.ru.Description": [
+            "Взгляните на верхние {Value1} карты стопки добора. Выберите одну, чтобы оставить в стопке, и возьмите другие.",
+            "Взгляните на верхние {Value1} карты стопки добора. Выберите одну, чтобы оставить в стопке, и поместите другие в руку."
+          ],
+          "loc.zh-Hans.Description": [
+            "展示抽牌堆顶的 {Value1} 张牌，选择一张置于原处，抽取剩余的牌。",
+            "展示抽牌堆顶的 {Value1} 张牌，选择一张置于原处，将其余的牌移入手中。"
+          ]
+        },
+        "KoishiTouying": {
+          "loc.pl.Description": [
+            "Zyskaj {Mana}.\nWybierz jedną z {Value1} losowych kart aby dodać ją do ręki. Ma ona |Dopełnienie|, |Wygnanie| oraz |Eteryczność|.\nTe karty mają całkowity koszt co najmniej {Value2}.",
+            "Zyskaj {Mana}.\nWybierz jedną z {Value1} losowych kart aby dodać ją do ręki. Ma ona |Dopełnienie|, |Wygnanie| oraz |Eteryczność|.\nCałkowity koszt każdej z kart wynosi co najmniej {Value2}."
+          ]
+        },
+        "BlueZeroAttack": {
+          "loc.pl.Name": [
+            "Odpływ",
+            "Cięcie Wodą"
+          ]
+        },
+        "WaterPrincess": {
+          "loc.es.Description": [
+            "Gana {Shield} de |Barrera|.\nPor cada carta en la mano, aumenta la |Barrera| de {SelfName} por {Value1}. (|Barrera| total: {Special})\n|Debut|: Agrega una |Salpicadura| a la mano.",
+            "Gana {Shield} de |Barrera|.\nPor cada carta en la mano, aumenta la |Barrera| de {SelfName} por {Value1}. (|Barrera| total: {Special})\n|Debut|: Agrega un |Rocío| a la mano."
+          ],
+          "loc.es.ExtraDescription1": [
+            "Gana {Shield} de |Barrera|.\nPor cada carta en la mano, {SelfName} da {Value1} más de |Barrera|. (|Barrera| total: {Special})\n|d:Debut: Agrega una |Salpicadura| a la mano.|",
+            "Gana {Shield} de |Barrera|.\nPor cada carta en la mano, {SelfName} da {Value1} más de |Barrera|. (|Barrera| total: {Special})\n|d:Debut: Agrega un Rocío a la mano.|"
+          ],
+          "loc.es.NonbattleDescription": [
+            "Por cada carta en la mano, gana {Value1} de |Barrera|.\n|Debut|: Agrega una |Salpicadura| a la mano.",
+            "Por cada carta en la mano, gana {Value1} de |Barrera|.\n|Debut|: Agrega una |Rocío| a la mano."
+          ]
+        },
+        "DoremyDuplicate": {
+          "loc.es.Name": [
+            "Perdido en el Paraíso",
+            "Perderse en los Sueños"
+          ]
+        },
+        "XiaoemoBook": {
+          "loc.es.Description": [
+            "|Exilia| una carta de la mano.\nRoba {Value1:plural one='% carta' other='% cartas'}.\n|Debut|: Agrega un |Ocultismo| a la mano.",
+            "|Exilia| una carta de la mano.\nRoba {Value1:plural one='% carta' other='% cartas'}.\n|Debut|: Agrega una |Penumbra| a la mano."
+          ],
+          "loc.es.ExtraDescription1": [
+            "|Exilia| una carta de la mano.\nRoba {Value1:plural one='% carta' other='% cartas'}.\n|d:Debut: Agrega un Ocultismo a la mano.|",
+            "|Exilia| una carta de la mano.\nRoba {Value1:plural one='% carta' other='% cartas'}.\n|d:Debut: Agrega una Penumbra a la mano.|"
+          ]
+        },
+        "YinglangHowl": {
+          "loc.es.FlavorText": [
+            "Esta vez, no viene con Pelaje de Lobo.",
+            "Esta vez, no viene con Pelo de Lobo."
+          ],
+          "loc.es.Name": [
+            "Aullido de Luna Llena",
+            "Aullar a la Luna Llena"
+          ]
+        },
+        "LeiguAttack": {
+          "loc.en.FlavorText": [
+            "Hope your neighbours don't like this.",
+            "Hope your neighbors don't like this."
+          ],
+          "loc.es.Name": [
+            "Tambor de Taiko",
+            "Taiko de Trueno Pesado"
+          ]
+        },
+        "SuikaBigball": {
+          "loc.es.Name": [
+            "Bomba de Energia Oni",
+            "Bomba de Energía Oni"
+          ]
+        },
+        "PrismriverRed": {
+          "loc.es.Description": [
+            "Gana {Mana}.\nRoba {Value1:plural one='% carta' other='% cartas'}.\nAgrega {Light} |{Light:plural one='Luz Estelar Glamurosa' other='Luces Estelares Glamurosas'}| a la pila de descarte.",
+            "Gana {Mana}.\nRoba {Value1:plural one='% carta' other='% cartas'}.\nAgrega {Light} |{Light:plural one='Luz Estelar Glamorosa' other='Luces Estelares Glamorosas'}| a la pila de descarte."
+          ],
+          "loc.es.ExtraDescription1": [
+            "Gana {Mana}.\nRoba {Value1:plural one='% carta' other='% cartas'}.\nAgrega {Light} |{Light:plural one='Luz Estelar Glamurosa' other='Luces Estelares Glamurosas'}| a la pila de descarte.\n|d:Debut: Gana {Value2} <sprite=\"Point\" name=\"Power\">.|",
+            "Gana {Mana}.\nRoba {Value1:plural one='% carta' other='% cartas'}.\nAgrega {Light} |{Light:plural one='Luz Estelar Glamorosa' other='Luces Estelares Glamorosas'}| a la pila de descarte.\n|d:Debut: Gana {Value2} <sprite=\"Point\" name=\"Power\">.|"
+          ],
+          "loc.es.UpgradedDescription": [
+            "Gana {Mana}.\nRoba {Value1:plural one='% carta' other='% cartas'}.\nAgrega {Light} |{Light:plural one='Luz Estelar Glamurosa' other='Luces Estelares Glamurosas'}| a la pila de descarte.\n|Debut|: Gana {Value2} <sprite=\"Point\" name=\"Power\">.",
+            "Gana {Mana}.\nRoba {Value1:plural one='% carta' other='% cartas'}.\nAgrega {Light} |{Light:plural one='Luz Estelar Glamorosa' other='Luces Estelares Glamorosas'}| a la pila de descarte.\n|Debut|: Gana {Value2} <sprite=\"Point\" name=\"Power\">."
+          ]
+        },
+        "YongyiAttack": {
+          "loc.es.Name": [
+            "Oleadas Violentas y Furiosas",
+            "Ondas Violentas y Furiosas"
+          ]
+        },
+        "RangziSeed": {
+          "loc.en.FlavorText": [
+            "Our autumn is here at last!",
+            "Farmers: Our autumn is here at last!"
+          ],
+          "loc.es.FlavorText": [
+            "¡Por fin ha llegado nuestro otoño!",
+            "Granjeros: ¡Por fin ha llegado nuestro otoño!"
+          ],
+          "loc.ja.FlavorText": [
+            null,
+            "（　農）＜俺たちの秋はこれからだ！"
+          ],
+          "loc.pl.FlavorText": [
+            null,
+            "Farmerzy: To będzie nasza jesień!"
+          ],
+          "loc.vi.FlavorText": [
+            "(Nông) < Mùa thu của chúng ta chỉ vừa mới bắt đầu thôi!",
+            "(Nông dân) < Mùa thu của chúng ta cuối cùng cũng tới!"
+          ]
+        },
+        "YouxiangMoon": {
+          "loc.pl.FlavorText": [
+            "Również znane jako: Kachou Fuugetsu, Shoufuu Rougetsu.",
+            "Piękność natury,\nWyrasta z troski"
+          ]
+        },
+        "HuiyeAttack": {
+          "loc.pl.Description": [
+            "|Za Każdą Wydaną Manę Różnego Koloru|: Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'} wszystkim wrogom.\nJeżeli wydane zostało co najmniej {Value2} many, zwróć do {Value1:plural one='% karty' few='% kart' many='% kart'} ze stosu wygnania do ręki.",
+            "|Za każdą wydaną manę różnego koloru|: Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'} wszystkim wrogom.\nJeżeli wydane zostało co najmniej {Value2} many, zwróć do {Value1:plural one='% karty' few='% kart' many='% kart'} ze stosu wygnania do ręki."
+          ]
+        },
+        "UManaCard": {
+          "loc.es.Name": [
+            "Salpicadura",
+            "Rocío"
+          ]
+        },
+        "BManaCard": {
+          "loc.es.Name": [
+            "Ocultismo",
+            "Penumbra"
+          ]
+        },
+        "CManaCard": {
+          "loc.es.Name": [
+            "Puro",
+            "Pureza"
+          ]
+        },
+        "MoonSea": {
+          "loc.es.Description": [
+            "Gana {Block} de |Bloqueo|.\nAgrega un |Puro| a la mano.",
+            "Gana {Block} de |Bloqueo|.\nAgrega una |Pureza| a la mano."
+          ],
+          "loc.es.UpgradedDescription": [
+            "Gana {Block} de |Bloqueo|.\nAgrega un |Puro| o una |Salpicadura| a la mano.",
+            "Gana {Block} de |Bloqueo|.\nAgrega una |Pureza| o un |Rocío| a la mano."
+          ]
+        },
+        "CommonFire": {
+          "loc.es.UpgradedDescription": [
+            "Después de que {PlayerName} juega una carta común, gana {Value1} de |Poder Temporal|.\nAgrega un |Puro| a la mano.",
+            "Después de que {PlayerName} juega una carta común, gana {Value1} de |Poder Temporal|.\nAgrega una |Pureza| a la mano."
+          ]
+        },
+        "TianziRock": {
+          "loc.es.Name": [
+            "Muro de Bhaavaagra",
+            "Muro de Bhava-Agra"
+          ]
+        },
+        "SijiCard": {
+          "loc.es.Name": [
+            "Juicio de los Pecadores",
+            "Culpable o Inocente"
+          ]
+        },
+        "TannvCard": {
+          "loc.es.Name": [
+            "Invertir la Situación",
+            "Revertir la Situación"
+          ],
+          "loc.ja.FlavorText": [
+            null,
+            "異議あり！"
+          ]
+        },
+        "SanaeMiracle": {
+          "loc.es.Name": [
+            "Aparición de Estrellas al Mediodía",
+            "Aparición Diurna de Estrellas"
+          ]
+        },
+        "MogongAttack": {
+          "loc.es.Description": [
+            "Gana {Block} de |Bloqueo|.\nInflige {Damage} de daño.\n|Mientras esté en la mano|: Cada vez que se juega otra carta, aumenta el daño y |Bloqueo| de {SelfName} para igualar el daño base y |Bloqueo| de esa carta.",
+            "Gana {Block} de |Bloqueo|.\nInflige {Damage} de daño.\n|Mientras esté en la mano|: Cada vez que se juega otra carta, aumenta el daño y |Bloqueo| de {SelfName} para igualar el daño base y |Bloqueo| de esta carta."
+          ]
+        },
+        "MeilingWater": {
+          "loc.es.Name": [
+            "Formación de Última Resistencia",
+            "Formación de Defensa Final"
+          ]
+        },
+        "JunkoNightmare": {
+          "loc.es.Description": [
+            "Inflige {Damage} de daño a cada enemigo {Value1} {Value1:plural one='vez' other='veces'}.\n|Exilia| toda la mano. Agrega esa misma cantidad de |Puros| a la mano.",
+            "Inflige {Damage} de daño a cada enemigo {Value1} {Value1:plural one='vez' other='veces'}.\n|Exilia| toda la mano. Agrega esa misma cantidad de |Purezas| a la mano."
+          ],
+          "loc.es.UpgradedDescription": [
+            "Elige hasta {Value2} carta{Value2:plural one='' other='s'}.\nInflige {Damage} de daño a cada enemigo {Value1} {Value1:plural one='vez' other='veces'}.\n|Exilia| toda la mano, excepto la carta elegida. Agrega esa misma cantidad de |Puros| a la mano.",
+            "Elige hasta {Value2} carta{Value2:plural one='' other='s'}.\nInflige {Damage} de daño a cada enemigo {Value1} {Value1:plural one='vez' other='veces'}.\n|Exilia| toda la mano, excepto la carta elegida. Agrega esa misma cantidad de |Purezas| a la mano."
+          ]
+        },
+        "ReisenMana": {
+          "loc.es.Description": [
+            "Agrega 2 |Llamas| o 2 |Salpicaduras| a la mano.",
+            "Agrega 2 |Llamas| o 2 |Rocíos| a la mano."
+          ]
+        },
+        "HekaHellRain": {
+          "loc.es.FlavorText": [
+            "Combinando una \"Salpicadura\" y una \"Llama\" se producirá una lluvia que infligirá 4 de daño.",
+            "Combinando un \"Rocío\" y una \"Llama\" se producirá una lluvia que infligirá 4 de daño."
+          ]
+        },
+        "LilyChun": {
+          "loc.ja.FlavorText": [
+            null,
+            "「春ですよー！」"
+          ]
+        },
+        "SakuraBlade": {
+          "loc.es.Name": [
+            "Flores de Cerezo Deslumbrantes",
+            "Sakura Deslumbrante"
+          ]
+        },
+        "LimaoAttack": {
+          "loc.pl.Description": [
+            "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'} wszystkim wrogom.\nZyskaj {Mana}.\n|Przyrost|: Zyskaj dodatkowe {Mana}.",
+            "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'} wszystkim wrogom.\nZyskaj {GainMana}.\n|Przyrost|: Zyskaj dodatkowe {Mana}."
+          ]
+        },
+        "ModuoluoSeasons": {
+          "loc.es.Description": [
+            "Agrega aleatoriamente |Salpicaduras|, |Llamas| y |Flores de verano| a la mano hasta que este llena.",
+            "Agrega aleatoriamente |Rocíos|, |Llamas| y |Flores de verano| a la mano hasta que este llena."
+          ],
+          "loc.es.UpgradedDescription": [
+            "Gana {Value1} de |Poder|.\nAgrega aleatoriamente |Salpicaduras|, |Llamas| y |Flores de Verano| a la mano hasta que este llena.",
+            "Gana {Value1} de |Poder|.\nAgrega aleatoriamente |Rocíos|, |Llamas| y |Flores de Verano| a la mano hasta que este llena."
+          ]
+        },
+        "ToolWeak": {
+          "loc.es.Name": [
+            "Linterna",
+            "Flash"
+          ]
+        },
+        "ToolInvincible": {
+          "loc.es.Name": [
+            "Vestido de Ángel",
+            "Vestidura de Ángel"
+          ]
+        },
+        "WolfFur": {
+          "loc.es.Name": [
+            "Pelaje de Lobo",
+            "Pelos de Lobo"
+          ]
+        },
+        "Xingguang": {
+          "loc.es.FlavorText": [
+            "La luces moteadas de las estrellas rompió su concentración de {PlayerName}.",
+            "La luces moteadas de las estrellas rompió la concentración de {PlayerName}."
+          ],
+          "loc.es.Name": [
+            "Luz Estelar Glamurosa",
+            "Luz Estelar Glamorosa"
+          ]
+        },
+        "Jealousy": {
+          "loc.es.Name": [
+            "Celosa",
+            "Celos"
+          ]
+        },
+        "BefuddledLife": {
+          "loc.es.Name": [
+            "Perpleja",
+            "Confusión"
+          ]
+        },
+        "XiaosanJingxia": {
+          "loc.es.Name": [
+            "Asustada",
+            "Miedo"
+          ]
+        },
+        "MarisaForget": {
+          "loc.es.Name": [
+            "Olvidadiza",
+            "Olvido"
+          ]
+        },
+        "BuyPeace": {
+          "loc.es.Name": [
+            "Bancarrota",
+            "Extorsión"
+          ]
+        }
+      }
+    },
+    "Common": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Setting": {
+          "loc.zh-Hans.RecommendVolume": [
+            "推荐音量",
+            "默认音量"
+          ]
+        },
+        "System": {
+          "loc.pl.DoremyLevel": [
+            "Warstwa Snu",
+            "Warstwa Snu {0}"
+          ]
+        },
+        "MessageDialog": {
+          "loc.zh-Hans.EarlyAccess": [
+            "《东方光耀夜》处于抢先体验状态，一切设计都有可能改变。\n目前我们正在制作可用角色古明地恋和爱丽丝。\n更详细的游戏更新内容，请查看Steam公告。\n\n如果游玩过程中遇到问题，欢迎到 steam 社区或 QQ 群寻求帮助。\n官方交流群：209636617",
+            "《东方光耀夜》处于抢先体验状态，一切设计都有可能改变。\n目前我们正在制作故事模式和可用角色爱丽丝。\n更详细的游戏更新内容，请查看Steam公告。\n\n如果游玩过程中遇到问题，欢迎到 steam 社区或 QQ 群寻求帮助。\n官方交流群：209636617"
+          ]
+        },
+        "BattleHint": {
+          "loc.es.Mana": [
+            "Haz clic derecho en una carta para ver sus detalles. (Esto también funciona para la mayoría de los otros lugares en el juego donde se verán las cartas).\nUsar cartas cuesta maná. El coste de maná de la carta se muestra en la esquina superior derecha.\nHay 7 tipos de maná base: maná de color <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"G\">, Maná Incoloro <sprite=\"ManaSprite\" name=\"C\"> y <sprite=\"ManaSprite\" name=\"P\"> que puede rellenar cualquier requisito de coste de maná.\nLos costes genéricos como <sprite=\"ManaSprite\" name=\"2\"> se usan cualquier par de maná.",
+            "Haz clic derecho en una carta para ver sus detalles. (Esto también funciona para la mayoría de los otros lugares en el juego donde se verán las cartas).\nUsar cartas cuesta maná. El coste de maná de la carta se muestra en la esquina superior derecha.\nHay 7 tipos de maná base: maná de color <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"G\">, Maná Incoloro <sprite=\"ManaSprite\" name=\"C\"> y Maná Filosofal <sprite=\"ManaSprite\" name=\"P\"> que puede rellenar cualquier requisito de coste de maná.\nLos costes genéricos como <sprite=\"ManaSprite\" name=\"2\"> se usan cualquier par de maná."
+          ]
+        },
+        "ErrorChat": {
+          "loc.uk.LowMagic": [
+            null,
+            "Цій ляльці бракує Магії."
+          ]
+        },
+        "Chat": {
+          "loc.es.LongPaper": [
+            "¡Entrega especial para el {0}! ¡Lea todo los detalles!",
+            "¡Entrega especial sobre el {0}! ¡Lea todo los detalles!"
+          ],
+          "loc.pl.Scout": [
+            "Zbadać",
+            "Dron!"
+          ],
+          "loc.uk.LongPaper": [
+            null,
+            "Особлива посилка для {0:g}! Уважно усе прочитай!"
+          ],
+          "loc.uk.LongPaperPlayer": [
+            null,
+            "???\nХтось взагалі це читає?"
+          ],
+          "loc.uk.LongPlace": [
+            null,
+            "Твій Дім"
+          ]
+        }
+      }
+    },
+    "EnemyUnit": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Youmu": {
+          "loc.es.Move": [
+            [
+              "Flores de Cerezo Deslumbrantes",
+              "Espada Celestial",
+              "Cinco Marcas del Deva Moribundo",
+              "Espectro Humano",
+              "Corte del Eterno Futuro"
+            ],
+            [
+              "Sakura Deslumbrante",
+              "Espada Celestial",
+              "Cinco Marcas del Deva Moribundo",
+              "Espectro Humano",
+              "Corte del Eterno Futuro"
+            ]
+          ]
+        },
+        "DreamYoumu": {
+          "loc.es.Move": [
+            [
+              "Flores de Cerezo Deslumbrantes",
+              "Espada Celestial",
+              "Cinco Marcas del Deva Moribundo",
+              "Espectro Humano",
+              "Corte del Eterno Futuro"
+            ],
+            [
+              "Sakura Deslumbrante",
+              "Espada Celestial",
+              "Cinco Marcas del Deva Moribundo",
+              "Espectro Humano",
+              "Corte del Eterno Futuro"
+            ]
+          ]
+        },
+        "Koishi": {
+          "loc.uk.Move": [
+            [
+              "Несвідома Дія",
+              "Білосніжне Натхнення",
+              "Блакитне Натхнення",
+              "Чорнюще Натхнення",
+              "Багряне Натхнення",
+              "Зеленасте Натхнення",
+              "Серцебиття",
+              "Вишукана Троянда",
+              "Захист",
+              "Символ Кохання",
+              "Симфонія Сердець"
+            ],
+            [
+              "Несвідома Дія",
+              "Білосніжне Натхнення",
+              "Блакитне Натхнення",
+              "Чорнюще Натхнення",
+              "Багряне Натхнення",
+              "Зеленасте Натхнення",
+              "Серцебиття",
+              "Вишукана Троянда",
+              "Захист від Данмаку",
+              "Символ Кохання",
+              "Симфонія Сердець"
+            ]
+          ]
+        },
+        "Long": {
+          "loc.uk.Move": [
+            [
+              "Різноколірне Зореутворення",
+              "Веселковий Зорепад",
+              "Різнобарвне Просвітлення",
+              "Ясний та Спокійний Місячний Вітер",
+              "Йой, Мене Перемогли"
+            ],
+            [
+              "Різноколірне Зореутворення",
+              "Веселковий Зорепад",
+              "Різнобарвне Просвітлення",
+              "Ясний та Спокійний Місячний Вітер",
+              "Йой, Мене Перемогли",
+              "Видача Газет"
+            ]
+          ]
+        },
+        "Wangling": {
+          "loc.uk.Move": [
+            [
+              "Метелик Душі",
+              "Укриття"
+            ],
+            [
+              "Метелик Душі",
+              "Омана"
+            ]
+          ]
+        },
+        "Sanae": {
+          "loc.es.Move": [
+            [
+              "Esotérica",
+              "Puñaladas de Nueve Sílabas",
+              "Esotérica",
+              "Ritual Olvidado",
+              "Milagro",
+              "Aparición de Estrellas al Mediodía",
+              "Exterminación",
+              "Drenador de Poder Espiritual"
+            ],
+            [
+              "Esotérica",
+              "Puñaladas de Nueve Sílabas",
+              "Esotérica",
+              "Ritual Olvidado",
+              "Milagro",
+              "Aparición Diurna de Estrellas",
+              "Exterminación",
+              "Drenador de Poder Espiritual"
+            ]
+          ]
+        }
+      }
+    },
+    "Exhibit": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "MarisaB": {
+          "loc.es.Description": [
+            "Agrega {BaseMana} al maná base. Cartas exclusivas de |Marisa| se agregan al grupo de cartas.\nAl comienzo del primer turno de {PlayerName} en cada combate, agrega un |Ocultismo| a la mano.",
+            "Agrega {BaseMana} al maná base. Cartas exclusivas de |Marisa| se agregan al grupo de cartas.\nAl comienzo del primer turno de {PlayerName} en cada combate, agrega una |Penumbra| a la mano."
+          ]
+        },
+        "SakuyaU": {
+          "loc.uk.Description": [
+            "Додає {BaseMana} до загальної мани. Карти унікальні для |Сакуї| потрапляють до вибору карт.\nПід час {Value2:plural one='першого ходу' other='перших % ходів'} кожної битви, добираєш на {Value1:plural one='% карту' few='% карти' many='% карт'} більше при стадії добору.",
+            "Додає {BaseMana} до загальної мани. Карти унікальні для |Сакуї| потрапляють до вибору карт.\nПід час {Value2:plural one='першого ходу' other='перших % ходів'} кожної битви та додаткових ходів {PlayerName:g}, добираєш на {Value1:plural one='% карту' few='% карти' many='% карт'} більше під час стадії добору."
+          ]
+        },
+        "KoishiB": {
+          "loc.pl.Description": [
+            "Dodaje {BaseMana} do bazy many. Karty unikalne dla |Koishi| są dodane do puli kart.\nNa początku walki przeciwko Elitarnymi Wrogom albo Bossom, zyskaj {Value1} |Bariery|.\n|Załamane Światło| nie zadaje obrażeń.",
+            "Dodaje {BaseMana} do bazy many. Karty unikalne dla |Koishi| są dodane do puli kart.\nNa początku walki przeciwko Elitarnym Wrogom albo Bossom, zyskaj {Value1} |Bariery|.\n|Załamane Światło| nie zadaje obrażeń."
+          ]
+        },
+        "AliceU": {
+          "loc.uk.Description": [
+            null,
+            "Додає {BaseMana} до загальної мани. Карти унікальні для |Еліс| потрапляють до вибору карт.\nНа початку битви |Виставляє| |e:Шанхайську Ляльку|."
+          ],
+          "loc.uk.FlavorText": [
+            null,
+            "(Дизайн може бути змінено.)"
+          ],
+          "loc.uk.Name": [
+            null,
+            "Шанхайська Лялька"
+          ]
+        },
+        "AliceB": {
+          "loc.uk.Description": [
+            "Додає {BaseMana} до загальної мани. Карти унікальні для |Еліс| потрапляють до вибору карт.\n|Вигнання| |e:Ляльок Хоурай| завдає подвоєної шкоди.",
+            "Додає {BaseMana} до загальної мани. Карти унікальні для |Еліс| потрапляють до вибору карт.\nНа початку битви |Виставляє| |e:Ляльку Хоурай|."
+          ],
+          "loc.uk.Name": [
+            "Детонатор",
+            "Лялька Хоурай"
+          ]
+        },
+        "ZhanshuDaoliqi": {
+          "loc.uk.Description": [
+            "Карти Умінь коштують на {Mana} менше.",
+            "Під час битви, Карти Умінь коштують на {Mana} менше."
+          ]
+        },
+        "Yashemao": {
+          "loc.uk.Description": [
+            "Добираєш на {Value1:plural one='% карту' few='% карти' many='% карт'} більше під час фази добору.",
+            "Добираєш на {Value1:plural one='% карту' few='% карти' many='% карт'} більше під час стадії добору."
+          ]
+        },
+        "TiangouYuyi": {
+          "loc.uk.Description": [
+            "{PlayerName} може ігнорувати шляхи на мапі переходячи на наступний рівень, до {Counter} разів.",
+            "{PlayerName} може ігнорувати шляхи на мапі переходячи на наступний рівень, до {Counter} разів.\nНа початку першого ходу кожної битви, {PlayerName} отримує {Value1} |Маневру|."
+          ]
+        },
+        "HeiseBijiben": {
+          "loc.uk.Description": [
+            "На початку битви, усі вороги з власними іменами втрачають {Value1} здоров'я.",
+            "На початку битви, усі вороги з власними іменами втрачають {Value1} здоров'я та отримують {Value2} |Вразливості|."
+          ]
+        },
+        "LouguanJian": {
+          "loc.uk.Description": [
+            "Після того, як {PlayerName} завдаватиме шкоди атаками, накладає {Value1} |Цілі| на ворога.",
+            "Після того, як {PlayerName} завдаватиме шкоди атаками, накладає {Value1} |Цілі| на ворога.\nЕфект триватиме до кінця проходження."
+          ]
+        },
+        "AliceBook": {
+          "loc.uk.Name": [
+            null,
+            "\"Неперевершена Магія\""
+          ]
+        }
+      }
+    },
+    "Hint": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "XCost": {
+          "loc.es.Content": [
+            "Las cartas con coste X gastarán todo el maná flotante que se pueda jugar para activar \"Por cada maná pagado:\" sus efectos .\nNota: las cartas con costes X no se ven afectadas por los cambios de costes de maná.",
+            "Las cartas con Coste X gastan todo el maná que hayas \"flotado\"(haciendo click izquierdo en la parte inferior izquierda en la reserva de maná) para jugarse y activar sus efectos de \"Por cada maná gastado\".\nNota: Las cartas con costes X no se ven afectadas por los cambios de costes de maná."
+          ]
+        },
+        "Exhibit": {
+          "loc.es.Content": [
+            "Durante el incidente, el jugador puede encontrar Exposiciones dejadas atrás de la Expo de la Capital Lunar que tienen efectos poderosos y continuos.\nEstos se encuentran principalmente al derrotar a los enemigos Elites, suministrados por Reisen, obtenidos durante encuentros amistosos o comprados en la tienda.",
+            "Durante el incidente, el jugador puede encontrar Exhibiciones dejadas atrás de la Expo de la Capital Lunar que tienen efectos poderosos y continuos.\nEstos se encuentran principalmente al derrotar a los enemigos Elites, suministrados por Reisen, obtenidos durante encuentros amistosos o comprados en la tienda."
+          ]
+        }
+      }
+    },
+    "Keyword": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Misfortune": {
+          "loc.es.Name": [
+            "Desgracia",
+            "Mala suerte"
+          ]
+        }
+      }
+    },
+    "PlayerUnit": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Sakuya": {
+          "loc.en.HomeName": [
+            "Scarlet Devli Mansion",
+            "Scarlet Devil Mansion"
+          ]
+        }
+      }
+    },
+    "Rule": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "FriendCard": {
+          "loc.ja.Description": [
+            "より合理的な体験を求めるため、パートナーカードにはいくつか特例的なルールがあります。\n①廃棄は虚無に変化する。\nパートナーカードに対し廃棄を与える効果は代わりに虚無を与える効果になります。廃棄を取り除く効果も同様です。\nパートナーカードは複数回使用する必要があり、廃棄を持っているとほぼ無意味なカードになってしまうためこのルールを追加しました。\n②召喚されていないパートナーが使用される時、虚無を持っている場合は虚無が取り除かれる。\n虚無を持ったままパートナーが召喚されると、自動効果を1回発動した後廃棄されるというプレイヤーの期待に背くような不親切な仕様になってしまいます。\n「社交的な妖精」のカードテキストには明文化されていますが、このカード独自のルールではなく、パートナーカードに共通する特徴です。\n③戦闘中に複製効果をパートナーカードに使用する際、そのカードの召喚状態と支援度は複製されない。それ以外は通常通り複製される。\n複製されたパートナーカードは必ず未召喚の状態になり、支援度はカードの初期値になります。\n召喚済のパートナーカードはマナを払って使用した後の状態であるため、その状態で複製できること自体が既にアドバンテージになるという考えによるものです。\n奥義を発動できるパートナーを複製して奥義を連発できる場合、パートナーの奥義を弱体化しなければなりません。このような結果はパートナーカードの設計と背くため、そのまま複製できないようになりました。",
+            "より合理的な体験を求めるため、パートナーカードにはいくつか特例的なルールがあります。\n\n①廃棄は虚無に変化する。\nパートナーカードに対し廃棄を与える効果は代わりに虚無を与える効果になります。廃棄を取り除く効果も同様です。\nパートナーカードは複数回使用する必要があり、廃棄を持っているとほぼ無意味なカードになってしまうためこのルールを追加しました。\n\n②召喚されていないパートナーが使用される時、虚無を持っている場合は虚無が取り除かれる。\n虚無を持ったままパートナーが召喚されると、自動効果を1回発動した後廃棄されるというプレイヤーの期待に背くような不親切な仕様になってしまいます。\n「社交的な妖精」のカードテキストには明文化されていますが、このカード独自のルールではなく、パートナーカードに共通する特徴です。\n\n③戦闘中に複製効果をパートナーカードに使用する際、そのカードの召喚状態と支援度は複製されない。それ以外は通常通り複製される。\n複製されたパートナーカードは必ず未召喚の状態になり、支援度はカードの初期値になります。\n召喚済のパートナーカードはマナを払って使用した後の状態であるため、その状態で複製できること自体が既にアドバンテージになるという考えによるものです。\n奥義を発動できるパートナーを複製して奥義を連発できる場合、パートナーの奥義を弱体化しなければなりません。このような結果はパートナーカードの設計と背くため、そのまま複製できないようになりました。"
+          ]
+        }
+      }
+    },
+    "Stage": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "QuickFinalPreStage": {
+          "loc.ja.Name": [
+            null,
+            "高速最終章前"
+          ]
+        }
+      }
+    },
+    "StatusEffect": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Vulnerable": {
+          "loc.pl.Description": [
+            "{OwnerName} otrzymuje o {Value}% więcej obrażeń od ataków {Duration:plural one='do końca tej tury' few='przez kolejne % tury' many='przez kolejne % tur}.",
+            "{OwnerName} otrzymuje o {Value}% więcej obrażeń od ataków {Duration:plural one='do końca tej tury' few='przez kolejne % tury' many='przez kolejne % tur'}."
+          ]
+        },
+        "SuperExtraTurn": {
+          "loc.ja.Description": [
+            "{PlayerName}が|通常ターン|を終了する度、追加ターンを得る。\nこの効果で得た追加ターンでは|ブロック|が失われず、カードを{Level}枚しか使用できない。\n現在のターン：{StatusString}",
+            "{PlayerName}が|通常ターン|を終了する度、追加ターンを得る。\nこの効果で得た追加ターンでは|ブロック|を失わず、カードを{Level}枚しか使用できない。\n現在のターン：{StatusString}"
+          ]
+        },
+        "Grace": {
+          "loc.ja.Brief": [
+            "|神恩|は同じ値の|火力|及び|霊力|として扱う。カード又は|スペルカード|を使用すると失われる。",
+            "|神恩|は同じ値の|火力|及び|霊力|として扱う。使用したカードまたは|スペルカード|の効果により火力や霊力が参照された場合、この効果は失われる。"
+          ],
+          "loc.ja.Description": [
+            "|神恩|は同じ値の|火力|及び|霊力|として扱う。効果を受けたカード又は|スペルカード|を使用すると失われる。",
+            "|神恩|は同じ値の|火力|及び|霊力|として扱う。使用したカードまたは|スペルカード|の効果により火力や霊力が参照された場合、この効果は失われる。"
+          ]
+        },
+        "TimeMagicSe": {
+          "loc.ja.Description": [
+            "{PlayerName}の追加ターンの開始時、{Limit}枚の|p:完全ランダム|なコモンでないカードから{Level}枚選んで手札に加える。それは|廃棄|と|虚無|を持ち、どの色のマナでもコストを支払うことができる。そのコストは{Mana}減少する。\n",
+            "{PlayerName}の追加ターンの開始時、{Limit}枚の|p:完全ランダム|なコモンでないカードから{Level}枚まで選んで手札に加える。それは|廃棄|と|虚無|を持ち、どの色のマナでもコストを支払うことができる。そのコストは{Mana}減少する。\n"
+          ],
+          "loc.ru.Description": [
+            "Когда {PlayerName} начинает Доп. ход, выберите {Level} из {Limit} |p:абсолютно случайных| Редких карт{Level:plural one='ы' other=''} с верха стопки добора. {Level:plural one='Она получает' other='Они получают'} |Изгнание| и |Эфирность|, и мана любого цвета может быть использована для оплаты {Level:plural one='её цены' other='их цены'}, к тому же уменьшенной на {Mana}.\n",
+            "Когда {PlayerName} начинает Доп. ход, выберите {Level} из {Limit} |p:абсолютно случайных| Редких карт{Level:plural one='у' other='ы'} с верха стопки добора. {Level:plural one='Она получает' other='Они получают'} |Изгнание| и |Эфирность|, и мана любого цвета может быть использована для оплаты {Level:plural one='её цены' other='их цены'}, к тому же уменьшенной на {Mana}.\n"
+          ]
+        },
+        "FrostArmor": {
+          "loc.pl.Description": [
+            "Na początku tury {OwnerName:g} zyskaj {Level} |Bloku| i strać 1 |Lodowego Pancerza|.\nGdy {OwnerName} otrzymuje obrażenia od ataku, traci 1 |Lodowego Pancerza|.",
+            "Na początku tury {OwnerName:g} zyskuje {Level} |Bloku| i traci 1 |Lodowego Pancerza|.\nGdy {OwnerName} otrzymuje obrażenia od ataku, traci 1 |Lodowego Pancerza|."
+          ]
+        },
+        "YachieDefendSe": {
+          "loc.pl.Brief": [
+            "Zapobiedz następne przypadki, w których {OwnerName} miałaby stracić życie.\nJeżeli źródłem był wróg, zamiast tego oni tracą życie.",
+            "Zapobiegnij następnej utracie punktów życia {OwnerName}.\nJeżeli źródłem był wróg, zamiast tego oni tracą życie."
+          ],
+          "loc.pl.Description": [
+            "Zapobiedz następn{Level:plural one='y razie % razy'}, gdyby {OwnerName} miałaby stracić życie. Jeżeli źródłem był wróg, zamiast tego oni tracą życie.",
+            "Zapobiegnij utracie życia {OwnerName} następn{Level:plural one='y raz' other='e % razy'}.\nJeżeli źródłem był wróg, zamiast tego oni tracą życie."
+          ]
+        }
+      }
+    }
+  },
+  "files": {
+    "added": [
+      "assets/Resources/fonts & materials/Alibaba-PuHuiTi-Bold SDF Atlas.webp",
+      "assets/Resources/fonts & materials/AozoraMincho-bold Japan SDF Atlas.webp",
+      "assets/Resources/fonts & materials/BMEULJIROTTF-Modified SDF Atlas.webp",
+      "assets/Resources/fonts & materials/FZKTK SDF Atlas.webp",
+      "assets/Resources/fonts & materials/JXZK SDF Atlas.webp",
+      "assets/Resources/fonts & materials/LiberationSans SDF Atlas.webp",
+      "assets/Resources/fonts & materials/SourceHanSansSC-Regular Atlas.webp",
+      "card/Neighbors from Hell+.webp",
+      "card/Neighbors from Hell.webp"
+    ],
+    "changed": [
+      "card/Rorschach Test+.webp",
+      "card/Rorschach Test.webp",
+      "card/index.json",
+      "config/UiSoundConfig.json",
+      "loc/en/Card.yaml",
+      "loc/en/PlayerUnit.yaml",
+      "loc/es/Card.yaml",
+      "loc/es/Common.yaml",
+      "loc/es/Dialogs/Adventure/KaguyaVersusMokou.yaml",
+      "loc/es/EnemyUnit.yaml",
+      "loc/es/Exhibit.yaml",
+      "loc/es/Hint.yaml",
+      "loc/es/Keyword.yaml",
+      "loc/fr/Card.yaml",
+      "loc/ja/Card.yaml",
+      "loc/ja/Dialogs/Adventure/BuduSuanming.yaml",
+      "loc/ja/Rule.yaml",
+      "loc/ja/Stage.yaml",
+      "loc/ja/StatusEffect.yaml",
+      "loc/pl/Card.yaml",
+      "loc/pl/Common.yaml",
+      "loc/pl/Dialogs/Adventure/MedicinePoison.yaml",
+      "loc/pl/Dialogs/Adventure/MystiaBbq.yaml",
+      "loc/pl/Dialogs/Adventure/PatchouliPhilosophy.yaml",
+      "loc/pl/Dialogs/Adventure/RingoEmp.yaml",
+      "loc/pl/Dialogs/Adventure/RinnosukeTrade.yaml",
+      "loc/pl/Dialogs/SelectOpponent.yaml",
+      "loc/pl/Exhibit.yaml",
+      "loc/pl/StatusEffect.yaml",
+      "loc/ru/Card.yaml",
+      "loc/ru/Dialogs/Adventure/ShinmyoumaruForge.yaml",
+      "loc/ru/StatusEffect.yaml",
+      "loc/uk/Common.yaml",
+      "loc/uk/Dialogs/Adventure/BuduSuanming.yaml",
+      "loc/uk/EnemyUnit.yaml",
+      "loc/uk/Exhibit.yaml",
+      "loc/vi/Card.yaml",
+      "loc/zh-Hans/Card.yaml",
+      "loc/zh-Hans/Common.yaml",
+      "src/LBoL.Core/LBoL.Core.Battle/BattleController.cs",
+      "src/LBoL.Core/LBoL.Core.Cards/Card.cs",
+      "src/LBoL.Core/LBoL.Core/GameRunController.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Adventure/ArtificialJewellery.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Adventure/NewsNegative.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Adventure/NewsTidbit.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Adventure/WolfFur.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Character.Koishi/KoishiDrawTopCards.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/WanglingTideng.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/ZhanshuDaoliqi.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.JadeBoxes/FastMana.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Basic/Drowning.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Enemy/YuyukoDeath.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.ExtraTurn/TimeIsLimited.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Koishi/KoishiDnaSe.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Marisa/ManaFreezed.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Neutral.MultiColor/ZhenmiaowanAbilitySe.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Neutral.TwoColor/MeilingWaterSe.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Neutral.TwoColor/ZhenmiaowanAttackSe.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Others/Poison.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.Environments/Environment.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.ExtraWidgets/SelectBaseManaWidget.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/CardDetailPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/GapOptionsPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/MuseumPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/SettingPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Widgets/CharacterLifetimeWidget.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Widgets/CommonButtonWidget.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Widgets/DropdownWidget.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Widgets/EndTurnButtonWidget.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Widgets/GapOptionWidget.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Widgets/LifetimeWidget.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Widgets/MainMenuButtonWidget.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Widgets/MinimizedButtonWidget.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Widgets/SwitchWidget.cs",
+      "src/LBoL.Presentation/LBoL.Presentation/AudioManager.cs",
+      "src/LBoL.Presentation/LBoL.Presentation/GameMaster.cs"
+    ],
+    "removed": [
+      "assets/Resources/fonts/Alibaba-PuHuiTi-Bold SDF Atlas.webp",
+      "assets/Resources/fonts/AozoraMincho-bold Japan SDF Atlas.webp",
+      "assets/Resources/fonts/BMEULJIROTTF-Modified SDF Atlas.webp",
+      "assets/Resources/fonts/FZKTK SDF Atlas.webp",
+      "assets/Resources/fonts/JXZK SDF Atlas.webp",
+      "assets/Resources/fonts/LiberationSans SDF Atlas.webp",
+      "assets/Resources/fonts/SourceHanSansSC-Regular Atlas.webp",
+      "card/Neighbours from Hell+.webp",
+      "card/Neighbours from Hell.webp"
+    ],
+    "renamed": [
+      [
+        "assets/Resources/fonts/Alibaba-PuHuiTi-Light SDF Atlas 1.webp",
+        "assets/Resources/fonts & materials/Alibaba-PuHuiTi-Light SDF Atlas 1.webp"
+      ],
+      [
+        "assets/Resources/fonts/Alibaba-PuHuiTi-Light SDF Atlas 1_0.webp",
+        "assets/Resources/fonts & materials/Alibaba-PuHuiTi-Light SDF Atlas 1_0.webp"
+      ],
+      [
+        "assets/Resources/fonts/Alibaba-PuHuiTi-Light SDF Atlas 1_1.webp",
+        "assets/Resources/fonts & materials/Alibaba-PuHuiTi-Light SDF Atlas 1_1.webp"
+      ],
+      [
+        "assets/Resources/fonts/Alibaba-PuHuiTi-Light SDF Atlas 1_2.webp",
+        "assets/Resources/fonts & materials/Alibaba-PuHuiTi-Light SDF Atlas 1_2.webp"
+      ],
+      [
+        "assets/Resources/fonts/Alibaba-PuHuiTi-Light SDF Atlas.webp",
+        "assets/Resources/fonts & materials/Alibaba-PuHuiTi-Light SDF Atlas.webp"
+      ],
+      [
+        "assets/Resources/fonts/Alibaba-PuHuiTi-Medium SDF Atlas.webp",
+        "assets/Resources/fonts & materials/Alibaba-PuHuiTi-Medium SDF Atlas.webp"
+      ],
+      [
+        "assets/Resources/fonts/JXZK_Old Atlas.webp",
+        "assets/Resources/fonts & materials/JXZK_Old Atlas.webp"
+      ],
+      [
+        "assets/Resources/fonts/SourceHanSansJP-Light Atlas.webp",
+        "assets/Resources/fonts & materials/SourceHanSansJP-Light Atlas.webp"
+      ]
+    ]
+  }
+}

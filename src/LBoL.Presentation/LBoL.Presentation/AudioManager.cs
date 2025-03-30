@@ -1025,6 +1025,9 @@ public class AudioManager : Singleton<AudioManager>
 			0 => "ButtonClick0", 
 			1 => "ButtonClick1", 
 			2 => "ButtonHover", 
+			3 => "ButtonClickLight0", 
+			4 => "ButtonClickLight1", 
+			5 => "ButtonHoverLight", 
 			_ => throw new ArgumentOutOfRangeException("index", index, null), 
 		});
 	}

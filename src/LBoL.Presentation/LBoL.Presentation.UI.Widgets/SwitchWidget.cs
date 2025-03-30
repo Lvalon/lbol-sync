@@ -1,8 +1,10 @@
 using DG.Tweening;
+using LBoL.Base.Extensions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
 namespace LBoL.Presentation.UI.Widgets;
 
@@ -15,10 +17,10 @@ public class SwitchWidget : CommonButtonWidget
 	private TextMeshProUGUI textOff;
 
 	[SerializeField]
-	private RectTransform switchIcon;
+	private Image leftImage;
 
 	[SerializeField]
-	private RectTransform switchFill;
+	private Image rightImage;
 
 	[SerializeField]
 	private float animTime = 0.2f;
@@ -27,6 +29,14 @@ public class SwitchWidget : CommonButtonWidget
 	private UnityEvent<bool> onToggleChanged;
 
 	private bool _isOn;
+
+	private Sequence _tween;
+
+	private float _distance = 100f;
+
+	private float _x;
+
+	private float _y;
 
 	public bool IsOn
 	{
@@ -44,6 +54,10 @@ public class SwitchWidget : CommonButtonWidget
 
 	public bool Lock { get; set; }
 
+	private static Color ActiveColor => Color.white;
+
+	private static Color InactiveColor => new Color(0.2f, 0.2f, 0.2f);
+
 	public void SetValueWithoutNotifier(bool value, bool instant = true)
 	{
 		_isOn = value;
@@ -54,45 +68,65 @@ public class SwitchWidget : CommonButtonWidget
 	{
 		if (gameObject.activeInHierarchy && !Lock)
 		{
-			AudioManager.Button(2);
+			AudioManager.Button(5);
 		}
 	}
 
 	public override void OnPointerClick(PointerEventData eventData)
 	{
+		base.OnPointerClick(eventData);
 		if (!Lock && eventData.button == PointerEventData.InputButton.Left)
 		{
 			IsOn = !IsOn;
-			AudioManager.Button((!_isOn) ? 1 : 0);
+			AudioManager.Button(_isOn ? 3 : 4);
 		}
+	}
+
+	private void Awake()
+	{
+		RectTransform component = GetComponent<RectTransform>();
+		float? num = (((object)component != null) ? new float?(component.sizeDelta.x / 4f) : ((float?)null));
+		float? num2 = num;
+		float x = _distance;
+		if (num2 > x)
+		{
+			_distance = num.Value;
+		}
+		textOn.rectTransform.localPosition.Deconstruct(out x, out var y, out var _);
+		_x = x;
+		_y = y;
 	}
 
 	private void ValueChangedAnim(bool instant = false)
 	{
-		textOn.DOKill();
-		textOff.DOKill();
-		switchIcon.DOKill();
-		switchFill.DOKill();
+		_tween?.Kill();
+		_tween = null;
 		if (instant)
 		{
 			textOn.alpha = (_isOn ? 1 : 0);
 			textOff.alpha = ((!_isOn) ? 1 : 0);
-			switchIcon.anchoredPosition = (_isOn ? new Vector2(switchIcon.parent.GetComponent<RectTransform>().rect.width, 0f) : Vector2.zero);
-			switchFill.localScale = (_isOn ? Vector3.one : Vector3.zero);
+			textOn.rectTransform.localPosition = new Vector3(_x, _y, 0f);
+			textOff.rectTransform.localPosition = new Vector3(_x, _y, 0f);
+			leftImage.color = (_isOn ? ActiveColor : InactiveColor);
+			rightImage.color = (_isOn ? InactiveColor : ActiveColor);
 		}
 		else if (_isOn)
 		{
-			textOn.DOFade(1f, animTime).From(0f);
-			textOff.DOFade(0f, animTime).From(1f);
-			switchIcon.DOAnchorPos(new Vector2(switchIcon.parent.GetComponent<RectTransform>().rect.width, 0f), animTime).From(Vector2.zero);
-			switchFill.DOScale(1f, animTime).From(0f);
+			_tween = DOTween.Sequence().Join(textOn.DOFade(1f, animTime).From(0f)).Join(textOff.DOFade(0f, animTime).From(1f))
+				.Join(textOn.rectTransform.DOLocalMoveX(_x, animTime).From(_x + _distance))
+				.Join(textOff.rectTransform.DOLocalMoveX(_x - _distance, animTime).From(_x))
+				.Join(leftImage.DOColor(ActiveColor, animTime).From(InactiveColor))
+				.Join(rightImage.DOColor(InactiveColor, animTime).From(ActiveColor))
+				.SetUpdate(isIndependentUpdate: true);
 		}
 		else
 		{
-			textOn.DOFade(0f, animTime).From(1f);
-			textOff.DOFade(1f, animTime).From(0f);
-			switchIcon.DOAnchorPos(Vector2.zero, animTime).From(new Vector2(switchIcon.parent.GetComponent<RectTransform>().rect.width, 0f));
-			switchFill.DOScale(0f, animTime).From(1f);
+			_tween = DOTween.Sequence().Join(textOn.DOFade(0f, animTime).From(1f)).Join(textOff.DOFade(1f, animTime).From(0f))
+				.Join(textOn.rectTransform.DOLocalMoveX(_x + _distance, animTime).From(_x))
+				.Join(textOff.rectTransform.DOLocalMoveX(_x, animTime).From(_x - _distance))
+				.Join(leftImage.DOColor(InactiveColor, animTime).From(ActiveColor))
+				.Join(rightImage.DOColor(ActiveColor, animTime).From(InactiveColor))
+				.SetUpdate(isIndependentUpdate: true);
 		}
 	}
 

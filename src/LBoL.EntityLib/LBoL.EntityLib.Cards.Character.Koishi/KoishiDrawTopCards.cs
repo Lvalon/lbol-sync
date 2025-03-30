@@ -43,7 +43,7 @@ public sealed class KoishiDrawTopCards : Card
 		{
 			if (item.Zone == CardZone.Draw)
 			{
-				yield return new DrawSelectedCardAction(item);
+				yield return new MoveCardAction(item, CardZone.Hand);
 			}
 		}
 	}

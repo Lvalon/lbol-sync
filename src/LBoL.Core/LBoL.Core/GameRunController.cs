@@ -140,7 +140,7 @@ public sealed class GameRunController
 
 	public IEnumerable<Card> BaseDeckWithoutUnremovable => _baseDeck.Where((Card card) => !card.Unremovable);
 
-	public IEnumerable<Card> BaseDeckInBossRemoveReward => _baseDeck.Where((Card card) => !card.IsBasic && card.CardType != CardType.Misfortune && !card.NegativeCard);
+	public IEnumerable<Card> BaseDeckInBossRemoveReward => _baseDeck.Where((Card card) => !card.IsBasic && !card.Negative);
 
 	public int Money { get; private set; }
 

@@ -21,6 +21,7 @@ public sealed class ZhenmiaowanAbilitySe : StatusEffect
 		HandleOwnerEvent(Battle.CardsAddedToHand, OnAddCard);
 		HandleOwnerEvent(Battle.CardsAddedToExile, OnAddCard);
 		HandleOwnerEvent(Battle.CardsAddedToDrawZone, OnAddCardToDraw);
+		HandleOwnerEvent(Battle.CardTransformed, OnCardTransformed);
 	}
 
 	protected override void OnRemoved(Unit unit)
@@ -39,6 +40,17 @@ public sealed class ZhenmiaowanAbilitySe : StatusEffect
 	private void OnAddCardToDraw(CardsAddingToDrawZoneEventArgs args)
 	{
 		SetMana(args.Cards);
+	}
+
+	private void OnCardTransformed(CardTransformEventArgs args)
+	{
+		SetMana(args.DestinationCard);
+	}
+
+	private void SetMana(Card card)
+	{
+		NotifyActivating();
+		card.AuraCost -= Mana;
 	}
 
 	private void SetMana(IEnumerable<Card> cards)

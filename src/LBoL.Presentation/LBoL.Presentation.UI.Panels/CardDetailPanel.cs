@@ -129,7 +129,7 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 		}
 		upgradeSwitch.AddListener((bool value) =>
 		{
-			SetData(value ? _upgradedCard : _card);
+			SetData(value ? _upgradedCard : _card, bySwitch: true);
 		});
 		showCardStyleButton.onClick.AddListener(() =>
 		{
@@ -166,7 +166,7 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 		}
 		_sourceCard = payload.Card;
 		(_card, _upgradedCard) = _sourceCard.GetDetailInfoCard();
-		SetData(_sourceCard.IsUpgraded ? _upgradedCard : _card);
+		SetData(_sourceCard.IsUpgraded ? _upgradedCard : _card, bySwitch: false);
 		StartCardAnim(payload.Rect, cardDetailWidget);
 		_canvasGroup.interactable = true;
 		UiManager.PushActionHandler(this);
@@ -217,7 +217,7 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 		}));
 	}
 
-	private void SetData(Card card)
+	private void SetData(Card card, bool bySwitch)
 	{
 		if (card == null)
 		{
@@ -256,8 +256,11 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 			relativeCardWidgets[num2].name = "RelativeCard:" + item3.Name;
 			num2++;
 		}
-		upgradeSwitch.gameObject.SetActive(card.IsUpgraded || card.CanUpgrade);
-		upgradeSwitch.SetValueWithoutNotifier(card.IsUpgraded);
+		if (!bySwitch)
+		{
+			upgradeSwitch.gameObject.SetActive(card.IsUpgraded || card.CanUpgrade);
+			upgradeSwitch.SetValueWithoutNotifier(card.IsUpgraded);
+		}
 		_cardStyleDic.Clear();
 		cardStyleParent.DestroyChildren();
 		CardWidget defaultWidget = UnityEngine.Object.Instantiate(cardDetailWidget, cardStyleParent);
@@ -334,7 +337,7 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 			UnityEngine.Object.Destroy(tempCard.gameObject);
 		}));
 		(_card, _upgradedCard) = self.Card.GetDetailInfoCard();
-		SetData(self.Card.IsUpgraded ? _upgradedCard : _card);
+		SetData(self.Card.IsUpgraded ? _upgradedCard : _card, bySwitch: false);
 		StartCardAnim(self.GetComponent<RectTransform>(), cardDetailWidget);
 	}
 

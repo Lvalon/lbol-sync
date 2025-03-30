@@ -213,10 +213,10 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	private ScrollRect lifetimeScrollRect;
 
 	[SerializeField]
-	public VerticalLayoutGroup lifetimeLayoutGroup;
+	private VerticalLayoutGroup lifetimeLayoutGroup;
 
 	[SerializeField]
-	public VerticalLayoutGroup contentLayoutGroup;
+	private VerticalLayoutGroup contentLayoutGroup;
 
 	private RectTransform _lifetimeTotalBp;
 
@@ -229,6 +229,18 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	private RectTransform _lifetimePerfect;
 
 	private RectTransform _lifetimePuzzle;
+
+	private LifetimeWidget _lifetimeTotalBpWidget;
+
+	private LifetimeWidget _lifetimeTimeWidget;
+
+	private LifetimeWidget _lifetimeGameWidget;
+
+	private LifetimeWidget _lifetimeWinWidget;
+
+	private LifetimeWidget _lifetimePerfectWidget;
+
+	private LifetimeWidget _lifetimePuzzleWidget;
 
 	private const float ExhibitWidgetSpaceX = 470f;
 
@@ -252,13 +264,19 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 
 	private CanvasGroup _canvasGroup;
 
+	private List<RectTransform> _lifetimeGird = new List<RectTransform>();
+
 	private static bool _increaseOrder = true;
 
 	private static OrderStatus _orderStatus;
 
 	private static RevealStatus _revealStatus;
 
-	private List<RectTransform> _lifetimeGird = new List<RectTransform>();
+	private bool _oldDataInGrid;
+
+	private bool _setupLifetimeGrid;
+
+	private Vector2 _scrollPosition;
 
 	private string _currentProfileName;
 
@@ -360,7 +378,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		orderSwitch.AddListener(CardOrder);
 		cardUpgradedToggle.toggle.onValueChanged.AddListener((bool on) =>
 		{
-			RefreshCards();
+			RefreshCardsKeepPosition();
 		});
 		cardStyleToggle.toggle.onValueChanged.AddListener((bool on) =>
 		{
@@ -378,13 +396,20 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		{
 			AchievementFilter(on, AchievementStatus.NotUnlock);
 		});
-		InitializeLifetimeGrid();
+		SetupLifetimeGrid();
+		RefreshLifetimeData();
+		UpdateLifetimeGrid();
 		_initialized = true;
 		return true;
 	}
 
-	private void InitializeLifetimeGrid()
+	private void SetupLifetimeGrid()
 	{
+		bool flag = Singleton<GameMaster>.Instance.CurrentProfile.BluePoint != 0;
+		if (_setupLifetimeGrid && _oldDataInGrid == flag)
+		{
+			return;
+		}
 		if (_lifetimeGird != null)
 		{
 			foreach (RectTransform item in _lifetimeGird)
@@ -393,49 +418,63 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			}
 		}
 		_lifetimeGird = new List<RectTransform>();
-		bool flag = Singleton<GameMaster>.Instance.CurrentProfile.BluePoint != 0;
 		_lifetimeTotalBp = UnityEngine.Object.Instantiate(lifetimeTemplate, lifetimeGrid);
-		_lifetimeTotalBp.GetComponent<LifetimeWidget>().Initialize("TotalBp", noDataHint: false, flag);
+		_lifetimeTotalBpWidget = _lifetimeTotalBp.GetComponent<LifetimeWidget>();
+		_lifetimeTotalBpWidget.Initialize("TotalBp", noDataHint: false, flag);
 		_lifetimeTotalBp.gameObject.SetActive(value: true);
 		_lifetimeGird.Add(_lifetimeTotalBp);
 		_lifetimeTime = UnityEngine.Object.Instantiate(lifetimeTemplate, lifetimeGrid);
-		_lifetimeTime.GetComponent<LifetimeWidget>().Initialize("Time");
+		_lifetimeTimeWidget = _lifetimeTime.GetComponent<LifetimeWidget>();
+		_lifetimeTimeWidget.Initialize("Time", noDataHint: false, flag);
 		_lifetimeTime.gameObject.SetActive(value: true);
 		_lifetimeGird.Add(_lifetimeTime);
 		_lifetimeGame = UnityEngine.Object.Instantiate(lifetimeTemplate, lifetimeGrid);
-		_lifetimeGame.GetComponent<LifetimeWidget>().Initialize("Game");
+		_lifetimeGameWidget = _lifetimeGame.GetComponent<LifetimeWidget>();
+		_lifetimeGameWidget.Initialize("Game");
 		_lifetimeGame.gameObject.SetActive(value: true);
 		_lifetimeGird.Add(_lifetimeGame);
 		_lifetimeWin = UnityEngine.Object.Instantiate(lifetimeTemplate, lifetimeGrid);
-		_lifetimeWin.GetComponent<LifetimeWidget>().Initialize("Win");
+		_lifetimeWinWidget = _lifetimeWin.GetComponent<LifetimeWidget>();
+		_lifetimeWinWidget.Initialize("Win");
 		_lifetimeWin.gameObject.SetActive(value: true);
 		_lifetimeGird.Add(_lifetimeWin);
 		_lifetimePerfect = UnityEngine.Object.Instantiate(lifetimeTemplate, lifetimeGrid);
-		_lifetimePerfect.GetComponent<LifetimeWidget>().Initialize("Perfect");
+		_lifetimePerfectWidget = _lifetimePerfect.GetComponent<LifetimeWidget>();
+		_lifetimePerfectWidget.Initialize("Perfect");
 		_lifetimePerfect.gameObject.SetActive(value: true);
 		_lifetimeGird.Add(_lifetimePerfect);
 		_lifetimePuzzle = UnityEngine.Object.Instantiate(lifetimeTemplate, lifetimeGrid);
-		_lifetimePuzzle.GetComponent<LifetimeWidget>().Initialize("Puzzle", flag);
+		_lifetimePuzzleWidget = _lifetimePuzzle.GetComponent<LifetimeWidget>();
+		_lifetimePuzzleWidget.Initialize("Puzzle", flag);
 		_lifetimePuzzle.gameObject.SetActive(value: true);
 		_lifetimeGird.Add(_lifetimePuzzle);
 		lifetimeTemplate.gameObject.SetActive(value: false);
-		RefreshLifetimeData();
-		UpdateLifetimeGrid();
+		_oldDataInGrid = flag;
+		_setupLifetimeGrid = true;
 	}
 
 	public void UpdateLifetimeGrid()
 	{
 		float num = 0f;
-		for (int i = 0; i < lifetimeGrid.childCount; i++)
+		foreach (RectTransform item in _lifetimeGird)
 		{
-			num += lifetimeGrid.GetChild(i).GetComponent<RectTransform>().sizeDelta.y;
+			if (!(item == null) && !(item.gameObject == null))
+			{
+				num += item.sizeDelta.y;
+			}
 		}
 		lifetimeGrid.sizeDelta = new Vector2(lifetimeGrid.sizeDelta.x, num);
-		lifetimeLayoutGroup.CalculateLayoutInputVertical();
-		lifetimeLayoutGroup.SetLayoutVertical();
-		contentLayoutGroup.CalculateLayoutInputVertical();
-		contentLayoutGroup.SetLayoutVertical();
-		contentLayoutGroup.GetComponent<ContentSizeFitter>().SetLayoutVertical();
+		if (lifetimeLayoutGroup != null)
+		{
+			lifetimeLayoutGroup.CalculateLayoutInputVertical();
+			lifetimeLayoutGroup.SetLayoutVertical();
+		}
+		if (contentLayoutGroup != null)
+		{
+			contentLayoutGroup.CalculateLayoutInputVertical();
+			contentLayoutGroup.SetLayoutVertical();
+			contentLayoutGroup.GetComponent<ContentSizeFitter>().SetLayoutVertical();
+		}
 		lifetimeScrollRect.normalizedPosition = Vector2.one;
 	}
 
@@ -589,6 +628,20 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 
 	public void RefreshCards()
 	{
+		InternalRefreshCards(keepPosition: false);
+	}
+
+	public void RefreshCardsKeepPosition()
+	{
+		InternalRefreshCards(keepPosition: true);
+	}
+
+	private void InternalRefreshCards(bool keepPosition)
+	{
+		if (keepPosition)
+		{
+			_scrollPosition = cardsScrollRect.scrollRect.normalizedPosition;
+		}
 		IEnumerable<Type> enumerable = FilterCardByMana().Intersect(FilterCardByType()).Intersect(FilterCardByCharacter());
 		List<Card> list = new List<Card>();
 		int num = 0;
@@ -658,7 +711,8 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		}
 		revealCountTmp.text = "Museum.Revealed".Localize() + $" {list.Count - num}/{list.Count}";
 		_lastCardData = list;
-		cardsScrollRect.scrollRect.normalizedPosition = Vector2.one;
+		cardsScrollRect.scrollRect.normalizedPosition = (keepPosition ? _scrollPosition : Vector2.one);
+		cardsScrollRect.OnValueChangedListener(keepPosition ? _scrollPosition : Vector2.one);
 	}
 
 	private static List<Card> SortCards(IEnumerable<Card> cards)
@@ -862,7 +916,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			if (_currentProfileName != Singleton<GameMaster>.Instance.CurrentProfile.Name)
 			{
 				_currentProfileName = Singleton<GameMaster>.Instance.CurrentProfile.Name;
-				InitializeLifetimeGrid();
+				SetupLifetimeGrid();
 			}
 		}
 	}
@@ -977,27 +1031,27 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		}
 	}
 
-	private static string SecondtoHour(int seconds)
+	private static string SecondToHour(int seconds)
 	{
 		int num = Math.DivRem(Math.DivRem(seconds, 60, out var result), 60, out var result2);
 		return $"{num}:{result2:00}:{result:00}";
 	}
 
-	public void RefreshLifetimeData()
+	private void RefreshLifetimeData()
 	{
 		ProfileSaveData currentProfile = Singleton<GameMaster>.Instance.CurrentProfile;
 		CharacterStatsSaveData[] characterStats = currentProfile.CharacterStats;
-		_lifetimeTotalBp.GetComponent<LifetimeWidget>().SetTotalValue(currentProfile.TotalBluePoint);
-		_lifetimeTotalBp.GetComponent<LifetimeWidget>().UpdateCharacterStatus(characterStats.ToDictionary((CharacterStatsSaveData characterStat) => characterStat.CharacterId, (CharacterStatsSaveData characterStat) => characterStat.TotalBluePoint.ToString()));
-		_lifetimeTime.GetComponent<LifetimeWidget>().SetTotalValue(SecondtoHour(currentProfile.TotalPlaySeconds));
-		_lifetimeTime.GetComponent<LifetimeWidget>().UpdateCharacterStatus(characterStats.ToDictionary((CharacterStatsSaveData characterStat) => characterStat.CharacterId, (CharacterStatsSaveData characterStat) => SecondtoHour(characterStat.TotalPlaySeconds)));
-		_lifetimeGame.GetComponent<LifetimeWidget>().SetTotalValue(currentProfile.FailCount + currentProfile.SuccessCount + currentProfile.PerfectSuccessCount);
-		_lifetimeGame.GetComponent<LifetimeWidget>().UpdateCharacterStatus(characterStats.ToDictionary((CharacterStatsSaveData characterStat) => characterStat.CharacterId, (CharacterStatsSaveData characterStat) => (characterStat.FailCount + characterStat.SuccessCount + characterStat.PerfectSuccessCount).ToString()));
-		_lifetimeWin.GetComponent<LifetimeWidget>().SetTotalValue(currentProfile.SuccessCount + currentProfile.PerfectSuccessCount);
-		_lifetimeWin.GetComponent<LifetimeWidget>().UpdateCharacterStatus(characterStats.ToDictionary((CharacterStatsSaveData characterStat) => characterStat.CharacterId, (CharacterStatsSaveData characterStat) => (characterStat.SuccessCount + characterStat.PerfectSuccessCount).ToString()));
-		_lifetimePerfect.GetComponent<LifetimeWidget>().SetTotalValue(currentProfile.PerfectSuccessCount);
-		_lifetimePerfect.GetComponent<LifetimeWidget>().UpdateCharacterStatus(characterStats.ToDictionary((CharacterStatsSaveData characterStat) => characterStat.CharacterId, (CharacterStatsSaveData characterStat) => characterStat.PerfectSuccessCount.ToString()));
-		_lifetimePuzzle.GetComponent<LifetimeWidget>().SetTotalValue(currentProfile.TotalPuzzleCount);
-		_lifetimePuzzle.GetComponent<LifetimeWidget>().UpdateCharacterStatus(characterStats.ToDictionary((CharacterStatsSaveData characterStat) => characterStat.CharacterId, (CharacterStatsSaveData characterStat) => characterStat.PuzzleCount.ToString()));
+		_lifetimeTotalBpWidget.SetTotalValue(currentProfile.TotalBluePoint);
+		_lifetimeTotalBpWidget.UpdateCharacterStatus(characterStats.ToDictionary((CharacterStatsSaveData characterStat) => characterStat.CharacterId, (CharacterStatsSaveData characterStat) => characterStat.TotalBluePoint.ToString()));
+		_lifetimeTimeWidget.SetTotalValue(SecondToHour(currentProfile.TotalPlaySeconds));
+		_lifetimeTimeWidget.UpdateCharacterStatus(characterStats.ToDictionary((CharacterStatsSaveData characterStat) => characterStat.CharacterId, (CharacterStatsSaveData characterStat) => SecondToHour(characterStat.TotalPlaySeconds)));
+		_lifetimeGameWidget.SetTotalValue(currentProfile.FailCount + currentProfile.SuccessCount + currentProfile.PerfectSuccessCount);
+		_lifetimeGameWidget.UpdateCharacterStatus(characterStats.ToDictionary((CharacterStatsSaveData characterStat) => characterStat.CharacterId, (CharacterStatsSaveData characterStat) => (characterStat.FailCount + characterStat.SuccessCount + characterStat.PerfectSuccessCount).ToString()));
+		_lifetimeWinWidget.SetTotalValue(currentProfile.SuccessCount + currentProfile.PerfectSuccessCount);
+		_lifetimeWinWidget.UpdateCharacterStatus(characterStats.ToDictionary((CharacterStatsSaveData characterStat) => characterStat.CharacterId, (CharacterStatsSaveData characterStat) => (characterStat.SuccessCount + characterStat.PerfectSuccessCount).ToString()));
+		_lifetimePerfectWidget.SetTotalValue(currentProfile.PerfectSuccessCount);
+		_lifetimePerfectWidget.UpdateCharacterStatus(characterStats.ToDictionary((CharacterStatsSaveData characterStat) => characterStat.CharacterId, (CharacterStatsSaveData characterStat) => characterStat.PerfectSuccessCount.ToString()));
+		_lifetimePuzzleWidget.SetTotalValue(currentProfile.TotalPuzzleCount);
+		_lifetimePuzzleWidget.UpdateCharacterStatus(characterStats.ToDictionary((CharacterStatsSaveData characterStat) => characterStat.CharacterId, (CharacterStatsSaveData characterStat) => characterStat.PuzzleCount.ToString()));
 	}
 }

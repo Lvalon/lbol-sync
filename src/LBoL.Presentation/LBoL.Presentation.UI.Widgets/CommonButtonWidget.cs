@@ -1,3 +1,4 @@
+using System;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -7,8 +8,26 @@ namespace LBoL.Presentation.UI.Widgets;
 
 public class CommonButtonWidget : MonoBehaviour, IPointerEnterHandler, IEventSystemHandler, IPointerExitHandler, IPointerClickHandler
 {
+	protected enum ButtonBehavior
+	{
+		Open,
+		Close
+	}
+
+	protected enum ButtonWeight
+	{
+		Normal,
+		Light
+	}
+
 	[SerializeField]
-	protected int audioIndex;
+	private bool forcePlaySound;
+
+	[SerializeField]
+	protected ButtonBehavior buttonBehavior;
+
+	[SerializeField]
+	protected ButtonWeight buttonWeight;
 
 	[SerializeField]
 	public Button button;
@@ -20,14 +39,21 @@ public class CommonButtonWidget : MonoBehaviour, IPointerEnterHandler, IEventSys
 	[SerializeField]
 	protected Transform root;
 
-	private void Awake()
+	private bool _setButtonOnce;
+
+	private bool PlaySound
 	{
-		if (button != null && audioIndex >= 0)
+		get
 		{
-			button.onClick.AddListener(() =>
+			if (!forcePlaySound)
 			{
-				AudioManager.Button(audioIndex);
-			});
+				if (button != null)
+				{
+					return button.interactable;
+				}
+				return false;
+			}
+			return true;
 		}
 	}
 
@@ -35,13 +61,27 @@ public class CommonButtonWidget : MonoBehaviour, IPointerEnterHandler, IEventSys
 	{
 		if (gameObject.activeInHierarchy)
 		{
-			if (button == null)
+			if (!_setButtonOnce)
 			{
-				button = GetComponent<Button>();
+				_setButtonOnce = true;
+				if (button == null)
+				{
+					button = GetComponent<Button>();
+				}
 			}
-			if (button != null && button.interactable)
+			if (PlaySound)
 			{
-				AudioManager.Button(2);
+				switch (buttonWeight)
+				{
+				case ButtonWeight.Normal:
+					AudioManager.Button(2);
+					break;
+				case ButtonWeight.Light:
+					AudioManager.Button(5);
+					break;
+				default:
+					throw new ArgumentOutOfRangeException();
+				}
 			}
 		}
 		if (hoverScale > 1f)
@@ -62,5 +102,40 @@ public class CommonButtonWidget : MonoBehaviour, IPointerEnterHandler, IEventSys
 
 	public virtual void OnPointerClick(PointerEventData eventData)
 	{
+		if (!PlaySound)
+		{
+			return;
+		}
+		switch (buttonWeight)
+		{
+		case ButtonWeight.Normal:
+			switch (buttonBehavior)
+			{
+			case ButtonBehavior.Open:
+				AudioManager.Button();
+				break;
+			case ButtonBehavior.Close:
+				AudioManager.Button(1);
+				break;
+			default:
+				throw new ArgumentOutOfRangeException();
+			}
+			break;
+		case ButtonWeight.Light:
+			switch (buttonBehavior)
+			{
+			case ButtonBehavior.Open:
+				AudioManager.Button(3);
+				break;
+			case ButtonBehavior.Close:
+				AudioManager.Button(4);
+				break;
+			default:
+				throw new ArgumentOutOfRangeException();
+			}
+			break;
+		default:
+			throw new ArgumentOutOfRangeException();
+		}
 	}
 }

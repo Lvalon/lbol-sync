@@ -36,6 +36,15 @@ public class GapOptionWidget : MonoBehaviour, IPointerEnterHandler, IEventSystem
 		optionTip.gameObject.SetActive(value: false);
 	}
 
+	public void OnLocalizeChanged()
+	{
+		if (_option != null)
+		{
+			optionName.SetText(_option.Name);
+			optionTipText.SetText(_option.Description);
+		}
+	}
+
 	public void SetOption(GapOption option, Sprite sprite)
 	{
 		_option = option;

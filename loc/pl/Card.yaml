@@ -1079,7 +1079,7 @@ SummerFlower:
     Do końca walki wszystkie |Letnie Kwiaty| zadają o {Value1} obrażeń."
   FlavorText: W mgnieniu oka zostałeś otoczony oceanem kwiatów.
 KoishiAttackG:
-  Name: Podwójna Heliksa
+  Name: Podwójna Helisa
   Description: Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.
 KoishiBlockB:
   Name: Samoizolacja
@@ -2016,6 +2016,7 @@ RangziSeed:
   Name: Jesienne Żniwa
   UpgradedDescription: Dodaj |Tęczę| na wierzch stosu doboru. Ma |Dopełnienie|.
   Description: Dodaj |Witalność| na wierzch stosu doboru. Ma |Dopełnienie|.
+  FlavorText: 'Farmerzy: To będzie nasza jesień!'
 RangziFanshu:
   Name: Słodki Batat
   Description: Na końcu walki ulecz {Value1:plural one='% punkt' few='% punkty' many='%
@@ -2386,7 +2387,9 @@ YouxiangMoon:
   Name: Piękności Natury
   Description: "Na początku następnej tury {PlayerName:g} zyskaj {Mana}.\nDodaj {Value1}\
     \ |Letnie Kwiaty| do ręki."
-  FlavorText: 'Również znane jako: Kachou Fuugetsu, Shoufuu Rougetsu.'
+  FlavorText: 'Piękność natury,
+
+    Wyrasta z troski'
 LimaoSchool:
   Name: Uczelnia Zmiennokształtnych
   Description: Wybierz {Value2} z {Value1} losowych |Zwierzęcych Przemian|. Zyskaj
@@ -2487,7 +2490,7 @@ BlackPoison:
 LimaoAttack:
   Name: Pompkolin Pełni Księżyca
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}\
-    \ wszystkim wrogom.\nZyskaj {Mana}.\n|Przyrost|: Zyskaj dodatkowe {Mana}."
+    \ wszystkim wrogom.\nZyskaj {GainMana}.\n|Przyrost|: Zyskaj dodatkowe {Mana}."
 MeilingAbility:
   Name: Intensywna Tęczowa Pięść
   Description: "{PlayerName} zyskuje dwa razy więcej |Mocy| i |Tymczasowej Mocy|.\n\
@@ -2716,7 +2719,7 @@ YouxiangAttack:
     \ co najmniej {Value2} many, te obrażenie stają się |Celne|."
   Name: Zakwitanie Gensoukyou
 HuiyeAttack:
-  Description: "|Za Każdą Wydaną Manę Różnego Koloru|: Zadaj {Damage:plural one='%\
+  Description: "|Za każdą wydaną manę różnego koloru|: Zadaj {Damage:plural one='%\
     \ obrażenie' few='% obrażenia' many='% obrażeń'} wszystkim wrogom.\nJeżeli wydane\
     \ zostało co najmniej {Value2} many, zwróć do {Value1:plural one='% karty' few='%\
     \ kart' many='% kart'} ze stosu wygnania do ręki."
@@ -3050,7 +3053,7 @@ SanaeSpirit:
   Name: Zebranie Wiary
   FlavorText: Tak właściwie, to ona wymusza wiarę od Youkai.
 BlueZeroAttack:
-  Name: Odpływ
+  Name: Cięcie Wodą
   Description: Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.
   UpgradedDescription: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='%\
     \ obrażeń'}.\nNałóż {Value1} |Osłabienia|."
@@ -3283,9 +3286,9 @@ PassionVulnerable:
   Name: Bezsenna Noc
   Description: "|W stanie Pasji|: Nałóż {Value1} |Wrażliwości| na wszystkich wrogów.\n\
     W przeciwnym razie, wejdź w stan |Pasji|."
-  UpgradedDescription: "|W stanie Pasji|: Nałóż {Value1} |Wraźliwości| oraz {Level:plural\
-    \ one='% |Namiar|' few='% |Namiary|' many='% |Namiarów|'}.\nW przeciwnym razie,\
-    \ wejdź w stan |Pasji|."
+  UpgradedDescription: "|W stanie Pasji|: Nałóż {Value1} |Wraźliwości| oraz {Value2:plural\
+    \ one='% |Namiar|' few='% |Namiary|' many='% |Namiarów|'} na wszystkich wrogów.\n\
+    W przeciwnym razie, wejdź w stan |Pasji|."
 PassionDraw:
   Description: Za każdym razem, gdy {PlayerName} wejdzie w stan |Pasji|, dobierz {Value1:plural
     one='% kartę' few='% karty' many='% kart'}.
@@ -3436,7 +3439,7 @@ KoishiDrawTop:
   Name: Plecenie Głupot
   Description: "Dobierz {Value1:plural one='% kartę' few='% karty' many='% kart'}.\n\
     |Ulepsz| {Value2:plural one='% kartę' few='% karty' many='% kart'} w ręce i umieść\
-    \ {Value1} na wierzch stosu doboru."
+    \ {Value2} na wierzch stosu doboru."
   FlavorText: '"Już wiem kto jest winny przestępstwa!"'
 PeaceMemory:
   Name: Kojące Wspomnienia
@@ -3483,8 +3486,8 @@ KoishiSpringOut:
 KoishiTouying:
   Name: Żar Miłości
   Description: "Zyskaj {Mana}.\nWybierz jedną z {Value1} losowych kart aby dodać ją\
-    \ do ręki. Ma ona |Dopełnienie|, |Wygnanie| oraz |Eteryczność|.\nTe karty mają\
-    \ całkowity koszt co najmniej {Value2}."
+    \ do ręki. Ma ona |Dopełnienie|, |Wygnanie| oraz |Eteryczność|.\nCałkowity koszt\
+    \ każdej z kart wynosi co najmniej {Value2}."
   FlavorText: Mam świetny pomysł.
 SelfControl:
   ExtraDescription1: Wejdź w stan |Pasji|.
@@ -3629,7 +3632,7 @@ KoishiDnaAttack:
 KoishiDance:
   Name: Szalone Ciernie
   Description: "Zyskaj {Block} |Bloku|.\nZadaj {Damage:plural one='% obrażenie' few='%\
-    \ obrażenia' many='% obrażeń'}.\nWykonaj |Atak Kartą Reakcji|."
+    \ obrażenia' many='% obrażeń'} wszystkim wrogom.\nWykonaj |Atak Kartą Reakcji|."
 KoishiUltimate:
   Name: Przebudzenie Autentycznego Ja
   DetailText: 'v1.6.1: Efekt automatycznego zagrania aktywowany jest teraz przed fazą

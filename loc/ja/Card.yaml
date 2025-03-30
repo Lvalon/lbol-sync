@@ -8,7 +8,7 @@ ReimuAttackW:
   FlavorText: 眼を閉じながらでも打てるように設計された弾幕。
 DoubleJiejie:
   Name: 二重結界
-  Description: "{Damage}ダメージを与える。\n{PlayerName}に|バリア|をある場合、ダメージを{Value1}回与える。"
+  Description: "{Damage}ダメージを与える。\n{PlayerName}が|バリア|を持っている場合、ダメージを{Value1}回与える。"
   FlavorText: 鏡を2面用意するだけで、無限に循環された世界が見れる。
 Shenyuzha:
   Name: 神域札
@@ -37,7 +37,7 @@ LingfuHuti:
   FlavorText: シールドを付与してターンを終える。
 Jinfuzhen:
   Name: 緊縛陣
-  Description: "{Damage}ダメージを与える。\n{PlayerName}に|バリア|をある場合、|弱体|{Value1}を与える。"
+  Description: "{Damage}ダメージを与える。\n{PlayerName}が|バリア|を持っている場合、|弱体|{Value1}を与える。"
   FlavorText: 逃げようとさえしなければ、実は見かけほど強力な効果は無い。
 JingshenYishi:
   Name: 清めの儀式
@@ -887,6 +887,7 @@ SijiCard:
 TannvCard:
   Name: 逆転する運命
   Description: 山札と捨て札の一番上のカードをそれぞれ|臨時コスト|{Mana}にして手札に加える。
+  FlavorText: 異議あり！
 ChengDefense:
   Description: "{Block}|ブロック|を得る。\n次の{PlayerName}のターン開始時に{Block}|ブロック|を得る。"
   Name: 天仙鳴動
@@ -1765,6 +1766,7 @@ LilyChun:
   Description: "ランダムなマナ総量が1のカードを{Value1}枚手札に加える。それらは|廃棄|と|虚無|を得る。\n"
   UpgradedDescription: "ランダムなマナ総量が1のカードを{Value1}枚手札に加える。それらは|臨時コスト|{Mana}と|廃棄|、|虚無|を得る。"
   DetailText: "候補になるカードはキャラの制限を無視して選ばれる。\n|アップグレード|後は更に色の制限を無視する。\n{SelfName}は候補にならない。"
+  FlavorText: 「春ですよー！」
 BestFriend:
   Name: 最高の親友
   Description: "手札から{Value1}枚まで|パートナー|カードを選び、選んだカードの|支援度|を最大値にする。\n|充填|：{Mana}を得る。"
@@ -1992,6 +1994,7 @@ RangziSeed:
   UpgradedDescription: '|幻虹|を1枚山札の一番上に置く。それは|補充|を持つ。'
   Description: '|活力|を1枚山札の一番上に置く。それは|補充|を持つ。'
   Name: 春植えざれば秋実らず
+  FlavorText: （　農）＜俺たちの秋はこれからだ！
 BailianBlack:
   Description: 全ての|防御|、|スキル|、|状態異常|カードはコストが{Mana}になり、|廃棄|を持つ。
   Name: 闇の抱擁
@@ -2551,7 +2554,7 @@ KoishiUltimateToken:
   Description: "{Damage}ダメージを与える。\n{TotalMana}を得る。\nこのカードが|保留|されるたびに、ダメージが{Value1}増加し、得るマナが{Mana}増加する。"
 KoishiDrawTopCards:
   Name: 弾幕のロールシャッハ
-  Description: 山札の上から{Value1}枚のカードを見る。山札に残すカードを1枚選び、残りを全て引く。
+  Description: 山札の上から{Value1}枚のカードを見る。山札に残すカードを1枚選び、残りを全て手札に加える。
 KoishiMana:
   Name: サブタレイニアンローズ
   Description: "敵全体に{Damage}ダメージを与える。\n{Mana}を得る。"
@@ -2566,7 +2569,7 @@ KoishiPlayDiscard:
   DetailText: '|禁止|を持つカードを選択してもそのカードは使用できず、|廃棄|されない。'
 TimeMagic:
   Name: タイムマジック
-  DetailText: "候補となるカードは合計コストや色、キャラクターの制限を受けない。\n{SelfName}は候補にならない。\n{SelfName}を複数回使用した場合、候補の数や選択回数は増加せず、選んだカードの入手枚数が増加する。"
+  DetailText: "候補となるカードは合計コストや色、キャラクターの制限を受けない。\n{SelfName}は候補にならない。\n{SelfName}を複数回使用した場合、選択可能な枚数のみが増加し、候補の数や選択したカードの入手枚数は増加しない。"
   Description: "{Value2}枚の|p:完全ランダム|なコモンでないカードから{Value1}枚選んで手札に加える。それは|廃棄|と|虚無|を持ち、どの色のマナでもコストを支払うことができる。そのコストは{Mana}減少する。\n\
     {PlayerName}の追加ターン開始時、この効果を発動する。"
 KoishiDnaAttack:

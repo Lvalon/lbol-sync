@@ -51,6 +51,7 @@ public sealed class WanglingTideng : Exhibit
 				Counter = 1;
 				args.DamageInfo = damageInfo.ReduceActualDamageBy(num);
 				args.AddModifier(this);
+				Active = false;
 				Blackout = true;
 			}
 		}

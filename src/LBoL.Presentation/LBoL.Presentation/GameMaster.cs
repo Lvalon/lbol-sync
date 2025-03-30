@@ -18,6 +18,7 @@ using LBoL.Core.Stations;
 using LBoL.Core.Stats;
 using LBoL.Core.Units;
 using LBoL.EntityLib.EnemyUnits.Lore;
+using LBoL.EntityLib.Stages.NormalStages;
 using LBoL.Presentation.Effect;
 using LBoL.Presentation.Environments;
 using LBoL.Presentation.UI;
@@ -1584,7 +1585,11 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		}
 		if (enemyGroup.EnemyType == EnemyType.Boss)
 		{
-			AudioManager.WinBoss();
+			Stage currentStage = gameRun.CurrentStage;
+			if (!(currentStage is FinalStage) && (!(currentStage is WindGodLake) || !gameRun.CanEnterTrueEnding()))
+			{
+				AudioManager.WinBoss();
+			}
 			if (gameRun.IsAutoSeed && gameRun.JadeBoxes.Empty())
 			{
 				UnlockAchievement(enemyGroup.Id);

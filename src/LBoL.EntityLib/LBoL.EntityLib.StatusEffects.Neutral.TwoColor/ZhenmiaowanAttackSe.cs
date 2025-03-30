@@ -31,6 +31,7 @@ public sealed class ZhenmiaowanAttackSe : StatusEffect
 		HandleOwnerEvent(Battle.CardsAddedToHand, OnAddCard);
 		HandleOwnerEvent(Battle.CardsAddedToExile, OnAddCard);
 		HandleOwnerEvent(Battle.CardsAddedToDrawZone, OnAddCardToDraw);
+		HandleOwnerEvent(Battle.CardTransformed, OnCardTransformed);
 		ReactOwnerEvent(Owner.TurnEnding, OnOwnerTurnEnding);
 	}
 
@@ -53,6 +54,20 @@ public sealed class ZhenmiaowanAttackSe : StatusEffect
 	private void OnAddCardToDraw(CardsAddingToDrawZoneEventArgs args)
 	{
 		SetMana(args.Cards);
+	}
+
+	private void OnCardTransformed(CardTransformEventArgs args)
+	{
+		SetMana(args.DestinationCard);
+	}
+
+	private void SetMana(Card card)
+	{
+		if (Limit == 1 || card.CardType == CardType.Skill)
+		{
+			NotifyActivating();
+			card.AuraCost -= Mana;
+		}
 	}
 
 	private void SetMana(IEnumerable<Card> cards)

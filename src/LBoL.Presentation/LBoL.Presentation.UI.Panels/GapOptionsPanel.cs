@@ -39,11 +39,11 @@ public class GapOptionsPanel : UiPanel<GapStation>
 	[SerializeField]
 	private Vector3 optionPadding;
 
-	private bool HeaderChanged;
+	private bool _headerChanged;
 
-	private Vector3 HeaderPos;
+	private Vector3 _headerPos;
 
-	private GapStation GapStation;
+	private GapStation _gapStation;
 
 	private string _headerInitial;
 
@@ -61,21 +61,25 @@ public class GapOptionsPanel : UiPanel<GapStation>
 	{
 		_headerInitial = "Gap.HeaderInitial".Localize();
 		_headers = "Gap.Headers".LocalizeStrings();
+		foreach (GapOptionWidget option in _options)
+		{
+			option.OnLocalizeChanged();
+		}
 	}
 
 	public void Awake()
 	{
 		info.alpha = 0f;
-		HeaderPos = header.transform.localPosition;
+		_headerPos = header.transform.localPosition;
 	}
 
 	protected override void OnShowing(GapStation gapStation)
 	{
-		GapStation = gapStation;
+		_gapStation = gapStation;
 		header.text = _headerInitial;
-		HeaderChanged = false;
+		_headerChanged = false;
 		_optionActive = true;
-		List<GapOption> list = GapStation.GapOptions.ToList();
+		List<GapOption> list = _gapStation.GapOptions.ToList();
 		Vector3 vector = new Vector3(optionPadding.x + (float)(list.Count * 10), optionPadding.y);
 		bool flag = list.Count > 4;
 		foreach (var (num, gapOption) in list.WithIndices())
@@ -105,7 +109,7 @@ public class GapOptionsPanel : UiPanel<GapStation>
 
 	protected override void OnHided()
 	{
-		GapStation = null;
+		_gapStation = null;
 		optionsLayout.DestroyChildren();
 		_options.Clear();
 	}
@@ -124,9 +128,9 @@ public class GapOptionsPanel : UiPanel<GapStation>
 
 	public void StartHoverOption(GapOption option)
 	{
-		if (!HeaderChanged)
+		if (!_headerChanged)
 		{
-			HeaderChanged = true;
+			_headerChanged = true;
 			int index = Random.Range(0, _headers.Count);
 			header.text = _headers[index];
 		}
@@ -176,7 +180,7 @@ public class GapOptionsPanel : UiPanel<GapStation>
 
 	private void DrinkTea(GapOption option)
 	{
-		GapStation.DrinkTea((DrinkTea)option);
+		_gapStation.DrinkTea((DrinkTea)option);
 		SelectedAndHide();
 	}
 
@@ -192,21 +196,21 @@ public class GapOptionsPanel : UiPanel<GapStation>
 		{
 			Name = "Game.Deck".Localize(),
 			Description = "Cards.UpgradeTips".Localize(),
-			Cards = GapStation.GameRun.BaseDeck.Where((Card card) => card.CanUpgrade).ToList(),
+			Cards = _gapStation.GameRun.BaseDeck.Where((Card card) => card.CanUpgrade).ToList(),
 			CanCancel = true,
 			InteractionType = InteractionType.Upgrade,
 			Price = upgradeCard.Price,
 			Money = GameRun.Money,
-			PayCards = GapStation.GameRun.BaseDeck.Where((Card card) => card.CanUpgrade && !card.IsBasic).ToList()
+			PayCards = _gapStation.GameRun.BaseDeck.Where((Card card) => card.CanUpgrade && !card.IsBasic).ToList()
 		};
 		yield return upgradeCardPanel.ShowAsync(payload);
 		if (!upgradeCardPanel.IsCanceled)
 		{
 			Card selectedCard = upgradeCardPanel.SelectedCard;
-			GapStation.GameRun.UpgradeDeckCards(new Card[1] { selectedCard });
+			_gapStation.GameRun.UpgradeDeckCards(new Card[1] { selectedCard });
 			if (upgradeCard.Price > 0 && !selectedCard.IsBasic)
 			{
-				GapStation.GameRun.ConsumeMoney(upgradeCard.Price);
+				_gapStation.GameRun.ConsumeMoney(upgradeCard.Price);
 				AudioManager.PlayUi("Bought");
 			}
 			SelectedAndHide();
@@ -221,16 +225,16 @@ public class GapOptionsPanel : UiPanel<GapStation>
 	private IEnumerator CoFindExhibit()
 	{
 		_optionActive = false;
-		yield return GapStation.FindExhibitRunner();
+		yield return _gapStation.FindExhibitRunner();
 		SelectedAndHide();
 	}
 
 	private void GetMoney()
 	{
-		GetMoney getMoney = GapStation.GapOptions.OfType<GetMoney>().FirstOrDefault();
+		GetMoney getMoney = _gapStation.GapOptions.OfType<GetMoney>().FirstOrDefault();
 		if (getMoney != null)
 		{
-			GapStation.GameRun.GainMoney(getMoney.Value, triggerVisual: true, new VisualSourceData
+			_gapStation.GameRun.GainMoney(getMoney.Value, triggerVisual: true, new VisualSourceData
 			{
 				SourceType = VisualSourceType.Gap
 			});
@@ -257,7 +261,7 @@ public class GapOptionsPanel : UiPanel<GapStation>
 		if (!panel.IsCanceled)
 		{
 			Card selectedCard = panel.SelectedCard;
-			GapStation.GameRun.RemoveDeckCard(selectedCard);
+			_gapStation.GameRun.RemoveDeckCard(selectedCard);
 			SelectedAndHide();
 			AudioManager.PlayUi("Jingshen");
 		}

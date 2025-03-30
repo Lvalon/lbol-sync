@@ -1,4 +1,4 @@
-using DG.Tweening;
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,31 +12,42 @@ public class DropdownWidget : CommonButtonWidget
 
 	public TMP_Dropdown dropdown;
 
-	private bool _isOn;
+	private bool _isExpanded;
 
-	private bool IsOn
+	private bool IsExpanded
 	{
 		get
 		{
-			return _isOn;
+			return _isExpanded;
 		}
 		set
 		{
-			_isOn = value;
-			OnValueChanged();
+			_isExpanded = value;
+			OnOpenOrClose(value);
 		}
 	}
 
-	private void OnValueChanged()
+	private void OnOpenOrClose(bool isOpen)
 	{
-		cursor.rectTransform.DORotate(new Vector3(0f, 0f, (!IsOn) ? 180 : 0), 0f);
+		cursor.rectTransform.localRotation = Quaternion.Euler(0f, 0f, (!IsExpanded) ? 180 : 0);
+		switch (buttonWeight)
+		{
+		case ButtonWeight.Normal:
+			AudioManager.Button((!isOpen) ? 1 : 0);
+			break;
+		case ButtonWeight.Light:
+			AudioManager.Button(isOpen ? 3 : 4);
+			break;
+		default:
+			throw new ArgumentOutOfRangeException();
+		}
 	}
 
 	public void Update()
 	{
-		if (IsOn != dropdown.IsExpanded)
+		if (IsExpanded != dropdown.IsExpanded)
 		{
-			IsOn = dropdown.IsExpanded;
+			IsExpanded = dropdown.IsExpanded;
 		}
 	}
 }

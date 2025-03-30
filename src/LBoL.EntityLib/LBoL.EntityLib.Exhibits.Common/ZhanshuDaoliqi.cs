@@ -16,6 +16,7 @@ public sealed class ZhanshuDaoliqi : Exhibit
 		HandleBattleEvent(Battle.CardsAddedToHand, OnAddCard);
 		HandleBattleEvent(Battle.CardsAddedToExile, OnAddCard);
 		HandleBattleEvent(Battle.CardsAddedToDrawZone, OnAddCardToDraw);
+		HandleBattleEvent(Battle.CardTransformed, OnCardTransformed);
 	}
 
 	private void OnAddCard(CardsEventArgs args)
@@ -26,6 +27,20 @@ public sealed class ZhanshuDaoliqi : Exhibit
 	private void OnAddCardToDraw(CardsAddingToDrawZoneEventArgs args)
 	{
 		SetMana(args.Cards);
+	}
+
+	private void OnCardTransformed(CardTransformEventArgs args)
+	{
+		SetMana(args.DestinationCard);
+	}
+
+	private void SetMana(Card card)
+	{
+		if (card.CardType == CardType.Skill)
+		{
+			NotifyActivating();
+			card.AuraCost -= Mana;
+		}
 	}
 
 	private void SetMana(IEnumerable<Card> cards)

@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
@@ -38,12 +37,6 @@ public sealed class KoishiDnaSe : StatusEffect
 	public BattleAction TakeEffect()
 	{
 		NotifyActivating();
-		List<KoishiDnaAttack> list = Library.CreateCards<KoishiDnaAttack>(Level).ToList();
-		foreach (KoishiDnaAttack item in list)
-		{
-			item.IsEthereal = true;
-			item.IsExile = true;
-		}
-		return new AddCardsToHandAction(list);
+		return new AddCardsToHandAction(Library.CreateCards<KoishiDnaAttack>(Level));
 	}
 }
