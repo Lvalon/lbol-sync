@@ -1,5 +1,4 @@
 using DG.Tweening;
-using LBoL.Base.Extensions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -33,10 +32,6 @@ public class SwitchWidget : CommonButtonWidget
 	private Sequence _tween;
 
 	private float _distance = 100f;
-
-	private float _x;
-
-	private float _y;
 
 	public bool IsOn
 	{
@@ -86,15 +81,10 @@ public class SwitchWidget : CommonButtonWidget
 	{
 		RectTransform component = GetComponent<RectTransform>();
 		float? num = (((object)component != null) ? new float?(component.sizeDelta.x / 4f) : ((float?)null));
-		float? num2 = num;
-		float x = _distance;
-		if (num2 > x)
+		if (num > _distance)
 		{
 			_distance = num.Value;
 		}
-		textOn.rectTransform.localPosition.Deconstruct(out x, out var y, out var _);
-		_x = x;
-		_y = y;
 	}
 
 	private void ValueChangedAnim(bool instant = false)
@@ -105,16 +95,16 @@ public class SwitchWidget : CommonButtonWidget
 		{
 			textOn.alpha = (_isOn ? 1 : 0);
 			textOff.alpha = ((!_isOn) ? 1 : 0);
-			textOn.rectTransform.localPosition = new Vector3(_x, _y, 0f);
-			textOff.rectTransform.localPosition = new Vector3(_x, _y, 0f);
+			textOn.rectTransform.localPosition = Vector3.zero;
+			textOff.rectTransform.localPosition = Vector3.zero;
 			leftImage.color = (_isOn ? ActiveColor : InactiveColor);
 			rightImage.color = (_isOn ? InactiveColor : ActiveColor);
 		}
 		else if (_isOn)
 		{
 			_tween = DOTween.Sequence().Join(textOn.DOFade(1f, animTime).From(0f)).Join(textOff.DOFade(0f, animTime).From(1f))
-				.Join(textOn.rectTransform.DOLocalMoveX(_x, animTime).From(_x + _distance))
-				.Join(textOff.rectTransform.DOLocalMoveX(_x - _distance, animTime).From(_x))
+				.Join(textOn.rectTransform.DOLocalMoveX(0f, animTime).From(_distance))
+				.Join(textOff.rectTransform.DOLocalMoveX(0f - _distance, animTime).From(0f))
 				.Join(leftImage.DOColor(ActiveColor, animTime).From(InactiveColor))
 				.Join(rightImage.DOColor(InactiveColor, animTime).From(ActiveColor))
 				.SetUpdate(isIndependentUpdate: true);
@@ -122,8 +112,8 @@ public class SwitchWidget : CommonButtonWidget
 		else
 		{
 			_tween = DOTween.Sequence().Join(textOn.DOFade(0f, animTime).From(1f)).Join(textOff.DOFade(1f, animTime).From(0f))
-				.Join(textOn.rectTransform.DOLocalMoveX(_x + _distance, animTime).From(_x))
-				.Join(textOff.rectTransform.DOLocalMoveX(_x, animTime).From(_x - _distance))
+				.Join(textOn.rectTransform.DOLocalMoveX(_distance, animTime).From(0f))
+				.Join(textOff.rectTransform.DOLocalMoveX(0f, animTime).From(0f - _distance))
 				.Join(leftImage.DOColor(InactiveColor, animTime).From(ActiveColor))
 				.Join(rightImage.DOColor(ActiveColor, animTime).From(InactiveColor))
 				.SetUpdate(isIndependentUpdate: true);
