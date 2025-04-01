@@ -425,7 +425,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		_lifetimeGird.Add(_lifetimeTotalBp);
 		_lifetimeTime = UnityEngine.Object.Instantiate(lifetimeTemplate, lifetimeGrid);
 		_lifetimeTimeWidget = _lifetimeTime.GetComponent<LifetimeWidget>();
-		_lifetimeTimeWidget.Initialize("Time", noDataHint: false, flag);
+		_lifetimeTimeWidget.Initialize("Time");
 		_lifetimeTime.gameObject.SetActive(value: true);
 		_lifetimeGird.Add(_lifetimeTime);
 		_lifetimeGame = UnityEngine.Object.Instantiate(lifetimeTemplate, lifetimeGrid);

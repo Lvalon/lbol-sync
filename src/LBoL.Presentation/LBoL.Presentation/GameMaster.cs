@@ -1586,7 +1586,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		if (enemyGroup.EnemyType == EnemyType.Boss)
 		{
 			Stage currentStage = gameRun.CurrentStage;
-			if (!(currentStage is FinalStage) && (!(currentStage is WindGodLake) || !gameRun.CanEnterTrueEnding()))
+			if (!(currentStage is FinalStage) && (!(currentStage is WindGodLake) || gameRun.CanEnterTrueEnding()))
 			{
 				AudioManager.WinBoss();
 			}

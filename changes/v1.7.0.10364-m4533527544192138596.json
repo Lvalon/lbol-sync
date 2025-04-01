@@ -1,0 +1,162 @@
+{
+  "version": "1.7.0.10364",
+  "build": "",
+  "previous": "v1.7.0.10358-m9174809381541628060",
+  "entities": {
+    "Card": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "TimeMagic": {
+          "loc.pl.Description": [
+            "Dodaj {Level} z {Limit} |p:całkowicie losowych| rzadkich kart na wierzch stosu doboru. {Level:plural one='Ma ona' other='Mają one'} |Wygnanie| i |Eteryczność| oraz mana dowolnego koloru może zostać wykorzystana do opłacenia {Value1:plural one='jej' other='ich'} kosztu, który to jest zredukowany o {Mana}.\nPowtórz ten efekt na początku każdej dodatkowej tury.",
+            "Dodaj {Value1} z {Value2} |p:całkowicie losowych| kart, które nie są pospolite, na wierzch stosu doboru. {Value1:plural one='Ma ona' other='Mają one'} |Wygnanie| i |Eteryczność| oraz mana dowolnego koloru może zostać wykorzystana do opłacenia {Value1:plural one='jej' other='ich'} kosztu, który to jest zredukowany o {Mana}.\nPowtórz ten efekt na początku każdej dodatkowej tury."
+          ],
+          "loc.pl.DetailText": [
+            "Te |e:alternatywne karty| ignorują ograniczenia całkowitego kosztu, koloru many oraz postaci.\n{SelfName} nie może zostać wytworzona przez ten efekt.\nWielokrotne użycia (SelfName} zwiększają tylko ilość zaoferowanych kart, a nie ile kart może zostać wybranych lub ile razy karty będą wybierane.",
+            "Te |e:alternatywne karty| ignorują ograniczenia całkowitego kosztu, koloru many oraz postaci.\n{SelfName} nie może zostać wytworzona przez ten efekt.\nWielokrotne użycia {SelfName} zwiększają tylko ilość zaoferowanych kart, a nie ile kart może zostać wybranych lub ile razy karty będą wybierane."
+          ]
+        },
+        "KoishiDrawTopCards": {
+          "loc.pl.Description": [
+            "Spójrz na {Value1:plural one='% wierzchnią kartę' few='% wierzchnie karty' many='% wierzchnich kart'} ze stosu doboru. Wybierz jedną by została ona na stosie a resztę dobierz.",
+            "Spójrz na {Value1:plural one='% wierzchnią kartę' few='% wierzchnie karty' many='% wierzchnich kart'} ze stosu doboru. Wybierz jedną by została ona na stosie a resztę dodaj do ręki."
+          ],
+          "loc.vi.Description": [
+            "Nhìn trước {Value1} lá bài ở nằm ở phía trên cùng của Chồng Bài Bốc, chọn 1 lá để nằm yên Chồng Bài Bốc, bốc các lá còn lại.",
+            "Nhìn trước {Value1} lá bài ở nằm ở phía trên cùng của Chồng Bài Bốc, chọn 1 lá để nằm yên Chồng Bài Bốc, chuyển các lá còn lại lên tay."
+          ]
+        }
+      }
+    },
+    "Common": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Game": {
+          "loc.pl.DrawZoneOutOfOrder": [
+            "Stos Doboru (Nieuporządkowana)",
+            "Stos Doboru (Nieuporządkowany)"
+          ]
+        },
+        "Museum": {
+          "loc.pl.ExhibitType": [
+            {
+              "T1": "Skarby",
+              "T2": "Lśniące",
+              "T3": "Rzadkie",
+              "T4": "Niepospolity",
+              "T6": "Sklep",
+              "T7": "Z Wydarzeń",
+              "T5": "Pospolity",
+              "T8": "Akt Finałowy"
+            },
+            {
+              "T1": "Skarby",
+              "T2": "Lśniące",
+              "T3": "Rzadkie",
+              "T4": "Niepospolite",
+              "T6": "Sklep",
+              "T7": "Z Wydarzeń",
+              "T5": "Pospolite",
+              "T8": "Akt Finałowy"
+            }
+          ]
+        }
+      }
+    },
+    "Exhibit": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "YueYuyi": {
+          "loc.fr.Description": [
+            "Au début du combat, gagne |Perfection| pendant {Value1} tour{Value1:plural one='' other='s'}.",
+            "Au début du combat, gagnez |Perfection| pendant {Value1} tour{Value1:plural one='' other='s'}."
+          ]
+        }
+      }
+    },
+    "Keyword": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Misfortune": {
+          "loc.es.Name": [
+            "Mala suerte",
+            "Desgracia"
+          ]
+        }
+      }
+    },
+    "StatusEffect": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "JunkoPurify": {
+          "loc.es.Description": [
+            "Siempre que {PlayerName} juegue una carta, |Purifica| {Level}.",
+            "Siempre que {PlayerName} juegue una carta, se |Purifica| {Level}."
+          ]
+        },
+        "TimeMagicSe": {
+          "loc.pl.Description": [
+            "Na początku dodatkowej tury {PlayerName:g}, dodaj {Level} z {Limit} |p:całkowicie losowych| Pospolitych kart na wierzch stosu doboru. {Level:plural one='Ma ona' other='Mają one'} |Wygnanie| i |Eteryczność| oraz mana dowolnego koloru może zostać wykorzystana do opłacenia {Value1:plural one='jej' other='ich'} kosztu, który to jest zredukowany o {Mana}.\n",
+            "Na początku dodatkowej tury {PlayerName:g}, dodaj {Level} z {Limit} |p:całkowicie losowych| kart, które nie są pospolite, na wierzch stosu doboru. {Level:plural one='Ma ona' other='Mają one'} |Wygnanie| i |Eteryczność| oraz mana dowolnego koloru może zostać wykorzystana do opłacenia {Value1:plural one='jej' other='ich'} kosztu, który to jest zredukowany o {Mana}.\n"
+          ]
+        },
+        "KoishiDnaSe": {
+          "loc.zh-Hans.Brief": [
+            "{PlayerName}的回合开始时，将若干张| DNA 转录|加入手中，它们具有|放逐|、|虚无|。",
+            "{PlayerName}的回合开始时，将若干张| DNA 转录|加入手中。"
+          ],
+          "loc.zh-Hans.Description": [
+            "{PlayerName}的回合开始时，将 {Level} 张| DNA 转录|加入手中，{Level:plural one='它' other='它们'}具有|放逐|、|虚无|。",
+            "{PlayerName}的回合开始时，将 {Level} 张| DNA 转录|加入手中。"
+          ]
+        }
+      }
+    },
+    "UnitName": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "DefaultOwner": {
+          "loc.fr.Default": [
+            "ce personnage",
+            "Ce personnage"
+          ]
+        }
+      }
+    }
+  },
+  "files": {
+    "added": [],
+    "changed": [
+      "assets/AA/CardImages/Character/5.Koishi/KoishiDrawTop.webp",
+      "assets/Resources/fonts & materials/Alibaba-PuHuiTi-Bold SDF Atlas.webp",
+      "assets/Resources/fonts & materials/FZKTK SDF Atlas.webp",
+      "assets/Resources/fonts & materials/JXZK SDF Atlas.webp",
+      "assets/Resources/fonts & materials/SourceHanSansSC-Regular Atlas.webp",
+      "assets/card-art-adjusted/AA/CardImages/Character/5.Koishi/KoishiDrawTop.webp",
+      "card/Talk Through the Hat+.webp",
+      "card/Talk Through the Hat.webp",
+      "loc/es/Dialogs/Adventure/AssistKagerou.yaml",
+      "loc/es/Dialogs/Adventure/MiyoiBartender.yaml",
+      "loc/es/Keyword.yaml",
+      "loc/es/StatusEffect.yaml",
+      "loc/fr/Exhibit.yaml",
+      "loc/fr/UnitName.yaml",
+      "loc/pl/Card.yaml",
+      "loc/pl/Common.yaml",
+      "loc/pl/StatusEffect.yaml",
+      "loc/vi/Card.yaml",
+      "loc/zh-Hans/StatusEffect.yaml",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/MuseumPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Widgets/SwitchWidget.cs",
+      "src/LBoL.Presentation/LBoL.Presentation/GameMaster.cs"
+    ],
+    "removed": [],
+    "renamed": []
+  }
+}

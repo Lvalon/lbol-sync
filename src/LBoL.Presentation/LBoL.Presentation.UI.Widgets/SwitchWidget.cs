@@ -16,10 +16,7 @@ public class SwitchWidget : CommonButtonWidget
 	private TextMeshProUGUI textOff;
 
 	[SerializeField]
-	private Image leftImage;
-
-	[SerializeField]
-	private Image rightImage;
+	private Image fillImage;
 
 	[SerializeField]
 	private float animTime = 0.2f;
@@ -32,6 +29,8 @@ public class SwitchWidget : CommonButtonWidget
 	private Sequence _tween;
 
 	private float _distance = 100f;
+
+	private const float FillRatio = 0.2f;
 
 	public bool IsOn
 	{
@@ -97,16 +96,14 @@ public class SwitchWidget : CommonButtonWidget
 			textOff.alpha = ((!_isOn) ? 1 : 0);
 			textOn.rectTransform.localPosition = Vector3.zero;
 			textOff.rectTransform.localPosition = Vector3.zero;
-			leftImage.color = (_isOn ? ActiveColor : InactiveColor);
-			rightImage.color = (_isOn ? InactiveColor : ActiveColor);
+			fillImage.fillAmount = (_isOn ? 1f : 0.2f);
 		}
 		else if (_isOn)
 		{
 			_tween = DOTween.Sequence().Join(textOn.DOFade(1f, animTime).From(0f)).Join(textOff.DOFade(0f, animTime).From(1f))
 				.Join(textOn.rectTransform.DOLocalMoveX(0f, animTime).From(_distance))
 				.Join(textOff.rectTransform.DOLocalMoveX(0f - _distance, animTime).From(0f))
-				.Join(leftImage.DOColor(ActiveColor, animTime).From(InactiveColor))
-				.Join(rightImage.DOColor(InactiveColor, animTime).From(ActiveColor))
+				.Join(fillImage.DOFillAmount(1f, animTime).From(0.2f))
 				.SetUpdate(isIndependentUpdate: true);
 		}
 		else
@@ -114,8 +111,7 @@ public class SwitchWidget : CommonButtonWidget
 			_tween = DOTween.Sequence().Join(textOn.DOFade(0f, animTime).From(1f)).Join(textOff.DOFade(1f, animTime).From(0f))
 				.Join(textOn.rectTransform.DOLocalMoveX(_distance, animTime).From(0f))
 				.Join(textOff.rectTransform.DOLocalMoveX(0f, animTime).From(0f - _distance))
-				.Join(leftImage.DOColor(InactiveColor, animTime).From(ActiveColor))
-				.Join(rightImage.DOColor(ActiveColor, animTime).From(InactiveColor))
+				.Join(fillImage.DOFillAmount(0.2f, animTime).From(1f))
 				.SetUpdate(isIndependentUpdate: true);
 		}
 	}
