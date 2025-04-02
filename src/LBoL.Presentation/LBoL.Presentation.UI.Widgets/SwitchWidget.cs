@@ -16,7 +16,7 @@ public class SwitchWidget : CommonButtonWidget
 	private TextMeshProUGUI textOff;
 
 	[SerializeField]
-	private Image fillImage;
+	private RectMask2D mask2D;
 
 	[SerializeField]
 	private float animTime = 0.2f;
@@ -26,11 +26,11 @@ public class SwitchWidget : CommonButtonWidget
 
 	private bool _isOn;
 
-	private Sequence _tween;
-
 	private float _distance = 100f;
 
 	private const float FillRatio = 0.2f;
+
+	private float _sizeX;
 
 	public bool IsOn
 	{
@@ -78,42 +78,38 @@ public class SwitchWidget : CommonButtonWidget
 
 	private void Awake()
 	{
-		RectTransform component = GetComponent<RectTransform>();
-		float? num = (((object)component != null) ? new float?(component.sizeDelta.x / 4f) : ((float?)null));
-		if (num > _distance)
-		{
-			_distance = num.Value;
-		}
+		_sizeX = GetComponent<RectTransform>().sizeDelta.x;
+		_distance = Mathf.Max(_sizeX / 4f, _distance);
 	}
 
 	private void ValueChangedAnim(bool instant = false)
 	{
-		_tween?.Kill();
-		_tween = null;
+		this.DOKill();
 		if (instant)
 		{
 			textOn.alpha = (_isOn ? 1 : 0);
 			textOff.alpha = ((!_isOn) ? 1 : 0);
 			textOn.rectTransform.localPosition = Vector3.zero;
 			textOff.rectTransform.localPosition = Vector3.zero;
-			fillImage.fillAmount = (_isOn ? 1f : 0.2f);
+			mask2D.padding = (_isOn ? new Vector4(0f, 0f, 0f, 0f) : new Vector4(0f, 0f, _sizeX, 0f));
 		}
 		else if (_isOn)
 		{
-			_tween = DOTween.Sequence().Join(textOn.DOFade(1f, animTime).From(0f)).Join(textOff.DOFade(0f, animTime).From(1f))
-				.Join(textOn.rectTransform.DOLocalMoveX(0f, animTime).From(_distance))
-				.Join(textOff.rectTransform.DOLocalMoveX(0f - _distance, animTime).From(0f))
-				.Join(fillImage.DOFillAmount(1f, animTime).From(0.2f))
-				.SetUpdate(isIndependentUpdate: true);
+			DOTween.To(() => textOn.alpha, SetTween, 1f, animTime).SetUpdate(isIndependentUpdate: true).SetTarget(this);
 		}
 		else
 		{
-			_tween = DOTween.Sequence().Join(textOn.DOFade(0f, animTime).From(1f)).Join(textOff.DOFade(1f, animTime).From(0f))
-				.Join(textOn.rectTransform.DOLocalMoveX(_distance, animTime).From(0f))
-				.Join(textOff.rectTransform.DOLocalMoveX(0f, animTime).From(0f - _distance))
-				.Join(fillImage.DOFillAmount(0.2f, animTime).From(1f))
-				.SetUpdate(isIndependentUpdate: true);
+			DOTween.To(() => textOn.alpha, SetTween, 0f, animTime).SetUpdate(isIndependentUpdate: true).SetTarget(this);
 		}
+	}
+
+	private void SetTween(float x)
+	{
+		textOn.alpha = x;
+		textOff.alpha = 1f - x;
+		textOn.rectTransform.localPosition = new Vector3((1f - x) * _distance, 0f, 0f);
+		textOff.rectTransform.localPosition = new Vector3((0f - x) * _distance, 0f, 0f);
+		mask2D.padding = new Vector4(0f, 0f, _sizeX * (1f - x), 0f);
 	}
 
 	public void AddListener(UnityAction<bool> action)
