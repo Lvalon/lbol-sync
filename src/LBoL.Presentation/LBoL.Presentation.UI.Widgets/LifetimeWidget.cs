@@ -67,16 +67,23 @@ public class LifetimeWidget : MonoBehaviour
 	public void UpdateCharacterStatus(Dictionary<string, string> status)
 	{
 		nameTmp.text = ("Lifetime." + _nameKey).Localize() + " " + (_noDataHint ? "<sprite=\"TextIcon\" name=\"Info\">" : "");
-		foreach (KeyValuePair<string, string> item in status)
+		foreach (KeyValuePair<string, (RectTransform, CharacterLifetimeWidget)> item in _characterLine)
 		{
-			if (_characterLine.TryGetValue(item.Key, out (RectTransform, CharacterLifetimeWidget) value))
+			if (item.Value.Item2.isOld)
 			{
-				value.Item2.SetValue(item.Value);
+				item.Value.Item2.SetValue(Singleton<GameMaster>.Instance.CurrentProfile.BluePoint.ToString());
+				item.Value.Item2.Refresh();
+				continue;
 			}
-		}
-		foreach (KeyValuePair<string, (RectTransform, CharacterLifetimeWidget)> item2 in _characterLine)
-		{
-			item2.Value.Item2.Refresh();
+			if (status.TryGetValue(item.Value.Item2.Chara.Id, out var value))
+			{
+				item.Value.Item2.SetValue(value);
+			}
+			else
+			{
+				item.Value.Item2.SetValue("-");
+			}
+			item.Value.Item2.Refresh();
 		}
 	}
 

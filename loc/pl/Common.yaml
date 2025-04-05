@@ -54,6 +54,7 @@ Game:
   FollowCardOnly: Pokaż Karty Reakcje
   DreamCardOnly: Pokaż Wyśnione Karty
   OtherCards: Inna Karta 
+  KickerPrefer: Pierwszeństwo Kosztu Przyśpieszenia
 MainMenu:
   ExitGame: Wyjdź z Gry
   SelectProfile: Wybierz Profil
@@ -255,10 +256,9 @@ Setting:
   Key: Sterowanie
   ResetDefault: Domyślne
   Resolution: Rozdzielczość
-  RefreshRate: Częstotliwość Odświeżania
   RenderScale: Skala Rozdzielczości
   FullScreen: Pełny Ekran
-  Vsync: VSync
+  Vsync: VSync ({0}fps)
   ScreenVibration: Wstrząs Ekranem
   Language: Język
   AudioMaster: Głośność Ogólna
@@ -357,6 +357,14 @@ Setting:
   Cursor: Styl Kursora
   SystemCursor: Systemowy
   LbolCursor: Gry
+  FrameRate: Ilość Klatek
+  NoLimit: Bez limitu
+  NonVsync: ({0}fps)
+  Monitor: Monitor
+  CostMoreLeft: Przenieś Koszt na Lewo
+  CostMoreLeftDescription: "Koszt many na kartach znajdują się w prawym górnym rogu.\n\
+    Zaznaczenie tej opcji przesunie koszt nieco na lewo, przez co nie będą się pokrywać\
+    \ z kartami po ich prawej stronie."
 History:
   Puzzles: "{0:plural one:'% Prośba' two:'% Prośby' many:'% Próśb'}"
   Mana: Mana
@@ -757,7 +765,7 @@ MessageDialog:
   CorruptedGameRunSaveData: Przejście zostało uszkodzone
   CannotReenterStation: Nie można przejść do tego poziomu
   EarlyAccess: "|Touhou: Lost Branch of Legends| jest w |d:Wczesnym Dostępie|.\nWszystko\
-    \ może być poddane zmianom.\nAktualnie pracujemy nad |b:Koishi| i |y:Alice|.\n\
+    \ może być poddane zmianom.\nAktualnie pracujemy nad |Trybem Fabularnym| i |y:Alice|.\n\
     Dla więcej informacji, prosimy sprawdzić aktualności na Steam.\n\nJeśli napotkasz\
     \ jakiekolwiek bugi podczas gry, możesz się z nami skontaktować w naszej społeczności\
     \ Steam lub na naszym serwerze Discord."

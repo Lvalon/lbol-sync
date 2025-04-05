@@ -14,9 +14,9 @@ public class CharacterLifetimeWidget : MonoBehaviour
 	[SerializeField]
 	private TextMeshProUGUI valueTmp;
 
-	private PlayerUnit _chara;
+	public PlayerUnit Chara;
 
-	private bool _isOld;
+	public bool isOld;
 
 	public int Order { get; set; } = -99;
 
@@ -27,20 +27,20 @@ public class CharacterLifetimeWidget : MonoBehaviour
 
 	public void SetTitle([CanBeNull] PlayerUnit chara, bool isOld)
 	{
-		_chara = chara;
-		_isOld = isOld;
+		Chara = chara;
+		this.isOld = isOld;
 		Refresh();
 	}
 
 	public void Refresh()
 	{
-		if (_isOld)
+		if (isOld)
 		{
 			nameTmp.text = "Lifetime.OldData".Localize();
 		}
-		else if (_chara != null)
+		else if (Chara != null)
 		{
-			nameTmp.text = _chara.Name;
+			nameTmp.text = Chara.Name;
 		}
 	}
 }

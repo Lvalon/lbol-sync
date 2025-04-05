@@ -20,12 +20,31 @@ namespace LBoL.Presentation.UI.Panels;
 
 public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 {
-	[Header("主设置引用")]
+	[Header("综合")]
+	[SerializeField]
+	private List<CanvasGroup> tabs;
+
+	[SerializeField]
+	private GameObject mainMenuGroup;
+
+	[SerializeField]
+	private GameObject inGameGroup;
+
+	[SerializeField]
+	private Button reenterStationButton;
+
+	[SerializeField]
+	private Button backgroundHideButton;
+
+	[Header("主设置")]
 	[SerializeField]
 	private DropdownWidget resolutionDropdown;
 
 	[SerializeField]
-	private SwitchWidget fullScreenDropdown;
+	private DropdownWidget frameRateDropdown;
+
+	[SerializeField]
+	private SwitchWidget fullScreenSwitch;
 
 	[SerializeField]
 	private GameObject localeGroup;
@@ -33,6 +52,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	[SerializeField]
 	private DropdownWidget localeDropdown;
 
+	[Header("音频")]
 	[SerializeField]
 	private Slider masterVolumeSlider;
 
@@ -60,23 +80,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	[SerializeField]
 	private SwitchWidget backgroundMuteToggle;
 
-	[SerializeField]
-	private Button backgroundHideButton;
-
-	[Header("分页栏引用")]
-	[SerializeField]
-	private List<CanvasGroup> tabs;
-
-	[SerializeField]
-	private GameObject mainMenuGroup;
-
-	[SerializeField]
-	private GameObject inGameGroup;
-
-	[SerializeField]
-	private Button reenterStationButton;
-
-	[Header("偏好设置引用")]
+	[Header("偏好")]
 	[SerializeField]
 	private GameObject turboModeParent;
 
@@ -144,6 +148,12 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	private SwitchWidget shakeSwitch;
 
 	[SerializeField]
+	private GameObject costMoreLeftParent;
+
+	[SerializeField]
+	private SwitchWidget costMoreLeftSwitch;
+
+	[SerializeField]
 	private GameObject cursorParent;
 
 	[SerializeField]
@@ -158,7 +168,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	[SerializeField]
 	private GameObject resetHintParent;
 
-	[Header("按键设置引用")]
+	[Header("按键")]
 	[SerializeField]
 	private RectTransform keyMappingParent;
 
@@ -181,6 +191,8 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	private CanvasGroup keyBindingsGroup;
 
 	private CanvasGroup _canvasGroup;
+
+	private IReadOnlyList<FrameSetting> _frameSettings;
 
 	private IReadOnlyList<Vector2Int> _resolutions;
 
@@ -208,7 +220,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 
 	public override PanelLayer Layer => PanelLayer.Top;
 
-	private void ResetWindowSettings()
+	private void ResetMainSettings()
 	{
 		_resolutions = ResolutionHelper.GetAvailableResolutions();
 		resolutionDropdown.dropdown.ClearOptions();
@@ -220,7 +232,13 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 			num = 0;
 		}
 		resolutionDropdown.dropdown.SetValueWithoutNotify(num);
-		fullScreenDropdown.SetValueWithoutNotifier(Screen.fullScreen);
+		_frameSettings = ResolutionHelper.GetAvailableFrameSettings();
+		frameRateDropdown.dropdown.ClearOptions();
+		frameRateDropdown.dropdown.AddOptions(Enumerable.Select(_frameSettings, ResolutionHelper.LocalizeTextForFrameSetting).ToList());
+		FrameSetting elem = _frameSettings.FirstOrDefault((FrameSetting set) => set.Equals(new FrameSetting(QualitySettings.vSyncCount, Application.targetFrameRate)));
+		int valueWithoutNotify = _frameSettings.IndexOf(elem);
+		frameRateDropdown.dropdown.SetValueWithoutNotify(valueWithoutNotify);
+		fullScreenSwitch.SetValueWithoutNotifier(Screen.fullScreen);
 		cursorSwitch.SetValueWithoutNotifier(GameMaster.UseLbolCursor);
 		cursorSwitch.AddListener(UI_Cursor);
 	}
@@ -262,6 +280,8 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		showReloadSwitch.AddListener(UI_ShowReload);
 		shakeSwitch.SetValueWithoutNotifier(GameMaster.Shake);
 		shakeSwitch.AddListener(UI_Shake);
+		costMoreLeftSwitch.SetValueWithoutNotifier(GameMaster.CostMoreLeft);
+		costMoreLeftSwitch.AddListener(UI_CostMoreLeft);
 		int hintLevel = (int)GameMaster.HintLevel;
 		if (hintLevel >= 0 && hintLevel < 3)
 		{
@@ -323,7 +343,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 
 	protected override void OnShowing(SettingsPanelType payload)
 	{
-		ResetWindowSettings();
+		ResetMainSettings();
 		ResetAudioSettings();
 		ResetPreferenceSettings();
 		ResetKeyBindings();
@@ -376,9 +396,16 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		Screen.SetResolution(width, height, Screen.fullScreenMode);
 	}
 
+	public void UI_SetFrameRate(int index)
+	{
+		FrameSetting frameSetting = _frameSettings[index];
+		QualitySettings.vSyncCount = frameSetting.VsyncCount;
+		Application.targetFrameRate = frameSetting.FrameRateForSetting;
+	}
+
 	public void UI_SetFullScreenMode()
 	{
-		Screen.fullScreen = fullScreenDropdown.IsOn;
+		Screen.fullScreen = fullScreenSwitch.IsOn;
 	}
 
 	public void UI_SetLocale(int index)
@@ -571,6 +598,16 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		GameMaster.Shake = isOn;
 	}
 
+	public void UI_CostMoreLeft(bool isOn)
+	{
+		GameMaster.CostMoreLeft = isOn;
+		HandCard[] array = UnityEngine.Object.FindObjectsOfType<HandCard>();
+		for (int i = 0; i < array.Length; i++)
+		{
+			array[i].CostMoreLeft = isOn;
+		}
+	}
+
 	public void UI_Cursor(bool isOn)
 	{
 		GameMaster.SetCursor(isOn);
@@ -693,6 +730,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		SimpleTooltipSource.CreateWithGeneralKey(keywordParent, "Setting.Keyword", "Setting.KeywordDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(showIllustratorParent, "Setting.Illustrator", "Setting.IllustratorDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(tooltipSizeParent, "Setting.TooltipSize", "Setting.TooltipSizeDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
+		SimpleTooltipSource.CreateWithGeneralKey(costMoreLeftParent, "Setting.CostMoreLeft", "Setting.CostMoreLeftDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(animatingEnvironmentEnabledParent, "Setting.AnimatingEnvironment", "Setting.AnimatingEnvironmentDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(singleEnemyAutoSelectParent, "Setting.SingleEnemyAutoSelect", "Setting.SingleEnemyAutoSelectDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(showXCostWarningParent, "Setting.XCostWarning", "Setting.XCostWarningDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
@@ -711,6 +749,18 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 			new TMP_Dropdown.OptionData("Setting.Brief".Localize()),
 			new TMP_Dropdown.OptionData("Setting.DontShow".Localize())
 		};
+		hintLevelDropdown.RefreshShownValue();
+		if (_frameSettings != null && _frameSettings.Any())
+		{
+			foreach (var (index, text) in Enumerable.Select(_frameSettings, ResolutionHelper.LocalizeTextForFrameSetting).ToList().WithIndices())
+			{
+				if (frameRateDropdown.dropdown.options.TryGetValue(index) != null)
+				{
+					frameRateDropdown.dropdown.options[index] = new TMP_Dropdown.OptionData(text);
+				}
+			}
+			frameRateDropdown.dropdown.RefreshShownValue();
+		}
 		if (Singleton<GameMaster>.Instance.CurrentProfile != null)
 		{
 			int hintLevel = (int)GameMaster.HintLevel;

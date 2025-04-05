@@ -1615,7 +1615,7 @@ public class GameDirector : Singleton<GameDirector>
 
 	private void MasterTick()
 	{
-		if (PlayerUnitView != null)
+		if ((bool)PlayerUnitView)
 		{
 			PlayerUnitView.Tick();
 			foreach (DollView doll in PlayerUnitView.Dolls)

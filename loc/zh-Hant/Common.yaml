@@ -62,6 +62,7 @@ Game:
   DreamCardOnly: 只看夢境牌
   OtherCards: 其它卡牌 
   IllustratorOrder: 插畫師順序
+  KickerPrefer: 優先增幅
 Explain:
   Title: 說明
   RollCard: |-
@@ -273,11 +274,10 @@ Setting:
   ResetDefault: 默認設置
 
   Resolution: 分辨率
-  RefreshRate: 幀率
   VideoQuality: 質量
   RenderScale: 渲染倍率
   FullScreen: 全螢幕
-  Vsync: 垂直同步
+  Vsync: 垂直同步（{0}幀）
   ScreenVibration: 螢幕震動
   Language: 語言
 
@@ -285,7 +285,7 @@ Setting:
   AudioBgm: 音樂
   AudioUi: 界面與互動
   AudioSfx: 戰鬥與彈幕
-  RecommendVolume: 推薦音量
+  RecommendVolume: 默認音量
   LostFocusMute: 失焦靜音
 
   TurboMode: 加速模式
@@ -367,6 +367,12 @@ Setting:
   Cursor: 指針樣式
   SystemCursor: 系統
   LbolCursor: 特製
+  NoLimit: 無限制
+  NonVsync: '{0}幀'
+  Monitor: 顯示器
+  FrameRate: 幀率
+  CostMoreLeft: 手牌費用更左
+  CostMoreLeftDescription: "手牌的費用圖標顯示在上方最右側。\n開啟此選項會使它更左一些，防止它出現在右側卡牌的上方。"
 History:
   Puzzles: '{0}個難題'
   Mana: 法力
@@ -858,11 +864,11 @@ MessageDialog:
   GameRunSaveDiscardedSubText: 玩家檔案並不受此影響
   EarlyAccess: |-
     《東方光耀夜》處於搶先體驗狀態，一切設計都有可能改變。
-    目前我們正在製作可用角色古明地戀和愛麗絲。
+    目前我們正在製作故事模式和可用角色愛麗絲。
     更詳細的遊戲更新內容，請查看Steam公告。
 
-    如果遊玩過程中遇到問題，歡迎到 steam 社區或 QQ 羣尋求幫助。
-    官方交流羣：209636617
+    如果遊玩過程中遇到問題，歡迎到 steam 社區或 QQ 群尋求幫助。
+    官方交流群：209636617
 
   # Error
   InvalidProfileName: 無效的檔案名稱

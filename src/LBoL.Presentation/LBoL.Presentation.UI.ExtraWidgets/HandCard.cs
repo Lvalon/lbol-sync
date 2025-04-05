@@ -79,6 +79,7 @@ public class HandCard : MonoBehaviour
 				AudioManager.Card(2);
 				CanvasGroup.blocksRaycasts = true;
 				MoveToParent(_isHovered ? HoveredParent : NormalParent);
+				CostMoreLeft = ShouldShowLeftCost;
 			}
 		}
 	}
@@ -118,6 +119,32 @@ public class HandCard : MonoBehaviour
 			_showShortcut = value;
 			shortcutText.gameObject.SetActive(value);
 			shortcutText.text = UiManager.GetHandShortcutDisplayString(HandIndex);
+		}
+	}
+
+	public bool IsMostRightHand => CardWidget.Card?.IsMostRightHand ?? false;
+
+	public bool ShouldShowLeftCost
+	{
+		get
+		{
+			if (GameMaster.CostMoreLeft && !IsMostRightHand)
+			{
+				return !IsActiveHand;
+			}
+			return false;
+		}
+	}
+
+	public bool CostMoreLeft
+	{
+		get
+		{
+			return CardWidget.CostMoreLeft;
+		}
+		set
+		{
+			CardWidget.CostMoreLeft = value;
 		}
 	}
 
@@ -210,6 +237,7 @@ public class HandCard : MonoBehaviour
 		{
 			shortcutText.text = UiManager.GetHandShortcutDisplayString(HandIndex);
 		}
+		CardWidget.CostMoreLeft = ShouldShowLeftCost;
 	}
 
 	private void Update()
@@ -250,7 +278,7 @@ public class HandCard : MonoBehaviour
 
 	private void MoveToParent(Transform parent, bool worldPositionStays = true)
 	{
-		if (parent == null)
+		if (!parent)
 		{
 			throw new ArgumentNullException("parent");
 		}
@@ -359,6 +387,7 @@ public class HandCard : MonoBehaviour
 			MoveToParent(HoveredParent);
 		}
 		_isHovered = true;
+		CostMoreLeft = false;
 		CardWidget.ShowTooltip();
 		AudioManager.Card();
 	}
@@ -366,6 +395,10 @@ public class HandCard : MonoBehaviour
 	public void EndHover()
 	{
 		_isHovered = false;
+		if (ShouldShowLeftCost)
+		{
+			CostMoreLeft = true;
+		}
 		if (!_isActiveHand)
 		{
 			MoveToParent(NormalParent);

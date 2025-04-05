@@ -54,7 +54,7 @@ public class CameraController : MonoBehaviour
 
 	private static CameraController GetInstance()
 	{
-		if (_instance == null)
+		if (!_instance)
 		{
 			throw new InvalidOperationException("CameraController is not initialized");
 		}

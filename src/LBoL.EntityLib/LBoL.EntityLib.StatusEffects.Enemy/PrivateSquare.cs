@@ -29,7 +29,9 @@ public sealed class PrivateSquare : StatusEffect
 		{
 			NotifyActivating();
 			string gunName = ((Level >= 15) ? "ESakuyaSE1" : "ESakuyaSE");
-			yield return new DamageAction(Owner, Battle.Player, DamageInfo.Attack(Level), gunName);
+			DamageAction da = new DamageAction(Owner, Battle.Player, DamageInfo.Attack(Level), gunName);
+			yield return da;
+			yield return new StatisticalTotalDamageAction(new DamageAction[1] { da });
 		}
 		else if (Count > 1)
 		{
@@ -46,7 +48,9 @@ public sealed class PrivateSquare : StatusEffect
 			Count = Limit;
 			NotifyActivating();
 			string gunName2 = ((Level >= 15) ? "ESakuyaSE1" : "ESakuyaSE");
-			yield return new DamageAction(Owner, Battle.Player, DamageInfo.Attack(Level), gunName2);
+			DamageAction da = new DamageAction(Owner, Battle.Player, DamageInfo.Attack(Level), gunName2);
+			yield return da;
+			yield return new StatisticalTotalDamageAction(new DamageAction[1] { da });
 		}
 	}
 }

@@ -734,11 +734,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 	{
 		get
 		{
-			if (Battle == null)
-			{
-				return false;
-			}
-			if (Battle.HandZone.Count < 1)
+			if (Battle == null || Zone != CardZone.Hand || Battle.HandZone.Count < 1)
 			{
 				return false;
 			}
@@ -747,6 +743,30 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 				return this == Battle.HandZone.Last();
 			}
 			return true;
+		}
+	}
+
+	public bool IsMostLeftHand
+	{
+		get
+		{
+			if (Battle == null || Zone != CardZone.Hand || Battle.HandZone.Count < 1)
+			{
+				return false;
+			}
+			return this == Battle.HandZone.First();
+		}
+	}
+
+	public bool IsMostRightHand
+	{
+		get
+		{
+			if (Battle == null || Zone != CardZone.Hand || Battle.HandZone.Count < 1)
+			{
+				return false;
+			}
+			return this == Battle.HandZone.Last();
 		}
 	}
 

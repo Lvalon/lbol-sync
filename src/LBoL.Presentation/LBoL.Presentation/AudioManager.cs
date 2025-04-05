@@ -670,7 +670,7 @@ public class AudioManager : Singleton<AudioManager>
 	private IEnumerator CoFadeOutBgm(float interval)
 	{
 		float startVol = _bgmSource.Volume;
-		if (_bgmSource.Clip != null)
+		if ((bool)_bgmSource.Clip)
 		{
 			if (interval > 0f)
 			{
@@ -708,7 +708,7 @@ public class AudioManager : Singleton<AudioManager>
 	private void InternalStopBgm()
 	{
 		CancelBgmCoroutine();
-		if (_bgmSource.Clip != null)
+		if ((bool)_bgmSource.Clip)
 		{
 			ResourcesHelper.Release(_bgmSource.Clip);
 			_bgmSource.ClearClip();

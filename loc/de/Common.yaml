@@ -2,9 +2,217 @@ Game:
   Hp: Leben
   Money: Geld
   Card: Karten
-  Exhibit: Ausstellungen
-  Difficulty: Schwierigkeit
+  Exhibit: Ausstellungsstücke
+  Difficulty: Schwierigkeitsgrad
   Deck: Bibliothek
-  ActualOrder: Tatsächliche Bestellung
+  ActualOrder: Tatsächliche Reihenfolge
   Title: 'Touhou: Verlorener Zweig der Legende'
   Level: Stufe
+  EndTurn: Beende Zug
+  BattleStart: Kampfbeginn
+  RoundCounter: Runde {0}
+  TurnCounter: Zug {0}
+  ExtraTurn: Extrazug
+  NextSkip: Überspringe Belohnungen
+  NextStage: Nächster Akt
+  Achievement: Errungenschaft
+  IndexOrderExplain: "Karten werden nach ihrer Indexnummer in der Sammlung sortiert.\n\
+    Karten mit demselben Namen werden in der tatsächlichen Reihenfolge angezeigt."
+  ActualOrderExplain: "Zeige die Karten in der Reihenfolge in der sie den Stapel betreten.\n\
+    \nBibliothek: Die Reihenfolge in welcher die Karten erworben wurden.\nZiehstapel:\
+    \ Die erste Karte ist \"die oberste Karte im Stapel\".\nAblagestapel: Die letzte\
+    \ Karte ist \"die oberste Karte im Stapel\".\n\nStandardmäßig kann der Ziehstapel\
+    \ nicht in der korrekten Reihenfolge angezeigt werden."
+  TypeOrder: Typ
+  TypeOrderExplain: "Karten derselben Art werden untereinander sortiert.\nKarten mit\
+    \ demselben Namen werden in der tatsächlichen Reihenfolge angezeigt."
+  RarityOrder: Seltenheit
+  UnknownCard: Unbekannte Karte
+  DreamCardOnly: Zeige Traumkarten an
+  OtherCards: Andere Karte 
+  IllustratorOrder: Künstler
+  TopBottomSuffix: (Oben/Unten)
+  RarityOrderExplain: "Karten derselben Seltenheit werden untereinander sortiert.\n\
+    Karten mit demselben Namen werden in der tatsächlichen Reihenfolge angezeigt."
+  ManaAmountOrder: Kosten
+  DrawZone: Ziehstapel
+  DrawZoneInOrder: Ziehstapel (Sortiert)
+  DrawZoneOutOfOrder: Ziehstapel (Unsortiert)
+  DiscardZone: Ablagestapel
+  ExileZone: Exil
+  TopSuffix: (Oben)
+  BottomSuffix: (Unten)
+  PlayerTurn: Zug des Spielers
+  NaturalTurn: Natürlicher Zug
+  IndexOrder: Index
+Ultimate:
+  FreeToUse: Kann mehrfach pro Zug verwendet werden.
+  OncePerTurn: Kann nur einmal pro Zug verwendet werden.
+  MaxPower: 'Maximale Ladungen: {0}'
+  OncePerBattle: Kann nur einmal pro Kampf verwendet werden.
+Explain:
+  LoseShinning: Du kannst immer die exklusiven Karten deines Charakters finden, auch
+    wenn du |Schimmerndes Ausstellungsstück| verloren hast.
+UI:
+  Divide: ','
+  Yes: Ja
+  No: Nein
+  On: An
+  Off: Aus
+  Exit: Verlassen
+  Skip: Überspringen
+  Setting: Einstellungen
+  ExitGame: Verlasse Spiel
+  SaveHint: Spiel gespeichert.
+  Display: Zeigen
+  Hide: Verstecken
+  Hiding: Versteckt
+  Confirm: Bestätigen
+  Cancel: Abbrechen
+  Return: Zurück
+  Close: Schließen
+  Take: Einsammeln
+  Numbers:
+  - '0'
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '10'
+  SpellTitled: '  {0} "{1}"'
+  SpellUntitled: '"{0}"'
+MainMenu:
+  Database: Extras
+  Setting: Einstellungen
+  Collection: Sammlung
+  AbandonGame: Durchlauf Aufgeben
+  Characters: Charaktere
+  LifeData: Statistik
+  ComplexRules: Fortgeschrittene Regeln
+  History: Historie
+  SelectProfile: Wähle Profil
+  DeleteProfile: Dieses Profil löschen?
+  LastPlayed: Zuletzt Gespielt
+  Licenses: Lizenzen
+  ExitGame: Verlasse Spiel
+  DeleteYes: Löschen
+  EarlyAccess: EA Hinweis
+  PlayedTime: Spielzeit
+  DeleteNo: Abbrechen
+  RestoreGame: Durchlauf Fortsetzen
+  NewGame: Neuer Durchlauf
+Setting:
+  Language: Sprache
+  AudioMaster: Gesamtlautstärke
+  Illustrator: Künstlername Anzeigen
+  Show: Anzeigen
+  Actions:
+    Select1: Auswählen 1
+    Select12: Auswählen 12
+    Select10: Auswählen 10
+    Select11: Auswählen 11
+    Select8: Auswählen 8
+    Select9: Auswählen 9
+    Action: Aktion
+    Button: Taste
+    Select3: Auswählen 3
+    Select4: Auswählen 4
+    Select5: Auswählen 5
+    Select6: Auswählen 6
+    Select7: Auswählen 7
+    Select2: Auswählen 2
+  Key: Steuerung
+  ResetDefault: Standard
+  FullScreen: Vollbildschirm
+  RecommendVolume: Zurücksetzen
+  TurboMode: Turbomodus
+  LostFocusMute: Im Hintergrund stummschalten
+  Detailed: Detailiert
+  Preference: Spiel
+  Resolution: Auflösung
+  DontShow: Deaktiviert
+  Brief: Kurz
+  Small: Klein
+  Hide: Verstecken
+  XCostWarning: Warnung bei X Kosten
+  Large: Groß
+  Disable: Deaktivieren
+  Warn: Warnen
+  DontWarn: Nicht Warnen
+  Enable: Aktivieren
+  Main: Allgemein
+  ShowCardOrder: Kartenreihenfolge Anzeigen
+  ShowReload: Neustartzähler Anzeigen
+  HintLevel: Hinweise
+  ResetHint: Hinweise Zurücksetzen
+  EnableKeyboard: Tastatur Aktivieren
+  Cursor: Mauszeiger
+  SystemCursor: System
+  LbolCursor: Spiel
+Chat:
+  Luna: Alles klar!
+  YaTiangou1: Zu langsam!
+  Terminator:  T-800 
+  FraudRabbitOnlyOne: Wieso bin ich als einzige übrig! Nutzlose Idioten.
+  FraudRabbitLongTurn: Tzz, das dauert mir zu lange. Ich bin raus.
+  FraudRabbitPlayer: Hey! Sie ist geflüchtet!
+  LoveGirlPlayer: Ich liebe dich!
+  LoveGirlRespond: Ich bin so glücklich!
+  LoveGirlEscape: Ich habe meine wahre Liebe noch immer nicht gefunden.
+  LoveGirlFallInLove: Mein Traum hat sich endlich erfüllt.
+  HetongYinchen2: '{0}!'
+  LazyRabbit: Tama ist so nutzlos... Jetzt muss ich wohl Ernst machen.
+  Star: Alles klar!
+  Aya3: Schaut was {0:cs} in den Händen hält! Das ist Beweis genug, sie ist der Übeltäter!
+StartGame:
+  CharacterUnset: Wähle einen Charakter
+  DifficultyTitle: Wähle eine Schwierigkeitsstufe
+  StoryMode: Story Modus
+  FreeMode: Freier Modus
+  SelectAll: Alle Auswählen
+Museum:
+  Hidden: Versteckt
+  AllCards: Alle Karten
+  Revealed: Gesehen
+  UnRevealed: Unbekannt
+  RevealDescription: Eine Karte im Spiel zu sehen reicht bereits, damit sie als gesehen
+    zählt, unabhängig ob die Karte gekauft oder ausgewählt wurde.
+  Rarity: Seltenheit
+  ManaCost: Manakosten
+  Character: Charakter
+  ManaType: Farbe
+  CardType: Kartentyp
+  UnRevealCard: Unbekannte Karte
+  UnRevealExhibit: Unbekanntes Ausstellungsstück
+  ExhibitType:
+    T5: Gewöhnlich
+    T7: Event & Sonstige
+    T8: Finaler Akt
+    T1: Schätze
+    T4: Ungewöhnlich
+    T6: Laden
+    T2: Schimmernd
+    T3: Selten
+  All: Alle
+  TextFilterHint: Suche Text
+  UpgradedFilter: Aufgewertet
+  Increase: Aufsteigend
+  Decrease: Absteigend
+  LockExhibit: Gesperrtes Ausstellungsstück
+  Unlock: Erhalten
+  NotUnlock: Nicht Erhalten
+Lifetime:
+  Win: Vorfälle Gelöst
+  Perfect: Vorfälle Perfekt Gelöst
+  Time: Spielzeit
+  Game: Totale Durchläufe
+Map:
+  Boss: Boss
+  Select: Wähle einen Boss
+  Trade: Tauschen
+  BattleAdvTest: Test

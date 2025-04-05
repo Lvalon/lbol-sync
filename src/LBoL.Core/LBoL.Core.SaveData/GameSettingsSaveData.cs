@@ -41,6 +41,9 @@ public sealed class GameSettingsSaveData
 	[DefaultValue(true)]
 	public bool Shake = true;
 
+	[DefaultValue(false)]
+	public bool CostMoreLeft;
+
 	[DefaultValue(HintLevel.Detailed)]
 	public HintLevel HintLevel;
 

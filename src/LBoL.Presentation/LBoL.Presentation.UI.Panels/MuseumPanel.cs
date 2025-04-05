@@ -912,11 +912,11 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			HideTabRoot(cardsRoot.gameObject);
 			HideTabRoot(exhibitsRoot.gameObject);
 			ResetAchievement();
-			RefreshLifetimeData();
 			if (_currentProfileName != Singleton<GameMaster>.Instance.CurrentProfile.Name)
 			{
 				_currentProfileName = Singleton<GameMaster>.Instance.CurrentProfile.Name;
 				SetupLifetimeGrid();
+				RefreshLifetimeData();
 			}
 		}
 	}

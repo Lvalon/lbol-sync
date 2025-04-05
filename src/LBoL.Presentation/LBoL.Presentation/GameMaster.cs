@@ -448,6 +448,20 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		}
 	}
 
+	public static bool CostMoreLeft
+	{
+		get
+		{
+			return Singleton<GameMaster>.Instance.TryGetGameSettings()?.CostMoreLeft ?? false;
+		}
+		set
+		{
+			GameSettingsSaveData gameSettingsSaveData = Singleton<GameMaster>.Instance.TryGetGameSettings();
+			gameSettingsSaveData.CostMoreLeft = value;
+			Singleton<GameMaster>.Instance.TriggerSettingsChanged(gameSettingsSaveData);
+		}
+	}
+
 	public static HintLevel HintLevel
 	{
 		get

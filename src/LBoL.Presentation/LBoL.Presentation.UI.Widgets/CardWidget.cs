@@ -65,6 +65,12 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 
 	private bool _showManaHand;
 
+	private const float DistanceX = 150f;
+
+	private const float Duration = 0.1f;
+
+	private bool _costMoreLeft;
+
 	private bool _shouldChangeImageWhenUpgrade;
 
 	private bool _changedImageWhenUpgrade;
@@ -291,6 +297,24 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 				rectTransform.SetParent(rectTransform2);
 				rectTransform.anchoredPosition = Vector2.zero;
 				rectTransform.sizeDelta = rectTransform2.sizeDelta;
+			}
+		}
+	}
+
+	public bool CostMoreLeft
+	{
+		get
+		{
+			return _costMoreLeft;
+		}
+		set
+		{
+			if (_costMoreLeft != value)
+			{
+				_costMoreLeft = value;
+				costHandRect.DOComplete();
+				costHandRect.DOLocalMoveX(value ? (-150f) : 150f, 0.1f).SetRelative(isRelative: true).SetUpdate(isIndependentUpdate: true)
+					.SetTarget(costHandRect);
 			}
 		}
 	}
@@ -738,6 +762,20 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		cardMainBg.texture = texture;
 		cardSubBg.texture = texture2D;
 		cardSubBg.gameObject.SetActive(texture2D != null);
+	}
+
+	public void SetCostToLeftInstant(bool left = true)
+	{
+		_costMoreLeft = left;
+		costHandRect.DOComplete();
+		if (left)
+		{
+			costHandRect.localPosition += new Vector3(-150f, 0f, 0f);
+		}
+		else
+		{
+			costHandRect.localPosition += new Vector3(150f, 0f, 0f);
+		}
 	}
 
 	public void OnActivating()
