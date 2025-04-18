@@ -12,6 +12,8 @@ namespace LBoL.EntityLib.Cards.Adventure;
 [UsedImplicitly]
 public sealed class ArtificialJewellery : Card
 {
+	public override bool UpgradeIsPositive => true;
+
 	public override bool Negative => true;
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)

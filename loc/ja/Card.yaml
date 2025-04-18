@@ -290,7 +290,7 @@ DropBook:
   FlavorText: 「伝統の魔法とやらに興味なんて無い、だからもう来ないでくれ！」
 MarisaDraw:
   Name: 臨機応変
-  Description: "カード{Value1}枚を引く。\n{PlayerName}が|バースト|状態の時、{Mana}を得る。"
+  Description: "カードを{Value1}枚引く。\n{PlayerName}が|バースト|状態の時、{Mana}を得る。"
   FlavorText: 「計画はある。私を信じろ。」
 DarkSatellite:
   Name: ピッチダークサテライト
@@ -1111,7 +1111,7 @@ KnifeHell:
 FindCollection:
   Name: リモートサポート
   Description: '{Value1}枚のランダムな{PlayerName}専用でないカードから1枚選び、手札に加える。それは|臨時コスト|{Mana}となり、|廃棄|、|虚無|を持つ。'
-  FlavorText: 地底探検必要品。
+  FlavorText: 地底探検には必要不可欠。
 IceSaber:
   Name: ソードフリーザー
   Description: "{Damage}ダメージを{Value1}回与える。\n|冷気|を与える。\n手札の青のカードを任意の枚数捨てる。捨てた枚数と同じ数だけ追加で攻撃する。"
@@ -1237,7 +1237,7 @@ LifeGame:
   Name: 生命遊戯-ライフゲーム-
   Description: "隣接するカードの|臨時コスト|を{Mana}にする。\n対象が|厄災|または|状態異常|の場合、それを|廃棄|する。"
   UpgradedDescription: "隣接するカードを|アップグレード|し、|臨時コスト|を{Mana}にする。\n対象が|厄災|または|状態異常|の場合、それを|廃棄|する。"
-  DetailText: 追加使用した際は、山札の一番左のカードに効果が適用される。
+  DetailText: 追加使用した際は、手札の一番左のカードに効果が適用される。
 YinyangQueen:
   Name: 本物の勾玉職人、魅須丸
   Description: '{FriendP}|ブロック|と|バリア|を{Value2}ずつ得る。'
@@ -1903,6 +1903,7 @@ LongArm:
 KongMana:
   Name: 炉心融解
   Description: "手札を1枚|廃棄|して、そのコストのマナを得る。\n|幻虹|を1枚手札に加える。"
+  DetailText: '|禁止|を持つ|状態異常|や|厄災|はレアリティに準拠したマナコストを持つ。'
 SanaeMiracle:
   Name: 白昼の客星
   Description: "敵全体に{Damage}ダメージを{Value1}回与える。\n山札が0枚の場合、このカードのコストは{Mana}。"
@@ -1974,10 +1975,10 @@ SatoriAttack:
   Name: 咲いた心
   FlavorText: 奇しくながらも外界で流行の"キュンです"と同じような意味である。
 ReadBook:
-  Description: "{Block}|ブロック|を得る。\n|初見|：{Value1}枚のランダムな青か白、またはその2色であるカードから1枚を選び、手札に加える。"
-  ExtraDescription1: "{Block}|ブロック|を得る。\n|d:初見：{Value1}枚のランダムな青か白、またはその2色であるカードから1枚を選び、手札に加える。|"
+  Description: "{Block}|ブロック|を得る。\n|初見|：{Value1}枚のランダムな青か白、またはその2色のカードから1枚を選び、手札に加える。"
+  ExtraDescription1: "{Block}|ブロック|を得る。\n|d:初見：{Value1}枚のランダムな青か白、またはその2色のカードから1枚を選び、手札に加える。|"
   Name: 本読み
-  FlavorText: 鈴奈庵去年の年度報告によると、ジュニアの中で最も多く本を借りているのは朱鷺子みたいだ。
+  FlavorText: 鈴奈庵去年の年度報告によると、子供の中で最も多く本を借りているのは朱鷺子のようだ。
 TriggerAllPassive:
   Name: 全体自動発動
   Description: (WIP)

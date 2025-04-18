@@ -89,7 +89,7 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 
 	private GameObject _edgeActivatingLoop;
 
-	private bool _showExhibit;
+	private bool _showSticker;
 
 	private static readonly TooltipPosition[] DefaultTooltipPositions = new TooltipPosition[5]
 	{
@@ -161,6 +161,9 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 	[SerializeField]
 	private TextMeshProUGUI baseLoyalty;
 
+	[SerializeField]
+	private Image sticker;
+
 	[Header("SubInfos")]
 	[SerializeField]
 	private TextMeshProUGUI cardIdText;
@@ -173,9 +176,6 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 
 	[SerializeField]
 	private TextMeshProUGUI illustrator;
-
-	[SerializeField]
-	private Image exhibit;
 
 	[SerializeField]
 	private TextMeshProUGUI deckIndex;
@@ -321,16 +321,16 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 
 	public EdgeStatus Edge { get; set; }
 
-	public bool ShowExhibit
+	public bool ShowSticker
 	{
 		get
 		{
-			return _showExhibit;
+			return _showSticker;
 		}
 		set
 		{
-			_showExhibit = value;
-			exhibit.gameObject.SetActive(value);
+			_showSticker = value;
+			sticker.gameObject.SetActive(value);
 		}
 	}
 
@@ -547,13 +547,15 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		}
 		if (readOnlyList3.Count == 2)
 		{
-			if (!_bgTextureTable.TryGetValue((readOnlyList3[0], rarity, card.UseTransparentTexture), out var value4))
+			ManaColor manaColor = readOnlyList3[0];
+			ManaColor manaColor2 = readOnlyList3[1];
+			if (!_bgTextureTable.TryGetValue((manaColor, rarity, card.UseTransparentTexture), out var value4))
 			{
-				Debug.LogError($"Cannot find BG texture for '{readOnlyList3[0]}-{rarity}'");
+				Debug.LogError($"Cannot find BG texture for '{manaColor}-{rarity}'");
 			}
-			if (!_bgTextureTable.TryGetValue((readOnlyList3[1], rarity, card.UseTransparentTexture), out var value5))
+			if (!_bgTextureTable.TryGetValue((manaColor2, rarity, card.UseTransparentTexture), out var value5))
 			{
-				Debug.LogError($"Cannot find BG texture for '{readOnlyList3[1]}-{rarity}'");
+				Debug.LogError($"Cannot find BG texture for '{manaColor2}-{rarity}'");
 			}
 			return (main: value4, sub: value5);
 		}
@@ -761,7 +763,7 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		var (texture, texture2D) = GetBgTexture(card);
 		cardMainBg.texture = texture;
 		cardSubBg.texture = texture2D;
-		cardSubBg.gameObject.SetActive(texture2D != null);
+		cardSubBg.gameObject.SetActive(texture2D);
 	}
 
 	public void SetCostToLeftInstant(bool left = true)
@@ -1032,7 +1034,7 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		}
 	}
 
-	public void ShowDeckIndex(int index, bool top, bool bottom)
+	public void ShowDeckIndex(int index, bool top = false, bool bottom = false)
 	{
 		string text = index.ToString();
 		if (top)

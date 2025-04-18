@@ -39,7 +39,7 @@ public class CameraController : MonoBehaviour
 
 	private void Awake()
 	{
-		if (_instance != null)
+		if ((bool)_instance)
 		{
 			Debug.LogError("Multiple CameraController exists");
 			UnityEngine.Object.Destroy(gameObject);

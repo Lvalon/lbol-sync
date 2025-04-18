@@ -122,6 +122,32 @@ public static class ManaColors
 		return null;
 	}
 
+	public static void GetLoopOrder(ManaColor firstIn, ManaColor secondIn, out ManaColor firstOut, out ManaColor secondOut)
+	{
+		if (firstIn == secondIn)
+		{
+			firstOut = (secondOut = firstIn);
+			return;
+		}
+		if (firstIn < secondIn)
+		{
+			firstOut = firstIn;
+			secondOut = secondIn;
+		}
+		else
+		{
+			firstOut = secondIn;
+			secondOut = firstIn;
+		}
+		if ((firstOut == ManaColor.White && secondOut == ManaColor.Red) || (firstOut == ManaColor.White && secondOut == ManaColor.Green) || (firstOut == ManaColor.Blue && secondOut == ManaColor.Green))
+		{
+			ManaColor manaColor = secondOut;
+			ManaColor manaColor2 = firstOut;
+			firstOut = manaColor;
+			secondOut = manaColor2;
+		}
+	}
+
 	public static ManaColor Parse(string value)
 	{
 		return TryGetByIndex(CollectionsExtensions.IndexOf(Names, value)) ?? throw new ArgumentException(value + " is not a valid ManaColor");

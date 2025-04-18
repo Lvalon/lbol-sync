@@ -16,12 +16,12 @@ public sealed class PrivateSquare : StatusEffect
 	{
 		Count = Limit;
 		ReactOwnerEvent(Battle.CardUsed, OnCardUsed);
-		ReactOwnerEvent(Battle.CardPlayed, OnCardUsed);
+		ReactOwnerEvent(Battle.CardPlayed, OnCardPlayed);
 	}
 
 	private IEnumerable<BattleAction> OnCardUsed(CardUsingEventArgs args)
 	{
-		if (Battle.BattleShouldEnd || !Battle.Player.IsInTurn)
+		if (Battle.BattleShouldEnd && Battle.Player.IsInTurn)
 		{
 			yield break;
 		}
@@ -49,6 +49,18 @@ public sealed class PrivateSquare : StatusEffect
 			NotifyActivating();
 			string gunName2 = ((Level >= 15) ? "ESakuyaSE1" : "ESakuyaSE");
 			DamageAction da = new DamageAction(Owner, Battle.Player, DamageInfo.Attack(Level), gunName2);
+			yield return da;
+			yield return new StatisticalTotalDamageAction(new DamageAction[1] { da });
+		}
+	}
+
+	private IEnumerable<BattleAction> OnCardPlayed(CardUsingEventArgs args)
+	{
+		if (!Battle.BattleShouldEnd && args.Card is SakuyaLock)
+		{
+			NotifyActivating();
+			string gunName = ((Level >= 15) ? "ESakuyaSE1" : "ESakuyaSE");
+			DamageAction da = new DamageAction(Owner, Battle.Player, DamageInfo.Attack(Level), gunName);
 			yield return da;
 			yield return new StatisticalTotalDamageAction(new DamageAction[1] { da });
 		}

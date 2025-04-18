@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Text;
 using LBoL.Base;
 using LBoL.Core;
 using LBoL.Presentation.UI;
@@ -93,13 +95,16 @@ public class LocalizedText : MonoBehaviour
 	[SerializeField]
 	private AssociationList<Locale, float> spacingTable;
 
+	[SerializeField]
+	private Material replaceMaterial;
+
 	private float _originSize;
 
 	private float _originSpacing;
 
 	private TMP_FontAsset _originFont;
 
-	private Material _originFontMat;
+	private Material _originMaterial;
 
 	private float GetResize(Locale locale)
 	{
@@ -144,7 +149,11 @@ public class LocalizedText : MonoBehaviour
 		_originSize = _textComponent.fontSize;
 		_originSpacing = _textComponent.characterSpacing;
 		_originFont = _textComponent.font;
-		_originFontMat = _textComponent.fontSharedMaterial;
+		_originMaterial = _textComponent.fontSharedMaterial;
+		if (replaceMaterial != null)
+		{
+			SetFontMaterial(_originMaterial);
+		}
 	}
 
 	private void OnEnable()
@@ -158,6 +167,17 @@ public class LocalizedText : MonoBehaviour
 		L10nManager.LocaleChanged -= OnLocaleChanged;
 	}
 
+	private void SetFontMaterial(Material mat)
+	{
+		if (replaceMaterial == null)
+		{
+			_textComponent.fontSharedMaterial = mat;
+			return;
+		}
+		Material written = UnityEngine.Object.Instantiate(_textComponent.fontSharedMaterial);
+		_textComponent.fontSharedMaterial = LocalizationManager.Instance.CopyFontMatStyle(written, replaceMaterial);
+	}
+
 	private void OnLocaleChanged()
 	{
 		Locale currentLocale = Localization.CurrentLocale;
@@ -166,31 +186,43 @@ public class LocalizedText : MonoBehaviour
 			_textComponent.text = Localization.Localize(key);
 		}
 		_textComponent.fontSize = _originSize * GetResize(currentLocale);
-		if (spacingTable.TryGetValue(currentLocale, out var value))
+		_textComponent.characterSpacing = spacingTable.GetValueOrDefault(currentLocale, _originSpacing);
+		if (!isGameData)
 		{
-			_textComponent.characterSpacing = value;
-		}
-		else
-		{
-			_textComponent.characterSpacing = _originSpacing;
-		}
-		if (currentLocale == Locale.Ja || currentLocale == Locale.ZhHant)
-		{
-			UiManager.LocaleFontReplacePair[] localeFontReplaceTable = UiManager.Instance.localeFontReplaceTable;
-			foreach (UiManager.LocaleFontReplacePair localeFontReplacePair in localeFontReplaceTable)
+			(TMP_FontAsset, Material)? currentLocaleFontAndMaterial = LocalizationManager.Instance.GetCurrentLocaleFontAndMaterial(_originFont, _originMaterial);
+			if (currentLocaleFontAndMaterial.HasValue)
 			{
-				if (localeFontReplacePair.locale == currentLocale && localeFontReplacePair.originFont == _originFont && localeFontReplacePair.originMaterial.name == _originFontMat.name.Replace(" (Instance)", ""))
-				{
-					_textComponent.font = localeFontReplacePair.replaceFont;
-					_textComponent.fontSharedMaterial = localeFontReplacePair.replaceMaterial;
-					break;
-				}
+				_textComponent.font = currentLocaleFontAndMaterial.Value.Item1;
+				SetFontMaterial(currentLocaleFontAndMaterial.Value.Item2);
 			}
 		}
-		else
+	}
+
+	public bool Validate(List<LocaleFontReplaceEntry> table)
+	{
+		bool result = true;
+		if (table.FirstOrDefault((LocaleFontReplaceEntry e) => e.font == GetComponent<TextMeshProUGUI>().font) == null)
 		{
-			_textComponent.font = _originFont;
-			_textComponent.fontSharedMaterial = _originFontMat;
+			Debug.LogWarning(GetPath() + " 的字体未在LocalizationManager内定义");
+			result = false;
+		}
+		if (table.FirstOrDefault((LocaleFontReplaceEntry e) => e.material.name == GetComponent<TextMeshProUGUI>().fontSharedMaterial.name.Replace(" (Instance)", "")) == null)
+		{
+			Debug.LogWarning(GetPath() + " 的材质未在LocalizationManager内定义");
+			result = false;
+		}
+		return result;
+		string GetPath()
+		{
+			GameObject gameObject = base.gameObject;
+			StringBuilder stringBuilder = new StringBuilder(gameObject.name);
+			Transform parent = gameObject.transform.parent;
+			while (parent != null)
+			{
+				stringBuilder.Insert(0, parent.name + "/");
+				parent = parent.parent;
+			}
+			return stringBuilder.ToString();
 		}
 	}
 }

@@ -12,6 +12,8 @@ public class SelectHandInteraction : Interaction
 
 	public int Max { get; }
 
+	public bool Sortable { get; set; }
+
 	public IReadOnlyList<Card> PendingCards { get; }
 
 	public IReadOnlyList<Card> SelectedCards
@@ -38,6 +40,7 @@ public class SelectHandInteraction : Interaction
 	{
 		Min = min;
 		Max = max;
+		Sortable = Max > 1;
 		PendingCards = new List<Card>(cards).AsReadOnly();
 	}
 }

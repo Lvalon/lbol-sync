@@ -8,7 +8,6 @@ using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Presentation.Bullet;
-using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
@@ -18,20 +17,6 @@ namespace LBoL.Presentation.UI;
 
 public sealed class UiManager : MonoBehaviour
 {
-	[Serializable]
-	public class LocaleFontReplacePair
-	{
-		public Locale locale;
-
-		public TMP_FontAsset originFont;
-
-		public Material originMaterial;
-
-		public TMP_FontAsset replaceFont;
-
-		public Material replaceMaterial;
-	}
-
 	private static UiManager _instance;
 
 	[SerializeField]
@@ -69,9 +54,6 @@ public sealed class UiManager : MonoBehaviour
 
 	[SerializeField]
 	private InputActionAsset inputActions;
-
-	[SerializeField]
-	public LocaleFontReplacePair[] localeFontReplaceTable;
 
 	private Canvas _canvas;
 
@@ -124,7 +106,7 @@ public sealed class UiManager : MonoBehaviour
 		}
 	}
 
-	public static bool IsInitialized => _instance != null;
+	public static bool IsInitialized => _instance;
 
 	public InputAction DebugMenuAction { get; private set; }
 

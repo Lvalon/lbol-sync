@@ -820,7 +820,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		{
 			if (CanUpgrade)
 			{
-				return Positive;
+				return UpgradeIsPositive;
 			}
 			return false;
 		}
@@ -831,6 +831,8 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 	public virtual bool DiscardCard => false;
 
 	public virtual bool ShuffleToBottom => false;
+
+	public virtual bool UpgradeIsPositive => Positive;
 
 	public bool Positive => !Negative;
 
@@ -2800,7 +2802,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
-	public IEnumerable<Card> EnumerateRelativeCards()
+	public virtual IEnumerable<Card> EnumerateRelativeCards()
 	{
 		CardConfig config = Config;
 		IReadOnlyList<string> readOnlyList = (IsUpgraded ? config.UpgradedRelativeCards : (config.RelativeCards ?? Array.Empty<string>()));

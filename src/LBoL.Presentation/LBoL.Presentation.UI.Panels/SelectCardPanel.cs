@@ -103,6 +103,8 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 
 	public int Max { get; private set; }
 
+	public bool Sortable { get; set; }
+
 	public List<Card> SelectedCards { get; private set; }
 
 	public bool IsCanceled { get; private set; }
@@ -133,9 +135,9 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 	protected override void OnShowing(SelectCardPayload payload)
 	{
 		minimizedButton.Init();
-		foreach (SelectCardWidget selectCardWidget2 in _selectCardWidgets)
+		foreach (SelectCardWidget selectCardWidget3 in _selectCardWidgets)
 		{
-			UnityEngine.Object.Destroy(selectCardWidget2.gameObject);
+			UnityEngine.Object.Destroy(selectCardWidget3.gameObject);
 		}
 		_selectCardWidgets.Clear();
 		_selectIndexOrder.Clear();
@@ -143,6 +145,7 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 		miniCancelButton.gameObject.SetActive(payload.CanCancel);
 		Min = payload.Min;
 		Max = payload.Max;
+		Sortable = payload.Sortable;
 		confirmButton.interactable = 0 >= Min;
 		SelectedCards = null;
 		IsCanceled = false;
@@ -155,10 +158,10 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 				int? cardInstanceId = GameRun.Player.GetExhibit<ZhinengYinxiang>().CardInstanceId;
 				if (cardInstanceId.HasValue && cardInstanceId.Value == card.InstanceId)
 				{
-					cardWidget.ShowExhibit = true;
+					cardWidget.ShowSticker = true;
 				}
 			}
-			cardWidget.gameObject.AddComponent<ShowingCard>().SetScale(1f, 1.2f);
+			cardWidget.gameObject.AddComponent<ShowingCard>().SetScale(1f, 1.1f);
 			SelectCardWidget selectCardWidget = cardWidget.gameObject.AddComponent<SelectCardWidget>();
 			selectCardWidget.SelectParticle = UnityEngine.Object.Instantiate(selectParticle, selectCardWidget.transform);
 			selectCardWidget.SelectParticle.SetActive(value: false);
@@ -184,6 +187,21 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 				}
 				num = _selectCardWidgets.Count((SelectCardWidget w) => w.IsSelected);
 				confirmButton.interactable = num >= Min && num <= Max;
+				if (Sortable)
+				{
+					foreach (var item in _selectCardWidgets.WithIndices())
+					{
+						var (i, selectCardWidget2) = item;
+						if (_selectIndexOrder.Exists((int t) => t == i))
+						{
+							selectCardWidget2.CardWidget.ShowDeckIndex(_selectIndexOrder.IndexOf(i) + 1);
+						}
+						else
+						{
+							selectCardWidget2.CardWidget.HideDeckIndex();
+						}
+					}
+				}
 			};
 			_selectCardWidgets.Add(selectCardWidget);
 		}
@@ -225,11 +243,24 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 	private void Confirm()
 	{
 		SelectedCards = new List<Card>();
-		foreach (SelectCardWidget selectCardWidget in _selectCardWidgets)
+		if (Sortable)
 		{
-			if (selectCardWidget.IsSelected)
+			foreach (SelectCardWidget item in from index in _selectIndexOrder
+				select _selectCardWidgets.TryGetValue(index) into selectWidget
+				where (bool)selectWidget && selectWidget.IsSelected
+				select selectWidget)
 			{
-				SelectedCards.Add(selectCardWidget.Card);
+				SelectedCards.Add(item.Card);
+			}
+		}
+		else
+		{
+			foreach (SelectCardWidget selectCardWidget in _selectCardWidgets)
+			{
+				if (selectCardWidget.IsSelected)
+				{
+					SelectedCards.Add(selectCardWidget.Card);
+				}
 			}
 		}
 		IsCanceled = false;
@@ -336,6 +367,7 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 			Cards = interaction.PendingCards,
 			Min = interaction.Min,
 			Max = interaction.Max,
+			Sortable = interaction.Sortable,
 			CanCancel = interaction.CanCancel
 		});
 		if (IsCanceled)
@@ -360,6 +392,7 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 			Cards = interaction.PendingCards,
 			Min = interaction.Min,
 			Max = interaction.Max,
+			Sortable = interaction.Sortable,
 			CanCancel = interaction.CanCancel
 		});
 		if (IsCanceled)

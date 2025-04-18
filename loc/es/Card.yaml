@@ -12,7 +12,8 @@ ReimuAttackW:
   Description: Inflige {Damage} de daño.
 ReimuBlockR:
   Description: Gana {Block} de |Bloqueo|.
-  FlavorText: Una salvadora puede parar el danmaku con un movimiento de la mano.
+  FlavorText: Si una persona pudiera detener el danmaku con sólo un movimiento de
+    la mano, sería considerada la elegida.
   Name: Exterminio de Balas
 DoubleJiejie:
   Name: Barrera Dúplex
@@ -618,7 +619,8 @@ SakuyaLock:
   NonbattleDescription: Activa |Encierro Plateado|.
   FlavorText: '"¿Bajo de HP? Eso es un problema para mí futuro yo."'
 Chunguang:
-  Description: '|Cuando se roba|: |Purifica| {Value1}.'
+  Description: '|Cuando se roba|: Se |Purifica| {Value1} maná{Value1:plural one=''''
+    other=''s''}.'
   Name: Resplandor Puro
   FlavorText: Por favor, no ajustes la saturación al máximo. ¡El mínimo tampoco servirá!
 Payment:
@@ -1265,7 +1267,8 @@ SakuyaClock:
 LunaDial:
   Name: Crono-Espacio Privado
   Description: "Finaliza el turno de {PlayerName}. Luego, toma un turno extra.\n|Cuando\
-    \ {SelfName} entra en la mano|: {SelfName} cuesta {Mana} maná menos en este combate."
+    \ {SelfName} entra en la mano|: {SelfName} cuesta {Mana} maná(s) menos en este\
+    \ combate."
 SakuyaShop:
   Name: Compra de Materiales
   Description: "Gana {Mana}.\nRoba {Value1:plural one='% carta' other='% cartas'}."
@@ -1306,9 +1309,9 @@ PerfectServant:
   Name: Sirvienta Perfecta
   Description: "|Por cada <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\"\
     \ name=\"W\"> gastados|: Al comienzo del próximo turno de {PlayerName}, cada carta\
-    \ en la mano |cuesta temporalmente| 1 maná aleatorio menos.\n|Por cada <sprite=\"\
-    ManaSprite\" name=\"U\"> gastado|: Al comienzo del próximo turno de {PlayerName},\
-    \ gana {Mana} y roba una carta adicional."
+    \ en la mano |cuesta temporalmente| {Value1} maná aleatorio menos.\n|Por cada\
+    \ <sprite=\"ManaSprite\" name=\"U\"> gastado|: Al comienzo del próximo turno de\
+    \ {PlayerName}, gana {Mana} y roba una carta adicional."
 BackToFuture:
   FlavorText: ¿Carretera? a donde vamos, no necesitamos... carreteras.
   Description: "Intercambia las pilas de robar y de descarte.\nRoba {Value1:plural\
@@ -1445,7 +1448,7 @@ TunnelEffect:
     \ barajar, se devuelve {SelfName} de la pila de descarte a la mano."
 SakuyaWeak:
   Name: Supresión del Tiempo
-  Description: "Aplica {Value1} |Débil|.\nGana {Mana}."
+  Description: "Aplica {Value1} de |Débil|.\nGana {Mana}."
   FlavorText: Ralentizar el tiempo se puede utilizar para defenderse del danmaku y
     también para mantener los ingredientes frescos.
 SakuyaTwiceAttack:
@@ -1465,7 +1468,7 @@ SilverBullet:
     \ la mano, pila de robo y pila de descarte."
 SilverJump:
   Name: Cuchillo de Damocles
-  Description: "Aplica {Value1} |Vulnerable|.\nAgrega |{Value2:plural one='% Cuchillo\
+  Description: "Aplica {Value1} de |Vulnerable|.\nAgrega |{Value2:plural one='% Cuchillo\
     \ Arrojadizo' other='% Cuchillos Arrojadizos'}| a las pilas de robo y descarte."
 BladePower:
   Name: Arremetida Deslumbrante
@@ -1881,7 +1884,7 @@ RangziSeed:
     Tiene |Reponer|.
   FlavorText: 'Granjeros: ¡Por fin ha llegado nuestro otoño!'
 MeihongPower:
-  Description: "Al comienzo de cada turno de {PlayerName}, gana {Value1} de |Poder|\n\
+  Description: "Al comienzo de cada turno de {PlayerName}, gana {Value1} de |Poder|.\n\
     Al final del combate, si la vida de {PlayerName} es menos de la mitad, se cura\
     \ {Value2} de vida."
   FlavorText: Es una inmortal maldita que vive su vida como una ermitaña.
@@ -2046,6 +2049,8 @@ KongMana:
   Name: Fundir
   Description: "|Exilia| una carta de la mano. Gana maná igual al coste de esa carta.\n\
     Agrega un |Arcoíris| a la mano."
+  DetailText: Las cartas de |Desgracias No-Jugables| y de Estado tienen costes de
+    maná ocultos según su rareza.
 FangxiangAttack:
   Description: "Si el objetivo tiene |Veneno|, inflige {Damage} de daño {Value2} {Value2:plural\
     \ one='vez' other='veces'}.\nDe lo contrario, aplica {Value1} de |Veneno|."
@@ -2267,7 +2272,7 @@ YouxiangMoon:
     \ |Flor{Value1:plural one='' other='es'} de Verano| a la mano."
   FlavorText: 'La Belleza de la naturaleza
 
-    y el viento, con delicadeza.'
+    Surgen de la crianza'
 IceSaber:
   Name: Hoja Forjada en Hielo
   Description: "Inflige {Damage} de daño {Value1} ve{Value1:plural one='z' other='ces'}.\n\
@@ -2385,7 +2390,7 @@ Blizzard:
 IceMatrix:
   Name: Matriz Congelada
   Description: "Siempre que {PlayerName} aplica |Frío| a un enemigo, gana {Value1}\
-    \ |Armadura de Escarcha|.\nGana {Value2} de |Armadura de Escarcha|."
+    \ de |Armadura de Escarcha|.\nGana {Value2} de |Armadura de Escarcha|."
 FreezeToIce:
   Name: Espécimen Congelado
   Description: "|Exilia| hasta {Value1} carta{Value1:plural one='' other='s'} de la\
@@ -2476,7 +2481,7 @@ BestFriend:
     \ al máximo.\n|d:Desbordamiento: Gana {Mana}.|"
 PlayWithWaste:
   Name: Una Vecina Infernal
-  Description: "Elige 1 de {Value1} cartas |Herramientas| no raras para agregarla\
+  Description: "Elige 1 de {Value1} cartas |Herramientas| que no son raras para agregarla\
     \ a la mano.\nSe considera una |Copia| y tiene |Limitado【1】|."
 SummerIce:
   Name: Granizado de Verano
@@ -2712,7 +2717,7 @@ HuiyeTime:
     bien por la noche es instantáneo.
 HatateShot:
   Description: "Gana {Block} de |Bloqueo|.\nPor cada maná no gastado, aumenta el |Bloqueo|\
-    \ de {SelfName} por {Value1}. (|Bloqueo| Total {Special})"
+    \ de {SelfName} en {Value1} más. (|Bloqueo| Total {Special})"
   Name: Foto Panorámica
 DoubleDajiejie:
   Description: "Gana {Block} de |Bloqueo|.\nGana {Shield} de |Barrera|."
@@ -3361,7 +3366,8 @@ ButterflyDream:
     \ aleatoria{Value1:plural one='' other='s'}| a la parte superior de la pila de\
     \ robo. Tiene{Value1:plural one='' other='n'} |Reponer|, |Exilio|, |Etéreo|, y\
     \ se puede gastar maná de cualquier color para pagar su{Value1:plural one=' coste'\
-    \ other='s costes'}.\nAl comienzo del turno de {PlayerName}, se repite este efecto."
+    \ other='s costes'}.\nAl comienzo de cada turno de {PlayerName}, se repite este\
+    \ efecto."
   DetailText: "Estas |e:cartas altenativas| ignoran el maná total, el color del maná\
     \ y la restricción del personaje.\n{SelfName} no puede ser producido por este\
     \ efecto.\nLas cartas con coste X no pueden ser producidas por este efecto."
@@ -3389,8 +3395,8 @@ DreamExpress:
   FlavorText: Atardecer, palmeras y velocidad por el ciberespacio.
 JinziDoppelganger:
   Name: Doppelgangers del Siglo
-  Description: La primera carta jugada durante el turno de {PlayerName} se juega dos
-    veces.
+  Description: La primera carta jugada durante cada turno de {PlayerName} se juega
+    dos veces.
 HuiyeSuperExtraTurn:
   DetailText: "El turno adicional de {SelfName} ocurre antes de cualquier otro turno\
     \ adicional.\nDespués de jugar con {SelfName}, puedes pasar el cursor sobre el\
@@ -3552,12 +3558,12 @@ DollFire:
   Description: (WIP) 
   Name: Cremación de Muñecas
 TimeMagic:
-  Description: "Elige {Value1} de {Value2} carta{Value2:plural one=' No Común' other='s\
-    \ No Comunes'} |p:completamente aleatoria{Value1:plural one='' other='s'}| y agrégalo\
-    \ a la mano. {Value1:plural one='Tiene' other='Tienen'} |Exilio| y |Etéreo|, y\
-    \ se puede gastar maná de cualquier color para pagar {Value1:plural one='su coste'\
-    \ other='sus costes'} y del cual se reduce en {Mana}.\nRepite este efecto al comienzo\
-    \ de cada turno extra."
+  Description: "Elige {Value1} de {Value2} carta{Value2:plural one=' Poco Común o\
+    \ Rara' other='s Poco Comunes o Raras'} |p:completamente aleatoria{Value2:plural\
+    \ one='' other='s'}| y agrégalo a la mano. {Value1:plural one='Tiene' other='Tienen'}\
+    \ |Exilio| y |Etéreo| y se puede gastar maná de cualquier color para pagar {Value1:plural\
+    \ one='su coste' other='sus costes'} y del cual se reduce en {Mana}.\nSe repite\
+    \ este efecto al comienzo de cada turno extra."
   DetailText: "Estas |e:cartas altenativas| ignoran el maná total, el color del maná\
     \ y la restricción del personaje.\n{SelfName} no puede ser producido por este\
     \ efecto.\nLos usos múltiples de {SelfName} sólo aumentan el número de avisos\
@@ -3570,7 +3576,7 @@ KoishiDance:
     Realiza un |Ataque Continuo|."
 KoishiUltimate:
   Name: Mi Verdadero Yo
-  Description: "Juega la carta superior de la pila de robo.\nAl comienzo del turno\
+  Description: "Juega la carta superior de la pila de robo.\nAl comienzo de cada turno\
     \ de {PlayerName}, juega la carta superior de la pila de robo."
   DetailText: 'v1.6.1: El efecto de jugar automáticamente ahora se activa antes de
     la fase de robo.'

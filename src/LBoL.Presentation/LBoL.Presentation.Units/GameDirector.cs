@@ -1095,7 +1095,7 @@ public class GameDirector : Singleton<GameDirector>
 															else
 															{
 																UnitView unit = GetUnit(deathAnimationArgs.Source);
-																if (unit == null)
+																if (!unit)
 																{
 																	Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + deathAnimationArgs.Source.DebugName);
 																}
@@ -1108,7 +1108,7 @@ public class GameDirector : Singleton<GameDirector>
 														else
 														{
 															UnitView unit2 = GetUnit(transformModelArgs.Source);
-															if (unit2 == null)
+															if (!unit2)
 															{
 																Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + transformModelArgs.Source.DebugName);
 															}
@@ -1127,7 +1127,7 @@ public class GameDirector : Singleton<GameDirector>
 												else
 												{
 													UnitView unit3 = GetUnit(sePopArgs.Source);
-													if (unit3 == null)
+													if (!unit3)
 													{
 														Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + sePopArgs.Source.DebugName);
 													}
@@ -1140,7 +1140,7 @@ public class GameDirector : Singleton<GameDirector>
 											else
 											{
 												UnitView unit4 = GetUnit(effectMessageArgs.Source);
-												if (unit4 == null)
+												if (!unit4)
 												{
 													Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + effectMessageArgs.Source.DebugName);
 												}
@@ -1152,7 +1152,7 @@ public class GameDirector : Singleton<GameDirector>
 											yield break;
 										}
 										UnitView unit5 = GetUnit(effectArgs.Source);
-										if (unit5 == null)
+										if (!unit5)
 										{
 											Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + effectArgs.Source.DebugName);
 											yield break;
@@ -1183,7 +1183,7 @@ public class GameDirector : Singleton<GameDirector>
 									else
 									{
 										UnitView unit6 = GetUnit(spellArgs.Source);
-										if (unit6 == null)
+										if (!unit6)
 										{
 											Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + spellArgs.Source.DebugName);
 										}
@@ -1196,7 +1196,7 @@ public class GameDirector : Singleton<GameDirector>
 								else
 								{
 									UnitView unit7 = GetUnit(chatArgs.Source);
-									if (unit7 == null)
+									if (!unit7)
 									{
 										Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + chatArgs.Source.DebugName);
 										yield break;

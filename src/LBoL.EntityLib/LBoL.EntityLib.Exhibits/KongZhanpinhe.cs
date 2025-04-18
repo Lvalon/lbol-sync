@@ -9,4 +9,9 @@ public sealed class KongZhanpinhe : Exhibit
 	{
 		Blackout = true;
 	}
+
+	protected override void OnEnterBattle()
+	{
+		Blackout = true;
+	}
 }

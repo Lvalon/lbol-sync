@@ -18,7 +18,7 @@ YaoguaiBuster:
   Name: Destructeur de Yōkai
   Description: "Infligez {Damage} dégât{Damage:plural one='' other='s'} {Value1} fois.\n\
     Appliquez {Value2} |Faible{Value2:plural one='' other='s'}|."
-  FlavorText: Le youkai ne crie pas seulement "Aargl", mais aussi "Gargl" après la
+  FlavorText: Le yōkai ne crie pas seulement "Aargl", mais aussi "Gargl" après la
     mise à niveau !
 DoubleJiejie:
   Name: Barrière Duplex
@@ -1207,9 +1207,10 @@ PerfectServant:
   Name: Servante Parfaite
   Description: "|Pour chaque <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\"\
     \ name=\"W\"> dépensé| : Lorsque {PlayerName} débute son prochain tour, chaque\
-    \ carte dans la main |coûte temporairement| 1 mana aléatoire de moins.\n|Pour\
-    \ chaque <sprite=\"ManaSprite\" name=\"U\"> dépensé| : Lorsque {PlayerName} débute\
-    \ son prochain tour, piochez 1 carte en plus et gagnez {Mana}."
+    \ carte dans la main |coûte temporairement| {Value1} mana aléatoire{Value1:plural\
+    \ one='' other='s'} de moins.\n|Pour chaque <sprite=\"ManaSprite\" name=\"U\"\
+    > dépensé| : Lorsque {PlayerName} débute son prochain tour, piochez {Value2} carte{Value2:plural\
+    \ one='' other='s'} en plus et gagnez {Mana}."
 BackToFuture:
   Name: Retour vers le Futur
   Description: "Échangez les piles de pioche et de défausse.\nPiochez {Value1:plural\
@@ -1889,6 +1890,8 @@ KongMana:
   Name: Fusion
   Description: "|Exilez| une carte choisie dans votre main. Gagnez un mana égal au\
     \ coût de cette carte.\nAjoutez un |Arc-en-ciel| à votre main."
+  DetailText: Les cartes |Malheur injouables| et de Statut ont des coûts de mana cachés
+    basés sur leur rareté.
 Shengyan:
   Name: Banquet
   Description: "Infligez {Damage} dégât{Damage:plural one='' other='s'}.\n|Extermination|\
@@ -2597,7 +2600,7 @@ FairyTrick:
   UpgradedDescription: "Perdez {Value1} point{Value1:plural one='' other='s'} de vie.\n\
     Invoquez les quatre |e:Fées de Lumière|, ajoutez-en une au hasard à la main et\
     \ mélangez le reste dans la pioche."
-  FlavorText: Bien sûr, il y en a quatre dans le groupe de trois !
+  FlavorText: Bien entendu, il y en a quatre dans le groupe de trois !
 SummerIce:
   Name: Smoothie d'Été
   Description: "Gagnez {Mana} au début du tour suivant."
@@ -3009,7 +3012,7 @@ ReimuHuashan:
   Description: "Au début du prochain combat, |Exilez| {SelfName} et gagnez {Value1}\
     \ |Puissance{Value1:plural one='' other='s'}|.\nSeul le premier {SelfName} prendra\
     \ effet à chaque combat."
-  FlavorText: '"Oui, bien sûr, peu importe."'
+  FlavorText: '"Oui, très bien, tu as raison."'
   DetailText: Seul un {SelfName} de la bibliothèque peut être transféré au prochain
     combat.
 MoonSea:
@@ -3134,7 +3137,7 @@ HuiyinRemove:
   DetailText: "{SelfName} ne peut pas être générée aléatoirement pendant le combat\
     \ et ne peut pas être copiée.\nLorsqu'une carte est retirée de la bibliothèque,\
     \ elle n'est pas retirée du combat en cours."
-  FlavorText: "\"Je ne croirai pas les paroles d'un youkai.\nJe ferai en sorte que\
+  FlavorText: "\"Je ne croirai pas les paroles d'un yōkai.\nJe ferai en sorte que\
     \ cette nuit n'ait jamais eu lieu !\""
 FlanFirepower:
   NonbattleDescription: Chaque carte en main gagne |Éthéré|. Gagnez une |Puissance|
@@ -3263,7 +3266,7 @@ LeaveMoodDraw:
 SanaeSpirit:
   Name: Rassembler la foi
   Description: Gagnez {Value1} |Esprit{Value1:plural one='' other='s'}|.
-  FlavorText: En fait, elle force la foi des youkai.
+  FlavorText: En fait, elle force la foi des yōkai.
 YukariSwarm:
   Name: Mailles de Lumière et Obscurité
   UpgradedDescription: "|Exilez| jusqu'à {Value2} carte{Value2:plural one='' other='s'}\
@@ -3801,5 +3804,5 @@ TimeAuraAttack:
     \ |Impulsion{Value1:plural one=' temporelle' other='s temporelles'}|."
 SanaeStar:
   Name: Chute d'Étoiles
-  Description: "Piochez {Value1} carte{Value1:plural one='' other='s'}\nGagnez {Value2:plural\
+  Description: "Piochez {Value1} carte{Value1:plural one='' other='s'}.\nGagnez {Value2:plural\
     \ one='% |Faveur Divine|' other='% |Faveurs Divines|'}."

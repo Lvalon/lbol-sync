@@ -1,5 +1,6 @@
 DreamCard:
-  Description: ''
+  Description: 'Wenn der Ziehstapel neu gemischt wird, wähle eine |Traumkarte| aus
+    und füge sie deiner Hand hinzu.'
   Name: 'Traumkarte'
 FollowAttack:
   Name: 'Folgeangriff'
@@ -9,10 +10,12 @@ Dream:
   Description: 'Lege die obersten X Karten von deinem Ziehstapel auf den Ablagestapel,
     diese Karten werden zu |Traumkarten|.
 
-    Nach dem Mischen, wähle eine der |Traumkarten| aus und füge sie deiner Hand hinzu.'
+    Wird der Ziehstapel neu gemischt, wähle eine |Traumkarten| aus und füge sie deiner
+    Hand hinzu.'
 Mood:
-  Description: ''
-  Name: ''
+  Description: '|Mentaler Zustand| ist ein einzigartiger Status. Es kann immer nur
+    ein |Mentaler Zustand| zur selben Zeit aktiv sein.'
+  Name: 'Mentaler Zustand'
 Forbidden:
   Description: 'Kann nicht gespielt werden.'
   Name: 'Unspielbar'
@@ -26,7 +29,8 @@ Echo:
     |Echo|.'
 Ethereal:
   Name: 'Ätherisch'
-  Description: ''
+  Description: 'Am Ende deines Zuges, sende diese Karte ins |Exil| wenn sie sich auf
+    deiner Hand befindet.'
 Scry:
   Name: 'Vorhersehen X'
   Description: 'Schau dir die obersten X Karten von deinem Ziehstapel in der korrekten
@@ -40,7 +44,8 @@ Accuracy:
   Description: 'Präzisen Attacken kann man nicht |Ausweichen|.'
 Block:
   Name: 'Block'
-  Description: ''
+  Description: 'Schaden reduziert |Block| anstelle von Leben oder |Barriere|. Zu Beginn
+    des Zuges verliert der Charakter sein gesamtes |Block|.'
 Shield:
   Name: 'Barriere'
   Description: 'Schaden reduziert |Barriere| anstelle von Leben.'
@@ -52,25 +57,26 @@ Upgrade:
   Description: ''
 Initial:
   Name: ''
-  Description: ''
+  Description: 'Zu Beginn des Kampfes, platziere diese Karte oben auf deinen Ziehstapel.'
 Retain:
   Name: 'Beibehalten'
   Description: 'Diese Karte wird am Ende deines Zuges nicht abgeworfen.'
 TempRetain:
-  Name: ''
+  Name: 'Temporäres Beibehalten'
   Description: 'Diese Karte wird am Ende deines Zuges nicht abgeworfen.
 
     Dieser Effekt bleibt aktiv bis diese Karte gespielt wird oder bis zum Start deines
     nächsten Zuges.'
 Purified:
   Description: 'Farbige Manakosten werden von dieser Karte entfernt.'
-  Name: ''
+  Name: 'Läutern'
 AutoExile:
-  Name: ''
+  Name: 'Automatisches Exil'
   Description: ''
 Debut:
   Name: 'Debüt'
-  Description: ''
+  Description: 'Aktiviere diesen Effekt nur, wenn diese Karte zum ersten Mal in diesem
+    Kampf gespielt wurde.'
 Instinct:
   Name: 'Instinkt'
   Description: 'Aktiviert sich, wenn diese Karte sich ganz links oder ganz rechts
@@ -82,58 +88,78 @@ XCost:
 
     (Stelle die Kosten unten links am Manabalken ein)'
 Synergy:
-  Name: ''
-  Description: ''
+  Name: 'Synergie Y'
+  Description: 'Für jedes Y, dass für diese Karte bezahlt wurde, wiederhole den beschriebenen
+    Effekt erneut.'
 Purify:
-  Description: ''
-  Name: ''
+  Description: 'Konvertiere X farbiges Mana zu <sprite="ManaSprite" name="C"> farbloses
+    Mana um.'
+  Name: 'Läutern X'
 Expel:
-  Name: ''
-  Description: ''
+  Name: 'Auslöschung'
+  Description: 'Dieser Effekt aktiviert sich, wenn ein |nicht-beschworener| Feind
+    mit dieser Karte besiegt wurde.'
 Morph:
   Name: 'Kosten Ändern'
   Description: 'Die Kosten dieser Karte sind bis zum Ende des Kampfes geändert.'
 TempMorph:
-  Name: ''
-  Description: ''
+  Name: 'Temporär Kosten Ändern'
+  Description: 'Die Kosten dieser Karte werden geändert, bis diese Karte die Hand
+    verlässt.'
 Overdrive:
   Name: 'Überladen X'
-  Description: 'Aktiviert sich, sobald der Spieler mindestens X |Ladungen| hat, konsumiere
-    diese |Ladungen|.'
+  Description: 'Aktiviert sich, sobald der Spieler mindestens X |Aufladungen| hat,
+    konsumiere diese |Aufladungen|.'
 Overdraft:
-  Name: ''
-  Description: ''
+  Name: 'Überziehen X'
+  Description: 'Zu Beginn deines nächsten Zuges, verliere X zufälliges Mana.
+
+    (Wird oben links am Bildschirm dargestellt)'
 CopyHint:
   Name: 'Kopie'
   Description: 'Eine |Kopie| einer Karte, die während des Kampfes hinzugefügt wurde.
     |Kopien| können nicht kopiert werden.'
 Battlefield:
-  Description: ''
-  Name: ''
+  Description: 'Das |Schlachtfeld| bezieht sich auf alle Karten im Ziehstapel, Ablagestapel,
+    |Exil| und auf der Hand.
+
+    Es bezieht sich nicht auf Karten die aus dem Spiel entfernt worden sind, wie gespielte
+    |Talentkarten|.
+
+    Es bezieht sich außerdem nicht auf die Bibliothek.'
+  Name: 'Schlachtfeld'
 NaturalTurn:
-  Name: ''
-  Description: ''
+  Name: 'Natürlicher Zug'
+  Description: 'Ein |Natürlicher Zug| unterscheidet sich von einem Extrazug.
+
+    Jeder Charakter erhält einen |Natürlichen Zug| pro Runde.'
 Friend:
-  Name: ''
+  Name: 'Verbündeter'
   Description: ''
 FriendSummoned:
-  Name: ''
+  Name: 'Verbündeter (Beschworen)'
   Description: ''
 Loyalty:
-  Name: ''
-  Description: ''
+  Name: 'Einigkeit'
+  Description: 'Wird benötigt, um |a:Aktive Fähigkeiten| und |u:Ultimative Fähigkeiten|
+    einzusetzen.
+
+    Falls dieser Wert auf 0 sinkt oder die |u:Ultimative Fähigkeit| eingesetzt wird,
+    entferne die |Verbündetenkarte| aus dem Spiel.'
 Deploy:
   Name: ''
   Description: ''
 Basic:
   Name: 'Standard'
-  Description: ''
+  Description: 'Diese Karte ist Bestandteil der Startbibliothek.'
 Ability:
   Name: 'Talent'
-  Description: ''
+  Description: 'Gewährt einen kontinuierlichen Effekt bis zum Ende des Kampfes.
+
+    Jede Kopie einer |Talentkarte| kann nur einmal pro Kampf gespielt werden.'
 Gadgets:
   Name: 'Apparat'
-  Description: '|Apparat| Karten können nur Laden erworben werden.'
+  Description: '|Apparat| Karten können nur in Takanes Laden erworben werden.'
 Misfortune:
   Name: 'Unglück'
   Description: 'Eine negative Karte. Bleibt zwischen den Kämpfen in der Bibliothek.'
@@ -150,7 +176,7 @@ Copy:
   Name: 'Kopie'
   Description: 'Diese Karte ist eine Kopie.'
 Power:
-  Name: ''
+  Name: 'Energie <sprite="Point" name="Power">'
   Description: ''
 Replenish:
   Name: 'Nachschub'
@@ -160,27 +186,32 @@ Grow:
   Description: 'Wenn diese Karte gespielt wird, verbessere die Karte durch |Wachstum|
     bis zum Ende des Kampfes.'
 FriendCard:
-  Name: ''
-  Description: ''
+  Name: 'Verbündeter'
+  Description: '|Verbündete| bieten eine Vielzahl an verschiedenen Effekten, nachdem
+    sie beschworen worden sind.'
 GamerunInitial:
   Name: ''
   Description: ''
 Plentiful:
-  Name: ''
-  Description: ''
+  Name: 'Überfluss'
+  Description: 'Wenn diese Karte gezogen wird, erhalte eine gewisse Menge an Mana.
+
+    Dieser Effekt kann nur einmal pro Zug aktiviert werden.'
 FollowCard:
   Description: ''
   Name: ''
 EternalEcho:
-  Name: ''
+  Name: 'Ewiges Echo'
   Description: 'Nachdem diese Karte gespielt wurde, sofern diese Karte keine |Kopie|
     ist, füge deiner Hand eine Kopie dieser Karte mit |Exil| hinzu.'
 Kicker:
-  Name: ''
+  Name: 'Stimulation X'
   Description: ''
 Yinyang:
   Name: 'Yin-Yang Kugel Karte'
   Description: 'Dies ist eine Yin-Yang Kugel Karte.'
 Promote:
-  Name: ''
-  Description: ''
+  Name: 'Beförderung'
+  Description: 'Verbessere eine Puppe.
+
+    Wähle und aktiviere einen von 3 zufälligen positiven Effekten.'

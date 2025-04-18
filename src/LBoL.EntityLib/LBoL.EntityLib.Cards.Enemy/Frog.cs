@@ -43,4 +43,12 @@ public sealed class Frog : Card
 	{
 		yield return new RemoveCardAction(this);
 	}
+
+	public override IEnumerable<Card> EnumerateRelativeCards()
+	{
+		if (OriginalCard != null)
+		{
+			yield return OriginalCard;
+		}
+	}
 }

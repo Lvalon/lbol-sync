@@ -78,6 +78,8 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private DamageInfo _comingDamage;
 
+	private bool _spineNeedReload;
+
 	private bool _doremySleeping;
 
 	private bool _hasFly;
@@ -225,6 +227,10 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private const string FallbackCharacter = "Koishi";
 
+	private bool _unitModelLoaded;
+
+	private EffectWidget _effectModel;
+
 	private readonly Dictionary<string, EffectWidget> _effectDictionary = new Dictionary<string, EffectWidget>();
 
 	private bool _showDoll;
@@ -343,7 +349,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private List<Spine.AnimationState> AllStates { get; } = new List<Spine.AnimationState>();
 
-	private bool UsingSpine { get; set; }
+	private bool SpineLoaded { get; set; }
 
 	private List<Spine.Animation> AllSpineAnimations { get; } = new List<Spine.Animation>();
 
@@ -467,6 +473,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 				if (value)
 				{
 					ShowName();
+					StatusToFront();
 				}
 				else
 				{
@@ -1253,19 +1260,18 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		}
 	}
 
-	private void UseSpine()
+	private void SpineInitialize()
 	{
-		if (UsingSpine)
+		if (SpineLoaded)
 		{
 			return;
 		}
-		UsingSpine = true;
 		rendererParent.gameObject.SetActive(value: true);
 		spineSkeleton.gameObject.SetActive(value: true);
 		spriteRenderer.gameObject.SetActive(value: false);
 		State = spineSkeleton.state;
 		AllStates.Add(State);
-		if (_kokoroUnitController != null)
+		if ((bool)_kokoroUnitController)
 		{
 			AllStates.Add(_kokoroUnitController.TopMuskState);
 		}
@@ -1273,8 +1279,6 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		{
 			allState.Event += OnEvent;
 		}
-		AllSpineAnimations.Clear();
-		AllAnimationsNames.Clear();
 		foreach (Spine.Animation animation in State.Data.SkeletonData.Animations)
 		{
 			AllSpineAnimations.Add(animation);
@@ -1303,6 +1307,26 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		else
 		{
 			SpineIdle();
+		}
+		SpineLoaded = true;
+	}
+
+	private void SpineClear()
+	{
+		if (SpineLoaded)
+		{
+			spineSkeleton.gameObject.SetActive(value: false);
+			spineSkeleton.transform.localScale = Vector3.one;
+			State = null;
+			AllStates.Clear();
+			AllSpineAnimations.Clear();
+			AllAnimationsNames.Clear();
+			_hasBlink = false;
+			_hasPose = false;
+			_hasFly = false;
+			DoremySleeping = false;
+			_spineNeedReload = true;
+			SpineLoaded = false;
 		}
 	}
 
@@ -1338,7 +1362,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private void SetAnimation(string order, float speed = 1f, bool stop = false)
 	{
-		if (UsingSpine)
+		if (SpineLoaded)
 		{
 			CurrentTrack = null;
 			if (_hasBlink)
@@ -1483,7 +1507,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	private void ShootStartAnimation(string order, List<float> keyTimes, List<float> speeds)
 	{
 		_invincible = true;
-		if (UsingSpine)
+		if (SpineLoaded)
 		{
 			CurrentTrack = null;
 			order = order.ToLower();
@@ -1547,7 +1571,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	private void ShootEndAnimation(string order, float speed = 1f)
 	{
 		_invincible = false;
-		if (UsingSpine)
+		if (SpineLoaded)
 		{
 			CurrentTrack = null;
 			order = order.ToLower();
@@ -1795,6 +1819,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	public void Event_OnPointerEnter()
 	{
 		ShowName();
+		StatusToFront();
 	}
 
 	public void Event_OnPointerExit()
@@ -1809,7 +1834,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private void ShowName()
 	{
-		if (_infoWidget != null)
+		if ((bool)_infoWidget)
 		{
 			_infoWidget.IncreaseHoveringLevel();
 		}
@@ -1817,9 +1842,22 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private void HideName()
 	{
-		if (_infoWidget != null)
+		if ((bool)_infoWidget)
 		{
 			_infoWidget.DecreaseHoveringLevel();
+		}
+	}
+
+	private void StatusToFront()
+	{
+		UnitStatusHud panel = UiManager.GetPanel<UnitStatusHud>();
+		if ((bool)_statusWidget)
+		{
+			panel.StatusToFront(_statusWidget.transform);
+		}
+		if ((bool)_infoWidget)
+		{
+			panel.StatusToFront(_infoWidget.transform);
 		}
 	}
 
@@ -1830,7 +1868,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	public void Chat(string content, float time, ChatWidget.CloudType type = ChatWidget.CloudType.LeftThink, float delay = 0f)
 	{
-		if (_chatWidget == null)
+		if (!_chatWidget)
 		{
 			_chatWidget = UiManager.GetPanel<UnitStatusHud>().CreateChatWidget(this);
 			_chatWidget.name = "Chat: " + name;
@@ -1852,6 +1890,10 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	public async UniTask LoadUnitModelAsync(string modelName, bool player = false, float? forceHpLength = null)
 	{
+		if (_unitModelLoaded)
+		{
+			ClearUnitModel();
+		}
 		UnitModelConfig config = UnitModelConfig.FromName(modelName);
 		if (config != null)
 		{
@@ -1915,6 +1957,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 					SpriteRenderer spriteRenderer = this.spriteRenderer;
 					spriteRenderer.sprite = await ResourcesHelper.LoadSimpleUnitSpriteAsync(modelName);
 					this.spriteRenderer.gameObject.SetActive(value: true);
+					this.spriteRenderer.enabled = true;
 				}
 				catch (Exception ex)
 				{
@@ -1937,9 +1980,9 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 					Transform transform = this.spriteRenderer.transform;
 					transform.localScale = transform.localScale.FlipX();
 				}
-				this.spriteRenderer.enabled = false;
-				EffectManager.CreateEffect(config.EffectName, this.spriteRenderer.transform, local: true);
+				_effectModel = EffectManager.CreateEffect(config.EffectName, this.spriteRenderer.transform, local: true);
 				this.spriteRenderer.gameObject.SetActive(value: true);
+				this.spriteRenderer.enabled = false;
 				break;
 			}
 			default:
@@ -1964,6 +2007,47 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			Debug.LogError("No such unit model name: " + modelName);
 		}
 		infoPoint.localPosition = new Vector3(_infoV2.x, _infoV2.y);
+		_unitModelLoaded = true;
+	}
+
+	private void ClearUnitModel()
+	{
+		if ((bool)ShieldEffect)
+		{
+			UnityEngine.Object.Destroy(ShieldEffect.gameObject);
+		}
+		if ((bool)BlockEffect)
+		{
+			UnityEngine.Object.Destroy(BlockEffect.gameObject);
+		}
+		rendererParent.localPosition = Vector3.zero;
+		spriteRenderer.transform.localScale = Vector3.one;
+		switch (_type)
+		{
+		case ModelType.SingleSprite:
+			if ((bool)_animator.runtimeAnimatorController)
+			{
+				UnityEngine.Object.Destroy(_animator.runtimeAnimatorController);
+				_animator.runtimeAnimatorController = null;
+			}
+			break;
+		case ModelType.Spine:
+			SpineClear();
+			break;
+		case ModelType.Effect:
+			if ((bool)_animator.runtimeAnimatorController)
+			{
+				UnityEngine.Object.Destroy(_animator.runtimeAnimatorController);
+				_animator.runtimeAnimatorController = null;
+			}
+			if ((bool)_effectModel)
+			{
+				UnityEngine.Object.Destroy(_effectModel.gameObject);
+			}
+			break;
+		default:
+			throw new ArgumentOutOfRangeException();
+		}
 	}
 
 	public void SetPlayerHpBarLength(int maxHp)
@@ -1985,7 +2069,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			if (modelName == "Kokoro")
 			{
 				_kokoroUnitController = spineSkeleton.GetComponent<KokoroUnitController>();
-				if (_kokoroUnitController == null)
+				if (!_kokoroUnitController)
 				{
 					throw new InvalidOperationException("Kokoro UnitView has no effect controller.");
 				}
@@ -1997,8 +2081,12 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		{
 			SkeletonDataAsset skeletonDataAsset = await ResourcesHelper.LoadSpineUnitAsync(modelName);
 			spineSkeleton.skeletonDataAsset = skeletonDataAsset;
+			if (_spineNeedReload)
+			{
+				spineSkeleton.Initialize(overwrite: true);
+			}
 		}
-		UseSpine();
+		SpineInitialize();
 		rendererParent.localPosition += new Vector3(_offset.x, _offset.y);
 		if (_flipModel)
 		{

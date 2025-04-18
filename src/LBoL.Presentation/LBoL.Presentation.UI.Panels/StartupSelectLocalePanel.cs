@@ -155,14 +155,14 @@ public class StartupSelectLocalePanel : UiPanel<Locale>
 
 	private void Awake()
 	{
-		dropDown.AddOptions(LocaleSettingItem.All.Select((LocaleSettingItem l) => l.Name).ToList());
+		dropDown.AddOptions(LocaleSettingItem.AllNoLocale.Select((LocaleSettingItem l) => l.Name).ToList());
 	}
 
 	private void Start()
 	{
 		dropDown.onValueChanged.AddListener((int value) =>
 		{
-			_locale = LocaleSettingItem.All[value].Locale;
+			_locale = LocaleSettingItem.AllNoLocale[value].Locale;
 			title.text = TitleTable[_locale];
 			continueText.text = ConfirmTable[_locale];
 		});
@@ -171,7 +171,7 @@ public class StartupSelectLocalePanel : UiPanel<Locale>
 
 	protected override void OnShowing(Locale payload)
 	{
-		int num = LocaleSettingItem.All.FindIndexOf((LocaleSettingItem i) => i.Locale == payload);
+		int num = LocaleSettingItem.AllNoLocale.FindIndexOf((LocaleSettingItem i) => i.Locale == payload);
 		if (num >= 0)
 		{
 			_locale = payload;

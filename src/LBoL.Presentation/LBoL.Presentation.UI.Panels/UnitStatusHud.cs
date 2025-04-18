@@ -67,4 +67,10 @@ public class UnitStatusHud : UiPanel
 		chatWidget.TargetTransform = unitView.ChatPoint;
 		return chatWidget;
 	}
+
+	public void StatusToFront(Transform widget)
+	{
+		widget.SetParent(transform);
+		widget.SetParent(mainLayer);
+	}
 }

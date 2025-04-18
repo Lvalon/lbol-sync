@@ -16,6 +16,7 @@ public class L10nManager : Singleton<L10nManager>
 		{
 			VnTextRevealSpeed = 50f,
 			VnTextRevealAhead = 8f,
+			PreferItalicInFlavor = true,
 			PreferShortName = true,
 			HideExhibitRarity = true,
 			Culture = new CultureInfo("en")
@@ -50,6 +51,7 @@ public class L10nManager : Singleton<L10nManager>
 		{
 			VnTextRevealSpeed = 50f,
 			VnTextRevealAhead = 8f,
+			PreferItalicInFlavor = true,
 			PreferShortName = true,
 			HideExhibitRarity = true,
 			Culture = new CultureInfo("es")
@@ -90,6 +92,7 @@ public class L10nManager : Singleton<L10nManager>
 		{
 			VnTextRevealSpeed = 20f,
 			VnTextRevealAhead = 4f,
+			PreferShortName = true,
 			Culture = new CultureInfo("ko")
 		},
 		[Locale.Vi] = new L10nInfo

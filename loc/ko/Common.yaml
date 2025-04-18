@@ -61,14 +61,26 @@ Tooltip:
       \ 확인합니다."
   EntityTitle:
     Neutral: 중립 카드
-    Character: ' 전용 카드'
-    White: 하얀색
+    Character: '전용 카드'
+    White: 백색
     MultiColor: 다색
     Colorless: 무색
-    Red: 붉은색
-    Green: 초록색
-    Blue: 푸른색
-    Black: 검은색
+    Red: 적색
+    Green: 녹색
+    Blue: 청색
+    Black: 흑색
+    CharacterTitle: '{0} {1} ({2})'
+    NeutralTitle: '{0} {1}'
+    WU: 백/청색
+    WB: 백/흑색
+    WR: 백/적색
+    WG: 백/녹색
+    UB: 청/흑색
+    UR: 청/적색
+    UG: 청/녹색
+    BR: 흑/적색
+    BG: 흑/녹색
+    RG: 적/녹색
   UsTitle: '{0} 「{1}」'
   DontShowHint:
     Name: 힌트 없음
@@ -150,6 +162,7 @@ Game:
   OtherCards: 기타 카드 
   DreamCardOnly: 꿈결 카드만 표시
   IllustratorOrder: 일러스트레이터
+  KickerPrefer: 증폭 카드 우선
 Setting:
   Resolution: 해상도
   FullScreen: 전체 화면
@@ -167,13 +180,13 @@ Setting:
   XCostWarningDescription: 비용이 X 인 카드를 마나 소모 없이 사용하려 할 때 경고 문구를 표시해줍니다.
   AudioMaster: 마스터 볼륨
   AudioSfx: 일반 효과음
-  RecommendVolume: 초기화
+  RecommendVolume: 기본 설정
   Small: 작음
   Keyword: 키워드
   Detailed: 자세히
   IllustratorDescription: 일러스트레이터의 이름을 카드에 표시하는지에 대한 여부입니다.
   Illustrator: 일러스트레이터 이름
-  Vsync: 수직 동기화
+  Vsync: 수직 동기화 ({0}FPS)
   Brief: 간략히
   Key: 조작
   ResetDefault: 기본 설정으로
@@ -247,6 +260,13 @@ Setting:
   Cursor: 커서 스타일
   SystemCursor: 시스템
   LbolCursor: 커스텀
+  FrameRate: 프레임레이트
+  NoLimit: 무제한
+  NonVsync: '{0}FPS'
+  Monitor: 모니터
+  CostMoreLeftDescription: "카드의 코스트는 기본적으로 우상단에 표시됩니다.\n이 설정을 킬 시 약간 왼쪽으로 이동하여 우측에\
+    \ 있는 카드에 의해 겹쳐보이지 않게 합니다."
+  CostMoreLeft: 코스트 좌측 표시
 UI:
   SaveHint: 게임이 저장되었습니다.
   Numbers:
@@ -574,7 +594,7 @@ MessageDialog:
   CannotRestoreEndedGameRun: 이미 종료된 게임을 재개할 수 없습니다.
   CloseBattleHint: 전투 힌트를 종료할까요?
   SkipDialog: 대화를 넘길까요?
-  EarlyAccess: "《동방광요야》는 현재 얼리 액세스 중이며, 게임 디자인이 언제나 변경될 수 있습니다.\n현재는 캐릭터 코이시, 앨리스를\
+  EarlyAccess: "《동방광요야》는 현재 얼리 액세스 중이며, 게임 디자인이 언제나 변경될 수 있습니다.\n현재는스토리 모드와 캐릭터 앨리스를\
     \ 작업중에 있습니다.\n업데이트의 자세한 정보는 스팀 공지를 참조해 주십시오.\n이후 코이시나 스토리 모드와 같은 것을 중점으로 작업할 예정입니다.\n\
     \n게임과 관련해 문제가 발생할 시 Steam 커뮤니티나 Discord 등에 남겨주세요."
   InvalidProfileName: 부적절한 프로필 이름

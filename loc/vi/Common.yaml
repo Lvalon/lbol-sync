@@ -54,6 +54,7 @@ Game:
   DreamCardOnly: Chỉ Hiện Lá Trong Mộng
   OtherCards: Thẻ khác 
   IllustratorOrder: Theo Họa Sĩ
+  KickerPrefer: Ưu Tiên Trả Mana Phụ Trội
 Explain:
   RollCard: "|Tìm thẻ thông qua Thẻ Thưởng|\n\nBạn chỉ có thể tìm thấy một lá khi\
     \ nó đáp ứng đủ các điều kiện sau:\n1. Kho mana của bạn đủ để chi trả cho nó.\n\
@@ -253,7 +254,7 @@ Setting:
   VideoQuality: Chất Lượng Hình Ảnh
   RenderScale: Tỉ Lệ Màn Hình
   FullScreen: Toàn Màn Hình
-  Vsync: VSync
+  Vsync: VSync ({0}fps)
   ScreenVibration: H/Ứng Lắc Màn Hình
   Language: Ngôn Ngữ
   AudioMaster: Âm Thanh Tổng
@@ -353,6 +354,14 @@ Setting:
   Cursor: Kiểu con trỏ
   SystemCursor: Hệ thống
   LbolCursor: Đặc biệt
+  NoLimit: Không giới hạn
+  NonVsync: '{0}fps'
+  Monitor: Kích Cỡ Màn Hình
+  FrameRate: Tốc Độ Khung Hình
+  CostMoreLeft: Dịch Chi Phí Sang Trái
+  CostMoreLeftDescription: "Chi phí mana của thẻ được thể hiện ở góc trên bên phải\
+    \ của thẻ.\nBật thiết lập này sẽ dịch chúng sang bên trái một chút, tránh việc\
+    \ đè lên thẻ nằm ở bên phải."
 History:
   Puzzles: '{0} Nan Đề'
   Mana: Mana
@@ -691,6 +700,18 @@ Tooltip:
     Green: Lục
     Colorless: Vô Sắc
     MultiColor: Đa Sắc
+    NeutralTitle: '{0} {1}'
+    WU: Trắng Lam
+    WB: Trắng Đen
+    WR: Trắng Đỏ
+    WG: Trắng Lục
+    UB: Lam Đen
+    UR: Lam Đỏ
+    UG: Lam Lục
+    BR: Đen Đỏ
+    BG: Đen Lục
+    RG: Đỏ Lục
+    CharacterTitle: '{0} {1} ({2})'
   DetailedHint:
     Name: Gợi Ý Chi Tiết
     Description: "Hiện tất cả gợi ý.\nĐây là tựa game thẻ bài đầu tiên mà tôi chơi..."
@@ -744,11 +765,11 @@ BattleHint:
     \ hoạt một lần mỗi lượt."
 MessageDialog:
   EarlyAccess: "|Touhou: Lost Branch of Legend| hiện đang trong giai đoạn |d:Truy\
-    \ Cập Sớm (Early Access)|.\nMọi thứ đều có thể sẽ thay đổi.\nHiện tại chúng tôi\
-    \ đang làm việc về nội dung cho |g:Koishi| và |y:Alice|.\nĐể biết thêm thông tin\
-    \ cập nhật, vui lòng xem phần thông báo trên Steam.\n\nNếu bạn có gặp bất cứ lỗi\
-    \ gì trong khi đang chơi, bạn có thể liên lạc với chúng tôi trên cộng đồng Steam\
-    \ hoặc ở trên Discord (English)."
+    \ Cập Sớm (Early Access)|.\nMọi thứ đều có thể sẽ được thay đổi.\nHiện tại chúng\
+    \ tôi đang làm việc với chế độ cốt truyện và nội dung cho |y:Alice|.\nĐể biết\
+    \ thêm thông tin chi tiết, vui lòng ghé qua phần thông báo trên Steam.\n\nNếu\
+    \ bạn có gặp bất cứ lỗi gì trong khi đang chơi, bạn có thể liên lạc với chúng\
+    \ tôi trên cộng đồng Steam hoặc ở trên Discord (English)."
   GameAbandonWarning: Bạn có chắc là bạn muốn từ bỏ tiến trình của lượt chạy này hay
     không?
   ReturnToMainMenu: Quay lại màn hình chính?

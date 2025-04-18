@@ -13,6 +13,8 @@ public class SelectCardPayload
 
 	public int Max { get; set; }
 
+	public bool Sortable { get; set; }
+
 	public bool CanCancel { get; set; }
 
 	public bool CanSkip { get; set; }

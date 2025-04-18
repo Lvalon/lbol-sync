@@ -58,7 +58,7 @@ public enum Keyword : ulong
 	Scry = 0x1000000000uL,
 	[Keyword(AutoAppend = false)]
 	Purify = 0x2000000000uL,
-	[Keyword(AutoAppend = false, IsVerbose = true)]
+	[Keyword(AutoAppend = false)]
 	Expel = 0x4000000000uL,
 	[Keyword(AutoAppend = false)]
 	Morph = 0x8000000000uL,

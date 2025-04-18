@@ -9,7 +9,7 @@ namespace LBoL.Presentation.UI.ExtraWidgets;
 [RequireComponent(typeof(CardWidget))]
 public class SelectCardWidget : MonoBehaviour, IPointerEnterHandler, IEventSystemHandler, IPointerExitHandler, IPointerClickHandler
 {
-	private CardWidget CardWidget { get; set; }
+	public CardWidget CardWidget { get; private set; }
 
 	public Card Card => CardWidget.Card;
 

@@ -249,8 +249,9 @@ PrivateSquare:
     infligirá daño a {PlayerName}.
 TurnStartPurify:
   Name: Purificación Inminente
-  Description: "Al inicio del próximo turno de {PlayerName}, se |Purifica|{Level}.\n\
-    Este efecto es removido al final del turno."
+  Description: "Al inicio del próximo turno de {PlayerName}, se |Purifica| {Level}\
+    \ maná{Value1:plural one='' other='s'}.\nEste efecto es removido al final del\
+    \ turno."
 InterviewDone:
   Name: Entrevista Completa
   Description: "¡{OwnerName} ha descubierto la verdad del incidente!\nElla distribuirá\
@@ -362,7 +363,7 @@ ScarletDestiny:
     \ other='% cartas restantes'}.)|"
 JunkoPurify:
   Name: Luz Purificadora
-  Description: Siempre que {PlayerName} juegue una carta, se |Purifica| {Level}.
+  Description: Siempre que {PlayerName} juegue una carta, se |Purifica| {Level} maná.
 JiangshenSe:
   Name: Meditación Fiel
   Brief: Cada vez que se agrega una carta durante el combate, se |Mejora|.
@@ -766,8 +767,8 @@ BailianBlackSe:
   Brief: Todas las cartas de Defensa, Habilidad y de Estado tienen |Exilio|. Su coste
     se reduce a {Mana}.
 MeihongPowerSe:
-  Description: "Al comienzo del turno de {PlayerName}, gana {Level} de |Poder|\nAl\
-    \ final del combate, si la vida de {PlayerName} es menos de la mitad, se cura\
+  Description: "Al comienzo del turno de {PlayerName}, gana {Level} de |Poder|.\n\
+    Al final del combate, si la vida de {PlayerName} es menos de la mitad, se cura\
     \ {Heal} de vida."
   Name: La Llama Inmortal
   Brief: "Al comienzo del turno de {PlayerName}, gana |Poder|\nAl final del combate,\
@@ -893,7 +894,7 @@ MinengZhuruSe:
 PurifyModule:
   Name: Módulo de Purificación
   Description: Cada vez que {OwnerName} golpea a {PlayerName} con un ataque, se |Purifica|
-    {Level} al comienzo del próximo turno de {PlayerName}.
+    {Level} maná{Level:plural one='' other='s'} al comienzo del próximo turno de {PlayerName}.
 LightingModule:
   Name: Módulo de Destello
   Description: Cada vez que {OwnerName} golpea a {PlayerName} con un ataque, agrega
@@ -1370,10 +1371,11 @@ EnemyLockedOn:
 TimeMagicSe:
   Name: Magia del Tiempo
   Description: "Al comienzo del turno extra de {PlayerName}, elige {Level} de {Limit}\
-    \ carta{Limit:plural one=' No Común' other='s No Comunes'} |p:completamente aleatoria{Value1:plural\
-    \ one='' other='s'}|y agrégalo a la mano. Tiene{Level:plural one='' other='n'}\
-    \ |Exilio| y |Etéreo|, y se puede gastar maná de cualquier color para pagar su{Level1:plural\
-    \ one=' coste' other='s costes'} y del cual se reduce en {Mana}.\n"
+    \ carta{Limit:plural one=' Poco Común o Rara' other='s Poco Comunes o Raras'}\
+    \ |p:completamente aleatoria{Value1:plural one='' other='s'}|y agrégalo a la mano.\
+    \ Tiene{Level:plural one='' other='n'} |Exilio| y |Etéreo|, y se puede gastar\
+    \ maná de cualquier color para pagar su{Level:plural one=' coste' other='s costes'}\
+    \ y del cual se reduce en {Mana}.\n"
 KoishiUltimateSe:
   Brief: Al comienzo del turno de {PlayerName}, juega inmediatamente las cartas superiores
     de la pila de robo.

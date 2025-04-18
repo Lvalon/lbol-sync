@@ -24,7 +24,7 @@ public sealed class ScryAction : EventBattleAction<ScryEventArgs>
 		{
 			yield break;
 		}
-		SelectCardInteraction interaction = new SelectCardInteraction(0, num, Battle.DrawZone.Take(num), SelectedCardHandling.Keep)
+		SelectCardInteraction interaction = new SelectCardInteraction(0, num, sortable: false, Battle.DrawZone.Take(num), SelectedCardHandling.Keep)
 		{
 			Source = Source
 		};

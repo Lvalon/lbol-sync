@@ -287,7 +287,7 @@ KuosanJiejie:
   Name: Rozszerzając Granicę
   Description: "|Za każde wydane <sprite=\"ManaSprite\" name=\"W\">|: Zyskaj {Block}\
     \ |Bloku|.\n|Za każde wydane <sprite=\"ManaSprite\" name=\"R\">|: Zadaj {Damage:plural\
-    \ one='% obrażenie' few='% obrażenia' many='% obrażeń'}."
+    \ one='% obrażenie' few='% obrażenia' many='% obrażeń'} wszystkim wrogom."
   FlavorText: Potrzebuje mnóstwo Many Filozoficznej i to teraz!
 QiqingYishi:
   Name: Słoneczna Modlitwa
@@ -896,8 +896,8 @@ PerfectServant:
   Description: "|Za każde wydane <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\"\
     \ name=\"W\">|: Na początku następnej tury {PlayerName:g} wszystkie karty w ręce\
     \ |tymczasowo kosztują| o <sprite=\"ManaSprite\" name=\"1\"> mniej.\n|Za każde\
-    \ wydane <sprite=\"ManaSprite\" name=\"U\">|: Na początku następnej tury {PlayerName:g}\
-    \ dobierz dodatkową kartę i zyskaj {Mana}."
+    \ wydane <sprite=\"ManaSprite\" name=\"U\">|: Na początku następnej tury {PlayerName:g},\
+    \ zyskaj {Mana} oraz dobierz dodatkową kartę."
 SakuyaKiller:
   Description: Na końcu tury {PlayerName:g} i gdy zostanie pokonany przeciwnik dodaj
     {Value1:plural one='% |Sztylet do Rzucania|' few='% |Sztylety do Rzucania|' many='%
@@ -1628,6 +1628,8 @@ KongMana:
   Name: Stopnienie Rdzenia
   Description: "|Wygnaj| kartę w ręce. Zyskaj manę równą kosztu tamtej karty.\nDodaj\
     \ |Tęczę| do ręki."
+  DetailText: Karty |Nieszczęścia| oraz Statusu, które są |Niegrywalne|, posiadają
+    ukryty koszt many zależny od ich rzadkości.
 ModuoluoFire:
   Name: Ogień Eny
   Description: Gdy zostanie wydana <sprite="ManaSprite" name="P">, zadaj {Value1:plural
@@ -1938,9 +1940,9 @@ Payment:
     wskazówki o incydencie.'
 Nightmare:
   Name: Koszmar
-  NonbattleDescription: Gdy całkowita ilość {Selfname:v} w obiegu wyniesie {Value1},wygnaj
-    je, po czym {PlayerName} przegrywa grę.
-  Description: "Gdy całkowita ilość {Selfname:g} w obiegu wyniesie {Value1},wygnaj\
+  NonbattleDescription: Gdy całkowita ilość {SelfName:v} w obiegu wyniesie {Value1},
+    |Wygnaj| je, po czym {PlayerName} przegrywa grę.
+  Description: "Gdy całkowita ilość {SelfName:g} w obiegu wyniesie {Value1}, wygnaj\
     \ je, po czym {PlayerName} przegrywa grę.\nAktualnie jest razem {NightmareCount}."
   FlavorText: Nie pamiętam żadnych szczegółów po obudzeniu.
 Jealousy:
@@ -2070,7 +2072,7 @@ ReimuShrine:
     {PlayerName} zyskuje {Value1} |Tymczasowego Uduchowienia| na początku tury.'
   Name: Jarmark Świątyni Hakurei
   FlavorText: '"Hakurei Temple Fair" jest visual novelowym symulatorem randkowania/wychowywania
-    z elementami zarządzania, zawierający gameplay strzelanek trzecio-osobowym.'
+    z elementami zarządzania, zawierający gameplay strzelanek trzecio-osobowych.'
 SuikaOut:
   Description: "Wybierz kartę w ręce, aby |Wygnać|.\nZyskaj {Value1:plural one='%\
     \ |Odparcie|' few='% |Odparcia|' many='% |Odparć|}."
@@ -2407,8 +2409,8 @@ FrozenThrone:
     \ nie ma w ręce |Lodowych Pocisków|, dodaj |Lodowy Pocisk| do ręki."
 LongArm:
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\n\
-    Jeżeli w ręce jest więcej niż {Value1:plural one='% inna karta' few='% inne karty'\
-    \ many='% innych kart'} zyskaj {Mana}."
+    Jeżeli w ręce jest co najmniej {Value1:plural one='% karta' few='% karty' many='%\
+    \ kart'} zyskaj {Mana}."
   Name: Przedłużoooone Ramięęę
 FengleiCard:
   Description: Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}
@@ -2541,12 +2543,12 @@ DoubleMana:
   Name: Obudzenie Wróżki
 BestFriend:
   Name: Najlepsza Przyjaciółka
-  Description: "Wybierz maksymalnie {Value1:plural one='% karty' other='% kart'} |Wspólników|\
-    \ w ręce. Wypełnij {Value1:plural one='jej' other='ich'} |Wspólność| do maksimum.\n\
-    |Nadmiar|: Zyskaj {Mana}."
-  ExtraDescription1: "Wybierz maksymalnie {Value1:plural one='% karty' other='% kart'}\
-    \ |Wspólników| w ręce. Wypełnij {Value1:plural one='jej' other='ich'} |Wspólność|\
-    \ do maksimum.\n|d:Nadmiar: Zyskaj {Mana}.|"
+  Description: "Wybierz maksymalnie {Value1:plural one='% kartę |Wspólnika|' few='%\
+    \ karty |Wspólników|' many='% kart |Wspólników|'} w ręce. Uzupełnij {Value1:plural\
+    \ one='jej' other='ich'} |Wspólność| do maksimum.\n|Nadmiar|: Zyskaj {Mana}."
+  ExtraDescription1: "Wybierz maksymalnie {Value1:plural one='% kartę |Wspólnika|'\
+    \ few='% karty |Wspólników|' many='% kart |Wspólników|'} w ręce. Uzupełnij {Value1:plural\
+    \ one='jej' other='ich'} |Wspólność| do maksimum.\n|d:Nadmiar: Zyskaj {Mana}.|"
 ColdChain:
   Description: "Wybierz do {Value1:plural one='% karty' few='% kart' many='% kart'}\
     \ ze stosu doboru i umieść {Value1:plural one='ją' other='je'} w ręce."
@@ -3181,7 +3183,7 @@ IceWing:
   ExtraDescription1: "Zyskaj {Mana}.\nSpójrz na dwie losowe niebieskie karty w stosie\
     \ doboru. Wybierz jedną, aby dodać do ręki, a drugą umieść na spód stosu doboru.\n\
     (Zostało {BlueCount:plural one='% niebieska karta' few='% niebieskie karty' many='%\
-    \ niebeiskich kart'} w stosie doboru)"
+    \ niebieskich kart'} w stosie doboru)"
 LeaveMoodAttack:
   Name: Uwolnienie Umysłu
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\n\
@@ -3439,7 +3441,7 @@ KoishiDrawTop:
   Name: Plecenie Głupot
   Description: "Dobierz {Value1:plural one='% kartę' few='% karty' many='% kart'}.\n\
     |Ulepsz| {Value2:plural one='% kartę' few='% karty' many='% kart'} w ręce i umieść\
-    \ {Value2} na wierzch stosu doboru."
+    \ {Value2:plural one='ją' other='je'}} na wierzch stosu doboru."
   FlavorText: '"Już wiem kto jest winny przestępstwa!"'
 PeaceMemory:
   Name: Kojące Wspomnienia

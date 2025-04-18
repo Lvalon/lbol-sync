@@ -213,7 +213,7 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 					int? cardInstanceId = GameRun.Player.GetExhibit<ZhinengYinxiang>().CardInstanceId;
 					if (cardInstanceId.HasValue && cardInstanceId.Value == card.InstanceId)
 					{
-						cardWidget.ShowExhibit = true;
+						cardWidget.ShowSticker = true;
 					}
 				}
 				switch (Payload.InteractionType)

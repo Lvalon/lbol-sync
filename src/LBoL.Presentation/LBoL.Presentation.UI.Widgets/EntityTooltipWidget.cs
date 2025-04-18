@@ -158,6 +158,14 @@ public class EntityTooltipWidget : MonoBehaviour
 			dwOffsetBase.y -= y5;
 		}
 		flavorText.text = flvText ?? "";
+		if (L10nManager.Info.PreferItalicInFlavor)
+		{
+			flavorText.fontStyle |= FontStyles.Italic;
+		}
+		else if ((flavorText.fontStyle & FontStyles.Italic) != 0)
+		{
+			flavorText.fontStyle ^= FontStyles.Italic;
+		}
 		float y6 = UiUtils.GetPreferredSize(flavorText, _initWidth, float.MaxValue).y;
 		y6 = Mathf.Max(10f, y6);
 		flavorText.rectTransform.sizeDelta = new Vector2(0f, y6);
@@ -169,40 +177,85 @@ public class EntityTooltipWidget : MonoBehaviour
 	public void SetCard(Card card, bool topLeftAlign = false)
 	{
 		mainDescription.enabled = card.DetailText != null;
-		string owner = card.Config.Owner;
-		string text;
-		if (string.IsNullOrEmpty(owner))
+		IReadOnlyList<ManaColor> colors = card.Config.Colors;
+		string text = "";
+		bool flag = false;
+		int count = colors.Count;
+		if (count <= 2)
 		{
-			IReadOnlyList<ManaColor> colors = card.Config.Colors;
-			if (colors.Count == 0)
+			switch (count)
 			{
-				text = "";
-			}
-			else if (colors.Count > 1)
+			case 0:
+				text = "Colorless";
+				break;
+			case 1:
 			{
-				text = "Tooltip.EntityTitle.MultiColor".Localize();
+				ManaColor manaColor5 = colors[0];
+				if (manaColor5 == ManaColor.Any || manaColor5 == ManaColor.Philosophy)
+				{
+					Debug.LogError($"Invalid card color for {card.DebugName}: {manaColor5}");
+					flag = true;
+				}
+				text = manaColor5.ToLongName();
+				break;
 			}
-			else
+			case 2:
 			{
 				ManaColor manaColor = colors[0];
-				if (manaColor == ManaColor.Any || manaColor == ManaColor.Philosophy)
+				ManaColor manaColor2 = colors[1];
+				if (manaColor == manaColor2)
 				{
-					Debug.LogError($"Invalid card color for {card.DebugName}: {manaColor}");
-					text = "<Invalid Color>";
+					Debug.LogError($"Invalid card color for {card.DebugName}: Two same color {manaColor}");
+					flag = true;
+					break;
 				}
-				else
+				if (manaColor == ManaColor.Any || manaColor == ManaColor.Philosophy || manaColor2 == ManaColor.Any || manaColor2 == ManaColor.Philosophy)
 				{
-					text = ("Tooltip.EntityTitle." + manaColor.ToLongName()).Localize();
+					Debug.LogError($"Invalid card color for {card.DebugName}: {manaColor} {manaColor2}");
+					flag = true;
+					break;
 				}
+				if (manaColor == ManaColor.Colorless || manaColor2 == ManaColor.Colorless)
+				{
+					text = "MultiColor";
+					break;
+				}
+				if (manaColor > manaColor2)
+				{
+					ManaColor manaColor3 = manaColor2;
+					ManaColor manaColor4 = manaColor;
+					manaColor = manaColor3;
+					manaColor2 = manaColor4;
+				}
+				text = manaColor.ToShortName().ToString() + manaColor2.ToShortName();
+				break;
 			}
-			text += "Tooltip.EntityTitle.Neutral".Localize();
+			}
 		}
 		else
 		{
-			UnitName unitName = UnitNameTable.GetName(owner);
-			text = (L10nManager.Info.PreferShortName ? unitName.ToString("s") : unitName.ToString()) + "Tooltip.EntityTitle.Character".Localize();
+			text = "MultiColor";
 		}
-		SetContent(text, card.Config.Rarity, card.EnumerateCardKeywords(), card.EnumerateDisplayWords(GameMaster.ShowVerboseKeywords), card.FlavorText, card.DetailText);
+		string title;
+		if (flag)
+		{
+			title = "<Invalid Color>";
+		}
+		else
+		{
+			text = "Tooltip.EntityTitle." + text;
+			string owner = card.Config.Owner;
+			if (string.IsNullOrEmpty(owner))
+			{
+				title = "Tooltip.EntityTitle.NeutralTitle".LocalizeFormat(text.Localize(), "Tooltip.EntityTitle.Neutral".Localize());
+			}
+			else
+			{
+				UnitName unitName = UnitNameTable.GetName(owner);
+				title = "Tooltip.EntityTitle.CharacterTitle".LocalizeFormat(L10nManager.Info.PreferShortName ? unitName.ToString("s") : unitName.ToString(), "Tooltip.EntityTitle.Character".Localize(), text.Localize());
+			}
+		}
+		SetContent(title, card.Config.Rarity, card.EnumerateCardKeywords(), card.EnumerateDisplayWords(GameMaster.ShowVerboseKeywords), card.FlavorText, card.DetailText);
 		float num = 0f;
 		if (card.IsUpgraded)
 		{

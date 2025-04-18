@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using LBoL.Core;
 
 namespace LBoL.Presentation.UI.Panels;
@@ -73,5 +74,26 @@ public sealed class LocaleSettingItem
 
 	public Locale Locale { get; private set; }
 
-	public static IReadOnlyList<LocaleSettingItem> All => _locales.AsReadOnly();
+	public static IReadOnlyList<LocaleSettingItem> All => _locales.Select((LocaleSettingItem item) => new LocaleSettingItem
+	{
+		Name = GetCurrentLocaleName(item.Name, item.Locale),
+		Locale = item.Locale
+	}).ToList().AsReadOnly();
+
+	public static IReadOnlyList<LocaleSettingItem> AllNoLocale => _locales.AsReadOnly();
+
+	private static string GetCurrentLocaleName(string name, Locale locale)
+	{
+		Locale currentLocale = Localization.CurrentLocale;
+		if (locale == currentLocale)
+		{
+			return name;
+		}
+		string text = locale.ToLocaleName();
+		if (text != "")
+		{
+			return name + " / " + text;
+		}
+		return name;
+	}
 }

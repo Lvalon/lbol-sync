@@ -62,7 +62,7 @@ public sealed class SuwakoLimao : EnemyUnit
 	{
 		yield return new EnemyMoveAction(this, GetMove(0));
 		yield return PerformAction.Chat(this, "Chat.Limao2".Localize(), 3f, 0f, 1f);
-		yield return PerformAction.Animation(this, "shoot3");
+		yield return PerformAction.Animation(this, "shoot2", 0.8f);
 		yield return new ApplyStatusEffectAction<SuwakoHex>(this, 1);
 	}
 
@@ -85,7 +85,7 @@ public sealed class SuwakoLimao : EnemyUnit
 	private IEnumerable<BattleAction> HexActions()
 	{
 		yield return new EnemyMoveAction(this, GetMove(2));
-		yield return PerformAction.Animation(this, "shoot3");
+		yield return PerformAction.Animation(this, "shoot2", 0.8f);
 		List<Card> cards = Battle.DrawZone.Concat(Battle.HandZone).Concat(Battle.DiscardZone).SampleManyOrAll(Count2, EnemyBattleRng)
 			.ToList();
 		if (cards.Count <= 0)

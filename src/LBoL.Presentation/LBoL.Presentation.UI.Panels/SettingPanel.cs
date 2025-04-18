@@ -341,15 +341,20 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		keyBindingsGroup.interactable = GameMaster.EnableKeyboard;
 	}
 
+	private void ResetLocaleDropdown()
+	{
+		localeDropdown.dropdown.ClearOptions();
+		localeDropdown.dropdown.AddOptions(LocaleSettingItem.All.Select((LocaleSettingItem l) => l.Name).ToList());
+		localeDropdown.dropdown.SetValueWithoutNotify(LocaleSettingItem.All.FindIndexOf((LocaleSettingItem l) => l.Locale == Localization.CurrentLocale));
+	}
+
 	protected override void OnShowing(SettingsPanelType payload)
 	{
 		ResetMainSettings();
 		ResetAudioSettings();
 		ResetPreferenceSettings();
 		ResetKeyBindings();
-		localeDropdown.dropdown.ClearOptions();
-		localeDropdown.dropdown.AddOptions(LocaleSettingItem.All.Select((LocaleSettingItem l) => l.Name).ToList());
-		localeDropdown.dropdown.SetValueWithoutNotify(LocaleSettingItem.All.FindIndexOf((LocaleSettingItem l) => l.Locale == Localization.CurrentLocale));
+		ResetLocaleDropdown();
 		switch (payload)
 		{
 		case SettingsPanelType.MainMenu:
@@ -602,9 +607,9 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	{
 		GameMaster.CostMoreLeft = isOn;
 		HandCard[] array = UnityEngine.Object.FindObjectsOfType<HandCard>();
-		for (int i = 0; i < array.Length; i++)
+		foreach (HandCard obj in array)
 		{
-			array[i].CostMoreLeft = isOn;
+			obj.CostMoreLeft = obj.ShouldShowLeftCost;
 		}
 	}
 
@@ -773,6 +778,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 				Debug.Log($"Invalid hint level: {GameMaster.HintLevel}");
 			}
 		}
+		ResetLocaleDropdown();
 	}
 
 	public void UI_OnTabToggleChanged(Toggle item)

@@ -61,6 +61,7 @@ public sealed class KanakoLimao : EnemyUnit
 		yield return PerformAction.Effect(this, "Bianshen");
 		yield return PerformAction.Sfx("Graze");
 		yield return PerformAction.TransformModel(this, "Limao");
+		yield return PerformAction.DeathAnimation(this);
 	}
 
 	private IEnumerable<BattleAction> SummonActions()

@@ -14,6 +14,10 @@ public sealed class ZhangchibangQiu : Exhibit
 			SourceType = VisualSourceType.Entity,
 			Source = this
 		});
+	}
+
+	protected override void OnEnterBattle()
+	{
 		Blackout = true;
 	}
 }
