@@ -4,7 +4,8 @@ DreamCard:
   Name: 'Traumkarte'
 FollowAttack:
   Name: 'Folgeangriff'
-  Description: ''
+  Description: 'Suche die oberste Karte mit |Folgeaktion| aus dem Ziehstapel und aktiviere
+    sie als zusätzlicher Effekt dieser Karte.'
 Dream:
   Name: 'Traum X'
   Description: 'Lege die obersten X Karten von deinem Ziehstapel auf den Ablagestapel,
@@ -20,7 +21,7 @@ Forbidden:
   Description: 'Kann nicht gespielt werden.'
   Name: 'Unspielbar'
 Exile:
-  Description: 'Bis zum Ende des Kampfes aus dem Spiel entfernt.'
+  Description: 'Karten im Exil werden bis zum Ende des Kampfes aus dem Spiel entfernt.'
   Name: 'Exil'
 Echo:
   Name: 'Echo'
@@ -45,7 +46,7 @@ Accuracy:
 Block:
   Name: 'Block'
   Description: 'Schaden reduziert |Block| anstelle von Leben oder |Barriere|. Zu Beginn
-    des Zuges verliert der Charakter sein gesamtes |Block|.'
+    des Zuges verlieren Charaktere ihr gesamtes |Block|.'
 Shield:
   Name: 'Barriere'
   Description: 'Schaden reduziert |Barriere| anstelle von Leben.'
@@ -69,10 +70,14 @@ TempRetain:
     nächsten Zuges.'
 Purified:
   Description: 'Farbige Manakosten werden von dieser Karte entfernt.'
-  Name: 'Läutern'
+  Name: 'Rein'
 AutoExile:
   Name: 'Automatisches Exil'
-  Description: ''
+  Description: 'When you''re about to exceed your hand size, |Exile| this card.
+
+    The leftmost card in the hand with |Auto-Exile| is |Exiled| first.
+
+    Bestimmte Effekte werden nicht aktiviert, um Endlosschleifen zu vermeiden.'
 Debut:
   Name: 'Debüt'
   Description: 'Aktiviere diesen Effekt nur, wenn diese Karte zum ersten Mal in diesem
@@ -92,8 +97,7 @@ Synergy:
   Description: 'Für jedes Y, dass für diese Karte bezahlt wurde, wiederhole den beschriebenen
     Effekt erneut.'
 Purify:
-  Description: 'Konvertiere X farbiges Mana zu <sprite="ManaSprite" name="C"> farbloses
-    Mana um.'
+  Description: 'Konvertiere X farbiges Mana in <sprite="ManaSprite" name="C"> um.'
   Name: 'Läutern X'
 Expel:
   Name: 'Auslöschung'
@@ -114,7 +118,7 @@ Overdraft:
   Name: 'Überziehen X'
   Description: 'Zu Beginn deines nächsten Zuges, verliere X zufälliges Mana.
 
-    (Wird oben links am Bildschirm dargestellt)'
+    (Wird an der Manabasis angezeigt)'
 CopyHint:
   Name: 'Kopie'
   Description: 'Eine |Kopie| einer Karte, die während des Kampfes hinzugefügt wurde.
@@ -150,7 +154,7 @@ Deploy:
   Name: ''
   Description: ''
 Basic:
-  Name: 'Standard'
+  Name: 'Basis'
   Description: 'Diese Karte ist Bestandteil der Startbibliothek.'
 Ability:
   Name: 'Talent'
@@ -159,7 +163,7 @@ Ability:
     Jede Kopie einer |Talentkarte| kann nur einmal pro Kampf gespielt werden.'
 Gadgets:
   Name: 'Apparat'
-  Description: '|Apparat| Karten können nur in Takanes Laden erworben werden.'
+  Description: '|Apparatkarten| können nur in Takanes Laden erworben werden.'
 Misfortune:
   Name: 'Unglück'
   Description: 'Eine negative Karte. Bleibt zwischen den Kämpfen in der Bibliothek.'
@@ -198,14 +202,15 @@ Plentiful:
 
     Dieser Effekt kann nur einmal pro Zug aktiviert werden.'
 FollowCard:
-  Description: ''
-  Name: ''
+  Description: 'Karten mit |Folgeaktion| können als zusätzlicher Effekt aus dem Ziehstapel
+    aktiviert werden.'
+  Name: 'Folgeaktion'
 EternalEcho:
   Name: 'Ewiges Echo'
   Description: 'Nachdem diese Karte gespielt wurde, sofern diese Karte keine |Kopie|
     ist, füge deiner Hand eine Kopie dieser Karte mit |Exil| hinzu.'
 Kicker:
-  Name: 'Stimulation X'
+  Name: 'Bonus X'
   Description: ''
 Yinyang:
   Name: 'Yin-Yang Kugel Karte'

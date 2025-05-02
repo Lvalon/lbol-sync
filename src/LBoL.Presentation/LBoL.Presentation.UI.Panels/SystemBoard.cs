@@ -935,7 +935,7 @@ public class SystemBoard : UiPanel
 		component.anchorMax = new Vector2(0f, 0.5f);
 		component.pivot = new Vector2(0f, 0.5f);
 		component.sizeDelta = cellSize;
-		widget.gameObject.name = "Exhibit: " + exhibit.Id;
+		widget.name = "Exhibit: " + exhibit.Id;
 		widget.gameObject.SetActive(value: true);
 		widget.Exhibit = exhibit;
 		widget.ExhibitClicked += () =>

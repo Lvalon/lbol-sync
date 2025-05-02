@@ -168,7 +168,7 @@ public class GameEntry : MonoBehaviour
 			return;
 		}
 		Application.wantsToQuit += GameMaster.OnWantsToQuit;
-		GameMaster.InitialCursor(cursorTexture);
+		GameMaster.InitializePlayerPrefs(cursorTexture);
 		GameMaster.StartupEnterMainMenu(saveIndex);
 	}
 }

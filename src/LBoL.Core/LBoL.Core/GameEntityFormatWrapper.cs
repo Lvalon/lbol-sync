@@ -67,7 +67,7 @@ internal class GameEntityFormatWrapper
 	{
 		if (arg is ManaGroup mana)
 		{
-			return UiUtils.ManaGroupToText(mana);
+			return UiUtils.ManaGroupToText(mana, loopOrder: false);
 		}
 		if (arg is BaseManaGroup baseManaGroup)
 		{

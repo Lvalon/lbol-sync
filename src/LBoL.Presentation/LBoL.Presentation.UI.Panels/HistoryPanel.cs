@@ -14,6 +14,7 @@ using LBoL.Core.SaveData;
 using LBoL.EntityLib.Cards.Others;
 using LBoL.EntityLib.Exhibits;
 using LBoL.Presentation.I10N;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
@@ -188,18 +189,12 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 			num += rectTransform.sizeDelta.y + num2;
 			row.Click += () =>
 			{
-				if ((bool)_prevSelected)
-				{
-					if (_prevSelected == row)
-					{
-						return;
-					}
-					_prevSelected.SetSelected(selected: false, tween: true);
-				}
-				_prevSelected = row;
-				row.SetSelected(selected: true, tween: true);
-				SetRecord(record);
+				OnRecordRowClick(row, record);
 			};
+			row.GetComponent<GamepadButtonCursor>().OnClick.AddListener(() =>
+			{
+				OnRecordRowClick(row, record);
+			});
 			_prevSelected = row;
 		}
 		listContent.sizeDelta = listContent.sizeDelta.WithY(num);
@@ -208,6 +203,7 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 		{
 			_prevSelected.SetSelected(selected: true, tween: false);
 			SetRecord(_prevSelected.Record);
+			_prevSelected.gameObject.AddComponent<GamepadNavigationOrigin>();
 		}
 		else
 		{
@@ -246,6 +242,21 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 	void IInputActionHandler.OnCancel()
 	{
 		Hide();
+	}
+
+	public void OnRecordRowClick(RecordRow row, GameRunRecordSaveData record)
+	{
+		if ((bool)_prevSelected)
+		{
+			if (_prevSelected == row)
+			{
+				return;
+			}
+			_prevSelected.SetSelected(selected: false, tween: true);
+		}
+		_prevSelected = row;
+		row.SetSelected(selected: true, tween: true);
+		SetRecord(record);
 	}
 
 	private unsafe void SetRecord(GameRunRecordSaveData record)

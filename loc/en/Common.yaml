@@ -331,6 +331,19 @@ Setting:
   CostMoreLeftDescription: "Cards' mana costs are on the top right corner.\nTurning\
     \ this on will slightly shift them to the left, so as to not overlap with cards\
     \ on their right."
+  EnableGamepad: Enable Gamepad
+  AnimatingEnvironmentDescriptionLocked: "Show dynamic backgrounds during Yukari's\
+    \ Gap and combat.\n(Locked, return to the Main Menu to toggle)"
+  LoopOrderOn: On<sprite="ManaSprite" name="HRW">
+  LoopOrder: Cycling Color Pairs
+  LoopOrderDescription: "Causes the card color pairs to cycle around MtG style.\n\
+    White/Red, White/Green and Blue/Green will have their display order reversed.\
+    \ (\n<sprite=\"ManaSprite\" name=\"HWR\"><sprite=\"ManaSprite\" name=\"HWG\"><sprite=\"\
+    ManaSprite\" name=\"HUG\">→<sprite=\"ManaSprite\" name=\"HRW\"><sprite=\"ManaSprite\"\
+    \ name=\"HGW\"><sprite=\"ManaSprite\" name=\"HGU\">)\nOnly affects the display\
+    \ order for these color pairs on cards (including Hybrid Costs), and does not\
+    \ affect the overall mana order."
+  LoopOrderOff: Off<sprite="ManaSprite" name="HWR">
 System:
   ReenterStation: Restart Level
   ResumeGame: Resume Game
@@ -383,7 +396,7 @@ Shop:
   Remove: Remove Card
   Close: Close
   RemoveTooltip: Remove a card from the library and increase the price by| {0} Money|
-    for each use. Max price of {1} Money.
+    for each use.
   CardService: Card Service
   SoldOut: Sold Out
   Upgrade: Upgrade Card
@@ -410,7 +423,7 @@ Reward:
 CardDetail:
   UpgradeYes: Upgraded
   UpgradeNo: Base
-  Illustrator: 'Artist:'
+  Illustrator: 'Artist :'
 
   SwitchCardStyle: Switch Style
   Sketch: Unfinished
@@ -559,6 +572,16 @@ Tooltip:
     BR: Black/Red
     BG: Black/Green
     RG: Red/Green
+    UW: Blue/White
+    BW: Black/White
+    RW: Red/White
+    GW: Green/White
+    BU: Black/Blue
+    RU: Red/Blue
+    GU: Green/Blue
+    RB: Red/Black
+    GB: Green/Black
+    GR: Green/Red
   FinalStage:
     Name: Final Act
     Description: You've almost reached the end. Keep going!
@@ -602,6 +625,9 @@ MessageDialog:
   XCostEmptyUsageTips: You can set mana at the bottom-left mana panel for X-cost cards.
   DontShowHintWarning: Disable all game hints?
   XCostEmptyUsageWarning: Play {0} without setting its mana?
+  GamepadUnfinishedText: Gamepad support is under development.
+  GamepadUnfinishedSubText: Gamepad use is not recommended currently due to unfinished
+    graphics that could display.
 BattleHint:
   Prev: Prev
   Next: Next
@@ -681,31 +707,30 @@ Explain:
   Title: Note
   LoseShinning: You can always find cards exclusive to the character you're playing
     as, even if you lose their |Shining Exhibit|.
-  RollCard: "|Discoverable Cards Through Card Rewards|\n\n You can only find cards\
-    \ in Card Rewards if they meet the following criteria:\n 1: The card's mana cost\
-    \ can be paid using the mana in the |mana base|.\n 2: If it's a Unique card, it\
+  RollCard: "|Discoverable Cards Through Card Rewards|\n\nYou can only find cards\
+    \ in Card Rewards if they meet the following criteria:\n1: The card's mana cost\
+    \ can be paid using the mana in the |mana base|.\n2: If it's a Unique card, it\
     \ can only be found if you're playing as that character, or if you hold one of\
-    \ their |Shining Exhibits|.\n    3: Each of that card's colors is present in your\
-    \ |mana base|. Philosopher's mana doesn't count toward this rule.\n\n    As an\
-    \ example, say you're playing as Reimu and you hold |Dark Grimoire|, |Philosopher's\
-    \ Stone| and |Miracle Mallet|. |d:(You traded your Shining Exhibit to Eirin...)|\
-    \ \n    The |mana base| holds <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\"\
-    \ name=\"W\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"\
-    R\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\"><sprite=\"\
-    ManaSprite\" name=\"C\">. You can find cards Unique to Reimu and Marisa, since\
-    \ you hold |Dark Grimoire|.\n\n    In this case, you can find a black card that\
-    \ costs <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"B\"> since\
-    \ you can pay <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"\
-    P\"> to play it. However, you |r:cannot| find a blue and black card that costs\
-    \ <sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"B\">, since\
-    \ there is no <sprite=\"ManaSprite\" name=\"U\"> in the |mana base|, even if you\
-    \ could pay <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\"\
-    > to play it.\n\n    P.S.\n    |Blank Card|, a |Shining Exhibit|, allows you to\
-    \ find cards of |p:any color|.\n    Cards with total cost greater than 5 and have\
-    \ a generic mana cost component |d:(<sprite=\"ManaSprite\" name=\"1\">, <sprite=\"\
-    ManaSprite\" name=\"2\">, etc.)| can still be found even if there isn't enough\
-    \ mana in the |mana base| to play it. There are several ways to reduce the mana\
-    \ cost of these cards."
+    \ their |Shining Exhibits|.\n3: Each of that card's colors is present in your\
+    \ |mana base|. Philosopher's mana doesn't count toward this rule.\n\nAs an example,\
+    \ say you're playing as Reimu and you hold |Dark Grimoire|, |Philosopher's Stone|\
+    \ and |Miracle Mallet|. |d:(You traded your Shining Exhibit to Eirin...)| \nThe\
+    \ |mana base| holds <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"\
+    W\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"\
+    ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\"><sprite=\"ManaSprite\"\
+    \ name=\"C\">. You can find cards Unique to Reimu and Marisa, since you hold |Dark\
+    \ Grimoire|.\n\nIn this case, you can find a black card that costs <sprite=\"\
+    ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"B\"> since you can pay <sprite=\"\
+    ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\"> to play it. However,\
+    \ you |r:cannot| find a blue and black card that costs <sprite=\"ManaSprite\"\
+    \ name=\"U\"><sprite=\"ManaSprite\" name=\"B\">, since there is no <sprite=\"\
+    ManaSprite\" name=\"U\"> in the |mana base|, even if you could pay <sprite=\"\
+    ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\"> to play it.\n\n|Blank\
+    \ Card|, a |Shining Exhibit|, allows you to find cards of |p:any color|.\nCards\
+    \ with total cost greater than 5 and have a generic mana cost component |d:(<sprite=\"\
+    ManaSprite\" name=\"1\">, <sprite=\"ManaSprite\" name=\"2\">, etc.)| can still\
+    \ be found even if there isn't enough mana in the |mana base| to play it. There\
+    \ are several ways to reduce the mana cost of these cards."
   ShinmyoumaruForge: "1. Attack cards are replaced with attack cards and Defense cards\
     \ are replaced with Defense cards.\n2. Upgrade status carries over to the replacement\
     \ cards."

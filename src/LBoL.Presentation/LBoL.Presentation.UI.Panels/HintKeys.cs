@@ -17,4 +17,6 @@ public static class HintKeys
 	public const string Reward = "Reward";
 
 	public const string SkipReward = "SkipReward";
+
+	public const string NonInitialColor = "NonInitialColor";
 }

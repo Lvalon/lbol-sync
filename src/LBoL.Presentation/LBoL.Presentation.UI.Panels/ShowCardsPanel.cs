@@ -14,6 +14,7 @@ using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.UI.Extensions;
 
 namespace LBoL.Presentation.UI.Panels;
 
@@ -221,7 +222,7 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 				case InteractionType.Upgrade:
 					if (Payload.PayCards != null && Payload.PayCards.Contains(card))
 					{
-						cardWidget.gameObject.AddComponent<Button>().onClick.AddListener(() =>
+						cardWidget.gameObject.GetOrAddComponent<Button>().onClick.AddListener(() =>
 						{
 							UiManager.GetDialog<UpgradeCardDialog>().Show(new UpgradeCardContent
 							{
@@ -237,7 +238,7 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 						});
 						break;
 					}
-					cardWidget.gameObject.AddComponent<Button>().onClick.AddListener(() =>
+					cardWidget.gameObject.GetOrAddComponent<Button>().onClick.AddListener(() =>
 					{
 						UiManager.GetDialog<UpgradeCardDialog>().Show(new UpgradeCardContent
 						{
@@ -251,7 +252,7 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 					});
 					break;
 				case InteractionType.Remove:
-					cardWidget.gameObject.AddComponent<Button>().onClick.AddListener(() =>
+					cardWidget.gameObject.GetOrAddComponent<Button>().onClick.AddListener(() =>
 					{
 						UiManager.GetDialog<RemoveCardDialog>().Show(new RemoveCardContent
 						{
@@ -265,7 +266,7 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 					});
 					break;
 				case InteractionType.Transform:
-					cardWidget.gameObject.AddComponent<Button>().onClick.AddListener(() =>
+					cardWidget.gameObject.GetOrAddComponent<Button>().onClick.AddListener(() =>
 					{
 						UiManager.GetDialog<TransformCardDialog>().Show(new TransformCardContent
 						{

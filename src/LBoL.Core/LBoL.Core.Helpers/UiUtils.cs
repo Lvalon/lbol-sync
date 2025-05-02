@@ -10,59 +10,90 @@ public static class UiUtils
 {
 	public static readonly string XCostText = "<sprite=\"ManaSprite\" name=\"X\">";
 
-	public static string ManaGroupToText(ManaGroup mana)
+	public static string ManaGroupToText(ManaGroup mana, bool loopOrder)
 	{
 		StringBuilder stringBuilder = new StringBuilder();
 		if (mana.Total == 0)
 		{
 			stringBuilder.Append("<sprite=\"ManaSprite\" name=\"").Append(0).Append("\">");
+			goto IL_022f;
 		}
-		else
+		if (mana.Any > 0)
 		{
-			if (mana.Any > 0)
+			if (mana.Any > 9)
 			{
-				if (mana.Any > 9)
+				stringBuilder.Append($"{mana.Any}x<sprite=\"ManaSprite\" name=\"1\">");
+			}
+			else
+			{
+				stringBuilder.Append("<sprite=\"ManaSprite\" name=\"").Append(mana.Any).Append("\">");
+			}
+		}
+		bool flag = loopOrder && mana.TrivialColorCount == 2;
+		if (flag)
+		{
+			if (mana.White > 0)
+			{
+				if (mana.Red > 0)
 				{
-					stringBuilder.Append($"{mana.Any}x<sprite=\"ManaSprite\" name=\"1\">");
-				}
-				else
-				{
-					stringBuilder.Append("<sprite=\"ManaSprite\" name=\"").Append(mana.Any).Append("\">");
+					goto IL_00c4;
 				}
 			}
-			foreach (ManaColor color in ManaColors.Colors)
+			else if (mana.Blue <= 0)
 			{
-				int value = mana.GetValue(color);
-				if (value > 9)
-				{
-					stringBuilder.Append($"{value}x");
-					stringBuilder.Append("<sprite=\"ManaSprite\" name=\"").Append(color.ToShortName()).Append("\">");
-					continue;
-				}
-				for (int i = 0; i < value; i++)
-				{
-					stringBuilder.Append("<sprite=\"ManaSprite\" name=\"").Append(color.ToShortName()).Append("\">");
-				}
+				goto IL_00c8;
 			}
-			if (mana.Hybrid > 0)
+			if (mana.Green > 0)
 			{
-				int hybrid = mana.Hybrid;
-				string value2 = ManaGroup.HybridColorShortNames[mana.HybridColor];
-				if (hybrid > 9)
+				goto IL_00c4;
+			}
+			goto IL_00c8;
+		}
+		goto IL_00cc;
+		IL_00c8:
+		bool flag2 = false;
+		goto IL_00ca;
+		IL_00ca:
+		flag = flag2;
+		goto IL_00cc;
+		IL_022f:
+		return stringBuilder.ToString();
+		IL_00c4:
+		flag2 = true;
+		goto IL_00ca;
+		IL_00cc:
+		foreach (ManaColor item in flag ? ManaColors.ColorsTrivialReversed : ManaColors.Colors)
+		{
+			int value = mana.GetValue(item);
+			if (value > 9)
+			{
+				stringBuilder.Append($"{value}x");
+				stringBuilder.Append("<sprite=\"ManaSprite\" name=\"").Append(item.ToShortName()).Append("\">");
+				continue;
+			}
+			for (int i = 0; i < value; i++)
+			{
+				stringBuilder.Append("<sprite=\"ManaSprite\" name=\"").Append(item.ToShortName()).Append("\">");
+			}
+		}
+		if (mana.Hybrid > 0)
+		{
+			int hybrid = mana.Hybrid;
+			string value2 = (loopOrder ? ManaGroup.HybridColorShortNamesLoopOrder[mana.HybridColor] : ManaGroup.HybridColorShortNames[mana.HybridColor]);
+			if (hybrid > 9)
+			{
+				stringBuilder.Append($"{hybrid}x");
+				stringBuilder.Append("<sprite=\"ManaSprite\" name=\"").Append(value2).Append("\">");
+			}
+			else
+			{
+				for (int j = 0; j < hybrid; j++)
 				{
-					stringBuilder.Append($"{hybrid}x");
 					stringBuilder.Append("<sprite=\"ManaSprite\" name=\"").Append(value2).Append("\">");
 				}
-				else
-				{
-					for (int j = 0; j < hybrid; j++)
-					{
-						stringBuilder.Append("<sprite=\"ManaSprite\" name=\"").Append(value2).Append("\">");
-					}
-				}
 			}
 		}
-		return stringBuilder.ToString();
+		goto IL_022f;
 	}
 
 	public static string BaseManaGroupToText(BaseManaGroup mana)

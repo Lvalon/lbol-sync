@@ -7,11 +7,12 @@ using LBoL.Presentation.I10N;
 using LBoL.Presentation.Units;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace LBoL.Presentation.UI.Widgets;
 
-public class ExhibitWidget : MonoBehaviour
+public class ExhibitWidget : MonoBehaviour, IPointerExitHandler, IEventSystemHandler
 {
 	[SerializeField]
 	private Image image;
@@ -116,6 +117,8 @@ public class ExhibitWidget : MonoBehaviour
 	}
 
 	public event Action ExhibitClicked;
+
+	public event Action<ExhibitWidget> ExhibitExit;
 
 	private void Awake()
 	{
@@ -246,5 +249,10 @@ public class ExhibitWidget : MonoBehaviour
 	private void OnExhibitClicked()
 	{
 		ExhibitClicked?.Invoke();
+	}
+
+	public void OnPointerExit(PointerEventData eventData)
+	{
+		ExhibitExit?.Invoke(this);
 	}
 }

@@ -1199,22 +1199,24 @@ public class GameDirector : Singleton<GameDirector>
 									if (!unit7)
 									{
 										Debug.LogWarning("[GameDirector] Perform: cannot get source view for " + chatArgs.Source.DebugName);
-										yield break;
 									}
-									UnitView unitView = unit7;
-									string content = chatArgs.Content;
-									float chatTime = chatArgs.ChatTime;
-									ChatWidget.CloudType type;
-									if (chatArgs.Talk)
+									else if (unit7.Unit.IsAlive && !unit7.IsHidden)
 									{
-										type = ((unit7 == Player) ? ChatWidget.CloudType.LeftTalk : ChatWidget.CloudType.RightTalk);
+										UnitView unitView = unit7;
+										string content = chatArgs.Content;
+										float chatTime = chatArgs.ChatTime;
+										ChatWidget.CloudType type;
+										if (chatArgs.Talk)
+										{
+											type = ((unit7 == Player) ? ChatWidget.CloudType.LeftTalk : ChatWidget.CloudType.RightTalk);
+										}
+										else
+										{
+											type = ((!(unit7 == Player)) ? ChatWidget.CloudType.RightThink : ChatWidget.CloudType.LeftThink);
+										}
+										unitView.Chat(content, chatTime, type, chatArgs.Delay);
+										yield return new WaitForSecondsRealtime(chatArgs.WaitTime);
 									}
-									else
-									{
-										type = ((!(unit7 == Player)) ? ChatWidget.CloudType.RightThink : ChatWidget.CloudType.LeftThink);
-									}
-									unitView.Chat(content, chatTime, type, chatArgs.Delay);
-									yield return new WaitForSecondsRealtime(chatArgs.WaitTime);
 								}
 							}
 							else

@@ -136,7 +136,7 @@ public class TargetSelector : MonoBehaviour
 			bool flag = false;
 			foreach (UnitView potentialTarget in _potentialTargets)
 			{
-				if (!flag && potentialTarget.SelectorCollider != null)
+				if (!flag && (bool)potentialTarget.SelectorCollider)
 				{
 					flag = (potentialTarget.SelectingVisible = potentialTarget.SelectorCollider.Raycast(ray, out var _, float.PositiveInfinity));
 					if (flag)
@@ -150,7 +150,7 @@ public class TargetSelector : MonoBehaviour
 				}
 			}
 		}
-		if (_activeHand != null)
+		if ((bool)_activeHand)
 		{
 			_activeHand.Card.PendingTarget = pendingTarget;
 		}

@@ -30,7 +30,7 @@ public sealed class KoishiPotential : Card
 			Card selectedCard = interaction.SelectedCard;
 			if (selectedCard != null)
 			{
-				selectedCard.IsExile = true;
+				selectedCard.IsTempExile = true;
 				PlayCardAction playCardAction = new PlayCardAction(selectedCard);
 				playCardAction.Args.PlayTwice = true;
 				yield return playCardAction;

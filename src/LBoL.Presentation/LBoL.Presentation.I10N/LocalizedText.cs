@@ -185,17 +185,19 @@ public class LocalizedText : MonoBehaviour
 		{
 			_textComponent.text = Localization.Localize(key);
 		}
-		_textComponent.fontSize = _originSize * GetResize(currentLocale);
-		_textComponent.characterSpacing = spacingTable.GetValueOrDefault(currentLocale, _originSpacing);
+		float num = 1f;
 		if (!isGameData)
 		{
-			(TMP_FontAsset, Material)? currentLocaleFontAndMaterial = LocalizationManager.Instance.GetCurrentLocaleFontAndMaterial(_originFont, _originMaterial);
+			(TMP_FontAsset, Material, float)? currentLocaleFontAndMaterial = LocalizationManager.Instance.GetCurrentLocaleFontAndMaterial(_originFont, _originMaterial);
 			if (currentLocaleFontAndMaterial.HasValue)
 			{
 				_textComponent.font = currentLocaleFontAndMaterial.Value.Item1;
 				SetFontMaterial(currentLocaleFontAndMaterial.Value.Item2);
+				num = currentLocaleFontAndMaterial.Value.Item3;
 			}
 		}
+		_textComponent.fontSize = _originSize * GetResize(currentLocale) * num;
+		_textComponent.characterSpacing = spacingTable.GetValueOrDefault(currentLocale, _originSpacing);
 	}
 
 	public bool Validate(List<LocaleFontReplaceEntry> table)

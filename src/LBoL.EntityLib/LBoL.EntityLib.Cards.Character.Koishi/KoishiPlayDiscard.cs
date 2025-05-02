@@ -38,7 +38,7 @@ public sealed class KoishiPlayDiscard : Card
 		{
 			if (!item.IsFollowCard)
 			{
-				item.IsExile = true;
+				item.IsTempExile = true;
 			}
 			yield return new PlayCardAction(item);
 		}

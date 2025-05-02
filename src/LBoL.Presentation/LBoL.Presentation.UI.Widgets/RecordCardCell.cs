@@ -2,6 +2,7 @@ using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Cards;
 using LBoL.Core.SaveData;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.Panels;
 using TMPro;
 using UnityEngine;
@@ -117,21 +118,49 @@ public sealed class RecordCardCell : MonoBehaviour, ICardTooltipSource, IPointer
 	public void OnPointerEnter(PointerEventData eventData)
 	{
 		_tooltipId = TooltipsLayer.ShowCard(this, showSelfInstead: true);
+		UiManager.HoveringRightClickInteractionElements = true;
 	}
 
 	public void OnPointerExit(PointerEventData eventData)
 	{
 		TooltipsLayer.Hide(_tooltipId);
+		UiManager.HoveringRightClickInteractionElements = false;
 	}
 
 	public void OnPointerClick(PointerEventData eventData)
 	{
 		AudioManager.Card(3);
-		UiManager.GetPanel<CardDetailPanel>().Show(new CardDetailPayload(GetComponent<RectTransform>(), _card));
+		CardDetailPanel panel = UiManager.GetPanel<CardDetailPanel>();
+		if (panel.IsVisible)
+		{
+			panel.ShowRelativeCard(this);
+			return;
+		}
+		string topPanel = Singleton<GamepadNavigationManager>.Instance.GetTopPanel();
+		GameObject currentSelectedGameObject = EventSystem.current.currentSelectedGameObject;
+		panel.Show(new CardDetailPayload(GetComponent<RectTransform>(), _card));
+		GamepadNavigationManager.SetOverrideOrigin(currentSelectedGameObject, topPanel);
 	}
 
 	private void OnSettingsChanged(GameSettingsSaveData settings)
 	{
 		SetImage();
+	}
+
+	public void OnGamepadSelectedChanged(bool value)
+	{
+		if (value)
+		{
+			_tooltipId = TooltipsLayer.ShowCard(this, showSelfInstead: true);
+		}
+		else
+		{
+			TooltipsLayer.Hide(_tooltipId);
+		}
+	}
+
+	public void OnGamepadClick()
+	{
+		OnPointerClick(null);
 	}
 }

@@ -964,6 +964,8 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
+	public bool IsTempExile { get; set; }
+
 	public bool IsEcho
 	{
 		get
@@ -1512,8 +1514,9 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 			break;
 		}
 		yield return EchoCloneAction();
-		if (IsExile)
+		if (IsExile || IsTempExile)
 		{
+			IsTempExile = false;
 			yield return new ExileCardAction(this);
 		}
 		if (Zone == CardZone.PlayArea)
@@ -1597,8 +1600,9 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 			break;
 		}
 		yield return EchoCloneAction();
-		if (IsExile)
+		if (IsExile || IsTempExile)
 		{
+			IsTempExile = false;
 			yield return new ExileCardAction(this);
 		}
 		if (Zone == CardZone.FollowArea)

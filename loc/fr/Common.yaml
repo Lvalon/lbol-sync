@@ -380,6 +380,19 @@ Setting:
     Activer cette option les décalera légèrement vers la gauche, afin d'éviter tout\
     \ chevauchement avec les cartes situées à leur droite."
   FrameRate: Fréquence d'images
+  EnableGamepad: Activer la Manette de Jeu
+  AnimatingEnvironmentDescriptionLocked: "Affiche des arrière-plans dynamiques dans\
+    \ les failles et les combats.\n(Verrouillé, revenez au menu principal pour modifier)"
+  LoopOrder: Cycler les Paires de Couleur
+  LoopOrderOff: Désactivé <sprite="ManaSprite" name="HWR">
+  LoopOrderOn: Activé <sprite="ManaSprite" name="HRW">
+  LoopOrderDescription: "Fait en sorte que les paires de couleurs des cartes cyclent\
+    \ dans le style de MtG.\nBlanc/Rouge, Blanc/Vert et Bleu/Vert auront leur ordre\
+    \ d'affichage inversé.\n<sprite=\"ManaSprite\" name=\"HWR\"><sprite=\"ManaSprite\"\
+    \ name=\"HWG\"><sprite=\"ManaSprite\" name=\"HUG\">→<sprite=\"ManaSprite\" name=\"\
+    HRW\"><sprite=\"ManaSprite\" name=\"HGW\"><sprite=\"ManaSprite\" name=\"HGU\"\
+    >\nAffecte uniquement l'ordre d'affichage de ces paires de couleurs sur les cartes\
+    \ (y compris les coûts hybrides) et n'affecte pas l'ordre général du mana."
 History:
   Puzzles: '{0:plural one=''% Exigence'' other=''% Exigences''}'
   Mana: Mana
@@ -552,7 +565,7 @@ Shop:
   - Des prix équitables partout ! Êtes-vous sûr de n'avoir besoin de rien ?
   RemoveTooltip: "Retirez une carte de la bibliothèque.\nChaque fois que vous l'utiliserez\
     \ dans cette partie, le prix augmentera de |{0}|<sprite=\"Point\" name=\"Gold\"\
-    > (maximum {1})."
+    >."
   CardService: Service de Carte
   SoldOut: Épuisé
   Upgrade: Améliorer une Carte
@@ -736,6 +749,16 @@ Tooltip:
     RG: Rouge et Vert
     CharacterTitle: '{0} {1} ({2})'
     BG: Noir et Vert
+    UW: Bleu/Blanc
+    BW: Noir/Blanc
+    RW: Rouge/Blanc
+    GW: Vert/Blanc
+    BU: Noir/Bleu
+    RU: Rouge/Bleu
+    GU: Vert/Bleu
+    RB: Rouge/Noir
+    GB: Vert/Noir
+    GR: Vert/Rouge
   DetailedHint:
     Name: Conseils Détaillés
     Description: "Affiche tous les indices du jeu.\nC'est la première fois que je\
@@ -767,12 +790,12 @@ BattleHint:
   Intention: "Les intentions des ennemis sont affichées au-dessus d'eux.\nLes ennemis\
     \ peuvent avoir des intentions telles qu'attaquer, défendre, améliorer, appliquer\
     \ un bonus, appliquer un malus, ou lancer une carte de sort."
-  Intro: "Bienvenue à l'Exposition de la Capitale Lunaire ! Essayez de trouver la\
-    \ Branche Légendaire Perdue !\nSi vous avez déjà joué à un autre jeu de construction\
-    \ de deck, vous pouvez sélectionner |Conseils Brefs| pour ne lire que les particularités\
-    \ de ce jeu.\nLes conseils de jeu sous-jacent suivront également cette préférence.\
-    \ Vous pouvez ajuster les paramètres des conseils de jeu dans le panneau des paramètres\
-    \ à tout moment."
+  Intro: "Bienvenue à l'Exposition de la Capitale Lunaire ! Faites de votre mieux\
+    \ pour trouver la Branche Perdue de la Légende !\nSi vous avez déjà joué à d'autres\
+    \ jeux de construction de deck, vous pouvez choisir |Conseils Brefs| pour afficher\
+    \ uniquement des indices sur les mécanismes uniques de ce jeu.\nLes conseils de\
+    \ jeu ultérieurs suivront également cette préférence. Vous pouvez ajuster les\
+    \ paramètres des astuces de jeu dans le panneau des paramètres à tout moment."
   BasicBattle: "Jouez une carte de votre main pour expulser l'ennemi !\nLes cartes\
     \ jouées depuis votre main seront placées dans la pile de défausse. À la fin du\
     \ tour du joueur, les cartes qui restent dans votre main seront également placées\
@@ -788,11 +811,11 @@ BattleHint:
     \ <sprite=\"ManaSprite\" name=\"P\"> qui peut payer n'importe quel type de coût\
     \ de mana.\nUn coût générique comme <sprite=\"ManaSprite\" name=\"2\"> peut être\
     \ payé avec n'importe quelle paire de mana."
-  UltimateSkill: "Lancez la carte de sort pour inverser le cours de la bataille !\n\
-    Utiliser une carte de sort consomme un plein tube d'omnipotence. Les ennemis vaincus\
+  UltimateSkill: "Lancez la Carte Sort pour inverser le cours de la bataille !\nUtiliser\
+    \ une Carte Sort consomme une pleine charge d'omnipotence. Les ennemis vaincus\
     \ laissent tomber <sprite=\"Point\" name=\"Power\">, qui reconstitue l'omnipotence\
-    \ nécessaire à la carte de sort.\nLa carte de sort ne peut être utilisée qu'une\
-    \ seule fois par tour."
+    \ nécessaire à la Carte Sort.\nLa Carte Sort ne peut être utilisée qu'une seule\
+    \ fois par tour."
 MessageDialog:
   GameAbandonWarning: Êtes-vous sûr de vouloir abandonner votre partie actuelle ?
   ReturnToMainMenu: Revenir au menu principal ?
@@ -822,6 +845,8 @@ MessageDialog:
     \ Histoire| et |y:Alice|.\nPour plus d'informations sur la mise à jour, veuillez\
     \ consulter les annonces Steam.\n\nSi vous rencontrez des bugs pendant le jeu,\
     \ vous pouvez nous contacter sur notre communauté Steam ou notre serveur Discord."
+  GamepadUnfinishedText: L'usage de la manette de jeu est en cours de développement
+  GamepadUnfinishedSubText: Ce mode n'est pas recommandé pour le moment car inachevé.
 Credits:
   Alice: Conception / Programmation
   Yutopia: Direction artistique / VFX

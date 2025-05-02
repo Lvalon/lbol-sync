@@ -5,12 +5,15 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.StatusEffects;
+using LBoL.Core.Units;
 
 namespace LBoL.EntityLib.Mixins;
 
 internal interface ILouguanJian : INotifyActivating
 {
 	BattleController Battle { get; }
+
+	Unit LouguanJianOwner { get; }
 
 	int Multiplier { get; }
 
@@ -24,26 +27,25 @@ internal interface ILouguanJian : INotifyActivating
 		{
 			yield break;
 		}
-		bool activated = false;
-		foreach (var (unit2, source) in args.ArgsTable)
+		foreach (var (target, source) in args.ArgsTable)
 		{
-			if (!unit2.IsAlive)
+			if (!target.IsAlive)
 			{
 				continue;
 			}
-			int num = source.Count((DamageEventArgs damageAgs) =>
+			int count = source.Count((DamageEventArgs damageAgs) =>
 			{
 				DamageInfo damageInfo = damageAgs.DamageInfo;
 				return damageInfo.DamageType == DamageType.Attack && damageInfo.Amount > 0f;
 			});
-			if (num > 0)
+			if (count > 0)
 			{
-				if (!activated)
+				NotifyActivating();
+				if (LouguanJianOwner is EnemyUnit enemyUnit && enemyUnit != Battle.LastAliveEnemy)
 				{
-					NotifyActivating();
-					activated = true;
+					yield return new ApplyStatusEffectAction<EnemyLockedOn>(enemyUnit, Multiplier * count);
 				}
-				yield return new ApplyStatusEffectAction<LockedOn>(unit2, Multiplier * num);
+				yield return new ApplyStatusEffectAction<LockedOn>(target, Multiplier * count);
 				OnTriggered();
 			}
 		}

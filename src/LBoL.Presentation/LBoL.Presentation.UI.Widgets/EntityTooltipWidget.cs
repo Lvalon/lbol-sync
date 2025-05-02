@@ -72,6 +72,13 @@ public class EntityTooltipWidget : MonoBehaviour
 
 	private const float FadeInDelay = 0.2f;
 
+	[Header("Appearance")]
+	public bool instantShow;
+
+	private const float MaxHeight = 900f;
+
+	private readonly List<TextMeshProUGUI> _dws = new List<TextMeshProUGUI>();
+
 	public RectTransform RectTransform => (RectTransform)transform;
 
 	private void Awake()
@@ -87,16 +94,31 @@ public class EntityTooltipWidget : MonoBehaviour
 
 	private void OnEnable()
 	{
-		canvasGroup.DOFade(1f, 0.1f).From(0f).SetDelay(0.2f)
-			.SetUpdate(isIndependentUpdate: true);
+		if (!instantShow)
+		{
+			canvasGroup.DOFade(1f, 0.1f).From(0f).SetDelay(0.2f)
+				.SetUpdate(isIndependentUpdate: true);
+		}
 	}
 
-	private void OnDestroy()
+	private void OnDisable()
 	{
 		canvasGroup.DOKill();
 	}
 
 	private void SetContent(string title, Rarity rarity, IEnumerable<Keyword> keyWords, IEnumerable<IDisplayWord> displayWords, [CanBeNull] string flvText = null, [CanBeNull] string mainText = null)
+	{
+		float num = _initWidth;
+		float num2 = InternalSetContent(title, rarity, keyWords, displayWords, flvText, mainText);
+		if (num2 > 900f)
+		{
+			num = _initWidth * 1.5f;
+			num2 = ResetWidth(num);
+		}
+		root.sizeDelta = new Vector2(num, (num2 > minHeight) ? num2 : minHeight);
+	}
+
+	private float InternalSetContent(string title, Rarity rarity, IEnumerable<Keyword> keyWords, IEnumerable<IDisplayWord> displayWords, string flvText, string mainText)
 	{
 		float num = _initHeight;
 		Vector2 dwOffsetBase = _dwOffsetBase;
@@ -138,6 +160,8 @@ public class EntityTooltipWidget : MonoBehaviour
 				float y3 = UiUtils.GetPreferredSize(textMeshProUGUI2, _initWidth, float.MaxValue).y;
 				num += y3;
 				dwOffsetBase.y -= y3;
+				_dws.Add(textMeshProUGUI);
+				_dws.Add(textMeshProUGUI2);
 			}
 		}
 		foreach (IDisplayWord displayWord2 in displayWords)
@@ -156,6 +180,8 @@ public class EntityTooltipWidget : MonoBehaviour
 			float y5 = UiUtils.GetPreferredSize(textMeshProUGUI4, _initWidth, float.MaxValue).y;
 			num += y5;
 			dwOffsetBase.y -= y5;
+			_dws.Add(textMeshProUGUI3);
+			_dws.Add(textMeshProUGUI4);
 		}
 		flavorText.text = flvText ?? "";
 		if (L10nManager.Info.PreferItalicInFlavor)
@@ -171,7 +197,32 @@ public class EntityTooltipWidget : MonoBehaviour
 		flavorText.rectTransform.sizeDelta = new Vector2(0f, y6);
 		num += y6;
 		dwOffsetBase.y -= y6 + 10f;
-		root.sizeDelta = new Vector2(_initWidth, (num > minHeight) ? num : minHeight);
+		return num;
+	}
+
+	private float ResetWidth(float width)
+	{
+		float num = _initHeight;
+		Vector2 dwOffsetBase = _dwOffsetBase;
+		if (mainDescription.text != null)
+		{
+			float y = UiUtils.GetPreferredSize(mainDescription, width, float.MaxValue).y;
+			num += y;
+			dwOffsetBase.y -= y;
+		}
+		foreach (TextMeshProUGUI dw in _dws)
+		{
+			dw.transform.localPosition = dwOffsetBase;
+			float y2 = UiUtils.GetPreferredSize(dw, width, float.MaxValue).y;
+			num += y2;
+			dwOffsetBase.y -= y2;
+		}
+		float y3 = UiUtils.GetPreferredSize(flavorText, width, float.MaxValue).y;
+		y3 = Mathf.Max(10f, y3);
+		flavorText.rectTransform.sizeDelta = new Vector2(0f, y3);
+		num += y3;
+		dwOffsetBase.y -= y3 + 10f;
+		return num;
 	}
 
 	public void SetCard(Card card, bool topLeftAlign = false)
@@ -190,44 +241,55 @@ public class EntityTooltipWidget : MonoBehaviour
 				break;
 			case 1:
 			{
-				ManaColor manaColor5 = colors[0];
-				if (manaColor5 == ManaColor.Any || manaColor5 == ManaColor.Philosophy)
+				ManaColor manaColor4 = colors[0];
+				if (manaColor4 == ManaColor.Any || manaColor4 == ManaColor.Philosophy)
 				{
-					Debug.LogError($"Invalid card color for {card.DebugName}: {manaColor5}");
+					Debug.LogError($"Invalid card color for {card.DebugName}: {manaColor4}");
 					flag = true;
 				}
-				text = manaColor5.ToLongName();
+				text = manaColor4.ToLongName();
 				break;
 			}
 			case 2:
 			{
-				ManaColor manaColor = colors[0];
-				ManaColor manaColor2 = colors[1];
-				if (manaColor == manaColor2)
+				ManaColor firstOut = colors[0];
+				ManaColor secondOut = colors[1];
+				if (firstOut == secondOut)
 				{
-					Debug.LogError($"Invalid card color for {card.DebugName}: Two same color {manaColor}");
+					Debug.LogError($"Invalid card color for {card.DebugName}: Two same color {firstOut}");
 					flag = true;
 					break;
 				}
-				if (manaColor == ManaColor.Any || manaColor == ManaColor.Philosophy || manaColor2 == ManaColor.Any || manaColor2 == ManaColor.Philosophy)
+				if (firstOut == ManaColor.Any || firstOut == ManaColor.Philosophy || secondOut == ManaColor.Any || secondOut == ManaColor.Philosophy)
 				{
-					Debug.LogError($"Invalid card color for {card.DebugName}: {manaColor} {manaColor2}");
+					Debug.LogError($"Invalid card color for {card.DebugName}: {firstOut} {secondOut}");
 					flag = true;
 					break;
 				}
-				if (manaColor == ManaColor.Colorless || manaColor2 == ManaColor.Colorless)
+				if (firstOut == ManaColor.Colorless || secondOut == ManaColor.Colorless)
 				{
 					text = "MultiColor";
 					break;
 				}
-				if (manaColor > manaColor2)
+				if (firstOut > secondOut)
 				{
-					ManaColor manaColor3 = manaColor2;
-					ManaColor manaColor4 = manaColor;
-					manaColor = manaColor3;
-					manaColor2 = manaColor4;
+					ManaColor manaColor = secondOut;
+					ManaColor manaColor2 = firstOut;
+					firstOut = manaColor;
+					secondOut = manaColor2;
 				}
-				text = manaColor.ToShortName().ToString() + manaColor2.ToShortName();
+				if (GameMaster.IsLoopOrder)
+				{
+					ManaColors.GetLoopOrder(firstOut, secondOut, out firstOut, out secondOut);
+				}
+				else if (firstOut > secondOut)
+				{
+					ManaColor manaColor3 = secondOut;
+					ManaColor manaColor2 = firstOut;
+					firstOut = manaColor3;
+					secondOut = manaColor2;
+				}
+				text = firstOut.ToShortName().ToString() + secondOut.ToShortName();
 				break;
 			}
 			}

@@ -9,6 +9,7 @@ using LBoL.Core;
 using LBoL.Core.Cards;
 using LBoL.Core.SaveData;
 using LBoL.Core.Units;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
@@ -301,6 +302,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		List<(Type, ExhibitConfig)> source = (from entry in Library.EnumerateExhibitTypes()
 			orderby entry.config.Index
 			select entry).ToList();
+		bool flag = true;
 		int i;
 		for (i = 0; i < 9; i++)
 		{
@@ -319,6 +321,11 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 				Exhibit exhibit = Library.CreateExhibit(item);
 				exhibitWidget.Exhibit = exhibit;
 				list2.Add(exhibitWidget);
+				if (flag)
+				{
+					flag = false;
+					exhibitWidget.exhibitWidget.gameObject.AddComponent<GamepadNavigationOrigin>();
+				}
 				exhibitWidget.exhibitWidget.ExhibitClicked += () =>
 				{
 					OnMuseumExhibitClick(exhibitWidget);
@@ -358,6 +365,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			}
 		}
 		list = SortCards(list);
+		cardsScrollRect.scrollRect.onValueChanged.AddListener(OnCardScrollRectValueChanged);
 		cardsScrollRect.ReloadData(new CardsRows(5, list));
 		revealCountTmp.text = "Museum.Revealed".Localize() + $" {list.Count - num}/{list.Count}";
 		_lastCardData = list;
@@ -384,6 +392,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		{
 			RefreshCards();
 		});
+		achievementScrollRect.onValueChanged.AddListener(OnAchievementScrollRectValueChanged);
 		allAchievementToggle.toggle.onValueChanged.AddListener((bool on) =>
 		{
 			AchievementFilter(on, AchievementStatus.All);
@@ -500,6 +509,176 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		Initialization();
 	}
 
+	public override void OnInputDeviceChanged(InputDeviceType inputDevice)
+	{
+		base.OnInputDeviceChanged(inputDevice);
+		OnCardScrollRectValueChanged(cardsScrollRect.scrollRect.normalizedPosition);
+		OnAchievementScrollRectValueChanged(achievementScrollRect.normalizedPosition);
+	}
+
+	private void OnCardScrollRectValueChanged(Vector2 vec)
+	{
+		bool interactable = true;
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			interactable = vec.y > 0.999f;
+		}
+		orderDropdown.GetComponentInChildren<Selectable>().interactable = interactable;
+		revealDropdown.GetComponentInChildren<Selectable>().interactable = interactable;
+		orderSwitch.GetComponent<Selectable>().interactable = interactable;
+		cardUpgradedToggle.GetComponent<Selectable>().interactable = interactable;
+		cardStyleToggle.GetComponent<Selectable>().interactable = interactable;
+	}
+
+	private void OnAchievementScrollRectValueChanged(Vector2 vec)
+	{
+		bool interactable = true;
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			interactable = vec.y > 0.98f;
+		}
+		allAchievementToggle.GetComponent<Selectable>().interactable = interactable;
+		unlockAchievementToggle.GetComponent<Selectable>().interactable = interactable;
+		notUnlockAchievementToggle.GetComponent<Selectable>().interactable = interactable;
+	}
+
+	public void OnGamepadPairButtonActive(float valueStep)
+	{
+		ToggleGroup componentInChildren = GetComponentInChildren<ToggleGroup>();
+		int num = (int)((float)GetTabIndex() + valueStep);
+		if (num >= 0 && num < componentInChildren.transform.childCount)
+		{
+			Toggle component = componentInChildren.transform.GetChild(num).GetComponent<Toggle>();
+			if (component != null)
+			{
+				component.isOn = true;
+			}
+		}
+	}
+
+	private void SetExhibitNavigation(MuseumExhibitWidget museumExhibit, int key, int index)
+	{
+		Button component = museumExhibit.exhibitWidget.GetComponent<Button>();
+		Navigation navigation = new Navigation
+		{
+			mode = Navigation.Mode.Explicit
+		};
+		if (index % 9 != 0 && (index - 5) % 9 != 0)
+		{
+			navigation.selectOnLeft = _exhibitWidgetDic[key][index - 1].exhibitWidget.GetComponent<Button>();
+		}
+		if ((index + 1) % 9 != 0 && (index - 4) % 9 != 0 && index + 1 < _exhibitWidgetDic[key].Count)
+		{
+			navigation.selectOnRight = _exhibitWidgetDic[key][index + 1].exhibitWidget.GetComponent<Button>();
+		}
+		int num = index % 9;
+		int num2 = 0;
+		bool flag = true;
+		if (num > 4)
+		{
+			num2 = index - num + 8;
+			flag = false;
+		}
+		else
+		{
+			num2 = index - num + 4;
+		}
+		if (num2 + 1 >= _exhibitWidgetDic[key].Count)
+		{
+			if (key + 1 <= _exhibitWidgetDic.Count)
+			{
+				if (flag)
+				{
+					int num3 = num;
+					if (num3 >= _exhibitWidgetDic[key + 1].Count)
+					{
+						num3 = _exhibitWidgetDic[key + 1].Count - 1;
+					}
+					navigation.selectOnDown = _exhibitWidgetDic[key + 1][num3].exhibitWidget.GetComponent<Button>();
+				}
+				else
+				{
+					int num4 = num - 5;
+					if (num4 >= _exhibitWidgetDic[key + 1].Count)
+					{
+						num4 = _exhibitWidgetDic[key + 1].Count - 1;
+					}
+					navigation.selectOnDown = _exhibitWidgetDic[key + 1][num4].exhibitWidget.GetComponent<Button>();
+				}
+			}
+		}
+		else if (flag)
+		{
+			int num5 = num + 5;
+			if (num5 >= 9)
+			{
+				num5 = 8;
+			}
+			int num6 = index - num + num5;
+			if (num6 >= _exhibitWidgetDic[key].Count)
+			{
+				num6 = _exhibitWidgetDic[key].Count - 1;
+			}
+			navigation.selectOnDown = _exhibitWidgetDic[key][num6].exhibitWidget.GetComponent<Button>();
+		}
+		else
+		{
+			int num7 = num + 4;
+			int num8 = index - num + num7;
+			if (num8 >= _exhibitWidgetDic[key].Count)
+			{
+				num8 = _exhibitWidgetDic[key].Count - 1;
+			}
+			navigation.selectOnDown = _exhibitWidgetDic[key][num8].exhibitWidget.GetComponent<Button>();
+		}
+		if (index < 5)
+		{
+			if (key > 1)
+			{
+				int count = _exhibitWidgetDic[key - 1].Count;
+				if (count % 9 > 0 && count % 9 <= 5)
+				{
+					int num9 = count - count % 9 + index;
+					if (num9 >= count)
+					{
+						num9 = count - 1;
+					}
+					navigation.selectOnUp = _exhibitWidgetDic[key - 1][num9].exhibitWidget.GetComponent<Button>();
+				}
+				else
+				{
+					int num10 = count - count % 9 + 5 + index;
+					if (count % 9 == 0)
+					{
+						num10 -= 9;
+					}
+					if (num10 >= count)
+					{
+						num10 = count - 1;
+					}
+					navigation.selectOnUp = _exhibitWidgetDic[key - 1][num10].exhibitWidget.GetComponent<Button>();
+				}
+			}
+		}
+		else if (flag)
+		{
+			int num11 = num - 4;
+			if (num11 >= 0)
+			{
+				num11 = -1;
+			}
+			int index2 = index - num + num11;
+			navigation.selectOnUp = _exhibitWidgetDic[key][index2].exhibitWidget.GetComponent<Button>();
+		}
+		else
+		{
+			int num12 = num - 5;
+			int index3 = index - num + num12;
+			navigation.selectOnUp = _exhibitWidgetDic[key][index3].exhibitWidget.GetComponent<Button>();
+		}
+		component.navigation = navigation;
+	}
+
 	private void SetDropdowns()
 	{
 		orderDropdown.dropdown.ClearOptions();
@@ -545,6 +724,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 				num3 = (float)(-2 * num6) * 280f - num9 + num2;
 				list2[i].GetComponent<CanvasGroup>().alpha = 1f;
 				list2[i].GetComponent<RectTransform>().anchoredPosition = new Vector2(num8, num3);
+				SetExhibitNavigation(list2[i], num5, i);
 			}
 			num2 = num3 - 800f;
 		}
@@ -568,26 +748,29 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 
 	public void OnMuseumExhibitClick(MuseumExhibitWidget exhibit)
 	{
-		infoExhibitLockMask.gameObject.SetActive(exhibit.IsLock);
-		infoExhibit.MainImage.color = ((exhibit.IsLock || !exhibit.IsReveal) ? Color.black : Color.white);
-		museumExhibitTooltip.gameObject.SetActive(!exhibit.IsLock && exhibit.IsReveal);
-		if (exhibit.IsLock)
+		if (!exhibit.IsLock)
 		{
-			infoExhibitName.text = "Museum.LockExhibit".Localize();
+			infoExhibitLockMask.gameObject.SetActive(exhibit.IsLock);
+			infoExhibit.MainImage.color = ((exhibit.IsLock || !exhibit.IsReveal) ? Color.black : Color.white);
+			museumExhibitTooltip.gameObject.SetActive(!exhibit.IsLock && exhibit.IsReveal);
+			if (exhibit.IsLock)
+			{
+				infoExhibitName.text = "Museum.LockExhibit".Localize();
+			}
+			else if (!exhibit.IsReveal)
+			{
+				infoExhibitName.text = "Museum.UnRevealExhibit".Localize();
+			}
+			else
+			{
+				infoExhibitName.text = exhibit.Exhibit.Name;
+				museumExhibitTooltip.SetExhibit(exhibit.Exhibit);
+			}
+			infoExhibit.Exhibit = exhibit.Exhibit;
+			infoExhibitRarity.text = ("Rarity." + exhibit.Exhibit.Config.Rarity).Localize();
+			infoExhibitBg.sprite = boothList[exhibit.Exhibit.Config.Rarity] ?? boothList[Rarity.Common];
+			infoPanelRoot.SetActive(value: true);
 		}
-		else if (!exhibit.IsReveal)
-		{
-			infoExhibitName.text = "Museum.UnRevealExhibit".Localize();
-		}
-		else
-		{
-			infoExhibitName.text = exhibit.Exhibit.Name;
-			museumExhibitTooltip.SetExhibit(exhibit.Exhibit);
-		}
-		infoExhibit.Exhibit = exhibit.Exhibit;
-		infoExhibitRarity.text = ("Rarity." + exhibit.Exhibit.Config.Rarity).Localize();
-		infoExhibitBg.sprite = boothList[exhibit.Exhibit.Config.Rarity] ?? boothList[Rarity.Common];
-		infoPanelRoot.SetActive(value: true);
 	}
 
 	public void ResetCardTab()
@@ -889,6 +1072,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			HideTabRoot(exhibitsRoot.gameObject);
 			HideTabRoot(achievementRoot.gameObject);
 			ResetCardTab();
+			GamepadNavigationManager.RefreshSelection();
 		}
 	}
 
@@ -901,6 +1085,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			HideTabRoot(achievementRoot.gameObject);
 			ResetExhibitTab();
 			RefreshExhibits();
+			GamepadNavigationManager.RefreshSelection();
 		}
 	}
 
@@ -918,6 +1103,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 				SetupLifetimeGrid();
 				RefreshLifetimeData();
 			}
+			GamepadNavigationManager.RefreshSelection();
 		}
 	}
 
@@ -947,6 +1133,11 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			return Singleton<GameMaster>.Instance.CurrentProfile.ExhibitsRevealed.Contains(exhibitId);
 		}
 		return true;
+	}
+
+	public int GetTabIndex()
+	{
+		return GetComponentInChildren<ToggleGroup>().GetFirstActiveToggle().transform.GetSiblingIndex();
 	}
 
 	private void ClearTextFilter(bool refresh = true)

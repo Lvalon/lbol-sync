@@ -1,12 +1,14 @@
 using System;
 using DG.Tweening;
+using LBoL.Core;
+using LBoL.Presentation.InputSystemExtend;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace LBoL.Presentation.UI.Widgets;
 
-public class CommonButtonWidget : MonoBehaviour, IPointerEnterHandler, IEventSystemHandler, IPointerExitHandler, IPointerClickHandler
+public class CommonButtonWidget : MonoBehaviour, IPointerEnterHandler, IEventSystemHandler, IPointerExitHandler, IPointerClickHandler, ISelectHandler, IDeselectHandler, ISubmitHandler
 {
 	protected enum ButtonBehavior
 	{
@@ -17,7 +19,8 @@ public class CommonButtonWidget : MonoBehaviour, IPointerEnterHandler, IEventSys
 	protected enum ButtonWeight
 	{
 		Normal,
-		Light
+		Light,
+		NoSound
 	}
 
 	[SerializeField]
@@ -47,7 +50,7 @@ public class CommonButtonWidget : MonoBehaviour, IPointerEnterHandler, IEventSys
 		{
 			if (!forcePlaySound)
 			{
-				if (button != null)
+				if ((bool)button)
 				{
 					return button.interactable;
 				}
@@ -57,6 +60,21 @@ public class CommonButtonWidget : MonoBehaviour, IPointerEnterHandler, IEventSys
 		}
 	}
 
+	private void OnEnable()
+	{
+		Singleton<InputDeviceManager>.Instance.OnInputDeviceChanged.AddListener(OnInputDeviceChanged);
+	}
+
+	private void OnDisable()
+	{
+		Singleton<InputDeviceManager>.Instance?.OnInputDeviceChanged.RemoveListener(OnInputDeviceChanged);
+	}
+
+	public virtual void OnInputDeviceChanged(InputDeviceType inputDevice)
+	{
+		OnPointerExit(null);
+	}
+
 	public virtual void OnPointerEnter(PointerEventData eventData)
 	{
 		if (gameObject.activeInHierarchy)
@@ -64,7 +82,7 @@ public class CommonButtonWidget : MonoBehaviour, IPointerEnterHandler, IEventSys
 			if (!_setButtonOnce)
 			{
 				_setButtonOnce = true;
-				if (button == null)
+				if (!button)
 				{
 					button = GetComponent<Button>();
 				}
@@ -136,6 +154,34 @@ public class CommonButtonWidget : MonoBehaviour, IPointerEnterHandler, IEventSys
 			break;
 		default:
 			throw new ArgumentOutOfRangeException();
+		case ButtonWeight.NoSound:
+			break;
+		}
+	}
+
+	public virtual void OnSelect(BaseEventData eventData)
+	{
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			OnPointerEnter(null);
+		}
+	}
+
+	public virtual void OnDeselect(BaseEventData eventData)
+	{
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			OnPointerExit(null);
+		}
+	}
+
+	public virtual void OnSubmit(BaseEventData eventData)
+	{
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			PointerEventData pointerEventData = new PointerEventData(EventSystem.current);
+			pointerEventData.button = PointerEventData.InputButton.Left;
+			OnPointerClick(pointerEventData);
 		}
 	}
 }

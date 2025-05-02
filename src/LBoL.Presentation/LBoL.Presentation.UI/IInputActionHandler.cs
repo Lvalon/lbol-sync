@@ -12,6 +12,11 @@ public interface IInputActionHandler
 	{
 	}
 
+	void OnRightClickCancel()
+	{
+		OnCancel();
+	}
+
 	void OnNavigate(NavigateDirection dir)
 	{
 	}

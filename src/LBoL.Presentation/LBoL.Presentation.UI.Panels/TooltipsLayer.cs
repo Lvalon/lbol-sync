@@ -6,9 +6,11 @@ using LBoL.Core;
 using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace LBoL.Presentation.UI.Panels;
 
@@ -53,6 +55,7 @@ public class TooltipsLayer : UiPanel
 	private RectTransform CreateReferenceCardWidget(RectTransform tooltipTrans, Card relativeCard)
 	{
 		CardWidget cardWidget = UnityEngine.Object.Instantiate(cardTemplate, tooltipTrans);
+		cardWidget.GetComponentInChildren<GamepadCardCursor>().GetComponent<Selectable>().interactable = false;
 		CanvasGroup component = cardWidget.GetComponent<CanvasGroup>();
 		component.blocksRaycasts = false;
 		component.DOFade(1f, 0.1f).From(0f).SetDelay(0.2f)

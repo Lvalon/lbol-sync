@@ -53,7 +53,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		InGame
 	}
 
-	private sealed class MainMenuInputActionHandler : IInputActionHandler
+	public sealed class MainMenuInputActionHandler : IInputActionHandler
 	{
 		public void OnCancel()
 		{
@@ -73,11 +73,44 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 			else
 			{
 				MainMenuPanel panel2 = UiManager.GetPanel<MainMenuPanel>();
-				if (panel2.IsMainMenuGourp)
+				if (panel2.IsEarlyAccessShowing)
+				{
+					panel2.UI_SwitchEarlyAccessHint(isOn: false);
+				}
+				else if (panel2.IsMainMenuGourp)
 				{
 					panel2.UI_QuitGame();
 				}
 				else
+				{
+					panel2.UI_ShowMainMenu();
+				}
+			}
+		}
+
+		public void OnRightClickCancel()
+		{
+			VnPanel panel = UiManager.GetPanel<VnPanel>();
+			if (panel.IsRunning)
+			{
+				if (panel.CanSkipAll)
+				{
+					UiManager.GetDialog<MessageDialog>().Show(new MessageContent
+					{
+						TextKey = "SkipDialog",
+						Buttons = DialogButtons.ConfirmCancel,
+						OnConfirm = panel.SkipAll
+					});
+				}
+			}
+			else
+			{
+				MainMenuPanel panel2 = UiManager.GetPanel<MainMenuPanel>();
+				if (panel2.IsEarlyAccessShowing)
+				{
+					panel2.UI_SwitchEarlyAccessHint(isOn: false);
+				}
+				else if (!panel2.IsMainMenuGourp)
 				{
 					panel2.UI_ShowMainMenu();
 				}
@@ -118,6 +151,14 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 			if (!UiManager.GetPanel<VnPanel>().HandleCancelAction() && !UiManager.GetPanel<PlayBoard>().HandleCancelAction())
 			{
 				UiManager.GetPanel<SettingPanel>().Show(SettingsPanelType.InGame);
+			}
+		}
+
+		public void OnRightClickCancel()
+		{
+			if (!UiManager.GetPanel<VnPanel>().HandleCancelAction())
+			{
+				UiManager.GetPanel<PlayBoard>().HandleCancelAction();
 			}
 		}
 
@@ -220,6 +261,14 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 
 	private const string UseLbolCursorName = "UseLbolCursor";
 
+	private const string AnimatingEnvironmentName = "IsAnimatingEnvironmentEnabled";
+
+	private static bool _isAnimatingEnvironmentEnabled;
+
+	public const string VsyncCountName = "VsyncCount";
+
+	public const string TargetFrameRateName = "TargetFrameRate";
+
 	private const bool SaveCompressed = true;
 
 	private const int MaxHistory = 50;
@@ -267,7 +316,23 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 
 	private static Texture2D CursorTexture { get; set; }
 
-	public static bool UseLbolCursor { get; set; }
+	public static bool UseLbolCursor { get; private set; }
+
+	public static bool IsAnimatingEnvironmentEnabled
+	{
+		get
+		{
+			return _isAnimatingEnvironmentEnabled;
+		}
+		set
+		{
+			if (_isAnimatingEnvironmentEnabled != value)
+			{
+				_isAnimatingEnvironmentEnabled = value;
+				PlayerPrefs.SetInt("IsAnimatingEnvironmentEnabled", value ? 1 : 0);
+			}
+		}
+	}
 
 	public static GameMasterStatus Status { get; set; }
 
@@ -350,16 +415,16 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		}
 	}
 
-	public static bool IsAnimatingEnvironmentEnabled
+	public static bool IsLoopOrder
 	{
 		get
 		{
-			return Singleton<GameMaster>.Instance.TryGetGameSettings()?.IsAnimatingEnvironmentEnabled ?? true;
+			return Singleton<GameMaster>.Instance.TryGetGameSettings()?.IsLoopOrder ?? false;
 		}
 		set
 		{
 			GameSettingsSaveData gameSettingsSaveData = Singleton<GameMaster>.Instance.TryGetGameSettings();
-			gameSettingsSaveData.IsAnimatingEnvironmentEnabled = value;
+			gameSettingsSaveData.IsLoopOrder = value;
 			Singleton<GameMaster>.Instance.TriggerSettingsChanged(gameSettingsSaveData);
 		}
 	}
@@ -1898,16 +1963,30 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		}
 	}
 
-	public static void InitialCursor(Texture2D texture)
+	public static void InitializePlayerPrefs(Texture2D cursorTexture)
 	{
-		CursorTexture = texture;
+		CursorTexture = cursorTexture;
 		if (PlayerPrefs.HasKey("UseLbolCursor"))
 		{
 			SetCursor(PlayerPrefs.GetInt("UseLbolCursor") != 0);
-			return;
 		}
-		Debug.Log("Cannot find UseLbolCursor in PlayerPrefs");
-		SetCursor(isOn: true);
+		else
+		{
+			SetCursor(isOn: true);
+		}
+		if (!PlayerPrefs.HasKey("IsAnimatingEnvironmentEnabled"))
+		{
+			PlayerPrefs.SetInt("IsAnimatingEnvironmentEnabled", 1);
+		}
+		_isAnimatingEnvironmentEnabled = PlayerPrefs.GetInt("IsAnimatingEnvironmentEnabled") != 0;
+		if (PlayerPrefs.HasKey("VsyncCount"))
+		{
+			QualitySettings.vSyncCount = PlayerPrefs.GetInt("VsyncCount");
+		}
+		if (PlayerPrefs.HasKey("TargetFrameRate"))
+		{
+			Application.targetFrameRate = PlayerPrefs.GetInt("TargetFrameRate");
+		}
 	}
 
 	public static void SetCursor(bool isOn)

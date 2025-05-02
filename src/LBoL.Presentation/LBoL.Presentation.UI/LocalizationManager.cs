@@ -83,7 +83,7 @@ public class LocalizationManager : MonoBehaviour
 		return written;
 	}
 
-	public (TMP_FontAsset font, Material mat)? GetCurrentLocaleFontAndMaterial(TMP_FontAsset originFont, Material originMaterial)
+	public (TMP_FontAsset font, Material mat, float resize)? GetCurrentLocaleFontAndMaterial(TMP_FontAsset originFont, Material originMaterial)
 	{
 		Locale locale = Localization.CurrentLocale;
 		LocaleFontReplaceEntry localeFontReplaceEntry = localeFontReplaceTable.FirstOrDefault((LocaleFontReplaceEntry e) => e.font == originFont && e.material.name == originMaterial.name.Replace(" (Instance)", ""));
@@ -94,9 +94,9 @@ public class LocalizationManager : MonoBehaviour
 		LocaleFontReplacePair localeFontReplacePair = localeFontReplaceEntry.pairs.FirstOrDefault((LocaleFontReplacePair p) => p.locale == locale);
 		if (localeFontReplacePair != null)
 		{
-			return (localeFontReplacePair.font, localeFontReplacePair.material);
+			return (localeFontReplacePair.font, localeFontReplacePair.material, localeFontReplacePair.resize);
 		}
-		return (originFont, originMaterial);
+		return (originFont, originMaterial, 1f);
 	}
 
 	public void FillEmptyMaterial()

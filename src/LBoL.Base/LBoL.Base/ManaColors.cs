@@ -101,6 +101,17 @@ public static class ManaColors
 
 	public static readonly IReadOnlyList<ManaColor> Colors = WUBRGCP;
 
+	public static readonly IReadOnlyList<ManaColor> ColorsTrivialReversed = new ManaColor[7]
+	{
+		ManaColor.Green,
+		ManaColor.Red,
+		ManaColor.Black,
+		ManaColor.Blue,
+		ManaColor.White,
+		ManaColor.Colorless,
+		ManaColor.Philosophy
+	}.AsReadOnly();
+
 	public static readonly IReadOnlyList<ManaColor> TrivialColors = WUBRG;
 
 	public static readonly IReadOnlyList<ManaColor> SingleColors = WUBRGC;

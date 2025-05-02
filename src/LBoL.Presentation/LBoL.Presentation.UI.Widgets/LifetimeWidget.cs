@@ -48,9 +48,7 @@ public class LifetimeWidget : MonoBehaviour
 
 	private bool _noDataHint;
 
-	public float TargetHeight => isOnClickExpand ? (95 + 60 * _order) : 90;
-
-	public float CurrentHeight => (!isOnClickExpand) ? (95 + 60 * _order) : 90;
+	private float TargetHeight => isOnClickExpand ? (95 + 60 * (_order + 1)) : 90;
 
 	private float TargetArrowRectZRotation
 	{
@@ -106,7 +104,7 @@ public class LifetimeWidget : MonoBehaviour
 		}
 	}
 
-	private void HandleButtonClick()
+	public void HandleButtonClick()
 	{
 		if (isMotioning)
 		{
@@ -128,7 +126,8 @@ public class LifetimeWidget : MonoBehaviour
 			{
 				pair.Value.Item1.gameObject.SetActive(value: true);
 			}
-			DOTween.Sequence().Join(component2.DOFade(isOnClickExpand ? 1f : 0f, 0.275f).SetDelay(delay).SetEase(Ease.OutCubic)).Join(pair.Value.Item1.DOLocalMoveX(isOnClickExpand ? 0f : (100f * (float)((order % 2 != 0) ? 1 : (-1))), 0.275f).SetDelay(delay).SetEase(Ease.OutCubic))
+			DOTween.Sequence().Join(component2.DOFade(isOnClickExpand ? 1f : 0f, 0.275f).From((!isOnClickExpand) ? 1f : 0f).SetDelay(delay)
+				.SetEase(Ease.OutCubic)).Join(pair.Value.Item1.DOLocalMoveX(isOnClickExpand ? 0f : (50f * (float)((order % 2 != 0) ? 1 : (-1))), 0.275f).From((!isOnClickExpand) ? 0f : (50f * (float)((order % 2 != 0) ? 1 : (-1)))).SetEase(Ease.OutCubic))
 				.OnComplete(() =>
 				{
 					if (!currentExpand)

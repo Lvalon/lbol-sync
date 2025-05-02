@@ -1,3 +1,5 @@
+using LBoL.Core;
+using LBoL.Presentation.InputSystemExtend;
 using UnityEngine;
 
 namespace LBoL.Presentation.UI;
@@ -10,6 +12,14 @@ public abstract class UiPanel : UiPanelBase
 		{
 			Debug.LogError("Cannot reshow " + GetType().Name);
 			return;
+		}
+		if (!enableGamepadInputInTransitionIn)
+		{
+			Singleton<GamepadNavigationManager>.Instance.SetAvailable(value: false);
+		}
+		else
+		{
+			Singleton<GamepadNavigationManager>.Instance.AddPanel(this);
 		}
 		KillTransitionOut();
 		gameObject.SetActive(value: true);
@@ -30,6 +40,14 @@ public abstract class UiPanel<TPayload> : UiPanelBase
 		{
 			Debug.LogError("Cannot reshow " + GetType().Name);
 			return;
+		}
+		if (!enableGamepadInputInTransitionIn)
+		{
+			Singleton<GamepadNavigationManager>.Instance.SetAvailable(value: false);
+		}
+		else
+		{
+			Singleton<GamepadNavigationManager>.Instance.AddPanel(this);
 		}
 		KillTransitionOut();
 		gameObject.SetActive(value: true);

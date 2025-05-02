@@ -50,6 +50,12 @@ public sealed class KoishiDiscard : Card
 			{
 				yield return new ExileCardAction(discard);
 			}
+			if (Battle.DrawAfterDiscard > 0)
+			{
+				int drawAfterDiscard = Battle.DrawAfterDiscard;
+				Battle.DrawAfterDiscard = 0;
+				yield return new DrawManyCardAction(drawAfterDiscard);
+			}
 		}
 	}
 }

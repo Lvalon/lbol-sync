@@ -827,7 +827,8 @@ YunyouShengdi:
 ShannvAttack:
   Description: "Наносит {Damage} урона.\nНакладывает {Value1} |Яда|."
   Name: Сочащиеся миазмы
-  UpgradedDescription: "Наносит {Damage} урона.\nНакладывает {Value1} |Яда| всем врагам."
+  UpgradedDescription: "Наносит {Damage} урона.\nНакладывает {Value1} |Яда| на всех\
+    \ врагов."
   FlavorText: В ограниченных пространствах любой естественный выпуск газов опасен.
 WManaCard:
   Description: Даёт {Mana}.
@@ -2763,9 +2764,9 @@ PeaceEndTurn:
     \ стопки сброса и верните их в руку. |Оставьте| {Value1:plural one='её' other='их'}\
     \ в руке.\nВойти в |Покой|.\nЗакончите ход."
 TheHermit:
-  UpgradedDescription: "|Предсказать| {Scry} карт.\n|Улучшить| верхнюю карту стопки\
-    \ добора.\nДаёт {Mana}.\n|В Фуге|: {SelfName} стоит <sprite=\"ManaSprite\" name=\"\
-    0\">."
+  UpgradedDescription: "|Предсказать| {Scry} карт{Value1:plural one='у' few='ы' other=''}.\n\
+    |Улучшить| верхнюю карту стопки добора.\nДаёт {Mana}.\n|В Фуге|: {SelfName} стоит\
+    \ <sprite=\"ManaSprite\" name=\"0\">."
   Name: 'Таро: Отшельник'
   Description: "|Предсказать| {Scry} карт.\nДаёт {Mana}.\n|В Фуге|: {SelfName} стоит\
     \ <sprite=\"ManaSprite\" name=\"0\">."
@@ -2939,6 +2940,7 @@ QingeDraw:
     \ other='ы'}.\nИз них сбросьте все карты, чья стоимость в мане больше 1."
   Name: Проявление Дао
   FlavorText: Также известно как "Шевеление плода".
+  DetailText: '|Неиграбельные| карты сбрасываются.'
 FlanFirepower:
   Name: И никого не стало?
   NonbattleDescription: Каждая карта в руке становится |Эфирной|. Даёт |Огневую мощь|,
@@ -3248,7 +3250,8 @@ ZhenmiaowanAbility:
 QiannianShenqiCard:
   Name: МОЙ ход
   Description: "Карты могут быть взяты, игнорируя предел |e:Головоломки в форме пирамиды|,\
-    \ но по цене {Value1} здоровья за каждую карту.\nЭффект действует до конца боя."
+    \ но по цене {Value1} здоровья за каждую карту.\nЭффект действует до конца боя.\n\
+    |Осталось【{DeckCounter}】|"
   FlavorText: Тяни!
 LifeGame:
   Name: Игра Жизнь

@@ -1047,7 +1047,7 @@ SakuyaInvestigate:
   Name: 時停偵探
   Description: |-
     對所有敵人施加 {Value1} 層|鎖定|。
-    進入額外的回合時再次生效。
+    進入額外回合時再次生效。
 
 CleanRoom:
   Name: 打掃房間
@@ -1585,7 +1585,7 @@ FreezeToIce:
 FairyOnIce:
   Name: 冰上的妖精
   Description: |-
-    將 {Value1} 張|冰之翼|置於牌堆頂。
+    將 {Value1} 張|冰之翼|置於抽牌堆頂。
     獲得 {Value2} 層|閃避|。 
 
 SummerParty:
@@ -3550,6 +3550,7 @@ QingeDraw:
   Description: "獲得 {Block} 點|格擋|。\n抽 {Value1} 張牌，丟棄它們中費用總數大於一的牌。"
   Name: 道胎動
   FlavorText: 這招又被稱爲「找小鬼」。
+  DetailText: '|禁止|的卡牌會被丟棄。'
 PatchouliGreenAttack:
   Name: 春色閃光
   Description: "造成 {Damage} 點傷害。\n當前法力總點數（{BattleAmount}）高於基礎法力總點數（{BaseAmount}）時才能打出。"
@@ -3588,7 +3589,7 @@ LeaveMoodDraw:
   FlavorText: 我可不是小貓哦。
 QiannianShenqiCard:
   Name: 我的回合
-  Description: "在抽牌達到|e:金字塔形狀的積木|的上限後，還能以失去 {Value1} 點生命爲代價繼續抽牌。\n打出後效果持續到本場戰鬥結束。"
+  Description: "在抽牌達到|e:金字塔形狀的積木|的上限後，還能以失去 {Value1} 點生命為代價繼續抽牌，直到本場戰鬥結束。\n|消耗品【{DeckCounter}】|"
   FlavorText: 抽牌！
 HuiyinMoreDraw:
   Name: 傳道授業
@@ -3736,7 +3737,7 @@ TheHermit:
   Name: 塔羅牌：隱士
   Description: "|占卜| {Scry} 。\n獲得{Mana}。\n|神遊|：{SelfName}費用為<sprite=\"ManaSprite\"\
     \ name=\"0\">。"
-  UpgradedDescription: "|占卜| {Scry} ，|升級|牌堆頂的牌。\n獲得{Mana}。\n|神遊|：{SelfName}費用為<sprite=\"\
+  UpgradedDescription: "|占卜| {Scry} ，|升級|抽牌堆頂的牌。\n獲得{Mana}。\n|神遊|：{SelfName}費用為<sprite=\"\
     ManaSprite\" name=\"0\">。"
 BlackEpiphany:
   Description: "進入|神遊|。\n下回合只能打出 {Value1} 張牌。"
@@ -3765,7 +3766,7 @@ Anatta:
   Description: "離開|平靜|的法力獲取提高至{Mana}。\n進入|平靜|。"
 ButterflyDream:
   Name: 莊周夢蝶
-  Description: '將 {Value1} 張|p:完全隨機|的稀有牌置於牌堆頂，{Value1:plural one=''它'' other=''它們''}具有|填充|、|放逐|、|虛無|，費用可以用任意顏色支付。
+  Description: '將 {Value1} 張|p:完全隨機|的稀有牌置於抽牌堆頂，{Value1:plural one=''它'' other=''它們''}具有|填充|、|放逐|、|虛無|，費用可以用任意顏色支付。
 
     {PlayerName}的每個回合開始後再次生效。'
   DetailText: "|e:備選牌|無視法力、顏色和所有者限制。\n不能找到{SelfName}。\n不會找到|費用 X |卡牌。"
@@ -3843,7 +3844,7 @@ ReimuEvilTerminator:
   Description: "每當一名敵人被擊敗，獲得{Mana}。\n獲得 {Value1} 層|庇護|。"
 KoishiTouying:
   Name: 戀之埋火
-  Description: "獲得{Mana}。\n從 {Value1} 張隨機的卡牌中選擇一張置於牌堆頂，它具有|填充|、|放逐|、|虛無|。\n這些卡牌的費用總數不少於 {Value2}。"
+  Description: "獲得{Mana}。\n從 {Value1} 張隨機的卡牌中選擇一張置於抽牌堆頂，它具有|填充|、|放逐|、|虛無|。\n這些卡牌的費用總數不少於 {Value2}。"
   FlavorText: 我有一個好主意。
 KoishiPotential:
   Name: 潛能釋放

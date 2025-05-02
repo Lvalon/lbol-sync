@@ -74,13 +74,13 @@ public class CostWidget : MonoBehaviour
 			}
 			else
 			{
-				costTmp.text = UiUtils.XCostText + UiUtils.ManaGroupToText(xCostRequiredMana);
+				costTmp.text = UiUtils.XCostText + UiUtils.ManaGroupToText(xCostRequiredMana, GameMaster.IsLoopOrder);
 			}
 		}
 		else
 		{
 			ManaGroup cost = card.Cost;
-			costTmp.text = UiUtils.ManaGroupToText(cost);
+			costTmp.text = UiUtils.ManaGroupToText(cost, GameMaster.IsLoopOrder);
 			costUp.SetActive(hasEffect && IsCostUp(card.Cost, card.ConfigCost));
 			costDown.SetActive(hasEffect && IsCostDown(card.Cost, card.ConfigCost));
 			costTempChange.SetActive(hasEffect && card.Cost + card.AuraCost != card.BaseCost);

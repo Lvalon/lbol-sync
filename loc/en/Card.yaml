@@ -297,13 +297,13 @@ KuosanJiejie:
   FlavorText: I need tons of Philosopher's Mana, and I need it now!
 HuijuQiankun:
   Description: |-
-    |Exile| each card from the hand.
-    Then, add a |Yin-Yang Orb| to the hand. Increase its damage by {Value1} for each card |Exiled| this way.
+    Add a |Yin-Yang Orb| to the hand.
+    |Exile| all other cards in the hand, then increase the damage of |Yin-Yang Orb| by {Value1} for each card |Exiled| this way.
 
   Name: Yin-Yang Confluence
-  UpgradedDescription: "|Exile| each card from the hand.\nThen, add a |Yin-Yang Orb|\
-    \ to the hand. Increase its damage by {Value1} and its |Barrier| by {Value2} for\
-    \ each card |Exiled| this way."
+  UpgradedDescription: "Add a |Yin-Yang Orb| to the hand.\n|Exile| all other cards\
+    \ in the hand, then increase the damage of |Yin-Yang Orb| by {Value1} and the\
+    \ its |Barrier| by {Value2} for each card |Exiled| this way."
   FlavorText: Select all, right click and delete, empty recycle bin.
 FreeFly:
   Description: 'At the start of {PlayerName}''s turn, gain {Mana}.'
@@ -3085,6 +3085,7 @@ QingeDraw:
     Discard any cards drawn this way with a total cost greater than 1."
   Name: Tao Fetal Movement
   FlavorText: AKA "Finding The Imps"
+  DetailText: '|Unplayable| cards drawn this way are also discarded.'
 BlueZeroAttack:
   Description: Deal {Damage} damage.
   UpgradedDescription: "Deal {Damage} damage.\nApply {Value1} |Weak|."
@@ -3126,8 +3127,8 @@ InspirationCard:
   Name: Eureka!
   FlavorText: Eureka!
 QiannianShenqiCard:
-  Description: "Cards may be drawn past the |e:Pyramid-Shaped Puzzle|'s limit at the\
-    \ cost of {Value1} life per extra draw.\nThis lasts until the end of combat."
+  Description: "For the rest of combat, cards may be drawn past the |e:Pyramid-Shaped\
+    \ Puzzle|'s limit at the cost of {Value1} life per extra draw.\n|Limited【{DeckCounter}】|"
   Name: My Turn
   FlavorText: Draw!
 LeaveMoodAttack:

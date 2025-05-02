@@ -1,6 +1,8 @@
 using System;
 using DG.Tweening;
 using LBoL.Base.Extensions;
+using LBoL.Core;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.Panels;
 using LBoL.Presentation.UI.Widgets;
 using UnityEngine;
@@ -22,6 +24,8 @@ public sealed class ShowingCard : MonoBehaviour, IPointerEnterHandler, IEventSys
 	private const float MaxTiltAngle = 5f;
 
 	private const float CardRadius = 455f;
+
+	private const float LeaveRadius = 600f;
 
 	private float _pointerX;
 
@@ -62,6 +66,11 @@ public sealed class ShowingCard : MonoBehaviour, IPointerEnterHandler, IEventSys
 			_pointerY = num4 * _screenScale;
 			Vector3 vector2 = CameraController.UiCamera.WorldToScreenPoint(RectTransform.position) * _screenScale;
 			Vector2 vector3 = new Vector2(_pointerX - vector2.x, _pointerY - vector2.y);
+			if (vector3.magnitude > 600f)
+			{
+				EndHover();
+				return;
+			}
 			Quaternion quaternion = Quaternion.AngleAxis(Mathf.Clamp01(vector3.magnitude / (455f * HoverScale)) * 5f, new Vector3(vector3.y, 0f - vector3.x));
 			RectTransform.localRotation = quaternion * Quaternion.identity;
 		}
@@ -69,7 +78,18 @@ public sealed class ShowingCard : MonoBehaviour, IPointerEnterHandler, IEventSys
 
 	public void OnPointerEnter(PointerEventData eventData)
 	{
+		StartHover();
+	}
+
+	public void OnPointerExit(PointerEventData eventData)
+	{
+		EndHover();
+	}
+
+	private void StartHover()
+	{
 		Hovering = true;
+		UiManager.HoveringRightClickInteractionElements = true;
 		if (Math.Abs(NormalScale - HoverScale) > 0.01f)
 		{
 			transform.DOScale(HoverScale, 0.12f).SetUpdate(isIndependentUpdate: true).SetEase(Ease.OutCubic);
@@ -78,9 +98,10 @@ public sealed class ShowingCard : MonoBehaviour, IPointerEnterHandler, IEventSys
 		AudioManager.Card();
 	}
 
-	public void OnPointerExit(PointerEventData eventData)
+	private void EndHover()
 	{
 		Hovering = false;
+		UiManager.HoveringRightClickInteractionElements = false;
 		if (Math.Abs(NormalScale - HoverScale) > 0.01f)
 		{
 			transform.DOScale(NormalScale, 0.12f).SetUpdate(isIndependentUpdate: true).SetEase(Ease.OutCubic);
@@ -94,10 +115,16 @@ public sealed class ShowingCard : MonoBehaviour, IPointerEnterHandler, IEventSys
 
 	public void OnPointerClick(PointerEventData eventData)
 	{
-		if (canDetail && (eventData.button == PointerEventData.InputButton.Right || leftToDetail))
+		if (canDetail)
 		{
-			AudioManager.Card(3);
-			UiManager.GetPanel<CardDetailPanel>().Show(new CardDetailPayload(GetComponent<RectTransform>(), CardWidget.Card));
+			string topPanel = Singleton<GamepadNavigationManager>.Instance.GetTopPanel();
+			if (eventData.button == PointerEventData.InputButton.Right || leftToDetail)
+			{
+				AudioManager.Card(3);
+				GameObject currentSelectedGameObject = EventSystem.current.currentSelectedGameObject;
+				UiManager.GetPanel<CardDetailPanel>().Show(new CardDetailPayload(GetComponent<RectTransform>(), CardWidget.Card));
+				GamepadNavigationManager.SetOverrideOrigin(currentSelectedGameObject, topPanel);
+			}
 		}
 	}
 
@@ -112,5 +139,27 @@ public sealed class ShowingCard : MonoBehaviour, IPointerEnterHandler, IEventSys
 		HoverScale = hover;
 		transform.localScale = new Vector3(normal, normal, 1f);
 		tiltWhenHover = hover > normal * 1.1f;
+	}
+
+	public void OnGamepadSelectedChanged(bool value)
+	{
+		if ((bool)CardWidget)
+		{
+			if (value && enabled && gameObject.activeSelf)
+			{
+				CardWidget.ShowTooltip();
+			}
+			else
+			{
+				CardWidget.HideTooltip();
+			}
+		}
+	}
+
+	public void OnGamepadClickCardDetail()
+	{
+		PointerEventData pointerEventData = new PointerEventData(EventSystem.current);
+		pointerEventData.button = PointerEventData.InputButton.Right;
+		OnPointerClick(pointerEventData);
 	}
 }

@@ -1675,12 +1675,12 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	public void SetStatusWidget(UnitStatusWidget widget, float initAlpha)
 	{
-		if (_statusWidget != null)
+		if ((bool)_statusWidget)
 		{
 			UnityEngine.Object.Destroy(_statusWidget.gameObject);
 		}
 		_statusWidget = widget;
-		if (widget != null)
+		if ((bool)widget)
 		{
 			widget.TargetTransform = hpBarPoint;
 		}
@@ -1689,12 +1689,12 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	public void SetInfoWidget(UnitInfoWidget widget, float initAlpha)
 	{
-		if (_infoWidget != null)
+		if ((bool)_infoWidget)
 		{
 			UnityEngine.Object.Destroy(_infoWidget);
 		}
 		_infoWidget = widget;
-		if (widget != null)
+		if ((bool)widget)
 		{
 			widget.TargetTransform = infoPoint;
 		}
@@ -1727,11 +1727,11 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	public void OnDestroy()
 	{
-		if (_statusWidget != null)
+		if ((bool)_statusWidget)
 		{
 			UnityEngine.Object.Destroy(_statusWidget.gameObject);
 		}
-		if (_chatWidget != null)
+		if ((bool)_chatWidget)
 		{
 			UnityEngine.Object.Destroy(_chatWidget.gameObject);
 		}

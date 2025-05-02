@@ -161,7 +161,7 @@ public class ShopPanel : UiPanel<ShopStation>
 		upgradeButton.onClick.AddListener(OnUpgradeClicked);
 		removeButton.onClick.AddListener(OnRemoveClicked);
 		SimpleTooltipSource.CreateWithGeneralKeyAndArgs(upgradeButton.gameObject, "Shop.Upgrade", "Shop.UpgradeTooltip", 50).WithPosition(TooltipDirection.Left, TooltipAlignment.Max);
-		SimpleTooltipSource.CreateWithGeneralKeyAndArgs(removeButton.gameObject, "Shop.Remove", "Shop.RemoveTooltip", 25, 125).WithPosition(TooltipDirection.Left, TooltipAlignment.Max);
+		SimpleTooltipSource.CreateWithGeneralKeyAndArgs(removeButton.gameObject, "Shop.Remove", "Shop.RemoveTooltip", 25).WithPosition(TooltipDirection.Left, TooltipAlignment.Max);
 		Close();
 	}
 

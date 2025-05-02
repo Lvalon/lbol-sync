@@ -1041,7 +1041,7 @@ Knife:
     造成 {Damage} 点伤害。
     |未打出而离开手牌|：对生命值最低的敌人造成 {DropDamage} 点伤害。
   ExtraDescription1: |-
-    造成 {Damage} 点伤害，施加 {Value2} 层 |锁定|。
+    造成 {Damage} 点伤害，施加 {Value2} 层|锁定|。
     |未打出而离开手牌|：对生命值最低的敌人造成 {DropDamage} 点伤害。
   FlavorText: 无法通过安检。
 
@@ -1142,7 +1142,7 @@ SakuyaInvestigate:
   Name: 时停侦探
   Description: |-
     对所有敌人施加 {Value1} 层|锁定|。
-    进入额外的回合时再次生效。
+    进入额外回合时再次生效。
 
 GainKnife:
   Name: 星剑飞舞
@@ -1737,7 +1737,7 @@ MoreFriends:
 FairyOnIce:
   Name: 冰上的妖精
   Description: |-
-    将 {Value1} 张|冰之翼|置于牌堆顶。
+    将 {Value1} 张|冰之翼|置于抽牌堆顶。
     获得 {Value2} 层|闪避|。 
 
 FruitShake:
@@ -2125,7 +2125,7 @@ TheHermit:
     获得{Mana}。
     |神游|：{SelfName}费用为<sprite="ManaSprite" name="0">。
   UpgradedDescription: |-
-    |占卜| {Scry} ，|升级|牌堆顶的牌。
+    |占卜| {Scry} ，|升级|抽牌堆顶的牌。
     获得{Mana}。
     |神游|：{SelfName}费用为<sprite="ManaSprite" name="0">。
 
@@ -2285,7 +2285,7 @@ KoishiTouying:
   Name: 恋之埋火
   Description: |-
     获得{Mana}。
-    从 {Value1} 张随机的卡牌中选择一张置于牌堆顶，它具有|填充|、|放逐|、|虚无|。
+    从 {Value1} 张随机的卡牌中选择一张置于抽牌堆顶，它具有|填充|、|放逐|、|虚无|。
     这些卡牌的费用总数不少于 {Value2}。
   FlavorText: 我有一个好主意。
 
@@ -2338,7 +2338,7 @@ Anatta:
 ButterflyDream:
   Name: 庄周梦蝶
   Description: |-
-    将 {Value1} 张|p:完全随机|的稀有牌置于牌堆顶，{Value1:plural one='它' other='它们'}具有|填充|、|放逐|、|虚无|，费用可以用任意颜色支付。
+    将 {Value1} 张|p:完全随机|的稀有牌置于抽牌堆顶，{Value1:plural one='它' other='它们'}具有|填充|、|放逐|、|虚无|，费用可以用任意颜色支付。
     {PlayerName}的每个回合开始后再次生效。
   DetailText: |-
     |e:备选牌|无视法力、颜色和所有者限制。
@@ -2670,6 +2670,7 @@ QingeDraw:
   Description: |-
     获得 {Block} 点|格挡|。
     抽 {Value1} 张牌，丢弃它们中费用总数大于一的牌。
+  DetailText: '|禁止|的卡牌会被丢弃。'
   FlavorText: 这招又被称为「找小鬼」。
 
 HuiyinMoreDraw:
@@ -4078,8 +4079,8 @@ MoonTipsHeal:
 QiannianShenqiCard:
   Name: 我的回合
   Description: |-
-    在抽牌达到|e:金字塔形状的积木|的上限后，还能以失去 {Value1} 点生命为代价继续抽牌。
-    打出后效果持续到本场战斗结束。
+    在抽牌达到|e:金字塔形状的积木|的上限后，还能以失去 {Value1} 点生命为代价继续抽牌，直到本场战斗结束。
+    |消耗品【{DeckCounter}】|
   FlavorText: 抽牌！
 
 MeilingLianhua:

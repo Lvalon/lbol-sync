@@ -14,6 +14,7 @@ using LBoL.Presentation.UI.Widgets;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.UI.Extensions;
 
 namespace LBoL.Presentation.UI.Panels;
 
@@ -335,7 +336,7 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 						.OnComplete(() =>
 						{
 							widget.gameObject.AddComponent<ShowingCard>().SetScale(1.1f);
-							widget.gameObject.AddComponent<Button>().onClick.AddListener(() =>
+							widget.gameObject.GetOrAddComponent<Button>().onClick.AddListener(() =>
 							{
 								SelectedCards = new List<Card> { widget.Card };
 								if (payload.IsAddCardToDeck)
@@ -457,7 +458,7 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 							.OnComplete(() =>
 							{
 								widget2.gameObject.AddComponent<ShowingCard>().SetScale(1.1f, 1.265f);
-								widget2.gameObject.AddComponent<Button>().onClick.AddListener(() =>
+								widget2.gameObject.GetOrAddComponent<Button>().onClick.AddListener(() =>
 								{
 									interaction.SelectedCard = widget2.Card;
 									if (interaction.IsAddCardToDeck)
@@ -483,7 +484,7 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 				float x = _xDistance[total - 1] * ((float)item - (float)(total - 1) / 2f);
 				transform.localPosition = new Vector3(x, 0f, 0f);
 				widget.gameObject.AddComponent<ShowingCard>().SetScale(1.1f, 1.3f);
-				widget.gameObject.AddComponent<Button>().onClick.AddListener(() =>
+				widget.gameObject.GetOrAddComponent<Button>().onClick.AddListener(() =>
 				{
 					interaction.SelectedCard = widget.Card;
 					if (interaction.IsAddCardToDeck)

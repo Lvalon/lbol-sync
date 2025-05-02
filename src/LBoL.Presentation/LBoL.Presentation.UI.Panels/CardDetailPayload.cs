@@ -9,9 +9,12 @@ public class CardDetailPayload
 
 	public Card Card;
 
-	public CardDetailPayload(RectTransform rect, Card card)
+	public bool PreventRightClickHide;
+
+	public CardDetailPayload(RectTransform rect, Card card, bool preventRightClickHide = false)
 	{
 		Rect = rect;
 		Card = card;
+		PreventRightClickHide = preventRightClickHide;
 	}
 }

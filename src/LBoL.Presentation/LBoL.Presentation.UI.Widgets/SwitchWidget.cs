@@ -46,7 +46,7 @@ public class SwitchWidget : CommonButtonWidget
 		}
 	}
 
-	public bool Lock { get; set; }
+	public bool IsLocked { get; set; }
 
 	private static Color ActiveColor => Color.white;
 
@@ -60,7 +60,7 @@ public class SwitchWidget : CommonButtonWidget
 
 	public override void OnPointerEnter(PointerEventData eventData)
 	{
-		if (gameObject.activeInHierarchy && !Lock)
+		if (gameObject.activeInHierarchy && !IsLocked)
 		{
 			AudioManager.Button(5);
 		}
@@ -69,7 +69,7 @@ public class SwitchWidget : CommonButtonWidget
 	public override void OnPointerClick(PointerEventData eventData)
 	{
 		base.OnPointerClick(eventData);
-		if (!Lock && eventData.button == PointerEventData.InputButton.Left)
+		if (!IsLocked && eventData.button == PointerEventData.InputButton.Left)
 		{
 			IsOn = !IsOn;
 			AudioManager.Button(_isOn ? 3 : 4);
@@ -85,6 +85,11 @@ public class SwitchWidget : CommonButtonWidget
 	private void ValueChangedAnim(bool instant = false)
 	{
 		this.DOKill();
+		if (_sizeX == 0f)
+		{
+			_sizeX = GetComponent<RectTransform>().sizeDelta.x;
+			_distance = Mathf.Max(_sizeX / 4f, _distance);
+		}
 		if (instant)
 		{
 			textOn.alpha = (_isOn ? 1 : 0);

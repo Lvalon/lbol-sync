@@ -13,7 +13,7 @@ ReimuAttackW:
 ReimuBlockR:
   Description: Gana {Block} de |Bloqueo|.
   FlavorText: Si una persona pudiera detener el danmaku con sólo un movimiento de
-    la mano, sería considerada la elegida.
+    la mano, sería considerado un elegido.
   Name: Exterminio de Balas
 DoubleJiejie:
   Name: Barrera Dúplex
@@ -669,7 +669,8 @@ Psychedelic:
   FlavorText: '"¿Todavía sigo soñando?"'
 Yuebiao:
   Name: El Paisaje Lunar
-  Description: '|Cuando se roba|: Purifica {Value1}.'
+  Description: '|Cuando se roba|: Se |Purifica| {Value1} maná{Value1:plural one=''''
+    other=''s''}.'
   FlavorText: Un páramo árido.
 LoveLetter:
   Name: Carta de Amor
@@ -720,11 +721,12 @@ HuanxiangTouying:
   FlavorText: '"...Trace, On!"'
 HuijuQiankun:
   Name: Confluencia del Yin-Yang
-  Description: "|Exilia| cada carta de la mano.\nLuego, agrega un |Orbe Yin-Yang|\
-    \ a la mano. Aumenta su daño en {Value1} por cada carta |Exiliada| de esta manera."
-  UpgradedDescription: "|Exilia| cada carta de la mano.\nLuego, agrega un |Orbe Yin-Yang|\
-    \ a la mano. Aumenta su daño en {Value1} y su |Barrera| en {Value2} por cada carta\
-    \ |Exiliada| de esta manera."
+  Description: "Agrega un |Orbe Yin-Yang| a la mano.\n|Exilia| todas las demás cartas\
+    \ en la mano, luego aumenta el daño de ese |Orbe Yin-Yang| en {Value1} por cada\
+    \ carta |Exiliada| de esta manera."
+  UpgradedDescription: "Agrega un |Orbe Yin-Yang| a la mano.\n|Exilia| todas las demás\
+    \ cartas en la mano, luego aumenta el daño de ese |Orbe Yin-Yang| en {Value1}\
+    \ y su |Barrera| por {Value2} por cada carta |Exiliada| de esta manera."
   FlavorText: Seleccionar todo, hacer clic derecho para eliminar y vaciar la papelera
     de reciclaje.
 QiqingYishi:
@@ -2554,10 +2556,10 @@ MoonTipsAttack:
   Description: Agrega {Value1} carta{Value1:plural one='' other='s'} de |Disparo|
     a la pila de robo. {Value1:plural one='Tiene' other='Tienen'} |Reponer|.
 MoonTipsDefense:
-  Name: Más Defensa
+  Name: Reforzar Barreras
   Description: Gana {Value1} de |Barrera|.
 MoonTipsHeal:
-  Name: Consejos de Salud
+  Name: Curar Heridas
   Description: Cura {Value1} de vida.
 Lunatic:
   Name: Locura
@@ -3085,6 +3087,7 @@ QingeDraw:
     \ superior a 1."
   Name: Movimiento Fetal Tao
   FlavorText: Alias "Buscando a los diablillos"
+  DetailText: Las cartas |No-Jugables| robadas de esta forma también se descartan.
 TakaneDefense:
   Description: "Gana {Block} de |Bloqueo|.\n|Por cada {Mana} adicional gastado|: Gana\
     \ {Value1} más de |Bloqueo|."
@@ -3132,9 +3135,9 @@ InspirationCard:
     y se |Exilia| {SelfName}.'
   FlavorText: ¡Eureka!
 QiannianShenqiCard:
-  Description: "Las cartas se pueden robar más allá del límite del efecto del |e:Rompecabezas\
-    \ Piramidal| a un coste de {Value1} de vida por robo adicional.\nEsto dura hasta\
-    \ el final del combate."
+  Description: "Durante el resto del combate, se pueden robar cartas más allá del\
+    \ límite del efecto del |e:Rompecabezas Piramidal| a un coste de {Value1} de vida\
+    \ por cada carta extra robada.\n|Limitado【{DeckCounter}】|"
   Name: Mi Turno
   FlavorText: ¡Robo, una carta mágica!
 LeaveMoodAttack:
@@ -3358,8 +3361,8 @@ KoishiAttackX:
     de daño a cada enemigo y gana {Mana}.'
   Name: Rosa Infernal
 Anatta:
-  Description: "Aumenta el maná ganado al salir de |Serenidad| en {Mana}.\nEntra en\
-    \ el estado |Serenidad|."
+  Description: "Aumenta el maná ganado al salir del estado |Serenidad| en {Mana}.\n\
+    Entra en el estado |Serenidad|."
   Name: Anatta
 ButterflyDream:
   Description: "Agrega {Value1} carta{Value1:plural one=' Rara' other='s Raras'} |p:completamente\
@@ -3406,8 +3409,8 @@ HuiyeSuperExtraTurn:
     El |Bloqueo| no se pierde al comienzo de ese turno adicional, y solo se puede{Value1:plural\
     \ one='' other='n'} jugar {Value1} carta{Value1:plural one='' other='s'}."
 KoishiDiscard:
-  Description: '|Cuando se roba|: Descarta una carta aleatoria.'
-  ExtraDescription1: "|Cuando se roba|: descarta una carta aleatoria.\nDescartado:\
+  Description: '|Cuando se roba|: Se descarta una carta aleatoria.'
+  ExtraDescription1: "|Cuando se roba|: Se descarta una carta aleatoria.\nDescartado:\
     \ {CardName}"
   Name: Amnesia Inconsciente
   DetailText: Si otro {SelfName} se descarta de esta manera, es |Exiliado|.

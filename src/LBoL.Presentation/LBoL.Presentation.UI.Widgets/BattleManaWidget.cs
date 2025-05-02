@@ -24,9 +24,9 @@ public class BattleManaWidget : MonoBehaviour, IPointerEnterHandler, IEventSyste
 	[SerializeField]
 	private TextMeshProUGUI amountText;
 
-	private Sprite unpooledImageHighlightSprite;
+	private Sprite _unpooledImageHighlightSprite;
 
-	private Sprite pooledImageHighlightSprite;
+	private Sprite _pooledImageHighlightSprite;
 
 	private RectTransform _rect;
 
@@ -143,9 +143,9 @@ public class BattleManaWidget : MonoBehaviour, IPointerEnterHandler, IEventSyste
 	{
 		ManaColor = color;
 		unpooledImage.sprite = normalSprite;
-		unpooledImageHighlightSprite = highlightedSprite;
+		_unpooledImageHighlightSprite = highlightedSprite;
 		pooledImage.sprite = normalPooledSprite;
-		pooledImageHighlightSprite = highlightedPooledSprite;
+		_pooledImageHighlightSprite = highlightedPooledSprite;
 	}
 
 	public void ResetStatus()
@@ -266,14 +266,16 @@ public class BattleManaWidget : MonoBehaviour, IPointerEnterHandler, IEventSyste
 
 	public void OnPointerEnter(PointerEventData eventData)
 	{
-		unpooledImage.overrideSprite = unpooledImageHighlightSprite;
-		pooledImage.overrideSprite = pooledImageHighlightSprite;
+		unpooledImage.overrideSprite = _unpooledImageHighlightSprite;
+		pooledImage.overrideSprite = _pooledImageHighlightSprite;
+		UiManager.HoveringRightClickInteractionElements = true;
 	}
 
 	public void OnPointerExit(PointerEventData eventData)
 	{
 		unpooledImage.overrideSprite = null;
 		pooledImage.overrideSprite = null;
+		UiManager.HoveringRightClickInteractionElements = false;
 	}
 
 	public void OnPointerClick(PointerEventData eventData)

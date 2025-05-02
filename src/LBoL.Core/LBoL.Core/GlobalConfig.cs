@@ -83,8 +83,6 @@ public static class GlobalConfig
 
 	public const int ShopRemoveCardPriceIncrement = 25;
 
-	public const int ShopRemoveCardPriceMax = 125;
-
 	public static readonly int[] CardPrices = new int[3] { 50, 75, 150 };
 
 	public static readonly int[] ExhibitPrices = new int[3] { 150, 200, 300 };

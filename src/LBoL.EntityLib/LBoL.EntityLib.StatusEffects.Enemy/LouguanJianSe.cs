@@ -9,6 +9,8 @@ namespace LBoL.EntityLib.StatusEffects.Enemy;
 [UsedImplicitly]
 public sealed class LouguanJianSe : StatusEffect, ILouguanJian, INotifyActivating
 {
+	public Unit LouguanJianOwner => Owner;
+
 	int ILouguanJian.Multiplier => Level;
 
 	public int TriggerCount { get; private set; }

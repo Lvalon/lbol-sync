@@ -64,12 +64,7 @@ public class ShowingCardRelative : MonoBehaviour, IPointerEnterHandler, IEventSy
 
 	public void OnPointerEnter(PointerEventData eventData)
 	{
-		Hovering = true;
-		if (Math.Abs(NormalScale - HoverScale) > 0.01f)
-		{
-			transform.DOScale(HoverScale, 0.12f).SetUpdate(isIndependentUpdate: true).SetEase(Ease.OutCubic);
-		}
-		AudioManager.Card();
+		StartHover();
 	}
 
 	public void OnPointerExit(PointerEventData eventData)
@@ -77,9 +72,21 @@ public class ShowingCardRelative : MonoBehaviour, IPointerEnterHandler, IEventSy
 		EndHover();
 	}
 
+	private void StartHover()
+	{
+		Hovering = true;
+		UiManager.HoveringRightClickInteractionElements = true;
+		if (Math.Abs(NormalScale - HoverScale) > 0.01f)
+		{
+			transform.DOScale(HoverScale, 0.12f).SetUpdate(isIndependentUpdate: true).SetEase(Ease.OutCubic);
+		}
+		AudioManager.Card();
+	}
+
 	private void EndHover()
 	{
 		Hovering = false;
+		UiManager.HoveringRightClickInteractionElements = false;
 		if (Math.Abs(NormalScale - HoverScale) > 0.01f)
 		{
 			transform.DOScale(NormalScale, 0.12f).SetUpdate(isIndependentUpdate: true).SetEase(Ease.OutCubic);
@@ -106,5 +113,14 @@ public class ShowingCardRelative : MonoBehaviour, IPointerEnterHandler, IEventSy
 	public void AddListener(UnityAction call)
 	{
 		_clickEvent = call;
+	}
+
+	public void OnGamepadSelectedChanged(bool value)
+	{
+	}
+
+	public void OnGamepadClickCardDetail()
+	{
+		OnPointerClick(null);
 	}
 }

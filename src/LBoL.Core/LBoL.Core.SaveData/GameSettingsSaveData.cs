@@ -20,8 +20,8 @@ public sealed class GameSettingsSaveData
 	[DefaultValue(false)]
 	public bool IsLargeTooltips;
 
-	[DefaultValue(true)]
-	public bool IsAnimatingEnvironmentEnabled = true;
+	[DefaultValue(false)]
+	public bool IsLoopOrder;
 
 	[DefaultValue(false)]
 	public bool SingleEnemyAutoSelect;

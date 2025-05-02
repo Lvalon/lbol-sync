@@ -420,7 +420,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 			{
 				int valueOrDefault = hoveringIndex2.GetValueOrDefault();
 				HandCard handCard = list.TryGetValue(valueOrDefault);
-				if (handCard != null)
+				if ((bool)handCard)
 				{
 					handCard.EndHover();
 					UiManager.GetPanel<BattleManaPanel>().ClearHighlightMana();
@@ -430,7 +430,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 			{
 				int valueOrDefault2 = hoveringIndex.GetValueOrDefault();
 				HandCard handCard2 = list.TryGetValue(valueOrDefault2);
-				if (handCard2 != null)
+				if ((bool)handCard2)
 				{
 					handCard2.StartHover();
 					UiManager.GetPanel<BattleManaPanel>().SetCostHighlightForCard(handCard2.Card);
@@ -580,7 +580,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		{
 			int valueOrDefault = hoveringIndex.GetValueOrDefault();
 			HandCard handCard = list.TryGetValue(valueOrDefault);
-			if (handCard != null)
+			if ((bool)handCard)
 			{
 				handCard.EndHover();
 				UiManager.GetPanel<BattleManaPanel>().ClearHighlightMana();
@@ -679,7 +679,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 					int valueOrDefault2 = hoveringIndex.GetValueOrDefault();
 					HandCard handCard = cardUi.GetUnpendingHands().ElementAt(valueOrDefault2);
 					AudioManager.Card(3);
-					UiManager.GetPanel<CardDetailPanel>().Show(new CardDetailPayload(handCard.GetComponent<RectTransform>(), handCard.Card));
+					UiManager.GetPanel<CardDetailPanel>().Show(new CardDetailPayload(handCard.GetComponent<RectTransform>(), handCard.Card, preventRightClickHide: true));
 				}
 			}
 		}
@@ -1589,17 +1589,17 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		if (source is Card card)
 		{
 			HandCard handCard = cardUi.FindHandWidget(card);
-			if (handCard != null)
+			if ((bool)handCard)
 			{
 				return handCard.TargetWorldPosition;
 			}
 			CardWidget cardWidget = cardUi.FindFollowPlayWidget(card);
-			if (cardWidget != null)
+			if ((bool)cardWidget)
 			{
 				return cardWidget.transform.position;
 			}
 			cardWidget = cardUi.FindViewWidget(card);
-			if (cardWidget != null)
+			if ((bool)cardWidget)
 			{
 				return cardWidget.transform.position;
 			}
@@ -1611,7 +1611,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 				return null;
 			}
 			UnitView unit = GameDirector.GetUnit(owner);
-			if (unit != null)
+			if ((bool)unit)
 			{
 				return unit.FindStatusEffectWorldPosition(statusEffect);
 			}
@@ -1620,7 +1620,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		else if (source is Exhibit exhibit)
 		{
 			ExhibitWidget exhibitWidget = UiManager.GetPanel<SystemBoard>().FindExhibit(exhibit);
-			if (exhibitWidget != null)
+			if ((bool)exhibitWidget)
 			{
 				return exhibitWidget.CenterWorldPosition;
 			}

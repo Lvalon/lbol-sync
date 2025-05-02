@@ -1,10 +1,11 @@
 using System;
 using LBoL.Core;
 using LBoL.Core.Battle;
+using LBoL.Presentation.InputSystemExtend;
 
 namespace LBoL.Presentation.UI;
 
-public class UiPanelBase : UiBase
+public class UiPanelBase : UiBase, IInteractablePanel
 {
 	private readonly GameEventHandlerHolder _handlerHolder = new GameEventHandlerHolder();
 
@@ -57,6 +58,7 @@ public class UiPanelBase : UiBase
 	{
 		if ((bool)this && IsVisible)
 		{
+			Singleton<GamepadNavigationManager>.Instance.SetAvailable(value: false);
 			KillTransitionIn();
 			OnHiding();
 			if (transition)
@@ -129,5 +131,34 @@ public class UiPanelBase : UiBase
 
 	protected virtual void OnLeaveBattle()
 	{
+	}
+
+	public string GetPanelName()
+	{
+		string text = gameObject.name;
+		if (!text.Contains("(clone)", StringComparison.OrdinalIgnoreCase))
+		{
+			return text;
+		}
+		return text.Replace("(clone)", "", StringComparison.OrdinalIgnoreCase).Trim();
+	}
+
+	protected sealed override void OnTransitionInFinished()
+	{
+		base.OnTransitionInFinished();
+		if (!enableGamepadInputInTransitionIn)
+		{
+			Singleton<GamepadNavigationManager>.Instance.AddPanel(this);
+			Singleton<GamepadNavigationManager>.Instance.SetAvailable(value: true);
+		}
+		GamepadNavigationManager.RefreshSelection();
+	}
+
+	protected sealed override void OnTransitionOutFinished()
+	{
+		base.OnTransitionOutFinished();
+		Singleton<GamepadNavigationManager>.Instance.RemovePanel(this);
+		Singleton<GamepadNavigationManager>.Instance.SetAvailable(value: true);
+		GamepadNavigationManager.RefreshSelection();
 	}
 }

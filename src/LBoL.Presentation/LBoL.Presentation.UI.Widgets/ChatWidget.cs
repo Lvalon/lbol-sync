@@ -59,7 +59,7 @@ public class ChatWidget : MonoBehaviour
 		}
 		set
 		{
-			if (_scenePositionTier == null)
+			if (!_scenePositionTier)
 			{
 				Debug.LogError("Setting TargetTransform before Awake");
 				_scenePositionTier = GetComponent<ScenePositionTier>() ?? gameObject.AddComponent<ScenePositionTier>();

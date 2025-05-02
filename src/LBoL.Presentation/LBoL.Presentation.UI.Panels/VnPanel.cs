@@ -705,6 +705,7 @@ public class VnPanel : UiPanel
 	protected override void OnHided()
 	{
 		GameMaster.ShowPoseAnimation = true;
+		skipIcon.gameObject.SetActive(value: false);
 	}
 
 	public void UserSkipDialog(bool skip)

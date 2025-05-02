@@ -157,7 +157,7 @@ public class IntentionWidget : MonoBehaviour
 		accuracyParticle.gameObject.SetActive(value: false);
 		string text = null;
 		string suffix = null;
-		if (_intention.HiddenInBattle)
+		if (_intention.HiddenFinal)
 		{
 			text = "UnknownIntention";
 			this.text.gameObject.SetActive(value: false);

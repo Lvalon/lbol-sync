@@ -53,25 +53,27 @@ public abstract class Intention : GameEntity
 
 	public string MoveName { get; private set; }
 
-	public bool HiddenInBattle
+	public bool HiddenFinal
 	{
 		get
 		{
-			if (!Hidden)
+			if (HiddenByEnemy || Source.Battle.HideEnemyIntention)
 			{
-				return Source.Battle.HideEnemyIntention;
+				return !ShowByEnemyTurn;
 			}
-			return true;
+			return false;
 		}
 	}
 
-	public bool Hidden { get; set; }
+	public bool HiddenByEnemy { get; set; }
+
+	public bool ShowByEnemyTurn { get; set; }
 
 	public override string Name
 	{
 		get
 		{
-			if (!HiddenInBattle || this is UnknownIntention)
+			if (!HiddenFinal || this is UnknownIntention)
 			{
 				return base.Name;
 			}
@@ -83,7 +85,7 @@ public abstract class Intention : GameEntity
 	{
 		get
 		{
-			if (!HiddenInBattle || this is UnknownIntention)
+			if (!HiddenFinal || this is UnknownIntention)
 			{
 				return base.Description;
 			}
@@ -122,10 +124,9 @@ public abstract class Intention : GameEntity
 		return new IntentionFormatWrapper(this);
 	}
 
-	public Intention AsHidden(bool hidden = true)
+	public void AsHidden(bool hidden = true)
 	{
-		Hidden = hidden;
-		return this;
+		HiddenByEnemy = hidden;
 	}
 
 	public Intention WithMoveName(string moveName)

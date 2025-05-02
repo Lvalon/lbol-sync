@@ -8,15 +8,17 @@ public class SideTipWidget : MonoBehaviour
 {
 	private TextMeshProUGUI _text;
 
-	private const float MaxFade = 0.9f;
+	private Sequence _sequence;
+
+	private const float MaxFade = 0.8f;
 
 	private const float MinFade = 0.1f;
 
 	private const float MaxPauseTime = 1f;
 
-	private const float FadeToMinTime = 0.7f;
+	private const float FadeToMinTime = 1f;
 
-	private const float FadeToMaxTime = 0.7f;
+	private const float FadeToMaxTime = 1f;
 
 	private void Awake()
 	{
@@ -25,12 +27,18 @@ public class SideTipWidget : MonoBehaviour
 
 	private void OnEnable()
 	{
-		_text.DOKill();
-		_text.alpha = 0.9f;
-		DOTween.Sequence().AppendInterval(1f).Append(_text.DOFade(0.1f, 0.7f).SetEase(Ease.OutSine))
-			.Append(_text.DOFade(0.9f, 0.7f).SetEase(Ease.InSine))
-			.SetUpdate(isIndependentUpdate: true)
-			.SetLoops(-1, LoopType.Yoyo)
-			.SetLink(gameObject);
+		if ((bool)_text)
+		{
+			_text.alpha = 0.8f;
+			_sequence = DOTween.Sequence().AppendInterval(1f).Append(_text.DOFade(0.1f, 1f).SetEase(Ease.OutSine))
+				.Append(_text.DOFade(0.8f, 1f).SetEase(Ease.InSine))
+				.SetUpdate(isIndependentUpdate: true)
+				.SetLoops(-1, LoopType.Restart);
+		}
+	}
+
+	private void OnDisable()
+	{
+		_sequence?.Kill();
 	}
 }

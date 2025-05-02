@@ -22,11 +22,11 @@ public struct FrameSetting(int vsyncCount, int frameRate)
 
 	public static bool Equals(FrameSetting left, FrameSetting right)
 	{
-		if (left.IsVsync && left.VsyncCount == right.VsyncCount)
+		if (left.IsVsync && right.IsVsync && left.VsyncCount == right.VsyncCount)
 		{
 			return true;
 		}
-		if (left.FrameRate == right.FrameRate)
+		if (!left.IsVsync && !right.IsVsync && left.FrameRate == right.FrameRate)
 		{
 			return true;
 		}

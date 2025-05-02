@@ -268,7 +268,7 @@ public sealed class GameRunController
 
 	public int UpgradeDeckCardPrice => 50;
 
-	public int RemoveDeckCardPrice => ShopRemoveCardPriceOverride ?? Math.Min(50 + ShopRemoveCardCounter * 25, 125);
+	public int RemoveDeckCardPrice => ShopRemoveCardPriceOverride ?? (50 + ShopRemoveCardCounter * 25);
 
 	public int DrawCardCount { get; set; } = 5;
 

@@ -8,6 +8,7 @@ using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.SaveData;
 using LBoL.Presentation.I10N;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.Dialogs;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
@@ -23,6 +24,9 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	[Header("综合")]
 	[SerializeField]
 	private List<CanvasGroup> tabs;
+
+	[SerializeField]
+	private ToggleGroup tabGroup;
 
 	[SerializeField]
 	private GameObject mainMenuGroup;
@@ -45,6 +49,12 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 
 	[SerializeField]
 	private SwitchWidget fullScreenSwitch;
+
+	[SerializeField]
+	private CanvasGroup animatingEnvironmentEnabledParent;
+
+	[SerializeField]
+	private SwitchWidget animatingEnvironmentEnabledSwitch;
 
 	[SerializeField]
 	private GameObject localeGroup;
@@ -106,10 +116,10 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	private SwitchWidget tooltipSizeSwitch;
 
 	[SerializeField]
-	private GameObject animatingEnvironmentEnabledParent;
+	private GameObject loopOrderSizeParent;
 
 	[SerializeField]
-	private SwitchWidget animatingEnvironmentEnabledSwitch;
+	private SwitchWidget loopOrderSizeSwitch;
 
 	[SerializeField]
 	private GameObject singleEnemyAutoSelectParent;
@@ -182,10 +192,16 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	private TextMeshProUGUI rebindMessage;
 
 	[SerializeField]
-	private GameObject enableKeyboardGroup;
+	private GameObject enableKeyboardParent;
 
 	[SerializeField]
 	private SwitchWidget enableKeyboardSwitch;
+
+	[SerializeField]
+	private GameObject enableGamepadParent;
+
+	[SerializeField]
+	private SwitchWidget enableGamepadSwitch;
 
 	[SerializeField]
 	private CanvasGroup keyBindingsGroup;
@@ -195,6 +211,8 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	private IReadOnlyList<FrameSetting> _frameSettings;
 
 	private IReadOnlyList<Vector2Int> _resolutions;
+
+	private SimpleTooltipSource _animatingEnvironmentTooltipSource;
 
 	private const float RecommendMaster = 50f;
 
@@ -214,9 +232,9 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 
 	private int _tabIndex;
 
-	private float tweenTime = 0.3f;
+	private const float TweenTime = 0.3f;
 
-	private float tweenMoveX = 1600f;
+	private const float TweenMoveX = 1600f;
 
 	public override PanelLayer Layer => PanelLayer.Top;
 
@@ -266,6 +284,8 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		showIllustratorSwitch.AddListener(UI_ShowIllustrator);
 		tooltipSizeSwitch.SetValueWithoutNotifier(GameMaster.IsLargeTooltips);
 		tooltipSizeSwitch.AddListener(UI_IsLargeTooltips);
+		loopOrderSizeSwitch.SetValueWithoutNotifier(GameMaster.IsLoopOrder);
+		loopOrderSizeSwitch.AddListener(UI_IsLoopOrder);
 		animatingEnvironmentEnabledSwitch.SetValueWithoutNotifier(GameMaster.IsAnimatingEnvironmentEnabled);
 		animatingEnvironmentEnabledSwitch.AddListener(UI_IsAnimatingEnvironmentEnabled);
 		singleEnemyAutoSelectSwitch.SetValueWithoutNotifier(GameMaster.SingleEnemyAutoSelect);
@@ -338,6 +358,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		}
 		keyMappingParent.sizeDelta = new Vector2(keyMappingParent.sizeDelta.x, num);
 		enableKeyboardSwitch.SetValueWithoutNotifier(GameMaster.EnableKeyboard);
+		enableGamepadSwitch.SetValueWithoutNotifier(InputDeviceManager.GamepadEnabled);
 		keyBindingsGroup.interactable = GameMaster.EnableKeyboard;
 	}
 
@@ -360,12 +381,16 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		case SettingsPanelType.MainMenu:
 			mainMenuGroup.SetActive(value: true);
 			inGameGroup.SetActive(value: false);
-			animatingEnvironmentEnabledParent.gameObject.SetActive(value: true);
+			animatingEnvironmentEnabledSwitch.IsLocked = false;
+			animatingEnvironmentEnabledParent.alpha = 1f;
+			_animatingEnvironmentTooltipSource.SetWithGeneralKey("Setting.AnimatingEnvironment", "Setting.AnimatingEnvironmentDescription");
 			break;
 		case SettingsPanelType.InGame:
 			mainMenuGroup.SetActive(value: false);
 			inGameGroup.SetActive(value: true);
-			animatingEnvironmentEnabledParent.gameObject.SetActive(value: false);
+			animatingEnvironmentEnabledSwitch.IsLocked = true;
+			animatingEnvironmentEnabledParent.alpha = 0.3f;
+			_animatingEnvironmentTooltipSource.SetWithGeneralKey("Setting.AnimatingEnvironment", "Setting.AnimatingEnvironmentDescriptionLocked");
 			break;
 		default:
 			throw new ArgumentOutOfRangeException("payload", payload, null);
@@ -406,6 +431,8 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		FrameSetting frameSetting = _frameSettings[index];
 		QualitySettings.vSyncCount = frameSetting.VsyncCount;
 		Application.targetFrameRate = frameSetting.FrameRateForSetting;
+		PlayerPrefs.SetInt("VsyncCount", frameSetting.VsyncCount);
+		PlayerPrefs.SetInt("TargetFrameRate", frameSetting.FrameRateForSetting);
 	}
 
 	public void UI_SetFullScreenMode()
@@ -560,6 +587,16 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		for (int i = 0; i < array2.Length; i++)
 		{
 			array2[i].UpdateIntentions();
+		}
+	}
+
+	public void UI_IsLoopOrder(bool isOn)
+	{
+		GameMaster.IsLoopOrder = isOn;
+		CardWidget[] array = UnityEngine.Object.FindObjectsOfType<CardWidget>();
+		for (int i = 0; i < array.Length; i++)
+		{
+			array[i].RefreshBgTextureForLoopOrder();
 		}
 	}
 
@@ -722,12 +759,12 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	private void Awake()
 	{
 		localeGroup.SetActive(value: true);
-		enableKeyboardGroup.SetActive(value: false);
+		enableKeyboardParent.SetActive(value: false);
+		enableGamepadParent.SetActive(value: false);
 		for (int i = 0; i < tabs.Count; i++)
 		{
 			CanvasGroup canvasGroup = tabs[i];
-			canvasGroup.gameObject.SetActive(value: true);
-			canvasGroup.blocksRaycasts = i == 0;
+			canvasGroup.gameObject.SetActive(i == 0);
 			canvasGroup.alpha = ((i == 0) ? 1 : 0);
 		}
 		actionMappingRowTemplate.gameObject.SetActive(value: false);
@@ -735,8 +772,9 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		SimpleTooltipSource.CreateWithGeneralKey(keywordParent, "Setting.Keyword", "Setting.KeywordDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(showIllustratorParent, "Setting.Illustrator", "Setting.IllustratorDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(tooltipSizeParent, "Setting.TooltipSize", "Setting.TooltipSizeDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
+		SimpleTooltipSource.CreateWithGeneralKey(loopOrderSizeParent, "Setting.LoopOrder", "Setting.LoopOrderDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(costMoreLeftParent, "Setting.CostMoreLeft", "Setting.CostMoreLeftDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
-		SimpleTooltipSource.CreateWithGeneralKey(animatingEnvironmentEnabledParent, "Setting.AnimatingEnvironment", "Setting.AnimatingEnvironmentDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
+		_animatingEnvironmentTooltipSource = SimpleTooltipSource.CreateWithGeneralKey(animatingEnvironmentEnabledParent.gameObject, "Setting.AnimatingEnvironment", "Setting.AnimatingEnvironmentDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(singleEnemyAutoSelectParent, "Setting.SingleEnemyAutoSelect", "Setting.SingleEnemyAutoSelectDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(showXCostWarningParent, "Setting.XCostWarning", "Setting.XCostWarningDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(showShortcutParent, "Setting.ShowShortcut", "Setting.ShowShortcutDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
@@ -798,29 +836,44 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		{
 			AudioManager.Button();
 			AudioManager.PlayUi("Slide");
-			float num = tweenMoveX;
+			float num = 1600f;
 			if (index > _tabIndex)
 			{
 				num = 0f - num;
 			}
-			CanvasGroup canvasGroup = tabs[_tabIndex];
-			CanvasGroup canvasGroup2 = tabs[index];
+			CanvasGroup old = tabs[_tabIndex];
+			CanvasGroup canvasGroup = tabs[index];
 			_tabIndex = index;
+			old.DOKill(complete: true);
 			canvasGroup.DOKill(complete: true);
-			canvasGroup2.DOKill(complete: true);
-			canvasGroup.blocksRaycasts = false;
-			canvasGroup.transform.DOLocalMoveX(num, tweenTime).From(0f).SetEase(Ease.OutCubic)
+			old.interactable = false;
+			old.transform.DOLocalMoveX(num, 0.3f).From(0f).SetEase(Ease.OutCubic)
 				.SetUpdate(isIndependentUpdate: true);
-			canvasGroup.DOFade(0f, tweenTime).SetEase(Ease.OutCubic).SetUpdate(isIndependentUpdate: true);
-			canvasGroup2.blocksRaycasts = true;
-			canvasGroup2.transform.DOLocalMoveX(0f, tweenTime).From(0f - num).SetEase(Ease.OutCubic)
+			old.DOFade(0f, 0.3f).SetEase(Ease.OutCubic).SetUpdate(isIndependentUpdate: true);
+			canvasGroup.gameObject.SetActive(value: true);
+			canvasGroup.transform.DOLocalMoveX(0f, 0.3f).From(0f - num).SetEase(Ease.OutCubic)
 				.SetUpdate(isIndependentUpdate: true);
-			canvasGroup2.DOFade(1f, tweenTime).SetEase(Ease.OutCubic).SetUpdate(isIndependentUpdate: true);
+			canvasGroup.DOFade(1f, 0.3f).SetEase(Ease.OutCubic).SetUpdate(isIndependentUpdate: true)
+				.OnComplete(() =>
+				{
+					old.gameObject.SetActive(value: false);
+					old.interactable = true;
+					GamepadNavigationManager.RefreshSelection();
+				});
 		}
 	}
 
 	public void SetReenterStationInteractable(bool interactable)
 	{
 		reenterStationButton.interactable = interactable;
+	}
+
+	public void OnGamepadPairButtonActive(float valueStep)
+	{
+		int num = (int)((float)_tabIndex + valueStep);
+		if (num >= 0 && num < tabs.Count)
+		{
+			tabGroup.GetComponentsInChildren<Toggle>()[num].isOn = true;
+		}
 	}
 }

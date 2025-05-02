@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using DG.Tweening;
+using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Presentation.UI.ExtraWidgets;
@@ -13,15 +15,22 @@ namespace LBoL.Presentation.UI.Panels;
 public class BossExhibitPanel : UiPanel<Exhibit[]>
 {
 	[SerializeField]
-	private List<Transform> contentList;
-
-	[SerializeField]
 	private ExhibitWidget exhibitPrefab;
 
 	[SerializeField]
-	private CanvasGroup tips;
+	private List<Transform> contentList;
+
+	[SerializeField]
+	private Image nonInitialColorHint;
+
+	[SerializeField]
+	private CanvasGroup rollCardsExplainContent;
 
 	private readonly List<ExhibitWidget> _exhibitList = new List<ExhibitWidget>();
+
+	private bool _revealedNonInitialColorHint;
+
+	private ExhibitWidget _lastInteractExhibit;
 
 	public override PanelLayer Layer => PanelLayer.Bottom;
 
@@ -31,13 +40,14 @@ public class BossExhibitPanel : UiPanel<Exhibit[]>
 		{
 			content.gameObject.SetActive(value: false);
 		}
-		foreach (var item in exhibits.WithIndices())
+		foreach (var item2 in exhibits.WithIndices())
 		{
-			int i = item.index;
-			Exhibit exhibit = item.elem;
+			int i = item2.index;
+			Exhibit exhibit = item2.elem;
 			ExhibitWidget exhibitWidget = Object.Instantiate(exhibitPrefab, contentList[i]);
 			exhibitWidget.transform.localScale = Vector3.one * 1.5f;
 			exhibitWidget.Exhibit = exhibit;
+			exhibitWidget.name = "Exhibit: " + exhibit.Id;
 			exhibitWidget.ShowCounter = false;
 			_exhibitList.Add(exhibitWidget);
 			contentList[i].GetComponent<CanvasGroup>().alpha = 0f;
@@ -46,7 +56,21 @@ public class BossExhibitPanel : UiPanel<Exhibit[]>
 				OnClickExhibit(exhibit, i);
 			};
 		}
-		tips.alpha = 0f;
+		nonInitialColorHint.gameObject.SetActive(value: false);
+		_revealedNonInitialColorHint = false;
+		if (GameMaster.ShowBriefHint && GameMaster.ShouldShowHint("NonInitialColor"))
+		{
+			foreach (var item3 in _exhibitList.WithIndices())
+			{
+				ExhibitWidget item = item3.elem;
+				if (IsExhibitNonInitialColor(item.Exhibit))
+				{
+					item.ExhibitExit += RevealColorHint;
+				}
+			}
+		}
+		rollCardsExplainContent.gameObject.SetActive(value: true);
+		rollCardsExplainContent.alpha = 0f;
 	}
 
 	protected override void OnShown()
@@ -72,6 +96,16 @@ public class BossExhibitPanel : UiPanel<Exhibit[]>
 			Object.Destroy(content.GetComponentInChildren<ExhibitWidget>().gameObject);
 			content.gameObject.SetActive(value: false);
 		}
+	}
+
+	private bool IsExhibitNonInitialColor(Exhibit exhibit)
+	{
+		ManaGroup mana = exhibit.BaseMana.Value;
+		if (mana != ManaGroup.Empty)
+		{
+			return ManaColors.TrivialColors.Any((ManaColor color) => mana.HasColor(color) && !GameRun.Player.Config.InitialMana.HasColor(color));
+		}
+		return false;
 	}
 
 	private void OnClickExhibit(Exhibit exhibit, int index)
@@ -106,15 +140,54 @@ public class BossExhibitPanel : UiPanel<Exhibit[]>
 		return contentList[index].position;
 	}
 
-	public void OnPointerEnterTips()
+	public void OnPointerEnterRollCardTips()
 	{
-		tips.DOKill();
-		tips.DOFade(1f, 0.2f).From(0f);
+		rollCardsExplainContent.DOKill();
+		rollCardsExplainContent.DOFade(1f, 0.2f).From(0f);
 	}
 
-	public void OnPointerExitTips()
+	public void OnPointerRollCardExitTips()
 	{
-		tips.DOKill();
-		tips.DOFade(0f, 0.2f).From(1f);
+		rollCardsExplainContent.DOKill();
+		rollCardsExplainContent.DOFade(0f, 0.2f).From(1f);
+	}
+
+	private void RevealColorHint(ExhibitWidget exhibit)
+	{
+		_lastInteractExhibit = exhibit;
+		if (_revealedNonInitialColorHint)
+		{
+			return;
+		}
+		_revealedNonInitialColorHint = true;
+		Image hint = nonInitialColorHint;
+		if ((bool)hint)
+		{
+			hint.gameObject.SetActive(value: true);
+			hint.DOKill();
+			hint.transform.DOKill();
+			hint.DOFade(1f, 0.2f).From(0f).SetUpdate(isIndependentUpdate: true)
+				.OnComplete(() =>
+				{
+					hint.transform.DOScale(1.1f, 0.5f).From(1f).SetLoops(-1, LoopType.Yoyo)
+						.SetUpdate(isIndependentUpdate: true);
+				});
+		}
+	}
+
+	public void OnPointerEnterColorHint()
+	{
+		Image hint = nonInitialColorHint;
+		hint.DOKill();
+		hint.transform.DOKill();
+		hint.DOFade(0f, 0.2f).SetUpdate(isIndependentUpdate: true).OnComplete(() =>
+		{
+			hint.gameObject.SetActive(value: false);
+		});
+		UiManager.GetPanel<HintPanel>().Show(new HintPayload
+		{
+			HintKey = "NonInitialColor",
+			Target = _lastInteractExhibit.RectTransform
+		});
 	}
 }

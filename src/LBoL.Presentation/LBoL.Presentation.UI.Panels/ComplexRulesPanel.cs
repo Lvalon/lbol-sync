@@ -4,6 +4,7 @@ using JetBrains.Annotations;
 using LBoL.Base.Extensions;
 using LBoL.ConfigData;
 using LBoL.Core;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
@@ -106,6 +107,7 @@ public class ComplexRulesPanel : UiPanel, IInputActionHandler
 		titleRoot.transform.DestroyChildren();
 		foreach (RuleConfig config in RuleConfig.AllConfig())
 		{
+			int num = RuleConfig.AllConfig().IndexOf(config);
 			GameObject gameObject = Object.Instantiate(titleTemplate, titleRoot);
 			gameObject.SetActive(value: true);
 			_stringTable.TryGetValue(config.Id, out var value);
@@ -114,6 +116,10 @@ public class ComplexRulesPanel : UiPanel, IInputActionHandler
 			{
 				SetDescription(config);
 			});
+			if (num == 0)
+			{
+				gameObject.AddComponent<GamepadNavigationOrigin>();
+			}
 		}
 		RuleConfig ruleConfig = RuleConfig.FromId("General");
 		if (ruleConfig != null)

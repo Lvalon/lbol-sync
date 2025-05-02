@@ -59,4 +59,16 @@ public abstract class TooltipSource : MonoBehaviour, IPointerEnterHandler, IEven
 			_id = 0;
 		}
 	}
+
+	public void OnGamepadSelectedChanged(bool value)
+	{
+		if (value && enabled && gameObject.activeSelf)
+		{
+			Show();
+		}
+		else
+		{
+			Hide();
+		}
+	}
 }

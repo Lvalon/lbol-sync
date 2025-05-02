@@ -158,13 +158,13 @@ public sealed class Koishi : EnemyUnit
 		switch (Next)
 		{
 		case MoveType.TripleShoot:
-			yield return AttackMove(GetMove(6), Gun1, Damage1, 3);
+			yield return AttackMove(GetMove(6), Gun1, Damage1, 3, isAccuracy: false, "Instant", withSpell: true);
 			break;
 		case MoveType.DoubleShoot:
-			yield return AttackMove(GetMove(7), Gun2, Damage2, 2);
+			yield return AttackMove(GetMove(7), Gun2, Damage2, 2, isAccuracy: false, "Instant", withSpell: true);
 			break;
 		case MoveType.ShootDefend:
-			yield return AttackMove(GetMove(8), Gun3, Damage1);
+			yield return AttackMove(GetMove(8), Gun3, Damage1, 1, isAccuracy: false, "Instant", withSpell: true);
 			yield return DefendMove(this, null, Defend);
 			break;
 		case MoveType.Spell:

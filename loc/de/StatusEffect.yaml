@@ -30,7 +30,10 @@ ExtraTurn:
     \ nach diesem Zug."
   Brief: '{OwnerName} erhält einen weiteren Zug, sobald der Zug endet.'
 Vampire:
-  Brief: '{OwnerName} erhält Leben in Höhe des ungeblockten Schadens. Furchteinflößend!'
+  Brief: '{OwnerName} heilt dieselbe Menge an Leben,. Furchteinflößend!
+
+    Verliert ein Feind durch diesen Angriff Leben, heilt {OwnerName} dieselbe Menge
+    Leben. Furchteinflößend!'
   Name: Vampir
   Description: '{OwnerName} erhält Leben in Höhe des ungeblockten Schadens. Furchteinflößend!'
 Poison:
@@ -45,6 +48,7 @@ MaoyuBlock:
 LoveGirlDamageIncrease:
   Description: Die Gefühle von {OwnerName} wurden erwidert. Sie erleidet {Rate}% mehr
     Schaden.
+  Name: Schmetterlinge im Bauch
 PhoneBillSe:
   Description: "{OwnerName} stiehlt {Level} <sprite=\"Point\" name=\"Gold\"> mit jedem\
     \ Anruf.\nWird {OwnerName} besiegt, erhalte {Count} <sprite=\"Point\" name=\"\
@@ -55,7 +59,7 @@ AbsorbPower:
   Description: '{OwnerName} erhält am Ende des Zuges {Level} |Feuerkraft|.'
 DeathPoison:
   Description: Wird {OwnerName} besiegt, erhält {PlayerName} {Level} |Gift|.
-  Name: Todesgift
+  Name: Tödliches Gift
 AbsorbSpirit:
   Description: '{OwnerName} erhält am Ende des Zuges {Level} |Geist|.'
   Name: Blaue Kugel
@@ -80,14 +84,21 @@ EnemyLarva:
     {Level} |Gift|.
 EnemyDayaojing:
   Description: 'Am Ende des Zuges erhält {OwnerName} {Level} Leben.'
+  Name: Daiyouseis Unterstützung
 EnemyLily:
   Description: Die Aktionen von {OwnerName} werden verstärkt.
+  Name: Ankündigung von Lily White
 ShenlingGold:
   Name: Geschenk des Reichtums
+  Description: Wenn {OwnerName} besiegt wird, erhält {PlayerName} {Level} <sprite="Point"
+    name="Gold">.
 ShenlingHp:
   Name: Geschenk der Eleganz
+  Description: Wenn {OwnerName} besiegt wird, erhält {PlayerName} {Level} maximales
+    Leben.
 Appliance:
   Name: Haushaltsgerät
+  Description: '{OwnerName} ist immun gegen |Geschwächt| und |Verwundbar|.'
 Emi:
   Description: "{OwnerName} kann {Duration:plural one='bis zum Ende des Zuges' other='für\
     \ die nächsten % Züge'} keine Aktionen durchführen."
@@ -101,13 +112,19 @@ LouguanJianSe:
     |Anvisieren|.
 KokoroXi:
   Name: Freude
+  Description: Beschwöre ein |Menreiki|, nachdem {OwnerName} eine Aktion durchgeführt
+    hat. (Bereits geschehen)
 KokoroDarkPower:
   Name: Ansammlung Dunkler Emotionen
+  Description: "{OwnerName} wird zusätzlichen Schaden mit ihrer nächsten |Zauberkarte|\
+    \ verursachen.\nErhöht sich, wenn {PlayerName} einen negativen Effekt erhält."
 FlatPeach:
   Name: Himmlischer Pfirsich
   Description: Jedes Mal, wenn {OwnerName} Schaden erleidet, erhält sie {Level} Leben.
 EnemyEnergy:
   Name: Energie
+  Description: '{OwnerName} erhält für jeden Schaden die gleiche Menge an <sprite="Point"
+    name="Power">. Wird verwendet, um |Zauberkarten| zu verwenden.'
 YuyukoDeath:
   Description: "{OwnerName} verliert {Level} Leben am Ende des Zuges.\n{OwnerName}\
     \ kann kein Leben erhalten."
@@ -125,6 +142,7 @@ MirrorImage:
   Name: Spiegelbild
 SingleJiandaoSe:
   Name: Riesige Scherenklinge
+  Description: Jedes Mal, wenn {PlayerName} eine Karte spielt, erleide {Level} Schaden.
 ReimuFestivalSe:
   Brief: 'Zu Beginn des Zuges erhält {PlayerName} |Temporäre Feuerkraft|.'
   Description: 'Zu Beginn des Zuges erhält {PlayerName} {Level} |Temporäre Feuerkraft|.'
@@ -135,15 +153,21 @@ ReimuShrineSe:
 ReimuFreeAttackSe:
   Brief: Die nächsten Angriffskarten kosten {Mana}.
   Name: Flüchtige Fantasie
+  Description: Die {Level:plural one='nächste Angriffskarte' other='nächsten % Angriffskarten'}
+    kosten {Mana}.
 SolarSystemSe:
   Name: Orrerys Sonne
-  Brief: '{PlayerName} erhält |Ladung| zu Beginn des Zuges.'
+  Brief: 'Zu Beginn deines Zuges erhält {PlayerName} |Aufladungen|.'
+  Description: Zu Beginn deines Zuges erhält {PlayerName} {Level} |{Level:plural one='Aufladung'
+    other='Aufladungen'}|.
 PotionBaseDamageSe:
   Description: '|Instabile Tränke| verursachen {Level} mehr Schaden.'
   Name: Explosive Komponenten
   Brief: '|Instabile Tränke| verursachen mehr Schaden.'
 PoisonPotionSe:
   Name: Hexenkessel
+  Description: Jedes Mal, wenn ein |Instabiler Trank| aktiviert wird, verursache zusätzlich
+    {Level} |Gift|.
 TurnStartDontLoseBlock:
   Description: "{OwnerName} verliert kein |Block| zu Beginn {Level:plural one='des\
     \ nächsten Zuges' other='der nächsten % Züge'}."
@@ -216,8 +240,12 @@ FirepowerIsJustice:
   Description: '{OwnerName} kann niemals weniger |Feuerkraft| haben als {PlayerName}.'
 KokoroYou:
   Name: Trauer
+  Description: '{PlayerName} erhält {Level} |Weak|, nachdem {OwnerName} eine Aktion
+    durchgeführt hat. (Bereits geschehen)'
 KokoroNu:
   Name: Wut
+  Description: Alle Feinde erhalten {Level} |Feuerkraft|, nachdem {OwnerName} eine
+    Aktion durchgeführt hat. (Bereits geschehen)
 TimeAuraSe:
   Name: Zeitimpuls
   Brief: "Füge am Ende deines Zuges allen Feinden Schaden zu.\nVerliere 1 Zeitimpuls\
@@ -232,6 +260,9 @@ MasterOfCollectionSe:
   Name: Meistersammler
 ChargingPotionSe:
   Name: Radioaktive Elemente
+  Brief: Jedes Mal, wenn ein |Instabiler Trank| aktiviert wird, erhalte |Aufladungen|.
+  Description: Jedes Mal, wenn ein |Instabiler Trank| aktiviert wird, erhalte {Level}
+    |Aufladung{Level:plural one='' other='en'}|.
 ColdPotionSe:
   Name: Kühlmittel
 TempFirepower:
@@ -315,6 +346,7 @@ Graze:
 CantDrawThisTurn:
   Brief: Es können bis zum Ende des Zuges keine Karten gezogen werden.
   Description: Es können bis zum Ende des Zuges keine Karten gezogen werden.
+  Name: Ziehsperre
 TimeIsLimited:
   Name: Zeitlimit
   Brief: Karten kosten mehr Mana bis zum nächsten feindlichen Zug.
@@ -326,8 +358,10 @@ NextTurnGainGraze:
 InterviewDone:
   Description: "{OwnerName} konnte die Wahrheit über den Vorfall ans Licht bringen!\n\
     Sie wird eine Spezialausgabe der Bunbunmaru Zeitung veröffentlichen."
+  Name: Interview Abgeschlossen
 DreamServant:
   Description: '{OwnerName} kann keinen Schaden erleiden.'
+  Name: Traumbewohner
 AutoQumobangSe:
   Description: "Zu Beginn des Zuges, ziehe {Level} Karte{Level:plural one='' other='n'}\
     \ mehr.\nVerbleibende Züge: {Count}"
@@ -335,35 +369,46 @@ AutoQumobangSe:
 EnemyVulnerable:
   Description: '{PlayerName} erhält {Level} |Verwundbar| nachdem alle Feinde ihren
     Zug beendet haben.'
+  Name: Bevorstehendes Verwunden
 NextTurnGainBlock:
   Brief: '{OwnerName} erhält zu Beginn des nächsten Zuges |Block|.'
   Description: '{OwnerName} erhält zu Beginn des nächsten Zuges {Level} |Block|.'
-  Name: Zukünftiges Block
+  Name: Zukünftiger Block
 Servant:
   Name: Beschwörung
   Description: "Beschworene Feinde werden sofort besiegt, falls sie die letzten verbleibenden\
     \ Feinde sind.\nAuf diese Weise besiegten Feinde aktivieren keine Effekte."
 DeathVulnerable:
   Description: Wird {OwnerName} besiegt, erhält {PlayerName} {Level} |Verwundbar|.
+  Name: Heimsuchende Krankheit
 LoveGirlDamageReduce:
   Description: Die Gefühle von {OwnerName} wurden noch nicht erwidert. Sie erleidet
     {Rate}% weniger Schaden.
   Name: Anhaltende Reue
 KoishiUnknown:
   Name: Unberechenbar
+  Description: "Die Intentionen von {OwnerName} sind teilweise unklar.\nIntentionen\
+    \ werden durch weitere Stufen stärker versteckt."
 ScarletDestiny:
   Name: Scharlachrotes Schicksal
+  Description: "Nachdem {Limit} Karte{Limit:plural one='' other='n'} aktiviert wurden,\
+    \ beende den Zug von {PlayerName}.\nVerbleibende Karten: {Count}."
 LimitedDamage:
   Brief: '{OwnerName} kann pro Zug nur eine gewisse Menge an Schaden erleiden.'
   Description: '{OwnerName} kann nur bis zu {Limit} Schaden pro Zug erleiden. Verbleibender
     Schaden: {Count}.'
+  Name: Befreier der Gegenstände
 AmuletForCard:
   Name: Schutzfeld
   Description: Annulliert das Hinzufügen der nächsten {Level:plural one='Statuskarte'
     other='% Statuskarten'} und sendet die Karte {Level:plural one='' other='n'} ins
     |Exil|.
+  Brief: Annulliert das Hinzufügen der nächsten Statuskarten und sende die Karten
+    ins |Exil|.
 JunkoLily:
   Name: Mörderische Lilien
+  Description: Jedes Mal, wenn |Läuterndes Licht| aktiviert wird, verliert {PlayerName}
+    {Level} Leben.
 UpgradePotionSe:
   Brief: Am Ende deines Zuges, erhöhe den verursachten Schaden durch |Instabile Tränke|
     im Zieh- und Ablagestapel.
@@ -395,6 +440,7 @@ BailianFireSe:
     \ one='t' other='ben'} |Exil| und |Ätherisch|."
   Brief: "Zu Beginn deines Zuges, füge zufällige Fähigkeitskarten deiner Hand hinzu.\
     \ \nDie Karten |kosten temporär| {Mana} und haben |Exil| und |Ätherisch|."
+  Name: Hokkais Feuer
 MeilingAbilitySe:
   Name: Intensive Regenbogenfaust
   Description: '{PlayerName} erhält doppelt so viel |Feuerkraft| und |Temporäre Feuerkraft|.'
@@ -416,11 +462,14 @@ TodayYesterdaySe:
   Description: Jedesmal wenn {OwnerName} einen Angriff |ausweicht|, erhält sie {Level}
     |Feuerkraft|.
   Brief: Jedesmal wenn {OwnerName} einen Angriff |ausweicht|, erhält sie |Feuerkraft|.
+  Name: Gensokyo, Vergangenheit und Gegenwart
 BladePowerSe:
-  Description: Jedesmal wenn |Wurfmesser| gespielt wird, füge {Level} zufällige Angriffskarte{Level:plural
-    one='' other='n'} deiner Hand hinzu. Die Karte{Level:plural one='' other='n'}
-    |koste{Level:plural one='t' other='n'} temporär| {Mana} und ha{Level:plural one='t'
-    other='ben'} |Exil| und |Ätherisch|.
+  Description: Jedes Mal, wenn ein |Wurfmesser| aktiviert wird, füge {Level} zufällige
+    Angriffskarte{Level:plural one='' other='n'} deiner Hand hinzu. Die Karte{Level:plural
+    one='' other='n'} |koste{Level:plural one='t' other='n'} temporär| {Mana} und
+    ha{Level:plural one='t' other='ben'} |Exil| und |Ätherisch|.
+  Brief: Jedes Mal, wenn ein |Wurfmesser| aktiviert wird, füge zufällige Angriffskarten
+    deiner Hand hinzu. Die Karten |kosten temporär| {Mana} und haben |Exil| und |Ätherisch|.
 RainbowMarketSe:
   Name: Lunar-Regenbogenmarkt
 KokoroDanceSe:
@@ -428,10 +477,10 @@ KokoroDanceSe:
 YonglinUpgradeSe:
   Name: Mondhasen Duft
 CommonFireSe:
-  Description: Nachdem eine gewöhnliche Karte gespielt wurde erhält {OwnerName} {Level}
-    |Temporäre Feuerkraft|.
-  Brief: Nachdem eine gewöhnliche Karte gespielt wurde erhält {OwnerName} |Temporäre
-    Feuerkraft|.
+  Description: '{OwnerName} erhält {Level} |Temporäre Feuerkraft|, nachdem eine Gewöhnliche
+    Karte gespielt wurde.'
+  Brief: '{OwnerName} erhält |Temporäre Feuerkraft|, nachdem eine Gewöhnliche Karte
+    gespielt wurde.'
 DeathExplodeCount:
   Name: Rachekugel
 DeathExplodeNotCount:
@@ -442,12 +491,16 @@ SuwakoHex:
   Description: Zu Beginn deines Zuges wird eine zufällige Karte in deiner Hand |Verhext|
     und dadurch nutzlos.
   Name: Hex
+  ExtraDescription: "Zu Beginn deines Zuges wird eine zufällige Karte auf deiner Hand\
+    \ |verhext|.\n(Dieser Effekt wurde bereits verwendet und erneuert sich, nachdem\
+    \ {OwnerName} eine Aktion durchgeführt hat.)"
 Curiosity:
   Description: Jedes Mal, wenn {PlayerName} eine |Talentkarte| spielt, erhält {OwnerName}
     {Level} |Feuerkraft|.
+  Name: Ich bin neugierig!
 MadokaBowSe:
   Description: Erhalte am Ende des Zuges {Level} zufällige Statuskarten, mische die
-    Hälfte in den Ziehstapel und lege den Rest in den Ablagestapel.
+    Hälfte in deinen Ziehstapel und lege den Rest in deinen Ablagestapel.
 QiannianShenqiSe:
   Name: Pyramidenförmiges Puzzle
   Description: "{PlayerName} kann nicht mehr als {Limit} Karten pro Zug ziehen.\n\
@@ -458,10 +511,12 @@ JiangshenSe:
 FreeFlySe:
   Description: Zu Beginn deines Zuges erhält {PlayerName} {Level} {Mana}.
   Brief: Zu Beginn deines Zuges erhält {PlayerName} {Level} {Mana}.
+  Name: Freiflug
 DanceAroundLakeSe:
   Brief: Jedes Mal, wenn eine Karte ins |Exil| gelegt wird, ziehe Karten.
   Description: Jedes Mal, wenn eine Karte ins |Exil| gelegt wird, ziehe {Level} Karte{Level:plural
     one='' other='n'}.
+  Name: Tanz am Seeufer
 EvilTuiZhiSe:
   Brief: Die nächsten Angriffskarten in diesem Zug aktivieren sich zweimal.
   Description: Die {Level:plural one='nächste Angriffskarte' other='nächsten % Angriffskarten'}
@@ -489,11 +544,14 @@ YinyangXueyinSe:
     Feuerkraft| und |Temporärer Geist|.
   Description: Nachdem eine |Yin-Yang Kugel| gespielt wurde erhält {PlayerName} {Level}
     |Temporäre Feuerkraft| und |Temporärer Geist|.
+  Name: Yin-Yang Rune
 YouxiangMoonSe:
   Description: Zu Beginn deines Zuges erhält {PlayerName} {Level} {Mana}.
 PerfectServantWSe:
   Description: Zu Beginn des nächsten Zuges, |senke vorübergehend die Kosten| aller
     Karten auf deiner Hand um {Level} zufälliges Mana.
+  Brief: Zu Beginn des nächsten Zuges |kosten temporär| alle Karten auf der Hand eine
+    zufällige Menge Mana weniger.
 MihuanJackSe:
   Description: Zu Beginn deines Zuges erhält {PlayerName} {Level} |Zeitimpuls{Level:plural
     one='' other='e'}|.
@@ -504,10 +562,17 @@ DrawPhaseAddKnife:
   Brief: Ziehe keine Karten zu Beginn des Zuges, füge stattdessen |Wurfmesser| deiner
     Hand hinzu.
 BrokenTimelineSe:
-  Description: Zu Beginn deines nächsten Zuges, erhalte kein Mana von deinem Basismana.
+  Description: Zu Beginn deines nächsten Zuges erhält {PlayerName} kein Mana von der
+    Manabasis.
   Name: Kaputte Zeitlinie
+  Brief: Zu Beginn deines nächsten Zuges erhält {PlayerName} kein Mana von der Manabasis.
+  ExtraDescription: "Zu Beginn deines nächsten Zuges erhält {PlayerName} kein Mana\
+    \ von der Manabasis.\n{SelfName} ist inaktiv und wird erst entfernt, nachdem dieser\
+    \ Effekt aktiviert wurde."
 AutoKnifeSe:
   Name: Verhextes Silbermesser
+  Brief: Alle |Wurfmesser| haben |Automatisches Exil|.
+  Description: Alle |Wurfmesser| haben |Automatisches Exil|.
 IceMatrixSe:
   Brief: Jedes Mal, wenn {PlayerName} einem Feind |Kälte| zufügt, erhalte |Eisrüstung|.
   Description: Jedes Mal, wenn {PlayerName} einem Feind |Kälte| zufügt, erhalte {Level}
@@ -525,6 +590,10 @@ EvilMaidDoubleAttack:
   Name: Teuflische Kräfte
 SpecialClockSe:
   Name: Spezielle Stoppuhr
+  Description: Zu Beginn deines Zuges, werfe {Level:plural one='eine Karte' other='bis
+    zu % Karten'} ab und ziehe die gleiche Menge nach.
+  Brief: Zu Beginn deines Zuges, werfe eine gewisse Anzahl an Karten ab und ziehe
+    die gleiche Menge nach.
 DangerousMagicianSe:
   Name: Gefährliche Illusionistin
   Description: Jedes Mal, wenn ein |Wurfmesser| aktiviert wird, erhält {PlayerName}
@@ -540,6 +609,9 @@ SakuyaInvestigateSe:
   Brief: Zu Beginn deines Extrazuges, füge allen Feinden |Anvisieren| zu.
 SilverBladeSe:
   Name: Silberdimension
+  Brief: Jedes Mal, wenn eine Angriffskarte aktiviert wird, erhalte |Barriere|.
+  Description: Jedes Mal, wenn eine Angriffskarte aktiviert wird, erhalte {Level}
+    |Barriere|.
 StopTimeSe:
   Name: Eingefrorene Zeit
 TimeMagicSe:
@@ -559,11 +631,13 @@ ReverseJiejieSe:
 PowerByDefense:
   Description: Jedes Mal, wenn eine Verteidigungskarte gespielt wird, erhält {OwnerName}
     {Level} |Feuerkraft|.
+  Name: Unbeugsamer Schild
 EnemyTuanzi:
   Name: Leckere Dango
   Description: Am Ende des Zuges erhält {OwnerName} {Level} Leben.
 DoremyLevel:
   Name: Traumstufe
+  Description: Je tiefer der Traum, desto stärker werden die Attacken von {OwnerName}.
 DreamMaster:
   Name: Erschaffer der Träume
   Description: '{OwnerName} ist die Herrscherin der Träume.'
@@ -580,12 +654,16 @@ HuanxiangBlockSe:
   Brief: Jedes Mal, wenn eine Karte ins |Exil| gelegt wird, erhält {PlayerName} |Block|.
   Description: Jedes Mal, wenn eine Karte ins |Exil| gelegt wird, erhält {PlayerName}
     {Level} |Block|.
+  Name: Grenze der Fantasie
 DreamExpressSe:
   Name: Traum-Express
 MeihongPowerSe:
   Name: Die unsterbliche Flamme
 Sleep:
   Name: Verschlinger der Träume
+  Description: "Am Ende des Zuges wird die |Barriere| von {OwnerName} auf {Level}\
+    \ gesetzt.\n{OwnerName} wacht nach {Count} Zügen auf, sobald sie Schaden erleidet\
+    \ oder {Count} turns."
 Burst:
   Name: Durchbruch
   Brief: "Wenn {PlayerName} |Durchbruch| aktiviert, erhalte {Mana}.\nAlle Angriffe\
@@ -603,3 +681,195 @@ Charging:
 ReimuEvilTerminatorSe:
   Description: Jedes Mal, wenn ein Feind besiegt wurde, erhalte {Mana}.
   Brief: Jedes Mal, wenn ein Feind besiegt wurde, erhalte Mana.
+MeilingWaterSe:
+  Description: Zu Beginn des Zuges verliert {OwnerName} {Level} Leben.
+  Brief: Zu Beginn des Zuges verliert {OwnerName} Leben.
+YouxiangWakeSe:
+  Name: Frühaufsteher
+LoseSpiritSe:
+  Description: Zu Beginn deines Zuges verliert {PlayerName} {Level} |Geist|.
+  Brief: Zu Beginn deines Zuges verliert {PlayerName} |Geist|.
+  Name: Verlorener Federmantel
+LunaticTorch:
+  Name: Fackel des Wahnsinns
+  Description: "Die Fackel von {OwnerName} scheint in einem seltsamen Licht. Alle\
+    \ Feinde werden vom Wahnsinn getrieben.\n{PlayerName} erhält {Mana} zu Beginn\
+    \ des Zuges."
+RinAura:
+  Name: Loderndes Feuer
+EnemyMaid:
+  Name: Kasumis Aufräumarbeiten
+  Description: '{OwnerName} fügt am Ende des Zuges {Level} Schaden an {PlayerName}
+    zu.'
+TurnStartPurify:
+  Name: Zukünftiges Läutern
+  Description: "Zu Beginn deines nächsten Zuges erhält {PlayerName} {Level} |Läutern|.\n\
+    Entferne diesen Effekt am Ende des Zuges."
+RockHardAura:
+  Name: Schutz des Schlüsselsteins
+  Description: '{OwnerName} wird durch einen Schlüsselstein geschützt, Angriffsschaden
+    an Leben werden um {Level} reduziert.'
+KokoroRenzhen:
+  Name: Ernst
+  Description: Entferne alle |Dunklen Emotionen| und füge {PlayerName} für jede entfernte
+    |Dunkle Emotion| {Level} zusätzlichen Schaden zu, nachdem {OwnerName} eine Aktion
+    durchgeführt hat. (Bereits geschehen)
+EnemyEnergyNegative:
+  Description: "{OwnerName} hat <sprite=\"Point\" name=\"Power\"> verwendet.\nDieser\
+    \ Status wird nicht im Spiel angezeigt."
+  Name: Energieaufwand
+ShendengSe:
+  Name: Teekanne mit langem Ausguss
+  Description: Nachdem alle Feinde ihren Zug beendet haben, erhält {PlayerName} zufällig
+    {Level} |Geschwächt|, |Fragil| oder |Verwundbar|.
+InfinityGemsSe:
+  Name: Juwelenbesetzter Handschuh
+SakuraWandSe:
+  Name: Geflügelter Schlüssel
+  Description: '{OwnerName} kann zwei Mal so häufig angreifen.'
+BoliDajiejieSe:
+  Name: Große Hakurei Barriere
+MomentPowerSe:
+  Description: Jedes Mal, wenn {OwnerName} |Temporäre Feuerkraft| oder |Temporärer
+    Geist| erhält, konvertiere jeweils {Level} davon in |Feuerkraft| oder |Geist|
+    um.
+  Brief: Jedes Mal, wenn {OwnerName} |Temporäre Feuerkraft| oder |Temporärer Geist|
+    erhält, konvertiere jeweils einen Teil davon in |Feuerkraft| oder |Geist| um.
+SenluoJiejieSe:
+  Brief: Zu Beginn des Zuges sprengt {OwnerName} ihre gesamte |Barriere|.
+  Description: Zu Beginn des Zuges sprengt {OwnerName} ihre gesamte |Barriere|.
+BurstUpgrade:
+  Description: Erhöht den Schadensmultiplikator von |Durchbruch|.
+  Brief: Erhöht den Schadensmultiplikator von |Durchbruch|.
+BurstDrawSe:
+  Description: Wenn |Durchbruch| aktiviert wird, ziehe {Level:plural one='% Karte'
+    other='% Karten'}.
+  Brief: Wenn |Durchbruch| aktiviert wird, ziehe Karten.
+  Name: Blitzduel
+ScryBlockSe:
+  Name: Vorsatz
+Grace:
+  Description: '|Göttliche Gunst| erhöht sowohl |Feuerkraft| als auch |Geist| und
+    wird entfernt, sobald eine Karte gespielt oder die |Zauberkarte| verwendet wird.'
+  Brief: '|Göttliche Gunst| erhöht sowohl |Feuerkraft| als auch |Geist| und wird entfernt,
+    sobald eine Karte gespielt oder die |Zauberkarte| verwendet wird.'
+  Name: Göttliche Gunst
+ReimuGraceSe:
+  Brief: Zu Beginn deines Zuges erhält {PlayerName} |Göttliche Gunst|.
+  Description: Zu Beginn deines Zuges erhält {PlayerName} {Level} |Göttliche Gunst|.
+ReimuSilenceSe:
+  Name: '"Fantasy-Siegel -Stille-"'
+SihunYuSe:
+  Description: Am Ende des Zuges lockt {OwnerName} weitere Feinde an.
+JunkoPurify:
+  Name: Läuterndes Licht
+  Description: Jedes Mal, wenn {PlayerName} eine Karte spielt, |Purify| {Level}.
+LightingModule:
+  Name: Blitzmodul
+  Description: Jedes Mal, wenn {OwnerName} einen Angriff landet, füge {Level} |Glamouröses
+    Sternenlicht| deinem Ziehstapel hinzu.
+AccuracyModule:
+  Description: Die Angriffe von {OwnerName} sind |Präzise|.
+DragonBallSe:
+  Description: 'Zu Beginn des Zuges, erfülle den |Wunsch| von {OwnerName}: {PlayerName}
+    verliert das Spiel.'
+ColdHeartedSe:
+  Name: Kaltblütig
+  Brief: "|Eislanze| verursacht an Feinden mit |Kälte| dreifachen Schaden.\nAm Endes\
+    \ des Zuges verliert {OwnerName} den Effekt von |Kaltblütig|."
+  Description: "|Eislanze| verursacht an Feinden mit |Kälte| dreifachen Schaden.\n\
+    Am Endes des Zuges verliert {OwnerName} den Effekt von |Kaltblütig|."
+FriendDrawSe:
+  Description: "Jedes Mal, wenn ein |Verbündeter| eine |a:Aktive Fähigkeit| oder eine\
+    \ |u:Ultimative Fähigkeit| aktiviert, ziehe {Level} Karte{Level:plural one=''\
+    \ other='n'}.\nJedes Mal, wenn eine |u:Ultimative Fähigkeit| aktiviert wird, erhalte\
+    \ {Level} zufälliges Mana."
+  Brief: "Jedes Mal, wenn ein |Verbündeter| eine |a:Aktive Fähigkeit| oder eine |u:Ultimative\
+    \ Fähigkeit| aktiviert, ziehe Karten.\nJedes Mal, wenn eine |u:Ultimative Fähigkeit|\
+    \ aktiviert wird, erhalte zufälliges Mana."
+SakuyaKillerSe:
+  Name: Mörder bei Nacht und Nebel
+  Description: Am Ende deines Zuges, nachdem {PlayerName} einen Feind besiegt hat,
+    füge {Level} |Wurfmesser| deinem Ziehstapel hinzu.
+  Brief: Am Ende deines Zuges, nachdem {PlayerName} einen Feind besiegt hat, füge
+    |Wurfmesser| deinem Ziehstapel hinzu.
+KnifeDamageUpSe:
+  Description: '|Wurfmesser| verursachen {Level} mehr Schaden.'
+  Brief: '|Wurfmesser| verursachen mehr Schaden.'
+Cold:
+  Name: Kälte
+  Description: "Zu Beginn des Zuges verliert {OwnerName} {BaseDamage} Leben und |Kälte|.\n\
+    Jedes Mal, wenn erneut |Kälte| zugefügt wird, verliert {OwnerName} {StackMultiply}\
+    \ Mal so viel Leben. ({StackDamage} Leben.)"
+  Brief: "Zu Beginn des Zuges verliert {OwnerName} {BaseDamage} Leben und |Kälte|.\n\
+    Jedes Mal, wenn erneut |Kälte| zugefügt wird, verliert {OwnerName} zusätzliches\
+    \ Leben."
+LongLight:
+  Description: '{OwnerName} scheint wie ein Stern! Ihre Statuskarten sind mächtiger.'
+EnemyLockedOn:
+  Name: Bevorstehendes Anvisieren
+  Description: '{PlayerName} erhält {Level} |Anvisieren| nachdem alle Feinde ihren
+    Zug beendet haben.'
+PurifyModule:
+  Name: Läuterungsmodul
+  Description: Jedes Mal, wenn {OwnerName} einen Angriff landet, erhält {PlayerName}
+    {Level} |Läutern| zu Beginn deines nächsten Zuges.
+UseCardToLoseGame:
+  Name: Kurze Lebenserwartung
+  Description: Nachdem {Count} weitere {Count:plural one='Karte gespielt wurde' other='Karten
+    gespielt wurden'}, verliere das Spiel.
+  Brief: Nachdem eine gewisse Anzahl an Karten gespielt wurde, verliere das Spiel.
+NextTurnLoseGame:
+  Description: Zu Beginn deines nächsten Zuges, verliere das Spiel.
+  Brief: Zu Beginn deines nächsten Zuges, verliere das Spiel.
+KoishiDnaSe:
+  Name: Defekte DNA
+ButterflyDreamSe:
+  Name: Schmetterlingstraum
+  Brief: Zu Beginn deines Zuges, füge |p:vollkommen zufällige| Seltene Karten deiner
+    Hand hinzu. Diese Karten haben |Exil|, |Ätherisch| und farbige Manakosten können
+    mit allen Farben bezahlt werden.
+  Description: Zu Beginn deines Zuges, füge {Level} |p:vollkommen zufällige| Seltene
+    Karte{Level:plural one='' other='n'} deiner Hand hinzu. Diese {Level:plural one='Karte
+    hat' other='Karten haben'} |Exil|, |Ätherisch| und farbige Manakosten können mit
+    allen Farben bezahlt werden.
+KoishiPhoneSe:
+  Name: Erschreckend süßer Anruf
+  Brief: "Jedes Mal, wenn eine Angriffskarte aktiviert wird, führe |Folgeangriffe|\
+    \ aus.\nFalls sich keine |Folgeaktionskarten| in deinem Ziehstapel befinden, wird\
+    \ |Klingelndes Telefon| als |Folgeaktion| verwendet."
+  Description: "Jedes Mal, wenn eine Angriffskarte aktiviert wird, führe {Level} |Folgeangriff{Level:plural\
+    \ one='' other='e'}| aus.\nFalls sich keine |Folgeaktionskarten| in deinem Ziehstapel\
+    \ befinden, wird |Klingelndes Telefon| als |Folgeaktion| verwendet."
+MoreDraw:
+  Name: Hingabe des Lehrers
+CloseEyeSe:
+  Name: Geschlossenes Auge
+BailianBlackSe:
+  Description: Alle Verteidigungs-, Fähigkeits- und Statuskarten erhalten |Exil|.
+    Die betroffenen Karten kosten {Mana}.
+  Brief: Alle Verteidigungs-, Fähigkeits- und Statuskarten erhalten |Exil|. Die betroffenen
+    Karten kosten {Mana}.
+ShannvAbilitySe:
+  Name: Unerklärliches Fieber
+  Description: Am Ende deines Zuges fügt {PlayerName} allen Feinden {Level} |Gift|
+    zu.
+  Brief: Am Ende deines Zuges fügt {PlayerName} allen Feinden |Gift| zu.
+UpgradeAllHandSe:
+  Brief: Zu Beginn deines nächsten Zuges werden alle Karten auf deiner Hand |aufgewertet|.
+  Description: Zu Beginn deines nächsten Zuges werden alle Karten auf deiner Hand
+    |aufgewertet|.
+GrimoireStudySe:
+  Description: Am Ende des Zuges, füge |Regenbogen| deiner Hand hinzu.
+  Name: Dunkles Grimoire
+  Brief: Am Ende des Zuges, füge |Regenbogen| deiner Hand hinzu.
+YukariFlyObjectSe:
+  Description: Zu Beginn deines nächsten Zuges fügt {PlayerName} dem Feind mit den
+    meisten Leben {Level} Schaden zu.
+KoishiUltimateSe:
+  Description: Zu Beginn deines Zuges, aktiviere die {Level:plural one='oberste Karte'
+    other='obersten % Karten'} in deinem Ziehstapel.
+  Name: Das wahre Selbst
+  Brief: Zu Beginn deines Zuges, aktiviere die obersten Karten in deinem Ziehstapel.
+FrozenThroneSe:
+  Name: Gefrorener Thron

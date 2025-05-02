@@ -1597,7 +1597,7 @@ LunaFriend:
   Name: 静かなる月の光、ルナ
   Description: '{FriendP}{Block}|ブロック|を得る。'
   ExtraDescription1: '{FriendA}ランダムな敵に{Damage}ダメージを{Value1}回与える。'
-  FlavorText: 静かに調査しよう。声が出るやつはいらない。
+  FlavorText: 静かな調査に声は不要。
   ExtraDescription3: '{FriendU}|天衣無縫|{Value2}を得る。'
 StarFriend:
   Name: 降り注ぐ星の光、スター
@@ -1682,7 +1682,7 @@ FairyTree:
   Name: 妖精の家
   Description: 'パートナーカードを使用して|パートナー|を召喚する度、|ブロック|{Value1}を得る。'
 SummerParty:
-  Name: 冰爽なるパーティー
+  Name: 清涼なるパーティー
   Description: "|フロストアーマー|{Value1}を得る。\n手札の全ての|パートナー|は|支援度|{Value2}を得る。"
 MoreFriends:
   Name: 社交的な妖精
@@ -1778,7 +1778,7 @@ DeepFreeze:
 IceBlock:
   Name: アイスブロック
   Description: "1ターンの間{PlayerName}はライフを失わない。\n全ての|ブロック|、|バリア|、|グレイズ|を失う。\n全ての手札を1ターン|保留|し、{PlayerName}のターンを終了する。"
-  FlavorText: この後「Greater Invisibility」を唱えて戦闘から離脱する。
+  FlavorText: 手札に「アイスボルト」と「氷槍術」の準備はいいか？
 ColdChain:
   Description: 山札から最大{Value1}枚のカードを選んで手札に加える。
   Name: コールドチェーン
@@ -2061,7 +2061,7 @@ PerfectCrime:
 PatchouliFriend:
   Description: '{FriendP}ランダムな{PassiveColor}個のマナを|彩色|マナに変換する。'
   ExtraDescription1: '{FriendA}|火力|{Value1}と|霊力|{Value1}を得る。<sprite="Point" name="Power">{Power}を得る。'
-  ExtraDescription2: '{FriendA2}|ポーション|{Value2}枚を手札に加える。'
+  ExtraDescription2: '{FriendA2}|ポーション|を{Value2}枚手札に加える。'
   Name: 七曜の錬金術師、パチュリー
   FlavorText: 混ぜて混ぜてかき混ぜる。
 MeilingFriend:
@@ -2246,7 +2246,8 @@ YonglinDraw:
   Description: カードを{Value1}枚引く。それらの|臨時コスト|を{Mana}下げる。
 QingeDraw:
   Name: タオ胎動
-  Description: "{Block}|ブロック|を得る。\nカードを{Value1}枚引く。引いたカードのうちマナコストの合計が1より大きい、または|禁止|を持つカードを捨てる。"
+  Description: "{Block}|ブロック|を得る。\nカードを{Value1}枚引く。引いたカードのうちマナコストの合計が1より大きいカードを捨てる。"
+  DetailText: '|禁止|を持つカードを引いた場合、それも捨てる。'
 HuiyinMoreDraw:
   Name: 伝道教示
   Description: ドローフェイズの時、カードを{Value1}枚多く引く。
@@ -2273,8 +2274,8 @@ ModuoluoSeasons:
   UpgradedDescription: "|火力|{Value1}を得る。\n|水沫|、|火焔|、|真夏の花|を手札上限に達するまでランダムに手札に加える。"
 QiannianShenqiCard:
   Name: 俺のターン
-  Description: "|e:ピラミッド型のパズル|の上限枚数に達してもカードを引くことができる。\n制限枚数を超えてカードを1枚引くごとにライフを{Value1}失う。\n\
-    この効果はこの戦闘中持続する。"
+  Description: "この戦闘中、|e:ピラミッド型のパズル|の上限枚数に達してもカードを引くことができる。\n制限枚数を超えてカードを1枚引くごとにライフを{Value1}失う。\n\
+    |消耗品【{DeckCounter}】|"
   FlavorText: ドロー！スペルカード！
 IceWing:
   Name: 氷の翼

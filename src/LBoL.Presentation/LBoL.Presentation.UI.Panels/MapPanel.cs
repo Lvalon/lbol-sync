@@ -224,7 +224,7 @@ public class MapPanel : UiPanel, IInputActionHandler
 		MapNodeWidget[,] mapNodeWidgets = _mapNodeWidgets;
 		foreach (MapNodeWidget mapNodeWidget in mapNodeWidgets)
 		{
-			if (mapNodeWidget != null && mapNodeWidget.Status == MapNodeWidget.WidgetStatus.Active)
+			if ((bool)mapNodeWidget && mapNodeWidget.Status == MapNodeWidget.WidgetStatus.Active)
 			{
 				mapNodeWidget.StartRootScaleTween();
 			}
@@ -292,7 +292,7 @@ public class MapPanel : UiPanel, IInputActionHandler
 		MapNodeWidget[,] mapNodeWidgets = _mapNodeWidgets;
 		foreach (MapNodeWidget mapNodeWidget in mapNodeWidgets)
 		{
-			if (mapNodeWidget != null && mapNodeWidget.Status == MapNodeWidget.WidgetStatus.Active)
+			if ((bool)mapNodeWidget && mapNodeWidget.Status == MapNodeWidget.WidgetStatus.Active)
 			{
 				mapNodeWidget.EndRootScaleTween();
 			}
@@ -406,7 +406,7 @@ public class MapPanel : UiPanel, IInputActionHandler
 		MapNodeWidget[,] mapNodeWidgets = _mapNodeWidgets;
 		foreach (MapNodeWidget mapNodeWidget in mapNodeWidgets)
 		{
-			if (!(mapNodeWidget == null) && !(mapNodeWidget == CurrentWidget) && mapNodeWidget.Status == MapNodeWidget.WidgetStatus.Active)
+			if ((bool)mapNodeWidget && !(mapNodeWidget == CurrentWidget) && mapNodeWidget.Status == MapNodeWidget.WidgetStatus.Active)
 			{
 				mapNodeWidget.SetButtonInactive();
 			}
@@ -514,7 +514,7 @@ public class MapPanel : UiPanel, IInputActionHandler
 		MapNodeWidget[,] mapNodeWidgets = _mapNodeWidgets;
 		foreach (MapNodeWidget mapNodeWidget2 in mapNodeWidgets)
 		{
-			if (mapNodeWidget2 == null)
+			if (!mapNodeWidget2)
 			{
 				continue;
 			}

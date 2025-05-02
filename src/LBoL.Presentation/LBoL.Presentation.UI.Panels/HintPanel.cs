@@ -168,7 +168,7 @@ public sealed class HintPanel : UiPanel<HintPayload>, IInputActionHandler
 			hintRightBg.gameObject.SetActive(value: true);
 			hintTopBg.gameObject.SetActive(value: true);
 			hintBottomBg.gameObject.SetActive(value: true);
-			if (payload.CopyedGameObject != null)
+			if ((bool)payload.CopyedGameObject)
 			{
 				_copyedGameObject = payload.CopyedGameObject;
 				_copyedGameObject.SetParent(RectTransform);

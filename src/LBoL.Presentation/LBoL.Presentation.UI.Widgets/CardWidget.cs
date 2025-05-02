@@ -504,6 +504,29 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		}
 	}
 
+	public void RefreshBgTextureForLoopOrder()
+	{
+		Card card = _card;
+		if (card != null && card.CardType != CardType.Tool && card.CardType != CardType.Misfortune)
+		{
+			IReadOnlyList<ManaColor> readOnlyList;
+			if (!card.IsPurified)
+			{
+				readOnlyList = card.Config.Colors;
+			}
+			else
+			{
+				IReadOnlyList<ManaColor> readOnlyList2 = new List<ManaColor>();
+				readOnlyList = readOnlyList2;
+			}
+			if (readOnlyList.Count == 2)
+			{
+				SetBgTexture(_card);
+				costWidget.SetCost(_card, _card.Zone == CardZone.Hand);
+			}
+		}
+	}
+
 	public static (Texture2D main, Texture2D sub) GetBgTexture(Card card)
 	{
 		if (card.CardType == CardType.Tool)
@@ -547,15 +570,24 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		}
 		if (readOnlyList3.Count == 2)
 		{
-			ManaColor manaColor = readOnlyList3[0];
-			ManaColor manaColor2 = readOnlyList3[1];
-			if (!_bgTextureTable.TryGetValue((manaColor, rarity, card.UseTransparentTexture), out var value4))
+			ManaColor firstOut;
+			ManaColor secondOut;
+			if (GameMaster.IsLoopOrder)
 			{
-				Debug.LogError($"Cannot find BG texture for '{manaColor}-{rarity}'");
+				ManaColors.GetLoopOrder(readOnlyList3[0], readOnlyList3[1], out firstOut, out secondOut);
 			}
-			if (!_bgTextureTable.TryGetValue((manaColor2, rarity, card.UseTransparentTexture), out var value5))
+			else
 			{
-				Debug.LogError($"Cannot find BG texture for '{manaColor2}-{rarity}'");
+				firstOut = readOnlyList3[0];
+				secondOut = readOnlyList3[1];
+			}
+			if (!_bgTextureTable.TryGetValue((firstOut, rarity, card.UseTransparentTexture), out var value4))
+			{
+				Debug.LogError($"Cannot find BG texture for '{firstOut}-{rarity}'");
+			}
+			if (!_bgTextureTable.TryGetValue((secondOut, rarity, card.UseTransparentTexture), out var value5))
+			{
+				Debug.LogError($"Cannot find BG texture for '{secondOut}-{rarity}'");
 			}
 			return (main: value4, sub: value5);
 		}
@@ -676,13 +708,13 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		}
 		else if (_card != null)
 		{
-			if (illustrator.gameObject != null)
+			if ((bool)illustrator.gameObject)
 			{
 				illustrator.gameObject.SetActive(settings.ShowIllustrator);
 			}
 			RefreshCardImage();
 		}
-		else if (illustrator.gameObject != null)
+		else if ((bool)illustrator.gameObject)
 		{
 			illustrator.gameObject.SetActive(value: false);
 		}
@@ -703,10 +735,10 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 			SetBgTexture(_card);
 			Sprite ownerSprite = GetOwnerSprite(_card);
 			cardOwnerIcon.sprite = ownerSprite;
-			cardOwnerIcon.gameObject.SetActive(ownerSprite != null);
+			cardOwnerIcon.gameObject.SetActive(ownerSprite);
 			Sprite typeSprite = GetTypeSprite(_card);
 			cardTypeIcon.sprite = typeSprite;
-			cardTypeIcon.gameObject.SetActive(typeSprite != null);
+			cardTypeIcon.gameObject.SetActive(typeSprite);
 			baseLoyaltyObj.SetActive(_card.CardType == CardType.Friend);
 			MarginAsFriend = _card.CardType == CardType.Friend && !NotReveal;
 			_shouldChangeImageWhenUpgrade = !_card.Config.UpgradeImageId.IsNullOrEmpty();

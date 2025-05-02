@@ -145,14 +145,12 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 
 	private IEnumerator ViewReward(RewardInteraction interaction)
 	{
-		ShowRewardContent showRewardContent = new ShowRewardContent();
-		showRewardContent.RewardType = RewardType.Other;
-		List<StationReward> list = new List<StationReward>();
-		foreach (Exhibit pendingExhibit in interaction.PendingExhibits)
+		ShowRewardContent showRewardContent = new ShowRewardContent
 		{
-			list.Add(StationReward.CreateExhibit(pendingExhibit));
-		}
-		showRewardContent.Rewards = list;
+			RewardType = RewardType.Other
+		};
+		List<StationReward> rewards = Enumerable.Select(interaction.PendingExhibits, StationReward.CreateExhibit).ToList();
+		showRewardContent.Rewards = rewards;
 		Show(showRewardContent);
 		UiManager.GetPanel<VnPanel>().SetNextButton(active: false);
 		nextButton.gameObject.SetActive(value: true);

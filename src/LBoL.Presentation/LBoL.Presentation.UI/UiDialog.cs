@@ -1,4 +1,6 @@
 using System.Collections;
+using LBoL.Core;
+using LBoL.Presentation.InputSystemExtend;
 using UnityEngine;
 
 namespace LBoL.Presentation.UI;
@@ -7,6 +9,14 @@ public abstract class UiDialog<TPayload> : UiDialogBase
 {
 	public void Show(TPayload payload)
 	{
+		if (!enableGamepadInputInTransitionIn)
+		{
+			Singleton<GamepadNavigationManager>.Instance.SetAvailable(value: false);
+		}
+		else
+		{
+			Singleton<GamepadNavigationManager>.Instance.AddPanel(this);
+		}
 		UiManager.ShowDialogCheck(this);
 		KillTransitionOut();
 		OnShowing(payload);
@@ -37,6 +47,14 @@ public abstract class UiDialog<TPayload> : UiDialogBase
 
 	public void Hide(bool transition)
 	{
+		if (!enableGamepadInputInTransitionIn)
+		{
+			Singleton<GamepadNavigationManager>.Instance.SetAvailable(value: false);
+		}
+		else
+		{
+			Singleton<GamepadNavigationManager>.Instance.AddPanel(this);
+		}
 		UiManager.HideDialogCheck(this);
 		KillTransitionIn();
 		IsVisible = false;

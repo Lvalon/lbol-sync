@@ -22,6 +22,8 @@ public struct ManaGroup : IEquatable<ManaGroup>
 
 	public static readonly List<string> HybridColorShortNames = new List<string> { "HWU", "HWB", "HWR", "HWG", "HUB", "HUR", "HUG", "HBR", "HBG", "HRG" };
 
+	public static readonly List<string> HybridColorShortNamesLoopOrder = new List<string> { "HWU", "HWB", "HRW", "HGW", "HUB", "HUR", "HGU", "HBR", "HBG", "HRG" };
+
 	public static readonly List<List<ManaColor>> HybridColors = new List<List<ManaColor>>
 	{
 		new List<ManaColor>

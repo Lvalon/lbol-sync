@@ -6,6 +6,7 @@ using LBoL.Core;
 using LBoL.Core.SaveData;
 using LBoL.EntityLib.Adventures;
 using LBoL.EntityLib.Stages.NormalStages;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.Dialogs;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
@@ -73,7 +74,11 @@ public class MainMenuPanel : UiPanel
 
 	private bool _isLogoState = true;
 
+	private CanvasGroup canvasGroup;
+
 	private static bool _needSkipLogo;
+
+	public bool IsEarlyAccessShowing => earlyAccessHint.activeSelf;
 
 	public bool IsMainMenuGourp => mainMenuButtonGroup.gameObject.activeSelf;
 
@@ -93,18 +98,19 @@ public class MainMenuPanel : UiPanel
 
 	public void Awake()
 	{
+		canvasGroup = GetComponent<CanvasGroup>();
 		versionText.text = VersionInfo.Current.Version;
 		earlyAccessReturn.onClick.AddListener(() =>
 		{
-			earlyAccessHint.SetActive(value: false);
+			UI_SwitchEarlyAccessHint(isOn: false);
 		});
 		earlyAccessBackButton.onClick.AddListener(() =>
 		{
-			earlyAccessHint.SetActive(value: false);
+			UI_SwitchEarlyAccessHint(isOn: false);
 		});
 		earlyAccessButton.onClick.AddListener(() =>
 		{
-			earlyAccessHint.SetActive(value: true);
+			UI_SwitchEarlyAccessHint(isOn: true);
 		});
 		earlyAccessHint.SetActive(value: false);
 		discordButton.onClick.AddListener(() =>
@@ -214,6 +220,7 @@ public class MainMenuPanel : UiPanel
 				{
 					currentGroup.GetChild(j).GetComponent<MainMenuButtonWidget>().enabled = true;
 				}
+				GamepadNavigationManager.RefreshSelection();
 			}));
 		}
 		transform.GetComponent<CanvasGroup>().alpha = 1f;
@@ -341,6 +348,12 @@ public class MainMenuPanel : UiPanel
 			Buttons = DialogButtons.ConfirmCancel,
 			OnConfirm = GameMaster.QuitGame
 		});
+	}
+
+	public void UI_SwitchEarlyAccessHint(bool isOn)
+	{
+		earlyAccessHint.SetActive(isOn);
+		GamepadNavigationManager.RefreshSelection();
 	}
 
 	public void UI_ShowProfilePanel()

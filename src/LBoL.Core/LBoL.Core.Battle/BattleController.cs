@@ -388,7 +388,19 @@ public class BattleController
 
 	public int HideEnemyIntentionLevel { get; set; }
 
-	public bool HideEnemyIntention => HideEnemyIntentionLevel > 0;
+	public bool ShowEnemyIntentionByEnemyTurn { get; set; }
+
+	public bool HideEnemyIntention
+	{
+		get
+		{
+			if (HideEnemyIntentionLevel > 0)
+			{
+				return !ShowEnemyIntentionByEnemyTurn;
+			}
+			return false;
+		}
+	}
 
 	public int FollowAttackFillerLevel { get; set; }
 
@@ -1179,27 +1191,37 @@ public class BattleController
 
 	internal void StartAllEnemyTurn()
 	{
-		RevealHiddenIntentions();
+		RevealHiddenIntentionsByEnemyTurn();
+	}
+
+	public void RevealHiddenIntentionsByEnemyTurn()
+	{
+		ShowEnemyIntentionByEnemyTurn = true;
+		foreach (EnemyUnit allAliveEnemy in AllAliveEnemies)
+		{
+			if (!allAliveEnemy.Intentions.Any((Intention i) => i.HiddenFinal))
+			{
+				continue;
+			}
+			foreach (Intention item in allAliveEnemy.Intentions.Where((Intention i) => i.HiddenFinal))
+			{
+				item.ShowByEnemyTurn = true;
+			}
+			allAliveEnemy.NotifyIntentionsChanged();
+		}
 	}
 
 	public void RevealHiddenIntentions()
 	{
 		foreach (EnemyUnit allAliveEnemy in AllAliveEnemies)
 		{
-			if (!allAliveEnemy.Intentions.Any((Intention i) => i.Hidden))
-			{
-				continue;
-			}
-			foreach (Intention intention in allAliveEnemy.Intentions)
-			{
-				intention.Hidden = false;
-			}
 			allAliveEnemy.NotifyIntentionsChanged();
 		}
 	}
 
 	internal void EndAllEnemyTurn()
 	{
+		ShowEnemyIntentionByEnemyTurn = false;
 	}
 
 	internal void StartEnemyTurn(EnemyUnit enemy)

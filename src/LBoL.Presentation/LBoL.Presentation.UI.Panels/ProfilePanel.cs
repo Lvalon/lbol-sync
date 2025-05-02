@@ -57,15 +57,15 @@ public class ProfilePanel : UiPanel, IInputActionHandler
 
 	public void Awake()
 	{
-		widget0.gameObject.AddComponent<Button>().onClick.AddListener(() =>
+		widget0.GetComponent<Button>().onClick.AddListener(() =>
 		{
 			OnProfileClicked(0, widget0);
 		});
-		widget1.gameObject.AddComponent<Button>().onClick.AddListener(() =>
+		widget1.GetComponent<Button>().onClick.AddListener(() =>
 		{
 			OnProfileClicked(1, widget1);
 		});
-		widget2.gameObject.AddComponent<Button>().onClick.AddListener(() =>
+		widget2.GetComponent<Button>().onClick.AddListener(() =>
 		{
 			OnProfileClicked(2, widget2);
 		});
@@ -140,26 +140,29 @@ public class ProfilePanel : UiPanel, IInputActionHandler
 		UiManager.PopActionHandler(this);
 	}
 
-	private void OnProfileClicked(int index, ProfileWidget widget)
+	public void OnProfileClicked(int index, ProfileWidget widget)
 	{
-		if (widget.Profile == null)
+		if (!nameInputRoot.activeSelf)
 		{
-			_clickedIndex = index;
-			_clickedWidget = widget;
-			inputField.text = "";
-			nameInputRoot.gameObject.SetActive(value: true);
-			_isCreate = true;
-			nameInputRoot.GetComponent<CanvasGroup>().interactable = true;
-			nameInputRoot.GetComponent<CanvasGroup>().DOFade(1f, 0.3f).From(0f);
-		}
-		else
-		{
-			widget0.gameObject.GetComponent<Button>().interactable = false;
-			widget1.gameObject.GetComponent<Button>().interactable = false;
-			widget2.gameObject.GetComponent<Button>().interactable = false;
-			GameMaster.SelectProfile(index);
-			UiManager.GetPanel<MainMenuPanel>().RefreshProfile();
-			Hide();
+			if (widget.Profile == null)
+			{
+				_clickedIndex = index;
+				_clickedWidget = widget;
+				inputField.text = "";
+				nameInputRoot.gameObject.SetActive(value: true);
+				_isCreate = true;
+				nameInputRoot.GetComponent<CanvasGroup>().interactable = true;
+				nameInputRoot.GetComponent<CanvasGroup>().DOFade(1f, 0.3f).From(0f);
+			}
+			else
+			{
+				widget0.gameObject.GetComponent<Button>().interactable = false;
+				widget1.gameObject.GetComponent<Button>().interactable = false;
+				widget2.gameObject.GetComponent<Button>().interactable = false;
+				GameMaster.SelectProfile(index);
+				UiManager.GetPanel<MainMenuPanel>().RefreshProfile();
+				Hide();
+			}
 		}
 	}
 
@@ -173,7 +176,7 @@ public class ProfilePanel : UiPanel, IInputActionHandler
 		{
 			UiManager.GetDialog<MessageDialog>().Show(new MessageContent
 			{
-				TextKey = "InvalidProfileName",
+				TextKey = "GamepadUnfinishedText",
 				Buttons = DialogButtons.Confirm
 			});
 			return;
@@ -292,6 +295,10 @@ public class ProfilePanel : UiPanel, IInputActionHandler
 		{
 			ConfirmInput();
 		}
+		else if (deleteConfirmPanel.activeSelf)
+		{
+			OnProfileDeleteConfirm();
+		}
 	}
 
 	void IInputActionHandler.OnCancel()
@@ -299,6 +306,10 @@ public class ProfilePanel : UiPanel, IInputActionHandler
 		if (nameInputRoot.activeSelf)
 		{
 			CancelInput();
+		}
+		else if (deleteConfirmPanel.activeSelf)
+		{
+			OnProfileDeleteCancel();
 		}
 		else
 		{

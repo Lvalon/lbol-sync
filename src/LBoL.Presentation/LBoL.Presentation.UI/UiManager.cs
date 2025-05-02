@@ -141,6 +141,10 @@ public sealed class UiManager : MonoBehaviour
 		}
 	}
 
+	public static bool HoveringRightClickInteractionElements { get; set; }
+
+	public event Action OnActionHandlerChanged;
+
 	private void Awake()
 	{
 		_instance = this;
@@ -155,6 +159,7 @@ public sealed class UiManager : MonoBehaviour
 		InputAction inputAction = inputActionMap2["Confirm"];
 		InputAction inputAction2 = inputActionMap2["Cancel"];
 		InputAction inputAction3 = inputActionMap2["Navigate"];
+		InputAction inputAction4 = inputActionMap2["RightClick"];
 		inputAction.performed += (InputAction.CallbackContext ctx) =>
 		{
 			TryGetInputHandler(ctx)?.OnConfirm();
@@ -162,6 +167,10 @@ public sealed class UiManager : MonoBehaviour
 		inputAction2.performed += (InputAction.CallbackContext ctx) =>
 		{
 			TryGetInputHandler(ctx)?.OnCancel();
+		};
+		inputAction4.canceled += (InputAction.CallbackContext ctx) =>
+		{
+			RightClicked();
 		};
 		inputAction3.performed += (InputAction.CallbackContext ctx) =>
 		{
@@ -219,8 +228,8 @@ public sealed class UiManager : MonoBehaviour
 		}
 		foreach (KeyValuePair<ManaColor, InputAction> item3 in _poolColor)
 		{
-			var (c, inputAction5) = item3;
-			inputAction5.performed += (InputAction.CallbackContext ctx) =>
+			var (c, inputAction6) = item3;
+			inputAction6.performed += (InputAction.CallbackContext ctx) =>
 			{
 				TryGetInputHandler(ctx, disableIfKeyboardDisabled: true)?.OnPoolMana(c);
 			};
@@ -379,6 +388,19 @@ public sealed class UiManager : MonoBehaviour
 		return result;
 	}
 
+	public IInputActionHandler TryGetInputHandler()
+	{
+		if (inputBlocker.gameObject.activeSelf)
+		{
+			return null;
+		}
+		if (!_actionHandlerStack.TryPeek(out var result))
+		{
+			return null;
+		}
+		return result;
+	}
+
 	public static void PushActionHandler(IInputActionHandler handler)
 	{
 		if (Instance._actionHandlerStack.TryPeek(out var result))
@@ -386,6 +408,7 @@ public sealed class UiManager : MonoBehaviour
 			result.Reset();
 		}
 		Instance._actionHandlerStack.Push(handler);
+		Instance.OnActionHandlerChanged?.Invoke();
 	}
 
 	public static void PopActionHandler(IInputActionHandler handler)
@@ -395,11 +418,13 @@ public sealed class UiManager : MonoBehaviour
 		{
 			Debug.LogError("[UiManager] ActionHandler top " + inputActionHandler.GetType().Name + " is not " + handler.GetType().Name);
 		}
+		Instance.OnActionHandlerChanged?.Invoke();
 	}
 
 	public static void ClearActionHandler()
 	{
 		Instance._actionHandlerStack.Clear();
+		Instance.OnActionHandlerChanged?.Invoke();
 	}
 
 	public static void EnterGameRun(GameRunController gameRun)
@@ -617,6 +642,7 @@ public sealed class UiManager : MonoBehaviour
 			UiManager instance = Instance;
 			await Instance.loadingScreen.Hide(duration);
 			instance.inputBlocker.SetActive(value: false);
+			Instance.OnActionHandlerChanged?.Invoke();
 			IsShowingLoading = false;
 		}
 	}
@@ -632,5 +658,13 @@ public sealed class UiManager : MonoBehaviour
 		RawImage rawImage = gameObject.AddComponent<RawImage>();
 		rawImage.raycastTarget = false;
 		return rawImage;
+	}
+
+	private void RightClicked()
+	{
+		if (!HoveringRightClickInteractionElements)
+		{
+			TryGetInputHandler().OnRightClickCancel();
+		}
 	}
 }

@@ -26,6 +26,15 @@ public class MainMenuButtonWidget : CommonButtonWidget
 
 	private float _localX;
 
+	private void OnDisable()
+	{
+		if (_highlight)
+		{
+			FadeOut(0f);
+			_highlight = false;
+		}
+	}
+
 	private void FadeIn(float duration)
 	{
 		_fadeTween.Kill();

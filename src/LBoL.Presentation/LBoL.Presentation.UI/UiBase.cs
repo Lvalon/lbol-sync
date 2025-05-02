@@ -1,4 +1,6 @@
 using Cysharp.Threading.Tasks;
+using LBoL.Core;
+using LBoL.Presentation.InputSystemExtend;
 using UnityEngine;
 
 namespace LBoL.Presentation.UI;
@@ -13,6 +15,9 @@ public abstract class UiBase : MonoBehaviour
 
 	[SerializeField]
 	private bool dontReverseOut;
+
+	[SerializeField]
+	protected bool enableGamepadInputInTransitionIn;
 
 	private bool _isTransitionIn;
 
@@ -91,13 +96,15 @@ public abstract class UiBase : MonoBehaviour
 		}
 	}
 
-	protected void OnTransitionInFinished()
+	protected virtual void OnTransitionInFinished()
 	{
 		_isTransitionIn = false;
 		OnShown();
+		Singleton<InputDeviceManager>.Instance.OnInputDeviceChanged.AddListener(OnInputDeviceChanged);
+		OnInputDeviceChanged(Singleton<InputDeviceManager>.Instance.CurrentInputDevice);
 	}
 
-	protected void OnTransitionOutFinished()
+	protected virtual void OnTransitionOutFinished()
 	{
 		_isTransitionOut = false;
 		if ((bool)gameObject)
@@ -105,5 +112,10 @@ public abstract class UiBase : MonoBehaviour
 			gameObject.SetActive(value: false);
 		}
 		OnHided();
+		Singleton<InputDeviceManager>.Instance?.OnInputDeviceChanged.RemoveListener(OnInputDeviceChanged);
+	}
+
+	public virtual void OnInputDeviceChanged(InputDeviceType inputDevice)
+	{
 	}
 }

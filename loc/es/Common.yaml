@@ -58,27 +58,27 @@ Game:
   KickerPrefer: Priorizar los costes de Estímulo
 Explain:
   Title: Nota
-  RollCard: "|Descubre Cartas a Través de las Recompensas de Cartas|\n\n Solo puedes\
+  RollCard: "|Descubre Cartas a Través de las Recompensas de Cartas|\n\nSolo puedes\
     \ encontrar ciertas cartas en las Recompensas de Cartas, si cumplen las siguientes\
-    \ características:\n 1: El coste de maná de la carta puede ser pagado usando el\
-    \ maná del |maná base|.\n 2: Si es una carta Única, solo puede ser encontrada\
-    \ si estas jugando como su personaje correspondiente, o si tienes una de sus |Exhibiciones\
-    \ Brillantes|.\n 3: Cada uno de los colores de la carta esta presente en tu |maná\
-    \ base|. Maná Filosofal no cuenta para esta regla.\n\n Por ejemplo, supongamos\
+    \ características:\n1: El coste de maná de la carta puede ser pagado usando el\
+    \ maná del |maná base|.\n2: Si es una carta Única, solo puede ser encontrada si\
+    \ estas jugando como su personaje correspondiente, o si tienes una de sus |Exhibiciones\
+    \ Brillantes|.\n3: Cada uno de los colores de la carta esta presente en tu |maná\
+    \ base|. Maná Filosofal no cuenta para esta regla.\n\nPor ejemplo, supongamos\
     \ que estás jugando como Reimu y obtienes |Grimorio Oscuro|, |Piedra Filosofal|\
     \ y |Mazo Milagroso| como Exhibiciones. |d:(Cambiaste tu Exhibicion Brillante\
-    \ con Eirin...)| \n El |maná base| tendría <sprite=\"ManaSprite\" name=\"W\"><sprite=\"\
+    \ con Eirin...)| \nEl |maná base| tendría <sprite=\"ManaSprite\" name=\"W\"><sprite=\"\
     ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\"\
     \ name=\"R\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"\
     P\"><sprite=\"ManaSprite\" name=\"C\">. Puedes encontrar cartas Únicas de Reimu\
-    \ y Marisa, ya que tienes el |Grimorio Oscuro|.\n\n En este caso, puedes encontrar\
+    \ y Marisa, ya que tienes el |Grimorio Oscuro|.\n\nEn este caso, puedes encontrar\
     \ una carta negra que cueste <sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\"\
     \ name=\"B\"> dado que puedes pagar <sprite=\"ManaSprite\" name=\"B\"><sprite=\"\
     ManaSprite\" name=\"P\"> para usarla. Sin embargo, |r:no puedes| encontrar una\
     \ carta negra y azul que cueste <sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\"\
     \ name=\"B\">, dado que no hay <sprite=\"ManaSprite\" name=\"U\"> en el |maná\
     \ base|, incluso si pudieras pagar <sprite=\"ManaSprite\" name=\"B\"><sprite=\"\
-    ManaSprite\" name=\"P\"> para usarla.\n\n P.S.\n |Carta Blanca|, una |Exhibición\
+    ManaSprite\" name=\"P\"> para usarla.\n\nP.S.\nLa |Carta Blanca|, que es una |Exhibición\
     \ Brillante|, permite encontrar cartas de |p:cualquier color|.\nCartas con un\
     \ coste total superior a 5 y que tienen un componente de coste de maná genérico\
     \ |d:(<sprite=\"ManaSprite\" name=\"1\">, <sprite=\"ManaSprite\" name=\"2\">,\
@@ -174,7 +174,7 @@ Chat:
   RinKoishi1: ¡La señorita {0} esta tan linda hoy! ¡Quiero llevármela a la casa conmigo!
   LongPaperPlayer: "???\n¿Quién lee esta basura?"
   LongPlace: tu Hogar
-  LongPaper: ¡Entrega especial para {0}! ¡Lea todo los detalles!
+  LongPaper: ¡{0}!¡Entrega especial! ¡Lea todo los detalles!
 UI:
   Cancel: Cancelar
   Numbers:
@@ -344,13 +344,13 @@ Setting:
     \ juega con una resolución baja."
   DontShow: Apagado
   AnimatingEnvironment: Entorno Animado
-  AnimatingEnvironmentDescription: Muestra fondos dinámicos en la brecha de Yukari
-    y los combates.
+  AnimatingEnvironmentDescription: Muestra los fondos dinámicos durante las Brechas
+    de Yukari y en el combate.
   SingleEnemyAutoSelect: <size=87%>Selección Automática Individual
   Hide: Ocultar
   Enable: Activado
-  SingleEnemyAutoSelectDescription: Juega una carta sin seleccionar a un objetivo,
-    solo cuando queda un solo enemigo.
+  SingleEnemyAutoSelectDescription: Cuando solo haya un enemigo, se omite especificar
+    a que enemigo va a usarse la carta.
   Vsync: VSync ({0}fps)
   RecommendVolume: Reiniciar
   Main: General
@@ -410,6 +410,20 @@ Setting:
     \ derecha.\nSi activas esta opción, se desplazarán ligeramente hacia la izquierda\
     \ para que no se superpongan con las cartas de la derecha."
   CostMoreLeft: <size=88%>Desplazar el Coste hacia la Izquierda
+  EnableGamepad: Habilitar Gamepad
+  LoopOrderOff: Apagado<sprite="ManaSprite" name="HWR">
+  LoopOrderOn: Activado<sprite="ManaSprite" name="HRW">
+  LoopOrderDescription: "Hace que los pares de colores de las cartas circulen su diseño\
+    \ al estilo MtG.\nBlanco/Rojo, Blanco/Verde y Azul/Verde tendrán su orden de visualización\
+    \ invertido. (\n<sprite=\"ManaSprite\" name=\"HWR\"><sprite=\"ManaSprite\" name=\"\
+    HWG\"><sprite=\"ManaSprite\" name=\"HUG\">→<sprite=\"ManaSprite\" name=\"HRW\"\
+    ><sprite=\"ManaSprite\" name=\"HGW\"><sprite=\"ManaSprite\" name=\"HGU\">)\nSolo\
+    \ afecta el orden de visualización de estos pares de colores en las cartas (incluidos\
+    \ los costes híbridos) y no afecta el orden de maná general."
+  LoopOrder: Orden de los Colores del Maná de las Cartas
+  AnimatingEnvironmentDescriptionLocked: "Muestra los fondos dinámicos durante las\
+    \ Brechas de Yukari y en el combate.\n(Bloqueado, vuelve al menú principal para\
+    \ poderlo configurar)"
 History:
   StatsSegment: '{0}: {1}'
   Puzzles: "{0:plural one='% Solicitud' other='% Solicitudes'}"
@@ -606,6 +620,16 @@ Tooltip:
     BR: Negro/Rojo
     BG: Negro/Verde
     RG: Rojo/Verde
+    GB: Verde/Negro
+    BW: Negro/Blanco
+    UW: Azul/Blanco
+    RB: Rojo/Negro
+    GU: Verde/Azul
+    RU: Rojo/Azul
+    BU: Negro/Azul
+    GW: Verde/Blanco
+    RW: Rojo/Blanco
+    GR: Verde/Rojo
   UsTitle: '{1}'
   DiscardZone:
     Name: Descarte
@@ -658,6 +682,9 @@ MessageDialog:
     \ actualizaciones, consulte los anuncios de Steam.\n\nSi encuentra algún error\
     \ durante el juego, puede contactarnos en nuestra comunidad de Steam o en el servidor\
     \ de Discord."
+  GamepadUnfinishedText: La compatibilidad con el gamepad está en desarrollo.
+  GamepadUnfinishedSubText: Actualmente no se recomienda el uso del Gamepad debido
+    a los gráficos inacabados que podrían aparecer.
 Debut:
   KaguyaChats:
   - Voy a comprobar la situación también.
@@ -689,8 +716,8 @@ Shop:
   - No soy una organización benéfica.
   - No te lo puedes permitir.
   - No tienes suficiente dinero.
-  RemoveTooltip: Elimina una carta de la biblioteca y aumente el precio en |{0} monedas|
-    por cada uso. Un precio máximo de {1} monedas.
+  RemoveTooltip: Elimina una carta de la biblioteca y aumenta el precio en |{0} monedas|
+    por cada uso.
   BoughtQuotes:
   - Gracias por su compra.
   WelcomeQuotes:
@@ -730,7 +757,7 @@ Cards:
   NotInPool: No esta en el grupo de Recompensas de Cartas
 CardDetail:
   Sketch: Inacabado
-  Illustrator: 'Artista:'
+  Illustrator: 'Artista :'
   SwitchCardStyle: Cambiar Arte
   UpgradeYes: Mejorado
   UpgradeNo: Base
@@ -772,7 +799,7 @@ BattleHint:
   Detailed: <size=90%>Mostrar sugerencias detalladas
   Brief: Mostrar sugerencia corta
   Intro: "¡Bienvenidos a la Expo de la Capital Lunar! ¡Haz tu mejor esfuerzo para\
-    \ encontrar la Legendaria Rama Perdida!\nSi ya has jugado a otros juegos de construcción\
+    \ encontrar la Perdida Rama Legendaria!\nSi ya has jugado a otros juegos de construcción\
     \ de mazos, puedes elegir |Sugerencias cortas| para mostrar solo las sugerencias\
     \ sobre las mecánicas únicas de este juego.\nLas sugerencias de partidas posteriores\
     \ también seguirán esta preferencia. Puedes ajustar la configuración de las sugerencias\
@@ -801,7 +828,7 @@ BattleHint:
     \ y |s:Barrera|.\n|Bloqueo| y |s:Barrera| reducirá la cantidad de daño que se\
     \ ha infligido.\n|Bloqueo| desaparecerá al comienzo del siguiente turno del personaje\
     \ principal, pero la |s:Barrera| no lo hará."
-  UltimateSkill: "¡Utiliza la Carta Mágica para cambiar el rumbo de la batalla!\n\
+  UltimateSkill: "¡Utiliza tu Carta Mágica para cambiar el rumbo de la batalla!\n\
     El uso de una Carta Mágica consume una barra completa de energía. Los enemigos\
     \ derrotados sueltan <sprite=\"Point\" name=\"Power\">, que repone la energía\
     \ necesaria para la Carta Mágica.\nLas Cartas Mágicas solo se pueden usar una\
