@@ -355,12 +355,12 @@ public abstract class Stage : GameEntity
 			Debug.LogError("Stage has no boss, thus cannot get boss exhibits");
 			return Array.Empty<Exhibit>();
 		}
-		return GameRun.RollBossExhibits(GameRun.ShinningExhibitRng, Boss.Id, Boss.RollBossExhibit, FallbackShinning);
+		return GameRun.RollBossExhibits(GameRun.ShinningExhibitRng, Boss.Id, Boss.RollBossExhibit, FallbackShining);
 		Exhibit FallbackNormal()
 		{
 			return GameRun.RollNormalExhibit(GameRun.ExhibitRng, ExhibitWeightTable.AllOnes, GetSentinelExhibit, (ExhibitConfig config) => string.IsNullOrWhiteSpace(config.Owner));
 		}
-		Exhibit FallbackShinning()
+		Exhibit FallbackShining()
 		{
 			return GameRun.RollShiningExhibit(GameRun.ExhibitRng, FallbackNormal, (ExhibitConfig config) => string.IsNullOrWhiteSpace(config.Owner) && !config.BaseManaColor.HasValue);
 		}

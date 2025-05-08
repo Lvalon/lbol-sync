@@ -1208,7 +1208,15 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			case AchievementStatus.All:
 				break;
 			}
-			UnityEngine.Object.Instantiate(achievementTemplate, achievementParent).SetAchievement(item, currentProfile.Achievements.Contains(item.Id));
+			AchievementWidget achievementWidget = UnityEngine.Object.Instantiate(achievementTemplate, achievementParent);
+			if (item.Id == "SeijaSpecial" && currentProfile.Achievements.Contains("Seija"))
+			{
+				achievementWidget.SetAchievement(item, currentProfile.Achievements.Contains(item.Id), reveal: true);
+			}
+			else
+			{
+				achievementWidget.SetAchievement(item, currentProfile.Achievements.Contains(item.Id));
+			}
 		}
 		achievementCountText.text = "Museum.AchievementCount".Localize() + $" {num}/{num2}";
 	}

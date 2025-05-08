@@ -21,10 +21,19 @@ public sealed class GameSettingsSaveData
 	public bool IsLargeTooltips;
 
 	[DefaultValue(false)]
+	public bool PreferWideTooltips;
+
+	[DefaultValue(true)]
+	public bool RightClickCancel = true;
+
+	[DefaultValue(false)]
 	public bool IsLoopOrder;
 
 	[DefaultValue(false)]
 	public bool SingleEnemyAutoSelect;
+
+	[DefaultValue(QuickPlayLevel.Default)]
+	public QuickPlayLevel QuickPlayLevel;
 
 	[DefaultValue(true)]
 	public bool ShowXCostEmptyUseWarning = true;

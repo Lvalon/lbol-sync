@@ -53,7 +53,7 @@ public sealed class QiannianShenqiSe : SeijaSe
 		React(PerformAction.Sfx("GuirenItem"));
 		React(PerformAction.EffectMessage(unit, "SeijaExhibitManager", "AddExhibit", this));
 		IEnumerable<QiannianShenqiCard> cards = Library.CreateCards<QiannianShenqiCard>(1);
-		if (Battle.HandZone.Count == Battle.MaxHand)
+		if (Battle.HandIsFull)
 		{
 			React(new AddCardsToDrawZoneAction(cards, DrawZoneTarget.Top));
 		}

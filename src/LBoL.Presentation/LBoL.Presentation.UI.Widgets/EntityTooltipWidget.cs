@@ -106,16 +106,19 @@ public class EntityTooltipWidget : MonoBehaviour
 		canvasGroup.DOKill();
 	}
 
-	private void SetContent(string title, Rarity rarity, IEnumerable<Keyword> keyWords, IEnumerable<IDisplayWord> displayWords, [CanBeNull] string flvText = null, [CanBeNull] string mainText = null)
+	private bool SetContent(string title, Rarity rarity, IEnumerable<Keyword> keyWords, IEnumerable<IDisplayWord> displayWords, [CanBeNull] string flvText = null, [CanBeNull] string mainText = null)
 	{
+		bool result = false;
 		float num = _initWidth;
 		float num2 = InternalSetContent(title, rarity, keyWords, displayWords, flvText, mainText);
-		if (num2 > 900f)
+		if (num2 > 900f || GameMaster.PreferWideTooltips)
 		{
 			num = _initWidth * 1.5f;
 			num2 = ResetWidth(num);
+			result = true;
 		}
 		root.sizeDelta = new Vector2(num, (num2 > minHeight) ? num2 : minHeight);
+		return result;
 	}
 
 	private float InternalSetContent(string title, Rarity rarity, IEnumerable<Keyword> keyWords, IEnumerable<IDisplayWord> displayWords, string flvText, string mainText)
@@ -386,8 +389,8 @@ public class EntityTooltipWidget : MonoBehaviour
 
 	public void SetExhibit(Exhibit exhibit)
 	{
-		SetContent(exhibit.Name, exhibit.Config.Rarity, Enumerable.Empty<Keyword>(), exhibit.EnumerateDisplayWords(GameMaster.ShowVerboseKeywords), exhibit.FlavorText, exhibit.Description);
-		rarityText.gameObject.SetActive(!L10nManager.Info.HideExhibitRarity);
+		bool flag = SetContent(exhibit.Name, exhibit.Config.Rarity, Enumerable.Empty<Keyword>(), exhibit.EnumerateDisplayWords(GameMaster.ShowVerboseKeywords), exhibit.FlavorText, exhibit.Description);
+		rarityText.gameObject.SetActive(!L10nManager.Info.HideExhibitRarity | flag);
 		root.localPosition = Vector3.zero;
 		RectTransform.sizeDelta = root.sizeDelta;
 	}

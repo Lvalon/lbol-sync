@@ -297,7 +297,8 @@ DanceAroundLake:
   FlavorText: Я встал пораньше и увидел танцовщицу и присоединился к ней. Закончив
     пляс, я обнаружил, что пошёл дождь, а жрица куда-то пропала.
 GapLady:
-  Description: "Отнимает {Value1} здоровья.\nДаёт {Mana}.\nВозьмите {Value2} карты."
+  Description: "Отнимает {Value1} здоровья.\nДаёт {Mana}.\nВозьмите {Value2} карт{Value2:plural\
+    \ one='у' few='ы' other=''}."
   Name: Госпожа Разрыва
 ReimuSakura:
   Description: "Наносит {Damage} урона всем врагам.\nВосполняет {Value1} здоровья.\n\
@@ -975,11 +976,6 @@ StarShower:
     \ |Заряда|. В противном случае даёт {Value1} |Заряда|."
   Name: Ванна звёздной пыли
   FlavorText: '"Жизнь не приносит удовольствие в девяти случаях из десяти".'
-ShinningPotion:
-  Name: Светящийся гриб
-  Description: "Даёт {Block} |Защиты|.\nДобавляет |Нестабильное зелье| в стопку добора.\n\
-    |Перегрузка {Value2}:| Добавляет ещё одно |Нестабильное зелье| в стопку добора."
-  FlavorText: '"Ты попросила залезть под одеяло, только чтобы показать мне это?"'
 RainbowStar:
   Name: Взрыв радужной звезды
   Description: "Наносит {Damage} урона.\n|За каждую потраченную| <sprite=\"ManaSprite\"\
@@ -2962,8 +2958,8 @@ ShopAttack:
   FlavorText: Не ешь это!
 YijiuDraw:
   Name: Послание из Дворца дракона
-  Description: "|Предскажите| {Scry} {Scry:plural one='у' few='ы' other=''}.\nВозьмите\
-    \ {Value1} карт{Value1:plural one='у' other='ы'}."
+  Description: "|Предскажите| {Scry} карт{Scry:plural one='у' few='ы' other=''}.\n\
+    Возьмите {Value1} карт{Value1:plural one='у' other='ы'}."
   FlavorText: Госпожа Тэнси, пора ужинать.
 AhongMana:
   Name: Море цвета сакуры
@@ -3462,3 +3458,8 @@ SanaeStar:
   Name: Падение звезды
   Description: "Возьмите {Value1} карт{Value1:plural one='у' other='ы'}\nДаёт {Value2}\
     \ |Божественной милости|."
+ShiningPotion:
+  FlavorText: '"Ты позвала меня к себе под одеяло, только чтобы показать ЭТО?"'
+  Name: Светящийся гриб
+  Description: "Даёт {Block} |Защиты|.\nДобавляет |Нестабильное зелье| в стопку добора.\n\
+    |Перегрузка {Value2}|: Вместо одного добавить {Value1}."

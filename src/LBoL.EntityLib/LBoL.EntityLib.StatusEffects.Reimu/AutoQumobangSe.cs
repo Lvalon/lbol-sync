@@ -12,6 +12,8 @@ namespace LBoL.EntityLib.StatusEffects.Reimu;
 [UsedImplicitly]
 public sealed class AutoQumobangSe : StatusEffect
 {
+	private bool _addedInStartTurnDrawing;
+
 	protected override void OnAdded(Unit unit)
 	{
 		if (Level <= 0 || Count <= 0)
@@ -19,15 +21,24 @@ public sealed class AutoQumobangSe : StatusEffect
 			Debug.LogWarning(DebugName + " added incorrectly.");
 			React(new RemoveStatusEffectAction(this));
 		}
+		if (Battle.StartTurnDrawing)
+		{
+			_addedInStartTurnDrawing = true;
+		}
 		Battle.DrawCardCount += Level;
 		ReactOwnerEvent(Battle.Player.TurnStarted, OnPlayerTurnStarted);
 	}
 
 	private IEnumerable<BattleAction> OnPlayerTurnStarted(UnitEventArgs args)
 	{
-		NotifyActivating();
+		if (_addedInStartTurnDrawing)
+		{
+			_addedInStartTurnDrawing = false;
+			yield break;
+		}
 		int count = Count - 1;
 		Count = count;
+		NotifyActivating();
 		if (Count <= 0)
 		{
 			yield return new RemoveStatusEffectAction(this);

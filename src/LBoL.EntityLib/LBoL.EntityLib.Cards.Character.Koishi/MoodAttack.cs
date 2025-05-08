@@ -38,7 +38,7 @@ public sealed class MoodAttack : Card
 
 	private IEnumerable<BattleAction> OnPlayerMoodChanged(MoodChangeEventArgs args)
 	{
-		if (!Battle.BattleShouldEnd && Zone == CardZone.Discard && Battle.HandZone.Count < Battle.MaxHand)
+		if (!Battle.BattleShouldEnd && Zone == CardZone.Discard && Battle.HandIsNotFull)
 		{
 			yield return new MoveCardAction(this, CardZone.Hand);
 		}

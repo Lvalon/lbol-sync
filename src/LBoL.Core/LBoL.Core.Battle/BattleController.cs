@@ -372,7 +372,25 @@ public class BattleController
 
 	public GameEvent<ScryEventArgs> Scried { get; } = new GameEvent<ScryEventArgs>();
 
+	public bool HandIsNotFull => !HandIsFull;
+
+	public bool HandIsFull
+	{
+		get
+		{
+			if (HandZone.Count == MaxHand)
+			{
+				return HandZone.All((Card card) => !card.IsAutoExile);
+			}
+			return false;
+		}
+	}
+
+	public int CardsToFull => MaxHand - HandZone.Count((Card card) => !card.IsAutoExile);
+
 	public int MaxHand { get; set; } = 10;
+
+	public bool StartTurnDrawing { get; set; }
 
 	public int DrawAfterDiscard { get; set; }
 
@@ -992,6 +1010,7 @@ public class BattleController
 		num = num.Clamp(0, MaxHand);
 		if (num > 0)
 		{
+			StartTurnDrawing = true;
 			React(new DrawManyCardAction(num), null, ActionCause.TurnStart);
 		}
 	}

@@ -12,6 +12,8 @@ public class L10nInfo
 
 	public bool PreferItalicInFlavor { get; set; }
 
+	public bool PreferWideTooltip { get; set; }
+
 	public bool HideExhibitRarity { get; set; }
 
 	public CultureInfo Culture { get; set; }

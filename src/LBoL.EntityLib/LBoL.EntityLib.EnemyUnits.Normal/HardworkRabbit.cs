@@ -46,9 +46,16 @@ public sealed class HardworkRabbit : EnemyUnit
 
 	private IEnumerable<BattleAction> OnPlayerTurnStarted(UnitEventArgs arg)
 	{
-		if (MoonBag && Battle.HandZone.Count < Battle.MaxHand)
+		if (MoonBag)
 		{
-			yield return new AddCardsToHandAction(Library.CreateCard<MoonTipsBag>());
+			if (Battle.HandIsFull)
+			{
+				yield return new AddCardsToDrawZoneAction(Library.CreateCards<MoonTipsBag>(1), DrawZoneTarget.Top);
+			}
+			else
+			{
+				yield return new AddCardsToHandAction(Library.CreateCard<MoonTipsBag>());
+			}
 			MoonBag = false;
 		}
 	}

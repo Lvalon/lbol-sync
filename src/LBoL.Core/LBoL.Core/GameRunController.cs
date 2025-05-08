@@ -174,7 +174,7 @@ public sealed class GameRunController
 
 	public Station CurrentStation { get; private set; }
 
-	public int DrinkTeaHealRate { get; } = 30;
+	public int DrinkTeaHealRate => 30;
 
 	public int DrinkTeaAdditionalHeal { get; set; }
 
@@ -184,7 +184,7 @@ public sealed class GameRunController
 
 	public int DrinkTeaHealValue => ((float)Player.MaxHp * ((float)DrinkTeaHealRate / 100f)).RoundToInt();
 
-	public float PowerGainRate { get; } = 1f;
+	public float PowerGainRate => 1f;
 
 	public int RewardAndShopCardColorLimitFlag { get; set; }
 

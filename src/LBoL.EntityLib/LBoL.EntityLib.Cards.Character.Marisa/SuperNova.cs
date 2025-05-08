@@ -16,7 +16,7 @@ public sealed class SuperNova : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return new GainManaAction(Mana);
-		if (Battle.HandZone.Count >= Battle.MaxHand || Battle.DrawZone.Count <= 0)
+		if (Battle.DrawZone.Count <= 0 && Battle.HandIsFull)
 		{
 			yield break;
 		}
@@ -27,7 +27,7 @@ public sealed class SuperNova : Card
 		}
 		foreach (Card item in list)
 		{
-			if (Battle.HandZone.Count == Battle.MaxHand)
+			if (Battle.HandIsFull)
 			{
 				break;
 			}

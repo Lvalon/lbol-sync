@@ -165,7 +165,7 @@ public class GapOptionsPanel : UiPanel<GapStation>
 				RemoveCard();
 				break;
 			case GapOptionType.GetRareCard:
-				InternalGerRareCard(option);
+				InternalGetRareCard(option);
 				break;
 			case GapOptionType.UpgradeBaota:
 				UpgradeBaota();
@@ -267,7 +267,7 @@ public class GapOptionsPanel : UiPanel<GapStation>
 		}
 	}
 
-	private void InternalGerRareCard(GapOption option)
+	private void InternalGetRareCard(GapOption option)
 	{
 		StartCoroutine(GetRareCardRunner(option));
 	}

@@ -62,6 +62,8 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 	[SerializeField]
 	private MinimizedButtonWidget minimizedButton;
 
+	private SelectCardPayload _payload;
+
 	private readonly List<SelectCardWidget> _selectCardWidgets = new List<SelectCardWidget>();
 
 	private readonly List<int> _selectIndexOrder = new List<int>();
@@ -135,6 +137,7 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 
 	protected override void OnShowing(SelectCardPayload payload)
 	{
+		_payload = payload;
 		minimizedButton.Init();
 		foreach (SelectCardWidget selectCardWidget3 in _selectCardWidgets)
 		{
@@ -214,6 +217,7 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 	protected override void OnHiding()
 	{
 		UiManager.GetPanel<PlayBoard>().SetCursorVisible();
+		_payload = null;
 		UiManager.PopActionHandler(this);
 	}
 
@@ -277,6 +281,21 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 	private void Skip()
 	{
 		Hide();
+	}
+
+	public void OnCancel()
+	{
+		if (_payload != null)
+		{
+			if (_payload.CanCancel)
+			{
+				Cancel();
+			}
+		}
+		else
+		{
+			Hide();
+		}
 	}
 
 	public IEnumerator ShowAsync(SelectCardPayload payload)

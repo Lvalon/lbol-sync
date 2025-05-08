@@ -18,6 +18,7 @@ public class L10nManager : Singleton<L10nManager>
 			VnTextRevealAhead = 8f,
 			PreferItalicInFlavor = true,
 			PreferShortName = true,
+			PreferWideTooltip = true,
 			HideExhibitRarity = true,
 			Culture = new CultureInfo("en")
 		},
@@ -44,6 +45,7 @@ public class L10nManager : Singleton<L10nManager>
 			VnTextRevealSpeed = 50f,
 			VnTextRevealAhead = 8f,
 			PreferShortName = true,
+			PreferWideTooltip = true,
 			HideExhibitRarity = true,
 			Culture = new CultureInfo("ru")
 		},
@@ -53,6 +55,7 @@ public class L10nManager : Singleton<L10nManager>
 			VnTextRevealAhead = 8f,
 			PreferItalicInFlavor = true,
 			PreferShortName = true,
+			PreferWideTooltip = true,
 			HideExhibitRarity = true,
 			Culture = new CultureInfo("es")
 		},
@@ -61,6 +64,7 @@ public class L10nManager : Singleton<L10nManager>
 			VnTextRevealSpeed = 50f,
 			VnTextRevealAhead = 8f,
 			PreferShortName = true,
+			PreferWideTooltip = true,
 			HideExhibitRarity = true,
 			Culture = new CultureInfo("pl")
 		},
@@ -69,6 +73,7 @@ public class L10nManager : Singleton<L10nManager>
 			VnTextRevealSpeed = 50f,
 			VnTextRevealAhead = 8f,
 			PreferShortName = true,
+			PreferWideTooltip = true,
 			HideExhibitRarity = true,
 			Culture = new CultureInfo("pt")
 		},
@@ -77,6 +82,7 @@ public class L10nManager : Singleton<L10nManager>
 			VnTextRevealSpeed = 50f,
 			VnTextRevealAhead = 8f,
 			PreferShortName = true,
+			PreferWideTooltip = true,
 			HideExhibitRarity = true,
 			Culture = new CultureInfo("fr")
 		},
@@ -85,6 +91,7 @@ public class L10nManager : Singleton<L10nManager>
 			VnTextRevealSpeed = 50f,
 			VnTextRevealAhead = 8f,
 			PreferShortName = true,
+			PreferWideTooltip = true,
 			HideExhibitRarity = true,
 			Culture = new CultureInfo("tr")
 		},
@@ -100,6 +107,7 @@ public class L10nManager : Singleton<L10nManager>
 			VnTextRevealSpeed = 50f,
 			VnTextRevealAhead = 8f,
 			PreferShortName = true,
+			PreferWideTooltip = true,
 			HideExhibitRarity = true,
 			Culture = new CultureInfo("vi")
 		},
@@ -108,6 +116,7 @@ public class L10nManager : Singleton<L10nManager>
 			VnTextRevealSpeed = 50f,
 			VnTextRevealAhead = 8f,
 			PreferShortName = true,
+			PreferWideTooltip = true,
 			HideExhibitRarity = true,
 			Culture = new CultureInfo("it")
 		},
@@ -116,6 +125,7 @@ public class L10nManager : Singleton<L10nManager>
 			VnTextRevealSpeed = 50f,
 			VnTextRevealAhead = 8f,
 			PreferShortName = true,
+			PreferWideTooltip = true,
 			HideExhibitRarity = true,
 			Culture = new CultureInfo("de")
 		},
@@ -124,6 +134,7 @@ public class L10nManager : Singleton<L10nManager>
 			VnTextRevealSpeed = 50f,
 			VnTextRevealAhead = 8f,
 			PreferShortName = true,
+			PreferWideTooltip = true,
 			HideExhibitRarity = true,
 			Culture = new CultureInfo("uk")
 		},
@@ -132,6 +143,7 @@ public class L10nManager : Singleton<L10nManager>
 			VnTextRevealSpeed = 50f,
 			VnTextRevealAhead = 8f,
 			PreferShortName = true,
+			PreferWideTooltip = true,
 			HideExhibitRarity = true,
 			Culture = new CultureInfo("hu")
 		}

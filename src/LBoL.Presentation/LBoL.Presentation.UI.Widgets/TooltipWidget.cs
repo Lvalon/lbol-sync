@@ -21,14 +21,27 @@ public class TooltipWidget : MonoBehaviour
 	[SerializeField]
 	private TextMeshProUGUI descriptionText;
 
-	[SerializeField]
-	private float maxWidth = 500f;
-
 	private const float FadeInDuration = 0.1f;
 
 	private const float FadeInDelay = 0.1f;
 
+	private const float MaxWidthNormal = 500f;
+
+	private const float MaxWidthWide = 720f;
+
 	public TooltipSource Source { get; private set; }
+
+	private static float MaxWidth
+	{
+		get
+		{
+			if (!GameMaster.PreferWideTooltips)
+			{
+				return 500f;
+			}
+			return 720f;
+		}
+	}
 
 	public Vector2 Size => root.sizeDelta * root.localScale;
 
@@ -50,11 +63,11 @@ public class TooltipWidget : MonoBehaviour
 		float y;
 		if (fixedWidth)
 		{
-			sizeDelta.x = maxWidth;
+			sizeDelta.x = MaxWidth;
 			titleText.text = title;
-			UiUtils.GetPreferredSize(titleText, maxWidth, float.MaxValue).Deconstruct(out x, out y);
+			UiUtils.GetPreferredSize(titleText, MaxWidth, float.MaxValue).Deconstruct(out x, out y);
 			float num = x;
-			if (num > maxWidth)
+			if (num > MaxWidth)
 			{
 				Debug.LogWarning($"Tooltips title '{title}' is too long ({num}) for tooltip widget");
 			}
@@ -62,7 +75,7 @@ public class TooltipWidget : MonoBehaviour
 			{
 				descriptionText.gameObject.SetActive(value: true);
 				descriptionText.text = description;
-				UiUtils.GetPreferredSize(descriptionText, maxWidth, float.MaxValue).Deconstruct(out y, out x);
+				UiUtils.GetPreferredSize(descriptionText, MaxWidth, float.MaxValue).Deconstruct(out y, out x);
 				float num2 = x;
 				sizeDelta.y += num2;
 			}
@@ -75,12 +88,12 @@ public class TooltipWidget : MonoBehaviour
 		else
 		{
 			titleText.text = title;
-			UiUtils.GetPreferredSize(titleText, maxWidth, float.MaxValue).Deconstruct(out x, out y);
+			UiUtils.GetPreferredSize(titleText, MaxWidth, float.MaxValue).Deconstruct(out x, out y);
 			float num3 = x;
-			if (num3 > maxWidth)
+			if (num3 > MaxWidth)
 			{
 				Debug.LogWarning($"Tooltips title '{title}' is too long ({num3}) for tooltip widget");
-				sizeDelta.x = maxWidth;
+				sizeDelta.x = MaxWidth;
 			}
 			else
 			{
@@ -90,10 +103,10 @@ public class TooltipWidget : MonoBehaviour
 			{
 				descriptionText.gameObject.SetActive(value: true);
 				descriptionText.text = description;
-				UiUtils.GetPreferredSize(descriptionText, maxWidth, float.MaxValue).Deconstruct(out y, out x);
+				UiUtils.GetPreferredSize(descriptionText, MaxWidth, float.MaxValue).Deconstruct(out y, out x);
 				float a = y;
 				float num4 = x;
-				float a2 = Mathf.Min(a, maxWidth);
+				float a2 = Mathf.Min(a, MaxWidth);
 				sizeDelta.x = Mathf.Max(a2, sizeDelta.x);
 				sizeDelta.y += num4;
 			}

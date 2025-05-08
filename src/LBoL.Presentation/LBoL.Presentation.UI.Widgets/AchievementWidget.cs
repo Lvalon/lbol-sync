@@ -24,13 +24,15 @@ public class AchievementWidget : MonoBehaviour, IPointerEnterHandler, IEventSyst
 
 	public bool Unlock { get; private set; }
 
+	public bool Reveal { get; private set; }
+
 	public bool Hidden
 	{
 		get
 		{
-			if (Config.Hidden)
+			if (Config.Hidden && !Unlock)
 			{
-				return !Unlock;
+				return !Reveal;
 			}
 			return false;
 		}
@@ -38,14 +40,15 @@ public class AchievementWidget : MonoBehaviour, IPointerEnterHandler, IEventSyst
 
 	public IDisplayWord DisplayWord => Achievements.GetAchievementDisplayWord(Id);
 
-	public void SetAchievement(AchievementConfig config, bool unlock)
+	public void SetAchievement(AchievementConfig config, bool unlock, bool reveal = false)
 	{
 		Id = config.Id;
 		Unlock = unlock;
 		Config = config;
+		Reveal = reveal;
 		name = Id + "(Achievement)";
 		Sprite sprite = ResourcesHelper.TryGetAchievementSprite(Id);
-		if (sprite != null)
+		if ((bool)sprite)
 		{
 			image.sprite = sprite;
 		}

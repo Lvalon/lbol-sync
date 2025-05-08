@@ -71,6 +71,7 @@ public sealed class StartPlayerTurnAction : SimpleAction
 		{
 			Battle.StartPlayerTurn();
 		});
+		Battle.StartTurnDrawing = false;
 		List<Card> list = Battle.HandZone.ToList();
 		foreach (Card card in list)
 		{

@@ -1,32 +1,32 @@
 Lunatic:
   Name: Wahnsinn
 AliceAttackB:
-  Description: Füge {Damage} Schaden zu.
+  Description: Verursache {Damage} Schaden.
 RedLaser:
   Name: Entzündlicher Laser
 MarisaAttackB:
-  Description: Füge {Damage} Schaden zu.
+  Description: Verursache {Damage} Schaden.
 MarisaBlockR:
   Description: Erhalte {Block} |Block|.
 MarisaBlockB:
   Description: Erhalte {Block} |Block|.
   Name: Sternenstaub Verteidigung
 SakuyaAttackW:
-  Description: Füge {Damage} Schaden zu.
+  Description: Verursache {Damage} Schaden.
 SakuyaBlockW:
   Description: Erhalte {Block} |Block|.
 CirnoConsider:
   ExtraDescription1: Erhalte {Block} |Block|.
 KoishiAttackB:
-  Description: Füge {Damage} Schaden zu.
+  Description: Verursache {Damage} Schaden.
 KoishiDnaAttack:
-  Description: Füge {Damage} Schaden zu.
+  Description: Verursache {Damage} Schaden.
   Name: DNA-Transskription
 FollowAttackFiller:
-  Description: Füge {Damage} Schaden zu.
+  Description: Verursache {Damage} Schaden.
   Name: Klingelndes Telefon
 AliceAttackU:
-  Description: Füge {Damage} Schaden zu.
+  Description: Verursache {Damage} Schaden.
   Name: Puppenlanze
 AliceBlockU:
   Description: Erhalte {Block} |Block|.
@@ -36,15 +36,15 @@ SakuyaBlockU:
 CirnoBlockU:
   Description: Erhalte {Block} |Block|.
 GroupOfKnife:
-  Description: Füge {Damage} Schaden zu.
+  Description: Verursache {Damage} Schaden.
 Shoot:
-  Description: Füge {Damage} Schaden zu.
+  Description: Verursache {Damage} Schaden.
   Name: Schuss
 Boundary:
   Description: Erhalte {Block} |Block|.
   Name: Umgrenzung
 KoishiAttackG:
-  Description: Füge {Damage} Schaden zu.
+  Description: Verursache {Damage} Schaden.
 KoishiBlockB:
   Description: Erhalte {Block} |Block|.
 Misfortune:
@@ -52,11 +52,11 @@ Misfortune:
   Description: '|Am Ende des Zuges|: Verliere {Value1} Leben für jedes 100 <sprite="Point"
     name="Gold"> in deinem Besitz.'
 MarisaAttackR:
-  Description: Füge {Damage} Schaden zu.
+  Description: Verursache {Damage} Schaden.
 HuashanQingjing:
   Description: Erhalte {Block} |Block|.
 CirnoAttackU:
-  Description: Füge {Damage} Schaden zu.
+  Description: Verursache {Damage} Schaden.
 SakuyaZeroDefense:
   Description: Erhalte {Block} |Block|.
 AliceBlockB:
@@ -64,18 +64,18 @@ AliceBlockB:
 KoishiBlockG:
   Description: Erhalte {Block} |Block|.
 BlueZeroAttack:
-  Description: Füge {Damage} Schaden zu.
+  Description: Verursache {Damage} Schaden.
 CraftPotion:
   Name: Mische Trank
 JinjiBlock:
   Description: Erhalte {Block} |Block|.
 ReimuAttackR:
   Name: Hakurei Amulett
-  Description: Füge {Damage} Schaden zu.
+  Description: Verursache {Damage} Schaden.
 ReimuAttackW:
-  Description: Füge {Damage} Schaden zu.
+  Description: Verursache {Damage} Schaden.
 Fengmozhen:
-  Description: Füge {Damage} Schaden zu.
+  Description: Verursache {Damage} Schaden.
   FlavorText: Ein Meisterwerk von Kogasa Tatara.
 ReimuBlockW:
   Description: Erhalte {Block} |Block|.
@@ -86,11 +86,11 @@ Shenyuzha:
 YinyangCard:
   Name: Yin-Yang Kugel
 CirnoAttackG:
-  Description: Füge {Damage} Schaden zu.
+  Description: Verursache {Damage} Schaden.
 CirnoBlockG:
   Description: Erhalte {Block} |Block|.
 SakuyaAttackU:
-  Description: Füge {Damage} Schaden zu.
+  Description: Verursache {Damage} Schaden.
 ReimuBlockR:
   Description: Erhalte {Block} |Block|.
 CallFriends:
@@ -219,6 +219,8 @@ AyaExtraTurn:
 FreeFly:
   Name: Freiflug
   Description: Zu Beginn deines Zuges erhält {PlayerName} {Mana}.
+  FlavorText: Die Fähigkeit zu Fliegen, welche in der Außenwelt sehr selten ist, ist
+    deutlich weniger beeindruckend in Gensokyo.
 NightMana1:
   Name: 'Lange Nacht: 23:00 Uhr'
   Description: "Solange sich {SelfName} auf deiner Hand befindet, kosten alle Karten\
@@ -269,8 +271,8 @@ NightMana4:
 YinyangXueyin:
   Name: Yin-Yang Rune
   Description: "Verliere {Value2} Leben.\nFüge eine |Yin-Yang Kugel| deiner Hand hinzu.\n\
-    Nachdem {PlayerName} eine |Yin-Yang Kugel| gespielt hat, erhalte {Value1} |Temporäre\
-    \ Feuerkraft| und |Temporärer Geist|."
+    Nachdem {PlayerName} eine |Yin-Yang Kugel Karte| gespielt hat, erhalte {Value1}\
+    \ |Temporäre Feuerkraft| und |Temporärer Geist|."
 NightMana3:
   Description: "Solange sich {SelfName} auf deiner Hand befindet, kosten alle Karten\
     \ {Mana} mehr.\nNachdem {FreezeTimes} {FreezeTimes:plural one='Karte gespielt\
@@ -425,19 +427,19 @@ KoishiMana:
   Description: "Füge allen Feinden {Damage} Schaden zu.\nErhalte {Mana}."
   Name: Unterirdische Rose
 KoishiSpark:
-  Description: Füge allen Feinden {Damage} Schaden zu.
+  Description: Verursache an allen Feinden {Damage} Schaden.
 KoishiPhone:
   FlavorText: Dir ist es nicht gestattet diesen Anruf zu verpassen.
   Name: Erschreckend süßer Anruf
 Fengmozhen4:
-  Description: Füge allen Feinden {Damage} Schaden zu.
+  Description: Verursache an allen Feinden {Damage} Schaden.
 YaoguaiBuster:
-  Description: "Füge {Value1} Mal {Damage} Schaden zu.\nFüge {Value2} |Geschwächt|\
+  Description: "Verursache {Value1} Mal {Damage} Schaden.\nFüge {Value2} |Geschwächt|\
     \ zu."
 DoubleJiejie:
   Name: Doppelte Barriere
-  Description: "Füge {Damage} Schaden zu.\nFalls {PlayerName} mindestens 1 |Barriere|\
-    \ besitzt, füge den Schaden stattdessen {Value1} Mal zu."
+  Description: "Verursache {Damage} Schaden.\nFalls {PlayerName} mindestens 1 |Barriere|\
+    \ besitzt, verursache den Schaden stattdessen {Value1} Mal."
 Riguang:
   Description: '|Am Ende des Zuges|: Erleide {Value1} Schaden.'
 KoishiUltimate:
@@ -528,6 +530,7 @@ TwoBalls:
   Description: Füge {Value1} |Yin-Yang Kugel| deiner Hand hinzu.
   UpgradedDescription: Füge {Value1} |Yin-Yang Kugel| deiner Hand hinzu. Diese {Value1:plural
     one='Karte |kostet temporär|' other='Karten |kosten temporär|'} {Mana} weniger.
+  Name: Ausgeglichene Kugeln
 ReimuShrine:
   Description: "Erhalte {Value1} |Temporärer Geist|.\nZu Beginn deines Zuges erhält\
     \ {PlayerName} {Value1} |Temporärer Geist|."
@@ -571,3 +574,18 @@ ReimuHeavyAttack:
   Description: "Verursache {Damage} Schaden.\n|Feuerkraft| verstärkt den Schaden von\
     \ {SelfName} {Value1} Mal so viel."
   FlavorText: '"Omae wa mou shindeiru!"'
+MorphBird:
+  Description: Erhalte {Value1} |Ausweichen|.
+CloseEyeShoot:
+  Description: Verursache an einem zufälligen Feind {Value1} Mal {Damage} Schaden.
+TuimofuLuanwu:
+  Description: Verursache an einem zufälligen Feind {Value1} Mal {Damage} Schaden.
+SuikaOut:
+  Description: "Sende eine Karte aus deiner Hand ins |Exil|.\nErhalte {Value1} |Bannkreis|."
+LingfuHuti:
+  Description: "Erhalte {Block} |Block|.\nFüge |Kami-Aura Talisman| deiner Hand hinzu."
+  UpgradedDescription: "Erhalte {Shield} |Barriere|.\nFüge |Kami-Aura Talisman| deiner\
+    \ Hand hinzu."
+SmallPanding:
+  Description: "Erhalte {Value1} |Ausweichen|.\nErhalte {Value2} |Verwundbar|."
+  UpgradedDescription: Erhalte {Value1} |Ausweichen|.

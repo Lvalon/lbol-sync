@@ -49,7 +49,7 @@ public class InputDeviceManager : Singleton<InputDeviceManager>
 
 	private void Awake()
 	{
-		GamepadEnabled = false;
+		GamepadEnabled = true;
 	}
 
 	private void OnEnable()

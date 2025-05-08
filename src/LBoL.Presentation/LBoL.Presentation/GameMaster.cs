@@ -21,6 +21,7 @@ using LBoL.EntityLib.EnemyUnits.Lore;
 using LBoL.EntityLib.Stages.NormalStages;
 using LBoL.Presentation.Effect;
 using LBoL.Presentation.Environments;
+using LBoL.Presentation.I10N;
 using LBoL.Presentation.UI;
 using LBoL.Presentation.UI.Dialogs;
 using LBoL.Presentation.UI.Panels;
@@ -415,6 +416,34 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		}
 	}
 
+	public static bool PreferWideTooltips
+	{
+		get
+		{
+			return Singleton<GameMaster>.Instance.TryGetGameSettings()?.PreferWideTooltips ?? L10nManager.Info.PreferWideTooltip;
+		}
+		set
+		{
+			GameSettingsSaveData gameSettingsSaveData = Singleton<GameMaster>.Instance.TryGetGameSettings();
+			gameSettingsSaveData.PreferWideTooltips = value;
+			Singleton<GameMaster>.Instance.TriggerSettingsChanged(gameSettingsSaveData);
+		}
+	}
+
+	public static bool RightClickCancel
+	{
+		get
+		{
+			return Singleton<GameMaster>.Instance.TryGetGameSettings()?.RightClickCancel ?? true;
+		}
+		set
+		{
+			GameSettingsSaveData gameSettingsSaveData = Singleton<GameMaster>.Instance.TryGetGameSettings();
+			gameSettingsSaveData.RightClickCancel = value;
+			Singleton<GameMaster>.Instance.TriggerSettingsChanged(gameSettingsSaveData);
+		}
+	}
+
 	public static bool IsLoopOrder
 	{
 		get
@@ -439,6 +468,21 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		{
 			GameSettingsSaveData gameSettingsSaveData = Singleton<GameMaster>.Instance.TryGetGameSettings();
 			gameSettingsSaveData.SingleEnemyAutoSelect = value;
+			Singleton<GameMaster>.Instance.TriggerSettingsChanged(gameSettingsSaveData);
+		}
+	}
+
+	public static QuickPlayLevel QuickPlayLevel
+	{
+		get
+		{
+			return Singleton<GameMaster>.Instance.TryGetGameSettings()?.QuickPlayLevel ?? QuickPlayLevel.Default;
+		}
+		set
+		{
+			GameSettingsSaveData gameSettingsSaveData = Singleton<GameMaster>.Instance.TryGetGameSettings();
+			gameSettingsSaveData.QuickPlayLevel = value;
+			Singleton<GameMaster>.Instance.SaveProfile();
 			Singleton<GameMaster>.Instance.TriggerSettingsChanged(gameSettingsSaveData);
 		}
 	}
@@ -2265,7 +2309,11 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 			Name = name,
 			CreationTimestamp = Utils.ToIso8601Timestamp(DateTime.UtcNow),
 			GameVersion = VersionInfo.Current.Version,
-			GameRevision = VersionInfo.Current.Revision
+			GameRevision = VersionInfo.Current.Revision,
+			Settings = 
+			{
+				PreferWideTooltips = L10nManager.Info.PreferWideTooltip
+			}
 		};
 		TryDeleteSaveData(GetGameRunFileName(index), backup: false);
 		TryDeleteSaveData(GetHistoryFileName(index), backup: false);

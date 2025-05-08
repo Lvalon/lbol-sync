@@ -374,11 +374,6 @@ RainbowStar:
   Description: "피해를 {Damage} 줍니다.\n|<sprite=\"ManaSprite\" name=\"1\">를 지불할 시|: 피해가\
     \ {Value1} 증가합니다.\n|<sprite=\"ManaSprite\" name=\"P\">를 지불할 시|: 피해가 {Value2} 증가합니다."
   Name: 레인보우 스타 임팩트
-ShinningPotion:
-  Description: "|방어|를 {Block} 얻습니다.\n|불안정한 물약|을 뽑을 카드 더미에 한 장 섞어 넣습니다.\n|과충전 {Value2}|:\
-    \ 대신 {Value1}장을 섞어 넣습니다."
-  Name: 야광 버섯
-  FlavorText: '"안으로 들어오거라. 야광버섯이니라!"'
 RedLaser:
   Description: "피해를 {Damage} 줍니다.\n|과충전 {Value2}|: 대신 피해를 {UpgradeDamage}씩 {AttackTimes}번\
     \ 주고, 추가로 |취약|을 {Value1} 줍니다."
@@ -2440,6 +2435,7 @@ QingeDraw:
   Name: 도의 태동
   Description: "|방어|를 {Block} 얻습니다.\n카드를 {Value1}장 뽑고, 그 중 코스트가 1보다 큰 모든 카드를 버립니다."
   FlavorText: 이른바 양샤오구이 모으기랄까나.
+  DetailText: '|사용 불가| 카드를 뽑을 경우에도 버립니다.'
 PatchouliGreenAttack:
   Description: "피해를 {Damage} 줍니다.\n현재 마나 총량({BattleAmount})이 기본 마나 총량({BaseAmount})보다\
     \ 많을 경우에만 사용할 수 있습니다."
@@ -2468,8 +2464,8 @@ ModuoluoSeasons:
     \ 얻습니다."
 QiannianShenqiCard:
   Name: 내 차례
-  Description: "|e:피라미드 모양의 퍼즐|로 인한 카드 상한에 도달해도, {Value1}의 체력을 대가로 카드를 더 뽑을 수 있습니다.\n\
-    이 효과는 전투 종료까지 지속됩니다."
+  Description: "|e:피라미드 모양의 퍼즐|로 인해 카드 상한에 도달해도, {Value1}의 체력을 대가로 카드를 더 뽑을 수 있습니다.\n\
+    이 효과는 전투 종료까지 지속됩니다.\n|사용 제한 [{DeckCounter}]|"
   FlavorText: 드로!
 YukariSwarm:
   Description: "모든 적에게 피해를 {Damage} 줍니다.\n|소멸| 구역에 카드가 {Value1}장 이상 있을 경우 피해를 두 번\

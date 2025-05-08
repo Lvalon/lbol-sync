@@ -12,6 +12,7 @@ using LBoL.Core.Units;
 namespace LBoL.EntityLib.Exhibits.Common;
 
 [UsedImplicitly]
+[ExhibitInfo(ExpireStageLevel = 3)]
 public sealed class Baota : Exhibit
 {
 	protected override void OnEnterBattle()

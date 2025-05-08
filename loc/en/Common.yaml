@@ -30,9 +30,9 @@ Game:
   RarityOrder: Rarity
   TypeOrder: Type
   ActualOrderExplain: "Displays the cards in the order in which they entered the pile.\n\
-    \nDeck: The order in which the cards are acquired in this game.\nDraw pile: The\
-    \ first one is \"top of the pile\".\nDiscard Pile: The last one is \"top of the\
-    \ pile\".\n\nBy default, you cannot display the draw pile in this order."
+    \nLibrary: The order in which the cards are acquired in this game.\nDraw pile:\
+    \ The first one is \"top of the pile\".\nDiscard Pile: The last one is \"top of\
+    \ the pile\".\n\nBy default, you cannot display the draw pile in this order."
   TypeOrderExplain: "Cards of the same type are displayed in the order of the cards\
     \ between them.\nCards of the same name are displayed in the actual order of each\
     \ other."
@@ -338,12 +338,27 @@ Setting:
   LoopOrder: Cycling Color Pairs
   LoopOrderDescription: "Causes the card color pairs to cycle around MtG style.\n\
     White/Red, White/Green and Blue/Green will have their display order reversed.\
-    \ (\n<sprite=\"ManaSprite\" name=\"HWR\"><sprite=\"ManaSprite\" name=\"HWG\"><sprite=\"\
+    \ (<sprite=\"ManaSprite\" name=\"HWR\"><sprite=\"ManaSprite\" name=\"HWG\"><sprite=\"\
     ManaSprite\" name=\"HUG\">→<sprite=\"ManaSprite\" name=\"HRW\"><sprite=\"ManaSprite\"\
     \ name=\"HGW\"><sprite=\"ManaSprite\" name=\"HGU\">)\nOnly affects the display\
     \ order for these color pairs on cards (including Hybrid Costs), and does not\
     \ affect the overall mana order."
   LoopOrderOff: Off<sprite="ManaSprite" name="HWR">
+  RightClickCancel: Right Click Cancel
+  RightClickCancelDescription: "Whether to use the right mouse button as a cancel\
+    \ button.\nCancels actions, closes most interface windows."
+  TooltipWide: Wide Tooltips
+  QuickPlay: Quick Play
+  Default: Default
+  DoubleClick: 2 Clicks
+  SingleClick: 1 Click
+  TooltipWideDescription: "If a tooltip window becomes tall enough, it becomes wider\
+    \ instead.\nWith this option enabled, tooltips are always widened.\nDepending\
+    \ on the language, it can help fix the issue of a tooltip title having two extra\
+    \ lines."
+  QuickPlayDescription: "Reccomended for advanced players.\nIf a card doesn't require\
+    \ a target or \"Auto Select Single\" is enabled, cards are played faster when\
+    \ only one enemy remains."
 System:
   ReenterStation: Restart Level
   ResumeGame: Resume Game

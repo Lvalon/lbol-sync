@@ -1,0 +1,993 @@
+{
+  "version": "1.7.2.10618",
+  "build": "",
+  "previous": "v1.7.2.10604-m9000426603815185482",
+  "entities": {
+    "Achievement": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "FrostArmor": {
+          "loc.pt.Description": [
+            null,
+            "Tenha 99 de Armadura de Gelo."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Barreira de Gelo"
+          ]
+        },
+        "MoodChange": {
+          "loc.pt.Description": [
+            null,
+            "Mude de Estados Mentais 7 Vezes no mesmo turno."
+          ],
+          "loc.pt.Name": [
+            null,
+            "Temperamental"
+          ]
+        }
+      }
+    },
+    "Card": {
+      "added": [
+        "ShiningPotion"
+      ],
+      "removed": [
+        "ShinningPotion"
+      ],
+      "changed": {
+        "ReimuAttackR": {
+          "loc.de.Description": [
+            "Füge {Damage} Schaden zu.",
+            "Verursache {Damage} Schaden."
+          ]
+        },
+        "ReimuAttackW": {
+          "loc.de.Description": [
+            "Füge {Damage} Schaden zu.",
+            "Verursache {Damage} Schaden."
+          ]
+        },
+        "YaoguaiBuster": {
+          "loc.de.Description": [
+            "Füge {Value1} Mal {Damage} Schaden zu.\nFüge {Value2} |Geschwächt| zu.",
+            "Verursache {Value1} Mal {Damage} Schaden.\nFüge {Value2} |Geschwächt| zu."
+          ]
+        },
+        "DoubleJiejie": {
+          "loc.de.Description": [
+            "Füge {Damage} Schaden zu.\nFalls {PlayerName} mindestens 1 |Barriere| besitzt, füge den Schaden stattdessen {Value1} Mal zu.",
+            "Verursache {Damage} Schaden.\nFalls {PlayerName} mindestens 1 |Barriere| besitzt, verursache den Schaden stattdessen {Value1} Mal."
+          ]
+        },
+        "Fengmozhen": {
+          "loc.de.Description": [
+            "Füge {Damage} Schaden zu.",
+            "Verursache {Damage} Schaden."
+          ]
+        },
+        "Fengmozhen4": {
+          "loc.de.Description": [
+            "Füge allen Feinden {Damage} Schaden zu.",
+            "Verursache an allen Feinden {Damage} Schaden."
+          ]
+        },
+        "SmallPanding": {
+          "loc.de.Description": [
+            null,
+            "Erhalte {Value1} |Ausweichen|.\nErhalte {Value2} |Verwundbar|."
+          ],
+          "loc.de.UpgradedDescription": [
+            null,
+            "Erhalte {Value1} |Ausweichen|."
+          ]
+        },
+        "TuimofuLuanwu": {
+          "loc.de.Description": [
+            null,
+            "Verursache an einem zufälligen Feind {Value1} Mal {Damage} Schaden."
+          ]
+        },
+        "SuikaOut": {
+          "loc.de.Description": [
+            null,
+            "Sende eine Karte aus deiner Hand ins |Exil|.\nErhalte {Value1} |Bannkreis|."
+          ]
+        },
+        "LingfuHuti": {
+          "loc.de.Description": [
+            null,
+            "Erhalte {Block} |Block|.\nFüge |Kami-Aura Talisman| deiner Hand hinzu."
+          ],
+          "loc.de.UpgradedDescription": [
+            null,
+            "Erhalte {Shield} |Barriere|.\nFüge |Kami-Aura Talisman| deiner Hand hinzu."
+          ]
+        },
+        "TwoBalls": {
+          "loc.de.Name": [
+            null,
+            "Ausgeglichene Kugeln"
+          ]
+        },
+        "FreeFly": {
+          "loc.de.FlavorText": [
+            null,
+            "Die Fähigkeit zu Fliegen, welche in der Außenwelt sehr selten ist, ist deutlich weniger beeindruckend in Gensokyo."
+          ]
+        },
+        "YinyangXueyin": {
+          "loc.de.Description": [
+            "Verliere {Value2} Leben.\nFüge eine |Yin-Yang Kugel| deiner Hand hinzu.\nNachdem {PlayerName} eine |Yin-Yang Kugel| gespielt hat, erhalte {Value1} |Temporäre Feuerkraft| und |Temporärer Geist|.",
+            "Verliere {Value2} Leben.\nFüge eine |Yin-Yang Kugel| deiner Hand hinzu.\nNachdem {PlayerName} eine |Yin-Yang Kugel Karte| gespielt hat, erhalte {Value1} |Temporäre Feuerkraft| und |Temporärer Geist|."
+          ]
+        },
+        "GapLady": {
+          "loc.ru.Description": [
+            "Отнимает {Value1} здоровья.\nДаёт {Mana}.\nВозьмите {Value2} карты.",
+            "Отнимает {Value1} здоровья.\nДаёт {Mana}.\nВозьмите {Value2} карт{Value2:plural one='у' few='ы' other=''}."
+          ]
+        },
+        "MarisaAttackB": {
+          "loc.de.Description": [
+            "Füge {Damage} Schaden zu.",
+            "Verursache {Damage} Schaden."
+          ]
+        },
+        "MarisaAttackR": {
+          "loc.de.Description": [
+            "Füge {Damage} Schaden zu.",
+            "Verursache {Damage} Schaden."
+          ]
+        },
+        "SakuyaAttackW": {
+          "loc.de.Description": [
+            "Füge {Damage} Schaden zu.",
+            "Verursache {Damage} Schaden."
+          ]
+        },
+        "SakuyaAttackU": {
+          "loc.de.Description": [
+            "Füge {Damage} Schaden zu.",
+            "Verursache {Damage} Schaden."
+          ]
+        },
+        "Knife": {
+          "loc.zh-Hant.ExtraDescription1": [
+            "造成 {Damage} 點傷害，施加 {Value2} 層 |鎖定|。\n|未打出而離開手牌|：對生命值最低的敵人造成 {DropDamage} 點傷害。",
+            "造成 {Damage} 點傷害，施加 {Value2} 層|鎖定|。\n|未打出而離開手牌|：對生命值最低的敵人造成 {DropDamage} 點傷害。"
+          ]
+        },
+        "BackOfKnife": {
+          "loc.ja.Description": [
+            "|閃刀エクスプレス|一枚を手札に加え、|廃棄場|にある|投げナイフ|全てをこの戦闘から消滅させる。\n加えた|閃刀エクスプレス|は消滅させた|投げナイフ|一枚ごとに、{Value1}ダメージを追加で与えるようになる。\n（ {IncreasedDamage} 点の追加ダメージ）",
+            "|閃刀エクスプレス|を1枚手札に加え、|廃棄場|にある|投げナイフ|全てをこの戦闘から消滅させる。\n加えた|閃刀エクスプレス|は消滅させた|投げナイフ|1枚ごとに、{Value1}ダメージを追加で与えるようになる。\n（ {IncreasedDamage} 点の追加ダメージ）"
+          ]
+        },
+        "GroupOfKnife": {
+          "loc.de.Description": [
+            "Füge {Damage} Schaden zu.",
+            "Verursache {Damage} Schaden."
+          ]
+        },
+        "CirnoAttackU": {
+          "loc.de.Description": [
+            "Füge {Damage} Schaden zu.",
+            "Verursache {Damage} Schaden."
+          ]
+        },
+        "CirnoAttackG": {
+          "loc.de.Description": [
+            "Füge {Damage} Schaden zu.",
+            "Verursache {Damage} Schaden."
+          ]
+        },
+        "IceLance": {
+          "loc.es.FlavorText": [
+            "Se rumorea que Cirno siempre comienza a dar saltitos mientras usa esta carta de hechizo.",
+            "Se rumorea que Cirno siempre comienza a dar saltitos mientras usa esta carta."
+          ]
+        },
+        "CirnoInForest": {
+          "loc.fr.FlavorText": [
+            "Fée de la forêt.",
+            "Fées de la forêt."
+          ]
+        },
+        "FreezeToIce": {
+          "loc.fr.FlavorText": [
+            "Vous êtes toutes mes ailes !",
+            "Vous deux êtes mes ailes (Littéralement) !"
+          ]
+        },
+        "ColdBreath": {
+          "loc.fr.FlavorText": [
+            "Un coup puissant dans les jeux de combat.",
+            "Vous pouvez utiliser ce coup pour gagner dans \"The Queen of Fighters\" de cette année."
+          ]
+        },
+        "GatherFairy": {
+          "loc.fr.FlavorText": [
+            "\"Vous toutes êtes mes ailes !\"",
+            "\"Vous deux êtes mes ailes !\""
+          ]
+        },
+        "ChooseFriend": {
+          "loc.fr.FlavorText": [
+            "Si vous êtes amoureux, tenez-vous la main.",
+            "Si le sentiment est réciproque, tenons-nous la main."
+          ]
+        },
+        "LunaFriend": {
+          "loc.fr.FlavorText": [
+            "Enquêtez tranquillement et ne faites aucun bruit.",
+            "Enquêtez furtivement, sans émettre un seul bruit."
+          ]
+        },
+        "FairyTrick": {
+          "loc.fr.FlavorText": [
+            "Bien entendu, il y en a quatre dans le groupe de trois !",
+            "Bien entendu, il y en a quatre dans le groupe des Trois Fées de Lumière !"
+          ]
+        },
+        "Xiguadao": {
+          "loc.fr.FlavorText": [
+            "Super ⑨ Martial God Overlord Slash !",
+            "⑨mnislash !"
+          ]
+        },
+        "KoishiAttackG": {
+          "loc.de.Description": [
+            "Füge {Damage} Schaden zu.",
+            "Verursache {Damage} Schaden."
+          ]
+        },
+        "KoishiAttackB": {
+          "loc.de.Description": [
+            "Füge {Damage} Schaden zu.",
+            "Verursache {Damage} Schaden."
+          ]
+        },
+        "KoishiDnaAttack": {
+          "loc.de.Description": [
+            "Füge {Damage} Schaden zu.",
+            "Verursache {Damage} Schaden."
+          ]
+        },
+        "KoishiSpark": {
+          "loc.de.Description": [
+            "Füge allen Feinden {Damage} Schaden zu.",
+            "Verursache an allen Feinden {Damage} Schaden."
+          ]
+        },
+        "FollowAttackFiller": {
+          "loc.de.Description": [
+            "Füge {Damage} Schaden zu.",
+            "Verursache {Damage} Schaden."
+          ]
+        },
+        "AliceAttackU": {
+          "loc.de.Description": [
+            "Füge {Damage} Schaden zu.",
+            "Verursache {Damage} Schaden."
+          ]
+        },
+        "AliceAttackB": {
+          "loc.de.Description": [
+            "Füge {Damage} Schaden zu.",
+            "Verursache {Damage} Schaden."
+          ]
+        },
+        "BlueZeroAttack": {
+          "loc.de.Description": [
+            "Füge {Damage} Schaden zu.",
+            "Verursache {Damage} Schaden."
+          ]
+        },
+        "QingeDraw": {
+          "loc.ko.DetailText": [
+            null,
+            "|사용 불가| 카드를 뽑을 경우에도 버립니다."
+          ]
+        },
+        "MorphBird": {
+          "loc.de.Description": [
+            null,
+            "Erhalte {Value1} |Ausweichen|."
+          ]
+        },
+        "Shoot": {
+          "loc.de.Description": [
+            "Füge {Damage} Schaden zu.",
+            "Verursache {Damage} Schaden."
+          ]
+        },
+        "YijiuDraw": {
+          "loc.ru.Description": [
+            "|Предскажите| {Scry} {Scry:plural one='у' few='ы' other=''}.\nВозьмите {Value1} карт{Value1:plural one='у' other='ы'}.",
+            "|Предскажите| {Scry} карт{Scry:plural one='у' few='ы' other=''}.\nВозьмите {Value1} карт{Value1:plural one='у' other='ы'}."
+          ]
+        },
+        "CloseEyeShoot": {
+          "loc.de.Description": [
+            null,
+            "Verursache an einem zufälligen Feind {Value1} Mal {Damage} Schaden."
+          ]
+        },
+        "RuowujiCard": {
+          "loc.fr.Description": [
+            "Infligez {Damage} dégât{Damage:plural one='' other='s'} à chaque ennemi, appliquez {Value1} |Noyade{Value1:plural one='' other='s'}|.\nCette |Noyade| ne s'empile pas.",
+            "Infligez {Damage} dégât{Damage:plural one='' other='s'} et appliquez {Value1} |Noyade{Value1:plural one='' other='s'}| à chaque ennemi.\nCette |Noyade| ne s'empile pas."
+          ]
+        },
+        "LifeGame": {
+          "loc.fr.Description": [
+            "Les cartes qui sont adjacentes à cette carte |coûtent temporairement| {Mana}.\nSi une carte ciblée est un |Malheur| ou une carte Statut, elle est |Exilée| à la place.",
+            "Les cartes qui sont adjacentes à cette carte |coûtent temporairement| {Mana}.\nSi une carte ciblée par cet effet est un |Malheur| ou une carte Statut, elle est |Exilée| à la place."
+          ],
+          "loc.fr.UpgradedDescription": [
+            "Les cartes qui sont adjacentes à cette carte |coûtent temporairement| {Mana} et sont |améliorées|.\nSi une carte ciblée est un |Malheur| ou une carte Statut, elle est |Exilée| à la place.",
+            "Les cartes qui sont adjacentes à cette carte |coûtent temporairement| {Mana} et sont |améliorées|.\nSi une carte ciblée par cet effet est un |Malheur| ou une carte Statut, elle est |Exilée| à la place."
+          ]
+        },
+        "QiannianShenqiCard": {
+          "loc.ko.Description": [
+            "|e:피라미드 모양의 퍼즐|로 인한 카드 상한에 도달해도, {Value1}의 체력을 대가로 카드를 더 뽑을 수 있습니다.\n이 효과는 전투 종료까지 지속됩니다.",
+            "|e:피라미드 모양의 퍼즐|로 인해 카드 상한에 도달해도, {Value1}의 체력을 대가로 카드를 더 뽑을 수 있습니다.\n이 효과는 전투 종료까지 지속됩니다.\n|사용 제한 [{DeckCounter}]|"
+          ]
+        }
+      }
+    },
+    "Common": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Game": {
+          "loc.en.ActualOrderExplain": [
+            "Displays the cards in the order in which they entered the pile.\n\nDeck: The order in which the cards are acquired in this game.\nDraw pile: The first one is \"top of the pile\".\nDiscard Pile: The last one is \"top of the pile\".\n\nBy default, you cannot display the draw pile in this order.",
+            "Displays the cards in the order in which they entered the pile.\n\nLibrary: The order in which the cards are acquired in this game.\nDraw pile: The first one is \"top of the pile\".\nDiscard Pile: The last one is \"top of the pile\".\n\nBy default, you cannot display the draw pile in this order."
+          ],
+          "loc.es.ActualOrderExplain": [
+            "Muestra las cartas en el orden en que entran en la pila.\n\nMazo: El orden en que las cartas fueron adquiridas en este juego.\nPila de robo: La primera está en la \"parte superior\" de la pila.\nPila de descarte: La última está en la \"parte superior\" de la pila.\n\nPor defecto, no puedes ver el orden de la pila de robo.",
+            "Muestra las cartas en el orden en que entran en la pila.\n\nBiblioteca: El orden en que las cartas fueron adquiridas durante la partida.\nPila de robo: La primera está en la \"parte superior\" de la pila.\nPila de descarte: La última está en la \"parte superior\" de la pila.\n\nPor defecto, no puedes ver el orden de la pila de robo."
+          ]
+        },
+        "Setting": {
+          "loc.en.Default": [
+            null,
+            "Default"
+          ],
+          "loc.en.DoubleClick": [
+            null,
+            "2 Clicks"
+          ],
+          "loc.en.LoopOrderDescription": [
+            "Causes the card color pairs to cycle around MtG style.\nWhite/Red, White/Green and Blue/Green will have their display order reversed. (\n<sprite=\"ManaSprite\" name=\"HWR\"><sprite=\"ManaSprite\" name=\"HWG\"><sprite=\"ManaSprite\" name=\"HUG\">→<sprite=\"ManaSprite\" name=\"HRW\"><sprite=\"ManaSprite\" name=\"HGW\"><sprite=\"ManaSprite\" name=\"HGU\">)\nOnly affects the display order for these color pairs on cards (including Hybrid Costs), and does not affect the overall mana order.",
+            "Causes the card color pairs to cycle around MtG style.\nWhite/Red, White/Green and Blue/Green will have their display order reversed. (<sprite=\"ManaSprite\" name=\"HWR\"><sprite=\"ManaSprite\" name=\"HWG\"><sprite=\"ManaSprite\" name=\"HUG\">→<sprite=\"ManaSprite\" name=\"HRW\"><sprite=\"ManaSprite\" name=\"HGW\"><sprite=\"ManaSprite\" name=\"HGU\">)\nOnly affects the display order for these color pairs on cards (including Hybrid Costs), and does not affect the overall mana order."
+          ],
+          "loc.en.QuickPlay": [
+            null,
+            "Quick Play"
+          ],
+          "loc.en.QuickPlayDescription": [
+            null,
+            "Reccomended for advanced players.\nIf a card doesn't require a target or \"Auto Select Single\" is enabled, cards are played faster when only one enemy remains."
+          ],
+          "loc.en.RightClickCancel": [
+            null,
+            "Right Click Cancel"
+          ],
+          "loc.en.RightClickCancelDescription": [
+            null,
+            "Whether to use the right mouse button as a cancel button.\nCancels actions, closes most interface windows."
+          ],
+          "loc.en.SingleClick": [
+            null,
+            "1 Click"
+          ],
+          "loc.en.TooltipWide": [
+            null,
+            "Wide Tooltips"
+          ],
+          "loc.en.TooltipWideDescription": [
+            null,
+            "If a tooltip window becomes tall enough, it becomes wider instead.\nWith this option enabled, tooltips are always widened.\nDepending on the language, it can help fix the issue of a tooltip title having two extra lines."
+          ],
+          "loc.es.LoopOrderDescription": [
+            "Hace que los pares de colores de las cartas circulen su diseño al estilo MtG.\nBlanco/Rojo, Blanco/Verde y Azul/Verde tendrán su orden de visualización invertido. (\n<sprite=\"ManaSprite\" name=\"HWR\"><sprite=\"ManaSprite\" name=\"HWG\"><sprite=\"ManaSprite\" name=\"HUG\">→<sprite=\"ManaSprite\" name=\"HRW\"><sprite=\"ManaSprite\" name=\"HGW\"><sprite=\"ManaSprite\" name=\"HGU\">)\nSolo afecta el orden de visualización de estos pares de colores en las cartas (incluidos los costes híbridos) y no afecta el orden de maná general.",
+            "Hace que los pares de colores de las cartas circulen su diseño al estilo MtG.\nBlanco/Rojo, Blanco/Verde y Azul/Verde tendrán su orden de visualización invertido. \n(<sprite=\"ManaSprite\" name=\"HWR\"><sprite=\"ManaSprite\" name=\"HWG\"><sprite=\"ManaSprite\" name=\"HUG\">→<sprite=\"ManaSprite\" name=\"HRW\"><sprite=\"ManaSprite\" name=\"HGW\"><sprite=\"ManaSprite\" name=\"HGU\">)\nSolo afecta el orden de visualización de estos pares de colores en las cartas (incluidos los costes híbridos) y no afecta el orden de maná general."
+          ],
+          "loc.ko.AnimatingEnvironmentDescriptionLocked": [
+            null,
+            "필드와 스키마에서의 배경이 움직이는지에 대한 여부입니다.\n(메인 메뉴에서만 설정할 수 있습니다)"
+          ],
+          "loc.ko.EnableGamepad": [
+            null,
+            "게임패드 사용"
+          ],
+          "loc.ko.LoopOrder": [
+            null,
+            "카드 색 순환"
+          ],
+          "loc.ko.LoopOrderDescription": [
+            null,
+            "카드 색이 MtG 방식대로 순환하도록 만듭니다.\n백/적, 백/녹, 청/녹은 순서가 반대로 표시됩니다. (<sprite=\"ManaSprite\" name=\"HWR\"><sprite=\"ManaSprite\" name=\"HWG\"><sprite=\"ManaSprite\" name=\"HUG\">→<sprite=\"ManaSprite\" name=\"HRW\"><sprite=\"ManaSprite\" name=\"HGW\"><sprite=\"ManaSprite\" name=\"HGU\">)\n이러한 코스트 순서를 지닌 카드(하이브리드 마나 포함)만 영향을 받으며, 전체적인 마나 색 순서에는 영향을 끼치지 않습니다."
+          ],
+          "loc.ko.LoopOrderOff": [
+            null,
+            "끄기 <sprite=\"ManaSprite\" name=\"HWR\">"
+          ],
+          "loc.ko.LoopOrderOn": [
+            null,
+            "켜기 <sprite=\"ManaSprite\" name=\"HRW\">"
+          ],
+          "loc.ko.SingleEnemyAutoSelectDescription": [
+            "대상을 지정해야하는 카드가 혼자 남은 적에게 자동으로 적용됩니다.",
+            "대상 지정이 필요한 카드를 사용할 때, 적이 혼자만 남아 있다면 자동으로 대상을 지정합니다."
+          ],
+          "loc.zh-Hans.Default": [
+            null,
+            "默认"
+          ],
+          "loc.zh-Hans.DoubleClick": [
+            null,
+            "双击出牌"
+          ],
+          "loc.zh-Hans.QuickPlay": [
+            null,
+            "快速出牌"
+          ],
+          "loc.zh-Hans.QuickPlayDescription": [
+            null,
+            "推荐熟悉游戏后修改这一选项。\n对于不需要指定特定敌方目标的卡牌，或者勾选了「自动选择单个敌人」时，只剩下最后一名敌人时，更加快速打出卡牌。"
+          ],
+          "loc.zh-Hans.RightClickCancel": [
+            null,
+            "鼠标右键作为返回"
+          ],
+          "loc.zh-Hans.RightClickCancelDescription": [
+            null,
+            "是否使用鼠标右键作为返回键：取消行动、关闭大部分游戏界面。"
+          ],
+          "loc.zh-Hans.SingleClick": [
+            null,
+            "单击出牌"
+          ],
+          "loc.zh-Hans.TooltipWide": [
+            null,
+            "更宽的提示框"
+          ],
+          "loc.zh-Hans.TooltipWideDescription": [
+            null,
+            "如果提示框过长，会改为显示更宽的版本。\n此选项打开时将永远允许使用更宽的提示框。\n对于部分语言来说，可以解决提示框标题过长显示为两行的问题。"
+          ]
+        },
+        "Tooltip": {
+          "loc.ko.EntityTitle": [
+            {
+              "Neutral": "중립 카드",
+              "Character": "전용 카드",
+              "White": "백색",
+              "MultiColor": "다색",
+              "Colorless": "무색",
+              "Red": "적색",
+              "Green": "녹색",
+              "Blue": "청색",
+              "Black": "흑색",
+              "CharacterTitle": "{0} {1} ({2})",
+              "NeutralTitle": "{0} {1}",
+              "WU": "백/청색",
+              "WB": "백/흑색",
+              "WR": "백/적색",
+              "WG": "백/녹색",
+              "UB": "청/흑색",
+              "UR": "청/적색",
+              "UG": "청/녹색",
+              "BR": "흑/적색",
+              "BG": "흑/녹색",
+              "RG": "적/녹색"
+            },
+            {
+              "Neutral": "중립 카드",
+              "Character": "전용 카드",
+              "White": "백색",
+              "MultiColor": "다색",
+              "Colorless": "무색",
+              "Red": "적색",
+              "Green": "녹색",
+              "Blue": "청색",
+              "Black": "흑색",
+              "CharacterTitle": "{0} {1} ({2})",
+              "NeutralTitle": "{0} {1}",
+              "WU": "백/청색",
+              "WB": "백/흑색",
+              "WR": "백/적색",
+              "WG": "백/녹색",
+              "UB": "청/흑색",
+              "UR": "청/적색",
+              "UG": "청/녹색",
+              "BR": "흑/적색",
+              "BG": "흑/녹색",
+              "RG": "적/녹색",
+              "UW": "청/백색",
+              "GB": "녹/흑색",
+              "GR": "녹/적색",
+              "BW": "흑/백색",
+              "RW": "적/백색",
+              "GW": "녹/백색",
+              "BU": "흑/청색",
+              "RU": "적/청색",
+              "GU": "녹/청색",
+              "RB": "적/흑색"
+            }
+          ]
+        },
+        "Shop": {
+          "loc.ko.RemoveTooltip": [
+            "덱에서 카드를 제거합니다.\n제거할 때마다 가격이 {0}원씩 올라갑니다. (최대 {1})",
+            "덱에서 카드를 제거합니다.\n제거할 때마다 가격이 {0}원씩 올라갑니다."
+          ]
+        },
+        "MessageDialog": {
+          "loc.ko.GamepadUnfinishedSubText": [
+            null,
+            "미완성된 그래픽이 표시될 가능성이 있으므로 현시점에서 권장하지 않습니다."
+          ],
+          "loc.ko.GamepadUnfinishedText": [
+            null,
+            "게임패드 지원은 현재 개발 중에 있습니다."
+          ]
+        },
+        "BattleHint": {
+          "loc.ko.Intro": [
+            "월도만상전에 어서오세요! 봉래의 옥의 가지를 찾는 모험을 떠나보시기 바랍니다.\n이전에 이미 다른 덱빌딩 게임을 해 본 경험이 있다면 |간략한 힌트 표시|를 골라 이 게임만의 메커니즘과 관련된 힌트만을 표시할 수 있습니다.\n이후 게임 플레이 힌트 또한 이 설정을 따릅니다. 게임 플레이 힌트는 언제나 설정에서 변경할 수 있습니다.",
+            "월도만상전에 어서 오세요! 봉래의 옥의 가지를 찾는 모험을 떠나보시기 바랍니다.\n이전에 이미 다른 덱 빌딩 게임을 해 본 경험이 있다면 |간략한 힌트 표시|를 골라 이 게임만의 메커니즘과 관련된 힌트만을 표시할 수 있습니다.\n이후 게임 플레이 힌트 또한 이 설정을 따릅니다. 게임 플레이 힌트는 언제나 설정에서 변경할 수 있습니다."
+          ]
+        }
+      }
+    },
+    "EnemyUnit": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "Koishi": {
+          "loc.ko.Move": [
+            [
+              "무의식 행동",
+              "백색의 영감",
+              "청색의 영감",
+              "흑색의 영감",
+              "적색의 영감",
+              "녹색의 영감",
+              "마음의 파문",
+              "찬란한 장미",
+              "탄막 방어",
+              "애부",
+              "하트 콘체르토"
+            ],
+            [
+              "무의식 행동",
+              "백색의 영감",
+              "청색의 영감",
+              "흑색의 영감",
+              "적색의 영감",
+              "녹색의 영감",
+              "찬란한 장미",
+              "마음의 파문",
+              "의식의 소용돌이",
+              "애부",
+              "하트 콘체르토"
+            ]
+          ]
+        }
+      }
+    },
+    "Exhibit": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "ShanshuoBishou": {
+          "Order": [
+            10,
+            11
+          ]
+        }
+      }
+    },
+    "Hint": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "NonInitialColor": {
+          "loc.ko.Content": [
+            null,
+            "해당 전시품은 기본 마나 베이스에 3번째 색상을 추가합니다.\n타색 마나는 해당 색상을 필요로 하는 캐릭터 전용 카드나 강력한 3색 카드 등을 획득할 수 있게 만듭니다.\n자색 마나를 추가하는 경우에는 해당 마나를 대량으로 소모하는 카드를 사용하는 데 안정성을 더 높이는 등으로 활용할 수 있습니다."
+          ],
+          "loc.ko.Title": [
+            null,
+            "타색 마나"
+          ]
+        }
+      }
+    },
+    "Intention": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "SpellCardIntention": {
+          "loc.es.AccurateDamageDescription": [
+            "{OwnerName} tiene la intención de desatar su |Carta Magica| e infligir {Damage} de daño.\nNo se puede |Evadir|.",
+            "{OwnerName} tiene la intención de desatar su |Carta Mágica| e infligir {Damage} de daño.\nNo se puede |Evadir|."
+          ],
+          "loc.es.MultiDamageDescription": [
+            "{OwnerName} tiene la intención de desatar su |Carta Magica|, infligiendo {Damage} de daño {Times} {Times:plural one='vez' other='veces'}.",
+            "{OwnerName} tiene la intención de desatar su |Carta Mágica|, infligiendo {Damage} de daño {Times} {Times:plural one='vez' other='veces'}."
+          ]
+        }
+      }
+    },
+    "Rule": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "PlayCard": {
+          "loc.ko.Description": [
+            "코메이지 코이시 캐릭터 업데이트와 함께 새로운 메커니즘인 \"연계 카드\"가 추가되었습니다. 하기된대로 작동하지만, 코이시 업데이트와 함께 조정될 수 있습니다.\n\n1. 일반적으로 카드를 사용하는 경우(UseCard)와 연계 카드를 사용하는 경우(PlayCard)는 서로 다른 행동으로, 일반 턴/추가 턴과 같이 하나의 일반 카드 사용이 추가로 연계 카드를 발동시키는 경우가 많습니다.\n2. 연계 카드는 일반 카드 사용으로 인한 반응 효과를 유발시키지 않습니다. 예를 들어, 레밀리아의 카드 수 제한, 「영야 되돌리기」, 「취기」, 「퍼펙트 서머 아이스」의 카드 수 제한, 전시품 「은빛 회중시계」의 카드 수 제한 등과 관련이 없습니다.\n3. 연계 카드는 이를 유발시킨 주체가 목표로 하는 대상을 우선적으로 대상으로 하며, 대상에게 효과를 가할 수 없는 경우 다른 무작위 가능한 대상을 선택합니다. 이는 주로 추가 공격 계열에 영향을 미칩니다.\n4. 연계 카드는 마나를 소모하지 않지만, 일반적으로 카드를 사용할 수 없게 하는 다른 제약 등이 있는 경우에는 연계되지 않고 바로 버린 카드 더미로 이동합니다. (사용 불가, 카드 사용 조건에 골드가 있는 경우 골드 부족 등)\n5. 만약 연계 카드에 사전 조건이 있는 경우 (예를 들어 「뉴스 날조」 등) 이러한 사전 조건은 일반적으로 사용할 때 취소할 수 있겠지만 연계 카드로 사용하는 경우에는 취소할 수 없습니다.\n6. 연계 카드는 전투 종료로 인해 취소될 수 있으며, 이는 체력 회복 등 게임 전반에 영향을 주는 경우에도 취소됩니다.\n7. 코스트 X 카드와의 상호 작용: 연계 카드는 0코스트로 사용하는 것과 동일하게 취급됩니다.",
+            "코메이지 코이시 캐릭터 업데이트와 함께 새로운 메커니즘인 \"연계 카드\"가 추가되었습니다.\n\n1. 일반적으로 카드를 사용하는 경우(UseCard)와 연계 카드를 사용하는 경우(PlayCard)는 서로 다른 행동으로, 일반 턴/추가 턴과 같이 하나의 일반 카드 사용이 추가로 연계 카드를 발동시키는 경우가 많습니다.\n2. 연계 카드는 일반 카드 사용으로 인한 반응 효과를 유발시키지 않습니다. 예를 들어, 레밀리아의 카드 수 제한, 「영야 되돌리기」, 「취기」, 「퍼펙트 서머 아이스」의 카드 수 제한, 전시품 「은빛 회중시계」의 카드 수 제한 등과 관련이 없습니다.\n3. 연계 카드는 이를 유발시킨 주체가 목표로 하는 대상을 우선적으로 대상으로 하며, 대상에게 효과를 가할 수 없는 경우 다른 무작위 가능한 대상을 선택합니다. 이는 주로 추가 공격 계열에 영향을 미칩니다.\n4. 연계 카드는 마나를 소모하지 않지만, 일반적으로 카드를 사용할 수 없게 하는 다른 제약 등이 있는 경우에는 연계되지 않고 바로 버린 카드 더미로 이동합니다. (사용 불가, 카드 사용 조건에 골드가 있는 경우 골드 부족 등)\n5. 만약 연계 카드에 사전 조건이 있는 경우 (예를 들어 「뉴스 날조」 등) 이러한 사전 조건은 일반적으로 사용할 때 취소할 수 있겠지만 연계 카드로 사용하는 경우에는 취소할 수 없습니다.\n6. 연계 카드는 전투 종료로 인해 취소될 수 있으며, 이는 체력 회복 등 게임 전반에 영향을 주는 경우에도 취소됩니다.\n7. 코스트 X 카드와의 상호 작용: 연계 카드는 0코스트로 사용하는 것과 동일하게 취급됩니다."
+          ]
+        }
+      }
+    },
+    "StatusEffect": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "WindGirl": {
+          "loc.de.Description": [
+            null,
+            "Am Ende des Zuges wird |Ausweichen| von {OwnerName} auf {Level} aufgefüllt."
+          ]
+        },
+        "AmuletForCard": {
+          "loc.de.Name": [
+            "Schutzfeld",
+            "Bannkreis"
+          ]
+        },
+        "Reflect": {
+          "loc.de.Brief": [
+            "Nach einem feindlichen Angriff, verursache Schaden an den Angreifer und entferne diesen Effekt.",
+            "Verursache nach einem feindlichen Angriff Schaden an den Angreifer und entferne diesen Effekt."
+          ],
+          "loc.de.Description": [
+            "Nach einem feindlichen Angriff, verursache {Level} Schaden an den Angreifer und entferne diesen Effekt.",
+            "Verursache nach einem feindlichen Angriff {Level} Schaden an den Angreifer und entferne diesen Effekt."
+          ]
+        },
+        "Vampire": {
+          "loc.de.Brief": [
+            "{OwnerName} heilt dieselbe Menge an Leben,. Furchteinflößend!\nVerliert ein Feind durch diesen Angriff Leben, heilt {OwnerName} dieselbe Menge Leben. Furchteinflößend!",
+            "Verliert ein Feind durch diesen Angriff Leben, heilt {OwnerName} dieselbe Menge Leben. Furchteinflößend!"
+          ],
+          "loc.de.Description": [
+            "{OwnerName} erhält Leben in Höhe des ungeblockten Schadens. Furchteinflößend!",
+            "Verliert ein Feind durch diesen Angriff Leben, heilt {OwnerName} dieselbe Menge Leben. Furchteinflößend!"
+          ]
+        },
+        "Servant": {
+          "loc.de.Description": [
+            "Beschworene Feinde werden sofort besiegt, falls sie die letzten verbleibenden Feinde sind.\nAuf diese Weise besiegten Feinde aktivieren keine Effekte.",
+            "Falls sich nur noch beschworene Feinde auf dem Schlachtfeld befinden, werden alle Feinde sofort besiegt.\nFeinde aktivieren keine Effekte, wenn sie auf diese Weise besiegt werden."
+          ]
+        },
+        "PoisonPotionSe": {
+          "loc.de.Brief": [
+            null,
+            "Jedes Mal, wenn ein |Instabiler Trank| aktiviert wird, füge zusätzlich |Gift| zu."
+          ],
+          "loc.de.Description": [
+            "Jedes Mal, wenn ein |Instabiler Trank| aktiviert wird, verursache zusätzlich {Level} |Gift|.",
+            "Jedes Mal, wenn ein |Instabiler Trank| aktiviert wird, füge zusätzlich {Level} |Gift| zu."
+          ]
+        },
+        "ColdPotionSe": {
+          "loc.de.Brief": [
+            null,
+            "Jedes Mal, wenn ein |Instabiler Trank| aktiviert wird, füge zusätzlich |Kälte| zu."
+          ],
+          "loc.de.Description": [
+            null,
+            "Jedes Mal, wenn ein |Instabiler Trank| aktiviert wird, füge zusätzlich |Kälte| zu."
+          ]
+        },
+        "SplitPotionSe": {
+          "loc.de.Description": [
+            null,
+            "|Instabile Tränke| verursachen {Level} {Level:Plural one='zusätzliches Mal' other='zusätzliche Male'} Schaden."
+          ]
+        },
+        "PerfectServantWSe": {
+          "loc.de.Name": [
+            null,
+            "Einsatzbereit"
+          ]
+        },
+        "EvilMaidSe": {
+          "loc.de.Brief": [
+            null,
+            "Angriffe verursachen für die nächsten Züge doppelten Schaden."
+          ],
+          "loc.de.Description": [
+            null,
+            "Die Angriffe von {OwnerName} verursachen für {Level:plural one='diesen Zug' other='die nächsten % Züge'} doppelten Schaden."
+          ]
+        },
+        "StopTimeSe": {
+          "loc.de.Description": [
+            null,
+            "Am Ende deines Zuges behält {PlayerName} {Level} zufäliges überschüssiges Mana."
+          ]
+        },
+        "KnifeWithLockedOn": {
+          "loc.de.Brief": [
+            null,
+            "|Wurfmesser| fügen |Anvisieren| zu, wenn sie gespielt werden."
+          ],
+          "loc.de.Description": [
+            null,
+            "|Wurfmesser| fügen {Level} |Anvisieren| zu, wenn sie gespielt werden."
+          ]
+        },
+        "ClockCorpseSe": {
+          "loc.de.Brief": [
+            null,
+            "Karten können nur zu Beginn des Zuges gezogen werden."
+          ],
+          "loc.de.Description": [
+            null,
+            "Karten können nur zu Beginn des Zuges gezogen werden."
+          ]
+        },
+        "KnifeTarget": {
+          "loc.de.Brief": [
+            null,
+            "Aktivierte |Wurfmesser| werden {OwnerName} als Ziel wählen."
+          ],
+          "loc.de.Description": [
+            null,
+            "Aktivierte |Wurfmesser| werden {OwnerName} als Ziel wählen."
+          ]
+        },
+        "TimeMagicSe": {
+          "loc.de.Description": [
+            null,
+            "Zu Beginn deines Extrazuges, wähle {Level} von {Limit} |p:vollkommen zufällige| nicht-Gewöhnliche Karte{Limit:plural one='' other='n'} und füge sie deiner Hand hinzu. Diese {Level:plural one='Karte hat' other='Karten haben'} |Exil|, |Ätherisch|, koste{Level:plural one='t' other='n'} {Mana} weniger und die Manakosten können mit jeder Farbe gezahlt werden.\n"
+          ]
+        },
+        "NextTurnColdAll": {
+          "loc.de.Brief": [
+            null,
+            "Zu Beginn des nächsten Zuges von {OwnerName} wird jedem Feind |Kälte| zugefügt."
+          ],
+          "loc.de.Description": [
+            null,
+            "Zu Beginn des nächsten Zuges von {OwnerName} wird jedem Feind {Level} Mal |Kälte| zugefügt."
+          ]
+        },
+        "FreezeBulletSe": {
+          "loc.de.Description": [
+            null,
+            "Füge für die nächsten {Level} feindlichen Angriffe |Kälte| an den Angreifer zu.\nZu Beginn des nächsten Zuges von {OwnerName}, entferne diesen Effekt."
+          ]
+        },
+        "FrostArmor": {
+          "loc.de.Brief": [
+            null,
+            "Jedes Mal, wenn {PlayerName} |Eisrüstung| erhält, erhalte die gleiche Menge |Block|.\nZu Beginn des Zuges erhält {OwnerName} |Block| in Höhe der |Eisrüstung| und verliert .\nJedes Mal, wenn {OwnerName} Schaden erleidet, verliere zusätzlich 1 |Eisrüstung|."
+          ]
+        },
+        "Immune": {
+          "loc.de.Description": [
+            null,
+            "{OwnerName} kann für {Duration:plural one='diesen Zug' other='die nächsten % Züge'} kein Leben verlieren."
+          ]
+        },
+        "ExtraBlizzard": {
+          "loc.de.Brief": [
+            null,
+            "Zu Beginn des nächsten Zuges verursacht {OwnerName} an allen Feinden |präzisen| Schaden und fügt |Kälte| zu."
+          ],
+          "loc.de.Description": [
+            null,
+            "Zu Beginn des nächsten Zuges verursacht {OwnerName} an allen Feinden {Damage} |präzisen| Schaden und fügt |Kälte| zu."
+          ]
+        },
+        "ExtraDraw": {
+          "loc.de.Brief": [
+            null,
+            "Zu Beginn des nächsten Zuges von {OwnerName}, ziehe zusätzliche Karten."
+          ],
+          "loc.de.Description": [
+            null,
+            "Zu Beginn des nächsten Zuges von {OwnerName}, ziehe {Level} zusätzliche Karte{Level:plural one='' other='n'}."
+          ]
+        },
+        "FairyTreeSe": {
+          "loc.de.Brief": [
+            null,
+            "Jedes Mal, wenn ein |Verbündeter| beschworen wird, erhalte |Block|."
+          ],
+          "loc.de.Description": [
+            null,
+            "Jedes Mal, wenn ein |Verbündeter| beschworen wird, erhalte {Level} |Block|."
+          ]
+        },
+        "MinengZhuruSe": {
+          "loc.de.Brief": [
+            null,
+            "Die passive Fähigkeit beschworener |Verbündeter| auf der Hand werden zusätzliche Male ausgeführt."
+          ],
+          "loc.de.Description": [
+            null,
+            "Die passive Fähigkeit beschworener |Verbündeter| auf der Hand {Level:plural one='wird' other='werden'} {Level} Mal zusätzlich ausgeführt."
+          ]
+        },
+        "ButterflyDreamSe": {
+          "Keywords": [
+            "Exile, Ethereal",
+            "Exile, Ethereal, Replenish"
+          ],
+          "loc.es.Brief": [
+            "Al comienzo del turno de {PlayerName}, agrega |p:cartas raras completamente aleatorias| a la parte superior de la pila de robo. Tienen |Reponer|, |Exilio|, |Etéreo| y se puede gastar maná de cualquier color para pagar el coste de maná.",
+            "Al comienzo del turno de {PlayerName}, agrega |p:cartas raras completamente aleatorias| a la parte superior de la pila de robo. Tienen |Reponer|, |Exilio|, |Etéreo| y se puede gastar maná de cualquier color para pagar su coste de maná."
+          ],
+          "loc.es.Description": [
+            "Al comienzo del turno de {PlayerName}, agrega {Level} carta{Level:plural one=' Rara |p:completamente aleatoria|' other='s Raras |p:completamente aleatorias|'} a la parte superior de la pila de robo. Esta{Level:plural one=' carta tiene' other='s cartas tienen'} |Reponer|, |Exilio|, |Etéreo| y se puede gastar maná de cualquier color para pagar el coste de maná.",
+            "Al comienzo del turno de {PlayerName}, agrega {Level} carta{Level:plural one=' Rara |p:completamente aleatoria|' other='s Raras |p:completamente aleatorias|'} a la parte superior de la pila de robo. Esta{Level:plural one=' carta tiene' other='s cartas tienen'} |Reponer|, |Exilio|, |Etéreo| y se puede gastar maná de cualquier color para pagar su coste de maná."
+          ],
+          "loc.fr.Brief": [
+            "Lorsque {PlayerName} débute son tour, ajoutez des cartes rares |p:complètement aléatoires| sur la pile. Ces cartes ont |Exil|, |Éthéré| et le mana de n'importe quelle couleur peut être dépensé pour payer leur coût en mana.",
+            "Lorsque {PlayerName} débute son tour, ajoutez des cartes rares |p:complètement aléatoires| sur la pile. Ces cartes ont |Renfloue|, |Exil|, |Éthéré| et le mana de n'importe quelle couleur peut être dépensé pour payer leur coût en mana."
+          ],
+          "loc.fr.Description": [
+            "Lorsque {PlayerName} débute son tour, ajoutez {Level} carte{Level:plural one=' rare' other='s rares'} |p:complètement aléatoire{Level:plural one='' other='s'}| sur la pile. {Level:plural one='Cette carte a' other='Ces cartes ont'} |Exil|, |Éthéré| et le mana de n'importe quelle couleur peut être dépensé pour payer {Level:plural one='son' other='leur'} coût en mana.",
+            "Lorsque {PlayerName} débute son tour, ajoutez {Level} carte{Level:plural one=' rare' other='s rares'} |p:complètement aléatoire{Level:plural one='' other='s'}| sur la pile. {Level:plural one='Cette carte a' other='Ces cartes ont'} |Renfloue|, |Exil|, |Éthéré| et le mana de n'importe quelle couleur peut être dépensé pour payer {Level:plural one='son' other='leur'} coût en mana."
+          ],
+          "loc.ja.Brief": [
+            "{PlayerName}のターン開始時、|p:完全ランダム|なレアカードを山札の一番上に置く。それは|廃棄|と|虚無|を持ち、どの色のマナでもコストを支払うことができる。",
+            "{PlayerName}のターン開始時、|p:完全ランダム|なレアカードを山札の一番上に置く。それは|補充|と|廃棄|と|虚無|を持ち、どの色のマナでもコストを支払うことができる。"
+          ],
+          "loc.ja.Description": [
+            "{PlayerName}のターン開始時、|p:完全ランダム|なレアカードを{Level}枚山札の一番上に置く。それは|廃棄|と|虚無|を持ち、どの色のマナでもコストを支払うことができる。",
+            "{PlayerName}のターン開始時、|p:完全ランダム|なレアカードを{Level}枚山札の一番上に置く。それは|補充|と|廃棄|と|虚無|を持ち、どの色のマナでもコストを支払うことができる。"
+          ],
+          "loc.ko.Brief": [
+            "내 턴 시작 시 |p:완전 무작위| 희귀 카드를 얻습니다. 해당 카드에는 |소멸|과 |휘발성|이 붙으며, 어떠한 마나라도 사용할 수 있게 됩니다.",
+            "내 턴 시작 시 |p:완전 무작위| 희귀 카드를 뽑을 카드 더미의 맨 위에 올려놓습니다. 해당 카드에는 |소멸|과 |휘발성|이 붙으며, 어떠한 마나라도 사용할 수 있게 됩니다."
+          ],
+          "loc.ko.Description": [
+            "내 턴 시작 시 |p:완전 무작위| 희귀 카드 {Level}장을 얻습니다. 해당 카드에는 |소멸|과 |휘발성|이 붙으며, 어떠한 마나라도 사용할 수 있게 됩니다.",
+            "내 턴 시작 시 |p:완전 무작위| 희귀 카드 {Level}장을 뽑을 카드 더미의 맨 위에 올려놓습니다. 해당 카드에는 |소멸|과 |휘발성|이 붙으며, 어떠한 마나라도 사용할 수 있게 됩니다."
+          ],
+          "loc.zh-Hans.Brief": [
+            "{PlayerName}的回合开始时，将若干张|p:完全随机|的稀有牌置于抽牌堆顶，它具有|放逐|、|虚无|，费用可以用任意颜色支付。",
+            "{PlayerName}的回合开始时，将若干张|p:完全随机|的稀有牌置于抽牌堆顶，它们具有|填充|、|放逐|、|虚无|，费用可以用任意颜色支付。"
+          ],
+          "loc.zh-Hans.Description": [
+            "{PlayerName}的回合开始时，将 {Level} 张|p:完全随机|的稀有牌置于抽牌堆顶，它具有|放逐|、|虚无|，费用可以用任意颜色支付。",
+            "{PlayerName}的回合开始时，将 {Level} 张|p:完全随机|的稀有牌置于抽牌堆顶，{Level:plural one='它' other='它们'}具有|填充|、|放逐|、|虚无|，费用可以用任意颜色支付。"
+          ],
+          "loc.zh-Hant.Brief": [
+            "{PlayerName}的回合開始時，將若干張|p:完全隨機|的稀有牌置於抽牌堆頂，它具有|放逐|、|虛無|，費用可以用任意顏色支付。",
+            "{PlayerName}的回合開始時，將若干張|p:完全隨機|的稀有牌置於抽牌堆頂，它們具有|填充|、|放逐|、|虛無|，費用可以用任意顏色支付。"
+          ],
+          "loc.zh-Hant.Description": [
+            "{PlayerName}的回合開始時，將 {Level} 張|p:完全隨機|的稀有牌置於抽牌堆頂，它具有|放逐|、|虛無|，費用可以用任意顏色支付。",
+            "{PlayerName}的回合開始時，將 {Level} 張|p:完全隨機|的稀有牌置於抽牌堆頂，{Level:plural one='它' other='它們'}具有|填充|、|放逐|、|虛無|，費用可以用任意顏色支付。"
+          ]
+        }
+      }
+    }
+  },
+  "files": {
+    "added": [
+      "src/LBoL.Core/LBoL.Core.SaveData/QuickPlayLevel.cs"
+    ],
+    "changed": [
+      "card/index.json",
+      "config/CardConfig.json",
+      "config/ExhibitConfig.json",
+      "config/StatusEffectConfig.json",
+      "loc/de/Card.yaml",
+      "loc/de/Dialogs/Adventure/KeineSales.yaml",
+      "loc/de/StatusEffect.yaml",
+      "loc/en/Card.yaml",
+      "loc/en/Common.yaml",
+      "loc/es/Card.yaml",
+      "loc/es/Common.yaml",
+      "loc/es/Intention.yaml",
+      "loc/es/StatusEffect.yaml",
+      "loc/fr/Card.yaml",
+      "loc/fr/Dialogs/Adventure/AssistKagerou.yaml",
+      "loc/fr/StatusEffect.yaml",
+      "loc/ja/Card.yaml",
+      "loc/ja/StatusEffect.yaml",
+      "loc/ko/Card.yaml",
+      "loc/ko/Common.yaml",
+      "loc/ko/EnemyUnit.yaml",
+      "loc/ko/Hint.yaml",
+      "loc/ko/Rule.yaml",
+      "loc/ko/StatusEffect.yaml",
+      "loc/pl/Card.yaml",
+      "loc/pt/Achievement.yaml",
+      "loc/pt/Card.yaml",
+      "loc/ru/Card.yaml",
+      "loc/tr/Card.yaml",
+      "loc/uk/Card.yaml",
+      "loc/vi/Card.yaml",
+      "loc/zh-Hans/Card.yaml",
+      "loc/zh-Hans/Common.yaml",
+      "loc/zh-Hans/StatusEffect.yaml",
+      "loc/zh-Hant/Card.yaml",
+      "loc/zh-Hant/StatusEffect.yaml",
+      "src/LBoL.Core/LBoL.Core.Battle.BattleActions/StartPlayerTurnAction.cs",
+      "src/LBoL.Core/LBoL.Core.Battle/BattleController.cs",
+      "src/LBoL.Core/LBoL.Core.PlatformHandlers/SteamPlatformHandler.cs",
+      "src/LBoL.Core/LBoL.Core.SaveData/GameSettingsSaveData.cs",
+      "src/LBoL.Core/LBoL.Core/GameRunController.cs",
+      "src/LBoL.Core/LBoL.Core/Stage.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Adventure/NewsEntertainment.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Character.Cirno/ColdSnap.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Character.Cirno/FairyTrick.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Character.Koishi/MoodAttack.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Character.Marisa/SuperNova.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Character.Reimu/YakongDianxue.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Neutral.Black/RemiliaFate.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Neutral.MultiColor/ModuoluoSeasons.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Neutral.TwoColor/MeilingWater.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Neutral.TwoColor/SkyWater.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.EnemyUnits.Normal/HardworkRabbit.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/Baota.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/DiannaoPeijian.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/HuangyouJiqiren.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/JingzhiChaju.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/Saiqianxiang.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/ShanliangDengpao.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/ShoushiYubi.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Common/Xunlongchi.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.Exhibits.Shining/QicaiLianhua.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Enemy.Seija/QiannianShenqiSe.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Neutral.TwoColor/YouxiangWakeSe.cs",
+      "src/LBoL.EntityLib/LBoL.EntityLib.StatusEffects.Reimu/AutoQumobangSe.cs",
+      "src/LBoL.EntityLib/UnitySourceGeneratedAssemblyMonoScriptTypes_v1.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.I10N/L10nInfo.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.I10N/L10nManager.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.InputSystemExtend/InputDeviceManager.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/GapOptionsPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/MuseumPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/SelectCardPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Panels/SettingPanel.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Widgets/AchievementWidget.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Widgets/EntityTooltipWidget.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI.Widgets/TooltipWidget.cs",
+      "src/LBoL.Presentation/LBoL.Presentation.UI/IInputActionHandler.cs",
+      "src/LBoL.Presentation/LBoL.Presentation/GameMaster.cs"
+    ],
+    "removed": [],
+    "renamed": [
+      [
+        "assets/AA/CardImages/Character/2.Marisa/ShinningPotion.webp",
+        "assets/AA/CardImages/Character/2.Marisa/ShiningPotion.webp"
+      ],
+      [
+        "assets/card-art-adjusted/AA/CardImages/Character/2.Marisa/ShinningPotion.webp",
+        "assets/card-art-adjusted/AA/CardImages/Character/2.Marisa/ShiningPotion.webp"
+      ],
+      [
+        "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Character.Marisa/ShinningPotion.cs",
+        "src/LBoL.EntityLib/LBoL.EntityLib.Cards.Character.Marisa/ShiningPotion.cs"
+      ]
+    ]
+  }
+}

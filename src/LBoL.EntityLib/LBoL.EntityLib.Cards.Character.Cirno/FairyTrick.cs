@@ -34,7 +34,7 @@ public sealed class FairyTrick : Card
 		{
 			item.Summon();
 		}
-		if (Battle.HandZone.Count < Battle.MaxHand)
+		if (Battle.HandIsNotFull)
 		{
 			Card card = cards.Sample(BattleRng);
 			cards.Remove(card);

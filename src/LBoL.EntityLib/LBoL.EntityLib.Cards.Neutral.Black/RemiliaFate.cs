@@ -45,7 +45,7 @@ public sealed class RemiliaFate : Card
 			{
 				break;
 			}
-			if (Battle.HandZone.Count == Battle.MaxHand)
+			if (Battle.HandIsFull)
 			{
 				break;
 			}

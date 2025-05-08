@@ -36,7 +36,7 @@ public sealed class ColdSnap : Card
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
-		if (Battle.HandZone.Count >= Battle.MaxHand || Battle.DrawZone.Count <= 0)
+		if (Battle.DrawZone.Count <= 0 || Battle.HandIsFull)
 		{
 			yield break;
 		}
@@ -47,7 +47,7 @@ public sealed class ColdSnap : Card
 		}
 		foreach (Card item in cards)
 		{
-			if (Battle.HandZone.Count == Battle.MaxHand)
+			if (Battle.HandIsFull)
 			{
 				break;
 			}

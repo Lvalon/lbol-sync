@@ -9,7 +9,7 @@ using LBoL.Core.Cards;
 namespace LBoL.EntityLib.Cards.Character.Marisa;
 
 [UsedImplicitly]
-public sealed class ShinningPotion : Card
+public sealed class ShiningPotion : Card
 {
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{

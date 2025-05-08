@@ -57,7 +57,7 @@ public sealed class QicaiLianhua : ShiningExhibit
 		if (ColorRecord.Amount >= 7)
 		{
 			NotifyActivating();
-			if (Battle.HandZone.Count == Battle.MaxHand)
+			if (Battle.HandIsFull)
 			{
 				yield return new AddCardsToDrawZoneAction(Library.CreateCards<MeilingLianhua>(1), DrawZoneTarget.Top);
 				yield break;

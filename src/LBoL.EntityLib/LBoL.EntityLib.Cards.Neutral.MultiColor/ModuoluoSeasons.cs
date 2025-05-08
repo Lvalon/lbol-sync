@@ -30,7 +30,7 @@ public sealed class ModuoluoSeasons : Card
 		{
 			yield return BuffAction<Firepower>(Value1);
 		}
-		int total = Battle.MaxHand - Battle.HandZone.Count;
+		int total = Battle.CardsToFull;
 		List<Type> types = _types.ToList();
 		while (total > 0)
 		{

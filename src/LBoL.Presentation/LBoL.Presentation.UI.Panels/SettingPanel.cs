@@ -116,6 +116,18 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	private SwitchWidget tooltipSizeSwitch;
 
 	[SerializeField]
+	private GameObject tooltipWideParent;
+
+	[SerializeField]
+	private SwitchWidget tooltipWideSwitch;
+
+	[SerializeField]
+	private GameObject rightClickCancelParent;
+
+	[SerializeField]
+	private SwitchWidget rightClickCancelSwitch;
+
+	[SerializeField]
 	private GameObject loopOrderSizeParent;
 
 	[SerializeField]
@@ -126,6 +138,12 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 
 	[SerializeField]
 	private SwitchWidget singleEnemyAutoSelectSwitch;
+
+	[SerializeField]
+	private GameObject quickPlayLevelParent;
+
+	[SerializeField]
+	private TMP_Dropdown quickPlayLevelDropdown;
 
 	[SerializeField]
 	private GameObject showXCostWarningParent;
@@ -284,6 +302,10 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		showIllustratorSwitch.AddListener(UI_ShowIllustrator);
 		tooltipSizeSwitch.SetValueWithoutNotifier(GameMaster.IsLargeTooltips);
 		tooltipSizeSwitch.AddListener(UI_IsLargeTooltips);
+		tooltipWideSwitch.SetValueWithoutNotifier(GameMaster.PreferWideTooltips);
+		tooltipWideSwitch.AddListener(UI_PreferWideTooltips);
+		rightClickCancelSwitch.SetValueWithoutNotifier(GameMaster.RightClickCancel);
+		rightClickCancelSwitch.AddListener(UI_RightClickCancel);
 		loopOrderSizeSwitch.SetValueWithoutNotifier(GameMaster.IsLoopOrder);
 		loopOrderSizeSwitch.AddListener(UI_IsLoopOrder);
 		animatingEnvironmentEnabledSwitch.SetValueWithoutNotifier(GameMaster.IsAnimatingEnvironmentEnabled);
@@ -310,6 +332,15 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		else
 		{
 			Debug.Log($"Invalid hint level: {GameMaster.HintLevel}");
+		}
+		hintLevel = (int)GameMaster.QuickPlayLevel;
+		if (hintLevel >= 0 && hintLevel < 3)
+		{
+			quickPlayLevelDropdown.SetValueWithoutNotify(hintLevel);
+		}
+		else
+		{
+			Debug.Log($"Invalid quick play level: {GameMaster.QuickPlayLevel}");
 		}
 	}
 
@@ -590,6 +621,17 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		}
 	}
 
+	public void UI_PreferWideTooltips(bool isOn)
+	{
+		GameMaster.PreferWideTooltips = isOn;
+		UiManager.GetPanel<TooltipsLayer>().Refresh();
+	}
+
+	public void UI_RightClickCancel(bool isOn)
+	{
+		GameMaster.RightClickCancel = isOn;
+	}
+
 	public void UI_IsLoopOrder(bool isOn)
 	{
 		GameMaster.IsLoopOrder = isOn;
@@ -658,6 +700,11 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	public void UI_ChangeHintLevel(int index)
 	{
 		GameMaster.HintLevel = (HintLevel)index;
+	}
+
+	public void UI_ChangeQuickPlayLevel(int index)
+	{
+		GameMaster.QuickPlayLevel = (QuickPlayLevel)index;
 	}
 
 	public void UI_ResetHint()
@@ -772,10 +819,13 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		SimpleTooltipSource.CreateWithGeneralKey(keywordParent, "Setting.Keyword", "Setting.KeywordDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(showIllustratorParent, "Setting.Illustrator", "Setting.IllustratorDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(tooltipSizeParent, "Setting.TooltipSize", "Setting.TooltipSizeDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
+		SimpleTooltipSource.CreateWithGeneralKey(tooltipWideParent, "Setting.TooltipWide", "Setting.TooltipWideDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
+		SimpleTooltipSource.CreateWithGeneralKey(rightClickCancelParent, "Setting.RightClickCancel", "Setting.RightClickCancelDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(loopOrderSizeParent, "Setting.LoopOrder", "Setting.LoopOrderDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(costMoreLeftParent, "Setting.CostMoreLeft", "Setting.CostMoreLeftDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		_animatingEnvironmentTooltipSource = SimpleTooltipSource.CreateWithGeneralKey(animatingEnvironmentEnabledParent.gameObject, "Setting.AnimatingEnvironment", "Setting.AnimatingEnvironmentDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
-		SimpleTooltipSource.CreateWithGeneralKey(singleEnemyAutoSelectParent, "Setting.SingleEnemyAutoSelect", "Setting.SingleEnemyAutoSelectDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
+		SimpleTooltipSource.CreateWithGeneralKey(singleEnemyAutoSelectParent, "Setting.QuickPlay", "Setting.QuickPlayDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
+		SimpleTooltipSource.CreateWithGeneralKey(quickPlayLevelParent, "Setting.SingleEnemyAutoSelect", "Setting.SingleEnemyAutoSelectDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(showXCostWarningParent, "Setting.XCostWarning", "Setting.XCostWarningDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(showShortcutParent, "Setting.ShowShortcut", "Setting.ShowShortcutDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(showCardOrderParent, "Setting.ShowCardOrder", "Setting.ShowCardOrderDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
@@ -793,6 +843,13 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 			new TMP_Dropdown.OptionData("Setting.DontShow".Localize())
 		};
 		hintLevelDropdown.RefreshShownValue();
+		quickPlayLevelDropdown.options = new List<TMP_Dropdown.OptionData>
+		{
+			new TMP_Dropdown.OptionData("Setting.Default".Localize()),
+			new TMP_Dropdown.OptionData("Setting.DoubleClick".Localize()),
+			new TMP_Dropdown.OptionData("Setting.SingleClick".Localize())
+		};
+		quickPlayLevelDropdown.RefreshShownValue();
 		if (_frameSettings != null && _frameSettings.Any())
 		{
 			foreach (var (index, text) in Enumerable.Select(_frameSettings, ResolutionHelper.LocalizeTextForFrameSetting).ToList().WithIndices())
@@ -814,6 +871,15 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 			else
 			{
 				Debug.Log($"Invalid hint level: {GameMaster.HintLevel}");
+			}
+			hintLevel = (int)GameMaster.QuickPlayLevel;
+			if (hintLevel >= 0 && hintLevel < 3)
+			{
+				quickPlayLevelDropdown.SetValueWithoutNotify(hintLevel);
+			}
+			else
+			{
+				Debug.Log($"Invalid quick play level: {GameMaster.QuickPlayLevel}");
 			}
 		}
 		ResetLocaleDropdown();

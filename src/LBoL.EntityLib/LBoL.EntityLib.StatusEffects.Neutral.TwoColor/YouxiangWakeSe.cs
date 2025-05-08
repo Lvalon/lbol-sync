@@ -55,11 +55,11 @@ public sealed class YouxiangWakeSe : StatusEffect
 			int max = Limit;
 			for (int i = 1; i <= max; i++)
 			{
-				if (Battle.DrawZone.Count == 0)
+				if (Battle.DrawZone.Count <= 0)
 				{
 					break;
 				}
-				if (Battle.HandZone.Count == Battle.MaxHand)
+				if (Battle.HandIsFull)
 				{
 					break;
 				}

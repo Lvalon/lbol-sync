@@ -14,7 +14,10 @@ public interface IInputActionHandler
 
 	void OnRightClickCancel()
 	{
-		OnCancel();
+		if (GameMaster.RightClickCancel)
+		{
+			OnCancel();
+		}
 	}
 
 	void OnNavigate(NavigateDirection dir)

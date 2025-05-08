@@ -14,10 +14,10 @@ public sealed class SkyWater : Card
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		yield return DefenseAction();
-		int num = Battle.MaxHand - Battle.HandZone.Count;
-		if (num > 0)
+		int cardsToFull = Battle.CardsToFull;
+		if (cardsToFull > 0)
 		{
-			yield return new DrawManyCardAction(num);
+			yield return new DrawManyCardAction(cardsToFull);
 		}
 	}
 }

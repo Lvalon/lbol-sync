@@ -140,7 +140,7 @@ public sealed class SteamPlatformHandler : PlatformHandler
 		}
 		else if (!SteamUserStats.SetAchievement(key))
 		{
-			Debug.LogError("[Staem] Cannot set achievement " + key);
+			Debug.LogError("[Steam] Cannot set achievement " + key);
 		}
 		else if (!SteamUserStats.StoreStats())
 		{
