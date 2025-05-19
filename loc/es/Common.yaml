@@ -194,7 +194,7 @@ UI:
   Hide: Ocultar
   Hiding: Ocultado
   Confirm: Confirmar
-  On: Activado
+  On: Encendido
   No: No
   Off: Apagado
   Return: Atrás
@@ -373,7 +373,7 @@ Setting:
   Brief: Corto
   Large: Grande
   Small: Pequeño
-  Disable: Apagado
+  Disable: Desactivado
   XCostWarning: Advertencia de coste X
   XCostWarningDescription: Muestra una advertencia cuando se usa una carta de coste
     X sin elegir el maná manualmente.
@@ -411,7 +411,7 @@ Setting:
     \ para que no se superpongan con las cartas de la derecha."
   CostMoreLeft: <size=88%>Desplazar el Coste hacia la Izquierda
   EnableGamepad: Habilitar Gamepad
-  LoopOrderOff: Apagado<sprite="ManaSprite" name="HWR">
+  LoopOrderOff: Desactivado<sprite="ManaSprite" name="HWR">
   LoopOrderOn: Activado<sprite="ManaSprite" name="HRW">
   LoopOrderDescription: "Hace que los pares de colores de las cartas circulen su diseño\
     \ al estilo MtG.\nBlanco/Rojo, Blanco/Verde y Azul/Verde tendrán su orden de visualización\
@@ -424,6 +424,23 @@ Setting:
   AnimatingEnvironmentDescriptionLocked: "Muestra los fondos dinámicos durante las\
     \ Brechas de Yukari y en el combate.\n(Bloqueado, vuelve al menú principal para\
     \ poderlo configurar)"
+  RightClickCancel: Cancelar con Clic Derecho
+  RightClickCancelDescription: "Si se debe utilizar el botón derecho del mouse como\
+    \ botón de cancelación. \nCancela acciones y cierra la mayoría de las ventanas\
+    \ del interfaz."
+  TooltipWide: Ventanas Amplias de las Descripciones Emergentes
+  Default: Por defecto
+  DoubleClick: 2 Clics
+  QuickPlay: Juego Rápido
+  TooltipWideDescription: "Si una ventana de una descripción emergente es demasiado\
+    \ larga debido al texto, se amplía.\nCon esta opción activada, las descripciones\
+    \ emergentes siempre se amplían.\nDependiendo del idioma, puede ayudar a solucionar\
+    \ el problema de que el título de una descripción emergente muestra dos líneas\
+    \ adicionales."
+  QuickPlayDescription: "Recomendado para jugadores experimentados.\nSi una carta\
+    \ no requiere un objetivo o está activada la \"Selección Automática Individual\"\
+    , las cartas se juegan más rápido cuando sólo queda un enemigo."
+  SingleClick: 1 Clic
 History:
   StatsSegment: '{0}: {1}'
   Puzzles: "{0:plural one='% Solicitud' other='% Solicitudes'}"
@@ -823,7 +840,7 @@ BattleHint:
   ManaPanel: "El panel de maná muestra cuánto maná queda.\nHaz clic izquierdo en un\
     \ símbolo de maná para \"flotarlo\". El maná flotante se gastará antes que el\
     \ resto del maná.\nHaz clic derecho en un símbolo de maná para hacer flotar todo\
-    \ el maná de ese color.\nEl maná se restaura al comienzo del turno del jugador."
+    \ el maná del mismo color.\nEl maná se restaura al comienzo del turno del jugador."
   BlockShield: "Antes de recibir daño, juega una carta de defensa para ganar |Bloqueo|\
     \ y |s:Barrera|.\n|Bloqueo| y |s:Barrera| reducirá la cantidad de daño que se\
     \ ha infligido.\n|Bloqueo| desaparecerá al comienzo del siguiente turno del personaje\

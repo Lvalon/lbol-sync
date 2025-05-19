@@ -137,7 +137,7 @@ public class UnitStatusWidget : MonoBehaviour
 			if (statusEffect != null)
 			{
 				StatusEffectWidget statusEffectWidget = FindStatusEffect(statusEffect);
-				if (statusEffectWidget != null)
+				if ((bool)statusEffectWidget)
 				{
 					statusEffectWidget.ShowAdded();
 				}
@@ -155,7 +155,7 @@ public class UnitStatusWidget : MonoBehaviour
 	public void OnRemoveStatusEffect(StatusEffect effect)
 	{
 		StatusEffectWidget statusEffectWidget = FindStatusEffect(effect);
-		if (statusEffectWidget != null)
+		if ((bool)statusEffectWidget)
 		{
 			_statusEffectWidgets.Remove(statusEffectWidget);
 			Object.Destroy(statusEffectWidget.gameObject);

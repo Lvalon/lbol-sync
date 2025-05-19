@@ -27,25 +27,28 @@ internal interface ILouguanJian : INotifyActivating
 		{
 			yield break;
 		}
-		foreach (var (target, source) in args.ArgsTable)
+		foreach (var (unit2, source) in args.ArgsTable)
 		{
-			if (!target.IsAlive)
+			if (!unit2.IsAlive)
 			{
 				continue;
 			}
-			int count = source.Count((DamageEventArgs damageAgs) =>
+			int num = source.Count((DamageEventArgs damageAgs) =>
 			{
 				DamageInfo damageInfo = damageAgs.DamageInfo;
 				return damageInfo.DamageType == DamageType.Attack && damageInfo.Amount > 0f;
 			});
-			if (count > 0)
+			if (num > 0)
 			{
 				NotifyActivating();
 				if (LouguanJianOwner is EnemyUnit enemyUnit && enemyUnit != Battle.LastAliveEnemy)
 				{
-					yield return new ApplyStatusEffectAction<EnemyLockedOn>(enemyUnit, Multiplier * count);
+					yield return new ApplyStatusEffectAction<EnemyLockedOn>(enemyUnit, Multiplier * num);
 				}
-				yield return new ApplyStatusEffectAction<LockedOn>(target, Multiplier * count);
+				else
+				{
+					yield return new ApplyStatusEffectAction<LockedOn>(unit2, Multiplier * num);
+				}
 				OnTriggered();
 			}
 		}
