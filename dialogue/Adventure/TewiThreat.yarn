@@ -18,7 +18,7 @@ title: Main
     <<crossfadeAdventureImage "2" 0.2>>
     <<enemyTitle Tewi>>
     <<lEnemyName Tewi>>
-    "Wow, seems like Miss {getPlayerShortName()} is really lucky today." #line:0373789
+    "Wow, aren't you lucky today, Miss {getPlayerShortName()}." #line:0373789
     <<lEnemyName Tewi>>
     "If you want your luck to stay, it'll cost you a tiny bit."\n*Rubbing fingers* #line:0f3adf4
     <<optionCard 1 RabbitFoot>>
@@ -28,7 +28,7 @@ title: Main
         <<lPlayerName>>
         "Sounds reasonable enough." #line:0ef480f
         <<lEnemyName Tewi>>
-        "Oh! I didn't expect you to be so kind. I wish you all the best tonight!" #line:0592bad
+        "Ooh! I didn't expect you to be so kind. I wish you all the best tonight!" #line:0592bad
         -> [Continue] #line:0c8a7ad
             <<gainCards RabbitFoot>>
     -> [Give Some] Lose {$moneyLosePart} <sprite="Point" name="Gold">. #line:083edbe
@@ -41,7 +41,7 @@ title: Main
         <<lPlayerName>>
         "You're seriously trying to blackmail me? If you want it, come take it by force." #line:0d42531
         <<lEnemyName Tewi>>
-        "That's out of my capacity, but the way I see it, you're going to have a string after string of bad luck tonight." #line:024017b
+        "That's out of my capacity, but the way I see it, you're going to have string after string of bad luck tonight." #line:024017b
         -> [Continue] #line:088af67
             <<gainCards {$misfortune}>>
 -> [Ignore] Nothing happens. #line:050bd26

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -22,7 +23,29 @@ public class GamepadButton : GamepadBehaviour
 
 	private InputAction curAction;
 
-	public GamepadButtonKey Button => button;
+	public GamepadButtonKey Button
+	{
+		get
+		{
+			return button;
+		}
+		set
+		{
+			button = value;
+		}
+	}
+
+	public GamepadButtonCursor BindingCursor
+	{
+		get
+		{
+			return bindingCursor;
+		}
+		set
+		{
+			bindingCursor = value;
+		}
+	}
 
 	public UnityEvent OnClick => onClick;
 
@@ -67,14 +90,14 @@ public class GamepadButton : GamepadBehaviour
 		{
 			return;
 		}
-		if (bindButton != null && bindButton.interactable)
+		if (bindButton != null && bindButton.interactable && bindButton.gameObject.activeInHierarchy)
 		{
 			CanvasGroup componentInParent = bindButton.GetComponentInParent<CanvasGroup>();
 			if (componentInParent != null && !componentInParent.interactable)
 			{
 				return;
 			}
-			bindButton.onClick.Invoke();
+			bindButton.SendMessage("OnPointerClick", new PointerEventData(EventSystem.current), SendMessageOptions.DontRequireReceiver);
 		}
 		onClick?.Invoke();
 	}

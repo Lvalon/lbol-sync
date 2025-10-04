@@ -4,6 +4,8 @@ using LBoL.Base;
 using LBoL.Core;
 using LBoL.Presentation.Effect;
 using LBoL.Presentation.I10N;
+using LBoL.Presentation.UI.ExtraWidgets;
+using LBoL.Presentation.UI.Panels;
 using LBoL.Presentation.Units;
 using TMPro;
 using UnityEngine;
@@ -115,6 +117,8 @@ public class ExhibitWidget : MonoBehaviour, IPointerExitHandler, IEventSystemHan
 			}
 		}
 	}
+
+	private int TooltipId { get; set; }
 
 	public event Action ExhibitClicked;
 
@@ -243,6 +247,24 @@ public class ExhibitWidget : MonoBehaviour, IPointerExitHandler, IEventSystemHan
 			GameObject gameObject = UnityEngine.Object.Instantiate(value, effectRoot);
 			gameObject.GetComponentInChildren<ParticleSystem>().Play();
 			UnityEngine.Object.Destroy(gameObject, 2f);
+		}
+	}
+
+	public void ShowTooltip()
+	{
+		ExhibitTooltipSource component = GetComponent<ExhibitTooltipSource>();
+		if ((bool)component)
+		{
+			TooltipId = TooltipsLayer.ShowExhibit(component);
+		}
+	}
+
+	public void HideTooltip()
+	{
+		if (TooltipId != 0)
+		{
+			TooltipsLayer.Hide(TooltipId);
+			TooltipId = 0;
 		}
 	}
 

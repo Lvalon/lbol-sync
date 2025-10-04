@@ -13,10 +13,12 @@ using LBoL.Core.Battle.Interactions;
 using LBoL.Core.Cards;
 using LBoL.Core.Stations;
 using LBoL.EntityLib.Exhibits.Common;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace LBoL.Presentation.UI.Panels;
@@ -153,9 +155,11 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 		showRewardContent.Rewards = rewards;
 		Show(showRewardContent);
 		UiManager.GetPanel<VnPanel>().SetNextButton(active: false);
+		Singleton<GamepadNavigationManager>.Instance.SetPlayBoardTempLockActive(active: true);
 		nextButton.gameObject.SetActive(value: true);
 		specialBg.gameObject.SetActive(value: true);
 		yield return new WaitUntil(() => !gameObject.activeSelf || (_rewardWidgets.Count == 0 && !_isGainingExhibit));
+		Singleton<GamepadNavigationManager>.Instance.SetPlayBoardTempLockActive(active: false);
 		if (gameObject.activeSelf)
 		{
 			Hide();
@@ -228,6 +232,10 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 				};
 				_rewardWidgets.Add(rewardWidget2);
 			}
+		}
+		for (int num = _rewardWidgets.Count - 1; num >= 0; num--)
+		{
+			_rewardWidgets[num].SetGamepadNavigationOrigin();
 		}
 		ResetAllPositions(approaching: false);
 		bg.transform.DOScaleY(1f, 0.2f).From(0.7f).SetUpdate(isIndependentUpdate: true);
@@ -461,8 +469,18 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 						ShowingCard cardInShowPile = widget.gameObject.AddComponent<ShowingCard>();
 						cardInShowPile.SetScale(1.2f);
 						Button button = widget.gameObject.AddComponent<Button>();
+						button.navigation = new Navigation
+						{
+							mode = Navigation.Mode.None
+						};
+						GamepadCardController gamepadController = button.GetComponent<GamepadCardController>();
+						gamepadController.SetNavigationOrigin(value: true);
+						gamepadController.AddGamepadButton(GamepadButtonKey.X, cardInShowPile.OnGamepadClickCardDetail);
+						gamepadController.CardCursor.OnSelectChanged.AddListener(cardInShowPile.OnGamepadSelectedChanged);
 						button.onClick.AddListener(() =>
 						{
+							gamepadController.EnableNavigation = false;
+							EventSystem.current.SetSelectedGameObject(null);
 							button.enabled = false;
 							CardSelectReturn();
 							_rewardWidgets.Remove(rewardWidget);

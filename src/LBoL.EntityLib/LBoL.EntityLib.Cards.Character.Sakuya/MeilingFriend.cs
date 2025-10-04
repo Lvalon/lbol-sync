@@ -55,11 +55,12 @@ public sealed class MeilingFriend : Card
 		{
 			if (Battle.BattleShouldEnd)
 			{
-				break;
+				yield break;
 			}
 			yield return PerformAction.Sfx("FairySupport");
 			yield return new AddCardsToHandAction(Library.CreateCard<Knife>());
 		}
+		yield return new SpecialResolveAction(this);
 	}
 
 	protected override IEnumerable<BattleAction> SummonActions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)

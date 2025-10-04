@@ -9,6 +9,7 @@ using LBoL.Core.Battle;
 using LBoL.Core.Battle.Interactions;
 using LBoL.Core.Cards;
 using LBoL.Core.Exhibits;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
@@ -162,10 +163,19 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 				int? cardInstanceId = GameRun.Player.GetExhibit<ZhinengYinxiang>().CardInstanceId;
 				if (cardInstanceId.HasValue && cardInstanceId.Value == card.InstanceId)
 				{
-					cardWidget.ShowSticker = true;
+					cardWidget.ShowStickerYinxiang = true;
 				}
 			}
-			cardWidget.gameObject.AddComponent<ShowingCard>().SetScale(1f, 1.1f);
+			cardWidget.gameObject.AddComponent<GamepadScrollRectItem>();
+			ShowingCard showingCard = cardWidget.gameObject.AddComponent<ShowingCard>();
+			GamepadCardController component = cardWidget.GetComponent<GamepadCardController>();
+			component.AddGamepadButton(GamepadButtonKey.X, showingCard.OnGamepadClickCardDetail);
+			component.CardCursor.OnSelectChanged.AddListener(showingCard.OnGamepadSelectedChanged);
+			if (_selectCardWidgets.Count == 0)
+			{
+				component.SetNavigationOrigin(value: true);
+			}
+			showingCard.SetScale(1f, 1.1f);
 			SelectCardWidget selectCardWidget = cardWidget.gameObject.AddComponent<SelectCardWidget>();
 			selectCardWidget.SelectParticle = UnityEngine.Object.Instantiate(selectParticle, selectCardWidget.transform);
 			selectCardWidget.SelectParticle.SetActive(value: false);
@@ -354,7 +364,11 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 						.SetUpdate(isIndependentUpdate: true)
 						.OnComplete(() =>
 						{
-							widget.gameObject.AddComponent<ShowingCard>().SetScale(1.1f);
+							ShowingCard showingCard = widget.gameObject.AddComponent<ShowingCard>();
+							GamepadCardController component = widget.GetComponent<GamepadCardController>();
+							component.AddGamepadButton(GamepadButtonKey.X, showingCard.OnGamepadClickCardDetail);
+							component.CardCursor.OnSelectChanged.AddListener(showingCard.OnGamepadSelectedChanged);
+							showingCard.SetScale(1.1f);
 							widget.gameObject.GetOrAddComponent<Button>().onClick.AddListener(() =>
 							{
 								SelectedCards = new List<Card> { widget.Card };
@@ -453,6 +467,10 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 						CardWidget widget2 = UnityEngine.Object.Instantiate(cardTemplate, selectCardLayout.transform);
 						widget2.Card = item3;
 						widget2.name = "Card:" + item3.Name;
+						if (i == 0)
+						{
+							widget2.GetComponent<GamepadCardController>().SetNavigationOrigin(value: true);
+						}
 						Transform transform2 = widget2.transform;
 						transform2.localPosition = new Vector3(-2300f, 0f, 0f);
 						transform2.localRotation = Quaternion.Euler(0f, 180f, 0f);
@@ -476,7 +494,11 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 							.SetUpdate(isIndependentUpdate: true)
 							.OnComplete(() =>
 							{
-								widget2.gameObject.AddComponent<ShowingCard>().SetScale(1.1f, 1.265f);
+								ShowingCard showingCard2 = widget2.gameObject.AddComponent<ShowingCard>();
+								showingCard2.SetScale(1.1f, 1.265f);
+								GamepadCardController component2 = widget2.GetComponent<GamepadCardController>();
+								component2.AddGamepadButton(GamepadButtonKey.X, showingCard2.OnGamepadClickCardDetail);
+								component2.CardCursor.OnSelectChanged.AddListener(showingCard2.OnGamepadSelectedChanged);
 								widget2.gameObject.GetOrAddComponent<Button>().onClick.AddListener(() =>
 								{
 									interaction.SelectedCard = widget2.Card;
@@ -486,6 +508,10 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 									}
 									Hide();
 								});
+								if (i == 0)
+								{
+									GamepadNavigationManager.RefreshSelection();
+								}
 							});
 					}
 				});
@@ -499,10 +525,18 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 				Card item2 = item5.elem;
 				CardWidget widget = UnityEngine.Object.Instantiate(cardTemplate, selectCardLayout.transform);
 				widget.Card = item2;
+				if (item == 0)
+				{
+					widget.GetComponent<GamepadCardController>().SetNavigationOrigin(value: true);
+				}
 				Transform transform = widget.transform;
 				float x = _xDistance[total - 1] * ((float)item - (float)(total - 1) / 2f);
 				transform.localPosition = new Vector3(x, 0f, 0f);
-				widget.gameObject.AddComponent<ShowingCard>().SetScale(1.1f, 1.3f);
+				ShowingCard showingCard = widget.gameObject.AddComponent<ShowingCard>();
+				GamepadCardController component = widget.GetComponent<GamepadCardController>();
+				component.AddGamepadButton(GamepadButtonKey.X, showingCard.OnGamepadClickCardDetail);
+				component.CardCursor.OnSelectChanged.AddListener(showingCard.OnGamepadSelectedChanged);
+				showingCard.SetScale(1.1f, 1.3f);
 				widget.gameObject.GetOrAddComponent<Button>().onClick.AddListener(() =>
 				{
 					interaction.SelectedCard = widget.Card;

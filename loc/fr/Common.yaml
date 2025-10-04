@@ -36,6 +36,11 @@ UI:
   CopyHint: La graine a été copiée dans le presse-papiers.
   Skip: Passer
   SkipHint: Appuyez sur {0} pour passer
+  Gamepad:
+    SelectAllSameColorBaseMana: Sélectionner tout d'une couleur
+    SelectBaseMana: Sélectionner
+    OpenCardDetail: Détails
+    PlayCard: Jouer
 Game:
   Hp: Vie
   Money: Argent
@@ -151,7 +156,7 @@ MainMenu:
   Licenses: Licenses
   ExitGame: Quitter le Jeu
   SelectProfile: Choisissez un profil
-  InputName: Nom du Profil
+  InputName: Veuillez définir un nom de profil
   EmptyProfile: Emplacement Vide
   DeleteYes: Effacer
   DeleteNo: Retour
@@ -162,6 +167,22 @@ MainMenu:
   NewGame: Nouvelle Partie
   History: Historique des parties
   DeleteProfile: Supprimer ce profil ?
+  RandomNames:
+  - Aventurière
+  - Noctambule
+  - Lune Écarlate
+  - Papillon Noir
+  - Demi-Fantôme
+  - Vagabonde
+  - Évadée Lunaire
+  - Âme Perdue
+  - Cœur Caché
+  - Lapin Yōkai
+  - Yōkai Nocturne
+  - Gardienne
+  - Marionnettiste
+  - Insecte Friqué
+  - Reporter Tengu
 StartGame:
   CharacterUnset: Veuillez sélectionner un personnage
   Rate: Complexité
@@ -174,8 +195,7 @@ StartGame:
   OpeningComic: Regarder le prologue
   StoryMode: Mode histoire
   FreeMode: Mode Libre
-  NoStoryMode: "Le mode histoire n'est pas encore prêt,\nVeuillez attendre les futures\
-    \ mises à jour."
+  NoStoryMode: "Le mode Histoire ne peut être joué qu'avec Hakurei Reimu."
   NotReadyHint: "Ce personnage n'est pas encore prêt,\nVeuillez attendre les futures\
     \ mises à jour."
   IsLockHint: "Ce personnage sera disponible\nen déverrouillant le niveau {0}"
@@ -218,6 +238,7 @@ StartGame:
     .\nLes résultats aléatoires sont déterminés pour cette partie et ne changeront\
     \ pas après un redémarrage du jeu.\n\n<color=#dd7473>Ohohohoho—ressentez mon pouvoir\
     \ !"
+  StoryModeNotReady: Le mode histoire arrive bientôt.
 Museum:
   UpgradedFilter: Amélioré
   CardStyleFilter: Style
@@ -409,7 +430,7 @@ Setting:
     \ plus rapidement lorsqu'il ne reste qu'un seul ennemi."
   SingleClick: 1 Clic
 History:
-  Puzzles: '{0:plural one=''% Exigence'' other=''% Exigences''}'
+  Puzzles: '{0} {1} {0:plural one=''Exigence'' other=''Exigences''}'
   Mana: Mana
   Exhibit: 'Merveille : {0}'
   Card: 'Cartes : {0}'
@@ -605,6 +626,20 @@ Cards:
   UpgradePrice: "Coût {0} <sprite=\"Gold\" name=\"gold\">\nArgent {1} <sprite=\"Gold\"\
     \ name=\"gold\">"
   NotInPool: Introuvable dans les récompenses de carte
+  PackTitle: Packs d'extension actuellement actifs
+  PackName: Packs d'extension
+  PackNone: Aucun
+  PackTooltip: '{0}{1}'
+  PackEnabledSuffix: (Activé)
+  PackDisabledSuffix: (Désactivé)
+  PackEnabled: Activé
+  PackDisabled: Désactivé
+  PackSwitchTitle: Activer/désactiver les packs d'extension
+  PackSwitchDescription: "Activable uniquement depuis le menu principal.\nLes modifications\
+    \ n'affectent pas les parties en cours.\n\nUn pack d'extension peut contenir plusieurs\
+    \ cartes à activer/désactiver simultanément.\nActuellement, seuls les packs à\
+    \ carte unique sont pris en charge ; il est donc impossible de prévisualiser le\
+    \ contenu complet d'un pack."
 Reward:
   Headers:
   - Excellent !
@@ -860,8 +895,6 @@ MessageDialog:
     \ Histoire| et |y:Alice|.\nPour plus d'informations sur la mise à jour, veuillez\
     \ consulter les annonces Steam.\n\nSi vous rencontrez des bugs pendant le jeu,\
     \ vous pouvez nous contacter sur notre communauté Steam ou notre serveur Discord."
-  GamepadUnfinishedText: L'usage de la manette de jeu est en cours de développement
-  GamepadUnfinishedSubText: Ce mode n'est pas recommandé pour le moment car inachevé.
 Credits:
   Alice: Conception / Programmation
   Yutopia: Direction artistique / VFX
@@ -923,3 +956,6 @@ Ultimate:
   OncePerBattle: Ne peut être utilisé qu'une seule fois par combat
 SelectCard:
   DreamCardsToHand: "Rêve : Mettez jusqu'à 1 carte dans la main"
+Mod:
+  PlayingMod: Jouer avec des mods
+  ModList: Liste des mods

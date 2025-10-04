@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
@@ -12,7 +11,17 @@ namespace LBoL.EntityLib.Cards.Neutral.TwoColor;
 [UsedImplicitly]
 public sealed class LongArm : Card
 {
-	public override bool Triggered => Battle.HandZone.Count() >= Value1;
+	public override bool Triggered
+	{
+		get
+		{
+			if (Battle != null)
+			{
+				return Battle.HandZone.Count >= Value1;
+			}
+			return false;
+		}
+	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{

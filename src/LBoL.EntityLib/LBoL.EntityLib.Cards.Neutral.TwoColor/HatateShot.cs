@@ -32,6 +32,20 @@ public sealed class HatateShot : Card
 
 	private bool Playing { get; set; }
 
+	protected override void OnEnterBattle(BattleController battle)
+	{
+		HandleBattleEvent(Battle.ManaGained, Check);
+		HandleBattleEvent(Battle.ManaLost, Check);
+	}
+
+	private void Check(ManaEventArgs args)
+	{
+		if (Zone == CardZone.Hand)
+		{
+			NotifyChanged();
+		}
+	}
+
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)
 	{
 		Playing = true;

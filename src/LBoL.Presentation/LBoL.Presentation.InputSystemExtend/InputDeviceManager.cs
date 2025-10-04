@@ -1,7 +1,5 @@
 using System.Collections;
 using LBoL.Core;
-using LBoL.Presentation.UI;
-using LBoL.Presentation.UI.Dialogs;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Events;
@@ -13,11 +11,9 @@ public class InputDeviceManager : Singleton<InputDeviceManager>
 {
 	private static bool _gamepadEnabled;
 
-	public UnityEvent<InputDeviceType> OnInputDeviceChanged;
+	public UnityEvent<InputDeviceType> onInputDeviceChanged;
 
-	private bool disableMouseInput;
-
-	private bool _messageSent;
+	private bool _disableMouseInput;
 
 	public static bool GamepadEnabled
 	{
@@ -64,40 +60,37 @@ public class InputDeviceManager : Singleton<InputDeviceManager>
 
 	private void UpdateCurrentInputDevice(object obj, InputActionChange change)
 	{
-		_ = EventSystem.current.currentSelectedGameObject != null;
 		if (change != InputActionChange.ActionPerformed)
 		{
 			return;
 		}
 		InputAction inputAction = obj as InputAction;
 		InputDeviceType deviceType = GetDeviceType(inputAction.activeControl.device);
-		if ((disableMouseInput && deviceType == InputDeviceType.MouseAndKeyboard) || deviceType == CurrentInputDevice)
+		if (deviceType == InputDeviceType.MouseAndKeyboard && _disableMouseInput)
 		{
 			return;
+		}
+		if (deviceType == CurrentInputDevice)
+		{
+			if (deviceType == InputDeviceType.Gamepad && (!EventSystem.current.currentSelectedGameObject || !EventSystem.current.currentSelectedGameObject.activeInHierarchy) && Singleton<GamepadNavigationManager>.Instance.GetTopPanel() != "INVALID_PANEL")
+			{
+				GamepadNavigationManager.RefreshSelection();
+			}
+			return;
+		}
+		if (!Cursor.visible && deviceType == InputDeviceType.MouseAndKeyboard)
+		{
+			Mouse.current.WarpCursorPosition(new Vector2(Screen.width / 2, Screen.height / 2));
 		}
 		Cursor.visible = deviceType == InputDeviceType.MouseAndKeyboard;
 		if (deviceType == InputDeviceType.Gamepad && CurrentInputDevice == InputDeviceType.MouseAndKeyboard)
 		{
-			disableMouseInput = true;
+			_disableMouseInput = true;
 			Mouse.current.WarpCursorPosition(Vector2.zero);
-			StartCoroutine(EnableMouseInputCorutine());
+			StartCoroutine(EnableMouseInputCoroutine());
 		}
 		CurrentInputDevice = deviceType;
-		OnInputDeviceChanged?.Invoke(CurrentInputDevice);
-		if (!_messageSent && CurrentInputDevice == InputDeviceType.Gamepad)
-		{
-			MessageDialog dialog = UiManager.GetDialog<MessageDialog>();
-			if (!dialog.IsVisible)
-			{
-				_messageSent = true;
-				dialog.Show(new MessageContent
-				{
-					TextKey = "GamepadUnfinishedText",
-					SubTextKey = "GamepadUnfinishedSubText",
-					Buttons = DialogButtons.Confirm
-				});
-			}
-		}
+		onInputDeviceChanged?.Invoke(CurrentInputDevice);
 	}
 
 	private InputDeviceType GetDeviceType(InputDevice device)
@@ -113,10 +106,10 @@ public class InputDeviceManager : Singleton<InputDeviceManager>
 		return InputDeviceType.None;
 	}
 
-	private IEnumerator EnableMouseInputCorutine()
+	private IEnumerator EnableMouseInputCoroutine()
 	{
 		yield return null;
 		yield return null;
-		disableMouseInput = false;
+		_disableMouseInput = false;
 	}
 }

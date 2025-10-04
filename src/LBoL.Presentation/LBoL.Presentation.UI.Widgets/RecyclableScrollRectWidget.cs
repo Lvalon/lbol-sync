@@ -100,7 +100,7 @@ public class RecyclableScrollRectWidget : MonoBehaviour
 
 	private void Awake()
 	{
-		if (scrollRect == null)
+		if (!scrollRect)
 		{
 			scrollRect = gameObject.AddComponent<ScrollRect>();
 		}

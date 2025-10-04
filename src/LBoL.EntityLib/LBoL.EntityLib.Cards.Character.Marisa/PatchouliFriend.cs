@@ -46,11 +46,12 @@ public sealed class PatchouliFriend : Card
 		{
 			if (Battle.BattleShouldEnd)
 			{
-				break;
+				yield break;
 			}
 			yield return PerformAction.Sfx("FairySupport");
 			yield return ConvertManaAction.PhilosophyRandomMana(Battle.BattleMana, PassiveColor, GameRun.BattleRng);
 		}
+		yield return new SpecialResolveAction(this);
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)

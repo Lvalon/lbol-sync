@@ -1,4 +1,6 @@
 using DG.Tweening;
+using LBoL.Core;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.Panels;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -26,7 +28,44 @@ public class MinimizedButtonWidget : CommonButtonWidget
 	[SerializeField]
 	private Sprite offSprite;
 
-	public bool IsMinimized { get; private set; }
+	private bool _isMinimized;
+
+	public bool IsMinimized
+	{
+		get
+		{
+			return _isMinimized;
+		}
+		private set
+		{
+			Singleton<GamepadNavigationManager>.Instance.SetPlayBoardTempLockActive(!value);
+			if (_isMinimized != value)
+			{
+				if (!value)
+				{
+					GamepadNavigationManager.RefreshSelection();
+				}
+				else if (UiManager.GetPanel<VnPanel>().IsRunning)
+				{
+					UiManager.GetPanel<SystemBoard>().SelectDeckButtonForGamepad();
+				}
+				else
+				{
+					GamepadNavigationManager.RefreshSelection();
+				}
+			}
+			_isMinimized = value;
+		}
+	}
+
+	protected override void OnDisable()
+	{
+		base.OnDisable();
+		if (Singleton<GamepadNavigationManager>.Instance != null)
+		{
+			Singleton<GamepadNavigationManager>.Instance.SetPlayBoardTempLockActive(active: false);
+		}
+	}
 
 	public override void OnPointerClick(PointerEventData eventData)
 	{
@@ -41,8 +80,7 @@ public class MinimizedButtonWidget : CommonButtonWidget
 	{
 		if (IsMinimized)
 		{
-			minimizedRoot.alpha = 1f;
-			minimizedRoot.blocksRaycasts = true;
+			minimizedRoot.gameObject.SetActive(value: true);
 			tipText.SetActive(value: false);
 			icon.sprite = onSprite;
 			UiManager.GetPanel<PlayBoard>().IsTempLockedFromMinimize = false;
@@ -60,8 +98,7 @@ public class MinimizedButtonWidget : CommonButtonWidget
 		}
 		else
 		{
-			minimizedRoot.alpha = 0f;
-			minimizedRoot.blocksRaycasts = false;
+			minimizedRoot.gameObject.SetActive(value: false);
 			tipText.SetActive(value: true);
 			icon.sprite = offSprite;
 			UiManager.GetPanel<PlayBoard>().IsTempLockedFromMinimize = true;
@@ -78,8 +115,7 @@ public class MinimizedButtonWidget : CommonButtonWidget
 	{
 		icon.DOKill();
 		IsMinimized = false;
-		minimizedRoot.alpha = 1f;
-		minimizedRoot.blocksRaycasts = true;
+		minimizedRoot.gameObject.SetActive(value: true);
 		tipText.SetActive(value: false);
 		icon.sprite = onSprite;
 		UiManager.GetPanel<PlayBoard>().IsTempLockedFromMinimize = false;
@@ -94,5 +130,14 @@ public class MinimizedButtonWidget : CommonButtonWidget
 			.SetUpdate(isIndependentUpdate: true)
 			.SetLink(gameObject);
 		backIcon.gameObject.SetActive(value: true);
+	}
+
+	public void OnGamepadClick()
+	{
+		PointerEventData eventData = new PointerEventData(EventSystem.current)
+		{
+			button = PointerEventData.InputButton.Left
+		};
+		OnPointerClick(eventData);
 	}
 }

@@ -8,6 +8,7 @@ using DG.Tweening.Plugins.Options;
 using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Cards;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
@@ -55,6 +56,12 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 	private SwitchWidget upgradeSwitch;
 
 	[SerializeField]
+	private Transform packSwitchGroup;
+
+	[SerializeField]
+	private SwitchWidget packSwitch;
+
+	[SerializeField]
 	private RectTransform cardStylePanelRoot;
 
 	[SerializeField]
@@ -71,6 +78,9 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 
 	[SerializeField]
 	private RectTransform cardStyleParent;
+
+	[SerializeField]
+	private CanvasGroup bottomRoot;
 
 	[Header("动画参数")]
 	[SerializeField]
@@ -134,17 +144,22 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 			});
 		}
 		cardCellTemplate.gameObject.SetActive(value: false);
-		upgradeSwitch.AddListener((bool value) =>
+		upgradeSwitch.AddListener((bool on) =>
 		{
-			SetData(value ? _upgradedCard : _card, bySwitch: true);
+			SetData(on ? _upgradedCard : _card, bySwitch: true);
 		});
+		packSwitch.AddListener(SetPack);
 		showCardStyleButton.onClick.AddListener(() =>
 		{
 			cardStylePanelRoot.gameObject.SetActive(value: true);
+			bottomRoot.interactable = false;
+			GamepadNavigationManager.RefreshSelection();
 		});
 		cardStylePanelBg.onClick.AddListener(() =>
 		{
 			cardStylePanelRoot.gameObject.SetActive(value: false);
+			bottomRoot.interactable = true;
+			GamepadNavigationManager.RefreshSelection();
 		});
 		cardStyleConfirmButton.onClick.AddListener(() =>
 		{
@@ -153,6 +168,8 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 				GameMaster.SetPreferredCardIllustrator(_card.Id, value);
 			}
 			cardStylePanelRoot.gameObject.SetActive(value: false);
+			bottomRoot.interactable = true;
+			GamepadNavigationManager.RefreshSelection();
 			RefreshIllustrator();
 		});
 		cardStylePanelRoot.gameObject.SetActive(value: false);
@@ -227,28 +244,7 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 		cardDetailWidget.Card = card;
 		cardDetailWidget.name = "Card:" + card.Name;
 		RefreshIllustrator();
-		if ((bool)_currentTooltip)
-		{
-			UnityEngine.Object.Destroy(_currentTooltip.gameObject);
-		}
-		_currentTooltip = UnityEngine.Object.Instantiate(tooltipTemplate, tooltipParent);
-		_currentTooltip.gameObject.SetActive(value: true);
-		_currentTooltip.SetCard(card, topLeftAlign: true);
-		if (_currentTooltip.RectTransform.sizeDelta.x * _currentTooltip.RectTransform.localScale.x > _maxTooltipWidth)
-		{
-			float num = Mathf.Max(1f, _maxTooltipWidth / _currentTooltip.RectTransform.sizeDelta.x);
-			_currentTooltip.RectTransform.localScale = new Vector3(num, num, 1f);
-		}
-		if (_currentTooltip.RectTransform.sizeDelta.y * _currentTooltip.RectTransform.localScale.y > _maxTooltipHeight)
-		{
-			float num2 = Mathf.Max(1f, _maxTooltipHeight / _currentTooltip.RectTransform.sizeDelta.y);
-			_currentTooltip.RectTransform.localScale = new Vector3(num2, num2, 1f);
-		}
-		float num3 = _currentTooltip.RectTransform.sizeDelta.x * _currentTooltip.RectTransform.localScale.x - tooltipTemplate.RectTransform.sizeDelta.x * tooltipTemplate.RectTransform.localScale.x;
-		if (num3 > 0f)
-		{
-			_currentTooltip.RectTransform.localPosition += new Vector3(num3 / 2f, 0f, 0f);
-		}
+		SetTooltip(card);
 		relativeCellLayout.DestroyChildren();
 		foreach (CardWidget relativeCardWidget in relativeCardWidgets)
 		{
@@ -284,6 +280,15 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 			upgradeSwitch.gameObject.SetActive(card.IsUpgraded || card.CanUpgrade);
 			upgradeSwitch.SetValueWithoutNotifier(card.IsUpgraded);
 		}
+		if (Singleton<GameMaster>.Instance.CurrentGameRun != null || card.Config.Pack.IsNullOrEmpty())
+		{
+			packSwitchGroup.gameObject.SetActive(value: false);
+		}
+		else
+		{
+			packSwitchGroup.gameObject.SetActive(value: true);
+			packSwitch.SetValueWithoutNotifier(Singleton<GameMaster>.Instance.CurrentProfile.Settings.Packs.Contains(card.Config.Pack));
+		}
 		_cardStyleDic.Clear();
 		cardStyleParent.DestroyChildren();
 		CardWidget defaultWidget = UnityEngine.Object.Instantiate(cardDetailWidget, cardStyleParent);
@@ -311,6 +316,53 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 				OnCardStyleClick(widget);
 			});
 			widget.transform.localScale = new Vector3(1.2f, 1.2f, 1.2f);
+		}
+	}
+
+	private void SetTooltip(Card card)
+	{
+		if ((bool)_currentTooltip)
+		{
+			UnityEngine.Object.Destroy(_currentTooltip.gameObject);
+		}
+		_currentTooltip = UnityEngine.Object.Instantiate(tooltipTemplate, tooltipParent);
+		_currentTooltip.gameObject.SetActive(value: true);
+		_currentTooltip.SetCard(card, topLeftAlign: true);
+		if (_currentTooltip.RectTransform.sizeDelta.x * _currentTooltip.RectTransform.localScale.x > _maxTooltipWidth)
+		{
+			float num = Mathf.Max(1f, _maxTooltipWidth / _currentTooltip.RectTransform.sizeDelta.x);
+			_currentTooltip.RectTransform.localScale = new Vector3(num, num, 1f);
+		}
+		if (_currentTooltip.RectTransform.sizeDelta.y * _currentTooltip.RectTransform.localScale.y > _maxTooltipHeight)
+		{
+			float num2 = Mathf.Max(1f, _maxTooltipHeight / _currentTooltip.RectTransform.sizeDelta.y);
+			_currentTooltip.RectTransform.localScale = new Vector3(num2, num2, 1f);
+		}
+		float num3 = _currentTooltip.RectTransform.sizeDelta.x * _currentTooltip.RectTransform.localScale.x - tooltipTemplate.RectTransform.sizeDelta.x * tooltipTemplate.RectTransform.localScale.x;
+		if (num3 > 0f)
+		{
+			_currentTooltip.RectTransform.localPosition += new Vector3(num3 / 2f, 0f, 0f);
+		}
+	}
+
+	private void SetPack(bool on)
+	{
+		GameMaster.SetPack(cardDetailWidget.Card, on);
+		SetTooltip(cardDetailWidget.Card);
+		cardDetailWidget.RefreshPackSticker();
+		foreach (CardWidget relativeCardWidget in relativeCardWidgets)
+		{
+			if (relativeCardWidget.gameObject.activeSelf)
+			{
+				relativeCardWidget.RefreshPackSticker();
+			}
+		}
+		foreach (CardWidget item in UnityEngine.Object.FindObjectsByType<CardWidget>(FindObjectsSortMode.None).ToList())
+		{
+			if (item.gameObject.activeSelf)
+			{
+				item.RefreshPackSticker();
+			}
 		}
 	}
 
@@ -390,7 +442,18 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 
 	void IInputActionHandler.OnCancel()
 	{
-		Hide();
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			AudioManager.Button(1);
+		}
+		if (cardStylePanelRoot.gameObject.activeInHierarchy)
+		{
+			cardStylePanelBg.onClick.Invoke();
+		}
+		else
+		{
+			Hide();
+		}
 	}
 
 	void IInputActionHandler.OnRightClickCancel()
@@ -398,6 +461,10 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 		if (_preventRightClickHide)
 		{
 			_preventRightClickHide = false;
+		}
+		else if (cardStylePanelRoot.gameObject.activeInHierarchy)
+		{
+			cardStylePanelBg.onClick.Invoke();
 		}
 		else
 		{

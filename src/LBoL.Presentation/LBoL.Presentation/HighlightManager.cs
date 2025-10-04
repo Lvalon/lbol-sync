@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using DG.Tweening;
 using LBoL.Presentation.UI;
 using UnityEngine;
+using UnityEngine.Experimental.Rendering;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
 
@@ -49,7 +50,14 @@ public sealed class HighlightManager : MonoBehaviour
 		{
 			_name = "OutlineLayer " + id;
 			LayerIndex = layerIndex;
-			_renderTexture = new RenderTexture(new RenderTextureDescriptor(Screen.width / 2, Screen.height / 2, RenderTextureFormat.ARGB32, 0))
+			RenderTextureDescriptor desc = new RenderTextureDescriptor(Screen.width / 2, Screen.height / 2, RenderTextureFormat.ARGB32)
+			{
+				depthStencilFormat = GraphicsFormat.D32_SFloat_S8_UInt,
+				msaaSamples = 1,
+				useMipMap = false,
+				autoGenerateMips = false
+			};
+			_renderTexture = new RenderTexture(desc)
 			{
 				filterMode = FilterMode.Bilinear
 			};
@@ -69,7 +77,13 @@ public sealed class HighlightManager : MonoBehaviour
 			{
 				UnityEngine.Object.Destroy(_renderTexture);
 			}
-			_renderTexture = new RenderTexture(new RenderTextureDescriptor(Screen.width / 2, Screen.height / 2, RenderTextureFormat.ARGB32, 0))
+			RenderTextureDescriptor renderTextureDescriptor = new RenderTextureDescriptor(Screen.width / 2, Screen.height / 2, RenderTextureFormat.ARGB32);
+			renderTextureDescriptor.depthStencilFormat = GraphicsFormat.D32_SFloat_S8_UInt;
+			renderTextureDescriptor.msaaSamples = 1;
+			renderTextureDescriptor.useMipMap = false;
+			renderTextureDescriptor.autoGenerateMips = false;
+			RenderTextureDescriptor desc = renderTextureDescriptor;
+			_renderTexture = new RenderTexture(desc)
 			{
 				filterMode = FilterMode.Bilinear
 			};

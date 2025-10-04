@@ -246,6 +246,8 @@ public class BattleController
 
 	public GameEvent<CardEventArgs> CardDiscarded { get; } = new GameEvent<CardEventArgs>();
 
+	public GameEvent<CardEventArgs> SpecialResolved { get; } = new GameEvent<CardEventArgs>();
+
 	public GameEvent<CardUsingEventArgs> CardUsing { get; } = new GameEvent<CardUsingEventArgs>();
 
 	public GameEvent<CardUsingEventArgs> CardUsed { get; } = new GameEvent<CardUsingEventArgs>();
@@ -419,6 +421,8 @@ public class BattleController
 			return false;
 		}
 	}
+
+	public int UpgradeTempCardsLevel { get; set; }
 
 	public int FollowAttackFillerLevel { get; set; }
 
@@ -871,7 +875,7 @@ public class BattleController
 		return CancelCause.None;
 	}
 
-	internal CancelCause AddCardToHand(Card card)
+	internal CancelCause AddCardToHand(Card card, bool returning)
 	{
 		if (card.Zone != CardZone.None)
 		{
@@ -884,7 +888,29 @@ public class BattleController
 		}
 		_handZone.Add(card);
 		card.GameRun = GameRun;
-		card.InstanceId = ++_cardInstanceId;
+		if (!returning)
+		{
+			card.InstanceId = ++_cardInstanceId;
+		}
+		card.Zone = CardZone.Hand;
+		card.EnterBattle(this);
+		GameRun.RevealCard(card);
+		return CancelCause.None;
+	}
+
+	internal CancelCause ReturnCardToHand(Card card)
+	{
+		if (card.Zone != CardZone.None)
+		{
+			throw new InvalidOperationException(string.Format("Cannot return {0} from {1} to hand zone, use {2} or other actions instead", card.DebugName, card.Zone, "MoveCardAction"));
+		}
+		if (_handZone.Count >= MaxHand)
+		{
+			NotifyMessage(BattleMessage.HandFull);
+			return CancelCause.HandFull;
+		}
+		_handZone.Add(card);
+		card.GameRun = GameRun;
 		card.Zone = CardZone.Hand;
 		card.EnterBattle(this);
 		GameRun.RevealCard(card);

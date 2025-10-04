@@ -172,7 +172,7 @@ public class Environment : MonoBehaviour
 
 	public static void PlayFinalStageEffect()
 	{
-		_ = CurrentEnvironment != null;
+		_ = (bool)CurrentEnvironment;
 	}
 
 	public async UniTask IntoFinalTask()

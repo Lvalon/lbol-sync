@@ -60,14 +60,14 @@ public class CommonButtonWidget : MonoBehaviour, IPointerEnterHandler, IEventSys
 		}
 	}
 
-	private void OnEnable()
+	protected virtual void OnEnable()
 	{
-		Singleton<InputDeviceManager>.Instance.OnInputDeviceChanged.AddListener(OnInputDeviceChanged);
+		Singleton<InputDeviceManager>.Instance.onInputDeviceChanged.AddListener(OnInputDeviceChanged);
 	}
 
-	private void OnDisable()
+	protected virtual void OnDisable()
 	{
-		Singleton<InputDeviceManager>.Instance?.OnInputDeviceChanged.RemoveListener(OnInputDeviceChanged);
+		Singleton<InputDeviceManager>.Instance?.onInputDeviceChanged.RemoveListener(OnInputDeviceChanged);
 	}
 
 	public virtual void OnInputDeviceChanged(InputDeviceType inputDevice)

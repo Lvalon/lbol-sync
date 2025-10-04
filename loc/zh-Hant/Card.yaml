@@ -159,7 +159,7 @@ FengyinYaomo:
 DanmuDuijue:
   Name: 彈幕對決
   Description: |-
-    獲得 {Block} 點|格檔|。
+    獲得 {Block} 點|格擋|。
     獲得 {Value1} 點|反射|。
     {SelfName}亦受|火力|加成。
   FlavorText: 符卡規則從未收取過版權費，可能這就是「互聯網精神」吧。
@@ -766,7 +766,7 @@ UpgradePotion:
   FlavorText: 「加熱、蒸餾、反應、催化，要打贏彈幕戰就得做好充足準備！」
 
 OpenUniverse:
-  Name: 宏觀宇宙
+  Name: 開放宇宙
   Description: |-
     選擇抽牌堆中的一張牌，將它移出本場戰鬥。
     將兩張它|暫塑|為{Mana}的複製加入手中，這些複製具有|放逐|。
@@ -1046,7 +1046,7 @@ CleanRoom:
   Description: |-
     選擇一張手牌丟棄。
     抽 {Value1} 張牌。
-    隨機|升級| {Value2} 張手牌；如果丟棄的是|飛刀|，改為升級所有手牌。
+    隨機|升級| {Value2} 張手牌；如果丟棄的是|飛刀|，改為|升級|所有手牌。
 
 ExileMagic:
   Name: 調換魔法
@@ -1493,7 +1493,7 @@ LeidiFriend:
   Description: '{FriendP}對隨機一名敵人施加|寒冷|。'
   FlavorText: 冬日將至。冬日已來。再戰冬日。重返冬日。
 
-  ExtraDescription3: '{FriendU}對所有敵人造成 {Damage} 點傷害，施加|寒冷|。'
+  ExtraDescription3: '{FriendU}對所有敵人造成 {Damage} 點攻擊傷害，施加|寒冷|。'
 IceBarrier:
   Name: 寒冰護體
   Description: 獲得 {Value1} 層|寒冰甲|。
@@ -1637,7 +1637,7 @@ BestFriend:
   ExtraDescription1: "選擇手中至多 {Value1} 張|同伴|牌，其|支援度|達到最高。\n|d:充盈：獲得{Mana}。|"
 CirnoEcho:
   Name: 自然的饋贈
-  Description: 從棄牌堆中選擇 {Value1} 張牌移回手中，賦予|回響|。
+  Description: 從棄牌堆中選擇 {Value1} 張牌移回手中，賦予|迴響|。
 
   FlavorText: 技術指導：秋穰子。
 LarvaDefense:
@@ -2602,7 +2602,7 @@ ModuoluoFire:
   Description: 每當一點<sprite="ManaSprite" name="P">被支付時，對所有敵人造成 {Value1} 點傷害。
 
 Zhulianshen:
-  Name: 山神的注連繩
+  Name: 山神的庇佑
   Description: |-
     獲得 {Block} 點|格擋|。
     獲得 {Value1} 層|庇護|。
@@ -2618,7 +2618,7 @@ LilyChun:
   FlavorText: 「春天到了！」
 XiangziEcho:
   Name: 山谷回聲
-  Description: 選擇至多 {Value1} 張手牌賦予|回響|。
+  Description: 選擇至多 {Value1} 張手牌賦予|迴響|。
   FlavorText: 「呀————呼————」
 
 YonglinUpgrade:
@@ -2911,7 +2911,7 @@ ToolVulnerable:
 ToolAttack:
   Name: 水槍
   Description: |-
-    造成 {Damage} 點傷害。
+    造成 {Damage} 點攻擊傷害。
     |消耗品【{DeckCounter}】|
 
 ToolBlock:
@@ -3857,7 +3857,7 @@ KoishiMana:
   Name: 地底薔薇
   Description: "對所有敵人造成 {Damage} 點傷害。\n獲得{Mana}。"
 SelfControl:
-  Name: 掌控自我
+  Name: 自我完滿
   ExtraDescription1: 進入|熱情|。
   ExtraDescription2: 進入|平靜|。
   Description: "|抉擇|：進入|熱情|或|平靜|。\n{PlayerName}的回合結束時：處於|熱情|則獲得 {Value1} 點|火力|；處於|平靜|則獲得 {Value2} 點|格擋|。"
@@ -3911,3 +3911,39 @@ ShiningPotion:
   FlavorText: 「你把我叫到被窩裡就為了看這個？」
   Name: 夜光蘑菇
   Description: "獲得 {Block} 點|格擋|。\n將一張|不穩定魔藥|洗入抽牌堆。\n|超載 {Value2} |：改為 {Value1} 張。"
+DayaojingTdm:
+  Name: 冰沙店員大妖精
+  Description: '{FriendP}對隨機敵人造成 {Damage} 點攻擊傷害。'
+  ExtraDescription1: '{FriendA}將 {Value1} 張|霧之湖冰沙|加入手中。'
+  UpgradedExtraDescription1: '{FriendA}將 {Value1} 張|霧之湖冰沙|加入手中，|升級|其中的一張。'
+  ExtraDescription3: '{FriendU}獲得 {Value2} 點|寒冰甲|，額外的|支援度|會提高等量的點數。'
+  FlavorText: 「準備好，我要對你扔雪球了！」
+SnowconeTdm:
+  Name: 霧之湖冰沙
+  FlavorText: 「呃……這是什麼味道？不是藍莓味的！」
+  Description: "造成 {Damage} 點傷害，命中時施加|寒冷|。\n首次對一名敵人使用時，獲得 {Value1} 點<sprite=\"Point\"\
+    \ name=\"Gold\">。"
+MagicianMeeting:
+  Description: (WIP) 
+  Name: 魔法使集會
+HailWeather:
+  Name: 冰雹的氣質
+  Description: (WIP) 
+SacrificeBlock:
+  Name: 無情身代
+  Description: (WIP) 
+DollScry:
+  Description: (WIP) 
+  Name: 潛伏偵察
+KillerQueen:
+  Description: (WIP) 
+  Name: 殺手皇后
+WanderlandAlice:
+  Description: (WIP) 
+  Name: 不思議國的愛麗絲
+StreetArt:
+  Name: 街頭獻藝
+  Description: (WIP) 
+WitchOfLovePotion:
+  Description: (WIP) 
+  Name: 戀藥的魔女

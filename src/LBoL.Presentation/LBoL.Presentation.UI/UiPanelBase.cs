@@ -2,6 +2,7 @@ using System;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Presentation.InputSystemExtend;
+using UnityEngine;
 
 namespace LBoL.Presentation.UI;
 
@@ -143,6 +144,11 @@ public class UiPanelBase : UiBase, IInteractablePanel
 		return text.Replace("(clone)", "", StringComparison.OrdinalIgnoreCase).Trim();
 	}
 
+	public GameObject GetGameObject()
+	{
+		return gameObject;
+	}
+
 	protected sealed override void OnTransitionInFinished()
 	{
 		base.OnTransitionInFinished();
@@ -160,5 +166,10 @@ public class UiPanelBase : UiBase, IInteractablePanel
 		Singleton<GamepadNavigationManager>.Instance.RemovePanel(this);
 		Singleton<GamepadNavigationManager>.Instance.SetAvailable(value: true);
 		GamepadNavigationManager.RefreshSelection();
+	}
+
+	protected virtual void OnDestroy()
+	{
+		Singleton<GamepadNavigationManager>.Instance?.RemovePanel(this);
 	}
 }

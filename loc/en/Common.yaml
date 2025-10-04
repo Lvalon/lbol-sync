@@ -95,6 +95,11 @@ UI:
   SpellUntitled: '"{0}"'
   Skip: Skip
   SkipHint: '{0} to skip'
+  Gamepad:
+    SelectBaseMana: Select
+    OpenCardDetail: Details
+    PlayCard: Play
+    SelectAllSameColorBaseMana: Select All of One Color
 MainMenu:
   NewGame: New Run
   RestoreGame: Continue Run
@@ -112,7 +117,7 @@ MainMenu:
   Licenses: Licenses
   ExitGame: Exit Game
   SelectProfile: Select Profile
-  InputName: Input Name
+  InputName: Input Profile Name
   DeleteProfile: Delete this Profile?
   DeleteYes: Delete
   DeleteNo: Nevermind
@@ -122,6 +127,22 @@ MainMenu:
   StartDate: Start Date
   LastPlayed: Last Played
   EmptyProfile: Empty Slot
+  RandomNames:
+  - Traveler
+  - Nightwatcher
+  - Scarlet Moon
+  - Netherfly Dance
+  - Half-Phantom
+  - Bamboo Wanderer
+  - Lunar Fugitive
+  - Lost Soul
+  - Under Heart
+  - Eientei Rabbit
+  - Youkai of Dusk
+  - Barrier Keeper
+  - Puppeteer
+  - Dragon Miner
+  - Tengu Reporter
 StartGame:
   StartMoney: Starting Money
   StartHp: Starting Life
@@ -133,7 +154,7 @@ StartGame:
   OpeningComic: Watch Prologue
   StoryMode: Story Mode
   FreeMode: Free Mode
-  CheckDeck: Starting Deck
+  CheckDeck: Starting Library
   ClearNormal: Clear
   ClearTrue: Perfect Clear
   NeedClear: Clear previous difficulty to unlock.
@@ -153,7 +174,7 @@ StartGame:
   DifficultyHint: If you haven't played "Slay the Spire", it is recommended to play
     Easy difficulty first.
   JadeBoxLock: Jade Box will be available at Unlock Level 10.
-  NoStoryMode: "Story Mode is not ready yet.\nPlease look forward to future updates."
+  NoStoryMode: "Story Mode can only be played as Reimu Hakurei."
   PuzzleHint: "Take on additional Requests to increase your blue points and investigation\
     \ experience.\nUnlocked after reaching Unlock Level 4."
   SelectAll: Select All
@@ -171,6 +192,7 @@ StartGame:
     \ such as the results of cards, Exhibits, etc.\nRandom results are determined\
     \ for this game and will not change after restarting the game.\n\n<color=#dd7473>You\
     \ don't need my help? Hmph!"
+  StoryModeNotReady: Story Mode is coming soon.
 Museum:
   UpgradedFilter: Upgraded
   Rarity: Rarity
@@ -226,7 +248,7 @@ Setting:
   Vsync: VSync ({0}fps)
   ScreenVibration: Screenshake
   AudioMaster: Master Volume
-  AudioBgm: BGM Volume
+  AudioBgm: Music Volume
   AudioUi: UI Volume
   AudioSfx: SFX Volume
   RecommendVolume: Reset
@@ -270,12 +292,12 @@ Setting:
     Select4: Select 4
     Select5: Select 5
     Select2: Select 2
-    ToggleBaseDeck: Toggle Deck
+    ToggleBaseDeck: Toggle Library
     EndTurn: End Turn
     ToggleDiscardZone: Toggle Discard Pile
     ToggleExileZone: Toggle Exile
     ToggleMap: Toggle Map
-    SkipDialog: Dialogue Fast Foward (Hold)
+    SkipDialog: Fast Forward Dialogue (Hold)
     ShowEnemyMoveOrder: Show Enemy Turn Order (Hold)
     RebindMessage: Please press the key for "{0}", press ESC to cancel.
     PoolC: Float <sprite="ManaSprite" name="C">
@@ -293,7 +315,7 @@ Setting:
     \ attack intent damage, etc.\nThe default size is \"Small\", but it's recommended\
     \ to change it to \"Large\" if playing on a low resolution."
   XCostWarningDescription: Whether to display a warning when you use an X cost card
-    without manually chosing mana.
+    without manually floating mana.
   Hide: Hide
   Show: Show
   ResetDefault: Default
@@ -438,7 +460,7 @@ Reward:
 CardDetail:
   UpgradeYes: Upgraded
   UpgradeNo: Base
-  Illustrator: 'Artist :'
+  Illustrator: 'Artist:'
 
   SwitchCardStyle: Switch Style
   Sketch: Unfinished
@@ -637,12 +659,10 @@ MessageDialog:
   CannotStartGameRunWithoutProfile: 'Cannot Start Game: Run Without Player Profile'
   AlreadyInGameRun: Already In Game Run
   ResetHintWarning: Reset hints?
-  XCostEmptyUsageTips: You can set mana at the bottom-left mana panel for X-cost cards.
+  XCostEmptyUsageTips: You can float mana at the bottom-left mana panel for X-cost
+    cards.
   DontShowHintWarning: Disable all game hints?
-  XCostEmptyUsageWarning: Play {0} without setting its mana?
-  GamepadUnfinishedText: Gamepad support is under development.
-  GamepadUnfinishedSubText: Gamepad use is not recommended currently due to unfinished
-    graphics that could display.
+  XCostEmptyUsageWarning: Play {0} without floating mana?
 BattleHint:
   Prev: Prev
   Next: Next
@@ -696,6 +716,19 @@ Cards:
   UpgradePrice: "Cost: {0} <sprite=\"Gold\" name=\"gold\">\nMoney: {1} <sprite=\"\
     Gold\" name=\"gold\">"
   NotInPool: Not in Card Reward Pool
+  PackTooltip: '{0}{1}'
+  PackEnabledSuffix: (Enabled)
+  PackDisabledSuffix: (Disabled)
+  PackNone: None
+  PackDisabled: Disabled
+  PackEnabled: Enabled
+  PackName: Booster Packs
+  PackTitle: Active Booster Packs
+  PackSwitchTitle: Enable/Disable Booster Packs
+  PackSwitchDescription: "Only configurable from the Main Menu.\nChanges don't affect\
+    \ runs in progress.\n\nA Booster Pack may contain multiple cards that have to\
+    \ enabled/disabled simultaneously.\nCurrently, only single card Booster Packs\
+    \ are supported, so there's no way to preview a Pack's full contents."
 ErrorChat:
   CardCostChanged: The cost of specified card has changed.
   UsUsedThisBattle: I've used my Spell Card this combat already.
@@ -759,7 +792,7 @@ Chat:
   FraudRabbitNoMoney: Not even a single penny left? How lame.
   LoveGirlRespond: I'm so happy!
   LoveGirlEscape: I still haven't found my true love.
-  HetongKailang2: Well~, I guess these will have to do for now.
+  HetongKailang2: Well... I guess this will have to do for now.
   StarSpell: I can catch every little movement of yours~
   LunaSpell: May the danmaku remain still.
   HetongYinchen2: '{0}!'
@@ -767,8 +800,8 @@ Chat:
   Scout: 'Probe'
   Purifier: 'Baymax'
   HetongYinchen1: Oh no, you broke {0}.
-  FraudRabbitStart2: I have the Moon's latest tech, it's yours for a price.
-  FraudRabbitOnlyOne: Why am I the only one left! Useless idiots.
+  FraudRabbitStart2: I have the Moon's latest tech. It's yours for a price.
+  FraudRabbitOnlyOne: Why am I the only one left?! Useless idiots.
   FraudRabbitLongTurn: Tch, this is taking way too long. I'm out.
   FraudRabbitPlayer: Hey! She ran away!
   SickGirl: '*Cough*... *cough*...'
@@ -784,7 +817,7 @@ Chat:
   Luna: Alright!
   Star: Alright!
   SunnySpell: Rays of light, converge on me!
-  FraudRabbitStart1: I have knowledge about the culprit, it's yours for a price.
+  FraudRabbitStart1: I have knowledge about the culprit. It's yours for a price.
   WaterGirl: I'll make you taste my agony!
   DoremySleep: Zzzzz~
   Rin2: Ouch! You're too cruel, sis~
@@ -814,7 +847,7 @@ Chat:
   Nitori1: I spent a lot of time and effort modifying this.
   Nitori2: I guess its defensive capabilities need some work.
   Kokoro1: I feel like a lot of my masks have gone missing recently.
-  SijiTurn3: Saying I'm short. Sentence extended by two years.
+  SijiTurn3: Calling me short. Sentence extended by two years.
   LongBribery1: That's the ticket~
   LongBribery2: Cool. Cool.
   LoveGirlFallInLove: My wish has finally come true.
@@ -859,7 +892,7 @@ History:
   Card: 'Cards: {0}'
   Exhibit: 'Exhibits: {0}'
   Mana: Mana
-  Puzzles: '{0} Requests'
+  Puzzles: '{0} {1} Requests'
   PlayedTime: 'Play Time: {0}'
   AutoSeed: Random Seed
   NotAutoSeed: Specified Seed
@@ -927,3 +960,6 @@ Ultimate:
   MaxPower: 'Max Charges: {0}'
 SelectCard:
   DreamCardsToHand: 'Dream: Put up to 1 card into the hand'
+Mod:
+  PlayingMod: Playing with Mods
+  ModList: Mod List

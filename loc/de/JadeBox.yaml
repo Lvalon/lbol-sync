@@ -1,32 +1,35 @@
 StartWithMythic:
   Name: Kaguyas Geheime Schätze
-  Description: "Wähle einen von Kaguyas |Schätzen| zu Beginn des Spiels. Kann verwendet\
+  Description: "Zu Beginn des Durchlaufs, erhalte 1 von Kaguyas |Schätzen|. Kann verwendet\
     \ werden, um auf Normal oder höher den |b:Finalen Akt| zu betreten.\nBitte bedenke,\
-    \ dass diese Einstellung den Durchlauf um vieles leichter macht."
+    \ dass diese Einstellung den Durchlauf deutlich leichter macht."
 TwoColorStart:
   Description: "Starte mit beiden Ausstellungsstücken des Charakters und ersetze das\
     \ fünfte Mana durch {Mana}.\nBitte bedenke, dass diese Einstellung den Durchlauf\
-    \ um vieles leichter macht."
+    \ deutlich leichter macht."
   Name: Volles Potenzial
 SelectCard:
   Description: "Zu Beginn des Durchlaufs, wähle 10 Mal eine von 3 Karten aus. Diese\
-    \ Karten bilden zusammen die Start-Bibliothek.\nFüge |Räumungsbefehl| der Bibliothek\
+    \ Karten bilden zusammen die Startbibliothek.\nFüge |Räumungsbefehl| der Bibliothek\
     \ hinzu."
   Name: Große Auswahl
 NoRareCard:
-  Description: Jedes Mal, wenn eine Seltene Karte deiner Hand hinzugefügt wird, sende
-    sie ins |Exil|, ziehe eine Karte und erhalte {Mana}.
+  Description: Jedes Mal, wenn eine seltene Karte deiner Hand hinzugefügt wird, sende
+    sie ins |Exil|, ziehe 1 Karte und erhalte {Mana}.
   Name: Bescheidenes Vergnügen
 SlowMana:
   Name: Transzendenz
-  Description: "Zu Beginn des Kampfes kosten alle nicht-Gewöhnliche Karten {Mana}\
-    \ mehr.\nNachdem eine nicht-Gewöhnliche Karte gespielt wurde, reduziere dessen\
+  Description: "Zu Beginn des Kampfes kosten alle nicht-gewöhnliche Karten {Mana}\
+    \ mehr.\nNachdem eine nicht-gewöhnliche Karte gespielt wird, reduziere dessen\
     \ Kosten um {Value1} zufälliges Mana."
 AllCharacterCards:
-  Description: Die einzigartigen Karten aller Charaktere können gefunden werden.
+  Description: Die exklusiven Karten aller Charaktere können gefunden werden.
   Name: Synästhesie
 FourCards:
   Name: Vierfache Existenz
+  Description: Jedes Mal, wenn du eine gewöhnliche/ungewöhnliche Karte durch eine
+    Belohnung erhältst oder in Takanes Laden erwirbst, füge {Value1}/{Value2} zusätzliche
+    Kopien dieser Karte der Bibliothek hinzu.
 HpToPower:
   Description: "Jedes Mal, wenn {PlayerName} Leben verliert, erhalte {Value1} <sprite=\"\
     Point\" name=\"Power\"> für jedes verlorene Leben.\nJedes Mal, wenn deine Zauberkarte\
@@ -34,15 +37,41 @@ HpToPower:
   Name: Tanz des kochenden Blutes
 Start50:
   Description: "Beginne den Durchlauf mit {Value1} zufälligen Karte{Value1:plural\
-    \ one='' other='n'}.\nZu Beginn des Zuges, konvertiere 1 zufälliges Mana in {Mana}\
+    \ one='' other='n'}.\nZu Beginn des Zuges, wandle 1 zufälliges Mana in {Mana}\
     \ um."
+  Name: Bunter Moloch
 FastMana:
   Description: "Zu Beginn des Kampfes kosten alle Karten {Mana}.\n{Value1:plural one='Nach\
     \ jedem Zug' other='Alle % Züge'} kosten alle Karten {Mana} mehr."
+  Name: Rascher Sieg
 DefensePhilosophy:
-  Description: Jedes Mal, wenn eine Verteidigungskarte gespielt wird, wirf die Karte
-    ganz links auf deiner Hand ab und erhalte {Mana}.
+  Description: Jedes Mal, wenn eine Abwehrkarte gespielt wird, wirf die Karte ganz
+    links auf deiner Hand ab und erhalte {Mana}.
+  Name: Traum des Kokons
 StartEthereal:
   Description: Zu Beginn deines ersten Zuges erhalten alle Karten in deiner Hand |Ätherisch|.
+  Name: Erwache aus einem Traum
 ExtraTurn:
   Name: Zeitstörung
+  Description: Alle {Value1} Züge, zu Beginn des Zuges von {PlayerName}, füge |Expandierender
+    Raum| deiner Hand hinzu. Diese Karte kostet {Mana}.
+CatchGoblin:
+  Name: Fortunas Prüfung
+  Description: Zu Beginn des Kampfes erleidet ein zufälliger Feind 33% weniger Schaden
+    und hinterlässt 50 <sprite="Point" name="Gold"> als Belohnung für {Value1:plural
+    one='% Zug' other='% Züge'}.
+Capital:
+  Description: "Am Ende deines Zuges, verliere {Value2} Leben pro {Value1}<sprite=\"\
+    Point\" name=\"Gold\"> in deinem Besitz.\nAm Ende des Kampfes, erhalte <sprite=\"\
+    Point\" name=\"Gold\"> in Höhe von {Value3}% des <sprite=\"Point\" name=\"Gold\"\
+    > in deinem Besitz."
+  Name: Wachsendes Kapital
+StartWithJingjie:
+  Name: Scharfsinnig
+  Description: "Starte den Durchlauf mit |Grenzsensor|.\nEs können keine Ausstellungsstücke\
+    \ aus der Außenwelt gefunden werden."
+QuickAct1:
+  Name: Blitzeinschlag
+  Description: "Im ersten Bereich jeden Akts verlieren zu Beginn des Kampfes alle\
+    \ Feinde die Hälfte ihres Lebens.\nZu Beginn eines Akts verliert {PlayerName}\
+    \ {Value1}% ihres derzeitigen Lebens."

@@ -79,4 +79,32 @@ public class GapOptionWidget : MonoBehaviour, IPointerEnterHandler, IEventSystem
 	{
 		optionTip.gameObject.SetActive(value: false);
 	}
+
+	public void OnGamepadClick()
+	{
+		PointerEventData eventData = new PointerEventData(EventSystem.current)
+		{
+			button = PointerEventData.InputButton.Left
+		};
+		OnPointerClick(eventData);
+		if (!Active)
+		{
+			OnPointerExit(null);
+		}
+	}
+
+	public void OnGamepadSelectedChanged(bool value)
+	{
+		if (!(Parent == null))
+		{
+			if (value)
+			{
+				OnPointerEnter(null);
+			}
+			else
+			{
+				OnPointerExit(null);
+			}
+		}
+	}
 }

@@ -21,7 +21,7 @@ namespace LBoL.Core;
 [Localizable]
 public abstract class Stage : GameEntity
 {
-	public bool isNormalStage;
+	public bool IsNormalStage;
 
 	internal override GameEventPriority DefaultEventPriority => (GameEventPriority)0;
 
@@ -65,6 +65,8 @@ public abstract class Stage : GameEntity
 	public EnemyGroupEntry Boss { get; protected set; }
 
 	public RepeatableRandomPool<string> BossPool { get; set; } = new RepeatableRandomPool<string>();
+
+	public string StoryBossId { get; protected set; }
 
 	public Type FirstAdventure { get; protected set; }
 
@@ -179,7 +181,7 @@ public abstract class Stage : GameEntity
 
 	public virtual void InitBoss(RandomGen rng)
 	{
-		string text = BossPool.SampleOrDefault(rng);
+		string text = ((GameRun.Mode != GameMode.StoryMode || StoryBossId.IsNullOrEmpty()) ? BossPool.SampleOrDefault(rng) : StoryBossId);
 		if (text != null)
 		{
 			Boss = Library.GetEnemyGroupEntry(text);
@@ -325,7 +327,7 @@ public abstract class Stage : GameEntity
 
 	public virtual Exhibit GetNeutralShiningExhibit()
 	{
-		return GameRun.RollShiningExhibit(GameRun.ShinningExhibitRng, GetSentinelExhibit, (ExhibitConfig config) => string.IsNullOrWhiteSpace(config.Owner));
+		return GameRun.RollShiningExhibit(GameRun.ShiningExhibitRng, GetSentinelExhibit, (ExhibitConfig config) => string.IsNullOrWhiteSpace(config.Owner));
 	}
 
 	public virtual Exhibit RollExhibitInAdventure(ExhibitWeightTable weightTable, [MaybeNull] Predicate<ExhibitConfig> filter = null)
@@ -355,7 +357,7 @@ public abstract class Stage : GameEntity
 			Debug.LogError("Stage has no boss, thus cannot get boss exhibits");
 			return Array.Empty<Exhibit>();
 		}
-		return GameRun.RollBossExhibits(GameRun.ShinningExhibitRng, Boss.Id, Boss.RollBossExhibit, FallbackShining);
+		return GameRun.RollBossExhibits(GameRun.ShiningExhibitRng, Boss.Id, Boss.RollBossExhibit, FallbackShining);
 		Exhibit FallbackNormal()
 		{
 			return GameRun.RollNormalExhibit(GameRun.ExhibitRng, ExhibitWeightTable.AllOnes, GetSentinelExhibit, (ExhibitConfig config) => string.IsNullOrWhiteSpace(config.Owner));

@@ -34,6 +34,8 @@ public class EnemyGroup : IEnumerable<EnemyUnit>, IEnumerable
 
 	public IEnumerable<EnemyUnit> Alives => _enemies.Where((EnemyUnit e) => e.IsAlive);
 
+	public IEnumerable<EnemyUnit> Dyings => _enemies.Where((EnemyUnit e) => e.IsDying);
+
 	public IEnumerable<EnemyUnit> Deads => _enemies.Where((EnemyUnit e) => e.IsDead);
 
 	internal EnemyGroup(string id, IEnumerable<EnemyGroupEntry.EntrySource> entries, EnemyType enemyType, string formationName, Vector2 playerRootV2, string preBattleDialogName, string postBattleDialogName, bool hidden, float debutTime, string environment)

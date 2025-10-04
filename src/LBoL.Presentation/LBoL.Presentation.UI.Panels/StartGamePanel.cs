@@ -13,6 +13,8 @@ using LBoL.Core.Dialogs;
 using LBoL.Core.Helpers;
 using LBoL.Core.SaveData;
 using LBoL.Core.Units;
+using LBoL.EntityLib.PlayerUnits;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.Dialogs;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
@@ -143,6 +145,9 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 	private CanvasGroup difficultyPanelRoot;
 
 	[SerializeField]
+	private CanvasGroup difficultyMainPanelRoot;
+
+	[SerializeField]
 	private Transform difficultyPanelBg;
 
 	[SerializeField]
@@ -235,6 +240,8 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 	private const float TweenTime = 0.3f;
 
 	private const float TweenMoveX = 1000f;
+
+	private const bool CanEnterStoryMode = false;
 
 	[Header("难题")]
 	[SerializeField]
@@ -339,12 +346,12 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		for (int num = 0; num < 2; num++)
 		{
 			int index = num;
-			StartSetupWidget startSetupWidget = characterSetupList[num];
-			startSetupWidget.GetComponent<Button>().onClick.AddListener(() =>
+			StartSetupWidget widget = characterSetupList[num];
+			widget.GetComponent<Button>().onClick.AddListener(() =>
 			{
 				SelectType(index);
 			});
-			startSetupWidget.DeckButton.onClick.AddListener(() =>
+			widget.DeckButton.onClick.AddListener(() =>
 			{
 				deckHolder.Clear();
 				switch (index)
@@ -377,6 +384,9 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 				component.DOFade(1f, 0.4f).From(0f).SetUpdate(isIndependentUpdate: true);
 				deckHolder.gameObject.SetActive(value: true);
 				deckReturnButton.interactable = true;
+				characterPanelRoot.interactable = false;
+				GamepadNavigationManager.RefreshSelection();
+				GamepadNavigationManager.SetOverrideOrigin(widget.DeckButton.gameObject, "StartGamePanel");
 			});
 		}
 		InitialForSeed();
@@ -407,7 +417,9 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 			tweenerCore.onComplete = (TweenCallback)Delegate.Combine(tweenerCore.onComplete, (TweenCallback)(() =>
 			{
 				deckHolder.gameObject.SetActive(value: false);
+				GamepadNavigationManager.RefreshSelection();
 			}));
+			characterPanelRoot.interactable = true;
 		});
 		characterConfirmButton.onClick.AddListener(ConfirmSelectCharacter);
 		returnButton.onClick.AddListener(() =>
@@ -431,6 +443,7 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 				sequence.OnComplete(() =>
 				{
 					difficultyPanelRoot.gameObject.SetActive(value: false);
+					GamepadNavigationManager.RefreshSelection();
 				}).SetUpdate(isIndependentUpdate: true).SetTarget(characterPanelRoot);
 				_currentPanelPhase = 2;
 				break;
@@ -571,18 +584,25 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		{
 			seedConfirmButton.onClick.Invoke();
 		}
-		else if (_currentPanelPhase == 2 && characterConfirmButton.interactable)
+		else if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.MouseAndKeyboard)
 		{
-			characterConfirmButton.onClick.Invoke();
-		}
-		else if (_currentPanelPhase == 3 && difficultyConfirmButton.interactable)
-		{
-			difficultyConfirmButton.onClick.Invoke();
+			if (_currentPanelPhase == 2 && characterConfirmButton.interactable)
+			{
+				characterConfirmButton.onClick.Invoke();
+			}
+			else if (_currentPanelPhase == 3 && difficultyConfirmButton.interactable)
+			{
+				difficultyConfirmButton.onClick.Invoke();
+			}
 		}
 	}
 
 	void IInputActionHandler.OnCancel()
 	{
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			AudioManager.Button(1);
+		}
 		VnPanel panel = UiManager.GetPanel<VnPanel>();
 		if (panel.IsRunning)
 		{
@@ -600,6 +620,10 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		{
 			seedCancelButton.onClick.Invoke();
 		}
+		else if (jadeBoxPanelRoot.gameObject.activeSelf)
+		{
+			jadeBoxReturnButton.onClick.Invoke();
+		}
 		else if (deckHolder.gameObject.activeSelf)
 		{
 			deckReturnButton.onClick.Invoke();
@@ -612,6 +636,10 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 
 	void IInputActionHandler.OnNavigate(NavigateDirection dir)
 	{
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice != InputDeviceType.MouseAndKeyboard)
+		{
+			return;
+		}
 		if (_currentPanelPhase == 2)
 		{
 			if (dir == NavigateDirection.Left && characterLeftButton.interactable)
@@ -648,10 +676,6 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 
 	private void SelectPlayer(int index, bool instant = false)
 	{
-		if (gameModeSwitch.IsOn)
-		{
-			gameModeSwitch.IsOn = false;
-		}
 		int num = ((index > _playerIndex) ? 1 : (-1));
 		if (index == -1)
 		{
@@ -703,6 +727,11 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 			_playerIndex = index;
 			_player = _players[index];
 			PlayerUnitConfig config = _player.Config;
+			if (gameModeSwitch.IsOn)
+			{
+				_ = _player is Reimu;
+				gameModeSwitch.IsOn = false;
+			}
 			if (instant)
 			{
 				if (config.BasicRingOrder.HasValue)
@@ -968,10 +997,26 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 
 	private void RefreshDifficultyConfirm()
 	{
-		bool flag = !gameModeSwitch.IsOn && !_isDifficultyLock;
+		int num;
+		if (gameModeSwitch.IsOn)
+		{
+			if (_player is Reimu)
+			{
+			}
+			num = 0;
+		}
+		else
+		{
+			num = ((!_isDifficultyLock) ? 1 : 0);
+		}
+		bool flag = (byte)num != 0;
 		_confirmTooltip.enabled = !flag;
 		difficultyConfirmButton.interactable = flag;
-		if (gameModeSwitch.IsOn)
+		if (gameModeSwitch.IsOn && _player is Reimu)
+		{
+			_confirmTooltip.SetWithGeneralKey("Explain.Title", "StartGame.StoryModeNotReady");
+		}
+		if (gameModeSwitch.IsOn && !(_player is Reimu))
 		{
 			_confirmTooltip.SetWithGeneralKey("Explain.Title", "StartGame.NoStoryMode");
 		}
@@ -995,6 +1040,10 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		PuzzleToggleWidget value;
 		if (gameRunRecordSaveData != null)
 		{
+			if (gameRunRecordSaveData.Player == "Reimu" && _player is Reimu)
+			{
+				gameModeSwitch.IsOn = gameRunRecordSaveData.Mode != GameMode.StoryMode && false;
+			}
 			SelectDifficulty((int)gameRunRecordSaveData.Difficulty, immediate: true);
 			foreach (KeyValuePair<PuzzleFlag, PuzzleToggleWidget> puzzleToggle in _puzzleToggles)
 			{
@@ -1006,6 +1055,7 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		}
 		else
 		{
+			gameModeSwitch.IsOn = !(_player is Reimu) && false;
 			SelectDifficulty(1, immediate: true);
 			foreach (KeyValuePair<PuzzleFlag, PuzzleToggleWidget> puzzleToggle2 in _puzzleToggles)
 			{
@@ -1025,6 +1075,7 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		sequence.OnComplete(() =>
 		{
 			characterPanelRoot.gameObject.SetActive(value: false);
+			GamepadNavigationManager.RefreshSelection();
 		}).SetUpdate(isIndependentUpdate: true).SetTarget(characterPanelRoot);
 	}
 
@@ -1124,6 +1175,8 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 		seedCanvasGroup.DOFade(1f, 0.2f).From(0f).OnComplete(() =>
 		{
 			seedCanvasGroup.interactable = true;
+			difficultyMainPanelRoot.interactable = false;
+			GamepadNavigationManager.RefreshSelection();
 		})
 			.SetUpdate(isIndependentUpdate: true);
 		seedInputText.text = _seedString ?? "";
@@ -1179,6 +1232,8 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 					seedSetImage.DOFillAmount(0f, 0.3f).SetUpdate(isIndependentUpdate: true);
 				}
 			}
+			difficultyMainPanelRoot.interactable = true;
+			GamepadNavigationManager.RefreshSelection();
 		})
 			.SetUpdate(isIndependentUpdate: true);
 	}
@@ -1195,6 +1250,10 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 			JadeBox jadeBox = LBoL.Core.Library.CreateJadeBox(item.Id);
 			toggle.JadeBox = jadeBox;
 			toggle.gameObject.SetActive(value: true);
+			if (_jadeBoxToggles.Count == 0)
+			{
+				toggle.GetComponentInChildren<GamepadButtonCursor>().gameObject.AddComponent<GamepadNavigationOrigin>();
+			}
 			_jadeBoxToggles.Add(jadeBox, toggle);
 			List<string> labels = item.Group.ToList();
 			toggle.Toggle.onValueChanged.AddListener((bool isOn) =>
@@ -1238,10 +1297,12 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 
 	private void OnJadeBoxButtonClicked()
 	{
+		difficultyMainPanelRoot.interactable = false;
 		jadeBoxPanelRoot.SetActive(value: true);
 		jadeBoxCanvasGroup.DOFade(1f, 0.2f).From(0f).OnComplete(() =>
 		{
 			jadeBoxCanvasGroup.interactable = true;
+			GamepadNavigationManager.RefreshSelection();
 		})
 			.SetUpdate(isIndependentUpdate: true);
 		RefreshJadeBoxIcon();
@@ -1292,6 +1353,8 @@ public class StartGamePanel : UiPanel<StartGameData>, IInputActionHandler
 			{
 				jadeBoxSetImage.DOFillAmount(0f, 0.3f).SetUpdate(isIndependentUpdate: true);
 			}
+			difficultyMainPanelRoot.interactable = true;
+			GamepadNavigationManager.RefreshSelection();
 		})
 			.SetUpdate(isIndependentUpdate: true);
 	}

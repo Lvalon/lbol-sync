@@ -28,6 +28,8 @@ public static class ResourcesHelper
 
 	private static readonly Dictionary<string, Sprite> AchievementSprites = new Dictionary<string, Sprite>();
 
+	private static readonly Dictionary<string, Sprite> StickerSprites = new Dictionary<string, Sprite>();
+
 	private static bool _loaded;
 
 	public static async UniTask InitializeAsync()
@@ -42,6 +44,7 @@ public static class ResourcesHelper
 			await LoadAllByLabel("UI/BossIcons", BossIcons);
 			await LoadAllByLabel("UI/Intention", IntentionSprites);
 			await LoadAllByLabel("UI/Achievement", AchievementSprites);
+			await LoadAllByLabel("UI/Stickers", StickerSprites);
 			_loaded = true;
 		}
 	}
@@ -120,6 +123,19 @@ public static class ResourcesHelper
 	public static Sprite TryGetAchievementSprite(string id)
 	{
 		if (!AchievementSprites.TryGetValue(id, out var value))
+		{
+			return null;
+		}
+		return value;
+	}
+
+	public static Sprite TryGetSticker(string id, bool on = true)
+	{
+		if (!on)
+		{
+			id += "Off";
+		}
+		if (!StickerSprites.TryGetValue(id, out var value))
 		{
 			return null;
 		}

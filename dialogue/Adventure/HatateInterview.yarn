@@ -21,7 +21,7 @@ title: Main
 <<lEnemyName Hatate>>
 "With the Instant Press Platform I built, yours truly can finally be a step ahead of Aya!" #line:08250c8
 <<lEnemyName Hatate>>
-"Miss {getPlayerShortName()}, can I have an interview?" #line:0fed9a3
+"May I have an interview, Miss {getPlayerShortName()}?" #line:0fed9a3
 -> [Accept] Answer a question. #line:0ffc3c5
     <<optionCard 1 {$newsPositive}>>
     <<optionCard 2 {$newsNegative}>>
@@ -32,12 +32,12 @@ title: Main
     "Why have you decided to take part in this incident, Miss {getPlayerShortName()}?" #line:0f1ab7b
     -> [For Gensokyo] Gain |{getCardName($newsPositive)}|. #line:0c26759
         <<lEnemyName Hatate>>
-        "...Such noble goals! I'll definitely promote it!" #line:093187e
+        "...Such noble goals! I'll make sure everyone hears about it!" #line:093187e
         {getPlayerName()}'s righteous deed begins to spread in Gensokyo after Hatate added some "details". #line:0e860d0
         <<gainCards {$newsPositive}>>
     -> [For Money] Gain |{getCardName($newsNegative)}|, gain {$moneyGain} <sprite="Point" name="Gold">. #line:01f1aca
         <<lEnemyName Hatate>>
-        "Following your desires huh? Then as thanks, please accept this appearance fee." #line:0e688d4
+        "You sure are honest about your desires, huh? Then as thanks, please accept this appearance fee." #line:0e688d4
         <<gainMoney {$moneyGain}>>
         Rumors that {getPlayerName()} intend to find and sell Kaguya's secret treasure start circulating. #line:02a8586
         <<gainCards {$newsNegative}>>
@@ -47,19 +47,19 @@ title: Main
         <<gainCards {$newsEntertainment}>>
         <<if getPlayerId() == "Reimu">>
             <<lPlayerName>>
-            "That's the shrine maiden way of life~" #line:0d732ae
+            "Well, it's how a shrine maiden lives her life." #line:0d732ae
         <<elseif getPlayerId() == "Marisa">>
             <<lPlayerName>>
-            "My reason... why did I head out today again?" #line:07db480
+            "Reason... for what reason did I head out today again?" #line:07db480
         <<elseif getPlayerId() == "Sakuya">>
             <<lPlayerName>>
             (I doubt satisfying milady's desire for a |Spacesuit| suffices as a reason.) #line:0baf5e6
         <<else>>
             <<lPlayerName>>
-            "My reason... why did I head out today again?" #line:062320e
+            "Reason... for what reason did I head out today again?" #line:062320e
         <<endif>>
         <<gainCards {$befuddledLife}>>
-    -> [For Kaguya] Gain |{getCardName($newsTidbit)}|, heal {$hpGain} life. #line:0680a62
+    -> [For Kaguya] Gain |{getCardName($newsTidbit)}|, restore {$hpGain} life. #line:0680a62
         <<lEnemyName Hatate>>
         "{getPlayerShortName()} disclosed her deep friendship with Miss Kaguya in an interview, leaving one to wonder..." #line:0db4c31
         <<gainCards {$newsTidbit}>>
@@ -75,7 +75,7 @@ title: Main
         <<lPlayerName>>
         "No, I'd rather not have my name known on the |Internet|." #line:01787e7
         <<lEnemyName Hatate>>
-        "Better to be famous than not famous~" #line:02eb648
+        "Better to be famous than not famous, you know!" #line:02eb648
     <<elseif getPlayerId() == "Sakuya">>
         <<lPlayerName>>
         "I've plenty of work to do. Excuse me." #line:0cae6fa

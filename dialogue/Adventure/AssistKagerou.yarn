@@ -22,30 +22,30 @@ title: Main
         "Of course! An incident on this level will be resolved in no time." #line:0b52d4a
     <<elseif getPlayerId() == "Marisa">>
         <<lPlayerName>>
-        "Having more items can't hurt, I'll gladly accept it~" #line:081ac28
+        "Yup, the more useful items the better. I'll be taking that!" #line:081ac28
     <<elseif getPlayerId() == "Sakuya">>
         <<lPlayerName>>
-        "A simple matter, I'm more than happy to help." #line:05edfc7
+        "It's nothing. I'm glad to help." #line:05edfc7
     <<elseif getPlayerId() == "Cirno">>
         <<lPlayerName>>
-        "Cool, I am the master of freezing slippery creatures!" #line:0af915c
+        "Sure! I LOVE freezing those animals with slippery skin!" #line:0af915c
     <<else>>
         <<lPlayerName>>
         "Of course!" #line:02e376a
     <<endif>>
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Kagerou>>
-    "As expected of {getPlayerShortName()}, my travel plans are back on track!" #line:0d416e0
+    "I can always count on you, {getPlayerShortName()}. My travel plans are back on track!" #line:0d416e0
     <<gainExhibit {$exhibitReward}>>
     <<if getPlayerId() == "Sakuya">>
         <<lPlayerName>>
-        (Getting glomped by Kagerou, her hairs are shed all over me... I'll have to clean up.) #line:0bae5c2
+        (I got glomped by Kagerou... Her hairs are all shed over me... I'll have to clean up.) #line:0bae5c2
     <<elseif getPlayerId() == "Cirno">>
         <<lPlayerName>>
-        (Getting glomped by Kagerou, she feels so warm...) #line:0d2dc98
+        (I got glomped by Kagerou... She feels so warm...) #line:0d2dc98
     <<else>>
         <<lPlayerName>>
-        (Getting glomped by Kagerou, her hairs are shed all over me...) #line:05164d7
+        (I got glomped by Kagerou... Her hairs are all shed over me...) #line:05164d7
     <<endif>>
     <<gainCards {$wolfFur}>>
 -> [Invalid] All eligible Exhibits have been acquired. <<if $isSentinel>> #line:0361c5f
@@ -55,7 +55,7 @@ title: Main
         <<lPlayerName>>
         "Sorry, gotta run!"\n(Does the same thing happen to Aunn on a full Moon?) #line:0de07bc
         <<lEnemyName Kagerou>>
-        "Is your time worth that much!" #line:0ec7798
+        "Is your time worth that much?!" #line:0ec7798
     <<elseif getPlayerId() == "Sakuya">>
         <<lPlayerName>>
         "A cute fluffy werewolf you say... perhaps milady will view werewolves in a different light as a result." #line:048e49c
@@ -63,12 +63,12 @@ title: Main
         "I'm not a pet!" #line:0db19aa
     <<elseif getPlayerId() == "Cirno">>
         <<lPlayerName>>
-        "Isn't that the exhibit you're holding? You're the thief!" #line:0019876
+        "Isn't that the exhibit you're holding? So you were the thief!" #line:0019876
         <<lEnemyName Kagerou>>
-        "It seems I can't count on a baka..." #line:02b58af
+        "I suppose an idiot shouldn't be counted on..." #line:02b58af
     <<else>>
         <<lPlayerName>>
-        "Isn't a fluffy doggo the hottest thing nowadays? You should stay this way~" #line:0668b2a
+        "Isn't a fluffy doggo the hottest thing nowadays? It's better you stay this way!" #line:0668b2a
         <<lEnemyName Kagerou>>
         "I'm a wolf, not a dog!" #line:0d0e5fe
     <<endif>>

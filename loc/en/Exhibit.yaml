@@ -200,7 +200,7 @@ LouguanJian:
   Description: 'After {PlayerName} deals attack damage, apply {Value1} |Lock On| to
     the target(s).
 
-    This lasts until the end of the run.'
+    This Exhibit cannot be lost.'
   Name: Roukanken
   FlavorText: '"Chopped!"'
 He3:
@@ -236,6 +236,7 @@ GanzhuYao:
   Description: |-
     The next time {PlayerName} would be defeated, heal to maximum life instead. This effect only works once.
     After this |Exhibit| has taken effect, {PlayerName}'s maximum life is reduced by {Value1}% and at the start of combat, gain {Value2} |Firepower|.
+    This Exhibit cannot be lost.
   Name: Ultramarine Orb Elixir
   FlavorText: What did kill me made me stronger.
 Xunlongchi:
@@ -451,7 +452,7 @@ XiaorenWan:
   FlavorText: 'Alias: Ship of Shinmyoumaru Sukuna.'
 Tnt:
   Name: TNT
-  Description: 'At the start of {PlayerName}''s {Value1:plural one=''1st'' two=''2nd''
+  Description: 'At the start of {PlayerName}''s {Value1:ordinal one=''1st'' two=''2nd''
     few=''3rd'' other=''%th''} turn each combat, deal {Value2} damage to each enemy.'
   FlavorText: '"You there? Hey, so I blew up your house."'
 
@@ -671,8 +672,8 @@ HeiseBijiben:
   Name: Black Notebook
   FlavorText: '"It''s said that writing one''s name in it will kill that person."'
 Guangjian:
-  Description: When {PlayerName} deals damage for the first time each combat, apply
-    {Value1} |Lock On| to the target(s).
+  Description: When {PlayerName} deals attack damage for the first time each combat,
+    apply {Value1} |Lock On| to the target(s).
   Name: Lightsaber
   FlavorText: '"A weapon made in the Lunar Capital that makes a humming sound when
     swung."'
@@ -870,8 +871,7 @@ YichuiPiao:
 JuanzengZhengming:
   Description: "{PlayerName}'s maximum amount of Spell Card charges is increased by\
     \ {Value1}. Her Spell Card can now be used multiple times in a single turn.\n\
-    Gain {Value2} <sprite=\"Point\" name=\"Power\">.\nThis lasts until the end of\
-    \ the run."
+    Gain {Value2} <sprite=\"Point\" name=\"Power\">.\nThis Exhibit cannot be lost."
   Name: Proof of Donation
   FlavorText: '"Reestablish the Spell Card Rules!"'
 HuashanBaiyaosheng:
@@ -929,7 +929,7 @@ AliceU:
     \ to the card pool.\nAt the start of combat, |Deploy| a |e:Shanghai Doll|."
 AliceBook:
   Description: "While in combat, |Kicker| costs for cards cost {Mana} less.\nThis\
-    \ lasts until the end of the run."
+    \ Exhibit cannot be lost."
   FlavorText: The ultimate grimoire lost in Makai. The front cover reads "Grimoire
     of Alice".
   Name: '"Ultimate Magic"'

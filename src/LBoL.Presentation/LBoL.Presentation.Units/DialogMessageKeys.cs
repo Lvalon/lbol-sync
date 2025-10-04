@@ -33,8 +33,4 @@ public static class DialogMessageKeys
 	public const string GameRunSaveDiscarded = "GameRunSaveDiscarded";
 
 	public const string GameRunSaveDiscardedSubText = "GameRunSaveDiscardedSubText";
-
-	public const string GamepadUnfinishedText = "GamepadUnfinishedText";
-
-	public const string GamepadUnfinishedSubText = "GamepadUnfinishedSubText";
 }

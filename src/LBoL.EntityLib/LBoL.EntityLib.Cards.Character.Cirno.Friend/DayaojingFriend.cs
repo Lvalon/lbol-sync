@@ -29,12 +29,13 @@ public sealed class DayaojingFriend : Card
 		{
 			if (Battle.BattleShouldEnd)
 			{
-				break;
+				yield break;
 			}
 			yield return PerformAction.Sfx("FairySupport");
 			yield return PerformAction.Effect(Battle.Player, "DaiyoFairy");
 			yield return AttackAction(Battle.RandomAliveEnemy);
 		}
+		yield return new SpecialResolveAction(this);
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)

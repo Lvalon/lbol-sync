@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using LBoL.Core;
 using LBoL.Core.Units;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.ExtraWidgets;
 using TMPro;
 using UnityEngine;
@@ -60,6 +61,7 @@ public class StartSetupWidget : MonoBehaviour
 		{
 			_usTsSource = usIcon.gameObject.AddComponent<UltimateSkillTooltipSource>();
 			_usTsSource.enabled = false;
+			usIcon.gameObject.GetComponentInParent<GamepadButtonCursor>().OnSelectChanged.AddListener(_usTsSource.OnGamepadSelectedChanged);
 			_initialized = true;
 		}
 	}

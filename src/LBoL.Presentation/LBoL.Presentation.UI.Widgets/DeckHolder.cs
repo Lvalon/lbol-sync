@@ -3,6 +3,7 @@ using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Cards;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.ExtraWidgets;
 using TMPro;
 using UnityEngine;
@@ -51,8 +52,22 @@ public class DeckHolder : MonoBehaviour
 		cardWidget.name = "Card:" + card.Id;
 		if (needShowing)
 		{
-			cardWidget.gameObject.AddComponent<ShowingCard>().SetScale(0.8f, 0.9f);
+			ShowingCard show = cardWidget.gameObject.AddComponent<ShowingCard>();
+			show.SetScale(0.8f, 0.9f);
+			cardWidget.GetComponent<GamepadCardController>().AddGamepadButton(GamepadButtonKey.X, () =>
+			{
+				show.OnGamepadClickCardDetail();
+			});
+			cardWidget.GetComponent<GamepadCardController>().CardCursor.OnSelectChanged.AddListener((bool value) =>
+			{
+				show.OnGamepadSelectedChanged(value);
+			});
 		}
+		if (cards.Count == 0)
+		{
+			cardWidget.GetComponent<GamepadCardController>().SetNavigationOrigin(value: true);
+		}
+		cardWidget.gameObject.AddComponent<GamepadScrollRectItem>();
 		cards.Add(card, cardWidget);
 		size.text = "Cards.Size".LocalizeFormat(CardCount);
 		return cardWidget;

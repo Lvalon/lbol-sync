@@ -56,8 +56,9 @@ public class DebugBattleLogPanel : UiPanel
 		return UniTask.CompletedTask;
 	}
 
-	private void OnDestroy()
+	protected override void OnDestroy()
 	{
+		base.OnDestroy();
 		UiManager.Instance.BattleLog.performed -= OnDebugBattleLogClicked;
 		ActionRecord.ActionResolvedHandler = (Action<ActionRecord>)Delegate.Remove(ActionRecord.ActionResolvedHandler, new Action<ActionRecord>(OnActionResolved));
 	}

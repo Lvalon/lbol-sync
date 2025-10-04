@@ -8,6 +8,9 @@ public class GamepadButtonTip : GamepadBehaviour
 	[SerializeField]
 	private GameObject gamepadTip;
 
+	[SerializeField]
+	private GameObject keyboardTip;
+
 	[Tooltip("如果要使提示仅在被摇杆光标选中时显示,请关联该引用,否则置空即可")]
 	[SerializeField]
 	private GamepadButtonCursor bindingCursor;
@@ -15,7 +18,7 @@ public class GamepadButtonTip : GamepadBehaviour
 	protected override void OnEnable()
 	{
 		base.OnEnable();
-		if (bindingCursor != null)
+		if ((bool)bindingCursor)
 		{
 			bindingCursor.OnSelectChanged.AddListener(OnBindingCursorSelectChanged);
 		}
@@ -23,12 +26,16 @@ public class GamepadButtonTip : GamepadBehaviour
 		{
 			Singleton<GamepadNavigationManager>.Instance.OnPanelUpdate.AddListener(UpdateTip);
 		}
+		else
+		{
+			UpdateTip();
+		}
 	}
 
 	protected override void OnDisable()
 	{
 		base.OnDisable();
-		if (bindingCursor != null)
+		if ((bool)bindingCursor)
 		{
 			bindingCursor.OnSelectChanged.RemoveListener(OnBindingCursorSelectChanged);
 		}
@@ -49,7 +56,7 @@ public class GamepadButtonTip : GamepadBehaviour
 		{
 			UpdateTip();
 		}
-		else if (gamepadTip != null)
+		else if ((bool)gamepadTip)
 		{
 			gamepadTip.SetActive(value: false);
 		}
@@ -57,17 +64,17 @@ public class GamepadButtonTip : GamepadBehaviour
 
 	private void UpdateTip()
 	{
-		if (gamepadTip == null)
+		if (!gamepadTip && !keyboardTip)
 		{
 			return;
 		}
-		if (!IsParentPanelAvailable())
+		if (!IsParentPanelAvailable() && bindingPanel)
 		{
 			gamepadTip.SetActive(value: false);
 			return;
 		}
 		bool flag = Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad;
-		if (bindingCursor != null)
+		if ((bool)bindingCursor)
 		{
 			flag = bindingCursor.IsSelected & flag;
 		}

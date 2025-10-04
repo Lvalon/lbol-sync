@@ -26,10 +26,10 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Satono>>
 <<lEnemyName Satono>>
-"Mai, we have another applicant." #line:02cd30b
+"Look, Mai, we have another applicant." #line:02cd30b
 <<enemyTitle Mai>>
 <<lEnemyName Mai>>
-"With your life as the price, see what power you can gain from the master's doors." #line:0927a10
+"With your life as the price, see what power you can gain from Master's doors." #line:0927a10
 <<varLine option1Source>>
 [Fortune] Lose {$hpLose} life, gain {$moneyGain} <sprite="Point" name="Gold">. #line:0c1f815
 <<varLine option2Source>>
@@ -43,15 +43,15 @@ title: Main
 <<varLine option6Source>>
 [Ability] Lose {$hpLose} life, gain a random ability card. #line:0ba21b9
 <<varLine option1Dialogue>>
-"You still want money in the end~ Wanna continue?" #line:0b8832a
+"Hah! In the end, you still go for the money! Wanna continue?" #line:0b8832a
 <<varLine option2Dialogue>>
-"Strange tools fall out!" #line:0b3cea2
+"Strange tools are falling out!" #line:0b3cea2
 <<varLine option3Dialogue>>
-"You wanna become tougher? Lacking confidence I see~" #line:0579e44
+"You want to be able to take more hits? Where'd all your confidence go?" #line:0579e44
 <<varLine option4Dialogue>>
-"Ah, in a hurry I see." #line:08238a7
+"Ahh, in a hurry, I see." #line:08238a7
 <<varLine option5Dialogue>>
-"Exhibits from the exposition?! Never thought that would be in the doors..." #line:091e5ec
+"Exhibits from the expo?! Never thought those would be in the doors..." #line:091e5ec
 <<varLine option6Dialogue>>
 "Looking to obtain new abilities? Let's see how the door guides you." #line:0a37d54
 <<rollOptions>>
@@ -108,16 +108,16 @@ title: Loop
     <<uiSound Crash>>
     <<damage {$hpLose}>>
     <<lEnemyName Satono>>
-    "It seems you failed to meet the master's requirements~" #line:0523a82
+    "Hehe, looks like you failed to meet Master's requirements." #line:0523a82
     <<if getPlayerId() == "Reimu">>
         <<lPlayerName>>
-        "What job is your master offering anyway?" #line:06691d2
+        "What job is your master offering, anyway?" #line:06691d2
     <<elseif getPlayerId() == "Marisa">>
         <<lPlayerName>>
-        "Sorry but your employer isn't to my liking." #line:05fe005
+        "Sorry, but your employer isn't to my liking." #line:05fe005
     <<elseif getPlayerId() == "Sakuya">>
         <<lPlayerName>>
-        "I don't intend to change jobs anytime soon, but I can recommend a suitable candidate."\n(I'll give them that lazy gatekeeper after I'm home.) #line:064b7bc
+        "I don't intend to change jobs anytime soon, but I can recommend a suitable candidate."\n(I'll give them that lazy gatekeeper when I get home.) #line:064b7bc
     <<endif>>
 ===
 

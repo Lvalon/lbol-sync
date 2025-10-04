@@ -3,22 +3,22 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Hecatia>>
 <<lEnemyName Hecatia>>
-"After my research, I found that Kaguya-chan is hospitable and different from other Moon people." #line:063a72b
+"According to my research, I have found that Kaguya-chan is warm and friendly, unlike other lunarians." #line:063a72b
 <<noWait>>
 <<lEnemyName Hecatia>>
-"Come on, let's support Kaguya-chan!" #line:008fa52
+"Come on, let's support Kaguya-chan together!" #line:008fa52
 <<optionExhibit 1 IdolTshirt>>
 <<optionExhibit 2 IdolTshirt SetToLarge>>
 -> [Receive Clothes] Gain Exhibit: |Idol T-Shirt|. #line:0678716
     <<lPlayerName>>
-    "Free? Then let's have one." #line:0ba9037
+    "It's free? I'll take one, then." #line:0ba9037
     <<gainExhibit IdolTshirt>>
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Hecatia>>
     "Remember to wear it for everyone to see!" #line:0670be2
 -> [Trade Clothes] Gain Exhibit: |Idol T-Shirt (Large)|. #line:01566ec
     <<lPlayerName>>
-    "Free? Then let's have one. And make it large." #line:059fbd3
+    "It's free? I'll take one, then. A large one." #line:059fbd3
     <<gainExhibit IdolTshirt SetToLarge>>
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Hecatia>>
@@ -26,5 +26,5 @@ title: Main
 -> [Leave] Nothing happens. #line:00d22b0
     <<crossfadeAdventureImage "3" 0.2>>
     <<lPlayerName>>
-    "Wow, 'Kaguya-chan'. How disgusting." #line:0fc2c16
+    "Eugh, 'Kaguya-chan'. Talk about gross." #line:0fc2c16
 ===

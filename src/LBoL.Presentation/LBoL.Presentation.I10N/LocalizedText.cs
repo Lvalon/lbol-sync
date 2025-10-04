@@ -90,6 +90,9 @@ public class LocalizedText : MonoBehaviour
 	private bool isGameData;
 
 	[SerializeField]
+	private bool dontResize;
+
+	[SerializeField]
 	private AssociationList<Locale, float> resizeTable;
 
 	[SerializeField]
@@ -112,7 +115,7 @@ public class LocalizedText : MonoBehaviour
 		{
 			return value;
 		}
-		if (isGameData)
+		if (isGameData || dontResize)
 		{
 			return 1f;
 		}
@@ -150,7 +153,7 @@ public class LocalizedText : MonoBehaviour
 		_originSpacing = _textComponent.characterSpacing;
 		_originFont = _textComponent.font;
 		_originMaterial = _textComponent.fontSharedMaterial;
-		if (replaceMaterial != null)
+		if ((bool)replaceMaterial)
 		{
 			SetFontMaterial(_originMaterial);
 		}

@@ -36,7 +36,7 @@ public sealed class MaidFriend : Card
 		{
 			if (Battle.BattleShouldEnd)
 			{
-				break;
+				yield break;
 			}
 			yield return PerformAction.Sfx("FairySupport");
 			yield return PerformAction.Effect(Battle.Player, "MaidFairy");
@@ -45,6 +45,7 @@ public sealed class MaidFriend : Card
 			string gunName = "女仆妖精" + Math.Min(9, val);
 			yield return AttackAction(target, Damage, gunName);
 		}
+		yield return new SpecialResolveAction(this);
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)

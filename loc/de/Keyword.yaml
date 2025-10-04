@@ -11,7 +11,7 @@ Dream:
   Description: 'Lege die obersten X Karten von deinem Ziehstapel auf den Ablagestapel,
     diese Karten werden zu |Traumkarten|.
 
-    Wird der Ziehstapel neu gemischt, wähle eine |Traumkarten| aus und füge sie deiner
+    Wird der Ziehstapel neu gemischt, wähle eine |Traumkarte| aus und füge sie deiner
     Hand hinzu.'
 Mood:
   Description: '|Mentaler Zustand| ist ein einzigartiger Status. Es kann immer nur
@@ -21,7 +21,7 @@ Forbidden:
   Description: 'Kann nicht gespielt werden.'
   Name: 'Unspielbar'
 Exile:
-  Description: 'Karten im Exil werden bis zum Ende des Kampfes aus dem Spiel entfernt.'
+  Description: 'Karten im Exil werden bis zum Ende des Kampfes vom Schlachtfeld verbannt.'
   Name: 'Exil'
 Echo:
   Name: 'Echo'
@@ -33,8 +33,8 @@ Ethereal:
   Description: 'Am Ende deines Zuges, sende diese Karte ins |Exil| wenn sie sich auf
     deiner Hand befindet.'
 Scry:
-  Name: 'Vorhersehen X'
-  Description: 'Schau dir die obersten X Karten von deinem Ziehstapel in der korrekten
+  Name: 'Hellsicht X'
+  Description: 'Schaue dir die obersten X Karten von deinem Ziehstapel in der korrekten
     Reihenfolge an. Eine beliebige Anzahl dieser Karten können in den Ablagestapel
     gelegt werden.'
 HybridCost:
@@ -42,7 +42,7 @@ HybridCost:
   Description: 'Eine der dargestellten Farben kann bezahlt werden für |Hybridkosten|.'
 Accuracy:
   Name: 'Präzise'
-  Description: 'Präzisen Attacken kann man nicht |Ausweichen|.'
+  Description: 'Präzisen Angriffen kann man nicht |Ausweichen|.'
 Block:
   Name: 'Block'
   Description: 'Schaden reduziert |Block| anstelle von Leben oder |Barriere|. Zu Beginn
@@ -54,10 +54,10 @@ Philosophy:
   Name: 'Philosophen-Mana <sprite="ManaSprite" name="P">'
   Description: '<sprite="ManaSprite" name="P"> repräsentiert ein Mana jeder Farbe.'
 Upgrade:
-  Name: 'Aufwertung'
+  Name: 'Verbesserung'
   Description: 'Verbessert den Effekt einer Karte oder verringert deren Kosten.'
 Initial:
-  Name: ''
+  Name: 'Angeboren'
   Description: 'Zu Beginn des Kampfes, platziere diese Karte oben auf deinen Ziehstapel.'
 Retain:
   Name: 'Beibehalten'
@@ -89,16 +89,16 @@ Instinct:
     auf deiner Hand befindet.'
 XCost:
   Name: 'X Kosten'
-  Description: 'Wenn diese Karte gespielt wird, kann überschüssiges Mana für |X| bezahlt
+  Description: 'Wenn diese Karte gespielt wird, kann zusätzliches Mana für |X| benutzt
     werden.
 
-    (Stelle die Kosten unten links am Manabalken ein)'
+    (Stelle die Kosten unten links im Manapool ein)'
 Synergy:
   Name: 'Synergie Y'
   Description: 'Für jedes Y, dass für diese Karte bezahlt wurde, wiederhole den beschriebenen
     Effekt erneut.'
 Purify:
-  Description: 'Konvertiere X farbiges Mana in <sprite="ManaSprite" name="C"> um.'
+  Description: 'Wandle X farbiges Mana in <sprite="ManaSprite" name="C"> um.'
   Name: 'Läutern X'
 Expel:
   Name: 'Auslöschung'
@@ -139,8 +139,8 @@ NaturalTurn:
 
     Jeder Charakter erhält einen |Natürlichen Zug| pro Runde.'
 Friend:
-  Name: 'Verbündeter'
-  Description: 'Wenn diese Karte gespielt wird, beschwöre einen |Verbündeten|.
+  Name: 'Partner'
+  Description: 'Wenn diese Karte gespielt wird, beschwöre einen |Partner|.
 
     Die <sprite="Passive" name="x"> |f:Passive Fähigkeit| aktiviert sich nur einmal
     pro Zug (üblicherweise am Ende des Zuges).
@@ -149,8 +149,8 @@ Friend:
     |a:Aktive Fähigkeit| oder <sprite="Ultimate" name="x"> |u:Ultimative Fähigkeit|
     zu aktivieren.'
 FriendSummoned:
-  Name: 'Verbündeter (Beschworen)'
-  Description: '|Verbündete| bleiben zwischen den Zügen auf der Hand.
+  Name: 'Partner (Beschworen)'
+  Description: '|Partner| bleiben zwischen den Zügen auf der Hand.
 
     Die <sprite="Passive" name="x"> |f:Passive Fähigkeit| aktiviert sich nur einmal
     pro Zug (üblicherweise am Ende des Zuges).
@@ -164,10 +164,12 @@ Loyalty:
     einzusetzen.
 
     Falls dieser Wert auf 0 sinkt oder die |u:Ultimative Fähigkeit| eingesetzt wird,
-    entferne die |Verbündetenkarte| aus dem Spiel.'
+    entferne die |Partnerkarte| aus dem Spiel.'
 Deploy:
-  Name: ''
-  Description: ''
+  Name: 'Aufstellen'
+  Description: 'Platziere eine Puppe auf das Schlachtfeld.
+
+    Falls alle freien Plätze belegt sind, schlägt dieser Effekt fehl.'
 Basic:
   Name: 'Basis'
   Description: 'Diese Karte ist Bestandteil der Startbibliothek.'
@@ -204,15 +206,15 @@ Replenish:
   Description: 'Wenn diese Karte gezogen wird, ziehe eine Karte.'
 Grow:
   Name: 'Wachstum'
-  Description: 'Wenn diese Karte gespielt wird, verbessere die Karte durch |Wachstum|
-    bis zum Ende des Kampfes.'
+  Description: 'Wenn diese Karte gespielt wird, werte bis zum Ende des Kampfes die
+    Karte durch |Wachstum| auf.'
 FriendCard:
-  Name: 'Verbündeter'
-  Description: '|Verbündete| bieten eine Vielzahl an verschiedenen Effekten, nachdem
+  Name: 'Partner'
+  Description: '|Partner| bieten eine Vielzahl an verschiedenen Effekten, nachdem
     sie beschworen worden sind.'
 GamerunInitial:
-  Name: ''
-  Description: ''
+  Name: 'Anfängliche Karten'
+  Description: 'Dieses Schlüsselwort ist für den Spieler nicht sichtbar.'
 Plentiful:
   Name: 'Überfluss'
   Description: 'Wenn diese Karte gezogen wird, erhalte eine gewisse Menge an Mana.
@@ -228,10 +230,12 @@ EternalEcho:
     ist, füge deiner Hand eine Kopie dieser Karte mit |Exil| hinzu.'
 Kicker:
   Name: 'Bonus X'
-  Description: ''
+  Description: 'Zusätzliches Mana kann benutzt werden, um diese Karte zu bezahlen.
+
+    (Stelle die Kosten unten links im Manapool ein)'
 Yinyang:
-  Name: 'Yin-Yang Kugel Karte'
-  Description: 'Dies ist eine Yin-Yang Kugel Karte.'
+  Name: 'Yin-Yang-Kugelkarte'
+  Description: 'Dies ist eine Yin-Yang-Kugelkarte.'
 Promote:
   Name: 'Beförderung'
   Description: 'Verbessere eine Puppe.

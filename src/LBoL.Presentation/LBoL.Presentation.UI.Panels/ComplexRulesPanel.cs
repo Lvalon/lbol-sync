@@ -89,6 +89,10 @@ public class ComplexRulesPanel : UiPanel, IInputActionHandler
 
 	void IInputActionHandler.OnCancel()
 	{
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			AudioManager.Button(1);
+		}
 		Hide();
 	}
 

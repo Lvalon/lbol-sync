@@ -100,7 +100,7 @@ public abstract class UiBase : MonoBehaviour
 	{
 		_isTransitionIn = false;
 		OnShown();
-		Singleton<InputDeviceManager>.Instance.OnInputDeviceChanged.AddListener(OnInputDeviceChanged);
+		Singleton<InputDeviceManager>.Instance.onInputDeviceChanged.AddListener(OnInputDeviceChanged);
 		OnInputDeviceChanged(Singleton<InputDeviceManager>.Instance.CurrentInputDevice);
 	}
 
@@ -112,7 +112,7 @@ public abstract class UiBase : MonoBehaviour
 			gameObject.SetActive(value: false);
 		}
 		OnHided();
-		Singleton<InputDeviceManager>.Instance?.OnInputDeviceChanged.RemoveListener(OnInputDeviceChanged);
+		Singleton<InputDeviceManager>.Instance?.onInputDeviceChanged.RemoveListener(OnInputDeviceChanged);
 	}
 
 	public virtual void OnInputDeviceChanged(InputDeviceType inputDevice)

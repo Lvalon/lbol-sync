@@ -44,8 +44,9 @@ public class CharacterButtonWidget : CommonButtonWidget
 		}
 	}
 
-	private void OnDisable()
+	protected override void OnDisable()
 	{
+		base.OnDisable();
 		outer.gameObject.SetActive(value: false);
 	}
 }

@@ -117,10 +117,15 @@ public sealed class SteamPlatformHandler : PlatformHandler
 		SteamFriends.SetRichPresence("steam_display", "#StatusMainMenu");
 	}
 
-	public override void SetGameRunInfo(GameRunController gameRun)
+	public override void SetGameRunInfo(GameRunController gameRun, bool modding)
 	{
+		if (modding && !gameRun.Player.IsSteamRichPresenceCharacter)
+		{
+			SteamFriends.SetRichPresence("steam_display", "#StatusMod");
+			return;
+		}
 		SteamFriends.SetRichPresence("player", gameRun.Player.Id);
-		SteamFriends.SetRichPresence("stage", gameRun.CurrentStage.isNormalStage ? gameRun.CurrentStage.Id : "Unknown");
+		SteamFriends.SetRichPresence("stage", gameRun.CurrentStage.IsNormalStage ? gameRun.CurrentStage.Id : "Unknown");
 		SteamFriends.SetRichPresence("level", gameRun.CurrentStation.Level.ToString());
 		string text = gameRun.Difficulty.ToString();
 		int puzzleLevel = PuzzleFlags.GetPuzzleLevel(gameRun.Puzzles);

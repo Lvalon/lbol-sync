@@ -6,7 +6,7 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Hina>>
 <<lEnemyName Hina>>
-"Ah, Miss {getPlayerShortName()} seems to have a lot of misfortune on her." #line:017720c
+"Ah, you seem to have a lot of misfortune on you, Miss {getPlayerShortName()}." #line:017720c
 <<lEnemyName Hina>>
 "Let me bear this misfortune for you." #line:0183740
 <<optionRandomCard 2 {$card}>>
@@ -33,7 +33,7 @@ title: Main
     "No, this time I'll bear it for you." #line:037bd0d
 -> [Leave] Nothing happens. #line:0a76aa4
     <<lEnemyName Hina>>
-    "As wary as ever, huh. I have nothing but pure intentions." #line:09f1923
+    "As wary as ever, huh? I have nothing but pure intentions." #line:09f1923
     <<if getPlayerId() == "Marisa">>
         <<lPlayerName>>
         "It may be misfortune, but it's also part of my collection..." #line:0d580ed

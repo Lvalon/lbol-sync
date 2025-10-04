@@ -12,9 +12,9 @@ Game:
   NotInThatTurn: 'Inaktív: Nem a cél fordulójában.'
   Title: 'Touhou: Lost Branch of Legend'
   Hp: Élet
-  Money: Pénz
+  Money: Arany
   Card: Kártyák
-  Exhibit: Kiállított tárgyak
+  Exhibit: Kiállított Tárgyak
   Level: Szint
   Difficulty: Nehézség
   Deck: Könyvtár
@@ -34,9 +34,9 @@ Game:
   TopSuffix: (Tető)
   BottomSuffix: (Alj)
   TopBottomSuffix: (Tető/Alj)
-  FollowCardOnly: Rákövetkező Kártyák Megjelenítése
+  FollowCardOnly: Rákövető Kártyák Megjelenítése
   DreamCardOnly: Álom Kártyák Megjelenítése
-  EndTurn: Forduló Befejezése
+  EndTurn: Befejezés
   BattleStart: Kezdődik a Csata
   PlayerTurn: Játékos Szakasza
   EnemyTurn: Ellenfél Szakasza
@@ -56,7 +56,7 @@ Game:
   Passive:  Passzív 
   UnknownCard: Ismeretlen Kártya
   OtherCards: Más Kártya 
-  KickerPrefer: Kirúgó Költségek Előnyöztetése
+  KickerPrefer: Inger Költségek Előnyöztetése
 Ultimate:
   ConsumePower: 'Erő költség <sprite="Point" name="Power">: {0}'
   MaxPower: 'Legmagasabb Töltöttség: {0}'
@@ -196,7 +196,7 @@ Setting:
   Keyword: Kulcsszavak
   Detailed: Részletes
   Brief: Rövid
-  DontShow: Kikapcsolt
+  DontShow: Kikapcsolva
   Illustrator: Illusztráció Készítője
   IllustratorDescription: Mutassa e a kártya az illusztrációjának készítőjét.
   TooltipSize: Segítségek Mérete
@@ -211,15 +211,15 @@ Setting:
     ha csak egy ellenfél van életben.
   ShowShortcutDescription: Mutassa-e a gyorsgombokat a kézben lévő kártyákhoz.
   ShowShortcut: Kéz Gyorsgomb Mutatása
-  SingleEnemyAutoSelect: Egyetlen Ellenfél Autómata Kiválasztás
+  SingleEnemyAutoSelect: Egy Ellenfél Kiválasztás
   ShowCardOrder: Kártyasorrend Mutatása
   ShowReload: Újrakezdések Számának Mutatása
   ShowReloadDescription: Mutassa-e hogy hányszor lett újrakezdve ez a futam, valamint
     hogy a véletlenszerűségeket előre tudhatóak-e amíg a térképet mutatja.
   Shake: Képernyőrángás
   ShakeDescription: Kapcsoló a megsebesülés után lévő képernyő rezgésre.
-  Enable: Bekapcsol
-  Disable: Kikapcsol
+  Enable: Be
+  Disable: Ki
   XCostWarning: X Költség Riasztás
   Actions:
     PoolP: <sprite="ManaSprite" name="P"> Kiemelése
@@ -257,10 +257,10 @@ Setting:
     SkipDialog: Párbeszéd Gyorsítása
   XCostWarningDescription: Figyelmeztessen-e mielőtt eljátszol egy X költségű kártyát
     anélkül hogy kiválasztanál egy manát is.
-  Warn: Figyelmeztessen
-  DontWarn: Ne Figyelmeztessen
+  Warn: Szól
+  DontWarn: Nem Szól
   HintLevel: Játékbeli Segítségek
-  ResetHint: Segítségek Visszaállítása
+  ResetHint: Tippek Visszaállítása
   EnableKeyboard: Billentyűzet Engedélyezése
   Cursor: Egérmutató Stílus
   SystemCursor: Rendszer
@@ -273,6 +273,32 @@ Setting:
   CostMoreLeftDescription: "A kártyák mana költségei a jobb felső sarokban találhatóak.\n\
     Ezt bekapcsolva kicsit balrább igazodnak, hogy ne takarják a tőle jobb oldali\
     \ lapok."
+  LoopOrder: Színpárok Keringése
+  LoopOrderOff: Ki<sprite="ManaSprite" name="HWR">
+  LoopOrderDescription: "Felcseréli a Kártyaszínpárokat és MtG stílusban mutatja őket.\n\
+    Fehér/Piros, Fehér/Zöld és Kék/Zöld manák sorrendjét megfordítja. (<sprite=\"\
+    ManaSprite\" name=\"HWR\"><sprite=\"ManaSprite\" name=\"HWG\"><sprite=\"ManaSprite\"\
+    \ name=\"HUG\">→<sprite=\"ManaSprite\" name=\"HRW\"><sprite=\"ManaSprite\" name=\"\
+    HGW\"><sprite=\"ManaSprite\" name=\"HGU\">)\nCsak vizuális a sorrendváltozás (Hibrid\
+    \ Költségek is), és nem változtat az összességi manasorrenden."
+  LoopOrderOn: Be<sprite="ManaSprite" name="HRW">
+  AnimatingEnvironmentDescriptionLocked: "Dinamikus hátterek használata Yukari Közében\
+    \ és csata közben.\n(Lezárva, menj vissza a Főmenübe hogy változtathass rajta)"
+  EnableGamepad: Játékvezérlő Engedélyezése
+  RightClickCancel: Jobb Klikk Mégse
+  RightClickCancelDescription: "Haszálja-e a játék a jobb klikket egy mégse gombként.\n\
+    Tevékenységek visszavonására, legtöbb felületablak bezárása lehet használni."
+  TooltipWide: Széles Tippek
+  QuickPlay: Gyors Játék
+  Default: Alapértelmezett
+  DoubleClick: 2 Kattintás
+  SingleClick: 1 Kattintás
+  TooltipWideDescription: "Ha egy tipp ablak elég magas lesz, inkább szélesedni fog.\n\
+    Ha ez be van kapcsolva, akkor a tippek mindig szélesek lesznek.\nNyelvtől függően,\
+    \ segíthet orvosolni a tippek címének tördelését."
+  QuickPlayDescription: "Gyakorlott játékosok számára ajánlott.\nHa egy kártya nem\
+    \ igényel célzást, vagy az \"Egy Ellenfél Kiválasztás\" be van kapcsolva, a kártyák\
+    \ gyorsabban játszódnak ki, ha csak egy ellenfél maradt."
 StatusEffectType:
   Positive: Erősítés
   Negative: Gyengítés
@@ -283,7 +309,7 @@ Tooltip:
     Name: '{0}'
   Money:
     Description: Takane Boltjában el tudod költeni csecsebecsékre
-    Name: 'Pénz: {0}'
+    Name: 'Arany: {0}'
   FinalStage:
     Description: Már majdnem elérted a végét. Meg ne állj!
     Name: Végső Szín
@@ -369,6 +395,16 @@ Tooltip:
     BR: Fekete/Piros
     BG: Fekete/Zöld
     RG: Piros/Zöld
+    RW: Piros/Fehér
+    GW: Zöld/Fehér
+    BU: Fekete/Kék
+    RU: Piros/Kék
+    GU: Zöld/Kék
+    GB: Zöld/Fekete
+    GR: Zöld/Piros
+    UW: Kék/Fehér
+    BW: Fekete/Fehér
+    RB: Piros/Fekete
   UsTitle: '{0} "{1}"'
   DetailedHint:
     Name: Részletes Javaslatok
@@ -382,7 +418,7 @@ Tooltip:
     Name: Javaslatok Nélkül
     Description: "Nem jelenít meg semilyen javaslatot.\nMár játszottam ezzel a játékkal."
 BattleHint:
-  DontShow: Rejtse el a Javaslatokat
+  DontShow: Elrejti a Javaslatokat
   BasicBattle: "Játsz ki kártyákat a kezedből hogy kiűzd az ellenséget!\nA kártyák\
     \ amiket kijátszol az eldobott halomra kerülnek. A játékos fordulójának végén\
     \ azok a kártyák, amelyek kézben maradtak, is az eldobott halomra kerülnek.\n\
@@ -414,8 +450,8 @@ BattleHint:
     \ <sprite=\"Point\" name=\"Power\"> pontokat, melyek visszatöltik az erőt amit\
     \ el tudsz használni Varázskártyára.\nVarázskártyákat csak egyszer tudsz használni\
     \ fordulónként."
-  Detailed: Mutassa a Részletes Javaslatokat
-  Brief: Mutassa a Rövid Javaslatokat
+  Detailed: Részletes Javaslatok
+  Brief: Rövid Javaslatok
   Prev: Előző
   Next: Következő
   Intention: "Az ellenfél szándéka meg van jelenítve felette.\nAz ellenfeleknek lehet\
@@ -426,7 +462,7 @@ MessageDialog:
     \ elérhető.\nBármit megváltozhatunk a közeljövőben.\nJelenleg a |Történet módon|\
     \ és |y:Alicen| dolgozunk.\nTöbb információért kérlek lesd meg a Steam hirdetményeinket.\n\
     \nHa bármilyen bugot, problémát észlelsz el tudsz érni bennünket a Steam Közösségünkön\
-    \ vagy a Discordon szerverünkön keresztül"
+    \ vagy a Discordon szerverünkön keresztül."
   UnsavedWarning: Az utolsó mentési pont utáni előrehaladásod nem lesz elmentve.
   XCostEmptyUsageWarning: Kijátszod a {0} kártyát anélkül hogy beállítanád a manáját?
   ResetKeyBindingsWarning: Visszaállítod a billentyűzetgomb-kiosztást az eredeti beállításokra?
@@ -439,7 +475,7 @@ MessageDialog:
   DontShowHintWarning: Kikapcsolod az összes játékbeli javaslatot?
   ResetHintWarning: Visszaállítod a javaslatokat?
   CloseBattleHint: Bezárod a javaslatokat?
-  SkipDialog: Átléped a párbeszédet?
+  SkipDialog: Átléped?
   GameRunSaveDiscardedSubText: Ez a játékos profilodra nem lesz hatással.
   InvalidProfileName: Érvénytelen Profilnév
   AlreadyInGameRun: Már Játékfutamban van
@@ -526,6 +562,11 @@ UI:
   SeRemove: '{0} Eltűnt'
   SeAmulet: '{0} Ellenált'
   SpellUntitled: '"{0}"'
+  Gamepad:
+    SelectBaseMana: Kiválasztás
+    SelectAllSameColorBaseMana: Összes Azonos Színű Bázismana Kiválasztása
+    OpenCardDetail: Részletek
+    PlayCard: Kijátszás
 MainMenu:
   Collection: Gyűjtemény
   ComplexRules: Haladó Szabályok
@@ -544,7 +585,7 @@ MainMenu:
   Credits: Stáblista
   ExitGame: Kilépés a Játékból
   SelectProfile: Válassz egy Profilt
-  InputName: Írj be egy Nevet
+  InputName: Adj meg egy filenevet
   DeleteProfile: Profil Törlése?
   EmptyProfile: Üres Hely
   DeleteYes: Törlés
@@ -552,6 +593,22 @@ MainMenu:
   EarlyAccess: KH Értesítés
   StartDate: Kezdeti Dátum
   PlayedTime: Játszott Idő
+  RandomNames:
+  - Képzetes Járókelő
+  - Örök Éjjeli Megfigyelő
+  - Bíbor Hold
+  - Pokoli Pillangótánc
+  - Fehér Jáde Tornyi Kardforgató
+  - Elveszve a Bambuszerdőben
+  - Holdvárosi Szökevény
+  - Az Utolsó Révész
+  - Földalatti Szívverés
+  - Eientei Holdnyula
+  - Az Éj Falánk Szörnyetege
+  - Gátőr
+  - Varázsbabás Varázsló
+  - Szivárványos Kincsvadász
+  - Tengu Riporter Gyakornok
 StartGame:
   FreeMode: Szabad Mód
   FreeDescription: "Oldd meg a problémát a kedvenc karaktereiddel\nA legtöbb történet-beszéd\
@@ -576,10 +633,9 @@ StartGame:
   NoClearHind: A Teljesítmények kikapcsolódnak, ha Seedet, vagy Jádedobozt használsz.
   OpeningComic: Bevezető Megtekintése
   StoryMode: Történet Mód
-  StoryDescription: "Oldd meg a problémát Reimu Hakureiel\nNéhány Színnek rögzített\
+  StoryDescription: "Oldd meg a problémát Reimu Hakureijel\nNéhány Színnek rögzített\
     \ ellenfelei vannak\nNéhány \"Barátságos Találkozás\" tiltva van"
-  NoStoryMode: "Történet Mód még nem elérhető.\nKérlek várj türelemmel a jövőbeli\
-    \ frissítésekre."
+  NoStoryMode: "A Történet Mód csak Reimu Hakureijel játszható."
   NotReadyHint: "Ez a karakter még nincs kész.\nKérlek várj türelemmel a jövőbeli\
     \ frissítésekre."
   CheckDeck: Kezdő Pakli
@@ -603,6 +659,7 @@ StartGame:
     \ meg az eseménybeállítások között, például kártyák, kiállítások stb. eredményeit.\n\
     Ebben a játékban véletlenszerű eredmények előre elrendeltek, és a játék újraindítása\
     \ után nem változnak.\n\n<color=#dd7473>Ohohhohó! Kóstolgasd az erőm!"
+  StoryModeNotReady: A történet mód hamarosan kész.
 GameResult:
   Abandon: Otthagyva
   ReturnHint: Kattints bárhova hogy visszatérj a főmenübe
@@ -631,7 +688,7 @@ Rarity:
 CardType:
   Attack: Támadás
   Defense: Védekezés
-  Skill: Kézség
+  Skill: Készség
   Ability: Képesség
   Friend: Csapattárs
   Tool: Eszköz
@@ -743,7 +800,7 @@ Chat:
   LongPlace: Otthonod
   LongPaperPlayer: "???\nKi olvassa ezt a szemetet?"
 History:
-  Puzzles: '{0} Kérés'
+  Puzzles: '{0} {1} Kérés'
   Mana: Mana
   Exhibit: 'Kiállítási Tárgyak: {0}'
   Card: 'Kártyák: {0}'
@@ -755,7 +812,7 @@ History:
 ErrorChat:
   CardCostChanged: A kiválasztott kártya ára megváltozott.
   UsUsedThisTurn: Már használtam a Varázskártyámat ebben a fordulóban.
-  MoneyNotEnough: Nincs elég pénzem.
+  MoneyNotEnough: Nincs elég aranyam.
   LowMana: Nincs elég manám.
   LowPower: Nincs elég erőm
   LowLoyalty: Nincs elég Összhangom a csapattárssal.
@@ -790,18 +847,18 @@ Shop:
   Upgrade: Kártya Fejlesztése
   UpgradeService: 'Fejlesztés:'
   ShopUpgradePrice: '{0} <sprite="Gold" name="gold">'
-  UpgradeTooltip: "Egy kártya fejlesztése a könyvtárban.\n{0} Pénzbe Kerül."
+  UpgradeTooltip: "Egy kártya fejlesztése a könyvtárban.\n{0} aranyba Kerül."
   Remove: Kártya Eltávolítása
   RemoveService: 'Eltávolít:'
   ShopRemovePrice: '{0} <sprite="Gold" name="gold">'
-  RemoveTooltip: 'Kitöröl egy kártyát a könyvtárból, és növeli az árát| {0} Pénzel|
-    minden törléssel. Maximális ár: {1} Pénz.'
+  RemoveTooltip: 'Kitöröl egy kártyát a könyvtárból, és növeli az árát |{0} arannyal|
+    minden törléssel'
   BoughtQuotes:
   - Köszönöm a vásárlást.
   CantAffordQuotes:
   - Nem egy jótékonysági vállalat vagyok, remélem tudod.
   - Nem tudod megvenni.
-  - Nincs elég pénzed.
+  - Nincs elég aranyad.
   WelcomeQuotes:
   - Üdvözlet!
   - Nézz körül.
@@ -813,8 +870,8 @@ Cards:
   RemoveTips: Válassz egy Kártyát a Kitörléshez.
   TransformTips: Válassz egy kártyát az átalakításhoz.
   UpgradeDialog: Kártya Fejlesztése?
-  UpgradePrice: "Ár: {0} <sprite=\"Gold\" name=\"gold\">\nPénz: {1} <sprite=\"Gold\"\
-    \ name=\"gold\">"
+  UpgradePrice: "Költség: {0} <sprite=\"Gold\" name=\"gold\">\nKeret: {1} <sprite=\"\
+    Gold\" name=\"gold\">"
   RemoveDialog: Kártya Kitörlése?
   TransformDialog: Kártya Átalakítása?
   Size:  {0} kártya
@@ -823,6 +880,20 @@ Cards:
   IsUpgraded: Fejlesztett
   UnUpgradable: Fejleszthetetlen
   NotInPool: Nincs a Kártya Jutalmak közt.
+  PackName: Kártyacsomag
+  PackSwitchDescription: "Ez a beállítás csak játékon kívül módosítható.\nA már elindított\
+    \ játékokat ez nem érinti.\n\nEgyetlen kártyacsomag több kártyát is tartalmazhat,\
+    \ amelyeket egyszerre kell engedélyezni vagy letiltani.\nMivel azonban jelenleg\
+    \ egyetlen kártyacsomagról van szó, amely egyetlen kártyát tartalmaz, a teljes\
+    \ kártyacsomag előnézete jelenleg nem érhető el."
+  PackTitle: A játékhoz jelenleg engedélyezett kártyacsomagok
+  PackNone: Nincs
+  PackTooltip: '{0}{1}'
+  PackEnabledSuffix: (Be)
+  PackDisabledSuffix: (Ki)
+  PackEnabled: Be
+  PackDisabled: Ki
+  PackSwitchTitle: Kiegészítő csomagok Be - / Kikapcsolása.
 SelectCard:
   DreamCardsToHand: 'Álom: Rakjvlegfeljebb egy kártyát a kézbe'
 Reward:
@@ -835,9 +906,9 @@ Reward:
   RemoveCard: Készül
   RemoveCardDescription: Törölj egy kártyát. Nem tudsz Szerencsétlenség, vagy Egyszerű
     kártyákat választani.
-  Money: '{0} Pénz'
+  Money: '{0} Arany'
   Skip: Jutalmak Kihagyása
-  Abandon: Kártya Átlépése
+  Abandon: Átlépés
   AbandonMoney: Szerezz {0} <sprite="Gold" name="gold">
   AbandonMaxHp: Szerezz {0} Maximális Életerőt
 ManaSelect:
@@ -856,3 +927,6 @@ Gap:
   Headers:
   - Mit tegyek most~
   - Olyan fáradt.…
+Mod:
+  PlayingMod: Játék Moddal
+  ModList: Modlista

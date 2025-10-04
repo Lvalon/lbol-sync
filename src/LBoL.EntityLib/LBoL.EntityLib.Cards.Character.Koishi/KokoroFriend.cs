@@ -33,11 +33,12 @@ public sealed class KokoroFriend : Card
 		{
 			if (Battle.BattleShouldEnd)
 			{
-				break;
+				yield break;
 			}
 			yield return PerformAction.Sfx("FairySupport");
 			yield return new DreamCardsAction(Value1);
 		}
+		yield return new SpecialResolveAction(this);
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)

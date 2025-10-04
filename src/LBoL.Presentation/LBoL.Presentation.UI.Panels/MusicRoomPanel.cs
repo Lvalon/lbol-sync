@@ -7,6 +7,7 @@ using DG.Tweening.Plugins.Options;
 using LBoL.Base.Extensions;
 using LBoL.ConfigData;
 using LBoL.Core;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
 using UnityEngine;
@@ -126,6 +127,10 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 			BgmConfig item = item2.elem;
 			MusicWidget musicWidget = UnityEngine.Object.Instantiate(musicTemplate, musicRoot);
 			musicWidget.SetMusic(item, item.No);
+			if (_musicWidgets.Count == 0)
+			{
+				musicWidget.gameObject.AddComponent<GamepadNavigationOrigin>();
+			}
 			_musicWidgets.Add(musicWidget);
 		}
 		returnButton.onClick.AddListener(Hide);
@@ -222,6 +227,10 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 
 	void IInputActionHandler.OnCancel()
 	{
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			AudioManager.Button(1);
+		}
 		returnButton.onClick.Invoke();
 	}
 

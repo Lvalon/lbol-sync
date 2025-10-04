@@ -104,6 +104,7 @@ public static class ConfigDataManager
 		SequenceConfig.Reload();
 		SpellConfig.Reload();
 		CardConfig.Reload();
+		PackConfig.Reload();
 		ExhibitConfig.Reload();
 		JadeBoxConfig.Reload();
 		GunConfig.Reload();

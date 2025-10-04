@@ -8,10 +8,12 @@ using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace LBoL.Presentation.UI.Panels;
@@ -349,6 +351,8 @@ public class CardUi : MonoBehaviour
 		transform.localScale = transform2.localScale;
 		transform.localRotation = transform2.localRotation;
 		handCard.CardWidget = cardWidget;
+		cardWidget.GamepadTipBattle.SetActive(value: true);
+		cardWidget.GamepadTipNormal.SetActive(value: false);
 		transform2.SetParent(handCard.cardRoot);
 		transform2.localPosition = Vector3.zero;
 		transform2.localScale = Vector3.one;
@@ -361,6 +365,17 @@ public class CardUi : MonoBehaviour
 		if (handCard.transform.parent != cardHandParent)
 		{
 			handCard.transform.SetParent(cardHandParent);
+		}
+		GamepadCardController gamepadController = cardWidget.GetComponent<GamepadCardController>();
+		gamepadController.IsHandCard = true;
+		gamepadController.AddGamepadButton(GamepadButtonKey.X, () =>
+		{
+			UiManager.GetPanel<CardDetailPanel>().Show(new CardDetailPayload(cardWidget.GetComponent<RectTransform>(), cardWidget.Card, preventRightClickHide: true));
+			GamepadNavigationManager.SetOverrideOrigin(gamepadController.CardCursor.gameObject, "PLAY_BOARD_GROUP");
+		});
+		if (EventSystem.current.currentSelectedGameObject == null)
+		{
+			GamepadNavigationManager.RefreshSelection();
 		}
 		return handCard;
 	}
@@ -425,7 +440,7 @@ public class CardUi : MonoBehaviour
 	public void CancelUse(Card card)
 	{
 		HandCard handCard = FindHandWidget(card);
-		if (handCard != null)
+		if ((bool)handCard)
 		{
 			handCard.IsActiveHand = false;
 			handCard.PendingUse = false;
@@ -446,7 +461,7 @@ public class CardUi : MonoBehaviour
 	public void CardReturnToHand(Card card)
 	{
 		HandCard handCard = FindHandWidget(card);
-		if (handCard != null)
+		if ((bool)handCard)
 		{
 			handCard.SetToInactiveWithoutAudio();
 			handCard.PendingUse = false;
@@ -467,13 +482,13 @@ public class CardUi : MonoBehaviour
 	public void PlaySummonEffect(Card card)
 	{
 		HandCard handCard = FindHandWidget(card);
-		if (handCard != null)
+		if ((bool)handCard)
 		{
 			handCard.Summon();
 			return;
 		}
 		CardWidget cardWidget = FindFollowPlayWidget(card);
-		if (cardWidget != null)
+		if ((bool)cardWidget)
 		{
 			cardWidget.Summon();
 		}
@@ -618,7 +633,7 @@ public class CardUi : MonoBehaviour
 			if (sourceZone == CardZone.Hand || sourceZone == CardZone.PlayArea)
 			{
 				HandCard handCard = ExtractHandWidget(card);
-				if (handCard != null)
+				if ((bool)handCard)
 				{
 					yield return MoveCardToDiscard(handCard, action.Cause != ActionCause.TurnEnd);
 				}
@@ -637,7 +652,7 @@ public class CardUi : MonoBehaviour
 			if (sourceZone == CardZone.Hand || sourceZone == CardZone.PlayArea)
 			{
 				HandCard handCard2 = ExtractHandWidget(card);
-				if (handCard2 != null)
+				if ((bool)handCard2)
 				{
 					_specialReactingWidgets.Add(handCard2);
 					handCard2.SpecialReacting = true;
@@ -656,7 +671,7 @@ public class CardUi : MonoBehaviour
 		else if (action.TransitionType == CardTransitionType.SpecialEnd)
 		{
 			HandCard handCard3 = _specialReactingWidgets.FirstOrDefault((HandCard w) => w.Card == card);
-			if (handCard3 != null)
+			if ((bool)handCard3)
 			{
 				_specialReactingWidgets.Remove(handCard3);
 				yield return MoveCardToDiscard(handCard3, action.Cause != ActionCause.TurnEnd);
@@ -2254,5 +2269,13 @@ public class CardUi : MonoBehaviour
 	private static void CheckKickerPrefer(IEnumerable<Card> cards)
 	{
 		UiManager.GetPanel<BattleManaPanel>().CheckKickerPrefer(cards);
+	}
+
+	public void SelectDrawZone()
+	{
+		if (drawButton.gameObject.activeInHierarchy && !(Singleton<GamepadNavigationManager>.Instance.GetTopPanel() != "PLAY_BOARD_GROUP"))
+		{
+			GamepadNavigationManager.AsnycSelectGameObject(drawButton.gameObject);
+		}
 	}
 }

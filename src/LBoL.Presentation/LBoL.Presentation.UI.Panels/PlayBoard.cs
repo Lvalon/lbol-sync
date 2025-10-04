@@ -13,6 +13,7 @@ using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 using LBoL.Presentation.Effect;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.Dialogs;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
@@ -365,101 +366,108 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 	private void Update()
 	{
-		if (!_pointered || _status == InteractionStatus.Inactive || Mouse.current == null)
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
 		{
-			return;
-		}
-		var (num3, num4) = Mouse.current.position.ReadValue();
-		int width = Screen.width;
-		if (Math.Abs(width - 3840) > 1)
-		{
-			_screenScale = 3840f / (float)width;
+			GamepadUpdate();
 		}
 		else
 		{
-			_screenScale = 1f;
-		}
-		_pointerX = num3 * _screenScale;
-		_pointerY = num4 * _screenScale;
-		float pointerX = _pointerX;
-		int pointerInHandZone;
-		if (pointerX > 0f && pointerX < 3840f)
-		{
-			pointerX = _pointerY;
-			pointerInHandZone = ((pointerX > 0f && pointerX < 600f) ? 1 : 0);
-		}
-		else
-		{
-			pointerInHandZone = 0;
-		}
-		_pointerInHandZone = (byte)pointerInHandZone != 0;
-		pointerX = _pointerX;
-		int num5;
-		if (pointerX > 0f && pointerX < 3840f)
-		{
-			pointerX = _pointerY;
-			num5 = ((pointerX > 600f && pointerX < 1800f) ? 1 : 0);
-		}
-		else
-		{
-			num5 = 0;
-		}
-		bool flag = (byte)num5 != 0;
-		switch (_status)
-		{
-		case InteractionStatus.Normal:
-		{
-			int? hoveringIndex = GetHoveringIndex();
-			if (hoveringIndex == _hoveringIndex)
+			if (!_pointered || _status == InteractionStatus.Inactive || Mouse.current == null)
 			{
+				return;
+			}
+			var (num3, num4) = Mouse.current.position.ReadValue();
+			int width = Screen.width;
+			if (Math.Abs(width - 3840) > 1)
+			{
+				_screenScale = 3840f / (float)width;
+			}
+			else
+			{
+				_screenScale = 1f;
+			}
+			_pointerX = num3 * _screenScale;
+			_pointerY = num4 * _screenScale;
+			float pointerX = _pointerX;
+			int pointerInHandZone;
+			if (pointerX > 0f && pointerX < 3840f)
+			{
+				pointerX = _pointerY;
+				pointerInHandZone = ((pointerX > 0f && pointerX < 600f) ? 1 : 0);
+			}
+			else
+			{
+				pointerInHandZone = 0;
+			}
+			_pointerInHandZone = (byte)pointerInHandZone != 0;
+			pointerX = _pointerX;
+			int num5;
+			if (pointerX > 0f && pointerX < 3840f)
+			{
+				pointerX = _pointerY;
+				num5 = ((pointerX > 600f && pointerX < 1800f) ? 1 : 0);
+			}
+			else
+			{
+				num5 = 0;
+			}
+			bool flag = (byte)num5 != 0;
+			switch (_status)
+			{
+			case InteractionStatus.Normal:
+			{
+				int? hoveringIndex = GetHoveringIndex();
+				if (hoveringIndex == _hoveringIndex)
+				{
+					break;
+				}
+				List<HandCard> list = cardUi.GetUnpendingHands().ToList();
+				int? hoveringIndex2 = _hoveringIndex;
+				if (hoveringIndex2.HasValue)
+				{
+					int valueOrDefault = hoveringIndex2.GetValueOrDefault();
+					HandCard handCard = list.TryGetValue(valueOrDefault);
+					if ((bool)handCard)
+					{
+						handCard.EndHover();
+						UiManager.GetPanel<BattleManaPanel>().ClearHighlightMana();
+					}
+				}
+				if (hoveringIndex.HasValue)
+				{
+					int valueOrDefault2 = hoveringIndex.GetValueOrDefault();
+					HandCard handCard2 = list.TryGetValue(valueOrDefault2);
+					if ((bool)handCard2)
+					{
+						handCard2.StartHover();
+						UiManager.GetPanel<BattleManaPanel>().SetCostHighlightForCard(handCard2.Card);
+					}
+				}
+				_hoveringIndex = hoveringIndex;
 				break;
 			}
-			List<HandCard> list = cardUi.GetUnpendingHands().ToList();
-			int? hoveringIndex2 = _hoveringIndex;
-			if (hoveringIndex2.HasValue)
-			{
-				int valueOrDefault = hoveringIndex2.GetValueOrDefault();
-				HandCard handCard = list.TryGetValue(valueOrDefault);
-				if ((bool)handCard)
+			case InteractionStatus.CardSelected:
+			case InteractionStatus.CardTargetSelecting:
+				if (_pointerInUseZone != flag)
 				{
-					handCard.EndHover();
-					UiManager.GetPanel<BattleManaPanel>().ClearHighlightMana();
+					_pointerInUseZone = flag;
+					if (_pointerInUseZone)
+					{
+						EnterUseZone(_activeHand);
+					}
+					else
+					{
+						LeaveUseZone(_activeHand);
+					}
 				}
+				break;
+			default:
+				_pointerInUseZone = false;
+				break;
+			case InteractionStatus.UsTargetSelecting:
+			case InteractionStatus.DollTargetSelecting:
+				break;
 			}
-			if (hoveringIndex.HasValue)
-			{
-				int valueOrDefault2 = hoveringIndex.GetValueOrDefault();
-				HandCard handCard2 = list.TryGetValue(valueOrDefault2);
-				if ((bool)handCard2)
-				{
-					handCard2.StartHover();
-					UiManager.GetPanel<BattleManaPanel>().SetCostHighlightForCard(handCard2.Card);
-				}
-			}
-			_hoveringIndex = hoveringIndex;
-			break;
-		}
-		case InteractionStatus.CardSelected:
-		case InteractionStatus.CardTargetSelecting:
-			if (_pointerInUseZone != flag)
-			{
-				_pointerInUseZone = flag;
-				if (_pointerInUseZone)
-				{
-					EnterUseZone(_activeHand);
-				}
-				else
-				{
-					LeaveUseZone(_activeHand);
-				}
-			}
-			break;
-		default:
-			_pointerInUseZone = false;
-			break;
-		case InteractionStatus.UsTargetSelecting:
-		case InteractionStatus.DollTargetSelecting:
-			break;
 		}
 	}
 
@@ -824,7 +832,14 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 	public bool HandleConfirmAction()
 	{
-		_ = Battle;
+		if (Battle == null)
+		{
+			return false;
+		}
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			return HandleGamepadConfirmAction();
+		}
 		return false;
 	}
 
@@ -833,6 +848,10 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		if (IsTempLockedFromMinimize || Battle == null)
 		{
 			return false;
+		}
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad && HandleGamepadCancel())
+		{
+			return true;
 		}
 		switch (_status)
 		{
@@ -984,7 +1003,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 			{
 				cardUi.RefreshAllCardsEdge();
 			}
-			if (_activeHand != null)
+			if ((bool)_activeHand)
 			{
 				_activeHand.Card.PendingManaUsage = null;
 				_activeHand.CancelUse();
@@ -996,7 +1015,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 			UiManager.GetPanel<UltimateSkillPanel>().CancelUse();
 			break;
 		case InteractionStatus.DollTargetSelecting:
-			if (_activeDoll != null)
+			if ((bool)_activeDoll)
 			{
 				_activeDoll.CancelUse();
 				_activeDoll = null;
@@ -1198,10 +1217,14 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		}
 		void InternalConfirmUseCard()
 		{
+			GamepadCardController component = _activeHand.CardWidget.GetComponent<GamepadCardController>();
 			if (RequestUseCard(card, selector, consuming, kicker))
 			{
 				cardUi.ConfirmUseCard(_activeHand);
 				_activeHand.CardWidget.HideTooltip();
+				component.EnableNavigation = false;
+				component.IsHandCard = false;
+				GamepadNavigationManager.RefreshSelection();
 			}
 			else
 			{
@@ -1222,6 +1245,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 			return;
 		}
 		RequestUseUs(selector);
+		EventSystem.current.SetSelectedGameObject(null);
 		_status = InteractionStatus.Normal;
 		targetSelector.DisableSelector();
 	}
@@ -1778,6 +1802,204 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 			AudioManager.PlayUi("ManaFly");
 		}
 		return 0.2f;
+	}
+
+	private void OnEnable()
+	{
+		InputSystem.onActionChange += OnActionChange;
+		Singleton<GamepadNavigationManager>.Instance.OnPanelUpdate.AddListener(OnPanelUpdate);
+	}
+
+	private void OnDisable()
+	{
+		InputSystem.onActionChange -= OnActionChange;
+		Singleton<GamepadNavigationManager>.Instance?.OnPanelUpdate.RemoveListener(OnPanelUpdate);
+	}
+
+	public override void OnInputDeviceChanged(InputDeviceType type)
+	{
+		base.OnInputDeviceChanged(type);
+		switch (type)
+		{
+		case InputDeviceType.Gamepad:
+			if (Singleton<GamepadNavigationManager>.Instance.GetTopPanel() != "MessageDialog")
+			{
+				CancelTargetSelecting();
+			}
+			break;
+		case InputDeviceType.MouseAndKeyboard:
+		{
+			CancelTargetSelecting();
+			int? hoveringIndex = _hoveringIndex;
+			if (hoveringIndex.HasValue)
+			{
+				hoveringIndex.GetValueOrDefault();
+				EndHoveringCard();
+			}
+			break;
+		}
+		}
+	}
+
+	private void OnPanelUpdate()
+	{
+		string topPanel = Singleton<GamepadNavigationManager>.Instance.GetTopPanel();
+		if (topPanel != "MessageDialog" && topPanel != "INVALID_PANEL")
+		{
+			CancelTargetSelecting();
+			int? hoveringIndex = _hoveringIndex;
+			if (hoveringIndex.HasValue)
+			{
+				hoveringIndex.GetValueOrDefault();
+				EndHoveringCard();
+			}
+		}
+	}
+
+	private void OnActionChange(object obj, InputActionChange change)
+	{
+		if (!UiManager.GetPanel<BattleHintPanel>().IsVisible && Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad && (EventSystem.current.currentSelectedGameObject == null || !EventSystem.current.currentSelectedGameObject.activeInHierarchy))
+		{
+			cardUi.SelectDrawZone();
+		}
+	}
+
+	private void GamepadUpdate()
+	{
+		_pointerInUseZone = true;
+		switch (_status)
+		{
+		case InteractionStatus.Normal:
+		{
+			int num = -1;
+			if (EventSystem.current.currentSelectedGameObject != null && EventSystem.current.currentSelectedGameObject.TryGetComponent<GamepadCardCursor>(out var component) && component.Controller.IsHandCard)
+			{
+				if (!PlayerInTurn)
+				{
+					EndHoveringCard();
+					GamepadNavigationManager.AsnycSelectGameObject(null);
+					break;
+				}
+				HandCard componentInParent = component.GetComponentInParent<HandCard>();
+				if (componentInParent != null)
+				{
+					num = cardUi.GetUnpendingHands().ToList().IndexOf(componentInParent);
+				}
+			}
+			if (num == -1)
+			{
+				EndHoveringCard();
+			}
+			if (num < 0 || num == _hoveringIndex)
+			{
+				break;
+			}
+			List<HandCard> list = cardUi.GetUnpendingHands().ToList();
+			int? hoveringIndex = _hoveringIndex;
+			if (hoveringIndex.HasValue)
+			{
+				int valueOrDefault = hoveringIndex.GetValueOrDefault();
+				HandCard handCard = list.TryGetValue(valueOrDefault);
+				if ((bool)handCard)
+				{
+					handCard.EndHover();
+					UiManager.GetPanel<BattleManaPanel>().ClearHighlightMana();
+				}
+			}
+			int index = num;
+			HandCard handCard2 = list.TryGetValue(index);
+			if ((bool)handCard2)
+			{
+				handCard2.StartHover();
+				UiManager.GetPanel<BattleManaPanel>().SetCostHighlightForCard(handCard2.Card);
+			}
+			_hoveringIndex = num;
+			break;
+		}
+		case InteractionStatus.CardSelected:
+		case InteractionStatus.CardTargetSelecting:
+		case InteractionStatus.CardUsingConfirming:
+		case InteractionStatus.UsTargetSelecting:
+		case InteractionStatus.DollTargetSelecting:
+			break;
+		}
+	}
+
+	public bool HandleGamepadConfirmAction()
+	{
+		switch (_status)
+		{
+		case InteractionStatus.Normal:
+		{
+			int? hoveringIndex = _hoveringIndex;
+			if (!hoveringIndex.HasValue)
+			{
+				break;
+			}
+			int valueOrDefault = hoveringIndex.GetValueOrDefault();
+			HandCard handCard = cardUi.GetUnpendingHands().ToList().TryGetValue(valueOrDefault);
+			if ((bool)handCard)
+			{
+				HandleSelectionFromKey(valueOrDefault);
+				if (handCard == _activeHand)
+				{
+					handCard.CardWidget.GetComponent<GamepadCardController>().EnableNavigation = false;
+					handCard.CardWidget.GamepadTipBattle.SetActive(value: false);
+				}
+			}
+			break;
+		}
+		case InteractionStatus.CardTargetSelecting:
+			if (_pointerInUseZone)
+			{
+				UnitSelector confirmUseSelector2 = targetSelector.GetConfirmUseSelector(Vector2.zero);
+				if (confirmUseSelector2 != null)
+				{
+					ConfirmUseCardWithSelection(confirmUseSelector2);
+				}
+			}
+			else if (_activeHand.Card.Config.TargetType != TargetType.SingleEnemy)
+			{
+				CancelTargetSelecting();
+			}
+			break;
+		case InteractionStatus.UsTargetSelecting:
+		{
+			UnitSelector confirmUseSelector = targetSelector.GetConfirmUseSelector(Vector2.zero);
+			if (confirmUseSelector != null)
+			{
+				ConfirmUseUsWithSelection(confirmUseSelector);
+				_status = InteractionStatus.Normal;
+				targetSelector.DisableSelector();
+			}
+			break;
+		}
+		}
+		return true;
+	}
+
+	public bool HandleGamepadNavigate(NavigateDirection dir)
+	{
+		InteractionStatus status = _status;
+		if (status == InteractionStatus.CardTargetSelecting || status == InteractionStatus.UsTargetSelecting)
+		{
+			return targetSelector.HandleGamepadNavigate(dir);
+		}
+		return false;
+	}
+
+	public bool HandleGamepadCancel()
+	{
+		if (EventSystem.current.currentSelectedGameObject == null)
+		{
+			return false;
+		}
+		if (EventSystem.current.currentSelectedGameObject.TryGetComponent<StatusEffectWidget>(out var _))
+		{
+			EventSystem.current.currentSelectedGameObject.GetComponentInParent<UnitStatusWidget>().CancelStatusEffectSelection();
+			return true;
+		}
+		return false;
 	}
 
 	private bool RequestUseCard(Card card, UnitSelector selector, ConsumingMana consumingMana, bool kicker)

@@ -33,13 +33,16 @@ public sealed class FrostArmor : StatusEffect
 
 	private IEnumerable<BattleAction> OnTurnStarted(UnitEventArgs args)
 	{
-		NotifyActivating();
-		yield return new CastBlockShieldAction(Owner, Level, 0, BlockShieldType.Direct, cast: false);
-		int level = Level - 1;
-		Level = level;
-		if (Level <= 0)
+		if (Battle != null && !Battle.BattleShouldEnd)
 		{
-			yield return new RemoveStatusEffectAction(this);
+			NotifyActivating();
+			yield return new CastBlockShieldAction(Owner, Level, 0, BlockShieldType.Direct, cast: false);
+			int level = Level - 1;
+			Level = level;
+			if (Level <= 0)
+			{
+				yield return new RemoveStatusEffectAction(this);
+			}
 		}
 	}
 

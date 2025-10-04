@@ -6,6 +6,8 @@ namespace LBoL.Presentation.InputSystemExtend;
 
 public class GamepadCardCursor : GamepadButtonCursor
 {
+	public GamepadCardController Controller { get; set; }
+
 	protected override void Start()
 	{
 		base.Start();
@@ -24,7 +26,6 @@ public class GamepadCardCursor : GamepadButtonCursor
 		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
 		{
 			ExecuteEvents.Execute(transform.parent.gameObject, new PointerEventData(EventSystem.current), ExecuteEvents.pointerClickHandler);
-			ExecuteEvents.Execute(transform.parent.gameObject, eventData, ExecuteEvents.submitHandler);
 		}
 	}
 
@@ -44,10 +45,5 @@ public class GamepadCardCursor : GamepadButtonCursor
 		{
 			ExecuteEvents.Execute(transform.parent.gameObject, eventData, ExecuteEvents.deselectHandler);
 		}
-	}
-
-	protected override void OnInputDeviceChanged(InputDeviceType inputDevice)
-	{
-		base.OnInputDeviceChanged(inputDevice);
 	}
 }

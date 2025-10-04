@@ -1,9 +1,11 @@
 using System.Collections.Generic;
+using System.Linq;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
+using LBoL.EntityLib.EnemyUnits.Character;
 using LBoL.EntityLib.EnemyUnits.Normal.Guihuos;
 using UnityEngine;
 
@@ -25,7 +27,7 @@ public abstract class DeathExplode : StatusEffect
 	private IEnumerable<BattleAction> OnDying(DieEventArgs args)
 	{
 		DieCause dieCause = args.DieCause;
-		if (dieCause == DieCause.Explode || dieCause == DieCause.ServantDie)
+		if (dieCause == DieCause.Explode || dieCause == DieCause.ServantDie || (Owner.HasStatusEffect<Servant>() && Battle.EnemyGroup.Dyings.FirstOrDefault((EnemyUnit e) => e is Rin) != null))
 		{
 			yield break;
 		}

@@ -10,7 +10,7 @@ public class GamepadCommonButtonTip : GamepadButtonTip
 
 	protected override void OnInputDeviceChanged(InputDeviceType inputDevice)
 	{
-		if (keyboardOnlyIcon != null)
+		if ((bool)keyboardOnlyIcon)
 		{
 			keyboardOnlyIcon.gameObject.SetActive(inputDevice == InputDeviceType.MouseAndKeyboard);
 		}

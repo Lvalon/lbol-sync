@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using LBoL.Core;
 using LBoL.Core.Stations;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.ExtraWidgets;
 using TMPro;
 using UnityEngine;
@@ -129,5 +130,10 @@ public class RewardWidget : MonoBehaviour, IPointerEnterHandler, IEventSystemHan
 	public void OnPointerExit(PointerEventData eventData)
 	{
 		description.color = Color.white;
+	}
+
+	public void SetGamepadNavigationOrigin()
+	{
+		button.gameObject.AddComponent<GamepadNavigationOrigin>();
 	}
 }

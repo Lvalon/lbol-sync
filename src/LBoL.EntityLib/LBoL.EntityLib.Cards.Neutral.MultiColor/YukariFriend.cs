@@ -41,18 +41,18 @@ public sealed class YukariFriend : Card
 		}
 		NotifyActivating();
 		Loyalty += PassiveCost;
-		if (Fire <= 0)
+		if (Fire > 0)
 		{
-			yield break;
-		}
-		for (int i = 0; i < Battle.FriendPassiveTimes; i++)
-		{
-			if (Battle.BattleShouldEnd)
+			for (int i = 0; i < Battle.FriendPassiveTimes; i++)
 			{
-				break;
+				if (Battle.BattleShouldEnd)
+				{
+					yield break;
+				}
+				yield return BuffAction<Firepower>(Fire);
 			}
-			yield return BuffAction<Firepower>(Fire);
 		}
+		yield return new SpecialResolveAction(this);
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)

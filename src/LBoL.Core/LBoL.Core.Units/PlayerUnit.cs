@@ -20,6 +20,8 @@ public abstract class PlayerUnit : Unit
 
 	private int _dollSlotCount;
 
+	public virtual bool IsSteamRichPresenceCharacter => false;
+
 	public bool IsSuperExtraTurn
 	{
 		get

@@ -1,10 +1,12 @@
+using LBoL.Core;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.Panels;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
 namespace LBoL.Presentation.UI.Widgets;
 
-public abstract class TooltipSource : MonoBehaviour, IPointerEnterHandler, IEventSystemHandler, IPointerExitHandler
+public abstract class TooltipSource : MonoBehaviour, IPointerEnterHandler, IEventSystemHandler, IPointerExitHandler, ISelectHandler, IDeselectHandler
 {
 	protected int _id;
 
@@ -22,16 +24,36 @@ public abstract class TooltipSource : MonoBehaviour, IPointerEnterHandler, IEven
 
 	public void OnPointerEnter(PointerEventData eventData)
 	{
-		Show();
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.MouseAndKeyboard)
+		{
+			Show();
+		}
 	}
 
 	public void OnPointerExit(PointerEventData eventData)
 	{
-		Hide();
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.MouseAndKeyboard)
+		{
+			Hide();
+		}
+	}
+
+	private void OnEnable()
+	{
+		Singleton<InputDeviceManager>.Instance.onInputDeviceChanged.AddListener(OnInputDeviceChanged);
+	}
+
+	private void OnInputDeviceChanged(InputDeviceType arg0)
+	{
+		if (_visible && Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.MouseAndKeyboard)
+		{
+			Hide();
+		}
 	}
 
 	private void OnDisable()
 	{
+		Singleton<InputDeviceManager>.Instance?.onInputDeviceChanged.RemoveListener(OnInputDeviceChanged);
 		Hide();
 	}
 
@@ -62,13 +84,27 @@ public abstract class TooltipSource : MonoBehaviour, IPointerEnterHandler, IEven
 
 	public void OnGamepadSelectedChanged(bool value)
 	{
-		if (value && enabled && gameObject.activeSelf)
+		InputDeviceManager instance = Singleton<InputDeviceManager>.Instance;
+		if ((object)instance != null && instance.CurrentInputDevice == InputDeviceType.Gamepad)
 		{
-			Show();
+			if (value && enabled && gameObject.activeSelf)
+			{
+				Show();
+			}
+			else
+			{
+				Hide();
+			}
 		}
-		else
-		{
-			Hide();
-		}
+	}
+
+	public void OnSelect(BaseEventData eventData)
+	{
+		OnGamepadSelectedChanged(value: true);
+	}
+
+	public void OnDeselect(BaseEventData eventData)
+	{
+		OnGamepadSelectedChanged(value: false);
 	}
 }

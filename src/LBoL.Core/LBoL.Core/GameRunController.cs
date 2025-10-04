@@ -80,6 +80,8 @@ public sealed class GameRunController
 
 	public PuzzleFlag Puzzles { get; private set; }
 
+	public List<string> Packs { get; private set; }
+
 	public GameRunStatus Status { get; internal set; }
 
 	public bool IsNormalEndFinished { get; private set; }
@@ -100,7 +102,7 @@ public sealed class GameRunController
 
 	public RandomGen ExhibitRng { get; private set; }
 
-	public RandomGen ShinningExhibitRng { get; private set; }
+	public RandomGen ShiningExhibitRng { get; private set; }
 
 	public RandomGen CardRng { get; private set; }
 
@@ -360,6 +362,7 @@ public sealed class GameRunController
 		ShowRandomResult = startupParameters.ShowRandomResult;
 		Difficulty = startupParameters.Difficulty;
 		Puzzles = startupParameters.Puzzles;
+		Packs = startupParameters.UserProfile.Settings.Packs.ToList();
 		_stages = new List<Stage>(startupParameters.Stages);
 		if (_stages.Empty())
 		{
@@ -397,7 +400,7 @@ public sealed class GameRunController
 		ShopRng = new RandomGen(RootRng.NextULong());
 		AdventureRng = new RandomGen(RootRng.NextULong());
 		ExhibitRng = new RandomGen(RootRng.NextULong());
-		ShinningExhibitRng = new RandomGen(RootRng.NextULong());
+		ShiningExhibitRng = new RandomGen(RootRng.NextULong());
 		CardRng = new RandomGen(RootRng.NextULong());
 		GameRunEventRng = new RandomGen(RootRng.NextULong());
 		BattleRng = new RandomGen(RootRng.NextULong());
@@ -1144,9 +1147,9 @@ public sealed class GameRunController
 		HashSet<string> hashSet = new HashSet<string> { Player.Id };
 		if (AllCharacterCardsFlag > 0)
 		{
-			foreach (PlayerUnitConfig item3 in PlayerUnitConfig.AllConfig())
+			foreach (PlayerUnitConfig item2 in PlayerUnitConfig.AllConfig())
 			{
-				hashSet.Add(item3.Id);
+				hashSet.Add(item2.Id);
 			}
 		}
 		else
@@ -1160,18 +1163,18 @@ public sealed class GameRunController
 			}
 		}
 		UniqueRandomPool<Type> uniqueRandomPool = new UniqueRandomPool<Type>();
-		foreach (var item4 in Library.EnumerateRollableCardTypes(UnlockLevel))
+		foreach (var item3 in Library.EnumerateRollableCardTypes(UnlockLevel))
 		{
-			Type item = item4.Item1;
-			CardConfig item2 = item4.Item2;
-			if (!item2.IsPooled || item2.DebugLevel > CardValidDebugLevel || (battleRolling && !item2.FindInBattle) || (filter != null && !filter(item2)))
+			Type item = item3.Item1;
+			CardConfig config = item3.Item2;
+			if (!config.IsPooled || config.DebugLevel > CardValidDebugLevel || (battleRolling && !config.FindInBattle) || (!config.Pack.IsNullOrEmpty() && !Packs.Any((string ps) => ps == config.Pack)) || (filter != null && !filter(config)))
 			{
 				continue;
 			}
 			if (manaLimit.HasValue)
 			{
 				ManaGroup mana = manaLimit.GetValueOrDefault();
-				ManaGroup cost = item2.Cost;
+				ManaGroup cost = config.Cost;
 				if (cost.Amount > 5)
 				{
 					if (!mana.CanAfford(cost.WithAny(0)))
@@ -1183,15 +1186,15 @@ public sealed class GameRunController
 				{
 					continue;
 				}
-				if (colorLimit && item2.Colors.Any((ManaColor c) => mana.GetValue(c) == 0))
+				if (colorLimit && config.Colors.Any((ManaColor c) => mana.GetValue(c) == 0))
 				{
 					continue;
 				}
 			}
-			float num = weightTable.WeightFor(item2, Player.Id, hashSet);
+			float num = weightTable.WeightFor(config, Player.Id, hashSet);
 			if (num > 0f)
 			{
-				float num2 = BaseCardWeight(item2, applyFactors);
+				float num2 = BaseCardWeight(config, applyFactors);
 				uniqueRandomPool.Add(item, num * num2);
 			}
 		}
@@ -2025,7 +2028,8 @@ public sealed class GameRunController
 			IsAutoSeed = IsAutoSeed,
 			ShowRandomResult = ShowRandomResult,
 			ReloadTimes = ReloadTimes,
-			GameVersion = VersionInfo.Current.Version
+			GameVersion = VersionInfo.Current.Version,
+			Packs = Packs.ToArray()
 		};
 	}
 
@@ -2046,7 +2050,7 @@ public sealed class GameRunController
 			ShopRng = ShopRng.State,
 			AdventureRng = AdventureRng.State,
 			ExhibitRng = ExhibitRng.State,
-			ShinningExhibitRng = ShinningExhibitRng.State,
+			ShiningExhibitRng = ShiningExhibitRng.State,
 			CardRng = CardRng.State,
 			GamerunEventRng = GameRunEventRng.State,
 			BattleRng = BattleRng.State,
@@ -2062,7 +2066,8 @@ public sealed class GameRunController
 			FinalBossInitialDamage = FinalBossInitialDamage,
 			ExtraExhibitReward = ExtraExhibitReward?.Id,
 			ReloadTimes = ReloadTimes,
-			ShowRandomResult = ShowRandomResult
+			ShowRandomResult = ShowRandomResult,
+			Packs = Packs
 		};
 		foreach (Stage stage in _stages)
 		{
@@ -2176,7 +2181,7 @@ public sealed class GameRunController
 			ShopRng = RandomGen.FromState(data.ShopRng),
 			AdventureRng = RandomGen.FromState(data.AdventureRng),
 			ExhibitRng = RandomGen.FromState(data.ExhibitRng),
-			ShinningExhibitRng = RandomGen.FromState(data.ShinningExhibitRng),
+			ShiningExhibitRng = RandomGen.FromState(data.ShiningExhibitRng),
 			CardRng = RandomGen.FromState(data.CardRng),
 			GameRunEventRng = RandomGen.FromState(data.GamerunEventRng),
 			BattleRng = RandomGen.FromState(data.BattleRng),
@@ -2192,7 +2197,8 @@ public sealed class GameRunController
 			FinalBossInitialDamage = data.FinalBossInitialDamage,
 			ExtraExhibitReward = ((data.ExtraExhibitReward != null) ? Library.TryCreateExhibit(data.ExtraExhibitReward) : null),
 			ReloadTimes = data.ReloadTimes,
-			ShowRandomResult = data.ShowRandomResult
+			ShowRandomResult = data.ShowRandomResult,
+			Packs = data.Packs
 		};
 		gameRunController._stages = new List<Stage>();
 		foreach (StageSaveData stage5 in data.Stages)

@@ -15,6 +15,7 @@ using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
 using LBoL.EntityLib.EnemyUnits.Character;
+using LBoL.EntityLib.EnemyUnits.Lore;
 using LBoL.Presentation.Bullet;
 using LBoL.Presentation.Effect;
 using LBoL.Presentation.Environments;
@@ -117,6 +118,8 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	private UnitStatusWidget _statusWidget;
 
 	private UnitInfoWidget _infoWidget;
+
+	private Action _clickHandler;
 
 	private bool _flip;
 
@@ -393,7 +396,25 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private float LastHitTime { get; set; }
 
-	public Action ClickHandler { get; set; }
+	public Action ClickHandler
+	{
+		get
+		{
+			return _clickHandler;
+		}
+		set
+		{
+			_clickHandler = value;
+			if (Unit is Takane)
+			{
+				_infoWidget.GamepadInteractionButton.gameObject.SetActive(value: true);
+				_infoWidget.GamepadInteractionButton.OnClick.AddListener(() =>
+				{
+					_clickHandler?.Invoke();
+				});
+			}
+		}
+	}
 
 	private bool IsPlayer { get; set; }
 
@@ -1680,6 +1701,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			UnityEngine.Object.Destroy(_statusWidget.gameObject);
 		}
 		_statusWidget = widget;
+		_statusWidget.UnitView = this;
 		if ((bool)widget)
 		{
 			widget.TargetTransform = hpBarPoint;
@@ -1694,6 +1716,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			UnityEngine.Object.Destroy(_infoWidget);
 		}
 		_infoWidget = widget;
+		_infoWidget.UnitView = this;
 		if ((bool)widget)
 		{
 			widget.TargetTransform = infoPoint;
@@ -1832,7 +1855,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		Clicked();
 	}
 
-	private void ShowName()
+	public void ShowName()
 	{
 		if ((bool)_infoWidget)
 		{
@@ -1840,7 +1863,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		}
 	}
 
-	private void HideName()
+	public void HideName()
 	{
 		if ((bool)_infoWidget)
 		{

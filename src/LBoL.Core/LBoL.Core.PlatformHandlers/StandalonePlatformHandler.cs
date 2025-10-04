@@ -41,7 +41,7 @@ public sealed class StandalonePlatformHandler : PlatformHandler
 	{
 	}
 
-	public override void SetGameRunInfo(GameRunController gameRun)
+	public override void SetGameRunInfo(GameRunController gameRun, bool modding)
 	{
 	}
 

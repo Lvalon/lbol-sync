@@ -34,21 +34,23 @@ public class GamepadScrollRectItem : GamepadBehaviour, ISelectHandler, IEventSys
 			}
 			scrollRect = componentInParent;
 		}
-		RectTransform viewport = scrollRect.viewport;
+		RectTransform rectTransform = ((scrollRect.viewport == null) ? scrollRect.GetComponent<RectTransform>() : scrollRect.viewport);
 		RectTransform content = scrollRect.content;
-		Vector2 anchoredPositionIn = GetAnchoredPositionIn(rectTransform, viewport);
-		float num = anchoredPositionIn.y + rectTransform.rect.height * 0.5f;
-		float num2 = anchoredPositionIn.y - rectTransform.rect.height * 0.5f;
-		float num3 = anchoredPositionIn.x - rectTransform.rect.width * 0.5f;
-		float num4 = anchoredPositionIn.x + rectTransform.rect.width * 0.5f;
-		float yMax = viewport.rect.yMax;
-		float yMin = viewport.rect.yMin;
-		float xMin = viewport.rect.xMin;
-		float xMax = viewport.rect.xMax;
+		Vector2 anchoredPositionIn = GetAnchoredPositionIn(this.rectTransform, rectTransform);
+		float num = anchoredPositionIn.y + this.rectTransform.rect.height * 0.5f;
+		num += this.rectTransform.rect.height * (this.rectTransform.pivot.y - 0.5f);
+		float num2 = anchoredPositionIn.y - this.rectTransform.rect.height * 0.5f;
+		num2 -= this.rectTransform.rect.height * (this.rectTransform.pivot.y - 0.5f);
+		float num3 = anchoredPositionIn.x - this.rectTransform.rect.width * 0.5f;
+		float num4 = anchoredPositionIn.x + this.rectTransform.rect.width * 0.5f;
+		float yMax = rectTransform.rect.yMax;
+		float yMin = rectTransform.rect.yMin;
+		float xMin = rectTransform.rect.xMin;
+		float xMax = rectTransform.rect.xMax;
 		Vector2 anchoredPosition = content.anchoredPosition;
 		if (num > yMax)
 		{
-			float num5 = num - yMax + 50f;
+			float num5 = num - yMax + 70f;
 			anchoredPosition.y -= num5;
 			if (anchoredPosition.y < 0f)
 			{
@@ -57,29 +59,29 @@ public class GamepadScrollRectItem : GamepadBehaviour, ISelectHandler, IEventSys
 		}
 		else if (num2 < yMin)
 		{
-			float num6 = num2 - yMin - 50f;
+			float num6 = num2 - yMin - 70f;
 			anchoredPosition.y -= num6;
-			if (anchoredPosition.y > content.rect.height - viewport.rect.height)
+			if (anchoredPosition.y > content.rect.height - rectTransform.rect.height)
 			{
-				anchoredPosition.y = content.rect.height - viewport.rect.height;
+				anchoredPosition.y = content.rect.height - rectTransform.rect.height;
 			}
 		}
 		if (num4 > xMax)
 		{
 			float num7 = num4 - xMax + 50f;
 			anchoredPosition.x -= num7;
-			if (anchoredPosition.x < 0f)
+			if (anchoredPosition.x < rectTransform.rect.width - content.rect.width)
 			{
-				anchoredPosition.x = 0f;
+				anchoredPosition.x = rectTransform.rect.width - content.rect.width;
 			}
 		}
 		else if (num3 < xMin)
 		{
 			float num8 = num3 - xMin - 50f;
 			anchoredPosition.x -= num8;
-			if (anchoredPosition.x > content.rect.width - viewport.rect.width)
+			if (anchoredPosition.x > 0f)
 			{
-				anchoredPosition.x = content.rect.width - viewport.rect.width;
+				anchoredPosition.x = 0f;
 			}
 		}
 		if (disableHorizontal)

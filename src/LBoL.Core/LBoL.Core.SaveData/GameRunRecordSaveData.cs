@@ -60,4 +60,6 @@ public sealed class GameRunRecordSaveData
 	public int ReloadTimes;
 
 	public string GameVersion;
+
+	public string[] Packs = Array.Empty<string>();
 }

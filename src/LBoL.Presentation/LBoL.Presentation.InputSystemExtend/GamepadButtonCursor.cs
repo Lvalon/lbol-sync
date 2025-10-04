@@ -10,6 +10,9 @@ namespace LBoL.Presentation.InputSystemExtend;
 public class GamepadButtonCursor : GamepadBehaviour, ISelectHandler, IEventSystemHandler, IDeselectHandler, ISubmitHandler
 {
 	[SerializeField]
+	private Button bindButton;
+
+	[SerializeField]
 	private GameObject cursor;
 
 	[SerializeField]
@@ -31,14 +34,14 @@ public class GamepadButtonCursor : GamepadBehaviour, ISelectHandler, IEventSyste
 
 	protected override void OnDisable()
 	{
-		base.OnDisable();
 		OnDeselect(null);
+		base.OnDisable();
 	}
 
 	public virtual void OnDeselect(BaseEventData eventData)
 	{
 		IsSelected = false;
-		if (cursor != null)
+		if ((bool)cursor)
 		{
 			cursor.SetActive(value: false);
 		}
@@ -50,7 +53,7 @@ public class GamepadButtonCursor : GamepadBehaviour, ISelectHandler, IEventSyste
 		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
 		{
 			IsSelected = true;
-			if (cursor != null)
+			if ((bool)cursor)
 			{
 				cursor.SetActive(value: true);
 			}
@@ -63,14 +66,10 @@ public class GamepadButtonCursor : GamepadBehaviour, ISelectHandler, IEventSyste
 		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
 		{
 			onClick?.Invoke();
-		}
-	}
-
-	protected override void OnInputDeviceChanged(InputDeviceType inputDevice)
-	{
-		if (inputDevice != InputDeviceType.Gamepad)
-		{
-			OnDeselect(null);
+			if ((bool)bindButton && bindButton.interactable)
+			{
+				bindButton.SendMessage("OnPointerClick", new PointerEventData(EventSystem.current), SendMessageOptions.DontRequireReceiver);
+			}
 		}
 	}
 }

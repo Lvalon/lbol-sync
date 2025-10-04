@@ -8,13 +8,16 @@ using System.Runtime.CompilerServices;
 using DG.Tweening;
 using LBoL.Base;
 using LBoL.Base.Extensions;
+using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.Pool;
 using UnityEngine.UI;
 
@@ -139,6 +142,10 @@ public class BattleManaPanel : UiPanel
 		private ManaGroup _highlightMana;
 
 		private bool _isFolded;
+
+		public List<BattleManaWidget> NormalWidgets => _normalWidgets;
+
+		public List<BattleManaWidget> HighlightWidgets => _highlightWidgets;
 
 		public ManaGroup TotalMana => _totalMana;
 
@@ -876,6 +883,12 @@ public class BattleManaPanel : UiPanel
 
 	private int _currentManaIndex;
 
+	[Header("Gamepad")]
+	[SerializeField]
+	private GamepadButtonTip gamepadBaseManaTip;
+
+	private Action quickSelectBaseManaAfterClickAction;
+
 	public override PanelLayer Layer => PanelLayer.Base;
 
 	public float TransitionDuration => transitionDuration;
@@ -1185,14 +1198,16 @@ public class BattleManaPanel : UiPanel
 			PreferKicker = isOn;
 		});
 		SimpleTooltipSource.CreateWithTooltipKey(tooltipZone, "BattleMana").WithPosition(TooltipDirection.Right, TooltipAlignment.Min);
+		gamepadBaseManaTip.gameObject.SetActive(value: false);
 	}
 
-	private void OnDestroy()
+	protected override void OnDestroy()
 	{
 		foreach (KeyValuePair<ManaColor, IObjectPool<BattleManaWidget>> item in _manaWidgetPoolTable)
 		{
 			item.Value.Clear();
 		}
+		base.OnDestroy();
 	}
 
 	private void UnpoolAllMana()
@@ -1214,6 +1229,10 @@ public class BattleManaPanel : UiPanel
 			UpdateHighlightManaForCard();
 		}
 		SetPoolBgActive(active: false);
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			QuickSelectBaseManaByGamepad();
+		}
 	}
 
 	public bool TryPoolSingle(ManaColor color)
@@ -1232,6 +1251,10 @@ public class BattleManaPanel : UiPanel
 
 	public void OnBattleManaClicked(BattleManaWidget widget, bool rightClick)
 	{
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			QuickSelectBaseManaAfterClick(widget, rightClick);
+		}
 		if (rightClick)
 		{
 			if (widget.IsPooled)
@@ -1913,5 +1936,90 @@ public class BattleManaPanel : UiPanel
 		UpdateHighlightManaForCard();
 		UpdateAmountText();
 		SetPoolBgActive(!_pooledCollection.TotalMana.IsEmpty);
+	}
+
+	public void QuickSelectBaseManaByGamepad()
+	{
+		BattleManaWidget battleManaWidget = null;
+		if (_unpooledCollection.TotalMana.Amount > 0)
+		{
+			if (_unpooledCollection.NormalWidgets.Count > 0)
+			{
+				battleManaWidget = _unpooledCollection.NormalWidgets[0];
+			}
+			else if (_unpooledCollection.HighlightWidgets.Count > 0)
+			{
+				battleManaWidget = _unpooledCollection.HighlightWidgets[0];
+			}
+		}
+		else if (_pooledCollection.TotalMana.Amount > 0)
+		{
+			if (_pooledCollection.NormalWidgets.Count > 0)
+			{
+				battleManaWidget = _pooledCollection.NormalWidgets[0];
+			}
+			else if (_pooledCollection.HighlightWidgets.Count > 0)
+			{
+				battleManaWidget = _pooledCollection.HighlightWidgets[0];
+			}
+		}
+		if (!(battleManaWidget == null))
+		{
+			EventSystem.current.SetSelectedGameObject(battleManaWidget.gameObject);
+		}
+	}
+
+	private void QuickSelectBaseManaAfterClick(BattleManaWidget widget, bool rightClick)
+	{
+		ManaCollection targetPool = _unpooledCollection;
+		int targetIndex = -1;
+		if (widget.IsPooled)
+		{
+			targetPool = _pooledCollection;
+		}
+		else
+		{
+			targetPool = _unpooledCollection;
+		}
+		int num = targetPool.NormalWidgets.IndexOf(widget);
+		if (num < 0)
+		{
+			quickSelectBaseManaAfterClickAction = QuickSelectBaseManaByGamepad;
+		}
+		else
+		{
+			targetIndex = num;
+			quickSelectBaseManaAfterClickAction = () =>
+			{
+				if (targetPool.NormalWidgets.Count > targetIndex)
+				{
+					EventSystem.current.SetSelectedGameObject(targetPool.NormalWidgets[targetIndex].gameObject);
+				}
+				else if (targetPool.NormalWidgets.Count > 0)
+				{
+					EventSystem.current.SetSelectedGameObject(targetPool.NormalWidgets[targetPool.NormalWidgets.Count - 1].gameObject);
+				}
+				else
+				{
+					QuickSelectBaseManaByGamepad();
+				}
+			};
+		}
+		if (quickSelectBaseManaAfterClickAction != null)
+		{
+			StartCoroutine(CoQuickSelectNextBaseMana());
+		}
+	}
+
+	private IEnumerator CoQuickSelectNextBaseMana()
+	{
+		yield return null;
+		quickSelectBaseManaAfterClickAction?.Invoke();
+		quickSelectBaseManaAfterClickAction = null;
+	}
+
+	public void SetGamepadTipActive(bool active)
+	{
+		gamepadBaseManaTip.gameObject.SetActive(active);
 	}
 }

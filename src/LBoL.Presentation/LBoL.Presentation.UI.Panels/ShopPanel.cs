@@ -8,6 +8,7 @@ using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Cards;
 using LBoL.Core.Stations;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
@@ -514,7 +515,7 @@ public class ShopPanel : UiPanel<ShopStation>
 		ShowDetailCardService = !ShowDetailCardService;
 		AudioManager.Button((!ShowDetailCardService) ? 1 : 0);
 		GameObject gameObject = GameObject.Find("EventSystem");
-		if (gameObject != null)
+		if (gameObject != null && Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.MouseAndKeyboard)
 		{
 			gameObject.GetComponent<EventSystem>().SetSelectedGameObject(null);
 		}

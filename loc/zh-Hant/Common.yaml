@@ -123,6 +123,11 @@ UI:
   SpellTitled: '  {0}「{1}」'
   SpellUntitled: '「{0}」'
 
+  Gamepad:
+    SelectBaseMana: 選擇
+    SelectAllSameColorBaseMana: 選擇同色全部
+    OpenCardDetail: 詳細
+    PlayCard: 打出
 MainMenu:
   NewGame: 新遊戲
   RestoreGame: 繼續遊戲
@@ -140,7 +145,7 @@ MainMenu:
   Licenses: 開源許可
   ExitGame: 退出遊戲
   SelectProfile: 請選擇一個存檔
-  InputName: 請寫入您的名字
+  InputName: 請設置一個存檔名
   DeleteProfile: 確定要刪除這段歷史嗎？
   EmptyProfile: 此段歷史沒有記載
   DeleteYes: 確定刪除
@@ -150,6 +155,22 @@ MainMenu:
   PlayedTime: 遊戲時長
   LastPlayed: 最後遊玩
 
+  RandomNames:
+  - 幻想的過客
+  - 永夜觀測者
+  - 緋色之月
+  - 幽冥蝶舞
+  - 白玉樓劍客
+  - 竹林迷途者
+  - 月都逃亡者
+  - 彼岸引渡人
+  - 地底的心跳
+  - 永遠亭的月兔
+  - 宵夜的妖怪
+  - 結界守護者
+  - 魔法人形使
+  - 虹龍洞尋寶者
+  - 見習天狗記者
 StartGame:
   CharacterUnset: 請選擇主角
   DifficultyTitle: 請選擇遊戲難度
@@ -173,8 +194,7 @@ StartGame:
     禁用大部分劇情對話
     開啟全部「友好相遇」
   NoStoryMode: |-
-    故事模式還沒有準備好
-    請期待遊戲更新
+    只能以博麗靈夢進行故事模式
   NotReadyHint: |-
     這名角色還沒有準備好
     請期待遊戲更新
@@ -392,7 +412,7 @@ Setting:
   RightClickCancelDescription: 是否使用鼠標右鍵作為返回鍵：取消行動、關閉大部分遊戲界面。
   TooltipWideDescription: "如果提示框過長，會改為顯示更闊的版本。\n此選項打開時將永遠允許使用更闊的提示框。\n對於部分語言來說，可以解決提示框標題過長顯示為兩行的問題。"
 History:
-  Puzzles: '{0}個難題'
+  Puzzles: '{0} {1}個難題'
   Mana: 法力
   Exhibit: 展品總數：{0}
   Card: 卡牌總數：{0}
@@ -622,6 +642,17 @@ Cards:
   UnUpgradable: 此卡牌不可升級
 
   NotInPool: 此卡牌不屬於「總獎勵卡池」
+  PackName: 補充包
+  PackTitle: 當前遊戲啟用的補充包
+  PackNone: 無
+  PackTooltip: '{0}{1}'
+  PackEnabledSuffix: (已啟用)
+  PackDisabledSuffix: (未啟用)
+  PackEnabled: 已啟用
+  PackDisabled: 未啟用
+  PackSwitchTitle: 啟動/停用補充包。
+  PackSwitchDescription: "只能在一局遊戲外設置。\n已經開始的遊戲不會被影響。\n\n一個補充包內可能含有多張卡牌，它們必須同時啟用或停用。\n\
+    不過由於目前只有一個含有單張卡牌的補充包，暫時沒有做預覽整個補充包的遊戲界面。"
 Reward:
   Headers:
   - 太好了
@@ -919,8 +950,6 @@ MessageDialog:
   CorruptedGameRunSaveData: 遊戲進度存檔文件損壞
   CannotReenterStation: 無法重新進入關卡
 
-  GamepadUnfinishedText: 手柄操作模組正在開發中
-  GamepadUnfinishedSubText: 你可能會看到未完成的素材，暫不推薦使用
 Credits:
   Alioth: Alioth Studio
   Alice: 遊戲設計/程序
@@ -972,3 +1001,6 @@ Ultimate:
   OncePerBattle: 每場戰鬥僅可使用一次
 SelectCard:
   DreamCardsToHand: 夢現：選擇至多一張牌移入手中
+Mod:
+  PlayingMod: 正在遊玩 Mod
+  ModList: 啟用的 Mod 列表

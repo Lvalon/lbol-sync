@@ -89,7 +89,7 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 
 	private GameObject _edgeActivatingLoop;
 
-	private bool _showSticker;
+	private bool _showStickerYinxiang;
 
 	private static readonly TooltipPosition[] DefaultTooltipPositions = new TooltipPosition[5]
 	{
@@ -162,7 +162,10 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 	private TextMeshProUGUI baseLoyalty;
 
 	[SerializeField]
-	private Image sticker;
+	private Image stickerYinxiang;
+
+	[SerializeField]
+	private Image stickerPack;
 
 	[Header("SubInfos")]
 	[SerializeField]
@@ -211,6 +214,13 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 	public ExileCoverEffect cardExile;
 
 	public RemoveCoverEffect cardRemove;
+
+	[Header("Gamepad")]
+	[SerializeField]
+	private GameObject gamepadTipNormal;
+
+	[SerializeField]
+	private GameObject gamepadTipBattle;
 
 	private string CurrentIllustrator
 	{
@@ -321,16 +331,16 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 
 	public EdgeStatus Edge { get; set; }
 
-	public bool ShowSticker
+	public bool ShowStickerYinxiang
 	{
 		get
 		{
-			return _showSticker;
+			return _showStickerYinxiang;
 		}
 		set
 		{
-			_showSticker = value;
-			sticker.gameObject.SetActive(value);
+			_showStickerYinxiang = value;
+			stickerYinxiang.gameObject.SetActive(value);
 		}
 	}
 
@@ -339,6 +349,10 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 	private int TooltipId { get; set; }
 
 	public bool TooltipEnabled { get; set; } = true;
+
+	public GameObject GamepadTipNormal => gamepadTipNormal;
+
+	public GameObject GamepadTipBattle => gamepadTipBattle;
 
 	private static string GetSimpleIllustrator(string id)
 	{
@@ -729,6 +743,7 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 			otherInfo.text = ((_card.Config.DebugLevel > 0) ? "Debug" : null);
 			otherInfo.gameObject.SetActive(_card.Config.DebugLevel > 0);
 			RefreshCardImage();
+			RefreshPackSticker();
 			illustrator.gameObject.SetActive(GameMaster.ShowIllustrator);
 			_dontShowMana = _card.IsForbidden;
 			costWidget.gameObject.SetActive(!_dontShowMana);
@@ -1047,6 +1062,38 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		ShowManaHand = true;
 		PlayFriendEffect();
 		AudioManager.PlayUi("SummonFriend");
+	}
+
+	private void HidePackSticker()
+	{
+		stickerPack.gameObject.SetActive(value: false);
+	}
+
+	private void ShowPackSticker(string packId, bool on = true)
+	{
+		stickerPack.gameObject.SetActive(value: true);
+		stickerPack.sprite = ResourcesHelper.TryGetSticker(packId + "Sticker", on);
+	}
+
+	public void RefreshPackSticker()
+	{
+		Card card = Card;
+		if (card.Config.Pack.IsNullOrEmpty())
+		{
+			HidePackSticker();
+			return;
+		}
+		List<string> list = null;
+		if (Singleton<GameMaster>.Instance.CurrentGameRun != null)
+		{
+			list = Singleton<GameMaster>.Instance.CurrentGameRun.Packs;
+		}
+		else if (Singleton<GameMaster>.Instance.CurrentProfile != null)
+		{
+			list = Singleton<GameMaster>.Instance.CurrentProfile.Settings.Packs;
+		}
+		bool flag = list?.Contains(card.Config.Pack) ?? false;
+		ShowPackSticker(card.Config.Pack, flag);
 	}
 
 	public void ShowTooltip()

@@ -79,11 +79,12 @@ Invincible:
 LearnAstrologySe:
   Name: Astrology Study
   Description: 'At the start of {PlayerName}''s turn, if there are {Level:plural one=''no''
-    other=''less than %''} |Astrology| in the hand, add {Level:plural one=''a |Astrology|
-    into'' other=''|Astrologies|''} to the hand{Level:plural one=''.'' other='' until
-    there are %.''}'
+    other=''less than %''} |Astrologies| in the hand, add {Level:plural one=''an |Astrology|''
+    other=''|Astrologies|''} to the hand{Level:plural one=''.'' other='' until there
+    are %.''}'
   Brief: 'At the start of {PlayerName}''s turn, if there''s less than a number of
-    |Astrology| in the hand, add |Astrology| to the hand until there are that many.'
+    |Astrologies| in the hand, add |Astrologies| to the hand until there are that
+    many.'
 
 Fragil:
   Name: Frail
@@ -243,7 +244,7 @@ EvilMaidSe:
   Name: Devil's Maid
   Description: "{OwnerName}'s attacks deal double damage for the next {Level:plural\
     \ one='turn' other='% turns'}."
-  Brief: Attacks deal double damage in the next few turns.
+  Brief: Attacks deal double damage for the next few turns.
 MihuanJackSe:
   Name: Jack the Ludo Bile
   Description: At the start of {PlayerName}'s turn, gain {Level} |Time Pulse|.
@@ -677,7 +678,7 @@ AmuletForCard:
   Name: Ward
   Description: Negate the next {Level} Status card{Level:plural one='' other='s'}
     that would be added (|Exile| {Level:plural one='it' other='them'} instead).
-  Brief: Negate the next Status cards that would be added (|Exile| them instead).
+  Brief: Negates Status cards that would be added (|Exile| them instead).
 EvilMaidDoubleAttack:
   Name: Power of the Devil
   Description: "Double the attack damage of {PlayerName} (remain: {Duration} turns)."
@@ -738,7 +739,7 @@ PotionBaseDamageSe:
   Brief: 'Damage of |Unstable Potions| are increased.'
   Description: '|Unstable Potions| deal {Level} more damage.'
 WhiteWorldSe:
-  Brief: "At the end of {PlayerName}'s turn, apply |Cold| to each enemy."
+  Brief: "At the start of {PlayerName}'s turn, apply |Cold| to each enemy."
   Name: Pure White World
   Description: "At the start of {PlayerName}'s turn, apply |Cold| to each enemy {Level:plural\
     \ one='% time' other='% times'}."
@@ -1136,7 +1137,7 @@ MoodPassion:
   Brief: "While in |Passion|, {PlayerName} deals and takes {Percentage}% more attack\
     \ damage.\n|Passion| is a |Mental State|, of which {PlayerName} can only have\
     \ one at a time."
-  ExtraDescription: "While in |Passion|, {PlayerName} deals {AttackPercentage} more\
+  ExtraDescription: "While in |Passion|, {PlayerName} deals {AttackPercentage}% more\
     \ attack damage and takes {Percentage}% more attack damage.\n|Passion| is a |Mental\
     \ State|, of which {PlayerName} can only have one at a time."
 FriendDrawSe:
@@ -1237,8 +1238,8 @@ KoishiPhoneSe:
 DreamExpressSe:
   Name: Dream Express
   Description: At the end of {PlayerName}'s turn, |Dream| {Level}, then deal damage
-    to each enemy equal twice the {Level:plural one='total cost' other='sum of the
-    total costs'} of the |Dreamed| card{Level:plural one='' other='s'}.
+    to each enemy equal to twice the {Level:plural one='total cost' other='sum of
+    the total costs'} of the |Dreamed| card{Level:plural one='' other='s'}.
 BailianMagicSe:
   Description: In this turn, the next {Level:plural one='|Ability| card' other='%
     |Ability| cards'} activated will be played twice.
@@ -1286,10 +1287,10 @@ AutoQumobangSe:
   Brief: Draw more cards during the draw step for the next few turns.
 Grace:
   Name: Divine Favor
-  Description: '|Divine Favor| counts as |Firepower| and |Spirit|, and wears off whenever
-    either a card is played or the |Spell Card| is activated.'
-  Brief: '|Divine Favor| counts as |Firepower| and |Spirit|, and wears off whenever
-    either a card is played or the |Spell Card| is activated.'
+  Description: '|Divine Favor| counts as |Firepower| and |Spirit|, and wears off it
+    takes effect on a card or the |Spell Card| is activated.'
+  Brief: '|Divine Favor| counts as |Firepower| and |Spirit|, and wears off it takes
+    effect on a card or the |Spell Card| is activated.'
 CommonFireSe:
   Name: Power of the Ordinary
   Description: After a Common card is played, {OwnerName} gains {Level} |Temporary
@@ -1325,3 +1326,7 @@ KoishiUltimateSe:
   Name: True Self's Awakening
   Brief: At the start of {PlayerName}'s turn, immediately play the top cards in the
     draw pile.
+PaidTdm:
+  Name: Free Refill
+  Description: '{OwnerName} has already paid!'
+  Brief: '{OwnerName} has already paid!'

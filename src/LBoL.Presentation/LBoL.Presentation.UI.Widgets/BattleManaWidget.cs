@@ -291,4 +291,29 @@ public class BattleManaWidget : MonoBehaviour, IPointerEnterHandler, IEventSyste
 			OnButtonClicked(rightClick: true);
 		}
 	}
+
+	public void OnGamepadSelectedChanged(bool value)
+	{
+		if (value)
+		{
+			OnPointerEnter(null);
+		}
+		else
+		{
+			OnPointerExit(null);
+		}
+		Parent?.SetGamepadTipActive(value);
+	}
+
+	public void OnGamepadClick()
+	{
+		AudioManager.PlayUi(IsPooled ? "ManaInactive" : "ManaActive");
+		OnButtonClicked(rightClick: false);
+	}
+
+	public void OnGamepadSubClick()
+	{
+		AudioManager.PlayUi(IsPooled ? "ManaInactive" : "ManaActive");
+		OnButtonClicked(rightClick: true);
+	}
 }

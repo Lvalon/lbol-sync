@@ -8,6 +8,10 @@ public class DialogLinePhase : DialogPhase
 
 	private readonly string[] _args;
 
+	public LineAlignment Alignment { get; set; }
+
+	public bool LargeFont { get; set; }
+
 	internal DialogLinePhase(Line line)
 	{
 		_lineId = line.ID;
@@ -16,6 +20,11 @@ public class DialogLinePhase : DialogPhase
 
 	public string GetLocalizedText(DialogRunner runner)
 	{
-		return runner.LocalizeLine(_lineId, _args);
+		string text = runner.LocalizeLine(_lineId, _args);
+		if (LargeFont)
+		{
+			text = "<size=130%>" + text + "</size>";
+		}
+		return text;
 	}
 }

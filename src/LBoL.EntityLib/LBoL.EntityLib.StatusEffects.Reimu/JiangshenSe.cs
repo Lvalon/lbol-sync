@@ -23,6 +23,16 @@ public sealed class JiangshenSe : StatusEffect
 		ReactOwnerEvent(Battle.CardsAddedToHand, OnAddCard);
 		ReactOwnerEvent(Battle.CardsAddedToExile, OnAddCard);
 		ReactOwnerEvent(Battle.CardsAddedToDrawZone, OnCardsAddedToDrawZone);
+		BattleController battle = Battle;
+		int upgradeTempCardsLevel = battle.UpgradeTempCardsLevel + 1;
+		battle.UpgradeTempCardsLevel = upgradeTempCardsLevel;
+	}
+
+	protected override void OnRemoved(Unit unit)
+	{
+		BattleController battle = Battle;
+		int upgradeTempCardsLevel = battle.UpgradeTempCardsLevel - 1;
+		battle.UpgradeTempCardsLevel = upgradeTempCardsLevel;
 	}
 
 	private IEnumerable<BattleAction> OnAddCard(CardsEventArgs args)

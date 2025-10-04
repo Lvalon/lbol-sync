@@ -8,6 +8,8 @@ using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Units;
 using LBoL.Presentation.I10N;
+using LBoL.Presentation.InputSystemExtend;
+using LBoL.Presentation.Units;
 using TMPro;
 using UnityEngine;
 
@@ -71,6 +73,9 @@ public sealed class UnitInfoWidget : MonoBehaviour
 	[SerializeField]
 	private TextMeshProUGUI sePopupTemplate;
 
+	[SerializeField]
+	private GamepadButton unitInteractionButton;
+
 	private Unit _unit;
 
 	private ScenePositionTier _scenePositionTier;
@@ -97,6 +102,8 @@ public sealed class UnitInfoWidget : MonoBehaviour
 
 	private int _hoveringLevel;
 
+	public UnitView UnitView { get; set; }
+
 	public float Alpha
 	{
 		get
@@ -108,6 +115,8 @@ public sealed class UnitInfoWidget : MonoBehaviour
 			canvasGroup.alpha = value;
 		}
 	}
+
+	public GamepadButton GamepadInteractionButton => unitInteractionButton;
 
 	public Unit Unit
 	{
@@ -313,6 +322,7 @@ public sealed class UnitInfoWidget : MonoBehaviour
 		_popupTween = DOTween.Sequence().Join(target.DOLocalMoveY(40f, 1f).SetRelative(isRelative: true).SetEase(Ease.OutSine)).Insert(0.7f, target.DOScale(1.2f, 0.3f).SetEase(Ease.InSine))
 			.Insert(0.8f, movePopupText.DOFade(0f, 0.2f))
 			.SetUpdate(isIndependentUpdate: true)
+			.SetAutoKill(autoKillOnCompletion: true)
 			.OnComplete(() =>
 			{
 				movePopupText.gameObject.SetActive(value: false);

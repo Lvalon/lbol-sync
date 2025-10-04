@@ -18,4 +18,1259 @@ FirepowerNegative:
   Brief: "|Tűzerő| csökkentve.\n|Tűzerő| a támadások sebzését növeli."
 TempSpirit:
   Name: Ideiglenes Lélek
-  Description: A forduló végéig kapsz {Level} |Lelket|.
+  Description: "A forduló végéig kapsz {Level} |Lelket|.\n|Lélek| növeli {PlayerName}\
+    \ |Blokkolását| és |Gátját| amit kártyákból kapna."
+  Brief: "|Lélek| a forduló végéig megnövelve.\n|Lélek| növeli {PlayerName} |Blokkolását|\
+    \ és |Gátját| amit kártyákból kapna."
+TempSpiritNegative:
+  Description: "A forduló végéig, {PlayerName:d} {Level} ponttal kevesebb |Lelke|\
+    \ van.\n|Lélek| növeli {PlayerName} |Blokkolását| és |Gátját| amit kártyákból\
+    \ kapna."
+  Name: Ideiglenes Lélekcsökkenés
+  Brief: "|Lélek| csökkentve a forduló végéig.\n|Lélek| növeli {PlayerName} |Blokkolását|\
+    \ és |Gátját| amit kártyákból kapna."
+TempControl:
+  Brief: "|Irányítás| növelve a forduló végéig.\n|Irányítás| növel egyes |Baba| hatásokat."
+  Name: Ideiglenes Irányítás
+  Description: "A forduló végéig, {PlayerName} kap {Level} |Irányítást|.\n|Irányítás|\
+    \ növel egyes |Baba| hatásokat."
+EnemyVulnerable:
+  Name: Beérkező Sebezhetőség
+  Description: Miután minden ellenfél a végzett a forulójával, {PlayerName} kap {Level}
+    pontnyi |Sebezhetőséget|.
+Graze:
+  Brief: "{OwnerName} 0 sebzést kap támadásokból.\n|Kitérés| 1-el csökken mikor megtámadják,\
+    \ vagy egy |Természetes Forduló| kezdődik."
+  Name: Kitérés
+  Description: "{OwnerName} 0 sebzést kap a következő {Level} támadásból.\n|Kitérés|\
+    \ 1-el csökken mikor megtámadják, vagy egy |Természetes Forduló| kezdődik."
+  ExtraDescription: "{OwnerName} 0 sebzést kap a következő {Level} támadásból.\n|Kitérés|\
+    \ 1-el csökken mikor megtámadják, vagy egy |Természetes Forduló| kezdődik.\n"
+ExtraTurn:
+  Description: '{OwnerName} {Level} fordulót fog kezdeni ezután a forduló után.'
+  Name: Extra Forduló
+  Brief: Miután {OwnerName} fordulója véget ér, kezd még egy fordulót.
+Spirit:
+  Name: Lélek
+  Description: "{PlayerName} kap {Level} |Lelket|.\n|Lélek| növeli {PlayerName} |Blokkolását|\
+    \ és |Gátját| amit kártyákból kapna."
+  Brief: "|Lélek| megnövelve.\n|Lélek| növeli {PlayerName} |Blokkolását| és |Gátját|\
+    \ amit kártyákból kapna."
+SpiritNegative:
+  Name: Csökkentett Lélek
+  Description: "{PlayerName} elveszít {Level} |Lelket|.\n|Lélek| növeli {PlayerName}\
+    \ |Blokkolását| és |Gátját| amit kártyákból kapna."
+  Brief: "|Lélek| csökkentve.\n|Lélek| növeli a |Blokkolást| és |Gátat| amit kártyákból\
+    \ lehet kapni."
+Control:
+  Name: Irányítás
+  Description: "{PlayerName} kap {Level} |Irányítást|.\n|Irányítás| növel egyes |Baba|\
+    \ hatásokat."
+  Brief: "|Irányítás| növelve.\n|Irányítás| növel egyes |Baba| hatásokat."
+TempControlNegative:
+  Name: Ideiglenesen Csökkentett Irányítás
+  Description: "A forduló végéig, {PlayerName} elveszt {Level} |Irányítást|.\n|Irányítás|\
+    \ növel egyes |Baba| hatásokat."
+  Brief: "|Irányítás| csökkentve a forduló végéig.\n|Irányítás| növel egyes |Baba|\
+    \ hatásokat."
+ControlNegative:
+  Name: Csökkentett Irányítás
+  Description: "{PlayerName} elveszt {Level} |Irányítást|.\n|Irányítás| növel egyes\
+    \ |Baba| hatásokat."
+  Brief: "|Irányítás| csökkentve.\n|Irányítás| növel egyes |Baba| hatásokat."
+Fragil:
+  Name: Törékeny
+  Description: "{PlayerName} {Value}%-al kevesebb |Blokkolást| és |Gátat| kap kártyákból\
+    \ {Duration:plural one='a forduló végéig.' other='a következő % fordulóig.'}"
+  Brief: '{PlayerName} {Value}%-al kevesebb |Blokkolást| és |Gátat| kap kártyákból.'
+Weak:
+  Name: Gyenge
+  Description: "{OwnerName} támadásai {Value}%-al kevesebb sebzést osztanak ki {Duration:plural\
+    \ one='a forduló végéig.' other='a következő % fordulóig.'}"
+  Brief: '{OwnerName} támadásai {Value}%-al kevesebb sebzést osztanak ki.'
+Vulnerable:
+  Name: Sebezhetőség
+  Description: "{OwnerName} {Value}%-al több sebzést kap támadásokból {Duration:plural\
+    \ one='a forduló végéig.' other='a következő % fordulóig.'}"
+  Brief: '{OwnerName} {Value}%-al több sebzést kap támadásokból.'
+LockedOn:
+  Description: "{OwnerName} {Level} ponttal több sebzést szenved támadásokból.\nMinden\
+    \ forduló elején, |Rögzítés| 1-el csökken."
+  Brief: "{OwnerName} több sebzést szenved támadásokból.\nMinden forduló elején, |Rögzítés|\
+    \ 1-el csökken."
+  Name: Rögzítés
+EnemyLockedOn:
+  Name: Beérkező Rögzítés
+  Description: Miután minden ellenfél a végzett a forulójával, {PlayerName} kap {Level}
+    pontnyi |Rögzítést|.
+SuperExtraTurn:
+  Name: '"Maradandó Éjszaka Vége"'
+  ExtraDescription: "{PlayerName} |Természetes Fordulója| végén, elkezd még egy fordulót.\n\
+    A |Blokkolása| nem veszik el az extra forduló elején és csak {Level} kártya játszható\
+    \ ki.\nForduló státusz: {Count} kártya maradt {SelfName} fordulójából.\n"
+  Brief: "{PlayerName} |Természetes Fordulója| végén, elkezd még egy fordulót.\nA\
+    \ |Blokkolása| nem veszik el az extra forduló elején és csak néhány kártya játszható\
+    \ ki."
+  Description: "{PlayerName} |Természetes Fordulója| végén, elkezd még egy fordulót.\n\
+    A |Blokkolása| nem veszik el az extra forduló elején és csak {Level} kártya játszható\
+    \ ki.\nForduló státusz: {StatusString}"
+AmuletForCard:
+  Brief: Negálja a következő bekerülő Státusz kártyákat (helyette |Száműzi| őket).
+  Name: Őrzés
+  Description: Negálja a következő {Level} Státusz kártyát ami bekerülne, helyette
+    |Száműzi| azokat.
+Electric:
+  Description: Mikor megsérül {OwnerName}, {Level} sebzést okoz a támadónak.
+  Brief: Mikor megsebzik, a támadónak sebzést okoz.
+  Name: Statikus Töltés
+Reflect:
+  Brief: Mikor megtámadják, sebzést okoz a támadónak és elveszik ez a hatás.
+  Name: Tükröződés
+  Description: Mikor megtámadják, {Level} sebzést okoz a támadónak és elveszik ez
+    a hatás.
+NextAttackUp:
+  Name: Támadásnövelés
+  Description: A következő Támadás kártya {Level} ponttal több sebzést okoz.
+  Brief: A következő támadás kártya megemelt sebzést okoz.
+ManaFreezed:
+  Name: Manafagy
+  Description: Az első kártyát minden forduló elején {Mana} manával többe kerül kijátszani.
+  Brief: Az első kártyát minden forduló elején több manába kerül kijátszani.
+NextTurnLoseHp:
+  Name: Következő Fordulóban Életerővesztés
+  Brief: '{OwnerName} a következő fordulója elején, életerőt veszít.'
+  Description: '{OwnerName} a következő fordulója elején, {Level} életerőt veszít.'
+NextTurnGainBlock:
+  Name: Következő Forduló Blokkolás
+  Description: '{OwnerName} a következő fordulója elején, {Level} |Blokkolást| kap.'
+  Brief: '{OwnerName} a következő fordulója elején, |Blokkolást| kap.'
+NextTurnGainGraze:
+  Name: Következő Forduló Kitérés
+  Description: '{OwnerName} a következő fordulója elején, {Level} |Kitérést| kap.'
+  Brief: '{OwnerName} a következő fordulója elején, |Kitérést| kap.'
+CantDrawThisTurn:
+  Name: Húzás Tiltás
+  Description: A forduló végéig nem húzhat kártyát.
+  Brief: A forduló végéig nem húzhat kártyát.
+TimeIsLimited:
+  Description: Az ellenfél következő fordulójáig, a kártyákat {Mana} manával több
+    kijátszani.
+  Brief: Az ellenfél következő fordulójáig, a kártyákat több manába kerül kijátszani.
+  Name: Időkorlát
+GuangxueMicai:
+  Name: Optikai Álca
+  Description: '{OwnerName} fele akkora sebzést vesz fel támadásokból, a következő
+    {Duration} fordulóig.'
+  Brief: '{OwnerName} fele akkora sebzést vesz fel támadásokból, a következő néhány
+    fordulóig.'
+Drowning:
+  Brief: '{OwnerName} a fordulója végén megsérül.'
+  ExtraDescription: "{OwnerName} a fordulója végén, {Level} sebzést szenved.\nGyőzd\
+    \ le a Vízbefúlt Lányt hogy eltűntesd ezt a hatást."
+  Name: Fuldoklás
+  Description: '{OwnerName} a fordulója végén, {Level} sebzést szenved.'
+LoveGirlDamageReduce:
+  Name: Hosszadalmas Megbánás
+  Description: '{OwnerName} érzelmeit még nem viszonozták. {Rate}%-al kevesebb sebzést
+    vesz fel.'
+LoveGirlDamageIncrease:
+  Name: Imbolygó Szív
+  Description: '{OwnerName} érzelmeit viszonozták. {Rate}%-al több sebzést vesz fel.'
+AbsorbPower:
+  Description: '{OwnerName} a fordulója végén, kap {Level} |Tűzerőt|.'
+  Name: Piros Gömb
+AbsorbSpirit:
+  Name: Kék Gömb
+  Description: '{OwnerName} a fordulója végén, kap {Level} |Lelket|.'
+Fengyin:
+  Description: '{PlayerName} nem játszhat ki támadás kártyákat, a következő {Duration}
+    fordulóig.'
+  Name: Pecsételt
+FirepowerIsJustice:
+  Name: Az Erő Igazat Ad!
+  Description: '{OwnerName} |Tűzereje| soha nem lesz alacsonyabb, mint {PlayerName:d}'
+RinAura:
+  Description: Az {OwnerName} által idézett |Bosszús Lelkek| többet sebeznek |Bosszúgolyóval|.
+  Name: Perzselő Tűz
+EnemyDayaojing:
+  Description: '{OwnerName} fordulója végén, kap {Level} életerőt.'
+  Name: Daiyousei Támogatása
+EnemyLarva:
+  Name: Lárva Szárnyai
+  Description: Mikor {PlayerName} megtámadja {OwnerName:a}, {Level} |Mérget| kap.
+EnemyLily:
+  Name: Lily White Bejelentése
+  Description: '{OwnerName} tettei sokal erősebbek.'
+EnemyMaid:
+  Name: Kasumi Takarítása
+  Description: '{OwnerName} fordulója végéen, {Level} sebzést okoz {PlayerName:d}.'
+Emi:
+  Description: "{OwnerName} nem tehet semmit a {Duration:plural one='forduló végéig'\
+    \ other='a következő % fordulóig'}."
+  Name: Elektromágneses Interferencia
+TurnStartPurify:
+  Name: Következő Fordulóbeli Tisztítás
+  Description: "{PlayerName} következő fordulójában, |Megtisztít| {Level}-t.\nEltűnik\
+    \ ez a hatás a forduló végén."
+RockHard:
+  Name: Kőkemény!
+  Description: '{OwnerName} {Level} ponttal kevesebb sebzést szenved a blokkolatlan
+    támadásoktól.'
+RockHardAura:
+  Name: Kulcskő Védelem
+  Description: '{OwnerName} a kulcskő által védve van, {Level} ponttal kevesebb sebzést
+    szenved blokkolatlan támadásokból.'
+LouguanJianSe:
+  Name: Roukanken
+  Description: Miután {OwnerName} támadási sebzést okoz, {Level} |Rögzítést| tesz
+    a célpontra.
+KokoroXi:
+  Name: Jókedv
+  Description: Miután {OwnerName} tesz, megidéz egy |Menreikit|. (Már megtörtént)
+KokoroNu:
+  Name: Düh
+  Description: Miután {OwnerName} tesz, minden ellenfél kap {Level} |Tűzerőt|. (Már
+    megtörtént)
+KokoroYou:
+  Name: Bánat
+  Description: Miután {OwnerName} tesz, {PlayerName} kap {Level} |Gyengeséget|. (Már
+    megtörtént)
+PrivateSquare:
+  Brief: Mikor elég kártyát kijátszottak, <color=#B7F0FF>Sakuya Izayoi</color> meg
+    fogja támadni {PlayerName:a}.
+  Name: Ezüst Lezárás
+  Description: "Minden {Limit} kijátszott kártyáért, {OwnerName} {Level} sebzést okoz\
+    \ {PlayerName:d}.\n{Count} kártya maradt."
+TempElectric:
+  Brief: "Mikor megsebzik, sebzést okoz a támadónak.\nElveszik {OwnerName} következő\
+    \ |Természetes Fordulója| elején."
+  Name: Statikus Töltés
+  Description: "Mikor megsebzik, {Level} sebzést okoz a támadónak.\nElveszik {OwnerName}\
+    \ következő |Természetes Fordulója| elején."
+LimitedDamage:
+  Description: '{OwnerName:a} csak {Limit} sebzéssel lehet sérteni fordulónként. Ebben
+    a fordulóban még {Count} sebzéssel lehet sérteni.'
+  Name: Tárgyak Felszabadítója
+  Brief: '{OwnerName:a} csak korlátozott mennyiségű sebzéssel lehet sérteni fordulónként.'
+BossAct:
+  Name: Állapotváltozás
+  Description: Miután {OwnerName} {Count} sebzést fog fel, azonnal intézkedik, anélkül
+    hogy befejezné {PlayerName} fordulóját.
+  Brief: Miután {OwnerName} valamennyi sebzést felfog, azonnal intézkedik, anélkül
+    hogy befejezné {PlayerName} fordulóját.
+InvincibleEternal:
+  Description: '{OwnerName} nem veszít 1-nél több életerőt bármely sebzéstől.'
+  Name: Hibátlan
+  Brief: '{OwnerName} nem veszít 1-nél több életerőt bármely sebzéstől.'
+Invincible:
+  Brief: '{OwnerName} nem veszít 1-nél több életerőt bármely forrásból a következő
+    néhány fordulóig.'
+  Description: '{OwnerName} nem veszít 1-nél több életerőt bármely forrásból a következő
+    {Duration} fordulóig.'
+  Name: Hibátlan
+TurnStartDontLoseBlock:
+  Name: Maradandó Blokkolás
+  Description: '{OwnerName} nem veszti el a |Blokkolását| a következő {Level} forduló
+    elején.'
+  Brief: '{OwnerName} nem veszti el a |Blokkolását| a következő néhány forduló elején.'
+WindGirl:
+  Name: Szélisten Lány
+  Description: '{OwnerName} |Kitérése| visszatöltődik {Level} értékre a fordulója
+    végén.'
+  Brief: "Mikor {OwnerName} megkapja a |Szélisten Lány| hatást, annyi |Kitérést| kap.\n\
+    {OwnerName} |Kitérése| feltöltődik egy meghatározott szintre a fordulója végén."
+Amulet:
+  Name: Amulett
+  Description: Negálja a következő {Level} gyengítést.
+  Brief: Negálja a beérkező gyengítéseket.
+NextTurnGainShield:
+  Name: Következő Forduló Gát
+  Description: '{OwnerName} a következő fordulója elején, {Level} |Gátat| kap.'
+  Brief: '{OwnerName} a következő fordulója elején, |Gátat| kap.'
+DroneBlock:
+  Name: Védelmi Mátrix
+  Description: '{OwnerName} a fordulója végén, kap {Level} |Blokkolást|.'
+  Brief: '{OwnerName} a fordulója végén, kap |Blokkolást|.'
+Poison:
+  Description: '{OwnerName} fordulója elején, elveszt {Level} életerőt, majd 1 |Mérget|.'
+  Brief: '{OwnerName} fordulója elején, életerőt veszt, majd 1 |Mérget|.'
+  Name: Méreg
+MaoyuBlock:
+  Name: Bolyhos
+  Description: '{OwnerName} {Level} |Blokkolást| kap miután megtámadják.'
+Servant:
+  Name: Idézés
+  Description: "Ha csak olyan ellenfelek maradnak amik meg voltak |Idézve|, azonnal\
+    \ legyőződnek.\nNem alkalmazza a halálhatásokat."
+Vampire:
+  Name: Vámpír
+  Description: '{OwnerName} annyi életerőt kap, amennyi blokkolatlan sebzést okoz.
+    Ijesztő!'
+  Brief: '{OwnerName} annyi életerőt kap, amennyi blokkolatlan sebzést okoz. Ijesztő!'
+DeathExplodeNotCount:
+  Name: Bosszúgolyó
+  Description: "{Level} sebzést okoz {PlayerName:d} mikor {OwnerName} legyőzetik.\n\
+    Kétszer akkorát sebez ha detonálják."
+DeathExplodeCount:
+  Name: Bosszúgolyó
+  Description: "Mikor {OwnerName} legyőzetik, {Level} sebzést okoz {PlayerName:d}.\n\
+    Detonálódik {Count} forduló múlva, kétszer akkorát sebezve."
+DeathVulnerable:
+  Name: Halálosan Fakó
+  Description: Mikor {OwnerName} legyőzetik, {PlayerName} {Level} |Gyengeséget| kap.
+PhoneBillSe:
+  Name: Telefonszámla
+  Description: "{OwnerName} {Level} <sprite=\"Point\" name=\"Gold\"> aranyat gyűjt\
+    \ minden hívásért.\n{Count} <sprite=\"Point\" name=\"Gold\"> aranyat fog dobni\
+    \ ha legyőzetik."
+FoxCharm:
+  Name: Róka Csábítása
+  Description: "Csak {Limit} kártyát lehet kijátszani fordulónként.\n{Count} kártya\
+    \ maradt.\nGyőzd le a |Róka Youkait| hogy eltűntesd ezt a hatást."
+DeathPoison:
+  Name: Méreghalál
+  Description: Mikor {OwnerName} legyőzetik, {PlayerName} {Level} |Mérget| kap.
+LunaticTorch:
+  Name: Holdkóros Fáklya
+  Description: "{OwnerName} fáklyája különös fényt áraszt. Minden ellenfél |Örületbe|\
+    \ kerül.\n{PlayerName} a fordulója elején, {Mana} manát kap."
+Lunatic:
+  Name: Elmebaj
+  Description: "Mágikus fény ragyog mindenkire. Őrületbe fordulva, {OwnerName} tettei\
+    \ felerősödnek.\n{PlayerName} a fordulója elején {Mana} manát kap."
+Interview:
+  Name: Folyamatban Lévő Interjú
+  Description: '{OwnerName} helyi interjúkat tart a problémáról.'
+RinSummon:
+  Name: Lélekújraélesztés
+  Description: "{OwnerName} újra tud éleszteni {Level} Bosszús Lelket.\nEgy kerül\
+    \ be minden {Limit}. körben."
+InterviewDone:
+  Name: Teljesített Interjú
+  Description: "{OwnerName} összerakta az igazság darabjait a problémáról!\nA Bunbunmaru\
+    \ Újság különszámát fogja osztogatni."
+KoishiUnknown:
+  Name: Kifürkészhetetlen
+  Description: "{OwnerName} szándéka részben rejtett.\nNagyobb szintek jobban elrejtik\
+    \ a szándékát."
+ShenlingGold:
+  Name: Gazdagség Ajándéka
+  Description: '{OwnerName} {Level} <sprite="Point" name="Gold">aranyat dob mikor
+    legyőzetik.'
+ShenlingHp:
+  Name: Elegancia Ajándéka
+  Description: Mikor {OwnerName} legyőzetik, {PlayerNAme} kap {Level} maximális életerőt.
+Appliance:
+  Name: Háztartási Gépezet.
+  Description: '{OwnerName} immunis |Gyengeségre| és |Sebezhetőségre|.'
+KokoroRenzhen:
+  Name: Komoly
+  Description: Miután {OwnerName} tesz, elveszti az összes |Sötét Érzelmét| és {Level}
+    pontal sebzést okoz {PlayerName:d} minden egyes |Sötét Érzelemért| amit így veszt
+    el. (Már megtörtént)
+KokoroDarkPower:
+  Name: Sötét Érzelmek Gyűjtése
+  Description: "{OwnerName} több sebzést okoz {PlayerName:d} a következő |Varázskártyájával|.\n\
+    Növekszik, mikor {PlayerName} egy gyengítést kap."
+LongEscape:
+  Description: "{OwnerName} elhagyja a csatát, ha az életereje kevesebb mint {Level}.\n\
+    {Level} <sprite=\"Point\" name=\"Gold\">aranyat dob, ha legyőzetik."
+  Name: Könnyítés
+FlatPeach:
+  Name: Mennyei Barack
+  Description: Mikor {OwnerName} megsebződik, kap {Level} életerőt.
+EnemyEnergy:
+  Description: '{OwnerName} annyi <sprite="Point" name="Power">erőt kap, mint amennyit
+    sebződött, Varázskártyák kijátszására használja ezeket.'
+  Name: Energia
+EnemyEnergyNegative:
+  Description: "{OwnerName} elköltött <sprite=\"Point\" name=\"Power\"> erőt.\nEnnek\
+    \ nem kéne megjelennie játék közben."
+  Name: Energiaköltség
+YuyukoDeath:
+  Name: Halandóság Törvénye
+  Description: "{OwnerName} a fordulója végén, elveszt {Level} életerőt.\n{OwnerName}\
+    \ nem kaphat életerőt."
+FastAttack:
+  Name: Csúcsgyorsuló
+  Description: Fordulónként, az első kártya kijátszása után, {OwnerName} {Level} |Támadás|
+    sebzést okoz {PlayerName:d}.
+  ExtraDescription: "Fordulónként, az első kártya kijátszása után, {OwnerName} {Level}\
+    \ |Támadás| sebzést okoz {PlayerName:d}.\n(Ez már megtörtént, és újratöltődik\
+    \ {OwnerName} fordulójában.)"
+PowerByDefense:
+  Name: Megtörhetetlen Pajzs
+  Description: Mikor egy védelem kártya kijátszódik, {OwnerName} kap {Level} |Tűzerőt|.
+PurifyModule:
+  Name: Tisztító Egység
+  Description: Mikor {OwnerName} eltalálja {PlayerName:a} egy támadással, |Megtisztít|
+    {Levelt} manát {PlayerName} következő fordulója elején.
+LightingModule:
+  Name: Villantó Egység
+  Description: Mikor {OwnerName} eltalálja {PlayerName:a} egy támadással, a húzó halomba
+    tesz {Level} |Elbűvölő Csillagfényt|.
+AccuracyModule:
+  Name: Irányító Egység
+  Description: '{OwnerName} támadásai |Pontosak|.'
+EnemyTuanzi:
+  Name: Ízletes Dangó
+  Description: '{OwnerName} a fordulója végén, kap {Level} életerőt.'
+DoremyLevel:
+  Description: Minél mélyebb az álma, annál erősebbek lesznek {OwnerName} támadásai
+  Name: Álom Szint
+DragonBallSe:
+  Name: Csillagos Kristálygolyó
+  Description: '{OwnerName} fordulója elején, a |kívánsága| teljesül: {PlayerName}
+    elveszti a játékot.'
+DanceAroundLakeSe:
+  Description: Mikor egy kártya |Száműzetik|, húz {Level} kártyát.
+  Brief: Mikor egy kártya |Száműzetik|, kártyákat húz.
+  Name: Tóparti Tánc
+EvilTuiZhiSe:
+  Name: Gonosz Írtás
+  Description: A következő {Level} elhasznált támadás kártya kétszer lesz kijátszva
+    ebben a fordulóban.
+  Brief: Ebben a fordulóban, a következő támadás kártyák kétszer lesznek kijátszva.
+BoliPhantomSe:
+  Brief: Mikor egy olyan kártya |Száműzetik| ami nem |Meggyőző Tű|, kézbe tesz egy
+    |Meggyőző Tűt| mely |Ideiglenesen| {Mana} manába kerül.
+  Name: Hakurei Délibáb
+  Description: Mikor egy olyan kártya |Száműzetik| ami nem |Meggyőző Tű|, kézbe tesz
+    {Level} |Meggyőző Tűt| mely |Ideiglenesen| {Mana} manába kerül.
+TaijiLiangyiSe:
+  Name: Jin-Jang Születése
+  Description: "{PlayerName} fordulója elején, ha kevesebb mint {Level} |Jin-Jang\
+    \ Gömb| van a kézben, kézbe tesz {Level} |Jin-Jang Gömböt|{Level:plural one='.'\
+    \ other='addig míg nincs %.'}"
+  Brief: '{PlayerName} fordulója elején, ha kevesebb mint egy mennyiség |Jin-Jang
+    Gömb| van a kézben, kézbe tesz annyi |Jin-Jang Gömböt addig amíg annyi lesz.'
+HuanxiangBlockSe:
+  Brief: Mikor egy kártya |Száműzetik|, {PlayerName} kap |Blokkolást|.
+  Name: Képzelet Pereme
+  Description: Mikor egy kártya |Száműzetik|, {PlayerName} {Level} |Blokkolást| kap.
+ReimuFestivalSe:
+  Name: A Szent Sakura Tánca
+  Description: '{PlayerName} fordulója elején, kap {Level} |Ideiglenes Tűzerőt|.'
+  Brief: '{PlayerName} fordulója elején, kap |Ideiglenes Tűzerőt|.'
+ReimuShrineSe:
+  Name: Hakurei Szentélyi Mulatság
+  Description: '{PlayerName} fordulója elején, kap {Level} |Ideiglenes Lelket|.'
+  Brief: '{PlayerName} a fordulója elején, kap |Ideiglenes Lelket|.'
+ReverseJiejieSe:
+  Name: Fordított Határ
+  Description: Mikor {PlayerName} elveszt egy |Erősítést|, kap {Level} |Gátat|.
+  Brief: Mikor {PlayerName} elveszt egy |Erősítést|, kap |Gátat|.
+KnifeWithLockedOn:
+  Description: '|Dobókések| kijátszáskor {Level} |Ráközelítést| tesznek az ellenfélre.'
+  Brief: '|Dobókések| kijátszáskor |Ráközelítést| tesznek az ellenfélre.'
+  Name: Te Következel!
+LongLight:
+  Name: Ragyogó Kameraállvány
+  Description: '{OwnerName} ragyog mint egy csillag! a Státusz kártyái erősebbek.'
+SuwakoHex:
+  Name: Ómen
+  Description: '{PlayerName} következő fordulója elején, egy véletlen kártya a kézből
+    |Elátkozódik| és haszontalanná válik.'
+  ExtraDescription: "{PlayerName} következő fordulója elején, egy véletlen kártya\
+    \ a kézből |Elátkozódik| és haszontalanná válik.\n(Ez már megtörtént, és újratöltődik\
+    \ {OwnerName} fordulójában.)"
+LimaoDisguiser:
+  Name: Alakváltó Trükk
+  Description: Ez a karakter álcázva van.
+SijiZui:
+  Name: Helyes és Helytelen Ítélete
+  Description: '{PlayerName} bűneinek súlyossága: Alacsony'
+  ExtraDescription: '{PlayerName} bűneinek súlyossága: Átlagos'
+  ExtraDescription2: '{PlayerName} bűneinek súlyossága: Súlyos'
+MirrorImage:
+  Name: Tükörkép
+  Description: '{OwnerName} hasonmása.'
+DreamMaster:
+  Name: Álmok Barkácsa
+  Description: '{OwnerName} az álmok ura.'
+Sleep:
+  Name: Álomfaló
+  Description: "{OwnerName} |Gátja| visszatöltődik {Level} pontra a fordulója végén.\n\
+    Felkel, ha elég sebzést kap, vagy {Count} forduló után."
+DreamServant:
+  Name: Álomlakos
+  Description: '{OwnerName} nem sérthető.'
+Curiosity:
+  Name: Igazán Érdekel!
+  Description: Mikor {PlayerName} kijátszik egy képesség kártyát, {OwnerName} kap
+    {Level} |Tűzerőt|.
+ScarletDestiny:
+  Name: Bíbor Sors
+  Description: "Miután {Limit} kártyát kijátszik, {OwnerName} befejezi {PlayerName}\
+    \ fordulóját.\n|d:({Count} kártya maradt.)|"
+JunkoPurify:
+  Description: Mikor {PlayerName} kijátszik egy kártyát, |Megtisztít| {Level} manát,
+  Name: Tisztító Fény
+JunkoLily:
+  Name: Gyilkos Szándék Liliomjai
+  Description: Mikor |Tisztító Fény| hat, {PlayerName} elveszt {Level} életerőt.
+JunkoColor:
+  Name: Túlcsorduló Vétkek
+  Description: '{PlayerName} szennyességi szintje: Alacsony'
+  ExtraDescription2: "{PlayerName} szennyességi szintje: Tűrhetetlen.\n{JunkoName}\
+    \ kap Tűzerőt, és a \"Földi Szennyeződések Finomítása\" tett erősebb lesz."
+  ExtraDescription: "{PlayerName} szennyességi szintje: Súlyos\n{JunkoName} kap Tűzerőt,\
+    \ és a \"Földi Szennyeződések Finomítása\" tett erősebb lesz."
+SingleJiandaoSe:
+  Description: Mikor {PlayerName} kijátszik egy kártyát, {Level} sebzést szenved.
+  Name: Óriási Ollóél
+ShendengSe:
+  Name: Hosszúnyakú Teáskanna
+  Description: Miután minden ellenfél fordulója véget ér, {PlayerName} véletlenszerűen
+    kap {Level} |Gyengeséget|, |Törékenységet| vagy |Sérülékenységet|.
+HolyGrailSe:
+  Name: Túldíszített Arany Pohár
+  Description: '{OwnerName} fordulója elején, {PlayerName} elveszti az összes nem
+    |Ragyogó|, nem |Mítikusan Ritka| |Kiállítási Tárgyát|.'
+SihunYuSe:
+  Name: Gonosz Lelkeket Sugárzó Nyakék
+  Description: '{OwnerName} fordulója végén, több ellenfeled von be a csatába.'
+QiannianShenqiSe:
+  Description: "{PlayerName} legfeljebb {Limit} kártyát vehet magához minden fordulóban.\n\
+    |d:({Count} kártya maradt.)|"
+  Name: Piramis Alakú Rejtvény
+  ExtraDescription: "Miután {PlayerName} a fordulóban húzott {Limit} kártyát, minden\
+    \ egyes ezt követő kártyáért elveszt {Level} életerőt.\n|d:({Count} kártya maradt.)|"
+MadokaBowSe:
+  Description: '{OwnerName} fordulója végén, {Level} véletlen Státusz kártyát vesz,
+    annak felét a húzó, másik felét pedig a dobó halomba teszi.'
+  Name: Fényt Lövellő Íj
+InfinityGemsSe:
+  Name: Ékköves Kesztyű
+  Description: "{OwnerName} fordulója kezdetén, |Száműzi| a kártyák felét a csatában,\
+    \ attól függetlenül hol vannak.\n{Count} használat maradt."
+SakuraWandSe:
+  Name: Szárnyas Kulcs
+  Description: '{OwnerName} kétszer annyiszor támad.'
+JiangshenSe:
+  Brief: Mikor egy kártya ezen csata közben kerül a kártyák közé, |Fejleszti| azt.
+  Name: Hittelt Meditáció
+  Description: Mikor egy kártya csata közben a kártyák közé kerül, |Fejleszti| azt.
+BoliDajiejieSe:
+  Name: Nagy Hakurei Gát
+  Description: Ebben a csatában, {OwnerName} összes |Blokkolása| |Gáttá| alakul.
+  Brief: '{OwnerName} összes |Blokkolása| |Gáttá| alakul a csata során.'
+FreeFlySe:
+  Name: Szabadröpte
+  Brief: '{PlayerName} fordulója elején, {Level} {Mana} manát tesz a manatálcára.'
+  Description: '{PlayerName} fordulója elején, {Level} {Mana} manát tesz a manatálcára.'
+DoubleLianhuadieSe:
+  Name: Kétszínű Lótusz Pillangó
+  Description: Mikor {PlayerName} |Blokkolást| vagy |Gátat| szerez, {Level} sebzést
+    okoz egy véletlen ellenfélnek.
+  Brief: Mikor {PlayerName} |Blokkolást| vagy |Gátat| szerez, sebzést okoz egy véletlen
+    ellenfélnek.
+YinyangXueyinSe:
+  Name: Jin-Jang Rúna
+  Description: Miután |Jin-Jang Gömb| kijátszódik, kap {Level} |Ideiglenes Tűzerőt|
+    és |Ideiglenes Lelket|.
+  Brief: Miután |Jin-Jang Gömb| kijátszódik, kap |Ideiglenes Tűzerőt| és |Ideiglenes
+    Lelket|.
+ReimuFreeAttackSe:
+  Description: A következő {Level} kijátszott támadás kártya {Mana} manába kerül.
+  Brief: A következő pár kijátszott támadás kártya {Mana} manába kerül.
+  Name: Múló Mámor
+MomentPowerSe:
+  Brief: Mikor {OwnerName} |Ideiglenes Tűzerőt| vagy |Ideiglenes Lelket| kap, átalakítja
+    egy részüket |Tűzerővé| vagy |Lélekké|.
+  Name: Azonnali Dimenziós Rés
+  Description: Mikor {OwnerName} |Ideiglenes Tűzerőt| vagy |Ideiglenes Lelket| kap,
+    átalakít {Level} pontot belőlük |Tűzerővé| vagy |Lélekké|.
+ReimuSilenceSe:
+  Name: '"Képzelet Pecsét -Csend-"'
+  Brief: Mikor elég kártyát lett húzó lépésen kívül húzva, sebzést okoz minden ellenfélnek.
+  Description: "Minden {Limit} kártyáért ami a húzó lépésen kívül lett húzva, {Damage}\
+    \ sebzést okoz minden ellenfélnek.\n{Count} kártya maradt."
+Grace:
+  Name: Isteni Szívesség
+  Description: '|Isteni Szívesség| egyszerre |Tűzerőnek| és |Léleknek| is számít,
+    valamint eltűnik, miután egy kártya vagy a |Varázskártya| kijátszódik.'
+  Brief: '|Isteni Szívesség| egyszerre |Tűzerőnek| és |Léleknek| is számít, valamint
+    eltűnik, miután egy kártya vagy a |Varázskártya| kijátszódik.'
+Burst:
+  Name: Kitörés
+  Description: "Mikor {PlayerName} |Kitörésbe| lép, {Mana} manát kap.\nMinden támadás\
+    \ {DamageRate} szoros sebzést okoz.\nA forduló végén, elveszti a hatást."
+  Brief: "Mikor {PlayerName} |Kitörésbe| lép, {Mana} manát kap.\nMinden támadás {DamageRate}\
+    \ szoros sebzést okoz.\nA forduló végén, elveszti a hatást."
+Concentration:
+  Name: Koncentráció
+  Brief: A következő pár |Túlhajtás| hatás nem kerül |Töltésbe|.
+  Description: A következő {Level} |Túlhajtás| hatás nem kerül |Töltésbe|.
+AutoQumobangSe:
+  Name: Őrjöngő Tisztító Pálca
+  Description: "{Level} kártyával többet húz minden húzó lépés során,\n{Count} forduló\
+    \ van hátra."
+  Brief: Több kártyát húz minden húzó lépés során a következő pár fordulóig.
+Charging:
+  Name: Töltés
+  Description: Mikor {PlayerName:d} {TriggerLevel} vagy több |Töltése| van, |Kitörésbe|
+    lép.
+  Brief: Mikor {PlayerName:d} {TriggerLevel} vagy több |Töltése| van, |Kitörésbe|
+    lép.
+BurstUpgrade:
+  Name: Végső Hajrá
+  Description: Megnöveli sebzésszorzót mikor |Kitörésben| van.
+  Brief: Megnöveli sebzésszorzót mikor |Kitörésben| van.
+BurstDrawSe:
+  Name: Sebességpárbaj
+  Description: Mikor |Kitörésbe| lép, húz {Level} kártyát.
+  Brief: Kártyákat húz, mikor |Kitörésbe| lép.
+SolarSystemSe:
+  Name: Csillagda Napja
+  Description: '{PlayerName} fordulója elején, kap {Level} |Töltést|.'
+  Brief: '{PlayerName} fordulója elején, kap {Level} |Töltést|.'
+LearnAstrologySe:
+  Name: Csillagjóstan
+  Description: '{PlayerName} fordulója elején, ha kevesebb mint {Level} |Csillagjóslás|
+    van a kézben, kézbe tesz {Level} |Csillagjóslást|.'
+  Brief: '{PlayerName} fordulója elején, ha kevesebb mint egy mennyiség |Csillagjóslás|
+    van a kézben, kézbe tesz annyi |Csillagjóslást|.'
+PotionJungleSe:
+  Name: Fluoreszkáló Erdő
+  Description: '{PlayerName} forudulója végén, a dobó halomba tesz |{Level} Instabil
+    Főzetet|.'
+  Brief: '{PlayerName} forudulója végén, a dobó halomba tesz néhány |Instabil Főzetet|.'
+ScryBlockSe:
+  Brief: Mikor {PlayerName} |jósol|, kap |Blokkolást|.
+  Name: Megfontoltság
+  Description: Mikor {PlayerName} |jósol|, kap {Level} |Blokkolást|.
+PotionBaseDamageSe:
+  Description: Az |Instabil Főzetek| {Level} ponttal többet sebeznek.
+  Brief: Az |Instabil Főzetek| sebzése meg van növelve.
+  Name: Robbanékony Összetevők
+MasterOfCollectionSe:
+  Name: A Gyűjtögetés Mestere
+  Brief: Mikor egy kártya |Visszatartódik|, csökkenti a költségét véletlen manával
+    ebben a csatában.
+  Description: Mikor egy kártya |Visszatartódik|, csökkenti a költségét {Level} véletlen
+    manával ebben a csatában.
+UpgradePotionSe:
+  Description: '{PlayerName} fordulója végén, megnöveli az |Instabil Főzetek| általi
+    sebzést {Level} ponttal.'
+  Brief: '{PlayerName} fordulója végén, megnöveli az |Instabil Főzetek| általi sebzést
+    és a dobó halom nő.'
+  Name: Főzetfinomítás
+PotionDefenseSe:
+  Brief: Ebben a fordulóban, mikor egy |Instabil Főzet| kijátszódik, kap |Gátat|.
+  Description: Ebben a fordulóban, mikor egy |Instabil Főzet| kijátszódik, kap {Level}
+    |Gátat|.
+  Name: Lövellő Visszhang
+ChargingPotionSe:
+  Name: Radioaktív Elemek
+  Description: Mikor egy |Instabil Főzet| kijátszódik, kap {Level} |Töltést|.
+  Brief: Mikor egy |Instabil Főzet| kijátszódik, kap|Töltést|.
+SplitPotionSe:
+  Description: Az |Instabil Főzetek| {Level} alkalommal többször okoznak sebzést.
+  Brief: Az |Instabil Főzetek| több célpontnak is okoznak sebzést.
+  Name: Kettős Molekula
+TimeAuraSe:
+  Name: Idő Impulzus
+  Description: "{PlayerName} fordulója végén, {Level} sebzést okoz minden ellenfélnek.\n\
+    Elveszt egy szintet minden így megsebzett ellenfél után."
+  Brief: "{PlayerName} fordulója végén, sebzést okoz minden ellenfélnek.\nElveszt\
+    \ egy szintet minden így megsebzett ellenfél után."
+GainKnifeSe:
+  Name: Csillagos Kardtánc
+  Description: '{PlayerName} fordulója elején, kézbe tesz {Level} |Dobókést|.'
+  Brief: '{PlayerName} fordulója elején, kézbe tesz néhány |Dobókést|.'
+PerfectServantUSe:
+  Name: További Megoldások
+  Description: '{OwnerName} következő fordulója elején, kap {Level} {Mana} manát és
+    húz {Level} kártyát.'
+  Brief: '{OwnerName} következő fordulója elején, {Mana} manát kap és kártyákat húz.'
+SakuyaInvestigateSe:
+  Description: '{PlayerName} extra fordulója elején, {Level} |Rögzítést| tesz minden
+    ellenfélre.'
+  Brief: '{PlayerName} extra fordulója elején, |Rögzítést| tesz minden ellenfélre.'
+  Name: Időmegállító Nyomozó
+BladePowerSe:
+  Name: Káprázatos Vágta
+  Brief: "Mikor egy |Dobókés| kijátszódik, kézbe tesz véletlen támadás kártyát.\n\
+    |Ideiglenesen| {Mana} manába {Level:plural one='kerül' other='kerülnek'}, és |Száműz|,\
+    \ |Éteri| van {Level:plural one='rajta' other='rajtuk'}."
+  Description: "Mikor egy |Dobókés| kijátszódik, kézbe tesz {Level} véletlen támadás\
+    \ kártyát.\n|Ideiglenesen| {Mana} manába {Level:plural one='kerül' other='kerülnek'},\
+    \ és |Száműz|, |Éteri| van {Level:plural one='rajta' other='rajtuk'}."
+PerfectServantWSe:
+  Name: Útra Készen
+  Brief: '{OwnerName} következő húzó lépése után, minden kártya a kézben |Ideiglenesen|
+    valami véletlen manával kevesebbe kerül.'
+  Description: '{OwnerName} következő húzó lépése után, minden kártya a kézben {Level}
+    véletlen manával kevesebbe kerül.'
+EvilMaidSe:
+  Name: Az Ördög Cselédje
+  Brief: A támadások kétszeres sebzést okoznak a következő pár fordulóig.
+  Description: '{OwnerName} támadásai kétszeres sebzést okoznak a következő {Level}
+    fordulóig.'
+MihuanJackSe:
+  Brief: '{PlayerName} fordulója elején, kap |Időimpulzust|.'
+  Name: 'Jack az Időtolvaj'
+  Description: '{PlayerName} fordulója elején, kap {Level} |Időimpulzust|.'
+StopTimeSe:
+  Brief: Mikor {PlayerName} fordulója véget ér, megtart néhány véletlen elköltetlen
+    manát, ahelyett hogy eldobná.
+  Name: Fagyott Idő
+  Description: Mikor {PlayerName} fordulója véget ér, megtart {Level} véletlen elköltetlen
+    manát, ahelyett hogy eldobná.
+SakuyaKillerSe:
+  Name: Metsző a Ködben
+  Description: '{PlayerName} fordulója végén, és mikor egy ellenfél legyőzetik, a
+    húzó halomba tesz |{Level} Dobókést|.'
+  Brief: '{PlayerName} fordulója végén, és mikor egy ellenfél legyőzetik, a húzó halomba
+    tesz egy |Dobókést|.'
+SilverBladeSe:
+  Description: Miután egy támadás kártya kijátszódik, kap {Level} |Gátat|.
+  Brief: Miután egy támadás kártya kijátszódik, kap néhány |Gátat|.
+  Name: Ezüst Dimenzió
+SpecialClockSe:
+  Name: Különleges Stopperóra
+  Brief: '{PlayerName} fordulója elején, kiválaszt néhány kártyát és eldobja őket,
+    majd ugyanannyit húz.'
+  Description: '{PlayerName} fordulója elején, kiválaszt legfeljebb {Level} kártyát
+    és eldobja őket, majd ugyanannyit húz.'
+LunaClockSe:
+  ExtraDescription: "{PlayerName} támadásai nem sebeznek ebben a fordulóban.\n{SelfName}\
+    \ az tétlen és el fog tűnni miután ez a forduló véget ér."
+  Name: Tér-Idő Szakadás
+  Description: '{PlayerName} támadásai nem sebeznek ebben a fordulóban.'
+  Brief: '{PlayerName} támadásai nem sebeznek ebben a fordulóban.'
+DrawPhaseAddKnife:
+  Name: Fordulókezdéskor |Késeket| kap húzott kártyák helyett.
+  ExtraDescription: "Átlépi a fordulókezdés kártyahúzó lépését és {Limit} |Kést| tesz\
+    \ a kézbe helyette.\n{SelfName} az tétlen és el fog tűnni miután ez a forduló\
+    \ véget ér."
+  Description: Átlépi a fordulókezdés kártyahúzó lépését és {Limit} |Kést| tesz a
+    kézbe helyette.
+  Brief: Átlépi a fordulókezdés kártyahúzó lépését és néhány |Kést| tesz a kézbe helyette.
+SenluoJiejieSe:
+  Name: Összesített határ
+  Description: '{OwnerName} következő fordulója elején, felrobbantja az összes |Gátját|.'
+  Brief: '{OwnerName} következő fordulója elején, felrobbantja az összes |Gátját|.'
+ReimuGraceSe:
+  Description: '{PlayerName} következő fordulója elején, kap {Level} |Isteni Szívességet|.'
+  Name: Hakurei Oltalma
+  Brief: '{PlayerName} következő fordulója elején, kap |Isteni Szívességet|.'
+ReimuEvilTerminatorSe:
+  Name: Írtó Ász
+  Description: Mikor egy ellenfél legyőzetik, {Mana} manát kap.
+  Brief: Mikor egy ellenfél legyőzetik, manát kap.
+PoisonPotionSe:
+  Name: Boszorkány Üstje
+  Brief: Mikor egy |Instabil Főzet| kijátszódik, |Mérget| tesz a célpontjára.
+  Description: Mikor egy |Instabil Főzet| kijátszódik, {Level} |Mérget| tesz a célpontjára.
+ColdPotionSe:
+  Name: Hűtőközeg
+  Description: Az |Instabil Főzetek| |Hideget| is tesznek a célpontjukra.
+  Brief: Az |Instabil Főzetek| |Hideget| is tesznek a célpontjukra.
+EvilMaidDoubleAttack:
+  Name: Az Ördög Ereje
+  Description: Megduplázza {PlayerName} támadási sebzését. ({Duration} forduló van
+    hátra.)
+  Brief: Megduplázza {PlayerName} támadási sebzését egy bizonyos számú fordulóra.
+ClockCorpseSe:
+  Name: Halál Órája
+  Description: Kártyát nem lehet húzni a húzó lépésen kívül ebben a fordulóban.
+  Brief: Kártyát nem lehet húzni a húzó lépésen kívül ebben a fordulóban.
+  ExtraDescription: "Kártyát nem lehet húzni a húzó lépésen kívül ebben a fordulóban.\n\
+    {SelfName} az tétlen és el fog tűnni miután ez a forduló véget ér."
+MinengZhuruSe:
+  Description: A kézben lévő, megidézett |Csapattárs| kártyák passzív hatásai további
+    {Level} alkalommal hatnak.
+  Brief: A kézben lévő, megidézett |Csapattárs| kártyák passzív hatásai további alkalmakkal
+    hatnak.
+  Name: Elme Energia Injekció
+TimeMagicSe:
+  Description: "{PlayerName} extra fordulója elején, választ és kézbe tesz {Level}\
+    \ kártyát a {Limit} |p:teljesen véletlen| nem-Közönséges kártya közül. A {Level:plural\
+    \ one='kártyán' other='kártyákon mind'} |Száműz| és |Éteri| van és bármilyen manával\
+    \ ki lehet fizetni a {Level:plural one='költségét' other ='költségüket'}, amely\
+    \ csökkentve van {Mana} manával.\n"
+  Name: Időmágia
+ForeverCoolSe:
+  Description: "Mikor egy |Csapattárs| |a:Aktív Készsége| vagy |u:Végső Készsége|\
+    \ kijátszódik, |Hideget| tesz {Level:plural one='egy' other='%'} véletlen ellenfélre.\n\
+    Mikor egy ellenfél |Hideget| kap, {Level} véletlen kézben lévő |Csapattárs| kártya\
+    \ kap 1 |Egységet|."
+  Name: Az Örökké Hűvös Évszak Képzelete
+  Brief: "Mikor egy |Csapattárs| |a:Aktív Készsége| vagy |u:Végső Készsége| kijátszódik,\
+    \ |Hideget| tesz néhány véletlen ellenfélre.\nMikor egy ellenfél |Hideget| kap,\
+    \ néhány véletlen kézben lévő |Csapattárs| kártya kap 1 |Egységet|."
+MoreFriendsSe:
+  Description: "{PlayerName} fordulója elején, kézbe tesz {Level} véletlen |Teammate|\
+    \ kártyát.\nAmin |Éteri| van és eltűnik {Level:plural one='róla' other='róluk'}\
+    \ miután kijátszód{Level:plural one='ik' other='nak'}."
+  Name: Társas Mágnes
+  Brief: "{PlayerName} fordulója elején, kézbe tesz néhány véletlen |Teammate| kártyát.\n\
+    Amin |Éteri| van és eltűnik róluk miután kijátszódnak."
+MaidFriendSe:
+  Description: '{SourceCardName} {Level} ponttal többet sebeznek.'
+  Name: Dobókés Edző
+  Brief: '{SourceCardName} többet sebeznek.'
+NextTurnPassion:
+  Brief: '{PlayerName} a következő fordulója elején |Szenvedélybe| lép, és kártyákat
+    húz.'
+  Name: Következő Fordulóbeli Szenvedély
+  Description: '{PlayerName} a következő fordulója elején |Szenvedélybe| lép, és húz
+    {Level} kártyát.'
+LunaticPassionSe:
+  Description: "|Szenvedély| sebzésszorzója {Percentage}%-ra változik.\nMikor {PlayerName}\
+    \ |Szenvedélyben| van, a támadás kártyákból származó sebzés |Pontos|."
+  Name: Őrült Szerelem
+  Brief: "|Szenvedély| sebzésszorzója {Percentage}%-ra változik.\nMikor {PlayerName}\
+    \ |Szenvedélyben| van, a támadás kártyákból származó sebzés |Pontos|."
+MeihongFireSe:
+  Brief: "{PlayerName} fordulója végén, sebzést okoz minden ellenfélnek.\nEz akkor\
+    \ is megtörténik, mikor egy |Szerencsétlenség| vagy Státusz kártya húzódik."
+  Description: "{PlayerName} fordulója végén, {Level} sebzést okoz minden ellenfélnek.\n\
+    Ez akkor is megtörténik, mikor egy |Szerencsétlenség| vagy Státusz kártya húzódik."
+  Name: Elszabadult Pokol
+ButterflyDreamSe:
+  Brief: "{PlayerName} fordulója elején, a húzó halom tetejére tesz néhány |p:teljesen\
+    \ véletlen| Ritka kártyát.\n|Újratölt|, |Száműz| és |Éteri| van rajtuk és bármilyen\
+    \ színű manával ki lehet fizetni a költségüket."
+  Description: "{PlayerName} fordulója elején, a húzó halom tetejére tesz {Level}\
+    \ |p:teljesen véletlen| Ritka kártyát.\n|Újratölt|, |Száműz| és |Éteri| van {Level:plural\
+    \ one='rajta' other='rajtuk'} és bármilyen színű manával ki lehet fizetni a {Level:plural\
+    \ one='költségét' other='költségüket'}."
+  Name: A Pillangó Álom
+PaidTdm:
+  Name: Ingyen Újratöltés
+  Description: '{OwnerName} már fizetett!'
+  Brief: '{OwnerName} már fizetett!'
+MoodPeace:
+  Brief: "|Derűből| kilépve, {PlayerName} {Mana} manát kap.\n|Derű| az egy |Elmeállapot|,\
+    \ melyből {PlayerName:d} egyszerre csak egy lehet."
+  Name: Derű
+  Description: "|Derűből| kilépve, {PlayerName} {Mana} manát kap.\n|Derű| az egy |Elmeállapot|,\
+    \ melyből {PlayerName:d} egyszerre csak egy lehet."
+MoodEpiphany:
+  Name: Fúga
+  Brief: "Míg |Fúgában| van, {PlayerName} {Mana} manát kap minden egyes kijátszott\
+    \ kártyáért.\n{PlayerName} fordulója végén, vagy mikor {Count} kártya kijátszódott,\
+    \ kilép a |Fúgából|.\n|Fúga| az egy |Elmeállapot|, melyből {PlayerName:d} egyszerre\
+    \ csak egy lehet."
+  Description: "Míg |Fúgában| van, {PlayerName} {Mana} manát kap minden egyes kijátszott\
+    \ kártyáért.\n{PlayerName} fordulója végén, vagy mikor {Count} kártya kijátszódott,\
+    \ kilép a |Fúgából|.\n|Fúga| az egy |Elmeállapot|, melyből {PlayerName:d} egyszerre\
+    \ csak egy lehet."
+PassionDrawSe:
+  Name: Epekedés
+  Description: Mikor {PlayerName} |Szenvedélybe| lép, húz {Level} kártyát.
+  Brief: Mikor {PlayerName} |Szenvedélybe| lép, kártyákat húz.
+Tired:
+  Description: Csak {Limit} kártya játszható ki ebben a fordulóban. ({Count} maradt.)
+  ExtraDescription: "Csak {Limit} kártya játszható ki ebben a fordulóban. ({Count}\
+    \ maradt.)\n{SelfName} az tétlen és el fog tűnni miután ez a forduló véget ér."
+  Name: Fáradtság
+GainInspirationSe:
+  Name: Határtalan Ihlet
+  Description: "{PlayerName} fordulója végén, a húzó halomba tesz {Level} |Heuréka!-t|.\n"
+  Brief: "{PlayerName} fordulója végén, a húzó halomba tesz néhány |Heuréka!-t|.\n"
+MoodChangeBlockSe:
+  Description: Mikor {PlayerName} |Elmeállapotot| vált, kap {Level} |Blokkolást|.
+  Brief: Mikor {PlayerName} |Elmeállapotot| vált, |Blokkolást| kap.
+  Name: A.T. Erőtér
+SelfControlSe:
+  Name: Önkontroll
+  Description: '{PlayerName} fordulója végén, kap {Level} |Tűzerőt|, ha |Szenvedélyben|
+    van, vagy {Count} |Blokkolást|, ha |Derűben|.'
+  Brief: '{PlayerName} fordulója végén, kap |Tűzerőt|, ha |Szenvedélyben| van, vagy
+    |Blokkolást|, ha |Derűben|.'
+CloseEyeSe:
+  Name: Csukott Szem
+  Description: "Ellenfél szándéka ismeretlen.\nMaradék forduló: {Level}"
+  Brief: Ellenfél szándéka ismeretlen egy ideig.
+KoishiUltimateSe:
+  Name: Igazi Én Ébredése
+  Description: '{PlayerName} fordulója elején, azonnal eljátsza a húzó halom legfelső
+    {Level} kártyáját.'
+  Brief: '{PlayerName} fordulója elején, azonnal eljátsza a húzó halom legfelső pár
+    kártyáját.'
+BailianBlackSe:
+  Brief: Minden védelem, készség és Státusz kártyán |Száműz| van. A költségük {Mana}
+    manára csökken.
+  Name: Fogadd be a Sötétséget
+  Description: Minden védelem, készség és Státusz kártyán |Száműz| van. A költségük
+    {Mana} manára csökken.
+MeihongPowerSe:
+  Name: Az Örök Láng
+  Description: "PlayerName fordulója elején, kap {Level} |Tűzerőt|.\nA csata végén,\
+    \ ha {PlayerName} életereje kevesebb mint a fele, kap {Heal} életerőt."
+  Brief: "PlayerName fordulója elején, kap |Tűzerőt|.\nA csata végén, ha {PlayerName}\
+    \ életereje kevesebb mint a fele, kap életerőt."
+HuiyeManaSe:
+  Name: Bambuszvágó Története
+  Description: '{PlayerName} fordulója elején, kap {Count} véletlen manát; {Level}
+    ponttal növekedik minden fordulóban.'
+  Brief: '{PlayerName} fordulója elején, kap véletlen manát; növekedik egy kevéssel
+    minden fordulóban.'
+YouxiangMoonSe:
+  Name: Természet Gyöngyei
+  Description: '{PlayerName} fordulója elején, kap {Level} {Mana} manát.'
+  Brief: '{PlayerName} fordulója elején, kap {Mana} manát.'
+HuiyeTimeSe:
+  ExtraDescription: "Csak {Limit} kártya játszható ki ebben a fordulóban. ({Count}\
+    \ maradt.)\n{SelfName} az tétlen és el fog tűnni miután ez a forduló véget ér."
+  Name: Pillanatok Közt
+  Description: Csak {Limit} kártya játszható ki fordulónként. ({Count} maradt.)
+Cold:
+  Brief: "{OwnerName} fordulója elején {BaseDamage} életerőt veszít és eltűnik a hatás\
+    \ róluk.\nMikor |Hideget| tesznek rá, mégtöbb életet veszít {OwnerName}."
+  Description: "{OwnerName} fordulója elején {BaseDamage} életerőt veszít és eltűnik\
+    \ a hatás róluk.\nMikor |Hideget| tesznek rá, {OwnerName} {StackMultiply} szorzóval\
+    \ annyi életet veszít.\n({StackDamage} életet.)"
+  Name: Hideg
+ColdUp:
+  Description: A sebzésszorzó, mikor ismételten rákerül a |Hideg| meg van növelve
+    {Level} ponttal.
+  Name: Velőrázó Hideg
+  Brief: A sebzésszorzó, mikor ismételten rákerül a |Hideg| meg van növelve.
+FreezeBulletSe:
+  Description: "|Hideget| tesz a következő {Level} ellenfélre aki megtámadja {OwnerName:a}.\n\
+    Ez a hatás elvész {OwnerName} következő fordulója elején."
+  Name: Fagylövés
+FrostArmor:
+  Description: "{OwnerName} a fordulója elején, kap {Level} |Blokkolást| és elveszt\
+    \ 1 |Fagypáncélt|.\nMikor {OwnerName} megsebesül, elveszt 1 |Fagypáncélt|."
+  Brief: "Mikor {PlayerName} |Fagypáncélt| kap, annyi |Blokkolást| kap.\n{OwnerName}\
+    \ a fordulója elején, kap a szinttel egyenlő |Blokkolást| és elveszt 1 |Fagypáncélt|.\n\
+    Mikor {OwnerName} megsebesül, elveszt 1 |Fagypáncélt|."
+  Name: Fagypáncél
+IceMatrixSe:
+  Description: Mikor {PlayerName} |Hideget| tesz egy ellenfélre, kap {Level} |Fagypáncélt|.
+  Brief: Mikor {PlayerName} |Hideget| tesz egy ellenfélre, kap |Fagypáncélt|.
+  Name: Fagyott Mátrix
+DeepFreezeSe:
+  Name: Jégcsaptánc
+  Description: Mikor egy kék kártya kijátszódik, {PlayerName} kap {Level} |Ideiglenes
+    Tűzerőt|.
+  Brief: Mikor egy kék kártya kijátszódik, {PlayerName} kap |Ideiglenes Tűzerőt|.
+ExtraBlizzard:
+  Description: '{OwnerName} következő fordulója elején, {Damage} |Pontos| sebzést
+    okoz és |Hideget| tesz minden ellenfélre.'
+  Name: Hóvihar Közeledte
+  Brief: '{OwnerName} következő fordulója elején, |Pontos| sebzést okoz és |Hideget|
+    tesz minden ellenfélre.'
+ColdHeartedSe:
+  Description: "A |Jéglándzsa| háromszoros sebzést okoz olyan ellenfélnek, amin |Hideg|\
+    \ van.\n|Hidegvérű| eltűnik {OwnerName} fordulója végén."
+  Brief: "A |Jéglándzsa| háromszoros sebzést okoz olyan ellenfélnek, amin |Hideg|\
+    \ van.\n|Hidegvérű| eltűnik {OwnerName} fordulója végén."
+  Name: Hidegvérű
+FriendDrawSe:
+  Name: Kerti Kiruccanás
+  Description: "Mikor egy |Csapattárs| |a:Aktív Készsége| vagy |u:Végső Készsége|\
+    \ kijátszódik, húz {Level} kártyát.\nMikor egy |u:Végső Készség| aktiválódik,\
+    \ {Level} véletlen manát ad."
+  Brief: "Mikor egy |Csapattárs| |a:Aktív Készsége| vagy |u:Végső Készsége| kijátszódik,\
+    \ húz néhány kártyát.\nMikor egy |u:Végső Készség| aktiválódik, véletlen manát\
+    \ ad."
+FrozenThroneSe:
+  Name: Fagyott Trón
+  Description: "{PlayerName} fordulója elején, ha {Level:plural one='nincs |Jéggolyó|'\
+    \ other='kevesebb mint % |Jéggolyó| van'} a kézben, kipótolja, hogy a kézben annyi\
+    \ legyen."
+  Brief: '{PlayerName} fordulója elején, ha nincs egy mennyiségű |Jéggolyó| a kézben,
+    kipótolja, hogy a kézben annyi legyen.'
+SummerFlowerSe:
+  Description: '{SourceCardName} {Level} ponttal többet sebez.'
+  Brief: '{SourceCardName} többet sebez.'
+  Name: Nyárközépi Virágzás
+MaxHandSe:
+  Name: Tündérgyár
+  Description: Maximum kézméret megnövelve {MaxHand} kártyára.
+  Brief: Maximum kézméret megnövelve {MaxHand} kártyára.
+MoodPassion:
+  ExtraDescription: "Míg {PlayerName} |Szenvedélyben| van, {AttackPercentage} ponttal\
+    \ több támadási sebzést okoz és\n{Percentage}%-al többet kap.\n|Szenvedély| az\
+    \ egy |Elmeállapot|, melyből {PlayerName:d} egyszerre csak egy lehet."
+  Name: Szenvedély
+  Description: "Míg {PlayerName} |Szenvedélyben| van, {Percentage}%-al több támadási\
+    \ sebzést kap és okoz.\n|Szenvedély| az egy |Elmeállapot|, melyből {PlayerName:d}\
+    \ egyszerre csak egy lehet."
+  Brief: "Míg {PlayerName} |Szenvedélyben| van, {Percentage}%-al több támadási sebzést\
+    \ kap és okoz.\n|Szenvedély| az egy |Elmeállapot|, melyből {PlayerName:d} egyszerre\
+    \ csak egy lehet."
+UpgradePeace:
+  Name: Éntelenség
+  Description: Megnöveli a |Derűből| kapott mana mennyiségét.
+  Brief: Megnöveli a |Derűből| kapott mana mennyiségét.
+Inspiration:
+  Brief: Mikor {PlayerName:d} {TriggerLevel} pontnál több |Ihlete| van, |Fúgába| lép.
+  Name: Ihlet
+  Description: Mikor {PlayerName:d} {TriggerLevel} pontnál több |Ihlete| van, |Fúgába|
+    lép.
+NextTurnLoseGame:
+  Name: Következő Fordulóban Veszt
+  Brief: Elveszti a játékot a következő fordulóban.
+  Description: Elveszti a játékot a következő fordulóban.
+MoreDraw:
+  Name: Tanár Odaadása
+  Description: '{Level} kártyával többet húz a húzó lépés során.'
+  Brief: Több kártyát húz a húzó lépés során.
+UseCardToLoseGame:
+  Brief: Elveszti a játékot miután kijátszik még néhány kártyát.
+  Name: Rövid Élettartam
+  Description: Elveszti a játékot miután kijátszik még {Count} kártyát.
+GrimoireStudySe:
+  Name: Sötét Kötet
+  Description: '{OwnerName} fordulója végén, kézbe tesz egy |Szivárványt|.'
+  Brief: '{OwnerName} fordulója végén, kézbe tesz egy |Szivárványt|.'
+DreamExpressSe:
+  Description: '{PlayerName} fordulója végén, |Álmod| {Level} kártyát, majd kétszer
+    akkora sebzést okoz minden ellenfélnek, mint az |Álmodott| kártyák összköltsége'
+  Name: Álom Expressz
+RangziFanshuSe:
+  Name: Édes Édesburgonya
+  Description: Ezután a csata után, kap {Level} életerőt.
+  Brief: Egy bizonyos mennyiségű életerőt kap a csata végén.
+BrokenTimelineSe:
+  Name: Törött Idővonal
+  Brief: '{PlayerName} következő fordulója elején, nem kap manát a manabázisból.'
+  ExtraDescription: "{PlayerName} következő fordulója elején, nem kap manát a manabázisból.\n\
+    {SelfName} az tétlen és el fog tűnni miután ez a forduló véget ér."
+  Description: '{PlayerName} következő fordulója elején, nem kap manát a manabázisból.'
+DangerousMagicianSe:
+  Name: Veszélyes Bűvész
+  Description: Mikor egy |Dobókés| kijátszódik, {PlayerName} kap {Level} |Időimpulzust|.
+  Brief: Mikor egy |Dobókés| kijátszódik, {PlayerName} kap néhány |Időimpulzust|.
+AutoKnifeSe:
+  Name: Átkozott Ezüstkés
+  Description: Minden |Dobókés| |Önműködően Száműz|.
+  Brief: Minden |Dobókésnek| |Önműködő Száműze| van.
+KnifeDamageUpSe:
+  Description: A |Dobókések| {Level} ponttal többet sebeznek.
+  Brief: A |Dobókések| többet sebeznek.
+  Name: Hajtó Ezüst
+NextTurnColdAll:
+  Name: Közeleg a Tél
+  Description: '{OwnerName} következő fordulójának elején, |Hideget| tesz minden ellenfélre
+    {Level} alkalommal.'
+  Brief: '{OwnerName} következő fordulójának elején, |Hideget| tesz minden ellenfélre.'
+Immune:
+  Brief: '{OwnerName} nem veszthet életerőt.'
+  Name: Jégblokk
+  Description: '{OwnerName} nem veszthet életerőt {Duration} fordulóig.'
+FairyTreeSe:
+  Name: Tündérlak
+  Description: Mikor egy |Csapattárs| megidézetik egy |Csapattárs| kártya kijátszásával,
+    {Level} |Blokkolást| ad.
+  Brief: Mikor egy |Csapattárs| megidézetik egy |Csapattárs| kártya kijátszásával,
+    |Blokkolást| ad.
+ExtraDraw:
+  Name: Tündér Ész
+  Description: '{OwnerName} fordulója elején, {Level} kártyával többet húz.'
+  Brief: '{OwnerName} fordulója elején, néhány kártyával többet húz.'
+WhiteWorldSe:
+  Name: Tiszta Fehér Világ
+  Description: '{PlayerName} fordulója elején, |Hideget| tesz minden ellenfélre {Level}
+    alkalommal.'
+  Brief: '{PlayerName} fordulója elején, |Hideget| tesz minden ellenfélre.'
+StarFriendSe:
+  Name: Mint a Csillagok az Égen
+  Description: Mikor {SourceCardName} sebzést okoz, {Level} |Ráközelítést| tesz az
+    ellenfélre.
+  Brief: Mikor {SourceCardName} sebzést okoz, |Ráközelítést| tesz az ellenfélre.
+KoishiDnaSe:
+  Description: '{PlayerName} fordulója elején, kézbe tesz {Level} |DNS Másolatot|.'
+  Brief: '{PlayerName} fordulója elején, kézbe tesz néhány |DNS Másolatot|.'
+  Name: DNS Hibája
+UpgradeAllHandSe:
+  Name: Pszichés Zár
+  Description: '{PlayerName} következő fordulója elején, |Felfejleszti| a kéz összes
+    kártyáját.'
+  ExtraDescription: "{PlayerName} következő fordulója elején, |Felfejleszti| a kéz\
+    \ összes kártyáját.\n{SelfName} az tétlen és el fog tűnni miután ez a forduló\
+    \ véget ér."
+  Brief: '{PlayerName} következő fordulója elején, |Felfejleszti| a kéz összes kártyáját.'
+KoishiPhoneSe:
+  Brief: "Mikor egy támadás kártya kijátszódik, |Rákövető Támadásokat| indít.\nHa\
+    \ nincs |Rákövető| kártya a húzó halomban, |Csörög a Fón| lesz |Rákövetőnek| használva."
+  Name: Ijesztően Édes Hívás
+  Description: "Mikor egy támadás kártya kijátszódik, {Level} |Rákövető Támadást|\
+    \ indít.\nHa nincs |Rákövető| kártya a húzó halomban, |Csörög a Fón| lesz |Rákövetőnek|\
+    \ használva."
+YukariFlyObjectSe:
+  Brief: '{PlayerName} következő fordulója elején, sebzést okoz a legmagasabb életerejű
+    ellenfélnek.'
+  Name: Szupersebességű Repülő
+  Description: '{PlayerName} következő fordulója elején, {Level} sebzést okoz a legmagasabb
+    életerejű ellenfélnek.'
+LoseSpiritSe:
+  Name: Elveszett Tollak Leple
+  Description: '{PlayerName} fordulója elején, elveszt {Level} |Lelket|.'
+  Brief: '{PlayerName} fordulója elején, |Lelket| veszít.'
+YonglinCardSe:
+  Description: '{PlayerName} fordulója végén, a húzó halomba tesz {Level} |Hamis Holdat|.'
+  Name: A Bezárkózott Bölcs
+  Brief: '{PlayerName} fordulója végén, a húzó halomba tesz néhány |Hamis Holdat|.'
+ShannvAbilitySe:
+  Brief: '{PlayerName} fordulója végén, |Mérget| tesz minden ellenfélre.'
+  Name: Megmagyarázhatatlan Láz
+  Description: '{PlayerName} fordulója végén, {Level} |Mérget| tesz minden ellenfélre.'
+ZhenmiaowanAttackSe:
+  Name: Hüvelyk Matyi Leszármazottja
+  ExtraDescription: Ebben a fordulóban, a készség kártyák költsége csökkentve van
+    {Mana} manával.
+  Description: Ebben a fordulóban, a készség kártyák költsége csökkentve van {Mana}
+    manával.
+  Brief: Ebben a fordulóban, a készség kártyák költsége csökkentve van {Mana} manával.
+KnifeTarget:
+  Name: Célba Véve
+  Description: A |Dobókések| {OwnerName:a} veszik célba mikor kijátszódnak.
+  Brief: A |Dobókések| {OwnerName:a} veszik célba.
+ModuoluoFireSe:
+  Name: Ena Tüze
+  Description: Mikor egy <sprite="ManaSprite" name="P"> elköltődik, {Level} sebzést
+    okoz minden ellenfélnek.
+  Brief: Mikor egy <sprite="ManaSprite" name="P"> elköltődik, sebzést okoz minden
+    ellenfélnek.
+PrismriverSe:
+  Description: Mikor {PlayerName} egy mennyiségű manát kapna, helyette annyi <sprite="ManaSprite"
+    name="P"> manát kap.
+  Name: Prizmahangverseny
+  Brief: Átalakítja az összes csata során kapott manát <sprite="ManaSprite" name="P">
+    manává.
+MoonWorldSe:
+  Description: '{PlayerName} fordulója elején, {Level} véletlen kártya a kézben |Tisztát|
+    kap.'
+  Name: Tiszta Világ
+  Brief: '{PlayerName} fordulója elején, néhány véletlen kártya a kézben |Tisztát|
+    kap a csata végéig, törölve a színes költségüket.'
+YouxiangWakeSe:
+  ExtraDescription: '{PlayerName} következő fordulója elején, kap {Level} |Tűzerőt|
+    és a húzó halomból kézbe vesz {Limit} véletlen támadás kártyát. Ez a kártya |Ideiglenesen|
+    {Mana} manába kerül.'
+  Description: "{PlayerName} {Count:plural one='következő' other='ezt követő %.'}\
+    \ fordulójában, kap {Level} |Tűzerőt| és {Limit} véletlen támadás kártyát vesz\
+    \ a húzó halomból a kézbe. |Ideiglenesen| {Mana} manába {Limit:plural one='kerül'\
+    \ others='kerülnek'}."
+  Brief: Néhány forduló múlva, kap |Tűzerőt| és egy véletlen támadás kártyát vesz
+    a húzó halomból a kézbe. |Ideiglenesen| {Mana} manába kerül.
+  Name: Koránkelő
+TianziRockSe:
+  Brief: Mikor {OwnerName} támadási sebzést szenvedne, csökkenti azt.
+  Description: Mikor {OwnerName} támadási sebzést szenvedne, {Level} értékkel csökkenti
+    azt.
+  ExtraDescription: "Mikor {OwnerName} támadási sebzést szenvedne, {Level} értékkel\
+    \ csökkenti azt.\n{OwnerName} nem kaphat |Ráközelítés| hatást."
+  Name: Bevehetetlen!
+CatchGoblinSe:
+  Brief: '{OwnerName} 33%-al kevesebb sebzést szenved és 50<sprite="Point" name="Gold">
+    aranyat dob mikor legyőzetik.'
+  Name: Fortuna Próbája
+  Description: '{OwnerName} 33%-al kevesebb sebzést szenved és 50<sprite="Point" name="Gold">
+    aranyat dob mikor legyőzetik.'
+BailianMagicSe:
+  Description: Ebben a fordulóban, a következő {Level} kijátszott |Képesség| kártya
+    kétszer lesz kijátszva.
+  Name: Ördög Szózata
+  Brief: Ebben a fordulóban, a következő néhány kijátszott |Képesség| kártya kétszer
+    lesz kijátszva.
+TiangouOrderSe:
+  Description: Mikor {OwnerName} támadási sebzést szenved, {PlayerName} {Level} |Blokkolást|
+    kap.
+  Brief: Mikor {OwnerName} támadási sebzést szenved, {PlayerName} |Blokkolást| kap.
+  Name: Nagy Tengu Rendelete
+SeeFengshuiSe:
+  Brief: "{PlayerName} fordulója elején, |Jósol|.\nMikor egy védelem kártya eldobódik\
+    \ |Jósolás| közben, |Blokkolást| ad."
+  Name: Feng Shui Manipuláció
+  Description: "{PlayerName} fordulója elején, |Jósol| {Scry} kártyát.\nMikor egy\
+    \ védelem kártya eldobódik |Jósolás| közben, {Block} |Blokkolást| ad."
+RainbowMarketSe:
+  Name: Holdi Szivárványpiac
+  Description: Mikor egy kártya |Száműzetik|, kézbe tesz {Level} véletlen kártyát
+  Brief: Mikor egy kártya |Száműzetik|, kézbe tesz néhány véletlen kártyát.
+KokoroDanceSe:
+  Description: Mikor egy ellenfél |Gyengítést| kap, {PlayerName} {Level} sebzést okoz
+    neki.
+  Name: Üres Maszkok Tánca
+  Brief: Mikor egy ellenfél |Gyengítést| kap, {PlayerName} sebzést okoz neki.
+YachieDefendSe:
+  Name: Teknőspokol
+  Description: "Megakadályozza a következő {Level} alkalommal, hogy {OwnerName} életerőt\
+    \ vesztítsen.\nHa a sebzés forrása egy ellenfél, akkor az ellenfél annyi életerőt\
+    \ veszít, mint amennyit {OwnerName} vesztett volna."
+  Brief: "Megakadályozza a következő alkalommal, hogy {OwnerName} életerőt veszítsen.\n\
+    Ha a sebzés forrása egy ellenfél, akkor az ellenfél annyi életerőt veszít, mint\
+    \ amennyit {OwnerName} vesztett volna."
+BlackPoisonSe:
+  Brief: Mindig mikor {PlayerName} blokkolatlan sebzést okoz egy ellenfélnek, |Mérget|
+    tesz arra az ellenfélre.
+  Name: Tánc a Sötétben
+  Description: Mindig mikor {PlayerName} blokkolatlan sebzést okoz egy ellenfélnek,
+    {Level} |Mérget| tesz arra az ellenfélre.
+MeilingAbilitySe:
+  Name: Erős Szivárávány Ököl
+  Description: '{PlayerName} kétszer annyi |Tűzerőt| és |Ideiglenes Tűzerőt| kap.'
+  Brief: '{OwnerName} kétszer annyi |Tűzerőt| és |Ideiglenes Tűzerőt| kap.'
+YonglinUpgradeSe:
+  Brief: '{PlayerName} fordulója elején, |Felfejlesz| néhány véletlen kártyát a kézben.'
+  Description: '{PlayerName} fordulója elején, |Felfejlesz| {Level} véletlen kártyát
+    a kézben.'
+  Name: Holdi Nyúl Füstölő
+YinyangQueenSe:
+  Brief: Minden |Jin-Jang Gömb| hatása megszorzódik.
+  Name: Misumaru, Bölcs Barkács
+  Description: Az összes |Jin-Jang Gömb| hatása {Level} alkalommal megszorzódik.
+RinDrawSe:
+  Description: Mikor egy Státusz kártya kihúzódik, húz {Level} kártyát.
+  Brief: Mikor egy Státusz kártya kihúzódik, kártyákat húz.
+  Name: Lélek Megbízás
+HekaHellRainSe:
+  Description: "{OwnerName} fordulója végén, {Level} sebzést okoz minden ellenfélnek\
+    \ minden egyes fordulóban kijátszott kártyáért.\n(Felgyűlt sebzés: {Count})"
+  Name: Pokolzápor
+  Brief: '{OwnerName} fordulója végén, sebzést okoz minden ellenfélnek minden egyes
+    fordulóban kijátszott kártyáért.'
+MeilingWaterSe:
+  Name: Sarokba Szorult
+  Description: '{OwnerName} fordulója elején, elveszt {Level} életerőt.'
+  Brief: '{OwnerName} fordulója elején, életerőt veszít.'
+ZhenmiaowanAbilitySe:
+  Name: A Kalapács Varázsa
+  Description: A kártyák {Mana} manával kevesebbe kerülnek.
+  Brief: A kártyák {Mana} manával kevesebbe kerülnek.
+YukariFriendSe:
+  Name: Káprázat Határa
+  Brief: '{PlayerName} fordulója elején, kézbe tesz néhány véletlen háromszínű semleges
+    kártyát. |Ideiglenesen| {Mana} manába kerülnek és |Éteri| van rajtuk.'
+  Description: "{PlayerName} fordulója elején, kézbe tesz {Level} véletlen háromszínű\
+    \ semleges kártyát. |Ideiglenesen| {Mana} manába {Level:plural one='kerül' other='kerülnek'}\
+    \ és |Éteri| van {Level:plural one='rajta' other='rajtuk'}."
+CommonFireSe:
+  Brief: Mikor egy Közönséges kártya kijátszódik, {OwnerName} kap |Ideiglenes Tűzerőt|.
+  Name: Az Átlagosság Ereje
+  Description: Mikor egy Közönséges kártya kijátszódik, {OwnerName} kap {Level} |Ideiglenes
+    Tűzerőt|.
+TodayYesterdaySe:
+  Name: Gensokyo, Múlt és Jelen
+  Brief: Mikor {OwnerName} |Kitér| egy támadástól, |Tűzerőt| kap.
+  Description: Mikor {OwnerName} |Kitér| egy támadástól, {Level} |Tűzerőt| kap.
+JinziDoppelgangerSe:
+  Description: Az első {Level:plural one='' other='%'} {PlayerName} fordulója alatt
+    kijátszott kártya kétszer játszódik ki. ({Count} maradt.)
+  Brief: Az első {PlayerName} fordulója alatt kijátszott kártyák kétszer játszódnak
+    ki.
+  Name: Század Hasonmásai
+BailianFireSe:
+  Brief: "{PlayerName} fordulója elején, kézbe tesz néhány véletlen készség kártyát.\n\
+    |Ideiglenesen| {Mana} manába kerülnek és |Száműz|, |Éteri| van rajtuk."
+  Name: Hokkai Tüzei
+  Description: "{PlayerName} fordulója elején, kézbe tesz {Level} véletlen készség\
+    \ kártyát.\n|Ideiglenesen| {Mana} manába {Level:plural one='kerül' other='kerülnek'}\
+    \ és |Száműz|, |Éteri| van {Level:plural one='rajta' other='rajtuk'} ."
+SanaeSummonGodSe:
+  Name: Take-Minakata Idézése
+  Description: "{PlayerName} {Count:plural one='következő' other='ezt követő %.'}\
+    \ fordulójában kap {Level} |Tűzerőt| és |Lelket|."
+  Brief: Néhány forduló múlva, kap |Tűzerőt| és |Lelket|.
+  ExtraDescription: '{PlayerName} következő fordulójában kap {Level} |Tűzerőt| és
+    |Lelket|.'

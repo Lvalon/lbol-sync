@@ -6,4 +6,5 @@ namespace LBoL.EntityLib.PlayerUnits;
 [UsedImplicitly]
 public sealed class Cirno : PlayerUnit
 {
+	public override bool IsSteamRichPresenceCharacter => true;
 }

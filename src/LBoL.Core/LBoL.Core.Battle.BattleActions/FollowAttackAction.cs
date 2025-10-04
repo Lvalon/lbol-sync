@@ -50,6 +50,10 @@ public class FollowAttackAction : EventBattleAction<FollowAttackEventArgs>
 				Card card2 = Battle.RollCardsWithoutManaLimit(new CardWeightTable(RarityWeightTable.BattleCard, OwnerWeightTable.AllOnes, CardTypeWeightTable.CanBeLoot), 1, (CardConfig config) => (config.Keywords & Keyword.FollowCard) != 0).FirstOrDefault();
 				if (card2 != null)
 				{
+					if (Battle.UpgradeTempCardsLevel > 0 && card2.CanUpgradeAndPositive)
+					{
+						card2.Upgrade();
+					}
 					card2.IsPlayTwiceToken = true;
 					PlayCardAction play2 = new PlayCardAction(card2, Args.SourceSelector);
 					yield return CreatePhase("FollowAttack", () =>
@@ -61,7 +65,12 @@ public class FollowAttackAction : EventBattleAction<FollowAttackEventArgs>
 			}
 			else if (Battle.FollowAttackFillerLevel > 0)
 			{
-				PlayCardAction play3 = new PlayCardAction(Library.CreateCard<FollowAttackFiller>(), Args.SourceSelector);
+				FollowAttackFiller followAttackFiller = Library.CreateCard<FollowAttackFiller>();
+				if (Battle.UpgradeTempCardsLevel > 0 && followAttackFiller.CanUpgradeAndPositive)
+				{
+					followAttackFiller.Upgrade();
+				}
+				PlayCardAction play3 = new PlayCardAction(followAttackFiller, Args.SourceSelector);
 				yield return CreatePhase("FollowAttack", () =>
 				{
 					React(play3);

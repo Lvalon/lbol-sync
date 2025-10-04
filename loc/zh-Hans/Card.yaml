@@ -1126,7 +1126,7 @@ CleanRoom:
   Description: |-
     选择一张手牌丢弃。
     抽 {Value1} 张牌。
-    随机|升级| {Value2} 张手牌；如果丢弃的是|飞刀|，改为升级所有手牌。
+    随机|升级| {Value2} 张手牌；如果丢弃的是|飞刀|，改为|升级|所有手牌。
 
 ExileMagic:
   Name: 调换魔法
@@ -1935,6 +1935,21 @@ ClownpieceFriend:
   UpgradedExtraDescription1: '{FriendA}抽 {Value1} 张牌。'
   ExtraDescription2: '{FriendA2}获得{Mana}，将一张|疯狂|洗入弃牌堆。'
 
+DayaojingTdm:
+  Name: 冰沙店员大妖精
+  Description: '{FriendP}对随机敌人造成 {Damage} 点攻击伤害。'
+  ExtraDescription1: '{FriendA}将 {Value1} 张|雾之湖冰沙|加入手中。'
+  UpgradedExtraDescription1: '{FriendA}将 {Value1} 张|雾之湖冰沙|加入手中，|升级|其中的一张。'
+  ExtraDescription3: '{FriendU}获得 {Value2} 点|寒冰甲|，额外的|支援度|会提高等量的点数。'
+  FlavorText: 「准备好，我要对你扔雪球了！」
+
+SnowconeTdm:
+  Name: 雾之湖冰沙
+  Description: |-
+    造成 {Damage} 点伤害，命中时施加|寒冷|。
+    首次对一名敌人使用时，获得 {Value1} 点<sprite="Point" name="Gold">。
+  FlavorText: 「呃……这是什么味道？不是蓝莓味的！」
+
 KoishiAttackG:
   Name: 双生的螺旋
   Description: 造成 {Damage} 点伤害。
@@ -2252,7 +2267,7 @@ PerfectCrime:
   FlavorText: 你的「月之羽衣」很不错，但是下一秒它就是我的了。
 
 SelfControl:
-  Name: 掌控自我
+  Name: 自我完满
   Description: |-
     |抉择|：进入|热情|或|平静|。
     {PlayerName}的回合结束时：处于|热情|则获得 {Value1} 点|火力|；处于|平静|则获得 {Value2} 点|格挡|。
@@ -2431,20 +2446,36 @@ DollBlock:
   Name: 人形当身
   Description: (WIP) 
 
-DollFactory:
-  Name: 人形工坊
+StreetArt:
+  Name: 街头献艺
   Description: (WIP) 
 
 AutoHousework:
   Name: 家政自动化
   Description: (WIP) 
 
+DollFangzhen:
+  Name: 人形方阵
+  Description: (WIP) 
+
+DollFormation:
+  Name: 小小战团
+  Description: (WIP) 
+
+HailWeather:
+  Name: 冰雹的气质
+  Description: (WIP) 
+
 Qianqiang:
   Name: 萌萌大千枪
   Description: (WIP) 
 
-DollFangzhen:
-  Name: 人形方阵
+SacrificeBlock:
+  Name: 无情身代
+  Description: (WIP) 
+
+DollScry:
+  Name: 潜伏侦察
   Description: (WIP) 
 
 Zhendijianzao:
@@ -2455,8 +2486,24 @@ MansionNight:
   Name: 洋馆惊魂夜
   Description: (WIP) 
 
-DollFormation:
-  Name: 小小战团
+WitchOfLovePotion:
+  Name: 恋药的魔女
+  Description: (WIP) 
+
+MagicianMeeting:
+  Name: 魔法使集会
+  Description: (WIP) 
+
+DollFactory:
+  Name: 人形工坊
+  Description: (WIP) 
+
+KillerQueen:
+  Name: 杀手皇后
+  Description: (WIP) 
+
+WanderlandAlice:
+  Name: 不思议国的爱丽丝
   Description: (WIP) 
 
 DollFire:
@@ -3574,7 +3621,7 @@ ModuoluoFire:
   Description: 每当一点<sprite="ManaSprite" name="P">被支付时，对所有敌人造成 {Value1} 点伤害。
 
 Zhulianshen:
-  Name: 山神的注连绳
+  Name: 山神的庇佑
   Description: |-
     获得 {Block} 点|格挡|。
     获得 {Value1} 层|庇护|。
@@ -3877,7 +3924,7 @@ ToolVulnerable:
 ToolAttack:
   Name: 水枪
   Description: |-
-    造成 {Damage} 点伤害。
+    造成 {Damage} 点攻击伤害。
     |消耗品【{DeckCounter}】|
 
 ToolBlock:

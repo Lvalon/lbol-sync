@@ -1,6 +1,7 @@
 using System;
 using LBoL.Core;
 using LBoL.Core.Cards;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
 using UnityEngine;
@@ -93,12 +94,20 @@ public class UpgradeCardDialog : UiDialog<UpgradeCardContent>, IInputActionHandl
 
 	public void OnConfirm()
 	{
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			AudioManager.Button();
+		}
 		Result = DialogResult.Confirm;
 		Hide();
 	}
 
 	public void OnCancel()
 	{
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			AudioManager.Button(1);
+		}
 		Result = DialogResult.Cancel;
 		Hide();
 	}

@@ -5,6 +5,7 @@ using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Stations;
+using LBoL.Presentation.InputSystemExtend;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -197,6 +198,7 @@ public class MapNodeWidget : MonoBehaviour, IPointerEnterHandler, IEventSystemHa
 		{
 			AudioManager.Button();
 			Click?.Invoke();
+			EventSystem.current.SetSelectedGameObject(null);
 		}
 		else
 		{
@@ -221,10 +223,13 @@ public class MapNodeWidget : MonoBehaviour, IPointerEnterHandler, IEventSystemHa
 		if (Status == WidgetStatus.Active || Status == WidgetStatus.CrossActive)
 		{
 			ButtonActive = true;
-			return;
 		}
-		EndRootScaleTween();
-		ButtonActive = false;
+		else
+		{
+			EndRootScaleTween();
+			ButtonActive = false;
+		}
+		GetComponent<GamepadNavigationOrigin>().enabled = ButtonActive || Status == WidgetStatus.Visiting;
 	}
 
 	public void SetStatus(MapNode node)

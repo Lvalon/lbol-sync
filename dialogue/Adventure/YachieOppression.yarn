@@ -11,12 +11,12 @@ title: Main
 <<lEnemyName Yachie>>
 "Mighty Miss {getPlayerShortName()}, would you mind doing the matriarch of the Kiketsu Family a favor?" #line:0f9238b
 <<lEnemyName Yachie>>
-"The otter spirits smell some of the kappa's rogue drones. For the sake of the land, please deal with the issue as soon as you can~" #line:037c786
+"The otter spirits smell some of the kappa's rogue drones. For the sake of the land, please deal with the issue as soon as you can." #line:037c786
 <<optionRandomExhibit 1 {$enemyExhibit}>>
 <<optionCard 2 {$pressure}>>
 -> [Fight] Fight a phalanx of drones and get a random Rare Exhibit. #line:07acb62
     <<lPlayerName>>
-    "Huh? Uh, sure."\n(Why did I agree without knowing what the enemy is...) #line:098663c
+    "Huh? Uh, sure."\n(Why did I agree without knowing what the enemy is...?) #line:098663c
     <<bgmElite>>
     <<battle {$randomElite} false>>
     <<generateEliteEnemyRewards>>
@@ -30,10 +30,10 @@ title: Main
     -> [Accept] Gain Exhibit: |{getExhibitName($enemyExhibit)}|. #line:0e2d8d9
         <<gainExhibit {$enemyExhibit}>>
         <<lPlayerName>>
-        "Yes, ma'am! Please call me if you need something done again~" #line:08457aa
+        "Yes, ma'am! Please call me if you need something done again!" #line:08457aa
     -> [Decline] Nothing happens. #line:01fd35f
         <<lPlayerName>>
-        "I'll pass, I never ask for rewards when helping others." #line:04ee4ff
+        "I'll pass. I never ask for rewards when helping others." #line:04ee4ff
 -> [Refuse] Gain Misfortune: |{getCardName($pressure)}|. #line:09e89c0
     <<lPlayerName>>
     "W-would fighting them benefit me in any way?" #line:0e300a9
@@ -41,5 +41,5 @@ title: Main
     "The people of the surface are counting on you. Is it really wise to abandon them for your own selfishness?" #line:0f208e0
     <<gainCards {$pressure}>>
     <<lPlayerName>>
-    "I can't deny that..."\n(Usually I'd refute her, but for some reason I...) #line:0abbfc7
+    "I can't deny that..."\n(Usually I'd refute her, but for some reason, I...) #line:0abbfc7
 ===

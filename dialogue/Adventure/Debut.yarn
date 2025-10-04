@@ -49,12 +49,12 @@ title: Main
 <<rollBonus>>
 <<noWait>>
 <<lEnemyName Eirin>>
-<line-height=125%>"Feel free to take anything you need."\nChoose one |Advantage| (Passing the Bamboo Forest will bring additional options). #line:06f5f1b
+<line-height=125%>"Feel free to take anything you need."\nChoose one |Advantage| (Passing the Bamboo Forest will give additional options). #line:06f5f1b
 <<if hasClearBonus()>>
     <<if $twoColorStart>>
         <<optionActive 2 false>>
         <<varLine exchangeOption>>
-        [Invalid] Full Power is active in the Jade Box, cannot swap starting Exhibit. #line:08ab19a
+        [Invalid] Full Power is active in the Jade Box; starting Exhibit cannot be swapped. #line:08ab19a
     <<else>>
         <<varLine exchangeOption>>
         [Swap] Lose starting Exhibit and gain a random Shining Exhibit. #line:0f87a81
@@ -78,7 +78,7 @@ title: Main
     -> [Sponsor] Gain {$money} <sprite="Point" name="Gold">. #line:01d41f9
         <<gainMoney {$money}>>
         <<if getPlayerId() == "Reimu">>
-            {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">, and she carefully put the huge sum of money into her skirt's pocket. #line:04837e2
+            {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">. She carefully puts the huge sum of money into her skirt's pocket. #line:04837e2
         <<else>>
             {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">. #line:0a3f30d
         <<endif>>
@@ -95,7 +95,7 @@ title: Main
     -> [Sponsor] Gain {$money} <sprite="Point" name="Gold">. #line:01e74a4
         <<gainMoney {$money}>>
         <<if getPlayerId() == "Reimu">>
-            {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">, and she carefully puts the huge sum of money into her skirt's pocket. #line:02d60a8
+            {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">. She carefully puts the huge sum of money into her skirt's pocket. #line:02d60a8
         <<else>>
             {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">. #line:0a756e0
         <<endif>>
@@ -108,7 +108,7 @@ title: Main
 title: Bonus1
 ---
 <<selectCards {$uncommonCard1} {$uncommonCard2} {$uncommonCard3}>>
-{getPlayerName()} tries her best to remember who acted suspicious at the exposition. #line:0c64843
+{getPlayerName()} tries her best to remember who had been behaving suspiciously at the exposition. #line:0c64843
 <<jump TakePill>>
 ===
 
@@ -148,7 +148,7 @@ title: Bonus5
 <<varLine removeMessage>>
 Remove a card from the library. #line:08f2af3
 <<removeDeckCard {escape($removeMessage)}>>
-{getPlayerName()} thinks there is no need to think too much. After all, the incident will always be resolved, right? #line:0e0dfcd
+{getPlayerName()} feels there's no need to think about it too much. All incidents get resolved eventually, don't they? #line:0e0dfcd
 <<jump TakePill>>
 ===
 
@@ -157,14 +157,14 @@ title: Bonus6
 <<varLine transformMessage>>
 Choose a card from the library to transform. #line:0690705
 <<transformDeckCard {escape($transformMessage)} {$transformCard}>>
-{getPlayerName()} feels the need to use some extraordinary ways to solve the problem tonight. #line:083db87
+{getPlayerName()} feels that resolving tonight's problems calls for extraordinary means. #line:083db87
 <<jump TakePill>>
 ===
 
 title: TakePill
 ---
 <<lEnemyName Eirin>>
-<line-height=125%> "Here's some medicine I've carefully prepared."\nTake a |Pill|. #line:0e0ea19
+<line-height=125%> "Here are some of my best medicines."\nTake a |Pill|. #line:0e0ea19
 <<optionTooltip 1 "Explain.Power" "Explain.PowerDescription">>
 -> [Red Pill] Gain {$power} <sprite="Point" name="Power">. #line:045177b
     <<gainPower {$power}>>
@@ -175,7 +175,7 @@ title: TakePill
 <<if $huiyeFlag>>
     <<noWait>>
     <<lEnemyName Kaguya>>
-    <line-height=125%>"For the success of the mission, take an item to your liking."\nChoose one |Secret Treasure| (Easy Difficulty extra bonus). #line:0e2540a
+    <line-height=125%>"To ensure the mission succeeds, feel free to take an item to your liking."\nChoose one |Secret Treasure| (Easy Difficulty extra bonus). #line:0e2540a
     <<optionExhibit 1 LongjingYu>>
     <<optionExhibit 2 FoyushiBo>>
     <<optionExhibit 3 HuoshuPiyi>>
@@ -192,10 +192,10 @@ title: TakePill
     -> Gain |Jeweled Branch of Hourai| <<if hasGameRunFlag("DebutYuzhi")>> #line:04fa547
         <<gainExhibit PenglaiYuzhi>>
         <<lPlayerName>>
-        "Hey isn't the Jeweled Branch literally right here?!" #line:0cee586
+        "Hey, isn't the Jeweled Branch literally right here?!" #line:0cee586
         <<lEnemyName Kaguya>>
-        "No no, this is the one you found from a previous run! Just don't sweat the details, alright?" #line:099415d
+        "No, no, this is the one you found from a previous run! Don't sweat the details, alright?" #line:099415d
 <<endif>>
 <<lPlayerName>>
-Time to resolve the incident. #line:0e5b413
+It's time to head out and resolve the incident. #line:0e5b413
 ===

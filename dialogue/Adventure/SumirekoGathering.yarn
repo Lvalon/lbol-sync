@@ -22,7 +22,7 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Sumireko>>
 <<lEnemyName Sumireko>>
-"Miss {getPlayerShortName()}, would you like to trade some cards from this collectible card game of the Outside World?" #line:040269b
+"Would you like to trade some cards from this collectible card game of the Outside World, Miss {getPlayerShortName()}?" #line:040269b
 <<lEnemyName Sumireko>>
 "We can trade with |Rare| cards. If you don't have any, a reasonable price is also acceptable." #line:0977eb5
 <<if $hasRare>>
@@ -52,7 +52,7 @@ title: Main
 <<endif>>
 -> {$option1} #line:0a46227
     <<lPlayerName>>
-    "I'll trade you this card for it, it's a pretty powerful one~" #line:072c3d7
+    "I'll trade you this card for it. I'll have you know it's a pretty powerful one!" #line:072c3d7
     <<exchange>>
     <<selectCards {$rareTrade1} {$rareTrade2} {$rareTrade3}>>
     <<lEnemyName Sumireko>>
@@ -64,7 +64,7 @@ title: Main
     <<consumeMoney {$payment}>>
     <<uiSound Bought>>
     <<lEnemyName Sumireko>>
-    "Deal!"\n(That's a lot higher than the bids on trading platforms~) #line:05de04c
+    "Deal!"\n(Heh, that's a lot higher than the bids on trading platforms.) #line:05de04c
     <<selectCards {$rareTrade1} {$rareTrade2} {$rareTrade3}>>
     <<jump EndSell>>
 -> [Leave] Nothing happens. #line:046c8a9
@@ -75,7 +75,7 @@ title: SellNothing
 ---
 <<if $canExchange1>>
     <<lPlayerName>>
-    "Your cards are too lousy, I don't need them~" #line:0073f47
+    "Your cards are too lousy. I can do without them." #line:0073f47
 <<else>>
     <<lPlayerName>>
     "Nah, my income's not enough to support such a hobby." #line:0d9bed0
@@ -89,7 +89,7 @@ title: EndSell
     <<jump Trade>>
 <<else>>
     <<lEnemyName Sumireko>>
-    "Until next time then~" #line:0a6bd2c
+    "Until next time then!" #line:0a6bd2c
 <<endif>>
 ===
 
@@ -106,13 +106,13 @@ title: Trade
     <<trade 1>>
     <<crossfadeAdventureImage "3" 0.2>>
     <<lEnemyName Sumireko>>
-    "Awesome~ Now I can finally play the masterpiece Legend of Rinkle: Screams of the Wild!" #line:00f4cea
+    "Awesome! Now I can finally play the masterpiece, 'Legend of Rinkle: Screams of the Wild'!" #line:00f4cea
     <<lPlayerName>>
     (I don't think I can use these adult cosmetics either.) #line:06b0c24
 -> [Leave] Nothing happens. #line:06cd2f3
     <<crossfadeAdventureImage "4" 0.2>>
     <<lEnemyName Sumireko>>
-    "Noooo, I really want party with my classmates in Youkai Hunter: Rise..." #line:0b6b919
+    "Noooo! Now I can't join my classmates' party in 'Youkai Hunter: Rise'..." #line:0b6b919
     <<lPlayerName>>
     (Aren't there youkai hunters everywhere in Gensokyo?) #line:0329854
 ===

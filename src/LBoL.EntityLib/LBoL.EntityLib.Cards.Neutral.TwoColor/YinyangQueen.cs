@@ -41,10 +41,11 @@ public sealed class YinyangQueen : Card
 		{
 			if (Battle.BattleShouldEnd)
 			{
-				break;
+				yield break;
 			}
 			yield return DefenseAction(Value2, Value2, BlockShieldType.Direct, cast: false);
 		}
+		yield return new SpecialResolveAction(this);
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)

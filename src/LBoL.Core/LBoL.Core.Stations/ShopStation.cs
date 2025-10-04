@@ -125,9 +125,9 @@ public sealed class ShopStation : Station
 			SourceType = VisualSourceType.Shop,
 			Index = index
 		});
-		foreach (ShopItem<Card> shopCard in ShopCards)
+		foreach (ShopItem<Card> item in ShopCards.Where((ShopItem<Card> shopCard) => !shopCard.IsSoldOut))
 		{
-			GameRun.UpgradeNewDeckCardOnFlags(shopCard.Content);
+			GameRun.UpgradeNewDeckCardOnFlags(item.Content);
 		}
 		if (GameRun.ShopResupplyFlag > 0)
 		{

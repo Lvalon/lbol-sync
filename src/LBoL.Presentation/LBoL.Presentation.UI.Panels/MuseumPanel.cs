@@ -14,6 +14,7 @@ using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace LBoL.Presentation.UI.Panels;
@@ -1053,7 +1054,22 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 
 	void IInputActionHandler.OnCancel()
 	{
-		returnButton.onClick.Invoke();
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			AudioManager.Button(1);
+		}
+		if (EventSystem.current.currentSelectedGameObject == textFilter.gameObject)
+		{
+			GamepadNavigationManager.RefreshSelection();
+		}
+		else if (DropdownWidget.CurrentActiveDropdown != null)
+		{
+			DropdownWidget.CurrentActiveDropdown.dropdown.Hide();
+		}
+		else
+		{
+			returnButton.onClick.Invoke();
+		}
 	}
 
 	private void ResetToCardTab()

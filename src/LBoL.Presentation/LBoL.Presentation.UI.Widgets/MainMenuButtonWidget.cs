@@ -26,8 +26,9 @@ public class MainMenuButtonWidget : CommonButtonWidget
 
 	private float _localX;
 
-	private void OnDisable()
+	protected override void OnDisable()
 	{
+		base.OnDisable();
 		if (_highlight)
 		{
 			FadeOut(0f);
@@ -72,6 +73,7 @@ public class MainMenuButtonWidget : CommonButtonWidget
 
 	public override void OnPointerClick(PointerEventData eventData)
 	{
+		EventSystem.current.SetSelectedGameObject(null, null);
 		base.OnPointerClick(eventData);
 		if (eventData.button == PointerEventData.InputButton.Left)
 		{

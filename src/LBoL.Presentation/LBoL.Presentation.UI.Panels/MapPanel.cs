@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using DG.Tweening;
 using LBoL.Base;
 using LBoL.Base.Extensions;
@@ -12,6 +13,7 @@ using LBoL.Core.Helpers;
 using LBoL.Core.Randoms;
 using LBoL.Core.Stations;
 using LBoL.Core.Stats;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
@@ -88,6 +90,18 @@ public class MapPanel : UiPanel, IInputActionHandler
 	[SerializeField]
 	private List<Image> waveImageList;
 
+	[SerializeField]
+	private Transform packParent;
+
+	[SerializeField]
+	private Image packImage;
+
+	[SerializeField]
+	private Sprite packSprite;
+
+	[SerializeField]
+	private Sprite noPackSprite;
+
 	[Header("Enemy In Stage")]
 	[SerializeField]
 	private Button enemyInStageButton;
@@ -110,6 +124,8 @@ public class MapPanel : UiPanel, IInputActionHandler
 	private MapNodeWidget[,] _mapNodeWidgets;
 
 	private Dictionary<EdgeKey, MapLineWidget> _mapLineWidgets;
+
+	private SimpleTooltipSource _packTooltipSource;
 
 	private float _timerUpdateInterval = 0.5f;
 
@@ -195,6 +211,7 @@ public class MapPanel : UiPanel, IInputActionHandler
 		enemyInStageButton.onClick.AddListener(OnEnemyInStageButtonClicked);
 		enemyInStageButton.gameObject.SetActive(value: false);
 		RefreshTimer();
+		_packTooltipSource = SimpleTooltipSource.CreateDirect(packParent.gameObject, "Cards.PackTitle".Localize(), "Cards.PackNone".Localize()).WithPosition(TooltipDirection.Bottom, TooltipAlignment.Center);
 		_canvasGroup = GetComponent<CanvasGroup>();
 	}
 
@@ -368,6 +385,27 @@ public class MapPanel : UiPanel, IInputActionHandler
 	{
 		HandleGameRunEvent(GameRun.StageEntered, OnStageEntered);
 		HandleGameRunEvent(GameRun.StationFinished, OnStationFinished);
+		List<string> packs = GameRun.Packs;
+		if (packs.Count == 0)
+		{
+			packImage.sprite = noPackSprite;
+			_packTooltipSource.SetDirect("Cards.PackTitle".Localize(), "Cards.PackNone".Localize());
+			return;
+		}
+		packImage.sprite = packSprite;
+		StringBuilder stringBuilder = new StringBuilder();
+		foreach (var (num, key) in packs.WithIndices())
+		{
+			stringBuilder.Append((num + 1).ToString());
+			stringBuilder.Append(". ");
+			IDisplayWord packDisplayWord = Packs.GetPackDisplayWord(key);
+			stringBuilder.Append(packDisplayWord.Name);
+			if (num < packs.Count - 1)
+			{
+				stringBuilder.Append("\\n");
+			}
+		}
+		_packTooltipSource.SetDirect("Cards.PackTitle".Localize(), stringBuilder.ToString());
 	}
 
 	private void OnStationFinished(StationEventArgs args)
@@ -474,11 +512,27 @@ public class MapPanel : UiPanel, IInputActionHandler
 				{
 					RequestEnterNode(widget);
 					widget.SetStatus(MapNodeWidget.WidgetStatus.Visiting);
+					MapNodeWidget[,] mapNodeWidgets2 = _mapNodeWidgets;
+					foreach (MapNodeWidget mapNodeWidget4 in mapNodeWidgets2)
+					{
+						if (!(mapNodeWidget4 == null))
+						{
+							mapNodeWidget4.GetComponent<GamepadNavigationOrigin>().enabled = false;
+						}
+					}
 				}
 				else if (widget.Status == MapNodeWidget.WidgetStatus.CrossActive)
 				{
 					RequestEnterNode(widget);
 					widget.SetStatus(MapNodeWidget.WidgetStatus.Visiting);
+					MapNodeWidget[,] mapNodeWidgets2 = _mapNodeWidgets;
+					foreach (MapNodeWidget mapNodeWidget5 in mapNodeWidgets2)
+					{
+						if (!(mapNodeWidget5 == null))
+						{
+							mapNodeWidget5.GetComponent<GamepadNavigationOrigin>().enabled = false;
+						}
+					}
 				}
 			};
 			MapNodeWidget mapNodeWidget = widget;

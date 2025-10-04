@@ -1,13 +1,18 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using DG.Tweening;
 using DG.Tweening.Core;
 using DG.Tweening.Plugins.Options;
 using LBoL.Base;
+using LBoL.Base.Extensions;
 using LBoL.Core;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.Dialogs;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace LBoL.Presentation.UI.Panels;
@@ -27,10 +32,16 @@ public class ProfilePanel : UiPanel, IInputActionHandler
 	private GameObject deleteConfirmPanel;
 
 	[SerializeField]
-	private GameObject nameInputRoot;
+	private CanvasGroup nameInputRoot;
 
 	[SerializeField]
 	private TMP_InputField inputField;
+
+	[SerializeField]
+	private TextMeshProUGUI placeholder;
+
+	[SerializeField]
+	private CommonButtonWidget randomGenerateButton;
 
 	[SerializeField]
 	private Button confirm;
@@ -54,6 +65,8 @@ public class ProfilePanel : UiPanel, IInputActionHandler
 	private bool _isCreate;
 
 	private CanvasGroup _canvasGroup;
+
+	private List<string> RandomNameList { get; set; }
 
 	public void Awake()
 	{
@@ -90,6 +103,7 @@ public class ProfilePanel : UiPanel, IInputActionHandler
 		{
 			OnProfileEditActive(2, widget2);
 		});
+		randomGenerateButton.button.onClick.AddListener(RandomGenerateName);
 		confirm.onClick.AddListener(ConfirmInput);
 		cancel.onClick.AddListener(CancelInput);
 		deleteCancel.onClick.AddListener(OnProfileDeleteCancel);
@@ -100,7 +114,7 @@ public class ProfilePanel : UiPanel, IInputActionHandler
 	{
 		_clickedIndex = null;
 		_clickedWidget = null;
-		nameInputRoot.SetActive(value: false);
+		nameInputRoot.gameObject.SetActive(value: false);
 		SetSaveData(widget0, 0);
 		SetSaveData(widget1, 1);
 		SetSaveData(widget2, 2);
@@ -112,6 +126,13 @@ public class ProfilePanel : UiPanel, IInputActionHandler
 	protected override void OnShowing()
 	{
 		RefreshSaveDatas();
+		RandomNameList = "MainMenu.RandomNames".LocalizeStrings().ToList();
+		if (RandomNameList.Count < 3)
+		{
+			RandomNameList.Add("Fantasy Wanderer");
+			RandomNameList.Add("Scarlet Moon");
+			RandomNameList.Add("Luna Watcher");
+		}
 		_canvasGroup.interactable = true;
 		UiManager.PushActionHandler(this);
 	}
@@ -142,28 +163,61 @@ public class ProfilePanel : UiPanel, IInputActionHandler
 
 	public void OnProfileClicked(int index, ProfileWidget widget)
 	{
-		if (!nameInputRoot.activeSelf)
+		if (!nameInputRoot.gameObject.activeSelf)
 		{
 			if (widget.Profile == null)
 			{
 				_clickedIndex = index;
 				_clickedWidget = widget;
-				inputField.text = "";
-				nameInputRoot.gameObject.SetActive(value: true);
-				_isCreate = true;
-				nameInputRoot.GetComponent<CanvasGroup>().interactable = true;
-				nameInputRoot.GetComponent<CanvasGroup>().DOFade(1f, 0.3f).From(0f);
+				ShowNameInput(isCreate: true);
+				return;
 			}
-			else
-			{
-				widget0.gameObject.GetComponent<Button>().interactable = false;
-				widget1.gameObject.GetComponent<Button>().interactable = false;
-				widget2.gameObject.GetComponent<Button>().interactable = false;
-				GameMaster.SelectProfile(index);
-				UiManager.GetPanel<MainMenuPanel>().RefreshProfile();
-				Hide();
-			}
+			widget0.gameObject.GetComponent<Button>().interactable = false;
+			widget1.gameObject.GetComponent<Button>().interactable = false;
+			widget2.gameObject.GetComponent<Button>().interactable = false;
+			GameMaster.SelectProfile(index);
+			UiManager.GetPanel<MainMenuPanel>().RefreshProfile();
+			Hide();
 		}
+	}
+
+	private void ShowNameInput(bool isCreate)
+	{
+		inputField.text = "";
+		placeholder.text = RandomNameList[UnityEngine.Random.Range(0, RandomNameList.Count - 1)];
+		nameInputRoot.gameObject.SetActive(value: true);
+		_isCreate = isCreate;
+		nameInputRoot.interactable = true;
+		nameInputRoot.DOFade(1f, 0.3f).From(0f);
+		GamepadNavigationManager.RefreshSelection();
+	}
+
+	private void HideNameInput()
+	{
+		nameInputRoot.interactable = false;
+		TweenerCore<float, float, FloatOptions> tweenerCore = nameInputRoot.DOFade(0f, 0.3f).From(1f);
+		tweenerCore.onComplete = (TweenCallback)Delegate.Combine(tweenerCore.onComplete, (TweenCallback)(() =>
+		{
+			nameInputRoot.gameObject.SetActive(value: false);
+			GamepadNavigationManager.RefreshSelection();
+		}));
+	}
+
+	private void RandomGenerateName()
+	{
+		List<string> list = RandomNameList.ToList();
+		string text = inputField.text;
+		if (!text.IsNullOrEmpty() && list.Contains(text))
+		{
+			list.Remove(text);
+		}
+		text = placeholder.text;
+		if (!text.IsNullOrEmpty() && list.Contains(text))
+		{
+			list.Remove(text);
+		}
+		int index = UnityEngine.Random.Range(0, list.Count - 1);
+		inputField.text = list[index];
 	}
 
 	private void ConfirmInput()
@@ -172,33 +226,33 @@ public class ProfilePanel : UiPanel, IInputActionHandler
 		{
 			throw new InvalidOperationException("Confirm input while selected index is null");
 		}
-		if (string.IsNullOrWhiteSpace(inputField.text))
+		string text = placeholder.text;
+		if (!string.IsNullOrWhiteSpace(inputField.text))
+		{
+			text = inputField.text;
+		}
+		if (string.IsNullOrWhiteSpace(text))
 		{
 			UiManager.GetDialog<MessageDialog>().Show(new MessageContent
 			{
-				TextKey = "GamepadUnfinishedText",
+				TextKey = "InvalidProfileName",
 				Buttons = DialogButtons.Confirm
 			});
 			return;
 		}
 		if (_isCreate)
 		{
-			GameMaster.CreateAndSelectProfile(_clickedIndex.Value, inputField.text);
+			GameMaster.CreateAndSelectProfile(_clickedIndex.Value, text);
 		}
 		else
 		{
-			GameMaster.SetProfileName(_clickedIndex.Value, inputField.text);
+			GameMaster.SetProfileName(_clickedIndex.Value, text);
 		}
 		SetSaveData(_clickedWidget, _clickedIndex.Value);
 		UiManager.GetPanel<MainMenuPanel>().RefreshProfile();
 		_clickedIndex = null;
 		_clickedWidget = null;
-		nameInputRoot.GetComponent<CanvasGroup>().interactable = false;
-		TweenerCore<float, float, FloatOptions> tweenerCore = nameInputRoot.GetComponent<CanvasGroup>().DOFade(0f, 0.3f).From(1f);
-		tweenerCore.onComplete = (TweenCallback)Delegate.Combine(tweenerCore.onComplete, (TweenCallback)(() =>
-		{
-			nameInputRoot.gameObject.SetActive(value: false);
-		}));
+		HideNameInput();
 	}
 
 	private void CancelInput()
@@ -206,12 +260,7 @@ public class ProfilePanel : UiPanel, IInputActionHandler
 		_clickedIndex = null;
 		_clickedWidget = null;
 		inputField.text = "";
-		nameInputRoot.GetComponent<CanvasGroup>().interactable = false;
-		TweenerCore<float, float, FloatOptions> tweenerCore = nameInputRoot.GetComponent<CanvasGroup>().DOFade(0f, 0.3f).From(1f);
-		tweenerCore.onComplete = (TweenCallback)Delegate.Combine(tweenerCore.onComplete, (TweenCallback)(() =>
-		{
-			nameInputRoot.gameObject.SetActive(value: false);
-		}));
+		HideNameInput();
 	}
 
 	private void SetSaveData(ProfileWidget widget, int index)
@@ -243,6 +292,7 @@ public class ProfilePanel : UiPanel, IInputActionHandler
 		deleteConfirmPanel.GetComponent<CanvasGroup>().DOFade(1f, 0.5f).From(0f);
 		deleteConfirm.onClick.RemoveAllListeners();
 		deleteConfirm.onClick.AddListener(OnProfileDeleteConfirm);
+		GamepadNavigationManager.RefreshSelection();
 	}
 
 	private void OnProfileDeleteConfirm()
@@ -267,6 +317,7 @@ public class ProfilePanel : UiPanel, IInputActionHandler
 		tweenerCore.onComplete = (TweenCallback)Delegate.Combine(tweenerCore.onComplete, (TweenCallback)(() =>
 		{
 			deleteConfirmPanel.SetActive(value: false);
+			GamepadNavigationManager.RefreshSelection();
 		}));
 	}
 
@@ -274,10 +325,7 @@ public class ProfilePanel : UiPanel, IInputActionHandler
 	{
 		_clickedIndex = index;
 		_clickedWidget = widget;
-		inputField.text = "";
-		nameInputRoot.gameObject.SetActive(value: true);
-		nameInputRoot.GetComponent<CanvasGroup>().interactable = true;
-		nameInputRoot.GetComponent<CanvasGroup>().DOFade(1f, 0.3f).From(0f);
+		ShowNameInput(isCreate: false);
 	}
 
 	public Sprite GetHeadSprite(string spriteName)
@@ -291,9 +339,19 @@ public class ProfilePanel : UiPanel, IInputActionHandler
 
 	void IInputActionHandler.OnConfirm()
 	{
-		if (nameInputRoot.activeSelf)
+		if (nameInputRoot.gameObject.activeSelf)
 		{
-			ConfirmInput();
+			if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+			{
+				if (EventSystem.current.currentSelectedGameObject == inputField.gameObject)
+				{
+					GamepadNavigationManager.RefreshSelection();
+				}
+			}
+			else
+			{
+				ConfirmInput();
+			}
 		}
 		else if (deleteConfirmPanel.activeSelf)
 		{
@@ -303,16 +361,34 @@ public class ProfilePanel : UiPanel, IInputActionHandler
 
 	void IInputActionHandler.OnCancel()
 	{
-		if (nameInputRoot.activeSelf)
+		if (nameInputRoot.gameObject.activeSelf)
 		{
-			CancelInput();
+			if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+			{
+				if (EventSystem.current.currentSelectedGameObject == inputField.gameObject)
+				{
+					GamepadNavigationManager.RefreshSelection();
+				}
+			}
+			else
+			{
+				CancelInput();
+			}
 		}
 		else if (deleteConfirmPanel.activeSelf)
 		{
+			if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+			{
+				AudioManager.Button(1);
+			}
 			OnProfileDeleteCancel();
 		}
 		else
 		{
+			if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+			{
+				AudioManager.Button(1);
+			}
 			Hide();
 		}
 	}

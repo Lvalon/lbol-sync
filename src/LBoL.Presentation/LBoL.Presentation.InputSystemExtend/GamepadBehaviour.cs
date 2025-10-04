@@ -10,6 +10,10 @@ public class GamepadBehaviour : MonoBehaviour
 
 	protected string parentPanelName;
 
+	protected bool isParentPlayPanel;
+
+	protected bool isParentIgnorePlayTempLock;
+
 	protected virtual void Start()
 	{
 		if (bindingPanel && string.IsNullOrEmpty(parentPanelName))
@@ -24,22 +28,32 @@ public class GamepadBehaviour : MonoBehaviour
 		{
 			FindBindingPanel();
 		}
-		Singleton<InputDeviceManager>.Instance.OnInputDeviceChanged.AddListener(OnInputDeviceChanged);
+		Singleton<InputDeviceManager>.Instance.onInputDeviceChanged.AddListener(OnInputDeviceChanged);
 		OnInputDeviceChanged(Singleton<InputDeviceManager>.Instance.CurrentInputDevice);
 	}
 
 	protected virtual void OnDisable()
 	{
-		Singleton<InputDeviceManager>.Instance?.OnInputDeviceChanged.RemoveListener(OnInputDeviceChanged);
+		Singleton<InputDeviceManager>.Instance?.onInputDeviceChanged.RemoveListener(OnInputDeviceChanged);
 	}
 
 	protected virtual void OnInputDeviceChanged(InputDeviceType inputDevice)
 	{
 	}
 
-	public bool IsParentPanelAvailable()
+	public virtual bool IsParentPanelAvailable()
 	{
-		return parentPanelName == Singleton<GamepadNavigationManager>.Instance.GetTopPanel();
+		string topPanel = Singleton<GamepadNavigationManager>.Instance.GetTopPanel();
+		if (isParentPlayPanel)
+		{
+			bool flag = topPanel == "PLAY_BOARD_GROUP" || topPanel == "VnPanel" || topPanel == "GameResultPanel";
+			if (isParentIgnorePlayTempLock)
+			{
+				flag = flag || topPanel == "PLAY_BOARD_TEMP_LOCK";
+			}
+			return flag;
+		}
+		return parentPanelName == topPanel;
 	}
 
 	protected void FindBindingPanel()
@@ -48,9 +62,17 @@ public class GamepadBehaviour : MonoBehaviour
 		if (componentInParent != null)
 		{
 			parentPanelName = componentInParent.GetPanelName();
-			return;
+			GamepadCanvasPlayBoardBinder componentInParent2 = GetComponentInParent<GamepadCanvasPlayBoardBinder>();
+			if (componentInParent2 != null)
+			{
+				isParentPlayPanel = true;
+				isParentIgnorePlayTempLock = componentInParent2.IsIgnorePlayBoardTempLock;
+			}
 		}
-		parentPanelName = "";
-		bindingPanel = false;
+		else
+		{
+			parentPanelName = "";
+			bindingPanel = false;
+		}
 	}
 }

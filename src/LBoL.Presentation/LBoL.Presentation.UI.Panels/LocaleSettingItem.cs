@@ -55,11 +55,6 @@ public sealed class LocaleSettingItem
 		},
 		new LocaleSettingItem
 		{
-			Name = "Português",
-			Locale = Locale.Pt
-		},
-		new LocaleSettingItem
-		{
 			Name = "Tiếng Việt",
 			Locale = Locale.Vi
 		},
@@ -67,6 +62,21 @@ public sealed class LocaleSettingItem
 		{
 			Name = "Українська",
 			Locale = Locale.Uk
+		},
+		new LocaleSettingItem
+		{
+			Name = "Deutsch",
+			Locale = Locale.De
+		},
+		new LocaleSettingItem
+		{
+			Name = "Magyar",
+			Locale = Locale.Hu
+		},
+		new LocaleSettingItem
+		{
+			Name = "Português",
+			Locale = Locale.Pt
 		}
 	};
 

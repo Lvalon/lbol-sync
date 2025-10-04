@@ -35,12 +35,13 @@ public sealed class StarFriend : Card
 		{
 			if (Battle.BattleShouldEnd)
 			{
-				break;
+				yield break;
 			}
 			yield return PerformAction.Sfx("FairySupport");
 			yield return PerformAction.Effect(Battle.Player, "StarFairy");
 			yield return AttackAction(Battle.AllAliveEnemies, PassiveGunName);
 		}
+		yield return new SpecialResolveAction(this);
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)

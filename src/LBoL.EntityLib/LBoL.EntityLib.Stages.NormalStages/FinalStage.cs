@@ -12,7 +12,7 @@ public sealed class FinalStage : Stage
 {
 	public FinalStage()
 	{
-		isNormalStage = true;
+		IsNormalStage = true;
 		Level = 4;
 		EternalStageMusic = true;
 		DontAutoOpenMapInEntry = true;

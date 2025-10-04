@@ -14,7 +14,7 @@ public abstract class PlatformHandler
 
 	public abstract void SetMainMenuInfo(MainMenuStatus status);
 
-	public abstract void SetGameRunInfo(GameRunController gameRun);
+	public abstract void SetGameRunInfo(GameRunController gameRun, bool modding);
 
 	public abstract void SetAchievement(string key);
 

@@ -11,7 +11,7 @@ AddCardIntention:
   Name: Status
   Description: '{OwnerName} wird eine |Statuskarte| mit negativen Effekten hinzufügen.'
 DefendIntention:
-  Name: Verteidigung
+  Name: Abwehr
   Description: '{OwnerName} wird einen |defensiven Effekt| auf Verbündete anwenden.'
 SleepIntention:
   Name: Schlafen
@@ -42,7 +42,7 @@ DoNothingIntention:
   Description: '{OwnerName} wird in diesem Zug nichts tun.'
 UnknownIntention:
   Name: Unbekannt
-  Description: '{OwnerName} wird... irgendetwas tun.'
+  Description: '{OwnerName} wird … irgendetwas tun.'
 GrazeIntention:
   Name: Ausweichen
   Description: '{OwnerName} wird |Ausweichen| auf Verbündete anwenden.'
@@ -69,6 +69,9 @@ SpellCardIntention:
   Description: '{OwnerName} wird eine |Zauberkarte| entfesseln.'
 KokoroDarkIntention:
   Name: Noh der Dunkelheit
+  Description: "Noh der Dunkelheit wird {Damage} direkten Schaden an {PlayerName}\
+    \ verursachen. (|Dunkle Emotionen|: {Count})\nDirekter Schaden kann nicht |ausgewichen|\
+    \ werden."
 PositiveEffectIntention:
   Name: Positiver Effekt
   Description: '{OwnerName} wird einen |positiven Effekt| auf Verbündete anwenden.'
@@ -77,4 +80,8 @@ NegativeEffectIntention:
   Description: '{OwnerName} wird einen |negativen Effekt| gegen {PlayerName} anwenden.'
 ChargeIntention:
   Name: Aufladen
-  Description: '{OwnerName} sammelt Kraft...'
+  Description: '{OwnerName} sammelt Kraft …'
+CountDownIntention:
+  Name: Countdown
+  Description: "{OwnerName} wird nach {Counter:plural one='einem Zug' other='% Zügen'}\
+    \ ihre |Zauberkarte| entfesseln."

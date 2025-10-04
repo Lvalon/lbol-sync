@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
@@ -5,7 +6,11 @@ using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
+using LBoL.Presentation.InputSystemExtend;
+using LBoL.Presentation.UI.Panels;
+using LBoL.Presentation.Units;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace LBoL.Presentation.UI.Widgets;
 
@@ -44,6 +49,11 @@ public class UnitStatusWidget : MonoBehaviour
 	private const int PlayerMinLengthHp = 45;
 
 	private const int PlayerMaxLengthHp = 120;
+
+	[SerializeField]
+	private GamepadButtonCursor unitCursor;
+
+	public UnitView UnitView { get; set; }
 
 	public Unit Unit
 	{
@@ -113,6 +123,7 @@ public class UnitStatusWidget : MonoBehaviour
 		statusEffectTemplate.gameObject.SetActive(value: false);
 		_scenePositionTier = GetComponent<ScenePositionTier>() ?? gameObject.AddComponent<ScenePositionTier>();
 		_canvasGroup = GetComponent<CanvasGroup>() ?? gameObject.AddComponent<CanvasGroup>();
+		unitCursor.OnClick.AddListener(SelectStatusEffectByGamepad);
 	}
 
 	private void OnDestroy()
@@ -158,7 +169,7 @@ public class UnitStatusWidget : MonoBehaviour
 		if ((bool)statusEffectWidget)
 		{
 			_statusEffectWidgets.Remove(statusEffectWidget);
-			Object.Destroy(statusEffectWidget.gameObject);
+			UnityEngine.Object.Destroy(statusEffectWidget.gameObject);
 		}
 	}
 
@@ -202,6 +213,7 @@ public class UnitStatusWidget : MonoBehaviour
 		{
 			_canvasGroup.DOFade(visible ? 1 : 0, 0.2f);
 		}
+		unitCursor.gameObject.SetActive(visible);
 	}
 
 	private void SetHpBar()
@@ -218,7 +230,7 @@ public class UnitStatusWidget : MonoBehaviour
 
 	private StatusEffectWidget CreateStatusEffectWidget(StatusEffect effect, bool setIndex)
 	{
-		StatusEffectWidget statusEffectWidget = Object.Instantiate(statusEffectTemplate, statusEffectParent);
+		StatusEffectWidget statusEffectWidget = UnityEngine.Object.Instantiate(statusEffectTemplate, statusEffectParent);
 		statusEffectWidget.gameObject.name = "SE: " + effect.Id;
 		statusEffectWidget.gameObject.SetActive(value: true);
 		statusEffectWidget.StatusEffect = effect;
@@ -250,7 +262,7 @@ public class UnitStatusWidget : MonoBehaviour
 		{
 			if ((bool)statusEffectWidget)
 			{
-				Object.Destroy(statusEffectWidget.gameObject);
+				UnityEngine.Object.Destroy(statusEffectWidget.gameObject);
 			}
 		}
 		_statusEffectWidgets.Clear();
@@ -268,5 +280,118 @@ public class UnitStatusWidget : MonoBehaviour
 			barLength = ((maxHp < 120) ? ((float)(maxHp - 45) / 75f * 400f + 240f) : 640f);
 		}
 		BarLength = barLength;
+	}
+
+	private void OnEnable()
+	{
+		Singleton<InputDeviceManager>.Instance.onInputDeviceChanged.AddListener(OnInputDeviceChanged);
+		Singleton<GamepadNavigationManager>.Instance.OnPanelUpdate.AddListener(OnPanelUpdate);
+	}
+
+	private void OnDisable()
+	{
+		Singleton<InputDeviceManager>.Instance?.onInputDeviceChanged.RemoveListener(OnInputDeviceChanged);
+		Singleton<GamepadNavigationManager>.Instance?.OnPanelUpdate.RemoveListener(OnPanelUpdate);
+	}
+
+	public void OnPanelUpdate()
+	{
+		BackgroundPanel backgroundPanel = null;
+		RewardPanel rewardPanel = null;
+		try
+		{
+			backgroundPanel = UiManager.GetPanel<BackgroundPanel>();
+		}
+		catch (InvalidOperationException)
+		{
+		}
+		try
+		{
+			rewardPanel = UiManager.GetPanel<RewardPanel>();
+		}
+		catch (InvalidOperationException)
+		{
+		}
+		if ((bool)backgroundPanel && backgroundPanel.isActiveAndEnabled)
+		{
+			unitCursor.gameObject.SetActive(value: false);
+		}
+		else if ((bool)rewardPanel && rewardPanel.isActiveAndEnabled)
+		{
+			unitCursor.gameObject.SetActive(value: false);
+		}
+		else
+		{
+			unitCursor.gameObject.SetActive(_canvasGroup.alpha > 0f);
+		}
+	}
+
+	public void SelectStatusEffectByGamepad()
+	{
+		if (_statusEffectWidgets.Count != 0)
+		{
+			GamepadNavigationManager.AsnycSelectGameObject(_statusEffectWidgets[0].gameObject);
+			int num = 1;
+			for (int i = 0; i < _statusEffectWidgets.Count && _statusEffectWidgets[i].GetComponent<RectTransform>().anchoredPosition.y == 0f; i++)
+			{
+				num = i + 1;
+			}
+			for (int j = 0; j < _statusEffectWidgets.Count; j++)
+			{
+				Navigation navigation = new Navigation
+				{
+					mode = Navigation.Mode.Explicit
+				};
+				int num2 = j - num;
+				navigation.selectOnUp = ((num2 >= 0) ? _statusEffectWidgets[num2].GetComponent<Selectable>() : null);
+				int num3 = j + num;
+				navigation.selectOnDown = ((num3 < _statusEffectWidgets.Count) ? _statusEffectWidgets[num3].GetComponent<Selectable>() : null);
+				navigation.selectOnLeft = ((j % num != 0) ? _statusEffectWidgets[j - 1].GetComponent<Selectable>() : null);
+				navigation.selectOnRight = (((j + 1) % num != 0 && j + 1 < _statusEffectWidgets.Count) ? _statusEffectWidgets[j + 1].GetComponent<Selectable>() : null);
+				_statusEffectWidgets[j].GetComponent<Selectable>().navigation = navigation;
+			}
+		}
+	}
+
+	public void CancelStatusEffectSelection()
+	{
+		for (int i = 0; i < _statusEffectWidgets.Count; i++)
+		{
+			_statusEffectWidgets[i].GetComponent<Selectable>().navigation = new Navigation
+			{
+				mode = Navigation.Mode.None
+			};
+		}
+		GamepadNavigationManager.AsnycSelectGameObject(unitCursor.gameObject);
+	}
+
+	private void OnInputDeviceChanged(InputDeviceType deviceType)
+	{
+		if (deviceType != InputDeviceType.Gamepad)
+		{
+			for (int i = 0; i < _statusEffectWidgets.Count; i++)
+			{
+				_statusEffectWidgets[i].GetComponent<Selectable>().navigation = new Navigation
+				{
+					mode = Navigation.Mode.None
+				};
+			}
+			UnitView.HideName();
+		}
+	}
+
+	public void OnGamepadSelectionChanged(bool selected)
+	{
+		if (!(UnitView == null))
+		{
+			if (selected)
+			{
+				UnitView.ShowName();
+			}
+			else
+			{
+				UnitView.HideName();
+			}
+		}
 	}
 }

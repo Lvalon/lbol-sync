@@ -28,6 +28,7 @@ public sealed class QicaiLianhua : ShiningExhibit
 	{
 		ReactBattleEvent(Owner.TurnStarted, OnOwnerTurnStarted);
 		ReactBattleEvent(Battle.ManaGained, OnManaGained);
+		ReactBattleEvent(Battle.ManaConverted, OnManaConverted);
 	}
 
 	private IEnumerable<BattleAction> OnOwnerTurnStarted(UnitEventArgs args)
@@ -39,13 +40,23 @@ public sealed class QicaiLianhua : ShiningExhibit
 
 	private IEnumerable<BattleAction> OnManaGained(ManaEventArgs args)
 	{
+		return InternalGainMana(args.Value);
+	}
+
+	private IEnumerable<BattleAction> OnManaConverted(ManaConvertingEventArgs args)
+	{
+		return InternalGainMana(args.Output);
+	}
+
+	private IEnumerable<BattleAction> InternalGainMana(ManaGroup mana)
+	{
 		if (ColorRecord.Amount >= 7)
 		{
 			yield break;
 		}
 		foreach (ManaColor item in ManaColors.WUBRGCP)
 		{
-			if (ColorRecord[item] == 0 && args.Value.GetValue(item) > 0)
+			if (ColorRecord[item] == 0 && mana.GetValue(item) > 0)
 			{
 				ColorRecord[item] = 1;
 			}

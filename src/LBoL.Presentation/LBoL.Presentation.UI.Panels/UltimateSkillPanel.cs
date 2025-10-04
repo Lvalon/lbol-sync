@@ -6,6 +6,7 @@ using LBoL.Core;
 using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Units;
 using LBoL.Presentation.Effect;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.Units;
 using TMPro;
@@ -25,6 +26,9 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 
 	[SerializeField]
 	private Image skillImage;
+
+	[SerializeField]
+	private Selectable gamepadSelectable;
 
 	[SerializeField]
 	private TextMeshProUGUI powerText;
@@ -178,6 +182,10 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 		{
 			_descriptionTs.enabled = value;
 			_shown = value;
+			gamepadSelectable.navigation = new Navigation
+			{
+				mode = (_shown ? Navigation.Mode.Automatic : Navigation.Mode.None)
+			};
 		}
 	}
 
@@ -186,6 +194,7 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 		_currentPower = 0;
 		canvasGroup.alpha = 0f;
 		_descriptionTs = skillImage.gameObject.AddComponent<UltimateSkillTooltipSource>();
+		gamepadSelectable.GetComponent<GamepadButtonCursor>().OnSelectChanged.AddListener(_descriptionTs.OnGamepadSelectedChanged);
 		IsShown = false;
 		gauge1.fillAmount = 0f;
 		gauge2.fillAmount = 0f;
@@ -271,6 +280,10 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 	{
 		ConsumePower(action.Args.Power);
 		_pendingUse = false;
+		gamepadSelectable.navigation = new Navigation
+		{
+			mode = Navigation.Mode.Automatic
+		};
 		yield break;
 	}
 
@@ -295,6 +308,10 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 	{
 		if (_interactable)
 		{
+			if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+			{
+				GamepadNavigationManager.AsnycSelectGameObject(gamepadSelectable.gameObject);
+			}
 			StartUsingUltimateSkill(fromClick: false);
 		}
 	}
@@ -329,6 +346,10 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 		_pendingUse = true;
 		if (us.TargetType == TargetType.SingleEnemy)
 		{
+			gamepadSelectable.navigation = new Navigation
+			{
+				mode = Navigation.Mode.None
+			};
 			UiManager.GetPanel<PlayBoard>().EnableSelector(us, skillImage.transform.position, fromClick);
 			return;
 		}
@@ -342,6 +363,10 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 			_ => throw new ArgumentOutOfRangeException(), 
 		};
 		UiManager.GetPanel<PlayBoard>().RequestUseUs(selector);
+		gamepadSelectable.navigation = new Navigation
+		{
+			mode = Navigation.Mode.Automatic
+		};
 		foreach (UnitView item in GameDirector.EnumeratePotentialTargets(us.TargetType))
 		{
 			item.SelectingVisible = false;
@@ -350,6 +375,10 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 
 	public void CancelUse()
 	{
+		gamepadSelectable.navigation = new Navigation
+		{
+			mode = Navigation.Mode.Automatic
+		};
 		_pendingUse = false;
 	}
 

@@ -11,9 +11,9 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Youmu>>
 <<lEnemyName Youmu>>
-"Yuyuko-sama wanted to try a cuisine she had never tasted before. I'm not very confident, so I prepared two..." #line:047fc02
+"Lady Yuyuko wanted to try a cuisine she had never tasted before. I'm not very confident, so I prepared two..." #line:047fc02
 <<lEnemyName Youmu>>
-"Miss {getPlayerShortName()}, could you do a taste-test for me before I deliver them to Yuyuko-sama?" #line:0577ef3
+"Could you do a taste-test for me before I deliver them to Lady Yuyuko, Miss {getPlayerShortName()}?" #line:0577ef3
 <<optionRandomCard 1 {$transformCard} true>>
 <<optionExhibit 2 {$bing}>>
 <<optionCard 2 {$hunger}>>
@@ -34,18 +34,18 @@ title: Main
     <<lPlayerName>>
     "Fine beef mixed with... dango? What kind of dish is this? I've never seen anything like it." #line:0528906
     <<lEnemyName Youmu>>
-    "I call it the 'Sardinia Mooncake'. Innovative dishes are best done with exotic dishes after all. Please give it a try." #line:035f569
+    "I call it the 'Sardinia Mooncake'. Innovative dishes are best done with exotic dishes, after all. Please give it a try." #line:035f569
     <<uiSound Bamuman>>
     <<crossfadeAdventureImage "Eat2" 0.2>>
     <<lPlayerName>>
-    "Uwah, it's super delicious~"\n(Rather than let Yuyuko have it, how about I...) #line:0815d2b
+    "Oh wow, it's super delicious!"\n(Rather than let Yuyuko have it, how about I...) #line:0815d2b
     <<crossfadeAdventureImage "Run" 0.2>>
     <<uiSound Run>>
-    {getPlayerShortName()} grabs the Sardinian Mooncake and flees at breakneck speed! #line:0661ea5
+    {getPlayerShortName()} grabs the Sardinia Mooncake and flees at breakneck speed! #line:0661ea5
     <<gainExhibit {$bing}>>
     <<lEnemyName Youmu>>
-    "Hey! Stop right there! Someone help, there's a robbery!!!!!" #line:03a8a3c
-    {getPlayerShortName()} feels the resentment of Yuyuko who didn't get to eat the Sardinian mooncake… #line:008037e
+    "Hey! Stop right there! Someone help, I'm being robbbbbed!" #line:03a8a3c
+    {getPlayerShortName()} feels the resentment of Yuyuko, who didn't get to eat the Sardinia Mooncake… #line:008037e
     <<gainCards {$hunger}>>
     <<tagYoumuMooncake>>
 ===

@@ -32,7 +32,7 @@ public sealed class DreamExpressSe : StatusEffect
 		IReadOnlyList<Card> cards = action.Cards;
 		if (cards.Count > 0)
 		{
-			int num = cards.Sum((Card card) => card.Config.Cost.Amount);
+			int num = cards.Sum((Card card) => card.ConfigCost.Amount);
 			if (num > 0)
 			{
 				yield return new DamageAction(Battle.Player, Battle.AllAliveEnemies, DamageInfo.Reaction(num * 2), GunName);

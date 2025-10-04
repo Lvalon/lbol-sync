@@ -1,4 +1,6 @@
 using System;
+using LBoL.Core;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.Widgets;
 using UnityEngine;
 using UnityEngine.UI;
@@ -87,12 +89,20 @@ public class TransformCardDialog : UiDialog<TransformCardContent>, IInputActionH
 
 	public void OnConfirm()
 	{
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			AudioManager.Button();
+		}
 		Result = DialogResult.Confirm;
 		Hide();
 	}
 
 	public void OnCancel()
 	{
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			AudioManager.Button(1);
+		}
 		Result = DialogResult.Cancel;
 		Hide();
 	}

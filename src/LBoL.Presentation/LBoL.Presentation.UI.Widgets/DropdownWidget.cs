@@ -14,6 +14,8 @@ public class DropdownWidget : CommonButtonWidget
 
 	private bool _isExpanded;
 
+	public static DropdownWidget CurrentActiveDropdown { get; private set; }
+
 	private bool IsExpanded
 	{
 		get
@@ -22,6 +24,14 @@ public class DropdownWidget : CommonButtonWidget
 		}
 		set
 		{
+			if (value)
+			{
+				CurrentActiveDropdown = this;
+			}
+			else if (CurrentActiveDropdown == this)
+			{
+				CurrentActiveDropdown = null;
+			}
 			_isExpanded = value;
 			OnOpenOrClose(value);
 		}

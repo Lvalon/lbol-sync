@@ -5,12 +5,17 @@ using LBoL.Core;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 
 namespace LBoL.Presentation.InputSystemExtend;
 
 public class GamepadNavigationManager : Singleton<GamepadNavigationManager>
 {
 	public const string INVALID_PANEL = "INVALID_PANEL";
+
+	public const string PLAY_BOARD_GROUP = "PLAY_BOARD_GROUP";
+
+	public const string PLAY_BOARD_TEMP_LOCK = "PLAY_BOARD_TEMP_LOCK";
 
 	public UnityEvent OnPanelUpdate = new UnityEvent();
 
@@ -20,23 +25,32 @@ public class GamepadNavigationManager : Singleton<GamepadNavigationManager>
 
 	private Dictionary<string, GameObject> overrideOrigins = new Dictionary<string, GameObject>();
 
+	private Coroutine selectionCoroutine;
+
 	private void OnEnable()
 	{
-		Singleton<InputDeviceManager>.Instance.OnInputDeviceChanged.AddListener(OnInputDeviceChanged);
+		Singleton<InputDeviceManager>.Instance.onInputDeviceChanged.AddListener(OnInputDeviceChanged);
 	}
 
-	public static void AsnycSelectGameObject(GameObject go)
+	public static void AsnycSelectGameObject(GameObject go, bool forceAsnyc = false)
 	{
-		Singleton<GamepadNavigationManager>.Instance.StartCoroutine(Singleton<GamepadNavigationManager>.Instance.SelectGameObjectCorutine(go));
+		if (Singleton<GamepadNavigationManager>.Instance.selectionCoroutine != null)
+		{
+			if (!forceAsnyc)
+			{
+				return;
+			}
+			Singleton<GamepadNavigationManager>.Instance.StopCoroutine(Singleton<GamepadNavigationManager>.Instance.selectionCoroutine);
+			Singleton<GamepadNavigationManager>.Instance.selectionCoroutine = null;
+		}
+		Singleton<GamepadNavigationManager>.Instance.selectionCoroutine = Singleton<GamepadNavigationManager>.Instance.StartCoroutine(Singleton<GamepadNavigationManager>.Instance.SelectGameObjectCorutine(go));
 	}
 
 	private IEnumerator SelectGameObjectCorutine(GameObject go)
 	{
 		yield return new WaitForEndOfFrame();
-		if (go != null)
-		{
-			EventSystem.current.SetSelectedGameObject(go);
-		}
+		EventSystem.current.SetSelectedGameObject(go);
+		Singleton<GamepadNavigationManager>.Instance.selectionCoroutine = null;
 	}
 
 	public void SetAvailable(bool value)
@@ -54,6 +68,17 @@ public class GamepadNavigationManager : Singleton<GamepadNavigationManager>
 
 	public void AddPanel(IInteractablePanel panel)
 	{
+		string panelName = panel.GetPanelName();
+		if (panel.GetGameObject().TryGetComponent<GamepadCanvasPlayBoardBinder>(out var _))
+		{
+			SetPlayBoardGroupActive(active: true);
+			return;
+		}
+		if (panelName == "BackgroundPanel")
+		{
+			OnPanelUpdate.Invoke();
+			return;
+		}
 		panelStack.Add(panel.GetPanelName());
 		OnPanelUpdate.Invoke();
 	}
@@ -61,6 +86,38 @@ public class GamepadNavigationManager : Singleton<GamepadNavigationManager>
 	public void RemovePanel(IInteractablePanel panel)
 	{
 		panelStack.RemoveAll((string p) => p == panel.GetPanelName());
+		OnPanelUpdate.Invoke();
+	}
+
+	public void SetPlayBoardGroupActive(bool active)
+	{
+		if (active)
+		{
+			if (!panelStack.Contains("PLAY_BOARD_GROUP"))
+			{
+				panelStack.Add("PLAY_BOARD_GROUP");
+			}
+		}
+		else
+		{
+			panelStack.RemoveAll((string panel) => panel == "PLAY_BOARD_GROUP");
+		}
+		OnPanelUpdate.Invoke();
+	}
+
+	public void SetPlayBoardTempLockActive(bool active)
+	{
+		if (active)
+		{
+			if (!panelStack.Contains("PLAY_BOARD_TEMP_LOCK"))
+			{
+				panelStack.Add("PLAY_BOARD_TEMP_LOCK");
+			}
+		}
+		else
+		{
+			panelStack.RemoveAll((string panel) => panel == "PLAY_BOARD_TEMP_LOCK");
+		}
 		OnPanelUpdate.Invoke();
 	}
 
@@ -74,12 +131,23 @@ public class GamepadNavigationManager : Singleton<GamepadNavigationManager>
 		{
 			return "MessageDialog";
 		}
+		if (panelStack.Where((string panel) => panel == "SettingPanel").Count() > 0)
+		{
+			return "SettingPanel";
+		}
 		return panelStack[panelStack.Count - 1];
 	}
 
 	public static void AddOrigin(GamepadNavigationOrigin origin)
 	{
-		Singleton<GamepadNavigationManager>.Instance.origins.Add(origin);
+		if (origin.gameObject.name == "NextButton")
+		{
+			Singleton<GamepadNavigationManager>.Instance.origins.Insert(0, origin);
+		}
+		else
+		{
+			Singleton<GamepadNavigationManager>.Instance.origins.Add(origin);
+		}
 	}
 
 	public static void RemoveOrigin(GamepadNavigationOrigin origin)
@@ -125,6 +193,17 @@ public class GamepadNavigationManager : Singleton<GamepadNavigationManager>
 	private void OnInputDeviceChanged(InputDeviceType inputDevice)
 	{
 		if (inputDevice == InputDeviceType.Gamepad)
+		{
+			RefreshSelection();
+			return;
+		}
+		EventSystem.current.SetSelectedGameObject(null, null);
+		AsnycSelectGameObject(null, forceAsnyc: true);
+	}
+
+	private void OnInputTrigger(object obj, InputActionChange change)
+	{
+		if (GetTopPanel() == "PLAY_BOARD_GROUP" && EventSystem.current.currentSelectedGameObject == null)
 		{
 			RefreshSelection();
 		}

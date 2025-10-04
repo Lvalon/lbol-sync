@@ -1,7 +1,9 @@
 using System;
 using DG.Tweening;
 using LBoL.Base.Extensions;
+using LBoL.Core;
 using LBoL.Core.Cards;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.Panels;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
@@ -95,7 +97,7 @@ public class ShopCard : MonoBehaviour, IPointerClickHandler, IEventSystemHandler
 
 	private void Update()
 	{
-		if (tiltWhenHover && Hovering && Mouse.current != null)
+		if (tiltWhenHover && Hovering && Mouse.current != null && Singleton<InputDeviceManager>.Instance.CurrentInputDevice != InputDeviceType.Gamepad)
 		{
 			var (num3, num4) = Mouse.current.position.ReadValue();
 			int width = Screen.width;
@@ -174,5 +176,39 @@ public class ShopCard : MonoBehaviour, IPointerClickHandler, IEventSystemHandler
 			cardWidget.transform.SetParent(parent);
 		}
 		return cardWidget;
+	}
+
+	public void OnGamepadClick()
+	{
+		PointerEventData eventData = new PointerEventData(EventSystem.current)
+		{
+			button = PointerEventData.InputButton.Left
+		};
+		OnPointerClick(eventData);
+		if (!Active)
+		{
+			OnPointerExit(null);
+		}
+	}
+
+	public void OnGamepadSubClick()
+	{
+		PointerEventData eventData = new PointerEventData(EventSystem.current)
+		{
+			button = PointerEventData.InputButton.Right
+		};
+		OnPointerClick(eventData);
+	}
+
+	public void OnGamepadSelectedChanged(bool value)
+	{
+		if (value)
+		{
+			OnPointerEnter(null);
+		}
+		else
+		{
+			OnPointerExit(null);
+		}
 	}
 }

@@ -13,9 +13,9 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Mystia>>
 <<lEnemyName Mystia>>
-"Delicious skewers! Come and have a look~" #line:0d373d9
+"Delicious skewers! Come and have a look!" #line:0d373d9
 <<lEnemyName Mystia>>
-"Come on, {getPlayerShortName()}. Have some skewers or you won't have any energy to exterminate youkai~" #line:0b7dfd2
+"Come on, {getPlayerShortName()}. You can't exterminate youkai on a skewer-less stomach!" #line:0b7dfd2
 -> [Grilled Lamprey] Restore {$hpGain} life. #line:026a5bc
     <<if hasMoney($moneyLosePart)>>
         <<varLine option1>>
@@ -26,20 +26,20 @@ title: Main
         [Invalid] Insufficient <sprite="Point" name="Gold">. #line:0eff719
     <<endif>>
     <<lPlayerName>>
-    "Sure, I'll have a grilled lamprey then." #line:08ebd93
+    "Sure, I'll have a grilled lamprey, then." #line:08ebd93
     <<heal {$hpGain} Bamuman>>
     <<lEnemyName Mystia>>
-    "Gotcha~ one grilled lamprey, that will be {$moneyLosePart} <sprite="Point" name="Gold">." #line:06bc591
+    "Gotcha! One grilled lamprey. That will be {$moneyLosePart} <sprite="Point" name="Gold">." #line:06bc591
     -> {$option1} #line:05eb4e6
         <<consumeMoney {$moneyLosePart}>>
         <<uiSound Bought>>
         <<lEnemyName Mystia>>
-        "Please come again~" #line:01150b0
+        "Please come again!" #line:01150b0
         <<commitPay>>
     -> [Dine and Dash] Refuse to pay. #line:0284c65
         <<crossfadeAdventureImage "2" 0.2>>
         <<lPlayerName>>
-        "Oops, I left my wallet at home, just put it on my tab." #line:01cb698
+        "Oops, I left my wallet at home. Just put it on my tab." #line:01cb698
         <<lEnemyName Mystia>>
         "Don't dine and dash—" #line:065edde
         <<commitCrime>>
@@ -53,24 +53,24 @@ title: Main
         [Invalid] Insufficient <sprite="Point" name="Gold">. #line:03e1937
     <<endif>>
     <<lPlayerName>>
-    "Those mushrooms look nice, I'll take one skewer." #line:0544220
+    "Those mushrooms look nice. I'll take one skewer." #line:0544220
     <<uiSound Bamuman>>
     <<wait 0.5>>
     <<gainPower {$powerGain}>>
     <<lEnemyName Mystia>>
-    "Gotcha~ one skewer of grilled mushrooms, that will be {$moneyLosePart} <sprite="Point" name="Gold">." #line:0f8955e
+    "Gotcha! One grilled mushroom skewer. That will be {$moneyLosePart} <sprite="Point" name="Gold">." #line:0f8955e
     -> {$option2} #line:0602331
         <<consumeMoney {$moneyLosePart}>>
         <<uiSound Bought>>
         <<lEnemyName Mystia>>
-        "Please come again~" #line:0a8caeb
+        "Please come again!" #line:0a8caeb
         <<commitPay>>
     -> [Dine and Dash] Refuse to pay. #line:0086f01
         <<crossfadeAdventureImage "3" 0.2>>
         <<lPlayerName>>
-        "Your mushrooms don't taste very fresh, choose your ingredients more carefully next time." #line:05fa0d3
+        "Your mushrooms don't taste very fresh. Choose your ingredients more carefully next time." #line:05fa0d3
         <<lEnemyName Mystia>>
-        "It's a small business but I run it with integrity...!" #line:0bf0f77
+        "It's a small business, but I run it with integrity...!" #line:0bf0f77
         <<commitCrime>>
 -> [No Late Night Snacks] Nothing happens. #line:0c3600a
     <<lPlayerName>>

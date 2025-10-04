@@ -29,19 +29,27 @@ public sealed class SunnyFriend : Card
 		}
 		NotifyActivating();
 		Loyalty += PassiveCost;
-		for (int i = 0; i < Battle.FriendPassiveTimes; i++)
+		int i = 0;
+		while (true)
 		{
-			if (Battle.BattleShouldEnd)
+			if (i < Battle.FriendPassiveTimes)
 			{
-				break;
+				if (Battle.BattleShouldEnd)
+				{
+					break;
+				}
+				yield return PerformAction.Sfx("FairySupport");
+				yield return PerformAction.Effect(Battle.Player, "SunnyFairy");
+				CardGuns = new Guns("SunnyPasNoAni", Value1);
+				foreach (GunPair gunPair in CardGuns.GunPairs)
+				{
+					yield return AttackRandomAliveEnemyAction(gunPair);
+				}
+				i++;
+				continue;
 			}
-			yield return PerformAction.Sfx("FairySupport");
-			yield return PerformAction.Effect(Battle.Player, "SunnyFairy");
-			CardGuns = new Guns("SunnyPasNoAni", Value1);
-			foreach (GunPair gunPair in CardGuns.GunPairs)
-			{
-				yield return AttackRandomAliveEnemyAction(gunPair);
-			}
+			yield return new SpecialResolveAction(this);
+			break;
 		}
 	}
 

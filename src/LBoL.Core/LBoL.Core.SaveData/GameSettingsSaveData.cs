@@ -50,8 +50,8 @@ public sealed class GameSettingsSaveData
 	[DefaultValue(true)]
 	public bool Shake = true;
 
-	[DefaultValue(false)]
-	public bool CostMoreLeft;
+	[DefaultValue(true)]
+	public bool CostMoreLeft = true;
 
 	[DefaultValue(HintLevel.Detailed)]
 	public HintLevel HintLevel;
@@ -64,4 +64,7 @@ public sealed class GameSettingsSaveData
 
 	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitNull)]
 	public Dictionary<string, string> PreferredCardIllustrators = new Dictionary<string, string>();
+
+	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitNull)]
+	public List<string> Packs = new List<string>();
 }

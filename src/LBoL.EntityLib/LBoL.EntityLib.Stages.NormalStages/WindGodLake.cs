@@ -49,6 +49,7 @@ public sealed class WindGodLake : NormalStageBase
 			"Remilia",
 			"Junko"
 		};
+		StoryBossId = "Sanae";
 		FirstAdventurePool = new UniqueRandomPool<Type>
 		{
 			typeof(MiyoiBartender),

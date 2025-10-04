@@ -1,6 +1,8 @@
 using System;
 using LBoL.Base.Extensions;
+using LBoL.Core;
 using LBoL.Core.Cards;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.Panels;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
@@ -44,6 +46,8 @@ public class HandCard : MonoBehaviour
 	private bool _specialReacting;
 
 	private bool _pendingUse;
+
+	private bool isDisappering;
 
 	private const float ApproachingRatePerTick = 0.12f;
 
@@ -201,7 +205,23 @@ public class HandCard : MonoBehaviour
 		}
 	}
 
-	public bool IsDisappearing { get; set; }
+	public bool IsDisappearing
+	{
+		get
+		{
+			return isDisappering;
+		}
+		set
+		{
+			if (value)
+			{
+				GamepadCardController componentInChildren = GetComponentInChildren<GamepadCardController>();
+				componentInChildren.SetNavigationOrigin(value: false);
+				componentInChildren.IsHandCard = false;
+			}
+			isDisappering = value;
+		}
+	}
 
 	public Card Card => CardWidget.Card;
 
@@ -227,7 +247,19 @@ public class HandCard : MonoBehaviour
 
 	private void Awake()
 	{
-		ShowShortcut = GameMaster.ShowShortcut;
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			ShowShortcut = false;
+		}
+		else
+		{
+			ShowShortcut = GameMaster.ShowShortcut;
+		}
+	}
+
+	private void OnEnable()
+	{
+		Singleton<InputDeviceManager>.Instance.onInputDeviceChanged.AddListener(OnInputDeviceChanged);
 	}
 
 	public void RefreshStatus()
@@ -411,6 +443,10 @@ public class HandCard : MonoBehaviour
 		IsActiveHand = false;
 		UpdateEdge();
 		EndHover();
+		GamepadCardController component = CardWidget.GetComponent<GamepadCardController>();
+		component.IsHandCard = true;
+		component.EnableNavigation = true;
+		CardWidget.GamepadTipBattle.SetActive(value: true);
 	}
 
 	public void ReturnToHand()
@@ -418,6 +454,10 @@ public class HandCard : MonoBehaviour
 		SetToInactiveWithoutAudio();
 		UpdateEdge();
 		EndHover();
+		GamepadCardController component = CardWidget.GetComponent<GamepadCardController>();
+		component.IsHandCard = true;
+		component.EnableNavigation = true;
+		CardWidget.GamepadTipBattle.SetActive(value: true);
 	}
 
 	public void Exile()
@@ -440,5 +480,17 @@ public class HandCard : MonoBehaviour
 	public void Summon()
 	{
 		CardWidget.Summon();
+	}
+
+	public void OnInputDeviceChanged(InputDeviceType type)
+	{
+		if (type == InputDeviceType.Gamepad)
+		{
+			ShowShortcut = false;
+		}
+		else
+		{
+			ShowShortcut = GameMaster.ShowShortcut;
+		}
 	}
 }

@@ -4,6 +4,7 @@ using System.Linq;
 using DG.Tweening;
 using JetBrains.Annotations;
 using LBoL.Base;
+using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Cards;
 using LBoL.Core.Helpers;
@@ -50,6 +51,9 @@ public class EntityTooltipWidget : MonoBehaviour
 
 	[SerializeField]
 	private TextMeshProUGUI upgradeText;
+
+	[SerializeField]
+	private TextMeshProUGUI packText;
 
 	[SerializeField]
 	private TextMeshProUGUI poolText;
@@ -338,8 +342,28 @@ public class EntityTooltipWidget : MonoBehaviour
 		{
 			upgradeText.gameObject.SetActive(value: false);
 		}
+		if (card.Config.Pack.IsNullOrEmpty())
+		{
+			packText.gameObject.SetActive(value: false);
+		}
+		else
+		{
+			string pack = card.Config.Pack;
+			IDisplayWord packDisplayWord = Packs.GetPackDisplayWord(pack);
+			bool flag2 = false;
+			if (Singleton<GameMaster>.Instance.CurrentGameRun != null)
+			{
+				flag2 = Singleton<GameMaster>.Instance.CurrentGameRun.Packs.Contains(pack);
+			}
+			else if (Singleton<GameMaster>.Instance.CurrentProfile != null)
+			{
+				flag2 = Singleton<GameMaster>.Instance.CurrentProfile.Settings.Packs.Contains(pack);
+			}
+			packText.gameObject.SetActive(value: true);
+			packText.SetText("Cards.PackTooltip".LocalizeFormat(packDisplayWord.Name, (flag2 ? "Cards.PackEnabledSuffix" : "Cards.PackDisabledSuffix").Localize()));
+		}
 		poolText.gameObject.SetActive(!card.Config.IsPooled);
-		if (upgradeText.gameObject.activeSelf || poolText.gameObject.activeSelf)
+		if (upgradeText.gameObject.activeSelf || poolText.gameObject.activeSelf || packText.gameObject.activeSelf)
 		{
 			extraTextRoot.gameObject.SetActive(value: true);
 			num = extraTextRoot.sizeDelta.y;

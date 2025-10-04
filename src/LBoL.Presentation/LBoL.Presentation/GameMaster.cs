@@ -22,6 +22,7 @@ using LBoL.EntityLib.Stages.NormalStages;
 using LBoL.Presentation.Effect;
 using LBoL.Presentation.Environments;
 using LBoL.Presentation.I10N;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI;
 using LBoL.Presentation.UI.Dialogs;
 using LBoL.Presentation.UI.Panels;
@@ -70,21 +71,23 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 						OnConfirm = panel.SkipAll
 					});
 				}
+				return;
 			}
-			else
+			GameResultPanel panel2 = UiManager.GetPanel<GameResultPanel>();
+			if (!panel2.IsVisible || !panel2.OnInputCancel())
 			{
-				MainMenuPanel panel2 = UiManager.GetPanel<MainMenuPanel>();
-				if (panel2.IsEarlyAccessShowing)
+				MainMenuPanel panel3 = UiManager.GetPanel<MainMenuPanel>();
+				if (panel3.IsEarlyAccessShowing)
 				{
-					panel2.UI_SwitchEarlyAccessHint(isOn: false);
+					panel3.UI_SwitchEarlyAccessHint(isOn: false);
 				}
-				else if (panel2.IsMainMenuGourp)
+				else if (panel3.IsMainMenuGroup)
 				{
-					panel2.UI_QuitGame();
+					panel3.UI_QuitGame();
 				}
 				else
 				{
-					panel2.UI_ShowMainMenu();
+					panel3.UI_ShowMainMenu();
 				}
 			}
 		}
@@ -111,7 +114,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 				{
 					panel2.UI_SwitchEarlyAccessHint(isOn: false);
 				}
-				else if (!panel2.IsMainMenuGourp)
+				else if (!panel2.IsMainMenuGroup)
 				{
 					panel2.UI_ShowMainMenu();
 				}
@@ -133,9 +136,14 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 	{
 		public void OnNavigate(NavigateDirection dir)
 		{
-			if (!UiManager.GetPanel<VnPanel>().HandleNavigateAction(dir))
+			PlayBoard panel = UiManager.GetPanel<PlayBoard>();
+			if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice != InputDeviceType.MouseAndKeyboard)
 			{
-				UiManager.GetPanel<PlayBoard>().HandleNavigateFromKey(dir);
+				panel.HandleGamepadNavigate(dir);
+			}
+			else if (!UiManager.GetPanel<VnPanel>().HandleNavigateAction(dir))
+			{
+				panel.HandleNavigateFromKey(dir);
 			}
 		}
 
@@ -149,9 +157,13 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 
 		public void OnCancel()
 		{
-			if (!UiManager.GetPanel<VnPanel>().HandleCancelAction() && !UiManager.GetPanel<PlayBoard>().HandleCancelAction())
+			if (!UiManager.GetPanel<VnPanel>().HandleCancelAction())
 			{
-				UiManager.GetPanel<SettingPanel>().Show(SettingsPanelType.InGame);
+				GameResultPanel panel = UiManager.GetPanel<GameResultPanel>();
+				if ((!panel.IsVisible || !panel.OnInputCancel()) && !UiManager.GetPanel<PlayBoard>().HandleCancelAction() && Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.MouseAndKeyboard)
+				{
+					UiManager.GetPanel<SettingPanel>().Show(SettingsPanelType.InGame);
+				}
 			}
 		}
 
@@ -250,6 +262,8 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 
 	private DateTime _currentGameRunStartTime;
 
+	private readonly List<string> _storyBossList = new List<string> { "Marisa", "Sakuya", "Cirno", "Koishi", "Long", "Sanae", "Seija" };
+
 	private static readonly List<Type> MainMenuUiList = new List<Type>();
 
 	private static readonly List<Type> GameRunUiList = new List<Type>();
@@ -269,6 +283,17 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 	public const string VsyncCountName = "VsyncCount";
 
 	public const string TargetFrameRateName = "TargetFrameRate";
+
+	public static List<ModInfo> ModInfos;
+
+	public static readonly List<ModInfo> TestMods = new List<ModInfo>
+	{
+		new ModInfo("PatchouliModA", "1.001"),
+		new ModInfo("PatchouliModB", "1.0.0"),
+		new ModInfo("PatchouliModC", "1.00c"),
+		new ModInfo("PatchouliModD", "1.0"),
+		new ModInfo("PatchouliModEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE", "1.0")
+	};
 
 	private const bool SaveCompressed = true;
 
@@ -338,6 +363,10 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 	public static GameMasterStatus Status { get; set; }
 
 	private static UnitView PlayerView => Singleton<GameDirector>.Instance.PlayerUnitView;
+
+	public static bool PlayingWithMod => Modding;
+
+	public static bool Modding { get; private set; }
 
 	public static string SysFileName => "sys.sav";
 
@@ -970,7 +999,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		}
 		Status = GameMasterStatus.InGame;
 		ShowPoseAnimation = true;
-		PlatformHandler.SetGameRunInfo(gameRun);
+		PlatformHandler.SetGameRunInfo(gameRun, Modding);
 	}
 
 	private IEnumerator CoSetupGameRun(GameRunController gameRun)
@@ -1078,18 +1107,18 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 			SaveGameRun(data);
 		}
 		Station enteringStation = gameRun.CurrentStation;
-		PlatformHandler.SetGameRunInfo(gameRun);
+		PlatformHandler.SetGameRunInfo(gameRun, Modding);
 		yield return CoEnterStation(enteringStation);
 		string enemyId = null;
 		if (gameRun.CurrentStation is BattleStation battleStation)
 		{
 			enemyId = battleStation.EnemyGroup.Id;
 		}
-		PlayMusic(mapNode.StationType, gameRun.CurrentStage.Level, enemyId, gameRun.CurrentStage.EternalStageMusic);
+		PlayMusic(mapNode.StationType, gameRun.CurrentStage.Level, enemyId, gameRun.CurrentStage.EternalStageMusic, gameRun.Mode == GameMode.StoryMode);
 		yield return RunInnerStation(enteringStation);
 	}
 
-	private void PlayMusic(StationType stationType, int stageLevel, string enemyId, bool eternalStageMusic)
+	private void PlayMusic(StationType stationType, int stageLevel, string enemyId, bool eternalStageMusic, bool storyMode)
 	{
 		switch (stationType)
 		{
@@ -1100,7 +1129,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 			AudioManager.EnterStage(stageLevel);
 			break;
 		case StationType.EliteEnemy:
-			if (eternalStageMusic)
+			if (eternalStageMusic || (storyMode && enemyId == "Sanyue"))
 			{
 				AudioManager.EnterStage(stageLevel);
 				break;
@@ -1142,6 +1171,12 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 			AudioManager.EnterStage(stageLevel, intoLayer0: false);
 			break;
 		case StationType.Boss:
+			if (storyMode && _storyBossList.Contains(enemyId))
+			{
+				AudioManager.EnterStage(stageLevel);
+				break;
+			}
+			AudioManager.EnterStage(stageLevel, intoLayer0: false);
 			AudioManager.PlayBossBgm(enemyId);
 			break;
 		case StationType.BattleAdvTest:
@@ -1656,7 +1691,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 				}
 			}
 		}
-		PlatformHandler.SetGameRunInfo(gameRun);
+		PlatformHandler.SetGameRunInfo(gameRun, Modding);
 		yield return UiManager.HideLoading().ToCoroutine();
 	}
 
@@ -1867,7 +1902,6 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		await Load<MuseumPanel>();
 		await Load<LicensesPanel>();
 		await Load<ProfilePanel>();
-		await Load<ChangeLogPanel>();
 		await Load<MusicRoomPanel>();
 		await Load<ComplexRulesPanel>();
 		await Load<HistoryPanel>();
@@ -2264,6 +2298,19 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 	{
 	}
 
+	public static void SetModInfos(IEnumerable<ModInfo> modInfos)
+	{
+		if (modInfos != null)
+		{
+			ModInfos = modInfos.ToList();
+			Modding = ModInfos.Any();
+		}
+		else
+		{
+			Modding = false;
+		}
+	}
+
 	private static string GetProfileFileName(int index)
 	{
 		return $"save{index}.sav";
@@ -2312,6 +2359,7 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 			GameRevision = VersionInfo.Current.Revision,
 			Settings = 
 			{
+				IsLargeTooltips = (Screen.height < 1080),
 				PreferWideTooltips = L10nManager.Info.PreferWideTooltip
 			}
 		};
@@ -3046,6 +3094,34 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		Singleton<GameMaster>.Instance.TriggerSettingsChanged(gameSettingsSaveData);
 	}
 
+	public static void SetPack(Card card, bool on)
+	{
+		SetPack(card.Config.Pack, on);
+	}
+
+	private static void SetPack(string packId, bool on)
+	{
+		if (packId.IsNullOrEmpty())
+		{
+			return;
+		}
+		GameSettingsSaveData gameSettingsSaveData = Singleton<GameMaster>.Instance.TryGetGameSettings();
+		if (gameSettingsSaveData != null)
+		{
+			List<string> packs = gameSettingsSaveData.Packs;
+			if (packs.Contains(packId) && !on)
+			{
+				packs.Remove(packId);
+				Singleton<GameMaster>.Instance.SaveProfile();
+			}
+			else if (!packs.Contains(packId) & on)
+			{
+				packs.Add(packId);
+				Singleton<GameMaster>.Instance.SaveProfile();
+			}
+		}
+	}
+
 	public static string GetPreferredCardIllustrator(Card card)
 	{
 		return GetPreferredCardIllustrator(card.Id);
@@ -3417,12 +3493,12 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 		string preBattleDialogName = enemyGroup.PreBattleDialogName;
 		string postBattleDialogName = enemyGroup.PostBattleDialogName;
 		DialogStorage storage = new DialogStorage();
-		if (!string.IsNullOrWhiteSpace(preBattleDialogName))
+		if (!string.IsNullOrWhiteSpace(preBattleDialogName) && (!preBattleDialogName.StartsWith("Story") || battleStation.GameRun.Mode == GameMode.StoryMode))
 		{
 			yield return UiManager.GetPanel<VnPanel>().RunDialog("Battle/" + preBattleDialogName, storage, gameRun.DialogLibrary, RuntimeCommandHandler.Create(battleStation));
 		}
 		yield return BattleFlow(enemyGroup);
-		if (gameRun.Player.IsAlive && !string.IsNullOrWhiteSpace(postBattleDialogName))
+		if (gameRun.Player.IsAlive && !string.IsNullOrWhiteSpace(postBattleDialogName) && (!postBattleDialogName.StartsWith("Story") || battleStation.GameRun.Mode == GameMode.StoryMode))
 		{
 			yield return UiManager.GetPanel<VnPanel>().RunDialog("Battle/" + postBattleDialogName, storage, gameRun.DialogLibrary, RuntimeCommandHandler.Create(battleStation));
 		}
@@ -3465,12 +3541,12 @@ public class GameMaster : Singleton<GameMaster>, IGameRunAchievementHandler, IGa
 			string preBattleDialogName = enemyGroup.PreBattleDialogName;
 			string postBattleDialogName = enemyGroup.PostBattleDialogName;
 			DialogStorage storage = new DialogStorage();
-			if (!string.IsNullOrWhiteSpace(preBattleDialogName))
+			if (!string.IsNullOrWhiteSpace(preBattleDialogName) && (!preBattleDialogName.StartsWith("Story") || station.GameRun.Mode == GameMode.StoryMode))
 			{
 				yield return UiManager.GetPanel<VnPanel>().RunDialog("Battle/" + preBattleDialogName, storage, gameRun.DialogLibrary, RuntimeCommandHandler.Create(station));
 			}
 			yield return BattleFlow(enemyGroup);
-			if (gameRun.Player.IsAlive && !string.IsNullOrWhiteSpace(postBattleDialogName))
+			if (gameRun.Player.IsAlive && !string.IsNullOrWhiteSpace(postBattleDialogName) && (!postBattleDialogName.StartsWith("Story") || station.GameRun.Mode == GameMode.StoryMode))
 			{
 				yield return UiManager.GetPanel<VnPanel>().RunDialog("Battle/" + postBattleDialogName, storage, gameRun.DialogLibrary, RuntimeCommandHandler.Create(station));
 			}

@@ -23,7 +23,7 @@ public class Singleton<T> : MonoBehaviour where T : MonoBehaviour
 
 	private static T Create()
 	{
-		T val = (T)UnityEngine.Object.FindObjectOfType(typeof(T));
+		T val = (T)UnityEngine.Object.FindFirstObjectByType(typeof(T));
 		if (val != null)
 		{
 			return val;

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using DG.Tweening;
 using LBoL.Core.Cards;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.Panels;
 using LBoL.Presentation.UI.Widgets;
 using UnityEngine;
@@ -50,6 +51,9 @@ public class CardsRow : RecyclableScrollRectWidget.RecyclableCell
 				obj.TooltipEnabled = flag;
 				obj.NotReveal = !flag;
 				obj.NotReadyInMuseum = flag2;
+				GamepadCardController component = obj.GetComponent<GamepadCardController>();
+				component.GetGamepadButton(GamepadButtonKey.X).enabled = flag && !flag2;
+				component.KeyTipNormal.SetActive(flag && !flag2);
 				obj.GetComponent<ShowingCard>().enabled = flag && !flag2;
 				obj.Card = enumerator.Current;
 				cardLockMaskList[i].SetActive(MuseumPanel.IsCardLocked(enumerator.Current?.Id));

@@ -5,6 +5,7 @@ using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.SaveData;
 using LBoL.Core.Units;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.Units;
 using UnityEngine;
@@ -49,6 +50,10 @@ public class TargetSelector : MonoBehaviour
 
 	private bool _singleEnemyAutoSelect;
 
+	private UnitView _currentGamepadTarget;
+
+	private Vector2 _currentGamepadTargetScreenPosition;
+
 	public bool PlayBoardHasPointer { get; set; }
 
 	private void Awake()
@@ -83,6 +88,11 @@ public class TargetSelector : MonoBehaviour
 
 	private void UpdateMousePosition(bool forced)
 	{
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			UpdateGamepadSelection();
+			return;
+		}
 		Mouse current = Mouse.current;
 		if (current == null)
 		{
@@ -311,6 +321,7 @@ public class TargetSelector : MonoBehaviour
 		}
 		ClearPotentialTargets();
 		_status = TargetSelectorStatus.None;
+		_currentGamepadTarget = null;
 	}
 
 	[return: MaybeNull]
@@ -321,10 +332,14 @@ public class TargetSelector : MonoBehaviour
 		{
 		case TargetType.SingleEnemy:
 		{
-			EnemyUnit pointedEnemy = GetPointedEnemy(screenPosition);
-			if (pointedEnemy != null)
+			EnemyUnit enemyUnit = GetPointedEnemy(screenPosition);
+			if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
 			{
-				result = new UnitSelector(pointedEnemy);
+				enemyUnit = (EnemyUnit)(_currentGamepadTarget?.Unit);
+			}
+			if (enemyUnit != null)
+			{
+				result = new UnitSelector(enemyUnit);
 			}
 			break;
 		}
@@ -352,5 +367,113 @@ public class TargetSelector : MonoBehaviour
 	public void SetCursorVisible()
 	{
 		Cursor.visible = !_hidingCursor;
+	}
+
+	private void UpdateGamepadSelection()
+	{
+		_currentMousePosition = Vector2.zero;
+		if (_targetSelecting && _targetType == TargetType.SingleEnemy)
+		{
+			if (_currentGamepadTarget == null)
+			{
+				SelectUnitByGamepad(_potentialTargets[0]);
+			}
+			else
+			{
+				UpdateCurveLineInGamepad();
+			}
+		}
+		else if ((bool)_activeHand)
+		{
+			_activeHand.ActiveHandPosition = Vector2.zero;
+		}
+		_prevMousePosition = _currentMousePosition;
+	}
+
+	private void UpdateCurveLineInGamepad()
+	{
+		Vector3 position = _currentGamepadTarget.transform.position + new Vector3(-1f, 0f, 0f);
+		Vector3 vector = CameraController.MainCamera.WorldToScreenPoint(position);
+		RectTransformUtility.ScreenPointToLocalPointInRectangle(_parent, vector, CameraController.UiCamera, out var localPoint);
+		SetCurveLine(_arrowTailPosition, localPoint);
+	}
+
+	private void SelectUnitByGamepad(UnitView unitView)
+	{
+		if (_currentGamepadTarget != null)
+		{
+			_currentGamepadTarget.SelectingVisible = false;
+		}
+		_currentGamepadTarget = unitView;
+		_currentGamepadTarget.SelectingVisible = true;
+		if ((bool)_activeHand)
+		{
+			_activeHand.Card.PendingTarget = _currentGamepadTarget.Unit;
+		}
+		else if (_activeUs != null)
+		{
+			_activeUs.PendingTarget = _currentGamepadTarget.Unit;
+		}
+		UpdateCurveLineInGamepad();
+	}
+
+	public bool HandleGamepadNavigate(NavigateDirection dir)
+	{
+		if (_potentialTargets == null || _potentialTargets.Count == 0 || _currentGamepadTarget == null)
+		{
+			return false;
+		}
+		Vector3 position = _currentGamepadTarget.transform.position;
+		UnitView unitView = null;
+		float num = float.MaxValue;
+		foreach (UnitView potentialTarget in _potentialTargets)
+		{
+			if (potentialTarget == _currentGamepadTarget)
+			{
+				continue;
+			}
+			Vector2 vector = potentialTarget.transform.position - position;
+			bool flag = false;
+			float num2 = 0f;
+			float num3 = 0f;
+			switch (dir)
+			{
+			case NavigateDirection.Up:
+				flag = vector.y > 0f && Mathf.Abs(vector.x) < Mathf.Abs(vector.y);
+				num2 = 0f - vector.y;
+				num3 = Mathf.Abs(vector.x);
+				break;
+			case NavigateDirection.Down:
+				flag = vector.y < 0f && Mathf.Abs(vector.x) < Mathf.Abs(vector.y);
+				num2 = vector.y;
+				num3 = Mathf.Abs(vector.x);
+				break;
+			case NavigateDirection.Left:
+				flag = vector.x < 0f;
+				num2 = vector.x;
+				num3 = Mathf.Abs(vector.y);
+				break;
+			case NavigateDirection.Right:
+				flag = vector.x > 0f;
+				num2 = 0f - vector.x;
+				num3 = Mathf.Abs(vector.y);
+				break;
+			}
+			if (flag)
+			{
+				float num4 = num2 * num2 + num3 * num3;
+				if (num4 < num)
+				{
+					num = num4;
+					unitView = potentialTarget;
+				}
+			}
+		}
+		if (unitView != null)
+		{
+			SelectUnitByGamepad(unitView);
+			return true;
+		}
+		return false;
 	}
 }

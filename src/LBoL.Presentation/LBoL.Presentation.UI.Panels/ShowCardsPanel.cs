@@ -9,6 +9,7 @@ using LBoL.Core;
 using LBoL.Core.Battle.Interactions;
 using LBoL.Core.Cards;
 using LBoL.Core.Exhibits;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.Dialogs;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
@@ -178,6 +179,7 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 		}
 		_canCancel = payload.CanCancel;
 		minimizedButton.SetActive(!payload.CanCancel);
+		Singleton<GamepadNavigationManager>.Instance.SetPlayBoardTempLockActive(active: true);
 		_showType = payload.InteractionType;
 		returnButton.gameObject.SetActive(_canCancel);
 		_canvasGroup.interactable = true;
@@ -214,7 +216,7 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 					int? cardInstanceId = GameRun.Player.GetExhibit<ZhinengYinxiang>().CardInstanceId;
 					if (cardInstanceId.HasValue && cardInstanceId.Value == card.InstanceId)
 					{
-						cardWidget.ShowSticker = true;
+						cardWidget.ShowStickerYinxiang = true;
 					}
 				}
 				switch (Payload.InteractionType)
@@ -235,6 +237,7 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 								Price = Payload.Price,
 								Money = Payload.Money
 							});
+							GamepadNavigationManager.SetOverrideOrigin(cardWidget.GetComponent<GamepadCardController>().CardCursor.gameObject, "ShowCardsPanel");
 						});
 						break;
 					}
@@ -249,6 +252,7 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 								Hide();
 							}
 						});
+						GamepadNavigationManager.SetOverrideOrigin(cardWidget.GetComponent<GamepadCardController>().CardCursor.gameObject, "ShowCardsPanel");
 					});
 					break;
 				case InteractionType.Remove:
@@ -263,6 +267,7 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 								Hide();
 							}
 						});
+						GamepadNavigationManager.SetOverrideOrigin(cardWidget.GetComponent<GamepadCardController>().CardCursor.gameObject, "ShowCardsPanel");
 					});
 					break;
 				case InteractionType.Transform:
@@ -278,6 +283,7 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 								Hide();
 							}
 						});
+						GamepadNavigationManager.SetOverrideOrigin(cardWidget.GetComponent<GamepadCardController>().CardCursor.gameObject, "ShowCardsPanel");
 					});
 					break;
 				default:
@@ -369,6 +375,7 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 		topHideButton.interactable = false;
 		_canvasGroup.interactable = false;
 		UiManager.PopActionHandler(this);
+		Singleton<GamepadNavigationManager>.Instance.SetPlayBoardTempLockActive(active: false);
 	}
 
 	protected override void OnHided()
@@ -389,6 +396,10 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 	{
 		if (_canCancel)
 		{
+			if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+			{
+				AudioManager.Button(1);
+			}
 			CancelHide();
 		}
 	}

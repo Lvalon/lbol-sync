@@ -50,7 +50,7 @@ public sealed class ShowingCard : MonoBehaviour, IPointerEnterHandler, IEventSys
 
 	private void Update()
 	{
-		if (gameObject.activeSelf && tiltWhenHover && Hovering && Mouse.current != null)
+		if (gameObject.activeSelf && tiltWhenHover && Hovering && Mouse.current != null && Singleton<InputDeviceManager>.Instance.CurrentInputDevice != InputDeviceType.Gamepad)
 		{
 			var (num3, num4) = Mouse.current.position.ReadValue();
 			int width = Screen.width;
@@ -145,13 +145,13 @@ public sealed class ShowingCard : MonoBehaviour, IPointerEnterHandler, IEventSys
 	{
 		if ((bool)CardWidget)
 		{
-			if (value && enabled && gameObject.activeSelf)
+			if (value)
 			{
-				CardWidget.ShowTooltip();
+				OnPointerEnter(null);
 			}
 			else
 			{
-				CardWidget.HideTooltip();
+				OnPointerExit(null);
 			}
 		}
 	}

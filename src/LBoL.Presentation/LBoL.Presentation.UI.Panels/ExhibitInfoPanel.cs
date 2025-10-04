@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using LBoL.Base;
 using LBoL.Core;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
 using UnityEngine;
@@ -45,11 +46,36 @@ public class ExhibitInfoPanel : UiPanel<Exhibit>, IInputActionHandler
 
 	private int _index;
 
+	private ScrollRect tooltipScrollRect;
+
 	public override PanelLayer Layer => PanelLayer.Top;
 
 	void IInputActionHandler.OnCancel()
 	{
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			AudioManager.Button(1);
+		}
 		Hide();
+	}
+
+	void IInputActionHandler.OnNavigate(NavigateDirection dir)
+	{
+		switch (dir)
+		{
+		case NavigateDirection.Left:
+			PageLeftClick();
+			break;
+		case NavigateDirection.Right:
+			PageRightClick();
+			break;
+		case NavigateDirection.Up:
+			tooltipScrollRect.verticalScrollbar.value = Mathf.Clamp01(tooltipScrollRect.verticalScrollbar.value + 0.2f);
+			break;
+		case NavigateDirection.Down:
+			tooltipScrollRect.verticalScrollbar.value = Mathf.Clamp01(tooltipScrollRect.verticalScrollbar.value - 0.2f);
+			break;
+		}
 	}
 
 	public void Awake()
@@ -58,6 +84,7 @@ public class ExhibitInfoPanel : UiPanel<Exhibit>, IInputActionHandler
 		leftButton.onClick.AddListener(PageLeftClick);
 		rightButton.onClick.AddListener(PageRightClick);
 		_canvasGroup = GetComponent<CanvasGroup>();
+		tooltipScrollRect = exhibitTooltipWidget.GetComponentInChildren<ScrollRect>();
 	}
 
 	protected override void OnShowing(Exhibit payload)
@@ -120,7 +147,7 @@ public class ExhibitInfoPanel : UiPanel<Exhibit>, IInputActionHandler
 
 	private void PageRightClick()
 	{
-		_index = Math.Min(_index + 1, _currentPlayerExhibits.Count);
+		_index = Math.Min(_index + 1, _currentPlayerExhibits.Count - 1);
 		SetExhibitByIndex(_index);
 	}
 }

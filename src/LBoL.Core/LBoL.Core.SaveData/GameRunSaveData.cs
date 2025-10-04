@@ -29,6 +29,8 @@ public sealed class GameRunSaveData
 
 	public PuzzleFlag Puzzles;
 
+	public List<string> Packs;
+
 	public ulong RootSeed;
 
 	public bool IsAutoSeed;
@@ -45,7 +47,7 @@ public sealed class GameRunSaveData
 
 	public ulong ExhibitRng;
 
-	public ulong ShinningExhibitRng;
+	public ulong ShiningExhibitRng;
 
 	public ulong CardRng;
 

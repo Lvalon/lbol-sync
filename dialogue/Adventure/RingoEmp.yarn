@@ -12,9 +12,9 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Ringo>>
 <<lEnemyName Ringo>>
-"Oh, hey {getPlayerShortName()}~ You've encountered the kappa's drones, right?" #line:0e80e9a
+"Oh, hey, {getPlayerShortName()}! You've encountered the kappa's drones, right?" #line:0e80e9a
 <<lEnemyName Ringo>>
-"Those are copies of our patent in the Lunar Capital, we hope you will help us defend our intellectual property." #line:00a9945
+"Those are knock-offs of our patent in the Lunar Capital. We hope you'll help us defend our intellectual property." #line:00a9945
 <<optionCard 1 {$emp}>>
 <<optionRandomCard 2 {$tool1}>>
 <<optionRandomCard 2 {$tool2}>>
@@ -24,15 +24,15 @@ title: Main
     <<lPlayerName>>
     "What's an intellectual property? All I know is that those drones are annoying." #line:09ee960
     <<lEnemyName Ringo>>
-    "Much appreciated! This new countermeasure weapon developed by the Lunar Capital will be of assistance."\n(Now I don't need to run errands and do test runs~) #line:0deca08
+    "Much appreciated! This new countermeasure weapon developed by the Lunar Capital will be of assistance."\n(Great, now I don't need to run errands and do test runs!) #line:0deca08
     -> [Continue] #line:0ddd7b7
         <<gainCards {$emp}>>
 -> [Refuse] Get three random Tool cards and gain Misfortune: |{getCardName($forget)}|. #line:0b93b5a
     <<lPlayerName>>
-    "What some moon rabbit ordering me around for? Do I have to teach you a lesson?" #line:0a26145
+    "What's some moon rabbit ordering me around for? Do I have to teach you a lesson?" #line:0a26145
     <<crossfadeAdventureImage "Run1" 0.2>>
     <<lEnemyName Ringo>>
-    "No no no, I wouldn't dare! Forget about me, you just met a rabbit on her way to buy some dango." #line:0b3160d
+    "No-no-no, I wouldn't dare! Forget about me, you just met a rabbit on her way to buy some dango." #line:0b3160d
     <<crossfadeAdventureImage "Run2" 0.2>>
     Ringo takes out a strange stick-shaped instrument and waves it in front of {getPlayerShortName()}, dropping a bunch of stuff and fleeing. #line:080f7f2
     <<uiSound RingoPhoto>>
@@ -41,14 +41,14 @@ title: Main
     <<lPlayerName>>
     "...Huh? A moon rabbit buying dango on Earth? How strange." #line:06797b6
     <<lPlayerName>>
-    "Woah! Who left all these gadgets here..." #line:0c1abfc
+    "Woah! Who left all these gadgets here...?" #line:0c1abfc
     <<setVisible false>>
     <<dropTools>>
     <<showRewards>>
     <<clearRewards>>
 -> [None of My Business] Nothing happens. #line:095a793
     <<lPlayerName>>
-    "This sounds like something Eiki would be able to handle, go ask her." #line:0bfddbe
+    "This sounds like something Eiki would be able to handle. Go ask her." #line:0bfddbe
     <<lEnemyName Ringo>>
-    "If a yama can handle a copyright dispute, maybe she could also handle we moon rabbit's labor disputes." #line:065ee92
+    "If a yama could handle a copyright dispute, maybe she could also handle us moon rabbits' labor disputes." #line:065ee92
 ===

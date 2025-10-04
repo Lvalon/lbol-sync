@@ -1,7 +1,16 @@
 CallFriends:
   Name: Baráti Csevej
+  UpgradedDescription: "Válassz 1 |Csapattárs| kártyát {Value1} közül és vedd a kézbe.\
+    \ Megidézve kerül a kézbe.\nEgy |e:Fény Tündére| mindig egy további választási\
+    \ lehetőségként része a választéknak."
+  DetailText: Ezen |e:alternatív kártyáknak| 4 vagy kevesebb költsége van.
+  Description: Válassz 1 |Csapattárs| kártyát {Value1} közül és vedd a kézbe. Megidézve
+    kerül a kézbe.
 Misfortune:
   Name: Szerencsétlenség
+  Description: '|A forduló végén|: {PlayerName} elveszt {Value1} életet minden 100
+    birtokolt <sprite="Point" name="Gold"> aranyért.'
+  FlavorText: '"A szerencsétlenségeid ezekből a földi javakból fakadnak."'
 ReimuAttackR:
   Name: Hakurei Amulett
   Description: '{Damage} sebzést okoz.'
@@ -26,7 +35,7 @@ YaoguaiBuster:
     a kártyával fejlesztés után!
 DoubleJiejie:
   Name: Kétszeres Gát
-  Description: "{Damage} sebzést okoz.\nHa {Playername:d} van |Gátja|, akkor ezt a\
+  Description: "{Damage} sebzést okoz.\nHa {PlayerName:d} van |Gátja|, akkor ezt a\
     \ sebzést {Value1} alkalommal okozza."
   FlavorText: Egy végtelenszer tükröződő világ látható két szemközti tükörben.
 Fengmozhen:
@@ -38,12 +47,12 @@ Shenyuzha:
   Description: '{Block} |Blokkolást| ad.'
   FlavorText: '"Istenek területe, belépni tilos"'
 YinyangCard:
-  Name: Yin-Yang Gömb
+  Name: Jin-Jang Gömb
   Description: "{Damage} sebzést okoz.\n{Shield} |Gátat| ad."
   FlavorText: Misumaru Tamatsukuri eladás-utáni szolgáltatásokat is ad.
 ShengtianKick:
   Name: Felemelkedő Rúgás
-  Description: "Húz {Value1} kártyát.\nKapsz {Value2} |Ideiglenes Tűzerőt|"
+  Description: "{Value1} kártyát húz.\n{Value2} |Ideiglenes Tűzerőt| ad."
   FlavorText: Egy technika, emi mosolyt csal az emberek arcára, ha helyesen van elvégezve.
 MengzhiYuzha:
   Name: Álmok Talizmánja
@@ -57,8 +66,8 @@ Fengmozhen4:
     jobb oldalán lévőkre.
 SmallPanding:
   Name: Kis Támadási Felület
-  Description: "Kapsz {Value1} |Kitérést|.\nKapsz {Value2} |Gyengeséget|."
-  UpgradedDescription: Kapsz {Value1} |Kitérést|.
+  Description: "{Value1} |Kitérést| ad.\n{Value2} |Gyengeséget| ad."
+  UpgradedDescription: '{Value1} |Kitérést| ad.'
   FlavorText: '"Addig okés amíg nem találnak el!"'
 TuimofuLuanwu:
   Name: Vad Kiűző Tánc
@@ -66,7 +75,7 @@ TuimofuLuanwu:
   Description: '{Damage} sebzést okoz egy véletlenszerű ellenfélnek {Value1} alkalommal.'
 SuikaOut:
   Name: Tisztító Szelleműzés
-  Description: "|Száműz| egy kártyát a kézből.\nKapsz {Value1} |Őrzést|"
+  Description: "|Száműz| egy kártyát a kézből.\n{Value1} |Őrzést| ad."
   FlavorText: Úgy tűnik nem hat azokra az ellenfelekre akiknek 999 tűzereje van.
 Jinfuzhen:
   Name: Kötelező Határ
@@ -76,25 +85,3290 @@ Jinfuzhen:
     \ tesz a célpontra."
 LingfuHuti:
   Name: Talizmán Védelem
-  UpgradedDescription: "Kapsz {Shield} |Gátat|.\nKézbe ad egy |Kami-Aura Talizmánt|."
+  UpgradedDescription: "{Shield} |Gátat| ad.\nKézbe tesz egy |Kami-Aura Talizmánt|."
   FlavorText: Páncél fel! Kör vége.
-  Description: "Kapsz {Value1} |Blokkolást|.\nKézbe ad egy |Kami-Aura Talizmánt|."
+  Description: "{Block} |Blokkolást| ad.\nKézbe tesz egy |Kami-Aura Talizmánt|."
 JingshenYishi:
   Name: Tisztító Rituálé
-  Description: "Kapsz {Value1} |Blokkolást|.\n|Száműz| egy kártyát a kézből."
+  Description: "{Block} |Blokkolást| ad.\n|Száműz| egy kártyát a kézből."
 YinyangBaoyu:
-  Name: A Kettősség Gömbje
-  Description: "{Damage} sebzést okoz|.\nKézbe ad egy |Yin-Yang Gömböt|."
-  FlavorText: Ha eltalálsz vele egy szörnyet, elkaphatod?
+  Name: Kettősség Gömbje
+  Description: "{Damage} sebzést okoz.\nKézbe ad egy |Jin-Jang Gömböt|."
+  FlavorText: Poké-szörny! Szerezd meg hát mind!
 ReimuWeiyan:
   Name: Igaz Fenség
   Description: '{Value1} |Gyengeséget| tesz a célpontra.'
   FlavorText: A hamis Fenség otthon szürcsöli a fekete teáját.
 ZhujiThreeGod:
   Name: Sumiyoshi Három Istene
-  Description: "Húzz {Value1} kártyát.\nKapsz {Value2} |Ideiglenes Tűzerőt| minden\
-    \ támadás kártyáért és {Value2} |Ideiglenes Lelket| minden védelem kártyáért amit\
+  Description: "Húzz {Value1} kártyát.\n{Value2} |Ideiglenes Tűzerőt| ad minden támadás\
+    \ kártyáért és {Value2} |Ideiglenes Lelket| ad minden védelem kártyáért amit így\
     \ húztál."
-  FlavorText: Úgy tűnik, nem tudod megidézni a Képességek és Kézségek Isteneit.
+  FlavorText: Úgy tűnik, nem tudod megidézni a Képességek és Készségek Isteneit.
 OverJingjie:
   Name: A Birodalom Felett
+  Description: Válassz 1 véletlen támadás kártyát a {Value1} közül és vedd kézbe.
+    |Ideiglenesen| {Mana} manába kerül.
+  FlavorText: Reménykedjünk nincsen se Dimenzionális Pontrés, se Navigációs Csillag
+    a világ felett.
+ReimuFestival:
+  Name: A Szent Sakura Tánca
+  Description: "{Value1} |Ideiglenes Tűzerőt| ad.\n{PlayerName} a fordulója elején,\
+    \ kap {Value1} |Ideiglenes Tűzerőt|."
+  FlavorText: A Hakurei Szentély legfrissebb fizetett látványossága nagyon is közkedvelt.
+Zhuizongfu:
+  Name: Követő Amulett
+  Description: "{Damage} sebzést okoz egy véletlen ellenfélnek {Value1} alkalommal.\n\
+    {PlayerName} a fordulója elején, kap {Mana} manát."
+DanmuDuijue:
+  Description: "{Block} |Blokkolást| ad.\n{Value1} |Tükröződést| ad.\n|Tűzerő| hatására\
+    \ {SelfName} erősödik."
+  Name: Varázskártya Párbaj
+  UpgradedDescription: "{Shield} |Gátat| ad.\n{Value1} |Tükröződést| ad.\n{SelfName}\
+    \ hatását |Tűzerő| is növeli."
+  FlavorText: A Varázskártya Szabályai soha nem voltak jogdíjkötelesek. Ez az "Internet
+    Szellemének" a megtestesülése?
+ReverseJiejie:
+  Description: Amikor {PlayerName} elveszt egy erősítést, kap {Value1} |Gátat|.
+  Name: Fordított Határ
+  FlavorText: Szerencse és szerencsétlenség az csak két oldala ugyanannak az érmének.
+MingzhuAntou:
+  Description: "{Damage} sebzést okoz minden ellenfélnek.\nVálassz 1-et {Value1} |Szivárvány\
+    \ Jáde Jin-Jang Gömb| közül és vedd a kézbe.\nMinden |Jin-Jang kártyáért| a |harcmezőn|,\
+    \ {SelfName} {Mana} manával kevesebbe kerül."
+  Name: Titkos Gömbök.
+  FlavorText: Minden alkalommal mikor elhajintasz egy gömböt, van egy kis esély hogy
+    "Szint Újrakezdése".
+YinyangXueyin:
+  Description: "Elvesz {Value2} életerőt.\nKézbe rak egy |Jin-Jang Gömböt|.\nMiután\
+    \ {PlayerName} kijátszik egy |Jin-Jang Gömb kártyát|, kap {Value1} |Ideiglenes\
+    \ Tűzerőt| és |Ideiglenes Lelket|."
+  Name: Jin-Jang Rúna
+  FlavorText: Ha nincs kereted a varázslat hozzávalóira, a véreddel kell fizetned.
+HuanxiangTouying:
+  Description: "{Mana} manát ad.\nVálassz 1 véletlen kártyát {Value1} közül és vedd\
+    \ a kézbe. |Száműz| és |Éteri| hatások vannak rajta.\nEzen kártyák egyenként 1,\
+    \ 2 és 3 költségűek."
+  Name: Nyomon Követés
+  UpgradedDescription: "{Mana} manát ad.\nVálassz 1 véletlen kártyát {Value1} közül\
+    \ és vedd a kézbe. |Száműz| és |Éteri| hatások vannak rajta.\nEzen kártyák egyenként\
+    \ 1, 2, 3, 4 és 5 költségűek."
+  FlavorText: '"---Vetítés, Kezdés!"'
+KoishiTouying:
+  Name: Szerelem Parazsa
+  Description: "{Mana} manát ad.\nVálassz 1 egyet {Value1} véletlen kártya közül hogy\
+    \ a húzó halom tetejére kerüljön. |Újratölt|, |Száműz|, és |Éteri| van rajta.\n\
+    Ezen kártyák legalább {Value2} költségűek."
+  FlavorText: Van egy jó ötletem.
+FengyinYaomo:
+  Name: Sárkányölő Kör
+  Description: "{Damage} sebzést okoz.\n{Value1} |Gyengeséget| és |Sebezhetőséget|\
+    \ okoz."
+  FlavorText: 'Célpont: Yachei Kicchou, Megumu Iizunamaru, Komei…'
+ReimuHeavyAttack:
+  Name: Hakurei Ökle
+  Description: "{Damage} sebzést okoz.\n{SelfName} sebzésére a |Tűzerő| {Value1} szorzóval\
+    \ hat."
+  FlavorText: '"Omae wa mou shindeiru!"'
+Changzhizhen:
+  Name: Örök Határ
+  Description: "|A forduló végén|: {Value1} sebzést okoz egy véletlen ellenfélnek.\n\
+    |Amíg kézben van|: Amikor {PlayerName} elveszt egy erősítést, növeli {SelfName}\
+    \ sebzését a csata során {Value2} ponttal."
+  DetailText: '{SelfName} kijátszása nem csinál mást, azon kívül hogy |Száműzi| a
+    kártyát a kézből.'
+  FlavorText: Az ereje egyenlő Reimu adósságával, kamattal együttvéve.
+ReimuLucky:
+  Name: Szerencsés Szünet
+  FlavorText: Mindig van valaki aki a végtelenségig Szerencsés Szünetet akar játszani.
+  Description: "{Value1} |Amulettet| ad.\n{Value2} <sprite=\"Point\" name=\"Gold\"\
+    > aranyat ad."
+ShensheRichang:
+  Name: Életkép
+  FlavorText: A mai egy szabadnap.
+  Description: "{Value1} életerőt ad.\nÁtalakítja {PlayerName} |Blokkolását| |Gáttá|."
+TwoBalls:
+  Name: Kiegyensúlyozott Gömbök
+  Description: Kézbe ad {Value1} |Jin-Jang Gömböt|.
+  UpgradedDescription: Kézbe ad {Value1} |Jin-Jang Gömböt|. |Ideiglenesen| {Mana}
+    manával kevesebbe {Value1:plural one='kerül kijátszani azt.' other='kerül kijátszani
+    azokat.'}
+  FlavorText: A Határtalan Magasztos Célt nemz, és a Magasztos Cél pedig Jint és Jangot.
+MojingShanjie:
+  Name: Szelleműző Határ
+  Description: Válassz 1-et a {Value1} véletlen védekezés kártya közül és tedd kézbe
+    azt. |Ideiglenesen| {Mana} manába kerül.
+  FlavorText: A véletlen a hittan egy kulcseleme.
+ReimuShrine:
+  FlavorText: A "Hakurei Szentélyi Mulatság" egy románc/nevelő szim. vizuális novella
+    játék, menedszelési elemekkel, külső nézetű lövöldözésős játékmenettel.
+  Name: Hakurei Szentélyi Mulatság
+  Description: "{Value1} |Ideiglenes Lelket| ad.\n{PlayerName} a fordulója kezdetén,\
+    \ kap {Value1} |Ideiglenes Lelket|."
+JiejieAttack:
+  Name: Gátcsapás
+  Description: "{Damage} sebzést okoz.\n{PlayerName} |Gátjával| megegyező bonusz sebzést\
+    \ is okoz. ({ShieldDamage})"
+  NonbattleDescription: "{Damage} sebzést okoz.\n{PlayerName} |Gátjával| megegyező\
+    \ bonusz sebzést is okoz."
+  FlavorText: A legerősebb gát danmaku elleni védelemre, és képenvágásra is használatos.
+DoubleDajiejie:
+  Name: Nagy Kettős Gát
+  Description: "{Block} |Blokkolást| ad.\n{Shield} |Gátat| ad."
+HuanxiangBlock:
+  Name: Képzelet Pereme
+  Description: Amikor egy kártya |Száműztetik|, {Value1} |Blokkolást| ad.
+  FlavorText: Reimu nagyon elfoglalt mióta a Külvilágban elszaporodtak az Isekai stílusú
+    novellák.
+YakongDianxue:
+  Name: Dimenzionális Pontrés
+  Description: "{Damage} sebzést okoz.\nAmikor {PlayerName} elveszt egy erősítést,\
+    \ visszakerül {SelfName} a dobó halomból a kézbe."
+  FlavorText: Ez egy hátbaszúrás!
+ReimuDrink:
+  Name: Sake Adomány
+  Description: '{Value1} |Isteni Szívességet| ad.'
+QinggeManwu:
+  Name: Leánykeringő
+  Description: "Húz és |Felfejleszt| {Value1} kártyát a csata végéig.\n{Value2} |Gátat|\
+    \ ad minden már |Fejlesztett| kártyáért amit ezzel felhúz."
+  FlavorText: Reimu gyengéd léptekkel jár a fodrott hullámokon. A vízcseppek a selyemzokniain
+    olyanok mint a porszemcsék.
+YinyangQueen:
+  Name: Misumaru, Bölcs Barkács
+  Description: '{FriendP}{Value2} |Blokkolást| és |Gátat| ad.'
+  ExtraDescription1: '{FriendA}Kézbe rak {Value1} |Szivárvány Jáde Jin-Jang Gömböt|.'
+  ExtraDescription3: '{FriendU}A csata végéig, az összes |Jin Jang Gömb| hatása duplázva
+    van. Azonnal kézbe ad {Value1} |Szivárvány Jáde Jin-Jang Gömböt|.'
+Yinhe:
+  Name: Tejút
+  Description: "{Block} |Blokkolást| ad.\n|Mikor Visszatartódik|: Növeli {SelfName}\
+    \ |Blokkolását| {Value1} ponttal a csata végéig."
+EvilTuiZhi:
+  Description: Ebben a fordulóban, a következő támadás kártya kétszer fog kijátszódni.
+  Name: Gonosz Írtás
+  FlavorText: Gensokyo egyik szórakoztató tevékenysége.
+MomentPower:
+  Description: Amikor {PlayerName} |Ideiglenes Tűzerőt| vagy |Ideiglenes Lelket| kap,
+    átalakít {Value1} pontnyit közönséges |Tűzerőbe| vagy |Lélekbe|.
+  Name: Azonnali Dimenziós Rés
+  FlavorText: Ahogy az "Ideiglenes Tűzerő" a fénysebesség határát súrolja, a súlya
+    drasztikusan megnő, átalakulva ezzel "Tűzerővé".
+Wunvyu:
+  Description: "{Damage} sebzést okoz {Value1} alkalommal.\n|Amíg kézben van|: Amikor\
+    \ egy kártya a húzó lépésen kívül kerül a kézbe, növeli {SelfName} sebzését {Value2}\
+    \ ponttal a csata végéig."
+  Name: Hakurei Leggonoszabb Gömbjei
+  FlavorText: Ahogy egy ősi filozófus mondta, "Adj egy elég hosszú rudat és egy éket
+    amivel alátámaszthatom, és megemelem Hakurei Leggonoszabb Gömbjeit 999999 kártyát
+    húzva."
+FreeFly:
+  Name: Szabadröpte
+  Description: '{PlayerName} a fordulója kezdetén, kap {Mana} manát.'
+  FlavorText: A röpképesség, ami nagyon ritka a kint, az általánosság Gensokyoban.
+ReimuFreeAttack:
+  Name: Múló Mámor
+  Description: "{Block} |Blokkolást| ad.\nA következő {Value1} kijátszott támadás\
+    \ kártya {Mana} manával kevesebbe kerül."
+TaijiLiangyi:
+  Name: Jin-Jang Születése
+  Description: "Kézbe tesz egy |Jin-Jang Gömböt|.\n{PlayerName} körének kezdetén,\
+    \ ha nincs |Jin-Jang Gömb| a kézben, kézbe tesz egy |Jin-Jang Gömböt|."
+  FlavorText: A mozdulat amit Reimu azután talált ki miután elolvasta a "Mit tehetsz
+    ha van egy üveg végtelen kólád" -at.
+OutInGap:
+  DetailText: "Ezek az |e: alternatív kártyák| teljesen figyelmen kívül hagyják a\
+    \ manát, manaszínt vagy a karaktermegszorításokat.\n{SelfName} nem állítható elő\
+    \ ezen hatás által."
+  Name: Határáttörés
+  Description: Válassz 1 kártyát {Value1} |p:teljesen véletlenszerű| kártya közül
+    és vedd a kézbe. |Ideiglenesen| {Mana} |manába kerül|, valamint |Száműz| és |Éteri|
+    van rajta.
+  FlavorText: Yukari Yakumo tiltja hogy Határáttörést használjon bárki is hogy még
+    több Határáttörést készítsen.
+Jiangshen:
+  Description: "Amikor {PlayerName} készít egy kártyát a csata során, |Fejleszti|\
+    \ azt.\nKézbe tesz {Value1} |Jin-Jang Gömböt.|"
+  Name: Hittelt Meditáció
+  FlavorText: "\"Imádkozom az istenekhez egy 'Határáttörés' felső kártyáért ——\""
+ReimuGrace:
+  Description: "{Value1} |Isteni Szívességet| ad.\n{PlayerName} a fordulója elején,\
+    \ kap {Value1} |Isteni Szívességet|."
+  Name: Hakurei Oltalma
+HuijuQiankun:
+  UpgradedDescription: "Kézbe tesz egy |Jin-Jang Gömböt|.\n|Száműzi| a kéz összes\
+    \ többi kártyáját, majd megnöveli a |Jin-Jang Gömb| sebzését {Value1} és |Gátját|\
+    \ {Value2} egységgel minden |Száműzött| kártyáért."
+  Name: Jin-Jang Egybeolvadás
+  Description: "Kézbe tesz egy |Jin-Jang Gömböt|.\n|Száműzi| a kéz összes többi kártyáját,\
+    \ majd megnöveli a |Jin-Jang Gömb| sebzését {Value1} egységgel minden |Száműzött|\
+    \ kártyáért."
+  FlavorText: Mindent kijelöl, jobb klikk és töröl, szemetes ürítése.
+BoliPhantom:
+  Description: Amikor egy kártya, ami nem |Meggyőző Tű| , |Száműztetik|, kézbe rak
+    egy |Meggyőző Tűt| ami |Ideiglenesen| {Mana} manába kerül.
+  Name: Hakurei Délibáb
+  FlavorText: '"Átalakító Ige: Sündisznó"'
+ReimuInstant:
+  Description: "{Damage} sebzést okoz.\nBefejezi {PlayerName} fordulóját. Utána, egy\
+    \ extra fordulóba lép.\n|Időkorlátoz| {Mana} manát."
+  Name: '"Képzelet Pecsét -Pillanat-"'
+  ExtraDescription1: "{Damage} sebzést okoz.\nBefejezi {PlayerName} fordulóját. Utána,\
+    \ egy extra fordulóba lép.\n|d:Időkorlátoz {Mana} manát.|"
+  FlavorText: 'Vásárlói Vélemény: "A legkívántabb kártya a Birodalom Felettből."'
+ReimuSilence:
+  Description: "Minden {Value1} kártya után amit a húzó lépésen kívül húztak, {Damage}\
+    \ sebzést okoz minden ellenfélnek.\nHúz {Value1} kártyát."
+  Name: '"Képzelet Pecsét -Csend-"'
+ChuanyueJiejie:
+  Name: Határátkelés
+  Description: "{Shield} |Gátat| ad.\nVisszatesz a kézbe egy kártyát a |Száműzettek|\
+    \ közül."
+  FlavorText: "\"Nem használtam még 'Szerencsés Szünetet'? Akkor későbbre kell tartogassam.\""
+BoliDajiejie:
+  Name: A Nagy Hakurei Gát
+  Description: A csata végéig, {PlayerName} |Blokkolása| |Gáttá| alakul át.
+  FlavorText: Minden röpke gondolat, itt, egy örökkévalóságig fog tartani.
+DoubleLianhuadie:
+  Name: Kétszínű Lótusz Pillangó
+  Description: Amikor {PlayerName} |Blokkolást| vagy |Gátat| kap, {Value1} sebzést
+    okoz egy véletlen ellenfélnek.
+  FlavorText: Egy pillangó páros jelent meg a virágok közt. Megállítottam a szövőgépet
+    egy ideig, és csak a nyitott ablak árnyékából néztem őket hosszasan.
+KuosanJiejie:
+  Name: Táguló Határ
+  Description: "|Minden egyes elköltött <sprite=\"ManaSprite\" name=\"W\"> manáért|:\
+    \ {Block} |Blokkolást| ad.\n|Minden egyes elköltött <sprite=\"ManaSprite\" name=\"\
+    R\"> manáért|: {Damage} sebzést okoz minden ellenfélnek."
+  FlavorText: Rengetek Filozófus Manájára van szükségem, és most kell nekem!
+QiqingYishi:
+  Name: Napfény Ima
+  Description: Kézbe tesz egy |Szivárványt|.
+  UpgradedDescription: Kézbe tesz egy |Szivárványt| és egy |Ragyogást|.
+  FlavorText: Az egyetlen gyilkos mozdulat amire szükséged van egy karakasa obake
+    ellen.
+ReimuHuashan:
+  Name: Útmutatás-kérés
+  Description: "A következő csata elején, {SelfName} |Száműzetik|, és {Value1} |Tűzerőt|\
+    \ ad.\nMinden csatában csak az első {SelfName} fog hatni."
+  ExtraDescription1: "A következő csata elején, {SelfName} |Száműzetik|, és {Value1}\
+    \ |Tűzerőt| ad.\nMinden csatában csak az első {SelfName} fog hatni. (Már megtörtént)"
+  DetailText: Csak egy könyvtárbeli {SelfName} hordható át a következő csatába.
+  FlavorText: '"Jólvan, te nyertél."'
+KuosanLingfu:
+  Name: Amulett Terjesztés
+  Description: "{Damage} sebzést okoz minden ellenfélnek.\n{PlayerName} |Gátat| kap\
+    \ minden így kiosztott sebzésért."
+DanceAroundLake:
+  Name: Tóparti Tánc
+  Description: Amikor egy kártya |Száműzetik|, húz {Value1} kártyát.
+  FlavorText: Egy koránkelőként, elmerültem a hideg, könyörtelen, de mégis szenvedélyes
+    táncban. Eső jött nem sokkal azután, de mielőtt ráeszmélhettem volna, a szentélylány
+    alakját sehol se találtam.
+AutoQumobang:
+  Name: Őrjöngő Tisztító Pálca
+  Description: '|Amikor {SelfName} kézbe kerül|: {SelfName} |Száműzetik|, majd húz
+    {Value1} kártyát a következő {Value2} fordulóig.'
+  FlavorText: '"Önműködő Tisztítópálcák veszik el a szentálylányok munkáját." —Bunbunmaru
+    Újság, Gazdaság Szekció'
+ReimuEvilTerminator:
+  Name: Írtó Ász
+  Description: "Amikor egy ellenfél legyőzetik, {Mana} manát ad.\n{Value1} |Őrzést|\
+    \ ad."
+HuashanDefense:
+  Description: "{Block} |Blokkolást| ad.\nValamint {Value1} |Statikus Töltést| {PlayerName}\
+    \ következő fordulójáig."
+  Name: Cseléd Villámcsapás
+HuashanQingjing:
+  Name: Nyugalom
+  Description: '{Block} |Blokkolást| ad.'
+  UpgradedDescription: "{Block} |Blokkolást| ad.\nTörli {PlayerName} |Sérülékenységét|."
+  FlavorText: Kasen egy szennymentes helyen él, ahol nem kell megosztoznia egy nappalin
+    a szobatársaival.
+GapLady:
+  Name: Rés Hölgye
+  Description: "Elvesz {Value1} életet.\n{Mana} manát ad.\n{Value2} kártyát húz."
+ChunseXiaojing:
+  Name: Tavasznak Színezett Út
+  Description: "{Mana} manát ad.\n{Value1} kártyát húz.\n|Túlhúz| {Value2} manával."
+SatelliteIllusion:
+  Description: "{Damage} sebzést okoz.\nKézbe tesz |{Value1} Csillagjóslást|."
+  Name: Műhold Illúzió
+MarisaDraw:
+  Description: "{Value1} kártyát húz.\nHa {PlayerName} |Kitörésben| van, kap {Mana}\
+    \ manát."
+  Name: Rögtönzés
+  FlavorText: '"Bízz bennem, vagy egy tervem."'
+MarisaEat:
+  FlavorText: A "Tányér Gomba" amit a "Hakurei Szentélyi Forrótál Parti" vett, azt
+    személyesen Marisa nevelte és válogatta. Hogy ne legyen semmiféle ételbiztonsági
+    ügy belőle, a gombatálca sok titkos ipari műveleten esett át.
+  Name: Gombalakoma
+  Description: "{Value1} |Koncentrátiót| ad.\n{Value2} életerőt ad."
+BulletStudy:
+  FlavorText: Annak ellenére hogy fiatal, Marisa sok könyvét adta már ki, mindössze
+    az ellenfelei danmakujának tanulmányozásával.
+  Name: Danmaku Jegyzet
+  Description: "{Block} |Blokkolást| ad.\n|Túlhajtás| {Value2}: {Shield} |Gátat| ad."
+ReimuSakura:
+  Description: "{Damage} sebzést okoz minden ellenfélnek.\nKap {Value1} életet.\n\
+    |Növekedés|: {Mana} manával kevesebbe kerül a csata végéig."
+  Name: Rügyező Képzelet Pecsét
+CraftPotion:
+  UpgradedDescription: "A húzó halomba tesz {Value1} |Instabil Főzetet|.\nHúz {Value2}\
+    \ kártyát.\n|Kezdet|: Húz még egy kártyát."
+  Name: Bájitalkészítés
+  Description: "A húzó halomba tesz {Value1} |Instabil Főzetet|.\nHúz {Value2} kártyát."
+  ExtraDescription1: "A húzó halomba tesz {Value1} |Instabil Főzetet|.\nHúz {Value2}\
+    \ kártyát.\n|d:Kezdet: Húz még egy kártyát.|"
+  FlavorText: Lila kalap, fehér tönk, összekeverve youkait öl~
+RedLaser:
+  Description: "{Damage} sebzést okoz.\n|Túlhajtás {Value2}|: {UpgradeDamage} sebzést\
+    \ okoz {AttackTimes} alkalommal és {Value1} |Sebezhetőséget| tesz rá."
+  Name: Gyúlékony Lézer
+  UpgradedDescription: "{Damage} sebzést okoz {AttakTimes} alkalommal.\n{Value1} |Sebezhetőséget|\
+    \ tesz az ellenfélre."
+  FlavorText: Az egyik intézkedés a sok közül a téli problémák idejére.
+SenluoJiejie:
+  Name: Összesített határ
+  Description: "{Shield} |Gátat| ad.\n{PlayerName} fordulója kezdetén, elveszti az\
+    \ összes |Gátját|, és ugyanannyit sebez az összes ellenfélbe."
+ShuihuoCard:
+  Name: Tűz és Víz Gömbje
+  Description: "{Damage} sebzést okoz.\n{Block} |Blokkolást| ad.\n|Mikor Visszatartódik|:\
+    \ Növeli {SelfName} sebzését és |Blokkolását| {Value1} ponttal a csata végéig."
+FengleiCard:
+  Name: Szél és Vihar Gömbje
+  Description: '{Damage} sebzést okoz minden ellenfélnek {Value1} alkalommal.'
+ShanyuCard:
+  Name: Hegy és Eső Gömbje.
+  Description: "{Block} |Blokkolást| ad.\nShield} |Gátat| ad."
+MarisaAttackB:
+  Name: Illúzió Lézer
+  Description: '{Damage} sebzést okoz.'
+  FlavorText: '"Ha kikerülöd, a mögötted lévő szívja meg!" (dehogy is)'
+MarisaBlockR:
+  Name: Seprű Védelem
+  Description: '{Block} |Blokkolást| ad.'
+  FlavorText: 'Seprű Funkcionalitásai: 1. Röpképes 2. Megvéd 3. Még Hajtómű is van
+    rajta 4. Minden mást tud, csak felsöpörni nem'
+MarisaAttackR:
+  Name: Forró Csillag Becsapódás
+  Description: '{Damage} sebzést okoz.'
+  FlavorText: Bebizonyítható, ez nem egy üstökös.
+MarisaBlockB:
+  Name: Csillagpor Védelem
+  Description: '{Block} |Blokkolást| ad.'
+  FlavorText: Ha egy meteorit földre hull Gensokyoban, tudjuk kit kell keresni.
+Potion:
+  Name: Instabil Főzet
+  Description: '|Amikor {SelfName} kézbe kerül|: {Mana} manát ad, {Damage} sebzést
+    okoz egy véletlen ellenfélnek majd {SelfName} |Száműzetik|.'
+  FlavorText: VIGYÁZAT! A főzetek bármikor felrobbanhatnak!
+DropBook:
+  Name: Ortodox Lázadás
+  Description: "{Block} |Blokkolást| ad.\nKézbe tesz |{Value1} Csillagjóslást|."
+  FlavorText: '"Semmi érdekem nincs a kuruzsláshoz, kérlek, ne gyere vissza!"'
+DarkSatellite:
+  Name: Sötét Műhold
+  Description: "{Block} |Blokkolást| ad.\nHa a csata legutolsó kártyája fekete volt,\
+    \ húz {Value1} kártyát."
+  FlavorText: Golyókkal gyolyók ellen!
+ReadyForBurst:
+  Name: Kitörésre Kész
+  Description: "{Block} |Blokkolást| ad.\n{Value1} |Töltést| ad."
+AsteroidBelt:
+  Name: Aszteroida Öv
+  Description: "{Damage} sebzést okoz {Value1} alkalommal.\nHa a csata utolsó kijátszott\
+    \ kártyája piros volt, {Value2} |Töltést| ad."
+  FlavorText: Mini-Hakkero használatban. Ne nézz bele a sugárba.
+DefenseDraw:
+  Name: Holdciklus
+  Description: "{Block} |Blokkolást| ad.\nHúz {Value1} kártyát.\n|Mikor {SelfName}\
+    \ kézbe kerül|: {SelfName} {Mana} manával kevesebbe kerül a csata során."
+ShiningPotion:
+  Name: Fénylő Gomba
+  Description: "{Block} |Blokkolást| ad.\nHúzó halomba tesz egy |Instabil Főzetet|.\n\
+    |Túlhajt {Value2}|: Inkább {Value1} darabot tesz be."
+  FlavorText: '"Azt mondtad csak azért bújjak a takaró alá hogy ezt lássam?"'
+HuojianSaoba:
+  Name: Rakéta Seprű
+  Description: "{Value1} |Kitérést| ad.\n{Value2} |Töltést| ad."
+  FlavorText: Egy újrahasználható hajtómű, ami egy keresett eszköz a külvilágban.
+JinjiBlock:
+  Name: Vészvédelem
+  Description: '{Block} |Blokkolást| ad.'
+  FlavorText: '"Fú~, ez közel volt. Rendben, most én jövök!"'
+Alioth:
+  Name: Aliot
+  Description: "|Jósol| {Scry} kártyát.\nHúz {Value1} kártyát.\n{Value2} |Töltést|\
+    \ ad."
+ScryAttack:
+  Name: Navigációs Csillag
+  Description: "{Damage} sebzést okoz.\nAmikor {PlayerName} |jósol|, {SelfName} visszakerül\
+    \ a dobó halomból a kézbe."
+  FlavorText: A készség, hogy a Nagy Göncölt szabad égbolton be lehessen azonosítani,
+    szép lassan eltűnt a külvilág tudatából.
+MarisaSteal:
+  Name: '"Kölcsön" Anyagok'
+  Description: "Kézbe tesz {Value1} |Szivárványt|.\n|Túllépés| {Value2}."
+  UpgradedDescription: Kézbe tesz {Value1} |Szivárványt|.
+  FlavorText: '"Van-e otthon hasznos mágikus alapanyagod?"'
+NightSeeStar:
+  Name: Csillagbámulás
+  Description: "|Jósol| {Scry} kártyát.\nHúz {Value1} kártyát."
+  FlavorText: Csillagjóslással, figyeld az esti eget, hogy megmondd mi lesz a holnapi
+    ebéd.
+ScryBlock:
+  Name: Megfontoltság
+  Description: Amikor {PlayerName} |jósol|, kap {Value1} |Blokkolást|.
+  FlavorText: '"Mindig kint lófrálok vacsora után, hátha valaki háza nyitva áll egy
+    betörésre —— mármint betoppanásra."'
+ShibaiChanwu:
+  Name: Bukás Gyümölcse
+  Description: "Húzó halomba tesz {Value1} |Instabil Főzetet|.\nKézbe tesz {Value2}\
+    \ |Árnyékot|."
+  FlavorText: Még a desszertkészítés is balul sülhet el.
+StarSky:
+  Name: Fényes Csillagos Ég
+  Description: '{Value1} |Töltést| ad.'
+PoisonPotion:
+  Name: Boszorkány Üstje
+  Description: "Az |Instabil Főzetek| {Value1} |Mérgezést| is adnak mikor aktiválódnak.\n\
+    Húzó halomba tesz {Value2} |Instabil Főzetet|."
+  FlavorText: Adjunk hozzá egy kis mérges gombát és néhány régi magassarkút.
+LearnAstrology:
+  Name: Csillagjóstan
+  Description: '{PlayerName} fordulójának kezdetén, ha nincsen |Csillagjóslás| a kézben,
+    kézbe tesz egy |Csillagjóslást|.'
+  FlavorText: '"Miért csak a csillagokat akarja bámulni helyettem ?"'
+PotionJungle:
+  Description: '{PlayerName} fordulójának végén, a dobó halomba tesz {Value1} |Instabil
+    Főzetet|.'
+  Name: Fluoreszkáló Erdő
+  FlavorText: A robbanékony főzethasználat táplálja a nyersanyagokat amik az elkészítésükhöz
+    kell, ezáltal teljes a mágikus energia körforgása.
+AccuracyLaser:
+  Name: Irányított Lézer
+  Description: "{Damage} sebzést okoz {Value1} alkalommal.\n|Mikor Visszatartódik|:\
+    \ {SelfName} kevesebbe kerül a csata során."
+  FlavorText: '"Meglepetés! Azt hitted egy Irányítatlan Lézert fogok lőni?"'
+RainbowStar:
+  Description: "{Damage} sebzést okoz.\n|Minden elköltött <sprite=\"ManaSprite\" name=\"\
+    1\"> manáért: {SelfName} {Value1} ponttal több sebzést okoz.\n|Minden elköltött\
+    \ <sprite=\"ManaSprite\" name=\"P\"> manáért: {SelfName} {Value2} ponttal több\
+    \ sebzést okoz."
+  Name: Szivárvány Csillagdurranás
+WinterWarm:
+  Name: Kézmelegítő
+  Description: "|Száműz| legfeljebb {Value1} kártyát a kézből.\nAz így |Száműzött|\
+    \ kártyák számával egyenlő |Koncentrációt| ad.\nHúz {Value2} kártyát."
+  FlavorText: Tartsd távol magad a gyúlékony tárgyaktól.
+CollectionDefense:
+  Name: Túl Nagy Hogy Elbukjon
+  Description: A húzó halomban lévő kártyák számával egyenlő |Blokkolást| ad. ({Block})
+  UpgradedDescription: A húzó halomban lévő kártyák számával egyenlő |Gátat| ad. ({Shield})
+  NonbattleDescription: A húzó halomban lévő kártyák számával egyenlő |Blokkolást|
+    ad.
+  UpgradedNonbattleDescription: A húzó halomban lévő kártyák számával egyenlő |Gátat|
+    ad.
+  FlavorText: Ha eleget tartozol másoknak, semmit se tehetnek veled. - <Csavargó Kisokos>
+BurstDraw:
+  Name: Sebességpárbaj
+  Description: Amikor {PlayerName} |Kitőrésbe| kezd, húz {Value1} kártyát.
+  FlavorText: Beszélgetés? Tárgyalás? Elkerülés? Miért nem döntjük el ezt egyenesen
+    danmakuval?
+StarFantasy:
+  Name: Csillagpor Álmodozás
+  Description: "{Damage} sebzést okoz.\n|Mikor Visszatartódik|: Növeli {SelfName}\
+    \ sebzését a csatában {Value1} ponttal."
+StarShower:
+  Name: Csillagporban Sütkérezés
+  Description: "{Block} |Blokkolást| ad.\nHa {PlayerName:d} nincs |Töltése|, kap {Value2}\
+    \ |Töltést|. Egyébként, kap {Value1} |Töltést|."
+  FlavorText: '"Hát, az élet nem mindig rózsás".'
+MarisaHoldCard:
+  Name: Búcsú Bánat
+  Description: "Válassz legfeljebb {Value1} kártyát a kézből. |Tartsd vissza| azokat\
+    \ ebben a fordulóban.\n{Block} |Blokkolást| ad."
+  FlavorText: '"Hé nehogy eldobd! Még jól jöhet később".'
+ThrowBigStar:
+  Name: Vörös Csillagrobbanás
+  Description: "{Damage} sebzést okoz minden ellenfélnek.\n|Túlhajt {Value2}|: Kétszer\
+    \ okozza inkább."
+  FlavorText: "\"Köszönöm, hogy hallgattátok az Abandoned Railway Station-t. Ebben\
+    \ a hónapban Marisa Kirisame 'DobóCsilla' című dala ismét a Gensokyoi popzenei\
+    \ slágerlisták élére került...\""
+FireUpBagualu:
+  Name: Gyújtsd be a Kemencét
+  Description: "{Value1} |Töltést| ad.\n{Value2} |Tűzerőt| ad. Ez a hatás változik\
+    \ |Kitörés| alatt."
+ShootMoon:
+  Name: Lődd meg a Holdat
+  Description: "{Damage} sebzést okoz {AttackTimes} alkalommal.\n|Túlhajt {Value2}|:\
+    \ {Value1} |Kitérést| ad."
+WizardStudy:
+  Name: Mágiaátalakító
+  Description: "{Value1} |Tűzerőt| és |Lelket| ad.\n|Manafagy| {Mana}."
+  FlavorText: Ne légy téveszmén; nem Patchouli az aki kutatja az ékkövek átalakítását.
+RunAway:
+  Name: Szökevény
+  Description: "Eldob minden kártyát a kézben. Ezen kártyák |Ideiglenesen| {Mana}\
+    \ manával kevesebbe kerülnek.\n{Value1} |Kitérést| ad."
+  UpgradedDescription: "Eldob minden kártyát a kézben. Ezen kártyák |Ideiglenesen|\
+    \ {Mana} manával kevesebbe kerülnek.\n{Value1} |Kitérést| ad.\nHúz {Value2} kártyát."
+  FlavorText: '"Ha Marisa csak kisasszézna innen fel sem tűnne az a pár könyv... A
+    falak javítása sokkal drágább mint egy pár kötet."'
+MixAndShake:
+  Name: Tüzijáték Főzet
+  Description: "{Damage} sebzést okoz minden ellenfélnek.\n{SelfName} {Value1} ponttal\
+    \ több sebzést okoz minden |Instabil Főzetért| a húzó és dobó halmokban."
+  FlavorText: Ne rázd fel mielőtt kinyitod.
+ExilePotion:
+  Name: Hulladékhasználat
+  Description: '|Száműz| legfeljebb {Value1} kártyát a kézből. A dobó halomba tesz
+    ugyanannyi |Instabil Főzetet|.'
+  UpgradedDescription: '|Száműz| legfeljebb {Value1} kártyát a kézből, húzó és dobó
+    halmokból. Dobó halomba tesz ugyanannyi |Instabil Főzetet|.'
+  FlavorText: '"A szerzetesek lemondanak minden világi jóságukról. Hát, akkor ez pofon
+    egyszerű. Ezek úgysem az enyémek."'
+EventHorizon:
+  Name: Eseményhorizont
+  UpgradedDescription: "|Kitörésbe| kezd.\n{Value1} |Ideiglenes Tűzerőt| ad.\n{PlayerName}\
+    \ következő fordulójának elején elveszti a játékot."
+  Description: "|Kitörésbe| kezd.\n{PlayerName} következő fordulójának elején elveszti\
+    \ a játékot."
+  FlavorText: Hiba nélül nem kell félni még egy fekete lyuk húzásától se.
+PotionDefense:
+  Name: Csillagos Röpte
+  Description: "{Shield} |Gátat| ad.\nEbben a fordulóban, mikor egy |Instabil Főzet|\
+    \ aktiválódik, {Value1} |Gátat| ad."
+UpgradePotion:
+  Name: Főzetfinomítás
+  UpgradedDescription: "A húzó halomba tesz {Value2} |Instabil Főzetet|.\nNöveli az\
+    \ |Instabil Főzetek| sebzését {Value1} ponttal.\n{PlayerName} fordulója végén,\
+    \ növeli az összes |Instabil Főzet| sebzését a dobó és húzó halmokban {Value1}\
+    \ ponttal."
+  Description: "A húzó halomba tesz {Value2} |Instabil Főzetet|.\nNöveli az |Instabil\
+    \ Főzetek| sebzését {Value1} ponttal."
+  FlavorText: '"Hevítés, lepárlás, reagálás, katalizálás, jobb ha eléggé felkészülsz
+    ha danmaku csatát akarsz nyerni!"'
+OpenUniverse:
+  Name: Nyílt Világegyetem
+  Description: "Eltávolí a húzó halomból egy kártyát.\n2 olyan |Másolatot| tesz a\
+    \ kézbe ami |Ideiglenesen| {Mana} manába kerül és |Száműz| van rajta."
+  DetailText: Nem másolhatsz |Másolatot|.
+  FlavorText: A világegyetem lényege az önismétlés (?)
+SuperNova:
+  Name: Szupernóva
+  Description: "{Mana} manát ad.\nKézbe tesz {Value1} véletlen támadás kártyát a húzó\
+    \ halomból."
+RedGiantStar:
+  Name: Vörös Óriás Becsapódás
+  Description: "{Damage} sebzést okoz.\n|Túlhajt {Value2}|: Kézbe tesz egy |Lángot|."
+  UpgradedDescription: "{Damage} sebzést okoz.\n|Túlhajt {Value2}|: Kézbe tesz egy\
+    \ |Szivárványt|."
+SolarSystem:
+  Name: Csillagda Napja
+  Description: '{PlayerName} a fordulója elején, kap {Value1} |Töltést|.'
+FinalSpark:
+  Name: Végső Szikra
+  UpgradedDescription: "{Damage} sebzést okoz minden ellenfélnek.\nMikor {PlayerName}\
+    \ |Kitörésbe| kezd, {SelfName} visszakerül a dobó halomból a kézbe.\n|Túlcsordulás|:\
+    \ {Mana} manát ad."
+  UpgradedExtraDescription1: "{Damage} sebzést okoz minden ellenfélnek.\nMikor {PlayerName}\
+    \ |Kitörésbe| kezd, {SelfName} visszakerül a dobó halomból a kézbe.\n|d:Túlcsordulás:\
+    \ {Mana} manát ad.|"
+  Description: "{Damage} sebzést okoz minden ellenfélnek.\n|Túlcsordulás|: {Mana}\
+    \ manát ad."
+  ExtraDescription1: "{Damage} sebzést okoz minden ellenfélnek.\n|d:Túlcsordulás:\
+    \ {Mana} manát ad.|"
+  FlavorText: '"Danmaku az mindössze tűzerő!"'
+HuoliQuankai:
+  Name: Végső Hajrá
+  Description: "Mikor |Kitörésben| van, {PlayerName} támadásai kettő helyett háromszoros\
+    \ sebzést okoznak.\n{Value1} |Töltést| ad."
+  UpgradedDescription: "Mikor |Kitörésben| van, {PlayerName} támadásai kettő helyett\
+    \ háromszoros sebzést okoznak.\n|Kitörésbe| lép."
+  FlavorText: Rejtett energiatartalékok rákapcsolva!
+MasterOfCollection:
+  Name: A Gyűjtögetés Mestere
+  Description: "Válassz legfeljebb {Value2} kártyát a kézből, |Visszatart| kerül rájuk.\n\
+    Mikor egy kártya |Visszamarad|, {Value1} véletlen manával kevesebbe kerül."
+  FlavorText: '"Szemét? Hogy lehetne ez szemét?"'
+ChargingPotion:
+  Name: Radioaktív Elemek
+  Description: "Mikot egy |Instabil Főzet| aktiválódik, {Value1} |Töltést| ad.\nKézbe\
+    \ tesz {Value2} |Instabil Főzetet|."
+StarlightTaifengSummoner:
+  Name: Csillagfény Konvergencia
+  Description: "A húzó halomba tesz egy |Csillagfény Tájfunt|.\n|Minden elköltött\
+    \ {Mana} manáért|: A hozzáadott kártya mégegy alkalommal sebez.\n|Minden elköltött\
+    \ <sprite=\"ManaSprite\" name=\"R\"> manáért|: Növeli a hozzáadott kártya sebzését\
+    \ {Value1} ponttal."
+  UpgradedDescription: "A húzó halom tetejére tesz egy |Csillagfény Tájfunt|.\n|Minden\
+    \ elköltött {Mana} manáért|: A hozzáadott kártya mégegy alkalommal sebez.\n|Minden\
+    \ elköltött <sprite=\"ManaSprite\" name=\"R\"> manáért|: Növeli a hozzáadott kártya\
+    \ sebzését {Value1} ponttal."
+  FlavorText: Gyűjts manát ezer napon keresztül, majd ereszd ki mind egy pillanatban.
+StarlightTaifeng:
+  Name: Csillagfény Tájfun
+  Description: '{Damage} sebzést okoz {Value1} alkalommal.'
+  FlavorText: "\"Utolsó csapás! Várjunk, lássuk csak mi is ez a 'Hibátlan' hatás...\""
+FindCollection:
+  Name: Távoli Segítség
+  Description: Válassz 1 véletlen nem-{PlayerName} kártyát a {Value1} közül és vedd
+    a kézbe. |Ideglenesen| {Mana} |manába kerül|, |Száműz| és |Éteri| van rajta.
+  FlavorText: A földalatti kalandok elengedhetetlen része.
+WhiteLaser:
+  Name: Villámlézer
+  Description: "{Damage} sebzést okoz.\n{Shield} |Gátat| ad. Ezek értéke nő |Kitörés|\
+    \ alatt."
+BlazingStar:
+  Name: Lángoló Csillag
+  Description: "{Block} |Blokkolást| ad. {PlayerName} következő fordulója elején nem\
+    \ veszti el a |Blokkolását|.\nBefejezi {PlayerName} fordulóját, majd egy extra\
+    \ fordulót kezd.\n|Időkorlátoz| {Mana} manát."
+  ExtraDescription1: "{Block} |Blokkolást| ad. {PlayerName} következő fordulója elején\
+    \ nem veszti el a |Blokkolását|.\nBefejezi {PlayerName} fordulóját, majd egy extra\
+    \ fordulót kezd.\n|d:Időkorlátoz {Mana} manát.|"
+SplitPotion:
+  Name: Kettős Molekula
+  Description: "|Instabil Főzetek| még egy célpontnak okoznak sebzést.\nA húzó halomba\
+    \ tesz {Value1} |Instabil Főzetet|."
+  FlavorText: Egy gyors és egyszerű módja a főzetspórolásnak.
+ColdPotion:
+  Name: Hűtőközeg
+  Description: "Az |Instabil Főzetek| aktiválódáskor |Hideget| is tesznek az ellenfélre.\n\
+    A húzó halomba tesz {Value1} |Instabil Főzetet|."
+ChargingToMana:
+  Name: Töltésváltás
+  Description: Elveszi az összes |Töltést|. Minden így elvesztett |Töltéstért|, {Mana}
+    manát ad és húz egy kártyát.
+  FlavorText: Nem lenne jobb az elején kék formában harcolni?
+DiscardToCharging:
+  Name: Üzemanyag-utántöltés
+  Description: "Eldob bármennyi kártyát a kézből.\nMinden így eldobott kártyáért,\
+    \ {Value1} |Töltést| ad."
+  FlavorText: A mini-Hakkero tényleg mindent eléget.
+IceSpark:
+  Name: Fagyott Lézer
+  Description: '{Damage} sebzést okoz, és |Hideget| tesz minden ellenfélre.'
+PatchouliFriend:
+  Name: Patchouli, Elemi Alkimista
+  ExtraDescription1: '{FriendA}{Value1} |Tűzerőt| és |Lelket| ad. {Power} <sprite="Point"
+    name="Power"> erőt ad.'
+  Description: '{FriendP}Átalakít {PassiveColor} véletlen manát |Filozófus Manájává|.'
+  ExtraDescription2: '{FriendA2}Kézbe tesz {Value2} |Instabil Főzetet|.'
+  FlavorText: '"Rázd, rázd, lengesd, rázd."'
+MoguMaster:
+  Name: Gombaspecialista
+  Description: Válassz {Value2} |Gombát| a {Value1} véletlen |Gomba| közül és vedd
+    a kézbe.
+RedMogu:
+  Name: Gyilkos Galóca
+  Description: '{Value1} |Mérget| tesz az ellenfélre.'
+GreenMogu:
+  Name: Kis Áldücskőgomba
+  Description: A húzó halomba tesz {Value1} |Instabil Főzetet|.
+BlueMogu:
+  Name: Kobalt Laskagomba
+  Description: Húz {Value1} kártyát.
+PurpleMogu:
+  Name: Lila Pénzecskegomba
+  Description: '{Value1} életerőt ad.'
+JungleMaster:
+  Name: Erdőlakók
+  Description: '|A csata elején|: {SelfName} |Száműztetik|, {Value1} |Gátat| ad.'
+ManaJungle:
+  Name: Erdei Kaland
+  Description: '|Mikor {SelfName} kézbe kerül|: Kézbe tesz |{Value1} Szivárványt|
+    és {SelfName} |Száműzetik|.'
+  FlavorText: '"Heuréka! Megvan már!"'
+SakuyaAttackW:
+  Name: Félrevezetés
+  Description: '{Damage} sebzést okoz.'
+SakuyaBlockU:
+  Name: Veszély Megjósolva
+  Description: '{Block} |Blokkolást| ad.'
+  FlavorText: Egyenes mozgás mozdulatlanságot jelent.
+SakuyaAttackU:
+  Name: Póker Lövés
+  Description: '{Damage} sebzést okoz.'
+  FlavorText: Talán az éterben lógó zsetonok súlya ami fűti ezeket a franciakártyákat.
+SakuyaBlockW:
+  Name: Fekete Kulcsvédelem
+  Description: '{Block} |Blokkolást| ad.'
+  FlavorText: Miközben átvágott a közeledő danmakun, Sakuya érzett egy halvány árnyalatnyi
+    élvezetet.
+KnifeBounce:
+  Name: Pattogó Kések
+  Description: "{Damage} sebzést okoz.\nKézbe tesz |{Value1} Dobókést|."
+  FlavorText: Úgy tűnik Sakuya nagyon sok Dobókést hajigál, de igazábol felveszi őket
+    miután megállította az időt.
+Lijian:
+  Name: Messzi Kés Látszata
+  FlavorText: Mikor legközelebb látod ezt a dobókést, akkor tudod hogy végzetedre
+    leltél.
+  Description: "{Damage} sebzést okoz.\nHúz {Value1} kártyát.\n|Mikor {SelfName} kézbe\
+    \ kerül|: {SelfName} a csata során {Mana} manával kevesebbe kerül."
+PrivateVision:
+  Name: Egyéni Látomás
+  Description: "Eldob egy kártyát.\n{Value1} |Kitérést| ad."
+  UpgradedDescription: "Eldob egy kártyát.\n{Value1} |Kitérést| ad.\n{Value2} |Tükröződést|\
+    \ ad."
+Knife:
+  Name: Dobókés
+  ExtraDescription1: "{Damage} sebzést okoz.\n{Value2} |Rögzítést| tesz az ellenfélre.\n\
+    |Mikor {SelfName} elhagyja a kezet anélkül hogy kijátszanák|: {DropDamage} sebzést\
+    \ okoz a legkevesebb életerejű ellenfélnek."
+  Description: "{Damage} sebzést okoz.\n|Mikor {SelfName} kikerül a kézből, anélkül\
+    \ hogy kijátszanák|: {DropDamage} sebzést okoz a legkevesebb életerejű ellenfélnek."
+  FlavorText: Nem jutsz át a biztonságiakon ezekkel
+SakuyaZeroDefense:
+  Name: Danmaku Eltérítés
+  Description: '{Block} |Blokkolást| ad.'
+SakuyaSnow:
+  Name: Téli Fogadalom
+  Description: "{Block} |Blokkolást| ad.\nKézbe tesz |{Value1} Dobókést|."
+  FlavorText: Egy kötelességtudatos cseléd kimegy, még akkor is ha derékig érő hóban
+    kell átkalimpálnia magát.
+Dejavu:
+  Name: Déjà Vu
+  Description: "Kézbe tesz legfeljebb {Value1} kártyát a húzó halomból.\nHúz {Value1}\
+    \ kártyát.\n{Mana} manát ad."
+  FlavorText: Már megint ugyan az a fekete macska.
+CoolMaid:
+  Name: Elegáns Cseléd
+  Description: "Kézbe tesz {Value1} |Dobókést|.\n{Mana} manát ad."
+SakuyaTwiceAttack:
+  Name: Fényes Lepattanás
+  Description: "{Damage} sebzést okoz minden ellenfélnek {Value1} alkalommal.\nA dobó\
+    \ halomba tesz {Value2} |Dobókést|."
+SakuyaGoOut:
+  Name: Utazókészültség
+  Description: "Húz {Value1} kártyát\nEldob {Value1} kártyát.\n{Mana} manát ad."
+  FlavorText: A ruha teszi az embert, a köntös pedig a cselédlányt.
+SakuyaWeak:
+  Name: Időelnyomás
+  FlavorText: Az idő lelassítása danmaku elleni védelemre, valamint a hozzávalók frissen
+    tartására is használható.
+  Description: "{Value1} |Gyengeséget| tesz az ellenfélre.\n{Mana} manát ad."
+SakuyaTea:
+  Name: Teafőzés
+  FlavorText: Lehet hogy az elsőnek leszűrt tea keserű, de legalább egészséges.
+  ExtraDescription1: "Húz {Value1} kártyát.\n|d:Kezdet: {Value2} életerőt ad. {SelfName}\
+    \ {Mana} manával kevesebbe kerül a csata során.|"
+  Description: "Húz {Value1} kártyát.\n|Kezdet|: {Value2} életerőt ad. {SelfName}\
+    \ {Mana} manával kevesebbe kerül a csata során."
+TimeAuraAttack:
+  Name: Térbeli Illúzió
+  Description: "{Damage} sebzést okoz.\n{Value1} |Időimpulzust| ad."
+Lunatic:
+  Name: Elmebaj
+  Description: "{PlayerName} fordulója elején, ha legalább {Value1} {SelfName} van\
+    \ a kézben, húzó - és dobó halmokban, |Száműzi| azokat és elveszt {Value2} életerőt.\n\
+    Jelenleg {LunaticCount} {SelfName} van a birtokodban."
+  NonbattleDescription: '{PlayerName} fordulója elején, ha legalább {Value1} {SelfName}
+    van a kézben, húzó - és dobó halmokban, |Száműzi| azokat és elveszt {Value2} életerőt.'
+SakuyaSleep:
+  UpgradedDescription: Egy |Ragyogást| ad a kézbe.
+  FlavorText: Az idő megállításának leghasznosabb formája.
+  Name: Rövid Szünet
+  Description: "Egy |Ragyogást| ad a kézbe.\nVéget vet {PlayerName} fordulójának."
+CleanRoom:
+  Name: Szobatakarítás
+  Description: "Eldob egy kártyát.\nHúz {Value1} kártyát.\n|Felfejleszt| {Value2}\
+    \ véletlen kártyát a kézből a csata végéig.\nHa egy |Dobókés| lett így eldobva,\
+    \ ehelyett |Felfejleszti| az összes kártyát a kézből a csata végéig."
+SakuyaInvestigate:
+  Name: Időmegállító Nyomozó
+  Description: "{Value1} |Ráközelítést| tesz minden ellenfélre.\nMegismétli ezt a\
+    \ hatást, mikor egy extra fordulóba lép."
+SakuyaDefenseRetain:
+  Description: "{Block} |Blokkolást| ad.\n{PlayerName} |Blokkolása| nem vész el a\
+    \ következő fordulója elején."
+  Name: Mindig Résen
+KnifeDamageUp:
+  Description: "Növeli a |Dobókések| sebzését {Value1} ponttal.\n{Value2} |Dobókést|\
+    \ tesz a kézbe."
+  Name: Hajtó Ezüst
+VampireHunter:
+  Name: Vámpírvadász
+  Description: "{Damage} sebzést okoz.\nHa a célponton |Vámpír| van, {Value1} szorzóval\
+    \ annyi sebzést okoz."
+  FlavorText: Miután Sakuyát alkalmazta a Bíbor Ördög Kastély, a kártya át lett nevezve
+    "Bérvadász"-ra.
+PrepareParty:
+  Name: Banketti Előkészületek
+  Description: "A húzó halom tetejére tesz legfeljebb 1 kártyát a kézből.\n{Block}\
+    \ |Blokkolást| ad."
+  FlavorText: Előkészített kaját biztosítottan nem szolgálnak fel.
+TimeLord:
+  Name: Tér-Idő Ura
+  Description: '{Value1} |Időimpulzust| ad.'
+FakeTimeline:
+  Name: Képzetes Idővonal
+  Description: "{Block} |Blokkolást| ad.\n{Damage} sebzést okoz minden ellenfélnek.\n\
+    {Value1} |Időimpulzust| ad."
+BackOfKnife:
+  Name: Pengém Visszatér
+  Description: "Kézbe tesz egy |Éles Penge Expresszt|.\nUtána, töröl minden |Száműzött\
+    \ Dobókést| a csatából. Minden egyes így törölt kártyáért {Value1} ponttal növeli\
+    \ a sebzését.\n(A sebzése {IncreasedDamage} ponttal fog nőni.)"
+  NonbattleDescription: "Kézbe tesz egy |Éles Penge Expresszt|.\nUtána, töröl minden\
+    \ |Száműzött Dobókést| a csatából. Minden egyes így törölt kártyáért {Value1}\
+    \ ponttal növeli a sebzését."
+GroupOfKnife:
+  Name: Éles Penge Expressz
+  Description: '{Damage} sebzést okoz.'
+TimeMagic:
+  Name: Időmágia
+  Description: "Válassz {Value1} kártyát {Value2} |p:teljesen véletlen| nem-Közönséges\
+    \ kártya közül és vedd a kézbe. |Száműz| és |Éteri| van {Value1:plural one='rajta'\
+    \ other='rajtuk'}, és bármilyen manával ki lehet fizetni a {Value1:plural one='költségét'\
+    \ other='költségüket'}, ami {Mana} manával van csökkentve.\nEz a hatás megismétlődik\
+    \ minden extra forduló elején."
+  DetailText: "Ezek az |e:alternatív kártyák| nem korlátozottak összmana, manaszín\
+    \ vagy karakter által.\n{SelfName} nem idézhető elő így.\n{SelfName} többszörös\
+    \ használata, csak a választási esetek számát növeli, nem pedig hogy hány kártya\
+    \ választható egyszerre, vagy hogy mennyiből lehet választani."
+SpecialClock:
+  Name: Cseléd Trükkje
+  Description: '{PlayerName} fordulója elején, eldob legfeljebb 1 kártyát. Utána húz
+    annyi kártyát.'
+  FlavorText: 'A nappali takarítására használt idő: 0.4 másodperc'
+SakuyaUsage:
+  Name: Sakuya Helytelen Használata
+  ExtraDescription1: "Húz {Value1} kártyát.\n|Azt követően, miután {Value2} alkalommal\
+    \ kijátszódott|: {SelfName} törlődik a csatából. Befejezi a fordulót. A húzó halom\
+    \ tetejére tesz egy |Sakuya Helyes Használatát|.\n({PlayCount} alkalommal lett\
+    \ kijátszva.)"
+  FlavorText: Csak állítsd meg az időt és cipelj mindenkit a földszintre.
+  Description: "Húz {Value1} kártyát.\n|Azt követően, miután {Value2} alkalommal kijátszódott|:\
+    \ {SelfName} törlődik a csatából. A húzó halom tetejére tesz egy |Sakuya Helyes\
+    \ Használatát|."
+SakuyaUsage2:
+  Name: Sakuya Helyes Használata
+  Description: Befejezi {PlayerName} fordulóját. Utána, extra fordulóba lép.
+  FlavorText: Házimunkát végezni, míg áll az idő.
+UnlimitedTime:
+  Name: Tökéletes Időmegállítás
+  Description: Válassz 1-et és vedd kézbe, {Value1} |Időkorlátos| kártya közül. |Ideiglenesen|
+    {Mana} manába kerül, |Száműz| és |Éteri| van rajta, valamint eltűnik az |Időkorlát|
+    róla.
+  FlavorText: Elnézést, korlátlan időm van.
+IceWing:
+  Name: Jégszárny
+  Description: "{Mana} manát ad.\nA húzó halom 2 véletlen kék kártyája közül, Válassz\
+    \ egyet, hogy az kézbe kerüljön, a párja pedig a húzó halom aljára."
+  FlavorText: Felszállásra készen!
+  ExtraDescription1: "{Mana} manát ad.\nA húzó halom 2 véletlen kék kártyája közül,\
+    \ Válassz egyet, hogy az kézbe kerüljön, a párja pedig a húzó halom aljára.\n\
+    ({BlueCount} kék kártya maradt a húzó halomban.)"
+Opt:
+  Name: Vékony Jégen
+  Description: "Döntsd el a húzó halom tetején lévő kártyáról hogy az aljára kerül\
+    \ vagy sem.\nHúz egy kártyát.\n{Mana} manát ad."
+  FlavorText: Képzeld el, mi lenne, ha Cirno megszerezné Hourai Ékkköves Ágát…
+FriendDraw:
+  Name: Kerti Kiruccanás
+  Description: "Mikor egy |Csapattárs| |a:Aktív Készsége| vagy |u:Végső Készsége|\
+    \ kijátszódik, húz {Value1} kártyát.\nMikor egy |u:Végső Készség| kijátszódik,\
+    \ {Value1} véletlen manát ad."
+LilyFriend:
+  Name: Lily White, Tavasz Hírnöke
+  ExtraDescription1: '{FriendA}{ActiveMana} manát ad.'
+  Description: "{FriendS}{Damage} támadási sebést okoz egy véletlen ellenfélnek {Value1}\
+    \ alkalommal.\n{FriendP}{TurnMana} manát ad."
+  ExtraDescription3: '{FriendU}{Heal} életerőt ad.'
+SummerParty:
+  Name: Hűs Parti
+  Description: "{Value1} |Jégpáncélt| ad.\nMinden |Csapattárs| a kézben {Value2} |Egységet|\
+    \ kap."
+ChooseFriend:
+  Name: Ködös-Tó Randevú
+  FlavorText: Ha az érzés kölcsönös, fogd a kezem.
+  DetailText: Ezek az |e:alternatív kártyák| figyelmen kívül hagyják a mana mennyiségét,
+    színét és a karakterkorlátozásokat, valamint az összköltségük 4 vagy kevesebb.
+  Description: Válassz {Value2} kártyát {Value1} véletlen |Csapattárs| közül és vedd
+    a kézbe. Bármilyen színű manával ki lehet fizetni a költségüket.
+KoishiAttackG:
+  Name: Kettős Spirál
+  Description: '{Damage} sebzést okoz.'
+KoishiBlockB:
+  Name: Bezárkózottság
+  Description: '{Block} |Blokkolást| ad.'
+ToAllFollower:
+  Name: Érzelemhullám
+  Description: "{Damage} sebzést okoz minden ellenfélnek.\n|Fúgában|:Mégegyszer sebez."
+KoishiBlockG:
+  Name: Élénk virágkoszorú
+  Description: '{Block} |Blokkolást| ad.'
+KoishiUltimate:
+  Name: Igazi Én Ébredése
+  DetailText: 'v1.6.1: Az önműködő-kijátszás hatás már a húzó lépés előtt történik.'
+  Description: "Kijátssza a húzó halom legfelső kártyáját.\n{PlayerName} fordulója\
+    \ elején, kijátssza a húzó halom legfelső kártyáját."
+YukariFlyObject:
+  Name: Szupersebességű Repülő
+  FlavorText: Túl gyors a szabad szemnek.
+  Description: '{PlayerName} következő fordulója elején, {Value1} sebzést okoz a legtöbb
+    életerejű ellenfélnek.'
+PrismriverWhite:
+  Name: Harsonaszóló
+  UpgradedDescription: "{Mana} manát ad.\n{Value1} kártyát húz.\n{Light} |Visszavert\
+    \ Napfényt| tesz a dobó halomba.\n|Kezdet|: {Value2} <sprite=\"Point\" name=\"\
+    Power\"> erőt ad."
+  Description: "{Mana} manát ad.\n{Value1} kártyát húz.\n{Light} |Visszavert Napfényt|\
+    \ tesz a dobó halomba."
+  ExtraDescription1: "{Mana} manát ad.\n{Value1} kártyát húz.\n{Light} |Visszavert\
+    \ Napfényt| tesz a dobó halomba.\n|d:Kezdet: {Value2} <sprite=\"Point\" name=\"\
+    Power\"> erőt ad.|"
+HuiyeMarblePhantasm:
+  Name: Márványfantázia
+  Description: Válassz 1 kártyát {Value1} véletlen, X+1 összköltségű kártya közül
+    és vedd a kézbe. |Ideiglenesen| {Mana} manába kerül, valamint |Száműz| és |Éteri|
+    van rajta.
+  FlavorText: '"Hercegnőm... Kérlek ne használd a képességed ilyen anyagon..."'
+  DetailText: Ha nincs elég egyedi kártya a megadott költségért, akkor alacsonyabb
+    költségű kártyákat készít elő.
+FakeMoon:
+  Name: Hamis Hold
+  DetailText: Nem másolhatsz |Másolatot|.
+  Description: "Válassz egy kártyát a kézből. {Value1} |Másolatot| tesz róla a kézbe.\n\
+    Minden |Másolat| |Ideiglenesen| {Mana} manába kerül, valamint |Száműz| és |Éteri|\
+    \ van rajta.\nHa a választott kártya egy |Képesség| kártya, vagy |Száműz| van\
+    \ rajta, |Másolattá| válik."
+  FlavorText: Szebb, mint az igazi Hold.
+ShannvAbility:
+  Name: Megmagyarázhatatlan Láz
+  Description: '{PlayerName} fordulója végén, {Value1} |Mérget| tesz minden ellenfélre.'
+  FlavorText: Az orvos azt javasolja, hogy igyál sok forró vizet.
+HinaAttack:
+  Name: Szerencsétlenség Kereke
+  Description: "{Damage} sebzést okoz {Value1} alkalommal.\nMinden könyvtárban lévő\
+    \ |Szerencsétlenségért|, {SelfName} mégegyszer sebzést okoz."
+  FlavorText: Ne aggódj. Miután most peches voltál, ezután is peches maradsz.
+GreenLotus:
+  Name: Holdsütötte Lótusz
+  Description: '{Mana} manát ad.'
+ShopDefense:
+  Name: Tiszta Energia
+  Description: "{Block} |Blokkolást| ad.\n{Value1} kártyát húz."
+ZhenmiaowanAttack:
+  Name: Hüvelyk Matyi Leszármazottja
+  Description: "{Damage} sebzést okoz.\nEbben a fordulóban, a készség kártyák {Mana}\
+    \ manával kevesebbe kerülnek."
+  UpgradedDescription: "{Damage} sebzést okoz.\nEbben a fordulóban, a kártyák {Mana}\
+    \ manával kevesebbe kerülnek."
+PoorAttack:
+  Name: Elszegényedés
+  Description: "Elvesz {Value1} <sprite=\"Point\" name=\"Gold\"> aranyat.\n{Damage}\
+    \ sebzést okoz {Value2} alkalommal."
+  FlavorText: Ne piszkáld szegény lányt.
+XiaoemoBook:
+  Name: Ördög Kódexe
+  Description: "|Száműz| egy kártyát a kézből.\nHúz {Value1} kártyát.\n|Kezdet|: Egy\
+    \ |Okkultot| tesz a kézbe."
+  FlavorText: A könyv különféle érdekességeket tartalmaz, például a "Kólába ejtett
+    Mentos".
+  ExtraDescription1: "|Száműz| egy kártyát a kézből.\nHúz {Value1} kártyát.\n|d:Kezdet:\
+    \ Egy Okkultot tesz a kézbe.|"
+SilverBullet:
+  FlavorText: Az ellenfelek ruhájára, és magukra az ellenfelekre is nagyon szép mintákat
+    tud varrni.
+  Name: Ezüst Fonó
+  Description: "{Damage} sebzést okoz minden ellenfélnek.\n{Block} |Blokkolást| ad.\
+    \ Még {Value1} |Blokkolást| ad minden kézben, húzó- és dobó halmokon lévő |Dobókésért|.\n\
+    (|Dobókések| száma: {KnifeCount})"
+  NonbattleDescription: "{Damage} sebzést okoz minden ellenfélnek.\n{Block} |Blokkolást|\
+    \ ad. Még {Value1} |Blokkolást| ad minden kézben, húzó- és dobó halmokon lévő\
+    \ |Dobókésért|."
+TimeWalk:
+  Name: Időséta
+  Description: "Befejezi {PlayerName} fordulóját. Utána, extra fordulóba lép.\nCsak\
+    \ {SelfName} első használata fog hatni minden csatában."
+  ExtraDescription1: "|d:Befejezi {PlayerName} fordulóját. Utána, extra fordulóba\
+    \ lép.|\nCsak {SelfName} első használata fog hatni minden csatában."
+  FlavorText: Még költségnövelés után is túl erős volt,
+CirnoBlockU:
+  Name: Kristálypajzs
+  Description: '{Block} |Blokkolást| ad.'
+  FlavorText: A hosszú évekig mélyfagyasztott angol marhahús önvédelmi fegyverként
+    is használható.
+QinglanAttack:
+  Name: Nyúlra Szállás
+  Description: "{Damage} sebzést okoz.\n|Jósol| {Scry} kártyát.\nHúz {Value2} kártyát."
+  FlavorText: Úgy néz ki hogy el TP-zett az eredeti helyére…
+ShuimiUnderWater:
+  Name: Hajó Szelleme
+  Description: '|Mikor eldobódik, vagy Száműzetik|: {Mana} manát ad.'
+WaterPrincess:
+  Name: Sellőhercegnő
+  Description: "{Shield} |Gátat| ad.\nMinden kézben lévő kártyáért, növeli {SelfName}\
+    \ |Gátját| {Value1} ponttal. (Összesen: {Special} |Gát|)\n|Kezdet|: Kézbe tesz\
+    \ egy |Csobbanást|."
+  NonbattleDescription: "Minden kézben lévő kártyáért, {Value1} |Gátat| ad.\n|Kezdet|:\
+    \ Kézbe tesz egy |Csobbanást|."
+  ExtraDescription1: "{Shield} |Gátat| ad.\nMinden kézben lévő kártyáért, növeli {SelfName}\
+    \ |Gátját| {Value1} ponttal. (Összesen: {Special} |Gát|)\n|d:Kezdet: Kézbe tesz\
+    \ egy Csobbanást.|"
+  FlavorText: Ez a keményfedeles mágikus kisokos vízálló egészen 100 méteres mélységig.
+GuijiZaoxingHu:
+  Name: Szobor - ív
+  Description: "{Damage} sebzést okoz.\n{Value1} kártyát húz.\n{SelfName} átalakul\
+    \ egy másik |e:Szoborba| a csata végéig."
+MeihongAttack:
+  Name: Főnixszárnyak Emelkedése
+  Description: "Elveszt {Value1} életerőt.\n{Damage} sebzést okoz {Value2} alkalommal."
+  FlavorText: Készíts csirkenyársat Aya Shameimaruból.
+SuikaBigball:
+  Name: Oni Lélekbomba
+  Description: "{Damage} sebzést okoz. Utána, {HalfDamage} sebzést okoz minden másik\
+    \ ellenfélnek.\nElvesz {Value1} |Tűzerőt|."
+  NonbattleDescription: "{Damage} sebzést okoz. Utána, feleannyit sebezést okoz minden\
+    \ másik ellenfélnek.\nElvesz {Value1} |Tűzerőt|."
+  FlavorText: Az oni ereje túl nehéz a többi faj számára.
+MeilingBlock:
+  Name: Bíbor Energiafelszabadulás
+  Description: "{Block} |Blokkolást| és {Shield} |Gátat| ad.\n|Tűzerő| hatására {SelfName}\
+    \ erősödik."
+  FlavorText: Készülj fel arra, hogy megütnek, mielőtt másokat megütéssel fenyegetsz.
+PrismriverRed:
+  Name: Zongoraszóló
+  Description: "{Mana} manát ad.\n{Value1} kártyát húz.\n{Light} |Ragyogó Csillagfényt|\
+    \ tesz a dobó halomba."
+  UpgradedDescription: "{Mana} manát ad.\n{Value1} kártyát húz.\n{Light} |Ragyogó\
+    \ Csillagfényt| tesz a dobó halomba.\n|Kezdet|: {Value2} <sprite=\"Point\" name=\"\
+    Power\"> erőt ad."
+  ExtraDescription1: "{Mana} manát ad.\n{Value1} kártyát húz.\n{Light} |Ragyogó Csillagfényt|\
+    \ tesz a dobó halomba.\n|d:Kezdet: {Value2} <sprite=\"Point\" name=\"Power\">\
+    \ erőt ad.|"
+FlanFirepower:
+  Name: És Akkor Nem Lesz Semmi?
+  NonbattleDescription: Minden kártya a kézben |Éterit| kap. A kézben lévő kártyák
+    számával egyenlő |Tűzerőt| ad.
+  Description: "Minden kártya a kézben |Éterit| kap. A kézben lévő kártyák számával\
+    \ egyenlő |Tűzerőt| ad.\nJelenleg {Count} kártya van a kézben."
+  FlavorText: A holtakat a „Határátlépéssel” lehet visszaszerezni.
+AhongMana:
+  Name: Sakura-Színű Tenger
+  FlavorText: Kár, hogy lemaradtál a Tavaszi Havazás Problémáról.
+  Description: '|Mikor {SelfName} kézbe kerül|: Kézbe tesz {Value1} |Vitalitást| és
+    {SelfName} |Száműzetik|.'
+  UpgradedDescription: '|Mikor {SelfName} kézbe kerül|: Kézbe tesz {Value1} |Vitalitást|,
+    |Felfejleszt| {Value2} véletlen kártyát a kézből és {SelfName} |Száműzetik|.'
+YouxiangMoon:
+  Name: Természet Gyöngyei
+  FlavorText: "A természet a legtökéletesebb alkotóművész.\n- Gonda Béla"
+  Description: "{PlayerName} fordulója elején, {Mana} manát ad.\nKézbe tesz {Value1}\
+    \ |Nyárközepi Virágot|."
+BManaCard:
+  Name: Okkult
+  Description: '{Mana} manát ad.'
+PManaCard:
+  Name: Szivárvány
+  Description: '{Mana} manát ad.'
+YijiEarthSpike:
+  Name: Gion Ereje
+  Description: '{Damage} sebzést okoz és {Value1} |Gyengeséget| tesz minden ellenfélre.'
+SeeFengshui:
+  Name: Feng Shui Manipuláció
+  Description: "{PlayerName} fordulója elején, |Jósol| {Value1} kártyát.\nMikor egy\
+    \ védelem kártya a dobó halomra kerül így, {Value2} |Blokkolást| ad."
+  FlavorText: A feng shui jóslás mellett arcjóslással és jövendőmondással is foglalkozik.
+SijiCard:
+  Name: Bűnök Bírálása
+  FlavorText: Az ítélkezés fontos alapja, hogy kifizetted-e a vacsorádat.
+  Description: Válassz egy kártyát a kézből. Ha a választott kártya egy |Szerencsétlenség|
+    vagy egy Státusz kártya, |Száműzi|. Egyébként {Mana} manával kevesebbe kerül és
+    egyszer |Visszatartódik|.
+MogongAttack:
+  Name: Haniwa Front
+  Description: "{Block} |Blokkolást| ad.\n{Damage} sebzést okoz.\n|Míg a kézben van|:\
+    \ Mikor egy másik kártya kijátszódik, növeli {SelfName} sebzését és |Blokkolását|,\
+    \ hogy ugyanannyi legyen, mint a kijátszott kártya alap sebzése és |Blokkolása|."
+BaitianCard:
+  Name: Hieda Vándorlása
+  Description: Eldob minden kártyát a kézből, és ugyanannyi kártyát húz.
+  UpgradedDescription: Eldob minden kártyát a kézből, és ugyanannyi kártyát húz.
+  FlavorText: Miután kipróbálta az elektronikus adathordozókat, Hieda no Akyuu kisasszonynak
+    most még több szabadideje van a délutáni teázásra.
+BailianPower:
+  Name: Test Megerősítése
+  FlavorText: A szentírások a BMI-ről és az izomépítésről beszélnek.
+  Description: '{Value1} |Tűzerőt| ad.'
+RemiliaJizao:
+  Name: Türelmetlenség
+  FlavorText: "\"Ha legközelebb 'Mesterséges ékszert' húzok, megőrülök!\"\n- Péntek\
+    \ Esti Varázs"
+  Description: "{Value1} kártyát húz.\nTöbb kártyát nem lehet húzni a forduló során."
+LeiguAttack:
+  Name: Nagy Lábdob
+  Description: "{Damage} sebzést okoz minden ellenfélnek.\nAzon ellenfelekre, melyeknek\
+    \ |Gátja| vagy |Blokkolása| van, kétszer annyit sebez."
+  FlavorText: Remélem, a szomszédaidnak ez nem fog tetszeni.
+MeihongFire:
+  Name: Elszabadult Pokol
+  Description: "{PlayerName} fordulója végén, {Value1} sebzést okoz minden ellenfélnek.\n\
+    Ez akkor is megtörténik, mikor egy |Szerencsérlenség| vagy Státusz kártya kihúzódik."
+SummerFlower:
+  Name: Nyárközepi Virágok
+  Description: "{Damage} sebzést okoz.\nA csata végéig, minden {SelfName} {Value1}\
+    \ ponttal többet sebez."
+  FlavorText: Egy szempillantás alatt elnyelt a virágok tengere.
+WManaCard:
+  Name: Ragyogás
+  Description: '{Mana} manát ad.'
+NiuqiDefense:
+  Name: Kő Gyermeke
+  Description: "{Block} |Blokkolást| ad.\n{Value1} |Blokkolást| ad minden dobó halomban\
+    \ lévő kártyáért."
+  FlavorText: Még jó, hogy nem kell egy láthatatlan gyereket felnevelnie.
+ChengDefense:
+  Name: Tianxian Dübörgése
+  Description: "{Block} |Blokkolást| ad.\n{PlayerName} következő fordulója elején,\
+    \ {Block} |Blokkolást| ad."
+XingMoney:
+  Name: Dicsőséges Kincslándzsa
+  FlavorText: Egy készség, melyet Reimu Hakurei nem tud kikerülni.
+  Description: "{Damage} sebzést okoz.\n|Kiutasít|: {Value1} <sprite=\"Point\" name=\"\
+    Gold\"> aranyat ad."
+SanaeSummonGod:
+  Name: Take-Minakata Idézése
+  UpgradedDescription: "{Value2} |Isteni Szívességet| ad.\n{PlayerName} következő\
+    \ fordulója elején, {Value1} |Tűzerőt| és |Lelket| kap."
+  Description: "{Value2} |Isteni Szívességet| ad.\n{PlayerName} {SelfName} kijátszása\
+    \ utáni második fordulója elején, {Value1} |Tűzerőt| és |Lelket| kap."
+  FlavorText: Isteni lélek idézés mindössze ingyen ételért és italért.
+KoishiDnaAttack:
+  Name: DNS Másolat
+  Description: '{Damage} sebzést okoz.'
+CloseEye:
+  Name: Zárt Szív
+  Description: "{Shield} |Gátat| ad.\nAz ellenfelek szándékai láthatatlanok lesznek\
+    \ {PlayerName} következő fordulójában"
+  FlavorText: Koishi bezárta a gondolatolvasó harmadik szemét.
+BestFriend:
+  Name: Legjobb Barát
+  Description: "Válassz legfeljebb {Value1} |Csapattárs| kártyát. Maximális |Egységet|\
+    \ kapnak.\n|Túlcsordulás|: {Mana} manát ad."
+  ExtraDescription1: "Válassz legfeljebb {Value1} |Csapattárs| kártyát. Maximális\
+    \ |Egységet| kapnak.\n|d:Túlcsordulás: {Mana} manát ad.|"
+CirnoEcho:
+  Name: Természet Ajándéka
+  Description: Válassz {Value1} kártyát a dobó halomból, és vedd vissza a kézbe. |Visszhang|
+    lesz a {Value1:plural one='rajta' other='rajtuk'}.
+  FlavorText: 'Technikai Segítség: Minoriko Aki.'
+FairyAllOut:
+  Name: Minden Kéz a Fedélzetre
+  Description: "{Damage} sebzést okoz minden ellenfélnek.\nKijátsza a |f:Passzív Készségét|\
+    \ minden megidézett |Csapattársnak| a kézben."
+ForeverCool:
+  Name: Az Örökké Hűvös Évszak Képzelete
+  Description: "Mikor egy |Csapattárs| |a:Aktív -| vagy |u:Végső Készsége| kijátszódik,\
+    \ |Hideget| tesz egy véletlen ellenfélre.\nMikor egy ellenfél |Hideget| kap, egy\
+    \ véletlen |Csapattárs| a kézben {Value1} |Egységet| kap."
+AliceAttackU:
+  Name: Baba Lándzsa
+  Description: '{Damage} sebzést okoz.'
+AliceBlockB:
+  Name: Alice B Védelem
+  Description: '{Block} |Blokkolást| ad.'
+AliceKickerAttack:
+  Name: Inger Támadás
+  Description: "{Damage} sebzést okoz.\n|Inger {KickerCost}|: A sebzést mégegyszer\
+    \ okozza."
+MansionNight:
+  Name: Átkozott Kastélyi Éjszaka
+  Description: (WIP) 
+DollFormation:
+  Name: Kis Légió
+  Description: (WIP) 
+HualiIce:
+  Name: Káprázatos Nyári Jég
+  Description: "{Damage} sebzést okoz minden ellenfélnek.\n|Hideget| tesz minden ellenfélre.\n\
+    Ha {Value1} kártya már ki lett játszva a fordulóban, {SelfName} {Mana} manával\
+    \ kevesebbe kerül.\n({Countdown} kártya maradt.)"
+  NonbattleDescription: "{Damage} sebzést okoz minden ellenfélnek.\n|Hideget| tesz\
+    \ minden ellenfélre.\nHa {Value1} kártya már ki lett játszva a fordulóban, {SelfName}\
+    \ {Mana} manával kevesebbe kerül."
+DollFire:
+  Name: Babahamvasztás
+  Description: (WIP) 
+SanaeSpirit:
+  Name: Hitgyűjtés
+  Description: '{Value1} |Lelket| ad.'
+  FlavorText: Valójában hitet kényszerít ki a youkaiokból.
+YonglinCard:
+  Name: A Bezárkózott Bölcs
+  FlavorText: Ha a bölcsesség bölcse a rejtőzködést választotta, akkor a rejtőzködés
+    bölcsességnek számít?
+  UpgradedDescription: "{PlayerName} fordulója végén {Value1} |Hamis Holdat| tesz\
+    \ a húzó halomba.\n{Value2} |Hamis Holdat| tesz a húzó halomba."
+  Description: '{PlayerName} fordulója végén, {Value1} |Hamis Holdat| tesz a húzó
+    halomba.'
+SatoriAttack:
+  Name: Szívvirágzat
+  FlavorText: Bár a kivitelezésükben eltérhetnek, ennek a mozdulatnak ugyanolyan hatása
+    lehet, mint a külvilágban divatos "kézszívnek".
+  Description: "{Damage} sebzést okoz minden ellenfélnek.\n|Ösztön|: Ha egy ellenfél\
+    \ támadni tervez, {Block} |Blokkolást| ad."
+RumiaBlock:
+  Name: Árny
+  Description: "{Block} |Blokkolást| ad.\nKézbe tesz |{Value1} Árnyékot|."
+  FlavorText: Ha nem láttam, akkor 0 sebzést kapok.
+YukariAttack:
+  Name: Élet és Halál Határa
+  Description: "{Damage} sebzést okoz {Value1} alkalommal.\n|Növekedés|: Növeli a\
+    \ találatonkénti sebzést {Value2} ponttal.\n{PlayerName} fordulója végén, ha az\
+    \ életereje változott a forduló során, {SelfName} visszakerül a dobó halomból\
+    \ a kézbe. |Ideiglenesen| {Mana} manába kerül."
+  FlavorText: „Vékony a határvonal élet és halál között. Ott találsz meg engem.”
+HuiyeTime:
+  Name: Örök és Azonnali
+  Description: "Válassz legfeljebb {Value1} kártyát a kézből. |Visszatartja| {Value1:plural\
+    \ one='azt' other='azokat'} ebben a fordulóban.\nBefejezi {PlayerName} fordulóját.\
+    \ Utána, extra fordulóba lép. Csak {Value1} kártyát lehet kijátszani a forduló\
+    \ során."
+  FlavorText: A munkára való felkelés örökkévaló, míg egy jó éjszakai alvás azonnali.
+QingeUpgrade:
+  Name: Gonosz Remete Trükkje
+  Description: "{Damage} sebzést okoz.\n|Kiutasít|: Véglegesen |Felfejleszt| egy kártyát."
+LunaFriend:
+  Name: Luna, Néma Holdfény
+  Description: '{FriendP} {Block} |Blokkolást| ad.'
+  ExtraDescription1: '{FriendA}{Damage} sebzést okoz egy véletlen ellenfélnek {Value1}
+    alkalommal.'
+  ExtraDescription3: '{FriendU}|Hibátlant| ad {Value2} fordulóig.'
+  FlavorText: Nyomozz lopakodva, nesszenés nélkül.
+StarFriend:
+  Name: Star, Zuhanó Csillagfény
+  Description: '{FriendP}{Damage} támadási sebzést okoz egy véletlen ellenfélnek.'
+  ExtraDescription1: '{FriendA}Azonnal sebzést okoz {Value1} alkalommal.'
+  ExtraDescription3: "{FriendU}Mikor bármely {SelfName} sebzést okoz, {Light} |Ráközelítést|\
+    \ tesz a célpontra.\nAzonnali sebzést okoz {Value2} alkalommal."
+BrainOverclock:
+  Name: Agytúlhajtás
+  Description: "{Mana} manát ad.\n{Value2} kártyát húz.\n|Túlhúz| {Value1} manát."
+  FlavorText: Olyan nagy a gógyija!
+SunnyFriend:
+  Name: Sunny, Kápráztató Napfény
+  ExtraDescription3: "{FriendU}Azonnali sebzést okoz {Value1} alkalommal.\n{Value2}\
+    \ |Tűzerőt| ad."
+  ExtraDescription1: '{FriendA}|Optikai Álcát| ad {Light} fordulóig.'
+  Description: '{FriendP}{Damage} támadási sebzést okoz egy véletlen ellenfélnek {Value1}
+    alkalommal.'
+Xiguadao:
+  Name: Dinnyekés
+  Description: "{Damage} sebzést okoz egy véletlen ellenfélnek {Value1} alkalommal.\n\
+    {Value2} |Tűzerőt| ad."
+  FlavorText: ⑨rbitális csapás!
+ClownpieceFriend:
+  Name: Clownpiece, Őrült Tündér
+  Description: "{FriendS}{StartMana} manát ad.\n{FriendP}{Value2} |Ideiglenes Tűzerőt|\
+    \ ad."
+  ExtraDescription1: '{FriendA}{Value1} kártyát húz és egy |Elmebajt| tesz a dobó
+    halomba.'
+  UpgradedExtraDescription1: '{FriendA}Húz {Value1} kártyát.'
+  ExtraDescription2: '{FriendA2}{Mana} manát ad és egy |Elmebajt| tesz a dobó halomba.'
+DefaultPeace:
+  Name: Önzetlenség
+  Description: "{Block} |Blokkolást| ad.\n|Derűbe| lép."
+KoishiKiss:
+  Name: Légcsók
+  Description: "{Damage} sebzést okoz.\n{Value1} |Gyengeséget| okoz.\nElvégez egy\
+    \ |Rákövető Támadást|."
+BaseFollower:
+  Name: Ösztönös Szerelem
+  Description: "{Damage} sebzést okoz.\nA csata elején és keveréskor, {SelfName} a\
+    \ húzó halom aljára kerül."
+InspirationCard:
+  Name: Heuréka!
+  FlavorText: Heuréka!
+  Description: '|Mikor {SelfName} kézbe kerül|: {Mana} manát ad, {Value1} |Ihletet|
+    ad, majd {SelfName} |Száműzetik|.'
+PassionMemory:
+  Name: Szenvedélyes Emlékek
+  Description: '|Szenvedélybe| lép.'
+KoishiDrawTop:
+  Name: Beszélj a Kalapnak
+  Description: "Húz {Value1} kártyát.\n|Felfejleszt| {Value2} kártyát a kézből és\
+    \ a húzó halom tetejére teszi {Value2:plural one='azt' other='azokat'}."
+  FlavorText: '"Már tudom ki a tettes!"'
+LeaveMoodAttack:
+  Name: Mentális Felszabadulás
+  Description: "{Damage} sebzést okoz.\nKilép a jelenlegi |Elmeállapotból|."
+LeaveMoodGraze:
+  Name: Jelenlét Rejtés
+  Description: "{Value1} |Kitérést| ad.\nKilép a jelenlegi |Elmeállapotból|."
+FlowerGone:
+  Name: Múló Álmok
+  Description: "{Block} |Blokkolást| ad.\n|Derűben|: Inkább {Shield} |Gátat| ad."
+PassionVulnerable:
+  Name: Álmatlan Éjszaka
+  UpgradedDescription: "|Szenvedélyben|: {Value1} |Sebezhetőséget| és {Value2} |Ráközelítést|\
+    \ tesz minden ellenfélre.\nEgyébként, |Szenvedélybe| lép."
+  Description: "|Szenvedélyben|: {Value1} |Sebezhetőséget| tesz minden ellenfélre.\n\
+    Egyébként, |Szenvedélybe| lép."
+BabyDream:
+  Name: Embrió Álma
+  Description: "{Block} |Blokkolást| ad.\n|Álmod| {Value1} kártyát, majd kijátsza\
+    \ az első |Megálmodott| |Rákövető| kártyát. "
+DuplicateFollower:
+  Name: Magányos Szív
+  Description: "{Damage} sebzést okoz.\n{Mana} manát ad.\n|A csata elején|: A húzó\
+    \ halomba tesz {Value1} {SelfName} |Másolatot|."
+  ExtraDescription1: "{Damage} sebzést okoz.\n{Mana} manát ad."
+PeaceEndTurn:
+  Name: Pillanatnyi Nyugalom
+  Description: "Válassz a kézből legfeljebb {Value1} kártyát. |Visszatartja| {Value1:plural\
+    \ one='azt' other='azokat'} ebben a fordulóban.\n|Derűbe| lép.\nBefejezi {PlayerName}\
+    \ fordulóját."
+  UpgradedDescription: "Válassz a kézből, vagy vegyél vissza a kézbe a dobó halomból\
+    \ legfeljebb {Value1} kártyát. |Visszatartja| {Value1:plural one='azt' other='azokat'}\
+    \ ebben a fordulóban.\n|Derűbe| lép.\nBefejezi {PlayerName} fordulóját."
+KoishiSpringOut:
+  Name: Tavaszi Vakáció
+  Description: "|Derűben|: {Value1} kártyát húz.\nEgyébként, |Derűbe| lép."
+InspirationDefense:
+  Name: Ihlet Pillanata
+  FlavorText: "A titokzatos falusiak egy rejtett technikai titkot osztanak meg.\n\
+    Koishi nukleáris fúzióval kapcsolatos ismeretei jelentősen fejlődtek."
+  Description: "{Block} |Blokkolást| ad.\n{Value1} |Ihletet| ad."
+FindInspiration:
+  Name: Ihletvillanás
+  FlavorText: '"Meglehet? Hogy a tettes... az én vagyok?"'
+  Description: A húzó halomba tesz {Value1} |Heuréka!|-t.
+KoishiPotential:
+  Name: Felszabadított Lehetőség
+  Description: Megmutatja a húzó halom legfelső {Value1} lapját. Válassz egy kártyát,
+    ami kétszer kijátszódik, majd |Száműzetik|.
+  DetailText: Ha egy |Játszhatatlan| kártya lett kiválasztva, az se kijátszva, se
+    |Száműzve| nem lesz.
+  FlavorText: Amikor az agyad 25%-át használod.
+ButterflyDream:
+  Name: A Pillangó Álom
+  Description: "A húzó halom tetejére tesz {Value1} |p:teljesen véletlen| Ritka kártyát.\n\
+    |Újratölt|, |Száműz| és |Éteri| van {Value1:plural one='rajta' other='rajtuk'},\
+    \ és bármilyen színű manát ki lehet játszani hogy kifizesd a {Value1:plural one='költségét'\
+    \ other='költségüket'}.\n{PlayerName} fordulója elején, megismétli ezt a hatást."
+  FlavorText: A pillangó az én képzeletem szüleménye? Vagy én vagyok az *ő* képzeletének
+    szüleménye?
+  DetailText: "Ezek az |e: alternatív kártyák| teljesen figyelmen kívül hagyják a\
+    \ manát, manaszínt vagy a karaktermegszorításokat.\n{SelfName} nem állítható elő\
+    \ ezen hatás által.\nX Költségű kártyák nem állíthatóak elő ezen hatás által."
+KokoroFriend:
+  Name: Kokoro, Felébredt Egyéniség
+  Description: '{FriendP}|Álmod| {Value1} kártyát.'
+  ExtraDescription1: '{FriendA}|Szenvedélybe| lép.'
+  ExtraDescription2: '{FriendA2}|Derűbe| lép.'
+  ExtraDescription3: '{FriendU}|Fúgába| lép.'
+  FlavorText: Per-szonda!
+AutoHousework:
+  Name: Automatizált Háztartás
+  Description: (WIP) 
+DollFactory:
+  Name: Babaműhely
+  Description: (WIP) 
+Qianqiang:
+  Name: Cuki Phalanx
+  Description: (WIP) 
+DollFangzhen:
+  Name: Baba Phalanx
+  Description: (WIP) 
+DoubleActiveTrigger:
+  Name: Kétszeres Alkalmazás
+  Description: (WIP)
+Zhendijianzao:
+  Name: Térkészítés
+  Description: (WIP) 
+YoumuAttack:
+  Name: Szív Részlet Vágás
+  Description: "{Damage} sebzést okoz.\n|Száműz| egy kártyát a kézből."
+RingoJinghua:
+  Name: Föld Megtisztítása
+  UpgradedDescription: "|Száműz| legfeljebb {Value1} kártyát a kézből, húzó - és dobó\
+    \ halmokból.\n{Value2} <sprite=\"Point\" name=\"Power\"> erőt ad."
+  FlavorText: A műveletet "Land Instrumentality Project"-nek nevezték el.
+  Description: "|Száműz| legfeljebb {Value1} kártyát a kézből.\n{Value2} <sprite=\"\
+    Point\" name=\"Power\"> erőt ad."
+HuiyinRemove:
+  Name: Történelem Falás
+  FlavorText: "\"Nem bízok egy youkai szavában.\nÚgy teszek, hogy ez az este soha\
+    \ nem történik meg!\""
+  Description: "Töröl egy kártyát a könyvtárból.\nMikor {SelfName} kijátszódik, törlődik\
+    \ a csatából és a könyvtárból."
+  DetailText: "{SelfName} nem tud véletlenszerűen a csatába kerülni, és nem lehet\
+    \ lemásolni.\nMikor a kiválasztott kártya törlődik a könyvtárból, nem tűnik el\
+    \ a csatából."
+ShenziUpgradeAll:
+  Name: Apoteózis
+  Description: '|Felfejleszti| az összes kártyát a csata végéig.'
+  FlavorText: A remeték kik találkoznak Yukari Yakumoval egy Résben, csak Teát Ihatnak.
+YuetuYuyi:
+  Name: Elhullott Szőr
+  FlavorText: A Hold emlékeinek maradványa.
+  Description: '|Hibátlant| ad {Value1} fordulóig.'
+PlayWithWater:
+  Name: Vízi Játék
+  Description: "Húz {Value1} kártyát.\nEldob egy kártyát."
+  FlavorText: Játék a vízzel.
+  UpgradedDescription: "Húz {Value1} kártyát.\nEldob legfeljebb egy kártyát."
+BlueZeroAttack:
+  Name: Dagály
+  FlavorText: Tűz a Vízzel
+  Description: '{Damage} sebzést okoz.'
+  UpgradedDescription: "{Damage} sebzést okoz.\n{Value1} |Gyengeséget| okoz."
+NitoriUnderWater:
+  Name: Vízlepel
+  Description: "{Block} |Blokkolást| ad.\n{Value1} kártyát húz."
+  FlavorText: Víz alatt, a danmaku veszélyessége drasztikusan csökken.
+QingeDraw:
+  Name: Tao Magzati Mozgás
+  Description: "{Block} |Blokkolást| ad.\n{Value1} kártyát húz.\nEldobja azokat a\
+    \ kártyákat, melyeknek az összköltségük nagyobb mint 1."
+  DetailText: Az így húzott |Kijátszhatatlan| kártyák is eldobódnak.
+  FlavorText: 'Más néven: "Koboldok Nyomában"'
+GuijiZaoxingYuan:
+  Name: Szobor - Kör
+  Description: "{Block} |Blokkolást| ad.\n{Damage} sebzést okoz.\n{SelfName} átalakul\
+    \ egy másik |e:Szoborba| a csata végéig."
+SatoriMemory:
+  Name: Mély Emlékek
+  FlavorText: '"Mi a jelszó ehhez az oldalhoz?"'
+  Description: "Válassz 1 kártyát {Value1} véletlen eldobott kártya közül és vedd\
+    \ vissza a kézbe.\n|Ösztön|: |Ideiglenesen| {Mana} manába kerül."
+BlackHorseZui:
+  Name: A Fekete Ló Bűne
+  FlavorText: '"Ez a danmaku... egy gyorshajtási bírság?!"'
+  Description: "Elveszt {Value1} életerőt.\n{Damage} sebzést okoz minden ellenfélnek\
+    \ {Value2} alkalommal."
+GrimoireStudy:
+  Name: Kötet Tanulmány
+  Description: "Elveszt {Value2} életerőt.\nKézbe tesz {Value1} véletlen kártyát.\
+    \ |Ideiglenesen| {Mana} manába {Value1:plural one='kerül' other='kerülnek'} valamint\
+    \ |Száműz| és |Éteri| van {Value1:plural one='rajta' other='rajtuk'}."
+  FlavorText: '"Hadd keressem fel a szörny gyengeségét..."'
+  DetailText: '{SelfName} nem előállítható ezen hatás által.'
+YongyiAttack:
+  Name: Szörnyű Tomboló Hullámok
+  Description: "{Damage} sebzést okoz minden ellenfélnek {Value1} alkalommal.\nHa\
+    \ {PlayerName:d} |Ideiglenes Tűzereje| van, mégegyszer kiosztja azt a sebzést."
+RemiliaBat:
+  Name: Denevér Megtestesülése
+  FlavorText: Az Éj Királynőjének eljövetele.
+  Description: "{Value1} |Ideiglenes Tűzerőt| ad.\n{Value2} |Kitérést| ad."
+MeihongPower:
+  Name: Az Örök Láng
+  FlavorText: Egy elátkozott halhatatlan, aki aszkétaként éli az életét.
+  Description: "{PlayerName} fordulója elején, {Value1} |Tűzerőt| ad.\nA csata végén,\
+    \ ha {PlayerName} életereje kevesebb mint fél, {Value2} életerőt ad."
+YuyukoSing:
+  Name: Pillangó Szárnycsapása
+  Description: "{Damage} sebzést okoz.\n{SelfName} bárhányszor |Felfejleszthető|."
+DanmuJade:
+  Name: Szivárvány Danmaku Dupion
+  Description: "{Damage} sebzést okoz minden ellenfélnek.\n{Value1} |Szivárványt|\
+    \ tesz a kézbe.\n|Minden elköltött {Mana} manáért|: {Value2} |Tűzerőt| és |Lelket|\
+    \ ad."
+MorphDog:
+  Name: Kutyák Formája
+  Description: '{Value1} |Tűzerőt| ad.'
+MorphMan:
+  Name: Emberek Formája
+  Description: '{Value1} <sprite="Point" name="Power"> erőt ad.'
+HuiyeAttack:
+  Name: Hourai Fáinak Tengere
+  Description: "|Minden egyes elköltött különböző színű manáért|: {Damage} sebzést\
+    \ okoz minden ellenfélnek.\nHa legalább {Value2} mana lett elköltve, |Száműzetésből|\
+    \ visszavesz legfejlebb {Value1} kártyát a kézbe."
+Xiaozhuo:
+  Name: Becsípett
+  Description: '{Value1} |Ideiglenes Tűzerőt| ad.'
+  FlavorText: Részeg vagy, és így egy lehetőség nyílik az ellenség számára.
+FengjiAttack:
+  Name: Szétbomló Szelek
+  Description: "{Damage} sebzést okoz minden ellenfélnek.\n|Minden elköltött <sprite=\"\
+    ManaSprite\" name=\"C\"> manáért|: {Value1} ponttal többet sebez."
+  UpgradedDescription: "{Damage} sebzést okoz minden ellenfélnek {Value2} alkalommal.\n\
+    |Minden elköltött <sprite=\"ManaSprite\" name=\"C\"> manáért|: {Value1} ponttal\
+    \ többet sebez."
+  FlavorText: 'A teljes neve: "Azonnal-megtisztít-egy-erdőt-elemi-részecske-széllé-alakítva
+    ventillátor".'
+YijiSkill:
+  Name: Istenek Fogadtatása
+  Description: Válassz 1 |e:Isteni Készséget| {Value1} közül. Megadja a hatását.
+  UpgradedDescription: "Válassz 1 |e:Isteni Készséget| {Value1} közül. Megadja a hatását.\n\
+    Ritka Készségek is megjelenhetnek."
+Panzi:
+  Name: Víztányér
+  Description: "{Damage} sebzést okoz.\n|Mikor {SelfName} a kézbe kerül|: Kézbe teszi\
+    \ {SelfName} egy |Másolatát|."
+ShuimuBlock:
+  Name: Kőpakolás
+  Description: "{Block} |Blokkolást| ad.\n|Örökre| megnöveli {SelfName} |Blokkolását|\
+    \ {Value1} ponttal."
+YijiuDraw:
+  Name: Sárkánypalota Üzenete
+  Description: "|Jósol| {Scry} kártyát.\nHúz {Value1} kártyát."
+  FlavorText: Tenshi Kisasszony, itt az ideje a vacsorának.
+RainbowMarket:
+  Name: Holdi Szivárványpiac
+  FlavorText: Egy nyüzsgő piactér.
+  Description: Mikor egy kártya |Száműzetik|, kézbe tesz egy véletlen kártyát.
+XiaodingKill:
+  Name: Szelleműzés Rituáléja
+  FlavorText: Ez az a kártya, amit a holdnyulak a legjobban meg akarnak tisztítani.
+  Description: Ha a célpontnak {Value1} vagy kevesebb életereje van, legyőzi.
+TianziMana:
+  Name: Égi Röpte
+  Description: '{Mana} manát ad.'
+  FlavorText: Elsajátított egy egyedi repülési módszert.
+AttackMagic:
+  Name: Trükkgolyó
+  Description: "{Damage} sebzést okoz.\nEldob legfeljebb {Value1} kártyát, majd húz\
+    \ annyit amennyit eldobott."
+ExileMagic:
+  Name: Alakváltó Mágia
+  Description: '|Száműz| legfeljebb {Value1} kártyát a kézből. Kézbe tesz annyi |Dobókést|.'
+GainKnife:
+  Name: Csillagos Kardtánc
+  Description: '{PlayerName} fordulója elején, kézbe tesz {Value1} |Dobókést|.'
+  UpgradedDescription: "Kézbe tesz {Value2} |Dobókést|.\n{PlayerName} fordulója elején,\
+    \ kézbe tesz {Value1} |Dobókést|."
+DangerousMagician:
+  Name: Veszélyes Bűvész
+  Description: "Mikor egy |Dobókést| kijátszódik, {Value1} |Időimpulzust| ad.\n{Value2}\
+    \ |Dobókést| tesz a húzó halomra."
+DropToKnife:
+  Name: Ezüsterőd
+  FlavorText: Arany túl puha egy fém hogy erődöt építsen bárki is belőle. Mondjuk
+    az ezüst se különb.
+  Description: "Eldob {Value1} kártyát.\nKézbe tesz annyi |Dobókést|."
+SakuyaFuneral:
+  Name: Korai Temetés
+  Description: "{PlayerName} {Value1} életerőt veszt.\nVálassz egy kártyát a |Száműzöttek|\
+    \ közül és kézbe teszi. |Ideiglenesen| {Mana} manába kerül."
+  FlavorText: '"Még nem haltam meg, kisasszony."'
+KnifeAim:
+  Name: Lombozó Világ
+  Description: "{Damage} sebzést okoz.\n{Value1} |Ráközelítést| ad.\nEldob minden\
+    \ |Dobókést|. Ezt az ellenfelet célozzák."
+KnifeHell:
+  Name: Ezüst Kecsesség
+  Description: "Kézbe tesz {Value1} |Dobókést|.\n|Felfejleszt| minden |Dobókést| a\
+    \ kézben, húzó - és dobó halmokban egyaránt."
+LoyalMaid:
+  Name: Hűséges Cseléd
+  Description: "{Shield} |Gátat| ad.\nAz extra fordulók elején, {SelfName} visszatér\
+    \ a kézbe a dobó halomból. |Ideiglenesen| {Mana} manába kerül."
+ClockCorpse:
+  Name: Halál Órája
+  Description: Befejezi {PlayerName} fordulóját. Utána, extra fordulóba lép. Az extra
+    forduló húzó lépésen kívül nem lehet kártyát húznia forduló végéig.
+StopTime:
+  Name: Fagyott Idő
+  Description: Mikor {PlayerName} fordulója véget ér, megtart {Value1} elköltetlen
+    manát, ahelyett hogy elvesztené.
+SakuyaDio:
+  Name: Te Következel!
+  Description: "Mikor egy |Dobókés| kijátszódik, {Value1} |Ráközelítést| tesz a célpontjára.\n\
+    Befejezi {PlayerName} fordulóját. Utána extra fordulóba lép. Az extra forduló\
+    \ elején, {Value2} |Dobókést| tesz a kézbe húzó lépés kártyái helyett."
+  FlavorText: 次は貴様だ！
+EvilMaid:
+  Name: Az Ördög Cselédje
+  Description: "{Value1} életerőt veszít.\n{PlayerName} következő fordulója során,\
+    \ minden támadás kétszeres sebzést okoz."
+ExtraTurnEveryone:
+  Name: Inflációnégyzet
+  Description: "Befejezi {PlayerName} fordulóját. Utána, extra fordulóba lép.\nAz\
+    \ ellenfelek is extra fordulóba lépnek, mikor a következő fordulójuk véget ér."
+TunnelEffect:
+  Name: Kvantum Alagúthatás
+  Description: "{Damage} sebzést sebez egy véletlen ellenfélnek.\n{Mana} manát ad.\n\
+    Keveréskor, visszakerül {SelfName} a kézbe a dobó halomból."
+SakuyaDetective:
+  Name: Telj-Lefedő Jelentés
+  FlavorText: Lehet hogy elfelejtetted, de ez valójában egy bűnügyi nyomozós játék.
+  Description: "{Value2} kártyát húz.\nMikor egy valós tettes ellen játszik, {Value1}\
+    \ sebzést okoz neki a csata elején.\n({BossDamage} sebzés gyűlt össze eddig)"
+SakuyaSpeedup:
+  Name: Időgyorsítás
+  FlavorText: Éppen Mögötted.
+  ExtraDescription1: "Megkétszerezi a jelenlegi |Időimpulzust|.\n|d:Túlcsordulás:\
+    \ {Mana} manát ad.|"
+  Description: "Megkétszerezi a jelenlegi |Időimpulzust|.\n|Túlcsordulás|: {Mana}\
+    \ manát ad."
+CirnoAttackG:
+  Name: Fagy Levélborotva
+  Description: '{Damage} sebzést okoz.'
+  FlavorText: Cirno szeret fagyott leveleket dobálni a vízen a barátaival.
+FreezeBullet:
+  Name: Fagylövés
+  FlavorText: Cirno az Úr és Megmentő!
+  Description: "{Block} |Blokkolást| ad.\n{PlayerName} következő fordulójáig, |Hideget|\
+    \ tesz a {PlayerName:a} legelőször megtámadó ellenségre."
+  UpgradedDescription: "{Block} |Blokkolást| ad.\n{PlayerName} következő fordulójáig,\
+    \ |Hideget| tesz a {PlayerName:a} legelőször megtámadó 2 ellenségre."
+IceBolt:
+  Name: Jéggolyó
+  Description: "{Damage} sebzést okoz.\n|Hideget| tesz a célpontra találatkor."
+  FlavorText: Szájon át történő alkalmazása javasolt.
+OptBottom:
+  Name: Süllyeszt
+  Description: '{TargetName} a húzó halom aljára kerül.'
+  FlavorText: Nem véletlen hogy baleset történt.
+FrostGarden:
+  Name: Hideg Belépő
+  UpgradedDescription: "|Hideget| tesz minden ellenfélre.\n{PlayerName} következő\
+    \ fordulója elején ez a hatás megismétlődik.\nHa van egy megidézett |Csapattárs|\
+    \ a kézben, {SelfName} {Mana} manával kevesebbe kerül."
+  Description: "|Hideget| tesz minden ellenfélre.\nHa van egy megidézett |Csapattárs|\
+    \ a kézben, {SelfName} {Mana} manával kevesebbe kerül."
+  FlavorText: Ingyen klimatizálás.
+ShiverArmor:
+  Name: Fagyvisszaverődés
+  Description: "{Block} |Blokkolást| ad.\n{Value1} |Fagypáncélt| ad."
+BlueRose:
+  Name: Hideg Rózsa
+  Description: "{Block} |Blokkolást| ad.\n{Damage} sebzést okoz."
+SummerIce:
+  Name: Nyári Jég
+  FlavorText: A csomagod egy forduló múlva érkezik.
+  Description: '{Mana} manát ad a következő forduló elején.'
+CirnoConsider:
+  Name: Megfontolt Válasz
+  Description: '|Válassz|: {Block} |Blokkolást| ad, vagy {Value1} kártyát húz.'
+  ExtraDescription1: '{Block} |Blokkolást| ad.'
+  ExtraDescription2: Húz {Value1} kártyát.
+CirnoInForest:
+  Name: Szem Előtt
+  Description: "{Block} |Blookkolást| ad.\n{Value1} |Kitérést| ad."
+  FlavorText: Az Erdő Tündérei.
+FreezeToIce:
+  Name: Fagyott Egyed
+  Description: '|Száműz| legfeljebb {Value1} kártyát a kézből. Ugyanannyi |Jégszárnyat|
+    tesz a húzó halomba.'
+  FlavorText: Mindketten a szárnyaim vagytok! (Szó szerint)
+  UpgradedDescription: '|Száműz| legfeljebb {Value1} kártyát a kézből, húzó és dobó
+    halmokból. A húzó halomba tesz ugyanannyi |Jégszárnyat|.'
+IceLaser:
+  Name: Fagysugár
+  FlavorText: Ezért a munkáért Cirno 1997-ben fizikai Nobel-díjat kapott, különleges
+    hozzájárulóként.
+  Description: "{Damage} sebzést okoz.\n|Hideget| tesz a célpontra találatkor.\nNézd\
+    \ meg a húzó halom alját, ha az egy kék kártya, megismétlődik a hatás egy véletlen\
+    \ ellenfélen."
+CirnoFire:
+  Name: Gyúlékony Jég
+  Description: "{Value1} |Tűzerőt| ad.\nMinden olyan ellenfélért, melyen |Hideg| van,\
+    \ növeli {SelfName} |Tűzerejét| {Value2} ponttal."
+FreezeRiver:
+  Name: Lebegő Jég
+  Description: Kézbe veszi a húzó halom alján lévő kártyát. |Ideiglenesen| {Mana}
+    manába kerül.
+ColdBreath:
+  Name: Gyémántlehellet
+  FlavorText: Ezzel a mozdulattal megnyerheted az idei Harcosok Királynőjét.
+  Description: "{Damage} sebzést okoz.\nHa a célponton |Hideg| van, {Mana} manát ad."
+LeidiFriend:
+  Name: Letty, Tél Megtestesülése
+  Description: '{FriendP}|Hideget| tesz egy véletlen ellenfélre.'
+  ExtraDescription3: '{FriendU}{Damage} sebzést okoz, és |Hideget| tesz minden ellenfélre.'
+  FlavorText: Közeleg a tél. Itt a tél. Ismételten, harc a tél ellen. A tél visszatér.
+Blizzard:
+  Name: Hóvihar
+  Description: "{Damage} sebzést okoz minden ellenfélnek.\n|Hideget| tesz minden ellenfélre.\n\
+    Nézd meg a húzó halom alját, ha az egy kék kártya, megismétlődik a hatás {PlayerName}\
+    \ következő fordulója elején."
+IceBarrier:
+  Name: Jéggát
+  Description: '{Value1} |Jégpáncélt| ad.'
+ZeroK:
+  Name: Abszolút Nulla
+  Description: "Növeli a halmozott |Hideg| sebzését {Value1} alkalommal.\n|Hideget|\
+    \ tesz minden ellenfélre."
+FrozenThrone:
+  Name: Fagyott Trón
+  FlavorText: Most, egyek vagyunk!
+  Description: "Kézbe tesz egy |Jéggolyót|.\n{PlayerName} fordulója kezdetén, ha nincs\
+    \ |Jéggolyó| a kézben, kézbe tesz egy |Jéggolyót|."
+DoubleMana:
+  Name: Tündéri Ébresztő
+  Description: "Megkétszerezi a jelenlegi manát.\n|Túlhúz| {Value1} manát."
+FairyWrath:
+  Name: Természet Haragja
+  Description: "{Damage} sebzést okoz minden ellenfélnek.\nHa van egy megidézett |Daiyoursei,\
+    \ Életteli Segítő| a kézben, kézbe tesz {Value1} |Nyárközepi Virágot|."
+LarvaFriend:
+  Name: Larva, Örök Éj Istene
+  Description: '{FriendP}{Value1} |Mérget| tesz egy véletlen ellenfélre.'
+  ExtraDescription1: '{FriendA}|Felfejleszti| a kéz összes kártyáját.'
+  ExtraDescription3: '{FriendU}{Value2} |Mérget| tesz minden ellenfélre. |Méreg| élevesztő
+    hatása végbemegy egyszer.'
+  FlavorText: Ne felejts el kezet mosni, miután kezet ráztál vele.
+FairyTree:
+  Name: Tündérlak
+  Description: Mikor egy |Csapattárs| megidéződik egy |Csapattárs| kártya kijátszásával,
+    {Value1} |Blokkolást| ad.
+MoreFriends:
+  Name: Társas Mágnes
+  DetailText: Ezen |e:alternatív kártyáknak| 4 vagy kevesebb költsége van.
+  Description: "{PlayerName} fordulója elején, {Value1} véletlen |Csapattárs| kártyát\
+    \ tesz a kézbe.\n|Éteri| van rajtuk, és elveszik az |Éteri| róluk miután megidéződnek."
+FairyOnIce:
+  Name: Tündér a Jégen
+  Description: "{Value1} |Jégszárnyat| tesz a húzó halom tetejére.\n{Value2} |Kitérést|\
+    \ ad. "
+FruitShake:
+  Name: Fini Gyümifagyik
+  Description: "{Damage} sebzést okoz minden ellenfélnek. |Hideget| tesz minden eltalált\
+    \ ellenfélre.\nHa egy |Csapattárs| ebben a fordulóban lett megidézve, {SelfName}\
+    \ {Mana} manába kerül."
+  FlavorText: A trópusi gyümölcsök klasszak és fincsik!
+ColdChain:
+  Name: Hideg Logisztikai Lánc
+  Description: Válassz legfeljebb 1 kártyát a húzó halomból {Value1} közül és kézbe
+    teszi.
+  FlavorText: Friss ételek házhozszállítással.
+FrozenOrb:
+  Name: Fagyott Gömb
+  Description: "{Damage} sebzést okoz, és |Hideget| tesz minden ellenfélre.\nKézbe\
+    \ tesz {Value1} |Jéggolyót|."
+IceMatrix:
+  Name: Fagyott Mátrix
+  Description: "Mikor {PlayerName} |Hideget| tesz egy ellenfélre, {Value1} |Fagypáncélt|\
+    \ ad.\n{Value2} |Fagypáncélt| ad."
+InstantFreeze:
+  Name: Azonnali Fagy
+  ExtraDescription1: "|Hideget| tesz minden ellenfélre.\nBefejezi {PlayerName} fordulóját.\
+    \ Utána, extra fordulóba lép.\n|d:Időkorlátoz {Mana} manát.|"
+  Description: "|Hideget| tesz minden ellenfélre.\nBefejezi {PlayerName} fordulóját.\
+    \ Utána, extra fordulóba lép.\n|Időkorlátoz| {Mana} manát."
+ColdHearted:
+  Name: Hidegvérű
+  Description: "Ebben a fordulóban, |Jéglándzsa| háromszoros sebzést okoz azoknak\
+    \ az ellenfeleknek, melyeken |Hideg| van.\n{Value1} |Jéglándzsát| tesz a kézbe.\
+    \ |Ideiglenesen| {Mana} manába kerül és |Száműz|, |Éteri| van {Value1:plural one='rajta'\
+    \ other='rajtuk'}."
+LarvaDefense:
+  Name: Szárnycsapás Röpte
+  Description: "{Block} |Blokkolást| ad.\n{Value1} |Gyengeséget| tesz minden ellenfélre.\n\
+    Ha van egy megidézett |Larva, Örök Éj Istene| a kézben, {Value2} |Mérget| tesz\
+    \ minden ellenfélre."
+  FlavorText: Bátorság kell ahhoz, hogy a Larva mögött repülj.
+GatherFairy:
+  Name: Tündérgyár
+  UpgradedDescription: "A maximális kézméret {MaxHand} kártyára nő.\nHúz {Value1}\
+    \ kártyát.\nMinden |Csapattárs| kártya a kézben {Value2} |Egységet| kap."
+  FlavorText: Ti ketten vagytok a szárnyaim!"
+  Description: "A maximális kézméret {MaxHand} kártyára nő.\nHúz {Value1} kártyát."
+MinengZhuru:
+  Name: Elme Energia Injekció
+  Description: "Mikor egy |Csapattárs| |f:Passzív Készsége| kijátszódik, mégegyszer\
+    \ megteszi.\nEz nem növeli/csökkenti a kártya |Egységét|."
+FairyTrick:
+  Name: Tündércsíny
+  FlavorText: Természetesen négyen tündér van a Fény Három Tündérében!
+  UpgradedDescription: "Elvesz {Value1} életerőt.\nMegidéz 4 |e:Fénytündért|. Egyet\
+    \ kézbe tesz a többit bekeveri a húzó halomba."
+  Description: "Elvesz {Value1} életerőt.\nMegidéz 3 |e:Fénytündért|. Egyet kézbe\
+    \ tesz a többit bekeveri a húzó halomba."
+DefaultPassion:
+  Name: Romantikus Rózsa
+  Description: "{Damage} sebzést okoz.\n|Szenvedélybe| lép."
+KoishiUltimateToken:
+  Name: Élet Virágzása
+  Description: "{Damage} sebzést okoz és {TotalMana} manát ad.\n|Mikor Visszatartódik|:\
+    \ Növeli {SelfName} sebzését {Value1} ponttal és növeli az adott manát {Mana}\
+    \ manával."
+MultiFollower:
+  Name: Szív Tánca
+  Description: "{Damage} sebzést okoz {Value1} alkalommal.\nA csata elején és keveréskor,\
+    \ {SelfName} a húzó halom aljára kerül."
+Claustrophobia:
+  Name: Klausztrofóbia
+  Description: "{Block} |Blokkolást| ad.\n|Ösztön|: {Shield} |Gátat| ad."
+MoodAttack:
+  Name: Átadó Penge
+  Description: "{Damage} sebzést okoz.\nMikor {PlayerName} |Elmeállapotot| vált, {SelfName}\
+    \ visszakerül a kézbe a dobó halomból."
+PlayDrawTop:
+  Name: Eszméletlen Tevékenység
+  Description: "{Block} |Blokkolást| ad.\nKijátssza a húzó halom legfelső kártyáját."
+  FlavorText: '"Úristen, kijátsszottam egy Pénzátutalást!"'
+TheChariot:
+  Name: 'Tarot: A Szekér'
+  Description: "|Jósol| {Scry} kártyát.\n{PlayerName} következő fordulója elején,\
+    \ |Szenvedélybe| lép és húz {Value1} kártyát."
+KoishiWake:
+  Name: Elmevisszállítás
+  FlavorText: '"Hol vagyok?"'
+  Description: "|Szenvedélyben|: Elvégez egy |Rákövető Támadást|.\n|Derűben|: {Shield}\
+    \ |Gátat| ad.\n|Fúgában|: {Value1} |Fúga| használatot ad és {SelfName} |Száműzetik|."
+KoishiFlower:
+  Name: Csintalan Rózsa
+  Description: "{Block} |Blokkolást| ad.\n{Damage} sebzést okoz.\nKézbe tesz {Value1}\
+    \ |Nyárközepi Virágot|.\n|Fúgában|: Helyette Kézbe tesz {Value2} |Nyárközepi Virágot|."
+KoishiFire:
+  Name: Szeszélyesség
+  Description: "{Value1} |Tűzerőt| ad.\n|Szenvedélyben|: Még {Value2} |Tűzerőt| ad.\n\
+    |Derűben|: Helyette {Value1} |Lelket| ad."
+BlackEpiphany:
+  Name: Illanó Tudat
+  Description: "|Fúgába| lép.\nCsak {Value1} kártyát lehet kijátszani {PlayerName}\
+    \ következő fordulója során."
+FakeBullet:
+  Name: Képzeletbeli Danmaku
+  Description: "Elvégez {Value1} |Rákövető Támadást|.\nHa nincs elég |Rákövető| kártya\
+    \ a húzó halomban, véletlen |Rákövető| kártyák lesznek készítve, hogy elvégezzék\
+    \ a |Rákövető Támadást|."
+GainInspiration:
+  Name: Hadd Gondolkozzak
+  Description: "{PlayerName} fordulója végén, egy |Heuréka!|-t tesz a húzó halomba.\n"
+KoishiDna:
+  Name: DNS Hibája
+  UpgradedDescription: "{PlayerName} fordulója elején, kézbe tesz {Value1} |DNS Másolatot|.\n\
+    {SelfName} alkalmazódik egyszer."
+  Description: '{PlayerName} fordulója elején, kézbe tesz {Value1} |DNS Másolatot|.'
+KoishiAttackX:
+  Name: Rózsapokol
+  Description: '|Minden elköltött <sprite="ManaSprite" name="2"> manáért|: {Damage}
+    sebzést okoz minden ellenfélnek, és {Mana} manát ad.'
+KoishiPhone:
+  Name: Ijesztően Édes Hívás
+  FlavorText: Nem szalaszthatod el ezt a hívást.
+  Description: "Mikor egy támadás kártya kijátszódik, elvégez egy |Rákövető Támadást|.\n\
+    Ha nincs |Rákövető| kártya a húzó halomban, |Csörög a Fón| lesz használva |Rákövetőként|."
+AliceAttackB:
+  Name: Kerülő Villanás
+  Description: '{Damage} sebzést okoz.'
+DollBlock:
+  Name: Babapajzs
+  Description: (WIP) 
+TriggerAllPassive:
+  Name: Passzív Alkalmazás
+  Description: (WIP)
+BailianNingshen:
+  Name: Elmélkedés
+  FlavorText: Byakuren kisasszony „Myourenji hangja” sorozatának rövid videói népszerűek
+    a középkorú és idős falusiak, valamint a fiatal szörnyek körében.
+  UpgradedDescription: "Válassz és vegyél a kézbe 1 kártyát {Value1} véletlen Közönséges\
+    \ kártya közül. |Ideiglenesen| {Mana} manába kerül, valamint |Száműz| és |Éteri|\
+    \ van rajta.\n|Kezdet|: Kézbe tesz egy |Ragyogást|."
+  Description: Válassz és vegyél a kézbe 1 kártyát {Value1} véletlen Közönséges kártya
+    közül. |Ideiglenesen| {Mana} manába kerül, valamint |Száműz| és |Éteri| van rajta.
+  ExtraDescription1: "Válassz és vegyél a kézbe 1 kártyát {Value1} véletlen Közönséges\
+    \ kártya közül. |Ideiglenesen| {Mana} manába kerül, valamint |Száműz| és |Éteri|\
+    \ van rajta.\n|d:Kezdet: Kézbe tesz egy Ragyogást|."
+YukariSwarm:
+  Name: Szentjánosbogár Fészke
+  FlavorText: Bábel (Rés) Kapuja!
+  Description: "{Damage} sebzést okoz minden ellenfélnek.\nHa legalább {Value1} kártya\
+    \ van |Száműzve|, kétszer annyit sebez."
+  UpgradedDescription: "|Száműz| legfeljebb {Value2} kártyát a kézből.\n{Damage} sebzést\
+    \ okoz minden ellenfélnek.\nHa legalább {Value1} kártya van |Száműzve|, kétszer\
+    \ annyit sebez."
+KokoroAttack:
+  Name: Melankólia Kitörés
+  Description: "{Damage} sebzést okoz minden ellenfélnek.\n{Value1} kártyát húz."
+  FlavorText: Tényleg zavarja a kérdés, hogy mit fog enni következőleg.
+YuyukoDebuff:
+  Name: Kortalan Álom
+  Description: '{Value1} |Gyengeséget| és |Sebezhetőséget| okoz.'
+  FlavorText: A Külvilágiak valószínűleg jobban félnének egy "Karcsú-talan Álomtól".
+MystiaSing:
+  Name: Éjjeli Veréb Éneke
+  Description: "{Value1} |Ideiglenes Tűzerőcsökkentést| tesz minden ellenfélre.\n\
+    {Value1} <sprite=\"Point\" name=\"Power\"> erőt ad.\n{Value2} |Árnyékot| tesz\
+    \ a kézbe."
+  FlavorText: Lehet az Éjjeli Veréb énekének olyan csengése, mint egy trombitának
+    és egy gáztűzhelynek?
+PrismriverBlack:
+  Name: Hegedűszóló
+  ExtraDescription1: "{Mana} manát ad.\n{Value1} kártyát húz.\n{Light} |Csendes Holdfényt|\
+    \ tesz a dobó halomba.\n|d:Kezdet: {Value2} <sprite=\"Point\" name=\"Power\">\
+    \ erőt ad.|"
+  Description: "{Mana} manát ad.\n{Value1} kártyát húz.\n{Light} |Csendes Holdfényt|\
+    \ tesz a dobó halomba."
+  UpgradedDescription: "{Mana} manát ad.\n{Value1} kártyát húz.\n{Light} |Csendes\
+    \ Holdfényt| tesz a dobó halomba.\n|Kezdet|: {Value2} <sprite=\"Point\" name=\"\
+    Power\"> erőt ad."
+RemiliaFate:
+  Name: Sors Irányítása
+  FlavorText: Remilia tényleg rendelkezik ezzel a képességgel?
+  UpgradedDescription: "Eldob legfeljebb {Value1} kártyát.\nKézbe tesz néhány 1, 2,\
+    \ 3, 4 és 5 összköltségű véletlen kártyát a húzó halomból."
+  Description: "Eldob legfeljebb {Value1} kártyát.\nKézbe tesz néhány 1,2 és 3 összköltségű\
+    \ véletlen kártyát a húzó halomból."
+YinglangHowl:
+  Name: Teliholdra Vonyítás
+  Description: '{Value1} |Ideiglenes Tűzerőcsökkentést| és {Value2} |Sebezhetőséget|
+    tesz minden ellenfélre.'
+  FlavorText: Ezúttal, nem jár Farkasszőrrel.
+PatchouliGreenAttack:
+  Name: Egy Csepp Tavasz
+  FlavorText: Patchouli legjobb trükkje.
+  Description: "{Damage} sebzést okoz.\nCsak akkor kijátszható, ha a jelenlegi összmana\
+    \ ({BattleAmount})az magasabb mint a manabázis manaszáma ({BaseAmount})."
+  NonbattleDescription: "{Damage} sebzést okoz.\nCsak akkor kijátszható, ha a jelenlegi\
+    \ összmana az magasabb, mint a manabázis manaszáma."
+RangziSeed:
+  Name: Őszi Szüret
+  FlavorText: 'Gazdák: Végre itt az ősz!'
+  UpgradedDescription: Egy |Szivárványt| tesz a húzó halom tetejére. |Újratölt| van
+    rajta.
+  Description: Egy |Vitalitást| tesz a húzó halom tetejére. |Újratölt| van rajta.
+YouxiangAttack:
+  Name: Gensokyo Virágzása
+  Description: "{Damage} sebzést okoz.\n|Minden elköltött {Mana} manáért|: {Value1}\
+    \ ponttal többet sebez.\nHa legalább {Value2} mana lett elköltve, ez a sebzés\
+    \ |Pontos| lesz."
+LimaoSchool:
+  Name: Alakváltó Akadémia
+  FlavorText: A kisebb tanukiknak fel kell készülniük a "Tanuki Chunin vizsgára".
+  Description: Válassz {Value2} kártyát {Value1} véletlen |Állat Átalakítás| közül.
+    Megadja a hatásait.
+  DetailText: '|e:Kétéltűek Formája| csak csatánként egyszer hat, és {SelfName} későbbi
+    kijátszásai nem tartalmazzák majd.'
+MorphBird:
+  Name: Szárnyasok Formája
+  Description: '{Value1} |Kitérést| ad.'
+UManaCard:
+  Name: Csobbanás
+  Description: '{Mana} manát ad.'
+GManaCard:
+  Name: Vitalitás
+  Description: '{Mana} manát ad.'
+ShopSearch:
+  Name: Privát Radar
+  FlavorText: Ennek megépítése feloldja a térkép funkciót.
+  Description: Válassz egy támadás vagy védelem kártyát a húzó halomból és vedd a
+    kézbe.
+MoonSea:
+  Name: Nyugalom Tengere
+  FlavorText: "A Termékenység Óceánja.\nA Hold túlsó oldalán található Holdfőváros\
+    \ határain belül normális esetben a Földet lehetetlen látni az égen, vagy legalább\
+    \ is így kéne lennie."
+  Description: "Kap {Block} |Blokkolást|.\nKézbe tesz egy |Tisztát|."
+  UpgradedDescription: "{Block} |Blokkolást| ad.\nKézbe tesz egy |Tisztát| vagy egy\
+    \ |Csobbanást|."
+YijiFirepower:
+  Name: Atago Tüzei
+  Description: "{Value1} |Tűzerőt| és |Ideiglenes Tűzerőt| ad.\nKézbe tesz {Value2}\
+    \ közönséges támadás kártyát.\n|Száműz|, |Éteri| és |Tiszta| van {Value2:plural\
+    \ one='rajta' other='rajtuk'}"
+ReadBook:
+  Name: Youkai-Tanulmány
+  FlavorText: A Suzunaan előző éves jelentése szerint Tokiko kölcsönözte ki a gyermekkönyvek
+    legnagyobb részét.
+  Description: "{Block} |Blokkolást| ad.\n|Kezdet|: Válassz 1 kártyát {Value1} kék,\
+    \ fehér vagy kék-fehér kártya közül és vedd a kézbe."
+  ExtraDescription1: "{Block} |Blokkolást| ad.\n|d:Kezdet: Válassz 1 kártyát {Value1}\
+    \ kék, fehér vagy kék-fehér kártya közül és vedd a kézbe.|"
+TianziRock:
+  Name: Bhaavaagra Fala
+  Description: "Mikor {PlayerName} támadási sebzést kap, {Value1} ponttal csökkenti\
+    \ azt.\nEz a hatás nem halmozódik.\nTörli {PlayerName} |Ráközelítését|."
+  FlavorText: Ez egy kis sokkot okoz ezeknek a repülő emlősöknek, az Égiek jóvoltából.
+  UpgradedDescription: "Mikor {PlayerName} támadási sebzést kap, {Value1} ponttal\
+    \ csökkenti azt.\nEz a hatás nem halmozódik.\n{PlayerName:a} nem lehet hatni |Ráközelítéssel|."
+KokoroDance:
+  Name: Üres Maszkok Tánca
+  Description: "Mikor egy ellenfél kap egy gyengítést, {Value1} sebzést okoz neki.\n\
+    {Value2} |Ideiglenes Tűzerőcsökkentést| tesz minden ellenfélre."
+FutoLight:
+  Name: Oomonoimi Bankettja
+  Description: Minden 1-nél nagyobb összköltségű kártya a kézben, |Ideiglenesen| {Mana}
+    manába kerül.
+TannvCard:
+  Name: Helyzet Megfordítása
+  FlavorText: Tiltakozom!
+  Description: Kézbe teszi a dobó és húzó halmok felső kártyáját. |Ideiglenesen| {Mana}
+    manába kerülnek.
+AliceAttack:
+  Name: Ördögi Fénysugár
+  FlavorText: Semleges csak korlátozott ideig! Hamarosan Alice Egyedi kártyája lesz!
+  Description: "{Damage} sebzést okoz.\n{Mana} manát ad."
+YukariBox:
+  Name: Adott "Ajándékok"
+  Description: "|Jósol| {Scry} kártyát.\nHúz {Value1} kártyát.\nVisszakeveri a húzó\
+    \ halomba a húzott kártyát."
+  FlavorText: Az élet olyan sodródó egy résben; sosem tudhatod, mit hoz a jövő.
+SakuyaDraw:
+  Name: Csúcs Tökéletesség
+  Description: '|{SelfName} eldobása vagy Száműzése esetén|: {Value1} kártyát húz.'
+SakuyaGraze:
+  Name: Akaratlan Kitérés
+  Description: "{Shield} |Gátat| ad.\n{Value1} |Kitérést| ad.\nKeveréskor, {SelfName}\
+    \ visszatér a dobó halomból a kézbe."
+MihuanJack:
+  Name: Jack az Időtolvaj
+  Description: '{PlayerName} fordulója elején, {Value1} |Időimpulzust| ad.'
+SakuyaClock:
+  Name: Sakuya Különleges Órája
+  Description: "{Damage} sebzést okoz.\nMikor egy ellenfél legyőzetik {SelfName} használatával,\
+    \ |Száműzi| azt és befejezi {PlayerName} fordulóját. Majd egy extra fordulóba\
+    \ lép."
+  FlavorText: Miféle Alkalmazást kell letölsek a digitális órámra, hogy működésre
+    bírjam?
+LightSpeed:
+  Name: Ezüstlánc
+  Description: "{Damage} sebzést okoz.\nHa egy kártya eldobódott a fordulóban, {Mana}\
+    \ manát ad."
+ShengquanZaiwo:
+  Name: Biztos Szerencse
+  Description: '{Mana} manát ad.'
+  FlavorText: '"Nem szamad pókerezni vele!"'
+LunaDial:
+  Name: Személyes Tér
+  Description: "Befejezi {PlayerName} fordulóját, majd egy extra fordulóba lép.\n\
+    |Mikor {SelfName} kézbe kerül|: {SelfName} {Mana} manával kevesebbe kerül a csatában."
+SakuyaShop:
+  Name: Készletfeltöltés
+  FlavorText: Kérlek ne értsd félre, Gensokyo bevásárlóközpontja nem ad el vámpírokat.
+  Description: "{Mana} manát ad.\n{Value1} kártyát húz."
+SilverBlade:
+  Name: Ezüst Dimenzió
+  FlavorText: Sakuya kisasszony, kérlek vigyél az Arany Dimenzióba.
+  Description: Miután egy támadás kártya kijátszódik, {Value1} |Gátat| ad.
+BladePower:
+  Name: Káprázatos Vágta
+  Description: "Mikor egy |Dobókés| kijátszódik, kézbe tesz egy véletlen támadás kártyát.\
+    \ A kártya |ideiglenesen| {Mana} manába kerül, valamint |Száműz| és |Éteri| van\
+    \ rajta.\nKézbe tesz {Value1} |Dobókést|."
+LunaClock:
+  Name: Hold Óra
+  Description: Befejezi {PlayerName} fordulóját. Utána, extra fordulóba lép. {PlayerName}
+    támadásai nem sebeznek az extra forduló alatt.
+PerfectServant:
+  Name: Tökéletes Cseléd
+  Description: "|Minden elköltött <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\"\
+    \ name=\"W\"> manáért|: {PlayerName} fordulója elején, minden kézben lévő kártya\
+    \ |ideiglenesen| 1 véletlen manával kevesebbe kerül.\n|Minden elköltött <sprite=\"\
+    ManaSprite\" name=\"U\"> manáért|: {PlayerName} következő fordulója elején, {Mana}\
+    \ manát ad és húz egy extra kártyát."
+BackToFuture:
+  Name: Vissza a Jövőbe
+  Description: "Megcseréli a dobó és húzó halmokat.\nHúz {Value1} kártyát."
+  FlavorText: Utak? Ahová mi megyünk, oda nem kellenek utak.
+SakuyaKiller:
+  Name: Metsző a Ködben
+  Description: "{PlayerName} fordulója végén, {Value1} |Dobókést| tesz a dobó halomba.\n\
+    Ez egy ellenfél legyőzetésénél megismétlődik."
+BrokenTimeline:
+  Name: Törött Idővonal
+  FlavorText: Nem tudok mit kezdeni ezzel az idővonallal, következő játék.
+  Description: "Befejezi {PlayerName} fordulóját. Utána, extra fordulóba lép.\nA manabázis\
+    \ nem ad manát ezen extra forduló elején."
+AutoKnife:
+  Name: Átkozott Ezüstkés
+  Description: "Minden |Dobókés| |Önműködő Száműzt| kap a csata végéig.\nKézbe tesz\
+    \ {Value1} |Dobókést|."
+  FlavorText: Állítsd a kisállatod automatikus támadás módba.
+MeilingFriend:
+  Name: Meiling, Hanyag Kapuőr
+  ExtraDescription3: '{FriendU}{Value1} életerőt és {Value2} |Tűzerőt| ad.'
+  Description: "{FriendS}{Graze} |Kitérést| ad.\n{FriendP}Kézbe tesz egy |Dobókést|.\n\
+    Mikor {PlayerName} sebződik egy ellenfél teljes támadásától, még egyszer hat."
+CirnoAttackU:
+  Name: Jéglövet
+  Description: '{Damage} sebzést okoz.'
+  FlavorText: Az utolsó pillanatban Cirno eszébe jutott, hogy valójában hógolyócsatát
+    víva barátaival.
+CirnoBlockG:
+  Name: Leveles Védelem
+  FlavorText: A hawaii tündérek fortélyosan használják ezt a táncmozdulatot.
+  Description: '{Block} |Blokkolást| ad.'
+IceLance:
+  Name: Jéglándzsa
+  FlavorText: A pletykák szerint Cirno fel-alá kezd ugrálni, miközben ezt a varázskártyát
+    használja.
+  Description: "{Damage} sebzést okoz.\nHa a célponton |Hideg| van, {Value1} szorzóval\
+    \ annyi sebzést okoz."
+DayaojingFriend:
+  Name: Daiyousei, Életteli Segéd
+  FlavorText: Egy nyomozónak szüksége van egy segédre; még Cirno szerint is köztudott.
+  Description: '{FriendP}{Damage} sebzést okoz egy véletlen ellenfélnek.'
+  ExtraDescription1: '{FriendA}{Block} |Blokkolást| ad.'
+  UpgradedExtraDescription1: '{FriendA}{Block} |Blokkolást| és {Shield} |Gátat| ad.'
+  ExtraDescription3: '{FriendU}Kézbe tesz {Value1} |Nyárközepi Virágot|.'
+  UpgradedExtraDescription3: '{FriendU}Kézbe tesz {Value1} |Nyárközepi Virágot+|.'
+MaidFriend:
+  Name: Kasumi, Kastélyi Cseléd
+  ExtraDescription1: '{FriendA}Azonnali sebzést okoz. Kézbe tesz {Value2} |Dobókést|.'
+  Description: '{FriendP}{Damage} sebzést okoz a legkevesebb életerejű ellenfélnek.'
+  FlavorText: A Bíbor Ördög Kastély összes tündércselédje közül, Kasumi veszi a legkomolyabban
+    a munkáját.
+  ExtraDescription3: '{FriendU}Azonnali sebzést okoz. Minden {SelfName} {Value1} ponttal
+    többet sebez.'
+GlacialSpike:
+  Name: Apró Gleccser
+  Description: "{Damage} sebzést okoz.\n|Hideget| tesz a célpontra találatkor.\nKézbe\
+    \ tesz egy |Jéggolyót|."
+  FlavorText: Egy 1 a 10000-hez méretű valósághű replika.
+CoolBreeze:
+  Name: Üdítő Fuvallat
+  FlavorText: Habár Cirno számára ez hűs és üdítő lehet, az ellenfele meglehet hogy
+    nincs egy hullámhosszon van vele.
+  Description: "{Block} |Blokkolást| ad.\nHa egy ellenfelen |Hideg| van, |Felfejlesz|\
+    \ {Value1} véletlen kártyát a kézből."
+CirnoDraw:
+  Name: Tündér Ész
+  Description: Húz {Value1} kártyát.
+  UpgradedDescription: "{Value1} kártyát húz.\n{PlayerName} következő fordulója elején,\
+    \ {Value2} kártyát húz."
+ColdSnap:
+  Name: Gyors Hideg
+  Description: "Kézbe veszi a húzó halom {Value1} legfelső kék kártyáját.\n{Value2}\
+    \ |Gátat| ad minden így húzott kártyáért."
+  ExtraDescription1: "Kézbe veszi a húzó halom {Value1} legfelső kék kártyáját.\n\
+    {Value2} |Gátat| ad minden így húzott kártyáért.\n({BlueCount} kék kártya maradt\
+    \ a húzó halomban)"
+IceSaber:
+  Name: Jég-Faragta Penge
+  Description: "{Damage} sebzést okoz {Value1} alkalommal.\n|Hideget| tesz a célpontra.\n\
+    Eldobhatsz bármennyi kék kártyát. Minden egyes így eldobott kártyáért, ismételten\
+    \ {Damage} sebzést okoz."
+  FlavorText: Volt egyszer egy kard, mit úgy hívtak hogy Fagyos Gyász.
+Tether:
+  Name: Kötelékek
+  Description: "{Block} |Blokkolást| ad.\nMinden kézben lévő |Csapattárs| {Value1}\
+    \ |Egységet| kap."
+  FlavorText: Mikor kimész, támaszkodj a barátaidra.
+FairyTeam:
+  Name: Nagy Tündérháború
+  Description: "Válassz a kézből bármennyi |Csapattársat| és |Száműzd| őket. A költségükkel\
+    \ egyenlő manát ad.\n{Damage} sebzést okoz egy véletlen ellenfélnek.\nMinden így\
+    \ |Száműzött| kártyáért, mégegyszer okozza azt a sebzést."
+IceBlock:
+  Name: Jégblokk
+  Description: "{PlayerName} nem veszíthet életerőt egy fordulóig.\nElveszíti az összes\
+    \ |Blokkolását|, |Gátját| és |Kitérését|.\n|Visszatartja| a kezet ebben a fordulóban.\
+    \ Befejezi {PlayerName} fordulóját."
+  FlavorText: Utána varázsolj „Nagyobb Láthatatlanságot”, hogy megmenekülj a csatából.
+DeepFreeze:
+  Name: Jégcsaptánc
+  Description: Mikor egy kék kártya kijátszódik, {Value1} |Ideiglenes Tűzerőt| ad
+    {PlayerName:d}.
+WhiteWorld:
+  Name: Tiszta Fehér Világ
+  Description: "{PlayerName} fordulója elején, |Hideget| tesz minden ellenfélre.\n\
+    |Hideget| tesz minden ellenfélre."
+PlayWithWaste:
+  Name: Pokoli Szomszédok
+  Description: "Válassz 1 kártyát {Value1} nem-Ritka |Eszköz| közül és vedd a kézbe.\n\
+    Egy |Másolatként| van kezelve és |Korlátozott【1】| van rajta."
+KoishiAttackB:
+  Name: Túlcsorduló Szeretet
+  Description: '{Damage} sebzést okoz.'
+SelfControl:
+  Name: Önmegvalósítás
+  ExtraDescription1: '|Szenvedélybe| lép.'
+  ExtraDescription2: '|Derűbe| lép.'
+  Description: "|Válassz|: |Szenvedélybe| vagy |Derűbe| lép.\n{PlayerName} fordulója\
+    \ végén, ha |Szenvedélyben| van, {Value1} |Tűzerőt| ad, vagy {Value2} |Blokkolást|,\
+    \ ha |Derűben|."
+PerfectCrime:
+  Name: Tökéletes Bűntett
+  FlavorText: Szép "Holdi Lepled" van. Most már az enyém!
+  Description: Ellopja a célpont |Gátját|, |Kitérését|, |Optikai Álcáját|, |Hibátlanságát|
+    és legfeljebb {Value1} |Tűzerőt|, |Lelket|.
+PsycheLock:
+  Name: Pszichés Zár
+  NonbattleDescription: "Befejezi {PlayerName} fordulóját. Utána, extra fordulóba\
+    \ lép.\nCsak akkor lehet kijátszani, ha {PlayerName} már belépett 3 különböző\
+    \ |Elmeállapotba|, miután {SelfName} a kézbe került."
+  Description: "Befejezi {PlayerName} fordulóját. Utána, extra fordulóba lép.\nCsak\
+    \ akkor lehet kijátszani, ha {PlayerName} már belépett 3 különböző |Elmeállapotba|,\
+    \ miután {SelfName} a kézbe került. ({Count} maradt)"
+  UpgradedDescription: "Befejezi {PlayerName} fordulóját. Utána, extra fordulóba lép.\n\
+    {PlayerName} következő fordulója elején, |Felfejleszti| az összes kézbe lévő kártyát.\n\
+    Csak akkor lehet kijátszani, ha {PlayerName} már belépett 3 különböző |Elmeállapotba|,\
+    \ miután {SelfName} a kézbe került. ({Count} maradt)"
+  FlavorText: Mögötte lapulhat az indok, hogy miért zárta be a harmadik szemét.
+  UpgradedNonbattleDescription: "Befejezi {PlayerName} fordulóját. Utána, extra fordulóba\
+    \ lép.\n{PlayerName} következő fordulója elején, |Felfejleszti| az összes kézbe\
+    \ lévő kártyát.\nCsak akkor lehet kijátszani, ha {PlayerName} már belépett 3 különböző\
+    \ |Elmeállapotba|, miután {SelfName} a kézbe került."
+KoishiPlayDiscard:
+  Name: Megvetettek Filozófiája
+  DetailText: Ha egy |Játszhatatlan| kártya lett kiválasztva, az se kijátszva, se
+    |Száműzve| nem lesz.
+  Description: "Válassz legfeljebb {Value1} kártyát a húzó halomból, és kijátssza\
+    \ {Value1:plural one='azt' other='azokat'} |Rákövető| {Value1:plural one='kártyaként'\
+    \ other='kártyákként'}.\nA kiválasztott nem-|Rákövető| kártyák |Száműzetnek|."
+TheFool:
+  Name: 'Tarot: A Bolond'
+  Description: "|Jósol| {Scry} kártyát.\nKijátssza a húzó halom legfelső kártyáját."
+FollowAttackFiller:
+  Name: Csörög a Fón
+  FlavorText: Hallod teltház kell?
+  Description: '{Damage} sebzést okoz.'
+DeployShanghai:
+  Name: Baba Finomítás
+  Description: "|Telepít| egy |e:Shanghai Babát|,\n(WIP) vagy |Előléptet| egy Babát."
+NazrinBaota:
+  Name: Pagoda Ragyogása
+  Description: "{Damage} sebzést okoz egy véletlen ellenfélnek.\n|Felfejleszt| {Value1}\
+    \ véletlen kártyát a kézből. Előnyben részesíti a támadás kártyákat."
+  FlavorText: "\"Ne használj távolsági fényszórót alagútban!\"\n- Yamame Kurodani"
+HuiyinMoreDraw:
+  Name: Tanár Odaadása
+  FlavorText: Ez növelte az írástudási arányt Gensokyo felső- és középosztálybeli
+    polgárai körében.
+  Description: '{Value1} kártyával többet húz a húzó lépés során.'
+YonglinDraw:
+  Name: Egy Isteni Korszak Emlékei
+  Description: '{Value1} kártyát húz. Az így húzott kártyák |Ideiglenesen| {Mana}
+    manával kevesebbe kerülnek.'
+Shadow:
+  Name: Árnyék
+  FlavorText: „Ha csak nem találkoztam volna Rumiával, még mindig el tudnám viselni
+    a vakító fényeket.”
+ShannvAttack:
+  Name: Szivárgó Gőz
+  UpgradedDescription: "{Damage} sebzést okoz.\n{Value1} |Mérget| okoz minden ellenfélnek."
+  Description: "{Damage} sebzést okoz.\n{Value1} |Mérget| okoz."
+  FlavorText: Zárt terekben a hátsó részből kiáramló gázok potenciálisan halálosak.
+BailianBlack:
+  Name: Fogadd be a Sötétséget
+  Description: A védelem, készség, és Státusz kártyák mindegyikére |Száműzt| tesz.
+    A költségeik {Mana} manára csökkennek.
+  FlavorText: Tanulmányoztam a youkai művészeteket, de Buddha mégis a szívemben él.
+    Ha a világ követné a tanításaimat, pokolra jutna.
+DreamExpress:
+  Name: Álom Expressz
+  Description: "{PlayerName} fordulója végén, |Álmod| {Value1} kártyát, majd minden\
+    \ ellenfélnek kétszer annyi sebzést okoz, mint az |Álmodott| {Value1:plural one='kártya\
+    \ összköltsége' other='kártyák teljes összköltsége'}."
+  FlavorText: Naplementék, pálmafák és száguldás a kibertérben.
+TrueMoon:
+  Name: Igazi Telihold
+  Description: "{Shield} |Gátat| ad.\n{Value1} |Tűzerőt| ad.\nMiután {Value2} kártya\
+    \ kijátszásra kerül, {PlayerName} elveszti a játékot.\n|Túlcsordulás|: {Mana}\
+    \ manát ad."
+  ExtraDescription1: "{Shield} |Gátat| ad.\n{Value1} |Tűzerőt| ad.\nMiután {Value2}\
+    \ kártya kijátszásra kerül, {PlayerName} elveszti a játékot.\n|d:Túlcsordulás:\
+    \ {Mana} manát ad.|"
+  FlavorText: Az igazi telihold alatt minden csak öntelt képzelet.
+RangziFanshu:
+  Name: Édes Édesburgonya
+  FlavorText: Vigaszdíjként adják a Mugen Torna kieséses szakaszának veszteseinek.
+  Description: A csata végén, {Value1} életerőt ad.
+SunflowerDefense:
+  Name: Nap Kertje
+  FlavorText: Híres Gensokyo táj.
+  Description: "{Block} |Blokkolást| ad.\nKézbe tesz {Value1} |Nyárközepi Virágot|."
+TakaneDefense:
+  Name: Erdő Mélye
+  Description: "{Block} Blokkolást ad.\n|Minden elköltött {Mana} manáért|: {Value1}\
+    \ ponttal több |Blokkolást| ad."
+MorphFrog:
+  Name: Kétéltűek Formája
+  Description: '{Value1} maximális életerőt ad.'
+HuiyeMana:
+  Name: Bambuszvágó Története
+  Description: '{PlayerName} fordulója elején, {Value1} véletlen manát ad. Fordulónként
+    nő {Value1} manával.'
+  FlavorText: Ez a gyerekdal a ragyogó bűnösökről mesél.
+RManaCard:
+  Name: Láng
+  Description: '{Mana} manát ad.'
+CManaCard:
+  Name: Tiszta
+  Description: '{Mana} manát ad.'
+Astrology:
+  Name: Csillagjóslás
+  FlavorText: Vajon a Gensokyóban látható csillagos égbolt ugyanolyan, mint a külvilágból?
+  Description: "|Jósol| {Scry} kártyát.\nHúz {Value1} kártyát."
+Shoot:
+  Name: Lövés
+  Description: '{Damage} sebzést okoz.'
+  FlavorText: Danmaku, amely Gensokyo-szerte gyakorta megtalálható.
+Boundary:
+  Name: Határ
+  FlavorText: Ugyanolyan, mint egy Nagy Gát.
+  Description: '{Block} |Blokkolást| ad.'
+ShopAttack:
+  Name: Uborkéta
+  Description: "{Damage} sebzést okoz.\nHúz {Value1} kártyát."
+  FlavorText: Megenni tilos!
+CommonFire:
+  Name: Az Átlagosság Ereje
+  Description: "Mikor {PlayerName} kijátszik egy Közönséges kártyát, {Value1} |Ideiglenes\
+    \ Tűzerőt| ad.\n"
+  UpgradedDescription: "Mikor {PlayerName} kijátszik egy Közönséges kártyát, {Value1}\
+    \ |Ideiglenes Tűzerőt| ad.\nKézbe tesz egy |Tisztát|."
+YijiPurify:
+  Name: Izunome
+  Description: Minden kártya a kézben |Tisztát| kap, elvéve a színes mana részüket.
+LanCard:
+  Name: Shikigami Védelem
+  FlavorText: Ha Chen nem lusta, akkor kellene lennie egy extra közönséges lapnak,
+    amiből választhatsz.
+  DetailText: Ezen |e:alternatív kártyáknak| 5 vagy kevesebb költsége van.
+  Description: Válassz 1 kártyát {Value1} véletlen Különleges kártya közül és vedd
+    a kézbe. |Ideiglenesen| {Mana} manába kerül, valamint |Száműz| és |Éteri| van
+    rajta.
+DayaojingTdm:
+  Name: Daiyousei, Hótölcsér Segéd
+  Description: '{FriendP}{Damage} sebzést okoz egy véletlen ellenfélnek.'
+  ExtraDescription1: '{FriendA}Kézbe tesz {Value1} |Ködös-Tavi Hótölcsért|.'
+  UpgradedExtraDescription1: '{FriendA}Kézbe tesz {Value1} |Ködös-Tavi Hótölcsért|.
+    |Felfejleszt| egyet közülük.'
+  ExtraDescription3: '{FriendU}{Value2} |Jégpáncélt| ad. Ez növekedik {SelfName} minden
+    egyes |Egységével|.'
+  FlavorText: '"Készülj fel! Meg foglak dobálni hógolyóval!"'
+SnowconeTdm:
+  Name: Ködös-Tavi Hótölcsér
+  Description: "{Damage} sebzést okoz.\n|Hideget| tesz a célpontra találatkor.\nMikor\
+    \ az első alkalommal használódik egy ellenfélen, {Value1} <sprite=\"Point\" name=\"\
+    Gold\"> aranyat ad."
+  FlavorText: '"Fúj... Milyen íz ez? Ez nem áfonya!"'
+PassionDefense:
+  Name: Alacsony Profil
+  Description: "{Block} |Blokkolást| ad.\n|Szenvedélyben|: Még {Value1} |Blokkolást|\
+    \ ad."
+  FlavorText: 'Mikor #1 vagy a népszerűségi listákon, de nem akarod, hogy felismerjenek.'
+DefenseFollowAttack:
+  Name: Üldöző Téveszmék
+  Description: "{Block} |Blokkolást| ad.\nElvégez egy |Rákövető Támadást|."
+GrazeFollowAttack:
+  Name: Ösztönös Tett
+  Description: "{Value1} |Kitérést| ad.\nElvégez egy |Rákövető Támadást|."
+KoishiGainColorless:
+  Name: Nyugott Elme
+  UpgradedDescription: '{Mana} manát ad.'
+  Description: '{Mana} manát ad.'
+  FlavorText: Elfelejtettem milyen színű volt ez a mana.
+PeaceMemory:
+  Name: Nyugott Emlékek
+  Description: '|Derűbe| lép.'
+TheHermit:
+  Name: 'Tarot: A Remete'
+  Description: "|Jósol| {Scry} kártyát.\n{Mana} manát ad.\n|Fúgában|: {SelfName} <sprite=\"\
+    ManaSprite\" name=\"0\"> manába kerül."
+  UpgradedDescription: "|Jósol| {Scry} kártyát.\n|Felfejleszti| a húzó halom felső\
+    \ kártyáját.\n{Mana} manát ad.\n|Fúgában|: {SelfName} <sprite=\"ManaSprite\" name=\"\
+    0\"> manába kerül."
+KoishiDance:
+  Name: Örült Tüskék
+  Description: "{Block} |Blokkolást| ad.\n{Damage} sebzést okoz minden ellenfélnek.\n\
+    Elvégez egy |Rákövető Támadást|."
+PassionAttackToDraw:
+  Name: Rózsaketrec
+  Description: "{Damage} sebzést okoz {Value1} alkalommal.\n|Szenvedélybe| lép.\n\
+    {SelfName} bekeveredik a húzó halomba."
+PassionDraw:
+  Name: Epekedés
+  Description: Mikor {PlayerName} |Szenvedélybe| lép, húz {Value1} kártyát.
+AncestorDream:
+  Name: Ősi Álmok
+  Description: "{Damage} sebzést okoz minden ellenfélnek.\n|Álmod| {Value1} kártyát,\
+    \ majd kijátsza az első |Megálmodott| |Rákövető| kártyát. "
+YaoguaiLaser:
+  Name: Youkai EEG
+  Description: "{Block} |Blokkolást| ad.\n{Damage} sebzést okoz.\nElvégez egy |Rákövető\
+    \ Támadást|.\n|Ösztön|: Elvégez meg egy |Rákövető Támadást|."
+LeaveMoodDraw:
+  Name: Kíváncsiság
+  FlavorText: Nem vagyok egy kiscica.
+  Description: "Kilép a jelenlegi |Elmeállapotból|.\nHúz {Value1} kártyát."
+MoodChangeBlock:
+  Name: A.T. Erőtér
+  Description: Mikor {PlayerName} |Elmeállapotot| vált, {Value1} |Blokkolást| ad.
+  FlavorText: Nem szaladhatok el! Nem tehetem!
+KoishiDrawTopCards:
+  Name: Rorschach Teszt
+  Description: Megmutatja a húzó halom legfelső {Value1} lapját. Válassz egyet amit
+    a húzó halomban hagysz, a többit pedig kézbe veszed.
+KoishiMana:
+  Name: Alvilági Rózsa
+  Description: "{Damage} sebzést okoz minden ellenfélnek.\n{Mana} manát ad."
+KoishiSpark:
+  Name: Utolsó Romantikus Esti Hívás
+  Description: '{Damage} sebzést okoz minden ellenfélnek.'
+Anatta:
+  Name: Éntelenség
+  Description: "Megnöveli a |Derűből| kapott manát {Mana} manára.\n|Derűbe| lép."
+KoishiDive:
+  Name: Merülő Tudat
+  Description: "|Álmod| {Value1} kártyát.\nVisszatesz legfeljebb {Value2} |Álmodott\
+    \ Kártyát| a dobó halomból a kézbe."
+EnterEpiphany:
+  Name: Vízkereszt
+  Description: '|Fúgába| lép.'
+  FlavorText: orz
+LunaticPassion:
+  Name: Őrült Szerelem
+  Description: "|Szenvedély| sebzésszorzója {PlayerName} támadásaihoz {Percentage}%\
+    \ lesz, és a támadás kártyák sebzése |Pontos| lesz.\n|Szenvedélybe| lép."
+  FlavorText: '"Igazából, már követtelek az előző futam óta!"'
+AliceBlockU:
+  Name: Védelmi Mágia
+  Description: '{Block} |Blokkolást| ad.'
+DeployPenglai:
+  Name: Leány Bábszínháza
+  Description: "|Telepít| egy |e:Hourai Babát|,\n|Inger {KickerCost}|: Teleít még\
+    \ egy |e:Hourai Babát|."
+SacrificeDoll:
+  Name: Vissza a Mozdulatlanságba
+  DetailText: 2 baba kiválasztása kétszer okoz sebzést.
+  Description: "(WIP) Válassz egy Babát, hogy kiléptesd.\n{Damage} sebzést okoz minden\
+    \ ellenfélnek.\n|Inger {KickerCost}|: Elvégzi legfeljebb 2 alkalommal."
+GainDollSlot:
+  Name: Baba Helyet Ad
+  Description: (WIP)
+BailianJingang:
+  Name: Test Sáncolás
+  Description: "{Block} |Blokkolást| ad.\n{Value1} |Tükörképet| ad."
+  FlavorText: Ugyancsak összhangban van Byakuren harmadik mozgástörvényével is.
+YunyouShengdi:
+  Name: Vándorló Mennyország
+  Description: "{Block} |Blokkolást| ad.\n|Felfejleszt| egy kártyát a kézben a csata\
+    \ végéig."
+  UpgradedDescription: "{Block} |Blokkolást| ad.\n|Felfejleszti| a kéz összes kártyáját\
+    \ a csata végéig."
+  FlavorText: A tétovák hazája.
+YuetuInvincible:
+  Name: A Holdnyúl Esése
+  FlavorText: Menekvés a tisztított világból, a szenny paradicsomába.
+  Description: "|Hibátlant| ad {Value1} fordulóig.\n{Value2} |Elhullott Szőrt| tesz\
+    \ a húzó halomba."
+HatateDiscard:
+  Name: Hírhamisítás
+  Description: "Eldob {Value1} kártyát.\n{Mana} manát ad."
+  UpgradedDescription: "Eldob {Value1} és {Value2} közötti kártyát.\n{Mana} manát\
+    \ ad."
+  FlavorText: '"Nem Marisa volt a tettes."'
+DoremyDuplicate:
+  Name: Elveszve a Paradicsomban
+  Description: Válassz egy kártyát a kézből. Kézbe teszi {Value1} |Másolatát|.
+  DetailText: Nem választhatsz |Másolatot| ehhez a hatáshoz.
+  FlavorText: Mikor Doremy szomjas lesz, belép az Álomvilágba, csak azért hogy kiszemelje
+    azokat, akik sok vízet isznak lefekvés előtt.
+GuijiZaoxingFang:
+  Name: Szobor - Négyzet
+  Description: "{Damage} sebzést okoz {Value1} alkalommal.\n{SelfName} átalakul egy\
+    \ másik |e:Szoborba| a csata végéig."
+HuaBlock:
+  Name: Harci Állás
+  FlavorText: Momiji Inubashiri megbízható az aggro megtartásában, ezért sok youkai
+    a Youkai-hegyről verseng azért, hogy csatlakozzon a csapataikhoz.
+  Description: "{Block} |Blokkolást| ad.\n{Value1} |Ideiglenes Tűzerőt| ad."
+MoonWorld:
+  Name: Tiszta Világ
+  FlavorText: 'Tiszta Föld: A Sárkánypalota'
+  Description: '{PlayerName} fordulója elején, {Value1} véletlen kártya a kézből |Tisztát|
+    kap a csata végéig.'
+YijiGraze:
+  Name: Ame-No-Uzume
+  Description: "{Value1} |Kitérést| ad.\n{Value2} kártyát húz."
+TiangouOrder:
+  Name: Nagy Tengu Rendelete
+  Description: "{Damage} sebzést okoz.\nMikor egy ellenfél támadási sebzést kap, {PlayerName}\
+    \ {Value1} |Blokkolást| kap."
+  FlavorText: A csillagképekből ihletet merítve Megumu Iizunamaru teljesen megújította
+    a modern táncmozgalmat, ezzel elindítva a tenguk körében népszerű táncmozdulatok
+    legújabb változatát.
+SanaeMiracle:
+  Name: Nappali Vendégcsillagok
+  FlavorText: 1000 évvel később ők váltak a Rák-köddé.
+  Description: "{Damage} sebzést okoz minden ellenfélnek {Value1} alkalommal.\nHa\
+    \ a húzó halom üres, {SelfName} {Mana} manába kerül."
+SanaeStar:
+  Name: Csillageső
+  Description: "{Value1} kártyát húz.\n{Value2} |Isteni Szívességet| ad."
+HappyNewYear:
+  Name: Újévi Látogatás
+  FlavorText: (Nem tudom, mit akar mondani ez a kép, tudna valaki segíteni?)
+  Description: "Válassz 1 kártyát 3 véletlen támadás vagy védelem kártya közül és\
+    \ vedd a kézbe.\nHa egy támadás kártyát választottál, {Value1} |Tűzerőt| ad, vagy\
+    \ {Value1} |Lelket|, ha egy védelem kártyát."
+SilverJump:
+  Description: "{Value1} |Sebezhetőséget| tesz a célpontra.\n{Value2} |Dobókést| tesz\
+    \ a húzó- és dobó halmokba."
+  Name: Damoklész Kése
+AyaWindGirl:
+  Name: Szélisten Lány
+  Description: '{Value1} |Szélisten Lányt| ad.'
+  DetailText: A |Szélisten Lány| nem engedi, hogy a |Kitérés| a |Szélisten Lány| szintje
+    alá csökkenjen a forduló elején.
+ToolAttack:
+  Name: Vízipisztoly
+  Description: "{Damage} támadás sebzést okoz.\n|Korlátozott【{DeckCounter}】|"
+WolfFur:
+  Name: Farkasbunda
+  Description: '|Korlátozott【{DeckCounter}】|'
+  DetailText: Nem távolítható el a |Felkészülés| választási lehetőséggel a főellenségek
+    után.
+  FlavorText: A "bolyhos" lett az idei divat, és számos youkai azt hirdette, hogy
+    ők maguk is tudnak "bolyhosak" lenni.
+EmpCard:
+  Name: EMP Készülék
+  Description: "{Damage} támadási sebzést okoz.\nHa avccélpont egy |Drón|, nem cselekedhet\
+    \ {Value1} fordulóig.\n|Korlátozott【{DeckCounter}】|"
+MoonTipsAttack:
+  Name: Extra Danmaku
+  Description: A húzó halomba tesz {Value1} |Lövés| kártyát. |Visszatölt| van {Value1:plural
+    one='rajta' other='rajtuk'}.
+HatateNews:
+  Name: Kakashi Lélekhírek
+  FlavorText: Egy tengu újság, amelynek címlapján lévő fotók eléggé felkapott témává
+    váltak.
+AyaNewsMarisaSp:
+  Name: Bunbunmaru - Marisa Különkiadás
+  Description: '|A forduló végén|: Elveszt {Value1} |Lelket|.'
+  FlavorText: Egy különkiadás a Holdfővárosi Kiállításról! Részletesen ismerteti a
+    {PlayerName:a} övező pletykákat.
+AyaNewsCirnoSp:
+  Name: Bunbunmaru - Cirno Különkiadás
+  Description: '|A forduló végén|: Elveszt {Value1} |Lelket|.'
+  FlavorText: Egy különkiadás a Holdfővárosi Kiállításról! Részletesen ismerteti a
+    {PlayerName:a} övező pletykákat.
+AyaNewsKoishiSp:
+  Name: Bunbunmaru - Koishi Különkiadás
+  Description: '|A forduló végén|: Elveszt {Value1} |Lelket|.'
+  FlavorText: Egy különkiadás a Holdfővárosi Kiállításról! Részletesen ismerteti a
+    {PlayerName:a} övező pletykákat.
+Xingguang:
+  Name: Ragyogó Csillagfény
+  FlavorText: A szórt csillagfény megtörte {PlayerName} gondolatmenetét.
+SakuyaLock:
+  Name: Kronozár
+  FlavorText: '"Kevés a HP-m? Ez a probléma majd izgassa a jövőbeli énem."'
+  Description: "<color=#B7F0FF>Ezüst Lezárás</color> kijátszódik egyszer.\n({PlayerName}\
+    \ {Value1} támadási sebzést kap.)"
+  NonbattleDescription: '|Ezüst Lezárás| kijátszódik.'
+Wushuai:
+  Name: Ragyogó Kard
+  Description: '|Kihúzáskor|: {Value1} |Ráközelítést| ad és {SelfName} |Száműzetik|.'
+  FlavorText: '"Nézz az égre! Látnod kellene a Halál Ómen Csillagodat!"'
+Payment:
+  Name: Pénzátutalás
+  FlavorText: 'Egy kedves emlékeztető a Holdfővárosi Kiállítás szervezőitől: kérjük,
+    ne dőljenek be senkinek, aki fizetést vagy átutalást kér az incidensre utaló nyomokért
+    cserébe.'
+  Description: "Fizess {MoneyCost} <sprite=\"Point\" name=\"Gold\"> aranyat.\nA <color=#b7646b>Csaló\
+    \ Nyúl</color> azonnal elmegy."
+NightMana1:
+  Name: 'Hosszú Éjszaka: Este 11'
+  Description: "Ha van egy {SelfName} a kézben, Minden kártya a kézben {Mana} manával\
+    \ többe kerül.\nMiután {FreezeTimes} kártya kijátszódik, egy {SelfName} |Száműzetik|\
+    \ a kézből."
+ZhenmiaowanAbility:
+  Name: A Kalapács Varázsa
+  Description: Minden kártya {Mana} manával kevesebbe kerül a csata végéig.
+HuiyeSuperExtraTurn:
+  Name: '"Maradandó Éjszaka Vége"'
+  DetailText: "{SelfName} extra fordulója minden másik extra forduló előtt türténik.\n\
+    Miután {SelfName} kijátszódik, ráviherted {PlayerName} státuszikonjaira a kurzort,\
+    \ hogy megnézd a jelenlegi forduló részleteit."
+  Description: "{PlayerName} |Természetes Fordulója| végén, elkezd még egy fordulót.\n\
+    A |Blokkolása| nem veszik el az extra forduló elején és csak {Value1} kártya játszható\
+    \ ki."
+ToolDroneBlock:
+  Name: Mechanikus Mag
+  Description: "{Value1} |Védelmi Mátrixot| ad.\n|Korlátozott【{DeckCounter}】|"
+NightMana3:
+  Name: 'Hosszú Éjszaka: Hajnali 3'
+  Description: "Ha van egy {SelfName} a kézben, Minden kártya a kézben {Mana} manával\
+    \ többe kerül.\nMiután {FreezeTimes} kártya kijátszódik, egy {SelfName} |Száműzetik|\
+    \ a kézből."
+MoonTipsBag:
+  Name: Zsákbamacska
+  Description: "Válassz 1 kártyát {Value1} |Segítség a Hold Ellen| közül. Megadja\
+    \ a hatását.\n|Korlátozott【{DeckCounter}】|"
+  FlavorText: 'Yukari: "Úgy tűnik, {PlayerName} bajban van."'
+NightMana2:
+  Name: 'Hosszú Éjszaka: Hajnali 1'
+  Description: "Ha van egy {SelfName} a kézben, Minden kártya a kézben {Mana} manával\
+    \ többe kerül.\nMiután {FreezeTimes} kártya kijátszódik, egy {SelfName} |Száműzetik|\
+    \ a kézből."
+AyaNewsReimuSp:
+  Name: Bunbunmaru - Reimu Különkiadás
+  Description: '|A forduló végén|: Elveszt {Value1} |Lelket|.'
+  FlavorText: Egy különkiadás a Holdfővárosi Kiállításról! Részletesen ismerteti a
+    {PlayerName:a} övező pletykákat.
+DebugPlaySelectCard:
+  Name: Harcmezőről Játszik Kártyákat
+  Description: "Teszt kártya: Válassz legfeljebb {Value1} kártyát a Csatatérről és\
+    \ Rákövetőként kijátssza azokat.\nA kijátszás sorrendje Kéz, húzó -, dobó halom,\
+    \ Száműzöttek."
+NightMana4:
+  Name: 'Hosszú Éjszaka: Reggel 5'
+  Description: "Ha van egy {SelfName} a kézben, Minden kártya a kézben {Mana} manával\
+    \ többe kerül.\nMiután {FreezeTimes} kártya kijátszódik, egy {SelfName} |Száműzetik|\
+    \ a kézből."
+XiaosanJingxia:
+  Name: Ijedelem
+  Description: '|A forduló végén|: {Value1} |Gyengeséget| ad.'
+  FlavorText: Kogasa Tatara mostanában a Külvilág horrorfilmjeire támaszkodik, hogy
+    ijesztő technikákat találjon ki az emberek megfélemlítésére. A pletykák szerint
+    a klasszikus "Ragyogás" című film halálra rémítette.
+BuyPeace:
+  Name: Védelemvásárlás
+  Description: '|A forduló végén|: Elveszt <sprite="Point" name="Gold"> aranyat és
+    {Value2} életerőt ad.'
+  FlavorText: '"Ha nincs pénzed, az azt jelenti, hogy soha nem veszítesz vagyont?"'
+SweetPoison:
+  Name: Mérgezett Édesség
+  FlavorText: Ó! Kérlek, kérlek, gyógyíts meg Eirin!
+  Description: '|A forduló végén|: {Value1} |Mérget| ad.'
+MeilingWater:
+  Name: Holtág
+  Description: "{Value1} |Tűzerőt| ad.\nKézbe tesz {Value2} véletlen támadás kártyát\
+    \ a húzó halomból. |Ideiglenesen| {Mana} manába {Value2:plural one='kerül' other='kerülnek'}.\n\
+    {PlayerName} fordulója elején, elveszt {Value1} életerőt."
+  FlavorText: '"Siess és nyisd ki az ajtót. Vizet hoztam neked."'
+FourFlan:
+  Name: Négy az Egyben
+  Description: "{Damage} sebzést okoz.\n{Value1} |Tűzerőt| ad.\n|A csata elején|:\
+    \ Beteszi {SelfName} {Value2} |Másolatát| a húzó halomba. |Ideiglenesen| {Mana}\
+    \ manába kerülnek, valamint |Száműz| és |Éteri| van rajtuk."
+  ExtraDescription1: "{Damage} sebzést okoz.\n{Value1} |Tűzerőt| ad."
+FangxiangHeal:
+  Name: Vágyfaló
+  Description: '|Száműz| {Value1} véletlen kártyát a dobó halomból. {Value2} életerőt
+    ad minden így |Száműzött| kártyáért.'
+  FlavorText: '"Nem fájnak a karjai?"'
+RinDraw:
+  Name: Lélek Megbízás
+  Description: Mikor egy Státusz kártya kihúzódik, húz {Value1} kártyát.
+  FlavorText: A macskák jól tudnak furcsa dolgokkal beszélgetni.
+Shengyan:
+  Name: Lakoma
+  Description: "{Damage} sebzést okoz.\n|Kiutasít|: {Value1} maximális életerőt ad."
+CloseEyeShoot:
+  Name: Csukott Szemű Lövés
+  Description: '{Damage} sebzést okoz egy véletlenszerű ellenfélnek {Value1} alkalommal.'
+SkyWater:
+  Name: Mennyei Vízicsoda
+  Description: "{Shield} |Gátat| ad.\nA kéz megteltéig húz kártyát."
+LifeGame:
+  Name: Élet Játéka
+  Description: "A {SelfName} mellett lévő kártyák |Ideiglenesen| {Mana} manába kerülnek.\n\
+    Ha a szomszédos kártya egy |Szerencsétlenség| vagy Státusz kártya, akkor inkább\
+    \ |Száműzetik|."
+  UpgradedDescription: "A {SelfName} mellett lévő kártyák |Ideiglenesen| {Mana} manába\
+    \ kerülnek. |Felfejleszti| azokat.\nHa a szomszédos kártya egy |Szerencsétlenség|\
+    \ vagy Státusz kártya, akkor inkább |Száműzetik|."
+  DetailText: Ha |Rákövetésként| játszódik ki, a legbaloldalibb kártyára hat a kézben.
+PaluxiCurse:
+  Name: Visszatérő Dac
+  Description: "{Damage} sebzést okoz.\n{Value1} |Gyengeséget| és |Sebezhetőséget|\
+    \ okoz.\nA dobó halomba tesz egy véletlen |Szerencsétlenséget|. |d:(Nem marad\
+    \ a könyvtárban csata után,)|"
+  FlavorText: Ma hajnali 2:30-kor egy bizonyos hídhercegnőt, Miss Mizu*****-t tetten
+    érte a szolgálatban lévő szentélylány, miután illegálisan látogatta a szentélyt.
+ToolDraw:
+  Name: Készletes Táska
+  Description: "Húz {Value1} kártyát.\n|Korlátozott【{DeckCounter}】|"
+  FlavorText: '"Kedves használó, miután kinyitod a zsákot, kérlek alaposan gondold
+    át mit kívánsz kivenni a zsákból."'
+MoonTipsDefense:
+  Name: Több Védelem
+  Description: '{Value1} |Gátat| ad.'
+MoonTipsHeal:
+  Name: Egészségügyi Tippek
+  Description: '{Value1} életerőt ad.'
+QiannianShenqiCard:
+  Name: Én Jövök
+  FlavorText: Húzz!
+  Description: A csata végéig, a |e:Piramis Alakú Rejtvény| korlátozásán túl is lehet
+    kártyát húzni, ha {PlayerName} megfizeti {Value1} életerővel extra kártyánként.
+MeilingLianhua:
+  Name: Élénk Káosztánc
+  Description: "{Damage} sebzést okoz minden ellenfélnek.\n{Value1} |Tűzerőt| ad."
+CirnoFreeze:
+  Name: Manafagy
+  Description: "Ha van egy {SelfName} a kézben, Minden kártya a kézben {Mana} manával\
+    \ többe kerül.\nMiután {FreezeTimes} kártya kijátszódik, egy {SelfName} |Száműzetik|\
+    \ a kézből."
+Drunk:
+  Name: Részeg
+  NonbattleDescription: '|Míg kézben van|: Csak {Value1} kártyát lehet kijátszani
+    fordulónként.'
+  FlavorText: Válaszul a youkai-oknak, akik elégedetlenek voltak a Varázskártyák Szabályaival,
+    az oni kifejezetten az "Italfaló párbaj" szabályait dolgozta ki, amelyek aztán
+    népszerűsítették a társasági alkoholfogyasztás kultúráját Gensokyo-szerte.
+  Description: "|Míg kézben van|: Csak {Value1} kártyát lehet kijátszani fordulónként.\n\
+    ({Count} kártya volt kijátszva a forduló során.)"
+FakeCard:
+  Name: A Bambuszvágó Története (Kovácsolt)
+  Description: "Ez a kártya még Korai Hozzáférésű.\nKérjük, nézz vissza később egy\
+    \ frissítésben."
+FlanBlack:
+  Name: Démonizálás
+  Description: "|d:Ez a kártya még fejlesztés alatt áll.\nKérlek nézz vissza egy jövőbeli\
+    \ frissítés után.|"
+DebugAddRandomCards:
+  Name: Véletlen Kártyaeső
+  Description: 'Teszt kártya: Tesz {Value1} kártyát a húzó/dobó halomba.'
+ShenziWake:
+  Name: Szent Újraélesztése
+  Description: Válassz 1 kártyát {Value1} véletlen, X+1 összköltségű kártya közül
+    és vedd a kézbe. |Ideiglenesen| {Mana} manába kerül, valamint |Száműz| és |Éteri|
+    van rajta.
+DebugAddRandomCardsSlow:
+  Name: Véletlen Kártyaeső (Lassú)
+  Description: 'Teszt kártya: Lassan tesz {Value1} kártyát a húzó/dobó halomba.'
+DebugAddRandomCardsToExile:
+  Name: Véletlen Kártya Száműzése
+  Description: 'Teszt kártya: {Value1} kártyát tesz a |Száműzöttek| közé.'
+DebugAddRandomCardsToExileSlow:
+  Name: Véletlen Kártya Száműzése (Lassan)
+  Description: 'Teszt kártya: Lassan {Value1} kártyát tesz a |Száműzöttek| közé.'
+DebugRemoveHand:
+  Name: Elveszi a Kezet
+  Description: 'Teszt kártya: Válassz bármennyi kártyát a kézből és törli a csatából
+    azokat.'
+HekaHellRain:
+  Name: Pokolzápor
+  FlavorText: Egy „Csobbanás” és egy „Láng” kombinációja 4 sebzést okozó esőt eredményez.
+  Description: '{PlayerName} fordulója végén, {Value1} sebzést okoz minden ellenfélnek,
+    az abban a fordulóban játszott összes kártya után.'
+MeilingAbility:
+  Name: Erős Szivárávány Ököl
+  Description: "{PlayerName} kétszer annyi |Tűzerőt| és |Ideiglenes Tűzerőt| kap.\n\
+    {Value1} |Tűzerőt| ad."
+  FlavorText: Minden betolakodót bíróság elé állít.
+AnimalSpirit:
+  Name: Pokol Állatkertje
+  Description: "Minden másik kártyát a kézben megszállják az alábbi állatok lelkei,\
+    \ a következő hatásokat adva:\n|r:Farkas|: |Visszhangot| ad.\n|g:Vidra|: |Újratöltet|\
+    \ ad.\n|p:Sas|: |Ideiglenesen| {Mana} manába kerül."
+  UpgradedDescription: "Húz {Value1} kártyát.\nMinden másik kártyát a kézben megszállják\
+    \ az alábbi állatok lelkei, a következő hatásokat adva:\n|r:Farkas|: |Visszhangot|\
+    \ ad.\n|g:Vidra|: |Újratöltet| ad.\n|p:Sas|: |Ideiglenesen| {Mana} manába kerül."
+ModuoluoSeasons:
+  Name: Elszabaduló Évszakok
+  Description: Véletlenszerűen |Csobbanásokat|, |Lángokat| és |Nyárközepi Virágokat|
+    tesz a kézbe, amíg az megtelik.
+  UpgradedDescription: "{Value1} |Tűzerőt| ad.\nVéletlenszerűen |Csobbanásokat|, |Lángokat|\
+    \ és |Nyárközepi Virágokat| tesz a kézbe, amíg az megtelik."
+HistoryCard:
+  Name: Elvett Kártya
+  Description: "Ez a kártya törölve lett a jelenlegi verzióban.\nKártyaszám: {CardId}"
+DebugAddHandCards:
+  Name: Száműzi a Kezet, majd Kártyákat tesz bele
+  Description: 'Teszt kártya: |Száműzi| a kezet, majd kézbe tesz {Value1} kártyát.'
+DebugRemoveAllHandWhenDraw:
+  Name: Elveszi a Kezet Kihúzáskor
+  Description: 'Teszt kártya: Kihúzáskor, törli a kéz összes kártyáját a csatából
+    (ezt beleértve).'
+HuiyinRetain:
+  Name: Ichijou Visszatérő Híd
+  ExtraDescription1: "Visszavesz a kézbe {Value1} kártyát a dobó halomból. |Visszatartja|\
+    \ azokat ebben a fordulóban.\nBefejezi {PlayerName} fordulóját. Utána, extra fordulóba\
+    \ lép.\n|d:Időkorlátoz {Mana} manát.|"
+  Description: "Visszavesz a kézbe {Value1} kártyát a dobó halomból. |Visszatartja|\
+    \ azokat ebben a fordulóban.\nBefejezi {PlayerName} fordulóját. Utána, extra fordulóba\
+    \ lép.\n|Időkorlátoz| {Mana} manát."
+HehuanAttack:
+  Name: Sorozat-Bárdos
+  Description: "{Damage} Sebzést okoz {Value1} alkalommal.\nHúz {Value2} kártyát."
+ModuoluoFire:
+  Name: Ena Tüze
+  Description: Mikor egy <sprite="ManaSprite" name="P"> elköltődik, {Value1} sebzést
+    okoz minden ellenfélnek.
+BailianFire:
+  Name: Hokkai Tüzei
+  Description: '{PlayerName} fordulója elején, kézbe tesz egy véletlek készség kártyát.
+    |Ideiglenesen| {Mana} manába kerül, valamint |Száműz| és |Éteri| van rajta.'
+  UpgradedDescription: "{PlayerName} fordulója elején, kézbe tesz egy véletlek készség\
+    \ kártyát. |Ideiglenesen| {Mana} manába kerül, valamint |Száműz| és |Éteri| van\
+    \ rajta.\n{SelfName} egyszer kijátszódik."
+Yueguang:
+  Name: Csendes Holdfény
+  FlavorText: „Ahogy a holdfény az arcomba sütött, azt hittem, ezúttal biztosan sikerül
+    teljesítenem a játékot~”
+  Description: '|Kihúzáskor|: Elveszt {Value1} véletlen manát.'
+YoumuHybrid:
+  Name: Félig Ember, Félig Szellem
+  UpgradedDescription: "|Minden elköltött <sprite=\"ManaSprite\" name=\"W\"> manáért|:\
+    \ |Száműz| legfeljebb {Value1} kártyát a kézből, húzó - és dobó halmokból.\n|Minden\
+    \ elköltött <sprite=\"ManaSprite\" name=\"G\"> manáért|: {Value2} |Kitérést| ad."
+  Description: "|Minden elköltött <sprite=\"ManaSprite\" name=\"W\"> manáért|: |Száműz|\
+    \ legfeljebb {Value1} kártyát a kézből.\n|Minden elköltött <sprite=\"ManaSprite\"\
+    \ name=\"G\"> manáért|: {Value2} |Kitérést| ad."
+YonglinUpgrade:
+  Name: Holdi Nyúl Füstölő
+  Description: "{Value2} életerőt ad.\n{PlayerName} fordulója elején, |Felfejleszt|\
+    \ {Value1} véletlen kártyát a kézből.\n"
+SanaeRice:
+  Name: Rizsfürdő
+  Description: "Törli {PlayerName} összes gyengítését.\n{Value1} életerőt ad."
+SakuraBlade:
+  Name: Villanó Cseresznyevirágok
+  FlavorText: Fejlesztése extra fényesen villog.
+  Description: "{Damage} sebzést okoz {Value1} alkalommal.\n{Value1} |Ráközelítést|\
+    \ okoz.\n{Value1} |Kitérést| ad."
+YouxiangWake:
+  Name: Koránkelő
+  Description: "{Shield} |Gátat| ad.\n{PlayerName} második {SelfName} kijátszása utáni\
+    \ fordulójában, {Value1} |Tűzerőt| ad, valamint a húzó halomba tesz {Value2} véletlen\
+    \ támadás kártyát.\n|Ideiglenesen| {Mana} manába {Value2:plural one='kerül' other='kerülnek'}."
+  UpgradedDescription: "{Shield} |Gátat| ad.\n{PlayerName} következp fordulójában,\
+    \ {Value1} |Tűzerőt| ad, valamint a húzó halomba tesz {Value2} véletlen támadás\
+    \ kártyát.\n|Ideiglenesen| {Mana} manába {Value2:plural one='kerül' other='kerülnek'}."
+  FlavorText: '"Ilyenkor? Ki a fene lehet? <sprite="TextIcon" name="Anger">"'
+LongArm:
+  Name: Toldott Kaaaaaar
+  Description: "{Damage} sebzést okoz.\nHa a kézben legalább {Value1} kártya van,\
+    \ {Mana} manát ad."
+PoisonTeaParty:
+  Name: Kétes Teaparti
+  Description: "{PlayerName} {Value1} életerőt és {Value1} |Mérget| kap.\n{Value2}\
+    \ |Mérget| okoz."
+ZoufangSnake:
+  Name: Bennszülött Isten Hite
+  Description: "Elveszt {Value1} életerőt.\nVálassz 1 kártyát {Value2} véletlen semleges\
+    \ Ritka |Képesség| kártya közül és vedd a kézbe. |Ideiglenesen| {Mana} manába\
+    \ kerül."
+  DetailText: Ezek az |e:altenatív kátyát| ignorálják az összmana és manaszín korlátozásokat.
+TodayYesterday:
+  Name: Gensokyo, Múlt és Jelen
+  Description: "Mikor {PlayerName} |Kitér| egy támadás elől, {Value1} |Tűzerőt| kap.\n\
+    {Value2} |Kitérést| ad."
+  FlavorText: A legenda szerint él egy erős kardforgató, aki történetesen lustálkodik.
+    Gyakran learatja és felperzseli az ártatlan kertészek virágoskertjeit szórakozásból.
+    Szerencséjére Yuukával még nem találkozott.
+NueExile:
+  Name: Heian-kor Sötét Fellegek
+  Description: "|Száműz| egy kártyát a kézből.\nEgy véletlen kártyát tesz a kézbe.\
+    \ |Ideiglenesen| {Mana} manába kerül."
+YijiuAttack:
+  Name: Sárkány Isten Villámcsapása
+  Description: "{Damage} sebzést okoz.\nMikor egy ellenfél {SelfName} által legyőzetik,\
+    \ |Száműzi| azt, és |Hibátlant| ad {Value1} fordulóig."
+ReisenMana:
+  Name: Látnok Hangolás
+  Description: Kézbe tesz 2 |Lángot| vagy 2 |Csobbanást|.
+  FlavorText: Betárcsázós kapcsolat.
+ReisenAttack:
+  Name: Őrült Álom
+  Description: '|Minden elköltött {Mana} manáért|: {Damage} sebzést okoz minden ellenfélnek.'
+  FlavorText: Ó! Van "Holdi Szivárványpiacom" és "Fogadd be a Sötétségetem"!
+FlanPlayAlone:
+  Name: Magányos Játék
+  FlavorText: Lányok, nektek nincs internetetek?
+  Description: "{Value1} |Ideiglenes Tűzerőt| ad.\nEldob minden nem-támadás kártyát\
+    \ a kézből."
+QingeHeal:
+  Name: Holtvarázslás
+  FlavorText: '"Feltöltődtél! Gyerünk befelé!"'
+  Description: "{Value1} |Ideiglenes Tűzerőt| ad.\n{Value2} életerőt ad. {PlayerName}\
+    \ a következő fordulója elején, elveszt {Value2} életerőt."
+KongMana:
+  Name: Összeomlás
+  Description: "|Száműz| egy kártyát a kézből. Annyi manát ad, amennyi költségű volt\
+    \ a |Száműzött| kártya.\nKézbe tesz egy |Szivárványt|."
+  DetailText: '|Játszhatatlan Szerencsétlenség| és Státusz kártyáknak titkos manaköltségük
+    van ritkaság szerint.'
+Zhulianshen:
+  Name: Hegy Isten Áldása
+  Description: "{Block} |Blokkolást| ad.\n{Value1} |Őrzést| ad."
+LilyChun:
+  Name: Itt a Tavasz!
+  Description: "Kézbe tesz {Value1} véletlen 1 összköltségű kártyát. |Száműz| és |Éteri|\
+    \ van {Value1:plural one='rajta' other='rajtuk'}.\n"
+  UpgradedDescription: Kézbe tesz {Value1} véletlen 1 összköltségű kártyát. {Mana}
+    manába {Value1:plural one='kerül' other='kerülnek'}, valamint |Száműz| és |Éteri|
+    van {Value1:plural one='rajta' other='rajtuk'}.
+  DetailText: "Ezek az |e:alternatív kártyák| nem veszik figyelembe a karakter korlátozásokat.\n\
+    |Fejlesztve| az összmaná és manaszín korlátozásokat se veszik figyelembe.\n{SelfName}\
+    \ ezen hatás által nem előállítható."
+  FlavorText: '"Itt a Tavasz!"'
+HatateShot:
+  Name: Panorámakép
+  Description: '{Block} |Blokkolást| ad.
+
+    Minden elköltetlen manáért, növeli {SelfName} |Blokkolását| {Value1} ponttal.
+    (Összesen {Special} |Blokkolás|)'
+ZoufangWater:
+  Name: Suwa Tiszta Víz
+  Description: "{Damage} sebzést okoz {Value1} alkalommal.\nNöveli {SelfName} sebzését\
+    \ {Value2} ponttal minden ebben a csatában kijátszott |Képesség| kártyáért."
+RuowujiCard:
+  Name: Fordított Skála Hullámai
+  Description: "{Damage} sebzést okoz és {Value1} |Fuldoklást| tesz minden ellenfélre.\n\
+    Ez a |Fuldoklás| nem halmozódik."
+MeilingRain:
+  Name: Életteli Színözön
+  Description: "{Damage} sebzést okoz minden ellenfélnek {AttackTimes} alkalommal.\n\
+    |Minden elköltött {Mana} manáért|: Mégegyszer kiosztja a sebzést minden ellenfélnek."
+YachieDefend:
+  Name: Teknőspokol
+  Description: "Megakadályozza a következő {Value1} alkalommal azt, hogy {PlayerName}\
+    \ életerőt veszítsen.\nHa az életerővesztés egy ellenfél miatt lett volna, átirányítja\
+    \ az életerővesztést arra az ellenfélre."
+JingyeGraze:
+  Name: Kaotikusan Hulló Levelek
+  Description: "{Value1} |Kitérést| ad.\n{Value2} |Ideiglenes Tűzerőt| ad {PlayerName}\
+    \ minden |Kitéréséért|."
+AyaExtraTurn:
+  Name: Mesebeli Vihar
+  Description: "{Value1} |Kitérést| ad.\nBefejezi {PlayerName} fordulóját. Utána,\
+    \ egy extra fordulóba lép.\n|Időkorlátoz| {Mana} manát."
+  ExtraDescription1: "{Value1} |Kitérést| ad.\nBefejezi {PlayerName} fordulóját. Utána,\
+    \ egy extra fordulóba lép.\n|d:Időkorlátoz {Mana} manát.|"
+PatchouliLibrary:
+  Name: A Mozdulatlan Nagyszerű Könyvtár
+  Description: "{Mana} manát ad.\nVálassz 1 kártyát {Value1} Ritka kártya közül és\
+    \ vedd a kézbe. |Száműz| és |Éteri| van rajta."
+  UpgradedDescription: "{Mana} manát ad.\nVálassz 1 kártyát {Value1} Ritka, vagy {Value2}\
+    \ Különleges kártya közül és vedd a kézbe. |Száműz| és |Éteri| van rajta."
+JinziDoppelganger:
+  Name: Század Hasonmásai
+  Description: Az első kijátszott kártya {PlayerName} fordulója alatt kétszer játszódik
+    ki.
+PrismriverAll:
+  Name: Prizmahangverseny
+  Description: "{Mana} manát ad.\nÁtalakítja az összes manát, amit {PlayerName} kap\
+    \ a csata során <sprite=\"ManaSprite\" name=\"P\"> manává.\na dobó halomba tesz\
+    \ egy |Visszavert Napfényt|, egy |Csendes Holdfényt| és egy |Ragyogó Csillagfényt|."
+  UpgradedDescription: "{Mana} manát ad.\nHúz {Value1} kártyát.\nÁtalakítja az összes\
+    \ manát, amit {PlayerName} kap a csata során <sprite=\"ManaSprite\" name=\"P\"\
+    > manává.\na dobó halomba tesz egy |Visszavert Napfényt|, egy |Csendes Holdfényt|\
+    \ és egy |Ragyogó Csillagfényt|."
+YukariFriend:
+  Name: Yukari, Képzelet Határa
+  ExtraDescription1: '{FriendA}Válassz egy kártyát a |Száműzöttek| közül és vedd vissza
+    a kézbe.'
+  ExtraDescription3: '{FriendU}{PlayerName} fordulójának elején, kézbe tesz egy véletlen
+    három színű semleges kártyát. |Ideiglenesen| {Mana} manába kerül és |Éteri| van
+    rajta.'
+  DetailText: '{SelfName} nem előállítható a |u:Végső Készség| hatására.'
+  Description: '{FriendP} A fordulóban kijátszott védelem kártyákkal egyenlő |Tűzerőt|
+    ad. ({Fire})'
+ToolBlock:
+  Name: Golyóálló Pajzs
+  Description: "{Block} |Blokkolást| ad.\n|Korlátozott【{DeckCounter}】|"
+ToolAmulet:
+  Name: Eldobható Amulett
+  Description: "{Value1} |Amulettet| ad.\n|Korlátozott【{DeckCounter}】|"
+ToolMana:
+  Name: Energiaital
+  FlavorText: Ragaszkodik a Genbu Ravine frissen facsart uborkájához. "Gyerekkorom
+    óta ezt iszom." —— Byakuren Hijiri
+  Description: "{Mana} manát ad.\n|Korlátozott【{DeckCounter}】|"
+ToolUpgrade:
+  Name: Hajlékonylemez
+  Description: "|Felfejleszti| a kéz összes kártyáját a csata végéig.\n|Korlátozott【{DeckCounter}】|"
+  FlavorText: Csak be kell helyezned ezt az agyadba, hogy erős képességeket tudj beolvasni.
+    A kérdés az, hogyan helyeznéd be?
+ToolFirstAid:
+  Name: Elsősegély-doboz
+  Description: "Törli {PlayerName} összes gyengítését.\n{Value1} életerőt ad.\n|Korlátozott【{DeckCounter}】|"
+ToolMaxHp:
+  Name: Ropogós Uborka
+  Description: "{Value1} maximális életerőt ad.\n|Korlátozott【{DeckCounter}】|"
+ArtificialJewellery:
+  Name: Mű-Ékszer
+  DetailText: Nem távolítható el a |Felkészülés| választási lehetőséggel a főellenségek
+    után.
+  FlavorText: Bár a tényleges értéke jóval alacsonyabb, mint az ára, egy ékszer hangulatemelési
+    képessége nem mérhető forintban és fillérben.
+  Description: 1 véletlen manát ad.
+  UpgradedDescription: '{Mana} manát ad.'
+ToolMicai:
+  Name: Optikai Álcás Ruházat
+  Description: "|Optikai Álcát| ad {Value1} fordulóig.\n|Korlátozott【{DeckCounter}】|"
+  FlavorText: '"A termék viselése közben kérjük, tartózkodjon a veszélyes tevékenységektől,
+    például a bungee jumpingtól."'
+ToolExile:
+  Name: Okos Takarítórobot
+  Description: "|Száműz| bármennyi kártyát a kézből.\n|Korlátozott【{DeckCounter}】|"
+  FlavorText: 'Egy intelligens seprőrobot, amely képes felsöpörni a háziport, miközben
+    azt kiabálja: "IRTÁS! IRTÁS!"'
+AyaNews:
+  Name: Bunbunmaru Újság
+  FlavorText: Egy tengu újság, amely mindenféle pletykát és botrányt közöl.
+  Description: '{Damage} sebzést okoz egy véletlen ellenfélnek.'
+ToolInvincible:
+  Name: Angyal Leple
+  Description: "|Hibátlant| ad {Value1} fordulóig.\n|Korlátozott【{DeckCounter}】|"
+WanderingSoul:
+  Name: Botladozó Lélek
+  Description: "|Hibátlant| ad {Value1} fordulóig.\nEz a kártya fejlesztés alatt áll.\n\
+    Kérlek várj türelemmel a jövőbeli frissítésekre."
+AyaNewsAliceSp:
+  Name: Bunbunmaru - Alice Különkiadás
+  FlavorText: Egy különkiadás a Holdfővárosi Kiállításról! Részletesen ismerteti a
+    {PlayerName:a} övező pletykákat.
+  Description: '|A forduló végén|: Elveszt {Value1} |Lelket|.'
+Xuanguang:
+  Name: Verőfény
+  FlavorText: '{PlayerName:a} elkápráztatta danmaku által kibocsátott erős fény.'
+Bribery:
+  Name: Megvesztegetés
+  Description: "Fizess {MoneyCost} <sprite=\"Point\" name=\"Gold\"> aranyat.\n<color=#4f6e97>Megumu</color>\
+    \ megkímél a csata során."
+  FlavorText: '"Azt hiszed, a gazdagságtól olyan naggyá válsz? És hogy én elnéző leszek
+    veled? Teljesen igazad van~"'
+Regret:
+  Name: Megbánás
+  FlavorText: Lehetséges, hogy a tökéletes románc utáni vágyat szerelmi történetek
+    formálták?
+FanzhuanChongdong:
+  Name: Fordított Étvágy
+  Description: '|A forduló végén|: Elveszt {Value1} életerőt, ha {PlayerName} nem
+    kapott életerőt a forduló során.'
+  FlavorText: Az ár, amit meg kell fizetni azért, hogy egy vámpír kegyence legyél.
+DebugAddDeckCards:
+  Name: Kártya a Könyvtárba
+  Description: 'Teszt kártya: {Value1} véletlen kártyát tesz a könyvtárba.'
+GainTreasure:
+  Name: Pénzzuhany
+  FlavorText: Szerinted a pénz jutalomként való felhasználása tönkretette a varázskártya-párbajok
+    hitelességét? Ne aggódj, az X blokklánc technológia civilizáltabb módszereket
+    fog alkalmazni a finanszírozási problémáid megoldására.
+  ExtraDescription1: "{Value1} <sprite=\"Point\" name=\"Gold\">aranyat ad.\n({TotalMoney}\
+    \ <sprite=\"Point\" name=\"Gold\"> aranyat adott {SelfName} a futam során.)"
+  Description: '{Value1} <sprite="Point" name="Gold">aranyat ad.'
+LilyoftheValley:
+  Name: Gyöngyvirág
+  Description: "{Mana} manát ad.\n|Korlátozott【{DeckCounter}】|"
+  FlavorText: A gyöngyvirágok, amelyekre az Orvostudomány vigyáz, időnként mágikus
+    erőt tárolnak, de többnyire mérget tartalmaznak.
+NewsNegative:
+  Name: Rossz Hírek
+  DetailText: Nem távolítható el a |Felkészülés| választási lehetőséggel a főellenségek
+    után.
+  FlavorText: '...elhatározta, hogy felkutatja az igazi tettest, aki ellopta az Ékkköves
+    Ágat. Ezúttal, mielőtt Reimut meghívták volna a kiállítás vendégeként, kiderült,
+    hogy a Hakurei Szentély mély pénzügyi válságban volt, és küzdött a működési költségek
+    fedezésével. Mindeközben a kiállítás szervezője…'
+  Description: "Elveszt {Value1} <sprite=\"Point\" name=\"Power\"> erőt.\n|Korlátozott【{DeckCounter}】|"
+NewsTidbit:
+  Name: Pletyka
+  FlavorText: '...hogy Reimu nem anyagi megfontolásokból, hanem a Kaguyával való intim
+    kapcsolatával sarkallatos okokból tette meg ezt az utat. A hírek szerint Reimu
+    gyakran jár be-ki Eienteiből, és a Kaguyával való intim együttléteiről készült
+    fotók folyamatosan kiszivárognak. (Kakashi Spirit News Kliens)'
+  DetailText: Nem távolítható el a |Felkészülés| választási lehetőséggel a főellenségek
+    után.
+  Description: "{Value1} |Ráközelítést| ad.\n|Korlátozott【{DeckCounter}】|"
+XiangziEcho:
+  Name: Hegyi Visszhang
+  Description: Válassz {Value1} kártyát a kézből. |Visszhangot| {Value1:plural one='kap'
+    other='kapnak'}.
+  FlavorText: '"Já————húú————"'
+BlackPoison:
+  Name: Sötét Táncos
+  Description: Mindig mikor {PlayerName} blokkolatlan sebzést okoz egy ellenfélnek,
+    {Value1} |Mérget| tesz arra az ellenfélre.
+FangxiangAttack:
+  Name: Méreg Rombolás
+  Description: "Ha a célpont meg van |Mérgezve|, {Damage} sebzést okoz {Value2} alkalommal.\n\
+    Egyébként, {Value1} |Mérget| tesz a célpontra."
+MedicineGarden:
+  Name: Komor Kert
+  Description: "Minden ellenfél {Value1} életerőt kap.\n{Value1} |Mérget| tesz minden\
+    \ ellenfélre."
+LimaoAttack:
+  Name: Teliholdas Hasdobolás
+  Description: "{Damage} sebzést okoz minden ellenfélnek.\n{GainMana} manát ad.\n\
+    |Növekedés|: {Mana} manával többet ad."
+SanaeRestart:
+  Name: A Nap Mikor Kettévált a Tenger
+  Description: "Visszateszi a kézbe az egész dobó halmot, valamint bárhány kártyát\
+    \ a húzó halomból. Megkeveri a húzó halmot.\nHúz {Value1} kártyát.\n{Mana} manát\
+    \ ad."
+ToolHeal:
+  Name: Dobozolt Étel
+  FlavorText: Az incidens alatt nem kényelmes a szabadba menni. Kappas ezt az alkalmat
+    megragadva beront a szupermarketbe, és szégyentelenül felvásárolja a shirikodama
+    konzervek teljes készletét.
+  Description: "{Value1} életerőt ad.\n|Korlátozott【{DeckCounter}】|"
+ToolWeak:
+  Name: Zseblámpa
+  FlavorText: „A Kappa Különlegességek Kft. ünnepélyesen megígéri, hogy ennek a kézi
+    retró zseblámpának semmilyen mellékhatása nincs, például se lélegzetelállító,
+    se gyorsított öregedést okozó hatása nincs.”
+  Description: "{Value1} |Gyengeséget| okoz.\n|Korlátozott【{DeckCounter}】|"
+ToolVulnerable:
+  Name: Töltött Lábdob
+  Description: "{Value1} |Sérülékenységet| okoz.\n|Korlátozott【{DeckCounter}】|"
+MoonPurify:
+  Name: Szenny Eltávolítása
+  Description: "Egy véletlen kártya a kézből |Tisztát| kap a csata végéig, törölve\
+    \ a színes manaköltség-részét.\nA színes manaköltségú kártyákat részesíti előnyben."
+  UpgradedDescription: Válassz egy kártyát a kézből. A választott kártya |Tisztát|
+    kap a csata végéig, törölve a színes manaköltség-részét.
+AyaNewsSakuyaSp:
+  Name: Bunbunmaru - Sakuya Különkiadás
+  FlavorText: Egy különkiadás a Holdfővárosi Kiállításról! Részletesen ismerteti a
+    {PlayerName:a} övező pletykákat.
+  Description: '|A forduló végén|: Elveszt {Value1} |Lelket|.'
+Riguang:
+  Name: Visszavert Napfény
+  Description: '|A forduló végén|: {Value1} sebzést kap.'
+  FlavorText: Ne nézz közvetlenül a Napba, különösen távcsövön keresztül.
+KoishiDiscard:
+  Name: Eszméletlen Emlékezetkiesés
+  Description: '|Kihúzáskor|: Eldob egy véletlen kártyát.'
+  ExtraDescription1: "|Kihúzáskor|: Eldob egy véletlen kártyát.\nEldobva : {CardName}"
+  DetailText: Ha egy másik {SelfName} lesz így eldobva, |Száműzetik|.
+Frog:
+  Name: Béka
+  Description: "Ez a kártya el lett átkozva.\nJátszd ki, hogy visszaállítsd.\nEredetileg\
+    \ {CardName} volt."
+  NonbattleDescription: "Ez a kártya el lett átkozva.\nJátszd ki ezt a kártyát, hogy\
+    \ visszaállítsd."
+  FlavorText: Brekk!
+MarisaForget:
+  Name: Feledékenység
+  FlavorText: '"Eloltottam a gáztűzhelyet, mielőtt elindultam?"'
+  Description: '|A forduló végén|: {Value1} |Törékenyt| ad.'
+Yuebiao:
+  Name: Holdbéli Táj
+  FlavorText: Egy csupasz, élettelen hely.
+  Description: '|Kihúzáskor|: |Megtisztít| {Value1} manát.'
+BailianMagic:
+  Name: Ördög Szózata
+  Description: Ebben a fordulóban, a következő {Value1} |Képesség| kártya kétszer
+    fog kijátszódni.
+LigeluCard:
+  Name: Világító Éjszaka
+  Description: "{Block} |Blokkolást| ad.\n{Value1} <sprite=\"Point\" name=\"Power\"\
+    > erőt ad."
+VampireShoot1:
+  Name: Ördög Lövése
+  Description: "{Damage} sebzést okoz.\n{Value1} életerőt ad."
+  FlavorText: '"Kiszívhatom a véred, még akkor is, ha blokkolod!"'
+VampireShoot2:
+  Name: Ördögzápor
+  Description: "{Damage} sebzést okoz.\n{Value1} életerőt ad."
+  FlavorText: '"Kiszívhatom a véred, még akkor is, ha van gátad!" —— A vámpírrá válás
+    ára az ínygyulladás.'
+RabbitFoot:
+  Name: Szerencsés Nyúlláb
+  Description: '|A csata végén|: Ha {SelfName} nem |Száműzetik|, {Value1} <sprite="Point"
+    name="Gold"> aranyat ad.'
+  FlavorText: Azt gondolhatnánk, hogy a Nyúlláb szerencséssé tesz. Valójában csak
+    azok kaphatnak Nyúllábat, akik már eleve szerencsések.
+NewsEntertainment:
+  Name: Szórakoztatás
+  Description: "Addig húz kártyát, ameddig az meg nem telik.\n|Korlátozott【{DeckCounter}】|"
+  FlavorText: '...Kaguya Houraisan a riporternek elmondta, hogy Gensokyo bármely szervezete
+    vagy lakosa, aki hasznos információt szolgáltat, egy limitált kiadású holdnyúl
+    babát kap jutalmul. Egy a környéken tartózkodó mágus, aki névtelenséget kívánt
+    hagyni, azt mondta riporterünknek…'
+Chunguang:
+  Name: Tiszta Ragyogás
+  FlavorText: Kérlek, ne állítsd a telítettséget a legmagasabbra. A legalacsonyabb
+    sem fog működni!
+  Description: '|Kihúzáskor|: |Megtisztít| {Value1} manát.'
+Nightmare:
+  Name: Rémálom
+  NonbattleDescription: Mikor összesen {Value1} {SelfName} van a kézben, húzó - és
+    dobó halmokban, |Száműzi| azokat. Utána, {PlayerName} elveszti a játékot.
+  FlavorText: Ébredés után semmilyen részletre nem emlékszem.
+  Description: "Mikor összesen {Value1} {SelfName} van a kézben, húzó - és dobó halmokban,\
+    \ |Száműzi| azokat. Utána, {PlayerName} elveszti a játékot.\nJelenleg {NightmareCount}\
+    \ {SelfName} van a birtokodban."
+Jealousy:
+  Name: Irígység
+  FlavorText: 'Szomszéd kölykök: Cirno'
+BefuddledLife:
+  Name: Zavartság
+  FlavorText: 'A tenguk által fejlesztett mobil hírplatform történetei felkapottak
+    az Emberi Faluban. Sok felhasználó így nyilatkozott: „Elkezdesz lustán görgetni
+    a telefonodon, és mielőtt észrevennéd, vége is van a napnak.”'
+Pressure:
+  Name: Láthatatlan Nyomás
+  Description: '|A forduló végén|: Elveszt {Value1} <sprite="Point" name="Power">
+    erőt.'
+  FlavorText: Yachie Kicchou az érdekeit valaki más érdekeinek állítja be.
+YuyukoMisfortune:
+  Name: Elnyomó Étvágy
+  FlavorText: Gyakran gondolkodom azon, hogy ha valaki elveszíti a „halál képességét”,
+    akkor továbbra is embernek tekinthető-e?
+  Description: '|Míg kézben van|: Mikor {PlayerName} kijátszik egy kártyát, elveszt
+    {Value1} életerőt.'
+Zhukeling:
+  Name: Kilakoltatási Végzés
+  FlavorText: „Kedveletlen vendég vagy, kérlek, gondold végig a tetteid.”
+Psychedelic:
+  Name: Tudatmódosító
+  FlavorText: '"Még mindig álmodom?"'
+  Description: '|A forduló végén|: Elveszt {Value1} életerőt és {Value2} <sprite="Point"
+    name="Power"> erőt ad.'
+AttackX:
+  Name: A Célpont Halála Után Folytasd a Támadást
+  Description: "|Minden elköltött {Mana} manáért|: {Damage} sebzést okoz.\nMikor {SelfName}\
+    \ célpontja legyőzetik, és még mindig van használatlan támadása, folytatja a támadást\
+    \ egy véletlen ellenfélt választva új célpontnak."
+DebugExileDrawDiscard:
+  Name: Száműzd a Húzó- és Dobó Halmokat
+  Description: 'Teszt kártya: |Száműzi| a húzó/dobó halmot.'
+DebugUpgradeAllZone:
+  Name: Felfejleszti az Összes kártyát
+  Description: 'Teszt kártya: Felfejleszti a legfelső {Value1} kártyát a húzó és dobó
+    halmokból.'
+JunkoNightmare:
+  Name: Borzongó Rémálom
+  FlavorText: Valaha az első háromszínű kártya volt.
+  UpgradedDescription: "Válassz legfeljebb {Value2} kártyát.\n{Damage} sebzést okoz\
+    \ minden ellenfélnek {Value1} alkalommal.\n|Száműzi| az összes választott kártyát\
+    \ a kézből. Ugyanannyi |Tisztát| tesz a kézbe."
+  Description: "{Damage} sebzést okoz minden ellenfélnek {Value1} alkalommal.\n|Száműzi|\
+    \ a kezet. Utána, ugyanannyi |Tisztát| tesz a kézbe."
+XiaosanReflect:
+  Name: Ellen-Danmaku
+  Description: "{Shield} |Gátat| ad.\n{Value1} |Tükröződést| ad."
+SuikaDraw:
+  Name: Részeg Onik Gyülekezete
+  Description: Addig húz kártyákat, míg {Value1} kártya nem lesz a kézben.
+ToolRandomTool:
+  Name: Taktikus Walkie-Talkie
+  FlavorText: ' "Itt Pequod, ejtőernyős érkezik!"'
+  Description: "Válassz 1 kártyát {Value1} véletlen |Eszköz| kártya közül és vedd\
+    \ a kézbe. |Másolat| lesz és csak egyszer lehet kijátszani.\n|Korlátozott【{DeckCounter}】|"
+NewsPositive:
+  Name: Jó Hírek
+  Description: "{Value1} <sprite=\"Point\" name=\"Power\"> erőt ad.\n|Korlátozott【{DeckCounter}】|"
+  FlavorText: '[Friss hírek! #Reimu megoldja a problémát#] A rezidens eientei újságírónk
+    arról számolt be, hogy helyi idő szerint este 9 órakor rejtélyes módon ellopták
+    a 11. Holdfővárosi Kiállításon kiállított becses Hourai Ékköves Ágát. A jelentések
+    szerint a Hakurei Szentély Leánya, Reimu Hakurei…'
+LarvaCure:
+  Name: Ellenméreg
+  Description: "Törli {PlayerName} |Mérgét|.\n|Korlátozott【{DeckCounter}】|"
+BlackResidue:
+  Name: Sötét Maradvány
+  Description: '|A forduló végén|: Elveszt {Value1} |Életerőt|.'
+LoveLetter:
+  Name: Szerelmes Levél
+  FlavorText: Nem ér lesni!
+  Description: Add ezt a <color=#eab8bf>Szerelmes Lánynak</color>. Boldog lesz.
+MagicianMeeting:
+  Name: Mágusgyűlés
+  Description: (WIP) 
+StreetArt:
+  Name: Utcai Előadás
+  Description: (WIP) 
+HailWeather:
+  Name: Szélsőséges Időjárás
+  Description: (WIP) 
+DollScry:
+  Name: Titkos Felderítés
+  Description: (WIP) 
+WitchOfLovePotion:
+  Name: Szerelmes Boszorkány
+  Description: (WIP) 
+KillerQueen:
+  Name: Halálkirálynő
+  Description: (WIP) 
+WanderlandAlice:
+  Name: Alice Csodaországban
+  Description: (WIP) 
+SacrificeBlock:
+  Name: Könyörtelen Generáció
+  Description: (WIP) 

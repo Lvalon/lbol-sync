@@ -21,6 +21,9 @@ public class MainMenuPanel : UiPanel
 	private TextMeshProUGUI versionText;
 
 	[SerializeField]
+	private TextMeshProUGUI modText;
+
+	[SerializeField]
 	private TextMeshProUGUI profileNameText;
 
 	[SerializeField]
@@ -37,6 +40,9 @@ public class MainMenuPanel : UiPanel
 
 	[SerializeField]
 	private Button abandonGameButton;
+
+	[SerializeField]
+	private ModListWidget modListWidget;
 
 	[Header("动画组件引用")]
 	[SerializeField]
@@ -70,17 +76,17 @@ public class MainMenuPanel : UiPanel
 	[SerializeField]
 	private Button discordButton;
 
-	private bool shadingAnimate;
+	private bool _shadingAnimate;
 
 	private bool _isLogoState = true;
 
-	private CanvasGroup canvasGroup;
+	private CanvasGroup _canvasGroup;
 
 	private static bool _needSkipLogo;
 
 	public bool IsEarlyAccessShowing => earlyAccessHint.activeSelf;
 
-	public bool IsMainMenuGourp => mainMenuButtonGroup.gameObject.activeSelf;
+	public bool IsMainMenuGroup => mainMenuButtonGroup.gameObject.activeSelf;
 
 	public override PanelLayer Layer => PanelLayer.Bottom;
 
@@ -98,8 +104,14 @@ public class MainMenuPanel : UiPanel
 
 	public void Awake()
 	{
-		canvasGroup = GetComponent<CanvasGroup>();
+		_canvasGroup = GetComponent<CanvasGroup>();
 		versionText.text = VersionInfo.Current.Version;
+		modText.gameObject.SetActive(GameMaster.Modding);
+		if (GameMaster.Modding)
+		{
+			modListWidget.SetText(GameMaster.ModInfos);
+		}
+		modListWidget.gameObject.SetActive(value: false);
 		earlyAccessReturn.onClick.AddListener(() =>
 		{
 			UI_SwitchEarlyAccessHint(isOn: false);
@@ -241,7 +253,7 @@ public class MainMenuPanel : UiPanel
 	protected override void OnHiding()
 	{
 		base.OnHiding();
-		shadingAnimate = false;
+		_shadingAnimate = false;
 	}
 
 	protected override void OnHided()
@@ -249,9 +261,10 @@ public class MainMenuPanel : UiPanel
 		KillLoopTweens();
 	}
 
-	protected void OnDestroy()
+	protected override void OnDestroy()
 	{
 		KillLoopTweens();
+		base.OnDestroy();
 	}
 
 	private void KillLoopTweens()
@@ -266,7 +279,7 @@ public class MainMenuPanel : UiPanel
 
 	private void StartLoopTweens()
 	{
-		if (!(shading1 == null) && !(shading2 == null) && !shadingAnimate)
+		if (!(shading1 == null) && !(shading2 == null) && !_shadingAnimate)
 		{
 			shading1.DOFade(0.6f, 1f).From(0f).SetUpdate(isIndependentUpdate: true);
 			shading1.transform.DOLocalMoveX(1024f, 5f).From(0f).SetLoops(-1)
@@ -276,7 +289,7 @@ public class MainMenuPanel : UiPanel
 			shading2.transform.DOLocalMoveX(1024f, 4f).From(0f).SetLoops(-1)
 				.SetEase(Ease.Linear)
 				.SetUpdate(isIndependentUpdate: true);
-			shadingAnimate = true;
+			_shadingAnimate = true;
 			smoke.GetComponent<RectTransform>().DOAnchorPosX(-5120f, 100f).From(Vector2.zero)
 				.SetLoops(-1)
 				.SetEase(Ease.Linear)

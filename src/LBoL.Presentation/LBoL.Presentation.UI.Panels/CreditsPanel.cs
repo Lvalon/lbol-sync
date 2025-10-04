@@ -5,6 +5,7 @@ using System.Linq;
 using DG.Tweening;
 using LBoL.ConfigData;
 using LBoL.Core;
+using LBoL.Presentation.InputSystemExtend;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -71,7 +72,7 @@ public class CreditsPanel : UiPanel, IInputActionHandler
 		bool flag = false;
 		foreach (string item3 in list2)
 		{
-			if (item3 != null && !item3.EndsWith("(Sketch)") && !item3.EndsWith("(Community)") && item3 != "乌鸦" && item3 != "射命丸文" && item3 != "AliothStudio")
+			if (item3 != null && !item3.EndsWith("(Sketch)") && !item3.EndsWith("(Community)") && item3 != "乌鸦" && item3 != "Ferdy (IFC)" && item3 != "射命丸文" && item3 != "AliothStudio")
 			{
 				if (flag)
 				{
@@ -145,6 +146,10 @@ public class CreditsPanel : UiPanel, IInputActionHandler
 
 	void IInputActionHandler.OnCancel()
 	{
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			AudioManager.Button(1);
+		}
 		returnButton.onClick.Invoke();
 	}
 

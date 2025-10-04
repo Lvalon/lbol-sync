@@ -5,6 +5,7 @@ using System.Linq;
 using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle.Interactions;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
@@ -127,6 +128,10 @@ public class SelectBaseManaPanel : UiPanel<SelectBaseManaPayload>
 					num2 = _baseManaWidgets.Count((SelectBaseManaWidget w) => w.IsSelected);
 					confirmButton.interactable = num2 >= Min && num2 <= Max;
 				};
+				if (i == 0)
+				{
+					selectBaseManaWidget.gameObject.AddComponent<GamepadNavigationOrigin>();
+				}
 				_baseManaWidgets.Add(selectBaseManaWidget);
 			}
 		}

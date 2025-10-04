@@ -220,15 +220,15 @@ BoliPhantom:
   Name: Иллюзии Хакурэй
   FlavorText: '"Трансформация: ёжик."'
 AutoQumobang:
-  Description: "|Когда {SelfName} входит в руку|: {SelfName} |Изгоняется|, затем возьмите\
+  Description: "|Когда {SelfName} входит в руку|: {SelfName} |Изгоняется|, затем берите\
     \ ещё {Value1} {Value1:plural one='карту' other='карты'} следующи{Value2:plural\
     \ one='й' other='е'} {Value2} {Value2:plural one='ход' other='хода'}."
   Name: Яростный жезл очищения
   FlavorText: '"Автономная палочка для изгнания нечисти лишает обыкновенных ведьм
     работы" - газета Бумбуммару, раздел ''Экономика''.'
 Potion:
-  Description: '|Когда попадает в руку|: Добавляет {Mana}, наносит {Damage} урона
-    случайному врагу и |Изгоняется|.'
+  Description: '|Когда попадает в руку|: Даёт {Mana}, наносит {Damage} урона случайному
+    врагу и |Изгоняется|.'
   Name: Нестабильное зелье
   FlavorText: ВНИМАНИЕ! Зелья могут взорваться в любой момент!
 Jiangshen:
@@ -353,18 +353,18 @@ Lijian:
 Dejavu:
   Description: "Положите {Value1:plural one='% карту' other='% карты'} из руки на\
     \ верх стопки добора.\nВозьмите {Value1:plural one='% карту' other='% карты'}.\n\
-    Добавляет {Mana}."
+    Даёт {Mana}."
   Name: Дежавю
   FlavorText: Это тот же черный кот.
 SakuyaSnow:
   Description: "Даёт {Block} |Защиты|.\nДобавляет {Value1:plural one='% |Метательный\
     \ нож|' other='% |Метательных ножа|'} в руку."
-  Name: Зимняя решимость
+  Name: Холодная решимость
   FlavorText: Преданная служанка должна выходить на улицу, даже если там снега по
     пояс.
 CoolMaid:
   Description: "Добавляет {Value1:plural one='% |Метательный нож|' other='% |Метательных\
-    \ ножа|'} в руку.\nДобавляет {Mana}."
+    \ ножа|'} в руку.\nДаёт {Mana}."
   Name: Элегантная горничная
 SakuyaTea:
   Description: "Возьмите {Value1:plural one='% карту' other='% карты'}.\n|Дебют|:\
@@ -433,7 +433,7 @@ SakuyaTwiceAttack:
     \ ножа|'} в стопку сброса."
   Name: Скоростной отскок
 SakuyaWeak:
-  Description: "Накладывает {Value1} |Слабости|.\nДобавляет {Mana}."
+  Description: "Накладывает {Value1} |Слабости|.\nДаёт {Mana}."
   Name: Подавление времени
   FlavorText: Способность замедлять время позволяет как и защищаться от атак, так
     и сохранять продукты свежими.
@@ -442,10 +442,10 @@ DefenseDraw:
     \ карты'}.\n|Когда берётся в руку|: Стоимость этой карты снижается на {Mana}."
   Name: Лунный цикл
 CleanRoom:
-  Description: "Сбросьте карту.\nВозьмите {Value1:plural one='% карту' other='% карты'}.\n\
-    |Улучшите| {Value1:plural one='% случайную карту' other='% случайные карты'} в\
-    \ руке до конца битвы. Если сброшенной картой был |Метательный нож|, |Улучшите|\
-    \ все карты в руке."
+  Description: "Выберите и сбросьте карту.\nВозьмите {Value1:plural one='% карту'\
+    \ other='% карты'}.\n|Улучшите| {Value2:plural one='% случайную карту' other='%\
+    \ случайные карты'} в руке до конца битвы. Если сброшенной картой был |Метательный\
+    \ нож|, |Улучшите| все карты в руке."
   Name: Уборка
 SilverBullet:
   Description: "Наносит {Damage} урона всем врагам.\nПолучите {Block} |Защиты|. Получите\
@@ -481,7 +481,7 @@ MihuanJack:
   Description: В начале вашего хода даёт {Value1} |Всплеска времени|.
   Name: Джек Лудо биле
 LightSpeed:
-  Description: "Наносит {Damage} урона.\nДобавляет {Mana}, если в этом ходу была сброшена\
+  Description: "Наносит {Damage} урона.\nДаёт {Mana}, если в этом ходу была сброшена\
     \ карта."
   Name: Рикошет луча света
 PrivateVision:
@@ -529,11 +529,10 @@ QinglanAttack:
   Name: Приземление кролика
   FlavorText: Похоже, что она телепортировалась в нужное место…
 HatateDiscard:
-  Description: "Сбросьте {Value1:plural one='% карту' other='% карты'}.\nДобавляет\
-    \ {Mana}."
+  Description: "Сбросьте {Value1:plural one='% карту' other='% карты'}.\nДаёт {Mana}."
   Name: Фабрикация новостей
   FlavorText: '"Мариса не была виновницей."'
-  UpgradedDescription: "Сбросьте от {Value1} до {Value2} карт.\nДобавляет {Mana}."
+  UpgradedDescription: "Сбросьте от {Value1} до {Value2} карт.\nДаёт {Mana}."
 GuijiZaoxingYuan:
   Description: "Даёт {Block} |Защиты|.\nНаносит {Damage} урона.\nЭта карта превратится\
     \ в другую |Скульптуру| до конца битвы."
@@ -592,7 +591,7 @@ NitoriUnderWater:
   Name: Водяная пелена
   FlavorText: При нахождении в воде убойная сила даммаку значительно уменьшена.
 ShuimiUnderWater:
-  Description: Добавляет {Mana}, когда эта карта сбрасывается или |Изгоняется|.
+  Description: Даёт {Mana}, когда эта карта сбрасывается или |Изгоняется|.
   Name: Призрак корабля
 GuijiZaoxingHu:
   Description: "Наносит {Damage} урона.\nВозьмите {Value1:plural one='% карту' other='%\
@@ -669,8 +668,8 @@ BailianJingang:
   Name: Укрепление тела
   FlavorText: Также соответствует третьему закону механики Бякурэн.
 Astrology:
-  Description: "|Предскажите| {Scry:plural one='% карту' other='% карты'}.\nВозьмите\
-    \ {Value1:plural one='% карту' other='% карты'}."
+  Description: "|Предскажите| {Scry:plural one='% карту' few='% карты' other='% карт'}.\n\
+    Возьмите {Value1:plural one='% карту' few='% карты' other='% карт'}."
   Name: Астрология
   FlavorText: Звёздное небо Гэнсокё - то же самое, что видят во Внешнем мире?
 DropBook:
@@ -733,9 +732,9 @@ ScryAttack:
   FlavorText: Умение находить Большую Медведицу под ночным небом во Внешнем мире было
     утрачено.
 NightSeeStar:
-  Description: "|Предскажите| {Scry} карты.\nВозьмите {Value1:plural one='% карту'\
-    \ other='% карты'}."
-  Name: Наблюдение за звёздами
+  Description: "|Предскажите| {Scry:plural one='% карту' few='% карты' other='% карт'}.\n\
+    Возьмите {Value1:plural one='% карту' few='% карты' other='% карт'}."
+  Name: Любование звёздами
   FlavorText: Посмотрите на небо вечером, и вы узнаете, что будете есть завтра на
     обед.
 BackOfKnife:
@@ -1308,8 +1307,8 @@ ModuoluoFire:
     name="P">.
   Name: Огонь Эны
 KongMana:
-  Description: "|Изгоните| случайную карту из руки. Вы получите ману, равную стоимости\
-    \ этой карты.\nДобавляет |Радугу| в руку."
+  Description: "|Изгоните| карту из руки. Вы получите ману, равную стоимости этой\
+    \ карты.\nДобавляет |Радугу| в руку."
   Name: Расплавление
   DetailText: '|Неиграбельные Несчастья| и Статусы имеют скрытую цену в мане, определяемую
     их редкостью.'
@@ -1349,7 +1348,7 @@ ToolBlock:
   Description: "Даёт {Block} |Защиты|.\n|Кол-во использований [{DeckCounter}]|"
   Name: Щит спецназа
 ToolAttack:
-  Description: "Наносит {Damage} урона.\n|Кол-во использований [{DeckCounter}]|"
+  Description: "Наносит {Damage} урона атакой.\n|Кол-во использований [{DeckCounter}]|"
   Name: Водяной пистолет
 ToolVulnerable:
   Description: "Накладывает {Value1} |Уязвимости|.\n|Кол-во использований [{DeckCounter}]|"
@@ -1580,9 +1579,9 @@ TrueMoon:
     \ Даёт {Mana}.|"
 GrimoireStudy:
   Description: "Отнимает {Value2} здоровья.\nДобавляет {Value1} случайн{Value1:plural\
-    \ one='ую карту' other='ых карт'} в руку. {Value1:plural one='Она' other='Они'}\
-    \ |временно сто{Value1:plural one='ит' other='ят'}| {Mana} и {Value1:plural one='получает'\
-    \ other='получают'} |Изгнание| и |Эфирность|."
+    \ one='ую карту' few='ых карты' other='ых карт'} в руку. {Value1:plural one='Она'\
+    \ other='Они'} |временно сто{Value1:plural one='ит' other='ят'}| {Mana} и {Value1:plural\
+    \ one='получает' other='получают'} |Изгнание| и |Эфирность|."
   Name: Изучение гримуара
   FlavorText: '"Позвольте мне сначала проверить слабые места этого монстра..."'
   DetailText: '{SelfName} не может быть создан.'
@@ -1740,7 +1739,7 @@ FlanBlack:
   Name: Демонетизация
 Zhulianshen:
   Description: "Даёт {Block} |Защиты|.\nДаёт {Value1} |Отвода|."
-  Name: Верёвка горного бога
+  Name: Благословение горного бога
 YuyukoSing:
   Description: "Наносит {Damage} урона.\nЭту карту можно |улучшать| неограниченное\
     \ количество раз."
@@ -1847,8 +1846,8 @@ QiqingYishi:
   Name: Молитва о солнечном свете
   FlavorText: 'Лучший способ победить каракасу обакэ.'
 ChunseXiaojing:
-  Description: "Добавляет {Mana}.\nВозьмите {Value1:plural one='% карту' other='%\
-    \ карты'}.\n|Перерасход| {Value2}."
+  Description: "Даёт {Mana}.\nВозьмите {Value1:plural one='% карту' other='% карты'}.\n\
+    |Перерасход| {Value2}."
   Name: Тропа весенних цветов
 SenluoJiejie:
   Description: "Даёт {Shield} |Барьера|\nВ начале следующего хода {PlayerName:g},\
@@ -2162,7 +2161,7 @@ VampireHunter:
 SakuyaGoOut:
   Name: Подготовка к поездке
   Description: "Возьмите {Value1:plural one='% карту' other='% карты'}.\nСбросьте\
-    \ {Value1:plural one='% карту' other='% карты'}.\nДобавляет {Mana}."
+    \ {Value1:plural one='% карту' other='% карты'}.\nДаёт {Mana}."
   FlavorText: Одежда делает людей. Костюм горничной делает горничных.
 SakuyaFuneral:
   Name: Преждевременное погребение
@@ -2275,7 +2274,7 @@ OptBottom:
   FlavorText: Не удивительно, что это был сюрприз.
 Opt:
   Description: "Посмотрите верхнюю карту стопки добора. Вы можете положить её в низ\
-    \ стопки добора.\nВозьмите карту.\nДобавляет {Mana}."
+    \ стопки добора.\nВозьмите карту.\nДаёт {Mana}."
   Name: По тонкому льду
   FlavorText: Только представьте, если бы Драгоценная ветвь Хорая была у Чирно…
 BlueRose:
@@ -2760,7 +2759,7 @@ PeaceEndTurn:
     \ стопки сброса и верните их в руку. |Оставьте| {Value1:plural one='её' other='их'}\
     \ в руке.\nВойти в |Покой|.\nЗакончите ход."
 TheHermit:
-  UpgradedDescription: "|Предсказать| {Scry} карт{Value1:plural one='у' few='ы' other=''}.\n\
+  UpgradedDescription: "|Предсказать| {Scry} карт{Scry:plural one='у' few='ы' other=''}.\n\
     |Улучшить| верхнюю карту стопки добора.\nДаёт {Mana}.\n|В Фуге|: {SelfName} стоит\
     \ <sprite=\"ManaSprite\" name=\"0\">."
   Name: 'Таро: Отшельник'
@@ -2842,7 +2841,7 @@ AncestorDream:
 KoishiWake:
   Description: "|В Страсти|: Разыграйте |Атаку-продолжение|.\n|В Покое|: Даёт {Shield}\
     \ |Барьера|.\n|В Фуге|: Даёт ещё {Value1} использовани{Value1:plural one='е' other='я'}\
-    \ карт в |Фуге|,{SelfName} |Изгоняется|."
+    \ карт в |Фуге|, при этом {SelfName} |Изгоняется|."
   FlavorText: '"Так где это я?"'
   Name: Ментальная перезагрузка
 YaoguaiLaser:
@@ -2882,7 +2881,8 @@ KoishiDna:
     \ этот эффект сейчас."
 TheFool:
   Name: 'Таро: Шут'
-  Description: "|Предсказать| {Scry} карт.\nРазыграть верхнюю карту колоды добора."
+  Description: "|Предсказать| {Scry} карт{Scry:plural one='у' few ='ы' other=''}.\n\
+    Разыграть верхнюю карту стопки добора."
 FollowAttackFiller:
   Name: Динь-динь
   Description: Наносит {Damage} урона.
@@ -3195,7 +3195,7 @@ YoumuHybrid:
     \ <sprite=\"ManaSprite\" name=\"G\">|: Даёт {Value2} |Уворота|."
 HatateShot:
   Name: Панорама в прицеле
-  Description: "Даёт {Block} |Защиты|.\nЗа каждую имеющуюся ману, |Защита| карты увеличена\
+  Description: "Даёт {Block} |Защиты|.\nЗа каждую имеющуюся ману |Защита| карты увеличена\
     \ на {Value1}. (Итого: {Special} |Защиты|)"
 SunflowerDefense:
   Name: Солнечный сад
@@ -3391,7 +3391,7 @@ KoishiMana:
   Name: Подземная роза
   Description: "Наносит {Damage} урона всем врагам.\nДаёт {Mana}."
 SelfControl:
-  Name: Самоконтроль
+  Name: Самодостаточность
   ExtraDescription1: Войти в |Страсть|.
   ExtraDescription2: Войти в |Покой|.
   Description: "|Выбор|: Войти в |Страсть| или |Покой|.\nВ конце хода {PlayerName:g}\
@@ -3399,8 +3399,8 @@ SelfControl:
     \ если она в |Покое|."
 KoishiPlayDiscard:
   Description: "Выберите до {Value1} карт{Value1:plural one='ы' other=''} из стопки\
-    \ сброса и разыграйте их как |Продолжения|.\nЛюбая выбранная карта, не имеющая\
-    \ |Продолжение|, будет |Изгнана|."
+    \ сброса и разыграйте {Value1:plural one='её' other='их'} как |Продолжения|.\n\
+    Любая выбранная карта, не имеющая |Продолжение|, будет |Изгнана|."
   Name: Философия презираемых
   DetailText: Если выбрана |Неиграбельная| карта, она не разыгрывается и не |Изгоняется|.
 DebugPlaySelectCard:
@@ -3443,7 +3443,7 @@ KoishiDnaAttack:
   Description: Наносит {Damage} урона.
 KoishiDance:
   Name: Танец шипов
-  Description: "Даёт {Block} |Защиты|.\nНаносит {Damage} урона всем врагам.\nПроизведите\
+  Description: "Даёт {Block} |Защиты|.\nНаносит {Damage} урона всем врагам.\nРазыграть\
     \ |Атаку-продолжение|."
 KoishiUltimate:
   Name: Явление Истинного Я
@@ -3463,3 +3463,44 @@ ShiningPotion:
   Name: Светящийся гриб
   Description: "Даёт {Block} |Защиты|.\nДобавляет |Нестабильное зелье| в стопку добора.\n\
     |Перегрузка {Value2}|: Вместо одного добавить {Value1}."
+DayaojingTdm:
+  Name: Дайёсэй, помощница-мороженщица
+  ExtraDescription1: "{FriendA}Добавляет {Value1} |{Value1:plural one='Мороженое Туманного\
+    \ озера' other='Мороженых Туманного озера'}| в руку."
+  ExtraDescription3: '{FriendU}Даёт {Value2} |Ледяной брони|. Эффект увеличен на значение
+    |Единства|, что имеет {SelfName}.'
+  FlavorText: '"Приготовься! Сейчас я начну кидать в тебя снежки!"'
+  Description: '{FriendP}Наносит {Damage} урона атакой случайному врагу.'
+  UpgradedExtraDescription1: "{FriendA}Добавляет {Value1} |{Value1:plural one='Мороженое\
+    \ Туманного озера' other='Мороженых Туманного озера'}| в руку.\nОдно из этих |Мороженых\
+    \ Туманного озера| |Улучшается|."
+SnowconeTdm:
+  Name: Мороженое Туманного озера
+  FlavorText: '"Фу... Что это за вкус?! Это не похоже на чернику!"'
+  Description: "Наносит {Damage} урона. Накладывает |Холод| при прямом попадании.\n\
+    Когда используется на противнике в первый раз, даёт {Value1} <sprite=\"Point\"\
+    \ name=\"Gold\">."
+MagicianMeeting:
+  Name: Сборище магов
+  Description: (WIP) 
+HailWeather:
+  Name: Темпераментный град
+  Description: '{WIP} '
+DollScry:
+  Name: Незаметный разведчик
+  Description: '{WIP} '
+WitchOfLovePotion:
+  Name: Ведьма-любительница зелий
+  Description: '{WIP} '
+KillerQueen:
+  Name: Королева-убийца
+  Description: '{WIP} '
+WanderlandAlice:
+  Name: Алиса в Стране Чудес
+  Description: '{WIP} '
+StreetArt:
+  Name: Искусство улиц
+  Description: (WIP) 
+SacrificeBlock:
+  Name: Безжалостность
+  Description: '{WIP} '

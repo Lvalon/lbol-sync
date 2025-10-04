@@ -13,6 +13,7 @@ using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
@@ -50,6 +51,9 @@ public class GameResultPanel : UiPanel<GameResultData>
 
 	[SerializeField]
 	private Image shadow;
+
+	[SerializeField]
+	private CanvasGroup BottomRoot;
 
 	[Header("计分详情组件")]
 	[SerializeField]
@@ -228,6 +232,10 @@ public class GameResultPanel : UiPanel<GameResultData>
 			_returnVisible = value;
 			returnButton.gameObject.SetActive(value);
 			tabToggleRoot.gameObject.SetActive(value);
+			if (value)
+			{
+				EventSystem.current.SetSelectedGameObject(returnButton.gameObject);
+			}
 		}
 	}
 
@@ -255,56 +263,66 @@ public class GameResultPanel : UiPanel<GameResultData>
 		levelUpBgButton.onClick.AddListener(() =>
 		{
 			levelUpRoot.gameObject.SetActive(value: false);
+			BottomRoot.interactable = true;
+			EventSystem.current.SetSelectedGameObject(returnButton.gameObject);
 		});
 		tabDetail.onClick.AddListener(() =>
 		{
-			DOTween.Sequence().AppendCallback(() =>
+			if (!levelUpRoot.gameObject.activeInHierarchy)
 			{
-				detailRoot.transform.localScale = Vector3.one;
-				detailRoot.gameObject.SetActive(value: true);
-				tabDetail.interactable = false;
-				tabFold.interactable = false;
-				tabFold.GetComponent<CanvasGroup>().alpha = 0f;
-				tabFold.gameObject.SetActive(value: true);
-			}).Join(tabToggleRoot.GetComponent<RectTransform>().DOAnchorPosY(-800f, 0.6f))
-				.Join(expRoot.DOFade(0f, 0.4f))
-				.Join(expRoot.transform.DOScaleY(0f, 0.6f))
-				.Join(detailRoot.DOFade(1f, 0.4f))
-				.Join(tabDetail.GetComponent<CanvasGroup>().DOFade(0f, 0.4f))
-				.Join(tabFold.GetComponent<CanvasGroup>().DOFade(1f, 0.4f))
-				.OnComplete(() =>
+				DOTween.Sequence().AppendCallback(() =>
 				{
-					tabDetail.gameObject.SetActive(value: false);
-					tabFold.interactable = true;
-					expRoot.gameObject.SetActive(value: false);
-				})
-				.SetLink(gameObject)
-				.SetUpdate(isIndependentUpdate: true);
+					EventSystem.current.SetSelectedGameObject(null);
+					detailRoot.transform.localScale = Vector3.one;
+					detailRoot.gameObject.SetActive(value: true);
+					tabDetail.interactable = false;
+					tabFold.interactable = false;
+					tabFold.GetComponent<CanvasGroup>().alpha = 0f;
+					tabFold.gameObject.SetActive(value: true);
+				}).Join(tabToggleRoot.GetComponent<RectTransform>().DOAnchorPosY(-800f, 0.6f))
+					.Join(expRoot.DOFade(0f, 0.4f))
+					.Join(expRoot.transform.DOScaleY(0f, 0.6f))
+					.Join(detailRoot.DOFade(1f, 0.4f))
+					.Join(tabDetail.GetComponent<CanvasGroup>().DOFade(0f, 0.4f))
+					.Join(tabFold.GetComponent<CanvasGroup>().DOFade(1f, 0.4f))
+					.OnComplete(() =>
+					{
+						tabDetail.gameObject.SetActive(value: false);
+						tabFold.interactable = true;
+						expRoot.gameObject.SetActive(value: false);
+					})
+					.SetLink(gameObject)
+					.SetUpdate(isIndependentUpdate: true);
+			}
 		});
 		tabFold.onClick.AddListener(() =>
 		{
-			DOTween.Sequence().AppendCallback(() =>
+			if (!levelUpRoot.gameObject.activeInHierarchy)
 			{
-				expRoot.transform.localScale = Vector3.one;
-				expRoot.gameObject.SetActive(value: true);
-				tabDetail.interactable = false;
-				tabFold.interactable = false;
-				tabDetail.GetComponent<CanvasGroup>().alpha = 0f;
-				tabDetail.gameObject.SetActive(value: true);
-			}).Join(tabToggleRoot.GetComponent<RectTransform>().DOAnchorPosY(0f, 0.6f))
-				.Join(expRoot.DOFade(1f, 0.4f))
-				.Join(detailRoot.transform.DOScaleY(0f, 0.6f))
-				.Join(detailRoot.DOFade(0f, 0.4f))
-				.Join(tabDetail.GetComponent<CanvasGroup>().DOFade(1f, 0.4f))
-				.Join(tabFold.GetComponent<CanvasGroup>().DOFade(0f, 0.4f))
-				.OnComplete(() =>
+				DOTween.Sequence().AppendCallback(() =>
 				{
-					tabFold.gameObject.SetActive(value: false);
-					tabDetail.interactable = true;
-					detailRoot.gameObject.SetActive(value: false);
-				})
-				.SetLink(gameObject)
-				.SetUpdate(isIndependentUpdate: true);
+					EventSystem.current.SetSelectedGameObject(null);
+					expRoot.transform.localScale = Vector3.one;
+					expRoot.gameObject.SetActive(value: true);
+					tabDetail.interactable = false;
+					tabFold.interactable = false;
+					tabDetail.GetComponent<CanvasGroup>().alpha = 0f;
+					tabDetail.gameObject.SetActive(value: true);
+				}).Join(tabToggleRoot.GetComponent<RectTransform>().DOAnchorPosY(0f, 0.6f))
+					.Join(expRoot.DOFade(1f, 0.4f))
+					.Join(detailRoot.transform.DOScaleY(0f, 0.6f))
+					.Join(detailRoot.DOFade(0f, 0.4f))
+					.Join(tabDetail.GetComponent<CanvasGroup>().DOFade(1f, 0.4f))
+					.Join(tabFold.GetComponent<CanvasGroup>().DOFade(0f, 0.4f))
+					.OnComplete(() =>
+					{
+						tabFold.gameObject.SetActive(value: false);
+						tabDetail.interactable = true;
+						detailRoot.gameObject.SetActive(value: false);
+					})
+					.SetLink(gameObject)
+					.SetUpdate(isIndependentUpdate: true);
+			}
 		});
 		levelUpRoot.gameObject.SetActive(value: false);
 		foreach (CardWidget levelUpCard in levelUpCards)
@@ -490,6 +508,7 @@ public class GameResultPanel : UiPanel<GameResultData>
 		{
 			ResultVisible = true;
 			skipButton.gameObject.SetActive(value: true);
+			EventSystem.current.SetSelectedGameObject(skipButton.gameObject);
 		});
 		sequence.Append(resultTitle.DOFade(1f, 0.5f).From(0f));
 		sequence.AppendInterval(0.5f);
@@ -726,9 +745,28 @@ public class GameResultPanel : UiPanel<GameResultData>
 		}
 		GameMaster.RevealExhibit(exhibit?.Id);
 		levelUpRoot.gameObject.SetActive(value: true);
+		BottomRoot.interactable = false;
+		EventSystem.current.SetSelectedGameObject(levelUpExhibit.exhibitWidget.gameObject);
 		foreach (ParticleSystem levelUpParticle in levelUpParticles)
 		{
 			levelUpParticle.Stop(withChildren: true, ParticleSystemStopBehavior.StopEmittingAndClear);
 		}
+	}
+
+	public bool OnInputCancel()
+	{
+		if (levelUpRoot.gameObject.activeInHierarchy)
+		{
+			levelUpBgButton.onClick?.Invoke();
+		}
+		else if (ReturnVisible)
+		{
+			returnButton.onClick.Invoke();
+		}
+		else
+		{
+			skipButton.onClick.Invoke();
+		}
+		return true;
 	}
 }

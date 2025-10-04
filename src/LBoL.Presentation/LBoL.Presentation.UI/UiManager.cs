@@ -664,7 +664,7 @@ public sealed class UiManager : MonoBehaviour
 	{
 		if (!HoveringRightClickInteractionElements)
 		{
-			TryGetInputHandler().OnRightClickCancel();
+			TryGetInputHandler()?.OnRightClickCancel();
 		}
 	}
 }

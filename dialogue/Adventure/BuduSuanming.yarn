@@ -15,7 +15,7 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Budu>>
 <<lEnemyName Budu>>
-"I can help divine your ultimate foe, or what destiny may befall you next." #line:0b3de88
+"Friends, foes, or even what the true culprit has in store for you. My fortune telling can predict it all." #line:0b3de88
 <<lEnemyName Budu>>
 "Since you're helping out Gensokyo, Miss {getPlayerShortName()}, I'll give you a little discount." #line:07e5e51
 <<optionTooltip 1 "Explain.Title" "Explain.SaveWhenSelect">>
@@ -29,7 +29,7 @@ title: Main
     <<saveAndJump Seija>>
 -> [Leave] Nothing happens. #line:028834f
     <<lPlayerName>>
-    "What are you talking about?" #line:010d2bd
+    "I'm afraid I have no idea what you're talking about." #line:010d2bd
 ===
 
 title: Boss
@@ -38,18 +38,18 @@ title: Boss
 <<consumeMoney {$money}>>
 <<uiSound Bought>>
 <<lEnemyName Budu>>
-"You'll be fighting {$bossName}." #line:0b5f8ae
+"You will be fighting {$bossName}." #line:0b5f8ae
 <<if $bossId == "Sanae">>
     <<lEnemyName Budu>>
-    "Her abilities are quite comprehensive. Take care not to drag the fight on too long." #line:0abc92c
+    "Her abilities are pretty well-rounded. Try not to drag on the fight for too long." #line:0abc92c
 <<endif>>
 <<if $bossId == "Remilia">>
     <<lEnemyName Budu>>
-    "She'll limit the number of cards you can play. Be sure to bring some high-cost cards." #line:0c5922a
+    "She'll limit the number of cards you can play. Time to bring out all the high-cost cards." #line:0c5922a
 <<endif>>
 <<if $bossId == "Junko">>
     <<lEnemyName Budu>>
-    "She'll purify your mana. Bring cards that only have a generic mana cost, or find a way to gain Philosopher's Mana, since it can't be purified." #line:055e092
+    "She'll purify your mana. Bring cards that only have a generic mana cost, or find a way to gain Philosopher's Mana since it can't be purified." #line:055e092
 <<endif>>
 <<jump End>>
 ===
@@ -60,18 +60,18 @@ title: FirstAdventure
 <<consumeMoney {$money}>>
 <<uiSound Bought>>
 <<lEnemyName Budu>>
-"You'll meet {$hostName}." #line:0607cc8
+"You will encounter {$hostName}." #line:0607cc8
 <<if $hostId == "Doremy">>
     <<lEnemyName Budu>>
-    "She'll help you uncover the true culprit. Those exhibits from the outside world won't be necessary." #line:0d00686
+    "She'll help you uncover the true culprit. Those exhibits from the Outside World won't be necessary anymore." #line:0d00686
 <<endif>>
 <<if $hostId == "Miyoi">>
     <<lEnemyName Budu>>
-    "If you have a way to deal with the drunkenness, you'll earn lots of money if you have a drinking contest." #line:07f3e64
+    "If you can deal with being drunk, it's not a bad idea to participate in a drinking contest for huge sums of money." #line:07f3e64
 <<endif>>
 <<if $hostId == "Toyohime">>
     <<lEnemyName Budu>>
-    "Eating peaches is a solid choice. If there are some cards you use frequently, you might want to consider letting her purify them. Of course, only if it's beneficial to you." #line:088d295
+    "Eating peaches is a solid choice. If you have cards you need to play several times, consider letting her purify them if it won't hamper their performance." #line:088d295
 <<endif>>
 <<jump End>>
 ===
@@ -82,22 +82,22 @@ title: Seija
 <<consumeMoney {$money}>>
 <<uiSound Bought>>
 <<lEnemyName Budu>>
-"Her first item is {$seijaItemName}." #line:02c2c1f
+"Her first item will be {$seijaItemName}." #line:02c2c1f
 <<if $seijaItem == "Shendeng">>
     <<lEnemyName Budu>>
-    "It will impose a negative status on you. Be careful to prepare medical equipment; or ask Keine for a magic item." #line:07e0edb
+    "It'll impose negative statuses on you, so make sure to stock up on recovery items. You can try asking Keine for one of her treasures, too." #line:07e0edb
 <<endif>>
 <<if $seijaItem == "HolyGrail">>
     <<lEnemyName Budu>>
-    "It takes away all your non-Shining exhibits. Don't buy exhibits unless they take effect on the first turn." #line:0062be2
+    "It'll take away all your non-Shining exhibits, so don't buy exhibits from Takane unless they take effect on the first turn." #line:0062be2
 <<endif>>
 <<if $seijaItem == "SihunYu">>
     <<lEnemyName Budu>>
-    "It will attract more and more enemies. Be prepared with some danmaku that deals damage to all enemies!" #line:0d65829
+    "It'll attract stronger and stronger enemies, so have an attack or two that damages multiple enemies at the ready." #line:0d65829
 <<endif>>
 <<if $seijaItem == "MadokaBow">>
     <<lEnemyName Budu>>
-    "It will add Pure Radiances to your deck. Be prepared to remove those cards!" #line:054b5d4
+    "It'll add Pure Radiances into your deck, so you probably should have some way to get rid of them." #line:054b5d4
 <<endif>>
 <<jump End>>
 ===

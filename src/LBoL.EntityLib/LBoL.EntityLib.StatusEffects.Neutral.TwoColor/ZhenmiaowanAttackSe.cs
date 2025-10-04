@@ -32,7 +32,7 @@ public sealed class ZhenmiaowanAttackSe : StatusEffect
 		HandleOwnerEvent(Battle.CardsAddedToExile, OnAddCard);
 		HandleOwnerEvent(Battle.CardsAddedToDrawZone, OnAddCardToDraw);
 		HandleOwnerEvent(Battle.CardTransformed, OnCardTransformed);
-		ReactOwnerEvent(Owner.TurnEnding, OnOwnerTurnEnding);
+		ReactOwnerEvent(Owner.TurnEnded, OnOwnerTurnEnded);
 	}
 
 	protected override void OnRemoved(Unit unit)
@@ -119,7 +119,7 @@ public sealed class ZhenmiaowanAttackSe : StatusEffect
 		return flag;
 	}
 
-	private IEnumerable<BattleAction> OnOwnerTurnEnding(UnitEventArgs args)
+	private IEnumerable<BattleAction> OnOwnerTurnEnded(UnitEventArgs args)
 	{
 		yield return new RemoveStatusEffectAction(this);
 	}

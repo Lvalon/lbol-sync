@@ -36,6 +36,11 @@ UI:
   SpellUntitled: '«{0}»'
   Skip: Пропуск
   SkipHint: '{0} для пропуска'
+  Gamepad:
+    SelectBaseMana: Выбор
+    SelectAllSameColorBaseMana: Выбор одного цвета
+    OpenCardDetail: Подробно
+    PlayCard: Розыгрыш
 MainMenu:
   Setting: Настройки
   LifeData: Статистика
@@ -57,11 +62,27 @@ MainMenu:
   DeleteNo: Отменить
   RestoreGame: Продолжить поход
   ExitGame: Выйти из игры
-  InputName: Введите имя
+  InputName: Пожалуйста, введите имя архива
   StartDate: Дата начала
   PlayedTime: Время игры
   LastPlayed: Последняя игра
   EmptyProfile: Пустой слот
+  RandomNames:
+  - Проходящая фантазия
+  - Наблюдатель Вечной Ночи
+  - Багровая Луна
+  - Танец бабочки в Аду
+  - Слуга дворца Ли Хэ
+  - Блуждание в Бамбуковом лесу
+  - Беглянка с Луны
+  - Вернувшийся с другой стороны
+  - Сердцебиение из-под земли
+  - Лунный кролик Вечного дворца
+  - Ужинающее чудовище
+  - Хранительница чар
+  - Посланник-небожитель
+  - Грабитель Пещеры Дракона
+  - Репортёр-стажёр тэнгу
 Game:
   Difficulty: Сложность
   Deck: Колода
@@ -89,7 +110,7 @@ Game:
   ActualOrder: Фактический порядок
   RarityOrder: Редкость
   TypeOrder: Тип
-  Achievement: Достижение
+  Achievement: Достижения
   ManaAmountOrder: Цена
   IndexOrder: Коллекция
   Passive:  Пассивный 
@@ -142,7 +163,7 @@ StartGame:
     \ фиксированных противников\nНекоторые \"Дружеские встречи\" запрещены"
   FreeDescription: "Играйте за своего любимого персонажа\nОтключает большую часть\
     \ сюжетных диалогов\nОткрывает все \"Дружеские встречи\""
-  NoStoryMode: "Режим истории не готов.\nПожалуйста, ждите обновлений игры."
+  NoStoryMode: "Режим истории доступен только за Хакурэй Рэйму."
   SkillSpellCard: Спелл-карта {0} <sprite="Point" name="Power">
   ClearNormal: Пройдено
   ClearTrue: Полностью пройдено
@@ -171,6 +192,7 @@ StartGame:
     \ не нужна моя помощь? Пф-ф!"
   NotShowRandomResultTitle: Судьба неизвестна
   JadeBoxSelectedCount: Выбрано {0}/{1}
+  StoryModeNotReady: Сюжетный режим находится в стадии доработки.
 Museum:
   Rarity: Редкость
   ManaCost: Цена маны
@@ -211,7 +233,7 @@ Museum:
   AllCards: Все карты
   Revealed: Увиденные
   UnRevealed: Невиданные
-  RevealDescription: "Достаточно увидеть карту, чтобы она добавилась в \"Виденные\"\
+  RevealDescription: "Достаточно увидеть карту, чтобы она добавилась в \"Увиденные\"\
     .\nНе важно, была ли она не выбрана в награду или не куплена."
 Setting:
   Main: Основные
@@ -567,8 +589,6 @@ MessageDialog:
     \ об обновлениях следите за новостями игры в Steam.\n\nСообщить о найденных ошибках\
     \ или дать отзыв об игре вы можете в сообществе Steam или на официальном сервере\
     \ в Discord."
-  GamepadUnfinishedText: Управление с помощью геймпада находится в состоянии разработки.
-  GamepadUnfinishedSubText: На данный момент этот режим не рекомендуется к использованию.
 Cards:
   UnUpgradable: Не может быть улучшена
   UpgradeTips: Выберите карту для улучшения
@@ -584,6 +604,19 @@ Cards:
   RemoveDialog: Удалить эту карту?
   TransformTips: Выберите карту для изменения
   NotInPool: Не входит в пул |карт в награду|
+  PackName: Набор
+  PackDisabledSuffix: (Отключено)
+  PackSwitchDescription: "Может быть включен только для следующего похода.\nНе повлияет\
+    \ на текущий активный поход.\n\nКаждый набор может включать одну или несколько\
+    \ карт, что будут отображены здесь.\nОднако, так как в игре есть лишь один тестовый\
+    \ набор с одной картой, интерфейс находится в доработке."
+  PackNone: Нет
+  PackTooltip: '{0}{1}'
+  PackEnabledSuffix: (Включено)
+  PackEnabled: Включено
+  PackDisabled: Отключено
+  PackTitle: Включенные наборы
+  PackSwitchTitle: Переключить набор.
 ManaSelect:
   Title: Выберите тип маны
 ErrorChat:
@@ -830,7 +863,7 @@ History:
   Mana: Мана
   Exhibit: 'Экспонаты: {0}'
   Card: 'Карты: {0}'
-  Puzzles: '{0} заданий'
+  Puzzles: '{0} {1} заданий'
   StatsSegment: '{0}: {1}'
   PlayedTime: 'Время игры: {0}'
   AutoSeed: Случайно зерно
@@ -897,3 +930,6 @@ Lifetime:
   NoDataHint: До обновления v1.3.15 эти данные не записывались.
 SelectCard:
   DreamCardsToHand: 'Сон: выберите и положите карту в руку'
+Mod:
+  PlayingMod: Игровая модификация
+  ModList: Лист модификаций

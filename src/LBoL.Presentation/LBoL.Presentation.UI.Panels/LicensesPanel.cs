@@ -1,5 +1,7 @@
 using Cysharp.Threading.Tasks;
+using LBoL.Core;
 using LBoL.Core.Helpers;
+using LBoL.Presentation.InputSystemExtend;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -48,6 +50,10 @@ public class LicensesPanel : UiPanel, IInputActionHandler
 
 	void IInputActionHandler.OnCancel()
 	{
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			AudioManager.Button(1);
+		}
 		Hide();
 	}
 }

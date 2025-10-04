@@ -48,6 +48,7 @@ public sealed class XuanwuRavine : NormalStageBase
 			"Tianzi",
 			"Yuyuko"
 		};
+		StoryBossId = "Long";
 		FirstAdventurePool = new UniqueRandomPool<Type>
 		{
 			typeof(PatchouliPhilosophy),

@@ -47,10 +47,10 @@ public sealed class AllStations : Stage
 
 	public override Exhibit GetShopExhibit(bool shopOnly)
 	{
-		if (!GameRun.Player.HasExhibit<SunhuaiHufu>() && EnsureExhibit)
+		if (!GameRun.Player.HasExhibit<Shoubiao>() && EnsureExhibit)
 		{
 			EnsureExhibit = false;
-			return Library.CreateExhibit<SunhuaiHufu>();
+			return Library.CreateExhibit<Shoubiao>();
 		}
 		return base.GetShopExhibit(shopOnly);
 	}

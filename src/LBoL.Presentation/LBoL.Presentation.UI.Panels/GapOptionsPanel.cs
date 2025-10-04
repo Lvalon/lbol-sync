@@ -10,6 +10,7 @@ using LBoL.Core.GapOptions;
 using LBoL.Core.Randoms;
 using LBoL.Core.Stations;
 using LBoL.EntityLib.Exhibits.Common;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
 using UnityEngine;
@@ -104,6 +105,10 @@ public class GapOptionsPanel : UiPanel<GapStation>
 			}
 			gapOptionWidget.transform.DOLocalMove(vector2, 1f).From(vector2 - new Vector3(4000f, 0f, 0f)).SetEase(Ease.OutCubic);
 			gapOptionWidget.transform.SetAsFirstSibling();
+			if (num == 0)
+			{
+				gapOptionWidget.gameObject.AddComponent<GamepadNavigationOrigin>();
+			}
 		}
 	}
 

@@ -18,12 +18,14 @@ using LBoL.Core.Units;
 using LBoL.EntityLib.Adventures;
 using LBoL.Presentation.Environments;
 using LBoL.Presentation.I10N;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.Dialogs;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using LBoL.Presentation.Units;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Yarn;
 
@@ -53,13 +55,41 @@ public class VnPanel : UiPanel
 		}
 	}
 
-	private class ProtraitSlot
+	private class PortraitSlot
 	{
+		private const float X = 50f;
+
+		private const float X2 = 200f;
+
+		private const float Y = 50f;
+
 		private PortraitGroup _portraits;
+
+		public const float TweenTime = 0.15f;
+
+		private const float StartTime = 0.3f;
+
+		public Sequence Seq;
+
+		public Transform Root { get; }
+
+		public Transform Parent { get; }
 
 		public Image Image { get; }
 
 		public string Name { get; }
+
+		public string CharacterName { get; set; }
+
+		private Vector3 DefaultRootPosition { get; }
+
+		private Vector3 DefaultImagePosition { get; }
+
+		private Vector3 DarkPosition => DefaultRootPosition + (IsLeft ? new Vector3(-50f, -50f) : new Vector3(50f, -50f));
+
+		private Vector3 StartPosition => DefaultRootPosition + (IsLeft ? new Vector3(-200f, -50f) : new Vector3(200f, -50f));
+
+		private bool IsLeft { get; }
 
 		public bool IsActive
 		{
@@ -73,17 +103,67 @@ public class VnPanel : UiPanel
 			}
 		}
 
-		public ProtraitSlot(Image i, string n)
+		private static List<string> RightLookCharacters => new List<string> { "Reimu", "Cirno", "Koishi" };
+
+		public bool IsHighlight { get; set; }
+
+		public PortraitSlot(Transform root, string n)
 		{
-			Image = i;
+			Root = root;
+			Parent = root.parent;
+			Image = root.GetChild(0).GetComponent<Image>();
+			if (!Image)
+			{
+				Debug.LogError("PortraitSlot:" + n + " has no image.");
+			}
 			Name = n;
+			DefaultRootPosition = root.localPosition;
+			DefaultImagePosition = Image.transform.localPosition;
+			IsLeft = n.ToLower().StartsWith('l');
 		}
 
-		public void Load(string portraitName, string defaultSprite)
+		public IEnumerator Load(string portraitName, string defaultSprite)
 		{
+			CharacterName = portraitName;
 			_portraits = PortraitGroup.Load(portraitName);
 			Image.sprite = Get(defaultSprite);
-			IsActive = Get(defaultSprite) != null;
+			IsActive = Get(defaultSprite);
+			Image.transform.localPosition = DefaultImagePosition + CharaSpriteOffset(CharacterName, defaultSprite);
+			bool flag = IsLeft ^ RightLookCharacters.Contains(portraitName);
+			Image.transform.localScale = (flag ? new Vector3(-1f, 1f, 1f) : Vector3.one);
+			return Start();
+		}
+
+		private Vector3 CharaSpriteOffset(string characterName, string spriteName)
+		{
+			(int, int) tuple = (0, 0);
+			(int, int) tuple2;
+			switch (characterName)
+			{
+			case "Sanyue":
+			{
+				(int, int) tuple3;
+				if (spriteName == "Luna")
+				{
+					tuple3 = (0, -100);
+				}
+				else
+				{
+					tuple3 = ((!(spriteName == "Star")) ? tuple : (0, -200));
+				}
+				tuple2 = tuple3;
+				break;
+			}
+			case "Sanae":
+			case "Seija":
+				tuple2 = (0, -50);
+				break;
+			default:
+				tuple2 = tuple;
+				break;
+			}
+			tuple = tuple2;
+			return new Vector3(tuple.Item1, tuple.Item2);
 		}
 
 		public void Release()
@@ -94,9 +174,76 @@ public class VnPanel : UiPanel
 			_portraits = null;
 		}
 
+		public IEnumerator Hide()
+		{
+			yield return End();
+			Release();
+		}
+
 		public Sprite Get(string spriteName)
 		{
 			return _portraits.Get(spriteName);
+		}
+
+		public bool Highlight(string spriteName)
+		{
+			Sprite sprite = _portraits.Get(spriteName);
+			if ((bool)sprite)
+			{
+				Image.sprite = sprite;
+				Image.transform.localPosition = DefaultImagePosition + CharaSpriteOffset(CharacterName, spriteName);
+			}
+			else
+			{
+				Debug.LogError("There is no such sprite:" + spriteName + " in this character's portrait group:" + CharacterName);
+			}
+			if (IsHighlight)
+			{
+				return false;
+			}
+			ToFront();
+			Seq?.Kill();
+			Seq = DOTween.Sequence().Join(Root.DOLocalMove(DefaultRootPosition, 0.15f)).Join(Image.DOColor(Color.white, 0.15f))
+				.SetUpdate(isIndependentUpdate: true);
+			IsHighlight = true;
+			return true;
+		}
+
+		public bool Dark()
+		{
+			if (!IsHighlight)
+			{
+				return false;
+			}
+			Seq?.Kill();
+			Seq = DOTween.Sequence().Join(Root.DOLocalMove(DarkPosition, 0.15f)).Join(Image.DOColor(Color.gray, 0.15f))
+				.SetUpdate(isIndependentUpdate: true);
+			IsHighlight = false;
+			return true;
+		}
+
+		public IEnumerator Start()
+		{
+			ToFront();
+			Seq?.Kill();
+			Seq = DOTween.Sequence().Join(Root.DOLocalMove(DefaultRootPosition, 0.3f).From(StartPosition)).Join(Image.DOColor(Color.white, 0.3f).From(Color.gray))
+				.SetUpdate(isIndependentUpdate: true);
+			yield return Seq;
+			IsHighlight = true;
+		}
+
+		public IEnumerator End()
+		{
+			Seq?.Kill();
+			Seq = DOTween.Sequence().Join(Root.DOLocalMove(StartPosition, 0.3f)).Join(Image.DOColor(Color.gray, 0.3f))
+				.SetUpdate(isIndependentUpdate: true);
+			yield return Seq;
+		}
+
+		private void ToFront()
+		{
+			Root.SetParent(Parent.parent);
+			Root.SetParent(Parent);
 		}
 	}
 
@@ -308,6 +455,9 @@ public class VnPanel : UiPanel
 	private TextMeshProUGUI mainText;
 
 	[SerializeField]
+	private TextMeshProUGUI rightText;
+
+	[SerializeField]
 	private GameObject comicTextRoot;
 
 	[SerializeField]
@@ -392,8 +542,6 @@ public class VnPanel : UiPanel
 
 	private TextMeshProUGUI _activeText;
 
-	private bool _allScreenMode;
-
 	private string _nextString;
 
 	private string _nextStageString;
@@ -414,6 +562,10 @@ public class VnPanel : UiPanel
 
 	private Action _nextButtonHandler;
 
+	private bool _allScreenMode;
+
+	private bool _useRightText;
+
 	private readonly Vector2 _debutSize = new Vector2(3840f, 800f);
 
 	private const float RevealMaxTime = 30f;
@@ -422,7 +574,7 @@ public class VnPanel : UiPanel
 
 	private RuntimeCommandHandler _commandHandler;
 
-	private readonly Dictionary<string, ProtraitSlot> _characterSlots = new Dictionary<string, ProtraitSlot>();
+	private readonly Dictionary<string, PortraitSlot> _characterSlots = new Dictionary<string, PortraitSlot>();
 
 	private readonly Dictionary<string, SimpleSlot> _simpleSlots = new Dictionary<string, SimpleSlot>();
 
@@ -431,6 +583,8 @@ public class VnPanel : UiPanel
 	private DialogRunner _dialogRunner;
 
 	private DialogLinePhase _currentLineShowing;
+
+	private List<DialogLinePhase> _currentLinePhases;
 
 	private Adventure _currentAdventure;
 
@@ -456,6 +610,12 @@ public class VnPanel : UiPanel
 	private bool _showNextLineInstantly;
 
 	private bool _noWait;
+
+	private bool _shakeText;
+
+	private LBoL.Core.Dialogs.LineAlignment _lineAlignment;
+
+	private bool _largeFont;
 
 	private NextLineCharacterName _nextLineCharacterName;
 
@@ -502,6 +662,30 @@ public class VnPanel : UiPanel
 		}
 	}
 
+	public bool UseRightText
+	{
+		get
+		{
+			return _useRightText;
+		}
+		set
+		{
+			_useRightText = value;
+			if (value)
+			{
+				_activeText = rightText;
+				mainText.gameObject.SetActive(value: false);
+				rightText.gameObject.SetActive(value: true);
+			}
+			else
+			{
+				_activeText = mainText;
+				mainText.gameObject.SetActive(value: true);
+				rightText.gameObject.SetActive(value: false);
+			}
+		}
+	}
+
 	private RectTransform NextButtonRect { get; set; }
 
 	private Vector2 NextButtonDefaultSize { get; set; }
@@ -521,6 +705,35 @@ public class VnPanel : UiPanel
 	public bool IsRunning => _runningCoroutine != null;
 
 	public bool CanSkipAll => _canSkipAll;
+
+	private void SetMainText(DialogLinePhase linePhase)
+	{
+		if (UseRightText)
+		{
+			UseRightText = false;
+		}
+		_activeText.SetText(linePhase.GetLocalizedText(_dialogRunner));
+		_activeText.ForceMeshUpdate();
+		if (_activeText.textInfo.lineCount > 1)
+		{
+			_activeText.horizontalAlignment = HorizontalAlignmentOptions.Left;
+			return;
+		}
+		if (linePhase.Alignment == LBoL.Core.Dialogs.LineAlignment.Right && _activeText.preferredWidth < 1400f)
+		{
+			UseRightText = true;
+			_activeText.SetText(linePhase.GetLocalizedText(_dialogRunner));
+			return;
+		}
+		TextMeshProUGUI activeText = _activeText;
+		activeText.horizontalAlignment = linePhase.Alignment switch
+		{
+			LBoL.Core.Dialogs.LineAlignment.Left => HorizontalAlignmentOptions.Left, 
+			LBoL.Core.Dialogs.LineAlignment.Right => HorizontalAlignmentOptions.Right, 
+			LBoL.Core.Dialogs.LineAlignment.Center => HorizontalAlignmentOptions.Center, 
+			_ => throw new ArgumentOutOfRangeException(), 
+		};
+	}
 
 	public override async UniTask CustomLocalizationAsync()
 	{
@@ -542,7 +755,7 @@ public class VnPanel : UiPanel
 			if (_currentLineShowing != null)
 			{
 				_currentRevealTime = _totalRevealTime;
-				_activeText.text = _currentLineShowing.GetLocalizedText(_dialogRunner);
+				SetMainText(_currentLineShowing);
 			}
 			OptionWidget[] array = optionWidgets;
 			foreach (OptionWidget optionWidget in array)
@@ -644,20 +857,16 @@ public class VnPanel : UiPanel
 		_commandHandler = RuntimeCommandHandler.Create(this);
 		foreach (Transform item in characterSlotRoot)
 		{
-			Image component = item.GetComponent<Image>();
-			if ((bool)component)
-			{
-				ProtraitSlot protraitSlot = new ProtraitSlot(component, item.name);
-				_characterSlots.Add(protraitSlot.Name, protraitSlot);
-				protraitSlot.IsActive = false;
-			}
+			PortraitSlot portraitSlot = new PortraitSlot(item, item.name);
+			_characterSlots.Add(portraitSlot.Name, portraitSlot);
+			portraitSlot.IsActive = false;
 		}
 		foreach (Transform item2 in simpleSlotRoot)
 		{
-			Image component2 = item2.GetComponent<Image>();
-			if ((bool)component2)
+			Image component = item2.GetComponent<Image>();
+			if ((bool)component)
 			{
-				SimpleSlot simpleSlot = new SimpleSlot(component2, item2.name);
+				SimpleSlot simpleSlot = new SimpleSlot(component, item2.name);
 				_simpleSlots.Add(simpleSlot.Name, simpleSlot);
 				simpleSlot.IsActive = false;
 			}
@@ -706,6 +915,19 @@ public class VnPanel : UiPanel
 	{
 		GameMaster.ShowPoseAnimation = true;
 		skipIcon.gameObject.SetActive(value: false);
+	}
+
+	public override void OnInputDeviceChanged(InputDeviceType inputDevice)
+	{
+		base.OnInputDeviceChanged(inputDevice);
+		foreach (CardWidget cardWidget in _cardWidgets)
+		{
+			cardWidget.HideTooltip();
+		}
+		foreach (MuseumExhibitWidget exhibitWidget in _exhibitWidgets)
+		{
+			exhibitWidget.OpenTooltip();
+		}
 	}
 
 	public void UserSkipDialog(bool skip)
@@ -783,7 +1005,7 @@ public class VnPanel : UiPanel
 		{
 			return false;
 		}
-		if (IsRunning)
+		if (IsRunning && root.activeInHierarchy)
 		{
 			OnClickNextLine();
 			return true;
@@ -812,16 +1034,19 @@ public class VnPanel : UiPanel
 
 	private void OnClickNextLine()
 	{
-		if (!IsTempLocked)
+		if (IsTempLocked)
 		{
-			if (_totalRevealTime > 0f)
-			{
-				_currentRevealTime = _totalRevealTime;
-			}
-			else
-			{
-				_shouldShowNextLine = true;
-			}
+			AudioManager.Button(4);
+			return;
+		}
+		AudioManager.Button(3);
+		if (_totalRevealTime > 0f)
+		{
+			_currentRevealTime = _totalRevealTime;
+		}
+		else
+		{
+			_shouldShowNextLine = true;
 		}
 	}
 
@@ -840,26 +1065,30 @@ public class VnPanel : UiPanel
 		return _optionDataCache[index];
 	}
 
-	private void ShowCharacter(string slotName, Unit unit, string defaultSprite)
+	private IEnumerator ShowCharacter(string slotName, Unit unit, string defaultSprite)
 	{
 		if (!_characterSlots.TryGetValue(slotName, out var value))
 		{
 			Debug.LogError("[Dialog]: Cannot show character at slot '" + slotName + "': no such slot.");
+			yield break;
 		}
-		value?.Load(unit.Id, defaultSprite);
+		foreach (PortraitSlot value2 in _characterSlots.Values)
+		{
+			if (value2.IsActive && value2 != value && value2.IsHighlight)
+			{
+				value2.Dark();
+			}
+		}
+		yield return value?.Load(unit.Id, defaultSprite);
 	}
 
 	private IEnumerator HideCharacter(string slotName)
 	{
 		if (!_characterSlots.TryGetValue(slotName, out var value))
 		{
-			Debug.LogError("[Dialog]: Cannot remove character at slot '" + slotName + "': no such slot.");
+			Debug.LogError("[Dialog]: Cannot hide character at slot '" + slotName + "': no such slot.");
 		}
-		else
-		{
-			value.Release();
-		}
-		yield break;
+		yield return value?.Hide();
 	}
 
 	private IEnumerator InternalShowEnemyTitle(string eName, string title)
@@ -892,29 +1121,32 @@ public class VnPanel : UiPanel
 		return InternalShowEnemyTitle(name, title);
 	}
 
-	private IEnumerator HighlightSlots(params (string slotName, string sprite)[] highlightSlots)
+	private IEnumerator HighlightSlots(params (string slotName, string spriteName)[] highlightSlots)
 	{
-		HashSet<string> hashSet = new HashSet<string>(_characterSlots.Keys);
-		hashSet.ExceptWith(highlightSlots.Select(((string slotName, string sprite) pair) => pair.slotName));
-		for (int num = 0; num < highlightSlots.Length; num++)
+		bool flag = false;
+		foreach (KeyValuePair<string, PortraitSlot> characterSlot in _characterSlots)
 		{
-			var (text, text2) = highlightSlots[num];
-			if (!_characterSlots.TryGetValue(text, out var value))
+			var (n, portraitSlot2) = characterSlot;
+			if (!portraitSlot2.IsActive)
 			{
-				Debug.LogError("Cannot highlight slot '" + text + "': no such slot.");
 				continue;
 			}
-			if (text2 != null)
+			if (highlightSlots.Any(((string slotName, string spriteName) h) => h.slotName == n))
 			{
-				value.Image.sprite = value.Get(text2);
+				if (portraitSlot2.Highlight(highlightSlots.First(((string slotName, string spriteName) h) => h.slotName == n).spriteName))
+				{
+					flag = true;
+				}
 			}
-			value.Image.color = Color.white;
+			else if (portraitSlot2.Dark())
+			{
+				flag = true;
+			}
 		}
-		foreach (string item in hashSet)
+		if (flag)
 		{
-			_characterSlots[item].Image.color = Color.gray;
+			yield return new WaitForSecondsRealtime(0.15f);
 		}
-		yield break;
 	}
 
 	private void SetCharacterName()
@@ -948,9 +1180,9 @@ public class VnPanel : UiPanel
 		}
 	}
 
-	private IEnumerator CoRevealText(string content, float speed, float ahead)
+	private IEnumerator CoRevealText(DialogLinePhase linePhase, float speed, float ahead)
 	{
-		_activeText.text = content;
+		SetMainText(linePhase);
 		_activeText.ForceMeshUpdate();
 		int characterCount = _activeText.textInfo.characterCount;
 		if (characterCount != 0)
@@ -1017,9 +1249,11 @@ public class VnPanel : UiPanel
 		optionsRoot.SetActive(value: true);
 		_options = options;
 		_selectedOptionId = null;
+		EventSystem.current.SetSelectedGameObject(optionWidgets[0].GetComponentInChildren<Button>().gameObject);
 		yield return new WaitUntil(() => _selectedOptionId.HasValue);
 		_dialogRunner.SelectOption(_selectedOptionId.Value);
 		optionsRoot.SetActive(value: false);
+		EventSystem.current.SetSelectedGameObject(nextLineButton.gameObject);
 		_options = null;
 		_selectedOptionId = null;
 	}
@@ -1196,6 +1430,8 @@ public class VnPanel : UiPanel
 			}
 			_canvasGroup.alpha = 0f;
 			root.SetActive(value: true);
+			Singleton<GamepadNavigationManager>.Instance.AddPanel(this);
+			GamepadNavigationManager.RefreshSelection();
 			yield return _canvasGroup.DOFade(1f, 0.3f).SetUpdate(isIndependentUpdate: true).WaitForCompletion();
 			_activeTextRoot.SetActive(value: true);
 			VnExtraSettings extraSettings = _extraSettings;
@@ -1248,6 +1484,10 @@ public class VnPanel : UiPanel
 					continue;
 				}
 				_currentLineShowing = dialogLinePhase;
+				dialogLinePhase.Alignment = _lineAlignment;
+				dialogLinePhase.LargeFont = _largeFont;
+				_lineAlignment = LBoL.Core.Dialogs.LineAlignment.Left;
+				_largeFont = false;
 				SetCharacterName();
 				if (_nextLineAsVariable != null)
 				{
@@ -1256,16 +1496,27 @@ public class VnPanel : UiPanel
 				}
 				else if (_showNextLineInstantly)
 				{
-					_activeText.text = dialogLinePhase.GetLocalizedText(_dialogRunner);
+					if (_shakeText)
+					{
+						ShakeTextHandler();
+						_shakeText = false;
+					}
+					SetMainText(dialogLinePhase);
 					_showNextLineInstantly = false;
 				}
 				else if (Skipping)
 				{
-					_activeText.text = dialogLinePhase.GetLocalizedText(_dialogRunner);
+					_shakeText = false;
+					SetMainText(dialogLinePhase);
 				}
 				else
 				{
-					yield return CoRevealText(dialogLinePhase.GetLocalizedText(_dialogRunner), L10nManager.Info.VnTextRevealSpeed, L10nManager.Info.VnTextRevealAhead);
+					if (_shakeText)
+					{
+						ShakeTextHandler();
+						_shakeText = false;
+					}
+					yield return CoRevealText(dialogLinePhase, L10nManager.Info.VnTextRevealSpeed, L10nManager.Info.VnTextRevealAhead);
 					_shouldShowNextLine = false;
 					yield return new WaitUntil(() => _shouldShowNextLine || Skipping || _noWait);
 				}
@@ -1282,6 +1533,10 @@ public class VnPanel : UiPanel
 			}
 			yield return _canvasGroup.DOFade(0f, 0.3f).SetUpdate(isIndependentUpdate: true).WaitForCompletion();
 			End();
+			if (vnName == "Opening")
+			{
+				Singleton<GamepadNavigationManager>.Instance.SetPlayBoardGroupActive(active: false);
+			}
 		}
 		else if (exception != null)
 		{
@@ -1289,10 +1544,16 @@ public class VnPanel : UiPanel
 		}
 	}
 
+	private void ShakeTextHandler()
+	{
+		_activeText.transform.DOKill();
+		_activeText.transform.DOShakePosition(0.8f, 30f, 20).SetDelay(0.2f).SetUpdate(isIndependentUpdate: true);
+	}
+
 	private void End()
 	{
 		ClearOptionSource();
-		foreach (ProtraitSlot value in _characterSlots.Values)
+		foreach (PortraitSlot value in _characterSlots.Values)
 		{
 			value.Release();
 		}
@@ -1310,12 +1571,17 @@ public class VnPanel : UiPanel
 		_dialogRunner = null;
 		_currentLineShowing = null;
 		_extraSettings = null;
+		SetUserSkipping(value: false);
 		HideContent();
 	}
 
 	public void HideContent()
 	{
 		AllScreenMode = false;
+		UseRightText = false;
+		_activeText.horizontalAlignment = HorizontalAlignmentOptions.Left;
+		_lineAlignment = LBoL.Core.Dialogs.LineAlignment.Left;
+		_largeFont = false;
 		_currentAdventure = null;
 		_activeText.text = string.Empty;
 		_nextLineAsVariable = null;
@@ -1327,6 +1593,8 @@ public class VnPanel : UiPanel
 		optionsRoot.SetActive(value: false);
 		tempArtText.gameObject.SetActive(value: false);
 		root.SetActive(value: false);
+		Singleton<GamepadNavigationManager>.Instance.RemovePanel(this);
+		GamepadNavigationManager.RefreshSelection();
 	}
 
 	public void ShowOptionSource(OptionWidget source)
@@ -1347,6 +1615,10 @@ public class VnPanel : UiPanel
 			cardWidget.gameObject.SetActive(value: true);
 			cardWidget.Card = item;
 			cardWidget.GetComponent<RectTransform>().anchoredPosition = new Vector2(num, 0f);
+			if (!_cardWidgets.Any() && !source.SourceExhibit.Any() && source.SourceCard.Count() == 1)
+			{
+				cardWidget.ShowTooltip();
+			}
 			_cardWidgets.Add(cardWidget);
 			cardWidget.gameObject.GetComponent<ShowingCard>().SetScale(0.7f, 0.7f);
 			cardWidget.transform.localScale.Deconstruct(out z, out y, out x);
@@ -1363,6 +1635,10 @@ public class VnPanel : UiPanel
 			museumExhibitWidget.gameObject.SetActive(value: true);
 			museumExhibitWidget.Exhibit = item2;
 			museumExhibitWidget.GetComponent<RectTransform>().anchoredPosition = new Vector2(num6, (num5 % 2 == 0) ? (-70) : 70);
+			if (!_exhibitWidgets.Any() && source.SourceExhibit.Count() == 1 && !source.SourceCard.Any())
+			{
+				museumExhibitWidget.exhibitWidget.ShowTooltip();
+			}
 			_exhibitWidgets.Add(museumExhibitWidget);
 			museumExhibitWidget.transform.localScale.Deconstruct(out x, out y, out z);
 			float num7 = x;
@@ -1396,10 +1672,12 @@ public class VnPanel : UiPanel
 			});
 		foreach (MuseumExhibitWidget exhibitWidget in _exhibitWidgets)
 		{
+			exhibitWidget.exhibitWidget.HideTooltip();
 			UnityEngine.Object.Destroy(exhibitWidget.gameObject);
 		}
 		foreach (CardWidget cardWidget in _cardWidgets)
 		{
+			cardWidget.HideTooltip();
 			UnityEngine.Object.Destroy(cardWidget.gameObject);
 		}
 		_exhibitWidgets.Clear();
@@ -1459,6 +1737,13 @@ public class VnPanel : UiPanel
 	public void NoWait()
 	{
 		_noWait = true;
+	}
+
+	[RuntimeCommand("shakeText", "")]
+	[UsedImplicitly]
+	public void ShakeText()
+	{
+		_shakeText = true;
 	}
 
 	[RuntimeCommand("optionCard", "")]
@@ -1677,17 +1962,17 @@ public class VnPanel : UiPanel
 
 	[RuntimeCommand("showPlayer", "")]
 	[UsedImplicitly]
-	public void ShowPlayer(string slotName, string defaultSprite = "默认")
+	public IEnumerator ShowPlayer(string slotName, string defaultSprite = "默认")
 	{
-		ShowCharacter(slotName, GameRun.Player, defaultSprite);
+		return ShowCharacter(slotName, GameRun.Player, defaultSprite);
 	}
 
 	[RuntimeCommand("showEnemy", "")]
 	[UsedImplicitly]
-	public void ShowEnemy(string slotName, string enemyId, string defaultSprite = "默认")
+	public IEnumerator ShowEnemy(string slotName, string enemyId, string defaultSprite = "默认")
 	{
 		EnemyUnit unit = LBoL.Core.Library.CreateEnemyUnit(enemyId);
-		ShowCharacter(slotName, unit, defaultSprite);
+		return ShowCharacter(slotName, unit, defaultSprite);
 	}
 
 	[RuntimeCommand("hide", "")]
@@ -1709,6 +1994,13 @@ public class VnPanel : UiPanel
 	public IEnumerator HighlightR(string spriteName = null)
 	{
 		return HighlightSlots(("r", spriteName));
+	}
+
+	[RuntimeCommand("r2", "")]
+	[UsedImplicitly]
+	public IEnumerator HighlightR2(string spriteName = null)
+	{
+		return HighlightSlots(("r2", spriteName));
 	}
 
 	[RuntimeCommand("highlight", "")]
@@ -1747,6 +2039,7 @@ public class VnPanel : UiPanel
 	public void LeftPlayerName()
 	{
 		_nextLineCharacterName = new NextLineCharacterName(GameRun.Player, left: true);
+		_lineAlignment = LBoL.Core.Dialogs.LineAlignment.Left;
 	}
 
 	[RuntimeCommand("rPlayerName", "")]
@@ -1754,6 +2047,7 @@ public class VnPanel : UiPanel
 	public void RightPlayerName()
 	{
 		_nextLineCharacterName = new NextLineCharacterName(GameRun.Player, left: false);
+		_lineAlignment = LBoL.Core.Dialogs.LineAlignment.Right;
 	}
 
 	[RuntimeCommand("lEnemyName", "")]
@@ -1762,6 +2056,7 @@ public class VnPanel : UiPanel
 	{
 		EnemyUnit unit = LBoL.Core.Library.CreateEnemyUnit(enemyId);
 		_nextLineCharacterName = new NextLineCharacterName(unit, left: true);
+		_lineAlignment = LBoL.Core.Dialogs.LineAlignment.Left;
 	}
 
 	[RuntimeCommand("rEnemyName", "")]
@@ -1770,6 +2065,21 @@ public class VnPanel : UiPanel
 	{
 		EnemyUnit unit = LBoL.Core.Library.CreateEnemyUnit(enemyId);
 		_nextLineCharacterName = new NextLineCharacterName(unit, left: false);
+		_lineAlignment = LBoL.Core.Dialogs.LineAlignment.Right;
+	}
+
+	[RuntimeCommand("center", "")]
+	[UsedImplicitly]
+	public void Center()
+	{
+		_lineAlignment = LBoL.Core.Dialogs.LineAlignment.Center;
+	}
+
+	[RuntimeCommand("large", "")]
+	[UsedImplicitly]
+	public void Large()
+	{
+		_largeFont = true;
 	}
 
 	[RuntimeCommand("enemyTitle", "")]
@@ -1833,9 +2143,9 @@ public class VnPanel : UiPanel
 
 	[RuntimeCommand("bgmElite", "")]
 	[UsedImplicitly]
-	public void PlayEliteBgm()
+	public void PlayEliteBgm(string bgmId = null)
 	{
-		AudioManager.PlayEliteBgm(null);
+		AudioManager.PlayEliteBgm(bgmId);
 	}
 
 	[RuntimeCommand("bgmBoss", "")]
@@ -1865,6 +2175,7 @@ public class VnPanel : UiPanel
 		{
 			root.SetActive(value: true);
 		}
+		GamepadNavigationManager.RefreshSelection();
 	}
 
 	[RuntimeCommand("setVisible", "")]

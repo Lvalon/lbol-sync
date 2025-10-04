@@ -37,6 +37,7 @@ public sealed class LeidiFriend : Card
 		{
 			yield return new RemoveCardAction(this);
 		}
+		yield return new SpecialResolveAction(this);
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)

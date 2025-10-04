@@ -1592,10 +1592,11 @@ JunkoNightmare:
     \ wszystkim wrogom {Value1:plural one='% raz' other='% razy'}.\n|Wygnaj| całą\
     \ rękę. Dodaj tyle samo |Czystości| do ręki."
   Name: Drżący Koszmar
-  UpgradedDescription: "Wybierz do {Value1:plural one='% karty' few='% kart' many='%\
-    \ kart'} w ręce.\nZadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='%\
-    \ obrażeń'} wszystkim wrogom {Value1:plural one='% raz' other='% razy'}.\n|Wygnaj|\
-    \ wszystkie karty w ręce poza wybranymi. Dodaj tyle samo |Czystości| do ręki."
+  UpgradedDescription: "Wybierz maksymalnie {Value2:plural one='% kartę' few='% karty'\
+    \ many='% kart'} w ręce.\nZadaj {Damage:plural one='% obrażenie' few='% obrażenia'\
+    \ many='% obrażeń'} wszystkim wrogom {Value1:plural one='% raz' other='% razy'}.\n\
+    |Wygnaj| wszystkie karty w ręce poza wybranymi. Dodaj tyle samo |Czystości| do\
+    \ ręki."
   FlavorText: W przeszłości to była pierwsza trójkolorowa karta.
 WManaCard:
   Description: Zyskaj {Mana}.
@@ -2078,7 +2079,7 @@ SuikaOut:
 ReimuFreeAttack:
   Description: "Zyskaj {Block} |Bloku|.\n{Value1:plural one='Następna karta' few='Następne\
     \ % karty' many='Następne % kart'} ataku kosztuj{Value1:plural one='e' few='ą'\
-    \ many='e'} o {Mana} mniej."
+    \ many='e'} {Mana}."
   Name: Chwilowa Fantazja
 SakuyaGoOut:
   Name: Przygotowania do Podróży
@@ -3493,7 +3494,7 @@ KoishiTouying:
 SelfControl:
   ExtraDescription1: Wejdź w stan |Pasji|.
   ExtraDescription2: Wejdź w stan |Uspokojenia|.
-  Name: Samokontrola
+  Name: Samorealizacja
   Description: "|Wybierz|: Wejdź w stan |Pasji| lub |Uspokojenia|.\nNa końcu tury\
     \ {PlayerName:g}, zyskaj {Value1} |Mocy| jeśli jest ona w stanie |Pasji|, lub\
     \ {Value2} |Bloku| jeśli jest ona w stanie |Uspokojenia|."
@@ -3696,3 +3697,22 @@ ShiningPotion:
   Description: "Zyskaj {Block} |Bloku|.\nDodaj jedną |Niestabilną Miksturę| do stosu\
     \ doboru.\n|Załaduj {Value2}|: Zamiast tego dodaj {Value1}."
   FlavorText: '"Powiedziałaś mi by wejść pod kołdrę, tylko po to by popatrzeć na to?"'
+DayaojingTdm:
+  Name: Daiyousei, Menadżerka Lodziarni
+  Description: "{FriendP}Zadaj {Damage:plural one='% obrażenie' few='% obrażenia'\
+    \ many='% obrażeń'} losowemu wrogowi."
+  ExtraDescription1: '{FriendA}Dodaj {Value1} |Lody Mglistego Jeziora| do ręki.'
+  UpgradedExtraDescription1: '{FriendA}Dodaj {Value1} |Lody Mglistego Jeziora| do
+    ręki. |Ulepsz| jedne z nich.'
+  ExtraDescription3: '{FriendU}Zyskaj {Value2} |Lodowego Pancerza|. Powiększ o ilość
+    punktów |Wspólności| na {SelfName}.'
+  FlavorText: '"Przygotuj się! Zamierzam rzucić w ciebie śnieżkami!"'
+SnowconeTdm:
+  Name: Lody Mglistego Jeziora
+  FlavorText: '"Blee... Co to za smak? To nie jest jagoda!"'
+  Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\n\
+    Nałóż |Chłód| przy trafieniu.\nPo pierwszym użyciu na przeciwniku, zyskaj {Value1}\
+    \ <sprite=\"Point\" name=\"Gold\">."
+MagicianMeeting:
+  Name: Sabat Czarownic
+  Description: (WIP) 

@@ -7,6 +7,7 @@ using DG.Tweening;
 using JetBrains.Annotations;
 using LBoL.Base.Extensions;
 using LBoL.Core;
+using LBoL.Presentation.InputSystemExtend;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -237,11 +238,19 @@ public sealed class HintPanel : UiPanel<HintPayload>, IInputActionHandler
 
 	void IInputActionHandler.OnConfirm()
 	{
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			AudioManager.Button();
+		}
 		Hide();
 	}
 
 	void IInputActionHandler.OnCancel()
 	{
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			AudioManager.Button(1);
+		}
 		Hide();
 	}
 

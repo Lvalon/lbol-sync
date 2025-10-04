@@ -74,6 +74,10 @@ public sealed class Potion : Card
 	private IEnumerable<BattleAction> AddToHandReactor()
 	{
 		NotifyActivating();
+		if (Battle.UpgradeTempCardsLevel > 0 && CanUpgradeAndPositive)
+		{
+			Upgrade();
+		}
 		List<DamageAction> list = new List<DamageAction>();
 		foreach (BattleAction action in EnterHandReactor())
 		{
@@ -148,5 +152,6 @@ public sealed class Potion : Card
 			yield return DefenseAction(0, statusEffect5.Level, BlockShieldType.Direct, cast: false);
 		}
 		Battle.IncreaseCounter<PotionAchievementCounter>();
+		yield return new SpecialResolveAction(this);
 	}
 }

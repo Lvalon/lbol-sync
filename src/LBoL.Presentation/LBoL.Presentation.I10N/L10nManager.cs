@@ -163,6 +163,7 @@ public class L10nManager : Singleton<L10nManager>
 		await Keywords.ReloadAsync();
 		await PuzzleFlags.ReloadAsync();
 		await Achievements.ReloadLocalizationAsync();
+		await Packs.ReloadLocalizationAsync();
 		foreach (UiBase item in UiManager.EnumerateAll())
 		{
 			await item.CustomLocalizationAsync();

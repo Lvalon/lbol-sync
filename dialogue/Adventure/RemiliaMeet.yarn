@@ -15,10 +15,10 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Remilia>>
 <<lEnemyName Remilia>>
-"You're looking for the culprit too, aren't you!" #line:0603ab0
+"You're looking for the culprit too, aren't you?!" #line:0603ab0
 <<noWait>>
 <<lEnemyName Remilia>>
-"If you beg for it, I'm more than happy to lend you a hand~" #line:0c6dafc
+"If you beg for it, I'd be more than happy to lend you a hand." #line:0c6dafc
 <<if $hasExhibit>>
     <<optionTooltip 2 "Explain.Title" "Explain.RemiliaMeet">>
     <<varLine option2>>
@@ -40,13 +40,13 @@ title: Main
     <<crossfadeAdventureImage "Accept" 0.2>>
     <<if getPlayerId() == "Sakuya">>
         <<lEnemyName Remilia>>
-        "Oh? You actually accepted it, {getPlayerShortName()}. I thought you were merely joking~" #line:0ce8472
+        "Oh? You actually accepted, {getPlayerShortName()}. And here I thought you were joking." #line:0ce8472
         <<lPlayerName>>
         "This job is trickier than I expected. Remember to turn me back to normal when I get home." #line:0e73ca1
     <<else>>
         {getPlayerName()} feels feverish and impulsive. #line:0325ae0
         <<lEnemyName Remilia>>
-        "Use my unmatched power to your heart's content~" #line:00c808f
+        "Use my unmatched power to your heart's content!" #line:00c808f
     <<endif>>
     -> [Continue] #line:0bdb099
         <<gainCards FanzhuanChongdong>>
@@ -55,7 +55,7 @@ title: Main
     <<crossfadeAdventureImage "Offer" 0.2>>
     <<if getPlayerId() == "Sakuya">>
         <<lEnemyName Remilia>>
-        "Good, good, {getPlayerShortName()} is thoughtful indeed." #line:09c5eaa
+        "Good, good. How thoughtful of you, {getPlayerShortName()}." #line:09c5eaa
         <<lPlayerName>>
         "Don't wear it until I get home."\n(For the sake of work, I'll oblige her for now.) #line:0ee5ddb
     <<else>>

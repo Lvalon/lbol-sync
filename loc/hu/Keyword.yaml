@@ -1,9 +1,16 @@
 Friend:
   Name: Csapattárs
-  Description: ''
+  Description: 'Amikor kijátszák, megidéz egy |Csapattársat|.
+
+    A <sprite="Passive" name="x"> |f:Passzív Képesség| fordulónként csak egyszer használható,
+    általában a forduló végén.
+
+    A kártyát többször is ki lehet használni, hogy kijátsszák az <sprite="Active"
+    name="x"> |a:Aktív -| vagy <sprite="Ultimate" name="x"> |u:Végső Képességet|.'
 FriendCard:
   Name: Csapattárs
-  Description: ''
+  Description: 'Miután megidézik őket, |Csapattársak| nagyon széleskörű hatásokat
+    tudnak nyújtani.'
 Gadgets:
   Description: '|Eszköz| kártyákat csak venni lehet a boltból.'
   Name: 'Eszköz'
@@ -26,7 +33,7 @@ Forbidden:
   Name: 'Játszhatatlan'
 Exile:
   Name: 'Száműz'
-  Description: 'Eltávolítva a játékból a harc végéig.'
+  Description: 'Eltávolítva a játékból a csata végéig.'
 Echo:
   Name: 'Visszhang'
   Description: 'Miután ezt a kártyát kijátszod, ha nem egy |Másolat|, ad egy másolatot
@@ -35,36 +42,46 @@ Retain:
   Name: 'Visszatart'
   Description: 'Ez a kártya nem dobódik el a kör végén.'
 Debut:
-  Name: ''
-  Description: ''
+  Name: 'Kezdet'
+  Description: 'Akkor aktiválódik, ha ezt a kártyát első alkalommal játszák ki a csatában.'
 Scry:
-  Name: ''
-  Description: ''
+  Name: 'Jósol X'
+  Description: 'A legfelső X kártyára rátekint a húzó halomból, sorrendben. Bármennyit
+    a száműzött halomra lehet küldeni.'
 Grow:
-  Name: ''
-  Description: ''
+  Name: 'Növekedés'
+  Description: 'Amikor kijátszódik, javítja ezt a kártyát a |Növekedés| hatásával
+    a csata végéig.'
 Plentiful:
-  Name: ''
-  Description: ''
+  Name: 'Túlcsordulás'
+  Description: 'Amikor kihúzzák, kap egy bizonyos mennyiségű manát.
+
+    Csak egyszer lehet egy körben használni ezt a hatást.'
 Battlefield:
-  Description: ''
-  Name: ''
+  Description: '|Csatatér| az összes kártyára utal a kézben, húzó -. dobó -, és |Száműzött|
+    haolmban.
+
+    Nem utal olyan kártyákra, amiket eltávolítottak a csatatérről. Például |Képesség|
+    kártyák.
+
+    Valamint nem utal a könyvtárban lévő kártyákra.'
+  Name: 'Csatatér'
 Basic:
-  Name: ''
-  Description: ''
+  Name: 'Egyszerű'
+  Description: 'Ez a kártya a kezdőkönyvtár része.'
 Ability:
   Name: 'Képesség'
-  Description: 'Egy folyamatos hatást ad a harc végéig.
+  Description: 'Egy folyamatos hatást ad a csata végéig.
 
-    Minden |Képesség| kártya bármely példánya csak egyszer használható harconként.'
+    Minden |Képesség| kártya bármely példánya csak egyszer használható csatánként.'
 Misfortune:
   Name: 'Szerencsétlenség'
-  Description: 'Egy negatív kártya. A könyvtárban marad harcok között.'
+  Description: 'Egy negatív kártya. A könyvtárban marad csaták között.'
 Unremovable:
   Name: 'Eltávolíthatatlan'
   Description: 'Nem lehet eltávolítani a könyvtárból.'
 Tool:
-  Name: 'Limitált X'
+  Name: 'Korlátozott X'
   Description: 'Miután kijátszottad X alkalommal ezt a kártyát, eltávolítja magát
     a könyvtárból.
 
@@ -93,7 +110,7 @@ Ethereal:
   Description: 'A Játékos körének végén, ha ez a kártya a kézben marad, |Száműzi|.'
 Initial:
   Name: 'Természetadta'
-  Description: 'A harcot ezzel a kártyával a húzó halom tetején kezdi.'
+  Description: 'A csatát ezzel a kártyával a húzó halom tetején kezdi.'
 TempRetain:
   Name: 'Ideiglenes Visszatartás'
   Description: 'Ez a kártya nem dobódik el a kör végén.
@@ -113,71 +130,105 @@ AutoExile:
 
     Nem okoz olyan bizonyos hatásokat amik végtelen hurkokba vezethetnek.'
 FollowCard:
-  Name: 'Következmény Kártya'
-  Description: '|Következmény Kártyák| a húzó halomból is aktiválhatóak további hatásként.'
+  Name: 'Rákövető Kártya'
+  Description: '|Rákövető Kártyák| a húzó halomból is aktiválhatóak további hatásként.'
 DreamCard:
   Name: 'Álom Kártya'
-  Description: ''
+  Description: 'Összekeverés után, válassz egyet az |Álomkártyák| közül és vedd a
+    kézbe.'
 Instinct:
-  Name: ''
-  Description: ''
+  Name: 'Ösztön'
+  Description: 'Akkor aktiválódik, ha ez a kártya a legbaloldalibb, vagy a legjobboldalibb.'
 XCost:
-  Name: ''
-  Description: ''
+  Name: 'X Költség'
+  Description: 'Amikor ezt a kártyát kijátszák, az összes lebegő mana elköltődik az
+    |X|-ért.
+
+    (A költség a bal lenti sarokban, a mana táblán állítható.)'
 Synergy:
-  Name: ''
-  Description: ''
+  Name: 'Szinergia Y'
+  Description: 'Minden elköltött Y-ért ami erre a kártyára költődött, egyszer megismétli
+    a feltüntetett hatást.'
 Purify:
-  Name: ''
-  Description: ''
+  Name: 'Tisztogat X'
+  Description: 'Átalakít X olyan manát <sprite="ManaSprite" name="C"> Színtelen Manává,
+    amely a leggyakoribb.'
 Expel:
-  Name: ''
-  Description: ''
+  Name: 'Kiutasít'
+  Description: 'Akkor aktiválódik, mikor a kártyát egy nem |idézett | ellenfél legyőzésére
+    használták.'
 Morph:
-  Name: ''
-  Description: ''
+  Name: 'Mana Költség Változás'
+  Description: 'A kártya költsége a csata végéig megváltozott.'
 TempMorph:
-  Name: ''
-  Description: ''
+  Name: 'Ideiglenes Mana Költség Változás'
+  Description: 'Ezen kártya költsége megváltozott amíg el nem hagyja a kezet.'
 Overdrive:
-  Name: ''
-  Description: ''
+  Name: 'Túlhajtás X'
+  Description: 'Aktiválódik, ha a Játékosnak legalább X |Töltése| van, elhasználva
+    azt a |Töltést|.'
 Overdraft:
-  Name: ''
-  Description: ''
+  Name: 'Túlhúzás X'
+  Description: 'A következő fordulód elején elveszesz X manát véletlenszerűen.
+
+    (A képernyő bal felső sarkában)'
 CopyHint:
-  Name: ''
-  Description: ''
+  Name: 'Másolat'
+  Description: 'Egy csata során hozzáadott kártya |Másolata|. |Másolatokat| nem lehet
+    másolni.'
 NaturalTurn:
-  Description: ''
-  Name: ''
+  Description: '|Természetes Forduló| Extra Forduló helyett.
+
+    Mindkét oldal mindössze egy |Természetes Fordulót| vehet minden körben.'
+  Name: 'Természetes Forduló'
 FollowAttack:
-  Name: ''
-  Description: ''
+  Name: 'Rákövető Támadás'
+  Description: 'Kiválasztja az első |Rákövető Kártyát| a húzó halomból, és aktiválja,
+    ezen kártya hatásai mellett.'
 Dream:
-  Name: ''
-  Description: ''
+  Name: 'Álom X'
+  Description: 'A felső X kártyát a húzó halomról a dobó halomra tesz, és |Álom Kártyákká|
+    válnak.
+
+    Keverés után, válassz egyet az |Álom Kártyák| közül és vedd kézbe.'
 Deploy:
-  Name: ''
-  Description: ''
+  Name: 'Telepít'
+  Description: 'Kitesz egy babát a csatatérre.
+
+    Ha minden hely tele van, akkor nem tesz semmit.'
 Yinyang:
-  Name: 'Yin-Yang Gömb Kártya'
+  Name: 'Jin-Jang Gömb Kártya'
   Description: 'Ez egy Yin-Yang Gömb kártya.'
 Promote:
-  Name: ''
-  Description: ''
+  Name: 'Előléptet'
+  Description: 'Felfokoz egy babát.
+
+    Válassz egyet a 3 véletlen fejlesztés közül.'
 Kicker:
-  Name: ''
-  Description: ''
+  Name: 'Rúgó X'
+  Description: 'Extra manát lehet használni, hogy ezt a kártyát kijátszák.
+
+    (A költség a bal lenti sarokban, a mana táblán állítható.)'
 FriendSummoned:
-  Name: ''
-  Description: ''
+  Name: 'Csapattárs (Idézett)'
+  Description: 'Kézben marad fordulók közt
+
+    A <sprite="Passive" name="x"> |f:Passzív Képesség| fordulónként csak egyszer használható,
+    általában a forduló végén.
+
+    A kártyát többször is ki lehet használni, hogy kijátsszák az <sprite="Active"
+    name="x"> |a:Aktív -| vagy <sprite="Ultimate" name="x"> |u:Végső Képességet|.'
 Loyalty:
-  Name: ''
-  Description: ''
+  Name: 'Egység'
+  Description: '|Csapattárs| kártyák |a:Aktív - | és |u:Végső Képességeinek| kifizetésére
+    szolgál.
+
+    Miután eléri a nullát, vagy elhasználják a |u:Végső Képességét|, a kártya kikerül
+    a csatából.'
 Mood:
-  Name: ''
-  Description: ''
+  Name: 'Elmeállapot'
+  Description: 'Az |Elmeállapot| egy egyedi hatástípus, amelyből egyszerre csak egy
+    lehet aktív.'
 GamerunInitial:
-  Name: ''
-  Description: ''
+  Name: 'Kezdő Kártyák'
+  Description: 'A Kezdő Kártya kulcsszó nem lesz mutatva a Játékosnak.'

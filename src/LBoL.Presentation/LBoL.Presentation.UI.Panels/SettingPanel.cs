@@ -42,6 +42,9 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 
 	[Header("主设置")]
 	[SerializeField]
+	private DropdownWidget displayDropdown;
+
+	[SerializeField]
 	private DropdownWidget resolutionDropdown;
 
 	[SerializeField]
@@ -230,6 +233,8 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 
 	private IReadOnlyList<Vector2Int> _resolutions;
 
+	private readonly List<DisplayInfo> _displayInfos = new List<DisplayInfo>();
+
 	private SimpleTooltipSource _animatingEnvironmentTooltipSource;
 
 	private const float RecommendMaster = 50f;
@@ -258,6 +263,12 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 
 	private void ResetMainSettings()
 	{
+		Screen.GetDisplayLayout(_displayInfos);
+		displayDropdown.dropdown.ClearOptions();
+		displayDropdown.dropdown.AddOptions((from di in _displayInfos.WithIndices()
+			select $"{di.index}. {di.elem.name}").ToList());
+		int valueWithoutNotify = _displayInfos.IndexOf(Screen.mainWindowDisplayInfo);
+		displayDropdown.dropdown.SetValueWithoutNotify(valueWithoutNotify);
 		_resolutions = ResolutionHelper.GetAvailableResolutions();
 		resolutionDropdown.dropdown.ClearOptions();
 		resolutionDropdown.dropdown.AddOptions(_resolutions.Select((Vector2Int res) => $"{res.x} x {res.y}").ToList());
@@ -272,8 +283,8 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		frameRateDropdown.dropdown.ClearOptions();
 		frameRateDropdown.dropdown.AddOptions(Enumerable.Select(_frameSettings, ResolutionHelper.LocalizeTextForFrameSetting).ToList());
 		FrameSetting elem = _frameSettings.FirstOrDefault((FrameSetting set) => set.Equals(new FrameSetting(QualitySettings.vSyncCount, Application.targetFrameRate)));
-		int valueWithoutNotify = _frameSettings.IndexOf(elem);
-		frameRateDropdown.dropdown.SetValueWithoutNotify(valueWithoutNotify);
+		int valueWithoutNotify2 = _frameSettings.IndexOf(elem);
+		frameRateDropdown.dropdown.SetValueWithoutNotify(valueWithoutNotify2);
 		fullScreenSwitch.SetValueWithoutNotifier(Screen.fullScreen);
 		cursorSwitch.SetValueWithoutNotifier(GameMaster.UseLbolCursor);
 		cursorSwitch.AddListener(UI_Cursor);
@@ -445,9 +456,33 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 
 	void IInputActionHandler.OnCancel()
 	{
-		if (!rebindRoot.activeSelf)
+		if (DropdownWidget.CurrentActiveDropdown != null)
 		{
+			DropdownWidget.CurrentActiveDropdown.dropdown.Hide();
+		}
+		else if (!rebindRoot.activeSelf)
+		{
+			if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+			{
+				AudioManager.Button(1);
+			}
 			Hide();
+		}
+	}
+
+	public void UI_SetDisplay(int displayIndex)
+	{
+		List<DisplayInfo> list = new List<DisplayInfo>();
+		Screen.GetDisplayLayout(list);
+		if (displayIndex != list.IndexOf(Screen.mainWindowDisplayInfo) && displayIndex < list.Count)
+		{
+			DisplayInfo display = list[displayIndex];
+			Vector2Int position = new Vector2Int
+			{
+				x = (display.width - Screen.width) / 2,
+				y = (display.height - Screen.height) / 2
+			};
+			Screen.MoveMainWindowTo(in display, position);
 		}
 	}
 
@@ -609,12 +644,12 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	{
 		GameMaster.IsLargeTooltips = isOn;
 		UiManager.GetPanel<TooltipsLayer>().Refresh();
-		IntentionWidget[] array = UnityEngine.Object.FindObjectsOfType<IntentionWidget>();
+		IntentionWidget[] array = UnityEngine.Object.FindObjectsByType<IntentionWidget>(FindObjectsSortMode.None);
 		for (int i = 0; i < array.Length; i++)
 		{
 			array[i].IsLargeTextSize = isOn;
 		}
-		UnitInfoWidget[] array2 = UnityEngine.Object.FindObjectsOfType<UnitInfoWidget>();
+		UnitInfoWidget[] array2 = UnityEngine.Object.FindObjectsByType<UnitInfoWidget>(FindObjectsSortMode.None);
 		for (int i = 0; i < array2.Length; i++)
 		{
 			array2[i].UpdateIntentions();
@@ -635,7 +670,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	public void UI_IsLoopOrder(bool isOn)
 	{
 		GameMaster.IsLoopOrder = isOn;
-		CardWidget[] array = UnityEngine.Object.FindObjectsOfType<CardWidget>();
+		CardWidget[] array = UnityEngine.Object.FindObjectsByType<CardWidget>(FindObjectsSortMode.None);
 		for (int i = 0; i < array.Length; i++)
 		{
 			array[i].RefreshBgTextureForLoopOrder();
@@ -660,7 +695,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	public void UI_ShowShortcut(bool isOn)
 	{
 		GameMaster.ShowShortcut = isOn;
-		HandCard[] array = UnityEngine.Object.FindObjectsOfType<HandCard>();
+		HandCard[] array = UnityEngine.Object.FindObjectsByType<HandCard>(FindObjectsSortMode.None);
 		for (int i = 0; i < array.Length; i++)
 		{
 			array[i].ShowShortcut = isOn;
@@ -685,7 +720,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	public void UI_CostMoreLeft(bool isOn)
 	{
 		GameMaster.CostMoreLeft = isOn;
-		HandCard[] array = UnityEngine.Object.FindObjectsOfType<HandCard>();
+		HandCard[] array = UnityEngine.Object.FindObjectsByType<HandCard>(FindObjectsSortMode.None);
 		foreach (HandCard obj in array)
 		{
 			obj.CostMoreLeft = obj.ShouldShowLeftCost;

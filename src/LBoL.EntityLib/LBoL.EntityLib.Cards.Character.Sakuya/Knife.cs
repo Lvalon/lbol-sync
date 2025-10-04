@@ -5,6 +5,7 @@ using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
+using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Cards;
 using LBoL.Core.StatusEffects;
 using LBoL.Core.Units;
@@ -116,6 +117,7 @@ public sealed class Knife : Card
 			yield return BuffAction<TimeAuraSe>(level, 0, 0, 0, 0f);
 		}
 		Battle.IncreaseCounter<KnifeAchievementCounter>();
+		yield return new SpecialResolveAction(this);
 	}
 
 	protected override IEnumerable<BattleAction> Actions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition)

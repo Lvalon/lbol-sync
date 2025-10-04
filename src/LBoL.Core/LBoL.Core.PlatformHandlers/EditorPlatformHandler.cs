@@ -29,7 +29,7 @@ public sealed class EditorPlatformHandler : PlatformHandler
 	{
 	}
 
-	public override void SetGameRunInfo(GameRunController gameRun)
+	public override void SetGameRunInfo(GameRunController gameRun, bool modding)
 	{
 	}
 

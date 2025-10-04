@@ -5,6 +5,7 @@ using DG.Tweening;
 using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.Core;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using UnityEngine;
@@ -45,6 +46,10 @@ public class BossExhibitPanel : UiPanel<Exhibit[]>
 			int i = item2.index;
 			Exhibit exhibit = item2.elem;
 			ExhibitWidget exhibitWidget = Object.Instantiate(exhibitPrefab, contentList[i]);
+			if (i == 0)
+			{
+				exhibitWidget.gameObject.AddComponent<GamepadNavigationOrigin>();
+			}
 			exhibitWidget.transform.localScale = Vector3.one * 1.5f;
 			exhibitWidget.Exhibit = exhibit;
 			exhibitWidget.name = "Exhibit: " + exhibit.Id;
@@ -150,6 +155,18 @@ public class BossExhibitPanel : UiPanel<Exhibit[]>
 	{
 		rollCardsExplainContent.DOKill();
 		rollCardsExplainContent.DOFade(0f, 0.2f).From(1f);
+	}
+
+	public void OnGamepadSelectRollCardTipsChanged(bool value)
+	{
+		if (value)
+		{
+			OnPointerEnterRollCardTips();
+		}
+		else
+		{
+			OnPointerRollCardExitTips();
+		}
 	}
 
 	private void RevealColorHint(ExhibitWidget exhibit)

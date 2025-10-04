@@ -126,7 +126,7 @@ Chat:
   Rin2: ¡Auch! Eres demasiado cruel~
   Sunny2: ¡La primera en agarrar la exhibición se la queda!
   HetongKailang1: ¡Listo, está como nuevo!
-  HetongKailang2: Bueno~, supongo que esto tendrá que ser suficiente por ahora.
+  HetongKailang2: Bueno... supongo que esto tendrá que ser suficiente por ahora.
   HetongYinchen1: Oh no, has roto {0}.
   HetongYinchen2: ¡Mi {0}!
   HetongKailang3: ¡Vamos chicos, pueden hacerlo!
@@ -135,7 +135,7 @@ Chat:
   LoveGirlFallInLove: Mi deseo finalmente se hizo realidad.
   Sunny1: ¡Hoy vamos a mostrarle a {0:cs} lo poderosos que somos!
   Luna: ¡Entendido!
-  SijiTurn3: Decir que soy pequeña. Sentencia extendida por un año.
+  SijiTurn3: Llamarme enana. Sentencia extendida por un año.
   DoremySleep: Zzzzz~
   Purifier: Baymax
   Terminator:  T-800 
@@ -213,6 +213,11 @@ UI:
   CopyHint: La semilla se ha copiado en el portapapeles.
   SaveHint: Juego Guardado
   SkipHint: '{0} para omitir'
+  Gamepad:
+    SelectBaseMana: Seleccionar
+    SelectAllSameColorBaseMana: Seleccionar Todo de un Color
+    OpenCardDetail: Detalles
+    PlayCard: Jugar
 MainMenu:
   Setting: Configuración
   Collection: Colección
@@ -223,7 +228,7 @@ MainMenu:
   NewGame: Nueva Partida
   RestoreGame: Continuar Partida
   SelectProfile: Seleccionar Perfil
-  InputName: Introducir Nombre
+  InputName: Introducir Nombre de Perfil
   LastPlayed: <size=85%>Ultima Partida
   Characters: Personajes
   LifeData: Estadísticas
@@ -239,9 +244,25 @@ MainMenu:
   Licenses: Licencia
   ExitGame: Salir del Juego
   DeleteProfile: ¿Eliminar este Perfil?
+  RandomNames:
+  - Aventurera
+  - Vigía Nocturno
+  - Luna Escarlata
+  - Mariposa Umbría
+  - Media Fantasma
+  - Exploradora del Bambú
+  - Fugitiva Lunar
+  - Alma Perdida
+  - Corazón Oculto
+  - Coneja Lunar
+  - Youkai Sombría
+  - Sabia Youkai
+  - Titiritera
+  - Dracominera
+  - Reportera Tengu
 StartGame:
   JadeBoxLock: El modo Caja de Jade estará disponible al desbloquear el nivel 10.
-  NoStoryMode: "El modo historia aún no está listo,\nEspere a futuras actualizaciones."
+  NoStoryMode: "El modo historia solo se puede jugar con Reimu Hakurei."
   ClearNormal: Completado
   ClearTrue: Completado Perfectamente
   Puzzles: "{0:plural one='% |petición|' other='% |peticiones|'}"
@@ -290,6 +311,7 @@ StartGame:
     \ etc. obtenidos al azar en los eventos de los \"Encuentros Amistosos\".\nLos\
     \ resultados aleatorios se determinan para este juego y no cambiarán después de\
     \ reiniciar el juego.\n\n<color=#dd7473>¡No necesitas mi ayuda, Hmph!"
+  StoryModeNotReady: El Modo Historia estará disponible próximamente.
 Setting:
   Key: Controles
   ResetDefault: Por Defecto
@@ -331,7 +353,7 @@ Setting:
     Select12: Seleccionar 12
   Resolution: Resolución
   FullScreen: Pantalla Completa
-  AudioBgm: Volumen BGM
+  AudioBgm: Volumen de Música
   TurboMode: Modo Turbo
   TurboModeDescription: "Hace que las animaciones de combate se reproduzcan {0} veces\
     \ más rápido.\nAfecta la velocidad de las animaciones de los personajes y del\
@@ -425,9 +447,8 @@ Setting:
     \ Brechas de Yukari y en el combate.\n(Bloqueado, vuelve al menú principal para\
     \ poderlo configurar)"
   RightClickCancel: Cancelar con Clic Derecho
-  RightClickCancelDescription: "Si se debe utilizar el botón derecho del mouse como\
-    \ botón de cancelación. \nCancela acciones y cierra la mayoría de las ventanas\
-    \ del interfaz."
+  RightClickCancelDescription: "Permite utilizar el botón derecho del ratón como botón\
+    \ para cancelar.\nCancela acciones y cierra la mayoría de las ventanas del interfaz."
   TooltipWide: Ventanas Amplias de las Descripciones Emergentes
   Default: Por defecto
   DoubleClick: 2 Clics
@@ -443,7 +464,7 @@ Setting:
   SingleClick: 1 Clic
 History:
   StatsSegment: '{0}: {1}'
-  Puzzles: "{0:plural one='% Solicitud' other='% Solicitudes'}"
+  Puzzles: "{0} {1} {0:plural one='Solicitud' other='Solicitudes'}"
   PlayedTime: 'Tiempo Jugado: {0}'
   Card: Cartas {0}
   Mana: Mana
@@ -699,9 +720,6 @@ MessageDialog:
     \ actualizaciones, consulte los anuncios de Steam.\n\nSi encuentra algún error\
     \ durante el juego, puede contactarnos en nuestra comunidad de Steam o en el servidor\
     \ de Discord."
-  GamepadUnfinishedText: La compatibilidad con el gamepad está en desarrollo.
-  GamepadUnfinishedSubText: Actualmente no se recomienda el uso del Gamepad debido
-    a los gráficos inacabados que podrían aparecer.
 Debut:
   KaguyaChats:
   - Voy a comprobar la situación también.
@@ -772,6 +790,20 @@ Cards:
   UpgradePrice: "Coste: {0} <sprite=\"Gold\" name=\"gold\">\nDinero: {1} <sprite=\"\
     Gold\" name=\"gold\">"
   NotInPool: No esta en el grupo de Recompensas de Cartas
+  PackName: Paquete de Cartas
+  PackTitle: Activar Paquete de Cartas
+  PackNone: Nada
+  PackTooltip: '{0}{1}'
+  PackEnabledSuffix: (Activado)
+  PackDisabledSuffix: (Desactivado)
+  PackEnabled: Activado
+  PackDisabled: Desactivado
+  PackSwitchTitle: Activar/Desactivar Paquete de Cartas
+  PackSwitchDescription: "Solo se puede configurar en el menú principal.\nLos cambios\
+    \ no afectan a las partidas en curso.\n\nUn Paquete de cartas puede contener varias\
+    \ cartas que deben activarse o desactivarse simultáneamente.\nActualmente, solo\
+    \ se admiten paquetes de una sola carta, por lo que no es posible previsualizar\
+    \ el contenido completo de un sobre."
 CardDetail:
   Sketch: Inacabado
   Illustrator: 'Artista :'
@@ -911,3 +943,6 @@ Ultimate:
   MaxPower: 'Cargas Máximas: {0}'
 SelectCard:
   DreamCardsToHand: 'Sueño: Coloca hasta 1 carta en la mano'
+Mod:
+  PlayingMod: Jugando con Mods
+  ModList: Lista de Mods

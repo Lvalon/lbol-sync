@@ -1468,9 +1468,9 @@ NewsNegative:
   Description: "Lose {Value1} <sprite=\"Point\" name=\"Power\">.\n|Limited【{DeckCounter}】|"
   Name: Negative News
   FlavorText: '…has set out to find the true culprit who stole the Jeweled Branch.
-    This time, before Reimu was invited as a guest to the exhibition, it was revealed
+    This time, before Reimu was invited as a guest to the exposition, it was revealed
     that the Hakurei Shrine had been in a deep financial crisis, and was struggling
-    to keep up with its operating costs. In the mean time, the exhibition organizer…'
+    to keep up with its operating costs. In the mean time, the exposition organizer…'
   DetailText: Cannot be removed with the |Prepare| option after bosses.
 NewsTidbit:
   Description: "Gain {Value1} |Lock On|.\n|Limited【{DeckCounter}】|"
@@ -1544,7 +1544,7 @@ Zhulianshen:
   Description: 'Gain {Block} |Block|.
 
     Gain {Value1} |Ward|.'
-  Name: Mountain God's Rope
+  Name: Mountain God's Blessing
 XiaodingKill:
   Description: If the target has {Value1} or less life, defeat it.
   Name: Ritual of Exorcism
@@ -1567,7 +1567,7 @@ HappyNewYear:
     Gain {Value1} |Firepower| if an attack card is chosen, or {Value1} |Spirit| if\
     \ a defense card is chosen."
   Name: New Year Visit
-  FlavorText: (I'm not sure what this image is suppossed to convey, can anyone help?)
+  FlavorText: (I'm not sure what this image is supposed to convey, can anyone help?)
 XingMoney:
   Description: "Deal {Damage} damage.\n|Expel|: Gain {Value1} <sprite=\"Point\" name=\"\
     Gold\">."
@@ -2205,9 +2205,9 @@ BrokenTimeline:
     from the mana base at the start of this extra turn.
 SakuyaDetective:
   Name: All-Points Bulletin
-  Description: "Draw {Value2} card{Value2:plural one='' other='s'}.\nWhen playing\
+  Description: "Draw {Value2} card{Value2:plural one='' other='s'}.\nWhen fighting\
     \ against a real culprit, deal {Value1} damage to her at the beginning of combat.\n\
-    ({BossDamage} damage have been accumulated)"
+    ({BossDamage} damage has been accumulated)"
   FlavorText: Although you may have forgotten, this game is actually a crime investigation
     game.
 SakuyaUsage:
@@ -2550,13 +2550,13 @@ OptBottom:
   Description: Place {TargetName} on the bottom of the draw pile.
   FlavorText: It's no accident that there's been an accident.
 CirnoFreeze:
-  Description: "If there is a {SelfName} in the hand, all cards cost {Mana} more to\
-    \ play.\nAfter {FreezeTimes} card{FreezeTimes:plural one=' is' other='s are'}\
-    \ played, |Exile| a {SelfName} in the hand."
+  Description: "If there is a {SelfName} in the hand, all cards in the hand cost {Mana}\
+    \ more to play.\nAfter {FreezeTimes} card{FreezeTimes:plural one=' is' other='s\
+    \ are'} played, |Exile| a {SelfName} in the hand."
   Name: Mana Freeze
 DoubleMana:
-  Name: Fairy's Wake Up
-  Description: "Double existing mana.\n|Overdraft| {Value1} ."
+  Name: Fairy's Wake-Up
+  Description: "Double existing mana.\n|Overdraft| {Value1}."
 MoonTipsBag:
   Name: Yukari Tips Bag
   Description: "Choose 1 of {Value1} |Tips for Against the Moon|. Gain its effect.\n\
@@ -2858,7 +2858,7 @@ YijiSkill:
     Rare Skills can also appear."
   Name: Channeling The Gods
 YijiEarthSpike:
-  Description: Deal {Damage} and apply {Value1} |Weak| to each enemy.
+  Description: Deal {Damage} damage and apply {Value1} |Weak| to each enemy.
   Name: Power of Gion
 YijiPurify:
   Description: Each card in the hand gains |Pure|, removing their colored mana cost
@@ -3441,8 +3441,8 @@ Zhendijianzao:
 DreamExpress:
   Name: Dream Express
   Description: At the end of {PlayerName}'s turn, |Dream| {Value1}, then deal damage
-    to each enemy equal twice the {Value1:plural one='total cost' other='sum of the
-    total costs'} of the |Dreamed| card{Value1:plural one='' other='s'}.
+    to each enemy equal to twice the {Value1:plural one='total cost' other='sum of
+    the total costs'} of the |Dreamed| card{Value1:plural one='' other='s'}.
   FlavorText: Sunsets, palm trees, and speeding through cyberspace.
 DebugAddRandomCardsToExile:
   Name: Add Random Cards to Exile
@@ -3486,7 +3486,7 @@ SelfControl:
   Description: "|Choose|: Enter |Passion| or |Serenity|.\nAt the end of {PlayerName}'s\
     \ turn, gain {Value1} |Firepower| if she's in |Passion|, or {Value2} |Block| if\
     \ she's in |Serenity|."
-  Name: Self-Control
+  Name: Self-Fulfillment
   ExtraDescription1: Enter |Passion|.
   ExtraDescription2: Enter |Serenity|.
 KoishiDrawTopCards:
@@ -3514,7 +3514,7 @@ AliceBlockB:
   Description: Gain {Block} |Block|.
 AliceKickerAttack:
   Name: Kicker Attack
-  Description: "Deam {Damage} damage.\n|Kicker {KickerCost}|: Deal damage an additional\
+  Description: "Deal {Damage} damage.\n|Kicker {KickerCost}|: Deal damage an additional\
     \ time."
 DollFire:
   Name: Doll Cremation
@@ -3560,3 +3560,42 @@ ShiningPotion:
   Description: "Gain {Block} |Block|.\nAdd an |Unstable Potion| to the draw pile.\n\
     |Overdrive {Value2}|: Add {Value1} instead."
   FlavorText: '"You told me to go into the quilt just to look at this?"'
+SnowconeTdm:
+  Name: Misty Lake Snowcone
+  FlavorText: '"Bleh…what flavor is this!? This isn''t blueberry!"'
+  Description: "Deal {Damage} damage.\nApply |Cold| on hit.\nWhen used for the first\
+    \ time on an enemy, gain {Value1} <sprite=\"Point\" name=\"Gold\">."
+DayaojingTdm:
+  Name: Daiyousei, Snowcone Assistant
+  FlavorText: "\"Prepare yourself! I'm going to throw snowballs at you!\""
+  ExtraDescription1: "{FriendA}Add {Value1} |Misty Lake Snowcone{Value1:plural one=''\
+    \ other='s'}| to the hand."
+  ExtraDescription3: '{FriendU}Gain {Value2} |Frost Armor|. Increases for each point
+    of |Unity| on {SelfName}.'
+  Description: '{FriendP}Deal {Damage} attack damage to a random enemy.'
+  UpgradedExtraDescription1: "{FriendA}Add {Value1} |Misty Lake Snowcone{Value1:plural\
+    \ one='' other='s'}| to the hand. |Upgrade| one of them."
+MagicianMeeting:
+  Description: (WIP) 
+  Name: Magician Gathering
+StreetArt:
+  Description: (WIP) 
+  Name: Street Performance
+HailWeather:
+  Description: (WIP) 
+  Name: Temperament of Hail
+SacrificeBlock:
+  Description: (WIP) 
+  Name: Heartless Sacrifice
+DollScry:
+  Description: (WIP) 
+  Name: Covert Ops
+WitchOfLovePotion:
+  Description: (WIP) 
+  Name: Witch's Love Potion
+KillerQueen:
+  Description: (WIP) 
+  Name: Killer Queen
+WanderlandAlice:
+  Description: (WIP) 
+  Name: Alice in Wonderland

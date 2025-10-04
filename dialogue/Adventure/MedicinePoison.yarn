@@ -13,9 +13,9 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Medicine>>
 <<lEnemyName Medicine>>
-"A visitor~! Can you take Lily out to play?" #line:098ef4d
+"Yay, a visitor! Can you take Lily out to play?" #line:098ef4d
 <<lPlayerName>>
-"Lily? (I think she's talking about these lilies-of-the-valley.)" #line:05cbfe0
+"Lily? (If memory serves, she's talking about these lilies-of-the-valley.)" #line:05cbfe0
 <<optionCard 1 {$sweetPoison}>>
 <<optionCard 2 {$lily}>>
 -> [Accept] Increase maximum life by {$maxhp}, restore all life, gain Misfortune: |{getCardName($sweetPoison)}|. #line:0bf4fe7
@@ -26,7 +26,7 @@ title: Main
     <<lPlayerName>>
     (It smells disgusting, but somehow I don't feel tired anymore.) #line:0d37c4e
     <<lEnemyName Medicine>>
-    "Lily is also happy to help you out~" #line:0e51858
+    "Lily is also happy to help you out!" #line:0e51858
 -> [Refuse] Lose {$hpLose} life, gain |{getCardName($lily)}|. #line:05cf379
     {getPlayerName()} nonchalantly picks up a bunch of lilies-of-the-valley. #line:0a83369
     <<shake 3>>
@@ -36,5 +36,5 @@ title: Main
     <<lPlayerName>>
     "It hurts so much I can't even feel the pain anymore..." #line:0570270
     <<lEnemyName Medicine>>
-    "Looks like Lily is still very toxic~" #line:0eba661
+    "Looks like Lily is still very toxic, heehee." #line:0eba661
 ===

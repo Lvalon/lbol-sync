@@ -1,6 +1,7 @@
 using System;
 using LBoL.Core;
 using LBoL.Presentation.InputSystemExtend;
+using UnityEngine;
 
 namespace LBoL.Presentation.UI;
 
@@ -14,6 +15,11 @@ public abstract class UiDialogBase : UiBase, IInteractablePanel
 			return text;
 		}
 		return text.Replace("(clone)", "", StringComparison.OrdinalIgnoreCase).Trim();
+	}
+
+	public GameObject GetGameObject()
+	{
+		return gameObject;
 	}
 
 	protected sealed override void OnTransitionInFinished()

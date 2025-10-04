@@ -32,10 +32,6 @@ public class PortraitGroup
 
 	public Sprite Get(string name)
 	{
-		if (!_spriteTable.TryGetValue(name, out var value))
-		{
-			return null;
-		}
-		return value;
+		return _spriteTable.GetValueOrDefault(name);
 	}
 }

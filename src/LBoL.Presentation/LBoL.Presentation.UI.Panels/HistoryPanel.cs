@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -60,10 +59,10 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 	private GameObject puzzlesParent;
 
 	[SerializeField]
-	private TextMeshProUGUI puzzleText;
+	private TextMeshProUGUI modeText;
 
 	[SerializeField]
-	private TextMeshProUGUI oldPuzzleText;
+	private TextMeshProUGUI puzzleText;
 
 	[SerializeField]
 	private GameObject[] puzzleIcons;
@@ -128,6 +127,15 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 	[SerializeField]
 	private TextMeshProUGUI playedTimeText;
 
+	[SerializeField]
+	private Image packImage;
+
+	[SerializeField]
+	private Sprite packSprite;
+
+	[SerializeField]
+	private Sprite noPackSprite;
+
 	[Header("Resources")]
 	[SerializeField]
 	private BaseManaWidget baseManaTemplate;
@@ -154,11 +162,16 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 
 	private string seedString;
 
+	private SimpleTooltipSource _packTooltipSource;
+
+	private Sequence _sequence;
+
 	private void Awake()
 	{
 		recordRowTemplate.gameObject.SetActive(value: false);
 		cardCellTemplate.gameObject.SetActive(value: false);
 		seedButton.onClick.AddListener(CopySeed);
+		_packTooltipSource = SimpleTooltipSource.CreateDirect(packImage.gameObject, "Cards.PackTitle".Localize(), "Cards.PackNone".Localize()).WithPosition(TooltipDirection.Top, TooltipAlignment.Center);
 	}
 
 	protected override void OnShowing()
@@ -241,6 +254,10 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 
 	void IInputActionHandler.OnCancel()
 	{
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			AudioManager.Button(1);
+		}
 		Hide();
 	}
 
@@ -323,19 +340,23 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 				});
 			}
 			difficultyIcon.sprite = difficultyIcons.GetValueOrDefault(record.Difficulty, null);
+			string text = ((record.Mode == GameMode.StoryMode) ? "StartGame.StoryMode".Localize() : "StartGame.FreeMode".Localize());
 			if (record.Puzzles != PuzzleFlag.None)
 			{
 				puzzlesParent.SetActive(value: true);
-				string text = "UI.Numbers".LocalizeStrings()[PuzzleFlags.EnumerateComponents(record.Puzzles).Count()];
-				puzzleText.text = "History.Puzzles".LocalizeFormat(text);
+				string text2 = "UI.Numbers".LocalizeStrings()[PuzzleFlags.EnumerateComponents(record.Puzzles).Count()];
+				puzzleText.text = "History.Puzzles".LocalizeFormat(text, text2);
 				foreach (var (num, puzzleFlag) in PuzzleFlags.AllPuzzleFlags.WithIndices())
 				{
 					puzzleIcons[num].SetActive(record.Puzzles.HasFlag(puzzleFlag));
 				}
+				modeText.gameObject.SetActive(value: false);
 			}
 			else
 			{
 				puzzlesParent.SetActive(value: false);
+				modeText.gameObject.SetActive(value: true);
+				modeText.SetText(text);
 			}
 			string[] jadeBoxes = record.JadeBoxes;
 			if (jadeBoxes != null && jadeBoxes.Length > 0)
@@ -343,16 +364,16 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 				jadeBoxParent.SetActive(value: true);
 				List<string> list = new List<string>();
 				jadeBoxes = record.JadeBoxes;
-				foreach (string text2 in jadeBoxes)
+				foreach (string text3 in jadeBoxes)
 				{
-					JadeBox jadeBox = Library.TryCreateJadeBox(text2);
+					JadeBox jadeBox = Library.TryCreateJadeBox(text3);
 					if (jadeBox != null)
 					{
 						list.Add(jadeBox.Name);
 					}
 					else
 					{
-						Debug.LogError("JadeBox " + text2 + " not found");
+						Debug.LogError("JadeBox " + text3 + " not found");
 					}
 				}
 				jadeBoxNamesText.text = string.Join(" ", list);
@@ -418,8 +439,8 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 				if (dictionary.TryGetValue(key, out var value))
 				{
 					Color valueOrDefault = rarityColors.GetValueOrDefault(key, Color.white);
-					string text3 = "History.StatsSegment".LocalizeFormat(("Rarity." + key).Localize(), value);
-					list2.Add(UiUtils.WrapByColor(text3, valueOrDefault));
+					string text4 = "History.StatsSegment".LocalizeFormat(("Rarity." + key).Localize(), value);
+					list2.Add(UiUtils.WrapByColor(text4, valueOrDefault));
 				}
 			}
 			exhibitStatsText.text = string.Join("   ", list2);
@@ -483,14 +504,14 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 				if (dictionary2.TryGetValue(key2, out var value2))
 				{
 					Color valueOrDefault3 = rarityColors.GetValueOrDefault(key2, Color.white);
-					string text4 = "History.StatsSegment".LocalizeFormat(("Rarity." + key2).Localize(), value2);
-					list4.Add(UiUtils.WrapByColor(text4, valueOrDefault3));
+					string text5 = "History.StatsSegment".LocalizeFormat(("Rarity." + key2).Localize(), value2);
+					list4.Add(UiUtils.WrapByColor(text5, valueOrDefault3));
 				}
 			}
 			if (num9 > 0)
 			{
-				string text5 = "History.StatsSegment".LocalizeFormat("CardType.Misfortune".Localize(), num9);
-				list4.Add(UiUtils.WrapByColor(text5, misfortuneColor));
+				string text6 = "History.StatsSegment".LocalizeFormat("CardType.Misfortune".Localize(), num9);
+				list4.Add(UiUtils.WrapByColor(text6, misfortuneColor));
 			}
 			cardStatsText.text = string.Join("   ", list4);
 			Vector2 zero = Vector2.zero;
@@ -518,15 +539,36 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 			{
 				seedText.text = seedString + "    " + "History.NotAutoSeed".Localize();
 			}
-			string text6 = "";
+			string text7 = "";
 			if (!record.GameVersion.IsNullOrEmpty())
 			{
-				text6 = text6 + record.GameVersion + "    ";
-				text6 = ((!record.ShowRandomResult) ? (text6 + UiUtils.WrapByColor("StartGame.NotShowRandomResult".Localize(), GlobalConfig.UiRed)) : (text6 + UiUtils.WrapByColor("StartGame.ShowRandomResult".Localize(), GlobalConfig.UiRed)));
-				text6 = text6 + "    " + UiUtils.WrapByColor("History.ReloadTimes".LocalizeFormat(record.ReloadTimes), GlobalConfig.UiBlue) + "    ";
+				text7 = text7 + record.GameVersion + "    ";
+				text7 = ((!record.ShowRandomResult) ? (text7 + UiUtils.WrapByColor("StartGame.NotShowRandomResult".Localize(), GlobalConfig.UiRed)) : (text7 + UiUtils.WrapByColor("StartGame.ShowRandomResult".Localize(), GlobalConfig.UiRed)));
+				text7 = text7 + "    " + UiUtils.WrapByColor("History.ReloadTimes".LocalizeFormat(record.ReloadTimes), GlobalConfig.UiBlue) + "    ";
 			}
-			text6 += "History.PlayedTime".LocalizeFormat(Utils.SecondsToHHMMSS(record.TotalSeconds));
-			playedTimeText.text = text6;
+			text7 += "History.PlayedTime".LocalizeFormat(Utils.SecondsToHHMMSS(record.TotalSeconds));
+			playedTimeText.text = text7;
+			if (record.Packs == null || record.Packs.Length == 0)
+			{
+				packImage.sprite = noPackSprite;
+				_packTooltipSource.SetDirect("Cards.PackTitle".Localize(), "Cards.PackNone".Localize());
+				return;
+			}
+			string[] packs = record.Packs;
+			packImage.sprite = packSprite;
+			StringBuilder stringBuilder3 = new StringBuilder();
+			foreach (var (num14, key3) in packs.WithIndices())
+			{
+				stringBuilder3.Append((num14 + 1).ToString());
+				stringBuilder3.Append(". ");
+				IDisplayWord packDisplayWord = Packs.GetPackDisplayWord(key3);
+				stringBuilder3.Append(packDisplayWord.Name);
+				if (num14 < packs.Length - 1)
+				{
+					stringBuilder3.Append("\\n");
+				}
+			}
+			_packTooltipSource.SetDirect("Cards.PackTitle".Localize(), stringBuilder3.ToString());
 		}
 		catch (Exception exception)
 		{
@@ -545,13 +587,14 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 	private void CopySeed()
 	{
 		GUIUtility.systemCopyBuffer = seedString;
-		StartCoroutine(CopySeedRunner());
-	}
-
-	private IEnumerator CopySeedRunner()
-	{
 		seedCopyHint.gameObject.SetActive(value: true);
-		yield return new WaitForSeconds(0.5f);
-		seedCopyHint.gameObject.SetActive(value: false);
+		_sequence.Kill();
+		_sequence = DOTween.Sequence().Append(seedCopyHint.DOFade(1f, 0.2f).From(0f)).AppendInterval(0.6f)
+			.Append(seedCopyHint.DOFade(0f, 0.2f))
+			.AppendCallback(() =>
+			{
+				seedCopyHint.gameObject.SetActive(value: false);
+			})
+			.SetUpdate(isIndependentUpdate: true);
 	}
 }

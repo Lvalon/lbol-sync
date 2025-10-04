@@ -67,21 +67,21 @@ HasSeenBag #line:0cd13d8
 <<varLine Yes1Dialogue>>
 "Ahaha."\n(Why do you think you're here?) #line:041b730
 <<varLine Yes2Dialogue>>
-"Well, there are some special circumstances on my end."\n(Who'd pay me for overtime!) #line:0c3ba74
+"Well, there are some special circumstances on my end."\n(Who'd pay me for overtime?!) #line:0c3ba74
 <<varLine Yes3Dialogue>>
 "I have more important matters to attend to."\n(Like cleaning the princess's HappyCons...) #line:0494427
 <<varLine Yes4Dialogue>>
-"Well, I already sent some rabbits to handle it."\n(That's a lie, they're all on vacation, and none of them will take my calls.) #line:0b92ee1
+"Well, I already sent some rabbits to handle it."\n(That's a lie. They're all on vacation, and none of them will take my calls.) #line:0b92ee1
 <<varLine Yes5Dialogue>>
-"Haha, I'm a bit busy lately."\n(Why does Eientei's middle manager also have to work as the janitor...) #line:0191c2b
+"Haha, I've been a bit busy lately."\n(I can't believe Eientei's middle manager also has to work as the janitor...) #line:0191c2b
 <<varLine No1Dialogue>>
 "Indeed, it's a relief to have Miss {getPlayerShortName()} here."\n(Phew, we can reduce some of our expenses this quarter.) #line:0572e10
 <<varLine No2Dialogue>>
-"You're so reliable, {getPlayerShortName()}."\n(No salary or travel expenses needed, what a great worker.) #line:05fd0a6
+"You're so reliable, {getPlayerShortName()}."\n(No salary or travel expenses needed; what a great worker.) #line:05fd0a6
 <<varLine No3Dialogue>>
 "Haha, Eientei will be very happy to see you on board, {getPlayerShortName()}."\n(I'll send you an offer when you find the Lost Branch!) #line:0b31f0d
 <<varLine No4Dialogue>>
-"Miss {getPlayerShortName()} is really efficient."\n(I can use the undelivered exhibits to balance the account of the 'Circle Fit' the princess recently purchased. ) #line:04cdec6
+""You're really efficient, Miss {getPlayerShortName()}."\n(I can use the undelivered exhibits to balance the account of the 'Circle Fit' the princess recently purchased. ) #line:04cdec6
 <<varLine No5Dialogue>>
 "Classic {getPlayerShortName()}, so professional!"\n(Hopefully I still have time to watch "Alice in Shanghai"!) #line:0b66fe1
 <<getDialogues>>
@@ -108,7 +108,7 @@ title: Yes1
 <<endif>>
 <<if getPlayerId() == "Marisa">>
     <<lPlayerName>>
-    "Yeah, more exhibits! Though shouldn't you be even stronger since you have so many exhibits?" #line:036a534
+    "Yeah, more exhibits! Though, shouldn't you be even stronger since you have so many exhibits?" #line:036a534
 <<elseif getPlayerId() == "Sakuya">>
     <<lPlayerName>>
     "Thank you, Miss Reisen. Would you like to pursue the culprit with me?" #line:055861b
@@ -132,7 +132,7 @@ title: No1
     <<setAdventureImage "/FaceNo1" 3 0.0>>
 <<endif>>
 <<lPlayerName>>
-"It's alright, it's a piece of cake for me." #line:005e158
+"It's alright. It's a piece of cake for me." #line:005e158
 <<wait 0.2>>
 <<crossfadeAdventureImage "/FaceNo1" 0.2 2>>
 <<lEnemyName Reisen>>

@@ -25,7 +25,7 @@ public class AchievementHintWidget : MonoBehaviour
 		title.text = achievementDisplayWord.Name;
 		description.text = achievementDisplayWord.Description;
 		Sprite sprite = ResourcesHelper.TryGetAchievementSprite(key);
-		if (sprite != null)
+		if ((bool)sprite)
 		{
 			image.sprite = sprite;
 		}

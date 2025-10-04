@@ -3,7 +3,6 @@ using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core.Battle;
 using LBoL.Core.Battle.BattleActions;
-using LBoL.Core.Cards;
 using LBoL.Core.Units;
 
 namespace LBoL.Core.StatusEffects;
@@ -22,11 +21,12 @@ public sealed class Grace : StatusEffect
 		HandleOwnerEvent(unit.BlockShieldGaining, OnBlockShieldGaining);
 		ReactOwnerEvent(Battle.CardUsed, OnCardUsed);
 		ReactOwnerEvent(Battle.UsUsed, OnUsUsed);
+		ReactOwnerEvent(Battle.SpecialResolved, OnSpecialResolved);
 	}
 
 	private void OnDamageDealing(DamageDealingEventArgs args)
 	{
-		if (args.DamageInfo.DamageType == DamageType.Attack && !(args.ActionSource is Card { CardType: CardType.Friend }))
+		if (args.DamageInfo.DamageType == DamageType.Attack)
 		{
 			args.DamageInfo = args.DamageInfo.IncreaseBy(Level);
 			args.AddModifier(this);
@@ -71,6 +71,14 @@ public sealed class Grace : StatusEffect
 	}
 
 	private IEnumerable<BattleAction> OnUsUsed(UsUsingEventArgs args)
+	{
+		if (_active)
+		{
+			yield return new RemoveStatusEffectAction(this);
+		}
+	}
+
+	private IEnumerable<BattleAction> OnSpecialResolved(CardEventArgs args)
 	{
 		if (_active)
 		{
