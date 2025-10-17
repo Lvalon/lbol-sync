@@ -478,18 +478,6 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			{
 				_selectingVisible = value;
 				int outlineType = 0;
-				switch (_type)
-				{
-				case ModelType.SingleSprite:
-					outlineType = 0;
-					break;
-				case ModelType.Spine:
-					outlineType = 0;
-					break;
-				case ModelType.Effect:
-					outlineType = 1;
-					break;
-				}
 				HighlightManager.SetOutlineEnabled(spineSkeleton.transform.parent.gameObject, outlineType, value);
 				if (value)
 				{

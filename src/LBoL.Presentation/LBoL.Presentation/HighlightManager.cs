@@ -52,7 +52,7 @@ public sealed class HighlightManager : MonoBehaviour
 			LayerIndex = layerIndex;
 			RenderTextureDescriptor desc = new RenderTextureDescriptor(Screen.width / 2, Screen.height / 2, RenderTextureFormat.ARGB32)
 			{
-				depthStencilFormat = GraphicsFormat.D32_SFloat_S8_UInt,
+				depthStencilFormat = SystemInfo.GetGraphicsFormat(DefaultFormat.DepthStencil),
 				msaaSamples = 1,
 				useMipMap = false,
 				autoGenerateMips = false
@@ -78,7 +78,7 @@ public sealed class HighlightManager : MonoBehaviour
 				UnityEngine.Object.Destroy(_renderTexture);
 			}
 			RenderTextureDescriptor renderTextureDescriptor = new RenderTextureDescriptor(Screen.width / 2, Screen.height / 2, RenderTextureFormat.ARGB32);
-			renderTextureDescriptor.depthStencilFormat = GraphicsFormat.D32_SFloat_S8_UInt;
+			renderTextureDescriptor.depthStencilFormat = SystemInfo.GetGraphicsFormat(DefaultFormat.DepthStencil);
 			renderTextureDescriptor.msaaSamples = 1;
 			renderTextureDescriptor.useMipMap = false;
 			renderTextureDescriptor.autoGenerateMips = false;

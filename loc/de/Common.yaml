@@ -3,23 +3,23 @@ Game:
   Money: Geld
   Card: Karten
   Exhibit: Ausstellungsstücke
-  Difficulty: Schwierigkeitsgrad
+  Difficulty: Schwierigkeitsstufe
   Deck: Bibliothek
   ActualOrder: Tatsächliche Reihenfolge
   Title: 'Touhou: Lost Branch of Legend'
   Level: Level
-  EndTurn: Beende Zug
+  EndTurn: Zug Beenden
   BattleStart: Kampfbeginn
   RoundCounter: Runde {0}
   TurnCounter: Zug {0}
   ExtraTurn: Extrazug
-  NextSkip: Überspringe Belohnungen
+  NextSkip: Überspringen
   NextStage: Nächster Akt
   Achievement: Errungenschaften
   IndexOrderExplain: "Karten werden nach ihrer Indexnummer in der Sammlung sortiert.\n\
     Karten mit demselben Namen werden in der tatsächlichen Reihenfolge angezeigt."
   ActualOrderExplain: "Zeige die Karten in der Reihenfolge, in der sie den Stapel\
-    \ betreten.\n\nBibliothek: Die Reihenfolge in welcher die Karten erworben wurden.\n\
+    \ betreten.\n\nBibliothek: Die Reihenfolge, in welcher die Karten erworben wurden.\n\
     Ziehstapel: Die erste Karte ist \"die oberste Karte im Stapel\".\nAblagestapel:\
     \ Die letzte Karte ist \"die oberste Karte im Stapel\".\n\nStandardmäßig kann\
     \ der Ziehstapel nicht in der korrekten Reihenfolge angezeigt werden."
@@ -50,7 +50,7 @@ Game:
   Next: Weiter
   Passive:  Passiv 
   PlayerNameTurn: '{0}s Zug'
-  FollowCardOnly: Zeige Folgeaktionskarten an
+  FollowCardOnly: Zeige Folgeaktionen an
   UnlockLevel: Untersuchungsstufe
   KickerPrefer: Bonuskosten priorisieren
   InTurn: Innerhalb des Zuges
@@ -69,8 +69,8 @@ Explain:
   Title: Hinweis
   RemiliaMeet: "1. Ersetze die Karten mit den gleichen Kosten.\n2. Die Verbesserung\
     \ der Karte bleibt beim Ersetzen erhalten."
-  PowerDescription: "Die Verwendung einer Zauberkarte verbraucht eine ganze Ladung.\n\
-    |d:(Wird im oberen linken Eck des Bildschirms angezeigt.)|"
+  PowerDescription: "Die Verwendung einer Zauberkarte verbraucht eine volle Ladung.\n\
+    |d:(Wird im oberen linken Eck des Bildschirms angezeigt)|"
   ShinmyoumaruForge: "1. Angriffs- und Abwehrkarten werden durch Karten des gleichen\
     \ Kartentyps ersetzt.\n2. Die Verbesserung der Karte bleibt beim Ersetzen erhalten."
   RollCard: "|Mögliche Karten durch Kartenbelohnungen|\n\nDu kannst gewisse Karten\
@@ -81,8 +81,8 @@ Explain:
     \ hast.\n3: Alle Farben der Karte sind in der |Manabasis| vertreten. Philosophen-Mana\
     \ wird nicht mitgezählt.\n\nNehmen wir an, du spielst als Reimu und besitzt ein\
     \ |Dunkles Grimoire|, einen |Stein des Philosophen| und einen |Wunderhammer|.\
-    \ |d:(Du hast zu Beginn dein schimmerndes Ausstellungsstück mit Eirin getauscht\
-    \ …)| \nDie |Manabasis| besteht somit aus <sprite=\"ManaSprite\" name=\"W\"><sprite=\"\
+    \ |d:(Du hast zu Beginn dein schimmerndes Ausstellungsstück mit Eirin getauscht)|\
+    \ \nDie |Manabasis| besteht somit aus <sprite=\"ManaSprite\" name=\"W\"><sprite=\"\
     ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\"\
     \ name=\"R\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"\
     P\"><sprite=\"ManaSprite\" name=\"C\">. Es erscheinen nun exklusive Karten von\
@@ -110,9 +110,9 @@ UI:
   Exit: Verlassen
   Skip: Überspringen
   Setting: Einstellungen
-  ExitGame: Verlasse Spiel
+  ExitGame: Spiel Verlassen
   SaveHint: Spiel gespeichert.
-  Display: Zeigen
+  Display: Anzeigen
   Hide: Verstecken
   Hiding: Versteckt
   Confirm: <size=90%>Bestätigen
@@ -134,11 +134,11 @@ UI:
   - '10'
   SpellTitled: '  {0} "{1}"'
   SpellUntitled: '"{0}"'
-  SkipHint: '{0} zum überspringen'
-  CopyHint: Seed wurde in der Zwischenablage gespeichert.
+  SkipHint: 'Drücke {0}, um zu überspringen'
+  CopyHint: Seed wurde in die Zwischenablage gespeichert.
   SideCloseHint: Klicken, um zu schließen
   SeRemove: '{0} ist verschwunden'
-  SeAmulet: '{0} konnte widerstehen'
+  SeAmulet: '{0} widerstanden'
   Gamepad:
     SelectBaseMana: Auswählen
     SelectAllSameColorBaseMana: Alle in derselben Farbe auswählen
@@ -153,13 +153,13 @@ MainMenu:
   LifeData: Statistik
   ComplexRules: Fortgeschrittene Regeln
   History: Historie
-  SelectProfile: Wähle Profil
+  SelectProfile: Wähle ein Profil
   DeleteProfile: Dieses Profil löschen?
-  LastPlayed: Zuletzt Gespielt
+  LastPlayed: <size=80%>Zuletzt gespielt
   Licenses: Lizenzen
-  ExitGame: Verlasse Spiel
+  ExitGame: Spiel Verlassen
   DeleteYes: Löschen
-  EarlyAccess: EA Hinweis
+  EarlyAccess: EA-Hinweis
   PlayedTime: Spielzeit
   DeleteNo: Abbrechen
   RestoreGame: Durchlauf Fortsetzen
@@ -206,8 +206,8 @@ Setting:
     Select6: Auswählen 6
     Select7: Auswählen 7
     Select2: Auswählen 2
-    ShowEnemyMoveOrder: Zeige Reihenfolge feindlicher Aktionen (Halten)
-    EndTurn: Beende Zug
+    ShowEnemyMoveOrder: Zeige Reihenfolge Feindlicher Aktionen (Halten)
+    EndTurn: Zug Beenden
     ToggleBaseDeck: Bibliothek Umschalten
     ToggleMap: Landkarte Umschalten
     ToggleDiscardZone: Ablagestapel Umschalten
@@ -221,16 +221,16 @@ Setting:
     PoolG: Bewege <sprite="ManaSprite" name="G">
     PoolP: Bewege <sprite="ManaSprite" name="P">
     UseUs: Zauberkarte Benutzen
-    SkipDialog: Dialog beschleunigen (Halten)
+    SkipDialog: Dialog Beschleunigen (Halten)
     RebindMessage: Drücke eine Taste für "{0}", drücke ESC zum Abbrechen.
-    ToggleMinimize: Temporär die Benutzeroberfläche ausblenden
+    ToggleMinimize: Benutzeroberfläche Temporär Ausblenden
   Key: Steuerung
   ResetDefault: Standard
   FullScreen: Vollbildschirm
-  RecommendVolume: Zurücksetzen
+  RecommendVolume: <size=95%>Zurücksetzen
   TurboMode: Turbomodus
   LostFocusMute: Im Hintergrund stummschalten
-  Detailed: Detailiert
+  Detailed: Detailliert
   Preference: Spiel
   Resolution: Auflösung
   DontShow: Deaktiviert
@@ -244,11 +244,11 @@ Setting:
   DontWarn: Nicht Warnen
   Enable: Aktivieren
   Main: Allgemein
-  ShowCardOrder: Kartenreihenfolge Anzeigen
+  ShowCardOrder: Kartenreihenfolge anzeigen
   ShowReload: Neustartzähler Anzeigen
   HintLevel: Hinweise
-  ResetHint: <size=90%>Hinweise Zurücksetzen
-  EnableKeyboard: Tastatur Aktivieren
+  ResetHint: <size=85%>Hinweise Zurücksetzen
+  EnableKeyboard: Tastatur aktivieren
   Cursor: Mauszeiger
   SystemCursor: System
   LbolCursor: Spiel
@@ -269,10 +269,10 @@ Setting:
     \ betroffen."
   NonVsync: '{0}FPS'
   NoLimit: Unbegrenzt
-  TooltipSize: Infofenster Schriftgröße
-  TooltipSizeDescription: "Anpassung der Schriftgröße in Infofenstern für Karten,\
-    \ Ausstellungsstücke, Angriffsintentionen, usw.\nDie Standardgröße ist \"Klein\"\
-    . Es wird empfohlen auf \"Groß\" umzustellen, wenn auf einer geringen Auflösung\
+  TooltipSize: Infofenster-Schriftgröße
+  TooltipSizeDescription: "Anpassung der Schriftgröße in den Infofenstern für Karten,\
+    \ Ausstellungsstücke, Angriffsintentionen, usw.\nDie Standardgröße ist |Klein|.\
+    \ Es wird empfohlen auf |Groß| umzustellen, wenn auf einer geringen Auflösung\
     \ gespielt wird."
   FrameRate: Framerate
   Keyword: Schlüsselwörter
@@ -288,24 +288,25 @@ Setting:
   Monitor: Bildschirm
   Shake: Kamerawackeln
   SingleEnemyAutoSelectDescription: Bestimmt, ob Karten ohne die Auswahl eines Ziels
-    ausgespielt werden können, falls nur noch ein Feind anwesend ist.
+    ausgespielt werden können, falls sich nur ein Feind auf dem Schlachtfeld befindet.
   KeywordDescription: "Wird diese Einstellung auf |Kurz| gestellt, werden Beschreibungen\
     \ für häufig vorkommende Schlüsselwörter nicht mehr eingeblendet.\n|r:Nur für\
-    \ erfahrene Spieler empfohlen.|\n|d:(Häufig vorkommende Schlüsselwörter sind ||Feuerkraft||d:,|\
-    \ |Geist||d:,| |Block||d:,| |Barriere||d:,| |Ausweichen||d:,| |Präzise||d:,| |Philosophen-Mana||d:,|\
-    \ |Verbesserung||d:,| |Talente| |d:und| |Hybridkosten||d:.)|"
+    \ erfahrene Spieler empfohlen.|\n|d:(Häufig vorkommende Schlüsselwörter sind|\
+    \ |Feuerkraft||d:,| |Geist||d:,| |Block||d:,| |Barriere||d:,| |Ausweichen||d:,|\
+    \ |Präzise||d:,| |Philosophen-Mana||d:,| |Verbesserung||d:,| |Talente| |d:und|\
+    \ |Hybridkosten||d:.)|"
   RightClickCancelDescription: "Bestimmt, ob die rechte Maustaste zum Abbrechen verwendet\
-    \ werden soll.\nBricht Aktionen ab, schließt die meisten Fenster der Bedienoberfläche."
+    \ werden soll.\nBricht Aktionen ab und schließt die meisten Fenster der Bedienoberfläche."
   TooltipWide: Breite Infofenster
   ShakeDescription: Aktiviert Kamerawackeln durch Schaden in Kämpfen.
-  IllustratorDescription: Bestimmt, ob der Name des Künstlers der Illustration in
+  IllustratorDescription: Bestimmt, ob der Name des Künstlers der Illustration auf
     der Karte angezeigt werden soll.
   TooltipWideDescription: "Falls ein Infofenster eine gewisse Größe erreichen würde,\
     \ wird es stattdessen breiter.\nDurch diese Option werden Infofenster immer zuerst\
     \ breiter.\nAbhängig von der Sprache kann dadurch das Problem behoben werden,\
     \ dass die Überschrift des Infofensters zwei Zeilen benötigt."
   LoopOrderDescription: "Wechselt die Darstellung von Farbpaaren nach dem Schema von\
-    \ Magic: The Gathering.\nDie Darstellung von Weiß/Rot, Weiß/Grün und Blau/Grün\
+    \ 'Magic: The Gathering'.\nDie Darstellung von Weiß/Rot, Weiß/Grün und Blau/Grün\
     \ wird dadurch gespiegelt. (<sprite=\"ManaSprite\" name=\"HWR\"><sprite=\"ManaSprite\"\
     \ name=\"HWG\"><sprite=\"ManaSprite\" name=\"HUG\">→<sprite=\"ManaSprite\" name=\"\
     HRW\"><sprite=\"ManaSprite\" name=\"HGW\"><sprite=\"ManaSprite\" name=\"HGU\"\
@@ -314,8 +315,8 @@ Setting:
   AnimatingEnvironmentDescriptionLocked: "Aktiviert Hintergrundanimationen bei Kämpfen\
     \ oder in Spalten.\n(Gesperrt, kann nur im Hauptmenü geändert werden)"
   ShowShortcut: Schelltaste für Hand anzeigen
-  ShowShortcutDescription: Bestimmt, ob die Schnelltaste über der Karte auf der Hand
-    angezeigt werden soll.
+  ShowShortcutDescription: Bestimmt, ob die Schnelltasten über den jeweiligen Handkarten
+    angezeigt werden sollen.
   ShowCardOrderDescription: "Bestimmt, ob die Reihenfolge der Karten in den Stapeln\
     \ numerisch angezeigt werden sollen.\n\nBetrifft nur die Stapel, die in der tatsächlichen\
     \ Reihenfolge angezeigt werden können (Bibliothek, Ablagestapel und Exil).\nBeim\
@@ -325,14 +326,14 @@ Setting:
   RightClickCancel: Abbrechen durch Rechtsklick
   LoopOrder: Zyklische Farbpaare
   QuickPlay: Schnelles Ausspielen
-  ShowReloadDescription: Bestimmt, ob auf der Landkarte ein Neustartzähler und das
-    ausgewählte Schicksal für diesen Durchlauf angezeigt werden sollen.
+  ShowReloadDescription: Bestimmt, ob ein Neustartzähler und das ausgewählte Schicksal
+    für diesen Durchlauf auf der Landkarte angezeigt werden sollen.
   SingleEnemyAutoSelect: Automatische Einzelauswahl
   XCostWarningDescription: Bestimmt, ob beim Ausspielen einer Karte mit X Kosten eine
     Warnung angezeigt werden soll, falls kein Mana ausgewählt wurde.
   QuickPlayDescription: "Empfohlen für erfahrene Spieler.\nKarten werden schneller\
-    \ ausgespielt, falls sie kein Ziel benötigen oder \"Automatische Einzelauswahl\"\
-    \ aktiv ist und solange sich nur ein Feind auf dem Schlachtfeld befindet."
+    \ ausgespielt, sofern sie kein Ziel benötigen oder \"Automatische Einzelauswahl\"\
+    \ aktiv ist und sich nur ein Feind auf dem Schlachtfeld befindet."
 Chat:
   Luna: Alles klar!
   YaTiangou1: Zu langsam!
@@ -352,17 +353,17 @@ Chat:
     ist!
   DoremyMaster: Du bist nun an den Grenzen meiner Träume.
   Clownpiece3: It's lunatic time!
-  DoremySleepLast: Ich kann nicht mehr essen~
-  SijiTurn3: Mich als klein bezeichnen, Strafe wird um 2 Jahre verlängert.
+  DoremySleepLast: Ich kann nicht noch mehr essen~
+  SijiTurn3: Mich als klein bezeichnen. Deine Strafe wird um zwei Jahre verlängert.
   DoremySleep: Zzzzz~
   Clownpiece1: Feen! Mehr Danmaku! Mehr!
   LongPlace: Dein Zuhause
   LongPaperPlayer: "???\nWer liest so einen Müll?"
-  DoremyKill: Du musst nie mehr aufstehen~
+  DoremyKill: Du musst nie mehr wieder aufstehen~
   SickGirl: '*Hust* … *Hust* …'
   Sunny1: Heute zeigen wir {0:cs}, wie stark wir wirklich sind!
-  SijiTurn1: Deine Ausrede ist unzulässig, Strafe wird um ein Jahr verlängert.
-  SijiTurn2: Missachtung des Gerichts, Strafe wird um ein Jahr verlängert.
+  SijiTurn1: Unzulässige Ausreden. Deine Strafe wird um ein Jahr verlängert.
+  SijiTurn2: Missachtung des Gerichts. Deine Strafe wird um ein Jahr verlängert.
   LongEscape1: Oh nein, ich wurde besiegt.
   Aya1: Die Wahrheit hinter den nächtlichen Unruhen in Eientei, präsentiert euch die
     Bunbunmaru-Zeitung.
@@ -372,8 +373,8 @@ Chat:
     ich es dir.
   Rin2: Aua! Du bist wirklich gemein, Schwesterherz~
   YuyukoMooncake: Ich habe wirklich Hunger auf etwas {0} …
-  RinKoishi1: '{0} ist so süß! Ich möchte sie mit mir nach Hause nehmen!'
-  YoumuMooncake: Gib mir mein {0} zurück!
+  RinKoishi1: '{0} ist so süß! Ich möchte sie mit nach Hause nehmen!'
+  YoumuMooncake: Mein {0}, gib ihn mir zurück!
   Kokoro1: Ich habe das Gefühl, dass immer mehr meiner Masken verloren gehen.
   WaterGirl: Du wirst mein Leid zu spüren bekommen!
   Purifier: Baymax
@@ -384,12 +385,12 @@ Chat:
   HardworkRabbit2: Ich muss einen Zahn zulegen!
   HetongKailang1: Fertig, so gut wie neu!
   Terminator2: "SCHADEN ERLITTEN …\nREPARATUR EINLEITEN …"
-  Rin1: Dein {0} ist wirklich niedlich Schwesterherz! Ich möchte das wirklich gern
+  Rin1: Dein {0} ist wirklich niedlich Schwesterherz! Ich möchte das wirklich gerne
     haben!
   Nitori2: Ich schätze an den defensiven Fähigkeiten muss noch gearbeitet werden.
   Youmu1: En garde!
-  Nitori1: Ich habe dafür eine Menge Zeit und Arbeit reingesteckt.
-  SijiMystia: Essen ohne zu bezahlen, Strafe wird um ein Jahr verlängert.
+  Nitori1: Ich habe darin eine Menge Zeit und Arbeit reingesteckt.
+  SijiMystia: Essen, ohne zu bezahlen. Deine Strafe wird um ein Jahr verlängert.
   Fox2: Das Beste hast du noch gar nicht gesehen, Liebes~
   HetongYinchen1: Oh nein, du bist kaputtgegangen {0}.
   Terminator3: "KRITISCHEN SCHADEN ERLITTEN …\nREPARATUR EINLEITEN …"
@@ -399,12 +400,12 @@ Chat:
   LongBribery2: Nicht schlecht, nicht schlecht.
   StarSpell: Ich kann jede deiner Bewegungen sehen~
   Clownpiece2: Absorbiere die Juwelen des Lichts!
-  YoumuTuanzi: Wenn du mehr Hanami Dango haben möchtest, dann kehr bitte um!
-  Siji1: Stehlen von Ausstellungsstücken unter dem Vorwand, einen Vorfall zu lösen.
+  YoumuTuanzi: Wenn du mehr Hanami-Dango haben möchtest, dann kehr bitte um!
+  Siji1: Das Stehlen von Ausstellungsstücken unter dem Vorwand, einen Vorfall zu lösen.
   LongPaper: Sonderausgabe für {0}! Das musst du gelesen haben!
   HardworkRabbit1: Erdenbewohner gesichtet!
   Aya2: Die verärgerte Verdächtige versucht das Interview zu stören!
-  LunaSpell: Möge das Danmaku still stehen.
+  LunaSpell: Möge das Danmaku stillstehen.
   FraudRabbitNoMoney: Nicht einmal eine Münze übrig? Wie langweilig.
   FraudRabbitStart2: Ich habe die neueste Mondtechnologie, für einen kleinen Betrag
     gehört sie dir.
@@ -425,10 +426,10 @@ StartGame:
   CheckDeck: Startbibliothek
   SkillSpellCard: Zauberkarte {0} <sprite="Point" name="Power">
   Puzzle: Anfragen
-  NotShowRandomResult: Verberge Schicksal
+  NotShowRandomResult: Verborgenes Schicksal
   Puzzles: "{0:plural one='% |Anfrage|' other='% |Anfragen|'}"
   SkillExhibit: Ausstellungsstück
-  DifficultyHint: Falls du noch nie "Slay the Spire" gespielt hast, empfehlen wir
+  DifficultyHint: Falls du noch nie 'Slay the Spire' gespielt hast, empfehlen wir
     zuerst auf Einfach zu spielen.
   JadeBoxSelectedCount: Ausgewählt {0}/{1}
   Rate: Komplexität
@@ -439,7 +440,7 @@ StartGame:
   OpeningComic: Prolog anschauen
   NeedClear: Schließe das Spiel in der vorherigen Schwierigkeitsstufe ab.
   SetSeed: Seed editieren
-  JadeBoxLock: Die Jadebox ist ab Untersuchungsstufe 10 vefügbar.
+  JadeBoxLock: Die Jadebox ist ab Untersuchungsstufe 10 verfügbar.
   IsLockHint: "Dieser Charakter ist verfügbar\nab Untersuchungsstufe {0}."
   ClearNormal: Abgeschlossen
   ClearTrue: Perfekt Abgeschlossen
@@ -463,18 +464,18 @@ StartGame:
     \ Resultate werden zu Beginn des Durchlaufs bestimmt und können nicht durch einen\
     \ Neustart geändert werden.\n\n<color=#dd7473>Ohohoho! Erhalte eine Kostprobe\
     \ meiner Macht!"
-  ShowRandomResult: Enthülle Schicksal
+  ShowRandomResult: Enthülltes Schicksal
   SetJadeBox: Jadebox einstellen
   NotReadyHint: "Dieser Charakter ist noch nicht bereit.\nBitte geduldige dich bis\
     \ zur Veröffentlichung weiterer Updates."
   LockPuzzle: Verfügbar ab Untersuchungsstufe {0}.
-  StoryModeNotReady: Story-Modus erscheint demnächst.
+  StoryModeNotReady: Der Story-Modus erscheint demnächst.
 Museum:
   Hidden: Versteckt
   AllCards: Alle Karten
   Revealed: Gesehen
   UnRevealed: Unbekannt
-  RevealDescription: Eine Karte in einem Durchlauf zu sehen reicht bereits, damit
+  RevealDescription: Eine Karte in einem Durchlauf zu sehen ist ausreichend, damit
     sie als gesehen zählt, unabhängig ob die Karte gekauft oder ausgewählt wurde.
   Rarity: Seltenheit
   ManaCost: Manakosten
@@ -501,10 +502,11 @@ Museum:
   Unlock: Erhalten
   NotUnlock: Nicht Erhalten
   AchievementCount: Erhaltene Errungenschaften
-  ManaFilterHint: "Um Karten mit mehrfarbigen Manakosten zu filtern, klicke auf die\
-    \ gewünschten Farben und <sprite=\"ManaSprite\" name=\"P\">.\nBeispiel: Um Karten\
-    \ mit blauen/weißen Kosten anzuzeigen, klicke auf <sprite=\"ManaSprite\" name=\"\
-    W\">, <sprite=\"ManaSprite\" name=\"U\">, <sprite=\"ManaSprite\" name=\"P\">."
+  ManaFilterHint: "Um nach Karten mit mehrfarbigen Manakosten zu suchen, klicke auf\
+    \ die gewünschten Farben und <sprite=\"ManaSprite\" name=\"P\">.\nBeispiel: Um\
+    \ Karten mit blauen/weißen Kosten anzuzeigen, klicke auf <sprite=\"ManaSprite\"\
+    \ name=\"W\">, <sprite=\"ManaSprite\" name=\"U\">, <sprite=\"ManaSprite\" name=\"\
+    P\">."
   CardNotReady: "Diese Karte ist noch unvollständig.\nBitte geduldige dich bis zur\
     \ Veröffentlichung weiterer Updates."
   CardStyleFilter: Kartenstil
@@ -514,14 +516,14 @@ Museum:
   HiddenDescription: Die Details dieser Errungenschaft werden erst nach der Freischaltung
     angezeigt.
 Lifetime:
-  Win: Vorfälle Gelöst
-  Perfect: Vorfälle Perfekt Gelöst
+  Win: Gelöste Vorfälle
+  Perfect: Perfekt Gelöste Vorfälle
   Time: Spielzeit
-  Game: Totale Durchläufe
-  TotalBp: Gesamtpunktzahl<sprite="Point" name="Point">
+  Game: Durchläufe Insgesamt
+  TotalBp: Gesamtpunktzahl <sprite="Point" name="Point">
   Puzzle: Anfragen
   OldData: Alte Versionsdaten <sprite="TextIcon" name="Info">
-  HighestBp: Höchstpunktzahl<sprite="Point" name="Point">
+  HighestBp: Höchstpunktzahl <sprite="Point" name="Point">
   OldDataHint: Vor der Version 1.3.15 wurde nur die Gesamtstatistik aller Charaktere
     erfasst, nicht aber die individuellen Daten der Charaktere.
   NoDataHint: Vor der Version 1.3.15 wurden diese Daten nicht aufgezeichnet.
@@ -530,7 +532,7 @@ Lifetime:
 Map:
   Boss: Boss
   Select: Wähle einen Boss
-  Trade: Tauschen
+  Trade: Tauschhandel
   BattleAdvTest: Test
   Enemy: Feind
   Adventure: Event
@@ -538,9 +540,9 @@ Map:
   Shop: Takanes Laden
   Map: Landkarte
   EliteEnemy: Elite
-  Previous: Vorherige
-  Next: Nächste
-  Entry: Aufbrechen
+  Previous: Zurück
+  Next: Weiter
+  Entry: Start
   Hint: Drücke außerhalb der Landkarte, um sie zu schließen
   Supply: Reisens Nachschub
 Tooltip:
@@ -578,9 +580,8 @@ Tooltip:
     WB: Weiß/Schwarz
   UsTitle: '{1}'
   DetailedHint:
-    Name: Detailierte Hinweise
-    Description: "Zeige alle Hinweise an.\nDas ist mein erstes Deckbuilding-Spiel\
-      \ …"
+    Name: Detaillierte Hinweise
+    Description: "Es werden alle Hinweise angezeigt.\nDas ist mein erstes Deckbuilding-Spiel."
   DifficultyHard:
     Name: 'Schwierigkeitsstufe: Schwer'
     Description: Feinde haben mehr Leben und verursachen mehr Schaden.
@@ -590,12 +591,11 @@ Tooltip:
     Name: 'Schwierigkeitsstufe: Wahnsinn'
   DrawZone:
     Name: Ziehstapel
-    Description: "Zu Beginn deines Zuges, ziehe {0} Karten von deinem Ziehstapel.\
-      \ |d:(Effekte, die zu Beginn des Zuges aktiviert werden, aktivieren sich erst\
-      \ nachdem gezogen wurde.)|\nSobald dein Ziehstapel leer ist, mische die Karten\
-      \ von deinem Ablagestapel zurück in den Ziehstapel.\n\nKlicke auf den Ziehstapel,\
-      \ um zu sehen welche Karten sich darin befinden. |Die Karten im Ziehstapel werden\
-      \ ungeordnet angezeigt|"
+    Description: "Ziehe zu Beginn deines Zuges {0} Karten von deinem Ziehstapel. |d:(Effekte,\
+      \ die zu Beginn des Zuges aktiviert werden, aktivieren sich erst nachdem gezogen\
+      \ wurde)|\nSobald dein Ziehstapel leer ist, mische die Karten von deinem Ablagestapel\
+      \ zurück in den Ziehstapel.\n\nKlicke hier, um den Ziehstapel zu prüfen. |Die\
+      \ Karten im Ziehstapel werden unsortiert angezeigt|."
   DiscardZone:
     Name: Abwerfen
     Description: "Jedes Mal, wenn eine Karte abgeworfen wird, landet sie im Ablagestapel.\n\
@@ -612,13 +612,13 @@ Tooltip:
   GameSeed:
     Name: Seed
     Description: "Jeder Durchlauf generiert einen zufälligen Seed. Zwei Durchläufe\
-      \ mit demselben Seed sind identisch.\n\nKlicke hier, um den Seed in der Zwischenablage\
+      \ mit demselben Seed sind identisch.\n\nKlicke hier, um den Seed in die Zwischenablage\
       \ zu speichern."
   EndTurn:
     Name: Zug beenden
     Description: "Klicke hier, um deinen Zug zu beenden.\n\nAlle übrigen Karten auf\
       \ deiner Hand werden abgeworfen. |d:(Es werden dabei keine Effekte aktiviert)|\n\
-      Alle Feinde führen anhand ihrer |Intentionen| eine Aktion durch, danach ziehst\
+      Alle Feinde führen anhand ihrer |Intentionen| eine Aktion aus, danach ziehst\
       \ du {0} Karten und beginnst deinen nächsten Zug."
   FinalStage:
     Name: Finaler Akt
@@ -631,8 +631,8 @@ Tooltip:
     Description: Kann gegen Ware in Takanes Laden getauscht werden.
   DifficultyEasy:
     Name: 'Schwierigkeitsstufe: Einfach'
-    Description: "Starte jeden Durchlauf mit einen von Kaguyas |Schätzen|.\nDu |r:kannst\
-      \ nicht| den finalen Akt betreten."
+    Description: "Starte jeden Durchlauf mit einen von Kaguyas |Schätzen|.\nDu kannst\
+      \ |r:nicht| den finalen Akt betreten."
   Character:
     Name: '{0}'
     Description: Das ist dein derzeitiger Charakter.
@@ -644,7 +644,8 @@ Tooltip:
     Name: Akt {0}
   DontShowHint:
     Name: Keine Hinweise
-    Description: "Keine Hinweise anzeigen.\nIch habe dieses Spiel bereits gespielt."
+    Description: "Es werden keine Hinweise angezeigt.\nIch habe dieses Spiel bereits\
+      \ gespielt."
   BaseMana:
     Description: "Zu Beginn deines Zuges erhältst du Mana abhängig von deiner |Manabasis|.\n\
       Deine |Manabasis| kann durch das Einsammeln von |schimmernden Ausstellungsstücken|\
@@ -652,17 +653,16 @@ Tooltip:
       \ du finden kannst."
     Name: Manabasis
   BriefHint:
-    Name: Kurzhinweise
-    Description: "Nur Hinweise, die für die einzigartigen Spielmechaniken relevant\
-      \ sind, werden angezeigt.\nIch habe bereits ähnliche Spiele gespielt, wie z.B.\
-      \ Slay the Spire."
+    Name: Kurze Hinweise
+    Description: "Es werden nur relevante Hinweise zu den einzigartigen Spielmechaniken\
+      \ angezeigt.\nIch habe bereits ähnliche Spiele gespielt, wie z.B. 'Slay the\
+      \ Spire'."
   BattleMana:
     Name: Manapool
     Description: "Das verfügbare Mana wird hier angezeigt.\nDu benötigst Mana, um\
-      \ Karten zu spielen und um |X| Kosten zu bezahlen.\n\nKlicke auf das Mana im\
-      \ Manapool, um es hervorzuheben. Dieses Mana wird priorisiert oder für |X| Kosten\
-      \ verwendet.\nKlicke auf hervorgehobenes Mana, um es zurück in den Manapool\
-      \ zu legen."
+      \ Karten zu spielen und |X| Kosten zu bezahlen.\n\nKlicke auf das Mana im Manapool,\
+      \ um es hervorzuheben. Dieses Mana wird priorisiert oder für |X| Kosten verwendet.\n\
+      Klicke auf hervorgehobenes Mana, um es zurück in den Manapool zu legen."
 Credits:
   MW: Animation
   Alioth: Alioth Studio
@@ -677,31 +677,31 @@ Credits:
   French: Französische Übersetzung
   Russian: Russische Übersetzung
   Spanish: Spanische Übersetzung
-  TChinese: Traditionell Chinesische Übersetzung
+  TChinese: Traditionell-Chinesische Übersetzung
   Japanese: Japanische Übersetzung
   English: Englische Übersetzung
   NoiseClub: Audio
   Korean: Koreanische Übersetzung
   Turkish: Türkische Übersetzung
-  Jiong: Service Support
-  Wuqiqi: 2D Grafik
+  Jiong: Service-Support
+  Wuqiqi: 2D-Grafik
   Portuguese: Portugiesische Übersetzung
   MainPartners: Partner
   UnuseArt: Unbenutzte Grafiken
   Alice: Design / Entwicklung
   Yutopia: Grafikdesign / Visuelle Effekte
   Liya: Visuelle Effekte
-  Zaochuan: Hintergrund Illustration
-  Kyu: Charakter & Hintergrund Illustration
+  Zaochuan: Hintergrund-Illustration
+  Kyu: Charakter & Hintergrund-Illustration
   Salyu: Entwicklung
   Jiejiezi: Charakterdesign & Illustration
   DG: Prototyp Diskussion
   Aeolian: Visuelle Effekte / Audio
-  Illustrator: Karten Illustration
-  DD: Benutzerinterface / Grafik
-  NeetRudong: Event Illustration
+  Illustrator: Karten-Illustration
+  DD: Benutzeroberfläche / Grafik
+  NeetRudong: Event-Illustration
   FK5: Entwicklung / Animation
-  Sana: Charakter Illustration
+  Sana: Charakter-Illustration
 Shop:
   UpgradeTooltip: "Verbessere eine Karte in der Bibliothek.\nBezahle {0} <sprite=\"\
     Point\" name=\"Gold\">."
@@ -734,9 +734,9 @@ System:
   ResumeGame: Spiel Fortsetzen
   SystemMenu: Pause & Einstellungen
   NoJadeBox:
-    Description: Nichts besonderes.
-    Title: Kein Jadebox-Effekt
-  EA: Early Access - Repräsentiert nicht die finale Qualität.
+    Description: Nichts Besonderes.
+    Title: Kein Jadebox-Modifikator
+  EA: Early Access - Repräsentiert nicht die finale Qualität des Spiels.
   ReenterStation: Level Neustarten
   DoremyLevel: Traumstufe {0}
 History:
@@ -753,10 +753,10 @@ ErrorChat:
   LowMagic: Diese Puppe hat nicht genug Magie.
   MoneyNotEnough: Ich habe nicht genug Geld.
   LowMana: Ich habe nicht genug Mana.
-  UsUsedThisTurn: Ich habe meine Zauberkarte bereits in diesem Zug bereits verwendet.
+  UsUsedThisTurn: Meine Zauberkarte habe ich bereits in diesem Zug verwendet.
   CardCostChanged: Die Kosten dieser Karte haben sich geändert.
   LowPower: Ich habe nicht genug Energie.
-  CardNotUsable: Karte kann nicht gespielt werden.
+  CardNotUsable: Diese Karte kann nicht gespielt werden.
   CardDrunk: Ich bin nicht betrunken!
   Tired: Ich bin so erschöpft …
   CardHuiye: Zeit abgelaufen.
@@ -764,10 +764,10 @@ ErrorChat:
   HandFull: Meine Hand ist voll.
   EmptyDraw: Der Ziehstapel ist leer.
   CardFengyin: Ich wurde versiegelt.
-  UsUsedThisBattle: Ich habe meine Zauberkarte bereits in diesem Kampf verwendet.
+  UsUsedThisBattle: Meine Zauberkarte habe ich bereits in diesem Kampf verwendet.
   LowLoyalty: Ich habe nicht genügend Einigkeit mit diesem Partner.
   TargetAlreadyDead: Der Feind wurde bereits besiegt.
-  CardNotInHand: Diese Karte befindet sich nicht auf der Hand.
+  CardNotInHand: Diese Karte befindet sich nicht auf deiner Hand.
   CardCharm: Ich bin verwirrt.
   NoAbilityCardInHand: Es befindet sich keine Talentkarte auf deiner Hand.
   NoCardByMama: Es existiert keine Karte mit diesen Manakosten.
@@ -792,10 +792,10 @@ GameResult:
   ClickToOpen: Klicken, um zu öffnen
   NormalEnd: Aber der Hourai-Juwelenzweig wird weiterhin vermisst.
   ReturnHint: Klicken, um zum Hauptmenü zurückzukehren
-  Unlock: Neuer Gegenstand freigeschaltet
+  Unlock: Neue Gegenstände wurden freigeschaltet
   TrueEnd: Vorfall perfekt gelöst
   FailReason: 'Grund der Niederlage:'
-  TrueEndFail: "Der wahre Übeltäter konnte gefunden werden, aber der Hourai-Juwelenzweig\
+  TrueEndFail: "Der wahre Übeltäter wurde zwar gefunden, aber der Hourai-Juwelenzweig\
     \ konnte nicht zurückgebracht werden.\n(Dies zählt als eine normale Lösung des\
     \ Vorfalls)"
   Deprecated: ??? (Verfallen)
@@ -811,8 +811,8 @@ StatusEffectType:
   Positive: Positiver Effekt
   Special: Speziell
 Reward:
-  Money: '{0} Geld'
-  Skip: Überspringe Belohnungen
+  Money: '{0} Gold'
+  Skip: Überspringen
   AbandonMaxHp: Erhalte {0} maximales Leben
   RemoveCard: Vorbereiten
   RemoveCardDescription: Entferne eine Karte. Basiskarten und Unglücke können nicht
@@ -821,8 +821,8 @@ Reward:
   Headers:
   - Ausgezeichnet!
   - Wähle deine Belohnungen aus
-  - Erhalte Belohnungen
-  Abandon: <size=90%>Überspringen
+  - Erhalte deine Belohnungen
+  Abandon: Verzichten
   CardHeader: Wähle eine Karte aus
   Card: Füge eine Karte der Bibliothek hinzu.
 Gap:
@@ -841,7 +841,7 @@ Cards:
     Gold\" name=\"gold\">"
   UpgradeDialog: Möchtest du diese Karte verbessern?
   Remove: Entferne {0} Karten aus der Bibliothek.
-  UnUpgradable: Karte kann nicht verbessert werden
+  UnUpgradable: Diese Karte kann nicht verbessert werden
   TransformDialog: Möchtest du diese Karte verwandeln?
   RemoveDialog: Möchtest du diese Karte entfernen?
   Size:  {0:plural one='% Karte' other='% Karten'}
@@ -854,7 +854,7 @@ Cards:
   NotInPool: Diese Karte gehört nicht zu den Kartenbelohnungen
   PackNone: Keine
   PackEnabledSuffix: (Aktiviert)
-  PackName: Kartenerweiterungen
+  PackName: Erweiterungen
   PackTitle: Aktive Kartenerweiterungen
   PackTooltip: '{0} {1}'
   PackDisabledSuffix: (Deaktiviert)
@@ -870,12 +870,12 @@ TopInfo:
   Original: 'Original:'
   Artist: 'Musiker:'
 SelectCard:
-  DreamCardsToHand: 'Traum: Füge 1 Karte deiner Hand hinzu'
+  DreamCardsToHand: 'Traum: Füge bis zu eine Karte deiner Hand hinzu'
 MessageDialog:
   GameRunSaveDiscarded: Durch das letzte Versionsupdate ist dein aktiver Durchlauf
     verfallen.
-  ResetKeyBindingsWarning: Tastenbelegung zurücksetzen?
-  EarlyAccess: "|Touhou: Verlorener Zweig der Legende| befindet sich zurzeit im |d:Early\
+  ResetKeyBindingsWarning: Möchtest du deine Tastenbelegung zurücksetzen?
+  EarlyAccess: "|Touhou: Lost Branch of Legend| befindet sich zurzeit im |d:Early\
     \ Access|.\nSpielelemente können sich daher noch jederzeit ändern.\nWir arbeiten\
     \ zurzeit am |Story-Modus| und |y:Alice|.\nBitte schaut euch die Steam-Ankündigungen\
     \ an, um weitere Informationen zu erhalten.\n\nFalls du während des Spielens auf\
@@ -884,16 +884,16 @@ MessageDialog:
   CorruptedGameRunSaveData: Durchlauf-Daten sind beschädigt
   XCostEmptyUsageTips: Du kannst das Mana für X Kosten unten links im Manapool einstellen.
   DontShowHintWarning: Alle Hinweise deaktivieren?
-  ResetHintWarning: Hinweise zurücksetzen?
+  ResetHintWarning: Möchtest du deine Hinweise zurücksetzen?
   CloseBattleHint: Hinweise schließen?
   SkipDialog: Dialog überspringen?
-  QuitGame: Spiel verlassen?
+  QuitGame: Möchtest du das Spiel verlassen?
   UnsavedWarning: Dein Fortschritt seit dem letzten Speicherpunkt geht verloren.
   CannotRestoreEndedGameRun: Das Wiederherstellen abgeschlossener Durchläufe ist nicht
     möglich
   CorruptedSaveData: Speicherdaten sind beschädigt
   InvalidProfileName: Ungültiger Profilname
-  GameRunSaveDiscardedSubText: Spielerprofile sind davon nicht betroffen.
+  GameRunSaveDiscardedSubText: Spielerprofile sind hiervon nicht betroffen.
   CannotStartGameRunWithoutProfile: 'Neuer Durchlauf kann nicht gestartet werden:
     Kein Spielerprofil ausgewählt'
   ReturnToMainMenu: Zum Hauptmenü zurückkehren?
@@ -902,56 +902,57 @@ MessageDialog:
   CannotReenterStation: Level kann nicht betreten werden.
   XCostEmptyUsageWarning: Möchtest du {0} spielen, ohne Mana auszuwählen?
 BattleHint:
-  Mana: "Drücke Rechtsklick auf eine Karte, um die Details anzeigen zu lassen. (Dies\
-    \ funktioniert auch für viele andere Bereiche in diesem Spiel).\nKarten zu spielen\
-    \ kostet Mana. Die Manakosten werden in der oberen linken Ecke einer Karte angezeigt.\n\
-    Es gibt 7 Arten : farbiges Mana <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\"\
-    \ name=\"U\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"\
-    R\"><sprite=\"ManaSprite\" name=\"G\">, farbloses Mana <sprite=\"ManaSprite\"\
-    \ name=\"C\"> und Philosophen-Mana <sprite=\"ManaSprite\" name=\"P\">, welches\
-    \ jede farbige Mana ersetzen kann.\nGenerische Manakosten wie beispielsweise <sprite=\"\
-    ManaSprite\" name=\"2\"> kann mit einer beliebigen Farbe bezahlt werden."
-  DontShow: Keine Hinweise anzeigen
-  Prev: Vorherige
-  Next: Nächste
-  Detailed: Detaillierte Hinweise anzeigen
-  Brief: Zeige knappe Hinweise
+  Mana: "Drücke Rechtsklick, um die Details einer Karte anzeigen zu lassen. (Dies\
+    \ funktioniert auch für viele andere Bereiche in diesem Spiel)\nDas Ausspielen\
+    \ von Karten kostet Mana. Die Manakosten werden in der oberen rechten Ecke einer\
+    \ Karte angezeigt.\nEs gibt 7 Manatypen: farbiges Mana <sprite=\"ManaSprite\"\
+    \ name=\"W\"><sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"\
+    B\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"G\">, farbloses\
+    \ Mana <sprite=\"ManaSprite\" name=\"C\"> und Philosophen-Mana <sprite=\"ManaSprite\"\
+    \ name=\"P\">, welches jede farbige Mana repräsentiert.\nGenerische Manakosten,\
+    \ wie beispielsweise <sprite=\"ManaSprite\" name=\"2\">, kann mit einer beliebigen\
+    \ Farbe bezahlt werden."
+  DontShow: Keine Hinweise
+  Prev: Zurück
+  Next: Weiter
+  Detailed: Detaillierte Hinweise
+  Brief: Kurze Hinweise
   UltimateSkill: "Wirke Zauberkarten, um das Blatt in der Schlacht zu wenden!\nDas\
-    \ Verwenden der Zauberkarte verbraucht eine volle Energieleiste. Besiegte Feinde\
-    \ hinterlassen <sprite=\"Point\" name=\"Power\">, womit die Energieleiste aufgefüllt\
-    \ werden kann.\nZauberkarten können nur einmal pro Zug verwendet werden."
-  BasicBattle: "Spiele Karten aus deiner Hand, um deine Feinde in die Flucht zu schlagen!\n\
-    Karten, die aus der Hand gespielt werden, landen im Ablagestapel. Am Ende deines\
-    \ Zuges werden die verbleibenden Karten auf der Hand ebenfalls in den Ablagestapel\
+    \ Verwenden deiner Zauberkarte verbraucht eine volle Ladung. Besiegte Feinde hinterlassen\
+    \ <sprite=\"Point\" name=\"Power\">, womit die Energieleiste aufgefüllt werden\
+    \ kann.\nZauberkarten können nur einmal pro Zug verwendet werden."
+  BasicBattle: "Spiele Karten aus deiner Hand aus, um deine Feinde in die Flucht zu\
+    \ schlagen!\nGespielte Karten landen in deinem Ablagestapel. Am Ende deines Zuges\
+    \ werden die verbleibenden Karten auf deiner Hand ebenfalls in den Ablagestapel\
     \ gelegt.\nNeue Karten werden zu Beginn deines Zuges gezogen."
   ManaPanel: "Dein Manapool zeigt an, wie viel Mana dir in diesem Zug noch bleibt.\n\
     Klicke mit der linken Maustaste auf das Mana im Manapool, um es hervorzuheben.\
-    \ Dieses Mana wird priorisiert.\nKlicke stattdessen auf die rechte Maustaste,\
-    \ um jedes Mana derselben Farbe im Manapool hervorzuheben.\nMana wird zu Beginn\
+    \ Dieses Mana wird priorisiert.\nVerwende stattdessen die rechte Maustaste, um\
+    \ jedes Mana derselben Farbe hervorzuheben.\nDas Mana im Manapool wird zu Beginn\
     \ deines Zuges wieder aufgefüllt."
-  BlockShield: "Bevor du Schaden nimmst, spiele Abwehrkarten, um |Block| und |s:Barriere|\
-    \ zu erhalten.\n|Block| und |s:Barriere| reduzieren die Menge an Schaden, die\
-    \ man durch Angriffe erleidet.\n|Block| verschwindet zu Beginn deines Zuges, |s:Barriere|\
-    \ aber verfällt nicht zwischen den Zügen."
-  Intention: "Die Intention des Feindes wird über ihn angezeigt.\nFeinde können Intentionen\
-    \ haben wie angreifen, verteidigen, positive oder negative Effekte zufügen oder\
-    \ Zauberkarten entfesseln."
+  BlockShield: "Verwende Abwehrkarten, um |Block| und |s:Barriere| zu erhalten.\n\
+    |Block| und |s:Barriere| reduzieren die Menge an Schaden, die durch Angriffe verursacht\
+    \ werden.\n|Block| verschwindet zu Beginn deines Zuges, |s:Barriere| aber bleibt\
+    \ zwischen den Zügen erhalten."
+  Intention: "Das Symbol über einem Feind zeigt dessen Intention an.\nDabei können\
+    \ Feinde verschiedene Intentionen haben wie Angreifen, Verteidigen, das Zufügen\
+    \ positiver/negativer Effekte oder das Entfesseln einer Zauberkarte."
   Intro: "Willkommen in der Exposition der Mondhauptstadt! Gib dein Bestes, um den\
-    \ verlorenen Zweig der Legende zu finden!\nFalls du bereits andere Deckbuilding-Spiele\
-    \ gespielt hast, kannst du |Kurzhinweise| auswählen, damit nur Hinweise angezeigt\
-    \ werden, die für die einzigartigen Spielmechaniken relevant sind.\nAlle nachfolgenden\
-    \ Hinweise werden ebenfalls berücksichtigt. Du kannst die Hinweise jederzeit in\
-    \ den Einstellungen anpassen."
+    \ verlorenen Zweig der Legenden zu finden!\nFalls du mit Deckbuilding-Spielen\
+    \ vertraut bist, kannst du |Kurze Hinweise| auswählen, um nur Hinweise zu den\
+    \ einzigartigen Spielmechaniken zu erhalten.\nAlle nachfolgenden Hinweise werden\
+    \ ebenfalls berücksichtigt. Du kannst die Hinweise jederzeit in den Einstellungen\
+    \ anpassen."
 Debut:
   KaguyaChats:
-  - Ich werde ebenfalls der Sache nachgehen.
+  - Ich werde der Sache ebenfalls nachgehen.
   - Ich überlasse das Haus in deiner Obhut, Eirin.
   - Vergiss nicht, bei Sonnenaufgang wieder hier zu sein~
   EirinChats:
   - Hör auf hier herumzutrödeln, {0}.
   - Die Wirkung der Medizin wird nachlassen, wenn du nicht bald aufbrichst~
 ManaSelect:
-  Title: Wähle einen Manatyp
+  Title: Wähle einen Manatyp aus
 Mod:
   PlayingMod: Mit Mods spielen
   ModList: Liste aller Mods

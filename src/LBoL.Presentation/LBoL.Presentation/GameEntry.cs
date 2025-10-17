@@ -60,7 +60,8 @@ public class GameEntry : MonoBehaviour
 		}
 		_platformHandler = platformHandler;
 		Vector2Int size = new Vector2Int(Screen.width, Screen.height);
-		if (!ResolutionHelper.IsValidAspect(size))
+		DisplayInfo mainWindowDisplayInfo = Screen.mainWindowDisplayInfo;
+		if (!ResolutionHelper.IsValidAspect(size) || size.x > mainWindowDisplayInfo.width || size.y > mainWindowDisplayInfo.height)
 		{
 			IReadOnlyList<Vector2Int> availableResolutions = ResolutionHelper.GetAvailableResolutions();
 			if (availableResolutions.Count == 0)

@@ -23,10 +23,10 @@ DamageType:
   Name: Schadensarten
   Description: "Es gibt 3 Arten von Schaden: \"Angriffsschaden\", \"Direkter Schaden\"\
     \ und \"Lebensverlust\".\nIn den meisten Fällen handelt es sich um Angriffsschaden,\
-    \ dieser wird durch Effekte wie Feuerkraft, Geschwächt, Durchbruch, Ausweichen,\
-    \ Präzise, usw. beeinflusst. Angriffsschaden wird durch Block und Barriere reduziert.\
-    \ Visuell wird das oftmals durch Projektile oder Laserstrahlen dargestellt.\n\
-    Direkter Schaden und Lebensverlust werden durch die meisten Effekte nicht beeinflusst.\
+    \ dieser wird durch Effekte wie Feuerkraft, Schwach, Durchbruch, Ausweichen, Präzise,\
+    \ usw. beeinflusst. Angriffsschaden wird durch Block und Barriere reduziert. Visuell\
+    \ wird das oftmals durch Projektile oder Laserstrahlen dargestellt.\nDirekter\
+    \ Schaden und Lebensverlust werden durch die meisten Effekte nicht beeinflusst.\
     \ Direkter Schaden wird zwar durch Block und Barriere reduziert, Lebensverlust\
     \ allerdings nicht.\nEs wäre mühselig die ersten beiden Schadensarten überall\
     \ aufzulisten, daher wird das im Kartentext nicht unterschieden. Im Grunde zählt\
@@ -66,7 +66,7 @@ CardPool:
     \ |Manabasis| vertreten. Philosophen-Mana wird nicht mitgezählt.\n\nNehmen wir\
     \ an, du spielst als Reimu und besitzt ein |Dunkles Grimoire|, einen |Stein des\
     \ Philosophen| und einen |Wunderhammer|. |d:(Du hast zu Beginn dein schimmerndes\
-    \ Ausstellungsstück mit Eirin getauscht …)| \nDie |Manabasis| besteht somit aus\
+    \ Ausstellungsstück mit Eirin getauscht)| \nDie |Manabasis| besteht somit aus\
     \ <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"W\"><sprite=\"\
     ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\"\
     \ name=\"B\"><sprite=\"ManaSprite\" name=\"P\"><sprite=\"ManaSprite\" name=\"\
@@ -109,10 +109,10 @@ BattleFlow:
     \ Spieler kann der Zähler aber durch Extrazüge höher sein.\n\nEinige Effekte beziehen\
     \ sich auf Züge, obwohl Runden eher zutreffen würden, daher ist es für Neueinsteiger\
     \ nicht immer einfach, den Unterschied zwischen Zügen und Runden zu erkennen.\n\
-    Hier ein Beispiel: Der Zähler für die Statuseffekte Verwundbar, Geschwächt und\
-    \ Fragil senken sich nur am Ende der Runde, dennoch senkt sich der Zähler auch\
-    \ zu Beginn eines Extrazuges (Nur durch diese komplexe Umsetzung kann sichergestellt\
-    \ werden, dass die Spielererfahrung sich korrekt anfühlt).\n"
+    Hier ein Beispiel: Der Zähler für die Statuseffekte Verwundbar, Schwach und Fragil\
+    \ senken sich nur am Ende der Runde, dennoch senkt sich der Zähler auch zu Beginn\
+    \ eines Extrazuges (Nur durch diese komplexe Umsetzung kann sichergestellt werden,\
+    \ dass die Spielererfahrung sich korrekt anfühlt).\n"
 FriendCard:
   Name: Partner
   Description: "Hier sind einige zusätzliche Regeln in Bezug auf Partnerkarten, um\
@@ -122,17 +122,17 @@ FriendCard:
     \ Entfernen von Exil angewendet.\nDa Partnerkarten mehrmals auf der Hand gespielt\
     \ werden müssen, wäre Exil sinnlos.\n2. Jedes Mal, wenn eine Partnerkarte mit\
     \ Ätherisch gespielt wird, verliert sie Ätherisch.\nWenn gespielte Partner weiterhin\
-    \ Ätherisch hätten, würden sie nach der ersten Aktivierung der Passiven Fähigkeit\
+    \ Ätherisch hätten, würden sie nach der ersten Aktivierung der passiven Fähigkeit\
     \ verschwinden.\nGeselliger Schmetterling beschreibt diese Interaktion, aber diese\
     \ Regel gilt pauschal für alle Partner, unabhängig ihrer Herkunft.\n3. Wenn durch\
     \ den Effekt von |Kopie| eine Partnerkarte kopiert wird, dann werden Einigkeit\
     \ und der Beschwörungsstatus nicht übernommen. Andere Attribute werden trotzdem\
     \ kopiert.\nKopien von Partnerkarten sind nicht beschworen und werden immer mit\
     \ ihrem Standardwert für Einigkeit erschaffen.\nBeschworene Partnerkarten verhalten\
-    \ sich in etwa ähnlich wie andere Karten, nachdem sie gespielt worden sind, dass\
-    \ man sie überhaupt kopieren kann ist daher schon Vorteil an sich.\nFalls man\
-    \ dadurch Partner kopieren könnte, die ihre Ultimative Fähigkeit einsetzen können,\
-    \ um sie damit mehrfach einzusetzen, müsste man die Stärke von Ultimativen Fähigkeiten\
+    \ sich in etwa ähnlich wie andere Karten, nachdem sie gespielt wurden, dass man\
+    \ sie überhaupt kopieren kann ist daher schon Vorteil an sich.\nFalls man dadurch\
+    \ Partner kopieren könnte, die ihre ultimative Fähigkeit einsetzen können, um\
+    \ sie damit mehrfach einzusetzen, müsste man die Stärke von ultimativen Fähigkeiten\
     \ begrenzen. Dies würde allerdings das Prinzip einer solchen Fähigkeit widersprechen."
 PlayTwice:
   Name: Karten zweimal ausspielen
@@ -160,7 +160,7 @@ PlayTwice:
     \ mit X Kosten: Schnappschüsse werden so behandelt, als hätte man sie mit der\
     \ gleichen Menge an Mana ausgespielt."
 BossLoot:
-  Name: Boss Belohnungen
+  Name: Bossbelohnungen
   Description: "Das Besiegen eines Bosses bietet dir die Wahl zwischen 3 verschiedenen,\
     \ |schimmernden Ausstellungsstücken| als Belohnung an. Diese |Ausstellungsstücke|\
     \ folgen einem bestimmten Muster:\nDas rechte |Ausstellungsstück| hängt vom Boss\

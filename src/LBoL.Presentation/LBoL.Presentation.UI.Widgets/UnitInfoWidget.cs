@@ -420,6 +420,10 @@ public sealed class UnitInfoWidget : MonoBehaviour
 	public void DecreaseHoveringLevel()
 	{
 		_hoveringLevel--;
+		if (_hoveringLevel < 0)
+		{
+			_hoveringLevel = 0;
+		}
 		if (_hoveringLevel <= 0)
 		{
 			unitNameText.gameObject.SetActive(value: false);

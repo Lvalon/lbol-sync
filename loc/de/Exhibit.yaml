@@ -1,34 +1,34 @@
 MarisaB:
   Name: Dunkles Grimoire
   Description: "Fügt {BaseMana} der Manabasis hinzu. |Marisas| exklusive Karten werden\
-    \ dem Kartenpool hinzugefügt.\nZu Beginn des ersten Zuges von {PlayerName}, füge\
-    \ |Okkultismus| deiner Hand hinzu."
-  FlavorText: Es enthält eine erschreckende Menge an Dunkles♂ Wissen.
+    \ dem Kartenpool hinzugefügt.\nFüge zu Beginn des ersten Zuges von {PlayerName}\
+    \ {Value1} |Okkultismus| deiner Hand hinzu."
+  FlavorText: Es enthält eine erschreckende Menge an 'Dunkles ♂ Wissen'.
 MarisaR:
   Name: Mini-Hakkero
   Description: "Fügt {BaseMana} der Manabasis hinzu. |Marisas| exklusive Karten werden\
     \ dem Kartenpool hinzugefügt.\nJedes Mal, wenn {Mana} für eine Angriffskarte verwendet\
-    \ wird, erhält {PlayerName} {Value1} |Aufladung{Value1:plural one='' other='en'}|."
+    \ wird, erhalte {Value1} |Aufladung{Value1:plural one='' other='en'}|."
   FlavorText: Darauf sind die acht Trigramme abgebildet.
 SakuyaW:
   Name: Ersatz-Wurfmesser
   Description: "Fügt {BaseMana} der Manabasis hinzu. |Sakuyas| exklusive Karten werden\
-    \ dem Kartenpool hinzugefügt.\nZu Beginn des Kampfes oder wenn der Ziehstapel\
-    \ neu gemischt wird, füge {Value1} |Wurfmesser| deinem Ziehstapel hinzu."
-  FlavorText: So lange du genügend Ersatzmesser hast, musst du die geworfenen Messer
-    nicht wieder einsammeln.
+    \ dem Kartenpool hinzugefügt.\nFüge zu Beginn des Kampfes oder wenn der Ziehstapel\
+    \ neu gemischt wird {Value1} |Wurfmesser| deinem Ziehstapel hinzu."
+  FlavorText: Solange du genügend Ersatzmesser dabei hast, müssen die geworfenen Messer
+    nicht wieder eingesammelt werden.
 KoishiG:
   FlavorText: Eine seltene Pflanze aus der Unterwelt.
   Name: Alte Höllenrose
   Description: "Fügt {BaseMana} der Manabasis hinzu. |Koishis| exklusive Karten werden\
-    \ dem Kartenpool hinzugefügt.\nZu Beginn {Value1:plural one='des ersten Zuges'\
-    \ other='der ersten % Züge'} von {PlayerName}, erhalte {Mana}."
+    \ dem Kartenpool hinzugefügt.\nErhalte zu Beginn {Value1:plural one='des ersten\
+    \ Zuges' other='der ersten % Züge'} von {PlayerName} {Mana}."
 KoishiB:
   Name: Modifizierte Sonnenbrille
   Description: "Fügt {BaseMana} der Manabasis hinzu. |Koishis| exklusive Karten werden\
-    \ dem Kartenpool hinzugefügt.\nZu Beginn des Kampfes gegen eine Elite oder einen\
-    \ Boss erhält {PlayerName} {Value1} |Barriere|.\n|Gebrochenes Sonnenlicht| verursacht\
-    \ keinen Schaden."
+    \ dem Kartenpool hinzugefügt.\nErhalte zu Beginn des Kampfes gegen eine Elite\
+    \ oder einen Boss {Value1} |Barriere|.\n|Gebrochenes Sonnenlicht| verursacht keinen\
+    \ Schaden."
   FlavorText: Man muss keine Angst mehr haben, durch grelles Sonnenlicht geblendet
     zu werden!
 AliceB:
@@ -39,8 +39,8 @@ AliceB:
     \ |aufgestellt|."
 DatiangouMaifan:
   FlavorText: Der Geschmack ist nichts Besonderes.
-  Description: "Fügt {BaseMana} der Manabasis hinzu.\n{PlayerName} erhält nach jedem\
-    \ Kampf {Value1} <sprite=\"Point\" name=\"Power\">."
+  Description: "Fügt {BaseMana} der Manabasis hinzu.\nErhalte nach jedem Kampf {Value1}\
+    \ <sprite=\"Point\" name=\"Power\">."
   Name: Gerstenreis des großen Tengu
 AliceU:
   Name: Shanghai-Puppe
@@ -61,22 +61,23 @@ ShanliangDengpao:
     um 1 von {Value1} zufälligen, seltenen Karten der Bibliothek hinzuzufügen.
 ShanshuoBishou:
   FlavorText: 'Originaler Preis: 2150 <sprite="Point" name="Gold">.'
-  Description: Zu Beginn des ersten Zuges von {PlayerName}, wirf eine beliebige Anzahl
+  Description: Wirf zu Beginn des ersten Zuges von {PlayerName} eine beliebige Anzahl
     an Karten ab und ziehe die gleiche Menge nach.
   Name: Blink-Dagger
 ZhanshuDaoliqi:
-  Description: Während des Kampfes kosten Fähigkeitskarten {Mana} weniger.
+  Description: Fähigkeitskarten kosten während des Kampfes {Mana} weniger.
   Name: Taktisches Orbment
   FlavorText: Es besitzt nur eine lange Kette, wodurch es sich bestens für das Wirken
     von Magie eignet.
 Yashemao:
-  Description: Zu Beginn des Zuges von {PlayerName}, ziehe {Value1} zusätzliche Karte{Value1:plural
+  Description: Ziehe zu Beginn des Zuges von {PlayerName} {Value1} zusätzliche Karte{Value1:plural
     one='' other='n'}.
   Name: Schirmmütze
   FlavorText: Trage diese Mütze und du wirst nur noch rührselige Geschichten schreiben.
 Yueshan:
   Name: Mondfächer
-  Description: Zu Beginn deines Zuges verliert {PlayerName} nur die Hälfte ihres |Blocks|.
+  Description: Verliere zu Beginn des Zuges von {PlayerName} nur die Hälfte deines
+    |Blocks|.
   FlavorText: Ich habe gehört, dass es früher einmal als Waffe benutzt wurde.
 YueYuyi:
   Name: Mondschleier
@@ -126,8 +127,7 @@ ZheyangSan:
   FlavorText: Heute Nacht wird sein Besitzer ihn nicht brauchen.
 Pingguo:
   Name: Apfel
-  Description: Nach Erhalt dieses Ausstellungsstücks erhält {PlayerName} {Value1}
-    maximales Leben.
+  Description: Erhalte nach Erhalt dieses Ausstellungsstücks {Value1} maximales Leben.
   FlavorText: Stammt aus dem Obstgarten der scharlachroten Teufelsvilla.
 BoreMianju:
   Name: Hannya-Maske
@@ -156,8 +156,8 @@ XiwangMianju:
 ZhangchibangQiu:
   Name: Geflügelter Ball
   FlavorText: Es fliegt sehr schnell und erzielt einen guten Preis.
-  Description: Nach Erhalt dieses Ausstellungsstücks erhält {PlayerName} {Value1}
-    <sprite="Point" name="Gold">.
+  Description: Erhalte nach Erhalt dieses Ausstellungsstücks {Value1} <sprite="Point"
+    name="Gold">.
 QiannianShenqi:
   Name: Pyramidenförmiges Puzzle
   FlavorText: Kann verwendet werden, um verlorene Erinnerungen wieder zu erlangen.
@@ -281,7 +281,7 @@ LouguanJian:
     \ |Anvisieren| zu.\nDieses Ausstellungsstück kann nicht entfernt werden."
   FlavorText: '"Zerhackt!"'
 Dianshiji:
-  Description: '{PlayerName} ist immun gegen |Geschwächt|.'
+  Description: '{PlayerName} ist immun gegen |Schwach|.'
   Name: TV
   FlavorText: Eine Box, mit der Bilder aus der Außenwelt empfangen werden können.
     Bei Tengus sehr beliebt.
@@ -298,9 +298,9 @@ Bingzhilin:
     \ one='' other='n'} auf deiner Hand um {Mana}."
 QinaKapian:
   Name: Zener-Karten
-  Description: "Fügt {BaseMana} der Manabasis hinzu.\nNachdem eine |Zauberkarte| aktiviert\
-    \ wurde verliert {PlayerName} {Value1} Leben und zieht {Value2} Karte{Value2:plural\
-    \ one='' other='n'}."
+  Description: "Fügt {BaseMana} der Manabasis hinzu.\nJedes Mal, wenn eine |Zauberkarte|\
+    \ aktiviert wird, verliere {Value1} Leben und ziehe {Value2:plural one='% Karte'\
+    \ other='% Karten'}."
   FlavorText: "\"Das Erraten der Muster auf diesen Karten helfen einem dabei, psychische\
     \ Kräfte zu erwecken.\"\nSo ungefähr lautet das Gerücht aus der Außenwelt."
 Ganggenier:
@@ -311,39 +311,38 @@ Ganggenier:
     die Leute dennoch ausweichen.
 AizheHongshi:
   Name: Ajas Stein
-  FlavorText: Kann benutzt werden, um die Eisschuppe zu schmelzen.
-  Description: "Fügt {BaseMana} der Manabasis hinzu.\nZu Beginn des ersten Zuges von\
-    \ {PlayerName}, erhalte {Value1} |Feuerkraft| und füge {Value2} |Gebrochenes Sonnenlicht|\
-    \ deinem Ablagestapel hinzu."
+  FlavorText: Es kann sogar die Eisschuppe zum Schmelzen bringen.
+  Description: "Fügt {BaseMana} der Manabasis hinzu.\nErhalte zu Beginn des ersten\
+    \ Zuges von {PlayerName} {Value1} |Feuerkraft| und füge {Value2} |Gebrochenes\
+    \ Sonnenlicht| deinem Ablagestapel hinzu."
 HouhuMen:
   Name: Hintertür
   FlavorText: Eine Tür, die zu einem zufälligen Ort führt. Kann praktischerweise zur
     Müllentsorgung verwendet werden.
-  Description: "Fügt {BaseMana} der Manabasis hinzu.\nNach Erhalt dieses Ausstellungsstücks,\
-    \ entferne {Value1} Karte aus der Bibliothek."
+  Description: "Fügt {BaseMana} der Manabasis hinzu.\nEntferne nach Erhalt dieses\
+    \ Ausstellungsstücks {Value1} Karte aus der Bibliothek."
 FengshouGuolan:
   Name: Fruchtkorb der Ernte
   FlavorText: Es ist Herbst!
-  Description: "Fügt {BaseMana} der Manabasis hinzu.\nNach Erhalt dieses Ausstellungsstücks\
-    \ erhält {PlayerName} {Value1} maximales Leben.\nJedes Mal, wenn eine Karte der\
-    \ Bibliothek hinzugefügt wird, erhält {PlayerName} {Value2} maximales Leben."
+  Description: "Fügt {BaseMana} der Manabasis hinzu.\nErhalte nach Erhalt dieses Ausstellungsstücks\
+    \ {Value1} maximales Leben.\nJedes Mal, wenn eine Karte der Bibliothek hinzugefügt\
+    \ wird, erhalte {Value2} maximales Leben."
 Wanbaochui:
   Name: Wunderhammer
   FlavorText: Gewöhnliche Dinge erlangen ungewöhnliche Kräfte.
   Description: "Fügt {BaseMana} der Manabasis hinzu.\nDie Effektivität von |Basiskarten|\
-    \ wird für jedes verwendete {Mana} um 100% erhöht (Effekt wird nicht durch <sprite=\"\
-    ManaSprite\" name=\"P\"> aktiviert)."
+    \ wird für jedes verwendete {Mana} um 100% erhöht. (Effekt wird nicht durch <sprite=\"\
+    ManaSprite\" name=\"P\"> aktiviert)"
 Gongjuxiang:
   Name: Werkzeugkasten
-  Description: "Fügt {BaseMana} der Manabasis hinzu.\n{Value1:plural one='Nach jedem\
-    \ Kampf' other='Alle % Kämpfe'} erhält {PlayerName} eine |Werkzeugkarte| als zusätzliche\
-    \ Belohnung."
+  Description: "Fügt {BaseMana} der Manabasis hinzu.\nErhalte {Value1:plural one='nach\
+    \ jedem Kampf' other='alle % Kämpfe'} eine |Werkzeugkarte| als zusätzliche Belohnung."
   FlavorText: Sehr effektiv, um die Ausrüstung von Tengus zu reparieren.
 YueGujiu:
   Name: Alter Mondsake
   FlavorText: Ein selbstgebrauter Sake, welcher Eirin sehr berührt hat.
-  Description: "Fügt {BaseMana} der Manabasis hinzu.\nJedes Mal, wenn Mana verwendet\
-    \ wird um eine Karte mit |Exile| zu spielen, erhält {PlayerName} {Mana}."
+  Description: "Fügt {BaseMana} der Manabasis hinzu.\nJedes Mal, wenn Mana für das\
+    \ Ausspielen einer Karte mit |Exil| verwendet wird, erhalte {Mana}."
 XianzheShi:
   Name: Stein der Philosophen
   Description: "Fügt {BaseMana} der Manabasis hinzu.\nUnbenutztes {Mana} geht am Ende\
@@ -353,8 +352,8 @@ XianzheShi:
 TaiguGouyu:
   Name: Antikes Magatama
   Description: "Fügt {BaseMana} der Manabasis hinzu.\nJedes Mal, wenn mindestens {Value1}\
-    \ Mana für eine Karte verwendet wurde, erhält {PlayerName} zu Beginn des nächsten\
-    \ Zuges {Mana}."
+    \ Mana für das Ausspielen einer Karte verwendet wird, erhalte zu Beginn deines\
+    \ nächsten Zuges {Mana}."
   FlavorText: Je mehr Haken es hat, desto mehr maximales Leben erhält man.
 KongbaiKapai:
   Name: Blanke Karte
@@ -366,24 +365,24 @@ KongbaiKapai:
 GaodangShoubao:
   Description: Erlaubt es {PlayerName}, beide |Ausstellungsstücke| von Reisen zu erhalten.
   Name: Hochwertige Handtasche
-  FlavorText: Eine Tasche einer beliebten Marke aus der Außenwelt, für die viele Mädchen
-    ihr Geld ausgeben würden.
+  FlavorText: Die Tasche einer beliebten Marke aus der Außenwelt, für die viele Mädchen
+    ein Vermögen zahlen würden.
 WanglingTideng:
-  Name: Seelenfakel
+  Name: Seelenfackel
   Description: Verhindere das erste Mal, an dem {PlayerName} während des Kampfes Leben
     verlieren würde.
   FlavorText: Verwandelt den Anwender in eine geisterhafte Gestalt, um vorzeitig die
-    Welt nach dem Tod zu erleben.
+    Welt nach dem Tod erleben zu können.
 SunhuaiHufu:
-  FlavorText: '"Entschuldige, du bist nicht God-Tier."'
+  FlavorText: '"Entschuldige, aber du bist nicht S-Tier."'
   Name: Kaputtes Amulett
-  ExtraDescription: "Zu Beginn des Kampfes, erhalte {Value1} |Feuerkraft| und {Value1}\
-    \ |Geist| für jedes |Unglück| in der Bibliothek.\nAnzahl der |Unglücke|: {Counter}."
-  Description: Zu Beginn des Kampfes, erhalte {Value1} |Feuerkraft| und {Value1} |Geist|
-    für jedes |Unglück| in der Bibliothek.
+  ExtraDescription: "Erhalte zu Beginn des Kampfes für jedes |Unglück| in der Bibliothek\
+    \ {Value1} |Feuerkraft| und |Geist|.\nAnzahl der |Unglücke|: {Counter}."
+  Description: Erhalte zu Beginn des Kampfes für jedes |Unglück| in der Bibliothek
+    {Value1} |Feuerkraft| und |Geist|.
 JimuWanju:
   Name: Spielzeugblöcke
-  Description: Normale Kämpfe bieten {Value1} weitere Kartenbelohnung{Value1:plural
+  Description: Normale Feinde bieten nach einem Kampf {Value1} weitere Kartenbelohnung{Value1:plural
     one='' others='en'} an.
   FlavorText: Spielzeuge, die das Interesse von Kindern fördern. Es sieht sehr vertraut
     aus.
@@ -426,12 +425,11 @@ Taozi:
   Name: Pfirsich
   FlavorText: Viele denken, es stammt von Tenshis Hut, in Wirklichkeit kommt es aber
     aus der Mondhauptstadt.
-  Description: Nach Erhalt dieses Ausstellungsstücks erhält {PlayerName} {Value1}
-    maximales Leben.
+  Description: Erhalte nach Erhalt dieses Ausstellungsstücks {Value1} maximales Leben.
 XijianSan:
   FlavorText: In diesem Spiel ist es nicht möglich, die Grenze des Bildschirms zu
     überqueren.
-  Description: Zu Beginn des dritten Zuges von {PlayerName}, erhalte {Value1} |Block|
+  Description: Erhalte zu Beginn des dritten Zuges von {PlayerName} {Value1} |Block|
     und {Mana}.
   Name: Schirm der Spalten
 PenzaiYoutan:
@@ -454,14 +452,15 @@ GanzhuYao:
   FlavorText: Was mich umbringt, macht mich stärker.
   Description: "Wenn {PlayerName} besiegt werden würde, heile stattdessen ihr gesamtes\
     \ Leben. Dieser Effekt kann nur einmal aktiviert werden.\nNachdem dieses |Ausstellungsstück|\
-    \ atktiviert wurde, reduziere das maximale Leben von {PlayerName} um {Value1}%\
+    \ aktiviert wurde, reduziere das maximale Leben von {PlayerName} um {Value1}%\
     \ und erhalte zu Beginn des Kampfes {Value2} |Feuerkraft|."
-  Name: Ultramarin Orb-Elixir
+  Name: Ultramarinblaues Orb-Elixier
 Zijing:
   Name: Violetter Spiegel
-  FlavorText: Deine Karte ist klasse, aber in der nächsten Sekunde … wurden es zwei.
-  Description: Nach Erhalt dieses Ausstellungsstücks, wähle {Value1} Karte{Value1:plural
-    one='' other='n'} in der Bibliothek und füge {Value1:plural one='' other='jeweils'}
+  FlavorText: Deine Karte ist klasse, aber in der nächsten Sekunde … wurden daraus
+    zwei.
+  Description: Wähle nach Erhalt dieses Ausstellungsstücks {Value1} Karte{Value1:plural
+    one='' other='n'} in der Bibliothek aus und füge {Value1:plural one='' other='jeweils'}
     eine Kopie hinzu.
 DiyuChepiao:
   Name: Ticket zur Hölle
@@ -616,8 +615,7 @@ Qingshu:
   Name: Liebesbrief
   FlavorText: '"Ich weiß unsere Zeit ist begrenzt, aber ich möchte trotzdem jede Sekunde
     mit dir verbringen."'
-  Description: Nach Erhalt dieses Ausstellungsstücks erhält {PlayerName} {Value1}
-    maximales Leben.
+  Description: Erhalte nach Erhalt dieses Ausstellungsstücks {Value1} maximales Leben.
 FixBook:
   Description: "Jedes Mal, wenn eine |Werkzeugkarte| gespielt wird, erhält {PlayerName}\
     \ {Mana}.\nNach Erhalt dieses Ausstellungsstücks, wähle 1 von {Value1} |Werkzeugkarten|\
@@ -648,16 +646,16 @@ HuiyeBaoxiang:
   Name: Kaguyas Schatzkiste
   FlavorText: Nachdem diese Schatztruhe geöffnet wurde, erwarten einen drei Brokate.
   Description: "Zu Beginn des Zuges von {PlayerName}, erhalte 1 zufälliges Mana.\n\
-    Nach Erhalt dieses Ausstellungsstücks erhält {PlayerName} {Value1} zufällige |Ausstellungsstücke|.\n\
+    Erhalte nach Erhalt dieses Ausstellungsstücks {Value1} zufällige |Ausstellungsstücke|.\n\
     Füge |Räumungsbefehl| der Bibliothek hinzu."
 QipaiYouhua:
   Name: Beeindruckendes Ölgemälde
   FlavorText: "Löse das Rätsel auf diesem Gemälde, um Kaguyas gesamten Besitz zu erben.\n\
-    Allerdings nach ihrem Tod, versteht sich."
+    Allerdings erst nach ihrem Tod, versteht sich."
   Description: "Zu Beginn des Zuges von {PlayerName}, erhalte 1 zufälliges Mana.\n\
-    Nach Erhalt dieses Ausstellungsstücks erhält {PlayerName} {Value1} <sprite=\"\
-    Point\" name=\"Gold\"> und {Value3} maximales Leben und |verbessere| {Value2:plural\
-    \ one='% zufällige Karte' other='% zufällige Karten'} in der Bibliothek."
+    Erhalte nach Erhalt dieses Ausstellungsstücks {Value1} <sprite=\"Point\" name=\"\
+    Gold\"> und {Value3} maximales Leben und |verbessere| {Value2:plural one='% zufällige\
+    \ Karte' other='% zufällige Karten'} in der Bibliothek."
 YizangnuoWuzhi:
   Name: Izanagi-Objekt
   FlavorText: Ein mysteriöses Rohmaterial, welches von der Regenbogen-Drachenhöhle
@@ -666,8 +664,8 @@ YizangnuoWuzhi:
     Besiegte Elite hinterlassen ein zusätzliches |Ausstellungsstück|."
 He3:
   Name: Helium-3
-  Description: Jedes Mal, wenn mindestens {Value1} Mana für eine Karte verwendet wurde,
-    erhält {PlayerName} {Mana}.
+  Description: Jedes Mal, wenn mindestens {Value1} Mana für das Ausspielen einer Karte
+    verwendet wird, erhalte {Mana}.
   FlavorText: Die lokale Spezialität der Mondlandschaft.
 QicaiLianhua:
   Name: Regenbogenlotus
@@ -695,41 +693,40 @@ TiangouXiangji:
   Name: Tengu-Kamera
   FlavorText: Es sieht sehr elegant aus.
 YanZianbei:
-  Description: "Fügt {BaseMana} der Manabasis hinzu.\nZu Beginn des Zuges von {PlayerName},\
-    \ heile {Value1} Leben."
+  Description: "Fügt {BaseMana} der Manabasis hinzu.\nHeile zu Beginn des Zuges von\
+    \ {PlayerName} {Value1} Leben."
   Name: Schale des Schwalbenkauri
   FlavorText: 「Ewiger Jungbrunnen」
 PenglaiYuzhi:
   Description: "Fügt {BaseMana} der Manabasis hinzu.\nJedes Mal, wenn {PlayerName}\
-    \ Mana erhalten würde, erhält sie stattdessen dieselbe Menge <sprite=\"ManaSprite\"\
+    \ Mana erhalten würde, erhalte stattdessen dieselbe Menge <sprite=\"ManaSprite\"\
     \ name=\"P\">.\nUnbenutztes Mana geht am Ende des Zuges nicht verloren."
   Name: Hourai-Juwelenzweig
   FlavorText: 「Das Land der Traumfarben」
 SakuyaU:
   Name: Magische Pokerkarten
   Description: "Fügt {BaseMana} der Manabasis hinzu. |Sakuyas| exklusive Karten werden\
-    \ dem Kartenpool hinzugefügt.\nZu Beginn {Value2:plural one='des ersten Zuges'\
-    \ other='der ersten % Züge'} von {PlayerName} oder zu Beginn jedes Extrazuges,\
-    \ ziehe {Value1} zusätzliche Karte{Value1:plural one='' other='n'}."
+    \ dem Kartenpool hinzugefügt.\nZiehe zu Beginn {Value2:plural one='des ersten\
+    \ Zuges' other='der ersten % Züge'} von {PlayerName} oder zu Beginn jedes Extrazuges\
+    \ {Value1} zusätzliche Karte{Value1:plural one='' other='n'}."
   FlavorText: Online-Lizenzierung für fleißige Dienstmädchen.
 ClassicWunvfu:
   Name: Altmodisches Miko-Kostüm
-  Description: "Fügt {BaseMana} der Manabasis hinzu.\nZu Beginn des Zuges von {PlayerName},\
-    \ erhalte {Value1} |Block| für jede |verbesserte| Karte auf deiner Hand."
+  Description: "Fügt {BaseMana} der Manabasis hinzu.\nErhalte zu Beginn des Zuges\
+    \ von {PlayerName} für jede |verbesserte| Karte auf deiner Hand {Value1} |Block|."
   FlavorText: Klassischer Stil.
 ShijieSuipian:
   Name: Fragmente dieser Welt
-  FlavorText: Durch diese Fragmente ist es möglich, andere Spieler bei ihrem Durchlauf
-    zu beobachten.
-  Description: "Fügt {BaseMana} der Manabasis hinzu.\nNach Erhalt dieses Ausstellungsstücks,\
-    \ wähle bis zu {Value1} Karte{Value1:plural one='' other='n'} in der Bibliothek\
-    \ und ersetze sie durch zufällige, ungewöhnliche Karten und zufällige, seltene\
-    \ Karten."
+  FlavorText: Durch diese Fragmente ist es möglich, den anderen Spielern bei ihrem
+    Durchlauf zu beobachten.
+  Description: "Fügt {BaseMana} der Manabasis hinzu.\nWähle nach Erhalt dieses Ausstellungsstücks\
+    \ bis zu {Value1} Karte{Value1:plural one='' other='n'} in der Bibliothek und\
+    \ ersetze sie durch zufällige, ungewöhnliche Karten und zufällige, seltene Karten."
 TianwenWangyuanjing:
   Name: Astronomisches Teleskop
-  FlavorText: Der Mond und der große Wagen können genauer betrachtet werden.
-  Description: "Fügt {BaseMana} der Manabasis hinzu.\nZu Beginn des ersten Zuges von\
-    \ {PlayerName}, füge {Value1} |Astrologie| deiner Hand hinzu."
+  FlavorText: Du kannst damit den Mond und den großen Wagen genauer betrachten.
+  Description: "Fügt {BaseMana} der Manabasis hinzu.\nFüge zu Beginn des ersten Zuges\
+    \ von {PlayerName} {Value1} |Astrologie| deiner Hand hinzu."
 PingzhuangLinghun:
   Name: Seele in der Flasche
   FlavorText: '"Ich hoffe, du wirst nicht ein tragisches Ende finden."'
@@ -744,7 +741,7 @@ GuizuJiubei:
   FlavorText: Es sieht mehr wie eine große Schüssel aus.
   Name: Sakegeschirr des Oni
 LongjingYu:
-  Description: "Fügt {BaseMana} der Manabasis hinzu.\nZu Beginn des Kampfes, erhalte\
+  Description: "Fügt {BaseMana} der Manabasis hinzu.\nErhalte zu Beginn des Kampfes\
     \ {Mana}."
   Name: Drachenhals-Juwel
   FlavorText: 「Glänzende Drachenkugel」
@@ -755,33 +752,32 @@ FoyushiBo:
   FlavorText: 「Diamant des Buddhisten」
 CirnoU:
   Description: "Fügt {BaseMana} der Manabasis hinzu. |Cirnos| exklusive Karten werden\
-    \ dem Kartenpool hinzugefügt.\nZu Beginn des ersten Zuges von {PlayerName}, füge\
+    \ dem Kartenpool hinzugefügt.\nFüge zu Beginn des ersten Zuges von {PlayerName}\
     \ {Value1} |Eisflügel| deiner Hand hinzu."
   FlavorText: Es ist unklar, wie sie selbstständig in der Luft schweben können.
   Name: Kristallschwingen
 HuoshuPiyi:
-  Description: "Fügt {BaseMana} der Manabasis hinzu.\nZu Beginn des Kampfes, erhalte\
+  Description: "Fügt {BaseMana} der Manabasis hinzu.\nErhalte zu Beginn des Kampfes\
     \ {Value1} |Barriere| und {Value2} |Feuerkraft|."
   Name: Robe der Feuerratte
   FlavorText: 「Salamanderschild」
 ReimuR:
   Description: "Fügt {BaseMana} der Manabasis hinzu. |Reimus| exklusive Karten werden\
-    \ dem Kartenpool hinzugefügt.\nJedes Mal, wenn ein Feind besiegt wurde, erhält\
-    \ {PlayerName} {Value1} |Feuerkraft| und heilt {Value2} Leben."
-  FlavorText: Davon getroffen zu werden sollte sehr schmerzhaft sein.
+    \ dem Kartenpool hinzugefügt.\nJedes Mal, wenn ein Feind besiegt wird, erhalte\
+    \ {Value1} |Feuerkraft| und heile {Value2} Leben."
+  FlavorText: Es muss höllisch wehtun, von dieser Kugel getroffen zu werden.
   Name: Blutrünstige Yin-Yang-Kugel
 ReimuW:
   Description: "Fügt {BaseMana} der Manabasis hinzu. |Reimus| exklusive Karten werden\
     \ dem Kartenpool hinzugefügt.\nFalls am Ende des Zuges unbenutztes Mana vorhanden\
-    \ ist, erhält {PlayerName} {Value1} |Barriere|.\nZu Beginn des Kampfes erhält\
-    \ {PlayerName} {Value2} |Barriere|."
+    \ ist, erhalte {Value1} |Barriere|.\nErhalte zu Beginn des Kampfes {Value2} |Barriere|."
   Name: Hakurei-Gohei
   FlavorText: Ein sehr vielseitiger Gegenstand. Man kann damit Danmaku verschießen,
-    Barrieren erschaffen, Flüche läutern, usw.
+    Barrieren erschaffen, Flüche aufheben, usw.
 HuashanBaiyaosheng:
-  Description: "Fügt {BaseMana} der Manabasis hinzu.\nZu Beginn des ersten Zuges von\
-    \ {PlayerName}, erhalte {Mana}.\nZu Beginn des zweiten Zuges, heile {Value1} Leben.\n\
-    Zu Beginn des dritten Zuges, erhalte {Value2} |Temporäre Feuerkraft|."
+  Description: "Fügt {BaseMana} der Manabasis hinzu.\nErhalte zu Beginn des ersten\
+    \ Zuges von {PlayerName} {Mana}.\nHeile zu Beginn des zweiten Zuges {Value1} Leben.\n\
+    Erhalte zu Beginn des dritten Zuges {Value2} |temporäre Feuerkraft|."
   Name: Kasens 100 Medikamente
   FlavorText: Hat oft einen Gastauftritt in anderen RPGs.
 Zuoshan:
@@ -791,8 +787,7 @@ Zuoshan:
   FlavorText: Es wurde durch die Magie der Besitzerin verzaubert und kann Kopien aus
     einer anderen Welt beschwören.
 HuanxiangxiangYuanqi:
-  Description: Jedes Mal, wenn eine |Talentkarte| gespielt wird, erhält {PlayerName}
-    {Value1} Leben.
+  Description: Jedes Mal, wenn eine |Talentkarte| gespielt wird, heile {Value1} Leben.
   Name: Die Chronik Gensokyos
   FlavorText: Eine gut erhaltene Chronik.
 YuekuangQiang:
@@ -809,7 +804,7 @@ PortalGun:
 Baota:
   Name: Bishamontens Juwelenpagode
   FlavorText: Es ist erneut verloren gegangen.
-  Description: "Zu Beginn des Kampfes, erhalte {Counter} {Mana} und {Counter} |Feuerkraft|.\n\
+  Description: "Erhalte zu Beginn des Kampfes {Counter} {Mana} und {Counter} |Feuerkraft|.\n\
     Dieses |Ausstellungsstück| kann bis zu {Value1} Mal an einer Spalte verbessert\
     \ werden."
 SakuraWand:
@@ -821,8 +816,8 @@ InfinityGems:
 Yuerang:
   Name: Mondstaub
   FlavorText: Ein pures Land ohne Lebenszeichen.
-  Description: "Fügt {BaseMana} der Manabasis hinzu.\nNach Erhalt dieses Ausstellungsstücks,\
-    \ füge |Mondlandschaft| der Bibliothek hinzu."
+  Description: "Fügt {BaseMana} der Manabasis hinzu.\nFüge nach Erhalt dieses Ausstellungsstücks\
+    \ |Mondlandschaft| der Bibliothek hinzu."
 YichuiPiao:
   Name: Ibukis Kürbisflasche
   Description: "Wenn sich während des Zuges von {PlayerName} keine Karten auf deiner\
@@ -904,8 +899,8 @@ Duandai:
   FlavorText: '"Ich habe gehört, dass die versiegelten, dämonischen Kräfte freigelassen
     werden, wenn man die Schleife löst. Aber das ist Unsinn, mir geht es blendend."'
 ShoubiaoMazuiqiang:
-  Description: Zu Beginn des Kampfes, füge allen Feinden {Value1} |Geschwächt| oder
-    |Verwundbar| zu.
+  Description: Zu Beginn des Kampfes, füge allen Feinden {Value1} |Schwach| oder |Verwundbar|
+    zu.
   Name: Narkosechronometer
   FlavorText: '"Sehr unscheinbar, Feinde bemerken den Einsatz erst gar nicht."'
 JingboliJing:
@@ -948,13 +943,12 @@ HolyGrail:
   FlavorText: Ein Schatz, der in zu vielen Werken vorkommt, wodurch dessen Ursprung
     schwer zu bestimmen ist.
 PiaoliangPanzi:
-  Description: "Fügt {BaseMana} der Manabasis hinzu.\nZu Beginn des ersten Zuges von\
-    \ {PlayerName}, |verbessere| bis zum Ende des Kampfes {Value1} zufällige Karten."
+  Description: "Fügt {BaseMana} der Manabasis hinzu.\n|Verbessere| zu Beginn des ersten\
+    \ Zuges von {PlayerName} {Value1} zufällige Karten bis zum Ende des Kampfes."
   Name: Hübsche Teller
   FlavorText: Ihr Nutzen besteht darin, sie zu werfen und zu zertrümmern.
 Putao:
-  Description: Nach Erhalt dieses Ausstellungsstücks erhält {PlayerName} {Value1}
-    maximales Leben.
+  Description: Erhalte nach Erhalt dieses Ausstellungsstücks {Value1} maximales Leben.
   Name: Trauben
   FlavorText: Bereitgestellt von Minoriko Aki, die Göttin der reichen Ernte.
 SihunYu:

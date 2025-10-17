@@ -18,7 +18,7 @@ Weak:
   Description: Angriffe von {OwnerName} verursachen {Value}% weniger Schaden {Duration:plural
     one='bis zum Ende des Zuges' other='für die nächsten % Züge'}.
   Brief: Angriffe von {OwnerName} verursachen {Value}% weniger Schaden.
-  Name: Geschwächt
+  Name: Schwach
 Vulnerable:
   Name: Verwundbar
   Description: "{OwnerName} erleidet {Value}% mehr Schaden durch Angriffe {Duration:plural\
@@ -96,7 +96,7 @@ ShenlingHp:
   Description: Wird {OwnerName} besiegt, erhält {PlayerName} {Level} maximales Leben.
 Appliance:
   Name: Haushaltsgerät
-  Description: '{OwnerName} ist immun gegen |Geschwächt| und |Verwundbar|.'
+  Description: '{OwnerName} ist immun gegen |Schwach| und |Verwundbar|.'
 Emi:
   Description: "{OwnerName} kann {Duration:plural one='bis zum Ende des Zuges' other='für\
     \ die nächsten % Züge'} keine Aktionen durchführen."
@@ -194,9 +194,9 @@ Electric:
 TempElectric:
   Name: Statische Aufladung
   Brief: "Nach einem feindlichen Angriff, verursache Schaden an den Angreifer.\n{OwnerName}\
-    \ verliert diesen Effekt zu Beginn des nächsten |Natürlichen Zuges|."
+    \ verliert diesen Effekt zu Beginn des nächsten |natürlichen Zuges|."
   Description: "Nach einem feindlichen Angriff, verursache {Level} Schaden an den\
-    \ Angreifer.\n{OwnerName} verliert diesen Effekt zu Beginn des nächsten |Natürlichen\
+    \ Angreifer.\n{OwnerName} verliert diesen Effekt zu Beginn des nächsten |natürlichen\
     \ Zuges|."
 Reflect:
   Description: Verursache nach einem feindlichen Angriff {Level} Schaden an den Angreifer
@@ -361,12 +361,12 @@ Graze:
   Name: Ausweichen
   Description: "{OwnerName} erleidet durch {Level:plural one='den nächsten Angriff'\
     \ other='die nächsten % Angriffe'} 0 Schaden.\nVerliere 1 |Ausweichen| durch feindliche\
-    \ Angriffe oder zu Beginn des nächsten |Natürlichen Zuges|."
+    \ Angriffe oder zu Beginn des nächsten |natürlichen Zuges|."
   Brief: "{OwnerName} erleidet durch Angriffe 0 Schaden.\nVerliere 1 |Ausweichen|\
-    \ durch feindliche Angriffe oder zu Beginn des nächsten |Natürlichen Zuges|."
+    \ durch feindliche Angriffe oder zu Beginn des nächsten |natürlichen Zuges|."
   ExtraDescription: "{OwnerName} erleidet durch {Level:plural one='den nächsten Angriff'\
     \ other='die nächsten % Angriffe'} 0 Schaden.\nVerliere 1 |Ausweichen| durch feindliche\
-    \ Angriffe oder zu Beginn des nächsten |Natürlichen Zuges|.\n"
+    \ Angriffe oder zu Beginn des nächsten |natürlichen Zuges|.\n"
 CantDrawThisTurn:
   Brief: Es können bis zum Ende des Zuges keine Karten gezogen werden.
   Description: Es können bis zum Ende des Zuges keine Karten gezogen werden.
@@ -785,7 +785,7 @@ HuanxiangBlockSe:
     {Level} |Block|.
   Name: Am Rande der Fantasie
 DreamExpressSe:
-  Name: Traum-Express
+  Name: Traumexpress
   Description: Am Ende des Zuges von {PlayerName}, |Träume| {Level} und verursache
     an allen Feinden Schaden in Höhe der doppelten {Level:plural one='' other='Summe
     der'} Manakosten der |geträumten| Karte{Level:plural one='' other='n'}.
@@ -872,7 +872,7 @@ EnemyEnergyNegative:
 ShendengSe:
   Name: Teekanne mit langem Ausguss
   Description: Nachdem alle Feinde ihren Zug beendet haben, erhält {PlayerName} zufällig
-    {Level} |Geschwächt|, |Fragil| oder |Verwundbar|.
+    {Level} |Schwach|, |Fragil| oder |Verwundbar|.
 InfinityGemsSe:
   Name: Juwelenbesetzter Handschuh
   Description: "Zu Beginn des Zuges von {OwnerName}, sende die Hälfte aller Karten\
@@ -951,12 +951,12 @@ ColdHeartedSe:
   Description: "|Eislanze| verursacht an Feinden mit |Kälte| dreifachen Schaden.\n\
     Am Endes des Zuges verliert {OwnerName} den Effekt von |Kaltblütig|."
 FriendDrawSe:
-  Description: "Jedes Mal, wenn ein |Partner| eine |a:Aktive Fähigkeit| oder eine\
-    \ |u:Ultimative Fähigkeit| aktiviert, ziehe {Level} Karte{Level:plural one=''\
-    \ other='n'}.\nJedes Mal, wenn eine |u:Ultimative Fähigkeit| aktiviert wird, erhalte\
+  Description: "Jedes Mal, wenn ein |Partner| eine |a:aktive Fähigkeit| oder eine\
+    \ |u:ultimative Fähigkeit| aktiviert, ziehe {Level} Karte{Level:plural one=''\
+    \ other='n'}.\nJedes Mal, wenn eine |u:ultimative Fähigkeit| aktiviert wird, erhalte\
     \ {Level} zufälliges Mana."
-  Brief: "Jedes Mal, wenn ein |Partner| eine |a:Aktive Fähigkeit| oder eine |u:Ultimative\
-    \ Fähigkeit| aktiviert, ziehe Karten.\nJedes Mal, wenn eine |u:Ultimative Fähigkeit|\
+  Brief: "Jedes Mal, wenn ein |Partner| eine |a:aktive Fähigkeit| oder eine |u:ultimative\
+    \ Fähigkeit| aktiviert, ziehe Karten.\nJedes Mal, wenn eine |u:ultimative Fähigkeit|\
     \ aktiviert wird, erhalte zufälliges Mana."
   Name: Gartenversammlung
 SakuyaKillerSe:
@@ -1144,11 +1144,11 @@ ColdUp:
   Brief: Der Schadensmultiplikator durch erneutes Zufügen von |Kälte| wird erhöht.
   Name: Bittere Kälte
 ForeverCoolSe:
-  Brief: "Jedes Mal, wenn die |a:Aktive Fähigkeit| oder |u:Ultimative Fähigkeit| eines\
+  Brief: "Jedes Mal, wenn die |a:aktive Fähigkeit| oder |u:ultimative Fähigkeit| eines\
     \ |Partners| aktiviert wird, füge zufälligen Feinden |Kälte| zu.\nJedes Mal, wenn\
     \ einem Feind |Kälte| zugefügt wird, erhalten zufällige |Partner| auf deiner Hand\
     \ 1 |Einigkeit|."
-  Description: "Jedes Mal, wenn die |a:Aktive Fähigkeit| oder |u:Ultimative Fähigkeit|\
+  Description: "Jedes Mal, wenn die |a:aktive Fähigkeit| oder |u:ultimative Fähigkeit|\
     \ eines |Partners| aktiviert wird, füge {Level} zufälligen Feind{Level:plural\
     \ one='' other='en'} |Kälte| zu.\nJedes Mal, wenn einem Feind |Kälte| zugefügt\
     \ wird, {Level:plural one='erhält % zufälliger' other='erhalten % zufällige'}\
@@ -1166,14 +1166,14 @@ StarFriendSe:
 MoodPassion:
   Name: Leidenschaft
   Description: "Solange |Leidenschaft| aktiv ist, verursacht und erleidet {PlayerName}\
-    \ {Percentage}% zusätzlichen Angriffsschaden.\n|Leidenschaft| ist ein |Mentaler\
+    \ {Percentage}% zusätzlichen Angriffsschaden.\n|Leidenschaft| ist ein |mentaler\
     \ Zustand|, es kann immer nur ein Zustand zur selben Zeit aktiv sein."
   Brief: "Solange |Leidenschaft| aktiv ist, verursacht und erleidet {PlayerName} {Percentage}%\
-    \ zusätzlichen Angriffsschaden.\n|Leidenschaft| ist ein |Mentaler Zustand|, es\
+    \ zusätzlichen Angriffsschaden.\n|Leidenschaft| ist ein |mentaler Zustand|, es\
     \ kann immer nur ein Zustand zur selben Zeit aktiv sein."
   ExtraDescription: "Solange |Leidenschaft| aktiv ist, verursacht {PlayerName} {AttackPercentage}%\
     \ zusätzlichen Angriffsschaden und erleidet {Percentage}% zusätzlichen Angriffsschaden.\n\
-    |Leidenschaft| ist ein |Mentaler Zustand|, es kann immer nur ein Zustand zur selben\
+    |Leidenschaft| ist ein |mentaler Zustand|, es kann immer nur ein Zustand zur selben\
     \ Zeit aktiv sein."
 NextTurnPassion:
   Description: Zu Beginn deines nächsten Zuges betritt {PlayerName} |Leidenschaft|
@@ -1190,10 +1190,10 @@ PotionDefenseSe:
 MoodPeace:
   Name: Gelassenheit
   Brief: "Wenn |Gelassenheit| verlassen wird, erhalte {Mana}.\n|Gelassenheit| ist\
-    \ ein |Mentaler Zustand|, es kann immer nur ein Zustand zur selben Zeit aktiv\
+    \ ein |mentaler Zustand|, es kann immer nur ein Zustand zur selben Zeit aktiv\
     \ sein."
   Description: "Wenn |Gelassenheit| verlassen wird, erhalte {Mana}.\n|Gelassenheit|\
-    \ ist ein |Mentaler Zustand|, es kann immer nur ein Zustand zur selben Zeit aktiv\
+    \ ist ein |mentaler Zustand|, es kann immer nur ein Zustand zur selben Zeit aktiv\
     \ sein."
 PassionDrawSe:
   Brief: Jedes Mal, wenn {PlayerName} |Leidenschaft| betritt, ziehe Karten.
@@ -1321,13 +1321,13 @@ MoodEpiphany:
   Description: "Erhalte {Mana} und ziehe eine Karte für jede gespielte Karte, solange\
     \ |Dissoziation| aktiv ist.\nAm Ende deines Zuges oder wenn {Count:plural one='%\
     \ Karte' other='% Karten'} gespielt worden {Count:plural one='ist' other='sind'},\
-    \ verlasse |Dissoziation|.\n|Dissoziation| ist ein |Mentaler Zustand|, es kann\
+    \ verlasse |Dissoziation|.\n|Dissoziation| ist ein |mentaler Zustand|, es kann\
     \ immer nur ein Zustand zur selben Zeit aktiv sein."
   Name: Dissoziation
   Brief: "Erhalte {Mana} und ziehe eine Karte für jede gespielte Karte, solange |Dissoziation|\
     \ aktiv ist.\nAm Ende deines Zuges oder wenn {PlayCount:plural one='% Karte' other='%\
     \ Karten'} gespielt worden {Count:plural one='ist' other='sind'}, verlasse |Dissoziation|.\n\
-    |Dissoziation| ist ein |Mentaler Zustand|, es kann immer nur ein Zustand zur selben\
+    |Dissoziation| ist ein |mentaler Zustand|, es kann immer nur ein Zustand zur selben\
     \ Zeit aktiv sein."
 Inspiration:
   Name: Inspiration
@@ -1344,8 +1344,8 @@ LearnAstrologySe:
     one='nicht' other='weniger als % Mal'} auf deiner Hand befindet, füge |Astrologie|
     hinzu, bis sich {Level} auf deiner Hand {Level:plural one='befindet' other='befinden'}.
 MoodChangeBlockSe:
-  Brief: Jedes Mal, wenn {PlayerName} den |Mentalen Zustand| ändert, erhalte |Block|.
-  Description: Jedes Mal, wenn {PlayerName} den |Mentalen Zustand| ändert, erhalte
+  Brief: Jedes Mal, wenn {PlayerName} den |mentalen Zustand| ändert, erhalte |Block|.
+  Description: Jedes Mal, wenn {PlayerName} den |mentalen Zustand| ändert, erhalte
     {Level} |Block|.
   Name: AT-Feld
 SelfControlSe:
