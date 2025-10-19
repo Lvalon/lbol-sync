@@ -64,7 +64,7 @@ public class GamepadButtonTip : GamepadBehaviour
 
 	private void UpdateTip()
 	{
-		if (!gamepadTip && !keyboardTip)
+		if (!gamepadTip)
 		{
 			return;
 		}
@@ -79,5 +79,9 @@ public class GamepadButtonTip : GamepadBehaviour
 			flag = bindingCursor.IsSelected & flag;
 		}
 		gamepadTip.SetActive(flag);
+		if (keyboardTip != null)
+		{
+			keyboardTip.SetActive(!flag);
+		}
 	}
 }

@@ -1383,6 +1383,10 @@ public class VnPanel : UiPanel
 
 	private IEnumerator CoRunDialog(string vnName, DialogStorage storage, Yarn.Library library, [MaybeNull] RuntimeCommandHandler extraCommandHandler = null, [MaybeNull] string startNode = null, [MaybeNull] Adventure adventure = null)
 	{
+		if (vnName == "Opening")
+		{
+			Singleton<GamepadNavigationManager>.Instance.AddPanel("Comic");
+		}
 		UniTask<DialogRunner> task = DialogRunner.LoadAsync(vnName, storage, library);
 		DialogRunner runner = null;
 		Exception exception = null;
@@ -1535,6 +1539,7 @@ public class VnPanel : UiPanel
 			End();
 			if (vnName == "Opening")
 			{
+				Singleton<GamepadNavigationManager>.Instance.RemovePanel("Comic");
 				Singleton<GamepadNavigationManager>.Instance.SetPlayBoardGroupActive(active: false);
 			}
 		}

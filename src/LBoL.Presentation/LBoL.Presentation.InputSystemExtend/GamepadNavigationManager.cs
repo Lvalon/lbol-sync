@@ -83,9 +83,21 @@ public class GamepadNavigationManager : Singleton<GamepadNavigationManager>
 		OnPanelUpdate.Invoke();
 	}
 
+	public void AddPanel(string panelName)
+	{
+		panelStack.Add(panelName);
+		OnPanelUpdate.Invoke();
+	}
+
 	public void RemovePanel(IInteractablePanel panel)
 	{
 		panelStack.RemoveAll((string p) => p == panel.GetPanelName());
+		OnPanelUpdate.Invoke();
+	}
+
+	public void RemovePanel(string panelName)
+	{
+		panelStack.RemoveAll((string p) => p == panelName);
 		OnPanelUpdate.Invoke();
 	}
 

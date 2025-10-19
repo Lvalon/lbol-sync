@@ -51,6 +51,7 @@ public sealed class SteamPlatformHandler : PlatformHandler
 		SteamClient.SetWarningMessageHook(SteamAPIDebugTextHook);
 		_steamId = SteamUser.GetSteamID().m_SteamID;
 		Callback<UserStatsReceived_t>.Create(OnUserStatsReceived);
+		SteamUserStats.RequestCurrentStats();
 		return true;
 	}
 
