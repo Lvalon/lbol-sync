@@ -124,8 +124,6 @@ public class CreditsPanel : UiPanel, IInputActionHandler
 				{
 					StopCoroutine(_closer);
 				}
-				tipText.text = "UI.SideCloseHint".Localize();
-				tipText.gameObject.SetActive(value: true);
 			});
 	}
 
