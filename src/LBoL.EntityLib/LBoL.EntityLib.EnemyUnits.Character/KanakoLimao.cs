@@ -41,7 +41,7 @@ public sealed class KanakoLimao : EnemyUnit
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
 	{
-		yield return PerformAction.Chat(this, "Chat.Limao1".Localize(), 3f, 0f, 1f);
+		yield return PerformAction.Chat(this, "Chat.Limao1".LocalizeWithChar(GameRun), 3f, 0f, 1f);
 		yield return PerformAction.Effect(this, "Bianshen");
 		yield return PerformAction.Sfx("Graze");
 		yield return PerformAction.TransformModel(this, Id);

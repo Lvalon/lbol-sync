@@ -1,4 +1,4 @@
-using System;
+using System.Linq;
 using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.ConfigData;
@@ -25,6 +25,9 @@ public class SelectDebugPanel : UiPanel<BattleAdvTestStation>
 
 	[SerializeField]
 	private Transform layout;
+
+	[SerializeField]
+	private Transform advLayout;
 
 	[SerializeField]
 	private Button buttonTemplate;
@@ -73,7 +76,7 @@ public class SelectDebugPanel : UiPanel<BattleAdvTestStation>
 				}
 				break;
 			}
-			Button button = UnityEngine.Object.Instantiate(buttonTemplate, layout);
+			Button button = Object.Instantiate(buttonTemplate, layout);
 			string text = enemyGroupConfig.Name;
 			button.transform.Find("Text").GetComponent<TextMeshProUGUI>().text = text;
 			button.onClick.AddListener(() =>
@@ -83,15 +86,20 @@ public class SelectDebugPanel : UiPanel<BattleAdvTestStation>
 			});
 			button.gameObject.SetActive(value: true);
 		}
+		layout.gameObject.SetActive(value: true);
+		advLayout.gameObject.SetActive(value: false);
 	}
 
 	private void CreateAdventureButtons()
 	{
-		foreach (Type item in Library.EnumerateAdventureTypes())
+		foreach (Adventure adv in from a in Library.EnumerateAdventureTypes().Select(Library.CreateAdventure)
+			orderby a.Config.No
+			select a)
 		{
-			Adventure adv = Library.CreateAdventure(item);
-			Button button = UnityEngine.Object.Instantiate(buttonTemplate, layout);
-			button.transform.GetComponentInChildren<TextMeshProUGUI>().text = adv.HostName + ": " + adv.Title;
+			Button button = Object.Instantiate(buttonTemplate, advLayout);
+			TextMeshProUGUI componentInChildren = button.transform.GetComponentInChildren<TextMeshProUGUI>();
+			componentInChildren.text = adv.Config.No + ". " + adv.HostName + ": " + adv.Title;
+			componentInChildren.alignment = TextAlignmentOptions.Left;
 			button.onClick.AddListener(() =>
 			{
 				Station.SetAdventure(adv);
@@ -99,6 +107,8 @@ public class SelectDebugPanel : UiPanel<BattleAdvTestStation>
 			});
 			button.gameObject.SetActive(value: true);
 		}
+		layout.gameObject.SetActive(value: false);
+		advLayout.gameObject.SetActive(value: true);
 	}
 
 	private void SelectNormal()
@@ -107,7 +117,7 @@ public class SelectDebugPanel : UiPanel<BattleAdvTestStation>
 		selectNormal.enabled = false;
 		selectRealName.enabled = true;
 		selectAdventure.enabled = true;
-		layout.DestroyChildren();
+		ClearContent();
 		CreateEnemyButtons();
 	}
 
@@ -117,7 +127,7 @@ public class SelectDebugPanel : UiPanel<BattleAdvTestStation>
 		selectNormal.enabled = true;
 		selectRealName.enabled = false;
 		selectAdventure.enabled = true;
-		layout.DestroyChildren();
+		ClearContent();
 		CreateEnemyButtons();
 	}
 
@@ -127,7 +137,7 @@ public class SelectDebugPanel : UiPanel<BattleAdvTestStation>
 		selectNormal.enabled = true;
 		selectRealName.enabled = true;
 		selectAdventure.enabled = false;
-		layout.DestroyChildren();
+		ClearContent();
 		CreateAdventureButtons();
 	}
 
@@ -140,6 +150,12 @@ public class SelectDebugPanel : UiPanel<BattleAdvTestStation>
 	protected override void OnHided()
 	{
 		Station = null;
+		ClearContent();
+	}
+
+	private void ClearContent()
+	{
 		layout.DestroyChildren();
+		advLayout.DestroyChildren();
 	}
 }

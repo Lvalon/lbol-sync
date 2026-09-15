@@ -12,7 +12,7 @@ namespace LBoL.EntityLib.StatusEffects.ExtraTurn.Partners;
 [UsedImplicitly]
 public sealed class HuiyeTimeSe : ExtraTurnPartner
 {
-	public override string PreventCardUsageMessage => "ErrorChat.CardHuiye".Localize();
+	public override string PreventCardUsageMessage => "ErrorChat.CardHuiye".LocalizeWithChar(GameRun);
 
 	protected override void OnAdded(Unit unit)
 	{

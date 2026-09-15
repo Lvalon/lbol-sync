@@ -1,6 +1,7 @@
 using LBoL.Core;
 using LBoL.Presentation.InputSystemExtend;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 [RequireComponent(typeof(CanvasGroup))]
 public class GamepadCanvasSimpleBinder : MonoBehaviour
@@ -9,24 +10,40 @@ public class GamepadCanvasSimpleBinder : MonoBehaviour
 
 	private string panelName;
 
+	private bool _wasInteractable;
+
 	private void Start()
 	{
 		canvasGroup = GetComponent<CanvasGroup>();
+		_wasInteractable = canvasGroup.interactable;
 		panelName = GetComponent<IInteractablePanel>()?.GetPanelName();
 	}
 
 	private void Update()
 	{
-		if (panelName != null && !(panelName == string.Empty))
+		if (panelName == null || panelName == string.Empty)
 		{
-			if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+			return;
+		}
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			bool flag = Singleton<GamepadNavigationManager>.Instance.GetTopPanel() == panelName;
+			if (!flag && _wasInteractable)
 			{
-				canvasGroup.interactable = Singleton<GamepadNavigationManager>.Instance.GetTopPanel() == panelName;
+				GameObject gameObject = EventSystem.current?.currentSelectedGameObject;
+				if (gameObject != null && gameObject.transform.IsChildOf(transform))
+				{
+					EventSystem.current.SetSelectedGameObject(null);
+					GamepadNavigationManager.RefreshSelection();
+				}
 			}
-			else
-			{
-				canvasGroup.interactable = true;
-			}
+			canvasGroup.interactable = flag;
+			_wasInteractable = flag;
+		}
+		else
+		{
+			canvasGroup.interactable = true;
+			_wasInteractable = true;
 		}
 	}
 }

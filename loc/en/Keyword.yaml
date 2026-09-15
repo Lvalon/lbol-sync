@@ -138,8 +138,8 @@ Grow:
 
 Echo:
   Name: Echo
-  Description: After this card is played, if it isn't a |Copy|, add a copy to the
-    hand. It has |Exile| and loses |Echo|.
+  Description: After this card is played, lose |Echo|, then if it isn't a |Copy|,
+    add a copy to the hand. It has |Exile|.
 AutoExile:
   Name: Auto Exile
   Description: "When you're about to exceed your hand size, |Exile| this card.\nThe\
@@ -181,8 +181,8 @@ Battlefield:
     \ from combat, such as played |Ability| cards.\nIt also doesn't refer to cards\
     \ in the library."
 Deploy:
-  Description: "Set a doll on the battlefield.\nIf all slots are full, this has no\
-    \ effect."
+  Description: "Set a doll on the battlefield.\nIf all slots are full, the oldest\
+    \ doll exits."
   Name: Deploy
 NaturalTurn:
   Name: Natural Turn
@@ -236,3 +236,8 @@ Yinyang:
 GamerunInitial:
   Name: Initial Cards
   Description: The Initial Card keyword won't be shown to the Player.
+Disposable:
+  Name: Vanish
+  Description: '|Vanish| cards are removed from combat and the library after playing.
+
+    They cannot be randomly generated in combat, and cannot be copied.'

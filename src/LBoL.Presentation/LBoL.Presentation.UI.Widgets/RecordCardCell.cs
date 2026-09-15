@@ -1,3 +1,5 @@
+using System;
+using Cysharp.Threading.Tasks;
 using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Cards;
@@ -41,7 +43,13 @@ public sealed class RecordCardCell : MonoBehaviour, ICardTooltipSource, IPointer
 	[SerializeField]
 	private Image borderImage;
 
+	private Material _loadingMaterial;
+
+	private Texture _loadingTexture;
+
 	private Card _card;
+
+	private int _cardImageLoadVersion;
 
 	private int _tooltipId;
 
@@ -76,6 +84,13 @@ public sealed class RecordCardCell : MonoBehaviour, ICardTooltipSource, IPointer
 		}
 	}
 
+	private void Awake()
+	{
+		_loadingTexture = image.texture;
+		Material material = image.material;
+		_loadingMaterial = ((material == image.defaultMaterial) ? null : material);
+	}
+
 	private void SetImage()
 	{
 		string preferredCardIllustrator = GameMaster.GetPreferredCardIllustrator(_card);
@@ -88,8 +103,62 @@ public sealed class RecordCardCell : MonoBehaviour, ICardTooltipSource, IPointer
 		{
 			text = _card.Config.UpgradeImageId;
 		}
-		Texture texture = ResourcesHelper.TryGetCardImage(text + preferredCardIllustrator);
-		image.texture = texture;
+		SetImageTexture(text + preferredCardIllustrator);
+	}
+
+	private void SetImageTexture(string imageKey)
+	{
+		_cardImageLoadVersion++;
+		int cardImageLoadVersion = _cardImageLoadVersion;
+		Texture texture = ResourcesHelper.TryGetCardImage(imageKey);
+		if ((bool)texture)
+		{
+			image.texture = texture;
+			CardImageLoadComplete();
+			return;
+		}
+		ShowCardImageLoading();
+		if (GameEntry.PostJobEnd)
+		{
+			CardImageLoadComplete();
+		}
+		else
+		{
+			WaitForCardImageAsync(imageKey, cardImageLoadVersion).Forget();
+		}
+	}
+
+	private async UniTask WaitForCardImageAsync(string imageKey, int version)
+	{
+		while ((bool)this && version == _cardImageLoadVersion)
+		{
+			await UniTask.Delay(TimeSpan.FromSeconds(UnityEngine.Random.Range(0.5f, 2f)));
+			if (!this || version != _cardImageLoadVersion)
+			{
+				break;
+			}
+			Texture texture = ResourcesHelper.TryGetCardImage(imageKey);
+			if ((bool)texture)
+			{
+				image.texture = texture;
+				CardImageLoadComplete();
+				break;
+			}
+			if (GameEntry.PostJobEnd)
+			{
+				CardImageLoadComplete();
+				break;
+			}
+		}
+	}
+
+	private void ShowCardImageLoading()
+	{
+	}
+
+	private void CardImageLoadComplete()
+	{
+		image.material = null;
 	}
 
 	public void SetNum(int value)

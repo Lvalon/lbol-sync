@@ -146,7 +146,7 @@ BuyPeace:
 XiaosanJingxia:
   Name: 공포
   Description: '|턴 종료 시|: |허약|을 {Value1} 얻습니다.'
-  FlavorText: 요즘 코가사는 바깥 세계의 공포영화를 보면서 사람을 놀래키는 법을 연구하고 있습니다. 최근에는 "샤이닝"이라는 영화를 봤다고
+  FlavorText: 요즘 코가사는 바깥 세계의 공포영화를 보면서 사람을 놀래키는 법을 연구하고 있습니다. 고전 명작 "샤이닝"을 보고 제법 놀랐다고
     하네요.
 MarisaForget:
   Name: 망각
@@ -169,7 +169,7 @@ Jiangshen:
   FlavorText: 「신께 소원을 빌었더니, 바로 『경계 출입』을 뽑았지 뭐에요—」
 MingzhuAntou:
   Description: "모든 적에게 피해를 {Damage} 줍니다.\n무작위 |홍룡음양옥| {Value1}장 중 하나를 골라 손으로 가져옵니다.\n\
-    |필드|에 존재하는 |음양옥 카드|의 개수마다 {SelfName}의 코스트가 {Mana}씩 감소합니다."
+    |전장|에 존재하는 |음양옥 카드|의 개수마다 {SelfName}의 코스트가 {Mana}씩 감소합니다."
   Name: 명주암투
   FlavorText: 구슬을 던질 때마다 일정 확률로 「이번 스테이지를 재시작」할 수 있습니다.
 JiejieAttack:
@@ -809,7 +809,7 @@ CoolMaid:
   Description: "|단검|을 {Value1}장 얻습니다.\n{Mana}를 얻습니다."
 AttackMagic:
   Name: 탄막의 마술
-  Description: "피해를 {Damage} 줍니다.\n손에서 카드를 최대 {Value1}장까지 골라 버린 뒤 그 만큼의 카드를 새로 뽑습니다."
+  Description: "피해를 {Damage} 줍니다.\n손에서 카드를 최대 {Value1}장까지 골라 버린 뒤 그만큼의 카드를 새로 뽑습니다."
 SakuyaSleep:
   Name: 잠깐의 휴식
   Description: "|광휘|를 한 장 얻습니다.\n턴을 종료합니다."
@@ -947,8 +947,8 @@ HuoliQuankai:
   FlavorText: 비축 에너지 백업 시작!
 MasterOfCollection:
   Name: 수집 전문가
-  Description: "손에서 카드를 최대 {Value2}장까지 골라 |보존|합니다.\n카드가 |보존|될 시 해당 카드의 코스트를 이번 전투동안\
-    \ 무작위 마나 {Value1}개 낮춥니다."
+  Description: "손에서 카드를 최대 {Value2}장까지 골라 |보존|합니다.\n카드가 |보존|될 시 이번 전투동안 해당 카드의 코스트를\
+    \ 무작위 마나 {Value1}개만큼 낮춥니다."
   FlavorText: '"쓰레기라고? 이게? 왜?"'
 ChargingPotion:
   Name: 방사성 원소
@@ -1000,7 +1000,7 @@ SilverJump:
   Description: "|취약|을 {Value1} 줍니다.\n뽑을 카드 더미와 버린 카드 더미에 |단검|을 {Value2}장 섞어넣습니다."
 SakuyaDefenseRetain:
   Name: 시각 경계
-  Description: "|방어|를 {Block} 얻습니다.\n|방어|가 다음 턴이 되도 사라지지 않습니다."
+  Description: "|방어|를 {Block} 얻습니다.\n|방어|가 다음 턴이 되어도 사라지지 않습니다."
 SakuyaAttackU:
   Name: 카드 날리기
   Description: 피해를 {Damage} 줍니다.
@@ -1291,7 +1291,7 @@ LunaClock:
   Name: 루나 클락
   Description: 지금 턴을 종료하고, 내 턴을 한 차례 더 진행합니다. 해당 추가 턴에서는 공격 피해를 가할 수 없습니다.
 SilverBlade:
-  Description: 공격 카드를 사용할 때마다 |보호막|을 {Value1} 얻습니다.
+  Description: 공격 카드가 발동될 시 |보호막|을 {Value1} 얻습니다.
   Name: 실버 디멘션
   FlavorText: 사쿠야님... 나를 금이 가득한 이차원으로 데려가 주세요...
 LightSpeed:
@@ -1834,7 +1834,7 @@ Panzi:
   Name: 포수명
   Description: "피해를 {Damage} 줍니다.\n|손에 들어올 시|: {SelfName}을 |복사|합니다."
 TiangouOrder:
-  Description: "피해를 {Damage} 줍니다.\n대상이 된 적이 피해를 받을 시 |방어|를 {Value1} 얻습니다."
+  Description: "피해를 {Damage} 줍니다.\n대상이 된 적이 공격 피해를 받을 시 |방어|를 {Value1} 얻습니다."
   Name: 대텐구의 호령
   FlavorText: 이즈나마루 메구무는 별자리에 깔려 있는 로직으로 현대 무용의 고통을 집어냈고, 텐구들 사이에서의 춤 유행을 선도시켰습니다.
 NiuqiDefense:
@@ -1877,7 +1877,7 @@ CloseEyeShoot:
   Name: 클로즈 아이 샷
 HuashanDefense:
   Name: 무코의 뇌탄
-  Description: "|방어|를 {Block} 얻습니다.\n다음 턴까지 |정전기|를 {Value1} 얻습니다."
+  Description: "|방어|를 {Block} 얻습니다.\n이번 턴동안 |정전기|를 {Value1} 얻습니다."
 XiaosanReflect:
   Name: 탄막 반사
   Description: "|보호막|을 {Shield} 얻습니다.\n|반사|를 {Value1} 얻습니다."
@@ -2342,9 +2342,8 @@ HuiyeMarblePhantasm:
     선택한 카드는 |일시적으로| {Mana}의 코스트를 갖고, |소멸|과 |휘발성|을 갖습니다."
 HuiyinRemove:
   Name: 역사 삼키기
-  Description: "덱에서 카드 한 장을 제거합니다.\n{SelfName}을 낼 시 전투와 덱에서 제거합니다."
-  DetailText: "{SelfName}는 전투 중 무작위로 뽑을 수 없으며, 복제할 수 없습니다.\n덱에서 제거된 카드의 복사본까지 제거되지는\
-    \ 않습니다."
+  Description: "덱에서 카드 한 장을 제거합니다."
+  DetailText: "덱에서 제거된 카드의 복사본까지 제거되지는 않습니다."
   FlavorText: "\"너희들 요괴에게 인간을 넘겨줄 수는 없어.\n오늘 밤을 없던 걸로 만들어주마!\""
 FlanFirepower:
   Name: 그리고 아무도 없게 되는가?
@@ -2544,10 +2543,10 @@ PsycheLock:
     \ 각기 다른 세 번의 |마음가짐|에 들어서야만 사용할 수 있습니다. ({Count}회 남음)"
   NonbattleDescription: "지금 턴을 종료하고, 내 턴을 한 차례 더 진행합니다.\n손에 {SelfName}가 있는 동안 {PlayerName}가\
     \ 각기 다른 세 번의 |마음가짐|에 들어서야만 사용할 수 있습니다."
-  UpgradedDescription: "지금 턴을 종료하고, 내 턴을 한 차례 더 진행합니다. 이 추가 턴 동안 손에 있는 모든 카드가 |강화|됩니다.\n\
+  UpgradedDescription: "지금 턴을 종료하고, 내 턴을 한 차례 더 진행합니다. 이 추가 턴동안 손에 있는 모든 카드가 |강화|됩니다.\n\
     손에 {SelfName}가 있는 동안 {PlayerName}가 각기 다른 세 번의 |마음가짐|에 들어서야만 사용할 수 있습니다. ({Count}회\
     \ 남음)"
-  UpgradedNonbattleDescription: "지금 턴을 종료하고, 내 턴을 한 차례 더 진행합니다. 이 추가 턴 동안 손에 있는 모든\
+  UpgradedNonbattleDescription: "지금 턴을 종료하고, 내 턴을 한 차례 더 진행합니다. 이 추가 턴동안 손에 있는 모든\
     \ 카드가 |강화|됩니다.\n손에 {SelfName}가 있는 동안 {PlayerName}가 각기 다른 세 번의 |마음가짐|에 들어서야만 사용할\
     \ 수 있습니다."
   FlavorText: 코이시가 서드 아이를 닫은 이유일지도.
@@ -2888,3 +2887,27 @@ KillerQueen:
 WanderlandAlice:
   Name: 이상한 나라의 앨리스
   Description: (제작 중) 
+TewiEscape:
+  Name: 현대 기만술
+  FlavorText: '"작전 성공."'
+  Description: "이번 전투에서 도망칩니다. 보상이 {Value1}<sprite=\"Point\" name=\"Gold\">로 전환됩니다.\n\
+    보스전에서는 사용할 수 없습니다."
+YukariKill:
+  Name: 야쿠모 유카리의 행방불명
+  Description: "대상을 처치합니다.\n정예 또는 보스에게 사용할 시, 피해를 {Value1} 줍니다."
+  DetailText: 삼요정은 즉시 처치될 수 있습니다.
+  FlavorText: 어느 날 갑자기, 행방이 묘연해졌다.
+RemiliaMidnight:
+  DetailText: 1장에서 기본 코스트를 지니며, 매 장마다 코스트가 <sprite="ManaSprite" name="R">씩 감소합니다.
+  FlavorText: 이 밤은 레밀리아의 영역일지니.
+  Name: 퀸 오브 미드나이트
+  Description: "피해를 {Damage}씩 {Value1}번 줍니다. 마지막 공격은 모든 적에게 적용됩니다.\n현재 장(1~최종)에 따라\
+    \ {SelfName}의 코스트가 감소합니다."
+YonglinBurst:
+  Name: 호접몽환
+  FlavorText: 에이린의 약 중 가장 먼저 사라지는 것.
+  Description: "이번 턴동안 공격 피해가 두 배가 됩니다.\n카드를 {Value1}장 뽑고, {Mana}를 얻습니다.\n|가불| {Value2}."
+MarisaShopTwnm:
+  DetailText: '{SelfName}의 카드 풀은 상점의 것과 동일한 풀을 사용합니다.'
+  Name: 상점털이
+  Description: 한 라운드의 전체 상점 카드 중 최대 한 장을 골라 덱과 손에 넣습니다.

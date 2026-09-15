@@ -66,6 +66,8 @@ public abstract class Stage : GameEntity
 
 	public RepeatableRandomPool<string> BossPool { get; set; } = new RepeatableRandomPool<string>();
 
+	public string StoryFirstEliteId { get; protected set; }
+
 	public string StoryBossId { get; protected set; }
 
 	public Type FirstAdventure { get; protected set; }
@@ -401,6 +403,15 @@ public abstract class Stage : GameEntity
 
 	public virtual EnemyGroupEntry GetEliteEnemies(Station station)
 	{
+		if (GameRun.Mode == GameMode.StoryMode && !StoryFirstEliteId.IsNullOrEmpty())
+		{
+			StageRecord stageRecord = GameRun.StageRecords.FirstOrDefault((StageRecord record) => record.Id == Id);
+			if (stageRecord != null && stageRecord.Stations.Count((StationRecord s) => s.Type == StationType.EliteEnemy) == 0)
+			{
+				EliteEnemyPool.Remove(StoryFirstEliteId, removeFallback: false);
+				return Library.GetEnemyGroupEntry(StoryFirstEliteId);
+			}
+		}
 		return Library.GetEnemyGroupEntry(EliteEnemyPool.Sample(GameRun.StationRng));
 	}
 

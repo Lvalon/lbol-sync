@@ -20,10 +20,10 @@ AttackIntention:
     \ one='% obrażenie' few='% obrażenia' many='% obrażeń'} {Times} razy. Jest nie\
     \ do |Uniknięcia|."
 PositiveEffectIntention:
-  Name: Buff
+  Name: Wzmocnienie
   Description: '{OwnerName} zamierza nałożyć |pozytywny efekt| na swoich sojuszników.'
 NegativeEffectIntention:
-  Name: Debuff
+  Name: Osłabienie
   Description: '{OwnerName} zamierza nałożyć |negatywny efekt| na {PlayerName}.'
 DefendIntention:
   Name: Obrona
@@ -79,12 +79,12 @@ DoNothingIntention:
   Description: '{OwnerName} nie zamierza zrobić niczego w tej turze.'
 ClearIntention:
   Name: Oczyść
-  Description: '{OwnerName} zamierza usunąć wszystkie debuffy z siebie.'
+  Description: '{OwnerName} zamierza usunąć z siebie wszystkie osłabienia.'
 KokoroDarkIntention:
   Name: Noh Mroku
   Description: "Noh Mroku zamierza zadać {Damage:plural one='% bezpośrednie obrażenie'\
-    \ few='% bezpośrednie obrażenia' many='% bezpośrednich obrażeń'} {PlayerName:d}/\
-    \ (||Mroczne Emocje|: {Count})\nTe bezpośrednie obrażenia nie mogą zostać |Uniknione|."
+    \ few='% bezpośrednie obrażenia' many='% bezpośrednich obrażeń'} {PlayerName:d}.\
+    \ (|Mroczne Emocje|: {Count})\nTe bezpośrednie obrażenia nie mogą zostać |Uniknione|."
 HexIntention:
   Name: Zapeszenie
   Description: '{OwnerName} zamierza |Zapeszyć| losowe karty w obiegu i sprawić je

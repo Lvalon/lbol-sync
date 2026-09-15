@@ -112,6 +112,7 @@ public class MainMenuPanel : UiPanel
 			modListWidget.SetText(GameMaster.ModInfos);
 		}
 		modListWidget.gameObject.SetActive(value: false);
+		earlyAccessButton.gameObject.SetActive(value: false);
 		earlyAccessReturn.onClick.AddListener(() =>
 		{
 			UI_SwitchEarlyAccessHint(isOn: false);
@@ -129,10 +130,48 @@ public class MainMenuPanel : UiPanel
 		{
 			Application.OpenURL("https://discord.gg/2KKWzJqWxS");
 		});
+		RefreshPlatformButtonVisibility();
+	}
+
+	private void RefreshPlatformButtonVisibility()
+	{
+		SetNamedChildActive(mainMenuButtonGroup, "ExitGame", !PlatformPresentationSettings.isSwitchLayout);
+	}
+
+	private static void SetNamedChildActive(Transform parent, string name, bool active)
+	{
+		Transform transform = FindChildRecursive(parent, name);
+		if (transform != null)
+		{
+			transform.gameObject.SetActive(active);
+		}
+	}
+
+	private static Transform FindChildRecursive(Transform parent, string name)
+	{
+		if (parent == null)
+		{
+			return null;
+		}
+		foreach (Transform item in parent)
+		{
+			if (item.name == name)
+			{
+				return item;
+			}
+			Transform transform2 = FindChildRecursive(item, name);
+			if (transform2 != null)
+			{
+				return transform2;
+			}
+		}
+		return null;
 	}
 
 	protected override void OnShowing()
 	{
+		_canvasGroup.interactable = true;
+		RefreshPlatformButtonVisibility();
 		RefreshProfile();
 	}
 
@@ -310,7 +349,8 @@ public class MainMenuPanel : UiPanel
 
 	public void UI_ShowMuseum()
 	{
-		UiManager.Show<MuseumPanel>();
+		_canvasGroup.interactable = false;
+		Singleton<GameMaster>.Instance.StartCoroutine(Singleton<GameMaster>.Instance.CoShowMuseum());
 	}
 
 	public void UI_Settings()
@@ -377,12 +417,14 @@ public class MainMenuPanel : UiPanel
 
 	public void RefreshProfile()
 	{
-		if (Singleton<GameMaster>.Instance.GameRunSaveData != null)
+		GameRunSaveData gameRunSaveData = Singleton<GameMaster>.Instance.GameRunSaveData;
+		bool active = gameRunSaveData != null && gameRunSaveData.Status == GameRunStatus.Running;
+		if (gameRunSaveData != null)
 		{
 			restoreGameButton.gameObject.SetActive(value: true);
-			abandonGameButton.gameObject.SetActive(value: true);
+			abandonGameButton.gameObject.SetActive(active);
 			newGameButton.gameObject.SetActive(value: false);
-			profileHead.sprite = UiManager.GetPanel<ProfilePanel>().GetHeadSprite(Singleton<GameMaster>.Instance.GameRunSaveData.Player.Name);
+			profileHead.sprite = UiManager.GetPanel<ProfilePanel>().GetHeadSprite(gameRunSaveData.Player.Name);
 		}
 		else
 		{

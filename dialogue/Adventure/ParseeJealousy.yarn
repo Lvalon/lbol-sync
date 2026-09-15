@@ -52,21 +52,37 @@ title: Pick
 <<lEnemyName Parsee>>
 "I'll place a curse on you! You'll only find bad exhibits tonight!" #line:028b07c
 -> {$option1} #line:0f9fdb8
-    <<lPlayerName>>
-    "Hold on, I have no use for this |{getExhibitName($exhibit)}|. You can have it." #line:0eea103
-    <<loseExhibit {$exhibit}>>
+    <<if $exhibit != "">>
+        <<lPlayerName>>
+        "Hold on, I have no use for this |{getExhibitName($exhibit)}|. You can have it." #line:0eea103
+        // as Marisa: "Oh, do you need |{getExhibitName($exhibit)}|? You can have it."
+        // as Sakuya: "Please wait a moment—I have an extra |{getExhibitName($exhibit)}|. Feel free to take one if you need it."
+        // as Cirno: "What, you want |{getExhibitName($exhibit)}|? I'm in a good mood, so I'll give it to you."
+        // as Koishi: "Hmm... I don't want this in the first place. Here, you can have it."
+        <<loseExhibit {$exhibit}>>
+    <<endif>>
     <<crossfadeAdventureImage "Hate" 0.2>>
     <<lEnemyName Parsee>>
     "How can you be so charitable?! Your generosity is really making me jealous!" #line:094a004
 -> {$option2} #line:0d7d127
-    <<lEnemyName Parsee>>
-    "You'd give me that accursed |{getExhibitName($exhibit2)}|? Okay, consider yourself forgiven!" #line:0d0c814
-    <<lPlayerName>>
-    "Phew, okay. But aren't your eyes green?" #line:0d2e77f
-    <<loseExhibit {$exhibit2}>>
+    <<if $exhibit2 != "">>
+        <<lEnemyName Parsee>>
+        "You'd give me that accursed |{getExhibitName($exhibit2)}|? Okay, consider yourself forgiven!" #line:0d0c814
+        <<lPlayerName>>
+        "Phew, okay. But aren't your eyes green?" #line:0d2e77f
+        // as Marisa: "The vibe's off? I'm heading out."
+        // as Sakuya: "Oh my, you're so irritable."
+        // as Cirno: "After all, I'm so strong. It's only normal to forgive me."
+        // as Koishi: "Sometimes it's nice not to think about anything at all~"
+        <<loseExhibit {$exhibit2}>>
+    <<endif>>
 -> [Give Nothing] Gain Misfortune: |{getCardName($jealousy)}|. #line:03c49f5
     <<lPlayerName>>
     "Finders keepers." #line:0b15c0b
+    // as Marisa: "Too bad, it’s already part of my collection."
+    // as Sakuya: "You were a step too slow. I'm confident in my speed after all."
+    // as Cirno: "This is mine! I'm not giving it to you!"
+    // as Koishi: "No way~ Why don't you try fishing one yourself?"
     <<crossfadeAdventureImage "Hate" 0.2>>
     <<lEnemyName Parsee>>
     "Such shamelessness is really making me jealous... just you wait until the dead of night!" #line:092a6ef

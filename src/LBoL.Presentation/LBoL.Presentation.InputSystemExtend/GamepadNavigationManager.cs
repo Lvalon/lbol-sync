@@ -195,10 +195,16 @@ public class GamepadNavigationManager : Singleton<GamepadNavigationManager>
 			{
 				AsnycSelectGameObject(gameObject);
 			}
+			return;
 		}
-		else
+		for (int num = Singleton<GamepadNavigationManager>.Instance.origins.Count - 1; num >= 0; num--)
 		{
-			AsnycSelectGameObject(Singleton<GamepadNavigationManager>.Instance.origins.LastOrDefault().gameObject);
+			GamepadNavigationOrigin gamepadNavigationOrigin = Singleton<GamepadNavigationManager>.Instance.origins[num];
+			if (gamepadNavigationOrigin != null && gamepadNavigationOrigin.gameObject != null && gamepadNavigationOrigin.gameObject.activeInHierarchy)
+			{
+				AsnycSelectGameObject(gamepadNavigationOrigin.gameObject);
+				break;
+			}
 		}
 	}
 
@@ -215,7 +221,7 @@ public class GamepadNavigationManager : Singleton<GamepadNavigationManager>
 
 	private void OnInputTrigger(object obj, InputActionChange change)
 	{
-		if (GetTopPanel() == "PLAY_BOARD_GROUP" && EventSystem.current.currentSelectedGameObject == null)
+		if (EventSystem.current.currentSelectedGameObject == null && GetTopPanel() != "INVALID_PANEL")
 		{
 			RefreshSelection();
 		}

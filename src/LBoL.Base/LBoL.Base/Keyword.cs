@@ -98,6 +98,7 @@ public enum Keyword : ulong
 	Promote = 0x200000000000000uL,
 	[Keyword(AutoAppend = false)]
 	Kicker = 0x400000000000000uL,
+	Disposable = 0x4000000000000000uL,
 	[Keyword(AutoAppend = false, Hidden = true)]
 	GamerunInitial = 9223372036854775808uL
 }

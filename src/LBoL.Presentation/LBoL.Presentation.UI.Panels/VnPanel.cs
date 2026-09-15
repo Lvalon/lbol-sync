@@ -103,7 +103,7 @@ public class VnPanel : UiPanel
 			}
 		}
 
-		private static List<string> RightLookCharacters => new List<string> { "Reimu", "Cirno", "Koishi" };
+		private static List<string> LeftLookCharacters => new List<string> { "Marisa", "Seija" };
 
 		public bool IsHighlight { get; set; }
 
@@ -129,7 +129,7 @@ public class VnPanel : UiPanel
 			Image.sprite = Get(defaultSprite);
 			IsActive = Get(defaultSprite);
 			Image.transform.localPosition = DefaultImagePosition + CharaSpriteOffset(CharacterName, defaultSprite);
-			bool flag = IsLeft ^ RightLookCharacters.Contains(portraitName);
+			bool flag = IsLeft ^ !LeftLookCharacters.Contains(portraitName);
 			Image.transform.localScale = (flag ? new Vector3(-1f, 1f, 1f) : Vector3.one);
 			return Start();
 		}
@@ -154,9 +154,50 @@ public class VnPanel : UiPanel
 				tuple2 = tuple3;
 				break;
 			}
-			case "Sanae":
 			case "Seija":
-				tuple2 = (0, -50);
+				tuple2 = (0, 0);
+				break;
+			case "Marisa":
+				tuple2 = (150, -200);
+				break;
+			case "Aya":
+				tuple2 = (0, -30);
+				break;
+			case "Rin":
+				tuple2 = (130, -150);
+				break;
+			case "Remilia":
+				tuple2 = (0, 200);
+				break;
+			case "Shikieiki":
+				tuple2 = (300, -370);
+				break;
+			case "Nitori":
+				tuple2 = (100, -250);
+				break;
+			case "Tenshi":
+				tuple2 = (100, -200);
+				break;
+			case "Sanae":
+				tuple2 = (100, -430);
+				break;
+			case "Long":
+				tuple2 = (-200, -250);
+				break;
+			case "Yuyuko":
+				tuple2 = (100, -150);
+				break;
+			case "Youmu":
+				tuple2 = (-150, -100);
+				break;
+			case "Kokoro":
+				tuple2 = (150, 0);
+				break;
+			case "Doremy":
+				tuple2 = (120, 40);
+				break;
+			case "Clownpiece":
+				tuple2 = (250, 100);
 				break;
 			default:
 				tuple2 = tuple;
@@ -819,7 +860,7 @@ public class VnPanel : UiPanel
 		return arg;
 	}
 
-	public void SetNextButton(bool active, int? index = null, Action call = null)
+	public void SetNextButton(bool active, int? index = null, Action call = null, bool selectForGamepad = true)
 	{
 		if (call != null)
 		{
@@ -838,6 +879,22 @@ public class VnPanel : UiPanel
 				2 => _skipShopString, 
 				_ => _skipString, 
 			};
+		}
+		if (active && Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			Navigation navigation = nextButton.navigation;
+			navigation.mode = Navigation.Mode.Automatic;
+			nextButton.navigation = navigation;
+			if (selectForGamepad)
+			{
+				GamepadNavigationManager.AsnycSelectGameObject(nextButton.gameObject, forceAsnyc: true);
+			}
+		}
+		else if (!active)
+		{
+			Navigation navigation2 = nextButton.navigation;
+			navigation2.mode = Navigation.Mode.None;
+			nextButton.navigation = navigation2;
 		}
 	}
 
@@ -888,6 +945,9 @@ public class VnPanel : UiPanel
 			optionWidget.gameObject.SetActive(value: false);
 		}
 		nextLineButton.onClick.AddListener(OnClickNextLine);
+		Navigation navigation = nextLineButton.navigation;
+		navigation.mode = Navigation.Mode.None;
+		nextLineButton.navigation = navigation;
 		NextButtonRect = nextLineButton.GetComponent<RectTransform>();
 		NextButtonDefaultSize = NextButtonRect.sizeDelta;
 		HideContent();
@@ -901,6 +961,9 @@ public class VnPanel : UiPanel
 				_nextButtonHandler?.Invoke();
 			}
 		});
+		Navigation navigation2 = nextButton.navigation;
+		navigation2.mode = Navigation.Mode.None;
+		nextButton.navigation = navigation2;
 		nextButton.gameObject.SetActive(value: false);
 		skipIcon.gameObject.SetActive(value: false);
 		tempArtText.gameObject.SetActive(value: false);
@@ -990,7 +1053,7 @@ public class VnPanel : UiPanel
 		if (optionsRoot.activeSelf)
 		{
 			List<DialogOption> list = _options.Where((DialogOption option) => option.Available).ToList();
-			if (i >= 0 && i < list.Count)
+			if (i >= 0 && i < list.Count && list[i].Data.IsActive)
 			{
 				_selectedOptionId = list[i].Id;
 			}
@@ -1249,11 +1312,30 @@ public class VnPanel : UiPanel
 		optionsRoot.SetActive(value: true);
 		_options = options;
 		_selectedOptionId = null;
-		EventSystem.current.SetSelectedGameObject(optionWidgets[0].GetComponentInChildren<Button>().gameObject);
+		OptionWidget optionWidget = optionWidgets.FirstOrDefault((OptionWidget w) => w.gameObject.activeSelf);
+		if (optionWidget != null)
+		{
+			GameObject gameObject = optionWidget.GetComponentInChildren<Button>().gameObject;
+			if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+			{
+				GamepadNavigationManager.AsnycSelectGameObject(gameObject, forceAsnyc: true);
+			}
+			else
+			{
+				EventSystem.current.SetSelectedGameObject(gameObject);
+			}
+		}
 		yield return new WaitUntil(() => _selectedOptionId.HasValue);
 		_dialogRunner.SelectOption(_selectedOptionId.Value);
 		optionsRoot.SetActive(value: false);
-		EventSystem.current.SetSelectedGameObject(nextLineButton.gameObject);
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			GamepadNavigationManager.AsnycSelectGameObject(nextLineButton.gameObject, forceAsnyc: true);
+		}
+		else
+		{
+			EventSystem.current.SetSelectedGameObject(nextLineButton.gameObject);
+		}
 		_options = null;
 		_selectedOptionId = null;
 	}
@@ -1387,7 +1469,7 @@ public class VnPanel : UiPanel
 		{
 			Singleton<GamepadNavigationManager>.Instance.AddPanel("Comic");
 		}
-		UniTask<DialogRunner> task = DialogRunner.LoadAsync(vnName, storage, library);
+		UniTask<DialogRunner> task = DialogRunner.LoadAsync(vnName, storage, library, GameRun?.Player?.Id);
 		DialogRunner runner = null;
 		Exception exception = null;
 		yield return UniTask.ToCoroutine(async () =>
@@ -1436,6 +1518,11 @@ public class VnPanel : UiPanel
 			root.SetActive(value: true);
 			Singleton<GamepadNavigationManager>.Instance.AddPanel(this);
 			GamepadNavigationManager.RefreshSelection();
+			if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+			{
+				GamepadNavigationManager.AsnycSelectGameObject(nextLineButton.gameObject, forceAsnyc: true);
+				GamepadNavigationManager.SetOverrideOrigin(nextLineButton.gameObject, GetPanelName());
+			}
 			yield return _canvasGroup.DOFade(1f, 0.3f).SetUpdate(isIndependentUpdate: true).WaitForCompletion();
 			_activeTextRoot.SetActive(value: true);
 			VnExtraSettings extraSettings = _extraSettings;
@@ -1443,6 +1530,7 @@ public class VnPanel : UiPanel
 			{
 				yield return UiManager.HideLoading();
 			}
+			bool lineAutoAdvanced = false;
 			foreach (DialogPhase item4 in _dialogRunner.Phases(startNode))
 			{
 				if (_allSkipping)
@@ -1451,7 +1539,7 @@ public class VnPanel : UiPanel
 				}
 				if (!(item4 is DialogLinePhase dialogLinePhase))
 				{
-					if (!(item4 is DialogOptionsPhase { Options: var options }))
+					if (!(item4 is DialogOptionsPhase optionsPhase))
 					{
 						if (item4 is DialogCommandPhase dialogCommandPhase)
 						{
@@ -1466,6 +1554,13 @@ public class VnPanel : UiPanel
 						}
 						continue;
 					}
+					if (lineAutoAdvanced && Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+					{
+						_shouldShowNextLine = false;
+						yield return new WaitUntil(() => _shouldShowNextLine || Skipping);
+					}
+					lineAutoAdvanced = false;
+					DialogOption[] options = optionsPhase.Options;
 					foreach (var item5 in options.WithIndices())
 					{
 						int item = item5.index;
@@ -1522,6 +1617,7 @@ public class VnPanel : UiPanel
 					}
 					yield return CoRevealText(dialogLinePhase, L10nManager.Info.VnTextRevealSpeed, L10nManager.Info.VnTextRevealAhead);
 					_shouldShowNextLine = false;
+					lineAutoAdvanced = _noWait;
 					yield return new WaitUntil(() => _shouldShowNextLine || Skipping || _noWait);
 				}
 				_noWait = false;
@@ -2099,7 +2195,7 @@ public class VnPanel : UiPanel
 	[UsedImplicitly]
 	public void EnemyTitleR(string enemyId)
 	{
-		enemyTitleRoot.transform.localPosition = new Vector3(1000f, -440f);
+		enemyTitleRoot.transform.localPosition = new Vector3(650f, -400f);
 		EnemyTitleHandler(enemyId);
 	}
 

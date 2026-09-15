@@ -53,12 +53,13 @@ public sealed class LunarCapital : NormalStageBase
 		AdventurePool = new UniqueRandomPool<Type>(fallback: true)
 		{
 			typeof(YorigamiSisters),
+			typeof(PrismriverChaos),
 			typeof(HatateInterview),
 			typeof(HinaCollect),
 			typeof(KogasaSpook),
 			typeof(KosuzuBookstore),
-			typeof(NarumiOfferCard),
-			typeof(NazrinDetect),
+			typeof(NarekoPuzzle),
+			typeof(NueUfo),
 			{
 				typeof(MedicinePoison),
 				1.2f
@@ -73,6 +74,10 @@ public sealed class LunarCapital : NormalStageBase
 			},
 			{
 				typeof(SatoriCounseling),
+				1.2f
+			},
+			{
+				typeof(NarumiOfferCard),
 				1.2f
 			}
 		};

@@ -17,6 +17,30 @@ public class GamepadScrollRectItem : GamepadBehaviour, ISelectHandler, IEventSys
 	[SerializeField]
 	private bool disableVertical;
 
+	public bool DisableHorizontal
+	{
+		get
+		{
+			return disableHorizontal;
+		}
+		set
+		{
+			disableHorizontal = value;
+		}
+	}
+
+	public bool DisableVertical
+	{
+		get
+		{
+			return disableVertical;
+		}
+		set
+		{
+			disableVertical = value;
+		}
+	}
+
 	public void OnDeselect(BaseEventData eventData)
 	{
 		_ = scrollRect == null;
@@ -36,6 +60,10 @@ public class GamepadScrollRectItem : GamepadBehaviour, ISelectHandler, IEventSys
 		}
 		RectTransform rectTransform = ((scrollRect.viewport == null) ? scrollRect.GetComponent<RectTransform>() : scrollRect.viewport);
 		RectTransform content = scrollRect.content;
+		if (content != null)
+		{
+			LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+		}
 		Vector2 anchoredPositionIn = GetAnchoredPositionIn(this.rectTransform, rectTransform);
 		float num = anchoredPositionIn.y + this.rectTransform.rect.height * 0.5f;
 		num += this.rectTransform.rect.height * (this.rectTransform.pivot.y - 0.5f);

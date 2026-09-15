@@ -471,8 +471,8 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 		}
 		ShowCardsPayload showCardsPayload = new ShowCardsPayload
 		{
-			Name = "Game.Deck".Localize(),
-			Description = (interaction.Description ?? "Cards.UpgradeTips".Localize()),
+			Name = "Game.Deck".LocalizeFormat(),
+			Description = (interaction.Description ?? "Cards.UpgradeTips".LocalizeFormat()),
 			Cards = interaction.PendingCards.ToList(),
 			CanCancel = interaction.CanCancel,
 			InteractionType = InteractionType.Upgrade
@@ -492,20 +492,20 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 	{
 		if (interaction.Description != null)
 		{
-			deckHolder.SetTitle("Game.Deck".Localize(), interaction.Description);
+			deckHolder.SetTitle("Game.Deck".LocalizeFormat(), interaction.Description);
 		}
 		else
 		{
 			GameEntity source = interaction.Source;
 			if (source != null)
 			{
-				deckHolder.SetTitle("Game.Deck".Localize(), source.Name + ": " + source.Description);
+				deckHolder.SetTitle("Game.Deck".LocalizeFormat(), source.Name + ": " + source.Description);
 			}
 		}
 		ShowCardsPayload showCardsPayload = new ShowCardsPayload
 		{
-			Name = "Game.Deck".Localize(),
-			Description = (interaction.Description ?? "Cards.RemoveTips".Localize()),
+			Name = "Game.Deck".LocalizeFormat(),
+			Description = (interaction.Description ?? "Cards.RemoveTips".LocalizeFormat()),
 			Cards = interaction.PendingCards.ToList(),
 			CanCancel = interaction.CanCancel,
 			InteractionType = InteractionType.Remove
@@ -538,8 +538,8 @@ public class ShowCardsPanel : UiPanel<ShowCardsPayload>, IInputActionHandler
 		TransformCard = interaction.TransformCard;
 		ShowCardsPayload showCardsPayload = new ShowCardsPayload
 		{
-			Name = "Game.Deck".Localize(),
-			Description = (interaction.Description ?? "Cards.TransformTips".Localize()),
+			Name = "Game.Deck".LocalizeFormat(),
+			Description = (interaction.Description ?? "Cards.TransformTips".LocalizeFormat()),
 			Cards = interaction.PendingCards.ToList(),
 			CanCancel = interaction.CanCancel,
 			InteractionType = InteractionType.Transform

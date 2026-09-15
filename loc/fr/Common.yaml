@@ -41,6 +41,7 @@ UI:
     SelectBaseMana: Sélectionner
     OpenCardDetail: Détails
     PlayCard: Jouer
+  GamepadSideCloseHint: Appuyez sur {0} pour fermer
 Game:
   Hp: Vie
   Money: Argent
@@ -63,7 +64,7 @@ Game:
   NextSkip: Ignorer les Récompenses
   UnlockLevel: Niveau Déverrouillé
   DrawZoneInOrder: Pioche (ordonnée)
-  Title: 'Touhou : La Branche Légendaire Perdue'
+  Title: 'Touhou: Lost Branch of Legend'
   NextStage: Acte Suivant
   IndexOrder: Ordre Général
   IndexOrderExplain: "Les cartes sont affichées dans l'ordre de collection générale.\n\
@@ -214,8 +215,9 @@ StartGame:
     \ des dialogues d'histoire sont supprimés\nToutes les \"Rencontres amicales\"\
     \ sont possibles"
   StartHp: Vie de Départ
-  DifficultyHint: Si vous n'avez pas joué à "Slay the Spire", il est recommandé de
-    jouer d'abord en difficulté Facile.
+  DifficultyHint: Si vous n'avez pas joué à {Censor:select false=\"'Slay the Spire'\"
+    true=\"des jeux de construction de decks roguelike\"}, il est recommandé de jouer
+    d'abord en difficulté Facile.
   Puzzle: Exigences
   SelectAll: Tout Prendre
   PuzzleHint: "Cédez aux exigences de Kaguya, en rajoutant des complications pour\
@@ -291,6 +293,7 @@ Setting:
   VideoQuality: Qualité
   RenderScale: Échelle de résolution
   FullScreen: Plein écran
+  SwitchResolution.Auto: Auto
   ScreenVibration: Secousses de l'écran
   Language: Langue
   AudioMaster: Volume principal
@@ -375,8 +378,13 @@ Setting:
     ToggleMinimize: Masquer temporairement l'interface
     Select11: Sélectionner 11
     Select12: Sélectionner 12
-  ShowShortcut: Afficher les raccourcis
-  ShowShortcutDescription: Affiche les raccourcis au-dessus des cartes de la main
+    OriginalButton: Mappage par défaut
+    ButtonMapping: Affectation des touches
+    GamepadRebindMessage: Veuillez appuyer sur le bouton pour "{0}" ; appuyez sur
+      ESC pour annuler.
+  ShowShortcut: Afficher {Gamepad:select true="l'ordre" false="les raccourcis"}
+  ShowShortcutDescription: Affiche {Gamepad:select true="l'ordre numérique" false="les
+    raccourcis au-dessus"} des cartes de la main .
   Shake: Tremblement de l'écran
   ShakeDescription: Les dégâts en combat font vibrer l'écran
   ShowReload: Afficher les retours
@@ -407,13 +415,14 @@ Setting:
   LoopOrder: Cycler les paires de couleur
   LoopOrderOff: Désactivé <sprite="ManaSprite" name="HWR">
   LoopOrderOn: Activé <sprite="ManaSprite" name="HRW">
-  LoopOrderDescription: "Fait en sorte que les paires de couleurs des cartes cyclent\
-    \ dans le style de MtG.\nBlanc/Rouge, Blanc/Vert et Bleu/Vert auront leur ordre\
-    \ d'affichage inversé.\n<sprite=\"ManaSprite\" name=\"HWR\"><sprite=\"ManaSprite\"\
-    \ name=\"HWG\"><sprite=\"ManaSprite\" name=\"HUG\">→<sprite=\"ManaSprite\" name=\"\
-    HRW\"><sprite=\"ManaSprite\" name=\"HGW\"><sprite=\"ManaSprite\" name=\"HGU\"\
-    >\nAffecte uniquement l'ordre d'affichage de ces paires de couleurs sur les cartes\
-    \ (y compris les coûts hybrides) et n'affecte pas l'ordre général du mana."
+  LoopOrderDescription: "Fait en sorte que les paires de couleurs des cartes cyclent{Censor:select\
+    \ false=\\\" dans le style de 'Magic: The Gathering'\\\" true=\\\"\\\"}.\nBlanc/Rouge,\
+    \ Blanc/Vert et Bleu/Vert auront leur ordre d'affichage inversé.\n<sprite=\"ManaSprite\"\
+    \ name=\"HWR\"><sprite=\"ManaSprite\" name=\"HWG\"><sprite=\"ManaSprite\" name=\"\
+    HUG\">→<sprite=\"ManaSprite\" name=\"HRW\"><sprite=\"ManaSprite\" name=\"HGW\"\
+    ><sprite=\"ManaSprite\" name=\"HGU\">\nAffecte uniquement l'ordre d'affichage\
+    \ de ces paires de couleurs sur les cartes (y compris les coûts hybrides) et n'affecte\
+    \ pas l'ordre général du mana."
   RightClickCancel: Annulation Clic droit
   RightClickCancelDescription: "S'il faut utiliser le bouton droit de la souris comme\
     \ bouton d'annulation.\nAnnule les actions, ferme la plupart des fenêtres d'interface."
@@ -429,6 +438,9 @@ Setting:
     \ pas de cible ou si \"Solo sélect automatique\" est activé, les cartes sont jouées\
     \ plus rapidement lorsqu'il ne reste qu'un seul ennemi."
   SingleClick: 1 Clic
+  TurboHighLevelHint: L'activation du mode Turbo peut altérer l'expérience visuelle
+    et sonore voulue par les créateurs du jeu. Il est recommandé de se familiariser
+    avec le jeu à la vitesse par défaut.
 History:
   Puzzles: '{0} {1} {0:plural one=''Exigence'' other=''Exigences''}'
   Mana: Mana
@@ -465,6 +477,7 @@ Map:
   Select: Sélection du Boss
   Trade: Échange
   BattleAdvTest: Test
+  GamepadHint: Appuyez sur {0} pour fermer la carte
 CardDetail:
   SwitchCardStyle: Autre image
   UpgradeYes: Amélioré
@@ -482,7 +495,7 @@ Chat:
   SickGirl: '*Tousse tousse*...'
   WaterGirl: Je vais te faire goûter à ma douleur !
   LoveGirlPlayer: Je t'aime !
-  HetongKailang1: Terminé, il est comme neuf !
+  HetongKailang1: Fini, il est comme neuf !
   HetongKailang2: Eh bien, je suppose que ça fera l'affaire pour l'instant.
   HetongKailang3: Allez tout le monde, vous pouvez le faire !
   HetongYinchen1: Oh non, vous avez cassé {0}.
@@ -553,6 +566,7 @@ Chat:
   LongPlace: Votre Maison
   LongPaper: Livraison spéciale pour {0} ! Lisez tous les détails !
   LongPaperPlayer: "? ? ?\nQui lit ces bêtises ?"
+  CardFraud: Opération réussie.
 ErrorChat:
   LowMana: Je n'ai pas assez de mana.
   LowPower: Je n'ai pas assez de pouvoir.
@@ -575,6 +589,7 @@ ErrorChat:
   NoAbilityCardInHand: Il n'y a aucune carte de pouvoir dans la main.
   Tired: Je suis tellement épuisée...
   LowMagic: Cette poupée n'a pas assez de magie.
+  CantFraud: Ces tours grossiers ne me duperont pas.
 Debut:
   EirinChats:
   - Arrête de tourner en rond, {0}
@@ -615,7 +630,8 @@ Cards:
   UpgradeTips: Choisissez une carte à améliorer
   RemoveTips: Choisissez une carte à supprimer
   Size:  {0:plural one='% carte' other='% cartes'}
-  Show: Survolez ou faites un clic droit sur les cartes pour voir les détails
+  Show: "{Gamepad:select true='Appuyez X' false='Survolez ou faites un clic droit'}\
+    \ sur les cartes pour voir les détails"
   Remove: Retirez {0} cartes de la bibliothèque.
   IsUpgraded: Amélioré
   UpgradeDialog: Confirmer l'amélioration
@@ -741,24 +757,26 @@ Tooltip:
     Description: "Durant votre étape de pioche, vous piochez {0} cartes de votre bibliothèque.\
       \ |d:(Votre étape de pioche se produit au début de chaque tour, avant les effets\
       \ de début de tour.)|\nÀ chaque fois que votre bibliothèque est vide, les cartes\
-      \ de votre défausse sont mélangées dans votre bibliothèque.\n\nCliquez pour\
-      \ voir quelles cartes restent dans votre bibliothèque. |Cela ne révèle pas l'ordre\
-      \ réel des cartes dans votre bibliothèque.|"
+      \ de votre défausse sont mélangées dans votre bibliothèque.\n\n{Gamepad:select\
+      \ true='Appuyez A' false='Cliquez'} pour voir quelles cartes restent dans votre\
+      \ bibliothèque. |Cela ne révèle pas l'ordre réel des cartes dans votre bibliothèque.|"
   DiscardZone:
     Name: Défausse
     Description: "Chaque fois que vous vous défaussez d'une carte, vous l'envoyez\
       \ ici.\nÀ la fin de votre tour, vous défaussez également les cartes restantes\
-      \ de votre main |d:(sans déclencher d'effets de défausse)|.\n\nCliquez pour\
-      \ voir quelles cartes se trouvent dans votre défausse."
+      \ de votre main |d:(sans déclencher d'effets de défausse)|.\n\n{Gamepad:select\
+      \ true='Appuyez A' false='Cliquez'} pour voir quelles cartes se trouvent dans\
+      \ votre défausse."
   ExileZone:
     Name: Zone d'Exil
-    Description: "Les cartes |Exilées| sont envoyées ici.\n\nCliquez pour voir les\
-      \ cartes |Exilées| durant ce combat."
+    Description: "Les cartes |Exilées| sont envoyées ici.\n\n{Gamepad:select true='Appuyez\
+      \ A' false='Cliquez'} pour voir les cartes |Exilées| durant ce combat."
   EndTurn:
     Name: Fin de Tour
-    Description: "Cliquez pour terminer votre tour.\n\nVous défaussez votre main |d:(sans\
-      \ déclencher d'effets de défausse)|, puis chaque ennemi agit en fonction de\
-      \ ses |Intentions|.\nAprès que chaque ennemi a agi, un nouveau tour commence."
+    Description: "{Gamepad:select true='Appuyez A' false='Cliquez'} pour terminer\
+      \ votre tour.\n\nVous défaussez votre main |d:(sans déclencher d'effets de défausse)|.\n\
+      Chaque ennemi agit en fonction de ses |Intentions|, puis vous piochez {0} cartes\
+      \ et commencez votre tour suivant."
   BattleMana:
     Name: Réserve de Mana
     Description: "Le mana non dépensé est affiché ici.\nVous avez besoin de mana pour\
@@ -775,8 +793,8 @@ Tooltip:
   GameSeed:
     Name: Graine
     Description: "Chaque partie génère une graine aléatoire. Deux parties avec la\
-      \ même graine seront identiques.\n\nCliquez pour copier la graine dans votre\
-      \ presse-papiers."
+      \ même graine seront identiques.\n\n{Gamepad:select false='Cliquez pour copier\
+      \ la graine dans votre presse-papiers.' true=''}"
   EntityTitle:
     Character: 'Unique'
     Neutral: Neutre
@@ -816,7 +834,8 @@ Tooltip:
   BriefHint:
     Name: Conseils Brefs
     Description: "Seuls des conseils partiels seront affichés.\nJ'ai joué à des jeux\
-      \ similaires, comme Slay the Spire."
+      \ similaires{Censor:select false=\\\", comme 'Slay the Spire'\\\" true=\\\"\\\
+      \"}."
   DontShowHint:
     Name: Aucun Conseil
     Description: "Ne montre aucun conseil.\nJ'ai déjà joué à <Touhou : Lost Branch\
@@ -829,10 +848,11 @@ BattleHint:
   Prev: Précédent
   Next: Suivant
   ManaPanel: "Le panneau de mana affiche le mana restant pour le tour en cours.\n\
-    Faites un clic gauche sur n'importe quel mana pour déplacer le mana vers la zone\
-    \ d'attente. Le mana dans la zone d'attente sera consommé en premier.\nFaites\
-    \ un clic droit sur n'importe quel mana pour déplacer tous les manas de cette\
-    \ couleur vers la zone d'attente.\nLe mana est restauré au début du tour du joueur."
+    Sélectionnez n'importe quel mana pour le déplacer vers la zone d'attente. Le mana\
+    \ dans la zone d'attente sera consommé en premier.\n{Gamepad:select true='Appuyez\
+    \ X' false='Faites un clic droit'} sur n'importe quel mana pour déplacer tous\
+    \ les manas de cette couleur vers la zone d'attente.\nLe mana est restauré au\
+    \ début du tour du joueur."
   BlockShield: "Avant de subir des dégâts, jouez une carte de défense pour gagner\
     \ |Bouclier| et |s:Barrière|.\n|Bouclier| et |s:Barrière| réduisent la quantité\
     \ des dégâts qui seront infligés.\n|Bouclier| disparaît au début du prochain tour\
@@ -851,16 +871,16 @@ BattleHint:
     \ tour du joueur, les cartes qui restent dans votre main seront également placées\
     \ dans la pile de défausse.\nDe nouvelles cartes seront piochées au début du tour\
     \ du joueur."
-  Mana: "Faites un clic droit sur la carte pour afficher ses détails. (Cela fonctionne\
-    \ également pour la plupart des panneaux du jeu.)\nJouer des cartes nécessite\
-    \ une consommation de mana. Le coût en mana de la carte est affiché dans le coin\
-    \ supérieur droit.\nIl existe 7 types de base de mana différents : mana coloré\
-    \ <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"U\"><sprite=\"\
-    ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\"\
-    \ name=\"G\">, mana incolore <sprite=\"ManaSprite\" name=\"C\"> et mana multicolore\
-    \ <sprite=\"ManaSprite\" name=\"P\"> qui peut payer n'importe quel type de coût\
-    \ de mana.\nUn coût générique comme <sprite=\"ManaSprite\" name=\"2\"> peut être\
-    \ payé avec n'importe quelle paire de mana."
+  Mana: "{Gamepad:select true='Appuyez X' false='Faites un clic droit'} sur la carte\
+    \ pour afficher ses détails. (Cela fonctionne également pour la plupart des panneaux\
+    \ du jeu.)\nJouer des cartes nécessite une consommation de mana. Le coût en mana\
+    \ de la carte est affiché dans le coin supérieur droit.\nIl existe 7 types de\
+    \ base de mana différents : mana coloré <sprite=\"ManaSprite\" name=\"W\"><sprite=\"\
+    ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\"\
+    \ name=\"R\"><sprite=\"ManaSprite\" name=\"G\">, mana incolore <sprite=\"ManaSprite\"\
+    \ name=\"C\"> et mana multicolore <sprite=\"ManaSprite\" name=\"P\"> qui peut\
+    \ payer n'importe quel type de coût de mana.\nUn coût générique comme <sprite=\"\
+    ManaSprite\" name=\"2\"> peut être payé avec n'importe quelle paire de mana."
   UltimateSkill: "Lancez la Carte Sort pour inverser le cours de la bataille !\nUtiliser\
     \ une Carte Sort consomme une pleine charge d'omnipotence. Les ennemis vaincus\
     \ laissent tomber <sprite=\"Point\" name=\"Power\">, qui reconstitue l'omnipotence\
@@ -905,10 +925,9 @@ Credits:
   FK5: Programmation / Mouvement
   SignalE: Musique
   Zackary: Audio
-  Sana: Dessin de personnage
+  Sana: Dessin des personnages et Superviseur
   Anima: Animation
   Zaochuan: Illustration de Scène
-  Kyu: Illustration de Personnage et Scène
   Illustrator: Illustration des cartes
   Thanks: Remerciements
   Jiong: Service après vente
@@ -937,6 +956,7 @@ Credits:
   German: Localisation Allemande
   Ukrainian: Localisation Ukrainienne
   Hungarian: Localisation Hongroise
+  Chara: Dessin des personnages
 Lifetime:
   TotalBp: Points Bleus<sprite="Point" name="Point">
   Perfect: Parfaites

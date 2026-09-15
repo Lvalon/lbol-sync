@@ -31,7 +31,7 @@ Game:
   RarityOrderExplain: "同じレア度のカードを索引順に表示します。\n同名カードは追加順で並べられます。"
   DiscardZone: 捨て札
   Exhibit: 展示品
-  Title: 東方光耀夜 ~ Lost Branch of Legend
+  Title: 'Touhou: Lost Branch of Legend'
   ExileZone: 廃棄場
   Passive:  自動 
   NaturalTurn: 通常ターン
@@ -58,7 +58,7 @@ Explain:
   ShinmyoumaruForge: "1.攻撃カードは攻撃カードに、防御カードは防御カードに変化する。\n2.交換の際、カードのアップグレード状態は維持される。"
   RollCard: "カード報酬のルール：\n\n報酬で出現するカードは、以下のすべての条件を満たしている必要があります。\n1. マナ基盤の範囲(数)でそのカードを使用できる。\n\
     2. キャラクター専用のカードの場合、そのキャラクターでプレイしているか、そのキャラクターのカードが報酬に追加される光耀展示品(ボス報酬)を持っている。\n\
-    3. マナベースの色に、そのカードのすべての色が少なくとも一つ含まれている。現時点ではカード出現条件に関して、彩色マナは別の色とみなされない。\n\n例えば霊夢でプレイ中、以下の光耀展示品(ボス報酬)を所有している場合、\n\
+    3. マナ基盤の色に、そのカードのすべての色が少なくとも一つ含まれている。現時点ではカード出現条件に関して、彩色マナは別の色とみなされない。\n\n例えば霊夢でプレイ中、以下の光耀展示品(ボス報酬)を所有している場合、\n\
     （黒魔術の本、賢者の石、打ち出の小槌）\nマナ基盤は<sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\"\
     \ name=\"W\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"\
     R\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"P\"><sprite=\"\
@@ -115,6 +115,7 @@ UI:
     SelectAllSameColorBaseMana: 同色のマナを全て選択
     OpenCardDetail: 詳細
     PlayCard: カード使用
+  GamepadSideCloseHint: '{0}で閉じる'
 MainMenu:
   NewGame: 新規攻略
   Licenses: ライセンス
@@ -162,7 +163,7 @@ StartGame:
   SetSeed: シード値を設定
   Seed: シード値
   StartHp: 初期ライフ
-  DifficultyHint: 「Slay the Spire」を遊んだことが無い場合、Easyを最初にプレイすることを推奨します。
+  DifficultyHint: "{Censor:select false='《Slay the Spire》' true='他のデッキ構築型ローグライト'}を遊んでいない場合、Easyを最初にプレイすることを推奨します。"
   NeedClear: 前の難易度をクリアすると解放される
   CheckDeck: 初期デッキ
   StartMoney: 初期資金力
@@ -273,8 +274,8 @@ Setting:
   SingleEnemyAutoSelect: 単体時の対象自動選択
   Disable: 無効
   Enable: 有効
-  ShowShortcut: 手札のショートカット表示
-  ShowShortcutDescription: 手札の上に対応するショートカットキーを表示します。
+  ShowShortcut: 手札の{Gamepad:select true='順番' false='ショートカット'}表示
+  ShowShortcutDescription: 手札の上に{Gamepad:select true='手札の順番' false='対応するショートカットキー'}を表示します。
   ResetDefault: デフォルトに戻す
   Preference: ゲーム設定
   XCostWarning: Xコストカードの警告
@@ -312,6 +313,9 @@ Setting:
     ToggleDiscardZone: 捨て札の表示
     ToggleMap: マップの表示
     RebindMessage: '{0}に割り当てるキーを押してください。Escでキャンセル'
+    ButtonMapping: ボタン割り当て
+    OriginalButton: デフォルト
+    GamepadRebindMessage: “{0}”に割り当てるボタンを押して下さい。(Escでキャンセル)
   XCostWarningDescription: 手動でマナを選択せずにコストXのカードをプレイするとき、プレイヤーに警告します。
   Warn: 表示
   DontWarn: 非表示
@@ -340,10 +344,11 @@ Setting:
   LoopOrder: カードの色のサイクル
   LoopOrderOn: オン<sprite="ManaSprite" name="HRW">
   LoopOrderOff: オフ <sprite="ManaSprite" name="HWR">
-  LoopOrderDescription: "2色カードの色の表示順をMtGと同じ色のサイクルに変更します。\n白赤、白緑、青緑の表示順がそれぞれ逆になります。\n\
-    <sprite=\"ManaSprite\" name=\"HWR\"><sprite=\"ManaSprite\" name=\"HWG\"><sprite=\"\
-    ManaSprite\" name=\"HUG\">⇒<sprite=\"ManaSprite\" name=\"HRW\"><sprite=\"ManaSprite\"\
-    \ name=\"HGW\"><sprite=\"ManaSprite\" name=\"HGU\">\nこの変更は混色マナを含むカード上の表示順にのみ影響し、それ以外でのマナの順番には影響しません。"
+  LoopOrderDescription: "2色カードの色の表示順を{Censor:select false='MtGと同じ色のサイクルに' true=''\
+    \ }変更します。\n白赤、白緑、青緑の表示順がそれぞれ逆になります。\n<sprite=\"ManaSprite\" name=\"HWR\"><sprite=\"\
+    ManaSprite\" name=\"HWG\"><sprite=\"ManaSprite\" name=\"HUG\">⇒<sprite=\"ManaSprite\"\
+    \ name=\"HRW\"><sprite=\"ManaSprite\" name=\"HGW\"><sprite=\"ManaSprite\" name=\"\
+    HGU\">\nこの変更は混色マナを含むカード上の表示順にのみ影響し、それ以外でのマナの順番には影響しません。"
   RightClickCancel: マウス右ボタンキャンセル
   TooltipWide: ツールチップのワイド表示
   QuickPlay: 高速使用
@@ -353,6 +358,8 @@ Setting:
   SingleClick: シングルクリック
   RightClickCancelDescription: "マウスの右ボタンによるキャンセルを有効にするかを選択します。\n行動を取り消し、大部分のウィンドウを閉じます。"
   TooltipWideDescription: "このオプションをオンにすると、全てのツールチップの表示幅が広くなります。\n（デフォルトでは内容が著しく長くなる場合のみ幅広のツールチップが表示されます。）"
+  SwitchResolution.Auto: 自動切替
+  TurboHighLevelHint: ゲームのフレームレートが高すぎると映像や音声の体験が損なわれるため、まずは低いフレームレートでゲームの流れに慣れることをお勧めします。
 Tooltip:
   EntityTitle:
     Character: 専用
@@ -392,17 +399,19 @@ Tooltip:
     Name: 難易度：Lunatic
   DrawZone:
     Name: 山札
-    Description: "各ターンの開始時、ここから {0} 枚のカードを引く。\n山札が空になった場合、捨て札を戻してシャッフルする。\nクリックすることで山札にあるカードを確認できる。|(順番はランダム)|"
+    Description: "各ターンの開始時、ここから {0} 枚のカードを引く。\n山札が空になった場合、捨て札を戻してシャッフルする。\n{Gamepad:select\
+      \ true='Aボタンを押す' false='クリックする'}ことで山札にあるカードを確認できる。|(順番はランダム)|"
   DifficultyHard:
     Description: 敵の攻撃力と体力が増加する。
     Name: 難易度：Hard
   DiscardZone:
     Name: 捨て札
     Description: "使用した、あるいは捨てたカードをここに置く。\nターン終了時、手札に残ったカードをここに置く。 |d:(「捨てた時」の効果は発動しない)|。\n\
-      クリックすることで捨て札のカードを表示する。"
+      {Gamepad:select true='Aボタンを押す' false='クリックする'}ことで捨て札のカードを表示する。"
   EndTurn:
     Name: ターン終了
-    Description: "ターンを終了する。\n\n手札に残ったカードを捨て |d:(「捨てた時」の効果は発動しない)|、敵のターンを開始する。\n敵のターンが終了した後、カードを{0}枚引き自分のターンを開始する。"
+    Description: "{Gamepad:select true='Aボタンを押す' false='クリックする'}ことでターンを終了する。\n\n手札に残ったカードを捨て\
+      \ |d:(「捨てた時」の効果は発動しない)|、敵のターンを開始する。\n敵のターンが終了した後、カードを{0}枚引き自分のターンを開始する。"
   BattleMana:
     Name: マナ
     Description: "現在持っている未使用のマナ。ターン毎にリセットされる。\n\n左クリックしたマナ、右クリックしたマナと同じ色のマナは候補地に移動する。\n\
@@ -417,17 +426,19 @@ Tooltip:
     Name: 難易度：Normal
     Description: 標準的な難易度。
   ExileZone:
-    Description: "|廃棄|されたカードをここに置く。\n\nクリックしてこの戦闘中に|廃棄|したカードを見る。"
+    Description: "|廃棄|されたカードをここに置く。\n\n{Gamepad:select true='Aボタンを押す' false='クリックする'}ことでこの戦闘中に|廃棄|したカードを見る。"
     Name: 廃棄場
   Character:
     Name: '{0}'
     Description: あなたがプレイしているキャラクター
   GameSeed:
     Name: シード
-    Description: "ゲーム内容はシードによって生成されます。\n\nクリックしてクリップボードにシードをコピーします。"
+    Description: "ゲーム内容はシードによって生成されます。\n\n{Gamepad:select false='クリックすることでクリップボードにシードをコピーします。'\
+      \ true=''}"
   BriefHint:
     Name: 簡易ヒント
-    Description: "本作特有のシステムに関するヒントのみが表示されます。\n『Slay the Spire』などの似たゲームをプレイした方向け。"
+    Description: "本作特有のシステムに関するヒントのみが表示されます。\n{Censor:select false='《Slay the Spire》などの'\
+      \ true='' }似たゲームをプレイした方向け。"
   FinalStage:
     Description: もうすぐこのゲームの終点だ、先へ進もう！
     Name: 最終章
@@ -445,12 +456,14 @@ Tooltip:
     Description: 本作では、各章が一つのマップで構成されています。
   DontShowHint:
     Name: ヒント非表示
-    Description: "ヒントを一切表示しません。\n『東方光耀夜』をプレイ済みの方向け"
+    Description: "ヒントを一切表示しません。\n『{Censor:select false='東方光耀夜' true='Touhou: Lost\
+      \ Branch of Legend'}』をプレイ済みの方向け"
   DetailedHint:
     Name: 詳細ヒント
     Description: "全てのヒントを表示します。\nデッキ構築ゲームが初めての方向け。"
 BattleHint:
-  ManaPanel: "マナパネルには残りのマナが表示されます。\nマナを左クリックすると、候補地に移動できます。候補地のマナは先に消費されます。\nプレイヤーのターン開始時にマナが回復します。"
+  ManaPanel: "マナパネルには残りのマナが表示されます。\nマナを選択すると、候補地に移動できます。候補地のマナは先に消費されます。\n{Gamepad:select\
+    \ false='マナを右クリックすると' true='マナを選んでXボタンを押すと'}同じ色のマナを全て候補地に移動します。\nプレイヤーのターン開始時にマナが回復します。"
   Prev: 前のページ
   Next: 次のページ
   Brief: 簡易ヒントを表示
@@ -465,11 +478,12 @@ BattleHint:
   UltimateSkill: "スペルカードで戦いの流れを変えましょう！\nスペルカードをプレイするためにはパワーゲージが一本（100P）必要です。倒した敵はパワーを補充する\
     \ <sprite=\"Point\" name=\"Power\">をドロップします。\nスペルカードは一ターンに一回まで使用できます。"
   Detailed: 詳細ヒントを表示する
-  Mana: "カードを右クリックして詳細を表示します。 (報酬画面などゲーム内のほとんどのカードパネルで機能します。)\nカードをプレイするにはマナを消費する必要があります。カードのマナコストは右上隅に表示されます。\n\
-    マナの種類は<sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"U\"><sprite=\"\
-    ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\"\
-    \ name=\"G\">, 無色のマナ <sprite=\"ManaSprite\" name=\"C\"> 、そして任意のコストの支払いに使用できる彩色マナ<sprite=\"\
-    ManaSprite\" name=\"P\"> があります。\n数字部分の<sprite=\"ManaSprite\" name=\"2\">のようなコストは任意の2マナで支払うことができるという意味です。"
+  Mana: "{Gamepad:select false='カードを右クリックして' true='Xボタンを押すと' }詳細を表示します。 (報酬画面などゲーム内のほとんどのカードパネルで機能します。)\n\
+    カードをプレイするにはマナを消費する必要があります。カードのマナコストは右上隅に表示されます。\nマナの種類は<sprite=\"ManaSprite\"\
+    \ name=\"W\"><sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"\
+    B\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"G\">, 無色のマナ\
+    \ <sprite=\"ManaSprite\" name=\"C\"> 、そして任意のコストの支払いに使用できる彩色マナ<sprite=\"ManaSprite\"\
+    \ name=\"P\"> があります。\n数字部分の<sprite=\"ManaSprite\" name=\"2\">のようなコストは任意の2マナで支払うことができるという意味です。"
 History:
   Puzzles: '{0}{1}個の難題'
   Mana: マナ
@@ -534,6 +548,7 @@ Map:
   Previous: 前のページ
   Next: 次のページ
   Trade: 取引
+  GamepadHint: '{0}でマップを閉じる'
 Chat:
   SickGirl: ゴホッ・・・　ゴホッ・・・
   Kokoro1: 最近大量のお面が無くなってる気がする。
@@ -550,13 +565,13 @@ Chat:
   LongBribery1: 中々気が利くね～
   DoremySleepLast: もう食べきれないよ～
   LongEscape1: おっと、どうやら私の負けだ。
-  LongEscape2: 守矢神社か？それなら、こっちに行くといい
+  LongEscape2: 行先は守矢神社か？それなら、こっちに行くといい
   YuyukoMooncake: 美味しそうな「{0}」ね～
   LongBribery2: 悪くない。悪くない。
   LoveGirlPlayer: あなたのことが好きだ！
   LoveGirlRespond: うれしい！
   HetongYinchen2: 私の{0}！
-  HetongYinchen1: おい、お前は{0}を壊した。
+  HetongYinchen1: ああ、{0}が壊されちゃった。
   Fox1: ダーリン、虜にしてあげるわ～
   Fox0: あら！可愛いお嬢さんね～
   LoveGirlFallInLove: 私の悲願がついに叶った。
@@ -570,16 +585,16 @@ Chat:
   Scout: 「探査機」
   Purifier: 「ベイマックス」
   HardworkRabbit2: もっと頑張らないと！
-  Sunny2: 展示品を奪った者が持ち主だ！
-  StarSpell: あんたのわずかな動きも私にはお見通しよ～
+  Sunny2: 展示品は奪った者勝ちよ！
+  StarSpell: 貴方のどんな動きも私にはお見通しよ！
   Nitori2: どうやら、防御性能に改善の余地があるみたいだね。
   Youmu1: 斬！
   YoumuTuanzi: 「冷やし三色団子」がもっと欲しいなら、ここで引き返して！
   Siji1: 異変調査の大義名分の下、展示品を盗む。
-  SijiMystia: 食い逃げ、罪を重ねる。
-  SijiTurn3: 私を背が低いと言って辱める、罪を重ねに重ねる。
+  SijiMystia: 食い逃げの罪、量刑加算。
+  SijiTurn3: 私の背が低いですって？量刑重加算も辞しません。
   LunaSpell: 弾幕よ、沈黙せよ。
-  SijiTurn2: 法廷侮辱、罪を重ねる。
+  SijiTurn2: 法廷侮辱、量刑加算。
   Sunny1: 今日は{0:cs}に、私たちの力を見せてあげるわ！
   HardworkRabbit1: 地球人を発見！
   Luna: おーーー！
@@ -591,7 +606,7 @@ Chat:
   Star: おーーー！
   SunnySpell: 全ての光よここに集まれ！
   YoumuMooncake: 「{0}」を返して！
-  SijiTurn1: 反対無効、罪を重ねる。
+  SijiTurn1: 無効抗弁、量刑加算。
   Siji2: なんとも卑劣ですね、{0:cf}。
   Terminator1: "システムチェック終了...\n制限を解除します"
   Rin1: お姉さん、貴方の「{0}」本当に可愛い！家まで持って帰っちゃいたい！
@@ -611,6 +626,9 @@ Chat:
   LongPlace: 貴方の家
   LongPaper: '{0}に特別号をお届け！是非御一読を！'
   LongPaperPlayer: "？？？\nこんな紙クズ誰が読むの？"
+  CardFraud: 作戦成功！
+  Rin1.Cirno: その「{0}」本当に可愛い！家まで持って帰っちゃいたい！
+  Rin2.Cirno: おっと！ 容赦ないねぇ～
 ErrorChat:
   MoneyNotEnough: 資金力が足りないわ
   LowMana: マナが足りないわ
@@ -633,8 +651,135 @@ ErrorChat:
   NoAbilityCardInHand: 手札に能力カードが無いわ
   Tired: もう疲れちゃった
   LowMagic: 人形の魔力が足りないわ
+  MoneyNotEnough.Sakuya: 資金力が足りないわ
+  MoneyNotEnough.Cirno: 資金力が足りない！
+  MoneyNotEnough.Koishi: 資金力が足りないよ
+  MoneyNotEnough.Alice: 資金力が足りないわ
+  LowMana.Reimu: マナが足りないわ
+  LowMana.Sakuya: マナが足りないわ
+  LowMana.Cirno: マナが足りない！
+  LowMana.Koishi: マナが足りないよ
+  LowMana.Alice: マナが足りないわ
+  LowPower.Reimu: パワーが足りないわ
+  LowPower.Sakuya: パワーが足りないわ
+  LowPower.Cirno: パワーが足りない！
+  LowPower.Koishi: パワーが足りないよ
+  LowPower.Alice: パワーが足りないわ
+  LowMagic.Reimu: 人形の魔力が足りないわ
+  LowMagic.Sakuya: 人形の魔力が足りないわ
+  LowMagic.Cirno: 人形の魔力が足りない！
+  LowMagic.Koishi: 人形の魔力が足りないよ
+  LowMagic.Alice: 人形の魔力が足りないわ
+  LowLoyalty.Marisa: パートナーの支援度が足りないな
+  LowLoyalty.Sakuya: パートナーの支援度が足りないわ
+  LowLoyalty.Koishi: パートナーの支援度が足りないよ
+  LowLoyalty.Alice: パートナーの支援度が足りないわ
+  CardNotInHand.Reimu: そのカードは手札に無いわ
+  CardNotInHand.Sakuya: そのカードは手札に無いわ
+  CardNotInHand.Cirno: そのカードは手札に無い！
+  CardNotInHand.Koishi: そのカードは手札に無いよ
+  CardNotInHand.Alice: そのカードは手札に無いわ
+  CardNotUsable.Marisa: このカードは使えないな
+  CardNotUsable.Sakuya: このカードは使えないわ
+  CardNotUsable.Cirno: このカードは使えない！
+  CardNotUsable.Koishi: このカードは使えないよ
+  CardCostChanged.Reimu: カードのコストが変わったわ
+  CardCostChanged.Marisa: カードのコストが変わったな
+  CardCostChanged.Sakuya: カードのコストが変わったわ
+  CardCostChanged.Alice: カードのコストが変わったわ
+  CardFengyin.Reimu: 封印されているわ
+  CardFengyin.Marisa: 封印されているな
+  CardFengyin.Cirno: 封印されている！
+  CardFengyin.Koishi: 封印されているよ
+  CardFengyin.Alice: 封印されているわ
+  CardDrunk.Reimu: 酔ってないもん！
+  CardDrunk.Marisa: 酔ってないぜ！
+  CardDrunk.Cirno: 酔ってなんかない！
+  CardDrunk.Koishi: 酔ってないよ～
+  CardDrunk.Alice: 酔ってないわ！
+  CardCharm.Reimu: これ以上動けないわ
+  CardCharm.Marisa: これ以上動けないな
+  CardCharm.Cirno: これ以上動けない！
+  CardCharm.Koishi: これ以上動けないよ
+  CardCharm.Alice: これ以上動けないわ
+  CardHuiye.Reimu: 時間切れよ
+  CardHuiye.Marisa: 時間切れだぜ
+  CardHuiye.Cirno: 時間切れだ！
+  CardHuiye.Koishi: 時間切れだよ
+  CardHuiye.Alice: 時間切れね
+  Tired.Marisa: もう疲れたぜ
+  Tired.Sakuya: もう疲れたわ
+  Tired.Koishi: もう疲れちゃった
+  Tired.Reimu: もう疲れたわ
+  Tired.Alice: もう疲れたわ
+  UsUsedThisBattle.Reimu: この戦闘ではスペルカードを使用済みよ
+  UsUsedThisBattle.Sakuya: この戦闘ではスペルカードを使用済みよ
+  UsUsedThisBattle.Cirno: この戦闘ではスペルカードを使用済みだ！
+  UsUsedThisBattle.Koishi: この戦闘ではスペルカードを使用済みだよ
+  MoneyNotEnough.Reimu: 資金力が足りないわ
+  MoneyNotEnough.Marisa: 資金力が足りないな
+  LowMana.Marisa: マナが足りないな
+  LowPower.Marisa: パワーが足りないな
+  LowMagic.Marisa: 人形の魔力が足りないな
+  LowLoyalty.Reimu: パートナーの支援度が足りないわ
+  LowLoyalty.Cirno: パートナーの支援度が足りない！
+  CardNotInHand.Marisa: そのカードは手札に無いな
+  CardNotUsable.Reimu: このカードは使えないわ
+  CardNotUsable.Alice: このカードは使えないわ
+  CardCostChanged.Cirno: カードのコストが変わった！
+  CardCostChanged.Koishi: カードのコストが変わったよ
+  CardFengyin.Sakuya: 封印されているわ
+  CardDrunk.Sakuya: 酔ってないわ！
+  CardCharm.Sakuya: これ以上動けないわ
+  CardHuiye.Sakuya: 時間切れね
+  Tired.Cirno: もう疲れた！
+  UsUsedThisBattle.Marisa: この戦闘ではスペルカードを使用済みだぜ
+  UsUsedThisBattle.Alice: この戦闘ではスペルカードを使用済みよ
+  UsUsedThisTurn.Reimu: このターンはスペルカードを使用済みよ
+  UsUsedThisTurn.Marisa: このターンはスペルカードを使用済みだぜ
+  UsUsedThisTurn.Sakuya: このターンはスペルカードを使用済みよ
+  UsUsedThisTurn.Cirno: このターンはスペルカードを使用済みだ！
+  UsUsedThisTurn.Alice: このターンはスペルカードを使用済みよ
+  UsUsedThisTurn.Koishi: このターンはスペルカードを使用済みだよ
+  TargetAlreadyDead.Reimu: ターゲットは撃破済みよ
+  TargetAlreadyDead.Marisa: ターゲットは撃破済みだな
+  TargetAlreadyDead.Sakuya: ターゲットは撃破済みよ
+  TargetAlreadyDead.Cirno: ターゲットは撃破済みだ！
+  TargetAlreadyDead.Koishi: ターゲットは撃破済みだよ
+  TargetAlreadyDead.Alice: ターゲットは撃破済みよ
+  NoTarget.Reimu: 適切な対象が居ないわ
+  NoTarget.Marisa: 適切な対象が居ないな
+  NoTarget.Sakuya: 適切な対象が居ないわ
+  NoTarget.Cirno: 適切な対象が居ない！
+  HandFull.Reimu: 手札が一杯だわ
+  HandFull.Marisa: 手札が一杯だな
+  HandFull.Sakuya: 手札が一杯だわ
+  HandFull.Cirno: 手札が一杯だ！
+  HandFull.Koishi: 手札が一杯だよ
+  EmptyDraw.Reimu: 山札が空だわ
+  EmptyDraw.Marisa: 山札が空だな
+  EmptyDraw.Sakuya: 山札が空だわ
+  EmptyDraw.Cirno: 山札が空だ！
+  EmptyDraw.Koishi: 山札が空だよ
+  EmptyDraw.Alice: 山札が空だわ
+  NoCardByMama.Marisa: そのコストのカードは無いな
+  NoCardByMama.Sakuya: そのコストのカードは無いわ
+  NoCardByMama.Cirno: そのコストのカードは無い！
+  NoCardByMama.Alice: そのコストのカードは無いわ
+  NoAbilityCardInHand.Reimu: 手札に能力カードが無いわ
+  NoAbilityCardInHand.Marisa: 手札に能力カードが無いな
+  NoAbilityCardInHand.Sakuya: 手札に能力カードが無いわ
+  NoAbilityCardInHand.Koishi: 手札に能力カードが無いよ
+  NoAbilityCardInHand.Alice: 手札に能力カードが無いわ
+  NoTarget.Koishi: 適切な対象が居ないよ
+  NoTarget.Alice: 適切な対象が居ないわ
+  HandFull.Alice: 手札が一杯だわ
+  NoCardByMama.Reimu: そのコストのカードは無いわ
+  NoCardByMama.Koishi: そのコストのカードは無いよ
+  NoAbilityCardInHand.Cirno: 手札に能力カードが無い！
+  CantFraud: そんな小細工で騙されると思ってるの？
 Cards:
-  Show: 右クリックか、カーソルを合わせると詳細が表示されます。
+  Show: カーソルを合わせるか、{Gamepad:select true='Xボタン' false='右クリック'}で詳細を表示します。
   Remove: 'デッキからカード{0}枚を捨てる'
   IsUpgraded: アップグレード済み
   UnUpgradable: アップグレードできません
@@ -782,8 +927,7 @@ Credits:
   NeetRudong: シナリオ漫画・イベントグラフィック
   SignalE: 音楽
   Zackary: 効果音
-  Sana: キャラ立ち絵
-  Kyu: キャラ立ち絵・環境グラフィック
+  Sana: キャラクター立ち絵監修
   Zaochuan: 環境グラフィック
   Anima: キャラクターアニメーション
   Illustrator: カードイラスト
@@ -796,6 +940,7 @@ Credits:
   Ukrainian: ウクライナ語協力
   Hungarian: ハンガリー語協力
   German: ドイツ語協力
+  Chara: キャラクター立ち絵
 Lifetime:
   TotalBp: 合計<sprite="Point" name="Point">
   Time: プレー時間

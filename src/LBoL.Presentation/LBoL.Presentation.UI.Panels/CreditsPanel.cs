@@ -21,7 +21,7 @@ public class CreditsPanel : UiPanel, IInputActionHandler
 	private Button returnButton;
 
 	[SerializeField]
-	private TextMeshProUGUI tipText;
+	private RectTransform sideTip;
 
 	[SerializeField]
 	private RawImage scrollBg;
@@ -46,10 +46,35 @@ public class CreditsPanel : UiPanel, IInputActionHandler
 
 	private Sequence _mainSequence;
 
-	private Coroutine _closer;
+	private Coroutine _tipCoroutine;
+
+	private bool _canShowTip;
 
 	private void Awake()
 	{
+		SetSideTipActive(active: false);
+		GenerateIllustratorList();
+		returnButton.onClick.AddListener(Hide);
+	}
+
+	public void GenerateIllustratorList()
+	{
+		for (int num = illuLayout.childCount - 1; num >= 0; num--)
+		{
+			Transform child = illuLayout.GetChild(num);
+			if (child != illuName.rectTransform)
+			{
+				if (Application.isPlaying)
+				{
+					UnityEngine.Object.Destroy(child.gameObject);
+				}
+				else
+				{
+					UnityEngine.Object.DestroyImmediate(child.gameObject);
+				}
+			}
+		}
+		illuName.text = "";
 		IEnumerable<(Type cardType, CardConfig config)> enumerable = from c in Library.EnumerateCardTypes()
 			where c.config.DebugLevel == 0
 			select c;
@@ -83,21 +108,46 @@ public class CreditsPanel : UiPanel, IInputActionHandler
 				flag = true;
 			}
 		}
-		returnButton.onClick.AddListener(Hide);
 	}
 
 	protected override void OnShowing()
 	{
 		UiManager.PushActionHandler(this);
-		tipText.text = string.Format("UI.SkipHint".Localize(), UiManager.GetSkipString());
-		tipText.gameObject.SetActive(value: true);
-		_closer = StartCoroutine("Closer");
+		_canShowTip = false;
+		SetSideTipActive(active: false);
+		if (_tipCoroutine != null)
+		{
+			StopCoroutine(_tipCoroutine);
+			_tipCoroutine = null;
+		}
 	}
 
-	private IEnumerator Closer()
+	public override void OnInputDeviceChanged(InputDeviceType inputDevice)
 	{
-		yield return new WaitForSeconds(5f);
-		tipText.gameObject.SetActive(value: false);
+		TryShowSideTip(inputDevice);
+	}
+
+	private void TryShowSideTip(InputDeviceType inputDevice)
+	{
+		if (_canShowTip)
+		{
+			SetSideTipActive(inputDevice != InputDeviceType.None);
+		}
+	}
+
+	private void SetSideTipActive(bool active)
+	{
+		if ((bool)sideTip)
+		{
+			sideTip.gameObject.SetActive(active);
+		}
+	}
+
+	private IEnumerator ShowTipAfterOpening()
+	{
+		yield return null;
+		_canShowTip = true;
+		TryShowSideTip(Singleton<InputDeviceManager>.Instance.CurrentInputDevice);
 	}
 
 	protected override void OnShown()
@@ -117,14 +167,8 @@ public class CreditsPanel : UiPanel, IInputActionHandler
 		{
 			bg2.uvRect = r;
 		}, new Rect(num / 2f, 0f, 1f, 1f), totalDuration).From(new Rect(0f, 0f, 1f, 1f)).SetEase(Ease.Linear));
-		_mainSequence.SetUpdate(isIndependentUpdate: true).SetDelay(2f).SetLink(gameObject)
-			.OnComplete(() =>
-			{
-				if (_closer != null)
-				{
-					StopCoroutine(_closer);
-				}
-			});
+		_mainSequence.SetUpdate(isIndependentUpdate: true).SetDelay(2f).SetLink(gameObject);
+		_tipCoroutine = StartCoroutine(ShowTipAfterOpening());
 	}
 
 	protected override void OnHided()
@@ -135,6 +179,13 @@ public class CreditsPanel : UiPanel, IInputActionHandler
 		scrollBg.uvRect = new Rect(0f, 0f, 1f, 1f);
 		bg1.uvRect = new Rect(0f, 0f, 1f, 1f);
 		bg2.uvRect = new Rect(0f, 0f, 1f, 1f);
+		_canShowTip = false;
+		SetSideTipActive(active: false);
+		if (_tipCoroutine != null)
+		{
+			StopCoroutine(_tipCoroutine);
+			_tipCoroutine = null;
+		}
 	}
 
 	protected override void OnHiding()

@@ -23,11 +23,14 @@ public class LicensesPanel : UiPanel, IInputActionHandler
 
 	private CanvasGroup _canvasGroup;
 
+	private ScrollRect _scrollRect;
+
 	private void Awake()
 	{
 		returnArea.onClick.AddListener(Hide);
 		returnButton.onClick.AddListener(Hide);
 		_canvasGroup = GetComponent<CanvasGroup>();
+		_scrollRect = GetComponentInChildren<ScrollRect>();
 	}
 
 	public override async UniTask InitializeAsync()
@@ -46,6 +49,25 @@ public class LicensesPanel : UiPanel, IInputActionHandler
 	{
 		_canvasGroup.interactable = false;
 		UiManager.PopActionHandler(this);
+	}
+
+	void IInputActionHandler.OnNavigate(NavigateDirection dir)
+	{
+		if (!(_scrollRect == null) && !(_scrollRect.viewport == null) && !(_scrollRect.content == null))
+		{
+			float height = _scrollRect.viewport.rect.height;
+			float height2 = _scrollRect.content.rect.height;
+			float num = Mathf.Max(0.03f, height / height2 * 0.25f);
+			switch (dir)
+			{
+			case NavigateDirection.Up:
+				_scrollRect.verticalNormalizedPosition = Mathf.Clamp01(_scrollRect.verticalNormalizedPosition + num);
+				break;
+			case NavigateDirection.Down:
+				_scrollRect.verticalNormalizedPosition = Mathf.Clamp01(_scrollRect.verticalNormalizedPosition - num);
+				break;
+			}
+		}
 	}
 
 	void IInputActionHandler.OnCancel()

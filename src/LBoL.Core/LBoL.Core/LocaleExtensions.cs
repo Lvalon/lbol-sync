@@ -74,6 +74,10 @@ public static class LocaleExtensions
 				{
 					Locale.Hu,
 					"Hungarian"
+				},
+				{
+					Locale.Celtic,
+					"Celtic"
 				}
 			}
 		},
@@ -1149,6 +1153,7 @@ public static class LocaleExtensions
 			Locale.De => "de", 
 			Locale.Uk => "uk", 
 			Locale.Hu => "hu", 
+			Locale.Celtic => "celtic", 
 			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
 		};
 	}
@@ -1173,6 +1178,7 @@ public static class LocaleExtensions
 			Locale.De => "de", 
 			Locale.Uk => "uk", 
 			Locale.Hu => "hu", 
+			Locale.Celtic => "en", 
 			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
 		};
 	}
@@ -1197,6 +1203,7 @@ public static class LocaleExtensions
 			"de" => Locale.De, 
 			"uk" => Locale.Uk, 
 			"hu" => Locale.Hu, 
+			"celtic" => Locale.Celtic, 
 			_ => null, 
 		};
 	}

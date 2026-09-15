@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using LBoL.Base;
 using LBoL.Base.Extensions;
@@ -161,12 +162,6 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 	[SerializeField]
 	private TextMeshProUGUI baseLoyalty;
 
-	[SerializeField]
-	private Image stickerYinxiang;
-
-	[SerializeField]
-	private Image stickerPack;
-
 	[Header("SubInfos")]
 	[SerializeField]
 	private TextMeshProUGUI cardIdText;
@@ -182,6 +177,16 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 
 	[SerializeField]
 	private TextMeshProUGUI deckIndex;
+
+	[Header("Stickers")]
+	[SerializeField]
+	private Image stickerYinxiang;
+
+	[SerializeField]
+	private Image stickerPack;
+
+	[SerializeField]
+	private Image stickerEnchantment;
 
 	[Header("资源引用")]
 	[SerializeField]
@@ -206,7 +211,7 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 	private GameObject friendEffect;
 
 	[SerializeField]
-	private GameObject transformEffect;
+	private AssociationList<TransformCardType, GameObject> transformEffects;
 
 	[SerializeField]
 	private Texture defaultCardImage;
@@ -215,12 +220,17 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 
 	public RemoveCoverEffect cardRemove;
 
+	private int _cardImageLoadVersion;
+
 	[Header("Gamepad")]
 	[SerializeField]
 	private GameObject gamepadTipNormal;
 
 	[SerializeField]
 	private GameObject gamepadTipBattle;
+
+	[SerializeField]
+	private RawImage cardLoading;
 
 	private string CurrentIllustrator
 	{
@@ -367,153 +377,164 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		return id;
 	}
 
-	public unsafe static void LoadSprites()
+	private static async UniTask<Texture2D> LoadTextureAsync(string pathClone)
 	{
-		byte* ptr = stackalloc byte[12];
-		*(int*)ptr = 0;
-		*(int*)(ptr + sizeof(Rarity)) = 1;
-		*(int*)(ptr + (nint)2 * (nint)sizeof(Rarity)) = 2;
-		Span<Rarity> span = new Span<Rarity>(ptr, 3);
-		byte* ptr2 = stackalloc byte[28];
-		*(int*)ptr2 = 0;
-		*(int*)(ptr2 + sizeof(ManaColor)) = 1;
-		*(int*)(ptr2 + (nint)2 * (nint)sizeof(ManaColor)) = 2;
-		*(int*)(ptr2 + (nint)3 * (nint)sizeof(ManaColor)) = 3;
-		*(int*)(ptr2 + (nint)4 * (nint)sizeof(ManaColor)) = 4;
-		*(int*)(ptr2 + (nint)5 * (nint)sizeof(ManaColor)) = 5;
-		*(int*)(ptr2 + (nint)6 * (nint)sizeof(ManaColor)) = 6;
-		Span<ManaColor> span2 = new Span<ManaColor>(ptr2, 7);
+		ResourceRequest request = Resources.LoadAsync<Texture2D>(pathClone);
+		await request.ToUniTask();
+		await UniTask.NextFrame();
+		return request.asset as Texture2D;
+	}
+
+	public static async UniTask LoadSprites()
+	{
+		Rarity[] array = new Rarity[3]
+		{
+			Rarity.Common,
+			Rarity.Uncommon,
+			Rarity.Rare
+		};
+		ManaColor[] colors = new ManaColor[7]
+		{
+			ManaColor.Any,
+			ManaColor.White,
+			ManaColor.Blue,
+			ManaColor.Black,
+			ManaColor.Red,
+			ManaColor.Green,
+			ManaColor.Colorless
+		};
 		_bgTextureTable = new Dictionary<(ManaColor, Rarity, bool), Texture2D>();
 		_rainbowBgTextureTable = new Dictionary<(Rarity, bool), Texture2D>();
 		_toolBgTextureTable = new Dictionary<(Rarity, bool), Texture2D>();
 		_misfortuneBgTextureTable = new Dictionary<(Rarity, bool), Texture2D>();
 		_ownerSpriteTable = new Dictionary<string, Sprite>();
 		_typeSpriteTable = new Dictionary<CardType, Sprite>();
-		Span<Rarity> span3 = span;
-		for (int i = 0; i < span3.Length; i++)
+		Rarity[] array2 = array;
+		for (int i = 0; i < array2.Length; i++)
 		{
-			Rarity rarity = span3[i];
-			Span<ManaColor> span4 = span2;
-			for (int j = 0; j < span4.Length; j++)
+			Rarity rarity = array2[i];
+			ManaColor[] array3 = colors;
+			for (int j = 0; j < array3.Length; j++)
 			{
-				ManaColor manaColor = span4[j];
-				string text;
-				string text2;
-				if (manaColor == ManaColor.Colorless)
+				ManaColor color = array3[j];
+				string path;
+				string pathClone;
+				if (color == ManaColor.Colorless)
 				{
-					text = "Sprite/Card/Bg/" + rarity.ToString() + ManaColor.Any;
-					text2 = "Sprite/Card/Bg/Clone/" + rarity.ToString() + ManaColor.Any;
+					path = "Sprite/Card/Bg/" + rarity.ToString() + ManaColor.Any;
+					pathClone = "Sprite/Card/Bg/Clone/" + rarity.ToString() + ManaColor.Any;
 				}
 				else
 				{
-					text = "Sprite/Card/Bg/" + rarity.ToString() + manaColor;
-					text2 = "Sprite/Card/Bg/Clone/" + rarity.ToString() + manaColor;
+					path = "Sprite/Card/Bg/" + rarity.ToString() + color;
+					pathClone = "Sprite/Card/Bg/Clone/" + rarity.ToString() + color;
 				}
-				Texture2D texture2D = Resources.Load<Texture2D>(text);
+				Texture2D texture2D = await LoadTextureAsync(path);
 				if ((bool)texture2D)
 				{
-					_bgTextureTable.Add((manaColor, rarity, false), texture2D);
+					_bgTextureTable.Add((color, rarity, false), texture2D);
 				}
 				else
 				{
-					Debug.LogError("Cannot load card bg sprite '" + text + "'");
+					Debug.LogError("Cannot load card bg sprite '" + path + "'");
 				}
-				texture2D = Resources.Load<Texture2D>(text2);
+				texture2D = await LoadTextureAsync(pathClone);
 				if ((bool)texture2D)
 				{
-					_bgTextureTable.Add((manaColor, rarity, true), texture2D);
+					_bgTextureTable.Add((color, rarity, true), texture2D);
 				}
 				else
 				{
-					Debug.LogError("Cannot load card bg sprite '" + text2 + "'");
+					Debug.LogError("Cannot load card bg sprite '" + pathClone + "'");
 				}
 			}
-			string text3 = "Sprite/Card/Bg/" + rarity.ToString() + "Rainbow";
-			Texture2D texture2D2 = Resources.Load<Texture2D>(text3);
+			string rainbowPath = "Sprite/Card/Bg/" + rarity.ToString() + "Rainbow";
+			Texture2D texture2D2 = await LoadTextureAsync(rainbowPath);
 			if ((bool)texture2D2)
 			{
 				_rainbowBgTextureTable.Add((rarity, false), texture2D2);
 			}
 			else
 			{
-				Debug.LogError("Cannot load card bg sprite '" + text3 + "'");
+				Debug.LogError("Cannot load card bg sprite '" + rainbowPath + "'");
 			}
-			text3 = "Sprite/Card/Bg/Clone/" + rarity.ToString() + "Rainbow";
-			texture2D2 = Resources.Load<Texture2D>(text3);
+			rainbowPath = "Sprite/Card/Bg/Clone/" + rarity.ToString() + "Rainbow";
+			texture2D2 = await LoadTextureAsync(rainbowPath);
 			if ((bool)texture2D2)
 			{
 				_rainbowBgTextureTable.Add((rarity, true), texture2D2);
 			}
 			else
 			{
-				Debug.LogError("Cannot load card bg sprite '" + text3 + "'");
+				Debug.LogError("Cannot load card bg sprite '" + rainbowPath + "'");
 			}
-			string text4 = "Sprite/Card/Bg/" + rarity.ToString() + "Tool";
-			Texture2D texture2D3 = Resources.Load<Texture2D>(text4);
+			string toolPath = "Sprite/Card/Bg/" + rarity.ToString() + "Tool";
+			Texture2D texture2D3 = await LoadTextureAsync(toolPath);
 			if ((bool)texture2D3)
 			{
 				_toolBgTextureTable.Add((rarity, false), texture2D3);
 			}
 			else
 			{
-				Debug.LogError("Cannot load card bg sprite '" + text4 + "'");
+				Debug.LogError("Cannot load card bg sprite '" + toolPath + "'");
 			}
-			text4 = "Sprite/Card/Bg/Clone/" + rarity.ToString() + "Tool";
-			texture2D3 = Resources.Load<Texture2D>(text4);
+			toolPath = "Sprite/Card/Bg/Clone/" + rarity.ToString() + "Tool";
+			texture2D3 = await LoadTextureAsync(toolPath);
 			if ((bool)texture2D3)
 			{
 				_toolBgTextureTable.Add((rarity, true), texture2D3);
 			}
 			else
 			{
-				Debug.LogError("Cannot load card bg sprite '" + text4 + "'");
+				Debug.LogError("Cannot load card bg sprite '" + toolPath + "'");
 			}
-			Texture2D texture2D4 = Resources.Load<Texture2D>("Sprite/Card/Bg/" + rarity.ToString() + "Misfortune");
+			Texture2D texture2D4 = await LoadTextureAsync("Sprite/Card/Bg/" + rarity.ToString() + "Misfortune");
 			if ((bool)texture2D4)
 			{
 				_misfortuneBgTextureTable.Add((rarity, false), texture2D4);
 			}
 			else
 			{
-				Debug.LogError("Cannot load card bg sprite '" + text4 + "'");
+				Debug.LogError("Cannot load card bg sprite '" + toolPath + "'");
 			}
-			texture2D4 = Resources.Load<Texture2D>("Sprite/Card/Bg/Clone/" + rarity.ToString() + "Misfortune");
+			texture2D4 = await LoadTextureAsync("Sprite/Card/Bg/Clone/" + rarity.ToString() + "Misfortune");
 			if ((bool)texture2D4)
 			{
 				_misfortuneBgTextureTable.Add((rarity, true), texture2D4);
 			}
 			else
 			{
-				Debug.LogError("Cannot load card bg sprite '" + text4 + "'");
+				Debug.LogError("Cannot load card bg sprite '" + toolPath + "'");
 			}
 		}
-		Sprite[] array = Resources.LoadAll<Sprite>("Sprite/Card/Owner/");
-		foreach (Sprite sprite in array)
+		Sprite[] array4 = Resources.LoadAll<Sprite>("Sprite/Card/Owner/");
+		foreach (Sprite sprite in array4)
 		{
 			_ownerSpriteTable.Add(sprite.name, sprite);
 		}
-		byte* ptr3 = stackalloc byte[32];
-		*(int*)ptr3 = 1;
-		*(int*)(ptr3 + sizeof(CardType)) = 2;
-		*(int*)(ptr3 + (nint)2 * (nint)sizeof(CardType)) = 3;
-		*(int*)(ptr3 + (nint)3 * (nint)sizeof(CardType)) = 4;
-		*(int*)(ptr3 + (nint)4 * (nint)sizeof(CardType)) = 5;
-		*(int*)(ptr3 + (nint)5 * (nint)sizeof(CardType)) = 6;
-		*(int*)(ptr3 + (nint)6 * (nint)sizeof(CardType)) = 7;
-		*(int*)(ptr3 + (nint)7 * (nint)sizeof(CardType)) = 8;
-		Span<CardType> span5 = new Span<CardType>(ptr3, 8);
-		for (int i = 0; i < span5.Length; i++)
+		CardType[] array5 = new CardType[8]
 		{
-			CardType key = span5[i];
-			string text5 = "Sprite/Card/Type/" + key;
-			Sprite sprite2 = Resources.Load<Sprite>(text5);
+			CardType.Attack,
+			CardType.Defense,
+			CardType.Skill,
+			CardType.Ability,
+			CardType.Friend,
+			CardType.Tool,
+			CardType.Status,
+			CardType.Misfortune
+		};
+		for (int k = 0; k < array5.Length; k++)
+		{
+			CardType key = array5[k];
+			string text = "Sprite/Card/Type/" + key;
+			Sprite sprite2 = Resources.Load<Sprite>(text);
 			if ((bool)sprite2)
 			{
 				_typeSpriteTable.Add(key, sprite2);
 			}
 			else
 			{
-				Debug.LogError("Cannot load card type sprite '" + text5 + "'");
+				Debug.LogError("Cannot load card type sprite '" + text + "'");
 			}
 		}
 	}
@@ -744,6 +765,7 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 			otherInfo.gameObject.SetActive(_card.Config.DebugLevel > 0);
 			RefreshCardImage();
 			RefreshPackSticker();
+			RefreshEnchantmentSticker();
 			illustrator.gameObject.SetActive(GameMaster.ShowIllustrator);
 			_dontShowMana = _card.IsForbidden;
 			costWidget.gameObject.SetActive(!_dontShowMana);
@@ -790,7 +812,7 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		else
 		{
 			CurrentIllustrator = ((!_card.Config.Illustrator.IsNullOrEmpty()) ? _card.Config.Illustrator : "");
-			unfinished.gameObject.SetActive(_card.Config.Unfinished);
+			unfinished.gameObject.SetActive(value: false);
 		}
 		string text2;
 		if (_card.Config.UpgradeImageId.IsNullOrEmpty() || !_card.IsUpgraded)
@@ -801,8 +823,64 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		{
 			text2 = _card.Config.UpgradeImageId;
 		}
-		Texture texture = ResourcesHelper.TryGetCardImage(text2 + text);
-		cardImage.texture = (texture ? texture : defaultCardImage);
+		RefreshCardImageTexture(text2 + text);
+	}
+
+	private void RefreshCardImageTexture(string imageKey)
+	{
+		_cardImageLoadVersion++;
+		int cardImageLoadVersion = _cardImageLoadVersion;
+		Texture texture = ResourcesHelper.TryGetCardImage(imageKey);
+		if ((bool)texture)
+		{
+			cardImage.texture = texture;
+			CardImageLoadComplete();
+			return;
+		}
+		cardImage.texture = defaultCardImage;
+		if (GameEntry.PostJobEnd)
+		{
+			CardImageLoadComplete();
+			return;
+		}
+		ShowCardImageLoading();
+		WaitForCardImageAsync(imageKey, cardImageLoadVersion).Forget();
+	}
+
+	private async UniTask WaitForCardImageAsync(string imageKey, int version)
+	{
+		while ((bool)this && version == _cardImageLoadVersion)
+		{
+			await UniTask.Delay(TimeSpan.FromSeconds(UnityEngine.Random.Range(0.5f, 2f)));
+			if (!this || version != _cardImageLoadVersion)
+			{
+				break;
+			}
+			Texture texture = ResourcesHelper.TryGetCardImage(imageKey);
+			if ((bool)texture)
+			{
+				cardImage.texture = texture;
+				CardImageLoadComplete();
+				break;
+			}
+			if (GameEntry.PostJobEnd)
+			{
+				CardImageLoadComplete();
+				break;
+			}
+		}
+	}
+
+	private void ShowCardImageLoading()
+	{
+		if ((bool)cardLoading)
+		{
+			cardLoading.DOKill();
+			Color color = cardLoading.color;
+			color.a = 1f;
+			cardLoading.color = color;
+			cardLoading.gameObject.SetActive(value: true);
+		}
 	}
 
 	private void SetBgTexture(Card card)
@@ -874,6 +952,10 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		typeText.text = ("CardType." + _card.Config.Type).Localize();
 		descriptionText.text = _card.Description;
 		nameText.color = (_card.IsUpgraded ? GlobalConfig.UpgradedGreen : Color.white);
+		if (_card.EnchantmentChanged)
+		{
+			RefreshEnchantmentSticker();
+		}
 		costWidget.SetCost(_card, _card.Zone == CardZone.Hand);
 		if (_card.CardType == CardType.Friend)
 		{
@@ -1019,10 +1101,10 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		UnityEngine.Object.Destroy(gameObject, 2f);
 	}
 
-	public void PlayTransformEffect()
+	public void PlayTransformEffect(TransformCardType transformCardType)
 	{
 		transform.DOLocalRotate(new Vector3(0f, 360f, 0f), 0.5f, RotateMode.FastBeyond360);
-		GameObject gameObject = UnityEngine.Object.Instantiate(transformEffect, effectFront);
+		GameObject gameObject = UnityEngine.Object.Instantiate(transformEffects[transformCardType], effectFront);
 		gameObject.GetComponentInChildren<ParticleSystem>().Play(withChildren: true);
 		UnityEngine.Object.Destroy(gameObject, 3f);
 	}
@@ -1077,8 +1159,7 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 
 	public void RefreshPackSticker()
 	{
-		Card card = Card;
-		if (card.Config.Pack.IsNullOrEmpty())
+		if (_card.Config.Pack.IsNullOrEmpty())
 		{
 			HidePackSticker();
 			return;
@@ -1092,8 +1173,32 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 		{
 			list = Singleton<GameMaster>.Instance.CurrentProfile.Settings.Packs;
 		}
-		bool flag = list?.Contains(card.Config.Pack) ?? false;
-		ShowPackSticker(card.Config.Pack, flag);
+		bool flag = list?.Contains(_card.Config.Pack) ?? false;
+		ShowPackSticker(_card.Config.Pack, flag);
+	}
+
+	private void HideEnchantmentSticker()
+	{
+		stickerEnchantment.gameObject.SetActive(value: false);
+	}
+
+	private void ShowEnchantmentSticker(string enchantmentId)
+	{
+		stickerEnchantment.gameObject.SetActive(value: true);
+		stickerEnchantment.sprite = ResourcesHelper.TryGetSticker(enchantmentId + "Sticker");
+	}
+
+	public void RefreshEnchantmentSticker()
+	{
+		if (_card.EnchantmentStickerId.IsNullOrEmpty())
+		{
+			HideEnchantmentSticker();
+		}
+		else
+		{
+			ShowEnchantmentSticker(_card.EnchantmentStickerId);
+		}
+		_card.EnchantmentChanged = false;
 	}
 
 	public void ShowTooltip()
@@ -1131,5 +1236,21 @@ public sealed class CardWidget : MonoBehaviour, ICardTooltipSource
 	public void HideDeckIndex()
 	{
 		deckIndex.gameObject.SetActive(value: false);
+	}
+
+	private void CardImageLoadComplete()
+	{
+		if (!cardLoading || !cardLoading.gameObject.activeSelf)
+		{
+			return;
+		}
+		cardLoading.DOKill();
+		cardLoading.DOFade(0f, 0.3f).OnComplete(() =>
+		{
+			if ((bool)cardLoading)
+			{
+				cardLoading.gameObject.SetActive(value: false);
+			}
+		});
 	}
 }

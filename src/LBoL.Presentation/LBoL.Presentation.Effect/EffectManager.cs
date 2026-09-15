@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading;
 using Cysharp.Threading.Tasks;
 using JetBrains.Annotations;
 using LBoL.ConfigData;
@@ -23,6 +24,12 @@ public class EffectManager : Singleton<EffectManager>
 
 	private readonly Dictionary<string, EffectWidget> _effectDictionary = new Dictionary<string, EffectWidget>();
 
+	private readonly Dictionary<string, Queue<EffectWidget>> _effectPools = new Dictionary<string, Queue<EffectWidget>>();
+
+	private int _totalPooled;
+
+	private readonly SemaphoreSlim _gate = new SemaphoreSlim(12);
+
 	public static bool IsLowPerformance { get; }
 
 	private static EffectManager GetInstance()
@@ -42,36 +49,52 @@ public class EffectManager : Singleton<EffectManager>
 
 	private async UniTask InternalInitializeAsync()
 	{
-		if (_initialized)
+		if (!_initialized)
 		{
-			return;
+			_effectBulletViewTemplate = (EffectBulletView)(await Resources.LoadAsync<EffectBulletView>("Template/EffectBulletTemplate"));
+			if (!_effectBulletViewTemplate)
+			{
+				throw new NullReferenceException("EffectBullet Template Lost!");
+			}
+			_effectUIBulletViewTemplate = (EffectUIBulletView)(await Resources.LoadAsync<EffectUIBulletView>("Template/EffectUIBulletTemplate"));
+			if (!_effectUIBulletViewTemplate)
+			{
+				throw new NullReferenceException("EffectBullet Template Lost!");
+			}
+			_initialized = true;
 		}
-		_effectBulletViewTemplate = (EffectBulletView)(await Resources.LoadAsync<EffectBulletView>("Template/EffectBulletTemplate"));
-		if (!_effectBulletViewTemplate)
-		{
-			throw new NullReferenceException("EffectBullet Template Lost!");
-		}
-		_effectUIBulletViewTemplate = (EffectUIBulletView)(await Resources.LoadAsync<EffectUIBulletView>("Template/EffectUIBulletTemplate"));
-		if (!_effectUIBulletViewTemplate)
-		{
-			throw new NullReferenceException("EffectBullet Template Lost!");
-		}
+	}
+
+	public async UniTask PostInitializeAsync()
+	{
+		List<UniTask> list = new List<UniTask>();
 		foreach (EffectConfig item in EffectConfig.AllConfig())
 		{
 			string path = item.Path;
 			if (!_effectDictionary.ContainsKey(path))
 			{
-				try
-				{
-					_effectDictionary.Add(path, ResourcesHelper.LoadEffect(path));
-				}
-				catch (Exception ex)
-				{
-					Debug.LogError("Cannot load effect " + path + ": " + ex.Message);
-				}
+				list.Add(LoadAndAddEffectWithGate(path));
 			}
 		}
-		_initialized = true;
+		await UniTask.WhenAll(list);
+	}
+
+	private async UniTask LoadAndAddEffectWithGate(string path)
+	{
+		await _gate.WaitAsync();
+		try
+		{
+			EffectWidget value = await ResourcesHelper.LoadEffectAsync(path);
+			_effectDictionary[path] = value;
+		}
+		catch (Exception ex)
+		{
+			Debug.LogError("Cannot load effect " + path + ": " + ex.Message);
+		}
+		finally
+		{
+			_gate.Release();
+		}
 	}
 
 	public static EffectWidget CreateEffect(string effectName, Transform trans, float delay = 0f, float? life = null, bool local = false, bool startActive = true)
@@ -92,12 +115,29 @@ public class EffectManager : Singleton<EffectManager>
 			return null;
 		}
 		string path = effectConfig.Path;
-		if (!_effectDictionary.TryGetValue(path, out var value))
+		EffectWidget effectWidget = null;
+		if (_effectPools.TryGetValue(effectName, out var value) && value.Count > 0)
 		{
-			Debug.LogError("Effect at '" + path + "' is not loaded");
-			return null;
+			effectWidget = value.Dequeue();
+			_totalPooled--;
+			effectWidget.transform.SetParent(local ? trans : Singleton<EffectManager>.Instance.transform, worldPositionStays: false);
+			if (!local)
+			{
+				effectWidget.transform.position = trans.position;
+				effectWidget.transform.rotation = trans.rotation;
+			}
+			effectWidget.ResetForReuse();
 		}
-		EffectWidget effectWidget = (local ? UnityEngine.Object.Instantiate(value, trans) : UnityEngine.Object.Instantiate(value, trans.position, trans.rotation, Singleton<EffectManager>.Instance.transform));
+		else
+		{
+			if (!_effectDictionary.TryGetValue(path, out var value2))
+			{
+				Debug.LogError("Effect at '" + path + "' is not loaded");
+				return null;
+			}
+			effectWidget = (local ? UnityEngine.Object.Instantiate(value2, trans) : UnityEngine.Object.Instantiate(value2, trans.position, trans.rotation, Singleton<EffectManager>.Instance.transform));
+		}
+		effectWidget.PoolKey = effectName;
 		GameObject gameObject = effectWidget.gameObject;
 		float num = 0f;
 		if (startActive)
@@ -125,6 +165,58 @@ public class EffectManager : Singleton<EffectManager>
 	public static EffectWidget CreateEffect(string effectName, Transform trans, bool local)
 	{
 		return CreateEffect(effectName, trans, 0f, null, local);
+	}
+
+	public static void RecycleEffect(EffectWidget effect)
+	{
+		GetInstance().InternalRecycleEffect(effect);
+	}
+
+	private void InternalRecycleEffect(EffectWidget effect)
+	{
+		if ((object)effect == null || !effect)
+		{
+			return;
+		}
+		string poolKey = effect.PoolKey;
+		if (string.IsNullOrEmpty(poolKey))
+		{
+			effect.transform.SetParent(transform);
+			effect.DieOut();
+			return;
+		}
+		if (!_effectPools.TryGetValue(poolKey, out var value))
+		{
+			value = new Queue<EffectWidget>();
+			_effectPools[poolKey] = value;
+		}
+		if (_totalPooled >= 800)
+		{
+			Queue<EffectWidget> queue = null;
+			int num = 0;
+			foreach (KeyValuePair<string, Queue<EffectWidget>> effectPool in _effectPools)
+			{
+				if (effectPool.Value.Count > num)
+				{
+					num = effectPool.Value.Count;
+					queue = effectPool.Value;
+				}
+			}
+			if (queue == null || queue.Count <= 0)
+			{
+				effect.transform.SetParent(transform);
+				effect.DieOut();
+				return;
+			}
+			EffectWidget effectWidget = queue.Dequeue();
+			effectWidget.transform.SetParent(transform);
+			effectWidget.DieOut();
+			_totalPooled--;
+		}
+		effect.PrepareForPool();
+		effect.transform.SetParent(transform, worldPositionStays: false);
+		value.Enqueue(effect);
+		_totalPooled++;
 	}
 
 	private static IEnumerator ActiveDelay(GameObject clone, float delay)

@@ -133,6 +133,10 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 	public void Awake()
 	{
 		bg.onClick.AddListener(Hide);
+		bg.gameObject.AddComponent<GamepadNavigationOrigin>();
+		Navigation navigation = bg.navigation;
+		navigation.mode = Navigation.Mode.None;
+		bg.navigation = navigation;
 		tooltipTemplate.gameObject.SetActive(value: false);
 		(_maxTooltipWidth, _maxTooltipHeight) = tooltipParent.sizeDelta;
 		foreach (CardWidget widget in relativeCardWidgets)
@@ -153,12 +157,23 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 		{
 			cardStylePanelRoot.gameObject.SetActive(value: true);
 			bottomRoot.interactable = false;
+			if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+			{
+				GamepadNavigationManager.SetOverrideOrigin(cardStyleConfirmButton.gameObject, GetPanelName());
+				GamepadNavigationManager.AsnycSelectGameObject(cardStyleConfirmButton.gameObject, forceAsnyc: true);
+			}
 			GamepadNavigationManager.RefreshSelection();
 		});
 		cardStylePanelBg.onClick.AddListener(() =>
 		{
 			cardStylePanelRoot.gameObject.SetActive(value: false);
 			bottomRoot.interactable = true;
+			if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+			{
+				GameObject go = (upgradeSwitch.gameObject.activeInHierarchy ? upgradeSwitch.gameObject : showCardStyleButton.gameObject);
+				GamepadNavigationManager.SetOverrideOrigin(go, GetPanelName());
+				GamepadNavigationManager.AsnycSelectGameObject(go, forceAsnyc: true);
+			}
 			GamepadNavigationManager.RefreshSelection();
 		});
 		cardStyleConfirmButton.onClick.AddListener(() =>
@@ -169,6 +184,11 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 			}
 			cardStylePanelRoot.gameObject.SetActive(value: false);
 			bottomRoot.interactable = true;
+			if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+			{
+				GamepadNavigationManager.SetOverrideOrigin(showCardStyleButton.gameObject, GetPanelName());
+				GamepadNavigationManager.AsnycSelectGameObject(showCardStyleButton.gameObject, forceAsnyc: true);
+			}
 			GamepadNavigationManager.RefreshSelection();
 			RefreshIllustrator();
 		});
@@ -195,6 +215,27 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 		_preventRightClickHide = payload.PreventRightClickHide;
 		_canvasGroup.interactable = true;
 		UiManager.PushActionHandler(this);
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			GameObject gameObject = null;
+			if (upgradeSwitch.gameObject.activeInHierarchy)
+			{
+				gameObject = upgradeSwitch.gameObject;
+			}
+			else if (packSwitchGroup.gameObject.activeInHierarchy)
+			{
+				gameObject = packSwitch.gameObject;
+			}
+			else if (showCardStyleButton.gameObject.activeInHierarchy)
+			{
+				gameObject = showCardStyleButton.gameObject;
+			}
+			if (gameObject != null)
+			{
+				GamepadNavigationManager.SetOverrideOrigin(gameObject, GetPanelName());
+				GamepadNavigationManager.AsnycSelectGameObject(gameObject, forceAsnyc: true);
+			}
+		}
 	}
 
 	protected override void OnShown()
@@ -405,7 +446,7 @@ public sealed class CardDetailPanel : UiPanel<CardDetailPayload>, IInputActionHa
 	{
 		StringBuilder stringBuilder = new StringBuilder();
 		stringBuilder.Append("CardDetail.Illustrator".Localize());
-		stringBuilder.Append("<font=\"FZKTK SDF\" material=\"FZKTK SDF Name\">");
+		stringBuilder.Append("<font=\"SourceHanSansSC-Regular SDF\" material=\"SourceHanSansSC-Regular SDF Outline\">");
 		stringBuilder.Append(id);
 		return stringBuilder.ToString();
 	}

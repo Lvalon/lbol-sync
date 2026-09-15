@@ -71,7 +71,7 @@ public sealed class Yuyuko : EnemyUnit<IRinView>
 		if (GameRun.ExtraFlags.Contains("YoumuMooncake"))
 		{
 			SadinYuebing sadinYuebing = Library.CreateExhibit<SadinYuebing>();
-			string content = "Chat.YuyukoMooncake".LocalizeFormat(sadinYuebing.GetName());
+			string content = "Chat.YuyukoMooncake".LocalizeFormatWithChar(GameRun, sadinYuebing.GetName());
 			yield return PerformAction.Chat(this, content, 3f, 1f);
 		}
 	}

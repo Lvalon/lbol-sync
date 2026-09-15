@@ -118,8 +118,9 @@ StartGame:
   SkillExhibit: Chứng Vật Khởi Đầu
   StartMoney: Vàng Khởi Đầu
   StartHp: HP Khởi Đầu
-  DifficultyHint: Nếu bạn chưa chơi "Slay the Spire", chúng tôi khuyên bạn nên chơi
-    chế độ Dễ trước.
+  DifficultyHint: Nếu bạn chưa chơi {Censor:select false='"Slay the Spire"'true='trò
+    chơi xây dựng bộ bài khác nào trước đây'}, chúng tôi khuyên bạn nên chơi chế độ
+    Dễ trước.
   ClearNormal: Hoàn Thành
   ClearTrue: Hoàn Hảo
   NeedClear: Thắng độ khó trước để mở.
@@ -186,6 +187,7 @@ UI:
     SelectAllSameColorBaseMana: Chọn toàn bộ cùng màu
     OpenCardDetail: Chi tiết
     PlayCard: Chơi
+  GamepadSideCloseHint: Nhấn {0} để đóng
 MainMenu:
   NewGame: Lượt Chạy Mới
   RestoreGame: Tiếp Tục
@@ -276,6 +278,7 @@ Setting:
   RenderScale: Tỉ Lệ Màn Hình
   FullScreen: Toàn Màn Hình
   Vsync: VSync ({0}fps)
+  SwitchResolution.Auto: Tự động
   ScreenVibration: Hiệu Ứng Rung
   Language: Ngôn Ngữ
   AudioMaster: Âm Thanh Tổng
@@ -313,8 +316,9 @@ Setting:
   SingleEnemyAutoSelect: Tự Động Chọn Mục Tiêu Đơn
   SingleEnemyAutoSelectDescription: Sử dụng thẻ mà không cần thực hiện chọn mục tiêu
     khi chỉ có một kẻ địch.
-  ShowShortcut: Hiện Phím Tắt Trên Thẻ
-  ShowShortcutDescription: Hiện Phím Tắt ở phía trên các thẻ trong tay.
+  ShowShortcut: Hiện {Gamepad:select true='Thứ Tự'false='Phím Tắt'} Trên Thẻ
+  ShowShortcutDescription: Bật tắt việc hiển thị {Gamepad:select true='số thứ tự của'false='phím
+    tắt phía trên'} các lá bài có trong tay.
   Enable: Bật
   Disable: Tắt
   XCostWarning: Cảnh cáo về Phí Sử Dụng X
@@ -358,6 +362,9 @@ Setting:
     SkipDialog: Tua Nhanh Hội Thoại (Nhấn Giữ)
     ShowEnemyMoveOrder: Hiện Thứ Tự Lượt Của Địch (Giữ)
     RebindMessage: Vui lòng nhấn phím tắt cho "{0}", nhấn ESC để hủy.
+    ButtonMapping: Đổi Cài Đặt Phím
+    OriginalButton: Cài Đặt Phím Gốc
+    GamepadRebindMessage: Xin nhấn nút để gán cho "{0}", bấm ESC để hủy
   Key: Điều Khiển
   Preference: Gameplay
   ShowCardOrderDescription: "Hiện hoặc ẩn số thứ tự của các thẻ trong chồng.\n\nChỉ\
@@ -411,6 +418,9 @@ Setting:
     Bật tùy chọn này sẽ luôn cho phép hiển thị cửa sổ chú thích rộng hơn.\nTùy thuộc\
     \ vào ngôn ngữ, cài đặt này có thể cải thiện lỗi văn bản chú thích bị tách thành\
     \ hai dòng."
+  TurboHighLevelHint: "Đặt chế tốc độ của \tChế Độ Tăng Tốc quá cao sẽ làm hỏng trải\
+    \ nghiệm đồ họa và âm thanh của trò chơi, chúng tôi khuyến nghị làm quen với trò\
+    \ chơi ở tốc độ chậm trước."
 History:
   Puzzles: '{0} {1} Nan Đề'
   Mana: Mana
@@ -447,6 +457,7 @@ Map:
   Select: Chọn Trùm
   Trade: Trao Đổi
   BattleAdvTest: Thử nghiệm
+  GamepadHint: Nhấn {0} để đóng bản đồ
 Chat:
   FraudRabbitStart1: Tôi có thông tin về kẻ chủ mưu, tôi sẽ cho bạn biết nếu bạn trả
     tôi tiền.
@@ -529,6 +540,9 @@ Chat:
   LongPaper: Đây là báo mà cô {0} đã đặt, xin hãy nhận lấy
   LongPlace: Nhà của bạn
   LongPaperPlayer: "???\nAi thèm mua thứ rác rưởi này?"
+  CardFraud: Phi Vụ Thành Công
+  Rin1.Cirno: Này bé, cái {0} đó của bé đang yêu quá! Thật muốn mang về quá đi!
+  Rin2.Cirno: Úi! Bé thật là tàn nhẫn quá đi~
 Reward:
   Skip: Bỏ Qua
   Headers:
@@ -585,6 +599,7 @@ ErrorChat:
   NoAbilityCardInHand: Trên tay đang không có lá Năng Lực nào mất rồi.
   Tired: Mình kiệt sức mất rồi.
   LowMagic: Ma Lực của Con Rối này không đủ
+  CantFraud: Mấy trò rẻ tiền đó không lừa được tôi đâu
 Debut:
   EirinChats:
   - Đừng có đứng chơi như thế, {0}
@@ -624,7 +639,8 @@ Cards:
   RemoveTips: Chọn một thẻ để Xóa Bỏ
   UpgradeDialog: Xác nhận Nâng Cấp?
   Size:  {0} lá
-  Show: Di chuột/nhấp chuột phải vào thẻ để xem thêm chi tiết.
+  Show: "{Gamepad:select true='Nhấn X khi đang chọn'false='Di chuột rồi nhấp chuột\
+    \ phải vào'} thẻ để xem thông tin chi tiết."
   Remove: Loại bỏ {0} thẻ ra khỏi thư viện.
   IsUpgraded: Lá Đã Nâng Cấp
   UnUpgradable: Không Thể Nâng Cấp
@@ -699,7 +715,7 @@ Tooltip:
     Name: Chương cuối
     Description: Sắp kết thúc rồi. Cố lên!
   Level:
-    Name: Bước {0}
+    Name: Màn {0}
     Description: Quá trình trong chương này của bạn
   DifficultyEasy:
     Name: 'Độ khó: Dễ'
@@ -718,23 +734,25 @@ Tooltip:
   DrawZone:
     Description: "Ở đầu lượt, bốc {0} lá từ đây.\nNếu chồng bài bốc trống, các lá\
       \ nằm trong chồng bài bỏ sẽ được trộn ngẫu nhiên thành một chồng bài bốc mới.\n\
-      \nNhấn vào đây để xem các lá hiện có trong chồng bài bốc, tuy nhiên đây không\
-      \ phải là thứ tự thực sự của chồng bài bốc."
+      \n{Gamepad:select true='Bấm A'false='Nhấp vào đây'} để xem các lá hiện có trong\
+      \ chồng bài bốc, tuy nhiên đây không phải là thứ tự thực sự của chồng bài bốc."
     Name: Chồng Bài Bốc
   DiscardZone:
     Name: Chồng Bài Bỏ
     Description: "Mỗi khi bạn bỏ 1 lá, nó sẽ được đưa vào đây.\nKhi mỗi lượt kết thúc,\
       \ tất cả các lá trên tay sẽ bị bỏ |d:(mà không kích hoạt hiệu ứng bỏ bài của\
-      \ chúng)|.\n\nNhấn vào đây để xem các lá hiện có trong chồng bài bỏ."
+      \ chúng)|.\n\n{Gamepad:select true='Bấm A'false='Nhấp vào đây'} để xem các lá\
+      \ hiện có trong chồng bài bỏ."
   ExileZone:
     Name: Khu Trục Xuất
-    Description: "Lá bị |Trục Xuất| sẽ được đưa vào đây.\n\nNhấn vào đây để xem các\
-      \ lá đã bị trục xuất trong trận đấu này."
+    Description: "Lá bị |Trục Xuất| sẽ được đưa vào đây.\n\n{Gamepad:select true='Bấm\
+      \ A'false='Nhấp vào đây'} để xem các lá đã bị trục xuất trong trận đấu này."
   EndTurn:
     Name: Kết Thúc Lượt
-    Description: "Nhấn để kết thúc lượt của bạn.\n\nCác lá bài còn lại trong tay sẽ\
-      \ bị bỏ |d:(mà không kích hoạt hiệu ứng bỏ bài)| \nTừng kẻ địch sẽ hành động\
-      \ dựa trên |Ý Định| của chúng, sau đó, bạn bốc {0} lá và bắt đầu lượt mới."
+    Description: "{Gamepad:select true='Bấm A'false='Nhấp'} để kết thúc lượt của bạn.\n\
+      \nCác lá bài còn lại trong tay sẽ bị bỏ |d:(mà không kích hoạt hiệu ứng bỏ bài)|\
+      \ \nTừng kẻ địch sẽ hành động dựa trên |Ý Định| của chúng, sau đó, bạn bốc {0}\
+      \ lá và bắt đầu lượt mới."
   BaseMana:
     Description: "Ở đầu lượt, bạn sẽ nhận số mana trùng với số mana trong |kho mana|\
       \ của bạn.\n|Kho mana| của bạn có thể được mở rộng bằng cách thu thập |Chứng\
@@ -750,7 +768,8 @@ Tooltip:
   GameSeed:
     Name: Seed
     Description: "Mỗi lượt chạy sẽ có 1 Seed ngẫu nhiên. Hai lượt chạy có Seed giống\
-      \ nhau sẽ giống y hệt nhau.\n\nNhấn để sao chép Seed vào bộ nhớ tạm."
+      \ nhau sẽ giống y hệt nhau.\n\n{Gamepad:select false='Nhấp chuột để sao chép\
+      \ Seed vào bộ nhớ tạm.'true=''}"
   EntityTitle:
     Character: ' Độc Quyền Thẻ'
     Neutral: Trung Lập
@@ -789,7 +808,7 @@ Tooltip:
   BriefHint:
     Name: Gợi Ý Ngắn Gọn
     Description: "Chỉ có gợi ý liên quan đến các cơ chế đặc trưng của game sẽ được\
-      \ hiện.\nTôi đã chơi các game tương tự, như Slay the Spire."
+      \ hiện.\nTôi đã chơi các game tương tự{Censor:select false=', như Slay the Spire'true=''}."
   DontShowHint:
     Name: Không Gợi Ý
     Description: "Không hiện mọi gợi ý.\nTôi đã chơi Touhou: Lost Branch of Legend\
@@ -801,15 +820,16 @@ BattleHint:
     \ thì bạn có thể chọn |Gợi Ý Ngắn Gọn| để chỉ hiện các gợi ý về các cơ chế đặc\
     \ trưng của trò chơi.\nCác gợi ý sau này cũng sẽ dựa trên lựa chọn này. Bạn có\
     \ thể điều chỉnh cài đặt về gợi ý ở bảng cài đặt bất cứ lúc nào bạn muốn."
-  Mana: "Nhấn chuột phải vào 1 thẻ để xem chi tiết của nó. (Hoạt động ở hầu hết các\
-    \ nơi mà bạn xem được thẻ trong game.)\nViệc chơi một lá bài sẽ tiêu hao mana.\
-    \ Chi phí của một lá bài được hiển thị ở góc trên bên phải của lá đó.\nCó 7 loại\
-    \ mana: Mana Đơn Sắc <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\"\
-    \ name=\"U\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"\
-    R\"><sprite=\"ManaSprite\" name=\"G\">, Mana Vô Sắc <sprite=\"ManaSprite\" name=\"\
-    C\"> và cuối cùng là Mana Đa Sắc <sprite=\"ManaSprite\" name=\"P\"> có thể được\
-    \ dùng để chi trả cho bất kì màu mana nào.\nChi phí chung ví dụ như <sprite=\"\
-    ManaSprite\" name=\"2\"> có thể được chi trả bằng 2 mana bất kì."
+  Mana: "{Gamepad:select true='Bấm X đi đang trỏ tới'false='Nhấp chuột phải vào'}\
+    \ 1 thẻ để xem chi tiết của nó. (Hoạt động ở hầu hết các nơi mà bạn xem được thẻ\
+    \ trong game.)\nViệc chơi một lá bài sẽ tiêu hao mana. Chi phí của một lá bài\
+    \ được hiển thị ở góc trên bên phải của lá đó.\nCó 7 loại mana: Mana Đơn Sắc <sprite=\"\
+    ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\"\
+    \ name=\"B\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"\
+    G\">, Mana Vô Sắc <sprite=\"ManaSprite\" name=\"C\"> và cuối cùng là Mana Đa Sắc\
+    \ <sprite=\"ManaSprite\" name=\"P\"> có thể được dùng để chi trả cho bất kì màu\
+    \ mana nào.\nChi phí chung ví dụ như <sprite=\"ManaSprite\" name=\"2\"> có thể\
+    \ được chi trả bằng 2 mana bất kì."
   Detailed: Hiện Gợi Ý Chi Tiết
   Brief: Hiện Gợi Ý Ngắn Gọn
   DontShow: Không Hiện Gợi Ý
@@ -819,10 +839,11 @@ BattleHint:
     \ được chuyển tới chồng bài bỏ. Khi người chơi kết thúc lượt của mình, tất cả\
     \ các lá còn lại trên tay cũng sẽ được đưa vào trong đó.\nCác thẻ mới sẽ được\
     \ bốc vào đầu lượt của người chơi."
-  ManaPanel: "Thanh mana hiển thị các mana bạn đang có.\nNhấn chuột trái vào 1 biểu\
-    \ tượng mana để chỉ định nó. Mana đã chỉ định sẽ được ưu tiên sử dụng.\nNhấn chuột\
-    \ phải vào 1 biểu tượng mana để chỉ định tất cả các mana có màu đó.\nMana sẽ được\
-    \ phục hồi vào đầu lượt của người chơi."
+  ManaPanel: "Thanh mana hiển thị các mana bạn đang có.\nChọn 1 biểu tượng mana để\
+    \ đưa vào hàng chờ sử dụng. Mana trong hàng chờ sẽ được ưu tiên tiêu thụ trước.\n\
+    {Gamepad:select true='Bấm X khi đang trỏ tới'false='Nhấp chuột phải vào'} 1 biểu\
+    \ tượng mana để chỉ định tất cả các mana có màu đó.\nMana sẽ được phục hồi vào\
+    \ đầu lượt của người chơi."
   BlockShield: "Trước khi nhận sát thương, hãy chơi 1 lá Phòng Thủ để nhận |Khiên|\
     \ và |s:Hộ Giáp|.\n|Khiên| và |s:Hộ Giáp| sẽ giảm lượng sát thương mà bạn phải\
     \ chịu.\n|Khiên| sẽ biến mất vào đầu lượt tiếp theo của người chơi, còn |s:Hộ\
@@ -864,7 +885,7 @@ MessageDialog:
   CannotRestoreEndedGameRun: Không Thể Khôi Phục Lượt Chạy Đã Kết Thúc
   CorruptedSaveData: Dữ liệu lưu bị lỗi
   CorruptedGameRunSaveData: Dữ liệu lượt chạy bị hư hỏng
-  CannotReenterStation: Không thể truy cập lại bước này
+  CannotReenterStation: Không thể tiến vào lại màn này
 Lifetime:
   TotalBp: Tổng Số Điểm Xanh<sprite="Point" name="Point">
   OldData: Dữ Liệu Phiên Bản Cũ <sprite="TextIcon" name="Info">
@@ -884,7 +905,7 @@ Credits:
   FK5: Lập trình / Chuyển động
   Jiejiezi: Đồ họa nhân vật & Minh họa
   NeetRudong: Đồ họa sự kiện
-  Sana: Minh họa nhân vật
+  Sana: Minh họa nhân vật & Giám sát
   Anima: Hoạt họa
   DG: Thảo luận nguyên mẫu
   Portuguese: Địa phương hóa tiếng Bồ Đào Nha
@@ -904,7 +925,6 @@ Credits:
   MW: Hoạt họa
   SignalE: Âm nhạc
   Zackary: Âm thanh
-  Kyu: Minh họa nhân vật & cảnh vật
   UnuseArt: Đồ họa chưa sử dụng
   Russian: Địa phương hóa tiếng Nga
   Spanish: Địa phương hóa tiếng Tây Ban Nha
@@ -921,6 +941,7 @@ Credits:
   German: Bản địa hóa tiếng Đức
   Ukrainian: Bản địa hóa tiếng Ukraina
   Hungarian: Bản địa hóa tiếng Hungary
+  Chara: Minh họa nhân vật
 Ultimate:
   ConsumePower: 'Tiêu Hao <sprite="Point" name="Power">: {0}'
   MaxPower: 'Tích Trữ Tối Đa: {0}'

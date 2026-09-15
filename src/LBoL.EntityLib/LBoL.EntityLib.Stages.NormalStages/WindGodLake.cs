@@ -49,6 +49,7 @@ public sealed class WindGodLake : NormalStageBase
 			"Remilia",
 			"Junko"
 		};
+		StoryFirstEliteId = "Doremy";
 		StoryBossId = "Sanae";
 		FirstAdventurePool = new UniqueRandomPool<Type>
 		{
@@ -59,12 +60,13 @@ public sealed class WindGodLake : NormalStageBase
 		AdventurePool = new UniqueRandomPool<Type>(fallback: true)
 		{
 			typeof(YorigamiSisters),
+			typeof(PrismriverChaos),
 			typeof(HatateInterview),
 			typeof(HinaCollect),
 			typeof(KogasaSpook),
 			typeof(KosuzuBookstore),
-			typeof(NarumiOfferCard),
-			typeof(NazrinDetect),
+			typeof(NarekoPuzzle),
+			typeof(NueUfo),
 			{
 				typeof(MedicinePoison),
 				1.2f
@@ -79,6 +81,10 @@ public sealed class WindGodLake : NormalStageBase
 			},
 			{
 				typeof(SatoriCounseling),
+				1.2f
+			},
+			{
+				typeof(NarumiOfferCard),
 				1.2f
 			}
 		};

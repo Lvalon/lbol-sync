@@ -11,7 +11,7 @@ public class InputDeviceManager : Singleton<InputDeviceManager>
 {
 	private static bool _gamepadEnabled;
 
-	public UnityEvent<InputDeviceType> onInputDeviceChanged;
+	public UnityEvent<InputDeviceType> onInputDeviceChanged = new UnityEvent<InputDeviceType>();
 
 	private bool _disableMouseInput;
 
@@ -27,7 +27,7 @@ public class InputDeviceManager : Singleton<InputDeviceManager>
 			{
 				foreach (Gamepad item in Gamepad.all)
 				{
-					InputSystem.DisableDevice(item);
+					_ = item;
 				}
 			}
 			else
@@ -43,9 +43,39 @@ public class InputDeviceManager : Singleton<InputDeviceManager>
 
 	public InputDeviceType CurrentInputDevice { get; private set; }
 
+	private static bool IsSteamDeckRuntime
+	{
+		get
+		{
+			if (PlatformHandlerRunner.Instance != null)
+			{
+				return PlatformHandlerRunner.Instance.PlatformHandler?.IsSteamDeck ?? false;
+			}
+			return false;
+		}
+	}
+
 	private void Awake()
 	{
 		GamepadEnabled = true;
+		RuntimeFormatter.SetBuiltinVariable("Gamepad", () => (CurrentInputDevice != InputDeviceType.Gamepad) ? "false" : "true");
+	}
+
+	private void Start()
+	{
+		if (CurrentInputDevice == InputDeviceType.None && IsSteamDeckRuntime)
+		{
+			SetCurrentInputDevice(InputDeviceType.Gamepad);
+			ApplyCursorVisibility(InputDeviceType.Gamepad);
+		}
+	}
+
+	private void Update()
+	{
+		if (IsSteamDeckRuntime && CurrentInputDevice != InputDeviceType.MouseAndKeyboard && Cursor.visible)
+		{
+			Cursor.visible = false;
+		}
 	}
 
 	private void OnEnable()
@@ -60,15 +90,23 @@ public class InputDeviceManager : Singleton<InputDeviceManager>
 
 	private void UpdateCurrentInputDevice(object obj, InputActionChange change)
 	{
-		if (change != InputActionChange.ActionPerformed)
+		if (change != InputActionChange.ActionPerformed || !(obj is InputAction { activeControl: not null } inputAction) || SteamDeckKeyboardHandler.IsInputBlocked)
 		{
 			return;
 		}
-		InputAction inputAction = obj as InputAction;
-		InputDeviceType deviceType = GetDeviceType(inputAction.activeControl.device);
-		if (deviceType == InputDeviceType.MouseAndKeyboard && _disableMouseInput)
+		InputDevice device = inputAction.activeControl.device;
+		InputDeviceType deviceType = GetDeviceType(device);
+		switch (deviceType)
 		{
+		case InputDeviceType.None:
+			ApplyCursorVisibility(InputDeviceType.None);
 			return;
+		case InputDeviceType.MouseAndKeyboard:
+			if (_disableMouseInput)
+			{
+				return;
+			}
+			break;
 		}
 		if (deviceType == CurrentInputDevice)
 		{
@@ -78,23 +116,40 @@ public class InputDeviceManager : Singleton<InputDeviceManager>
 			}
 			return;
 		}
-		if (!Cursor.visible && deviceType == InputDeviceType.MouseAndKeyboard)
+		if (!Cursor.visible && deviceType == InputDeviceType.MouseAndKeyboard && !IsSteamDeckRuntime)
 		{
-			Mouse.current.WarpCursorPosition(new Vector2(Screen.width / 2, Screen.height / 2));
+			Mouse.current?.WarpCursorPosition(new Vector2(Screen.width / 2, Screen.height / 2));
 		}
-		Cursor.visible = deviceType == InputDeviceType.MouseAndKeyboard;
+		ApplyCursorVisibility(deviceType);
 		if (deviceType == InputDeviceType.Gamepad && CurrentInputDevice == InputDeviceType.MouseAndKeyboard)
 		{
 			_disableMouseInput = true;
-			Mouse.current.WarpCursorPosition(Vector2.zero);
+			Mouse.current?.WarpCursorPosition(Vector2.zero);
 			StartCoroutine(EnableMouseInputCoroutine());
 		}
-		CurrentInputDevice = deviceType;
-		onInputDeviceChanged?.Invoke(CurrentInputDevice);
+		SetCurrentInputDevice(deviceType);
+	}
+
+	private static void ApplyCursorVisibility(InputDeviceType inputDevice)
+	{
+		Cursor.visible = inputDevice == InputDeviceType.MouseAndKeyboard;
+	}
+
+	private void SetCurrentInputDevice(InputDeviceType inputDevice)
+	{
+		if (CurrentInputDevice != inputDevice)
+		{
+			CurrentInputDevice = inputDevice;
+			onInputDeviceChanged.Invoke(CurrentInputDevice);
+		}
 	}
 
 	private InputDeviceType GetDeviceType(InputDevice device)
 	{
+		if (IsSteamDeckRuntime && device is Pointer)
+		{
+			return InputDeviceType.None;
+		}
 		if (device is Mouse || device is Keyboard)
 		{
 			return InputDeviceType.MouseAndKeyboard;

@@ -199,8 +199,8 @@ public class GapOptionsPanel : UiPanel<GapStation>
 		ShowCardsPanel upgradeCardPanel = UiManager.GetPanel<ShowCardsPanel>();
 		ShowCardsPayload payload = new ShowCardsPayload
 		{
-			Name = "Game.Deck".Localize(),
-			Description = "Cards.UpgradeTips".Localize(),
+			Name = "Game.Deck".LocalizeFormat(),
+			Description = "Cards.UpgradeTips".LocalizeFormat(),
 			Cards = _gapStation.GameRun.BaseDeck.Where((Card card) => card.CanUpgrade).ToList(),
 			CanCancel = true,
 			InteractionType = InteractionType.Upgrade,
@@ -257,9 +257,9 @@ public class GapOptionsPanel : UiPanel<GapStation>
 		ShowCardsPanel panel = UiManager.GetPanel<ShowCardsPanel>();
 		yield return panel.ShowAsync(new ShowCardsPayload
 		{
-			Name = "Game.Deck".Localize(),
-			Description = "Cards.RemoveTips".Localize(),
-			Cards = GameRun.BaseDeckWithoutUnremovable.ToList(),
+			Name = "Game.Deck".LocalizeFormat(),
+			Description = "Cards.RemoveTips".LocalizeFormat(),
+			Cards = GameRun.BaseDeckRemovable.ToList(),
 			CanCancel = true,
 			InteractionType = InteractionType.Remove
 		});

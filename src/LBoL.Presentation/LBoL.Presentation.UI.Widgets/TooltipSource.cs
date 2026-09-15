@@ -10,7 +10,7 @@ public abstract class TooltipSource : MonoBehaviour, IPointerEnterHandler, IEven
 {
 	protected int _id;
 
-	private bool _visible;
+	protected bool _visible;
 
 	public abstract RectTransform TargetRectTransform { get; }
 

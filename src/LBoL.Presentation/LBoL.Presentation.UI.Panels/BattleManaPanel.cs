@@ -25,100 +25,6 @@ namespace LBoL.Presentation.UI.Panels;
 
 public class BattleManaPanel : UiPanel
 {
-	private sealed class ConsumingManaWidgets
-	{
-		public ConsumingMana Value { get; }
-
-		public List<BattleManaWidget> UnpooledWidgets { get; }
-
-		public List<BattleManaWidget> PooledWidgets { get; }
-
-		public ConsumingManaWidgets(ConsumingMana value, List<BattleManaWidget> unpooled, List<BattleManaWidget> pooled)
-		{
-			Value = value;
-			UnpooledWidgets = unpooled;
-			PooledWidgets = pooled;
-		}
-
-		public override string ToString()
-		{
-			ManaGroup manaGroup = MergeWidgetsMana(UnpooledWidgets);
-			ManaGroup manaGroup2 = MergeWidgetsMana(PooledWidgets);
-			ManaGroup manaGroup3 = manaGroup;
-			ManaGroup manaGroup4 = manaGroup2;
-			if (manaGroup3 != Value.Unpooled || manaGroup4 != Value.Pooled)
-			{
-				return $"{Value}(actually {manaGroup3}+{manaGroup4})";
-			}
-			return Value.ToString();
-			static ManaGroup MergeWidgetsMana(IEnumerable<BattleManaWidget> widgets)
-			{
-				ManaGroup empty = ManaGroup.Empty;
-				foreach (BattleManaWidget widget in widgets)
-				{
-					empty[widget.ManaColor] += widget.Amount;
-				}
-				return empty;
-			}
-		}
-	}
-
-	private sealed class CardCostSnapshot
-	{
-		public Card Card { get; }
-
-		public bool IsXCost { get; }
-
-		public ManaGroup Cost { get; }
-
-		public ManaGroup? KickerTotalCost { get; }
-
-		public bool KickerPaying { get; set; }
-
-		public bool IsPseudoEmpty
-		{
-			get
-			{
-				if (!IsXCost)
-				{
-					return Cost.IsEmpty;
-				}
-				return false;
-			}
-		}
-
-		public CardCostSnapshot(Card card)
-		{
-			Card = card;
-			if (card.IsXCost)
-			{
-				IsXCost = true;
-				Cost = card.XCostRequiredMana;
-			}
-			else
-			{
-				Cost = card.Cost;
-			}
-			if (card.HasKicker)
-			{
-				KickerTotalCost = card.KickerTotalCost;
-			}
-			else
-			{
-				KickerTotalCost = null;
-			}
-		}
-
-		public override string ToString()
-		{
-			if (!IsXCost)
-			{
-				return "CardCost: " + Cost.ToString();
-			}
-			return "CardCost: X";
-		}
-	}
-
 	private sealed class ManaCollection
 	{
 		private readonly BattleManaPanel _parent;
@@ -802,6 +708,112 @@ public class BattleManaPanel : UiPanel
 		}
 	}
 
+	private sealed class ConsumingManaWidgets
+	{
+		public ConsumingMana Value { get; }
+
+		public List<BattleManaWidget> UnpooledWidgets { get; }
+
+		public List<BattleManaWidget> PooledWidgets { get; }
+
+		public ConsumingManaWidgets(ConsumingMana value, List<BattleManaWidget> unpooled, List<BattleManaWidget> pooled)
+		{
+			Value = value;
+			UnpooledWidgets = unpooled;
+			PooledWidgets = pooled;
+		}
+
+		public override string ToString()
+		{
+			ManaGroup manaGroup = MergeWidgetsMana(UnpooledWidgets);
+			ManaGroup manaGroup2 = MergeWidgetsMana(PooledWidgets);
+			ManaGroup manaGroup3 = manaGroup;
+			ManaGroup manaGroup4 = manaGroup2;
+			if (manaGroup3 != Value.Unpooled || manaGroup4 != Value.Pooled)
+			{
+				return $"{Value}(actually {manaGroup3}+{manaGroup4})";
+			}
+			return Value.ToString();
+			static ManaGroup MergeWidgetsMana(IEnumerable<BattleManaWidget> widgets)
+			{
+				ManaGroup empty = ManaGroup.Empty;
+				foreach (BattleManaWidget widget in widgets)
+				{
+					empty[widget.ManaColor] += widget.Amount;
+				}
+				return empty;
+			}
+		}
+	}
+
+	private sealed class CardCostSnapshot
+	{
+		public Card Card { get; }
+
+		public bool IsXCost { get; }
+
+		public ManaGroup Cost { get; }
+
+		public ManaGroup? KickerTotalCost { get; }
+
+		public bool KickerPaying { get; set; }
+
+		public bool IsPseudoEmpty
+		{
+			get
+			{
+				if (!IsXCost)
+				{
+					return Cost.IsEmpty;
+				}
+				return false;
+			}
+		}
+
+		public CardCostSnapshot(Card card)
+		{
+			Card = card;
+			if (card.IsXCost)
+			{
+				IsXCost = true;
+				Cost = card.XCostRequiredMana;
+			}
+			else
+			{
+				Cost = card.Cost;
+			}
+			if (card.HasKicker)
+			{
+				KickerTotalCost = card.KickerTotalCost;
+			}
+			else
+			{
+				KickerTotalCost = null;
+			}
+		}
+
+		public override string ToString()
+		{
+			if (!IsXCost)
+			{
+				return "CardCost: " + Cost.ToString();
+			}
+			return "CardCost: X";
+		}
+	}
+
+	private ManaCollection _unpooledCollection;
+
+	private ManaCollection _pooledCollection;
+
+	private int _currentManaIndex;
+
+	[Header("Gamepad")]
+	[SerializeField]
+	private GamepadButtonTip gamepadBaseManaTip;
+
+	private Action quickSelectBaseManaAfterClickAction;
+
 	[SerializeField]
 	private BattleManaWidget battleManaTemplate;
 
@@ -876,18 +888,6 @@ public class BattleManaPanel : UiPanel
 	private bool _showKickerPrefer;
 
 	private bool _poolBgActive;
-
-	private ManaCollection _unpooledCollection;
-
-	private ManaCollection _pooledCollection;
-
-	private int _currentManaIndex;
-
-	[Header("Gamepad")]
-	[SerializeField]
-	private GamepadButtonTip gamepadBaseManaTip;
-
-	private Action quickSelectBaseManaAfterClickAction;
 
 	public override PanelLayer Layer => PanelLayer.Base;
 
@@ -1148,6 +1148,201 @@ public class BattleManaPanel : UiPanel
 			pooledPayment += xCostFromPooled;
 		}
 		return any == 0;
+	}
+
+	private void InitCollections()
+	{
+		_unpooledCollection = new ManaCollection(this, pooled: false, new Vector2(unpooledX, unpooledY), new Vector2(0f, unpooledDeltaY), new Vector2(0f, highlightDeltaY), new Vector2(0f, pendingUseDeltaY));
+		_pooledCollection = new ManaCollection(this, pooled: true, new Vector2(pooledX, pooledY), new Vector2(0f, pooledDeltaY), new Vector2(0f, highlightDeltaY), new Vector2(0f, pendingUseDeltaY));
+	}
+
+	private BattleManaWidget CreateManaWidget(ManaColor color, bool pooled, int amount, BattleManaStatus status, Vector2 fromPosition, Vector2? toPosition = null)
+	{
+		BattleManaWidget battleManaWidget = CreateInactiveManaWidget(color, pooled, amount);
+		battleManaWidget.Appear(status, fromPosition, toPosition);
+		return battleManaWidget;
+	}
+
+	private BattleManaWidget CreateInactiveManaWidget(ManaColor color, bool pooled, int amount)
+	{
+		int num = ++_currentManaIndex;
+		BattleManaWidget battleManaWidget = _manaWidgetPoolTable[color].Get();
+		battleManaWidget.gameObject.name = ((amount > 1) ? $"Mana [{num}]: {color.ToShortName()} (x{amount})" : $"Mana [{num}]: {color.ToShortName()}");
+		battleManaWidget.Reinit(pooled);
+		battleManaWidget.Amount = amount;
+		battleManaWidget.Index = num;
+		return battleManaWidget;
+	}
+
+	private void ReleaseManaWidget(BattleManaWidget widget)
+	{
+		_manaWidgetPoolTable[widget.ManaColor].Release(widget);
+	}
+
+	private void DisappearAndReleaseManaWidget(BattleManaWidget widget)
+	{
+		widget.Disappear(() =>
+		{
+			ReleaseManaWidget(widget);
+		});
+	}
+
+	private void DisappearAndReleaseManaWidget(BattleManaWidget widget, Vector2 toPosition)
+	{
+		widget.Disappear(toPosition, () =>
+		{
+			ReleaseManaWidget(widget);
+		});
+	}
+
+	private void DisappearAndReleaseManaWidget(BattleManaWidget widget, Vector2 toPosition, bool pooled)
+	{
+		widget.Disappear(toPosition, pooled, () =>
+		{
+			ReleaseManaWidget(widget);
+		});
+	}
+
+	private void ConsumeAndReleaseManaWidget(BattleManaWidget widget)
+	{
+		widget.Consume(() =>
+		{
+			ReleaseManaWidget(widget);
+		});
+	}
+
+	private List<BattleManaWidget> CreateManaWidgetList()
+	{
+		return _manaListPool.Get();
+	}
+
+	private void ReleaseManaWidgetList(List<BattleManaWidget> list)
+	{
+		_manaListPool.Release(list);
+	}
+
+	private void ClearWidgetList(List<BattleManaWidget> list, bool transition)
+	{
+		foreach (BattleManaWidget item in list)
+		{
+			if (transition)
+			{
+				DisappearAndReleaseManaWidget(item);
+			}
+			else
+			{
+				ReleaseManaWidget(item);
+			}
+		}
+		list.Clear();
+	}
+
+	private void ResetAllManas(ManaGroup unpooled, ManaGroup pooled, bool transition = true)
+	{
+		_unpooledCollection.ResetAllManas(unpooled, transition);
+		_pooledCollection.ResetAllManas(pooled, transition);
+		foreach (ConsumingManaWidgets item in _consumingDeque)
+		{
+			foreach (BattleManaWidget pooledWidget in item.PooledWidgets)
+			{
+				DisappearAndReleaseManaWidget(pooledWidget);
+			}
+			foreach (BattleManaWidget unpooledWidget in item.UnpooledWidgets)
+			{
+				DisappearAndReleaseManaWidget(unpooledWidget);
+			}
+			ReleaseManaWidgetList(item.PooledWidgets);
+			ReleaseManaWidgetList(item.UnpooledWidgets);
+		}
+		_consumingDeque.Clear();
+		UpdateHighlightManaForCard();
+		UpdateAmountText();
+		SetPoolBgActive(!_pooledCollection.TotalMana.IsEmpty);
+	}
+
+	public void QuickSelectBaseManaByGamepad()
+	{
+		BattleManaWidget battleManaWidget = null;
+		if (_unpooledCollection.TotalMana.Amount > 0)
+		{
+			if (_unpooledCollection.NormalWidgets.Count > 0)
+			{
+				battleManaWidget = _unpooledCollection.NormalWidgets[0];
+			}
+			else if (_unpooledCollection.HighlightWidgets.Count > 0)
+			{
+				battleManaWidget = _unpooledCollection.HighlightWidgets[0];
+			}
+		}
+		else if (_pooledCollection.TotalMana.Amount > 0)
+		{
+			if (_pooledCollection.NormalWidgets.Count > 0)
+			{
+				battleManaWidget = _pooledCollection.NormalWidgets[0];
+			}
+			else if (_pooledCollection.HighlightWidgets.Count > 0)
+			{
+				battleManaWidget = _pooledCollection.HighlightWidgets[0];
+			}
+		}
+		if (!(battleManaWidget == null))
+		{
+			EventSystem.current.SetSelectedGameObject(battleManaWidget.gameObject);
+		}
+	}
+
+	private void QuickSelectBaseManaAfterClick(BattleManaWidget widget, bool rightClick)
+	{
+		ManaCollection targetPool = _unpooledCollection;
+		int targetIndex = -1;
+		if (widget.IsPooled)
+		{
+			targetPool = _pooledCollection;
+		}
+		else
+		{
+			targetPool = _unpooledCollection;
+		}
+		int num = targetPool.NormalWidgets.IndexOf(widget);
+		if (num < 0)
+		{
+			quickSelectBaseManaAfterClickAction = QuickSelectBaseManaByGamepad;
+		}
+		else
+		{
+			targetIndex = num;
+			quickSelectBaseManaAfterClickAction = () =>
+			{
+				if (targetPool.NormalWidgets.Count > targetIndex)
+				{
+					EventSystem.current.SetSelectedGameObject(targetPool.NormalWidgets[targetIndex].gameObject);
+				}
+				else if (targetPool.NormalWidgets.Count > 0)
+				{
+					EventSystem.current.SetSelectedGameObject(targetPool.NormalWidgets[targetPool.NormalWidgets.Count - 1].gameObject);
+				}
+				else
+				{
+					QuickSelectBaseManaByGamepad();
+				}
+			};
+		}
+		if (quickSelectBaseManaAfterClickAction != null)
+		{
+			StartCoroutine(CoQuickSelectNextBaseMana());
+		}
+	}
+
+	private IEnumerator CoQuickSelectNextBaseMana()
+	{
+		yield return null;
+		quickSelectBaseManaAfterClickAction?.Invoke();
+		quickSelectBaseManaAfterClickAction = null;
+	}
+
+	public void SetGamepadTipActive(bool active)
+	{
+		gamepadBaseManaTip.gameObject.SetActive(active);
 	}
 
 	private Vector3 GetTargetCenterWorldPosition(BattleManaWidget widget)
@@ -1826,200 +2021,5 @@ public class BattleManaPanel : UiPanel
 			ResetAllManas(Battle.BattleMana, ManaGroup.Empty);
 		}
 		RefreshCardsEdge();
-	}
-
-	private void InitCollections()
-	{
-		_unpooledCollection = new ManaCollection(this, pooled: false, new Vector2(unpooledX, unpooledY), new Vector2(0f, unpooledDeltaY), new Vector2(0f, highlightDeltaY), new Vector2(0f, pendingUseDeltaY));
-		_pooledCollection = new ManaCollection(this, pooled: true, new Vector2(pooledX, pooledY), new Vector2(0f, pooledDeltaY), new Vector2(0f, highlightDeltaY), new Vector2(0f, pendingUseDeltaY));
-	}
-
-	private BattleManaWidget CreateManaWidget(ManaColor color, bool pooled, int amount, BattleManaStatus status, Vector2 fromPosition, Vector2? toPosition = null)
-	{
-		BattleManaWidget battleManaWidget = CreateInactiveManaWidget(color, pooled, amount);
-		battleManaWidget.Appear(status, fromPosition, toPosition);
-		return battleManaWidget;
-	}
-
-	private BattleManaWidget CreateInactiveManaWidget(ManaColor color, bool pooled, int amount)
-	{
-		int num = ++_currentManaIndex;
-		BattleManaWidget battleManaWidget = _manaWidgetPoolTable[color].Get();
-		battleManaWidget.gameObject.name = ((amount > 1) ? $"Mana [{num}]: {color.ToShortName()} (x{amount})" : $"Mana [{num}]: {color.ToShortName()}");
-		battleManaWidget.Reinit(pooled);
-		battleManaWidget.Amount = amount;
-		battleManaWidget.Index = num;
-		return battleManaWidget;
-	}
-
-	private void ReleaseManaWidget(BattleManaWidget widget)
-	{
-		_manaWidgetPoolTable[widget.ManaColor].Release(widget);
-	}
-
-	private void DisappearAndReleaseManaWidget(BattleManaWidget widget)
-	{
-		widget.Disappear(() =>
-		{
-			ReleaseManaWidget(widget);
-		});
-	}
-
-	private void DisappearAndReleaseManaWidget(BattleManaWidget widget, Vector2 toPosition)
-	{
-		widget.Disappear(toPosition, () =>
-		{
-			ReleaseManaWidget(widget);
-		});
-	}
-
-	private void DisappearAndReleaseManaWidget(BattleManaWidget widget, Vector2 toPosition, bool pooled)
-	{
-		widget.Disappear(toPosition, pooled, () =>
-		{
-			ReleaseManaWidget(widget);
-		});
-	}
-
-	private void ConsumeAndReleaseManaWidget(BattleManaWidget widget)
-	{
-		widget.Consume(() =>
-		{
-			ReleaseManaWidget(widget);
-		});
-	}
-
-	private List<BattleManaWidget> CreateManaWidgetList()
-	{
-		return _manaListPool.Get();
-	}
-
-	private void ReleaseManaWidgetList(List<BattleManaWidget> list)
-	{
-		_manaListPool.Release(list);
-	}
-
-	private void ClearWidgetList(List<BattleManaWidget> list, bool transition)
-	{
-		foreach (BattleManaWidget item in list)
-		{
-			if (transition)
-			{
-				DisappearAndReleaseManaWidget(item);
-			}
-			else
-			{
-				ReleaseManaWidget(item);
-			}
-		}
-		list.Clear();
-	}
-
-	private void ResetAllManas(ManaGroup unpooled, ManaGroup pooled, bool transition = true)
-	{
-		_unpooledCollection.ResetAllManas(unpooled, transition);
-		_pooledCollection.ResetAllManas(pooled, transition);
-		foreach (ConsumingManaWidgets item in _consumingDeque)
-		{
-			foreach (BattleManaWidget pooledWidget in item.PooledWidgets)
-			{
-				DisappearAndReleaseManaWidget(pooledWidget);
-			}
-			foreach (BattleManaWidget unpooledWidget in item.UnpooledWidgets)
-			{
-				DisappearAndReleaseManaWidget(unpooledWidget);
-			}
-			ReleaseManaWidgetList(item.PooledWidgets);
-			ReleaseManaWidgetList(item.UnpooledWidgets);
-		}
-		_consumingDeque.Clear();
-		UpdateHighlightManaForCard();
-		UpdateAmountText();
-		SetPoolBgActive(!_pooledCollection.TotalMana.IsEmpty);
-	}
-
-	public void QuickSelectBaseManaByGamepad()
-	{
-		BattleManaWidget battleManaWidget = null;
-		if (_unpooledCollection.TotalMana.Amount > 0)
-		{
-			if (_unpooledCollection.NormalWidgets.Count > 0)
-			{
-				battleManaWidget = _unpooledCollection.NormalWidgets[0];
-			}
-			else if (_unpooledCollection.HighlightWidgets.Count > 0)
-			{
-				battleManaWidget = _unpooledCollection.HighlightWidgets[0];
-			}
-		}
-		else if (_pooledCollection.TotalMana.Amount > 0)
-		{
-			if (_pooledCollection.NormalWidgets.Count > 0)
-			{
-				battleManaWidget = _pooledCollection.NormalWidgets[0];
-			}
-			else if (_pooledCollection.HighlightWidgets.Count > 0)
-			{
-				battleManaWidget = _pooledCollection.HighlightWidgets[0];
-			}
-		}
-		if (!(battleManaWidget == null))
-		{
-			EventSystem.current.SetSelectedGameObject(battleManaWidget.gameObject);
-		}
-	}
-
-	private void QuickSelectBaseManaAfterClick(BattleManaWidget widget, bool rightClick)
-	{
-		ManaCollection targetPool = _unpooledCollection;
-		int targetIndex = -1;
-		if (widget.IsPooled)
-		{
-			targetPool = _pooledCollection;
-		}
-		else
-		{
-			targetPool = _unpooledCollection;
-		}
-		int num = targetPool.NormalWidgets.IndexOf(widget);
-		if (num < 0)
-		{
-			quickSelectBaseManaAfterClickAction = QuickSelectBaseManaByGamepad;
-		}
-		else
-		{
-			targetIndex = num;
-			quickSelectBaseManaAfterClickAction = () =>
-			{
-				if (targetPool.NormalWidgets.Count > targetIndex)
-				{
-					EventSystem.current.SetSelectedGameObject(targetPool.NormalWidgets[targetIndex].gameObject);
-				}
-				else if (targetPool.NormalWidgets.Count > 0)
-				{
-					EventSystem.current.SetSelectedGameObject(targetPool.NormalWidgets[targetPool.NormalWidgets.Count - 1].gameObject);
-				}
-				else
-				{
-					QuickSelectBaseManaByGamepad();
-				}
-			};
-		}
-		if (quickSelectBaseManaAfterClickAction != null)
-		{
-			StartCoroutine(CoQuickSelectNextBaseMana());
-		}
-	}
-
-	private IEnumerator CoQuickSelectNextBaseMana()
-	{
-		yield return null;
-		quickSelectBaseManaAfterClickAction?.Invoke();
-		quickSelectBaseManaAfterClickAction = null;
-	}
-
-	public void SetGamepadTipActive(bool active)
-	{
-		gamepadBaseManaTip.gameObject.SetActive(active);
 	}
 }

@@ -106,16 +106,12 @@ title: Yes1
 <<else>>
     <<crossfadeAdventureImage "/Yes1Blue" 0.2 1>>
 <<endif>>
-<<if getPlayerId() == "Marisa">>
-    <<lPlayerName>>
-    "Yeah, more exhibits! Though, shouldn't you be even stronger since you have so many exhibits?" #line:036a534
-<<elseif getPlayerId() == "Sakuya">>
-    <<lPlayerName>>
-    "Thank you, Miss Reisen. Would you like to pursue the culprit with me?" #line:055861b
-<<else>>
-    <<lPlayerName>>
-    "Thanks a lot. But why aren't you going after the culprit yourself?" #line:006b66b
-<<endif>>
+<<lPlayerName>>
+"Thanks a lot. But why aren't you going after the culprit yourself?" #line:006b66b
+// as Marisa: "Yeah, more exhibits! Though, shouldn't you be even stronger since you have so many exhibits?"
+// as Sakuya: "Thank you, Miss Reisen. Would you like to pursue the culprit with me?"
+// as Cirno: "Thanks! You're such a nice person!"
+// as Koishi: "Thanks! I'll take good care of it."
 <<wait 0.2>>
 <<crossfadeAdventureImage "/FaceYes1" 0.2 2>>
 <<lEnemyName Reisen>>
@@ -133,6 +129,10 @@ title: No1
 <<endif>>
 <<lPlayerName>>
 "It's alright. It's a piece of cake for me." #line:005e158
+// as Marisa: "No thanks. I've got more than enough even without that."
+// as Sakuya: "No thanks. I've had enough."
+// as Cirno: "I don't need that stuff at all!"
+// as Koishi: "No—"
 <<wait 0.2>>
 <<crossfadeAdventureImage "/FaceNo1" 0.2 2>>
 <<lEnemyName Reisen>>

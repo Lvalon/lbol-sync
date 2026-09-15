@@ -28,17 +28,6 @@ namespace LBoL.Presentation.UI.Panels;
 
 public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandler, IPointerUpHandler, IPointerEnterHandler, IPointerExitHandler
 {
-	public enum InteractionStatus
-	{
-		Inactive,
-		Normal,
-		CardSelected,
-		CardTargetSelecting,
-		CardUsingConfirming,
-		UsTargetSelecting,
-		DollTargetSelecting
-	}
-
 	private abstract class RequestEntry
 	{
 		private readonly WeakReference<PlayBoard> _playBoard = new WeakReference<PlayBoard>(null);
@@ -95,7 +84,11 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		{
 			if (isCommitting && _originalCost != _card.Cost)
 			{
-				PlayBoard.ShowErrorChat(PlayBoard._cardCostChanged);
+				PlayBoard playBoard = PlayBoard;
+				if (playBoard != null)
+				{
+					playBoard.ShowErrorChat("ErrorChat.CardCostChanged".LocalizeWithChar(playBoard.GameRun));
+				}
 				return false;
 			}
 			return PlayBoard.UseCardVerify(_card, _selector, _consumingMana, isCommitting);
@@ -224,6 +217,33 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		}
 	}
 
+	public enum InteractionStatus
+	{
+		Inactive,
+		Normal,
+		CardSelected,
+		CardTargetSelecting,
+		CardUsingConfirming,
+		UsTargetSelecting,
+		DollTargetSelecting
+	}
+
+	private IObjectPool<Transform> _manaConsumeEffectPool;
+
+	private IObjectPool<Transform> _manaLoseEffectPool;
+
+	private IObjectPool<ManaFlyEffect> _manaFlyEffectPool;
+
+	private readonly PriorityQueue<Action, float> _effectTimeoutActionQueue = new PriorityQueue<Action, float>();
+
+	private readonly HashSet<Selectable> _unitSelectableSet = new HashSet<Selectable>();
+
+	private readonly Dictionary<Selectable, bool> _unitSelectableInteractableBeforeBlock = new Dictionary<Selectable, bool>();
+
+	private bool _unitGamepadSelectionBlocked;
+
+	private readonly Queue<RequestEntry> _requests = new Queue<RequestEntry>();
+
 	[SerializeField]
 	private CardUi cardUi;
 
@@ -256,29 +276,29 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 	private const float CardHalfHeight = 259f;
 
-	private string _cardNotInHand;
+	private const string K_CardNotInHand = "CardNotInHand";
 
-	private string _cardCostChanged;
+	private const string K_CardCostChanged = "CardCostChanged";
 
-	private string _usUsedThisBattle;
+	private const string K_UsUsedThisBattle = "UsUsedThisBattle";
 
-	private string _usUsedThisTurn;
+	private const string K_UsUsedThisTurn = "UsUsedThisTurn";
 
-	private string _targetAlreadyDead;
+	private const string K_TargetAlreadyDead = "TargetAlreadyDead";
 
-	private string _moneyNotEnough;
+	private const string K_MoneyNotEnough = "MoneyNotEnough";
 
-	private string _lowMana;
+	private const string K_LowMana = "LowMana";
 
-	private string _lowPower;
+	private const string K_LowPower = "LowPower";
 
-	private string _lowMagic;
+	private const string K_LowMagic = "LowMagic";
 
-	private string _lowLoyalty;
+	private const string K_LowLoyalty = "LowLoyalty";
 
-	private string _handFull;
+	private const string K_HandFull = "HandFull";
 
-	private string _emptyDraw;
+	private const string K_EmptyDraw = "EmptyDraw";
 
 	private float _pointerX;
 
@@ -306,15 +326,14 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 	private bool _isTempLockedFromMinimize;
 
-	private IObjectPool<Transform> _manaConsumeEffectPool;
-
-	private IObjectPool<Transform> _manaLoseEffectPool;
-
-	private IObjectPool<ManaFlyEffect> _manaFlyEffectPool;
-
-	private readonly PriorityQueue<Action, float> _effectTimeoutActionQueue = new PriorityQueue<Action, float>();
-
-	private readonly Queue<RequestEntry> _requests = new Queue<RequestEntry>();
+	public bool IsTargetSelecting
+	{
+		get
+		{
+			InteractionStatus status = _status;
+			return status == InteractionStatus.CardTargetSelecting || status == InteractionStatus.UsTargetSelecting || status == InteractionStatus.DollTargetSelecting;
+		}
+	}
 
 	public override PanelLayer Layer => PanelLayer.Base;
 
@@ -339,6 +358,699 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		}
 	}
 
+	private void InitEffects()
+	{
+		_manaConsumeEffectPool = CreateEffectPool(manaConsumeEffect, 3f, (Transform g) =>
+		{
+			_manaConsumeEffectPool.Release(g);
+		});
+		_manaLoseEffectPool = CreateEffectPool(manaLoseEffect, 1f, (Transform g) =>
+		{
+			_manaLoseEffectPool.Release(g);
+		});
+		_manaFlyEffectPool = CreateEffectPool(manaFlyEffect, 1f, (ManaFlyEffect g) =>
+		{
+			_manaFlyEffectPool.Release(g);
+		});
+		RecycleEffectsAsync();
+	}
+
+	private ObjectPool<T> CreateEffectPool<T>(T template, float duration, Action<T> releaseAction) where T : Component
+	{
+		return new ObjectPool<T>(() => UnityEngine.Object.Instantiate(template, effectLayer, worldPositionStays: false), (T g) =>
+		{
+			g.gameObject.SetActive(value: true);
+			_effectTimeoutActionQueue.Enqueue(() =>
+			{
+				releaseAction(g);
+			}, Time.time + duration);
+		}, (T g) =>
+		{
+			if ((bool)g)
+			{
+				g.gameObject.SetActive(value: false);
+			}
+		}, UnityEngine.Object.Destroy);
+	}
+
+	private async UniTaskVoid RecycleEffectsAsync()
+	{
+		while (true)
+		{
+			if (_effectTimeoutActionQueue.TryPeek(out var element, out var priority))
+			{
+				if (priority < Time.time)
+				{
+					_effectTimeoutActionQueue.Dequeue();
+					element();
+				}
+				else
+				{
+					await UniTask.Yield();
+				}
+			}
+			else
+			{
+				await UniTask.Yield();
+			}
+		}
+	}
+
+	public float PlayManaGainEffect(ManaColor color, Vector3? fromPosition, Vector3 toPosition)
+	{
+		_manaConsumeEffectPool.Get().position = toPosition;
+		AudioManager.PlayUi("ManaGain");
+		if (fromPosition.HasValue)
+		{
+			Vector3 valueOrDefault = fromPosition.GetValueOrDefault();
+			ManaFlyEffect manaFlyEffect = _manaFlyEffectPool.Get();
+			manaFlyEffect.SetColor(color);
+			Vector3 vector = effectLayer.InverseTransformPoint(valueOrDefault);
+			Vector3 vector2 = effectLayer.InverseTransformPoint(toPosition);
+			manaFlyEffect.transform.localPosition = vector;
+			Vector3 vector3 = Vector3.Lerp(vector, vector2, 0.3f) - new Vector3(100f, 0f);
+			Vector3[] path = new Vector3[2] { vector3, vector2 };
+			manaFlyEffect.transform.DOLocalPath(path, 0.3f, PathType.CatmullRom).SetEase(Ease.OutSine).SetUpdate(isIndependentUpdate: true);
+			AudioManager.PlayUi("ManaFly");
+		}
+		return 0.2f;
+	}
+
+	public float PlayManaConsumeEffect(ManaColor color, Vector3 fromPosition, Vector3? toPosition)
+	{
+		_manaConsumeEffectPool.Get().position = fromPosition;
+		AudioManager.PlayUi("ManaConsume");
+		if (toPosition.HasValue)
+		{
+			Vector3 valueOrDefault = toPosition.GetValueOrDefault();
+			ManaFlyEffect manaFlyEffect = _manaFlyEffectPool.Get();
+			manaFlyEffect.SetColor(color);
+			Vector3 vector = effectLayer.InverseTransformPoint(fromPosition);
+			Vector3 vector2 = effectLayer.InverseTransformPoint(valueOrDefault);
+			vector2 += new Vector3(220f, 330f);
+			manaFlyEffect.transform.localPosition = vector;
+			Vector3 vector3 = Vector3.Lerp(vector, vector2, 0.5f) - new Vector3(0f, 100f);
+			Vector3[] path = new Vector3[2] { vector3, vector2 };
+			manaFlyEffect.transform.DOLocalPath(path, 0.3f, PathType.CatmullRom).SetEase(Ease.OutQuad).SetUpdate(isIndependentUpdate: true);
+			AudioManager.PlayUi("ManaFly");
+		}
+		return 0.2f;
+	}
+
+	public float PlayManaLoseEffect(ManaColor color, Vector3 fromPosition, Vector3? toPosition)
+	{
+		_manaLoseEffectPool.Get().position = fromPosition;
+		AudioManager.PlayUi("ManaLose");
+		if (toPosition.HasValue)
+		{
+			Vector3 valueOrDefault = toPosition.GetValueOrDefault();
+			ManaFlyEffect manaFlyEffect = _manaFlyEffectPool.Get();
+			manaFlyEffect.SetColor(color);
+			Vector3 vector = effectLayer.InverseTransformPoint(fromPosition);
+			Vector3 vector2 = effectLayer.InverseTransformPoint(valueOrDefault);
+			manaFlyEffect.transform.localPosition = vector;
+			Vector3 vector3 = Vector3.Lerp(vector, vector2, 0.5f) - new Vector3(0f, 100f);
+			Vector3[] path = new Vector3[2] { vector3, vector2 };
+			manaFlyEffect.transform.DOLocalPath(path, 0.3f, PathType.CatmullRom).SetUpdate(isIndependentUpdate: true);
+			AudioManager.PlayUi("ManaFly");
+		}
+		return 0.2f;
+	}
+
+	private void OnEnable()
+	{
+		InputSystem.onActionChange += OnActionChange;
+		Singleton<GamepadNavigationManager>.Instance.OnPanelUpdate.AddListener(OnPanelUpdate);
+	}
+
+	private void OnDisable()
+	{
+		InputSystem.onActionChange -= OnActionChange;
+		Singleton<GamepadNavigationManager>.Instance?.OnPanelUpdate.RemoveListener(OnPanelUpdate);
+	}
+
+	public override void OnInputDeviceChanged(InputDeviceType type)
+	{
+		base.OnInputDeviceChanged(type);
+		switch (type)
+		{
+		case InputDeviceType.Gamepad:
+			if (Singleton<GamepadNavigationManager>.Instance.GetTopPanel() != "MessageDialog")
+			{
+				CancelTargetSelecting();
+			}
+			break;
+		case InputDeviceType.MouseAndKeyboard:
+		{
+			CancelTargetSelecting();
+			int? hoveringIndex = _hoveringIndex;
+			if (hoveringIndex.HasValue)
+			{
+				hoveringIndex.GetValueOrDefault();
+				EndHoveringCard();
+			}
+			break;
+		}
+		}
+	}
+
+	private void OnPanelUpdate()
+	{
+		string topPanel = Singleton<GamepadNavigationManager>.Instance.GetTopPanel();
+		if (topPanel != "MessageDialog" && topPanel != "INVALID_PANEL")
+		{
+			CancelTargetSelecting();
+			int? hoveringIndex = _hoveringIndex;
+			if (hoveringIndex.HasValue)
+			{
+				hoveringIndex.GetValueOrDefault();
+				EndHoveringCard();
+			}
+		}
+	}
+
+	private void OnActionChange(object obj, InputActionChange change)
+	{
+		if (!UiManager.GetPanel<BattleHintPanel>().IsVisible && Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad && PlayerInTurn)
+		{
+			BattleController battle = Battle;
+			if (battle != null && battle.IsWaitingPlayerInput && _status == InteractionStatus.Normal && (EventSystem.current.currentSelectedGameObject == null || !EventSystem.current.currentSelectedGameObject.activeInHierarchy))
+			{
+				cardUi.SelectDrawZone();
+			}
+		}
+	}
+
+	private void GamepadUpdate()
+	{
+		_pointerInUseZone = true;
+		switch (_status)
+		{
+		case InteractionStatus.Normal:
+		{
+			RefreshUnitNavigation();
+			int num = -1;
+			if (EventSystem.current.currentSelectedGameObject != null && EventSystem.current.currentSelectedGameObject.TryGetComponent<GamepadCardCursor>(out var component) && component.Controller.IsHandCard)
+			{
+				if (!PlayerInTurn)
+				{
+					EndHoveringCard();
+					GamepadNavigationManager.AsnycSelectGameObject(null);
+					break;
+				}
+				HandCard componentInParent = component.GetComponentInParent<HandCard>();
+				if (componentInParent != null)
+				{
+					if (componentInParent.IsActiveHand)
+					{
+						Debug.LogWarning("[PlayBoard] Detected stuck active hand card '" + componentInParent.Card?.DebugName + "' while status is Normal, force-canceling");
+						CancelTargetSelecting(refreshCards: false);
+						break;
+					}
+					num = cardUi.GetUnpendingHands().ToList().IndexOf(componentInParent);
+				}
+			}
+			if (num == -1)
+			{
+				EndHoveringCard();
+			}
+			if (num < 0 || num == _hoveringIndex)
+			{
+				break;
+			}
+			List<HandCard> list = cardUi.GetUnpendingHands().ToList();
+			int? hoveringIndex = _hoveringIndex;
+			if (hoveringIndex.HasValue)
+			{
+				int valueOrDefault2 = hoveringIndex.GetValueOrDefault();
+				HandCard handCard = list.TryGetValue(valueOrDefault2);
+				if ((bool)handCard)
+				{
+					handCard.EndHover();
+					UiManager.GetPanel<BattleManaPanel>().ClearHighlightMana();
+				}
+			}
+			int index = num;
+			HandCard handCard2 = list.TryGetValue(index);
+			if ((bool)handCard2)
+			{
+				handCard2.StartHover();
+				UiManager.GetPanel<BattleManaPanel>().SetCostHighlightForCard(handCard2.Card);
+			}
+			_hoveringIndex = num;
+			break;
+		}
+		case InteractionStatus.CardTargetSelecting:
+		{
+			TargetType? targetType = _activeHand?.Card?.Config?.TargetType;
+			if (targetType.HasValue)
+			{
+				TargetType valueOrDefault = targetType.GetValueOrDefault();
+				RefreshTargetNavigation(valueOrDefault);
+			}
+			break;
+		}
+		case InteractionStatus.UsTargetSelecting:
+		case InteractionStatus.DollTargetSelecting:
+			RefreshUnitNavigation(enemiesOnly: true);
+			break;
+		case InteractionStatus.CardSelected:
+		case InteractionStatus.CardUsingConfirming:
+			break;
+		}
+	}
+
+	public bool HandleGamepadConfirmAction()
+	{
+		switch (_status)
+		{
+		case InteractionStatus.Normal:
+		{
+			int? hoveringIndex = _hoveringIndex;
+			if (!hoveringIndex.HasValue)
+			{
+				break;
+			}
+			int valueOrDefault = hoveringIndex.GetValueOrDefault();
+			HandCard handCard = cardUi.GetUnpendingHands().ToList().TryGetValue(valueOrDefault);
+			if ((bool)handCard)
+			{
+				HandleSelectionFromKey(valueOrDefault);
+				if (handCard == _activeHand)
+				{
+					handCard.CardWidget.GetComponent<GamepadCardController>().EnableNavigation = false;
+					handCard.CardWidget.GamepadTipBattle.SetActive(value: false);
+					EventSystem.current.SetSelectedGameObject(null);
+				}
+			}
+			break;
+		}
+		case InteractionStatus.CardTargetSelecting:
+			if (_pointerInUseZone)
+			{
+				UnitSelector confirmUseSelector2 = targetSelector.GetConfirmUseSelector(Vector2.zero);
+				if (confirmUseSelector2 != null)
+				{
+					ConfirmUseCardWithSelection(confirmUseSelector2);
+				}
+			}
+			else if (_activeHand.Card.Config.TargetType != TargetType.SingleEnemy)
+			{
+				CancelTargetSelecting();
+			}
+			break;
+		case InteractionStatus.UsTargetSelecting:
+		{
+			UnitSelector confirmUseSelector = targetSelector.GetConfirmUseSelector(Vector2.zero);
+			if (confirmUseSelector != null)
+			{
+				ConfirmUseUsWithSelection(confirmUseSelector);
+				_status = InteractionStatus.Normal;
+				targetSelector.DisableSelector();
+			}
+			break;
+		}
+		}
+		return true;
+	}
+
+	public bool HandleGamepadNavigate(NavigateDirection dir)
+	{
+		switch (_status)
+		{
+		case InteractionStatus.CardTargetSelecting:
+		case InteractionStatus.UsTargetSelecting:
+		case InteractionStatus.DollTargetSelecting:
+			return true;
+		case InteractionStatus.Normal:
+			if (dir == NavigateDirection.Down && IsOnUnitSelectableWithNoDown())
+			{
+				NavigateToFirstHandCard();
+				return true;
+			}
+			break;
+		}
+		return false;
+	}
+
+	private bool IsOnUnitSelectableWithNoDown()
+	{
+		GameObject currentSelectedGameObject = EventSystem.current.currentSelectedGameObject;
+		if (currentSelectedGameObject == null)
+		{
+			return false;
+		}
+		Selectable component;
+		try
+		{
+			component = currentSelectedGameObject.GetComponent<Selectable>();
+		}
+		catch (MissingReferenceException)
+		{
+			return false;
+		}
+		if (component == null)
+		{
+			return false;
+		}
+		if (_unitSelectableSet.Contains(component))
+		{
+			return component.navigation.selectOnDown == null;
+		}
+		return false;
+	}
+
+	private void NavigateToFirstHandCard()
+	{
+		List<HandCard> list = cardUi.GetUnpendingHands().ToList();
+		if (list.Count > 0)
+		{
+			GamepadCardCursor componentInChildren = list[0].GetComponentInChildren<GamepadCardCursor>();
+			if (componentInChildren != null)
+			{
+				EventSystem.current.SetSelectedGameObject(componentInChildren.gameObject);
+			}
+		}
+	}
+
+	internal void SyncGamepadTarget(UnitView unitView)
+	{
+		if (IsTargetSelecting)
+		{
+			targetSelector.SyncGamepadTarget(unitView);
+		}
+	}
+
+	public void SetUnitGamepadSelectionBlocked(bool blocked)
+	{
+		if (_unitGamepadSelectionBlocked == blocked)
+		{
+			return;
+		}
+		if (blocked)
+		{
+			_unitSelectableInteractableBeforeBlock.Clear();
+			foreach (Selectable item in EnumerateUnitGamepadSelectables())
+			{
+				if (!(item == null))
+				{
+					_unitSelectableInteractableBeforeBlock[item] = item.interactable;
+					item.interactable = false;
+					if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject == item.gameObject)
+					{
+						EventSystem.current.SetSelectedGameObject(null);
+					}
+				}
+			}
+			ClearAllUnitNavigation();
+		}
+		else
+		{
+			foreach (KeyValuePair<Selectable, bool> item2 in _unitSelectableInteractableBeforeBlock)
+			{
+				if (item2.Key != null)
+				{
+					item2.Key.interactable = item2.Value;
+				}
+			}
+			_unitSelectableInteractableBeforeBlock.Clear();
+		}
+		_unitGamepadSelectionBlocked = blocked;
+	}
+
+	private void RefreshUnitNavigation(bool enemiesOnly = false)
+	{
+		ClearAllUnitNavigation();
+		if (_unitGamepadSelectionBlocked)
+		{
+			return;
+		}
+		List<Selectable> list = new List<Selectable>();
+		if (!enemiesOnly)
+		{
+			UltimateSkillPanel panel = UiManager.GetPanel<UltimateSkillPanel>();
+			if (panel != null && panel.GamepadSelectable != null && panel.GamepadSelectable.gameObject.activeInHierarchy && panel.GamepadSelectable.IsInteractable())
+			{
+				list.Add(panel.GamepadSelectable);
+			}
+			UnitView player = GameDirector.Player;
+			if (player?.StatusWidget?.UnitCursor != null && player.StatusWidget.UnitCursor.gameObject.activeInHierarchy)
+			{
+				Selectable component = player.StatusWidget.UnitCursor.GetComponent<Selectable>();
+				if (component != null && component.IsInteractable())
+				{
+					list.Add(component);
+				}
+			}
+		}
+		foreach (UnitView enemy in GameDirector.Enemies)
+		{
+			if (enemy?.StatusWidget?.UnitCursor != null && enemy.StatusWidget.UnitCursor.gameObject.activeInHierarchy)
+			{
+				Selectable component2 = enemy.StatusWidget.UnitCursor.GetComponent<Selectable>();
+				if (component2 != null && component2.IsInteractable())
+				{
+					list.Add(component2);
+				}
+			}
+		}
+		if (list.Count < (enemiesOnly ? 1 : 2))
+		{
+			return;
+		}
+		foreach (Selectable item in list)
+		{
+			_unitSelectableSet.Add(item);
+		}
+		for (int i = 0; i < list.Count; i++)
+		{
+			Navigation navigation = new Navigation
+			{
+				mode = Navigation.Mode.Explicit
+			};
+			navigation.selectOnLeft = list[(i - 1 + list.Count) % list.Count];
+			navigation.selectOnRight = list[(i + 1) % list.Count];
+			if (!enemiesOnly)
+			{
+				navigation.selectOnUp = list[i].FindSelectableOnUp();
+				navigation.selectOnDown = list[i].FindSelectableOnDown();
+			}
+			list[i].navigation = navigation;
+		}
+	}
+
+	private void RefreshTargetNavigation(TargetType targetType)
+	{
+		ClearAllUnitNavigation();
+		if (_unitGamepadSelectionBlocked)
+		{
+			return;
+		}
+		List<Selectable> list = new List<Selectable>();
+		foreach (UnitView item in GameDirector.EnumeratePotentialTargets(targetType))
+		{
+			if (!(item?.StatusWidget?.UnitCursor == null))
+			{
+				Selectable component = item.StatusWidget.UnitCursor.GetComponent<Selectable>();
+				if (component != null && component.IsInteractable())
+				{
+					list.Add(component);
+				}
+			}
+		}
+		if (list.Count < 1)
+		{
+			return;
+		}
+		foreach (Selectable item2 in list)
+		{
+			_unitSelectableSet.Add(item2);
+		}
+		for (int i = 0; i < list.Count; i++)
+		{
+			Navigation navigation = new Navigation
+			{
+				mode = Navigation.Mode.Explicit
+			};
+			navigation.selectOnLeft = list[(i - 1 + list.Count) % list.Count];
+			navigation.selectOnRight = list[(i + 1) % list.Count];
+			list[i].navigation = navigation;
+		}
+	}
+
+	private void ClearAllUnitNavigation()
+	{
+		_unitSelectableSet.Clear();
+		UltimateSkillPanel panel = UiManager.GetPanel<UltimateSkillPanel>();
+		if (panel != null && panel.GamepadSelectable != null)
+		{
+			panel.GamepadSelectable.navigation = new Navigation
+			{
+				mode = Navigation.Mode.Automatic
+			};
+		}
+		UnitView player = GameDirector.Player;
+		if (player?.StatusWidget?.UnitCursor != null)
+		{
+			Selectable component = player.StatusWidget.UnitCursor.GetComponent<Selectable>();
+			if (component != null)
+			{
+				component.navigation = new Navigation
+				{
+					mode = Navigation.Mode.Automatic
+				};
+			}
+		}
+		foreach (UnitView enemy in GameDirector.Enemies)
+		{
+			if (enemy?.StatusWidget?.UnitCursor != null)
+			{
+				Selectable component2 = enemy.StatusWidget.UnitCursor.GetComponent<Selectable>();
+				if (component2 != null)
+				{
+					component2.navigation = new Navigation
+					{
+						mode = Navigation.Mode.Automatic
+					};
+				}
+			}
+		}
+	}
+
+	private IEnumerable<Selectable> EnumerateUnitGamepadSelectables()
+	{
+		UltimateSkillPanel panel = UiManager.GetPanel<UltimateSkillPanel>();
+		if (panel != null && panel.GamepadSelectable != null)
+		{
+			yield return panel.GamepadSelectable;
+		}
+		if (GameDirector.Player?.StatusWidget?.UnitCursor != null)
+		{
+			Selectable component = GameDirector.Player.StatusWidget.UnitCursor.GetComponent<Selectable>();
+			if (component != null)
+			{
+				yield return component;
+			}
+		}
+		foreach (UnitView enemy in GameDirector.Enemies)
+		{
+			if (!(enemy?.StatusWidget?.UnitCursor == null))
+			{
+				Selectable component2 = enemy.StatusWidget.UnitCursor.GetComponent<Selectable>();
+				if (component2 != null)
+				{
+					yield return component2;
+				}
+			}
+		}
+	}
+
+	public bool HandleGamepadCancel()
+	{
+		if (EventSystem.current.currentSelectedGameObject == null)
+		{
+			return false;
+		}
+		if (EventSystem.current.currentSelectedGameObject.TryGetComponent<StatusEffectWidget>(out var _))
+		{
+			EventSystem.current.currentSelectedGameObject.GetComponentInParent<UnitStatusWidget>().CancelStatusEffectSelection();
+			return true;
+		}
+		return false;
+	}
+
+	private bool RequestUseCard(Card card, UnitSelector selector, ConsumingMana consumingMana, bool kicker)
+	{
+		UseCardRequestEntry request = new UseCardRequestEntry(card, selector, consumingMana, kicker);
+		return EnqueueRequest(request);
+	}
+
+	public void RequestUseUs(UnitSelector selector)
+	{
+		UseUsRequestEntry request = new UseUsRequestEntry(selector);
+		EnqueueRequest(request);
+	}
+
+	public void RequestUseDoll(Doll doll, UnitSelector selector)
+	{
+		UseDollRequestEntry request = new UseDollRequestEntry(doll, selector);
+		EnqueueRequest(request);
+	}
+
+	private void RequestEndTurn()
+	{
+		endTurnEdgeCg.alpha = 0f;
+		endTurnButton.gameObject.SetActive(value: false);
+		EndTurnRequestEntry request = new EndTurnRequestEntry();
+		EnqueueRequest(request);
+	}
+
+	private bool EnqueueRequest(RequestEntry request)
+	{
+		request.PlayBoard = this;
+		if (Battle.IsWaitingPlayerInput)
+		{
+			if (!_requests.Empty())
+			{
+				Debug.LogWarning("Waiting player input while request quene is not empty");
+			}
+			if (!request.Verify(isCommitting: false))
+			{
+				return false;
+			}
+			request.Prepay();
+			request.Commit();
+		}
+		else
+		{
+			if (!request.Verify(isCommitting: false))
+			{
+				return false;
+			}
+			request.Prepay();
+			_requests.Enqueue(request);
+		}
+		return true;
+	}
+
+	public void RewindRequests()
+	{
+		foreach (RequestEntry item in _requests.Reverse())
+		{
+			item.Rewind();
+		}
+		_requests.Clear();
+	}
+
+	private void CommitRequestHead()
+	{
+		if (_requests.Empty())
+		{
+			BattleHintPanel panel = UiManager.GetPanel<BattleHintPanel>();
+			if (panel.IsVisible)
+			{
+				panel.StartBattleHint();
+			}
+			cardUi.RefreshAllCardsEdge();
+		}
+		else
+		{
+			RequestEntry requestEntry = _requests.Dequeue();
+			if (requestEntry.Verify(isCommitting: true))
+			{
+				requestEntry.Commit();
+				return;
+			}
+			RewindRequests();
+			requestEntry.Rewind();
+		}
+	}
+
+	private void OnWaitingPlayerInput()
+	{
+		CommitRequestHead();
+	}
+
 	public void Awake()
 	{
 		endTurnButton.onClick.AddListener(UI_EndTurn);
@@ -350,18 +1062,6 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 
 	public override void OnLocaleChanged()
 	{
-		_moneyNotEnough = "ErrorChat.MoneyNotEnough".Localize();
-		_lowMana = "ErrorChat.LowMana".Localize();
-		_lowPower = "ErrorChat.LowPower".Localize();
-		_lowMagic = "ErrorChat.LowMagic".Localize();
-		_lowLoyalty = "ErrorChat.LowLoyalty".Localize();
-		_cardNotInHand = "ErrorChat.CardNotInHand".Localize();
-		_cardCostChanged = "ErrorChat.CardCostChanged".Localize();
-		_usUsedThisBattle = "ErrorChat.UsUsedThisBattle".Localize();
-		_usUsedThisTurn = "ErrorChat.UsUsedThisTurn".Localize();
-		_targetAlreadyDead = "ErrorChat.TargetAlreadyDead".Localize();
-		_handFull = "ErrorChat.HandFull".Localize();
-		_emptyDraw = "ErrorChat.EmptyDraw".Localize();
 	}
 
 	private void Update()
@@ -962,7 +1662,8 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 	{
 		if (_status != InteractionStatus.Normal)
 		{
-			Debug.LogError($"Cannot enable selector for US while status is {_status}");
+			Debug.LogWarning($"[PlayBoard] EnableSelector for US while status is {_status}, force-canceling current selection first");
+			CancelTargetSelecting(refreshCards: false);
 		}
 		_status = InteractionStatus.UsTargetSelecting;
 		if (fromClick)
@@ -976,7 +1677,8 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 	{
 		if (_status != InteractionStatus.Normal)
 		{
-			Debug.LogError($"Cannot enable selector for Doll while status is {_status}");
+			Debug.LogWarning($"[PlayBoard] EnableSelector for Doll while status is {_status}, force-canceling current selection first");
+			CancelTargetSelecting(refreshCards: false);
 		}
 		_activeDoll = GameDirector.Player.GetDoll(doll).InfoWidget;
 		_status = InteractionStatus.DollTargetSelecting;
@@ -992,6 +1694,24 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		InteractionStatus status = _status;
 		if (status != InteractionStatus.CardSelected && status != InteractionStatus.CardTargetSelecting && status != InteractionStatus.CardUsingConfirming && status != InteractionStatus.UsTargetSelecting && status != InteractionStatus.DollTargetSelecting)
 		{
+			if ((bool)_activeHand)
+			{
+				Debug.LogWarning($"[PlayBoard] CancelTargetSelecting called while status={_status} but _activeHand is not null, force-cleaning active hand '{_activeHand.Card?.DebugName}'");
+				HandCard activeHand = _activeHand;
+				_activeHand = null;
+				activeHand.Card.PendingManaUsage = null;
+				try
+				{
+					activeHand.CancelUse();
+				}
+				catch (Exception ex)
+				{
+					Debug.LogError("[PlayBoard] Force-cleanup CancelUse failed: " + ex.Message);
+				}
+				targetSelector.DisableSelector();
+				_pointerUpUse = false;
+				EndHoveringCard();
+			}
 			return;
 		}
 		switch (_status)
@@ -1006,7 +1726,14 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 			if ((bool)_activeHand)
 			{
 				_activeHand.Card.PendingManaUsage = null;
-				_activeHand.CancelUse();
+				try
+				{
+					_activeHand.CancelUse();
+				}
+				catch (Exception ex2)
+				{
+					Debug.LogError("[PlayBoard] CancelUse failed for '" + _activeHand.Card?.DebugName + "': " + ex2.Message);
+				}
 				_activeHand = null;
 			}
 			UiManager.GetPanel<BattleManaPanel>().ClearHighlightMana();
@@ -1159,10 +1886,10 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		switch (message)
 		{
 		case BattleMessage.HandFull:
-			ShowErrorChat(_handFull);
+			ShowErrorChat("ErrorChat.HandFull".LocalizeWithChar(GameRun));
 			break;
 		case BattleMessage.EmptyDraw:
-			ShowErrorChat(_emptyDraw);
+			ShowErrorChat("ErrorChat.EmptyDraw".LocalizeWithChar(GameRun));
 			break;
 		case BattleMessage.ZoneFull:
 		case BattleMessage.DollSlotFull:
@@ -1181,7 +1908,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		BattleManaPanel panel = UiManager.GetPanel<BattleManaPanel>();
 		if (!panel.TryGetConfirmUseMana(card, out var kicker, out var consuming))
 		{
-			ShowErrorChat(_cardCostChanged);
+			ShowErrorChat("ErrorChat.CardCostChanged".LocalizeWithChar(GameRun));
 			panel.ClearHighlightMana();
 			panel.SetCostHighlightForCard(card);
 			if (UseCardVerify(card, showErrorChat: false, out var _))
@@ -1218,13 +1945,30 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		void InternalConfirmUseCard()
 		{
 			GamepadCardController component = _activeHand.CardWidget.GetComponent<GamepadCardController>();
+			int num = cardUi.GetUnpendingHands().ToList().IndexOf(_activeHand);
 			if (RequestUseCard(card, selector, consuming, kicker))
 			{
 				cardUi.ConfirmUseCard(_activeHand);
 				_activeHand.CardWidget.HideTooltip();
 				component.EnableNavigation = false;
 				component.IsHandCard = false;
-				GamepadNavigationManager.RefreshSelection();
+				if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+				{
+					List<HandCard> list = cardUi.GetUnpendingHands().ToList();
+					if (list.Count > 0 && num >= 0)
+					{
+						int index = Mathf.Clamp(num, 0, list.Count - 1);
+						GamepadCardCursor cardCursor = list[index].CardWidget.GetComponent<GamepadCardController>().CardCursor;
+						if (cardCursor != null)
+						{
+							EventSystem.current.SetSelectedGameObject(cardCursor.gameObject);
+						}
+					}
+				}
+				else
+				{
+					GamepadNavigationManager.RefreshSelection();
+				}
 			}
 			else
 			{
@@ -1282,7 +2026,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		{
 			if (showErrorChat)
 			{
-				ShowErrorChat(_cardNotInHand);
+				ShowErrorChat("ErrorChat.CardNotInHand".LocalizeWithChar(GameRun));
 			}
 			return false;
 		}
@@ -1291,7 +2035,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 			if (showErrorChat)
 			{
 				card2.NotifyActivating();
-				ShowErrorChat(card2.PreventCardUsageMessage);
+				ShowErrorChat(card2.PreventCardUsageMessage, card2.PreventCardUsageChatType);
 			}
 			return false;
 		}
@@ -1308,7 +2052,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		{
 			if (showErrorChat)
 			{
-				ShowErrorChat(card.CantUseMessage);
+				ShowErrorChat(card.CantUseMessage, card.CantUseChatType);
 			}
 			return false;
 		}
@@ -1357,7 +2101,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		}
 		if (card.Zone != CardZone.Hand)
 		{
-			ShowErrorChat(_cardNotInHand);
+			ShowErrorChat("ErrorChat.CardNotInHand".LocalizeWithChar(GameRun));
 			return false;
 		}
 		if (selector.Type == TargetType.SingleEnemy)
@@ -1365,14 +2109,14 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 			EnemyUnit selectedEnemy = selector.SelectedEnemy;
 			if (selectedEnemy != null && selectedEnemy.IsDead)
 			{
-				ShowErrorChat(_targetAlreadyDead);
+				ShowErrorChat("ErrorChat.TargetAlreadyDead".LocalizeWithChar(GameRun));
 				return false;
 			}
 		}
 		if (Battle.DoesHandCardPreventUse(card, out var card2))
 		{
 			card2.NotifyActivating();
-			ShowErrorChat(card2.PreventCardUsageMessage);
+			ShowErrorChat(card2.PreventCardUsageMessage, card2.PreventCardUsageChatType);
 			return false;
 		}
 		if (Battle.DoesPlayerStatusEffectForbidUse(card, out var effect))
@@ -1383,7 +2127,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		}
 		if (card.IsForbidden || !card.CanUse)
 		{
-			ShowErrorChat(card.CantUseMessage);
+			ShowErrorChat(card.CantUseMessage, card.CantUseChatType);
 			return false;
 		}
 		int? moneyCost = card.Config.MoneyCost;
@@ -1439,7 +2183,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 			EnemyUnit selectedEnemy = selector.SelectedEnemy;
 			if (selectedEnemy != null && selectedEnemy.IsDead)
 			{
-				ShowErrorChat(_targetAlreadyDead);
+				ShowErrorChat("ErrorChat.TargetAlreadyDead".LocalizeWithChar(GameRun));
 				return false;
 			}
 		}
@@ -1467,7 +2211,7 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 			EnemyUnit selectedEnemy = selector.SelectedEnemy;
 			if (selectedEnemy != null && selectedEnemy.IsDead)
 			{
-				ShowErrorChat(_targetAlreadyDead);
+				ShowErrorChat("ErrorChat.TargetAlreadyDead".LocalizeWithChar(GameRun));
 				return false;
 			}
 		}
@@ -1498,44 +2242,60 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		}
 	}
 
-	private void ShowErrorChat(string info)
+	private void ShowErrorChat(string info, ChatType chatType = ChatType.PlayerThink)
 	{
-		GameDirector.Player.Chat(info, 3f);
+		switch (chatType)
+		{
+		case ChatType.PlayerThink:
+			GameDirector.Player.Chat(info, 3f);
+			break;
+		case ChatType.PlayerTalk:
+			GameDirector.Player.Chat(info, 3f, ChatWidget.CloudType.LeftTalk);
+			break;
+		case ChatType.MainEnemyThink:
+			GameDirector.MainEnemy.Chat(info, 3f, ChatWidget.CloudType.RightThink);
+			break;
+		case ChatType.MainEnemyTalk:
+			GameDirector.MainEnemy.Chat(info, 3f, ChatWidget.CloudType.RightTalk);
+			break;
+		default:
+			throw new ArgumentOutOfRangeException("chatType", chatType, null);
+		}
 	}
 
 	public void ShowMoneyNotEnough()
 	{
-		ShowErrorChat(_moneyNotEnough);
+		ShowErrorChat("ErrorChat.MoneyNotEnough".LocalizeWithChar(GameRun));
 	}
 
 	public void ShowLowMana()
 	{
-		ShowErrorChat(_lowMana);
+		ShowErrorChat("ErrorChat.LowMana".LocalizeWithChar(GameRun));
 	}
 
 	public void ShowLowPower()
 	{
-		ShowErrorChat(_lowPower);
+		ShowErrorChat("ErrorChat.LowPower".LocalizeWithChar(GameRun));
 	}
 
 	public void ShowLowMagic()
 	{
-		ShowErrorChat(_lowMagic);
+		ShowErrorChat("ErrorChat.LowMagic".LocalizeWithChar(GameRun));
 	}
 
 	public void ShowLowLoyalty()
 	{
-		ShowErrorChat(_lowLoyalty);
+		ShowErrorChat("ErrorChat.LowLoyalty".LocalizeWithChar(GameRun));
 	}
 
 	public void ShowUsUsedThisTurn()
 	{
-		ShowErrorChat(_usUsedThisTurn);
+		ShowErrorChat("ErrorChat.UsUsedThisTurn".LocalizeWithChar(GameRun));
 	}
 
 	public void ShowUsUsedThisBattle()
 	{
-		ShowErrorChat(_usUsedThisBattle);
+		ShowErrorChat("ErrorChat.UsUsedThisBattle".LocalizeWithChar(GameRun));
 	}
 
 	public void ShowDrawZone()
@@ -1544,8 +2304,8 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		{
 			ShowCardsPayload payload = new ShowCardsPayload
 			{
-				Name = "Game.DrawZoneOutOfOrder".Localize(),
-				Description = "Cards.Show".Localize(),
+				Name = "Game.DrawZoneOutOfOrder".LocalizeFormat(),
+				Description = "Cards.Show".LocalizeFormat(),
 				Cards = Battle.DrawZone,
 				InteractionType = InteractionType.None,
 				CardZone = ShowCardZone.Draw,
@@ -1561,8 +2321,8 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		{
 			ShowCardsPayload payload = new ShowCardsPayload
 			{
-				Name = "Game.DiscardZone".Localize(),
-				Description = "Cards.Show".Localize(),
+				Name = "Game.DiscardZone".LocalizeFormat(),
+				Description = "Cards.Show".LocalizeFormat(),
 				Cards = Battle.DiscardZone,
 				InteractionType = InteractionType.None,
 				CardZone = ShowCardZone.Discard
@@ -1577,8 +2337,8 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 		{
 			ShowCardsPayload payload = new ShowCardsPayload
 			{
-				Name = "Game.ExileZone".Localize(),
-				Description = "Cards.Show".Localize(),
+				Name = "Game.ExileZone".LocalizeFormat(),
+				Description = "Cards.Show".LocalizeFormat(),
 				Cards = Battle.ExileZone,
 				InteractionType = InteractionType.None,
 				CardZone = ShowCardZone.Exile
@@ -1683,414 +2443,5 @@ public sealed class PlayBoard : UiPanel, IPointerDownHandler, IEventSystemHandle
 	public void SetCursorVisible()
 	{
 		targetSelector.SetCursorVisible();
-	}
-
-	private void InitEffects()
-	{
-		_manaConsumeEffectPool = CreateEffectPool(manaConsumeEffect, 3f, (Transform g) =>
-		{
-			_manaConsumeEffectPool.Release(g);
-		});
-		_manaLoseEffectPool = CreateEffectPool(manaLoseEffect, 1f, (Transform g) =>
-		{
-			_manaLoseEffectPool.Release(g);
-		});
-		_manaFlyEffectPool = CreateEffectPool(manaFlyEffect, 1f, (ManaFlyEffect g) =>
-		{
-			_manaFlyEffectPool.Release(g);
-		});
-		RecycleEffectsAsync();
-	}
-
-	private ObjectPool<T> CreateEffectPool<T>(T template, float duration, Action<T> releaseAction) where T : Component
-	{
-		return new ObjectPool<T>(() => UnityEngine.Object.Instantiate(template, effectLayer, worldPositionStays: false), (T g) =>
-		{
-			g.gameObject.SetActive(value: true);
-			_effectTimeoutActionQueue.Enqueue(() =>
-			{
-				releaseAction(g);
-			}, Time.time + duration);
-		}, (T g) =>
-		{
-			if ((bool)g)
-			{
-				g.gameObject.SetActive(value: false);
-			}
-		}, UnityEngine.Object.Destroy);
-	}
-
-	private async UniTaskVoid RecycleEffectsAsync()
-	{
-		while (true)
-		{
-			if (_effectTimeoutActionQueue.TryPeek(out var element, out var priority))
-			{
-				if (priority < Time.time)
-				{
-					_effectTimeoutActionQueue.Dequeue();
-					element();
-				}
-				else
-				{
-					await UniTask.Yield();
-				}
-			}
-			else
-			{
-				await UniTask.Yield();
-			}
-		}
-	}
-
-	public float PlayManaGainEffect(ManaColor color, Vector3? fromPosition, Vector3 toPosition)
-	{
-		_manaConsumeEffectPool.Get().position = toPosition;
-		AudioManager.PlayUi("ManaGain");
-		if (fromPosition.HasValue)
-		{
-			Vector3 valueOrDefault = fromPosition.GetValueOrDefault();
-			ManaFlyEffect manaFlyEffect = _manaFlyEffectPool.Get();
-			manaFlyEffect.SetColor(color);
-			Vector3 vector = effectLayer.InverseTransformPoint(valueOrDefault);
-			Vector3 vector2 = effectLayer.InverseTransformPoint(toPosition);
-			manaFlyEffect.transform.localPosition = vector;
-			Vector3 vector3 = Vector3.Lerp(vector, vector2, 0.3f) - new Vector3(100f, 0f);
-			Vector3[] path = new Vector3[2] { vector3, vector2 };
-			manaFlyEffect.transform.DOLocalPath(path, 0.3f, PathType.CatmullRom).SetEase(Ease.OutSine).SetUpdate(isIndependentUpdate: true);
-			AudioManager.PlayUi("ManaFly");
-		}
-		return 0.2f;
-	}
-
-	public float PlayManaConsumeEffect(ManaColor color, Vector3 fromPosition, Vector3? toPosition)
-	{
-		_manaConsumeEffectPool.Get().position = fromPosition;
-		AudioManager.PlayUi("ManaConsume");
-		if (toPosition.HasValue)
-		{
-			Vector3 valueOrDefault = toPosition.GetValueOrDefault();
-			ManaFlyEffect manaFlyEffect = _manaFlyEffectPool.Get();
-			manaFlyEffect.SetColor(color);
-			Vector3 vector = effectLayer.InverseTransformPoint(fromPosition);
-			Vector3 vector2 = effectLayer.InverseTransformPoint(valueOrDefault);
-			vector2 += new Vector3(220f, 330f);
-			manaFlyEffect.transform.localPosition = vector;
-			Vector3 vector3 = Vector3.Lerp(vector, vector2, 0.5f) - new Vector3(0f, 100f);
-			Vector3[] path = new Vector3[2] { vector3, vector2 };
-			manaFlyEffect.transform.DOLocalPath(path, 0.3f, PathType.CatmullRom).SetEase(Ease.OutQuad).SetUpdate(isIndependentUpdate: true);
-			AudioManager.PlayUi("ManaFly");
-		}
-		return 0.2f;
-	}
-
-	public float PlayManaLoseEffect(ManaColor color, Vector3 fromPosition, Vector3? toPosition)
-	{
-		_manaLoseEffectPool.Get().position = fromPosition;
-		AudioManager.PlayUi("ManaLose");
-		if (toPosition.HasValue)
-		{
-			Vector3 valueOrDefault = toPosition.GetValueOrDefault();
-			ManaFlyEffect manaFlyEffect = _manaFlyEffectPool.Get();
-			manaFlyEffect.SetColor(color);
-			Vector3 vector = effectLayer.InverseTransformPoint(fromPosition);
-			Vector3 vector2 = effectLayer.InverseTransformPoint(valueOrDefault);
-			manaFlyEffect.transform.localPosition = vector;
-			Vector3 vector3 = Vector3.Lerp(vector, vector2, 0.5f) - new Vector3(0f, 100f);
-			Vector3[] path = new Vector3[2] { vector3, vector2 };
-			manaFlyEffect.transform.DOLocalPath(path, 0.3f, PathType.CatmullRom).SetUpdate(isIndependentUpdate: true);
-			AudioManager.PlayUi("ManaFly");
-		}
-		return 0.2f;
-	}
-
-	private void OnEnable()
-	{
-		InputSystem.onActionChange += OnActionChange;
-		Singleton<GamepadNavigationManager>.Instance.OnPanelUpdate.AddListener(OnPanelUpdate);
-	}
-
-	private void OnDisable()
-	{
-		InputSystem.onActionChange -= OnActionChange;
-		Singleton<GamepadNavigationManager>.Instance?.OnPanelUpdate.RemoveListener(OnPanelUpdate);
-	}
-
-	public override void OnInputDeviceChanged(InputDeviceType type)
-	{
-		base.OnInputDeviceChanged(type);
-		switch (type)
-		{
-		case InputDeviceType.Gamepad:
-			if (Singleton<GamepadNavigationManager>.Instance.GetTopPanel() != "MessageDialog")
-			{
-				CancelTargetSelecting();
-			}
-			break;
-		case InputDeviceType.MouseAndKeyboard:
-		{
-			CancelTargetSelecting();
-			int? hoveringIndex = _hoveringIndex;
-			if (hoveringIndex.HasValue)
-			{
-				hoveringIndex.GetValueOrDefault();
-				EndHoveringCard();
-			}
-			break;
-		}
-		}
-	}
-
-	private void OnPanelUpdate()
-	{
-		string topPanel = Singleton<GamepadNavigationManager>.Instance.GetTopPanel();
-		if (topPanel != "MessageDialog" && topPanel != "INVALID_PANEL")
-		{
-			CancelTargetSelecting();
-			int? hoveringIndex = _hoveringIndex;
-			if (hoveringIndex.HasValue)
-			{
-				hoveringIndex.GetValueOrDefault();
-				EndHoveringCard();
-			}
-		}
-	}
-
-	private void OnActionChange(object obj, InputActionChange change)
-	{
-		if (!UiManager.GetPanel<BattleHintPanel>().IsVisible && Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad && (EventSystem.current.currentSelectedGameObject == null || !EventSystem.current.currentSelectedGameObject.activeInHierarchy))
-		{
-			cardUi.SelectDrawZone();
-		}
-	}
-
-	private void GamepadUpdate()
-	{
-		_pointerInUseZone = true;
-		switch (_status)
-		{
-		case InteractionStatus.Normal:
-		{
-			int num = -1;
-			if (EventSystem.current.currentSelectedGameObject != null && EventSystem.current.currentSelectedGameObject.TryGetComponent<GamepadCardCursor>(out var component) && component.Controller.IsHandCard)
-			{
-				if (!PlayerInTurn)
-				{
-					EndHoveringCard();
-					GamepadNavigationManager.AsnycSelectGameObject(null);
-					break;
-				}
-				HandCard componentInParent = component.GetComponentInParent<HandCard>();
-				if (componentInParent != null)
-				{
-					num = cardUi.GetUnpendingHands().ToList().IndexOf(componentInParent);
-				}
-			}
-			if (num == -1)
-			{
-				EndHoveringCard();
-			}
-			if (num < 0 || num == _hoveringIndex)
-			{
-				break;
-			}
-			List<HandCard> list = cardUi.GetUnpendingHands().ToList();
-			int? hoveringIndex = _hoveringIndex;
-			if (hoveringIndex.HasValue)
-			{
-				int valueOrDefault = hoveringIndex.GetValueOrDefault();
-				HandCard handCard = list.TryGetValue(valueOrDefault);
-				if ((bool)handCard)
-				{
-					handCard.EndHover();
-					UiManager.GetPanel<BattleManaPanel>().ClearHighlightMana();
-				}
-			}
-			int index = num;
-			HandCard handCard2 = list.TryGetValue(index);
-			if ((bool)handCard2)
-			{
-				handCard2.StartHover();
-				UiManager.GetPanel<BattleManaPanel>().SetCostHighlightForCard(handCard2.Card);
-			}
-			_hoveringIndex = num;
-			break;
-		}
-		case InteractionStatus.CardSelected:
-		case InteractionStatus.CardTargetSelecting:
-		case InteractionStatus.CardUsingConfirming:
-		case InteractionStatus.UsTargetSelecting:
-		case InteractionStatus.DollTargetSelecting:
-			break;
-		}
-	}
-
-	public bool HandleGamepadConfirmAction()
-	{
-		switch (_status)
-		{
-		case InteractionStatus.Normal:
-		{
-			int? hoveringIndex = _hoveringIndex;
-			if (!hoveringIndex.HasValue)
-			{
-				break;
-			}
-			int valueOrDefault = hoveringIndex.GetValueOrDefault();
-			HandCard handCard = cardUi.GetUnpendingHands().ToList().TryGetValue(valueOrDefault);
-			if ((bool)handCard)
-			{
-				HandleSelectionFromKey(valueOrDefault);
-				if (handCard == _activeHand)
-				{
-					handCard.CardWidget.GetComponent<GamepadCardController>().EnableNavigation = false;
-					handCard.CardWidget.GamepadTipBattle.SetActive(value: false);
-				}
-			}
-			break;
-		}
-		case InteractionStatus.CardTargetSelecting:
-			if (_pointerInUseZone)
-			{
-				UnitSelector confirmUseSelector2 = targetSelector.GetConfirmUseSelector(Vector2.zero);
-				if (confirmUseSelector2 != null)
-				{
-					ConfirmUseCardWithSelection(confirmUseSelector2);
-				}
-			}
-			else if (_activeHand.Card.Config.TargetType != TargetType.SingleEnemy)
-			{
-				CancelTargetSelecting();
-			}
-			break;
-		case InteractionStatus.UsTargetSelecting:
-		{
-			UnitSelector confirmUseSelector = targetSelector.GetConfirmUseSelector(Vector2.zero);
-			if (confirmUseSelector != null)
-			{
-				ConfirmUseUsWithSelection(confirmUseSelector);
-				_status = InteractionStatus.Normal;
-				targetSelector.DisableSelector();
-			}
-			break;
-		}
-		}
-		return true;
-	}
-
-	public bool HandleGamepadNavigate(NavigateDirection dir)
-	{
-		InteractionStatus status = _status;
-		if (status == InteractionStatus.CardTargetSelecting || status == InteractionStatus.UsTargetSelecting)
-		{
-			return targetSelector.HandleGamepadNavigate(dir);
-		}
-		return false;
-	}
-
-	public bool HandleGamepadCancel()
-	{
-		if (EventSystem.current.currentSelectedGameObject == null)
-		{
-			return false;
-		}
-		if (EventSystem.current.currentSelectedGameObject.TryGetComponent<StatusEffectWidget>(out var _))
-		{
-			EventSystem.current.currentSelectedGameObject.GetComponentInParent<UnitStatusWidget>().CancelStatusEffectSelection();
-			return true;
-		}
-		return false;
-	}
-
-	private bool RequestUseCard(Card card, UnitSelector selector, ConsumingMana consumingMana, bool kicker)
-	{
-		UseCardRequestEntry request = new UseCardRequestEntry(card, selector, consumingMana, kicker);
-		return EnqueueRequest(request);
-	}
-
-	public void RequestUseUs(UnitSelector selector)
-	{
-		UseUsRequestEntry request = new UseUsRequestEntry(selector);
-		EnqueueRequest(request);
-	}
-
-	public void RequestUseDoll(Doll doll, UnitSelector selector)
-	{
-		UseDollRequestEntry request = new UseDollRequestEntry(doll, selector);
-		EnqueueRequest(request);
-	}
-
-	private void RequestEndTurn()
-	{
-		endTurnEdgeCg.alpha = 0f;
-		endTurnButton.gameObject.SetActive(value: false);
-		EndTurnRequestEntry request = new EndTurnRequestEntry();
-		EnqueueRequest(request);
-	}
-
-	private bool EnqueueRequest(RequestEntry request)
-	{
-		request.PlayBoard = this;
-		if (Battle.IsWaitingPlayerInput)
-		{
-			if (!_requests.Empty())
-			{
-				Debug.LogWarning("Waiting player input while request quene is not empty");
-			}
-			if (!request.Verify(isCommitting: false))
-			{
-				return false;
-			}
-			request.Prepay();
-			request.Commit();
-		}
-		else
-		{
-			if (!request.Verify(isCommitting: false))
-			{
-				return false;
-			}
-			request.Prepay();
-			_requests.Enqueue(request);
-		}
-		return true;
-	}
-
-	public void RewindRequests()
-	{
-		foreach (RequestEntry item in _requests.Reverse())
-		{
-			item.Rewind();
-		}
-		_requests.Clear();
-	}
-
-	private void CommitRequestHead()
-	{
-		if (_requests.Empty())
-		{
-			BattleHintPanel panel = UiManager.GetPanel<BattleHintPanel>();
-			if (panel.IsVisible)
-			{
-				panel.StartBattleHint();
-			}
-			cardUi.RefreshAllCardsEdge();
-		}
-		else
-		{
-			RequestEntry requestEntry = _requests.Dequeue();
-			if (requestEntry.Verify(isCommitting: true))
-			{
-				requestEntry.Commit();
-				return;
-			}
-			RewindRequests();
-			requestEntry.Rewind();
-		}
-	}
-
-	private void OnWaitingPlayerInput()
-	{
-		CommitRequestHead();
 	}
 }

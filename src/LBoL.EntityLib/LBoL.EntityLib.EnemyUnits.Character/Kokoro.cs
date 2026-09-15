@@ -69,7 +69,7 @@ public sealed class Kokoro : EnemyUnit<IKokoroView>
 	{
 		View?.SetEffect(SkirtColor.Original);
 		yield return new ApplyStatusEffectAction<KokoroDarkPower>(this);
-		yield return PerformAction.Chat(this, "Chat.Kokoro1".Localize(), 3f);
+		yield return PerformAction.Chat(this, "Chat.Kokoro1".LocalizeWithChar(GameRun), 3f);
 	}
 
 	protected override IEnumerable<BattleAction> AttackActions(string move, string gunName, int damage, int times = 1, bool isAccuracy = false, string followGunName = "Instant")

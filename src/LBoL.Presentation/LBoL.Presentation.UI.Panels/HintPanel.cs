@@ -123,10 +123,22 @@ public sealed class HintPanel : UiPanel<HintPayload>, IInputActionHandler
 
 	private void Awake()
 	{
-		hintLeftBg.color = Color.black.WithA(0.95f);
-		hintRightBg.color = Color.black.WithA(0.95f);
-		hintTopBg.color = Color.black.WithA(0.95f);
-		hintBottomBg.color = Color.black.WithA(0.95f);
+		if ((bool)hintLeftBg)
+		{
+			hintLeftBg.color = Color.black.WithA(0.95f);
+		}
+		if ((bool)hintRightBg)
+		{
+			hintRightBg.color = Color.black.WithA(0.95f);
+		}
+		if ((bool)hintTopBg)
+		{
+			hintTopBg.color = Color.black.WithA(0.95f);
+		}
+		if ((bool)hintBottomBg)
+		{
+			hintBottomBg.color = Color.black.WithA(0.95f);
+		}
 		_canvasGroup = GetComponent<CanvasGroup>();
 	}
 

@@ -1,4 +1,5 @@
 using System.Collections;
+using LBoL.Presentation.UI;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -39,22 +40,23 @@ public class GamepadPairButton : GamepadBehaviour
 	protected override void OnEnable()
 	{
 		base.OnEnable();
-		if (!(InputSystem.actions == null))
+		curActionLeft = UiManager.FindInputAction(GamepadButton.GetButtonActionName(buttonLeft));
+		curActionRight = UiManager.FindInputAction(GamepadButton.GetButtonActionName(buttonRight));
+		if (curActionLeft == null || curActionRight == null)
 		{
-			curActionLeft = InputSystem.actions.FindAction(GamepadButton.GetButtonActionName(buttonLeft));
-			curActionRight = InputSystem.actions.FindAction(GamepadButton.GetButtonActionName(buttonRight));
-			if (pressType == GamepadButtonPressType.Press)
-			{
-				curActionLeft.performed += OnLeftActionPerformed;
-				curActionRight.performed += OnRightActionPerformed;
-			}
-			else if (pressType == GamepadButtonPressType.Hold)
-			{
-				curActionLeft.started += OnLeftActionStarted;
-				curActionLeft.canceled += OnLeftActionCanceled;
-				curActionRight.started += OnRightActionStarted;
-				curActionRight.canceled += OnRightActionCanceled;
-			}
+			Debug.LogWarning($"no action found for button pair : {buttonLeft}/{buttonRight}");
+		}
+		else if (pressType == GamepadButtonPressType.Press)
+		{
+			curActionLeft.performed += OnLeftActionPerformed;
+			curActionRight.performed += OnRightActionPerformed;
+		}
+		else if (pressType == GamepadButtonPressType.Hold)
+		{
+			curActionLeft.started += OnLeftActionStarted;
+			curActionLeft.canceled += OnLeftActionCanceled;
+			curActionRight.started += OnRightActionStarted;
+			curActionRight.canceled += OnRightActionCanceled;
 		}
 	}
 
@@ -71,14 +73,20 @@ public class GamepadPairButton : GamepadBehaviour
 			StopCoroutine(rightActionCoroutine);
 			rightActionCoroutine = null;
 		}
-		curActionLeft.started -= OnLeftActionStarted;
-		curActionLeft.canceled -= OnLeftActionCanceled;
-		curActionLeft.performed -= OnLeftActionPerformed;
-		curActionLeft = null;
-		curActionRight.performed -= OnRightActionPerformed;
-		curActionRight.started -= OnRightActionStarted;
-		curActionRight.canceled -= OnRightActionCanceled;
-		curActionRight = null;
+		if (curActionLeft != null)
+		{
+			curActionLeft.started -= OnLeftActionStarted;
+			curActionLeft.canceled -= OnLeftActionCanceled;
+			curActionLeft.performed -= OnLeftActionPerformed;
+			curActionLeft = null;
+		}
+		if (curActionRight != null)
+		{
+			curActionRight.performed -= OnRightActionPerformed;
+			curActionRight.started -= OnRightActionStarted;
+			curActionRight.canceled -= OnRightActionCanceled;
+			curActionRight = null;
+		}
 	}
 
 	private void OnLeftActionStarted(InputAction.CallbackContext obj)

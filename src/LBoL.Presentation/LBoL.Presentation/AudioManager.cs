@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using LBoL.Base.Extensions;
@@ -13,66 +14,6 @@ namespace LBoL.Presentation;
 
 public class AudioManager : Singleton<AudioManager>
 {
-	private class SfxEntry
-	{
-		public double ReplayLimit { get; }
-
-		public float Volume { get; }
-
-		public AudioClip Clip { get; }
-
-		public AudioSource Source { get; set; }
-
-		public List<AudioClip> Clips { get; }
-
-		public double PreviousPlayTime { get; set; }
-
-		public bool Randomized { get; }
-
-		public int PreviousIndex { get; set; }
-
-		public SfxEntry(double replayLimit, float volume, AudioClip clip)
-		{
-			ReplayLimit = replayLimit;
-			Volume = Mathf.Clamp(volume, 0f, 1f);
-			Clip = clip;
-		}
-
-		public SfxEntry(double replayLimit, float volume)
-		{
-			ReplayLimit = replayLimit;
-			Volume = Mathf.Clamp(volume, 0f, 1f);
-			Clips = new List<AudioClip>();
-			Randomized = true;
-		}
-	}
-
-	private class UiEntry
-	{
-		public float Volume { get; }
-
-		public AudioClip Clip { get; }
-
-		public List<AudioClip> Clips { get; }
-
-		public bool Randomized { get; }
-
-		public int PreviousIndex { get; set; }
-
-		public UiEntry(AudioClip clip, float volume)
-		{
-			Clip = clip;
-			Volume = volume;
-		}
-
-		public UiEntry(float volume)
-		{
-			Volume = volume;
-			Clips = new List<AudioClip>();
-			Randomized = true;
-		}
-	}
-
 	private sealed class LoopAudioSource
 	{
 		private readonly AudioSource[] _sources = new AudioSource[2];
@@ -209,6 +150,78 @@ public class AudioManager : Singleton<AudioManager>
 		}
 	}
 
+	private class SfxEntry
+	{
+		public double ReplayLimit { get; }
+
+		public float Volume { get; }
+
+		public AudioClip Clip { get; }
+
+		public AudioSource Source { get; set; }
+
+		public List<AudioClip> Clips { get; }
+
+		public double PreviousPlayTime { get; set; }
+
+		public bool Randomized { get; }
+
+		public int PreviousIndex { get; set; }
+
+		public SfxEntry(double replayLimit, float volume, AudioClip clip)
+		{
+			ReplayLimit = replayLimit;
+			Volume = Mathf.Clamp(volume, 0f, 1f);
+			Clip = clip;
+		}
+
+		public SfxEntry(double replayLimit, float volume)
+		{
+			ReplayLimit = replayLimit;
+			Volume = Mathf.Clamp(volume, 0f, 1f);
+			Clips = new List<AudioClip>();
+			Randomized = true;
+		}
+	}
+
+	private class UiEntry
+	{
+		public float Volume { get; }
+
+		public AudioClip Clip { get; }
+
+		public List<AudioClip> Clips { get; }
+
+		public bool Randomized { get; }
+
+		public int PreviousIndex { get; set; }
+
+		public UiEntry(AudioClip clip, float volume)
+		{
+			Clip = clip;
+			Volume = volume;
+		}
+
+		public UiEntry(float volume)
+		{
+			Volume = volume;
+			Clips = new List<AudioClip>();
+			Randomized = true;
+		}
+	}
+
+	public string layer0Id;
+
+	public float layer0Time;
+
+	public bool inLayer0 = true;
+
+	public bool playingUiBgm;
+
+	private static AudioClip _cachedAudioClip;
+
+	private static string _cachedName;
+
 	private const string MasterVolumeName = "MasterVolume";
 
 	private const string BgmVolumeName = "BgmVolume";
@@ -256,14 +269,6 @@ public class AudioManager : Singleton<AudioManager>
 	private const bool NoReplayLimit = false;
 
 	private const double RePlayRatio = 0.6;
-
-	public string layer0Id;
-
-	public float layer0Time;
-
-	public bool inLayer0 = true;
-
-	public bool playingUiBgm;
 
 	public static AudioMixerGroup BgmGroup => GuardedGetInstance()._bgmGroup;
 
@@ -328,6 +333,312 @@ public class AudioManager : Singleton<AudioManager>
 	}
 
 	public static event Action<BgmConfig> BgmChanged;
+
+	public static void LeaveLayer0()
+	{
+		GuardedGetInstance().StopUiBgm();
+		if (Singleton<AudioManager>.Instance._bgmSource.Layer0)
+		{
+			Singleton<AudioManager>.Instance.layer0Time = Singleton<AudioManager>.Instance._bgmSource.Time;
+		}
+		Singleton<AudioManager>.Instance.inLayer0 = false;
+	}
+
+	public static void EnterLayer0()
+	{
+		GuardedGetInstance().StopUiBgm();
+		FadeOutAndPlayBgm(Singleton<AudioManager>.Instance.layer0Id, 2f, 2f, Singleton<AudioManager>.Instance.layer0Time, layer0: true);
+		Singleton<AudioManager>.Instance.inLayer0 = true;
+	}
+
+	public static void EnterMainMenu()
+	{
+		GuardedGetInstance().StopUiBgm();
+		Singleton<AudioManager>.Instance.layer0Id = "MainMenu";
+		Singleton<AudioManager>.Instance.layer0Time = 0f;
+		PlayBgm(Singleton<AudioManager>.Instance.layer0Id, 0f, layer0: true);
+	}
+
+	public static void UpdateCache(string name, AudioClip clip)
+	{
+		_cachedAudioClip = clip;
+		_cachedName = name;
+	}
+
+	public static async UniTask PreloadAndPlayBgmAsync(string id, bool layer0 = false)
+	{
+		BgmConfig config = BgmConfig.FromID(id);
+		if (config == null)
+		{
+			Debug.LogError("Bgm '" + id + "' not found in config");
+			return;
+		}
+		string path = config.Folder + "/" + config.Path;
+		AudioClip audioClip;
+		try
+		{
+			if (!string.IsNullOrEmpty(_cachedName) && _cachedName == id)
+			{
+				audioClip = _cachedAudioClip;
+				_cachedName = null;
+				_cachedAudioClip = null;
+			}
+			else
+			{
+				audioClip = await ResourcesHelper.LoadBgmAsync(path);
+			}
+		}
+		catch (Exception ex)
+		{
+			Debug.LogError("Cannot load BGM at " + path + ": " + ex.Message);
+			return;
+		}
+		if (!(audioClip == null))
+		{
+			AudioManager audioManager = GuardedGetInstance();
+			CancelBgmCoroutine();
+			audioManager._bgmSource.SetClip(audioClip, config.LoopStart.GetValueOrDefault(), config.LoopEnd ?? audioClip.length, config.ExtraDelay.GetValueOrDefault(), config.Volume);
+			audioManager._bgmSource.Layer0 = layer0;
+			audioManager._bgmSource.Play(0f);
+			audioManager._bgmSource.Volume = audioManager._bgmSource.DefaultVolume;
+			BgmChanged?.Invoke(config);
+		}
+	}
+
+	public static async UniTask EnterMainMenuAsync()
+	{
+		GuardedGetInstance().StopUiBgm();
+		Singleton<AudioManager>.Instance.layer0Id = "MainMenu";
+		Singleton<AudioManager>.Instance.layer0Time = 0f;
+		await PreloadAndPlayBgmAsync(Singleton<AudioManager>.Instance.layer0Id, layer0: true);
+	}
+
+	public static async UniTask EnterStageAsync(int level)
+	{
+		GuardedGetInstance().StopUiBgm();
+		Singleton<AudioManager>.Instance.layer0Id = "Stage" + level;
+		Singleton<AudioManager>.Instance.layer0Time = 0f;
+		Singleton<AudioManager>.Instance.inLayer0 = true;
+		await PreloadAndPlayBgmAsync(Singleton<AudioManager>.Instance.layer0Id, layer0: true);
+	}
+
+	public static void EnterStage(int level, bool intoLayer0 = true)
+	{
+		GuardedGetInstance().StopUiBgm();
+		if (level > 4 || level < 1)
+		{
+			Debug.LogWarning("没有对应的场景音乐：目前场景音乐是绑定在Stage的Level值上的");
+			return;
+		}
+		string text = "Stage" + level;
+		if (intoLayer0)
+		{
+			if (text != Singleton<AudioManager>.Instance.layer0Id)
+			{
+				Singleton<AudioManager>.Instance.layer0Id = text;
+				Singleton<AudioManager>.Instance.layer0Time = 0f;
+				Singleton<AudioManager>.Instance.inLayer0 = true;
+				PlayBgm(Singleton<AudioManager>.Instance.layer0Id, 0f, layer0: true);
+			}
+			else if (!Singleton<AudioManager>.Instance.inLayer0)
+			{
+				EnterLayer0();
+			}
+		}
+		else
+		{
+			Singleton<AudioManager>.Instance.layer0Id = text;
+			Singleton<AudioManager>.Instance.layer0Time = 0f;
+		}
+	}
+
+	public static void PlayEliteBgm(string enemyId)
+	{
+		if (!enemyId.IsNullOrEmpty() && BgmConfig.FromID(enemyId) != null)
+		{
+			PlayInLayer1(enemyId);
+			return;
+		}
+		int act = Singleton<GameMaster>.Instance.CurrentGameRun.CurrentStation.Act;
+		if (act == 1 || act == 2)
+		{
+			PlayInLayer1("Elite2");
+		}
+		else
+		{
+			PlayInLayer1("Elite1");
+		}
+	}
+
+	public static void PlayBossBgm(string enemyId)
+	{
+		PlayInLayer1((BgmConfig.FromID(enemyId) != null) ? enemyId : "Elite1");
+	}
+
+	public static void PlayShopBgm()
+	{
+		PlayInLayer1("Shop");
+	}
+
+	public static void PlayGapBgm()
+	{
+		PlayInLayer1("Gap");
+	}
+
+	public static void PlayAdventureBgm(int index = 1)
+	{
+		PlayInLayer1("Adventure" + index);
+	}
+
+	private static void PlayInLayer1(string bgmName)
+	{
+		LeaveLayer0();
+		if (Singleton<AudioManager>.Instance.playingUiBgm)
+		{
+			Singleton<AudioManager>.Instance.playingUiBgm = false;
+			PlayBgm(bgmName);
+		}
+		else
+		{
+			FadeOutAndPlayBgm(bgmName);
+		}
+	}
+
+	public static void Button(int index = 0)
+	{
+		PlayUi(index switch
+		{
+			0 => "ButtonClick0", 
+			1 => "ButtonClick1", 
+			2 => "ButtonHover", 
+			3 => "ButtonClickLight0", 
+			4 => "ButtonClickLight1", 
+			5 => "ButtonHoverLight", 
+			_ => throw new ArgumentOutOfRangeException("index", index, null), 
+		});
+	}
+
+	public static void Card(int index = 0)
+	{
+		PlayUi(index switch
+		{
+			0 => "CardHover", 
+			1 => "CardHandUse", 
+			2 => "CardHandCancel", 
+			3 => "CardShow", 
+			4 => "CardHide", 
+			_ => throw new ArgumentOutOfRangeException("index", index, null), 
+		});
+	}
+
+	public static void WinBattle()
+	{
+		PlayUi("WinBattle", bgmMixer: true);
+		if (Singleton<AudioManager>.Instance.inLayer0)
+		{
+			CancelBgmCoroutine();
+			_uiBgmCoroutine = Singleton<AudioManager>.Instance.StartCoroutine(Singleton<AudioManager>.Instance.BgmVolumeRunner(0.7f, 4.3f, 1f));
+		}
+		else
+		{
+			StopBgm();
+			_uiBgmCoroutine = Singleton<AudioManager>.Instance.StartCoroutine(WinEliteRunner());
+		}
+	}
+
+	private static IEnumerator WinEliteRunner()
+	{
+		yield return new WaitForSecondsRealtime(5f);
+		EnterLayer0();
+		_uiBgmCoroutine = null;
+	}
+
+	private IEnumerator BgmVolumeRunner(float downTime, float bottomTime, float upTime)
+	{
+		playingUiBgm = true;
+		float startVol = _bgmSource.Volume;
+		if (_bgmSource.Clip != null && downTime > 0f)
+		{
+			float remain = downTime;
+			while (remain > 0f)
+			{
+				remain = Math.Max(remain - Time.deltaTime, 0f);
+				_bgmSource.Volume = remain / downTime * startVol;
+				yield return null;
+			}
+		}
+		yield return new WaitForSecondsRealtime(bottomTime);
+		playingUiBgm = false;
+		if (_bgmSource.Clip != null && upTime > 0f)
+		{
+			float remain = upTime;
+			while (remain > 0f)
+			{
+				remain = Math.Max(remain - Time.deltaTime, 0f);
+				_bgmSource.Volume = (_bgmSource.DefaultVolume - remain / upTime) * startVol;
+				yield return null;
+			}
+		}
+		_bgmCoroutine = null;
+	}
+
+	public static void WinBoss()
+	{
+		FadeOutBgm(0.4f);
+		PlayUi("WinBoss", bgmMixer: true);
+		_uiBgmCoroutine = Singleton<AudioManager>.Instance.StartCoroutine(WinBossRunner());
+	}
+
+	private static IEnumerator WinBossRunner()
+	{
+		yield return new WaitForSecondsRealtime(22f);
+		PlayBgm("Adventure2");
+		_uiBgmCoroutine = null;
+	}
+
+	public static void Fail(bool layer1)
+	{
+		if (layer1)
+		{
+			PlayInLayer1("Fail");
+		}
+		else
+		{
+			PlayBgm("Fail");
+		}
+	}
+
+	public static void Victory(bool longVersion)
+	{
+		GuardedGetInstance().StopUiBgm();
+		PlayBgm(longVersion ? "VictoryLong" : "Victory");
+	}
+
+	public static void EnterMusicRoomFadeOutBgm()
+	{
+		GuardedGetInstance().InternalEnterMusicRoomFadeOutBgm();
+	}
+
+	private void InternalEnterMusicRoomFadeOutBgm()
+	{
+		DOTween.To(() => _bgmSource.Volume, (float x) =>
+		{
+			_bgmSource.Volume = x;
+		}, 0f, 1f);
+	}
+
+	public static void LeaveMusicRoomFadeInBgm()
+	{
+		GuardedGetInstance().InternalLeaveMusicRoomFadeInBgm();
+	}
+
+	private void InternalLeaveMusicRoomFadeInBgm()
+	{
+		DOTween.To(() => _bgmSource.Volume, (float x) =>
+		{
+			_bgmSource.Volume = x;
+		}, _bgmSource.DefaultVolume, 1f);
+	}
 
 	private void EnsureInitialized()
 	{
@@ -423,43 +734,9 @@ public class AudioManager : Singleton<AudioManager>
 		}
 	}
 
-	private async UniTask InternalInitializeAsync(AudioMixer mixer)
+	public async UniTask LateInitializeAsync()
 	{
-		if (_initialized)
-		{
-			return;
-		}
-		GameObject go = gameObject;
-		_sourceHolder = new GameObject
-		{
-			name = "SourceHolder"
-		};
-		_sourceHolder.transform.SetParent(transform);
-		_mixer = mixer;
-		_bgmGroup = _mixer.FindMatchingGroups("Bgm")[0];
-		_sfxGroup = _mixer.FindMatchingGroups("Sfx")[0];
-		_uiGroup = mixer.FindMatchingGroups("Ui")[0];
-		InitVolume("MasterVolume");
-		_masterVolume = GetMasterVolume();
-		InitVolume("BgmVolume");
-		InitVolume("UiVolume");
-		InitVolume("SfxVolume");
-		if (PlayerPrefs.HasKey("IsBackgroundMute"))
-		{
-			_isBackgroundMute = PlayerPrefs.GetInt("IsBackgroundMute") != 0;
-		}
-		else
-		{
-			Debug.Log("Cannot find IsBackgroundMute in PlayerPrefs");
-			_isBackgroundMute = false;
-			PlayerPrefs.SetInt("IsBackgroundMute", 0);
-		}
-		_isApplicationFocused = Application.isFocused;
-		PlayerPrefs.Save();
-		_bgmSource = new LoopAudioSource(go, _bgmGroup)
-		{
-			Priority = 10
-		};
+		await LoadUiSoundConfigurationsAsync(null, "BattleStart");
 		foreach (SfxConfig config in SfxConfig.AllConfig())
 		{
 			string path = config.Folder + "/" + config.Path;
@@ -501,111 +778,199 @@ public class AudioManager : Singleton<AudioManager>
 					Debug.LogError("Invalid SFX path: " + path);
 					continue;
 				}
-				if (!int.TryParse(text, out var result) || !int.TryParse(text2, out var result2) || result >= result2)
+				if (!int.TryParse(text, out var result) || !int.TryParse(text2, out var end) || result >= end)
 				{
 					Debug.LogError("Invalid SFX path: " + path);
 					continue;
 				}
-				string text3 = path.Substring(0, num);
-				string text4 = path;
+				string prefix = path.Substring(0, num);
+				string text3 = path;
 				num4 = num2 + 1;
-				string text5 = text4.Substring(num4, text4.Length - num4);
-				SfxEntry sfxEntry = new SfxEntry(config.Rep, config.Volume);
-				for (int i = result; i <= result2; i++)
+				string suffix = text3.Substring(num4, text3.Length - num4);
+				SfxEntry entry = new SfxEntry(config.Rep, config.Volume);
+				for (int i = result; i <= end; i = num4)
 				{
-					string path2 = text3 + i.ToString().PadLeft(length, '0') + text5;
+					string path2 = prefix + i.ToString().PadLeft(length, '0') + suffix;
 					try
 					{
-						AudioClip item = ResourcesHelper.LoadSfx(path2);
-						sfxEntry.Clips.Add(item);
+						AudioClip item = await ResourcesHelper.LoadSfxAsync(path2);
+						entry.Clips.Add(item);
 					}
 					catch (Exception ex2)
 					{
 						Debug.LogError("Cannot load SFX at " + path + ": " + ex2.Message);
 					}
+					num4 = i + 1;
 				}
-				_sfxTable.Add(config.Name, sfxEntry);
+				_sfxTable.Add(config.Name, entry);
 			}
 			else
 			{
 				Debug.LogError("Invalid SFX path: " + path);
 			}
 		}
-		_uiSource = gameObject.AddComponent<AudioSource>();
-		_uiSource.outputAudioMixerGroup = _uiGroup;
-		_uiSourceInBgmMixer = gameObject.AddComponent<AudioSource>();
-		_uiSourceInBgmMixer.outputAudioMixerGroup = _bgmGroup;
-		foreach (UiSoundConfig item3 in UiSoundConfig.AllConfig())
+	}
+
+	private async UniTask InternalInitializeAsync(AudioMixer mixer)
+	{
+		if (!_initialized)
 		{
-			string text6 = item3.Folder + "/" + item3.Path;
-			int num5 = text6.IndexOf('{');
-			int num6 = text6.IndexOf('}');
-			if (num5 < 0 && num6 < 0)
+			GameObject go = gameObject;
+			_sourceHolder = new GameObject
 			{
-				try
-				{
-					AudioClip clip2 = ResourcesHelper.LoadUiSound(item3.Folder + "/" + item3.Path);
-					_uiTable.Add(item3.Name, new UiEntry(clip2, item3.Volume));
-				}
-				catch (Exception ex3)
-				{
-					Debug.LogError("Cannot load Ui at " + text6 + ": " + ex3.Message);
-				}
-			}
-			else if (num5 >= 0 && num5 < num6)
+				name = "SourceHolder"
+			};
+			_sourceHolder.transform.SetParent(transform);
+			_mixer = mixer;
+			_bgmGroup = _mixer.FindMatchingGroups("Bgm")[0];
+			_sfxGroup = _mixer.FindMatchingGroups("Sfx")[0];
+			_uiGroup = mixer.FindMatchingGroups("Ui")[0];
+			InitVolume("MasterVolume");
+			_masterVolume = GetMasterVolume();
+			InitVolume("BgmVolume");
+			InitVolume("UiVolume");
+			InitVolume("SfxVolume");
+			if (PlayerPrefs.HasKey("IsBackgroundMute"))
 			{
-				if (text6.IndexOf('{', num5 + 1) >= 0 || text6.IndexOf('}', num6 + 1) > 0)
-				{
-					Debug.LogError("Invalid Ui path: " + text6);
-					continue;
-				}
-				int num7 = text6.IndexOf('-', num5 + 1, num6 - num5 - 1);
-				if (num7 < 0)
-				{
-					Debug.LogError("Invalid Ui path: " + text6);
-					continue;
-				}
-				int num4 = num5 + 1;
-				string text7 = text6.Substring(num4, num7 - num4);
-				num4 = num7 + 1;
-				string text8 = text6.Substring(num4, num6 - num4);
-				int length2 = text7.Length;
-				if (length2 != text8.Length)
-				{
-					Debug.LogError("Invalid Ui path: " + text6);
-					continue;
-				}
-				if (!int.TryParse(text7, out var result3) || !int.TryParse(text8, out var result4) || result3 >= result4)
-				{
-					Debug.LogError("Invalid Ui path: " + text6);
-					continue;
-				}
-				string text9 = text6.Substring(0, num5);
-				string text4 = text6;
-				num4 = num6 + 1;
-				string text10 = text4.Substring(num4, text4.Length - num4);
-				UiEntry uiEntry = new UiEntry(item3.Volume);
-				for (int j = result3; j <= result4; j++)
-				{
-					string path3 = text9 + j.ToString().PadLeft(length2, '0') + text10;
-					try
-					{
-						AudioClip item2 = ResourcesHelper.LoadUiSound(path3);
-						uiEntry.Clips.Add(item2);
-					}
-					catch (Exception ex4)
-					{
-						Debug.LogError("Cannot load Ui at " + text6 + ": " + ex4.Message);
-					}
-				}
-				_uiTable.Add(item3.Name, uiEntry);
+				_isBackgroundMute = PlayerPrefs.GetInt("IsBackgroundMute") != 0;
 			}
 			else
 			{
-				Debug.LogError("Invalid Ui path: " + text6);
+				Debug.Log("Cannot find IsBackgroundMute in PlayerPrefs");
+				_isBackgroundMute = false;
+				PlayerPrefs.SetInt("IsBackgroundMute", 0);
+			}
+			_isApplicationFocused = Application.isFocused;
+			PlayerPrefs.Save();
+			_bgmSource = new LoopAudioSource(go, _bgmGroup)
+			{
+				Priority = 10
+			};
+			_uiSource = gameObject.AddComponent<AudioSource>();
+			_uiSource.outputAudioMixerGroup = _uiGroup;
+			_uiSourceInBgmMixer = gameObject.AddComponent<AudioSource>();
+			_uiSourceInBgmMixer.outputAudioMixerGroup = _bgmGroup;
+			await LoadUiSoundConfigurationsAsync("BattleStart");
+			_initialized = true;
+		}
+	}
+
+	private async UniTask LoadUiSoundConfigurationsAsync(string stopAt = null, string beginAt = null)
+	{
+		SemaphoreSlim semaphore = new SemaphoreSlim(6);
+		List<UniTask> tasks = new List<UniTask>();
+		foreach (UiSoundConfig item2 in UiSoundConfig.AllConfig())
+		{
+			UiSoundConfig config = item2;
+			string path = config.Folder + "/" + config.Path;
+			if (beginAt != null)
+			{
+				if (!path.Contains(beginAt))
+				{
+					continue;
+				}
+				beginAt = null;
+			}
+			if (stopAt != null && path.Contains(stopAt))
+			{
+				break;
+			}
+			int num = path.IndexOf('{');
+			int num2 = path.IndexOf('}');
+			int length;
+			string prefix;
+			string suffix;
+			UiEntry entry;
+			if (num < 0 && num2 < 0)
+			{
+				tasks.Add(LoadAsync());
+			}
+			else if (num >= 0 && num < num2)
+			{
+				if (path.IndexOf('{', num + 1) >= 0 || path.IndexOf('}', num2 + 1) > 0)
+				{
+					Debug.LogError("Invalid Ui path: " + path);
+					continue;
+				}
+				int num3 = path.IndexOf('-', num + 1, num2 - num - 1);
+				if (num3 < 0)
+				{
+					Debug.LogError("Invalid Ui path: " + path);
+					continue;
+				}
+				string text = path;
+				int num4 = num + 1;
+				string text2 = text.Substring(num4, num3 - num4);
+				string text3 = path;
+				num4 = num3 + 1;
+				string text4 = text3.Substring(num4, num2 - num4);
+				length = text2.Length;
+				if (length != text4.Length)
+				{
+					Debug.LogError("Invalid Ui path: " + path);
+					continue;
+				}
+				if (!int.TryParse(text2, out var result) || !int.TryParse(text4, out var result2) || result >= result2)
+				{
+					Debug.LogError("Invalid Ui path: " + path);
+					continue;
+				}
+				prefix = path.Substring(0, num);
+				string text5 = path;
+				num4 = num2 + 1;
+				suffix = text5.Substring(num4, text5.Length - num4);
+				entry = new UiEntry(config.Volume);
+				for (int i = result; i <= result2; i++)
+				{
+					int i2 = i;
+					tasks.Add(LoadOneAsync(i2));
+				}
+				if (tasks.Count > 10)
+				{
+					await UniTask.WhenAll(tasks);
+					tasks.Clear();
+				}
+				_uiTable.Add(config.Name, entry);
+			}
+			else
+			{
+				Debug.LogError("Invalid Ui path: " + path);
+			}
+			async UniTask LoadAsync()
+			{
+				try
+				{
+					AudioClip clip = await ResourcesHelper.LoadUiSoundAsync(config.Folder + "/" + config.Path);
+					_uiTable.Add(config.Name, new UiEntry(clip, config.Volume));
+				}
+				catch (Exception ex)
+				{
+					Debug.LogError("Cannot load Ui at " + path + ": " + ex.Message);
+				}
+			}
+			async UniTask LoadOneAsync(int num5)
+			{
+				await semaphore.WaitAsync();
+				try
+				{
+					AudioClip item = await ResourcesHelper.LoadUiSoundAsync(prefix + num5.ToString().PadLeft(length, '0') + suffix);
+					entry.Clips.Add(item);
+				}
+				catch (Exception ex)
+				{
+					Debug.LogError("Cannot load Ui at " + path + ": " + ex.Message);
+				}
+				finally
+				{
+					semaphore.Release();
+				}
 			}
 		}
-		_initialized = true;
+		if (tasks.Count > 0)
+		{
+			await UniTask.WhenAll(tasks);
+			tasks.Clear();
+		}
 	}
 
 	private static void CancelBgmCoroutine()
@@ -909,248 +1274,5 @@ public class AudioManager : Singleton<AudioManager>
 			_isApplicationFocused = focus;
 			InternalSetMasterVolume(_masterVolume);
 		}
-	}
-
-	public static void LeaveLayer0()
-	{
-		GuardedGetInstance().StopUiBgm();
-		if (Singleton<AudioManager>.Instance._bgmSource.Layer0)
-		{
-			Singleton<AudioManager>.Instance.layer0Time = Singleton<AudioManager>.Instance._bgmSource.Time;
-		}
-		Singleton<AudioManager>.Instance.inLayer0 = false;
-	}
-
-	public static void EnterLayer0()
-	{
-		GuardedGetInstance().StopUiBgm();
-		FadeOutAndPlayBgm(Singleton<AudioManager>.Instance.layer0Id, 2f, 2f, Singleton<AudioManager>.Instance.layer0Time, layer0: true);
-		Singleton<AudioManager>.Instance.inLayer0 = true;
-	}
-
-	public static void EnterMainMenu()
-	{
-		GuardedGetInstance().StopUiBgm();
-		Singleton<AudioManager>.Instance.layer0Id = "MainMenu";
-		Singleton<AudioManager>.Instance.layer0Time = 0f;
-		PlayBgm(Singleton<AudioManager>.Instance.layer0Id, 0f, layer0: true);
-	}
-
-	public static void EnterStage(int level, bool intoLayer0 = true)
-	{
-		GuardedGetInstance().StopUiBgm();
-		if (level > 4 || level < 1)
-		{
-			Debug.LogWarning("没有对应的场景音乐：目前场景音乐是绑定在Stage的Level值上的");
-			return;
-		}
-		string text = "Stage" + level;
-		if (intoLayer0)
-		{
-			if (text != Singleton<AudioManager>.Instance.layer0Id)
-			{
-				Singleton<AudioManager>.Instance.layer0Id = text;
-				Singleton<AudioManager>.Instance.layer0Time = 0f;
-				Singleton<AudioManager>.Instance.inLayer0 = true;
-				PlayBgm(Singleton<AudioManager>.Instance.layer0Id, 0f, layer0: true);
-			}
-			else if (!Singleton<AudioManager>.Instance.inLayer0)
-			{
-				EnterLayer0();
-			}
-		}
-		else
-		{
-			Singleton<AudioManager>.Instance.layer0Id = text;
-			Singleton<AudioManager>.Instance.layer0Time = 0f;
-		}
-	}
-
-	public static void PlayEliteBgm(string enemyId)
-	{
-		if (!enemyId.IsNullOrEmpty() && BgmConfig.FromID(enemyId) != null)
-		{
-			PlayInLayer1(enemyId);
-			return;
-		}
-		int act = Singleton<GameMaster>.Instance.CurrentGameRun.CurrentStation.Act;
-		if (act == 1 || act == 2)
-		{
-			PlayInLayer1("Elite2");
-		}
-		else
-		{
-			PlayInLayer1("Elite1");
-		}
-	}
-
-	public static void PlayBossBgm(string enemyId)
-	{
-		PlayInLayer1((BgmConfig.FromID(enemyId) != null) ? enemyId : "Elite1");
-	}
-
-	public static void PlayShopBgm()
-	{
-		PlayInLayer1("Shop");
-	}
-
-	public static void PlayGapBgm()
-	{
-		PlayInLayer1("Gap");
-	}
-
-	public static void PlayAdventureBgm(int index = 1)
-	{
-		PlayInLayer1("Adventure" + index);
-	}
-
-	private static void PlayInLayer1(string bgmName)
-	{
-		LeaveLayer0();
-		if (Singleton<AudioManager>.Instance.playingUiBgm)
-		{
-			Singleton<AudioManager>.Instance.playingUiBgm = false;
-			PlayBgm(bgmName);
-		}
-		else
-		{
-			FadeOutAndPlayBgm(bgmName);
-		}
-	}
-
-	public static void Button(int index = 0)
-	{
-		PlayUi(index switch
-		{
-			0 => "ButtonClick0", 
-			1 => "ButtonClick1", 
-			2 => "ButtonHover", 
-			3 => "ButtonClickLight0", 
-			4 => "ButtonClickLight1", 
-			5 => "ButtonHoverLight", 
-			_ => throw new ArgumentOutOfRangeException("index", index, null), 
-		});
-	}
-
-	public static void Card(int index = 0)
-	{
-		PlayUi(index switch
-		{
-			0 => "CardHover", 
-			1 => "CardHandUse", 
-			2 => "CardHandCancel", 
-			3 => "CardShow", 
-			4 => "CardHide", 
-			_ => throw new ArgumentOutOfRangeException("index", index, null), 
-		});
-	}
-
-	public static void WinBattle()
-	{
-		PlayUi("WinBattle", bgmMixer: true);
-		if (Singleton<AudioManager>.Instance.inLayer0)
-		{
-			CancelBgmCoroutine();
-			_uiBgmCoroutine = Singleton<AudioManager>.Instance.StartCoroutine(Singleton<AudioManager>.Instance.BgmVolumeRunner(0.7f, 4.3f, 1f));
-		}
-		else
-		{
-			StopBgm();
-			_uiBgmCoroutine = Singleton<AudioManager>.Instance.StartCoroutine(WinEliteRunner());
-		}
-	}
-
-	private static IEnumerator WinEliteRunner()
-	{
-		yield return new WaitForSecondsRealtime(5f);
-		EnterLayer0();
-		_uiBgmCoroutine = null;
-	}
-
-	private IEnumerator BgmVolumeRunner(float downTime, float bottomTime, float upTime)
-	{
-		playingUiBgm = true;
-		float startVol = _bgmSource.Volume;
-		if (_bgmSource.Clip != null && downTime > 0f)
-		{
-			float remain = downTime;
-			while (remain > 0f)
-			{
-				remain = Math.Max(remain - Time.deltaTime, 0f);
-				_bgmSource.Volume = remain / downTime * startVol;
-				yield return null;
-			}
-		}
-		yield return new WaitForSecondsRealtime(bottomTime);
-		playingUiBgm = false;
-		if (_bgmSource.Clip != null && upTime > 0f)
-		{
-			float remain = upTime;
-			while (remain > 0f)
-			{
-				remain = Math.Max(remain - Time.deltaTime, 0f);
-				_bgmSource.Volume = (_bgmSource.DefaultVolume - remain / upTime) * startVol;
-				yield return null;
-			}
-		}
-		_bgmCoroutine = null;
-	}
-
-	public static void WinBoss()
-	{
-		FadeOutBgm(0.4f);
-		PlayUi("WinBoss", bgmMixer: true);
-		_uiBgmCoroutine = Singleton<AudioManager>.Instance.StartCoroutine(WinBossRunner());
-	}
-
-	private static IEnumerator WinBossRunner()
-	{
-		yield return new WaitForSecondsRealtime(22f);
-		PlayBgm("Adventure2");
-		_uiBgmCoroutine = null;
-	}
-
-	public static void Fail(bool layer1)
-	{
-		if (layer1)
-		{
-			PlayInLayer1("Fail");
-		}
-		else
-		{
-			PlayBgm("Fail");
-		}
-	}
-
-	public static void Victory(bool longVersion)
-	{
-		GuardedGetInstance().StopUiBgm();
-		PlayBgm(longVersion ? "VictoryLong" : "Victory");
-	}
-
-	public static void EnterMusicRoomFadeOutBgm()
-	{
-		GuardedGetInstance().InternalEnterMusicRoomFadeOutBgm();
-	}
-
-	private void InternalEnterMusicRoomFadeOutBgm()
-	{
-		DOTween.To(() => _bgmSource.Volume, (float x) =>
-		{
-			_bgmSource.Volume = x;
-		}, 0f, 1f);
-	}
-
-	public static void LeaveMusicRoomFadeInBgm()
-	{
-		GuardedGetInstance().InternalLeaveMusicRoomFadeInBgm();
-	}
-
-	private void InternalLeaveMusicRoomFadeInBgm()
-	{
-		DOTween.To(() => _bgmSource.Volume, (float x) =>
-		{
-			_bgmSource.Volume = x;
-		}, _bgmSource.DefaultVolume, 1f);
 	}
 }

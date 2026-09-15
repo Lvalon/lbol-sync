@@ -35,7 +35,7 @@ public sealed class Fox : EnemyUnit
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
 	{
-		yield return PerformAction.Chat(this, "Chat.Fox0".Localize(), 3f);
+		yield return PerformAction.Chat(this, "Chat.Fox0".LocalizeWithChar(GameRun), 3f);
 	}
 
 	private IEnumerable<BattleAction> CharmActions()
@@ -45,7 +45,7 @@ public sealed class Fox : EnemyUnit
 		PlayerUnit player = Battle.Player;
 		int? limit = 3;
 		yield return new ApplyStatusEffectAction<FoxCharm>(player, null, null, null, limit);
-		yield return PerformAction.Chat(this, ("Chat.Fox" + _chatIndicator).Localize(), 3f, 0f, 2f);
+		yield return PerformAction.Chat(this, ("Chat.Fox" + _chatIndicator).LocalizeWithChar(GameRun), 3f, 0f, 2f);
 		_chatIndicator = 3 - _chatIndicator;
 	}
 
@@ -59,7 +59,7 @@ public sealed class Fox : EnemyUnit
 		int? duration = Power;
 		yield return new ApplyStatusEffectAction<Weak>(player, null, duration, null, null, 0f, startAutoDecreasing: false);
 		yield return new ApplyStatusEffectAction<Firepower>(this, Power);
-		yield return PerformAction.Chat(this, ("Chat.Fox" + _chatIndicator).Localize(), 3f, 0f, 1f);
+		yield return PerformAction.Chat(this, ("Chat.Fox" + _chatIndicator).LocalizeWithChar(GameRun), 3f, 0f, 1f);
 		_chatIndicator = 3 - _chatIndicator;
 	}
 

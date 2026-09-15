@@ -84,7 +84,21 @@ public sealed class RuntimeFormatter
 		}
 	}
 
+	internal static readonly Dictionary<string, Func<object>> BuiltinVariables;
+
 	private readonly List<Segment> _segments = new List<Segment>();
+
+	public static void SetBuiltinVariable(string key, Func<object> getter)
+	{
+		BuiltinVariables[key] = getter;
+	}
+
+	static RuntimeFormatter()
+	{
+		BuiltinVariables = new Dictionary<string, Func<object>>();
+		BuiltinVariables["Censor"] = () => "false";
+		BuiltinVariables["Gamepad"] = () => "false";
+	}
 
 	public RuntimeFormatter([JetBrains.Annotations.NotNull] string format)
 	{
@@ -292,6 +306,10 @@ public sealed class RuntimeFormatter
 			{
 				return FormatArgument(field.GetValue(obj), format);
 			}
+			if (BuiltinVariables.TryGetValue(key, out var value))
+			{
+				return FormatArgument(value(), format);
+			}
 			Debug.LogError("Property '" + key + "' not found when formatting '" + obj.GetType().Name + "' with key '" + key + "'");
 			return string.Empty;
 		});
@@ -303,6 +321,10 @@ public sealed class RuntimeFormatter
 		{
 			if (!int.TryParse(key, out var result))
 			{
+				if (BuiltinVariables.TryGetValue(key, out var value))
+				{
+					return FormatArgument(value(), format);
+				}
 				throw new ArgumentException("Invalid sequence format string");
 			}
 			if (result < 0 || result >= args.Length)
@@ -311,6 +333,11 @@ public sealed class RuntimeFormatter
 			}
 			return FormatArgument(args[result], format);
 		});
+	}
+
+	public static string FormatWithBuiltins(string format)
+	{
+		return new RuntimeFormatter(format).Format((string key, string fmt) => BuiltinVariables.TryGetValue(key, out var value) ? FormatArgument(value(), fmt) : string.Empty);
 	}
 
 	internal static string FormatArgument(object arg, string format)
@@ -348,72 +375,99 @@ public sealed class RuntimeFormatter
 			int num;
 			if (format.StartsWith(finding, StringComparison.OrdinalIgnoreCase))
 			{
-				int length = finding.Length;
-				if (length >= format.Length || format[length] != '=')
+				int i;
+				for (i = finding.Length; i < format.Length && format[i] == ' '; i++)
+				{
+				}
+				if (i >= format.Length || format[i] != '=')
 				{
 					throw new ArgumentException("Invalid format " + new string(format));
 				}
-				length++;
-				if (length >= format.Length)
+				for (i++; i < format.Length && format[i] == ' '; i++)
+				{
+				}
+				if (i >= format.Length)
 				{
 					throw new ArgumentException("Invalid format " + new string(format));
 				}
+				bool flag = false;
 				char c;
-				if (format[length] == '"' || format[length] == '\'')
+				if (format[i] == '"' || format[i] == '\'')
 				{
-					c = format[length];
-					length++;
+					c = format[i];
+					i++;
+				}
+				else if (format[i] == '\\' && i + 1 < format.Length && (format[i + 1] == '"' || format[i + 1] == '\''))
+				{
+					c = format[i + 1];
+					i += 2;
+					flag = true;
 				}
 				else
 				{
 					c = ' ';
 				}
-				int i;
-				for (i = length; i < format.Length && format[i] != c; i++)
+				int j;
+				for (j = i; j < format.Length && (format[j] != '\\' || j + 1 >= format.Length || format[j + 1] != c) && (format[j] != c || flag); j++)
 				{
 				}
-				if (i == format.Length && c != ' ')
+				if (j == format.Length && c != ' ')
 				{
 					throw new ArgumentException("Invalid format " + new string(format));
 				}
 				readOnlySpan = format;
-				num = length;
-				output = new string(readOnlySpan.Slice(num, i - num));
+				num = i;
+				output = new string(readOnlySpan.Slice(num, j - num));
 				return true;
 			}
-			int j;
-			for (j = 0; j < format.Length && format[j] != '='; j++)
+			int k;
+			for (k = 0; k < format.Length && format[k] != '='; k++)
 			{
 			}
-			if (j == format.Length)
+			if (k == format.Length)
 			{
 				output = null;
 				return false;
 			}
-			j++;
-			if (j == format.Length)
+			for (k++; k < format.Length && format[k] == ' '; k++)
+			{
+			}
+			if (k == format.Length)
 			{
 				break;
 			}
+			bool flag2 = false;
 			char c2;
-			if (format[j] == '"' || format[j] == '\'')
+			if (format[k] == '"' || format[k] == '\'')
 			{
-				c2 = format[j];
-				j++;
+				c2 = format[k];
+				k++;
+			}
+			else if (format[k] == '\\' && k + 1 < format.Length && (format[k + 1] == '"' || format[k + 1] == '\''))
+			{
+				c2 = format[k + 1];
+				k += 2;
+				flag2 = true;
 			}
 			else
 			{
 				c2 = ' ';
 			}
-			for (; j < format.Length && format[j] != c2; j++)
+			for (; k < format.Length; k++)
 			{
-			}
-			if (j < format.Length && format[j] == c2)
-			{
-				j++;
+				if (format[k] == '\\' && k + 1 < format.Length && format[k + 1] == c2)
+				{
+					k += 2;
+					break;
+				}
+				if (format[k] == c2 && !flag2)
+				{
+					k++;
+					break;
+				}
 			}
 			readOnlySpan = format;
-			num = j;
+			num = k;
 			format = readOnlySpan.Slice(num, readOnlySpan.Length - num);
 		}
 		output = null;

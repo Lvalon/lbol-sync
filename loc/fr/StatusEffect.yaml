@@ -49,7 +49,7 @@ TempFirepowerNegative:
     \ other='s'}|.\n(|Puissance| modifie les dégâts infligés par les attaques.)"
   Brief: "|Puissance| diminuée jusqu'à la fin du tour.\n(|Puissance| modifie les dégâts\
     \ infligés par les attaques.)"
-  Name: Diminution Temporaire de la Puissance
+  Name: Diminution Temporaire de Puissance
 FirepowerNegative:
   Description: "Perdez {Level} |Puissance{Level:plural one='' other='s'}|.\n(|Puissance|\
     \ modifie les dégâts infligés par les attaques.)"
@@ -172,7 +172,7 @@ WindGirl:
   Description: L'|Esquive| de {OwnerName} est réapprovisionnée à {Level} à la fin
     de son tour.
   Name: Bénédiction du Dieu du Vent
-  Brief: "Chaque fois que {OwnerName} gagne |Bénédiction du Dieu du Vent|, il gagne\
+  Brief: "Chaque fois que {OwnerName} gagne |Bénédiction du Dieu du Vent|, elle gagne\
     \ autant d'|Esquive|.\nL'|Esquive| de {OwnerName} est reconstituée jusqu'à un\
     \ montant fixe à la fin de son tour."
 RinSummon:
@@ -204,7 +204,7 @@ LongEscape:
   Description: '{OwnerName} quittera la bataille lorsque sa vie sera inférieure à
     {Level}.
 
-    Donne {Level} <Sprite="Point" then="Gold"> une fois vaincu.'
+    Donnera {Level} <sprite="Point" name="Gold"> une fois vaincue.'
   Name: Du Calme
 EnemyEnergy:
   Description: '{OwnerName} gagne <sprite="Point" name="Power"> égal aux dégâts subis.
@@ -233,7 +233,7 @@ ScarletDestiny:
     |d:({Count:plural one='% carte restante' other='% cartes restantes'})|"
   Name: Destin Écarlate
 SingleJiandaoSe:
-  Description: Chaque fois que {PlayerName} joue une carte, subissez {Level} dégât{Level:plural
+  Description: Chaque fois qu'une carte est jouée, {PlayerName} subit {Level} dégât{Level:plural
     one='' other='s'}.
   Name: Lame de Ciseaux Géante
 MadokaBowSe:
@@ -250,10 +250,9 @@ DragonBallSe:
     perd la partie.'
   Name: Boule de Cristal Étoilée
 BoliDajiejieSe:
-  Description: Chaque fois que {OwnerName} a du |Bouclier|, il gagne autant de |Barrière|
-    à la place.
+  Description: Les |Boucliers| de {OwnerName} sont converti en |Barrières|.
   Name: Grande Barrière Hakurei
-  Brief: les |Boucliers| de {OwnerName} sont converti en |Barrières|.
+  Brief: Les |Boucliers| de {OwnerName} sont converti en |Barrières|.
 DoubleLianhuadieSe:
   Description: Chaque fois que {PlayerName} gagne |Bouclier| ou |Barrière|, elle inflige
     {Level} dégât{Level:plural one='' other='s'} à un ennemi aléatoire.
@@ -379,15 +378,15 @@ GainKnifeSe:
   Brief: Lorsque {PlayerName} débute son tour, ajoutez des |Couteaux de lancer| à
     la main.
 PerfectServantUSe:
-  Description: Au début du prochain tour de {OwnerName}, il ajoute {Level} {Mana}
-    et pioche {Level:plural one='% carte' other='% cartes'}.
-  Name: Parfait Serviteur
-  Brief: Au début du prochain tour de {OwnerName}, gagnez {Mana}, piochez des cartes
-    supplémentaires.
+  Description: Lorsque {OwnerName} débute son prochain tour, gagnez {Level} {Mana}
+    et piochez {Level:plural one='% carte' other='% cartes'}.
+  Name: Solutions Supplémentaires
+  Brief: Lorsque {OwnerName} débute son prochain tour, gagnez {Mana} et piochez des
+    cartes supplémentaires.
 PerfectServantWSe:
-  Name: Parfait Serviteur
+  Name: Prêt à Partir
   Description: Après la prochaine étape de pioche de {OwnerName}, toutes les cartes
-    de la main |coûtent temporairement| {Level} de moins à jouer.
+    de la main |coûtent temporairement| {Level} mana aléatoire de moins à jouer.
   Brief: Après avoir pioché au début du tour suivant, chaque carte de la main a un
     |coût temporaire| réduit.
 TimeIsLimited:
@@ -421,7 +420,7 @@ DeathExplodeCount:
 Drowning:
   Name: Noyade
   Description: '{OwnerName} subit {Level} dégâts à la fin de son tour.'
-  Brief: Lorsque {OwnerName} finit son tour, il subit des dégâts.
+  Brief: '{OwnerName} subit des dégâts à la fin de son tour.'
   ExtraDescription: "{OwnerName} subit {Level} dégât{Level:plural one='' other='s'}\
     \ à la fin de son tour.\nBattez la Fille Noyée pour supprimer cet effet."
 LoveGirlDamageReduce:
@@ -508,7 +507,7 @@ MirrorImage:
 Sleep:
   Name: Dévoreur de Rêves
   Description: "La |Barrière| de {OwnerName} est reconstituée à {Level} à la fin de\
-    \ son tour.\nSe réveille lorsqu'il subit des dégâts ou après {Count} tour{Count:plural\
+    \ son tour.\nSe réveille lorsque des dégâts sont subis ou après {Count} tour{Count:plural\
     \ one='' other='s'}."
 DreamMaster:
   Name: Créateur de Rêves
@@ -530,7 +529,7 @@ QiannianShenqiSe:
   Description: "{PlayerName} ne peut piocher que {Limit} cartes à chaque tour.\n|d:({Count}\
     \ carte{Count:plural one=' restante' other='s restantes'}.)|"
   ExtraDescription: "Après que {PlayerName} ait pioché {Limit} cartes à chaque tour,\
-    \ il perd {Level} point{Level:plural one='' other='s'} de vie pour chaque carte\
+    \ elle perd {Level} point{Level:plural one='' other='s'} de vie pour chaque carte\
     \ suivante piochée.\n|d:({Count} carte{Count:plural one=' restante' other='s restantes'}.)|"
 InfinityGemsSe:
   Name: Gant avec Pierres Précieuses Incrustées
@@ -574,9 +573,9 @@ BurstUpgrade:
   Brief: Augmente le multiplicateur de dégâts du mode |Saturation|.
 ScryBlockSe:
   Name: Préméditation
-  Description: Chaque fois que {PlayerName} |sonde|, il gagne {Level} |Bouclier{Level:plural
+  Description: Chaque fois que {PlayerName} |sonde|, gagnez {Level} |Bouclier{Level:plural
     one='' other='s'}|.
-  Brief: Chaque fois que {PlayerName} |sonde|, il gagne du |Bouclier|.
+  Brief: Chaque fois que {PlayerName} |sonde|, gagnez du |Bouclier|.
 MasterOfCollectionSe:
   Name: Maître de Collection
   Description: À chaque fois qu'une carte est |Retenue|, réduisez son coût de {Level}
@@ -702,14 +701,14 @@ YachieDefendSe:
     \ perd autant de points de vie à la place."
 TodayYesterdaySe:
   Name: Gensokyo, Passé et Présent
-  Brief: Chaque fois que {OwnerName} esquive une attaque, il gagne de la |Puissance|.
-  Description: Chaque fois que {OwnerName} esquive une attaque, il gagne {Level} |Puissance{Level:plural
-    one='' other='s'}|.
+  Brief: Chaque fois que {OwnerName} esquive une attaque, elle gagne de la |Puissance|.
+  Description: Chaque fois que {OwnerName} esquive une attaque, elle gagne {Level}
+    |Puissance{Level:plural one='' other='s'}|.
 Poison:
-  Brief: Au début du tour de {OwnerName}, il perd de la vie, puis l'effet du |Poison|
+  Brief: Au début de son tour, {OwnerName} perd de la vie, puis l'effet du |Poison|
     est diminué.
   Name: Poison
-  Description: Au début du tour de {OwnerName}, il perd {Level} points de vie, puis
+  Description: Au début de son tour, {OwnerName} perd {Level} points de vie, puis
     perd 1 |Poison|.
 ZhenmiaowanAttackSe:
   ExtraDescription: Le coût des cartes diminue de {Mana} ce tour-ci.
@@ -839,10 +838,10 @@ ReimuFreeAttackSe:
   Brief: Le coût des prochaines cartes d'attaque de ce tour est de {Mana}.
 BlackPoisonSe:
   Name: Danse Sombre
-  Description: "{PlayerName} applique {Level} |Poison{Level:plural one='' other='s'}|\
-    \ chaque fois qu'il attaque en infligeant des dégâts non bloqués."
-  Brief: Appliquez du |Poison| chaque fois que {PlayerName} attaque en infligeant
-    des dégâts non bloqués.
+  Description: "Chaque fois que {PlayerName} inflige des dégâts non bloqués à un ennemi,\
+    \ appliquez {Level} |Poison{Level:plural one='' other='s'}| à cet ennemi."
+  Brief: Chaque fois que {PlayerName} inflige des dégâts non bloqués à un ennemi,
+    appliquez du |Poison| à cet ennemi.
 SihunYuSe:
   Description: Lorsque {OwnerName} finit son tour, elle attire des ennemis aléatoires
     dans le combat.
@@ -863,10 +862,10 @@ MinengZhuruSe:
     \ fois supplémentaires."
 PrismriverSe:
   Name: Concerto Prismatique
-  Description: Chaque fois que {PlayerName} doit gagner une certaine quantité de mana,
-    il gagne autant de <sprite="ManaSprite" name="P"> à la place.
-  Brief: Chaque fois que {PlayerName} doit gagner une certaine quantité de mana, il
-    gagne autant de <sprite="ManaSprite" name="P"> à la place.
+  Description: Transformez tout le mana gagné en <sprite="ManaSprite" name="P"> pendant
+    ce combat.
+  Brief: Transformez tout le mana gagné en <sprite="ManaSprite" name="P"> pendant
+    ce combat.
 AutoKnifeSe:
   Name: Couteau d'Argent Ensorcelé
   Description: Tous les |Couteaux de lancer| ont |Auto-exil|.
@@ -1452,3 +1451,12 @@ PaidTdm:
   Name: Recharges Gratuites
   Description: '{OwnerName} a déjà payé !'
   Brief: '{OwnerName} a déjà payé !'
+YonglinBurstSe:
+  Name: Pilule de Rêve de Papillon
+  Description: "{PlayerName} double ses dégâts d'attaque {Duration:plural one=\"jusqu'à\
+    \ la fin du tour\" other=\"pendant % tours (celui-ci inclus)\"}."
+  Brief: "{PlayerName} double ses dégâts d'attaque."
+ShanghaiTarget:
+  Name: Cible Principale
+  Description: Les |e:Poupées Shanghai| ciblent leurs attaques sur {OwnerName}.
+  Brief: Les |e:Poupées Shanghai| ciblent leurs attaques sur {OwnerName}.

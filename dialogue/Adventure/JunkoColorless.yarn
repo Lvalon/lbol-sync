@@ -34,17 +34,10 @@ Select one colored mana from the mana base and convert it into two colorless man
     <<endif>>
     {getPlayerName()} feels her {$colorName} mana being purified. #line:04cb1b4
 -> [Refuse] Nothing happens. #line:04e31e3
-    <<if getPlayerId() == "Reimu">>
-        <<lPlayerName>>
-        "None of your business." #line:03adee5
-    <<elseif getPlayerId() == "Marisa">>
-        <<lPlayerName>>
-        "No, I refuse to give up a single bit of my mana." #line:0855211
-    <<elseif getPlayerId() == "Sakuya">>
-        <<lPlayerName>>
-        "I already have enough colorless mana. Excuse me." #line:0069a4b
-    <<else>>
-        <<lPlayerName>>
-        "None of your business." #line:00b8f03
-    <<endif>>
+    <<lPlayerName>>
+    "None of your business." #line:00b8f03
+    // as Marisa: "No, I refuse to give up a single bit of my mana."
+    // as Sakuya: "I already have enough colorless mana. Excuse me."
+    // as Cirno: "This sounds complicated and troublesome. I think I'll just skip it."
+    // as Koishi: "My sister has told me way too many times that I'm 'too pure.'"
 ===

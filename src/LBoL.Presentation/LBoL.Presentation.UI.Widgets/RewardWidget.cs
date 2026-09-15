@@ -51,6 +51,8 @@ public class RewardWidget : MonoBehaviour, IPointerEnterHandler, IEventSystemHan
 
 	public CardWidget ToolCardWidget => toolCard;
 
+	public GameObject GamepadTarget => button.gameObject;
+
 	public StationReward StationReward
 	{
 		get

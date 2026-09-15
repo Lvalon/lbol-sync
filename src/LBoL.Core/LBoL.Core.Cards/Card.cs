@@ -20,16 +20,6 @@ namespace LBoL.Core.Cards;
 [Localizable]
 public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostFilter
 {
-	protected enum PerformTargetType
-	{
-		Player,
-		ToTarget,
-		TargetSelf,
-		EachEnemy,
-		EachEnemySelf,
-		WorldSpace
-	}
-
 	internal sealed class CardFormatWrapper : GameEntityFormatWrapper
 	{
 		private readonly Card _card;
@@ -89,6 +79,16 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 			int value2 = battle4.CalculateDamage(_card, battle4.Player, _card.PendingTarget, damageInfo);
 			return GameEntityFormatWrapper.WrappedFormatNumber(num, value2, format);
 		}
+	}
+
+	protected enum PerformTargetType
+	{
+		Player,
+		ToTarget,
+		TargetSelf,
+		EachEnemy,
+		EachEnemySelf,
+		WorldSpace
 	}
 
 	private readonly GameEventHandlerHolder _handlerHolder = new GameEventHandlerHolder();
@@ -1172,7 +1172,9 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 
 	public virtual bool CanUse => true;
 
-	public virtual string CantUseMessage => "ErrorChat.CardNotUsable".Localize();
+	public virtual string CantUseMessage => "ErrorChat.CardNotUsable".LocalizeWithChar(GameRun);
+
+	public virtual ChatType CantUseChatType => ChatType.PlayerThink;
 
 	public ManaGroup? PendingManaUsage
 	{
@@ -1219,6 +1221,10 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 				return false;
 			}
 			if (!Config.FindInBattle)
+			{
+				return false;
+			}
+			if (HasKeyword(Keyword.Disposable))
 			{
 				return false;
 			}
@@ -1360,6 +1366,9 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		}
 	}
 
+	[UsedImplicitly]
+	public override EntityName SelfName => GetName().WithColor();
+
 	public override string Description
 	{
 		get
@@ -1397,6 +1406,12 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 			throw new InvalidOperationException("Cannot get prevent card message key for " + DebugName);
 		}
 	}
+
+	public virtual ChatType PreventCardUsageChatType => ChatType.PlayerThink;
+
+	public string EnchantmentStickerId { get; private set; }
+
+	public bool EnchantmentChanged { get; set; }
 
 	public event Action Activating;
 
@@ -1750,6 +1765,13 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		return list;
 	}
 
+	public Card CloneAndGiveTheSameInstanceId(bool setGameRun = false)
+	{
+		Card card = Clone(setGameRun);
+		card.InstanceId = InstanceId;
+		return card;
+	}
+
 	public Card CloneBattleCard()
 	{
 		Card card = TypeFactory<Card>.CreateInstance(GetType());
@@ -1839,7 +1861,10 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		{
 			throw new InvalidOperationException("Cannot leave battle while not in battle");
 		}
-		AuraCost = ManaGroup.Empty;
+		if (!IsXCost)
+		{
+			AuraCost = ManaGroup.Empty;
+		}
 		OnLeaveBattle();
 		_handlerHolder.ClearEventHandlers();
 		Battle = null;
@@ -1913,7 +1938,7 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		return null;
 	}
 
-	internal IEnumerable<BattleAction> GetActions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition, bool kicker, bool summoning, IList<DamageAction> damageActions)
+	protected virtual IEnumerable<BattleAction> PlayCardPerformAction()
 	{
 		bool overrideAnima = false;
 		if (Config.Perform.Length != 0)
@@ -1945,6 +1970,14 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 				yield return SpellAnime;
 			}
 		}
+	}
+
+	internal IEnumerable<BattleAction> GetActions(UnitSelector selector, ManaGroup consumingMana, Interaction precondition, bool kicker, bool summoning, IList<DamageAction> damageActions)
+	{
+		foreach (BattleAction item4 in PlayCardPerformAction())
+		{
+			yield return item4;
+		}
 		PendingManaUsage = consumingMana;
 		if (selector.Type == TargetType.SingleEnemy)
 		{
@@ -1953,13 +1986,13 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		if (kicker)
 		{
 			KickerPlaying = true;
-			foreach (BattleAction item4 in KickerActions(selector, consumingMana, precondition))
+			foreach (BattleAction item5 in KickerActions(selector, consumingMana, precondition))
 			{
-				if (item4 is DamageAction item)
+				if (item5 is DamageAction item)
 				{
 					damageActions.Add(item);
 				}
-				yield return item4;
+				yield return item5;
 			}
 		}
 		else
@@ -1968,24 +2001,24 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 			if (summoning)
 			{
 				yield return SkillAnime;
-				foreach (BattleAction item5 in SummonActions(selector, consumingMana, precondition))
+				foreach (BattleAction item6 in SummonActions(selector, consumingMana, precondition))
 				{
-					if (item5 is DamageAction item2)
+					if (item6 is DamageAction item2)
 					{
 						damageActions.Add(item2);
 					}
-					yield return item5;
+					yield return item6;
 				}
 			}
 			else
 			{
-				foreach (BattleAction item6 in Actions(selector, consumingMana, precondition))
+				foreach (BattleAction item7 in Actions(selector, consumingMana, precondition))
 				{
-					if (item6 is DamageAction item3)
+					if (item7 is DamageAction item3)
 					{
 						damageActions.Add(item3);
 					}
-					yield return item6;
+					yield return item7;
 				}
 			}
 		}
@@ -2240,12 +2273,17 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 		List<Unit> list = targets.ToList();
 		foreach (Unit item in list)
 		{
-			int? level2 = level;
-			int? duration2 = duration;
-			int? num = limit;
-			ApplyStatusEffectAction applyStatusEffectAction = new ApplyStatusEffectAction(count: count, limit: num, startAutoDecreasing: startAutoDecreasing, type: type, target: item, level: level2, duration: duration2, occupationTime: (item == list.LastOrDefault()) ? occupationTime : 0f);
-			applyStatusEffectAction.Args.Effect.SourceCard = this;
-			yield return applyStatusEffectAction;
+			if (!Battle.BattleShouldEnd)
+			{
+				int? level2 = level;
+				int? duration2 = duration;
+				int? num = limit;
+				ApplyStatusEffectAction applyStatusEffectAction = new ApplyStatusEffectAction(count: count, limit: num, startAutoDecreasing: startAutoDecreasing, type: type, target: item, level: level2, duration: duration2, occupationTime: (item == list.LastOrDefault()) ? occupationTime : 0f);
+				applyStatusEffectAction.Args.Effect.SourceCard = this;
+				yield return applyStatusEffectAction;
+				continue;
+			}
+			yield break;
 		}
 	}
 
@@ -3040,5 +3078,25 @@ public abstract class Card : GameEntity, IVerifiable, INotifyActivating, IXCostF
 			return (card: card, upgradedCard: card2);
 		}
 		return (card: card, upgradedCard: null);
+	}
+
+	public void SetEnchantmentId(string enchantmentId)
+	{
+		if (!(EnchantmentStickerId == enchantmentId))
+		{
+			EnchantmentStickerId = enchantmentId;
+			EnchantmentChanged = true;
+			NotifyChanged();
+		}
+	}
+
+	public void ClearEnchantmentStickerId()
+	{
+		if (EnchantmentStickerId != null)
+		{
+			EnchantmentStickerId = null;
+			EnchantmentChanged = true;
+			NotifyChanged();
+		}
 	}
 }

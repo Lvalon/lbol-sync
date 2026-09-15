@@ -12,6 +12,10 @@ title: Main
 -> [Receive Clothes] Gain Exhibit: |Idol T-Shirt|. #line:0678716
     <<lPlayerName>>
     "It's free? I'll take one, then." #line:0ba9037
+    // as Marisa: "Free? That means I could borrow it without returning, right?"
+    // as Sakuya: "Free, you say? The souvenir I'm bringing for Milady this time is quite unique."
+    // as Cirno: "Things made for the strongest should be free."
+    // as Koishi: "Free of charge? Let me dress my sis up with this tonight."
     <<gainExhibit IdolTshirt>>
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Hecatia>>
@@ -19,6 +23,10 @@ title: Main
 -> [Trade Clothes] Gain Exhibit: |Idol T-Shirt (Large)|. #line:01566ec
     <<lPlayerName>>
     "It's free? I'll take one, then. A large one." #line:059fbd3
+    // as Marisa: "Great opportunity—give me the large one!"
+    // as Sakuya: "I'll take this as a souvenir for Meiling. Just hand me the larger one for now."
+    // as Cirno: "Of course I'm taking the largest one!"
+    // as Koishi: "Well, I'll take this large one! This looks great!"
     <<gainExhibit IdolTshirt SetToLarge>>
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Hecatia>>
@@ -26,5 +34,8 @@ title: Main
 -> [Leave] Nothing happens. #line:00d22b0
     <<crossfadeAdventureImage "3" 0.2>>
     <<lPlayerName>>
-    "Eugh, 'Kaguya-chan'. Talk about gross." #line:0fc2c16
+    "{Censor:select false=\"Eugh, 'Kaguya-chan'. Talk about gross.\" true=\"Ugh, your outfit was already weird enough—let's just forget about it.\"}" #line:0fc2c16
+    // as Sakuya: "It doesn't even look like it would work well as a rag."
+    // as Cirno: "The ice will melt if I wear black..."
+    // as Koishi: "Woah~ This~ isn't~ cute at all!"
 ===

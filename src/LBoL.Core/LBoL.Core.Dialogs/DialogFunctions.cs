@@ -68,10 +68,22 @@ public class DialogFunctions
 		return Library.CreateEnemyUnit(enemyId).GetName().ToString(colored: true);
 	}
 
+	[DialogFunction("getEnemyShortName")]
+	[UsedImplicitly]
+	public string GetEnemyShortName(string enemyId)
+	{
+		return Library.CreateEnemyUnit(enemyId).GetName().ToString(colored: true, NounCase.Nominative, UnitNameStyle.Short);
+	}
+
 	[DialogFunction("getExhibitName")]
 	[UsedImplicitly]
 	public string GetExhibitName(string id)
 	{
+		Exhibit exhibit = GetGameRun().Player.GetExhibit(id);
+		if (exhibit != null)
+		{
+			return exhibit.Name;
+		}
 		return "@Exhibit-" + id;
 	}
 

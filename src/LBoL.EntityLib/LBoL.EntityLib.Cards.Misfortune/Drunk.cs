@@ -11,7 +11,9 @@ public sealed class Drunk : Card
 	[UsedImplicitly]
 	public int Count;
 
-	public override string PreventCardUsageMessage => "ErrorChat.CardDrunk".Localize();
+	public override string PreventCardUsageMessage => "ErrorChat.CardDrunk".LocalizeWithChar(GameRun);
+
+	public override ChatType PreventCardUsageChatType => ChatType.PlayerTalk;
 
 	protected override void OnEnterBattle(BattleController battle)
 	{

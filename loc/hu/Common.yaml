@@ -87,7 +87,7 @@ Explain:
     \ Eirinnél...)|\nA |Mana Bázis| : <sprite=\"ManaSprite\" name=\"W\"><sprite=\"\
     ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\"\
     \ name=\"R\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"\
-    P\"><sprite.\"=\"ManaSprite\" name=\"C\"> Reimu és Marisa Egyedi kártyáit találhatod\
+    P\"><sprite=\"ManaSprite\" name=\"C\"> Reimu és Marisa Egyedi kártyáit találhatod\
     \ meg, mivel a nálad van a |Sötét Varázskönyv|.\n\nEbben az esetben találhatsz\
     \ egy olyan fekete kártyát, amely költsége <sprite=\"ManaSprite\" name=\"B\"><sprite=\"\
     ManaSprite\" name=\"B\">, mivel a kijátszásáért fizethetsz <sprite=\"ManaSprite\"\
@@ -185,6 +185,7 @@ Setting:
   RenderScale: Felbontási skálázás
   FullScreen: Teljes képernyő
   Vsync: Vertikális szinkron (VSync) ({0}fps)
+  SwitchResolution.Auto: Auto
   ScreenVibration: Képernyőrezgés
   Language: Nyelv
   AudioBgm: Háttérzene hangereje
@@ -209,8 +210,9 @@ Setting:
     és Yukari Résében.
   SingleEnemyAutoSelectDescription: Autómaikusan kiválassza-e a kártya célpontját
     ha csak egy ellenfél van életben.
-  ShowShortcutDescription: Mutassa-e a gyorsgombokat a kézben lévő kártyákhoz.
-  ShowShortcut: Kéz gyorsgomb mutatása
+  ShowShortcutDescription: Mutassa-e a {Gamepad:select true='számozott sorrendjét'
+    false='gyorsgombokat'} a kézben lévő kártyák{Gamepad:select true='nak' false='hoz'}.
+  ShowShortcut: Kéz {Gamepad:select false='gyorsgomb' true='sorrend'} mutatása
   SingleEnemyAutoSelect: Egy ellenfél kiválasztás
   ShowCardOrder: Kártyasorrend mutatása
   ShowReload: Újrakezdések számának mutatása
@@ -255,6 +257,10 @@ Setting:
     ToggleMap: Térkép kapcsoló
     ToggleMinimize: Kezelőfelület ideiglenes elrejtése
     SkipDialog: Párbeszéd gyorsítása
+    OriginalButton: Alapkiosztás
+    ButtonMapping: Gombkiosztás
+    GamepadRebindMessage: Nyomd meg a gombot a "{0}" beállításához, az ESC gombbal
+      visszalép.
   XCostWarningDescription: Figyelmeztessen-e mielőtt eljátszol egy X költségű kártyát
     anélkül hogy kiválasztanál egy manát is.
   Warn: Szól
@@ -275,12 +281,13 @@ Setting:
     \ lapok."
   LoopOrder: Színpárok keringése
   LoopOrderOff: Ki<sprite="ManaSprite" name="HWR">
-  LoopOrderDescription: "Felcseréli a Kártyaszínpárokat és MtG stílusban mutatja őket.\n\
-    Fehér/Piros, Fehér/Zöld és Kék/Zöld manák sorrendjét megfordítja. (<sprite=\"\
-    ManaSprite\" name=\"HWR\"><sprite=\"ManaSprite\" name=\"HWG\"><sprite=\"ManaSprite\"\
-    \ name=\"HUG\">→<sprite=\"ManaSprite\" name=\"HRW\"><sprite=\"ManaSprite\" name=\"\
-    HGW\"><sprite=\"ManaSprite\" name=\"HGU\">)\nCsak vizuális a sorrendváltozás (Hibrid\
-    \ Költségek is), és nem változtat az összességi manasorrenden."
+  LoopOrderDescription: "Felcseréli a kártya-színpárokat{Censor:select false=' és\
+    \ MtG stílusban mutatja őket' true=''}.\nFehér/Piros, Fehér/Zöld és Kék/Zöld manák\
+    \ sorrendjét megfordítja. (<sprite=\"ManaSprite\" name=\"HWR\"><sprite=\"ManaSprite\"\
+    \ name=\"HWG\"><sprite=\"ManaSprite\" name=\"HUG\">→<sprite=\"ManaSprite\" name=\"\
+    HRW\"><sprite=\"ManaSprite\" name=\"HGW\"><sprite=\"ManaSprite\" name=\"HGU\"\
+    >)\nCsak vizuális a sorrendváltozás (Hibrid Költségek is), és nem változtat az\
+    \ összességi manasorrenden."
   LoopOrderOn: Be<sprite="ManaSprite" name="HRW">
   AnimatingEnvironmentDescriptionLocked: "Dinamikus hátterek használata Yukari Közében\
     \ és csata közben.\n(Lezárva, menj vissza a Főmenübe hogy változtathass rajta)"
@@ -299,6 +306,8 @@ Setting:
   QuickPlayDescription: "Gyakorlott játékosok számára ajánlott.\nHa egy kártya nem\
     \ igényel célzást, vagy az \"Egy Ellenfél Kiválasztás\" be van kapcsolva, a kártyák\
     \ gyorsabban játszódnak ki, ha csak egy ellenfél maradt."
+  TurboHighLevelHint: A Turbó mód bekapcsolása levonhat a játék tervezett képi és
+    hangi élményéből. Bekapcsolás előtt ajánlott megismerni a játékot alap sebességen.
 StatusEffectType:
   Positive: Erősítés
   Negative: Gyengítés
@@ -317,8 +326,9 @@ Tooltip:
     Description: "A húzó lépésed közben: húzol {0} kártyát a húzó halomból. |d:(A\
       \ Húzó lépésed minden forduló legelején, a forduló elején aktiválódó hatások\
       \ előtt történik.)|\nHa a Húzó halmod üres, akkor az eldobott halomból keverődnek\
-      \ be kártyák a húzó halmodba.\n\nKattints hogy lásd milyen kártyák maradtak\
-      \ a húzó halmodban. |Ez nem mutatja meg a benne lévő kártyák sorrendjét|."
+      \ be kártyák a húzó halmodba.\n\n{Gamepad:select true='Nyomd meg az A-t' false='Kattints\
+      \ rá'}, hogy lásd milyen kártyák maradtak a húzó halmodban. |Ez nem mutatja\
+      \ meg a benne lévő kártyák sorrendjét|."
     Name: Húzó halom
   BaseMana:
     Description: "A fordulók legelején a |manabázisban| lévő manával egyenlő manát\
@@ -358,21 +368,24 @@ Tooltip:
     Name: Eldob
     Description: "Akármikor el dobsz egy kártyát, itt köt ki.\nA forduló végén. az\
       \ el nem használt kártyáid is itt végzik. |d:(Anélkül hogy aktiválnák az eldobó\
-      \ hatásokat)|.\n\nKattints hogy lásd milyen kártyák vannak az Eldobottak közt."
+      \ hatásokat)|.\n\n{Gamepad:select true='Nyomd meg az A-t' false='Kattints rá'},\
+      \ hogy lásd milyen kártyák vannak az Eldobottak közt."
   ExileZone:
     Name: Száműz
-    Description: "A |Száműzött| kártyák itt lyukadnak ki.\nKattints hogy ebben a csatában\
-      \ milyen kártyák kerültek |Száműzetésre|."
+    Description: "A |Száműzött| kártyák itt lyukadnak ki.\n\n{Gamepad:select true='Nyomd\
+      \ meg az A-t' false='Kattints rá'}, hogy lásd ebben a csatában milyen kártyák\
+      \ kerültek |Száműzetésre|."
   EndTurn:
     Name: Forduló vége
-    Description: "Kattints hogy befejezd a fordulódat.\n\nEldobod a kezedben lévő\
-      \ lapokat |d:(Anélkül hogy aktiválódnának az eldobó hatásaik)|.\nMinden ellenfél\
-      \ úgy viselkedik ahogy ő |Szándékozik|. végül húzol {0} kártyát és kezdődik\
-      \ a következő fordulód."
+    Description: "{Gamepad:select true='Nyomd meg az A-t' false='Kattints rá'} hogy\
+      \ befejezd a fordulódat.\n\nEldobod a kezedben lévő lapokat |d:(Anélkül hogy\
+      \ aktiválódnának az eldobó hatásaik)|.\nMinden ellenfél úgy viselkedik ahogy\
+      \ ő |Szándékozik|. végül húzol {0} kártyát és kezdődik a következő fordulód."
   GameSeed:
     Name: Seed
-    Description: "Minden futam véletéeszerű Seed-et használ. Két futam ugyanazzal\
-      \ a Seed-del meg fog egyezni.\n\nKattints hogy kimásold a Seed-et a vágólapra."
+    Description: "Minden futam véletlenszerű Seed-et használ. Két futam ugyanazzal\
+      \ a Seed-del meg fog egyezni.\n\n{Gamepad:select true='' false='Kattints rá,\
+      \ hogy kimásold a Seed-et a vágólapra.'}"
   EntityTitle:
     Character: ' Egyedi'
     Neutral: Semleges
@@ -413,7 +426,8 @@ Tooltip:
   BriefHint:
     Name: Rövid javaslatok
     Description: "Csak a játék egyedi mechanikáihoz lényeges információkat jeleníti\
-      \ meg.\nMár játszottam hasonló játékkal, mint például Slay the Spire"
+      \ meg.\nMár játszottam hasonló játékkal{Censor:select false=', mint például\
+      \ Slay the Spire' true=''}."
   DontShowHint:
     Name: Javaslatok nélkül
     Description: "Nem jelenít meg semilyen javaslatot.\nMár játszottam ezzel a játékkal."
@@ -423,19 +437,21 @@ BattleHint:
     \ amiket kijátszol az eldobott halomra kerülnek. A játékos fordulójának végén\
     \ azok a kártyák, amelyek kézben maradtak, is az eldobott halomra kerülnek.\n\
     Új kártyák fognak húzódni a húzó halomból a játékos következő fordulója legelején."
-  Mana: "Jobb klikkelj a kártyára hogy megnézd a részleteit. (Ez nagyon sok máshol\
-    \ is működik a játékban.)\nA kártyák kijátszása manába kerül. A kártyák értéke\
-    \ a jobb felső sarkukban található.\n7 féle mana lehet a bázisban: Színes mana\
-    \ <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"U\"><sprite=\"\
-    ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\"\
-    \ name=\"G\">, Színtelen mana <sprite=\"ManaSprite\" name=\"C\"> és Többszínű\
-    \ <sprite=\"ManaSprite\" name=\"P\"> amely egyszerre bármely manát helyettesítheti.\n\
-    Általános értékeket, mint <sprite=\"ManaSprite\" name=\"2\"> bármely 2 manával\
-    \ ki lehet fizetni."
+  Mana: "{Gamepad:select true='Nyomd meg az X-et a kártya felett' false='Jobb gombbal\
+    \ kattints rá a kártyára'}, hogy megnézd a részleteit. (Ez nagyon sok máshol is\
+    \ működik a játékban.)\nA kártyák kijátszása manába kerül. A kártyák értéke a\
+    \ jobb felső sarkukban található.\n7 féle mana lehet a bázisban: Színes mana <sprite=\"\
+    ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\"\
+    \ name=\"B\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"\
+    G\">, Színtelen mana <sprite=\"ManaSprite\" name=\"C\"> és Többszínű <sprite=\"\
+    ManaSprite\" name=\"P\"> amely egyszerre bármely manát helyettesítheti.\nÁltalános\
+    \ értékeket, mint <sprite=\"ManaSprite\" name=\"2\"> bármely 2 manával ki lehet\
+    \ fizetni."
   ManaPanel: "A mana panel mutatja mennyi mana van még hátra a tárcában.\nEgy manára\
-    \ bal klikkelve ki tudod \"emelni\". A kiemelt mana minden más mana előtt lesz\
-    \ elköltve.\nJobb klikkelj egy manára hogy az olyan színű összes manát kiemeld.\n\
-    A mana visszatöltődik a játékos fordulója legelején."
+    \ {Gamepad:select true='A-t nyomva' false='rákattintva'} ki tudod \"emelni\".\
+    \ A kiemelt mana minden más mana előtt lesz elköltve.\n{Gamepad:select true='Nyomd\
+    \ meg az X-et egy mana felett' false='Kattints rá egy manára'}, hogy az olyan\
+    \ színű összes manát kiemeld.\nA mana visszatöltődik a játékos fordulója legelején."
   Intro: "Üdvözlünk a Hold-Fővárosi Expon! Tegyél bele mindent hogy megtaláld a Legendák\
     \ Elveszett Ágát!\nHa már játszottál más pakliépítős játékkal ezelőtt, akkor nyugodtan\
     \ kiválaszthatod a |Rövid Javaslatok| opciót, hogy csak azok az információk jelenjenek\
@@ -499,8 +515,7 @@ Credits:
   NeetRudong: Esemény Grafika
   SignalE: Zene
   Zackary: Hang
-  Sana: Karakter Illusztáció
-  Kyu: Karakter & Jelenet illusztráció
+  Sana: Karakterillusztáció és Felügyelet
   Zaochuan: Jelenet Illusztráció
   Anima: Animáció
   Illustrator: Kártya Illusztrátor
@@ -527,6 +542,7 @@ Credits:
   German: Német Lokalizáció
   Ukrainian: Ukrán Lokalizáció
   Hungarian: Magyar Lokalizáció
+  Chara: Karakterillusztráció
 UI:
   SpellTitled: '  {0} "{1}"'
   Yes: Igen
@@ -570,6 +586,7 @@ UI:
     SelectAllSameColorBaseMana: Összes azonos színű bázismana kiválasztása
     OpenCardDetail: Részletek
     PlayCard: Kijátszás
+  GamepadSideCloseHint: 'Bezáráshoz nyomd meg: {0}'
 MainMenu:
   Collection: Gyűjtemény
   ComplexRules: Haladó szabályok
@@ -646,8 +663,8 @@ StartGame:
   SkillExhibit: Kezdő kiállítási tárgy
   StartMoney: Kezdőtőke
   StartHp: Kezdő életerő
-  DifficultyHint: Ha még nem játszottál "Slay the Spire"-t, akkor javasolt könnyű
-    módban játszanod először.
+  DifficultyHint: Ha még nem játszottál {Censor:select false='"Slay the Spire"-el'
+    true='roguelike pakliépítőkkel'}, akkor javasolt könnyű módban játszanod először.
   ClearNormal: Teljesítve
   ClearTrue: Tökéletesen teljesítve
   NeedClear: Teljesítsd az előző nehézséget hogy feloldd.
@@ -723,6 +740,7 @@ Map:
   Select: Főellenség kiválasztása
   Trade: Cserekereskedés
   BattleAdvTest: Teszt
+  GamepadHint: 'A térkép bezárása: {0}'
 Chat:
   FraudRabbitStart1: Van információm a tettesről, a tied lehet ha elég mély a zsebed.
   Fox0: Ó, Istenem! Milyen szép fiatal leány~
@@ -802,6 +820,463 @@ Chat:
   LongPaper: Különleges küldemény {d:0}! Olvassátok!
   LongPlace: Otthonod
   LongPaperPlayer: "???\nKi olvassa ezt a szemetet?"
+  Fox2.Alice: '  '
+  SickGirl.Reimu: '  '
+  SickGirl.Marisa: '  '
+  SickGirl.Sakuya: '  '
+  SickGirl.Cirno: '  '
+  SickGirl.Koishi: '  '
+  SickGirl.Alice: '  '
+  WaterGirl.Reimu: '  '
+  Luna.Marisa: '  '
+  Luna.Sakuya: '  '
+  Luna.Cirno: '  '
+  Luna.Koishi: '  '
+  Luna.Alice: '  '
+  Star.Reimu: '  '
+  Star.Marisa: '  '
+  Star.Sakuya: '  '
+  Star.Cirno: '  '
+  Star.Koishi: '  '
+  Star.Alice: '  '
+  SunnySpell.Reimu: '  '
+  SunnySpell.Marisa: '  '
+  FraudRabbitStart1.Reimu: '  '
+  FraudRabbitStart2.Reimu: '  '
+  FraudRabbitPlayer.Koishi: '  '
+  WaterGirl.Marisa: '  '
+  LoveGirlPlayer.Cirno: '  '
+  HetongKailang2.Marisa: '  '
+  HetongYinchen2.Marisa: '  '
+  Terminator.Reimu: '  '
+  YaTiangou1.Cirno: '  '
+  YaTiangou1.Alice: '  '
+  YaTiangou2.Cirno: '  '
+  Limao1.Koishi: '  '
+  RinKoishi1.Reimu: '  '
+  RinKoishi2.Koishi: '  '
+  Youmu1.Koishi: '  '
+  Clownpiece1.Alice: '  '
+  Clownpiece3.Cirno: '  '
+  SijiTurn1.Marisa: '  '
+  DoremySleep.Sakuya: '  '
+  DoremyKill.Sakuya: '  '
+  LongPlace.Marisa: '  '
+  LongEscape1.Cirno: '  '
+  LongEscape2.Cirno: '  '
+  FraudRabbitStart1.Marisa: '  '
+  FraudRabbitStart1.Sakuya: '  '
+  FraudRabbitStart1.Cirno: '  '
+  FraudRabbitStart1.Koishi: '  '
+  FraudRabbitStart1.Alice: '  '
+  FraudRabbitStart2.Marisa: '  '
+  FraudRabbitStart2.Sakuya: '  '
+  FraudRabbitStart2.Cirno: '  '
+  FraudRabbitStart2.Koishi: '  '
+  FraudRabbitStart2.Alice: '  '
+  FraudRabbitOnlyOne.Reimu: '  '
+  FraudRabbitOnlyOne.Marisa: '  '
+  FraudRabbitOnlyOne.Sakuya: '  '
+  FraudRabbitOnlyOne.Cirno: '  '
+  FraudRabbitOnlyOne.Koishi: '  '
+  FraudRabbitOnlyOne.Alice: '  '
+  FraudRabbitNoMoney.Reimu: '  '
+  FraudRabbitNoMoney.Marisa: '  '
+  FraudRabbitNoMoney.Sakuya: '  '
+  FraudRabbitNoMoney.Cirno: '  '
+  FraudRabbitNoMoney.Koishi: '  '
+  FraudRabbitNoMoney.Alice: '  '
+  FraudRabbitLongTurn.Reimu: '  '
+  FraudRabbitLongTurn.Marisa: '  '
+  FraudRabbitLongTurn.Sakuya: '  '
+  FraudRabbitLongTurn.Cirno: '  '
+  FraudRabbitLongTurn.Koishi: '  '
+  FraudRabbitLongTurn.Alice: '  '
+  FraudRabbitPlayer.Reimu: '  '
+  FraudRabbitPlayer.Marisa: '  '
+  FraudRabbitPlayer.Sakuya: '  '
+  FraudRabbitPlayer.Cirno: '  '
+  FraudRabbitPlayer.Alice: '  '
+  Fox0.Reimu: '  '
+  Fox0.Marisa: '  '
+  Fox0.Sakuya: '  '
+  Fox0.Cirno: '  '
+  Fox0.Koishi: '  '
+  Fox0.Alice: '  '
+  Fox1.Reimu: '  '
+  Fox1.Marisa: '  '
+  Fox1.Sakuya: '  '
+  Fox1.Cirno: '  '
+  Fox1.Koishi: '  '
+  Fox1.Alice: '  '
+  Fox2.Reimu: '  '
+  Fox2.Marisa: '  '
+  Fox2.Sakuya: '  '
+  Fox2.Cirno: '  '
+  Fox2.Koishi: '  '
+  WaterGirl.Sakuya: '  '
+  WaterGirl.Cirno: '  '
+  WaterGirl.Koishi: '  '
+  WaterGirl.Alice: '  '
+  LoveGirlPlayer.Reimu: '  '
+  LoveGirlPlayer.Marisa: '  '
+  LoveGirlPlayer.Sakuya: '  '
+  LoveGirlPlayer.Koishi: '  '
+  LoveGirlPlayer.Alice: '  '
+  LoveGirlRespond.Reimu: '  '
+  LoveGirlRespond.Marisa: '  '
+  LoveGirlRespond.Sakuya: '  '
+  LoveGirlRespond.Cirno: '  '
+  LoveGirlRespond.Koishi: '  '
+  LoveGirlRespond.Alice: '  '
+  LoveGirlEscape.Reimu: '  '
+  LoveGirlEscape.Marisa: '  '
+  LoveGirlEscape.Sakuya: '  '
+  LoveGirlEscape.Cirno: '  '
+  LoveGirlEscape.Koishi: '  '
+  LoveGirlEscape.Alice: '  '
+  LoveGirlFallInLove.Reimu: '  '
+  LoveGirlFallInLove.Marisa: '  '
+  LoveGirlFallInLove.Sakuya: '  '
+  LoveGirlFallInLove.Cirno: '  '
+  LoveGirlFallInLove.Koishi: '  '
+  LoveGirlFallInLove.Alice: '  '
+  HetongKailang1.Reimu: '  '
+  HetongKailang1.Marisa: '  '
+  HetongKailang1.Sakuya: '  '
+  HetongKailang1.Cirno: '  '
+  HetongKailang1.Koishi: '  '
+  HetongKailang1.Alice: '  '
+  HetongKailang2.Reimu: '  '
+  HetongKailang2.Sakuya: '  '
+  HetongKailang2.Cirno: '  '
+  HetongKailang2.Koishi: '  '
+  HetongKailang2.Alice: '  '
+  HetongKailang3.Reimu: '  '
+  HetongKailang3.Marisa: '  '
+  HetongKailang3.Sakuya: '  '
+  HetongKailang3.Cirno: '  '
+  HetongKailang3.Koishi: '  '
+  HetongKailang3.Alice: '  '
+  HetongYinchen1.Reimu: '  '
+  HetongYinchen1.Marisa: '  '
+  HetongYinchen1.Sakuya: '  '
+  HetongYinchen1.Cirno: '  '
+  HetongYinchen1.Koishi: '  '
+  HetongYinchen1.Alice: '  '
+  HetongYinchen2.Reimu: '  '
+  HetongYinchen2.Sakuya: '  '
+  HetongYinchen2.Cirno: '  '
+  HetongYinchen2.Koishi: '  '
+  HetongYinchen2.Alice: '  '
+  Scout.Reimu: '  '
+  Scout.Marisa: '  '
+  Scout.Sakuya: '  '
+  Scout.Cirno: '  '
+  Scout.Koishi: '  '
+  Scout.Alice: '  '
+  Purifier.Reimu: '  '
+  Purifier.Marisa: '  '
+  Purifier.Sakuya: '  '
+  Purifier.Cirno: '  '
+  Purifier.Koishi: '  '
+  Purifier.Alice: '  '
+  Terminator.Marisa: '  '
+  Terminator.Sakuya: '  '
+  Terminator.Cirno: '  '
+  Terminator.Koishi: '  '
+  Terminator.Alice: '  '
+  Terminator0.Reimu: '  '
+  Terminator0.Marisa: '  '
+  Terminator0.Sakuya: '  '
+  Terminator0.Cirno: '  '
+  Terminator0.Koishi: '  '
+  Terminator0.Alice: '  '
+  Terminator1.Reimu: '  '
+  Terminator1.Marisa: '  '
+  Terminator1.Sakuya: '  '
+  Terminator1.Cirno: '  '
+  Terminator1.Koishi: '  '
+  Terminator1.Alice: '  '
+  Terminator2.Reimu: '  '
+  Terminator2.Marisa: '  '
+  Terminator2.Sakuya: '  '
+  Terminator2.Cirno: '  '
+  Terminator2.Koishi: '  '
+  Terminator2.Alice: '  '
+  Terminator3.Reimu: '  '
+  Terminator3.Marisa: '  '
+  Terminator3.Sakuya: '  '
+  Terminator3.Cirno: '  '
+  Terminator3.Koishi: '  '
+  Terminator3.Alice: '  '
+  YaTiangou1.Reimu: '  '
+  YaTiangou1.Marisa: '  '
+  YaTiangou1.Sakuya: '  '
+  YaTiangou1.Koishi: '  '
+  YaTiangou2.Reimu: '  '
+  YaTiangou2.Marisa: '  '
+  YaTiangou2.Sakuya: '  '
+  YaTiangou2.Koishi: '  '
+  YaTiangou2.Alice: '  '
+  HardworkRabbit1.Reimu: '  '
+  HardworkRabbit1.Marisa: '  '
+  HardworkRabbit1.Sakuya: '  '
+  HardworkRabbit1.Cirno: '  '
+  HardworkRabbit1.Koishi: '  '
+  HardworkRabbit1.Alice: '  '
+  HardworkRabbit2.Reimu: '  '
+  HardworkRabbit2.Marisa: '  '
+  HardworkRabbit2.Sakuya: '  '
+  HardworkRabbit2.Cirno: '  '
+  HardworkRabbit2.Koishi: '  '
+  HardworkRabbit2.Alice: '  '
+  LazyRabbit.Reimu: '  '
+  LazyRabbit.Marisa: '  '
+  LazyRabbit.Sakuya: '  '
+  LazyRabbit.Cirno: '  '
+  LazyRabbit.Koishi: '  '
+  LazyRabbit.Alice: '  '
+  Limao1.Reimu: '  '
+  Limao1.Marisa: '  '
+  Limao1.Sakuya: '  '
+  Limao1.Cirno: '  '
+  Limao1.Alice: '  '
+  Limao2.Reimu: '  '
+  Limao2.Marisa: '  '
+  Limao2.Sakuya: '  '
+  Limao2.Cirno: '  '
+  Limao2.Koishi: '  '
+  Limao2.Alice: '  '
+  Sunny1.Reimu: '  '
+  Sunny1.Marisa: '  '
+  Sunny1.Sakuya: '  '
+  Sunny1.Cirno: '  '
+  Sunny1.Koishi: '  '
+  Sunny1.Alice: '  '
+  Sunny2.Reimu: '  '
+  Sunny2.Marisa: '  '
+  Sunny2.Sakuya: '  '
+  Sunny2.Cirno: '  '
+  Sunny2.Koishi: '  '
+  Sunny2.Alice: '  '
+  Luna.Reimu: '  '
+  SunnySpell.Sakuya: '  '
+  SunnySpell.Cirno: '  '
+  SunnySpell.Koishi: '  '
+  SunnySpell.Alice: '  '
+  LunaSpell.Reimu: '  '
+  LunaSpell.Marisa: '  '
+  LunaSpell.Sakuya: '  '
+  LunaSpell.Cirno: '  '
+  LunaSpell.Koishi: '  '
+  LunaSpell.Alice: '  '
+  StarSpell.Reimu: '  '
+  StarSpell.Marisa: '  '
+  StarSpell.Sakuya: '  '
+  StarSpell.Cirno: '  '
+  StarSpell.Koishi: '  '
+  StarSpell.Alice: '  '
+  Aya1.Reimu: '  '
+  Aya1.Marisa: '  '
+  Aya1.Sakuya: '  '
+  Aya1.Cirno: '  '
+  Aya1.Koishi: '  '
+  Aya1.Alice: '  '
+  Aya2.Reimu: '  '
+  Aya2.Marisa: '  '
+  Aya2.Sakuya: '  '
+  Aya2.Cirno: '  '
+  Aya2.Koishi: '  '
+  Aya2.Alice: '  '
+  Aya3.Reimu: '  '
+  Aya3.Marisa: '  '
+  Aya3.Sakuya: '  '
+  Aya3.Cirno: '  '
+  Aya3.Koishi: '  '
+  Aya3.Alice: '  '
+  Rin1.Reimu: '  '
+  Rin1.Marisa: '  '
+  Rin1.Sakuya: '  '
+  Rin1.Koishi: '  '
+  Rin1.Alice: '  '
+  Rin2.Reimu: '  '
+  Rin2.Marisa: '  '
+  Rin2.Sakuya: '  '
+  Rin2.Koishi: '  '
+  Rin2.Alice: '  '
+  RinKoishi1.Marisa: '  '
+  RinKoishi1.Sakuya: '  '
+  RinKoishi1.Cirno: '  '
+  RinKoishi1.Koishi: '  '
+  RinKoishi1.Alice: '  '
+  RinKoishi2.Reimu: '  '
+  RinKoishi2.Marisa: '  '
+  RinKoishi2.Sakuya: '  '
+  RinKoishi2.Cirno: '  '
+  RinKoishi2.Alice: '  '
+  Nitori1.Reimu: '  '
+  Nitori1.Marisa: '  '
+  Nitori1.Sakuya: '  '
+  Nitori1.Cirno: '  '
+  Nitori1.Koishi: '  '
+  Nitori1.Alice: '  '
+  Nitori2.Reimu: '  '
+  Nitori2.Marisa: '  '
+  Nitori2.Sakuya: '  '
+  Nitori2.Cirno: '  '
+  Nitori2.Koishi: '  '
+  Nitori2.Alice: '  '
+  Youmu1.Reimu: '  '
+  Youmu1.Marisa: '  '
+  Youmu1.Sakuya: '  '
+  Youmu1.Cirno: '  '
+  Youmu1.Alice: '  '
+  YoumuTuanzi.Reimu: '  '
+  YoumuTuanzi.Marisa: '  '
+  YoumuTuanzi.Sakuya: '  '
+  YoumuTuanzi.Cirno: '  '
+  YoumuTuanzi.Koishi: '  '
+  YoumuTuanzi.Alice: '  '
+  YoumuMooncake.Reimu: '  '
+  YoumuMooncake.Marisa: '  '
+  YoumuMooncake.Sakuya: '  '
+  YoumuMooncake.Cirno: '  '
+  YoumuMooncake.Koishi: '  '
+  YoumuMooncake.Alice: '  '
+  Kokoro1.Reimu: '  '
+  Kokoro1.Marisa: '  '
+  Kokoro1.Sakuya: '  '
+  Kokoro1.Cirno: '  '
+  Kokoro1.Koishi: '  '
+  Kokoro1.Alice: '  '
+  Clownpiece1.Reimu: '  '
+  Clownpiece1.Marisa: '  '
+  Clownpiece1.Sakuya: '  '
+  Clownpiece1.Cirno: '  '
+  Clownpiece1.Koishi: '  '
+  Clownpiece2.Reimu: '  '
+  Clownpiece2.Marisa: '  '
+  Clownpiece2.Sakuya: '  '
+  Clownpiece2.Cirno: '  '
+  Clownpiece2.Koishi: '  '
+  Clownpiece2.Alice: '  '
+  Clownpiece3.Reimu: '  '
+  Clownpiece3.Marisa: '  '
+  Clownpiece3.Sakuya: '  '
+  Clownpiece3.Koishi: '  '
+  Clownpiece3.Alice: '  '
+  Siji1.Reimu: '  '
+  Siji1.Marisa: '  '
+  Siji1.Sakuya: '  '
+  Siji1.Cirno: '  '
+  Siji1.Koishi: '  '
+  Siji1.Alice: '  '
+  Siji2.Reimu: '  '
+  Siji2.Marisa: '  '
+  Siji2.Sakuya: '  '
+  Siji2.Cirno: '  '
+  Siji2.Koishi: '  '
+  Siji2.Alice: '  '
+  SijiMystia.Reimu: '  '
+  SijiMystia.Marisa: '  '
+  SijiMystia.Sakuya: '  '
+  SijiMystia.Cirno: '  '
+  SijiMystia.Koishi: '  '
+  SijiMystia.Alice: '  '
+  SijiTurn1.Reimu: '  '
+  SijiTurn1.Sakuya: '  '
+  SijiTurn1.Cirno: '  '
+  SijiTurn1.Koishi: '  '
+  SijiTurn1.Alice: '  '
+  SijiTurn2.Reimu: '  '
+  SijiTurn2.Marisa: '  '
+  SijiTurn2.Sakuya: '  '
+  SijiTurn2.Cirno: '  '
+  SijiTurn2.Koishi: '  '
+  SijiTurn2.Alice: '  '
+  SijiTurn3.Reimu: '  '
+  SijiTurn3.Marisa: '  '
+  SijiTurn3.Sakuya: '  '
+  SijiTurn3.Cirno: '  '
+  SijiTurn3.Koishi: '  '
+  SijiTurn3.Alice: '  '
+  DoremySleep.Reimu: '  '
+  DoremySleep.Marisa: '  '
+  DoremySleep.Cirno: '  '
+  DoremySleep.Koishi: '  '
+  DoremySleep.Alice: '  '
+  DoremySleepLast.Reimu: '  '
+  DoremySleepLast.Marisa: '  '
+  DoremySleepLast.Sakuya: '  '
+  DoremySleepLast.Cirno: '  '
+  DoremySleepLast.Koishi: '  '
+  DoremySleepLast.Alice: '  '
+  DoremyKill.Reimu: '  '
+  DoremyKill.Marisa: '  '
+  DoremyKill.Cirno: '  '
+  DoremyKill.Koishi: '  '
+  DoremyKill.Alice: '  '
+  DoremyAwake.Reimu: '  '
+  DoremyAwake.Marisa: '  '
+  DoremyAwake.Sakuya: '  '
+  DoremyAwake.Cirno: '  '
+  DoremyAwake.Koishi: '  '
+  DoremyAwake.Alice: '  '
+  DoremyMaster.Reimu: '  '
+  DoremyMaster.Marisa: '  '
+  DoremyMaster.Sakuya: '  '
+  DoremyMaster.Koishi: '  '
+  DoremyMaster.Alice: '  '
+  LongPaper.Reimu: '  '
+  LongPaper.Marisa: '  '
+  LongPaper.Sakuya: '  '
+  LongPaper.Cirno: '  '
+  LongPaper.Koishi: '  '
+  LongPaper.Alice: '  '
+  LongPlace.Reimu: '  '
+  LongPlace.Sakuya: '  '
+  LongPlace.Cirno: '  '
+  LongPlace.Alice: '  '
+  LongPaperPlayer.Reimu: '  '
+  LongPaperPlayer.Marisa: '  '
+  LongPaperPlayer.Sakuya: '  '
+  LongPaperPlayer.Cirno: '  '
+  LongPaperPlayer.Koishi: '  '
+  LongPaperPlayer.Alice: '  '
+  LongBribery1.Reimu: '  '
+  LongBribery1.Marisa: '  '
+  LongBribery1.Sakuya: '  '
+  LongBribery1.Cirno: '  '
+  LongBribery1.Koishi: '  '
+  LongBribery1.Alice: '  '
+  LongBribery2.Reimu: '  '
+  LongBribery2.Marisa: '  '
+  LongBribery2.Sakuya: '  '
+  LongBribery2.Cirno: '  '
+  LongBribery2.Koishi: '  '
+  LongBribery2.Alice: '  '
+  LongEscape1.Reimu: '  '
+  LongEscape1.Marisa: '  '
+  LongEscape1.Sakuya: '  '
+  LongEscape1.Koishi: '  '
+  LongEscape1.Alice: '  '
+  LongEscape2.Reimu: '  '
+  LongEscape2.Marisa: '  '
+  LongEscape2.Sakuya: '  '
+  DoremyMaster.Cirno: '  '
+  LongPlace.Koishi: '  '
+  LongEscape2.Koishi: '  '
+  LongEscape2.Alice: '  '
+  YuyukoMooncake.Reimu: '  '
+  YuyukoMooncake.Marisa: '  '
+  YuyukoMooncake.Sakuya: '  '
+  YuyukoMooncake.Cirno: '  '
+  YuyukoMooncake.Koishi: '  '
+  YuyukoMooncake.Alice: '  '
+  Rin1.Cirno: Az a {0} nálad annyira cuki! Haza akarom vinni!
+  Rin2.Cirno: Ejha, nem fogtad vissza magad az már biztos~
+  CardFraud: Sikeres művelet.
 History:
   Puzzles: '{0} {1} Kérés'
   Mana: Mana
@@ -834,6 +1309,133 @@ ErrorChat:
   NoCardByMama: Nincs ilyen kártya ezzel a költséggel
   NoAbilityCardInHand: Nincs képesség kártya a kézben.
   LowMagic: Ennek a babának nincs elég Mágiája.
+  MoneyNotEnough.Reimu: '  '
+  CardNotInHand.Marisa: '  '
+  CardCostChanged.Sakuya: '  '
+  CardFengyin.Koishi: '  '
+  UsUsedThisTurn.Marisa: '  '
+  TargetAlreadyDead.Alice: '  '
+  EmptyDraw.Marisa: '  '
+  NoAbilityCardInHand.Alice: '  '
+  MoneyNotEnough.Marisa: '  '
+  MoneyNotEnough.Sakuya: '  '
+  MoneyNotEnough.Cirno: '  '
+  MoneyNotEnough.Koishi: '  '
+  MoneyNotEnough.Alice: '  '
+  LowMana.Reimu: '  '
+  LowMana.Marisa: '  '
+  LowMana.Sakuya: '  '
+  LowMana.Cirno: '  '
+  LowMana.Koishi: '  '
+  LowMana.Alice: '  '
+  LowPower.Reimu: '  '
+  LowPower.Marisa: '  '
+  LowPower.Sakuya: '  '
+  LowPower.Cirno: '  '
+  LowPower.Koishi: '  '
+  LowPower.Alice: '  '
+  LowMagic.Reimu: '  '
+  LowMagic.Marisa: '  '
+  LowMagic.Sakuya: '  '
+  LowMagic.Cirno: '  '
+  LowMagic.Koishi: '  '
+  LowMagic.Alice: '  '
+  LowLoyalty.Reimu: '  '
+  LowLoyalty.Marisa: '  '
+  LowLoyalty.Sakuya: '  '
+  LowLoyalty.Cirno: '  '
+  LowLoyalty.Koishi: '  '
+  LowLoyalty.Alice: '  '
+  CardNotInHand.Reimu: '  '
+  CardNotInHand.Sakuya: '  '
+  CardNotInHand.Cirno: '  '
+  CardNotInHand.Koishi: '  '
+  CardNotInHand.Alice: '  '
+  CardNotUsable.Reimu: '  '
+  CardNotUsable.Marisa: '  '
+  CardNotUsable.Sakuya: '  '
+  CardNotUsable.Cirno: '  '
+  CardNotUsable.Koishi: '  '
+  CardNotUsable.Alice: '  '
+  CardCostChanged.Reimu: '  '
+  CardCostChanged.Marisa: '  '
+  CardCostChanged.Cirno: '  '
+  CardCostChanged.Koishi: '  '
+  CardCostChanged.Alice: '  '
+  CardFengyin.Reimu: '  '
+  CardFengyin.Marisa: '  '
+  CardFengyin.Sakuya: '  '
+  CardFengyin.Cirno: '  '
+  CardFengyin.Alice: '  '
+  CardDrunk.Reimu: '  '
+  CardDrunk.Marisa: '  '
+  CardDrunk.Sakuya: '  '
+  CardDrunk.Cirno: '  '
+  CardDrunk.Koishi: '  '
+  CardDrunk.Alice: '  '
+  CardCharm.Reimu: '  '
+  CardCharm.Marisa: '  '
+  CardCharm.Sakuya: '  '
+  CardCharm.Cirno: '  '
+  CardCharm.Koishi: '  '
+  CardCharm.Alice: '  '
+  CardHuiye.Reimu: '  '
+  CardHuiye.Marisa: '  '
+  CardHuiye.Sakuya: '  '
+  CardHuiye.Cirno: '  '
+  CardHuiye.Koishi: '  '
+  CardHuiye.Alice: '  '
+  Tired.Reimu: '  '
+  Tired.Marisa: '  '
+  Tired.Sakuya: '  '
+  Tired.Cirno: '  '
+  Tired.Koishi: '  '
+  Tired.Alice: '  '
+  UsUsedThisBattle.Reimu: '  '
+  UsUsedThisBattle.Marisa: '  '
+  UsUsedThisBattle.Sakuya: '  '
+  UsUsedThisBattle.Cirno: '  '
+  UsUsedThisBattle.Koishi: '  '
+  UsUsedThisBattle.Alice: '  '
+  UsUsedThisTurn.Reimu: '  '
+  UsUsedThisTurn.Sakuya: '  '
+  UsUsedThisTurn.Cirno: '  '
+  UsUsedThisTurn.Koishi: '  '
+  UsUsedThisTurn.Alice: '  '
+  TargetAlreadyDead.Reimu: '  '
+  TargetAlreadyDead.Marisa: '  '
+  TargetAlreadyDead.Sakuya: '  '
+  TargetAlreadyDead.Cirno: '  '
+  TargetAlreadyDead.Koishi: '  '
+  NoTarget.Reimu: '  '
+  NoTarget.Marisa: '  '
+  NoTarget.Sakuya: '  '
+  NoTarget.Cirno: '  '
+  NoTarget.Koishi: '  '
+  NoTarget.Alice: '  '
+  HandFull.Reimu: '  '
+  HandFull.Marisa: '  '
+  HandFull.Sakuya: '  '
+  HandFull.Cirno: '  '
+  HandFull.Koishi: '  '
+  HandFull.Alice: '  '
+  EmptyDraw.Reimu: '  '
+  EmptyDraw.Sakuya: '  '
+  EmptyDraw.Cirno: '  '
+  EmptyDraw.Koishi: '  '
+  EmptyDraw.Alice: '  '
+  NoCardByMama.Reimu: '  '
+  NoCardByMama.Marisa: '  '
+  NoCardByMama.Sakuya: '  '
+  NoCardByMama.Cirno: '  '
+  NoCardByMama.Koishi: '  '
+  NoCardByMama.Alice: '  '
+  NoAbilityCardInHand.Reimu: '  '
+  NoAbilityCardInHand.Marisa: '  '
+  NoAbilityCardInHand.Sakuya: '  '
+  NoAbilityCardInHand.Cirno: '  '
+  NoAbilityCardInHand.Koishi: '  '
+  CantFraud: Ilyen olcsó trükkel nem vágsz at.
 Debut:
   EirinChats:
   - Ne tétovázz, {0}.
@@ -878,7 +1480,8 @@ Cards:
   RemoveDialog: Kártya Kitörlése?
   TransformDialog: Kártya Átalakítása?
   Size:  {0} kártya
-  Show: Húzd rá a kurzort, vagy jobb klikkelj a kártyára hogy lásd a részleteit.
+  Show: "{Gamepad:select true='Nyomd meg az X-et a kártya felett' false='Húzd rá a\
+    \ kurzort, vagy jobb klikkelj a kártyára'} hogy lásd a részleteit."
   Remove: '{0} kártya törlése a könyvtárból.'
   IsUpgraded: Fejlesztett
   UnUpgradable: Fejleszthetetlen

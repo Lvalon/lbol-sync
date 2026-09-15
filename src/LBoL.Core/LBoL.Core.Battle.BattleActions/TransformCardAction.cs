@@ -5,13 +5,16 @@ namespace LBoL.Core.Battle.BattleActions;
 
 public sealed class TransformCardAction : EventBattleAction<CardTransformEventArgs>
 {
-	public TransformCardAction(Card sourceCard, Card destinationCard)
+	public TransformCardType PresentationType { get; }
+
+	public TransformCardAction(Card sourceCard, Card destinationCard, TransformCardType presentationType = TransformCardType.Suwako)
 	{
 		Args = new CardTransformEventArgs
 		{
 			SourceCard = sourceCard,
 			DestinationCard = destinationCard
 		};
+		PresentationType = presentationType;
 	}
 
 	internal override IEnumerable<Phase> GetPhases()

@@ -14,23 +14,22 @@ title: Main
     <<uiSound HinaPurify>>
     <<yes>>
     {getPlayerName()} feels all her misfortune fading away. #line:06b252f
-    <<if getPlayerId() == "Reimu">>
-        <<lPlayerName>>
-        "Thank goodness, today has been bad enough already." #line:05d4398
-    <<elseif getPlayerId() == "Marisa">>
-        <<lPlayerName>>
-        "Guess I can't take these souvenirs home with me..." #line:00241eb
-    <<elseif getPlayerId() == "Sakuya">>
-        <<lPlayerName>>
-        "You cleaned up pretty well, Hina." #line:0b979b0
-    <<else>>
-        <<lPlayerName>>
-        "Thank you, Hina." #line:076f484
-    <<endif>>
+    <<lPlayerName>>
+    "Thank you, Hina." #line:076f484
+    // as Reimu: "Thank goodness, today has been bad enough already."
+    // as Marisa: "Guess I can't take these souvenirs home with me..."
+    // as Sakuya: "You cleaned up pretty well, Hina."
+    // as Cirno: "It feels as refreshing as eating a cold slice of watermelon."
+    // as Koishi: "It feels so much fresher now."
 -> [Embrace Her] Gain a random |Misfortune|. #line:00dc670
     <<gainCards {$card}>>
     <<lPlayerName>>
     "No, this time I'll bear it for you." #line:037bd0d
+    // as Reimu: "Warding off disasters and banishing evil is also part of a shrine maiden's duties."
+    // as Marisa: "I'm not picky about looks, you know."
+    // as Sakuya: "Milady... should be interested in this, too."
+    // as Cirno: "No problem, leave it to me! I'll freeze all the misfortunes!"
+    // as Koishi: "So this is what it feels like to collect misfortunes."
 -> [Leave] Nothing happens. #line:0a76aa4
     <<lEnemyName Hina>>
     "As wary as ever, huh? I have nothing but pure intentions." #line:09f1923

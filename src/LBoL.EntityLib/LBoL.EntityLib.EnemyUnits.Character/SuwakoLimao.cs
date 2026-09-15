@@ -61,7 +61,7 @@ public sealed class SuwakoLimao : EnemyUnit
 	private IEnumerable<BattleAction> StartActions()
 	{
 		yield return new EnemyMoveAction(this, GetMove(0));
-		yield return PerformAction.Chat(this, "Chat.Limao2".Localize(), 3f, 0f, 1f);
+		yield return PerformAction.Chat(this, "Chat.Limao2".LocalizeWithChar(GameRun), 3f, 0f, 1f);
 		yield return PerformAction.Animation(this, "shoot2", 0.8f);
 		yield return new ApplyStatusEffectAction<SuwakoHex>(this, 1);
 	}

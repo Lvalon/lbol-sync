@@ -93,7 +93,13 @@ public class ShopPanel : UiPanel<ShopStation>
 
 	private CardWidget _bufferedCardWidget;
 
+	private GamepadNavigationOrigin _gamepadNavigationOrigin;
+
 	private bool _interactable;
+
+	private float _animationStartTime;
+
+	private const float ShopOpenAnimationDuration = 1f;
 
 	private bool _showDetailCardService;
 
@@ -126,6 +132,18 @@ public class ShopPanel : UiPanel<ShopStation>
 	private ShopStation ShopStation { get; set; }
 
 	public bool LockedByInteractionMinimized { get; set; }
+
+	public bool CanPurchase
+	{
+		get
+		{
+			if (_interactable)
+			{
+				return Time.unscaledTime - _animationStartTime > 1f;
+			}
+			return false;
+		}
+	}
 
 	public bool ShowDetailCardService
 	{
@@ -194,16 +212,17 @@ public class ShopPanel : UiPanel<ShopStation>
 		SetShop();
 		_interactable = false;
 		GameMaster.ShowPoseAnimation = false;
+		UiManager.GetPanel<VnPanel>().SetNextButton(active: false, 0);
 	}
 
 	protected override void OnShown()
 	{
-		UiManager.GetPanel<VnPanel>().SetNextButton(active: false, 0);
 		StartCoroutine(CoShowAnimation());
 	}
 
 	private IEnumerator CoShowAnimation()
 	{
+		_animationStartTime = Time.unscaledTime;
 		Transform target = box.transform;
 		box.gameObject.SetActive(value: true);
 		cover.DOColor(Color.white, 0.3f).From(Color.black).SetEase(Ease.InSine)
@@ -281,6 +300,7 @@ public class ShopPanel : UiPanel<ShopStation>
 			}
 		}
 		_interactable = true;
+		RefreshGamepadShopSelection(selectIfCurrentOutside: true);
 		yield return new WaitForSecondsRealtime(2f);
 		if (!_quotedSomething)
 		{
@@ -290,6 +310,7 @@ public class ShopPanel : UiPanel<ShopStation>
 
 	protected override void OnHiding()
 	{
+		ClearShopGamepadOrigin();
 		HideQuote();
 	}
 
@@ -353,6 +374,7 @@ public class ShopPanel : UiPanel<ShopStation>
 			}
 		}
 		SetCardService();
+		RefreshGamepadShopSelection(selectIfCurrentOutside: false);
 	}
 
 	private void SetShop()
@@ -390,13 +412,13 @@ public class ShopPanel : UiPanel<ShopStation>
 			ShopItem<Exhibit> shopItem2 = ShopStation.ShopExhibits[j];
 			if (shopItem2 != null)
 			{
-				if (shopItem2.Content != shopExhibitList[j].Exhibit)
-				{
-					shopExhibitList[j].SetExhibit(shopItem2.Content, shopItem2.Price, money >= shopItem2.Price);
-				}
-				else if (shopItem2.IsSoldOut)
+				if (shopItem2.IsSoldOut)
 				{
 					shopExhibitList[j].Close();
+				}
+				else if (shopItem2.Content != shopExhibitList[j].Exhibit)
+				{
+					shopExhibitList[j].SetExhibit(shopItem2.Content, shopItem2.Price, money >= shopItem2.Price);
 				}
 				else
 				{
@@ -427,6 +449,81 @@ public class ShopPanel : UiPanel<ShopStation>
 		}
 	}
 
+	private void RefreshGamepadShopSelection(bool selectIfCurrentOutside)
+	{
+		GameObject firstGamepadTarget = GetFirstGamepadTarget();
+		if (firstGamepadTarget == null)
+		{
+			ClearShopGamepadOrigin();
+			return;
+		}
+		SetShopGamepadOrigin(firstGamepadTarget);
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad && selectIfCurrentOutside && !IsCurrentSelectedInShop())
+		{
+			GamepadNavigationManager.AsnycSelectGameObject(firstGamepadTarget, forceAsnyc: true);
+		}
+	}
+
+	private GameObject GetFirstGamepadTarget()
+	{
+		foreach (ShopCard shopCard in shopCardList)
+		{
+			GameObject gamepadTarget = shopCard.GamepadTarget;
+			if (gamepadTarget != null && gamepadTarget.activeInHierarchy)
+			{
+				return gamepadTarget;
+			}
+		}
+		if (cardServiceButton.gameObject.activeInHierarchy && cardServiceButton.interactable)
+		{
+			return cardServiceButton.gameObject;
+		}
+		if (returnButton.gameObject.activeInHierarchy && returnButton.interactable)
+		{
+			return returnButton.gameObject;
+		}
+		return null;
+	}
+
+	private bool IsCurrentSelectedInShop()
+	{
+		GameObject gameObject = EventSystem.current?.currentSelectedGameObject;
+		if (gameObject != null)
+		{
+			return gameObject.transform.IsChildOf(transform);
+		}
+		return false;
+	}
+
+	private void SetShopGamepadOrigin(GameObject target)
+	{
+		if (_gamepadNavigationOrigin != null && _gamepadNavigationOrigin.gameObject != target)
+		{
+			GamepadNavigationManager.RemoveOrigin(_gamepadNavigationOrigin);
+			UnityEngine.Object.Destroy(_gamepadNavigationOrigin);
+			_gamepadNavigationOrigin = null;
+		}
+		if (_gamepadNavigationOrigin == null)
+		{
+			_gamepadNavigationOrigin = target.GetComponent<GamepadNavigationOrigin>();
+			if (_gamepadNavigationOrigin == null)
+			{
+				_gamepadNavigationOrigin = target.AddComponent<GamepadNavigationOrigin>();
+			}
+		}
+		_gamepadNavigationOrigin.enabled = true;
+	}
+
+	private void ClearShopGamepadOrigin()
+	{
+		if (!(_gamepadNavigationOrigin == null))
+		{
+			GamepadNavigationManager.RemoveOrigin(_gamepadNavigationOrigin);
+			UnityEngine.Object.Destroy(_gamepadNavigationOrigin);
+			_gamepadNavigationOrigin = null;
+		}
+	}
+
 	private void Clear()
 	{
 		foreach (ShopCard shopCard in shopCardList)
@@ -441,7 +538,7 @@ public class ShopPanel : UiPanel<ShopStation>
 
 	public void BuyCard(int index)
 	{
-		if (!_interactable || LockedByInteractionMinimized)
+		if (!CanPurchase || LockedByInteractionMinimized)
 		{
 			return;
 		}
@@ -479,7 +576,7 @@ public class ShopPanel : UiPanel<ShopStation>
 
 	public void BuyExhibit(int index)
 	{
-		if (_interactable && !LockedByInteractionMinimized)
+		if (CanPurchase && !LockedByInteractionMinimized)
 		{
 			ShopItem<Exhibit> shopItem = ShopStation.ShopExhibits[index];
 			if (shopItem != null)
@@ -503,7 +600,7 @@ public class ShopPanel : UiPanel<ShopStation>
 
 	private void OnReturnButtonClicked()
 	{
-		if (_interactable && !LockedByInteractionMinimized)
+		if (CanPurchase && !LockedByInteractionMinimized)
 		{
 			AudioManager.PlayUi("WoodClick");
 			Hide();
@@ -560,8 +657,8 @@ public class ShopPanel : UiPanel<ShopStation>
 		ShowCardsPanel panel = UiManager.GetPanel<ShowCardsPanel>();
 		yield return panel.ShowAsync(new ShowCardsPayload
 		{
-			Name = "Game.Deck".Localize(),
-			Description = "Cards.UpgradeTips".Localize(),
+			Name = "Game.Deck".LocalizeFormat(),
+			Description = "Cards.UpgradeTips".LocalizeFormat(),
 			Cards = GameRun.BaseDeck.Where((Card c) => c.CanUpgrade).ToList(),
 			CanCancel = true,
 			InteractionType = InteractionType.Upgrade
@@ -581,9 +678,9 @@ public class ShopPanel : UiPanel<ShopStation>
 		ShowCardsPanel panel = UiManager.GetPanel<ShowCardsPanel>();
 		yield return panel.ShowAsync(new ShowCardsPayload
 		{
-			Name = "Game.Deck".Localize(),
-			Description = "Cards.RemoveTips".Localize(),
-			Cards = GameRun.BaseDeckWithoutUnremovable.ToList(),
+			Name = "Game.Deck".LocalizeFormat(),
+			Description = "Cards.RemoveTips".LocalizeFormat(),
+			Cards = GameRun.BaseDeckRemovable.ToList(),
 			CanCancel = true,
 			InteractionType = InteractionType.Remove
 		});

@@ -4,9 +4,11 @@ using System.Linq;
 using System.Text;
 using LBoL.Base;
 using LBoL.Core;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI;
 using TMPro;
 using UnityEngine;
+using UnityEngine.TextCore;
 
 namespace LBoL.Presentation.I10N;
 
@@ -78,6 +80,10 @@ public class LocalizedText : MonoBehaviour
 		{
 			Locale.Hu,
 			0.8f
+		},
+		{
+			Locale.Celtic,
+			0.8f
 		}
 	};
 
@@ -101,6 +107,12 @@ public class LocalizedText : MonoBehaviour
 	[SerializeField]
 	private Material replaceMaterial;
 
+	private const float SmallScreenThreshold = 36f;
+
+	private const float SmallScreenAlpha = 2f;
+
+	private const float SmallScreenBeta = 2f;
+
 	private float _originSize;
 
 	private float _originSpacing;
@@ -108,6 +120,19 @@ public class LocalizedText : MonoBehaviour
 	private TMP_FontAsset _originFont;
 
 	private Material _originMaterial;
+
+	private static bool IsSmallScreenPlatform => PlatformPresentationSettings.isLowResolution;
+
+	private static float ApplySmallScreenScale(float size)
+	{
+		if (size >= 36f)
+		{
+			return size;
+		}
+		float x = 1f - size / 36f;
+		float num = 1f + 2f * MathF.Pow(x, 2f);
+		return MathF.Round(size * num * 10f) / 10f;
+	}
 
 	private float GetResize(Locale locale)
 	{
@@ -137,6 +162,7 @@ public class LocalizedText : MonoBehaviour
 			Locale.De => Locale.En, 
 			Locale.Uk => Locale.Ru, 
 			Locale.Hu => Locale.En, 
+			Locale.Celtic => Locale.En, 
 			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
 		};
 		if (locale2 != locale && resizeTable.TryGetValue(locale2, out var value2))
@@ -161,6 +187,7 @@ public class LocalizedText : MonoBehaviour
 
 	private void OnEnable()
 	{
+		Singleton<InputDeviceManager>.Instance.onInputDeviceChanged.AddListener(OnInputDeviceChanged);
 		OnLocaleChanged();
 		L10nManager.LocaleChanged += OnLocaleChanged;
 	}
@@ -168,6 +195,7 @@ public class LocalizedText : MonoBehaviour
 	private void OnDisable()
 	{
 		L10nManager.LocaleChanged -= OnLocaleChanged;
+		Singleton<InputDeviceManager>.Instance?.onInputDeviceChanged.RemoveListener(OnInputDeviceChanged);
 	}
 
 	private void SetFontMaterial(Material mat)
@@ -181,13 +209,38 @@ public class LocalizedText : MonoBehaviour
 		_textComponent.fontSharedMaterial = LocalizationManager.Instance.CopyFontMatStyle(written, replaceMaterial);
 	}
 
+	private void SetKernForCurrentFont()
+	{
+		if (!(_textComponent.font == null) && PlatformPresentationSettings.isSwitchLayout)
+		{
+			if (_textComponent.font.name.Contains("SourceHanSansSC"))
+			{
+				_textComponent.fontFeatures.Remove(OTL_FeatureTag.kern);
+			}
+			else if (!_textComponent.fontFeatures.Contains(OTL_FeatureTag.kern))
+			{
+				_textComponent.fontFeatures.Add(OTL_FeatureTag.kern);
+			}
+		}
+	}
+
+	private void RefreshText()
+	{
+		if (!string.IsNullOrWhiteSpace(key))
+		{
+			GamepadInputFormatter.SetFormattedText(_textComponent, Localization.LocalizeFormat(key));
+		}
+	}
+
+	private void OnInputDeviceChanged(InputDeviceType _)
+	{
+		RefreshText();
+	}
+
 	private void OnLocaleChanged()
 	{
 		Locale currentLocale = Localization.CurrentLocale;
-		if (!string.IsNullOrWhiteSpace(key))
-		{
-			_textComponent.text = Localization.Localize(key);
-		}
+		RefreshText();
 		float num = 1f;
 		if (!isGameData)
 		{
@@ -199,7 +252,9 @@ public class LocalizedText : MonoBehaviour
 				num = currentLocaleFontAndMaterial.Value.Item3;
 			}
 		}
-		_textComponent.fontSize = _originSize * GetResize(currentLocale) * num;
+		SetKernForCurrentFont();
+		float num2 = _originSize * GetResize(currentLocale) * num;
+		_textComponent.fontSize = (IsSmallScreenPlatform ? ApplySmallScreenScale(num2) : num2);
 		_textComponent.characterSpacing = spacingTable.GetValueOrDefault(currentLocale, _originSpacing);
 	}
 

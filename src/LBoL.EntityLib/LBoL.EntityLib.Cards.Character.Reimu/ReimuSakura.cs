@@ -34,4 +34,10 @@ public sealed class ReimuSakura : Card
 		DecreaseBaseCost(Mana);
 		return base.AfterUseAction();
 	}
+
+	public override IEnumerable<BattleAction> AfterFollowPlayAction()
+	{
+		DecreaseBaseCost(Mana);
+		return base.AfterFollowPlayAction();
+	}
 }

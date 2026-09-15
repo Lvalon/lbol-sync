@@ -180,6 +180,9 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 	[SerializeField]
 	private MuseumExhibitTooltip museumExhibitTooltip;
 
+	[SerializeField]
+	private ScrollRect exhibitInfoScrollRect;
+
 	[Header("Achievement")]
 	[SerializeField]
 	private RectTransform achievementRoot;
@@ -262,7 +265,11 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 
 	private const string NeutralCharacter = "Neutral";
 
+	private const string DefaultCharacterFilter = "Reimu";
+
 	private bool _initialized;
+
+	private bool _exhibitsInitialized;
 
 	private CanvasGroup _canvasGroup;
 
@@ -278,28 +285,62 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 
 	private bool _setupLifetimeGrid;
 
+	private Tween _exhibitInfoAutoScrollTween;
+
+	private Tween _exhibitInfoFirstDownTween;
+
 	private Vector2 _scrollPosition;
 
 	private string _currentProfileName;
 
 	private const int AchievementPerRow = 6;
 
+	public bool IsInitialized => _initialized;
+
 	private static AchievementStatus CurrentAchievementStatus { get; set; }
+
+	private static IEnumerable<PlayerUnit> GetSelectablePlayersForCurrentPlatform()
+	{
+		IEnumerable<PlayerUnit> selectablePlayers = Library.GetSelectablePlayers();
+		if (!PlatformPresentationSettings.isSwitchLayout)
+		{
+			return selectablePlayers;
+		}
+		return selectablePlayers.Where((PlayerUnit p) => p.Id != "Alice");
+	}
 
 	public void Awake()
 	{
 		_characterFilterList.Add("Neutral", characterToggleTemplate);
 		characterToggleTemplate.GetComponent<CharacterToggleWidget>().SetCharacter("Tooltip.EntityTitle.Neutral".Localize(), portraitList["Neutral"], isSelectable: true);
-		foreach (PlayerUnit item2 in from player in Library.GetSelectablePlayers()
+		foreach (PlayerUnit item in from player in GetSelectablePlayersForCurrentPlatform()
 			orderby player.Config.Order
 			select player)
 		{
-			PlayerUnitConfig config = item2.Config;
+			PlayerUnitConfig config = item.Config;
 			Toggle toggle = UnityEngine.Object.Instantiate(characterToggleTemplate, characterToggleLayout);
 			_characterFilterList.Add(config.Id, toggle);
-			toggle.GetComponent<CharacterToggleWidget>().SetCharacter(item2.Name, portraitList[config.Id], config.IsSelectable);
+			toggle.GetComponent<CharacterToggleWidget>().SetCharacter(item.Name, portraitList[config.Id], config.IsSelectable);
 		}
 		characterToggleTemplate.transform.SetAsLastSibling();
+		ApplyDefaultCharacterFilter();
+		SimpleTooltipSource.CreateWithGeneralKey(cardStyleToggle.gameObject, "Museum.CardStyleFilter", "Museum.CardStyleTooltip");
+		SimpleTooltipSource.CreateWithGeneralKey(revealCountRoot, "Museum.Revealed", "Museum.RevealDescription");
+		_canvasGroup = GetComponent<CanvasGroup>();
+		clearTextFilter.button.onClick.AddListener(() =>
+		{
+			ClearTextFilter();
+		});
+		textFilter.onValueChanged.AddListener(TextFilter);
+		SteamDeckKeyboardHandler.Attach(textFilter, cardsTab.toggle.gameObject);
+	}
+
+	private void EnsureExhibitsInitialized()
+	{
+		if (_exhibitsInitialized)
+		{
+			return;
+		}
 		List<(Type, ExhibitConfig)> source = (from entry in Library.EnumerateExhibitTypes()
 			orderby entry.config.Index
 			select entry).ToList();
@@ -315,9 +356,9 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			GameObject value = UnityEngine.Object.Instantiate(separatorLabelTemplate, exhibitsLayout);
 			_exhibitLabelDic.Add(i, value);
 			List<MuseumExhibitWidget> list2 = new List<MuseumExhibitWidget>();
-			foreach (var item3 in list)
+			foreach (var item2 in list)
 			{
-				Type item = item3.Item1;
+				Type item = item2.Item1;
 				MuseumExhibitWidget exhibitWidget = UnityEngine.Object.Instantiate(exhibitWidgetTemplate, exhibitsLayout);
 				Exhibit exhibit = Library.CreateExhibit(item);
 				exhibitWidget.Exhibit = exhibit;
@@ -334,14 +375,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			}
 			_exhibitWidgetDic.Add(i, list2);
 		}
-		SimpleTooltipSource.CreateWithGeneralKey(cardStyleToggle.gameObject, "Museum.CardStyleFilter", "Museum.CardStyleTooltip");
-		SimpleTooltipSource.CreateWithGeneralKey(revealCountRoot, "Museum.Revealed", "Museum.RevealDescription");
-		_canvasGroup = GetComponent<CanvasGroup>();
-		clearTextFilter.button.onClick.AddListener(() =>
-		{
-			ClearTextFilter();
-		});
-		textFilter.onValueChanged.AddListener(TextFilter);
+		_exhibitsInitialized = true;
 	}
 
 	public bool Initialization()
@@ -406,9 +440,6 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		{
 			AchievementFilter(on, AchievementStatus.NotUnlock);
 		});
-		SetupLifetimeGrid();
-		RefreshLifetimeData();
-		UpdateLifetimeGrid();
 		_initialized = true;
 		return true;
 	}
@@ -506,8 +537,6 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			characterFilter.Value.GetComponent<CharacterToggleWidget>().SetCharacter(playerUnit.Name, portraitList[characterFilter.Key], playerUnit.Config.IsSelectable);
 		}
 		SetDropdowns();
-		_initialized = false;
-		Initialization();
 	}
 
 	public override void OnInputDeviceChanged(InputDeviceType inputDevice)
@@ -515,6 +544,70 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		base.OnInputDeviceChanged(inputDevice);
 		OnCardScrollRectValueChanged(cardsScrollRect.scrollRect.normalizedPosition);
 		OnAchievementScrollRectValueChanged(achievementScrollRect.normalizedPosition);
+		if (inputDevice == InputDeviceType.Gamepad)
+		{
+			TryStartExhibitInfoAutoScroll();
+		}
+		else
+		{
+			StopExhibitInfoAutoScroll();
+		}
+	}
+
+	private bool ShouldAutoScrollExhibitInfo()
+	{
+		return Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad;
+	}
+
+	private void TryStartExhibitInfoAutoScroll()
+	{
+		if (infoPanelRoot.activeSelf && ShouldAutoScrollExhibitInfo())
+		{
+			StartExhibitInfoAutoScroll();
+		}
+	}
+
+	private void StartExhibitInfoAutoScroll()
+	{
+		StopExhibitInfoAutoScroll();
+		ScrollRect sr = exhibitInfoScrollRect;
+		RectTransform content = sr.content;
+		RectTransform viewport = sr.viewport;
+		if (content == null || viewport == null)
+		{
+			return;
+		}
+		float height = content.rect.height;
+		float height2 = viewport.rect.height;
+		if (!(height <= height2))
+		{
+			float num = (height - height2) / 100f;
+			float num2 = num * sr.verticalNormalizedPosition;
+			_exhibitInfoFirstDownTween = DOTween.To(() => sr.verticalNormalizedPosition, (float v) =>
+			{
+				sr.verticalNormalizedPosition = v;
+			}, 0f, num2).SetEase(Ease.InOutSine);
+			_exhibitInfoAutoScrollTween = DOTween.Sequence().AppendInterval(num2 + 1f).Append(DOTween.To(() => sr.verticalNormalizedPosition, (float v) =>
+			{
+				sr.verticalNormalizedPosition = v;
+			}, 1f, num).SetEase(Ease.InOutSine))
+				.AppendInterval(1f)
+				.Append(DOTween.To(() => sr.verticalNormalizedPosition, (float v) =>
+				{
+					sr.verticalNormalizedPosition = v;
+				}, 0f, num).SetEase(Ease.InOutSine))
+				.AppendInterval(1f)
+				.SetLoops(-1)
+				.SetUpdate(isIndependentUpdate: true);
+		}
+	}
+
+	private void StopExhibitInfoAutoScroll()
+	{
+		_exhibitInfoAutoScrollTween?.Kill();
+		_exhibitInfoAutoScrollTween = null;
+		_exhibitInfoFirstDownTween?.Kill();
+		_exhibitInfoFirstDownTween = null;
 	}
 
 	private void OnCardScrollRectValueChanged(Vector2 vec)
@@ -771,6 +864,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			infoExhibitRarity.text = ("Rarity." + exhibit.Exhibit.Config.Rarity).Localize();
 			infoExhibitBg.sprite = boothList[exhibit.Exhibit.Config.Rarity] ?? boothList[Rarity.Common];
 			infoPanelRoot.SetActive(value: true);
+			TryStartExhibitInfoAutoScroll();
 		}
 	}
 
@@ -780,10 +874,7 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		{
 			manaFilter.Value.SetIsOnWithoutNotify(value: false);
 		}
-		foreach (KeyValuePair<string, Toggle> characterFilter in _characterFilterList)
-		{
-			characterFilter.Value.SetIsOnWithoutNotify(value: true);
-		}
+		ApplyDefaultCharacterFilter();
 		foreach (KeyValuePair<CardType, Toggle> typeFilter in typeFilterList)
 		{
 			typeFilter.Value.SetIsOnWithoutNotify(value: true);
@@ -803,8 +894,21 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		RefreshCards();
 	}
 
+	private void ApplyDefaultCharacterFilter()
+	{
+		foreach (KeyValuePair<string, Toggle> characterFilter in _characterFilterList)
+		{
+			characterFilter.Value.SetIsOnWithoutNotify(value: true);
+		}
+		if (PlatformPresentationSettings.isActualSwitchRuntime && _characterFilterList.TryGetValue("Reimu", out var value))
+		{
+			value.SetIsOnWithoutNotify(value: false);
+		}
+	}
+
 	public void ResetExhibitTab()
 	{
+		StopExhibitInfoAutoScroll();
 		infoPanelRoot.SetActive(value: false);
 		infoExhibitBg.sprite = boothList[Rarity.Common];
 		exhibitScrollRect.normalizedPosition = Vector2.one;
@@ -1039,10 +1143,14 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 		cardsTab.toggle.SetIsOnWithoutNotify(value: true);
 		ResetToCardTab();
 		cardsScrollRect.ShowWithDelay();
-		SetExhibitWidgetPositionAnim();
 		GameMaster.PlatformHandler.SetMainMenuInfo(MainMenuStatus.Museum);
-		_canvasGroup.interactable = true;
+		_canvasGroup.interactable = false;
 		UiManager.PushActionHandler(this);
+	}
+
+	public void EnableInteraction()
+	{
+		_canvasGroup.interactable = true;
 	}
 
 	protected override void OnHiding()
@@ -1099,6 +1207,8 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			ShowTabRoot(exhibitsRoot.gameObject);
 			HideTabRoot(cardsRoot.gameObject);
 			HideTabRoot(achievementRoot.gameObject);
+			EnsureExhibitsInitialized();
+			SetExhibitWidgetPositionAnim();
 			ResetExhibitTab();
 			RefreshExhibits();
 			GamepadNavigationManager.RefreshSelection();
@@ -1113,11 +1223,12 @@ public class MuseumPanel : UiPanel, IInputActionHandler
 			HideTabRoot(cardsRoot.gameObject);
 			HideTabRoot(exhibitsRoot.gameObject);
 			ResetAchievement();
-			if (_currentProfileName != Singleton<GameMaster>.Instance.CurrentProfile.Name)
+			if (!_setupLifetimeGrid || _currentProfileName != Singleton<GameMaster>.Instance.CurrentProfile.Name)
 			{
 				_currentProfileName = Singleton<GameMaster>.Instance.CurrentProfile.Name;
 				SetupLifetimeGrid();
 				RefreshLifetimeData();
+				UpdateLifetimeGrid();
 			}
 			GamepadNavigationManager.RefreshSelection();
 		}

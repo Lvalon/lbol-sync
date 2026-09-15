@@ -15,7 +15,7 @@ public sealed class Tired : StatusEffect
 {
 	private bool ThisTurnActivating { get; set; }
 
-	public override string PreventCardUsageMessage => "ErrorChat.Tired".Localize();
+	public override string PreventCardUsageMessage => "ErrorChat.Tired".LocalizeWithChar(GameRun);
 
 	protected override string GetBaseDescription()
 	{

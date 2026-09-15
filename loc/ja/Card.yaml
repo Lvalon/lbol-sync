@@ -5,7 +5,7 @@ ReimuBlockW:
 ReimuAttackW:
   Name: 御札ショット
   Description: '{Damage}ダメージを与える。'
-  FlavorText: 眼を閉じながらでも打てるように設計された弾幕。
+  FlavorText: 眼を閉じながらでも撃てるように設計された弾幕。
 DoubleJiejie:
   Name: 二重結界
   Description: "{Damage}ダメージを与える。\n{PlayerName}が|バリア|を持っている場合、ダメージを{Value1}回与える。"
@@ -76,7 +76,7 @@ YaoguaiBuster:
   Description: '{Damage}ダメージを{Value1}回与える。
 
     |脱力|{Value2}を与える。'
-  FlavorText: 「ぎゃふん」と言わせるだけじゃ足りないわ！進化して「ぎゃふん！！ぎゃふん！！」と言わせるのよ！
+  FlavorText: 「ぎゃふん」と言わせるだけじゃ足りないわ！「ぎゃふん！！ぎゃふん！！」と言わせるのよ！
 Fengmozhen:
   Name: 封魔針
   Description: '{Damage}ダメージを与える。'
@@ -232,7 +232,7 @@ DanceAroundLake:
     ずっと見てたら雨が降ってきたんだけど、気付いた時には巫女さんは居なくなってて...。\""
 DoubleLianhuadie:
   Name: 二色蓮花蝶
-  Description: '{PlayerName}が|ブロック|か|バリア|を得るたび、ランダムな敵に{Value1}のダメージを与える。'
+  Description: '{PlayerName}が|ブロック|か|バリア|を得るたび、ランダムな敵に{Value1}ダメージを与える。'
   FlavorText: '...もうどれほど経っただろう。あの花の上に佇む二色の可憐な"蝶"に目を奪われてから。'
 AutoQumobang:
   Name: 暴れるお祓い棒
@@ -317,7 +317,7 @@ JinjiBlock:
   FlavorText: 「ふー、危なかったぜ。それじゃあ今度はこっちの番だ！」
 Alioth:
   Name: アリオト
-  Description: "|占術|{Scry}。\nカード{Value1}枚を引く。\n|チャージ|{Value2}を得る。"
+  Description: "|占術|{Scry}。\nカードを{Value1}枚引く。\n|チャージ|{Value2}を得る。"
 ScryAttack:
   Name: ナビゲーションスター
   Description: "{Damage}ダメージを与える。\n|占術|を行うたび、捨て札からこのカードを手札に加える。"
@@ -630,7 +630,7 @@ VampireShoot1:
 VampireShoot2:
   Description: "{Damage}ダメージを与える。\nライフを{Value1}回復する。"
   Name: 吸血レイン
-  FlavorText: 「ブロックしたとて血は吸うわよ！」——吸血鬼の眷属がかつて放った、歯肉炎になる前の一言
+  FlavorText: 「バリアがあろうが血は吸うわよ！」——吸血鬼の眷属がかつて放った、歯肉炎になる前の一言
 ToolRandomTool:
   Description: "{Value1}枚のランダムな道具カードから1枚選び、手札に加える。\nそれは|複製|を持ち、1回しか使用できない。\n|消耗品【{DeckCounter}】|"
   Name: 戦術無線
@@ -686,6 +686,7 @@ GainTreasure:
   Name: 一攫千金
   ExtraDescription1: "{Value1}<sprite=\"Point\" name=\"Gold\">を得る。\n(獲得した<sprite=\"\
     Point\" name=\"Gold\">の合計:{TotalMoney})"
+  FlavorText: 「金銭報酬はスペルカード決闘の趣旨に反するって？心配ご無用！ブロックチェーンはより文明的な資金調達をサポートするよ！」
 AyaNewsMarisaSp:
   Description: '|ターン終了時|：霊力{Value1}を失う。'
   Name: 文々。新聞　『霧雨魔理沙』特集
@@ -698,12 +699,12 @@ ArtificialJewellery:
   Name: 合成ジュエリー
   UpgradedDescription: '{Mana}を得る。'
   Description: ランダムな種類のマナ1点を得る。
-  FlavorText: 価格と比べて価値が釣り合ってないけど、やっぱり宝珠の価値って金銭じゃ測れないと思う。特に精神的な意味合いでね。
+  FlavorText: 価格と比べて価値が釣り合ってないけど、やっぱり宝石の価値って金銭じゃ測れないと思う。特に精神的な意味合いでね。
   DetailText: ボス戦後の|整頓|で削除することはできない。
 NewsPositive:
   Description: "<sprite=\"Point\" name=\"Power\">{Value1}を得る。\n|消耗品【{DeckCounter}】|"
   Name: プラスニュース
-  FlavorText: '【号外！ #博麗の巫女が光耀異変解決へ！？#】こちら、現在永遠亭に居る記者の報道によりますと、当地時間帯午後9時に、第11次月の都万象展にて展示されていた秘宝、蓬莱の玉の枝が突然その姿を消しました。情報によりますと、博麗の巫女、博麗霊夢氏は.…'
+  FlavorText: '【号外！ #博麗の巫女が光耀異変解決へ！？#】こちら、現在永遠亭に居る記者の報道によりますと、現地時間午後9時に、第11次月都万象展にて展示されていた秘宝、蓬莱の玉の枝が突然その姿を消しました。情報によりますと、博麗の巫女、博麗霊夢氏は.…'
 NewsEntertainment:
   Description: "手札の上限に達するまでカードを引く。\n|消耗品【{DeckCounter}】|"
   Name: 芸能ニュース
@@ -737,7 +738,7 @@ LilyoftheValley:
 NewsNegative:
   Description: "<sprite=\"Point\" name=\"Power\">{Value1}を失う。\n|消耗品【{DeckCounter}】|"
   Name: マイナスニュース
-  FlavorText: '....既に窃盗犯の特定へ向け、動いているそうです。ちなみに彼女は万象展に招待される以前の時点で、博麗神社が深刻な財政難に陥っていることが明かされており、その日暮らしの金すらもままならぬ状況だったようです。同時に、万象展の開催主である..…'
+  FlavorText: '....既に窃盗犯の特定へ向け、動いているそうです。ちなみに彼女は万象展に招待される以前の時点で、博麗神社が深刻な財政難に陥っていることが明かされており、その日暮らしの金すらもままならぬ状況だったようです。同時に、万象展の主催者である..…'
   DetailText: ボス戦後の|整頓|で削除することはできない。
 EmpCard:
   Description: "{Damage}攻撃ダメージを与える。\n対象が|ドローン|なら、それは{Value1}ターン行動できなくなる。\n|消耗品【{DeckCounter}】|"
@@ -752,7 +753,7 @@ LoveLetter:
 Bribery:
   Name: 袖の下
   Description: "{MoneyCost}<sprite=\"Point\" name=\"Gold\">を払う。\n<color=#4f6e97>龍</color>が手を抜いてくれる。"
-  FlavorText: "「飯綱丸様、こちら山吹色のお菓子にござります。」\n「ふふ...お前もワルだなぁ...?」"
+  FlavorText: "「飯綱丸様、こちら山吹色のお菓子にござります。」\n「ふふ...お前もワルだなぁ...」"
 Nightmare:
   NonbattleDescription: '{SelfName}が手札、山札、捨て札に合計で{Value1}枚存在する場合、それらを全て|廃棄|する。その後、{PlayerName}は敗北する。'
   Description: "{SelfName}が手札、山札、捨て札に合計で{Value1}枚存在する場合、それらを全て|廃棄|する。その後、{PlayerName}は敗北する。\n\
@@ -775,7 +776,7 @@ XiaosanJingxia:
 Yuebiao:
   Name: 静かの海
   Description: このカードを引いた時、|純化|{Value1}。
-  FlavorText: ここには何も棲んでいない。
+  FlavorText: 生命の痕跡は見当たらない。
 MarisaForget:
   Name: ど忘れ
   Description: '|ターン終了時|：|脆弱化|{Value1}を受ける。'
@@ -828,10 +829,11 @@ BailianFire:
 Chunguang:
   Name: 純粋なる輝き
   Description: このカードを引いた時、|純化|{Value1}。
-  FlavorText: 飽和を上げすぎないよう。低すぎてもダメだがな！
+  FlavorText: 彩度を上げすぎないように。低すぎてもダメだがな！
 Yueguang:
   Description: このカードを引いた時、ランダムなマナ{Value1}点を失う。
   Name: 月の静寂
+  FlavorText: 「こんなに月が明るいから、今回こそは本当にクリアできそう！」
 Wushuai:
   Description: このカードを引いた時、|ロックオン|{Value1}を受ける。その後、{SelfName}を|廃棄|する。
   Name: 剣閃
@@ -859,6 +861,7 @@ YuyukoMisfortune:
 RangziFanshu:
   Description: 戦闘終了時、ライフを{Value1}回復する。
   Name: スイートポテトルーム
+  FlavorText: いい匂い。公式もそう言ってた。
 XiaodingKill:
   Name: 脱魂の儀
   Description: ライフが{Value1}以下の対象を即死させる。
@@ -892,6 +895,7 @@ ChengDefense:
 TianziMana:
   Description: '{Mana}を得る。'
   Name: 天人飛翔
+  FlavorText: 独自に編み出したダッシュモーション。
 KokoroDance:
   Description: "敵がデバフを受ける度、その敵に{Value1}ダメージを与える。\n敵全体に|臨時火力ダウン|{Value2}を与える。"
   Name: 暗黒能楽
@@ -900,7 +904,8 @@ MogongAttack:
   Description: "{Damage}ダメージを与える。\n{Block}|ブロック|を得る。\n{SelfName}が与えるダメージや|ブロック|の値は、{SelfName}が手札にある間に使用した他のカードのダメージや|ブロック|の最大値になる。"
 HappyNewYear:
   Name: 初詣
-  Description: "3枚のランダムな攻撃または防御カードから1枚選び手札に加える。\n攻撃カードを選んだ時|火力|{Value1}を得る。\n防御カードを選んだ時|霊力|{Value1}を得る。"
+  Description: "3枚のランダムな攻撃または防御カードから1枚を手札に加える。\n攻撃カードの場合|火力|{Value1}を得る。\n防御カードの場合|霊力|{Value1}を得る。"
+  FlavorText: 「巫女服よりもセーラー服の方が希少価値あるんじゃない？」
 CirnoDraw:
   Name: 知性なる妖精
   UpgradedDescription: "カードを{Value1}枚引く。\n次のターン開始時にカードを{Value2}枚引く。"
@@ -910,7 +915,7 @@ FrozenThrone:
   Description: '|アイスボルト|を1枚手札に加える。
 
     {PlayerName}のターン開始時、手札の|アイスボルト|が|e:1|枚より少ない場合不足分の|アイスボルト|を手札に加える。'
-  FlavorText: Now, we are one!
+  FlavorText: さあ、あたいと共に来るのだ…
 FakeMoon:
   Name: 偽物の月
   Description: "手札を1枚選び、そのカードの|臨時コスト|{Mana}かつ|廃棄|と|虚無|を持つコピーを{Value1}枚手札に加える。\n対象が|能力|カードまたは|廃棄|を持つカードである場合、選んだカードにも|複製|を与える。"
@@ -1319,7 +1324,7 @@ SanaeRice:
   Name: 五穀豊穣ライスシャワー
   Description: "{PlayerName}のデバフをすべて削除する。\nライフを{Value1}回復する。"
 DoubleMana:
-  Name: 妖精の起床
+  Name: 妖精の目覚め
   Description: "手持ちのマナを倍にする。\n|オーバードラフト|{Value1}。"
 DiscardToCharging:
   Name: オーバーチャージ
@@ -1712,7 +1717,7 @@ IceBarrier:
   Name: アイスシールド
 LeidiFriend:
   Description: '{FriendP}ランダムな敵一体に|冷気|を与える。'
-  Name: 真冬の化身、レティ
+  Name: 冬の忘れ物、レティ
   FlavorText: 冬は至れり、冬来たり。再び還らん。戦の冬へ。
   ExtraDescription3: '{FriendU}敵全体に{Damage}攻撃ダメージを与え、|冷気|を与える。'
 XiaoemoBook:
@@ -1813,6 +1818,7 @@ NueExile:
 BrainOverclock:
   Description: "{Mana}を得る。\nカードを{Value2}枚引く。\n|オーバードラフト|{Value1}。"
   Name: 脳の過負荷
+  FlavorText: チルノちゃんかしこい！
 MinengZhuru:
   Description: '|パートナー|の|f:自動能力|の発動時、追加で1回発動する。
 
@@ -1995,6 +2001,7 @@ RemiliaFate:
   Description: "手札を最大{Value1}枚まで捨てる。\n山札からランダムに選ばれた元々のマナ総量が1から3のカードを1枚ずつ手札に加える。"
   UpgradedDescription: "手札を最大{Value1}枚まで捨てる。\n山札からランダムに選ばれた元々のマナ総量が1から5のカードを1枚ずつ手札に加える。"
   Name: 運命操作
+  FlavorText: これはレミリアの本当の能力なのか？
 RangziSeed:
   UpgradedDescription: '|幻虹|を1枚山札の一番上に置く。それは|補充|を持つ。'
   Description: '|活力|を1枚山札の一番上に置く。それは|補充|を持つ。'
@@ -2012,7 +2019,7 @@ HatateShot:
   Description: "{Block}|ブロック|を得る。\n残ったマナ1つにつき{Value1}|ブロック|追加する。（合計{Special}|ブロック|）"
   Name: フルパノラマショット
 FakeCard:
-  Name: 竹取物语（偽）
+  Name: 竹取物語（偽）
   Description: "このカードはまだ開発中です。\n今後のアップデートをお楽しみに。"
 BabyDream:
   Name: 胎児の夢
@@ -2148,13 +2155,14 @@ HuiyeMarblePhantasm:
   FlavorText: 「姫様...もうこのような事に能力を使うのはどうか御止めに....」
 HuiyinRemove:
   Name: 歴史喰い
-  Description: "デッキからカードを1枚削除する。\n{SelfName}は使用後に戦闘から取り除かれ、デッキから削除される。"
-  DetailText: "{SelfName}は戦闘中に作成されることはなく、コピーすることもできない。\nデッキから削除したカードはその戦闘からは取り除かれない。"
+  Description: "デッキからカードを1枚削除する。"
+  DetailText: "デッキから削除したカードはその戦闘からは取り除かれない。"
   FlavorText: "「お前達妖怪には、人間を渡しはしない。\n今夜を無かった事にしてやる！」"
 FlanFirepower:
   Name: そして誰もいなくなるか？
   Description: 手札のカード全てに|虚無|を付与し、その枚数に等しい|火力|({Count})を得る。
   NonbattleDescription: 手札のカード全てに|虚無|を付与し、その枚数に等しい|火力|を得る。
+  FlavorText: 死者は「結界渡り」で取り戻せる。
 Frog:
   Name: カエル
   Description: "このカードは呪われている。\n{SelfName}を使用すると元のカードに戻る。\n元のカード：{CardName}"
@@ -2203,6 +2211,7 @@ DebugAddHandCards:
 YijiuDraw:
   Name: 竜宮の遣い
   Description: "|占術|{Scry}。\nカードを{Value1}枚引く。"
+  FlavorText: 総領娘様、そろそろご飯の時間ですよ。
 SuikaDraw:
   Name: 酒鬼による雲集
   Description: 手札が{Value1}枚になるまでカードを引く。
@@ -2234,6 +2243,7 @@ YukariSwarm:
   Name: 飛光虫ネスト
   UpgradedDescription: "手札を最大{Value2}枚|廃棄|する。\n敵全体に{Damage}ダメージを与える。\n|廃棄場|に{Value1}枚以上のカードがある場合、ダメージを2回与える。"
   Description: "敵全体に{Damage}ダメージを与える。\n|廃棄場|に{Value1}枚以上のカードがある場合、ダメージを2回与える。"
+  FlavorText: その先は無限の宝物庫。
 SanaeSummonGod:
   UpgradedDescription: "|神恩|{Value2}を得る。\n次の{PlayerName}のターン開始時、|火力|と|霊力|を{Value1}得る。"
   Name: サモンタケミナカタ
@@ -2245,20 +2255,24 @@ YoumuAttack:
 YukariFlyObject:
   Name: 超高速飛行体
   Description: 次のターン開始時、最もライフが多い敵に{Value1}ダメージを与える。
+  FlavorText: 全く見えない。
 YonglinDraw:
   Name: 神代の記憶
   Description: カードを{Value1}枚引く。それらの|臨時コスト|を{Mana}下げる。
 QingeDraw:
   Name: タオ胎動
-  Description: "{Block}|ブロック|を得る。\nカードを{Value1}枚引く。引いたカードのうちマナコストの合計が1より大きいカードを捨てる。"
+  Description: "{Block}|ブロック|を得る。\nカードを{Value1}枚引く。引いたカードのうちマナ総量が1より大きいカードを捨てる。"
   DetailText: '|禁止|を持つカードを引いた場合、それも捨てる。'
+  FlavorText: 「小鬼探し」とも呼ばれる。
 HuiyinMoreDraw:
   Name: 伝道教示
   Description: ドローフェイズの時、カードを{Value1}枚多く引く。
+  FlavorText: 一面と二面の住人たちの識字率を引き上げている。
 BlueZeroAttack:
   Name: 激流
   Description: '{Damage}ダメージを与える。'
   UpgradedDescription: "{Damage}ダメージを与える。\n脱力{Value1}を与える。"
+  FlavorText: 鉄砲水って知ってるかい？
 TakaneDefense:
   Description: "{Block}|ブロック|を得る。\n|追加の{Mana}につき|：得る|ブロック|が{Value1}増加する。"
   Name: 最奥の森域
@@ -2415,6 +2429,7 @@ ButterflyDream:
     {PlayerName}のターン開始時、この効果を発動する。'
   Name: 胡蝶の夢
   DetailText: "候補となるカードは合計コストや色、キャラクターの制限を受けない。\n{SelfName}やXコストのカードは候補にならない。"
+  FlavorText: この蝶は私の想像の産物なの？それとも、私がその蝶の想像の産物なの？
 KoishiPhone:
   Description: "攻撃カードを使用する度、|追加攻撃|を行う。\n山札に|追撃|カードが無い場合、|電話だよ！|を|追撃|として扱う。"
   Name: 恐怖！可愛い電話の音
@@ -2534,6 +2549,7 @@ FollowAttackFiller:
 DreamExpress:
   Name: ドリームエクスプレス
   Description: '{PlayerName}のターン終了時、|夢見|{Value1}。その後、敵全体にそれらのカードの元々のマナ総量の合計の2倍のダメージを与える。'
+  FlavorText: 夕日、ヤシの木、サイバーの道を疾走する。
 JinziDoppelganger:
   Name: 世紀のダブルエスパー
   Description: '{PlayerName}が各ターンの最初に使用するカードは二回使用される。'
@@ -2573,7 +2589,7 @@ KoishiMana:
   Description: "敵全体に{Damage}ダメージを与える。\n{Mana}を得る。"
 SelfControl:
   Name: 自我の完成
-  Description: "|チョイス|:|熱情|か|平静|に入る。\n{PlayerName}のターン終了時、|熱情|状態なら|火力|{Value1}を得る。|平静|状態なら|ブロック|{Value2}を得る。"
+  Description: "|チョイス|:|熱情|か|平静|に入る。\n{PlayerName}のターン終了時、|熱情|状態なら|火力|{Value1}を得る。|平静|状態なら{Value2}|ブロック|を得る。"
   ExtraDescription1: '|熱情|に入る。'
   ExtraDescription2: '|平静|に入る。'
 KoishiPlayDiscard:
@@ -2699,3 +2715,25 @@ WitchOfLovePotion:
 KillerQueen:
   Name: キラークイーン
   Description: (WIP) 
+YonglinBurst:
+  Name: 胡蝶夢丸
+  Description: "このターンの間与える攻撃ダメージが倍になる。\nカードを{Value1}枚引き、{Mana}を得る。|オーバードラフト|{Value2}。"
+  FlavorText: 永琳の薬の中で、最も即効性に優れる一品。
+TewiEscape:
+  Name: 現代的詐術
+  FlavorText: 「作戦成功。」
+  Description: "ボスを除く現在の戦闘から逃走する。\nその戦闘の報酬は<sprite=\"Point\" name=\"Gold\">{Value1}のみとなる。"
+YukariKill:
+  Name: 八雲紫の神隠し
+  Description: "対象の敵を撃破する。\nボスやエリートに対しては代わりに{Value1}ダメージを与える。"
+  DetailText: 光の三妖精に対して使用した場合、撃破する。
+  FlavorText: 「あら、彼女は……もう『転校』したわよ？」
+RemiliaMidnight:
+  Name: クイーン・オブ・ミッドナイト
+  Description: "{Damage}ダメージを{Value1}回与える。最後の1回は敵全体を対象にする。\nクリアした章の数だけ元々のマナコストが減少する。"
+  DetailText: 本来のコストは第一章のもので、章を進むごとに<sprite="ManaSprite" name="R">減少する。
+  FlavorText: 夜は彼女の時間。
+MarisaShopTwnm:
+  DetailText: '{SelfName}の候補はショップで販売されるカード一式と同じ方法でランダムに選ばれる。'
+  Name: 万引き
+  Description: ショップの商品の中からカードを最大1枚選び、手札とデッキに加える。

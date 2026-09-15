@@ -1,0 +1,47 @@
+title: Main
+---
+<<setAdventureImage "">>
+<<enemyTitle Nue>>
+<<lEnemyName Nue>>
+"You're looking at the real me right now. I just escaped from the Matrix." #line:00848b0
+<<if (getPlayerId() == "Marisa") || (getPlayerId() == "Sakuya")>>
+    <<lPlayerName>>
+    "I've heard of weirdos from the outside world who are like you. They think the real world is a simulation." #line:00f952e
+<<else>>
+    <<lPlayerName>>
+    "What's the difference from here?" #line:0b3c24c
+<<endif>>
+<<noWait>>
+<<lEnemyName Nue>>
+"Hehe, since you're so interested in extraterrestrial life, you can have my UFOs! Take one!" #line:06ae443
+<<optionExhibit 1 UfoSet>>
+<<optionExhibit 2 UfoUnique>>
+-> [Physical] Gain Exhibit: |UFO Set|. #line:02e269d
+    <<gainExhibit UfoSet>>
+    <<if getPlayerId() == "Reimu">>
+        <<lPlayerName>>
+        (If I don't need them anymore, I can just sell them to someone else.) #line:02b9647
+    <<else>>
+        <<lPlayerName>>
+        "You can have them as a keepsake." #line:0b8ee98
+    <<endif>>
+    <<jump Take>>
+-> [Digital] Gain Exhibit: |Digital UFO|. #line:02c3f5f
+    <<gainExhibit UfoUnique>>
+    <<lPlayerName>>
+    "This looks brand new..." #line:02d45a7
+    <<jump Take>>
+-> [Leave] Nothing happens. #line:095b051
+    <<lPlayerName>>
+    "I've had my fill of aliens at Eientei." #line:07ebb66
+    <<crossfadeAdventureImage "3" 0.2>>
+    <<lEnemyName Nue>>
+    "Nah, humanoid ones don't count. I'm talking about the kind that the men in black would capture, y'know." #line:0782c18
+===
+
+title: Take
+---
+<<crossfadeAdventureImage "2" 0.2>>
+<<lEnemyName Nue>>
+"Never stop being curious about the unknown." #line:0ffebf0
+===

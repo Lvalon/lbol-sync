@@ -269,7 +269,7 @@ FreeFly:
 ReimuFreeAttack:
   Name: Múló Mámor
   Description: "{Block} |Blokkolást| ad.\nA következő {Value1} kijátszott támadás\
-    \ kártya {Mana} manával kevesebbe kerül."
+    \ kártya {Mana} manábakerül."
 TaijiLiangyi:
   Name: Jin-Jang Születése
   Description: "Kézbe tesz egy |Jin-Jang Gömböt|.\n{PlayerName} körének kezdetén,\
@@ -426,8 +426,8 @@ RedLaser:
   Description: "{Damage} sebzést okoz.\n|Túlhajtás {Value2}|: {UpgradeDamage} sebzést\
     \ okoz {AttackTimes} alkalommal és {Value1} |Sebezhetőséget| tesz rá."
   Name: Gyúlékony Lézer
-  UpgradedDescription: "{Damage} sebzést okoz {AttakTimes} alkalommal.\n{Value1} |Sebezhetőséget|\
-    \ tesz az ellenfélre."
+  UpgradedDescription: "{Damage} sebzést okoz {AttackTimes} alkalommal.\n{Value1}\
+    \ |Sebezhetőséget| tesz az ellenfélre."
   FlavorText: Az egyik intézkedés a sok közül a téli problémák idejére.
 SenluoJiejie:
   Name: Összesített határ
@@ -442,7 +442,7 @@ FengleiCard:
   Description: '{Damage} sebzést okoz minden ellenfélnek {Value1} alkalommal.'
 ShanyuCard:
   Name: Hegy és Eső Gömbje.
-  Description: "{Block} |Blokkolást| ad.\nShield} |Gátat| ad."
+  Description: "{Block} |Blokkolást| ad.\n{Shield} |Gátat| ad."
 MarisaAttackB:
   Name: Illúzió Lézer
   Description: '{Damage} sebzést okoz.'
@@ -835,8 +835,8 @@ SakuyaSnow:
     kell átkalimpálnia magát.
 Dejavu:
   Name: Déjà Vu
-  Description: "Kézbe tesz legfeljebb {Value1} kártyát a húzó halomból.\nHúz {Value1}\
-    \ kártyát.\n{Mana} manát ad."
+  Description: "A húzó halom tetejére tesz legfeljebb {Value1} kártyát a kézből.\n\
+    Húz {Value1} kártyát.\n{Mana} manát ad."
   FlavorText: Már megint ugyan az a fekete macska.
 CoolMaid:
   Name: Elegáns Cseléd
@@ -1498,11 +1498,9 @@ HuiyinRemove:
   Name: Történelem Falás
   FlavorText: "\"Nem bízok egy youkai szavában.\nÚgy teszek, hogy ez az este soha\
     \ nem történik meg!\""
-  Description: "Töröl egy kártyát a könyvtárból.\nMikor {SelfName} kijátszódik, törlődik\
-    \ a csatából és a könyvtárból."
-  DetailText: "{SelfName} nem tud véletlenszerűen a csatába kerülni, és nem lehet\
-    \ lemásolni.\nMikor a kiválasztott kártya törlődik a könyvtárból, nem tűnik el\
-    \ a csatából."
+  Description: "Töröl egy kártyát a könyvtárból."
+  DetailText: "Mikor a kiválasztott kártya törlődik a könyvtárból, nem tűnik el a\
+    \ csatából."
 ShenziUpgradeAll:
   Name: Apoteózis
   Description: '|Felfejleszti| az összes kártyát a csata végéig.'
@@ -1746,7 +1744,7 @@ CirnoConsider:
   ExtraDescription2: Húz {Value1} kártyát.
 CirnoInForest:
   Name: Szem Előtt
-  Description: "{Block} |Blookkolást| ad.\n{Value1} |Kitérést| ad."
+  Description: "{Block} |Blokkolást| ad.\n{Value1} |Kitérést| ad."
   FlavorText: Az Erdő Tündérei.
 FreezeToIce:
   Name: Fagyott Egyed
@@ -1807,7 +1805,7 @@ LarvaFriend:
   Name: Larva, Örök Éj Istene
   Description: '{FriendP}{Value1} |Mérget| tesz egy véletlen ellenfélre.'
   ExtraDescription1: '{FriendA}|Felfejleszti| a kéz összes kártyáját.'
-  ExtraDescription3: '{FriendU}{Value2} |Mérget| tesz minden ellenfélre. |Méreg| élevesztő
+  ExtraDescription3: '{FriendU}{Value2} |Mérget| tesz minden ellenfélre. |Méreg| életvesztő
     hatása végbemegy egyszer.'
   FlavorText: Ne felejts el kezet mosni, miután kezet ráztál vele.
 FairyTree:
@@ -2298,7 +2296,7 @@ KoishiPlayDiscard:
   Name: Megvetettek Filozófiája
   DetailText: Ha egy |Játszhatatlan| kártya lett kiválasztva, az se kijátszva, se
     |Száműzve| nem lesz.
-  Description: "Válassz legfeljebb {Value1} kártyát a húzó halomból, és kijátssza\
+  Description: "Válassz legfeljebb {Value1} kártyát a dobó halomból, és kijátssza\
     \ {Value1:plural one='azt' other='azokat'} |Rákövető| {Value1:plural one='kártyaként'\
     \ other='kártyákként'}.\nA kiválasztott nem-|Rákövető| kártyák |Száműzetnek|."
 TheFool:
@@ -2610,7 +2608,7 @@ WolfFur:
     ők maguk is tudnak "bolyhosak" lenni.
 EmpCard:
   Name: EMP Készülék
-  Description: "{Damage} támadási sebzést okoz.\nHa avccélpont egy |Drón|, nem cselekedhet\
+  Description: "{Damage} támadási sebzést okoz.\nHa a célpont egy |Drón|, nem cselekedhet\
     \ {Value1} fordulóig.\n|Korlátozott【{DeckCounter}】|"
 MoonTipsAttack:
   Name: Extra Danmaku
@@ -3372,3 +3370,32 @@ WanderlandAlice:
 SacrificeBlock:
   Name: Könyörtelen Generáció
   Description: (WIP) 
+TewiEscape:
+  Name: Modern Szélhámos
+  FlavorText: '"Sikeres művelet."'
+  Description: "Elmenekül a jelenlegi csatából. A nyereménye {Value1} <sprite=\"Point\"\
+    \ name=\"Gold\"> arannyá válik.\nNem lehet főellenségek ellen kijátszani."
+YonglinBurst:
+  Name: Pillangó Altató
+  FlavorText: Eirin összes gyógyszeréből ez hat a leggyorsabban.
+  Description: "Ebben a fordulóban, az okozott támadási sebzés meg van duplázva.\n\
+    Húz {Value1} kártyát.\nAd {Mana} manát.\n|Túlhúz| {Value2} manát."
+YukariKill:
+  DetailText: A Három Fénytündér azonnal legyőzhető.
+  FlavorText: És aztán egy nap... csak elillant. Mint a kámfor.
+  Name: Yukari Ellélektelenítése
+  Description: "Legyőzi a célpontot.\nHa egy Elit vagy főellenség a célpont, akkor\
+    \ {Value1} sebzést okoz helyette."
+RemiliaMidnight:
+  Name: Éjfél Királynője
+  DetailText: Megtartja az eredeti költségét az első Színben, majd <sprite="ManaSprite"
+    name="R"> manával csökken minden egyes színben utána.
+  FlavorText: Az Éj Remilia birodalma.
+  Description: "{Damage} sebzést okoz {Value1} alkalommal. Az utolsó találat sebzést\
+    \ okoz minden ellenfélnek.\n{SelfName} alapköltsége a jelenlegi Szín alapján csökken."
+MarisaShopTwnm:
+  DetailText: '{SelfName} ugyanolyan kártyákat jelenít meg mint Takane boltjának a
+    kártyái.'
+  Name: Bolti Lopás
+  Description: Válassz a boltból vehető kártyák közül egyet. A kezedbe és a könyvtáradba
+    is bekerül.

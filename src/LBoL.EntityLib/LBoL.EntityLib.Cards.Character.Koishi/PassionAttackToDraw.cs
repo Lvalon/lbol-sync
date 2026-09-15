@@ -39,4 +39,19 @@ public sealed class PassionAttackToDraw : Card
 		int playCount = PlayCount + 1;
 		PlayCount = playCount;
 	}
+
+	public override IEnumerable<BattleAction> AfterFollowPlayAction()
+	{
+		yield return EchoCloneAction();
+		if (IsExile)
+		{
+			yield return new ExileCardAction(this);
+		}
+		if (Zone == CardZone.FollowArea)
+		{
+			yield return new MoveCardToDrawZoneAction(this, DrawZoneTarget.Random);
+		}
+		int playCount = PlayCount + 1;
+		PlayCount = playCount;
+	}
 }

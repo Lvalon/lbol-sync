@@ -1,0 +1,44 @@
+// Declared variables (initial values):
+// <<declare $card = "">>
+// <<declare $damage = 0>>
+// <<declare $isUpgraded = false>>
+
+title: Main
+---
+<<setAdventureImage "">>
+<<enemyTitle PrismriverSisters>>
+{getPlayerName()} ran into the Prismriver Sisters, who are showing off their musical talents. #line:0524d26
+<<noWait>>
+*Competing Performances Intensify* #line:0e7f44b
+<<optionCard 1 {$card} {$isUpgraded}>>
+-> [Interrupt Concert] Remove |{getCardName($card)}| from the library. #line:04bcbf4
+    <<removeCard>>
+    <<crossfadeAdventureImage "3" 0.2>>
+    <<lPlayerName>>
+    "Cut it out! Go play somewhere where nobody is around!" #line:0dcfcdc
+-> [Tolerate] Lose {$damage} life. Reroll the card in the first option. #line:05dbc3d
+    <<shake 2>>
+    <<uiSound PrismriverNoise>>
+    <<tolerate>>
+    <<crossfadeAdventureImage "2" 0.2>>
+    <<jump Loop>>
+===
+
+title: Loop
+---
+<<noWait>>
+<<showInstantly>>
+*Competing Performances Intensify*\n{getPlayerName()} endures... #line:0e87eb3
+<<optionCard 1 {$card} {$isUpgraded}>>
+-> [Unbearable] Remove |{getCardName($card)}| from the library. #line:0ab3dde
+    <<removeCard>>
+    <<crossfadeAdventureImage "4" 0.2>>
+    <<lPlayerName>>
+    "Enough! Go make your noise somewhere where nobody is around!" #line:03e57f4
+-> [Tolerate] Lose {$damage} life. Reroll the card in the first option. #line:0014fdd
+    <<shake 2>>
+    <<uiSound PrismriverNoise>>
+    <<tolerate>>
+    <<crossfadeAdventureImage "2" 0.2>>
+    <<jump Loop>>
+===

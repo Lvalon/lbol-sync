@@ -73,8 +73,8 @@ public class MainMenuButtonWidget : CommonButtonWidget
 
 	public override void OnPointerClick(PointerEventData eventData)
 	{
-		EventSystem.current.SetSelectedGameObject(null, null);
 		base.OnPointerClick(eventData);
+		EventSystem.current.SetSelectedGameObject(null, null);
 		if (eventData.button == PointerEventData.InputButton.Left)
 		{
 			_highlight = false;

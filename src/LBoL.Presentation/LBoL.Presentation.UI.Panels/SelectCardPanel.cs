@@ -14,6 +14,7 @@ using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Widgets;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using UnityEngine.UI.Extensions;
 
@@ -70,6 +71,8 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 	private readonly List<int> _selectIndexOrder = new List<int>();
 
 	private CardWidget _bufferedCardWidget;
+
+	private GameObject _gamepadDefaultSelection;
 
 	private const int CardsPerRow = 5;
 
@@ -138,7 +141,12 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 
 	protected override void OnShowing(SelectCardPayload payload)
 	{
+		UiManager.GetPanel<PlayBoard>().SetUnitGamepadSelectionBlocked(blocked: true);
 		_payload = payload;
+		if (!miniSelectCardRoot.gameObject.activeSelf || !_gamepadDefaultSelection || !_gamepadDefaultSelection.activeInHierarchy)
+		{
+			_gamepadDefaultSelection = null;
+		}
 		minimizedButton.Init();
 		foreach (SelectCardWidget selectCardWidget3 in _selectCardWidgets)
 		{
@@ -174,6 +182,10 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 			if (_selectCardWidgets.Count == 0)
 			{
 				component.SetNavigationOrigin(value: true);
+				if (normalSelectCardRoot.gameObject.activeSelf)
+				{
+					SetGamepadDefaultSelection(component.CardCursor.gameObject);
+				}
 			}
 			showingCard.SetScale(1f, 1.1f);
 			SelectCardWidget selectCardWidget = cardWidget.gameObject.AddComponent<SelectCardWidget>();
@@ -226,8 +238,10 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 
 	protected override void OnHiding()
 	{
+		UiManager.GetPanel<PlayBoard>().SetUnitGamepadSelectionBlocked(blocked: false);
 		UiManager.GetPanel<PlayBoard>().SetCursorVisible();
 		_payload = null;
+		_gamepadDefaultSelection = null;
 		UiManager.PopActionHandler(this);
 	}
 
@@ -238,6 +252,44 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 			UnityEngine.Object.Destroy(selectCardWidget.gameObject);
 		}
 		_selectCardWidgets.Clear();
+	}
+
+	private void LateUpdate()
+	{
+		if (!IsVisible || Singleton<InputDeviceManager>.Instance.CurrentInputDevice != InputDeviceType.Gamepad || Singleton<GamepadNavigationManager>.Instance.GetTopPanel() != GetPanelName())
+		{
+			return;
+		}
+		GameObject gameObject = (EventSystem.current ? EventSystem.current.currentSelectedGameObject : null);
+		if (!(gameObject != null) || !gameObject.transform.IsChildOf(transform))
+		{
+			if (!_gamepadDefaultSelection || !_gamepadDefaultSelection.activeInHierarchy)
+			{
+				EventSystem.current?.SetSelectedGameObject(null);
+			}
+			else
+			{
+				SelectDefaultForGamepad();
+			}
+		}
+	}
+
+	private void SetGamepadDefaultSelection(GameObject target)
+	{
+		_gamepadDefaultSelection = target;
+		if ((bool)target)
+		{
+			GamepadNavigationManager.SetOverrideOrigin(target, GetPanelName());
+		}
+	}
+
+	private void SelectDefaultForGamepad()
+	{
+		if ((bool)_gamepadDefaultSelection && _gamepadDefaultSelection.activeInHierarchy)
+		{
+			GamepadNavigationManager.SetOverrideOrigin(_gamepadDefaultSelection, GetPanelName());
+			GamepadNavigationManager.AsnycSelectGameObject(_gamepadDefaultSelection, forceAsnyc: true);
+		}
 	}
 
 	public bool SwitchMinimized()
@@ -341,6 +393,12 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 					CardWidget widget = UnityEngine.Object.Instantiate(cardTemplate, selectCardLayout.transform);
 					widget.Card = item;
 					widget.name = "Card:" + item.Name;
+					if (i == 0)
+					{
+						GamepadCardController component = widget.GetComponent<GamepadCardController>();
+						component.SetNavigationOrigin(value: true);
+						SetGamepadDefaultSelection(component.CardCursor.gameObject);
+					}
 					Transform transform = widget.transform;
 					transform.localPosition = new Vector3(-2300f, 0f, 0f);
 					transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
@@ -365,11 +423,11 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 						.OnComplete(() =>
 						{
 							ShowingCard showingCard = widget.gameObject.AddComponent<ShowingCard>();
-							GamepadCardController component = widget.GetComponent<GamepadCardController>();
-							component.AddGamepadButton(GamepadButtonKey.X, showingCard.OnGamepadClickCardDetail);
-							component.CardCursor.OnSelectChanged.AddListener(showingCard.OnGamepadSelectedChanged);
+							GamepadCardController component2 = widget.GetComponent<GamepadCardController>();
+							component2.AddGamepadButton(GamepadButtonKey.X, showingCard.OnGamepadClickCardDetail);
+							component2.CardCursor.OnSelectChanged.AddListener(showingCard.OnGamepadSelectedChanged);
 							showingCard.SetScale(1.1f);
-							widget.gameObject.GetOrAddComponent<Button>().onClick.AddListener(() =>
+							GetMiniSelectCardButton(widget).onClick.AddListener(() =>
 							{
 								SelectedCards = new List<Card> { widget.Card };
 								if (payload.IsAddCardToDeck)
@@ -378,6 +436,10 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 								}
 								Hide();
 							});
+							if (i == 0)
+							{
+								SelectDefaultForGamepad();
+							}
 						});
 				}
 			});
@@ -438,6 +500,16 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 		SelectedCards = null;
 	}
 
+	private static Button GetMiniSelectCardButton(CardWidget widget)
+	{
+		Button orAddComponent = widget.gameObject.GetOrAddComponent<Button>();
+		orAddComponent.navigation = new Navigation
+		{
+			mode = Navigation.Mode.None
+		};
+		return orAddComponent;
+	}
+
 	private IEnumerator ViewMiniSelect(MiniSelectCardInteraction interaction)
 	{
 		selectCardLayout.transform.DestroyChildren();
@@ -469,7 +541,9 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 						widget2.name = "Card:" + item3.Name;
 						if (i == 0)
 						{
-							widget2.GetComponent<GamepadCardController>().SetNavigationOrigin(value: true);
+							GamepadCardController component3 = widget2.GetComponent<GamepadCardController>();
+							component3.SetNavigationOrigin(value: true);
+							SetGamepadDefaultSelection(component3.CardCursor.gameObject);
 						}
 						Transform transform2 = widget2.transform;
 						transform2.localPosition = new Vector3(-2300f, 0f, 0f);
@@ -496,10 +570,10 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 							{
 								ShowingCard showingCard2 = widget2.gameObject.AddComponent<ShowingCard>();
 								showingCard2.SetScale(1.1f, 1.265f);
-								GamepadCardController component2 = widget2.GetComponent<GamepadCardController>();
-								component2.AddGamepadButton(GamepadButtonKey.X, showingCard2.OnGamepadClickCardDetail);
-								component2.CardCursor.OnSelectChanged.AddListener(showingCard2.OnGamepadSelectedChanged);
-								widget2.gameObject.GetOrAddComponent<Button>().onClick.AddListener(() =>
+								GamepadCardController component4 = widget2.GetComponent<GamepadCardController>();
+								component4.AddGamepadButton(GamepadButtonKey.X, showingCard2.OnGamepadClickCardDetail);
+								component4.CardCursor.OnSelectChanged.AddListener(showingCard2.OnGamepadSelectedChanged);
+								GetMiniSelectCardButton(widget2).onClick.AddListener(() =>
 								{
 									interaction.SelectedCard = widget2.Card;
 									if (interaction.IsAddCardToDeck)
@@ -510,7 +584,7 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 								});
 								if (i == 0)
 								{
-									GamepadNavigationManager.RefreshSelection();
+									SelectDefaultForGamepad();
 								}
 							});
 					}
@@ -527,17 +601,19 @@ public class SelectCardPanel : UiPanel<SelectCardPayload>, IInputActionHandler
 				widget.Card = item2;
 				if (item == 0)
 				{
-					widget.GetComponent<GamepadCardController>().SetNavigationOrigin(value: true);
+					GamepadCardController component = widget.GetComponent<GamepadCardController>();
+					component.SetNavigationOrigin(value: true);
+					SetGamepadDefaultSelection(component.CardCursor.gameObject);
 				}
 				Transform transform = widget.transform;
 				float x = _xDistance[total - 1] * ((float)item - (float)(total - 1) / 2f);
 				transform.localPosition = new Vector3(x, 0f, 0f);
 				ShowingCard showingCard = widget.gameObject.AddComponent<ShowingCard>();
-				GamepadCardController component = widget.GetComponent<GamepadCardController>();
-				component.AddGamepadButton(GamepadButtonKey.X, showingCard.OnGamepadClickCardDetail);
-				component.CardCursor.OnSelectChanged.AddListener(showingCard.OnGamepadSelectedChanged);
+				GamepadCardController component2 = widget.GetComponent<GamepadCardController>();
+				component2.AddGamepadButton(GamepadButtonKey.X, showingCard.OnGamepadClickCardDetail);
+				component2.CardCursor.OnSelectChanged.AddListener(showingCard.OnGamepadSelectedChanged);
 				showingCard.SetScale(1.1f, 1.3f);
-				widget.gameObject.GetOrAddComponent<Button>().onClick.AddListener(() =>
+				GetMiniSelectCardButton(widget).onClick.AddListener(() =>
 				{
 					interaction.SelectedCard = widget.Card;
 					if (interaction.IsAddCardToDeck)

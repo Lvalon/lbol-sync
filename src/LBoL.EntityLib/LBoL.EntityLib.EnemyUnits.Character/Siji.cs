@@ -57,8 +57,8 @@ public sealed class Siji : EnemyUnit
 			spellcard += " -博丽灵梦-";
 			break;
 		}
-		yield return PerformAction.Chat(this, "Chat.Siji1".Localize(), 3f, 0f, 3.2f);
-		string str = "Chat.Siji2".LocalizeFormat(Battle.Player.GetName());
+		yield return PerformAction.Chat(this, "Chat.Siji1".LocalizeWithChar(GameRun), 3f, 0f, 3.2f);
+		string str = "Chat.Siji2".LocalizeFormatWithChar(GameRun, Battle.Player.GetName());
 		yield return PerformAction.Animation(this, "shoot2");
 		yield return PerformAction.Chat(this, str, 3f, 0f, 3.2f);
 		yield return PerformAction.Animation(this, "spell");
@@ -101,6 +101,6 @@ public sealed class Siji : EnemyUnit
 		yield return new ApplyStatusEffectAction<SijiZui>(this, (_reason != 3) ? 1 : 2);
 		yield return PerformAction.Animation(this, "shoot2");
 		string key = ((!GameRun.ExtraFlags.Contains("MystiaSin") || TurnCounter >= 7 || _reason != 1) ? ("Chat.SijiTurn" + _reason) : "Chat.SijiMystia");
-		yield return PerformAction.Chat(this, key.Localize(), 3f);
+		yield return PerformAction.Chat(this, key.LocalizeWithChar(GameRun), 3f);
 	}
 }

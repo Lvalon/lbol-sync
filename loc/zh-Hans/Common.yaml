@@ -205,7 +205,8 @@ StartGame:
   SkillExhibit: 初始展品
   StartMoney: 初始携带金钱
   StartHp: 初始生命值
-  DifficultyHint: '没玩过《杀戮尖塔》的话，建议先玩 Easy 难度'
+  DifficultyHint: |-
+    没玩过{Censor:select false='《杀戮尖塔》' true='卡牌构筑类游戏'}的话，建议先玩 Easy 难度。
   ClearNormal: 已通关
   ClearTrue: 已完美通关
   NeedClear: 通关前一个难度解锁
@@ -302,6 +303,7 @@ Setting:
   Monitor: 显示器
   VideoQuality: 质量
   RenderScale: 渲染倍率
+  SwitchResolution.Auto: 自动切换
   ScreenVibration: 屏幕震动
   Language: 语言
   AudioMaster: 主音量
@@ -315,6 +317,7 @@ Setting:
     加快战斗演出的速度。
     角色动画、弹幕动画和游戏计时的速度提高至 {0} 倍；不会影响UI动画的速度。
   TurboPlaying: 演出 {0} 倍加速中
+  TurboHighLevelHint: 过高的游戏速度可能会破坏音画体验，建议先在 2 倍速以下熟悉游戏流程。
   Keyword: 关键字详略
   KeywordDescription: |-
     简洁模式下不显示关联到的基础关键字，推荐熟悉游戏后使用。
@@ -345,7 +348,7 @@ Setting:
     开启此选项会使它更左一些，防止它出现在右侧卡牌的上方。
   LoopOrder: 循环颜色风格卡牌
   LoopOrderDescription: |-
-    使用《万智牌》风格的、五行相生颜色循环来表示双色卡牌。
+    使用{Censor:select false='《万智牌》风格的、' true='' }五行相生颜色循环来表示双色卡牌。
     白红、白绿、蓝绿这三组颜色的顺序将会被反转。
     <sprite="ManaSprite" name="HWR"><sprite="ManaSprite" name="HWG"><sprite="ManaSprite" name="HUG">→<sprite="ManaSprite" name="HRW"><sprite="ManaSprite" name="HGW"><sprite="ManaSprite" name="HGU">
     只对双色卡牌的底色和费用顺序生效（包含混血费用图标），不会影响法力池的顺序。
@@ -365,8 +368,8 @@ Setting:
   Default: 默认
   DoubleClick: 双击出牌
   SingleClick: 单击出牌
-  ShowShortcut: 显示手牌快捷键
-  ShowShortcutDescription: 在手牌上方显示快速选择按键文本
+  ShowShortcut: 显示{Gamepad:select true='手牌序列' false='手牌快捷键'}
+  ShowShortcutDescription: 在手牌上方显示{Gamepad:select true='手牌序列' false='快速选择按键文本'}
   ShowCardOrder: 显示卡牌顺序
   ShowCardOrderDescription: |-
     在卡牌上方显示它在对应牌组中的顺序。
@@ -396,6 +399,8 @@ Setting:
   Actions:
     Action: 操作
     Button: 按键
+    OriginalButton: 原按键
+    ButtonMapping: 按键映射
     Select1: 快速选择 1
     Select2: 快速选择 2
     Select3: 快速选择 3
@@ -426,6 +431,7 @@ Setting:
     SkipDialog: 对话快进（按住）
     ShowEnemyMoveOrder: 显示敌方行动顺序（按住）
     RebindMessage: 请按下对应“{0}”的按键，按 Esc 取消
+    GamepadRebindMessage: 请按下对应“{0}”的手柄按键，按 Esc 取消
 
 History:
   Puzzles: '{0} {1}个难题'
@@ -469,117 +475,574 @@ Map:
   BattleAdvTest: 测试
 
 Chat:
+  CardFraud: 作战成功
   #诈骗兔子
   FraudRabbitStart1: 我有关于犯人的情报，只要你肯付钱就告诉你。
+  FraudRabbitStart1.Reimu: ""
+  FraudRabbitStart1.Marisa: ""
+  FraudRabbitStart1.Sakuya: ""
+  FraudRabbitStart1.Cirno: ""
+  FraudRabbitStart1.Koishi: ""
+  FraudRabbitStart1.Alice: ""
   FraudRabbitStart2: 我有最新的月球科技产品，只要你肯付钱就给你。
+  FraudRabbitStart2.Reimu: ""
+  FraudRabbitStart2.Marisa: ""
+  FraudRabbitStart2.Sakuya: ""
+  FraudRabbitStart2.Cirno: ""
+  FraudRabbitStart2.Koishi: ""
+  FraudRabbitStart2.Alice: ""
   FraudRabbitOnlyOne: 怎么只剩我一个了！真是群没用的家伙。
+  FraudRabbitOnlyOne.Reimu: ""
+  FraudRabbitOnlyOne.Marisa: ""
+  FraudRabbitOnlyOne.Sakuya: ""
+  FraudRabbitOnlyOne.Cirno: ""
+  FraudRabbitOnlyOne.Koishi: ""
+  FraudRabbitOnlyOne.Alice: ""
   FraudRabbitNoMoney: 一分钱都没有了啊，真是个穷鬼。
+  FraudRabbitNoMoney.Reimu: ""
+  FraudRabbitNoMoney.Marisa: ""
+  FraudRabbitNoMoney.Sakuya: ""
+  FraudRabbitNoMoney.Cirno: ""
+  FraudRabbitNoMoney.Koishi: ""
+  FraudRabbitNoMoney.Alice: ""
   FraudRabbitLongTurn: 这都不上钩，不和她浪费时间，走了。
+  FraudRabbitLongTurn.Reimu: ""
+  FraudRabbitLongTurn.Marisa: ""
+  FraudRabbitLongTurn.Sakuya: ""
+  FraudRabbitLongTurn.Cirno: ""
+  FraudRabbitLongTurn.Koishi: ""
+  FraudRabbitLongTurn.Alice: ""
   FraudRabbitPlayer: 哎！她怎么跑了！
+  FraudRabbitPlayer.Reimu: ""
+  FraudRabbitPlayer.Marisa: ""
+  FraudRabbitPlayer.Sakuya: ""
+  FraudRabbitPlayer.Cirno: ""
+  FraudRabbitPlayer.Koishi: ""
+  FraudRabbitPlayer.Alice: ""
   #妖狐
   Fox0: 哎呀！哪来的漂亮小姑娘~
+  Fox0.Reimu: ""
+  Fox0.Marisa: ""
+  Fox0.Sakuya: ""
+  Fox0.Cirno: ""
+  Fox0.Koishi: ""
+  Fox0.Alice: ""
   Fox1: 亲爱的，绝对让你舍不得走~
+  Fox1.Reimu: ""
+  Fox1.Marisa: ""
+  Fox1.Sakuya: ""
+  Fox1.Cirno: ""
+  Fox1.Koishi: ""
+  Fox1.Alice: ""
   Fox2: 宝贝儿，花样还多着呢~
+  Fox2.Reimu: ""
+  Fox2.Marisa: ""
+  Fox2.Sakuya: ""
+  Fox2.Cirno: ""
+  Fox2.Koishi: ""
+  Fox2.Alice: ""
   #怨灵少女
   SickGirl: 咳——咳——
+  SickGirl.Reimu: ""
+  SickGirl.Marisa: ""
+  SickGirl.Sakuya: ""
+  SickGirl.Cirno: ""
+  SickGirl.Koishi: ""
+  SickGirl.Alice: ""
   WaterGirl: 让你也尝尝我所遭受的痛苦！
+  WaterGirl.Reimu: ""
+  WaterGirl.Marisa: ""
+  WaterGirl.Sakuya: ""
+  WaterGirl.Cirno: ""
+  WaterGirl.Koishi: ""
+  WaterGirl.Alice: ""
   LoveGirlPlayer: 我喜欢你！
+  LoveGirlPlayer.Reimu: ""
+  LoveGirlPlayer.Marisa: ""
+  LoveGirlPlayer.Sakuya: ""
+  LoveGirlPlayer.Cirno: ""
+  LoveGirlPlayer.Koishi: ""
+  LoveGirlPlayer.Alice: ""
   LoveGirlRespond: 好高兴！
+  LoveGirlRespond.Reimu: ""
+  LoveGirlRespond.Marisa: ""
+  LoveGirlRespond.Sakuya: ""
+  LoveGirlRespond.Cirno: ""
+  LoveGirlRespond.Koishi: ""
+  LoveGirlRespond.Alice: ""
   LoveGirlEscape: 还是，没能找到相爱之人。
+  LoveGirlEscape.Reimu: ""
+  LoveGirlEscape.Marisa: ""
+  LoveGirlEscape.Sakuya: ""
+  LoveGirlEscape.Cirno: ""
+  LoveGirlEscape.Koishi: ""
+  LoveGirlEscape.Alice: ""
   LoveGirlFallInLove: 我的心愿终于如愿以偿了。
+  LoveGirlFallInLove.Reimu: ""
+  LoveGirlFallInLove.Marisa: ""
+  LoveGirlFallInLove.Sakuya: ""
+  LoveGirlFallInLove.Cirno: ""
+  LoveGirlFallInLove.Koishi: ""
+  LoveGirlFallInLove.Alice: ""
   #河童
   HetongKailang1: 修好了，简直就和新的一样！
+  HetongKailang1.Reimu: ""
+  HetongKailang1.Marisa: ""
+  HetongKailang1.Sakuya: ""
+  HetongKailang1.Cirno: ""
+  HetongKailang1.Koishi: ""
+  HetongKailang1.Alice: ""
   HetongKailang2: 嘛~，先这么凑合用用吧。
+  HetongKailang2.Reimu: ""
+  HetongKailang2.Marisa: ""
+  HetongKailang2.Sakuya: ""
+  HetongKailang2.Cirno: ""
+  HetongKailang2.Koishi: ""
+  HetongKailang2.Alice: ""
   HetongKailang3: 大家，要加油哦！
+  HetongKailang3.Reimu: ""
+  HetongKailang3.Marisa: ""
+  HetongKailang3.Sakuya: ""
+  HetongKailang3.Cirno: ""
+  HetongKailang3.Koishi: ""
+  HetongKailang3.Alice: ""
   HetongYinchen1: 不，你把{0}弄坏了。
+  HetongYinchen1.Reimu: ""
+  HetongYinchen1.Marisa: ""
+  HetongYinchen1.Sakuya: ""
+  HetongYinchen1.Cirno: ""
+  HetongYinchen1.Koishi: ""
+  HetongYinchen1.Alice: ""
   HetongYinchen2: 我的{0}！
+  HetongYinchen2.Reimu: ""
+  HetongYinchen2.Marisa: ""
+  HetongYinchen2.Sakuya: ""
+  HetongYinchen2.Cirno: ""
+  HetongYinchen2.Koishi: ""
+  HetongYinchen2.Alice: ""
   Scout: 「探机」
+  Scout.Reimu: ""
+  Scout.Marisa: ""
+  Scout.Sakuya: ""
+  Scout.Cirno: ""
+  Scout.Koishi: ""
+  Scout.Alice: ""
   Purifier: 「大白」
+  Purifier.Reimu: ""
+  Purifier.Marisa: ""
+  Purifier.Sakuya: ""
+  Purifier.Cirno: ""
+  Purifier.Koishi: ""
+  Purifier.Alice: ""
   Terminator: ' T-800 '
+  Terminator.Reimu: ""
+  Terminator.Marisa: ""
+  Terminator.Sakuya: ""
+  Terminator.Cirno: ""
+  Terminator.Koishi: ""
+  Terminator.Alice: ""
   Terminator0: 自检中...
+  Terminator0.Reimu: ""
+  Terminator0.Marisa: ""
+  Terminator0.Sakuya: ""
+  Terminator0.Cirno: ""
+  Terminator0.Koishi: ""
+  Terminator0.Alice: ""
   Terminator1: |-
     系统完好...
     解除抑制
+  Terminator1.Reimu: ""
+  Terminator1.Marisa: ""
+  Terminator1.Sakuya: ""
+  Terminator1.Cirno: ""
+  Terminator1.Koishi: ""
+  Terminator1.Alice: ""
   Terminator2: |-
     轻度损伤...
     修复中...
+  Terminator2.Reimu: ""
+  Terminator2.Marisa: ""
+  Terminator2.Sakuya: ""
+  Terminator2.Cirno: ""
+  Terminator2.Koishi: ""
+  Terminator2.Alice: ""
   Terminator3: |-
     严重损伤...
     修复中...
+  Terminator3.Reimu: ""
+  Terminator3.Marisa: ""
+  Terminator3.Sakuya: ""
+  Terminator3.Cirno: ""
+  Terminator3.Koishi: ""
+  Terminator3.Alice: ""
   #天狗
   YaTiangou1: 太慢了！
+  YaTiangou1.Reimu: ""
+  YaTiangou1.Marisa: ""
+  YaTiangou1.Sakuya: ""
+  YaTiangou1.Cirno: ""
+  YaTiangou1.Koishi: ""
+  YaTiangou1.Alice: ""
   YaTiangou2: 有破绽！
+  YaTiangou2.Reimu: ""
+  YaTiangou2.Marisa: ""
+  YaTiangou2.Sakuya: ""
+  YaTiangou2.Cirno: ""
+  YaTiangou2.Koishi: ""
+  YaTiangou2.Alice: ""
   #月兔
   HardworkRabbit1: 发现地球人型目标！
+  HardworkRabbit1.Reimu: ""
+  HardworkRabbit1.Marisa: ""
+  HardworkRabbit1.Sakuya: ""
+  HardworkRabbit1.Cirno: ""
+  HardworkRabbit1.Koishi: ""
+  HardworkRabbit1.Alice: ""
   HardworkRabbit2: 我还要再加把劲！
+  HardworkRabbit2.Reimu: ""
+  HardworkRabbit2.Marisa: ""
+  HardworkRabbit2.Sakuya: ""
+  HardworkRabbit2.Cirno: ""
+  HardworkRabbit2.Koishi: ""
+  HardworkRabbit2.Alice: ""
   LazyRabbit: 小玉真没用啊，这下我都没法摸鱼了。
+  LazyRabbit.Reimu: ""
+  LazyRabbit.Marisa: ""
+  LazyRabbit.Sakuya: ""
+  LazyRabbit.Cirno: ""
+  LazyRabbit.Koishi: ""
+  LazyRabbit.Alice: ""
   #狸猫
   Limao1: 听说山上神社供奉了很多好吃的。
+  Limao1.Reimu: ""
+  Limao1.Marisa: ""
+  Limao1.Sakuya: ""
+  Limao1.Cirno: ""
+  Limao1.Koishi: ""
+  Limao1.Alice: ""
   Limao2: 让我看看这个技能怎么用来着的。
+  Limao2.Reimu: ""
+  Limao2.Marisa: ""
+  Limao2.Sakuya: ""
+  Limao2.Cirno: ""
+  Limao2.Koishi: ""
+  Limao2.Alice: ""
   
   #三月精
   Sunny1: 今天一定要让{0:cs}见识我们的厉害！
+  Sunny1.Reimu: ""
+  Sunny1.Marisa: ""
+  Sunny1.Sakuya: ""
+  Sunny1.Cirno: ""
+  Sunny1.Koishi: ""
+  Sunny1.Alice: ""
   Sunny2: 谁抢到展品就归谁！
+  Sunny2.Reimu: ""
+  Sunny2.Marisa: ""
+  Sunny2.Sakuya: ""
+  Sunny2.Cirno: ""
+  Sunny2.Koishi: ""
+  Sunny2.Alice: ""
   Luna: 哦————！
+  Luna.Reimu: ""
+  Luna.Marisa: ""
+  Luna.Sakuya: ""
+  Luna.Cirno: ""
+  Luna.Koishi: ""
+  Luna.Alice: ""
   Star: 哦————！
+  Star.Reimu: ""
+  Star.Marisa: ""
+  Star.Sakuya: ""
+  Star.Cirno: ""
+  Star.Koishi: ""
+  Star.Alice: ""
   SunnySpell: 所有的光线在此汇集！
+  SunnySpell.Reimu: ""
+  SunnySpell.Marisa: ""
+  SunnySpell.Sakuya: ""
+  SunnySpell.Cirno: ""
+  SunnySpell.Koishi: ""
+  SunnySpell.Alice: ""
   LunaSpell: 就让弹幕安静下来吧。
+  LunaSpell.Reimu: ""
+  LunaSpell.Marisa: ""
+  LunaSpell.Sakuya: ""
+  LunaSpell.Cirno: ""
+  LunaSpell.Koishi: ""
+  LunaSpell.Alice: ""
   StarSpell: 所有的小动作都会被我侦察到哟~
+  StarSpell.Reimu: ""
+  StarSpell.Marisa: ""
+  StarSpell.Sakuya: ""
+  StarSpell.Cirno: ""
+  StarSpell.Koishi: ""
+  StarSpell.Alice: ""
   #射命丸文
   Aya1: 今天晚上永远亭骚乱的真相，就由我来为大家带来一手的报道。
+  Aya1.Reimu: ""
+  Aya1.Marisa: ""
+  Aya1.Sakuya: ""
+  Aya1.Cirno: ""
+  Aya1.Koishi: ""
+  Aya1.Alice: ""
   Aya2: 有嫌疑人恼羞成怒，出手干扰采访了！
+  Aya2.Reimu: ""
+  Aya2.Marisa: ""
+  Aya2.Sakuya: ""
+  Aya2.Cirno: ""
+  Aya2.Koishi: ""
+  Aya2.Alice: ""
   Aya3: 看看{0:cs}手上拿的东西，这就是证据！你就是犯人！
+  Aya3.Reimu: ""
+  Aya3.Marisa: ""
+  Aya3.Sakuya: ""
+  Aya3.Cirno: ""
+  Aya3.Koishi: ""
+  Aya3.Alice: ""
   #火焰猫燐
   Rin1: '大姐你的「{0}」好可爱！好想带回家！'
+  Rin1.Reimu: ""
+  Rin1.Marisa: ""
+  Rin1.Sakuya: ""
+  Rin1.Cirno: '小妹你的「{0}」好可爱！好想带回家！'
+  Rin1.Koishi: ""
+  Rin1.Alice: ""
   Rin2: 哎呀!大姐你下手好狠哦~
+  Rin2.Reimu: ""
+  Rin2.Marisa: ""
+  Rin2.Sakuya: ""
+  Rin2.Cirno: 哎呀!小妹你下手好狠哦~
+  Rin2.Koishi: ""
+  Rin2.Alice: ""
   RinKoishi1: '{0}小姐，今天打扮得太可爱了！好想带回家！'
+  RinKoishi1.Reimu: ""
+  RinKoishi1.Marisa: ""
+  RinKoishi1.Sakuya: ""
+  RinKoishi1.Cirno: ""
+  RinKoishi1.Koishi: ""
+  RinKoishi1.Alice: ""
   RinKoishi2: '哎呀!{0}小姐下手好狠哦~'
+  RinKoishi2.Reimu: ""
+  RinKoishi2.Marisa: ""
+  RinKoishi2.Sakuya: ""
+  RinKoishi2.Cirno: ""
+  RinKoishi2.Koishi: ""
+  RinKoishi2.Alice: ""
 
   #河城荷取
   Nitori1: 这可是我精心改装过的。
+  Nitori1.Reimu: ""
+  Nitori1.Marisa: ""
+  Nitori1.Sakuya: ""
+  Nitori1.Cirno: ""
+  Nitori1.Koishi: ""
+  Nitori1.Alice: ""
   Nitori2: 看来防御性能还是不太行。
+  Nitori2.Reimu: ""
+  Nitori2.Marisa: ""
+  Nitori2.Sakuya: ""
+  Nitori2.Cirno: ""
+  Nitori2.Koishi: ""
+  Nitori2.Alice: ""
   #魂魄妖梦
   Youmu1: 砍了！
+  Youmu1.Reimu: ""
+  Youmu1.Marisa: ""
+  Youmu1.Sakuya: ""
+  Youmu1.Cirno: ""
+  Youmu1.Koishi: ""
+  Youmu1.Alice: ""
   YoumuTuanzi: 还想吃「冰镇三色团」的话，请就此折返吧！
+  YoumuTuanzi.Reimu: ""
+  YoumuTuanzi.Marisa: ""
+  YoumuTuanzi.Sakuya: ""
+  YoumuTuanzi.Cirno: ""
+  YoumuTuanzi.Koishi: ""
+  YoumuTuanzi.Alice: ""
   YoumuMooncake: 把「{0}」还给我！
+  YoumuMooncake.Reimu: ""
+  YoumuMooncake.Marisa: ""
+  YoumuMooncake.Sakuya: ""
+  YoumuMooncake.Cirno: ""
+  YoumuMooncake.Koishi: ""
+  YoumuMooncake.Alice: ""
   #秦心
   Kokoro1: 感觉最近有好几个面具都丢了。
+  Kokoro1.Reimu: ""
+  Kokoro1.Marisa: ""
+  Kokoro1.Sakuya: ""
+  Kokoro1.Cirno: ""
+  Kokoro1.Koishi: ""
+  Kokoro1.Alice: ""
 
   #克劳恩皮丝
   Clownpiece1: 妖精们啊，弹幕再多点！
+  Clownpiece1.Reimu: ""
+  Clownpiece1.Marisa: ""
+  Clownpiece1.Sakuya: ""
+  Clownpiece1.Cirno: ""
+  Clownpiece1.Koishi: ""
+  Clownpiece1.Alice: ""
   Clownpiece2: 吸收这些光玉吧！
+  Clownpiece2.Reimu: ""
+  Clownpiece2.Marisa: ""
+  Clownpiece2.Sakuya: ""
+  Clownpiece2.Cirno: ""
+  Clownpiece2.Koishi: ""
+  Clownpiece2.Alice: ""
   Clownpiece3: It's lunatic time！
+  Clownpiece3.Reimu: ""
+  Clownpiece3.Marisa: ""
+  Clownpiece3.Sakuya: ""
+  Clownpiece3.Cirno: ""
+  Clownpiece3.Koishi: ""
+  Clownpiece3.Alice: ""
   #四季映姬
   Siji1: |-
     借调查异变之名，
     行搜刮展品之实。
+  Siji1.Reimu: ""
+  Siji1.Marisa: ""
+  Siji1.Sakuya: ""
+  Siji1.Cirno: ""
+  Siji1.Koishi: ""
+  Siji1.Alice: ""
   Siji2: |-
     太丑陋了！
     {0:cf}。
+  Siji2.Reimu: ""
+  Siji2.Marisa: ""
+  Siji2.Sakuya: ""
+  Siji2.Cirno: ""
+  Siji2.Koishi: ""
+  Siji2.Alice: ""
   SijiMystia: 吃霸王餐，罪加一等。
+  SijiMystia.Reimu: ""
+  SijiMystia.Marisa: ""
+  SijiMystia.Sakuya: ""
+  SijiMystia.Cirno: ""
+  SijiMystia.Koishi: ""
+  SijiMystia.Alice: ""
   SijiTurn1: 无效抗辩，罪加一等。
+  SijiTurn1.Reimu: ""
+  SijiTurn1.Marisa: ""
+  SijiTurn1.Sakuya: ""
+  SijiTurn1.Cirno: ""
+  SijiTurn1.Koishi: ""
+  SijiTurn1.Alice: ""
   SijiTurn2: 藐视法庭，罪加一等。
+  SijiTurn2.Reimu: ""
+  SijiTurn2.Marisa: ""
+  SijiTurn2.Sakuya: ""
+  SijiTurn2.Cirno: ""
+  SijiTurn2.Koishi: ""
+  SijiTurn2.Alice: ""
   SijiTurn3: 竟敢说我长得矮，罪加两等。
+  SijiTurn3.Reimu: ""
+  SijiTurn3.Marisa: ""
+  SijiTurn3.Sakuya: ""
+  SijiTurn3.Cirno: ""
+  SijiTurn3.Koishi: ""
+  SijiTurn3.Alice: ""
   #哆来咪
   DoremySleep: Zzzzz~
+  DoremySleep.Reimu: ""
+  DoremySleep.Marisa: ""
+  DoremySleep.Sakuya: ""
+  DoremySleep.Cirno: ""
+  DoremySleep.Koishi: ""
+  DoremySleep.Alice: ""
   DoremySleepLast: 已经吃不下了~
+  DoremySleepLast.Reimu: ""
+  DoremySleepLast.Marisa: ""
+  DoremySleepLast.Sakuya: ""
+  DoremySleepLast.Cirno: ""
+  DoremySleepLast.Koishi: ""
+  DoremySleepLast.Alice: ""
   DoremyKill: 你不用再醒来了哦~
+  DoremyKill.Reimu: ""
+  DoremyKill.Marisa: ""
+  DoremyKill.Sakuya: ""
+  DoremyKill.Cirno: ""
+  DoremyKill.Koishi: ""
+  DoremyKill.Alice: ""
   DoremyAwake: 正是最精彩的部分呢！
+  DoremyAwake.Reimu: ""
+  DoremyAwake.Marisa: ""
+  DoremyAwake.Sakuya: ""
+  DoremyAwake.Cirno: ""
+  DoremyAwake.Koishi: ""
+  DoremyAwake.Alice: ""
   DoremyMaster: 你已经到达梦的边境了哦。
+  DoremyMaster.Reimu: ""
+  DoremyMaster.Marisa: ""
+  DoremyMaster.Sakuya: ""
+  DoremyMaster.Cirno: ""
+  DoremyMaster.Koishi: ""
+  DoremyMaster.Alice: ""
 
   #龙
   LongPaper: 这是{0}今年订的报纸，请拿走
+  LongPaper.Reimu: ""
+  LongPaper.Marisa: ""
+  LongPaper.Sakuya: ""
+  LongPaper.Cirno: ""
+  LongPaper.Koishi: ""
+  LongPaper.Alice: ""
   LongPlace: 你家
+  LongPlace.Reimu: ""
+  LongPlace.Marisa: ""
+  LongPlace.Sakuya: ""
+  LongPlace.Cirno: ""
+  LongPlace.Koishi: ""
+  LongPlace.Alice: ""
   LongPaperPlayer: |-
     ？？？
     谁会订这种东西啊？
+  LongPaperPlayer.Reimu: ""
+  LongPaperPlayer.Marisa: ""
+  LongPaperPlayer.Sakuya: ""
+  LongPaperPlayer.Cirno: ""
+  LongPaperPlayer.Koishi: ""
+  LongPaperPlayer.Alice: ""
   LongBribery1: 你很上道嘛~
+  LongBribery1.Reimu: ""
+  LongBribery1.Marisa: ""
+  LongBribery1.Sakuya: ""
+  LongBribery1.Cirno: ""
+  LongBribery1.Koishi: ""
+  LongBribery1.Alice: ""
   LongBribery2: 不错，不错。
+  LongBribery2.Reimu: ""
+  LongBribery2.Marisa: ""
+  LongBribery2.Sakuya: ""
+  LongBribery2.Cirno: ""
+  LongBribery2.Koishi: ""
+  LongBribery2.Alice: ""
   LongEscape1: 哎呀，输给你了。
+  LongEscape1.Reimu: ""
+  LongEscape1.Marisa: ""
+  LongEscape1.Sakuya: ""
+  LongEscape1.Cirno: ""
+  LongEscape1.Koishi: ""
+  LongEscape1.Alice: ""
   LongEscape2: 这个方向前往守矢神社哦~
+  LongEscape2.Reimu: ""
+  LongEscape2.Marisa: ""
+  LongEscape2.Sakuya: ""
+  LongEscape2.Cirno: ""
+  LongEscape2.Koishi: ""
+  LongEscape2.Alice: ""
   #天子
   #幽幽子
   YuyukoMooncake: 好想吃「{0}」啊~
+  YuyukoMooncake.Reimu: ""
+  YuyukoMooncake.Marisa: ""
+  YuyukoMooncake.Sakuya: ""
+  YuyukoMooncake.Cirno: ""
+  YuyukoMooncake.Koishi: ""
+  YuyukoMooncake.Alice: ""
 
   #早苗
   #雷米
@@ -587,26 +1050,153 @@ Chat:
 
 ErrorChat:
   MoneyNotEnough: 没有足够金钱
+  MoneyNotEnough.Reimu: ""
+  MoneyNotEnough.Marisa: ""
+  MoneyNotEnough.Sakuya: ""
+  MoneyNotEnough.Cirno: ""
+  MoneyNotEnough.Koishi: ""
+  MoneyNotEnough.Alice: ""
   LowMana: 没有足够的法力
+  LowMana.Reimu: ""
+  LowMana.Marisa: ""
+  LowMana.Sakuya: ""
+  LowMana.Cirno: ""
+  LowMana.Koishi: ""
+  LowMana.Alice: ""
   LowPower: 没有足够的能量
+  LowPower.Reimu: ""
+  LowPower.Marisa: ""
+  LowPower.Sakuya: ""
+  LowPower.Cirno: ""
+  LowPower.Koishi: ""
+  LowPower.Alice: ""
   LowMagic: 人偶的魔力值不足
+  LowMagic.Reimu: ""
+  LowMagic.Marisa: ""
+  LowMagic.Sakuya: ""
+  LowMagic.Cirno: ""
+  LowMagic.Koishi: ""
+  LowMagic.Alice: ""
   LowLoyalty: 同伴的支援度不足
+  LowLoyalty.Reimu: ""
+  LowLoyalty.Marisa: ""
+  LowLoyalty.Sakuya: ""
+  LowLoyalty.Cirno: ""
+  LowLoyalty.Koishi: ""
+  LowLoyalty.Alice: ""
   CardNotInHand: 指定的牌已不在手牌中
+  CardNotInHand.Reimu: ""
+  CardNotInHand.Marisa: ""
+  CardNotInHand.Sakuya: ""
+  CardNotInHand.Cirno: ""
+  CardNotInHand.Koishi: ""
+  CardNotInHand.Alice: ""
   CardNotUsable: 无法使用这张牌
+  CardNotUsable.Reimu: ""
+  CardNotUsable.Marisa: ""
+  CardNotUsable.Sakuya: ""
+  CardNotUsable.Cirno: ""
+  CardNotUsable.Koishi: ""
+  CardNotUsable.Alice: ""
   CardCostChanged: 指定的牌费用已发生改变
+  CardCostChanged.Reimu: ""
+  CardCostChanged.Marisa: ""
+  CardCostChanged.Sakuya: ""
+  CardCostChanged.Cirno: ""
+  CardCostChanged.Koishi: ""
+  CardCostChanged.Alice: ""
   CardFengyin: 我被封印了
+  CardFengyin.Reimu: ""
+  CardFengyin.Marisa: ""
+  CardFengyin.Sakuya: ""
+  CardFengyin.Cirno: ""
+  CardFengyin.Koishi: ""
+  CardFengyin.Alice: ""
   CardDrunk: 我没醉！
+  CardDrunk.Reimu: ""
+  CardDrunk.Marisa: ""
+  CardDrunk.Sakuya: ""
+  CardDrunk.Cirno: ""
+  CardDrunk.Koishi: ""
+  CardDrunk.Alice: ""
   CardCharm: 我使不上劲了
+  CardCharm.Reimu: ""
+  CardCharm.Marisa: ""
+  CardCharm.Sakuya: ""
+  CardCharm.Cirno: ""
+  CardCharm.Koishi: ""
+  CardCharm.Alice: ""
   CardHuiye: 时间不够了
+  CardHuiye.Reimu: ""
+  CardHuiye.Marisa: ""
+  CardHuiye.Sakuya: ""
+  CardHuiye.Cirno: ""
+  CardHuiye.Koishi: ""
+  CardHuiye.Alice: ""
   Tired: 我十分疲惫
+  Tired.Reimu: ""
+  Tired.Marisa: ""
+  Tired.Sakuya: ""
+  Tired.Cirno: ""
+  Tired.Koishi: ""
+  Tired.Alice: ""
   UsUsedThisBattle: 这场战斗中已经使用过符卡了
+  UsUsedThisBattle.Reimu: ""
+  UsUsedThisBattle.Marisa: ""
+  UsUsedThisBattle.Sakuya: ""
+  UsUsedThisBattle.Cirno: ""
+  UsUsedThisBattle.Koishi: ""
+  UsUsedThisBattle.Alice: ""
   UsUsedThisTurn: 这回合已经使用过符卡了
+  UsUsedThisTurn.Reimu: ""
+  UsUsedThisTurn.Marisa: ""
+  UsUsedThisTurn.Sakuya: ""
+  UsUsedThisTurn.Cirno: ""
+  UsUsedThisTurn.Koishi: ""
+  UsUsedThisTurn.Alice: ""
   TargetAlreadyDead: 目标已经死亡
+  TargetAlreadyDead.Reimu: ""
+  TargetAlreadyDead.Marisa: ""
+  TargetAlreadyDead.Sakuya: ""
+  TargetAlreadyDead.Cirno: ""
+  TargetAlreadyDead.Koishi: ""
+  TargetAlreadyDead.Alice: ""
   NoTarget: 没有合法的目标
+  NoTarget.Reimu: ""
+  NoTarget.Marisa: ""
+  NoTarget.Sakuya: ""
+  NoTarget.Cirno: ""
+  NoTarget.Koishi: ""
+  NoTarget.Alice: ""
   HandFull: 手牌已满
+  HandFull.Reimu: ""
+  HandFull.Marisa: ""
+  HandFull.Sakuya: ""
+  HandFull.Cirno: ""
+  HandFull.Koishi: ""
+  HandFull.Alice: ""
   EmptyDraw: 抽牌堆已空
+  EmptyDraw.Reimu: ""
+  EmptyDraw.Marisa: ""
+  EmptyDraw.Sakuya: ""
+  EmptyDraw.Cirno: ""
+  EmptyDraw.Koishi: ""
+  EmptyDraw.Alice: ""
   NoCardByMama: 没有指定费用的卡牌
+  NoCardByMama.Reimu: ""
+  NoCardByMama.Marisa: ""
+  NoCardByMama.Sakuya: ""
+  NoCardByMama.Cirno: ""
+  NoCardByMama.Koishi: ""
+  NoCardByMama.Alice: ""
   NoAbilityCardInHand: 手中没有能力牌
+  NoAbilityCardInHand.Reimu: ""
+  NoAbilityCardInHand.Marisa: ""
+  NoAbilityCardInHand.Sakuya: ""
+  NoAbilityCardInHand.Cirno: ""
+  NoAbilityCardInHand.Koishi: ""
+  NoAbilityCardInHand.Alice: ""
+  CantFraud: 这种小花招可骗不了我
 
 Debut:
   EirinChats:
@@ -660,7 +1250,7 @@ Cards:
   RemoveDialog: 确定移除卡牌？
   TransformDialog: 确定变化卡牌？
   Size: ' {0} 张牌'
-  Show: 悬停/右键卡牌，以查看详细信息
+  Show: 悬停/{Gamepad:select true='X键点击' false='右键'}卡牌，以查看详细信息
   Remove: 从牌库中移除 {0} 张牌
   IsUpgraded: 此卡牌已升级
   UnUpgradable: 此卡牌不可升级
@@ -815,7 +1405,7 @@ Tooltip:
       你的每个回合开始时，从这里抽 {0} 张牌。
       如果你的抽牌堆空了，弃牌堆中的牌会打乱顺序，洗入抽牌堆中。
 
-      点击这里查看抽牌堆中的牌，不过你无法看到它们的实际顺序。
+      {Gamepad:select true='按A键' false='点击这里'}查看抽牌堆中的牌，不过你无法看到它们的实际顺序。
 
   DiscardZone:
     Name: 弃牌堆
@@ -823,19 +1413,19 @@ Tooltip:
       你打出或主动丢弃的牌会进入弃牌堆。
       回合结束时，手牌会移入弃牌堆（不触发「主动丢弃」效果）。
 
-      点击这里查看弃牌堆中的牌
+      {Gamepad:select true='按A键' false='点击这里'}查看弃牌堆中的牌
 
   ExileZone:
     Name: 放逐区
     Description: |-
       在一场战斗中，被|放逐|的牌会进入放逐区
 
-      点击这里查看放逐区中的牌
+      {Gamepad:select true='按A键' false='点击这里'}查看放逐区中的牌
 
   EndTurn:
     Name: 结束回合
     Description: |-
-      按下以结束你的回合。
+      {Gamepad:select true='按A键' false='按下以'}结束你的回合。
 
       你的手牌会移入弃牌堆（不触发「主动丢弃」效果）。
       敌人依次进行她们的回合，之后你重新抽 {0} 张牌进行你的下一个回合。
@@ -860,7 +1450,7 @@ Tooltip:
     Description: |-
       每局游戏由一个种子生成
 
-      点击复制到剪贴板
+      {Gamepad:select false='点击复制到剪贴板' true=''}
 
   EntityTitle:
     Character: 角色牌
@@ -906,7 +1496,7 @@ Tooltip:
     Name: 简略提示
     Description: |-
       只显示本游戏较为特别部分的游戏提示。
-      我玩过类似的游戏，比如《杀戮尖塔》。
+      我玩过类似的游戏{Censor:select false='，比如《杀戮尖塔》' true='' }。
   DontShowHint:
     Name: 不提示
     Description: |-
@@ -929,14 +1519,14 @@ BattleHint:
     打出后的手牌将会移入弃牌堆。在主角的回合结束时，仍留在手中的牌也将被移入弃牌堆。
     主角的回合开始时将会抽取新的卡牌。
   Mana: |-
-    鼠标右键点击卡牌可查看详情。（游戏中的大多数卡牌面板均可如此操作。）
+    {Gamepad:select false='鼠标右键点击卡牌可查看详情' true='按X键可查看卡牌详情' }。（游戏中的大多数卡牌面板均可如此操作。）
     打出卡牌需要消费法力。卡牌的法力费用显示在右上角。
     法力的种类有<sprite="ManaSprite" name="W"><sprite="ManaSprite" name="U"><sprite="ManaSprite" name="B"><sprite="ManaSprite" name="R"><sprite="ManaSprite" name="G">五种颜色的基础法力，无色法力<sprite="ManaSprite" name="C">及可以用于支付任意费用的彩色法力<sprite="ManaSprite" name="P">。
     如同<sprite="ManaSprite" name="2">的数字费用，表示该费用可以使用任意的 2 点法力支付。
   ManaPanel: |-
     法力面板显示了主角当前回合剩余的法力。
-    鼠标左键单击任意一点法力，可以将法力移动到待选区。待选区中的法力将被优先消费。
-    右键单击任意一点法力，可以将该颜色的所有法力移动到待选区。
+    选择一点法力，可以将法力移动到待选区。待选区中的法力将被优先消费。
+    {Gamepad:select false='右键单击任意一点法力' true='对任意法力按X键'}，可以将该颜色的所有法力移动到待选区。
     法力在主角的回合开始时恢复。
   BlockShield: |-
     在受到伤害之前，打出防御牌来获得|格挡|和|s:护盾|。
@@ -999,8 +1589,8 @@ Credits:
   NeetRudong: 剧情漫画/事件美术
   SignalE: 音乐 
   Zackary: 音效
-  Sana: 角色立绘
-  Kyu: 角色立绘/场景美术
+  Sana: 角色立绘与监修
+  Chara: 角色立绘
   Zaochuan: 场景美术
   Anima: 角色动画
 

@@ -53,7 +53,7 @@ public sealed class LazyRabbit : EnemyUnit
 				UpdateMoveCounters();
 				UpdateTurnMoves();
 			}
-			yield return PerformAction.Chat(this, "Chat.LazyRabbit".Localize(), 3f, 0f, 1f, talk: false);
+			yield return PerformAction.Chat(this, "Chat.LazyRabbit".LocalizeWithChar(GameRun), 3f, 0f, 1f, talk: false);
 		}
 	}
 

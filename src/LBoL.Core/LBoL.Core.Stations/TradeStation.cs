@@ -34,7 +34,8 @@ public sealed class TradeStation : Station, IAdventureStation
 		return new StationRecord
 		{
 			Type = Type,
-			Adventure = Adventure.Id
+			Adventure = Adventure.Id,
+			RewardsReplaceWithMoney = RewardsReplaceWithMoney
 		};
 	}
 }

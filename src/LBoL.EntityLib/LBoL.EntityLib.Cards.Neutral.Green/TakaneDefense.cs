@@ -23,7 +23,10 @@ public sealed class TakaneDefense : Card
 		if (manaGroup.HasValue)
 		{
 			ManaGroup valueOrDefault = manaGroup.GetValueOrDefault();
-			return new BlockInfo(RawBlock + (SynergyAmount(valueOrDefault, ManaColor.Any) - 1) * Value1);
+			if (!valueOrDefault.IsEmpty)
+			{
+				return new BlockInfo(RawBlock + (SynergyAmount(valueOrDefault, ManaColor.Any) - 1) * Value1);
+			}
 		}
 		return new BlockInfo(RawBlock);
 	}

@@ -8,6 +8,9 @@ namespace LBoL.Core.SaveData;
 [Serializable]
 public sealed class GameSettingsSaveData
 {
+	[DefaultValue(1)]
+	public int TurboLevel = 1;
+
 	[DefaultValue(false)]
 	public bool IsTurboMode;
 
@@ -63,8 +66,23 @@ public sealed class GameSettingsSaveData
 	public Dictionary<string, string> KeyboardBindings = new Dictionary<string, string>();
 
 	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitNull)]
+	public Dictionary<string, string> GamepadButtonBindings = GamepadFaceButtonBindings.CreateDefaultSaveData();
+
+	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitNull)]
 	public Dictionary<string, string> PreferredCardIllustrators = new Dictionary<string, string>();
 
 	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitNull)]
 	public List<string> Packs = new List<string>();
+
+	[DefaultValue(0)]
+	public int SwitchResolutionMode;
+
+	public void MigrateLegacyTurboMode()
+	{
+		if (TurboLevel <= 1 && IsTurboMode)
+		{
+			TurboLevel = 2;
+		}
+		IsTurboMode = TurboLevel >= 2;
+	}
 }

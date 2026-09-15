@@ -44,7 +44,7 @@ public sealed class SuperExtraTurn : StatusEffect
 		_ => throw new ArgumentOutOfRangeException(), 
 	};
 
-	public override string PreventCardUsageMessage => "ErrorChat.CardHuiye".Localize();
+	public override string PreventCardUsageMessage => "ErrorChat.CardHuiye".LocalizeWithChar(GameRun);
 
 	protected override string GetBaseDescription()
 	{

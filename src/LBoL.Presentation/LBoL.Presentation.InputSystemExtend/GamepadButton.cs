@@ -1,3 +1,4 @@
+using LBoL.Presentation.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Events;
@@ -14,7 +15,6 @@ public class GamepadButton : GamepadBehaviour
 	[SerializeField]
 	private Button bindButton;
 
-	[Tooltip("不允许直接绑定A键与B键回调，它们是通用的确认键与返回键")]
 	[SerializeField]
 	private GamepadButtonKey button;
 
@@ -52,26 +52,20 @@ public class GamepadButton : GamepadBehaviour
 	protected override void OnEnable()
 	{
 		base.OnEnable();
-		if (InputSystem.actions == null)
-		{
-			return;
-		}
 		if (button == GamepadButtonKey.None)
 		{
 			Debug.LogWarning("invalid gamepad key in: " + gameObject.name);
 			return;
 		}
-		if (button == GamepadButtonKey.A || button == GamepadButtonKey.B)
-		{
-			Debug.LogWarning("Can not bind GamepadA and GamepadB in GamepadButton at: " + gameObject.name);
-			return;
-		}
-		curAction = InputSystem.actions.FindAction(GetButtonActionName(button));
+		curAction = UiManager.FindInputAction(GetButtonActionName(button));
 		if (curAction == null)
 		{
 			Debug.LogWarning("no action found for button : " + GetButtonActionName(button));
 		}
-		curAction.performed += OnActionPerformed;
+		else
+		{
+			curAction.performed += OnActionPerformed;
+		}
 	}
 
 	protected override void OnDisable()

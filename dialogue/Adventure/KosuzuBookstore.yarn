@@ -30,13 +30,11 @@ title: Main
     <<gainExhibit {$book2}>>
     <<jump Payment>>
 -> [Leave] Nothing happens. #line:0dccd45
-    <<if getPlayerId() == "Cirno">>
-        <<lPlayerName>>
-        "No thanks, I don't read books!" #line:0a10cd9
-    <<else>>
-        <<lPlayerName>>
-        "No thanks, don't think I got time for books today." #line:05c251f
-    <<endif>>
+    <<lPlayerName>>
+    "No thanks, don't think I got time for books today." #line:05c251f
+    // as Marisa: "I'm too busy today, so I won't borrow any."
+    // as Cirno: "No thanks, I don't read books!"
+    // as Koishi: "Books, huh? I don't really read them."
 ===
 
 title: Payment

@@ -55,8 +55,16 @@ public class MusicWidget : MonoBehaviour, IPointerClickHandler, IEventSystemHand
 	public void SetMusic(BgmConfig config, int number)
 	{
 		numberText.text = $"No.{number}";
-		nameText.text = config.TrackName;
+		nameText.text = (config.ID + ".TrackName").Localize();
 		_config = config;
+	}
+
+	public void RefreshLocalization()
+	{
+		if (_config != null)
+		{
+			nameText.text = (_config.ID + ".TrackName").Localize();
+		}
 	}
 
 	public void OnPointerClick(PointerEventData eventData)

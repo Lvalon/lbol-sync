@@ -60,6 +60,7 @@ title: Main
     <<jump EndSell>>
 -> {$option2} #line:0a9677d
     <<lPlayerName>>
+    <<lPlayerName>>
     "How about {$payment}?" #line:06b5869
     <<consumeMoney {$payment}>>
     <<uiSound Bought>>
@@ -99,7 +100,7 @@ title: Trade
 <<optionExhibit 1 {$yanShuang}>>
 <<crossfadeAdventureImage "2" 0.2>>
 <<lEnemyName Sumireko>>
-"Th-that's Nentendo's latest console!" #line:060422d
+"Th-that's{Censor:select true=\"\" false=\" Nentendo's\"} latest console!" #line:060422d
 <<lEnemyName Sumireko>>
 "Can I have it for this high-end cosmetic? I got it from a raffle, but young people like me have no use for it." #line:04c2389
 -> [Agree] Give |{getExhibitName($ns)}|, Gain |{getExhibitName($yanShuang)}|. #line:0ed2833

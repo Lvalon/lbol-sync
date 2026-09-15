@@ -5,6 +5,7 @@ using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.Panels;
 using LBoL.Presentation.UI.Widgets;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace LBoL.Presentation.UI.ExtraWidgets;
 
@@ -21,7 +22,30 @@ public class CardsRow : RecyclableScrollRectWidget.RecyclableCell
 
 	private IEnumerable<Card> _tempCards;
 
+	private GamepadCardController[] _gamepadControllers;
+
+	private ShowingCard[] _showingCards;
+
 	private const float DelayTime = 0.05f;
+
+	private void Awake()
+	{
+		InitializeCachedComponents();
+	}
+
+	private void InitializeCachedComponents()
+	{
+		if (_gamepadControllers == null)
+		{
+			_gamepadControllers = new GamepadCardController[cardsWidgets.Length];
+			_showingCards = new ShowingCard[cardsWidgets.Length];
+			for (int i = 0; i < cardsWidgets.Length; i++)
+			{
+				_gamepadControllers[i] = cardsWidgets[i].GetComponent<GamepadCardController>();
+				_showingCards[i] = cardsWidgets[i].GetComponent<ShowingCard>();
+			}
+		}
+	}
 
 	public void SetCards(int index, IEnumerable<Card> cards)
 	{
@@ -40,7 +64,7 @@ public class CardsRow : RecyclableScrollRectWidget.RecyclableCell
 		{
 			while (enumerator.MoveNext() && i < cardsWidgets.Length)
 			{
-				CardWidget obj = cardsWidgets[i];
+				CardWidget cardWidget = cardsWidgets[i];
 				bool flag = MuseumPanel.IsCardRevealed(enumerator.Current);
 				Card current = enumerator.Current;
 				bool flag2 = current != null && current.Config.DebugLevel == 1 && !GameMaster.ShowAllCardsInMuseum;
@@ -48,27 +72,34 @@ public class CardsRow : RecyclableScrollRectWidget.RecyclableCell
 				{
 					flag2 = false;
 				}
-				obj.TooltipEnabled = flag;
-				obj.NotReveal = !flag;
-				obj.NotReadyInMuseum = flag2;
-				GamepadCardController component = obj.GetComponent<GamepadCardController>();
-				component.GetGamepadButton(GamepadButtonKey.X).enabled = flag && !flag2;
-				component.KeyTipNormal.SetActive(flag && !flag2);
-				obj.GetComponent<ShowingCard>().enabled = flag && !flag2;
-				obj.Card = enumerator.Current;
+				cardWidget.TooltipEnabled = flag;
+				cardWidget.NotReveal = !flag;
+				cardWidget.NotReadyInMuseum = flag2;
+				_gamepadControllers[i].GetGamepadButton(GamepadButtonKey.X).enabled = flag && !flag2;
+				_gamepadControllers[i].KeyTipNormal.SetActive(flag && !flag2);
+				_showingCards[i].enabled = flag && !flag2;
+				cardWidget.Card = enumerator.Current;
 				cardLockMaskList[i].SetActive(MuseumPanel.IsCardLocked(enumerator.Current?.Id));
-				obj.name = $"Card[{index},{i}] ({enumerator.Current.DebugName})";
-				obj.gameObject.SetActive(!MuseumPanel.IsCardLocked(enumerator.Current?.Id));
-				obj.GetComponent<ShowingCard>().SetScale(0.8f, 0.95f);
+				cardWidget.name = $"Card[{index},{i}] ({enumerator.Current.DebugName})";
+				cardWidget.gameObject.SetActive(!MuseumPanel.IsCardLocked(enumerator.Current?.Id));
+				_showingCards[i].SetScale(0.8f, 0.95f);
+				_gamepadControllers[i].CardCursor.GetComponent<Selectable>().navigation = new Navigation
+				{
+					mode = Navigation.Mode.Automatic
+				};
+				if (cardWidget.gameObject.GetComponent<GamepadScrollRectItem>() == null)
+				{
+					cardWidget.gameObject.AddComponent<GamepadScrollRectItem>();
+				}
 				i++;
 			}
 		}
 		for (; i < cardsWidgets.Length; i++)
 		{
-			CardWidget obj2 = cardsWidgets[i];
-			obj2.Card = null;
-			obj2.name = $"Card[{index},{i}] (null)";
-			obj2.gameObject.SetActive(value: false);
+			CardWidget obj = cardsWidgets[i];
+			obj.Card = null;
+			obj.name = $"Card[{index},{i}] (null)";
+			obj.gameObject.SetActive(value: false);
 			cardLockMaskList[i].SetActive(value: false);
 		}
 	}
@@ -76,6 +107,14 @@ public class CardsRow : RecyclableScrollRectWidget.RecyclableCell
 	public override void actionOnGet()
 	{
 		gameObject.SetActive(value: true);
+		InitializeCachedComponents();
+		for (int i = 0; i < _gamepadControllers.Length; i++)
+		{
+			if ((bool)_gamepadControllers[i])
+			{
+				_gamepadControllers[i].KeyTipNormal.SetActive(value: false);
+			}
+		}
 	}
 
 	public override void actionOnRelease()

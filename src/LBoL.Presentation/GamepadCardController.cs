@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using LBoL.Core;
 using LBoL.Presentation.InputSystemExtend;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -54,6 +55,7 @@ public class GamepadCardController : GamepadBehaviour
 			if (IsHandCard && !value && cursor.IsSelected)
 			{
 				EventSystem.current.SetSelectedGameObject(null);
+				GamepadNavigationManager.RefreshSelection();
 			}
 			isHandCard = value;
 		}
@@ -122,6 +124,7 @@ public class GamepadCardController : GamepadBehaviour
 		if (gamepadButton != null && onClick != null)
 		{
 			gamepadButton.OnClick.AddListener(onClick);
+			UpdateTips(Singleton<InputDeviceManager>.Instance.CurrentInputDevice);
 			return;
 		}
 		GamepadButton gamepadButton2 = gameObject.AddComponent<GamepadButton>();
@@ -132,6 +135,17 @@ public class GamepadCardController : GamepadBehaviour
 			gamepadButton2.OnClick.AddListener(onClick);
 		}
 		buttonList.Add(gamepadButton2);
+		UpdateTips(Singleton<InputDeviceManager>.Instance.CurrentInputDevice);
+	}
+
+	public void SetGamepadButtonEnabled(GamepadButtonKey key, bool enabled)
+	{
+		GamepadButton gamepadButton = GetGamepadButton(key);
+		if (!(gamepadButton == null))
+		{
+			gamepadButton.enabled = enabled;
+			UpdateTips(Singleton<InputDeviceManager>.Instance.CurrentInputDevice);
+		}
 	}
 
 	public void SetNavigationOrigin(bool value)
@@ -145,5 +159,25 @@ public class GamepadCardController : GamepadBehaviour
 			navigationOrigin = cursor.gameObject.AddComponent<GamepadNavigationOrigin>();
 		}
 		navigationOrigin.enabled = value;
+	}
+
+	protected override void OnInputDeviceChanged(InputDeviceType inputDevice)
+	{
+		UpdateTips(inputDevice);
+	}
+
+	private void UpdateTips(InputDeviceType inputDevice)
+	{
+		if (IsHandCard)
+		{
+			KeyTipNormal.SetActive(value: false);
+			KeyTipBattle.SetActive(value: false);
+			return;
+		}
+		bool flag = inputDevice == InputDeviceType.Gamepad;
+		GamepadButton gamepadButton = GetGamepadButton(GamepadButtonKey.X);
+		bool active = flag && gamepadButton != null && gamepadButton.enabled;
+		KeyTipNormal.SetActive(active);
+		KeyTipBattle.SetActive(value: false);
 	}
 }

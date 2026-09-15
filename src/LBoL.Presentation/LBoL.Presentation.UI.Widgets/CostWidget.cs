@@ -8,6 +8,10 @@ namespace LBoL.Presentation.UI.Widgets;
 
 public class CostWidget : MonoBehaviour
 {
+	private const float RegularCostFontSize = 48.3f;
+
+	private const float LowResolutionCostFontSize = 65.3f;
+
 	public RectTransform rectTransform;
 
 	[SerializeField]
@@ -58,8 +62,27 @@ public class CostWidget : MonoBehaviour
 		}
 	}
 
+	private void Awake()
+	{
+		ApplyPresentationSettings();
+	}
+
+	private void OnEnable()
+	{
+		ApplyPresentationSettings();
+	}
+
+	private void ApplyPresentationSettings()
+	{
+		if (costTmp != null)
+		{
+			costTmp.fontSize = (PlatformPresentationSettings.isLowResolution ? 65.3f : 48.3f);
+		}
+	}
+
 	public void SetCost(Card card, bool hasEffect = true)
 	{
+		ApplyPresentationSettings();
 		ShowLoyalty = card.Summoned;
 		if (card.Summoned)
 		{

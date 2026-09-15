@@ -42,29 +42,9 @@ public sealed class SimpleTooltipSource : TooltipSource
 		[CanBeNull]
 		private readonly object[] _args;
 
-		public string Title
-		{
-			get
-			{
-				if (_args != null)
-				{
-					return _titleKey.LocalizeFormat(_args);
-				}
-				return _titleKey.Localize();
-			}
-		}
+		public string Title => _titleKey.LocalizeFormat(_args ?? Array.Empty<object>());
 
-		public string Description
-		{
-			get
-			{
-				if (_args != null)
-				{
-					return _descriptionKey?.LocalizeFormat(_args);
-				}
-				return _descriptionKey?.Localize();
-			}
-		}
+		public string Description => _descriptionKey?.LocalizeFormat(_args ?? Array.Empty<object>());
 
 		public LocalizedContentGetter(string titleKey, [CanBeNull] string descriptionKey, [CanBeNull] object[] args)
 		{

@@ -35,6 +35,7 @@ public class DollTooltipSource : TooltipSource
 
 	protected override void Show()
 	{
+		_visible = true;
 		_id = TooltipsLayer.ShowDoll(this);
 	}
 }

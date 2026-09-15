@@ -45,7 +45,10 @@ title: Main
 <<endif>>
 -> {$option1} <<if !$isKoishi>> #line:0ac75f4
     <<lPlayerName>>
-    "I feel good when I'm exterminating youkai, Dr. Komeiji. Do I have violent tendencies?" #line:05b6529
+    "For years, whenever I saw my bed, I felt like I was going to be swallowed up by the blankets and wouldn't want to come out at all." #line:036ea59
+    // as Reimu: "I feel good when I'm exterminating youkai, Dr. Komeiji. Do I have violent tendencies?"
+    // as Marisa: "Lately, whenever I 'borrow' something from someone, I feel a strange sense of excitement. This must be more than just a simple collecting habit, right…?"
+    // as Sakuya: "There's something strangely satisfying about straightening out crooked props. Is this what they call OCD?"
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Satori>>
     "That will depend on the test. Have you felt invincible lately?" #line:0e5474b
@@ -153,6 +156,11 @@ The best fit for you is… #line:051eb81
     <<consumeMoney {$payment}>>
     <<uiSound Bought>>
     <<lPlayerName>>
+    <<lPlayerName>>
     "You're truly one of a kind, Dr. Komeiji." #line:04bce6e
+    // as Reimu: "You actually seem pretty professional."
+    // as Marisa: "I see. I feel a lot better now."
+    // as Sakuya: "Psychological counseling isn't so bad after all."
+    // as Cirno: "You're welcome to visit the Hieda Temple School anytime!"
 <<endif>>
 ===

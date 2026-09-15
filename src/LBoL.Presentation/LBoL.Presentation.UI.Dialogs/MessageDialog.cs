@@ -47,17 +47,26 @@ public class MessageDialog : UiDialog<MessageContent>, IInputActionHandler
 		_content = payload;
 		mainText.text = GetTextContent(payload.Text, payload.TextKey, payload.TextArguments) ?? "<null>";
 		subText.text = GetTextContent(payload.SubText, payload.SubTextKey, payload.SubTextArguments);
+		GamepadNavigationOrigin component;
 		if (payload.Buttons == DialogButtons.Confirm)
 		{
 			singleConfirmButton.gameObject.SetActive(value: true);
 			confirmButton.gameObject.SetActive(value: false);
 			cancelButton.gameObject.SetActive(value: false);
+			if (!singleConfirmButton.gameObject.TryGetComponent<GamepadNavigationOrigin>(out component))
+			{
+				singleConfirmButton.gameObject.AddComponent<GamepadNavigationOrigin>();
+			}
 		}
 		else
 		{
 			singleConfirmButton.gameObject.SetActive(value: false);
 			confirmButton.gameObject.SetActive(value: true);
 			cancelButton.gameObject.SetActive(value: true);
+			if (!confirmButton.gameObject.TryGetComponent<GamepadNavigationOrigin>(out component))
+			{
+				confirmButton.gameObject.AddComponent<GamepadNavigationOrigin>();
+			}
 		}
 		_canvasGroup.interactable = true;
 		UiManager.PushActionHandler(this);

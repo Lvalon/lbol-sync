@@ -30,7 +30,7 @@ public sealed class SickGirl : EnemyUnit
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
 	{
-		yield return PerformAction.Chat(this, "Chat.SickGirl".Localize(), 2f);
+		yield return PerformAction.Chat(this, "Chat.SickGirl".LocalizeWithChar(GameRun), 2f);
 		yield return new ApplyStatusEffectAction<DeathVulnerable>(this, Count1);
 	}
 

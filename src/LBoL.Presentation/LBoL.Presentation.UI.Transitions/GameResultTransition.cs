@@ -83,7 +83,8 @@ public class GameResultTransition : UiTransition
 				waveImage.transform.DOLocalMoveY(40f, 1f).SetRelative().SetLoops(-1, LoopType.Yoyo)
 					.SetEase(Ease.InOutSine)
 					.SetDelay((float)num * 0.33f)
-					.SetLink(waveImage.gameObject);
+					.SetLink(waveImage.gameObject)
+					.SetUpdate(isIndependentUpdate: true);
 			}
 			float lerp = 0f;
 			DOTween.To(() => lerp, (float v) =>
@@ -92,7 +93,8 @@ public class GameResultTransition : UiTransition
 				v.Lerp(0f, 1f);
 				bambooImage.uvRect = new Rect(lerp, 0f, 1f, 1f);
 			}, 1f, 24f).SetLoops(-1, LoopType.Restart).SetLink(gameObject)
-				.SetEase(Ease.Linear);
+				.SetEase(Ease.Linear)
+				.SetUpdate(isIndependentUpdate: true);
 		}
 		sequence.SetUpdate(isIndependentUpdate: true).OnComplete(() =>
 		{

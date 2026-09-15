@@ -64,11 +64,11 @@ Ultimate:
   ConsumePower: 'Energiekosten <sprite="Point" name="Power">: {0}'
 Explain:
   LoseShinning: Die exklusiven Karten deines Charakters können immer gefunden werden,
-    auch wenn du deren |schimmerndes Ausstellungsstück| verloren hast.
+    selbst wenn das zugehörige |schimmernde Ausstellungsstück| verloren wurde.
   Power: Energie <sprite="Point" name="Power">
   Title: Hinweis
-  RemiliaMeet: "1. Ersetze die Karten mit den gleichen Kosten.\n2. Die Verbesserung\
-    \ der Karte bleibt beim Ersetzen erhalten."
+  RemiliaMeet: "1. Ersetze die Karten entsprechend ihrer Kosten.\n2. Die Verbesserungen\
+    \ der vorherigen Karten werden übernommen."
   PowerDescription: "Die Verwendung einer Zauberkarte verbraucht eine volle Ladung.\n\
     |d:(Wird im oberen linken Eck des Bildschirms angezeigt)|"
   ShinmyoumaruForge: "1. Angriffs- und Abwehrkarten werden durch Karten des gleichen\
@@ -134,9 +134,9 @@ UI:
   - '10'
   SpellTitled: '  {0} "{1}"'
   SpellUntitled: '"{0}"'
-  SkipHint: 'Drücke {0}, um zu überspringen'
+  SkipHint: 'Drücke {0}, um es zu überspringen'
   CopyHint: Seed wurde in die Zwischenablage gespeichert.
-  SideCloseHint: Klicken, um zu schließen
+  SideCloseHint: Zum Schließen auf den Rand klicken
   SeRemove: '{0} ist verschwunden'
   SeAmulet: '{0} widerstanden'
   Gamepad:
@@ -144,6 +144,7 @@ UI:
     SelectAllSameColorBaseMana: Alle in derselben Farbe auswählen
     PlayCard: Ausspielen
     OpenCardDetail: Details
+  GamepadSideCloseHint: Drücke {0}, um es zu schließen
 MainMenu:
   Database: Extras
   Setting: Einstellungen
@@ -224,6 +225,9 @@ Setting:
     SkipDialog: Dialog Beschleunigen (Halten)
     RebindMessage: Drücke eine Taste für "{0}", drücke ESC zum Abbrechen.
     ToggleMinimize: Benutzeroberfläche Temporär Ausblenden
+    OriginalButton: Standardbelegung
+    ButtonMapping: Tastenbelegung
+    GamepadRebindMessage: Drücke eine Taste am Gamepad für "{0}", drücke ESC zum Abbrechen.
   Key: Steuerung
   ResetDefault: Standard
   FullScreen: Vollbildschirm
@@ -234,7 +238,7 @@ Setting:
   Preference: Spiel
   Resolution: Auflösung
   DontShow: Deaktiviert
-  Brief: Kurz
+  Brief: Verkürzt
   Small: Klein
   Hide: Verstecken
   XCostWarning: Warnung bei X Kosten
@@ -284,12 +288,13 @@ Setting:
   SingleClick: Einmal klicken
   DoubleClick: Zweimal klicken
   RenderScale: Render-Skalierung
+  SwitchResolution.Auto: Automatisch
   ScreenVibration: Kamerawackeln
   Monitor: Bildschirm
   Shake: Kamerawackeln
   SingleEnemyAutoSelectDescription: Bestimmt, ob Karten ohne die Auswahl eines Ziels
     ausgespielt werden können, falls sich nur ein Feind auf dem Schlachtfeld befindet.
-  KeywordDescription: "Wird diese Einstellung auf |Kurz| gestellt, werden Beschreibungen\
+  KeywordDescription: "Wird diese Einstellung auf |Verkürzt| gestellt, werden Beschreibungen\
     \ für häufig vorkommende Schlüsselwörter nicht mehr eingeblendet.\n|r:Nur für\
     \ erfahrene Spieler empfohlen.|\n|d:(Häufig vorkommende Schlüsselwörter sind|\
     \ |Feuerkraft||d:,| |Geist||d:,| |Block||d:,| |Barriere||d:,| |Ausweichen||d:,|\
@@ -305,18 +310,21 @@ Setting:
     \ wird es stattdessen breiter.\nDurch diese Option werden Infofenster immer zuerst\
     \ breiter.\nAbhängig von der Sprache kann dadurch das Problem behoben werden,\
     \ dass die Überschrift des Infofensters zwei Zeilen benötigt."
-  LoopOrderDescription: "Wechselt die Darstellung von Farbpaaren nach dem Schema von\
-    \ 'Magic: The Gathering'.\nDie Darstellung von Weiß/Rot, Weiß/Grün und Blau/Grün\
-    \ wird dadurch gespiegelt. (<sprite=\"ManaSprite\" name=\"HWR\"><sprite=\"ManaSprite\"\
-    \ name=\"HWG\"><sprite=\"ManaSprite\" name=\"HUG\">→<sprite=\"ManaSprite\" name=\"\
-    HRW\"><sprite=\"ManaSprite\" name=\"HGW\"><sprite=\"ManaSprite\" name=\"HGU\"\
-    >)\nBeeinflusst nur die Darstellung der Reihenfolge dieser Farbpaare (einschließlich\
-    \ Hybridkosten) und hat keinen Einfluss auf die generelle Reihenfolge des Manas."
+  LoopOrderDescription: "Wechselt die Darstellung von Farbpaaren{Censor:select false='\
+    \ nach dem Schema von \"Magic: The Gathering\"' true=''}.\nDie Darstellung von\
+    \ Weiß/Rot, Weiß/Grün und Blau/Grün wird dadurch gespiegelt. (<sprite=\"ManaSprite\"\
+    \ name=\"HWR\"><sprite=\"ManaSprite\" name=\"HWG\"><sprite=\"ManaSprite\" name=\"\
+    HUG\">→<sprite=\"ManaSprite\" name=\"HRW\"><sprite=\"ManaSprite\" name=\"HGW\"\
+    ><sprite=\"ManaSprite\" name=\"HGU\">)\nBeeinflusst nur die Darstellung der Reihenfolge\
+    \ dieser Farbpaare (einschließlich Hybridkosten) und hat keinen Einfluss auf die\
+    \ generelle Reihenfolge des Manas."
   AnimatingEnvironmentDescriptionLocked: "Aktiviert Hintergrundanimationen bei Kämpfen\
     \ oder in Spalten.\n(Gesperrt, kann nur im Hauptmenü geändert werden)"
-  ShowShortcut: Schelltaste für Hand anzeigen
-  ShowShortcutDescription: Bestimmt, ob die Schnelltasten über den jeweiligen Handkarten
-    angezeigt werden sollen.
+  ShowShortcut: "{Gamepad:select true='Reihenfolge' false='Schnelltaste'} für Hand\
+    \ anzeigen"
+  ShowShortcutDescription: Bestimmt, ob die {Gamepad:select true='numerische Reihenfolge'
+    false='Schnelltasten'} über den jeweiligen Handkarten angezeigt werden soll{Gamepad:select
+    true='' false='en'}.
   ShowCardOrderDescription: "Bestimmt, ob die Reihenfolge der Karten in den Stapeln\
     \ numerisch angezeigt werden sollen.\n\nBetrifft nur die Stapel, die in der tatsächlichen\
     \ Reihenfolge angezeigt werden können (Bibliothek, Ablagestapel und Exil).\nBeim\
@@ -334,6 +342,9 @@ Setting:
   QuickPlayDescription: "Empfohlen für erfahrene Spieler.\nKarten werden schneller\
     \ ausgespielt, sofern sie kein Ziel benötigen oder \"Automatische Einzelauswahl\"\
     \ aktiv ist und sich nur ein Feind auf dem Schlachtfeld befindet."
+  TurboHighLevelHint: Das Aktivieren des Turbomodus kann möglicherweise von der vorgesehenen
+    audiovisuellen Erfahrung ablenken. Es wird empfohlen, sich zuerst mit dem Spiel
+    in der Standardgeschwindigkeit vertraut zu machen.
 Chat:
   Luna: Alles klar!
   YaTiangou1: Zu langsam!
@@ -385,9 +396,9 @@ Chat:
   HardworkRabbit2: Ich muss einen Zahn zulegen!
   HetongKailang1: Fertig, so gut wie neu!
   Terminator2: "SCHADEN ERLITTEN …\nREPARATUR EINLEITEN …"
-  Rin1: Dein {0} ist wirklich niedlich Schwesterherz! Ich möchte das wirklich gerne
+  Rin1: Dein {0} ist wirklich niedlich, Schwesterherz! Ich möchte das wirklich gerne
     haben!
-  Nitori2: Ich schätze an den defensiven Fähigkeiten muss noch gearbeitet werden.
+  Nitori2: Ich schätze, an den defensiven Fähigkeiten muss noch gearbeitet werden.
   Youmu1: En garde!
   Nitori1: Ich habe darin eine Menge Zeit und Arbeit reingesteckt.
   SijiMystia: Essen, ohne zu bezahlen. Deine Strafe wird um ein Jahr verlängert.
@@ -416,6 +427,10 @@ Chat:
   HetongKailang2: Na bitte, das sollte erstmal ausreichen~
   Scout: Analysieren
   Sunny2: Die Erste, die das Ausstellungsstück findet, darf es behalten!
+  CardFraud: Operation erfolgreich.
+  Rin2.Cirno: Aua! Du bist wirklich gemein, Schwesterchen~
+  Rin1.Cirno: Dein {0} ist wirklich niedlich, Schwesterchen! Ich möchte das wirklich
+    gerne haben!
 StartGame:
   CharacterUnset: Wähle einen Charakter
   DifficultyTitle: Wähle eine Schwierigkeitsstufe
@@ -429,8 +444,8 @@ StartGame:
   NotShowRandomResult: Verborgenes Schicksal
   Puzzles: "{0:plural one='% |Anfrage|' other='% |Anfragen|'}"
   SkillExhibit: Ausstellungsstück
-  DifficultyHint: Falls du noch nie 'Slay the Spire' gespielt hast, empfehlen wir
-    zuerst auf Einfach zu spielen.
+  DifficultyHint: Falls du noch nie {Censor:select false='"Slay the Spire"' true='Roguelike
+    Deckbuilding-Spiele'} gespielt hast, empfehlen wir zuerst auf Einfach zu spielen.
   JadeBoxSelectedCount: Ausgewählt {0}/{1}
   Rate: Komplexität
   Seed: Seed
@@ -500,7 +515,7 @@ Museum:
   Decrease: Absteigend
   LockExhibit: Gesperrtes Ausstellungsstück
   Unlock: Erhalten
-  NotUnlock: Nicht Erhalten
+  NotUnlock: Gesperrt
   AchievementCount: Erhaltene Errungenschaften
   ManaFilterHint: "Um nach Karten mit mehrfarbigen Manakosten zu suchen, klicke auf\
     \ die gewünschten Farben und <sprite=\"ManaSprite\" name=\"P\">.\nBeispiel: Um\
@@ -545,6 +560,7 @@ Map:
   Entry: Start
   Hint: Drücke außerhalb der Landkarte, um sie zu schließen
   Supply: Reisens Nachschub
+  GamepadHint: Drücke {0}, um die Landkarte zu schließen
 Tooltip:
   EntityTitle:
     Neutral: Neutral
@@ -594,32 +610,34 @@ Tooltip:
     Description: "Ziehe zu Beginn deines Zuges {0} Karten von deinem Ziehstapel. |d:(Effekte,\
       \ die zu Beginn des Zuges aktiviert werden, aktivieren sich erst nachdem gezogen\
       \ wurde)|\nSobald dein Ziehstapel leer ist, mische die Karten von deinem Ablagestapel\
-      \ zurück in den Ziehstapel.\n\nKlicke hier, um den Ziehstapel zu prüfen. |Die\
-      \ Karten im Ziehstapel werden unsortiert angezeigt|."
+      \ zurück in den Ziehstapel.\n\n{Gamepad:select true='Drücke A' false='Klicke\
+      \ hier'}, um den Ziehstapel zu prüfen. |Die Karten im Ziehstapel werden unsortiert\
+      \ angezeigt|."
   DiscardZone:
     Name: Abwerfen
     Description: "Jedes Mal, wenn eine Karte abgeworfen wird, landet sie im Ablagestapel.\n\
       Am Ende des Zuges werden alle übrigen Karten auf deiner Hand abgeworfen. |d:(Es\
-      \ werden dabei keine Effekte aktiviert)|\n\nKlicke hier, um den Ablagestapel\
-      \ zu prüfen."
+      \ werden dabei keine Effekte aktiviert)|\n\n{Gamepad:select true='Drücke A'\
+      \ false='Klicke hier'}, um den Ablagestapel zu prüfen."
   ExileZone:
     Name: Exil
-    Description: "Hier landen alle Karten, die ins |Exil| gesendet werden.\n\nKlicke\
-      \ hier, um das |Exil| zu prüfen."
+    Description: "Hier landen alle Karten, die ins |Exil| gesendet werden.\n\n{Gamepad:select\
+      \ true='Drücke A' false='Klicke hier'}, um das |Exil| zu prüfen."
   DifficultyNormal:
     Name: 'Schwierigkeitsstufe: Normal'
     Description: Standard-Schwierigkeitsstufe
   GameSeed:
     Name: Seed
     Description: "Jeder Durchlauf generiert einen zufälligen Seed. Zwei Durchläufe\
-      \ mit demselben Seed sind identisch.\n\nKlicke hier, um den Seed in die Zwischenablage\
-      \ zu speichern."
+      \ mit demselben Seed sind identisch.\n\n{Gamepad:select true='' false='Klicke\
+      \ hier, um den Seed in die Zwischenablage zu speichern.'}"
   EndTurn:
     Name: Zug beenden
-    Description: "Klicke hier, um deinen Zug zu beenden.\n\nAlle übrigen Karten auf\
-      \ deiner Hand werden abgeworfen. |d:(Es werden dabei keine Effekte aktiviert)|\n\
-      Alle Feinde führen anhand ihrer |Intentionen| eine Aktion aus, danach ziehst\
-      \ du {0} Karten und beginnst deinen nächsten Zug."
+    Description: "{Gamepad:select true='Drücke A' false='Klicke hier'}, um deinen\
+      \ Zug zu beenden.\n\nAlle übrigen Karten auf deiner Hand werden abgeworfen.\
+      \ |d:(Es werden dabei keine Effekte aktiviert)|\nAlle Feinde führen anhand ihrer\
+      \ |Intentionen| eine Aktion aus, danach ziehst du {0} Karten und beginnst deinen\
+      \ nächsten Zug."
   FinalStage:
     Name: Finaler Akt
     Description: Du bist fast am Ziel. Gib nicht auf!
@@ -653,10 +671,10 @@ Tooltip:
       \ du finden kannst."
     Name: Manabasis
   BriefHint:
-    Name: Kurze Hinweise
+    Name: Verkürzte Hinweise
     Description: "Es werden nur relevante Hinweise zu den einzigartigen Spielmechaniken\
-      \ angezeigt.\nIch habe bereits ähnliche Spiele gespielt, wie z.B. 'Slay the\
-      \ Spire'."
+      \ angezeigt.\nIch habe bereits ähnliche Spiele gespielt{Censor:select false=',\
+      \ wie z.B.\"Slay the Spire\"' true=''}."
   BattleMana:
     Name: Manapool
     Description: "Das verfügbare Mana wird hier angezeigt.\nDu benötigst Mana, um\
@@ -692,7 +710,6 @@ Credits:
   Yutopia: Grafikdesign / Visuelle Effekte
   Liya: Visuelle Effekte
   Zaochuan: Hintergrund-Illustration
-  Kyu: Charakter & Hintergrund-Illustration
   Salyu: Entwicklung
   Jiejiezi: Charakterdesign & Illustration
   DG: Prototyp Diskussion
@@ -701,10 +718,11 @@ Credits:
   DD: Benutzeroberfläche / Grafik
   NeetRudong: Event-Illustration
   FK5: Entwicklung / Animation
-  Sana: Charakter-Illustration
+  Sana: Charakter-Illustration & Aufsicht
   German: Deutsche Übersetzung
   Ukrainian: Ukrainische Übersetzung
   Hungarian: Ungarische Übersetzung
+  Chara: Charakter-Illustration
 Shop:
   UpgradeTooltip: "Verbessere eine Karte in der Bibliothek.\nBezahle {0} <sprite=\"\
     Point\" name=\"Gold\">."
@@ -770,10 +788,11 @@ ErrorChat:
   UsUsedThisBattle: Meine Zauberkarte habe ich bereits in diesem Kampf verwendet.
   LowLoyalty: Ich habe nicht genügend Einigkeit mit diesem Partner.
   TargetAlreadyDead: Der Feind wurde bereits besiegt.
-  CardNotInHand: Diese Karte befindet sich nicht auf deiner Hand.
+  CardNotInHand: Diese Karte befindet sich nicht auf der Hand.
   CardCharm: Ich bin verwirrt.
-  NoAbilityCardInHand: Es befindet sich keine Talentkarte auf deiner Hand.
+  NoAbilityCardInHand: Es befindet sich keine Talentkarte auf der Hand.
   NoCardByMama: Es existiert keine Karte mit diesen Manakosten.
+  CantFraud: Diese billigen Tricks ziehen bei mir nicht.
 CardType:
   Misfortune: Unglück
   Ability: Talent
@@ -812,11 +831,11 @@ Rarity:
 StatusEffectType:
   Negative: Negativer Effekt
   Positive: Positiver Effekt
-  Special: Speziell
+  Special: Spezieller Effekt
 Reward:
   Money: '{0} Gold'
   Skip: Überspringen
-  AbandonMaxHp: Erhalte {0} maximales Leben
+  AbandonMaxHp: Erhöhe dein maximales Leben um {0}
   RemoveCard: Vorbereiten
   RemoveCardDescription: Entferne eine Karte. Basiskarten und Unglücke können nicht
     gewählt werden.
@@ -852,8 +871,8 @@ Cards:
   UpgradeTips: Wähle eine Karte aus und verbessere sie
   TransformTips: Wähle eine Karte aus und transformiere sie
   IsUpgraded: Verbessert
-  Show: Drücke Rechtsklick oder halte den Mauszeiger über die Karte, um die Details
-    anzuzeigen.
+  Show: Drücke {Gamepad:select true='X' false='die rechte Maustaste oder halte den
+    Mauszeiger'} über einer Karte, um die Details anzuzeigen.
   NotInPool: Diese Karte gehört nicht zu den Kartenbelohnungen
   PackNone: Keine
   PackEnabledSuffix: (Aktiviert)
@@ -905,21 +924,21 @@ MessageDialog:
   CannotReenterStation: Level kann nicht betreten werden.
   XCostEmptyUsageWarning: Möchtest du {0} spielen, ohne Mana auszuwählen?
 BattleHint:
-  Mana: "Drücke Rechtsklick, um die Details einer Karte anzeigen zu lassen. (Dies\
-    \ funktioniert auch für viele andere Bereiche in diesem Spiel)\nDas Ausspielen\
-    \ von Karten kostet Mana. Die Manakosten werden in der oberen rechten Ecke einer\
-    \ Karte angezeigt.\nEs gibt 7 Manatypen: farbiges Mana <sprite=\"ManaSprite\"\
-    \ name=\"W\"><sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"\
-    B\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"G\">, farbloses\
-    \ Mana <sprite=\"ManaSprite\" name=\"C\"> und Philosophen-Mana <sprite=\"ManaSprite\"\
-    \ name=\"P\">, welches jede farbige Mana repräsentiert.\nGenerische Manakosten,\
-    \ wie beispielsweise <sprite=\"ManaSprite\" name=\"2\">, kann mit einer beliebigen\
-    \ Farbe bezahlt werden."
+  Mana: "Drücke {Gamepad:select true='X' false='die rechte Maustaste'}, um die Details\
+    \ einer Karte anzeigen zu lassen. (Dies funktioniert auch für viele andere Bereiche\
+    \ in diesem Spiel)\nDas Ausspielen von Karten kostet Mana. Die Manakosten werden\
+    \ in der oberen rechten Ecke einer Karte angezeigt.\nEs gibt 7 Manatypen: farbiges\
+    \ Mana <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"U\"><sprite=\"\
+    ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\"\
+    \ name=\"G\">, farbloses Mana <sprite=\"ManaSprite\" name=\"C\"> und Philosophen-Mana\
+    \ <sprite=\"ManaSprite\" name=\"P\">, welches jede farbige Mana repräsentiert.\n\
+    Generische Manakosten, wie beispielsweise <sprite=\"ManaSprite\" name=\"2\">,\
+    \ kann mit einer beliebigen Farbe bezahlt werden."
   DontShow: Keine Hinweise
   Prev: Zurück
   Next: Weiter
   Detailed: Detaillierte Hinweise
-  Brief: Kurze Hinweise
+  Brief: Verkürzte Hinweise
   UltimateSkill: "Wirke Zauberkarten, um das Blatt in der Schlacht zu wenden!\nDas\
     \ Verwenden deiner Zauberkarte verbraucht eine volle Ladung. Besiegte Feinde hinterlassen\
     \ <sprite=\"Point\" name=\"Power\">, womit die Energieleiste aufgefüllt werden\
@@ -929,10 +948,10 @@ BattleHint:
     \ werden die verbleibenden Karten auf deiner Hand ebenfalls in den Ablagestapel\
     \ gelegt.\nNeue Karten werden zu Beginn deines Zuges gezogen."
   ManaPanel: "Dein Manapool zeigt an, wie viel Mana dir in diesem Zug noch bleibt.\n\
-    Klicke mit der linken Maustaste auf das Mana im Manapool, um es hervorzuheben.\
-    \ Dieses Mana wird priorisiert.\nVerwende stattdessen die rechte Maustaste, um\
-    \ jedes Mana derselben Farbe hervorzuheben.\nDas Mana im Manapool wird zu Beginn\
-    \ deines Zuges wieder aufgefüllt."
+    Wähle ein Mana im Manapool aus, um es hervorzuheben. Dieses Mana wird priorisiert.\n\
+    Drücke {Gamepad:select true='X' false='die rechte Maustaste'}, um jedes Mana derselben\
+    \ Farbe hervorzuheben.\nDas Mana im Manapool wird zu Beginn deines Zuges wieder\
+    \ aufgefüllt."
   BlockShield: "Verwende Abwehrkarten, um |Block| und |s:Barriere| zu erhalten.\n\
     |Block| und |s:Barriere| reduzieren die Menge an Schaden, die durch Angriffe verursacht\
     \ werden.\n|Block| verschwindet zu Beginn deines Zuges, |s:Barriere| aber bleibt\
@@ -942,9 +961,9 @@ BattleHint:
     \ positiver/negativer Effekte oder das Entfesseln einer Zauberkarte."
   Intro: "Willkommen in der Exposition der Mondhauptstadt! Gib dein Bestes, um den\
     \ verlorenen Zweig der Legenden zu finden!\nFalls du mit Deckbuilding-Spielen\
-    \ vertraut bist, kannst du |Kurze Hinweise| auswählen, um nur Hinweise zu den\
-    \ einzigartigen Spielmechaniken zu erhalten.\nAlle nachfolgenden Hinweise werden\
-    \ ebenfalls berücksichtigt. Du kannst die Hinweise jederzeit in den Einstellungen\
+    \ vertraut bist, kannst du |Verkürzte Hinweise| auswählen, um nur Hinweise zu\
+    \ den einzigartigen Spielmechaniken zu erhalten.\nAlle nachfolgenden Hinweise\
+    \ werden ebenfalls berücksichtigt. Du kannst die Hinweise jederzeit in den Einstellungen\
     \ anpassen."
 Debut:
   KaguyaChats:

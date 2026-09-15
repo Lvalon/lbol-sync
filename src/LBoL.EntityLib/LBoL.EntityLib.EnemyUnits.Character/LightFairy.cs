@@ -53,7 +53,7 @@ public abstract class LightFairy : EnemyUnit
 		yield return new EnemyMoveAction(this, SpellCard);
 		yield return PerformAction.Animation(this, "shoot3", 0.5f);
 		yield return new AddCardsToDiscardAction(Library.CreateCards<Riguang>(Count1));
-		yield return PerformAction.Chat(this, "Chat.SunnySpell".Localize(), 2.5f, 0.2f);
+		yield return PerformAction.Chat(this, "Chat.SunnySpell".LocalizeWithChar(GameRun), 2.5f, 0.2f);
 	}
 
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()

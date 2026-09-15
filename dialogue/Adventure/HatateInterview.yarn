@@ -45,19 +45,10 @@ title: Main
         <<lEnemyName Hatate>>
         "Exterminating so many innocent people for no reason, classic {getPlayerShortName()}." #line:02ca266
         <<gainCards {$newsEntertainment}>>
-        <<if getPlayerId() == "Reimu">>
-            <<lPlayerName>>
-            "Well, it's how a shrine maiden lives her life." #line:0d732ae
-        <<elseif getPlayerId() == "Marisa">>
-            <<lPlayerName>>
-            "Reason... for what reason did I head out today again?" #line:07db480
-        <<elseif getPlayerId() == "Sakuya">>
-            <<lPlayerName>>
-            (I doubt satisfying milady's desire for a |Spacesuit| suffices as a reason.) #line:0baf5e6
-        <<else>>
-            <<lPlayerName>>
-            "Reason... for what reason did I head out today again?" #line:062320e
-        <<endif>>
+        <<lPlayerName>>
+        "Reason... for what reason did I head out today again?" #line:062320e
+        // as Reimu: "Well, it's how a shrine maiden lives her life."
+        // as Sakuya: (I doubt satisfying Milady's desire for a |Spacesuit| suffices as a reason.)
         <<gainCards {$befuddledLife}>>
     -> [For Kaguya] Gain |{getCardName($newsTidbit)}|, restore {$hpGain} life. #line:0680a62
         <<lEnemyName Hatate>>
@@ -66,25 +57,14 @@ title: Main
         {getPlayerName()} feels a warmth in her chest. #line:08f2904
         <<heal {$hpGain}>>
 -> [Refuse] Nothing happens. #line:0b1bfc1
-    <<if getPlayerId() == "Reimu">>
-        <<lPlayerName>>
-        "I'll pass. No one takes a tengu's news seriously anyways." #line:0008753
-        <<lEnemyName Hatate>>
-        "That's just 'cause you don't have a phone!" #line:00c1894
-    <<elseif getPlayerId() == "Marisa">>
-        <<lPlayerName>>
-        "No, I'd rather not have my name known on the |Internet|." #line:01787e7
-        <<lEnemyName Hatate>>
-        "Better to be famous than not famous, you know!" #line:02eb648
-    <<elseif getPlayerId() == "Sakuya">>
-        <<lPlayerName>>
-        "I've plenty of work to do. Excuse me." #line:0cae6fa
-        <<lEnemyName Hatate>>
-        "Is this what women in the workplace are like?" #line:0bfa22a
-    <<else>>
-        <<lPlayerName>>
-        "I'll pass. No one takes a tengu's news seriously anyways." #line:070965c
-        <<lEnemyName Hatate>>
-        "That's just 'cause you don't have a phone!" #line:0fe3a32
-    <<endif>>
+    <<lPlayerName>>
+    "I'll pass. No one takes a tengu's news seriously anyways." #line:070965c
+    // as Marisa: "No, I'd rather not have my name known on the |Internet|."
+    // as Sakuya: "I've plenty of work to do. Excuse me."
+    // as Koishi: "You know, you won't get anything in the shot if you take a picture of me."
+    <<lEnemyName Hatate>>
+    "That's just 'cause you don't have a phone!" #line:0fe3a32
+    // as Marisa: "Better to be famous than not famous, you know!"
+    // as Sakuya: "Is this what women in the workplace are like?"
+    // as Koishi: "You only shut your heart, not the laws of physics, right...?"
 ===

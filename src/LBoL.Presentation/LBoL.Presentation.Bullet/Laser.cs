@@ -9,8 +9,6 @@ namespace LBoL.Presentation.Bullet;
 
 public sealed class Laser : Projectile
 {
-	public BoxCollider2D laserCollider;
-
 	private bool _isVanishing;
 
 	private float _vanishCountDown;
@@ -45,18 +43,13 @@ public sealed class Laser : Projectile
 
 	public override void Spawn()
 	{
+		_isVanishing = false;
+		_vanishCountDown = 0f;
 		base.Spawn();
 		if (HitRemainAmount > 0)
 		{
-			laserCollider.offset = Offset;
-			laserCollider.size = Size;
-			laserCollider.enabled = true;
 			AttackTimes = 0;
 			GunManager.AttackingLasers.Add(this);
-		}
-		else
-		{
-			laserCollider.enabled = false;
 		}
 		AudioManager.PlaySfx(Piece.LaunchSfx.IsNullOrEmpty() ? Config.LaunchSfx : Piece.LaunchSfx);
 	}
@@ -90,7 +83,7 @@ public sealed class Laser : Projectile
 	{
 		base.Die();
 		GunManager.AttackingLasers.Remove(this);
-		UnityEngine.Object.Destroy(gameObject);
+		GunManager.RecycleLaser(this);
 	}
 
 	public void TryToAttack()
@@ -104,9 +97,10 @@ public sealed class Laser : Projectile
 
 	private void InternalAttack()
 	{
+		CollisionMath.BoxBounds box = CollisionMath.ComputeLaserWorldBounds(Size, Offset, transform);
 		foreach (UnitView target in Gun.Targets)
 		{
-			if (target != null && target.ActiveCollider != null && laserCollider.IsTouching(target.ActiveCollider))
+			if (target != null && CollisionMath.OverlapBoxVsTarget(in box, target.CachedBounds))
 			{
 				HitTarget(target.HitType, target.HitPoint);
 				target.Hit(Piece.LastWave);

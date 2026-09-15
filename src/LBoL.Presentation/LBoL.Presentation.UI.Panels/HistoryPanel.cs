@@ -209,6 +209,7 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 				OnRecordRowClick(row, record);
 			});
 			_prevSelected = row;
+			row.GetComponent<GamepadButtonCursor>().gameObject.AddComponent<GamepadScrollRectItem>();
 		}
 		listContent.sizeDelta = listContent.sizeDelta.WithY(num);
 		listScrollRect.ScrollToBottom();

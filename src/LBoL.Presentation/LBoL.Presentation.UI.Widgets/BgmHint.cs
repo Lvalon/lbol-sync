@@ -31,8 +31,8 @@ public class BgmHint : MonoBehaviour
 	public void ShowHint(BgmConfig config)
 	{
 		this.DOKill();
-		text.text = config.TrackName;
-		subText.text = "TopInfo.Original".Localize() + config.Original;
+		text.text = (config.ID + ".TrackName").Localize();
+		subText.text = "TopInfo.Original".Localize() + (config.ID + ".Original").Localize();
 		canvasGroup.alpha = 1f;
 		actor.localPosition = new Vector3(distance, 0f, 0f);
 		DOTween.Sequence().Append(actor.DOLocalMoveX(0f, 0.5f).SetEase(Ease.OutCubic)).AppendInterval(3f)

@@ -3,6 +3,7 @@ using System.Linq;
 using DG.Tweening;
 using LBoL.Core;
 using LBoL.Core.Units;
+using LBoL.Presentation.InputSystemExtend;
 using LBoL.Presentation.UI.ExtraWidgets;
 using LBoL.Presentation.UI.Panels;
 using TMPro;
@@ -88,6 +89,7 @@ public class LifetimeWidget : MonoBehaviour
 	public void Awake()
 	{
 		mainButton.onClick.AddListener(HandleButtonClick);
+		gameObject.AddComponent<GamepadScrollRectItem>();
 		_parentRect = transform.parent.GetComponentInParent<RectTransform>();
 		foreach (PlayerUnit item in from player in Library.GetSelectablePlayers()
 			orderby player.Config.Order
@@ -101,6 +103,7 @@ public class LifetimeWidget : MonoBehaviour
 			component.Order = _order;
 			_order++;
 			rectTransform.gameObject.GetOrAddComponent<CanvasGroup>().alpha = 0f;
+			rectTransform.gameObject.SetActive(value: false);
 		}
 	}
 

@@ -146,6 +146,16 @@ public class L10nManager : Singleton<L10nManager>
 			PreferWideTooltip = true,
 			HideExhibitRarity = true,
 			Culture = new CultureInfo("hu")
+		},
+		[Locale.Celtic] = new L10nInfo
+		{
+			VnTextRevealSpeed = 50f,
+			VnTextRevealAhead = 8f,
+			PreferItalicInFlavor = true,
+			PreferShortName = true,
+			PreferWideTooltip = true,
+			HideExhibitRarity = true,
+			Culture = new CultureInfo("en")
 		}
 	};
 
@@ -156,14 +166,17 @@ public class L10nManager : Singleton<L10nManager>
 	private static async UniTask ReloadAsync()
 	{
 		Info = InfoTable[Localization.CurrentLocale];
-		await Localization.ReloadCommonAsync();
-		await UnitNameTable.ReloadLocalizationAsync();
-		await EntityNameTable.ReloadExtraLocalizationAsync();
-		await Library.ReloadLocalizationsAsync();
-		await Keywords.ReloadAsync();
-		await PuzzleFlags.ReloadAsync();
-		await Achievements.ReloadLocalizationAsync();
-		await Packs.ReloadLocalizationAsync();
+		await UniTask.WhenAll(new List<UniTask>
+		{
+			Localization.ReloadCommonAsync(),
+			UnitNameTable.ReloadLocalizationAsync(),
+			EntityNameTable.ReloadExtraLocalizationAsync(),
+			Library.ReloadLocalizationsAsync(),
+			Keywords.ReloadAsync(),
+			PuzzleFlags.ReloadAsync(),
+			Achievements.ReloadLocalizationAsync(),
+			Packs.ReloadLocalizationAsync()
+		});
 		foreach (UiBase item in UiManager.EnumerateAll())
 		{
 			await item.CustomLocalizationAsync();

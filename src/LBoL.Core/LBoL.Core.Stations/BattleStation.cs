@@ -34,7 +34,8 @@ public abstract class BattleStation : Station
 		return new StationRecord
 		{
 			Type = Type,
-			EnemyGroup = EnemyGroupEntry.Id
+			EnemyGroup = EnemyGroupEntry.Id,
+			RewardsReplaceWithMoney = RewardsReplaceWithMoney
 		};
 	}
 }

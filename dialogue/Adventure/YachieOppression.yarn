@@ -16,7 +16,7 @@ title: Main
 <<optionCard 2 {$pressure}>>
 -> [Fight] Fight a phalanx of drones and get a random Rare Exhibit. #line:07acb62
     <<lPlayerName>>
-    "Huh? Uh, sure."\n(Why did I agree without knowing what the enemy is...?) #line:098663c
+    "Huh? O-okay."\n(Wait, why did I agree without even seeing the enemy...?) #line:098663c
     <<bgmElite>>
     <<battle {$randomElite} false>>
     <<generateEliteEnemyRewards>>
@@ -30,7 +30,7 @@ title: Main
     -> [Accept] Gain Exhibit: |{getExhibitName($enemyExhibit)}|. #line:0e2d8d9
         <<gainExhibit {$enemyExhibit}>>
         <<lPlayerName>>
-        "Yes, ma'am! Please call me if you need something done again!" #line:08457aa
+        "Yes, ma'am! Be sure to let me know next time something like this comes up." #line:08457aa
     -> [Decline] Nothing happens. #line:01fd35f
         <<lPlayerName>>
         "I'll pass. I never ask for rewards when helping others." #line:04ee4ff

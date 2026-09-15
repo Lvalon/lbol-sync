@@ -56,12 +56,14 @@ public class ComplexRulesPanel : UiPanel, IInputActionHandler
 
 	private CanvasGroup _canvasGroup;
 
+	private bool _cardDetailVisible;
+
 	public override async UniTask CustomLocalizationAsync()
 	{
 		_stringTable = await Localization.LoadFileAsync<StringTableEntry>("Rule");
 		foreach (StringTableEntry value in _stringTable.Values)
 		{
-			value.Description = StringDecorator.Decorate(value.Description);
+			value.Description = StringDecorator.Decorate(RuntimeFormatter.FormatWithBuiltins(value.Description));
 		}
 	}
 
@@ -104,6 +106,20 @@ public class ComplexRulesPanel : UiPanel, IInputActionHandler
 		cardTemplate.gameObject.SetActive(value: false);
 		exhibitTemplate.gameObject.SetActive(value: false);
 		_canvasGroup = GetComponent<CanvasGroup>();
+	}
+
+	private void Update()
+	{
+		if (IsVisible)
+		{
+			CardDetailPanel panel = UiManager.GetPanel<CardDetailPanel>();
+			bool flag = panel != null && panel.IsVisible;
+			if (flag != _cardDetailVisible)
+			{
+				_cardDetailVisible = flag;
+				_canvasGroup.interactable = !flag;
+			}
+		}
 	}
 
 	private void LoadRule()

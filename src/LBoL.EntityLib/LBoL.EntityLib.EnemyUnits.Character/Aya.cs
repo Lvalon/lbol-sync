@@ -73,7 +73,7 @@ public sealed class Aya : EnemyUnit
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
 	{
-		yield return PerformAction.Chat(this, "Chat.Aya1".Localize(), 3.5f, 0.5f);
+		yield return PerformAction.Chat(this, "Chat.Aya1".LocalizeWithChar(GameRun), 3.5f, 0.5f);
 		yield return new ApplyStatusEffectAction<WindGirl>(this, Count1);
 	}
 
@@ -81,7 +81,7 @@ public sealed class Aya : EnemyUnit
 	{
 		if (!AyaIsDamaged)
 		{
-			yield return PerformAction.Chat(this, "Chat.Aya2".Localize(), 3f);
+			yield return PerformAction.Chat(this, "Chat.Aya2".LocalizeWithChar(GameRun), 3f);
 			AyaIsDamaged = true;
 		}
 	}
@@ -93,8 +93,9 @@ public sealed class Aya : EnemyUnit
 		AyaNewsCountDown = 3;
 		if (AyaNewsHappenCount == 3)
 		{
-			string content = "Chat.Aya3".LocalizeFormat(Battle.Player.GetName());
-			yield return PerformAction.Chat(this, content, 3f, 1f);
+			string str = "Chat.Aya3".LocalizeFormatWithChar(GameRun, Battle.Player.GetName());
+			yield return PerformAction.Spell(this, "取材完毕");
+			yield return PerformAction.Chat(this, str, 3f, 1f);
 			yield return new ApplyStatusEffectAction<InterviewDone>(this);
 		}
 		List<Card> cards = new List<Card>

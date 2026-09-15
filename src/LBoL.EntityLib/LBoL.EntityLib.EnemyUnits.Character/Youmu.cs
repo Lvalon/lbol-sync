@@ -44,16 +44,16 @@ public sealed class Youmu : EnemyUnit
 		if (GameRun.ExtraFlags.Contains("YoumuMooncake"))
 		{
 			SadinYuebing sadinYuebing = Library.CreateExhibit<SadinYuebing>();
-			string content = "Chat.YoumuMooncake".LocalizeFormat(sadinYuebing.GetName());
+			string content = "Chat.YoumuMooncake".LocalizeFormatWithChar(GameRun, sadinYuebing.GetName());
 			yield return PerformAction.Chat(this, content, 3f, 1f);
 		}
 		else if (GameRun.ExtraFlags.Contains("YoumuTuanzi"))
 		{
-			yield return PerformAction.Chat(this, "Chat.YoumuTuanzi".Localize(), 3f, 1f);
+			yield return PerformAction.Chat(this, "Chat.YoumuTuanzi".LocalizeWithChar(GameRun), 3f, 1f);
 		}
 		else
 		{
-			yield return PerformAction.Chat(this, "Chat.Youmu1".Localize(), 3f, 1f);
+			yield return PerformAction.Chat(this, "Chat.Youmu1".LocalizeWithChar(GameRun), 3f, 1f);
 		}
 		yield return new ApplyStatusEffectAction<LouguanJianSe>(this, 1);
 	}

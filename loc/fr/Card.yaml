@@ -1707,10 +1707,10 @@ TodayYesterday:
   Description: "Chaque fois que {PlayerName} |Esquive| une attaque, gagnez {Value1}\
     \ |Puissance{Value1:plural one='' other='s'}|.\nGagnez {Value2} |Esquive{Value2:plural\
     \ one='' other='s'}|."
-  FlavorText: La légende raconte qu'il y avait un épéiste puissant qui était oisif,
-    et il prenait souvent plaisir à piller et brûler les champs de fleurs d'innocents
-    jardiniers. Heureusement, il n'a pas rencontré Yuuka Kazami.
-  Name: Mémoire des Fleurs
+  FlavorText: La légende raconte qu'il y avait un puissant épéiste qui se trouvait
+    être fainéant. Il prenait souvent plaisir à piller et brûler les champs de fleurs
+    d'innocents jardiniers. Heureusement pour lui, il n'a pas encore rencontré Yuuka.
+  Name: Gensokyo, Passé et Présent
 Astrology:
   Description: "|Sonde| {Scry}.\nPiochez {Value1:plural one='% carte' other='% cartes'}."
   Name: Astrologie
@@ -1856,9 +1856,9 @@ BefuddledLife:
 XiaosanJingxia:
   Description: '|Fin du tour| : Gagnez {Value1} |Faible{Value1:plural one='''' other=''s''}|.'
   Name: Peur
-  FlavorText: Récemment, Kogasa Tatara a essayé de regarder des films d'horreur du
-    monde extérieur pour réfléchir à des compétences effrayantes. On dit que le film
-    classique "shy Ning" lui fait très peur.
+  FlavorText: Ces derniers temps, Kogasa Tatara s'inspire de films d'horreur du monde
+    extérieur pour élaborer des techniques visant à effrayer les gens. La rumeur dit
+    qu'elle a été terrifiée par le film culte "Shining".
 BuyPeace:
   Description: "|Fin du tour| : Perdez {Value1} <sprite=\"Point\" name=\"Gold\">,\
     \ gagnez {Value2} point{Value2:plural one='' other='s'} de vie."
@@ -2283,8 +2283,8 @@ SanaeMiracle:
   FlavorText: Mille ans plus tard, elle devint la Nébuleuse du Crabe.
 BlackPoison:
   Name: Danse Sombre
-  Description: Appliquez {Value1} |Poison{Value1:plural one='' other='s'}| chaque
-    fois que {PlayerName} attaque en infligeant des dégâts non bloqués.
+  Description: Chaque fois que {PlayerName} inflige des dégâts non bloqués, appliquez
+    aussi {Value1} |Poison{Value1:plural one='' other='s'}|.
 SakuyaUsage:
   Description: "Piochez {Value1} carte{Value1:plural one='' other='s'}.\n|Quand elle\
     \ est jouée pour la {Value2:plural one='%ère' other='%ème'} fois| : Retirez cette\
@@ -2815,7 +2815,7 @@ Lunatic:
   Description: "Lorsque {PlayerName} finit son tour, s'il y a au moins {Value1} {SelfName}{Value1:plural\
     \ one='' other='|e:s|'} dans la main, pioche et défausse réunies, |exilez|-les,\
     \ et {PlayerName} perd {Value2} point{Value2:plural one='' other='s'} de vie.\n\
-    {LunaticCount} actuellement."
+    ({LunaticCount} actuellement.)"
   NonbattleDescription: Lorsque {PlayerName} finit son tour, s'il y a au moins {Value1}
     {SelfName}{Value1:plural one='' other='|e:s|'} dans la main, pioche et défausse
     réunies, |exilez|-les, et {PlayerName} perd {Value2} point{Value2:plural one=''
@@ -3129,11 +3129,9 @@ HuiyeMarblePhantasm:
     X+1 à ajouter à la main. Elle |coûte temporairement| {Mana} et a |Exil| et |Éthéré|.
 HuiyinRemove:
   Name: Dévorer l'Histoire
-  Description: "Supprimez une carte de la bibliothèque.\nUne fois {SelfName} jouée,\
-    \ elle est retirée du combat et de la bibliothèque."
-  DetailText: "{SelfName} ne peut pas être générée aléatoirement pendant le combat\
-    \ et ne peut pas être copiée.\nLorsqu'une carte est retirée de la bibliothèque,\
-    \ elle n'est pas retirée du combat en cours."
+  Description: "Supprimez une carte de la bibliothèque."
+  DetailText: "Lorsqu'une carte est retirée de la bibliothèque, elle n'est pas retirée\
+    \ du combat en cours."
   FlavorText: "\"Je ne croirai pas les paroles d'un yōkai.\nJe ferai en sorte que\
     \ cette nuit n'ait jamais eu lieu !\""
 FlanFirepower:
@@ -3348,7 +3346,7 @@ IceWing:
     \ Choisissez-en une à mettre dans la main et placez l'autre sous la pioche."
   ExtraDescription1: "Gagnez {Mana}.\nRegardez 2 cartes bleues aléatoires de la pioche.\
     \ Choisissez-en une à mettre dans la main et placez l'autre sous la pioche.\n\
-    ({BlueCount} carte{BlueCount:plural one=' bleue restante' other's bleues restantes'}\
+    ({BlueCount} carte{BlueCount:plural one=' bleue restante' other='s bleues restantes'}\
     \ dans la pioche)"
 PassionAttackToDraw:
   Name: Cage de Roses
@@ -3814,11 +3812,11 @@ DayaojingTdm:
   Name: Daiyousei, Assistante Glacière
   Description: "{FriendP}Infligez {Damage} dégât{Damage:plural one='' other='s'} d'attaque\
     \ à un ennemi aléatoire."
-  ExtraDescription1: "{FriendA}Ajoutez {Value1} |Misty Lake Glacière{Value1:plural\
-    \ one='' other='s'}| à la main."
-  UpgradedExtraDescription1: "{FriendA}Ajoutez {Value1} |Misty Lake Glacière{Value1:plural\
-    \ one='' other='s'}| à la main. |Améliorez|{Value1:plural one='-la' other=' l'une\
-    \ d'elles'}."
+  ExtraDescription1: "{FriendA}Ajoutez {Value1} |Glace{Value1:plural one='' other='s'}\
+    \ du Lac Brumeux| à la main."
+  UpgradedExtraDescription1: "{FriendA}Ajoutez {Value1} |Glace{Value1:plural one=''\
+    \ other='s'} du Lac Brumeux| à la main. |Améliorez|{Value1:plural one=\"-la\"\
+    \ other=\" l'une d'elles\"}."
   ExtraDescription3: "{FriendU}Gagnez {Value2} |Armure{Value2:plural one='' other='s'}\
     \ de Glace|. Augmente pour chaque point de |Soutien| sur {SelfName}."
   FlavorText: '"Prépare-toi ! Je vais te lancer des boules de neige !"'
@@ -3852,3 +3850,34 @@ KillerQueen:
 WanderlandAlice:
   Name: Alice au Pays des Merveilles
   Description: (WIP) 
+RemiliaMidnight:
+  Name: Reine de Minuit
+  FlavorText: La nuit est le domaine de Remilia.
+  DetailText: Conserve son coût d'origine pendant l'Acte 1, et diminue de <sprite="ManaSprite"
+    name="R"> pour chaque Acte suivant.
+  Description: "Infligez {Damage} dégât{Damage:plural one='' other='s'} {Value1} fois.\
+    \ Le coup final inflige des dégâts à chaque ennemi.\nLe coût de base de {SelfName}\
+    \ est réduit en fonction de l'Acte en cours."
+TewiEscape:
+  Name: Tromperie Moderne
+  Description: "Échappez au combat en cours. La récompense est alors fixée à {Value1} <sprite=\"\
+    Point\" name=\"Gold\">. \nNe peut être utilisé contre les boss."
+  FlavorText: '"Opération réussie."'
+YukariKill:
+  DetailText: Les Trois Fées de Lumière peuvent être vaincues instantanément.
+  FlavorText: Et puis, un jour… elle a tout simplement disparu. Pouf !
+  Name: Disparition de Yukari
+  Description: "L'ennemi ciblé est vaincu.\nSi utilisé contre un ennemi d'élite ou\
+    \ un boss, inflige {Valeur1} points de dégâts à la place."
+YonglinBurst:
+  FlavorText: De tous les médicaments d'Eirin, aucun n'agit plus rapidement que celui-ci.
+  Name: Pilule de Rêve de Papillon
+  Description: "Durant ce tour, les dégâts d'attaque infligés sont doublés.\nPiochez\
+    \ {Value1:plural one='% carte' other='% cartes'}.\nGagnez {Mana}.\n|Découvert|\
+    \ {Valeur2}."
+MarisaShopTwnm:
+  Name: Vol à l'Étalage
+  Description: Choisissez jusqu'à 1 carte parmi un ensemble de cartes pouvant être
+    vendues en boutique pour l'ajouter à votre main et à votre bibliothèque.
+  DetailText: La sélection de cartes obtenue par {SelfName} est générée de la même
+    manière que l'inventaire de la boutique de Takane.

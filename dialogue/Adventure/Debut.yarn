@@ -77,11 +77,8 @@ title: Main
     <<endif>>
     -> [Sponsor] Gain {$money} <sprite="Point" name="Gold">. #line:01d41f9
         <<gainMoney {$money}>>
-        <<if getPlayerId() == "Reimu">>
-            {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">. She carefully puts the huge sum of money into her skirt's pocket. #line:04837e2
-        <<else>>
-            {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">. #line:0a3f30d
-        <<endif>>
+        {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">. #line:0a3f30d
+        // as Reimu: {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">. She carefully puts the huge sum of money into her skirt's pocket.
         <<jump TakePill>>
     -> {$exchangeOption} #line:0d1b88b
         <<exchangeExhibit>>
@@ -94,11 +91,8 @@ title: Main
 <<else>>
     -> [Sponsor] Gain {$money} <sprite="Point" name="Gold">. #line:01e74a4
         <<gainMoney {$money}>>
-        <<if getPlayerId() == "Reimu">>
-            {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">. She carefully puts the huge sum of money into her skirt's pocket. #line:02d60a8
-        <<else>>
-            {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">. #line:0a756e0
-        <<endif>>
+        {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">. #line:0a756e0
+        // as Reimu: {getPlayerName()} obtains {$money} <sprite="Point" name="Gold">. She carefully puts the huge sum of money into her skirt's pocket.
         <<jump TakePill>>
 <<endif>>
 <<noWait>>
@@ -123,11 +117,8 @@ title: Bonus3
 ---
 <<lEnemyName Eirin>>
 "Oh? If you want more exhibits, you'll have to pay a fee." #line:0ed5756
-<<if getPlayerId() == "Reimu">>
-    {getPlayerName()} hands over all her money with trembling hands. #line:0709f5e
-<<else>>
-    {getPlayerName()} hands over all her money. #line:071daf8
-<<endif>>
+{getPlayerName()} hands over all her money. #line:071daf8
+// as Reimu: {getPlayerName()} hands over all her money with trembling hands.
 <<consumeMoney {$allMoney}>>
 <<uiSound Bought>>
 <<gainExhibit {$rareExhibit}>>
@@ -198,4 +189,7 @@ title: TakePill
 <<endif>>
 <<lPlayerName>>
 It's time to head out and resolve the incident. #line:0e5b413
+// as Marisa: "Alright. Let's resolve this incident."
+// as Cirno: "Alright! No matter who it is, bring it on!"
+// as Koishi: "Let's go~"
 ===

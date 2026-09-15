@@ -2,10 +2,10 @@ FoyushiBo:
   Description: "Ajoute {BaseMana} à la base de mana.\nLes cartes de défense sont jouées\
     \ deux fois."
   Name: Bol en Pierre de Bouddha
-  FlavorText: 「Diamant bouddhiste」
+  FlavorText: 「Diamant Bouddhiste」
 PenglaiYuzhi:
   Description: "Ajoute {BaseMana} à la base de mana.\nChaque fois que {PlayerName}\
-    \ gagne une quantité de mana, il gagne autant de <sprite=\"ManaSprite\" name=\"\
+    \ gagne une quantité de mana, gagnez autant de <sprite=\"ManaSprite\" name=\"\
     P\"> à la place.\nLe mana non dépensé n'est pas perdu à la fin de chaque tour."
   Name: Branche Ornée de Joyaux d'Hourai
   FlavorText: 「Le Pays des Couleurs de Rêve」
@@ -92,7 +92,7 @@ QinaKapian:
 LongjingYu:
   Name: Joyau du Cou du Dragon
   Description: "Ajoute {BaseMana} à la base de mana.\nAu début du combat, gagnez {Mana}."
-  FlavorText: 「 Balle de dragon brillante 」
+  FlavorText: 「 Balle de Dragon Brillante 」
 HuoshuPiyi:
   Name: Robe du Rat de Feu
   Description: "Ajoute {BaseMana} à la base de mana.\nAu début du combat, gagnez {Value1}\
@@ -277,7 +277,7 @@ Yuhangfu:
     y a quelques décennies.
   Name: Combinaison Spatiale
   Description: À chaque fois que {PlayerName} doit perdre un certain nombre de points
-    de vie, il perd ce nombre de points de vie moins {Value1} à la place.
+    de vie, ce nombre de points de vie moins {Value1} est perdu à la place.
 GanzhuYao:
   Description: "La prochaine fois que {PlayerName} est vaincu, guérissez à la place\
     \ jusqu'à son maximum de points de vie. Cet effet ne fonctionne qu'une seule fois.\n\
@@ -838,7 +838,7 @@ ShoubiaoMazuiqiang:
   FlavorText: "\"Très furtif, l'ennemi ne pourra pas le repérer lorsqu'on l'utilise.\""
 Pijiu:
   Name: Bière
-  Description: "Au début du combat, {PlayerName} gagnez {Value1} |Puissance{Value1:plural\
+  Description: "Au début du combat, {PlayerName} gagne {Value1} |Puissance{Value1:plural\
     \ one=' temporaire' other='s temporaires'}| et ajoutez {Value2} |Pompette{Value2:plural\
     \ one='' other='s'}| à la bibliothèque."
   FlavorText: Tout le monde l'aime.
@@ -949,7 +949,7 @@ HuashanBaiyaosheng:
   FlavorText: Fait souvent des apparitions dans d'autres RPGs.
 FixBook:
   Name: '"Manuel de Réparation Universel"'
-  Description: "Chaque fois qu'une carte outil est jouée, {Mana} est obtenu.\nLors\
+  Description: "Chaque fois qu'une carte |Outil| est jouée, {Mana} est obtenu.\nLors\
     \ de l'obtention, sélectionnez jusqu'à 1 parmi {Value1} cartes d'outils aléatoires\
     \ et ajoutez-le à la bibliothèque."
   FlavorText: Aide ses utilisateurs à réparer efficacement les outils du monde extérieur,
@@ -997,3 +997,17 @@ AliceBook:
     Cela dure jusqu'à la fin de la partie."
   FlavorText: Le grimoire ultime perdu dans le Makai. Sur la couverture, on peut lire
     « Grimoire d'Alice ».
+UfoSet:
+  Name: Ensemble OVNI
+  FlavorText: Des jouets en plastique qui satisferont la curiosité des enfants envers
+    la vie extraterrestre.
+  Description: "Au début du combat, mélangez une carte aléatoire de chaque rareté\
+    \ dans la pioche.\nCe sont des |cartes OVNI|. (Elles ont |Éthéré| et |Renfloue|,\
+    \ et perdent l'état de |carte OVNI| lorsque jouées)."
+UfoUnique:
+  Name: OVNI Digital
+  Description: "Au début du combat, ajoutez une carte rare aléatoire à la main.\n\
+    C'est une |carte non identifiée|. (Elle a |Retenu| et se transforme en une carte\
+    \ différente de la même rareté lorsque |retenue|)."
+  FlavorText: Un OVNI numérique unique, dont l'existence dans le monde réel défie
+    toute explication.

@@ -29,7 +29,7 @@ public sealed class Payment : Card
 			yield break;
 		}
 		EnemyUnit rabbit = list.First();
-		yield return PerformAction.Chat(Battle.Player, "Chat.FraudRabbitPlayer".Localize(), 3f);
+		yield return PerformAction.Chat(Battle.Player, "Chat.FraudRabbitPlayer".LocalizeWithChar(GameRun), 3f);
 		yield return new EscapeAction(rabbit);
 	}
 }

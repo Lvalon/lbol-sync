@@ -117,6 +117,7 @@ public sealed class TooltipPositioner : MonoBehaviour
 	{
 		Rect rect = _parentRectTrans.rect;
 		PlaceResult placeResult = default;
+		float num = float.MinValue;
 		trans.GetWorldCorners(_corners);
 		Matrix4x4 worldToLocalMatrix = _parentRectTrans.worldToLocalMatrix;
 		for (int i = 0; i < 4; i++)
@@ -126,12 +127,29 @@ public sealed class TooltipPositioner : MonoBehaviour
 		TooltipPosition[] tooltipPositions = TooltipPositions;
 		foreach (TooltipPosition position in tooltipPositions)
 		{
-			placeResult = TryPlaceTooltip(rect, position);
-			if (placeResult.Fit)
+			PlaceResult placeResult2 = TryPlaceTooltip(rect, position);
+			if (placeResult2.Fit)
 			{
+				placeResult = placeResult2;
 				break;
 			}
+			Vector2 vector = TooltipSize / 2f;
+			Vector2 position2 = placeResult2.Position;
+			float num2 = Mathf.Max(0f, rect.xMin + vector.x - position2.x);
+			float num3 = Mathf.Max(0f, position2.x + vector.x - rect.xMax);
+			float num4 = Mathf.Max(0f, rect.yMin + vector.y - position2.y);
+			float num5 = Mathf.Max(0f, position2.y + vector.y - rect.yMax);
+			float num6 = 0f - (num2 + num3 + num4 + num5);
+			if (num6 > num)
+			{
+				num = num6;
+				placeResult = placeResult2;
+			}
 		}
-		transform.localPosition = placeResult.Position;
+		Vector2 position3 = placeResult.Position;
+		Vector2 vector2 = TooltipSize / 2f;
+		position3.x = Mathf.Clamp(position3.x, rect.xMin + vector2.x, rect.xMax - vector2.x);
+		position3.y = Mathf.Clamp(position3.y, rect.yMin + vector2.y, rect.yMax - vector2.y);
+		transform.localPosition = position3;
 	}
 }

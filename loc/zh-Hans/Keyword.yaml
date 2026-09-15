@@ -247,7 +247,7 @@ Deploy:
   Name: 部署
   Description: |-
     将一个人偶置于战场中。
-    数量达到上限后无法生效。
+    数量达到上限后撤离最早的人偶。
 
 Promote:
   Name: 晋升
@@ -260,6 +260,13 @@ Kicker:
   Description: |-
     打出此卡牌时可以额外支付法力。
     （通过左下角法力面板设置）
+
+#后置的自动添加关键字
+Disposable:
+  Name: 一次性
+  Description: |-
+    |一次性|卡牌打出后移出战斗和牌库。
+    不会在战斗中被随机获得，不能成为复制效果的对象。
 
 #不会显示
 GamerunInitial:

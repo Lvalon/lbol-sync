@@ -9,8 +9,6 @@ namespace LBoL.Presentation.Bullet;
 
 public sealed class Bullet : Projectile
 {
-	public CircleCollider2D bulletCollider;
-
 	private const float ColliderRadius = 0.2f;
 
 	private bool _isVanishing;
@@ -46,9 +44,11 @@ public sealed class Bullet : Projectile
 		{
 			return;
 		}
+		Vector2 circleWorldPos = transform.position;
+		float circleRadius = 0.2f * Launcher.Scale;
 		foreach (UnitView target in Gun.Targets)
 		{
-			if (target != null && target.ActiveCollider != null && bulletCollider.IsTouching(target.ActiveCollider))
+			if (target != null && CollisionMath.OverlapCircleVsTarget(circleWorldPos, circleRadius, target.CachedBounds))
 			{
 				target.Hit(Piece.LastWave, Piece.HitAnimationSpeed);
 				HitTarget(target.HitType);
@@ -60,7 +60,6 @@ public sealed class Bullet : Projectile
 	{
 		base.FirstTick();
 		Launch();
-		bulletCollider.radius = 0.2f * Launcher.Scale;
 	}
 
 	protected override void Vanish()
@@ -91,8 +90,14 @@ public sealed class Bullet : Projectile
 	protected override void Die()
 	{
 		base.Die();
-		bulletCollider.radius = 0.2f;
-		UnityEngine.Object.Destroy(gameObject);
+		GunManager.RecycleBullet(this);
+	}
+
+	public override void Spawn()
+	{
+		_isVanishing = false;
+		_vanishCountDown = 0f;
+		base.Spawn();
 	}
 
 	private void Launch()

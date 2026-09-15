@@ -16,6 +16,9 @@ namespace LBoL.Presentation.UI.Widgets;
 
 public class UnitStatusWidget : MonoBehaviour
 {
+	[SerializeField]
+	private GamepadButtonCursor unitCursor;
+
 	private readonly List<StatusEffectWidget> _statusEffectWidgets = new List<StatusEffectWidget>();
 
 	private ScenePositionTier _scenePositionTier;
@@ -50,10 +53,11 @@ public class UnitStatusWidget : MonoBehaviour
 
 	private const int PlayerMaxLengthHp = 120;
 
-	[SerializeField]
-	private GamepadButtonCursor unitCursor;
+	public GamepadButtonCursor UnitCursor => unitCursor;
 
 	public UnitView UnitView { get; set; }
+
+	public bool ForceCursorVisible { get; set; }
 
 	public Unit Unit
 	{
@@ -73,6 +77,7 @@ public class UnitStatusWidget : MonoBehaviour
 			{
 				ClearStatusEffects();
 			}
+			RefreshInspectableContent();
 		}
 	}
 
@@ -118,6 +123,212 @@ public class UnitStatusWidget : MonoBehaviour
 		}
 	}
 
+	private void OnEnable()
+	{
+		Singleton<InputDeviceManager>.Instance.onInputDeviceChanged.AddListener(OnInputDeviceChanged);
+		Singleton<GamepadNavigationManager>.Instance.OnPanelUpdate.AddListener(OnPanelUpdate);
+	}
+
+	private void OnDisable()
+	{
+		Singleton<InputDeviceManager>.Instance?.onInputDeviceChanged.RemoveListener(OnInputDeviceChanged);
+		Singleton<GamepadNavigationManager>.Instance?.OnPanelUpdate.RemoveListener(OnPanelUpdate);
+	}
+
+	private void RefreshInspectableContent()
+	{
+		if (unitCursor != null && unitCursor.isActiveAndEnabled)
+		{
+			unitCursor.HasInspectableContent = _statusEffectWidgets.Count > 0;
+		}
+	}
+
+	public void OnPanelUpdate()
+	{
+		RefreshInspectableContent();
+		if (ForceCursorVisible)
+		{
+			unitCursor.gameObject.SetActive(value: true);
+			return;
+		}
+		BackgroundPanel backgroundPanel = null;
+		RewardPanel rewardPanel = null;
+		ShopPanel shopPanel = null;
+		VnPanel vnPanel = null;
+		try
+		{
+			backgroundPanel = UiManager.GetPanel<BackgroundPanel>();
+		}
+		catch (InvalidOperationException)
+		{
+		}
+		try
+		{
+			rewardPanel = UiManager.GetPanel<RewardPanel>();
+		}
+		catch (InvalidOperationException)
+		{
+		}
+		try
+		{
+			shopPanel = UiManager.GetPanel<ShopPanel>();
+		}
+		catch (InvalidOperationException)
+		{
+		}
+		try
+		{
+			vnPanel = UiManager.GetPanel<VnPanel>();
+		}
+		catch (InvalidOperationException)
+		{
+		}
+		if ((bool)backgroundPanel && backgroundPanel.isActiveAndEnabled)
+		{
+			unitCursor.gameObject.SetActive(value: false);
+		}
+		else if ((bool)rewardPanel && rewardPanel.isActiveAndEnabled)
+		{
+			unitCursor.gameObject.SetActive(value: false);
+		}
+		else if ((bool)shopPanel && shopPanel.isActiveAndEnabled)
+		{
+			unitCursor.gameObject.SetActive(value: false);
+		}
+		else if ((bool)vnPanel && vnPanel.isActiveAndEnabled && Singleton<GamepadNavigationManager>.Instance.GetTopPanel() == "VnPanel")
+		{
+			unitCursor.gameObject.SetActive(value: false);
+		}
+		else
+		{
+			unitCursor.gameObject.SetActive(_canvasGroup.alpha > 0f);
+		}
+	}
+
+	public void SelectStatusEffectByGamepad()
+	{
+		if (_statusEffectWidgets.Count == 0)
+		{
+			unitCursor.HasInspectableContent = false;
+			return;
+		}
+		try
+		{
+			if (UiManager.GetPanel<PlayBoard>().IsTargetSelecting)
+			{
+				return;
+			}
+		}
+		catch (InvalidOperationException)
+		{
+		}
+		BuildStatusEffectNavigation();
+		unitCursor.HasInspectableContent = true;
+		unitCursor.IsInspecting = true;
+		GamepadNavigationManager.AsnycSelectGameObject(_statusEffectWidgets[0].gameObject);
+	}
+
+	private void BuildStatusEffectNavigation()
+	{
+		List<List<StatusEffectWidget>> list = new List<List<StatusEffectWidget>>();
+		for (int i = 0; i < _statusEffectWidgets.Count; i++)
+		{
+			StatusEffectWidget statusEffectWidget = _statusEffectWidgets[i];
+			float y = statusEffectWidget.GetComponent<RectTransform>().anchoredPosition.y;
+			List<StatusEffectWidget> list2 = null;
+			for (int j = 0; j < list.Count; j++)
+			{
+				if (Mathf.Abs(list[j][0].GetComponent<RectTransform>().anchoredPosition.y - y) < 0.5f)
+				{
+					list2 = list[j];
+					break;
+				}
+			}
+			if (list2 != null)
+			{
+				list2.Add(statusEffectWidget);
+				continue;
+			}
+			list.Add(new List<StatusEffectWidget> { statusEffectWidget });
+		}
+		for (int k = 0; k < list.Count; k++)
+		{
+			list[k].Sort((StatusEffectWidget a, StatusEffectWidget b) => a.GetComponent<RectTransform>().anchoredPosition.x.CompareTo(b.GetComponent<RectTransform>().anchoredPosition.x));
+		}
+		list.Sort((List<StatusEffectWidget> a, List<StatusEffectWidget> b) => b[0].GetComponent<RectTransform>().anchoredPosition.y.CompareTo(a[0].GetComponent<RectTransform>().anchoredPosition.y));
+		_statusEffectWidgets.Clear();
+		for (int num = 0; num < list.Count; num++)
+		{
+			_statusEffectWidgets.AddRange(list[num]);
+		}
+		for (int num2 = 0; num2 < list.Count; num2++)
+		{
+			for (int num3 = 0; num3 < list[num2].Count; num3++)
+			{
+				Selectable component = list[num2][num3].GetComponent<Selectable>();
+				Navigation navigation = new Navigation
+				{
+					mode = Navigation.Mode.Explicit
+				};
+				navigation.selectOnUp = ((num2 > 0 && num3 < list[num2 - 1].Count) ? list[num2 - 1][num3].GetComponent<Selectable>() : null);
+				navigation.selectOnDown = ((num2 + 1 < list.Count && num3 < list[num2 + 1].Count) ? list[num2 + 1][num3].GetComponent<Selectable>() : null);
+				navigation.selectOnLeft = ((num3 > 0) ? list[num2][num3 - 1].GetComponent<Selectable>() : null);
+				navigation.selectOnRight = ((num3 + 1 < list[num2].Count) ? list[num2][num3 + 1].GetComponent<Selectable>() : null);
+				component.navigation = navigation;
+			}
+		}
+	}
+
+	public void CancelStatusEffectSelection()
+	{
+		for (int i = 0; i < _statusEffectWidgets.Count; i++)
+		{
+			_statusEffectWidgets[i].GetComponent<Selectable>().navigation = new Navigation
+			{
+				mode = Navigation.Mode.None
+			};
+		}
+		unitCursor.IsInspecting = false;
+		GamepadNavigationManager.AsnycSelectGameObject(unitCursor.gameObject);
+	}
+
+	private void OnInputDeviceChanged(InputDeviceType deviceType)
+	{
+		if (deviceType != InputDeviceType.Gamepad)
+		{
+			for (int i = 0; i < _statusEffectWidgets.Count; i++)
+			{
+				_statusEffectWidgets[i].GetComponent<Selectable>().navigation = new Navigation
+				{
+					mode = Navigation.Mode.None
+				};
+			}
+			UnitView.HideName();
+		}
+	}
+
+	public void OnGamepadSelectionChanged(bool selected)
+	{
+		if (UnitView == null)
+		{
+			return;
+		}
+		if (selected)
+		{
+			UnitView.ShowName();
+			try
+			{
+				UiManager.GetPanel<PlayBoard>().SyncGamepadTarget(UnitView);
+				return;
+			}
+			catch (InvalidOperationException)
+			{
+				return;
+			}
+		}
+		UnitView.HideName();
+	}
+
 	private void Awake()
 	{
 		statusEffectTemplate.gameObject.SetActive(value: false);
@@ -140,6 +351,7 @@ public class UnitStatusWidget : MonoBehaviour
 			StatusEffectWidget statusEffectWidget2 = CreateStatusEffectWidget(effect, setIndex: true);
 			statusEffectWidget2.ShowAdded();
 			_statusEffectWidgets.Add(statusEffectWidget2);
+			RefreshInspectableContent();
 			break;
 		}
 		case StatusEffectAddResult.Stacked:
@@ -170,6 +382,7 @@ public class UnitStatusWidget : MonoBehaviour
 		{
 			_statusEffectWidgets.Remove(statusEffectWidget);
 			UnityEngine.Object.Destroy(statusEffectWidget.gameObject);
+			RefreshInspectableContent();
 		}
 	}
 
@@ -280,118 +493,5 @@ public class UnitStatusWidget : MonoBehaviour
 			barLength = ((maxHp < 120) ? ((float)(maxHp - 45) / 75f * 400f + 240f) : 640f);
 		}
 		BarLength = barLength;
-	}
-
-	private void OnEnable()
-	{
-		Singleton<InputDeviceManager>.Instance.onInputDeviceChanged.AddListener(OnInputDeviceChanged);
-		Singleton<GamepadNavigationManager>.Instance.OnPanelUpdate.AddListener(OnPanelUpdate);
-	}
-
-	private void OnDisable()
-	{
-		Singleton<InputDeviceManager>.Instance?.onInputDeviceChanged.RemoveListener(OnInputDeviceChanged);
-		Singleton<GamepadNavigationManager>.Instance?.OnPanelUpdate.RemoveListener(OnPanelUpdate);
-	}
-
-	public void OnPanelUpdate()
-	{
-		BackgroundPanel backgroundPanel = null;
-		RewardPanel rewardPanel = null;
-		try
-		{
-			backgroundPanel = UiManager.GetPanel<BackgroundPanel>();
-		}
-		catch (InvalidOperationException)
-		{
-		}
-		try
-		{
-			rewardPanel = UiManager.GetPanel<RewardPanel>();
-		}
-		catch (InvalidOperationException)
-		{
-		}
-		if ((bool)backgroundPanel && backgroundPanel.isActiveAndEnabled)
-		{
-			unitCursor.gameObject.SetActive(value: false);
-		}
-		else if ((bool)rewardPanel && rewardPanel.isActiveAndEnabled)
-		{
-			unitCursor.gameObject.SetActive(value: false);
-		}
-		else
-		{
-			unitCursor.gameObject.SetActive(_canvasGroup.alpha > 0f);
-		}
-	}
-
-	public void SelectStatusEffectByGamepad()
-	{
-		if (_statusEffectWidgets.Count != 0)
-		{
-			GamepadNavigationManager.AsnycSelectGameObject(_statusEffectWidgets[0].gameObject);
-			int num = 1;
-			for (int i = 0; i < _statusEffectWidgets.Count && _statusEffectWidgets[i].GetComponent<RectTransform>().anchoredPosition.y == 0f; i++)
-			{
-				num = i + 1;
-			}
-			for (int j = 0; j < _statusEffectWidgets.Count; j++)
-			{
-				Navigation navigation = new Navigation
-				{
-					mode = Navigation.Mode.Explicit
-				};
-				int num2 = j - num;
-				navigation.selectOnUp = ((num2 >= 0) ? _statusEffectWidgets[num2].GetComponent<Selectable>() : null);
-				int num3 = j + num;
-				navigation.selectOnDown = ((num3 < _statusEffectWidgets.Count) ? _statusEffectWidgets[num3].GetComponent<Selectable>() : null);
-				navigation.selectOnLeft = ((j % num != 0) ? _statusEffectWidgets[j - 1].GetComponent<Selectable>() : null);
-				navigation.selectOnRight = (((j + 1) % num != 0 && j + 1 < _statusEffectWidgets.Count) ? _statusEffectWidgets[j + 1].GetComponent<Selectable>() : null);
-				_statusEffectWidgets[j].GetComponent<Selectable>().navigation = navigation;
-			}
-		}
-	}
-
-	public void CancelStatusEffectSelection()
-	{
-		for (int i = 0; i < _statusEffectWidgets.Count; i++)
-		{
-			_statusEffectWidgets[i].GetComponent<Selectable>().navigation = new Navigation
-			{
-				mode = Navigation.Mode.None
-			};
-		}
-		GamepadNavigationManager.AsnycSelectGameObject(unitCursor.gameObject);
-	}
-
-	private void OnInputDeviceChanged(InputDeviceType deviceType)
-	{
-		if (deviceType != InputDeviceType.Gamepad)
-		{
-			for (int i = 0; i < _statusEffectWidgets.Count; i++)
-			{
-				_statusEffectWidgets[i].GetComponent<Selectable>().navigation = new Navigation
-				{
-					mode = Navigation.Mode.None
-				};
-			}
-			UnitView.HideName();
-		}
-	}
-
-	public void OnGamepadSelectionChanged(bool selected)
-	{
-		if (!(UnitView == null))
-		{
-			if (selected)
-			{
-				UnitView.ShowName();
-			}
-			else
-			{
-				UnitView.HideName();
-			}
-		}
 	}
 }

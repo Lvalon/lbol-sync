@@ -15,6 +15,26 @@ public sealed class SteamPlatformHandler : PlatformHandler
 
 	private bool _userStatsReceived;
 
+	private bool _isSteamDeck;
+
+	private Callback<GamepadTextInputDismissed_t> _gamepadTextInputDismissed;
+
+	private Action<string> _onGamepadTextInputDismissed;
+
+	public override bool IsSteamDeck => _isSteamDeck;
+
+	public override GamepadInputStyle PreferredGamepadInputStyle
+	{
+		get
+		{
+			if (!IsSteamDeck)
+			{
+				return GamepadInputStyle.Xbox;
+			}
+			return GamepadInputStyle.SteamDeck;
+		}
+	}
+
 	[MonoPInvokeCallback(typeof(SteamAPIWarningMessageHook_t))]
 	private static void SteamAPIDebugTextHook(int nSeverity, StringBuilder pchDebugText)
 	{
@@ -50,9 +70,64 @@ public sealed class SteamPlatformHandler : PlatformHandler
 		}
 		SteamClient.SetWarningMessageHook(SteamAPIDebugTextHook);
 		_steamId = SteamUser.GetSteamID().m_SteamID;
+		_isSteamDeck = IsRunningOnSteamDeck();
+		_gamepadTextInputDismissed = Callback<GamepadTextInputDismissed_t>.Create(OnGamepadTextInputDismissed);
 		Callback<UserStatsReceived_t>.Create(OnUserStatsReceived);
 		SteamUserStats.RequestCurrentStats();
 		return true;
+	}
+
+	private static bool IsRunningOnSteamDeck()
+	{
+		try
+		{
+			return SteamUtils.IsSteamRunningOnSteamDeck();
+		}
+		catch (Exception ex)
+		{
+			Debug.LogWarning("[Steam] Steam Deck detection failed, using Xbox input prompts. " + ex.Message);
+			return false;
+		}
+	}
+
+	public override bool TryShowGamepadTextInput(string description, string existingText, int characterLimit, Action<string> onDismissed)
+	{
+		if (!IsSteamDeck || _onGamepadTextInputDismissed != null || onDismissed == null)
+		{
+			return false;
+		}
+		_onGamepadTextInputDismissed = onDismissed;
+		if (SteamUtils.ShowGamepadTextInput(EGamepadTextInputMode.k_EGamepadTextInputModeNormal, EGamepadTextInputLineMode.k_EGamepadTextInputLineModeSingleLine, description ?? "", (characterLimit > 0) ? ((uint)characterLimit) : 50u, existingText ?? ""))
+		{
+			return true;
+		}
+		_onGamepadTextInputDismissed = null;
+		Debug.LogWarning("[Steam] Could not open the Steam Deck keyboard.");
+		return false;
+	}
+
+	private void OnGamepadTextInputDismissed(GamepadTextInputDismissed_t param)
+	{
+		if (_onGamepadTextInputDismissed == null || param.m_unAppID != AppId)
+		{
+			return;
+		}
+		Action<string> onGamepadTextInputDismissed = _onGamepadTextInputDismissed;
+		_onGamepadTextInputDismissed = null;
+		string pchText = null;
+		if (param.m_bSubmitted)
+		{
+			uint enteredGamepadTextLength = SteamUtils.GetEnteredGamepadTextLength();
+			if (enteredGamepadTextLength == 0)
+			{
+				pchText = "";
+			}
+			else if (!SteamUtils.GetEnteredGamepadTextInput(out pchText, enteredGamepadTextLength))
+			{
+				Debug.LogWarning("[Steam] Could not read the Steam Deck keyboard input.");
+			}
+		}
+		onGamepadTextInputDismissed(pchText);
 	}
 
 	private void OnUserStatsReceived(UserStatsReceived_t param)
@@ -78,6 +153,9 @@ public sealed class SteamPlatformHandler : PlatformHandler
 
 	public override void Shutdown()
 	{
+		_gamepadTextInputDismissed?.Dispose();
+		_gamepadTextInputDismissed = null;
+		_onGamepadTextInputDismissed = null;
 		SteamAPI.Shutdown();
 	}
 

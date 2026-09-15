@@ -11,6 +11,6 @@ public sealed class DreamMaster : StatusEffect
 {
 	protected override void OnAdded(Unit unit)
 	{
-		React(PerformAction.Chat(Owner, "Chat.DoremyMaster".Localize(), 3f));
+		React(PerformAction.Chat(Owner, "Chat.DoremyMaster".LocalizeWithChar(GameRun), 3f));
 	}
 }

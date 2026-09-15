@@ -48,6 +48,7 @@ public sealed class XuanwuRavine : NormalStageBase
 			"Tianzi",
 			"Yuyuko"
 		};
+		StoryFirstEliteId = "Nitori";
 		StoryBossId = "Long";
 		FirstAdventurePool = new UniqueRandomPool<Type>
 		{
@@ -58,6 +59,7 @@ public sealed class XuanwuRavine : NormalStageBase
 		AdventurePool = new UniqueRandomPool<Type>(fallback: true)
 		{
 			typeof(YorigamiSisters),
+			typeof(PrismriverChaos),
 			typeof(HecatiaTshirt),
 			typeof(KeineSales),
 			typeof(MikeInvest),
@@ -66,8 +68,8 @@ public sealed class XuanwuRavine : NormalStageBase
 			typeof(HinaCollect),
 			typeof(KogasaSpook),
 			typeof(KosuzuBookstore),
-			typeof(NarumiOfferCard),
-			typeof(NazrinDetect),
+			typeof(NarekoPuzzle),
+			typeof(NueUfo),
 			{
 				typeof(BuduSuanming),
 				1.4f
@@ -82,6 +84,10 @@ public sealed class XuanwuRavine : NormalStageBase
 			},
 			{
 				typeof(RingoEmp),
+				1.4f
+			},
+			{
+				typeof(NazrinDetect),
 				1.4f
 			}
 		};

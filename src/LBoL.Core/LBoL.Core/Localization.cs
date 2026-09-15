@@ -32,6 +32,200 @@ public static class Localization
 
 	private static Humanizer CurrentHumanizer { get; set; }
 
+	private static PluralRuleGetter GetCardinalHandler(Locale locale)
+	{
+		return locale switch
+		{
+			Locale.En => (PluralRuleGetter)OneOtherCardinalRule, 
+			Locale.ZhHans => OneOtherCardinalRule, 
+			Locale.ZhHant => OneOtherCardinalRule, 
+			Locale.Ja => FallbackRule, 
+			Locale.Ru => RussianCardinalRule, 
+			Locale.Es => OneOtherCardinalRule, 
+			Locale.Pl => PolishUkrainianCardinalRule, 
+			Locale.Pt => FrenchPortugueseCardinalRule, 
+			Locale.Fr => FrenchPortugueseCardinalRule, 
+			Locale.Tr => OneOtherCardinalRule, 
+			Locale.Ko => FallbackRule, 
+			Locale.Vi => FallbackRule, 
+			Locale.It => FallbackRule, 
+			Locale.De => OneOtherCardinalRule, 
+			Locale.Uk => PolishUkrainianCardinalRule, 
+			Locale.Hu => FallbackRule, 
+			Locale.Celtic => OneOtherCardinalRule, 
+			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
+		};
+	}
+
+	private static PluralRuleGetter GetOrdinalHandler(Locale locale)
+	{
+		return locale switch
+		{
+			Locale.En => (PluralRuleGetter)EnglishOrdinalRule, 
+			Locale.ZhHans => FallbackRule, 
+			Locale.ZhHant => FallbackRule, 
+			Locale.Ja => FallbackRule, 
+			Locale.Ru => FallbackRule, 
+			Locale.Es => FallbackRule, 
+			Locale.Pl => FallbackRule, 
+			Locale.Pt => FallbackRule, 
+			Locale.Fr => OneOtherCardinalRule, 
+			Locale.Tr => FallbackRule, 
+			Locale.Ko => FallbackRule, 
+			Locale.Vi => FallbackRule, 
+			Locale.It => FallbackRule, 
+			Locale.De => FallbackRule, 
+			Locale.Uk => FallbackRule, 
+			Locale.Hu => FallbackRule, 
+			Locale.Celtic => EnglishOrdinalRule, 
+			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
+		};
+	}
+
+	private static string FallbackRule(int n)
+	{
+		return null;
+	}
+
+	private static string OneOtherCardinalRule(int n)
+	{
+		if (n != 1)
+		{
+			return null;
+		}
+		return "one";
+	}
+
+	private static string EnglishOrdinalRule(int n)
+	{
+		int num = n % 10;
+		int num2 = n % 100;
+		if (num == 1 && num2 != 11)
+		{
+			return "one";
+		}
+		if (num == 2 && num2 != 12)
+		{
+			return "two";
+		}
+		if (num == 3 && num2 != 13)
+		{
+			return "few";
+		}
+		return null;
+	}
+
+	private static string RussianCardinalRule(int n)
+	{
+		int num = n % 10;
+		int num2 = n % 100;
+		if (num == 1 && num2 != 11)
+		{
+			return "one";
+		}
+		if (num >= 2 && num <= 4 && (num2 < 12 || num2 > 14))
+		{
+			return "few";
+		}
+		return "many";
+	}
+
+	private static string PolishUkrainianCardinalRule(int n)
+	{
+		if (n == 1)
+		{
+			return "one";
+		}
+		int num = n % 10;
+		int num2 = n % 100;
+		if (num >= 2 && num <= 4 && (num2 < 12 || num2 > 14))
+		{
+			return "few";
+		}
+		return "many";
+	}
+
+	private static string FrenchPortugueseCardinalRule(int n)
+	{
+		if (n <= 1)
+		{
+			return "one";
+		}
+		if (n % 1000000 == 0)
+		{
+			return "many";
+		}
+		return null;
+	}
+
+	public static void TestCardinal(Locale locale, string one, string few, string many, string other)
+	{
+		StringBuilder stringBuilder = new StringBuilder();
+		PluralRuleGetter handler = GetCardinalHandler(locale);
+		stringBuilder.AppendLine(Get(0));
+		for (int i = 1; i <= 50; i++)
+		{
+			for (int j = 0; j < 3; j++)
+			{
+				stringBuilder.Append(Get(i + 50 * j).PadRight(16));
+			}
+			stringBuilder.AppendLine();
+		}
+		string text = stringBuilder.ToString();
+		string text2 = string.Concat(from n in SHA256.Create().ComputeHash(new UTF8Encoding(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: true).GetBytes(text))
+			select n.ToString("x2"));
+		Debug.Log(text + "\n\nHash: " + text2);
+		string Get(int n)
+		{
+			string text3 = handler(n);
+			string text4 = n.ToString().PadLeft(2);
+			return text4 + " " + ((text3 switch
+			{
+				null => other, 
+				"one" => one ?? other, 
+				"few" => few ?? other, 
+				"many" => many ?? other, 
+				_ => throw new ArgumentOutOfRangeException(), 
+			}) ?? ("<" + text3 + ">"));
+		}
+	}
+
+	private static Humanizer GetHumanizer(Locale locale)
+	{
+		switch (locale)
+		{
+		case Locale.En:
+		case Locale.Ru:
+		case Locale.Es:
+		case Locale.Pl:
+		case Locale.Pt:
+		case Locale.Tr:
+		case Locale.Celtic:
+			return UppercaseFirstLetter;
+		default:
+			return Identity;
+		}
+	}
+
+	private static string Identity(string input)
+	{
+		return input;
+	}
+
+	private static string UppercaseFirstLetter(string input)
+	{
+		if (input.Length > 0 && char.IsLower(input[0]))
+		{
+			return char.ToUpper(input[0]) + input.Substring(1, input.Length - 1);
+		}
+		return input;
+	}
+
+	public static string Humanize(string input)
+	{
+		return CurrentHumanizer?.Invoke(input) ?? input;
+	}
+
 	public static void SetCurrentLocale(Locale locale)
 	{
 		CurrentLocale = locale;
@@ -48,9 +242,18 @@ public static class Localization
 		return (yamlStream.Documents.Count > 0) ? ((YamlMappingNode)yamlStream.Documents[0].RootNode) : new YamlMappingNode();
 	}
 
+	private static string GetFileLocaleTag()
+	{
+		if (CurrentLocale != Locale.Celtic)
+		{
+			return CurrentLocale.ToTag();
+		}
+		return "en";
+	}
+
 	private static async UniTask<string> ReadFileAsync(string name, bool logError = true)
 	{
-		string path = Path.Combine("Localization", CurrentLocale.ToTag(), name + ".yaml");
+		string path = Path.Combine("Localization", GetFileLocaleTag(), name + ".yaml");
 		try
 		{
 			return await StreamingAssetsHelper.ReadAllTextAsync(path);
@@ -272,6 +475,22 @@ public static class Localization
 		}
 	}
 
+	public static string TryLocalize(string key, bool decorate = true)
+	{
+		if (!LocalizationTable.TryGetValue(key, out var value) || !(value is string text))
+		{
+			return null;
+		}
+		try
+		{
+			return decorate ? StringDecorator.Decorate(text) : text;
+		}
+		catch
+		{
+			return null;
+		}
+	}
+
 	public static string LocalizeFormat(string key, params object[] args)
 	{
 		if (!LocalizationTable.TryGetValue(key, out var value))
@@ -339,6 +558,7 @@ public static class Localization
 		LocalizationTable.Clear();
 		FailureTable.Clear();
 		await LoadTableAsync("Common");
+		await LoadTableAsync("Bgm");
 	}
 
 	public static async UniTask<Dictionary<string, T>> LoadFileAsync<T>(string name)
@@ -346,196 +566,5 @@ public static class Localization
 		Deserializer deserializer = new Deserializer();
 		Deserializer deserializer2 = deserializer;
 		return deserializer2.Deserialize<Dictionary<string, T>>(await ReadFileAsync(name)) ?? new Dictionary<string, T>();
-	}
-
-	private static PluralRuleGetter GetCardinalHandler(Locale locale)
-	{
-		return locale switch
-		{
-			Locale.En => (PluralRuleGetter)OneOtherCardinalRule, 
-			Locale.ZhHans => OneOtherCardinalRule, 
-			Locale.ZhHant => OneOtherCardinalRule, 
-			Locale.Ja => FallbackRule, 
-			Locale.Ru => RussianCardinalRule, 
-			Locale.Es => OneOtherCardinalRule, 
-			Locale.Pl => PolishUkrainianCardinalRule, 
-			Locale.Pt => FrenchPortugueseCardinalRule, 
-			Locale.Fr => FrenchPortugueseCardinalRule, 
-			Locale.Tr => OneOtherCardinalRule, 
-			Locale.Ko => FallbackRule, 
-			Locale.Vi => FallbackRule, 
-			Locale.It => FallbackRule, 
-			Locale.De => OneOtherCardinalRule, 
-			Locale.Uk => PolishUkrainianCardinalRule, 
-			Locale.Hu => FallbackRule, 
-			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
-		};
-	}
-
-	private static PluralRuleGetter GetOrdinalHandler(Locale locale)
-	{
-		return locale switch
-		{
-			Locale.En => (PluralRuleGetter)EnglishOrdinalRule, 
-			Locale.ZhHans => FallbackRule, 
-			Locale.ZhHant => FallbackRule, 
-			Locale.Ja => FallbackRule, 
-			Locale.Ru => FallbackRule, 
-			Locale.Es => FallbackRule, 
-			Locale.Pl => FallbackRule, 
-			Locale.Pt => FallbackRule, 
-			Locale.Fr => OneOtherCardinalRule, 
-			Locale.Tr => FallbackRule, 
-			Locale.Ko => FallbackRule, 
-			Locale.Vi => FallbackRule, 
-			Locale.It => FallbackRule, 
-			Locale.De => FallbackRule, 
-			Locale.Uk => FallbackRule, 
-			Locale.Hu => FallbackRule, 
-			_ => throw new ArgumentOutOfRangeException("locale", locale, null), 
-		};
-	}
-
-	private static string FallbackRule(int n)
-	{
-		return null;
-	}
-
-	private static string OneOtherCardinalRule(int n)
-	{
-		if (n != 1)
-		{
-			return null;
-		}
-		return "one";
-	}
-
-	private static string EnglishOrdinalRule(int n)
-	{
-		int num = n % 10;
-		int num2 = n % 100;
-		if (num == 1 && num2 != 11)
-		{
-			return "one";
-		}
-		if (num == 2 && num2 != 12)
-		{
-			return "two";
-		}
-		if (num == 3 && num2 != 13)
-		{
-			return "few";
-		}
-		return null;
-	}
-
-	private static string RussianCardinalRule(int n)
-	{
-		int num = n % 10;
-		int num2 = n % 100;
-		if (num == 1 && num2 != 11)
-		{
-			return "one";
-		}
-		if (num >= 2 && num <= 4 && (num2 < 12 || num2 > 14))
-		{
-			return "few";
-		}
-		return "many";
-	}
-
-	private static string PolishUkrainianCardinalRule(int n)
-	{
-		if (n == 1)
-		{
-			return "one";
-		}
-		int num = n % 10;
-		int num2 = n % 100;
-		if (num >= 2 && num <= 4 && (num2 < 12 || num2 > 14))
-		{
-			return "few";
-		}
-		return "many";
-	}
-
-	private static string FrenchPortugueseCardinalRule(int n)
-	{
-		if (n <= 1)
-		{
-			return "one";
-		}
-		if (n % 1000000 == 0)
-		{
-			return "many";
-		}
-		return null;
-	}
-
-	public static void TestCardinal(Locale locale, string one, string few, string many, string other)
-	{
-		StringBuilder stringBuilder = new StringBuilder();
-		PluralRuleGetter handler = GetCardinalHandler(locale);
-		stringBuilder.AppendLine(Get(0));
-		for (int i = 1; i <= 50; i++)
-		{
-			for (int j = 0; j < 3; j++)
-			{
-				stringBuilder.Append(Get(i + 50 * j).PadRight(16));
-			}
-			stringBuilder.AppendLine();
-		}
-		string text = stringBuilder.ToString();
-		string text2 = string.Concat(from n in SHA256.Create().ComputeHash(new UTF8Encoding(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: true).GetBytes(text))
-			select n.ToString("x2"));
-		Debug.Log(text + "\n\nHash: " + text2);
-		string Get(int n)
-		{
-			string text3 = handler(n);
-			string text4 = n.ToString().PadLeft(2);
-			return text4 + " " + ((text3 switch
-			{
-				null => other, 
-				"one" => one ?? other, 
-				"few" => few ?? other, 
-				"many" => many ?? other, 
-				_ => throw new ArgumentOutOfRangeException(), 
-			}) ?? ("<" + text3 + ">"));
-		}
-	}
-
-	private static Humanizer GetHumanizer(Locale locale)
-	{
-		switch (locale)
-		{
-		case Locale.En:
-		case Locale.Ru:
-		case Locale.Es:
-		case Locale.Pl:
-		case Locale.Pt:
-		case Locale.Tr:
-			return UppercaseFirstLetter;
-		default:
-			return Identity;
-		}
-	}
-
-	private static string Identity(string input)
-	{
-		return input;
-	}
-
-	private static string UppercaseFirstLetter(string input)
-	{
-		if (input.Length > 0 && char.IsLower(input[0]))
-		{
-			return char.ToUpper(input[0]) + input.Substring(1, input.Length - 1);
-		}
-		return input;
-	}
-
-	public static string Humanize(string input)
-	{
-		return CurrentHumanizer?.Invoke(input) ?? input;
 	}
 }

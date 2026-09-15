@@ -366,6 +366,7 @@ public class EntityTooltipWidget : MonoBehaviour
 		if (upgradeText.gameObject.activeSelf || poolText.gameObject.activeSelf || packText.gameObject.activeSelf)
 		{
 			extraTextRoot.gameObject.SetActive(value: true);
+			Canvas.ForceUpdateCanvases();
 			num = extraTextRoot.sizeDelta.y;
 		}
 		else

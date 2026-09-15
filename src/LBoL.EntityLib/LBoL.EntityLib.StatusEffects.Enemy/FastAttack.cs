@@ -72,7 +72,7 @@ public sealed class FastAttack : StatusEffect
 			{
 				int num = _chatIndicator.First();
 				_chatIndicator.Remove(num);
-				yield return PerformAction.Chat(Owner, $"Chat.YaTiangou{num}".Localize(), 3f, 0.3f);
+				yield return PerformAction.Chat(Owner, $"Chat.YaTiangou{num}".LocalizeWithChar(GameRun), 3f, 0.3f);
 			}
 			string gunName = ((Level >= 15) ? "鸦天狗触发B" : "鸦天狗触发");
 			DamageAction damageaction = new DamageAction(Owner, Battle.Player, DamageInfo.Attack(Level), gunName);

@@ -33,6 +33,7 @@ public abstract class UiBase : MonoBehaviour
 	public virtual UniTask CustomLocalizationAsync()
 	{
 		OnLocaleChanged();
+		GamepadInputFormatter.RefreshIn(gameObject);
 		return UniTask.CompletedTask;
 	}
 

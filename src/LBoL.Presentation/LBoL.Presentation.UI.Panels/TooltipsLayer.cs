@@ -16,6 +16,26 @@ namespace LBoL.Presentation.UI.Panels;
 
 public class TooltipsLayer : UiPanel
 {
+	private sealed class VisualSuppression : IDisposable
+	{
+		private TooltipsLayer _owner;
+
+		public VisualSuppression(TooltipsLayer owner)
+		{
+			_owner = owner;
+		}
+
+		public void Dispose()
+		{
+			TooltipsLayer owner = _owner;
+			_owner = null;
+			if ((bool)owner)
+			{
+				owner.ReleaseVisualSuppression();
+			}
+		}
+	}
+
 	private const float RelativeCardRatio = 0.85f;
 
 	private const float RelativeCardGap = 10f;
@@ -35,11 +55,65 @@ public class TooltipsLayer : UiPanel
 
 	private RectTransform _rectTransform;
 
+	private CanvasGroup _canvasGroup;
+
+	private int _visualSuppressionCount;
+
+	private float _alphaBeforeSuppression = 1f;
+
+	private bool _blocksRaycastsBeforeSuppression;
+
+	private bool _interactableBeforeSuppression;
+
 	public override PanelLayer Layer => PanelLayer.Tooltip;
 
 	private void Awake()
 	{
 		_rectTransform = GetComponent<RectTransform>();
+		EnsureCanvasGroup();
+	}
+
+	private CanvasGroup EnsureCanvasGroup()
+	{
+		if (!_canvasGroup)
+		{
+			_canvasGroup = GetComponent<CanvasGroup>();
+		}
+		if (!_canvasGroup)
+		{
+			_canvasGroup = gameObject.AddComponent<CanvasGroup>();
+		}
+		return _canvasGroup;
+	}
+
+	public static IDisposable SuppressVisuals()
+	{
+		return UiManager.GetPanel<TooltipsLayer>().InternalSuppressVisuals();
+	}
+
+	private IDisposable InternalSuppressVisuals()
+	{
+		CanvasGroup canvasGroup = EnsureCanvasGroup();
+		if (_visualSuppressionCount++ == 0)
+		{
+			_alphaBeforeSuppression = canvasGroup.alpha;
+			_blocksRaycastsBeforeSuppression = canvasGroup.blocksRaycasts;
+			_interactableBeforeSuppression = canvasGroup.interactable;
+			canvasGroup.alpha = 0f;
+			canvasGroup.blocksRaycasts = false;
+			canvasGroup.interactable = false;
+		}
+		return new VisualSuppression(this);
+	}
+
+	private void ReleaseVisualSuppression()
+	{
+		if (_visualSuppressionCount != 0 && --_visualSuppressionCount == 0 && (bool)_canvasGroup)
+		{
+			_canvasGroup.alpha = _alphaBeforeSuppression;
+			_canvasGroup.blocksRaycasts = _blocksRaycastsBeforeSuppression;
+			_canvasGroup.interactable = _interactableBeforeSuppression;
+		}
 	}
 
 	private static Card GetSingleReferenceCard(IEnumerable<Card> referenceCards, string debugName)
@@ -370,7 +444,14 @@ public class TooltipsLayer : UiPanel
 
 	public static void Hide(int id)
 	{
-		UiManager.GetPanel<TooltipsLayer>().HideTooltip(id);
+		try
+		{
+			UiManager.GetPanel<TooltipsLayer>().HideTooltip(id);
+		}
+		catch (Exception arg)
+		{
+			Debug.Log($"Try hide tooltips {arg}");
+		}
 	}
 
 	private void HideTooltip(int id)

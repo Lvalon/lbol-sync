@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using LBoL.Base.Extensions;
 using LBoL.Core;
@@ -44,6 +45,12 @@ public sealed class RecordRow : MonoBehaviour, IPointerClickHandler, IEventSyste
 	[SerializeField]
 	private float unselectedDeltaX;
 
+	private Material _exhibitIconLoadingMaterial;
+
+	private Sprite _exhibitIconLoadingSprite;
+
+	private int _exhibitIconLoadVersion;
+
 	public GameRunRecordSaveData Record { get; private set; }
 
 	public event Action Click;
@@ -51,6 +58,9 @@ public sealed class RecordRow : MonoBehaviour, IPointerClickHandler, IEventSyste
 	private void Awake()
 	{
 		cover.color = Color.black.WithA(0.5f);
+		_exhibitIconLoadingSprite = exhibitIcon.sprite;
+		Material material = exhibitIcon.material;
+		_exhibitIconLoadingMaterial = ((material == exhibitIcon.defaultMaterial) ? null : material);
 	}
 
 	private void OnDestroy()
@@ -85,12 +95,65 @@ public sealed class RecordRow : MonoBehaviour, IPointerClickHandler, IEventSyste
 			{
 				exhibit = Library.CreateExhibit<KongZhanpinhe>();
 			}
-			exhibitIcon.sprite = ResourcesHelper.TryGetSprite<Exhibit>(exhibit.Id);
+			SetExhibitIcon(exhibit.Id);
 		}
 		else
 		{
+			_exhibitIconLoadVersion++;
 			exhibitIcon.gameObject.SetActive(value: false);
 		}
+	}
+
+	private void SetExhibitIcon(string imageKey)
+	{
+		_exhibitIconLoadVersion++;
+		int exhibitIconLoadVersion = _exhibitIconLoadVersion;
+		Sprite sprite = ResourcesHelper.TryGetSprite<Exhibit>(imageKey);
+		if ((object)sprite != null)
+		{
+			exhibitIcon.sprite = sprite;
+			ExhibitIconLoadComplete();
+			return;
+		}
+		exhibitIcon.sprite = _exhibitIconLoadingSprite;
+		exhibitIcon.material = _exhibitIconLoadingMaterial;
+		if (GameEntry.PostJobEnd)
+		{
+			ExhibitIconLoadComplete();
+		}
+		else
+		{
+			WaitForExhibitIconAsync(imageKey, exhibitIconLoadVersion).Forget();
+		}
+	}
+
+	private async UniTask WaitForExhibitIconAsync(string imageKey, int version)
+	{
+		while ((bool)this && version == _exhibitIconLoadVersion)
+		{
+			await UniTask.Delay(TimeSpan.FromSeconds(UnityEngine.Random.Range(0.5f, 2f)));
+			if (!this || version != _exhibitIconLoadVersion)
+			{
+				break;
+			}
+			Sprite sprite = ResourcesHelper.TryGetSprite<Exhibit>(imageKey);
+			if ((object)sprite != null)
+			{
+				exhibitIcon.sprite = sprite;
+				ExhibitIconLoadComplete();
+				break;
+			}
+			if (GameEntry.PostJobEnd)
+			{
+				ExhibitIconLoadComplete();
+				break;
+			}
+		}
+	}
+
+	private void ExhibitIconLoadComplete()
+	{
+		exhibitIcon.material = null;
 	}
 
 	public void OnPointerEnter(PointerEventData eventData)

@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
+using LBoL.Base;
 using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
@@ -170,7 +171,7 @@ public class CardUi : MonoBehaviour
 	private GameObject cardUpgrade;
 
 	[SerializeField]
-	private GameObject pileTransformEffect;
+	private AssociationList<TransformCardType, GameObject> pileTransformEffects;
 
 	[SerializeField]
 	[Range(0f, 1f)]
@@ -306,6 +307,14 @@ public class CardUi : MonoBehaviour
 
 	private Vector3 PlayCardOffset => new Vector3(100f * (float)(_followPlayWidgets.Count - 1), 0f, 0f);
 
+	public void SelectDrawZone()
+	{
+		if (drawButton.gameObject.activeInHierarchy && !(Singleton<GamepadNavigationManager>.Instance.GetTopPanel() != "PLAY_BOARD_GROUP"))
+		{
+			GamepadNavigationManager.AsnycSelectGameObject(drawButton.gameObject);
+		}
+	}
+
 	public IEnumerable<HandCard> GetUnpendingHands()
 	{
 		return _handWidgets.Where((HandCard hand) => !hand.PendingUse);
@@ -351,8 +360,16 @@ public class CardUi : MonoBehaviour
 		transform.localScale = transform2.localScale;
 		transform.localRotation = transform2.localRotation;
 		handCard.CardWidget = cardWidget;
-		cardWidget.GamepadTipBattle.SetActive(value: true);
-		cardWidget.GamepadTipNormal.SetActive(value: false);
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			cardWidget.GamepadTipBattle.SetActive(value: true);
+			cardWidget.GamepadTipNormal.SetActive(value: false);
+		}
+		else
+		{
+			cardWidget.GamepadTipBattle.SetActive(value: false);
+			cardWidget.GamepadTipNormal.SetActive(value: false);
+		}
 		transform2.SetParent(handCard.cardRoot);
 		transform2.localPosition = Vector3.zero;
 		transform2.localScale = Vector3.one;
@@ -368,6 +385,9 @@ public class CardUi : MonoBehaviour
 		}
 		GamepadCardController gamepadController = cardWidget.GetComponent<GamepadCardController>();
 		gamepadController.IsHandCard = true;
+		gamepadController.EnableNavigation = true;
+		cardWidget.CanvasGroup.interactable = true;
+		cardWidget.CanvasGroup.blocksRaycasts = true;
 		gamepadController.AddGamepadButton(GamepadButtonKey.X, () =>
 		{
 			UiManager.GetPanel<CardDetailPanel>().Show(new CardDetailPayload(cardWidget.GetComponent<RectTransform>(), cardWidget.Card, preventRightClickHide: true));
@@ -686,7 +706,7 @@ public class CardUi : MonoBehaviour
 
 	private IEnumerator MoveCardToDrawZone(HandCard hand)
 	{
-		if (hand != null)
+		if ((bool)hand)
 		{
 			_playBoard.CancelTargetSelectingIfCardIs(hand);
 			StartCoroutine(PlayDiscardEffect());
@@ -722,7 +742,7 @@ public class CardUi : MonoBehaviour
 
 	private IEnumerator MoveCardToDrawZone(CardWidget widget)
 	{
-		if (widget != null)
+		if ((bool)widget)
 		{
 			if (_followPlayWidgets.Contains(widget))
 			{
@@ -757,7 +777,7 @@ public class CardUi : MonoBehaviour
 
 	private IEnumerator MoveCardToDiscard(HandCard hand, bool adjustCardsPosition)
 	{
-		if (hand != null)
+		if ((bool)hand)
 		{
 			_playBoard.CancelTargetSelectingIfCardIs(hand);
 			StartCoroutine(PlayDiscardEffect());
@@ -803,7 +823,7 @@ public class CardUi : MonoBehaviour
 
 	private IEnumerator MoveCardToDiscard(CardWidget widget)
 	{
-		if (widget != null)
+		if ((bool)widget)
 		{
 			if (_followPlayWidgets.Contains(widget))
 			{
@@ -850,7 +870,7 @@ public class CardUi : MonoBehaviour
 			case CardZone.PlayArea:
 			{
 				HandCard handCard = ExtractHandWidget(action.Args.Card);
-				if (handCard != null)
+				if ((bool)handCard)
 				{
 					_playBoard.CancelTargetSelectingIfCardIs(handCard);
 					handCard.IsDisappearing = true;
@@ -869,7 +889,7 @@ public class CardUi : MonoBehaviour
 			case CardZone.FollowArea:
 			{
 				CardWidget cardWidget2 = FindFollowPlayWidget(card);
-				if (cardWidget2 != null)
+				if ((bool)cardWidget2)
 				{
 					cardWidget2.Exile();
 					_followPlayWidgets.Remove(cardWidget2);
@@ -942,7 +962,7 @@ public class CardUi : MonoBehaviour
 			if (sourceZone == CardZone.Hand || sourceZone == CardZone.PlayArea)
 			{
 				HandCard handCard2 = ExtractHandWidget(action.Args.Card);
-				if (handCard2 != null)
+				if ((bool)handCard2)
 				{
 					_playBoard.CancelTargetSelectingIfCardIs(handCard2);
 					handCard2.SpecialReacting = true;
@@ -966,7 +986,7 @@ public class CardUi : MonoBehaviour
 			if (sourceZone == CardZone.Hand || sourceZone == CardZone.PlayArea)
 			{
 				HandCard cardWidget = _specialReactingWidgets.FirstOrDefault((HandCard w) => w.Card == action.Args.Card);
-				if (cardWidget != null)
+				if ((bool)cardWidget)
 				{
 					cardWidget.IsDisappearing = true;
 					cardWidget.SpecialReacting = false;
@@ -994,7 +1014,7 @@ public class CardUi : MonoBehaviour
 	{
 		Card card = action.Args.Card;
 		HandCard handCard = ExtractHandWidget(card);
-		if (handCard != null)
+		if ((bool)handCard)
 		{
 			_playBoard.CancelTargetSelectingIfCardIs(handCard);
 			handCard.Remove();
@@ -1006,7 +1026,7 @@ public class CardUi : MonoBehaviour
 		else
 		{
 			CardWidget cardWidget = FindFollowPlayWidget(card);
-			if (cardWidget != null)
+			if ((bool)cardWidget)
 			{
 				cardWidget.Remove();
 				_followPlayWidgets.Remove(cardWidget);
@@ -1024,11 +1044,11 @@ public class CardUi : MonoBehaviour
 		case CardZone.Hand:
 		{
 			HandCard handCard = FindHandWidget(action.Args.SourceCard);
-			if (handCard != null)
+			if ((bool)handCard)
 			{
 				_playBoard.CancelTargetSelectingIfCardIs(handCard);
 				handCard.CardWidget.Card = action.Args.DestinationCard;
-				handCard.TransformEffect();
+				handCard.TransformEffect(action.PresentationType);
 				AdjustPendingCardsLocation();
 				AdjustCardsPosition();
 				RefreshAllCardsEdge();
@@ -1040,14 +1060,14 @@ public class CardUi : MonoBehaviour
 		}
 		case CardZone.Draw:
 		{
-			GameObject gameObject2 = UnityEngine.Object.Instantiate(pileTransformEffect, drawButton.transform);
+			GameObject gameObject2 = UnityEngine.Object.Instantiate(pileTransformEffects[action.PresentationType], drawButton.transform);
 			gameObject2.GetComponentInChildren<ParticleSystem>().Play(withChildren: true);
 			UnityEngine.Object.Destroy(gameObject2, 3f);
 			break;
 		}
 		case CardZone.Discard:
 		{
-			GameObject gameObject = UnityEngine.Object.Instantiate(pileTransformEffect, discardButton.transform);
+			GameObject gameObject = UnityEngine.Object.Instantiate(pileTransformEffects[action.PresentationType], discardButton.transform);
 			gameObject.GetComponentInChildren<ParticleSystem>().Play(withChildren: true);
 			UnityEngine.Object.Destroy(gameObject, 3f);
 			break;
@@ -2269,13 +2289,5 @@ public class CardUi : MonoBehaviour
 	private static void CheckKickerPrefer(IEnumerable<Card> cards)
 	{
 		UiManager.GetPanel<BattleManaPanel>().CheckKickerPrefer(cards);
-	}
-
-	public void SelectDrawZone()
-	{
-		if (drawButton.gameObject.activeInHierarchy && !(Singleton<GamepadNavigationManager>.Instance.GetTopPanel() != "PLAY_BOARD_GROUP"))
-		{
-			GamepadNavigationManager.AsnycSelectGameObject(drawButton.gameObject);
-		}
 	}
 }

@@ -62,7 +62,7 @@ public sealed class Seija : EnemyUnit
 	{
 		yield return PerformAction.Spell(this, "道具的救世主");
 		yield return PerformAction.Animation(this, "spell");
-		yield return PerformAction.Effect(this, "GuirenAura", 0f, "GuirenAura", 0f, PerformAction.EffectBehavior.Add);
+		yield return PerformAction.Sfx("GuirenAura");
 		Seija target = this;
 		int? limit = 300;
 		yield return new ApplyStatusEffectAction<LimitedDamage>(target, null, null, null, limit, 1f);

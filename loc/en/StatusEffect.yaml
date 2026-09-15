@@ -628,7 +628,7 @@ RinSummon:
   Description: "{OwnerName} can revive {Level} Vengeful Spirits.\nOne is added every\
     \ {Limit} turns."
 InterviewDone:
-  Name: Completed Interview
+  Name: Interview Complete
   Description: "{OwnerName} has pieced together the truth of the incident!\nShe will\
     \ distribute a special issue of the Bunbunmaru Newspaper."
 EnemyEnergy:
@@ -681,8 +681,9 @@ AmuletForCard:
   Brief: Negates Status cards that would be added (|Exile| them instead).
 EvilMaidDoubleAttack:
   Name: Power of the Devil
-  Description: "Double the attack damage of {PlayerName} (remain: {Duration} turns)."
-  Brief: Attack damage of {PlayerName} is doubled for a certain number of turns.
+  Description: "Double the attack damage of {PlayerName} {Duration:plural one='until\
+    \ end of turn' other='for the next % turns'}."
+  Brief: Double the attack damage of {PlayerName}.
 DrawPhaseAddKnife:
   Name: Turn Start Gain |Knives| Instead of Draw Cards
   Description: Skip the card drawing phase of turn starting, add {Limit} |Knives|
@@ -1330,3 +1331,12 @@ PaidTdm:
   Name: Free Refill
   Description: '{OwnerName} has already paid!'
   Brief: '{OwnerName} has already paid!'
+YonglinBurstSe:
+  Name: Butterfly Dream Pill
+  Brief: Double the attack damage of {PlayerName}.
+  Description: Double the attack damage of {PlayerName} {Duration:plural one='until
+    end of turn' other='for the next % turns'}.
+ShanghaiTarget:
+  Name: Main Target
+  Description: '|e:Shanghai Dolls| are targeting their attacks on {OwnerName}.'
+  Brief: '|e:Shanghai Dolls| are targeting their attacks on {OwnerName}.'

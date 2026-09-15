@@ -257,6 +257,16 @@ public class HandCard : MonoBehaviour
 		}
 	}
 
+	private void UpdateGamepadTipVisibility()
+	{
+		if (!(CardWidget == null))
+		{
+			bool active = Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad;
+			CardWidget.GamepadTipBattle.SetActive(active);
+			CardWidget.GamepadTipNormal.SetActive(value: false);
+		}
+	}
+
 	private void OnEnable()
 	{
 		Singleton<InputDeviceManager>.Instance.onInputDeviceChanged.AddListener(OnInputDeviceChanged);
@@ -440,13 +450,42 @@ public class HandCard : MonoBehaviour
 
 	public void CancelUse()
 	{
-		IsActiveHand = false;
-		UpdateEdge();
-		EndHover();
-		GamepadCardController component = CardWidget.GetComponent<GamepadCardController>();
-		component.IsHandCard = true;
-		component.EnableNavigation = true;
-		CardWidget.GamepadTipBattle.SetActive(value: true);
+		try
+		{
+			IsActiveHand = false;
+		}
+		catch (Exception ex)
+		{
+			Debug.LogError("[HandCard] CancelUse IsActiveHand=false failed for '" + Card?.DebugName + "': " + ex.Message);
+			_isActiveHand = false;
+			if ((bool)CanvasGroup)
+			{
+				CanvasGroup.blocksRaycasts = true;
+			}
+			if ((bool)NormalParent)
+			{
+				MoveToParent(NormalParent);
+			}
+		}
+		try
+		{
+			UpdateEdge();
+			EndHover();
+			if ((bool)CardWidget)
+			{
+				GamepadCardController component = CardWidget.GetComponent<GamepadCardController>();
+				if ((bool)component)
+				{
+					component.IsHandCard = true;
+					component.EnableNavigation = true;
+				}
+			}
+			UpdateGamepadTipVisibility();
+		}
+		catch (Exception ex2)
+		{
+			Debug.LogError("[HandCard] CancelUse for '" + Card?.DebugName + "': " + ex2.Message + "\n" + ex2.StackTrace);
+		}
 	}
 
 	public void ReturnToHand()
@@ -457,7 +496,7 @@ public class HandCard : MonoBehaviour
 		GamepadCardController component = CardWidget.GetComponent<GamepadCardController>();
 		component.IsHandCard = true;
 		component.EnableNavigation = true;
-		CardWidget.GamepadTipBattle.SetActive(value: true);
+		UpdateGamepadTipVisibility();
 	}
 
 	public void Exile()
@@ -472,9 +511,9 @@ public class HandCard : MonoBehaviour
 		CardWidget.Remove().RootObject = gameObject;
 	}
 
-	public void TransformEffect()
+	public void TransformEffect(TransformCardType presentationType)
 	{
-		CardWidget.PlayTransformEffect();
+		CardWidget.PlayTransformEffect(presentationType);
 	}
 
 	public void Summon()
@@ -492,5 +531,6 @@ public class HandCard : MonoBehaviour
 		{
 			ShowShortcut = GameMaster.ShowShortcut;
 		}
+		UpdateGamepadTipVisibility();
 	}
 }

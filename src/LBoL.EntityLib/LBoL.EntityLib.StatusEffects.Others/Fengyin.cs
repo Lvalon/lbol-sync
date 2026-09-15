@@ -11,7 +11,7 @@ namespace LBoL.EntityLib.StatusEffects.Others;
 [UsedImplicitly]
 public sealed class Fengyin : StatusEffect
 {
-	public override string PreventCardUsageMessage => "ErrorChat.CardFengyin".Localize();
+	public override string PreventCardUsageMessage => "ErrorChat.CardFengyin".LocalizeWithChar(GameRun);
 
 	public override string UnitEffectName => "FengyinLoop";
 

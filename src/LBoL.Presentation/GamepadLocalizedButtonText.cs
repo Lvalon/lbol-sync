@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using LBoL.Core;
+using LBoL.Core.SaveData;
+using LBoL.Presentation;
 using LBoL.Presentation.I10N;
 using LBoL.Presentation.InputSystemExtend;
 using TMPro;
@@ -13,6 +15,9 @@ public class GamepadLocalizedButtonText : MonoBehaviour
 	[SerializeField]
 	private List<GamepadButtonKey> buttonKeys;
 
+	[SerializeField]
+	private bool applyButtonMapping = true;
+
 	private TextMeshProUGUI _textComponent;
 
 	private void Awake()
@@ -22,18 +27,31 @@ public class GamepadLocalizedButtonText : MonoBehaviour
 
 	private void OnEnable()
 	{
+		Singleton<InputDeviceManager>.Instance.onInputDeviceChanged.AddListener(OnInputDeviceChanged);
 		OnLocaleChanged();
 		L10nManager.LocaleChanged += OnLocaleChanged;
+		GameMaster.SettingsChanged += OnSettingsChanged;
 	}
 
 	private void OnDisable()
 	{
+		Singleton<InputDeviceManager>.Instance?.onInputDeviceChanged.RemoveListener(OnInputDeviceChanged);
 		L10nManager.LocaleChanged -= OnLocaleChanged;
+		GameMaster.SettingsChanged -= OnSettingsChanged;
+	}
+
+	private void OnSettingsChanged(GameSettingsSaveData _)
+	{
+		OnLocaleChanged();
+	}
+
+	private void OnInputDeviceChanged(InputDeviceType _)
+	{
+		OnLocaleChanged();
 	}
 
 	private void OnLocaleChanged()
 	{
-		_ = Localization.CurrentLocale;
 		if (string.IsNullOrWhiteSpace(textKey))
 		{
 			return;
@@ -43,16 +61,16 @@ public class GamepadLocalizedButtonText : MonoBehaviour
 			string[] array = new string[buttonKeys.Count];
 			for (int i = 0; i < buttonKeys.Count; i++)
 			{
-				array[i] = $"<sprite=\"XboxInput\" name=\"{buttonKeys[i]}\">";
+				array[i] = GamepadInputFormatter.FormatSpriteTag(buttonKeys[i], GamepadInputStyle.Xbox, GamepadFaceButtonBindings.CreateDefault(), applyButtonMapping);
 			}
 			TextMeshProUGUI textComponent = _textComponent;
 			string key = textKey;
 			object[] args = array;
-			textComponent.text = key.LocalizeFormat(args);
+			GamepadInputFormatter.SetFormattedText(textComponent, key.LocalizeFormat(args), applyButtonMapping);
 		}
 		else
 		{
-			_textComponent.text = textKey.Localize();
+			GamepadInputFormatter.SetFormattedText(_textComponent, textKey.LocalizeFormat(), applyButtonMapping);
 		}
 	}
 }

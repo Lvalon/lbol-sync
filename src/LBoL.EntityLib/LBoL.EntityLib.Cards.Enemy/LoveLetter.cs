@@ -30,10 +30,10 @@ public sealed class LoveLetter : Card
 			yield break;
 		}
 		EnemyUnit loveGirl = list.First();
-		if (!Battle.BattleCardUsageHistory.Any((Card card) => card is LoveLetter))
+		if (!Battle.BattleCardUsageHistory.Concat(Battle.BattleCardPlayHistory).Any((Card card) => card is LoveLetter))
 		{
-			yield return PerformAction.Chat(Battle.Player, "Chat.LoveGirlPlayer".Localize(), 2f);
-			yield return PerformAction.Chat(loveGirl, "Chat.LoveGirlRespond".Localize(), 2f, 1.5f);
+			yield return PerformAction.Chat(Battle.Player, "Chat.LoveGirlPlayer".LocalizeWithChar(GameRun), 2f);
+			yield return PerformAction.Chat(loveGirl, "Chat.LoveGirlRespond".LocalizeWithChar(GameRun), 2f, 1.5f);
 		}
 		yield return DebuffAction<LoveGirlDamageIncrease>(loveGirl, 1);
 	}

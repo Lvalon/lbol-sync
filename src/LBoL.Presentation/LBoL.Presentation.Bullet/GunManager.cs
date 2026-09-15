@@ -13,11 +13,21 @@ public class GunManager : Singleton<GunManager>
 {
 	private bool _initialized;
 
+	private bool _poolFilling;
+
+	private int _bulletPoolTarget;
+
+	private int _laserPoolTarget;
+
 	private Gun _gunTemplate;
 
 	private Bullet _bulletTemplate;
 
 	private Laser _laserTemplate;
+
+	private ObjectPool<Bullet> _bulletPool;
+
+	private ObjectPool<Laser> _laserPool;
 
 	private static readonly List<Launcher> LoadedLaunchers = new List<Launcher>();
 
@@ -60,6 +70,18 @@ public class GunManager : Singleton<GunManager>
 		LoadedLaunchers.Clear();
 		ShootingLaunchers.Clear();
 		AttackingLasers.Clear();
+		Singleton<GunManager>.Instance?._bulletPool?.DestroyAll();
+		Singleton<GunManager>.Instance?._laserPool?.DestroyAll();
+	}
+
+	public static void RecycleBullet(Bullet bullet)
+	{
+		Singleton<GunManager>.Instance?._bulletPool?.RecycleClone(bullet);
+	}
+
+	public static void RecycleLaser(Laser laser)
+	{
+		Singleton<GunManager>.Instance?._laserPool?.RecycleClone(laser);
 	}
 
 	public void Tick()
@@ -121,6 +143,22 @@ public class GunManager : Singleton<GunManager>
 				{
 					projectile2.Tick();
 				}
+			}
+		}
+		if (_poolFilling)
+		{
+			int val = 5;
+			if (_bulletPool.Count < _bulletPoolTarget)
+			{
+				_bulletPool.AddClone(Math.Min(val, _bulletPoolTarget - _bulletPool.Count));
+			}
+			if (_laserPool.Count < _laserPoolTarget)
+			{
+				_laserPool.AddClone(Math.Min(val, _laserPoolTarget - _laserPool.Count));
+			}
+			if (_bulletPool.Count >= _bulletPoolTarget && _laserPool.Count >= _laserPoolTarget)
+			{
+				_poolFilling = false;
 			}
 		}
 	}
@@ -365,7 +403,7 @@ public class GunManager : Singleton<GunManager>
 				int aim = launcher.Aim;
 				if (aim == 3 || aim == 4 || aim == 5)
 				{
-					launcher.Angle += parentLauncher.Projectile.Angle;
+					launcher.Angle += parentLauncher.DeathAngle;
 				}
 				if (launcher.Piece.AddParentAngle)
 				{
@@ -387,11 +425,11 @@ public class GunManager : Singleton<GunManager>
 			LaserConfig laserConfig = LaserConfig.FromName(launcher.Piece.ProjectileName);
 			if (laserConfig != null)
 			{
-				Laser laser = UnityEngine.Object.Instantiate(_laserTemplate, launcher.Gun.transform);
-				laser.Set(laserConfig);
-				launcher.Projectile = laser;
-				laser.Launcher = launcher;
-				laser.Spawn();
+				Laser clone = _laserPool.GetClone(launcher.Gun.transform);
+				clone.Set(laserConfig);
+				launcher.Projectile = clone;
+				clone.Launcher = launcher;
+				clone.Spawn();
 			}
 			else
 			{
@@ -403,11 +441,11 @@ public class GunManager : Singleton<GunManager>
 			BulletConfig bulletConfig = BulletConfig.FromName(launcher.Piece.ProjectileName);
 			if (bulletConfig != null)
 			{
-				Bullet bullet = UnityEngine.Object.Instantiate(_bulletTemplate, launcher.Gun.transform);
-				bullet.Set(bulletConfig);
-				launcher.Projectile = bullet;
-				bullet.Launcher = launcher;
-				bullet.Spawn();
+				Bullet clone2 = _bulletPool.GetClone(launcher.Gun.transform);
+				clone2.Set(bulletConfig);
+				launcher.Projectile = clone2;
+				clone2.Launcher = launcher;
+				clone2.Spawn();
 			}
 			else
 			{
@@ -531,6 +569,15 @@ public class GunManager : Singleton<GunManager>
 			{
 				throw new NullReferenceException("Laser Template Lost!");
 			}
+			Transform transform = new GameObject("BulletPool").transform;
+			transform.SetParent(base.transform);
+			_bulletPool = new ObjectPool<Bullet>(_bulletTemplate, transform);
+			_bulletPool.AddClone(30);
+			_bulletPoolTarget = 2000;
+			_laserPool = new ObjectPool<Laser>(_laserTemplate, transform);
+			_laserPool.AddClone(Mathf.Min(30, 100));
+			_laserPoolTarget = 100;
+			_poolFilling = true;
 			_initialized = true;
 		}
 	}

@@ -41,11 +41,13 @@ public class UltimateSkillTooltipSource : TooltipSource
 
 	protected override void Show()
 	{
+		_visible = true;
 		_id = TooltipsLayer.ShowUltimateSkill(this);
 	}
 
 	protected override void Hide()
 	{
+		_visible = false;
 		if (_id != 0)
 		{
 			TooltipsLayer.Hide(_id);

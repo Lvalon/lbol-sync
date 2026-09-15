@@ -41,7 +41,7 @@ public sealed class HardworkRabbit : EnemyUnit
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
 	{
 		yield return new ApplyStatusEffectAction<InvincibleEternal>(this);
-		yield return PerformAction.Chat(this, "Chat.HardworkRabbit1".Localize(), 3f, 0.5f);
+		yield return PerformAction.Chat(this, "Chat.HardworkRabbit1".LocalizeWithChar(GameRun), 3f, 0.5f);
 	}
 
 	private IEnumerable<BattleAction> OnPlayerTurnStarted(UnitEventArgs arg)
@@ -131,7 +131,7 @@ public sealed class HardworkRabbit : EnemyUnit
 		{
 			yield return new ApplyStatusEffectAction<Firepower>(this, Power);
 		}
-		yield return PerformAction.Chat(this, "Chat.HardworkRabbit2".Localize(), 3f, 0f, 1f);
+		yield return PerformAction.Chat(this, "Chat.HardworkRabbit2".LocalizeWithChar(GameRun), 3f, 0f, 1f);
 	}
 
 	protected override void UpdateMoveCounters()

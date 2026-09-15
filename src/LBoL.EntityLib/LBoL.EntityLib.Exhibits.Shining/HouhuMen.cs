@@ -17,7 +17,7 @@ public sealed class HouhuMen : ShiningExhibit
 		int num = Math.Min(GameRun.BaseDeck.Count((Card c) => !c.Unremovable), Value1);
 		if (num > 0)
 		{
-			SelectCardInteraction interaction = new SelectCardInteraction(num, num, GameRun.BaseDeckWithoutUnremovable)
+			SelectCardInteraction interaction = new SelectCardInteraction(num, num, GameRun.BaseDeckRemovable)
 			{
 				Source = this,
 				CanCancel = false

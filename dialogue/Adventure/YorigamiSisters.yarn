@@ -38,13 +38,12 @@ title: Main
     <<consumeMoney {$payment}>>
     <<uiSound Bought>>
     <<gainCards {$aJewellery}>>
-    <<if getPlayerId() == "Cirno">>
-        <<lPlayerName>>
-        "I like the cold stuff the best! When do you guys restock?" #line:0f93cc6
-    <<else>>
-        <<lPlayerName>>
-        "What a satisfying shopping experience... When is your next sale?!" #line:0b88a7e
-    <<endif>>
+    <<lPlayerName>>
+    "What a satisfying shopping experience... When is your next sale?!" #line:0b88a7e
+    // as Reimu: "What a rare shopping experience! When's the next restock?"
+    // as Sakuya: "The selection here is a bit different from what you usually find. When's the next restock?"
+    // as Cirno: "I like the cold stuff the best! When do you guys restock?"
+    // as Koishi: "I'm gonna bring my sis along. When's the next restock?"
     <<lEnemyName Jyoon>>
     "The Yorigami Sisters's Second-Hand Jewelry Sale will only be held at night." #line:083ab19
     <<crossfadeAdventureImage "4" 0.2>>
@@ -59,19 +58,12 @@ title: Main
     "Is it a good idea to punish someone as broke as her? Though it's not necessarily a bad thing." #line:09653e9
     <<optionCard 2 {$buyPeace}>>
     -> [Spare Me] Pay {$protectionFee} <sprite="Point" name="Gold">. <<if hasMoney($protectionFee)>> #line:027fc29
-        <<if getPlayerId() == "Reimu">>
-            <<lPlayerName>>
-            "Don't! Is there nothing I can do...?" #line:0e56cca
-        <<elseif getPlayerId() == "Sakuya">>
-            <<lPlayerName>>
-            "Take these. Just don't pester me anymore. I'd also like an invoice." #line:070d439
-        <<elseif getPlayerId() == "Cirno">>
-            <<lPlayerName>>
-            "Sure, take them! I'm not greedy like humans." #line:0c347c6
-        <<else>>
-            <<lPlayerName>>
-            "I have money! Stay calm!" #line:0f29356
-        <<endif>>
+        <<lPlayerName>>
+        "I have money! Stay calm!" #line:0f29356
+        // as Reimu: "Don't! Is there nothing I can do...?"
+        // as Sakuya: "Take these. Just don't pester me anymore. I'd also like an invoice."
+        // as Cirno: "Sure, take them! I'm not greedy like humans."
+        // as Koishi: "Oh, you want money? You guys are impossible."
         <<consumeMoney {$protectionFee}>>
         <<uiSound Bought>>
         <<crossfadeAdventureImage "3" 0.2>>
@@ -83,15 +75,11 @@ title: Main
             "Here you go~" #line:0ddd9ed
         <<endif>>
     -> [I'm Broke] Gain Misfortune: |{getCardName($buyPeace)}|. #line:08ee578
-        <<if getPlayerId() == "Sakuya">>
-            <<lPlayerName>>
-            "I suppose I'll see what it's like to be poor for a while..." #line:0503e40
-        <<elseif getPlayerId() == "Cirno">>
-            <<lPlayerName>>
-            "But my money is frozen..." #line:0d151bd
-        <<else>>
-            <<lPlayerName>>
-            "Stay away from meeee!" #line:039060c
-        <<endif>>
+        <<lPlayerName>>
+        "Stay away from meeee!" #line:039060c
+        // as Reimu: "Are you trying to make me even poorer than I am now!?"
+        // as Sakuya: "I suppose I'll see what it's like to be poor for a while..."
+        // as Cirno: "But my money is frozen..."
+        // as Koishi: "It feels a bit gloomy here..."
         <<gainCards {$buyPeace}>>
 ===

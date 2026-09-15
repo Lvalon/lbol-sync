@@ -8,7 +8,9 @@ using LBoL.Base.Extensions;
 using LBoL.Core;
 using LBoL.Core.Battle;
 using LBoL.Presentation.Bullet;
+using LBoL.Presentation.InputSystemExtend;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 using UnityEngine.UI;
@@ -64,6 +66,20 @@ public sealed class UiManager : MonoBehaviour
 	private UiDialogBase _currentDialog;
 
 	private InputActionMap _shortcutsMap;
+
+	private InputAction _confirmAction;
+
+	private InputAction _cancelAction;
+
+	private InputAction _submitAction;
+
+	private InputAction _gamepadA;
+
+	private InputAction _gamepadB;
+
+	private InputAction _gamepadX;
+
+	private InputAction _gamepadY;
 
 	private InputAction[] _selectNs;
 
@@ -156,23 +172,42 @@ public sealed class UiManager : MonoBehaviour
 		_ = inputActionMap["DebugSwitchHideUI"];
 		InputActionMap inputActionMap2 = inputActions.FindActionMap("UI");
 		inputActionMap2.Enable();
-		InputAction inputAction = inputActionMap2["Confirm"];
-		InputAction inputAction2 = inputActionMap2["Cancel"];
-		InputAction inputAction3 = inputActionMap2["Navigate"];
-		InputAction inputAction4 = inputActionMap2["RightClick"];
-		inputAction.performed += (InputAction.CallbackContext ctx) =>
+		_confirmAction = inputActionMap2["Confirm"];
+		_cancelAction = inputActionMap2["Cancel"];
+		_submitAction = inputActionMap2["Submit"];
+		_gamepadA = inputActionMap2["GamepadA"];
+		_gamepadB = inputActionMap2["GamepadB"];
+		_gamepadX = inputActionMap2["GamepadX"];
+		_gamepadY = inputActionMap2["GamepadY"];
+		InputAction inputAction = inputActionMap2["Navigate"];
+		InputAction inputAction2 = inputActionMap2["RightClick"];
+		_confirmAction.performed += (InputAction.CallbackContext ctx) =>
+		{
+			if (!IsGamepadControl(ctx))
+			{
+				TryGetInputHandler(ctx)?.OnConfirm();
+			}
+		};
+		_cancelAction.performed += (InputAction.CallbackContext ctx) =>
+		{
+			if (!IsGamepadControl(ctx))
+			{
+				TryGetInputHandler(ctx)?.OnCancel();
+			}
+		};
+		_gamepadA.performed += (InputAction.CallbackContext ctx) =>
 		{
 			TryGetInputHandler(ctx)?.OnConfirm();
 		};
-		inputAction2.performed += (InputAction.CallbackContext ctx) =>
+		_gamepadB.performed += (InputAction.CallbackContext ctx) =>
 		{
 			TryGetInputHandler(ctx)?.OnCancel();
 		};
-		inputAction4.canceled += (InputAction.CallbackContext ctx) =>
+		inputAction2.canceled += (InputAction.CallbackContext ctx) =>
 		{
 			RightClicked();
 		};
-		inputAction3.performed += (InputAction.CallbackContext ctx) =>
+		inputAction.performed += (InputAction.CallbackContext ctx) =>
 		{
 			IInputActionHandler inputActionHandler = TryGetInputHandler(ctx);
 			if (inputActionHandler != null)
@@ -228,8 +263,8 @@ public sealed class UiManager : MonoBehaviour
 		}
 		foreach (KeyValuePair<ManaColor, InputAction> item3 in _poolColor)
 		{
-			var (c, inputAction6) = item3;
-			inputAction6.performed += (InputAction.CallbackContext ctx) =>
+			var (c, inputAction4) = item3;
+			inputAction4.performed += (InputAction.CallbackContext ctx) =>
 			{
 				TryGetInputHandler(ctx, disableIfKeyboardDisabled: true)?.OnPoolMana(c);
 			};
@@ -266,6 +301,7 @@ public sealed class UiManager : MonoBehaviour
 		{
 			TryGetInputHandler(ctx, disableIfKeyboardDisabled: true)?.OnToggleMinimize();
 		};
+		LoadGamepadButtonBindings(GamepadFaceButtonBindings.CreateDefaultSaveData());
 	}
 
 	public static string GetHandShortcutDisplayString(int index)
@@ -281,6 +317,19 @@ public sealed class UiManager : MonoBehaviour
 	public static string GetSkipString()
 	{
 		return Instance._skipDialogAction.GetBindingDisplayString();
+	}
+
+	public static InputAction FindInputAction(string actionName)
+	{
+		if (string.IsNullOrEmpty(actionName))
+		{
+			return null;
+		}
+		if (_instance != null && _instance.inputActions != null)
+		{
+			return _instance.inputActions.FindAction(actionName);
+		}
+		return InputSystem.actions?.FindAction(actionName);
 	}
 
 	public static IEnumerable<ActionMapping> EnumerateRebindableActions()
@@ -371,13 +420,104 @@ public sealed class UiManager : MonoBehaviour
 		}
 	}
 
+	public static void LoadGamepadButtonBindings(IReadOnlyDictionary<string, string> gamepadBindings)
+	{
+		if (IsInitialized)
+		{
+			UiManager instance = Instance;
+			Dictionary<GamepadFaceButton, GamepadFaceButton> dictionary = GamepadFaceButtonBindings.Normalize(gamepadBindings);
+			string standardGamepadPath = GetStandardGamepadPath(dictionary[GamepadFaceButton.A]);
+			string standardGamepadPath2 = GetStandardGamepadPath(dictionary[GamepadFaceButton.B]);
+			ApplyFaceButtonBindingOverride(instance._gamepadA, standardGamepadPath);
+			ApplyFaceButtonBindingOverride(instance._gamepadB, standardGamepadPath2);
+			ApplyFaceButtonBindingOverride(instance._gamepadX, GetStandardGamepadPath(dictionary[GamepadFaceButton.X]));
+			ApplyFaceButtonBindingOverride(instance._gamepadY, GetStandardGamepadPath(dictionary[GamepadFaceButton.Y]));
+			ApplyFaceButtonBindingOverride(instance._confirmAction, standardGamepadPath);
+			ApplyFaceButtonBindingOverride(instance._cancelAction, standardGamepadPath2);
+			ApplyFaceButtonBindingOverride(instance._submitAction, standardGamepadPath);
+		}
+	}
+
+	private static bool IsGamepadControl(InputAction.CallbackContext context)
+	{
+		InputDevice inputDevice = context.control?.device;
+		if (!(inputDevice is Gamepad))
+		{
+			string text = inputDevice?.layout;
+			return text == "NPad" || text == "SwitchProControllerHID";
+		}
+		return true;
+	}
+
+	private static string GetStandardGamepadPath(GamepadFaceButton button)
+	{
+		return button switch
+		{
+			GamepadFaceButton.A => "<Gamepad>/buttonSouth", 
+			GamepadFaceButton.B => "<Gamepad>/buttonEast", 
+			GamepadFaceButton.X => "<Gamepad>/buttonWest", 
+			GamepadFaceButton.Y => "<Gamepad>/buttonNorth", 
+			_ => throw new ArgumentOutOfRangeException("button", button, null), 
+		};
+	}
+
+	private static void ApplyFaceButtonBindingOverride(InputAction action, string path)
+	{
+		if (action == null)
+		{
+			return;
+		}
+		bool flag = false;
+		for (int i = 0; i < action.bindings.Count; i++)
+		{
+			if (IsFaceButtonBinding(action.bindings[i]))
+			{
+				action.ApplyBindingOverride(i, (!flag) ? path : string.Empty);
+				flag = true;
+			}
+		}
+	}
+
+	private static void ClearFaceButtonBindingOverride(InputAction action)
+	{
+		if (action == null)
+		{
+			return;
+		}
+		for (int i = 0; i < action.bindings.Count; i++)
+		{
+			if (IsFaceButtonBinding(action.bindings[i]))
+			{
+				action.RemoveBindingOverride(i);
+			}
+		}
+	}
+
+	private static bool IsFaceButtonBinding(InputBinding binding)
+	{
+		return IsFaceButtonPath(binding.path);
+	}
+
+	private static bool IsFaceButtonPath(string path)
+	{
+		if (path != null)
+		{
+			if (!path.StartsWith("<Gamepad>/button") && !path.StartsWith("<NPad>/button"))
+			{
+				return path.StartsWith("<SwitchProControllerHID>/button");
+			}
+			return true;
+		}
+		return false;
+	}
+
 	private IInputActionHandler TryGetInputHandler(InputAction.CallbackContext context, bool disableIfKeyboardDisabled = false)
 	{
 		if (disableIfKeyboardDisabled && context.control is KeyControl && !GameMaster.EnableKeyboard)
 		{
 			return null;
 		}
-		if (inputBlocker.gameObject.activeSelf)
+		if (inputBlocker.gameObject.activeSelf || SteamDeckKeyboardHandler.IsInputBlocked)
 		{
 			return null;
 		}
@@ -390,7 +530,7 @@ public sealed class UiManager : MonoBehaviour
 
 	public IInputActionHandler TryGetInputHandler()
 	{
-		if (inputBlocker.gameObject.activeSelf)
+		if (inputBlocker.gameObject.activeSelf || SteamDeckKeyboardHandler.IsInputBlocked)
 		{
 			return null;
 		}
@@ -467,9 +607,9 @@ public sealed class UiManager : MonoBehaviour
 			throw new InvalidOperationException("Already loaded panel '" + panelType.Name + "'");
 		}
 		UiPanelBase component = (await ResourcesHelper.LoadUiPanelAsync(parentFolder, panelType.Name)).GetComponent<UiPanelBase>();
-		UiPanelBase panel = UnityEngine.Object.Instantiate(component, component.Layer switch
+		RectTransform parent = component.Layer switch
 		{
-			PanelLayer.Normal => (Transform)normalLayer, 
+			PanelLayer.Normal => normalLayer, 
 			PanelLayer.Base => baseLayer, 
 			PanelLayer.Bottom => bottomLayer, 
 			PanelLayer.VisualNovel => visualNovelLayer, 
@@ -477,7 +617,12 @@ public sealed class UiManager : MonoBehaviour
 			PanelLayer.Topmost => topmostLayer, 
 			PanelLayer.Tooltip => tooltipLayer, 
 			_ => throw new ArgumentOutOfRangeException($"Invalid panel layer {component.Layer}"), 
-		}, worldPositionStays: false);
+		};
+		UiPanelBase panel = (await UnityEngine.Object.InstantiateAsync(component, new InstantiateParameters
+		{
+			worldSpace = false,
+			parent = parent
+		})).First();
 		panel.name = panelType.Name;
 		await panel.InitializeAsync();
 		await panel.CustomLocalizationAsync();
@@ -505,16 +650,19 @@ public sealed class UiManager : MonoBehaviour
 
 	private void InternalUnloadPanel(Type panelType)
 	{
-		if (!_panelTable.TryGetValue(panelType, out var value))
+		if (_panelTable.TryGetValue(panelType, out var value))
 		{
-			throw new InvalidOperationException("Cannot unload panel '" + panelType.Name + "': no such panel found");
+			_panelTable.Remove(panelType);
+			if (panelType.TryGetGenericBaseTypeArguments(typeof(UiAdventurePanel<>), out var args))
+			{
+				GameMaster.UnregisterExtraAdventureHandlers(args[0], (IAdventureHandler)value);
+			}
+			UnityEngine.Object.Destroy(value.gameObject);
 		}
-		_panelTable.Remove(panelType);
-		if (panelType.TryGetGenericBaseTypeArguments(typeof(UiAdventurePanel<>), out var args))
-		{
-			GameMaster.UnregisterExtraAdventureHandlers(args[0], (IAdventureHandler)value);
-		}
-		UnityEngine.Object.Destroy(value.gameObject);
+	}
+
+	public static void UnloadUnusedAssets()
+	{
 		Resources.UnloadUnusedAssets();
 	}
 
@@ -561,6 +709,20 @@ public sealed class UiManager : MonoBehaviour
 	public static TPanel GetPanel<TPanel>() where TPanel : UiPanelBase
 	{
 		return (TPanel)Instance.InternalGetPanel(typeof(TPanel));
+	}
+
+	private bool InternalHasPanel(Type panelType)
+	{
+		if (_panelTable.TryGetValue(panelType, out var value))
+		{
+			return value;
+		}
+		return false;
+	}
+
+	public static bool HasPanel<TPanel>() where TPanel : UiPanelBase
+	{
+		return Instance.InternalHasPanel(typeof(TPanel));
 	}
 
 	public static void Show<TPanel>() where TPanel : UiPanel
@@ -630,6 +792,10 @@ public sealed class UiManager : MonoBehaviour
 			IsShowingLoading = true;
 			UiManager instance = Instance;
 			instance.inputBlocker.SetActive(value: true);
+			if (EventSystem.current != null)
+			{
+				EventSystem.current.sendNavigationEvents = false;
+			}
 			await instance.loadingScreen.Show(duration);
 		}
 	}
@@ -642,6 +808,10 @@ public sealed class UiManager : MonoBehaviour
 			UiManager instance = Instance;
 			await Instance.loadingScreen.Hide(duration);
 			instance.inputBlocker.SetActive(value: false);
+			if (EventSystem.current != null)
+			{
+				EventSystem.current.sendNavigationEvents = true;
+			}
 			Instance.OnActionHandlerChanged?.Invoke();
 			IsShowingLoading = false;
 		}

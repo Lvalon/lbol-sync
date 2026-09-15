@@ -11,25 +11,19 @@ title: Main
 <<setAdventureImage "">>
 <<enemyTitle Kaguya>>
 <<lEnemyName Kaguya>>
-"'Game Girl Advance' is the best portable console! I won't let you badmouth 'Nentendo'!" #line:04ceb26
+"{Censor:select false=\"'Game Girl Advance' is the best portable console! I won't let you badmouth 'Nentendo'!\" true=\"You dare call yourself a gamer even though you never owned a single game cartridge? I won't let a bookworm like you tarnish our reputation!\"}" #line:04ceb26
 <<enemyTitle Mokou>>
 <<lEnemyName Mokou>>
-"A company that can't even understand the concept of the 'metaverse'? It's as lousy as your expo!" #line:06b80ce
+"{Censor:select false=\"A company that can't even understand the concept of the 'metaverse'? It's as lousy as your expo!\" true=\"Who in this day and age would stockpile non-fireproof products at home? I'd say, just like you, your expo is out of touch with the times!\"}" #line:06b80ce
 <<lPlayerName>>
 (I have no idea what they're fighting over, but if they continue to fight, the thief might use the chaos to get away.) #line:0bc6368
 <<optionExhibit 1 {$jingesiYushou}>>
 <<optionExhibit 2 {$dahuoji}>>
 -> [Help Kaguya] Lose {$hpLose} life, gain Exhibit: |{getExhibitName($jingesiYushou)}|. #line:008a9a4
-    <<if getPlayerId() == "Marisa">>
-        <<lPlayerName>>
-        "Don't fight anymore! Nentendo's 'Ultimate Mariso: Galaxy' is really fun to play!" #line:0848d98
-    <<elseif getPlayerId() == "Sakuya">>
-        <<lPlayerName>>
-        "Stop it, please! Milady also likes to play 'Scarletvania: Symphony of the Devil' on that console!" #line:093aa03
-    <<else>>
-        <<lPlayerName>>
-        "Don't fight anymore! I heard Nentendo has a strategy game about fire!" #line:02e8c97
-    <<endif>>
+    <<lPlayerName>>
+    "{Censor:select false=\"Don't fight anymore! I heard 'Nentendo' has a strategy game about fire!\" true=\"Don't fight anymore! Local small businesses like Kourindou will face an economic crisis if no one buys CDs anymore!\"}" #line:02e8c97
+    // as Marisa: "{Censor:select false=\"Don't fight anymore! Nentendo's 'Ultimate Mariso: Galaxy' is really fun to play!\" true=\"Stop fighting! I couldn't borrow digital games from others because they aren't on CDs!\"}"
+    // as Sakuya: "{Censor:select false=\"Stop it, please! Milady also likes to play 'Scarletvania: Symphony of the Devil' on that console!\" true=\"Stop it, please! If you play with Milady, you could win a free game console right now!\"}"
     <<uiSound KaguyaMokou>>
     <<shake 3>>
     {getPlayerName()} tries to separate them by force—after blocking a few punches from Mokou, Kaguya gradually gets the upper hand. #line:07ab6fd
@@ -42,16 +36,10 @@ title: Main
     -> [Continue] #line:09d8d02
         <<gainExhibit {$jingesiYushou}>>
 -> [Help Mokou] Lose {$hpLoseLow} life, gain Exhibit: |{getExhibitName($dahuoji)}|. #line:0d3703c
-    <<if getPlayerId() == "Marisa">>
-        <<lPlayerName>>
-        "Don't fight anymore! I heard that everything in the Moneyverse is non-fungible!" #line:0e1beb9
-    <<elseif getPlayerId() == "Sakuya">>
-        <<lPlayerName>>
-        "Stop it, please! I read on Contemporary Management that the Moneyverse can empower traditional expositions!" #line:0500ae3
-    <<else>>
-        <<lPlayerName>>
-        "Don't fight anymore! I heard that Moneyverse technology can bring in a lot of wealth!" #line:0f73a43
-    <<endif>>
+    <<lPlayerName>>
+    "{Censor:select false=\"Don't fight anymore! I heard that 'Moneyverse' technology can bring in a lot of wealth!\" true=\"Don't fight anymore! Even Rinnosuke hasn't collected that many CDs!\"}" #line:0f73a43
+    // as Marisa: "{Censor:select false=\"Don't fight anymore! I heard that everything in the 'Moneyverse' is non-fungible!\" true=\"Stop fighting! I heard that signing up for the digital version gives you early access to the game!\"}"
+    // as Sakuya: "{Censor:select false=\"Stop it, please! I heard that the 'Moneyverse' can empower the expo!\" true=\"Stop it, please! Organizing cassette tapes is a real chore!\"}"
     <<uiSound KaguyaMokou>>
     <<shake 3>>
     {getPlayerName()} tries to separate them with force—in the chaos, Mokou gradually gets the upper hand. #line:04fec24
@@ -65,7 +53,7 @@ title: Main
         <<gainExhibit {$dahuoji}>>
 -> [Pass By] Nothing happens. #line:0db14e0
     <<lEnemyName Kaguya>>
-    "You say that, but then why did you ask me 'Are the game consoles Rinnosuke bought on display?'" #line:0677c42
+    "{Censor:select false=\"You say that, but then why did you ask me 'Are the game consoles Rinnosuke bought on display?'\" true=\"You say that, but then why did you ask me 'Is the packaging design for the new game attractive?'\"}" #line:0677c42
     <<lEnemyName Mokou>>
     "I just came to see if your expo is as good as you claim! Turns out it's just as bad as I imagined!" #line:0a72879
     <<lPlayerName>>

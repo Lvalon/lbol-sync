@@ -38,4 +38,15 @@ public sealed class ShuimuBlock : Card
 		}
 		return base.AfterUseAction();
 	}
+
+	public override IEnumerable<BattleAction> AfterFollowPlayAction()
+	{
+		DeckCounter += Value1;
+		Card deckCardByInstanceId = Battle.GameRun.GetDeckCardByInstanceId(InstanceId);
+		if (deckCardByInstanceId != null)
+		{
+			deckCardByInstanceId.DeckCounter = DeckCounter;
+		}
+		return base.AfterFollowPlayAction();
+	}
 }

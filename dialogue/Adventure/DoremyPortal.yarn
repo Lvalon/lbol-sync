@@ -37,15 +37,10 @@ title: Main
     "Am I back in reality?" #line:0121d21
     <<gainCards Psychedelic>>
     <<lEnemyName Doremy>>
-    "If you love battling and finding treasures in the Dream World so much, you should give 'Dreamland of Infinity' a try!" #line:0dc28a0
+    "If you love battling and finding treasures in the Dream World so much, you should {Censor:select false=\"give 'Dreamland of Infinity' a try\" true=\"try sleeping in working hours\" }!" #line:0dc28a0
 -> [Leave] Nothing happens. #line:0298994
-    <<if getPlayerId() == "Reimu">>
-        {getPlayerName()} wants to earn money for a bit longer. #line:0969368
-    <<elseif getPlayerId() == "Marisa">>
-        {getPlayerName()} feels she doesn't have enough Exhibits on hand. #line:0a2a0a5
-    <<elseif getPlayerId() == "Sakuya">>
-        {getPlayerName()} thinks it's not safe to rush in. #line:001df90
-    <<else>>
-        {getPlayerName()} thinks it's more reliable to investigate herself. #line:01a3b93
-    <<endif>>
+    {getPlayerName()} thinks it's more reliable to investigate herself. #line:01a3b93
+    // as Reimu: {getPlayerName()} wants to earn money for a bit longer.
+    // as Marisa: {getPlayerName()} feels she doesn't have enough Exhibits on hand.
+    // as Sakuya: {getPlayerName()} thinks it's not safe to rush in.
 ===

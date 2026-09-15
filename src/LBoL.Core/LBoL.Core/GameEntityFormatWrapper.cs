@@ -60,7 +60,16 @@ internal class GameEntityFormatWrapper
 
 	protected virtual object GetArgument(string key)
 	{
-		return _valueGetter.Get(_entity, key);
+		object obj = _valueGetter.Get(_entity, key);
+		if (obj != null)
+		{
+			return obj;
+		}
+		if (RuntimeFormatter.BuiltinVariables.TryGetValue(key, out var value))
+		{
+			return value();
+		}
+		return null;
 	}
 
 	protected virtual string FormatArgument(object arg, string format)

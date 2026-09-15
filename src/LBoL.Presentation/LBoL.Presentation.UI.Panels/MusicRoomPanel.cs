@@ -69,6 +69,8 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 
 	private CanvasGroup _canvasGroup;
 
+	private BgmConfig _currentPlayingConfig;
+
 	private float _loopStart;
 
 	private float _loopEnd;
@@ -210,8 +212,25 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 		UiManager.PushActionHandler(this);
 	}
 
+	public override void OnLocaleChanged()
+	{
+		foreach (MusicWidget musicWidget in _musicWidgets)
+		{
+			musicWidget.RefreshLocalization();
+		}
+		if (_currentPlayingConfig != null)
+		{
+			BgmConfig currentPlayingConfig = _currentPlayingConfig;
+			commentText.text = (currentPlayingConfig.ID + ".Comment").TryLocalize() ?? "";
+			artistText.text = currentPlayingConfig.Artist;
+			originText.text = "TopInfo.Original".Localize() + (currentPlayingConfig.ID + ".Original").Localize();
+			usesText.text = (currentPlayingConfig.ID + ".Name").Localize();
+		}
+	}
+
 	protected override void OnHiding()
 	{
+		_currentPlayingConfig = null;
 		AudioManager.LeaveMusicRoomFadeInBgm();
 		audioSourceList[0].Stop();
 		audioSourceList[1].Stop();
@@ -261,14 +280,15 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 			loopToggle.interactable = true;
 			_currentAudioIndex = 0;
 			_loopAudioIndex = 0;
+			_currentPlayingConfig = config;
 			dialogGroup.DOKill();
 			TweenerCore<float, float, FloatOptions> tweenerCore = dialogGroup.DOFade(0f, 0.4f);
 			tweenerCore.onComplete = (TweenCallback)Delegate.Combine(tweenerCore.onComplete, (TweenCallback)(() =>
 			{
-				commentText.text = config.Comment;
+				commentText.text = (config.ID + ".Comment").TryLocalize() ?? "";
 				artistText.text = config.Artist;
-				originText.text = "TopInfo.Original".Localize() + config.Original;
-				usesText.text = config.Name;
+				originText.text = "TopInfo.Original".Localize() + (config.ID + ".Original").Localize();
+				usesText.text = (config.ID + ".Name").Localize();
 			}));
 			dialogGroup.DOFade(1f, 0.4f).SetDelay(0.4f);
 			float? loopStart = config.LoopStart;
@@ -319,6 +339,7 @@ public class MusicRoomPanel : UiPanel, IInputActionHandler
 
 	public void StopMusic()
 	{
+		_currentPlayingConfig = null;
 		dialogGroup.DOFade(0f, 0.4f);
 		audioSourceList[0].Stop();
 		audioSourceList[0].clip = null;

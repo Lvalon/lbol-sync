@@ -62,14 +62,14 @@ public sealed class LoveGirl : EnemyUnit
 
 	private IEnumerable<BattleAction> EscapeActions()
 	{
-		yield return PerformAction.Chat(this, "Chat.LoveGirlEscape".Localize(), 3f, 0f, 3f);
+		yield return PerformAction.Chat(this, "Chat.LoveGirlEscape".LocalizeWithChar(GameRun), 3f, 0f, 3f);
 		yield return new AddCardsToDeckAction(Library.CreateCards<Regret>(1));
 		yield return new EscapeAction(this);
 	}
 
 	private IEnumerable<BattleAction> FallInLoveActions()
 	{
-		yield return PerformAction.Chat(this, "Chat.LoveGirlFallInLove".Localize(), 3f, 0f, 3f);
+		yield return PerformAction.Chat(this, "Chat.LoveGirlFallInLove".LocalizeWithChar(GameRun), 3f, 0f, 3f);
 		if (!GameRun.Player.HasExhibit<Qingshu>())
 		{
 			GameRun.ExtraExhibitReward = Library.CreateExhibit<Qingshu>();

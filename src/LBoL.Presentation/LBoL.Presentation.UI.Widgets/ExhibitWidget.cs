@@ -1,4 +1,5 @@
 using System;
+using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using LBoL.Base;
 using LBoL.Core;
@@ -18,6 +19,9 @@ public class ExhibitWidget : MonoBehaviour, IPointerExitHandler, IEventSystemHan
 {
 	[SerializeField]
 	private Image image;
+
+	[SerializeField]
+	private Image exhibitLoading;
 
 	[SerializeField]
 	private Sprite defaultImage;
@@ -51,6 +55,8 @@ public class ExhibitWidget : MonoBehaviour, IPointerExitHandler, IEventSystemHan
 	private Tween _blackoutTween;
 
 	private Exhibit _exhibit;
+
+	private int _exhibitImageLoadVersion;
 
 	public Image MainImage => image;
 
@@ -99,20 +105,14 @@ public class ExhibitWidget : MonoBehaviour, IPointerExitHandler, IEventSystemHan
 			{
 				value.PropertyChanged += OnPropertyChanged;
 				value.Activating += OnActivating;
-				Sprite sprite = ResourcesHelper.TryGetSprite<Exhibit>(value.OverrideIconName ?? value.IconName);
-				if ((object)sprite != null)
-				{
-					image.sprite = sprite;
-				}
-				else
-				{
-					image.sprite = defaultImage;
-				}
+				SetExhibitImage(value.OverrideIconName ?? value.IconName);
 				counter.text = ((value.HasCounter && value.ShowCounter) ? value.Counter.ToString() : string.Empty);
 			}
 			else
 			{
+				_exhibitImageLoadVersion++;
 				image.sprite = null;
+				ExhibitImageLoadComplete();
 				counter.text = string.Empty;
 			}
 		}
@@ -139,11 +139,7 @@ public class ExhibitWidget : MonoBehaviour, IPointerExitHandler, IEventSystemHan
 			string overrideIconName = _exhibit.OverrideIconName;
 			if (overrideIconName != null)
 			{
-				Sprite sprite = ResourcesHelper.TryGetSprite<Exhibit>(overrideIconName);
-				if ((object)sprite != null)
-				{
-					image.sprite = sprite;
-				}
+				SetExhibitImage(overrideIconName);
 			}
 		}
 		if (ShowBattleStatus)
@@ -165,6 +161,79 @@ public class ExhibitWidget : MonoBehaviour, IPointerExitHandler, IEventSystemHan
 				CleanBlackout();
 			}
 		}
+	}
+
+	private void SetExhibitImage(string imageKey)
+	{
+		_exhibitImageLoadVersion++;
+		int exhibitImageLoadVersion = _exhibitImageLoadVersion;
+		Sprite sprite = ResourcesHelper.TryGetSprite<Exhibit>(imageKey);
+		if ((object)sprite != null)
+		{
+			image.sprite = sprite;
+			ExhibitImageLoadComplete();
+			return;
+		}
+		image.sprite = defaultImage;
+		if (GameEntry.PostJobEnd)
+		{
+			ExhibitImageLoadComplete();
+			return;
+		}
+		ShowExhibitLoading();
+		WaitForExhibitImageAsync(imageKey, exhibitImageLoadVersion).Forget();
+	}
+
+	private async UniTask WaitForExhibitImageAsync(string imageKey, int version)
+	{
+		while ((bool)this && version == _exhibitImageLoadVersion)
+		{
+			await UniTask.Delay(TimeSpan.FromSeconds(UnityEngine.Random.Range(0.5f, 2f)));
+			if (!this || version != _exhibitImageLoadVersion)
+			{
+				break;
+			}
+			Sprite sprite = ResourcesHelper.TryGetSprite<Exhibit>(imageKey);
+			if ((object)sprite != null)
+			{
+				image.sprite = sprite;
+				ExhibitImageLoadComplete();
+				break;
+			}
+			if (GameEntry.PostJobEnd)
+			{
+				ExhibitImageLoadComplete();
+				break;
+			}
+		}
+	}
+
+	private void ShowExhibitLoading()
+	{
+		if ((bool)exhibitLoading)
+		{
+			exhibitLoading.DOKill();
+			Color color = exhibitLoading.color;
+			color.a = 1f;
+			exhibitLoading.color = color;
+			exhibitLoading.gameObject.SetActive(value: true);
+		}
+	}
+
+	private void ExhibitImageLoadComplete()
+	{
+		if (!exhibitLoading || !exhibitLoading.gameObject.activeSelf)
+		{
+			return;
+		}
+		exhibitLoading.DOKill();
+		exhibitLoading.DOFade(0f, 0.3f).OnComplete(() =>
+		{
+			if ((bool)exhibitLoading)
+			{
+				exhibitLoading.gameObject.SetActive(value: false);
+			}
+		});
 	}
 
 	private void PlayActive()
@@ -215,6 +284,11 @@ public class ExhibitWidget : MonoBehaviour, IPointerExitHandler, IEventSystemHan
 
 	private void OnDestroy()
 	{
+		_exhibitImageLoadVersion++;
+		if ((bool)exhibitLoading)
+		{
+			exhibitLoading.DOKill();
+		}
 		if (_exhibit != null)
 		{
 			_exhibit.PropertyChanged -= OnPropertyChanged;

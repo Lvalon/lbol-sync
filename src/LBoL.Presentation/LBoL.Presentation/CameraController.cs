@@ -27,6 +27,10 @@ public class CameraController : MonoBehaviour
 
 	private Camera _currentCamera;
 
+	public const string SwitchResolutionModeKey = "SwitchResolutionMode";
+
+	private static int _switchResolutionMode = -1;
+
 	public static Camera MainCamera => GetInstance().mainCamera;
 
 	public static Camera UiCamera => GetInstance().uiCamera;
@@ -36,6 +40,23 @@ public class CameraController : MonoBehaviour
 	public static RectTransform UiRoot => GetInstance().root;
 
 	public static Volume MainVolume => GetInstance().mainVolume;
+
+	public static int SwitchResolutionMode
+	{
+		get
+		{
+			if (_switchResolutionMode < 0)
+			{
+				_switchResolutionMode = PlayerPrefs.GetInt("SwitchResolutionMode", 0);
+			}
+			return _switchResolutionMode;
+		}
+		set
+		{
+			_switchResolutionMode = value;
+			RefreshRenderScale();
+		}
+	}
 
 	private void Awake()
 	{
@@ -50,6 +71,7 @@ public class CameraController : MonoBehaviour
 		UnityEngine.Object.DontDestroyOnLoad(mainCamera.gameObject);
 		UnityEngine.Object.DontDestroyOnLoad(uiCamera.gameObject);
 		UnityEngine.Object.DontDestroyOnLoad(mainVolume.gameObject);
+		RefreshRenderScale();
 	}
 
 	private static CameraController GetInstance()
@@ -59,6 +81,20 @@ public class CameraController : MonoBehaviour
 			throw new InvalidOperationException("CameraController is not initialized");
 		}
 		return _instance;
+	}
+
+	public static void RefreshRenderScale()
+	{
+		GetInstance().RefreshRenderScaleImpl();
+	}
+
+	private void RefreshRenderScaleImpl()
+	{
+		UniversalRenderPipelineAsset asset = UniversalRenderPipeline.asset;
+		if (!(asset == null))
+		{
+			asset.renderScale = 1f;
+		}
 	}
 
 	public static Camera DuplicateSceneCamera(string name)

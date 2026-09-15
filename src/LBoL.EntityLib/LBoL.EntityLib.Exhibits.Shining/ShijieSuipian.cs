@@ -18,7 +18,7 @@ public sealed class ShijieSuipian : ShiningExhibit
 	protected override IEnumerator SpecialGain(PlayerUnit player)
 	{
 		OnGain(player);
-		List<Card> list = GameRun.BaseDeckWithoutUnremovable.Where((Card c) => c.CardType != CardType.Misfortune).ToList();
+		List<Card> list = GameRun.BaseDeckRemovable.Where((Card c) => c.CardType != CardType.Misfortune).ToList();
 		int num = Math.Min(list.Count, Value1);
 		if (num == 0)
 		{

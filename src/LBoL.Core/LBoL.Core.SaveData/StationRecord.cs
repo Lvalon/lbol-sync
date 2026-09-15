@@ -13,6 +13,8 @@ public sealed class StationRecord
 	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitNull)]
 	public string Adventure;
 
+	public int? RewardsReplaceWithMoney;
+
 	public int Hp;
 
 	public int MaxHp;
@@ -43,7 +45,8 @@ public sealed class StationRecord
 		{
 			Type = Type,
 			EnemyGroup = EnemyGroup,
-			Adventure = Adventure
+			Adventure = Adventure,
+			RewardsReplaceWithMoney = RewardsReplaceWithMoney
 		};
 	}
 }

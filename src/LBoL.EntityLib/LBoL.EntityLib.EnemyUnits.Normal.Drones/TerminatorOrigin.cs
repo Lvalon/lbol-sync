@@ -63,23 +63,23 @@ public abstract class TerminatorOrigin : Drone
 	private IEnumerable<BattleAction> RepairActions()
 	{
 		CountDown = 4;
-		yield return PerformAction.Chat(this, "Chat.Terminator0".Localize(), 1.3f, 0.2f);
+		yield return PerformAction.Chat(this, "Chat.Terminator0".LocalizeWithChar(GameRun), 1.3f, 0.2f);
 		yield return PerformAction.Animation(this, "defend", 1.5f);
 		int num = MaxHp - Hp;
 		if (num == 0)
 		{
-			yield return PerformAction.Chat(this, "Chat.Terminator1".Localize(), 2.5f, 0.2f);
+			yield return PerformAction.Chat(this, "Chat.Terminator1".LocalizeWithChar(GameRun), 2.5f, 0.2f);
 			yield return new ApplyStatusEffectAction<Firepower>(this, 2, null, null, null, 1f);
 		}
 		else if (num < Count1 / 2)
 		{
-			yield return PerformAction.Chat(this, "Chat.Terminator2".Localize(), 2.5f, 0.2f);
+			yield return PerformAction.Chat(this, "Chat.Terminator2".LocalizeWithChar(GameRun), 2.5f, 0.2f);
 			yield return new HealAction(this, this, Count1 / 2, HealType.Normal, 1f);
 			yield return new ApplyStatusEffectAction<Firepower>(this, 1);
 		}
 		else
 		{
-			yield return PerformAction.Chat(this, "Chat.Terminator3".Localize(), 2.5f, 0.2f);
+			yield return PerformAction.Chat(this, "Chat.Terminator3".LocalizeWithChar(GameRun), 2.5f, 0.2f);
 			yield return new HealAction(this, this, Count1, HealType.Normal, 1f);
 		}
 	}

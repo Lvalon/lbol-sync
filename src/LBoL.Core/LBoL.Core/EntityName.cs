@@ -8,6 +8,8 @@ public class EntityName : IFormattable
 
 	private readonly string _fallback;
 
+	public bool Colored { get; internal set; }
+
 	public EntityName(string qualifiedId, string fallback)
 	{
 		_qualifiedId = qualifiedId;
@@ -16,7 +18,19 @@ public class EntityName : IFormattable
 
 	public string ToString(string format)
 	{
-		return EntityNameTable.TryGet(_qualifiedId, format) ?? _fallback;
+		string text = EntityNameTable.TryGet(_qualifiedId, format) ?? _fallback;
+		if (!Colored)
+		{
+			return text;
+		}
+		return StringDecorator.GetEntityName(text);
+	}
+
+	internal EntityName WithColor()
+	{
+		EntityName entityName = (EntityName)MemberwiseClone();
+		entityName.Colored = true;
+		return entityName;
 	}
 
 	public override string ToString()

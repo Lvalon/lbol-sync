@@ -32,6 +32,9 @@ public abstract class Exhibit : GameEntity, INotifyActivating
 
 	public ExhibitConfig Config { get; private set; }
 
+	[UsedImplicitly]
+	public override EntityName SelfName => GetName().WithColor();
+
 	public override string Description
 	{
 		get
@@ -158,6 +161,8 @@ public abstract class Exhibit : GameEntity, INotifyActivating
 	}
 
 	public ExhibitLosableType LosableType => Config.LosableType;
+
+	public virtual bool CanLoseInBattle => true;
 
 	public bool IsSentinel => Config.IsSentinel;
 

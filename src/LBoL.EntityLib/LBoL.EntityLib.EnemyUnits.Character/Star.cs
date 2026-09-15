@@ -27,6 +27,6 @@ public sealed class Star : LightFairy
 		yield return PerformAction.Animation(this, "shoot3", 0.3f);
 		yield return new ApplyStatusEffectAction<LockedOn>(Battle.Player, Count1, null, null, null, 0f, startAutoDecreasing: false);
 		yield return PerformAction.Animation(Battle.Player, "Hit", 0.3f);
-		yield return PerformAction.Chat(this, "Chat.StarSpell".Localize(), 2.5f, 0.2f);
+		yield return PerformAction.Chat(this, "Chat.StarSpell".LocalizeWithChar(GameRun), 2.5f, 0.2f);
 	}
 }

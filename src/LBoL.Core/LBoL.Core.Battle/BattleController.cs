@@ -60,6 +60,8 @@ public class BattleController
 
 	private bool _forceWin;
 
+	private bool _escape;
+
 	private bool _isWaitingPlayerInput;
 
 	private BattleAction _playerInputAction;
@@ -158,7 +160,7 @@ public class BattleController
 	{
 		get
 		{
-			if (!_forceWin && !Player.IsDead)
+			if (!_forceWin && !_escape && !Player.IsDead)
 			{
 				return EnemyGroup.All((EnemyUnit e) => e.IsDead || e.IsEscaped || e.IsServant);
 			}
@@ -500,7 +502,7 @@ public class BattleController
 		}
 		list.Shuffle(GameRun.ShuffleRng);
 		list2.Shuffle(GameRun.ShuffleRng);
-		list3.Shuffle(gameRun.ShuffleRng);
+		list3.Shuffle(GameRun.ShuffleRng);
 		_drawZone.AddRange(list);
 		_drawZone.AddRange(list2);
 		_drawZone.AddRange(list3);
@@ -875,7 +877,7 @@ public class BattleController
 		return CancelCause.None;
 	}
 
-	internal CancelCause AddCardToHand(Card card, bool returning)
+	internal CancelCause AddCardToHand(Card card, bool dontSetInstanceId)
 	{
 		if (card.Zone != CardZone.None)
 		{
@@ -888,7 +890,7 @@ public class BattleController
 		}
 		_handZone.Add(card);
 		card.GameRun = GameRun;
-		if (!returning)
+		if (!dontSetInstanceId)
 		{
 			card.InstanceId = ++_cardInstanceId;
 		}
@@ -1011,10 +1013,6 @@ public class BattleController
 		{
 			React(new LoseTurnManaAction(ExtraTurnMana), null, ActionCause.TurnStart);
 		}
-		if (Player.Dolls.Count > 0)
-		{
-			React(new TriggerAllDollsPassiveAction(), null, ActionCause.TurnEnd);
-		}
 		int num = DrawCardCount;
 		if (Player.TurnCounter == 1)
 		{
@@ -1053,6 +1051,10 @@ public class BattleController
 		if (!BattleShouldEnd)
 		{
 			React(new LoseManaAction(BattleMana), null, ActionCause.TurnEnd);
+			if (Player.Dolls.Count > 0)
+			{
+				React(new TriggerAllDollsPassiveAction(), null, ActionCause.TurnEnd);
+			}
 			foreach (Card item in _handZone)
 			{
 				if (item.IsEthereal)
@@ -1127,7 +1129,7 @@ public class BattleController
 			{
 				continue;
 			}
-			if (target.HasStatusEffect<ExtraTurn>() || (target.HasStatusEffect<SuperExtraTurn>() && target.IsExtraTurn))
+			if (target.HasStatusEffect<ExtraTurn>() || (target.HasStatusEffect<SuperExtraTurn>() && !target.IsExtraTurn))
 			{
 				if (!statusEffect.Config.DurationDecreaseTiming.HasFlag(DurationDecreaseTiming.EndTurnForExtra))
 				{
@@ -1583,6 +1585,12 @@ public class BattleController
 		_isWaitingPlayerInput = false;
 	}
 
+	internal void PlayerEscape(int money)
+	{
+		_escape = true;
+		GameRun.CurrentStation.RewardsReplaceWithMoney = money;
+	}
+
 	internal void RecordCardUsage(Card card)
 	{
 		_turnCardUsageHistory.Add(card);
@@ -1814,7 +1822,7 @@ public class BattleController
 				yield return ResolveAction(new EndRoundAction());
 			}
 		}
-		if (!_forceWin && Player.IsAlive)
+		if (!_forceWin && !_escape && Player.IsAlive)
 		{
 			List<Unit> list = new List<Unit>();
 			foreach (EnemyUnit alife in EnemyGroup.Alives)
@@ -1857,6 +1865,11 @@ public class BattleController
 	public Card[] RollCardsWithoutManaLimit(CardWeightTable weightTable, int count, [MaybeNull] Predicate<CardConfig> filter = null)
 	{
 		return GameRun.RollCardsWithoutManaLimit(GameRun.BattleCardRng, weightTable, count, applyFactors: false, battleRolling: true, filter);
+	}
+
+	public Card RollTransformCard(CardWeightTable weightTable, [MaybeNull] Predicate<CardConfig> filter = null)
+	{
+		return GameRun.RollCards(GameRun.BattleTransformCardRng, weightTable, 1, applyFactors: false, battleRolling: true, filter).FirstOrDefault();
 	}
 
 	public bool CanAffordUs()

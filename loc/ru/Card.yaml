@@ -3,7 +3,7 @@ ReimuAttackW:
   Name: Метание талисманов
   FlavorText: Созданы для метания даже с закрытыми глазами.
 ReimuAttackR:
-  Name: Хакурэйский талисман
+  Name: Офуда Хакурэй
   Description: Наносит {Damage} урона.
   FlavorText: Тебе не нужно следить за движениями врага, если пули наводятся на него
     сами!
@@ -87,7 +87,7 @@ Changzhizhen:
   FlavorText: Его сила эквивалентна долгам Рэйму - с учётом процентов.
 TuimofuLuanwu:
   Description: Наносит {Damage} урона случайному врагу {Value1:plural one='% раз'
-    other='% раза'}.
+    few='% раза' other='% раз'}.
   Name: Бурный танец экзорцизма
   FlavorText: '"Похоже, ты осталась одна."'
 ShengtianKick:
@@ -391,7 +391,7 @@ SilverJump:
 GainKnife:
   Description: "В начале хода {PlayerName:g} добавляет {Value1:plural one='% |Метательный\
     \ нож|' other='% |Метательных ножа|'} в руку."
-  Name: Танец сверкающих мечей
+  Name: Танец сверкающих лезвий
   UpgradedDescription: "В начале хода {PlayerName:g} добавляет |Метательный нож| в\
     \ руку.\nДобавляет |{Value2:plural one='% Метательный нож' other='% Метательных\
     \ ножа'}| в руку."
@@ -536,11 +536,11 @@ HatateDiscard:
 GuijiZaoxingYuan:
   Description: "Даёт {Block} |Защиты|.\nНаносит {Damage} урона.\nЭта карта превратится\
     \ в другую |Скульптуру| до конца битвы."
-  Name: Навык скульптора - Круг
+  Name: Скульптура - Круг
 GuijiZaoxingFang:
   Description: "Наносит {Damage} урона {Value1:plural one='% раз' other='% раза'}.\n\
     Эта карта превратится в другую |Скульптуру| до конца битвы."
-  Name: Навык скульптора - Квадрат
+  Name: Скульптура - Квадрат
 WaterPrincess:
   Description: "Даёт {Shield} |Барьера|.\nДополнительно {Value1} |Барьера| за каждую\
     \ карту в руке. (Итого: {Special} |Барьера|)\n|Дебют|: Добавляет |Всплеск| в руку."
@@ -596,7 +596,7 @@ ShuimiUnderWater:
 GuijiZaoxingHu:
   Description: "Наносит {Damage} урона.\nВозьмите {Value1:plural one='% карту' other='%\
     \ карты'}.\nЭта карта превратится в другую |Скульптуру| до конца битвы."
-  Name: Навык скульптора - Дуга
+  Name: Скульптура - Дуга
 YonglinCard:
   Description: В конце хода {PlayerName:g} замешивает {Value1} |Фальшивую Луну| в
     колоду добора.
@@ -1373,7 +1373,7 @@ FangxiangHeal:
 FlanPlayAlone:
   Description: "Даёт {Value1} |Временной Огневой мощи|.\nСбросьте все карты с руки,\
     \ кроме |Атак|."
-  Name: Игра в одиночку
+  Name: Игра в одиночестве
   FlavorText: Do you girls not have internet?
 HekaHellRain:
   Description: В конце хода {PlayerName:g} наносит {Value1} урона всем врагам за каждую
@@ -1481,7 +1481,7 @@ ShuimuBlock:
 Panzi:
   Description: "Наносит {Damage} урона.\n|Когда берётся в руку|: Добавляет |копию|\
     \ этой карты в руку."
-  Name: Водяная тарелка
+  Name: Тарелка воды
 TiangouOrder:
   Name: Указ дайтэнгу
   Description: "Наносит {Damage} урона.\n{PlayerName} получает {Value1} |Защиты|,\
@@ -1506,7 +1506,7 @@ HuiyinRetain:
     |d:|Ограничение времени| {Mana}|"
 BaitianCard:
   Description: "Сбросьте все карты в руке и возьмите столько же карт."
-  Name: Переселение Хиэды
+  Name: Переселение Хиэда
   UpgradedDescription: Сбросьте все карты в руке и возьмите столько же карт.
   FlavorText: Приобретя электронное устройство хранения данных, мисс Хиэда-но Акю
     может тратить больше времени на вечерний чай.
@@ -1654,8 +1654,8 @@ RumiaBlock:
   Name: Уход в тень
   FlavorText: Если не видишь этого, то получаешь 0 урона.
 SatoriAttack:
-  Description: "Наносит {Damage} урона всем врагам.\n|Интуиция|: Даёт {Block} |Защиты|\
-    \ за врага с намерением атаки."
+  Description: "Наносит {Damage} урона всем врагам.\n|Интуиция|: Если кто-либо из\
+    \ врагов намерен атаковать, даёт {Block} |Защиты|."
   Name: Цветение сердца
   FlavorText: Хотя принцип отличен, это движение похоже на популярное во Внешнем мире
     "сделай сердце руками".
@@ -1677,7 +1677,7 @@ SweetPoison:
   Description: '|В конце хода|: получите {Value1} |Яда|.'
   FlavorText: Эйрин, Эйрин, помоги мне, Эйрин!
 Zhukeling:
-  Name: Приказ о выселении
+  Name: Запрет на приближение
   FlavorText: '"Теперь вы - нежеланный гость, обдумайте это хорошенько."'
 DoremyDuplicate:
   Description: Выберите карту из руки и добавьте {Value1:plural one='её |копию|' few='%
@@ -2089,8 +2089,8 @@ LeidiFriend:
   Name: Летти, воплощение зимы
   Description: '{FriendP}Накладывает |Холод| на случайного врага.'
   FlavorText: Пришла зима. Пришла зима. Снова боремся с зимой. Она снова возвращается.
-  ExtraDescription3: '{FriendU}Наносит {Damage} урона и накладывает |Холод| каждому
-    врагу.'
+  ExtraDescription3: '{FriendU}Наносит каждому врагу {Damage} урона и накладывает
+    на них |Холод|.'
 ShuihuoCard:
   Name: Сфера воды и пламени
   Description: "Наносит {Damage} урона.\nДаёт {Block} |Защиты|.\n|Когда оставляется|:\
@@ -2416,7 +2416,7 @@ MoreFriends:
 SummerParty:
   Description: "Даёт {Value1} |Ледяной брони|.\nКаждый |Товарищ| в руке получает {Value2:plural\
     \ one='% |Единство|' other='% |Единства|'}."
-  Name: Холодная вечеринка
+  Name: Чиловая вечеринка
 InstantFreeze:
   ExtraDescription1: "Накладывает |Холод| на всех врагов.\nЗакончите текущий ход и\
     \ сделайте |Доп. ход|.\n|d:Ограничение времени {Mana}.|"
@@ -2425,12 +2425,12 @@ InstantFreeze:
   Name: Мгновенная заморозка
 BestFriend:
   Description: "Выберите до {Value1} {Value1:plural one='карты |Товарища|' other='карт\
-    \ |Товарищей|'}. Повысьте {Value1:plural one='её' other='их'} |Единство| до максимального\
-    \ значения.\n|Переполнение|: Даёт {Mana}."
-  Name: Лучший друг
+    \ |Товарищей|'} в руке. Повысьте {Value1:plural one='её' other='их'} |Единство|\
+    \ до максимального значения.\n|Переполнение|: Даёт {Mana}."
+  Name: Лучшая подруга
   ExtraDescription1: "Выберите до {Value1} {Value1:plural one='карты |Товарища|' other='карт\
-    \ |Товарищей|'}. Повысьте {Value1:plural one='её' other='их'} |Единство| до максимального\
-    \ значения.\n|d:|Переполнение|: Даёт {Mana}.|"
+    \ |Товарищей|'} в руке. Повысьте {Value1:plural one='её' other='их'} |Единство|\
+    \ до максимального значения.\n|d:|Переполнение|: Даёт {Mana}.|"
 CirnoEcho:
   Description: Выберите {Value1} {Value1:plural one='карту' other='карты'} из стопки
     сброса и верните {Value1:plural one='её' other='их'} в руку. {Value1:plural one='Она
@@ -2524,7 +2524,7 @@ FairyOnIce:
   Description: "Добавьте {Value1} |{Value1:plural one='Ледяное крыло' other='Ледяных\
     \ крыла'}| на верх стопки добора.\nДаёт {Value2} |Уворота|. "
 ColdChain:
-  Name: Холодная логистика
+  Name: Холодильная цепочка поставок
   Description: Выберите до {Value1} {Value1:plural one='карты' other='карт'} из стопки
     добора и положите {Value1:plural one='её' other='их'} в руку.
   FlavorText: Свежие продукты с доставкой к вашей входной двери.
@@ -2608,8 +2608,9 @@ LeaveMoodGraze:
   Name: Запутывание
 FrozenOrb:
   Name: Ледяная сфера
-  Description: "Наносит {Damage} урона и накладывает |Холод| всем врагам.\nДобавляет\
-    \ {Value1} |{Value1:plural one='Ледяную пулю' other='Ледяные пули'}| в руку."
+  Description: "Наносит каждому врагу {Damage} урона и накладывает на них |Холод|.\n\
+    Добавляет {Value1} |{Value1:plural one='Ледяную пулю' other='Ледяные пули'}| в\
+    \ руку."
 ColdHearted:
   Name: Хладнокровие
   Description: "В этом ходу |Ледяные копья| наносят утроенный урон целям с |Холодом|.\n\
@@ -2755,9 +2756,9 @@ PeaceEndTurn:
   Description: "Выберите до {Value1} карт{Value1:plural one='ы' other=''} в руке.\
     \ |Оставьте| {Value1:plural one='её' other='их'} на этот ход.\nВойти в |Покой|.\n\
     Закончите ход."
-  UpgradedDescription: "Выберите {Value1} карт{Value1:plural one='у' other='ы'} из\
-    \ стопки сброса и верните их в руку. |Оставьте| {Value1:plural one='её' other='их'}\
-    \ в руке.\nВойти в |Покой|.\nЗакончите ход."
+  UpgradedDescription: "Выберите до {Value1} карт{Value1:plural one='у' other='ы'}\
+    \ из стопки сброса и верните {Value1:plural one='её' other='их'} в руку. |Оставьте|\
+    \ {Value1:plural one='её' other='их'} в руке.\nВойти в |Покой|.\nЗакончите ход."
 TheHermit:
   UpgradedDescription: "|Предсказать| {Scry} карт{Scry:plural one='у' few='ы' other=''}.\n\
     |Улучшить| верхнюю карту стопки добора.\nДаёт {Mana}.\n|В Фуге|: {SelfName} стоит\
@@ -2823,7 +2824,7 @@ GrazeFollowAttack:
 TheChariot:
   Name: 'Таро: Колесница'
   Description: "|Предскажите| {Scry} карты.\nВ начале следующего своего хода {PlayerName}\
-    \ войдёт в |Страсть| и возьмёт {Value1} карт{Value1:plural one='у' other='ы'}."
+    \ войдёт в |Страсть| и возьмёт {Value1} карт{Value1:plural one='у' few='ы' other=''}."
 CloseEye:
   Name: Закрытое сердце
   Description: "Даёт {Shield} |Барьера|.\nВ следующем своём ходу {PlayerName} не видит\
@@ -2881,8 +2882,8 @@ KoishiDna:
     \ этот эффект сейчас."
 TheFool:
   Name: 'Таро: Шут'
-  Description: "|Предсказать| {Scry} карт{Scry:plural one='у' few ='ы' other=''}.\n\
-    Разыграть верхнюю карту стопки добора."
+  Description: "|Предсказать| {Scry:plural one='% карту' two ='% карты' few ='% карты'\
+    \ many='% карт' other='% карт'}.\nРазыграть верхнюю карту стопки добора."
 FollowAttackFiller:
   Name: Динь-динь
   Description: Наносит {Damage} урона.
@@ -3112,11 +3113,10 @@ HuiyeMarblePhantasm:
   FlavorText: '"Лунная принцесса... Вам необязательно тратить способность на такие
     мелочи."'
 HuiyinRemove:
-  Description: "Выберите и удалите карту из колоды.\n{SelfName}, будучи сыграно, удаляется\
-    \ с поля боя и из колоды."
+  Description: "Выберите и удалите карту из колоды."
   Name: Пожирание истории
-  DetailText: "{SelfName} не может быть случайно создано в битве или копировано.\n\
-    Удалённая им карта пропадёт из колоды, но останется на поле боя в текущей битве."
+  DetailText: "Удалённая им карта пропадёт из колоды, но останется на поле боя в текущей\
+    \ битве."
   FlavorText: "\"У меня нет доверия к словам ёкаев.\nЯ сделаю так, чтобы эта ночь\
     \ никогда не случалась!\""
 YuetuYuyi:
@@ -3504,3 +3504,32 @@ StreetArt:
 SacrificeBlock:
   Name: Безжалостность
   Description: '{WIP} '
+TewiEscape:
+  FlavorText: '"Успех операции"'
+  Name: Современный мошенник
+  Description: "Сбегите из текущего боя. Награда за бой изменится на {Value1} <sprite=\"\
+    Point\" name=\"Gold\">.\nНельзя разыгрывать в битвах с боссами."
+YukariKill:
+  DetailText: Эффект мгновенного уничтожения применим к Трём Феям Света.
+  FlavorText: Однажды она перевелась в другую школу...
+  Name: Исчезновение Якумо Юкари
+  Description: "Мгновенно убивает выбранного обычного противника.\nЭлитному врагу\
+    \ или боссу же наносится {Value1} урона."
+RemiliaMidnight:
+  DetailText: Стоимость уменьшается на <sprite="ManaSprite" name="R"> с каждым пройденным
+    актом.
+  FlavorText: Ночное время принадлежит Ремилии.
+  Name: Королева Полуночи
+  Description: "Наносит {Damage} урона {Value1} раз, последний удар поражает всех\
+    \ врагов.\nБазовая стоимость уменьшается по мере прохождения сюжета."
+YonglinBurst:
+  Name: Пилюля "Сон бабочки"
+  FlavorText: Среди лекарств, производимых компанией Ёнглин, это средство действует
+    быстрее всего.
+  Description: "Атаки в этом раунде наносят двойной урон.\nВозьмите {Value1} карты,\
+    \ получите {Mana}.\n|Перерасход| {Value2}."
+MarisaShopTwnm:
+  Name: Кража
+  Description: Выберите не более 1 карты из набора продаваемых в магазине, чтобы добавить
+    её в колоду и в руку.
+  DetailText: '{SelfName} генерирует набор карт на выбор аналогично магазину Таканэ.'

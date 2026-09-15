@@ -16,6 +16,8 @@ public abstract class Station
 
 	private readonly WeakReference<Stage> _stage = new WeakReference<Stage>(null);
 
+	public int? RewardsReplaceWithMoney;
+
 	public GameRunController GameRun
 	{
 		get
@@ -116,16 +118,20 @@ public abstract class Station
 		{
 			Debug.LogError("GenerateEnemyRewards invoked while already has rewards");
 		}
-		int money = ((Act == 3) ? GameRun.GameRunEventRng.NextInt(GlobalConfig.EnemyStationMoneyHigh[0], GlobalConfig.EnemyStationMoneyHigh[1]) : GameRun.GameRunEventRng.NextInt(GlobalConfig.EnemyStationMoney[0], GlobalConfig.EnemyStationMoney[1]));
-		int money2 = GameRun.ModifyMoneyReward(money);
-		if (GameRun.ExtraExhibitReward != null)
+		if (RewardsReplaceWithMoney.HasValue)
 		{
-			AddRewards(StationReward.CreateMoney(money2), Stage.GetEnemyCardReward(), StationReward.CreateExhibit(GameRun.ExtraExhibitReward));
-			GameRun.ExtraExhibitReward = null;
+			AddReward(StationReward.CreateMoney(RewardsReplaceWithMoney.Value));
 		}
 		else
 		{
+			int money = ((Act == 3) ? GameRun.GameRunEventRng.NextInt(GlobalConfig.EnemyStationMoneyHigh[0], GlobalConfig.EnemyStationMoneyHigh[1]) : GameRun.GameRunEventRng.NextInt(GlobalConfig.EnemyStationMoney[0], GlobalConfig.EnemyStationMoney[1]));
+			int money2 = GameRun.ModifyMoneyReward(money);
 			AddRewards(StationReward.CreateMoney(money2), Stage.GetEnemyCardReward());
+		}
+		if (GameRun.ExtraExhibitReward != null)
+		{
+			AddReward(StationReward.CreateExhibit(GameRun.ExtraExhibitReward));
+			GameRun.ExtraExhibitReward = null;
 		}
 		GameRun.StationRewardGenerating.Execute(new StationEventArgs
 		{
@@ -141,9 +147,16 @@ public abstract class Station
 		{
 			Debug.LogError("GenerateEliteEnemyRewards invoked while already has rewards");
 		}
-		int money = GameRun.GameRunEventRng.NextInt(GlobalConfig.EliteStationMoney[0], GlobalConfig.EliteStationMoney[1]);
-		int money2 = GameRun.ModifyMoneyReward(money);
-		AddRewards(StationReward.CreateMoney(money2), Stage.GetEliteEnemyCardReward(), StationReward.CreateExhibit(Stage.GetEliteEnemyExhibit()));
+		if (RewardsReplaceWithMoney.HasValue)
+		{
+			AddReward(StationReward.CreateMoney(RewardsReplaceWithMoney.Value));
+		}
+		else
+		{
+			int money = GameRun.GameRunEventRng.NextInt(GlobalConfig.EliteStationMoney[0], GlobalConfig.EliteStationMoney[1]);
+			int money2 = GameRun.ModifyMoneyReward(money);
+			AddRewards(StationReward.CreateMoney(money2), Stage.GetEliteEnemyCardReward(), StationReward.CreateExhibit(Stage.GetEliteEnemyExhibit()));
+		}
 		GameRun.StationRewardGenerating.Execute(new StationEventArgs
 		{
 			Station = this,

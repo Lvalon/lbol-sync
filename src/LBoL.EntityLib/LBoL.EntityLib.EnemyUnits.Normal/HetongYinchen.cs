@@ -53,7 +53,7 @@ public sealed class HetongYinchen : EnemyUnit
 		_chatFlag = !_chatFlag;
 		string text = "Chat.HetongYinchen";
 		text = ((!_chatFlag) ? (text + 2) : (text + 1));
-		string content = string.Format(text.Localize(), ("Chat." + unit.Id).Localize());
+		string content = string.Format(text.LocalizeWithChar(GameRun), ("Chat." + unit.Id).Localize());
 		yield return PerformAction.Chat(this, content, 3f);
 		if (AllAliveEnemies.Count((EnemyUnit e) => e is Drone) == 0)
 		{

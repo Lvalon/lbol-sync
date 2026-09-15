@@ -32,7 +32,7 @@ public sealed class FrostGarden : Card
 		{
 			yield return item;
 		}
-		if (IsUpgraded)
+		if (!Battle.BattleShouldEnd && IsUpgraded)
 		{
 			yield return BuffAction<NextTurnColdAll>(1);
 		}

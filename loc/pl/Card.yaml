@@ -1,6 +1,6 @@
 Misfortune:
-  Name: Niefortunny
-  Description: '|Na Końcu Tury|: Strać {Value1:plural one=''% punkt'' few=''% punkty''
+  Name: Fatum
+  Description: '|Na końcu tury|: Strać {Value1:plural one=''% punkt'' few=''% punkty''
     many=''% punktów''} życia za każde posiadane 100 <sprite="Point" name="Gold">.'
   FlavorText: '"Twoje nieszczęścia biorą się z tych doczesnych dóbr."'
 ReimuBlockW:
@@ -22,15 +22,15 @@ ReimuBlockR:
 YaoguaiBuster:
   Name: Pogromczyni Youkai
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}\
-    \ {Value1:plural one='% raz' other='% razy'}.\nNałóż {Value2} |Osłabienia|."
+    \ {Value1:plural one='% raz' other='% razy'}.\nNałóż {Value2} |Bezsilności|."
   FlavorText: Nie dość, że możesz sprowadzić youkaia do płaczu dwa razy tą kartą,
     to po ulepszeniu możesz to zrobić trzeci raz!
 DoubleJiejie:
   Name: Podwójna Bariera
   FlavorText: Weź dwa lustra a zobaczysz nieskończoną pętlę.
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\n\
-    Jeżeli {PlayerName} ma |Barierę|, to zadaj {Value1:plural one='% raz' few='% razy'\
-    \ many='% razy'} więcej obrażeń."
+    Jeśli {PlayerName} ma |Barierę|, zamiast tego zadaj tyle obrażeń {Value1:plural\
+    \ one='% raz' few='% razy' many='% razy'}."
 Fengmozhen:
   Name: Igła Perswazji
   Description: Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.
@@ -90,12 +90,12 @@ YinyangBaoyu:
 ZhujiThreeGod:
   Name: Trzej Bogowie Sumiyoshi
   Description: "Dobierz {Value1:plural one='% kartę' few='% karty' many='% kart'}.\n\
-    Zyskaj {Value2} |Tymczasowej Mocy| za każdą kartę ataku i {Value2} |Tymczasowej\
-    \ Duchowości| za każdą kartę obrony wyciągniętą w ten sposób."
+    Zyskaj {Value2} |Tymczasowej Mocy| za każdą kartę Ataku i {Value2} |Tymczasowej\
+    \ Uduchowienia| za każdą kartę Obrony dobraną w ten sposób."
   FlavorText: Najwyraźniej nie da się przyzwać Bogów Umiejętności ani Zdolności.
 OverJingjie:
   Name: Ponad Rzeczywistość
-  Description: Wybierz jedną z {Value1} losowych kart aby dodać do ręki. Ona |tymczasowo
+  Description: Wybierz jedną z {Value1} losowych kart, aby dodać do ręki. Ona |tymczasowo
     kosztuje| {Mana}.
   FlavorText: Oby nie było tu żadnych Punktów Wyrwy Wymiaru ani Gwiazd Nawigacyjnych.
 SmallPanding:
@@ -113,11 +113,11 @@ Zhuizongfu:
 FengyinYaomo:
   Name: Krąg Zgładzający Smoki
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\n\
-    Nałóż {Value1} |Osłabienia| i |Wrażliwości|."
+    Nałóż {Value1} |Bezsilności| i |Wrażliwości|."
   FlavorText: 'Cel: Yachie Kicchou, Kraków, Walia…'
 ReimuWeiyan:
   Name: Prawdziwa Majestatyczność
-  Description: Nałóż {Value1} |Osłabienia| na wszystkich wrogów.
+  Description: Nałóż {Value1} |Bezsilności| na wszystkich wrogów.
   FlavorText: Podróbka jej Wysokości popija sobie czarną herbatę w domu.
 DanmuDuijue:
   Name: Pojedynek na Karty Zaklęć
@@ -170,7 +170,7 @@ JiejieAttack:
 YakongDianxue:
   Name: Punkt Wyrwy Wymiaru
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\n\
-    Gdy {PlayerName} straci buffa, zwróć tę kartę ze stosu zrzutek do ręki."
+    Gdy {PlayerName} straci wzmocnienie, zwróć tę kartę ze stosu odrzuconych do ręki."
   FlavorText: Dźgnięcie w plecy!
 HuojianSaoba:
   Description: "Zyskaj {Value1:plural one='% |Unik|' few='% |Uniki|' many='% |Uników|'}.\n\
@@ -199,7 +199,7 @@ YinyangXueyin:
 EvilTuiZhi:
   Name: Eksterminacja Zła
   Description: "W tej turze, {Value1:plural one='następna % karta' few='następne %\
-    \ karty' many='następne % kart'} ataku {Value1:plural one='zostanie zagrana' few='zostaną\
+    \ karty' many='następne % kart'} Ataku {Value1:plural one='zostanie zagrana' few='zostaną\
     \ zagrane' many='zostanie zagranych'} dwukrotnie."
   FlavorText: Jedna z fajniejszych rzeczy, które można robić w Gensoukyou.
 TaijiLiangyi:
@@ -229,13 +229,13 @@ ChuanyueJiejie:
   FlavorText: "\"Nie zagrałaś jeszcze 'Przerwy Szczęściary'? No to zachowam to na\
     \ później.\""
 HuanxiangTouying:
-  Name: Podążaj
-  Description: "Zyskaj {Mana}.\nWybierz jedną z {Value1} losowych kart. Ma ona |Wygnanie|\
-    \ oraz |Eteryczność|.\nTe karty kosztują odpowiednio 1, 2 i 3."
-  UpgradedDescription: "Zyskaj {Mana}.\nWybierz jedną z {Value1} losowych kart. Ma\
-    \ ona |Wygnanie| oraz |Eteryczność|.\nTe karty kosztują odpowiednio 1, 2, 3, 4\
-    \ i 5."
-  FlavorText: '"---Rozpoczynamy projekcję!"'
+  Name: Magia Projekcji
+  Description: "Zyskaj {Mana}.\nWybierz 1 z {Value1} losowych kart. Ma ona |Wygnanie|\
+    \ oraz |Eteryczność|.\nKoszt tych kart to odpowiednio: 1, 2 i 3."
+  UpgradedDescription: "Zyskaj {Mana}.\nWybierz 1 z {Value1} losowych kart. Ma ona\
+    \ |Wygnanie| oraz |Eteryczność|.\nKoszt tych kart to odpowiednio: 1, 2, 3, 4 i\
+    \ 5."
+  FlavorText: '"---Trace On!"'
 OutInGap:
   Name: Łamanie Granic
   Description: "Wybierz 1 z {Value1} |p:całkowicie losowych| kart aby dodać do ręki.\
@@ -255,7 +255,7 @@ Jiangshen:
     \ ręki."
   FlavorText: "\"Modlę się do bogów o ztopdeckowanie 'Łamanie Granic' ——\""
 HuijuQiankun:
-  Name: Zgromadzenie Yin-Yanga
+  Name: Zgromadzenie Yin-Yang
   Description: "|Wygnaj| wszystkie karty w ręce.\nNastępnie dodaj |Kulę Yin-Yang|\
     \ do ręki. Zadaje ona o {Value1} więcej obrażeń za każdą kartę wygnaną tym sposobem."
   UpgradedDescription: "|Wygnaj| wszystkie karty w ręce.\nNastępnie dodaj |Kulę Yin-Yang|\
@@ -315,7 +315,7 @@ AutoQumobang:
   FlavorText: '"Automatyczne Goheie zastępują pracę kapląnek." — Gazeta Bunbunmaru,
     Sekcja Ekonomiczna'
 GapLady:
-  Name: Panna Szpar
+  Name: Panna Wyrw
   Description: "Strać {Value1:plural one='% punkt' few='% punkty' many='% punktów'}\
     \ życia.\nZyskaj {Mana}.\nDobierz {Value2:plural one='% kartę' few='% karty' many='%\
     \ kart'}."
@@ -413,7 +413,7 @@ AsteroidBelt:
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}\
     \ {Value1:plural one='% raz' other='% razy'}.\nJeżeli ostatnia zagrana karta była\
     \ czerwona, Zyskaj {Value2} |Ładunku|."
-  FlavorText: Mini-Hakkero w użytku Nie patrzyć w laser.
+  FlavorText: Mini-Hakkero w użytku. Nie patrzyć w stronę wiązki.
 JinjiBlock:
   Name: Awaryjna Obrona
   Description: Zyskaj {Block} |Bloku|.
@@ -425,7 +425,8 @@ Alioth:
 ScryAttack:
   Name: Gwiazda Nawigacyjna
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\n\
-    Gdy {PlayerName} zrobi |Przewidzenie|, zwróć tę kartę ze stosu zrzutek do ręki."
+    Gdy {PlayerName} zrobi |Przewidzenie|, zwróć tę kartę ze stosu odrzuconych do\
+    \ ręki."
   FlavorText: Umiejętność znalezienia Wielkiego Wozu na nocnym niebie została stracona
     w świecie zewnętrznym.
 NightSeeStar:
@@ -472,12 +473,12 @@ LearnAstrology:
   FlavorText: '"Dlaczego ona ciągle chce patrzeć na gwiazdy zamiast na mnie?"'
 ReverseJiejie:
   Name: Odwrotna Bariera
-  Description: Gdy {PlayerName} straci buffa, zyskaj {Value1} |Bariery|.
+  Description: Gdy {PlayerName} straci wzmocnienie, zyskaj {Value1} |Bariery|.
   FlavorText: Szczęście i pech to dwie strony tej samej monety.
 Changzhizhen:
   Name: Stała Bariera
   Description: "|Na końcu tury:| Zadaj {Value1:plural one='% obrażenie' few='% obrażenia'\
-    \ many='% obrażeń'} losowemu wrogowi.\n|Gdy w ręce:| Gdy {PlayerName} straci buffa,\
+    \ many='% obrażeń'} losowemu wrogowi.\n|Gdy w ręce:| Gdy {PlayerName} straci wzmocnienie,\
     \ zwiększ obrażenia tej karty o {Value2} na czas walki."
   DetailText: Zagranie {SelfName:g} nie ma innych efektów niż jej |Wygnanie|.
   FlavorText: Jej siła jest równa długom Reimu, z odsetkami.
@@ -510,7 +511,7 @@ RunAway:
     \ |tymczasowo kosztują| o {Mana} mniej.\nZyskaj {Value1:plural one='% |Unik|'\
     \ few='% |Uniki|' many='% |Uników|'}.\nDobierz {Value2:plural one='% kartę' few='%\
     \ karty' many='% kart'}."
-  Name: Odwrót
+  Name: Strategiczny Odwrót
   Description: "Odrzuć wszystkie karty w ręce. Karty odrzucone w ten sposób |tymczasowo\
     \ kosztują| o {Mana} mniej.\nZyskaj {Value1:plural one='% |Unik|' few='% |Uniki|'\
     \ many='% |Uników|'}."
@@ -520,17 +521,17 @@ RunAway:
 ExilePotion:
   Name: Utylizacja Odpadów
   Description: Wygnaj maksymalnie {Value1:plural one='% kartę' few='% karty' many='%
-    kart'} z ręki. Dodaj tyle samo |Niestabilnych Mikstur| do stosu zrzutek.
+    kart'} z ręki. Dodaj tyle samo |Niestabilnych Mikstur| do stosu odrzuconych.
   UpgradedDescription: Wybierz do {Value1:plural one='% karty' few='% kart' many='%
-    kart'} w ręce oraz stosach doboru i zrzutek do |Wygnania|. Dodaj tyle samo |Niestabilnych
-    Mikstur| do stosu zrzutek.
+    kart'} w ręce oraz stosach doboru i odrzuconych. |Wygnaj| je. Dodaj tyle samo
+    |Niestabilnych Mikstur| do stosu odrzuconych.
   FlavorText: '"Mnisi muszą się pozbyć wszystkich swoich dóbr doczesnych. No, to będzie
     pikuś. One nawet nie są moje."'
 PotionJungle:
   Name: Fluorescencyjny Las
   Description: Na końcu tury {PlayerName:g} dodaj {Value1:plural one='|% Niestabilną
     Miksturę|' few='|% Niestabilne Mikstury|' many='|% Niestabilnych Mikstur|'} do
-    stosu zrzutek.
+    stosu odrzuconych.
   FlavorText: Używanie eksplodujących mikstur nawozi ich surowe składniki, tak zamykając
     cykl magicznej energii.
 AccuracyLaser:
@@ -563,8 +564,8 @@ ThrowBigStar:
     \ wszystkim wrogom.\n|Załaduj {Value2}|: Zadaj tyle obrażeń wszystkim wrogom jeszcze\
     \ raz."
   FlavorText: "\"Dziękujemy z słuchanie Abandoned Railway Station. W tym miesiącu,\
-    \ 'ThrowingSta' przez Marisę Kirisame po raz kolejny znajduje się na szczycie\
-    \ listy muzyki pop w Gensoukyou...\""
+    \ 'ThrowingSta' w wykonaniu Marisy Kirisame po raz kolejny znajduje się na szczycie\
+    \ listy muzyki pop w Gensokyo...\""
 FireUpBagualu:
   Name: Rozpal Ogień
   Description: "Zyskaj {Value1} |Ładunku|.\nZyskaj {Value2} |Mocy|. |Zryw| ma wpływ\
@@ -573,7 +574,7 @@ MixAndShake:
   Name: Mikstura Fajerwerków
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}\
     \ wszystkim wrogom.\nZwiększ obrażenia tej karty o {Value1} za każdą |Niestabilną\
-    \ Miksturę| w stosach doboru i zrzutek."
+    \ Miksturę| w stosach doboru i odrzuconych."
   FlavorText: Przed otwieraniem nie potrząsywaj.
 WizardStudy:
   Name: Przewrotnica Magii
@@ -587,11 +588,11 @@ PotionDefense:
   Name: Gwiaździsty Lot
 UpgradePotion:
   Description: "Dodaj {Value2:plural one='|% Niestabilną Miksturę|' few='|% Niestabilne\
-    \ Mikstury|' many='|% Niestabilnych Mikstur|'} do stosu zrzutek.\nZwiększ obrażenia\
-    \ |Niestabilnych Mikstur| o {Value1}."
+    \ Mikstury|' many='|% Niestabilnych Mikstur|'} do stosu odrzuconych.\nZwiększ\
+    \ obrażenia |Niestabilnych Mikstur| o {Value1}."
   Name: Udoskonalenie Eliksiru
   UpgradedDescription: "Dodaj {Value2:plural one='|% Niestabilną Miksturę|' few='|%\
-    \ Niestabilne Mikstury|' many='|% Niestabilnych Mikstur|'} do stosu zrzutek.\n\
+    \ Niestabilne Mikstury|' many='|% Niestabilnych Mikstur|'} do stosu odrzuconych.\n\
     Zwiększ obrażenia |Niestabilnych Mikstur| o {Value1}.\nNa końcu tury {PlayerName:g}\
     \ zwiększ obrażenia wszystkich |Niestabilnych Mikstur| o {Value1}."
   FlavorText: '"Podgrzewanie, destylowanie, reagowanie, katalizowanie, lepiej się
@@ -638,15 +639,15 @@ FinalSpark:
     \ wszystkim wrogom.\n|Nadmiar|: Zyskaj {Mana}."
   UpgradedDescription: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='%\
     \ obrażeń'} wszystkim wrogom.\nGdy {PlayerName} wejdzie w stan |Zrywu|, zwróć\
-    \ tę kartę ze stosu zrzutek do ręki.\n|Nadmiar|: Zyskaj {Mana}."
+    \ tę kartę ze stosu odrzuconych do ręki.\n|Nadmiar|: Zyskaj {Mana}."
   FlavorText: '"Danmaku jest całe o mocy!"'
   ExtraDescription1: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='%\
     \ obrażeń'} wszystkim wrogom.\n|d:Nadmiar: Zyskaj {Mana}.|"
   UpgradedExtraDescription1: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia'\
     \ many='% obrażeń'} wszystkim wrogom.\nGdy {PlayerName} wejdzie w stan |Zrywu|,\
-    \ zwróć tę kartę ze stosu zrzutek do ręki.\n|d:Nadmiar: Zyskaj {Mana}.|"
+    \ zwróć tę kartę ze stosu odrzuconych do ręki.\n|d:Nadmiar: Zyskaj {Mana}.|"
 HuoliQuankai:
-  Name: Na Całego
+  Name: Bez Limitu
   Description: "Podczas stanu |Zrywu|, |Ataki| {PlayerName:g} zadawają potrójne obrażenia\
     \ zamiast podwójnych.\nZyskaj {Value1} |Ładunku|."
   UpgradedDescription: "Podczas stanu |Zrywu|, |Ataki| {PlayerName:g} zadawają potrójne\
@@ -727,7 +728,7 @@ SakuyaTea:
 SilverJump:
   Description: "Nałóż {Value1} |Wrażliwości|.\nDodaj po {Value2:plural one='% |Sztylecie\
     \ do Rzucania|' few='% |Sztylety do Rzucania|' many='% |Sztyletów do Rzucania|}\
-    \ do stosów doboru i zrzutek."
+    \ do stosów doboru i odrzuconych."
   Name: Sztylet Damoklesa
 GainKnife:
   Description: Na początku tury {PlayerName:g} dodaj {Value1:plural one='% |Sztylet
@@ -799,10 +800,10 @@ SakuyaTwiceAttack:
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}\
     \ wszystkim wrogom {Value1:plural one='% raz' other='% razy'}.\nDodaj {Value2:plural\
     \ one='% |Sztylet do Rzucania|' few='% |Sztylety do Rzucania|' many='% |Sztyletów\
-    \ do Rzucania|} do stosu zrzutek."
+    \ do Rzucania|} do stosu odrzuconych."
 SakuyaWeak:
   Name: Stłamszenie Czasowe
-  Description: "Nałóż {Value1} |Osłabienia|.\nZyskaj {Mana}."
+  Description: "Nałóż {Value1} |Bezsilności|.\nZyskaj {Mana}."
   FlavorText: Spowalnianie czasu może zostać użyty do obrony przeciw danmaku, a także
     do utrzymania świeżości składników.
 DefenseDraw:
@@ -829,13 +830,13 @@ SilverBullet:
   Name: Srebrne Narzędzie
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}\
     \ wszystkim wrogom.\nZyskaj {Block} |Bloku|. Zyskaj o {Value1} więcej |Bloku|\
-    \ za każdy |Sztylet do Rzucania| w ręce oraz stosach doboru i zrzutek. (Ilość\
+    \ za każdy |Sztylet do Rzucania| w ręce oraz stosach doboru i odrzuconych. (Ilość\
     \ |Sztyletów do Rzucania|: {KnifeCount})"
   FlavorText: Mogą wykreować przepiękne wzory na ubraniach wrogów, a nawet na ich
     samych.
   NonbattleDescription: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia'\
     \ many='% obrażeń'} wszystkim wrogom.\nZyskaj {Block} |Bloku|. Zyskaj o {Value1}\
-    \ więcej |Bloku| za każdy |Sztylet do Rzucania| w ręce oraz stosach doboru i zrzutek."
+    \ więcej |Bloku| za każdy |Sztylet do Rzucania| w ręce oraz stosach doboru i odrzuconych."
 SakuyaSleep:
   Name: Krótka Przerwa
   Description: "Dodaj |Światłość| do ręki.\nZakończ turę {PlayerName:g}."
@@ -847,7 +848,7 @@ SakuyaDefenseRetain:
     \ tury {PlayerName:g}."
 BladePower:
   Name: Olśniewający Pęd
-  Description: "Gdy zostanie zagrany |Sztylet do Rzucania|, dodaj losową kartę ataku\
+  Description: "Gdy zostanie zagrany |Sztylet do Rzucania|, dodaj losową kartę Ataku\
     \ do ręki. Ona |Tymczasowo Kosztuje| {Mana} oraz ma |Wygnanie| i |Eteryczność|.\n\
     Dodaj {Value1:plural one='% |Sztylet do Rzucania|' few='% |Sztylety do Rzucania|'\
     \ many='% |Sztyletów do Rzucania|} do ręki."
@@ -895,9 +896,9 @@ PerfectServant:
     \ wydane <sprite=\"ManaSprite\" name=\"U\">|: Na początku następnej tury {PlayerName:g},\
     \ zyskaj {Mana} oraz dobierz dodatkową kartę."
 SakuyaKiller:
-  Description: Na końcu tury {PlayerName:g} i gdy zostanie pokonany przeciwnik dodaj
-    {Value1:plural one='% |Sztylet do Rzucania|' few='% |Sztylety do Rzucania|' many='%
-    |Sztyletów do Rzucania|} do stosu doboru.
+  Description: Na końcu tury {PlayerName:g} i gdy zostanie pokonany wróg, dodaj {Value1:plural
+    one='% |Sztylet do Rzucania|' few='% |Sztylety do Rzucania|' many='% |Sztyletów
+    do Rzucania|} do stosu doboru.
   Name: Rozpruwacz we Mgle
 ShengquanZaiwo:
   Name: Poker Królewski
@@ -926,17 +927,17 @@ SakuyaShop:
 LoyalMaid:
   Name: Lojalna Służąca
   Description: "Zyskaj {Shield} |Bariery|.\nNa początku każdej Dodatkowej Tury zwróć\
-    \ tę kartę ze stosu zrzutek do ręki. Ona |tymczasowo kosztuje| {Mana}."
+    \ tę kartę ze stosu odrzuconych do ręki. Ona |tymczasowo kosztuje| {Mana}."
 SilverBlade:
   Name: Srebrny Wymiar
-  Description: Gdy zostanie użyta karta ataku, zyskaj {Value1:plural one='% punkt'
+  Description: Gdy zostanie użyta karta Ataku, zyskaj {Value1:plural one='% punkt'
     few='% punkty' many='% punktów'} |Bariery|.
   FlavorText: Pani Sakuyo, proszę mnie zabierz do Złotego Wymiaru.
 KnifeHell:
   Name: Srebrna Elegancja
   Description: "Dodaj {Value1:plural one='% |Sztylet do Rzucania|' few='% |Sztylety\
     \ do Rzucania|' many='% |Sztyletów do Rzucania|} do ręki.\nUlepsz wszystkie |Sztylety\
-    \ do Rzucania| w ręce oraz stosach doboru i zrzutek."
+    \ do Rzucania| w ręce oraz stosach doboru i odrzuconych."
 BackOfKnife:
   Name: Moje Ostrze Powraca
   Description: "Usuń wszystkie |Wygnane Sztylety do Rzucania| z walki.\nNastępnie\
@@ -989,8 +990,8 @@ DropToKnife:
     srebro jest prawie takie same.
 BackToFuture:
   Name: Powrót do Przyszłości
-  Description: "Zamień stosy doboru i zrzutek miejscami.\nDobierz {Value1:plural one='%\
-    \ kartę' few='% karty' many='% kart'}."
+  Description: "Zamień stosy doboru i odrzuconych miejscami.\nDobierz {Value1:plural\
+    \ one='% kartę' few='% karty' many='% kart'}."
   FlavorText: Drogi? Tam, gdzie zmierzamy, nie potrzebujemy dróg.
 EvilMaid:
   Name: Pokojówka Diabła
@@ -1024,7 +1025,7 @@ YunyouShengdi:
 NazrinBaota:
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}\
     \ wszystkim wrogom.\n|Ulepsz| {Value1:plural one='% losową kartę' few='% losowe\
-    \ karty' many='% losowych kart'} w ręce. Priorytetyzuje karty ataku."
+    \ karty' many='% losowych kart'} w ręce. Priorytetyzuje karty Ataku."
   FlavorText: "\"Nie używaj świateł długich w tunelu!\"\n- Kurodani Yamame"
   Name: Wzrok Pagody
 HuashanQingjing:
@@ -1034,13 +1035,13 @@ HuashanQingjing:
   FlavorText: Kasen mieszka w miejscu wolnym od nieczystości, gdzie musi dzielić salonu
     z współlokatorami.
 BailianNingshen:
-  Description: Wybierz jedną z {Value1} losowych pospolitych kart aby dodać do ręki.
+  Description: Wybierz jedną z {Value1} losowych pospolitych kart, aby dodać do ręki.
     Ona |tymczasowo kosztuje| {Mana} i ma |Wygnanie| oraz |Eteryczność|.
-  ExtraDescription1: "Wybierz jedną z {Value1} losowych pospolitych kart aby dodać\
+  ExtraDescription1: "Wybierz jedną z {Value1} losowych pospolitych kart, aby dodać\
     \ do ręki. Ona |tymczasowo kosztuje| {Mana} i ma |Wygnanie| oraz |Eteryczność|.\n\
     |d:Debiut: Dodaj Światłość do ręki.|"
   Name: Medytacja
-  UpgradedDescription: "Wybierz jedną z {Value1} losowych pospolitych kart aby dodać\
+  UpgradedDescription: "Wybierz jedną z {Value1} losowych pospolitych kart, aby dodać\
     \ do ręki. Ona |tymczasowo kosztuje| {Mana} i ma |Wygnanie| oraz |Eteryczność|.\n\
     |Debiut|: Dodaj |Światłość| do ręki."
   FlavorText: Krótkie filmiki z serii "Głos Myorenji" Panny Byakuren są popularne
@@ -1092,13 +1093,13 @@ RingoJinghua:
     \ z ręki.\nZyskaj {Value2} <sprite=\"Point\" name=\"Power\">."
   FlavorText: Ta operacja została nazwana "Projektem Narzędności Ziem".
   UpgradedDescription: "|Wygnaj| do {Value1:plural one='% karty' other='% kart'} obecnych\
-    \ w ręce oraz stosach doboru i zrzutek.\nZyskaj {Value2} <sprite=\"Point\" name=\"\
-    Power\">."
+    \ w ręce oraz stosach doboru i odrzuconych.\nZyskaj {Value2} <sprite=\"Point\"\
+    \ name=\"Power\">."
 ShenziUpgradeAll:
   Name: Apoteoza
   Description: '|Ulepsz| wszystkie karty na czas walki.'
-  FlavorText: Pustelnicy, którzy spotykają się z Yukari Yakumo w Wyrwie, mogą jedynie
-    Pić Herbatę.
+  FlavorText: Pustelnicy, którzy spotykają się z Yukari Yakumo w Wyrwach, mogą jedynie
+    poczęstować się herbatą.
 GuijiZaoxingFang:
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}\
     \ {Value1:plural one='% raz' other='% razy'}.\nTa karta zamienia się w inną |e:Rzeźbę|\
@@ -1205,7 +1206,7 @@ BailianPower:
   FlavorText: Pisma mówią o BMI oraz o budowaniu mięśni.
 ShenziWake:
   Name: Zmartwychwstanie Świętego
-  Description: Wybierz jedną z {Value1} losowych kart o całkowitym koszcie X+1 aby
+  Description: Wybierz jedną z {Value1} losowych kart o całkowitym koszcie X+1, aby
     dodać do ręki. Ona |tymczasowo kosztuje| {Mana} i ma |Wygnanie| oraz |Eteryczność|.
 YuetuInvincible:
   Name: Spadający Królik Księżyca
@@ -1262,18 +1263,18 @@ Shadow:
   FlavorText: '"Gdybym tylko nie spotkała Rumii, to bym mogła znieść jasne światła."'
 YuyukoDebuff:
   Name: Bezwieczny Sen
-  Description: Nałóż {Value1} |Osłabienia| i |Wrażliwości|.
+  Description: Nałóż {Value1} |Bezsilności| i |Wrażliwości|.
   FlavorText: Ludzie ze Świata Zewnętrznego raczej bardziej by się bali "Bezsmukłego
     Snu".
 RumiaBlock:
-  Name: Przyćmienie
+  Name: Zasłona Ciemności
   Description: "Zyskaj {Block} |Bloku|.\nDodaj {Value1:plural one='% |Cień|' few='%\
-    \ |Cienie|' many='% |Cienie|'} do ręki."
+    \ |Cienie|' many='% |Cieni|'} do ręki."
   FlavorText: Jeśli tego nie widziałam, to otrzymałam 0 obrażeń.
 SatoriMemory:
   Name: Głębokie Wspomnienia
-  Description: "Wybierz jedną z {Value1} losowych kart ze stosu zrzutek, aby zwrócić\
-    \ do ręki.\n|Instynkt:| Ona |Tymczasowo Kosztuje| {Mana}."
+  Description: "Wybierz jedną z {Value1} losowych kart ze stosu odrzuconych, aby wróciła\
+    \ ona do ręki.\n|Instynkt:| Ona |Tymczasowo Kosztuje| {Mana}."
   FlavorText: '"Jakie było hasło do tej strony?"'
 BlackHorseZui:
   Name: Grzech Czarnego Konia
@@ -1283,7 +1284,7 @@ BlackHorseZui:
   FlavorText: '"Tym danmaku jest... mandat za prędkość?!"'
 BailianBlack:
   Name: Otworzyć się na Mrok
-  Description: "Wszystkie karty |Obrony|, |Umiejętności| oraz |Statusu| mają |Wygnanie|.\
+  Description: "Wszystkie karty |Obrony|, |Biegłości| oraz |Statusu| mają |Wygnanie|.\
     \ Ich koszt jest zredukowany do {Mana}."
   FlavorText: Studiowałam sztuki youkai, ale Budda został w moim sercu. Jeżeli świat
     miałby podążać za moimi nauczaniami, to zostanie on skazany na drogę do piekła.
@@ -1330,13 +1331,13 @@ HuiyeMana:
   Name: Bajka Zbieracza Bambusu
   FlavorText: Ta rymowanka opowiada bajki o lśniących grzesznikach.
 ReadBook:
-  Description: "Zyskaj {Block} |Bloku|.\n|Debut|: Wybierz jedną z {Value1} niebieskich\
-    \ bądź białych kart aby dodać do ręki."
-  Name: Badania nad Youkai
-  ExtraDescription1: "Zyskaj {Block} |Bloku|.\n|d:Debut: Wybierz jedną z {Value1}\
-    \ niebieskich bądź białych kart aby dodać do ręki.|"
-  FlavorText: W poprzednim corocznym sprawozdaniu Suzunaan, liczba książek wypożyczonych
-    przez Tokiko była najwyższa wśród dzieci.
+  Description: "Zyskaj {Block} |Bloku|.\n|Debiut|: Wybierz 1 z {Value1} niebieskich\
+    \ bądź białych kart, aby dodać do ręki."
+  Name: Biblioteczka Youkai
+  ExtraDescription1: "Zyskaj {Block} |Bloku|.\n|d:Debiut: Wybierz 1 z {Value1} niebieskich\
+    \ bądź białych kart, aby dodać do ręki.|"
+  FlavorText: W zeszłorocznym sprawozdaniu Suzunaan, liczba książek wypożyczonych
+    przez Tokiko była najwyższa ze wszystkich dzieci.
 TiangouOrder:
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\n\
     Gdy wybrany wróg otrzyma obrażenia od ataków, {PlayerName} zyskuje {Value1} |Bloku|."
@@ -1346,13 +1347,12 @@ TiangouOrder:
     wśród tengu.
 SeeFengshui:
   Description: "Na początku tury {PlayerName:g} |Przewidź| {Value1}.\nZa każdą kartę\
-    \ |Obrony| wysłaną do stosu zrzutek podczas tego |Przewidywania| zyskaj {Value2}\
-    \ |Bloku|."
+    \ |Obrony| odrzuconą podczas tego |Przewidywania| zyskaj {Value2} |Bloku|."
   Name: Manipulacja Feng Shui
   FlavorText: Po za czytaniem shui, zajmuje się ona także fizjonomiką i wróżbiarstwem.
 NiuqiDefense:
-  Description: "Zyskaj {Block} |Bloku|.\nZyskaj {Value1} |Bloku| za każdą kartę w\
-    \ stosie zrzutek."
+  Description: "Zyskaj {Block} |Bloku|.\nZyskaj dodatkowo {Value1} |Bloku| za każdą\
+    \ kartę w stosie odrzuconych."
   Name: Dziecię Głazu
   FlavorText: Dobrze, że nie musi wychowywać niewidzialnego dzidziusia.
 SijiCard:
@@ -1362,9 +1362,9 @@ SijiCard:
   Name: Biało-Czarny Osąd
   FlavorText: Ważną podstawą do osądu jest to, czy zdine i zdashowałaś.
 KokoroDance:
-  Description: "Gdy na wroga zostanie nałożony debuff, zadaj im {Value1:plural one='%\
-    \ obrażenie' few='% obrażenia' many='% obrażeń'}.\nNałóż {Value2} |Tymczasowej\
-    \ Mocy| na wszystkich wrogów."
+  Description: "Gdy na wroga zostanie nałożone osłabienie, zadaj im {Value1:plural\
+    \ one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\nNałóż {Value2} |Tymczasowej\
+    \ utraty Mocy| na wszystkich wrogów."
   Name: Noh Mroku
 Panzi:
   Name: Talerz Wody
@@ -1404,11 +1404,11 @@ MorphFrog:
   Name: Forma Płazów
 ShuimuBlock:
   Name: Układanie Kamieni
-  Description: "Zyskaj {Block} |Bloku|.\n|Permanentnie| zwiększ |Blok| tej karty o\
-    \ {Value1}."
+  Description: "Zyskaj {Block} |Bloku|.\n|Permanentnie| zwiększ wartość |Bloku| tej\
+    \ karty o {Value1}."
 LanCard:
   Name: Ochrona Shikigami
-  Description: Wybierz jedną z {Value1} losowych niepospolitych kart aby dodać do
+  Description: Wybierz jedną z {Value1} losowych niepospolitych kart, aby dodać do
     ręki. Ona |tymczasowo kosztuje| {Mana} i ma |Wygnanie| oraz |Eteryczność|.
   DetailText: Te |e:alternatywne karty| mają łączny koszt 5 lub mniej.
   FlavorText: Gdyby Chen nie była tak leniwa, dodatkowa pospolita karta pojawiłaby
@@ -1426,18 +1426,19 @@ YukariAttack:
   Name: Granica Życia i Śmierci
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}\
     \ {Value1:plural one='% raz' other='% razy'}.\n|Przyrost|: Zwiększ zadawane obrażenia\
-    \ o {Value2}.\nNa końcu tury, jeżeli życie {PlayerName:g} zmieniło swoją wartość,\
-    \ zwróć {SelfName:a} ze stosu zrzutek do ręki |Tymczasowo Kosztując| {Mana}."
+    \ o {Value2}.\nNa końcu tury {PlayerName:g}, jeżeli życie {PlayerName:g} zmieniło\
+    \ swoją wartość, zwróć {SelfName:a} ze stosu odrzuconych do ręki |Tymczasowo Kosztując|\
+    \ {Mana}."
   FlavorText: '"Istnieje cienka granica między życiem a śmiercią. Znajdziesz mnie
     tam."'
 QingeUpgrade:
   Name: Nikczemna Pustelniczka
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\n\
-    |Finiszer:| Permanentnie |Ulepsz| kartę."
+    |Łowca:| Permanentnie |Ulepsz| kartę."
 TannvCard:
   Name: Odwrócenie Sytuacji
-  Description: Włóż wierzchnie karty stosów doboru oraz zrzutek do ręki. Te karty
-    |Tymczasowo Kosztują| {Mana}.
+  Description: Umieść wierzchnie karty stosów doboru oraz odrzuconych do ręki. Te
+    karty |Tymczasowo Kosztują| {Mana}.
   FlavorText: Sprzeciw!
 ChengDefense:
   Name: Grzmienie Tianxiana
@@ -1452,12 +1453,12 @@ MogongAttack:
 ZhenmiaowanAttack:
   Name: Potomkini Kobito
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\n\
-    Karty |Umiejętności| kosztują o {Mana} mniej w tej turze."
+    Karty |Biegłości| kosztują o {Mana} mniej w tej turze."
   UpgradedDescription: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='%\
     \ obrażeń'}.\nKarty kosztują o {Mana} mniej w tej turze."
 XingMoney:
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\n\
-    |Finiszer:| Zyskaj {Value1} <sprite=\"Point\" name=\"Gold\">."
+    |Łowca:| Zyskaj {Value1} <sprite=\"Point\" name=\"Gold\">."
   Name: Cudowna Włócznia Skarbów
   FlavorText: Umiejętność, którą Reimu Hakurei nie jest w stanie uniknąć.
 BaitianCard:
@@ -1468,9 +1469,10 @@ BaitianCard:
   UpgradedDescription: Odrzuć wszystkie karty w ręce i dobierz tyle samo kart.
 YukariBox:
   Description: "|Przewidź| {Scry}.\nDobierz {Value1:plural one='% kartę' few='% karty'\
-    \ many='% kart'}.\nWtasuj stos zrzutek w stos doboru."
-  Name: Podarowane "Prezenty"
-  FlavorText: Życie jest jak tułacz w wyrwie; nigdy nie wiesz, co ona wypluje następnie.
+    \ many='% kart'}.\nWtasuj stos odrzuconych w stos doboru."
+  Name: Zatrzymany Prezent
+  FlavorText: Życie jest jak zjawa z Wyrwy. Nigdy nie wiesz, co zostanie ci przez
+    nią podrzucone.
 YijiuAttack:
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\n\
     Gdy wróg zostanie pokonany za pomocą |e:Błyskawicy Smoczego Boga|, |Wygnaj| tę\
@@ -1487,7 +1489,7 @@ FourFlan:
     \ obrażeń'}.\nZyskaj {Value1} |Mocy|."
 FlanPlayAlone:
   Description: "Zyskaj {Value1} |Tymczasowej Mocy|.\nOdrzuć wszystkie karty z ręki\
-    \ poza kartami ataku."
+    \ poza kartami Ataku."
   Name: Gra w Pojedynkę
   FlavorText: Czy wy dziewczynki nie macie internetu?
 NueExile:
@@ -1497,11 +1499,11 @@ NueExile:
 HuiyinRetain:
   Name: Most Powrotu Ichijou
   Description: "Zwróć do {Value1:plural one='% karty' few='% kart' many='% kart'}\
-    \ ze stosu zrzutek do ręki. |Przetrzymaj| {Value1:plural one='ją' other='je'}\
+    \ ze stosu odrzuconych do ręki. |Przetrzymaj| {Value1:plural one='ją' other='je'}\
     \ na tę turę.\nZakończ turę. Następnie zacznij dodatkową turę.\n|Limit Czasowy|\
     \ {Mana}."
   ExtraDescription1: "Zwróć do {Value1:plural one='% karty' few='% kart' many='% kart'}\
-    \ ze stosu zrzutek do ręki. |Przetrzymaj| {Value1:plural one='ją' other='je'}\
+    \ ze stosu odrzuconych do ręki. |Przetrzymaj| {Value1:plural one='ją' other='je'}\
     \ na tę turę.\nZakończ turę. Następnie zacznij dodatkową turę.\n|d:Limit Czasowy\
     \ {Mana}.|"
 TianziMana:
@@ -1510,20 +1512,20 @@ TianziMana:
   FlavorText: Opanowała nietypową technikę lotu.
 HappyNewYear:
   Name: Wizyta Noworoczna
-  Description: "Wybierz jedną z trzech losowych kart ataku lub obrony aby dodać do\
-    \ ręki.\nZyskaj {Value1} |Mocy| jeżeli wybrano kartę ataku lub {Value1} |Uduchowienia|\
-    \ jeżeli wybrano kartę obrony."
+  Description: "Wybierz jedną z trzech losowych kart Ataku lub Obrony, aby dodać do\
+    \ ręki.\nZyskaj {Value1} |Mocy| jeżeli wybrano kartę Ataku lub {Value1} |Uduchowienia|\
+    \ jeżeli wybrano kartę Obrony."
   FlavorText: (Nie mam zielonego pojęcia, co ta ilustracja ma pokazywać, jakieś pomysły?)
 HuashanDefense:
   Name: Uderzenie Pioruna Oddanej
   Description: "Zyskaj {Block} |Bloku|.\nZyskaj {Value1} |Statycznego Ładunku| do\
     \ następnej tury {PlayerName:g}."
 PoorAttack:
-  Name: Podupaść w Biedę
+  Name: Pójście z Torbami
   Description: "Strać {Value1} <sprite=\"Point\" name=\"Gold\">.\nZadaj {Damage:plural\
     \ one='% obrażenie' few='% obrażenia' many='% obrażeń'} {Value2:plural one='%\
     \ raz' other='% razy'}."
-  FlavorText: Nie znęcaj się nad tą biedną dziwczynką.
+  FlavorText: Nie znęcaj się nad biedną dziewczyną.
 AliceAttack:
   Name: Promień Diabelskiego Światła
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\n\
@@ -1550,7 +1552,7 @@ ReisenAttack:
 FangxiangHeal:
   Name: Wchłonąć Pragnienia
   Description: "|Wygnaj| {Value1:plural one='% losową kartę' few='% losowe karty'\
-    \ many='% losowych kart'} ze stosu doboru. Ulecz {Value2:plural one='% punkt'\
+    \ many='% losowych kart'} ze stosu odrzuconych. Ulecz {Value2:plural one='% punkt'\
     \ few='% punkty' many='% punktów'} życia za każdą wygnaną tym sposobem kartę."
   FlavorText: '"Czy jej ręce nie bolą?"'
 HehuanAttack:
@@ -1569,7 +1571,7 @@ CloseEyeShoot:
   Name: Strzelanie na Oślep
 Shengyan:
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\n\
-    |Finiszer|: Zyskaj {Value1} maksymalnego życia."
+    |Łowca|: Zyskaj {Value1} maksymalnego życia."
   Name: Uczta
 Zhulianshen:
   Description: "Zyskaj {Block} |Bloku|.\nZyskaj {Value1:plural one='% |Odparcie|'\
@@ -1578,12 +1580,12 @@ Zhulianshen:
 ZoufangWater:
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}\
     \ {Value1:plural one='% raz' other='% razy'}.\nObrażenia są zwiększone o {Value2}\
-    \ za każdą zagraną kartę zdolności w tej walce. ({AdditionalDamage})"
+    \ za każdą zagraną kartę Zdolności w tej walce. ({AdditionalDamage})"
   Name: Czysta Woda Suwa
 PaluxiCurse:
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\n\
-    Nałóż {Value1} |Osłabienia| oraz |Wrażliwości|.\nDodaj losową kartę |Nieszczęścia|\
-    \ do stosu zrzutek. |d:(Nie pozostanie w bibliotece po walce.)|"
+    Nałóż {Value1} |Bezsilności| oraz |Wrażliwości|.\nDodaj losową kartę |Nieszczęścia|\
+    \ do stosu odrzuconych. |d:(Nie pozostanie w bibliotece po walce.)|"
   Name: Powrót Urazy
   FlavorText: Dziś o 2:30 pewna księżniczka mostu, Pani Mizu*****, została przyłapana
     na przez Kapłankę na posterunku na niedozwolonym odwiedzeniu świątyni.
@@ -1608,7 +1610,7 @@ MoonWorld:
   Description: Na początku tury {PlayerName:g} {Value1:plural one='% losowa karta'
     few='% losowe karty' many='% losowych kart'} w ręce {Value1:plural few='zyskują'
     other='zyskuje'} |Czystość| na czas walki.
-  Name: Czysty Świat
+  Name: Nieskazitelny Świat
   FlavorText: 'Nieskalana Kraina: Pałac Smoka'
 MoonPurify:
   UpgradedDescription: Wybierz kartę w ręce. Zyskuje ona |Czystość| na czas walki,
@@ -1641,9 +1643,9 @@ ZoufangSnake:
     koloru many.
 YachieDefend:
   Name: Szylkretowe Piekło
-  Description: "Zapobiedz następn{Value1:plural one='y raz' other='e % razy'}, gdyby\
-    \ {PlayerName} miałaby stracić życie.\nJeżeli źródłem utraty życia był wróg, zamiast\
-    \ tego oni tracą życie."
+  Description: "Zapobiec następn{Value1:plural one='y raz' other='e % razy'}, gdyby\
+    \ {PlayerName} miałaby stracić punkty życia.\nJeżeli źródłem utraty życia był\
+    \ wróg, obrażenia są przekierowywane na tego wroga."
 TodayYesterday:
   Name: Przeszłość i Przyszłość
   Description: "Gdy {PlayerName} |Uniknie| atak, zyskaj {Value1} |Mocy|.\nZyskaj {Value2:plural\
@@ -1713,14 +1715,14 @@ ToolMicai:
   FlavorText: '"Nosząc ten produkt, prosimy abyś nie robiła niczego niebezpiecznego
     jak skakanie na bungee."'
 ToolFirstAid:
-  Description: "Usuń wszystkie debuffy z {PlayerName:g}.\nUlecz {Value1:plural one='%\
-    \ punkt' few='% punkty' many='% punktów'} życia.\n|Limit【{DeckCounter}】|"
+  Description: "Usuń wszystkie osłabienia z {PlayerName:g}.\nUlecz {Value1:plural\
+    \ one='% punkt' few='% punkty' many='% punktów'} życia.\n|Limit【{DeckCounter}】|"
   Name: Apteczka
 ToolDroneBlock:
   Description: "Zyskaj {Value1} |Macierzy Obronnej|.\n|Limit【{DeckCounter}】|"
   Name: Mechaniczny Rdzeń
 ToolRandomTool:
-  Description: "Wybierz jedną z {Value1} losowych kart |Narzędzi| aby dodać do ręki.\n\
+  Description: "Wybierz jedną z {Value1} losowych kart |Narzędzi|, aby dodać do ręki.\n\
     Jest ona |Kopią| i może zostać zagrana tylko raz.\n|Limit【{DeckCounter}】|"
   Name: Taktyczna Krótkofalówka
   FlavorText: ' "Mówi Pequod, nadciąga zrzut!"'
@@ -1750,9 +1752,9 @@ NewsPositive:
   Description: "Zyskaj {Value1} <sprite=\"Point\" name=\"Power\">.\n|Limit【{DeckCounter}】|"
   Name: Pozytywne Wiadomości
   FlavorText: '[Z Ostatniej Chwili! #Reimu rozwiązuje incydent#] Nasza dziennikarka
-    z Eientei zgłasza, że o 21 czasu lokalnego cenna Gałąź z Hourai Obsadzona Klejnotami,
-    która była wystawiona na 11-stej Wystawie Księżycowej Stolicy, została tajemniczo
-    skradziona. Zgłoszono, że kałanka Świątyni Hakurei, Reimu Hakurei…'
+    z Eientei zgłasza, że o 21 czasu lokalnego cenna Obsadzona Klejnotami Gałąź z
+    Hourai, która była wystawiona na 11-stej Wystawie Stolicy Księżycowej, została
+    tajemniczo skradziona. Zgłoszono, że kapłanka Świątyni Hakurei, Reimu Hakurei…'
 NewsTidbit:
   Description: "Zyskaj {Value1:plural one='% |Namiar|' few='% |Namiary|' many='% |Namiarów|}.\n\
     |Limit【{DeckCounter}】|"
@@ -1769,26 +1771,26 @@ EmpCard:
   Name: Przyrząd EMP
 AyaNewsSakuyaSp:
   Name: Bunbunmaru - Edycja Sakuyi
-  Description: '|Na Końcu Tury|: Strać {Value1} |Uduchowienia|.'
-  FlavorText: Edycja specjalna o Wystawie Księżycowej Stolicy! Ze skupieniem na plotki
-    wokół {PlayerName:g}.siężycowej Stolicy! Ze skupieniem na plotki wokół {PlayerName:g}.
+  Description: '|Na końcu tury|: Strać {Value1} |Uduchowienia|.'
+  FlavorText: Edycja specjalna o Wystawie Stolicy Księżycowej! Wyjaśniamy wszystkie
+    plotki dotyczące {PlayerName:g}.
 AyaNewsCirnoSp:
-  Description: '|Na Końcu Tury|: Strać {Value1} |Uduchowienia|.'
+  Description: '|Na końcu tury|: Strać {Value1} |Uduchowienia|.'
   Name: Bunbunmaru - Edycja Cirno
-  FlavorText: Edycja specjalna o Wystawie Księżycowej Stolicy! Ze skupieniem na plotki
-    wokół {PlayerName:g}.siężycowej Stolicy! Ze skupieniem na plotki wokół {PlayerName:g}.
+  FlavorText: Edycja specjalna o Wystawie Stolicy Księżycowej! Wyjaśniamy wszystkie
+    plotki dotyczące {PlayerName:g}.
 AyaNewsKoishiSp:
   Name: Bunbunmaru - Edycja Koishi
-  Description: '|Na Końcu Tury|: Strać {Value1} |Uduchowienia|.'
-  FlavorText: Edycja specjalna o Wystawie Księżycowej Stolicy! Ze skupieniem na plotki
-    wokół {PlayerName:g}.siężycowej Stolicy! Ze skupieniem na plotki wokół {PlayerName:g}.
+  Description: '|Na końcu tury|: Strać {Value1} |Uduchowienia|.'
+  FlavorText: Edycja specjalna o Wystawie Stolicy Księżycowej! Wyjaśniamy wszystkie
+    plotki dotyczące {PlayerName:g}.
 Riguang:
-  Description: "|Na Końcu Tury|: Otrzymaj {Value1:plural one='% obrażenie' few='%\
+  Description: "|Na końcu tury|: Otrzymaj {Value1:plural one='% obrażenie' few='%\
     \ obrażenia' many='% obrażeń'}."
   Name: Załamane Światło
   FlavorText: Nie patrz prosto w Słońce, zwłaszcza gdy używa się teleskopu.
 BlackResidue:
-  Description: '|Na Końcu Tury|: Strać {Value1:plural one=''% punkt'' few=''% punkty''
+  Description: '|Na końcu tury|: Strać {Value1:plural one=''% punkt'' few=''% punkty''
     many=''% punktów''} życia.'
   Name: Ciemny Osad
 Wushuai:
@@ -1811,7 +1813,7 @@ ToolDraw:
     nad tym, co chcesz z niej wyjąć."'
 ToolWeak:
   Name: Latarka
-  Description: "Nałóż {Value1} |Osłabienia|.\n|Limit【{DeckCounter}】|"
+  Description: "Nałóż {Value1} |Bezsilności|.\n|Limit【{DeckCounter}】|"
   FlavorText: '"Kappa Specials Limited Company uroczyście przysięga, że ten model
     poręcznej latarki retro z pewnością nie ma żadnych skutków ubocznych, jak odbieranie
     ludziom oddech czy powodowanie przyspieszonego starzenia.'
@@ -1857,11 +1859,11 @@ VampireShoot2:
 GainTreasure:
   Name: Deszcz Pieniędzy
   Description: Zyskaj {Value1} <sprite="Point" name="Gold">.
-  FlavorText: Czy miałaś wrażenie, że używanie nagrody pieniężnej rujnuje autentyczność
-    pojedynków na karty zaklęć? Nie martw się, technologia blockchain X użyje bardziej
-    cywilizowanych metod na rozwiązanie twoich problemów funduszowych.
-  ExtraDescription1: "Zyskaj {Value1} <sprite=\"Point\" name=\"Gold\">.\n({TotalMoney}\
-    \ <sprite=\"Point\" name=\"Gold\"> zyskanych przez {SelfName} w tym przejściu.)"
+  FlavorText: Uważasz, że nagrody pieniężne w pojedynkach na karty zaklęć rujnują
+    ich autentyczność? Nie martw się! Technologia blockchain X użyje bardziej cywilizowanych
+    metod na rozwiązanie twoich problemów finansowych.
+  ExtraDescription1: "Zyskaj {Value1} <sprite=\"Point\" name=\"Gold\"> ({TotalMoney}\
+    \ <sprite=\"Point\" name=\"Gold\"> zyskanych przez {SelfName} w tej rozgrywce)."
 LilyoftheValley:
   Name: Konwalia Majowa
   Description: "Zyskaj {Mana}.\n|Limit【{DeckCounter}】|"
@@ -1898,14 +1900,14 @@ HatateNews:
   FlavorText: Gezeta tengu, której zdjęcia na okładce stały się dość gorącym tematem.
 AyaNewsReimuSp:
   Name: Bunbunmaru - Edycja Reimu
-  Description: '|Na Końcu Tury|: Strać {Value1} |Uduchowienia|.'
-  FlavorText: Edycja specjalna o Wystawie Księżycowej Stolicy! Ze skupieniem na plotki
-    wokół {PlayerName:g}.
+  Description: '|Na końcu tury|: Strać {Value1} |Uduchowienia|.'
+  FlavorText: Edycja specjalna o Wystawie Stolicy Księżycowej! Wyjaśniamy wszystkie
+    plotki dotyczące {PlayerName:g}.
 AyaNewsMarisaSp:
   Name: Bunbunmaru - Edycja Marisy
-  Description: '|Na Końcu Tury|: Strać {Value1} |Uduchowienia|.'
-  FlavorText: Edycja specjalna o Wystawie Księżycowej Stolicy! Ze skupieniem na plotki
-    wokół {PlayerName:g}.siężycowej Stolicy! Ze skupieniem na plotki wokół {PlayerName:g}.
+  Description: '|Na końcu tury|: Strać {Value1} |Uduchowienia|.'
+  FlavorText: Edycja specjalna o Wystawie Stolicy Księżycowej! Wyjaśniamy wszystkie
+    plotki dotyczące {PlayerName:g}.
 Yueguang:
   Name: Cicha Noc
   Description: "|Gdy dobrana:| Strać {Value1:plural one='% losową manę' few='% losowe\
@@ -1933,15 +1935,15 @@ Payment:
   Name: Transfer Funduszy
   Description: "Zapłać {MoneyCost} <sprite=\"Point\" name=\"Gold\">.\n<color=#b7646b>Królik\
     \ Naciągacz</color> odejdzie natychmiast."
-  FlavorText: 'Życzliwe przypomnienie od organizatorów Wystawy Stolicy Księżyca: Prosimy
-    nie dać się oszukać na prośby o opłaty lub transfery od kogokolwiek w zamian za
-    wskazówki o incydencie.'
+  FlavorText: 'Życzliwe przypomnienie od organizatorów Wystawy Stolicy Księżycowej:
+    Prosimy nie dać się oszukać na prośby o opłaty lub transfery od kogokolwiek w
+    zamian za wskazówki o incydencie.'
 Nightmare:
   Name: Koszmar
   NonbattleDescription: Gdy całkowita ilość {SelfName:v} w ręce oraz stosach doboru
-    i zrzutek wyniesie {Value1}, |Wygnaj| je, po czym {PlayerName} przegrywa grę.
-  Description: "Gdy całkowita ilość {SelfName:g} w ręce oraz stosach doboru i zrzutek\
-    \ wyniesie {Value1}, wygnaj je, po czym {PlayerName} przegrywa grę.\nAktualnie\
+    i odrzuconych wyniesie {Value1}, |Wygnaj| je, po czym {PlayerName} przegrywa grę.
+  Description: "Gdy całkowita ilość {SelfName:g} w ręce oraz stosach doboru i odrzuconych\
+    \ wyniesie {Value1}, |Wygnaj| je. Następnie, {PlayerName} przegrywa grę.\nAktualnie\
     \ jest razem {NightmareCount}."
   FlavorText: Nie pamiętam żadnych szczegółów po obudzeniu.
 Jealousy:
@@ -1953,31 +1955,31 @@ BefuddledLife:
     w Wiosce Ludzi. Wiele użytkowników mówiło "Zaczynasz scrollować na telefonia dla
     zabicia czasu, i zanim się zorientujesz, dzień ci się skończył."
 XiaosanJingxia:
-  Name: Przestraszenie
-  Description: '|Na Końcu Tury|: Zyskaj {Value1} |Osłabienia|.'
-  FlavorText: Ostatnio Kogasa Tatara odwoływała się do horrorów z Zewnętrznego Świata
-    aby wymyśleć techniki na straszenie ludzi. Wedle plotek, Kogasa umarła ze strachu
-    oglądając klasykę horroru "Lśnienie".
+  Name: Przerażenie
+  Description: '|Na końcu tury|: Zyskaj {Value1} |Bezsilności|.'
+  FlavorText: Ostatnio Kogasa Tatara szukała filmów z Zewnętrznego Świata, aby wpaść
+    na nowe techniki straszenia ludzi. Wedle plotek, Kogasa przestraszyła się na śmierć
+    oglądając "Lśnienie".
 MarisaForget:
   Name: Skleroza
-  Description: '|Na Końcu Tury|: Zyskaj {Value1} |Kruchości|.'
+  Description: '|Na końcu tury|: Zyskaj {Value1} |Kruchości|.'
   FlavorText: '"Czy ja nie zapomniałam wyłączyć kuchenki gazowej przed wyjściem?"'
 BuyPeace:
-  Name: Kup Bezpieczeństwo
-  Description: '|Na Końcu Tury|: Strać {Value1} <sprite="Point" name="Gold"> i ulecz
+  Name: Przekup Przeznaczenie
+  Description: '|Na końcu tury|: Strać {Value1} <sprite="Point" name="Gold"> i ulecz
     {Value2} życia.'
   FlavorText: '"Czy jeśli nie ma się żadnych pieniędzy, to czy to oznacza, że nigdy
     się nie straci fortuny?"'
 SweetPoison:
   Name: Trująca Słodkość
-  Description: '|Na Końcu Tury|: Zyskaj {Value1} |Trucizny|.'
+  Description: '|Na końcu tury|: Zyskaj {Value1} |Trucizny|.'
   FlavorText: Eirin! Eirin! Tasukete EIRIN!
 Pressure:
   Name: Niewidzialna Presja
-  Description: '|Na Końcu Tury|: Strać {Value1} <sprite="Point" name="Power">.'
+  Description: '|Na końcu tury|: Strać {Value1} <sprite="Point" name="Power">.'
   FlavorText: Yachie Kicchou przekłamywuje swoje odwołania jako odwołania innych.
 YuyukoMisfortune:
-  Name: Pełzający Głód
+  Name: Żarłoczna Aparycja
   Description: '|Gdy w ręce|: Gdy {PlayerName} zagra kartę, strać {Value1:plural one=''%
     punkt'' few=''% punkty'' many=''% punktów''} życia.'
   FlavorText: Często się zastanawiam, czy jeśli osoba straci swoją "zdolność do umierania",
@@ -1996,8 +1998,8 @@ Zhukeling:
   Name: Nakaz Eksmisji
   FlavorText: '"Jesteś niewidzianym gościem, proszę zastanów się nad sobą."'
 FanzhuanChongdong:
-  Name: Odwrócony Głód
-  Description: '|Na Końcu Tury|: Strać {Value1:plural one=''% punkt'' few=''% punkty''
+  Name: Wampirzy Głód
+  Description: '|Na końcu tury|: Strać {Value1:plural one=''% punkt'' few=''% punkty''
     many=''% punktów''} życia jeżeli w przeciągu tury nie uleczono życia.'
   FlavorText: Koszt do zostania pachołkiem wampira.
 LoveLetter:
@@ -2078,7 +2080,7 @@ SuikaOut:
   FlavorText: Wydaje się nieefektywne przeciw wrogom z 999 Mocy.
 ReimuFreeAttack:
   Description: "Zyskaj {Block} |Bloku|.\n{Value1:plural one='Następna karta' few='Następne\
-    \ % karty' many='Następne % kart'} ataku kosztuj{Value1:plural one='e' few='ą'\
+    \ % karty' many='Następne % kart'} Ataku kosztuj{Value1:plural one='e' few='ą'\
     \ many='e'} {Mana}."
   Name: Chwilowa Fantazja
 SakuyaGoOut:
@@ -2107,7 +2109,7 @@ BrokenTimeline:
   Name: Zniszczona Linia Czasowa
   Description: Zakończ turę. Następnie zacznij dodatkową turę. Nie można uzyskać żadnej
     many z bazy many na początku tej tury.
-  FlavorText: '"Cała misterna linia czasowa w pizdu."'
+  FlavorText: '"Zajmę się tą linią czasową w następnym podejściu"'
 BulletStudy:
   Name: Badanie Danmaku
   Description: "Zyskaj {Block} |Bloku|.\n|Załaduj| {Value2}: Zyskaj {Shield} |Bariery|."
@@ -2146,8 +2148,8 @@ VampireHunter:
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\n\
     Jeżeli cel ma status |Vampira|, zadaj {Value1:plural one='% raz' other='% razy'}\
     \ więcej obrażeń."
-  FlavorText: Jak Sakuya została zatrudniona przez Willę Szkarłatnego Diabła, nazwa
-    tej karty została zmieniona na "Łowczyni Pensji".
+  FlavorText: Jak Sakuya została zatrudniona przez Rezydencję Szkarłatnego Diabła,
+    nazwa tej karty została zmieniona na "Łowczyni Pensji".
 SakuyaFuneral:
   Name: Przedwczesny Pogrzeb
   Description: "Strać {Value1:plural one='% punkt' few='% punkty' many='% punktów'}\
@@ -2170,7 +2172,7 @@ SakuyaUsage:
     \ one='% raz' other='% razy'}.)"
   Name: Instrukcje Sakuyi
 UnlimitedTime:
-  Description: Wybierz jedną z {Value1} kart z |Limitem Czasowym| aby dodać do ręki.
+  Description: Wybierz jedną z {Value1} kart z |Limitem Czasowym|, aby dodać do ręki.
     |Tymczasowo Kosztuje| {Mana}, ma |Wygnanie|, |Eteryczność| i traci |Limit Czasowy|.
   Name: Pełne Zatrzymanie Czasu
   FlavorText: Przepraszam, mam nieograniczony czas.
@@ -2276,8 +2278,8 @@ FreezeToIce:
     \ tyle same |Lodowych Skrzydeł| do stosu doboru."
   FlavorText: Wy dwaj jesteście moimi skrzydłami! (Dosłownie)
   UpgradedDescription: "|Wygnaj| do {Value1:plural one='% kart' other='% kart'} w\
-    \ ręce oraz stosach doboru i zrzutek. Dodaj tyle same |Lodowych Skrzydeł| do stosu\
-    \ doboru."
+    \ ręce oraz stosach doboru i odrzuconych. Dodaj tyle same |Lodowych Skrzydeł|\
+    \ do stosu doboru."
 FairyOnIce:
   Name: Wróżka na Lodzie
   Description: "Dodaj {Value1:plural many='% |Lodowych Skrzydeł|' other='% |Lodowe\
@@ -2289,10 +2291,10 @@ DeepFreeze:
     \ zyskuje {Value1} |Tymczasowej Mocy|."
 CirnoEcho:
   Name: Dar Natury
-  Description: Wybierz do {Value1:plural one='% karty' other='% kart'} ze stosu zrzutek
+  Description: Wybierz do {Value1:plural one='% karty' other='% kart'} ze stosu odrzuconych
     i zwróć {Value1:plural one='ją' other='je'} do ręki. {Value1:plural one='Zyskuje'
     other='Zyskują'} |Echo|.
-  FlavorText: 'Wsparcie Techniczne: Minoriko Aki.'
+  FlavorText: 'Wsparcie techniczne: Minoriko Aki.'
 ForeverCool:
   Name: Wiecznie Zimna Sezonowa Fantazja
   Description: "Gdy |a:Zdolność Czynna| lub |u:Ultimate| |Wspólnika| zostanie użyta,\
@@ -2332,15 +2334,15 @@ HualiIce:
 PrismriverWhite:
   Description: "Zyskaj {Mana}.\nDobierz {Value1:plural one='% kartę' few='% karty'\
     \ many='% kart'}.\nDodaj {Light:plural one='% |Załamane Światło|' few='% |Załamane\
-    \ Światła|' many='% |Załamanych Świateł|'} do stosu zrzutek."
+    \ Światła|' many='% |Załamanych Świateł|'} do stosu odrzuconych."
   ExtraDescription1: "Zyskaj {Mana}.\nDobierz {Value1:plural one='% kartę' few='%\
     \ karty' many='% kart'}.\nDodaj {Light:plural one='% |Załamane Światło|' few='%\
-    \ |Załamane Światła|' many='% |Załamanych Świateł|'} do stosu zrzutek.\n|d:Debiut:\
+    \ |Załamane Światła|' many='% |Załamanych Świateł|'} do stosu odrzuconych.\n|d:Debiut:\
     \ Zyskaj {Value2} <sprite=\"Point\" name=\"Power\">.|"
   Name: Solówka Trąbki
   UpgradedDescription: "Zyskaj {Mana}.\nDobierz {Value1:plural one='% kartę' few='%\
     \ karty' many='% kart'}.\nDodaj {Light:plural one='% |Załamane Światło|' few='%\
-    \ |Załamane Światła|' many='% |Załamanych Świateł|'} do stosu zrzutek.\n|Debiut|:\
+    \ |Załamane Światła|' many='% |Załamanych Świateł|'} do stosu odrzuconych.\n|Debiut|:\
     \ Zyskaj {Value2} <sprite=\"Point\" name=\"Power\">."
 YuetuYuyi:
   Name: Zgubione Szaty
@@ -2365,24 +2367,24 @@ PrismriverBlack:
   Name: Solówka Skrzypiec
   ExtraDescription1: "Zyskaj {Mana}.\nDobierz {Value1:plural one='% kartę' few='%\
     \ karty' many='% kart'}.\nDodaj {Light:plural one='% |Cichą Noc|' few='% |Ciche\
-    \ Noce|' many='% |Cichych Nocy|'} do stosu zrzutek.\n|d:Debiut: Zyskaj {Value2}\
+    \ Noce|' many='% |Cichych Nocy|'} do stosu odrzuconych.\n|d:Debiut: Zyskaj {Value2}\
     \ <sprite=\"Point\" name=\"Power\">.|"
   Description: "Zyskaj {Mana}.\nDobierz {Value1:plural one='% kartę' few='% karty'\
     \ many='% kart'}.\nDodaj {Light:plural one='% |Cichą Noc|' few='% |Ciche Noce|'\
-    \ many='% |Cichych Nocy|'} do stosu zrzutek."
+    \ many='% |Cichych Nocy|'} do stosu odrzuconych."
   UpgradedDescription: "Zyskaj {Mana}.\nDobierz {Value1:plural one='% kartę' few='%\
     \ karty' many='% kart'}.\nDodaj {Light:plural one='% |Cichą Noc|' few='% |Ciche\
-    \ Noce|' many='% |Cichych Nocy|'} do stosu zrzutek.\n|Debiut|: Zyskaj {Value2}\
+    \ Noce|' many='% |Cichych Nocy|'} do stosu odrzuconych.\n|Debiut|: Zyskaj {Value2}\
     \ <sprite=\"Point\" name=\"Power\">."
 PrismriverRed:
   Name: Solówka Keyboardu
   Description: "Zyskaj {Mana}.\nDobierz {Value1:plural one='% kartę' few='% karty'\
-    \ many='% kart'}.\nDodaj {Light} |Olśniewających Gwiazd| do stosu zrzutek."
+    \ many='% kart'}.\nDodaj {Light} |Olśniewających Gwiazd| do stosu odrzuconych."
   UpgradedDescription: "Zyskaj {Mana}.\nDobierz {Value1:plural one='% kartę' few='%\
-    \ karty' many='% kart'}.\nDodaj {Light} |Olśniewających Gwiazd| do stosu zrzutek.\n\
+    \ karty' many='% kart'}.\nDodaj {Light} |Olśniewających Gwiazd| do stosu odrzuconych.\n\
     |Debiut|: Zyskaj {Value2} <sprite=\"Point\" name=\"Power\">."
   ExtraDescription1: "Zyskaj {Mana}.\nDobierz {Value1:plural one='% kartę' few='%\
-    \ karty' many='% kart'}.\nDodaj {Light} |Olśniewających Gwiazd| do stosu zrzutek.\n\
+    \ karty' many='% kart'}.\nDodaj {Light} |Olśniewających Gwiazd| do stosu odrzuconych.\n\
     |d:Debiut: Zyskaj {Value2} <sprite=\"Point\" name=\"Power\">.|"
 YouxiangMoon:
   Name: Piękności Natury
@@ -2416,10 +2418,10 @@ FengleiCard:
     wszystkim wrogom {Value1:plural one='% raz' other='% razy'}.
   Name: Kula Wiatru i Burzy
 XiangziEcho:
-  Name: Echo Górskie
+  Name: Górskie Echo
   Description: Wybierz {Value1:plural one='% kartę' few='% karty' many='% kart'} w
     ręce. {Value1:plural one='Zyskuje ona' other='Zyskują one'} |Echo|.
-  FlavorText: '"Ya————hoo————"'
+  FlavorText: '"Ech————ooo————"'
 ShanyuCard:
   Description: "Zyskaj {Block} |Bloku|.\nZyskaj {Shield} |Bariery|."
   Name: Kula Gór i Deszczu
@@ -2435,8 +2437,8 @@ YinyangQueen:
     \ Yin-Yang Tęczowego Smoka|'} do ręki."
 SanaeRice:
   Name: Deszcz Rekordowych Zbiorów Ryżu
-  Description: "Usuń wszystkie debuffy z {PlayerName:g}.\nUlecz {Value1:plural one='%\
-    \ punkt' few='% punkty' many='% punktów'} życia."
+  Description: "Usuń wszystkie osłabienia z {PlayerName:g}.\nUlecz {Value1:plural\
+    \ one='% punkt' few='% punkty' many='% punktów'} życia."
 SakuraBlade:
   Name: Rozbłysk Kwitnącej Wiśni
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}\
@@ -2469,21 +2471,21 @@ MeilingRain:
     \ wszystkim wrogom {AttackTimes:plural one='% raz' other='% razy'}.\n|Za każde\
     \ wydane {Mana}|: Zadaj tyle obrażeń dodatkowy raz."
 PrismriverAll:
-  Description: "Zyskaj {Mana}.\nZamień całą manę, którą {PlayerName} zdobyłaby w tej\
-    \ walce na <sprite=\"ManaSprite\" name=\"P\">.\nDodaj |Załamane Światło|, |Cicha\
-    \ Noc| oraz |Olśniewające Gwiazdy| do stosu zrzutek."
+  Description: "Zyskaj {Mana}.\nCała mana zyskiwana przez {PlayerName:g} w tej walce\
+    \ zamieniana jest na <sprite=\"ManaSprite\" name=\"P\">.\nDodaj |Załamane Światło|,\
+    \ |Cicha Noc| oraz |Olśniewające Gwiazdy| do stosu odrzuconych."
   UpgradedDescription: "Zyskaj {Mana}.\nDobierz {Value1:plural one='% kartę' few='%\
-    \ karty' many='% kart'}.\nZamień całą manę, którą {PlayerName} zdobyłaby w tej\
-    \ walce na <sprite=\"ManaSprite\" name=\"P\">.\nDodaj |Załamane Światło|, |Cicha\
-    \ Noc| oraz |Olśniewające Gwiazdy| do stosu zrzutek."
+    \ karty' many='% kart'}.\nCała mana zyskiwana przez {PlayerName:g} w tej walce\
+    \ zamieniana jest na <sprite=\"ManaSprite\" name=\"P\">.\nDodaj |Załamane Światło|,\
+    \ |Cicha Noc| oraz |Olśniewające Gwiazdy| do stosu odrzuconych."
   Name: Koncert Pryzmatu
 BailianFire:
-  UpgradedDescription: "Na początku tury {PlayerName:g} dodaj losową kartę umiejętności\
+  UpgradedDescription: "Na początku tury {PlayerName:g} dodaj losową kartę Biegłości\
     \ do ręki. |Tymczasowo Kosztuje| {Mana} i ma |Wygnanie| oraz |Eteryczność|.\n\
     To również się dzieje gdy ta karta jest zagrana."
   Name: Ogień Hokkai
-  Description: Na początku tury {PlayerName:g} dodaj losową kartę umiejętności do
-    ręki. |Tymczasowo Kosztuje| {Mana} i ma |Wygnanie| oraz |Eteryczność|.
+  Description: Na początku tury {PlayerName:g} dodaj losową kartę Biegłości do ręki.
+    |Tymczasowo Kosztuje| {Mana} i ma |Wygnanie| oraz |Eteryczność|.
 BlackPoison:
   Name: Mroczna Tancerka
   Description: Gdy {PlayerName} zadaje niezablokowane obrażenia, nakłada {Value1}
@@ -2509,8 +2511,8 @@ PatchouliLibrary:
   UpgradedDescription: "Zyskaj {Mana}.\nWybierz 1 z {Value1} rzadkich kart lub 1 z\
     \ {Value2} niepospolitych kart aby dodać do ręki. Ma |Wygnanie| oraz |Eteryczność|."
 Psychedelic:
-  Name: Halucynogen
-  Description: "|Na Końcu Tury|: Strać {Value1:plural one='% punkt' few='% punkty'\
+  Name: Halucynacje
+  Description: "|Na końcu tury|: Strać {Value1:plural one='% punkt' few='% punkty'\
     \ many='% punktów'} życia i zyskaj {Value2} <sprite=\"Point\" name=\"Power\">."
   FlavorText: '"Czy ja nadal śnię?"'
 OptBottom:
@@ -2519,14 +2521,15 @@ OptBottom:
   FlavorText: To nie przypadek, że zdarzył się wypadek.
 ColdSnap:
   Name: Prędki Chłód
-  Description: "Włóż {Value1:plural one='niebieską kartę, która jest' few='% niebieskie\
+  Description: "Umieść {Value1:plural one='niebieską kartę, która jest' few='% niebieskie\
     \ karty, które są' many='% niebieskich kart, które są'} najwyżej w stosie doboru\
-    \ do ręki.\nZyskaj {Value2} |Bariery| za każdą w ten sposób włożoną kartę."
-  ExtraDescription1: "Włóż {Value1:plural one='niebieską kartę, która jest' few='%\
+    \ do ręki.\nZyskaj {Value2} |Bariery| za każdą kartę umieszczoną do ręki w ten\
+    \ sposób."
+  ExtraDescription1: "Umieść {Value1:plural one='niebieską kartę, która jest' few='%\
     \ niebieskie karty, które są' many='% niebieskich kart, które są'} najwyżej w\
-    \ stosie doboru do ręki.\nZyskaj {Value2} |Bariery| za każdą w ten sposób włożoną\
-    \ kartę.\n(W stosie doboru {BlueCount:plural one='została % niebieska karta' few='zostały\
-    \ % niebieskie karty' many='zostało % niebieskich kart'})"
+    \ stosie doboru do ręki.\nZyskaj {Value2} |Bariery| za każdą kartę umieszczoną\
+    \ do ręki w ten sposób.\n(W stosie doboru {BlueCount:plural one='została % niebieska\
+    \ karta' few='zostały % niebieskie karty' many='zostało % niebieskich kart'})"
 SummerIce:
   Name: Letni Lód
   Description: "Zyskaj {Mana} na początku następnej tury."
@@ -2557,8 +2560,8 @@ Opt:
   Name: Na Cienkim Lodzie
   Description: "Spójrz na kartę na szczycie stosu doboru. Możesz ją umieścić na spód\
     \ stosu doboru.\nDobierz kartę.\nZyskaj {Mana}."
-  FlavorText: Wyobraź sobie, co by było, gdyby Cirno zdobyła Gałąź z Hourai Obsadzonego
-    Klejnotami…
+  FlavorText: Wyobraź sobie, co by było, gdyby Cirno zdobyła Obsadzoną klejnotami
+    Gałąź z Hourai…
 CirnoFire:
   Name: Łatwopalny Lód
   Description: "Zyskaj {Value1} |Mocy|.\nZa każdego wroga z |Chłodem| zwiększ |Moc|\
@@ -2597,14 +2600,14 @@ MaidFriend:
     \ Rzucania|} do ręki."
   Description: "{FriendP}Zadaj {Damage:plural one='% obrażenie' few='% obrażenia'\
     \ many='% obrażeń'} wrogowi, który ma najmniej życia."
-  FlavorText: Ze wszystkich wróżek pokojówek w Willi Szkarłatnego Diabła, Kasumi już
-    jest najbardziej poważną w jej pracy.
+  FlavorText: Ze wszystkich wróżek pokojówek w Rezydencji Szkarłatnego Diabła, Kasumi
+    już jest najbardziej poważną w jej pracy.
   ExtraDescription3: "{FriendU}Zadaj obrażenia natychmiast. Wszystkie {SelfName} zadają\
     \ {Value1:plural one='% dodatkowe obrażenie' few='% dodatkowe obrażenia' many='%\
     \ dodatkowych obrażeń'}."
 MojingShanjie:
   Name: Granica Egzorcyzmu
-  Description: Wybierz 1 z {Value1} losowych kart obrony aby dodać do ręki. Ona |Tymczasowo
+  Description: Wybierz 1 z {Value1} losowych kart Obrony aby dodać do ręki. Ona |Tymczasowo
     Kosztuje| {Mana}.
   FlavorText: Losowość jest elementem zwyczajów religijnych.
 FruitShake:
@@ -2645,7 +2648,7 @@ InstantFreeze:
   Name: Natychmiastowe Zamrożenie
 LarvaDefense:
   Name: Lot Małych Skrzydeł
-  Description: "Zyskaj {Block} |Bloku|.\nNałóż {Value1} |Osłabienia| na wszystkich\
+  Description: "Zyskaj {Block} |Bloku|.\nNałóż {Value1} |Bezsilności| na wszystkich\
     \ wrogów.\nJeżeli w ręce jest przywołana |Larva, Bogini Nocy Letniej|, Nałóż {Value2}\
     \ |Trucizny| na wszystkich wrogów."
   FlavorText: Potrzebujesz odwagi aby latać za Larvą.
@@ -2659,7 +2662,7 @@ LunaFriend:
   Description: '{FriendP}Zyskaj {Block} |Bloku|.'
   Name: Luna, Ciche Światło Księżyca
   FlavorText: Badaj w ukryciu, bez robienia dźwięków.
-  ExtraDescription3: "{FriendU}Zyskaj |Nieskazitelny Jedwab| na {Value1:plural one='%\
+  ExtraDescription3: "{FriendU}Zyskaj |Nieskazitelny Jedwab| na {Value2:plural one='%\
     \ turę' few='% tury' many='% tur'}."
 PlayWithWaste:
   Description: "Wybierz 1 z {Value1} nierzadkich kart |Narzędzi| aby dodać do ręki.\n\
@@ -2689,10 +2692,10 @@ Xiguadao:
   FlavorText: ⑨mnislash!
 ClownpieceFriend:
   ExtraDescription1: "{FriendA}Dobierz {Value1:plural one='% kartę' few='% karty'\
-    \ many='% kart'} i dodaj |Szaleństwo| do stosu zrzutek."
+    \ many='% kart'} i dodaj |Szaleństwo| do stosu odrzuconych."
   Description: "{FriendS}Zyskaj {StartMana}.\n{FriendP}Zyskaj {Value2} |Tymczasowej\
     \ Mocy|."
-  ExtraDescription2: '{FriendA2}Zyskaj {Mana} i dodaj |Szaleństwo| do stosu zrzutek.'
+  ExtraDescription2: '{FriendA2}Zyskaj {Mana} i dodaj |Szaleństwo| do stosu odrzuconych.'
   Name: Clownpiece, Obłąkana Wróżka
   UpgradedExtraDescription1: "{FriendA}Dobierz {Value1:plural one='% kartę' few='%\
     \ karty' many='% kart'}."
@@ -2732,9 +2735,9 @@ YonglinUpgrade:
     \ kartę' few='% losowe karty' many='% losowych kart'} w ręce.\n"
 SanaeRestart:
   Name: Dzień Rozstąpienia Morza
-  Description: "Zwróć dowolną ilość kart z ręki i stosu zrzutek do stosu doboru. Przetasuj\
-    \ stos doboru.\nDobierz {Value1:plural one='% kartę' few='% karty' many='% kart'}.\n\
-    Zyskaj {Mana}."
+  Description: "Zwróć dowolną ilość kart z ręki i stosu odrzuconych do stosu doboru.\
+    \ Przetasuj stos doboru.\nDobierz {Value1:plural one='% kartę' few='% karty' many='%\
+    \ kart'}.\nZyskaj {Mana}."
 AnimalSpirit:
   Name: Droga Piekieł Domeny Zwierząt
   Description: "Wszystkie inne karty w ręce zostają opętane przez dusze zwierząt,\
@@ -2758,10 +2761,10 @@ LarvaCure:
 Lunatic:
   Name: Szaleństwo
   Description: "Na końcu tury {PlayerName:g}, jeżeli jest razem {Value1} {SelfName:v}\
-    \ w ręce oraz stosach doboru i zrzutek, wygnaj je i strać {Value2:plural one='%\
-    \ punkt' few='% punkty' many='% punktów'} życia.\n\nAktualnie jest {LunaticCount}."
+    \ w ręce oraz stosach doboru i odrzuconych, wygnaj je i strać {Value2:plural one='%\
+    \ punkt' few='% punkty' many='% punktów'} życia.\n\nAktualnie jest: {LunaticCount}."
   NonbattleDescription: Na końcu tury {PlayerName:g}, jeżeli jest razem {Value1} {SelfName:v}
-    w ręce oraz stosach doboru i zrzutek, wygnaj je i strać {Value2:plural one='%
+    w ręce oraz stosach doboru i odrzuconych, wygnaj je i strać {Value2:plural one='%
     punkt' few='% punkty' many='% punktów'} życia.
 CirnoFreeze:
   Description: "Jeżeli w ręce jest {SelfName}, wszystkie karty kosztują o {Mana} więcej.\n\
@@ -2821,8 +2824,8 @@ NightMana2:
     \ many='e zostanie % kart'}, {SelfName} zostanie |Wygnana| z ręki."
 HatateShot:
   Name: Panoramiczne Zdjęcie
-  Description: "Zyskaj {Block} |Bloku|.\nZa każdą niewydaną manę {SelfName} przyznaje\
-    \ o {Value1} więcej |Bloku|. (W sumie: {Special} |Bloku|)"
+  Description: "Zyskaj {Block} |Bloku|.\nZa każdą niewydaną manę, zwiększ wartość\
+    \ |Bloku| tej karty o {Value1}. (W sumie: {Special} |Bloku|)"
 MeilingFriend:
   Description: '{FriendS}Zyskaj {Graze:plural one=''% |Unik|'' few=''% |Uniki|'' many=''%
     |Uników|''}
@@ -2923,13 +2926,13 @@ YijiPurify:
     w ich koszcie.
   Name: Inuzome
 MeilingWater:
-  Description: "Zyskaj {Value1} |Mocy|.\nWłóż {Value2:plural one='% losową kartę'\
-    \ few='% losowe karty' many='% losowych kart'} |Ataku| ze stosu doboru do ręki.\
+  Description: "Zyskaj {Value1} |Mocy|.\nUmieść {Value2:plural one='% losową kartę'\
+    \ few='% losowe karty' many='% losowych kart'} Ataku ze stosu doboru do ręki.\
     \ {Value2:plural one='Ona' other='One'} |Tymczasowo Kosztują| {Mana}.\nNa początku\
     \ tury {PlayerName:g} strać {Value1:plural one='% punkt' few='% punkty' many='%\
     \ punktów'} życia."
-  Name: Formacja Ostatniego Bastionu
-  FlavorText: '"Pośpiesz się i otwórz drzwi. Jestem to aby dostarczyć."'
+  Name: Formacja Ostatniej Szansy
+  FlavorText: '"Pośpiesz się i otwórz drzwi. Jestem tutaj, by dostarczyć wodę."'
 TianziRock:
   Name: Ściana Bhaavaagra'y
   Description: "Gdy {PlayerName} otrzyma obrażenia od ataku, zredukuj je o {Value1}.\n\
@@ -2940,18 +2943,18 @@ TianziRock:
 YijiEarthSpike:
   Name: Moc Giona
   Description: Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}
-    i nałóż {Value1} |Osłabienia|.
+    i nałóż {Value1} |Bezsilności|.
 YouxiangWake:
   Description: "Zyskaj {Shield} |Bariery|.\nNa początku drugiej tury {PlayerName:g}\
-    \ po zagraniu {SelfName} zyskaj {Value1} |Mocy| i włóż {Value2:plural one='% losową\
-    \ kartę' few='% losowe karty' many='% losowych kart'} |Ataku| ze stosu doboru\
-    \ do ręki. {Value2:plural one='Ona |Tymczasowo Kosztuje|' other='One |Tymczasowo\
+    \ po zagraniu {SelfName} zyskaj {Value1} |Mocy| i umieść {Value2:plural one='%\
+    \ losową kartę' few='% losowe karty' many='% losowych kart'} |Ataku| ze stosu\
+    \ doboru do ręki. {Value2:plural one='Ona |Tymczasowo Kosztuje|' other='One |Tymczasowo\
     \ Kosztują|'} {Mana}."
   FlavorText: '"O tej porze dnia? Kto to może być <sprite="TextIcon" name="Anger">
     "'
   Name: Poranny Ptaszek
   UpgradedDescription: "Zyskaj {Shield} |Bariery|.\nNa początku następnej tury {PlayerName:g}\
-    \ zyskaj {Value1} |Mocy| i włóż {Value2:plural one='% losową kartę' few='% losowe\
+    \ zyskaj {Value1} |Mocy| i umieść {Value2:plural one='% losową kartę' few='% losowe\
     \ karty' many='% losowych kart'} |Ataku| ze stosu doboru do ręki. {Value2:plural\
     \ one='Ona |Tymczasowo Kosztuje|' other='One |Tymczasowo Kosztują|'} {Mana}."
 YijiFirepower:
@@ -2964,8 +2967,8 @@ MoonSea:
   Name: Morze Spokoju
   Description: "Zyskaj {Block} |Bloku|.\nDodaj |Czystość| do ręki."
   UpgradedDescription: "Zyskaj {Block} |Bloku|.\nDodaj |Czystość| lub |Plusk| do ręki."
-  FlavorText: "Ocean Urodzajności.\nZ okolicy Stolicy Księżyca, która znajduje się\
-    \ po ciemnej strony Księżyca, zobaczenie Ziemi powinno być w zwykłych warunkach\
+  FlavorText: "Ocean Urodzajności.\nZ okolicy Stolicy Księżycowej, która znajduje\
+    \ się po ciemnej strony Księżyca, zobaczenie Ziemi powinno być w zwykłych warunkach\
     \ niemożliwe."
 YijiGraze:
   Name: Ame-No-Uzume
@@ -2976,38 +2979,36 @@ ZhenmiaowanAbility:
   Description: W tej walce wszystkie karty kosztują o {Mana} mniej.
 FakeCard:
   Name: Opowieść o Zbieraczu Bambusu (Podróbka)
-  Description: "Ta karta jest nadal we Wczesnym Dostępie.\nSprawdźcie ponownie w przyszłych\
-    \ aktualizacjach."
+  Description: "Ta karta jest nadal we wczesnym dostępie.\nProszę zajrzeć ponownie\
+    \ w przyszłych aktualizacjach."
 HistoryCard:
   Description: "Ta karta została usunięta w aktualnej wersji.\nId Karty: {CardId}"
   Name: Usunięta Karta
 AyaNewsAliceSp:
   Name: Bunbunmaru - Edycja Alice
-  Description: '|Na Końcu Tury|: Strać {Value1} |Uduchowienia|.'
-  FlavorText: Edycja specjalna o Wystawie Księżycowej Stolicy! Ze skupieniem na plotki
-    wokół {PlayerName:g}.siężycowej Stolicy! Ze skupieniem na plotki wokół {PlayerName:g}.
+  Description: '|Na końcu tury|: Strać {Value1} |Uduchowienia|.'
+  FlavorText: Edycja specjalna o Wystawie Stolicy Księżycowej! Wyjaśniamy wszystkie
+    plotki dotyczące {PlayerName:g}.
 DebugAddDeckCards:
   Name: Dodaj Karty do Biblioteki
   Description: 'Karta Testowa: Dodaj {Value1} losowych kart do biblioteki.'
 DebugAddRandomCards:
   Name: Dodaj Losowe Karty
-  Description: 'Karta Testowa: Dodaj {Value1} kart do stosu doboru/zrzutek.'
+  Description: 'Karta Testowa: Dodaj {Value1} kart do stosu doboru/odrzuconych.'
 DebugExileDrawDiscard:
-  Name: Stos Wygnań i Stos Zrzutek
-  Description: 'Karta Testowa: |Wygnaj| stos doboru/zrzutek.'
+  Name: Stos Wygnanych i Stos Odrzuconych
+  Description: 'Karta Testowa: |Wygnaj| stos doboru/odrzuconych.'
 DebugAddRandomCardsSlow:
   Name: Dodaj Losowe Karty (Powolne)
-  Description: 'Karta Testowa: Powoli dodawaj {Value1} kart do stosu doboru/zrzutek.'
+  Description: 'Karta Testowa: Powoli dodawaj {Value1} kart do stosu doboru/odrzuconych.'
 DebugAddHandCards:
   Name: Wygnaj Rękę i Dodaj Karty do Ręki
   Description: 'Karta Testowa: |Wygnaj| rękę, następnie dodaj {Value1} kart do ręki.'
 HuiyinRemove:
   Name: Pożeranie Historii
-  Description: "Usuń kartę z biblioteki.\nGdy {SelfName} zostanie zagrana, jest ona\
-    \ usunięta z walki i biblioteki."
-  DetailText: "{SelfName} nie może zostać losowo wygenerowana w walce ani zostać skopiowana.\n\
-    Gdy wybrana karta zostanie usunięta z biblioteki, nie zostanie ona usunięta z\
-    \ walki."
+  Description: "Usuń kartę z biblioteki."
+  DetailText: "Gdy wybrana karta zostanie usunięta z biblioteki, nie zostanie ona\
+    \ usunięta z walki."
   FlavorText: "\"Nie będę ufała słowom youkai.\nSpowoduję, że ta noc nigdy nie miała\
     \ miejsca!\""
 FlanFirepower:
@@ -3057,7 +3058,7 @@ BlueZeroAttack:
   Name: Cięcie Wodą
   Description: Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.
   UpgradedDescription: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='%\
-    \ obrażeń'}.\nNałóż {Value1} |Osłabienia|."
+    \ obrażeń'}.\nNałóż {Value1} |Bezsilności|."
   FlavorText: Ogień z wody.
 PatchouliGreenAttack:
   Name: Błysk Wiosny
@@ -3160,7 +3161,7 @@ PeaceEndTurn:
     \ kart'} w ręce. |Przetrzymaj| {Value1:plural one='ją' other='% je'} na tą turę.\n\
     Wejdź w stan |Uspokojenia|.\nZakończ turę {PlayerName:g}."
   UpgradedDescription: "Wybierz maksymalnie {Value1:plural one='% kartę' few='% karty'\
-    \ many='% kart'} w stosie zrzutek i zwróć {Value1:plural one='ją' other='je'}\
+    \ many='% kart'} w stosie odrzuconych i zwróć {Value1:plural one='ją' other='je'}\
     \ do ręki. |Przetrzymaj| {Value1:plural one='ją' other='je'} na tą turę.\nWejdź\
     \ w stan |Uspokojenia|.\nZakończ turę {PlayerName:g}."
 MoodChangeBlock:
@@ -3251,7 +3252,7 @@ PassionAttackToDraw:
     \ kartę do stosu doboru."
   Name: Klatka z Róż
 GreenLotus:
-  Name: Lotus w Świetle Księżyca
+  Name: Księżycowy Lotus
   Description: Zyskaj {Mana}.
 FriendDraw:
   Name: Zebranie w Ogródku
@@ -3276,19 +3277,19 @@ InspirationCard:
     \ one='% |Inspirację|' few='% |Inspiracje|' many='% |Inspiracji|'}. |Wygnaj| {SelfName}."
   FlavorText: Eureka!
 SuperNova:
-  Description: "Zyskaj {Mana}.\nWłóż {Value1:plural one='% losową kartę' few='% losowe\
-    \ karty' many='% losowych kart'} ataku ze stosu doboru do ręki."
+  Description: "Zyskaj {Mana}.\nUmieść {Value1:plural one='% losową kartę' few='%\
+    \ losowe karty' many='% losowych kart'} ataku ze stosu doboru do ręki."
   Name: Supernowa
 MoodAttack:
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\n\
-    Gdy {PlayerName} zmieni swój |Stan Umysłu|, zwróć tę kartę ze stosu zrzutek do\
-    \ ręki."
+    Gdy {PlayerName} zmieni swój |Stan Umysłu|, zwróć tę kartę ze stosu odrzuconych\
+    \ do ręki."
   Name: Ostrze Wahadłowe
 PassionVulnerable:
   Name: Bezsenna Noc
   Description: "|W stanie Pasji|: Nałóż {Value1} |Wrażliwości| na wszystkich wrogów.\n\
     W przeciwnym razie, wejdź w stan |Pasji|."
-  UpgradedDescription: "|W stanie Pasji|: Nałóż {Value1} |Wraźliwości| oraz {Value2:plural\
+  UpgradedDescription: "|W stanie Pasji|: Nałóż {Value1} |Wrażliwości| oraz {Value2:plural\
     \ one='% |Namiar|' few='% |Namiary|' many='% |Namiarów|'} na wszystkich wrogów.\n\
     W przeciwnym razie, wejdź w stan |Pasji|."
 PassionDraw:
@@ -3296,21 +3297,21 @@ PassionDraw:
     one='% kartę' few='% karty' many='% kart'}.
   Name: Miłosna Rozłąka
 YoumuHybrid:
-  Name: Pól-Człowiek, Pół-Duch
+  Name: Półczłowiek, Półwidmo
   Description: "|Za każde wydane <sprite=\"ManaSprite\" name=\"W\">|: |Wygnaj| do\
     \ {Value1:plural one='karty' other='kart'} w ręce.\n|Za każde wydane <sprite=\"\
     ManaSprite\" name=\"G\">|: Zyskaj {Value2:plural one='% |Unik|' few='% |Uniki|'\
     \ many='% |Uników|'}."
   UpgradedDescription: "|Za każde wydane <sprite=\"ManaSprite\" name=\"W\">|: |Wygnaj|\
-    \ do {Value1:plural one='karty' other='kart'} w ręce oraz stosach doboru i zrzutek.\n\
-    |Za każde wydane <sprite=\"ManaSprite\" name=\"G\">|: Zyskaj {Value2:plural one='%\
-    \ |Unik|' few='% |Uniki|' many='% |Uników|'}."
+    \ maksymalnie {Value1:plural one='% kartę' few='% karty' other='% kart'} w ręce\
+    \ oraz stosach doboru i odrzuconych.\n|Za każde wydane <sprite=\"ManaSprite\"\
+    \ name=\"G\">|: Zyskaj {Value2:plural one='% |Unik|' few='% |Uniki|' many='% |Uników|'}."
 HuiyinMoreDraw:
-  Name: Oddanie Nauczyciela
+  Name: Oddanie Nauczycielki
   Description: Dobierz o {Value1:plural one='% kartę' few='% kart' many='% kart'}
     więcej podczas fazy doboru.
-  FlavorText: Odpowiada za wzrost umiejętności czytania i pisania wśród klasy wyższej
-    i średniej mieszkańców Gensokyo.
+  FlavorText: Odpowiada za polepszenie wskaźnika alfabetyzacji klasy średniej i wyższej
+    w Gensokyo.
 YonglinDraw:
   Name: Wspomnienia z Ery Bogów
   Description: Dobierz {Value1:plural one='% kartę' few='% karty' many='% kart'}.
@@ -3346,7 +3347,7 @@ HuiyeSuperExtraTurn:
     Po zagraniu {SelfName}, możesz najechać na ikony statusu {PlayerName:g}, aby sprawdzić\
     \ stan aktualnej tury."
   Name: '"Koniec Nieprzemijającej Nocy"'
-  Description: "Na końcu |Naturalnej Tury| {PlayerName:g}, zacznij dodatkową turę.\n\
+  Description: "Na końcu |naturalnej tury| {PlayerName:g}, zacznij dodatkową turę.\n\
     |Blok| nie jest tracony na początku tej dodatkowej tury oraz tylko {Value1:plural\
     \ one='% karta' few='% karty' many='% kart'} może zostać {Value1:plural one='zagrana'\
     \ few='zagrane' many='zagranych'}."
@@ -3363,23 +3364,23 @@ KnifeDamageUp:
     \ many='% |Sztyletów do Rzucania|} do ręki."
 DreamExpress:
   Name: Ekspres Snów
-  Description: Na końcu tury {PlayerName:g}, |Wyśnij| {Value1}, następnie zadaj wszystkim
+  Description: Na końcu tury {PlayerName:g} |Wyśnij| {Value1}. Następnie zadaj wszystkim
     wrogom obrażenia równe dwukrotności kosztu |Wyśnionych| kart.
   FlavorText: Zachody słońca, palmy oraz pełny gaz wzdłuż cyberprzestrzeni.
 BailianMagic:
   Name: Recytacja Diabła
-  Description: W trakcie tej tury, {Value1:plural one='następna % karta' few='następne
-    % karty' many='następne % kart'} |Zdolności| {Value1:plural one='zostanie zagrana'
+  Description: W tej turze, {Value1:plural one='następna % karta' few='następne %
+    karty' many='następne % kart'} |Zdolności| {Value1:plural one='zostanie zagrana'
     few='zostaną zagrane' many='zostanie zagranych'} dwukrotnie.
 KoishiKiss:
   Name: Puszczenie Całusa
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\n\
-    Nałóż {Value1} |Osłabienia|.\nWykonaj |Atak Kartą Reakcji|."
+    Nałóż {Value1} |Bezsilności|.\nWykonaj |Atak Kartą Reakcji|."
 BaseFollower:
   Name: Instynktowna Miłość
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}.\n\
-    Na początku walki i po przetasowaniu stosu zrzutek, {SelfName} jest umieszczana\
-    \ na spodzie stosu doboru."
+    Na początku walki i po przetasowaniu, {SelfName} jest umieszczana na spodzie stosu\
+    \ doboru."
 KoishiUltimateToken:
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}\
     \ oraz zyskaj {TotalMana}.\n|Gdy Przetrzymana:| Zwiększ obrażenia {SelfName} o\
@@ -3394,8 +3395,8 @@ Claustrophobia:
 MultiFollower:
   Name: Taniec Serca
   Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}\
-    \ {Value1:plural one='% raz' other='% razy'}.\nNa początku walki i po przetasowaniu\
-    \ stosu zrzutek, {SelfName} jest umieszczany na spodzie stosu doboru."
+    \ {Value1:plural one='% raz' other='% razy'}.\nNa początku walki i po przetasowaniu,\
+    \ {SelfName} jest umieszczany na spodzie stosu doboru."
 CloseEye:
   Name: Zamknięte Serce
   Description: "Zyskaj {Shield} |Bariery|.\nNa czas następnej tury {PlayerName:g}\
@@ -3487,8 +3488,8 @@ KoishiSpringOut:
     \ karty' many='% kart'}.\nW przeciwnym razie, wejdź w stan |Uspokojenia|."
 KoishiTouying:
   Name: Żar Miłości
-  Description: "Zyskaj {Mana}.\nWybierz jedną z {Value1} losowych kart aby dodać ją\
-    \ na wierzch stosu doboru. Ma ona |Dopełnienie|, |Wygnanie| oraz |Eteryczność|.\n\
+  Description: "Zyskaj {Mana}.\nWybierz jedną z {Value1} losowych kart, aby dodać\
+    \ ją na wierzch stosu doboru. Ma ona |Dopełnienie|, |Wygnanie| oraz |Eteryczność|.\n\
     Całkowity koszt każdej z kart wynosi co najmniej {Value2}."
   FlavorText: Mam świetny pomysł.
 SelfControl:
@@ -3504,10 +3505,9 @@ BlackEpiphany:
     \ many='% zagranych'} w następnej turze {PlayerName:g}."
   Name: Umykająca Świadomość
 KoishiPlayDiscard:
-  Description: "Wybierz maksymalnie {Value1:plural one='% kartę' few='% karty' many='%\
-    \ kart'} ze stosu odrzuconych i zagraj {Value1:plural one='ją jak |Kartę Reakcji|\
-    \ ' other='je jak |Karty Reakcji|'}.\nKażda wybrana karta nie będąca |Kartą Reakcji|\
-    \ zostanie |Wygnana|."
+  Description: "Wybierz do {Value1:plural one='% karty' other='% kart'} ze stosu odrzuconych\
+    \ i zagraj {Value1:plural one='ją jak |Kartę Reakcji|' other='je jak |Karty Reakcji|'}.\n\
+    Każda wybrana karta niebędąca |Kartą Reakcji| zostanie |Wygnana|."
   Name: Filozofia Znienawidzonej Osoby
   DetailText: Jeśli wybrana zostanie karta |Niegrywalna|, nie będzie ona ani zagrana
     ani |Wygnana|.
@@ -3523,7 +3523,7 @@ KoishiPotential:
   DetailText: Jeśli wybrana zostanie karta |Niegrywalna|, nie będzie ona ani zagrana
     ani |Wygnana|.
   Description: Spójrz na {Value1:plural one='% wierzchnią kartę' few='% wierzchnie
-    karty' many='% wierzchnich kart'} ze stosu doboru. Wybierz jedną by zagrać ją
+    karty' many='% wierzchnich kart'} ze stosu doboru. Wybierz jedną, aby zagrać ją
     dwukrotnie, a następnie |Wygnaj| ją.
   FlavorText: Gdy używasz tylko 25% swojego mózgu.
 KoishiDrawTopCards:
@@ -3547,7 +3547,7 @@ FakeBullet:
   Name: Urojone Danmaku
   Description: "Wykonaj {Value1:plural one='% |Atak Kartą Reakcji|' few='% |Ataki\
     \ Kartami Reakcji|' many='% |Ataków Kartami Reakcji|'}.\nJeśli w stosie doboru\
-    \ nie ma wystarczającej liczby |Kart Reacji|, losowe |Karta Reakcji| zostaną wygenerowane\
+    \ nie ma wystarczającej liczby |Kart Reacji|, losowe |Karty Reakcji| zostaną wygenerowane\
     \ do wykonania |{Value1:plural one='Ataku Kartą Reakcji' other='Ataków Kartami\
     \ Reakcji'}|."
 KoishiSpark:
@@ -3595,8 +3595,8 @@ ButterflyDream:
 KoishiPhone:
   FlavorText: Nie masz zgody na odłożenie słuchawki.
   Name: Przerażająco Uroczy Telefon
-  Description: "Za każdym razem, gdy karta ataku zostaje zagrana, wykonaj |Atak Kartą\
-    \ Reakcji|.\nJeżeli w stosie doboru nie ma wystarczającej liczny |Kart Reakcji|,\
+  Description: "Za każdym razem, gdy zagrana zostaje karta Ataku, wykonaj |Atak Kartą\
+    \ Reakcji|.\nJeżeli w stosie doboru nie ma wystarczającej liczby |Kart Reakcji|,\
     \ |Dryń-Dryń| zostanie użyte jako |Karta Reakcji|."
 FollowAttackFiller:
   FlavorText: Dryń-dryń~ dryń-dryń~
@@ -3643,7 +3643,7 @@ KoishiUltimate:
     \ zagraj wierzchnią kartę ze stosu doboru."
 DebugUpgradeAllZone:
   Description: 'Karta Testowa: Ulepsz {Value1} wierzchnich kart w stosach doboru i
-    zrzutek.'
+    odrzuconych.'
   Name: Ulepsz Karty w Każdym Stosie
 DebugRemoveHand:
   Name: Usuń Rękę
@@ -3704,7 +3704,7 @@ DayaojingTdm:
   ExtraDescription1: '{FriendA}Dodaj {Value1} |Lody Mglistego Jeziora| do ręki.'
   UpgradedExtraDescription1: '{FriendA}Dodaj {Value1} |Lody Mglistego Jeziora| do
     ręki. |Ulepsz| jedne z nich.'
-  ExtraDescription3: '{FriendU}Zyskaj {Value2} |Lodowego Pancerza|. Powiększ o ilość
+  ExtraDescription3: '{FriendU}Zyskaj {Value2} |Lodowego Pancerza|. Zwiększ o ilość
     punktów |Wspólności| na {SelfName}.'
   FlavorText: '"Przygotuj się! Zamierzam rzucić w ciebie śnieżkami!"'
 SnowconeTdm:
@@ -3737,3 +3737,34 @@ KillerQueen:
 WanderlandAlice:
   Name: Alicja w Krainie Czarów
   Description: (WIP) 
+YukariKill:
+  FlavorText: Pewnego dnia, najzwyczajniej przenieśli ją do innej szkoły... Puf!
+  Name: Niepostrzeżone Zaginięcie
+  DetailText: Trzy Wróżki Światła mogą zostać natychmiastowo pokonane.
+  Description: "Pokonaj wybranego wroga.\nGdy użyte przeciwko Elitarnemu Wrogowi lub\
+    \ Bossowi, zamiast tego zadaj {Damage:plural one='% obrażenie' few='% obrażenia'\
+    \ many='% obrażeń'}."
+TewiEscape:
+  Name: Metoda "Na Królika"
+  FlavorText: '"Mamy to."'
+  Description: "Ucieknij z trwającej walki. Nagroda za nią zostaje zastąpiona przez\
+    \ {Value1} <sprite=\"Point\" name=\"Gold\">.\nNie można użyć przeciwko bossom."
+RemiliaMidnight:
+  Name: Królowa Nocy
+  DetailText: Zachowuje swój początkowy koszt w akcie pierwszym, który następnie zmniejsza
+    się o <sprite="ManaSprite" name="R"> za każdy następny akt.
+  FlavorText: Remilia włada nocą.
+  Description: "Zadaj {Damage:plural one='% obrażenie' few='% obrażenia' many='% obrażeń'}\
+    \ {Value1:plural one='% raz' other='% razy'}. Ostatnie uderzenie zadaje obrażenia\
+    \ wszystkim wrogom.\n{SelfName} zmniejsza swój koszt w zależności od aktualnego\
+    \ aktu."
+YonglinBurst:
+  Name: Pigułka Błogiego Snu
+  FlavorText: Ze wszystkich leków Eirin, żaden nie działa tak szybko.
+  Description: "W tej turze, obrażenia od ataków są podwojone.\nDobierz {Value1:plural\
+    \ one='% kartę' few='% karty' many='% kart'}.\nZyskaj {Mana}.\n|Naddobór| {Value2}."
+MarisaShopTwnm:
+  Description: Wybierz 1 kartę z zestawu kart, które mogą być sprzedawane w sklepie,
+    aby dodać ją do ręki i biblioteki.
+  Name: Kradzież ze Sklepu
+  DetailText: '{SelfName} generuje zestaw kart identyczny to tego co w sklepie Takane.'

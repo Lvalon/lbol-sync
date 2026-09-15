@@ -100,6 +100,7 @@ UI:
     OpenCardDetail: Details
     PlayCard: Play
     SelectAllSameColorBaseMana: Select All of One Color
+  GamepadSideCloseHint: Press {0} to close
 MainMenu:
   NewGame: New Run
   RestoreGame: Continue Run
@@ -171,8 +172,8 @@ StartGame:
   IsLockHint: "This character will be available\nat Unlock Level {0}."
   Puzzle: Requests
   Puzzles: "{0:plural one='% |request|' other='% |requests|'}"
-  DifficultyHint: If you haven't played "Slay the Spire", it is recommended to play
-    Easy difficulty first.
+  DifficultyHint: If you haven't played {Censor:select false='"Slay the Spire"' true='roguelike
+    deckbuilders'}, it is recommended to play Easy difficulty first.
   JadeBoxLock: Jade Box will be available at Unlock Level 10.
   NoStoryMode: "Story Mode can only be played as Reimu Hakurei."
   PuzzleHint: "Take on additional Requests to increase your blue points and investigation\
@@ -246,6 +247,7 @@ Setting:
   RenderScale: Resolution Scale
   FullScreen: Fullscreen
   Vsync: VSync ({0}fps)
+  SwitchResolution.Auto: Auto
   ScreenVibration: Screenshake
   AudioMaster: Master Volume
   AudioBgm: Music Volume
@@ -310,6 +312,9 @@ Setting:
     PoolW: Float <sprite="ManaSprite" name="W">
     Select11: Select 11
     Select12: Select 12
+    ButtonMapping: Button Mapping
+    OriginalButton: Default Mapping
+    GamepadRebindMessage: Please press the button for "{0}", press ESC to cancel.
   IllustratorDescription: Whether to show the illustrator's name in the card.
   TooltipSizeDescription: "Adjust the overall size of the tooltips for cards, Exhibits,\
     \ attack intent damage, etc.\nThe default size is \"Small\", but it's recommended\
@@ -327,8 +332,9 @@ Setting:
   AnimatingEnvironment: Animated Environment
   AnimatingEnvironmentDescription: Show dynamic backgrounds during Yukari's Gap and
     combat.
-  ShowShortcutDescription: Whether to show shortcuts above the cards in your hand.
-  ShowShortcut: Show Hand Shortcut
+  ShowShortcutDescription: Whether to show {Gamepad:select true='the numerical order
+    of' false='shortcuts above'} the cards in your hand.
+  ShowShortcut: Show Hand {Gamepad:select true='Order' false='Shortcut'}
   Shake: Screenshake
   ShakeDescription: Toggles screenshake caused by combat damage.
   ShowReload: Display Restart Count
@@ -358,13 +364,13 @@ Setting:
     \ Gap and combat.\n(Locked, return to the Main Menu to toggle)"
   LoopOrderOn: On<sprite="ManaSprite" name="HRW">
   LoopOrder: Cycling Color Pairs
-  LoopOrderDescription: "Causes the card color pairs to cycle around MtG style.\n\
-    White/Red, White/Green and Blue/Green will have their display order reversed.\
-    \ (<sprite=\"ManaSprite\" name=\"HWR\"><sprite=\"ManaSprite\" name=\"HWG\"><sprite=\"\
-    ManaSprite\" name=\"HUG\">→<sprite=\"ManaSprite\" name=\"HRW\"><sprite=\"ManaSprite\"\
-    \ name=\"HGW\"><sprite=\"ManaSprite\" name=\"HGU\">)\nOnly affects the display\
-    \ order for these color pairs on cards (including Hybrid Costs), and does not\
-    \ affect the overall mana order."
+  LoopOrderDescription: "Causes the card color pairs to cycle around{Censor:select\
+    \ false=' MtG style' true=''}.\nWhite/Red, White/Green and Blue/Green will have\
+    \ their display order reversed. (<sprite=\"ManaSprite\" name=\"HWR\"><sprite=\"\
+    ManaSprite\" name=\"HWG\"><sprite=\"ManaSprite\" name=\"HUG\">→<sprite=\"ManaSprite\"\
+    \ name=\"HRW\"><sprite=\"ManaSprite\" name=\"HGW\"><sprite=\"ManaSprite\" name=\"\
+    HGU\">)\nOnly affects the display order for these color pairs on cards (including\
+    \ Hybrid Costs), and does not affect the overall mana order."
   LoopOrderOff: Off<sprite="ManaSprite" name="HWR">
   RightClickCancel: Right Click Cancel
   RightClickCancelDescription: "Whether to use the right mouse button as a cancel\
@@ -381,6 +387,9 @@ Setting:
   QuickPlayDescription: "Recommended for advanced players.\nIf a card doesn't require\
     \ a target or \"Auto Select Single\" is enabled, cards are played faster when\
     \ only one enemy remains."
+  TurboHighLevelHint: Enabling Turbo Mode may detract from the game's intended visual
+    and audio experience. It's recommended to familiarize yourself with the game at
+    default speed.
 System:
   ReenterStation: Restart Level
   ResumeGame: Resume Game
@@ -408,6 +417,7 @@ Map:
   Boss: Boss
   Previous: Previous
   Next: Next
+  GamepadHint: Press {0} to close the map
 Debut:
   EirinChats:
   - Stop idling around, {0}.
@@ -420,7 +430,7 @@ Shop:
   BoughtQuotes:
   - Thank you for your purchase.
   CantAffordQuotes:
-  - I'm not a charity, y'know.
+  - I'm not a charity, you know.
   - You can't afford this.
   - You don't have enough money.
   WelcomeQuotes:
@@ -537,7 +547,7 @@ Tooltip:
       During your draw step, you draw {0} cards from your draw pile. |d:(Your draw step happens at the start of each turn, before start of turn effects.)|
       If your draw pile is empty, the cards in the discard pile are shuffled back into your draw pile.
 
-      Click to see what cards are left in your draw pile. |This does not reveal the order of the cards in your draw pile|.
+      {Gamepad:select true='Press A' false='Click'} to see what cards are left in your draw pile. |This does not reveal the order of the cards in your draw pile|.
 
   DiscardZone:
     Name: Discard
@@ -545,19 +555,19 @@ Tooltip:
       Whenever you discard a card, you send it here.
       At the end of your turn, you also discard the remaining cards in your hand |d:(without triggering discard effects)|.
 
-      Click to see what cards are in your Discard.
+      {Gamepad:select true='Press A' false='Click'} to see what cards are in your Discard.
 
   ExileZone:
     Name: Exile
     Description: |-
       |Exiled| cards are sent here.
 
-      Click to see the cards |Exiled| this combat.
+      {Gamepad:select true='Press A' false='Click'} to see the cards |Exiled| this combat.
 
   EndTurn:
     Name: End Turn
     Description: |-
-      Click to end your turn.
+      {Gamepad:select true='Press A' false='Click'} to end your turn.
 
       You discard your hand |d:(without triggering discard effects)|.
       Each enemy acts based on their |Intent|, then you draw {0} cards and take your next turn.
@@ -584,7 +594,7 @@ Tooltip:
     Description: |-
       Each run generates a random Seed. Two runs with the same Seed will be identical.
 
-      Click to copy the Seed to your clipboard.
+      {Gamepad:select false='Click to copy the Seed to your clipboard.' true=''}
 
   EntityTitle:
     Neutral: Neutral
@@ -625,7 +635,7 @@ Tooltip:
   BriefHint:
     Name: Brief Hints
     Description: "Only hints relevant to this game's unique mechanics will be displayed.\n\
-      I've played similar games, such as Slay the Spire."
+      I've played similar games{Censor:select false=', such as Slay the Spire' true=''}."
   DontShowHint:
     Name: No Hints
     Description: "Don't display any hints.\nI've played this game before."
@@ -673,23 +683,24 @@ BattleHint:
     \ Hints| to only display hints about this game's unique mechanics.\nSubsequent\
     \ gameplay hints will also follow this preference. You can adjust the gameplay\
     \ hints settings in the settings panel at any time."
-  Mana: "Right click on a card to view its details. (This also works for most other\
-    \ places you see cards in the game.)\nPlaying cards costs mana. The card's mana\
-    \ cost is displayed in the upper right corner.\nThere are 7 types of mana base:\
-    \ colored mana <sprite=\"ManaSprite\" name=\"W\"><sprite=\"ManaSprite\" name=\"\
-    U\"><sprite=\"ManaSprite\" name=\"B\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"\
-    ManaSprite\" name=\"G\">, Colorless Mana <sprite=\"ManaSprite\" name=\"C\"> and\
-    \ <sprite=\"ManaSprite\" name=\"P\"> which can fill into any mana cost requirement.\n\
-    Generic costs like <sprite=\"ManaSprite\" name=\"2\"> can be paid with any 2 mana."
+  Mana: "{Gamepad:select true='Press X' false='Right click'} on a card to view its\
+    \ details. (This also works for most other places you see cards in the game.)\n\
+    Playing cards costs mana. The card's mana cost is displayed in the upper right\
+    \ corner.\nThere are 7 types of mana base: colored mana <sprite=\"ManaSprite\"\
+    \ name=\"W\"><sprite=\"ManaSprite\" name=\"U\"><sprite=\"ManaSprite\" name=\"\
+    B\"><sprite=\"ManaSprite\" name=\"R\"><sprite=\"ManaSprite\" name=\"G\">, Colorless\
+    \ Mana <sprite=\"ManaSprite\" name=\"C\"> and <sprite=\"ManaSprite\" name=\"P\"\
+    > which can fill into any mana cost requirement.\nGeneric costs like <sprite=\"\
+    ManaSprite\" name=\"2\"> can be paid with any 2 mana."
   Brief: Show Brief Hints
   BasicBattle: "Play cards from your hand to expel the enemy!\nCards played from your\
     \ hand will be moved to the discard pile. At the end of the player's turn, cards\
     \ that remain in your hand will also be moved to the discard pile.\nNew cards\
     \ will be drawn at the beginning of the player's turn."
-  ManaPanel: "The mana panel shows how much mana is left.\nLeft click on a mana symbol\
-    \ to \"float\" it. Floating mana will be spent before all other mana.\nRight click\
-    \ on a mana symbol to float all mana of that color.\nMana is restored at the beginning\
-    \ of the player's turn."
+  ManaPanel: "The mana panel shows how much mana is left.\nChoose a mana symbol to\
+    \ \"float\" it. Floating mana will be spent before all other mana.\n{Gamepad:select\
+    \ true='Press X' false='Right click'} on a mana symbol to float all mana of that\
+    \ color.\nMana is restored at the beginning of the player's turn."
   BlockShield: "Before taking damage, play a defense card to gain |Block| and |s:Barrier|.\n\
     |Block| and |s:Barrier| reduce the amount of damage that will be dealt.\n|Block|\
     \ disappears at the beginning of the main character's next turn, but |s:Barrier|\
@@ -705,7 +716,8 @@ Cards:
   UnUpgradable: Non-Upgradable
   IsUpgraded: Upgraded
   Size:  {0:plural one='% card' other='% cards'}
-  Show: Hover or right click the cards to see details
+  Show: "{Gamepad:select true='Press X over' false='Hover or right click'} the cards\
+    \ to see details"
   Remove: Remove {0} cards from the library.
   UpgradeTips: Choose a card to Upgrade
   RemoveTips: Choose a card to Remove
@@ -751,6 +763,7 @@ ErrorChat:
   NoAbilityCardInHand: There are no ability cards in my hand.
   Tired: I'm so exhausted...
   LowMagic: This doll doesn't have enough Magic.
+  CantFraud: These cheap tricks won't fool me.
 Explain:
   Title: Note
   LoseShinning: You can always find cards exclusive to the character you're playing
@@ -866,6 +879,9 @@ Chat:
   LongPaper: Special delivery for {0}! Read all about it!
   LongPlace: Your Home
   LongPaperPlayer: "???\nWho reads this trash?"
+  Rin2.Cirno: Ouch! You're too cruel, girl~
+  CardFraud: Operation Successful.
+  Rin1.Cirno: Hey girl, your {0} is so cute! I really wanna bring it home!
 TopInfo:
   Original: 'Original:'
   Artist: 'Arrangement:'
@@ -912,8 +928,7 @@ Credits:
   NeetRudong: Event Art
   SignalE: Music
   Zackary: Audio
-  Sana: Character Illustration
-  Kyu: Character & Scene Illustration
+  Sana: Character Illustration & Supervisor
   Jiejiezi: Character Art & Illustration
   NoiseClub: Audio
   Aeolian: VFX / Audio
@@ -941,6 +956,7 @@ Credits:
   Ukrainian: Ukranian Localization
   Hungarian: Hungarian Localization
   German: German Localization
+  Chara: Character Illustration
 Lifetime:
   Title: Lifetime Data
   HighestBp: Highest Score<sprite="Point" name="Point">

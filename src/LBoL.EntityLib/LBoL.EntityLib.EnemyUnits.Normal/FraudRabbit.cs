@@ -55,17 +55,17 @@ public sealed class FraudRabbit : EnemyUnit
 		{
 			if (AllAliveEnemies.Count() == 1)
 			{
-				yield return PerformAction.Chat(this, "Chat.FraudRabbitOnlyOne".Localize(), 3f);
+				yield return PerformAction.Chat(this, "Chat.FraudRabbitOnlyOne".LocalizeWithChar(GameRun), 3f);
 				_escaping = true;
 			}
 			else if (GameRun.Money == 0)
 			{
-				yield return PerformAction.Chat(this, "Chat.FraudRabbitNoMoney".Localize(), 3f);
+				yield return PerformAction.Chat(this, "Chat.FraudRabbitNoMoney".LocalizeWithChar(GameRun), 3f);
 				_escaping = true;
 			}
 			else if (TurnCounter >= 4)
 			{
-				yield return PerformAction.Chat(this, "Chat.FraudRabbitLongTurn".Localize(), 3f);
+				yield return PerformAction.Chat(this, "Chat.FraudRabbitLongTurn".LocalizeWithChar(GameRun), 3f);
 				_escaping = true;
 			}
 		}
@@ -92,7 +92,7 @@ public sealed class FraudRabbit : EnemyUnit
 		{
 			c = '2';
 		}
-		yield return PerformAction.Chat(this, ("Chat.FraudRabbitStart" + c).Localize(), 3f);
+		yield return PerformAction.Chat(this, ("Chat.FraudRabbitStart" + c).LocalizeWithChar(GameRun), 3f);
 		yield return new AddCardsToHandAction(Library.CreateCards<Payment>(1));
 		int money = Math.Min(GetStatusEffect<PhoneBillSe>().Level, GameRun.Money);
 		yield return new LoseMoneyAction(money);

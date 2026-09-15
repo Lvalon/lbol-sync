@@ -213,6 +213,7 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 				rewardWidget2.StationReward = reward;
 				rewardWidget2.Click += () =>
 				{
+					int preferredIndex = _rewardWidgets.IndexOf(rewardWidget2);
 					if (reward.Type == StationRewardType.Money)
 					{
 						UiManager.GetPanel<SystemBoard>().CreateMoneyGainVisual(rewardWidget2.transform.position, reward.Money, transform);
@@ -229,6 +230,7 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 					_rewardWidgets.Remove(rewardWidget2);
 					UnityEngine.Object.Destroy(rewardWidget2.gameObject);
 					ResetAllPositions();
+					SelectRewardForGamepad(preferredIndex);
 				};
 				_rewardWidgets.Add(rewardWidget2);
 			}
@@ -245,6 +247,13 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 		_isGainingExhibit = false;
 		RewardVisible = true;
 		CardVisible = false;
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			Button button = UiManager.GetPanel<VnPanel>().nextButton;
+			Navigation navigation = button.navigation;
+			navigation.mode = Navigation.Mode.Automatic;
+			button.navigation = navigation;
+		}
 	}
 
 	private IEnumerator CoGainExhibit(Exhibit rewardExhibit, int indexOf)
@@ -266,6 +275,7 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 		rewardLayout.DestroyChildren();
 		selectCardLayout.DestroyChildren();
 		_rewardWidgets.Clear();
+		SetUnitGamepadSelectionBlocked(blocked: false);
 		if ((bool)_bufferedCardWidget)
 		{
 			UnityEngine.Object.Destroy(_bufferedCardWidget.gameObject);
@@ -277,7 +287,7 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 	{
 		if (_rewardWidgets.Count > 0)
 		{
-			UiManager.GetPanel<VnPanel>().SetNextButton(active: true, 3);
+			UiManager.GetPanel<VnPanel>().SetNextButton(active: true, 3, null, selectForGamepad: false);
 		}
 		else
 		{
@@ -288,6 +298,8 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 	private IEnumerator CoAcquireReward(Station station, RewardWidget rewardWidget)
 	{
 		StationReward stationReward = rewardWidget.StationReward;
+		int rewardIndex = _rewardWidgets.IndexOf(rewardWidget);
+		bool shouldSelectReward = false;
 		switch (stationReward.Type)
 		{
 		case StationRewardType.Money:
@@ -297,18 +309,22 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 			yield return station.AcquireRewardRunner(stationReward);
 			UnityEngine.Object.Destroy(rewardWidget.gameObject);
 			ResetAllPositions();
+			shouldSelectReward = true;
 			break;
 		case StationRewardType.Card:
 			ShowCardSelection(station, rewardWidget);
 			break;
 		case StationRewardType.Exhibit:
 			yield return station.AcquireRewardRunner(stationReward);
+			shouldSelectReward = true;
 			break;
 		case StationRewardType.Tool:
 			_bufferedCardWidget = rewardWidget.ToolCardWidget;
 			yield return station.AcquireRewardRunner(stationReward);
 			_rewardWidgets.Remove(rewardWidget);
 			UnityEngine.Object.Destroy(rewardWidget.gameObject);
+			ResetAllPositions();
+			shouldSelectReward = true;
 			break;
 		case StationRewardType.RemoveCard:
 		{
@@ -318,8 +334,8 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 				ShowCardsPanel panel = UiManager.GetPanel<ShowCardsPanel>();
 				yield return panel.ShowAsync(new ShowCardsPayload
 				{
-					Name = "Game.Deck".Localize(),
-					Description = "Cards.RemoveTips".Localize(),
+					Name = "Game.Deck".LocalizeFormat(),
+					Description = "Cards.RemoveTips".LocalizeFormat(),
 					Cards = list,
 					CanCancel = true,
 					InteractionType = InteractionType.Remove
@@ -330,6 +346,8 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 					GameRun.RemoveDeckCard(selectedCard);
 					_rewardWidgets.Remove(rewardWidget);
 					UnityEngine.Object.Destroy(rewardWidget.gameObject);
+					ResetAllPositions();
+					shouldSelectReward = true;
 				}
 			}
 			else
@@ -337,6 +355,8 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 				Debug.LogWarning("No card is non-basic and non-misfortune, should not generate remove card reward.");
 				_rewardWidgets.Remove(rewardWidget);
 				UnityEngine.Object.Destroy(rewardWidget.gameObject);
+				ResetAllPositions();
+				shouldSelectReward = true;
 			}
 			break;
 		}
@@ -344,6 +364,10 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 			throw new ArgumentOutOfRangeException();
 		}
 		RefreshNextButtonText();
+		if (shouldSelectReward)
+		{
+			SelectRewardForGamepad(rewardIndex);
+		}
 	}
 
 	public Vector3 OnGainExhibitReward(Exhibit exhibit)
@@ -358,6 +382,7 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 
 	private void ShowCardSelection(Station station, RewardWidget rewardWidget)
 	{
+		SetUnitGamepadSelectionBlocked(blocked: true);
 		selectCardRoot.GetComponent<CanvasGroup>().DOFade(1f, 0.2f).From(0f)
 			.SetEase(Ease.OutCubic)
 			.SetUpdate(isIndependentUpdate: true);
@@ -464,6 +489,7 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 							});
 						}
 					}
+					bool flag = true;
 					foreach (CardWidget widget in widgets)
 					{
 						ShowingCard cardInShowPile = widget.gameObject.AddComponent<ShowingCard>();
@@ -474,11 +500,16 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 							mode = Navigation.Mode.None
 						};
 						GamepadCardController gamepadController = button.GetComponent<GamepadCardController>();
-						gamepadController.SetNavigationOrigin(value: true);
+						if (flag)
+						{
+							gamepadController.SetNavigationOrigin(value: true);
+							flag = false;
+						}
 						gamepadController.AddGamepadButton(GamepadButtonKey.X, cardInShowPile.OnGamepadClickCardDetail);
 						gamepadController.CardCursor.OnSelectChanged.AddListener(cardInShowPile.OnGamepadSelectedChanged);
 						button.onClick.AddListener(() =>
 						{
+							int preferredIndex = _rewardWidgets.IndexOf(rewardWidget);
 							gamepadController.EnableNavigation = false;
 							EventSystem.current.SetSelectedGameObject(null);
 							button.enabled = false;
@@ -506,7 +537,12 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 							}
 							UnityEngine.Object.Destroy(rewardWidget.gameObject);
 							RefreshNextButtonText();
+							SelectRewardForGamepad(preferredIndex);
 						});
+					}
+					if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+					{
+						GamepadNavigationManager.RefreshSelection();
 					}
 				});
 			});
@@ -543,6 +579,7 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 
 	private void CardSelectAbandon(RewardWidget rewardWidget, List<CardWidget> cardWidgets)
 	{
+		int preferredIndex = _rewardWidgets.IndexOf(rewardWidget);
 		_rewardWidgets.Remove(rewardWidget);
 		abandonButton.interactable = false;
 		foreach (CardWidget cardWidget in cardWidgets)
@@ -557,11 +594,13 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 		UnityEngine.Object.Destroy(rewardWidget.gameObject);
 		CardSelectReturn();
 		ResetAllPositions();
+		SelectRewardForGamepad(preferredIndex);
 	}
 
 	private void CardSelectReturn()
 	{
 		RewardVisible = true;
+		SetUnitGamepadSelectionBlocked(blocked: false);
 		DOTween.Kill(selectCardRoot);
 		TweenerCore<float, float, FloatOptions> tweenerCore = selectCardRoot.GetComponent<CanvasGroup>().DOFade(0f, 0.2f).SetUpdate(isIndependentUpdate: true)
 			.SetAutoKill(autoKillOnCompletion: true)
@@ -593,6 +632,54 @@ public class RewardPanel : UiPanel<ShowRewardContent>
 			{
 				rewardWidget.transform.localPosition = new Vector3(num + (float)num2 * 750f, 0f);
 			}
+		}
+	}
+
+	private static void SetUnitGamepadSelectionBlocked(bool blocked)
+	{
+		PlayBoard panel = UiManager.GetPanel<PlayBoard>();
+		if (panel != null)
+		{
+			panel.SetUnitGamepadSelectionBlocked(blocked);
+		}
+	}
+
+	private void LateUpdate()
+	{
+		if (!IsVisible || _isGainingExhibit)
+		{
+			return;
+		}
+		CanvasGroup component = GetComponent<CanvasGroup>();
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice != InputDeviceType.Gamepad)
+		{
+			component.interactable = true;
+			return;
+		}
+		bool flag = !UiManager.HasPanel<ShowCardsPanel>() || !UiManager.GetPanel<ShowCardsPanel>().IsVisible;
+		if (component.interactable == flag)
+		{
+			return;
+		}
+		component.interactable = flag;
+		if (!flag)
+		{
+			GameObject gameObject = EventSystem.current?.currentSelectedGameObject;
+			if (gameObject != null && gameObject.transform.IsChildOf(transform))
+			{
+				EventSystem.current.SetSelectedGameObject(null);
+			}
+		}
+	}
+
+	private void SelectRewardForGamepad(int preferredIndex)
+	{
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad && _rewardWidgets.Count != 0)
+		{
+			int index = Mathf.Clamp(preferredIndex, 0, _rewardWidgets.Count - 1);
+			GameObject gamepadTarget = _rewardWidgets[index].GamepadTarget;
+			GamepadNavigationManager.SetOverrideOrigin(gamepadTarget, GetPanelName());
+			GamepadNavigationManager.AsnycSelectGameObject(gamepadTarget, forceAsnyc: true);
 		}
 	}
 

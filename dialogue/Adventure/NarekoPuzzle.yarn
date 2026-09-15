@@ -1,0 +1,81 @@
+// Declared variables (initial values):
+// <<declare $hasCardA = false>>
+// <<declare $hasCardB = false>>
+// <<declare $hasCardC = false>>
+// <<declare $cardA = "">>
+// <<declare $cardB = "">>
+// <<declare $cardC = "">>
+// <<declare $isUpgradedA = false>>
+// <<declare $isUpgradedB = false>>
+// <<declare $isUpgradedC = false>>
+// <<declare $exhibitB = "">>
+// <<declare $exhibitC = "">>
+// <<declare $hasExhibitB = false>>
+// <<declare $hasExhibitC = false>>
+// <<declare $optionB = "">>
+// <<declare $optionC = "">>
+
+title: Main
+---
+<<setAdventureImage "">>
+<<enemyTitle Nareko>>
+<<lEnemyName Nareko>>
+"I finally found a new guinea pig!" #line:05d6c36
+<<noWait>>
+<<lEnemyName Nareko>>
+"I got tired of asking the same Sphinx one, so let's riddle about the Seven Wonders of the World!" #line:039c5a0
+<<if $hasCardA>>
+    <<optionCard 1 {$cardA} {$isUpgradedA}>>
+<<endif>>
+<<if $hasCardB>>
+    <<optionCard 2 {$cardB} {$isUpgradedB}>>
+    <<if $hasExhibitB>>
+        <<optionExhibit 2 {$exhibitB}>>
+        <<varLine optionB>>
+        [Answer Honestly] Lose |{getCardName($cardB)}|. Gain Exhibit: |{getExhibitName($exhibitB)}|. #line:0bfb06e
+    <<else>>
+        <<optionActive 2 false>>
+        <<varLine optionB>>
+        [Answer Honestly] Lose |{getCardName($cardB)}|. (All possible Exhibits have been obtained) #line:0abb37a
+    <<endif>>
+<<endif>>
+<<if $hasCardC>>
+    <<optionCard 3 {$cardC} {$isUpgradedC}>>
+    <<if $hasExhibitC>>
+        <<optionExhibit 3 {$exhibitC}>>
+        <<varLine optionC>>
+        [Think About It] Lose |{getCardName($cardC)}|. Gain Exhibit: |{getExhibitName($exhibitC)}|. #line:0c2ebc4
+    <<else>>
+        <<optionActive 3 false>>
+        <<varLine optionC>>
+        [Think About It] Lose |{getCardName($cardC)}|. (All possible Exhibits have been obtained) #line:0711f2e
+    <<endif>>
+<<endif>>
+-> [Go Through The Motions] Lose |{getCardName($cardA)}|. <<if $hasCardA>> #line:03cdbc6
+    <<lPlayerName>>
+    "Just get this riddle over with so I can go back to finding the treasure." #line:0ab6f07
+    <<crossfadeAdventureImage "3" 0.2>>
+    <<tradeCard 1>>
+    <<lEnemyName Nareko>>
+    "Bzzt! Wrong!" #line:036656a
+-> {$optionB} <<if $hasCardB>> #line:0b5073d
+    <<lPlayerName>>
+    "I'm well versed in pyramids, you know." #line:0a40ad6
+    <<crossfadeAdventureImage "2" 0.2>>
+    <<tradeCard 2>>
+    <<gainExhibit {$exhibitB}>>
+    <<lEnemyName Nareko>>
+    "Ding ding ding! Correct!" #line:0b624a2
+-> {$optionC} <<if $hasCardC>> #line:023b634
+    <<lPlayerName>>
+    "It's hard to find another person as interested in pyramids as I am." #line:0a2f677
+    <<crossfadeAdventureImage "2" 0.2>>
+    <<tradeCard 3>>
+    <<gainExhibit {$exhibitC}>>
+    <<lEnemyName Nareko>>
+    "Correct! I never expected you to know so much about pyramids, {getPlayerShortName()}." #line:0724321
+-> [Leave] Nothing happens. #line:08213a5
+    <<crossfadeAdventureImage "3" 0.2>>
+    <<lPlayerName>>
+    "I'd rather not answer questions about aliens." #line:0938bdf
+===

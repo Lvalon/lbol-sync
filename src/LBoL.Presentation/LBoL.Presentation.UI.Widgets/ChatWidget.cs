@@ -76,8 +76,8 @@ public class ChatWidget : MonoBehaviour
 
 	public void Chat(string content, float time, float delay = 0f, CloudType type = CloudType.LeftThink)
 	{
-		float num = 800f;
-		float y = 400f;
+		float num = 1000f;
+		float y = 500f;
 		Vector2 sizeDelta = chatCloud.rectTransform.sizeDelta;
 		if (type != _type || Math.Abs(num - sizeDelta.x) > 1f || Math.Abs(num - sizeDelta.y) > 1f)
 		{

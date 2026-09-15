@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using DG.Tweening;
 using UnityEngine;
 
 namespace LBoL.Presentation.Effect;
@@ -50,8 +51,13 @@ public class EffectWidget : MonoBehaviour
 
 	private Gradient[] _trailRenderRawColors;
 
+	private Vector3 _prefabScale;
+
+	public string PoolKey { get; set; }
+
 	private void Awake()
 	{
+		_prefabScale = transform.localScale;
 		_particleSystemRawStartColors = new ParticleSystem.MinMaxGradient[particleSystemElements.Length];
 		_particleSystemRawLifetimeColors = new ParticleSystem.MinMaxGradient[particleSystemElements.Length];
 		for (int i = 0; i < particleSystemElements.Length; i++)
@@ -290,6 +296,63 @@ public class EffectWidget : MonoBehaviour
 			}
 		}
 		UnityEngine.Object.Destroy(gameObject, 3f);
+	}
+
+	public void PrepareForPool()
+	{
+		List<Tween> list = DOTween.TweensByTarget(transform, playingOnly: true);
+		if (list != null)
+		{
+			for (int num = list.Count - 1; num >= 0; num--)
+			{
+				list[num].Kill();
+			}
+		}
+		ResetColors();
+		ParticleSystemElement[] array = particleSystemElements;
+		for (int i = 0; i < array.Length; i++)
+		{
+			ParticleSystem particleSystem = array[i].particleSystem;
+			particleSystem.Stop(withChildren: false, ParticleSystemStopBehavior.StopEmittingAndClear);
+			ParticleSystem.EmissionModule emission = particleSystem.emission;
+			emission.enabled = true;
+			particleSystem.gameObject.SetActive(value: false);
+		}
+		TrailRendererElement[] array2 = trailRendererElements;
+		foreach (TrailRendererElement obj in array2)
+		{
+			obj.trailRenderer.emitting = false;
+			obj.trailRenderer.Clear();
+			obj.trailRenderer.gameObject.SetActive(value: false);
+		}
+		transform.localScale = _prefabScale;
+		transform.localPosition = Vector3.zero;
+		transform.localRotation = Quaternion.identity;
+		gameObject.SetActive(value: false);
+	}
+
+	public void ResetForReuse()
+	{
+		gameObject.SetActive(value: true);
+		ParticleSystemElement[] array = particleSystemElements;
+		foreach (ParticleSystemElement particleSystemElement in array)
+		{
+			if (!particleSystemElement.lowPerformance || !EffectManager.IsLowPerformance)
+			{
+				particleSystemElement.particleSystem.gameObject.SetActive(value: true);
+			}
+		}
+		TrailRendererElement[] array2 = trailRendererElements;
+		foreach (TrailRendererElement trailRendererElement in array2)
+		{
+			if (!trailRendererElement.lowPerformance || !EffectManager.IsLowPerformance)
+			{
+				trailRendererElement.trailRenderer.gameObject.SetActive(value: true);
+				trailRendererElement.trailRenderer.emitting = true;
+			}
+		}
+		ResetColors();
+		transform.localScale = _prefabScale;
 	}
 
 	public void SetSortingOrder(int order)

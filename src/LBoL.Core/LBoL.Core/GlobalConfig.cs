@@ -93,7 +93,9 @@ public static class GlobalConfig
 
 	public const int OpponentCandidateCount = 3;
 
-	public const float TurboModeTimeScale = 2f;
+	public const int TurboLevelMin = 1;
+
+	public const int TurboLevelMax = 4;
 
 	public const float DefaultAnimationWaitTime = 0.2f;
 
@@ -106,6 +108,16 @@ public static class GlobalConfig
 	public const int PieceInGun = 100;
 
 	public const float GunMaxTime = 10f;
+
+	public const int BulletPoolMaxSize = 2000;
+
+	public const int LaserPoolMaxSize = 100;
+
+	public const int EffectPoolMaxSize = 800;
+
+	public const int PoolInitCount = 30;
+
+	public const int PoolBatchPerFrame = 5;
 
 	public const float ShootMaxTime = 5f;
 
@@ -182,6 +194,4 @@ public static class GlobalConfig
 		['c'] = Color.cyan,
 		['r'] = Color.red
 	};
-
-	public static string TurboModeTimeScaleString => 2f.ToString("G0");
 }

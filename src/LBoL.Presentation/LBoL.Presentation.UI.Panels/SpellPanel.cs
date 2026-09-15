@@ -53,11 +53,11 @@ public class SpellPanel : UiPanel
 	[SerializeField]
 	private Transform spellRoot;
 
-	private const string Path = "UI/Panels/SpellDeclare";
-
 	private readonly Dictionary<string, SpellDeclareWidget> declareTemplates = new Dictionary<string, SpellDeclareWidget>();
 
 	private string _currentKey;
+
+	private IDisposable _tooltipSuppression;
 
 	private IDictionary<string, Entry> _l10nTable;
 
@@ -67,11 +67,6 @@ public class SpellPanel : UiPanel
 	{
 		root.gameObject.SetActive(value: false);
 		spellName.gameObject.SetActive(value: false);
-		SpellDeclareWidget[] array = Resources.LoadAll<SpellDeclareWidget>("UI/Panels/SpellDeclare");
-		foreach (SpellDeclareWidget spellDeclareWidget in array)
-		{
-			declareTemplates.Add(spellDeclareWidget.name, spellDeclareWidget);
-		}
 	}
 
 	public override async UniTask CustomLocalizationAsync()
@@ -133,7 +128,20 @@ public class SpellPanel : UiPanel
 	private void InternalSpellDeclare()
 	{
 		StopCoroutine("CoInternalSpellDeclare");
+		ReleaseTooltipSuppression();
+		_tooltipSuppression = TooltipsLayer.SuppressVisuals();
 		StartCoroutine("CoInternalSpellDeclare");
+	}
+
+	private void ReleaseTooltipSuppression()
+	{
+		_tooltipSuppression?.Dispose();
+		_tooltipSuppression = null;
+	}
+
+	private void OnDisable()
+	{
+		ReleaseTooltipSuppression();
 	}
 
 	private IEnumerator CoInternalSpellDeclare()
@@ -141,44 +149,35 @@ public class SpellPanel : UiPanel
 		spellName.gameObject.SetActive(value: true);
 		spellName.GetComponent<RectTransform>().DOAnchorPos(Vector2.zero, 0.6f).From(new Vector2(1000f, 0f));
 		spellName.DOFade(1f, 0.2f).From(0f);
-		if (_currentKey != null && declareTemplates.ContainsKey(_currentKey))
-		{
-			SpellDeclareWidget spellDeclareWidget = UnityEngine.Object.Instantiate(declareTemplates[_currentKey], spellRoot);
-			spellDeclareWidget.DoAnimationIn();
-			UnityEngine.Object.Destroy(spellDeclareWidget.gameObject, 3f);
-			yield return new WaitForSeconds(2f);
-		}
-		else
-		{
-			root.gameObject.SetActive(value: true);
-			root.DOKill();
-			root.GetComponent<CanvasGroup>().DOFade(1f, 0f);
-			portrait.DOKill();
-			portraitShadow.DOKill();
-			Vector2 vector = new Vector2(portrait.transform.localPosition.x, portrait.transform.localPosition.y);
-			portrait.GetComponent<RectTransform>().DOAnchorPos(new Vector2(200f, -500f) + vector, 1.5f).From(new Vector2(1000f, -1000f))
-				.SetEase(Ease.OutCubic);
-			portraitShadow.GetComponent<RectTransform>().DOAnchorPos(new Vector2(0f, -300f) + vector, 1.5f).From(new Vector2(1000f, -1000f))
-				.SetEase(Ease.OutCubic);
-			background.GetComponent<RectTransform>().DOAnchorPos(new Vector2(1920f, 0f), 8f).From(new Vector2(-1920f, 0f))
-				.SetLoops(-1, LoopType.Restart)
-				.SetEase(Ease.Linear);
-			speedLine1.GetComponent<RectTransform>().DOAnchorPos(new Vector2(5120f, 0f), 0.5f).From(Vector2.zero)
-				.SetLoops(-1, LoopType.Restart)
-				.SetEase(Ease.Linear);
-			speedLine2.GetComponent<RectTransform>().DOAnchorPos(new Vector2(-4096f, 0f), 0.5f).From(Vector2.zero)
-				.SetLoops(-1, LoopType.Restart)
-				.SetEase(Ease.Linear);
-			trail.GetComponent<RectTransform>().DOAnchorPos(new Vector2(0f, 5000f), 0.5f).From(new Vector2(0f, -1000f));
-			root.GetComponent<CanvasGroup>().DOFade(0f, 0.4f).From(1f)
-				.SetDelay(1.5f);
-			particleRoot.Play();
-			yield return new WaitForSeconds(2f);
-			background.GetComponent<RectTransform>().DOKill();
-			speedLine1.GetComponent<RectTransform>().DOKill();
-			speedLine2.GetComponent<RectTransform>().DOKill();
-			root.gameObject.SetActive(value: false);
-		}
+		root.gameObject.SetActive(value: true);
+		root.DOKill();
+		root.GetComponent<CanvasGroup>().DOFade(1f, 0f);
+		portrait.DOKill();
+		portraitShadow.DOKill();
+		Vector2 vector = new Vector2(portrait.transform.localPosition.x, portrait.transform.localPosition.y);
+		portrait.GetComponent<RectTransform>().DOAnchorPos(new Vector2(200f, -500f) + vector, 1.5f).From(new Vector2(1000f, -1000f))
+			.SetEase(Ease.OutCubic);
+		portraitShadow.GetComponent<RectTransform>().DOAnchorPos(new Vector2(0f, -300f) + vector, 1.5f).From(new Vector2(1000f, -1000f))
+			.SetEase(Ease.OutCubic);
+		background.GetComponent<RectTransform>().DOAnchorPos(new Vector2(1920f, 0f), 8f).From(new Vector2(-1920f, 0f))
+			.SetLoops(-1, LoopType.Restart)
+			.SetEase(Ease.Linear);
+		speedLine1.GetComponent<RectTransform>().DOAnchorPos(new Vector2(5120f, 0f), 0.5f).From(Vector2.zero)
+			.SetLoops(-1, LoopType.Restart)
+			.SetEase(Ease.Linear);
+		speedLine2.GetComponent<RectTransform>().DOAnchorPos(new Vector2(-4096f, 0f), 0.5f).From(Vector2.zero)
+			.SetLoops(-1, LoopType.Restart)
+			.SetEase(Ease.Linear);
+		trail.GetComponent<RectTransform>().DOAnchorPos(new Vector2(0f, 5000f), 0.5f).From(new Vector2(0f, -1000f));
+		root.GetComponent<CanvasGroup>().DOFade(0f, 0.4f).From(1f)
+			.SetDelay(1.5f);
+		particleRoot.Play();
+		yield return new WaitForSeconds(2f);
+		background.GetComponent<RectTransform>().DOKill();
+		speedLine1.GetComponent<RectTransform>().DOKill();
+		speedLine2.GetComponent<RectTransform>().DOKill();
+		root.gameObject.SetActive(value: false);
 		spellName.gameObject.SetActive(value: false);
+		ReleaseTooltipSuppression();
 	}
 }

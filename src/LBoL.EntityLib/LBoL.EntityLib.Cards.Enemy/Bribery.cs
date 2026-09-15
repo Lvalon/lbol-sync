@@ -31,7 +31,7 @@ public sealed class Bribery : Card
 			yield break;
 		}
 		EnemyUnit longUnit = list.First();
-		yield return PerformAction.Chat(longUnit, ("Chat.LongBribery" + (Battle.BattleCardUsageHistory.Count((Card card) => card is Bribery) % 2 + 1)).Localize(), 3f);
+		yield return PerformAction.Chat(longUnit, ("Chat.LongBribery" + (Battle.BattleCardUsageHistory.Count((Card card) => card is Bribery) % 2 + 1)).LocalizeWithChar(GameRun), 3f);
 		yield return DebuffAction<LongEscape>(longUnit, 80);
 		yield return DebuffAction<FirepowerNegative>(longUnit, 1);
 	}

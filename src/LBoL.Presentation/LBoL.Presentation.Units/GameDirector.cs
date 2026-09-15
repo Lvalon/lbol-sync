@@ -30,6 +30,8 @@ namespace LBoL.Presentation.Units;
 
 public class GameDirector : Singleton<GameDirector>
 {
+	private const float MaxFrameTime = 0.25f;
+
 	private const string DefaultFormation = "Triangle";
 
 	[SerializeField]
@@ -67,7 +69,11 @@ public class GameDirector : Singleton<GameDirector>
 
 	private static readonly List<EffectWidget> DoremyEnvironmentEffects = new List<EffectWidget>();
 
-	private const float MaxFrameTime = 0.25f;
+	public static float TimeStep { get; set; }
+
+	private float CurrentTime { get; set; }
+
+	private float Accumulator { get; set; }
 
 	private Dictionary<string, EnemyFormation> Formations { get; set; }
 
@@ -79,17 +85,83 @@ public class GameDirector : Singleton<GameDirector>
 
 	public static UnitView Player => Singleton<GameDirector>.Instance.PlayerUnitView;
 
+	public static UnitView MainEnemy
+	{
+		get
+		{
+			UnitView unitView = Enemies.FirstOrDefault((UnitView e) =>
+			{
+				Unit unit = e.Unit;
+				return unit is EnemyUnit enemyUnit && unit.IsAlive && enemyUnit.Config.Type == EnemyType.Boss;
+			});
+			if ((bool)unitView)
+			{
+				return unitView;
+			}
+			unitView = Enemies.FirstOrDefault((UnitView e) =>
+			{
+				Unit unit = e.Unit;
+				return unit is EnemyUnit enemyUnit && unit.IsAlive && enemyUnit.Config.Type == EnemyType.Elite;
+			});
+			if (!unitView)
+			{
+				return Enemies.FirstOrDefault((UnitView e) => e.Unit.IsAlive);
+			}
+			return unitView;
+		}
+	}
+
 	public static IReadOnlyList<UnitView> Enemies => Singleton<GameDirector>.Instance.EnemyUnitViews;
+
+	public bool PlayerEscaping => Player.Escaped;
 
 	private static Coroutine LoreChatRunner { get; set; }
 
 	private static int ShakingDamage { get; set; }
 
-	public static float TimeStep { get; set; }
+	private static void SetTimeStep()
+	{
+		TimeStep = 1f / 60f;
+		if ((double)TimeStep <= 0.001)
+		{
+			Debug.LogError("TimeSteptoo fast!");
+		}
+	}
 
-	private float CurrentTime { get; set; }
+	private void Update()
+	{
+		float time = Time.time;
+		float num = time - CurrentTime;
+		if (num > 0.25f)
+		{
+			num = 0.25f;
+		}
+		CurrentTime = time;
+		Accumulator += num;
+		while (Accumulator >= TimeStep)
+		{
+			MasterTick();
+			Accumulator -= TimeStep;
+		}
+	}
 
-	private float Accumulator { get; set; }
+	private void MasterTick()
+	{
+		if ((bool)PlayerUnitView)
+		{
+			PlayerUnitView.Tick();
+			foreach (DollView doll in PlayerUnitView.Dolls)
+			{
+				doll.Tick();
+			}
+		}
+		foreach (UnitView enemyUnitView in EnemyUnitViews)
+		{
+			enemyUnitView.Tick();
+		}
+		Singleton<GunManager>.Instance.Tick();
+		Singleton<EffectManager>.Instance.Tick();
+	}
 
 	private void Awake()
 	{
@@ -123,6 +195,7 @@ public class GameDirector : Singleton<GameDirector>
 		battle.ActionViewer.Register<LoseBlockShieldAction>(LoseBlockShieldViewer);
 		battle.ActionViewer.Register<ForceKillAction>(ForceKillViewer);
 		battle.ActionViewer.Register<EscapeAction>(EscapeViewer);
+		battle.ActionViewer.Register<PlayerEscapeAction>(PlayerEscapeViewer);
 		battle.ActionViewer.Register<DieAction>(MultipleDieViewer);
 		battle.ActionViewer.Register<InstantWinAction>(InstantWinViewer);
 		battle.ActionViewer.Register<ApplyStatusEffectAction>(ApplyStatusEffectViewer);
@@ -148,12 +221,18 @@ public class GameDirector : Singleton<GameDirector>
 		battle.ActionViewer.Unregister<LoseBlockShieldAction>(LoseBlockShieldViewer);
 		battle.ActionViewer.Unregister<ForceKillAction>(ForceKillViewer);
 		battle.ActionViewer.Unregister<EscapeAction>(EscapeViewer);
+		battle.ActionViewer.Unregister<PlayerEscapeAction>(PlayerEscapeViewer);
 		battle.ActionViewer.Unregister<DieAction>(MultipleDieViewer);
 		battle.ActionViewer.Unregister<InstantWinAction>(InstantWinViewer);
 		battle.ActionViewer.Unregister<ApplyStatusEffectAction>(ApplyStatusEffectViewer);
 		battle.ActionViewer.Unregister<RemoveStatusEffectAction>(RemoveStatusEffectViewer);
 		battle.GlobalStatusChanged -= OnGlobalStatusChanged;
 		Player.LeaveBattle(battle);
+	}
+
+	public static void EscapedPlayerGetBack(bool withAnimation = true)
+	{
+		Player.PlayerGetBackViewer(withAnimation);
 	}
 
 	private void OnGlobalStatusChanged()
@@ -1324,7 +1403,7 @@ public class GameDirector : Singleton<GameDirector>
 	private static IEnumerator ForceKillViewer(ForceKillAction action)
 	{
 		UnitView unit = GetUnit(action.Args.Target);
-		if (unit != null)
+		if ((bool)unit)
 		{
 			unit.OnForceKill();
 		}
@@ -1335,7 +1414,7 @@ public class GameDirector : Singleton<GameDirector>
 	{
 		Unit unit = action.Args.Unit;
 		UnitView unit2 = GetUnit(unit);
-		if (unit2 != null)
+		if ((bool)unit2)
 		{
 			if (unit is LoveGirl || unit.HasStatusEffect<DreamServant>())
 			{
@@ -1357,11 +1436,16 @@ public class GameDirector : Singleton<GameDirector>
 		UpdateEnemyMoveOrder();
 	}
 
+	private static IEnumerator PlayerEscapeViewer(PlayerEscapeAction action)
+	{
+		return Player.PlayerEscapeViewer();
+	}
+
 	private static IEnumerator InternalDieViewer(DieEventArgs args)
 	{
 		Unit unit = args.Unit;
 		UnitView unitView = GetUnit(unit);
-		if (unitView != null)
+		if ((bool)unitView)
 		{
 			yield return unitView.DieViewer();
 		}
@@ -1587,49 +1671,5 @@ public class GameDirector : Singleton<GameDirector>
 			}
 		}
 		yield return new WaitForSeconds(args.WaitTime);
-	}
-
-	private static void SetTimeStep()
-	{
-		TimeStep = 1f / 60f;
-		if ((double)TimeStep <= 0.001)
-		{
-			Debug.LogError("TimeSteptoo fast!");
-		}
-	}
-
-	private void Update()
-	{
-		float time = Time.time;
-		float num = time - CurrentTime;
-		if (num > 0.25f)
-		{
-			num = 0.25f;
-		}
-		CurrentTime = time;
-		Accumulator += num;
-		while (Accumulator >= TimeStep)
-		{
-			MasterTick();
-			Accumulator -= TimeStep;
-		}
-	}
-
-	private void MasterTick()
-	{
-		if ((bool)PlayerUnitView)
-		{
-			PlayerUnitView.Tick();
-			foreach (DollView doll in PlayerUnitView.Dolls)
-			{
-				doll.Tick();
-			}
-		}
-		foreach (UnitView enemyUnitView in EnemyUnitViews)
-		{
-			enemyUnitView.Tick();
-		}
-		Singleton<GunManager>.Instance.Tick();
-		Singleton<EffectManager>.Instance.Tick();
 	}
 }

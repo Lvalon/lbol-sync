@@ -49,6 +49,8 @@ public abstract class Doll : GameEntity
 		}
 	}
 
+	private int _deltaDamage;
+
 	private int _magic;
 
 	private readonly GameEventHandlerHolder _ownerHandlerHolder = new GameEventHandlerHolder();
@@ -62,7 +64,23 @@ public abstract class Doll : GameEntity
 	public DollConfig Config { get; protected set; }
 
 	[UsedImplicitly]
-	public virtual DamageInfo Damage => DamageInfo.Attack(ConfigDamage);
+	public virtual DamageInfo Damage => DamageInfo.Attack(ConfigDamage + DeltaDamage);
+
+	public int DeltaDamage
+	{
+		get
+		{
+			return _deltaDamage;
+		}
+		set
+		{
+			if (_deltaDamage != value)
+			{
+				_deltaDamage = value;
+				NotifyChanged();
+			}
+		}
+	}
 
 	public int ConfigDamage
 	{

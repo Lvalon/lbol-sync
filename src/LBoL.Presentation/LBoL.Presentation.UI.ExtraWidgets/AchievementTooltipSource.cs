@@ -32,7 +32,7 @@ public class AchievementTooltipSource : TooltipSource
 			{
 				return _widget.DisplayWord.Name;
 			}
-			return "Museum.Hidden".Localize();
+			return "Museum.Hidden".LocalizeFormat();
 		}
 	}
 
@@ -44,7 +44,7 @@ public class AchievementTooltipSource : TooltipSource
 			{
 				return _widget.DisplayWord.Description;
 			}
-			return "Museum.HiddenDescription".Localize();
+			return "Museum.HiddenDescription".LocalizeFormat();
 		}
 	}
 
@@ -55,6 +55,7 @@ public class AchievementTooltipSource : TooltipSource
 
 	protected override void Show()
 	{
+		_visible = true;
 		_id = TooltipsLayer.ShowAchievement(this);
 	}
 }

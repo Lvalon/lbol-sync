@@ -35,6 +35,7 @@ public class ExhibitTooltipSource : TooltipSource
 
 	protected override void Show()
 	{
+		_visible = true;
 		_id = TooltipsLayer.ShowExhibit(this);
 	}
 }

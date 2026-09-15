@@ -53,6 +53,20 @@ public class ShopCard : MonoBehaviour, IPointerClickHandler, IEventSystemHandler
 
 	public Card Card => cardWidget.Card;
 
+	public bool IsActive => Active;
+
+	public GameObject GamepadTarget
+	{
+		get
+		{
+			if (!Active)
+			{
+				return null;
+			}
+			return gameObject;
+		}
+	}
+
 	private bool Active { get; set; }
 
 	private bool CanAfford { get; set; }
@@ -65,6 +79,7 @@ public class ShopCard : MonoBehaviour, IPointerClickHandler, IEventSystemHandler
 
 	public void SetCard(Card cardContent, int cardPrice, bool canAfford, bool isDiscounted = false)
 	{
+		cardWidget.HideTooltip();
 		cardWidget.Card = cardContent;
 		SetPrice(cardPrice, canAfford, isDiscounted);
 		Active = true;
@@ -72,6 +87,10 @@ public class ShopCard : MonoBehaviour, IPointerClickHandler, IEventSystemHandler
 		content.gameObject.SetActive(value: true);
 		content.localScale = new Vector3(1f, 1f, 1f);
 		soldOut.gameObject.SetActive(value: false);
+		if (Hovering)
+		{
+			cardWidget.ShowTooltip();
+		}
 	}
 
 	public void SetPrice(int cardPrice, bool canAfford, bool isDiscounted = false)
@@ -142,7 +161,7 @@ public class ShopCard : MonoBehaviour, IPointerClickHandler, IEventSystemHandler
 
 	public void OnPointerClick(PointerEventData eventData)
 	{
-		if (!Active || ShopPanel.LockedByInteractionMinimized)
+		if (!Active || !ShopPanel.CanPurchase || ShopPanel.LockedByInteractionMinimized)
 		{
 			return;
 		}

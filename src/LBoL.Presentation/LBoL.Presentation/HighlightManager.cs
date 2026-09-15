@@ -5,6 +5,7 @@ using LBoL.Presentation.UI;
 using UnityEngine;
 using UnityEngine.Experimental.Rendering;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
 namespace LBoL.Presentation;
@@ -62,6 +63,8 @@ public sealed class HighlightManager : MonoBehaviour
 				filterMode = FilterMode.Bilinear
 			};
 			_camera = CameraController.DuplicateSceneCamera("Highlight Camera: " + _name);
+			_camera.GetUniversalAdditionalCameraData().renderShadows = false;
+			_camera.useOcclusionCulling = false;
 			_camera.cullingMask = 1 << layerIndex;
 			_camera.targetTexture = _renderTexture;
 			_rawImage = UiManager.CreateHighlightRawImage("Highlight RawImage: " + _name);

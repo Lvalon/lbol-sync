@@ -19,11 +19,21 @@ public sealed class Penglai : Doll
 		GunName = "Simple1";
 	}
 
+	protected override IEnumerable<BattleAction> PassiveActions()
+	{
+		DeltaDamage += Value1;
+		yield break;
+	}
+
 	protected override IEnumerable<BattleAction> ActiveActions()
 	{
 		if (!Battle.BattleShouldEnd)
 		{
 			yield return new DamageAction(Owner, Battle.LowestHpEnemy, Damage, "Simple1");
+			if (!Battle.BattleShouldEnd)
+			{
+				yield return new GainManaAction(Mana);
+			}
 		}
 	}
 
@@ -31,19 +41,12 @@ public sealed class Penglai : Doll
 	{
 		if (!Battle.BattleShouldEnd)
 		{
-			yield return new DamageAction(Owner, Battle.LowestHpEnemy, Damage, "Simple1");
+			yield return new DamageAction(Owner, selector.SelectedEnemy, Damage, "Simple1");
 			if (!Battle.BattleShouldEnd)
 			{
+				yield return new GainManaAction(Mana);
 				yield return new RemoveDollAction(this);
 			}
-		}
-	}
-
-	public override IEnumerable<BattleAction> OnRemove()
-	{
-		if (!Battle.BattleShouldEnd && Magic > 0)
-		{
-			yield return new GainManaAction(Mana * Magic);
 		}
 	}
 }

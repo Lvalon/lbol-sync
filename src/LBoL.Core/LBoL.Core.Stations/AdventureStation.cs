@@ -26,7 +26,8 @@ public sealed class AdventureStation : Station, IAdventureStation
 		return new StationRecord
 		{
 			Type = Type,
-			Adventure = Adventure.GetType().Name
+			Adventure = Adventure.GetType().Name,
+			RewardsReplaceWithMoney = RewardsReplaceWithMoney
 		};
 	}
 }

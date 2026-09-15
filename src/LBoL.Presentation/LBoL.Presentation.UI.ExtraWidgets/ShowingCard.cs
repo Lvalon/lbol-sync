@@ -46,6 +46,10 @@ public sealed class ShowingCard : MonoBehaviour, IPointerEnterHandler, IEventSys
 	private void Awake()
 	{
 		CardWidget = GetComponent<CardWidget>();
+		if (!canDetail && TryGetComponent<GamepadCardController>(out var component))
+		{
+			component.SetGamepadButtonEnabled(GamepadButtonKey.X, enabled: false);
+		}
 	}
 
 	private void Update()

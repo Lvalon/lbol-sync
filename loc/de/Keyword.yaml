@@ -25,8 +25,8 @@ Exile:
   Name: 'Exil'
 Echo:
   Name: 'Echo'
-  Description: 'Nachdem diese Karte gespielt wurde, sofern diese Karte keine |Kopie|
-    ist, füge deiner Hand eine Kopie dieser Karte hinzu. Sie hat |Exil| und verliert
+  Description: 'Fügt deiner Hand eine Kopie dieser Karte hinzu, nachdem diese Karte
+    gespielt wurde, sofern diese Karte keine |Kopie| ist. Sie hat |Exil| und verliert
     |Echo|.'
 Ethereal:
   Name: 'Ätherisch'
@@ -34,7 +34,7 @@ Ethereal:
     auf deiner Hand befindet.'
 Scry:
   Name: 'Hellsicht X'
-  Description: 'Schaue dir die obersten X Karten von deinem Ziehstapel in der korrekten
+  Description: 'Schaue dir die obersten X Karten in deinem Ziehstapel in der korrekten
     Reihenfolge an. Eine beliebige Anzahl dieser Karten können in den Ablagestapel
     gelegt werden.'
 HybridCost:
@@ -69,7 +69,7 @@ TempRetain:
     Dieser Effekt bleibt aktiv, bis diese Karte gespielt wird oder dein nächster Zug
     beginnt.'
 Purified:
-  Description: 'Farbige Manakosten werden von dieser Karte entfernt.'
+  Description: 'Entfernt die farbigen Manakosten dieser Karte.'
   Name: 'Rein'
 AutoExile:
   Name: 'Automatisches Exil'
@@ -82,7 +82,7 @@ AutoExile:
 Debut:
   Name: 'Debüt'
   Description: 'Dieser Effekt aktiviert sich nur, wenn diese Karte zum ersten Mal
-    in diesem Kampf gespielt wird.'
+    in einem Kampf gespielt wird.'
 Instinct:
   Name: 'Instinkt'
   Description: 'Dieser Effekt aktiviert sich nur, wenn diese Karte sich ganz links
@@ -94,7 +94,7 @@ XCost:
     (Die Kosten können unten links im Manapool eingestellt werden)'
 Synergy:
   Name: 'Synergie Y'
-  Description: 'Wiederhole für jedes Y, dass für diese Karte bezahlt wurde, den beschriebenen
+  Description: 'Wiederhole für jedes Y, das für diese Karte bezahlt wurde, den beschriebenen
     Effekt erneut.'
 Purify:
   Description: 'Wandle X farbiges Mana in <sprite="ManaSprite" name="C"> um.'
@@ -107,7 +107,7 @@ Morph:
   Name: 'Kosten Ändern'
   Description: 'Die Kosten dieser Karte werden bis zum Ende des Kampfes geändert.'
 TempMorph:
-  Name: 'Kosten Temporär Ändern'
+  Name: 'Temporäre Kostenänderung'
   Description: 'Die Kosten dieser Karte werden geändert, bis sie die Hand verlässt.'
 Overdrive:
   Name: 'Überladen X'
@@ -167,7 +167,7 @@ Deploy:
   Name: 'Platzieren'
   Description: 'Platziere eine Puppe auf das Schlachtfeld.
 
-    Dieser Effekt schlägt fehl, falls alle freien Plätze belegt sind.'
+    Ersetze die älteste Puppe, falls alle freien Plätze belegt sind.'
 Basic:
   Name: 'Basis'
   Description: 'Diese Karte ist Bestandteil der Startbibliothek.'
@@ -224,8 +224,8 @@ FollowCard:
   Name: 'Folgeaktion'
 EternalEcho:
   Name: 'Ewiges Echo'
-  Description: 'Nachdem diese Karte gespielt wurde, sofern diese Karte keine |Kopie|
-    ist, füge deiner Hand eine Kopie dieser Karte hinzu. Sie hat |Exil|.'
+  Description: 'Fügt deiner Hand eine Kopie dieser Karte hinzu, nachdem diese Karte
+    gespielt wurde, sofern diese Karte keine |Kopie| ist. Sie hat |Exil|.'
 Kicker:
   Name: 'Bonus X'
   Description: 'Zusätzliches Mana kann benutzt werden, um diese Karte zu bezahlen.
@@ -239,3 +239,8 @@ Promote:
   Description: 'Werte eine Puppe auf.
 
     Aktiviere eine von 3 zufälligen Aufwertungen.'
+Disposable:
+  Description: "Karten mit |Einweg| werden aus dem Kampf und aus der Bibliothek entfernt,\
+    \ nachdem sie gespielt wurden.\nSie können nicht während des Kampfes zufällig\
+    \ erschaffen oder kopiert werden."
+  Name: Einweg

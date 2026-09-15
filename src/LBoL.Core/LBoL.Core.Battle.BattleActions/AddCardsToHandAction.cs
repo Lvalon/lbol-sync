@@ -9,21 +9,21 @@ public class AddCardsToHandAction : EventBattleAction<CardsEventArgs>
 {
 	public AddCardsType PresentationType { get; }
 
-	public bool Returning { get; }
+	public bool DontSetInstanceId { get; }
 
 	public AddCardsToHandAction(params Card[] cards)
 		: this(cards, AddCardsType.Normal, false)
 	{
 	}
 
-	public AddCardsToHandAction(IEnumerable<Card> cards, AddCardsType presentationType = AddCardsType.Normal, bool returning = false)
+	public AddCardsToHandAction(IEnumerable<Card> cards, AddCardsType presentationType = AddCardsType.Normal, bool dontSetInstanceId = false)
 	{
 		Args = new CardsEventArgs
 		{
 			Cards = cards.ToArray()
 		};
 		PresentationType = presentationType;
-		Returning = returning;
+		DontSetInstanceId = dontSetInstanceId;
 	}
 
 	internal override IEnumerable<Phase> GetPhases()
@@ -50,7 +50,7 @@ public class AddCardsToHandAction : EventBattleAction<CardsEventArgs>
 			Card[] cards = Args.Cards;
 			foreach (Card card in cards)
 			{
-				if (Battle.AddCardToHand(card, Returning) == CancelCause.None)
+				if (Battle.AddCardToHand(card, DontSetInstanceId) == CancelCause.None)
 				{
 					list.Add(card);
 				}

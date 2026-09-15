@@ -19,38 +19,6 @@ namespace LBoL.Core.StatusEffects;
 [Localizable]
 public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDisplayWord>, INotifyActivating
 {
-	private class OpposeHandler
-	{
-		private readonly List<(Type otherType, Func<StatusEffect, StatusEffect, OpposeResult> handler)> _opposingTypes = new List<(Type, Func<StatusEffect, StatusEffect, OpposeResult>)>();
-
-		public OpposeHandler(Type type)
-		{
-			Type[] interfaces = type.GetInterfaces();
-			foreach (Type type2 in interfaces)
-			{
-				if (type2.IsGenericType && type2.GetGenericTypeDefinition() == typeof(IOpposing<>))
-				{
-					Type item = type2.GetGenericArguments()[0];
-					MethodInfo method = type2.GetMethod("Oppose");
-					_opposingTypes.Add((item, (StatusEffect self, StatusEffect other) => (OpposeResult)method.Invoke(self, new object[1] { other })));
-				}
-			}
-		}
-
-		public OpposeResult? Oppose(StatusEffect self, StatusEffect effect)
-		{
-			Type type = effect.GetType();
-			foreach (var (type2, func) in _opposingTypes)
-			{
-				if (type2.IsAssignableFrom(type))
-				{
-					return func(self, effect);
-				}
-			}
-			return null;
-		}
-	}
-
 	internal sealed class StatusEffectFormatWrapper : GameEntityFormatWrapper
 	{
 		private readonly StatusEffect _effect;
@@ -94,6 +62,38 @@ public abstract class StatusEffect : GameEntity, IDisplayWord, IEquatable<IDispl
 			}
 			int value2 = battle2.CalculateDamage(_effect, battle2.Player, null, damageInfo);
 			return GameEntityFormatWrapper.WrappedFormatNumber(num, value2, format);
+		}
+	}
+
+	private class OpposeHandler
+	{
+		private readonly List<(Type otherType, Func<StatusEffect, StatusEffect, OpposeResult> handler)> _opposingTypes = new List<(Type, Func<StatusEffect, StatusEffect, OpposeResult>)>();
+
+		public OpposeHandler(Type type)
+		{
+			Type[] interfaces = type.GetInterfaces();
+			foreach (Type type2 in interfaces)
+			{
+				if (type2.IsGenericType && type2.GetGenericTypeDefinition() == typeof(IOpposing<>))
+				{
+					Type item = type2.GetGenericArguments()[0];
+					MethodInfo method = type2.GetMethod("Oppose");
+					_opposingTypes.Add((item, (StatusEffect self, StatusEffect other) => (OpposeResult)method.Invoke(self, new object[1] { other })));
+				}
+			}
+		}
+
+		public OpposeResult? Oppose(StatusEffect self, StatusEffect effect)
+		{
+			Type type = effect.GetType();
+			foreach (var (type2, func) in _opposingTypes)
+			{
+				if (type2.IsAssignableFrom(type))
+				{
+					return func(self, effect);
+				}
+			}
+			return null;
 		}
 	}
 

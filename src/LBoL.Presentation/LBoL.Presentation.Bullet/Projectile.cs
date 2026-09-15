@@ -515,6 +515,7 @@ public abstract class Projectile : MonoBehaviour
 
 	public virtual void Spawn()
 	{
+		transform.localScale = Vector3.one;
 		transform.localPosition = new Vector3(Launcher.V2.x, Launcher.V2.y);
 		FirstTickFlag = true;
 		BulletEvents = Launcher.BulletEvents;
@@ -553,27 +554,45 @@ public abstract class Projectile : MonoBehaviour
 
 	protected virtual void Die()
 	{
+		for (int num = transform.childCount - 1; num >= 0; num--)
+		{
+			Transform child = transform.GetChild(num);
+			if (child.TryGetComponent<EffectWidget>(out var component))
+			{
+				component.transform.SetParent(Singleton<EffectManager>.Instance.transform, worldPositionStays: true);
+				component.DieOut();
+			}
+			else
+			{
+				UnityEngine.Object.Destroy(child.gameObject);
+			}
+		}
 		if (EffectWidget != null)
 		{
-			EffectWidget.transform.SetParent(Singleton<EffectManager>.Instance.transform);
-			EffectWidget.DieOut();
+			EffectWidget = null;
 		}
+		Position = default;
 		LifeTick = 0;
+		float angle = Angle;
 		Speed = 0.01f;
 		Angle = 0f;
 		Acc = 0f;
 		AccAngle = 0f;
+		HasAcc = false;
+		_lastVector = null;
+		VelocityUpdating = false;
 		SetVelocity();
 		BulletEvents?.Clear();
 		if (Launcher != null)
 		{
 			Launcher.Active = false;
 			Launcher.DeathPositionV2 = transform.localPosition;
-			Launcher.DeathAngle = Angle;
+			Launcher.DeathAngle = angle;
 			if (Launcher.Piece.IsParentPieceType3)
 			{
 				GunManager.DeathRattle(Launcher);
 			}
+			Launcher.Projectile = null;
 			Launcher = null;
 		}
 		Active = false;

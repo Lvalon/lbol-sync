@@ -112,6 +112,8 @@ public sealed class GameRunController
 
 	public RandomGen BattleCardRng { get; private set; }
 
+	public RandomGen BattleTransformCardRng { get; private set; }
+
 	public RandomGen ShuffleRng { get; private set; }
 
 	public RandomGen EnemyMoveRng { get; private set; }
@@ -140,9 +142,15 @@ public sealed class GameRunController
 
 	public IReadOnlyList<Card> BaseDeck => _baseDeck.AsReadOnly();
 
-	public IEnumerable<Card> BaseDeckWithoutUnremovable => _baseDeck.Where((Card card) => !card.Unremovable);
+	public IEnumerable<Card> BaseDeckRemovable => _baseDeck.Where((Card card) => !card.Unremovable);
 
-	public IEnumerable<Card> BaseDeckInBossRemoveReward => _baseDeck.Where((Card card) => !card.IsBasic && !card.Negative);
+	public IEnumerable<Card> BaseDeckWithoutUnremovable => BaseDeckRemovable;
+
+	public IEnumerable<Card> BaseDeckNonbasic => BaseDeck.Where((Card card) => !card.Unremovable && !card.IsBasic);
+
+	public IEnumerable<Card> BaseDeckPositiveNonbasic => _baseDeck.Where((Card card) => !card.Unremovable && card.Positive && !card.IsBasic);
+
+	public IEnumerable<Card> BaseDeckInBossRemoveReward => BaseDeckPositiveNonbasic;
 
 	public int Money { get; private set; }
 
@@ -405,6 +413,7 @@ public sealed class GameRunController
 		GameRunEventRng = new RandomGen(RootRng.NextULong());
 		BattleRng = new RandomGen(RootRng.NextULong());
 		BattleCardRng = new RandomGen(RootRng.NextULong());
+		BattleTransformCardRng = new RandomGen(RootRng.NextULong());
 		ShuffleRng = new RandomGen(RootRng.NextULong());
 		EnemyMoveRng = new RandomGen(RootRng.NextULong());
 		EnemyBattleRng = new RandomGen(RootRng.NextULong());
@@ -1842,7 +1851,7 @@ public sealed class GameRunController
 
 	internal Exhibit[] InternalLoseAllExhibits(bool removeFromRecord)
 	{
-		Exhibit[] array = Player.Exhibits.Where((Exhibit e) => e.LosableType == ExhibitLosableType.Losable).ToArray();
+		Exhibit[] array = Player.Exhibits.Where((Exhibit e) => e.LosableType == ExhibitLosableType.Losable && e.CanLoseInBattle).ToArray();
 		Exhibit[] array2 = array;
 		foreach (Exhibit exhibit in array2)
 		{
@@ -1967,14 +1976,22 @@ public sealed class GameRunController
 		GenerateRecords(isAbandon: true);
 	}
 
-	private void GenerateRecords(bool isAbandon, EnemyGroup failingEnemyGroup = null, Adventure failingAdventure = null)
+	public void EnsureGameRunRecord()
+	{
+		if (GameRunRecord == null)
+		{
+			GenerateRecords(isAbandon: false, null, null, addCurrentStationRecord: false);
+		}
+	}
+
+	private void GenerateRecords(bool isAbandon, EnemyGroup failingEnemyGroup = null, Adventure failingAdventure = null, bool addCurrentStationRecord = true)
 	{
 		if (GameRunRecord != null)
 		{
 			Debug.LogError("GenerateRecords multiple times");
 			return;
 		}
-		if (!isAbandon)
+		if (!isAbandon & addCurrentStationRecord)
 		{
 			if (CurrentStation == null)
 			{
@@ -2055,6 +2072,7 @@ public sealed class GameRunController
 			GamerunEventRng = GameRunEventRng.State,
 			BattleRng = BattleRng.State,
 			BattleCardRng = BattleCardRng.State,
+			BattleTransformCardRng = BattleTransformCardRng.State,
 			ShuffleRng = ShuffleRng.State,
 			EnemyMoveRng = EnemyMoveRng.State,
 			EnemyBattleRng = EnemyBattleRng.State,
@@ -2186,6 +2204,7 @@ public sealed class GameRunController
 			GameRunEventRng = RandomGen.FromState(data.GamerunEventRng),
 			BattleRng = RandomGen.FromState(data.BattleRng),
 			BattleCardRng = RandomGen.FromState(data.BattleCardRng),
+			BattleTransformCardRng = RandomGen.FromState(data.BattleTransformCardRng),
 			ShuffleRng = RandomGen.FromState(data.ShuffleRng),
 			EnemyMoveRng = RandomGen.FromState(data.EnemyMoveRng),
 			EnemyBattleRng = RandomGen.FromState(data.EnemyBattleRng),
@@ -2358,6 +2377,7 @@ public sealed class GameRunController
 				{
 					throw new InvalidDataException($"Entered battle station enemy group {battleStationEnemyGroup} is not found while SaveTiming = {data.Timing}");
 				}
+				battleStation.RewardsReplaceWithMoney = data.RewardsReplaceWithMoney;
 				gameRunController.CurrentStation = battleStation;
 				battleStation.ForceFinish();
 				gameRunController.FinishStation(battleStation);

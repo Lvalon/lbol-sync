@@ -19,7 +19,7 @@ public sealed class SingleRoute : Stage
 		EnemyPoolAct3 = new UniqueRandomPool<string>(fallback: true) { "17" };
 		EliteEnemyPool = new UniqueRandomPool<string>(fallback: true) { "Doremy" };
 		BossPool = new RepeatableRandomPool<string> { "Alice" };
-		AdventurePool = new UniqueRandomPool<Type>(fallback: true) { typeof(BuduSuanming) };
+		AdventurePool = new UniqueRandomPool<Type>(fallback: true) { typeof(YachieOppression) };
 	}
 
 	public override void InitBoss(RandomGen rng)
@@ -29,6 +29,6 @@ public sealed class SingleRoute : Stage
 
 	public override GameMap CreateMap()
 	{
-		return GameMap.CreateSingleRoute(Boss.Id, StationType.Boss);
+		return GameMap.CreateSingleRoute(Boss.Id, StationType.Adventure, StationType.Boss);
 	}
 }

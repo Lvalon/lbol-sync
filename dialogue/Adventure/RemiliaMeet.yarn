@@ -67,7 +67,19 @@ title: Main
 -> [Leave] Nothing happens. #line:014dfb8
     <<if getPlayerId() == "Sakuya">>
         <<lPlayerName>>
-        "Cut it out, milady. You should head back before the sun comes out." #line:0ab3c60
+        "Cut it out, Milady. You should head back before the sun comes out." #line:0ab3c60
+    <<elseif getPlayerId() == "Reimu">>
+        <<lPlayerName>>
+        "A vampire shrine maiden? I'm not really into that kind of pairing." #line:0a5c6bd
+    <<elseif getPlayerId() == "Marisa">>
+        <<lPlayerName>>
+        "A vampire magician? That combination is a bit too cliché." #line:0860fd7
+    <<elseif getPlayerId() == "Cirno">>
+        <<lPlayerName>>
+        "A vampire fairy? It'd be bad if it's not the strongest." #line:02764e6
+    <<elseif getPlayerId() == "Koishi">>
+        <<lPlayerName>>
+        "A vampire? Blood doesn't seem to be tasty." #line:0538fce
     <<else>>
         {getPlayerName()} doesn't want to be the devil's minion. #line:0d8c336
     <<endif>>

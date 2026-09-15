@@ -139,8 +139,8 @@ public sealed class Long : EnemyUnit
 		if (!_paperChatOnce)
 		{
 			PlayerUnit player = Battle.Player;
-			string text = (player.HasHomeName ? player.GetHomeName() : "Chat.LongPlace".Localize());
-			yield return PerformAction.Chat(this, "Chat.LongPaper".LocalizeFormat(text), 3f, 0f, 1.5f);
+			string text = (player.HasHomeName ? player.GetHomeName() : "Chat.LongPlace".LocalizeWithChar(GameRun));
+			yield return PerformAction.Chat(this, "Chat.LongPaper".LocalizeFormatWithChar(GameRun, text), 3f, 0f, 1.5f);
 		}
 		yield return PerformAction.Animation(this, "defend", 0.5f);
 		int lightLevel = LightLevel;
@@ -176,14 +176,14 @@ public sealed class Long : EnemyUnit
 		if (!_paperChatOnce)
 		{
 			_paperChatOnce = true;
-			yield return PerformAction.Chat(Battle.Player, "Chat.LongPaperPlayer".Localize(), 3f, 0f, 1.5f);
+			yield return PerformAction.Chat(Battle.Player, "Chat.LongPaperPlayer".LocalizeWithChar(GameRun), 3f, 0f, 1.5f);
 		}
 	}
 
 	private IEnumerable<BattleAction> EscapeActions()
 	{
-		yield return PerformAction.Chat(this, "Chat.LongEscape1".Localize(), 3f, 0f, 3.2f);
-		yield return PerformAction.Chat(this, "Chat.LongEscape2".Localize(), 3f, 0f, 3.2f);
+		yield return PerformAction.Chat(this, "Chat.LongEscape1".LocalizeWithChar(GameRun), 3f, 0f, 3.2f);
+		yield return PerformAction.Chat(this, "Chat.LongEscape2".LocalizeWithChar(GameRun), 3f, 0f, 3.2f);
 		yield return new EscapeAction(this);
 	}
 

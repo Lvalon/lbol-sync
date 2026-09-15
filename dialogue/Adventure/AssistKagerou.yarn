@@ -17,59 +17,34 @@ title: Main
 <<optionCard 1 {$wolfFur}>>
 <<optionActive 2 false>>
 -> [No Fluff] Gain a random Exhibit. Add |{getCardName($wolfFur)}| to the library. <<if !$isSentinel>> #line:09559cc
-    <<if getPlayerId() == "Reimu">>
-        <<lPlayerName>>
-        "Of course! An incident on this level will be resolved in no time." #line:0b52d4a
-    <<elseif getPlayerId() == "Marisa">>
-        <<lPlayerName>>
-        "Yup, the more useful items the better. I'll be taking that!" #line:081ac28
-    <<elseif getPlayerId() == "Sakuya">>
-        <<lPlayerName>>
-        "It's nothing. I'm glad to help." #line:05edfc7
-    <<elseif getPlayerId() == "Cirno">>
-        <<lPlayerName>>
-        "Sure! I LOVE freezing those animals with slippery skin!" #line:0af915c
-    <<else>>
-        <<lPlayerName>>
-        "Of course!" #line:02e376a
-    <<endif>>
+    <<lPlayerName>>
+    "Of course!" #line:02e376a
+    // as Reimu: "Of course! An incident on this level will be resolved in no time."
+    // as Marisa: "Yup, the more useful items the better. I'll be taking that!"
+    // as Sakuya: "It's nothing. I'm glad to help."
+    // as Cirno: "Sure! I LOVE freezing those animals with slippery skin!"
     <<crossfadeAdventureImage "2" 0.2>>
     <<lEnemyName Kagerou>>
     "I can always count on you, {getPlayerShortName()}. My travel plans are back on track!" #line:0d416e0
     <<gainExhibit {$exhibitReward}>>
-    <<if getPlayerId() == "Sakuya">>
-        <<lPlayerName>>
-        (I got glomped by Kagerou... Her hairs are all shed over me... I'll have to clean up.) #line:0bae5c2
-    <<elseif getPlayerId() == "Cirno">>
-        <<lPlayerName>>
-        (I got glomped by Kagerou... She feels so warm...) #line:0d2dc98
-    <<else>>
-        <<lPlayerName>>
-        (I got glomped by Kagerou... Her hairs are all shed over me...) #line:05164d7
-    <<endif>>
+    <<lPlayerName>>
+    (I got glomped by Kagerou... Her hairs are all shed over me...) #line:05164d7
+    // as Sakuya: (I got glomped by Kagerou... Her hairs are all shed over me... I'll have to clean up.)
+    // as Cirno: (I got glomped by Kagerou... She feels so warm...)
     <<gainCards {$wolfFur}>>
 -> [Invalid] All eligible Exhibits have been acquired. <<if $isSentinel>> #line:0361c5f
 -> [Yes Fluff] Gain {$powerGain} <sprite="Point" name="Power">. #line:05b62f1
     <<gainPower {$powerGain}>>
-    <<if getPlayerId() == "Reimu">>
-        <<lPlayerName>>
-        "Sorry, gotta run!"\n(Does the same thing happen to Aunn on a full Moon?) #line:0de07bc
-        <<lEnemyName Kagerou>>
-        "Is your time worth that much?!" #line:0ec7798
-    <<elseif getPlayerId() == "Sakuya">>
-        <<lPlayerName>>
-        "A cute fluffy werewolf you say... perhaps milady will view werewolves in a different light as a result." #line:048e49c
-        <<lEnemyName Kagerou>>
-        "I'm not a pet!" #line:0db19aa
-    <<elseif getPlayerId() == "Cirno">>
-        <<lPlayerName>>
-        "Isn't that the exhibit you're holding? So you were the thief!" #line:0019876
-        <<lEnemyName Kagerou>>
-        "I suppose an idiot shouldn't be counted on..." #line:02b58af
-    <<else>>
-        <<lPlayerName>>
-        "Isn't a fluffy doggo the hottest thing nowadays? It's better you stay this way!" #line:0668b2a
-        <<lEnemyName Kagerou>>
-        "I'm a wolf, not a dog!" #line:0d0e5fe
-    <<endif>>
+    <<lPlayerName>>
+    "Isn't a fluffy doggo the hottest thing nowadays? It's better you stay this way!" #line:0668b2a
+    // as Reimu: "Sorry, gotta run!"\n(Does the same thing happen to Aunn on a full Moon?)
+    // as Sakuya: "A cute fluffy werewolf you say... perhaps Milady will view werewolves in a different light as a result."
+    // as Cirno: "Isn't that the exhibit you're holding? So you were the thief!"
+    // as Koishi: "It smells like beast. I don't think I want this anymore."
+    <<lEnemyName Kagerou>>
+    "I'm a wolf, not a dog!" #line:0d0e5fe
+    // as Reimu: "Is your time worth that much?!"
+    // as Sakuya: "I'm not a pet!"
+    // as Cirno: "I suppose an idiot shouldn't be counted on..."
+    // as Koishi: "That's too much! It's not gonna smell... right?"
 ===

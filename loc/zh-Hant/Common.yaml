@@ -128,6 +128,7 @@ UI:
     SelectAllSameColorBaseMana: 選擇同色全部
     OpenCardDetail: 詳細
     PlayCard: 打出
+  GamepadSideCloseHint: 按下{0}關閉
 MainMenu:
   NewGame: 新遊戲
   RestoreGame: 繼續遊戲
@@ -206,7 +207,7 @@ StartGame:
   SkillExhibit: 初始展品
   StartMoney: 初始攜帶金錢
   StartHp: 初始生命值
-  DifficultyHint: '沒玩過《殺戮尖塔》的話，建議先玩 Easy 難度'
+  DifficultyHint: '沒玩過{Censor:select false=''《殺戮尖塔》'' true=''卡牌構築類遊戲''}的話，建議先玩 Easy 難度''。'
   ClearNormal: 已通關
   ClearTrue: 已完美通關
   NeedClear: 通關前一個難度解鎖
@@ -299,6 +300,7 @@ Setting:
   RenderScale: 渲染倍率
   FullScreen: 全螢幕
   Vsync: 垂直同步（{0}幀）
+  SwitchResolution.Auto: 自動切換
   ScreenVibration: 螢幕震動
   Language: 語言
 
@@ -330,8 +332,8 @@ Setting:
   AnimatingEnvironmentDescription: 在關卡場景及隙間小屋中使用動態背景。
   SingleEnemyAutoSelect: 自動選擇單個敵人
   SingleEnemyAutoSelectDescription: 在剩下最後一名敵人時，指定單個目標的卡牌，不需要精確地瞄準就會選擇它。
-  ShowShortcut: 顯示手牌快捷鍵
-  ShowShortcutDescription: 在手牌上方顯示快速選擇按鍵文本
+  ShowShortcut: 顯示{Gamepad:select true='手牌序列' false='手牌快捷鍵'}
+  ShowShortcutDescription: 在手牌上方顯示{Gamepad:select true='手牌序列' false='快速選擇按鍵文本'}
   ShowReload: 顯示回到過去次數
   ShowReloadDescription: 在地圖界面顯示本次遊戲的回到過去次數、是否揭示命運狀態
   Shake: 螢幕震動
@@ -381,6 +383,9 @@ Setting:
     ShowEnemyMoveOrder: 顯示敵方行動順序（按住）
     RebindMessage: 請按下對應“{0}”的按鍵，按 Esc 取消
 
+    OriginalButton: 原按鍵
+    ButtonMapping: 按鍵映射
+    GamepadRebindMessage: 請按下對應“{0}”的手柄按鍵，按 Esc 取消
   ShowCardOrder: 顯示卡牌順序
   ShowCardOrderDescription: "在卡牌上方顯示它在對應牌組中的順序。\n\n只對可以顯示實際順序的牌組有效（默認是牌庫、棄牌堆和放逐區）。\n\
     對於抽牌堆和棄牌堆，還會額外指示牌堆頂和牌堆底。\n\n設置爲關閉時，也可以按下「顯示敵人順序鍵」顯示。"
@@ -399,10 +404,11 @@ Setting:
   LoopOrder: 循環顏色風格卡牌
   LoopOrderOff: 關 <sprite="ManaSprite" name="HWR">
   LoopOrderOn: 開 <sprite="ManaSprite" name="HRW">
-  LoopOrderDescription: "使用《萬智牌》風格的、五行相生顏色循環來表示雙色卡牌。\n白紅、白綠、藍綠這三組顏色的順序將會被反轉。\n<sprite=\"\
-    ManaSprite\" name=\"HWR\"><sprite=\"ManaSprite\" name=\"HWG\"><sprite=\"ManaSprite\"\
-    \ name=\"HUG\">→<sprite=\"ManaSprite\" name=\"HRW\"><sprite=\"ManaSprite\" name=\"\
-    HGW\"><sprite=\"ManaSprite\" name=\"HGU\">\n只對雙色卡牌的底色和費用順序生效（包含混血費用圖標），不會影響法力池的順序。"
+  LoopOrderDescription: "使用{Censor:select false='《萬智牌》風格的、' true='' }五行相生顏色循環來表示雙色卡牌。\n\
+    白紅、白綠、藍綠這三組顏色的順序將會被反轉。\n<sprite=\"ManaSprite\" name=\"HWR\"><sprite=\"ManaSprite\"\
+    \ name=\"HWG\"><sprite=\"ManaSprite\" name=\"HUG\">→<sprite=\"ManaSprite\" name=\"\
+    HRW\"><sprite=\"ManaSprite\" name=\"HGW\"><sprite=\"ManaSprite\" name=\"HGU\"\
+    >\n只對雙色卡牌的底色和費用順序生效（包含混血費用圖標），不會影響法力池的順序。"
   RightClickCancel: 鼠標右鍵作為返回
   TooltipWide: 更闊的提示框
   QuickPlay: 快速出牌
@@ -412,6 +418,7 @@ Setting:
   SingleClick: 單擊出牌
   RightClickCancelDescription: 是否使用鼠標右鍵作為返回鍵：取消行動、關閉大部分遊戲界面。
   TooltipWideDescription: "如果提示框過長，會改為顯示更闊的版本。\n此選項打開時將永遠允許使用更闊的提示框。\n對於部分語言來說，可以解決提示框標題過長顯示為兩行的問題。"
+  TurboHighLevelHint: 過高的遊戲速度可能會破壞遊戲的音畫體驗，建議在較低的遊戲速率下熟悉遊戲流程。
 History:
   Puzzles: '{0} {1}個難題'
   Mana: 法力
@@ -452,6 +459,7 @@ Map:
   Trade: 交易
   BattleAdvTest: 測試
 
+  GamepadHint: 按下{0}關閉地圖
 Chat:
   #詐騙兔子
   FraudRabbitStart1: 我有關於犯人的情報，只要你肯付錢就告訴你。
@@ -561,6 +569,9 @@ Chat:
   LongPaper: 這是{0}今年訂的報紙，請拿走
   LongPlace: 你家
   LongPaperPlayer: "？？？\n谁会订这种东西啊？"
+  CardFraud: 作戰成功
+  Rin1.Cirno: 小妹你的「{0}」好可愛！好想帶回家！
+  Rin2.Cirno: 哎呀!小妹你下手好狠哦~
 ErrorChat:
   MoneyNotEnough: 沒有足夠金錢
   LowMana: 沒有足夠的法力
@@ -585,6 +596,7 @@ ErrorChat:
   NoAbilityCardInHand: 手中沒有能力牌
   Tired: 我十分疲累
   LowMagic: 人偶的魔力值不足
+  CantFraud: 這種小花招可騙不到我
 Debut:
   EirinChats:
   - 別摸魚了，{0}
@@ -637,7 +649,7 @@ Cards:
   RemoveDialog: 確定移除卡牌？
   TransformDialog: 確定變化卡牌？
   Size: ' {0} 張牌'
-  Show: 懸停/右鍵卡牌，以查看詳細信息
+  Show: 懸停/{Gamepad:select true='X鍵點擊' false='右鍵'}卡牌，以查看詳細資訊
   Remove: 從牌庫中移除 {0} 張牌
   IsUpgraded: 此卡牌已升級
   UnUpgradable: 此卡牌不可升級
@@ -782,7 +794,7 @@ Tooltip:
       你的每個回合開始時，從這裏抽 {0} 張牌。
       如果你的抽牌堆空了，棄牌堆中的牌會打亂順序，洗入抽牌堆中。
 
-      點擊這裏查看抽牌堆中的牌，不過顯示的不是它們的實際順序。
+      {Gamepad:select true='按A鍵' false='點擊這裏'}查看抽牌堆中的牌，不過你無法看到它們的實際順序。
 
   DiscardZone:
     Name: 棄牌堆
@@ -790,19 +802,19 @@ Tooltip:
       你打出或主動丟棄的牌會進入棄牌堆。
       回合結束時，手牌會移入棄牌堆（不觸發「主動丟棄」效果）。
 
-      點擊這裏查看棄牌堆中的牌
+      {Gamepad:select true='按A鍵' false='點擊這裏'}查看棄牌堆中的牌
 
   ExileZone:
     Name: 放逐區
     Description: |-
       在一場戰鬥中，被|放逐|的牌會進入放逐區
 
-      點擊這裏查看放逐區中的牌
+      {Gamepad:select true='按A鍵' false='點擊這裏'}查看放逐區中的牌
 
   EndTurn:
     Name: 結束回合
     Description: |-
-      按下以結束你的回合。
+      {Gamepad:select true='按A鍵' false='按下以'}結束你的回合。
 
       你的手牌會移入棄牌堆（不觸發「主動丟棄」效果）。
       敵人依次進行她們的回合，之後你重新抽 {0} 張牌進行你的下一個回合。
@@ -827,7 +839,7 @@ Tooltip:
     Description: |-
       每局遊戲由一個種子生成
 
-      點擊複製到剪貼板
+      {Gamepad:select false='點擊複製到剪貼板' true=''}
 
   EntityTitle:
     Character: 角色牌
@@ -873,7 +885,7 @@ Tooltip:
     Name: 簡略提示
     Description: |-
       只顯示本遊戲較為特別部分的遊戲提示。
-      我玩過類似的遊戲，比如《殺戮尖塔》。
+      我玩過類似的遊戲{Censor:select false='，比如《殺戮尖塔》' true='' }。
   DontShowHint:
     Name: 不提示
     Description: |-
@@ -896,15 +908,15 @@ BattleHint:
     打出後的手牌將會移入棄牌堆。在主角的回合結束時，仍留在手中的牌也將被移入棄牌堆。
     主角的回合開始時將會抽取新的卡牌。
   Mana: |-
-    鼠標右鍵點擊卡牌可查看詳情。（遊戲中的大多數卡牌面板均可如此操作。）
+    {Gamepad:select false='滑鼠右鍵點擊卡牌可查看詳情' true='按X鍵可查看卡牌詳情' }。（遊戲中的大多數卡牌面板均可如此操作。）
     打出卡牌需要消費法力。卡牌的法力費用顯示在右上角。
-    法力的種類有<sprite="ManaSprite" name="W"><sprite="ManaSprite" name="U"><sprite="ManaSprite" name="B"><sprite="ManaSprite" name="R"><sprite="ManaSprite" name="G">五種顔色的基礎法力，無色法力<sprite="ManaSprite" name="C">及可以用於支付任意費用的彩色法力<sprite="ManaSprite" name="P">。
+    法力的種類有<sprite="ManaSprite" name="W"><sprite="ManaSprite" name="U"><sprite="ManaSprite" name="B"><sprite="ManaSprite" name="R"><sprite="ManaSprite" name="G">五種顏色的基礎法力，無色法力<sprite="ManaSprite" name="C">及可以用於支付任意費用的彩色法力<sprite="ManaSprite" name="P">。
     如同<sprite="ManaSprite" name="2">的數字費用，表示該費用可以使用任意的 2 點法力支付。
   ManaPanel: |-
     法力面板顯示了主角當前回合剩餘的法力。
-    鼠標左鍵單擊任意一點法力，可以將法力移動到待選區。待選區中的法力將被優先消費。
-    右鍵單擊任意一點法力，可以將該顔色的所有法力移動到待選區。
-    法力在主角的回合開始時恢複。
+    選擇一點法力，可以將法力移動到待選區。待選區中的法力將被優先消費。
+    {Gamepad:select false='右鍵單擊任意一點法力' true='對任意法力按X鍵'}，可以將該顏色的所有法力移動到待選區。
+    法力在主角的回合開始時恢復。
   BlockShield: |-
     在受到傷害之前，打出防禦牌來獲得|格擋|及|s:護盾|。
     |格擋|及|s:護盾|可以降低將要受到的傷害。
@@ -966,8 +978,7 @@ Credits:
   NeetRudong: 劇情漫畫/事件美術
   SignalE: 音樂
   Zackary: 音效
-  Sana: 角色立繪
-  Kyu: 角色立繪/場景美術
+  Sana: 角色立繪與監修
   Zaochuan: 場景美術
   Anima: 角色動畫
 
@@ -997,6 +1008,7 @@ Credits:
   German: 德語本地化
   Ukrainian: 烏克蘭語本地化
   Hungarian: 匈牙利語本地化
+  Chara: 角色立繪
 Ultimate:
   ConsumePower: 消耗能量<sprite="Point" name="Power">：{0}
   MaxPower: 最大充能次數：{0}

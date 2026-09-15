@@ -107,6 +107,7 @@ public class ProfilePanel : UiPanel, IInputActionHandler
 		confirm.onClick.AddListener(ConfirmInput);
 		cancel.onClick.AddListener(CancelInput);
 		deleteCancel.onClick.AddListener(OnProfileDeleteCancel);
+		SteamDeckKeyboardHandler.Attach(inputField, confirm.gameObject);
 		_canvasGroup = GetComponent<CanvasGroup>();
 	}
 

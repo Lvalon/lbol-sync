@@ -32,7 +32,7 @@ public sealed class WaterGirl : EnemyUnit
 		yield return new EnemyMoveAction(this, GetMove(2));
 		yield return PerformAction.Animation(this, "shoot3", 0.3f);
 		yield return new ApplyStatusEffectAction<Drowning>(Battle.Player, Power);
-		yield return PerformAction.Chat(this, "Chat.WaterGirl".Localize(), 3f);
+		yield return PerformAction.Chat(this, "Chat.WaterGirl".LocalizeWithChar(GameRun), 3f);
 	}
 
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()

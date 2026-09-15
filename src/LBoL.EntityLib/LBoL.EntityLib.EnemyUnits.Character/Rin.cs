@@ -94,7 +94,7 @@ public sealed class Rin : EnemyUnit<IRinView>
 		SummonSe = GetStatusEffect<RinSummon>();
 		if (Battle.Player is Koishi)
 		{
-			string content = "Chat.RinKoishi1".LocalizeFormat(Battle.Player.ShortNameWithColor);
+			string content = "Chat.RinKoishi1".LocalizeFormatWithChar(GameRun, Battle.Player.ShortNameWithColor);
 			yield return PerformAction.Chat(this, content, 3.5f, 0.5f);
 		}
 		else if (Battle.Player.Exhibits.Any())
@@ -102,7 +102,7 @@ public sealed class Rin : EnemyUnit<IRinView>
 			IReadOnlyList<Exhibit> exhibits = Battle.Player.Exhibits;
 			int index = UnityEngine.Random.Range(0, exhibits.Count);
 			Exhibit exhibit = exhibits[index];
-			string content2 = "Chat.Rin1".LocalizeFormat(exhibit.GetName());
+			string content2 = "Chat.Rin1".LocalizeFormatWithChar(GameRun, exhibit.GetName());
 			yield return PerformAction.Chat(this, content2, 3.5f, 0.5f);
 		}
 	}
@@ -138,11 +138,11 @@ public sealed class Rin : EnemyUnit<IRinView>
 			{
 				if (Battle.Player is Koishi)
 				{
-					yield return PerformAction.Chat(this, "Chat.RinKoishi2".LocalizeFormat(Battle.Player.ShortNameWithColor), 3f, 1f);
+					yield return PerformAction.Chat(this, "Chat.RinKoishi2".LocalizeFormatWithChar(GameRun, Battle.Player.ShortNameWithColor), 3f, 1f);
 				}
 				else
 				{
-					yield return PerformAction.Chat(this, "Chat.Rin2".Localize(), 3f, 1f);
+					yield return PerformAction.Chat(this, "Chat.Rin2".LocalizeWithChar(GameRun), 3f, 1f);
 				}
 				Next = MoveType.Defend;
 				UpdateTurnMoves();
@@ -152,11 +152,11 @@ public sealed class Rin : EnemyUnit<IRinView>
 		{
 			if (Battle.Player is Koishi)
 			{
-				yield return PerformAction.Chat(this, "Chat.RinKoishi2".LocalizeFormat(Battle.Player.ShortNameWithColor), 3f, 1f);
+				yield return PerformAction.Chat(this, "Chat.RinKoishi2".LocalizeFormatWithChar(GameRun, Battle.Player.ShortNameWithColor), 3f, 1f);
 			}
 			else
 			{
-				yield return PerformAction.Chat(this, "Chat.Rin2".Localize(), 3f, 1f);
+				yield return PerformAction.Chat(this, "Chat.Rin2".LocalizeWithChar(GameRun), 3f, 1f);
 			}
 			Next = MoveType.SpellNoGuihuo;
 			UpdateTurnMoves();

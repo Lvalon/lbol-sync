@@ -12,7 +12,7 @@ It seems Patchouli is studying these magical jewels. #line:03b4cbd
 <<lEnemyName Patchouli>>
 "What a coincidence, {getPlayerShortName()}. I can help tune your affinity with these jewels.\n(A more than sufficient test subject.) #line:0b23fed
 <<varLine desc>>
-Choose a colored base mana, and convert it into Philosopher's Mana. #line:07acb35
+Select one colored mana from the mana base and convert it into Philosopher's Mana. #line:07acb35
 -> [Accept] {$desc} #line:01cdad3
     <<lEnemyName Patchouli>>
     "So, the mana jewel you'd like to use is?" #line:013e396
@@ -29,6 +29,11 @@ Choose a colored base mana, and convert it into Philosopher's Mana. #line:07acb3
         "Thanks a lot. Want me to buy you some tea on the way back?" #line:0e78dc7
         <<lEnemyName Patchouli>>
         "Some earl grey would be perfect. Please and thank you." #line:0725f8e
+    <<elseif getPlayerId() == "Cirno">>
+        <<lPlayerName>>
+        "The one living in the red mansion? Not bad at all." #line:035363d
+        <<lEnemyName Patchouli>>
+        "I got complimented by an idiot..." #line:0bc2af5
     <<endif>>
 -> [Refuse] Nothing happens. #line:04eeb1a
     <<if getPlayerId() == "Sakuya">>
@@ -36,6 +41,26 @@ Choose a colored base mana, and convert it into Philosopher's Mana. #line:07acb3
         "It's alright, I can tune it as much as I want when I get home." #line:01c44c8
         <<lEnemyName Patchouli>>
         "To think I came all the way here..." #line:044f4bc
+    <<elseif getPlayerId() == "Marisa">>
+        <<lPlayerName>>
+        "I just have a feeling you'll take this opportunity to collect what I owe you." #line:066cc93
+        <<lEnemyName Patchouli>>
+        "Well, then you'd better pay me back what you owe me..." #line:0f3e81b
+    <<elseif getPlayerId() == "Cirno">>
+        <<lPlayerName>>
+        "I don't want to be dragged off to freeze drinks anymore!" #line:0cfade6
+        <<lEnemyName Patchouli>>
+        "It's not quite time for cold drinks yet, is it..." #line:0465dee
+    <<elseif getPlayerId() == "Koishi">>
+        <<lPlayerName>>
+        "I don't really get why you're bringing this up all of a sudden." #line:0874548
+        <<lEnemyName Patchouli>>
+        "I don't think I can explain it to her properly, so I'll just let it go..." #line:092f7e3
+    <<elseif getPlayerId() == "Reimu">>
+        <<lPlayerName>>
+        "Never mind. Come see me later If you want to do some research." #line:04fba63
+        <<lEnemyName Patchouli>>
+        "Is it because it's a rare opportunity to make some money? They sure left in a hurry..." #line:07939f8
     <<else>>
         <<lPlayerName>>
         "It's fine, I'm in perfect condition." #line:04b1f03

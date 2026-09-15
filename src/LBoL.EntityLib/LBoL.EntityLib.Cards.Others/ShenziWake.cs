@@ -44,7 +44,7 @@ public sealed class ShenziWake : Card
 		}
 		else
 		{
-			yield return PerformAction.Chat(Battle.Player, "ErrorChat.NoCardByMama".Localize(), 3f);
+			yield return PerformAction.Chat(Battle.Player, "ErrorChat.NoCardByMama".LocalizeWithChar(GameRun), 3f);
 		}
 	}
 }

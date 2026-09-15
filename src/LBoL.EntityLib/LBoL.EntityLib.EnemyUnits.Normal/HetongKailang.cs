@@ -49,11 +49,11 @@ public sealed class HetongKailang : EnemyUnit
 			yield return new HealAction(this, target, Count1);
 			if (target.Hp >= target.MaxHp - Count1 / 2)
 			{
-				yield return PerformAction.Chat(this, "Chat.HetongKailang1".Localize(), 3f, 0.5f);
+				yield return PerformAction.Chat(this, "Chat.HetongKailang1".LocalizeWithChar(GameRun), 3f, 0.5f);
 			}
 			else
 			{
-				yield return PerformAction.Chat(this, "Chat.HetongKailang2".Localize(), 3f, 0.5f);
+				yield return PerformAction.Chat(this, "Chat.HetongKailang2".LocalizeWithChar(GameRun), 3f, 0.5f);
 			}
 		}
 		else
@@ -65,7 +65,7 @@ public sealed class HetongKailang : EnemyUnit
 	private IEnumerable<BattleAction> BuffActions()
 	{
 		yield return new EnemyMoveAction(this, GetMove(2));
-		yield return PerformAction.Chat(this, "Chat.HetongKailang3".Localize(), 3f);
+		yield return PerformAction.Chat(this, "Chat.HetongKailang3".LocalizeWithChar(GameRun), 3f);
 		yield return PerformAction.Animation(this, "defend", 0.3f);
 		foreach (EnemyUnit allAliveEnemy in AllAliveEnemies)
 		{

@@ -2131,7 +2131,7 @@ BailianBlack:
 GrimoireStudy:
   Name: 研讀魔導書
   Description: |-
-    失去 {Value1} 點生命。
+    失去 {Value2} 點生命。
     將 {Value1} 張隨機牌加入手中，它們|暫塑|為{Mana}，具有|放逐|、|虛無|。
   FlavorText: 「先等我查查這個妖怪的弱點……」
 
@@ -3255,7 +3255,7 @@ BefuddledLife:
 XiaosanJingxia:
   Name: 驚嚇
   Description: '|回合結束時|：受到 {Value1} 回合|虛弱|。'
-  FlavorText: 最近，多多良小傘試著觀摩外界的恐怖電影來思考嚇人技巧。據說經典電影《耀靈》把她嚇得不輕。
+  FlavorText: 最近，多多良小傘試着觀摩外界的恐怖電影來思考嚇人技巧。據說經典影片《耀靈》把她嚇得不輕。
 
 MarisaForget:
   Name: 遺忘
@@ -3442,8 +3442,8 @@ HuiyeMarblePhantasm:
   FlavorText: 「公主...請不要把能力用在這種事情上...」
 HuiyinRemove:
   Name: 吞噬歷史
-  DetailText: "{SelfName}不會在戰鬥中被隨機獲得，不能成為複製效果的對象。\n牌庫中被移除的牌，在本次戰鬥中的副本不會被同步移除。"
-  Description: "從牌庫中移除一張牌。\n{SelfName}打出後移出戰鬥和牌庫。"
+  DetailText: "牌庫中被移除的牌，在本次戰鬥中的副本不會被同步移除。"
+  Description: "從牌庫中移除一張牌。"
   FlavorText: "「我不會將人類，交給你們這些妖怪的。\n就讓今夜當作沒發生過吧！」"
 FlanFirepower:
   Name: 之後就一個人都沒有了嗎？
@@ -3632,7 +3632,7 @@ PsycheLock:
   UpgradedDescription: "結束{PlayerName}的回合，進行一個額外的回合。這一回合開始時，|升級|所有的手牌。\n{SelfName}在手中時，{PlayerName}進入過三種不同的|心境|後才可以打出。（剩餘 {Count} 種未進入）"
   UpgradedNonbattleDescription: "結束{PlayerName}的回合，進行一個額外的回合。這一回合開始時，|升級|所有的手牌。\n\
     {SelfName}在手中時，{PlayerName}進入過三種不同的|心境|後才可以打出。"
-  FlavorText: 裡面可能是她閉上第三隻眼的原因。
+  FlavorText: 裏面可能是她閉上第三隻眼的原因。
 LunaticPassion:
   Name: 瘋狂之愛
   Description: "{PlayerName}處於|熱情|時造成的額外傷害比例改為 {Percentage}%，攻擊牌造成的傷害都具有|精準|。\n進入|熱情|。"
@@ -3908,7 +3908,7 @@ SanaeStar:
   Name: 星落
   Description: "抽 {Value1} 張牌。\n獲得 {Value2} 點|神恩|。"
 ShiningPotion:
-  FlavorText: 「你把我叫到被窩裡就為了看這個？」
+  FlavorText: 「你把我叫到被窩裏就為了看這個？」
   Name: 夜光蘑菇
   Description: "獲得 {Block} 點|格擋|。\n將一張|不穩定魔藥|洗入抽牌堆。\n|超載 {Value2} |：改為 {Value1} 張。"
 DayaojingTdm:
@@ -3947,3 +3947,25 @@ StreetArt:
 WitchOfLovePotion:
   Description: (WIP) 
   Name: 戀藥的魔女
+RemiliaMidnight:
+  Name: 子夜的女王
+  DetailText: 在第一幕時為原始費用，往後每一幕降低<sprite="ManaSprite" name="R">。
+  FlavorText: 夜晚是蕾米莉亞的主場。
+  Description: "造成 {Damage} 點傷害 {Value1} 次，最後一次傷害對所有敵人生效。\n隨幕數推進降低基礎費用。"
+TewiEscape:
+  Name: 現代的欺詐者
+  FlavorText: 「作戰成功。」
+  Description: "從當前戰鬥中逃離，戰鬥勝利的獎勵改為 {Value1} 點<sprite=\"Point\" name=\"Gold\">。\n不能在首領戰打出。"
+YukariKill:
+  Name: 八雲紫的神隱
+  Description: "秒殺目標敵人。\n對首領或精英敵人使用時改為造成 {Value1} 點傷害。"
+  DetailText: 秒殺效果可以對光之三妖精生效。
+  FlavorText: 有一天她就，轉學了哦~
+YonglinBurst:
+  Name: 蝴蝶夢丸
+  Description: "本回合造成雙倍攻擊傷害。\n抽 {Value1} 張牌，獲得{Mana}，|透支| {Value2} 。"
+  FlavorText: 永琳所作藥物中，及時生效最快的一款。
+MarisaShopTwnm:
+  DetailText: '{SelfName}採用商店隨機種子進行卡牌隨機。'
+  Name: 掃蕩商店
+  Description: 從一輪完整的商店卡牌中，選擇至多一張加入牌庫和手中。

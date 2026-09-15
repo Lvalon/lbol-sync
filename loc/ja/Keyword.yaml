@@ -127,7 +127,7 @@ NaturalTurn:
   Name: 通常ターン
   Description: "|通常ターン|は追加ターンではないターンを指す。\n1ラウンドの間に各キャラクターの|通常ターン|は1回ずつしか存在しない。"
 Deploy:
-  Description: "人形を1体戦場に出す。\n人形の数が上限に達している場合効果を発揮しない。"
+  Description: "人形を1体戦場に出す。\n人形の数が上限に達している場合、最も先に出した人形を離脱させる。"
   Name: 配置
 HybridCost:
   Name: 混色コスト
@@ -168,3 +168,6 @@ Kicker:
 GamerunInitial:
   Name: 初期カード
   Description: 初期カードマーカーはプレイヤーには表示されない。
+Disposable:
+  Name: 消尽
+  Description: "|消尽|カードは使用後にその戦闘とデッキから取り除かれる。\nまた、戦闘中にランダムで入手することがなく、コピーすることもできない。"

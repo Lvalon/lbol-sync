@@ -71,6 +71,8 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private Animator _animator;
 
+	private float _animatorSpeed = 1f;
+
 	private CircleCollider2D _circleCollider;
 
 	private bool _bothShield;
@@ -112,6 +114,30 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	private const float PoseMax = 40f;
 
 	private CancellationTokenSource _fadeInCts;
+
+	private bool _showDoll;
+
+	private readonly List<DollSlotView> _slots = new List<DollSlotView>();
+
+	public readonly List<DollView> Dolls = new List<DollView>();
+
+	private const float DollMoveTime = 0.2f;
+
+	private const float DollAddAndRemoveTime = 0.05f;
+
+	private readonly List<Vector2> _slotPositions = new List<Vector2>
+	{
+		new Vector2(1.5f, 1.2f),
+		new Vector2(2f, 0.5f),
+		new Vector2(2f, -0.5f),
+		new Vector2(1.5f, -1.2f)
+	};
+
+	private readonly List<EffectBulletView> _orbs = new List<EffectBulletView>(3);
+
+	private const float MoveTime = 0.1f;
+
+	private KokoroUnitController _kokoroUnitController;
 
 	private ChatWidget _chatWidget;
 
@@ -236,30 +262,6 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private readonly Dictionary<string, EffectWidget> _effectDictionary = new Dictionary<string, EffectWidget>();
 
-	private bool _showDoll;
-
-	private readonly List<DollSlotView> _slots = new List<DollSlotView>();
-
-	public readonly List<DollView> Dolls = new List<DollView>();
-
-	private const float DollMoveTime = 0.2f;
-
-	private const float DollAddAndRemoveTime = 0.05f;
-
-	private readonly List<Vector2> _slotPositions = new List<Vector2>
-	{
-		new Vector2(1.5f, 1.2f),
-		new Vector2(2f, 0.5f),
-		new Vector2(2f, -0.5f),
-		new Vector2(1.5f, -1.2f)
-	};
-
-	private readonly List<EffectBulletView> _orbs = new List<EffectBulletView>(3);
-
-	private const float MoveTime = 0.1f;
-
-	private KokoroUnitController _kokoroUnitController;
-
 	public UnitView Target { get; set; }
 
 	public List<UnitView> Targets { get; set; } = new List<UnitView>();
@@ -281,6 +283,8 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 	}
 
 	public BoxCollider2D BoxCollider { get; private set; }
+
+	public CollisionMath.TargetBounds CachedBounds { get; private set; }
 
 	public HitType HitType { get; private set; }
 
@@ -396,6 +400,21 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	private float LastHitTime { get; set; }
 
+	public bool ShowDoll
+	{
+		get
+		{
+			return _showDoll;
+		}
+		set
+		{
+			_showDoll = value;
+			dollRoot.gameObject.SetActive(value);
+		}
+	}
+
+	public UnitStatusWidget StatusWidget => _statusWidget;
+
 	public Action ClickHandler
 	{
 		get
@@ -405,10 +424,18 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		set
 		{
 			_clickHandler = value;
-			if (Unit is Takane)
+			if (!(Unit is Takane))
 			{
-				_infoWidget.GamepadInteractionButton.gameObject.SetActive(value: true);
-				_infoWidget.GamepadInteractionButton.OnClick.AddListener(() =>
+				return;
+			}
+			_infoWidget.GamepadInteractionButton.gameObject.SetActive(value: true);
+			_infoWidget.GamepadInteractionButton.OnClick.AddListener(() =>
+			{
+				_clickHandler?.Invoke();
+			});
+			if (_statusWidget?.UnitCursor != null)
+			{
+				_statusWidget.UnitCursor.OnClick.AddListener(() =>
 				{
 					_clickHandler?.Invoke();
 				});
@@ -494,22 +521,11 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 
 	public Unit Unit { get; set; }
 
+	public bool Escaped { get; private set; }
+
 	public int RootIndex { get; set; }
 
 	public int AngleIndex { get; set; }
-
-	public bool ShowDoll
-	{
-		get
-		{
-			return _showDoll;
-		}
-		set
-		{
-			_showDoll = value;
-			dollRoot.gameObject.SetActive(value);
-		}
-	}
 
 	public void Tick()
 	{
@@ -552,32 +568,38 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 				}
 			}
 		}
-		if (!Sequencing)
+		if (Sequencing)
 		{
-			return;
+			if (CurrentTrack == null)
+			{
+				Sequencing = false;
+				SpineIdle(add: true);
+			}
+			else if (SequenceIndicator >= SequenceKeys.Count || CurrentTrack.IsComplete)
+			{
+				CurrentTrack.TimeScale = 1f;
+				Sequencing = false;
+				CurrentTrack = null;
+				SpineIdle(add: true);
+			}
+			else
+			{
+				SequenceTimer += 1f / 60f;
+				Vector2 vector = SequenceKeys[SequenceIndicator];
+				if (SequenceTimer >= vector.x)
+				{
+					CurrentTrack.TimeScale = vector.y;
+					int sequenceIndicator = SequenceIndicator + 1;
+					SequenceIndicator = sequenceIndicator;
+				}
+			}
 		}
-		if (CurrentTrack == null)
+		if (!SpineLoaded)
 		{
-			Sequencing = false;
-			SpineIdle(add: true);
-			return;
+			UpdateAnimatorIdleSpeed();
 		}
-		if (SequenceIndicator >= SequenceKeys.Count || CurrentTrack.IsComplete)
-		{
-			CurrentTrack.TimeScale = 1f;
-			Sequencing = false;
-			CurrentTrack = null;
-			SpineIdle(add: true);
-			return;
-		}
-		SequenceTimer += 1f / 60f;
-		Vector2 vector = SequenceKeys[SequenceIndicator];
-		if (SequenceTimer >= vector.x)
-		{
-			CurrentTrack.TimeScale = vector.y;
-			int sequenceIndicator = SequenceIndicator + 1;
-			SequenceIndicator = sequenceIndicator;
-		}
+		Collider2D activeCollider = ActiveCollider;
+		CachedBounds = ((activeCollider != null) ? CollisionMath.TargetBounds.FromCollider(activeCollider) : CollisionMath.TargetBounds.Invalid);
 	}
 
 	private void ShootTimeSwitch(bool on)
@@ -652,9 +674,39 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		Die();
 	}
 
+	public IEnumerator PlayerEscapeViewer()
+	{
+		_statusWidget.SetVisible(visible: false);
+		selectorCollider.gameObject.SetActive(value: false);
+		Chat("Chat.CardFraud".Localize(), 2f);
+		yield return new WaitForSecondsRealtime(2f);
+		yield return DOTween.Sequence().Append(transform.DOScaleX(-1f, 0.2f)).Append(transform.DOLocalMoveX(-0.5f, 0.3f))
+			.SetEase(Ease.InSine)
+			.SetUpdate(isIndependentUpdate: true)
+			.SetAutoKill(autoKillOnCompletion: true)
+			.WaitForCompletion();
+		Escape(reset: true);
+	}
+
+	public void PlayerGetBackViewer(bool withAnimation = true)
+	{
+		if (Escaped)
+		{
+			Escaped = false;
+			transform.localScale = transform.localScale.FlipX();
+			GameDirector.RevealPlayer(withStatus: false);
+			selectorCollider.gameObject.SetActive(value: true);
+			if (withAnimation)
+			{
+				GameDirector.PlayerDebutAnimation();
+			}
+		}
+	}
+
 	public IEnumerator EscapeViewer(int performType = 0)
 	{
 		_statusWidget.SetVisible(visible: false);
+		selectorCollider.gameObject.SetActive(value: false);
 		switch (performType)
 		{
 		case 1:
@@ -1387,7 +1439,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			{
 				foreach (Spine.AnimationState allState in AllStates)
 				{
-					allState.SetAnimation(0, order, loop: false).TimeScale = speed;
+					allState.SetAnimation(0, order, loop: false).TimeScale = (IsIdleFamilyAnimation(order) ? TimeScaleController.IdleAnimationSpeed : speed);
 				}
 				if (!stop)
 				{
@@ -1400,7 +1452,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			{
 				foreach (Spine.AnimationState allState2 in AllStates)
 				{
-					allState2.SetAnimation(0, text, loop: false).TimeScale = speed;
+					allState2.SetAnimation(0, text, loop: false).TimeScale = (IsIdleFamilyAnimation(text) ? TimeScaleController.IdleAnimationSpeed : speed);
 				}
 				if (!stop)
 				{
@@ -1415,26 +1467,28 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		else
 		{
 			SetTrigger(order);
+			_animatorSpeed = speed;
 			_animator.speed = speed;
 		}
 	}
 
 	private void SpineIdle(bool add = false)
 	{
+		float idleAnimationSpeed = TimeScaleController.IdleAnimationSpeed;
 		if (DoremySleeping)
 		{
 			if (add)
 			{
 				foreach (Spine.AnimationState allState in AllStates)
 				{
-					allState.AddAnimation(0, "sleep", loop: true, 0f);
+					allState.AddAnimation(0, "sleep", loop: true, 0f).TimeScale = idleAnimationSpeed;
 				}
 			}
 			else
 			{
 				foreach (Spine.AnimationState allState2 in AllStates)
 				{
-					allState2.SetAnimation(0, "sleep", loop: true);
+					allState2.SetAnimation(0, "sleep", loop: true).TimeScale = idleAnimationSpeed;
 				}
 			}
 		}
@@ -1442,14 +1496,14 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		{
 			foreach (Spine.AnimationState allState3 in AllStates)
 			{
-				allState3.AddAnimation(0, "idle", loop: true, 0f);
+				allState3.AddAnimation(0, "idle", loop: true, 0f).TimeScale = idleAnimationSpeed;
 			}
 		}
 		else
 		{
 			foreach (Spine.AnimationState allState4 in AllStates)
 			{
-				allState4.SetAnimation(0, "idle", loop: true);
+				allState4.SetAnimation(0, "idle", loop: true).TimeScale = idleAnimationSpeed;
 			}
 		}
 		if (_hasBlink)
@@ -1466,7 +1520,61 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		}
 		foreach (Spine.AnimationState allState5 in AllStates)
 		{
-			allState5.SetAnimation(2, "fly", loop: true);
+			allState5.SetAnimation(2, "fly", loop: true).TimeScale = idleAnimationSpeed;
+		}
+	}
+
+	private void OnTimeScaleChanged(float timeScale)
+	{
+		if (SpineLoaded)
+		{
+			ApplyIdleAnimationSpeed();
+		}
+		else
+		{
+			UpdateAnimatorIdleSpeed();
+		}
+	}
+
+	private void ApplyIdleAnimationSpeed()
+	{
+		float idleAnimationSpeed = TimeScaleController.IdleAnimationSpeed;
+		foreach (Spine.AnimationState allState in AllStates)
+		{
+			for (int i = 0; i <= 2; i++)
+			{
+				for (TrackEntry trackEntry = allState.GetCurrent(i); trackEntry != null; trackEntry = trackEntry.Next)
+				{
+					if (IsIdleFamilyAnimation(trackEntry.Animation?.Name))
+					{
+						trackEntry.TimeScale = idleAnimationSpeed;
+					}
+				}
+			}
+		}
+	}
+
+	private void UpdateAnimatorIdleSpeed()
+	{
+		if (!(_animator == null) && !(_animator.runtimeAnimatorController == null))
+		{
+			_animator.speed = (_animator.GetCurrentAnimatorStateInfo(0).IsName("Idle") ? TimeScaleController.IdleAnimationSpeed : _animatorSpeed);
+		}
+	}
+
+	private static bool IsIdleFamilyAnimation(string name)
+	{
+		switch (name)
+		{
+		default:
+			return name.StartsWith("pose");
+		case null:
+			return false;
+		case "idle":
+		case "sleep":
+		case "fly":
+		case "blink":
+			return true;
 		}
 	}
 
@@ -1486,7 +1594,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		_blinkTimer = UnityEngine.Random.Range(2f, 5f);
 		foreach (Spine.AnimationState allState in AllStates)
 		{
-			allState.SetAnimation(1, "blink", loop: false);
+			allState.SetAnimation(1, "blink", loop: false).TimeScale = TimeScaleController.IdleAnimationSpeed;
 		}
 	}
 
@@ -1682,6 +1790,273 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		_animator.SetTrigger(triggerName);
 	}
 
+	private void InitDollSlots()
+	{
+		if (!(Unit is PlayerUnit playerUnit))
+		{
+			return;
+		}
+		if (_slots.NotEmpty())
+		{
+			ClearDolls();
+		}
+		foreach (int item in ..playerUnit.DollSlotCount)
+		{
+			_ = item;
+			_slots.Add(CreateDollSlotView(dollRoot));
+		}
+		AdjustDollSlotsPosition(tween: false);
+		AdjustDollsPosition(tween: false);
+		if (!playerUnit.ShowDollSlotByDefault)
+		{
+			ShowDoll = false;
+		}
+	}
+
+	private void ClearDolls()
+	{
+		if (!(Unit is PlayerUnit playerUnit))
+		{
+			return;
+		}
+		foreach (DollSlotView slot in _slots)
+		{
+			slot.DOKill();
+			UnityEngine.Object.Destroy(slot.gameObject);
+		}
+		_slots.Clear();
+		foreach (DollView doll in Dolls)
+		{
+			doll.DOKill();
+			UnityEngine.Object.Destroy(doll.gameObject);
+		}
+		Dolls.Clear();
+		if (!playerUnit.ShowDollSlotByDefault)
+		{
+			ShowDoll = false;
+		}
+	}
+
+	private DollSlotView CreateDollSlotView(Transform parent)
+	{
+		ShowDoll = true;
+		DollSlotView dollSlotView = UnityEngine.Object.Instantiate(dollSlotTemplate, parent);
+		Transform transform = dollSlotView.transform;
+		transform.localPosition = transform.localPosition.WithZ(0.1f);
+		return dollSlotView;
+	}
+
+	private DollView CreateDollView(Doll doll, Transform parent)
+	{
+		ShowDoll = true;
+		DollView dollView = UnityEngine.Object.Instantiate(dollTemplate, parent);
+		dollView.name = doll.Id + "(Doll)";
+		dollView.Doll = doll;
+		return dollView;
+	}
+
+	private void AdjustDollSlotsPosition(bool tween)
+	{
+		foreach (var item2 in _slots.WithIndices())
+		{
+			int item = item2.index;
+			Transform transform = item2.elem.transform;
+			transform.DOKill();
+			if (tween)
+			{
+				transform.DOLocalMove(new Vector3(_slotPositions[item].x, _slotPositions[item].y, 0.1f), 0.2f);
+			}
+			else
+			{
+				transform.localPosition = new Vector3(_slotPositions[item].x, _slotPositions[item].y, 0.1f);
+			}
+		}
+	}
+
+	private void AdjustDollsPosition(bool tween)
+	{
+		foreach (var item2 in Dolls.WithIndices())
+		{
+			int item = item2.index;
+			Transform transform = item2.elem.transform;
+			transform.DOKill();
+			if (tween)
+			{
+				transform.DOLocalMove(_slotPositions[item], 0.2f);
+			}
+			else
+			{
+				transform.localPosition = _slotPositions[item];
+			}
+		}
+	}
+
+	public DollView GetDoll(Doll doll)
+	{
+		return Dolls.FirstOrDefault((DollView d) => d.Doll == doll);
+	}
+
+	private IEnumerator ViewAddDoll(AddDollAction action)
+	{
+		Doll doll = action.Args.Doll;
+		DollView dollView = CreateDollView(doll, dollRoot);
+		Transform transform = dollView.transform;
+		Vector3 localPosition = _slots[Dolls.Count].transform.localPosition;
+		transform.localPosition = transform.localPosition.With(localPosition.x, localPosition.y);
+		Dolls.Add(dollView);
+		yield return new WaitForSeconds(0.05f);
+	}
+
+	private IEnumerator ViewRemoveDoll(RemoveDollAction action)
+	{
+		Doll doll = action.Args.Doll;
+		DollView doll2 = GetDoll(doll);
+		if (doll2 != null)
+		{
+			UnityEngine.Object.Destroy(doll2.gameObject);
+			Dolls.Remove(doll2);
+			AdjustDollsPosition(tween: true);
+		}
+		else
+		{
+			Debug.LogError("[UnitView] Cannot find doll view for " + doll.DebugName);
+		}
+		yield return new WaitForSeconds(0.05f);
+	}
+
+	private IEnumerator ViewAddDollSlot(AddDollSlotAction action)
+	{
+		int dollSlotCount = ((PlayerUnit)Unit).DollSlotCount;
+		if (dollSlotCount < _slots.Count)
+		{
+			Debug.LogError($"[UnitView] Target doll slot count {dollSlotCount} is lesser than current ({_slots.Count})");
+			yield break;
+		}
+		for (int i = _slots.Count; i < dollSlotCount; i++)
+		{
+			_slots.Add(CreateDollSlotView(dollRoot));
+		}
+		AdjustDollSlotsPosition(tween: true);
+		AdjustDollsPosition(tween: true);
+		yield return new WaitForSeconds(0.2f);
+	}
+
+	private IEnumerator ViewRemoveDollSlot(RemoveDollSlotAction action)
+	{
+		int dollSlotCount = ((PlayerUnit)Unit).DollSlotCount;
+		if (dollSlotCount > _slots.Count)
+		{
+			Debug.LogError($"[UnitView] Target doll slot count {dollSlotCount} is lesser than current ({_slots.Count})");
+			yield break;
+		}
+		for (int i = dollSlotCount; i < _slots.Count; i++)
+		{
+			UnityEngine.Object.Destroy(_slots[i].gameObject);
+		}
+		_slots.RemoveRange(dollSlotCount, _slots.Count - dollSlotCount);
+		for (int j = dollSlotCount; j < Dolls.Count; j++)
+		{
+			UnityEngine.Object.Destroy(Dolls[j].gameObject);
+		}
+		Dolls.RemoveRange(dollSlotCount, Dolls.Count - dollSlotCount);
+		AdjustDollsPosition(tween: true);
+		AdjustDollSlotsPosition(tween: true);
+	}
+
+	private IEnumerator ViewConsumeMagic(ConsumeMagicAction action)
+	{
+		DollView doll = GetDoll(action.Args.Doll);
+		if (doll != null)
+		{
+			doll.InfoWidget.ConsumeMagic();
+		}
+		yield break;
+	}
+
+	public void UpdateIntentions()
+	{
+		if ((bool)_infoWidget)
+		{
+			_infoWidget.UpdateIntentions();
+		}
+	}
+
+	public void SetMoveOrder(int order)
+	{
+		if ((bool)_infoWidget)
+		{
+			_infoWidget.SetMoveOrder(order);
+		}
+	}
+
+	public void SetMoveOrderVisible(bool visible)
+	{
+		if ((bool)_infoWidget)
+		{
+			_infoWidget.IsMoveOrderVisible = visible;
+		}
+	}
+
+	public void ShowMovePopup(string moveName, bool closeMoveName)
+	{
+		if ((bool)_infoWidget)
+		{
+			_infoWidget.ShowMovePopup(moveName, closeMoveName);
+		}
+	}
+
+	public void SetOrb(string effectName, int orbitIndex)
+	{
+		RinOrb eb = RinOrb.CreateRinOrb(effectName, orbitIndex);
+		Transform parent = effectRoot;
+		EffectBulletView item = EffectManager.CreateEffectBullet(eb, default, parent);
+		_orbs.Add(item);
+	}
+
+	public IEnumerator MoveOrbToEnemy(EnemyUnit enemy)
+	{
+		yield return new WaitForSeconds(0.1f);
+	}
+
+	public IEnumerator RecycleOrb()
+	{
+		yield return new WaitForSeconds(0.1f);
+	}
+
+	public void SetEffect(SkirtColor skirtColor)
+	{
+		_kokoroUnitController.SwitchToColor(skirtColor);
+	}
+
+	public IEnumerator SwitchToFace(SkirtColor skirtColor)
+	{
+		SetEffect(skirtColor);
+		foreach (Spine.AnimationState item in AllStates.Concat(_kokoroUnitController.AllMuskStates))
+		{
+			item.SetAnimation(3, "switch", loop: false);
+			item.SetAnimation(4, "face" + skirtColor.ToString().ToLower(), loop: false);
+		}
+		yield return new WaitForSeconds(0.1f);
+	}
+
+	public void SetSleep(bool sleep)
+	{
+		DoremySleeping = sleep;
+	}
+
+	public void SetEffect(bool show, int level)
+	{
+		UiManager.GetPanel<SystemBoard>().SetDoremyLevel(show, level);
+		if (show)
+		{
+			GameDirector.AddDeremyEnvironment(EffectManager.CreateEffect("DreamL" + level, LBoL.Presentation.Environments.Environment.Instance.transform));
+		}
+		else
+		{
+			GameDirector.ClearDoremyEnvironment();
+		}
+	}
+
 	public void SetStatusWidget(UnitStatusWidget widget, float initAlpha)
 	{
 		if ((bool)_statusWidget)
@@ -1734,10 +2109,16 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		_animator = GetComponent<Animator>();
 		BoxCollider = GetComponent<BoxCollider2D>();
 		_circleCollider = GetComponent<CircleCollider2D>();
+		TimeScaleController.TimeScaleChanged += OnTimeScaleChanged;
 	}
 
 	public void OnDestroy()
 	{
+		TimeScaleController.TimeScaleChanged -= OnTimeScaleChanged;
+		if (_statusWidget?.UnitCursor != null && _statusWidget.UnitCursor.transform.parent != _statusWidget.transform)
+		{
+			_statusWidget.UnitCursor.transform.SetParent(_statusWidget.transform);
+		}
 		if ((bool)_statusWidget)
 		{
 			UnityEngine.Object.Destroy(_statusWidget.gameObject);
@@ -1780,7 +2161,7 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		_infoWidget.SetVisible(visible: false);
 	}
 
-	private void Escape()
+	private void Escape(bool reset = false)
 	{
 		rendererParent.gameObject.SetActive(value: false);
 		effectRoot.gameObject.SetActive(value: false);
@@ -1788,6 +2169,10 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		selectorCollider.gameObject.SetActive(value: false);
 		_statusWidget.SetVisible(visible: false);
 		_infoWidget.SetVisible(visible: false);
+		if (reset)
+		{
+			Escaped = true;
+		}
 	}
 
 	public void EnterBattle(BattleController battle)
@@ -1957,6 +2342,8 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			{
 				RuntimeAnimatorController runtimeAnimatorController2 = UnityEngine.Object.Instantiate(simpleUnitAnimatorController);
 				_animator.runtimeAnimatorController = runtimeAnimatorController2;
+				_animatorSpeed = 1f;
+				_animator.speed = TimeScaleController.IdleAnimationSpeed;
 				rendererParent.localPosition += new Vector3(_offset.x, _offset.y);
 				if (_flipModel)
 				{
@@ -1985,6 +2372,8 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 			{
 				RuntimeAnimatorController runtimeAnimatorController = UnityEngine.Object.Instantiate(simpleUnitAnimatorController);
 				_animator.runtimeAnimatorController = runtimeAnimatorController;
+				_animatorSpeed = 1f;
+				_animator.speed = TimeScaleController.IdleAnimationSpeed;
 				rendererParent.localPosition += new Vector3(_offset.x, _offset.y);
 				if (_flipModel)
 				{
@@ -2274,273 +2663,6 @@ public sealed class UnitView : MonoBehaviour, IRinView, IEnemyUnitView, IUnitVie
 		foreach (DollView doll in Dolls)
 		{
 			doll.OnChanged();
-		}
-	}
-
-	private void InitDollSlots()
-	{
-		if (!(Unit is PlayerUnit playerUnit))
-		{
-			return;
-		}
-		if (_slots.NotEmpty())
-		{
-			ClearDolls();
-		}
-		foreach (int item in ..playerUnit.DollSlotCount)
-		{
-			_ = item;
-			_slots.Add(CreateDollSlotView(dollRoot));
-		}
-		AdjustDollSlotsPosition(tween: false);
-		AdjustDollsPosition(tween: false);
-		if (!playerUnit.ShowDollSlotByDefault)
-		{
-			ShowDoll = false;
-		}
-	}
-
-	private void ClearDolls()
-	{
-		if (!(Unit is PlayerUnit playerUnit))
-		{
-			return;
-		}
-		foreach (DollSlotView slot in _slots)
-		{
-			slot.DOKill();
-			UnityEngine.Object.Destroy(slot.gameObject);
-		}
-		_slots.Clear();
-		foreach (DollView doll in Dolls)
-		{
-			doll.DOKill();
-			UnityEngine.Object.Destroy(doll.gameObject);
-		}
-		Dolls.Clear();
-		if (!playerUnit.ShowDollSlotByDefault)
-		{
-			ShowDoll = false;
-		}
-	}
-
-	private DollSlotView CreateDollSlotView(Transform parent)
-	{
-		ShowDoll = true;
-		DollSlotView dollSlotView = UnityEngine.Object.Instantiate(dollSlotTemplate, parent);
-		Transform transform = dollSlotView.transform;
-		transform.localPosition = transform.localPosition.WithZ(0.1f);
-		return dollSlotView;
-	}
-
-	private DollView CreateDollView(Doll doll, Transform parent)
-	{
-		ShowDoll = true;
-		DollView dollView = UnityEngine.Object.Instantiate(dollTemplate, parent);
-		dollView.name = doll.Id + "(Doll)";
-		dollView.Doll = doll;
-		return dollView;
-	}
-
-	private void AdjustDollSlotsPosition(bool tween)
-	{
-		foreach (var item2 in _slots.WithIndices())
-		{
-			int item = item2.index;
-			Transform transform = item2.elem.transform;
-			transform.DOKill();
-			if (tween)
-			{
-				transform.DOLocalMove(new Vector3(_slotPositions[item].x, _slotPositions[item].y, 0.1f), 0.2f);
-			}
-			else
-			{
-				transform.localPosition = new Vector3(_slotPositions[item].x, _slotPositions[item].y, 0.1f);
-			}
-		}
-	}
-
-	private void AdjustDollsPosition(bool tween)
-	{
-		foreach (var item2 in Dolls.WithIndices())
-		{
-			int item = item2.index;
-			Transform transform = item2.elem.transform;
-			transform.DOKill();
-			if (tween)
-			{
-				transform.DOLocalMove(_slotPositions[item], 0.2f);
-			}
-			else
-			{
-				transform.localPosition = _slotPositions[item];
-			}
-		}
-	}
-
-	public DollView GetDoll(Doll doll)
-	{
-		return Dolls.FirstOrDefault((DollView d) => d.Doll == doll);
-	}
-
-	private IEnumerator ViewAddDoll(AddDollAction action)
-	{
-		Doll doll = action.Args.Doll;
-		DollView dollView = CreateDollView(doll, dollRoot);
-		Transform transform = dollView.transform;
-		Vector3 localPosition = _slots[Dolls.Count].transform.localPosition;
-		transform.localPosition = transform.localPosition.With(localPosition.x, localPosition.y);
-		Dolls.Add(dollView);
-		yield return new WaitForSeconds(0.05f);
-	}
-
-	private IEnumerator ViewRemoveDoll(RemoveDollAction action)
-	{
-		Doll doll = action.Args.Doll;
-		DollView doll2 = GetDoll(doll);
-		if (doll2 != null)
-		{
-			UnityEngine.Object.Destroy(doll2.gameObject);
-			Dolls.Remove(doll2);
-			AdjustDollsPosition(tween: true);
-		}
-		else
-		{
-			Debug.LogError("[UnitView] Cannot find doll view for " + doll.DebugName);
-		}
-		yield return new WaitForSeconds(0.05f);
-	}
-
-	private IEnumerator ViewAddDollSlot(AddDollSlotAction action)
-	{
-		int dollSlotCount = ((PlayerUnit)Unit).DollSlotCount;
-		if (dollSlotCount < _slots.Count)
-		{
-			Debug.LogError($"[UnitView] Target doll slot count {dollSlotCount} is lesser than current ({_slots.Count})");
-			yield break;
-		}
-		for (int i = _slots.Count; i < dollSlotCount; i++)
-		{
-			_slots.Add(CreateDollSlotView(dollRoot));
-		}
-		AdjustDollSlotsPosition(tween: true);
-		AdjustDollsPosition(tween: true);
-		yield return new WaitForSeconds(0.2f);
-	}
-
-	private IEnumerator ViewRemoveDollSlot(RemoveDollSlotAction action)
-	{
-		int dollSlotCount = ((PlayerUnit)Unit).DollSlotCount;
-		if (dollSlotCount > _slots.Count)
-		{
-			Debug.LogError($"[UnitView] Target doll slot count {dollSlotCount} is lesser than current ({_slots.Count})");
-			yield break;
-		}
-		for (int i = dollSlotCount; i < _slots.Count; i++)
-		{
-			UnityEngine.Object.Destroy(_slots[i].gameObject);
-		}
-		_slots.RemoveRange(dollSlotCount, _slots.Count - dollSlotCount);
-		for (int j = dollSlotCount; j < Dolls.Count; j++)
-		{
-			UnityEngine.Object.Destroy(Dolls[j].gameObject);
-		}
-		Dolls.RemoveRange(dollSlotCount, Dolls.Count - dollSlotCount);
-		AdjustDollsPosition(tween: true);
-		AdjustDollSlotsPosition(tween: true);
-	}
-
-	private IEnumerator ViewConsumeMagic(ConsumeMagicAction action)
-	{
-		DollView doll = GetDoll(action.Args.Doll);
-		if (doll != null)
-		{
-			doll.InfoWidget.ConsumeMagic();
-		}
-		yield break;
-	}
-
-	public void UpdateIntentions()
-	{
-		if ((bool)_infoWidget)
-		{
-			_infoWidget.UpdateIntentions();
-		}
-	}
-
-	public void SetMoveOrder(int order)
-	{
-		if ((bool)_infoWidget)
-		{
-			_infoWidget.SetMoveOrder(order);
-		}
-	}
-
-	public void SetMoveOrderVisible(bool visible)
-	{
-		if ((bool)_infoWidget)
-		{
-			_infoWidget.IsMoveOrderVisible = visible;
-		}
-	}
-
-	public void ShowMovePopup(string moveName, bool closeMoveName)
-	{
-		if ((bool)_infoWidget)
-		{
-			_infoWidget.ShowMovePopup(moveName, closeMoveName);
-		}
-	}
-
-	public void SetOrb(string effectName, int orbitIndex)
-	{
-		RinOrb eb = RinOrb.CreateRinOrb(effectName, orbitIndex);
-		Transform parent = effectRoot;
-		EffectBulletView item = EffectManager.CreateEffectBullet(eb, default, parent);
-		_orbs.Add(item);
-	}
-
-	public IEnumerator MoveOrbToEnemy(EnemyUnit enemy)
-	{
-		yield return new WaitForSeconds(0.1f);
-	}
-
-	public IEnumerator RecycleOrb()
-	{
-		yield return new WaitForSeconds(0.1f);
-	}
-
-	public void SetEffect(SkirtColor skirtColor)
-	{
-		_kokoroUnitController.SwitchToColor(skirtColor);
-	}
-
-	public IEnumerator SwitchToFace(SkirtColor skirtColor)
-	{
-		SetEffect(skirtColor);
-		foreach (Spine.AnimationState item in AllStates.Concat(_kokoroUnitController.AllMuskStates))
-		{
-			item.SetAnimation(3, "switch", loop: false);
-			item.SetAnimation(4, "face" + skirtColor.ToString().ToLower(), loop: false);
-		}
-		yield return new WaitForSeconds(0.1f);
-	}
-
-	public void SetSleep(bool sleep)
-	{
-		DoremySleeping = sleep;
-	}
-
-	public void SetEffect(bool show, int level)
-	{
-		UiManager.GetPanel<SystemBoard>().SetDoremyLevel(show, level);
-		if (show)
-		{
-			GameDirector.AddDeremyEnvironment(EffectManager.CreateEffect("DreamL" + level, LBoL.Presentation.Environments.Environment.Instance.transform));
-		}
-		else
-		{
-			GameDirector.ClearDoremyEnvironment();
 		}
 	}
 }

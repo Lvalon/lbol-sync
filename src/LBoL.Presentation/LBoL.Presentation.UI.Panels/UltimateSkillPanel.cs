@@ -75,6 +75,8 @@ public class UltimateSkillPanel : UiPanel, IPointerDownHandler, IEventSystemHand
 
 	public override PanelLayer Layer => PanelLayer.Base;
 
+	public Selectable GamepadSelectable => gamepadSelectable;
+
 	private int CurrentPower
 	{
 		get

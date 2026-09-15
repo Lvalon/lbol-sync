@@ -18,34 +18,27 @@ title: Main
 "Come and receive the blessing of the God of Evernight, {getPlayerShortName()}!" #line:0e35dc4
 <<optionRandomCard 3 {$transformCard}>>
 -> [Grant Enlightenment] Upgrade a card. #line:0122dcf
-    <<if getPlayerId() == "Cirno">>
-        <<lPlayerName>>
-        "Hey! Offer that power to me, the Fairy Queen of Ice!" #line:056e880
-        <<lEnemyName Eternity>>
-        "Sure! Accept my Holy Scale Powder and make the fairies great again!" #line:0a8f8d2
-    <<else>>
-        <<lPlayerName>>
-        "Err... could you spare me some of that power?" #line:0f513e5
-        <<lEnemyName Eternity>>
-        "Can do! Behold my Holy Scale Powder!" #line:042c6e3
-    <<endif>>
+    <<lPlayerName>>
+    "Err... could you spare me some of that power?" #line:0f513e5
+    // as Marisa: "Huh? Can I have your power?"
+    // as Sakuya: "Oh, well, in that case, I'll take it."
+    // as Cirno: "Hey! Offer that power to me, the Fairy Queen of Ice!"
+    // as Koishi: "Eh!? Are you sharing some with me?"
+    <<lEnemyName Eternity>>
+    "Can do! Behold my Holy Scale Powder!" #line:042c6e3
+    // as Cirno: "Sure! Accept my Holy Scale Powder and make the fairies great again!"
     <<varLine desc>>
     Choose a card to Upgrade #line:092d6b0
     <<upgradeDeckCards {escape($desc)}>>
     <<crossfadeAdventureImage "2" 0.2>>
     Eternity's wings release a foul-smelling powder… giving {getPlayerShortName()} some "power"… #line:0c5e0c4
 -> [Grant Oblivion] Lose {$hpLoseLow} life, remove a card from the library. #line:0663fce
-    <<if getPlayerId() == "Cirno">>
-        <<lPlayerName>>
-        "There's no need. Don't you remember the greatest legend of us defeating that wheelchair weirdo?" #line:01c300b
-        <<lEnemyName Eternity>>
-        "I don't want to remember! How about you forget it too, you idiot!" #line:0578557
-    <<else>>
-        <<lPlayerName>>
-        "Uh... could you relieve some of my stress?" #line:070b7de
-        <<lEnemyName Eternity>>
-        "Can do! Behold my Holy Scale Powder!" #line:04e7441
-    <<endif>>
+    <<lPlayerName>>
+    "Uh... could you relieve some of my stress?" #line:070b7de
+    // as Cirno: "There's no need. Don't you remember the greatest legend of us defeating that wheelchair weirdo?"
+    <<lEnemyName Eternity>>
+    "Can do! Behold my Holy Scale Powder!" #line:04e7441
+    // as Cirno: "I don't want to remember! How about you forget it too, you idiot!"
     <<varLine desc2>>
     Remove a card from the library. #line:0cb3009
     <<removeDeckCard {escape($desc2)}>>
@@ -55,17 +48,12 @@ title: Main
     <<shake 1>>
     <<damage {$hpLoseLow}>>
 -> [Grant Change] Lose {$hpLoseHigh} life, choose a card from the library to transform into an Uncommon card. #line:0786492
-    <<if getPlayerId() == "Cirno">>
-        <<lPlayerName>>
-        "Ascension? It's more fun to freeze frogs..." #line:0cb8d7a
-        <<lEnemyName Eternity>>
-        "Really? I think it's more fun to sprinkle powder and watch people sneeze." #line:0a4aa7a
-    <<else>>
-        <<lPlayerName>>
-        "Err... maybe give me something?" #line:0122e22
-        <<lEnemyName Eternity>>
-        "Can do! Behold my Holy Scale Powder!" #line:01a7f1c
-    <<endif>>
+    <<lPlayerName>>
+    "Err... maybe give me something?" #line:0122e22
+    // as Cirno: "Ascension? It's more fun to freeze frogs..."
+    <<lEnemyName Eternity>>
+    "Can do! Behold my Holy Scale Powder!" #line:01a7f1c
+    // as Cirno: "Really? I think it's more fun to sprinkle powder and watch people sneeze."
     <<varLine desc3>>
     Transform a card into an Uncommon card #line:00eb35b
     <<transformDeckCard {escape($desc3)} {$transformCard}>>

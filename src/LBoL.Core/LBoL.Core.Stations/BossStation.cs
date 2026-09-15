@@ -55,7 +55,8 @@ public class BossStation : BattleStation
 		return new StationRecord
 		{
 			Type = StationType.Boss,
-			EnemyGroup = EnemyGroupEntry.Id
+			EnemyGroup = EnemyGroupEntry.Id,
+			RewardsReplaceWithMoney = RewardsReplaceWithMoney
 		};
 	}
 }

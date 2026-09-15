@@ -37,6 +37,8 @@ public sealed class Doremy : EnemyUnit<IDoremyView>
 		typeof(DreamYoumu)
 	};
 
+	private bool _spellPerformOnce;
+
 	private MoveType Next { get; set; }
 
 	private int DoremyLevel { get; set; }
@@ -63,7 +65,8 @@ public sealed class Doremy : EnemyUnit<IDoremyView>
 
 	public IEnumerable<BattleAction> OnNightmareHappened()
 	{
-		yield return PerformAction.Chat(this, "Chat.DoremyKill".Localize(), 3f, 0f, 2f);
+		yield return PerformAction.Spell(this, "绯红的噩梦");
+		yield return PerformAction.Chat(this, "Chat.DoremyKill".LocalizeWithChar(GameRun), 3f, 0f, 2f);
 	}
 
 	private IEnumerable<BattleAction> OnBattleStarted(GameEventArgs arg)
@@ -118,11 +121,11 @@ public sealed class Doremy : EnemyUnit<IDoremyView>
 			if (Sleep.Count == 1)
 			{
 				yield return new ApplyStatusEffectAction<Sleep>(this, Count2);
-				yield return PerformAction.Chat(this, "Chat.DoremySleepLast".Localize(), 3f, 0f, 0f, talk: false);
+				yield return PerformAction.Chat(this, "Chat.DoremySleepLast".LocalizeWithChar(GameRun), 3f, 0f, 0f, talk: false);
 			}
 			else
 			{
-				yield return PerformAction.Chat(this, "Chat.DoremySleep".Localize(), 2f, 0f, 0f, talk: false);
+				yield return PerformAction.Chat(this, "Chat.DoremySleep".LocalizeWithChar(GameRun), 2f, 0f, 0f, talk: false);
 			}
 			yield break;
 		}
@@ -144,7 +147,7 @@ public sealed class Doremy : EnemyUnit<IDoremyView>
 		Next = (stun ? MoveType.Stun : MoveType.Shoot);
 		if (stun)
 		{
-			yield return PerformAction.Chat(this, "Chat.DoremyAwake".Localize(), 3f, 0f, 0.5f);
+			yield return PerformAction.Chat(this, "Chat.DoremyAwake".LocalizeWithChar(GameRun), 3f, 0f, 0.5f);
 		}
 		else
 		{
@@ -229,6 +232,11 @@ public sealed class Doremy : EnemyUnit<IDoremyView>
 		if (DreamTurn % _servants.Count == 0)
 		{
 			_servants.Shuffle(EnemyBattleRng);
+		}
+		if (!_spellPerformOnce)
+		{
+			_spellPerformOnce = true;
+			yield return PerformAction.Spell(this, "梦境的主宰");
 		}
 		yield return PerformAction.Animation(this, "shoot3", 0.3f);
 		yield return new SpawnEnemyAction(this, _servants[DreamTurn % _servants.Count], DreamTurn % 2, 0f, 0.3f, isServant: false);

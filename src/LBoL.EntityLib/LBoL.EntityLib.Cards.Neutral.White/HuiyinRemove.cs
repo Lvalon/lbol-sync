@@ -4,18 +4,17 @@ using JetBrains.Annotations;
 using LBoL.Base;
 using LBoL.Core;
 using LBoL.Core.Battle;
-using LBoL.Core.Battle.BattleActions;
 using LBoL.Core.Battle.Interactions;
 using LBoL.Core.Cards;
 
 namespace LBoL.EntityLib.Cards.Neutral.White;
 
 [UsedImplicitly]
-public sealed class HuiyinRemove : Card
+public sealed class HuiyinRemove : DisposableCard
 {
 	public override Interaction Precondition()
 	{
-		List<Card> list = GameRun.BaseDeckWithoutUnremovable.ToList();
+		List<Card> list = GameRun.BaseDeckRemovable.ToList();
 		Card deckCardByInstanceId = GameRun.GetDeckCardByInstanceId(InstanceId);
 		if (deckCardByInstanceId != null)
 		{
@@ -36,25 +35,5 @@ public sealed class HuiyinRemove : Card
 			GameRun.RemoveDeckCard(card);
 		}
 		yield break;
-	}
-
-	public override IEnumerable<BattleAction> AfterUseAction()
-	{
-		Card deckCardByInstanceId = GameRun.GetDeckCardByInstanceId(InstanceId);
-		if (deckCardByInstanceId != null)
-		{
-			GameRun.RemoveDeckCard(deckCardByInstanceId, triggerVisual: false);
-		}
-		yield return new RemoveCardAction(this);
-	}
-
-	public override IEnumerable<BattleAction> AfterFollowPlayAction()
-	{
-		Card deckCardByInstanceId = GameRun.GetDeckCardByInstanceId(InstanceId);
-		if (deckCardByInstanceId != null)
-		{
-			GameRun.RemoveDeckCard(deckCardByInstanceId, triggerVisual: false);
-		}
-		yield return new RemoveCardAction(this);
 	}
 }

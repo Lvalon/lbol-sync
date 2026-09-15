@@ -35,6 +35,7 @@ public class StatusTooltipSource : TooltipSource
 
 	protected override void Show()
 	{
+		_visible = true;
 		_id = TooltipsLayer.ShowStatus(this);
 	}
 }

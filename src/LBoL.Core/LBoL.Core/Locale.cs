@@ -17,5 +17,6 @@ public enum Locale
 	It,
 	De,
 	Uk,
-	Hu
+	Hu,
+	Celtic
 }

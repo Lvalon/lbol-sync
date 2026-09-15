@@ -51,6 +51,9 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	private DropdownWidget frameRateDropdown;
 
 	[SerializeField]
+	private DropdownWidget switchResolutionDropdown;
+
+	[SerializeField]
 	private SwitchWidget fullScreenSwitch;
 
 	[SerializeField]
@@ -64,6 +67,15 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 
 	[SerializeField]
 	private DropdownWidget localeDropdown;
+
+	[SerializeField]
+	private Slider turboModeSlider;
+
+	[SerializeField]
+	private TextMeshProUGUI turboModeText;
+
+	[SerializeField]
+	private TextMeshProUGUI turboModeWarning;
 
 	[Header("音频")]
 	[SerializeField]
@@ -94,12 +106,6 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	private SwitchWidget backgroundMuteToggle;
 
 	[Header("偏好")]
-	[SerializeField]
-	private GameObject turboModeParent;
-
-	[SerializeField]
-	private SwitchWidget turboModeSwitch;
-
 	[SerializeField]
 	private GameObject keywordParent;
 
@@ -207,6 +213,12 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	private ActionMappingRow actionMappingRowTemplate;
 
 	[SerializeField]
+	private TextMeshProUGUI keyMappingLeftHeaderText;
+
+	[SerializeField]
+	private TextMeshProUGUI keyMappingRightHeaderText;
+
+	[SerializeField]
 	private GameObject rebindRoot;
 
 	[SerializeField]
@@ -229,11 +241,29 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 
 	private CanvasGroup _canvasGroup;
 
+	private SimpleTooltipSource _turboTooltipSource;
+
+	private bool _turboHighSpeed;
+
 	private IReadOnlyList<FrameSetting> _frameSettings;
 
 	private IReadOnlyList<Vector2Int> _resolutions;
 
 	private readonly List<DisplayInfo> _displayInfos = new List<DisplayInfo>();
+
+	private readonly List<ActionMappingRow> _keyboardMappingRows = new List<ActionMappingRow>();
+
+	private readonly Dictionary<GamepadFaceButton, ActionMappingRow> _gamepadMappingRows = new Dictionary<GamepadFaceButton, ActionMappingRow>();
+
+	private bool _showingGamepadKeyBindings;
+
+	private GameObject _keyMappingOriginTarget;
+
+	private InputAction _gamepadRebindAction;
+
+	private GamepadFaceButton? _rebindingGamepadLogical;
+
+	private const float GamepadMappingRowHeight = 200f;
 
 	private SimpleTooltipSource _animatingEnvironmentTooltipSource;
 
@@ -261,30 +291,93 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 
 	public override PanelLayer Layer => PanelLayer.Top;
 
+	private void RefreshPlatformSettingVisibility()
+	{
+		bool flag = !PlatformPresentationSettings.isSwitchLayout;
+		displayDropdown.gameObject.SetActive(flag);
+		resolutionDropdown.gameObject.SetActive(flag);
+		frameRateDropdown.gameObject.SetActive(flag);
+		fullScreenSwitch.gameObject.SetActive(flag);
+		animatingEnvironmentEnabledParent.gameObject.SetActive(flag);
+		backgroundMuteToggle.gameObject.SetActive(flag);
+		cursorParent.SetActive(flag);
+		rightClickCancelParent.SetActive(flag);
+		switchResolutionDropdown.gameObject.SetActive(!flag);
+		SetNamedChildActive((mainMenuGroup != null) ? mainMenuGroup.transform : null, "Quit", flag);
+	}
+
+	private static void SetNamedChildActive(Transform parent, string name, bool active)
+	{
+		Transform transform = FindChildRecursive(parent, name);
+		if (transform != null)
+		{
+			transform.gameObject.SetActive(active);
+		}
+	}
+
+	private static Transform FindChildRecursive(Transform parent, string name)
+	{
+		if (parent == null)
+		{
+			return null;
+		}
+		foreach (Transform item in parent)
+		{
+			if (item.name == name)
+			{
+				return item;
+			}
+			Transform transform2 = FindChildRecursive(item, name);
+			if (transform2 != null)
+			{
+				return transform2;
+			}
+		}
+		return null;
+	}
+
 	private void ResetMainSettings()
 	{
-		Screen.GetDisplayLayout(_displayInfos);
-		displayDropdown.dropdown.ClearOptions();
-		displayDropdown.dropdown.AddOptions((from di in _displayInfos.WithIndices()
-			select $"{di.index}. {di.elem.name}").ToList());
-		int valueWithoutNotify = _displayInfos.IndexOf(Screen.mainWindowDisplayInfo);
-		displayDropdown.dropdown.SetValueWithoutNotify(valueWithoutNotify);
-		_resolutions = ResolutionHelper.GetAvailableResolutions();
-		resolutionDropdown.dropdown.ClearOptions();
-		resolutionDropdown.dropdown.AddOptions(_resolutions.Select((Vector2Int res) => $"{res.x} x {res.y}").ToList());
-		int num = _resolutions.IndexOf(new Vector2Int(Screen.width, Screen.height));
-		if (num < 0)
+		RefreshPlatformSettingVisibility();
+		bool isSwitchLayout = PlatformPresentationSettings.isSwitchLayout;
+		if (!isSwitchLayout)
 		{
-			Debug.LogError($"Current resolution ({Screen.width}x{Screen.height}) not in resolutions");
-			num = 0;
+			displayDropdown.enabled = true;
+			resolutionDropdown.enabled = true;
+			frameRateDropdown.enabled = true;
+			Screen.GetDisplayLayout(_displayInfos);
+			displayDropdown.dropdown.ClearOptions();
+			displayDropdown.dropdown.AddOptions((from di in _displayInfos.WithIndices()
+				select $"{di.index}. {di.elem.name}").ToList());
+			int valueWithoutNotify = _displayInfos.IndexOf(Screen.mainWindowDisplayInfo);
+			displayDropdown.dropdown.SetValueWithoutNotify(valueWithoutNotify);
+			_resolutions = ResolutionHelper.GetAvailableResolutions();
+			resolutionDropdown.dropdown.ClearOptions();
+			resolutionDropdown.dropdown.AddOptions(_resolutions.Select((Vector2Int res) => $"{res.x} x {res.y}").ToList());
+			int num = _resolutions.IndexOf(new Vector2Int(Screen.width, Screen.height));
+			if (num < 0)
+			{
+				Debug.LogError($"Current resolution ({Screen.width}x{Screen.height}) not in resolutions");
+				num = 0;
+			}
+			resolutionDropdown.dropdown.SetValueWithoutNotify(num);
+			_frameSettings = ResolutionHelper.GetAvailableFrameSettings();
+			frameRateDropdown.dropdown.ClearOptions();
+			frameRateDropdown.dropdown.AddOptions(Enumerable.Select(_frameSettings, ResolutionHelper.LocalizeTextForFrameSetting).ToList());
+			int valueWithoutNotify2 = CollectionsExtensions.IndexOf(elem: _frameSettings.FirstOrDefault((FrameSetting set) => set.Equals(new FrameSetting(QualitySettings.vSyncCount, Application.targetFrameRate))), list: _frameSettings);
+			frameRateDropdown.dropdown.SetValueWithoutNotify(valueWithoutNotify2);
 		}
-		resolutionDropdown.dropdown.SetValueWithoutNotify(num);
-		_frameSettings = ResolutionHelper.GetAvailableFrameSettings();
-		frameRateDropdown.dropdown.ClearOptions();
-		frameRateDropdown.dropdown.AddOptions(Enumerable.Select(_frameSettings, ResolutionHelper.LocalizeTextForFrameSetting).ToList());
-		FrameSetting elem = _frameSettings.FirstOrDefault((FrameSetting set) => set.Equals(new FrameSetting(QualitySettings.vSyncCount, Application.targetFrameRate)));
-		int valueWithoutNotify2 = _frameSettings.IndexOf(elem);
-		frameRateDropdown.dropdown.SetValueWithoutNotify(valueWithoutNotify2);
+		else
+		{
+			displayDropdown.enabled = false;
+			resolutionDropdown.enabled = false;
+			frameRateDropdown.enabled = false;
+		}
+		if (isSwitchLayout)
+		{
+			int switchResolutionMode = GameMaster.SwitchResolutionMode;
+			switchResolutionDropdown.dropdown.SetValueWithoutNotify(switchResolutionMode);
+		}
 		fullScreenSwitch.SetValueWithoutNotifier(Screen.fullScreen);
 		cursorSwitch.SetValueWithoutNotifier(GameMaster.UseLbolCursor);
 		cursorSwitch.AddListener(UI_Cursor);
@@ -305,8 +398,16 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 
 	private void ResetPreferenceSettings()
 	{
-		turboModeSwitch.SetValueWithoutNotifier(GameMaster.IsTurboMode);
-		turboModeSwitch.AddListener(UI_IsTurboMode);
+		if (turboModeSlider != null)
+		{
+			turboModeSlider.SetValueWithoutNotify(GameMaster.TurboLevel);
+		}
+		if (turboModeText != null)
+		{
+			turboModeText.text = TurboLevelText(GameMaster.TurboLevel);
+		}
+		_turboHighSpeed = GameMaster.TurboLevel >= 3;
+		RefreshTurboModeWarning(_turboHighSpeed);
 		keywordSwitch.SetValueWithoutNotifier(GameMaster.ShowVerboseKeywords);
 		keywordSwitch.AddListener(UI_ShowVerboseKeywords);
 		showIllustratorSwitch.SetValueWithoutNotifier(GameMaster.ShowIllustrator);
@@ -358,50 +459,394 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	private void ResetKeyBindings()
 	{
 		keyMappingParent.DestroyChildren();
+		_keyboardMappingRows.Clear();
+		_gamepadMappingRows.Clear();
+		_keyMappingOriginTarget = null;
+		_showingGamepadKeyBindings = ShouldShowGamepadKeyBindings();
+		UpdateKeyMappingHeaders();
 		float num = 0f;
-		foreach (ActionMapping actionMapping in UiManager.EnumerateRebindableActions())
+		Button previousButton = null;
+		if (!_showingGamepadKeyBindings)
 		{
-			InputAction action = actionMapping.InputAction;
-			ActionMappingRow row = UnityEngine.Object.Instantiate(actionMappingRowTemplate, keyMappingParent);
-			row.gameObject.SetActive(value: true);
-			row.SetMapping(actionMapping);
-			row.ButtonClicked += () =>
+			foreach (ActionMapping actionMapping in UiManager.EnumerateRebindableActions())
 			{
-				int keyboardIndex = action.GetBindingIndex(InputBinding.MaskByGroup("Keyboard&Mouse"));
-				if (keyboardIndex < 0)
+				InputAction action = actionMapping.InputAction;
+				ActionMappingRow row = UnityEngine.Object.Instantiate(actionMappingRowTemplate, keyMappingParent);
+				row.gameObject.SetActive(value: true);
+				row.SetMapping(actionMapping);
+				row.SetButtonInteractable(GameMaster.EnableKeyboard);
+				ConfigureKeyMappingRowNavigation(row, ref previousButton);
+				_keyboardMappingRows.Add(row);
+				row.ButtonClicked += () =>
 				{
-					Debug.LogError($"Cannot rebind keyboard for {action}");
-				}
-				else
+					int keyboardIndex = action.GetBindingIndex(InputBinding.MaskByGroup("Keyboard&Mouse"));
+					if (keyboardIndex < 0)
+					{
+						Debug.LogError($"Cannot rebind keyboard for {action}");
+					}
+					else
+					{
+						rebindRoot.gameObject.SetActive(value: true);
+						rebindMessage.text = "Setting.Actions.RebindMessage".LocalizeFormat(("Setting.Actions." + actionMapping.Id).Localize());
+						action.Disable();
+						action.PerformInteractiveRebinding(keyboardIndex).WithCancelingThrough("<Keyboard>/escape").WithControlsExcluding("Mouse")
+							.OnCancel((InputActionRebindingExtensions.RebindingOperation _) =>
+							{
+								rebindRoot.gameObject.SetActive(value: false);
+								action.Enable();
+							})
+							.OnComplete((InputActionRebindingExtensions.RebindingOperation _) =>
+							{
+								rebindRoot.gameObject.SetActive(value: false);
+								row.Refresh();
+								action.Enable();
+								InputBinding inputBinding = action.bindings[keyboardIndex];
+								GameMaster.SaveKeyboardBindings(actionMapping.Id, inputBinding.overridePath);
+							})
+							.Start();
+					}
+				};
+				RectTransform rectTransform = (RectTransform)row.transform;
+				rectTransform.anchoredPosition = new Vector2(0f, 0f - num);
+				num += rectTransform.sizeDelta.y;
+			}
+		}
+		if (_showingGamepadKeyBindings)
+		{
+			GamepadFaceButton[] all = GamepadFaceButtonBindings.All;
+			foreach (GamepadFaceButton logical in all)
+			{
+				ActionMappingRow actionMappingRow = UnityEngine.Object.Instantiate(actionMappingRowTemplate, keyMappingParent);
+				actionMappingRow.gameObject.SetActive(value: true);
+				actionMappingRow.SetGamepadMapping(logical, GameMaster.GetGamepadPhysicalButton(logical));
+				ConfigureKeyMappingRowNavigation(actionMappingRow, ref previousButton);
+				actionMappingRow.ButtonClicked += () =>
 				{
-					rebindRoot.gameObject.SetActive(value: true);
-					rebindMessage.text = "Setting.Actions.RebindMessage".LocalizeFormat(("Setting.Actions." + actionMapping.Id).Localize());
-					action.Disable();
-					action.PerformInteractiveRebinding(keyboardIndex).WithCancelingThrough("<Keyboard>/escape").WithControlsExcluding("Mouse")
-						.OnCancel((InputActionRebindingExtensions.RebindingOperation _) =>
-						{
-							rebindRoot.gameObject.SetActive(value: false);
-							action.Enable();
-						})
-						.OnComplete((InputActionRebindingExtensions.RebindingOperation _) =>
-						{
-							rebindRoot.gameObject.SetActive(value: false);
-							row.Refresh();
-							action.Enable();
-							InputBinding inputBinding = action.bindings[keyboardIndex];
-							GameMaster.SaveKeyboardBindings(actionMapping.Id, inputBinding.overridePath);
-						})
-						.Start();
-				}
-			};
-			RectTransform rectTransform = (RectTransform)row.transform;
-			rectTransform.anchoredPosition = new Vector2(0f, 0f - num);
-			num += rectTransform.sizeDelta.y;
+					StartGamepadButtonRebind(logical);
+				};
+				_gamepadMappingRows[logical] = actionMappingRow;
+				RectTransform rectTransform2 = (RectTransform)actionMappingRow.transform;
+				rectTransform2.sizeDelta = new Vector2(rectTransform2.sizeDelta.x, 200f);
+				rectTransform2.anchoredPosition = new Vector2(0f, 0f - num);
+				num += rectTransform2.sizeDelta.y;
+			}
 		}
 		keyMappingParent.sizeDelta = new Vector2(keyMappingParent.sizeDelta.x, num);
+		ConnectLastKeyMappingRowNavigation(previousButton);
 		enableKeyboardSwitch.SetValueWithoutNotifier(GameMaster.EnableKeyboard);
 		enableGamepadSwitch.SetValueWithoutNotifier(InputDeviceManager.GamepadEnabled);
-		keyBindingsGroup.interactable = GameMaster.EnableKeyboard;
+		keyBindingsGroup.interactable = true;
+		SetKeyboardRowsInteractable(GameMaster.EnableKeyboard);
+		RefreshKeyMappingSelection();
+	}
+
+	private void ConfigureKeyMappingRowNavigation(ActionMappingRow row, ref Button previousButton)
+	{
+		GameObject navigationTarget = row.NavigationTarget;
+		if (navigationTarget == null)
+		{
+			return;
+		}
+		if (!navigationTarget.TryGetComponent<GamepadScrollRectItem>(out var _))
+		{
+			navigationTarget.AddComponent<GamepadScrollRectItem>();
+		}
+		Button navigationButton = row.NavigationButton;
+		if (navigationButton == null || !navigationButton.IsActive())
+		{
+			return;
+		}
+		Navigation navigation = navigationButton.navigation;
+		navigation.mode = Navigation.Mode.Explicit;
+		navigation.selectOnUp = ((previousButton != null) ? previousButton : navigationButton);
+		navigation.selectOnDown = navigationButton;
+		navigation.selectOnLeft = null;
+		navigation.selectOnRight = null;
+		navigationButton.navigation = navigation;
+		if (previousButton != null)
+		{
+			Navigation navigation2 = previousButton.navigation;
+			navigation2.mode = Navigation.Mode.Explicit;
+			navigation2.selectOnDown = navigationButton;
+			previousButton.navigation = navigation2;
+		}
+		previousButton = navigationButton;
+		if (_keyMappingOriginTarget == null && navigationButton.IsInteractable())
+		{
+			if (!navigationTarget.TryGetComponent<GamepadNavigationOrigin>(out var _))
+			{
+				navigationTarget.AddComponent<GamepadNavigationOrigin>();
+			}
+			_keyMappingOriginTarget = navigationTarget;
+		}
+	}
+
+	private void ConnectLastKeyMappingRowNavigation(Button lastButton)
+	{
+		if (!(lastButton == null))
+		{
+			Navigation navigation = lastButton.navigation;
+			navigation.selectOnDown = FindNextSelectableAfterKeyMappings() ?? lastButton;
+			lastButton.navigation = navigation;
+		}
+	}
+
+	private Selectable FindNextSelectableAfterKeyMappings()
+	{
+		if (keyMappingParent == null || tabs.Count <= 2 || tabs[2] == null)
+		{
+			return null;
+		}
+		Transform transform = tabs[2].transform;
+		Transform transform2 = FindDirectChildUnderRoot(keyMappingParent, transform);
+		if (transform2 == null)
+		{
+			return null;
+		}
+		for (int i = transform2.GetSiblingIndex() + 1; i < transform.childCount; i++)
+		{
+			Selectable selectable = FindFirstActiveSelectable(transform.GetChild(i), transform);
+			if (selectable != null)
+			{
+				return selectable;
+			}
+		}
+		return null;
+	}
+
+	private static Transform FindDirectChildUnderRoot(Transform child, Transform root)
+	{
+		Transform transform = child;
+		while (transform != null)
+		{
+			if (transform.parent == root)
+			{
+				return transform;
+			}
+			transform = transform.parent;
+		}
+		return null;
+	}
+
+	private static Selectable FindFirstActiveSelectable(Transform root, Transform activeRoot)
+	{
+		Selectable[] componentsInChildren = root.GetComponentsInChildren<Selectable>(includeInactive: true);
+		foreach (Selectable selectable in componentsInChildren)
+		{
+			if (selectable != null && selectable.enabled && selectable.interactable && IsActiveSelfInsideRoot(selectable.transform, activeRoot))
+			{
+				return selectable;
+			}
+		}
+		return null;
+	}
+
+	private static bool IsActiveSelfInsideRoot(Transform transform, Transform root)
+	{
+		Transform transform2 = transform;
+		while (transform2 != null && transform2 != root)
+		{
+			if (!transform2.gameObject.activeSelf)
+			{
+				return false;
+			}
+			transform2 = transform2.parent;
+		}
+		return transform2 == root;
+	}
+
+	private GameObject GetPreferredSelectionForTab(int index)
+	{
+		if (index == 2 && IsSelectableTarget(_keyMappingOriginTarget))
+		{
+			return _keyMappingOriginTarget;
+		}
+		if (index < 0 || index >= tabs.Count)
+		{
+			return null;
+		}
+		GameObject gameObject = null;
+		Selectable[] componentsInChildren = tabs[index].GetComponentsInChildren<Selectable>(includeInactive: false);
+		foreach (Selectable selectable in componentsInChildren)
+		{
+			if (!(selectable == null) && selectable.IsActive() && selectable.IsInteractable())
+			{
+				if (selectable.GetComponent<GamepadButtonCursor>() != null)
+				{
+					return selectable.gameObject;
+				}
+				if (gameObject == null)
+				{
+					gameObject = selectable.gameObject;
+				}
+			}
+		}
+		return gameObject;
+	}
+
+	private static bool IsSelectableTarget(GameObject target)
+	{
+		if (target == null || !target.activeInHierarchy)
+		{
+			return false;
+		}
+		Selectable component = target.GetComponent<Selectable>();
+		if (component != null && component.IsActive())
+		{
+			return component.IsInteractable();
+		}
+		return false;
+	}
+
+	private void RefreshKeyMappingSelection()
+	{
+		if (_tabIndex == 2 && Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			GameObject preferredSelectionForTab = GetPreferredSelectionForTab(_tabIndex);
+			if (!(preferredSelectionForTab == null))
+			{
+				GamepadNavigationManager.SetOverrideOrigin(preferredSelectionForTab, GetPanelName());
+				GamepadNavigationManager.AsnycSelectGameObject(preferredSelectionForTab, forceAsnyc: true);
+			}
+		}
+	}
+
+	private bool ShouldShowGamepadKeyBindings()
+	{
+		return Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad;
+	}
+
+	private void UpdateKeyMappingHeaders()
+	{
+		if (keyMappingLeftHeaderText != null)
+		{
+			string key = (_showingGamepadKeyBindings ? "Setting.Actions.OriginalButton" : "Setting.Actions.Action");
+			keyMappingLeftHeaderText.text = key.TryLocalize() ?? (_showingGamepadKeyBindings ? "Original Key" : "Action");
+		}
+		if (keyMappingRightHeaderText != null)
+		{
+			string key2 = (_showingGamepadKeyBindings ? "Setting.Actions.ButtonMapping" : "Setting.Actions.Button");
+			keyMappingRightHeaderText.text = key2.TryLocalize() ?? (_showingGamepadKeyBindings ? "Button Mapping" : "Key");
+		}
+	}
+
+	private void SetKeyboardRowsInteractable(bool interactable)
+	{
+		foreach (ActionMappingRow keyboardMappingRow in _keyboardMappingRows)
+		{
+			if (keyboardMappingRow != null)
+			{
+				keyboardMappingRow.SetButtonInteractable(interactable);
+			}
+		}
+	}
+
+	private void RefreshGamepadMappingRows()
+	{
+		foreach (var (logical, actionMappingRow2) in _gamepadMappingRows)
+		{
+			if (actionMappingRow2 != null)
+			{
+				actionMappingRow2.SetGamepadMapping(logical, GameMaster.GetGamepadPhysicalButton(logical));
+			}
+		}
+	}
+
+	private async void StartGamepadButtonRebind(GamepadFaceButton logical)
+	{
+		if (!_rebindingGamepadLogical.HasValue)
+		{
+			_rebindingGamepadLogical = logical;
+			keyBindingsGroup.interactable = false;
+			rebindRoot.gameObject.SetActive(value: true);
+			string text = GamepadInputFormatter.FormatSpriteTag(logical, GamepadInputFormatter.CurrentStyle, GamepadFaceButtonBindings.CreateDefault(), applyMapping: false);
+			GamepadInputFormatter.SetFormattedText(rebindMessage, "Setting.Actions.GamepadRebindMessage".LocalizeFormat(text), applyMapping: false);
+			await UniTask.Yield(PlayerLoopTiming.Update);
+			if (_rebindingGamepadLogical == logical && rebindRoot.activeInHierarchy)
+			{
+				_gamepadRebindAction = CreateGamepadRebindAction();
+				_gamepadRebindAction.performed += OnGamepadRebindPerformed;
+				_gamepadRebindAction.Enable();
+			}
+		}
+	}
+
+	private static InputAction CreateGamepadRebindAction()
+	{
+		InputAction inputAction = new InputAction("GamepadButtonRebind", InputActionType.Button);
+		inputAction.AddBinding("<Gamepad>/buttonSouth");
+		inputAction.AddBinding("<Gamepad>/buttonEast");
+		inputAction.AddBinding("<Gamepad>/buttonWest");
+		inputAction.AddBinding("<Gamepad>/buttonNorth");
+		inputAction.AddBinding("<Keyboard>/escape");
+		return inputAction;
+	}
+
+	private void OnGamepadRebindPerformed(InputAction.CallbackContext context)
+	{
+		if (context.control?.device is Keyboard && context.control.name == "escape")
+		{
+			CancelGamepadButtonRebind();
+			return;
+		}
+		GamepadFaceButton? rebindingGamepadLogical = _rebindingGamepadLogical;
+		if (rebindingGamepadLogical.HasValue)
+		{
+			GamepadFaceButton valueOrDefault = rebindingGamepadLogical.GetValueOrDefault();
+			if (TryGetGamepadFaceButton(context.control, out var button))
+			{
+				CancelGamepadButtonRebind();
+				GameMaster.SaveGamepadButtonBinding(valueOrDefault, button);
+				RefreshGamepadMappingRows();
+				RefreshKeyMappingSelection();
+			}
+		}
+	}
+
+	private static bool TryGetGamepadFaceButton(InputControl control, out GamepadFaceButton button)
+	{
+		switch (control?.name)
+		{
+		case "buttonSouth":
+			button = GamepadFaceButton.A;
+			return true;
+		case "buttonEast":
+			button = GamepadFaceButton.B;
+			return true;
+		case "buttonWest":
+			button = GamepadFaceButton.X;
+			return true;
+		case "buttonNorth":
+			button = GamepadFaceButton.Y;
+			return true;
+		default:
+			button = GamepadFaceButton.A;
+			return false;
+		}
+	}
+
+	private void CancelGamepadButtonRebind()
+	{
+		if (_rebindingGamepadLogical.HasValue || _gamepadRebindAction != null)
+		{
+			if (_gamepadRebindAction != null)
+			{
+				InputAction gamepadRebindAction = _gamepadRebindAction;
+				_gamepadRebindAction = null;
+				gamepadRebindAction.performed -= OnGamepadRebindPerformed;
+				DisposeGamepadRebindActionAsync(gamepadRebindAction).Forget();
+			}
+			_rebindingGamepadLogical = null;
+			rebindRoot.gameObject.SetActive(value: false);
+			keyBindingsGroup.interactable = true;
+		}
+	}
+
+	private static async UniTask DisposeGamepadRebindActionAsync(InputAction action)
+	{
+		await UniTask.Yield(PlayerLoopTiming.Update);
+		action.Disable();
+		action.Dispose();
 	}
 
 	private void ResetLocaleDropdown()
@@ -413,6 +858,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 
 	protected override void OnShowing(SettingsPanelType payload)
 	{
+		RefreshInputDeviceToggleVisibility();
 		ResetMainSettings();
 		ResetAudioSettings();
 		ResetPreferenceSettings();
@@ -439,6 +885,15 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		}
 		_canvasGroup.interactable = true;
 		UiManager.PushActionHandler(this);
+		if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+		{
+			GameObject preferredSelectionForTab = GetPreferredSelectionForTab(0);
+			if (preferredSelectionForTab != null)
+			{
+				GamepadNavigationManager.SetOverrideOrigin(preferredSelectionForTab, GetPanelName());
+				GamepadNavigationManager.AsnycSelectGameObject(preferredSelectionForTab, forceAsnyc: true);
+			}
+		}
 	}
 
 	protected override void OnShown()
@@ -449,6 +904,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 
 	protected override void OnHiding()
 	{
+		CancelGamepadButtonRebind();
 		backgroundHideButton.interactable = false;
 		_canvasGroup.interactable = false;
 		UiManager.PopActionHandler(this);
@@ -467,6 +923,22 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 				AudioManager.Button(1);
 			}
 			Hide();
+		}
+	}
+
+	public override void OnInputDeviceChanged(InputDeviceType inputDevice)
+	{
+		if (inputDevice != InputDeviceType.Gamepad)
+		{
+			CancelGamepadButtonRebind();
+		}
+		if (ShouldShowGamepadKeyBindings() != _showingGamepadKeyBindings)
+		{
+			ResetKeyBindings();
+		}
+		else
+		{
+			RefreshKeyMappingSelection();
 		}
 	}
 
@@ -490,6 +962,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 	{
 		var (width, height) = _resolutions[index];
 		Screen.SetResolution(width, height, Screen.fullScreenMode);
+		CameraController.RefreshRenderScale();
 	}
 
 	public void UI_SetFrameRate(int index)
@@ -499,6 +972,14 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		Application.targetFrameRate = frameSetting.FrameRateForSetting;
 		PlayerPrefs.SetInt("VsyncCount", frameSetting.VsyncCount);
 		PlayerPrefs.SetInt("TargetFrameRate", frameSetting.FrameRateForSetting);
+	}
+
+	public void UI_SetSwitchResolution(int index)
+	{
+		if (GameMaster.SwitchResolutionMode != index)
+		{
+			GameMaster.SwitchResolutionMode = index;
+		}
 	}
 
 	public void UI_SetFullScreenMode()
@@ -625,9 +1106,43 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		AudioManager.IsBackgroundMute = backgroundMuteToggle.IsOn;
 	}
 
-	public void UI_IsTurboMode(bool isOn)
+	private static string TurboLevelText(int level)
 	{
-		GameMaster.IsTurboMode = isOn;
+		return $"x{Mathf.Clamp(level, 1, 4)}";
+	}
+
+	private void RefreshTurboModeWarning(bool highSpeed)
+	{
+		if (turboModeWarning != null)
+		{
+			turboModeWarning.gameObject.SetActive(highSpeed);
+		}
+	}
+
+	private static string GetTurboTooltipDescription()
+	{
+		string text = "Setting.TurboModeDescription".LocalizeFormat(GameMaster.TurboLevel.ToString("G0"));
+		if (GameMaster.TurboLevel >= 3)
+		{
+			text = text + "\n\n<sprite=\"TextIcon\" name=\"Info\"><b>" + "Setting.TurboHighLevelHint".Localize() + "</b>";
+		}
+		return text;
+	}
+
+	public void UI_TurboLevelChanged(float value)
+	{
+		int num = (GameMaster.TurboLevel = Mathf.RoundToInt(value));
+		if (turboModeText != null)
+		{
+			turboModeText.text = TurboLevelText(num);
+		}
+		bool flag = num >= 3;
+		RefreshTurboModeWarning(flag);
+		if (flag != _turboHighSpeed)
+		{
+			_turboHighSpeed = flag;
+			_turboTooltipSource?.Refresh();
+		}
 	}
 
 	public void UI_ShowVerboseKeywords(bool isOn)
@@ -765,6 +1280,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 			OnConfirm = () =>
 			{
 				GameMaster.ClearKeyboardBindings();
+				GameMaster.ClearGamepadButtonBindings();
 				ResetKeyBindings();
 			}
 		});
@@ -849,8 +1365,13 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 			canvasGroup.gameObject.SetActive(i == 0);
 			canvasGroup.alpha = ((i == 0) ? 1 : 0);
 		}
+		DisableKeyMappingHeaderLocalizedText();
 		actionMappingRowTemplate.gameObject.SetActive(value: false);
-		SimpleTooltipSource.CreateWithGeneralKeyAndArgs(turboModeParent, "Setting.TurboMode", "Setting.TurboModeDescription", GlobalConfig.TurboModeTimeScaleString).WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
+		RefreshPlatformSettingVisibility();
+		if (turboModeSlider != null)
+		{
+			_turboTooltipSource = SimpleTooltipSource.CreateWithGetter(turboModeSlider.transform.parent.gameObject, () => "Setting.TurboMode".Localize(), GetTurboTooltipDescription).WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
+		}
 		SimpleTooltipSource.CreateWithGeneralKey(keywordParent, "Setting.Keyword", "Setting.KeywordDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(showIllustratorParent, "Setting.Illustrator", "Setting.IllustratorDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(tooltipSizeParent, "Setting.TooltipSize", "Setting.TooltipSizeDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
@@ -866,7 +1387,44 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 		SimpleTooltipSource.CreateWithGeneralKey(showCardOrderParent, "Setting.ShowCardOrder", "Setting.ShowCardOrderDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(showReloadParent, "Setting.ShowReload", "Setting.ShowReloadDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
 		SimpleTooltipSource.CreateWithGeneralKey(shakeParent, "Setting.Shake", "Setting.ShakeDescription").WithPosition(TooltipDirection.Bottom, TooltipAlignment.Min);
+		SimpleTooltipSource[] componentsInChildren = GetComponentsInChildren<SimpleTooltipSource>(includeInactive: true);
+		foreach (SimpleTooltipSource simpleTooltipSource in componentsInChildren)
+		{
+			GamepadButtonCursor componentInChildren = simpleTooltipSource.GetComponentInChildren<GamepadButtonCursor>(includeInactive: true);
+			if (componentInChildren != null && componentInChildren.gameObject != simpleTooltipSource.gameObject)
+			{
+				componentInChildren.OnSelectChanged?.AddListener(simpleTooltipSource.OnGamepadSelectedChanged);
+			}
+		}
 		_canvasGroup = GetComponent<CanvasGroup>();
+	}
+
+	private void RefreshInputDeviceToggleVisibility()
+	{
+		enableKeyboardParent.SetActive(value: false);
+		enableGamepadParent.SetActive(value: false);
+	}
+
+	private void DisableKeyMappingHeaderLocalizedText()
+	{
+		if (keyMappingLeftHeaderText != null && keyMappingLeftHeaderText.TryGetComponent<LocalizedText>(out var component))
+		{
+			component.enabled = false;
+		}
+		if (keyMappingRightHeaderText != null && keyMappingRightHeaderText.TryGetComponent<LocalizedText>(out var component2))
+		{
+			component2.enabled = false;
+		}
+	}
+
+	private static bool ShouldShowInputDeviceToggles()
+	{
+		GamepadInputStyle currentStyle = GamepadInputFormatter.CurrentStyle;
+		if (currentStyle != GamepadInputStyle.Switch)
+		{
+			return currentStyle != GamepadInputStyle.SteamDeck;
+		}
+		return false;
 	}
 
 	public override void OnLocaleChanged()
@@ -896,6 +1454,11 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 			}
 			frameRateDropdown.dropdown.RefreshShownValue();
 		}
+		if (switchResolutionDropdown.dropdown.options.Count > 0)
+		{
+			switchResolutionDropdown.dropdown.options[0].text = "Setting.SwitchResolution.Auto".Localize();
+			switchResolutionDropdown.dropdown.RefreshShownValue();
+		}
 		if (Singleton<GameMaster>.Instance.CurrentProfile != null)
 		{
 			int hintLevel = (int)GameMaster.HintLevel;
@@ -918,6 +1481,7 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 			}
 		}
 		ResetLocaleDropdown();
+		UpdateKeyMappingHeaders();
 	}
 
 	public void UI_OnTabToggleChanged(Toggle item)
@@ -933,35 +1497,45 @@ public class SettingPanel : UiPanel<SettingsPanelType>, IInputActionHandler
 
 	private void SwitchToTab(int index)
 	{
-		if (index != _tabIndex)
+		if (index == _tabIndex)
 		{
-			AudioManager.Button();
-			AudioManager.PlayUi("Slide");
-			float num = 1600f;
-			if (index > _tabIndex)
-			{
-				num = 0f - num;
-			}
-			CanvasGroup old = tabs[_tabIndex];
-			CanvasGroup canvasGroup = tabs[index];
-			_tabIndex = index;
-			old.DOKill(complete: true);
-			canvasGroup.DOKill(complete: true);
-			old.interactable = false;
-			old.transform.DOLocalMoveX(num, 0.3f).From(0f).SetEase(Ease.OutCubic)
-				.SetUpdate(isIndependentUpdate: true);
-			old.DOFade(0f, 0.3f).SetEase(Ease.OutCubic).SetUpdate(isIndependentUpdate: true);
-			canvasGroup.gameObject.SetActive(value: true);
-			canvasGroup.transform.DOLocalMoveX(0f, 0.3f).From(0f - num).SetEase(Ease.OutCubic)
-				.SetUpdate(isIndependentUpdate: true);
-			canvasGroup.DOFade(1f, 0.3f).SetEase(Ease.OutCubic).SetUpdate(isIndependentUpdate: true)
-				.OnComplete(() =>
-				{
-					old.gameObject.SetActive(value: false);
-					old.interactable = true;
-					GamepadNavigationManager.RefreshSelection();
-				});
+			return;
 		}
+		AudioManager.Button();
+		AudioManager.PlayUi("Slide");
+		float num = 1600f;
+		if (index > _tabIndex)
+		{
+			num = 0f - num;
+		}
+		CanvasGroup old = tabs[_tabIndex];
+		CanvasGroup canvasGroup = tabs[index];
+		_tabIndex = index;
+		old.DOKill(complete: true);
+		canvasGroup.DOKill(complete: true);
+		old.interactable = false;
+		old.transform.DOLocalMoveX(num, 0.3f).From(0f).SetEase(Ease.OutCubic)
+			.SetUpdate(isIndependentUpdate: true);
+		old.DOFade(0f, 0.3f).SetEase(Ease.OutCubic).SetUpdate(isIndependentUpdate: true);
+		canvasGroup.gameObject.SetActive(value: true);
+		canvasGroup.transform.DOLocalMoveX(0f, 0.3f).From(0f - num).SetEase(Ease.OutCubic)
+			.SetUpdate(isIndependentUpdate: true);
+		canvasGroup.DOFade(1f, 0.3f).SetEase(Ease.OutCubic).SetUpdate(isIndependentUpdate: true)
+			.OnComplete(() =>
+			{
+				if (Singleton<InputDeviceManager>.Instance.CurrentInputDevice == InputDeviceType.Gamepad)
+				{
+					GameObject preferredSelectionForTab = GetPreferredSelectionForTab(_tabIndex);
+					if (preferredSelectionForTab != null)
+					{
+						GamepadNavigationManager.SetOverrideOrigin(preferredSelectionForTab, GetPanelName());
+						GamepadNavigationManager.AsnycSelectGameObject(preferredSelectionForTab, forceAsnyc: true);
+					}
+				}
+				old.gameObject.SetActive(value: false);
+				old.interactable = true;
+				GamepadNavigationManager.RefreshSelection();
+			});
 	}
 
 	public void SetReenterStationInteractable(bool interactable)

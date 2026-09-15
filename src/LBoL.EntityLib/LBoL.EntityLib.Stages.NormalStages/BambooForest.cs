@@ -53,9 +53,11 @@ public sealed class BambooForest : NormalStageBase
 			"Aya",
 			"Rin"
 		};
+		StoryFirstEliteId = "Sanyue";
 		AdventurePool = new UniqueRandomPool<Type>(fallback: true)
 		{
 			typeof(YorigamiSisters),
+			typeof(PrismriverChaos),
 			typeof(HecatiaTshirt),
 			typeof(KeineSales),
 			typeof(MikeInvest),
@@ -147,7 +149,7 @@ public sealed class BambooForest : NormalStageBase
 	{
 		if (!ExtraFlags.Contains("ForceSanyue"))
 		{
-			if (station.Act == 1)
+			if (GameRun.Mode != GameMode.StoryMode && station.Act == 1)
 			{
 				string text = EliteEnemyPool.Without("Aya").Sample(GameRun.StationRng);
 				EliteEnemyPool.Remove(text, removeFallback: false);

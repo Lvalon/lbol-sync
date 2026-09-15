@@ -28,6 +28,8 @@ public class GameEntry : MonoBehaviour
 {
 	private static PlatformHandler _platformHandler;
 
+	private static UniTask _audioTask;
+
 	[SerializeField]
 	private RawImage aliothStudio;
 
@@ -46,6 +48,8 @@ public class GameEntry : MonoBehaviour
 	private const float FadeTime = 0.6f;
 
 	private const float ShowTime = 1.2f;
+
+	public static bool PostJobEnd { get; private set; }
 
 	public bool IsIntroEnd { get; private set; }
 
@@ -77,6 +81,7 @@ public class GameEntry : MonoBehaviour
 
 	private void Awake()
 	{
+		PostJobEnd = false;
 		GameObject gameObject = new GameObject("[Platform Runner]");
 		UnityEngine.Object.DontDestroyOnLoad(gameObject);
 		gameObject.AddComponent<PlatformHandlerRunner>().PlatformHandler = _platformHandler;
@@ -116,6 +121,11 @@ public class GameEntry : MonoBehaviour
 		return DOTween.Sequence().Append(shanghaiAlice.DOFade(0f, 0.6f));
 	}
 
+	public static UniTask GetAudioTask()
+	{
+		return _audioTask;
+	}
+
 	private async Task InitializeRestAsync()
 	{
 		int? saveIndex = null;
@@ -123,13 +133,15 @@ public class GameEntry : MonoBehaviour
 		{
 			ConfigDataManager.Initialize();
 			await UniTask.NextFrame();
-			await AudioManager.InitializeAsync(audioMixer);
+			_audioTask = AudioManager.InitializeAsync(audioMixer).Preserve();
+			await _audioTask;
+			await ResourcesHelper.PreInitializeAsync();
 			await ResourcesHelper.InitializeAsync();
 			await UniTask.Yield();
 			await Library.RegisterAllAsync();
 			await GunManager.InitializeAsync();
 			await EffectManager.InitializeAsync();
-			CardWidget.LoadSprites();
+			await CardWidget.LoadSprites();
 			await UniTask.WaitUntil(() => IsIntroEnd);
 			string path = Path.Combine(_platformHandler.GetSaveDataFolder(), GameMaster.SysFileName);
 			Locale? locale = null;
@@ -171,5 +183,14 @@ public class GameEntry : MonoBehaviour
 		Application.wantsToQuit += GameMaster.OnWantsToQuit;
 		GameMaster.InitializePlayerPrefs(cursorTexture);
 		GameMaster.StartupEnterMainMenu(saveIndex);
+		await PostInitializeTask();
+	}
+
+	private async Task PostInitializeTask()
+	{
+		await ResourcesHelper.PostInitializeAsync();
+		await Singleton<EffectManager>.Instance.PostInitializeAsync();
+		await Singleton<AudioManager>.Instance.LateInitializeAsync();
+		PostJobEnd = true;
 	}
 }

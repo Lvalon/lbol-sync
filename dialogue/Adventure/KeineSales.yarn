@@ -45,6 +45,9 @@ Nameless Presence #line:01bf833
 "Welcome to the 'Who Wants to Be an Electrical Tycoon' TV show! Let's welcome today's first challenger—{getPlayerShortName()}!" #line:09a7a08
 <<lPlayerName>>
 "Huh? I don't see anyone else here, though?" #line:0fcfabf
+// as Marisa: "What's going on? This is way too sudden."
+// as Cirno: "TV? A TV show? What is that?"
+// as Koishi: "Huh? Is anyone else gonna join?"
 <<lEnemyName Keine>>
 "That doesn't matter! Just sponsor the Hieda Temple School and stand a chance to win one of the 'Three Household Treasures of the Modern World'!" #line:0285d02
 <<varLine question1Source>>
@@ -64,13 +67,9 @@ Nameless Presence #line:01bf833
     [Invalid] Insufficient <sprite="Point" name="Gold">. #line:0879803
 <<endif>>
 -> {$option1} #line:00066ed
-    <<if getPlayerId() == "Sakuya">>
-        <<lPlayerName>>
-        "Very well. I was just thinking of adding some new appliances to the mansion." #line:035a058
-    <<else>>
-        <<lPlayerName>>
-        "If the prize is good enough... I do have some spare time." #line:0537088
-    <<endif>>
+    <<lPlayerName>>
+    "If the prize is good enough... I do have some spare time." #line:0537088
+    // as Sakuya: "Very well. I was just thinking of adding some new appliances to the mansion."
     <<consumeMoney {$payment}>>
     <<uiSound Bought>>
     <<if $stageNo == 1>>
@@ -82,13 +81,9 @@ Nameless Presence #line:01bf833
     <<endif>>
     <<jump Answer>>
 -> [Leave] Lose {$punishment} <sprite="Point" name="Power">. #line:0ee3db9
-    <<if getPlayerId() == "Sakuya">>
-        <<lPlayerName>>
-        "Now that I think about it, a maid could do everything these appliances do just fine." #line:0b39cfd
-    <<else>>
-        <<lPlayerName>>
-        "That's kinda expensive... not a lot of people go to Hieda Temple School anyhow, right?" #line:0b38a73
-    <<endif>>
+    <<lPlayerName>>
+    "That's kinda expensive... not a lot of people go to Hieda Temple School anyhow, right?" #line:0b38a73
+    // as Sakuya: "Now that I think about it, a maid could do everything these appliances do just fine."
     <<if $stageNo == 1>>
         <<crossfadeAdventureImage "/Human3" 0.2>>
     <<else>>

@@ -1,0 +1,46 @@
+// Declared variables (initial values):
+// <<declare $hasProvider = false>>
+// <<declare $provider = "">>
+// <<declare $blocker = "">>
+
+title: Main
+---
+<<showPlayer l>>
+<<showEnemy r Sanae 破痛>>
+<<rEnemyName Sanae>>
+Damn it! I'm one turn off from playing "Emr*kul, the Aeons Torn"! #line:0e4c109
+<<l 得意>>
+<<lPlayerName>>
+Now it's time for the culprit's confession, right? #line:07de4c3
+<<if hasTrueEndProvider()>>
+    <<set $provider to trueEndProviderName()>>
+    <<if isTrueEndBlocked()>>
+        <<set $blocker to trueEndBlockerName()>>
+        <<set $hasProvider to true>>
+        <<jump Fail>>
+    <<else>>
+        <<lEnemyName Yukari>>
+        You're so slow on the uptake, {getPlayerShortName()}. The radar I gave you has already tracked down the real culprit. #line:00850b4
+        <<l 惑>>
+        <<lPlayerName>>
+        Is it {getEnemyShortName("Yukari")}? How tedious, I noticed it ages ago. #line:0ef03b9
+    <<endif>>
+<<else>>
+    <<jump Fail>>
+<<endif>>
+===
+
+title: Fail
+---
+<<r 破汗>>
+<<rEnemyName Sanae>>
+It really wasn't me, I was just looking for someone to battle cards with tonight. #line:0f042cd
+<<l 惊>>
+<<lPlayerName>>
+But the jewels did originate near the Lake of the Wind God, didn't it? Could I have missed some clue? #line:0e4760b
+<<if $hasProvider>>
+    The |{$blocker}| on |{getPlayerName()}| interfered with |{$provider}|'s search. Failed to find the real culprit. #line:0bd9337
+<<else>>
+    {getPlayerName()} missed the necessary items to locate the true culprit. Please pay attention to the Exhibits from the Outside World. #line:00c39ca
+<<endif>>
+===

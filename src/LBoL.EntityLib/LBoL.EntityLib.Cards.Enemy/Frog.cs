@@ -30,7 +30,7 @@ public sealed class Frog : Card
 		Card originalCard = OriginalCard;
 		if (originalCard != null && originalCard.Battle == null)
 		{
-			yield return new AddCardsToHandAction(new List<Card> { OriginalCard }, AddCardsType.Normal, returning: true);
+			yield return new AddCardsToHandAction(new List<Card> { OriginalCard }, AddCardsType.Normal, dontSetInstanceId: true);
 		}
 	}
 

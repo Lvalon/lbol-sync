@@ -18,11 +18,14 @@ public sealed class EffectConfig
 
 	public float Life { get; private set; }
 
-	private EffectConfig(string Name, string Path, float Life)
+	public int LoadingPriority { get; private set; }
+
+	private EffectConfig(string Name, string Path, float Life, int LoadingPriority)
 	{
 		this.Name = Name;
 		this.Path = Path;
 		this.Life = Life;
+		this.LoadingPriority = LoadingPriority;
 	}
 
 	public static IReadOnlyList<EffectConfig> AllConfig()
@@ -40,7 +43,7 @@ public sealed class EffectConfig
 
 	public override string ToString()
 	{
-		return "{EffectConfig Name=" + ConfigDataManager.System_String.ToString(Name) + ", Path=" + ConfigDataManager.System_String.ToString(Path) + ", Life=" + ConfigDataManager.System_Single.ToString(Life) + "}";
+		return "{EffectConfig Name=" + ConfigDataManager.System_String.ToString(Name) + ", Path=" + ConfigDataManager.System_String.ToString(Path) + ", Life=" + ConfigDataManager.System_Single.ToString(Life) + ", LoadingPriority=" + ConfigDataManager.System_Int32.ToString(LoadingPriority) + "}";
 	}
 
 	private static void Load(byte[] bytes)
@@ -49,7 +52,7 @@ public sealed class EffectConfig
 		EffectConfig[] array = new EffectConfig[binaryReader.ReadInt32()];
 		for (int i = 0; i < array.Length; i++)
 		{
-			array[i] = new EffectConfig(ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_Single.ReadFrom(binaryReader));
+			array[i] = new EffectConfig(ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_String.ReadFrom(binaryReader), ConfigDataManager.System_Single.ReadFrom(binaryReader), ConfigDataManager.System_Int32.ReadFrom(binaryReader));
 		}
 		_data = array;
 		_NameTable = _data.ToDictionary((EffectConfig elem) => elem.Name);

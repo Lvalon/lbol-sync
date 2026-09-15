@@ -57,6 +57,8 @@ public sealed class GameRunSaveData
 
 	public ulong BattleCardRng;
 
+	public ulong BattleTransformCardRng;
+
 	public ulong ShuffleRng;
 
 	public ulong EnemyMoveRng;
@@ -149,6 +151,8 @@ public sealed class GameRunSaveData
 	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitDefaults)]
 	[CanBeNull]
 	public string BattleStationEnemyGroup;
+
+	public int? RewardsReplaceWithMoney;
 
 	[YamlMember(DefaultValuesHandling = DefaultValuesHandling.OmitDefaults)]
 	[CanBeNull]

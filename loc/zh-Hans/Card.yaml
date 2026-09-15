@@ -2612,12 +2612,8 @@ PrismriverWhite:
 
 HuiyinRemove:
   Name: 吞噬历史
-  Description: |-
-    从牌库中移除一张牌。
-    {SelfName}打出后移出战斗和牌库。
-  DetailText: |-
-    {SelfName}不会在战斗中被随机获得，不能成为复制效果的对象。
-    牌库中被移除的牌，在本次战斗中的副本不会被同步移除。
+  Description: 从牌库中移除一张牌。
+  DetailText: 牌库中被移除的牌，在本次战斗中的副本不会被同步移除。
   FlavorText: |-
     「我不会将人类，交给你们这些妖怪的。
     就让今夜当作没发生过吧！」
@@ -2739,6 +2735,13 @@ WaterPrincess:
     每有一张手牌，就提高 {Value1} 点。（总计 {Special} 点）
     |d:初见：将一张水花加入手中。|
   FlavorText: 精装魔导书有100米防水功能。
+
+TewiEscape:
+  Name: 现代的欺诈者
+  Description: |-
+    从当前战斗中逃离，战斗胜利的奖励改为 {Value1} 点<sprite="Point" name="Gold">。
+    不能在首领战中打出。
+  FlavorText: 「作战成功。」
 
 YonglinDraw:
   Name: 神代的记忆
@@ -2880,6 +2883,14 @@ HinaAttack:
     牌库里每有一张|厄运|，多造成一次伤害。
   FlavorText: 别担心，坏运气之后还会是坏运气。
 
+YukariKill:
+  Name: 八云紫的神隐
+  Description: |-
+    秒杀目标敌人。
+    对首领或精英敌人使用时改为造成 {Value1} 点伤害。
+  DetailText: 秒杀效果可以对光之三妖精生效。
+  FlavorText: 有一天她就，转学了哦~
+
 RemiliaFate:
   Name: 操纵命运
   Description: |-
@@ -3002,6 +3013,14 @@ PrismriverRed:
     将 {Light} 张|璀璨星光|洗入弃牌堆。
     |d:初见：获得 {Value2} 点<sprite="Point" name="Power">。|
 
+RemiliaMidnight:
+  Name: 子夜的女王
+  Description: |-
+    造成 {Damage} 点伤害 {Value1} 次，最后一次伤害对所有敌人生效。
+    随幕数推进降低基础费用。
+  DetailText: 在第一幕时为原始费用，往后每一幕降低<sprite="ManaSprite" name="R">。
+  FlavorText: 夜晚是蕾米莉亚的主场。
+
 YongyiAttack:
   Name: 鬼气狂澜
   Description: |-
@@ -3103,6 +3122,13 @@ TakaneDefense:
   Description: |-
     获得 {Block} 点|格挡|。
     |每额外支付|{Mana}：|格挡|提高 {Value1} 点。
+
+YonglinBurst:
+  Name: 蝴蝶梦丸
+  Description: |-
+    本回合造成双倍攻击伤害。
+    抽 {Value1} 张牌，获得{Mana}，|透支| {Value2} 。
+  FlavorText: 永琳所作药物中，及时生效最快的一款。
 
 GreenLotus:
   Name: 荷塘月色
@@ -3250,6 +3276,11 @@ MoonWorld:
   Name: 无秽的世界
   Description: '{PlayerName}的回合开始时，|净化| {Value1} 张随机的手牌，在本场战斗中移除其费用的有色部分。'
   FlavorText: 净土龙宫城。
+
+MarisaShopTwnm:
+  Name: 扫荡商店
+  Description: 从一轮完整的商店卡牌中，选择至多一张加入牌库和手中。
+  DetailText: '{SelfName}采用商店随机种子进行卡牌随机。'
 
 YijiEarthSpike:
   Name: 裂地尖刺/祇园之力

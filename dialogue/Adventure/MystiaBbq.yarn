@@ -27,6 +27,9 @@ title: Main
     <<endif>>
     <<lPlayerName>>
     "Sure, I'll have a grilled lamprey, then." #line:08ebd93
+    // as Marisa: "Just the thought of grilled lamprey makes my mouth water."
+    // as Cirno: "Bring me a serving of grilled lamprey, quick!"
+    // as Koishi: "A serving of grilled lamprey—something I don't get to eat very often."
     <<heal {$hpGain} Bamuman>>
     <<lEnemyName Mystia>>
     "Gotcha! One grilled lamprey. That will be {$moneyLosePart} <sprite="Point" name="Gold">." #line:06bc591
@@ -40,6 +43,10 @@ title: Main
         <<crossfadeAdventureImage "2" 0.2>>
         <<lPlayerName>>
         "Oops, I left my wallet at home. Just put it on my tab." #line:01cb698
+        // as Marisa: "This isn't freeloading, you know? I'm just working off the calories from dinner."
+        // as Sakuya: "Our gatekeeper comes often, doesn't she? I'll tell her to pay the next time she comes."
+        // as Cirno: "Yum! Thanks for the meal~"
+        // as Koishi: "That was delicious! Bye!"
         <<lEnemyName Mystia>>
         "Don't dine and dash—" #line:065edde
         <<commitCrime>>
@@ -69,6 +76,10 @@ title: Main
         <<crossfadeAdventureImage "3" 0.2>>
         <<lPlayerName>>
         "Your mushrooms don't taste very fresh. Choose your ingredients more carefully next time." #line:05fa0d3
+        // as Marisa: "Are these mushrooms really fresh? Even the mushrooms in the Forest of Magic are better than these."
+        // as Sakuya: "These mushrooms haven't gone bad, have they?"
+        // as Cirno: "They look kind of moldy!"
+        // as Koishi: "They smell a little off. Have the mushrooms gone bad?"
         <<lEnemyName Mystia>>
         "It's a small business, but I run it with integrity...!" #line:0bf0f77
         <<commitCrime>>

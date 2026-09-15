@@ -32,6 +32,6 @@ public sealed class Luna : LightFairy
 			yield return new CastBlockShieldAction(this, enemy, 0, Defend, BlockShieldType.Normal, anime);
 			anime = false;
 		}
-		yield return PerformAction.Chat(this, "Chat.LunaSpell".Localize(), 2.5f, 0.2f);
+		yield return PerformAction.Chat(this, "Chat.LunaSpell".LocalizeWithChar(GameRun), 2.5f, 0.2f);
 	}
 }

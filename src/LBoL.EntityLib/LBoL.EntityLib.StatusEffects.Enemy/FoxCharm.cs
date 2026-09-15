@@ -13,7 +13,7 @@ namespace LBoL.EntityLib.StatusEffects.Enemy;
 [UsedImplicitly]
 public sealed class FoxCharm : StatusEffect
 {
-	public override string PreventCardUsageMessage => "ErrorChat.CardCharm".Localize();
+	public override string PreventCardUsageMessage => "ErrorChat.CardCharm".LocalizeWithChar(GameRun);
 
 	protected override void OnAdded(Unit unit)
 	{

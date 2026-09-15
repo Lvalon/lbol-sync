@@ -91,7 +91,7 @@ public sealed class Clownpiece : EnemyUnit
 		CountDown = 4;
 		string text = "Chat.Clownpiece";
 		text += UnityEngine.Random.Range(1, 4);
-		yield return PerformAction.Chat(this, text.Localize(), 3f, 0f, 1f);
+		yield return PerformAction.Chat(this, text.LocalizeWithChar(GameRun), 3f, 0f, 1f);
 	}
 
 	protected override IEnumerable<IEnemyMove> GetTurnMoves()

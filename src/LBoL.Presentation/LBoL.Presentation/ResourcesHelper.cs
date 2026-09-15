@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Cysharp.Threading.Tasks;
@@ -30,17 +31,27 @@ public static class ResourcesHelper
 
 	private static readonly Dictionary<string, Sprite> StickerSprites = new Dictionary<string, Sprite>();
 
+	private static bool _preLoaded;
+
 	private static bool _loaded;
+
+	private static bool _postLoaded;
+
+	public static async UniTask PreInitializeAsync()
+	{
+		if (!_preLoaded)
+		{
+			await Addressables.InitializeAsync();
+			await LoadUiSprites<UltimateSkill>();
+			_preLoaded = true;
+		}
+	}
 
 	public static async UniTask InitializeAsync()
 	{
+		await PreInitializeAsync();
 		if (!_loaded)
 		{
-			await Addressables.InitializeAsync();
-			await LoadUiSprites<Exhibit>();
-			await LoadUiSprites<StatusEffect>();
-			await LoadUiSprites<UltimateSkill>();
-			await LoadAllByLabel("CardImages", CardImages);
 			await LoadAllByLabel("UI/BossIcons", BossIcons);
 			await LoadAllByLabel("UI/Intention", IntentionSprites);
 			await LoadAllByLabel("UI/Achievement", AchievementSprites);
@@ -49,29 +60,41 @@ public static class ResourcesHelper
 		}
 	}
 
-	internal static async UniTask<AsyncOperationHandle<IList<T>>?> LoadAllByLabel<T>(string label, IDictionary<string, T> dict) where T : UnityEngine.Object
+	public static async UniTask PostInitializeAsync()
+	{
+		await InitializeAsync();
+		if (!_postLoaded)
+		{
+			await LoadUiSprites<Exhibit>();
+			await LoadUiSprites<StatusEffect>();
+			await LoadAllByLabel("CardImages", CardImages);
+			_postLoaded = true;
+		}
+	}
+
+	internal static async UniTask<IList<T>> LoadAllByLabel<T>(string label, IDictionary<string, T> dict) where T : UnityEngine.Object
 	{
 		try
 		{
-			AsyncOperationHandle<IList<T>> handle = Addressables.LoadAssetsAsync(label, (T _) =>
+			IList<T> list = await Addressables.LoadAssetsAsync(label, (T _) =>
 			{
-			});
-			foreach (T item in (await handle).Distinct())
+			}).ToUniTask();
+			foreach (T item in list.Distinct())
 			{
 				if (dict.ContainsKey(item.name))
 				{
-					Debug.LogWarning("Loading folder " + label + ": duplicated asset name " + item.name);
+					UnityEngine.Debug.LogWarning("Loading folder " + label + ": duplicated asset name " + item.name);
 				}
 				else
 				{
 					dict.Add(item.name, item);
 				}
 			}
-			return handle;
+			return list;
 		}
 		catch (Exception arg)
 		{
-			Debug.LogError($"Error loading folder {label}: {arg}");
+			UnityEngine.Debug.LogError($"Error loading folder {label}: {arg}");
 			return null;
 		}
 	}
@@ -162,13 +185,28 @@ public static class ResourcesHelper
 
 	private static T SyncLoadAddressable<T>(object key) where T : UnityEngine.Object
 	{
+		Stopwatch stopwatch = Stopwatch.StartNew();
 		AsyncOperationHandle<T> asyncOperationHandle = Addressables.LoadAssetAsync<T>(key);
 		asyncOperationHandle.WaitForCompletion();
+		stopwatch.Stop();
 		if (asyncOperationHandle.Status == AsyncOperationStatus.Succeeded)
 		{
 			return asyncOperationHandle.Result;
 		}
 		throw new ArgumentException($"Cannot load addressable {key} of type {typeof(T)}");
+	}
+
+	private static async UniTask<T> LoadAddressableAsyncWithTiming<T>(object key) where T : UnityEngine.Object
+	{
+		AsyncOperationHandle<T> asyncOperationHandle = Addressables.LoadAssetAsync<T>(key);
+		try
+		{
+			return await asyncOperationHandle.Task;
+		}
+		catch (Exception)
+		{
+			throw;
+		}
 	}
 
 	public static Sprite LoadCharacterAvatarSprite(string characterName)
@@ -178,33 +216,33 @@ public static class ResourcesHelper
 
 	public static async UniTask<Sprite> LoadSpellPortraitAsync(string characterName)
 	{
-		return await Addressables.LoadAssetAsync<Sprite>("Assets/AA/Units/SpellPortraits/" + characterName + ".png");
+		return await LoadAddressableAsyncWithTiming<Sprite>("Assets/AA/Units/SpellPortraits/" + characterName + ".png");
 	}
 
 	public static async UniTask<Sprite> LoadSimpleUnitSpriteAsync(string characterName)
 	{
-		return await Addressables.LoadAssetAsync<Sprite>("Assets/AA/Units/Sprite/" + characterName + ".png");
+		return await LoadAddressableAsyncWithTiming<Sprite>("Assets/AA/Units/Sprite/" + characterName + ".png");
 	}
 
 	public static async UniTask<SkeletonDataAsset> LoadSpineUnitAsync(string characterName)
 	{
 		string text = characterName.ToLowerInvariant();
-		return await Addressables.LoadAssetAsync<SkeletonDataAsset>("Assets/AA/Units/Spine/" + text + "/" + text + "_SkeletonData.asset");
+		return await LoadAddressableAsyncWithTiming<SkeletonDataAsset>("Assets/AA/Units/Spine/" + text + "/" + text + "_SkeletonData.asset");
 	}
 
 	public static async UniTask<Sprite> LoadSimpleDollSpriteAsync(string dollName)
 	{
-		return await Addressables.LoadAssetAsync<Sprite>("Assets/AA/Doll/Sprite/" + dollName + ".png");
+		return await LoadAddressableAsyncWithTiming<Sprite>("Assets/AA/Doll/Sprite/" + dollName + ".png");
 	}
 
 	public static async UniTask<AudioClip> LoadBgmAsync(string path)
 	{
-		return await Addressables.LoadAssetAsync<AudioClip>("Assets/AA/Audio/Bgm/" + path);
+		return await LoadAddressableAsyncWithTiming<AudioClip>("Assets/AA/Audio/Bgm/" + path);
 	}
 
 	public static async UniTask<AudioClip> LoadSfxAsync(string path)
 	{
-		return await Addressables.LoadAssetAsync<AudioClip>("Assets/AA/Audio/Sfx/" + path);
+		return await LoadAddressableAsyncWithTiming<AudioClip>("Assets/AA/Audio/Sfx/" + path);
 	}
 
 	public static AudioClip LoadSfx(string path)
@@ -214,7 +252,7 @@ public static class ResourcesHelper
 
 	public static async UniTask<AudioClip> LoadUiSoundAsync(string path)
 	{
-		return await Addressables.LoadAssetAsync<AudioClip>("Assets/AA/Audio/UiSound/" + path);
+		return await LoadAddressableAsyncWithTiming<AudioClip>("Assets/AA/Audio/UiSound/" + path);
 	}
 
 	public static AudioClip LoadUiSound(string path)
@@ -256,7 +294,7 @@ public static class ResourcesHelper
 
 	public static async UniTask<EffectWidget> LoadEffectAsync(string path)
 	{
-		return (await Addressables.LoadAssetAsync<GameObject>("Assets/AA/Effect/" + path + ".prefab")).GetComponent<EffectWidget>();
+		return (await LoadAddressableAsyncWithTiming<GameObject>("Assets/AA/Effect/" + path + ".prefab")).GetComponent<EffectWidget>();
 	}
 
 	public static EffectWidget LoadEffect(string path)
