@@ -566,7 +566,7 @@ public sealed class HistoryPanel : UiPanel, IInputActionHandler
 				stringBuilder3.Append(packDisplayWord.Name);
 				if (num14 < packs.Length - 1)
 				{
-					stringBuilder3.Append("\\n");
+					stringBuilder3.Append("\n");
 				}
 			}
 			_packTooltipSource.SetDirect("Cards.PackTitle".Localize(), stringBuilder3.ToString());

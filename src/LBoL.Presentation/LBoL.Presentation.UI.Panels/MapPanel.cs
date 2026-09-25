@@ -402,7 +402,7 @@ public class MapPanel : UiPanel, IInputActionHandler
 			stringBuilder.Append(packDisplayWord.Name);
 			if (num < packs.Count - 1)
 			{
-				stringBuilder.Append("\\n");
+				stringBuilder.Append("\n");
 			}
 		}
 		_packTooltipSource.SetDirect("Cards.PackTitle".Localize(), stringBuilder.ToString());

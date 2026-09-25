@@ -21,7 +21,11 @@ public sealed class BackgroundDancers : Adventure
 	{
 		public float WeightFor(Type type, GameRunController gameRun)
 		{
-			return (gameRun.Player.Hp >= gameRun.Player.MaxHp / 2) ? 1 : 0;
+			if (gameRun.Player.Hp < gameRun.Player.MaxHp / 2 || gameRun.Player.MaxHp < 10)
+			{
+				return 0f;
+			}
+			return 1f;
 		}
 	}
 
@@ -43,18 +47,18 @@ public sealed class BackgroundDancers : Adventure
 
 	private int[] _optionIndices;
 
-	private Card[] toolCards;
+	private Card[] _toolCards;
 
-	private Exhibit exhibitReward;
+	private Exhibit _exhibitReward;
 
-	private Card[] abilityCard;
+	private Card[] _abilityCard;
 
 	protected override void InitVariables(IVariableStorage storage)
 	{
 		_1Out10Hp = Mathf.CeilToInt((float)GameRun.Player.MaxHp * 0.09f);
 		_2Out10Hp = 2 * _1Out10Hp;
 		_money = 100;
-		_maxHp = 4;
+		_maxHp = Math.Min(4, _1Out10Hp);
 		_power = 30;
 		_img2Alpha = 0;
 		storage.SetValue("$hpLose", _1Out10Hp);
@@ -88,14 +92,14 @@ public sealed class BackgroundDancers : Adventure
 		Storage.SetValue("$option2Dialogue", _optionDialogues[_optionIndices[1]]);
 		Storage.SetValue("$option3", _optionTitles[_optionIndices[2]]);
 		Storage.SetValue("$option3Dialogue", _optionDialogues[_optionIndices[2]]);
-		toolCards = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.EliteCard, OwnerWeightTable.Valid, CardTypeWeightTable.OnlyTool), 2);
-		Storage.SetValue("$reward2Rare", toolCards[0].Id);
-		Storage.SetValue("$reward2Rare2", toolCards[1].Id);
-		exhibitReward = Stage.GetSpecialAdventureExhibit();
-		Storage.SetValue("$IsSentinel", exhibitReward.Config.IsSentinel);
-		Storage.SetValue("$reward5Exhibit", exhibitReward.Config.Id);
-		abilityCard = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(CardTypeWeightTable.OnlyAbility), 1);
-		Storage.SetValue("$reward6Ability", abilityCard[0].Config.Id);
+		_toolCards = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.EliteCard, OwnerWeightTable.Valid, CardTypeWeightTable.OnlyTool), 2);
+		Storage.SetValue("$reward2Rare", _toolCards[0].Id);
+		Storage.SetValue("$reward2Rare2", _toolCards[1].Id);
+		_exhibitReward = Stage.GetSpecialAdventureExhibit();
+		Storage.SetValue("$IsSentinel", _exhibitReward.Config.IsSentinel);
+		Storage.SetValue("$reward5Exhibit", _exhibitReward.Config.Id);
+		_abilityCard = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(CardTypeWeightTable.OnlyAbility), 1);
+		Storage.SetValue("$reward6Ability", _abilityCard[0].Config.Id);
 		for (int j = 0; j < 3; j++)
 		{
 			switch (_optionIndices[j])
@@ -165,20 +169,20 @@ public sealed class BackgroundDancers : Adventure
 		Storage.SetValue("$option3Dialogue", _optionDialogues[_optionIndices[2]]);
 		if (selected == 1)
 		{
-			toolCards = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.EliteCard, OwnerWeightTable.Valid, CardTypeWeightTable.OnlyTool), 2);
-			Storage.SetValue("$reward2Rare", toolCards[0].Id);
-			Storage.SetValue("$reward2Rare2", toolCards[1].Id);
+			_toolCards = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(RarityWeightTable.EliteCard, OwnerWeightTable.Valid, CardTypeWeightTable.OnlyTool), 2);
+			Storage.SetValue("$reward2Rare", _toolCards[0].Id);
+			Storage.SetValue("$reward2Rare2", _toolCards[1].Id);
 		}
 		if (selected == 4)
 		{
-			exhibitReward = Stage.GetSpecialAdventureExhibit();
-			Storage.SetValue("$IsSentinel", exhibitReward.Config.IsSentinel);
-			Storage.SetValue("$reward5Exhibit", exhibitReward.Config.Id);
+			_exhibitReward = Stage.GetSpecialAdventureExhibit();
+			Storage.SetValue("$IsSentinel", _exhibitReward.Config.IsSentinel);
+			Storage.SetValue("$reward5Exhibit", _exhibitReward.Config.Id);
 		}
 		if (selected == 5)
 		{
-			abilityCard = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(CardTypeWeightTable.OnlyAbility), 1);
-			Storage.SetValue("$reward6Ability", abilityCard[0].Config.Id);
+			_abilityCard = GameRun.RollCards(GameRun.AdventureRng, new CardWeightTable(CardTypeWeightTable.OnlyAbility), 1);
+			Storage.SetValue("$reward6Ability", _abilityCard[0].Config.Id);
 		}
 		Storage.SetValue("$tip2Rare", 0f);
 		Storage.SetValue("$tip5Exhibit", 0f);
@@ -233,7 +237,7 @@ public sealed class BackgroundDancers : Adventure
 		GameRun.Damage(_2Out10Hp, DamageType.HpLose, isSelf: true, triggerVisual: true, this);
 		if (GameRun.Status != GameRunStatus.Failure)
 		{
-			GameRun.AddDeckCards(toolCards);
+			GameRun.AddDeckCards(_toolCards);
 		}
 	}
 
@@ -260,13 +264,13 @@ public sealed class BackgroundDancers : Adventure
 		GameRun.Damage(_2Out10Hp, DamageType.HpLose, isSelf: true, triggerVisual: true, this);
 		if (GameRun.Status != GameRunStatus.Failure)
 		{
-			yield return GameRun.GainExhibitRunner(exhibitReward, triggerVisual: true, new VisualSourceData
+			yield return GameRun.GainExhibitRunner(_exhibitReward, triggerVisual: true, new VisualSourceData
 			{
 				SourceType = VisualSourceType.Vn,
 				Index = 1
 			});
-			Exhibit exhibit = exhibitReward;
-			if ((exhibit is Cookie || exhibit is Taozi || exhibit is Pingguo || exhibit is Putao) && GameRun.IsAutoSeed && GameRun.JadeBoxes.Empty())
+			Exhibit exhibitReward = _exhibitReward;
+			if ((exhibitReward is Cookie || exhibitReward is Taozi || exhibitReward is Pingguo || exhibitReward is Putao) && GameRun.IsAutoSeed && GameRun.JadeBoxes.Empty())
 			{
 				GameRun.AchievementHandler.UnlockAchievement(AchievementKey.CookieInBackdoor);
 			}
@@ -278,7 +282,7 @@ public sealed class BackgroundDancers : Adventure
 		GameRun.Damage(_1Out10Hp, DamageType.HpLose, isSelf: true, triggerVisual: true, this);
 		if (GameRun.Status != GameRunStatus.Failure)
 		{
-			GameRun.AddDeckCards(abilityCard);
+			GameRun.AddDeckCards(_abilityCard);
 		}
 	}
 }

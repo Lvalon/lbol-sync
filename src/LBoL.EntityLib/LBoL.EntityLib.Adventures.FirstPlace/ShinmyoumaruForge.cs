@@ -21,7 +21,11 @@ public sealed class ShinmyoumaruForge : Adventure
 	{
 		public float WeightFor(Type type, GameRunController gameRun)
 		{
-			return (gameRun.BaseDeck.Count((Card c) => c.IsBasic) > 0) ? 1 : 0;
+			if (gameRun.BaseDeck.Count((Card c) => c.IsBasic) <= 0 || gameRun.Player.MaxHp < 10)
+			{
+				return 0f;
+			}
+			return 1f;
 		}
 	}
 

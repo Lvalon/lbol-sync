@@ -1,5 +1,10 @@
+// Declared variables (initial values):
+// <<declare $loseMax = 0>>
+// <<declare $powerLose = 0>>
+
 title: Main
 ---
+<<set $powerLose to adventureRandom(45, 59)>>
 <<setAdventureImage "">>
 <<enemyTitle Nue>>
 <<lEnemyName Nue>>
@@ -16,7 +21,7 @@ title: Main
 "Hehe, since you're so interested in extraterrestrial life, you can have my UFOs! Take one!" #line:06ae443
 <<optionExhibit 1 UfoSet>>
 <<optionExhibit 2 UfoUnique>>
--> [Physical] Gain Exhibit: |UFO Set|. #line:02e269d
+-> [Physical] Lose {$powerLose} <sprite="Point" name="Power">, gain Exhibit: |UFO Set|. #line:02e269d
     <<gainExhibit UfoSet>>
     <<if getPlayerId() == "Reimu">>
         <<lPlayerName>>
@@ -25,11 +30,17 @@ title: Main
         <<lPlayerName>>
         "You can have them as a keepsake." #line:0b8ee98
     <<endif>>
+    <<losePower {$powerLose}>>
+    <<uiSound UltLose>>
+    The UFOs do absorb energy from the surroundings... #line:0830dc8
     <<jump Take>>
--> [Digital] Gain Exhibit: |Digital UFO|. #line:02c3f5f
+-> [Digital] Lose {$loseMax} maximum life, gain Exhibit: |Digital UFO|. #line:02c3f5f
     <<gainExhibit UfoUnique>>
     <<lPlayerName>>
     "This looks brand new..." #line:02d45a7
+    <<loseMaxHp {$loseMax}>>
+    <<uiSound UltLose>>
+    {getPlayerName()} felt a bit dizzy.\nShe also adventured through the Matrix, though she can't remember one bit of it... #line:037b17c
     <<jump Take>>
 -> [Leave] Nothing happens. #line:095b051
     <<lPlayerName>>
