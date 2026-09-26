@@ -13,7 +13,7 @@ public sealed class NueUfo : Adventure
 	{
 		public float WeightFor(Type type, GameRunController gameRun)
 		{
-			if (gameRun.Player.Power < 50 || gameRun.Player.MaxHp < 10)
+			if (gameRun.Player.Power < 40 || gameRun.Player.MaxHp < 10)
 			{
 				return 0f;
 			}
@@ -21,11 +21,14 @@ public sealed class NueUfo : Adventure
 		}
 	}
 
-	private const float LoseRatio = 0.25f;
+	private const float LoseRatioMin = 0.15f;
+
+	private const float LoseRatioMax = 0.2f;
 
 	protected override void InitVariables(IVariableStorage storage)
 	{
-		int num = Mathf.FloorToInt((float)GameRun.Player.MaxHp * 0.25f);
-		storage.SetValue("$loseMax", num);
+		float num = GameRun.AdventureRng.NextFloat(0.15f, 0.2f);
+		int num2 = Mathf.FloorToInt((float)GameRun.Player.MaxHp * num);
+		storage.SetValue("$loseMax", num2);
 	}
 }
